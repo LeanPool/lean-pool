@@ -11,6 +11,8 @@ Mathlib interfaces have been updated; original authorship is retained above. -/
 
 meta import LeanPool.TrilinearHilbertTransform.Auto.ProofTools -- shake: keep
 
+public import LeanPool.TrilinearHilbertTransform.Auto.Sec092ChartFourierSeparation.PhaseMatrixBounds
+public import LeanPool.TrilinearHilbertTransform.Auto.Sec092ChartFourierSeparation.KernelExpansionBounds
 public import LeanPool.TrilinearHilbertTransform.Auto.Sec092ChartFourierSeparation.SepOneAtomLattice
 
 /-!
@@ -69,7 +71,7 @@ private theorem sep_one_atom_expansion_conclusion_1 : SepOneAtomExpansionConclus
     exact hv ⟨fun l => (abs_le.mp (hFsupp v h l)).1, fun l => (abs_le.mp (hFsupp v h l)).2⟩
   obtain ⟨A₀, hA₀⟩ := exists_iteratedFDeriv_bound hFs hFc 0
   obtain ⟨Am, hAm⟩ := exists_iteratedFDeriv_bound hFs hFc (d + d + d + 1)
-  have hA₀' : ∀ w, ‖F w‖ ≤ A₀ := fun w => by
+  have! hA₀' : ∀ w, ‖F w‖ ≤ A₀ := fun w => by
     have! this := hA₀ w; rwa [norm_iteratedFDeriv_zero] at this
   obtain ⟨hexp, -, -, -⟩ := compact_cutoff_fourier_expansion (n := d + d + d)
     (m := d + d + d + 1) (by omega) (by omega) hFs (R := 3 / 4) (L := 3) (by norm_num)
@@ -433,12 +435,12 @@ theorem sep_pair_expansion {d e : ℕ} (hd : 1 ≤ d) (he : 1 ≤ e)
   have! hval : quadraticChartAtom A (x + i * t) * quadraticChartAtom A' (x + k * t) =
       ∑ c : (Ki × Kb) × (Ki' × Kb'), sepFamilyValue A ψ i a b x t c.1.1 c.1.2 *
         sepFamilyValue A' ψ k a b x t c.2.1 c.2.2 := by
-    have e1 : (∑ ki ∈ Ki, ∑ kb ∈ Kb, sepFamilyValue A ψ i a b x t ki kb) =
+    have! e1 : (∑ ki ∈ Ki, ∑ kb ∈ Kb, sepFamilyValue A ψ i a b x t ki kb) =
         ∑ c : Ki × Kb, sepFamilyValue A ψ i a b x t c.1 c.2 := by
       rw [Fintype.sum_prod_type, ← Finset.sum_coe_sort Ki]
       apply Finset.sum_congr rfl; intro c _
       rw [← Finset.sum_coe_sort Kb]
-    have e2 : (∑ ki ∈ Ki', ∑ kb ∈ Kb', sepFamilyValue A' ψ k a b x t ki kb) =
+    have! e2 : (∑ ki ∈ Ki', ∑ kb ∈ Kb', sepFamilyValue A' ψ k a b x t ki kb) =
         ∑ c : Ki' × Kb', sepFamilyValue A' ψ k a b x t c.1 c.2 := by
       rw [Fintype.sum_prod_type, ← Finset.sum_coe_sort Ki']
       apply Finset.sum_congr rfl; intro c _
@@ -674,40 +676,40 @@ theorem sepCoupledVec_geomBound {d c₀ : ℕ} {H : ℝ} {A : QuadraticChartData
           exact add_le_add hF12 (mul_le_mul_of_nonneg_left (tripleThdCLM_norm_le d)
             (abs_nonneg _))
       _ = _ := by ring
-  have cχ := (quadraticChartAmplitude_geomBound hA hc m
+  have! cχ := (quadraticChartAmplitude_geomBound hA hc m
     (Lχ v + -fun l => (ki l : ℝ))).comp_affine A.smooth Lχ (-fun l => (ki l : ℝ))
-  have cE := (tensorCutoff_geomBound (d := d) hψ hψ1' hKψ hψd (r := 1 / 3) (by norm_num) m
+  have! cE := (tensorCutoff_geomBound (d := d) hψ hψ1' hKψ hψd (r := 1 / 3) (by norm_num) m
     (LE v + -fun l => (kb l : ℝ))).comp_affine (tensorCutoff_smooth hψ _) LE
       (-fun l => (kb l : ℝ))
-  have cP1 := (sepPartition_geomBound (d := d) hKρ hρd m (F1 v + 0)).comp_affine
+  have! cP1 := (sepPartition_geomBound (d := d) hKρ hρd m (F1 v + 0)).comp_affine
     sepPartition_smooth F1 0
-  have cP2 := (sepPartition_geomBound (d := d) hKρ hρd m (F2 v + 0)).comp_affine
+  have! cP2 := (sepPartition_geomBound (d := d) hKρ hρd m (F2 v + 0)).comp_affine
     sepPartition_smooth F2 0
-  have cP3 := (sepPartition_geomBound (d := d) hKρ hρd m (F3 v + 0)).comp_affine
+  have! cP3 := (sepPartition_geomBound (d := d) hKρ hρd m (F3 v + 0)).comp_affine
     sepPartition_smooth F3 0
-  have mχ := cχ.mono le_rfl (by positivity) (mul_le_mul_of_nonneg_right hLχn hG0)
-  have mE := cE.mono le_rfl (by positivity) (mul_le_mul_of_nonneg_right hLEn hRE0)
-  have m1 := cP1.mono le_rfl (by positivity)
+  have! mχ := cχ.mono le_rfl (by positivity) (mul_le_mul_of_nonneg_right hLχn hG0)
+  have! mE := cE.mono le_rfl (by positivity) (mul_le_mul_of_nonneg_right hLEn hRE0)
+  have! m1 := cP1.mono le_rfl (by positivity)
     (mul_le_of_le_one_left hRP0 (tripleFstCLM_norm_le d))
-  have m2 := cP2.mono le_rfl (by positivity)
+  have! m2 := cP2.mono le_rfl (by positivity)
     (mul_le_of_le_one_left hRP0 (tripleSndCLM_norm_le d))
-  have m3 := cP3.mono le_rfl (by positivity)
+  have! m3 := cP3.mono le_rfl (by positivity)
     (mul_le_of_le_one_left hRP0 (tripleThdCLM_norm_le d))
-  have sχ : ContDiff ℝ (⊤ : ℕ∞) (fun y => A.amplitude (Lχ y + -fun l => (ki l : ℝ))) :=
+  have! sχ : ContDiff ℝ (⊤ : ℕ∞) (fun y => A.amplitude (Lχ y + -fun l => (ki l : ℝ))) :=
     A.smooth.comp (Lχ.contDiff.add contDiff_const)
-  have sE : ContDiff ℝ (⊤ : ℕ∞)
+  have! sE : ContDiff ℝ (⊤ : ℕ∞)
       (fun y => tensorCutoff ψ (1 / 3) (LE y + -fun l => (kb l : ℝ))) :=
     (tensorCutoff_smooth hψ _).comp (LE.contDiff.add contDiff_const)
-  have s1 : ContDiff ℝ (⊤ : ℕ∞) (fun y => sepPartition (F1 y + 0)) :=
+  have! s1 : ContDiff ℝ (⊤ : ℕ∞) (fun y => sepPartition (F1 y + 0)) :=
     sepPartition_smooth.comp (F1.contDiff.add contDiff_const)
-  have s2 : ContDiff ℝ (⊤ : ℕ∞) (fun y => sepPartition (F2 y + 0)) :=
+  have! s2 : ContDiff ℝ (⊤ : ℕ∞) (fun y => sepPartition (F2 y + 0)) :=
     sepPartition_smooth.comp (F2.contDiff.add contDiff_const)
-  have s3 : ContDiff ℝ (⊤ : ℕ∞) (fun y => sepPartition (F3 y + 0)) :=
+  have! s3 : ContDiff ℝ (⊤ : ℕ∞) (fun y => sepPartition (F3 y + 0)) :=
     sepPartition_smooth.comp (F3.contDiff.add contDiff_const)
-  have p1 := GeomBound.mul sχ sE (by positivity) mχ mE
-  have p2 := GeomBound.mul (sχ.mul sE) s1 (by positivity) p1 m1
-  have p3 := GeomBound.mul ((sχ.mul sE).mul s1) s2 (by positivity) p2 m2
-  have p4 := GeomBound.mul (((sχ.mul sE).mul s1).mul s2) s3 (by positivity) p3 m3
+  have! p1 := GeomBound.mul sχ sE (by positivity) mχ mE
+  have! p2 := GeomBound.mul (sχ.mul sE) s1 (by positivity) p1 m1
+  have! p3 := GeomBound.mul ((sχ.mul sE).mul s1) s2 (by positivity) p2 m2
+  have! p4 := GeomBound.mul (((sχ.mul sE).mul s1).mul s2) s3 (by positivity) p3 m3
   have! hfun : sepCoupledVec A.amplitude ψ i a b ki kb = fun y =>
       A.amplitude (Lχ y + -fun l => (ki l : ℝ)) *
         tensorCutoff ψ (1 / 3) (LE y + -fun l => (kb l : ℝ)) *
@@ -877,7 +879,7 @@ theorem sepCoeff_budget (c₀ Kψ Kρ q S : ℕ) :
   set n := d + d + d with hn
   have! hn0 : ((n : ℕ) : ℝ) ≤ 3 * (X - 1) := by rw [hn]; push_cast; linarith
   have! hsq : Real.sqrt (n : ℕ) ≤ W := by
-    have h3W : 3 * H ≤ W := mul_le_mul_of_nonneg_right (by linarith only [hf1]) hH0.le
+    have! h3W : 3 * H ≤ W := mul_le_mul_of_nonneg_right (by linarith only [hf1]) hH0.le
     exact (Real.sqrt_le_sqrt (hn3.trans h3W)).trans (Real.sqrt_le_self_iff.mpr (Or.inr hW1))
   have! hq0 : (0 : ℝ) ≤ q := Nat.cast_nonneg q
   have! hS0 : (0 : ℝ) ≤ S := Nat.cast_nonneg S
@@ -887,7 +889,7 @@ theorem sepCoeff_budget (c₀ Kψ Kρ q S : ℕ) :
   have! hS1 : 1 + |((i - a : ℤ) : ℝ)| ≤ W := hfH _ (by rw [hf]; linarith)
   have! hS2 : 1 + (1 + |((b - a : ℤ) : ℝ)|) ≤ W := hfH _ (by rw [hf]; linarith)
   have! hHW : H ≤ W := le_mul_of_one_le_left hH0.le (by linarith)
-  have key : ∀ M : ℕ, (M + 1 : ℝ) ≤ W →
+  have! key : ∀ M : ℕ, (M + 1 : ℝ) ≤ W →
       PowLe W (n + (n + (M + (3 * c₀ + eR * M))) + M)
         (7 ^ n * Am M * Real.sqrt (n : ℕ) ^ M) := by
     intro M hM
@@ -956,7 +958,7 @@ theorem sepCoeff_budget (c₀ Kψ Kρ q S : ℕ) :
       have! h4 : PowLe W n ((4 : ℝ) ^ n) := by
         simpa only [one_mul] using (PowLe.const (by norm_num) (by linarith : (4 : ℝ) ≤ W)).pow n
       have! h := h4.mul ((PowLe.one (W := W)).mul hB)
-      have h' : PowLe W E2 (Am 0) := by
+      have! h' : PowLe W E2 (Am 0) := by
         refine (PowLe.of_le h.1 (le_of_eq ?_) h).mono hW1 (by omega)
         simp only [one_mul]
       exact h'.2
@@ -964,42 +966,6 @@ theorem sepCoeff_budget (c₀ Kψ Kρ q S : ℕ) :
       exact absorbTwoPowerBounds E2 (by linarith only [hW3]) h0 hk.2
     refine h3.trans ((pow_le_exp_mul_sq hW1 hlogW ?_).trans hDexp)
     exact_mod_cast hE2
-
-theorem abs_rat_le_rationalHeight (q : ℚ) : |(q : ℝ)| ≤ rationalHeight q := by
-  have h1 : (q : ℝ) = q.num / q.den := by rw [← Rat.cast_def]
-  have hd1 : (1 : ℝ) ≤ q.den := by exact_mod_cast q.den_pos
-  rw [h1, abs_div, abs_of_pos (show (0 : ℝ) < q.den by linarith)]
-  calc |(q.num : ℝ)| / q.den ≤ |(q.num : ℝ)| := div_le_self (abs_nonneg _) hd1
-    _ = (q.num.natAbs : ℝ) := by simp [Nat.cast_natAbs]
-    _ ≤ rationalHeight q := by exact_mod_cast le_max_left _ _
-
-/-- Heights of products of rationals. -/
-theorem rationalHeight_mul_le (q r : ℚ) :
-    (rationalHeight (q * r) : ℝ) ≤ 2 * ((rationalHeight q : ℝ) * rationalHeight r) ^ 2 := by
-  have hD : 0 < q.den * r.den := Nat.mul_pos q.den_pos r.den_pos
-  have h := rationalHeight_le_of_mul_int (q * r) hD ⟨q.num * r.num, by
-    push_cast
-    rw [show (q.den : ℚ) * r.den * (q * r) = (q.den * q) * (r.den * r) by ring,
-      Rat.den_mul_eq_num, Rat.den_mul_eq_num]⟩
-  have hq := abs_rat_le_rationalHeight q
-  have hr := abs_rat_le_rationalHeight r
-  have hqd : (q.den : ℝ) ≤ rationalHeight q := by exact_mod_cast le_max_right _ _
-  have hrd : (r.den : ℝ) ≤ rationalHeight r := by exact_mod_cast le_max_right _ _
-  have hq1 : (1 : ℝ) ≤ rationalHeight q := by
-    have : (1 : ℝ) ≤ q.den := by exact_mod_cast q.den_pos
-    linarith
-  have hr1 : (1 : ℝ) ≤ rationalHeight r := by
-    have : (1 : ℝ) ≤ r.den := by exact_mod_cast r.den_pos
-    linarith
-  set P := (rationalHeight q : ℝ) * rationalHeight r
-  have hP1 : 1 ≤ P := one_le_mul_of_one_le_of_one_le hq1 hr1
-  have hDP : ((q.den * r.den : ℕ) : ℝ) ≤ P := by
-    push_cast; exact mul_le_mul hqd hrd (by positivity) (by linarith)
-  have hqr : |((q * r : ℚ) : ℝ)| ≤ P := by
-    push_cast; rw [abs_mul]; exact mul_le_mul hq hr (abs_nonneg _) (by linarith)
-  calc (rationalHeight (q * r) : ℝ) ≤ ((q.den * r.den : ℕ) : ℝ) * (|((q * r : ℚ) : ℝ)| + 1) := h
-    _ ≤ P * (P + 1) := mul_le_mul hDP (by linarith) (by positivity) (by linarith)
-    _ ≤ 2 * P ^ 2 := by nlinarith only [hP1]
 
 /-- Higher derivatives of a real affine function are bounded by powers of its linear part. -/
 theorem norm_iteratedFDeriv_affine_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1313,7 +1279,7 @@ theorem sepFactor_complexity {d c₀ : ℕ} {H : ℝ} {A : QuadraticChartData d}
           linarith only [hsum, h1, this, h5]
       _ ≤ sepFactorConst Kψ * Q ^ 2 * H ^ 2 * P := by
           unfold sepFactorConst
-          have e : (2 * (Kψ : ℝ) ^ (2 * Kψ) + 3) * Q ^ 2 * H ^ 2 * P -
+          have! e : (2 * (Kψ : ℝ) ^ (2 * Kψ) + 3) * Q ^ 2 * H ^ 2 * P -
               (2 * (Kψ : ℝ) ^ (2 * Kψ) * (Q ^ 2 * H ^ 2) +
                 3 * (Q ^ 2 * H ^ 2) * ∑ l, |(p l : ℝ)|) =
               2 * (Kψ : ℝ) ^ (2 * Kψ) * (Q ^ 2 * H ^ 2) * ∑ l, |(p l : ℝ)| +
@@ -1456,71 +1422,6 @@ theorem sepPairCharts_complexity {d e c₀ c₀' : ℕ} {H : ℝ} {A : Quadratic
 
 /-! ### Separated forms: the kernel expansion and the Fourier supremum bound -/
 
-theorem iteratedDeriv_comp_affine {φ : ℝ → ℂ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (m : ℕ)
-    (L c t : ℝ) :
-    iteratedDeriv m (fun s => φ (L * s + c)) t = L ^ m • iteratedDeriv m φ (L * t + c) := by
-  have h := iteratedDeriv_comp_const_smul (n := m) (f := fun y => φ (y + c))
-    ((hφ.comp (contDiff_id.add contDiff_const)).of_le (by simp)) L
-  have h2 := congrFun h t
-  rw [h2, iteratedDeriv_comp_add_const]
-
-theorem contDiff_insertNth_line {d : ℕ} (i : Fin (d + 1)) (y : Fin d → ℝ) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun s : ℝ => (Fin.insertNth i s y : Fin (d + 1) → ℝ)) := by
-  apply contDiff_pi.mpr; intro k
-  rcases Fin.eq_self_or_eq_succAbove i k with rfl | ⟨k, rfl⟩
-  · simp only [Fin.insertNth_apply_same]; exact contDiff_id
-  · simp only [Fin.insertNth_apply_succAbove]; exact contDiff_const
-
-/-- Coordinate-line derivatives of a cube periodization. -/
-theorem cubePeriodization_line_le {d : ℕ} {F : (Fin (d + 1) → ℝ) → ℂ}
-    (hF : ContDiff ℝ (⊤ : ℕ∞) F) {R L : ℝ} (hL : 0 < L) (hRL : 4 * R ≤ L)
-    (hsupp : ∀ w, F w ≠ 0 → ∀ l, |w l| ≤ R) (m : ℕ) {A : ℝ}
-    (hA : ∀ (i : Fin (d + 1)) (x : Fin d → ℝ) (t : ℝ),
-      ‖iteratedDeriv m (fun s => F (i.insertNth s x)) t‖ ≤ A)
-    (i : Fin (d + 1)) (x : Fin d → ℝ) (t : ℝ) :
-    ‖iteratedDeriv m (fun s => cubePeriodization F L (i.insertNth s x)) t‖ ≤
-      4 ^ (d + 1) * (L ^ m * A) := by
-  set x₀ : Fin (d + 1) → ℝ := Fin.insertNth i t x
-  set B := chartLatticeBox (1 / 2) (-x₀)
-  have hcont : Continuous (fun s : ℝ => (Fin.insertNth i s x : Fin (d + 1) → ℝ)) := by
-    fun_prop
-  have hev : (fun s => cubePeriodization F L (i.insertNth s x)) =ᶠ[nhds t]
-      fun s => ∑ j ∈ B, F (L • (i.insertNth s x + fun l => (j l : ℝ))) :=
-    (cubePeriodization_eventuallyEq F hL hRL hsupp x₀).comp_tendsto (hcont.tendsto t)
-  have hA0 : 0 ≤ A := (norm_nonneg _).trans (hA i x 0)
-  have hid (j : Fin (d + 1) → ℤ) (s : ℝ) :
-      L • (i.insertNth s x + fun l => (j l : ℝ)) =
-        i.insertNth (L * s + L * j i) (fun k => L * (x k + j (i.succAbove k))) := by
-    funext k
-    rcases Fin.eq_self_or_eq_succAbove i k with rfl | ⟨k, rfl⟩
-    · simp [mul_add]
-    · simp [mul_add]
-  have hterm (j : Fin (d + 1) → ℤ) :
-      ‖iteratedDeriv m (fun s => F (L • (i.insertNth s x + fun l => (j l : ℝ)))) t‖ ≤
-        L ^ m * A := by
-    simp_rw [hid j]
-    have hφ : ContDiff ℝ (⊤ : ℕ∞)
-        (fun s => F (i.insertNth s (fun k => L * (x k + j (i.succAbove k))))) :=
-      hF.comp (contDiff_insertNth_line i _)
-    rw [iteratedDeriv_comp_affine hφ, norm_smul, Real.norm_eq_abs, abs_pow, abs_of_pos hL]
-    exact mul_le_mul_of_nonneg_left (hA _ _ _) (by positivity)
-  have hs (j : Fin (d + 1) → ℤ) : ContDiff ℝ (⊤ : ℕ∞)
-      (fun s => F (L • (i.insertNth s x + fun l => (j l : ℝ)))) := by
-    simp_rw [hid j]
-    exact hF.comp ((contDiff_insertNth_line i _).comp
-      ((contDiff_const.mul contDiff_id).add contDiff_const))
-  rw [hev.iteratedDeriv_eq m,
-    iteratedDeriv_fun_sum (fun j _ => ((hs j).of_le (by simp)).contDiffAt)]
-  calc _ ≤ ∑ j ∈ B, ‖iteratedDeriv m (fun s => F (L • (i.insertNth s x +
-          fun l => (j l : ℝ)))) t‖ := norm_sum_le _ _
-    _ ≤ ∑ _j ∈ B, L ^ m * A := Finset.sum_le_sum fun j _ => hterm j
-    _ = (B.card : ℝ) * (L ^ m * A) := by simp
-    _ ≤ 4 ^ (d + 1) * (L ^ m * A) := by
-        apply mul_le_mul_of_nonneg_right _ (by positivity)
-        have := chartLatticeBox_card_le (by norm_num : (0 : ℝ) ≤ 1 / 2) (-x₀)
-        norm_num at this ⊢
-        exact this
-
 /-- The admissible kernel at unit scale, centred at the cell midpoint. -/
 noncomputable def kernelUnitRescale (a₀ r : ℝ) (w : ℝ × ℝ → ℂ) (u : Fin 2 → ℝ) : ℂ :=
   w (a₀ + r / 2 + r * u 0, r * u 1)
@@ -1660,94 +1561,18 @@ theorem admissibleKernel_fourier_expansion {κ : LocalKernelClass} {a₀ r : ℝ
   have! hFu : F u = w (x, t) := by
     simp only [hFdef, kernelUnitRescale, hu, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one]
-    have e1 : a₀ + r / 2 + r * ((x - (a₀ + r / 2)) / r) = x := by field_simp; ring
-    have e2 : r * (t / r) = t := by field_simp
+    have! e1 : a₀ + r / 2 + r * ((x - (a₀ + r / 2)) / r) = x := by field_simp; ring
+    have! e2 : r * (t / r) = t := by field_simp
     rw [e1, e2]
   have! heq := cubePeriodization_eq F (R := 4) (L := 16) (by norm_num) (by norm_num) (by norm_num)
     hsupp u hu8
   have! h := hsum1 (fun l => u l / 16)
-  have heq' : f (fun l => u l / 16) = w (x, t) := by rw [hf, heq, hFu]
+  have! heq' : f (fun l => u l / 16) = w (x, t) := by rw [hf, heq, hFu]
   rw [heq'] at h
   have! hc : periodicFourierCoeff f = c := rfl
   rw [hc] at h
   convert h using 2 with v
   simp [Fin.sum_univ_two, hu]
-
-theorem integrable_correlation_norm {A B : ℝ → ℂ} (hA : Integrable A) (hB : Integrable B) :
-    Integrable (fun s => ∫ y, ‖A y‖ * ‖B (y + s)‖) := by
-  have hmp := measurePreserving_prod_add (volume : Measure ℝ) (volume : Measure ℝ)
-  have hemb : MeasurableEmbedding (fun z : ℝ × ℝ => (z.1, z.1 + z.2)) :=
-    (MeasurableEquiv.shearAddRight ℝ).measurableEmbedding
-  have h0 : Integrable (fun z : ℝ × ℝ => ‖A z.1‖ * ‖B z.2‖) (volume.prod volume) :=
-    hA.norm.mul_prod hB.norm
-  have h1 : Integrable ((fun z : ℝ × ℝ => ‖A z.1‖ * ‖B z.2‖) ∘
-      (fun z : ℝ × ℝ => (z.1, z.1 + z.2))) (volume.prod volume) :=
-    (hmp.integrable_comp_emb hemb).mpr h0
-  exact h1.integral_prod_right
-
-theorem integral_progression_section {A B : ℝ → ℂ} (a b t : ℝ) :
-    ∫ x, A (x + a * t) * B (x + b * t) = ∫ y, A y * B (y + (b - a) * t) := by
-  have h := integral_add_right_eq_self (μ := (volume : Measure ℝ))
-    (fun y => A y * B (y + (b - a) * t)) (a * t)
-  rw [← h]
-  congr 1; funext x; congr 2; ring
-
-/-- Integrability of a pair of `L¹ ∩ L²` inputs along two distinct progression slots. -/
-theorem integrable_progression_pair {A B : ℝ → ℂ} (hAm : Measurable A) (hBm : Measurable B)
-    (hA1 : Integrable A) (hA2 : MemLp A 2) (hB1 : Integrable B) (hB2 : MemLp B 2)
-    {a b : ℝ} (hab : a ≠ b) :
-    Integrable (fun z : ℝ × ℝ => A (z.1 + a * z.2) * B (z.1 + b * z.2)) := by
-  have hmeas : AEStronglyMeasurable (fun z : ℝ × ℝ => A (z.1 + a * z.2) * B (z.1 + b * z.2))
-      (volume.prod volume) :=
-    ((hAm.comp (measurable_fst.add (measurable_const.mul measurable_snd))).mul
-      (hBm.comp (measurable_fst.add (measurable_const.mul measurable_snd)))).aestronglyMeasurable
-  change Integrable _ (volume.prod volume)
-  refine (integrable_prod_iff' hmeas).mpr ⟨Filter.Eventually.of_forall fun t => ?_, ?_⟩
-  · have h1 : MemLp (fun x => A (x + a * t)) 2 :=
-      hA2.comp_measurePreserving (measurePreserving_add_right volume (a * t))
-    have h2 : MemLp (fun x => B (x + b * t)) 2 :=
-      hB2.comp_measurePreserving (measurePreserving_add_right volume (b * t))
-    exact h1.integrable_mul h2
-  · have hc := (integrable_correlation_norm hA1 hB1).comp_mul_left' (sub_ne_zero.mpr hab.symm)
-    refine hc.congr (Filter.Eventually.of_forall fun t => ?_)
-    simp only [norm_mul]
-    have := integral_add_right_eq_self (μ := (volume : Measure ℝ))
-      (fun y => ‖A y‖ * ‖B (y + (b - a) * t)‖) (a * t)
-    rw [← this]
-    congr 1; funext x
-    have : x + a * t + (b - a) * t = x + b * t := by ring
-    rw [this]
-
-/-- Fubini and the change of variables to a correlation along two progression slots. -/
-theorem integral_progression_pair_eq {A B K : ℝ → ℂ} (hAm : Measurable A) (hBm : Measurable B)
-    (hA1 : Integrable A) (hA2 : MemLp A 2) (hB1 : Integrable B) (hB2 : MemLp B 2)
-    (hKm : Measurable K) (hK1 : ∀ t, ‖K t‖ ≤ 1) {a b : ℝ} (hab : a ≠ b) :
-    ∫ z : ℝ × ℝ, A (z.1 + a * z.2) * B (z.1 + b * z.2) * K z.2 =
-      ∫ s, ((|b - a|⁻¹ : ℝ) : ℂ) * K (s / (b - a)) * ∫ u, A u * B (u + s) := by
-  have hI := integrable_progression_pair hAm hBm hA1 hA2 hB1 hB2 hab
-  have hI' : Integrable (fun z : ℝ × ℝ => A (z.1 + a * z.2) * B (z.1 + b * z.2) * K z.2)
-      (volume.prod volume) := by
-    have := hI.bdd_mul (c := 1) (hKm.comp measurable_snd).aestronglyMeasurable
-      (Filter.Eventually.of_forall fun z => hK1 z.2)
-    exact this.congr (Filter.Eventually.of_forall fun z => by
-      simp only [Function.comp]; ring)
-  have hba : b - a ≠ 0 := sub_ne_zero.mpr hab.symm
-  change ∫ z : ℝ × ℝ, _ ∂(volume.prod volume) = _
-  rw [integral_prod_symm _ hI']
-  have e1 : ∀ t, ∫ x, A (x + a * t) * B (x + b * t) * K t =
-      K t * ∫ u, A u * B (u + (b - a) * t) := fun t => by
-    rw [← integral_progression_section, ← integral_const_mul]
-    congr 1; funext x; ring
-  simp_rw [e1]
-  have h := Measure.integral_comp_mul_left
-    (fun s => K (s / (b - a)) * ∫ u, A u * B (u + s)) (b - a)
-  simp only [mul_div_cancel_left₀ _ hba] at h
-  rw [h, Complex.real_smul, ← integral_const_mul]
-  congr 1; funext s
-  have e2 : (∫ u, A u * B (u + s)) = ∫ u, A u * B (s + u) := by
-    congr 1; funext u; rw [add_comm]
-  rw [e2, abs_inv, div_eq_inv_mul]
-  push_cast; ring
 
 /-- lem:separation, line 1409: one modulated separated term is bounded by `r A_r` times
 the `L²` norms of its two inputs supported in the cell. -/
@@ -1796,7 +1621,7 @@ theorem separated_term_bound {A B : ℝ → ℂ} (hAm : Measurable A) (hBm : Mea
     simp [hK₂, hz]
   simp_rw [hcut]
   -- the kernel `K₂` is integrable with Fourier transform at most `r M`
-  have hc' : (b - a) * r ≠ 0 := mul_ne_zero hba hr.ne'
+  have! hc' : (b - a) * r ≠ 0 := mul_ne_zero hba hr.ne'
   have! hK₂i : Integrable K₂ := by
     have! hζc : Integrable (fun s => ζ (s / ((b - a) * r))) := by
       have! this := hζi.comp_mul_left' (inv_ne_zero hc')
@@ -1815,13 +1640,13 @@ theorem separated_term_bound {A B : ℝ → ℂ} (hAm : Measurable A) (hBm : Mea
     have! h := Measure.integral_comp_mul_left
       (fun s => (Real.fourierChar (-(s * ξ)) : ℂ) • K₂ s) ((b - a) * r)
     have! hinv : |((b - a) * r)⁻¹| ≠ 0 := abs_ne_zero.mpr (inv_ne_zero hc')
-    have h' : ∫ s, (Real.fourierChar (-(s * ξ)) : ℂ) • K₂ s =
+    have! h' : ∫ s, (Real.fourierChar (-(s * ξ)) : ℂ) • K₂ s =
         |(b - a) * r| • ∫ u, (Real.fourierChar (-((b - a) * r * u * ξ)) : ℂ) •
           K₂ ((b - a) * r * u) := by
       rw [h, smul_smul, abs_inv, mul_inv_cancel₀ (abs_ne_zero.mpr hc'), one_smul]
     change ‖∫ s, (Real.fourierChar (-(s * ξ)) : ℂ) • K₂ s‖ ≤ r * M
     rw [h']
-    have e : ∀ u, (Real.fourierChar (-((b - a) * r * u * ξ)) : ℂ) • K₂ ((b - a) * r * u) =
+    have! e : ∀ u, (Real.fourierChar (-((b - a) * r * u * ξ)) : ℂ) • K₂ ((b - a) * r * u) =
         ((|b - a|⁻¹ : ℝ) : ℂ) * (Q (r * u) * (ζ u : ℂ) *
           (Real.fourierChar (-((ξ * (b - a) * r - γ * r) * u)) : ℂ)) := by
       intro u
@@ -1866,18 +1691,18 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
         Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fa x‖ ^ 2) *
         Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fb x‖ ^ 2) := by
   set I := Set.Icc a₀ (a₀ + r) with hI
-  have hIm : MeasurableSet I := measurableSet_Icc
+  have! hIm : MeasurableSet I := measurableSet_Icc
   set Ga := I.indicator Fa with hGa
   set Gb := I.indicator Fb with hGb
-  have hGam : Measurable Ga := hFam.indicator hIm
-  have hGbm : Measurable Gb := hFbm.indicator hIm
-  have hGa2 : MemLp Ga 2 := (memLp_indicator_iff_restrict hIm.nullMeasurableSet).mpr hFa2
-  have hGb2 : MemLp Gb 2 := (memLp_indicator_iff_restrict hIm.nullMeasurableSet).mpr hFb2
+  have! hGam : Measurable Ga := hFam.indicator hIm
+  have! hGbm : Measurable Gb := hFbm.indicator hIm
+  have! hGa2 : MemLp Ga 2 := (memLp_indicator_iff_restrict hIm.nullMeasurableSet).mpr hFa2
+  have! hGb2 : MemLp Gb 2 := (memLp_indicator_iff_restrict hIm.nullMeasurableSet).mpr hFb2
   have hGa1 : Integrable Ga := (integrable_indicator_iff hIm).mpr (hFa2.integrable one_le_two)
   have hGb1 : Integrable Gb := (integrable_indicator_iff hIm).mpr (hFb2.integrable one_le_two)
-  have hGas : ∀ y, Ga y ≠ 0 → y ∈ I := fun y hy => by
+  have! hGas : ∀ y, Ga y ≠ 0 → y ∈ I := fun y hy => by
     by_contra h; exact hy (Set.indicator_of_notMem h _)
-  have hGbs : ∀ y, Gb y ≠ 0 → y ∈ I := fun y hy => by
+  have! hGbs : ∀ y, Gb y ≠ 0 → y ∈ I := fun y hy => by
     by_contra h; exact hy (Set.indicator_of_notMem h _)
   have hsq (F : ℝ → ℂ) : ∫ x, ‖I.indicator F x‖ ^ 2 = ∫ x in I, ‖F x‖ ^ 2 := by
     rw [← integral_indicator hIm]
@@ -1888,11 +1713,11 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
   -- slot positions
   set! ar : ℝ := ((a : ℕ) : ℝ) with har
   set! br : ℝ := ((b : ℕ) : ℝ) with hbr
-  have har3 : |ar| ≤ 3 := by
+  have! har3 : |ar| ≤ 3 := by
     rw [har, abs_of_nonneg (Nat.cast_nonneg _)]
     have := a.isLt; exact_mod_cast (by omega : (a : ℕ) ≤ 3)
-  have hab1 : 1 ≤ |br - ar| := by
-    have hne : (a : ℕ) ≠ (b : ℕ) := fun h => hab (Fin.ext h)
+  have! hab1 : 1 ≤ |br - ar| := by
+    have! hne : (a : ℕ) ≠ (b : ℕ) := fun h => hab (Fin.ext h)
     rcases Nat.lt_or_gt_of_ne hne with h | h
     · have : (1 : ℝ) ≤ br - ar := by
         rw [har, hbr]; have : ((a : ℕ) : ℝ) + 1 ≤ (b : ℕ) := by exact_mod_cast h
@@ -1905,15 +1730,15 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
   have hcoord (j : Fin 4) (z : ℝ × ℝ) :
       realProgressionCoordinate j z = z.1 + ((j : ℕ) : ℝ) * z.2 := rfl
   -- restrict the inputs to the cell
-  have hrestr : ∀ z : ℝ × ℝ, w z * Q z.2 * Fa (realProgressionCoordinate a z) *
+  have! hrestr : ∀ z : ℝ × ℝ, w z * Q z.2 * Fa (realProgressionCoordinate a z) *
       Fb (realProgressionCoordinate b z) =
       w z * Q z.2 * Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2) := by
     intro z
     by_cases hz : w z = 0
     · simp [hz]
     have hmem (j : Fin 4) : realProgressionCoordinate j z ∈ I := by
-      have h := hw.support z hz j
-      have hm := mul_nonneg κ.margin_pos.le hr.le
+      have! h := hw.support z hz j
+      have! hm := mul_nonneg κ.margin_pos.le hr.le
       exact ⟨by linarith [h.1], by linarith [h.2]⟩
     rw [hGa, hGb, ← hcoord a, ← hcoord b, Set.indicator_of_mem (hmem a),
       Set.indicator_of_mem (hmem b)]
@@ -1927,7 +1752,7 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
     with hE
   set! Ψ : (Fin 2 → ℤ) → ℝ × ℝ → ℂ := fun v z =>
     E v z * Q z.2 * Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2) with hΨ
-  have hpt : ∀ z : ℝ × ℝ, HasSum (fun v => c v * Ψ v z)
+  have! hpt : ∀ z : ℝ × ℝ, HasSum (fun v => c v * Ψ v z)
       (w z * Q z.2 * Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2)) := by
     intro z
     by_cases h0 : Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2) = 0
@@ -1942,36 +1767,36 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
       rw [this]
       simp_rw [hz]
       exact hasSum_zero
-    have ha := hGas _ (left_ne_zero_of_mul h0)
-    have hb := hGbs _ (right_ne_zero_of_mul h0)
-    have ht : |z.2| ≤ r := by
-      have hd : |(br - ar) * z.2| ≤ r := by
+    have! ha := hGas _ (left_ne_zero_of_mul h0)
+    have! hb := hGbs _ (right_ne_zero_of_mul h0)
+    have! ht : |z.2| ≤ r := by
+      have! hd : |(br - ar) * z.2| ≤ r := by
         have : (br - ar) * z.2 = (z.1 + br * z.2) - (z.1 + ar * z.2) := by ring
         rw [this, abs_le]; constructor <;> linarith [ha.1, ha.2, hb.1, hb.2]
       rw [abs_mul] at hd
       calc |z.2| = 1 * |z.2| := (one_mul _).symm
         _ ≤ |br - ar| * |z.2| := mul_le_mul_of_nonneg_right hab1 (abs_nonneg _)
         _ ≤ r := hd
-    have hx : |z.1 - c₀| ≤ 8 * r := by
-      have h1 : |ar * z.2| ≤ 3 * r := by
+    have! hx : |z.1 - c₀| ≤ 8 * r := by
+      have! h1 : |ar * z.2| ≤ 3 * r := by
         rw [abs_mul]; exact mul_le_mul har3 ht (abs_nonneg _) (by norm_num)
       have : z.1 - c₀ = (z.1 + ar * z.2 - c₀) - ar * z.2 := by ring
       rw [this]
-      have h2 : |z.1 + ar * z.2 - c₀| ≤ r := by
+      have! h2 : |z.1 + ar * z.2 - c₀| ≤ r := by
         rw [abs_le, hc₀]; constructor <;> linarith [ha.1, ha.2]
       calc _ ≤ |z.1 + ar * z.2 - c₀| + |ar * z.2| := abs_sub _ _
         _ ≤ r + 3 * r := add_le_add h2 h1
         _ ≤ 8 * r := by linarith
-    have h := (hexp z.1 z.2 hx (by linarith)).mul_right
+    have! h := (hexp z.1 z.2 hx (by linarith)).mul_right
       (Q z.2 * Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2))
     convert h using 1
     · funext v; simp only [hΨ, hE]; ring
     · ring
   -- integrability and interchange of the expansion with the integral
-  have habr : ar ≠ br := by
+  have! habr : ar ≠ br := by
     intro h; rw [h, sub_self, abs_zero] at hab1; norm_num at hab1
-  have hpair := integrable_progression_pair hGam hGbm hGa1 hGa2 hGb1 hGb2 habr
-  have hchm : Continuous (fun t : ℝ => (Real.fourierChar t : ℂ)) :=
+  have! hpair := integrable_progression_pair hGam hGbm hGa1 hGa2 hGb1 hGb2 habr
+  have! hchm : Continuous (fun t : ℝ => (Real.fourierChar t : ℂ)) :=
     continuous_subtype_val.comp Real.continuous_fourierChar
   have hEQm (v : Fin 2 → ℤ) : Measurable (fun z : ℝ × ℝ => E v z * Q z.2) :=
     (hchm.measurable.comp (by fun_prop)).mul (hQm.comp measurable_snd)
@@ -1993,12 +1818,12 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
       norm_mul, norm_mul]
     exact mul_le_mul_of_nonneg_right (mul_le_of_le_one_right (norm_nonneg _) (hEQ1 v z))
       (norm_nonneg _)
-  have hsumm : Summable (fun v => ∫ z, ‖c v * Ψ v z‖) :=
+  have! hsumm : Summable (fun v => ∫ z, ‖c v * Ψ v z‖) :=
     Summable.of_nonneg_of_le (fun v => integral_nonneg fun _ => norm_nonneg _) hΨn
       (hcs.mul_right P)
-  have hint : ∫ z : ℝ × ℝ, w z * Q z.2 * Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2) =
+  have! hint : ∫ z : ℝ × ℝ, w z * Q z.2 * Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2) =
       ∑' v, c v * ∫ z, Ψ v z := by
-    have h := integral_tsum_of_summable_integral_norm (fun v => (hΨi v).const_mul (c v)) hsumm
+    have! h := integral_tsum_of_summable_integral_norm (fun v => (hΨi v).const_mul (c v)) hsumm
     simp_rw [integral_const_mul] at h
     rw [h]
     congr 1; funext z; exact (hpt z).tsum_eq.symm
@@ -2009,21 +1834,21 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
     set! α : ℝ := (v 0 : ℝ) / (16 * r) with hα
     set! γ : ℝ := (v 1 : ℝ) / (16 * r) - α * ar with hγ
     set! A' : ℝ → ℂ := fun y => (Real.fourierChar (α * y) : ℂ) * Ga y with hA'
-    have hA'm : Measurable A' :=
+    have! hA'm : Measurable A' :=
       (hchm.measurable.comp (measurable_const.mul measurable_id)).mul hGam
-    have hA'n : ∀ y, ‖A' y‖ = ‖Ga y‖ := fun y => by simp [hA']
-    have hA'1 : Integrable A' := hGa1.mono hA'm.aestronglyMeasurable
+    have! hA'n : ∀ y, ‖A' y‖ = ‖Ga y‖ := fun y => by simp [hA']
+    have! hA'1 : Integrable A' := hGa1.mono hA'm.aestronglyMeasurable
       (Filter.Eventually.of_forall fun y => (hA'n y).le)
-    have hA'2 : MemLp A' 2 := hGa2.of_le hA'm.aestronglyMeasurable
+    have! hA'2 : MemLp A' 2 := hGa2.of_le hA'm.aestronglyMeasurable
       (Filter.Eventually.of_forall fun y => (hA'n y).le)
-    have hA's : ∀ y, A' y ≠ 0 → y ∈ I := fun y hy => hGas y (by
+    have! hA's : ∀ y, A' y ≠ 0 → y ∈ I := fun y hy => hGas y (by
       intro h; apply hy; simp [hA', h])
-    have hΨe : ∀ z : ℝ × ℝ, Ψ v z = (Real.fourierChar (-(α * c₀)) : ℂ) *
+    have! hΨe : ∀ z : ℝ × ℝ, Ψ v z = (Real.fourierChar (-(α * c₀)) : ℂ) *
         (A' (z.1 + ar * z.2) * Gb (z.1 + br * z.2) *
           ((Real.fourierChar (γ * z.2) : ℂ) * Q z.2)) := by
       intro z
       simp only [hΨ, hE, hA']
-      have hph : (Real.fourierChar ((v 0 : ℝ) * ((z.1 - c₀) / r / 16) +
+      have! hph : (Real.fourierChar ((v 0 : ℝ) * ((z.1 - c₀) / r / 16) +
           (v 1 : ℝ) * (z.2 / r / 16)) : ℂ) =
           (Real.fourierChar (-(α * c₀)) : ℂ) * (Real.fourierChar (α * (z.1 + ar * z.2)) : ℂ) *
             (Real.fourierChar (γ * z.2) : ℂ) := by
@@ -2034,19 +1859,19 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
       rw [hph]; ring
     simp_rw [hΨe]
     rw [integral_const_mul, norm_mul, Circle.norm_coe, one_mul]
-    have h := separated_term_bound hA'm hGbm hA'1 hA'2 hGb1 hGb2 hr hA's hGbs hab1 hQm hQ1
+    have! h := separated_term_bound hA'm hGbm hA'1 hA'2 hGb1 hGb2 hr hA's hGbs hab1 hQm hQ1
       hζi hζ1 hM γ
-    have hn : ∫ x, ‖A' x‖ ^ 2 = ∫ x, ‖Ga x‖ ^ 2 := by simp_rw [hA'n]
+    have! hn : ∫ x, ‖A' x‖ ^ 2 = ∫ x, ‖Ga x‖ ^ 2 := by simp_rw [hA'n]
     rw [hn] at h
     exact h
-  have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM 0)
-  have hC0 : 0 ≤ ∑' v, ‖c v‖ := tsum_nonneg fun _ => norm_nonneg _
-  have hK0 : 0 ≤ r * M * Sa * Sb := by positivity
-  have hsum2 : Summable (fun v => ‖c v * ∫ z, Ψ v z‖) :=
+  have! hM0 : 0 ≤ M := (norm_nonneg _).trans (hM 0)
+  have! hC0 : 0 ≤ ∑' v, ‖c v‖ := tsum_nonneg fun _ => norm_nonneg _
+  have! hK0 : 0 ≤ r * M * Sa * Sb := by positivity
+  have! hsum2 : Summable (fun v => ‖c v * ∫ z, Ψ v z‖) :=
     Summable.of_nonneg_of_le (fun _ => norm_nonneg _)
       (fun v => by rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hterm v) (norm_nonneg _))
       (hcs.mul_right _)
-  have hbound : ‖∑' v, c v * ∫ z, Ψ v z‖ ≤ kernelFourierConst κ * (r * M * Sa * Sb) := by
+  have! hbound : ‖∑' v, c v * ∫ z, Ψ v z‖ ≤ kernelFourierConst κ * (r * M * Sa * Sb) := by
     calc ‖∑' v, c v * ∫ z, Ψ v z‖ ≤ ∑' v, ‖c v * ∫ z, Ψ v z‖ := norm_tsum_le_tsum_norm hsum2
       _ ≤ ∑' v, ‖c v‖ * (r * M * Sa * Sb) :=
           hsum2.tsum_le_tsum (fun v => by
@@ -2055,12 +1880,12 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
       _ = (∑' v, ‖c v‖) * (r * M * Sa * Sb) := tsum_mul_right
       _ ≤ _ := mul_le_mul_of_nonneg_right hct hK0
   rw [hint, norm_mul, norm_pow, norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr]
-  have hSa' : Real.sqrt (r⁻¹ * ∫ x in I, ‖Fa x‖ ^ 2) = Real.sqrt r⁻¹ * Sa := by
+  have! hSa' : Real.sqrt (r⁻¹ * ∫ x in I, ‖Fa x‖ ^ 2) = Real.sqrt r⁻¹ * Sa := by
     rw [Real.sqrt_mul (inv_nonneg.mpr hr.le), hSa, hGa, hsq]
-  have hSb' : Real.sqrt (r⁻¹ * ∫ x in I, ‖Fb x‖ ^ 2) = Real.sqrt r⁻¹ * Sb := by
+  have! hSb' : Real.sqrt (r⁻¹ * ∫ x in I, ‖Fb x‖ ^ 2) = Real.sqrt r⁻¹ * Sb := by
     rw [Real.sqrt_mul (inv_nonneg.mpr hr.le), hSb, hGb, hsq]
   rw [hSa', hSb']
-  have hrr : Real.sqrt r⁻¹ * Real.sqrt r⁻¹ = r⁻¹ := Real.mul_self_sqrt (inv_nonneg.mpr hr.le)
+  have! hrr : Real.sqrt r⁻¹ * Real.sqrt r⁻¹ = r⁻¹ := Real.mul_self_sqrt (inv_nonneg.mpr hr.le)
   calc r⁻¹ ^ 2 * ‖∑' v, c v * ∫ z, Ψ v z‖ ≤
       r⁻¹ ^ 2 * (kernelFourierConst κ * (r * M * Sa * Sb)) :=
         mul_le_mul_of_nonneg_left hbound (by positivity)
@@ -2071,65 +1896,6 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
         field_simp
 
 /-! ### The separated phase (lem:separation, line 1411) -/
-
-theorem inner_single_realMatrixOperator {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (i j : Fin n) :
-    inner ℝ (EuclideanSpace.single i (1 : ℝ)) (realMatrixOperator A (EuclideanSpace.single j 1)) =
-      A i j := by
-  rw [EuclideanSpace.inner_single_left]
-  simp [realMatrixOperator, Matrix.toEuclideanLin, Matrix.mulVec, dotProduct, Pi.single_apply]
-
-/-- A rational matrix acting as an orthogonal projection is symmetric. -/
-theorem isSymm_of_realMatrixOperator_starProjection {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℚ}
-    {U : Submodule ℝ (EuclideanSpace ℝ (Fin n))} [U.HasOrthogonalProjection]
-    (h : realMatrixOperator (Q.map (fun q => (q : ℝ))) = U.starProjection) : Q.IsSymm := by
-  apply Matrix.IsSymm.ext
-  intro i j
-  have e1 := inner_single_realMatrixOperator (Q.map (fun q => (q : ℝ))) i j
-  have e2 := inner_single_realMatrixOperator (Q.map (fun q => (q : ℝ))) j i
-  rw [h] at e1 e2
-  rw [← Submodule.inner_starProjection_left_eq_right, real_inner_comm] at e1
-  have := e2.symm.trans e1
-  simp only [Matrix.map_apply] at this
-  exact_mod_cast this
-
-theorem inner_eq_sum_euclidean {n : ℕ} (x y : EuclideanSpace ℝ (Fin n)) :
-    inner ℝ x y = ∑ k, x k * y k := by
-  rw [PiLp.inner_apply]; apply Finset.sum_congr rfl; intro k _
-  rw [real_inner_eq_re_inner, RCLike.inner_apply]; simp [mul_comm]
-
-theorem one_sub_map_cast {n : ℕ} (Q : Matrix (Fin n) (Fin n) ℚ) :
-    (1 - Q).map (fun q => (q : ℝ)) = 1 - Q.map (fun q => (q : ℝ)) := by
-  ext i j; simp [Matrix.one_apply]; split_ifs <;> simp
-
-/-- The isotropy of the fast subspace as a matrix identity. -/
-theorem isotropy_matrix_of_starProjection {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℚ}
-    {M : Matrix (Fin n) (Fin n) ℝ} {U : Submodule ℝ (EuclideanSpace ℝ (Fin n))}
-    [U.HasOrthogonalProjection]
-    (hP : realMatrixOperator ((1 - Q).map (fun q => (q : ℝ))) = U.starProjection)
-    (hiso : ∀ x ∈ U, ∀ y ∈ U, inner ℝ y (realMatrixOperator M x) = 0) :
-    (1 - Q.map (fun q => (q : ℝ))).transpose * M * (1 - Q.map (fun q => (q : ℝ))) = 0 := by
-  have hPm := one_sub_map_cast Q
-  set P := 1 - Q.map (fun q => (q : ℝ)) with hPdef
-  rw [hPm] at hP
-  have hcol (j : Fin n) : realMatrixOperator P (EuclideanSpace.single j 1) ∈ U := by
-    rw [hP]; exact Submodule.starProjection_apply_mem U _
-  have hcolv (j k : Fin n) : (realMatrixOperator P (EuclideanSpace.single j 1)) k = P k j := by
-    simp [realMatrixOperator, Matrix.toEuclideanLin, Matrix.mulVec, dotProduct, Pi.single_apply]
-  ext i j
-  have h0 := hiso _ (hcol j) _ (hcol i)
-  rw [inner_eq_sum_euclidean] at h0
-  simp only [realMatrixOperator_apply, hcolv] at h0
-  simp only [Matrix.zero_apply]
-  rw [← h0]
-  simp only [Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_mul]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl; intro k _
-  have hcol' : P.mulVec (EuclideanSpace.single j (1 : ℝ)).ofLp = fun l => P l j := by
-    funext l; simp [Matrix.mulVec, dotProduct]
-  rw [hcol']
-  simp only [Matrix.mulVec, dotProduct, Finset.mul_sum]
-  apply Finset.sum_congr rfl; intro l _
-  ring
 
 /-- A one-variable chart regarded as a chart in one real variable. -/
 noncomputable def oneVariableChart {d : ℕ} (A : QuadraticChartData d) :
@@ -2160,133 +1926,6 @@ theorem oneVariableChart_complexity {d c₀ : ℕ} {H : ℝ} {A : QuadraticChart
   height := hA.height
   support := hA.support
   derivative := hA.derivative
-
-/-- The Fourier transform on `ℝ¹` of a function of the single coordinate. -/
-theorem fourier_euclidean_one (g : ℝ → ℂ) (ξ : EuclideanSpace ℝ (Fin 1)) :
-    𝓕 (fun z : EuclideanSpace ℝ (Fin 1) => g (z.ofLp 0)) ξ =
-      ∫ u, (Real.fourierChar (-(u * ξ.ofLp 0)) : ℂ) * g u := by
-  rw [Real.fourier_eq]
-  have hmp := (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin 1)).trans
-    (volume_preserving_funUnique (Fin 1) ℝ)
-  have h := hmp.integral_comp' (fun u : ℝ => (Real.fourierChar (-(u * ξ.ofLp 0)) : ℂ) * g u)
-  rw [← h]
-  congr 1; funext z
-  have hin : inner ℝ z ξ = z.ofLp 0 * ξ.ofLp 0 := by
-    rw [PiLp.inner_apply, Fin.sum_univ_one]; simp [mul_comm]
-  simp only [Circle.smul_def, smul_eq_mul, hin]
-  rfl
-
-theorem quadForm_entry {d : ℕ} (V : Matrix (Fin d) (Fin 1) ℝ) (M : Matrix (Fin d) (Fin d) ℝ) :
-    (V.transpose * M * V) 0 0 = ∑ i, ∑ j, V i 0 * M i j * V j 0 := by
-  simp only [Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_mul]
-  rw [Finset.sum_comm]
-
-/-- In one real variable the effective quadratic of lem:weyl is a single quadratic form. -/
-theorem effectiveReturnQuadratic_one {d : ℕ} (C : Matrix (Fin d) (Fin d) ℝ)
-    (Λ : Matrix (Fin 1) (Fin 1) ℝ) (V : Matrix (Fin d) (Fin 1) ℝ)
-    (Qr : Matrix (Fin d) (Fin d) ℝ) :
-    effectiveReturnQuadratic C Λ V ((1 - Qr) * V) (Qr * V) 0 0 =
-      Λ 0 0 + ∑ i, ∑ j, V i 0 *
-        (((1 / 2 : ℝ) • realSymmetricPart C + (1 - Qr).transpose * realSkewPart C * Qr) i j) *
-          V j 0 := by
-  have h1 : realSymmetricPart (((1 - Qr) * V).transpose * realSkewPart C * (Qr * V)) 0 0 =
-      (V.transpose * ((1 - Qr).transpose * realSkewPart C * Qr) * V) 0 0 := by
-    have e : ((1 - Qr) * V).transpose * realSkewPart C * (Qr * V) =
-        V.transpose * ((1 - Qr).transpose * realSkewPart C * Qr) * V := by
-      rw [Matrix.transpose_mul]; simp only [Matrix.mul_assoc]
-    rw [e]
-    simp only [realSymmetricPart, Matrix.smul_apply, Matrix.add_apply, Matrix.transpose_apply,
-      smul_eq_mul]
-    ring
-  unfold effectiveReturnQuadratic
-  rw [Matrix.add_apply, Matrix.add_apply, h1, Matrix.smul_apply, smul_eq_mul, quadForm_entry,
-    quadForm_entry]
-  simp only [Finset.mul_sum]
-  rw [add_assoc, ← Finset.sum_add_distrib]
-  congr 1
-  apply Finset.sum_congr rfl; intro i _
-  rw [← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl; intro j _
-  simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
-  ring
-
-theorem abs_rat_le_of_height {q : ℚ} {B : ℝ} (h : (rationalHeight q : ℝ) ≤ B) :
-    |(q : ℝ)| ≤ B := (abs_rat_le_rationalHeight q).trans h
-
-/-- Height of the separated phase matrix: quasipolynomial in the heights of `C` and `Q`. -/
-theorem separatedPhaseMatrix_height {d : ℕ} {H B : ℝ} (hH : 1 ≤ H) (hB : 1 ≤ B)
-    (C Q : Matrix (Fin d) (Fin d) ℚ) (hC : ∀ i j, (rationalHeight (C i j) : ℝ) ≤ H)
-    (hQ : ∀ i j, (rationalHeight (Q i j) : ℝ) ≤ B) (i j : Fin d) :
-    (rationalHeight (separatedPhaseMatrix C Q i j) : ℝ) ≤
-      4 * H ^ (d ^ 2) * (B ^ (d ^ 2)) ^ 2 * (H + (d : ℝ) ^ 2 * ((1 + B) * H * B) + 1) := by
-  obtain ⟨P, Z, hP, hPH, hZ⟩ := chart_matrix_clear_denominators (by linarith) C (fun i j => hC i j)
-  obtain ⟨q, W, hq, hqB, hW⟩ := chart_matrix_clear_denominators (by linarith) Q (fun i j => hQ i j)
-  have! hZq : ∀ k l, (Z k l : ℚ) = (P : ℚ) * C k l := fun k l => by
-    have! this := hZ k l; exact_mod_cast this
-  have! hWq : ∀ k l, (W k l : ℚ) = (q : ℚ) * Q k l := fun k l => by
-    have! this := hW k l; exact_mod_cast this
-  have! hint : ∃ z : ℤ, ((4 * P * q ^ 2 : ℕ) : ℚ) * separatedPhaseMatrix C Q i j = z := by
-    refine ⟨(q : ℤ) ^ 2 * (Z i j + Z j i) + ∑ l, ∑ k,
-      2 * ((if k = i then (q : ℤ) else 0) - W k i) * (Z k l - Z l k) * W l j, ?_⟩
-    simp only [separatedPhaseMatrix, Matrix.add_apply, Matrix.smul_apply, Matrix.mul_apply,
-      Matrix.transpose_apply, Matrix.sub_apply, Matrix.one_apply, smul_eq_mul]
-    push_cast
-    simp only [hZq, hWq]
-    rw [mul_add]
-    congr 1
-    · ring
-    · rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl; intro l _
-      rw [Finset.sum_mul, Finset.mul_sum]
-      apply Finset.sum_congr rfl; intro k _
-      split_ifs <;> ring
-  have! hbound : |((separatedPhaseMatrix C Q i j : ℚ) : ℝ)| ≤
-      H / 2 + (d : ℝ) ^ 2 * ((1 + B) * H * B) := by
-    have! hCa : ∀ k l, |(C k l : ℝ)| ≤ H := fun k l => abs_rat_le_of_height (hC k l)
-    have! hQa : ∀ k l, |(Q k l : ℝ)| ≤ B := fun k l => abs_rat_le_of_height (hQ k l)
-    have! hcast := congrFun (congrFun (separatedPhaseMatrix_cast C Q) i) j
-    simp only [Matrix.map_apply] at hcast
-    rw [hcast]
-    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.mul_apply, Matrix.transpose_apply,
-      realSymmetricPart, realSkewPart, Matrix.sub_apply, Matrix.one_apply, Matrix.map_apply,
-      smul_eq_mul]
-    refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
-    · rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2), abs_mul,
-        abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
-      have! this := abs_add_le (C i j : ℝ) (C j i)
-      nlinarith only [hCa i j, hCa j i, this]
-    · refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-      calc ∑ l, |(∑ k, ((if k = i then (1 : ℝ) else 0) - (Q k i : ℝ)) *
-            (1 / 2 * ((C k l : ℝ) - C l k))) * (Q l j : ℝ)| ≤
-          ∑ _l : Fin d, ∑ _k : Fin d, (1 + B) * H * B := by
-            apply Finset.sum_le_sum; intro l _
-            rw [abs_mul]
-            have! hk : ∀ k : Fin d, |((if k = i then (1 : ℝ) else 0) - (Q k i : ℝ)) *
-                (1 / 2 * ((C k l : ℝ) - C l k))| ≤ (1 + B) * H := by
-              intro k
-              rw [abs_mul]
-              have! h1 : |(if k = i then (1 : ℝ) else 0) - (Q k i : ℝ)| ≤ 1 + B := by
-                refine (abs_sub _ _).trans (add_le_add ?_ (hQa k i))
-                split_ifs <;> simp
-              have! h2 : |1 / 2 * ((C k l : ℝ) - C l k)| ≤ H := by
-                rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
-                have! this := abs_sub (C k l : ℝ) (C l k)
-                linarith [hCa k l, hCa l k]
-              exact mul_le_mul h1 h2 (abs_nonneg _) (by linarith)
-            calc _ ≤ (∑ _k : Fin d, (1 + B) * H) * B :=
-                  mul_le_mul ((Finset.abs_sum_le_sum_abs _ _).trans
-                    (Finset.sum_le_sum fun k _ => hk k)) (hQa l j) (abs_nonneg _)
-                    (Finset.sum_nonneg fun _ _ => by positivity)
-              _ = _ := by rw [Finset.sum_mul]
-        _ = (d : ℝ) ^ 2 * ((1 + B) * H * B) := by simp [Finset.card_univ]; ring
-  have! hD : 0 < 4 * P * q ^ 2 := by positivity
-  have! h := rationalHeight_le_of_mul_int (separatedPhaseMatrix C Q i j) hD hint
-  refine h.trans ?_
-  push_cast
-  have hP' : (P : ℝ) ≤ H ^ (d ^ 2) := hPH
-  have hq' : (q : ℝ) ≤ B ^ (d ^ 2) := hqB
-  gcongr
-  linarith
 
 /-- Blueprint lem:separation, eq:separated-phase (line 1411): if the Fourier supremum
 `A_r` of a time chart is at least `δ`, then on the scale-`r` window
@@ -2336,7 +1975,7 @@ theorem separatedPhase (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 0 ≤ R) :
   intro d H δ r A hA hr ζ hζm hζ hζL hζs hδ hsup X
   -- the chart `Q(r·)` in one real variable
   set! A' := oneVariableChart (dilateQuadraticChart r A) with hA'
-  have hA'c : MultivariableQuadraticChartComplexity c₀ H A' :=
+  have! hA'c : MultivariableQuadraticChartComplexity c₀ H A' :=
     oneVariableChart_complexity (dilateQuadraticChart_complexity hA r)
   set! θw : (Fin 1 → ℝ) → ℂ := fun z => ζ (z 0) with hθw
   have! hθm : Measurable θw := hζm.comp (measurable_pi_apply 0)
@@ -2371,13 +2010,13 @@ theorem separatedPhase (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 0 ≤ R) :
   have! hX3 : 3 ≤ X := by simp only [X]; linarith only [hlogH, hlogδ]
   have! hX1 : 1 ≤ X := by linarith only [hlogH, hlogδ]
   have! hXD : 1 ≤ (Dw : ℝ) * X ^ Dw := by
-    have hdegree : (1 : ℝ) ≤ Dw := by exact_mod_cast hDw
+    have! hdegree : (1 : ℝ) ≤ Dw := by exact_mod_cast hDw
     exact one_le_mul_of_one_le_of_one_le hdegree (one_le_pow₀ hX1)
   have! hB2 : 2 ≤ B := by
     have! this : Real.exp 1 ≤ B := Real.exp_le_exp.mpr hXD
     linarith [Real.add_one_le_exp (1 : ℝ)]
   have! hQs : Q.IsSymm := isSymm_of_realMatrixOperator_starProjection hQU
-  have hiso' := isotropy_matrix_of_starProjection hPU hiso
+  have! hiso' := isotropy_matrix_of_starProjection hPU hiso
   obtain ⟨ι, hι, σ, hcard, hσ, hrest⟩ := hsplit (d := d) H B hA.lower hA.dimension hB2
     A.matrix Q (fun i j => hA.height i j) hQs hQh hiso'
   obtain ⟨a, hexp, hsumm, htot, hJ⟩ := hrest A' rfl hA'c hVs
@@ -2421,7 +2060,7 @@ theorem separatedPhase (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 0 ≤ R) :
   · have! h := realMatrix_abs_entry_le_norm Λe 0 0
     rw [hΛ00, abs_mul, abs_of_nonneg (by positivity)] at h
     rw [mul_comm]
-    have hΛ' := hΛ
+    have! hΛ' := hΛ
     rw [one_sub_map_cast] at hΛ'
     refine (h.trans hΛ').trans (exp_poly_le hX1 hDm3 (by
       rw [hDm]; push_cast
@@ -2433,7 +2072,7 @@ theorem separatedPhase (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 0 ≤ R) :
       simp only [hz, abs_div, abs_of_pos hr]
       rw [div_le_iff₀ hr]; linarith
     have! h := hexp z hzR
-    have e1 : ∀ p, dotProduct (fun i => (σ p i : ℝ)) (A'.horizontal.mulVec z) =
+    have! e1 : ∀ p, dotProduct (fun i => (σ p i : ℝ)) (A'.horizontal.mulVec z) =
         (∑ i, (σ p i : ℝ) * A.horizontal i) * t := fun p => by
       simp only [dotProduct, Matrix.mulVec, hA', oneVariableChart, dilateQuadraticChart, hz,
         Fin.sum_univ_one, Finset.sum_mul]
@@ -2444,7 +2083,7 @@ theorem separatedPhase (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 0 ≤ R) :
       rw [hΛ00]
       simp only [hA', oneVariableChart, dilateQuadraticChart]
       field_simp
-    have e3 : multivariableQuadraticChartAtom A' z = quadraticChartAtom A t := by
+    have! e3 : multivariableQuadraticChartAtom A' z = quadraticChartAtom A t := by
       rw [hA', oneVariableChart_atom, dilateQuadraticChart_atom]
       congr 1; simp only [hz]; field_simp
     simp_rw [e1] at h
@@ -2588,21 +2227,21 @@ theorem chirpedKernelRescale_line_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr 
     · have gh : GeomBound h t (kernelDerivSum κ m) 1 m := fun i hi => by
         rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, one_pow, mul_one]
         exact (kernelUnitRescale_line_le hr hw i 1 x t).trans (kernelDerivBound_le_sum κ hi)
-      have gs : GeomBound (fun s : ℝ => s) t 5 1 m := GeomBound.id_real t ht (by norm_num) m
-      have gss : GeomBound (fun s : ℝ => s * s) t (5 * 5) (1 + 1) m :=
+      have! gs : GeomBound (fun s : ℝ => s) t 5 1 m := GeomBound.id_real t ht (by norm_num) m
+      have! gss : GeomBound (fun s : ℝ => s * s) t (5 * 5) (1 + 1) m :=
         GeomBound.mul contDiff_id contDiff_id (by norm_num) gs gs
-      have gc : GeomBound (fun _ : ℝ => Λ) t ‖Λ‖ 0 m := GeomBound.const Λ t le_rfl m
-      have gφ : GeomBound (fun s : ℝ => Λ * (s * s)) t (‖Λ‖ * (5 * 5)) (0 + (1 + 1)) m :=
+      have! gc : GeomBound (fun _ : ℝ => Λ) t ‖Λ‖ 0 m := GeomBound.const Λ t le_rfl m
+      have! gφ : GeomBound (fun s : ℝ => Λ * (s * s)) t (‖Λ‖ * (5 * 5)) (0 + (1 + 1)) m :=
         GeomBound.mul contDiff_const (contDiff_id.mul contDiff_id) le_rfl gc gss
-      have gφ' : GeomBound (fun s : ℝ => Λ * s ^ 2) t (|Λ| * 25) 2 m := by
-        have e : (fun s : ℝ => Λ * s ^ 2) = fun s => Λ * (s * s) := by funext s; ring
+      have! gφ' : GeomBound (fun s : ℝ => Λ * s ^ 2) t (|Λ| * 25) 2 m := by
+        have! e : (fun s : ℝ => Λ * s ^ 2) = fun s => Λ * (s * s) := by funext s; ring
         rw [e]
-        have e2 : ‖Λ‖ * (5 * 5) = |Λ| * 25 := by rw [Real.norm_eq_abs]; norm_num
-        have e3 : (0 : ℝ) + (1 + 1) = 2 := by norm_num
+        have! e2 : ‖Λ‖ * (5 * 5) = |Λ| * 25 := by rw [Real.norm_eq_abs]; norm_num
+        have! e3 : (0 : ℝ) + (1 + 1) = 2 := by norm_num
         rw [e2, e3] at gφ
         exact gφ
-      have ge := GeomBound.fourierChar hφs (by norm_num : (0 : ℝ) ≤ 2) gφ'
-      have gp := GeomBound.mul hhs (chart_fourierChar_smooth.comp hφs) (by norm_num) gh ge
+      have! ge := GeomBound.fourierChar hφs (by norm_num : (0 : ℝ) ≤ 2) gφ'
+      have! gp := GeomBound.mul hhs (chart_fourierChar_smooth.comp hφs) (by norm_num) gh ge
       have! hb := gp m le_rfl
       rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv] at hb
       refine hb.trans (le_of_eq ?_)
@@ -2707,8 +2346,8 @@ theorem kernel_product_approx {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r
       w (x, t) * (Real.fourierChar (Λ * (t / r) ^ 2) : ℂ) := by
     simp only [chirpedKernelRescale, kernelUnitRescale, hu, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one]
-    have e1 : c₀ + r * ((x - c₀) / r) = x := by field_simp; ring
-    have e2 : r * (t / r) = t := by field_simp
+    have! e1 : c₀ + r * ((x - c₀) / r) = x := by field_simp; ring
+    have! e2 : r * (t / r) = t := by field_simp
     rw [← hc₀, e1, e2]
   have! hWsum := hWexp u hu8
   rw [hFu] at hWsum
@@ -2720,7 +2359,7 @@ theorem kernel_product_approx {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r
   have! hnP : ∀ p, ‖eP p‖ = ‖a p‖ := fun p => by simp [heP]
   have! hnW : ∀ v, ‖eW v‖ = ‖cW v‖ := fun v => by simp [heW]
   have! hPs : Summable (fun p => ‖eP p‖) := by simp_rw [hnP]; exact ha
-  have hWs' : Summable (fun v => ‖eW v‖) := by simp_rw [hnW]; exact hWs
+  have! hWs' : Summable (fun v => ‖eW v‖) := by simp_rw [hnW]; exact hWs
   set! P := ∑' p, eP p with hPdef
   set! W := ∑' v, eW v with hWdef
   have! hchi : (Real.fourierChar (Λ * (t / r) ^ 2) : ℂ) *
@@ -2753,7 +2392,7 @@ theorem kernel_product_approx {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r
       intro h; exact hp (Finset.mem_product.mpr ⟨Finset.mem_univ _, h⟩)
     obtain ⟨h1, h2⟩ := not_mem_frequencyBox hp2
     rw [hnP]
-    have h2' : (2 : ℝ) ^ K₁ ≤ 1 + frequencyLength p.2 := by exact_mod_cast h2
+    have! h2' : (2 : ℝ) ^ K₁ ≤ 1 + frequencyLength p.2 := by exact_mod_cast h2
     simp [h1, h2']
   have! htailW : ‖W - ∑ v ∈ V, eW v‖ ≤ chirpTailConst κ Λ / 2 ^ K₂ := by
     have! hA3 : 0 ≤ 4 ^ 2 * (16 ^ 3 * A 3) := by
@@ -2769,7 +2408,7 @@ theorem kernel_product_approx {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r
       fun v hv => ?_).trans (htb.trans (le_of_eq ?_))
     · obtain ⟨h1, h2⟩ := not_mem_frequencyBox hv
       rw [hnW]
-      have h2' : (2 : ℝ) ^ K₂ ≤ 1 + frequencyLength v := by exact_mod_cast h2
+      have! h2' : (2 : ℝ) ^ K₂ ≤ 1 + frequencyLength v := by exact_mod_cast h2
       simp [h1, h2']
     · have! hneg : ((2 : ℕ) : ℝ) - (3 : ℕ) = -1 := by norm_num
       rw [hneg, Real.rpow_neg_one, Real.rpow_neg_one, chirpTailConst, hA]
@@ -2935,81 +2574,6 @@ theorem qp_power_bound {W X : ℝ} {k cW e : ℕ} (hW1 : 1 ≤ W)
   rw [h2]
   exact exp_poly_le hX1 (by omega) (by push_cast; linarith)
 
-theorem approx_budget_K₁ {s0 EJ ε E1 Cκ : ℝ} {K : ℕ} (hs0 : 0 ≤ s0) (hEJ1 : 1 ≤ EJ)
-    (hε : 0 < ε) (hε' : 1 ≤ ε⁻¹) (hE11 : 1 ≤ E1) (hC : 5 * (4 * s0 + 1) ≤ Cκ)
-    (hK : (2 : ℝ) ^ K ≤ 2 * (4 * s0 * EJ / ε + 1)) :
-    2 * (2 : ℝ) ^ K + 1 ≤ Cκ * E1 * EJ * ε⁻¹ := by
-  have hEε : 1 ≤ EJ * ε⁻¹ := one_le_mul_of_one_le_of_one_le hEJ1 hε'
-  have e1 : 4 * s0 * EJ / ε = 4 * s0 * (EJ * ε⁻¹) := by rw [div_eq_mul_inv]; ring
-  rw [e1] at hK
-  have h1 : 2 * (2 : ℝ) ^ K + 1 ≤ 5 * (4 * s0 + 1) * (EJ * ε⁻¹) := by nlinarith only [hs0, hK, hEε]
-  have h2 : 5 * (4 * s0 + 1) ≤ Cκ * E1 := by nlinarith only [hs0, hE11, hC]
-  calc 2 * (2 : ℝ) ^ K + 1 ≤ 5 * (4 * s0 + 1) * (EJ * ε⁻¹) := h1
-    _ ≤ Cκ * E1 * (EJ * ε⁻¹) := mul_le_mul_of_nonneg_right h2 (by positivity)
-    _ = Cκ * E1 * EJ * ε⁻¹ := by ring
-
-theorem approx_budget_K₂ {A Ct L ε E1 EJ Cκ : ℝ} {K : ℕ} (hA : A ≤ E1)
-    (hCt : 0 ≤ Ct) (hL1 : 1 ≤ L) (hL : L ≤ 2 * E1) (hε : 0 < ε) (hε' : 1 ≤ ε⁻¹)
-    (hE11 : 1 ≤ E1) (hEJ1 : 1 ≤ EJ) (hC : 5 * (16 * Ct + 1) ≤ Cκ)
-    (hK : (2 : ℝ) ^ K ≤ 2 * (2 * A * (Ct * L ^ 3) / ε + 1)) :
-    2 * (2 : ℝ) ^ K + 1 ≤ (Cκ * E1 * EJ * ε⁻¹) ^ 4 := by
-  have hL3 : L ^ 3 ≤ (2 * E1) ^ 3 := pow_le_pow_left₀ (by linarith) hL 3
-  have e1 : 2 * A * (Ct * L ^ 3) / ε = 2 * A * (Ct * L ^ 3) * ε⁻¹ := div_eq_mul_inv _ _
-  have h1 : 2 * A * (Ct * L ^ 3) ≤ 16 * Ct * E1 ^ 4 := by
-    have : A * L ^ 3 ≤ E1 * (2 * E1) ^ 3 := mul_le_mul hA hL3 (by positivity) (by linarith)
-    nlinarith only [hCt, this]
-  have hE4 : 1 ≤ E1 ^ 4 := one_le_pow₀ hE11
-  have h2 : 2 * (2 : ℝ) ^ K + 1 ≤ 5 * (16 * Ct + 1) * (E1 ^ 4 * ε⁻¹) := by
-    rw [e1] at hK
-    have : 2 * A * (Ct * L ^ 3) * ε⁻¹ ≤ 16 * Ct * E1 ^ 4 * ε⁻¹ :=
-      mul_le_mul_of_nonneg_right h1 (by positivity)
-    have : 1 ≤ E1 ^ 4 * ε⁻¹ := one_le_mul_of_one_le_of_one_le hE4 hε'
-    nlinarith only [hCt, hε', hK, h1, this]
-  refine h2.trans ?_
-  have hCκ1 : 1 ≤ Cκ := by linarith
-  have hb : 5 * (16 * Ct + 1) * (E1 ^ 4 * ε⁻¹) ≤ Cκ ^ 4 * E1 ^ 4 * EJ ^ 4 * ε⁻¹ ^ 4 := by
-    have h3 : 5 * (16 * Ct + 1) ≤ Cκ ^ 4 := hC.trans (le_self_pow₀ hCκ1 (by norm_num))
-    have h4 : ε⁻¹ ≤ ε⁻¹ ^ 4 := le_self_pow₀ hε' (by norm_num)
-    have h5 : 1 ≤ EJ ^ 4 := one_le_pow₀ hEJ1
-    calc 5 * (16 * Ct + 1) * (E1 ^ 4 * ε⁻¹) ≤ Cκ ^ 4 * (E1 ^ 4 * ε⁻¹ ^ 4) := by
-          gcongr
-      _ ≤ Cκ ^ 4 * (E1 ^ 4 * ε⁻¹ ^ 4) * EJ ^ 4 :=
-          le_mul_of_one_le_right (by positivity) h5
-      _ = _ := by ring
-  rw [mul_pow, mul_pow, mul_pow]; linarith
-
-theorem approx_budget_mass {Cc L E1 EJ ε Cκ : ℝ} (hCc : 0 ≤ Cc) (hL1 : 1 ≤ L)
-    (hL : L ≤ 2 * E1) (hε' : 1 ≤ ε⁻¹) (hE11 : 1 ≤ E1) (hEJ1 : 1 ≤ EJ) (hC : 8 * Cc ≤ Cκ)
-    (hCκ1 : 1 ≤ Cκ) :
-    E1 * (Cc * L ^ 3) ≤ (Cκ * E1 * EJ * ε⁻¹) ^ 4 := by
-  have hL3 : L ^ 3 ≤ (2 * E1) ^ 3 := pow_le_pow_left₀ (by linarith) hL 3
-  have h1 : E1 * (Cc * L ^ 3) ≤ 8 * Cc * E1 ^ 4 := by
-    have := mul_le_mul_of_nonneg_left hL3 (mul_nonneg (by linarith : (0:ℝ) ≤ E1) hCc)
-    nlinarith
-  refine h1.trans ?_
-  have h3 : 8 * Cc ≤ Cκ ^ 4 := hC.trans (le_self_pow₀ hCκ1 (by norm_num))
-  have h5 : 1 ≤ EJ ^ 4 * ε⁻¹ ^ 4 := one_le_mul_of_one_le_of_one_le (one_le_pow₀ hEJ1)
-    (one_le_pow₀ hε')
-  rw [mul_pow, mul_pow, mul_pow]
-  calc 8 * Cc * E1 ^ 4 ≤ Cκ ^ 4 * E1 ^ 4 := by gcongr
-    _ ≤ Cκ ^ 4 * E1 ^ 4 * (EJ ^ 4 * ε⁻¹ ^ 4) := le_mul_of_one_le_right (by positivity) h5
-    _ = _ := by ring
-
-theorem phase_split_sum {α' β' : Type*} (S : Finset α') (V : Finset β') (f : α' → β' → ℂ)
-    (φ c α β : α' → β' → ℝ) (ya yb : ℝ)
-    (h : ∀ p v, φ p v = c p v + α p v * ya + β p v * yb) :
-    ∑ p ∈ S, ∑ v ∈ V, f p v * (Real.fourierChar (φ p v) : ℂ) =
-      ∑ ν : ↥S × ↥V, f ν.1.1 ν.2.1 * (Real.fourierChar (c ν.1.1 ν.2.1) : ℂ) *
-        (Real.fourierChar (α ν.1.1 ν.2.1 * ya) : ℂ) *
-        (Real.fourierChar (β ν.1.1 ν.2.1 * yb) : ℂ) := by
-  rw [Fintype.sum_prod_type, ← Finset.sum_coe_sort S]
-  apply Finset.sum_congr rfl; intro p _
-  rw [← Finset.sum_coe_sort V]
-  apply Finset.sum_congr rfl; intro v _
-  rw [h, mul_assoc, mul_assoc, ← Circle.coe_mul, ← Circle.coe_mul,
-    ← AddChar.map_add_eq_mul, ← AddChar.map_add_eq_mul]
-  congr 3; ring
-
 /-- Blueprint lem:separation, line 1411: if `A_r ≥ δ`, the two-variable kernel
 `w(x,t) Q(t)` on `I × I` (with `t = (y_b - y_a)/(b - a)`, `x = y_a - a t`) has a uniform
 `ε`-approximation by a finite sum `Σ c_ν e(α_ν y_a) e(β_ν y_b)` of products of bounded
@@ -3053,7 +2617,7 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
   have! hlogH : 2 ≤ Real.log H := by
     rw [← Real.log_exp 2]; exact Real.log_le_log (Real.exp_pos 2) hA.lower
   have! hlogδ : 0 ≤ Real.log (max 1 δ⁻¹) := Real.log_nonneg (le_max_left _ _)
-  have hε' : 1 ≤ ε⁻¹ := one_le_inv_iff₀.mpr ⟨hε, hε1⟩
+  have! hε' : 1 ≤ ε⁻¹ := one_le_inv_iff₀.mpr ⟨hε, hε1⟩
   have! hlogε : 0 ≤ Real.log ε⁻¹ := Real.log_nonneg hε'
   have! hXpX : Xp ≤ X := by simp only [X, Xp]; linarith
   have! hXp3 : 3 ≤ Xp := by simp only [Xp]; linarith
@@ -3061,9 +2625,9 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
   have hpow (k : ℕ) : Xp ^ k ≤ X ^ k := pow_le_pow_left₀ (by linarith) hXpX k
   set! E1 := Real.exp (Dp * X ^ Dp) with hE1
   set! EJ := Real.exp (LJ * X ^ LJ) with hEJ
-  have hE1' : ∀ y, y ≤ Real.exp (Dp * Xp ^ Dp) → y ≤ E1 := fun y hy =>
+  have! hE1' : ∀ y, y ≤ Real.exp (Dp * Xp ^ Dp) → y ≤ E1 := fun y hy =>
     hy.trans (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (hpow Dp) (Nat.cast_nonneg _)))
-  have hEJ' : ∀ y, y ≤ Real.exp (LJ * Xp ^ LJ) → y ≤ EJ := fun y hy =>
+  have! hEJ' : ∀ y, y ≤ Real.exp (LJ * Xp ^ LJ) → y ≤ EJ := fun y hy =>
     hy.trans (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (hpow LJ) (Nat.cast_nonneg _)))
   have! hE11 : 1 ≤ E1 := Real.one_le_exp (by positivity)
   have! hEJ1 : 1 ≤ EJ := Real.one_le_exp (by positivity)
@@ -3122,13 +2686,17 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
     ((v 1 : ℝ) - sa * v 0) / (16 * r) + γ p with hgg
   -- the quasipolynomial base
   set! W := Cκ * E1 * EJ * ε⁻¹ with hW
+  have! hCc0 : 0 ≤ Cc := zero_le_one.trans hCc1
+  have! hCκS : 0 ≤ 5 * (4 * s0 + 1) := by positivity
+  have! hCκT : 0 ≤ 5 * (16 * Ct + 1) := by positivity
+  have! hCκC : 0 ≤ 8 * Cc := mul_nonneg (by norm_num) hCc0
   have! hCκ2 : 2 ≤ Cκ := by
     rw [hCκ]
-    have! this : 0 ≤ 5 * (4 * s0 + 1) + 5 * (16 * Ct + 1) + 8 * Cc := by positivity
-    linarith
+    exact le_add_of_nonneg_left (add_nonneg (add_nonneg hCκS hCκT) hCκC)
+  have! hCκ1 : 1 ≤ Cκ := one_le_two.trans hCκ2
   have! hW1 : 1 ≤ W := by
     rw [hW]
-    have! h1 : 1 ≤ Cκ * E1 := one_le_mul_of_one_le_of_one_le (by linarith) hE11
+    have! h1 : 1 ≤ Cκ * E1 := one_le_mul_of_one_le_of_one_le hCκ1 hE11
     have! h2 : 1 ≤ Cκ * E1 * EJ := one_le_mul_of_one_le_of_one_le h1 hEJ1
     exact one_le_mul_of_one_le_of_one_le h2 hε'
   have! he1 : 1 ≤ e := le_trans hDp (le_max_left _ _)
@@ -3153,23 +2721,25 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
   have! hdX : (d : ℝ) ≤ X := by have := hA.dimension; simp only [X]; linarith
   have! hιW : (Fintype.card ι : ℝ) ≤ W := (hE1' _ hcard).trans (by
     rw [hW]
-    have hCκ1 : 1 ≤ Cκ := one_le_two.trans hCκ2
-    have hCκ0 : 0 ≤ Cκ := zero_le_one.trans hCκ1
-    have hE10 : 0 ≤ E1 := zero_le_one.trans hE11
-    have hEJ0 : 0 ≤ EJ := zero_le_one.trans hEJ1
+    have! hCκ0 : 0 ≤ Cκ := zero_le_one.trans hCκ1
+    have! hE10 : 0 ≤ E1 := zero_le_one.trans hE11
+    have! hEJ0 : 0 ≤ EJ := zero_le_one.trans hEJ1
     exact (le_mul_of_one_le_left hE10 hCκ1).trans
       ((le_mul_of_one_le_right (mul_nonneg hCκ0 hE10) hEJ1).trans
         (le_mul_of_one_le_right (mul_nonneg (mul_nonneg hCκ0 hE10) hEJ0) hε')))
+  have! hΛ0 : 1 ≤ 1 + |Λ| := le_add_of_nonneg_right (abs_nonneg _)
   have! hK₁W : (2 * (2 : ℝ) ^ K₁ + 1) ≤ W := by
-    rw [hW]; exact approx_budget_K₁ hs00 hEJ1 hε hε' hE11 (by rw [hCκ]; linarith) hK₁'
+    rw [hW]
+    exact approx_budget_K₁ hs00 hEJ1 hε hε' hE11
+      (by rw [hCκ]; linarith only [hCκT, hCκC]) hK₁'
   have! hK₂W : (2 * (2 : ℝ) ^ K₂ + 1) ≤ W ^ 4 := by
     rw [hW]
-    exact approx_budget_K₂ htotE hCt0 (by have := abs_nonneg Λ; linarith) hΛ1 hε hε'
-      hE11 hEJ1 (by rw [hCκ]; linarith) hK₂'
+    exact approx_budget_K₂ htotE hCt0 hΛ0 hΛ1 hε hε'
+      hE11 hEJ1 (by rw [hCκ]; linarith only [hCκS, hCκC]) hK₂'
   have! hmassW : E1 * (Cc * (1 + |Λ|) ^ 3) ≤ W ^ 4 := by
     rw [hW]
-    exact approx_budget_mass (by linarith) (by have := abs_nonneg Λ; linarith) hΛ1 hε' hE11
-      hEJ1 (by rw [hCκ]; linarith) (by linarith)
+    exact approx_budget_mass hCc0 hΛ0 hΛ1 hε' hE11 hEJ1
+      (by rw [hCκ]; linarith only [hCκS, hCκT]) hCκ1
   have! hcardS : (S.card : ℝ) = Fintype.card ι * (2 * 2 ^ K₁ + 1) ^ (d + d) := by
     rw [hS, Finset.card_product, card_frequencyBox]; push_cast; simp
   have! hcardV : (V.card : ℝ) = (2 * 2 ^ K₂ + 1) ^ 2 := by
@@ -3193,7 +2763,7 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
         _ = W ^ (2 * d + 9) := by ring
     exact hcardle.trans (qp_power_bound hW1 hlogW hX1 (by push_cast; linarith))
   · -- the coefficient mass
-    have e : ∀ ν : ↥S × ↥V, ‖a ν.1.1 * cWc ν.2.1 *
+    have! e : ∀ ν : ↥S × ↥V, ‖a ν.1.1 * cWc ν.2.1 *
         (Real.fourierChar (-((ν.2.1 0 : ℝ) * c₀ / (16 * r))) : ℂ)‖ =
         ‖a ν.1.1‖ * ‖cWc ν.2.1‖ := fun ν => by
       rw [norm_mul, norm_mul, Circle.norm_coe, mul_one]
@@ -3432,7 +3002,7 @@ theorem atom_family_budget {H E c : ℝ} {d Db : ℕ} (hH : Real.exp 2 ≤ H)
       _ = Real.exp 102 := by rw [← Real.exp_add]; norm_num
   have! hcm : c * (6 ^ d) ^ 3 ≤ Real.exp (12 * X ^ 2) := by
     have! hb : c * ((6 : ℝ) ^ d) ^ 3 ≤ (20520 * H) ^ d := by
-      have e6 : ((6 : ℝ) ^ d) ^ 3 = 216 ^ d := by
+      have! e6 : ((6 : ℝ) ^ d) ^ 3 = 216 ^ d := by
         rw [← pow_mul, mul_comm d 3, pow_mul]; norm_num
       calc c * ((6 : ℝ) ^ d) ^ 3 = c * 216 ^ d := by rw [e6]
         _ ≤ (95 * H) ^ d * 216 ^ d := mul_le_mul_of_nonneg_right hc (by positivity)
@@ -3452,7 +3022,7 @@ theorem atom_family_budget {H E c : ℝ} {d Db : ℕ} (hH : Real.exp 2 ≤ H)
     nlinarith only [hdH, hl]
   have! hXe : X ^ 2 ≤ X ^ (Db + 2) := pow_le_pow_right₀ hX1 (by omega)
   have! hXD : X ^ Db ≤ X ^ (Db + 2) := pow_le_pow_right₀ hX1 (by omega)
-  have hX1' : X ≤ X ^ (Db + 2) := le_self_pow₀ hX1 (by omega)
+  have! hX1' : X ≤ X ^ (Db + 2) := le_self_pow₀ hX1 (by omega)
   have! hXp : (1 : ℝ) ≤ X ^ (Db + 2) := one_le_pow₀ hX1
   calc (2 ^ 100 + 2 ^ 101) * (c * (6 ^ d) ^ 3 * E) ≤
       Real.exp 102 * (Real.exp (12 * X ^ 2) * Real.exp (Db * X ^ Db)) := by
@@ -3490,24 +3060,24 @@ theorem sepAtomFamily_bounds (c₀ : ℕ) (hc : 1 ≤ c₀) {ψ : ℝ → ℝ}
   obtain ⟨Db, hDb, hbud⟩ := sepCoeff_budget c₀ Kψ Kρ 100 6
   refine ⟨114 + Db, by omega, ?_⟩
   intro d H A hd hA i a b hi ha hb Ki Kb f
-  have hH1 : 1 ≤ H := by linarith [hA.lower, Real.add_one_le_exp (2 : ℝ)]
-  have hia : |((i - a : ℤ) : ℝ)| ≤ 6 := by
+  have! hH1 : 1 ≤ H := by linarith [hA.lower, Real.add_one_le_exp (2 : ℝ)]
+  have! hia : |((i - a : ℤ) : ℝ)| ≤ 6 := by
     push_cast; have := abs_sub (i : ℝ) a
-    have h1 : |(i : ℝ)| ≤ 3 := by exact_mod_cast hi
-    have h2 : |(a : ℝ)| ≤ 3 := by exact_mod_cast ha
+    have! h1 : |(i : ℝ)| ≤ 3 := by exact_mod_cast hi
+    have! h2 : |(a : ℝ)| ≤ 3 := by exact_mod_cast ha
     linarith
-  have hba : |((b - a : ℤ) : ℝ)| ≤ 6 := by
+  have! hba : |((b - a : ℤ) : ℝ)| ≤ 6 := by
     push_cast; have := abs_sub (b : ℝ) a
-    have h1 : |(b : ℝ)| ≤ 3 := by exact_mod_cast hb
-    have h2 : |(a : ℝ)| ≤ 3 := by exact_mod_cast ha
+    have! h1 : |(b : ℝ)| ≤ 3 := by exact_mod_cast hb
+    have! h2 : |(a : ℝ)| ≤ 3 := by exact_mod_cast ha
     linarith
   obtain ⟨hbs, hbt⟩ := hbud (d := d) (H := H) (i := i) (a := a) (b := b) hd hA.lower
     hA.dimension (by exact_mod_cast hia) (by exact_mod_cast hba)
   set E := Real.exp (Db * (1 + Real.log H) ^ Db) with hE
-  have hE0 : 0 ≤ E := (Real.exp_pos _).le
+  have! hE0 : 0 ≤ E := (Real.exp_pos _).le
   set! m6 : ℝ := ((6 : ℝ) ^ d) ^ 3 with hm6
-  have hm60 : 0 ≤ m6 := by positivity
-  have hfn : ∀ q, ‖f q‖ = m6 * ‖sepCoeff A.amplitude ψ i a b q.1.1 q.1.2 q.2‖ := fun q => by
+  have! hm60 : 0 ≤ m6 := by positivity
+  have! hfn : ∀ q, ‖f q‖ = m6 * ‖sepCoeff A.amplitude ψ i a b q.1.1 q.1.2 q.2‖ := fun q => by
     simp only [f, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs, hm6]
     ring
   have hone (ki : Ki) (kb : Kb) := sepCoeff_shell_bounds hd hA hc hψ hψ1' hψ1 hψ0 hKψ hψd hKρ
@@ -3521,13 +3091,13 @@ theorem sepAtomFamily_bounds (c₀ : ℕ) (hc : 1 ≤ c₀) {ψ : ℝ → ℝ}
       (∑ v ∈ frequencyShell (d + d + d) T, ‖sepCoeff A.amplitude ψ i a b ki kb v‖) * T ^ 100 ≤
         E := ((hone ki kb).2.1 100 T hT).trans hbs
   -- the family over the finite slow values
-  have hfam := summable_prod_fintype_nonneg (u := fun q => ‖f q‖) (fun _ => norm_nonneg _)
+  have! hfam := summable_prod_fintype_nonneg (u := fun q => ‖f q‖) (fun _ => norm_nonneg _)
     (fun ikb => by
       simp_rw [hfn]; exact (hsl ikb.1 ikb.2).mul_left m6)
   obtain ⟨hfs, hft⟩ := hfam
   set! card : ℝ := (Fintype.card (↥Ki × ↥Kb) : ℝ) with hcard
-  have hcard0 : 0 ≤ card := Nat.cast_nonneg _
-  have htot : (∑' q, ‖f q‖) ≤ card * m6 * E := by
+  have! hcard0 : 0 ≤ card := Nat.cast_nonneg _
+  have! htot : (∑' q, ‖f q‖) ≤ card * m6 * E := by
     rw [hft]
     calc ∑ ikb : ↥Ki × ↥Kb, ∑' p, ‖f (ikb, p)‖ ≤ ∑ _ikb : ↥Ki × ↥Kb, m6 * E := by
           apply Finset.sum_le_sum; intro ikb _
@@ -3535,7 +3105,7 @@ theorem sepAtomFamily_bounds (c₀ : ℕ) (hc : 1 ≤ c₀) {ψ : ℝ → ℝ}
           rw [tsum_mul_left]
           exact mul_le_mul_of_nonneg_left (htl ikb.1 ikb.2) hm60
       _ = card * m6 * E := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring
-  have hshell : ∀ T : ℝ, 1 ≤ T →
+  have! hshell : ∀ T : ℝ, 1 ≤ T →
       (∑ ikb : ↥Ki × ↥Kb, ∑ v ∈ frequencyShell (d + d + d) T, ‖f (ikb, v)‖) * T ^ 100 ≤
         card * m6 * E := by
     intro T hT
@@ -3548,16 +3118,16 @@ theorem sepAtomFamily_bounds (c₀ : ℕ) (hc : 1 ≤ c₀) {ψ : ℝ → ℝ}
           exact mul_le_mul_of_nonneg_left (hshl ikb.1 ikb.2 T hT) hm60
       _ = card * m6 * E := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring
   -- the number of slow values
-  have hcardH : card ≤ (95 * H) ^ d := by
-    have hK1 : (⌈H + 1 + |((i - a : ℤ) : ℝ)|⌉₊ : ℝ) ≤ H + 8 := by
+  have! hcardH : card ≤ (95 * H) ^ d := by
+    have! hK1 : (⌈H + 1 + |((i - a : ℤ) : ℝ)|⌉₊ : ℝ) ≤ H + 8 := by
       have := Nat.ceil_lt_add_one (show (0 : ℝ) ≤ H + 1 + |((i - a : ℤ) : ℝ)| by positivity)
       linarith
-    have hK2 : (⌈2 + |((b - a : ℤ) : ℝ)|⌉₊ : ℝ) ≤ 9 := by
+    have! hK2 : (⌈2 + |((b - a : ℤ) : ℝ)|⌉₊ : ℝ) ≤ 9 := by
       have := Nat.ceil_lt_add_one (show (0 : ℝ) ≤ 2 + |((b - a : ℤ) : ℝ)| by positivity)
       linarith
-    have hH7 : 7 ≤ H := by
-      have he := Real.exp_one_gt_d9
-      have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have! hH7 : 7 ≤ H := by
+      have! he := Real.exp_one_gt_d9
+      have! h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
       have : (7 : ℝ) ≤ Real.exp 1 ^ 2 := by nlinarith only [he]
       linarith [hA.lower]
     rw [hcard, Fintype.card_prod, Fintype.card_coe, Fintype.card_coe, slowValueBox_card,
@@ -3567,19 +3137,19 @@ theorem sepAtomFamily_bounds (c₀ : ℕ) (hc : 1 ≤ c₀) {ψ : ℝ → ℝ}
     apply pow_le_pow_left₀ (by positivity)
     nlinarith only [hH7, hK1, hK2]
   have hbig := atom_family_budget (c := card) (E := E) hA.lower hA.dimension hE0 hE.le hcard0 hcardH
-  have hX1 : 1 ≤ 1 + Real.log H := by
+  have! hX1 : 1 ≤ 1 + Real.log H := by
     have := Real.log_nonneg hH1; linarith
-  have hfin : Real.exp (((114 + Db : ℕ) : ℝ) * (1 + Real.log H) ^ (Db + 2)) ≤
+  have! hfin : Real.exp (((114 + Db : ℕ) : ℝ) * (1 + Real.log H) ^ (Db + 2)) ≤
       Real.exp (((114 + Db : ℕ) : ℝ) * (1 + Real.log H) ^ (114 + Db)) :=
     exp_poly_le hX1 (by omega) le_rfl
-  have hm0 : 0 ≤ card * m6 * E := by positivity
+  have! hm0 : 0 ≤ card * m6 * E := by positivity
   refine ⟨hfs, ?_, fun T hT => ?_⟩
   · refine htot.trans (le_trans ?_ (hbig.trans hfin))
     have : (1 : ℝ) ≤ 2 ^ 100 + 2 ^ 101 := by norm_num
     nlinarith only [hm0]
   · obtain ⟨hs, ht⟩ := shell_tail_at (n := d + d + d) (q := 100) (by norm_num) f hfs hshell htot hT
     refine ⟨hs, ht.trans ?_⟩
-    have hT0 : 0 < T ^ 100 := by positivity
+    have! hT0 : 0 < T ^ 100 := by positivity
     apply div_le_div_of_nonneg_right _ hT0.le
     refine le_trans (le_of_eq (by ring)) (hbig.trans hfin)
 

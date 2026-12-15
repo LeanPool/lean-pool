@@ -9,7 +9,13 @@ module
 7b4209609e6a7fb9d9935973ee8541495f943660. Imports, names, proof organization and
 Mathlib interfaces have been updated; original authorship is retained above. -/
 
-public import LeanPool.TrilinearHilbertTransform.Auto.Sec112bFiniteBaseDataPairs.Setup
+meta import LeanPool.TrilinearHilbertTransform.Auto.ProofTools -- shake: keep
+
+
+public import LeanPool.TrilinearHilbertTransform.Auto.Sec112bFiniteBaseDataPairs.ScaleCountBounds
+public import LeanPool.TrilinearHilbertTransform.Auto.Sec112bFiniteBaseDataPairs.LowListRestrictions
+public import LeanPool.TrilinearHilbertTransform.Auto.Sec112bFiniteBaseDataPairs.ChartProducts
+public import LeanPool.TrilinearHilbertTransform.Auto.Sec112bFiniteBaseDataPairs.ReplacementPairControl
 
 /-!
 # Trilinear Hilbert transform: lowDelayedReplacement
@@ -93,7 +99,6 @@ private def LowDelayedReplacementHpairStatement : Prop :=
 
 
 
-
 private theorem lowDelayedReplacement_hpair : LowDelayedReplacementHpairStatement := by
   classical
   intro κ a i k b hai hak hab hik hib hkb B Dl ε hDl G J N V inst P R hR c₀ H Xi Xk hcov f K₀ S hS
@@ -101,7 +106,7 @@ private theorem lowDelayedReplacement_hpair : LowDelayedReplacementHpairStatemen
   set! S₀ := S.filter (fun I => Xi.coef I li ≠ 0 ∧ Xk.coef I lk ≠ 0)
   set! jb : ℤ × ℤ → ℤ × ℤ := fun I => jointBirth Xi Xk I li lk
   set! T := S₀.image jb
-  have hS₀ : ∑ I ∈ S, r I * (‖Xi.coef I li * Xk.coef I lk‖ * ‖D₁ I li lk - D₂ I li lk‖) =
+  have! hS₀ : ∑ I ∈ S, r I * (‖Xi.coef I li * Xk.coef I lk‖ * ‖D₁ I li lk - D₂ I li lk‖) =
       ∑ I ∈ S₀, r I * (‖Xi.coef I li * Xk.coef I lk‖ * ‖D₁ I li lk - D₂ I li lk‖) := by
     rw [Finset.sum_filter]
     refine Finset.sum_congr rfl fun I _ => ?_
@@ -111,7 +116,7 @@ private theorem lowDelayedReplacement_hpair : LowDelayedReplacementHpairStatemen
   rw [hS₀, ← Finset.sum_fiberwise_of_maps_to (g := jb) (t := T)
     (fun I hI => Finset.mem_image_of_mem jb hI)]
   -- each fiber is a group with a fixed chart pair
-  have hgroup : ∀ J' ∈ T, ∑ I ∈ S₀.filter (fun I => jb I = J'),
+  have! hgroup : ∀ J' ∈ T, ∑ I ∈ S₀.filter (fun I => jb I = J'),
       r I * (‖Xi.coef I li * Xk.coef I lk‖ * ‖D₁ I li lk - D₂ I li lk‖) ≤
         Err * Real.sqrt (∫ y in dyadicGridCell G J'.1 J'.2, ‖(f : ℝ → ℂ) y‖ ^ 2) *
           Real.sqrt (∫ y in dyadicGridCell G J'.1 J'.2, ‖Fb y‖ ^ 2) := by
@@ -120,7 +125,7 @@ private theorem lowDelayedReplacement_hpair : LowDelayedReplacementHpairStatemen
     obtain ⟨hI₀S, hci₀, hck₀⟩ := Finset.mem_filter.mp hI₀
     obtain ⟨-, hJ'tree, hJ'i, hJ'k⟩ := jointBirth_spec Xi Xk hci₀ hck₀
     rw [show jointBirth Xi Xk I₀ li lk = J' from hjb₀] at hJ'tree hJ'i hJ'k
-    have hJ'R : dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell G R.1 R.2 :=
+    have! hJ'R : dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell G R.1 R.2 :=
       hJ'i.trans (Xi.birth_sub I₀ li hci₀).2.2
     obtain ⟨ι, L, ψa, ψb, lam, coef, p, hP, hcard, hcoef, hlam, hbdd, hp, hε⟩ :=
       hcov I₀ li lk hci₀ hck₀
@@ -128,12 +133,12 @@ private theorem lowDelayedReplacement_hpair : LowDelayedReplacementHpairStatemen
     obtain ⟨hzbA, hzbD⟩ := hzbJ J' hJ'tree hJ'R
     -- the group cells
     set S' := S₀.filter (fun I => jb I = J')
-    have hmem : ∀ I ∈ S', I ∈ S ∧ Xi.coef I li ≠ 0 ∧ Xk.coef I lk ≠ 0 ∧ jb I = J' :=
+    have! hmem : ∀ I ∈ S', I ∈ S ∧ Xi.coef I li ≠ 0 ∧ Xk.coef I lk ≠ 0 ∧ jb I = J' :=
       fun I hI => by
         obtain ⟨h1, h2⟩ := Finset.mem_filter.mp hI
         obtain ⟨h3, h4, h5⟩ := Finset.mem_filter.mp h1
         exact ⟨h3, h4, h5, h2⟩
-    have hbirth : ∀ I ∈ S', Xi.birth I li = Xi.birth I₀ li ∧ Xk.birth I lk = Xk.birth I₀ lk := by
+    have! hbirth : ∀ I ∈ S', Xi.birth I li = Xi.birth I₀ li ∧ Xk.birth I lk = Xk.birth I₀ lk := by
       intro I hI
       obtain ⟨-, hci, hck, hjb⟩ := hmem I hI
       refine jointBirth_canon Xi Xk hci hck hci₀ hck₀ ?_
@@ -141,42 +146,42 @@ private theorem lowDelayedReplacement_hpair : LowDelayedReplacementHpairStatemen
         show jointBirth Xi Xk I₀ li lk = J' from hjb₀]
       rw [Set.not_disjoint_iff]
       exact ⟨_, dyadicGridCell_left_mem G J'.1 J'.2, dyadicGridCell_left_mem G J'.1 J'.2⟩
-    have hS'below : ∀ I ∈ S', I ∈ pathBelow G J N J' := by
+    have! hS'below : ∀ I ∈ S', I ∈ pathBelow G J N J' := by
       intro I hI
       obtain ⟨hIS, hci, hck, hjb⟩ := hmem I hI
-      have hIT := ((PathColumnSystem.below_mem_iff hR I).mp (hS I hIS)).1
+      have! hIT := ((PathColumnSystem.below_mem_iff hR I).mp (hS I hIS)).1
       refine (PathColumnSystem.below_mem_iff hJ'tree I).mpr ⟨hIT, ?_⟩
       have := (jointBirth_spec Xi Xk hci hck).1
       rwa [show jointBirth Xi Xk I li lk = J' from hjb] at this
-    have hgl := predictorDelay_group κ hai hak hab hik hib hkb hP hDl hcard hcoef hlam hbdd P
+    have! hgl := predictorDelay_group κ hai hak hab hik hib hkb hP hDl hcard hcoef hlam hbdd P
       hJ'tree p (fun ℓ hℓ => (hp ℓ hℓ).1) (fun ℓ hℓ => (hp ℓ hℓ).2) hε f K₀ S' hS'below
       (fun I hI => hK₀ I (hmem I hI).1) w (fun I hI => hw I (hmem I hI).1) hKb hzbA hzbD hzbm
       hzb2 (fun I => Xi.coef I li * Xk.coef I lk) (fun I => by
         rw [norm_mul]
         exact (mul_le_mul (Xi.coef_le I li) (Xk.coef_le I lk) (norm_nonneg _)
           zero_le_one).trans (by norm_num))
-    have hcc : compressionOneConst (P.rooted J') = compressionOneConst (P.rooted R) := rfl
+    have! hcc : compressionOneConst (P.rooted J') = compressionOneConst (P.rooted R) := rfl
     rw [hcc] at hgl
     refine le_trans (le_of_eq (Finset.sum_congr rfl fun I hI => ?_)) hgl
     obtain ⟨hIS, hci, hck, hjb⟩ := hmem I hI
-    have hat : Xi.atom I li = quadraticChartAtom (Xi.chart (Xi.birth I₀ li) li) := by
+    have! hat : Xi.atom I li = quadraticChartAtom (Xi.chart (Xi.birth I₀ li) li) := by
       unfold LowList.atom; rw [(hbirth I hI).1]
-    have hat' : Xk.atom I lk = quadraticChartAtom (Xk.chart (Xk.birth I₀ lk) lk) := by
+    have! hat' : Xk.atom I lk = quadraticChartAtom (Xk.chart (Xk.birth I₀ lk) lk) := by
       unfold LowList.atom; rw [(hbirth I hI).2]
     -- the delayed opponents of the two roots agree on `I`
-    have hIR := hS I hIS
-    have hIJ := hS'below I hI
-    have hae := P.delayed_ae hR hJ'tree f K₀ hIR hIJ (hK₀ I hIS)
-    have hr := dyadicGridLength_pos G I.1
-    have hwI := hw I hIS
-    have hD : D₂ I li lk = localProgressionForm (dyadicGridLength G I.1) (w I)
+    have! hIR := hS I hIS
+    have! hIJ := hS'below I hI
+    have! hae := P.delayed_ae hR hJ'tree f K₀ hIR hIJ (hK₀ I hIS)
+    have! hr := dyadicGridLength_pos G I.1
+    have! hwI := hw I hIS
+    have! hD : D₂ I li lk = localProgressionForm (dyadicGridLength G I.1) (w I)
         (slots4 a i k ((P.family J' hJ'tree).delayed f K₀ I)
           (quadraticChartAtom (Xi.chart (Xi.birth I₀ li) li))
           (quadraticChartAtom (Xk.chart (Xk.birth I₀ lk) lk)) (zb I)) := by
       simp only [D₂, r]
       rw [hat, hat', slots4_update_a, slots4_update_a (za := (P.family J' hJ'tree).delayed f K₀
           I)]
-      have hbase : ∀ l, FinL2 (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)
+      have! hbase : ∀ l, FinL2 (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)
           (slots4 a i k 0 (quadraticChartAtom (Xi.chart (Xi.birth I₀ li) li))
             (quadraticChartAtom (Xk.chart (Xk.birth I₀ lk) lk)) (zb I) l) := by
         intro l
@@ -194,13 +199,13 @@ private theorem lowDelayedReplacement_hpair : LowDelayedReplacementHpairStatemen
         (finL2_of_memLp_cell (G := G) (I := I) (measurable_column_coord _ none)
           (ColumnDepthFamily.memLp_coord_restrict _ _)).2 ?_
       exact ae_normalized_of_cell hae
-    have hD1 : D₁ I li lk = localProgressionForm (dyadicGridLength G I.1) (w I)
+    have! hD1 : D₁ I li lk = localProgressionForm (dyadicGridLength G I.1) (w I)
         (slots4 a i k (f : ℝ → ℂ) (quadraticChartAtom (Xi.chart (Xi.birth I₀ li) li))
           (quadraticChartAtom (Xk.chart (Xk.birth I₀ lk) lk)) (zb I)) := by
       simp only [D₁, r]; rw [hat, hat']
     rw [hD1, hD]
   -- sum over the disjoint group roots
-  have hTdisj : (T : Set (ℤ × ℤ)).PairwiseDisjoint (fun c => dyadicGridCell G c.1 c.2) := by
+  have! hTdisj : (T : Set (ℤ × ℤ)).PairwiseDisjoint (fun c => dyadicGridCell G c.1 c.2) := by
     intro J₁ hJ₁ J₂ hJ₂ hne
     obtain ⟨I₁, hI₁, rfl⟩ := Finset.mem_image.mp hJ₁
     obtain ⟨I₂, hI₂, rfl⟩ := Finset.mem_image.mp hJ₂
@@ -208,7 +213,7 @@ private theorem lowDelayedReplacement_hpair : LowDelayedReplacementHpairStatemen
     obtain ⟨-, h2i, h2k⟩ := Finset.mem_filter.mp hI₂
     by_contra hnd
     exact hne (jointBirth_eq_of Xi Xk (jointBirth_canon Xi Xk h1i h1k h2i h2k hnd))
-  have hTR : ∀ c ∈ T, dyadicGridCell G c.1 c.2 ⊆ dyadicGridCell G R.1 R.2 := by
+  have! hTR : ∀ c ∈ T, dyadicGridCell G c.1 c.2 ⊆ dyadicGridCell G R.1 R.2 := by
     intro c hc
     obtain ⟨I, hI, rfl⟩ := Finset.mem_image.mp hc
     obtain ⟨-, hci, hck⟩ := Finset.mem_filter.mp hI
@@ -226,7 +231,6 @@ private theorem lowDelayedReplacement_hpair : LowDelayedReplacementHpairStatemen
           ((Lp.memLp f).integrable_norm_pow two_ne_zero).integrableOn hFb) hErr
     _ = _ := by ring
 -- assemble
-
 
 /-- Blueprint prop:base, proof lines 1626-1632: inserting the conjugate predictors of every
 low pair at its joint birth cell, the delayed replacement of the input in slot `a` (against the
@@ -265,9 +269,9 @@ theorem lowDelayedReplacement (κ : LocalKernelClass) {a i k b : Fin 4}
   classical
   set Err := 2 * Real.exp (-B) * (2 * (compressionOneConst (P.rooted R) + K₀) + 1) * Kb +
     Dl ^ 2 * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 * Kb)
-  have hErr : 0 ≤ Err := by
+  have! hErr : 0 ≤ Err := by
     have := delayConst_nonneg κ
-    have hcc : 0 ≤ compressionOneConst (P.rooted R) := by
+    have! hcc : 0 ≤ compressionOneConst (P.rooted R) := by
       unfold compressionOneConst
       exact pow_nonneg (mul_nonneg (by positivity)
         (Real.log_nonneg (by linarith [(P.rooted R).two_le_budget]))) _
@@ -279,24 +283,24 @@ theorem lowDelayedReplacement (κ : LocalKernelClass) {a i k b : Fin 4}
   set! D₂ : ℤ × ℤ → Xi.Λ → Xk.Λ → ℂ := fun I li lk =>
     localProgressionForm (r I) (w I)
       (slots4 a i k (Ψ.delayed f K₀ I) (Xi.atom I li) (Xk.atom I lk) (zb I))
-  have hfm : Measurable (f : ℝ → ℂ) := (Lp.stronglyMeasurable f).measurable
+  have! hfm : Measurable (f : ℝ → ℂ) := (Lp.stronglyMeasurable f).measurable
   -- step 1: bilinear expansion on each cell
-  have hexp : ∀ I ∈ S, localProgressionForm (r I) (w I)
+  have! hexp : ∀ I ∈ S, localProgressionForm (r I) (w I)
         (slots4 a i k (f : ℝ → ℂ) (Xi.val I) (Xk.val I) (zb I)) -
       localProgressionForm (r I) (w I)
         (slots4 a i k (Ψ.delayed f K₀ I) (Xi.val I) (Xk.val I) (zb I)) =
       ∑ li, ∑ lk, Xi.coef I li * Xk.coef I lk * (D₁ I li lk - D₂ I li lk) := by
     intro I hI
-    have hr := dyadicGridLength_pos G I.1
-    have hwI := hw I hI
-    have hat : ∀ (X : LowList G J N R c₀ H) l,
+    have! hr := dyadicGridLength_pos G I.1
+    have! hwI := hw I hI
+    have! hat : ∀ (X : LowList G J N R c₀ H) l,
         FinL2 (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (X.atom I l) :=
       fun X l => FinL2.of_bound hr (X.atom_measurable I l) (X.atom_bound I l)
-    have hf2 := finL2_of_memLp_cell hfm ((Lp.memLp f).restrict (dyadicGridCell G I.1 I.2))
-    have hd2 : FinL2 (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (Ψ.delayed f K₀ I) :=
+    have! hf2 := finL2_of_memLp_cell hfm ((Lp.memLp f).restrict (dyadicGridCell G I.1 I.2))
+    have! hd2 : FinL2 (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (Ψ.delayed f K₀ I) :=
       finL2_of_memLp_cell (measurable_column_coord (Ψ.proj (I.1 + K₀) (physicalColumnInput f)) none)
         (ColumnDepthFamily.memLp_coord_restrict (Ψ.proj (I.1 + K₀) (physicalColumnInput f)) _)
-    have hb2 := finL2_of_memLp_cell (hzbm I) (hzb2 I)
+    have! hb2 := finL2_of_memLp_cell (hzbm I) (hzb2 I)
     rw [show Xi.val I = fun y => ∑ l, Xi.coef I l * Xi.atom I l y from rfl,
       show Xk.val I = fun y => ∑ l, Xk.coef I l * Xk.atom I l y from rfl,
       localProgressionForm_slots4_expand hr hwI hai hak hik hf2 hb2 (Xi.coef I) (Xk.coef I)
@@ -310,7 +314,7 @@ theorem lowDelayedReplacement (κ : LocalKernelClass) {a i k b : Fin 4}
     simp only [D₁, D₂, r]
     ring
   -- step 4: the bound for one label pair
-  have hpair : ∀ (li : Xi.Λ) (lk : Xk.Λ), ∑ I ∈ S, r I *
+  have! hpair : ∀ (li : Xi.Λ) (lk : Xk.Λ), ∑ I ∈ S, r I *
       (‖Xi.coef I li * Xk.coef I lk‖ * ‖D₁ I li lk - D₂ I li lk‖) ≤
       Err * Real.sqrt (∫ y in dyadicGridCell G R.1 R.2, ‖(f : ℝ → ℂ) y‖ ^ 2) *
         Real.sqrt (∫ y in dyadicGridCell G R.1 R.2, ‖Fb y‖ ^ 2) := by
@@ -1647,46 +1651,46 @@ theorem Hyp.gain (h : S.Hyp) {I : ℤ × ℤ} (hI : I ∈ dyadicFiniteTree S.G S
   classical
   simp only [P, not_or, not_not] at hP
   obtain ⟨hIt, hns⟩ := hP
-  have hIT := kernelHull_of_not_formSmall (coarse_tree h hIt) hns
+  have! hIT := kernelHull_of_not_formSmall (coarse_tree h hIt) hns
   obtain ⟨p, hgood, hO⟩ := fitOracleAtom_good
     (h.detect I a n hIt (h.res_measurable I a n)
       (h.res_eLpNorm_le hIt hIT a n) hns)
   set φ := S.O I a n with hφdef
-  have hφe : φ = quadraticChartAtom p.2 := hO
-  have hφm : Measurable φ := fitOracleAtom_measurable _ _ _ _ _
-  have hφb : ∀ y, ‖φ y‖ ≤ 1 := fitOracleAtom_bound _ _ _ _ _
+  have! hφe : φ = quadraticChartAtom p.2 := hO
+  have! hφm : Measurable φ := fitOracleAtom_measurable _ _ _ _ _
+  have! hφb : ∀ y, ‖φ y‖ ≤ 1 := fitOracleAtom_bound _ _ _ _ _
   set a' := Function.update a n φ
   set v : S.W := Sum.inr ⟨n, hn⟩
-  have hr := dyadicGridLength_pos S.G I.1
+  have! hr := dyadicGridLength_pos S.G I.1
   -- per fine cell
   set m : ℤ × ℤ → ℂ := fun Q => ∫ y in S.cell Q, conj (φ y) * S.res I a n y
-  have hcell : ∀ Q ∈ S.fine I, ‖S.proj Q a n S.Z‖ ^ 2 +
+  have! hcell : ∀ Q ∈ S.fine I, ‖S.proj Q a n S.Z‖ ^ 2 +
       ‖m Q‖ ^ 2 / (4 * dyadicGridLength S.G Q.1) ≤ ‖S.proj Q a' (n + 1) S.Z‖ ^ 2 := by
     intro Q hQ
-    have hs := dyadicGridCell_measurable S.G Q.1 Q.2
-    have hsv : volume (S.cell Q) < ⊤ := by
+    have! hs := dyadicGridCell_measurable S.G Q.1 Q.2
+    have! hsv : volume (S.cell Q) < ⊤ := by
       rw [dyadicGridCell_volume]; exact ENNReal.ofReal_lt_top
-    have hcong : colRange (S.cell Q) (S.sc Q a) S.wt (S.lab Q n) =
+    have! hcong : colRange (S.cell Q) (S.sc Q a) S.wt (S.lab Q n) =
         colRange (S.cell Q) (S.sc Q a') S.wt (S.lab Q n) := by
       refine colRange_congr_sc fun u hu => ?_
       cases u with
       | inl u => rfl
       | inr i =>
-        have hi : (i : ℕ) < n := by
+        have! hi : (i : ℕ) < n := by
           simpa [lab, fitLabels] using hu
         simp only [sc, Sum.elim_inr, a', Function.update_of_ne (show (i : ℕ) ≠ n by omega)]
-    have hok : ColOK (S.cell Q) (S.sc Q a') S.wt v := by
+    have! hok : ColOK (S.cell Q) (S.sc Q a') S.wt v := by
       refine ⟨hs, hsv, ?_, fun y => ?_, zero_le_one, le_rfl⟩
       · simp only [sc, Sum.elim_inr, a', v, Function.update_self]; exact hφm
       · simp only [sc, Sum.elim_inr, a', v, Function.update_self]; exact hφb y
-    have hg := colRange_gain (not_mem_lab Q hn) hok S.Z (Z_private v)
-    have hins : colRange (S.cell Q) (S.sc Q a') S.wt (insert v (S.lab Q n)) =
+    have! hg := colRange_gain (not_mem_lab Q hn) hok S.Z (Z_private v)
+    have! hins : colRange (S.cell Q) (S.sc Q a') S.wt (insert v (S.lab Q n)) =
         colRange (S.cell Q) (S.sc Q a') S.wt (S.lab Q (n + 1)) := by rw [lab_succ Q hn]
     rw [starProjection_congr hins] at hg
-    have hPeq : (colRange (S.cell Q) (S.sc Q a) S.wt (S.lab Q n)).starProjection S.Z =
+    have! hPeq : (colRange (S.cell Q) (S.sc Q a) S.wt (S.lab Q n)).starProjection S.Z =
         (colRange (S.cell Q) (S.sc Q a') S.wt (S.lab Q n)).starProjection S.Z :=
       starProjection_congr hcong S.Z
-    have hmQ : ∫ y in S.cell Q, conj (S.sc Q a' v y) *
+    have! hmQ : ∫ y in S.cell Q, conj (S.sc Q a' v y) *
         ((S.Z - (colRange (S.cell Q) (S.sc Q a') S.wt (S.lab Q n)).starProjection S.Z :
           ColumnL2 S.W) : ℝ → ColumnHilbert S.W) y none = m Q := by
       rw [← hPeq]
@@ -1699,32 +1703,32 @@ theorem Hyp.gain (h : S.Hyp) {I : ℤ × ℤ} (hI : I ∈ dyadicFiniteTree S.G S
     rw [hPeq]
     exact hg
   -- sum over the fine cells
-  have hsum : S.energy I a n + ∑ Q ∈ S.fine I, ‖m Q‖ ^ 2 / (4 * dyadicGridLength S.G Q.1) ≤
+  have! hsum : S.energy I a n + ∑ Q ∈ S.fine I, ‖m Q‖ ^ 2 / (4 * dyadicGridLength S.G Q.1) ≤
       S.energy I a' (n + 1) := by
     unfold energy
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_le_sum hcell
   -- Cauchy-Schwarz over the fine cells
-  have hint : IntegrableOn (fun y => conj (φ y) * S.res I a n y) (S.cell I) := by
+  have! hint : IntegrableOn (fun y => conj (φ y) * S.res I a n y) (S.cell I) := by
     have := cell_isFiniteMeasure S.G I.1 I.2
     obtain ⟨C, hC⟩ := phys_bound (S := S) I a n
-    have hf : MemLp S.f 2 (volume.restrict (S.cell I)) :=
+    have! hf : MemLp S.f 2 (volume.restrict (S.cell I)) :=
       memLp_Ico_of_normalized hr (ne_top_of_le_ne_top ENNReal.one_ne_top
         (h.f_norm I (coarse_tree h hI) hIT))
-    have hph : MemLp (S.phys I a n) 2 (volume.restrict (S.cell I)) :=
+    have! hph : MemLp (S.phys I a n) 2 (volume.restrict (S.cell I)) :=
       MemLp.of_bound (phys_measurable I a n).aestronglyMeasurable C
         (Filter.Eventually.of_forall hC)
     have hres : IntegrableOn (S.res I a n) (S.cell I) := (hf.sub hph).integrable one_le_two
     exact hres.bdd_mul (c := 1) (Complex.continuous_conj.measurable.comp hφm).aestronglyMeasurable
       (Filter.Eventually.of_forall fun y => by simpa using hφb y)
-  have hm_sum : ∑ Q ∈ S.fine I, m Q = ∫ y in S.cell I, conj (φ y) * S.res I a n y :=
+  have! hm_sum : ∑ Q ∈ S.fine I, m Q = ∫ y in S.cell I, conj (φ y) * S.res I a n y :=
     (setIntegral_cell_eq_sum_generation_complex S.G I S.K₀ hint).symm
-  have hcorr : S.B⁻¹ * dyadicGridLength S.G I.1 ≤ ‖∫ y in S.cell I, conj (φ y) * S.res I a n y‖ :=
+  have! hcorr : S.B⁻¹ * dyadicGridLength S.G I.1 ≤ ‖∫ y in S.cell I, conj (φ y) * S.res I a n y‖ :=
       by
-    have hc := hgood.2.2
+    have! hc := hgood.2.2
     rw [intervalIntegral_eq_cell hr.le] at hc
     rw [le_inv_mul_iff₀ hr] at hc
-    have heq : ∫ x in Set.Ico (dyadicGridLeft S.G I.1 I.2)
+    have! heq : ∫ x in Set.Ico (dyadicGridLeft S.G I.1 I.2)
         (dyadicGridLeft S.G I.1 I.2 + dyadicGridLength S.G I.1),
           S.res I a n x * conj (quadraticChartAtom p.2 x) =
         ∫ y in S.cell I, conj (φ y) * S.res I a n y := by
@@ -1732,20 +1736,20 @@ theorem Hyp.gain (h : S.Hyp) {I : ℤ × ℤ} (hI : I ∈ dyadicFiniteTree S.G S
       rw [hφe, mul_comm]
     rw [heq] at hc
     linarith
-  have hlen := sum_fine_length (S := S) I
-  have hsed := Finset.sq_sum_div_le_sum_sq_div (S.fine I) (fun Q => ‖m Q‖)
+  have! hlen := sum_fine_length (S := S) I
+  have! hsed := Finset.sq_sum_div_le_sum_sq_div (S.fine I) (fun Q => ‖m Q‖)
     (g := fun Q => 4 * dyadicGridLength S.G Q.1)
     (fun Q _ => by have := dyadicGridLength_pos S.G Q.1; positivity)
-  have hden : ∑ Q ∈ S.fine I, 4 * dyadicGridLength S.G Q.1 = 4 * dyadicGridLength S.G I.1 := by
+  have! hden : ∑ Q ∈ S.fine I, 4 * dyadicGridLength S.G Q.1 = 4 * dyadicGridLength S.G I.1 := by
     rw [← Finset.mul_sum, hlen]
   rw [hden] at hsed
-  have htri : ‖∫ y in S.cell I, conj (φ y) * S.res I a n y‖ ≤ ∑ Q ∈ S.fine I, ‖m Q‖ := by
+  have! htri : ‖∫ y in S.cell I, conj (φ y) * S.res I a n y‖ ≤ ∑ Q ∈ S.fine I, ‖m Q‖ := by
     rw [← hm_sum]; exact norm_sum_le _ _
-  have hlow : (S.B⁻¹) ^ 2 * dyadicGridLength S.G I.1 / 4 ≤
+  have! hlow : (S.B⁻¹) ^ 2 * dyadicGridLength S.G I.1 / 4 ≤
       (∑ Q ∈ S.fine I, ‖m Q‖) ^ 2 / (4 * dyadicGridLength S.G I.1) := by
     rw [le_div_iff₀ (by positivity)]
-    have h1 : S.B⁻¹ * dyadicGridLength S.G I.1 ≤ ∑ Q ∈ S.fine I, ‖m Q‖ := hcorr.trans htri
-    have h0 : 0 ≤ S.B⁻¹ * dyadicGridLength S.G I.1 :=
+    have! h1 : S.B⁻¹ * dyadicGridLength S.G I.1 ≤ ∑ Q ∈ S.fine I, ‖m Q‖ := hcorr.trans htri
+    have! h0 : 0 ≤ S.B⁻¹ * dyadicGridLength S.G I.1 :=
       mul_nonneg (inv_nonneg.mpr h.B_pos.le) hr.le
     have := pow_le_pow_left₀ h0 h1 2
     nlinarith only [hcorr, htri, h0]
@@ -1799,12 +1803,12 @@ theorem Hyp.energy_children (h : S.Hyp) {I : ℤ × ℤ} (hI : I ∈ dyadicFinit
     (ha : ∀ i, Measurable (a i) ∧ ∀ y, ‖a i y‖ ≤ 1) (n : ℕ) :
     S.energy I a n ≤ ∑ I' ∈ dyadicChildren S.G I, S.energy I' a n := by
   classical
-  have hQT : ∀ Q ∈ S.fine I, Q ∈ dyadicFiniteTree S.G S.J S.N := fun Q hQ => coarse_fine hI hQ h
-  have hIm := (dyadicFiniteTree_mem_iff S.G S.J I S.Nc).mp hI
-  have hchildT : ∀ Q ∈ S.fine I, ∀ Q' ∈ dyadicChildren S.G Q,
+  have! hQT : ∀ Q ∈ S.fine I, Q ∈ dyadicFiniteTree S.G S.J S.N := fun Q hQ => coarse_fine hI hQ h
+  have! hIm := (dyadicFiniteTree_mem_iff S.G S.J I S.Nc).mp hI
+  have! hchildT : ∀ Q ∈ S.fine I, ∀ Q' ∈ dyadicChildren S.G Q,
       Q' ∈ dyadicFiniteTree S.G S.J S.N := by
     intro Q hQ Q' hQ'
-    have hQm := (dyadicFiniteTree_mem_iff S.G S.J Q S.N).mp (hQT Q hQ)
+    have! hQm := (dyadicFiniteTree_mem_iff S.G S.J Q S.N).mp (hQT Q hQ)
     refine (dyadicFiniteTree_mem_iff S.G S.J Q' S.N).mpr
       ⟨(dyadicChildren_subset S.G Q Q' hQ').trans hQm.1, ?_⟩
     have := dyadicChildren_depth S.G Q Q' hQ'
@@ -1812,31 +1816,31 @@ theorem Hyp.energy_children (h : S.Hyp) {I : ℤ × ℤ} (hI : I ∈ dyadicFinit
     have := h.K₀_le
     simp only [Nc] at hIN
     omega
-  have hstep : ∀ Q ∈ S.fine I, ‖S.proj Q a n S.Z‖ ^ 2 ≤
+  have! hstep : ∀ Q ∈ S.fine I, ‖S.proj Q a n S.Z‖ ^ 2 ≤
       ∑ Q' ∈ dyadicChildren S.G Q, ‖S.proj Q' a n S.Z‖ ^ 2 := by
     intro Q hQ
     set! m := Classical.choose (dyadicGridCell_children S.G Q.1 Q.2)
-    have hm := Classical.choose_spec (dyadicGridCell_children S.G Q.1 Q.2)
-    have hch : dyadicChildren S.G Q = {(Q.1 + 1, m), (Q.1 + 1, m + 1)} := rfl
-    have hne : ((Q.1 + 1, m) : ℤ × ℤ) ≠ (Q.1 + 1, m + 1) := by simp
-    have hc₁ : ((Q.1 + 1, m) : ℤ × ℤ) ∈ dyadicChildren S.G Q := by rw [hch]; simp
-    have hc₂ : ((Q.1 + 1, m + 1) : ℤ × ℤ) ∈ dyadicChildren S.G Q := by rw [hch]; simp
+    have! hm := Classical.choose_spec (dyadicGridCell_children S.G Q.1 Q.2)
+    have! hch : dyadicChildren S.G Q = {(Q.1 + 1, m), (Q.1 + 1, m + 1)} := rfl
+    have! hne : ((Q.1 + 1, m) : ℤ × ℤ) ≠ (Q.1 + 1, m + 1) := by simp
+    have! hc₁ : ((Q.1 + 1, m) : ℤ × ℤ) ∈ dyadicChildren S.G Q := by rw [hch]; simp
+    have! hc₂ : ((Q.1 + 1, m + 1) : ℤ × ℤ) ∈ dyadicChildren S.G Q := by rw [hch]; simp
     rw [hch, Finset.sum_pair hne]
-    have hd : Disjoint (dyadicGridCell S.G (Q.1 + 1) m) (dyadicGridCell S.G (Q.1 + 1) (m + 1)) :=
+    have! hd : Disjoint (dyadicGridCell S.G (Q.1 + 1) m) (dyadicGridCell S.G (Q.1 + 1) (m + 1)) :=
       dyadicGridCell_pairwiseDisjoint S.G (Q.1 + 1) (by omega)
-    have hfin : ∀ c : ℤ × ℤ, volume (dyadicGridCell S.G c.1 c.2) < ⊤ := fun c => by
+    have! hfin : ∀ c : ℤ × ℤ, volume (dyadicGridCell S.G c.1 c.2) < ⊤ := fun c => by
       rw [dyadicGridCell_volume]; exact ENNReal.ofReal_lt_top
-    have hsub : ∀ c ∈ dyadicChildren S.G Q,
+    have! hsub : ∀ c ∈ dyadicChildren S.G Q,
         dyadicGridCell S.G c.1 c.2 ⊆ dyadicGridCell S.G Q.1 Q.2 :=
       fun c hc => dyadicChildren_subset S.G Q c hc
-    have hlab : ∀ c ∈ dyadicChildren S.G Q, S.lab Q n ⊆ S.lab c n := by
+    have! hlab : ∀ c ∈ dyadicChildren S.G Q, S.lab Q n ⊆ S.lab c n := by
       intro c hc v hv
       cases v with
       | inl v =>
         simp only [lab, Finset.inl_mem_disjSum] at hv ⊢
         exact S.P₀.avail_mono c Q (hchildT Q hQ c hc) (hQT Q hQ) (hsub c hc) hv
       | inr i => simpa [lab] using hv
-    have hcons : ∀ c ∈ dyadicChildren S.G Q, ∀ v ∈ S.lab Q n,
+    have! hcons : ∀ c ∈ dyadicChildren S.G Q, ∀ v ∈ S.lab Q n,
         ∀ y ∈ dyadicGridCell S.G c.1 c.2, S.sc Q a v y = S.sc c a v y := by
       intro c hc v hv y hy
       cases v with
@@ -1850,7 +1854,7 @@ theorem Hyp.energy_children (h : S.Hyp) {I : ℤ × ℤ} (hI : I ∈ dyadicFinit
       (colData (Q.1 + 1, m) ha) (colData (Q.1 + 1, m + 1) ha) (hlab _ hc₁) (hlab _ hc₂)
       (hcons _ hc₁) (hcons _ hc₂) S.Z (A := S.lab Q n)
     unfold proj
-    have hU : colRange (S.cell Q) (S.sc Q a) S.wt (S.lab Q n) =
+    have! hU : colRange (S.cell Q) (S.sc Q a) S.wt (S.lab Q n) =
         colRange (dyadicGridCell S.G (Q.1 + 1) m ∪ dyadicGridCell S.G (Q.1 + 1) (m + 1))
           (S.sc Q a) S.wt (S.lab Q n) :=
       congrArg (fun s => colRange s (S.sc Q a) S.wt (S.lab Q n)) hm
@@ -1954,8 +1958,8 @@ theorem Hyp.mass_le (h : S.Hyp) {K : ℤ × ℤ} (hK : K ∈ dyadicFiniteTree S.
   · have h0 : dyadicWeightedMass S.G (S.tree.sub K) (S.tree.newAt K) = 0 := by
       unfold dyadicWeightedMass
       refine Finset.sum_eq_zero fun c hc => ?_
-      have hc' := (GreedyTree.sub_mem_iff (S := S.tree) hK c).mp hc
-      have hP : ∀ a n, S.P c a n := fun a n => by
+      have! hc' := (GreedyTree.sub_mem_iff (S := S.tree) hK c).mp hc
+      have! hP : ∀ a n, S.P c a n := fun a n => by
         by_cases hct : c ∈ dyadicFiniteTree S.G S.J S.Nc
         · refine Or.inr ?_
           rw [eq_zero_of_not_kernelHull (coarse_tree h hct) fun hc'' => hKT (hc''.mono hc'.2)]
@@ -1966,15 +1970,15 @@ theorem Hyp.mass_le (h : S.Hyp) {K : ℤ × ℤ} (hK : K ∈ dyadicFiniteTree S.
     rw [h0]; have := dyadicGridLength_pos S.G K.1; have := h.B_pos; positivity
   push Not at hKT
   set L := dyadicRemainingDepth S.J S.Nc K
-  have hend := dyadicRemainingDepth_endpoint S.G S.J S.Nc hK
-  have hdisj : ((Finset.range (L + 1) : Finset ℕ) : Set ℕ).PairwiseDisjoint
+  have! hend := dyadicRemainingDepth_endpoint S.G S.J S.Nc hK
+  have! hdisj : ((Finset.range (L + 1) : Finset ℕ) : Set ℕ).PairwiseDisjoint
       (dyadicGeneration S.G K) := by
     intro k _ k' _ hkk
     refine Finset.disjoint_left.mpr fun c hc hc' => hkk ?_
-    have h1 := dyadicGeneration_depth S.G K k hc
-    have h2 := dyadicGeneration_depth S.G K k' hc'
+    have! h1 := dyadicGeneration_depth S.G K k hc
+    have! h2 := dyadicGeneration_depth S.G K k' hc'
     omega
-  have hmass : (S.B⁻¹) ^ 2 / 4 * dyadicWeightedMass S.G (S.tree.sub K) (S.tree.newAt K) =
+  have! hmass : (S.B⁻¹) ^ 2 / 4 * dyadicWeightedMass S.G (S.tree.sub K) (S.tree.newAt K) =
       ∑ k ∈ Finset.range (L + 1), ∑ c ∈ dyadicGeneration S.G K k,
         (S.B⁻¹) ^ 2 * dyadicGridLength S.G c.1 / 4 * fitNew S.G S.M S.P S.O k c := by
     unfold dyadicWeightedMass GreedyTree.sub dyadicFiniteTree
@@ -1984,11 +1988,11 @@ theorem Hyp.mass_le (h : S.Hyp) {K : ℤ × ℤ} (hK : K ∈ dyadicFiniteTree S.
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun c hc => ?_
-    have h1 := dyadicGeneration_depth S.G K k hc
+    have! h1 := dyadicGeneration_depth S.G K k hc
     have : (c.1 - K.1).toNat = k := by omega
     simp only [GreedyTree.newAt, tree, this]; ring
-  have htel := h.telescope hK L (by omega)
-  have hen : ∑ c ∈ dyadicGeneration S.G K L,
+  have! htel := h.telescope hK L (by omega)
+  have! hen : ∑ c ∈ dyadicGeneration S.G K L,
       S.energy c (fitState S.G S.M S.P S.O L c).1 (fitState S.G S.M S.P S.O L c).2 ≤
         dyadicGridLength S.G K.1 := by
     calc _ ≤ ∑ c ∈ dyadicGeneration S.G K L,
@@ -1997,10 +2001,10 @@ theorem Hyp.mass_le (h : S.Hyp) {K : ℤ × ℤ} (hK : K ∈ dyadicFiniteTree S.
       _ = ∫ y in S.cell K, ‖(S.Z : ℝ → ColumnHilbert S.W) y‖ ^ 2 :=
           (setIntegral_cell_eq_sum_generation_real S.G K L (integrableOn_norm_sq_Lp _ _)).symm
       _ ≤ _ := h.energy_cell_le (coarse_tree h hK) hKT
-  have hB := h.B_pos
+  have! hB := h.B_pos
   set W := dyadicWeightedMass S.G (S.tree.sub K) (S.tree.newAt K)
-  have h1 : (S.B⁻¹) ^ 2 / 4 * W ≤ dyadicGridLength S.G K.1 := by linarith
-  have h2 : W = 4 * S.B ^ 2 * ((S.B⁻¹) ^ 2 / 4 * W) := by field_simp
+  have! h1 : (S.B⁻¹) ^ 2 / 4 * W ≤ dyadicGridLength S.G K.1 := by linarith
+  have! h2 : W = 4 * S.B ^ 2 * ((S.B⁻¹) ^ 2 / 4 * W) := by field_simp
   rw [h2]
   exact mul_le_mul_of_nonneg_left h1 (by positivity)
 
@@ -2194,22 +2198,22 @@ theorem Hyp.phys_sup (h : S.Hyp) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
     {a : ℕ → ℝ → ℂ} (ha : ∀ i, Measurable (a i) ∧ ∀ y, ‖a i y‖ ≤ 1) (n : ℕ) (y : ℝ) :
     ‖S.phys I a n y‖ ≤ Fintype.card S.W * Real.sqrt (2 ^ S.K₀ / ε) := by
   classical
-  have hX : 0 ≤ (Fintype.card S.W : ℝ) * Real.sqrt (2 ^ S.K₀ / ε) := by positivity
+  have! hX : 0 ≤ (Fintype.card S.W : ℝ) * Real.sqrt (2 ^ S.K₀ / ε) := by positivity
   by_cases hyI : y ∈ S.cell I
   · obtain ⟨Q, hQ, hyQ⟩ := dyadicGeneration_cover S.G I S.K₀ hyI
     rw [phys_eq_on hQ hyQ]
     refine (colPhys_bound _ _ _ _ _ _).trans ?_
-    have hQd := dyadicGeneration_depth S.G I S.K₀ hQ
-    have hlen : dyadicGridLength S.G I.1 = 2 ^ S.K₀ * dyadicGridLength S.G Q.1 := by
+    have! hQd := dyadicGeneration_depth S.G I S.K₀ hQ
+    have! hlen : dyadicGridLength S.G I.1 = 2 ^ S.K₀ * dyadicGridLength S.G Q.1 := by
       rw [hQd, dyadicGridLength_add_nat, mul_comm, mul_assoc, ← mul_pow]; norm_num
-    have hQpos := dyadicGridLength_pos S.G Q.1
-    have hcoef : ∀ v ∈ S.lab Q n, ‖colCoeff (S.cell Q) (S.sc Q a) S.wt (S.lab Q n) S.Z v‖ ≤
+    have! hQpos := dyadicGridLength_pos S.G Q.1
+    have! hcoef : ∀ v ∈ S.lab Q n, ‖colCoeff (S.cell Q) (S.sc Q a) S.wt (S.lab Q n) S.Z v‖ ≤
         Real.sqrt (2 ^ S.K₀ / ε) := by
       intro v hv
-      have hok := (colData Q ha).ok (dyadicGridCell_measurable S.G Q.1 Q.2)
+      have! hok := (colData Q ha).ok (dyadicGridCell_measurable S.G Q.1 Q.2)
         (by rw [dyadicGridCell_volume]; exact ENNReal.ofReal_lt_top) v
-      have hrec := colCoeff_recovery (s := S.cell Q) (S.sc Q a) S.wt (S.lab Q n) S.Z hv hok
-      have hE : ∫ y in S.cell Q, ‖((colRange (S.cell Q) (S.sc Q a) S.wt (S.lab Q n)).starProjection
+      have! hrec := colCoeff_recovery (s := S.cell Q) (S.sc Q a) S.wt (S.lab Q n) S.Z hv hok
+      have! hE : ∫ y in S.cell Q, ‖((colRange (S.cell Q) (S.sc Q a) S.wt (S.lab Q n)).starProjection
           S.Z : ℝ → ColumnHilbert S.W) y‖ ^ 2 ≤ dyadicGridLength S.G I.1 := by
         calc _ ≤ ‖(colRange (S.cell Q) (S.sc Q a) S.wt (S.lab Q n)).starProjection S.Z‖ ^ 2 := by
               rw [columnInput_norm_sq_integral]
@@ -2223,18 +2227,18 @@ theorem Hyp.phys_sup (h : S.Hyp) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
                 (Filter.Eventually.of_forall (dyadicGeneration_subset S.G I S.K₀ hQ))
           _ ≤ _ := h.energy_cell_le (coarse_tree h hIc) hIT
       rw [volume_real_cell] at hrec
-      have hw : ε ≤ S.wt v := by
+      have! hw : ε ≤ S.wt v := by
         cases v with
         | inl v => exact hwε v
         | inr m => exact hε1
-      have hwpos : 0 < S.wt v := lt_of_lt_of_le hε hw
+      have! hwpos : 0 < S.wt v := lt_of_lt_of_le hε hw
       refine Real.le_sqrt_of_sq_le ?_
       rw [le_div_iff₀ hε]
-      have h1 : ‖colCoeff (S.cell Q) (S.sc Q a) S.wt (S.lab Q n) S.Z v‖ ^ 2 * S.wt v *
+      have! h1 : ‖colCoeff (S.cell Q) (S.sc Q a) S.wt (S.lab Q n) S.Z v‖ ^ 2 * S.wt v *
           dyadicGridLength S.G Q.1 ≤ 2 ^ S.K₀ * dyadicGridLength S.G Q.1 := by linarith
-      have h2 : ‖colCoeff (S.cell Q) (S.sc Q a) S.wt (S.lab Q n) S.Z v‖ ^ 2 * S.wt v ≤
+      have! h2 : ‖colCoeff (S.cell Q) (S.sc Q a) S.wt (S.lab Q n) S.Z v‖ ^ 2 * S.wt v ≤
           2 ^ S.K₀ := le_of_mul_le_mul_right (by linarith) hQpos
-      have h3 : ‖colCoeff (S.cell Q) (S.sc Q a) S.wt (S.lab Q n) S.Z v‖ ^ 2 * ε ≤
+      have! h3 : ‖colCoeff (S.cell Q) (S.sc Q a) S.wt (S.lab Q n) S.Z v‖ ^ 2 * ε ≤
           ‖colCoeff (S.cell Q) (S.sc Q a) S.wt (S.lab Q n) S.Z v‖ ^ 2 * S.wt v :=
         mul_le_mul_of_nonneg_left hw (sq_nonneg _)
       linarith
@@ -2252,181 +2256,8 @@ theorem Hyp.phys_sup (h : S.Hyp) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
 
 end AccSetup
 
-/-! ### Pair control for the replaced tuple -/
-
-/-- Residual smallness against an `L^q` input of size at most `C`. -/
-theorem FormSmall.apply_pair_Lq {a₀ r : ℝ} {w : ℝ × ℝ → ℂ} {p p' : Fin 4} (hpp : p ≠ p') {q : ℝ}
-    {R : ℝ → ℂ} {η : ℝ}
-    (h : FormSmall a₀ r w p q R η) (hR : Measurable R) {V : ℝ → ℂ} (hV : Measurable V) {C : ℝ}
-    (hC : 0 < C) (hVq : eLpNorm V (ENNReal.ofReal q) (normalizedIntervalMeasure a₀ r) ≤
-      ENNReal.ofReal C) {z : Fin 4 → ℝ → ℂ} (hz : ∀ l, Measurable (z l))
-    (hz2 : ∀ l, l ≠ p → l ≠ p' → eLpNorm (z l) 2 (normalizedIntervalMeasure a₀ r) ≤ 1) :
-    ‖localProgressionForm r w (slotPair z p p' R V)‖ ≤ C * η := by
-  have hV' : Measurable ((C⁻¹ : ℂ) • V) := hV.const_smul _
-  have hVq' : eLpNorm ((C⁻¹ : ℂ) • V) (ENNReal.ofReal q) (normalizedIntervalMeasure a₀ r) ≤ 1 := by
-    rw [eLpNorm_const_smul]
-    calc ‖((C : ℂ))⁻¹‖ₑ * eLpNorm V (ENNReal.ofReal q) (normalizedIntervalMeasure a₀ r)
-        ≤ ENNReal.ofReal C⁻¹ * ENNReal.ofReal C := by
-          gcongr
-          rw [← ofReal_norm, norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hC]
-      _ = 1 := by
-          rw [← ENNReal.ofReal_mul (inv_nonneg.mpr hC.le), inv_mul_cancel₀ hC.ne',
-            ENNReal.ofReal_one]
-  have h1 := h.apply_pair hpp hR hV' hVq' hz hz2
-  have he : V = (C : ℂ) • ((C⁻¹ : ℂ) • V) := by
-    rw [smul_smul, mul_inv_cancel₀ (by exact_mod_cast hC.ne'), one_smul]
-  rw [he, slotPair_const_smul_right, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hC]
-  exact mul_le_mul_of_nonneg_left h1 hC.le
-
-/-- The data of the replaced tuple at one cell (blueprint prop:base, eq:Y and proof lines
-1641-1642): low arguments bounded by `S`, high arguments `X_e = f_e - g_e` and their
-replacements `Y_e = P_e - g_e` with `d_{e,I}(f_e - P_e) ≤ δ_e`. -/
-structure YCell (κ : LocalKernelClass) where
-  /-- Left endpoint of the cell in the tuple-replacement estimate. -/
-  a₀ : ℝ
-  /-- Positive length of the cell in the tuple-replacement estimate. -/
-  r : ℝ
-  /-- Admissible kernel used by the tuple-replacement local form. -/
-  w : ℝ × ℝ → ℂ
-  /-- Integrability exponent of the normalized original inputs. -/
-  q : ℝ
-  /-- First low slot, whose input is uniformly bounded. -/
-  i : Fin 4
-  /-- Second low slot, distinct from the first low slot. -/
-  j : Fin 4
-  /-- First high slot, replaced using the approximation `Pa`. -/
-  a : Fin 4
-  /-- Second high slot, replaced using the approximation `Pb`. -/
-  b : Fin 4
-  /-- Tuple before replacement, with high entries represented as residuals. -/
-  X : Fin 4 → ℝ → ℂ
-  /-- Original normalized input functions in the high-slot residuals. -/
-  f : Fin 4 → ℝ → ℂ
-  /-- Projected approximations subtracted from the original inputs. -/
-  g : Fin 4 → ℝ → ℂ
-  /-- Accurate approximation replacing the first high-slot input. -/
-  Pa : ℝ → ℂ
-  /-- Accurate approximation replacing the second high-slot input. -/
-  Pb : ℝ → ℂ
-  /-- Uniform norm bound for the low inputs and the subtracted projections. -/
-  S : ℝ
-  /-- Uniform norm bound for the first accurate high-slot approximation. -/
-  Sa : ℝ
-  /-- Uniform norm bound for the second accurate high-slot approximation. -/
-  Sb : ℝ
-  /-- Pair-smallness threshold for distinct entries of the original tuple. -/
-  η₀ : ℝ
-  /-- Residual-smallness tolerance for the first high-slot replacement. -/
-  δa : ℝ
-  /-- Residual-smallness tolerance for the second high-slot replacement. -/
-  δb : ℝ
-  r_pos : 0 < r
-  adm : IsAdmissibleLocalKernel κ a₀ r w
-  two_le_q : 2 ≤ q
-  hij : i ≠ j
-  hia : i ≠ a
-  hib : i ≠ b
-  hja : j ≠ a
-  hjb : j ≠ b
-  hab : a ≠ b
-  X_meas : ∀ l, Measurable (X l)
-  low_bound : ∀ y, ‖X i y‖ ≤ S ∧ ‖X j y‖ ≤ S
-  f_meas : ∀ l, Measurable (f l)
-  f_norm : ∀ l, eLpNorm (f l) (ENNReal.ofReal q) (normalizedIntervalMeasure a₀ r) ≤ 1
-  g_meas : ∀ l, Measurable (g l)
-  g_bound : ∀ y, ‖g a y‖ ≤ S ∧ ‖g b y‖ ≤ S
-  Xa : X a = f a - g a
-  Xb : X b = f b - g b
-  Pa_meas : Measurable Pa
-  Pb_meas : Measurable Pb
-  Pa_bound : ∀ y, ‖Pa y‖ ≤ Sa
-  Pb_bound : ∀ y, ‖Pb y‖ ≤ Sb
-  S_pos : 0 < S
-  Sa_pos : 0 < Sa
-  δa_nonneg : 0 ≤ δa
-  δb_nonneg : 0 ≤ δb
-  small_a : FormSmall a₀ r w a q (f a - Pa) δa
-  small_b : FormSmall a₀ r w b q (f b - Pb) δb
-  pairs : ∀ s s', s ≠ s' → PairSmall a₀ r w s s' (X s) (X s') η₀
-
 namespace YCell
 variable {κ : LocalKernelClass} (C : YCell κ)
-
-/-- The normalized measure of the cell. -/
-noncomputable abbrev μ : Measure ℝ := normalizedIntervalMeasure C.a₀ C.r
-
-/-- The local form. -/
-noncomputable abbrev H (F : Fin 4 → ℝ → ℂ) : ℂ := localProgressionForm C.r C.w F
-
-open scoped Classical in
-/-- The replaced tuple `Y` (blueprint eq:Y). -/
-noncomputable def Y (l : Fin 4) : ℝ → ℂ :=
-  if l = C.a then C.Pa - C.g C.a else if l = C.b then C.Pb - C.g C.b else C.X l
-
-/-- The residual of a high argument. -/
-noncomputable def Rres (l : Fin 4) : ℝ → ℂ := if l = C.a then C.f C.a - C.Pa else C.f C.b - C.Pb
-
-theorem Y_a : C.Y C.a = C.X C.a - C.Rres C.a := by
-  funext y; simp [Y, Rres, C.Xa]
-
-theorem Y_b : C.Y C.b = C.X C.b - C.Rres C.b := by
-  funext y; simp [Y, Rres, C.Xb, Ne.symm C.hab]
-
-theorem Y_low {l : Fin 4} (ha : l ≠ C.a) (hb : l ≠ C.b) : C.Y l = C.X l := by
-  simp [Y, ha, hb]
-
-theorem f_L2 (l : Fin 4) : FinL2 C.a₀ C.r (C.f l) := by
-  have : IsProbabilityMeasure C.μ := normalizedIntervalMeasure_probability C.a₀ C.r_pos
-  refine ⟨C.f_meas l, ne_top_of_le_ne_top ENNReal.one_ne_top
-    (le_trans (eLpNorm_le_eLpNorm_of_exponent_le ?_) (C.f_norm l))⟩
-  rw [show (2 : ENNReal) = ENNReal.ofReal 2 by norm_num]
-  exact ENNReal.ofReal_le_ofReal C.two_le_q
-
-theorem low_L2 {l : Fin 4} (hl : l = C.i ∨ l = C.j) : FinL2 C.a₀ C.r (C.X l) := by
-  rcases hl with rfl | rfl
-  · exact FinL2.of_bound C.r_pos (C.X_meas _) fun y => (C.low_bound y).1
-  · exact FinL2.of_bound C.r_pos (C.X_meas _) fun y => (C.low_bound y).2
-
-theorem high_L2 {l : Fin 4} (hl : l = C.a ∨ l = C.b) : FinL2 C.a₀ C.r (C.X l) := by
-  rcases hl with rfl | rfl
-  · rw [C.Xa]; exact (C.f_L2 _).sub (FinL2.of_bound C.r_pos (C.g_meas _) fun y => (C.g_bound y).1)
-  · rw [C.Xb]; exact (C.f_L2 _).sub (FinL2.of_bound C.r_pos (C.g_meas _) fun y => (C.g_bound y).2)
-
-theorem R_L2 {l : Fin 4} (hl : l = C.a ∨ l = C.b) : FinL2 C.a₀ C.r (C.Rres l) := by
-  rcases hl with rfl | rfl
-  · simp only [Rres, ↓reduceIte]
-    exact (C.f_L2 _).sub (FinL2.of_bound C.r_pos C.Pa_meas C.Pa_bound)
-  · simp only [Rres, Ne.symm C.hab, ↓reduceIte]
-    exact (C.f_L2 _).sub (FinL2.of_bound C.r_pos C.Pb_meas C.Pb_bound)
-
-theorem R_small {l : Fin 4} (hl : l = C.a ∨ l = C.b) :
-    FormSmall C.a₀ C.r C.w l C.q (C.Rres l) (if l = C.a then C.δa else C.δb) ∧
-      Measurable (C.Rres l) := by
-  rcases hl with rfl | rfl
-  · simp only [Rres, ↓reduceIte]
-    exact ⟨C.small_a, (C.f_meas _).sub C.Pa_meas⟩
-  · simp only [Rres, Ne.symm C.hab, ↓reduceIte]
-    exact ⟨C.small_b, (C.f_meas _).sub C.Pb_meas⟩
-
-theorem high_Lq {l : Fin 4} (hl : l = C.a ∨ l = C.b) :
-    eLpNorm (C.X l) (ENNReal.ofReal C.q) C.μ ≤ ENNReal.ofReal (1 + C.S) := by
-  have : IsProbabilityMeasure C.μ := normalizedIntervalMeasure_probability C.a₀ C.r_pos
-  have hq1 : (1 : ENNReal) ≤ ENNReal.ofReal C.q := by
-    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal (by linarith [C.two_le_q])
-  have hg : ∀ {g : ℝ → ℂ}, Measurable g → (∀ y, ‖g y‖ ≤ C.S) →
-      eLpNorm g (ENNReal.ofReal C.q) C.μ ≤ ENNReal.ofReal C.S := fun hgm hgb =>
-    (eLpNorm_le_of_ae_bound hgm.aestronglyMeasurable
-      (Filter.Eventually.of_forall hgb)).trans (by simp)
-  have key : ∀ {fl gl : ℝ → ℂ}, eLpNorm fl (ENNReal.ofReal C.q) C.μ ≤ 1 →
-      eLpNorm gl (ENNReal.ofReal C.q) C.μ ≤ ENNReal.ofReal C.S →
-      eLpNorm (fl - gl) (ENNReal.ofReal C.q) C.μ ≤ ENNReal.ofReal (1 + C.S) := by
-    intro fl gl h1 h2
-    refine (eLpNorm_sub_le hq1).trans ?_
-    rw [ENNReal.ofReal_add zero_le_one C.S_pos.le, ENNReal.ofReal_one]
-    exact add_le_add h1 h2
-  rcases hl with rfl | rfl
-  · rw [C.Xa]; exact key (C.f_norm _) (hg (C.g_meas _) fun y => (C.g_bound y).1)
-  · rw [C.Xb]; exact key (C.f_norm _) (hg (C.g_meas _) fun y => (C.g_bound y).2)
 
 /-- Normalized spectators for the slots `p, p'`. -/
 def Spect (z : Fin 4 → ℝ → ℂ) (p p' : Fin 4) : Prop :=
@@ -2588,204 +2419,6 @@ theorem Y_pairSmall {s s' : Fin 4} (hss : s ≠ s') :
 
 end YCell
 
-/-! ### Local sizes, the basic side and the two-`U` term -/
-
-/-- Scaling one spectator slot of a local form. -/
-theorem localProgressionForm_scale_slot (r : ℝ) (w : ℝ × ℝ → ℂ) (F : Fin 4 → ℝ → ℂ) (l : Fin 4)
-    (c : ℂ) : localProgressionForm r w (Function.update F l (c • F l)) =
-      c * localProgressionForm r w F := by
-  rw [localProgressionForm_update_const_smul, Function.update_eq_self]
-
-/-- A pair estimate against spectators of arbitrary normalized `L²` size:
-`|H(X, Y, z_a, z_b)| ≤ η ‖z_a‖ ‖z_b‖`. -/
-theorem PairSmall.le_mul {a₀ r : ℝ} {w : ℝ × ℝ → ℂ} {p p' : Fin 4}
-    (hpp : p ≠ p') {X Y : ℝ → ℂ} {η : ℝ}
-    (h : PairSmall a₀ r w p p' X Y η) {F : Fin 4 → ℝ → ℂ} (hF : ∀ l, Measurable (F l))
-    {a b : Fin 4} (hab : a ≠ b) (hap : a ≠ p) (hap' : a ≠ p') (hbp : b ≠ p) (hbp' : b ≠ p')
-    {ca cb : ℝ} (hca : 0 < ca) (hcb : 0 < cb)
-    (hFa : eLpNorm (F a) 2 (normalizedIntervalMeasure a₀ r) ≤ ENNReal.ofReal ca)
-    (hFb : eLpNorm (F b) 2 (normalizedIntervalMeasure a₀ r) ≤ ENNReal.ofReal cb) :
-    ‖localProgressionForm r w (slotPair F p p' X Y)‖ ≤ ca * cb * η := by
-  have hcov := fin_four_cover hpp (Ne.symm hap) (Ne.symm hbp) (Ne.symm hap') (Ne.symm hbp') hab
-  set z : Fin 4 → ℝ → ℂ := fun l =>
-    if l = a then ((ca : ℂ)⁻¹) • F a else if l = b then ((cb : ℂ)⁻¹) • F b else F l with hz
-  have hca0 : (ca : ℂ) ≠ 0 := by exact_mod_cast hca.ne'
-  have hcb0 : (cb : ℂ) ≠ 0 := by exact_mod_cast hcb.ne'
-  have hzm : ∀ l, Measurable (z l) := by
-    intro l; simp only [hz]; split_ifs
-    · exact (hF a).const_smul _
-    · exact (hF b).const_smul _
-    · exact hF l
-  have hscale : ∀ {c : ℝ}, 0 < c → ∀ {g : ℝ → ℂ},
-      eLpNorm g 2 (normalizedIntervalMeasure a₀ r) ≤ ENNReal.ofReal c →
-      eLpNorm (((c : ℂ)⁻¹) • g) 2 (normalizedIntervalMeasure a₀ r) ≤ 1 := by
-    intro c hc g hg
-    rw [eLpNorm_const_smul]
-    calc ‖((c : ℂ))⁻¹‖ₑ * eLpNorm g 2 (normalizedIntervalMeasure a₀ r)
-        ≤ ENNReal.ofReal c⁻¹ * ENNReal.ofReal c := by
-          gcongr
-          rw [← ofReal_norm, norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hc]
-      _ = 1 := by
-          rw [← ENNReal.ofReal_mul (inv_nonneg.mpr hc.le), inv_mul_cancel₀ hc.ne',
-            ENNReal.ofReal_one]
-  have hz2 : ∀ l, l ≠ p → l ≠ p' → eLpNorm (z l) 2 (normalizedIntervalMeasure a₀ r) ≤ 1 := by
-    intro l h1 h2
-    rcases hcov l with rfl | rfl | rfl | rfl
-    · exact absurd rfl h1
-    · exact absurd rfl h2
-    · simp only [hz, ↓reduceIte]; exact hscale hca hFa
-    · simp only [hz, hab.symm, ↓reduceIte]; exact hscale hcb hFb
-  have hsmall := h z hzm hz2
-  set Gz := slotPair z p p' X Y
-  have he : slotPair F p p' X Y = Function.update (Function.update Gz a ((ca : ℂ) • Gz a)) b
-      ((cb : ℂ) • (Function.update Gz a ((ca : ℂ) • Gz a)) b) := by
-    funext l
-    have hGa : Gz a = z a := slotPair_other hap hap' X Y
-    have hGb : Gz b = z b := slotPair_other hbp hbp' X Y
-    rcases hcov l with rfl | rfl | rfl | rfl
-    · simp [Gz, slotPair_left hpp, Function.update_of_ne hap.symm, Function.update_of_ne hbp.symm]
-    · simp [Gz, slotPair_right, Function.update_of_ne hap'.symm, Function.update_of_ne hbp'.symm]
-    · rw [Function.update_of_ne hab, Function.update_self, hGa, hz]
-      simp only [↓reduceIte, smul_smul, mul_inv_cancel₀ hca0, one_smul]
-      exact slotPair_other hap hap' X Y
-    · rw [Function.update_self, Function.update_of_ne hab.symm, hGb, hz]
-      simp only [hab.symm, ↓reduceIte, smul_smul, mul_inv_cancel₀ hcb0, one_smul]
-      exact slotPair_other hbp hbp' X Y
-  rw [he, localProgressionForm_scale_slot, localProgressionForm_scale_slot, norm_mul, norm_mul,
-    Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hca,
-    abs_of_pos hcb]
-  have : 0 ≤ ca * cb := by positivity
-  nlinarith [norm_nonneg (localProgressionForm r w Gz)]
-
-/-- The pair estimate with the spectators' exact normalized sizes. -/
-theorem PairSmall.le_norm_mul {a₀ r : ℝ} {w : ℝ × ℝ → ℂ} {p p' : Fin 4}
-    (hpp : p ≠ p') {X Y : ℝ → ℂ} {η : ℝ} (hη : 0 ≤ η)
-    (h : PairSmall a₀ r w p p' X Y η) {F : Fin 4 → ℝ → ℂ} (hF : ∀ l, Measurable (F l))
-    {a b : Fin 4} (hab : a ≠ b) (hap : a ≠ p) (hap' : a ≠ p') (hbp : b ≠ p) (hbp' : b ≠ p')
-    (hfa : eLpNorm (F a) 2 (normalizedIntervalMeasure a₀ r) ≠ ⊤)
-    (hfb : eLpNorm (F b) 2 (normalizedIntervalMeasure a₀ r) ≠ ⊤) :
-    ‖localProgressionForm r w (slotPair F p p' X Y)‖ ≤
-      (eLpNorm (F a) 2 (normalizedIntervalMeasure a₀ r)).toReal *
-        (eLpNorm (F b) 2 (normalizedIntervalMeasure a₀ r)).toReal * η := by
-  set na := (eLpNorm (F a) 2 (normalizedIntervalMeasure a₀ r)).toReal
-  set nb := (eLpNorm (F b) 2 (normalizedIntervalMeasure a₀ r)).toReal
-  have hna : 0 ≤ na := ENNReal.toReal_nonneg
-  have hnb : 0 ≤ nb := ENNReal.toReal_nonneg
-  refine le_of_forall_pos_lt_add fun ε hε => ?_
-  set! t := min 1 (ε / (2 * ((na + nb + 1) * (η + 1))))
-  have ht : 0 < t := lt_min one_pos (by positivity)
-  have ht1 : t ≤ 1 := min_le_left _ _
-  have hbound := h.le_mul hpp hF hab hap hap' hbp hbp' (ca := na + t) (cb := nb + t)
-    (by linarith) (by linarith)
-    (by rw [← ENNReal.ofReal_toReal hfa]; exact ENNReal.ofReal_le_ofReal (by linarith))
-    (by rw [← ENNReal.ofReal_toReal hfb]; exact ENNReal.ofReal_le_ofReal (by linarith))
-  have hte : t * ((na + nb + 1) * (η + 1)) ≤ ε / 2 := by
-    have := min_le_right 1 (ε / (2 * ((na + nb + 1) * (η + 1))))
-    calc t * ((na + nb + 1) * (η + 1)) ≤ ε / (2 * ((na + nb + 1) * (η + 1))) *
-          ((na + nb + 1) * (η + 1)) := by gcongr
-      _ = ε / 2 := by field_simp
-  have : (na + t) * (nb + t) * η ≤ na * nb * η + t * ((na + nb + 1) * (η + 1)) := by
-    have : t * t ≤ t := by nlinarith
-    nlinarith [mul_nonneg hna hη, mul_nonneg hnb hη]
-  calc _ ≤ (na + t) * (nb + t) * η := hbound
-    _ ≤ na * nb * η + t * ((na + nb + 1) * (η + 1)) := this
-    _ ≤ na * nb * η + ε / 2 := by linarith
-    _ < na * nb * η + ε := by linarith
-
-/-! ### Several-variable charts from one-variable charts (blueprint lines 642-660) -/
-
-/-- The lift of a one-variable chart along a linear functional `ℓ` on `ℝ^k`:
-`z ↦ φ(ℓ · z)`. -/
-noncomputable def liftChart {d k : ℕ} (B : QuadraticChartData d) (ℓ : Fin k → ℝ) :
-    MultivariableQuadraticChartData k d where
-  horizontal := fun i j => B.horizontal i * ℓ j
-  quadratic := fun i j => B.quadratic * ℓ i * ℓ j
-  symmetric := Matrix.IsSymm.ext fun i j => by ring
-  linear := fun j => B.linear * ℓ j
-  matrix := B.matrix
-  amplitude := B.amplitude
-  smooth := B.smooth
-  compact := B.compact
-
-theorem liftChart_alongLine {d k : ℕ} (B : QuadraticChartData d) (ℓ z : Fin k → ℝ) :
-    multivariableChartAlongLine (liftChart B ℓ) z = dilateQuadraticChart (ℓ ⬝ᵥ z) B := by
-  cases B
-  simp only [multivariableChartAlongLine, liftChart, dilateQuadraticChart, dotProduct,
-    QuadraticChartData.mk.injEq]
-  refine ⟨?_, ?_, ?_, trivial, trivial⟩
-  · funext i
-    simp only [Matrix.mulVec, dotProduct, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun j _ => by ring
-  · simp only [Finset.mul_sum, Finset.sum_mul, pow_two]
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
-  · simp only [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun j _ => by ring
-
-theorem liftChart_atom {d k : ℕ} (B : QuadraticChartData d) (ℓ z : Fin k → ℝ) :
-    multivariableQuadraticChartAtom (liftChart B ℓ) z = quadraticChartAtom B (ℓ ⬝ᵥ z) := by
-  have h := multivariableChartAlongLine_atom (liftChart B ℓ) z 1
-  rw [one_smul, liftChart_alongLine, dilateQuadraticChart_atom, mul_one] at h
-  exact h.symm
-
-theorem liftChart_complexity {d k c₀ : ℕ} {H : ℝ} {B : QuadraticChartData d}
-    (hB : QuadraticChartComplexity c₀ H B) (ℓ : Fin k → ℝ) :
-    MultivariableQuadraticChartComplexity c₀ H (liftChart B ℓ) := by
-  unfold MultivariableQuadraticChartComplexity
-  rw [liftChart_alongLine]
-  exact dilateQuadraticChart_complexity hB _
-
-/-- The product of two several-variable charts in the same variables. -/
-noncomputable def mvProductChart {k d e : ℕ} (M : MultivariableQuadraticChartData k d)
-    (N : MultivariableQuadraticChartData k e) : MultivariableQuadraticChartData k (d + e) where
-  horizontal := Fin.append M.horizontal N.horizontal
-  quadratic := M.quadratic + N.quadratic
-  symmetric := M.symmetric.add N.symmetric
-  linear := M.linear + N.linear
-  matrix := chartBlockMatrix M.matrix N.matrix
-  amplitude := productChartAmplitude (multivariableChartAlongLine M 0)
-    (multivariableChartAlongLine N 0)
-  smooth := productChartAmplitude_smooth _ _
-  compact := productChartAmplitude_compact _ _
-
-theorem mvProductChart_alongLine {k d e : ℕ} (M : MultivariableQuadraticChartData k d)
-    (N : MultivariableQuadraticChartData k e) (v : Fin k → ℝ) :
-    multivariableChartAlongLine (mvProductChart M N) v =
-      productQuadraticChart (multivariableChartAlongLine M v)
-        (multivariableChartAlongLine N v) := by
-  simp only [multivariableChartAlongLine, mvProductChart, productQuadraticChart,
-    QuadraticChartData.mk.injEq]
-  refine ⟨?_, ?_, ?_, trivial, ?_⟩
-  · funext i
-    refine Fin.addCases (fun i => ?_) (fun i => ?_) i
-    · simp only [Matrix.mulVec]
-      rw [Fin.append_left]
-      exact congrArg (· ⬝ᵥ v) (Fin.append_left M.horizontal N.horizontal i)
-    · simp only [Matrix.mulVec]
-      rw [Fin.append_right]
-      exact congrArg (· ⬝ᵥ v) (Fin.append_right M.horizontal N.horizontal i)
-  · simp only [Matrix.add_apply, mul_add, add_mul, Finset.sum_add_distrib]
-  · simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]
-  · rfl
-
-theorem mvProductChart_atom {k d e : ℕ} (M : MultivariableQuadraticChartData k d)
-    (N : MultivariableQuadraticChartData k e) (z : Fin k → ℝ) :
-    multivariableQuadraticChartAtom (mvProductChart M N) z =
-      multivariableQuadraticChartAtom M z * multivariableQuadraticChartAtom N z := by
-  have h := multivariableChartAlongLine_atom (mvProductChart M N) z 1
-  have hM := multivariableChartAlongLine_atom M z 1
-  have hN := multivariableChartAlongLine_atom N z 1
-  rw [one_smul] at h hM hN
-  rw [← h, ← hM, ← hN, mvProductChart_alongLine, productQuadraticChart_atom]
-
-theorem mvProductChart_complexity {k d e c₀ : ℕ} {H : ℝ}
-    {M : MultivariableQuadraticChartData k d} {N : MultivariableQuadraticChartData k e}
-    (hM : MultivariableQuadraticChartComplexity c₀ H M)
-    (hN : MultivariableQuadraticChartComplexity c₀ H N) (hc : 1 ≤ c₀) :
-    MultivariableQuadraticChartComplexity c₀ (H ^ 6) (mvProductChart M N) := by
-  unfold MultivariableQuadraticChartComplexity at *
-  rw [mvProductChart_alongLine]
-  exact productQuadraticChart_complexity hM hN hc
-
 /-- Dilation of a several-variable chart: `z ↦ Q(a z)`. -/
 noncomputable def mvDilateChart {k d : ℕ} (a : ℝ) (A : MultivariableQuadraticChartData k d) :
     MultivariableQuadraticChartData k d where
@@ -2900,71 +2533,71 @@ theorem mvSeparatedPhase (c₀ : ℕ) (hc : 1 ≤ c₀) (k : ℕ) (hk1 : 1 ≤ k
   obtain ⟨Dw, hDw, hweyl⟩ := weylSplitting c₀ hc R hR
   obtain ⟨Ds, hDs, DJs, hsplit⟩ := splitFourierExpansion c₀ hc k R hR
   set Dm : ℕ := 12 * (1 + Dw) + Ds * (1 + Dw) ^ Ds + Dw * Ds + Dw + 3 with hDm
-  have hDm1 : Dw * Ds ≤ Dm := by
+  have! hDm1 : Dw * Ds ≤ Dm := by
     rw [hDm]; generalize Ds * (1 + Dw) ^ Ds = x; generalize Dw * Ds = y; omega
-  have hDm2 : Dw + 2 ≤ Dm := by
+  have! hDm2 : Dw + 2 ≤ Dm := by
     rw [hDm]; generalize Ds * (1 + Dw) ^ Ds = x; generalize Dw * Ds = y; omega
-  have hDm3 : Dw ≤ Dm := by omega
+  have! hDm3 : Dw ≤ Dm := by omega
   refine ⟨Dm, by omega, fun J => DJs J * (1 + Dw) ^ (DJs J) + Dw * DJs J + 1, ?_⟩
   intro d H δ A hA θ hθm hθb hθL hθs hδ hF X
   obtain ⟨U, Q, hQU, hPU, hiso, hQh, hPh, hVs, hΛ⟩ :=
     hweyl hk1 hk3 H A hA θ hθm hθb hθL hθs δ hδ hF
   set B := Real.exp ((Dw : ℝ) * (1 + Real.log H + Real.log (max 1 δ⁻¹)) ^ Dw) with hBdef
-  have hH1 : 1 ≤ H := by linarith [hA.lower, Real.add_one_le_exp (2 : ℝ)]
-  have hlogH : 2 ≤ Real.log H := by
+  have! hH1 : 1 ≤ H := by linarith [hA.lower, Real.add_one_le_exp (2 : ℝ)]
+  have! hlogH : 2 ≤ Real.log H := by
     rw [← Real.log_exp 2]; exact Real.log_le_log (Real.exp_pos 2) hA.lower
-  have hlogδ : 0 ≤ Real.log (max 1 δ⁻¹) := Real.log_nonneg (le_max_left _ _)
-  have hX3 : 3 ≤ X := by simp only [X]; linarith
-  have hX1 : 1 ≤ X := by linarith
-  have hXD : 1 ≤ (Dw : ℝ) * X ^ Dw := by
+  have! hlogδ : 0 ≤ Real.log (max 1 δ⁻¹) := Real.log_nonneg (le_max_left _ _)
+  have! hX3 : 3 ≤ X := by simp only [X]; linarith
+  have! hX1 : 1 ≤ X := by linarith
+  have! hXD : 1 ≤ (Dw : ℝ) * X ^ Dw := by
     have : (1 : ℝ) ≤ X ^ Dw := one_le_pow₀ hX1
     have : (1 : ℝ) ≤ Dw := by exact_mod_cast hDw
     nlinarith
-  have hB2 : 2 ≤ B := by
+  have! hB2 : 2 ≤ B := by
     have : Real.exp 1 ≤ B := Real.exp_le_exp.mpr hXD
     linarith [Real.add_one_le_exp (1 : ℝ)]
-  have hQs : Q.IsSymm := isSymm_of_realMatrixOperator_starProjection hQU
-  have hiso' := isotropy_matrix_of_starProjection hPU hiso
+  have! hQs : Q.IsSymm := isSymm_of_realMatrixOperator_starProjection hQU
+  have! hiso' := isotropy_matrix_of_starProjection hPU hiso
   obtain ⟨ι, hι, σ, hcard, hσ, hrest⟩ := hsplit (d := d) H B hA.lower hA.dimension hB2
     A.matrix Q (fun i j => hA.height i j) hQs hQh hiso'
   obtain ⟨a, hexp, hsumm, htot, hJ⟩ := hrest A rfl hA hVs
   set! M := separatedPhaseMatrix A.matrix Q with hMdef
-  have hΛe := effectiveReturnQuadratic_eq_mvEffQuad A Q
-  have hHX : 1 + Real.log H ≤ X := by simp only [X]; linarith only [hlogδ]
-  have hbudget := exp_log_budget_le (Ds := Ds) (Dm := Dm) hH1 hX1 hDw hHX hDm1 (by
+  have! hΛe := effectiveReturnQuadratic_eq_mvEffQuad A Q
+  have! hHX : 1 + Real.log H ≤ X := by simp only [X]; linarith only [hlogδ]
+  have! hbudget := exp_log_budget_le (Ds := Ds) (Dm := Dm) hH1 hX1 hDw hHX hDm1 (by
     rw [hDm]; push_cast
     have : (0 : ℝ) ≤ Dw * Ds := by positivity
     linarith)
   change Real.exp (Ds * (1 + Real.log H + Real.log B) ^ Ds) ≤ _ at hbudget
-  have hmain : ∀ {y : ℝ}, y ≤ Real.exp (Ds * (1 + Real.log H + Real.log B) ^ Ds) →
+  have! hmain : ∀ {y : ℝ}, y ≤ Real.exp (Ds * (1 + Real.log H + Real.log B) ^ Ds) →
       y ≤ Real.exp (Dm * X ^ Dm) := fun h => h.trans hbudget
   refine ⟨M, ?_, ?_, ι, hι, σ, hmain hcard, fun p i => (hσ p i).trans
     (mul_le_mul_of_nonneg_right (hmain le_rfl) (by
       have := frequencyLength_nonneg p.2; linarith)), a, ?_, hsumm, hmain htot, ?_⟩
   · intro i j
-    have h := separatedPhaseMatrix_height (H := H) (B := B) hH1 (by linarith) A.matrix Q
+    have! h := separatedPhaseMatrix_height (H := H) (B := B) hH1 (by linarith) A.matrix Q
       (fun i j => hA.height i j) hQh i j
-    have hdX : (d : ℝ) ≤ X := by
+    have! hdX : (d : ℝ) ≤ X := by
       have := hA.dimension; simp only [X]; linarith
-    have hb := phase_height_budget (Dw := Dw) hDw hH1 (by simp only [X]; linarith) hX3 hdX
+    have! hb := phase_height_budget (Dw := Dw) hDw hH1 (by simp only [X]; linarith) hX3 hdX
     refine h.trans (hb.trans (exp_poly_le hX1 hDm2 (by
       rw [hDm]; push_cast
       have : (0 : ℝ) ≤ Ds * (1 + Dw) ^ Ds + Dw * Ds := by positivity
       linarith)))
   · intro i j
-    have h := realMatrix_abs_entry_le_norm (mvEffQuad A M) i j
-    have hΛ' := hΛ
+    have! h := realMatrix_abs_entry_le_norm (mvEffQuad A M) i j
+    have! hΛ' := hΛ
     rw [one_sub_map_cast, hΛe] at hΛ'
     refine (h.trans hΛ').trans (exp_poly_le hX1 hDm3 (by
       rw [hDm]; push_cast
       have : (0 : ℝ) ≤ Ds * (1 + Dw) ^ Ds + Dw * Ds := by positivity
       linarith))
   · intro z hz
-    have h := hexp z hz
+    have! h := hexp z hz
     rw [hΛe] at h
     exact h
   · intro J
-    have hbudgetJ := exp_log_budget_le (Ds := DJs J)
+    have! hbudgetJ := exp_log_budget_le (Ds := DJs J)
       (Dm := DJs J * (1 + Dw) ^ DJs J + Dw * DJs J + 1) hH1 hX1 hDw hHX (by omega) (by
         push_cast
         have : (0 : ℝ) ≤ Dw * DJs J := by positivity
@@ -2986,44 +2619,34 @@ theorem fourierChar_add_half_div (ν x : ℝ) (hν : ν ≠ 0) :
     rw [Complex.exp_pi_mul_I]
   rw [h2]; ring
 
-theorem continuous_fourierChar_mul (ν : ℝ) :
-    Continuous fun x : ℝ => (Real.fourierChar (ν * x) : ℂ) :=
-  continuous_subtype_val.comp (Real.continuous_fourierChar.comp (continuous_const.mul
-      continuous_id))
-
-theorem hasCompactSupport_of_abs_le {f : ℝ → ℂ} {R : ℝ} (hs : ∀ x, R < |x| → f x = 0) :
-    HasCompactSupport f :=
-  HasCompactSupport.intro (isCompact_closedBall 0 R) fun x hx => hs x (by
-    rw [Metric.mem_closedBall, Real.dist_eq, sub_zero] at hx; linarith [not_le.mp hx])
-
 /-- Fourier decay of a Lipschitz function of compact support, by the half-period shift. -/
 theorem lipschitz_fourier_decay {f : ℝ → ℂ} {L R : ℝ} (hR : 0 ≤ R) (hf : Continuous f)
     (hL : ∀ x y, ‖f x - f y‖ ≤ L * |x - y|) (hs : ∀ x, R < |x| → f x = 0) {ν : ℝ}
     (hν : 1 ≤ |ν|) :
     ‖∫ x, f x * (Real.fourierChar (ν * x) : ℂ)‖ ≤ L * (R + 1) / |ν| := by
-  have hν0 : ν ≠ 0 := by intro h; rw [h, abs_zero] at hν; linarith
-  have hνp : 0 < |ν| := abs_pos.mpr hν0
+  have! hν0 : ν ≠ 0 := by intro h; rw [h, abs_zero] at hν; linarith
+  have! hνp : 0 < |ν| := abs_pos.mpr hν0
   set h := 1 / (2 * ν) with hh
-  have hha : |h| = 1 / (2 * |ν|) := by rw [hh, abs_div, abs_mul]; norm_num
-  have hh1 : |h| ≤ 1 / 2 := by
+  have! hha : |h| = 1 / (2 * |ν|) := by rw [hh, abs_div, abs_mul]; norm_num
+  have! hh1 : |h| ≤ 1 / 2 := by
     rw [hha, div_le_div_iff₀ (by positivity) (by norm_num)]; linarith
-  have hfc := hasCompactSupport_of_abs_le hs
-  have hcont : Continuous fun x => f x * (Real.fourierChar (ν * x) : ℂ) :=
+  have! hfc := hasCompactSupport_of_abs_le hs
+  have! hcont : Continuous fun x => f x * (Real.fourierChar (ν * x) : ℂ) :=
     hf.mul (continuous_fourierChar_mul ν)
-  have hint : Integrable fun x => f x * (Real.fourierChar (ν * x) : ℂ) :=
+  have! hint : Integrable fun x => f x * (Real.fourierChar (ν * x) : ℂ) :=
     hcont.integrable_of_hasCompactSupport (hfc.mul_right)
-  have hcont' : Continuous fun x => f (x + h) * (Real.fourierChar (ν * x) : ℂ) :=
+  have! hcont' : Continuous fun x => f (x + h) * (Real.fourierChar (ν * x) : ℂ) :=
     (hf.comp (continuous_id.add continuous_const)).mul
       (continuous_fourierChar_mul ν)
-  have hint' : Integrable fun x => f (x + h) * (Real.fourierChar (ν * x) : ℂ) :=
+  have! hint' : Integrable fun x => f (x + h) * (Real.fourierChar (ν * x) : ℂ) :=
     hcont'.integrable_of_hasCompactSupport ((hfc.comp_homeomorph (Homeomorph.addRight h)).mul_right)
-  have hshift : (∫ x, f x * (Real.fourierChar (ν * x) : ℂ)) =
+  have! hshift : (∫ x, f x * (Real.fourierChar (ν * x) : ℂ)) =
       -∫ x, f (x + h) * (Real.fourierChar (ν * x) : ℂ) := by
     rw [← integral_add_right_eq_self (fun x => f x * (Real.fourierChar (ν * x) : ℂ)) h,
       ← integral_neg]
     congr 1; funext x
     rw [fourierChar_add_half_div ν x hν0]; ring
-  have h2 : 2 * (∫ x, f x * (Real.fourierChar (ν * x) : ℂ)) =
+  have! h2 : 2 * (∫ x, f x * (Real.fourierChar (ν * x) : ℂ)) =
       ∫ x, (f x - f (x + h)) * (Real.fourierChar (ν * x) : ℂ) := by
     have : (∫ x, (f x - f (x + h)) * (Real.fourierChar (ν * x) : ℂ)) =
         (∫ x, f x * (Real.fourierChar (ν * x) : ℂ)) -
@@ -3031,7 +2654,7 @@ theorem lipschitz_fourier_decay {f : ℝ → ℂ} {L R : ℝ} (hR : 0 ≤ R) (hf
       rw [← integral_sub hint hint']; congr 1; funext x; ring
     rw [this]
     linear_combination hshift
-  have hbound : ∀ x, ‖(f x - f (x + h)) * (Real.fourierChar (ν * x) : ℂ)‖ ≤
+  have! hbound : ∀ x, ‖(f x - f (x + h)) * (Real.fourierChar (ν * x) : ℂ)‖ ≤
       Set.indicator (Set.Icc (-(R + 1)) (R + 1)) (fun _ => L * |h|) x := by
     intro x
     rw [norm_mul, Circle.norm_coe, mul_one]
@@ -3040,21 +2663,21 @@ theorem lipschitz_fourier_decay {f : ℝ → ℂ} {L R : ℝ} (hR : 0 ≤ R) (hf
       have := hL x (x + h)
       rwa [show x - (x + h) = -h by ring, abs_neg] at this
     · rw [Set.indicator_of_notMem hx]
-      have hx' : R + 1 < |x| := by
+      have! hx' : R + 1 < |x| := by
         rw [Set.mem_Icc, not_and_or, not_le, not_le] at hx
         rcases hx with hx | hx
         · rw [abs_of_neg (by linarith)]; linarith
         · rw [abs_of_pos (by linarith)]; linarith
-      have hxh : R < |x + h| := by
+      have! hxh : R < |x + h| := by
         have := abs_add_le (x + h) (-h)
         rw [add_neg_cancel_right, abs_neg] at this
         linarith
       rw [hs x (by linarith), hs (x + h) hxh, sub_zero, norm_zero]
-  have hL0 : 0 ≤ L := by
+  have! hL0 : 0 ≤ L := by
     have := hL 0 1
-    have h0 : 0 ≤ ‖f 0 - f 1‖ := norm_nonneg _
+    have! h0 : 0 ≤ ‖f 0 - f 1‖ := norm_nonneg _
     norm_num at this; linarith
-  have hI : ‖∫ x, (f x - f (x + h)) * (Real.fourierChar (ν * x) : ℂ)‖ ≤ L * |h| * (2 * (R + 1)) :=
+  have! hI : ‖∫ x, (f x - f (x + h)) * (Real.fourierChar (ν * x) : ℂ)‖ ≤ L * |h| * (2 * (R + 1)) :=
       by
     calc _ ≤ ∫ x, Set.indicator (Set.Icc (-(R + 1)) (R + 1)) (fun _ => L * |h|) x :=
           norm_integral_le_of_norm_le
@@ -3063,59 +2686,16 @@ theorem lipschitz_fourier_decay {f : ℝ → ℂ} {L R : ℝ} (hR : 0 ≤ R) (hf
       _ = L * |h| * (2 * (R + 1)) := by
           rw [integral_indicator_const _ measurableSet_Icc, Real.volume_real_Icc, smul_eq_mul]
           rw [max_eq_left (by linarith)]; ring
-  have h2n : ‖2 * (∫ x, f x * (Real.fourierChar (ν * x) : ℂ))‖ =
+  have! h2n : ‖2 * (∫ x, f x * (Real.fourierChar (ν * x) : ℂ))‖ =
       2 * ‖∫ x, f x * (Real.fourierChar (ν * x) : ℂ)‖ := by
     rw [norm_mul]; norm_num
-  have key : 2 * ‖∫ x, f x * (Real.fourierChar (ν * x) : ℂ)‖ ≤ L * |h| * (2 * (R + 1)) := by
+  have! key : 2 * ‖∫ x, f x * (Real.fourierChar (ν * x) : ℂ)‖ ≤ L * |h| * (2 * (R + 1)) := by
     rw [← h2n, h2]; exact hI
-  have e : L * |h| * (2 * (R + 1)) = 2 * (L * (R + 1) / |ν|) / 2 := by
+  have! e : L * |h| * (2 * (R + 1)) = 2 * (L * (R + 1) / |ν|) / 2 := by
     rw [hha]; field_simp
   rw [e] at key
   have : 0 ≤ L * (R + 1) / |ν| := by positivity
   linarith [norm_nonneg (∫ x, f x * (Real.fourierChar (ν * x) : ℂ))]
-
-/-- A function with vanishing integral against a low frequency. -/
-theorem zero_mean_fourier_small {f : ℝ → ℂ} {K R : ℝ} (hR : 0 ≤ R) (hf : Continuous f)
-    (hK : ∀ x, ‖f x‖ ≤ K) (hs : ∀ x, R < |x| → f x = 0) (h0 : ∫ x, f x = 0) (ν : ℝ) :
-    ‖∫ x, f x * (Real.fourierChar (ν * x) : ℂ)‖ ≤ 2 * Real.pi * K * |ν| * R * (2 * R) := by
-  have hfc := hasCompactSupport_of_abs_le hs
-  have hfi : Integrable f := hf.integrable_of_hasCompactSupport hfc
-  have hcont : Continuous fun x => f x * (Real.fourierChar (ν * x) : ℂ) :=
-    hf.mul (continuous_fourierChar_mul ν)
-  have hint : Integrable fun x => f x * (Real.fourierChar (ν * x) : ℂ) :=
-    hcont.integrable_of_hasCompactSupport (hfc.mul_right)
-  have he : (∫ x, f x * (Real.fourierChar (ν * x) : ℂ)) =
-      ∫ x, f x * ((Real.fourierChar (ν * x) : ℂ) - 1) := by
-    rw [show (fun x => f x * ((Real.fourierChar (ν * x) : ℂ) - 1)) =
-      fun x => f x * (Real.fourierChar (ν * x) : ℂ) - f x by funext x; ring,
-      integral_sub hint hfi, h0, sub_zero]
-  have hK0 : 0 ≤ K := (norm_nonneg _).trans (hK 0)
-  have hbound : ∀ x, ‖f x * ((Real.fourierChar (ν * x) : ℂ) - 1)‖ ≤
-      Set.indicator (Set.Icc (-R) R) (fun _ => K * (2 * Real.pi * (|ν| * R))) x := by
-    intro x
-    by_cases hx : x ∈ Set.Icc (-R) R
-    · rw [Set.indicator_of_mem hx, norm_mul]
-      refine mul_le_mul (hK x) ((chart_fourierChar_sub_one_norm_le _).trans ?_) (norm_nonneg _)
-        hK0
-      rw [abs_mul]
-      gcongr
-      exact abs_le.mpr hx
-    · rw [Set.indicator_of_notMem hx]
-      have hx' : R < |x| := by
-        rw [Set.mem_Icc, not_and_or, not_le, not_le] at hx
-        rcases hx with hx | hx
-        · rw [abs_of_neg (by linarith)]; linarith
-        · rw [abs_of_pos (by linarith)]; linarith
-      rw [hs x hx', zero_mul, norm_zero]
-  rw [he]
-  calc _ ≤ ∫ x, Set.indicator (Set.Icc (-R) R) (fun _ => K * (2 * Real.pi * (|ν| * R))) x :=
-        norm_integral_le_of_norm_le ((continuous_const.integrableOn_Icc).integrable_indicator
-            measurableSet_Icc)
-          (Filter.Eventually.of_forall hbound)
-    _ = _ := by
-        rw [integral_indicator_const _ measurableSet_Icc, Real.volume_real_Icc, smul_eq_mul,
-          max_eq_left (by linarith)]
-        ring
 
 /-! ### The doubled kernel in three variables -/
 
@@ -3138,27 +2718,27 @@ theorem sixTheta_fourier_bound {W : ℝ × ℝ → ℂ} {K R S : ℝ} (hR : 0 �
     (hK : ∀ p, ‖W p‖ ≤ K) (hs : ∀ p, W p ≠ 0 → |p.1| ≤ R ∧ |p.2| ≤ R) (ν : Fin 3 → ℝ)
     (hS : ∀ u, ‖∫ τ, W (u, τ) * (Real.fourierChar (ν 1 * τ) : ℂ)‖ ≤ S) :
     ‖∫ z, sixTheta W z * (Real.fourierChar (ν ⬝ᵥ z) : ℂ)‖ ≤ 2 * R * (S * (2 * R * K)) := by
-  have hK0 : 0 ≤ K := (norm_nonneg _).trans (hK 0)
-  have hS0 : 0 ≤ S := (norm_nonneg _).trans (hS 0)
+  have! hK0 : 0 ≤ K := (norm_nonneg _).trans (hK 0)
+  have! hS0 : 0 ≤ S := (norm_nonneg _).trans (hS 0)
   set F : ℝ × (Fin 2 → ℝ) → ℂ := fun p =>
     sixTheta W (Fin.insertNth 0 p.1 p.2) *
       (Real.fourierChar (ν ⬝ᵥ (Fin.insertNth 0 p.1 p.2 : Fin 3 → ℝ)) : ℂ) with hF
-  have hFe : ∀ a (y : Fin 2 → ℝ), F (a, y) = (Real.fourierChar (ν 0 * a) : ℂ) *
+  have! hFe : ∀ a (y : Fin 2 → ℝ), F (a, y) = (Real.fourierChar (ν 0 * a) : ℂ) *
       ((W (a, y 0) * (Real.fourierChar (ν 1 * y 0) : ℂ)) *
         (conj (W (a, y 1)) * (Real.fourierChar (ν 2 * y 1) : ℂ))) := by
     intro a y
     simp only [hF, sixTheta, dotProduct, Fin.sum_univ_three]
-    have e0 : (Fin.insertNth 0 a y : Fin 3 → ℝ) 0 = a := Fin.insertNth_apply_same _ _ _
-    have e1 : (Fin.insertNth 0 a y : Fin 3 → ℝ) 1 = y 0 := by
+    have! e0 : (Fin.insertNth 0 a y : Fin 3 → ℝ) 0 = a := Fin.insertNth_apply_same _ _ _
+    have! e1 : (Fin.insertNth 0 a y : Fin 3 → ℝ) 1 = y 0 := by
       change (Fin.insertNth 0 a y : Fin 3 → ℝ) (Fin.succAbove 0 0) = y 0
       exact Fin.insertNth_apply_succAbove (α := fun _ => ℝ) (0 : Fin 3) a y 0
-    have e2 : (Fin.insertNth 0 a y : Fin 3 → ℝ) 2 = y 1 := by
+    have! e2 : (Fin.insertNth 0 a y : Fin 3 → ℝ) 2 = y 1 := by
       change (Fin.insertNth 0 a y : Fin 3 → ℝ) (Fin.succAbove 0 1) = y 1
       exact Fin.insertNth_apply_succAbove (α := fun _ => ℝ) (0 : Fin 3) a y 1
     rw [e0, e1, e2, AddChar.map_add_eq_mul, AddChar.map_add_eq_mul, Circle.coe_mul,
       Circle.coe_mul]
     ring
-  have hWc : HasCompactSupport W := by
+  have! hWc : HasCompactSupport W := by
     refine HasCompactSupport.intro (isCompact_closedBall (0 : ℝ × ℝ) R) fun p hp => ?_
     by_contra h
     obtain ⟨h1, h2⟩ := hs p h
@@ -3166,8 +2746,8 @@ theorem sixTheta_fourier_bound {W : ℝ × ℝ → ℂ} {K R S : ℝ} (hR : 0 �
     rw [Metric.mem_closedBall, dist_zero_right, Prod.norm_def, max_le_iff, Real.norm_eq_abs,
       Real.norm_eq_abs]
     exact ⟨h1, h2⟩
-  have hcont : Continuous F := by
-    have hins : Continuous fun p : ℝ × (Fin 2 → ℝ) => (Fin.insertNth 0 p.1 p.2 : Fin 3 → ℝ) :=
+  have! hcont : Continuous F := by
+    have! hins : Continuous fun p : ℝ × (Fin 2 → ℝ) => (Fin.insertNth 0 p.1 p.2 : Fin 3 → ℝ) :=
       Continuous.finInsertNth (A := fun _ : Fin 3 => ℝ) 0 continuous_fst continuous_snd
     refine Continuous.mul ?_ (continuous_subtype_val.comp
       (Real.continuous_fourierChar.comp ((continuous_const.dotProduct continuous_id).comp hins)))
@@ -3175,13 +2755,13 @@ theorem sixTheta_fourier_bound {W : ℝ × ℝ → ℂ} {K R S : ℝ} (hR : 0 �
     exact (hW.comp (((continuous_apply 0).comp hins).prodMk ((continuous_apply 1).comp hins))).mul
       (Complex.continuous_conj.comp
         (hW.comp (((continuous_apply 0).comp hins).prodMk ((continuous_apply 2).comp hins))))
-  have hFc : HasCompactSupport F := by
+  have! hFc : HasCompactSupport F := by
     refine HasCompactSupport.intro (isCompact_closedBall (0 : ℝ × (Fin 2 → ℝ)) R) fun p hp => ?_
     obtain ⟨a, y⟩ := p
     rw [hFe]
     by_contra h
-    have h1 : W (a, y 0) ≠ 0 := fun h0 => h (by rw [h0]; ring)
-    have h2 : W (a, y 1) ≠ 0 := fun h0 => h (by rw [h0]; simp)
+    have! h1 : W (a, y 0) ≠ 0 := fun h0 => h (by rw [h0]; ring)
+    have! h2 : W (a, y 1) ≠ 0 := fun h0 => h (by rw [h0]; simp)
     apply hp
     rw [Metric.mem_closedBall, dist_zero_right, Prod.norm_def, max_le_iff, Real.norm_eq_abs]
     refine ⟨(hs _ h1).1, (pi_norm_le_iff_of_nonneg hR).mpr fun i => ?_⟩
@@ -3189,9 +2769,9 @@ theorem sixTheta_fourier_bound {W : ℝ × ℝ → ℂ} {K R S : ℝ} (hR : 0 �
     fin_cases i
     · exact (hs _ h1).2
     · exact (hs _ h2).2
-  have hFi : Integrable F := hcont.integrable_of_hasCompactSupport hFc
+  have! hFi : Integrable F := hcont.integrable_of_hasCompactSupport hFc
   rw [integral_fin_three, Measure.volume_eq_prod, integral_prod _ hFi]
-  have hinner : ∀ a, ‖∫ y, F (a, y)‖ ≤
+  have! hinner : ∀ a, ‖∫ y, F (a, y)‖ ≤
       Set.indicator (Set.Icc (-R) R) (fun _ => S * (2 * R * K)) a := by
     intro a
     rw [integral_fin_two]
@@ -3203,7 +2783,7 @@ theorem sixTheta_fourier_bound {W : ℝ × ℝ → ℂ} {K R S : ℝ} (hR : 0 �
     by_cases ha : a ∈ Set.Icc (-R) R
     · rw [Set.indicator_of_mem ha]
       refine mul_le_mul (hS a) ?_ (norm_nonneg _) hS0
-      have hb : ∀ c, ‖conj (W (a, c)) * (Real.fourierChar (ν 2 * c) : ℂ)‖ ≤
+      have! hb : ∀ c, ‖conj (W (a, c)) * (Real.fourierChar (ν 2 * c) : ℂ)‖ ≤
           Set.indicator (Set.Icc (-R) R) (fun _ => K) c := by
         intro c
         rw [norm_mul, Circle.norm_coe, mul_one, Complex.norm_conj]
@@ -3211,7 +2791,7 @@ theorem sixTheta_fourier_bound {W : ℝ × ℝ → ℂ} {K R S : ℝ} (hR : 0 �
         · rw [Set.indicator_of_mem hc]; exact hK _
         · rw [Set.indicator_of_notMem hc]
           by_contra hne
-          have hW0 : W (a, c) ≠ 0 := fun h0 => hne (by rw [h0, norm_zero])
+          have! hW0 : W (a, c) ≠ 0 := fun h0 => hne (by rw [h0, norm_zero])
           exact hc (abs_le.mp (hs _ hW0).2)
       calc _ ≤ ∫ c, Set.indicator (Set.Icc (-R) R) (fun _ => K) c :=
             norm_integral_le_of_norm_le
@@ -3222,7 +2802,7 @@ theorem sixTheta_fourier_bound {W : ℝ × ℝ → ℂ} {K R S : ℝ} (hR : 0 �
               max_eq_left (by linarith)]
             ring
     · rw [Set.indicator_of_notMem ha]
-      have hz : ∀ b, W (a, b) = 0 := by
+      have! hz : ∀ b, W (a, b) = 0 := by
         intro b
         by_contra hne
         exact ha (abs_le.mp (hs _ hne).1)
@@ -3406,11 +2986,11 @@ theorem sixTheta_expansion_bound {W : ℝ × ℝ → ℂ} {K L : ℝ} (hW : Cont
         8 * (K ^ 2 * (2 * Real.pi * (9 * α)))) +
       8 * (K ^ 2 * ∑' p, if p ∈ F then 0 else ‖a p‖) := by
   classical
-  have hK0 : 0 ≤ K := (norm_nonneg _).trans (hK 0)
+  have! hK0 : 0 ≤ K := (norm_nonneg _).trans (hK 0)
   set tailF := ∑' p, if p ∈ F then 0 else ‖a p‖ with htailF
-  have htail0 : 0 ≤ tailF := tsum_nonneg fun p => by split_ifs <;> positivity
+  have! htail0 : 0 ≤ tailF := tsum_nonneg fun p => by split_ifs <;> positivity
   set! ν : τt → Fin 3 → ℝ := fun p i => b i + ∑ j, σ p j * V j i with hνdef
-  have hν : ∀ p z, ν p ⬝ᵥ z = b ⬝ᵥ z + σ p ⬝ᵥ V.mulVec z := by
+  have! hν : ∀ p z, ν p ⬝ᵥ z = b ⬝ᵥ z + σ p ⬝ᵥ V.mulVec z := by
     intro p z
     simp only [hνdef, dotProduct, Matrix.mulVec, add_mul, Finset.sum_add_distrib,
       Finset.mul_sum, Finset.sum_mul]
@@ -3420,33 +3000,33 @@ theorem sixTheta_expansion_bound {W : ℝ × ℝ → ℂ} {K L : ℝ} (hW : Cont
   set! e2 : (Fin 3 → ℝ) → ℂ := fun z => (Real.fourierChar (z ⬝ᵥ N.mulVec z) : ℂ) with he2
   set! ph : τt → (Fin 3 → ℝ) → ℂ := fun p z => (Real.fourierChar (ν p ⬝ᵥ z) : ℂ) with hph
   -- pointwise remainder
-  have hpt : ∀ z : Fin 3 → ℝ, (∀ i, |z i| ≤ 1) →
+  have! hpt : ∀ z : Fin 3 → ℝ, (∀ i, |z i| ≤ 1) →
       ‖Φ z - ∑ p ∈ F, a p * (e2 z * ph p z)‖ ≤ tailF := by
     intro z hz
     set! X := z ⬝ᵥ N.mulVec z + b ⬝ᵥ z with hX
     set! f : τt → ℂ := fun p => a p * (Real.fourierChar (σ p ⬝ᵥ V.mulVec z) : ℂ) with hf
-    have hS := hexp z hz
-    have hF' : HasSum (fun p => if p ∈ F then f p else 0) (∑ p ∈ F, f p) := by
-      have h0 : HasSum (fun p => if p ∈ F then f p else 0)
+    have! hS := hexp z hz
+    have! hF' : HasSum (fun p => if p ∈ F then f p else 0) (∑ p ∈ F, f p) := by
+      have! h0 : HasSum (fun p => if p ∈ F then f p else 0)
           (∑ p ∈ F, if p ∈ F then f p else 0) :=
         hasSum_sum_of_ne_finset_zero (fun p hp => by simp [hp])
       convert h0 using 1
       exact Finset.sum_congr rfl fun p hp => by simp [hp]
-    have hdiff := hS.sub hF'
-    have hfn : ∀ p, ‖f p - (if p ∈ F then f p else 0)‖ = if p ∈ F then 0 else ‖a p‖ := by
+    have! hdiff := hS.sub hF'
+    have! hfn : ∀ p, ‖f p - (if p ∈ F then f p else 0)‖ = if p ∈ F then 0 else ‖a p‖ := by
       intro p
       split_ifs with hp
       · simp
       · rw [sub_zero, hf, norm_mul, Circle.norm_coe, mul_one]
-    have hsn : Summable fun p => ‖f p - (if p ∈ F then f p else 0)‖ := by
+    have! hsn : Summable fun p => ‖f p - (if p ∈ F then f p else 0)‖ := by
       simp only [hfn]
       exact Summable.of_nonneg_of_le (fun p => by split_ifs <;> positivity)
         (fun p => by split_ifs <;> simp) hsum
-    have hnorm : ‖(Real.fourierChar (-X) : ℂ) * Φ z - ∑ p ∈ F, f p‖ ≤ tailF := by
+    have! hnorm : ‖(Real.fourierChar (-X) : ℂ) * Φ z - ∑ p ∈ F, f p‖ ≤ tailF := by
       rw [← hdiff.tsum_eq]
       refine (norm_tsum_le_tsum_norm hsn).trans (le_of_eq ?_)
       simp only [hfn, htailF]
-    have he : Φ z - ∑ p ∈ F, a p * (e2 z * ph p z) =
+    have! he : Φ z - ∑ p ∈ F, a p * (e2 z * ph p z) =
         (Real.fourierChar X : ℂ) * ((Real.fourierChar (-X) : ℂ) * Φ z - ∑ p ∈ F, f p) := by
       rw [mul_sub, ← mul_assoc, ← Circle.coe_mul, ← AddChar.map_add_eq_mul, add_neg_cancel,
         AddChar.map_zero_eq_one, Circle.coe_one, one_mul, Finset.mul_sum]
@@ -3458,30 +3038,30 @@ theorem sixTheta_expansion_bound {W : ℝ × ℝ → ℂ} {K L : ℝ} (hW : Cont
     rw [he, norm_mul, Circle.norm_coe, one_mul]
     exact hnorm
   -- each retained term
-  have hterm : ∀ p ∈ F, ‖∫ z, sixTheta W z * (e2 z * ph p z)‖ ≤
+  have! hterm : ∀ p ∈ F, ‖∫ z, sixTheta W z * (e2 z * ph p z)‖ ≤
       4 * K * (4 * Real.pi * K * α₁ + 2 * L / β₁) + 8 * (K ^ 2 * (2 * Real.pi * (9 * α))) := by
     intro p hp
-    have hcont1 : Continuous fun z => sixTheta W z * ph p z :=
+    have! hcont1 : Continuous fun z => sixTheta W z * ph p z :=
       (sixTheta_continuous hW).mul (continuous_subtype_val.comp
         (Real.continuous_fourierChar.comp (continuous_const.dotProduct continuous_id)))
-    have hcont2 : Continuous fun z => sixTheta W z * ((e2 z - 1) * ph p z) := by
+    have! hcont2 : Continuous fun z => sixTheta W z * ((e2 z - 1) * ph p z) := by
       refine (sixTheta_continuous hW).mul ((Continuous.sub ?_ continuous_const).mul
         (continuous_subtype_val.comp
           (Real.continuous_fourierChar.comp (continuous_const.dotProduct continuous_id))))
       exact continuous_subtype_val.comp (Real.continuous_fourierChar.comp
         (continuous_id.dotProduct ((continuous_const.matrix_mulVec continuous_id))))
-    have hcs := sixTheta_hasCompactSupport hs
-    have hi1 : Integrable fun z => sixTheta W z * ph p z :=
+    have! hcs := sixTheta_hasCompactSupport hs
+    have! hi1 : Integrable fun z => sixTheta W z * ph p z :=
       hcont1.integrable_of_hasCompactSupport hcs.mul_right
-    have hi2 : Integrable fun z => sixTheta W z * ((e2 z - 1) * ph p z) :=
+    have! hi2 : Integrable fun z => sixTheta W z * ((e2 z - 1) * ph p z) :=
       hcont2.integrable_of_hasCompactSupport hcs.mul_right
-    have hsplit : (∫ z, sixTheta W z * (e2 z * ph p z)) =
+    have! hsplit : (∫ z, sixTheta W z * (e2 z * ph p z)) =
         (∫ z, sixTheta W z * ph p z) + ∫ z, sixTheta W z * ((e2 z - 1) * ph p z) := by
       rw [← integral_add hi1 hi2]; congr 1; funext z; ring
     rw [hsplit]
     refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
     · have hS := slice_fourier_le hW hK hL hs hm hL0 hα₁ hβ₁ (hF p hp)
-      have h := sixTheta_fourier_bound zero_le_one hW hK
+      have! h := sixTheta_fourier_bound zero_le_one hW hK
         (fun q hq => hs q hq) (ν p) (S := 4 * Real.pi * K * α₁ + 2 * L / β₁) (fun u => hS u)
       calc _ ≤ 2 * 1 * ((4 * Real.pi * K * α₁ + 2 * L / β₁) * (2 * 1 * K)) := h
         _ = _ := by ring
@@ -3495,7 +3075,7 @@ theorem sixTheta_expansion_bound {W : ℝ × ℝ → ℂ} {K L : ℝ} (hW : Cont
   -- assemble
   by_cases hint : Integrable fun z => sixTheta W z * Φ z
   · have hcs := sixTheta_hasCompactSupport hs
-    have hiF : ∀ p ∈ F, Integrable fun z => sixTheta W z * (a p * (e2 z * ph p z)) := by
+    have! hiF : ∀ p ∈ F, Integrable fun z => sixTheta W z * (a p * (e2 z * ph p z)) := by
       intro p _
       refine Continuous.integrable_of_hasCompactSupport ?_ hcs.mul_right
       refine (sixTheta_continuous hW).mul (continuous_const.mul ((continuous_subtype_val.comp
@@ -3503,17 +3083,17 @@ theorem sixTheta_expansion_bound {W : ℝ × ℝ → ℂ} {K L : ℝ} (hW : Cont
           (continuous_const.matrix_mulVec continuous_id)))).mul
         (continuous_subtype_val.comp
           (Real.continuous_fourierChar.comp (continuous_const.dotProduct continuous_id)))))
-    have hsumI : Integrable fun z => ∑ p ∈ F, sixTheta W z * (a p * (e2 z * ph p z)) :=
+    have! hsumI : Integrable fun z => ∑ p ∈ F, sixTheta W z * (a p * (e2 z * ph p z)) :=
       integrable_finsetSum F hiF
-    have hdec : (∫ z, sixTheta W z * Φ z) =
+    have! hdec : (∫ z, sixTheta W z * Φ z) =
         (∑ p ∈ F, a p * ∫ z, sixTheta W z * (e2 z * ph p z)) +
           ∫ z, sixTheta W z * (Φ z - ∑ p ∈ F, a p * (e2 z * ph p z)) := by
-      have h1 : (∫ z, sixTheta W z * (Φ z - ∑ p ∈ F, a p * (e2 z * ph p z))) =
+      have! h1 : (∫ z, sixTheta W z * (Φ z - ∑ p ∈ F, a p * (e2 z * ph p z))) =
           (∫ z, sixTheta W z * Φ z) -
             ∫ z, ∑ p ∈ F, sixTheta W z * (a p * (e2 z * ph p z)) := by
         rw [← integral_sub hint hsumI]; congr 1; funext z; rw [mul_sub, Finset.mul_sum]
       rw [h1, integral_finsetSum F hiF]
-      have h2 : ∀ p ∈ F, (∫ z, sixTheta W z * (a p * (e2 z * ph p z))) =
+      have! h2 : ∀ p ∈ F, (∫ z, sixTheta W z * (a p * (e2 z * ph p z))) =
           a p * ∫ z, sixTheta W z * (e2 z * ph p z) := fun p _ => by
         rw [← integral_const_mul]; congr 1; funext z; ring
       rw [Finset.sum_congr rfl h2]; ring
@@ -3526,7 +3106,7 @@ theorem sixTheta_expansion_bound {W : ℝ × ℝ → ℂ} {K L : ℝ} (hW : Cont
       exact mul_le_mul_of_nonneg_left (hterm p hp) (norm_nonneg _)
     · exact integral_box_three_le fun z => sixTheta_mul_norm_le hK hs (fun z hz => hpt z hz) z
   · rw [integral_undef hint, norm_zero]
-    have h0 : 0 ≤ 4 * K * (4 * Real.pi * K * α₁ + 2 * L / β₁) +
+    have! h0 : 0 ≤ 4 * K * (4 * Real.pi * K * α₁ + 2 * L / β₁) +
         8 * (K ^ 2 * (2 * Real.pi * (9 * α))) := by
       have := (hterm)
       by_cases hFe : F.Nonempty
@@ -3663,50 +3243,50 @@ theorem sixTheta_count_thresholds (c₀ : ℕ) (hc : 1 ≤ c₀) :
   intro d H K ε r₀ A hA hK1 hε hr₀ T W hWc hWb hWL hWs hWm hT α α₁ β₁ K₀ X E E₁ hα hαE hα₁ hαβ hβ₁
     herr
   classical
-  have hH1 : 1 ≤ H := by linarith [hA.lower, Real.add_one_le_exp (2 : ℝ)]
-  have hK0 : 0 ≤ K := by linarith
+  have! hH1 : 1 ≤ H := by linarith [hA.lower, Real.add_one_le_exp (2 : ℝ)]
+  have! hK0 : 0 ≤ K := by linarith
   set! H' := 2 * H * K ^ 2 with hH'
-  have hK2 : (1 : ℝ) ≤ K ^ 2 := one_le_pow₀ hK1
-  have hHH' : H ≤ H' := by rw [hH']; nlinarith only [hH1, hK2]
-  have hA' : MultivariableQuadraticChartComplexity c₀ H' A :=
+  have! hK2 : (1 : ℝ) ≤ K ^ 2 := one_le_pow₀ hK1
+  have! hHH' : H ≤ H' := by rw [hH']; nlinarith only [hH1, hK2]
+  have! hA' : MultivariableQuadraticChartComplexity c₀ H' A :=
     quadraticChartComplexity_mono hA hHH'
-  have hX1 : 1 ≤ X := by
+  have! hX1 : 1 ≤ X := by
     have : 0 ≤ Real.log H' := Real.log_nonneg (by rw [hH']; nlinarith only [hK1, hH1])
     have : 0 ≤ Real.log (max 1 ε⁻¹) := Real.log_nonneg (le_max_left _ _)
     simp only [X]; linarith
-  have hE1 : 1 ≤ E := Real.one_le_exp (by positivity)
-  have hE2 : 2 ≤ E := by
-    have hD1 : (1 : ℝ) ≤ D := by exact_mod_cast hD
+  have! hE1 : 1 ≤ E := Real.one_le_exp (by positivity)
+  have! hE2 : 2 ≤ E := by
+    have! hD1 : (1 : ℝ) ≤ D := by exact_mod_cast hD
     have : 1 ≤ (D : ℝ) * X ^ D := by nlinarith only [one_le_pow₀ (n := D) hX1, hD1]
     have := Real.add_one_le_exp (1 : ℝ)
     have : Real.exp 1 ≤ E := Real.exp_le_exp.mpr (by linarith)
     linarith
-  have hE₁0 : 0 ≤ E₁ := (Real.exp_pos _).le
+  have! hE₁0 : 0 ≤ E₁ := (Real.exp_pos _).le
   -- the exceptional sets
-  have hq := fun ij : Fin 3 × Fin 3 => rational_frequency_scale_count (d := d * d + 1) (u := 2)
+  have! hq := fun ij : Fin 3 × Fin 3 => rational_frequency_scale_count (d := d * d + 1) (u := 2)
     hE2 (by norm_num) hα hαE (effQuadVector A ij.1 ij.2) r₀
   choose X1 hX1 hX1c using hq
-  have hB₂ : 2 ≤ E * (1 + 2 ^ K₀) := by
+  have! hB₂ : 2 ≤ E * (1 + 2 ^ K₀) := by
     have : (1 : ℝ) ≤ 2 ^ K₀ := one_le_pow₀ (by norm_num)
     nlinarith only [hE1, this]
   obtain ⟨X2, hX2, hX2c⟩ := rational_frequency_scale_count (d := d + 1) (u := 1) hB₂ le_rfl hα₁
     hαβ (freqVector A 1) r₀
-  have hsub : T ⊆ (Finset.univ.biUnion X1) ∪ X2 := by
+  have! hsub : T ⊆ (Finset.univ.biUnion X1) ∪ X2 := by
     intro n hn
     by_contra hnX
-    have hn1 : ∀ ij, n ∉ X1 ij := fun ij h =>
+    have! hn1 : ∀ ij, n ∉ X1 ij := fun ij h =>
       hnX (Finset.mem_union_left _ (Finset.mem_biUnion.mpr ⟨ij, Finset.mem_univ _, h⟩))
-    have hn2 : n ∉ X2 := fun h => hnX (Finset.mem_union_right _ h)
+    have! hn2 : n ∉ X2 := fun h => hnX (Finset.mem_union_right _ h)
     set! r := r₀ * (2 : ℝ) ^ (-n) with hr
     set! A' := mvDilateChart r A with hA'def
-    have hA'c : MultivariableQuadraticChartComplexity c₀ H' A' :=
+    have! hA'c : MultivariableQuadraticChartComplexity c₀ H' A' :=
       mvDilateChart_complexity hA' r
-    have hθb : ∀ z, ‖sixTheta (W n) z‖ ≤ H' := fun z =>
+    have! hθb : ∀ z, ‖sixTheta (W n) z‖ ≤ H' := fun z =>
       (sixTheta_norm_le (hWb n) z).trans (by nlinarith only [hH1])
-    have hθL : ∀ x y, ‖sixTheta (W n) y - sixTheta (W n) x‖ ≤ H' * ‖y - x‖ := fun x y =>
+    have! hθL : ∀ x y, ‖sixTheta (W n) y - sixTheta (W n) x‖ ≤ H' * ‖y - x‖ := fun x y =>
       (sixTheta_lipschitz (hWb n) (hWL n) x y).trans
         (mul_le_mul_of_nonneg_right (by nlinarith only [hH1]) (norm_nonneg _))
-    have hF : ∀ t < ε, ∃ ξ : EuclideanSpace ℝ (Fin 3), t < ‖𝓕 (fun z : EuclideanSpace ℝ (Fin 3) =>
+    have! hF : ∀ t < ε, ∃ ξ : EuclideanSpace ℝ (Fin 3), t < ‖𝓕 (fun z : EuclideanSpace ℝ (Fin 3) =>
         sixTheta (W n) z.ofLp * multivariableQuadraticChartAtom A' z.ofLp) ξ‖ := by
       intro t ht
       refine ⟨0, ?_⟩
@@ -3717,14 +3297,14 @@ theorem sixTheta_count_thresholds (c₀ : ℕ) (hc : 1 ≤ c₀) :
       hsep H' ε A' hA'c (sixTheta (W n)) (sixTheta_continuous (hWc n)).measurable hθb hθL
         (fun z hz => sixTheta_support (hWs n) hz) hε hF
     -- tiny quadratic entries
-    have htiny : ∀ i j, |mvEffQuad A' M i j| ≤ α := by
+    have! htiny : ∀ i j, |mvEffQuad A' M i j| ≤ α := by
       intro i j
-      have hev := effQuad_eval A M i j
-      have hmem := (hX1 (i, j) n).not.mp (hn1 (i, j))
+      have! hev := effQuad_eval A M i j
+      have! hmem := (hX1 (i, j) n).not.mp (hn1 (i, j))
       push Not at hmem
-      have h := hmem _ (quadraticParam_height M hE1 hMh)
+      have! h := hmem _ (quadraticParam_height M hE1 hMh)
       rw [hev] at h
-      have hb := hMb i j
+      have! hb := hMb i j
       rw [hA'def, mvDilateChart_effQuad, abs_mul, abs_of_nonneg (sq_nonneg r)] at hb ⊢
       by_contra hlt
       push Not at hlt
@@ -3732,35 +3312,35 @@ theorem sixTheta_count_thresholds (c₀ : ℕ) (hc : 1 ≤ c₀) :
     -- frequencies: tiny or large on the truncation
     set! F : Finset (ι × (Fin (d + d) → ℤ)) := Finset.univ ×ˢ frequencyTruncationSet (d + d) K₀
       with hFdef
-    have hfreq : ∀ p ∈ F, |A'.linear 1 + ∑ i, (σ p i : ℝ) * A'.horizontal i 1| ≤ α₁ ∨
+    have! hfreq : ∀ p ∈ F, |A'.linear 1 + ∑ i, (σ p i : ℝ) * A'.horizontal i 1| ≤ α₁ ∨
         β₁ ≤ |A'.linear 1 + ∑ i, (σ p i : ℝ) * A'.horizontal i 1| := by
       intro p hp
-      have hpℓ : p.2 ∈ frequencyTruncationSet (d + d) K₀ := (Finset.mem_product.mp hp).2
-      have hlen : frequencyLength p.2 ≤ 2 ^ K₀ := by
+      have! hpℓ : p.2 ∈ frequencyTruncationSet (d + d) K₀ := (Finset.mem_product.mp hp).2
+      have! hlen : frequencyLength p.2 ≤ 2 ^ K₀ := by
         rcases mem_frequencyTruncationSet.mp hpℓ with h0 | h0
         · rw [h0]; simp [frequencyLength]
         · linarith
-      have hσB : ∀ i, (rationalHeight (σ p i) : ℝ) ≤ E * (1 + 2 ^ K₀) := fun i =>
+      have! hσB : ∀ i, (rationalHeight (σ p i) : ℝ) ≤ E * (1 + 2 ^ K₀) := fun i =>
         (hσ p i).trans (mul_le_mul_of_nonneg_left (by linarith) (by linarith))
-      have hmem := (hX2 n).not.mp hn2
+      have! hmem := (hX2 n).not.mp hn2
       push Not at hmem
-      have h := hmem _ (cons_one_height (by linarith) hσB)
+      have! h := hmem _ (cons_one_height (by linarith) hσB)
       rw [hA'def, freq_eval, abs_mul, abs_of_pos (by rw [hr]; positivity : (0 : ℝ) < r)]
       by_cases h1 : α₁ ≤ r * |∑ l, ((Fin.cons (1 : ℚ) (σ p) : Fin (d + 1) → ℚ) l : ℝ) *
           freqVector A 1 l|
       · right
-        have h2 := h (by rw [pow_one]; exact h1)
+        have! h2 := h (by rw [pow_one]; exact h1)
         rw [pow_one] at h2
         exact h2.le
       · left; push Not at h1; exact h1.le
     -- the bound at this scale
-    have hbound := sixTheta_expansion_bound (hWc n) (hWb n) (hWL n) (hWs n) (hWm n) hK0
+    have! hbound := sixTheta_expansion_bound (hWc n) (hWb n) (hWL n) (hWs n) (hWm n) hK0
       (multivariableQuadraticChartAtom A') (mvEffQuad A' M) A'.linear A'.horizontal
       (fun p i => (σ p i : ℝ)) a hsumm hexp htiny hα₁.le hβ₁ F hfreq
-    have hsumF : ∑ p ∈ F, ‖a p‖ ≤ E := (hsumm.sum_le_tsum F (fun p _ => norm_nonneg _)).trans htot
-    have htail : (∑' p, if p ∈ F then 0 else ‖a p‖) ≤
+    have! hsumF : ∑ p ∈ F, ‖a p‖ ≤ E := (hsumm.sum_le_tsum F (fun p _ => norm_nonneg _)).trans htot
+    have! htail : (∑' p, if p ∈ F then 0 else ‖a p‖) ≤
         E * (E₁ * (2 * 7 ^ (d + d) * (2 * Real.pi) ^ ((d + 1) ^ 2) / 2 ^ K₀)) := by
-      have hmemF : ∀ p, p ∈ F ↔ p.2 ∈ frequencyTruncationSet (d + d) K₀ := fun p => by
+      have! hmemF : ∀ p, p ∈ F ↔ p.2 ∈ frequencyTruncationSet (d + d) K₀ := fun p => by
         simp [hFdef]
       simp only [hmemF]
       rcases Nat.eq_zero_or_pos d with hd | hd
@@ -3774,25 +3354,25 @@ theorem sixTheta_count_thresholds (c₀ : ℕ) (hc : 1 ≤ c₀) :
         refine h.trans ?_
         have : (Fintype.card ι : ℝ) ≤ E := hcard
         gcongr
-    have hc1 : 0 ≤ 4 * K * (4 * Real.pi * K * α₁ + 2 * K / β₁) +
+    have! hc1 : 0 ≤ 4 * K * (4 * Real.pi * K * α₁ + 2 * K / β₁) +
         8 * (K ^ 2 * (2 * Real.pi * (9 * α))) := by positivity
     have : ‖∫ z, sixTheta (W n) z * multivariableQuadraticChartAtom A' z‖ ≤ ε := by
       refine hbound.trans (le_trans (add_le_add (mul_le_mul_of_nonneg_right hsumF hc1)
         (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (by convert htail) (sq_nonneg K))
           (by norm_num))) herr)
-    have hT' := hT n hn
+    have! hT' := hT n hn
     simp only [hA'def, mvDilateChart_atom] at this
     linarith
   -- counting
-  have hc1 : (T.card : ℝ) ≤ ((Finset.univ.biUnion X1) ∪ X2).card := by
+  have! hc1 : (T.card : ℝ) ≤ ((Finset.univ.biUnion X1) ∪ X2).card := by
     exact_mod_cast Finset.card_le_card hsub
-  have hc2 : (((Finset.univ.biUnion X1) ∪ X2).card : ℝ) ≤
+  have! hc2 : (((Finset.univ.biUnion X1) ∪ X2).card : ℝ) ≤
       ∑ ij : Fin 3 × Fin 3, ((X1 ij).card : ℝ) + X2.card := by
-    have h1 := Finset.card_union_le (Finset.univ.biUnion X1) X2
-    have h2 := Finset.card_biUnion_le (s := Finset.univ) (t := X1)
-    have h1' : (((Finset.univ.biUnion X1) ∪ X2).card : ℝ) ≤
+    have! h1 := Finset.card_union_le (Finset.univ.biUnion X1) X2
+    have! h2 := Finset.card_biUnion_le (s := Finset.univ) (t := X1)
+    have! h1' : (((Finset.univ.biUnion X1) ∪ X2).card : ℝ) ≤
         ((Finset.univ.biUnion X1).card : ℝ) + X2.card := by exact_mod_cast h1
-    have h2' : ((Finset.univ.biUnion X1).card : ℝ) ≤ ∑ ij : Fin 3 × Fin 3, ((X1 ij).card : ℝ) := by
+    have! h2' : ((Finset.univ.biUnion X1).card : ℝ) ≤ ∑ ij : Fin 3 × Fin 3, ((X1 ij).card : ℝ) := by
       exact_mod_cast h2
     linarith
   refine hc1.trans (hc2.trans (add_le_add ?_ ?_))
@@ -3801,219 +3381,6 @@ theorem sixTheta_count_thresholds (c₀ : ℕ) (hc : 1 ≤ c₀) :
           Finset.sum_le_sum fun ij _ => hX1c ij
       _ = _ := by simp
   · simpa using hX2c
-
-theorem log_two_le_one : Real.log 2 ≤ 1 := by
-  have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2); linarith
-
-theorem exp_two_ge_seven : (7.38 : ℝ) ≤ Real.exp 2 := by
-  have e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
-  have h := Real.exp_one_gt_d9
-  have : (2.7182818283 : ℝ) ^ 2 ≤ Real.exp 1 ^ 2 := by gcongr
-  rw [e]; norm_num at this ⊢; linarith
-
-theorem log_seven_le_two : Real.log 7 ≤ 2 := by
-  rw [Real.log_le_iff_le_exp (by norm_num)]; linarith [exp_two_ge_seven]
-
-theorem log_two_pi_le_two : Real.log (2 * Real.pi) ≤ 2 := by
-  rw [Real.log_le_iff_le_exp (by positivity)]; linarith [exp_two_ge_seven, Real.pi_lt_d2]
-
-theorem le_exp_seven : (1008 : ℝ) ≤ Real.exp 7 := by
-  have e7 : Real.exp 7 = Real.exp 1 ^ 7 := by rw [← Real.exp_nat_mul]; norm_num
-  have h := Real.exp_one_gt_d9
-  have : (2.7 : ℝ) ^ 7 ≤ Real.exp 1 ^ 7 := by gcongr; linarith
-  rw [e7]; norm_num at this ⊢; linarith
-
-theorem log_lattice_const_le {d : ℕ} {Z : ℝ} (hZ1 : 1 ≤ Z) (hdZ : (d : ℝ) ≤ Z) :
-    Real.log (2 * 7 ^ (d + d) * (2 * Real.pi) ^ ((d + 1) ^ 2)) ≤ 13 * Z ^ 2 := by
-  rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity),
-    Real.log_pow, Real.log_pow]
-  have h2 := log_two_le_one
-  have h7 := log_seven_le_two
-  have hπ := log_two_pi_le_two
-  have h70 : 0 ≤ Real.log 7 := Real.log_nonneg (by norm_num)
-  have hπ0 : 0 ≤ Real.log (2 * Real.pi) := Real.log_nonneg (by linarith [Real.pi_gt_three])
-  push_cast
-  have hd0 : (0 : ℝ) ≤ d := Nat.cast_nonneg d
-  have a1 : ((d : ℝ) + d) * Real.log 7 ≤ (Z + Z) * 2 := mul_le_mul (by linarith) h7 h70 (by
-      linarith)
-  have a2 : ((d : ℝ) + 1) ^ 2 * Real.log (2 * Real.pi) ≤ 2 * Z ^ 2 + 4 * Z + 2 := by
-    calc _ ≤ (Z + 1) ^ 2 * 2 := mul_le_mul (by gcongr) hπ hπ0 (by positivity)
-      _ = _ := by ring
-  have hZZ : Z ≤ Z ^ 2 := by rw [sq]; exact le_mul_of_one_le_left (by linarith) hZ1
-  have hZ1' : 1 ≤ Z ^ 2 := one_le_pow₀ hZ1
-  linarith
-
-/-- The threshold that dominates all errors of the scale estimate. -/
-theorem count_threshold_big {K E E₁ G ε Z a : ℝ} {m : ℕ} (hK : 1 ≤ K) (hE : 1 ≤ E)
-    (hE₁ : 1 ≤ E₁) (hG : 1 ≤ G) (hε : 0 < ε) (hZ1 : 1 ≤ Z) (hZm : Z ≤ Z ^ m)
-    (hZ2m : Z ^ 2 ≤ Z ^ m) (hlK : Real.log K ≤ Z) (hlε : Real.log ε⁻¹ ≤ Z)
-    (hlG : Real.log G ≤ 13 * Z ^ 2) (hlE : Real.log E ≤ a * Z ^ m)
-    (hlE₁ : Real.log E₁ ≤ a * Z ^ m) :
-    (1000 + 8 * G * E₁) * K ^ 2 * E / ε ≤ Real.exp ((2 * a + 23) * Z ^ m) := by
-  have hK0 : 0 < K := by linarith
-  have hE0 : 0 < E := by linarith
-  have hGE : 1 ≤ G * E₁ := one_le_mul_of_one_le_of_one_le hG hE₁
-  have hpos : 0 < (1000 + 8 * G * E₁) * K ^ 2 * E / ε := by
-    have : 0 < 1000 + 8 * G * E₁ := by nlinarith only [hE₁, hG]
-    positivity
-  rw [← Real.exp_log hpos]
-  apply Real.exp_le_exp.mpr
-  have h1 : Real.log (1000 + 8 * G * E₁) ≤ 7 + Real.log G + Real.log E₁ := by
-    have : 1000 + 8 * G * E₁ ≤ Real.exp 7 * (G * E₁) := by
-      have := mul_le_mul_of_nonneg_right le_exp_seven (by linarith : (0 : ℝ) ≤ G * E₁)
-      linarith
-    calc Real.log (1000 + 8 * G * E₁) ≤ Real.log (Real.exp 7 * (G * E₁)) :=
-          Real.log_le_log (by linarith) this
-      _ = 7 + Real.log G + Real.log E₁ := by
-          rw [Real.log_mul (by positivity) (by linarith), Real.log_exp,
-            Real.log_mul (by linarith) (by linarith)]; ring
-  have h1000 : (0 : ℝ) < 1000 + 8 * G * E₁ := by linarith
-  rw [div_eq_mul_inv, Real.log_mul (by positivity) (by positivity),
-    Real.log_mul (by positivity) hE0.ne', Real.log_mul h1000.ne' (by positivity),
-    Real.log_pow]
-  have hZm1 : 1 ≤ Z ^ m := hZ1.trans hZm
-  have he : (2 * a + 23) * Z ^ m = 2 * (a * Z ^ m) + 23 * Z ^ m := by ring
-  rw [he]
-  push_cast
-  linarith
-
-/-- The thresholds `α = α₁ = e^{-Y}`, `β₁ = e^Y`, `2^{K₀} ≈ e^Y` make the errors at most `ε`. -/
-theorem count_threshold_err {K E E₁ G ε Y : ℝ} (hK : 1 ≤ K) (hE : 1 ≤ E) (hE₁ : 1 ≤ E₁)
-    (hG : 1 ≤ G) (hY : 0 < Y) (hbig : (1000 + 8 * G * E₁) * K ^ 2 * E / ε ≤ Real.exp Y)
-    (hε : 0 < ε) :
-    E * (4 * K * (4 * Real.pi * K * Real.exp (-Y) + 2 * K / Real.exp Y) +
-      8 * (K ^ 2 * (2 * Real.pi * (9 * Real.exp (-Y))))) +
-      8 * (K ^ 2 * (E * (E₁ * (G / 2 ^ ⌈Y / Real.log 2⌉₊)))) ≤ ε ∧
-    Real.exp Y ≤ 2 ^ ⌈Y / Real.log 2⌉₊ ∧ (2 : ℝ) ^ ⌈Y / Real.log 2⌉₊ ≤ 2 * Real.exp Y := by
-  set K₀ := ⌈Y / Real.log 2⌉₊ with hK₀
-  set α := Real.exp (-Y) with hα
-  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have h2K : Real.exp Y ≤ 2 ^ K₀ := by
-    rw [← Real.rpow_natCast, Real.rpow_def_of_pos (by norm_num), mul_comm]
-    apply Real.exp_le_exp.mpr
-    have := Nat.le_ceil (Y / Real.log 2)
-    rw [div_le_iff₀ hlog2] at this
-    linarith
-  have h2K' : (2 : ℝ) ^ K₀ ≤ 2 * Real.exp Y := by
-    rw [← Real.rpow_natCast, Real.rpow_def_of_pos (by norm_num), mul_comm]
-    have hY0 : 0 ≤ Y / Real.log 2 := by positivity
-    have := Nat.ceil_lt_add_one hY0
-    rw [show (2 : ℝ) * Real.exp Y = Real.exp (Real.log 2 + Y) by
-      rw [Real.exp_add, Real.exp_log (by norm_num)]]
-    apply Real.exp_le_exp.mpr
-    have h' : (K₀ : ℝ) * Real.log 2 ≤ (Y / Real.log 2 + 1) * Real.log 2 :=
-      mul_le_mul_of_nonneg_right this.le hlog2.le
-    rw [add_mul, div_mul_cancel₀ _ hlog2.ne'] at h'
-    linarith
-  refine ⟨?_, h2K, h2K'⟩
-  have hαpos : 0 < α := Real.exp_pos _
-  have hαY : α * Real.exp Y = 1 := by rw [hα, ← Real.exp_add, neg_add_cancel, Real.exp_zero]
-  have hinv : 1 / Real.exp Y = α := by rw [hα, Real.exp_neg, one_div]
-  have hG2 : G / 2 ^ K₀ ≤ G * α := by
-    rw [div_le_iff₀ (by positivity)]
-    calc G = G * (α * Real.exp Y) := by rw [hαY, mul_one]
-      _ ≤ G * (α * 2 ^ K₀) := by gcongr
-      _ = G * α * 2 ^ K₀ := by ring
-  have h2 : 2 * K / Real.exp Y = 2 * K * α := by rw [← hinv]; ring
-  rw [h2]
-  have hK0 : 0 < K := by linarith
-  have hE0 : 0 < E := by linarith
-  have h0 : 0 ≤ α * K ^ 2 * E := by positivity
-  have hπ := Real.pi_lt_d2
-  have hmain : E * (4 * K * (4 * Real.pi * K * α + 2 * K * α) +
-      8 * (K ^ 2 * (2 * Real.pi * (9 * α)))) + 8 * (K ^ 2 * (E * (E₁ * (G * α)))) ≤
-      α * ((1000 + 8 * G * E₁) * K ^ 2 * E) := by
-    have e1 : E * (4 * K * (4 * Real.pi * K * α + 2 * K * α) +
-        8 * (K ^ 2 * (2 * Real.pi * (9 * α)))) + 8 * (K ^ 2 * (E * (E₁ * (G * α)))) =
-        (α * K ^ 2 * E) * (160 * Real.pi + 8) + 8 * ((α * K ^ 2 * E) * (G * E₁)) := by ring
-    have e2 : α * ((1000 + 8 * G * E₁) * K ^ 2 * E) =
-        (α * K ^ 2 * E) * 1000 + 8 * ((α * K ^ 2 * E) * (G * E₁)) := by ring
-    rw [e1, e2]
-    have : (α * K ^ 2 * E) * (160 * Real.pi + 8) ≤ (α * K ^ 2 * E) * 1000 :=
-      mul_le_mul_of_nonneg_left (by linarith) h0
-    linarith
-  have hfin : α * ((1000 + 8 * G * E₁) * K ^ 2 * E) ≤ ε := by
-    have := mul_le_mul_of_nonneg_left hbig hαpos.le
-    rw [hαY, mul_div_assoc', div_le_one hε] at this
-    exact this
-  calc _ ≤ E * (4 * K * (4 * Real.pi * K * α + 2 * K * α) +
-        8 * (K ^ 2 * (2 * Real.pi * (9 * α)))) + 8 * (K ^ 2 * (E * (E₁ * (G * α)))) := by
-        gcongr
-    _ ≤ _ := hmain.trans hfin
-
-/-- The logarithmic count is polynomial. -/
-theorem count_logs_le {d m : ℕ} {Z a E Y : ℝ} {K₀ : ℕ} (hZ2 : 2 ≤ Z) (hdZ : (d : ℝ) ≤ Z)
-    (ha : 1 ≤ a) (hE : 1 ≤ E) (hlE : Real.log E ≤ a * Z ^ m)
-    (hY : Y = (2 * a + 23) * Z ^ m) (h2K : (2 : ℝ) ^ K₀ ≤ 2 * Real.exp Y) :
-    9 * (32 * (((d * d + 1 : ℕ) : ℝ) + 1) ^ 4 *
-        (Real.log (2 * E) + Real.log (2 * E / Real.exp (-Y)))) +
-      32 * (((d + 1 : ℕ) : ℝ) + 1) ^ 4 *
-        (Real.log (2 * (E * (1 + 2 ^ K₀))) + Real.log (2 * Real.exp Y / Real.exp (-Y))) ≤
-      (4608 * (4 * a + 25) + 512 * (7 * a + 73)) * Z ^ (m + 8) := by
-  have hZ1 : 1 ≤ Z := by linarith
-  have hZm1 : 1 ≤ Z ^ m := one_le_pow₀ hZ1
-  have hE0 : 0 < E := by linarith
-  have hYpos : 0 < Y := by rw [hY]; positivity
-  have h2 := log_two_le_one
-  have hl2 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
-  have hlE0 : 0 ≤ Real.log E := Real.log_nonneg hE
-  have hYe : Y = 2 * (a * Z ^ m) + 23 * Z ^ m := by rw [hY]; ring
-  have hlogA : Real.log (2 * E) + Real.log (2 * E / Real.exp (-Y)) =
-      2 * Real.log 2 + 2 * Real.log E + Y := by
-    rw [Real.log_mul (by norm_num) hE0.ne', Real.log_div (by positivity) (Real.exp_pos _).ne',
-      Real.log_mul (by norm_num) hE0.ne', Real.log_exp]; ring
-  have hl1 : Real.log (2 * E) + Real.log (2 * E / Real.exp (-Y)) ≤ (4 * a + 25) * Z ^ m := by
-    rw [hlogA]
-    have he : (4 * a + 25) * Z ^ m = 4 * (a * Z ^ m) + 25 * Z ^ m := by ring
-    rw [he]; linarith
-  have hl1' : 0 ≤ Real.log (2 * E) + Real.log (2 * E / Real.exp (-Y)) := by
-    rw [hlogA]; linarith
-  have hEY : 1 + (2 : ℝ) ^ K₀ ≤ Real.exp 2 * Real.exp Y := by
-    have h3 : 3 ≤ Real.exp 2 := by linarith [exp_two_ge_seven]
-    have hY1 : 1 ≤ Real.exp Y := Real.one_le_exp hYpos.le
-    have := mul_le_mul_of_nonneg_right h3 (by linarith : (0 : ℝ) ≤ Real.exp Y)
-    linarith
-  have hlog3 : Real.log (2 * (E * (1 + 2 ^ K₀))) ≤ Real.log 2 + Real.log E + 2 + Y := by
-    calc Real.log (2 * (E * (1 + 2 ^ K₀))) ≤ Real.log (2 * (E * (Real.exp 2 * Real.exp Y))) :=
-          Real.log_le_log (by positivity) (by gcongr)
-      _ = Real.log 2 + Real.log E + 2 + Y := by
-          rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul hE0.ne' (by positivity),
-            Real.log_mul (by positivity) (by positivity)]
-          simp only [Real.log_exp]; ring
-  have hlog3' : 0 ≤ Real.log (2 * (E * (1 + 2 ^ K₀))) := Real.log_nonneg (by
-    have : (1 : ℝ) ≤ 2 ^ K₀ := one_le_pow₀ (by norm_num)
-    have := one_le_mul_of_one_le_of_one_le hE (by linarith : (1 : ℝ) ≤ 1 + 2 ^ K₀)
-    linarith)
-  have hlog4 : Real.log (2 * Real.exp Y / Real.exp (-Y)) = Real.log 2 + 2 * Y := by
-    rw [Real.log_div (by positivity) (Real.exp_pos _).ne', Real.log_mul (by norm_num)
-      (Real.exp_pos _).ne']
-    simp only [Real.log_exp]; ring
-  have hl2' : Real.log (2 * (E * (1 + 2 ^ K₀))) + Real.log (2 * Real.exp Y / Real.exp (-Y)) ≤
-      (7 * a + 73) * Z ^ m := by
-    rw [hlog4]
-    have he : (7 * a + 73) * Z ^ m = 7 * (a * Z ^ m) + 73 * Z ^ m := by ring
-    rw [he]; linarith
-  have hl2'' : 0 ≤ Real.log (2 * (E * (1 + 2 ^ K₀))) +
-      Real.log (2 * Real.exp Y / Real.exp (-Y)) := by
-    rw [hlog4]; linarith
-  have hd1 : (((d * d + 1 : ℕ) : ℝ) + 1) ≤ 2 * Z ^ 2 := by
-    push_cast
-    have h1 := mul_le_mul hdZ hdZ (Nat.cast_nonneg d) (by linarith)
-    have h2 : (2 : ℝ) * 2 ≤ Z * Z := mul_le_mul hZ2 hZ2 (by norm_num) (by linarith)
-    rw [sq]; linarith
-  have hd2 : (((d + 1 : ℕ) : ℝ) + 1) ≤ 2 * Z := by push_cast; linarith
-  have hb1 : (((d * d + 1 : ℕ) : ℝ) + 1) ^ 4 ≤ 16 * Z ^ 8 := by
-    calc _ ≤ (2 * Z ^ 2) ^ 4 := by gcongr
-      _ = 16 * Z ^ 8 := by ring
-  have hb2 : (((d + 1 : ℕ) : ℝ) + 1) ^ 4 ≤ 16 * Z ^ 8 := by
-    calc _ ≤ (2 * Z) ^ 4 := by gcongr
-      _ = 16 * Z ^ 4 := by ring
-      _ ≤ 16 * Z ^ 8 := by gcongr; norm_num
-  have hZ8 : Z ^ (m + 8) = Z ^ 8 * Z ^ m := by rw [pow_add, mul_comm]
-  calc _ ≤ 9 * (32 * (16 * Z ^ 8) * ((4 * a + 25) * Z ^ m)) +
-        32 * (16 * Z ^ 8) * ((7 * a + 73) * Z ^ m) := by
-        gcongr
-    _ = _ := by rw [hZ8]; ring
 
 /-- Blueprint prop:base, proof line 1651: the number of scales at which the doubled-kernel
 integral of a fixed three-variable chart exceeds `ε` is polynomial in
@@ -4030,192 +3397,82 @@ theorem sixTheta_scale_count (c₀ : ℕ) (hc : 1 ≤ c₀) :
   obtain ⟨D, hD, DJ, hcount⟩ := sixTheta_count_thresholds c₀ hc
   set m : ℕ := D + DJ 1 + 2 with hm
   set a : ℝ := D * 3 ^ D + DJ 1 * 3 ^ DJ 1 + 1 with ha
-  have ha1 : 1 ≤ a := by
+  have! ha1 : 1 ≤ a := by
     have : (0 : ℝ) ≤ D * 3 ^ D + DJ 1 * 3 ^ DJ 1 := by positivity
     rw [ha]; linarith
   set c : ℝ := 4608 * (4 * a + 25) + 512 * (7 * a + 73) with hcdef
   refine ⟨⌈c⌉₊ + m + 8, by omega, ?_⟩
   intro d H K ε r₀ A hA hK1 hε hε1 hr₀ T W hWc hWb hWL hWs hWm hT
   set Z := Real.log H + Real.log K + Real.log ε⁻¹ with hZ
-  have hlogH : 2 ≤ Real.log H := by
+  have! hlogH : 2 ≤ Real.log H := by
     rw [← Real.log_exp 2]; exact Real.log_le_log (Real.exp_pos 2) hA.lower
-  have hlogK : 0 ≤ Real.log K := Real.log_nonneg hK1
-  have hlogε : 0 ≤ Real.log ε⁻¹ := Real.log_nonneg (one_le_inv_iff₀.mpr ⟨hε, hε1⟩)
-  have hZ2 : 2 ≤ Z := by rw [hZ]; linarith
-  have hZ1 : 1 ≤ Z := by linarith
-  have hdZ : (d : ℝ) ≤ Z := by have := hA.dimension; rw [hZ]; linarith
+  have! hlogK : 0 ≤ Real.log K := Real.log_nonneg hK1
+  have! hlogε : 0 ≤ Real.log ε⁻¹ := Real.log_nonneg (one_le_inv_iff₀.mpr ⟨hε, hε1⟩)
+  have! hZ2 : 2 ≤ Z := by rw [hZ]; linarith
+  have! hZ1 : 1 ≤ Z := by linarith
+  have! hdZ : (d : ℝ) ≤ Z := by have := hA.dimension; rw [hZ]; linarith
   set! X := 1 + Real.log (2 * H * K ^ 2) + Real.log (max 1 ε⁻¹) with hX
-  have hH0 : 0 < H := lt_of_lt_of_le (Real.exp_pos 2) hA.lower
-  have hK0 : 0 < K := by linarith
-  have hXZ : X ≤ 3 * Z := by
+  have! hH0 : 0 < H := lt_of_lt_of_le (Real.exp_pos 2) hA.lower
+  have! hK0 : 0 < K := by linarith
+  have! hXZ : X ≤ 3 * Z := by
     rw [hX, Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) hH0.ne',
       Real.log_pow, max_eq_right (one_le_inv_iff₀.mpr ⟨hε, hε1⟩), hZ]
     have := log_two_le_one
     push_cast
     linarith
-  have hX0 : 0 ≤ X := by
-    have hK2 : (1 : ℝ) ≤ K ^ 2 := one_le_pow₀ hK1
-    have hH1 : 1 ≤ H := by linarith [hA.lower, Real.add_one_le_exp (2 : ℝ)]
-    have h2HK : 1 ≤ 2 * H * K ^ 2 := one_le_mul_of_one_le_of_one_le (by linarith) hK2
+  have! hX0 : 0 ≤ X := by
+    have! hK2 : (1 : ℝ) ≤ K ^ 2 := one_le_pow₀ hK1
+    have! hH1 : 1 ≤ H := by linarith [hA.lower, Real.add_one_le_exp (2 : ℝ)]
+    have! h2HK : 1 ≤ 2 * H * K ^ 2 := one_le_mul_of_one_le_of_one_le (by linarith) hK2
     have : 0 ≤ Real.log (2 * H * K ^ 2) := Real.log_nonneg h2HK
     have : 0 ≤ Real.log (max 1 ε⁻¹) := Real.log_nonneg (le_max_left _ _)
     rw [hX]; linarith
-  have hpowZ : ∀ {e : ℕ}, e ≤ m → Z ^ e ≤ Z ^ m := fun he => pow_le_pow_right₀ hZ1 he
-  have hlE : (D : ℝ) * X ^ D ≤ a * Z ^ m := by
+  have! hpowZ : ∀ {e : ℕ}, e ≤ m → Z ^ e ≤ Z ^ m := fun he => pow_le_pow_right₀ hZ1 he
+  have! hlE : (D : ℝ) * X ^ D ≤ a * Z ^ m := by
     calc (D : ℝ) * X ^ D ≤ D * (3 * Z) ^ D := by gcongr
       _ = D * 3 ^ D * Z ^ D := by rw [mul_pow, mul_assoc]
       _ ≤ a * Z ^ m := by
           apply mul_le_mul _ (hpowZ (by omega)) (by positivity) (by linarith)
           rw [ha]; have : (0 : ℝ) ≤ DJ 1 * 3 ^ DJ 1 := by positivity
           linarith
-  have hlE₁ : (DJ 1 : ℝ) * X ^ DJ 1 ≤ a * Z ^ m := by
+  have! hlE₁ : (DJ 1 : ℝ) * X ^ DJ 1 ≤ a * Z ^ m := by
     calc (DJ 1 : ℝ) * X ^ DJ 1 ≤ DJ 1 * (3 * Z) ^ DJ 1 := by gcongr
       _ = DJ 1 * 3 ^ DJ 1 * Z ^ DJ 1 := by rw [mul_pow, mul_assoc]
       _ ≤ a * Z ^ m := by
           apply mul_le_mul _ (hpowZ (by omega)) (by positivity) (by linarith)
           rw [ha]; have : (0 : ℝ) ≤ D * 3 ^ D := by positivity
           linarith
-  have hE1 : 1 ≤ Real.exp (D * X ^ D) := Real.one_le_exp (by positivity)
-  have hE₁1 : 1 ≤ Real.exp (DJ 1 * X ^ DJ 1) := Real.one_le_exp (by positivity)
-  have hG1 : 1 ≤ 2 * 7 ^ (d + d) * (2 * Real.pi) ^ ((d + 1) ^ 2) := by
-    have h7 : (1 : ℝ) ≤ 7 ^ (d + d) := one_le_pow₀ (by norm_num)
-    have hπ : (1 : ℝ) ≤ (2 * Real.pi) ^ ((d + 1) ^ 2) :=
+  have! hE1 : 1 ≤ Real.exp (D * X ^ D) := Real.one_le_exp (by positivity)
+  have! hE₁1 : 1 ≤ Real.exp (DJ 1 * X ^ DJ 1) := Real.one_le_exp (by positivity)
+  have! hG1 : 1 ≤ 2 * 7 ^ (d + d) * (2 * Real.pi) ^ ((d + 1) ^ 2) := by
+    have! h7 : (1 : ℝ) ≤ 7 ^ (d + d) := one_le_pow₀ (by norm_num)
+    have! hπ : (1 : ℝ) ≤ (2 * Real.pi) ^ ((d + 1) ^ 2) :=
       one_le_pow₀ (by linarith [Real.pi_gt_three])
     calc (1 : ℝ) = 1 * 1 * 1 := by ring
       _ ≤ _ := by gcongr; norm_num
-  have hYpos : 0 < (2 * a + 23) * Z ^ m := by positivity
-  have hZm : Z ≤ Z ^ m := by simpa using hpowZ (e := 1) (by omega)
-  have hbig := count_threshold_big (m := m) hK1 hE1 hE₁1 hG1 hε hZ1 hZm (hpowZ (by omega))
+  have! hYpos : 0 < (2 * a + 23) * Z ^ m := by positivity
+  have! hZm : Z ≤ Z ^ m := by simpa using hpowZ (e := 1) (by omega)
+  have! hbig := count_threshold_big (m := m) hK1 hE1 hE₁1 hG1 hε hZ1 hZm (hpowZ (by omega))
     (by rw [hZ]; linarith) (by rw [hZ]; linarith) (log_lattice_const_le hZ1 hdZ)
     (by rw [Real.log_exp]; exact hlE) (by rw [Real.log_exp]; exact hlE₁)
   obtain ⟨herr, h2K, h2K'⟩ := count_threshold_err hK1 hE1 hE₁1 hG1 hYpos hbig hε
-  have hαpos : 0 < Real.exp (-((2 * a + 23) * Z ^ m)) := Real.exp_pos _
-  have hαle : Real.exp (-((2 * a + 23) * Z ^ m)) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
-  have hβ1 : 1 ≤ Real.exp ((2 * a + 23) * Z ^ m) := Real.one_le_exp hYpos.le
-  have hc := hcount H K ε r₀ A hA hK1 hε hr₀ T W hWc hWb hWL hWs hWm hT
+  have! hαpos : 0 < Real.exp (-((2 * a + 23) * Z ^ m)) := Real.exp_pos _
+  have! hαle : Real.exp (-((2 * a + 23) * Z ^ m)) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+  have! hβ1 : 1 ≤ Real.exp ((2 * a + 23) * Z ^ m) := Real.one_le_exp hYpos.le
+  have! hc := hcount H K ε r₀ A hA hK1 hε hr₀ T W hWc hWb hWL hWs hWm hT
     (Real.exp (-((2 * a + 23) * Z ^ m))) (Real.exp (-((2 * a + 23) * Z ^ m)))
     (Real.exp ((2 * a + 23) * Z ^ m)) ⌈(2 * a + 23) * Z ^ m / Real.log 2⌉₊ hαpos
     (hαle.trans hE1) hαpos (hαle.trans hβ1) hβ1 herr
-  have hfin := hc.trans (count_logs_le hZ2 hdZ ha1 hE1 (by rw [Real.log_exp]; exact hlE) rfl
+  have! hfin := hc.trans (count_logs_le hZ2 hdZ ha1 hE1 (by rw [Real.log_exp]; exact hlE) rfl
     h2K')
   refine hfin.trans ?_
-  have hc0 : 0 ≤ c := by rw [hcdef]; positivity
+  have! hc0 : 0 ≤ c := by rw [hcdef]; positivity
   calc c * Z ^ (m + 8) ≤ (⌈c⌉₊ + m + 8 : ℕ) * Z ^ (m + 8) := by
         gcongr
         exact (Nat.le_ceil c).trans (by exact_mod_cast (by omega : ⌈c⌉₊ ≤ ⌈c⌉₊ + m + 8))
     _ ≤ (⌈c⌉₊ + m + 8 : ℕ) * Z ^ (⌈c⌉₊ + m + 8) := by
         gcongr
         · omega
-
-/-! ### The rescaled kernel slice at a fixed path point -/
-
-/-- The kernel in the rescaled coordinates `(U, τ) = ((u - y)/r, t/r)` of the transposed form
-in slot `m`: `W(U, τ) = w(y + r(U - mτ), rτ)` (blueprint prop:base, line 1645). -/
-noncomputable def kernelSlice (w : ℝ × ℝ → ℂ) (y r : ℝ) (m : Fin 4) (p : ℝ × ℝ) : ℂ :=
-  w (y + r * (p.1 - (m : ℝ) * p.2), r * p.2)
-
-/-- Lipschitz constant of the kernel slices of the class. -/
-noncomputable def kernelLipConst (κ : LocalKernelClass) : ℝ :=
-  5 * (κ.derivativeConstant * 3) ^ (κ.derivativeConstant * 3)
-
-/-- One constant bounding the slices and their Lipschitz constants. -/
-noncomputable def sliceConst (κ : LocalKernelClass) : ℝ :=
-  localKernelSupBound κ + kernelLipConst κ + 1
-
-theorem kernelLipConst_nonneg (κ : LocalKernelClass) : 0 ≤ kernelLipConst κ := by
-  unfold kernelLipConst
-  have := κ.one_le_derivativeConstant
-  have : 0 ≤ κ.derivativeConstant * 3 := by linarith
-  positivity
-
-theorem one_le_sliceConst (κ : LocalKernelClass) : 1 ≤ sliceConst κ := by
-  unfold sliceConst
-  have := localKernelSupBound_nonneg κ
-  have := kernelLipConst_nonneg κ
-  linarith
-
-theorem kernelSlice_continuous {κ : LocalKernelClass} {a₀ r : ℝ} {w : ℝ × ℝ → ℂ}
-    (hw : IsAdmissibleLocalKernel κ a₀ r w) (y : ℝ) (m : Fin 4) :
-    Continuous (kernelSlice w y r m) := by
-  unfold kernelSlice
-  exact hw.smooth.continuous.comp ((continuous_const.add (continuous_const.mul
-    (continuous_fst.sub (continuous_const.mul continuous_snd)))).prodMk
-    (continuous_const.mul continuous_snd))
-
-theorem kernelSlice_norm_le {κ : LocalKernelClass} {a₀ r : ℝ} {w : ℝ × ℝ → ℂ}
-    (hw : IsAdmissibleLocalKernel κ a₀ r w) (y : ℝ) (m : Fin 4) (p : ℝ × ℝ) :
-    ‖kernelSlice w y r m p‖ ≤ sliceConst κ := by
-  have := admissibleLocalKernel_norm_le hw (y + r * (p.1 - (m : ℝ) * p.2), r * p.2)
-  have := kernelLipConst_nonneg κ
-  unfold kernelSlice sliceConst
-  linarith
-
-theorem kernelSlice_support {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w : ℝ × ℝ → ℂ}
-    (hw : IsAdmissibleLocalKernel κ a₀ r w) {y : ℝ} (hy : y ∈ Set.Icc a₀ (a₀ + r)) (m : Fin 4)
-    (p : ℝ × ℝ) (hp : kernelSlice w y r m p ≠ 0) : |p.1| ≤ 1 ∧ |p.2| ≤ 1 := by
-  have hs := admissibleLocalKernel_support hr.le hw
-  have ht := localProgressionSupport_time hr.le hs hp
-  have hm := hs _ hp m
-  simp only [realProgressionCoordinate] at hm
-  obtain ⟨hy1, hy2⟩ := hy
-  obtain ⟨ht1, ht2⟩ := ht
-  obtain ⟨hm1, hm2⟩ := hm
-  have e : y + r * (p.1 - (m : ℝ) * p.2) + (m : ℝ) * (r * p.2) = y + r * p.1 := by ring
-  rw [e] at hm1 hm2
-  constructor
-  · rw [abs_le]; constructor
-    · by_contra h; push Not at h; nlinarith
-    · by_contra h; push Not at h; nlinarith
-  · rw [abs_le]; constructor
-    · by_contra h; push Not at h; nlinarith
-    · by_contra h; push Not at h; nlinarith
-
-theorem kernelSlice_marginal {κ : LocalKernelClass} {a₀ r : ℝ} {w : ℝ × ℝ → ℂ}
-    (hw : IsAdmissibleLocalKernel κ a₀ r w) (y : ℝ) (m : Fin 4) (U : ℝ) :
-    ∫ τ, kernelSlice w y r m (U, τ) = 0 := by
-  have h := Measure.integral_comp_mul_left (fun t => w (y + r * U - (m : ℝ) * t, t)) r
-  have e : (fun τ => kernelSlice w y r m (U, τ)) =
-      fun τ => (fun t => w (y + r * U - (m : ℝ) * t, t)) (r * τ) := by
-    funext τ; unfold kernelSlice; congr 2; ring
-  rw [e, h, hw.marginal (y + r * U) m, smul_zero]
-
-/-- Mean value bound for the kernel along coordinate lines. -/
-theorem admissibleKernel_lipschitz {κ : LocalKernelClass} {a₀ r : ℝ}
-    {w : ℝ × ℝ → ℂ} (hw : IsAdmissibleLocalKernel κ a₀ r w) (x x' t t' : ℝ) :
-    ‖w (x, t) - w (x', t')‖ ≤
-      r⁻¹ * (κ.derivativeConstant * 3) ^ (κ.derivativeConstant * 3) * (|x - x'| + |t - t'|) := by
-  set c := (κ.derivativeConstant * 3) ^ (κ.derivativeConstant * 3) with hc
-  have hdiff : Differentiable ℝ w := hw.smooth.differentiable (by simp)
-  have hx : ‖w (x, t) - w (x', t)‖ ≤ r⁻¹ * c * |x - x'| := by
-    have hd : ∀ s, DifferentiableAt ℝ (fun s => w (s, t)) s := fun s =>
-      (hdiff _).comp s ((differentiableAt_id).prodMk (differentiableAt_const _))
-    have hb : ∀ s, ‖deriv (fun s => w (s, t)) s‖ ≤ r⁻¹ * c := fun s => by
-      have := hw.derivativeBound 1 0 (s, t)
-      simp only [localKernelPartial, iteratedDeriv_one, iteratedDeriv_zero] at this
-      have e : κ.derivativeConstant * (((1 + 0 : ℕ) : ℝ) + 2) = κ.derivativeConstant * 3 := by
-        norm_num
-      simp only [e] at this
-      simpa only [Nat.add_zero, pow_one] using this
-    have := Convex.norm_image_sub_le_of_norm_deriv_le (s := Set.univ) (fun s _ => hd s)
-      (fun s _ => hb s) convex_univ (Set.mem_univ x') (Set.mem_univ x)
-    rwa [Real.norm_eq_abs] at this
-  have ht : ‖w (x', t) - w (x', t')‖ ≤ r⁻¹ * c * |t - t'| := by
-    have hd : ∀ s, DifferentiableAt ℝ (fun s => w (x', s)) s := fun s =>
-      (hdiff _).comp s ((differentiableAt_const _).prodMk differentiableAt_id)
-    have hb : ∀ s, ‖deriv (fun s => w (x', s)) s‖ ≤ r⁻¹ * c := fun s => by
-      have := hw.derivativeBound 0 1 (x', s)
-      simp only [localKernelPartial, iteratedDeriv_one, iteratedDeriv_zero] at this
-      have e : κ.derivativeConstant * (((0 + 1 : ℕ) : ℝ) + 2) = κ.derivativeConstant * 3 := by
-        norm_num
-      simp only [e] at this
-      simpa only [Nat.zero_add, pow_one] using this
-    have := Convex.norm_image_sub_le_of_norm_deriv_le (s := Set.univ) (fun s _ => hd s)
-      (fun s _ => hb s) convex_univ (Set.mem_univ t') (Set.mem_univ t)
-    rwa [Real.norm_eq_abs] at this
-  calc ‖w (x, t) - w (x', t')‖ ≤ ‖w (x, t) - w (x', t)‖ + ‖w (x', t) - w (x', t')‖ := by
-        rw [← sub_add_sub_cancel (w (x, t)) (w (x', t)) (w (x', t'))]; exact norm_add_le _ _
-    _ ≤ r⁻¹ * c * |x - x'| + r⁻¹ * c * |t - t'| := add_le_add hx ht
-    _ = _ := by ring
 
 theorem kernelSlice_lipschitz {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w : ℝ × ℝ → ℂ}
     (hw : IsAdmissibleLocalKernel κ a₀ r w) (y : ℝ) (m : Fin 4) (p q : ℝ × ℝ) :
@@ -4376,31 +3633,31 @@ theorem localProgressionForm_transpose {κ : LocalKernelClass} {a₀ r : ℝ} (h
     localProgressionForm r w F = (r : ℂ)⁻¹ * ∫ u, F m u * tripleTranspose r w m F u := by
   set G : ℝ × ℝ → ℂ := fun z => F m z.1 * (w (z.1 - (m : ℝ) * z.2, z.2) *
     transposeProduct F m z.1 z.2) with hG
-  have hpt : ∀ z : ℝ × ℝ, w (z.1 + -(m : ℝ) * z.2, z.2) *
+  have! hpt : ∀ z : ℝ × ℝ, w (z.1 + -(m : ℝ) * z.2, z.2) *
       ∏ j, F j (realProgressionCoordinate j (z.1 + -(m : ℝ) * z.2, z.2)) = G z := by
     intro z
     rw [hG]
     dsimp only
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ m)]
     unfold transposeProduct realProgressionCoordinate
-    have e1 : z.1 - (m : ℝ) * z.2 + (m : ℝ) * z.2 = z.1 := by ring
-    have e2 : z.1 + -(m : ℝ) * z.2 = z.1 - (m : ℝ) * z.2 := by ring
-    have e3 : ∀ j : Fin 4, z.1 - (m : ℝ) * z.2 + (j : ℝ) * z.2 = z.1 + ((j : ℝ) - m) * z.2 :=
+    have! e1 : z.1 - (m : ℝ) * z.2 + (m : ℝ) * z.2 = z.1 := by ring
+    have! e2 : z.1 + -(m : ℝ) * z.2 = z.1 - (m : ℝ) * z.2 := by ring
+    have! e3 : ∀ j : Fin 4, z.1 - (m : ℝ) * z.2 + (j : ℝ) * z.2 = z.1 + ((j : ℝ) - m) * z.2 :=
       fun j => by ring
     simp only [e2]
     simp only [e1, e3]
     ring
-  have hshear : (∫ z : ℝ × ℝ, w z * ∏ j, F j (realProgressionCoordinate j z)) = ∫ z, G z := by
+  have! hshear : (∫ z : ℝ × ℝ, w z * ∏ j, F j (realProgressionCoordinate j z)) = ∫ z, G z := by
     rw [← (shearEquiv_measurePreserving (-(m : ℝ))).integral_comp']
     exact congrArg (fun f => ∫ z, f z) (funext hpt)
-  have hM := localKernelSupBound_nonneg κ
-  have hGi : Integrable G (volume.prod volume) := by
+  have! hM := localKernelSupBound_nonneg κ
+  have! hGi : Integrable G (volume.prod volume) := by
     set h1 : ℝ → ℝ := Set.indicator (Set.Icc a₀ (a₀ + r)) fun u => ‖F m u‖ with hh1
     set h2 : ℝ → ℝ := Set.indicator (Set.Icc (-r) r) fun _ => localKernelSupBound κ * B ^ 3
       with hh2
     have hi1 : Integrable h1 :=
       IntegrableOn.integrable_indicator (f := fun u => ‖F m u‖) hFm.norm measurableSet_Icc
-    have hi2 : Integrable h2 :=
+    have! hi2 : Integrable h2 :=
       (continuous_const.integrableOn_Icc).integrable_indicator measurableSet_Icc
     refine (hi1.mul_prod hi2).mono' ?_ (Filter.Eventually.of_forall fun z => ?_)
     · refine Measurable.aestronglyMeasurable ?_
@@ -4418,17 +3675,17 @@ theorem localProgressionForm_transpose {κ : LocalKernelClass} {a₀ r : ℝ} (h
         · exact transposeProduct_norm_le m hB _ _
   unfold localProgressionForm
   rw [hshear, Measure.volume_eq_prod, integral_prod G hGi]
-  have hinner : ∀ u, (∫ t, G (u, t)) = F m u * ((r : ℂ) * tripleTranspose r w m F u) := by
+  have! hinner : ∀ u, (∫ t, G (u, t)) = F m u * ((r : ℂ) * tripleTranspose r w m F u) := by
     intro u
     simp only [hG, tripleTranspose]
     rw [integral_const_mul]
-    have hr0 : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
+    have! hr0 : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
     field_simp
   simp only [hinner]
   have : (fun u => F m u * ((r : ℂ) * tripleTranspose r w m F u)) =
       fun u => (r : ℂ) * (F m u * tripleTranspose r w m F u) := by funext u; ring
   rw [this, integral_const_mul]
-  have hr0 : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
+  have! hr0 : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
   field_simp
 
 /-- The six atoms of the squared transposed form at the path point `y` (blueprint prop:base,
@@ -4455,18 +3712,18 @@ theorem tripleTranspose_sq_eq {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r
       ∫ z, sixTheta (kernelSlice w y r m) z * sixPsi φ m y r z := by
   set K : ℝ → ℝ → ℂ := fun u t => w (u - (m : ℝ) * t, t) * transposeProduct φ m u t with hK
   set Φ : (Fin 3 → ℝ) → ℂ := fun z => K (z 0) (z 1) * conj (K (z 0) (z 2)) with hΦ
-  have hM := localKernelSupBound_nonneg κ
-  have hKm : Measurable (Function.uncurry K) :=
+  have! hM := localKernelSupBound_nonneg κ
+  have! hKm : Measurable (Function.uncurry K) :=
     (hw.smooth.continuous.measurable.comp (by fun_prop)).mul (transposeProduct_measurable hφ m)
-  have hKb : ∀ u t, ‖K u t‖ ≤ localKernelSupBound κ * B ^ 3 := fun u t => by
+  have! hKb : ∀ u t, ‖K u t‖ ≤ localKernelSupBound κ * B ^ 3 := fun u t => by
     simp only [hK, norm_mul]
     exact mul_le_mul (admissibleLocalKernel_norm_le hw _) (transposeProduct_norm_le m hB u t)
       (norm_nonneg _) hM
-  have hKs : ∀ u t, K u t ≠ 0 → u ∈ Set.Icc a₀ (a₀ + r) ∧ t ∈ Set.Icc (-r) r := fun u t h =>
+  have! hKs : ∀ u t, K u t ≠ 0 → u ∈ Set.Icc a₀ (a₀ + r) ∧ t ∈ Set.Icc (-r) r := fun u t h =>
     kernel_transpose_support hr hw m (left_ne_zero_of_mul h)
   -- the left side as an iterated integral
-  have hT : ∀ u, tripleTranspose r w m φ u = (r : ℂ)⁻¹ * ∫ t, K u t := fun u => rfl
-  have hsq : ∀ u, ((‖tripleTranspose r w m φ u‖ ^ 2 : ℝ) : ℂ) =
+  have! hT : ∀ u, tripleTranspose r w m φ u = (r : ℂ)⁻¹ * ∫ t, K u t := fun u => rfl
+  have! hsq : ∀ u, ((‖tripleTranspose r w m φ u‖ ^ 2 : ℝ) : ℂ) =
       (r : ℂ)⁻¹ ^ 2 * ∫ q : ℝ × ℝ, K u q.1 * conj (K u q.2) := by
     intro u
     rw [Measure.volume_eq_prod, integral_prod_mul (fun t => K u t) (fun t => conj (K u t)),
@@ -4474,36 +3731,36 @@ theorem tripleTranspose_sq_eq {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r
       Complex.conj_ofReal]
     ring
   -- the right side
-  have hrhs : (∫ z, sixTheta (kernelSlice w y r m) z * sixPsi φ m y r z) =
+  have! hrhs : (∫ z, sixTheta (kernelSlice w y r m) z * sixPsi φ m y r z) =
       ∫ z : Fin 3 → ℝ, Φ ((Fin.cons y 0 : Fin 3 → ℝ) + r • z) := by
     congr 1; funext z
     simp only [hΦ, hK, sixTheta, sixPsi, kernelSlice, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-    have e0 : (Fin.cons y 0 : Fin 3 → ℝ) 0 = y := rfl
-    have e1 : (Fin.cons y 0 : Fin 3 → ℝ) 1 = 0 := rfl
-    have e2 : (Fin.cons y 0 : Fin 3 → ℝ) 2 = 0 := rfl
+    have! e0 : (Fin.cons y 0 : Fin 3 → ℝ) 0 = y := rfl
+    have! e1 : (Fin.cons y 0 : Fin 3 → ℝ) 1 = 0 := rfl
+    have! e2 : (Fin.cons y 0 : Fin 3 → ℝ) 2 = 0 := rfl
     rw [e0, e1, e2, zero_add, zero_add, map_mul]
-    have h1 : y + r * (z 0 - (m : ℝ) * z 1) = y + r * z 0 - (m : ℝ) * (r * z 1) := by ring
-    have h2 : y + r * (z 0 - (m : ℝ) * z 2) = y + r * z 0 - (m : ℝ) * (r * z 2) := by ring
+    have! h1 : y + r * (z 0 - (m : ℝ) * z 1) = y + r * z 0 - (m : ℝ) * (r * z 1) := by ring
+    have! h2 : y + r * (z 0 - (m : ℝ) * z 2) = y + r * z 0 - (m : ℝ) * (r * z 2) := by ring
     rw [h1, h2]
     ring
-  have hscale : (∫ z : Fin 3 → ℝ, Φ ((Fin.cons y 0 : Fin 3 → ℝ) + r • z)) =
+  have! hscale : (∫ z : Fin 3 → ℝ, Φ ((Fin.cons y 0 : Fin 3 → ℝ) + r • z)) =
       (r : ℂ)⁻¹ ^ 3 * ∫ z, Φ z := by
-    have h := Measure.integral_comp_smul (volume : Measure (Fin 3 → ℝ))
+    have! h := Measure.integral_comp_smul (volume : Measure (Fin 3 → ℝ))
       (fun z => Φ ((Fin.cons y 0 : Fin 3 → ℝ) + z)) r
     rw [h, integral_add_left_eq_self, Module.finrank_fin_fun, abs_inv, abs_pow, abs_of_pos hr,
       Complex.real_smul]
     push_cast; ring
   -- the triple integral as an iterated integral
-  have hΦi : Integrable (fun p : ℝ × (Fin 2 → ℝ) => Φ (Fin.insertNth 0 p.1 p.2))
+  have! hΦi : Integrable (fun p : ℝ × (Fin 2 → ℝ) => Φ (Fin.insertNth 0 p.1 p.2))
       ((volume : Measure ℝ).prod volume) := by
-    have hmeas : Measurable fun p : ℝ × (Fin 2 → ℝ) => Φ (Fin.insertNth 0 p.1 p.2) := by
-      have hins : Measurable fun p : ℝ × (Fin 2 → ℝ) =>
+    have! hmeas : Measurable fun p : ℝ × (Fin 2 → ℝ) => Φ (Fin.insertNth 0 p.1 p.2) := by
+      have! hins : Measurable fun p : ℝ × (Fin 2 → ℝ) =>
           (Fin.insertNth 0 p.1 p.2 : Fin 3 → ℝ) :=
         (Continuous.finInsertNth (A := fun _ : Fin 3 => ℝ) 0 continuous_fst
           continuous_snd).measurable
-      have h0 := (measurable_pi_apply 0).comp hins
-      have h1 := (measurable_pi_apply 1).comp hins
-      have h2 := (measurable_pi_apply 2).comp hins
+      have! h0 := (measurable_pi_apply 0).comp hins
+      have! h1 := (measurable_pi_apply 1).comp hins
+      have! h2 := (measurable_pi_apply 2).comp hins
       exact (hKm.comp (h0.prodMk h1)).mul (Complex.continuous_conj.measurable.comp (hKm.comp
           (h0.prodMk h2)))
     refine integrable_of_bound_of_support (S := Set.Icc a₀ (a₀ + r) ×ˢ
@@ -4516,16 +3773,16 @@ theorem tripleTranspose_sq_eq {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r
       simp only [hΦ, norm_mul, Complex.norm_conj, sq]
       exact mul_le_mul (hKb _ _) (hKb _ _) (norm_nonneg _) (by positivity)
     · intro p hp
-      have e1 : (Fin.insertNth 0 p.1 p.2 : Fin 3 → ℝ) 1 = p.2 0 := by
+      have! e1 : (Fin.insertNth 0 p.1 p.2 : Fin 3 → ℝ) 1 = p.2 0 := by
         change (Fin.insertNth 0 p.1 p.2 : Fin 3 → ℝ) (Fin.succAbove 0 0) = p.2 0
         exact Fin.insertNth_apply_succAbove (α := fun _ => ℝ) (0 : Fin 3) p.1 p.2 0
-      have e2 : (Fin.insertNth 0 p.1 p.2 : Fin 3 → ℝ) 2 = p.2 1 := by
+      have! e2 : (Fin.insertNth 0 p.1 p.2 : Fin 3 → ℝ) 2 = p.2 1 := by
         change (Fin.insertNth 0 p.1 p.2 : Fin 3 → ℝ) (Fin.succAbove 0 1) = p.2 1
         exact Fin.insertNth_apply_succAbove (α := fun _ => ℝ) (0 : Fin 3) p.1 p.2 1
       by_contra hne
       simp only [hΦ] at hne
-      have hA := hKs _ _ (left_ne_zero_of_mul hne)
-      have hB' := hKs _ _ (fun h => (right_ne_zero_of_mul hne) (by rw [h, map_zero]))
+      have! hA := hKs _ _ (left_ne_zero_of_mul hne)
+      have! hB' := hKs _ _ (fun h => (right_ne_zero_of_mul hne) (by rw [h, map_zero]))
       apply hp
       refine ⟨?_, ?_, ?_⟩
       · simpa using hA.1
@@ -4535,7 +3792,7 @@ theorem tripleTranspose_sq_eq {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r
       · intro i; fin_cases i
         · simpa [e1] using hA.2.2
         · simpa [e2] using hB'.2.2
-  have hiter : (∫ z, Φ z) = ∫ u, ∫ q : ℝ × ℝ, K u q.1 * conj (K u q.2) := by
+  have! hiter : (∫ z, Φ z) = ∫ u, ∫ q : ℝ × ℝ, K u q.1 * conj (K u q.2) := by
     rw [integral_fin_three, Measure.volume_eq_prod, integral_prod _ hΦi]
     congr 1; funext a
     rw [integral_fin_two]
@@ -4785,27 +4042,27 @@ theorem tripleTail (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c₀) :
         δ * Cr * (Real.log H + Real.log δ⁻¹ + 1) ^ C := by
   obtain ⟨C, hC, hcnt⟩ := tripleNorm_count κ c₀ hc
   set K := sliceConst κ with hK
-  have hK1 : 1 ≤ K := one_le_sliceConst κ
-  have hlK : 0 ≤ Real.log K := Real.log_nonneg hK1
+  have! hK1 : 1 ≤ K := one_le_sliceConst κ
+  have! hlK : 0 ≤ Real.log K := Real.log_nonneg hK1
   set S := ∑' j : ℕ, ((j : ℝ) + 1) ^ C * (1 / 2 : ℝ) ^ j with hS
-  have hS0 : 0 ≤ S := tsum_nonneg fun j => by positivity
+  have! hS0 : 0 ≤ S := tsum_nonneg fun j => by positivity
   refine ⟨C, C * (218 + Real.log K) ^ C * S, by positivity, ?_⟩
   intro d H r₀ δ y B φ m hB hBφ hr₀ hδ hδ1 a w T hw hy
   set A : ℤ → ℝ := fun n => tripleNorm (w n) φ m y (r₀ * (2 : ℝ) ^ (-n)) with hAdef
-  have hA0 : ∀ n, 0 ≤ A n := fun n => tripleNorm_nonneg _ _ _ _ _
-  have hlogH : 2 ≤ Real.log H := by
+  have! hA0 : ∀ n, 0 ≤ A n := fun n => tripleNorm_nonneg _ _ _ _ _
+  have! hlogH : 2 ≤ Real.log H := by
     rw [← Real.log_exp 2]; exact Real.log_le_log (Real.exp_pos 2) (hB 0).lower
-  have hlδ : 0 ≤ Real.log δ⁻¹ := Real.log_nonneg (one_le_inv_iff₀.mpr ⟨hδ, hδ1⟩)
+  have! hlδ : 0 ≤ Real.log δ⁻¹ := Real.log_nonneg (one_le_inv_iff₀.mpr ⟨hδ, hδ1⟩)
   set P := Real.log H + Real.log δ⁻¹ + 1 with hP
-  have hP1 : 1 ≤ P := by rw [hP]; linarith
+  have! hP1 : 1 ≤ P := by rw [hP]; linarith
   set! L₀ := 216 * Real.log H + Real.log K + 2 * Real.log δ⁻¹ + 2 with hL₀
-  have hL₀P : L₀ ≤ (218 + Real.log K) * P := by
+  have! hL₀P : L₀ ≤ (218 + Real.log K) * P := by
     rw [hL₀, hP]; nlinarith only [hlK, hlogH, hlδ]
-  have hL₀0 : 0 ≤ L₀ := by rw [hL₀]; linarith
+  have! hL₀0 : 0 ≤ L₀ := by rw [hL₀]; linarith
   -- the layer of each positive norm
   classical
   set T' := T.filter (fun n => A n ≤ δ) with hT'
-  have hex : ∀ n, 0 < A n → ∃ j : ℕ, δ / 2 ^ (j + 1) < A n := by
+  have! hex : ∀ n, 0 < A n → ∃ j : ℕ, δ / 2 ^ (j + 1) < A n := by
     intro n hn
     obtain ⟨j, hj⟩ := exists_pow_lt_of_lt_one hn (by norm_num : (1 / 2 : ℝ) < 1)
     refine ⟨j, ?_⟩
@@ -4815,11 +4072,11 @@ theorem tripleTail (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c₀) :
           nlinarith only [pow_pos (by norm_num : (0 : ℝ) < 2) j, hδ1]
       _ < A n := hj
   set! jn : ℤ → ℕ := fun n => if h : 0 < A n then Nat.find (hex n h) else 0 with hjn
-  have hjn_lo : ∀ n, 0 < A n → δ / 2 ^ (jn n + 1) < A n := fun n h => by
+  have! hjn_lo : ∀ n, 0 < A n → δ / 2 ^ (jn n + 1) < A n := fun n h => by
     simp only [hjn, h, ↓reduceDIte]; exact Nat.find_spec (hex n h)
-  have hjn_hi : ∀ n ∈ T', A n ≤ δ / 2 ^ jn n := by
+  have! hjn_hi : ∀ n ∈ T', A n ≤ δ / 2 ^ jn n := by
     intro n hn
-    have hnδ := (Finset.mem_filter.mp hn).2
+    have! hnδ := (Finset.mem_filter.mp hn).2
     by_cases h : 0 < A n
     · simp only [hjn, h, ↓reduceDIte]
       rcases Nat.eq_zero_or_pos (Nat.find (hex n h)) with h0 | h0
@@ -4830,36 +4087,36 @@ theorem tripleTail (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c₀) :
     · have : A n = 0 := le_antisymm (not_lt.mp h) (hA0 n)
       rw [this]; positivity
   -- the count in each layer
-  have hlayer : ∀ j : ℕ, ((T'.filter fun n => 0 < A n ∧ jn n = j).card : ℝ) ≤
+  have! hlayer : ∀ j : ℕ, ((T'.filter fun n => 0 < A n ∧ jn n = j).card : ℝ) ≤
       C * L₀ ^ C * ((j : ℝ) + 1) ^ C := by
     intro j
     set! s := δ / 2 ^ (j + 1) with hsdef
-    have hs : 0 < s := by positivity
-    have hs1 : s ≤ 1 := by
+    have! hs : 0 < s := by positivity
+    have! hs1 : s ≤ 1 := by
       rw [hsdef, div_le_one (by positivity)]
       exact hδ1.trans (one_le_pow₀ (by norm_num))
-    have hsub : ∀ n ∈ T'.filter (fun n => 0 < A n ∧ jn n = j), n ∈ T := fun n hn =>
+    have! hsub : ∀ n ∈ T'.filter (fun n => 0 < A n ∧ jn n = j), n ∈ T := fun n hn =>
       (Finset.mem_filter.mp (Finset.mem_filter.mp hn).1).1
-    have hc := hcnt H r₀ s y B φ m hB hBφ hr₀ hs hs1 a w
+    have! hc := hcnt H r₀ s y B φ m hB hBφ hr₀ hs hs1 a w
       (T'.filter fun n => 0 < A n ∧ jn n = j) (fun n hn => hw n (hsub n hn))
       (fun n hn => hy n (hsub n hn)) (fun n hn => by
-        have h := (Finset.mem_filter.mp hn).2
+        have! h := (Finset.mem_filter.mp hn).2
         have := hjn_lo n h.1
         rw [h.2] at this
         exact this)
     refine hc.trans ?_
-    have hls : Real.log s⁻¹ = Real.log δ⁻¹ + (j + 1) * Real.log 2 := by
+    have! hls : Real.log s⁻¹ = Real.log δ⁻¹ + (j + 1) * Real.log 2 := by
       rw [hsdef, inv_div, Real.log_div (by positivity) hδ.ne', Real.log_inv, Real.log_pow]
       push_cast; ring
-    have hl2 := log_two_le_one
-    have hl20 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
-    have hbase : 216 * Real.log H + Real.log K + 2 * Real.log s⁻¹ ≤ L₀ * ((j : ℝ) + 1) := by
+    have! hl2 := log_two_le_one
+    have! hl20 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+    have! hbase : 216 * Real.log H + Real.log K + 2 * Real.log s⁻¹ ≤ L₀ * ((j : ℝ) + 1) := by
       rw [hls, hL₀]
-      have hj0 : (0 : ℝ) ≤ j := Nat.cast_nonneg j
+      have! hj0 : (0 : ℝ) ≤ j := Nat.cast_nonneg j
       have : (j + 1 : ℝ) * Real.log 2 ≤ (j + 1) * 1 :=
         mul_le_mul_of_nonneg_left hl2 (by positivity)
       nlinarith only [hlK, hlogH, hlδ, this]
-    have hb0 : 0 ≤ 216 * Real.log H + Real.log K + 2 * Real.log s⁻¹ := by
+    have! hb0 : 0 ≤ 216 * Real.log H + Real.log K + 2 * Real.log s⁻¹ := by
       have : 0 ≤ Real.log s⁻¹ := by rw [hls]; positivity
       linarith
     calc (C : ℝ) * (216 * Real.log H + Real.log K + 2 * Real.log s⁻¹) ^ C ≤
@@ -4867,21 +4124,21 @@ theorem tripleTail (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c₀) :
       _ = C * L₀ ^ C * ((j : ℝ) + 1) ^ C := by rw [mul_pow]; ring
   -- summation
   set! N : ℕ := T'.sup jn + 1 with hN
-  have hjN : ∀ n ∈ T', jn n < N := fun n hn => Nat.lt_succ_of_le (Finset.le_sup hn)
-  have hsum1 : ∑ n ∈ T', A n ≤ ∑ n ∈ T' with 0 < A n, δ / 2 ^ jn n := by
+  have! hjN : ∀ n ∈ T', jn n < N := fun n hn => Nat.lt_succ_of_le (Finset.le_sup hn)
+  have! hsum1 : ∑ n ∈ T', A n ≤ ∑ n ∈ T' with 0 < A n, δ / 2 ^ jn n := by
     rw [Finset.sum_filter (p := fun n => 0 < A n) (f := fun n => δ / 2 ^ jn n)]
     refine Finset.sum_le_sum fun n hn => ?_
     split_ifs with h
     · exact hjn_hi n hn
     · exact le_of_eq (le_antisymm (not_lt.mp h) (hA0 n))
-  have hsum2 : ∑ n ∈ T' with 0 < A n, δ / 2 ^ jn n =
+  have! hsum2 : ∑ n ∈ T' with 0 < A n, δ / 2 ^ jn n =
       ∑ j ∈ Finset.range N, ((T'.filter fun n => 0 < A n ∧ jn n = j).card : ℝ) * (δ / 2 ^ j) := by
     rw [← Finset.sum_fiberwise_of_maps_to (g := jn) (t := Finset.range N)
       (fun n hn => Finset.mem_range.mpr (hjN n (Finset.mem_filter.mp hn).1))]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [Finset.filter_filter, Finset.sum_congr rfl (fun n hn => by
       rw [(Finset.mem_filter.mp hn).2.2]), Finset.sum_const, nsmul_eq_mul]
-  have hsum3 : ∑ j ∈ Finset.range N, ((T'.filter fun n => 0 < A n ∧ jn n = j).card : ℝ) *
+  have! hsum3 : ∑ j ∈ Finset.range N, ((T'.filter fun n => 0 < A n ∧ jn n = j).card : ℝ) *
       (δ / 2 ^ j) ≤ δ * (C * L₀ ^ C) * S := by
     calc _ ≤ ∑ j ∈ Finset.range N, C * L₀ ^ C * ((j : ℝ) + 1) ^ C * (δ / 2 ^ j) :=
           Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right (hlayer j) (by positivity)
@@ -5010,11 +4267,11 @@ theorem localProgressionForm_triple_le {κ : LocalKernelClass} {a₀ r : ℝ} (h
         ((eLpNorm (F m) 2 (normalizedIntervalMeasure a₀ r)).toReal *
           transposeNorm r w m (tripleSlots F m ![φ 0 v₀, φ 1 v₁, φ 2 v₂])) := by
   set μ := normalizedIntervalMeasure a₀ r with hμ
-  have hprob : IsProbabilityMeasure μ := normalizedIntervalMeasure_probability a₀ hr
-  have hφf : ∀ i v, eLpNorm (φ i v) 2 μ ≠ ⊤ := fun i v =>
+  have! hprob : IsProbabilityMeasure μ := normalizedIntervalMeasure_probability a₀ hr
+  have! hφf : ∀ i v, eLpNorm (φ i v) 2 μ ≠ ⊤ := fun i v =>
     (MemLp.of_bound (hφ i v).aestronglyMeasurable 1
       (Filter.Eventually.of_forall (hφb i v))).eLpNorm_ne_top
-  have hFf : ∀ j, eLpNorm (F j) 2 μ ≠ ⊤ := by
+  have! hFf : ∀ j, eLpNorm (F j) 2 μ ≠ ⊤ := by
     intro j
     by_cases hjm : j = m
     · subst hjm; exact hFm.eLpNorm_ne_top
@@ -5022,7 +4279,7 @@ theorem localProgressionForm_triple_le {κ : LocalKernelClass} {a₀ r : ℝ} (h
       rw [hFs i]
       exact (memLp_finsetSum Finset.univ fun v _ => (MemLp.of_bound (hφ i v).aestronglyMeasurable
         1 (Filter.Eventually.of_forall (hφb i v))).const_mul (c i v)).eLpNorm_ne_top
-  have hupd_m : ∀ (G : Fin 4 → ℝ → ℂ) (k : Fin 4) (g : ℝ → ℂ), (∀ j, Measurable (G j)) →
+  have! hupd_m : ∀ (G : Fin 4 → ℝ → ℂ) (k : Fin 4) (g : ℝ → ℂ), (∀ j, Measurable (G j)) →
       (∀ j, eLpNorm (G j) 2 μ ≠ ⊤) → Measurable g → eLpNorm g 2 μ ≠ ⊤ →
       (∀ j, Measurable (Function.update G k g j)) ∧
         ∀ j, eLpNorm (Function.update G k g j) 2 μ ≠ ⊤ := by
@@ -5034,22 +4291,22 @@ theorem localProgressionForm_triple_le {κ : LocalKernelClass} {a₀ r : ℝ} (h
     · by_cases hj : j = k
       · subst hj; rw [Function.update_self]; exact hgf
       · rw [Function.update_of_ne hj]; exact hGf j
-  have hs01 : m.succAbove 0 ≠ m.succAbove 1 :=
+  have! hs01 : m.succAbove 0 ≠ m.succAbove 1 :=
     fun h => absurd (Fin.succAbove_right_injective h) (by decide)
-  have hs02 : m.succAbove 0 ≠ m.succAbove 2 :=
+  have! hs02 : m.succAbove 0 ≠ m.succAbove 2 :=
     fun h => absurd (Fin.succAbove_right_injective h) (by decide)
-  have hs12 : m.succAbove 1 ≠ m.succAbove 2 :=
+  have! hs12 : m.succAbove 1 ≠ m.succAbove 2 :=
     fun h => absurd (Fin.succAbove_right_injective h) (by decide)
   refine (localProgressionForm_slot_sum_le hr hw hF hFf (m.succAbove 0) (c 0) (φ 0) (hφ 0)
     (hφf 0) (hFs 0)).trans (Finset.sum_le_sum fun v₀ _ => ?_)
   obtain ⟨hF1, hF1f⟩ := hupd_m F _ _ hF hFf (hφ 0 v₀) (hφf 0 v₀)
-  have h1 := localProgressionForm_slot_sum_le hr hw hF1 hF1f (m.succAbove 1) (c 1) (φ 1)
+  have! h1 := localProgressionForm_slot_sum_le hr hw hF1 hF1f (m.succAbove 1) (c 1) (φ 1)
     (hφ 1) (hφf 1) (by rw [Function.update_of_ne hs01.symm, hFs 1])
   refine (mul_le_mul_of_nonneg_left h1 (norm_nonneg _)).trans ?_
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun v₁ _ => ?_
   obtain ⟨hF2, hF2f⟩ := hupd_m _ _ _ hF1 hF1f (hφ 1 v₁) (hφf 1 v₁)
-  have h2 := localProgressionForm_slot_sum_le hr hw hF2 hF2f (m.succAbove 2) (c 2) (φ 2)
+  have! h2 := localProgressionForm_slot_sum_le hr hw hF2 hF2f (m.succAbove 2) (c 2) (φ 2)
     (hφ 2) (hφf 2) (by rw [Function.update_of_ne hs12.symm, Function.update_of_ne hs02.symm,
       hFs 2])
   refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h2 (norm_nonneg _))
@@ -5057,17 +4314,17 @@ theorem localProgressionForm_triple_le {κ : LocalKernelClass} {a₀ r : ℝ} (h
   rw [Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_le_sum fun v₂ _ => ?_
   set F3 := tripleSlots F m ![φ 0 v₀, φ 1 v₁, φ 2 v₂] with hF3
-  have hF3e : Function.update (Function.update (Function.update F (m.succAbove 0) (φ 0 v₀))
+  have! hF3e : Function.update (Function.update (Function.update F (m.succAbove 0) (φ 0 v₀))
       (m.succAbove 1) (φ 1 v₁)) (m.succAbove 2) (φ 2 v₂) = F3 := rfl
   rw [hF3e]
   obtain ⟨hF3m, -⟩ := hupd_m _ _ _ hF2 hF2f (hφ 2 v₂) (hφf 2 v₂)
-  have hb : ∀ j, j ≠ m → ∀ x, ‖F3 j x‖ ≤ 1 := by
+  have! hb : ∀ j, j ≠ m → ∀ x, ‖F3 j x‖ ≤ 1 := by
     intro j hj x
     obtain ⟨i, rfl⟩ := Fin.exists_succAbove_eq hj
     rw [hF3, tripleSlots_succAbove]
     fin_cases i <;> exact hφb _ _ x
-  have hm3 : F3 m = F m := tripleSlots_self F m _
-  have hlast := localProgressionForm_le_transposeNorm hr hw m (F := F3) hF3m zero_le_one hb
+  have! hm3 : F3 m = F m := tripleSlots_self F m _
+  have! hlast := localProgressionForm_le_transposeNorm hr hw m (F := F3) hF3m zero_le_one hb
     (by rw [hm3]; exact hFm)
   rw [hm3] at hlast
   have := mul_le_mul_of_nonneg_left hlast (mul_nonneg (mul_nonneg (norm_nonneg (c 0 v₀))
@@ -5100,67 +4357,67 @@ theorem cells_triple_reindex (κ : LocalKernelClass) {d : Fin 3 → ℕ}
   classical
   set A : ℤ × ℤ → ℝ := fun I => transposeNorm (dyadicGridLength G I.1) (w I) m (Φ I) with hAdef
   set S := cells.filter fun I => y ∈ dyadicGridCell G I.1 I.2 with hS
-  have hinj : Set.InjOn Prod.fst (S : Set (ℤ × ℤ)) := by
+  have! hinj : Set.InjOn Prod.fst (S : Set (ℤ × ℤ)) := by
     intro I hI J hJ hIJ
-    have hI' := (Finset.mem_filter.mp hI).2
-    have hJ' := (Finset.mem_filter.mp hJ).2
+    have! hI' := (Finset.mem_filter.mp hI).2
+    have! hJ' := (Finset.mem_filter.mp hJ).2
     exact dyadicGridCell_eq_of_common_point G hI' hJ' hIJ.symm
   set T := S.image Prod.fst with hT
   set! cellAt : ℤ → ℤ × ℤ := fun n => if h : ∃ I ∈ S, I.1 = n then h.choose else (n, 0)
     with hcellAt
-  have hcell_mem : ∀ n ∈ T, cellAt n ∈ S ∧ (cellAt n).1 = n := by
+  have! hcell_mem : ∀ n ∈ T, cellAt n ∈ S ∧ (cellAt n).1 = n := by
     intro n hn
     obtain ⟨I, hI, rfl⟩ := Finset.mem_image.mp hn
-    have h : ∃ J ∈ S, J.1 = I.1 := ⟨I, hI, rfl⟩
+    have! h : ∃ J ∈ S, J.1 = I.1 := ⟨I, hI, rfl⟩
     simp only [hcellAt, h, ↓reduceDIte]
     exact h.choose_spec
-  have hcell_eq : ∀ I ∈ S, cellAt I.1 = I := by
+  have! hcell_eq : ∀ I ∈ S, cellAt I.1 = I := by
     intro I hI
     have := hcell_mem I.1 (Finset.mem_image_of_mem _ hI)
     exact hinj this.1 hI this.2
   set! φ : Fin 4 → ℝ → ℂ := Fin.insertNth m 0 (fun i x => quadraticChartAtom (B i) (x - y))
     with hφ
-  have hφs : ∀ i, φ (m.succAbove i) = fun x => quadraticChartAtom (B i) (x - y) := fun i =>
+  have! hφs : ∀ i, φ (m.succAbove i) = fun x => quadraticChartAtom (B i) (x - y) := fun i =>
     Fin.insertNth_apply_succAbove (α := fun _ => ℝ → ℂ) m 0 _ i
-  have hφm : ∀ j, Measurable (φ j) := by
+  have! hφm : ∀ j, Measurable (φ j) := by
     intro j
     by_cases hj : j = m
     · subst hj; simp only [hφ, Fin.insertNth_apply_same]; exact measurable_const
     · obtain ⟨i, rfl⟩ := Fin.exists_succAbove_eq hj
       rw [hφs]; exact (quadraticChartAtom_measurable _).comp (measurable_id.sub_const _)
-  have hφb : ∀ j, j ≠ m → ∀ x, ‖φ j x‖ ≤ 1 := by
+  have! hφb : ∀ j, j ≠ m → ∀ x, ‖φ j x‖ ≤ 1 := by
     intro j hj x
     obtain ⟨i, rfl⟩ := Fin.exists_succAbove_eq hj
     rw [hφs]; exact hBb i _
   set! a : ℤ → ℝ := fun n => dyadicGridLeft G n (cellAt n).2 with ha
   set! w' : ℤ → ℝ × ℝ → ℂ := fun n => w (cellAt n) with hw'
-  have hlen : ∀ n : ℤ, dyadicGridLength G n = G.baseLength * (2 : ℝ) ^ (-n) := fun n => rfl
-  have hadm : ∀ n ∈ T, IsAdmissibleLocalKernel κ (a n) (G.baseLength * (2 : ℝ) ^ (-n)) (w' n) := by
+  have! hlen : ∀ n : ℤ, dyadicGridLength G n = G.baseLength * (2 : ℝ) ^ (-n) := fun n => rfl
+  have! hadm : ∀ n ∈ T, IsAdmissibleLocalKernel κ (a n) (G.baseLength * (2 : ℝ) ^ (-n)) (w' n) := by
     intro n hn
     obtain ⟨hmem, hfst⟩ := hcell_mem n hn
-    have h := hw _ (Finset.mem_filter.mp hmem).1
+    have! h := hw _ (Finset.mem_filter.mp hmem).1
     rw [hfst] at h
     simpa only [ha, hw', hlen] using h
-  have hyn : ∀ n ∈ T, y ∈ Set.Icc (a n) (a n + G.baseLength * (2 : ℝ) ^ (-n)) := by
+  have! hyn : ∀ n ∈ T, y ∈ Set.Icc (a n) (a n + G.baseLength * (2 : ℝ) ^ (-n)) := by
     intro n hn
     obtain ⟨hmem, hfst⟩ := hcell_mem n hn
-    have h := (Finset.mem_filter.mp hmem).2
+    have! h := (Finset.mem_filter.mp hmem).2
     rw [hfst] at h
     exact Set.Ico_subset_Icc_self (by simpa only [ha, hlen, dyadicGridCell] using h)
-  have hAn : ∀ n ∈ T, A (cellAt n) =
+  have! hAn : ∀ n ∈ T, A (cellAt n) =
       tripleNorm (w' n) φ m y (G.baseLength * (2 : ℝ) ^ (-n)) := by
     intro n hn
     obtain ⟨hmem, hfst⟩ := hcell_mem n hn
-    have hy := (Finset.mem_filter.mp hmem).2
-    have hcm := (Finset.mem_filter.mp hmem).1
-    have hpos : 0 < G.baseLength * (2 : ℝ) ^ (-n) := by have := G.baseLength_pos; positivity
+    have! hy := (Finset.mem_filter.mp hmem).2
+    have! hcm := (Finset.mem_filter.mp hmem).1
+    have! hpos : 0 < G.baseLength * (2 : ℝ) ^ (-n) := by have := G.baseLength_pos; positivity
     rw [tripleNorm_eq_transposeNorm hpos (hadm n hn) m hφm zero_le_one hφb y]
     simp only [hAdef, hw']
     rw [hfst, hlen]
     refine transposeNorm_congr hpos (hadm n hn) m fun j hj x hx => ?_
     obtain ⟨i, rfl⟩ := Fin.exists_succAbove_eq hj
     rw [hφs]
-    have hx' : x ∈ dyadicGridCell G (cellAt n).1 (cellAt n).2 := by
+    have! hx' : x ∈ dyadicGridCell G (cellAt n).1 (cellAt n).2 := by
       rw [hfst]; simpa only [dyadicGridCell, ha, hlen] using hx
     exact hΦ _ hcm hy i x hx'
   refine ⟨T, a, w', φ, hφs, hadm, hyn, ?_⟩
@@ -5173,7 +4430,7 @@ theorem cells_triple_reindex (κ : LocalKernelClass) {d : Fin 3 → ℕ}
     refine Finset.sum_congr rfl fun I _ => ?_
     by_cases hy : y ∈ dyadicGridCell G I.1 I.2 <;> simp [hy]]
   refine Finset.sum_congr rfl fun I hI => ?_
-  have hn : I.1 ∈ T := Finset.mem_image_of_mem _ hI
+  have! hn : I.1 ∈ T := Finset.mem_image_of_mem _ hI
   rw [← hAn I.1 hn, hcell_eq I hI]
 
 open scoped Classical in
@@ -5303,218 +4560,6 @@ theorem AccSetup.predictorCover_system {κ : LocalKernelClass} (S : AccSetup) (K
   · change S.sc J' (S.fatoms K J') (Sum.inl (p ℓ)) y = _
     exact (hav ℓ hℓ).2 y
   · exact hwt ℓ hℓ
-
-/-- Two dyadic cells containing a common cell are nested. -/
-theorem dyadicGridCell_nested_of_common (G : RealDyadicGrid) {I A B : ℤ × ℤ}
-    (hA : dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G A.1 A.2)
-    (hB : dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G B.1 B.2) :
-    dyadicGridCell G A.1 A.2 ⊆ dyadicGridCell G B.1 B.2 ∨
-      dyadicGridCell G B.1 B.2 ⊆ dyadicGridCell G A.1 A.2 := by
-  have hx := dyadicGridCell_left_mem G I.1 I.2
-  rcases le_total A.1 B.1 with h | h
-  · rcases dyadicGridCell_nested_or_disjoint_of_le G h A.2 B.2 with hd | hs
-    · exact absurd (Set.disjoint_left.mp hd (hA hx)) (not_not.mpr (hB hx))
-    · exact Or.inr hs
-  · rcases dyadicGridCell_nested_or_disjoint_of_le G h B.2 A.2 with hd | hs
-    · exact absurd (Set.disjoint_left.mp hd (hB hx)) (not_not.mpr (hA hx))
-    · exact Or.inl hs
-
-namespace LowList
-variable {G : RealDyadicGrid} {J : ℤ × ℤ} {N : ℕ} {R : ℤ × ℤ} {c₀ : ℕ} {H : ℝ}
-  (X : LowList G J N R c₀ H)
-
-/-- A label is inherited by the subroot `K` when it is available below `K` but born strictly
-above. -/
-def Inh (K : ℤ × ℤ) (l : X.Λ) : Prop :=
-  ∃ I, X.avail I l ∧ dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G K.1 K.2 ∧
-    ¬ dyadicGridCell G (X.birth I l).1 (X.birth I l).2 ⊆ dyadicGridCell G K.1 K.2
-
-open scoped Classical in
-/-- The original birth of an inherited label. -/
-noncomputable def inhBirth (K : ℤ × ℤ) (l : X.Λ) : ℤ × ℤ :=
-  if h : X.Inh K l then X.birth (Classical.choose h) l else K
-
-open scoped Classical in
-/-- The chart of the restriction: inherited labels keep the chart of their original birth. -/
-noncomputable def restrictChart (K c : ℤ × ℤ) (l : X.Λ) : Σ d, QuadraticChartData d :=
-  if c = K ∧ X.Inh K l then ⟨_, X.chart (X.inhBirth K l) l⟩ else ⟨_, X.chart c l⟩
-
-theorem restrictChart_good (K c : ℤ × ℤ) (l : X.Λ) :
-    1 ≤ (X.restrictChart K c l).1 ∧ QuadraticChartComplexity c₀ H (X.restrictChart K c l).2 ∧
-      IsBoundedQuadraticChart (X.restrictChart K c l).2 := by
-  by_cases h : c = K ∧ X.Inh K l
-  · have e : X.restrictChart K c l = ⟨_, X.chart (X.inhBirth K l) l⟩ := by
-      unfold restrictChart; simp only [h, and_self, ↓reduceIte]
-    rw [e]; exact ⟨X.one_le_dim _ l, X.complexity _ l, X.bounded _ l⟩
-  · have e : X.restrictChart K c l = ⟨_, X.chart c l⟩ := by
-      unfold restrictChart; simp only [h, ↓reduceIte]
-    rw [e]; exact ⟨X.one_le_dim _ l, X.complexity _ l, X.bounded _ l⟩
-
-/-- Every available cell lies below the subroot or its birth contains it. -/
-theorem birth_of_inh {K I : ℤ × ℤ} {l : X.Λ} (hav : X.avail I l)
-    (hIK : dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G K.1 K.2)
-    (hb : ¬ dyadicGridCell G (X.birth I l).1 (X.birth I l).2 ⊆ dyadicGridCell G K.1 K.2) :
-    dyadicGridCell G K.1 K.2 ⊆ dyadicGridCell G (X.birth I l).1 (X.birth I l).2 :=
-  ((dyadicGridCell_nested_of_common G hIK (X.birth_spec I l hav).1).resolve_right hb)
-
-theorem inhBirth_eq {K I : ℤ × ℤ} {l : X.Λ} (hav : X.avail I l)
-    (hIK : dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G K.1 K.2)
-    (hb : ¬ dyadicGridCell G (X.birth I l).1 (X.birth I l).2 ⊆ dyadicGridCell G K.1 K.2) :
-    X.inhBirth K l = X.birth I l := by
-  have hinh : X.Inh K l := ⟨I, hav, hIK, hb⟩
-  unfold inhBirth
-  simp only [hinh, ↓reduceDIte]
-  obtain ⟨hav', hI'K, hb'⟩ := Classical.choose_spec hinh
-  have h1 := X.birth_of_inh hav' hI'K hb'
-  have h2 := X.birth_of_inh hav hIK hb
-  refine X.birth_canon' _ _ l hav' hav fun hd => ?_
-  have hx := dyadicGridCell_left_mem G K.1 K.2
-  exact Set.disjoint_left.mp hd (h1 hx) (h2 hx)
-
-open scoped Classical in
-/-- Restriction of a low list to a subroot `K`: coefficients below `K`, and labels inherited from
-above `K` are treated as born at `K` (blueprint prop:base, line 1628). -/
-noncomputable def restrict (K : ℤ × ℤ) (hK : K ∈ dyadicFiniteTree G J N) :
-    LowList G J N K c₀ H where
-  Λ := X.Λ
-  coef := fun I l => if dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G K.1 K.2 then X.coef I l else 0
-  coef_le := fun I l => by
-    split_ifs
-    · exact X.coef_le I l
-    · simp
-  avail := fun I l => X.avail I l ∧ dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G K.1 K.2
-  coef_avail := fun I l h => by
-    split_ifs at h with hI
-    · exact ⟨X.coef_avail I l h, hI⟩
-    · exact absurd rfl h
-  avail_mono := fun c d l hc hd hcd h => ⟨X.avail_mono c d l hc hd hcd h.1, hcd.trans h.2⟩
-  birth := fun I l => if dyadicGridCell G (X.birth I l).1 (X.birth I l).2 ⊆
-    dyadicGridCell G K.1 K.2 then X.birth I l else K
-  dim := fun c l => (X.restrictChart K c l).1
-  chart := fun c l => (X.restrictChart K c l).2
-  birth_spec := fun I l h => by
-    split_ifs with hb
-    · exact ⟨(X.birth_spec I l h.1).1, (X.birth_spec I l h.1).2.1, hb⟩
-    · exact ⟨h.2, hK, subset_rfl⟩
-  avail_birth := fun I l h => by
-    split_ifs with hb
-    · exact ⟨X.avail_birth I l h.1, hb⟩
-    · refine ⟨?_, subset_rfl⟩
-      have hsub := X.birth_of_inh h.1 h.2 hb
-      exact X.avail_mono K _ l hK (X.birth_spec I l h.1).2.1 hsub (X.avail_birth I l h.1)
-  birth_canon' := fun I₁ I₂ l h₁ h₂ hnd => by
-    have hx := dyadicGridCell_left_mem G K.1 K.2
-    split_ifs at hnd ⊢ with hb₁ hb₂ hb₂
-    · exact X.birth_canon' I₁ I₂ l h₁.1 h₂.1 hnd
-    · exfalso
-      have hK2 := X.birth_of_inh h₂.1 h₂.2 hb₂
-      have := X.birth_canon' I₁ I₂ l h₁.1 h₂.1 fun hd =>
-        Set.disjoint_left.mp hd ((X.birth_spec I₁ l h₁.1).1 (dyadicGridCell_left_mem G _ _))
-          (hK2 (h₁.2 (dyadicGridCell_left_mem G _ _)))
-      exact hb₂ (this ▸ hb₁)
-    · exfalso
-      have hK1 := X.birth_of_inh h₁.1 h₁.2 hb₁
-      have := X.birth_canon' I₁ I₂ l h₁.1 h₂.1 fun hd =>
-        Set.disjoint_left.mp hd (hK1 (h₂.2 (dyadicGridCell_left_mem G _ _)))
-          ((X.birth_spec I₂ l h₂.1).1 (dyadicGridCell_left_mem G _ _))
-      exact hb₁ (this ▸ hb₂)
-    · rfl
-  one_le_dim := fun c l => (X.restrictChart_good K c l).1
-  complexity := fun c l => (X.restrictChart_good K c l).2.1
-  bounded := fun c l => (X.restrictChart_good K c l).2.2
-
-theorem restrict_atom (K : ℤ × ℤ) (hK : K ∈ dyadicFiniteTree G J N) {I : ℤ × ℤ} {l : X.Λ}
-    (hav : X.avail I l) (hIK : dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G K.1 K.2) :
-    (X.restrict K hK).atom I l = X.atom I l := by
-  unfold atom
-  by_cases hb : dyadicGridCell G (X.birth I l).1 (X.birth I l).2 ⊆ dyadicGridCell G K.1 K.2
-  · have hbirth : (X.restrict K hK).birth I l = X.birth I l := by
-      simp only [restrict, hb, ↓reduceIte]
-    have hn : ¬ (X.birth I l = K ∧ X.Inh K l) := by
-      rintro ⟨hbK, I', hav', hI'K, hb'⟩
-      have h1 := X.birth_of_inh hav' hI'K hb'
-      have := X.birth_canon' I I' l hav hav' fun hd => by
-        have hx := dyadicGridCell_left_mem G K.1 K.2
-        rw [hbK] at hd
-        exact Set.disjoint_left.mp hd hx (h1 hx)
-      exact hb' (this ▸ hb)
-    have hchart : X.restrictChart K (X.birth I l) l = ⟨_, X.chart (X.birth I l) l⟩ := by
-      unfold restrictChart; simp only [hn, ↓reduceIte]
-    rw [hbirth]
-    change quadraticChartAtom (X.restrictChart K (X.birth I l) l).2 = _
-    rw [hchart]
-  · have hinh : X.Inh K l := ⟨I, hav, hIK, hb⟩
-    have hbirth : (X.restrict K hK).birth I l = K := by
-      simp only [restrict, hb, ↓reduceIte]
-    have hchart : X.restrictChart K K l = ⟨_, X.chart (X.inhBirth K l) l⟩ := by
-      unfold restrictChart; simp only [hinh, and_self, ↓reduceIte]
-    rw [hbirth]
-    change quadraticChartAtom (X.restrictChart K K l).2 = _
-    rw [hchart, X.inhBirth_eq hav hIK hb]
-
-theorem restrict_val (K : ℤ × ℤ) (hK : K ∈ dyadicFiniteTree G J N) {I : ℤ × ℤ}
-    (hIK : dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G K.1 K.2) (y : ℝ) :
-    (X.restrict K hK).val I y = X.val I y := by
-  unfold val
-  refine Finset.sum_congr rfl fun l _ => ?_
-  have hc' : (X.restrict K hK).coef I l = X.coef I l := by simp only [restrict, hIK, ↓reduceIte]
-  rw [hc']
-  by_cases hc : X.coef I l = 0
-  · rw [hc, zero_mul, zero_mul]
-  · rw [X.restrict_atom K hK (X.coef_avail I l hc) hIK]
-
-theorem restrict_birth_sub (K : ℤ × ℤ) (hK : K ∈ dyadicFiniteTree G J N) {I : ℤ × ℤ} {l : X.Λ}
-    (hav : X.avail I l) (hIK : dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G K.1 K.2) :
-    dyadicGridCell G ((X.restrict K hK).birth I l).1 ((X.restrict K hK).birth I l).2 ⊆
-      dyadicGridCell G (X.birth I l).1 (X.birth I l).2 := by
-  by_cases hb : dyadicGridCell G (X.birth I l).1 (X.birth I l).2 ⊆ dyadicGridCell G K.1 K.2
-  · have hbirth : (X.restrict K hK).birth I l = X.birth I l := by
-      simp only [restrict, hb, ↓reduceIte]
-    rw [hbirth]
-  · have hbirth : (X.restrict K hK).birth I l = K := by
-      simp only [restrict, hb, ↓reduceIte]
-    rw [hbirth]
-    exact X.birth_of_inh hav hIK hb
-
-theorem restrict_chart_sigma (K : ℤ × ℤ) (hK : K ∈ dyadicFiniteTree G J N) {I : ℤ × ℤ}
-    {l : X.Λ} (hav : X.avail I l) (hIK : dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G K.1 K.2) :
-    (⟨_, (X.restrict K hK).chart ((X.restrict K hK).birth I l) l⟩ : Σ d, QuadraticChartData d) =
-      ⟨_, X.chart (X.birth I l) l⟩ := by
-  by_cases hb : dyadicGridCell G (X.birth I l).1 (X.birth I l).2 ⊆ dyadicGridCell G K.1 K.2
-  · have hbirth : (X.restrict K hK).birth I l = X.birth I l := by
-      simp only [restrict, hb, ↓reduceIte]
-    have hn : ¬ (X.birth I l = K ∧ X.Inh K l) := by
-      rintro ⟨hbK, I', hav', hI'K, hb'⟩
-      have h1 := X.birth_of_inh hav' hI'K hb'
-      have := X.birth_canon' I I' l hav hav' fun hd => by
-        have hx := dyadicGridCell_left_mem G K.1 K.2
-        rw [hbK] at hd
-        exact Set.disjoint_left.mp hd hx (h1 hx)
-      exact hb' (this ▸ hb)
-    have hchart : X.restrictChart K (X.birth I l) l = ⟨_, X.chart (X.birth I l) l⟩ := by
-      unfold restrictChart; simp only [hn, ↓reduceIte]
-    rw [hbirth]
-    exact hchart
-  · have hinh : X.Inh K l := ⟨I, hav, hIK, hb⟩
-    have hbirth : (X.restrict K hK).birth I l = K := by
-      simp only [restrict, hb, ↓reduceIte]
-    have hchart : X.restrictChart K K l = ⟨_, X.chart (X.inhBirth K l) l⟩ := by
-      unfold restrictChart; simp only [hinh, and_self, ↓reduceIte]
-    rw [hbirth]
-    change X.restrictChart K K l = _
-    rw [hchart, X.inhBirth_eq hav hIK hb]
-
-end LowList
-
-theorem PredictorCover.congr_chart {κ : LocalKernelClass} {G : RealDyadicGrid} {J : ℤ × ℤ}
-    {N : ℕ} {V : Type} [Fintype V] {P : PathColumnSystem G J N V} {a i k b : Fin 4}
-    {B Dl ε : ℝ} {d d' e e' : ℕ} {A : QuadraticChartData d} {A₁ : QuadraticChartData d'}
-    {A' : QuadraticChartData e} {A₁' : QuadraticChartData e'} {J' : ℤ × ℤ}
-    (h1 : (⟨d, A⟩ : Σ d, QuadraticChartData d) = ⟨d', A₁⟩)
-    (h2 : (⟨e, A'⟩ : Σ d, QuadraticChartData d) = ⟨e', A₁'⟩)
-    (hc : PredictorCover κ P a i k b B Dl ε A A' J') : PredictorCover κ P a i k b B Dl ε A₁ A₁'
-        J' := by
-  cases h1; cases h2; exact hc
 
 section PredCoverRestrict
 variable (κ : LocalKernelClass) {G : RealDyadicGrid} {J : ℤ × ℤ} {N : ℕ} {R : ℤ × ℤ} {c₀ c₁ : ℕ}

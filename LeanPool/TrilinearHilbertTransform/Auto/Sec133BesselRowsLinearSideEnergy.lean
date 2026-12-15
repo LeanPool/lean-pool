@@ -9,8 +9,10 @@ module
 7b4209609e6a7fb9d9935973ee8541495f943660. Imports, names, proof organization and
 Mathlib interfaces have been updated; original authorship is retained above. -/
 
-public import LeanPool.TrilinearHilbertTransform.Auto.Sec132TwoGraphsHeightStabilization
-public import Mathlib.NumberTheory.Harmonic.Bounds
+meta import LeanPool.TrilinearHilbertTransform.Auto.ProofTools -- shake: keep
+
+public import LeanPool.TrilinearHilbertTransform.Auto.Sec133BesselRowsLinearSideEnergy.MainColumnRows
+public import LeanPool.TrilinearHilbertTransform.Auto.Sec133BesselRowsLinearSideEnergy.SeparatedModeRows
 
 /-!
 # Section 13.3: Bessel rows and the linear-side energy
@@ -29,200 +31,6 @@ section
 namespace TrilinearHT.Auto
 open MeasureTheory Metric
 open scoped FourierTransform ComplexConjugate ENNReal
-
-/-! ### Separated mode rows (lem:mode-rows, blueprint lines 2049-2059) -/
-
-/-- Blueprint lines 2054-2055: a quadratic phase difference whose derivative `2αx + β` exceeds
-`θ` at one point of a cell `[a, a + r]`, with slope variation `2|α| r ≤ θ/2`, has normalized
-oscillatory integral at most `8/(θ r)` on the cell. -/
-theorem cell_cross_pair_le (α β γ : ℝ) {a r θ : ℝ} (hr : 0 < r) (hθ : 0 < θ)
-    {x₀ : ℝ} (hx₀ : x₀ ∈ Set.Icc a (a + r)) (hlarge : θ ≤ |2 * α * x₀ + β|)
-    (hvar : 2 * |α| * r ≤ θ / 2) :
-    r⁻¹ * ‖∫ x in Set.Icc a (a + r), fourierWave 1 (α * x ^ 2 + β * x + γ)‖ ≤ 8 / (θ * r) := by
-  have hlower : ∀ x ∈ Set.Icc a (a + r), θ / 2 ≤ |2 * α * x + β| := by
-    intro x hx
-    have hxx : |x - x₀| ≤ r := by
-      rw [abs_le]; constructor <;> linarith only [hx.1, hx.2, hx₀.1, hx₀.2]
-    have hd : |(2 * α * x + β) - (2 * α * x₀ + β)| ≤ θ / 2 := by
-      rw [show (2 * α * x + β) - (2 * α * x₀ + β) = 2 * α * (x - x₀) by ring, abs_mul,
-        abs_mul, abs_two]
-      calc 2 * |α| * |x - x₀| ≤ 2 * |α| * r := by gcongr
-        _ ≤ θ / 2 := hvar
-    have := abs_sub_abs_le_abs_sub (2 * α * x₀ + β) (2 * α * x + β)
-    rw [abs_sub_comm] at this
-    linarith only [hlarge, hd, this]
-  have h := quadratic_oscillatory_integral_bound α β γ (by linarith) (by positivity) hlower
-  calc r⁻¹ * ‖∫ x in Set.Icc a (a + r), fourierWave 1 (α * x ^ 2 + β * x + γ)‖ ≤
-        r⁻¹ * (4 / (θ / 2)) := by gcongr
-    _ = 8 / (θ * r) := by field_simp; ring
-
-/-- `Σ ‖γ_n‖ ≤ √|N| (Σ ‖γ_n‖²)^{1/2}`. -/
-theorem sum_norm_le_sqrt_card_mul {ν : Type*} (N : Finset ν) (γ : ν → ℂ) :
-    ∑ n ∈ N, ‖γ n‖ ≤ Real.sqrt N.card * Real.sqrt (∑ n ∈ N, ‖γ n‖ ^ 2) := by
-  have := Real.sum_mul_le_sqrt_mul_sqrt N (fun _ => (1 : ℝ)) (fun n => ‖γ n‖)
-  simpa using this
-
-section ModeRows
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-
-/-- Blueprint line 2058: two finite mode combinations with pairwise normalized inner products at
-most `ε` on an overlap of length `L` pair to at most `ε L √|M| √|M'| b b'`. -/
-theorem mode_combination_cross_le {μ μ' : Type*} (M : Finset μ) (M' : Finset μ')
-    (β : μ → ℂ) (β' : μ' → ℂ) (x : μ → μ' → ℂ) {ε L : ℝ} (hεL : 0 ≤ ε * L)
-    (hx : ∀ m ∈ M, ∀ m' ∈ M', ‖x m m'‖ ≤ ε * L) :
-    ‖∑ m ∈ M, ∑ m' ∈ M', β m * β' m' * x m m'‖ ≤
-      ε * L * (Real.sqrt M.card * Real.sqrt (∑ m ∈ M, ‖β m‖ ^ 2)) *
-        (Real.sqrt M'.card * Real.sqrt (∑ m' ∈ M', ‖β' m'‖ ^ 2)) := by
-  calc ‖∑ m ∈ M, ∑ m' ∈ M', β m * β' m' * x m m'‖ ≤
-        ∑ m ∈ M, ∑ m' ∈ M', ‖β m‖ * ‖β' m'‖ * (ε * L) := by
-        refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun m hm => ?_)
-        refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun m' hm' => ?_)
-        rw [norm_mul, norm_mul]
-        exact mul_le_mul_of_nonneg_left (hx m hm m' hm') (by positivity)
-    _ = ε * L * ((∑ m ∈ M, ‖β m‖) * (∑ m' ∈ M', ‖β' m'‖)) := by
-        rw [Finset.sum_mul_sum, Finset.mul_sum]
-        apply Finset.sum_congr rfl; intro m _
-        rw [Finset.mul_sum]
-        apply Finset.sum_congr rfl; intro m' _
-        ring
-    _ ≤ ε * L * ((Real.sqrt M.card * Real.sqrt (∑ m ∈ M, ‖β m‖ ^ 2)) *
-          (Real.sqrt M'.card * Real.sqrt (∑ m' ∈ M', ‖β' m'‖ ^ 2))) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul (sum_norm_le_sqrt_card_mul M β)
-          (sum_norm_le_sqrt_card_mul M' β') (Finset.sum_nonneg fun _ _ => norm_nonneg _)
-          (by positivity)) hεL
-    _ = _ := by ring
-
-/-- Symmetric overlap and diagonal bounds control the absolute synthesis energy error.
-The upper and lower almost-orthogonality estimates are its two order consequences. -/
-theorem almost_orthogonal_synthesis_error {κ : Type*} (s : Finset κ) (v : κ → H)
-    (b ℓ : κ → ℝ) (w : κ → κ → ℝ) {D η : ℝ} (hη : 0 ≤ η) (hD : 0 ≤ D)
-    (hw0 : ∀ e e', 0 ≤ w e e') (hws : ∀ e e', w e e' = w e' e)
-    (hcross : ∀ e ∈ s, ∀ e' ∈ s, e ≠ e' → ‖inner ℂ (v e) (v e')‖ ≤ η * w e e' * b e * b e')
-    (hmult : ∀ e ∈ s, ∑ e' ∈ s, w e e' ≤ D * ℓ e)
-    (hdiag : ∀ e ∈ s, ℓ e * b e ^ 2 ≤ D ^ 2 * ‖v e‖ ^ 2) :
-    |‖∑ e ∈ s, v e‖ ^ 2 - ∑ e ∈ s, ‖v e‖ ^ 2| ≤
-      η * D ^ 3 * ∑ e ∈ s, ‖v e‖ ^ 2 := by
-  classical
-  have hexp : ‖∑ e ∈ s, v e‖ ^ 2 =
-      ∑ e ∈ s, ∑ e' ∈ s, RCLike.re (inner ℂ (v e) (v e')) := by
-    rw [@norm_sq_eq_re_inner ℂ, sum_inner]
-    simp only [inner_sum, map_sum]
-  have hdiagSum : (∑ e ∈ s, ∑ e' ∈ s, if e = e' then ‖v e‖ ^ 2 else 0) =
-      ∑ e ∈ s, ‖v e‖ ^ 2 := by
-    simp only [Finset.sum_ite_eq]
-    exact Finset.sum_congr rfl fun e he => by simp only [he, ↓reduceIte]
-  have hpt : ∀ e ∈ s, ∀ e' ∈ s,
-      |RCLike.re (inner ℂ (v e) (v e')) - (if e = e' then ‖v e‖ ^ 2 else 0)| ≤
-        η * (w e e' * ((b e ^ 2 + b e' ^ 2) / 2)) := by
-    intro e he e' he'
-    have hw2 : 0 ≤ η * (w e e' * ((b e ^ 2 + b e' ^ 2) / 2)) := by
-      have := hw0 e e'
-      positivity
-    by_cases hee : e = e'
-    · subst e'
-      rw [ite_eq_left rfl, ← @norm_sq_eq_re_inner ℂ, sub_self, abs_zero]
-      exact hw2
-    · rw [ite_eq_right hee, sub_zero]
-      refine (RCLike.abs_re_le_norm _).trans ((hcross e he e' he' hee).trans ?_)
-      have h2 : b e * b e' ≤ (b e ^ 2 + b e' ^ 2) / 2 := by
-        nlinarith only [sq_nonneg (b e - b e')]
-      have := mul_le_mul_of_nonneg_left h2 (mul_nonneg hη (hw0 e e'))
-      linarith only [this]
-  have hsym : ∑ e ∈ s, ∑ e' ∈ s, w e e' * ((b e ^ 2 + b e' ^ 2) / 2) =
-      ∑ e ∈ s, ∑ e' ∈ s, w e e' * b e ^ 2 := by
-    have hswap : ∑ e ∈ s, ∑ e' ∈ s, w e e' * b e' ^ 2 = ∑ e ∈ s, ∑ e' ∈ s, w e e' * b e ^ 2 := by
-      rw [Finset.sum_comm]
-      apply Finset.sum_congr rfl; intro e _
-      apply Finset.sum_congr rfl; intro e' _
-      rw [hws]
-    have hsplit : ∑ e ∈ s, ∑ e' ∈ s, w e e' * ((b e ^ 2 + b e' ^ 2) / 2) =
-        (∑ e ∈ s, ∑ e' ∈ s, w e e' * b e ^ 2 + ∑ e ∈ s, ∑ e' ∈ s, w e e' * b e' ^ 2) / 2 := by
-      rw [← Finset.sum_add_distrib, Finset.sum_div]
-      apply Finset.sum_congr rfl; intro e _
-      rw [← Finset.sum_add_distrib, Finset.sum_div]
-      apply Finset.sum_congr rfl; intro e' _
-      ring
-    rw [hsplit, hswap]; ring
-  have hmain : ∑ e ∈ s, ∑ e' ∈ s, w e e' * b e ^ 2 ≤ D ^ 3 * ∑ e ∈ s, ‖v e‖ ^ 2 := by
-    rw [Finset.mul_sum]
-    apply Finset.sum_le_sum; intro e he
-    rw [← Finset.sum_mul]
-    calc (∑ e' ∈ s, w e e') * b e ^ 2 ≤ D * ℓ e * b e ^ 2 :=
-          mul_le_mul_of_nonneg_right (hmult e he) (sq_nonneg _)
-      _ = D * (ℓ e * b e ^ 2) := by ring
-      _ ≤ D * (D ^ 2 * ‖v e‖ ^ 2) := mul_le_mul_of_nonneg_left (hdiag e he) hD
-      _ = D ^ 3 * ‖v e‖ ^ 2 := by ring
-  calc |‖∑ e ∈ s, v e‖ ^ 2 - ∑ e ∈ s, ‖v e‖ ^ 2| =
-        |∑ e ∈ s, ∑ e' ∈ s,
-          (RCLike.re (inner ℂ (v e) (v e')) - (if e = e' then ‖v e‖ ^ 2 else 0))| := by
-          simp only [Finset.sum_sub_distrib]
-          rw [← hexp, hdiagSum]
-    _ ≤ ∑ e ∈ s, ∑ e' ∈ s,
-        |RCLike.re (inner ℂ (v e) (v e')) - (if e = e' then ‖v e‖ ^ 2 else 0)| := by
-          refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-          exact Finset.sum_le_sum fun e _ => Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ e ∈ s, ∑ e' ∈ s, η * (w e e' * ((b e ^ 2 + b e' ^ 2) / 2)) :=
-          Finset.sum_le_sum fun e he => Finset.sum_le_sum fun e' he' => hpt e he e' he'
-    _ = η * ∑ e ∈ s, ∑ e' ∈ s, w e e' * ((b e ^ 2 + b e' ^ 2) / 2) := by
-          simp only [Finset.mul_sum]
-    _ ≤ η * (D ^ 3 * ∑ e ∈ s, ‖v e‖ ^ 2) := by
-          rw [hsym]
-          exact mul_le_mul_of_nonneg_left hmain hη
-    _ = η * D ^ 3 * ∑ e ∈ s, ‖v e‖ ^ 2 := by ring
-
-/-- Blueprint lines 2057-2058: almost-orthogonal synthesis. If `|⟨f_e, f_f⟩| ≤ η w_{ef} b_e b_f`
-for `e ≠ f`, with symmetric overlaps `w` of multiplicity `Σ_f w_{ef} ≤ D ℓ_e` and diagonal control
-`ℓ_e b_e² ≤ D² ‖f_e‖²`, then `‖Σ f_e‖² ≤ (1 + η D³) Σ ‖f_e‖²`. -/
-theorem almost_orthogonal_synthesis {κ : Type*} (s : Finset κ) (v : κ → H)
-    (b ℓ : κ → ℝ) (w : κ → κ → ℝ) {D η : ℝ} (hη : 0 ≤ η) (hD : 0 ≤ D)
-    (hw0 : ∀ e e', 0 ≤ w e e') (hws : ∀ e e', w e e' = w e' e)
-    (hcross : ∀ e ∈ s, ∀ e' ∈ s, e ≠ e' → ‖inner ℂ (v e) (v e')‖ ≤ η * w e e' * b e * b e')
-    (hmult : ∀ e ∈ s, ∑ e' ∈ s, w e e' ≤ D * ℓ e)
-    (hdiag : ∀ e ∈ s, ℓ e * b e ^ 2 ≤ D ^ 2 * ‖v e‖ ^ 2) :
-    ‖∑ e ∈ s, v e‖ ^ 2 ≤ (1 + η * D ^ 3) * ∑ e ∈ s, ‖v e‖ ^ 2 := by
-  have h := (abs_le.mp (almost_orthogonal_synthesis_error s v b ℓ w hη hD hw0 hws
-    hcross hmult hdiag)).2
-  nlinarith only [h]
-
-/-- Blueprint line 2057 ("by duality"): row outputs `g_e = P_e F` of orthogonal projections satisfy
-`Re⟨g_e, F⟩ = ‖g_e‖²`, so a synthesis bound `‖Σ g_e‖² ≤ C Σ ‖g_e‖²` gives
-`Σ ‖g_e‖² ≤ C ‖F‖²`. -/
-theorem rows_bessel_of_synthesis {κ : Type*} (s : Finset κ) (g : κ → H) (F : H) {C : ℝ}
-    (hC : 0 ≤ C) (hproj : ∀ e ∈ s, RCLike.re (inner ℂ (g e) F) = ‖g e‖ ^ 2)
-    (hsyn : ‖∑ e ∈ s, g e‖ ^ 2 ≤ C * ∑ e ∈ s, ‖g e‖ ^ 2) :
-    ∑ e ∈ s, ‖g e‖ ^ 2 ≤ C * ‖F‖ ^ 2 := by
-  set E := ∑ e ∈ s, ‖g e‖ ^ 2
-  have hE0 : 0 ≤ E := Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have hE : E = RCLike.re (inner ℂ (∑ e ∈ s, g e) F) := by
-    rw [sum_inner, map_sum]
-    exact (Finset.sum_congr rfl hproj).symm
-  have hle : E ≤ ‖∑ e ∈ s, g e‖ * ‖F‖ := by
-    rw [hE]; exact (RCLike.re_le_norm _).trans (norm_inner_le_norm _ _)
-  have hsq : E ^ 2 ≤ C * E * ‖F‖ ^ 2 := by
-    calc E ^ 2 ≤ (‖∑ e ∈ s, g e‖ * ‖F‖) ^ 2 := pow_le_pow_left₀ hE0 hle 2
-      _ = ‖∑ e ∈ s, g e‖ ^ 2 * ‖F‖ ^ 2 := by ring
-      _ ≤ C * E * ‖F‖ ^ 2 := mul_le_mul_of_nonneg_right hsyn (sq_nonneg _)
-  rcases hE0.eq_or_lt with h0 | hpos
-  · rw [← h0]; positivity
-  · nlinarith
-
-/-- Blueprint `lem:mode-rows` (lines 2049-2059), assembled: projection-row outputs `g_e = P_e F`
-on cells of lengths `ℓ_e` with coefficient norms `b_e`, with cross pairings at most
-`η w_{ef} b_e b_f` (`η = D_*^{-199}` from `cell_cross_pair_le`, `fourier_sum_tail_le`,
-`mode_combination_cross_le`), overlap multiplicity `D_*` and private-coordinate diagonal control,
-satisfy `Σ ‖P_e F‖² ≤ (1 + η D_*³) ‖F‖²`. -/
-theorem separated_projection_rows {κ : Type*} (s : Finset κ) (g : κ → H) (F : H)
-    (b ℓ : κ → ℝ) (w : κ → κ → ℝ) {D η : ℝ} (hη : 0 ≤ η) (hD : 0 ≤ D)
-    (hproj : ∀ e ∈ s, RCLike.re (inner ℂ (g e) F) = ‖g e‖ ^ 2)
-    (hw0 : ∀ e e', 0 ≤ w e e') (hws : ∀ e e', w e e' = w e' e)
-    (hcross : ∀ e ∈ s, ∀ e' ∈ s, e ≠ e' → ‖inner ℂ (g e) (g e')‖ ≤ η * w e e' * b e * b e')
-    (hmult : ∀ e ∈ s, ∑ e' ∈ s, w e e' ≤ D * ℓ e)
-    (hdiag : ∀ e ∈ s, ℓ e * b e ^ 2 ≤ D ^ 2 * ‖g e‖ ^ 2) :
-    ∑ e ∈ s, ‖g e‖ ^ 2 ≤ (1 + η * D ^ 3) * ‖F‖ ^ 2 :=
-  rows_bessel_of_synthesis s g F (by positivity) hproj
-    (almost_orthogonal_synthesis s g b ℓ w hη hD hw0 hws hcross hmult hdiag)
-
-end ModeRows
 
 section LiftComposition
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -262,38 +70,38 @@ theorem sum_frac_le_harmonic {α : Type*} [DecidableEq α] (S : ℕ → Finset �
   classical
   -- first entry
   let f : α → ℕ := fun x => if h : ∃ j, x ∈ S j then Nat.find h else 0
-  have hf_mem : ∀ x j, x ∈ S j → x ∈ S (f x) ∧ f x ≤ j := by
+  have! hf_mem : ∀ x j, x ∈ S j → x ∈ S (f x) ∧ f x ≤ j := by
     intro x j hx
-    have h : ∃ j, x ∈ S j := ⟨j, hx⟩
+    have! h : ∃ j, x ∈ S j := ⟨j, hx⟩
     simp only [f, h, ↓reduceDIte]
     exact ⟨Nat.find_spec h, Nat.find_min' h hx⟩
-  have hf_pos : ∀ x j, x ∈ S j → 1 ≤ f x := by
+  have! hf_pos : ∀ x j, x ∈ S j → 1 ≤ f x := by
     intro x j hx
     by_contra h0
     have := (hf_mem x j hx).1
     rw [show f x = 0 by omega, hS0] at this
     simp at this
-  have hf_not : ∀ x j, x ∈ S j → x ∉ S (f x - 1) := by
+  have! hf_not : ∀ x j, x ∈ S j → x ∉ S (f x - 1) := by
     intro x j hx hmem
-    have h : ∃ j, x ∈ S j := ⟨j, hx⟩
-    have hle := hf_mem x (f x - 1) hmem
+    have! h : ∃ j, x ∈ S j := ⟨j, hx⟩
+    have! hle := hf_mem x (f x - 1) hmem
     have := hf_pos x j hx
     omega
   -- step 1: replace `|S_{j+1}|` by `|S_{f x}|`
-  have step1 : ∑ j ∈ Finset.range n, ((X (j + 1)).card : ℝ) / (S (j + 1)).card ≤
+  have! step1 : ∑ j ∈ Finset.range n, ((X (j + 1)).card : ℝ) / (S (j + 1)).card ≤
       ∑ j ∈ Finset.range n, ∑ x ∈ X (j + 1), ((S (f x)).card : ℝ)⁻¹ := by
     apply Finset.sum_le_sum; intro j _
     rw [div_eq_mul_inv, ← nsmul_eq_mul, ← Finset.sum_const]
     apply Finset.sum_le_sum; intro x hx
-    have hxS := hX _ hx
+    have! hxS := hX _ hx
     obtain ⟨hxf, hfj⟩ := hf_mem x _ hxS
-    have hpos : (0 : ℝ) < (S (f x)).card := by exact_mod_cast Finset.card_pos.mpr ⟨x, hxf⟩
+    have! hpos : (0 : ℝ) < (S (f x)).card := by exact_mod_cast Finset.card_pos.mpr ⟨x, hxf⟩
     apply inv_anti₀ hpos
     exact_mod_cast Finset.card_le_card (hS hfj)
   -- step 2: exchange the sums
-  have step2 : ∑ j ∈ Finset.range n, ∑ x ∈ X (j + 1), ((S (f x)).card : ℝ)⁻¹ ≤
+  have! step2 : ∑ j ∈ Finset.range n, ∑ x ∈ X (j + 1), ((S (f x)).card : ℝ)⁻¹ ≤
       A * ∑ x ∈ S n, ((S (f x)).card : ℝ)⁻¹ := by
-    have hre : ∀ j ∈ Finset.range n, ∑ x ∈ X (j + 1), ((S (f x)).card : ℝ)⁻¹ =
+    have! hre : ∀ j ∈ Finset.range n, ∑ x ∈ X (j + 1), ((S (f x)).card : ℝ)⁻¹ =
         ∑ x ∈ S n, if x ∈ X (j + 1) then ((S (f x)).card : ℝ)⁻¹ else 0 := by
       intro j hj
       rw [← Finset.sum_filter]
@@ -309,34 +117,34 @@ theorem sum_frac_le_harmonic {α : Type*} [DecidableEq α] (S : ℕ → Finset �
     rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast hA x) (by positivity)
   -- step 3: group labels by first entry
-  have step3 : ∑ x ∈ S n, ((S (f x)).card : ℝ)⁻¹ =
+  have! step3 : ∑ x ∈ S n, ((S (f x)).card : ℝ)⁻¹ =
       ∑ i ∈ Finset.range n, ((S (i + 1) \ S i).card : ℝ) / (S (i + 1)).card := by
-    have hmaps : ∀ x ∈ S n, f x - 1 ∈ Finset.range n := by
+    have! hmaps : ∀ x ∈ S n, f x - 1 ∈ Finset.range n := by
       intro x hx
       have := hf_mem x n hx
       have := hf_pos x n hx
       rw [Finset.mem_range]; omega
     rw [← Finset.sum_fiberwise_of_maps_to hmaps]
     apply Finset.sum_congr rfl; intro i hi
-    have hfib : (S n).filter (fun x => f x - 1 = i) = S (i + 1) \ S i := by
+    have! hfib : (S n).filter (fun x => f x - 1 = i) = S (i + 1) \ S i := by
       ext x
       simp only [Finset.mem_filter, Finset.mem_sdiff]
       constructor
       · rintro ⟨hx, hfx⟩
-        have h1 := hf_mem x n hx
-        have h2 := hf_pos x n hx
-        have h3 := hf_not x n hx
+        have! h1 := hf_mem x n hx
+        have! h2 := hf_pos x n hx
+        have! h3 := hf_not x n hx
         refine ⟨?_, ?_⟩
         · rw [show i + 1 = f x by omega]; exact h1.1
         · rw [show i = f x - 1 by omega]; exact h3
       · rintro ⟨hx1, hx0⟩
         refine ⟨hS (by have := Finset.mem_range.mp hi; omega) hx1, ?_⟩
-        have h1 := hf_mem x (i + 1) hx1
-        have h2 := hf_pos x (i + 1) hx1
+        have! h1 := hf_mem x (i + 1) hx1
+        have! h2 := hf_pos x (i + 1) hx1
         by_contra hne
-        have hlt : f x ≤ i := by omega
+        have! hlt : f x ≤ i := by omega
         exact hx0 (hS hlt h1.1)
-    have hconst : ∀ x ∈ (S n).filter (fun x => f x - 1 = i),
+    have! hconst : ∀ x ∈ (S n).filter (fun x => f x - 1 = i),
         ((S (f x)).card : ℝ)⁻¹ = ((S (i + 1)).card : ℝ)⁻¹ := by
       intro x hx
       obtain ⟨hxn, hfx⟩ := Finset.mem_filter.mp hx
@@ -344,7 +152,7 @@ theorem sum_frac_le_harmonic {α : Type*} [DecidableEq α] (S : ℕ → Finset �
       rw [show f x = i + 1 by omega]
     rw [Finset.sum_congr rfl hconst, Finset.sum_const, nsmul_eq_mul, hfib, div_eq_mul_inv]
   -- step 4: telescoping harmonic numbers
-  have step4 : ∑ i ∈ Finset.range n, ((S (i + 1) \ S i).card : ℝ) / (S (i + 1)).card ≤
+  have! step4 : ∑ i ∈ Finset.range n, ((S (i + 1) \ S i).card : ℝ) / (S (i + 1)).card ≤
       harmonic (S n).card := by
     calc _ ≤ ∑ i ∈ Finset.range n,
           ((harmonic (S (i + 1)).card : ℝ) - harmonic (S i).card) := by
@@ -376,177 +184,6 @@ theorem sum_frac_le_log {α : Type*} [DecidableEq α] (S : ℕ → Finset α) (h
     · have : (1 : ℝ) ≤ M := by exact_mod_cast hMpos
       linarith only [Real.log_nonneg this]
   · gcongr
-
-/-- Blueprint line 2091, first term: for `1 ≤ p_h ≤ M` the shifted logarithmic increments
-`Σ_{h<n} log(p_{h+Δ}/p_h)` sum to at most `Δ log M`. -/
-theorem sum_log_shift_le {p : ℕ → ℝ} {M : ℝ} (hp1 : ∀ h, 1 ≤ p h) (hpM : ∀ h, p h ≤ M)
-    (Δ n : ℕ) :
-    ∑ h ∈ Finset.range n, (Real.log (p (h + Δ)) - Real.log (p h)) ≤ Δ * Real.log M := by
-  have htel : ∀ n, ∑ h ∈ Finset.range n, (Real.log (p (h + Δ)) - Real.log (p h)) =
-      ∑ i ∈ Finset.range Δ, (Real.log (p (n + i)) - Real.log (p i)) := by
-    intro n
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      rw [Finset.sum_range_succ, ih]
-      have := Finset.sum_range_sub (fun i => Real.log (p (n + i))) Δ
-      simp only [add_zero] at this
-      have e : ∑ i ∈ Finset.range Δ, (Real.log (p (n + 1 + i)) - Real.log (p i)) =
-          ∑ i ∈ Finset.range Δ, (Real.log (p (n + i)) - Real.log (p i)) +
-            ∑ i ∈ Finset.range Δ, (Real.log (p (n + (i + 1))) - Real.log (p (n + i))) := by
-        rw [← Finset.sum_add_distrib]
-        apply Finset.sum_congr rfl; intro i _
-        rw [show n + 1 + i = n + (i + 1) by ring]; ring
-      rw [e, this]
-  rw [htel]
-  calc ∑ i ∈ Finset.range Δ, (Real.log (p (n + i)) - Real.log (p i)) ≤
-      ∑ _i ∈ Finset.range Δ, Real.log M := by
-        apply Finset.sum_le_sum; intro i _
-        have h1 := Real.log_nonneg (hp1 i)
-        have h2 := Real.log_le_log (by linarith [hp1 (n + i)]) (hpM (n + i))
-        linarith
-    _ = Δ * Real.log M := by simp
-
-/-- Blueprint line 2091, second term: along a chain `P_i ⊆ C_i ⊆ P_{i+1}` of positive sizes,
-`Σ_i log(|C_i|/|P_i|) ≤ log |P_N| - log |P_0|`. -/
-theorem sum_log_chain_le {a c : ℕ → ℝ} (ha : ∀ i, 0 < a i) (hac : ∀ i, a i ≤ c i)
-    (hca : ∀ i, c i ≤ a (i + 1)) (N : ℕ) :
-    ∑ i ∈ Finset.range N, (Real.log (c i) - Real.log (a i)) ≤
-      Real.log (a N) - Real.log (a 0) := by
-  rw [← Finset.sum_range_sub (fun i => Real.log (a i))]
-  apply Finset.sum_le_sum; intro i _
-  have := Real.log_le_log (lt_of_lt_of_le (ha i) (hac i)) (hca i)
-  linarith
-
-end TrilinearHT.Auto
-
-end
-
-section
-
-namespace TrilinearHT.Auto
-open MeasureTheory Metric
-open scoped FourierTransform ComplexConjugate ENNReal
-
-section GlobalLiftOp
-variable {Pr Md : Type*} [Fintype Pr] [Fintype Md] [DecidableEq Pr]
-
-namespace LiftData
-variable (L : LiftData Pr Md)
-
-theorem norm_op_le (F : ColumnL2 Pr) : ‖L.op F‖ ≤ Real.sqrt 5 * ‖F‖ :=
-  (L.op.le_opNorm F).trans (mul_le_mul_of_nonneg_right
-    (LinearMap.mkContinuous_norm_le _ (Real.sqrt_nonneg _) _) (norm_nonneg _))
-
-end LiftData
-
-end GlobalLiftOp
-
-theorem fourierWave_one_mul (x y : ℝ) :
-    fourierWave 1 x * fourierWave 1 y = fourierWave 1 (x + y) := by
-  simp only [fourierWave, one_mul]
-  rw [← Circle.coe_mul, ← AddChar.map_add_eq_mul]
-
-/-- Blueprint lines 2054-2056: a quadratic oscillation `e(αy² + βy + γ)` against an amplitude `Z`
-that is, on the cell `[a, a + r]`, a finite Fourier sum `Σ c_k e(ν_k y)` up to `τ`: if every
-shifted derivative `2αx + β + ν_k` exceeds `Θ` at some point of the cell and the slope varies by
-at most `Θ/2`, the normalized pairing is at most `(Σ |c_k|) 8/(Θ r) + τ`. -/
-theorem expanded_pair_le {κ : Type*} (S : Finset κ) (c : κ → ℂ) (ν : κ → ℝ) (Z : ℝ → ℂ)
-    {a r Θ τ : ℝ} (hr : 0 < r) (hΘ : 0 < Θ) (hZm : Measurable Z) (hZb : ∀ y, ‖Z y‖ ≤ 1)
-    (hZ : ∀ y ∈ Set.Icc a (a + r), ‖Z y - ∑ k ∈ S, c k * fourierWave 1 (ν k * y)‖ ≤ τ)
-    (α β γ : ℝ) (hlarge : ∀ k ∈ S, ∃ x₀ ∈ Set.Icc a (a + r), Θ ≤ |2 * α * x₀ + (β + ν k)|)
-    (hvar : 2 * |α| * r ≤ Θ / 2) :
-    r⁻¹ * ‖∫ y in Set.Icc a (a + r), Z y * fourierWave 1 (α * y ^ 2 + β * y + γ)‖ ≤
-      (∑ k ∈ S, ‖c k‖) * (8 / (Θ * r)) + τ := by
-  set I := Set.Icc a (a + r)
-  have hIfin : volume I < ⊤ := by simp [I]
-  have hvol : volume.real I = r := by
-    simp only [I, Real.volume_real_Icc]; rw [max_eq_left (by linarith)]; ring
-  have hwc : ∀ ξ : ℝ, Continuous fun y : ℝ => fourierWave 1 (ξ * y) := fun ξ =>
-    (fourierWave_continuous 1).comp (continuous_const.mul continuous_id)
-  have hqc : Continuous fun y : ℝ => fourierWave 1 (α * y ^ 2 + β * y + γ) :=
-    (fourierWave_continuous 1).comp (by fun_prop)
-  set P : ℝ → ℂ := fun y => ∑ k ∈ S, c k * fourierWave 1 (ν k * y)
-  have hPc : Continuous P := continuous_finsetSum _ fun k _ => continuous_const.mul (hwc _)
-  have hq1 : ∀ y, ‖fourierWave 1 (α * y ^ 2 + β * y + γ)‖ = 1 := fun y => by
-    simp [fourierWave]
-  have hint1 : IntegrableOn (fun y => (Z y - P y) * fourierWave 1 (α * y ^ 2 + β * y + γ)) I := by
-    refine Measure.integrableOn_of_bounded (M := 1 + ∑ k ∈ S, ‖c k‖) hIfin.ne ?_ ?_
-    · exact ((hZm.sub hPc.measurable).mul hqc.measurable).aestronglyMeasurable
-    · refine Filter.Eventually.of_forall fun y => ?_
-      rw [norm_mul, hq1, mul_one]
-      refine (norm_sub_le _ _).trans (add_le_add (hZb y) ?_)
-      refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => ?_)
-      rw [norm_mul]
-      simp [fourierWave]
-  have hint2 : IntegrableOn (fun y => P y * fourierWave 1 (α * y ^ 2 + β * y + γ)) I :=
-    (hPc.mul hqc).integrableOn_Icc
-  have hsplit : ∫ y in I, Z y * fourierWave 1 (α * y ^ 2 + β * y + γ) =
-      (∫ y in I, (Z y - P y) * fourierWave 1 (α * y ^ 2 + β * y + γ)) +
-        ∑ k ∈ S, c k * ∫ y in I, fourierWave 1 (α * y ^ 2 + (β + ν k) * y + γ) := by
-    have e2 : ∀ y, P y * fourierWave 1 (α * y ^ 2 + β * y + γ) =
-        ∑ k ∈ S, c k * fourierWave 1 (α * y ^ 2 + (β + ν k) * y + γ) := fun y => by
-      simp only [P, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun k _ => ?_
-      rw [mul_assoc, fourierWave_one_mul]; congr 2; ring
-    have e3 : ∫ y in I, P y * fourierWave 1 (α * y ^ 2 + β * y + γ) =
-        ∑ k ∈ S, c k * ∫ y in I, fourierWave 1 (α * y ^ 2 + (β + ν k) * y + γ) := by
-      simp_rw [e2]
-      rw [integral_finsetSum]
-      · exact Finset.sum_congr rfl fun k _ => integral_const_mul _ _
-      · intro k _
-        exact (continuous_const.mul ((fourierWave_continuous 1).comp
-          (by fun_prop))).integrableOn_Icc
-    rw [← e3, ← integral_add hint1 hint2]
-    refine setIntegral_congr_fun measurableSet_Icc fun y _ => ?_
-    ring
-  have hb1 : ‖∫ y in I, (Z y - P y) * fourierWave 1 (α * y ^ 2 + β * y + γ)‖ ≤ τ * r := by
-    rw [← hvol]
-    refine norm_setIntegral_le_of_norm_le_const hIfin fun y hy => ?_
-    rw [norm_mul, hq1, mul_one]; exact hZ y hy
-  have hb2 : ∀ k ∈ S, ‖∫ y in I, fourierWave 1 (α * y ^ 2 + (β + ν k) * y + γ)‖ ≤
-      r * (8 / (Θ * r)) := by
-    intro k hk
-    obtain ⟨x₀, hx₀, hl⟩ := hlarge k hk
-    have h := cell_cross_pair_le α (β + ν k) γ hr hΘ hx₀ hl hvar
-    rw [inv_mul_le_iff₀ hr] at h; exact h
-  rw [hsplit, inv_mul_le_iff₀ hr]
-  refine (norm_add_le _ _).trans ?_
-  have hsum : ‖∑ k ∈ S, c k * ∫ y in I, fourierWave 1 (α * y ^ 2 + (β + ν k) * y + γ)‖ ≤
-      ∑ k ∈ S, ‖c k‖ * (r * (8 / (Θ * r))) := by
-    refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k hk => ?_)
-    rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hb2 k hk) (norm_nonneg _)
-  rw [← Finset.sum_mul] at hsum
-  nlinarith [hb1, hsum]
-
-/-- The pointwise pairing of two modes of one role and group: the common gauge cancels. -/
-theorem modeWave_mul_conj (z : ChartTag) (δ : ℝ) (ρ : Fin z.dim → ℝ) (cl : ℤ)
-    (lam a γ lam' a' γ' y : ℝ) :
-    modeWave z δ ρ cl lam a γ y * (starRingEnd ℂ) (modeWave z δ ρ cl lam' a' γ' y) =
-      gaugeSq δ ρ (fun i => z.θ i * y) * fourierWave 1 ((lam - lam') * y ^ 2 +
-        (2 * lam' * a' - 2 * lam * a + γ - γ') * y +
-          (lam * a ^ 2 - γ * a - lam' * a' ^ 2 + γ' * a')) := by
-  rw [← centerCut_sq_eq]
-  simp only [modeWave, map_mul, Complex.conj_ofReal, fourierWave, one_mul]
-  have hc : ∀ t : ℝ, (starRingEnd ℂ) (Real.fourierChar t : ℂ) = (Real.fourierChar (-t) : ℂ) :=
-    fun t => by rw [AddChar.map_neg_eq_inv, Circle.coe_inv_eq_conj]
-  rw [hc, hc]
-  have hm : ∀ s t : ℝ, (Real.fourierChar s : ℂ) * (Real.fourierChar t : ℂ) =
-      (Real.fourierChar (s + t) : ℂ) := fun s t => by
-    rw [← Circle.coe_mul, ← AddChar.map_add_eq_mul]
-  have e : ((centerCut z δ ρ y : ℝ) : ℂ) * (Real.fourierChar ((cl : ℝ) * centerPhase z ρ y) : ℂ) *
-      (Real.fourierChar (lam * (y - a) ^ 2 + γ * (y - a)) : ℂ) *
-      (((centerCut z δ ρ y : ℝ) : ℂ) *
-        (Real.fourierChar (-((cl : ℝ) * centerPhase z ρ y)) : ℂ) *
-        (Real.fourierChar (-(lam' * (y - a') ^ 2 + γ' * (y - a'))) : ℂ)) =
-      ((centerCut z δ ρ y : ℝ) : ℂ) ^ 2 *
-        ((Real.fourierChar ((cl : ℝ) * centerPhase z ρ y) : ℂ) *
-          (Real.fourierChar (-((cl : ℝ) * centerPhase z ρ y)) : ℂ)) *
-        ((Real.fourierChar (lam * (y - a) ^ 2 + γ * (y - a)) : ℂ) *
-          (Real.fourierChar (-(lam' * (y - a') ^ 2 + γ' * (y - a'))) : ℂ)) := by ring
-  rw [e, hm, hm, add_neg_cancel, AddChar.map_zero_eq_one, Circle.coe_one, mul_one]
-  congr 3
-  ring
 
 /-- Blueprint lines 2054-2056 with the full Fourier norm of the squared gauge ("expand `(ζ^ρ)²`
 with coefficient sum at most `D_*` and tail `D_*^{-300}`; the Fourier sum and tail give
@@ -627,9 +264,9 @@ theorem mode_projection_rows {κ μ : Type*} (s : Finset κ) (M : κ → Finset 
   classical
   set g : κ → H := fun e => (Submodule.span ℂ (Ψ e '' (M e : Set μ))).starProjection F
   -- coefficients of the projections
-  have hmem : ∀ e, ∃ β : μ → ℂ, g e = ∑ m ∈ M e, β m • Ψ e m := by
+  have! hmem : ∀ e, ∃ β : μ → ℂ, g e = ∑ m ∈ M e, β m • Ψ e m := by
     intro e
-    have h : g e ∈ Submodule.span ℂ (Ψ e '' (M e : Set μ)) :=
+    have! h : g e ∈ Submodule.span ℂ (Ψ e '' (M e : Set μ)) :=
       Submodule.starProjection_apply_mem _ _
     rw [Submodule.mem_span_image_finset_iff_exists_fun'] at h
     obtain ⟨c, hc⟩ := h
@@ -643,7 +280,7 @@ theorem mode_projection_rows {κ μ : Type*} (s : Finset κ) (M : κ → Finset 
     rw [this, Submodule.starProjection_apply, Submodule.norm_coe]
   · rw [hβ e, hβ e', sum_inner]
     simp_rw [inner_sum, inner_smul_left, inner_smul_right]
-    have h := mode_combination_cross_le (M e) (M e') (fun m => (starRingEnd ℂ) (β e m))
+    have! h := mode_combination_cross_le (M e) (M e') (fun m => (starRingEnd ℂ) (β e m))
       (β e') (fun m m' => inner ℂ (Ψ e m) (Ψ e' m')) (ε := η) (L := w e e')
       (mul_nonneg hη (hw0 e e')) (fun m hm m' hm' => hcross e he e' he' hne m hm m' hm')
     simp only [RCLike.norm_conj] at h
@@ -655,13 +292,13 @@ theorem mode_projection_rows {κ μ : Type*} (s : Finset κ) (M : κ → Finset 
       _ = η * w e e' * b e * b e' := by simp only [b]
   · have h1 := hpriv e he (β e)
     rw [← hβ e] at h1
-    have h2 := hcard e he
-    have hs0 : 0 ≤ ∑ m ∈ M e, ‖β e m‖ ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
-    have hb2 : b e ^ 2 = (M e).card * ∑ m ∈ M e, ‖β e m‖ ^ 2 := by
+    have! h2 := hcard e he
+    have! hs0 : 0 ≤ ∑ m ∈ M e, ‖β e m‖ ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+    have! hb2 : b e ^ 2 = (M e).card * ∑ m ∈ M e, ‖β e m‖ ^ 2 := by
       simp only [b]; rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _), Real.sq_sqrt hs0]
     rw [hb2]
-    have hc0 : (0 : ℝ) ≤ (M e).card := Nat.cast_nonneg _
-    have h3 : ℓ e * ∑ m ∈ M e, ‖β e m‖ ^ 2 ≤ ‖g e‖ ^ 2 / ε := by
+    have! hc0 : (0 : ℝ) ≤ (M e).card := Nat.cast_nonneg _
+    have! h3 : ℓ e * ∑ m ∈ M e, ‖β e m‖ ^ 2 ≤ ‖g e‖ ^ 2 / ε := by
       rw [le_div_iff₀ hε]; linarith
     calc ℓ e * ((M e).card * ∑ m ∈ M e, ‖β e m‖ ^ 2) =
         (M e).card * (ℓ e * ∑ m ∈ M e, ‖β e m‖ ^ 2) := by ring
@@ -748,14 +385,14 @@ theorem aug_mode_rows {κ : Type*} (s : Finset κ) (J : κ → Set ℝ)
       m).toLp) '' (M e : Set V))).starProjection F‖ ^ 2 ≤ (1 + η * D ^ 3) * ‖F‖ ^ 2 := by
   set! Ψ : κ → V → ColumnL2 V := fun e m =>
     (augMode_memLp (hJ e) (hJf e) (hψ m) (hψb m) (εw m) m).toLp
-  have hΨ : ∀ e m, (Ψ e m : ℝ → ColumnHilbert V) =ᵐ[volume] augMode (J e) (ψ m) (εw m) m :=
+  have! hΨ : ∀ e m, (Ψ e m : ℝ → ColumnHilbert V) =ᵐ[volume] augMode (J e) (ψ m) (εw m) m :=
     fun e m => MemLp.coeFn_toLp _
   refine mode_projection_rows s M Ψ F (fun e => volume.real (J e))
     (fun e e' => volume.real (J e ∩ J e')) hη hε hD (fun _ _ => measureReal_nonneg)
     (fun e e' => by rw [Set.inter_comm]) (fun e he e' he' hne m hm m' hm' => ?_)
     (fun e he β => ?_) hmult hcard
   · -- cross pairings
-    have hin : inner ℂ (Ψ e m) (Ψ e' m') = ∫ y, (J e ∩ J e').indicator
+    have! hin : inner ℂ (Ψ e m) (Ψ e' m') = ∫ y, (J e ∩ J e').indicator
         (fun y => (starRingEnd ℂ) (ψ m y) * ψ m' y +
           if m = m' then ((Real.sqrt (εw m) * Real.sqrt (εw m') : ℝ) : ℂ) else 0) y := by
       rw [L2.inner_def]
@@ -765,17 +402,17 @@ theorem aug_mode_rows {κ : Type*} (s : Finset κ) (J : κ → Set ℝ)
     rw [hin, integral_indicator ((hJ e).inter (hJ e'))]
     by_cases hmm : m = m'
     · subst hmm
-      have h0 := hdisj e he e' he' hne m hm hm'
+      have! h0 := hdisj e he e' he' hne m hm hm'
       rw [Measure.restrict_eq_zero.mpr h0, integral_zero_measure, norm_zero]
       exact mul_nonneg hη measureReal_nonneg
     · simp only [hmm, ite_false, add_zero]
       exact hpair e he e' he' hne m hm m' hm'
   · -- private coordinates
     rw [columnL2_norm_sq_eq]
-    have hsum : ((∑ m ∈ M e, β m • Ψ e m : ColumnL2 V) : ℝ → ColumnHilbert V) =ᵐ[volume]
+    have! hsum : ((∑ m ∈ M e, β m • Ψ e m : ColumnL2 V) : ℝ → ColumnHilbert V) =ᵐ[volume]
         fun y => ∑ m ∈ M e, β m • augMode (J e) (ψ m) (εw m) m y := by
       refine (Lp.coeFn_fun_finsetSum _ _).trans ?_
-      have hall : ∀ᵐ y ∂volume, ∀ m ∈ M e,
+      have! hall : ∀ᵐ y ∂volume, ∀ m ∈ M e,
           ((β m • Ψ e m : ColumnL2 V) : ℝ → ColumnHilbert V) y =
             β m • augMode (J e) (ψ m) (εw m) m y := by
         rw [Filter.eventually_all_finset]
@@ -784,7 +421,7 @@ theorem aug_mode_rows {κ : Type*} (s : Finset κ) (J : κ → Set ℝ)
         rw [h1, Pi.smul_apply, h2]
       filter_upwards [hall] with y hy
       exact Finset.sum_congr rfl hy
-    have hint : Integrable (fun y => ‖((∑ m ∈ M e, β m • Ψ e m : ColumnL2 V) :
+    have! hint : Integrable (fun y => ‖((∑ m ∈ M e, β m • Ψ e m : ColumnL2 V) :
         ℝ → ColumnHilbert V) y‖ ^ 2) volume :=
       (Lp.memLp _).integrable_norm_pow (by norm_num)
     calc ε * volume.real (J e) * ∑ m ∈ M e, ‖β m‖ ^ 2 =
@@ -837,12 +474,12 @@ theorem chain_bad_count {α : Type*} [DecidableEq α] (N J Δ M Ae Ah : ℕ)
       N * Δ + 10 * (N * Δ * Real.log M + (J + 1) * Real.log M) +
         10 * (((J + 1) * Ae + N * Ah) * (1 + Real.log M)) := by
   classical
-  have hCne : ∀ i h, (C i h).Nonempty := fun i h => (hPne i h).mono (hPC i h)
-  have hPpos : ∀ i h, (0 : ℝ) < (P i h).card := fun i h => by
+  have! hCne : ∀ i h, (C i h).Nonempty := fun i h => (hPne i h).mono (hPC i h)
+  have! hPpos : ∀ i h, (0 : ℝ) < (P i h).card := fun i h => by
     exact_mod_cast (hPne i h).card_pos
-  have hCpos : ∀ i h, (0 : ℝ) < (C i h).card := fun i h => by
+  have! hCpos : ∀ i h, (0 : ℝ) < (C i h).card := fun i h => by
     exact_mod_cast (hCne i h).card_pos
-  have hPC' : ∀ i h, ((P i h).card : ℝ) ≤ (C i h).card := fun i h => by
+  have! hPC' : ∀ i h, ((P i h).card : ℝ) ≤ (C i h).card := fun i h => by
     exact_mod_cast Finset.card_le_card (hPC i h)
   have hPM : ∀ i h, ((P i h).card : ℝ) ≤ M := fun i h => (hPC' i h).trans (by exact_mod_cast hM i h)
   -- the five nonnegative majorants
@@ -852,17 +489,17 @@ theorem chain_bad_count {α : Type*} [DecidableEq α] (N J Δ M Ae Ah : ℕ)
   set! u2 : ℕ → ℕ → ℝ := fun i h => Real.log (C i h).card - Real.log (P i h).card
   set! u3 : ℕ → ℕ → ℝ := fun i h => ((Xe i h).card : ℝ) / (C i h).card
   set! u4 : ℕ → ℕ → ℝ := fun i h => ((Xh i h).card : ℝ) / (C i h).card
-  have hu1 : ∀ i h, 0 ≤ u1 i h := fun i h => by
+  have! hu1 : ∀ i h, 0 ≤ u1 i h := fun i h => by
     simp only [u1]; split_ifs with hh
     · have := Finset.card_le_card (hPm i (Nat.sub_le h Δ))
       have : ((P i (h - Δ)).card : ℝ) ≤ (P i h).card := by exact_mod_cast this
       linarith [Real.log_le_log (hPpos i (h - Δ)) this]
     · exact le_rfl
-  have hu2 : ∀ i h, 0 ≤ u2 i h := fun i h => by
+  have! hu2 : ∀ i h, 0 ≤ u2 i h := fun i h => by
     simp only [u2]; linarith [Real.log_le_log (hPpos i h) (hPC' i h)]
-  have hu3 : ∀ i h, 0 ≤ u3 i h := fun i h => by positivity
-  have hu4 : ∀ i h, 0 ≤ u4 i h := fun i h => by positivity
-  have hpt : ∀ i h, (if bad i h then (1 : ℝ) else 0) ≤
+  have! hu3 : ∀ i h, 0 ≤ u3 i h := fun i h => by positivity
+  have! hu4 : ∀ i h, 0 ≤ u4 i h := fun i h => by positivity
+  have! hpt : ∀ i h, (if bad i h then (1 : ℝ) else 0) ≤
       u0 i h + 10 * (u1 i h + u2 i h) + 10 * (u3 i h + u4 i h) := by
     intro i h
     split_ifs with hb
@@ -874,13 +511,13 @@ theorem chain_bad_count {α : Type*} [DecidableEq α] (N J Δ M Ae Ah : ℕ)
         · omega
         · have hd : (10 : ℝ) * (P i (h - Δ)).card < 9 * (C i h).card := by exact_mod_cast h2
           have := one_le_ten_log_of_ratio (hPpos i (h - Δ)) hd
-          have e : u1 i h + u2 i h =
+          have! e : u1 i h + u2 i h =
               Real.log (C i h).card - Real.log (P i (h - Δ)).card := by
             simp only [u1, u2, hh, ↓reduceIte]; ring
           nlinarith [hu3 i h, hu4 i h]
         · have hc : ((C i h).card : ℝ) < 10 * ((Xe i h).card + (Xh i h).card) := by
             exact_mod_cast h3
-          have e : u3 i h + u4 i h = ((Xe i h).card + (Xh i h).card) / (C i h).card := by
+          have! e : u3 i h + u4 i h = ((Xe i h).card + (Xh i h).card) / (C i h).card := by
             simp only [u3, u4]; ring
           have : 1 < 10 * (u3 i h + u4 i h) := by
             rw [e, mul_div_assoc', lt_div_iff₀ (hCpos i h)]; linarith
@@ -888,35 +525,35 @@ theorem chain_bad_count {α : Type*} [DecidableEq α] (N J Δ M Ae Ah : ℕ)
     · have := hu1 i h; have := hu2 i h; have := hu3 i h; have := hu4 i h
       have : 0 ≤ u0 i h := by simp only [u0]; split_ifs <;> norm_num
       positivity
-  have hlogM : 0 ≤ Real.log M := by
+  have! hlogM : 0 ≤ Real.log M := by
     have : (1 : ℝ) ≤ M := (hPpos 0 0).trans_le (hPM 0 0) |> fun h => by
       have := hPM 0 0; have h1 : (1 : ℝ) ≤ (P 0 0).card := by
         exact_mod_cast (hPne 0 0).card_pos
       linarith
     exact Real.log_nonneg this
   -- the five sums
-  have B0 : ∀ i, ∑ h ∈ Finset.range (J + 1), u0 i h ≤ Δ := by
+  have! B0 : ∀ i, ∑ h ∈ Finset.range (J + 1), u0 i h ≤ Δ := by
     intro i
     simp only [u0]
     rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one]
     have : (Finset.range (J + 1)).filter (· < Δ) ⊆ Finset.range Δ := fun h hh => by
       simp only [Finset.mem_filter] at hh; exact Finset.mem_range.mpr hh.2
     exact_mod_cast (Finset.card_le_card this).trans (Finset.card_range Δ).le
-  have B1 : ∀ i, ∑ h ∈ Finset.range (J + 1), u1 i h ≤ Δ * Real.log M := by
+  have! B1 : ∀ i, ∑ h ∈ Finset.range (J + 1), u1 i h ≤ Δ * Real.log M := by
     intro i
     set! g : ℕ → ℝ := fun h => Real.log (P i (h + Δ)).card - Real.log (P i h).card
-    have hg0 : ∀ h, 0 ≤ g h := fun h => by
+    have! hg0 : ∀ h, 0 ≤ g h := fun h => by
       have := Finset.card_le_card (hPm i (Nat.le_add_right h Δ))
       have : ((P i h).card : ℝ) ≤ (P i (h + Δ)).card := by exact_mod_cast this
       simp only [g]; linarith [Real.log_le_log (hPpos i h) this]
-    have e1 : ∑ h ∈ Finset.range (J + 1), u1 i h =
+    have! e1 : ∑ h ∈ Finset.range (J + 1), u1 i h =
         ∑ h ∈ (Finset.range (J + 1)).filter (Δ ≤ ·), g (h - Δ) := by
       simp only [u1]
       rw [← Finset.sum_filter]
       refine Finset.sum_congr rfl fun h hh => ?_
       have := (Finset.mem_filter.mp hh).2
       simp only [g, Nat.sub_add_cancel this]
-    have e2 : ∑ h ∈ (Finset.range (J + 1)).filter (Δ ≤ ·), g (h - Δ) =
+    have! e2 : ∑ h ∈ (Finset.range (J + 1)).filter (Δ ≤ ·), g (h - Δ) =
         ∑ h ∈ ((Finset.range (J + 1)).filter (Δ ≤ ·)).image (· - Δ), g h := by
       rw [Finset.sum_image]
       intro a ha b hb hab
@@ -930,19 +567,19 @@ theorem chain_bad_count {α : Type*} [DecidableEq α] (N J Δ M Ae Ah : ℕ)
       have := Finset.mem_range.mp (Finset.mem_filter.mp hk).1
       exact Finset.mem_range.mpr (by omega)
     · exact sum_log_shift_le (fun h => by exact_mod_cast (hPne i h).card_pos) (hPM i) Δ (J + 1)
-  have B2 : ∀ h, ∑ i ∈ Finset.range N, u2 i h ≤ Real.log M := by
+  have! B2 : ∀ h, ∑ i ∈ Finset.range N, u2 i h ≤ Real.log M := by
     intro h
     have := sum_log_chain_le (a := fun i => ((P i h).card : ℝ)) (c := fun i => ((C i h).card : ℝ))
       (fun i => hPpos i h) (fun i => hPC' i h)
       (fun i => by exact_mod_cast Finset.card_le_card (hCP i h)) N
     refine this.trans ?_
-    have h1 : 0 ≤ Real.log (P 0 h).card := Real.log_nonneg (by exact_mod_cast (hPne 0 h).card_pos)
-    have h2 := Real.log_le_log (hPpos N h) (hPM N h)
+    have! h1 : 0 ≤ Real.log (P 0 h).card := Real.log_nonneg (by exact_mod_cast (hPne 0 h).card_pos)
+    have! h2 := Real.log_le_log (hPpos N h) (hPM N h)
     linarith
-  have B3 : ∀ h, ∑ i ∈ Finset.range N, u3 i h ≤ Ae * (1 + Real.log M) := by
+  have! B3 : ∀ h, ∑ i ∈ Finset.range N, u3 i h ≤ Ae * (1 + Real.log M) := by
     intro h
     set! S : ℕ → Finset α := fun j => if j = 0 then ∅ else C (j - 1) h
-    have hS : Monotone S := by
+    have! hS : Monotone S := by
       refine monotone_nat_of_le_succ fun j => ?_
       by_cases hj : j = 0
       · subst hj; simp [S]
@@ -956,10 +593,10 @@ theorem chain_bad_count {α : Type*} [DecidableEq α] (N J Δ M Ae Ah : ℕ)
         congr 1)
       (by simp only [S]; split_ifs <;> simp [hM])
     simpa [S, u3] using this
-  have B4 : ∀ i, ∑ h ∈ Finset.range (J + 1), u4 i h ≤ Ah * (1 + Real.log M) := by
+  have! B4 : ∀ i, ∑ h ∈ Finset.range (J + 1), u4 i h ≤ Ah * (1 + Real.log M) := by
     intro i
     set! S : ℕ → Finset α := fun j => if j = 0 then ∅ else C i (j - 1)
-    have hS : Monotone S := by
+    have! hS : Monotone S := by
       refine monotone_nat_of_le_succ fun j => ?_
       by_cases hj : j = 0
       · subst hj; simp [S]
@@ -1439,64 +1076,7 @@ theorem block_subtotals_le {V κ : Type*} [Fintype V] [DecidableEq V] (cells : F
   · exact augMode_toLp_sum_norm_sq_ge (hJ k) (hJf k) ψ hψ hψb εw E (c k)
       (fun m _ => hεw m) hε.le
 
-section HeteroRows
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-
-/-! ### Joint Bessel bounds for rows with group-dependent targets (lines 2068-2072) -/
-
-/-- Blueprint lines 2068-2072: rows `R_{G,k} : H → F_G` that are Bessel with constant `c` within
-each group `G`, and whose adjoint outputs `S_G = Σ_k R_{G,k}^* R_{G,k} h` satisfy the whole-range
-almost orthogonality `‖Σ_G S_G‖² ≤ C Σ_G ‖S_G‖²`, have joint squared sum at most `C c ‖h‖²`. -/
-theorem joint_bessel_hetero {ι : Type*} {κ : ι → Type*} [Fintype ι] (F : ι → Type*)
-    [∀ G, NormedAddCommGroup (F G)] [∀ G, InnerProductSpace ℂ (F G)] [∀ G, CompleteSpace (F G)]
-    (s : ∀ G, Finset (κ G)) (R : ∀ G, κ G → H →L[ℂ] F G) {c : ℝ} (hc : 0 ≤ c)
-    (hgrp : ∀ G x, ∑ k ∈ s G, ‖R G k x‖ ^ 2 ≤ c * ‖x‖ ^ 2) {C : ℝ} (hC : 0 ≤ C) (h : H)
-    (hwr : ‖∑ G, ∑ k ∈ s G, ContinuousLinearMap.adjoint (R G k) (R G k h)‖ ^ 2 ≤
-      C * ∑ G, ‖∑ k ∈ s G, ContinuousLinearMap.adjoint (R G k) (R G k h)‖ ^ 2) :
-    ∑ G, ∑ k ∈ s G, ‖R G k h‖ ^ 2 ≤ C * c * ‖h‖ ^ 2 := by
-  set X := ∑ G, ∑ k ∈ s G, ‖R G k h‖ ^ 2
-  set S := ∑ G, ∑ k ∈ s G, ContinuousLinearMap.adjoint (R G k) (R G k h)
-  have hX0 : 0 ≤ X := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have hXS : X = RCLike.re (inner ℂ h S) := by
-    simp only [S, inner_sum, ContinuousLinearMap.adjoint_inner_right, map_sum, X]
-    refine Finset.sum_congr rfl fun G _ => Finset.sum_congr rfl fun k _ => ?_
-    rw [inner_self_eq_norm_sq_to_K, ← RCLike.ofReal_pow, RCLike.ofReal_re]
-  have hSG : ‖S‖ ^ 2 ≤ C * c * X := by
-    refine hwr.trans ?_
-    rw [mul_assoc]
-    refine mul_le_mul_of_nonneg_left ?_ hC
-    rw [Finset.mul_sum]
-    exact Finset.sum_le_sum fun G _ =>
-      synthesis_le_of_bessel' (s G) (R G) hc (hgrp G) (fun k => R G k h)
-  have hCc : 0 ≤ C * c := mul_nonneg hC hc
-  have hXle : X ≤ ‖h‖ * Real.sqrt (C * c * X) := by
-    refine hXS.le.trans ((RCLike.re_le_norm _).trans ((norm_inner_le_norm _ _).trans ?_))
-    exact mul_le_mul_of_nonneg_left (by
-      rw [← Real.sqrt_sq (norm_nonneg S)]; exact Real.sqrt_le_sqrt hSG) (norm_nonneg _)
-  rcases eq_or_lt_of_le hX0 with h0 | hpos
-  · rw [← h0]; positivity
-  · have h1 : X ^ 2 ≤ ‖h‖ ^ 2 * (C * c * X) := by
-      have := pow_le_pow_left₀ hX0 hXle 2
-      rwa [mul_pow, Real.sq_sqrt (by positivity)] at this
-    have h2 : X * X ≤ (C * c * ‖h‖ ^ 2) * X := by nlinarith
-    exact le_of_mul_le_mul_right h2 hpos
-
-end HeteroRows
-
-
-/-! ### Lift rows over all groups of one color (blueprint lines 2066-2072) -/
-
-theorem opAvg_adjoint {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H] {P : ℕ} (Q : Fin P → H →L[ℂ] H)
-    (hQ : ∀ p, ContinuousLinearMap.adjoint (Q p) = Q p) :
-    ContinuousLinearMap.adjoint (opAvg Q) = opAvg Q := by
-  unfold opAvg
-  rw [map_smulₛₗ, map_sum]
-  simp only [hQ, map_inv₀, Complex.conj_natCast]
-
-
 /-! ### Catalog projections commute with the restriction to their cell -/
-
 
 /-! ### Physical transfer between column spaces and the basic histories (lines 2072-2075) -/
 
@@ -1695,38 +1275,38 @@ theorem level_rows {s : Finset Ms.Event} (hδ : 0 < Ms.δc) (h1 : ∀ e ∈ s, e
   · -- shared modes only on null overlaps
     intro e he e' he' hne m hm hm'
     by_contra hov
-    have hov' : (Ms.evCell e ∩ Ms.evCell e').Nonempty := by
+    have! hov' : (Ms.evCell e ∩ Ms.evCell e').Nonempty := by
       by_contra h
       exact hov (by rw [Set.not_nonempty_iff_eq_empty.mp h, measure_empty])
     obtain ⟨c, -, -, hdis, -⟩ := Ms.level_pair S hdepth h3 h4 he he' hne hov'
     exact Finset.disjoint_left.mp hdis hm hm'
   · -- the cross geometry on the smaller cell
     intro e he e' he' hne hov
-    have hov' : (Ms.evCell e ∩ Ms.evCell e').Nonempty := by
+    have! hov' : (Ms.evCell e ∩ Ms.evCell e').Nonempty := by
       by_contra h
       exact hov (by rw [Set.not_nonempty_iff_eq_empty.mp h, measure_empty])
     obtain ⟨c, hc, hcell, -, hna⟩ := Ms.level_pair S hdepth h3 h4 he he' hne hov'
-    have hr := dyadicGridLength_pos Gd c.1
+    have! hr := dyadicGridLength_pos Gd c.1
     refine ⟨dyadicGridLeft Gd c.1 c.2, dyadicGridLength Gd c.1, hr, hcell, fun m hm m' hm' => ?_⟩
-    have hcm : dyadicGridCell Gd c.1 c.2 ⊆ dyadicGridCell Gd (Ms.cellOf m).1 (Ms.cellOf m).2 := by
+    have! hcm : dyadicGridCell Gd c.1 c.2 ⊆ dyadicGridCell Gd (Ms.cellOf m).1 (Ms.cellOf m).2 := by
       rw [← hcell]; exact Set.inter_subset_left.trans (h2 e he m hm)
-    have hcm' : dyadicGridCell Gd c.1 c.2 ⊆
+    have! hcm' : dyadicGridCell Gd c.1 c.2 ⊆
         dyadicGridCell Gd (Ms.cellOf m').1 (Ms.cellOf m').2 := by
       rw [← hcell]; exact Set.inter_subset_right.trans (h2 e' he' m' hm')
     refine ⟨fun n hn => ?_, ?_⟩
     · obtain ⟨x, hx, hl⟩ := S.sep_of_not_gapEdge_zero _ _ _ _ _ (hna m hm m' hm') n hn
       exact ⟨x, hx, hl⟩
     · -- slope variation from the curvature bounds on the first-match cells
-      have hlm := Ms.lam_le m
-      have hlm' := Ms.lam_le m'
-      have hlen := dyadicGridLength_le_of_subset Gd hcm
-      have hlen' := dyadicGridLength_le_of_subset Gd hcm'
+      have! hlm := Ms.lam_le m
+      have! hlm' := Ms.lam_le m'
+      have! hlen := dyadicGridLength_le_of_subset Gd hcm
+      have! hlen' := dyadicGridLength_le_of_subset Gd hcm'
       set r := dyadicGridLength Gd c.1
-      have hr2 : |Ms.lamOf m| * r ^ 2 ≤ Ms.Λ :=
+      have! hr2 : |Ms.lamOf m| * r ^ 2 ≤ Ms.Λ :=
         (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr.le hlen 2) (abs_nonneg _)).trans hlm
-      have hr2' : |Ms.lamOf m'| * r ^ 2 ≤ Ms.Λ :=
+      have! hr2' : |Ms.lamOf m'| * r ^ 2 ≤ Ms.Λ :=
         (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr.le hlen' 2) (abs_nonneg _)).trans hlm'
-      have habs := abs_sub (Ms.lamOf m) (Ms.lamOf m')
+      have! habs := abs_sub (Ms.lamOf m) (Ms.lamOf m')
       rw [div_div, le_div_iff₀ (by positivity)]
       nlinarith only [mul_le_mul_of_nonneg_right habs (sq_nonneg r), hΛ, hr2, hr2']
   · -- multiplicity, counted along the path through each point
@@ -1747,7 +1327,7 @@ theorem level_rows {s : Finset Ms.Event} (hδ : 0 < Ms.δc) (h1 : ∀ e ∈ s, e
     exact hdis
   · -- mode counts along the path through the left endpoint of the event cell
     intro e he
-    have hy : dyadicGridLeft Gd e.2.1.1 e.2.1.2 ∈ Ms.evCell e := by
+    have! hy : dyadicGridLeft Gd e.2.1.1 e.2.1.2 ∈ Ms.evCell e := by
       unfold evCell dyadicGridCell
       exact Set.left_mem_Ico.mpr (by linarith [dyadicGridLength_pos Gd e.2.1.1])
     refine le_trans (Nat.cast_le.mpr ?_) (hD2 (dyadicGridLeft Gd e.2.1.1 e.2.1.2))
@@ -1779,7 +1359,7 @@ theorem chain_side_bound {P : Type*} [DecidableEq P] (n : ℕ) (Mode : ℕ → T
       10 * (((Jst + 1) * Ae + n * Ah) * (1 + Real.log M)) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp only [Nat.cast_zero, mul_zero, zero_mul, zero_add]
-    have hM0 : 0 ≤ Real.log M := Real.log_natCast_nonneg M
+    have! hM0 : 0 ≤ Real.log M := Real.log_natCast_nonneg M
     positivity
   -- padded label families
   set LE : ℕ → ℕ → Finset P := fun i h => (C i).labels ((C i).E h (x i))
@@ -1790,15 +1370,15 @@ theorem chain_side_bound {P : Type*} [DecidableEq P] (n : ℕ) (Mode : ℕ → T
     if i < n then (Cp i h).filter fun p => ¬ nonexc i p else ∅
   set! Xh : ℕ → ℕ → Finset P := fun i h =>
     if i < n then (Cp i h).filter fun p => nonexc i p ∧ ¬ goodP i h p else ∅
-  have hEF : ∀ i h, LE i h ⊆ LF i h := fun i h =>
+  have! hEF : ∀ i h, LE i h ⊆ LF i h := fun i h =>
     Finset.image_subset_image ((C i).E_le_F h (x i))
-  have hEne : ∀ i h, (LE i h).Nonempty := fun i h =>
+  have! hEne : ∀ i h, (LE i h).Nonempty := fun i h =>
     ⟨(C i).π (x i), Finset.mem_image_of_mem _ ((C i).E_self h (x i))⟩
-  have hLEm : ∀ i, Monotone (LE i) := fun i h h' hh =>
+  have! hLEm : ∀ i, Monotone (LE i) := fun i h h' hh =>
     Finset.image_subset_image ((C i).E_mono h h' (x i) hh)
-  have hLFm : ∀ i, Monotone (LF i) := fun i h h' hh =>
+  have! hLFm : ∀ i, Monotone (LF i) := fun i h h' hh =>
     Finset.image_subset_image ((C i).F_mono h h' (x i) hh)
-  have hcount := chain_bad_count n Jst Δ M Ae Ah Pp Cp Xe Xh
+  have! hcount := chain_bad_count n Jst Δ M Ae Ah Pp Cp Xe Xh
     (fun i h => by simp only [Pp]; split_ifs <;> [exact hEne i h; exact (hEne _ h).mono (hEF _ h)])
     (fun i h => by simp only [Pp, Cp]; split_ifs <;> [exact hEF i h; exact le_rfl])
     (fun i h => by
@@ -1819,7 +1399,7 @@ theorem chain_side_bound {P : Type*} [DecidableEq P] (n : ℕ) (Mode : ℕ → T
     (fun h p => by
       refine le_trans (Finset.card_le_card fun i hi => ?_) (hAe p)
       obtain ⟨hir, hp⟩ := Finset.mem_filter.mp hi
-      have hin := Finset.mem_range.mp hir
+      have! hin := Finset.mem_range.mp hir
       simp only [Xe, hin, ↓reduceIte, Finset.mem_filter] at hp
       exact Finset.mem_filter.mpr ⟨hir, hp.2⟩)
     (fun i p => by
@@ -1844,11 +1424,11 @@ theorem chain_side_bound {P : Type*} [DecidableEq P] (n : ℕ) (Mode : ℕ → T
       · exact Or.inl h1
       · exact Or.inr (Or.inl h2)
       · refine Or.inr (Or.inr ?_)
-        have hsplit : (LF i h).card ≤ ((LF i h).filter (goodP i h)).card +
+        have! hsplit : (LF i h).card ≤ ((LF i h).filter (goodP i h)).card +
             (((LF i h).filter fun p => ¬ nonexc i p).card +
               ((LF i h).filter fun p => nonexc i p ∧ ¬ goodP i h p).card) := by
           have := Finset.card_filter_add_card_filter_not (s := LF i h) (goodP i h)
-          have h2 : ((LF i h).filter fun p => ¬ goodP i h p).card ≤
+          have! h2 : ((LF i h).filter fun p => ¬ goodP i h p).card ≤
               ((LF i h).filter fun p => ¬ nonexc i p).card +
                 ((LF i h).filter fun p => nonexc i p ∧ ¬ goodP i h p).card := by
             refine (Finset.card_le_card fun p hp => ?_).trans (Finset.card_union_le _ _)
@@ -1860,14 +1440,14 @@ theorem chain_side_bound {P : Type*} [DecidableEq P] (n : ℕ) (Mode : ℕ → T
         change 10 * ((LF i h).filter (goodP i h)).card < 9 * (LF i h).card at h3
         omega)
   -- the bad incidences of the side events
-  have hbadsum : δ * n * (Jst + 1) ≤ (((Finset.range n ×ˢ Finset.range (Jst + 1)).filter
+  have! hbadsum : δ * n * (Jst + 1) ≤ (((Finset.range n ×ˢ Finset.range (Jst + 1)).filter
       fun q : ℕ × ℕ => q.1 < n ∧ ¬ (C q.1).Good Δ (goodP q.1) q.2 (x q.1)).card : ℝ) := by
     rw [Finset.card_filter, Finset.sum_product]
     push_cast
     have : ∀ i ∈ Finset.range n, δ * (Jst + 1) ≤ ∑ h ∈ Finset.range (Jst + 1),
         (if i < n ∧ ¬ (C i).Good Δ (goodP i) h (x i) then (1 : ℝ) else 0) := by
       intro i hi
-      have hin := Finset.mem_range.mp hi
+      have! hin := Finset.mem_range.mp hi
       refine (hside i hin).le.trans (le_of_eq ?_)
       rw [ModeComponents.badHeights, Finset.card_filter]
       push_cast
@@ -2012,36 +1592,36 @@ theorem chain_events_bound (s : Finset Ms.Event)
   obtain ⟨c, hcs, hcR, -⟩ := hc
   -- the events of the chain, padded beyond its end
   set ev : ℕ → Ms.Event := fun i => c ⟨min i k, by omega⟩
-  have hevs : ∀ i, ev i ∈ s := fun i => hcs _
+  have! hevs : ∀ i, ev i ∈ s := fun i => hcs _
   -- representatives
-  have hrep : ∀ i, ∃ x ∈ Ms.sideModes S hA SP (ev i).1 (ev i).2.1,
+  have! hrep : ∀ i, ∃ x ∈ Ms.sideModes S hA SP (ev i).1 (ev i).2.1,
       ((Ms.blockComps S hA (ev i).1 (ev i).2.1).E 0 x).map
         ⟨Subtype.val, Subtype.val_injective⟩ = (ev i).2.2 := fun i =>
     Finset.mem_image.mp (hev _ (hevs i))
   choose x hxs hxE using hrep
-  have hK : (0 : ℤ) ≤ S.K := Nat.cast_nonneg _
+  have! hK : (0 : ℤ) ≤ S.K := Nat.cast_nonneg _
   -- consecutive events of the chain are linked
-  have hlinked : ∀ i, i < k → Ms.Linked S (ev i) (ev (i + 1)) := by
+  have! hlinked : ∀ i, i < k → Ms.Linked S (ev i) (ev (i + 1)) := by
     intro i hi
-    have h1 : ev i = c (⟨i, hi⟩ : Fin k).castSucc := by
+    have! h1 : ev i = c (⟨i, hi⟩ : Fin k).castSucc := by
       simp only [ev]; congr 1; ext; simp [Nat.min_eq_left hi.le]
-    have h2 : ev (i + 1) = c (⟨i, hi⟩ : Fin k).succ := by
+    have! h2 : ev (i + 1) = c (⟨i, hi⟩ : Fin k).succ := by
       simp only [ev]; congr 1; ext; simp [Nat.min_eq_left (Nat.succ_le_of_lt hi)]
     rw [h1, h2]; exact hcR ⟨i, hi⟩
   -- blocks strictly increase along the chain
-  have hstrict : ∀ i j, i < j → j ≤ k → (ev i).1 < (ev j).1 := by
+  have! hstrict : ∀ i j, i < j → j ≤ k → (ev i).1 < (ev j).1 := by
     intro i j hij hjk
     induction j, hij using Nat.le_induction with
     | base => exact (hlinked i (by omega)).2.1
     | succ j hij ih => exact (ih (by omega)).trans (hlinked j (by omega)).2.1
-  have hinj : Set.InjOn (fun i => (ev i).1) (Finset.range (k + 1) : Set ℕ) := by
+  have! hinj : Set.InjOn (fun i => (ev i).1) (Finset.range (k + 1) : Set ℕ) := by
     intro i hi j hj hij
     simp only [Finset.coe_range, Set.mem_Iio] at hi hj
     by_contra hne
     rcases lt_or_gt_of_ne hne with h | h
     · exact (hstrict i j h (by omega)).ne hij
     · exact (hstrict j i h (by omega)).ne hij.symm
-  have h := chain_side_bound (k + 1)
+  have! h := chain_side_bound (k + 1)
     (fun i => Ms.alive (ancAt Gd (ev i).2.1 ((ev i).1 - 4 * S.K)))
     (fun i => Ms.blockComps S hA (ev i).1 (ev i).2.1) x SP.Δ SP.Jst M Ae Ah
     SP.δs (fun i => Ms.goodP S SP (ev i).1) (fun i => Ms.nonexcAt S SP (ev i).1)
@@ -2050,7 +1630,7 @@ theorem chain_events_bound (s : Finset Ms.Event)
   · push_cast at h ⊢
     exact h
   · -- the links
-    have hl := hlinked i (by omega)
+    have! hl := hlinked i (by omega)
     obtain ⟨hsub, hlt, m, hm, m', hm', hmm⟩ := hl
     rw [← hxE i] at hm
     rw [← hxE (i + 1)] at hm'
@@ -2079,7 +1659,7 @@ theorem chain_events_bound (s : Finset Ms.Event)
     obtain ⟨hir, hne⟩ := Finset.mem_filter.mp hi
     exact Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hir, hne⟩
   · -- the side events
-    have hx := hxs i
+    have! hx := hxs i
     simp only [sideModes, Finset.mem_filter, Finset.mem_univ, true_and,
       ModeComponents.Core, not_le] at hx
     exact hx
@@ -2456,13 +2036,10 @@ open scoped FourierTransform ComplexConjugate ENNReal
 
 
 
-
-
 namespace ActiveSetup
 variable {κ' : LocalKernelClass} {c₀ : ℕ} (A : ActiveSetup κ' c₀)
 
 /-! ### The global ball outputs and histories of an attempt (blueprint lines 1857-1890) -/
-
 
 end ActiveSetup
 
@@ -2590,33 +2167,33 @@ theorem chain_length_schedule (S : ModeSchedule) {Cj CA CT CK : ℕ} {δs W : �
     (hsep : ∀ e ∈ s, ∀ e' ∈ s, e.1 < e'.1 → e.1 + 3 * S.K ≤ e'.1) {k : ℕ} {e : Ms.Event}
     (hc : LinkedChain (s : Set Ms.Event) (Ms.Linked S) k e) :
     ((k + 1 : ℕ) : ℝ) ≤ 180 * S.dmax * Real.log (2 * S.Dm) / δs := by
-  have hA := hV.six_le_A0 hCA hd2 hD hB
-  have hH2 := hV.two_le_H hd2 hD hB hQ
-  have hR := hV.thirty_le_Rht hd2 hD
+  have! hA := hV.six_le_A0 hCA hd2 hD hB
+  have! hH2 := hV.two_le_H hd2 hD hB hQ
+  have! hR := hV.thirty_le_Rht hd2 hD
   -- the exceptional blocks of a key within the class
-  have hAe : ∀ (p : Ms.Key) (T : Finset ℤ), (∀ b ∈ T, ∃ e ∈ s, e.1 = b) →
+  have! hAe : ∀ (p : Ms.Key) (T : Finset ℤ), (∀ b ∈ T, ∃ e ∈ s, e.1 = b) →
       (∀ b ∈ T, ∀ b' ∈ T, b < b' → b + 3 * S.K ≤ b') →
       (T.filter fun b => ¬ Ms.nonexcAt S (S.sideParams δs) b p).card ≤ 4 * S.dmax := by
     intro p T hT _
-    have hinj : Set.InjOn (fun b : ℤ => (b - R₀) / S.K)
+    have! hinj : Set.InjOn (fun b : ℤ => (b - R₀) / S.K)
         ((T.filter fun b => ¬ Ms.nonexcAt S (S.sideParams δs) b p : Finset ℤ) : Set ℤ) := by
       intro b hb b' hb' hbb
       obtain ⟨e, he, rfl⟩ := hT b (Finset.mem_filter.mp hb).1
       obtain ⟨e', he', rfl⟩ := hT b' (Finset.mem_filter.mp hb').1
-      have h1 := Int.ediv_mul_cancel (hgrid e he)
-      have h2 := Int.ediv_mul_cancel (hgrid e' he')
-      have h3 : e.1 - R₀ = e'.1 - R₀ := by
+      have! h1 := Int.ediv_mul_cancel (hgrid e he)
+      have! h2 := Int.ediv_mul_cancel (hgrid e' he')
+      have! h3 : e.1 - R₀ = e'.1 - R₀ := by
         rw [← h1, ← h2]
         exact congrArg (· * (S.K : ℤ)) hbb
       linarith
     rw [← Finset.card_image_of_injOn hinj]
-    have hdp := hdim p
-    have hWd : 8 * (((Ms.dvOf p + Ms.zc.dim : ℕ) : ℝ) + 1) ^ 3 * Real.log (2 * S.H) /
+    have! hdp := hdim p
+    have! hWd : 8 * (((Ms.dvOf p + Ms.zc.dim : ℕ) : ℝ) + 1) ^ 3 * Real.log (2 * S.H) /
         Real.log 2 ≤ W := by
-      have hd' : ((Ms.dvOf p + Ms.zc.dim : ℕ) : ℝ) ≤ S.dmax := by exact_mod_cast hdp
-      have hl : 0 ≤ Real.log (2 * S.H) / Real.log 2 :=
+      have! hd' : ((Ms.dvOf p + Ms.zc.dim : ℕ) : ℝ) ≤ S.dmax := by exact_mod_cast hdp
+      have! hl : 0 ≤ Real.log (2 * S.H) / Real.log 2 :=
         div_nonneg (Real.log_nonneg (by linarith)) (Real.log_nonneg (by norm_num))
-      have hc : (((Ms.dvOf p + Ms.zc.dim : ℕ) : ℝ) + 1) ^ 3 ≤ ((S.dmax : ℝ) + 1) ^ 3 :=
+      have! hc : (((Ms.dvOf p + Ms.zc.dim : ℕ) : ℝ) + 1) ^ 3 ≤ ((S.dmax : ℝ) + 1) ^ 3 :=
         pow_le_pow_left₀ (by positivity) (by linarith) 3
       refine le_trans ?_ hW
       rw [mul_div_assoc, mul_div_assoc]
@@ -2628,66 +2205,66 @@ theorem chain_length_schedule (S : ModeSchedule) {Cj CA CT CK : ℕ} {δs W : �
     obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hβ
     obtain ⟨hbT, hbne⟩ := Finset.mem_filter.mp hb
     obtain ⟨e, he, rfl⟩ := hT b hbT
-    have h1 := Int.ediv_mul_cancel (hgrid e he)
-    have h2 : R₀ + (e.1 - R₀) / (S.K : ℤ) * (S.K : ℤ) = e.1 := by rw [h1]; ring
+    have! h1 := Int.ediv_mul_cancel (hgrid e he)
+    have! h2 : R₀ + (e.1 - R₀) / (S.K : ℤ) * (S.K : ℤ) = e.1 := by rw [h1]; ring
     rw [h2]
     exact Ms.exceptionalAt_of_not_nonexcAt S δs (by linarith) hbne
   -- the height-bad incidences of a nonexceptional key at one event (lem:stabilize)
-  have hAh : ∀ (b : ℤ) (p : Ms.Key), Ms.nonexcAt S (S.sideParams δs) b p →
+  have! hAh : ∀ (b : ℤ) (p : Ms.Key), Ms.nonexcAt S (S.sideParams δs) b p →
       ((Finset.range ((S.sideParams δs).Jst + 1)).filter fun h =>
         ¬ Ms.goodP S (S.sideParams δs) b h p).card ≤ 3 * S.dmax * S.Rht := fun b p hp =>
     hV.stabGood_bad_card hCA hd2 hD hB Ms.dvOf
       (fun k => Fin.append (Ms.θvOf k) fun l => Ms.zc.θ l / S.Q0) Gd.baseLength b p (hdim p)
       (Ms.not_exceptionalAt_of_nonexcAt S δs hp) (S.Jstar + 1)
-  have hb := Ms.chain_events_bound S hA (S.sideParams δs) s hev hdepth hsep hM hAe hAh hc
+  have! hb := Ms.chain_events_bound S hA (S.sideParams δs) s hev hdepth hsep hM hAe hAh hc
   -- the absorption by the choice of `J_*`
   set l := Real.log M
-  have hl0 : 0 ≤ l := Real.log_nonneg (by exact_mod_cast hM1)
-  have hL : l ≤ Real.log (2 * S.Dm) :=
+  have! hl0 : 0 ≤ l := Real.log_nonneg (by exact_mod_cast hM1)
+  have! hL : l ≤ Real.log (2 * S.Dm) :=
     Real.log_le_log (by exact_mod_cast (show 0 < M by omega)) hMD
-  have hL1 : 1 ≤ Real.log (2 * S.Dm) := by
-    have h4 : Real.log 4 ≤ Real.log (2 * S.Dm) := Real.log_le_log (by norm_num) (by linarith)
-    have h42 : Real.log 4 = 2 * Real.log 2 := by
+  have! hL1 : 1 ≤ Real.log (2 * S.Dm) := by
+    have! h4 : Real.log 4 ≤ Real.log (2 * S.Dm) := Real.log_le_log (by norm_num) (by linarith)
+    have! h42 : Real.log 4 = 2 * Real.log 2 := by
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num
     linarith [Real.log_two_gt_d9]
-  have hd2' : (2 : ℝ) ≤ S.dmax := by exact_mod_cast hd2
-  have hR' : (30 : ℝ) ≤ S.Rht := by exact_mod_cast hR
-  have hX : (60 : ℝ) ≤ S.dmax * S.Rht := by nlinarith only [hd2', hR']
-  have hJ : 2 * (((S.sideParams δs).Δ : ℝ) + 10 * ((S.sideParams δs).Δ : ℝ) * l +
+  have! hd2' : (2 : ℝ) ≤ S.dmax := by exact_mod_cast hd2
+  have! hR' : (30 : ℝ) ≤ S.Rht := by exact_mod_cast hR
+  have! hX : (60 : ℝ) ≤ S.dmax * S.Rht := by nlinarith only [hd2', hR']
+  have! hJ : 2 * (((S.sideParams δs).Δ : ℝ) + 10 * ((S.sideParams δs).Δ : ℝ) * l +
       10 * ((3 * S.dmax * S.Rht : ℕ) : ℝ) * (1 + l)) ≤
       δs * (((S.sideParams δs).Jst : ℝ) + 1) := by
-    have hJs := hV.Jstar_ge
-    have hCj' : (340 : ℝ) ≤ Cj := by exact_mod_cast hCj
-    have hδi : 1 ≤ δs⁻¹ := (one_le_inv₀ hδ).mpr hδ1
-    have hΔ : ((S.sideParams δs).Δ : ℝ) = 10 := by norm_num [ModeSchedule.sideParams]
-    have hJst : ((S.sideParams δs).Jst : ℝ) = S.Jstar := rfl
+    have! hJs := hV.Jstar_ge
+    have! hCj' : (340 : ℝ) ≤ Cj := by exact_mod_cast hCj
+    have! hδi : 1 ≤ δs⁻¹ := (one_le_inv₀ hδ).mpr hδ1
+    have! hΔ : ((S.sideParams δs).Δ : ℝ) = 10 := by norm_num [ModeSchedule.sideParams]
+    have! hJst : ((S.sideParams δs).Jst : ℝ) = S.Jstar := rfl
     rw [hΔ, hJst]
     push_cast
     set X := (S.dmax : ℝ) * S.Rht
     set L := Real.log (2 * S.Dm)
-    have hXL : 0 ≤ X * L := by positivity
-    have e1 : δs * (Cj * δs⁻¹ ^ 2 * S.dmax * S.Rht * L) = Cj * δs⁻¹ * (X * L) := by
+    have! hXL : 0 ≤ X * L := by positivity
+    have! e1 : δs * (Cj * δs⁻¹ ^ 2 * S.dmax * S.Rht * L) = Cj * δs⁻¹ * (X * L) := by
       simp only [X]; field_simp
-    have h1 : 340 * (X * L) ≤ δs * S.Jstar := by
+    have! h1 : 340 * (X * L) ≤ δs * S.Jstar := by
       calc 340 * (X * L) ≤ Cj * δs⁻¹ * (X * L) := by
             refine mul_le_mul_of_nonneg_right ?_ hXL
             nlinarith only [hCj', hδi]
         _ = δs * (Cj * δs⁻¹ ^ 2 * S.dmax * S.Rht * L) := e1.symm
         _ ≤ δs * S.Jstar := mul_le_mul_of_nonneg_left hJs hδ.le
-    have h2 : 2 * (10 + 10 * 10 * l + 10 * (3 * X) * (1 + l)) ≤ 340 * (X * L) := by
-      have hlL : 1 + l ≤ 2 * L := by linarith
+    have! h2 : 2 * (10 + 10 * 10 * l + 10 * (3 * X) * (1 + l)) ≤ 340 * (X * L) := by
+      have! hlL : 1 + l ≤ 2 * L := by linarith
       nlinarith only [mul_le_mul_of_nonneg_left hlL (by linarith : (0 : ℝ) ≤ X), hl0, hX]
-    have h3 : 2 * (10 + 10 * 10 * l + 10 * (3 * (S.dmax : ℝ) * S.Rht) * (1 + l)) =
+    have! h3 : 2 * (10 + 10 * 10 * l + 10 * (3 * (S.dmax : ℝ) * S.Rht) * (1 + l)) =
         2 * (10 + 10 * 10 * l + 10 * (3 * X) * (1 + l)) := by simp only [X]; ring
     nlinarith only [hδ, hX, hL, hL1, h1]
-  have hx := chain_length_of_bound (δ := δs) (Δ := ((S.sideParams δs).Δ : ℝ)) (l := l)
+  have! hx := chain_length_of_bound (δ := δs) (Δ := ((S.sideParams δs).Δ : ℝ)) (l := l)
     (Ae := ((4 * S.dmax : ℕ) : ℝ)) (Ah := ((3 * S.dmax * S.Rht : ℕ) : ℝ))
     (Y := ((S.sideParams δs).Jst : ℝ) + 1) (x := ((k + 1 : ℕ) : ℝ)) hδ (by positivity)
     (by positivity) hJ hb
   refine hx.trans ?_
   rw [div_le_div_iff_of_pos_right hδ]
   push_cast
-  have hd1 : (1 : ℝ) ≤ S.dmax := by linarith
+  have! hd1 : (1 : ℝ) ≤ S.dmax := by linarith
   nlinarith only [mul_le_mul_of_nonneg_left hL (by linarith : (0 : ℝ) ≤ S.dmax), hl0, hL1, hd2']
 
 end ModeSystem
@@ -2701,42 +2278,6 @@ section
 namespace TrilinearHT.Auto
 open MeasureTheory Metric
 open scoped FourierTransform ComplexConjugate ENNReal
-
-section BasicInputs
-variable {V W : Type*} [Fintype V] [Fintype W]
-
-open scoped Classical in
-theorem norm_physEmbed_apply_le (x : ColumnL2 V) : ‖physEmbed V W x‖ ≤ ‖x‖ := by
-  refine (ContinuousLinearMap.le_opNorm _ _).trans ?_
-  refine mul_le_of_le_one_left (norm_nonneg _) ?_
-  refine (ContinuousLinearMap.norm_compLpL_le _).trans ?_
-  refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
-  have h1 : ‖ContinuousLinearMap.toSpanSingleton ℂ
-      (EuclideanSpace.single (none : Option W) (1 : ℂ))‖ ≤ 1 := by
-    rw [ContinuousLinearMap.norm_toSpanSingleton]; simp
-  have h2 : ‖(EuclideanSpace.proj (none : Option V) : ColumnHilbert V →L[ℂ] ℂ)‖ ≤ 1 :=
-    ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by
-      rw [one_mul]; exact PiLp.norm_apply_le x none
-  calc _ ≤ 1 * 1 := mul_le_mul h1 h2 (norm_nonneg _) zero_le_one
-    _ = 1 := one_mul 1
-
-theorem physEmbed_restrict (s : Set ℝ) (hs : MeasurableSet s) (x : ColumnL2 V) :
-    physEmbed V W (columnL2Restriction s hs x) = columnL2Restriction s hs (physEmbed V W x) := by
-  classical
-  apply Lp.ext
-  change (physEmbed V W (columnL2Indicator s hs x) : ℝ → ColumnHilbert W) =ᵐ[volume]
-    (columnL2Indicator s hs (physEmbed V W x) : ℝ → ColumnHilbert W)
-  filter_upwards [physEmbed_coeFn (W := W) (columnL2Indicator s hs x),
-    columnL2Indicator_coeFn s hs x, columnL2Indicator_coeFn s hs (physEmbed V W x),
-    physEmbed_coeFn (W := W) x] with y h1 h2 h3 h4
-  rw [h1, h3, h2]
-  by_cases hy : y ∈ s
-  · rw [Set.indicator_of_mem hy, Set.indicator_of_mem hy, h4]
-  · rw [Set.indicator_of_notMem hy, Set.indicator_of_notMem hy]; simp
-
-end BasicInputs
-
-
 
 /-- The class `β mod 3` of a block start `b = R₀ + K β` (blueprint lines 2084-2086). -/
 noncomputable def blockClass (R₀ : ℤ) (K : ℕ) (b : ℤ) : Fin 3 :=
@@ -2813,36 +2354,6 @@ theorem eventErr_sq_le (Kf : ℕ) {ε : ℝ} (hε : 0 < ε) (b : ℤ) (J : ℤ �
 
 end ModeSystem
 
-/-- Restriction to a set does not increase the squared norm. -/
-theorem columnL2Restriction_norm_sq_le {V : Type*} [Fintype V] (s : Set ℝ) (hs : MeasurableSet s)
-    (g : ColumnL2 V) : ‖columnL2Restriction s hs g‖ ^ 2 ≤ ‖g‖ ^ 2 := by
-  rw [columnL2Restriction_norm_sq, columnInput_norm_sq_integral]
-  exact setIntegral_le_integral ((Lp.memLp g).integrable_norm_pow two_ne_zero)
-    (Filter.Eventually.of_forall fun _ => sq_nonneg _)
-
-/-- Restricting a sum of physical embeddings costs twice the restricted first energy and
-twice the full second energy. This separates the rolling and fixed parts of a side state. -/
-theorem norm_sq_restrict_physEmbed_add {V W U : Type*} [Fintype V] [Fintype W] [Fintype U]
-    (s : Set ℝ) (hs : MeasurableSet s) (x : ColumnL2 V) (y : ColumnL2 W) :
-    ‖columnL2Restriction (V := U) s hs (physEmbed V U x + physEmbed W U y)‖ ^ 2 ≤
-      2 * ‖columnL2Restriction s hs x‖ ^ 2 + 2 * ‖y‖ ^ 2 := by
-  have h1 : ‖columnL2Restriction s hs (physEmbed V U x)‖ ≤
-      ‖columnL2Restriction s hs x‖ := by
-    rw [← physEmbed_restrict]
-    exact norm_physEmbed_apply_le _
-  have h2 : ‖columnL2Restriction s hs (physEmbed W U y)‖ ≤ ‖y‖ := by
-    rw [← physEmbed_restrict]
-    refine (norm_physEmbed_apply_le _).trans ?_
-    exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp
-      (columnL2Restriction_norm_sq_le s hs y)
-  rw [map_add]
-  have htri := norm_add_le (columnL2Restriction s hs (physEmbed V U x))
-    (columnL2Restriction s hs (physEmbed W U y))
-  nlinarith only [sq_nonneg (‖columnL2Restriction s hs x‖ - ‖y‖),
-    norm_nonneg (columnL2Restriction s hs x), norm_nonneg y,
-    norm_nonneg (columnL2Restriction s hs (physEmbed V U x) +
-      columnL2Restriction s hs (physEmbed W U y)), h1, h2, htri]
-
 end TrilinearHT.Auto
 
 end
@@ -2893,7 +2404,6 @@ variable (S : ModeSchedule) (q : ℕ)
 @[simp] theorem withQ0_Dstar : (S.withQ0 q).Dstar = S.Dstar := rfl
 @[simp] theorem withQ0_K : (S.withQ0 q).K = S.K := rfl
 @[simp] theorem withQ0_Eh (h : ℕ) : (S.withQ0 q).Eh h = S.Eh h := rfl
-
 
 /-- Per-group box condition: a clearing integer below `Q₀` inherits the frequency-box bound. -/
 theorem withQ0_box {S : ModeSchedule} {q : ℕ} (hq : q ≤ S.Q0) {X Y : ℝ} (hX : 0 ≤ X)
@@ -2950,91 +2460,6 @@ namespace ActiveSetup.BasicFamilies.FamParams
 variable {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf : A.BasicFamilies}
   (fp : bf.FamParams)
 
-/-- At an active cell the cell restriction after the ball depth projection is the cell projection
-of the main tree. -/
-theorem cell_ballFamT (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget s)
-    (G : bf.Grp) (j : ℕ) (p : Fin fp.P) {I : ℤ × ℤ} (hI : I ∈ A.cells) :
-    (columnL2Restriction (dyadicGridCell A.G I.1 I.2)
-      (dyadicGridCell_measurable A.G I.1 I.2)).comp ((fp.ballFamT l s mb G j p).proj I.1) =
-      cellColumnProjection (bf.mainTree fp.Mc s mb) (fp.ballMaskT l s mb G j p)
-        (fp.mainTree_mem s mb hI) :=
-  ((fp.ballFamT l s mb G j p).restrict_proj I.1 (bf.mem_partition_mainBase fp.Mc s mb hI)).1
-
-/-- The outer ball filter at the depth of an active cell commutes with the restriction to the
-cell. -/
-theorem gBall_restrict_comm (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget s)
-    (G : bf.Grp) (j : ℕ) {I : ℤ × ℤ} (hI : I ∈ A.cells) :
-    (fp.gBall l s mb G j I.1).comp (columnL2Restriction (dyadicGridCell A.G I.1 I.2)
-      (dyadicGridCell_measurable A.G I.1 I.2)) =
-    (columnL2Restriction (dyadicGridCell A.G I.1 I.2)
-      (dyadicGridCell_measurable A.G I.1 I.2)).comp (fp.gBall l s mb G j I.1) := by
-  rw [fp.gBall_eq]
-  exact opAvg_commute _ _ fun p =>
-    (fp.ballFamT_cell l s mb G j p hI).trans (fp.cell_ballFamT l s mb G j p hI).symm
-
-theorem gBall_adjoint (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget s)
-    (G : bf.Grp) (j : ℕ) (h : ℤ) :
-    ContinuousLinearMap.adjoint (fp.gBall l s mb G j h) = fp.gBall l s mb G j h := by
-  rw [fp.gBall_eq]
-  exact opAvg_adjoint _ fun p => (fp.ballFamT l s mb G j p).proj_adjoint h
-
-/-- Blueprint lines 2068-2069 (`lem:compression` with one factor) for one group: rows `Q_e` on the
-relevant main columns, Bessel with constant `c` and local to active decision cells `u_e`, stay
-Bessel with constant `c C₁²` after inserting the outer averaged ball projection of the group at
-the depth of each decision cell. -/
-theorem main_rows_group (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget s)
-    (G : bf.Grp) (j : ℕ) {ρ F : Type*} [Fintype ρ] [NormedAddCommGroup F] [NormedSpace ℂ F]
-    (Q : ρ → ColumnL2 (bf.RLab fp.Mc s) →L[ℂ] F) {c : ℝ} (hc : 0 ≤ c)
-    (hQ : ∀ x, ∑ e, ‖Q e x‖ ^ 2 ≤ c * ‖x‖ ^ 2) (u : ρ → ℤ × ℤ) (hu : ∀ e, u e ∈ A.cells)
-    (hloc : ∀ e, (Q e).comp (columnL2Restriction (dyadicGridCell A.G (u e).1 (u e).2)
-      (dyadicGridCell_measurable A.G (u e).1 (u e).2)) = Q e)
-    (y : ColumnL2 (bf.RLab fp.Mc s)) :
-    ∑ e, ‖Q e (fp.gBall l s mb G j (u e).1 y)‖ ^ 2 ≤
-      c * compression1 (bf.mainTree fp.Mc s mb) ^ 2 * ‖y‖ ^ 2 := by
-  simp only [gBall_eq]
-  refine rows_opAvg_le fp.hP Finset.univ
-    (fun e p => (fp.ballFamT l s mb G j p).proj (u e).1) Q y (fun p => ?_)
-  have hterm : ∀ e, Q e ((fp.ballFamT l s mb G j p).proj (u e).1 y) =
-      Q e (cellColumnProjection (bf.mainTree fp.Mc s mb) (fp.ballMaskT l s mb G j p)
-        (fp.mainTree_mem s mb (hu e)) y) := by
-    intro e
-    conv_lhs => rw [← hloc e]
-    rw [ContinuousLinearMap.comp_apply, ← ContinuousLinearMap.comp_apply
-      (columnL2Restriction (dyadicGridCell A.G (u e).1 (u e).2)
-        (dyadicGridCell_measurable A.G (u e).1 (u e).2)),
-      fp.cell_ballFamT l s mb G j p (hu e)]
-  simp only [hterm]
-  exact rows_projection_compression (bf.mainTree fp.Mc s mb) (fp.ballMaskT l s mb G j p)
-    Finset.univ u (fun e => fp.mainTree_mem s mb (hu e)) Q hc hQ (fun e _ => hloc e) y
-
-/-- Blueprint lines 2070-2071 ("every term of `A_G^*` has outer factor `L_{l,G,u_e}`, so its range
-is a sum of whole usable main endpoint ranges"): for a row `Q` local to an active cell `u`, the
-adjoint of `Q L_{l,G,u}` takes values, after relabeling, in the main ball range of `u` at the
-largest pad. -/
-theorem gBall_row_adjoint_mem (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget s)
-    (G : bf.Grp) (j : ℕ) {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
-    [CompleteSpace F] (Q : ColumnL2 (bf.RLab fp.Mc s) →L[ℂ] F) {u : ℤ × ℤ} (hu : u ∈ A.cells)
-    (hloc : Q.comp (columnL2Restriction (dyadicGridCell A.G u.1 u.2)
-      (dyadicGridCell_measurable A.G u.1 u.2)) = Q) (w : F) :
-    colRelabel (bf.rv fp.Mc s)
-        (ContinuousLinearMap.adjoint (Q.comp (fp.gBall l s mb G j u.1)) w) ∈
-      mainRange A.G fp.Mc (bf.origCols l) s u (fp.brank j) (fp.bmask u G j fp.P) := by
-  have hQa : ContinuousLinearMap.adjoint Q w =
-      columnL2Restriction (dyadicGridCell A.G u.1 u.2) (dyadicGridCell_measurable A.G u.1 u.2)
-        (ContinuousLinearMap.adjoint Q w) := by
-    conv_lhs => rw [← hloc]
-    rw [ContinuousLinearMap.adjoint_comp, columnL2Restriction_adjoint,
-      ContinuousLinearMap.comp_apply]
-  rw [ContinuousLinearMap.adjoint_comp, fp.gBall_adjoint, ContinuousLinearMap.comp_apply, hQa,
-    gBall_eq]
-  simp only [opAvg, smul_apply, FunLike.coe_sum, Finset.sum_apply, map_smul, map_sum]
-  refine Submodule.smul_mem _ _ (Submodule.sum_mem _ fun p _ => ?_)
-  rw [← ContinuousLinearMap.comp_apply ((fp.ballFamT l s mb G j p).proj u.1),
-    fp.ballFamT_cell l s mb G j p hu, fp.relabel_ballCell l s mb G j p hu]
-  exact mainRange_mono A.G fp.Mc (bf.origCols l) s u le_rfl
-    (fun t ht => fp.bmask_pad_mono u G j (show (p : ℕ) + 1 ≤ fp.P from p.2) t ht)
-    (Submodule.starProjection_apply_mem _ _)
-
 open Classical in
 /-- Blueprint lem:lift-composition, lines 2066-2071, on the main columns: rows `Q_{G,e}` on the
 relevant main columns, Bessel with constant `c` within each group of one color `k` and local to
@@ -3069,26 +2494,26 @@ theorem main_rows_joint (l : Fin 4) (s : List (CatCol bf.Vtx))
       (1 + τ * N * A.colBudget ^ 2) * (c * compression1 (bf.mainTree fp.Mc s mb) ^ 2) *
         ‖x‖ ^ 2 := by
   set! ι₀ := colRelabel (bf.rv fp.Mc s)
-  have hiso : ∀ z, ‖ι₀ z‖ = ‖z‖ := norm_colRelabel (bf.rv_injective fp.Mc s)
+  have! hiso : ∀ z, ‖ι₀ z‖ = ‖z‖ := norm_colRelabel (bf.rv_injective fp.Mc s)
   set! R : ∀ G, ρ → ColumnL2 (bf.RLab fp.Mc s) →L[ℂ] F G := fun G e =>
     (Q G e).comp (fp.gBall l s mb (grp G) j (u G e).1)
-  have hgrp1 : ∀ G y, ∑ e ∈ Finset.univ, ‖R G e y‖ ^ 2 ≤
+  have! hgrp1 : ∀ G y, ∑ e ∈ Finset.univ, ‖R G e y‖ ^ 2 ≤
       c * compression1 (bf.mainTree fp.Mc s mb) ^ 2 * ‖y‖ ^ 2 := fun G y =>
     fp.main_rows_group l s mb (grp G) j (Q G) hc (hQ G) (u G) (hu G) (hloc G) y
   -- whole ranges for the adjoint outputs
-  have hwr : ‖∑ G, ∑ e ∈ Finset.univ, ContinuousLinearMap.adjoint (R G e) (R G e x)‖ ^ 2 ≤
+  have! hwr : ‖∑ G, ∑ e ∈ Finset.univ, ContinuousLinearMap.adjoint (R G e) (R G e x)‖ ^ 2 ≤
       (1 + τ * N * A.colBudget ^ 2) *
         ∑ G, ‖∑ e ∈ Finset.univ, ContinuousLinearMap.adjoint (R G e) (R G e x)‖ ^ 2 := by
-    have eG : ∀ G, ι₀ (∑ e ∈ Finset.univ, ContinuousLinearMap.adjoint (R G e) (R G e x)) =
+    have! eG : ∀ G, ι₀ (∑ e ∈ Finset.univ, ContinuousLinearMap.adjoint (R G e) (R G e x)) =
         ∑ e ∈ Finset.univ, ι₀ (ContinuousLinearMap.adjoint (R G e) (R G e x)) := fun G =>
       map_sum ι₀ _ _
-    have eT : ι₀ (∑ G, ∑ e ∈ Finset.univ, ContinuousLinearMap.adjoint (R G e) (R G e x)) =
+    have! eT : ι₀ (∑ G, ∑ e ∈ Finset.univ, ContinuousLinearMap.adjoint (R G e) (R G e x)) =
         ∑ G, ∑ e ∈ Finset.univ, ι₀ (ContinuousLinearMap.adjoint (R G e) (R G e x)) :=
       (map_sum ι₀ _ _).trans (Finset.sum_congr rfl fun G _ => eG G)
-    have hL : ‖∑ G, ∑ e ∈ Finset.univ, ContinuousLinearMap.adjoint (R G e) (R G e x)‖ =
+    have! hL : ‖∑ G, ∑ e ∈ Finset.univ, ContinuousLinearMap.adjoint (R G e) (R G e x)‖ =
         ‖∑ G, ∑ e ∈ Finset.univ, ι₀ (ContinuousLinearMap.adjoint (R G e) (R G e x))‖ :=
       (hiso _).symm.trans (congrArg (‖·‖) eT)
-    have hRs : ∑ G, ‖∑ e ∈ Finset.univ, ContinuousLinearMap.adjoint (R G e) (R G e x)‖ ^ 2 =
+    have! hRs : ∑ G, ‖∑ e ∈ Finset.univ, ContinuousLinearMap.adjoint (R G e) (R G e x)‖ ^ 2 =
         ∑ G, ‖∑ e ∈ Finset.univ, ι₀ (ContinuousLinearMap.adjoint (R G e) (R G e x))‖ ^ 2 :=
       Finset.sum_congr rfl fun G _ =>
         congrArg (· ^ 2) ((hiso _).symm.trans (congrArg (‖·‖) (eG G)))
@@ -3103,7 +2528,7 @@ theorem main_rows_joint (l : Fin 4) (s : List (CatCol bf.Vtx))
     obtain ⟨-, e, -, hy, hv⟩ := Finset.mem_filter.mp hq
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, u q.1 e, hu _ _, ⟨k, hcert q.1 e⟩,
       ⟨fp.P - 1, by have := fp.hP; omega⟩, hy, ?_⟩
-    have he : ((⟨fp.P - 1, by have := fp.hP; omega⟩ : Fin fp.P) : ℕ) + 1 = fp.P := by
+    have! he : ((⟨fp.P - 1, by have := fp.hP; omega⟩ : Fin fp.P) : ℕ) + 1 = fp.P := by
       exact Nat.sub_add_cancel fp.hP
     rw [he]
     exact hv
@@ -3276,22 +2701,22 @@ theorem lift_composition_global (l : Fin 4) (s : List (CatCol bf.Vtx))
         dyadicGridLength A.G A.R.1 := by
   set! Q : ∀ G, ρ → ColumnL2 (bf.RLab fp.Mc s) →L[ℂ] F G := fun G e =>
     (P G e).comp ((L G).op.comp (colRelabel (bf.rv fp.Mc s)))
-  have hQ : ∀ G x, ∑ e, ‖Q G e x‖ ^ 2 ≤ 5 * c * ‖x‖ ^ 2 := fun G x =>
+  have! hQ : ∀ G x, ∑ e, ‖Q G e x‖ ^ 2 ≤ 5 * c * ‖x‖ ^ 2 := fun G x =>
     fp.lift_rows_bessel s (L G) (P G) hc (hP G) x
-  have hlocQ : ∀ G e, (Q G e).comp (columnL2Restriction (dyadicGridCell A.G (u G e).1 (u G e).2)
+  have! hlocQ : ∀ G e, (Q G e).comp (columnL2Restriction (dyadicGridCell A.G (u G e).1 (u G e).2)
       (dyadicGridCell_measurable A.G (u G e).1 (u G e).2)) = Q G e := fun G e =>
     fp.lift_rows_local s (L G) (P G e) _ (hloc G e)
-  have hjoint := fp.main_rows_joint l s hT htag d mb grp hgrp k j hPH F Q
+  have! hjoint := fp.main_rows_joint l s hT htag d mb grp hgrp k j hPH F Q
     (by positivity : (0 : ℝ) ≤ 5 * c) hQ u hu hlocQ hcert hroot hτ hτ1 hHed hN
   set B := (1 + τ * N * A.colBudget ^ 2) * (5 * c * compression1 (bf.mainTree fp.Mc s mb) ^ 2)
-  have hB : 0 ≤ B := by positivity
+  have! hB : 0 ≤ B := by positivity
   set Cc := compressionC (bf.mainTree fp.Mc s mb) ls.length
   -- the two basic families
-  have hfam : ∀ jb : Fin 2, ∑ G, ∑ e, ‖Q G e (fp.gOut l s mb (grp G) j ls (u G e).1
+  have! hfam : ∀ jb : Fin 2, ∑ G, ∑ e, ‖Q G e (fp.gOut l s mb (grp G) j ls (u G e).1
       (bf.famEmbR fp.Mc s l jb ((bf.P l jb).Ψ.proj (u G e).1 (bf.P l jb).Z)))‖ ^ 2 ≤
       B * Cc ^ 2 * compression1 (bf.P l jb).Ψ.D ^ 2 * dyadicGridLength A.G A.R.1 := by
     intro jb
-    have hr : ∀ G e, Q G e (fp.gOut l s mb (grp G) j ls (u G e).1
+    have! hr : ∀ G e, Q G e (fp.gOut l s mb (grp G) j ls (u G e).1
         (bf.famEmbR fp.Mc s l jb ((bf.P l jb).Ψ.proj (u G e).1 (bf.P l jb).Z))) =
         Q G e (fp.gOut l s mb (grp G) j ls (u G e).1 (bf.famEmbR fp.Mc s l jb
           ((bf.P l jb).Ψ.proj (u G e).1 (columnL2Restriction (dyadicGridCell A.G A.R.1 A.R.2)
@@ -3302,7 +2727,7 @@ theorem lift_composition_global (l : Fin 4) (s : List (CatCol bf.Vtx))
       hlocQ hB hjoint _).trans ?_
     exact mul_le_mul_of_nonneg_left (famInput_energy (bf := bf) l jb) (by positivity)
   -- the output splits over the two families
-  have hsplit : ∀ G e, P G e ((L G).op (fp.basicOut l s mb (grp G) j ls (u G e).1)) =
+  have! hsplit : ∀ G e, P G e ((L G).op (fp.basicOut l s mb (grp G) j ls (u G e).1)) =
       Q G e (fp.gOut l s mb (grp G) j ls (u G e).1
         (bf.famEmbR fp.Mc s l 0 ((bf.P l 0).Ψ.proj (u G e).1 (bf.P l 0).Z))) -
       Q G e (fp.gOut l s mb (grp G) j ls (u G e).1
@@ -3310,11 +2735,11 @@ theorem lift_composition_global (l : Fin 4) (s : List (CatCol bf.Vtx))
     intro G e
     rw [fp.basicOut_eq, map_sub, map_sub, map_sub]
     rfl
-  have hsq : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → ∀ t : ℝ, 0 ≤ t → t ≤ a + b →
+  have! hsq : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → ∀ t : ℝ, 0 ≤ t → t ≤ a + b →
       t ^ 2 ≤ 2 * a ^ 2 + 2 * b ^ 2 :=
     fun a b ha hb t ht htab => by nlinarith [sq_nonneg (a - b)]
-  have h0 := hfam 0
-  have h1 := hfam 1
+  have! h0 := hfam 0
+  have! h1 := hfam 1
   calc ∑ G, ∑ e, ‖P G e ((L G).op (fp.basicOut l s mb (grp G) j ls (u G e).1))‖ ^ 2
       ≤ ∑ G, ∑ e, (2 * ‖Q G e (fp.gOut l s mb (grp G) j ls (u G e).1
           (bf.famEmbR fp.Mc s l 0 ((bf.P l 0).Ψ.proj (u G e).1 (bf.P l 0).Z)))‖ ^ 2 +
@@ -3332,93 +2757,6 @@ theorem lift_composition_global (l : Fin 4) (s : List (CatCol bf.Vtx))
         2 * (B * Cc ^ 2 * compression1 (bf.P l 1).Ψ.D ^ 2 * dyadicGridLength A.G A.R.1) := by
         gcongr
     _ = _ := by ring
-
-end ActiveSetup.BasicFamilies.FamParams
-
-namespace ActiveSetup.BasicFamilies.FamParams
-variable {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf : A.BasicFamilies}
-  (fp : bf.FamParams)
-
-/-- The constant of `lift_composition_global` is at most `c G₀` with
-`G₀ = exp(C_q (1 + log 2k)²)`, `C_q = 6144 (c+1) (1024 (c+1) + c + 7) + 4`, under
-`log (2 D_m) ≤ k^c`, `log (2 colBudget) ≤ k^c`, shared histories of `O(log k)` factors and the
-pair threshold `τ N colBudget² ≤ 1` (blueprint lines 2072-2077: "the loss is `G₀`"). -/
-theorem liftConst_le_G0 (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget s)
-    (ls : List (ℕ × Bool)) {c : ℝ} (hc : 0 ≤ c) {τ : ℝ} (hτ : 0 < τ) {N : ℕ}
-    (hτN : τ * N * A.colBudget ^ 2 ≤ 1) (cc : ℕ) (hcc : 1 ≤ cc) {kk : ℝ} (hk : 1 ≤ kk)
-    (hDm : Real.log (2 * mb.B) ≤ kk ^ cc) (hDb : Real.log (2 * A.colBudget) ≤ kk ^ cc)
-    (hn : (ls.length : ℝ) ≤ cc * (Real.log kk + 1)) :
-    2 * ((1 + τ * N * A.colBudget ^ 2) * (5 * c * compression1 (bf.mainTree fp.Mc s mb) ^ 2) *
-        compressionC (bf.mainTree fp.Mc s mb) ls.length ^ 2 *
-          (compression1 (bf.P l 0).Ψ.D ^ 2 + compression1 (bf.P l 1).Ψ.D ^ 2)) ≤
-      c * Real.exp ((6144 * (cc + 1) * (1024 * (cc + 1) + cc + 7) + 4) *
-        (1 + Real.log (2 * kk)) ^ 2) := by
-  have hτ0 := hτ.le
-  obtain ⟨X, hX⟩ : ∃ X : ℝ, X = 1 + Real.log (2 * kk) := ⟨_, rfl⟩
-  have hX1 : 1 ≤ X := by
-    rw [hX]; have := Real.log_nonneg (show (1 : ℝ) ≤ 2 * kk by linarith); linarith
-  obtain ⟨K1, hK1⟩ : ∃ K1 : ℝ, K1 = 1024 * (cc + 1) * (1024 * (cc + 1) + cc + 7) := ⟨_, rfl⟩
-  have hn1 : ((1 : ℕ) : ℝ) ≤ cc * (Real.log kk + 1) := by
-    have := Real.log_nonneg hk
-    have hc' : (1 : ℝ) ≤ cc := by exact_mod_cast hcc
-    push_cast; nlinarith only [this, hc']
-  -- the ball insertion
-  have hC1 : compression1 (bf.mainTree fp.Mc s mb) ^ 2 ≤ Real.exp (K1 * X ^ 2) ^ 2 := by
-    have h := (compression1_le_compressionC (bf.mainTree fp.Mc s mb)).trans
-      (compressionC_le_overhead (bf.mainTree fp.Mc s mb) 1 cc hk hDm hn1)
-    rw [← hX, ← hK1] at h
-    exact pow_le_pow_left₀ (compression1_nonneg _) h 2
-  -- the history and basic insertions
-  have hDb' : ∀ jb : Fin 2, Real.log (2 * (bf.P l jb).Ψ.D.budget) ≤ kk ^ cc := by
-    intro jb
-    have hb := (bf.P l jb).Ψ.D.two_le_budget
-    refine le_trans (Real.log_le_log (by linarith) ?_) hDb
-    have := bf.budget l jb
-    linarith
-  have hL : ∀ jb : Fin 2, compressionC (bf.mainTree fp.Mc s mb) ls.length ^ 2 *
-      compression1 (bf.P l jb).Ψ.D ^ 2 ≤ Real.exp (4 * (K1 * X ^ 2)) := by
-    intro jb
-    have h := compression_loss_le (bf.mainTree fp.Mc s mb) (bf.P l jb).Ψ.D ls.length cc hcc hk hDm
-      (hDb' jb) hn
-    rw [← hX] at h
-    refine h.trans (le_of_eq ?_)
-    rw [hK1]; ring_nf
-  have hCw : 1 + τ * N * A.colBudget ^ 2 ≤ 2 := by linarith
-  set E1 := Real.exp (K1 * X ^ 2)
-  set E4 := Real.exp (4 * (K1 * X ^ 2))
-  have hE1 : 0 ≤ E1 := (Real.exp_pos _).le
-  have hE4 : 0 ≤ E4 := (Real.exp_pos _).le
-  have hA : (1 + τ * N * A.colBudget ^ 2) * (5 * c * compression1 (bf.mainTree fp.Mc s mb) ^ 2) ≤
-      2 * (5 * c * E1 ^ 2) :=
-    mul_le_mul hCw (mul_le_mul_of_nonneg_left hC1 (by positivity)) (by positivity) (by norm_num)
-  have hBB : compressionC (bf.mainTree fp.Mc s mb) ls.length ^ 2 *
-      (compression1 (bf.P l 0).Ψ.D ^ 2 + compression1 (bf.P l 1).Ψ.D ^ 2) ≤ 2 * E4 := by
-    rw [mul_add]; linarith [hL 0, hL 1]
-  have hBB0 : 0 ≤ compressionC (bf.mainTree fp.Mc s mb) ls.length ^ 2 *
-      (compression1 (bf.P l 0).Ψ.D ^ 2 + compression1 (bf.P l 1).Ψ.D ^ 2) := by positivity
-  have h40 : (40 : ℝ) ≤ Real.exp (4 * X ^ 2) := by
-    have h1 : (40 : ℝ) ≤ Real.exp 1 ^ 4 :=
-      le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) (by linarith [Real.exp_one_gt_d9] :
-        (2.7 : ℝ) ≤ Real.exp 1) 4)
-    rw [← Real.exp_nat_mul] at h1
-    refine h1.trans (Real.exp_le_exp.mpr ?_)
-    push_cast; nlinarith only [hX1]
-  have hexp : E1 ^ 2 * E4 * Real.exp (4 * X ^ 2) =
-      Real.exp ((6144 * (cc + 1) * (1024 * (cc + 1) + cc + 7) + 4) * X ^ 2) := by
-    simp only [E1, E4]
-    rw [← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add, hK1]
-    congr 1; push_cast; ring
-  calc 2 * ((1 + τ * N * A.colBudget ^ 2) * (5 * c * compression1 (bf.mainTree fp.Mc s mb) ^ 2) *
-        compressionC (bf.mainTree fp.Mc s mb) ls.length ^ 2 *
-          (compression1 (bf.P l 0).Ψ.D ^ 2 + compression1 (bf.P l 1).Ψ.D ^ 2))
-      = 2 * (((1 + τ * N * A.colBudget ^ 2) *
-          (5 * c * compression1 (bf.mainTree fp.Mc s mb) ^ 2)) *
-        (compressionC (bf.mainTree fp.Mc s mb) ls.length ^ 2 *
-          (compression1 (bf.P l 0).Ψ.D ^ 2 + compression1 (bf.P l 1).Ψ.D ^ 2))) := by ring
-    _ ≤ 2 * ((2 * (5 * c * E1 ^ 2)) * (2 * E4)) := by gcongr
-    _ = c * (E1 ^ 2 * E4 * 40) := by ring
-    _ ≤ c * (E1 ^ 2 * E4 * Real.exp (4 * X ^ 2)) := by gcongr
-    _ = _ := by rw [hexp, hX]
 
 end ActiveSetup.BasicFamilies.FamParams
 
@@ -3489,83 +2827,83 @@ theorem group_event_rows_schedule (S : ModeSchedule) {Cj CA CT CK : ℕ} {δs W 
     ∑ e ∈ Ms.events S (hV.six_le_A0 hCA hd2 hD hB) (S.sideParams δs) Bs cells,
         ‖(Submodule.span ℂ ((Ms.cellMode e.2.1) '' (e.2.2 : Set Ms.Md))).starProjection F‖ ^ 2 ≤
       6 * (⌊180 * S.dmax * Real.log (2 * S.Dm) / δs⌋₊ + 1) * ‖F‖ ^ 2 := by
-  have hA := hV.six_le_A0 hCA hd2 hD hB
+  have! hA := hV.six_le_A0 hCA hd2 hD hB
   set SP := S.sideParams δs
   set ev := Ms.events S hA SP Bs cells
   set L := ⌊180 * S.dmax * Real.log (2 * S.Dm) / δs⌋₊
-  have hD1 : (1 : ℝ) ≤ S.Dstar := by linarith
-  have hDp : 0 < S.Dstar := by linarith
+  have! hD1 : (1 : ℝ) ≤ S.Dstar := by linarith
+  have! hDp : 0 < S.Dstar := by linarith
   -- the block length is positive
   obtain ⟨κ, hκ⟩ := hV.K_dyadic
-  have hK1 : 1 ≤ S.K := by rw [hκ]; exact Nat.one_le_two_pow
+  have! hK1 : 1 ≤ S.K := by rw [hκ]; exact Nat.one_le_two_pow
   -- the numerical side conditions of lem:mode-rows
-  have hΞ : 0 < S.Ξ := pow_pos hDp 1000
-  have hΛ8 : 8 * Ms.Λ ≤ S.Ξ := by
-    have h1 : 8 * S.Dstar ≤ S.Dstar ^ 1000 := by
-      have h4 : S.Dstar ^ 4 ≤ S.Dstar ^ 1000 := pow_le_pow_right₀ hD1 (by norm_num)
-      have h16 : (16 : ℝ) ≤ S.Dstar ^ 4 :=
+  have! hΞ : 0 < S.Ξ := pow_pos hDp 1000
+  have! hΛ8 : 8 * Ms.Λ ≤ S.Ξ := by
+    have! h1 : 8 * S.Dstar ≤ S.Dstar ^ 1000 := by
+      have! h4 : S.Dstar ^ 4 ≤ S.Dstar ^ 1000 := pow_le_pow_right₀ hD1 (by norm_num)
+      have! h16 : (16 : ℝ) ≤ S.Dstar ^ 4 :=
         le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hD 4)
-      have h3 : 8 * S.Dstar ≤ S.Dstar ^ 4 := by
+      have! h3 : 8 * S.Dstar ≤ S.Dstar ^ 4 := by
         have : S.Dstar ^ 4 = S.Dstar * S.Dstar ^ 3 := by ring
-        have h8 : (8 : ℝ) ≤ S.Dstar ^ 3 :=
+        have! h8 : (8 : ℝ) ≤ S.Dstar ^ 3 :=
           le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hD 3)
         nlinarith only [hD, h8]
       linarith
     have : 8 * Ms.Λ ≤ 8 * S.Dstar := by linarith
     exact this.trans h1
-  have hQ0 : 0 < S.Q0 := by omega
-  have hbox : (S.Q0 : ℝ) * 2 ^ (Kf + 1) ≤ S.Eh 0 := by
-    have hBA : S.Bstar ≤ S.A0 := by
-      have hb := hV.base_le_A0 hCA hd2 hD hB
-      have hC := hV.two_le_Cstar hd2 hD
-      have h6 : (1 : ℝ) ≤ 6 ^ S.Rht := one_le_pow₀ (by norm_num)
-      have h1 : 1 ≤ S.Cstar * 6 ^ S.Rht := one_le_mul_of_one_le_of_one_le (by linarith) h6
-      have h2 : S.Bstar ≤ S.Cstar * 6 ^ S.Rht * S.Bstar :=
+  have! hQ0 : 0 < S.Q0 := by omega
+  have! hbox : (S.Q0 : ℝ) * 2 ^ (Kf + 1) ≤ S.Eh 0 := by
+    have! hBA : S.Bstar ≤ S.A0 := by
+      have! hb := hV.base_le_A0 hCA hd2 hD hB
+      have! hC := hV.two_le_Cstar hd2 hD
+      have! h6 : (1 : ℝ) ≤ 6 ^ S.Rht := one_le_pow₀ (by norm_num)
+      have! h1 : 1 ≤ S.Cstar * 6 ^ S.Rht := one_le_mul_of_one_le_of_one_le (by linarith) h6
+      have! h2 : S.Bstar ≤ S.Cstar * 6 ^ S.Rht * S.Bstar :=
         le_mul_of_one_le_left (by linarith) h1
-      have h3 : S.Cstar * 6 ^ S.Rht * S.Bstar ≤ S.Cstar * 6 ^ S.Rht * S.Bstar * S.Dstar :=
+      have! h3 : S.Cstar * 6 ^ S.Rht * S.Bstar ≤ S.Cstar * 6 ^ S.Rht * S.Bstar * S.Dstar :=
         le_mul_of_one_le_right (by positivity) hD1
       linarith
-    have hE0 : S.Eh 0 = S.A0 := by unfold ModeSchedule.Eh; ring
+    have! hE0 : S.Eh 0 = S.A0 := by unfold ModeSchedule.Eh; ring
     rw [hE0]; linarith
-  have hε : 0 < S.Dstar⁻¹ := inv_pos.mpr hDp
-  have hpt2 : ∀ y, ((Ms.ptSet y).card : ℝ) ≤ S.Dstar⁻¹ * S.Dstar ^ 2 := fun y => by
+  have! hε : 0 < S.Dstar⁻¹ := inv_pos.mpr hDp
+  have! hpt2 : ∀ y, ((Ms.ptSet y).card : ℝ) ≤ S.Dstar⁻¹ * S.Dstar ^ 2 := fun y => by
     rw [sq, ← mul_assoc, inv_mul_cancel₀ hDp.ne', one_mul]; exact hpt y
-  have hη : pairConst Ms.zc.dim Ms.δc S.Ξ Kf * S.Dstar ^ 3 ≤ 1 := by
-    have h := S.pairConst_mul_le hD hDg hKf
-    have h0 := pairConst_nonneg Ms.zc.dim hδ hΞ Kf
-    have h3 : S.Dstar ^ 3 ≤ S.Dstar ^ 200 := pow_le_pow_right₀ hD1 (by norm_num)
+  have! hη : pairConst Ms.zc.dim Ms.δc S.Ξ Kf * S.Dstar ^ 3 ≤ 1 := by
+    have! h := S.pairConst_mul_le hD hDg hKf
+    have! h0 := pairConst_nonneg Ms.zc.dim hδ hΞ Kf
+    have! h3 : S.Dstar ^ 3 ≤ S.Dstar ^ 200 := pow_le_pow_right₀ hD1 (by norm_num)
     exact (mul_le_mul_of_nonneg_left h3 h0).trans h
   -- each class of blocks
-  have hclass : ∀ i : Fin 3, ∑ e ∈ ev.filter (fun e => blockClass R₀ S.K e.1 = i),
+  have! hclass : ∀ i : Fin 3, ∑ e ∈ ev.filter (fun e => blockClass R₀ S.K e.1 = i),
       ‖(Submodule.span ℂ ((Ms.cellMode e.2.1) '' (e.2.2 : Set Ms.Md))).starProjection F‖ ^ 2 ≤
         (L + 1) * (2 * ‖F‖ ^ 2) := by
     intro i
     set s := ev.filter (fun e => blockClass R₀ S.K e.1 = i)
-    have hmem : ∀ e ∈ s, e.1 ∈ Bs ∧ e.2.1 ∈ cells e.1 ∧
+    have! hmem : ∀ e ∈ s, e.1 ∈ Bs ∧ e.2.1 ∈ cells e.1 ∧
         e.2.2 ∈ Ms.sideEvents S hA SP e.1 e.2.1 ∧ blockClass R₀ S.K e.1 = i := by
       intro e he
       obtain ⟨he1, he2⟩ := Finset.mem_filter.mp he
       exact ⟨(Ms.mem_events S hA SP he1).1, (Ms.mem_events S hA SP he1).2.1,
         (Ms.mem_events S hA SP he1).2.2, he2⟩
-    have hrows := Ms.class_rows S hA SP s (fun e he => (hmem e he).2.2.1)
+    have! hrows := Ms.class_rows S hA SP s (fun e he => (hmem e he).2.2.1)
       (fun e he => hdepth e.1 (hmem e he).1 e.2.1 (hmem e he).2.1) (L := L) ?_ hδ hΛ8 hΞ hQ0 Kf
       hbox hε hεw (by linarith) (fun y => hpt y) hpt2 (inst := fun e => inst e.2.1 e.2.2) F
     · refine hrows.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
-      have hF := sq_nonneg ‖F‖
+      have! hF := sq_nonneg ‖F‖
       nlinarith only [hη]
     -- the chain length of the class (`eq:bad-density`)
     intro k e hc
-    have hb := Ms.chain_length_schedule S hV hCj hCA hδs hδ1 hd2 hD hB hQ hDm hW hdim hM1 hMD
+    have! hb := Ms.chain_length_schedule S hV hCj hCA hδs hδ1 hd2 hD hB hQ hDm hW hdim hM1 hMD
       hM R₀ s (fun e he => (hmem e he).2.2.1)
       (fun e he => hdepth e.1 (hmem e he).1 e.2.1 (hmem e he).2.1)
       (fun e he => hgrid e.1 (hmem e he).1)
       (fun e he e' he' hlt => blockClass_sep hK1 (hgrid e.1 (hmem e he).1)
         (hgrid e'.1 (hmem e' he').1) (((hmem e he).2.2.2).trans ((hmem e' he').2.2.2).symm)
         hlt) hc
-    have hk : (k : ℝ) ≤ 180 * S.dmax * Real.log (2 * S.Dm) / δs := by
+    have! hk : (k : ℝ) ≤ 180 * S.dmax * Real.log (2 * S.Dm) / δs := by
       push_cast at hb; linarith
     exact Nat.le_floor hk
-  have hsplit : ∑ e ∈ ev, ‖(Submodule.span ℂ ((Ms.cellMode e.2.1) ''
+  have! hsplit : ∑ e ∈ ev, ‖(Submodule.span ℂ ((Ms.cellMode e.2.1) ''
       (e.2.2 : Set Ms.Md))).starProjection F‖ ^ 2 =
       ∑ i : Fin 3, ∑ e ∈ ev.filter (fun e => blockClass R₀ S.K e.1 = i), ‖(Submodule.span ℂ
         ((Ms.cellMode e.2.1) '' (e.2.2 : Set Ms.Md))).starProjection F‖ ^ 2 :=
@@ -3778,31 +3116,31 @@ theorem ModeSystem.side_errors_negligible (S : ModeSchedule) {Cj CA CT CK : ℕ}
         (Ms G).eventErr (S.withQ0 (q G)) Kf S.Dstar⁻¹ b J E (c G b J) ^ 2) * S.Dstar ^ 396 ≤
       3 * (⌊180 * S.dmax * Real.log (2 * S.Dm) / δs⌋₊ + 1) * Bc *
         dyadicGridLength Gd R.1 := by
-  have hA := hV.six_le_A0 hCA hd2 hD hB
+  have! hA := hV.six_le_A0 hCA hd2 hD hB
   set SP := S.sideParams δs
   set L := ⌊180 * S.dmax * Real.log (2 * S.Dm) / δs⌋₊
-  have hDp : 0 < S.Dstar := by linarith
-  have hD1 : (1 : ℝ) ≤ S.Dstar := by linarith
-  have hΞ : 0 < S.Ξ := pow_pos hDp 1000
+  have! hDp : 0 < S.Dstar := by linarith
+  have! hD1 : (1 : ℝ) ≤ S.Dstar := by linarith
+  have! hΞ : 0 < S.Ξ := pow_pos hDp 1000
   -- the error of one event
-  have hone : ∀ G, ∀ b ∈ Bs G, ∀ J ∈ cells G b, ∀ E ∈ (Ms G).sideEvents (S.withQ0 (q G)) hA SP b J,
+  have! hone : ∀ G, ∀ b ∈ Bs G, ∀ J ∈ cells G b, ∀ E ∈ (Ms G).sideEvents (S.withQ0 (q G)) hA SP b J,
       (Ms G).eventErr (S.withQ0 (q G)) Kf S.Dstar⁻¹ b J E (c G b J) ^ 2 * S.Dstar ^ 397 ≤
         Bc * dyadicGridLength Gd J.1 := by
     intro G b hb J hJ E hE
-    have hJu : b - 4 * S.K ≤ J.1 := by rw [hdepth G b hb J hJ]; omega
-    have h := (Ms G).eventErr_sq_le (S.withQ0 (q G)) Kf (inv_pos.mpr hDp) b J E
+    have! hJu : b - 4 * S.K ≤ J.1 := by rw [hdepth G b hb J hJ]; omega
+    have! h := (Ms G).eventErr_sq_le (S.withQ0 (q G)) Kf (inv_pos.mpr hDp) b J E
       ((Ms G).sideEvents_subset_alive (S.withQ0 (q G)) hA SP hE) (c G b J) (halive G _) (hc G b hb
           J hJ)
-    have hP := S.pairConst_mul_le hD (hDg G) (hKf G)
-    have hP0 := pairConst_nonneg (Ms G).zc.dim (hδc G) hΞ Kf
+    have! hP := S.pairConst_mul_le hD (hDg G) (hKf G)
+    have! hP0 := pairConst_nonneg (Ms G).zc.dim (hδc G) hΞ Kf
     set P := pairConst (Ms G).zc.dim (Ms G).δc S.Ξ Kf
-    have hr := dyadicGridLength_pos Gd J.1
+    have! hr := dyadicGridLength_pos Gd J.1
     -- `P² D² B / D⁻¹ · D^397 = (P D^200)² B ≤ B`
-    have e : P ^ 2 * dyadicGridLength Gd J.1 * S.Dstar ^ 2 * Bc / S.Dstar⁻¹ * S.Dstar ^ 397 =
+    have! e : P ^ 2 * dyadicGridLength Gd J.1 * S.Dstar ^ 2 * Bc / S.Dstar⁻¹ * S.Dstar ^ 397 =
         (P * S.Dstar ^ 200) ^ 2 * (Bc * dyadicGridLength Gd J.1) := by
       rw [div_inv_eq_mul]
       ring
-    have hP2 : (P * S.Dstar ^ 200) ^ 2 ≤ 1 := by
+    have! hP2 : (P * S.Dstar ^ 200) ^ 2 ≤ 1 := by
       have : 0 ≤ P * S.Dstar ^ 200 := mul_nonneg hP0 (pow_nonneg hDp.le _)
       nlinarith only [hP, this]
     calc (Ms G).eventErr (S.withQ0 (q G)) Kf S.Dstar⁻¹ b J E (c G b J) ^ 2 * S.Dstar ^ 397 ≤
@@ -3814,10 +3152,10 @@ theorem ModeSystem.side_errors_negligible (S : ModeSchedule) {Cj CA CT CK : ℕ}
       _ = _ := one_mul _
   refine ⟨hone, ?_⟩
   -- the events through a point, across the groups (path budget)
-  have hcount : ∀ y, ∑ G, (((Ms G).events (S.withQ0 (q G)) hA SP (Bs G) (cells G)).filter
+  have! hcount : ∀ y, ∑ G, (((Ms G).events (S.withQ0 (q G)) hA SP (Bs G) (cells G)).filter
       fun e => y ∈ (Ms G).evCell e).card ≤ 3 * (L + 1) * ⌊S.Dstar⌋₊ := by
     intro y
-    have hfl : ∑ G, ((Ms G).ptSet y).card ≤ ⌊S.Dstar⌋₊ :=
+    have! hfl : ∑ G, ((Ms G).ptSet y).card ≤ ⌊S.Dstar⌋₊ :=
       Nat.le_floor (by exact_mod_cast hpath y)
     calc ∑ G, (((Ms G).events (S.withQ0 (q G)) hA SP (Bs G) (cells G)).filter
           fun e => y ∈ (Ms G).evCell e).card ≤
@@ -3828,7 +3166,7 @@ theorem ModeSystem.side_errors_negligible (S : ModeSchedule) {Cj CA CT CK : ℕ}
             (Bs G) (cells G) (hdepth G) (hgrid G) y
       _ = 3 * (L + 1) * ∑ G, ((Ms G).ptSet y).card := (Finset.mul_sum _ _ _).symm
       _ ≤ 3 * (L + 1) * ⌊S.Dstar⌋₊ := Nat.mul_le_mul_left _ hfl
-  have hpack := sum_sum_measureReal_le_of_count Finset.univ
+  have! hpack := sum_sum_measureReal_le_of_count Finset.univ
     (fun G => (Ms G).events (S.withQ0 (q G)) hA SP (Bs G) (cells G)) (fun G (e : (Ms G).Event) =>
         (Ms G).evCell e)
     (fun G e => dyadicGridCell_measurable Gd _ _) (R := dyadicGridCell Gd R.1 R.2)
@@ -3837,7 +3175,7 @@ theorem ModeSystem.side_errors_negligible (S : ModeSchedule) {Cj CA CT CK : ℕ}
   swap
   · obtain ⟨h1, h2, -⟩ := (Ms G).mem_events (S.withQ0 (q G)) hA SP he
     exact hcR G e.1 h1 e.2.1 h2
-  have hvol : ∀ G (e : (Ms G).Event), volume.real ((Ms G).evCell e) =
+  have! hvol : ∀ G (e : (Ms G).Event), volume.real ((Ms G).evCell e) =
       dyadicGridLength Gd e.2.1.1 := fun G e => by
     rw [ModeSystem.evCell, measureReal_def, dyadicGridCell_volume,
       ENNReal.toReal_ofReal (dyadicGridLength_pos Gd _).le]
@@ -3852,7 +3190,7 @@ theorem ModeSystem.side_errors_negligible (S : ModeSchedule) {Cj CA CT CK : ℕ}
   rw [hsum]
   set X := ∑ G, ∑ e ∈ (Ms G).events (S.withQ0 (q G)) hA SP (Bs G) (cells G),
     (Ms G).eventErr (S.withQ0 (q G)) Kf S.Dstar⁻¹ e.1 e.2.1 e.2.2 (c G e.1 e.2.1) ^ 2
-  have h1 : X * S.Dstar ^ 397 ≤ Bc * ∑ G, ∑ e ∈ (Ms G).events (S.withQ0 (q G)) hA SP (Bs G)
+  have! h1 : X * S.Dstar ^ 397 ≤ Bc * ∑ G, ∑ e ∈ (Ms G).events (S.withQ0 (q G)) hA SP (Bs G)
       (cells G),
       volume.real ((Ms G).evCell e) := by
     simp only [X, Finset.sum_mul, Finset.mul_sum]
@@ -3860,12 +3198,12 @@ theorem ModeSystem.side_errors_negligible (S : ModeSchedule) {Cj CA CT CK : ℕ}
     obtain ⟨h1, h2, h3⟩ := (Ms G).mem_events (S.withQ0 (q G)) hA SP he
     rw [hvol]
     exact hone G e.1 h1 e.2.1 h2 e.2.2 h3
-  have hN : ((3 * (L + 1) * ⌊S.Dstar⌋₊ : ℕ) : ℝ) ≤ 3 * (L + 1) * S.Dstar := by
+  have! hN : ((3 * (L + 1) * ⌊S.Dstar⌋₊ : ℕ) : ℝ) ≤ 3 * (L + 1) * S.Dstar := by
     push_cast
     exact mul_le_mul_of_nonneg_left (Nat.floor_le hDp.le) (by positivity)
-  have hR := dyadicGridLength_pos Gd R.1
+  have! hR := dyadicGridLength_pos Gd R.1
   rw [measureReal_def, dyadicGridCell_volume, ENNReal.toReal_ofReal hR.le] at hpack
-  have h2 : X * S.Dstar ^ 396 * S.Dstar ≤
+  have! h2 : X * S.Dstar ^ 396 * S.Dstar ≤
       3 * (L + 1) * Bc * dyadicGridLength Gd R.1 * S.Dstar := by
     calc X * S.Dstar ^ 396 * S.Dstar = X * S.Dstar ^ 397 := by ring
       _ ≤ Bc * (((3 * (L + 1) * ⌊S.Dstar⌋₊ : ℕ) : ℝ) * dyadicGridLength Gd R.1) :=
@@ -3927,26 +3265,26 @@ theorem lift_composition_finset (l : Fin 4) (s : List (CatCol bf.Vtx))
   obtain ⟨u', hu'd⟩ : ∃ u' : {G // (T G).Nonempty} → {e // e ∈ Tall} → ℤ × ℤ,
       ∀ G e, u' G e = if e.1 ∈ T G.1 then u G.1 e.1 else u G.1 (e₀ G) := ⟨_, fun _ _ => rfl⟩
   -- sums over the padded rows
-  have hpad : ∀ (G : {G // (T G).Nonempty}) (f : ρ → ℝ),
+  have! hpad : ∀ (G : {G // (T G).Nonempty}) (f : ρ → ℝ),
       ∑ e : {e // e ∈ Tall}, (if e.1 ∈ T G.1 then f e.1 else 0) = ∑ e ∈ T G.1, f e := by
     intro G f
     rw [Finset.sum_coe_sort Tall (fun e => if e ∈ T G.1 then f e else 0), ← Finset.sum_filter,
       Finset.filter_mem_eq_inter, Finset.inter_eq_right.mpr (hTall G.1)]
-  have hP' : ∀ G x, ∑ e, ‖P' G e x‖ ^ 2 ≤ c * ‖x‖ ^ 2 := by
+  have! hP' : ∀ G x, ∑ e, ‖P' G e x‖ ^ 2 ≤ c * ‖x‖ ^ 2 := by
     intro G x
-    have h1 : ∀ e, ‖P' G e x‖ ^ 2 = if e.1 ∈ T G.1 then ‖P G.1 e.1 x‖ ^ 2 else 0 := by
+    have! h1 : ∀ e, ‖P' G e x‖ ^ 2 = if e.1 ∈ T G.1 then ‖P G.1 e.1 x‖ ^ 2 else 0 := by
       intro e
       rw [hP'd]
       split_ifs <;> simp
     rw [Finset.sum_congr rfl fun e _ => h1 e]
     exact (hpad G fun e => ‖P G.1 e x‖ ^ 2).trans_le (hP G.1 x)
-  have hu' : ∀ G e, u' G e ∈ A.cells := by
+  have! hu' : ∀ G e, u' G e ∈ A.cells := by
     intro G e
     rw [hu'd]
     split_ifs with h
     · exact hu G.1 e.1 h
     · exact hu G.1 (e₀ G) (he₀ G)
-  have hloc' : ∀ G e, (P' G e).comp (columnL2Restriction
+  have! hloc' : ∀ G e, (P' G e).comp (columnL2Restriction
       (dyadicGridCell A.G (u' G e).1 (u' G e).2)
       (dyadicGridCell_measurable A.G (u' G e).1 (u' G e).2)) = P' G e := by
     intro G e
@@ -3954,13 +3292,13 @@ theorem lift_composition_finset (l : Fin 4) (s : List (CatCol bf.Vtx))
     split_ifs with h
     · exact hloc G.1 e.1 h
     · exact ContinuousLinearMap.zero_comp _
-  have hcert' : ∀ G e, fp.Cert k (grp G.1) (u' G e) := by
+  have! hcert' : ∀ G e, fp.Cert k (grp G.1) (u' G e) := by
     intro G e
     rw [hu'd]
     split_ifs with h
     · exact hcert G.1 e.1 h
     · exact hcert G.1 (e₀ G) (he₀ G)
-  have hN' : ∀ y, ((Finset.univ : Finset ({G // (T G).Nonempty} × (bf.Lab ⊕ Fin fp.Mc))).filter
+  have! hN' : ∀ y, ((Finset.univ : Finset ({G // (T G).Nonempty} × (bf.Lab ⊕ Fin fp.Mc))).filter
       fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' (grp q.1.1) I) ∧
         ∃ p : Fin fp.P, y ∈ dyadicGridCell A.G I.1 I.2 ∧
         q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) s I (fp.brank j)
@@ -3972,14 +3310,14 @@ theorem lift_composition_finset (l : Fin 4) (s : List (CatCol bf.Vtx))
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hq⟩
     · obtain ⟨h1, h2⟩ := Prod.ext_iff.mp h
       exact Prod.ext (Subtype.ext h1) h2
-  have h := fp.lift_composition_global l s hT htag d mb hne (fun G => grp G.1)
+  have! h := fp.lift_composition_global l s hT htag d mb hne (fun G => grp G.1)
     (fun a b h => Subtype.ext (hgrp h)) k j hPH ls (fun G => Md G.1) (fun G => L G.1)
     (fun G => F G.1) P' hc hP' u' hu' hloc' hcert' hroot hτ hτ1 hHed (N := N) ?_
   swap
   · convert hN' using 0
   refine le_trans (le_of_eq ?_) h
   -- unpad the rows
-  have h2 : ∀ (G : {G // (T G).Nonempty}) (e : {e // e ∈ Tall}),
+  have! h2 : ∀ (G : {G // (T G).Nonempty}) (e : {e // e ∈ Tall}),
       ‖P' G e ((L G.1).op (fp.basicOut l s mb (grp G.1) j ls (u' G e).1))‖ ^ 2 =
         if e.1 ∈ T G.1 then
           ‖P G.1 e.1 ((L G.1).op (fp.basicOut l s mb (grp G.1) j ls (u G.1 e.1).1))‖ ^ 2
@@ -3991,14 +3329,13 @@ theorem lift_composition_finset (l : Fin 4) (s : List (CatCol bf.Vtx))
     (Finset.sum_congr rfl fun e _ => h2 G e).trans (hpad G fun e =>
     ‖P G.1 e ((L G.1).op (fp.basicOut l s mb (grp G.1) j ls (u G.1 e).1))‖ ^ 2)]
   -- drop the groups without rows
-  have h3 : ∑ G, ∑ e ∈ T G, ‖P G e ((L G).op (fp.basicOut l s mb (grp G) j ls (u G e).1))‖ ^ 2 =
+  have! h3 : ∑ G, ∑ e ∈ T G, ‖P G e ((L G).op (fp.basicOut l s mb (grp G) j ls (u G e).1))‖ ^ 2 =
       ∑ G ∈ Finset.univ.filter (fun G => (T G).Nonempty),
         ∑ e ∈ T G, ‖P G e ((L G).op (fp.basicOut l s mb (grp G) j ls (u G e).1))‖ ^ 2 := by
     refine (Finset.sum_filter_of_ne fun G _ hG => ?_).symm
     by_contra hne'
     exact hG (by rw [Finset.not_nonempty_iff_eq_empty.mp hne', Finset.sum_empty])
   rw [h3, Finset.sum_subtype (p := fun G => (T G).Nonempty) _ (fun G => by simp)]
-
 
 open Classical in
 /-- `lift_composition_finset` for rows indexed by finite sets `T_G` of types `ρ_G` depending on
@@ -4233,10 +3570,10 @@ theorem frozen_coeffs (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget
       Ms.frozenEval S b J β = columnL2Restriction (dyadicGridCell A.G J.1 J.2)
         (dyadicGridCell_measurable A.G J.1 J.2) (L.op (fp.frozenZ l s mb G j ls (b - 4 * S.K))) ∧
       ∑ m ∈ Ms.alive (ancAt A.G J (b - 4 * S.K)), ‖β m‖ ^ 2 ≤ 4 * Dst ^ 2 * CF := by
-  have hK0 : (0 : ℤ) ≤ S.K := Nat.cast_nonneg _
-  have hstar0 : 0 < fp.modeStar D dB H δc N k :=
+  have! hK0 : (0 : ℤ) ≤ S.K := Nat.cast_nonneg _
+  have! hstar0 : 0 < fp.modeStar D dB H δc N k :=
     (Real.exp_pos k).trans_le (fp.le_modeStar D dB k hHed hH hδc hN0 hex.g_nonneg hj).1
-  have hDst0 : 0 ≤ Dst := hstar0.le.trans hstar
+  have! hDst0 : 0 ≤ Dst := hstar0.le.trans hstar
   rcases lt_or_ge (b - 4 * S.K) A.R.1 with hbR | hbR
   · -- before the attempt the frozen output vanishes
     refine ⟨0, ?_, ?_⟩
@@ -4251,15 +3588,15 @@ theorem frozen_coeffs (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget
   -- the decision cell `u_b` is active
   obtain ⟨hJU, hUc, -⟩ := fp.retained_decision hanc hJ hbR
   set U := ancAt A.G J (b - 4 * S.K) with hUdef
-  have hU1 : U.1 = b - 4 * S.K := rfl
-  have hUp : U ∈ ((bf.mainBase fp.Mc s mb).partition (b - 4 * S.K)).cells := by
+  have! hU1 : U.1 = b - 4 * S.K := rfl
+  have! hUp : U ∈ ((bf.mainBase fp.Mc s mb).partition (b - 4 * S.K)).cells := by
     have := bf.mem_partition_mainBase fp.Mc s mb hUc
     rwa [hU1] at this
   obtain ⟨β, hrep, hsupp, hsum⟩ := fp.frozenLift_retained D dB k hHed hH hδc hN0 l s mb G hj ls d
     hex.g_nonneg L Ms.wave hex.εP_eq hex.syn hex.coef Ms.cellOf hex.first hex.ind hN hJ hUp hJU
   refine ⟨β, ?_, ?_⟩
   · -- the frozen evaluation is the restriction of the frozen lift
-    have hX : ∀ᵐ y ∂volume, y ∈ dyadicGridCell A.G J.1 J.2 →
+    have! hX : ∀ᵐ y ∂volume, y ∈ dyadicGridCell A.G J.1 J.2 →
         (fp.frozenLift L l s mb G j ls b S.K : ℝ → ColumnHilbert Ms.Md) y =
           ∑ m, β m • augmentedMode (fun m => Ms.wave m y) Ms.L.εM m := by
       filter_upwards [hrep] with y hy hyJ
@@ -4274,33 +3611,33 @@ theorem frozen_coeffs (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget
       columnL2Restriction_comp_of_subset]
     exact fun y hy => Set.mem_iUnion₂.mpr ⟨J, hJ, hy⟩
   · -- the coefficient bound on the normalized decision cell
-    have hz : fp.frozenZ l s mb G j ls (b - 4 * S.K) = fp.basicOut l s mb G j ls U.1 := by
+    have! hz : fp.frozenZ l s mb G j ls (b - 4 * S.K) = fp.basicOut l s mb G j ls U.1 := by
       simp [frozenZ, not_lt.mpr hbR, hU1]
     rw [hz] at hsum
-    have hr := dyadicGridLength_pos A.G U.1
-    have hsq : 0 < Real.sqrt (dyadicGridLength A.G U.1) := Real.sqrt_pos.mpr hr
-    have hZ := fp.norm_basicOut_cell_le l s mb G j ls hUc
-    have h0 := hnorm 0 U hUc
-    have h1 := hnorm 1 U hUc
+    have! hr := dyadicGridLength_pos A.G U.1
+    have! hsq : 0 < Real.sqrt (dyadicGridLength A.G U.1) := Real.sqrt_pos.mpr hr
+    have! hZ := fp.norm_basicOut_cell_le l s mb G j ls hUc
+    have! h0 := hnorm 0 U hUc
+    have! h1 := hnorm 1 U hUc
     -- each family input is at most `√(C_F |U|)` on `U`
-    have hfam : ∀ x : ℝ, x ^ 2 ≤ CF * dyadicGridLength A.G U.1 →
+    have! hfam : ∀ x : ℝ, x ^ 2 ≤ CF * dyadicGridLength A.G U.1 →
         x ≤ Real.sqrt CF * Real.sqrt (dyadicGridLength A.G U.1) := fun x hx2 => by
       rw [← Real.sqrt_mul hCF]
       exact Real.le_sqrt_of_sq_le hx2
-    have hratio : ‖columnL2Restriction (dyadicGridCell A.G U.1 U.2)
+    have! hratio : ‖columnL2Restriction (dyadicGridCell A.G U.1 U.2)
         (dyadicGridCell_measurable A.G U.1 U.2) (fp.basicOut l s mb G j ls U.1)‖ /
           Real.sqrt (dyadicGridLength A.G U.1) ≤ 2 * Real.sqrt CF := by
       rw [div_le_iff₀ hsq]
       have := hfam _ h0
       have := hfam _ h1
       linarith
-    have hsum' : ∑ m, ‖β m‖ ≤ Dst * (2 * Real.sqrt CF) :=
+    have! hsum' : ∑ m, ‖β m‖ ≤ Dst * (2 * Real.sqrt CF) :=
       hsum.trans (mul_le_mul hstar hratio (div_nonneg (norm_nonneg _) hsq.le) hDst0)
-    have hsub : ∑ m ∈ Ms.alive U, ‖β m‖ ^ 2 ≤ (∑ m, ‖β m‖) ^ 2 := by
+    have! hsub : ∑ m ∈ Ms.alive U, ‖β m‖ ^ 2 ≤ (∑ m, ‖β m‖) ^ 2 := by
       refine (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
         fun m _ _ => sq_nonneg _).trans ?_
       exact Finset.sum_sq_le_sq_sum_of_nonneg fun m _ => norm_nonneg _
-    have hsum0 : 0 ≤ ∑ m, ‖β m‖ := Finset.sum_nonneg fun m _ => norm_nonneg _
+    have! hsum0 : 0 ≤ ∑ m, ‖β m‖ := Finset.sum_nonneg fun m _ => norm_nonneg _
     calc ∑ m ∈ Ms.alive U, ‖β m‖ ^ 2 ≤ (∑ m, ‖β m‖) ^ 2 := hsub
       _ ≤ (Dst * (2 * Real.sqrt CF)) ^ 2 := pow_le_pow_left₀ hsum0 hsum' 2
       _ = 4 * Dst ^ 2 * CF := by rw [mul_pow, mul_pow, Real.sq_sqrt hCF]; ring
@@ -4409,13 +3746,13 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
           (Real.exp ((6144 * (cc + 1) * (1024 * (cc + 1) + cc + 7) + 4) *
               (1 + Real.log (2 * kq)) ^ 2) + 2 * CF / S.Dstar ^ 394) *
           dyadicGridLength A.G A.R.1 := by
-  have hA := hV.six_le_A0 hCA hd2 hD hB
-  have hK0 : (0 : ℤ) ≤ S.K := Nat.cast_nonneg _
-  have hDp : 0 < S.Dstar := by linarith
-  have hD1 : (1 : ℝ) ≤ S.Dstar := by linarith
-  have hR0 : 0 < dyadicGridLength A.G A.R.1 := dyadicGridLength_pos A.G A.R.1
+  have! hA := hV.six_le_A0 hCA hd2 hD hB
+  have! hK0 : (0 : ℤ) ≤ S.K := Nat.cast_nonneg _
+  have! hDp : 0 < S.Dstar := by linarith
+  have! hD1 : (1 : ℝ) ≤ S.Dstar := by linarith
+  have! hR0 : 0 < dyadicGridLength A.G A.R.1 := dyadicGridLength_pos A.G A.R.1
   -- the frozen coefficients
-  have hcex : ∀ G (b : ℤ) (J : ℤ × ℤ), ∃ β : (Ms G).Md → ℂ, J ∈ fp.retainedV (grp G) b S.K →
+  have! hcex : ∀ G (b : ℤ) (J : ℤ × ℤ), ∃ β : (Ms G).Md → ℂ, J ∈ fp.retainedV (grp G) b S.K →
       (Ms G).frozenEval (S.withQ0 (q G)) b J β = columnL2Restriction (dyadicGridCell A.G J.1 J.2)
           (dyadicGridCell_measurable A.G J.1 J.2)
           ((L G).op (fp.frozenZ l s mb (grp G) j ls (b - 4 * S.K))) ∧
@@ -4430,56 +3767,56 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
   choose c hc using hcex
   refine ⟨c, fun G b _ J hJ => (hc G b J hJ).1, fun G b _ J hJ => (hc G b J hJ).2, ?_⟩
   -- the span projections of the events
-  have inst : ∀ G (J : ℤ × ℤ) (E : Finset (Ms G).Md),
+  have! inst : ∀ G (J : ℤ × ℤ) (E : Finset (Ms G).Md),
       (Submodule.span ℂ (((Ms G).cellMode J) '' (E : Set (Ms G).Md))).HasOrthogonalProjection :=
     fun G J E => by
       have : FiniteDimensional ℂ
           (Submodule.span ℂ (((Ms G).cellMode J) '' (E : Set (Ms G).Md))) :=
         FiniteDimensional.span_of_finite ℂ (E.finite_toSet.image _)
       infer_instance
-  have hdepth : ∀ G, ∀ b ∈ Bs, ∀ J ∈ fp.retainedV (grp G) b S.K, J.1 = b - 2 * S.K :=
+  have! hdepth : ∀ G, ∀ b ∈ Bs, ∀ J ∈ fp.retainedV (grp G) b S.K, J.1 = b - 2 * S.K :=
     fun G b _ J hJ => ((fp.mem_retainedV).mp hJ).2.1
   -- the numerical side conditions of lem:mode-rows at the schedule
-  have hΞ : 0 < S.Ξ := pow_pos hDp 1000
-  have hΛ8 : ∀ G, 8 * (Ms G).Λ ≤ S.Ξ := by
+  have! hΞ : 0 < S.Ξ := pow_pos hDp 1000
+  have! hΛ8 : ∀ G, 8 * (Ms G).Λ ≤ S.Ξ := by
     intro G
-    have h1 : 8 * S.Dstar ≤ S.Dstar ^ 1000 := by
-      have h4 : S.Dstar ^ 4 ≤ S.Dstar ^ 1000 := pow_le_pow_right₀ hD1 (by norm_num)
-      have h3 : 8 * S.Dstar ≤ S.Dstar ^ 4 := by
+    have! h1 : 8 * S.Dstar ≤ S.Dstar ^ 1000 := by
+      have! h4 : S.Dstar ^ 4 ≤ S.Dstar ^ 1000 := pow_le_pow_right₀ hD1 (by norm_num)
+      have! h3 : 8 * S.Dstar ≤ S.Dstar ^ 4 := by
         have : S.Dstar ^ 4 = S.Dstar * S.Dstar ^ 3 := by ring
-        have h8 : (8 : ℝ) ≤ S.Dstar ^ 3 :=
+        have! h8 : (8 : ℝ) ≤ S.Dstar ^ 3 :=
           le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hD 3)
         nlinarith only [hD, h8]
       linarith
     have : 8 * (Ms G).Λ ≤ 8 * S.Dstar := by linarith [hΛ G]
     exact this.trans h1
-  have hQ0 : 0 < S.Q0 := by omega
-  have hbox : (S.Q0 : ℝ) * 2 ^ (Kf + 1) ≤ S.Eh 0 := by
-    have hBA : S.Bstar ≤ S.A0 := by
-      have hb := hV.base_le_A0 hCA hd2 hD hB
-      have hC := hV.two_le_Cstar hd2 hD
-      have h6 : (1 : ℝ) ≤ 6 ^ S.Rht := one_le_pow₀ (by norm_num)
-      have h1 : 1 ≤ S.Cstar * 6 ^ S.Rht := one_le_mul_of_one_le_of_one_le (by linarith) h6
-      have h2 : S.Bstar ≤ S.Cstar * 6 ^ S.Rht * S.Bstar :=
+  have! hQ0 : 0 < S.Q0 := by omega
+  have! hbox : (S.Q0 : ℝ) * 2 ^ (Kf + 1) ≤ S.Eh 0 := by
+    have! hBA : S.Bstar ≤ S.A0 := by
+      have! hb := hV.base_le_A0 hCA hd2 hD hB
+      have! hC := hV.two_le_Cstar hd2 hD
+      have! h6 : (1 : ℝ) ≤ 6 ^ S.Rht := one_le_pow₀ (by norm_num)
+      have! h1 : 1 ≤ S.Cstar * 6 ^ S.Rht := one_le_mul_of_one_le_of_one_le (by linarith) h6
+      have! h2 : S.Bstar ≤ S.Cstar * 6 ^ S.Rht * S.Bstar :=
         le_mul_of_one_le_left (by linarith) h1
-      have h3 : S.Cstar * 6 ^ S.Rht * S.Bstar ≤ S.Cstar * 6 ^ S.Rht * S.Bstar * S.Dstar :=
+      have! h3 : S.Cstar * 6 ^ S.Rht * S.Bstar ≤ S.Cstar * 6 ^ S.Rht * S.Bstar * S.Dstar :=
         le_mul_of_one_le_right (by positivity) hD1
       linarith
-    have hE0 : S.Eh 0 = S.A0 := by unfold ModeSchedule.Eh; ring
+    have! hE0 : S.Eh 0 = S.A0 := by unfold ModeSchedule.Eh; ring
     rw [hE0]; linarith
-  have hε : 0 < S.Dstar⁻¹ := inv_pos.mpr hDp
-  have hpt : ∀ G y, (((Ms G).ptSet y).card : ℝ) ≤ S.Dstar := fun G y =>
+  have! hε : 0 < S.Dstar⁻¹ := inv_pos.mpr hDp
+  have! hpt : ∀ G y, (((Ms G).ptSet y).card : ℝ) ≤ S.Dstar := fun G y =>
     (Finset.single_le_sum (f := fun G => (((Ms G).ptSet y).card : ℝ))
       (fun _ _ => Nat.cast_nonneg _) (Finset.mem_univ G)).trans (hpath y)
-  have hpt2 : ∀ G y, (((Ms G).ptSet y).card : ℝ) ≤ S.Dstar⁻¹ * S.Dstar ^ 2 := fun G y => by
+  have! hpt2 : ∀ G y, (((Ms G).ptSet y).card : ℝ) ≤ S.Dstar⁻¹ * S.Dstar ^ 2 := fun G y => by
     rw [sq, ← mul_assoc, inv_mul_cancel₀ hDp.ne', one_mul]; exact hpt G y
-  have hη : ∀ G, pairConst (Ms G).zc.dim (Ms G).δc S.Ξ Kf * S.Dstar ^ 3 ≤ 1 := fun G => by
-    have h := S.pairConst_mul_le hD (hDg G) (hKf G)
-    have h0 := pairConst_nonneg (Ms G).zc.dim (hδ G) hΞ Kf
-    have h3 : S.Dstar ^ 3 ≤ S.Dstar ^ 200 := pow_le_pow_right₀ hD1 (by norm_num)
+  have! hη : ∀ G, pairConst (Ms G).zc.dim (Ms G).δc S.Ξ Kf * S.Dstar ^ 3 ≤ 1 := fun G => by
+    have! h := S.pairConst_mul_le hD (hDg G) (hKf G)
+    have! h0 := pairConst_nonneg (Ms G).zc.dim (hδ G) hΞ Kf
+    have! h3 : S.Dstar ^ 3 ≤ S.Dstar ^ 200 := pow_le_pow_right₀ hD1 (by norm_num)
     exact (mul_le_mul_of_nonneg_left h3 h0).trans h
   -- the energy of each group: side events and their errors (`group_side_energy`)
-  have hgroup : ∀ G, ∑ b ∈ Bs, ‖(Ms G).blockSide (S.withQ0 (q G)) hA (S.sideParams δs) b
+  have! hgroup : ∀ G, ∑ b ∈ Bs, ‖(Ms G).blockSide (S.withQ0 (q G)) hA (S.sideParams δs) b
       (fp.retainedV (grp G) b S.K) (c G b)‖ ^ 2 ≤
       4 * (∑ e ∈ ((Ms G).events (S.withQ0 (q G)) hA (S.sideParams δs) Bs
           fun b => fp.retainedV (grp G) b S.K).filter (fun e => A.R.1 ≤ e.1 - 4 * S.K),
@@ -4494,7 +3831,7 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
       hΞ (lt_of_lt_of_le zero_lt_one (hq G).1) Kf
       (ModeSchedule.withQ0_box (hq G).2 (by positivity) hbox) hε (hεw G) hDp.le (hpt G) (hpt2
           G)).trans ?_
-    have h4 : 2 * (1 + pairConst (Ms G).zc.dim (Ms G).δc S.Ξ Kf * S.Dstar ^ 3) ≤ 4 := by
+    have! h4 : 2 * (1 + pairConst (Ms G).zc.dim (Ms G).δc S.Ξ Kf * S.Dstar ^ 3) ≤ 4 := by
       linarith [hη G]
     refine (mul_le_mul_of_nonneg_right h4 (Finset.sum_nonneg fun b _ =>
       Finset.sum_nonneg fun J _ => Finset.sum_nonneg fun E _ => by positivity)).trans
@@ -4520,7 +3857,7 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
       rw [hz, map_zero, map_zero, norm_zero]
       norm_num
   -- the row outputs: lem:lift-composition with the event rows of `group_event_rows_schedule`
-  have hrows := fp.lift_composition_dep l s hT htag d mb hne (ρ := fun G => (Ms G).Event) grp hgrp
+  have! hrows := fp.lift_composition_dep l s hT htag d mb hne (ρ := fun G => (Ms G).Event) grp hgrp
     k j hPH ls (fun G => (Ms G).Md) L (fun G => ColumnL2 (Ms G).Md)
     (fun G => ((Ms G).events (S.withQ0 (q G)) hA (S.sideParams δs) Bs
       fun b => fp.retainedV (grp G) b S.K).filter (fun e => A.R.1 ≤ e.1 - 4 * S.K))
@@ -4543,22 +3880,22 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
         hR).2.1)
     (fun G e he => by
       obtain ⟨he1, hR⟩ := Finset.mem_filter.mp he
-      have hJu := (fp.retained_decision hanc
+      have! hJu := (fp.retained_decision hanc
         ((Ms G).mem_events (S.withQ0 (q G)) hA (S.sideParams δs) he1).2.1 hR).1
       exact ContinuousLinearMap.ext fun w => (Ms G).eventProj_restrict e.2.1 e.2.2 _ hJu w)
     (fun G e he => by
       obtain ⟨he1, hR⟩ := Finset.mem_filter.mp he
-      have h := (fp.retained_decision hanc
+      have! h := (fp.retained_decision hanc
         ((Ms G).mem_events (S.withQ0 (q G)) hA (S.sideParams δs) he1).2.1 hR).2.2
       rwa [hcol G] at h)
     hroot hτ hτ1 hHτ (N := Nq) ?_
   swap
   · convert hNq using 0
-  have hG0 := fp.liftConst_le_G0 l s mb ls
+  have! hG0 := fp.liftConst_le_G0 l s mb ls
     (c := 6 * (⌊180 * S.dmax * Real.log (2 * S.Dm) / δs⌋₊ + 1)) (by positivity) hτ hτN cc hcc
     hkq hDmq hDb hn
   -- the negligible errors of the exact subtotals
-  have herr := (ModeSystem.side_errors_negligible S hV hCj hCA hδs hδ1 hd2 hD hB hQ hDm hW Ms q hq
+  have! herr := (ModeSystem.side_errors_negligible S hV hCj hCA hδs hδ1 hd2 hD hB hQ hDm hW Ms q hq
       hdim
     hM1 hMD hM R₀ (fun _ => Bs) (fun G b => fp.retainedV (grp G) b S.K) hdepth (fun _ => hgrid)
     (R := A.R) (fun G b _ J hJ => ((dyadicFiniteTree_mem_iff A.G A.R J _).mp
@@ -4566,7 +3903,7 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
     (Bc := 4 * S.Dstar ^ 2 * CF) (by positivity) fun G b _ J hJ => (hc G b J hJ).2).2
   -- combine
   set Lc : ℝ := (⌊180 * S.dmax * Real.log (2 * S.Dm) / δs⌋₊ : ℝ) + 1 with hLc
-  have hLc0 : 0 ≤ Lc := by positivity
+  have! hLc0 : 0 ≤ Lc := by positivity
   set G0 := Real.exp ((6144 * (cc + 1) * (1024 * (cc + 1) + cc + 7) + 4) *
     (1 + Real.log (2 * kq)) ^ 2)
   set X := ∑ G, ∑ e ∈ ((Ms G).events (S.withQ0 (q G)) hA (S.sideParams δs) Bs
@@ -4576,17 +3913,17 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
   set Y := ∑ G, ∑ b ∈ Bs, ∑ J ∈ fp.retainedV (grp G) b S.K,
     ∑ E ∈ (Ms G).sideEvents (S.withQ0 (q G)) hA (S.sideParams δs) b J,
       (Ms G).eventErr (S.withQ0 (q G)) Kf S.Dstar⁻¹ b J E (c G b J) ^ 2
-  have hX : X ≤ 6 * Lc * G0 * dyadicGridLength A.G A.R.1 :=
+  have! hX : X ≤ 6 * Lc * G0 * dyadicGridLength A.G A.R.1 :=
     hrows.trans (mul_le_mul_of_nonneg_right hG0 hR0.le)
-  have hY : Y * S.Dstar ^ 394 ≤ 12 * Lc * CF * dyadicGridLength A.G A.R.1 := by
-    have hD2 : 0 < S.Dstar ^ 2 := by positivity
-    have e1 : Y * S.Dstar ^ 396 = Y * S.Dstar ^ 394 * S.Dstar ^ 2 := by ring
-    have e2 : 3 * Lc * (4 * S.Dstar ^ 2 * CF) * dyadicGridLength A.G A.R.1 =
+  have! hY : Y * S.Dstar ^ 394 ≤ 12 * Lc * CF * dyadicGridLength A.G A.R.1 := by
+    have! hD2 : 0 < S.Dstar ^ 2 := by positivity
+    have! e1 : Y * S.Dstar ^ 396 = Y * S.Dstar ^ 394 * S.Dstar ^ 2 := by ring
+    have! e2 : 3 * Lc * (4 * S.Dstar ^ 2 * CF) * dyadicGridLength A.G A.R.1 =
         12 * Lc * CF * dyadicGridLength A.G A.R.1 * S.Dstar ^ 2 := by ring
-    have h := herr
+    have! h := herr
     rw [e1, e2] at h
     exact le_of_mul_le_mul_right h hD2
-  have hY' : Y ≤ 12 * Lc * CF * dyadicGridLength A.G A.R.1 / S.Dstar ^ 394 := by
+  have! hY' : Y ≤ 12 * Lc * CF * dyadicGridLength A.G A.R.1 / S.Dstar ^ 394 := by
     rw [le_div_iff₀ (by positivity)]; exact hY
   calc ∑ G, ∑ b ∈ Bs, ‖(Ms G).blockSide (S.withQ0 (q G)) hA (S.sideParams δs) b
         (fp.retainedV (grp G) b S.K) (c G b)‖ ^ 2 ≤ 4 * (X + Y) := by
