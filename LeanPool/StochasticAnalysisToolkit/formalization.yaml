@@ -264,7 +264,7 @@ sources:
   relationship: background
   authors:
   - J. M. C. Clark
-  note: The Clark formula, formalized here in its discrete form for independent sequences.
+  note: Brownian stochastic-integral representation, a historical antecedent of the Clark formula.
 - title: Stochastic analysis of Bernoulli processes
   id: https://doi.org/10.1214/08-PS139
   relationship: background

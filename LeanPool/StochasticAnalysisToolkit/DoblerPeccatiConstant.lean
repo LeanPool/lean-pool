@@ -32,9 +32,9 @@ moment remainder of a degenerate U-statistic of order `d` with a constant `C_d` 
 `T` are the ones in which every point lies in at least two of the `F_l` and some point lies in at
 least three (`IsTShadow`). Their union is then `{1, …, r}` (`IsTShadow.biUnion_eq_univ`) and
 `d ≤ r ≤ 2d - 1` (`IsTShadow.le_and_lt`). The symmetric
-group `S_r` acts by `σ • F = (σ(F_l))_l`, `γ(F)` is the order of the stabiliser of `F`, and (50)
-defines `C_d = d! (d-1)! ∑_j γ(F_j)⁻¹`, the sum running over representatives `F_j` of the orbits
-of all sizes `r` (`dpConstant`).
+group `S_r` acts by `σ • F = (σ(F_l))_l`, and `γ(F)` is the order of the stabiliser of `F`.
+Equation (50) of arXiv:1603.00804v4 defines `C_d = d! (d-1)! ∑_j γ(F_j)⁻¹`, the sum running
+over representatives `F_j` of the orbits of all sizes `r` (`dpConstant`).
 
 By the orbit–stabiliser theorem the sum over the orbits of size `r` is `N_r / r!`, where `N_r` is
 the number of shadows of size `r` (`dpConstant_eq_sum_card`). We count `N_r` through the columns
@@ -45,12 +45,12 @@ number of words `c : Fin r → {a ⊆ Fin 4 | 2 ≤ |a|}` in which each index `l
 a base-`B` digit of a natural number (`card_tShadows`), which the kernel computes with its
 arbitrary-precision arithmetic.
 
-Döbler–Peccati remark that a finer case analysis lets one take `C_2 = 13`; the definition (50)
-itself gives `C_2 = 19`, and that is the value computed here.
+Döbler–Peccati remark that a finer case analysis lets one take `C_2 = 13`. The orbit sum in
+arXiv:1603.00804v4, equation (50), gives `C_2 = 19`, the value computed here.
 
 ## Main results
 
-* `dpConstant`: the constant of (50), literally a sum over orbits of inverse stabiliser orders;
+* `dpConstant`: the orbit sum of inverse stabiliser orders in arXiv:1603.00804v4, equation (50);
 * `dpConstant_eq_finsum_pointwise`: the same sum over the orbits of `S_r` on all quadruples of
   subsets (Mathlib's pointwise action), restricted to the shadows;
 * `dpConstant_eq_sum_card`: `C_d = d! (d-1)! ∑_{r=d}^{2d-1} N_r / r!`;
@@ -60,7 +60,7 @@ itself gives `C_2 = 19`, and that is the value computed here.
   `C_9 = 409491735591`, `C_10 = 19594177222377`;
 * `factorial_le_dpConstant`: `(d-1)! ≤ C_d` for `d ≥ 1`;
 * `centralBinom_coeff_lt_dpConstant`: `6(2k-1)(binom(2k-2, k-1) + 2) < 12 (C_k + 2k)` for
-  every `k ≥ 1`.
+  every `k ≥ 1`, derived here from the orbit sum.
 
 ## References
 
@@ -159,10 +159,10 @@ instance (d r : ℕ) : MulAction (Equiv.Perm (Fin r)) (TShadow d r) where
     rw [TShadow.smul_val, TShadow.smul_val, TShadow.smul_val]; funext l; ext j
     simp [permShadow, ← Equiv.Perm.inv_def, Equiv.Perm.mul_apply]
 
-/-! ### The constant (50) and the orbit–stabiliser theorem -/
+/-! ### The orbit sum and the orbit–stabiliser theorem -/
 
-/-- Döbler–Peccati's constant (50): `d! (d-1)!` times the sum, over the orbits of shadows of all
-sizes `r ∈ [d, 2d-1]`, of the inverse order of the stabiliser of a representative. -/
+/-- Döbler–Peccati's constant (arXiv:1603.00804v4, equation (50)) is `d! (d-1)!` times the sum,
+over the orbits of shadows of sizes `r ∈ [d, 2d-1]`, of the inverse stabiliser orders. -/
 noncomputable def dpConstant (d : ℕ) : ℚ :=
   ((d ! * (d - 1)! : ℕ) : ℚ) * ∑ r ∈ Ico d (2 * d),
     ∑ᶠ ω : MulAction.orbitRel.Quotient (Equiv.Perm (Fin r)) (TShadow d r),
@@ -263,8 +263,8 @@ theorem smul_eq_permShadow {r : ℕ} (σ : Equiv.Perm (Fin r)) (F : Fin 4 → Fi
   funext l; ext j
   simp [permShadow, Finset.mem_smul_finset, ← Equiv.eq_symm_apply]
 
-/-- (50) with the orbits of `S_r` on all quadruples of subsets of `{1, …, r}`, keeping those of
-the shadows: the same constant. -/
+/-- The orbit sum in arXiv:1603.00804v4, equation (50), expressed using the orbits of `S_r` on
+quadruples of subsets of `{1, …, r}` that are shadows. -/
 theorem dpConstant_eq_finsum_pointwise (d : ℕ) :
     dpConstant d = ((d ! * (d - 1)! : ℕ) : ℚ) * ∑ r ∈ Ico d (2 * d),
       ∑ᶠ ω : MulAction.orbitRel.Quotient (Equiv.Perm (Fin r)) (Fin 4 → Finset (Fin r)),
@@ -461,7 +461,8 @@ theorem dpConstant_eq_dpValue (d : ℕ) : dpConstant d = dpValue d := by
 theorem dpConstant_one : dpConstant 1 = 1 := by
   rw [dpConstant_eq_dpValue]; decide +kernel
 
-/-- `C_2 = 19` by (50); Döbler–Peccati use `C_2 = 13` from a finer case analysis. -/
+/-- The orbit sum in arXiv:1603.00804v4, equation (50), gives `C_2 = 19`. Döbler–Peccati use
+`C_2 = 13` in the probabilistic bound by a finer case analysis. -/
 theorem dpConstant_two : dpConstant 2 = 19 := by
   rw [dpConstant_eq_dpValue]; decide +kernel
 

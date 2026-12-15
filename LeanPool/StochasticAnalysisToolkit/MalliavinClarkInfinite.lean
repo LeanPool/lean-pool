@@ -56,8 +56,13 @@ convergence theorem is used; the `L²` martingale convergence `E[F | X_0, …, X
 
 ## References
 
+* L. Decreusefond and H. Halconruy, *Malliavin and Dirichlet structures for independent random
+  variables*, arXiv:1707.07915v3, Lemma 3.2 and Theorem 3.3. Their countable-product formula
+  holds on the domain of the gradient. Here the formula holds for every square-integrable
+  functional.
 * J. M. C. Clark, *The representation of functionals of Brownian motion by stochastic
-  integrals*, Ann. Math. Statist. 41 (1970) 1282–1295, doi:10.1214/aoms/1177696903.
+  integrals*, Ann. Math. Statist. 41 (1970) 1282–1295, doi:10.1214/aoms/1177696903
+  (the Brownian antecedent of the Clark formula).
 * D. Ocone, *Malliavin's calculus and stochastic integral representations of functionals of
   diffusion processes*, Stochastics 12 (1984) 161–185, doi:10.1080/17442508408833299.
 * W. Hoeffding, *A class of statistics with asymptotically normal distribution*, Ann. Math.
