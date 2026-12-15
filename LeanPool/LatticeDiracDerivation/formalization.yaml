@@ -24,14 +24,14 @@ classification:
   - 81R20
 sources:
 - title: Lean LFM-to-Dirac Derivation
-  id: https://github.com/gpartin/LeanDiracDerivation/tree/4235b8fa94d3e362d08a57a2dd18d89496fd3a2f
+  id: https://github.com/gpartin/LeanDiracDerivation/tree/6d625e07be36489b870455d68f3496227b8eb442
   relationship: other
   note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: gpartin/LeanDiracDerivation
   id: https://github.com/gpartin/LeanDiracDerivation
   relationship: adapts
-  note: 'Source revision recorded on import: 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.'
+  note: 'Source revision recorded on import: 6d625e07be36489b870455d68f3496227b8eb442.'
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -53,6 +53,14 @@ status:
   - declaration: LeanDirac.covariant_observable_on_shell_pauli_lubanski_spin_half
   - declaration: LeanDirac.free_fermion_no_global_exact_local_oriented_root
   - declaration: LeanDirac.free_fermion_absolute_energy_scale_not_selected
+  - declaration: LeanDirac.realCube_spin_half
+  - declaration: LeanDirac.realCube_dirac_trajectory_iff
+  - declaration: LeanDirac.cube_commutant_classification
+  - declaration: LeanDirac.cube_complex_sphere
+  - declaration: LeanDirac.cube_two_generators
+  - declaration: LeanDirac.cube_sphere_trajectory
+  - declaration: LeanDirac.cube_no_preferred_unit
+  - declaration: LeanDirac.cube_oriented_entry
 automation:
   methods:
   - method: other
