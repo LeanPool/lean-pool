@@ -179,4 +179,44 @@ public theorem replaySummaryWithSharedEntries_eq_of_integerRows {lower upper : �
       (fun _ _ left right ↦ congrArg₂ PackedSummary.combine left right)
   exact (same rows).symm.trans verified
 
+/-- Verify a packed integer replay using `depth` splits along the right spine.
+The kernel checks each resulting subtree and each join separately. -/
+macro "s4_verify_integer_replay " verified:ident ", " caseIndex:num ", "
+    rows:ident ", " summary:ident ", " depth:num : command => do
+  let upperIndex := Lean.Syntax.mkNumLit (toString (caseIndex.getNat + 1))
+  let lower ← `(term| caseY.get $caseIndex)
+  let upper ← `(term| caseY.get $upperIndex)
+  let rec verify (checked rows summary : Lean.Ident) :
+      Nat → Lean.MacroM (Lean.TSyntax `command)
+    | 0 =>
+      `(private theorem $checked : replaySharedIntegerRows $lower $upper $rows = $summary := by
+          s4_check_equality)
+    | remaining + 1 => do
+      let childName (suffix : String) := Lean.mkIdentFrom rows (rows.getId.appendAfter suffix)
+      let leftRows := childName "LeftRows"
+      let rightRows := childName "RightRows"
+      let leftSummary := childName "LeftSummary"
+      let rightSummary := childName "RightSummary"
+      let leftChecked := childName "LeftChecked"
+      let rightChecked := childName "RightChecked"
+      let combined := childName "Combined"
+      let leftCheck ← verify leftChecked leftRows leftSummary 0
+      let rightCheck ← verify rightChecked rightRows rightSummary remaining
+      `(private noncomputable def $leftRows : WTree Tag := s4_subtree% $rows 1 0
+        private noncomputable def $rightRows : WTree Tag := s4_subtree% $rows 1 1
+        private noncomputable def $leftSummary : PackedSummary := s4_summary% $caseIndex, $leftRows
+        private noncomputable def $rightSummary : PackedSummary :=
+          s4_summary% $caseIndex, $rightRows
+        $leftCheck:command
+        $rightCheck:command
+        private theorem $combined :
+            PackedSummary.combine $leftSummary $rightSummary = $summary := by
+          s4_check_equality
+        private theorem $checked :
+            replaySharedIntegerRows $lower $upper $rows = $summary := by
+          as_aux_lemma =>
+            exact replaySharedIntegerRows_of_children
+              (rfl : $rows = .node $leftRows $rightRows) $leftChecked $rightChecked $combined)
+  verify verified rows summary depth.getNat
+
 end Esgk.S4
