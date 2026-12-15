@@ -61,8 +61,8 @@ open Lean Meta Elab Tactic
 private def fill (u x : Expr) (c : Option Expr) : MetaM Expr := do
   if let some a := c then return a
   if x.headBeta.nat? == some 0 then return ← mkAppM ``zero #[u]
-  let constant ← mkAppM ``Asymptotic.const #[u]
-  mkEqRefl (← mkAppM ``DFunLike.coe #[constant, x])
+  let constantMap ← mkAppM ``Asymptotic.const #[u]
+  mkEqRefl (← mkAppM ``DFunLike.coe #[constantMap, x])
 
 /-- The invariant is that the subexpression is real and uses standard instances.
 If not, the proof won't work: we may fail while constructing certificates or
