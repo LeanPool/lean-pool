@@ -44,9 +44,8 @@ either equivalent or mutually singular.
 * `hellingerIncrement`, `hellingerProcess`: the discrete-time Hellinger process of a density
   process, `h_∞ = ∑_k (1 - E_P[√(Z_{k+1}/Z_k) | ℱ_k])` (Jacod). For products it is deterministic
   under `Q` (`hellingerIncrement_kakutaniDensity`, `ae_hellingerProcess_kakutaniDensity`), and
-  `infinitePi_hellingerProcess_criterion` is Jacod's criterion for products: `Q ≪ P` iff
-  `Q {h_∞ = ∞} = 0`, and `P ⟂ Q` iff `Q {h_∞ = ∞} = 1`. The criterion for a general filtered
-  space is not formalised.
+  `infinitePi_hellingerProcess_criterion` is the product case of Kabanov, Liptser and
+  Shiryaev's Theorem 1: `Q ≪ P` iff `Q {h_∞ = ∞} = 0`, and `P ⟂ Q` iff `Q {h_∞ = ∞} = 1`.
 
 General tools: `integral_prod_infinitePi` (the integral of a product of functions of distinct
 coordinates), `pi_eq_withDensity_prod_rnDeriv` (density of a finite product), and
@@ -72,7 +71,10 @@ maximal inequality, used in the textbook proof of uniform integrability.
 * S. Kakutani, *On equivalence of infinite product measures*, Ann. of Math. 49 (1948), 214–224,
   doi:10.2307/1969123.
 * J. Jacod, *Calcul stochastique et problèmes de martingales*, Lecture Notes in Math. 714,
-  Springer, 1979, doi:10.1007/BFb0064907.
+  Springer, 1979, doi:10.1007/BFb0064907 (Hellinger processes).
+* Yu. M. Kabanov, R. Sh. Liptser and A. N. Shiryaev, *On the question of absolute continuity and
+  singularity of probability measures*, Math. USSR-Sb. 33 (1977), 203–221,
+  doi:10.1070/SM1977v033n02ABEH002421, Theorem 1 (predictable criterion).
 -/
 
 @[expose] public section
@@ -1040,9 +1042,10 @@ theorem ae_hellingerProcess_kakutaniDensity (hac : ∀ i, ν i ≪ μ i) :
   filter_upwards [ae_all_iff.2 hk] with x hx
   simp only [hellingerProcess, hx]
 
-/-- **Jacod's criterion for products.** For `P = ⊗ μ_i`, `Q = ⊗ ν_i` with `ν_i ≪ μ_i`, the
-coordinate filtration and the density process `M_n`, with `h_∞ = ∑_k (1 - ρ_k)` the Hellinger
-process: `Q ≪ P` iff `Q {h_∞ = ∞} = 0`, and `P ⟂ Q` iff `Q {h_∞ = ∞} = 1`. -/
+/-- The product case of Kabanov, Liptser and Shiryaev's predictable criterion (Theorem 1).
+For `P = ⊗ μ_i`, `Q = ⊗ ν_i` with `ν_i ≪ μ_i`, use the coordinate filtration and the density
+process `M_n`. With `h_∞ = ∑_k (1 - ρ_k)`, `Q ≪ P` iff `Q {h_∞ = ∞} = 0`, and `P ⟂ Q` iff
+`Q {h_∞ = ∞} = 1`. -/
 theorem infinitePi_hellingerProcess_criterion (hac : ∀ i, ν i ≪ μ i) :
     (Measure.infinitePi ν ≪ Measure.infinitePi μ ↔ Measure.infinitePi ν
         {x | hellingerProcess (Measure.infinitePi μ) Filtration.piLE (kakutaniDensity μ ν) x = ∞}

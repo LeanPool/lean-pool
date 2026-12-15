@@ -230,7 +230,17 @@ sources:
   authors:
   - Christian Döbler
   - Giovanni Peccati
-  note: The combinatorial constant C_d of equation (50), computed for d ≤ 10.
+  note: The combinatorial constant C_d of arXiv:1603.00804v4, equation (50), computed for d ≤ 10.
+    The central-binomial comparison is derived in Lean from that definition.
+- title: On the question of absolute continuity and singularity of probability measures
+  id: https://doi.org/10.1070/SM1977v033n02ABEH002421
+  relationship: formalizes
+  authors:
+  - Yu. M. Kabanov
+  - R. Sh. Liptser
+  - A. N. Shiryaev
+  note: The product case of the predictable absolute continuity and singularity criterion
+    in Theorem 1.
 - title: Absolute Continuity of Poisson Random Fields
   id: https://doi.org/10.2977/prims/1195170849
   relationship: background

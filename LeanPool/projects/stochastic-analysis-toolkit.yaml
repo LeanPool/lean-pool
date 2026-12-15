@@ -374,14 +374,14 @@ main_results:
     over the orbits of the symmetric group on the quadruples of d-sets induced by their set T of
     the inverse orders of the stabilisers, equals 19 for d = 2.
   source_ref: C. Döbler and G. Peccati, Quantitative de Jong theorems in any dimension, Electron.
-    J. Probab. 22 (2017), paper no. 2, 1–35, doi:10.1214/16-EJP19, Section 4, equation (50). The
-    value follows from the definition (50); the authors use C_2 = 13 from a finer case analysis.
+    J. Probab. 22 (2017), paper no. 2, 1–35, doi:10.1214/16-EJP19. The orbit sum in
+    arXiv:1603.00804v4, equation (50), gives 19. Proposition 2.9 permits C_2 = 13 in the bound.
 - declaration: ProbabilityTheory.DoblerPeccati.centralBinom_coeff_lt_dpConstant
   informal: For every k ≥ 1, 6 (2k - 1) (C(2k - 2, k - 1) + 2) < 12 (C_k + 2k), where C_k is the
     Döbler–Peccati constant of order k. The proof uses the exact values C_1, …, C_10 and the bound
     (k - 1)! ≤ C_k.
-  source_ref: C. Döbler and G. Peccati, Quantitative de Jong theorems in any dimension, Electron.
-    J. Probab. 22 (2017), paper no. 2, 1–35, doi:10.1214/16-EJP19, Section 4, equation (50).
+  source_ref: The comparison is proved in Lean using the orbit sum defined in C. Döbler and
+    G. Peccati, Quantitative de Jong theorems in any dimension, arXiv:1603.00804v4, equation (50).
 - declaration: MeasureTheory.abs_measureReal_convex_sub_gaussian_map_le
   informal: Let A be an invertible linear map of ℝ^d with the sup norm, Z a standard Gaussian
     vector, ν a probability measure and δ ≥ 0. If |∫ h dν - E h(A Z)| ≤ δ for every 1-Lipschitz h,

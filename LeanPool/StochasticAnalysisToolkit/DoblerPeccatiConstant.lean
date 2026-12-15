@@ -25,7 +25,7 @@ public import Mathlib.Tactic.Ring
 /-!
 # Döbler–Peccati's combinatorial constant `C_d`
 
-Döbler and Peccati [Döbler–Peccati 2017, §4, proof of Prop. 2.9, (46)–(50)] bound the fourth
+Döbler and Peccati (arXiv:1603.00804v4, §4, proof of Prop. 2.9, (46)–(50)) bound the fourth
 moment remainder of a degenerate U-statistic of order `d` with a constant `C_d` that counts
 "shadows" of quadruples of `d`-sets. A *`d`-shadow of size `r`* is a quadruple
 `F = (F₁, F₂, F₃, F₄)` of `d`-subsets of `{1, …, r}`; those induced by the quadruples of their set

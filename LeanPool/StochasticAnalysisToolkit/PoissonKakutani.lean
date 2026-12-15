@@ -14,8 +14,9 @@ public import Mathlib.Probability.Martingale.Convergence
 # Kakutani's dichotomy for Poisson random measures with σ-finite intensity
 
 Let `Λ` be a σ-finite measure on a measurable space `X` and `φ : X → ℝ≥0∞` measurable with
-`0 < φ < ∞`, with `φΛ` also σ-finite. The Poisson laws `π = Po(Λ)` and `π_φ = Po(φΛ)` (Tau Ceti's `Measure.poissonLaw`)
-are mutually absolutely continuous if `∫ (1 - √φ)² dΛ < ∞` and mutually singular otherwise.
+`0 < φ < ∞`, with `φΛ` also σ-finite. The Poisson laws `π = Po(Λ)` and `π_φ = Po(φΛ)`
+(Tau Ceti's `Measure.poissonLaw`) are mutually absolutely continuous if
+`∫ (1 - √φ)² dΛ < ∞` and mutually singular otherwise.
 In the equivalent case `d π_φ / d π` is the `L¹(π)` limit of the localised densities
 `Λ_φ^{B_n}(ξ) = exp (Λ(B_n) - (φΛ)(B_n)) ∏_{x ∈ ξ ∩ B_n} φ(x)` along any `B_n ↑ X` of finite
 `Λ`- and `φΛ`-mass, and the Girsanov identity `E_π[f(Γξ) Z(ξ)] = E_π[f(ξ)]`, `Γξ = γ_# ξ`,
