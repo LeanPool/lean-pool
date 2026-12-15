@@ -1,0 +1,103 @@
+slug: effective-approximate-groups
+title: Quasipolynomial structure of approximate groups
+summary: Develops local group operations and normal-form coset nilprogressions. Proves local and global
+  quasipolynomial structure, a logarithmic bound on nilpotency step, bounds on subgroup rank modulo
+  torsion, long roots, and factorial obstructions to polynomial size and covering bounds.
+branch: additive combinatorics
+entry_module: LeanPool.EffectiveBGT
+authors:
+- Anish Gupta
+source:
+  title: Quasipolynomial structure of approximate groups
+  url: https://github.com/agupta/effective-approximate-groups/tree/ad950e5137cd9e9b883ff79a61a70d6c1cac9c65
+  github_repo: agupta/effective-approximate-groups
+  commit: ad950e5137cd9e9b883ff79a61a70d6c1cac9c65
+  announcement_date: '2026-12-12T06:18:13Z'
+  announcement_url: https://leanprover.zulipchat.com/#narrow/channel/583339-AI-authored-projects/topic/Explicit.20bounds.20for.20Breuillard.E2.80.93Green.E2.80.93Tao/near/649512342
+  paper_url: https://github.com/agupta/effective-approximate-groups/blob/ad950e5137cd9e9b883ff79a61a70d6c1cac9c65/effective-approximate-groups.pdf
+  followup_release_url: https://github.com/agupta/effective-approximate-groups/releases/tag/v2.0.0
+  followup_release_date: '2026-12-15T01:08:12Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The author states that the proof strategies and Lean code were largely generated
+  by AI under his direction.
+main_declarations:
+- BGT.theorem11Quasipoly
+- BGT.corollary12Quasipoly
+- BGT.theorem11LogStep
+- BGT.corollary12LogStep
+- BGT.corollary12ModuloTorsion
+- BGT.corollary12TorsionFree
+- BGT.corollary12CentralRank
+- BGT.longRoot
+- BGT.globalLongRoot
+- BGT.factorialObstruction
+- BGT.factorialProgressionObstruction
+- BGT.quadraticRootObstruction
+- BGT.corollary14Quasipoly
+main_results:
+- declaration: BGT.theorem11Quasipoly
+  informal: A finite approximate group in a 200-local group contains a normal-form coset nilprogression
+    in its fourth power with quasipolynomial size loss and covering number, and polylogarithmic rank
+    and step.
+  source_ref: Theorem 1.1(1), pp. 1–2.
+- declaration: BGT.corollary12Quasipoly
+  informal: For a global approximate group the progression generates a finite-by-nilpotent subgroup
+    with explicit quasipolynomial coset-covering bounds.
+  source_ref: Corollary 1.2(1), p. 2.
+- declaration: BGT.theorem11LogStep
+  informal: The local progression can have logarithmic step, with a larger quasipolynomial bound on
+    the loss.
+  source_ref: Theorem 1.1(2), p. 2.
+- declaration: BGT.corollary12LogStep
+  informal: The global progression generates a subgroup with a finite normal subgroup in the
+    fourth power, logarithmic nilpotency class after quotienting, and explicit quasipolynomial
+    size and covering losses.
+  source_ref: Corollary 1.2(2), pp. 2–3.
+- declaration: BGT.corollary12ModuloTorsion
+  informal: Arbitrary covering centers are allowed. A commutator-closed set generates a virtually
+    nilpotent subgroup with a finite torsion subgroup. Its quotient has logarithmic class, and
+    all its subgroups have logarithmic generator rank.
+  source_ref: Corollary 1.2(3), pp. 2–3, general form.
+- declaration: BGT.corollary12TorsionFree
+  informal: For a torsion-free ambient group the corresponding subgroup itself has logarithmic
+    nilpotency class and logarithmic generator rank for all subgroups.
+  source_ref: Corollary 1.2(3), pp. 2–3, torsion-free form.
+- declaration: BGT.corollary12CentralRank
+  informal: After taking the global finite-by-nilpotent subgroup, the logarithmic bound for ranks
+    of subgroups can be obtained after also quotienting by a finite central torsion subgroup, with
+    explicit loss.
+  source_ref: Corollary 1.2(4), p. 3.
+- declaration: BGT.longRoot
+  informal: In a 200-local group a dense subset has a symmetric difference set whose products of
+    all lengths up to the prescribed positive integer exist with all interval decompositions and
+    stay in the fourth power.
+  source_ref: Theorem 1.3, p. 3, local form.
+- declaration: BGT.globalLongRoot
+  informal: For any prescribed positive integer N, a large subset of a global approximate group has
+    a difference set whose powers through N stay in the fourth power of the approximate group.
+  source_ref: Theorem 1.3, p. 3, global form.
+- declaration: BGT.factorialObstruction
+  informal: For every positive n there is a 2^n-approximate group requiring at least n! translates
+    of any finite-by-nilpotent subgroup to cover it.
+  source_ref: Theorem 1.4(1), pp. 3–4.
+- declaration: BGT.factorialProgressionObstruction
+  informal: In a family of (2^n+1)-approximate groups, any normal-form coset nilprogression in the
+    d-th power has size at most d^n times the original size divided by n!.
+  source_ref: Theorem 1.4(2), p. 4.
+- declaration: BGT.quadraticRootObstruction
+  informal: Abelian boxes give a quadratic bit-cost obstruction to finding large long roots.
+  source_ref: Theorem 1.4(3), p. 4.
+- declaration: BGT.corollary14Quasipoly
+  informal: An explicit one-scale growth condition forces the group generated by a finite symmetric
+    set to be virtually nilpotent.
+  source_ref: Corollary 1.5, p. 4, exponent obtained from Corollary 1.2(1).
+msc:
+- 20N99
+- 11B30
+- 20F18
+tags:
+- approximate groups
+- nilprogressions
+- additive combinatorics
