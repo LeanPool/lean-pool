@@ -1,0 +1,53 @@
+slug: yu-half-stability
+title: The symmetric one-half stability conjecture on the Boolean cube
+summary: >-
+  Proves Yu's symmetric q-stability inequality at q = 1/2 for every balanced
+  bounded function on a finite Boolean cube and every correlation in [-1, 1].
+  At 0 < |ρ| < 1 the signed coordinate functions are exactly the equality cases.
+  The proof develops noise-operator identities, analytic profile bounds and
+  soundness theorems for kernel-checked interval and branch-and-bound certificates.
+branch: information theory
+entry_module: LeanPool.YuHalfStability
+authors:
+  - Adel Javanmard
+  - Vahab Mirrokni
+  - David P. Woodruff
+source:
+  title: A Proof of the Symmetric q-Stability Conjecture for Boolean Functions on [1/2, 9]
+  arxiv: '2612.11578'
+  url: https://arxiv.org/abs/2612.11578v1
+  github_repo: google-research/symmetric-q-stability-lean
+  commit: d891d0d792fccc54fb9d4cd7a61ac6756678141d
+  announcement_url: https://github.com/google-research/symmetric-q-stability-lean/releases/tag/v1.0.0
+  announcement_date: '2026-12-09T20:44:16Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The paper's Statement on AI Use credits Google Gemini models and multi-agent
+  tooling with extensive assistance in the proofs, certificate code and Lean
+  formalization under the authors' direction.
+main_declarations:
+  - YuHalf.yuHalfFullBounded
+  - YuHalf.yuHalfFullBoundedEq
+main_results:
+  - declaration: YuHalf.yuHalfFullBounded
+    informal: >-
+      If f maps a finite Boolean cube to [-1, 1], has mean zero, and |ρ| ≤ 1,
+      the mean of D applied to the ρ-noise average of f is at least D(|ρ|),
+      where D(t) = √(1 + √(1 - t²)).
+    source_ref: Theorem 1.2 at q = 1/2 and Appendix L.1 of arXiv:2612.11578v1.
+  - declaration: YuHalf.yuHalfFullBoundedEq
+    informal: >-
+      Under the same hypotheses with 0 < |ρ| < 1, equality holds exactly when
+      f is a coordinate projection with either sign.
+    source_ref: Theorem 1.2 at q = 1/2 and Appendix L.1 of arXiv:2612.11578v1.
+tags:
+  - Boolean functions
+  - information theory
+  - noise stability
+  - validated numerics
+msc:
+  - '94A15'
+  - '60E15'
+  - '42C10'
