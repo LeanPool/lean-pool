@@ -17,7 +17,11 @@ summary: >-
   linearized mode with no claim of an interacting or localized electron.
   The gauge extension proves a Hopf obstruction, flatness of exact frame
   transport, an overlap formula for polarized native bonds and an explicit
-  local sign defect. Maxwell results assume a separate real field action.
+  local sign defect. The native update conserves matter phase charge.
+  It gives a separate effective source for real face fields. Periodic and
+  conjugation tests exclude universal identification. The smooth axial
+  vacuum limit and the calculation with an added link action have distinct
+  hypotheses. No physical charge normalization is inferred.
 branch: mathematical physics
 entry_module: LeanPool.LatticeDiracDerivation
 authors:
@@ -37,8 +41,8 @@ provenance_evidence: >-
   AI agents assisted with Lean implementation, refactoring, documentation,
   and verification. The real-cube extension was implemented by an AI agent
   under the author’s direction.
-  The gauge modules were developed with AI assistance under the same direction.
-  Gauge source at https://github.com/gpartin/LeanGaugeDerivation/tree/a45d64dff55ceb987c238a5996aa9732f9dd1b28.
+  AI generated the gauge proofs under the author’s direction.
+  Gauge source at https://github.com/gpartin/LeanGaugeDerivation/tree/e48eb1187de34bd8cd3a44634bce118365b20ee6.
 main_declarations:
 - LeanDirac.complete_dirac_derivation
 - LeanDirac.substrate_action_mode_to_free_dirac
@@ -74,6 +78,14 @@ main_declarations:
 - LeanGauge.local_symmetry
 - LeanGauge.discrete_continuity
 - LeanGauge.smooth_maxwell
+- LeanGauge.plane_preserved
+- LeanGauge.rank_bound
+- LeanGauge.Axial.native_density_limit
+- LeanGauge.Face.ampere
+- LeanGauge.Face.source_without_matter
+- LeanGauge.Matter.continuity
+- LeanGauge.Matter.mismatch_exists
+- LeanGauge.Matter.paired_obstruction
 main_results:
 - declaration: LeanDirac.complete_dirac_derivation
   informal: >-
@@ -202,6 +214,22 @@ main_results:
   informal: Stationarity of the added real field action at every link implies zero discrete current divergence.
 - declaration: LeanGauge.smooth_maxwell
   informal: Stationarity on exact smooth slice samples with convergent sources gives the pointwise Maxwell limit.
+- declaration: LeanGauge.plane_preserved
+  informal: The centered native update preserves the selected component subspace for two prepared initial layers.
+- declaration: LeanGauge.rank_bound
+  informal: The curvature of a single unit complex pair has vanishing four-dimensional Pfaffian.
+- declaration: LeanGauge.Axial.native_density_limit
+  informal: For smooth vacuum samples one transverse component gives the axial Maxwell action density in native units.
+- declaration: LeanGauge.Face.ampere
+  informal: The native update gives a staggered Ampere equation with longitudinal, stencil and potential terms.
+- declaration: LeanGauge.Face.source_without_matter
+  informal: A periodic longitudinal texture has effective current minus 912 at the origin despite zero matter.
+- declaration: LeanGauge.Matter.continuity
+  informal: The phase charge and directed wedge flux obey an exact local conservation law for the native centered update.
+- declaration: LeanGauge.Matter.mismatch_exists
+  informal: A trajectory on any nonempty closed finite additive grid excludes every nonzero constant charge identification at every step.
+- declaration: LeanGauge.Matter.paired_obstruction
+  informal: Matching the face and phase currents at the same nonzero scale on a state and its conjugate forces zero response.
 tags:
 - mathematical-physics
 - dirac-operator

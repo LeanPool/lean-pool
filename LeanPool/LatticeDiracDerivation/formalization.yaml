@@ -15,7 +15,11 @@ project:
     interacting electron.
     The gauge extension proves a Hopf obstruction, flatness of exact frame
     transport, an overlap formula for polarized native bonds and an explicit
-    local sign defect. Maxwell results assume a separate real field action.
+    local sign defect. The native update conserves matter phase charge.
+    It gives a separate effective source for real face fields. Periodic and
+    conjugation tests exclude universal identification. The smooth axial
+    vacuum limit and the calculation with an added link action have distinct
+    hypotheses. No physical charge normalization is inferred.
   authors:
   - G. D. Partin
   license: MIT
@@ -31,14 +35,14 @@ sources:
   relationship: other
   note: The Lean Pool card cites the upstream formalization.
 - title: The Dirac cube, local frames and the gauge-field question
-  id: https://github.com/gpartin/LeanGaugeDerivation/tree/a45d64dff55ceb987c238a5996aa9732f9dd1b28
+  id: https://github.com/gpartin/LeanGaugeDerivation/tree/e48eb1187de34bd8cd3a44634bce118365b20ee6
   relationship: other
   note: Source for the Gauge subdirectory.
 related_formalizations:
 - name: gpartin/LeanGaugeDerivation
   id: https://github.com/gpartin/LeanGaugeDerivation
   relationship: adapts
-  note: 'Gauge source revision: a45d64dff55ceb987c238a5996aa9732f9dd1b28.'
+  note: 'Gauge source revision: e48eb1187de34bd8cd3a44634bce118365b20ee6.'
 - name: gpartin/LeanDiracDerivation
   id: https://github.com/gpartin/LeanDiracDerivation
   relationship: adapts
@@ -81,6 +85,14 @@ status:
   - declaration: LeanGauge.local_symmetry
   - declaration: LeanGauge.discrete_continuity
   - declaration: LeanGauge.smooth_maxwell
+  - declaration: LeanGauge.plane_preserved
+  - declaration: LeanGauge.rank_bound
+  - declaration: LeanGauge.Axial.native_density_limit
+  - declaration: LeanGauge.Face.ampere
+  - declaration: LeanGauge.Face.source_without_matter
+  - declaration: LeanGauge.Matter.continuity
+  - declaration: LeanGauge.Matter.mismatch_exists
+  - declaration: LeanGauge.Matter.paired_obstruction
 automation:
   methods:
   - method: other

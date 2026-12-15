@@ -12,11 +12,15 @@ public import LeanPool.LatticeDiracDerivation.ComplexStructureSelection
 public import LeanPool.LatticeDiracDerivation.CubicalVectorBivectorIsometry
 public import LeanPool.LatticeDiracDerivation.FinitePeriodicSector
 public import LeanPool.LatticeDiracDerivation.FlavorClassification
+public import LeanPool.LatticeDiracDerivation.Gauge.BondLimit
 public import LeanPool.LatticeDiracDerivation.Gauge.Continuity
 public import LeanPool.LatticeDiracDerivation.Gauge.NativeOverlap
 public import LeanPool.LatticeDiracDerivation.Gauge.Nontrivial
 public import LeanPool.LatticeDiracDerivation.Gauge.SmoothLimit
 public import LeanPool.LatticeDiracDerivation.Gauge.Source
+public import LeanPool.LatticeDiracDerivation.Gauge.Split
+public import LeanPool.LatticeDiracDerivation.Gauge.SquareEnergy
+public import LeanPool.LatticeDiracDerivation.Gauge.TimeCharge
 public import LeanPool.LatticeDiracDerivation.GlobalSpectrum
 public import LeanPool.LatticeDiracDerivation.LorentzSpin
 public import LeanPool.LatticeDiracDerivation.MovingSpinInvariant
@@ -260,3 +264,64 @@ public theorem problem_smooth_maxwell :
           ∑ i, LeanGauge.eta i * LeanGauge.eta j *
             ((p i).dst 0 0 - (q i).dst 0 0) = current :=
   _root_.LeanGauge.smooth_maxwell
+
+public theorem problem_plane_preserved :
+    ∀ {S E : Type} [Fintype S] [Fintype E] (h : ℝ) (b : E → LeanDirac.Bond S)
+      (s : ℕ → LeanDirac.State S), LeanGauge.InPlane (s 0) → LeanGauge.InPlane (s 1) →
+      (∀ n, s (n + 2) = LeanGauge.advance h b (s n) (s (n + 1))) →
+      ∀ n, LeanGauge.InPlane (s n) :=
+  _root_.LeanGauge.plane_preserved
+
+public theorem problem_rank_bound :
+    ∀ p : LeanGauge.Q, LeanGauge.UnitQ p → ∀ a b : Fin 4 → ℂ,
+      (∀ i, (LeanGauge.frameTangent p (a i) (b i)).re = 0) →
+      let K := fun i j => LeanGauge.bend (a i) (b i) (a j) (b j)
+      K 0 1 * K 2 3 - K 0 2 * K 1 3 + K 0 3 * K 1 2 = 0 :=
+  _root_.LeanGauge.rank_bound
+
+public theorem problem_Axial_native_density_limit :
+    ∀ (T Z : ℝ → ℝ) (dt dz h : ℝ), h ≠ 0 → HasDerivAt T dt 0 → HasDerivAt Z dz 0 →
+      Filter.Tendsto (LeanGauge.Axial.densityAt (fun t => T (h * t) / h) Z)
+        (nhdsWithin 0 {0}ᶜ) (nhds ((dt^2 - 12 * dz^2) / 2)) :=
+  _root_.LeanGauge.Axial.native_density_limit
+
+public theorem problem_Face_ampere :
+    ∀ {S : Type} [AddCommGroup S] [Fintype S] (e : LeanGauge.Face.Steps S)
+      (G : LeanDirac.C19Lattice S) (h : ℝ), h ≠ 0 →
+      ∀ p s t : LeanDirac.State S, t = LeanGauge.advance h (LeanDirac.c19Bond G) p s →
+      ∀ (j : Fin 3) (x : S),
+        (LeanGauge.Face.electric h s t j x - LeanGauge.Face.electric h p s j x) / h =
+          12 * LeanGauge.Face.magneticCurl e s j x - LeanGauge.Face.current e G s j x :=
+  _root_.LeanGauge.Face.ampere
+
+public theorem problem_Face_source_without_matter :
+    LeanGauge.Face.current LeanGauge.Face.axes (LeanDirac.periodicC19Geometry 2)
+      LeanGauge.Face.longitudinal 2 0 = -912 :=
+  _root_.LeanGauge.Face.source_without_matter
+
+public theorem problem_Matter_continuity :
+    ∀ {S E : Type} [Fintype S] [Fintype E] (h : ℝ), h ≠ 0 →
+      ∀ (p s t : LeanDirac.State S) (b : E → LeanDirac.Bond S),
+        t = LeanGauge.advance h b p s → ∀ x : S,
+        (LeanGauge.Matter.charge h s t x - LeanGauge.Matter.charge h p s x) / h +
+          LeanGauge.Matter.outward s b x = 0 :=
+  _root_.LeanGauge.Matter.continuity
+
+public theorem problem_Matter_mismatch_exists :
+    ∀ {S : Type} [AddCommGroup S] [Fintype S] [Nonempty S]
+      (e : LeanGauge.Face.Steps S) (G : LeanDirac.C19Lattice S) (h : ℝ), h ≠ 0 →
+      ∃ s : ℕ → LeanDirac.State S,
+        (∀ n, s (n + 2) = LeanGauge.advance h (LeanDirac.c19Bond G) (s n) (s (n + 1))) ∧
+        ∀ (n : ℕ) (q : ℝ), q ≠ 0 →
+          ¬ ∀ x, LeanGauge.Face.charge e h (s n) (s (n + 1)) x =
+            q * LeanGauge.Matter.charge h (s n) (s (n + 1)) x :=
+  _root_.LeanGauge.Matter.mismatch_exists
+
+public theorem problem_Matter_paired_obstruction :
+    ∀ {S : Type} [Fintype S] [AddCommGroup S] (e : LeanGauge.Face.Steps S)
+      (G : LeanDirac.C19Lattice S) (s : LeanDirac.State S) (j : Fin 3) (x : S) (q : ℝ),
+      q ≠ 0 → LeanGauge.Face.current e G s j x = q * LeanGauge.Matter.routed e G s j x →
+      LeanGauge.Face.current e G (LeanGauge.Matter.mirror s) j x =
+        q * LeanGauge.Matter.routed e G (LeanGauge.Matter.mirror s) j x →
+      LeanGauge.Face.current e G s j x = 0 ∧ LeanGauge.Matter.routed e G s j x = 0 :=
+  _root_.LeanGauge.Matter.paired_obstruction
