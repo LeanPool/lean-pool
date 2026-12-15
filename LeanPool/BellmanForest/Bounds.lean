@@ -3,6 +3,7 @@ Copyright (c) 2026 Lean Pool contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jean-Charles Gouleau, Lean Pool contributors
 -/
+-- Modified by Lean Pool contributors for integration and proof maintenance.
 module
 
 public import LeanPool.BellmanForest.Gibbs

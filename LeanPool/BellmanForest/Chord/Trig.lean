@@ -3,6 +3,7 @@ Copyright (c) 2026 Jean-Charles Gouleau. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jean-Charles Gouleau
 -/
+-- Modified by Lean Pool contributors for integration and proof maintenance.
 module
 
 import Mathlib.Analysis.Real.Pi.Bounds
