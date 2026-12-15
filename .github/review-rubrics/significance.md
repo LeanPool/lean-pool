@@ -18,11 +18,22 @@ You are reviewing **one dimension** of this PR: whether the mathematics (or comp
 
 ## Small project imports
 
-Check the imported line count of each new project at the reviewed head. Count
-the project's own `.lean` source with `wc -l` where a checkout is available. Use
-the complete diff for newly added files when reviewing from text alone. Exclude
-vendored dependencies, generated import indexes, challenge/submission
+Check the imported line count of each new project at the reviewed head. Use
+verified totals identified by that revision if supplied with the review
+evidence. When working from a checkout, verify the revision, identify all of
+the project's eligible files, and use `wc -l` on the committed contents.
+Exclude vendored dependencies, generated import indexes, challenge/submission
 scaffolding, and unrelated examples or tests. Assess each project separately.
+
+A source portion's paths and the coverage manifest's character offsets do
+not establish a project total. In a text-only review, use the complete
+patches for newly added files. If the review is split and an exact total is
+unavailable, record the paths and counts of eligible files whose complete
+patches you have checked in `evidence_summary`. Identify incomplete patches in
+`open_questions`. The integration review must reconcile all eligible paths
+without counting a file twice and use source requests for missing evidence.
+Keep the question open if the evidence still does not support a project
+total.
 
 An import below 1,000 lines normally falls short of the significance bar.
 Accept it only when the completed result is unusually significant in its own
