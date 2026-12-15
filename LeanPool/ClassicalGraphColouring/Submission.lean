@@ -6,6 +6,7 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.ClassicalGraphColouring.Galvin.Galvin
+public import LeanPool.ClassicalGraphColouring.GalvinMultigraph.Main
 public import LeanPool.ClassicalGraphColouring.Spectrum.Bounds
 meta import LeanPoolLinters.Challenge
 
@@ -37,3 +38,12 @@ public theorem problem_hoffman_chromatic.{u_1} :
                   (⨅ (i : V), hA.eigenvalues i) ≤
               (↑c : ℝ) :=
   _root_.SpectralBounds.hoffman_chromatic
+
+public theorem problem_galvin_multigraph.{u_1, u_2, u_3, u_4} :
+    ∀ {A : Type u_1} {B : Type u_2} {E : Type u_3} {Color : Type u_4}
+      [Fintype A] [Fintype B] [Finite E] (a : E → A) (b : E → B)
+      (lists : E → Finset Color),
+      (∀ e, GalvinMultigraph.maxDegree a b ≤ (lists e).card) →
+      ∃ coloring : E → Color, (∀ e, coloring e ∈ lists e) ∧
+        GalvinMultigraph.Proper a b coloring :=
+  _root_.GalvinMultigraph.galvin
