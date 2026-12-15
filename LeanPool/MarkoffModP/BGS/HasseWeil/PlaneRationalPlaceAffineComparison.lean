@@ -13,8 +13,9 @@ public import LeanPool.MarkoffModP.BGS.HasseWeil.GeneralSquareFieldStepanovCount
 public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.LinearAlgebra.Dimension.Localization
 public import Mathlib.RingTheory.RamificationInertia.Basic
+public import LeanPool.MarkoffModP.BGS.HasseWeil.PlaneRationalPlaceCenterTools
 
-/- Modified for Lean Pool to compose the residue algebra maps directly. -/
+/- Modified for Lean Pool to share the residue and local center proofs. -/
 
 /-!
 # Rational normalization places and affine exceptional fibers
@@ -544,26 +545,7 @@ private theorem mem_valuationSubring_of_polynomial_root
     (hinjective : Function.Injective (algebraMap A E))
     (hlcUnit : IsUnit (algebraMap A V F.leadingCoeff))
     (hroot : Polynomial.aeval x F = 0) : x ∈ V := by
-  let G : V[X] := F.map (algebraMap A V)
-  have hmap : Function.Injective (algebraMap A V) := by
-    intro p q hpq
-    apply hinjective
-    have h := congrArg (algebraMap V E) hpq
-    simpa only [IsScalarTower.algebraMap_apply A V E] using h
-  have hGUnit : IsUnit G.leadingCoeff := by
-    rw [Polynomial.leadingCoeff_map_of_injective hmap F]
-    exact hlcUnit
-  have hGRoot : Polynomial.aeval x G = 0 := by
-    rw [Polynomial.aeval_def, Polynomial.eval₂_map, ← IsScalarTower.algebraMap_eq A V E]
-    exact hroot
-  let H : V[X] := hGUnit.unit⁻¹ • G
-  have hHMonic : H.Monic := Polynomial.monic_of_isUnit_leadingCoeff_inv_smul hGUnit
-  have hHRoot : Polynomial.aeval x H = 0 := by
-    change Polynomial.aeval x (hGUnit.unit⁻¹ • G) = 0
-    rw [Units.smul_def, map_smul, hGRoot, smul_zero]
-  have hintegral : IsIntegral V x := ⟨H, hHMonic, hHRoot⟩
-  obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hintegral
-  exact hy ▸ y.2
+  exact mem_valuationSubring_of_aeval_eq_zero_of_leadingCoeff_isUnit V F x hinjective hlcUnit hroot
 
 omit [Fintype K] in
 /-- Away from the leading-coefficient zero locus, the second plane
@@ -658,36 +640,7 @@ private theorem eval_pair_eq_zero_of_residue
     (hb : algebraMap K m.ResidueField b = algebraMap V m.ResidueField yv)
     (hroot : MvPolynomial.eval₂ (algebraMap K E) ![(xv : E), (yv : E)] f = 0) :
     MvPolynomial.eval ![a, b] f = 0 := by
-  let evalV : MvPolynomial (Fin 2) K →+* V :=
-    MvPolynomial.eval₂Hom (algebraMap K V) ![xv, yv]
-  have hfV : evalV f = 0 := by
-    apply Subtype.ext
-    change algebraMap V E (MvPolynomial.eval₂ (algebraMap K V) ![xv, yv] f) = 0
-    rw [MvPolynomial.eval₂_comp_left, ← IsScalarTower.algebraMap_eq K V E]
-    have hcoordinates : (algebraMap V E) ∘ ![xv, yv] = ![(xv : E), (yv : E)] := by
-      funext i
-      fin_cases i <;> rfl
-    rw [hcoordinates]
-    exact hroot
-  let evalK : MvPolynomial (Fin 2) K →+* K :=
-    MvPolynomial.eval₂Hom (RingHom.id K) ![a, b]
-  have hcomp : (algebraMap K m.ResidueField).comp evalK =
-      (algebraMap V m.ResidueField).comp evalV := by
-    apply MvPolynomial.ringHom_ext
-    · intro c
-      simp only [RingHom.comp_apply, evalK, evalV,
-        MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]
-      exact (IsScalarTower.algebraMap_apply K V m.ResidueField c).symm
-    · intro i
-      fin_cases i
-      · simpa [evalK, evalV] using ha
-      · simpa [evalK, evalV] using hb
-  change evalK f = 0
-  apply (algebraMap K m.ResidueField).injective
-  calc
-    algebraMap K m.ResidueField (evalK f) = algebraMap V m.ResidueField (evalV f) :=
-      DFunLike.congr_fun hcomp f
-    _ = algebraMap K m.ResidueField 0 := by rw [hfV, map_zero, map_zero]
+  exact eval_pair_eq_zero_of_residue_coordinates V m f xv yv a b ha hb hroot
 
 /-- The affine residue center of a rational finite normalization place away
 from the leading-coefficient/discriminant locus.  Both plane coordinates are
@@ -859,9 +812,7 @@ theorem planeCurveGoodRationalFinitePlaceCenter_firstCoordinate
         (secondCoordinateAffineExceptionalPolynomial f),
       (planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q).1.1 =
         rationalFinitePlaceBaseCoordinate K (PlaneCurveFunctionField f) Q.1 := by
-  classical
-  dsimp only
-  intro Q
+  intro hx Q
   rfl
 
 omit [Fintype K] in
@@ -937,13 +888,7 @@ theorem planeCurveGoodRationalFinitePlaceCenter_secondCoordinate_residue
   let : Module K E := Algebra.toModule
   let : IsScalarTower K K[X] B := IsScalarTower.of_algebraMap_eq' rfl
   let : IsScalarTower K (RatFunc K) E :=
-    IsScalarTower.of_algebraMap_eq' (by
-      ext c
-      have h := congrArg
-        (fun g : Polynomial K →+* E => g (Polynomial.C c))
-        (ratFuncSpecialization_comp_polynomial_algebraMap
-          (planeCurveFunction f 0) hx)
-      simpa [E, planeCurveFirstCoordinateRatFuncAlgebra] using h.symm)
+    planeCurveFirstCoordinate_constantScalarTower f hx
   let : IsScalarTower K K[X] E := IsScalarTower.of_algebraMap_eq fun c =>
     (IsScalarTower.algebraMap_apply K (RatFunc K) E c).trans
       (congrArg (algebraMap (RatFunc K) E)
@@ -1003,70 +948,7 @@ private theorem exists_centered_coordinate_hom
       (∀ r, ((φ r : V) : E) = ι r) ∧
         Ideal.comap φ (IsLocalRing.maximalIdeal V) =
           (affinePlaneCurvePointMaximalIdeal f z).asIdeal := by
-  let A := PlaneCurveCoordinateRing f
-  let m := IsLocalRing.maximalIdeal V
-  let evalV : MvPolynomial (Fin 2) K →+* V :=
-    MvPolynomial.eval₂Hom (algebraMap K V) ![xv, yv]
-  have hfV : evalV f = 0 := by
-    apply Subtype.ext
-    simp only [evalV, MvPolynomial.coe_eval₂Hom]
-    change algebraMap V E
-      (MvPolynomial.eval₂ (algebraMap K V) ![xv, yv] f) = 0
-    rw [MvPolynomial.eval₂_comp_left,
-      ← IsScalarTower.algebraMap_eq K V E]
-    have hcoordinatesE : (algebraMap V E) ∘ ![xv, yv] =
-        ![(xv : E), (yv : E)] := by
-      funext i
-      fin_cases i <;> rfl
-    rw [hcoordinatesE]
-    exact hroot
-  let φ : A →+* V := Ideal.Quotient.lift (Ideal.span {f}) evalV (by
-    intro g hg
-    obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton.mp hg
-    rw [map_mul, hfV, zero_mul])
-  have hφE : ∀ r : A, ((φ r : V) : E) = ι r := by
-    intro r
-    suffices (algebraMap V E).comp φ = ι.toRingHom by
-      exact DFunLike.congr_fun this r
-    apply Ideal.Quotient.ringHom_ext
-    apply MvPolynomial.ringHom_ext
-    · intro c
-      simp only [RingHom.comp_apply, φ, Ideal.Quotient.lift_mk, evalV,
-        MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]
-      change algebraMap V E (algebraMap K V c) = ι (algebraMap K A c)
-      rw [ι.commutes, IsScalarTower.algebraMap_apply K V E]
-    · intro i
-      simp only [RingHom.comp_apply, φ, Ideal.Quotient.lift_mk, evalV,
-        MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X]
-      change algebraMap V E (![xv, yv] i) = ι (planeCurveCoordinate f i)
-      exact (hι i).symm
-  have hrescomp : (algebraMap V m.ResidueField).comp φ =
-      (algebraMap K m.ResidueField).comp (planeCurvePointEval f z) := by
-    apply Ideal.Quotient.ringHom_ext
-    apply MvPolynomial.ringHom_ext
-    · intro c
-      simp only [RingHom.comp_apply, φ, Ideal.Quotient.lift_mk, evalV,
-        MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C,
-        planeCurvePointEval, Ideal.Quotient.lift_mk]
-      exact (IsScalarTower.algebraMap_apply K V m.ResidueField c).symm
-    · intro i
-      fin_cases i
-      · simpa [φ, evalV, planeCurvePointEval] using hfirst.symm
-      · simpa [φ, evalV, planeCurvePointEval] using hsecond.symm
-  refine ⟨φ, hφE, ?_⟩
-  apply Ideal.ext
-  intro r
-  change φ r ∈ m ↔ planeCurvePointEval f z r = 0
-  rw [← Ideal.algebraMap_residueField_eq_zero]
-  have hr := DFunLike.congr_fun hrescomp r
-  simp only [RingHom.comp_apply] at hr
-  rw [hr]
-  constructor
-  · intro h
-    apply (algebraMap K m.ResidueField).injective
-    simpa using h
-  · intro h
-    simp [h]
+  exact exists_centered_coordinate_hom_of_residue f V ι xv yv hι hroot z hfirst hsecond
 
 
 omit [Fintype K] in
@@ -1138,13 +1020,7 @@ theorem exists_planeCurveGoodRationalFinitePlace_centeredCoordinateRingHom
   let : Module K E := Algebra.toModule
   let : IsScalarTower K K[X] B := IsScalarTower.of_algebraMap_eq' rfl
   let : IsScalarTower K (RatFunc K) E :=
-    IsScalarTower.of_algebraMap_eq' (by
-      ext c
-      have h := congrArg
-        (fun g : Polynomial K →+* E => g (Polynomial.C c))
-        (ratFuncSpecialization_comp_polynomial_algebraMap
-          (planeCurveFunction f 0) hx)
-      simpa [E, planeCurveFirstCoordinateRatFuncAlgebra] using h.symm)
+    planeCurveFirstCoordinate_constantScalarTower f hx
   let : IsScalarTower K K[X] E := IsScalarTower.of_algebraMap_eq fun c =>
     (IsScalarTower.algebraMap_apply K (RatFunc K) E c).trans
       (congrArg (algebraMap (RatFunc K) E)
@@ -1266,7 +1142,7 @@ theorem planeCurveGoodRationalFinitePlaceCenter_partialY_ne_zero
   let z := planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q
   have hresultant : (secondCoordinateCriticalResultant f).eval z.1.1 = 0 :=
     secondCoordinateCriticalResultant_eval_eq_zero_of_common_zero
-      hpartialSecond z.1.1 z.1.2 z.2 (by simpa [z] using hzero)
+      hpartialSecond z.1.1 z.1.2 z.2 hzero
   have hgood := Q.2
   change ((planeCurvePolynomialInSecondCoordinate f).leadingCoeff *
       secondCoordinateCriticalResultant f).eval
@@ -1292,93 +1168,7 @@ private theorem valuationSubring_eq_dominating_of_centered_hom
     (hV : V ≠ ⊤) (r0 : A) (hr0mem : r0 ∈ m.asIdeal)
     (hr0map : algebraMap A E r0 ≠ 0) :
     V = dominatingValuationSubring (A := A) (L := E) m := by
-  let D := dominatingValuationSubring (A := A) (L := E) m
-  let Wsub : Subalgebra A E :=
-    Localization.subalgebra.ofField E m.asIdeal.primeCompl
-      m.asIdeal.primeCompl_le_nonZeroDivisors
-  let : IsDiscreteValuationRing Wsub :=
-    IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing
-      (IsLocalization.algEquiv m.asIdeal.primeCompl
-        (Localization.AtPrime m.asIdeal) Wsub).toRingEquiv
-  let W : ValuationSubring E :=
-    ValuationSubring.ofSubring Wsub.toSubring fun x => by
-      simpa [IsLocalization.IsInteger] using
-        ValuationRing.isInteger_or_isInteger Wsub x
-  let : Algebra A W := Wsub.algebra'
-  let : IsLocalization m.asIdeal.primeCompl W :=
-    Localization.subalgebra.isLocalization_ofField E
-      m.asIdeal.primeCompl m.asIdeal.primeCompl_le_nonZeroDivisors
-  let eW : Wsub ≃+* W :=
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
-      left_inv := fun x => Subtype.ext rfl
-      right_inv := fun x => Subtype.ext rfl
-      map_add' := fun _ _ => rfl
-      map_mul' := fun _ _ => rfl }
-  let : IsDiscreteValuationRing W :=
-    IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing eW
-  have hWV : W ≤ V := by
-    intro x hx
-    change x ∈ Wsub at hx
-    rcases hx with ⟨a, s, hs, rfl⟩
-    have haV : algebraMap A E a ∈ V := by
-      rw [← hφE a]
-      exact (φ a).property
-    have hsV : algebraMap A E s ∈ V := by
-      rw [← hφE s]
-      exact (φ s).property
-    let sv : V := φ s
-    have hsvNot : sv ∉ IsLocalRing.maximalIdeal V := by
-      intro hsv
-      apply hs
-      rw [← hcenter]
-      exact hsv
-    have hsvUnit : IsUnit sv := by
-      by_contra hunit
-      apply hsvNot
-      rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-      exact hunit
-    have hinvV : (algebraMap A E s)⁻¹ ∈ V := by
-      have h := Submonoid.inv_mem_of_isUnit (S := V) hsvUnit
-      rwa [hφE s] at h
-    exact V.toSubring.mul_mem haV hinvV
-  have hWVeq : W = V :=
-    ValuationSubring.eq_of_le_of_ne_top W hWV hV
-  have hWD : W ≤ D := by
-    intro x hx
-    change x ∈ Wsub at hx
-    rcases hx with ⟨a, s, hs, rfl⟩
-    have haD : algebraMap A E a ∈ D :=
-      range_le_dominatingValuationSubring m ⟨a, rfl⟩
-    have hsD : algebraMap A E s ∈ D :=
-      range_le_dominatingValuationSubring m ⟨s, rfl⟩
-    let sd : D := ⟨algebraMap A E s, hsD⟩
-    have hsdNot : sd ∉ IsLocalRing.maximalIdeal D := by
-      intro hsd
-      apply hs
-      rw [pointIdeal_eq_comap_dominatingValuationSubring_maximalIdeal
-        (A := A) (L := E)]
-      exact hsd
-    have hsdUnit : IsUnit sd := by
-      by_contra hunit
-      apply hsdNot
-      rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-      exact hunit
-    have hinvD : (algebraMap A E s)⁻¹ ∈ D :=
-      Submonoid.inv_mem_of_isUnit (S := D) hsdUnit
-    exact D.toSubring.mul_mem haD hinvD
-  have hrNonunits : algebraMap A E r0 ∈ D.nonunits :=
-    algebraMap_mem_dominatingValuationSubring_nonunits_of_mem
-      (A := A) (L := E) m r0 hr0mem
-  have hD : D ≠ ⊤ := by
-    intro htop
-    have hnontrivial : D.valuation.IsNontrivial :=
-      (Valuation.isNontrivial_iff_exists_lt_one D.valuation).2
-        ⟨algebraMap A E r0, hr0map, hrNonunits⟩
-    exact ((ValuationSubring.eq_top_iff D).mp htop) hnontrivial
-  have hWDeq : W = D :=
-    ValuationSubring.eq_of_le_of_ne_top W hWD hD
-  exact hWVeq.symm.trans hWDeq
+  exact valuationSubring_eq_dominating_of_residue_center m V φ hφE hcenter hV r0 hr0mem hr0map
 
 omit [Fintype K] in
 /-- At a good rational finite place, the normalization valuation ring is
