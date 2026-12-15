@@ -9,7 +9,6 @@ Authors: Zayn Blore
 module
 
 public import LeanPool.AMESeven.GraphState
-public import LeanPool.AMESeven.Data
 
 /-!
 # Cut certificates for seven parties, checked in natural-number arithmetic

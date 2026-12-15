@@ -9,6 +9,7 @@ Authors: Zayn Blore
 module
 
 public import LeanPool.AMESeven.EightLevelCertificateTable
+public import LeanPool.AMESeven.Data
 
 /-! # All cut certificates for the eight-level graph state
 

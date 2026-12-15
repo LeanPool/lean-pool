@@ -26,12 +26,10 @@ Applying `ρ'` twice then gives `ψ / 64` one way and `ψ / 32` the other, so `�
 normalized.
 
 This follows the structure of Huber, Gühne and Siewert, PRL 118, 200502 (2017): the projector and
-eigenvector relations of a five-qubit marginal. Where they compare Bloch components using their
-parity rule (Lemma 1), this proof uses the state inversion, whose reversal of products does the
-same job. The tools are those of Wyderka, Huber and Gühne, PRA 97, 060101 (2018): the state
-inversion (their eq. (5)), its expansion into reductions (eq. (10)) and the relation
-`(ρ_M ⊗ 1) ψ = (ρ_{M'} ⊗ 1) ψ` for complementary parties (eq. (9)). I did not find this
-application of them to AME(7,2) written down.
+eigenvector relations in Eqs. (7) and (9), applied to the five-qubit marginal in Observation 2.
+The state inversion, its expansion into reductions, and the complementary eigenvector
+identity come from Wyderka, Huber and Gühne, PRA 97, 060101 (2018), Eqs. (5), (10), and (9),
+respectively. This proof applies those tools to the five-qubit marginal.
 
 The statement is Formal Conjectures' own `OpenQuantumProblem35.ame_7_2_not_exists`.
 -/

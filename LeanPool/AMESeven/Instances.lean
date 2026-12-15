@@ -9,6 +9,7 @@ Authors: Zayn Blore
 module
 
 public import LeanPool.AMESeven.EightLevelCertificates
+public import LeanPool.AMESeven.Data
 
 /-!
 # AME(7, q) for every odd `q`, AME(7, 4) and AME(7, 8)

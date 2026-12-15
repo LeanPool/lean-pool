@@ -9,6 +9,7 @@ Authors: Zayn Blore
 module
 
 public import LeanPool.AMESeven.Certificate
+public import LeanPool.AMESeven.Data
 
 /-! # Eight-level graph matrix and its first eighteen cut certificates -/
 

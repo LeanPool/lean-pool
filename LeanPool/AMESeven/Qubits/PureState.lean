@@ -13,21 +13,22 @@ public import LeanPool.AMESeven.Qubits.Kernel
 /-!
 # Pure states: the eigenvector and projector relations
 
-For a pure state `ψ` of `n` qubits, write `proj ψ = |ψ⟩⟨ψ|` and `red U (proj ψ) = ρ_U ⊗ 1`.
-This file proves the two facts about pure states that the non-existence proof uses (Huber, Gühne
-and Siewert, PRL 118, 200502 (2017), the relations before Observation 2):
+For a state vector `ψ` of `n` qubits, write `proj ψ = |ψ⟩⟨ψ|` and
+`red U (proj ψ) = ρ_U ⊗ 1`. The finite-sum proofs work for arbitrary vectors.
 
-* `red_mulVec_compl`: `(ρ_U ⊗ 1) ψ = (ρ_{Uᶜ} ⊗ 1) ψ`. In matrix form, with `ψ` written as a
-  `U × Uᶜ` matrix `M`, this is `(M M†) M = M (M† M)`.
-* `red_mul_red`: `(ρ_A ⊗ 1)² = tr_{Aᶜ}((1 ⊗ ρ_{Aᶜ}) |ψ⟩⟨ψ|) ⊗ 1`, which in matrix form is
-  `(M M†)² = M (M† M) M†`.
+* `red_mulVec_compl` is the vector form of Wyderka, Huber and Gühne,
+  [Eq. (9)](https://arxiv.org/pdf/1710.00758#page=2). If `ψ` is written as a
+  `U × Uᶜ` matrix `M`, the identity is `(M M†) M = M (M† M)`.
+* `red_mul_red` is the general identity used in this formalization for the projector step.
+  It expresses `(ρ_A ⊗ 1)²` as `tr_{Aᶜ}((1 ⊗ ρ_{Aᶜ}) |ψ⟩⟨ψ|) ⊗ 1`.
+  The corresponding matrix identity is `(M M†)² = M (M† M) M†`.
 
-So if `ρ_U` is maximally mixed on `U`, `(ρ_U ⊗ 1) ψ = 2^(-|U|) ψ` (`mulVec_of_maxMixed`), and so
-also `(ρ_{Uᶜ} ⊗ 1) ψ = 2^(-|U|) ψ` (with `red_mulVec_compl`); and if
-`ρ_{Aᶜ}` is maximally mixed, `ρ_A² = 2^(-|Aᶜ|) ρ_A` (`red_mul_red_of_maxMixed`). Neither needs the
-spectral theorem or a Schmidt decomposition: both are rearrangements of finite sums, checked one
-qubit at a time. A maximally mixed reduction stays maximally mixed on every smaller set
-(`IsMaxMixedOn.mono`).
+If `ρ_{Aᶜ}` is maximally mixed, the identities give
+`ρ_A² = 2^(-|Aᶜ|) ρ_A` (`red_mul_red_of_maxMixed`) and
+`(ρ_A ⊗ 1) ψ = 2^(-|Aᶜ|) ψ` (using `mulVec_of_maxMixed` and `red_mulVec_compl`).
+These specialized consequences are Huber, Gühne and Siewert’s
+[Eqs. (7) and (9)](https://arxiv.org/pdf/1608.06228#page=2) for qubits.
+A maximally mixed reduction stays maximally mixed on every smaller set (`IsMaxMixedOn.mono`).
 -/
 
 @[expose] public section

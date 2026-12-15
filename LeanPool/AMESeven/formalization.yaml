@@ -34,7 +34,8 @@ sources:
   - Otfried Gühne
   - Jens Siewert
   relationship: formalizes
-  note: Lemma 1 and Observation 2, including the Pauli parity proof.
+  note: Lemma 1 and Observation 2 for the Pauli parity proof. Equations (7) and (9) give
+    the projector and eigenvector relations when the complementary reduction is maximally mixed.
 - title: Constraints on correlations in multiqubit systems
   id: https://arxiv.org/abs/1710.00758
   authors:
@@ -42,7 +43,8 @@ sources:
   - Felix Huber
   - Otfried Gühne
   relationship: adapts
-  note: Equations (5), (9) and (10), used in the state inversion proof.
+  note: Equations (5) and (10) give the state inversion and its expansion. Equation (9)
+    gives the complementary eigenvector relation in the state inversion proof.
 related_formalizations:
 - name: zblore/fc-ame-7
   id: https://github.com/zblore/fc-ame-7/tree/974bf30aa49e4bf4b1d8f0be2eb22b9ce02cde42
