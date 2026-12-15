@@ -17,6 +17,9 @@ The input is the Collatz step and the checked sieve in `BoundedSieve.lean`. The 
 at most 32 classes and 24,000 estimated operations into each file. Each assembly joins 16
 starting classes. Lean checks all generated declarations during the project build.
 
+The level-17 classes selected by the compiler memory profile use private subtree checks of at
+most 4,500 packed steps. The emitter joins those checks without replaying their parent tests.
+
 From the repository root, build `LeanPool.Collatz.Certificate.ReplayGenerator`. Put the
 following driver in a scratch directory on the work disk.
 
@@ -77,6 +80,51 @@ private def className (level residue : Nat) : String := s!"class_{level}_{residu
 private def replayStatement (level residue : Nat) : String :=
   s!"boundedSieve 434 1000 {24 - level} {level} {residue} = true"
 
+-- These level-17 classes exceeded the packed-step budget in the high-memory replay files.
+-- Record their residues so regeneration does not depend on the machine's memory measurements.
+private def profiledResidues : Array Nat :=
+  #[871, 3175, 8191, 9663, 12135, 13983, 14495, 17647, 18431, 18943, 20095,
+    26471, 27647, 28007, 28415, 28519, 28671, 29439, 29935, 31463, 34239, 38683,
+    39707, 39935, 40703, 42011, 44271, 44903, 45307, 45807, 46319, 49151, 49263,
+    50971, 53247, 54271, 55039, 56319, 56575, 57087, 59871, 65307, 67355, 69479,
+    70299, 72703, 73471, 73895, 79871, 80383, 81407, 82559, 83739, 84863, 87279,
+    91695, 92159, 92671, 93823, 95679, 96703, 97279, 98303, 106495, 107007, 107967,
+    108159, 108543, 109695, 110207, 116895, 117919, 122303, 122879, 123839, 124351, 124927,
+    125439, 126591, 126975, 127295, 129183, 130919]
+
+private def subclassName (root : String) (level residue : Nat) : String :=
+  s!"{root}.subclass_{level}_{residue}"
+
+private def replayWitnesses (root : String) : ReplayLayout → Nat → Nat → Array String
+  | .check, level, residue =>
+    #[s!"private theorem {subclassName root level residue} :\n" ++
+      s!"    {replayStatement level residue} := by decide +kernel"]
+  | .join even odd, level, residue =>
+    replayWitnesses root even (level + 1) residue ++
+      replayWitnesses root odd (level + 1) (residue + 2 ^ level)
+
+private def replayProof (root : String) : ReplayLayout → Nat → Nat → String × Array String
+  | .check, level, residue => (s!"exact {subclassName root level residue}", #[])
+  | .join even odd, level, residue =>
+    let bullet (proof : String × Array String) :=
+      #[s!"· {proof.1}"] ++ proof.2.map ("  " ++ ·)
+    let evenProof := replayProof root even (level + 1) residue
+    let oddProof := replayProof root odd (level + 1) (residue + 2 ^ level)
+    ("refine boundedSieve_of_children (blocks := 434) (fuel := 1000)",
+      #[s!"  (depth := {23 - level}) (level := {level}) (residue := {residue}) ?_ ?_"] ++
+        bullet evenProof ++ bullet oddProof)
+
+private def replayDeclarations (slice : Slice) : Except String (Array String) := do
+  let name := className slice.level slice.residue
+  let statement := s!"theorem {name} :\n    {replayStatement slice.level slice.residue}"
+  if slice.level != 17 || !profiledResidues.contains slice.residue then
+    return #[statement ++ " := by decide +kernel"]
+  let layout ← planReplay 4500 slice
+  let (first, rest) := replayProof name layout slice.level slice.residue
+  let proof := String.intercalate "\n" ((#[first] ++ rest).toList.map ("    " ++ ·))
+  return (replayWitnesses name layout slice.level slice.residue).push
+    (statement ++ " := by\n  as_aux_lemma =>\n" ++ proof)
+
 private def groupFiles (slices : Array Slice) : Array (Array Slice) := Id.run do
   let mut groups := #[]
   let mut current := #[]
@@ -99,9 +147,7 @@ private def writeReplays (output : System.FilePath) (groups : Array (Array Slice
     let mut body := #[]
     for slice in group do
       modules := modules.insert (slice.level, slice.residue) (modulePrefix ++ name)
-      let lemmaName := className slice.level slice.residue
-      let statement := replayStatement slice.level slice.residue
-      body := body.push s!"theorem {lemmaName} :\n    {statement} := by decide +kernel"
+      body := body ++ (← IO.ofExcept (replayDeclarations slice))
     writeModule output name #["LeanPool.Collatz.BoundedSieve"]
       "# Bounded descent for selected residue classes" body
   return modules
