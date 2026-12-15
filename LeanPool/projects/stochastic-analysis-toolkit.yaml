@@ -39,8 +39,7 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   Taylor estimate, Gaussian convolution and deconvolution along sequences on varying
   probability spaces with an L² Slutsky lemma and the subsequence principle, moment bounds for
   polynomials in centred independent Bernoulli variables, the Harris inequality for product
-  Bernoulli measures as a corollary of Mathlib's FKG inequality, and the agreement of the two
-  Hoeffding decompositions on a finite index set.
+  Bernoulli measures as a corollary of Mathlib's FKG inequality.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
