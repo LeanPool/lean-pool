@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Wigner's theorem for finite-dimensional complex rays
+  description: Every transition-probability-preserving self-map of complex projective
+    space in finite dimension is induced by a linear isometry equivalence or by such
+    an equivalence composed with conjugation. The library also proves the unitary-matrix
+    formulation and uniqueness up to phase for two lifts of the same kind.
+  authors:
+  - Zayn Blore
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81R05
+  - 46C05
+sources:
+- title: An elementary proof for the non-bijective version of Wigner's theorem
+  relationship: formalizes
+  id: https://doi.org/10.1016/j.physleta.2014.05.039
+  authors:
+  - György Pál Gehér
+  note: The non-bijective theorem specialized to finite dimension. Blore uses orthonormal
+    frames and real and imaginary probes on pairs of coordinates.
+- title: Note on Wigner’s Theorem on Symmetry Operations
+  authors:
+  - Valentine Bargmann
+  relationship: formalizes
+  id: https://doi.org/10.1063/1.1704188
+  note: Section 1.2, uniqueness of a lift up to a common phase.
+related_formalizations:
+- name: zblore/wigner-lean
+  id: https://github.com/zblore/wigner-lean/tree/5f5c8784bdc789cf846073f80e2e23997475e52a
+  relationship: adapts
+  note: 'Source revision recorded on import: 5f5c8784bdc789cf846073f80e2e23997475e52a.'
+- name: Palomar record for Wigner’s theorem
+  id: https://open-research-index.vercel.app/r/palomar/PALOMAR-2026-11-16-000015
+  relationship: adapts
+  note: Registers the six endpoints at the upstream commit.
+- name: Sequential products and real Wigner rigidity
+  id: https://github.com/ehrlich-b/sequential-products-lean/blob/2751a8d9500a370dec971416b07f79707b2fc8bb/RadicalRelativity/Vendor/Wigner/WignerRigidity.lean
+  relationship: other
+  note: The complex rigidity proof there is vendored from Blore’s csd-lean4. The main
+    project proves its own real case.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Projectivization.wigner
+  - declaration: Projectivization.wigner_unique
+  - declaration: Projectivization.wigner_unique_antiunitary
+  - declaration: Projectivization.wigner_unitaryGroup
+  - declaration: Projectivization.wigner_unitaryGroup_unique
+  - declaration: Projectivization.wigner_unitaryGroup_unique_antiunitary
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude
+    framework: Claude Code
+  notes: Zayn Blore directed the agentic drafting and checked the Lean code. See the
+    pinned upstream manifest for version-specific provenance.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
