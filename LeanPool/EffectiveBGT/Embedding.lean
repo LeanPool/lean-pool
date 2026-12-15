@@ -32,7 +32,8 @@ open Classical in
 def budget213 (D : ℕ) := 128 * (D + 1) + 128 * (D + 1) * (D + 1) * (D + 1) + 34 * D + 14
 
 open Classical in
-/-- The radius where the local embedding of Theorem 2.13 is available. -/
+/-- A radius for the local embedding in the variant of Breuillard–Green–Tao,
+Theorem 2.13, using `Local.Approximate`. -/
 def radius213 (D : ℕ) := cutAt D / Chart.growth D / 10000
 
 open Classical in

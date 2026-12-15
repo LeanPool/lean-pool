@@ -21,7 +21,8 @@ def GlobalCopy {G : Type} (L : Local G) (V : Set G) : Prop :=
     f L.e = 1 ∧ (∀ x ∈ V, f (L.inv x) = (f x)⁻¹) ∧
     ∀ x ∈ V, ∀ y ∈ V, ∀ z ∈ V, L.mul x y z ↔ f x * f y = f z
 
-/-- Effective BGT 2.13. The embedding includes the fourth power. -/
+/-- An effective variant of Breuillard–Green–Tao, Theorem 2.13, with Gupta's
+identity-containing covers. The embedding includes the fourth power of the resulting set. -/
 def Theorem213 : Prop :=
   ∀ K : ℝ, 1 ≤ K →
     let k : ℕ := max 2 ⌈K⌉₊

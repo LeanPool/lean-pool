@@ -8,9 +8,9 @@ module
 
 public import LeanPool.EffectiveBGT.Volume
 
-/-! Theorem 2.10. Choose the numerical bounds from K, apply the normal
-form theorem to the coefficient quotient, and take its full preimage
-in the saturated window of Definition 2.9. -/
+/-! Theorem 2.10 of Breuillard–Green–Tao with the identity-containing cover
+from `Local.Approximate`. The normal form theorem applies to the coefficient
+quotient, and the coset progression is its full preimage in the saturated window. -/
 
 @[expose] public section
 
@@ -53,7 +53,7 @@ theorem Regular.preimage {G : Type} {L : Local G} {K : ℝ} {A : Finset G}
 end Local.Paths
 
 open Classical in
-/-- Breuillard–Green–Tao, Theorem 2.10, for local approximate groups. -/
+/-- Breuillard–Green–Tao, Theorem 2.10, with Gupta's identity-containing local cover. -/
 theorem theorem210 : BGT.Theorem210 := by
   intro K hK
   let D := packingCount K

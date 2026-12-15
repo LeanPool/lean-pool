@@ -8,8 +8,9 @@ module
 
 public import LeanPool.EffectiveBGT.Statement
 
-/-! Lower bounds at arbitrary fixed powers for 200-local approximate
-groups. There are no normality, rank or step restrictions. -/
+/-! The factorial size obstruction for normal-form coset nilprogressions in any
+positive power of these 200-local approximate groups. The bound applies with any
+normal form constant, rank or step. -/
 
 @[expose] public section
 namespace BGT

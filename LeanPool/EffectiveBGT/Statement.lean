@@ -23,9 +23,10 @@ def CosetNormal {G : Type} (L : Local G) (P : Finset G)
     D.quotient.Normal B r s C ∧
     ∀ x, x ∈ P ↔ x ∈ D.W ∧ D.π x ∈ B
 
-/-- Theorem 2.10. All bounds are chosen before the ambient group and A.
-The normality parameter may vary below a uniform bound because increasing
-it enlarges the auxiliary word domains in Definition 2.6(i). -/
+/-- Breuillard–Green–Tao, Theorem 2.10, under Gupta's identity-containing
+cover convention `Local.Approximate`. All bounds are uniform over the ambient
+group and approximate group. The normality parameter may vary below a uniform
+bound because increasing it enlarges the auxiliary word domains in Definition 2.6(i). -/
 def Theorem210 : Prop :=
   ∀ K : ℝ, 1 ≤ K →
   ∃ (rankBound stepBound : ℕ) (normalBound sizeBound : ℝ),

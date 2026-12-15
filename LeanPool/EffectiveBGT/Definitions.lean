@@ -60,7 +60,11 @@ def pair (A B : Set G) : Set G :=
 /-- A set containing the identity and closed under inversion. -/
 def Symmetric (A : Set G) : Prop := L.e ∈ A ∧ ∀ a ∈ A, L.inv a ∈ A
 
-/-- 1.1–1.2. Symmetry makes the domain on A ∪ A⁻¹ the domain on A. -/
+/-- Gupta's local covering convention in §1.1 of
+[arXiv:2612.19666v1](https://arxiv.org/html/2612.19666v1). Both `A` and the
+covering set `X` contain the identity and are closed under inversion. Every
+word of length 200 over `A` has a product, and at most `K` translates with
+centers in the cube cover the square. -/
 def Approximate (K : ℝ) (A : Finset G) : Prop :=
   L.Symmetric A ∧ L.Domain A 200 ∧
   ∃ X : Finset G, L.Symmetric X ∧ (X : Set G) ⊆ L.power A 3 ∧
