@@ -25,7 +25,8 @@ to bound the `1`-Wasserstein distance to the Gaussian law by Stein's method.
   `f_h' w = w f_h w + h w - E[h(Z)]`.
 * `ProbabilityTheory.abs_deriv_steinSolution_le_sqrt_two_div_pi`: the sharp bound
   `|f_h'| ≤ √(2/π) K`.
-* `ProbabilityTheory.abs_deriv_steinSolution_le`: the weaker bound `|f_h'| ≤ (1 + √(2/π)) K`.
+* `ProbabilityTheory.abs_deriv_steinSolution_le`: the weaker bound
+  `|f_h'| ≤ (1 + √(2/π)) K`.
 * `ProbabilityTheory.lipschitzWith_deriv_steinSolution`: `f_h'` is `2K`-Lipschitz.
 * `ProbabilityTheory.mul_integral_Ioi_gaussianPDFReal_le` and
   `ProbabilityTheory.mul_gaussianPDFReal_le_integral_Ioi`: the Mills ratio bound
@@ -573,57 +574,6 @@ private theorem exists_steinSolution_decomp (hh : LipschitzWith K h) (w : ℝ) :
     rw [gaussianPDFReal_zero_neg, ← integral_Iic_gaussianPDFReal_eq] at this
     exact this
 
-/-- The algebra behind the bound on `f_h'`: `w f + P + Q = (1 - w T / φ) P + (1 + w Φ / φ) Q`,
-both coefficients are nonnegative by the Mills ratio bound, and the resulting bound
-`2 φ + 2 w (Φ - T) - 2 w² Φ T / φ` is at most `1 + 2 φ` by Gordon's bound. -/
-private theorem abs_mul_add_le_of_decomp {K w φ P Q Φ T f : ℝ} (hK : 0 ≤ K) (hφ : 0 < φ)
-    (hsum : Φ + T = 1) (hΦ : 0 ≤ Φ) (hT : 0 ≤ T) (hP : |P| ≤ K * (w * Φ + φ))
-    (hQ : |Q| ≤ K * (φ - w * T))
-    (hf : φ * f = -T * P + Φ * Q) (g1 : w * φ ≤ (1 + w ^ 2) * T)
-    (g2 : -w * φ ≤ (1 + w ^ 2) * Φ) (m1 : w * T ≤ φ) (m2 : -w * Φ ≤ φ) :
-    |w * f + (P + Q)| ≤ K * (1 + 2 * φ) := by
-  set M := φ⁻¹
-  have hM : M * φ = 1 := inv_mul_cancel₀ hφ.ne'
-  have hM0 : 0 < M := inv_pos.2 hφ
-  have hf' : f = M * (-T * P + Φ * Q) := by rw [← hf, ← mul_assoc, hM, one_mul]
-  have d1 : 0 ≤ 1 - w * M * T := by
-    have := mul_le_mul_of_nonneg_left m1 hM0.le
-    linear_combination this + hM
-  have d2 : 0 ≤ 1 + w * M * Φ := by
-    have := mul_le_mul_of_nonneg_left m2 hM0.le
-    linear_combination this + hM
-  have G1 : w ≤ (1 + w ^ 2) * M * T := by
-    have := mul_le_mul_of_nonneg_left g1 hM0.le
-    linear_combination this - w * hM
-  have G2 : -w ≤ (1 + w ^ 2) * M * Φ := by
-    have := mul_le_mul_of_nonneg_left g2 hM0.le
-    linear_combination this + w * hM
-  have heq : w * f + (P + Q) = (1 - w * M * T) * P + (1 + w * M * Φ) * Q := by
-    rw [hf']
-    ring
-  have hid : (1 - w * M * T) * (w * Φ + φ) + (1 + w * M * Φ) * (φ - w * T) =
-      2 * φ + 2 * (w * (Φ - T) - w ^ 2 * M * Φ * T) := by
-    linear_combination w * (Φ - T) * hM
-  have hw2 : 0 < 1 + w ^ 2 := by positivity
-  have hkey : 2 * (w * (Φ - T) - w ^ 2 * M * Φ * T) ≤ 1 := by
-    refine le_of_mul_le_mul_left ?_ hw2
-    rcases le_total 0 w with hw | hw
-    · have h1 := mul_le_mul_of_nonneg_left G1 (by positivity : 0 ≤ w ^ 2 * Φ)
-      nlinarith [sq_nonneg (w - 1), mul_nonneg (mul_nonneg hw hT) hw2.le]
-    · have h1 := mul_le_mul_of_nonneg_left G2 (by positivity : 0 ≤ w ^ 2 * T)
-      nlinarith [sq_nonneg (w + 1), mul_nonneg (mul_nonneg (neg_nonneg.2 hw) hΦ) hw2.le]
-  rw [heq]
-  calc |(1 - w * M * T) * P + (1 + w * M * Φ) * Q|
-      ≤ (1 - w * M * T) * |P| + (1 + w * M * Φ) * |Q| := by
-        refine (abs_add_le _ _).trans ?_
-        rw [abs_mul, abs_mul, abs_of_nonneg d1, abs_of_nonneg d2]
-    _ ≤ (1 - w * M * T) * (K * (w * Φ + φ)) + (1 + w * M * Φ) * (K * (φ - w * T)) := by
-        gcongr
-    _ = K * (2 * φ + 2 * (w * (Φ - T) - w ^ 2 * M * Φ * T)) := by
-        rw [← hid]
-        ring
-    _ ≤ K * (1 + 2 * φ) := by nlinarith
-
 /-- The algebra behind the Lipschitz bound: `(1 + w²) f + w (P + Q) = -c₁ P + c₂ Q` with
 `c₁ = (1 + w²) T / φ - w ≥ 0` and `c₂ = (1 + w²) Φ / φ + w ≥ 0` (Gordon's bound), and
 `c₁ (w Φ + φ) + c₂ (φ - w T) = 1`. -/
@@ -665,23 +615,6 @@ theorem two_mul_inv_sqrt_two_mul_pi : 2 * (√(2 * π))⁻¹ = √(2 / π) := by
   have hπ : 0 < π := pi_pos
   rw [show (2 : ℝ) / π = 2 ^ 2 / (2 * π) by field_simp, Real.sqrt_div' _ (by positivity),
     Real.sqrt_sq zero_le_two, div_eq_mul_inv]
-
-/-- **Bound on the derivative of the Stein solution**: if `h` is `K`-Lipschitz, then
-`|f_h'| ≤ (1 + √(2/π)) K`. -/
-theorem abs_deriv_steinSolution_le (hh : LipschitzWith K h) (w : ℝ) :
-    |deriv (steinSolution h) w| ≤ (1 + √(2 / π)) * K := by
-  obtain ⟨P, Q, Φ, T, hsum, hΦ, hT, hP, hQ, hf, hPQ, g1, g2, m1, m2, -⟩ :=
-    exists_steinSolution_decomp hh w
-  rw [deriv_steinSolution hh, hPQ]
-  refine (abs_mul_add_le_of_decomp K.2 (gaussianPDFReal_pos 0 1 w one_ne_zero) hsum hΦ hT hP hQ hf
-    g1 g2 m1 m2).trans ?_
-  have hle : 2 * gaussianPDFReal 0 1 w ≤ √(2 / π) := by
-    rw [← two_mul_inv_sqrt_two_mul_pi]
-    have := gaussianPDFReal_le 0 1 w
-    rw [NNReal.coe_one, mul_one] at this
-    linarith
-  rw [mul_comm]
-  exact mul_le_mul_of_nonneg_right (by linarith) K.2
 
 /-- The algebra behind the sharp bound on `f_h'`: with `a = w Φ + φ` and `b = φ - w T`,
 `w f + P + Q = (b P + a Q) / φ`, both coefficients are nonnegative by the Mills ratio bound, and
@@ -738,6 +671,14 @@ theorem abs_deriv_steinSolution_le_sqrt_two_div_pi (hh : LipschitzWith K h) (w :
     m1 m2 hab K.2).trans (le_of_eq ?_)
   rw [gaussianPDFReal_zero_one, ← two_mul_inv_sqrt_two_mul_pi]
   simp
+
+/-- **Bound on the derivative of the Stein solution**: if `h` is `K`-Lipschitz, then
+`|f_h'| ≤ (1 + √(2/π)) K`. This is the form stated in the challenge. For the sharper
+constant, use `abs_deriv_steinSolution_le_sqrt_two_div_pi`. -/
+theorem abs_deriv_steinSolution_le (hh : LipschitzWith K h) (w : ℝ) :
+    |deriv (steinSolution h) w| ≤ (1 + √(2 / π)) * K :=
+  (abs_deriv_steinSolution_le_sqrt_two_div_pi hh w).trans
+    (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) K.2)
 
 /-- **Lipschitz bound on the derivative of the Stein solution**: if `h` is `K`-Lipschitz, then
 `f_h'` is `2K`-Lipschitz. -/

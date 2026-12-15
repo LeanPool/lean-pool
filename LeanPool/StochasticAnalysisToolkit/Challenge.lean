@@ -8,6 +8,7 @@ module
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.GaussianSteinCharacterization
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionL2
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
@@ -411,4 +412,10 @@ public theorem problem_tendstoInDistribution_gaussian_of_mul_add_mul :
       (_hS : TendstoInDistribution (fun k ω => a k * U k ω + b k * V k ω) Filter.atTop id μ
         (gaussianReal 0 1)),
       TendstoInDistribution V Filter.atTop id μ (gaussianReal 0 1) :=
+  sorry
+
+public theorem problem_integral_steinOperator_eq_zero_iff :
+    ∀ {μ : Measure ℝ} [IsProbabilityMeasure μ] (_hμ : Integrable id μ) {a b c : ℝ}
+      (_ha : 0 < a) (_hb : 0 < b) (_hc : 0 < c),
+      (∀ F ∈ steinClass a b c, ∫ x, (F.2.1 x - x * F.1 x) ∂μ = 0) ↔ μ = gaussianReal 0 1 :=
   sorry

@@ -9,6 +9,7 @@ public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.ContDiffIsMeagreIma
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.DetPascalMatrix
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.FugledeKadisonDetCommutative
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MonoidRightZero
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.RealMatrixComplexEigenvector
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.SingularValuesSigmaTwo
 meta import LeanPoolLinters.Challenge
 
@@ -88,3 +89,27 @@ public theorem problem_exists_not_tendsto_fugledeKadisonDet.{u_1, u_3} :
             ¬Filter.Tendsto (fun i => MeasureTheory.fugledeKadisonDet μ (a i)) l
               (nhds (MeasureTheory.fugledeKadisonDet μ (1 : α → ℝ))) :=
   _root_.MeasureTheory.exists_not_tendsto_fugledeKadisonDet
+
+public theorem problem_linearIndependent_pair_of_rotation.{u_1, u_2} :
+    ∀ {K : Type u_1} {V : Type u_2} [CommRing K] [AddCommGroup V] [Module K V] [LinearOrder K]
+      [IsStrictOrderedRing K] [Module.IsTorsionFree K V] (c : V →ₗ[K] V) {x y : V} {a b : K},
+      b ≠ 0 →
+        c x = a • x - b • y →
+          c y = b • x + a • y → x ≠ 0 ∨ y ≠ 0 → LinearIndependent K ![x, y] :=
+  _root_.LinearMap.linearIndependent_pair_of_rotation
+
+public theorem problem_linearIndependent_re_im_of_mulVec_eq_smul.{u_1} :
+    ∀ {n : Type u_1} [Fintype n] (M : Matrix n n ℝ) {v : n → ℂ} {ζ : ℂ},
+      (M.map ((↑) : ℝ → ℂ)).mulVec v = ζ • v →
+        v ≠ 0 →
+          ζ.im ≠ 0 → LinearIndependent ℝ ![fun i ↦ (v i).re, fun i ↦ (v i).im] :=
+  _root_.Matrix.linearIndependent_re_im_of_mulVec_eq_smul
+
+public theorem problem_toMatrix_restrict_span_pair_of_rotation.{u_1, u_2} :
+    ∀ {K : Type u_1} {V : Type u_2} [CommRing K] [AddCommGroup V] [Module K V] (c : V →ₗ[K] V)
+      {x y : V} {a b : K} (hx : c x = a • x - b • y) (hy : c y = b • x + a • y)
+      (hli : LinearIndependent K ![x, y]),
+      LinearMap.toMatrix (Module.Basis.span hli) (Module.Basis.span hli)
+          (c.restrict (LinearMap.mapsTo_span_pair_of_rotation c hx hy)) =
+        !![a, b; -b, a] :=
+  _root_.LinearMap.toMatrix_restrict_span_pair_of_rotation

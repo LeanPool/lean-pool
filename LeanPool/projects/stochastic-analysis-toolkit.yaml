@@ -38,8 +38,9 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   also give the Gaussian Stein solution for the test functions 1_{(-∞, z]} with its bounds and
   Taylor estimate, Gaussian convolution and deconvolution along sequences on varying
   probability spaces with an L² Slutsky lemma and the subsequence principle, moment bounds for
-  polynomials in centred independent Bernoulli variables, the Harris inequality for product
-  Bernoulli measures as a corollary of Mathlib's FKG inequality.
+  polynomials in centred independent Bernoulli variables, and the Harris inequality for product
+  Bernoulli measures as a corollary of Mathlib's FKG inequality. The toolkit also proves Stein's
+  characterization of the standard Gaussian law by the operator f' - x f on bounded smooth tests.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -101,6 +102,7 @@ main_declarations:
 - ProbabilityTheory.steinSolution_indicator_Iic
 - ProbabilityTheory.abs_steinKolmogorovDeriv_le
 - ProbabilityTheory.tendstoInDistribution_gaussian_of_mul_add_mul
+- ProbabilityTheory.integral_steinOperator_eq_zero_iff
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -412,6 +414,14 @@ main_results:
     to N(0, 1).
   source_ref: Proved with characteristic functions and Lévy's continuity theorem, P. Billingsley,
     Probability and Measure, 3rd ed., Wiley, 1995, Theorem 26.3.
+- declaration: ProbabilityTheory.integral_steinOperator_eq_zero_iff
+  informal: A probability measure μ on ℝ with a finite first moment is the standard Gaussian law
+    if and only if ∫ (f'(x) - x f(x)) dμ(x) = 0 for every twice differentiable f with |f| ≤ a,
+    |f'| ≤ b and |f''| ≤ c, for any fixed a, b, c > 0.
+  source_ref: C. Stein, A bound for the error in the normal approximation to the distribution of
+    a sum of dependent random variables, Proc. Sixth Berkeley Symp. Math. Statist. Probab. 2
+    (1972), 583–602; N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011),
+    210–293, doi:10.1214/11-PS182, Lemma 2.1, here for a smaller class of test functions.
 tags:
 - malliavin-calculus
 - steins-method

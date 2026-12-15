@@ -48,8 +48,10 @@ project:
     resampling. They also give the Gaussian Stein solution for the test functions 1_{(-∞, z]}
     with its bounds and Taylor estimate, Gaussian convolution and deconvolution along sequences
     on varying probability spaces with an L² Slutsky lemma and the subsequence principle, moment
-    bounds for polynomials in centred independent Bernoulli variables, the Harris inequality for
-    product Bernoulli measures as a corollary of Mathlib's FKG inequality.
+    bounds for polynomials in centred independent Bernoulli variables, and the Harris inequality
+    for product Bernoulli measures as a corollary of Mathlib's FKG inequality.
+    They also prove Stein's characterization of the standard Gaussian law
+    by the operator f' - x f on bounded smooth test functions.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -169,7 +171,9 @@ sources:
   authors:
   - Nathan Ross
   note: The smoothing argument of Proposition 1.2, from Lipschitz test functions to indicators,
-    is extended here to orthants and convex sets of R^d through a boundary layer.
+    is extended here to orthants and convex sets of R^d through a boundary layer. Lemma 2.1
+    (Stein's lemma, after C. Stein, Proc. Sixth Berkeley Symp. 1972) is formalized for bounded
+    test functions with bounded first two derivatives, through the characteristic function.
 - title: On Hoeffding decomposition in L_p
   id: https://doi.org/10.1215/ijm/1336049990
   relationship: formalizes
@@ -300,6 +304,7 @@ status:
   - declaration: ProbabilityTheory.steinSolution_indicator_Iic
   - declaration: ProbabilityTheory.abs_steinKolmogorovDeriv_le
   - declaration: ProbabilityTheory.tendstoInDistribution_gaussian_of_mul_add_mul
+  - declaration: ProbabilityTheory.integral_steinOperator_eq_zero_iff
 automation:
   methods:
   - method: other

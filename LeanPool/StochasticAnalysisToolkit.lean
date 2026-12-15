@@ -13,6 +13,7 @@ public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
 public import LeanPool.StochasticAnalysisToolkit.GaussianDeconvolution
+public import LeanPool.StochasticAnalysisToolkit.GaussianSteinCharacterization
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinKolmogorov
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinLipschitz
 public import LeanPool.StochasticAnalysisToolkit.HarrisBernoulli
@@ -87,7 +88,8 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.tendstoInDistribution_sum_iff_lindeberg`,
   `ProbabilityTheory.ProductMalliavin.abs_integral_sub_gaussianReal_le_fourthMoment_pi`,
   `ProbabilityTheory.steinSolution_indicator_Iic`, `ProbabilityTheory.abs_steinKolmogorovDeriv_le`,
-  `ProbabilityTheory.tendstoInDistribution_gaussian_of_mul_add_mul`
+  `ProbabilityTheory.tendstoInDistribution_gaussian_of_mul_add_mul`,
+  `ProbabilityTheory.integral_steinOperator_eq_zero_iff`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15
 -/

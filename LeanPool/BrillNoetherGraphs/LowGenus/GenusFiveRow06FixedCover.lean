@@ -10,6 +10,7 @@ public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06Symmetry
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06CoverReceipts
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06FixedCoverData
 import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06FixedCoverChecks
+import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06PrefixReplay
 
 /-! **Independent generated check.** This module provides an additional generated proof of row 06
 and is not imported by the main `LowGenus` root.
@@ -190,6 +191,15 @@ private noncomputable def decidableRow06TreeBlocked (tree : CompactCellTree)
       cells active 483 cellConeAtBlocked cells_count cellConeAtBlocked_eq)
 
 attribute [local instance 2010] decidableRow06TreeBlocked
+
+-- Transport the checked result along the equality of active lists so the kernel only
+-- compares the lists when matching each indexed replay with its expanded form.
+private theorem checkPaired_of_context_eq (tree : CompactCellTree)
+    {checkedContext active : List (ExplicitPotential.AffineForm 12)}
+    (checked : tree.checkPaired splitForms farkasReceiptLookup cells checkedContext = true)
+    (context : checkedContext = active) :
+    tree.checkPaired splitForms farkasReceiptLookup cells active = true :=
+  context ▸ checked
 
 private theorem treePart0_check_paired :
     treePart0.checkPaired splitForms farkasReceiptLookup cells
@@ -740,7 +750,8 @@ private theorem treePart20_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, -2, 1, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart20 PrefixReplay.treePart20_checked rfl
 
 private theorem treePart20_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart20_check_paired) := by
@@ -766,7 +777,8 @@ private theorem treePart21_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 1, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, -1, 2, 0, 0]]) ++ [aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart21 PrefixReplay.treePart21_checked rfl
 
 private theorem treePart21_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart21_check_paired) := by
@@ -794,7 +806,8 @@ private theorem treePart22_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 1, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, -1, 2, 0, 0]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0, 0,
       0])]) ++ [aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart22 PrefixReplay.treePart22_checked rfl
 
 private theorem treePart22_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart22_check_paired) := by
@@ -824,7 +837,8 @@ private theorem treePart23_check_paired :
       0, 0, 0, 0, -1, 2, 0, 0]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0, 0,
       0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff [0, 0,
       0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart23 PrefixReplay.treePart23_checked rfl
 
 private theorem treePart23_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart23_check_paired) := by
@@ -856,7 +870,8 @@ private theorem treePart24_check_paired :
       0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       1, -1, 0, -2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart24 PrefixReplay.treePart24_checked rfl
 
 private theorem treePart24_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart24_check_paired) := by
@@ -889,7 +904,8 @@ private theorem treePart25_check_paired :
       0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 1, -1, 0, -2, 0, 0, 0, 0])]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart25 PrefixReplay.treePart25_checked rfl
 
 private theorem treePart25_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart25_check_paired) := by
@@ -920,7 +936,8 @@ private theorem treePart26_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 1, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, -2, 2, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart26 PrefixReplay.treePart26_checked rfl
 
 private theorem treePart26_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart26_check_paired) := by
@@ -950,7 +967,8 @@ private theorem treePart27_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 2, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, 1, -2, -1, 0]]) ++ [aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart27 PrefixReplay.treePart27_checked rfl
 
 private theorem treePart27_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart27_check_paired) := by
@@ -982,7 +1000,8 @@ private theorem treePart28_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 2, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, 1, -2, -1, 0]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0,
       0, 0])]) ++ [aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart28 PrefixReplay.treePart28_checked rfl
 
 private theorem treePart28_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart28_check_paired) := by
@@ -1016,7 +1035,8 @@ private theorem treePart29_check_paired :
       0, 0, 0, 0, 1, -2, -1, 0]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0,
       0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff [0,
       0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart29 PrefixReplay.treePart29_checked rfl
 
 private theorem treePart29_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart29_check_paired) := by
@@ -1052,7 +1072,8 @@ private theorem treePart30_check_paired :
       0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       1, -1, 0, -2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart30 PrefixReplay.treePart30_checked rfl
 
 private theorem treePart30_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart30_check_paired) := by
@@ -1089,7 +1110,8 @@ private theorem treePart31_check_paired :
       0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 1, -1, 0, -2, 0, 0, 0, 0])]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart31 PrefixReplay.treePart31_checked rfl
 
 private theorem treePart31_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart31_check_paired) := by
@@ -1124,7 +1146,8 @@ private theorem treePart32_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 2, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -2, -1, 0])]) ++ [aff [0, 0, 0, 0,
       0, 0, 0, 0, 0, 2, -2, -1, 0]]) ++ [aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart32 PrefixReplay.treePart32_checked rfl
 
 private theorem treePart32_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart32_check_paired) := by
@@ -1158,7 +1181,8 @@ private theorem treePart33_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -2, -1, 0])]) ++ [aff [0, 0, 0, 0,
       0, 0, 0, 0, 0, 2, -2, -1, 0]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0,
       0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart33 PrefixReplay.treePart33_checked rfl
 
 private theorem treePart33_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart33_check_paired) := by
@@ -1194,7 +1218,8 @@ private theorem treePart34_check_paired :
       0, 0, 0, 0, 0, 2, -2, -1, 0]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0,
       0, 0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff
       [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart34 PrefixReplay.treePart34_checked rfl
 
 private theorem treePart34_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart34_check_paired) := by
@@ -1232,7 +1257,8 @@ private theorem treePart35_check_paired :
       0, 0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 2,
       -2, 0, 0, 0, 0, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart35 PrefixReplay.treePart35_checked rfl
 
 private theorem treePart35_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart35_check_paired) := by
@@ -1272,7 +1298,8 @@ private theorem treePart36_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 2, -2, 0, 0, 0, 0, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 2,
       -1, 0, 0, 0, 0, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart36 PrefixReplay.treePart36_checked rfl
 
 private theorem treePart36_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart36_check_paired) := by
@@ -1313,7 +1340,8 @@ private theorem treePart37_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 2, -2, 0, 0, 0, 0, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 2, -1, 0, 0, 0, 0, 0, 0, 0, 0])]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart37 PrefixReplay.treePart37_checked rfl
 
 private theorem treePart37_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart37_check_paired) := by
@@ -1351,7 +1379,8 @@ private theorem treePart38_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -2, -1, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, -1, 0])]) ++ [aff [0, 0, 0, 0,
       0, -2, 0, 0, 1, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart38 PrefixReplay.treePart38_checked rfl
 
 private theorem treePart38_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart38_check_paired) := by
@@ -1387,7 +1416,8 @@ private theorem treePart39_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, -1, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, -1, 2, 0, 1]]) ++ [aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart39 PrefixReplay.treePart39_checked rfl
 
 private theorem treePart39_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart39_check_paired) := by
@@ -1425,7 +1455,8 @@ private theorem treePart40_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, -1, 2, 0, 1]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0,
       0])]) ++ [aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart40 PrefixReplay.treePart40_checked rfl
 
 private theorem treePart40_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart40_check_paired) := by
@@ -1465,7 +1496,8 @@ private theorem treePart41_check_paired :
       0, 0, 0, 0, -1, 2, 0, 1]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0,
       0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff [0, 0,
       0, 2, -2, 0, 0, 0, 0, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart41 PrefixReplay.treePart41_checked rfl
 
 private theorem treePart41_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart41_check_paired) := by
@@ -1507,7 +1539,8 @@ private theorem treePart42_check_paired :
       0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 2, -2, 0, 0, 0, 0, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 2,
       -1, 0, 0, 0, 0, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart42 PrefixReplay.treePart42_checked rfl
 
 private theorem treePart42_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart42_check_paired) := by
@@ -1550,7 +1583,8 @@ private theorem treePart43_check_paired :
       0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 2, -2, 0, 0, 0, 0, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 2, -1, 0, 0, 0, 0, 0, 0, 0, 0])]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart43 PrefixReplay.treePart43_checked rfl
 
 private theorem treePart43_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart43_check_paired) := by
@@ -1590,7 +1624,8 @@ private theorem treePart44_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, -1, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2, 0, 1])]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart44 PrefixReplay.treePart44_checked rfl
 
 private theorem treePart44_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart44_check_paired) := by
@@ -1619,7 +1654,8 @@ private theorem treePart45_check_paired :
       ((((base ++ [aff [0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0]]) ++ [AffineForm.violation (aff [0,
       0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, 0])]) ++ [aff [0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0]]) ++
       [aff [0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart45 PrefixReplay.treePart45_checked rfl
 
 private theorem treePart45_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart45_check_paired) := by
@@ -1641,7 +1677,8 @@ private theorem treePart46_check_paired :
       0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, 0])]) ++ [aff [0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0]]) ++
       [AffineForm.violation (aff [0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, 1, -2, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart46 PrefixReplay.treePart46_checked rfl
 
 private theorem treePart46_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart46_check_paired) := by
@@ -1665,7 +1702,8 @@ private theorem treePart47_check_paired :
       ++ [AffineForm.violation (aff [0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -2, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, 2, -1, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart47 PrefixReplay.treePart47_checked rfl
 
 private theorem treePart47_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart47_check_paired) := by
@@ -1691,7 +1729,8 @@ private theorem treePart48_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -2, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -1, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, 2, -2, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart48 PrefixReplay.treePart48_checked rfl
 
 private theorem treePart48_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart48_check_paired) := by
@@ -1719,7 +1758,8 @@ private theorem treePart49_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -1, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, -2, 1, -1, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart49 PrefixReplay.treePart49_checked rfl
 
 private theorem treePart49_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart49_check_paired) := by
@@ -1748,7 +1788,8 @@ private theorem treePart50_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -1, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 1, -1, 0])]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart50 PrefixReplay.treePart50_checked rfl
 
 private theorem treePart50_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart50_check_paired) := by
@@ -1774,7 +1815,8 @@ private theorem treePart51_check_paired :
       0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0,
       0, 1, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0]]) ++ [aff [0, 0, 0, 0,
       0, 0, 0, 0, 0, 1, -2, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart51 PrefixReplay.treePart51_checked rfl
 
 private theorem treePart51_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart51_check_paired) := by
@@ -1798,7 +1840,8 @@ private theorem treePart52_check_paired :
       0, 0, 1, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0]]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -2, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, 2, -1, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart52 PrefixReplay.treePart52_checked rfl
 
 private theorem treePart52_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart52_check_paired) := by
@@ -1824,7 +1867,8 @@ private theorem treePart53_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -2, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -1, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, 2, -2, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart53 PrefixReplay.treePart53_checked rfl
 
 private theorem treePart53_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart53_check_paired) := by
@@ -1852,7 +1896,8 @@ private theorem treePart54_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -1, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, -2, 1, -1, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart54 PrefixReplay.treePart54_checked rfl
 
 private theorem treePart54_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart54_check_paired) := by
@@ -1882,7 +1927,8 @@ private theorem treePart55_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 1, -1, 0])]) ++ [aff [0, 0, 0, 0,
       0, 0, 0, 0, 0, -2, 2, -1, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart55 PrefixReplay.treePart55_checked rfl
 
 private theorem treePart55_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart55_check_paired) := by
@@ -1913,7 +1959,8 @@ private theorem treePart56_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 1, -1, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 2, -1, 0])]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart56 PrefixReplay.treePart56_checked rfl
 
 private theorem treePart56_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart56_check_paired) := by
@@ -1940,7 +1987,8 @@ private theorem treePart57_check_paired :
       0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0,
       0, 1, 0, 0, 0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0])])
       ++ [aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -2, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart57 PrefixReplay.treePart57_checked rfl
 
 private theorem treePart57_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart57_check_paired) := by
@@ -1965,7 +2013,8 @@ private theorem treePart58_check_paired :
       0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -2, 0, 0])]) ++ [aff [0, 0,
       0, 0, 0, 0, 0, 0, 0, 2, -1, 0, 0]]) ++ [aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0, 0, 0]]) = true
       := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart58 PrefixReplay.treePart58_checked rfl
 
 private theorem treePart58_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart58_check_paired) := by
@@ -1992,7 +2041,8 @@ private theorem treePart59_check_paired :
       0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -2, 0, 0])]) ++ [aff [0, 0,
       0, 0, 0, 0, 0, 0, 0, 2, -1, 0, 0]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1,
       0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart59 PrefixReplay.treePart59_checked rfl
 
 private theorem treePart59_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart59_check_paired) := by
@@ -2020,7 +2070,8 @@ private theorem treePart60_check_paired :
       0, 0, 0, 0, 0, 0, 0, 2, -1, 0, 0]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1,
       0, 0, 0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart60 PrefixReplay.treePart60_checked rfl
 
 private theorem treePart60_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart60_check_paired) := by
@@ -2050,7 +2101,8 @@ private theorem treePart61_check_paired :
       1, 0, 0, 0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       1, -1, 0, -2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart61 PrefixReplay.treePart61_checked rfl
 
 private theorem treePart61_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart61_check_paired) := by
@@ -2081,7 +2133,8 @@ private theorem treePart62_check_paired :
       1, 0, 0, 0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 1, -1, 0, -2, 0, 0, 0, 0])]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart62 PrefixReplay.treePart62_checked rfl
 
 private theorem treePart62_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart62_check_paired) := by
@@ -2110,7 +2163,8 @@ private theorem treePart63_check_paired :
       0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -2, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -1, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, 2, -2, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart63 PrefixReplay.treePart63_checked rfl
 
 private theorem treePart63_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart63_check_paired) := by
@@ -2138,7 +2192,8 @@ private theorem treePart64_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -1, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, -2, 1, -1, 0]]) ++ [aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart64 PrefixReplay.treePart64_checked rfl
 
 private theorem treePart64_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart64_check_paired) := by
@@ -2168,7 +2223,8 @@ private theorem treePart65_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, -2, 1, -1, 0]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0,
       0, 0])]) ++ [aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart65 PrefixReplay.treePart65_checked rfl
 
 private theorem treePart65_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart65_check_paired) := by
@@ -2200,7 +2256,8 @@ private theorem treePart66_check_paired :
       0, 0, 0, 0, -2, 1, -1, 0]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0,
       0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff [0,
       0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart66 PrefixReplay.treePart66_checked rfl
 
 private theorem treePart66_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart66_check_paired) := by
@@ -2234,7 +2291,8 @@ private theorem treePart67_check_paired :
       0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       1, -1, 0, -2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart67 PrefixReplay.treePart67_checked rfl
 
 private theorem treePart67_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart67_check_paired) := by
@@ -2269,7 +2327,8 @@ private theorem treePart68_check_paired :
       0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 1, -1, 0, -2, 0, 0, 0, 0])]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart68 PrefixReplay.treePart68_checked rfl
 
 private theorem treePart68_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart68_check_paired) := by
@@ -2302,7 +2361,8 @@ private theorem treePart69_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 1, -1, 0])]) ++ [aff [0, 0, 0, 0,
       0, 0, 0, 0, 0, -2, 2, -1, 0]]) ++ [aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart69 PrefixReplay.treePart69_checked rfl
 
 private theorem treePart69_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart69_check_paired) := by
@@ -2334,7 +2394,8 @@ private theorem treePart70_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 1, -1, 0])]) ++ [aff [0, 0, 0, 0,
       0, 0, 0, 0, 0, -2, 2, -1, 0]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0,
       0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart70 PrefixReplay.treePart70_checked rfl
 
 private theorem treePart70_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart70_check_paired) := by
@@ -2368,7 +2429,8 @@ private theorem treePart71_check_paired :
       0, 0, 0, 0, 0, -2, 2, -1, 0]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0,
       0, 0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff
       [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart71 PrefixReplay.treePart71_checked rfl
 
 private theorem treePart71_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart71_check_paired) := by
@@ -2404,7 +2466,8 @@ private theorem treePart72_check_paired :
       0, 0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       1, -1, 0, -2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart72 PrefixReplay.treePart72_checked rfl
 
 private theorem treePart72_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart72_check_paired) := by
@@ -2441,7 +2504,8 @@ private theorem treePart73_check_paired :
       0, 0, 0])]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 1, -1, 0, -2, 0, 0, 0, 0])]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart73 PrefixReplay.treePart73_checked rfl
 
 private theorem treePart73_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart73_check_paired) := by
@@ -2476,7 +2540,8 @@ private theorem treePart74_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 1, -1, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 2, -1, 0])]) ++ [aff [0, 0, 0, 0,
       0, -2, 0, 0, 1, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart74 PrefixReplay.treePart74_checked rfl
 
 private theorem treePart74_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart74_check_paired) := by
@@ -2510,7 +2575,8 @@ private theorem treePart75_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 2, -1, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       -1, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart75 PrefixReplay.treePart75_checked rfl
 
 private theorem treePart75_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart75_check_paired) := by
@@ -2546,7 +2612,8 @@ private theorem treePart76_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 1, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       -2, 0, 0, 2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart76 PrefixReplay.treePart76_checked rfl
 
 private theorem treePart76_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart76_check_paired) := by
@@ -2584,7 +2651,8 @@ private theorem treePart77_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, 2, -1, 0, 1]]) ++ [aff [0, 0, 0, 0, 0, 1, -1, 0, -2, 0, 0, 0, 0]]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart77 PrefixReplay.treePart77_checked rfl
 
 private theorem treePart77_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart77_check_paired) := by
@@ -2624,7 +2692,8 @@ private theorem treePart78_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++ [aff [0, 0, 0, 0, 0,
       0, 0, 0, 0, 2, -1, 0, 1]]) ++ [AffineForm.violation (aff [0, 0, 0, 0, 0, 1, -1, 0, -2, 0, 0,
       0, 0])]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart78 PrefixReplay.treePart78_checked rfl
 
 private theorem treePart78_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart78_check_paired) := by
@@ -2664,7 +2733,8 @@ private theorem treePart79_check_paired :
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, -2, 0, 0, 2, 0, 0, 0, 0])]) ++
       [AffineForm.violation (aff [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -1, 0, 1])]) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkPaired_of_context_eq treePart79 PrefixReplay.treePart79_checked rfl
 
 private theorem treePart79_check_chunked :
     type_of% (CompactCellTree.checkLookup_of_checkPaired treePart79_check_paired) := by
@@ -2688,15 +2758,6 @@ theorem treePart79_check :
   as_aux_lemma =>
     exact (CompactCellTree.checkLookup_eq_check _ _ _ _
       farkasReceiptLookup_eq_getD _ _).symm.trans treePart79_check_chunked
-
--- Transport the checked result along the equality of active lists so the kernel only
--- compares the lists when matching each indexed replay with its expanded form.
-private theorem checkPaired_of_context_eq (tree : CompactCellTree)
-    {checkedContext active : List (ExplicitPotential.AffineForm 12)}
-    (checked : tree.checkPaired splitForms farkasReceiptLookup cells checkedContext = true)
-    (context : checkedContext = active) :
-    tree.checkPaired splitForms farkasReceiptLookup cells active = true :=
-  context ▸ checked
 
 private theorem treePart80_check_paired :
     treePart80.checkPaired splitForms farkasReceiptLookup cells
