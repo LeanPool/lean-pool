@@ -8,6 +8,7 @@ module
 public import LeanPool.LatticeDiracDerivation.BilinearCliffordClosure
 public import LeanPool.LatticeDiracDerivation.CompleteCovariantObservables
 public import LeanPool.LatticeDiracDerivation.CompleteDiracDerivation
+public import LeanPool.LatticeDiracDerivation.ComplexStructureSelection
 public import LeanPool.LatticeDiracDerivation.CubicalVectorBivectorIsometry
 public import LeanPool.LatticeDiracDerivation.FinitePeriodicSector
 public import LeanPool.LatticeDiracDerivation.FlavorClassification
@@ -151,3 +152,41 @@ public theorem problem_realCube_dirac_trajectory_iff :
           (fun j => Complex.I * w j) =
             LeanDirac.cubicalStandardHamiltonian m x y z (LeanDirac.realCubeSpinor (f t)) :=
   _root_.LeanDirac.realCube_dirac_trajectory_iff
+
+public theorem problem_cube_commutant_classification :
+    ∀ F : LeanDirac.CubeEnd, LeanDirac.CubeCommutes F ↔
+      ∃! q : LeanDirac.CubeQuat, q.act = F :=
+  _root_.LeanDirac.cube_commutant_classification
+
+public theorem problem_cube_complex_sphere :
+    ∀ J : LeanDirac.CubeEnd, LeanDirac.CubeComplex J ↔
+      ∃! q : LeanDirac.CubeQuat, q.OnSphere ∧ q.act = J :=
+  _root_.LeanDirac.cube_complex_sphere
+
+public theorem problem_cube_two_generators :
+    ∀ f : LeanDirac.RealCube, ∃! v : LeanDirac.CubeQuat × LeanDirac.CubeQuat,
+      v.1.act (LeanDirac.cubeBasis 0) + v.2.act (LeanDirac.cubeBasis 1) = f :=
+  _root_.LeanDirac.cube_two_generators
+
+public theorem problem_cube_sphere_trajectory :
+    ∀ {J : LeanDirac.CubeEnd}, LeanDirac.CubeComplex J →
+      ∃ U : LeanDirac.RealCube ≃ₗ[ℝ] LeanDirac.RealCube,
+        (∀ f, LeanDirac.cubeWeight (U f) = LeanDirac.cubeWeight f) ∧
+        ∀ (m x y z : ℝ) (f : ℝ → LeanDirac.RealCube) (t : ℝ),
+          (∃ v, HasDerivAt f v t ∧ J v = LeanDirac.realCubeH m x y z (f t)) ↔
+            ∃ w : LeanDirac.CubicalCell4,
+              HasDerivAt (LeanDirac.realCubeSpinor ∘ (U ∘ f)) w t ∧
+              (fun j => Complex.I * w j) = LeanDirac.cubicalStandardHamiltonian m x y z
+                (LeanDirac.realCubeSpinor (U (f t))) :=
+  _root_.LeanDirac.cube_sphere_trajectory
+
+public theorem problem_cube_no_preferred_unit :
+    ∀ {J : LeanDirac.CubeEnd}, LeanDirac.CubeComplex J →
+      ¬ (J * LeanDirac.cubeA = LeanDirac.cubeA * J ∧
+        J * LeanDirac.realCubeK = LeanDirac.realCubeK * J) :=
+  _root_.LeanDirac.cube_no_preferred_unit
+
+public theorem problem_cube_oriented_entry :
+    ∀ {J : LeanDirac.CubeEnd}, LeanDirac.CubeComplex J →
+      (J (LeanDirac.cubeBasis 0) 3 = -1 ↔ J = LeanDirac.realCubeK) :=
+  _root_.LeanDirac.cube_oriented_entry
