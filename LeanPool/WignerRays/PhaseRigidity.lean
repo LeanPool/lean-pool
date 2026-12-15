@@ -8,8 +8,7 @@ Authors: Zayn Blore
 
 module
 
-public import LeanPool.WignerRays.TransitionProbability
-public import Mathlib.LinearAlgebra.Center
+public import LeanPool.WignerRays.WignerUniqueness
 
 /-!
 # Phase rigidity: unitaries with the same projective action differ by a phase
@@ -30,20 +29,11 @@ uniqueness half of the projective-representation dictionary: the kernel of
   conversely, if `A • p = B • p` for every projective point `p`, then
   `A = c • B` as matrices for some `c : ℂ` with `‖c‖ = 1`.
 
-## Proof sketch (rigidity)
+The matrix rigidity result transports `Projectivization.exists_unit_smul_of_projMap_eq`
+through the action of unitary matrices on Euclidean space.
 
-`C := B⁻¹ * A` fixes every ray, so every nonzero vector is an eigenvector of
-the induced endomorphism `toEuclideanLin C`. An endomorphism of a free module
-over a commutative domain all of whose vectors are eigenvectors is a homothety
-(`LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent`, Mathlib), so
-`C = a • 1`; unitarity of `C` forces `star a * a = 1`, i.e. `‖a‖ = 1`.
-The degenerate `N = 0` case is handled separately (`Matrix (Fin 0) (Fin 0) ℂ`
-is a subsingleton, so `c = 1` works).
-
-*Provenance:* copied from csd-lean4 (`zblore/csd-lean4`, commit `0d713bee`), file
-`CsdLean4/Mathlib/LinearAlgebra/Projectivization/PhaseRigidity.lean`, with imports renamed from
-`CsdLean4.Mathlib` to `WignerLean`. The code is unchanged. The comments were edited for this
-repository to remove csd-lean4's internal notes and references to files that are not here.
+*Provenance:* adapted from `zblore/csd-lean4` (`0d713bee`), file
+`CsdLean4/Mathlib/LinearAlgebra/Projectivization/PhaseRigidity.lean`.
 
 ## Tags
 
@@ -95,84 +85,25 @@ theorem smul_eq_smul_of_eq_smul {c : ℂ}
   refine ⟨c, ?_⟩
   rw [hAB, map_smul, LinearMap.smul_apply]
 
-/-- **Phase rigidity.** Two unitaries acting identically on every point of
-`ℙ ℂ (EuclideanSpace ℂ (Fin N))` are equal up to a global unit-modulus phase:
-`A = c • B` as matrices with `‖c‖ = 1`. Equivalently, the kernel of
-`U(N) → PU(N)` is the circle of phases.
+private noncomputable def matrixIsometry (A : Matrix.unitaryGroup (Fin N) ℂ) :
+    EuclideanSpace ℂ (Fin N) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Fin N) where
+  toLinearEquiv := Matrix.UnitaryGroup.toEuclideanLinearEquiv A
+  norm_map' := norm_toEuclideanLin_unitary A
 
-Route: `C := B⁻¹ * A` fixes every ray, so every nonzero vector is an
-eigenvector of `toEuclideanLin C`; by
-`LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent` such an
-endomorphism is a homothety `a • 1`, and unitarity pins `‖a‖ = 1`. -/
+private lemma projMap_matrixIsometry (A : Matrix.unitaryGroup (Fin N) ℂ)
+    (p : ℙ ℂ (EuclideanSpace ℂ (Fin N))) : projMap (matrixIsometry A) p = A • p := rfl
+
+/-- **Phase rigidity.** Two unitaries acting identically on each complex projective point differ
+by a global unit-modulus phase. -/
 theorem exists_unit_smul_of_smul_eq_smul
     (A B : Matrix.unitaryGroup (Fin N) ℂ)
     (h : ∀ p : ℙ ℂ (EuclideanSpace ℂ (Fin N)), A • p = B • p) :
     ∃ c : ℂ, ‖c‖ = 1 ∧
       (A : Matrix (Fin N) (Fin N) ℂ) = c • (B : Matrix (Fin N) (Fin N) ℂ) := by
-  rcases Nat.eq_zero_or_pos N with hN | hN
-  · -- Degenerate case: `Matrix (Fin 0) (Fin 0) ℂ` is a subsingleton.
-    subst hN
-    exact ⟨1, norm_one, by rw [one_smul]; exact Matrix.ext fun i _ => i.elim0⟩
-  -- `C := B⁻¹ * A` fixes every ray.
-  have hCfix : ∀ p : ℙ ℂ (EuclideanSpace ℂ (Fin N)), (B⁻¹ * A) • p = p := by
-    intro p
-    rw [SemigroupAction.mul_smul, h p, ← SemigroupAction.mul_smul,
-      inv_mul_cancel, one_smul]
-  -- Hence every nonzero vector is an eigenvector of the induced endomorphism.
-  set f : EuclideanSpace ℂ (Fin N) →ₗ[ℂ] EuclideanSpace ℂ (Fin N) :=
-    Matrix.toEuclideanLin
-      ((B⁻¹ * A : Matrix.unitaryGroup (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ)
-    with hf
-  have hdep : ∀ v : EuclideanSpace ℂ (Fin N), ¬ LinearIndependent ℂ ![v, f v] := by
-    intro v
-    by_cases hv : v = 0
-    · intro hli
-      exact hli.ne_zero 0 (by rw [Matrix.cons_val_zero, hv])
-    · have hmk := hCfix (Projectivization.mk ℂ v hv)
-      rw [smul_mk_eq_mk_toEuclideanLin (B⁻¹ * A) hv, mk_eq_mk_iff] at hmk
-      obtain ⟨a, ha⟩ := hmk
-      rw [Units.smul_def] at ha
-      intro hli
-      exact (LinearIndependent.pair_iff' hv).mp hli (a : ℂ) ha
-  -- Homothety: `f = a • 1`, transported back to the matrix level.
-  obtain ⟨a, hfa⟩ :=
-    LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent hdep
-  have hCmat : ((B⁻¹ * A : Matrix.unitaryGroup (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ)
-      = a • (1 : Matrix (Fin N) (Fin N) ℂ) := by
-    apply Matrix.toEuclideanLin.injective
-    rw [map_smul, ← hf, hfa]
-    congr 1
-    exact (Matrix.toLpLin_one 2).symm
-  -- Unitarity of `C` pins the modulus: `star a * a = 1`.
-  have i₀ : Fin N := ⟨0, hN⟩
-  have hCunit : star ((B⁻¹ * A : Matrix.unitaryGroup (Fin N) ℂ)
-        : Matrix (Fin N) (Fin N) ℂ)
-      * ((B⁻¹ * A : Matrix.unitaryGroup (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ)
-      = 1 := Unitary.coe_star_mul_self _
-  rw [hCmat, star_smul, star_one, smul_mul_smul_comm, one_mul] at hCunit
-  have haa : star a * a = 1 := by
-    have := congrFun (congrFun hCunit i₀) i₀
-    simpa [Matrix.smul_apply, Matrix.one_apply_eq] using this
-  have hnorm : ‖a‖ = 1 := by
-    have hsq : ‖a‖ ^ 2 = 1 := by
-      have : (Complex.normSq a : ℂ) = 1 := by
-        rw [← Complex.mul_conj, mul_comm, ← Complex.star_def, haa]
-      rw [← Complex.normSq_eq_norm_sq]
-      exact_mod_cast this
-    calc ‖a‖ = Real.sqrt (‖a‖ ^ 2) := (Real.sqrt_sq (norm_nonneg a)).symm
-      _ = 1 := by rw [hsq, Real.sqrt_one]
-  -- Assemble: `A = B * C = a • B`.
-  refine ⟨a, hnorm, ?_⟩
-  have hBC : (B * (B⁻¹ * A) : Matrix.unitaryGroup (Fin N) ℂ) = A := by
-    rw [mul_inv_cancel_left]
-  calc (A : Matrix (Fin N) (Fin N) ℂ)
-      = ((B * (B⁻¹ * A) : Matrix.unitaryGroup (Fin N) ℂ)
-          : Matrix (Fin N) (Fin N) ℂ) := by rw [hBC]
-    _ = (B : Matrix (Fin N) (Fin N) ℂ)
-          * ((B⁻¹ * A : Matrix.unitaryGroup (Fin N) ℂ)
-              : Matrix (Fin N) (Fin N) ℂ) := by
-        exact_mod_cast rfl
-    _ = a • (B : Matrix (Fin N) (Fin N) ℂ) := by
-        rw [hCmat, mul_smul_comm, mul_one]
+  obtain ⟨c, hc, hmul⟩ := exists_unit_smul_of_projMap_eq (matrixIsometry B) (matrixIsometry A)
+    (fun p => by simpa only [projMap_matrixIsometry] using (h p).symm)
+  refine ⟨c, hc, Matrix.toEuclideanLin.injective ?_⟩
+  rw [map_smul]
+  exact LinearMap.ext hmul
 
 end Projectivization

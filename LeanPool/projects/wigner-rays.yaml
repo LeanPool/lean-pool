@@ -3,8 +3,8 @@ title: Wigner's theorem for finite-dimensional complex rays
 summary: >-
   Every transition-probability-preserving self-map of complex projective space in finite
   dimension is induced by a linear isometry equivalence or by such an equivalence composed
-  with conjugation. The library also proves the unitary-matrix formulation and uniqueness
-  up to phase for two lifts of the same kind.
+  with conjugation. The unitary-matrix formulation is also proved. Four same-kind
+  phase-uniqueness corollaries use Tau Ceti’s existing scalar-action criterion.
 branch: mathematical physics
 entry_module: LeanPool.WignerRays
 authors:
@@ -36,11 +36,13 @@ main_results:
     Gehér (2014), the non-bijective Wigner theorem specialized to finite dimension. Blore
     proves the ray-space formulation using Mathlib's projectivization.
 - declaration: Projectivization.wigner_unique
-  informal: Linear isometry equivalences of any complex inner-product space with the same action on rays differ by one unit-modulus scalar.
+  informal: >-
+    Corollary of Tau Ceti’s scalar-action criterion. Linear isometry equivalences of any complex inner-product space with the same action on rays differ by one unit-modulus scalar.
   source_ref: >-
     Bargmann (1964), Section 6, Theorem 2. The Lean statement also covers dimensions zero and one.
 - declaration: Projectivization.wigner_unique_antiunitary
-  informal: Two linear isometry equivalences composed with coordinate conjugation and inducing the same ray map differ by one unit-modulus scalar.
+  informal: >-
+    Corollary of Tau Ceti’s scalar-action criterion. Two linear isometry equivalences composed with coordinate conjugation and inducing the same ray map differ by one unit-modulus scalar.
   source_ref: >-
     Bargmann (1964), Section 6, Theorem 2. Blore reduces the antiunitary case to the unitary case
     because conjugation is an involution on rays.
@@ -50,10 +52,12 @@ main_results:
     Gehér (2014), the non-bijective Wigner theorem in finite dimension. Blore adds the
     explicit unitary-group formulation.
 - declaration: Projectivization.wigner_unitaryGroup_unique
-  informal: Unitary matrices inducing the same ray map differ by a single unit-modulus scalar.
+  informal: >-
+    Corollary of Tau Ceti’s scalar-action criterion. Unitary matrices inducing the same ray map differ by a single unit-modulus scalar.
   source_ref: Bargmann (1964), Section 6, Theorem 2, applied to the linear maps associated to unitary matrices.
 - declaration: Projectivization.wigner_unitaryGroup_unique_antiunitary
-  informal: Unitary matrices inducing the same ray map after coordinate conjugation differ by a single unit-modulus scalar.
+  informal: >-
+    Corollary of Tau Ceti’s scalar-action criterion. Unitary matrices inducing the same ray map after coordinate conjugation differ by a single unit-modulus scalar.
   source_ref: Bargmann (1964), Section 6, Theorem 2, applied after cancelling coordinate conjugation.
 tags:
 - projective-space

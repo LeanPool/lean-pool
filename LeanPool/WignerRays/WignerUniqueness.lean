@@ -9,8 +9,7 @@ Authors: Zayn Blore
 module
 
 public import LeanPool.WignerRays.WignerRigidity
-public import LeanPool.WignerRays.PhaseRigidity
-public import Mathlib.LinearAlgebra.Center
+import TauCeti.LinearAlgebra.Projectivization.Action
 
 /-!
 # Wigner uniqueness: the inducing (anti)unitary is unique up to phase
@@ -33,18 +32,11 @@ Together with `wigner_rigidity` (existence) this gives the classical statement:
 every transition-probability-preserving map is induced by a unitary or
 antiunitary operator, **unique up to a global phase within its branch**.
 
-The matrix form (two `Matrix.unitaryGroup` elements with the same ray action
-differ by a phase — the kernel of `U(N) → PU(N)` is the circle) is
-`Projectivization.exists_unit_smul_of_smul_eq_smul` in `PhaseRigidity.lean`.
-This module proves the `≃ₗᵢ` form directly (same homothety argument,
-`LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent`) rather than
-transporting through matrices, because `projMap` is what `wigner_rigidity`
-outputs and the isometry route needs no unitary star-algebra.
+The shared scalarity step uses `TauCeti.Projectivization.forall_smul_eq_iff_exists_smul`.
+The isometry condition forces the scalar to have modulus one.
 
-*Provenance:* copied from csd-lean4 (`zblore/csd-lean4`, commit `0d713bee`), file
-`CsdLean4/Mathlib/LinearAlgebra/Projectivization/WignerUniqueness.lean`, with imports renamed from
-`CsdLean4.Mathlib` to `WignerLean`. The code is unchanged. The comments were edited for this
-repository to remove csd-lean4's internal notes and references to files that are not here.
+*Provenance:* adapted from `zblore/csd-lean4` (`0d713bee`), file
+`CsdLean4/Mathlib/LinearAlgebra/Projectivization/WignerUniqueness.lean`.
 -/
 
 @[expose] public section
@@ -59,61 +51,33 @@ section General
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-/-- **Wigner uniqueness (unitary branch).** Two linear isometry equivalences
-inducing the same projective self-map are equal up to a global unit-modulus
-phase: `e₂ = c • e₁` pointwise with `‖c‖ = 1`. Route: `e₂ ∘ e₁⁻¹` fixes every
-ray, so every vector is an eigenvector of the composite; by the homothety
-lemma it is `c • id`, and the isometry property pins `‖c‖ = 1`. -/
+private lemma linearEquiv_smul_eq_projMap (e : E ≃ₗᵢ[ℂ] E) (p : ℙ ℂ E) :
+    e.toLinearEquiv • p = projMap e p := rfl
+
+/-- **Wigner uniqueness (unitary branch).** Two linear isometry equivalences inducing the same
+ray map differ by a global unit-modulus phase. Their composite `e₂ ∘ e₁⁻¹` fixes every ray, so
+Tau Ceti's scalar-action criterion gives the phase, and preservation of norms gives its modulus. -/
 theorem exists_unit_smul_of_projMap_eq (e₁ e₂ : E ≃ₗᵢ[ℂ] E)
     (h : ∀ p : ℙ ℂ E, projMap e₁ p = projMap e₂ p) :
     ∃ c : ℂ, ‖c‖ = 1 ∧ ∀ v : E, e₂ v = c • e₁ v := by
   rcases subsingleton_or_nontrivial E with hE | hE
   · exact ⟨1, norm_one, fun v => Subsingleton.elim _ _⟩
-  -- The composite `f := e₂ ∘ e₁⁻¹` sends every vector to a scalar multiple of
-  -- itself: every ray is fixed.
-  set f : E →ₗ[ℂ] E :=
-    (e₂.toLinearEquiv.toLinearMap).comp e₁.symm.toLinearEquiv.toLinearMap with hf
-  have hdep : ∀ w : E, ¬ LinearIndependent ℂ ![w, f w] := by
-    intro w
-    by_cases hw : w = 0
-    · intro hli
-      exact hli.ne_zero 0 (by rw [Matrix.cons_val_zero, hw])
-    · have hv1 : e₁.symm w ≠ 0 := by
-        simpa using e₁.symm.toLinearEquiv.map_ne_zero_iff.mpr hw
-      have hmk := h (Projectivization.mk ℂ (e₁.symm w) hv1)
-      rw [projMap_mk, projMap_mk, Projectivization.mk_eq_mk_iff'] at hmk
-      -- hmk : ∃ a, a • e₂ (e₁.symm w) = e₁ (e₁.symm w)
-      obtain ⟨a, ha⟩ := hmk
-      have ha0 : a ≠ 0 := by
-        rintro rfl
-        rw [zero_smul] at ha
-        exact hw (by simpa using congrArg e₁.symm ha.symm)
-      have hw' : e₁ (e₁.symm w) = w := e₁.apply_symm_apply w
-      rw [hw'] at ha
-      have hfw : f w = a⁻¹ • w := by
-        change e₂ (e₁.symm w) = a⁻¹ • w
-        conv_rhs => rw [← ha]
-        rw [smul_smul, inv_mul_cancel₀ ha0, one_smul]
-      intro hli
-      exact (LinearIndependent.pair_iff' hw).mp hli (a⁻¹ : ℂ) hfw.symm
-  obtain ⟨c, hc⟩ :=
-    LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent hdep
-  -- The isometry property pins the modulus.
-  obtain ⟨w, hw⟩ := exists_ne (0 : E)
-  have hfw : f w = c • w := by rw [hc]; rfl
-  have hnormw : ‖f w‖ = ‖w‖ := by
-    change ‖e₂ (e₁.symm w)‖ = ‖w‖
-    rw [e₂.norm_map, e₁.symm.norm_map]
-  have hcn : ‖c‖ = 1 := by
-    rw [hfw, norm_smul] at hnormw
-    exact mul_right_cancel₀ (norm_ne_zero_iff.mpr hw)
-      (by rw [hnormw, one_mul])
-  refine ⟨c, hcn, fun v => ?_⟩
-  have hv : f (e₁ v) = c • e₁ v := by rw [hc]; rfl
-  have hv' : f (e₁ v) = e₂ v := by
-    change e₂ (e₁.symm (e₁ v)) = e₂ v
-    rw [e₁.symm_apply_apply]
-  rw [← hv', hv]
+  let composite := e₁.symm.trans e₂
+  have fixes : ∀ p : ℙ ℂ E, composite.toLinearEquiv • p = p := by
+    intro p
+    rw [linearEquiv_smul_eq_projMap, projMap_trans, Function.comp_apply,
+      ← h (projMap e₁.symm p), projMap_symm_projMap]
+  obtain ⟨c, hc⟩ := (TauCeti.Projectivization.forall_smul_eq_iff_exists_smul
+    composite.toLinearEquiv).mp fixes
+  have proportional (v : E) : e₂ v = c • e₁ v := by
+    have hv := hc (e₁ v)
+    change e₂ (e₁.symm (e₁ v)) = c • e₁ v at hv
+    rwa [e₁.symm_apply_apply] at hv
+  obtain ⟨v, hv⟩ := exists_ne (0 : E)
+  have modulus := congrArg norm (proportional v)
+  rw [e₂.norm_map, norm_smul, e₁.norm_map] at modulus
+  refine ⟨c, mul_right_cancel₀ (norm_ne_zero_iff.mpr hv) ?_, proportional⟩
+  simpa only [one_mul] using modulus.symm
 
 end General
 

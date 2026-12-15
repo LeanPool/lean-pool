@@ -333,7 +333,7 @@ lemma srcPoint_eq
 real reciprocal of its norm (cast to `ℂ`) gives a unit vector spanning the same
 ray. -/
 noncomputable def imageVec
-    (_hf : TransProbPreserving f)
+    (f : ℙ ℂ (EuclideanSpace ℂ (Fin N)) → ℙ ℂ (EuclideanSpace ℂ (Fin N)))
     (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N))) (i : Fin N) :
     EuclideanSpace ℂ (Fin N) :=
   ((‖(f (srcPoint b i)).rep‖⁻¹ : ℝ) : ℂ) • (f (srcPoint b i)).rep
@@ -341,7 +341,7 @@ noncomputable def imageVec
 /-- The reciprocal-norm scalar in `imageVec` is nonzero (the rep is nonzero, so
 its norm is positive). -/
 lemma imageVec_scalar_ne_zero
-    (_hf : TransProbPreserving f)
+    (f : ℙ ℂ (EuclideanSpace ℂ (Fin N)) → ℙ ℂ (EuclideanSpace ℂ (Fin N)))
     (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N))) (i : Fin N) :
     ((‖(f (srcPoint b i)).rep‖⁻¹ : ℝ) : ℂ) ≠ 0 := by
   have hne : (f (srcPoint b i)).rep ≠ 0 := (f (srcPoint b i)).rep_ne_zero
@@ -350,24 +350,24 @@ lemma imageVec_scalar_ne_zero
 
 /-- `imageVec` is nonzero. -/
 lemma imageVec_ne_zero
-    (hf : TransProbPreserving f)
+    (f : ℙ ℂ (EuclideanSpace ℂ (Fin N)) → ℙ ℂ (EuclideanSpace ℂ (Fin N)))
     (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N))) (i : Fin N) :
-    imageVec hf b i ≠ 0 := by
+    imageVec f b i ≠ 0 := by
   unfold imageVec
-  exact smul_ne_zero (imageVec_scalar_ne_zero hf b i) (f (srcPoint b i)).rep_ne_zero
+  exact smul_ne_zero (imageVec_scalar_ne_zero f b i) (f (srcPoint b i)).rep_ne_zero
 
 /-- `imageVec` has unit norm: the reciprocal-norm scaling normalises the rep. -/
 lemma imageVec_norm
-    (hf : TransProbPreserving f)
+    (f : ℙ ℂ (EuclideanSpace ℂ (Fin N)) → ℙ ℂ (EuclideanSpace ℂ (Fin N)))
     (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N))) (i : Fin N) :
-    ‖imageVec hf b i‖ = 1 := by
+    ‖imageVec f b i‖ = 1 := by
   have hpos : (0 : ℝ) < ‖(f (srcPoint b i)).rep‖ :=
     norm_pos_iff.mpr (f (srcPoint b i)).rep_ne_zero
   unfold imageVec
   rw [norm_smul, Complex.norm_real, norm_inv, Real.norm_eq_abs,
       abs_of_pos hpos, inv_mul_cancel₀ (ne_of_gt hpos)]
 
-/-- The image family `imageVec hf b` is orthonormal. Off-diagonal: the source
+/-- The image family `imageVec f b` is orthonormal. Off-diagonal: the source
 basis rays are orthogonal (`orthonormalBasis_pairwise_orthogonal` +
 `transProb_eq_zero_iff` on the canonical reps), `inner_rep_eq_zero_iff hf`
 transports this to the *image* reps, and the scalar normalisation factors pull
@@ -375,13 +375,13 @@ out of `inner` leaving `0`. Diagonal: `imageVec_norm`. -/
 lemma imageVec_orthonormal
     (hf : TransProbPreserving f)
     (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N))) :
-    Orthonormal ℂ (imageVec hf b) := by
+    Orthonormal ℂ (imageVec f b) := by
   rw [orthonormal_iff_ite]
   intro i j
   rcases eq_or_ne i j with hij | hij
   · subst hij
     simp only [ite_true]
-    rw [inner_self_eq_norm_sq_to_K, imageVec_norm hf b i]
+    rw [inner_self_eq_norm_sq_to_K, imageVec_norm f b i]
     norm_num
   · simp only [ite_eq_right hij]
     -- source rays orthogonal ⇒ source reps orthogonal ⇒ image reps orthogonal
@@ -416,11 +416,11 @@ apply lemma). -/
 lemma imageOrthonormalBasis_apply
     (hf : TransProbPreserving f)
     (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N))) (i : Fin N) :
-    imageOrthonormalBasis hf b i = imageVec hf b i := by
+    imageOrthonormalBasis hf b i = imageVec f b i := by
   unfold imageOrthonormalBasis
   rw [OrthonormalBasis.coe_mk]
 
-/-- **The image ONB vector's ray is the image ray.** `imageVec hf b i` is a
+/-- **The image ONB vector's ray is the image ray.** `imageVec f b i` is a
 nonzero scalar multiple of `(f (srcPoint b i)).rep`, so `mk (imageVec ..)`
 equals `mk ((f (srcPoint b i)).rep) = f (srcPoint b i)` by the `mk`-scaling
 characterisation `mk_eq_mk_iff'` and `mk_rep`. -/
@@ -428,7 +428,7 @@ lemma mk_imageOrthonormalBasis
     (hf : TransProbPreserving f)
     (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N))) (i : Fin N) :
     Projectivization.mk ℂ (imageOrthonormalBasis hf b i)
-        ((imageOrthonormalBasis_apply hf b i).symm ▸ imageVec_ne_zero hf b i)
+        ((imageOrthonormalBasis_apply hf b i).symm ▸ imageVec_ne_zero f b i)
       = f (Projectivization.mk ℂ (b i) (b.orthonormal.ne_zero i)) := by
   change _ = f (srcPoint b i)
   -- mk (imageONB i) = mk (imageVec i) = mk ((f (srcPoint i)).rep) = f (srcPoint i).
@@ -436,11 +436,11 @@ lemma mk_imageOrthonormalBasis
   -- argument is immaterial; chain three `mk` equalities.
   have hrep_ne : (f (srcPoint b i)).rep ≠ 0 := (f (srcPoint b i)).rep_ne_zero
   have h1 : Projectivization.mk ℂ (imageOrthonormalBasis hf b i)
-        ((imageOrthonormalBasis_apply hf b i).symm ▸ imageVec_ne_zero hf b i)
-      = Projectivization.mk ℂ (imageVec hf b i) (imageVec_ne_zero hf b i) := by
+        ((imageOrthonormalBasis_apply hf b i).symm ▸ imageVec_ne_zero f b i)
+      = Projectivization.mk ℂ (imageVec f b i) (imageVec_ne_zero f b i) := by
     refine (Projectivization.mk_eq_mk_iff' ℂ _ _ _ _).mpr ?_
     exact ⟨1, by rw [one_smul, imageOrthonormalBasis_apply]⟩
-  have h2 : Projectivization.mk ℂ (imageVec hf b i) (imageVec_ne_zero hf b i)
+  have h2 : Projectivization.mk ℂ (imageVec f b i) (imageVec_ne_zero f b i)
       = Projectivization.mk ℂ (f (srcPoint b i)).rep hrep_ne := by
     refine (Projectivization.mk_eq_mk_iff' ℂ _ _ _ _).mpr ?_
     exact ⟨((‖(f (srcPoint b i)).rep‖⁻¹ : ℝ) : ℂ), rfl⟩
@@ -664,6 +664,29 @@ lemma transProb_srcPoint
   rw [b.orthonormal.norm_eq_one i, one_pow, mul_one, norm_inner_symm,
       ← b.repr_apply_apply]
 
+/-- **Moduli preservation for a basis-fixing preserver.** Any
+`TransProbPreserving` map `g` that fixes every source basis ray preserves the
+normalised squared modulus of every coordinate:
+`‖b.repr (g (mk ψ)).rep i‖² / ‖(g (mk ψ)).rep‖² = ‖b.repr ψ i‖² / ‖ψ‖²`.
+The fixed basis ray gives the normalized modulus via `transProb_srcPoint`. -/
+theorem coord_modulus_of_fixes_basis
+    {g : ℙ ℂ (EuclideanSpace ℂ (Fin N)) → ℙ ℂ (EuclideanSpace ℂ (Fin N))}
+    (hg : TransProbPreserving g)
+    (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N)))
+    (hfixb : ∀ j, g (srcPoint b j) = srcPoint b j)
+    {ψ : EuclideanSpace ℂ (Fin N)} (hψ : ψ ≠ 0) (i : Fin N) :
+    ‖b.repr (g (Projectivization.mk ℂ ψ hψ)).rep i‖ ^ 2
+        / ‖(g (Projectivization.mk ℂ ψ hψ)).rep‖ ^ 2
+      = ‖b.repr ψ i‖ ^ 2 / ‖ψ‖ ^ 2 := by
+  have key := hg.transProb_of_fixed (hfixb i) (Projectivization.mk ℂ ψ hψ)
+  rw [transProb_srcPoint b hψ i] at key
+  set gp := g (Projectivization.mk ℂ ψ hψ) with hgp
+  have hgp_coord : transProb gp (srcPoint b i)
+      = ‖b.repr gp.rep i‖ ^ 2 / ‖gp.rep‖ ^ 2 := by
+    conv_lhs => rw [← Projectivization.mk_rep gp]
+    exact transProb_srcPoint b gp.rep_ne_zero i
+  rw [← hgp_coord, key]
+
 /-- **Stage 1 (moduli preservation).** Writing `reducedMap hf b (mk ψ) = mk φ`,
 the normalised squared modulus of every coordinate in the basis `b` is preserved:
 `‖b.repr φ i‖² / ‖φ‖² = ‖b.repr ψ i‖² / ‖ψ‖²`, where `φ` is the canonical
@@ -676,18 +699,9 @@ theorem reducedMap_coord_modulus
     {ψ : EuclideanSpace ℂ (Fin N)} (hψ : ψ ≠ 0) (i : Fin N) :
     ‖b.repr (reducedMap hf b (Projectivization.mk ℂ ψ hψ)).rep i‖ ^ 2
         / ‖(reducedMap hf b (Projectivization.mk ℂ ψ hψ)).rep‖ ^ 2
-      = ‖b.repr ψ i‖ ^ 2 / ‖ψ‖ ^ 2 := by
-  have hfix : reducedMap hf b (srcPoint b i) = srcPoint b i := by
-    rw [srcPoint_eq]; exact reducedMap_fixes_basis hf b i
-  have key := (reducedMap_transProbPreserving hf b).transProb_of_fixed hfix
-    (Projectivization.mk ℂ ψ hψ)
-  rw [transProb_srcPoint b hψ i] at key
-  set gp := reducedMap hf b (Projectivization.mk ℂ ψ hψ) with hgp
-  have hgp_coord : transProb gp (srcPoint b i)
-      = ‖b.repr gp.rep i‖ ^ 2 / ‖gp.rep‖ ^ 2 := by
-    conv_lhs => rw [← Projectivization.mk_rep gp]
-    exact transProb_srcPoint b gp.rep_ne_zero i
-  rw [← hgp_coord, key]
+      = ‖b.repr ψ i‖ ^ 2 / ‖ψ‖ ^ 2 :=
+  coord_modulus_of_fixes_basis (reducedMap_transProbPreserving hf b) b
+    (fun j => by rw [srcPoint_eq]; exact reducedMap_fixes_basis hf b j) hψ i
 
 /-! ## Stage 2: the two-level phase normal form
 
@@ -1130,29 +1144,20 @@ lemma transProb_two_level
   unfold transProbVec
   rw [inner_add_basis, RCLike.norm_conj, add_basis_norm_sq b hij]
 
-/-- **Moduli preservation for a basis-fixing preserver.** Any
-`TransProbPreserving` map `g` that fixes every source basis ray preserves the
-normalised squared modulus of every coordinate:
-`‖b.repr (g (mk ψ)).rep i‖² / ‖(g (mk ψ)).rep‖² = ‖b.repr ψ i‖² / ‖ψ‖²`.
-Generalises `reducedMap_coord_modulus` off `reducedMap` to an abstract `g`; the
-proof is the same `transProb_of_fixed` + `transProb_srcPoint` composition. -/
-theorem coord_modulus_of_fixes_basis
-    {g : ℙ ℂ (EuclideanSpace ℂ (Fin N)) → ℙ ℂ (EuclideanSpace ℂ (Fin N))}
-    (hg : TransProbPreserving g)
-    (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N)))
-    (hfixb : ∀ j, g (srcPoint b j) = srcPoint b j)
-    {ψ : EuclideanSpace ℂ (Fin N)} (hψ : ψ ≠ 0) (i : Fin N) :
-    ‖b.repr (g (Projectivization.mk ℂ ψ hψ)).rep i‖ ^ 2
-        / ‖(g (Projectivization.mk ℂ ψ hψ)).rep‖ ^ 2
-      = ‖b.repr ψ i‖ ^ 2 / ‖ψ‖ ^ 2 := by
-  have key := hg.transProb_of_fixed (hfixb i) (Projectivization.mk ℂ ψ hψ)
-  rw [transProb_srcPoint b hψ i] at key
-  set gp := g (Projectivization.mk ℂ ψ hψ) with hgp
-  have hgp_coord : transProb gp (srcPoint b i)
-      = ‖b.repr gp.rep i‖ ^ 2 / ‖gp.rep‖ ^ 2 := by
-    conv_lhs => rw [← Projectivization.mk_rep gp]
-    exact transProb_srcPoint b gp.rep_ne_zero i
-  rw [← hgp_coord, key]
+private lemma normalized_cross_term {leftNorm rightNorm leftFirst rightFirst leftSecond
+    rightSecond leftCross rightCross : ℝ} (left_ne : leftNorm ≠ 0) (right_ne : rightNorm ≠ 0)
+    (first : leftFirst / leftNorm = rightFirst / rightNorm)
+    (second : leftSecond / leftNorm = rightSecond / rightNorm)
+    (probe : (leftFirst + leftSecond + 2 * leftCross) / (leftNorm * 2) =
+      (rightFirst + rightSecond + 2 * rightCross) / (rightNorm * 2)) :
+    leftCross / leftNorm = rightCross / rightNorm := by
+  have two_ne : (2 : ℝ) ≠ 0 := by norm_num
+  have hprobe := (div_eq_div_iff (mul_ne_zero left_ne two_ne)
+    (mul_ne_zero right_ne two_ne)).mp probe
+  have hfirst := (div_eq_div_iff left_ne right_ne).mp first
+  have hsecond := (div_eq_div_iff left_ne right_ne).mp second
+  rw [div_eq_div_iff left_ne right_ne]
+  linear_combination (1 / 4 : ℝ) * hprobe - (1 / 2 : ℝ) * hfirst - (1 / 2 : ℝ) * hsecond
 
 /-- **Two-level relative-phase constraint (general).** Let `g` be
 `TransProbPreserving`, fixing every basis ray and the two-level ray
@@ -1197,13 +1202,8 @@ theorem two_level_relphase_of_fixes
   rw [hLHS] at hA
   have hDφ : ‖q.rep‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr q.rep_ne_zero)
   have hDψ : ‖ψ‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hψ)
-  have hcross := (div_eq_div_iff (mul_ne_zero hDφ (by norm_num : (2 : ℝ) ≠ 0))
-    (mul_ne_zero hDψ (by norm_num : (2 : ℝ) ≠ 0))).mp hA
-  rw [cnorm_add_sq, cnorm_add_sq] at hcross
-  have hm0 := (div_eq_div_iff hDφ hDψ).mp md0
-  have hmi := (div_eq_div_iff hDφ hDψ).mp mdi
-  rw [div_eq_div_iff hDφ hDψ]
-  linear_combination (1 / 4 : ℝ) * hcross - (1 / 2 : ℝ) * hm0 - (1 / 2 : ℝ) * hmi
+  rw [cnorm_add_sq, cnorm_add_sq] at hA
+  exact normalized_cross_term hDφ hDψ md0 mdi hA
 
 /-- **Moduli preservation for the diagonally reduced map.** Instance of
 `coord_modulus_of_fixes_basis` for `diagReducedMap hf b i₀`. -/
@@ -1630,31 +1630,6 @@ theorem diagReducedMap_fixes_two_level_general
         (Projectivization.mk_rep (diagReducedMap hf b i₀ (Projectivization.mk ℂ w hwne))).symm
     _ = Projectivization.mk ℂ w hwne := hmkeq
 
-/-- **Unconditional pairwise relative phase.**
-For **any** distinct `i, j ≠ i₀`, the diagonally reduced map preserves the real
-part of the relative phase between coordinates `i` and `j`:
-`Re(conj d_i · d_j) / ‖φ‖² = Re(conj c_i · c_j) / ‖ψ‖²`, for every source ray
-`mk ψ`. Discharges the `hfix` hypothesis of
-`diagReducedMap_pairwise_relphase_of_fixed` via the non-anchored two-level fixing
-`diagReducedMap_fixes_two_level_general`.
-
-Together with `diagReducedMap_two_level_relphase` (the anchored legs
-`(i₀, k)`), the pairwise legs `(i, j)` here give all the real-part relations
-`Re(conj(d_i) d_j) = Re(conj(c_i) c_j)·‖φ‖²/‖ψ‖²` for all pairs — with the ± sign of the
-imaginary parts still free (piece 3 fixes it). No
-ℂ-linearity is assumed. -/
-theorem diagReducedMap_pairwise_relphase
-    (hf : TransProbPreserving f)
-    (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N))) (i₀ : Fin N)
-    {i j : Fin N} (h0i : i₀ ≠ i) (h0j : i₀ ≠ j) (hij : i ≠ j)
-    {ψ : EuclideanSpace ℂ (Fin N)} (hψ : ψ ≠ 0) :
-    ((starRingEnd ℂ) (b.repr (diagReducedMap hf b i₀ (Projectivization.mk ℂ ψ hψ)).rep i)
-          * b.repr (diagReducedMap hf b i₀ (Projectivization.mk ℂ ψ hψ)).rep j).re
-        / ‖(diagReducedMap hf b i₀ (Projectivization.mk ℂ ψ hψ)).rep‖ ^ 2
-      = ((starRingEnd ℂ) (b.repr ψ i) * b.repr ψ j).re / ‖ψ‖ ^ 2 :=
-  diagReducedMap_pairwise_relphase_of_fixed hf b i₀ hij
-    (diagReducedMap_fixes_two_level_general hf b h0i h0j hij) hψ
-
 /-! ## Stage 3 piece 3: the complex probe, the global sign, and the dichotomy
 
 Pieces 1–2 established the pairwise real-part relations through
@@ -1795,13 +1770,8 @@ theorem two_level_imrelphase_of_fixes
   rw [hLHS] at hA
   have hDφ : ‖q.rep‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr q.rep_ne_zero)
   have hDψ : ‖ψ‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hψ)
-  have hcross := (div_eq_div_iff (mul_ne_zero hDφ (by norm_num : (2 : ℝ) ≠ 0))
-    (mul_ne_zero hDψ (by norm_num : (2 : ℝ) ≠ 0))).mp hA
-  rw [cnorm_sub_I_sq, cnorm_sub_I_sq] at hcross
-  have hm0 := (div_eq_div_iff hDφ hDψ).mp md0
-  have hmi := (div_eq_div_iff hDφ hDψ).mp mdi
-  rw [div_eq_div_iff hDφ hDψ]
-  linear_combination (1 / 4 : ℝ) * hcross - (1 / 2 : ℝ) * hm0 - (1 / 2 : ℝ) * hmi
+  rw [cnorm_sub_I_sq, cnorm_sub_I_sq] at hA
+  exact normalized_cross_term hDφ hDψ md0 mdi hA
 
 /-! ### The `-I`-probe `b i - I • b j` (the flipped complex ray) -/
 
@@ -1885,13 +1855,9 @@ theorem two_level_imrelphase_of_flips
   rw [hLHS] at hA
   have hDφ : ‖q.rep‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr q.rep_ne_zero)
   have hDψ : ‖ψ‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hψ)
-  have hcross := (div_eq_div_iff (mul_ne_zero hDφ (by norm_num : (2 : ℝ) ≠ 0))
-    (mul_ne_zero hDψ (by norm_num : (2 : ℝ) ≠ 0))).mp hA
-  rw [cnorm_add_I_sq, cnorm_sub_I_sq] at hcross
-  have hm0 := (div_eq_div_iff hDφ hDψ).mp md0
-  have hmi := (div_eq_div_iff hDφ hDψ).mp mdi
-  rw [div_eq_div_iff hDφ hDψ]
-  linear_combination (-(1 / 4) : ℝ) * hcross + (1 / 2 : ℝ) * hm0 + (1 / 2 : ℝ) * hmi
+  rw [cnorm_add_I_sq, cnorm_sub_I_sq, sub_eq_add_neg, ← mul_neg] at hA
+  have hcross := normalized_cross_term hDφ hDψ md0 mdi hA
+  simpa only [neg_div, neg_neg] using congrArg Neg.neg hcross
 
 /-! ### Reconstruction: from the Gram datum to the identity / conjugation -/
 
@@ -1902,6 +1868,37 @@ lemma mul_ofReal_re (z : ℂ) (r : ℝ) : (z * (r : ℂ)).re = z.re * r := by
 /-- Imaginary part of a product with a real scalar on the right: `(z · r).im = z.im · r`. -/
 lemma mul_ofReal_im (z : ℂ) (r : ℝ) : (z * (r : ℂ)).im = z.im * r := by
   rw [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, mul_zero, zero_add]
+
+private lemma ray_eq_of_scaled_gram
+    (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N)))
+    {image target : EuclideanSpace ℂ (Fin N)} (himage : image ≠ 0) (htarget : target ≠ 0)
+    {sourceNorm : ℝ} (hsource : sourceNorm ≠ 0)
+    (gram : ∀ i j, (starRingEnd ℂ) (b.repr image i) * b.repr image j * (sourceNorm : ℂ) =
+      (starRingEnd ℂ) (b.repr target i) * b.repr target j * ((‖image‖ ^ 2 : ℝ) : ℂ)) :
+    Projectivization.mk ℂ image himage = Projectivization.mk ℂ target htarget := by
+  obtain ⟨i, hi⟩ : ∃ i, b.repr target i ≠ 0 := by
+    by_contra! h
+    apply htarget
+    rw [← b.sum_repr target]
+    exact Finset.sum_eq_zero (fun j _ => by rw [h j, zero_smul])
+  have himage_norm : ((‖image‖ ^ 2 : ℝ) : ℂ) ≠ 0 := by
+    exact_mod_cast pow_ne_zero 2 (norm_ne_zero_iff.mpr himage)
+  have hd : b.repr image i ≠ 0 := by
+    intro hzero
+    have h := gram i i
+    rw [hzero, map_zero, zero_mul, zero_mul] at h
+    exact (mul_ne_zero (mul_ne_zero (by simpa using hi) hi) himage_norm) h.symm
+  have hden : (starRingEnd ℂ) (b.repr image i) * (sourceNorm : ℂ) ≠ 0 :=
+    mul_ne_zero (by simpa using hd) (by exact_mod_cast hsource)
+  let c : ℂ := (starRingEnd ℂ) (b.repr target i) * ((‖image‖ ^ 2 : ℝ) : ℂ) /
+    ((starRingEnd ℂ) (b.repr image i) * (sourceNorm : ℂ))
+  have hcoord (j : Fin N) : b.repr image j = c * b.repr target j := by
+    dsimp only [c]
+    rw [div_mul_eq_mul_div, eq_div_iff hden]
+    linear_combination gram i j
+  refine (Projectivization.mk_eq_mk_iff' ℂ image target himage htarget).mpr ⟨c, ?_⟩
+  rw [← b.sum_repr image, ← b.sum_repr target, Finset.smul_sum]
+  exact Finset.sum_congr rfl (fun j _ => by rw [hcoord j, smul_smul])
 
 /-- **Reconstruction (unitary branch).** A `TransProbPreserving` map `g` fixing
 every basis ray, every real two-level ray `mk (b i + b j)`, and every complex
@@ -1930,16 +1927,9 @@ theorem eq_id_of_fixes_all_two_level
   have hφne : φ ≠ 0 := Projectivization.rep_ne_zero _
   have hDφ : ‖φ‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hφne)
   have hDψ : ‖ψ‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hψ)
-  -- reference index with nonzero source coordinate
-  obtain ⟨i₁, hi₁⟩ : ∃ i₁, b.repr ψ i₁ ≠ 0 := by
-    by_contra h; push Not at h
-    apply hψ
-    have hsum := b.sum_repr ψ
-    rw [← hsum]; exact Finset.sum_eq_zero (fun j _ => by rw [h j, zero_smul])
-  -- the full Gram datum
-  have key : ∀ j, (starRingEnd ℂ) (b.repr φ i₁) * b.repr φ j * ((‖ψ‖ ^ 2 : ℝ) : ℂ)
+  have gram : ∀ i₁ j, (starRingEnd ℂ) (b.repr φ i₁) * b.repr φ j * ((‖ψ‖ ^ 2 : ℝ) : ℂ)
       = (starRingEnd ℂ) (b.repr ψ i₁) * b.repr ψ j * ((‖φ‖ ^ 2 : ℝ) : ℂ) := by
-    intro j
+    intro i₁ j
     rcases eq_or_ne i₁ j with h | h
     · subst h
       have hm := coord_modulus_of_fixes_basis hg b hfixb hψ i₁
@@ -1958,37 +1948,8 @@ theorem eq_id_of_fixes_all_two_level
       apply Complex.ext
       · rw [mul_ofReal_re, mul_ofReal_re]; exact hrec
       · rw [mul_ofReal_im, mul_ofReal_im]; exact himc
-  -- `d_{i₁} ≠ 0`
-  have hd1 : b.repr φ i₁ ≠ 0 := by
-    have hm := coord_modulus_of_fixes_basis hg b hfixb hψ i₁
-    rw [← hφ_def] at hm
-    intro h0
-    rw [h0, norm_zero, zero_pow (by norm_num), zero_div] at hm
-    have hz : ‖b.repr ψ i₁‖ ^ 2 / ‖ψ‖ ^ 2 = 0 := hm.symm
-    rcases div_eq_zero_iff.mp hz with hh | hh
-    · exact hi₁ (norm_eq_zero.mp (pow_eq_zero_iff (by norm_num) |>.mp hh))
-    · exact hDψ hh
-  set lam : ℂ := (starRingEnd ℂ) (b.repr ψ i₁) * ((‖φ‖ ^ 2 : ℝ) : ℂ)
-      / ((starRingEnd ℂ) (b.repr φ i₁) * ((‖ψ‖ ^ 2 : ℝ) : ℂ)) with hlam
-  have hden' : (starRingEnd ℂ) (b.repr φ i₁) * ((‖ψ‖ ^ 2 : ℝ) : ℂ) ≠ 0 :=
-    mul_ne_zero (by simpa using hd1) (by exact_mod_cast hDψ)
-  have hcoord : ∀ j, b.repr φ j = lam * b.repr ψ j := by
-    intro j
-    rw [hlam, div_mul_eq_mul_div, eq_div_iff hden']
-    linear_combination (key j)
-  have hlamne : lam ≠ 0 := by
-    rw [hlam]
-    apply div_ne_zero
-    · exact mul_ne_zero (by simpa using hi₁) (by exact_mod_cast hDφ)
-    · exact hden'
-  have hφlam : φ = lam • ψ := by
-    rw [← b.sum_repr φ, ← b.sum_repr ψ, Finset.smul_sum]
-    refine Finset.sum_congr rfl (fun j _ => ?_)
-    rw [hcoord j, smul_smul]
-  have hmkψ : g (Projectivization.mk ℂ ψ hψ) = Projectivization.mk ℂ φ hφne :=
-    (Projectivization.mk_rep _).symm
-  rw [hmkψ]
-  exact (Projectivization.mk_eq_mk_iff' ℂ φ ψ hφne hψ).mpr ⟨lam, hφlam.symm⟩
+  rw [← Projectivization.mk_rep (g (Projectivization.mk ℂ ψ hψ))]
+  exact ray_eq_of_scaled_gram b hφne hψ hDψ gram
 
 /-- Coordinatewise complex conjugation **in the basis `b`**:
 `bConjVec b ψ = ∑ⱼ conj(b.repr ψ j) • b j`. Its `k`-th coordinate is
@@ -2071,13 +2032,9 @@ theorem eq_bconj_of_flips_complex
   have hφne : φ ≠ 0 := Projectivization.rep_ne_zero _
   have hDφ : ‖φ‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hφne)
   have hDψ : ‖ψ‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hψ)
-  obtain ⟨i₁, hi₁⟩ : ∃ i₁, b.repr ψ i₁ ≠ 0 := by
-    by_contra h; push Not at h
-    apply hψ
-    rw [← b.sum_repr ψ]; exact Finset.sum_eq_zero (fun j _ => by rw [h j, zero_smul])
-  have key : ∀ j, (starRingEnd ℂ) (b.repr φ i₁) * b.repr φ j * ((‖ψ‖ ^ 2 : ℝ) : ℂ)
+  have gram : ∀ i₁ j, (starRingEnd ℂ) (b.repr φ i₁) * b.repr φ j * ((‖ψ‖ ^ 2 : ℝ) : ℂ)
       = (starRingEnd ℂ) ((starRingEnd ℂ) (b.repr ψ i₁) * b.repr ψ j) * ((‖φ‖ ^ 2 : ℝ) : ℂ) := by
-    intro j
+    intro i₁ j
     rcases eq_or_ne i₁ j with h | h
     · subst h
       have hm := coord_modulus_of_fixes_basis hg b hfixb hψ i₁
@@ -2100,162 +2057,10 @@ theorem eq_bconj_of_flips_complex
       apply Complex.ext
       · rw [mul_ofReal_re, mul_ofReal_re, Complex.conj_re]; exact hrec
       · rw [mul_ofReal_im, mul_ofReal_im, Complex.conj_im]; exact himc
-  have hd1 : b.repr φ i₁ ≠ 0 := by
-    have hm := coord_modulus_of_fixes_basis hg b hfixb hψ i₁
-    rw [← hφ_def] at hm
-    intro h0
-    rw [h0, norm_zero, zero_pow (by norm_num), zero_div] at hm
-    have hz : ‖b.repr ψ i₁‖ ^ 2 / ‖ψ‖ ^ 2 = 0 := hm.symm
-    rcases div_eq_zero_iff.mp hz with hh | hh
-    · exact hi₁ (norm_eq_zero.mp (pow_eq_zero_iff (by norm_num) |>.mp hh))
-    · exact hDψ hh
-  set mu : ℂ := b.repr ψ i₁ * ((‖φ‖ ^ 2 : ℝ) : ℂ)
-      / ((starRingEnd ℂ) (b.repr φ i₁) * ((‖ψ‖ ^ 2 : ℝ) : ℂ)) with hmu
-  have hden' : (starRingEnd ℂ) (b.repr φ i₁) * ((‖ψ‖ ^ 2 : ℝ) : ℂ) ≠ 0 :=
-    mul_ne_zero (by simpa using hd1) (by exact_mod_cast hDψ)
-  have hcoord : ∀ j, b.repr φ j = mu * (starRingEnd ℂ) (b.repr ψ j) := by
-    intro j
-    have hk : (starRingEnd ℂ) (b.repr φ i₁) * b.repr φ j * ((‖ψ‖ ^ 2 : ℝ) : ℂ)
-        = b.repr ψ i₁ * (starRingEnd ℂ) (b.repr ψ j) * ((‖φ‖ ^ 2 : ℝ) : ℂ) := by
-      have := key j
-      rwa [map_mul, Complex.conj_conj] at this
-    rw [hmu, div_mul_eq_mul_div, eq_div_iff hden']
-    linear_combination hk
-  have hmune : mu ≠ 0 := by
-    rw [hmu]
-    exact div_ne_zero (mul_ne_zero hi₁ (by exact_mod_cast hDφ)) hden'
-  have hφmu : φ = mu • bConjVec b ψ := by
-    rw [← b.sum_repr φ]
-    unfold bConjVec
-    rw [Finset.smul_sum]
-    refine Finset.sum_congr rfl (fun j _ => ?_)
-    rw [hcoord j, smul_smul]
-  have hmkψ : g (Projectivization.mk ℂ ψ hψ) = Projectivization.mk ℂ φ hφne :=
-    (Projectivization.mk_rep _).symm
-  rw [hmkψ]
-  exact (Projectivization.mk_eq_mk_iff' ℂ φ (bConjVec b ψ) hφne (bConjVec_ne_zero b hψ)).mpr
-    ⟨mu, hφmu.symm⟩
-
-/-! ### The complex probe: the branch-distinguishing local dichotomy -/
-
-/-- **The complex probe.** For `i ≠ i₀` the diagonally reduced map sends
-the complex probe ray `mk (b i₀ + I • b i)` to *either* itself (**plus** branch)
-*or* `mk (b i₀ - I • b i)` (**minus** branch).
-
-Unlike the real probes of pieces 1–2, the complex probe ray is *not* invariant
-under coordinatewise conjugation (`conjVec (b i₀ + I • b i) = b i₀ - I • b i`), so
-it **distinguishes** the unitary branch (`+`) from the antiunitary branch (`-`).
-
-Proof. Stage-1 moduli restrict the image `φ` to support `{i₀, i}` with equal
-coordinate moduli. The anchored real relation
-(`diagReducedMap_two_level_relphase`) at the source coordinates `c_{i₀} = 1`,
-`c_i = I` gives `Re(conj d_{i₀} · d_i) = 0`, so the ratio `ε := d_i / d_{i₀}` has
-zero real part and unit modulus, hence `ε = ± I` (`unit_re_zero_eq_I_or_negI`).
-The two signs are the two branches. No ℂ-linearity is assumed. -/
-theorem diagReducedMap_complex_probe
-    (hf : TransProbPreserving f)
-    (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N))) {i₀ i : Fin N} (hii : i₀ ≠ i) :
-    diagReducedMap hf b i₀
-        (Projectivization.mk ℂ (b i₀ + Complex.I • b i) (Iadd_basis_ne_zero b hii))
-      = Projectivization.mk ℂ (b i₀ + Complex.I • b i) (Iadd_basis_ne_zero b hii)
-    ∨ diagReducedMap hf b i₀
-        (Projectivization.mk ℂ (b i₀ + Complex.I • b i) (Iadd_basis_ne_zero b hii))
-      = Projectivization.mk ℂ (b i₀ - Complex.I • b i) (subI_basis_ne_zero b hii) := by
-  have hg : TransProbPreserving (diagReducedMap hf b i₀) :=
-    diagReducedMap_transProbPreserving hf b i₀
-  have hfixb : ∀ k, diagReducedMap hf b i₀ (srcPoint b k) = srcPoint b k := fun k => by
-    rw [srcPoint_eq]; exact diagReducedMap_fixes_basis hf b i₀ k
-  set w : EuclideanSpace ℂ (Fin N) := b i₀ + Complex.I • b i with hw
-  have hwne : w ≠ 0 := Iadd_basis_ne_zero b hii
-  have hwnorm : ‖w‖ ^ 2 = 2 := Iadd_basis_norm_sq b hii
-  -- coordinates of `w`
-  have hw_i0 : b.repr w i₀ = 1 := by
-    rw [hw, b.repr_apply_apply, inner_add_right, inner_smul_right,
-        orthonormal_iff_ite.mp b.orthonormal i₀ i₀, ite_eq_left rfl,
-        orthonormal_iff_ite.mp b.orthonormal i₀ i, ite_eq_right hii, mul_zero, add_zero]
-  have hw_i : b.repr w i = Complex.I := by
-    rw [hw, b.repr_apply_apply, inner_add_right, inner_smul_right,
-        orthonormal_iff_ite.mp b.orthonormal i i₀, ite_eq_right (Ne.symm hii),
-        orthonormal_iff_ite.mp b.orthonormal i i, ite_eq_left rfl, mul_one, zero_add]
-  have hw_zero : ∀ k, k ≠ i₀ → k ≠ i → b.repr w k = 0 := by
-    intro k hk0 hki
-    rw [hw, b.repr_apply_apply, inner_add_right, inner_smul_right,
-        orthonormal_iff_ite.mp b.orthonormal k i₀, ite_eq_right hk0,
-        orthonormal_iff_ite.mp b.orthonormal k i, ite_eq_right hki, mul_zero, add_zero]
-  set φ := (diagReducedMap hf b i₀ (Projectivization.mk ℂ w hwne)).rep with hφ
-  have hφne : φ ≠ 0 := Projectivization.rep_ne_zero _
-  have hφpos : (0 : ℝ) < ‖φ‖ ^ 2 := pow_pos (norm_pos_iff.mpr hφne) 2
-  have hden : ‖φ‖ ^ 2 ≠ 0 := ne_of_gt hφpos
-  have hcm : ∀ k, ‖b.repr φ k‖ ^ 2 / ‖φ‖ ^ 2 = ‖b.repr w k‖ ^ 2 / ‖w‖ ^ 2 := by
-    intro k
-    have h := coord_modulus_of_fixes_basis hg b hfixb hwne k
-    rwa [← hφ] at h
-  -- support of `φ` is `{i₀, i}`
-  have hsupp : ∀ k, k ≠ i₀ → k ≠ i → b.repr φ k = 0 := by
-    intro k hk0 hki
-    have hm := hcm k
-    rw [hw_zero k hk0 hki, norm_zero, zero_pow (by norm_num), zero_div] at hm
-    have hz : ‖b.repr φ k‖ ^ 2 = 0 := by
-      rcases div_eq_zero_iff.mp hm with h | h
-      · exact h
-      · exact absurd h hden
-    rwa [pow_eq_zero_iff (by norm_num), norm_eq_zero] at hz
-  -- `d_{i₀} ≠ 0` and modulus equality
-  have ha : b.repr φ i₀ ≠ 0 := by
-    intro h0
-    have hm := hcm i₀
-    rw [h0, norm_zero, zero_pow (by norm_num), zero_div, hw_i0, norm_one, one_pow, hwnorm] at hm
-    norm_num at hm
-  have hmod : ‖b.repr φ i‖ = ‖b.repr φ i₀‖ := by
-    have hi := hcm i
-    have hi0 := hcm i₀
-    rw [hw_i, Complex.norm_I, one_pow, hwnorm] at hi
-    rw [hw_i0, norm_one, one_pow, hwnorm] at hi0
-    have hd := hi.trans hi0.symm
-    rw [div_eq_div_iff hden hden] at hd
-    have heq2 : ‖b.repr φ i‖ ^ 2 = ‖b.repr φ i₀‖ ^ 2 := mul_right_cancel₀ hden hd
-    rw [← Real.sqrt_sq (norm_nonneg (b.repr φ i)),
-        ← Real.sqrt_sq (norm_nonneg (b.repr φ i₀)), heq2]
-  -- the phase `ε := d_i / d_{i₀}` and `d_i = ε · d_{i₀}`
-  set ε : ℂ := b.repr φ i / b.repr φ i₀ with hε
-  have hεnorm : ‖ε‖ = 1 := by rw [hε, norm_div, hmod, div_self (norm_ne_zero_iff.mpr ha)]
-  have hdi : b.repr φ i = ε * b.repr φ i₀ := by rw [hε, div_mul_cancel₀ _ ha]
-  -- the anchored real relation forces `Re ε = 0`
-  have hrel := diagReducedMap_two_level_relphase hf b i₀ hii hwne
-  rw [← hφ, hw_i0, hw_i, hwnorm, map_one, one_mul, Complex.I_re, zero_div] at hrel
-  have hRe : ((starRingEnd ℂ) (b.repr φ i₀) * b.repr φ i).re = 0 := by
-    rcases div_eq_zero_iff.mp hrel with h | h
-    · exact h
-    · exact absurd h hden
-  have hεre : ε.re = 0 := by
-    rw [hdi] at hRe
-    have hr : (starRingEnd ℂ) (b.repr φ i₀) * (ε * b.repr φ i₀)
-        = ε * ((‖b.repr φ i₀‖ ^ 2 : ℝ) : ℂ) := by
-      rw [show (starRingEnd ℂ) (b.repr φ i₀) * (ε * b.repr φ i₀)
-            = ε * ((starRingEnd ℂ) (b.repr φ i₀) * b.repr φ i₀) from by ring, RCLike.conj_mul]
-      norm_cast
-    rw [hr, mul_ofReal_re] at hRe
-    have hpos : (0 : ℝ) < ‖b.repr φ i₀‖ ^ 2 := pow_pos (norm_pos_iff.mpr ha) 2
-    exact (mul_eq_zero.mp hRe).resolve_right (ne_of_gt hpos)
-  -- the reconstruction of `mk w`'s image and the ± dichotomy
-  have hgw : diagReducedMap hf b i₀ (Projectivization.mk ℂ w hwne)
-      = Projectivization.mk ℂ φ hφne := (Projectivization.mk_rep _).symm
-  have hpair : φ = b.repr φ i₀ • b i₀ + b.repr φ i • b i :=
-    repr_eq_pair_of_support b φ hii hsupp
-  rcases unit_re_zero_eq_I_or_negI hεnorm hεre with hI | hnI
-  · left
-    have hval : b.repr φ i₀ • w = φ := by
-      conv_rhs => rw [hpair, hdi, hI]
-      rw [hw]; module
-    rw [hgw]
-    exact (Projectivization.mk_eq_mk_iff' ℂ φ w hφne hwne).mpr ⟨b.repr φ i₀, hval⟩
-  · right
-    have hval : b.repr φ i₀ • (b i₀ - Complex.I • b i) = φ := by
-      conv_rhs => rw [hpair, hdi, hnI]
-      module
-    rw [hgw]
-    exact (Projectivization.mk_eq_mk_iff' ℂ φ (b i₀ - Complex.I • b i) hφne
-      (subI_basis_ne_zero b hii)).mpr ⟨b.repr φ i₀, hval⟩
+  rw [← Projectivization.mk_rep (g (Projectivization.mk ℂ ψ hψ))]
+  apply ray_eq_of_scaled_gram b hφne (bConjVec_ne_zero b hψ) hDψ
+  intro i j
+  simpa only [repr_bConjVec, map_mul] using gram i j
 
 /-! ### The reduced-map dichotomy (conditional on the global complex sign) -/
 
@@ -2336,6 +2141,19 @@ theorem diagReducedMap_relphase_all
     (fun k => by rw [srcPoint_eq]; exact diagReducedMap_fixes_basis hf b i₀ k)
     hij (diagReducedMap_fixes_real_all hf b i₀ i j hij) hψ
 
+/-- The non-anchored specialization of `diagReducedMap_relphase_all`. -/
+theorem diagReducedMap_pairwise_relphase
+    (hf : TransProbPreserving f)
+    (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N))) (i₀ : Fin N)
+    {i j : Fin N} (_h0i : i₀ ≠ i) (_h0j : i₀ ≠ j) (hij : i ≠ j)
+    {ψ : EuclideanSpace ℂ (Fin N)} (hψ : ψ ≠ 0) :
+    ((starRingEnd ℂ) (b.repr (diagReducedMap hf b i₀ (Projectivization.mk ℂ ψ hψ)).rep i)
+          * b.repr (diagReducedMap hf b i₀ (Projectivization.mk ℂ ψ hψ)).rep j).re
+        / ‖(diagReducedMap hf b i₀ (Projectivization.mk ℂ ψ hψ)).rep‖ ^ 2
+      = ((starRingEnd ℂ) (b.repr ψ i) * b.repr ψ j).re / ‖ψ‖ ^ 2 :=
+  diagReducedMap_relphase_all hf b i₀ hij hψ
+
+/-- The complex probe for any pair of distinct coordinates is fixed or conjugated. -/
 theorem diagReducedMap_complex_probe_general
     (hf : TransProbPreserving f)
     (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N))) (i₀ : Fin N)
@@ -2434,6 +2252,18 @@ theorem diagReducedMap_complex_probe_general
     rw [hgw]
     exact (Projectivization.mk_eq_mk_iff' ℂ φ (b i - Complex.I • b j) hφne
       (subI_basis_ne_zero b hij)).mpr ⟨b.repr φ i, hval⟩
+
+/-- The complex probe for a pair containing the anchor is fixed or conjugated. -/
+theorem diagReducedMap_complex_probe
+    (hf : TransProbPreserving f)
+    (b : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N))) {i₀ i : Fin N} (hii : i₀ ≠ i) :
+    diagReducedMap hf b i₀
+        (Projectivization.mk ℂ (b i₀ + Complex.I • b i) (Iadd_basis_ne_zero b hii))
+      = Projectivization.mk ℂ (b i₀ + Complex.I • b i) (Iadd_basis_ne_zero b hii)
+    ∨ diagReducedMap hf b i₀
+        (Projectivization.mk ℂ (b i₀ + Complex.I • b i) (Iadd_basis_ne_zero b hii))
+      = Projectivization.mk ℂ (b i₀ - Complex.I • b i) (subI_basis_ne_zero b hii) :=
+  diagReducedMap_complex_probe_general hf b i₀ hii
 
 /-- Gram datum for a fixed complex ray. -/
 theorem diagReducedMap_gram_of_fixed
@@ -2849,13 +2679,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 /-- `projMap` functoriality: composition of projective isometry maps. -/
 lemma projMap_comp (e₁ e₂ : E ≃ₗᵢ[ℂ] E) (p : ℙ ℂ E) :
-    projMap e₁ (projMap e₂ p) = projMap (e₂.trans e₁) p := by
-  conv_lhs => rw [← p.mk_rep]
-  conv_rhs => rw [← p.mk_rep]
-  rw [projMap_mk e₂ p.rep p.rep_ne_zero,
-      projMap_mk e₁ (e₂ p.rep) (e₂.toLinearEquiv.map_ne_zero_iff.mpr p.rep_ne_zero),
-      projMap_mk (e₂.trans e₁) p.rep p.rep_ne_zero]
-  simp only [LinearIsometryEquiv.trans_apply]
+    projMap e₁ (projMap e₂ p) = projMap (e₂.trans e₁) p :=
+  (congrFun (projMap_trans e₂ e₁) p).symm
 
 /-- `projMap e` and `projMap e.symm` are inverse. -/
 lemma projMap_symm_projMap (e : E ≃ₗᵢ[ℂ] E) (p : ℙ ℂ E) :

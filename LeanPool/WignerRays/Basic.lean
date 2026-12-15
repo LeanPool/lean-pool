@@ -8,7 +8,7 @@ Authors: Zayn Blore
 
 module
 
-public import LeanPool.WignerRays.WignerUniqueness
+public import LeanPool.WignerRays.PhaseRigidity
 
 /-!
 # The statements of `Challenge.lean`
