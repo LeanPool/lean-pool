@@ -40,7 +40,7 @@ theorem maj3_23 {V : Type*} {β1 β2 β3 : V → Bool} {v : V} {b : Bool}
 theorem bool_eq_not_of_ne {x y : Bool} (h : x ≠ y) : x = !y := by
   cases x <;> cases y <;> simp_all
 
-/-- Lemma 6 of Le's accompanying note. `X` is a family of assignments closed under
+/-- The least-forced-literal argument in Step 2 of Le's proof. `X` is a family of assignments closed under
 coordinatewise majority; every index `j ∈ S` carries two literals `p j`, `q j`; some member of
 `X` makes both true, and no member of `X` makes the four literals of two distinct indices true.
 `I b` is the set of indices whose two literals force the literal `b`. If `I a` has the least

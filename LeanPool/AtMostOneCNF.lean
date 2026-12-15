@@ -18,3 +18,8 @@ Main declarations: `KPS2603.atMostOne_lower_bound`
 Tags: Boolean satisfiability, combinatorics, lower bounds
 MSC: 68Q17, 03B05
 -/
+
+/-!
+Le’s proof uses reductions from Kučera, Savický and Vorel (arXiv:1704.08934v3,
+Proposition 4.5(b) and Lemma 6.5).
+-/

@@ -67,7 +67,8 @@ private lemma clause_maj3 {n m : ℕ} {C : Clause n m} (hC : C.card ≤ 2)
         have hle := Finset.card_le_card hsub
         omega
 
-/-- Lemma 2 of Le's note: deleting all clauses with positive input literals preserves the
+/-- The positive-input reduction used by Le, also proved by Kučera, Savický and Vorel
+(arXiv:1704.08934v3, Lemma 6.5): deleting all clauses with positive input literals preserves the
 pairwise at-most-one property of satisfying extensions on `S`. -/
 theorem pos_two {n m : ℕ} (φ : Formula n m) (S : Finset (Fin n)) (h2 : IsTwoCNF φ)
     (hone : ∀ j ∈ S, ∃ σ : Fin m → Bool, Satisfies (Sum.elim (fun i => decide (i = j)) σ) φ)

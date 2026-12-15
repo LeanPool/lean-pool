@@ -32,10 +32,10 @@ def TwoCNFAtMostOneLowerBound : Prop :=
     IsTwoCNF φ → EncodesAMO φ →
       2 * (n : ℝ) + (4 - ε) * Real.sqrt (n : ℝ) ≤ (φ.card : ℝ)
 
-/-- Every 2-CNF encoding of `AtMostOne(x_1, …, x_n)` has at least `2n + 4√n − o(√n)` clauses
-The proof uses Proposition 7 of Le's note (`Step.step`), including Lemmas 2 and 4
-(`pos_two` and
-`few_neg_smaller`), followed by the induction in Theorem 9 (`numeric_bound`). -/
+/-- Every 2-CNF encoding of `AtMostOne(x_1, …, x_n)` needs at least `2n + 4√n − o(√n)` clauses.
+Le's three-step proof combines the deletion reduction and the least-forced-literal argument
+in the recurrence `Step.step`. The recurrence uses `pos_two` and `few_neg_smaller`, and
+`numeric_bound` gives the asymptotic estimate by induction. -/
 theorem atMostOne_lower_bound : TwoCNFAtMostOneLowerBound := by
   intro ε hε
   obtain ⟨N, hN⟩ := numeric_bound ε hε

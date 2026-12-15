@@ -28,7 +28,7 @@ private lemma eval_update_eq_of_not_inr {n m : ℕ} (τ : Fin n → Bool) (σ : 
     have hzy : z ≠ y := fun h ↦ hl pol (by rw [h])
     exact Function.update_of_ne hzy v σ
 
-/-- Lemma 4 of Le's note: if an auxiliary literal `(Sum.inr y, b)` occurs in a 2-CNF `φ`
+/-- The clause-occurrence condition used in Step 1 of Le's proof: if an auxiliary literal `(Sum.inr y, b)` occurs in a 2-CNF `φ`
 and its
 negation `(Sum.inr y, !b)` occurs in at most one clause of `φ`, there is a strictly smaller 2-CNF
 `φ'` equisatisfiable with `φ` for every input assignment `τ`. -/

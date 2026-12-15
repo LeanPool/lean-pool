@@ -88,9 +88,9 @@ theorem enc_filter_inputs {φ : Formula n m} {S : Finset (Fin n)} (hE : Enc φ S
       obtain ⟨t, ht, htC⟩ := hCT
       exact ⟨nx t, htC, hsupp t (fun h => (Finset.mem_sdiff.mp h).2 ht)⟩
 
-/-! ### The reduction `R(a)` of Lemma 3 -/
+/-! ### The deletion reduction in Step 1 -/
 
-/-- The reduction `R(a)` of Lemma 3 for the auxiliary literal `a = (y, b)` and a set `T` of
+/-- The deletion reduction in Step 1 of Le's proof for the auxiliary literal `a = (y, b)` and a set `T` of
 inputs: delete the clauses containing `¬a` or some `¬x_t`, `t ∈ T`, and erase `a` from the other
 clauses. -/
 def red (φ : Formula n m) (T : Finset (Fin n)) (y : Fin m) (b : Bool) : Formula n m :=
@@ -217,7 +217,7 @@ theorem red_outcome {φ : Formula n m} {S : Finset (Fin n)} (h2 : IsTwoCNF φ) (
 
 /-! ### Basic consequences of being an encoding -/
 
-/-- Statement `(∗)` in the proof of Lemma 5. -/
+/-- Turning on a second input violates a clause containing its negative literal. -/
 theorem star {φ : Formula n m} {S : Finset (Fin n)} (hE : Enc φ S) {i l : Fin n} (hi : i ∈ S)
     (hl : l ∈ S) (hli : l ≠ i) {σ : Fin m → Bool}
     (hσ : Satisfies (Sum.elim (fun t => decide (t = l)) σ) φ) :
@@ -291,8 +291,11 @@ theorem lit_cases {φ : Formula n m} {S : Finset (Fin n)}
       exact hout C hC t ht hl
   | inr y => exact Or.inr ⟨y, b, rfl⟩
 
-/-! ### Lemma 5: the non-regular cases -/
+/-! ### The nonregular cases in Step 3 -/
 
+/-- Setting an input that appears in at least three clauses to false gives the first nonregular
+case in Step 3 of Le's proof. See Kučera, Savický and Vorel (arXiv:1704.08934v3,
+Proposition 4.5(b)) for the corresponding clause-count reduction. -/
 theorem case_big {φ : Formula n m} {S : Finset (Fin n)} (h2 : IsTwoCNF φ) (hE : Enc φ S)
     {i : Fin n} (hi : i ∈ S) (h3 : 3 ≤ (K φ i).card) :
     ∃ s', s' + 3 ≤ φ.card ∧ R n m (S.card - 1) s' := by

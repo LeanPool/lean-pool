@@ -24,7 +24,7 @@ namespace KPS2603.Step
 
 variable {n m : ℕ}
 
-/-- Lemma 1 (MAJ) for assignments whose inputs are all false: the coordinatewise majority of three
+/-- Majority closure as used in Step 2 of Le's proof: the coordinatewise majority of three
 satisfying assignments of a 2-CNF satisfies it. -/
 theorem maj_zero_sat {φ : Formula n m} (h2 : IsTwoCNF φ) {σ1 σ2 σ3 : Fin m → Bool}
     (h1 : Satisfies (Sum.elim (fun _ => false) σ1) φ)
@@ -70,7 +70,7 @@ theorem maj_zero_sat {φ : Formula n m} (h2 : IsTwoCNF φ) {σ1 σ2 σ3 : Fin m 
     · rw [h] at e3
       exact ⟨l2, hl2, ev23 l2 e2 e3⟩
 
-/-- The regular case: Lemma 6 and case (C) of Proposition 7. -/
+/-- The regular case combines Steps 1 and 2 of Le's proof. -/
 theorem case_regular {φ : Formula n m} {S : Finset (Fin n)} (h2 : IsTwoCNF φ) (hE : Enc φ S)
     (hk : 1 ≤ S.card)
     (hpos : ∀ C ∈ φ, ∀ i : Fin n, ((Sum.inl i, true) : Lit n m) ∉ C)
@@ -259,9 +259,10 @@ theorem case_regular {φ : Formula n m} {S : Finset (Fin n)} (h2 : IsTwoCNF φ) 
     ⟨_, _, h2', hE', Finset.card_sdiff_of_subset hTS, rfl⟩⟩
   omega
 
-/-- Proposition 7, in the form used by the numeric induction: from a 2-CNF weak encoding with
-`k ≥ 4` inputs and `s` clauses we get a smaller one with the same inputs, or one of the
-alternatives (A), (B), (C). The two hypotheses are Lemma 2 and Lemma 4 of Le's accompanying note. -/
+/-- The recurrence for the numerical induction in Step 3 of Le's proof. A weak 2-CNF encoding
+with `k ≥ 4` inputs and `s` clauses yields a smaller encoding of the same inputs or one of
+the alternatives (A), (B), (C). The auxiliary hypotheses give the positive-input reduction
+and the opposite-literal occurrence bound. -/
 theorem step (n m : ℕ)
     (hL2 : ∀ (φ : Formula n m) (S : Finset (Fin n)), IsTwoCNF φ →
       (∀ j ∈ S, ∃ σ : Fin m → Bool, Satisfies (Sum.elim (fun i => decide (i = j)) σ) φ) →
@@ -285,7 +286,7 @@ theorem step (n m : ℕ)
     (∃ s', s' + 5 ≤ s ∧ R n m (k - 2) s') ∨
     (∃ w s', 1 ≤ w ∧ w * w ≤ k ∧ s' + 2 * w + 2 ≤ s ∧ R n m (k - w) s') := by
   obtain ⟨φ, S, h2, hE, rfl, rfl⟩ := hR
-  -- a positive input literal: Lemma 2
+  -- Eliminate positive input literals using `pos_two`.
   by_cases hpos : ∀ C ∈ φ, ∀ i : Fin n, ((Sum.inl i, true) : Lit n m) ∉ C
   swap
   · left
@@ -318,7 +319,7 @@ theorem step (n m : ℕ)
         ext t
         simp
       rwa [hS] at h5
-  -- an auxiliary literal with at most one negative occurrence: Lemma 4
+  -- Use `few_neg_smaller` for an auxiliary literal with at most one opposite occurrence.
   by_cases hneg : ∀ (y : Fin m) (b : Bool), (∃ C ∈ φ, ((Sum.inr y, b) : Lit n m) ∈ C) →
       2 ≤ (N φ y b).card
   swap
@@ -334,7 +335,7 @@ theorem step (n m : ℕ)
     · intro τ σ hsupp hsat
       obtain ⟨σ', hσ'⟩ := hbw τ σ hsat
       exact hE.2 τ σ' hsupp hσ'
-  -- Lemma 5 and Proposition 7
+  -- Apply the Step 3 recurrence to each regularity case.
   by_cases hbig : ∃ i ∈ S, 3 ≤ (K φ i).card
   · obtain ⟨i, hi, h3⟩ := hbig
     exact Or.inr (Or.inl (case_big h2 hE hi h3))

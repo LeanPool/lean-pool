@@ -174,7 +174,7 @@ private lemma global_bound_with_offset {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤
           have hsub : ((k - w : ℕ) : ℝ) = (k : ℝ) - (w : ℝ) := Nat.cast_sub hwk
           linarith
 
-/-- Analytic induction step (Lemma 8, Theorem 9, Corollary 10 of Le's accompanying note). -/
+/-- Analytic recurrence bound from Step 3 of Le's proof. -/
 theorem numeric_bound (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ R : ℕ → ℕ → Prop,
       (∀ k s : ℕ, 4 ≤ k → R k s →

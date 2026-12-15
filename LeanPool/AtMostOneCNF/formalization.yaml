@@ -32,6 +32,15 @@ sources:
   - Benjamin Przybocki
   - Bernardo Subercaseaux
   location: Definition 1 and Section 6
+- title: A Lower Bound on CNF Encodings of the At-Most-One Constraint
+  id: https://arxiv.org/abs/1704.08934v3
+  type: preprint
+  relationship: background
+  authors:
+  - Petr Kučera
+  - Petr Savický
+  - Vojtěch Vorel
+  location: Proposition 4.5(b) and Lemma 6.5
 related_formalizations:
 - name: linh-math-proofs/krapivin-2cnf-at-most-one
   id: https://github.com/linh-math-proofs/krapivin-2cnf-at-most-one/tree/248ddbb15c9d0af7827a100b18d832f546772bf5
