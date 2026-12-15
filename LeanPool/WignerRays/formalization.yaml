@@ -42,10 +42,16 @@ related_formalizations:
   relationship: other
   note: The complex rigidity proof there is vendored from Blore’s csd-lean4. The main
     project proves its own real case.
+- name: csd-lean4, projective Wigner rigidity
+  id: https://github.com/zblore/csd-lean4/commit/c26c09548627e6d2ee66ed129ba96b1498510448
+  relationship: adapts
+  note: This July 2, 2026 commit contains the projective rigidity proof later extracted
+    into the November standalone repository.
 - name: QuantumFoundations, Wigner's theorem
   id: https://github.com/Bobart0/quantum-foundations-lean/blob/5e6af72e6ac7e881db47163687f44f7c7ba6e2e4/QuantumFoundations/Wigner/Main.lean#L317-L319
   relationship: independent
-  note: Earlier proof in the unit-vector formulation. Blore's statement and API use Mathlib projective space directly.
+  note: Independent unit-vector proof completed July 13, 2026, before the November standalone
+    release of Blore's projective formalization.
 - name: Tau Ceti, scalar actions on projective space
   id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/LinearAlgebra/Projectivization/Action.lean#L45-L51
   relationship: other
