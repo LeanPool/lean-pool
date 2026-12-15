@@ -279,9 +279,7 @@ theorem directedAffineGradient_vector_code_length_le_bound {m : ℕ}
     simp only [L, word, machineDirectedObjectiveSumCanonicalWord,
       pair_length, List.length_replicate]
     omega
-  have hB : B ≤ T ^ 20 := by
-    simpa only [B, T] using!
-      rawDirectedObjectiveCoordinateWordBudget_le_pow hmL
+  have hB : B ≤ T ^ 20 := rawDirectedObjectiveCoordinateWordBudget_le_pow hmL
   have hE : E ≤ 316 * T ^ 20 := by
     have hpow : 1 ≤ T ^ 20 := one_le_pow₀ (by simp [T])
     dsimp only [E]
@@ -291,8 +289,7 @@ theorem directedAffineGradient_vector_code_length_le_bound {m : ℕ}
     intro q hq
     obtain ⟨k, rfl⟩ := List.mem_ofFn.mp hq
     let ij := finProdFinEquiv.symm k
-    simpa only [directedAffineGradientVector, squareMatrixToVector, ij, E,
-      B, L, word] using!
+    simpa only [directedAffineGradientVector, squareMatrixToVector, ij] using!
       directedAffineGradient_entry_code_length_le tau A y p ij.1 ij.2
   have hsum := List.sum_le_length_nsmul
     ((List.ofFn (directedAffineGradientVector tau A y p)).map
@@ -318,7 +315,7 @@ theorem directedAffineGradient_vector_code_length_le_bound {m : ℕ}
     calc
       _ ≤ m * m * (2 * E + 2) := hsum
       _ ≤ T * T * (634 * T ^ 20) := hmul
-      _ = 634 * T ^ 22 := by ring
+      _ = 634 * T ^ 22 := by rw [← pow_two, Nat.mul_left_comm, ← pow_add]
   have hcoeff : 634 ≤ T ^ 42 := by
     have hbase : 16 ≤ T := by simp [T]
     have hpow := Nat.pow_le_pow_left hbase 42
@@ -330,13 +327,10 @@ theorem directedAffineGradient_vector_code_length_le_bound {m : ℕ}
     calc
       _ ≤ 634 * T ^ 22 := hlenCoarse
       _ ≤ T ^ 42 * T ^ 22 := hmul
-      _ = T ^ 64 := by ring
+      _ = T ^ 64 := (pow_add T 42 22).symm
   rw [machineDirectedAffineGradientVectorBound,
     machineIteratedBinaryWidth_length]
-  exact hpower.trans (by
-    simpa only [T, L, word] using!
-      certificateExpGuardWidth_pow_lower 5
-        (machineDirectedObjectiveSumCanonicalWord tau A y p).length)
+  exact hpower.trans (certificateExpGuardWidth_pow_lower 5 L)
 
 theorem unaryGridValues_directedAffineGradient {m : ℕ}
     (tau : ℚ) (A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ)

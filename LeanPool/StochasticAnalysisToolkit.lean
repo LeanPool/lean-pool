@@ -12,6 +12,7 @@ public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DoblerPeccatiConstant
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.GaussianSteinCharacterization
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinLipschitz
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionL2
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
@@ -88,6 +89,7 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure`,
   `ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity`,
   `ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff`,
+  `ProbabilityTheory.integral_steinOperator_eq_zero_iff`,
   `ProbabilityTheory.DoblerPeccati.dpConstant_two`,
   `ProbabilityTheory.DoblerPeccati.centralBinom_coeff_lt_dpConstant`,
   `MeasureTheory.abs_measureReal_convex_sub_gaussian_map_le`,

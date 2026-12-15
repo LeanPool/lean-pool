@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Eastin–Knill theorem for transversal quantum gates
+  description: Proves finiteness up to scalar of the logical transversal operations
+    of a finite quantum code that detects every single-site error. If the code has
+    dimension at least two, a logical unitary stays a positive distance from every
+    transversal logical operation even after arbitrary rescaling. The scalar-action
+    subgroup is open in the compact group of logical transversal gates. The argument
+    also applies to transversal gates across several code blocks.
+  authors:
+  - Zayn Blore
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81P73
+  - 81P68
+sources:
+- title: Restrictions on Transversal Encoded Quantum Gate Sets
+  id: https://doi.org/10.1103/PhysRevLett.102.110502
+  authors:
+  - Bryan Eastin
+  - Emanuel Knill
+  relationship: formalizes
+  note: Equation (1), Lemma 1, Theorem 1 and Corollary 1. Theorem 1 and Corollary 1 state
+    non-universality for nontrivial codes. The scalar-action subgroup in the port is open in the
+    compact group of logical transversal gates.
+related_formalizations:
+- name: zblore/eastin-knill-lean
+  id: https://github.com/zblore/eastin-knill-lean/tree/bbdd876e794a6137ae2fdcc35cf4d88a15dd346a
+  relationship: adapts
+  note: Blore's Lean formulation gives a uniform entrywise gap over arbitrary complex rescalings.
+    For multiple blocks, it applies phase-corrected finiteness to the transversal parts without a
+    rank hypothesis. Source revision bbdd876e794a6137ae2fdcc35cf4d88a15dd346a.
+- name: Transversal diagonal gates
+  id: https://github.com/xh-xihe/sslp-classification/blob/6b5249a620b8cb451e4fec4a675be72182356e3d/MainTheory/EastinKnill.lean
+  relationship: independent
+  note: An earlier Lean proof in an isometric-encoding formulation.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: EastinKnill.isLogical_iff
+  - declaration: EastinKnill.finitely_many_logical_gates
+  - declaration: EastinKnill.eastin_knill
+  - declaration: EastinKnill.eastin_knill_transversal
+  axioms:
+  - Classical.choice
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: other
+  notes: Zayn Blore credits Claude Code with drafting the Lean development in the
+    upstream README.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -2187,19 +2187,16 @@ theorem machineDirectedObjectiveSumAccumulatorBound_dominates_next {m : ℕ}
   have hworkSquare := Nat.mul_le_mul hm1T hm1T
   have hkT : k + 1 ≤ T ^ 2 := by
     have hk' : k + 1 ≤ (m + 1) * (m + 1) := by omega
-    exact hk'.trans (by simpa only [pow_two] using! hworkSquare)
-  have hB : B ≤ T ^ 20 := by
-    simpa only [B, T] using!
-      rawDirectedObjectiveCoordinateWordBudget_le_pow hmL
-  have hacc : rawRatWidth state.acc ≤ 1 + k * (B + 1) := by
-    simpa only [state, B, L, word] using!
-      directedObjectiveSumSemanticStateAt_acc_width tau A y p k
+    rw [pow_two]
+    exact hk'.trans hworkSquare
+  have hB : B ≤ T ^ 20 := rawDirectedObjectiveCoordinateWordBudget_le_pow hmL
+  have hacc : rawRatWidth state.acc ≤ 1 + k * (B + 1) :=
+    directedObjectiveSumSemanticStateAt_acc_width tau A y p k
   have hcoordinate : rawRatWidth
       (rawDirectedBetheObjectiveCoordinate tau A y p
-        state.row state.column) ≤ B := by
-    simpa only [state, B, L, word] using!
-      rawDirectedBetheObjectiveCoordinate_width_le_word_budget
-        tau A y p state.row state.column
+        state.row state.column) ≤ B :=
+    rawDirectedBetheObjectiveCoordinate_width_le_word_budget
+      tau A y p state.row state.column
   have hadd := rawRatWidth_add_le state.acc
     (rawDirectedBetheObjectiveCoordinate tau A y p
       state.row state.column)
@@ -2218,7 +2215,8 @@ theorem machineDirectedObjectiveSumAccumulatorBound_dominates_next {m : ℕ}
     exact one_le_pow₀ hbase
   have hB1 : B + 1 ≤ 2 * T ^ 20 := by omega
   have hproduct := Nat.mul_le_mul hkT hB1
-  have hproductEq : T ^ 2 * (2 * T ^ 20) = 2 * T ^ 22 := by ring
+  have hproductEq : T ^ 2 * (2 * T ^ 20) = 2 * T ^ 22 := by
+    rw [Nat.mul_left_comm, ← pow_add]
   have hwidthMajor : rawRatWidth
       (state.acc.add (rawDirectedBetheObjectiveCoordinate tau A y p
         state.row state.column)) ≤ 3 * T ^ 22 := by
@@ -2252,13 +2250,10 @@ theorem machineDirectedObjectiveSumAccumulatorBound_dominates_next {m : ℕ}
     calc
       _ ≤ 10 * T ^ 22 := hcodeMajor
       _ ≤ T ^ 42 * T ^ 22 := hmul
-      _ = T ^ 64 := by ring
+      _ = T ^ 64 := (pow_add T 42 22).symm
   rw [machineDirectedObjectiveSumAccumulatorBound,
     machineIteratedBinaryWidth_length]
-  exact hcodePower.trans (by
-    simpa only [T, L, word] using!
-      certificateExpGuardWidth_pow_lower 5
-        (machineDirectedObjectiveSumCanonicalWord tau A y p).length)
+  exact hcodePower.trans (certificateExpGuardWidth_pow_lower 5 L)
 
 theorem machineDirectedObjectiveSumIterate_semanticCode_of_large {m : ℕ}
     (tau : ℚ) (A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ)

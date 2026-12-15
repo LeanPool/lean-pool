@@ -25,7 +25,10 @@ private theorem witness_check :
             let variety := witness b i j k
             (winner b variety == 1) && (cornerList variety.1 variety.2).contains (cornerAt i j k)))
       = true := by
-  decide +kernel
+  as_aux_lemma =>
+    -- Kernel-check two batches to bound the size of each reduction.
+    rw [← List.take_append_drop 5 (List.finRange 10), List.all_append, Bool.and_eq_true_iff]
+    constructor <;> decide +kernel
 
 theorem witness_facts : ∀ b : Fin 10, ∀ i j : Label, i ≠ j →
     Function.Injective (witness b i j) ∧ ∀ k : Slot,

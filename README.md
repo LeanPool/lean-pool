@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" alt="Lean Pool logo" width="240">
+  <img src="https://raw.githubusercontent.com/Vilin97/lean-pool/5b71e4c7f9c135dfcb11f691e97e3a61cbca3dec/logo.png" alt="Lean Pool logo" width="240">
 </p>
 
 # lean-pool
@@ -22,7 +22,7 @@ Explore compile costs in the [LeanPool source profile](https://vilin97.github.io
 from projects and files down to declarations and source lines.
 
 <!-- BEGIN STATS -->
-**525** formalization projects · **34,112,409** lines of Lean
+**533** formalization projects · **35,640,139** lines of Lean
 <!-- END STATS -->
 
 <sub>(stats above are refreshed daily by the [Daily documentation workflow](.github/workflows/docs-publish.yml) — edit [`python/lean_pool/stats.py`](python/lean_pool/stats.py), not the numbers)</sub>
