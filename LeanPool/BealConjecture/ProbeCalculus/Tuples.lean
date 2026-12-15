@@ -29,12 +29,14 @@ variable [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
 variable {z : W.Val (fun i => X i × Y i)}
 
 omit [∀ (i : ι), Finite (Y i)] [∀ (i : ι), Nonempty (Y i)] in
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem World.sees_left {R : Read L A} :
     W.Sees (R.left B) z ↔
       W.Assigns (fun i => (A i).prod (B i)) z ∧ W.Sees R (fun i w => (z i w).1) :=
   sees_comap (.of_forall fun _ => Env.local_fst)
 
 omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
+omit [∀ (i : ι), Finite (Y i)] [∀ (i : ι), Nonempty (Y i)] in
 theorem World.sees_right {S : Read L B} :
     W.Sees (S.right A) z ↔
       W.Assigns (fun i => (A i).prod (B i)) z ∧ W.Sees S (fun i w => (z i w).2) :=
@@ -45,6 +47,10 @@ theorem World.sees_right {S : Read L B} :
     Read L (fun i => (A i).prod (B i)) :=
   R.left B ⊔ S.right A
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem World.sees_prod {R : Read L A} {S : Read L B} :
     W.Sees (R.prod S) z ↔ W.Sees R (fun i w => (z i w).1) ∧ W.Sees S (fun i w => (z i w).2) := by
   rw [Read.prod, sees_sup, sees_left, sees_right]
@@ -58,6 +64,7 @@ theorem Read.prod_cost (R : Read L A) (S : Read L B) :
     (R.prod S).cost = R.cost + S.cost :=
   cost_prod R S
 
+omit [∀ (i : ι), Nonempty (X i)] [∀ (i : ι), Nonempty (Y i)] in
 theorem Read.prod_tap_id (a : Plane) :
     (tap a (fun _ => id) : Read L A).prod (tap a (fun _ => id) : Read L B) =
       tap a (fun _ => id) := by
@@ -87,6 +94,7 @@ variable {A : ∀ j i, Env (X j i)}
     Read L (fun i => Env.pi (fun j => A j i)) :=
   Finset.univ.sup (fun j => (R j).comap (fun _ x => x j))
 
+omit [∀ (j : κ) (i : ι), Finite (X j i)] [∀ (j : κ) (i : ι), Nonempty (X j i)] in
 theorem World.sees_pi {R : ∀ j, Read L (A j)} {x : W.Val (fun i => ∀ j, X j i)} :
     W.Sees (Read.pi R) x ↔ ∀ j, W.Sees (R j) (fun i w => x i w j) := by
   have hloc (j) : ∀ᶠ i in u, (Env.pi (fun j => A j i)).Local (A j i) (fun x => x j) :=
@@ -102,6 +110,7 @@ theorem Read.pi_cost (R : ∀ j, Read L (A j)) :
     (pi R).cost = ∑ j, (R j).cost :=
   cost_pi R
 
+omit [∀ (j : κ) (i : ι), Nonempty (X j i)] in
 theorem Read.pi_tap_id (a : Plane) :
     pi (fun j => (tap a (fun _ => id) : Read L (A j))) = tap a (fun _ => id) := by
   refine Read.ext fun W x hx => ?_

@@ -86,6 +86,7 @@ theorem sMix_eq (i : D) :
 variable [Finite X] [Nonempty X] [Fintype J]
 
 open scoped Classical in
+omit [Nonempty X] in
 theorem sees_pageBase :
     W.Sees R.pageBase x ↔
       ∀ s, (W.shift (-up (S.raiseBy T s))).Sees (R.bare s) (fun k w => x k w s) := by
@@ -99,6 +100,7 @@ theorem typed_sIn (hx : W.Sees R.pageBase x) (i : D) (j : Fin N) :
   (assigns_pi.mp hx.assigns (P.page i j)).typed (R.sig_typed i)
 
 open scoped Classical in
+omit [Nonempty X] in
 theorem at_sIn (hx : W.Sees R.pageBase x) (i : D) (j : Fin N) :
     W.At (up ((S.port T i).level j)) (R.sIn W x i j) := by
   have h := ((R.sees_pageBase.mp hx (P.page i j)).assigns.zero.map (R.sig i))
@@ -113,6 +115,7 @@ def channel (_R : S.Run T L) (lower : Bool) (i : D) (j : Fin N) : ℝ → ℝ :=
   (S.port T i).channel (S.curve T i (P.core i)) lower j
 
 open scoped Classical in
+omit [Nonempty X] in
 theorem channel_iff (hx : W.Sees R.pageBase x) (lower : Bool) (i : D) (j : Fin N) :
     W.Has (L.view (P.win i).cut .id 0 (R.channel lower i j)) (R.sOut W x i j) ↔
       (W.shift (-up (S.raiseBy T (P.page i j)))).Has
@@ -124,6 +127,7 @@ theorem channel_iff (hx : W.Sees R.pageBase x) (lower : Bool) (i : D) (j : Fin N
 variable [Fintype D]
 
 open scoped Classical in
+omit [Nonempty X] in
 theorem sees_pages (lower : Bool) :
     W.Sees (R.pages lower) x ↔ W.Sees R.pageBase x ∧
       ∀ i j, W.Has (L.view (P.win i).cut .id 0 (R.channel lower i j)) (R.sOut W x i j) := by
@@ -146,6 +150,7 @@ theorem sees_pages (lower : Bool) :
     · exact sees_bot.mpr h.assigns
 
 open scoped Classical in
+omit [Nonempty X] in
 /-- Upper bound: separate slot readings suffice to hear through the cap. -/
 theorem signal_upper (hx : W.Sees (R.pages false) x) (i : D) (a : P.Piece i) :
     W.Has (L.view (focus P i a) .id 0 (R.cap i a)) (R.sMix W x i) := by
@@ -162,6 +167,7 @@ theorem signal_upper (hx : W.Sees (R.pages false) x) (i : D) (a : P.Piece i) :
       (fun r hr => listen_eq_zero.mpr (R.ok.exterior i j ha r hr))
 
 open scoped Classical in
+omit [Nonempty X] in
 /-- Lower bound: the cap suffices for the lower slot readings. -/
 theorem signal_lower (hb : W.Sees R.pageBase x)
     (hs : ∀ i a, W.Has (L.view (focus P i a) .id 0 (R.cap i a)) (R.sMix W x i)) :

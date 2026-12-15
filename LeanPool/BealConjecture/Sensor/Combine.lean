@@ -32,6 +32,7 @@ variable [Fintype J] [Fintype D] [Finite X] [Nonempty X]
 variable {W : World L.series} {z : W.Val R.Data}
 
 open scoped Classical in
+omit [Nonempty X] in
 theorem sees_transcript (f : ∀ i, P.Piece i → ℝ → ℝ) :
     W.Sees (R.transcript f) z ↔
       W.Sees R.pageBase (fun k w => (z k w).1) ∧
@@ -50,6 +51,7 @@ theorem sees_transcript (f : ∀ i, P.Piece i → ℝ → ℝ) :
 
 
 open scoped Classical in
+omit [Nonempty X] in
 /-- Sending through the cap costs at most the upper pages plus noise base. -/
 theorem cap_upper :
     R.transcript R.cap ≤ (R.pages false).prod R.noiseBase := by
@@ -59,6 +61,7 @@ theorem cap_upper :
     fun i a => (R.signal_upper hx i a).add (R.auto_cap hy i a)⟩
 
 open scoped Classical in
+omit [Nonempty X] in
 /-- Lower pages recovered. -/
 theorem pages_lower :
     (R.pages true).left R.seedEnv ≤ R.transcript R.full := by
@@ -70,6 +73,7 @@ theorem pages_lower :
       (fun r _ => (S.curve T i a).cap_le_full r)))
 
 open scoped Classical in
+omit [Nonempty X] in
 /-- Noise recovery. -/
 theorem recover :
     (R.noises R.winMode).right R.pageEnv ≤ R.padded ⊔ R.side.left R.seedEnv := by
