@@ -73,11 +73,13 @@ def tapMod (c : Cut) (d : ℝ) (m : ℕ) (x : X → 𝓞 K) : Read L (fun _ => A
     letI : NeZero m := ⟨h⟩
     (Probe.mask (I := c.I) c.J 0 (up d)).read (fun _ y => modO m (x y))
 
+omit [Finite X] [Nonempty X] in
 theorem tapMod_ne_zero (c : Cut) (d : ℝ) (m : ℕ) [NeZero m] (x : X → 𝓞 K) :
     (tapMod c d m x : Read L (fun _ => A)) =
       (Probe.mask (I := c.I) c.J 0 (up d)).read (fun _ y => modO m (x y)) := by
   rw [tapMod, dite_eq_right (NeZero.ne m)]
 
+omit [Finite X] [Nonempty X] in
 theorem tapMod_exact (c : Cut) (d : ℝ) (x : X → 𝓞 K) :
     (tapMod c d 0 x : Read L (fun _ => A)) =
       (Probe.mask (I := c.I) c.J 0 (up d)).read (fun i y => modO (SectorTap.seq u i) (x y)) := by

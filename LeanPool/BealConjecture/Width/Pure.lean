@@ -48,6 +48,7 @@ def pair (h : Fin n → ℝ) (k : Fin (2 * n - 1) → ℝ) : Reading L g n F :=
 variable {L g n F} {x : W.Val (fun _ => Bool × Fin n → F)}
   {h : Fin n → ℝ} {k : Fin (2 * n - 1) → ℝ}
 
+omit [Field F] in
 theorem sees_digits (hx : W.Assigns (fun _ => Segre.env g n F) x) :
     W.Sees (digits L g n F h) x ↔ ∀ i : Bool × Fin n,
       W.At (up (h i.2)) (fun j w => x j w i) := by

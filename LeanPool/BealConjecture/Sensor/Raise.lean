@@ -35,12 +35,14 @@ theorem World.has_shift_neg {W : World L} {P : Probe L I Y} {a : Plane} {y : W.V
 variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
     {f : ∀ i, X i → Y i} {t : ℝ}
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem Probe.raise_read (P : Probe L I Y) (hf : ∀ᶠ i in u, (A i).Typed I (f i)) (ht : 0 ≤ t) :
     (P.read f : Read L A).raise t = Read.raise ⊥ t ⊔ (P.shift (up t)).read f := by
   refine Read.ext fun W x hx => ?_
   rw [World.sees_raise ht, World.sees_read hf, World.has_shift_neg, World.sees_sup,
     World.sees_raise ht, World.sees_bot, World.sees_read hf, and_iff_right hx]
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem Probe.ub_raise_read (P Q : Probe L I Y)
     (hf : ∀ᶠ i in u, (A i).Typed I (f i)) (ht : 0 ≤ t) :
     ((P.read f : Read L A).raise t).UB ((Q.read f).raise t) (P.defect Q) := by

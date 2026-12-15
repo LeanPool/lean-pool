@@ -39,6 +39,7 @@ theorem body_pull {Y : Type} [Finite Y] (b : TapList X) (f : Y → X) :
 
 variable [Nonempty X] {ι : Type} {u : Ultrafilter ι} (L : Series u) (A : Env X)
 
+omit [Nonempty X] in
 theorem realizes (b : TapList X) :
     (b.read L A).Realizes (fun k => body (L.lab k) b) := by
   induction b using induct with
@@ -46,6 +47,7 @@ theorem realizes (b : TapList X) :
   | ask => simp only [read_ask, body_ask]; exact Read.realizes_tap ..
   | add _ _ ih kh => simp only [read_add, map_add]; exact ih.sup kh
 
+omit [Nonempty X] in
 theorem read_raise (b : TapList X) {t : ℝ} (ht : 0 ≤ t) :
     (b.raise t).read L A = (b.read L A).raise t := by
   rw [raise, read_add, read_ask, ← Read.raise_bot ht]

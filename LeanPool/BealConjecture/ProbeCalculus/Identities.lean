@@ -31,6 +31,7 @@ variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
     {A : ∀ i, Env (X i)} {R S Rm : Read L A}
     {b c bm : ∀ i, Body (L.lab i) (X i)} {t : ℝ}
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem realizes_add_tap_zero_iff (f : ∀ i, X i → Y i) :
     R.Realizes (fun i => Body.tap (L.lab i) 0 (f i) + b i) ↔ R.Realizes b :=
   Internal.Read.realizes_add_tap_zero_iff f

@@ -46,6 +46,7 @@ section roof
 variable {I : Sector} {X : Z.ι → Type} [∀ z, Finite (X z)] [∀ z, Nonempty (X z)]
     {A : ∀ z, Env (X z)}
 
+omit [∀ (z : Z.ι), Finite (X z)] [∀ (z : Z.ι), Nonempty (X z)] in
 private lemma read_sup {J : Type} {x : ∀ z, X z → Z.R z}
     (hx : ∀ᶠ z in Z.U, (A z).Typed I (x z))
     (f : J → ℝ → ℝ) (hf : ∀ j, Radial 0 (f j)) {s : Finset J} (hs : s.Nonempty) :

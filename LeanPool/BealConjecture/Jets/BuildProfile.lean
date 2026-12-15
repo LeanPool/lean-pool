@@ -31,6 +31,7 @@ structure Tracks (P : Strip b → BProbe L I X) : Prop where
   cool {f g t} : 0 ≤ t → (∀ r, 0 < r → g r = max 0 (f r - t)) → (P f).cool t = P g
   curved : Curved P
 
+omit [∀ (i : ι), Finite (A i)] [∀ (i : ι), Nonempty (A i)] in
 lemma read_atom_pull (P : BProbe L I Y) (f : ∀ i, X i →+ Y i) (x : ∀ i, A i → X i) :
     ((P.pull f).raw.read x : Read L (fun i => Env.atom I (A i))) =
       P.raw.read (fun i a => f i (x i a)) := by

@@ -25,6 +25,7 @@ open Filter
 variable [L.WindowLaws] {X : Type} [Finite X] [Nonempty X] {A : Env X}
 variable (w : Win K A) {D E : Band} {h s h' s' : ℝ}
 
+omit [Finite X] [Nonempty X] in
 theorem read_mono_band (le : D ≤ E) (ht : ∀ r ∈ D, h + s / r ≤ h' + s' / r) :
     w.read L D h s ≤ w.read L E h' s' := by
   refine Probe.read_mono w.glob_typed <| L.view_mono (D.window_lid ..).toRadial
@@ -35,10 +36,12 @@ theorem read_mono_band (le : D ≤ E) (ht : ∀ r ∈ D, h + s / r ≤ h' + s' /
   · rw [D.lid_of_notMem _ _ _ hd]
     exact (E.window_lid ..).le hr
 
+omit [Finite X] [Nonempty X] in
 theorem read_mono_top (ht : ∀ r ∈ D, h + s / r ≤ h' + s' / r) :
     w.read L D h s ≤ w.read L D h' s' :=
   w.read_mono_band L le_rfl ht
 
+omit [Finite X] [Nonempty X] in
 theorem read_mono (hh : h ≤ h') (hs : s ≤ s') :
     w.read L D h s ≤ w.read L D h' s' :=
   w.read_mono_top L fun _ hr =>
@@ -75,6 +78,7 @@ theorem read_bot_of_nonpos (hh : h ≤ 0) (hs : s ≤ 0) : w.read L D h s = ⊥ 
 
 open MeasureTheory
 
+omit [Finite X] [Nonempty X] in
 /-- Capacity bound. Excess height is bounded by `a + b/r` over this band. -/
 theorem read_ub_excess {a b : ℝ} (h₀ : ∀ r ∈ D, 0 ≤ a + b / r)
     (ht : ∀ r ∈ D, h + s / r ≤ (h' + s' / r) + (a + b / r)) :
@@ -104,6 +108,7 @@ theorem read_ub_excess {a b : ℝ} (h₀ : ∀ r ∈ D, 0 ≤ a + b / r)
       (h₀ _ hr)
   · simp [f, g, D.lid_of_notMem _ _ _ hr]
 
+omit [Finite X] [Nonempty X] in
 theorem read_ub_top {a : ℝ} (ha : 0 ≤ a)
     (ht : ∀ r ∈ D, h + s / r ≤ (h' + s' / r) + a) :
     (w.read L D h s).UB (w.read L D h' s')
@@ -111,6 +116,7 @@ theorem read_ub_top {a : ℝ} (ha : 0 ≤ a)
   rw [mul_assoc, ← add_zero (D.len * a), ← zero_mul D.width]
   exact w.read_ub_excess L (by simpa using fun _ _ => ha) (by simpa)
 
+omit [Finite X] [Nonempty X] in
 theorem read_ub (hh : h' ≤ h) :
     (w.read L D h s).UB (w.read L D h' s)
       (Asymptotic.const L.U (w.cut.J.mass * D.len * (h-h'))) :=
@@ -166,6 +172,7 @@ open Filter
 
 variable {X : Type} [Finite X] [Nonempty X] {A : Env X}
 
+omit [Nonempty X] in
 theorem Win.raise_read [L.WindowLaws] (w : Win K A) {D : Band} {h s t : ℝ} (ht : 0 ≤ t) :
     (w.read L D h s).raise t = Read.raise ⊥ t ⊔ w.read L D (h+t) s := by
   refine Read.ext fun W x ha => ?_
@@ -184,13 +191,16 @@ theorem Tap.read_mono (t : Tap K A) {h h' : ℝ} (hh : h ≤ h') :
     t.read L h ≤ t.read L h' :=
   Read.tapMod_mono t.typed hh
 
+omit [Finite X] [Nonempty X] in
 theorem Tap.read_bot (t : Tap K A) {h : ℝ} (hh : h ≤ 0) :
     t.read L h = ⊥ :=
   Read.tapMod_nonpos t.typed hh
 
+omit [Finite X] [Nonempty X] in
 @[simp] theorem Tap.read_zero (t : Tap K A) : t.read L 0 = ⊥ :=
   t.read_bot L le_rfl
 
+omit [Nonempty X] in
 theorem Tap.read_le_tap (t : Tap K A) (h : ℝ) :
     t.read L h ≤ Read.tap (up h) (fun _ => t.x) :=
   Read.tapMod_le_tap t.typed
@@ -205,6 +215,7 @@ theorem Tap.read_pull (t : Tap K A) (h : ℝ) :
     (t.pull hf).read L h = (t.read L h).comap (fun _ => f) :=
   (Read.comap_tapMod hf t.typed).symm
 
+omit [Finite X] [Nonempty X] [Finite Y] [Nonempty Y] in
 theorem Win.read_pull (w : Win K A) (D : Band) (h s : ℝ) :
     (w.pull hf).read L D h s = (w.read L D h s).comap (fun _ => f) :=
   (Read.comap_read (.of_forall fun _ => hf) w.glob_typed _).symm

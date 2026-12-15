@@ -27,8 +27,7 @@ variable {ι : Type} {U : Ultrafilter ι} {L : Series U} {I : Sector}
 variable {X Y : ι → Type}
 
 /-- The test for the Bose window estimates, given by `Read L (fun i => Env.atom I (X i))`. -/
-abbrev Test (L : Series U) (I : Sector) (X : ι → Type)
-    [∀ i, Finite (X i)] [∀ i, Nonempty (X i)] :=
+abbrev Test (L : Series U) (I : Sector) (X : ι → Type) :=
   Read L (fun i => Env.atom I (X i))
 
 theorem etype {f : ∀ i, X i → Y i} :
@@ -67,6 +66,7 @@ theorem eq_of_shift {a : Plane} (h : P.shift a = Q.shift a) : P = Q :=
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 variable {Z : ι → Type} [∀ i, Finite (Z i)] [∀ i, Nonempty (Z i)] {A : ∀ i, Env (Z i)}
 
+omit [∀ (i : ι), Finite (Z i)] [∀ (i : ι), Nonempty (Z i)] in
 theorem read_pull (P : Probe L I X) (f : ∀ i, Y i →+ X i)
     {g : ∀ i, Z i → Y i} (hg : ∀ᶠ i in U, (A i).Typed I (g i)) :
     ((P.pull 0 f).read g : Read L A) = P.read (fun i z => f i (g i z)) := by
@@ -81,6 +81,7 @@ theorem test_pull (P : Probe L I X) (f : ∀ i, Y i →+ X i) :
     test (P.pull 0 f) = P.read (fun i => f i) :=
   read_pull _ _ etype
 
+omit [∀ (i : ι), Finite (Z i)] [∀ (i : ι), Nonempty (Z i)] in
 theorem eq_of_realizes {R S : Read L A} {b c : ∀ i, Body (L.lab i) (Z i)}
     (hr : R.Realizes b) (hs : S.Realizes c) (h : ∀ᶠ i in U, b i = c i) : R = S :=
   le_antisymm (hr.le hs (h.mono fun _ hi => hi.le)) (hs.le hr (h.mono fun _ hi => hi.ge))

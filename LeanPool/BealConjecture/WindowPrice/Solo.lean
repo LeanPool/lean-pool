@@ -60,6 +60,7 @@ def solo (tap : TapList X)
 
 variable [Finite X] [Nonempty X]
 
+omit [Nonempty X] in
 theorem exists_match (t : Test K A) (ht : t.Literal) :
     ∃ (D : Type) (_ : Fintype D) (P : Mux K A Unit D 1), P.Match t := by
   induction t using Test.induct2 with
@@ -127,6 +128,7 @@ theorem solo_scale_empty (he : D → False) (g d : ℝ) (hd : 0 < d) :
 
 variable [Fintype D] {v : FinPlace K} {κ} (L : ScaledModel v κ)
 
+omit [Nonempty X] in
 theorem solo_read (δ : D → ℝ) :
     P.read L δ () =
       (P.tap ()).read L.series A ⊔

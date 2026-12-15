@@ -48,6 +48,7 @@ theorem radial_of_nonpos (hh : h ≤ 0) (hs : 0 ≤ s) :
   have hle := query_le_taps (L := L) (I := I) (S := Shape.id) (a := 0) (c := up h) hs
   exact hle.trans (sup_le le_rfl (Probe.tap_mono (by simp [hh])))
 
+omit [∀ (i : ι B), Nonempty (X i)] in
 theorem request_of_nonpos (f : ∀ i, X i → L.R i) (hh : h ≤ 0) (hs : 0 ≤ s) :
     request L I f h s = ⊥ := by
   rw [request, radial_of_nonpos _ _ hh hs, Probe.read_tap etype, Read.tap_zero]
@@ -87,6 +88,7 @@ theorem cap_ask_eq (a : Plane) (h : ℝ) (hs : 0 < s) :
 
 variable (f : ∀ i, X i → L.R i)
 
+omit [∀ (i : ι B), Nonempty (X i)] in
 theorem request_ub (h : ℝ) (hs : 0 < s) :
     (request L I f h s).UB ⊥ (Asymptotic.const (U B) (L.pot I h s)) := by
   rw [← len_radial _ _ _ hs, ← Probe.cap_zero,
@@ -200,6 +202,7 @@ theorem angular_testPrice (h : ℝ) (hs : 0 < s) :
   simp_rw [len_pull _ _ _ _ hs, ← map_add] at he
   exact Asymptotic.const_inj.mp he
 
+omit [∀ (i : ι B), Nonempty (X i)] in
 /-- Thus costs on any alphabet contained in the range are bounded. -/
 theorem request_ub_of_range {g : ∀ i, X i → L.R i}
     (hg : ∀ᶠ i in U B, ∀ z, g i z ∈ Set.range (f i)) (h : ℝ) (hs : 0 < s) :

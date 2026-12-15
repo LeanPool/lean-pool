@@ -53,6 +53,7 @@ theorem padding :
 
 
 open scoped Classical in
+omit [Nonempty X] in
 /-- The part above the noise cap costs at most the residual capacities. -/
 theorem residual_ub :
     (R.transcript R.full).UB (R.transcript R.cap) R.excess := by

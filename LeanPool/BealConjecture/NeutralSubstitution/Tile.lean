@@ -53,6 +53,7 @@ private def tile (I : Sector) (t : ℝ) (D : ι → Band) (n : ℕ) :
 variable {I : Sector} {t : ℝ} {D : ι → Band} {n : ℕ} [NeZero n]
 
 open scoped Classical in
+omit [NeZero n] in
 private lemma sees_tile {W : World L.series} {x : W.Val (fun _ => ModO K n)}
     (ha : W.Assigns (fun _ => Env.atom I (ModO K n)) x) :
     W.Sees ((tile I t D n).read L) x ↔ ∀ σ : Gal(K/ℚ), ∀ i,

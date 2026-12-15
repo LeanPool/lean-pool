@@ -73,11 +73,13 @@ theorem Mix.premium {a b : ℝ} {x y z : Test K A} (h : Mix a b x y z)
 
 variable [Finite X] [Nonempty X]
 
+omit [Finite X] [Nonempty X] in
 theorem read_strip (L : ScaledModel v 0) (x : Test K A) :
     read L x.strip = read L x := by
   induction x using Test.induct2 <;> simp_all
   rfl
 
+omit [Finite X] [Nonempty X] in
 theorem read_ub_strip [L.WindowLaws] (x : Test K A) :
     (x.read L).UB (read L x.strip) (Asymptotic.const L.U (x.premium v κ)) := by
   induction x using Test.induct2 with

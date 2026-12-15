@@ -274,6 +274,7 @@ section
 variable [NumberField K] {X : Type} [Finite X] [Nonempty X] {A : Env X}
 variable {z : W.Val (fun _ => X)} {f : X → 𝓞 K}
 
+omit [Finite X] [Nonempty X] in
 theorem sees_tapMod_ne_zero [NeZero m] (hf : A.Typed c.I f) :
     W.Sees (Read.tapMod (A := A) c d m f) z ↔
       W.Assigns (fun _ => A) z ∧ W.HasTapMod c d m (fun i w => f (z i w)) := by
@@ -281,6 +282,7 @@ theorem sees_tapMod_ne_zero [NeZero m] (hf : A.Typed c.I f) :
   refine and_congr_right fun hz => ?_
   rw [hasTapMod_iff_mod (hz.typed (.of_forall fun _ => hf)) (hz.zero.map _)]
 
+omit [Finite X] [Nonempty X] in
 theorem sees_tapMod_of (hf : A.Typed c.I f)
     (hz : W.Assigns (fun _ => A) z) (h : W.HasTapMod c d m (fun i w => f (z i w))) :
     W.Sees (Read.tapMod (A := A) c d m f) z := by

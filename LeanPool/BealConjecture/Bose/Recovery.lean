@@ -27,10 +27,15 @@ variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
 variable {f g : ∀ i, X i → L.R i} {r : ∀ i, Y i → L.R i}
 
+omit [∀ (i : ι B), Finite (X i)] [∀ (i : ι B), Nonempty (X i)] in
 theorem request_congr (he : ∀ᶠ i in U B, ∀ z, f i z = g i z) :
     request L I f h s = request L I g h s :=
   Probe.read_congr etype (he.mono fun _ hi => funext hi) _
 
+omit [∀ (i : ι B), Finite (X i)]
+  [∀ (i : ι B), Nonempty (X i)]
+  [∀ (i : ι B), Finite (Y i)]
+  [∀ (i : ι B), Nonempty (Y i)] in
 theorem comap_request (L : LocalModel B p) (I : Sector) (f : ∀ i, X i → L.R i) (h s : ℝ)
     (k : ∀ i, Y i → X i) :
     (request L I f h s).comap k = request L I (fun i z => f i (k i z)) h s :=
@@ -40,12 +45,14 @@ theorem testPrice_equiv (e : ∀ i, Y i ≃ X i) (he : ∀ᶠ i in U B, ∀ z, f
     testPrice L I f h s = testPrice L I r h s := by
   rw [testPrice, testPrice, ← Read.cost_comap (iso_atom I e), comap_request, request_congr he]
 
+omit [∀ (i : ι B), Finite (X i)] [∀ (i : ι B), Nonempty (X i)] in
 theorem request_const (x : ∀ i, L.R i) :
     request L I (fun i (_ : X i) => x i) h s = ⊥ := by
   refine Read.ext fun W y hy => ?_
   rw [request, World.sees_read etype, World.sees_bot]
   exact and_iff_left (W.has_const ..)
 
+omit [∀ (i : ι B), Finite (X i)] [∀ (i : ι B), Nonempty (X i)] in
 theorem request_add (f g : ∀ i, X i → L.R i) :
     request L I (fun i z => f i z + g i z) h s ≤ request L I f h s ⊔ request L I g h s := by
   refine Read.le_iff.mpr fun W x => ?_
@@ -53,6 +60,7 @@ theorem request_add (f g : ∀ i, X i → L.R i) :
   rw [World.sees_sup, World.sees_read etype, World.sees_read etype, World.sees_read etype]
   exact fun hx => ⟨hx.1.1, hx.1.2.add hx.2.2⟩
 
+omit [∀ (i : ι B), Finite (X i)] [∀ (i : ι B), Nonempty (X i)] in
 theorem request_mul (f g : ∀ i, X i → L.R i) (hs : 0 ≤ s) (ht : 0 ≤ t) :
     request L I (fun i z => f i z * g i z) h (s+t) ≤ request L I f h s ⊔ request L I g h t := by
   refine Read.le_iff.mpr fun W x => ?_
@@ -60,6 +68,7 @@ theorem request_mul (f g : ∀ i, X i → L.R i) (hs : 0 ≤ s) (ht : 0 ≤ t) :
   rw [World.sees_sup, World.sees_read etype, World.sees_read etype, World.sees_read etype]
   exact fun hx => ⟨hx.1.1, has_query_bilin Shape.mul hs ht hx.1.2 hx.2.2⟩
 
+omit [∀ (i : ι B), Finite (X i)] [∀ (i : ι B), Nonempty (X i)] in
 theorem request_pow (f : ∀ i, X i → L.R i) (hs : 0 ≤ s) (n : ℕ) :
     request L I (fun i z => f i z ^ n) h (n*s) ≤ request L I f h s := by
   induction n with
@@ -72,6 +81,7 @@ theorem request_pow (f : ∀ i, X i → L.R i) (hs : 0 ≤ s) (n : ℕ) :
     exact (request_mul (fun i z => f i z ^ n) f (by positivity) hs).trans
       (sup_le ih le_rfl)
 
+omit [∀ (i : ι B), Nonempty (X i)] in
 /-- If auxiliary values depend just on a tap at the destination, we can
 query them. -/
 theorem request_le_tap {Z : ι B → Type} (x : ∀ i, X i → Z i) (y : ∀ i, Z i → L.R i)
@@ -87,6 +97,7 @@ theorem request_le_tap {Z : ι B → Type} (x : ∀ i, X i → Z i) (y : ∀ i, 
   rw [World.has_sup, World.has_tap, World.has_tap]
   exact ⟨⟨ht, hz.zero.map (fun i w => y i (x i w))⟩, ht, ha.map y⟩
 
+omit [∀ (i : ι B), Finite (X i)] [∀ (i : ι B), Nonempty (X i)] in
 /-- Multiplication by a lab scalar shifts the score. -/
 theorem request_scale (f : ∀ i, X i → L.R i) {u : B} (hu : u ∈ L.O)
     (hk : L.av u = Real.exp (-t)) (hs : 0 ≤ s) :

@@ -79,6 +79,7 @@ variable {R S T R' S' : Read L A} {d e : Asymptotic u}
 variable {x : ∀ i, D i → X i}
 namespace Read
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem eval_move_tap_le (hx : Γ.Assigns A x) (a b : ι → Plane)
     {f : ∀ i, X i → Y i}
     (hf : ∀ᶠ i in u, (A i).Typed I (f i))

@@ -33,6 +33,7 @@ open MeasureTheory
 variable [Finite X] [Nonempty X] [Fintype D]
 
 open scoped Classical in
+omit [Nonempty X] in
 private theorem at_target (s : J) :
     R.pageRead S.target s = if R.live then P.read L S.δ s else ⊥ := by
   by_cases h : R.live

@@ -28,6 +28,7 @@ variable {K : Type} [Field K] [NumberField K] {X : Type} [Finite X] [Nonempty X]
   {J D : Type} {N : ℕ} (P : Mux K A J D N)
   (v : FinPlace K) (κ : ℝ) (δ : D → ℝ)
 
+omit [Nonempty X] in
 private theorem tap_le_id {Y : Type} {a t : ℝ} (h : a ≤ t) {L : ScaledModel v κ} (f : X → Y) :
     (Read.tap (up a) (fun _ => f) : Read L.series (fun _ => A)) ≤
       Read.tap (up t) (fun _ => id) := by
@@ -35,6 +36,7 @@ private theorem tap_le_id {Y : Type} {a t : ℝ} (h : a ≤ t) {L : ScaledModel 
   have ht := (World.sees_tap.mp hx).2
   exact World.sees_tap.mpr ⟨hx.assigns, (ht.map (fun _ => f)).cool (by simp [h])⟩
 
+omit [Nonempty X] in
 private theorem eventually_list (b : TapList X) :
     ∀ᶠ t in atTop, ∀ L : ScaledModel v κ, b.read L.series A ≤ Read.tap (up t) (fun _ => id) := by
   induction b using TapList.induct with

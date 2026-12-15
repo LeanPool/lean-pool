@@ -198,6 +198,7 @@ local notation "T(" a ")" => (Read.tap (up a) (fun _ => id) : R)
 local notation "S" => (Probe.read (P 0 (rise 0 t s)) X : R)
 local notation "μ" => L.μShape I Shape.id 1
 
+omit [Nonempty F] in
 lemma read_propagate
     (hq : ∃ m : ℕ, q = p.val ^ m) (hk : Margin L q l k)
     (hs : IsBand s) (hA : 0 < A) (h : Cover q s A)
@@ -238,6 +239,7 @@ lemma step (hl : Labels L q l) (hq : ∃ m : ℕ, q = p.val ^ m) (hk : Margin L 
   rw [raster_defect (radial_line hr) (radial (isBand_Icc hA _)), Asymptotic.const_le]
   exact line_cost _ hab hA hD
 
+omit [Nonempty F] in
 lemma tap_nonpos (ha : a ≤ 0) (r : R) : T(a) ≤ r := by
   rw [Read.le_iff]
   intro W x hx

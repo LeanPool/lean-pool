@@ -81,6 +81,10 @@ theorem eval_decouple (hx : Γ.Assigns A x) (hy : Δ.Assigns B y)
   rw [← sup_eq_right.mpr ht, eval_sup_right hx hy, add_comm]
   exact add_le_add le_rfl (eval_unlock hx (hy.ext (Δ.request_ext T.rep y)) U hs)
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem eval_decouple' (hx : Γ.Assigns A x) (hy : Δ.Assigns B y)
     (hs : S.left B ≤ R) (U : Read L A) (ht : T.right A ≤ R ⊔ U.left B) :
     Γ.eval S x + Δ.eval T y ≤ (Γ.prod Δ).eval R (grid x y) := by
@@ -122,6 +126,7 @@ theorem cost_decouple' {S : Read L A} {T : Read L B}
   rw [cost_on_prod R]
   exact eval_decouple' (assigns_base ..) (assigns_base ..) hs D ht
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem ub_fresh {D : Read L A} {T : Read L B}
     {E : Read L (fun i => (A i).prod (B i))}
     (he : E.UB ⊥ e) (ht : T.right A ≤ E ⊔ D.left B)

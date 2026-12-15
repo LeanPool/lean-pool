@@ -32,12 +32,14 @@ variable {D : Cut} {h : ℝ → ℝ} {T V : Shape}
 variable {X : Z.ι → Type} [∀ j, Finite (X j)] [∀ j, Nonempty (X j)]
     {A : ∀ j, Env (X j)} {x : ∀ j, X j → S.X (Z.R j)}
 
+omit [∀ (j : Z.ι), Finite (X j)] [∀ (j : Z.ι), Nonempty (X j)] in
 lemma read_win (hx : ∀ᶠ j in Z.U, (A j).Typed I (x j)) :
     ((Z.win I S a f).read x : Read Z.series A) =
       Read.pack Z.u (fun i => ((frame Z i I S a f).read (fun j => x (i, j)) :
         Read _ (fun j => A (i, j)))) := by
   rw [win, Read.pack_read _ (Z.eventually_iff.mp hx)]
 
+omit [∀ (j : Z.ι), Finite (X j)] [∀ (j : Z.ι), Nonempty (X j)] in
 lemma read_view (hx : ∀ᶠ j in Z.U, (A j).Typed D.I (x j)) :
     ((Z.view D S a f).read x : Read Z.series A) =
       Read.pack Z.u (fun i => (((Z.lab i).layer D S a (phys Z i f)).read (fun j => x (i, j)) :
@@ -142,6 +144,7 @@ variable (hf : Radial a f) (he : ∀ r, 0 < r → r * (f r - a) ≤ κ * Real.lo
     (q : ℕ) (hq : ∃ n : ℕ, q = v.resPrime.val ^ n)
 include hf he hq
 
+omit [∀ (j : Z.ι), Finite (X j)] [∀ (j : Z.ι), Nonempty (X j)] in
 lemma read_frob
     {x : ∀ j, X j → Z.R j}
     (hx : ∀ᶠ j in Z.U, (A j).Typed I (x j)) :

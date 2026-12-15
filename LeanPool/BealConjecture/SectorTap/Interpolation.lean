@@ -30,6 +30,7 @@ variable {I J : Sector} {f : ∀ i, X i → Y i}
 variable (hf : ∀ᶠ i in u, (A i).Typed I (f i)) (hle : J ≤ I)
 include hf hle
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem read_shift_focus (P : Probe L J Y) (a b : Plane)
     (h : ∀ r ∈ I, temp r (b + a) ≤ 0) :
     (((P.focus I b).shift a).read f : Read L A) = ((P.shift a).focus I 0).read f := by

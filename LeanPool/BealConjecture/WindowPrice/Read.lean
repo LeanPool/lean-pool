@@ -56,19 +56,25 @@ def Test.read (t : Test K A) : Read L.series (fun _ => A) :=
 
 namespace Test
 
+omit [Finite X] [Nonempty X] in
 @[simp] theorem read_zero : read L (0 : Test K A) = ⊥ := by simp [read]
 
+omit [Finite X] [Nonempty X] in
 @[simp] theorem read_add (t t' : Test K A) : read L (t+t') = t.read L ⊔ t'.read L := by
   simp [read, Multiset.sup_add]
 
+omit [Finite X] [Nonempty X] in
 @[simp] theorem read_run (c : Cmd K A) (h : ℝ) : (run c h).read L = c.read L h := by
   simp [read, run]
 
+omit [Finite X] [Nonempty X] in
 theorem read_tap (t : Tap K A) (h : ℝ) : (tap t h).read L = t.read L h := by simp
 
+omit [Finite X] [Nonempty X] in
 theorem read_win (w : Win K A) (D : Band) (h : ℝ) :
     (win w D h).read L = w.read L D h (w.slope v κ) := by simp
 
+omit [Finite X] [Nonempty X] in
 @[simp] theorem read_sum {ι : Type*} (s : Finset ι) (t : ι → Test K A) :
     read L (∑ i ∈ s, t i) = s.sup (fun i => (t i).read L) := by
   classical

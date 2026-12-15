@@ -268,6 +268,7 @@ lemma interp_mid :
     (Read.interp_tapMod (r.typed_ans _ _) (by rw [r.bwd_h, lo]; ring))
 
 omit [Fact (¬ CountableInterFilter u.toFilter)] in
+omit [Finite X] [Nonempty X] in
 lemma bundle_le_mid (i : Letter s.m) :
     r.bundle i r.d (r.hi i) (r.lo i) ≤ r.mid (L := L) :=
   Finset.le_sup (f := fun i => r.bundle i r.d (r.hi i) (r.lo i)) (Finset.mem_univ i)

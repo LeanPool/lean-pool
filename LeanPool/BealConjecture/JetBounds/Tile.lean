@@ -30,12 +30,15 @@ variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
 variable (g : ∀ i, Y i → X i)
 
+omit [∀ (i : ι), Nonempty (Y i)] in
 theorem read_bot : (⊥ : BProbe L I X).read g = ⊥ := by
   rw [read, raw_bot, Probe.read_tap atom_typed, Read.tap_zero]
 
+omit [∀ (i : ι), Finite (Y i)] [∀ (i : ι), Nonempty (Y i)] in
 theorem read_sup (P Q : BProbe L I X) : (P ⊔ Q).read g = P.read g ⊔ Q.read g :=
   Probe.read_sup atom_typed ..
 
+omit [∀ (i : ι), Nonempty (Y i)] in
 theorem read_finset_sup {α : Type*} (S : Finset α) (p : α → BProbe L I X) :
     (S.sup p).read g = S.sup (fun i => (p i).read g) :=
   through_sup (fun p => read p g) (read_sup g) (read_bot g) ..
@@ -54,6 +57,7 @@ theorem cost_read_eq_of_le {P Q : BProbe L I X} (h : P ≤ Q)
   (cost_read_le ..).antisymm (by
     simpa only [he, defect_of_ge h, map_sub, sub_le_sub_iff_left] using cost_read_sub g Q P)
 
+omit [∀ (i : ι), Nonempty (Y i)] in
 /-- Paying above a tap floor is equivalent to paying for the cooled probe. -/
 theorem raise_cool (P : BProbe L I X) (ht : 0 ≤ t) :
     ((P.cool t).read g).raise t =

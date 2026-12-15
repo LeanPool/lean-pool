@@ -51,6 +51,7 @@ variable {b : Plane}
 
 open Filter
 
+omit [∀ (i : ι), Finite (Z i)] [∀ (i : ι), Nonempty (Z i)] in
 /-- Upgrade ambient-sector floor to a ceiling. If an auxiliary
 quotient of the signal is already read by a probe `Q` in the interval,
 then the cost is reduced by the capacity of `Q`. -/
@@ -92,6 +93,7 @@ lemma Probe.cap_modO (I : Sector) (M : ℕ) [NeZero M] (a b : ℝ) :
   ring
 
 open Read (tapMod) in
+omit [Finite Z] [Nonempty Z] in
 /-- Cost to upgrade residue height, given auxiliary quotient precision. -/
 lemma Read.tapMod_upgrade_probe (hg : A.Typed c.I g) (hab : a ≤ b)
     (hM : M ≠ 0) (hm : m ∣ M) [NeZero m]
@@ -117,6 +119,7 @@ lemma Read.tapMod_upgrade_probe (hg : A.Typed c.I g) (hab : a ≤ b)
 
 namespace Read
 
+omit [Finite Z] [Nonempty Z] in
 /-- Cost of raising residue height when a coarser precision is supplied. -/
 lemma tapMod_upgrade (hg : A.Typed c.I g) (hab : a ≤ b) (hM : M ≠ 0) (hm : m ∣ M) :
     (tapMod c b M g : Read L (fun _ => A)).UB
@@ -126,6 +129,7 @@ lemma tapMod_upgrade (hg : A.Typed c.I g) (hab : a ≤ b) (hM : M ≠ 0) (hm : m
   rw [mul_sub _ (log M), mul_sub, map_sub, tapMod_ne_zero c b m, ← cap_modO c.J m]
   exact tapMod_upgrade_probe hg hab hM hm (Probe.tap_mono (by simp [hab])) le_rfl
 
+omit [Finite Z] [Nonempty Z] in
 /-- Cost of raising residue height. -/
 lemma tapMod_grow (hg : A.Typed c.I g) (hab : a ≤ b) (hM : M ≠ 0) :
     (tapMod c b M g : Read L (fun _ => A)).UB

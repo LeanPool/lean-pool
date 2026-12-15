@@ -88,6 +88,7 @@ end World
 
 namespace Read
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem realizes_tapSeq (s : ι → Plane) (f : ∀ i, X i → Y i) :
     (tapSeq s f : Read L A).Realizes (fun i => Body.tap (L.lab i) (s i) (f i)) := by
   refine (realizes_mk_ofBody (valid_tap s) (fun i => tapCode (f i))).congr (.of_forall fun _ => ?_)
@@ -95,6 +96,7 @@ theorem realizes_tapSeq (s : ι → Plane) (f : ∀ i, X i → Y i) :
   exact le_antisymm (Body.tap_mono _ _ fun _ _ => tapCode_eq.mpr)
     (Body.tap_mono _ _ fun _ _ => tapCode_eq.mp)
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem realizes_tap (a : Plane) (f : ∀ i, X i → Y i) :
     (tap a f : Read L A).Realizes (fun i => Body.tap (L.lab i) a (f i)) :=
   realizes_tapSeq _ _

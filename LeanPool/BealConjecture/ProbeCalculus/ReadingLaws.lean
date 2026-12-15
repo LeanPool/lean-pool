@@ -916,50 +916,62 @@ section ReadLogic
 variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 variable {R S : Read L A}
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem Read.le_iff :
     R ≤ S ↔ ∀ (W : World L) (x : W.Val X), W.Sees S x → W.Sees R x :=
   Internal.Read.le_iff
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem Read.ext (h : ∀ (W : World L) (x : W.Val X), W.Assigns A x →
     (W.Sees R x ↔ W.Sees S x)) : R = S :=
   Internal.Read.ext h
 
 namespace World
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem Sees.assigns (hx : W.Sees R x) : W.Assigns A x :=
   Internal.World.Sees.assigns hx
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem Sees.mono (hx : W.Sees S x) (h : R ≤ S) : W.Sees R x :=
   Read.le_iff.mp h W x hx
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem Sees.congr (hx : W.Sees R x) (h : ∀ᶠ i in u, x i = x' i) :
     W.Sees R x' :=
   Internal.World.Sees.congr hx h
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem sees_const (W : World L) (R : Read L A) (f : ∀ i, X i) :
     W.Sees R (fun i _ => f i) :=
   Internal.World.sees_const W R f
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 @[simp] theorem sees_bot : W.Sees (⊥ : Read L A) x ↔ W.Assigns A x :=
   Internal.World.sees_bot
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 @[simp] theorem sees_sup : W.Sees (R ⊔ S) x ↔ W.Sees R x ∧ W.Sees S x :=
   Internal.World.sees_sup
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem sees_finset_sup {κ : Type*} {d : Finset κ} {R : κ → Read L A} :
     W.Sees (d.sup R) x ↔ W.Assigns A x ∧ ∀ j ∈ d, W.Sees (R j) x :=
   Internal.World.sees_finset_sup
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem sees_tapSeq {f : ∀ i, X i → Y i} :
     W.Sees (Read.tapSeq s f : Read L A) x ↔
       W.Assigns A x ∧ W.AtSeq s (fun i w => f i (x i w)) :=
   Internal.World.sees_tapSeq
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem sees_tap {f : ∀ i, X i → Y i} :
     W.Sees (Read.tap a f : Read L A) x ↔
       W.Assigns A x ∧ W.At a (fun i w => f i (x i w)) :=
   sees_tapSeq
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem sees_read [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
     {f : ∀ i, X i → Y i} (hf : ∀ᶠ i in u, (A i).Typed I (f i))
     {P : Probe L I Y} :
@@ -967,13 +979,15 @@ theorem sees_read [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
       W.Assigns A x ∧ W.Has P (fun i w => f i (x i w)) :=
   Internal.World.sees_read hf
 
-theorem sees_comap [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
+theorem sees_comap
     {f : ∀ i, X i → Y i} (hf : ∀ᶠ i in u, (A i).Local (B i) (f i))
     {T : Read L B} :
     W.Sees (T.comap f : Read L A) x ↔
       W.Assigns A x ∧ W.Sees T (fun i w => f i (x i w)) :=
   Internal.World.sees_comap hf
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem sees_raise {t : ℝ} (ht : 0 ≤ t) :
     W.Sees (R.raise t) x ↔ (W.shift (-up t)).Sees R x :=
   Internal.World.sees_raise ht
@@ -1166,6 +1180,7 @@ theorem tap_bound (a b : Plane) {f : ∀ i, X i → Y i}
 
 variable [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem comap_id (R : Read L A) : R.comap (fun _ => id) = R :=
   Internal.Read.comap_id R
 
@@ -1176,53 +1191,66 @@ variable {f : ∀ i, Y i → X i}
 include hf
 
 omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
+omit [∀ (i : ι), Finite (Y i)] [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_bot : ((⊥ : Read L A).comap f : Read L B) = ⊥ :=
   Internal.Read.comap_bot hf
 
 omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
+omit [∀ (i : ι), Finite (Y i)] [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_sup (R S : Read L A) :
     ((R ⊔ S).comap f : Read L B) = R.comap f ⊔ S.comap f :=
   Internal.Read.comap_sup hf R S
 
 omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
+omit [∀ (i : ι), Finite (Y i)] [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_finset_sup {κ : Type*} (d : Finset κ) (R : κ → Read L A) :
     ((d.sup R).comap f : Read L B) = d.sup (fun j => (R j).comap f) :=
   Internal.Read.comap_finset_sup hf d R
 
 omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
-theorem comap_comap [∀ i, Finite (Z i)] [∀ i, Nonempty (Z i)]
+omit [∀ (i : ι), Finite (Y i)] [∀ (i : ι), Nonempty (Y i)] in
+theorem comap_comap
     {g : ∀ i, Z i → Y i} (hg : ∀ᶠ i in u, (C i).Local (B i) (g i))
     (R : Read L A) :
     ((R.comap f : Read L B).comap g : Read L C) = R.comap (fun i z => f i (g i z)) :=
   Internal.Read.comap_comap hf hg R
 
 omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
+omit [∀ (i : ι), Finite (Y i)] [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_mono (h : R ≤ S) : (R.comap f : Read L B) ≤ S.comap f :=
   Internal.Read.comap_mono hf h
 
 omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
+omit [∀ (i : ι), Finite (Y i)] [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_congr {g : ∀ i, Y i → X i} (h : ∀ᶠ i in u, f i = g i)
     (R : Read L A) :
     (R.comap f : Read L B) = R.comap g :=
   Internal.Read.comap_congr hf h R
 
 omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
+omit [∀ (i : ι), Finite (Y i)] [∀ (i : ι), Nonempty (Y i)] in
 theorem UB.comap (h : R.UB S d) :
     (R.comap f : Read L B).UB (S.comap f) d :=
   Internal.Read.UB.comap hf h
 
 omit [∀ (i : ι), Nonempty (X i)] in
+omit [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_tapSeq (s : ι → Plane) (g : ∀ i, X i → Z i) :
     ((tapSeq s g : Read L A).comap f : Read L B) =
       tapSeq s (fun i y => g i (f i y)) :=
   Internal.Read.comap_tapSeq hf s g
 
 omit [∀ (i : ι), Nonempty (X i)] in
+omit [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_tap (a : Plane) (g : ∀ i, X i → Z i) :
     ((tap a g : Read L A).comap f : Read L B) =
       tap a (fun i y => g i (f i y)) :=
   comap_tapSeq hf _ _
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_read [∀ i, Finite (Z i)] [∀ i, AddCommGroup (Z i)]
     {g : ∀ i, X i → Z i} (hg : ∀ᶠ i in u, (A i).Typed I (g i))
     (P : Probe L I Z) :
@@ -1281,6 +1309,7 @@ theorem cost_decouple' {S : Read L A} {T : Read L B}
     S.cost + T.cost ≤ R.cost :=
   Internal.Read.cost_decouple' hs D ht
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem ub_fresh {D : Read L A} {T : Read L B}
     {E : Read L (fun i => (A i).prod (B i))}
     (he : E.UB ⊥ e) (ht : T.right A ≤ E ⊔ D.left B)
@@ -1314,31 +1343,38 @@ variable {f : ∀ i, X i → Y i}
 
 include hf
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 /-- Defect bound. -/
 theorem read_ub (P Q : Probe L I Y) :
     (P.read f : Read L A).UB (Q.read f) (P.defect Q) :=
   Internal.Probe.read_ub hf P Q
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem read_ub_bot (P : Probe L I Y) :
     (P.read f : Read L A).UB ⊥ (P.defect (tap 0)) :=
   Internal.Probe.read_ub_bot hf P
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem read_mono {P Q : Probe L I Y} (h : P ≤ Q) :
     (P.read f : Read L A) ≤ Q.read f :=
   Internal.Probe.read_mono hf h
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem read_sup (P Q : Probe L I Y) :
     ((P ⊔ Q).read f : Read L A) = P.read f ⊔ Q.read f :=
   Internal.Probe.read_sup hf P Q
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem read_tapSeq (s : ι → Plane) :
     ((tapSeq s : Probe L I Y).read f : Read L A) = Read.tapSeq s f :=
   Internal.Probe.read_tapSeq hf s
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem read_tap (a : Plane) :
     ((tap a : Probe L I Y).read f : Read L A) = Read.tap a f :=
   read_tapSeq hf _
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem read_congr {g : ∀ i, X i → Y i} (h : ∀ᶠ i in u, f i = g i)
     (P : Probe L I Y) :
     (P.read f : Read L A) = P.read g :=

@@ -93,6 +93,7 @@ theorem sees_pageBase :
   exact forall_congr' fun _ => sees_raise (R.raise_nonneg _)
 
 open scoped Classical in
+omit [Nonempty X] in
 theorem typed_sIn (hx : W.Sees R.pageBase x) (i : D) (j : Fin N) :
     W.Typed (P.win i).cut.I (R.sIn W x i j) :=
   (assigns_pi.mp hx.assigns (P.page i j)).typed (R.sig_typed i)

@@ -136,7 +136,7 @@ theorem pack_raise {t : ℝ} (ht : 0 ≤ t) :
 variable {u}
 
 omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
-theorem pack_comap [∀ i j, Finite (Y i j)] [∀ i j, Nonempty (Y i j)]
+theorem pack_comap
     {f : ∀ i j, Y i j → X i j}
     (hf : ∀ᶠ i in u, ∀ᶠ j in v, (B i j).Local (A i j) (f i j)) :
     pack u (fun i => ((R i).comap (f i) : Read (L i) (B i))) =

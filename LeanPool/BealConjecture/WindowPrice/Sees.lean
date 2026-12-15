@@ -37,6 +37,7 @@ theorem Win.glob_typed (w : Win K A) :
     ∀ᶠ j in L.U, A.Typed w.cut.I (fun y => L.glob j (w.x y)) :=
   Eventually.of_forall fun _ => w.typed.post _
 
+omit [Finite X] [Nonempty X] in
 theorem Win.sees_read {w : Win K A} {D : Band} {h s : ℝ} :
     W.Sees (w.read L D h s) x ↔ W.Assigns (fun _ => A) x ∧
       L.RealizesProfile W w.cut (D.lid 0 h s) (fun j ω => w.x (x j ω)) := by

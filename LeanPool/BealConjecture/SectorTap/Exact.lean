@@ -147,6 +147,7 @@ theorem tapMod_dvd (hf : A.Typed c.I f) {m' : ℕ} (hm : m ∣ m') :
   exact fun ⟨ha,h⟩ => ⟨ha,h.dvd hm⟩
 
 omit [Fact (¬ CountableInterFilter u.toFilter)] in
+omit [Nonempty X] in
 theorem tapMod_le_tap (hf : A.Typed c.I f) :
     (tapMod c d m f : Read L (fun _ => A)) ≤ tap (up d) (fun _ => f) := by
   refine le_iff.mpr fun W x hx => ?_
@@ -155,6 +156,7 @@ theorem tapMod_le_tap (hf : A.Typed c.I f) :
     (ha.typed (.of_forall fun _ => hf)) (ha.zero.map _) h (by simp))
 
 omit [Fact (¬ CountableInterFilter u.toFilter)] in
+omit [Finite X] [Nonempty X] in
 theorem tapMod_nonpos (hf : A.Typed c.I f) (hd : d ≤ 0) :
     (tapMod c d m f : Read L (fun _ => A)) = ⊥ := by
   refine le_bot_iff.mp <| le_iff.mpr fun W x hx => ?_

@@ -28,11 +28,13 @@ variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
 variable {z : W.Val (fun i => X i × Y i)}
 
+omit [∀ (i : ι), Finite (Y i)] [∀ (i : ι), Nonempty (Y i)] in
 theorem World.sees_left {R : Read L A} :
     W.Sees (R.left B) z ↔
       W.Assigns (fun i => (A i).prod (B i)) z ∧ W.Sees R (fun i w => (z i w).1) :=
   sees_comap (.of_forall fun _ => Env.local_fst)
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem World.sees_right {S : Read L B} :
     W.Sees (S.right A) z ↔
       W.Assigns (fun i => (A i).prod (B i)) z ∧ W.Sees S (fun i w => (z i w).2) :=

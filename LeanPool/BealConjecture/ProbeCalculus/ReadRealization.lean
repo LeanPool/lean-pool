@@ -116,7 +116,7 @@ theorem Realizes.cost (h : R.Realizes b) :
   rfl
 
 omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
-theorem Realizes.comap [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
+theorem Realizes.comap
     (h : R.Realizes b) {f : ∀ i, Y i → X i}
     (hf : ∀ᶠ i in u, (B i).Local (A i) (f i)) :
     (R.comap f : Read L B).Realizes (fun i => (b i).comap (f i)) := by
@@ -221,7 +221,7 @@ variable {b : ∀ i, Body (L.lab i) (Y i)}
 abbrev ProbeRequest.ofBody (h : Valid L b) (f : ∀ i, X i → Y i) : ProbeRequest L X :=
   ⟨_, Raw.ofBody h, f⟩
 
-theorem Read.realizes_mk_ofBody [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
+theorem Read.realizes_mk_ofBody
     (h : Valid L b) (f : ∀ i, X i → Y i) :
     (mk A (ProbeRequest.ofBody h f)).Realizes (fun i => (b i).comap (f i)) := by
   intro D _ _ Γ x hx

@@ -31,6 +31,7 @@ variable {K : Type} [Field K] [NumberField K] {X : Type} {A : Env X}
 variable [Fintype J] [Fintype D] [Finite X] [Nonempty X]
 
 open scoped Classical in
+omit [Finite X] [Nonempty X] in
 theorem send_full (i : D) :
     R.send i (R.full i) =
       (L.win (P.win i).cut.I .id 0 (R.full i (P.core i))).read (R.mix i) := by

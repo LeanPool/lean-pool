@@ -86,8 +86,7 @@ def Has [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
   Internal.World.Has W P x
 
 /-- The world supplies reading R on letter x. Includes `W.Assigns A x`. -/
-def Sees [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
-    (W : World L) (R : Read L A) (x : W.Val X) : Prop :=
+def Sees (W : World L) (R : Read L A) (x : W.Val X) : Prop :=
   Internal.World.Sees W R x
 
 /-- Shift the world in site space. -/
@@ -176,8 +175,7 @@ end Probe
 
 /-- Ask for P on f. Constructor does not require proof of typing,
 but the specification `World.sees_read` does. -/
-def Probe.read [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
-    [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
+def Probe.read [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
     (P : Probe L I Y) (f : ∀ i, X i → Y i) : Read L A :=
   Internal.Probe.read P f
 
@@ -203,8 +201,7 @@ def tapSeq (s : ι → Plane) (f : ∀ i, X i → Y i) : Read L A :=
   tapSeq (fun _ => a) f
 
 /-- Substitute f for the letter. Specification assumes (eventually) Local f. -/
-def comap [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
-    (R : Read L A) (f : ∀ i, Y i → X i) : Read L B :=
+def comap (R : Read L A) (f : ∀ i, Y i → X i) : Read L B :=
   Internal.Read.comap R f
 
 /-- Vertical shift by nonnegative t (includes tap on letter at t). -/

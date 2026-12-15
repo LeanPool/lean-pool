@@ -84,6 +84,7 @@ theorem one {a : ℝ} (h : ∀ j, Afford (f j) B d)
 variable {Y : ι → Type} [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
     {I : Sector} {g : ∀ i, X i → Y i}
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 /-- Paying probe defect over an already supplied probe. -/
 theorem read (hg : ∀ᶠ i in u, (A i).Typed I (g i))
     (P Q : Probe L I Y) (hle : P.defect Q ≤ Asymptotic.const u d)
@@ -92,6 +93,7 @@ theorem read (hg : ∀ᶠ i in u, (A i).Typed I (g i))
   ((Probe.read_ub hg P Q).mono le_rfl <| Read.le_iff.mpr fun W x hx =>
     (World.sees_read hg).mpr ⟨hx.assigns,hq W x hx⟩).weaken hle
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem base (hg : ∀ᶠ i in u, (A i).Typed I (g i))
     (P : Probe L I Y) (hp : Probe.tap 0 ≤ P) (hc : P.cap 0 = Asymptotic.const u d) :
     Afford (A := A) (P.read g) ⊥ d := by

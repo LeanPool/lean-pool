@@ -133,7 +133,7 @@ omit [∀ (i : ι), Finite (X i)]
   [∀ (i : ι), Nonempty (X i)]
   [∀ (i : ι), Finite (Y i)]
   [∀ (i : ι), Nonempty (Y i)] in
-theorem comap_comap [∀ i, Finite (Z i)] [∀ i, Nonempty (Z i)]
+theorem comap_comap
     {g : ∀ i, Z i → Y i} (hg : ∀ᶠ i in u, (C i).Local (B i) (g i))
     (R : Read L A) :
     ((R.comap f : Read L B).comap g : Read L C) = R.comap (fun i z => f i (g i z)) := by

@@ -66,6 +66,7 @@ private lemma sees_flag (ha : W.Assigns (fun _ => A) x) (F : Flag) :
   rfl
 
 open scoped Classical in
+omit [Finite X] [Nonempty X] in
 private lemma sees_aux (ha : W.Assigns (fun _ => A) x) (t : J → ℝ) :
     W.Sees ((∑ i, ∑ k, ∑ j, ∑ σ, Test.win (Y.auxWin a hd i k j σ)
       ((a.D i).scale κ hk) (t j)).read L) x ↔
@@ -76,6 +77,7 @@ private lemma sees_aux (ha : W.Assigns (fun _ => A) x) (t : J → ℝ) :
   rfl
 
 open scoped Classical in
+omit [Finite X] [Nonempty X] in
 lemma sees_star (ha : W.Assigns (fun _ => A) x) :
     W.Sees ((Y.star a hd hk).read L) x ↔
       ∀ i k j σ, RealizesRow W Y.cut ((a.D i).scale κ hk) (Y.t j) (a.χ i k)
@@ -85,6 +87,7 @@ lemma sees_star (ha : W.Assigns (fun _ => A) x) :
 end
 
 open scoped Classical in
+omit [Finite X] [Nonempty X] in
 lemma extract {L : ScaledModel v 0} [L.WindowLaws] {W : World L.series} {x : W.Val (fun _ => X)}
     (hx : W.Sees ((Y.star a hd hk).read L) x)
     (i : Fin m) (j : J) (σ : Gal(K/ℚ)) (k : Fin 2) :

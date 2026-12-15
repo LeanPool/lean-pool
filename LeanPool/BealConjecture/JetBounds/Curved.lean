@@ -37,6 +37,7 @@ theorem atom_typed {g : ∀ i, Z i → X i} :
     ∀ᶠ i in u, (Env.atom I (Z i)).Typed I (g i) :=
   Eventually.of_forall fun _ => Env.typed_atom
 
+omit [∀ (i : ι), Finite (Z i)] [∀ (i : ι), Nonempty (Z i)] in
 theorem sees_read {W : World L} {z : W.Val Z} {P : BProbe L I X} {g : ∀ i, Z i → X i} :
     W.Sees (P.read g) z ↔
       W.Assigns (fun i => Env.atom I (Z i)) z ∧ W.Has P.raw (fun i w => g i (z i w)) :=
@@ -47,6 +48,7 @@ theorem cost_read_id (P : BProbe L I X) :
   simpa only [read, Probe.cost_read_id, raw_bot, defect_bot] using
     (scale_defect P ⊥).symm
 
+omit [∀ (i : ι), Finite (Z i)] [∀ (i : ι), Nonempty (Z i)] in
 theorem read_pull (P : BProbe L I Y) (f : ∀ i, X i →+ Y i) (g : ∀ i, Z i → X i) :
     (P.pull f).read g = P.read (fun i z => f i (g i z)) := by
   refine Read.ext fun W z hz => ?_
