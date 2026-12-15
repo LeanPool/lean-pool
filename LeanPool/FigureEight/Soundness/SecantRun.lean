@@ -51,61 +51,43 @@ theorem sec_step {t h : ℝ} (hh : 0 < h) (hab : Icc t (t + h) ⊆ Ioo a b) {d :
       (accel (α (t + r)).1 i - accel (β (t + r)).1 i) r := fun i r hr => by
     have := ((dvel hα (hdom r hr) i).comp_const_add t r).sub
       ((dvel hβ (hdom r hr) i).comp_const_add t r)
-    rwa [accelR_eq (hsa r hr) (by norm_num), accelR_eq (hsb r hr) (by norm_num)] at this
+    rwa [accelR_eq (hsa r hr), accelR_eq (hsb r hr)] at this
   -- a priori enclosure in T
   have hap : ∀ s ∈ Icc 0 h, SMs (α (t + s)) (β (t + s)) T w := by
     have hc : ContinuousOn (fun s => α (t + s)) (Icc 0 h) := fun s hs =>
       ((hα _ (hdom s hs)).continuousAt.comp (continuous_const_add
           t).continuousAt).continuousWithinAt
-    -- the set depends on β (t+s) too; work with the pair as a single path in PS × PS
-    have key : ∀ s ∈ Icc 0 h, (fun s => (α (t + s), β (t + s))) s ∈
-        {p : PS × PS | SMs p.1 p.2 T w} := by
-      have hop : IsOpen {p : PS × PS | SMs p.1 p.2 T w} := by
-        have c1 : ∀ i : Fin 3, Continuous fun p : PS × PS => p.1.1 i - p.2.1 i := fun i =>
-          ((continuous_apply i).comp (continuous_fst.comp continuous_fst)).sub
-            ((continuous_apply i).comp (continuous_fst.comp continuous_snd))
-        have c2 : ∀ i : Fin 3, Continuous fun p : PS × PS => p.1.2 i - p.2.2 i := fun i =>
-          ((continuous_apply i).comp (continuous_snd.comp continuous_fst)).sub
-            ((continuous_apply i).comp (continuous_snd.comp continuous_snd))
-        have o : ∀ (g : PS × PS → ℂ), Continuous g → ∀ P : PR,
-            IsOpen {p : PS × PS | PR.smem (g p) P w} :=
-          fun g hg P => ((isOpen_lt continuous_const (Complex.continuous_re.comp hg)).inter
-            (isOpen_lt (Complex.continuous_re.comp hg) continuous_const)).inter
-            ((isOpen_lt continuous_const (Complex.continuous_im.comp hg)).inter
-            (isOpen_lt (Complex.continuous_im.comp hg) continuous_const))
-        exact (o _ (c1 0) _).inter ((o _ (c1 1) _).inter ((o _ (c1 2) _).inter
-          ((o _ (c2 0) _).inter ((o _ (c2 1) _).inter (o _ (c2 2) _)))))
-      have hcb : ContinuousOn (fun s => β (t + s)) (Icc 0 h) := fun s hs =>
-        ((hβ _ (hdom s hs)).continuousAt.comp (continuous_const_add
-            t).continuousAt).continuousWithinAt
-      refine first_exit' hop (hc.prodMk hcb) ?_ ?_
-      · simpa using SMs_of_inside hNT hN hw
-      · intro s hs hprev
-        have hm : ∀ r ∈ Ioo 0 s, SMm (α (t + r)) (β (t + r)) T w := fun r hr =>
-          SMm_of_SMs (hprev r hr) hTne
-        have hsH := hd.h0 s ⟨hs.1.le, hs.2⟩
-        have hsI : ∀ r ∈ Icc 0 s, r ∈ Icc 0 h := fun r hr => ⟨hr.1, hr.2.trans hs.2⟩
-        have hA : ∀ r ∈ Ioo 0 s, _ := fun r hr =>
-          AT_mem (Qmem_of (hBa r (hsI r (Ioo_subset_Icc_self hr))))
-            (Qmem_of (hBb r (hsI r (Ioo_subset_Icc_self hr)))) hok (hm r hr).1 (hm r hr).2.1
-            (hm r hr).2.2.1
-        obtain ⟨x0, x1, x2, x3, x4, x5⟩ := hN
-        have m : SMm (α (t + s)) (β (t + s)) (secPic d.h0 B N T) w := by
-          refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-          · exact pr_mvt hs.1 (fun r hr => pos 0 r (hsI r hr)) (by simpa using x0)
-              (fun r hr => (hm r hr).2.2.2.1) hsH
-          · exact pr_mvt hs.1 (fun r hr => pos 1 r (hsI r hr)) (by simpa using x1)
-              (fun r hr => (hm r hr).2.2.2.2.1) hsH
-          · exact pr_mvt hs.1 (fun r hr => pos 2 r (hsI r hr)) (by simpa using x2)
-              (fun r hr => (hm r hr).2.2.2.2.2) hsH
-          · exact pr_mvt hs.1 (fun r hr => vel 0 r (hsI r hr)) (by simpa using x3)
-              (fun r hr => (hA r hr).1) hsH
-          · exact pr_mvt hs.1 (fun r hr => vel 1 r (hsI r hr)) (by simpa using x4)
-              (fun r hr => (hA r hr).2.1) hsH
-          · exact pr_mvt hs.1 (fun r hr => vel 2 r (hsI r hr)) (by simpa using x5)
-              (fun r hr => (hA r hr).2.2) hsH
-        exact SMs_of_inside hpic m hw
-    exact fun s hs => key s hs
+    have hcb : ContinuousOn (fun s => β (t + s)) (Icc 0 h) := fun s hs =>
+      ((hβ _ (hdom s hs)).continuousAt.comp (continuous_const_add
+          t).continuousAt).continuousWithinAt
+    refine first_exit' (γ := fun s => (α (t + s), β (t + s)))
+      (isOpen_SMs (w := w) T) (hc.prodMk hcb) ?_ ?_
+    · simpa using SMs_of_inside hNT hN hw
+    · intro s hs hprev
+      have hm : ∀ r ∈ Ioo 0 s, SMm (α (t + r)) (β (t + r)) T w := fun r hr =>
+        SMm_of_SMs (hprev r hr) hTne
+      have hsH := hd.h0 s ⟨hs.1.le, hs.2⟩
+      have hsI : ∀ r ∈ Icc 0 s, r ∈ Icc 0 h := fun r hr => ⟨hr.1, hr.2.trans hs.2⟩
+      have hA : ∀ r ∈ Ioo 0 s, _ := fun r hr =>
+        AT_mem (Qmem_of (hBa r (hsI r (Ioo_subset_Icc_self hr))))
+          (Qmem_of (hBb r (hsI r (Ioo_subset_Icc_self hr)))) hok (hm r hr).1 (hm r hr).2.1
+          (hm r hr).2.2.1
+      obtain ⟨x0, x1, x2, x3, x4, x5⟩ := hN
+      have m : SMm (α (t + s)) (β (t + s)) (secPic d.h0 B N T) w := by
+        refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+        · exact pr_mvt hs.1 (fun r hr => pos 0 r (hsI r hr)) (by simpa using x0)
+            (fun r hr => (hm r hr).2.2.2.1) hsH
+        · exact pr_mvt hs.1 (fun r hr => pos 1 r (hsI r hr)) (by simpa using x1)
+            (fun r hr => (hm r hr).2.2.2.2.1) hsH
+        · exact pr_mvt hs.1 (fun r hr => pos 2 r (hsI r hr)) (by simpa using x2)
+            (fun r hr => (hm r hr).2.2.2.2.2) hsH
+        · exact pr_mvt hs.1 (fun r hr => vel 0 r (hsI r hr)) (by simpa using x3)
+            (fun r hr => (hA r hr).1) hsH
+        · exact pr_mvt hs.1 (fun r hr => vel 1 r (hsI r hr)) (by simpa using x4)
+            (fun r hr => (hA r hr).2.1) hsH
+        · exact pr_mvt hs.1 (fun r hr => vel 2 r (hsI r hr)) (by simpa using x5)
+            (fun r hr => (hA r hr).2.2) hsH
+      exact SMs_of_inside hpic m hw
   have hmT : ∀ s ∈ Icc 0 h, SMm (α (t + s)) (β (t + s)) T w := fun s hs =>
     SMm_of_SMs (hap s hs) hTne
   have hA : ∀ r ∈ Ioo 0 h, _ := fun r hr =>
@@ -173,17 +155,8 @@ theorem runS_sound {h : ℝ} (hh : 0 < h) {d : HD} (hd : HDok d h) {h2I : IV}
           obtain ⟨rfl, rfl, rfl⟩ := hstep
           have hab1 : Icc t0 (t0 + h) ⊆ Ioo a b := fun s hs =>
             hab ⟨hs.1, by push_cast at *; nlinarith [hs.2, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)]⟩
-          obtain ⟨-, -, hina, hya⟩ := step_sound hα hh hab1 hd hst hxa
+          obtain ⟨-, hok, hina, hya⟩ := step_sound hα hh hab1 hd hst hxa
           obtain ⟨-, -, hinb, hyb⟩ := step_sound hβ hh hab1 hd hst hxb
-          have hok : okSt B' = true := by
-            unfold step at hst
-            split at hst
-            · simp at hst
-            · rename_i B2 hB2
-              split_ifs at hst
-              simp only [Option.some.injEq, Prod.mk.injEq] at hst
-              obtain ⟨rfl, -⟩ := hst
-              exact (findBox_spec hB2).1
           have hN1 := sec_step hα hβ hh hab1 hd hd2 hina hinb hok hT hw hN
           have hab2 : Icc (t0 + h) (t0 + h + k * h) ⊆ Ioo a b := fun s hs =>
             hab ⟨by linarith [hs.1], by push_cast; linarith [hs.2]⟩

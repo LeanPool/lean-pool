@@ -114,9 +114,13 @@ lemma Q_add_fun (h : ArcData τ ε y) :
     (fun t => Qf τ y (t + 2 * τ)) = fun t k => -conj ((fun t k => Qf τ y t (rot.symm k)) t k) := by
   funext t k; exact Q_add h t k
 
+/-- The lift transform for a time shift by `2τ`. -/
+noncomputable def TA (P : PS) : PS :=
+  (fun k => -conj (P.1 (rot.symm k)), fun k => -conj (P.2 (rot.symm k)))
+
 lemma lift_Q_add (h : ArcData τ ε y) (t : ℝ) :
-    lift (Qf τ y) (t + 2 * τ) = (fun k => -conj ((lift (Qf τ y) t).1 (rot.symm k)),
-      fun k => -conj ((lift (Qf τ y) t).2 (rot.symm k))) := by
+    lift (Qf τ y) (t + 2 * τ) = TA (lift (Qf τ y) t) := by
+  unfold TA
   rw [← lift_shift, Q_add_fun h, lift_neg (fun t k => conj ((fun t k => Qf τ y t (rot.symm k)) t
       k)),
     lift_conj, lift_perm]

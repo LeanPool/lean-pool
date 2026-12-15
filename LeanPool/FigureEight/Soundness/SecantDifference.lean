@@ -30,17 +30,12 @@ def Qmem (q : Fin 3 → ℂ) (B : St) : Prop :=
 
 lemma Qmem_of {x : PS} {B : St} (h : St.mem x B) : Qmem x.1 B := ⟨h.1, h.2.1, h.2.2.1⟩
 
-lemma okSt_pairs {B : St} (h : okSt B = true) :
-    pairOK (B.q1.sub B.q0) = true ∧ pairOK (B.q2.sub B.q0) = true ∧ pairOK (B.q2.sub B.q1) = true :=
-        by
-  unfold okSt at h; simp only [Bool.and_eq_true] at h; exact ⟨h.1.1, h.1.2, h.2⟩
-
 theorem AT_mem {q q' : Fin 3 → ℂ} {B : St} {T : SM} (hq : Qmem q B) (hq' : Qmem q' B)
     (hok : okSt B = true) (h0 : PR.mem (q 0 - q' 0) T.q0 w) (h1 : PR.mem (q 1 - q' 1) T.q1 w)
     (h2 : PR.mem (q 2 - q' 2) T.q2 w) :
     PR.mem (accel q 0 - accel q' 0) (AT0 B T) w ∧ PR.mem (accel q 1 - accel q' 1) (AT1 B T) w ∧
       PR.mem (accel q 2 - accel q' 2) (AT2 B T) w := by
-  obtain ⟨k1, k2, k3⟩ := okSt_pairs hok
+  obtain ⟨k1, k2, k3⟩ := okSt_spec hok
   obtain ⟨m0, m1, m2⟩ := hq
   obtain ⟨n0, n1, n2⟩ := hq'
   have e10 : (q 1 - q 0) - (q' 1 - q' 0) = (q 1 - q' 1) - (q 0 - q' 0) := by ring
@@ -107,20 +102,22 @@ lemma SMm_of_SMs {x y : PS} {a : SM} (h : SMs x y a w) (hne : a.ne = true) : SMm
   exact ⟨PR.mem_of_smem m0 h0, PR.mem_of_smem m1 h1, PR.mem_of_smem m2 h2,
     PR.mem_of_smem m3 h3, PR.mem_of_smem m4 h4, PR.mem_of_smem m5 h5⟩
 
-lemma isOpen_Rsmem (f : PS → ℝ) (hf : Continuous f) (R : Row) :
-    IsOpen {x : PS | Row.smem (f x) R w} :=
+lemma isOpen_Rsmem {X : Type*} [TopologicalSpace X] (f : X → ℝ) (hf : Continuous f)
+    (R : Row) : IsOpen {x : X | Row.smem (f x) R w} :=
   (isOpen_lt continuous_const hf).inter (isOpen_lt hf continuous_const)
 
-lemma isOpen_PRsmem (g : PS → ℂ) (hg : Continuous g) (p : PR) :
-    IsOpen {x : PS | PR.smem (g x) p w} :=
+lemma isOpen_PRsmem {X : Type*} [TopologicalSpace X] (g : X → ℂ) (hg : Continuous g)
+    (p : PR) : IsOpen {x : X | PR.smem (g x) p w} :=
   (isOpen_Rsmem _ (Complex.continuous_re.comp hg) p.x).inter
     (isOpen_Rsmem _ (Complex.continuous_im.comp hg) p.y)
 
-lemma isOpen_SMs (y : PS) (N : SM) : IsOpen {x : PS | SMs x y N w} := by
-  have c1 : ∀ i : Fin 3, Continuous fun x : PS => x.1 i - y.1 i := fun i =>
-    ((continuous_apply i).comp continuous_fst).sub continuous_const
-  have c2 : ∀ i : Fin 3, Continuous fun x : PS => x.2 i - y.2 i := fun i =>
-    ((continuous_apply i).comp continuous_snd).sub continuous_const
+lemma isOpen_SMs (N : SM) : IsOpen {p : PS × PS | SMs p.1 p.2 N w} := by
+  have c1 : ∀ i : Fin 3, Continuous fun p : PS × PS => p.1.1 i - p.2.1 i := fun i =>
+    ((continuous_apply i).comp (continuous_fst.comp continuous_fst)).sub
+      ((continuous_apply i).comp (continuous_fst.comp continuous_snd))
+  have c2 : ∀ i : Fin 3, Continuous fun p : PS × PS => p.1.2 i - p.2.2 i := fun i =>
+    ((continuous_apply i).comp (continuous_snd.comp continuous_fst)).sub
+      ((continuous_apply i).comp (continuous_snd.comp continuous_snd))
   exact (isOpen_PRsmem _ (c1 0) _).inter ((isOpen_PRsmem _ (c1 1) _).inter
     ((isOpen_PRsmem _ (c1 2) _).inter ((isOpen_PRsmem _ (c2 0) _).inter
     ((isOpen_PRsmem _ (c2 1) _).inter (isOpen_PRsmem _ (c2 2) _)))))

@@ -69,8 +69,11 @@ lemma accel_lip {ρ : ℝ} (hρ : 0 < ρ) {q q' : Fin 3 → ℂ} (hq : Sep ρ q)
   norm_num
   apply le_of_eq; ring
 
-/-- the first-order Newton field on positions × velocities -/
-noncomputable def F (p : (Fin 3 → ℂ) × (Fin 3 → ℂ)) : (Fin 3 → ℂ) × (Fin 3 → ℂ) := (p.2, accel p.1)
+/-- Positions and velocities of three bodies. -/
+abbrev PS := (Fin 3 → ℂ) × (Fin 3 → ℂ)
+
+/-- The first-order Newton field on positions and velocities. -/
+noncomputable def F (p : PS) : PS := (p.2, accel p.1)
 
 lemma F_lip {ρ : ℝ} (hρ : 0 < ρ) :
     LipschitzOnWith (Real.toNNReal (max 1 (8 / ρ ^ 3))) F {p | Sep ρ p.1} := by
@@ -95,8 +98,8 @@ def IsSolAt (y : ℝ → Fin 3 → ℂ) (t : ℝ) : Prop :=
   (∀ i j, i ≠ j → y t i ≠ y t j) ∧ (∀ i, ContDiffAt ℝ 2 (fun s => y s i) t) ∧
     (∀ i, deriv (deriv fun s => y s i) t = accel (y t) i)
 
-/-- position and velocity -/
-noncomputable def lift (y : ℝ → Fin 3 → ℂ) (t : ℝ) : (Fin 3 → ℂ) × (Fin 3 → ℂ) :=
+/-- The position and velocity of a trajectory at time `t`. -/
+noncomputable def lift (y : ℝ → Fin 3 → ℂ) (t : ℝ) : PS :=
   (y t, fun i => deriv (fun s => y s i) t)
 
 lemma hasDerivAt_lift {y : ℝ → Fin 3 → ℂ} {t : ℝ} (h : IsSolAt y t) :

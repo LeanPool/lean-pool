@@ -164,7 +164,7 @@ lemma dvel {t : ℝ} (ht : t ∈ Ioo a b) (i : Fin 3) :
 lemma dposv {t : ℝ} (ht : t ∈ Ioo a b) :
     HasDerivAt (fun s => (α s).1) ((α t).2) t := (hα t ht).fst
 
-theorem apriori {t h : ℝ} (_hh : 0 < h) (hab : Icc t (t + h) ⊆ Ioo a b) {d : HD} (hd : HDok d h)
+theorem apriori {t h : ℝ} (hab : Icc t (t + h) ⊆ Ioo a b) {d : HD} (hd : HDok d h)
     {X B : St} (hB : findBox 30 d.h0 X (X.map (fun p => p.infl (2 ^ 40))) = some B)
     (hx : St.mem (α t) X) : ∀ s ∈ Icc 0 h, St.smem (α (t + s)) B := by
   obtain ⟨hok, hin, hpic⟩ := findBox_spec hB
@@ -180,20 +180,15 @@ theorem apriori {t h : ℝ} (_hh : 0 < h) (hab : Icc t (t + h) ⊆ Ioo a b) {d :
   have hmB : ∀ r ∈ Ioo 0 s, St.mem (α (t + r)) B := fun r hr => St.mem_of_smem (hprev r hr)
   have hdom' : ∀ r ∈ Icc 0 s, t + r ∈ Ioo a b := fun r hr => hdom r ⟨hr.1, hr.2.trans hs.2⟩
   have hsH := hd.h0 s ⟨hs.1.le, hs.2⟩
-  have P : ∀ i, (∀ r ∈ Ioo 0 s, P2.mem ((α (t + r)).2 i) (B.v0)) ∨ True := fun _ => Or.inr trivial
   have pos : ∀ i : Fin 3, ∀ r ∈ Icc 0 s,
       HasDerivAt (fun u => (α (t + u)).1 i) ((α (t + r)).2 i) r := fun i r hr =>
     (dpos hα (hdom' r hr) i).comp_const_add t r
-  have vel : ∀ i : Fin 3, ∀ r ∈ Ioo 0 s,
-      HasDerivAt (fun u => (α (t + u)).2 i) (accel (α (t + r)).1 i) r := fun i r hr => by
-    have := (dvel hα (hdom' r (Ioo_subset_Icc_self hr)) i).comp_const_add t r
-    rwa [accelR_eq (hsep r hr) (by norm_num)] at this
-  have vel' : ∀ i : Fin 3, ∀ r ∈ Icc 0 s,
+  have vel : ∀ i : Fin 3, ∀ r ∈ Icc 0 s,
       HasDerivAt (fun u => (α (t + u)).2 i) (accelR (1/2) (α (t + r)).1 i) r := fun i r hr =>
     (dvel hα (hdom' r hr) i).comp_const_add t r
   -- velocities: derivative values in acc(B) on the open interval
   have va : ∀ i : Fin 3, ∀ r ∈ Ioo 0 s, accelR (1/2) (α (t + r)).1 i = accel (α (t + r)).1 i :=
-    fun i r hr => by rw [accelR_eq (hsep r hr) (by norm_num)]
+    fun i r hr => by rw [accelR_eq (hsep r hr)]
   have m : St.mem (α (t + s)) (picard d.h0 X B) := by
     obtain ⟨x0, x1, x2, x3, x4, x5⟩ := hx
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -203,11 +198,11 @@ theorem apriori {t h : ℝ} (_hh : 0 < h) (hab : Icc t (t + h) ⊆ Ioo a b) {d :
         (fun r hr => (hmB r hr).2.2.2.2.1) hsH
     · exact p2_mvt (z := fun u => (α (t + u)).1 2) hs.1 (pos 2) (by simpa using x2)
         (fun r hr => (hmB r hr).2.2.2.2.2) hsH
-    · exact p2_mvt (z := fun u => (α (t + u)).2 0) hs.1 (vel' 0) (by simpa using x3)
+    · exact p2_mvt (z := fun u => (α (t + u)).2 0) hs.1 (vel 0) (by simpa using x3)
         (fun r hr => by rw [va 0 r hr]; exact (acc_mem (hmB r hr) hok).1) hsH
-    · exact p2_mvt (z := fun u => (α (t + u)).2 1) hs.1 (vel' 1) (by simpa using x4)
+    · exact p2_mvt (z := fun u => (α (t + u)).2 1) hs.1 (vel 1) (by simpa using x4)
         (fun r hr => by rw [va 1 r hr]; exact (acc_mem (hmB r hr) hok).2.1) hsH
-    · exact p2_mvt (z := fun u => (α (t + u)).2 2) hs.1 (vel' 2) (by simpa using x5)
+    · exact p2_mvt (z := fun u => (α (t + u)).2 2) hs.1 (vel 2) (by simpa using x5)
         (fun r hr => by rw [va 2 r hr]; exact (acc_mem (hmB r hr) hok).2.2) hsH
   exact St.smem_of_inside hpic m
 
@@ -226,7 +221,7 @@ theorem step_sound {t h : ℝ} (hh : 0 < h) (hab : Icc t (t + h) ⊆ Ioo a b) {d
     obtain ⟨hokX, hchk⟩ := hc
     have hokB := (findBox_spec hB).1
     have hin : ∀ s ∈ Icc 0 h, St.mem (α (t + s)) B' := fun s hs =>
-      St.mem_of_smem (apriori hα hh hab hd hB hx s hs)
+      St.mem_of_smem (apriori hα hab hd hB hx s hs)
     refine ⟨hchk, hokB, hin, ?_⟩
     have hdom : ∀ s ∈ Icc 0 h, t + s ∈ Ioo a b := fun s hs =>
       hab ⟨by linarith [hs.1], by linarith [hs.2]⟩
@@ -237,7 +232,7 @@ theorem step_sound {t h : ℝ} (hh : 0 < h) (hab : Icc t (t + h) ⊆ Ioo a b) {d
     have vel : ∀ i : Fin 3, ∀ r ∈ Icc 0 h,
         HasDerivAt (fun u => (α (t + u)).2 i) (accel (α (t + r)).1 i) r := fun i r hr => by
       have := (dvel hα (hdom r hr) i).comp_const_add t r
-      rwa [accelR_eq (hsep r hr) (by norm_num)] at this
+      rwa [accelR_eq (hsep r hr)] at this
     have jrk : ∀ i : Fin 3, ∀ r ∈ Icc 0 h,
         HasDerivAt (fun u => accel (α (t + u)).1 i) (jerk (α (t + r)).1 (α (t + r)).2 i) r :=
       fun i r hr => by
@@ -251,7 +246,6 @@ theorem step_sound {t h : ℝ} (hh : 0 < h) (hab : Icc t (t + h) ⊆ Ioo a b) {d
     have hJ := fun r (hr : r ∈ Ioo 0 h) => jrk_mem (hin r (Ioo_subset_Icc_self hr)) hokB
     have hA := acc_mem hx hokX
     obtain ⟨x0, x1, x2, x3, x4, x5⟩ := hx
-    have e0 : ∀ i, (α (t + 0)).1 i = (α t).1 i := fun i => by simp
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact p2_taylor3 (z := fun u => (α (t + u)).1 0) hh (pos 0) (vel 0) (jrk 0)
         (fun r hr => (hJ r hr).1) (by simpa using x0) (by simpa using x3) (by simpa using hA.1)

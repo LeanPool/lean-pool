@@ -6,6 +6,7 @@ Authors: Xuanji
 module
 
 public import LeanPool.FigureEight.Convex.SupportLines
+import LeanPool.FigureEight.Soundness.ForceDerivative
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -42,8 +43,8 @@ lemma polar (H : LobeHyp x v a L) {s1 s2 : ℝ} (h1 : s1 ∈ Ioo 0 L) (h2 : s2 �
   have hσ : ∀ t ∈ Ioo 0 L, HasDerivAt σ (((v t).im * (x t).re - (x t).im * (v t).re) / (x t).re ^ 2)
       t := by
     intro t ht
-    exact (hasDerivAt_im' (H.dx t (Ioo_subset_Icc_self ht))).div
-      (hasDerivAt_re' (H.dx t (Ioo_subset_Icc_self ht))) (H.re t ht).ne'
+    exact (Figure8.hasDerivAt_im (H.dx t (Ioo_subset_Icc_self ht))).div
+      (Figure8.hasDerivAt_re (H.dx t (Ioo_subset_Icc_self ht))) (H.re t ht).ne'
   have hanti : StrictAntiOn σ (Ioo 0 L) := by
     apply strictAntiOn_of_deriv_neg (convex_Ioo 0 L)
     · exact fun t ht => (hσ t ht).continuousAt.continuousWithinAt
@@ -160,11 +161,11 @@ lemma combo_mem {K : Set ℂ} (hK : Convex ℝ K) (h0 : (0 : ℂ) ∈ K) {X B : 
   have hne : (α : ℂ) + β ≠ 0 := by exact_mod_cast e.ne'
   field_simp
 
-lemma mem_hull (_H : LobeHyp x v a L) {s : ℝ} (hs : s ∈ Icc 0 L) : x s ∈ Kl x L :=
+lemma mem_hull {s : ℝ} (hs : s ∈ Icc 0 L) : x s ∈ Kl x L :=
   subset_convexHull ℝ _ ⟨s, hs, rfl⟩
 
 lemma zero_mem_hull (H : LobeHyp x v a L) : (0 : ℂ) ∈ Kl x L := by
-  have := mem_hull H ⟨le_rfl, H.hL.le⟩; rwa [H.x0] at this
+  have := mem_hull (x := x) ⟨le_rfl, H.hL.le⟩; rwa [H.x0] at this
 
 /-- points strictly inside a ray are interior -/
 lemma interior_ray (H : LobeHyp x v a L) {t r : ℝ} (ht : t ∈ Ioo 0 L) (hr0 : 0 < r) (hr1 : r < 1) :
@@ -174,9 +175,9 @@ lemma interior_ray (H : LobeHyp x v a L) {t r : ℝ} (ht : t ∈ Ioo 0 L) (hr0 :
   set X := x t
   set B := x ((t + L) / 2)
   set C := x (t / 2)
-  have hXK : X ∈ Kl x L := mem_hull H (Ioo_subset_Icc_self ht)
-  have hBK : B ∈ Kl x L := mem_hull H ⟨by linarith [ht.1, ht.2], by linarith [ht.1, ht.2]⟩
-  have hCK : C ∈ Kl x L := mem_hull H ⟨by linarith [ht.1, ht.2], by linarith [ht.1, ht.2]⟩
+  have hXK : X ∈ Kl x L := mem_hull (Ioo_subset_Icc_self ht)
+  have hBK : B ∈ Kl x L := mem_hull ⟨by linarith [ht.1, ht.2], by linarith [ht.1, ht.2]⟩
+  have hCK : C ∈ Kl x L := mem_hull ⟨by linarith [ht.1, ht.2], by linarith [ht.1, ht.2]⟩
   have cB : cr X B < 0 := polar H ht ⟨by linarith [ht.1, ht.2],
       by linarith [ht.1, ht.2]⟩ (by linarith [ht.1, ht.2])
   have cC : 0 < cr X C := by
@@ -235,7 +236,8 @@ lemma hull_closed (H : LobeHyp x v a L) : IsClosed (Kl x L) := by
       obtain ⟨t, ht, r, hr0, hr1, rfl⟩ := ray H hw hne
       exact ⟨(r, t), ⟨⟨hr0.le, hr1⟩, Ioo_subset_Icc_self ht⟩, rfl⟩
     · rintro ⟨⟨r, t⟩, ⟨hr, ht⟩, rfl⟩
-      have := combo_mem (convex_convexHull ℝ _) (zero_mem_hull H) (mem_hull H ht) (mem_hull H ht)
+      have hx := mem_hull (x := x) ht
+      have := combo_mem (convex_convexHull ℝ _) (zero_mem_hull H) hx hx
         hr.1 le_rfl (by linarith [hr.2])
       simp only [ofReal_zero, zero_mul, add_zero] at this
       exact this
@@ -277,6 +279,6 @@ theorem lobe_convex (H : LobeHyp x v a L) :
     · exact ⟨t, Ioo_subset_Icc_self ht, by rw [e]; simp⟩
     · exact absurd (interior_ray H ht hr0 e) hni
   · rintro ⟨t, ht, rfl⟩
-    exact ⟨mem_hull H ht, not_interior H ht⟩
+    exact ⟨mem_hull ht, not_interior H ht⟩
 
 end Fig8Cvx

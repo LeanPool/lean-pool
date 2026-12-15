@@ -79,8 +79,7 @@ lemma force_mem {z : ℂ} {d : P2} (hz : P2.mem z d) (h : pairOK d = true) :
 
 lemma jforce_mem {z w : ℂ} {d e : P2} (hz : P2.mem z d) (hw : P2.mem w e) (h : pairOK d = true) :
     P2.mem (Figure8.jf z w) (jforce d e) := by
-  obtain ⟨hn, h3, h2⟩ := pairOK_spec hz h
-  have hzn : 0 < ‖z‖ := by linarith
+  obtain ⟨-, h3, h2⟩ := pairOK_spec hz h
   have hri := IV.inv_mem (r3_mem hz) h3
   have hr2i := IV.inv_mem (r2_mem hz) h2
   have hde := IV.add_mem (IV.mul_mem hz.1 hw.1) (IV.mul_mem hz.2 hw.2)

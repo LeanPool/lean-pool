@@ -95,7 +95,7 @@ lemma phiR_bound {ρ : ℝ} (hρ : 0 < ρ) (d : ℂ) : ‖phiR ρ d‖ ≤ 1 / �
 /-- regularized acceleration -/
 noncomputable def accelR (ρ : ℝ) (q : Fin 3 → ℂ) (i : Fin 3) : ℂ := ∑ j, phiR ρ (q j - q i)
 
-lemma accelR_eq {ρ : ℝ} {q : Fin 3 → ℂ} (h : Sep ρ q) (_hρ : 0 < ρ) : accelR ρ q = accel q := by
+lemma accelR_eq {ρ : ℝ} {q : Fin 3 → ℂ} (h : Sep ρ q) : accelR ρ q = accel q := by
   funext i
   rw [accel_eq_sum]
   unfold accelR
@@ -138,9 +138,6 @@ lemma accelR_bound {ρ : ℝ} (hρ : 0 < ρ) (q : Fin 3 → ℂ) : ‖accelR ρ 
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   apply le_of_eq; push_cast; ring
 
-
-/-- Positions and velocities of three bodies. -/
-abbrev PS := (Fin 3 → ℂ) × (Fin 3 → ℂ)
 
 /-- regularized first-order field -/
 noncomputable def FR (ρ : ℝ) (p : PS) : PS := (p.2, accelR ρ p.1)
@@ -241,6 +238,6 @@ theorem isSolAt_of_R {ρ : ℝ} (hρ : 0 < ρ) {a b : ℝ} {α : ℝ → PS}
     linarith
   · have he : deriv (fun s => (α s).1 i) =ᶠ[𝓝 t] fun s => (α s).2 i :=
       Filter.eventually_of_mem (hI.mem_nhds ht) fun s hs' => (hy i s hs').deriv
-    rw [he.deriv_eq, (hw i t ht).deriv, accelR_eq hs hρ]
+    rw [he.deriv_eq, (hw i t ht).deriv, accelR_eq hs]
 
 end Figure8

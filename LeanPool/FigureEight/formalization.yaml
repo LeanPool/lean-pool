@@ -2,9 +2,9 @@
 version: v0.4
 project:
   name: The figure-eight choreography of the three-body problem
-  description: Proves the Chenciner–Montgomery theorem that three equal masses in
-    the plane admit a figure-eight choreography, with the figure-eight specified by
-    its symmetries, a right lobe in the right half-plane and a simple loop. The proof
+  description: Constructs a figure-eight choreography of three equal masses in
+    the plane at a positive period, with the figure-eight specified by its symmetries,
+    a right lobe in the right half-plane and a simple loop. The proof
     is computer-assisted and checked entirely by the Lean kernel. Symmetric shooting
     from the Euler configuration reduces existence to a zero of a four-dimensional
     map. Integer fixed-point interval arithmetic with a validated Taylor integrator
@@ -26,6 +26,14 @@ sources:
     masses
   relationship: formalizes
   id: https://doi.org/10.2307/2661357
+  note: Section 2 proves existence for a prescribed period and states zero center of mass
+    and zero angular momentum explicitly. The Lean result gives existence at some positive
+    period by shooting.
+- title: Convexity of the figure eight solution to the three-body problem
+  relationship: other
+  id: https://msp.org/pjm/2005/219-2/pjm-v219-n2-p05-p.pdf
+  note: Theorem 1 proves convexity for the variational orbit. Lean proves convexity for the
+    orbit constructed by shooting.
 related_formalizations:
 - name: ldct/choreography
   id: https://github.com/ldct/choreography/tree/e45bb65

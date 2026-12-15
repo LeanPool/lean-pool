@@ -6,10 +6,11 @@ Authors: Xuanji
 module
 
 public import LeanPool.FigureEight.Convex.TangentAngle
+public import LeanPool.FigureEight.Symmetry.Lobe
 public import LeanPool.FigureEight.Symmetry.Shape
 import LeanPool.FigureEight.Convex.Frontier
 import LeanPool.FigureEight.Symmetry.Extension
-import LeanPool.FigureEight.Symmetry.Lobe
+import LeanPool.FigureEight.Symmetry.Transforms
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.Deriv.Star
@@ -34,51 +35,25 @@ namespace Figure8
 
 variable {τ ε : ℝ} {y : ℝ → Fin 3 → ℂ}
 
-/-- Positions and velocities of three bodies. -/
-abbrev St3 := (Fin 3 → ℂ) × (Fin 3 → ℂ)
-
-/-- curvature (cross product of velocity and acceleration) of body `i` -/
-noncomputable def κ (P : St3) (i : Fin 3) : ℝ := cr (P.2 i) (accel P.1 i)
-
-/-- shift by `2τ` -/
-noncomputable def TA (P : St3) : St3 :=
-  (fun k => -conj (P.1 (rot.symm k)), fun k => -conj (P.2 (rot.symm k)))
-/-- reflection about `τ` -/
-noncomputable def TR (P : St3) : St3 :=
-  (fun k => conj (P.1 (sw01 k)), fun k => -conj (P.2 (sw01 k)))
+/-- Curvature (cross product of velocity and acceleration) of body `i`. -/
+noncomputable def κ (P : PS) (i : Fin 3) : ℝ := cr (P.2 i) (accel P.1 i)
 
 lemma accel_c (q : Fin 3 → ℂ) (σ : Equiv.Perm (Fin 3)) (i : Fin 3) :
     accel (fun k => conj (q (σ k))) i = conj (accel q (σ i)) := by
-  rw [accel_eq_sum, accel_eq_sum]
-  have : ∀ j, (conj (q (σ j)) - conj (q (σ i))) / ((‖conj (q (σ j)) - conj (q (σ i))‖ ^ 3 : ℝ) : ℂ)
-      =
-      conj ((q (σ j) - q (σ i)) / ((‖q (σ j) - q (σ i)‖ ^ 3 : ℝ) : ℂ)) := by
-    intro j; rw [← map_sub, Complex.norm_conj, map_div₀, Complex.conj_ofReal]
-  simp_rw [this, ← map_sum]
-  congr 1
-  exact Equiv.sum_comp σ (fun j => (q j - q (σ i)) / ((‖q j - q (σ i)‖ ^ 3 : ℝ) : ℂ))
+  simpa only [accel_perm] using accel_conj (fun k => q (σ k)) i
 
 lemma accel_nc (q : Fin 3 → ℂ) (σ : Equiv.Perm (Fin 3)) (i : Fin 3) :
     accel (fun k => -conj (q (σ k))) i = -conj (accel q (σ i)) := by
-  rw [accel_eq_sum, accel_eq_sum]
-  have : ∀ j, (-conj (q (σ j)) - -conj (q (σ i))) / ((‖-conj (q (σ j)) - -conj (q (σ i))‖ ^ 3 : ℝ) :
-      ℂ) =
-      -conj ((q (σ j) - q (σ i)) / ((‖q (σ j) - q (σ i)‖ ^ 3 : ℝ) : ℂ)) := by
-    intro j
-    rw [show -conj (q (σ j)) - -conj (q (σ i)) = -conj (q (σ j) - q (σ i)) by rw [map_sub]; ring,
-      norm_neg, Complex.norm_conj, neg_div, map_div₀, Complex.conj_ofReal]
-  simp_rw [this, Finset.sum_neg_distrib, ← map_sum]
-  congr 2
-  exact Equiv.sum_comp σ (fun j => (q j - q (σ i)) / ((‖q j - q (σ i)‖ ^ 3 : ℝ) : ℂ))
+  simpa only [accel_c] using accel_neg (fun k => conj (q (σ k))) i
 
-lemma κ_TA (P : St3) (i : Fin 3) : κ (TA P) i = -κ P (rot.symm i) := by
+lemma κ_TA (P : PS) (i : Fin 3) : κ (TA P) i = -κ P (rot.symm i) := by
   unfold κ TA
   simp only
   rw [accel_nc]
   simp only [cr_eq, Complex.neg_re, Complex.neg_im, Complex.conj_re, Complex.conj_im]
   ring
 
-lemma κ_TR (P : St3) (i : Fin 3) : κ (TR P) i = κ P (sw01 i) := by
+lemma κ_TR (P : PS) (i : Fin 3) : κ (TR P) i = κ P (sw01 i) := by
   unfold κ TR
   simp only
   rw [accel_c]
@@ -110,52 +85,34 @@ lemma lobe_curv_slit (h : ArcData τ ε y) (hc : CurvData τ y) {t : ℝ} (ht : 
     (t ∈ Ioo 0 (6 * τ) → κ (lift (Qf τ y) t) 0 < 0) ∧
       Complex.I * (lift (Qf τ y) t).2 0 ∈ Complex.slitPlane := by
   have hτ := h.tau_pos
-  have hy := lift_Q_y h
-  have hr : ∀ s ∈ Icc 0 τ, lift (Qf τ y) (2 * τ - s) = TR (lift y s) := lift_Q_refl h
-  have hadd : ∀ t, lift (Qf τ y) (t + 2 * τ) = TA (lift (Qf τ y) t) := lift_Q_add h
-  have vTA : ∀ P : St3, (TA P).2 0 = -conj (P.2 2) := fun P => rfl
-  have vTR : ∀ P : St3, (TR P).2 0 = -conj (P.2 1) := fun P => rfl
-  have vTA2 : ∀ P : St3, (TA P).2 2 = -conj (P.2 1) := fun P => rfl
-  have vTA1 : ∀ P : St3, (TA P).2 1 = -conj (P.2 0) := fun P => rfl
-  have vTR2 : ∀ P : St3, (TR P).2 2 = -conj (P.2 2) := fun P => rfl
-  have vTR1 : ∀ P : St3, (TR P).2 1 = -conj (P.2 0) := fun P => rfl
   rcases le_or_gt t τ with h1 | h1
-  · rw [hy t ⟨ht.1, h1⟩]
+  · rw [lift_Q_y h t ⟨ht.1, h1⟩]
     exact ⟨fun ht' => hc.c0 t ⟨ht'.1, h1⟩, slit_of (Or.inl (hc.d0 t ⟨ht.1, h1⟩).ne')⟩
   rcases le_or_gt t (2 * τ) with h2 | h2
   · have hs : 2 * τ - t ∈ Icc 0 τ := ⟨by linarith, by linarith⟩
-    have e := hr _ hs
-    rw [show 2 * τ - (2 * τ - t) = t by ring] at e
-    rw [e, κ_TR, vTR, slit_nc]
+    rw [lift_Q_lobe_reflected h hs, κ_TR]
+    simp only [TR, sw01_0, slit_nc]
     exact ⟨fun _ => hc.c1 _ hs, slit_of (Or.inl (hc.d1 _ hs).ne)⟩
   rcases le_or_gt t (3 * τ) with h3 | h3
   · have hs : t - 2 * τ ∈ Icc 0 τ := ⟨by linarith, by linarith⟩
-    have e := hadd (t - 2 * τ)
-    rw [sub_add_cancel] at e
-    rw [e, hy _ hs, κ_TA, vTA, slit_nc]
-    exact ⟨fun _ => by simp only [rots_0]; linarith [hc.c2 _ hs], slit_of (Or.inr (hc.d2 _ hs))⟩
+    rw [lift_Q_lobe_shifted h hs, κ_TA]
+    simp only [TA, rots_0, slit_nc]
+    exact ⟨fun _ => neg_lt_zero.mpr (hc.c2 _ hs), slit_of (Or.inr (hc.d2 _ hs))⟩
   rcases le_or_gt t (4 * τ) with h4 | h4
   · have hs : 4 * τ - t ∈ Icc 0 τ := ⟨by linarith, by linarith⟩
-    have e := hadd (2 * τ - (4 * τ - t))
-    rw [show 2 * τ - (4 * τ - t) + 2 * τ = t by ring] at e
-    rw [e, hr _ hs, κ_TA, κ_TR, vTA, vTR2, slit_nc, slit_nc]
-    exact ⟨fun _ => by simp only [rots_0, sw01_2]; linarith [hc.c2 _ hs],
-        slit_of (Or.inr (hc.d2 _ hs))⟩
+    rw [lift_Q_lobe_shifted_reflected h hs, κ_TA, κ_TR]
+    simp only [TA, TR, rots_0, sw01_2, slit_nc]
+    exact ⟨fun _ => neg_lt_zero.mpr (hc.c2 _ hs), slit_of (Or.inr (hc.d2 _ hs))⟩
   rcases le_or_gt t (5 * τ) with h5 | h5
   · have hs : t - 4 * τ ∈ Icc 0 τ := ⟨by linarith, by linarith⟩
-    have e := hadd (t - 4 * τ + 2 * τ)
-    rw [show t - 4 * τ + 2 * τ + 2 * τ = t by ring, hadd (t - 4 * τ), hy _ hs] at e
-    rw [e, κ_TA, κ_TA, vTA, vTA2, slit_nc, slit_nc]
-    exact ⟨fun _ => by simp only [rots_0, rots_2, neg_neg]; exact hc.c1 _ hs,
-      slit_of (Or.inl (hc.d1 _ hs).ne)⟩
-  · have hs' : 6 * τ - t ∈ Icc 0 τ := ⟨by linarith [ht.2], by linarith⟩
-    have e := hadd (2 * τ - (6 * τ - t) + 2 * τ)
-    rw [show 2 * τ - (6 * τ - t) + 2 * τ + 2 * τ = t by ring, hadd (2 * τ - (6 * τ - t)),
-      hr _ hs'] at e
-    rw [e, κ_TA, κ_TA, κ_TR, vTA, vTA2, vTR1, slit_nc, slit_nc, slit_nc]
-    refine ⟨fun ht' => ?_, slit_of (Or.inl (hc.d0 _ hs').ne')⟩
-    simp only [rots_0, rots_2, sw01_1, neg_neg]
-    exact hc.c0 _ ⟨by linarith [ht'.2], by linarith⟩
+    rw [lift_Q_lobe_twice_shifted h hs, κ_TA, κ_TA]
+    simp only [TA, rots_0, rots_2, neg_neg, slit_nc]
+    exact ⟨fun _ => hc.c1 _ hs, slit_of (Or.inl (hc.d1 _ hs).ne)⟩
+  · have hs : 6 * τ - t ∈ Icc 0 τ := ⟨by linarith [ht.2], by linarith⟩
+    rw [lift_Q_lobe_twice_shifted_reflected h hs, κ_TA, κ_TA, κ_TR]
+    simp only [TA, TR, rots_0, rots_2, sw01_1, neg_neg, slit_nc]
+    exact ⟨fun ht' => hc.c0 _ ⟨by linarith [ht'.2], by linarith⟩,
+      slit_of (Or.inl (hc.d0 _ hs).ne')⟩
 
 /-- **Convex lobes from arc data.** -/
 theorem convex_of_arc (h : ArcData τ ε y) (hl : LobeData τ y) (hc : CurvData τ y)

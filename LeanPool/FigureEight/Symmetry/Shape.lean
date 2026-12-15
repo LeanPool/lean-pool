@@ -6,6 +6,7 @@ Authors: Xuanji
 module
 
 public import LeanPool.FigureEight.Symmetry.Arc
+import LeanPool.FigureEight.Soundness.ForceDerivative
 import LeanPool.FigureEight.Symmetry.Extension
 import LeanPool.FigureEight.Symmetry.Lobe
 import Mathlib.Algebra.Order.Star.Real
@@ -48,8 +49,6 @@ lemma lobe_point (h : ArcData τ ε y) (hl : LobeData τ y) {t : ℝ} (ht : t �
         := by
   have hτ := h.tau_pos
   have hy := lift_Q_y h
-  have hr := lift_Q_refl h
-  have hadd := lift_Q_add h
   -- shorthand for y-data
   have ly : ∀ s k, (lift y s).1 k = y s k := fun _ _ => rfl
   have ly' : ∀ s k, (lift y s).2 k = deriv (fun u => y u k) s := fun _ _ => rfl
@@ -60,10 +59,8 @@ lemma lobe_point (h : ArcData τ ε y) (hl : LobeData τ y) {t : ℝ} (ht : t �
   rcases le_or_gt t (2 * τ) with h2 | h2
   · -- [τ, 2τ]
     have hs : 2 * τ - t ∈ Icc 0 τ := ⟨by linarith, by linarith⟩
-    have e := hr _ hs
-    rw [show 2 * τ - (2 * τ - t) = t by ring] at e
-    rw [e]
-    simp only [ly, ly', sw01_0]
+    rw [lift_Q_lobe_reflected h hs]
+    simp only [TR, ly, ly', sw01_0]
     have a := hl.s1 _ hs
     have b := hl.a1 _ hs
     refine ⟨by simpa using a, ?_⟩
@@ -73,10 +70,8 @@ lemma lobe_point (h : ArcData τ ε y) (hl : LobeData τ y) {t : ℝ} (ht : t �
   rcases le_or_gt t (3 * τ) with h3 | h3
   · -- [2τ, 3τ]: t = s + 2τ
     have hs : t - 2 * τ ∈ Icc 0 τ := ⟨by linarith, by linarith⟩
-    have e := hadd (t - 2 * τ)
-    rw [sub_add_cancel] at e
-    rw [e, hy _ hs]
-    simp only [ly, ly', rots_0]
+    rw [lift_Q_lobe_shifted h hs]
+    simp only [TA, ly, ly', rots_0]
     have a := hl.s2 _ hs
     have b := hl.a2 _ hs
     refine ⟨by simp; linarith, ?_⟩
@@ -86,10 +81,8 @@ lemma lobe_point (h : ArcData τ ε y) (hl : LobeData τ y) {t : ℝ} (ht : t �
   rcases le_or_gt t (4 * τ) with h4 | h4
   · -- [3τ, 4τ]: t = (2τ - s) + 2τ
     have hs : 4 * τ - t ∈ Icc 0 τ := ⟨by linarith, by linarith⟩
-    have e := hadd (2 * τ - (4 * τ - t))
-    rw [show 2 * τ - (4 * τ - t) + 2 * τ = t by ring] at e
-    rw [e, hr _ hs]
-    simp only [ly, ly', rots_0, sw01_2]
+    rw [lift_Q_lobe_shifted_reflected h hs]
+    simp only [TA, TR, ly, ly', rots_0, sw01_2]
     have a := hl.s2 _ hs
     have b := hl.a2 _ hs
     refine ⟨by simp; linarith, ?_⟩
@@ -99,10 +92,8 @@ lemma lobe_point (h : ArcData τ ε y) (hl : LobeData τ y) {t : ℝ} (ht : t �
   rcases le_or_gt t (5 * τ) with h5 | h5
   · -- [4τ, 5τ]: t = (s + 2τ) + 2τ
     have hs : t - 4 * τ ∈ Icc 0 τ := ⟨by linarith, by linarith⟩
-    have e := hadd (t - 4 * τ + 2 * τ)
-    rw [show t - 4 * τ + 2 * τ + 2 * τ = t by ring, hadd (t - 4 * τ), hy _ hs] at e
-    rw [e]
-    simp only [ly, ly', rots_0, rots_2]
+    rw [lift_Q_lobe_twice_shifted h hs]
+    simp only [TA, ly, ly', rots_0, rots_2]
     have a := hl.s1 _ hs
     have b := hl.a1 _ hs
     refine ⟨by simpa using a, ?_⟩
@@ -112,11 +103,8 @@ lemma lobe_point (h : ArcData τ ε y) (hl : LobeData τ y) {t : ℝ} (ht : t �
   · -- (5τ, 6τ): t = ((2τ - s) + 2τ) + 2τ
     have hs : 6 * τ - t ∈ Ioc 0 τ := ⟨by linarith [ht.2], by linarith⟩
     have hs' : 6 * τ - t ∈ Icc 0 τ := ⟨hs.1.le, hs.2⟩
-    have e := hadd (2 * τ - (6 * τ - t) + 2 * τ)
-    rw [show 2 * τ - (6 * τ - t) + 2 * τ + 2 * τ = t by ring, hadd (2 * τ - (6 * τ - t)),
-      hr _ hs'] at e
-    rw [e]
-    simp only [ly, ly', rots_0, rots_2, sw01_1]
+    rw [lift_Q_lobe_twice_shifted_reflected h hs']
+    simp only [TA, TR, ly, ly', rots_0, rots_2, sw01_1]
     have a := hl.s0 _ hs
     have b := hl.a0 _ hs
     refine ⟨by simpa using a, ?_⟩
@@ -138,11 +126,7 @@ lemma injOn_of_angle {x : ℝ → ℂ} {a b : ℝ}
   have hσ : ∀ t ∈ Ioo a b, HasDerivAt σ
       (((deriv x t).im * (x t).re - (x t).im * (deriv x t).re) / (x t).re ^ 2) t := by
     intro t ht
-    have h1 : HasDerivAt (fun t => (x t).re) (deriv x t).re t := by
-      exact (Complex.reCLM.hasFDerivAt.comp_hasDerivAt t (hd t ht) :)
-    have h2 : HasDerivAt (fun t => (x t).im) (deriv x t).im t := by
-      exact (Complex.imCLM.hasFDerivAt.comp_hasDerivAt t (hd t ht) :)
-    exact h2.div h1 (hre t ht).ne'
+    exact (hasDerivAt_im (hd t ht)).div (hasDerivAt_re (hd t ht)) (hre t ht).ne'
   have hanti : StrictAntiOn σ (Ioo a b) := by
     apply strictAntiOn_of_deriv_neg (convex_Ioo a b)
     · exact fun t ht => (hσ t ht).continuousAt.continuousWithinAt

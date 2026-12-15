@@ -78,6 +78,7 @@ public import LeanPool.FigureEight.Certificate.Point.Run4Piece0
 public import LeanPool.FigureEight.Certificate.Point.Run4Piece1
 public import LeanPool.FigureEight.Certificate.Point.Run4Piece2
 public import LeanPool.FigureEight.Certificate.Point.Run4Piece3
+public import LeanPool.FigureEight.Certificate.Regenerate
 public import LeanPool.FigureEight.Certificate.Secant.Chunk0Piece0
 public import LeanPool.FigureEight.Certificate.Secant.Chunk0Piece1
 public import LeanPool.FigureEight.Certificate.Secant.Chunk0Piece2

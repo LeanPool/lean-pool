@@ -106,10 +106,16 @@ theorem norm_circ (r ω t : ℝ) (hr : 0 < r) : ‖circ r ω t‖ = r := by
   simp only [circ, norm_mul, Complex.norm_exp_ofReal_mul_I, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos hr, mul_one]
 
+end Figure8Sol
+
+namespace Figure8
+
+open Figure8Sol
+
 /-- **The Lagrange circle.** Three bodies equally spaced on a circle of radius `r`, turning at
 angular speed `ω = 2π / T` with `ω² r³ √3 = 1`, solve Newton's equations as a choreography.
 This checks the conventions of `accel` and `choreography`. -/
-theorem lagrange_circle_isSolution' (r T : ℝ) (hr : 0 < r) (hT : 0 < T)
+theorem lagrange_circle_isSolution (r T : ℝ) (hr : 0 < r) (hT : 0 < T)
     (hrel : r ^ 3 * (2 * Real.pi / T) ^ 2 * √3 = 1) :
     IsSolution (choreography 3 (circ r (2 * Real.pi / T)) T) := by
   set ω := 2 * Real.pi / T with hω
@@ -170,7 +176,7 @@ theorem lagrange_circle_isSolution' (r T : ℝ) (hr : 0 < r) (hT : 0 < T)
       linear_combination (-(3 * (√3 : ℂ) * (r : ℂ) ^ 3)⁻¹ * w) * hsum
 
 /-- The circle is not a figure-eight: it never passes through the origin. -/
-theorem circ_not_isFigureEight' (r ω T : ℝ) (hr : 0 < r) : ¬ IsFigureEight 3 (circ r ω) T := by
+theorem circ_not_isFigureEight (r ω T : ℝ) (hr : 0 < r) : ¬ IsFigureEight 3 (circ r ω) T := by
   intro h
   have h0 : circ r ω 0 = 0 := by
     have h1 := h.odd 0
@@ -180,20 +186,5 @@ theorem circ_not_isFigureEight' (r ω T : ℝ) (hr : 0 < r) : ¬ IsFigureEight 3
   have := norm_circ r ω 0 hr
   rw [h0, norm_zero] at this
   linarith
-
-end Figure8Sol
-
-namespace Figure8
-
-/-- Lagrange's equilateral solution: three equal masses on a circle of radius `r`, equally spaced
-and turning with period `T`, solve Newton's equations exactly when `r³ (2π/T)² √3 = 1`. -/
-theorem lagrange_circle_isSolution (r T : ℝ) (hr : 0 < r) (hT : 0 < T)
-    (hrel : r ^ 3 * (2 * Real.pi / T) ^ 2 * √3 = 1) :
-    IsSolution (choreography 3 (circ r (2 * Real.pi / T)) T) :=
-  Figure8Sol.lagrange_circle_isSolution' r T hr hT hrel
-
-/-- The circle choreography is not a figure-eight: it never passes through the origin. -/
-theorem circ_not_isFigureEight (r ω T : ℝ) (hr : 0 < r) : ¬ IsFigureEight 3 (circ r ω) T :=
-  Figure8Sol.circ_not_isFigureEight' r ω T hr
 
 end Figure8

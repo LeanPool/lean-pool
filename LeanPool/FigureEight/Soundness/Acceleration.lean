@@ -77,14 +77,14 @@ def St.mem (x : PS) (B : St) : Prop :=
   P2.mem (x.1 0) B.q0 ∧ P2.mem (x.1 1) B.q1 ∧ P2.mem (x.1 2) B.q2 ∧
   P2.mem (x.2 0) B.v0 ∧ P2.mem (x.2 1) B.v1 ∧ P2.mem (x.2 2) B.v2
 
-lemma okSt_spec {x : PS} {B : St} (_hx : St.mem x B) (h : okSt B = true) :
+lemma okSt_spec {B : St} (h : okSt B = true) :
     pairOK (B.q1.sub B.q0) = true ∧ pairOK (B.q2.sub B.q0) = true ∧ pairOK (B.q2.sub B.q1) = true :=
         by
   unfold okSt at h; simp only [Bool.and_eq_true] at h; exact ⟨h.1.1, h.1.2, h.2⟩
 
 lemma okSt_sep {x : PS} {B : St} (hx : St.mem x B) (h : okSt B = true) :
     ∀ i j, i ≠ j → 1 / 2 < ‖x.1 j - x.1 i‖ := by
-  obtain ⟨h1, h2, h3⟩ := okSt_spec hx h
+  obtain ⟨h1, h2, h3⟩ := okSt_spec h
   obtain ⟨m0, m1, m2, -⟩ := hx
   have a := (pairOK_spec (P2.sub_mem m1 m0) h1).1
   have b := (pairOK_spec (P2.sub_mem m2 m0) h2).1
@@ -101,7 +101,7 @@ lemma okSt_Sep {x : PS} {B : St} (hx : St.mem x B) (h : okSt B = true) : Sep (1 
 lemma acc_mem {x : PS} {B : St} (hx : St.mem x B) (h : okSt B = true) :
     P2.mem (accel x.1 0) (acc0 B) ∧ P2.mem (accel x.1 1) (acc1 B) ∧ P2.mem (accel x.1 2) (acc2 B) :=
         by
-  obtain ⟨h1, h2, h3⟩ := okSt_spec hx h
+  obtain ⟨h1, h2, h3⟩ := okSt_spec h
   obtain ⟨m0, m1, m2, -⟩ := hx
   have a := force_mem (P2.sub_mem m1 m0) h1
   have b := force_mem (P2.sub_mem m2 m0) h2
@@ -114,7 +114,7 @@ lemma acc_mem {x : PS} {B : St} (hx : St.mem x B) (h : okSt B = true) :
 lemma jrk_mem {x : PS} {B : St} (hx : St.mem x B) (h : okSt B = true) :
     P2.mem (jerk x.1 x.2 0) (jrk0 B) ∧ P2.mem (jerk x.1 x.2 1) (jrk1 B) ∧
       P2.mem (jerk x.1 x.2 2) (jrk2 B) := by
-  obtain ⟨h1, h2, h3⟩ := okSt_spec hx h
+  obtain ⟨h1, h2, h3⟩ := okSt_spec h
   obtain ⟨m0, m1, m2, n0, n1, n2⟩ := hx
   have a := jforce_mem (P2.sub_mem m1 m0) (P2.sub_mem n1 n0) h1
   have b := jforce_mem (P2.sub_mem m2 m0) (P2.sub_mem n2 n0) h2

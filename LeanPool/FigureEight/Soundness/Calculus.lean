@@ -113,18 +113,27 @@ lemma neg_derivs {f f1 : ℝ → ℝ} {h : ℝ} (d : ∀ s ∈ Icc 0 h, HasDeriv
     ∀ s ∈ Icc 0 h, HasDerivAt (fun s => -f s) ((fun s => -f1 s) s) s :=
   fun s hs => (d s hs).neg
 
+/-- A second-order Taylor remainder coefficient lies between bounds on the second derivative. -/
+lemma taylor2_exists {f f1 f2 : ℝ → ℝ} {h : ℝ} (hh : 0 < h)
+    (d0 : ∀ s ∈ Icc 0 h, HasDerivAt f (f1 s) s) (d1 : ∀ s ∈ Icc 0 h, HasDerivAt f1 (f2 s) s)
+    {L U : ℝ} (hb : ∀ s ∈ Ioo 0 h, L ≤ f2 s ∧ f2 s ≤ U) :
+    ∃ c, L ≤ c ∧ c ≤ U ∧ f h = f 0 + h * f1 0 + h ^ 2 / 2 * c := by
+  have hu := taylor2_le hh.le d0 d1 (K := U) fun s hs => (hb s hs).2
+  have hl := taylor2_le hh.le (neg_derivs d0) (neg_derivs d1) (K := -L)
+    fun s hs => by have := (hb s hs).1; simp; linarith
+  have hp : 0 < h ^ 2 / 2 := by positivity
+  refine ⟨(f h - f 0 - h * f1 0) / (h ^ 2 / 2), ?_, ?_, by field_simp; ring⟩
+  · rw [le_div_iff₀ hp]; simp at hl; nlinarith
+  · rw [div_le_iff₀ hp]; nlinarith
+
 /-- second-order Taylor with interval remainder -/
 lemma taylor2_mem {f f1 f2 : ℝ → ℝ} {h : ℝ} {J : IV} (hh : 0 < h)
     (d0 : ∀ s ∈ Icc 0 h, HasDerivAt f (f1 s) s) (d1 : ∀ s ∈ Icc 0 h, HasDerivAt f1 (f2 s) s)
     (hJ : ∀ s ∈ Ioo 0 h, IV.mem (f2 s) J) :
     ∃ c, IV.mem c J ∧ f h = f 0 + h * f1 0 + h ^ 2 / 2 * c := by
-  have hu := taylor2_le hh.le d0 d1 (K := toR J.hi) fun s hs => (hJ s hs).2
-  have hl := taylor2_le hh.le (neg_derivs d0) (neg_derivs d1) (K := -toR J.lo)
-    fun s hs => by have := (hJ s hs).1; simp; linarith
-  have hp : 0 < h ^ 2 / 2 := by positivity
-  refine ⟨(f h - f 0 - h * f1 0) / (h ^ 2 / 2), ⟨?_, ?_⟩, by field_simp; ring⟩
-  · rw [le_div_iff₀ hp]; simp at hl; nlinarith
-  · rw [div_le_iff₀ hp]; nlinarith
+  obtain ⟨c, hl, hu, heq⟩ :=
+    taylor2_exists hh d0 d1 (L := toR J.lo) (U := toR J.hi) hJ
+  exact ⟨c, ⟨hl, hu⟩, heq⟩
 
 lemma taylor3_mem {f f1 f2 f3 : ℝ → ℝ} {h : ℝ} {J : IV} (hh : 0 < h)
     (d0 : ∀ s ∈ Icc 0 h, HasDerivAt f (f1 s) s) (d1 : ∀ s ∈ Icc 0 h, HasDerivAt f1 (f2 s) s)

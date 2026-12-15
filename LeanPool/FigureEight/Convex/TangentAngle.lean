@@ -11,6 +11,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
+import LeanPool.FigureEight.Soundness.ForceDerivative
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
@@ -40,23 +41,15 @@ def cr (p q : ℂ) : ℝ := (conj p * q).im
 lemma cr_eq (p q : ℂ) : cr p q = p.re * q.im - p.im * q.re := by
   simp [cr, Complex.mul_im]; ring
 
-lemma hasDerivAt_re' {f : ℝ → ℂ} {f' : ℂ} {s : ℝ} (h : HasDerivAt f f' s) :
-    HasDerivAt (fun u => (f u).re) f'.re s :=
-  (Complex.reCLM.hasFDerivAt.comp_hasDerivAt s h :)
-
-lemma hasDerivAt_im' {f : ℝ → ℂ} {f' : ℂ} {s : ℝ} (h : HasDerivAt f f' s) :
-    HasDerivAt (fun u => (f u).im) f'.im s :=
-  (Complex.imCLM.hasFDerivAt.comp_hasDerivAt s h :)
-
 lemma hasDerivAt_cr {f : ℝ → ℂ} {f' : ℂ} {s : ℝ} (c : ℂ) (h : HasDerivAt f f' s) :
     HasDerivAt (fun u => cr c (f u)) (cr c f') s := by
-  have := ((hasDerivAt_im' h).const_mul c.re).sub ((hasDerivAt_re' h).const_mul c.im)
+  have := ((Figure8.hasDerivAt_im h).const_mul c.re).sub ((Figure8.hasDerivAt_re h).const_mul c.im)
   simp only [cr_eq]
   exact this
 
 lemma hasDerivAt_cr' {f : ℝ → ℂ} {f' : ℂ} {s : ℝ} (c : ℂ) (h : HasDerivAt f f' s) :
     HasDerivAt (fun u => cr (f u) c) (cr f' c) s := by
-  have := ((hasDerivAt_re' h).mul_const c.im).sub ((hasDerivAt_im' h).mul_const c.re)
+  have := ((Figure8.hasDerivAt_re h).mul_const c.im).sub ((Figure8.hasDerivAt_im h).mul_const c.re)
   simp only [cr_eq]
   exact this
 
@@ -104,7 +97,7 @@ lemma phi_anti (H : LobeHyp x v a L) : StrictAntiOn (φ v) (Icc 0 L) := by
     rw [interior_Icc] at hs
     have hs' : s ∈ Icc 0 L := Ioo_subset_Icc_self hs
     have hd := (((H.dv s hs').const_mul I).clog_real (H.slit s hs'))
-    have hd2 := hasDerivAt_im' hd
+    have hd2 := Figure8.hasDerivAt_im hd
     have e : (fun t => (log (I * v t)).im) = φ v := by funext t; simp [φ, log_im]
     rw [e] at hd2
     rw [hd2.deriv]

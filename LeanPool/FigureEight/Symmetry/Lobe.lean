@@ -5,8 +5,7 @@ Authors: Xuanji
 -/
 module
 
-public import LeanPool.FigureEight.Symmetry.Arc
-import LeanPool.FigureEight.Symmetry.Extension
+public import LeanPool.FigureEight.Symmetry.Extension
 import Mathlib.RingTheory.WittVector.IsPoly
 import Mathlib.Tactic.ReduceModChar
 
@@ -72,9 +71,14 @@ lemma lift_Q_y (h : ArcData τ ε y) : ∀ s ∈ Icc 0 τ, lift (Qf τ y) s = li
     with u hu
   exact Zf_eq_y h u hu
 
-lemma lift_Q_refl (h : ArcData τ ε y) : ∀ s ∈ Icc 0 τ, lift (Qf τ y) (2 * τ - s) =
-    (fun k => conj ((lift y s).1 (sw01 k)), fun k => -conj ((lift y s).2 (sw01 k))) := by
+/-- The lift transform for reflection about `τ`. -/
+noncomputable def TR (P : PS) : PS :=
+  (fun k => conj (P.1 (sw01 k)), fun k => -conj (P.2 (sw01 k)))
+
+lemma lift_Q_refl (h : ArcData τ ε y) : ∀ s ∈ Icc 0 τ,
+    lift (Qf τ y) (2 * τ - s) = TR (lift y s) := by
   intro s hs
+  unfold TR
   have hτ := h.tau_pos; have hε := h.eps_pos
   rw [lift_Q_Z h _ ⟨by linarith [hs.2], by linarith [hs.1]⟩]
   have : lift (Zf τ y) (2 * τ - s) = lift (Rp τ y) (2 * τ - s) := by
@@ -82,5 +86,35 @@ lemma lift_Q_refl (h : ArcData τ ε y) : ∀ s ∈ Icc 0 τ, lift (Qf τ y) (2 
     filter_upwards [Ioi_mem_nhds (show τ - ε < 2 * τ - s by linarith [hs.2])] with u hu
     exact Zf_eq_Rp h u hu
   rw [this, lift_Rp, show 2 * τ - (2 * τ - s) = s by ring]
+
+lemma lift_Q_lobe_reflected (h : ArcData τ ε y) {t : ℝ} (ht : 2 * τ - t ∈ Icc 0 τ) :
+    lift (Qf τ y) t = TR (lift y (2 * τ - t)) := by
+  have hreflection := lift_Q_refl h _ ht
+  rwa [show 2 * τ - (2 * τ - t) = t by ring] at hreflection
+
+lemma lift_Q_lobe_shifted (h : ArcData τ ε y) {t : ℝ} (ht : t - 2 * τ ∈ Icc 0 τ) :
+    lift (Qf τ y) t = TA (lift y (t - 2 * τ)) := by
+  have hshift := lift_Q_add h (t - 2 * τ)
+  rwa [sub_add_cancel, lift_Q_y h _ ht] at hshift
+
+lemma lift_Q_lobe_shifted_reflected (h : ArcData τ ε y) {t : ℝ} (ht : 4 * τ - t ∈ Icc 0 τ) :
+    lift (Qf τ y) t = TA (TR (lift y (4 * τ - t))) := by
+  have hshift := lift_Q_add h (2 * τ - (4 * τ - t))
+  rwa [show 2 * τ - (4 * τ - t) + 2 * τ = t by ring, lift_Q_refl h _ ht] at hshift
+
+lemma lift_Q_add4 (h : ArcData τ ε y) (t : ℝ) :
+    lift (Qf τ y) (t + 4 * τ) = TA (TA (lift (Qf τ y) t)) := by
+  rw [show t + 4 * τ = (t + 2 * τ) + 2 * τ by ring, lift_Q_add h, lift_Q_add h]
+
+lemma lift_Q_lobe_twice_shifted (h : ArcData τ ε y) {t : ℝ} (ht : t - 4 * τ ∈ Icc 0 τ) :
+    lift (Qf τ y) t = TA (TA (lift y (t - 4 * τ))) := by
+  have hshift := lift_Q_add4 h (t - 4 * τ)
+  rwa [sub_add_cancel, lift_Q_y h _ ht] at hshift
+
+lemma lift_Q_lobe_twice_shifted_reflected (h : ArcData τ ε y) {t : ℝ}
+    (ht : 6 * τ - t ∈ Icc 0 τ) :
+    lift (Qf τ y) t = TA (TA (TR (lift y (6 * τ - t)))) := by
+  have hshift := lift_Q_add4 h (2 * τ - (6 * τ - t))
+  rwa [show 2 * τ - (6 * τ - t) + 4 * τ = t by ring, lift_Q_refl h _ ht] at hshift
 
 end Figure8

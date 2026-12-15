@@ -42,8 +42,6 @@ lemma deriv_yz {z : Fin 4 → ℝ} {s : ℝ} (hs : s ∈ Ioo (-(3 / 4) : ℝ) (3
     deriv (fun u => yz z u i) s = (αz z s).2 i :=
   (dpos (αzD z) hs i).deriv
 
-lemma tk_zero : tk 0 = 0 := by simp [tk]
-
 lemma tk_mono {j k : ℕ} (h : j ≤ k) : tk j ≤ tk k := by
   unfold tk
   have : (j : ℝ) ≤ k := by exact_mod_cast h
@@ -153,7 +151,7 @@ lemma Fz_eqs {z : Fin 4 → ℝ} (hF : Fz z = 0) :
   simp only [Fz, Gs] at e0 e1 e2 e3
   exact ⟨e0, e1, e2, e3⟩
 
-theorem arc (_hc : Cert) {z : Fin 4 → ℝ} (_hz : z ∈ closedBall zc rr) (hF : Fz z = 0) {ε : ℝ}
+theorem arc {z : Fin 4 → ℝ} (hF : Fz z = 0) {ε : ℝ}
     (hε : 0 < ε) (hsep : ∀ t ∈ Ioo (-ε) (τ0 + ε), t ∈ Ioo (-(3 / 4) : ℝ) (3 / 4) ∧ Sep (1 / 2) (αz z
         t).1) :
     ArcData τ0 ε (yz z) := by
@@ -227,7 +225,7 @@ theorem lobe (hc : Cert) {z : Fin 4 → ℝ} (hz : z ∈ closedBall zc rr) : Lob
     · intro s hs
       obtain ⟨B, -, hok, hm⟩ := near_box hc hz hs
       have := dvel (αzD z) (Icc_dom (hT s hs)) 0
-      rwa [accelR_eq (okSt_Sep hm hok) (by norm_num)] at this
+      rwa [accelR_eq (okSt_Sep hm hok)] at this
     · intro s hs
       obtain ⟨B, -, hok, hm⟩ := near_box hc hz hs
       exact hasDerivAt_accel (γ := fun u => (αz z u).1) (dposv (αzD z) (Icc_dom (hT s hs)))
@@ -288,6 +286,6 @@ theorem lobe (hc : Cert) {z : Fin 4 → ℝ} (hz : z ∈ closedBall zc rr) : Lob
 theorem fig8_of_cert (hc : Cert) : ∃ x T, IsFigureEight 3 x T := by
   obtain ⟨z, hz, hF⟩ := exists_zero hc
   obtain ⟨ε, hε, hsep⟩ := sep_nbhd hc hz
-  exact ⟨_, _, figure_eight_of_arc (arc hc hz hF hε hsep) (lobe hc hz)⟩
+  exact ⟨_, _, figure_eight_of_arc (arc hF hε hsep) (lobe hc hz)⟩
 
 end Fig8C

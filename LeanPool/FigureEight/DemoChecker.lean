@@ -46,8 +46,10 @@ def base2 : CS := baseA.rot baseA
 /-- `(sin (m a), sin ((m+1) a))` from `(cos a, sin a)` by the Chebyshev recurrence -/
 def chebP (x : CS) : Nat → IV × IV
   | 0 => (⟨0, 0⟩, x.s)
-  | m + 1 => ((chebP x m).2, ((x.c.mul (chebP x m).2).add (x.c.mul (chebP x m).2)).sub (chebP x
-      m).1)
+  | m + 1 =>
+    let (previous, current) := chebP x m
+    let product := x.c.mul current
+    (current, (product.add product).sub previous)
 /-- Enclosure of `sin (m θ)`. -/
 def sinN (x : CS) (m : Nat) : IV := (chebP x m).1
 

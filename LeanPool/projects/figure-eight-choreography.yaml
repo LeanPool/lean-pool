@@ -1,7 +1,7 @@
 slug: figure-eight-choreography
 title: The figure-eight choreography of the three-body problem
-summary: Proves the Chenciner–Montgomery theorem that three equal masses in the plane admit
-  a figure-eight choreography, with the figure-eight specified by its symmetries, a right lobe
+summary: Constructs a figure-eight choreography of three equal masses in the plane at a
+  positive period, with the figure-eight specified by its symmetries, a right lobe
   in the right half-plane and a simple loop. The proof is computer-assisted and checked entirely
   by the Lean kernel. Symmetric shooting from the Euler configuration reduces existence to a
   zero of a four-dimensional map. Integer fixed-point interval arithmetic with a validated Taylor
@@ -32,13 +32,16 @@ main_results:
   informal: There is a periodic figure-eight choreography of three equal masses in the plane
     under Newtonian gravity, collision-free for all time, with the symmetries of the figure-eight
     and with each lobe a simple loop on one side of the vertical axis.
-  source_ref: Chenciner and Montgomery, Ann. of Math. 152 (2000), main theorem; proved here by
-    a computer-assisted shooting argument instead of the variational one.
+  source_ref: Chenciner and Montgomery, Ann. of Math. 152 (2000), §2. Lean formalizes the
+    existence conclusion at some positive period by computer-assisted shooting. The paper's
+    variational theorem allows a prescribed period and states the zero center of mass and
+    zero total angular momentum conditions explicitly.
 - declaration: Figure8.figure_eight_convex_lobes
   informal: There is such a figure-eight whose right lobe is the boundary of a convex set with
     nonempty interior.
-  source_ref: Fujiwara and Montgomery, Convexity of the figure eight solution to the three-body
-    problem, Pacific J. Math. 219 (2005).
+  source_ref: Fujiwara and Montgomery, Pacific J. Math. 219 (2005), Theorem 1 and §2,
+    prove convexity for the variational orbit. Lean proves convexity for the orbit
+    constructed by shooting.
 - declaration: Figure8.figure_eight_near_demo
   informal: There is such a figure-eight that stays within 1/100 of the truncated Fourier series
     drawn for it by Dan Gries' n-body choreography demo, run at the matching speed.

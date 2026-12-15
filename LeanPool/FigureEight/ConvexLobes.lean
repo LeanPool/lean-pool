@@ -42,8 +42,10 @@ end Fig8C
 
 namespace Figure8
 
-/-- **Convex lobes.** There is a figure-eight choreography for three equal masses whose right lobe
-`x '' [0, T/2]` is the boundary of a convex set with nonempty interior. -/
+/-- The shooting construction gives a figure-eight choreography whose right lobe
+`x '' [0, T/2]` is the boundary of a convex set with nonempty interior.
+Fujiwara–Montgomery (2005, Theorem 1) prove the corresponding convexity result for the
+variational orbit. -/
 theorem figure_eight_convex_lobes :
     ∃ x T, IsFigureEight 3 x T ∧
       ∃ K : Set ℂ, Convex ℝ K ∧ (interior K).Nonempty ∧ frontier K = x '' Set.Icc 0 (T / 2) :=

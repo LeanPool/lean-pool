@@ -8,7 +8,6 @@ module
 public import LeanPool.FigureEight.Demo.Run
 public import LeanPool.FigureEight.Shooting.FigureEight
 import LeanPool.FigureEight.Shooting.Zero
-import LeanPool.FigureEight.Symmetry.Extension
 import LeanPool.FigureEight.Symmetry.Lobe
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.RingTheory.PiTensorProduct
@@ -105,9 +104,8 @@ theorem demo_chain (hdc : DCert) {z : Fin 4 → ℝ} (hz : z ∈ closedBall zc r
   induction k with
   | zero =>
     intro _
-    have h0 : tk 0 = 0 := by simp [tk]
     have hφ : φD hh 0 = 0 := by simp [φD]
-    rw [h0, hφ, αz0]
+    rw [tk_zero, hφ, αz0]
     refine ⟨X0_mem hz, ?_, ?_, ?_, fun j hj => absurd hj (Nat.not_lt_zero _)⟩
     · have := rotN_mem baseA_mem 1 oneCS_mem
       simp only [Nat.cast_one, one_mul, zero_add] at this
@@ -140,8 +138,6 @@ lemma φD_eq (t : ℝ) : φD hh t = 2 * Real.pi * t / (12 * τ0) := by
   have := τ0_pos.ne'
   unfold φD αD hh; field_simp; ring
 
-lemma rot_symm_zero : rot.symm 0 = 2 := by decide
-
 theorem demo_quarter (hdc : DCert) {z : Fin 4 → ℝ} (hz : z ∈ closedBall zc rr) {ε : ℝ}
     (h : ArcData τ0 ε (yz z)) :
     ∀ t ∈ Icc 0 (3 * τ0), ‖Qf τ0 (yz z) t 0 - demoCurve (2 * Real.pi * t / (12 * τ0))‖ ≤ 1 / 100 :=
@@ -159,18 +155,16 @@ theorem demo_quarter (hdc : DCert) {z : Fin 4 → ℝ} (hz : z ∈ closedBall zc
   · have hs : 2 * τ0 - t ∈ Icc 0 τ0 := ⟨by linarith, by linarith⟩
     have hm := (hg _ hs).2.1
     have e : Qf τ0 (yz z) t 0 = conj ((αz z (2 * τ0 - t)).1 1) := by
-      have := congrArg (fun p => p.1 0) (lift_Q_refl h _ hs)
-      rw [show 2 * τ0 - (2 * τ0 - t) = t by ring] at this
-      simpa [lift, yz, sw01] using this
+      simpa only [lift, yz, TR, sw01_0] using
+        congrArg (fun p => p.1 0) (lift_Q_lobe_reflected h hs)
     have ea : 2 * Real.pi * t / (12 * τ0) = 1600 * αD - φD hh (2 * τ0 - t) := by
       rw [φD_eq]; unfold αD; field_simp; ring
     rw [e, ea]; exact hm
   · have hs : t - 2 * τ0 ∈ Icc 0 τ0 := ⟨by linarith, by linarith [ht.2]⟩
     have hm := (hg _ hs).2.2
     have e : Qf τ0 (yz z) t 0 = -conj ((αz z (t - 2 * τ0)).1 2) := by
-      have := congrArg (fun p => p.1 0) (lift_Q_add h (t - 2 * τ0))
-      rw [show t - 2 * τ0 + 2 * τ0 = t by ring, lift_Q_y h _ hs] at this
-      simpa [lift, yz, rot_symm_zero] using this
+      simpa only [lift, yz, TA, rots_0] using
+        congrArg (fun p => p.1 0) (lift_Q_lobe_shifted h hs)
     have ea : 2 * Real.pi * t / (12 * τ0) = 1600 * αD + φD hh (t - 2 * τ0) := by
       rw [φD_eq]; unfold αD; field_simp; ring
     rw [e, ea]; exact hm
@@ -179,7 +173,7 @@ theorem fig8_demo_of_cert (hc : Cert) (hdc : DCert) :
     ∃ x T, IsFigureEight 3 x T ∧ ∀ t, ‖x t - demoCurve (2 * Real.pi * t / T)‖ ≤ 1 / 100 := by
   obtain ⟨z, hz, hF⟩ := exists_zero hc
   obtain ⟨ε, hε, hsep⟩ := sep_nbhd hc hz
-  have ha := arc hc hz hF hε hsep
+  have ha := arc hF hε hsep
   have hf := figure_eight_of_arc ha (lobe hc hz)
   refine ⟨_, _, hf, reduce_quarter hf.period_pos hf.odd hf.half_period ?_⟩
   intro t ht

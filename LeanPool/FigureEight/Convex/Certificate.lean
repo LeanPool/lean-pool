@@ -11,6 +11,7 @@ public import LeanPool.FigureEight.Shooting.FigureEight
 import LeanPool.FigureEight.Convex.SupportLines
 import LeanPool.FigureEight.Shooting.CenterOfMass
 import LeanPool.FigureEight.Shooting.Zero
+import LeanPool.FigureEight.Soundness.ForceDerivative
 import LeanPool.FigureEight.Soundness.NearCrossing
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -52,15 +53,15 @@ lemma CC_base {j : ℕ} {B : St} (h : CC j B = true) : chkCurvBase B = true := b
   · exact h
   · unfold chkCurvFar at h; simp only [Bool.and_eq_true] at h; exact h.1
 
-lemma cr_mem {p q : ℂ} {P Q : P2} (hp : P2.mem p P) (hq : P2.mem q Q) : IV.mem (cr p q) (imcI P Q)
-    := by
-  rw [cr_eq]; exact IV.sub_mem (IV.mul_mem hp.1 hq.2) (IV.mul_mem hp.2 hq.1)
+lemma cr_mem {p q : ℂ} {P Q : P2} (hp : P2.mem p P) (hq : P2.mem q Q) :
+    IV.mem (cr p q) (imcI P Q) :=
+  imc_mem hp hq
 
 lemma hasDerivAt_cr2 {f g : ℝ → ℂ} {f' g' : ℂ} {s : ℝ} (hf : HasDerivAt f f' s) (hg : HasDerivAt g
     g' s) :
     HasDerivAt (fun u => cr (f u) (g u)) (cr f' (g s) + cr (f s) g') s := by
-  have := (((hasDerivAt_re' hf).mul (hasDerivAt_im' hg)).sub ((hasDerivAt_im' hf).mul
-      (hasDerivAt_re' hg)))
+  have := (((hasDerivAt_re hf).mul (hasDerivAt_im hg)).sub ((hasDerivAt_im hf).mul
+      (hasDerivAt_re hg)))
   refine (this.congr_deriv (by rw [cr_eq, cr_eq]; ring)).congr_of_eventuallyEq ?_
   filter_upwards with u
   simp only [Pi.sub_apply, Pi.mul_apply, cr_eq]
@@ -97,7 +98,7 @@ theorem curvData (hc : Cert) (hcc : CCert) {z : Fin 4 → ℝ} (hz : z ∈ close
         intro u hu
         obtain ⟨B, -, hok, hm⟩ := near_box hc hz (hT2 u hu)
         have hv := dvel (αzD z) (Icc_dom (hT u hu)) 0
-        rw [accelR_eq (okSt_Sep hm hok) (by norm_num)] at hv
+        rw [accelR_eq (okSt_Sep hm hok)] at hv
         have ha := hasDerivAt_accel (γ := fun w => (αz z w).1) (dposv (αzD z) (Icc_dom (hT u hu)))
           (ne_of_box hm hok) 0
         exact hasDerivAt_cr2 hv ha
@@ -168,7 +169,7 @@ theorem fig8_convex_of_cert (hc : Cert) (hcc : CCert) :
       ∃ K : Set ℂ, Convex ℝ K ∧ (interior K).Nonempty ∧ frontier K = x '' Set.Icc 0 (T / 2) := by
   obtain ⟨z, hz, hF⟩ := exists_zero hc
   obtain ⟨ε, hε, hsep⟩ := sep_nbhd hc hz
-  have ha := arc hc hz hF hε hsep
+  have ha := arc hF hε hsep
   have hl := lobe hc hz
   refine ⟨_, _, figure_eight_of_arc ha hl, convex_of_arc ha hl (curvData hc hcc hz) ⟨?_, ?_⟩⟩
   · have := (curvData hc hcc hz).d0 0 ⟨le_rfl, τ0_pos.le⟩

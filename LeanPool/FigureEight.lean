@@ -25,9 +25,9 @@ MSC: 70F07, 37C27, 65G40
 /-!
 ## Overview
 
-A computer-assisted proof that the three-body problem with equal masses has a figure-eight
-choreography (Chenciner–Montgomery), that its lobes are convex, and that it stays within `1/100`
-of a published Fourier approximation. The orbit is obtained by symmetric shooting; a Krawczyk
-interval-Newton certificate, checked by the kernel with `decide +kernel`, locates the shooting
-zero, and planar arguments turn the certified arc into the full choreography.
+A computer-assisted construction of a figure-eight choreography for three equal masses at
+a positive period. The construction proves the existence conclusion of Chenciner–Montgomery
+in this formulation. The orbit has convex lobes and stays within `1/100` of a published Fourier
+approximation. A Krawczyk interval-Newton certificate locates the shooting zero. Lean checks the
+certificate with `decide +kernel`, and planar arguments extend the arc to the full choreography.
 -/

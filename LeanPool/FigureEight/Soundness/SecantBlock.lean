@@ -5,9 +5,9 @@ Authors: Xuanji
 -/
 module
 
+public import LeanPool.FigureEight.Soundness.Calculus
 public import LeanPool.FigureEight.Soundness.Pair
 public import LeanPool.FigureEight.Soundness.Rows
-import LeanPool.FigureEight.Soundness.Calculus
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -47,18 +47,6 @@ lemma PR.neg_mem {z : ℂ} {a : PR} (h : PR.mem z a w) : PR.mem (-z) a.neg w :=
 lemma PR.smul_mem {c : ℝ} {z : ℂ} {C : IV} {a : PR} (hc : IV.mem c C) (h : PR.mem z a w) :
     PR.mem ((c : ℂ) * z) (a.smul C) w :=
   ⟨by simpa [PR.smul] using Row.smul_mem hc h.1, by simpa [PR.smul] using Row.smul_mem hc h.2⟩
-
-lemma taylor2_exists {f f1 f2 : ℝ → ℝ} {h : ℝ} (hh : 0 < h)
-    (d0 : ∀ s ∈ Icc 0 h, HasDerivAt f (f1 s) s) (d1 : ∀ s ∈ Icc 0 h, HasDerivAt f1 (f2 s) s)
-    {L U : ℝ} (hb : ∀ s ∈ Ioo 0 h, L ≤ f2 s ∧ f2 s ≤ U) :
-    ∃ c, L ≤ c ∧ c ≤ U ∧ f h = f 0 + h * f1 0 + h ^ 2 / 2 * c := by
-  have hu := taylor2_le hh.le d0 d1 (K := U) fun s hs => (hb s hs).2
-  have hl := taylor2_le hh.le (neg_derivs d0) (neg_derivs d1) (K := -L)
-    fun s hs => by have := (hb s hs).1; simp; linarith
-  have hp : 0 < h ^ 2 / 2 := by positivity
-  refine ⟨(f h - f 0 - h * f1 0) / (h ^ 2 / 2), ?_, ?_, by field_simp; ring⟩
-  · rw [le_div_iff₀ hp]; simp at hl; nlinarith
-  · rw [div_le_iff₀ hp]; nlinarith
 
 lemma row_taylor2 {f f1 f2 : ℝ → ℝ} {h : ℝ} (hh : 0 < h)
     (d0 : ∀ s ∈ Icc 0 h, HasDerivAt f (f1 s) s) (d1 : ∀ s ∈ Icc 0 h, HasDerivAt f1 (f2 s) s)

@@ -74,6 +74,8 @@ structure Cert : Prop where
 /-- The time at the start of chunk `k`. -/
 noncomputable def tk (k : ℕ) : ℝ := (40 * k : ℝ) * hh
 
+lemma tk_zero : tk 0 = 0 := by simp [tk]
+
 lemma tk_dom {k : ℕ} (hk : k < 10) : Icc (tk k) (tk k + (40 : ℕ) * hh) ⊆ Ioo (-(3 / 4) : ℝ) (3 / 4)
     :=
     by
@@ -95,8 +97,7 @@ theorem box_chain (hc : Cert) {z : Fin 4 → ℝ} (hz : z ∈ closedBall zc rr) 
   | zero =>
     intro _
     refine ⟨?_, fun j hj => absurd hj (Nat.not_lt_zero _)⟩
-    have : tk 0 = 0 := by simp [tk]
-    rw [this, αz0]; exact X0_mem hz
+    rw [tk_zero, αz0]; exact X0_mem hz
   | succ k ih =>
     intro hk
     obtain ⟨hx, hprev⟩ := ih (Nat.le_of_succ_le hk)
@@ -116,8 +117,7 @@ theorem sec_chain (hc : Cert) {z z' : Fin 4 → ℝ} (hz : z ∈ closedBall zc r
   induction k with
   | zero =>
     intro _
-    have : tk 0 = 0 := by simp [tk]
-    rw [this, αz0, αz0]; exact h0
+    rw [tk_zero, αz0, αz0]; exact h0
   | succ k ih =>
     intro hk
     have hk' : k < 10 := hk

@@ -47,8 +47,10 @@ end Fig8C
 
 namespace Figure8
 
-/-- **Chenciner–Montgomery (2000).** There is a figure-eight choreography for three equal
-masses. -/
+/-- There is a figure-eight choreography for three equal masses at some positive period.
+The shooting proof gives the existence conclusion in the project’s formulation.
+Chenciner–Montgomery (2000, §2) give a variational proof for any prescribed positive period
+with explicit zero center of mass and zero angular momentum. -/
 theorem chenciner_montgomery : ∃ x T, IsFigureEight 3 x T :=
   Fig8C.fig8_of_cert Fig8C.cert
 
