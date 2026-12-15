@@ -165,7 +165,8 @@ lemma majorant (hf : Span a f P) (hh : a ≤ h) {u : ℝ} (hu : f u ≤ h) :
           ring
         have H := L.bose.query_interp (I := I) (S := S) (a := up h)
           (c := up h) (d := up (h + s * u)) le_rfl hs.le hfrac
-        rw [← up_mul, ← up_mul, ← up_add, he, mul_zero, zero_add, div_mul_cancel₀ _ hs.ne'] at H
+        rw [← Cone.up_mul, ← Cone.up_mul, ← Cone.up_add, he, mul_zero, zero_add,
+          div_mul_cancel₀ _ hs.ne'] at H
         exact H
       _ ≤ _ := by rw [q_eq_tap le_rfl le_rfl]; exact sup_le (tap_le_q hs.le) le_rfl
 
