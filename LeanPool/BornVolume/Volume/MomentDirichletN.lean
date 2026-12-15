@@ -30,7 +30,7 @@ Duistermaat–Heckman theorem. It goes through Gaussians:
 2. `map_pi_eq_stdGaussian` and `blockSqNormCurry_map_pi`: the squared moduli of the coordinates
    of a standard Gaussian are independent `Exp(1/2)` variables.
 3. `ratioSqNorm_map_expHalf_pi`: normalising independent exponentials by their sum gives the
-   uniform law on the simplex (a change of variables with Jacobian `S^M`).
+   uniform law on the simplex by specializing Tau Ceti's normalized Gamma law and chart density.
 4. Away from `0`, the free Born vector of the ray of `coordsN y` is the normalised vector of the
    squared moduli of `y`, which joins the two descriptions.
 -/

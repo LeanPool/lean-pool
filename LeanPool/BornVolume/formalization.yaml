@@ -43,8 +43,14 @@ related_formalizations:
 - name: Projective-space topology
   relationship: builds-on
   id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Topology/Algebra/Projectivization.lean
-- name: Finite products of measures with densities
-  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/MeasureTheory/Measure/PiWithDensity.lean
+- name: Compactness of unitary groups
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Topology/Algebra/UnitaryGroup.lean
+  relationship: builds-on
+- name: Normalized Gamma law and Dirichlet chart density
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Probability/Distributions/Dirichlet/Factorization.lean
+  relationship: builds-on
+- name: Gaussian square-sum law
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Probability/Distributions/Gaussian/ChiSquared.lean
   relationship: builds-on
 status:
   sorry_count: 0
