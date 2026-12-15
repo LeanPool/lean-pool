@@ -700,7 +700,7 @@ private theorem mainAttemptLift_stage_1 : MainAttemptLiftStage1Statement := by
         (fun m hm => by rw [ham0 m y hm, norm_zero]; ring)]
       set k₀ : {k // k ∈ K} := ⟨⟨Φ, I₀⟩, Finset.mem_sigma.mpr ⟨Finset.mem_univ _, hI₀⟩⟩
       have! hyk : y ∈ cell k₀ := hyI
-      have e : ∑ i, εM ⟨k₀, i⟩ * ‖am ⟨k₀, i⟩ y‖ ^ 2 =
+      have! e : ∑ i, εM ⟨k₀, i⟩ * ‖am ⟨k₀, i⟩ y‖ ^ 2 =
           w Φ * ((∑ i, ‖coef k₀ i‖ ^ 2) * (∑ i, ‖coef k₀ i‖ ^ 2 + 1)⁻¹) := by
         rw [Finset.sum_mul, Finset.mul_sum]
         refine Finset.sum_congr rfl fun i _ => ?_
@@ -744,7 +744,7 @@ private theorem mainAttemptLift_stage_1 : MainAttemptLiftStage1Statement := by
     exact @mainAttemptLift_hcellcount κ c₀ D A bf fp l s d cs G j g dB H δc N Ny hNy hmodeK
       hmatched hbnd0 hNk
   expose_names
-  have estimate := @mainAttemptLift_stage_2 κ c₀ D A bf fp l s d cs G j z g dB hdim δ ρ H δc N
+  have! estimate := @mainAttemptLift_stage_2 κ c₀ D A bf fp l s d cs G j z g dB hdim δ ρ H δc N
       hδcN Ny hNy
       coef lam γ dv θv σ β hγ hdv hσh hlam hB0 hw hψm ham hsfm hsf1 hqm hmodeK ham0 hoff hqle hqsum
       hεMpos hεMinv hεMle hweights hcoefsum hcellcount
@@ -935,7 +935,7 @@ theorem mainAttemptLift (κ : LocalKernelClass) (c₀ : ℕ) :
           centerPhase (bf.vtag z) ρ y + -(slotCoeff l : ℝ) * centerPhase (bf.vtag z) ρ y = 0 by
           ring, AddChar.map_zero_eq_one, Circle.coe_one]
       have! hu : ‖u‖ = 1 := Circle.norm_coe _
-      have e : ∑ i, am ⟨k₀, i⟩ y * ψ ⟨k₀, i⟩ y - sf y * φ Φ y =
+      have! e : ∑ i, am ⟨k₀, i⟩ y * ψ ⟨k₀, i⟩ y - sf y * φ Φ y =
           ((ζ y : ℂ) * u) * (∑ i, coef k₀ i * (Real.fourierChar (lam k₀ * (y - a₀ k₀) ^ 2 +
             γ k₀ i * (y - a₀ k₀)) : ℂ) - φ Φ y * ((ζ y : ℂ) * u')) := by
         simp only [am, Set.indicator_of_mem hyk, ψ, sf, mul_sub, Finset.mul_sum]
@@ -947,7 +947,7 @@ theorem mainAttemptLift (κ : LocalKernelClass) (c₀ : ℕ) :
     · simp only [qf]; rw [Set.indicator_of_notMem hy, norm_zero]; exact hδc.le
   -- the primaries matched at `y`
   expose_names
-  have estimate := @mainAttemptLift_stage_1 κ c₀ D A bf fp l s d cs hcs G j z g dB hdim δ hδ hδ'
+  have! estimate := @mainAttemptLift_stage_1 κ c₀ D A bf fp l s d cs hcs G j z g dB hdim δ hδ hδ'
       ρ H δc hδc N
       hN0 hN hδcN Ny hNy coef lam γ dv θv σ β hγ hdv hcount hσh hsum hlam hB0 hw hwinv hψm ham hsfm
       hsf1 hqm hmodeK ham0 hsred hoff hqle
@@ -1203,7 +1203,7 @@ theorem le_modeStar (D dB : ℕ) {H δc N : ℝ} (k : ℝ) (hHed : 2 ≤ fp.Hed)
   · have hNle : N ≤ (N + 1) * modeCap :=
       (le_add_of_nonneg_right zero_le_one).trans
         (le_mul_of_one_le_right (zero_le_one.trans hN1) hM1m)
-    have bound := mul_le_mul_of_nonneg_left hNle hNg
+    have! bound := mul_le_mul_of_nonneg_left hNle hNg
     rw [← mul_assoc multiplicity (N + 1) modeCap] at bound
     exact bound.trans hs2
   · have : B * (1 + 4 * (2 * dB + 1) * max 1 (4 * B / δc)) ≤ t3 :=
@@ -1260,7 +1260,7 @@ theorem Xmax_le_pow {c dB : ℕ} {H k : ℝ} (hk : 1 ≤ k) (hL : (fp.Lc : ℝ) 
   -- the color degree and the pad bound
   have! hd0 := fp.d0_le hk hcB
   have! hd0w : (fp.K.d0 : ℝ) + 1 ≤ w ^ (c + 1) := by
-    have h := hcE 5002 (by norm_num) le_rfl; linarith only [h, hd0, hE1]
+    have! h := hcE 5002 (by norm_num) le_rfl; linarith only [h, hd0, hE1]
   have! hd0w' : (fp.K.d0 : ℝ) ≤ w ^ (c + 1) := by linarith only [hd0w]
   have! hHw : (fp.Hmax : ℝ) + 1 ≤ w ^ c :=
     hHm.trans (pow_le_pow_left₀ (zero_le_one.trans hu1) huw c)
@@ -1337,7 +1337,8 @@ theorem Xmax_le_pow {c dB : ℕ} {H k : ℝ} (hk : 1 ≤ k) (hL : (fp.Lc : ℝ) 
       mul_le_mul (mul_le_mul hw2 hnd8 (by positivity) (by positivity)) hl2H hl2H0
         (by positivity)
     have! he : w ^ 2 * w ^ (112 * c + 112) * w ^ (c + 1) = w ^ (113 * c + 115) := by ring
-    linarith only [hl3, hprod, he]
+    rw [he] at hprod
+    exact add_le_add hl3 hprod
   have! hctb : Real.log (chartTranslationBudget (H ^ 6)) ≤ w ^ (3 * c + 2) := by
     unfold chartTranslationBudget logarithmicSize
     rw [Real.log_exp, Real.log_pow]
@@ -1350,7 +1351,8 @@ theorem Xmax_le_pow {c dB : ℕ} {H k : ℝ} (hk : 1 ≤ k) (hL : (fp.Lc : ℝ) 
     have! h3 : 100 * (7 * E) ^ 3 ≤ w ^ 2 * (w ^ c) ^ 3 := by
       calc 100 * (7 * E) ^ 3 = 34300 * E ^ 3 := by ring
         _ ≤ w ^ 2 * (w ^ c) ^ 3 := mul_le_mul h34 hE3 (by positivity) (by positivity)
-    calc 100 * (1 + ((6 : ℕ) : ℝ) * Real.log H) ^ 3 ≤ 100 * (7 * E) ^ 3 := by linarith
+    calc 100 * (1 + ((6 : ℕ) : ℝ) * Real.log H) ^ 3 ≤ 100 * (7 * E) ^ 3 :=
+        mul_le_mul_of_nonneg_left h2 (by norm_num)
       _ ≤ w ^ 2 * (w ^ c) ^ 3 := h3
       _ = w ^ (3 * c + 2) := by ring
   change fp.Xmax dB H ≤ w ^ (113 * c + 116)
@@ -1468,10 +1470,10 @@ theorem log_modeStar_poly (c D : ℕ) :
   have! hdB1 : (dB : ℝ) + 1 ≤ w ^ (c + 1) := by
     have := hcE 2 (by norm_num) (by norm_num); linarith
   have! hsum1 : (D : ℝ) * fp.Xmax dB H ^ D + E + 6 ≤ w ^ (Q + c + 1) := by
-    have a1 : w ^ Q ≤ w ^ (Q + c) := hpw _ _ (by omega)
-    have a2 : w ^ c ≤ w ^ (Q + c) := hpw _ _ (by omega)
-    have a3 : 1 ≤ w ^ (Q + c) := one_le_pow₀ hw1
-    have a4 := hstep (Q + c) (Q + c + 1) 8 (by omega) (by norm_num)
+    have! a1 : w ^ Q ≤ w ^ (Q + c) := hpw _ _ (by omega)
+    have! a2 : w ^ c ≤ w ^ (Q + c) := hpw _ _ (by omega)
+    have! a3 : 1 ≤ w ^ (Q + c) := one_le_pow₀ hw1
+    have! a4 := hstep (Q + c) (Q + c + 1) 8 (by omega) (by norm_num)
     linarith
   have! hT1 : 4 * ((dB : ℝ) + 1) * ((D : ℝ) * fp.Xmax dB H ^ D + E + 6) ≤
       w ^ (Q + 2 * c + 3) := by
@@ -1483,15 +1485,15 @@ theorem log_modeStar_poly (c D : ℕ) :
   have! hE3 : E ^ 3 ≤ w ^ (3 * c) := by
     calc E ^ 3 ≤ (w ^ c) ^ 3 := pow_le_pow_left₀ (by linarith) hEw 3
       _ = w ^ (3 * c) := by ring
-  have b1 : w ^ (Q + 2 * c + 3) ≤ w ^ (Q + 4 * c + 3) := hpw _ _ (by omega)
-  have b2 : w ^ (3 * c) ≤ w ^ (Q + 4 * c + 3) := hpw _ _ (by omega)
-  have b3 : w ≤ w ^ (Q + 4 * c + 3) := by
+  have! b1 : w ^ (Q + 2 * c + 3) ≤ w ^ (Q + 4 * c + 3) := hpw _ _ (by omega)
+  have! b2 : w ^ (3 * c) ≤ w ^ (Q + 4 * c + 3) := hpw _ _ (by omega)
+  have! b3 : w ≤ w ^ (Q + 4 * c + 3) := by
     calc w = w ^ 1 := (pow_one w).symm
       _ ≤ w ^ (Q + 4 * c + 3) := hpw _ _ (by omega)
-  have b4 : w ^ (2 * c + 3) ≤ w ^ (Q + 4 * c + 3) := hpw _ _ (by omega)
-  have b5 : w ^ c ≤ w ^ (Q + 4 * c + 3) := hpw _ _ (by omega)
-  have b6 : 1 ≤ w ^ (Q + 4 * c + 3) := one_le_pow₀ hw1
-  have b7 := hstep (Q + 4 * c + 3) (Q + 4 * c + 4) 13 (by omega) (by norm_num)
+  have! b4 : w ^ (2 * c + 3) ≤ w ^ (Q + 4 * c + 3) := hpw _ _ (by omega)
+  have! b5 : w ^ c ≤ w ^ (Q + 4 * c + 3) := hpw _ _ (by omega)
+  have! b6 : 1 ≤ w ^ (Q + 4 * c + 3) := one_le_pow₀ hw1
+  have! b7 := hstep (Q + 4 * c + 3) (Q + 4 * c + 4) 13 (by omega) (by norm_num)
   have! hkw : k ≤ w := hku.trans huw
   have! hlog : Real.log (fp.modeStar D dB H δc N k) ≤ w ^ (Q + 4 * c + 4) := by
     linarith
@@ -2151,7 +2153,7 @@ theorem log_modeStarG_poly (c D : ℕ) :
           fp.keyHgt D dB H δc) ^ 2) := mul_nonneg hH0 (mul_nonneg (by norm_num) (sq_nonneg _))
       have! hsq := pow_le_pow_left₀ h0 hbase 2
       have! hone : (1 : ℝ) ≤ M1 ^ 10 := one_le_pow₀ hM1
-      have e : (M1 * (3 * (M1 * M1) ^ 2)) ^ 2 = 9 * M1 ^ 10 := by ring
+      have! e : (M1 * (3 * (M1 * M1) ^ 2)) ^ 2 = 9 * M1 ^ 10 := by ring
       rw [e] at hsq
       linarith only [hsq, hone]
     have! he : M1 ^ 10 ≤ Real.exp (10 * TM + 10) := by
@@ -2191,17 +2193,17 @@ theorem log_modeStarG_poly (c D : ℕ) :
   have! hK1 : 5 * κb + 4682 ≤ (K1 : ℝ) := Nat.le_ceil _
   have! hupw : ∀ a : ℕ, a ≤ C1 → u ^ a ≤ u ^ C1 := fun a h => pow_le_pow_right₀ hu1 h
   have! hlogD' : Real.log (fp.modeStarG D dB H δc N k δ) ≤ C1 * u ^ C1 := by
-    have a1 : TM ≤ C0 * u ^ C1 := mul_le_mul_of_nonneg_left (hupw C0 (by omega))
+    have! a1 : TM ≤ C0 * u ^ C1 := mul_le_mul_of_nonneg_left (hupw C0 (by omega))
       (Nat.cast_nonneg _)
-    have a2 : TG + TS ≤ K1 * u ^ C1 := by
+    have! a2 : TG + TS ≤ K1 * u ^ C1 := by
       calc TG + TS ≤ (5 * κb + 4682) * E ^ 4 := hTGS
         _ ≤ K1 * u ^ C1 := mul_le_mul hK1 (hE4.trans (hupw _ (by omega)))
             (by positivity) (Nat.cast_nonneg _)
-    have a3 : (4 : ℝ) ≤ 4 * u ^ C1 := by
+    have! a3 : (4 : ℝ) ≤ 4 * u ^ C1 := by
       have := one_le_pow₀ (n := C1) hu1; linarith
     have! hC1r : (C1 : ℝ) = 10 * C0 + K1 + 4 * c + 15 := by simp only [C1]; push_cast; ring
-    have a4 : (0 : ℝ) ≤ 4 * c * u ^ C1 := by positivity
-    have a5 : (15 : ℝ) ≤ 15 * u ^ C1 := by
+    have! a4 : (0 : ℝ) ≤ 4 * c * u ^ C1 := by positivity
+    have! a5 : (15 : ℝ) ≤ 15 * u ^ C1 := by
       have := one_le_pow₀ (n := C1) hu1; linarith
     calc Real.log (fp.modeStarG D dB H δc N k δ) ≤ 10 * TM + TG + TS + 15 := by linarith
       _ ≤ C1 * u ^ C1 := by rw [hC1r]; linarith
@@ -2722,10 +2724,10 @@ theorem exists_mainModeSystem (κ : LocalKernelClass) (c₀ : ℕ) :
     δc hδc N hN0 hN hδcN X B
   have! lift := hfin A bf fp l s hT htag d A.cells subset_rfl hG hHed hdim hC hδ hδ' ρ hρ
     hHs hdz hCz hHδ hδc hN0 hN hδcN
+  clear hfin hT htag hHed hdim hC hδ' hHs hdz hCz hHδ hN0 hN hδcN
   obtain ⟨Md, hfinMd, L, ψ, hεP, hLδ, hεMpos, hεMle, hεMinv, hq, hs, -, -, -, hsyn, hcoef,
     ⟨cellOf, lamOf, γOf, hcell, hcount, Key, keyOf, dvOf, θvOf, -, -, hok, hkl, hdv, -, -, hkoc,
       hkd⟩, -⟩ := lift
-  clear hfin hT htag hHed hdim hC hδ' hHs hdz hCz hHδ hN0 hN hδcN
   set! e := Fintype.equivFin (bf.Lab ⊕ Fin fp.Mc)
   set Bk := B * (1 + 4 * (2 * dB + 1) * max 1 (4 * B / δc))
   let Ms : ModeSystem A.G (Fintype.card (bf.Lab ⊕ Fin fp.Mc)) :=

@@ -82,6 +82,14 @@ private def TsideFLeStage1Statement : Prop :=
     (2 : ℕ) * (↑Lp : ℝ) ^ (4 : ℕ) * ((1 : ℝ) + (↑Jm : ℝ)) ^ (2 : ℕ) * ((1 : ℝ) + (↑K :
     ℝ)) ^ (2 : ℕ) * W / ρ
 
+/-- Bound the three side contributions before substituting their analytic expressions. -/
+private theorem side_contributions_le {main tail remainder scale length : ℝ}
+    (hmain : main ≤ 2478080 * scale * length)
+    (htail : tail ≤ 2476800 * scale * length)
+    (hremainder : remainder ≤ 6400 * scale * length) :
+    2 * (36 * 256 * 256 * main) + 2 * (36 * 256 * 256 * (remainder + tail)) ≤
+      4718592 * 4961280 * scale * length := by
+  linarith only [hmain, htail, hremainder]
 
 private theorem TsideF_le_stage_1 : TsideFLeStage1Statement := by
   classical
@@ -89,12 +97,15 @@ private theorem TsideF_le_stage_1 : TsideFLeStage1Statement := by
     hLp4 hJ1 hK1 Bs hBs1 hBsY g frz hfrz1
   set! Z1 := (Lp : ℝ) ^ 2 * (1 + (Jm : ℝ)) * (1 + L0) ^ 2 * (1 + (K : ℝ)) ^ 2 * W with hZ1
   have! hZ10 : 0 ≤ Z1 := by positivity
-  have! hYZ : Y = (Lp : ℝ) ^ 2 * (1 + (Jm : ℝ)) * Z1 := by rw [hY, hZ1]; ring
+  have! hYZ : Y = (Lp : ℝ) ^ 2 * (1 + (Jm : ℝ)) * Z1 := by
+    clear_value W L0
+    rw [hY, hZ1]
+    ring
   set! X := (2 / (P : ℝ) * L0) ^ 2 * 6 * ((Lp : ℝ) * Lp * ((Jm : ℝ) * 5) * frz) with hXd
   have! hX : X ≤ 247680 * Z1 * R := by
     have! hW0 : 0 ≤ W := by positivity
     clear_value G0 W L0 g frz
-    have e : X = (Lp : ℝ) ^ 2 * (5 * (Jm : ℝ)) * ((2 / (P : ℝ) * L0) ^ 2 * 6 * frz) := by
+    have! e : X = (Lp : ℝ) ^ 2 * (5 * (Jm : ℝ)) * ((2 / (P : ℝ) * L0) ^ 2 * 6 * frz) := by
       rw [hXd]; ring
     rw [e]
     have! h1 := mul_le_mul_of_nonneg_left hfrz1 (show 0 ≤ (Lp : ℝ) ^ 2 * (5 * (Jm : ℝ)) by
@@ -178,9 +189,9 @@ private theorem TsideF_le_stage_1 : TsideFLeStage1Statement := by
   have! hB3 : 2 * (36 * 256 * 256 * ((Lp : ℝ) ^ 2 * (2 * (1 + 5 * (Jm : ℝ))) *
       ((Lp : ℝ) ^ 2 * (L0 ^ 2 * (8 * B₀ ^ 2 * (4 * E * R))) + X))) +
       2 * (36 * 256 * 256 * (2 * (L0 * B₀) ^ 2 * Bs +
-        (Lp : ℝ) ^ 2 * (2 * (1 + 5 * (Jm : ℝ))) * X)) ≤ 4718592 * 4961280 * Y * R := by
-    linarith only [hT1, hT2, hT3]
-  have e : TsideF A P K u Lp Jm 1 E cc kk Vl ρ = (Bs / R + (2 * (36 * 256 * 256 *
+        (Lp : ℝ) ^ 2 * (2 * (1 + 5 * (Jm : ℝ))) * X)) ≤ 4718592 * 4961280 * Y * R :=
+    side_contributions_le hT1 hT2 hT3
+  have! e : TsideF A P K u Lp Jm 1 E cc kk Vl ρ = (Bs / R + (2 * (36 * 256 * 256 *
       ((Lp : ℝ) ^ 2 * (2 * (1 + 5 * (Jm : ℝ))) *
       ((Lp : ℝ) ^ 2 * (L0 ^ 2 * (8 * B₀ ^ 2 * (4 * E * R))) + X))) +
       2 * (36 * 256 * 256 * (2 * (L0 * B₀) ^ 2 * Bs +
@@ -200,7 +211,6 @@ private theorem TsideF_le_stage_1 : TsideFLeStage1Statement := by
       rw [hY]
       clear_value G0 W L0
       field_simp
-
 
 /-- A crude polynomial bound for the side cap `T_c` at `C_F = 1`, `S = 2`:
 `T_c ≤ 10¹⁴ (1 + L₀)² L_p⁴ (1 + J_m)² (1 + K)² (G₀ + E + V₀ + 1) / ρ`. -/
@@ -276,7 +286,7 @@ theorem TsideF_le {κ : LocalKernelClass} {c₀ : ℕ} (A : ActiveSetup κ c₀)
           have := one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le
             (one_le_mul_of_one_le_of_one_le hL1 hLp4) hJ1) (show (1 : ℝ) ≤ 1 + K by linarith only)
           exact this
-      have e : Y = (1 + L0) ^ 2 * (Lp : ℝ) ^ 4 * (1 + (Jm : ℝ)) ^ 2 * (1 + (K : ℝ)) *
+      have! e : Y = (1 + L0) ^ 2 * (Lp : ℝ) ^ 4 * (1 + (Jm : ℝ)) ^ 2 * (1 + (K : ℝ)) *
           ((1 + (K : ℝ)) * W) := by rw [hY]; ring
       rw [e]
       have : 0 ≤ (1 + (K : ℝ)) * W := by positivity
@@ -304,7 +314,7 @@ theorem TsideF_le {κ : LocalKernelClass} {c₀ : ℕ} (A : ActiveSetup κ c₀)
     have! h4 := mul_le_mul_of_nonneg_left h2 (show (0 : ℝ) ≤ 1 + K by linarith only)
     linarith only [h3, h4]
   have! hfrz1 : (2 / (P : ℝ) * L0) ^ 2 * 6 * frz ≤ 49536 * L0 ^ 2 * (1 + (K : ℝ)) ^ 2 * W * R := by
-    have e : (2 / (P : ℝ) * L0) ^ 2 * 6 * frz = 96 * L0 ^ 2 * g *
+    have! e : (2 / (P : ℝ) * L0) ^ 2 * 6 * frz = 96 * L0 ^ 2 * g *
         (((64 + 8 * (K : ℝ)) * (1 + P) + (1 + K)) / (P : ℝ) ^ 2) := by
       rw [hfrz, Real.sqrt_one]
       field_simp
@@ -319,7 +329,7 @@ theorem TsideF_le {κ : LocalKernelClass} {c₀ : ℕ} (A : ActiveSetup κ c₀)
     have! h3 : (K : ℝ) * (129 + 17 * K) ≤ 129 * (1 + (K : ℝ)) ^ 2 := by
       nlinarith only [hK0, sq_nonneg (K : ℝ)]
     have! h4 : G0 * R ≤ W * R := mul_le_mul_of_nonneg_right hGW hRp.le
-    have e2 : 96 * L0 ^ 2 * g * (129 + 17 * (K : ℝ)) =
+    have! e2 : 96 * L0 ^ 2 * g * (129 + 17 * (K : ℝ)) =
         384 * L0 ^ 2 * ((K : ℝ) * (129 + 17 * K)) * (G0 * R) := by rw [hg]; ring
     rw [e2]
     calc 384 * L0 ^ 2 * ((K : ℝ) * (129 + 17 * K)) * (G0 * R)
@@ -1334,7 +1344,6 @@ theorem leaf_final_hErr :
   rw [e6, e8]
   rw [e7] at hcE
   linarith only [hp1, hcE, hsplit, hfin1, hfin2]
-
 
 end TrilinearHT.Auto
 end

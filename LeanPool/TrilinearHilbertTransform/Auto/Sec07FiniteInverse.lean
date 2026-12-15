@@ -142,7 +142,7 @@ theorem finite_weighted_trilinear_extract {q : ℕ} [NeZero q]
           (Real.sqrt_nonneg _) (by positivity)
       _ = _ := mul_one _
   have! hspos : 0 < Real.sqrt β := Real.sqrt_pos.mpr hβ
-  have hη' : η * Real.sqrt β ≤ ‖finiteFourier F ξ‖ := by
+  have! hη' : η * Real.sqrt β ≤ ‖finiteFourier F ξ‖ := by
     have! h := mul_le_mul_of_nonneg_right hη hspos.le
     simpa only [mul_assoc, inv_mul_cancel₀ hspos.ne', mul_one] using h
   have! hval : (β : ℂ) * finiteFourier F ξ =
@@ -2460,7 +2460,7 @@ theorem graph_bohr_weighted_quadratic_correlation {q : ℕ} [NeZero q]
     · simp [A, Set.indicator_of_notMem hv]
   have! hpol := graph_bohr_polarized_correlation cutoff hb0 hb1 hbone hsupp S
     hs hs1 hsρ hζ M hadd hskew a b c ha hb hc hcorr
-  have hcorr' : ζ / 4 ≤ ‖𝔼 u, 𝔼 t,
+  have! hcorr' : ζ / 4 ≤ ‖𝔼 u, 𝔼 t,
       ((w u / β : ℝ) : ℂ) * B u * (((w t / β : ℝ) : ℂ) * C t) * A (u + t)‖ := by
     convert hpol using 1
     congr 1
@@ -3649,45 +3649,62 @@ theorem local_chart_derivative_budget (d K m : ℕ) (hK : 1 ≤ K)
     dsimp [A]
     apply (le_div_iff₀ hr).mpr
     exact mul_le_of_le_one_right (by positivity) hr1
-  have! hA3 : 3 ≤ A := by nlinarith
-  have! hAK : (K : ℝ) ≤ A := by nlinarith
-  have! hAd : (d + 1 : ℝ) ≤ A := by nlinarith
-  have! hApi : 4 * Real.pi ≤ A := by nlinarith [Real.pi_lt_four]
-  have! hAr : (d : ℝ) / r ≤ A := by
-    dsimp [A]
-    apply (div_le_div_iff_of_pos_right hr).mpr
-    nlinarith
-  have! hT : A ≤ T := le_mul_of_one_le_right (by linarith) hm
-  have! hT1 : 1 ≤ T := by linarith
+  have! hd1 : (1 : ℝ) ≤ d + 1 := le_add_of_nonneg_left hd
+  have! hk2 : (2 : ℝ) ≤ K + 1 := by linarith only [hKr]
+  have! hKd : (100 : ℝ) ≤ 100 * (K + 1 : ℝ) * (d + 1 : ℝ) := by
+    calc (100 : ℝ) ≤ 100 * (K + 1 : ℝ) :=
+          le_mul_of_one_le_right (by norm_num) (one_le_two.trans hk2)
+      _ ≤ _ := le_mul_of_one_le_right (by positivity) hd1
+  have! hA3 : 3 ≤ A := (by norm_num : (3 : ℝ) ≤ 100).trans (hKd.trans hnum)
+  have! hAK : (K : ℝ) ≤ A := by
+    refine (le_add_of_nonneg_right (show (0 : ℝ) ≤ 1 from zero_le_one)).trans ?_
+    calc (K + 1 : ℝ) ≤ 100 * (K + 1 : ℝ) :=
+          le_mul_of_one_le_left (by positivity) (by norm_num)
+      _ ≤ _ := (le_mul_of_one_le_right (by positivity) hd1).trans hnum
+  have! hAd' : (d + 1 : ℝ) ≤ 100 * (K + 1 : ℝ) * (d + 1 : ℝ) :=
+    le_mul_of_one_le_left (by positivity) (by nlinarith only [hk2])
+  have! hAd : (d + 1 : ℝ) ≤ A := hAd'.trans hnum
+  have! hApi : 4 * Real.pi ≤ A :=
+    (mul_le_mul_of_nonneg_left Real.pi_lt_four.le (by norm_num)).trans
+      ((by norm_num : (4 : ℝ) * 4 ≤ 100).trans (hKd.trans hnum))
+  have! hAr : (d : ℝ) / r ≤ A :=
+    div_le_div_of_nonneg_right ((le_add_of_nonneg_right zero_le_one).trans hAd') hr.le
+  have! hT : A ≤ T := le_mul_of_one_le_right (zero_le_three.trans hA3) hm
+  have! hT1 : 1 ≤ T := (by norm_num : (1 : ℝ) ≤ 3).trans (hA3.trans hT)
+  have! hT0 : 0 ≤ T := zero_le_one.trans hT1
   have! hB : ((K : ℝ) * (m + 1 : ℝ)) ^ (2 * K) ≤ T ^ (2 * K) :=
     pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_right hAK (by linarith)) _
   have! hfirst : (d : ℝ) * (((K : ℝ) * (m + 1 : ℝ)) ^ (2 * K) / r) ≤
       T ^ (2 * K + 1) := by
     calc
       _ = ((d : ℝ) / r) * ((K : ℝ) * (m + 1 : ℝ)) ^ (2 * K) := by ring
-      _ ≤ T * T ^ (2 * K) := mul_le_mul (hAr.trans hT) hB (by positivity) (by linarith)
+      _ ≤ T * T ^ (2 * K) := mul_le_mul (hAr.trans hT) hB (by positivity) hT0
       _ = _ := by rw [pow_succ]; ring
   have! hthird : (d : ℝ) * ((K : ℝ) * (m + 1 : ℝ)) ^ (2 * K) ≤
       T ^ (2 * K + 1) := by
     calc
       _ ≤ T * T ^ (2 * K) :=
-        mul_le_mul (by linarith) hB (by positivity) (by linarith)
+        mul_le_mul ((le_add_of_nonneg_right zero_le_one).trans (hAd.trans hT)) hB
+          (by positivity) hT0
       _ = _ := by rw [pow_succ]; ring
   have! hsecond : 4 * Real.pi * (d + 1 : ℝ) ^ 2 * (m + 1 : ℝ) ≤ T ^ (2 * K + 1) := by
     calc
       _ ≤ A * A ^ 2 * (m + 1 : ℝ) := by gcongr
-      _ ≤ T ^ 3 := by
-        dsimp [T]
-        have! hm3 : (m + 1 : ℝ) ≤ (m + 1 : ℝ) ^ 3 := le_self_pow₀ hm (by norm_num)
-        nlinarith only [mul_le_mul_of_nonneg_left hm3 (show 0 ≤ A ^ 3 by positivity)]
+      _ = A ^ 3 * (m + 1 : ℝ) := by ring
+      _ ≤ A ^ 3 * (m + 1 : ℝ) ^ 3 :=
+        mul_le_mul_of_nonneg_left (le_self_pow₀ hm (by norm_num))
+          (pow_nonneg (zero_le_three.trans hA3) _)
+      _ = T ^ 3 := (mul_pow _ _ _).symm
       _ ≤ _ := pow_le_pow_right₀ hT1 (by omega)
   have! hsum : (d : ℝ) * (((K : ℝ) * (m + 1 : ℝ)) ^ (2 * K) / r) +
       4 * Real.pi * (d + 1 : ℝ) ^ 2 * (m + 1 : ℝ) +
       (d : ℝ) * ((K : ℝ) * (m + 1 : ℝ)) ^ (2 * K) ≤ T ^ (2 * K + 2) := by
     calc
-      _ ≤ 3 * T ^ (2 * K + 1) := by linarith
+      _ ≤ T ^ (2 * K + 1) + T ^ (2 * K + 1) + T ^ (2 * K + 1) :=
+        add_le_add (add_le_add hfirst hsecond) hthird
+      _ = 3 * T ^ (2 * K + 1) := by ring
       _ ≤ T * T ^ (2 * K + 1) :=
-        mul_le_mul_of_nonneg_right (by linarith) (pow_nonneg (by linarith) _)
+        mul_le_mul_of_nonneg_right (hA3.trans hT) (pow_nonneg hT0 _)
       _ = _ := by rw [show 2 * K + 2 = (2 * K + 1) + 1 by omega, pow_succ]; ring
   calc
     _ ≤ (T ^ (2 * K + 2)) ^ m := pow_le_pow_left₀ (by positivity) hsum _
@@ -4886,7 +4903,7 @@ theorem finite_inverse_radius (D d : ℕ) (hd : 0 < d) (hdD : d ≤ D)
   have! hD : 0 < D := hd.trans_le hdD
   have! hd1 : (1 : ℝ) ≤ d := by exact_mod_cast hd
   have! hD1 : (1 : ℝ) ≤ D := by exact_mod_cast hD
-  have hdD' : (d : ℝ) ≤ D := by exact_mod_cast hdD
+  have! hdD' : (d : ℝ) ≤ D := by exact_mod_cast hdD
   have! hCpos : 0 < C := by linarith
   have! hspos : 0 < Real.sqrt (D : ℝ) := Real.sqrt_pos.mpr (by positivity)
   have! hs1 : 1 ≤ Real.sqrt (D : ℝ) := by
@@ -5126,7 +5143,7 @@ theorem finite_inverse_with_cutoff
   have! hζ1 : ζ ≤ 1 := by
     have! hδ4 := pow_le_one₀ hδ.le hδ1 (n := 4)
     have! hp := mul_le_mul hδ4 hH1 hHpos.le zero_le_one
-    have hp' := mul_le_mul hp hβ₁.2 hβ₁pos.le (by norm_num : (0 : ℝ) ≤ 1 * 1)
+    have! hp' := mul_le_mul hp hβ₁.2 hβ₁pos.le (by norm_num : (0 : ℝ) ≤ 1 * 1)
     have! hs : 1 ≤ Real.sqrt (2 : ℝ) :=
       (Real.le_sqrt (by norm_num) (by norm_num)).mpr (by norm_num)
     apply (div_le_one (by positivity : 0 < Real.sqrt (2 : ℝ))).mpr
@@ -5143,7 +5160,8 @@ theorem finite_inverse_with_cutoff
   have! hrsmall : r < 1 / 8 := by linarith only [hrr, hρsmall]
   have! herror : max (L : ℝ) 1 * S.card * r / (ρ / 100) ≤ ζ / 100 := by
     have! hd : (0 : ℝ) < S.card := by exact_mod_cast (Finset.card_pos.mpr ⟨1, hS⟩)
-    have! hden : 0 < 100 * T₀ * S.card := by positivity
+    have! hden : 0 < 100 * T₀ * S.card :=
+      mul_pos (mul_pos (by norm_num) (zero_lt_one.trans_le hT₀)) hd
     have! hm := (le_div_iff₀ hden).mp hrerr
     apply (div_le_iff₀ hr₁).mpr
     change T₀ * S.card * r ≤ ζ / 100 * (ρ / 100)
@@ -5159,7 +5177,8 @@ theorem finite_inverse_with_cutoff
   let β := graphBohrMass cutoff T r
   let γ := ζ * β * Real.sqrt β / 4
   have! hβpos : 0 < β := graphBohrMass_pos cutoff hb0 hb1 hbone T hr hrsmall
-  have! hγpos : 0 < γ := by dsimp [γ]; positivity
+  have! hγpos : 0 < γ := div_pos (mul_pos (mul_pos hζ hβpos) (Real.sqrt_pos.2 hβpos))
+    (by norm_num)
   have! hdP : (S.card : ℝ) + Real.log (1 / ρ) ≤ P := by
     apply hrank.trans
     change (10 : ℝ) ^ 50 * B ^ 4 ≤ R * B ^ 8
@@ -5176,13 +5195,13 @@ theorem finite_inverse_with_cutoff
     (hKR.trans hRP) hdP hζP hTP hDT hrlog
     (graphBohrMass_bounds cutoff hb0 hb1 hbone T hr hrsmall).1
   have! hX0 : 0 ≤ (T.card : ℝ) + Real.log (1 / r) + 1 := by
-    have! hh := Real.log_nonneg ((one_le_div hr).mpr (by linarith only [hrsmall] : r ≤ 1))
-    positivity
+    have! hlog := Real.log_nonneg ((one_le_div hr).mpr (by linarith only [hrsmall] : r ≤ 1))
+    exact add_nonneg (add_nonneg (Nat.cast_nonneg _) hlog) zero_le_one
   obtain ⟨hcomplex, hγbudget⟩ := hbudget B hB
     ((T.card : ℝ) + Real.log (1 / r) + 1) hX0 hnum.1
   have! hγlog : Real.log (1 / γ) ≤ (C : ℝ) * B ^ C := hnum.2.trans hγbudget
   have! hγbound : (Real.exp ((C : ℝ) * B ^ C))⁻¹ ≤ γ := by
-    have! hh := (Real.log_le_iff_le_exp (by positivity : 0 < 1 / γ)).mp hγlog
+    have! hh := (Real.log_le_iff_le_exp (one_div_pos.mpr hγpos)).mp hγlog
     apply (inv_le_iff_one_le_mul₀' (Real.exp_pos _)).mpr
     exact (div_le_iff₀ hγpos).mp hh
   refine ⟨T.card + T.card, A', quadraticChartComplexity_mono hA' hcomplex, hA'b, ?_⟩
