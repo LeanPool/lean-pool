@@ -10,7 +10,13 @@ public import LeanPool.SolovayKitaev.QuantumInfo.SolovayKitaevCount
 /-!
 # Clifford+T approximation in the operator norm
 
-This file proves the two statements of `Challenge.lean` from the copied csd-lean4 files.
+This file ports the two statements from Zayn Blore’s standalone
+`SolovayKitaevLean/Basic.lean` at commit `4579418f`. The recursive bound adapts
+Sections 3–4 of Dawson and Nielsen to the original Clifford+T gates. The
+base net gives a determinant-one residual via the gap between eighth roots
+of unity, so the commutator recursion applies even though the input
+generators need not have determinant one.
+
 `solovay_kitaev` is `SolovayKitaev.SU2.exists_word_approx_polylog`, restated with Mathlib's
 `Matrix.specialUnitaryGroup` in place of `SolovayKitaev.SU2.su2Set` and with the exponent written
 out in place of `SolovayKitaev.SU2.skExponent`. `exponent_mem_Ioo` is `three_lt_skExponent` and

@@ -47,13 +47,8 @@ dense in `U(2)` modulo phase needs a second axis and the Euler decomposition. Th
 `CliffordTDensity.lean`. This file does not treat `U(2ⁿ)`. It makes no efficiency claim. The
 Solovay–Kitaev word count is in `SolovayKitaevCount.lean`.
 
-*Provenance:* copied from csd-lean4 (`zblore/csd-lean4`, commit `30850da3`), file
-`CsdLean4/Mathlib/SolovayKitaev/CliffordTAngle.lean`,
-with imports renamed from `CsdLean4.Mathlib` to
-`SolovayKitaevLean`. The code is unchanged, except that `hGateM` and `tGateM` were moved earlier
-in the file, so that their elaborated definitions match `Challenge.lean`'s copies. The comments
-were edited for this repository to remove csd-lean4's internal notes and references to files that
-are not here.
+*Provenance:* adapted from the standalone Solovay–Kitaev release. The earlier
+csd-lean4 source at commit `30850da3` is `CsdLean4/Mathlib/QuantumInfo/CliffordTAngle.lean`.
 
 References: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information* §4.5.3 and
 Exercise 4.11; C. M. Dawson, M. A. Nielsen, quant-ph/0505030 §2 (the Solovay–Kitaev setting).

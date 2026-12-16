@@ -69,10 +69,9 @@ depend on it.
 **The factor bound needs `0 ≤ φ ≤ π`** for the standard pair, which is where the sign analysis
 `(2c + 1)(c - 1) ≤ 0` holds; `exists_skComm_norm_eq` only ever produces angles in that range.
 
-*Provenance:* copied from csd-lean4 (`zblore/csd-lean4`, commit `30850da3`), file
-`CsdLean4/Mathlib/SolovayKitaev/CommutatorDecomposition.lean`, with imports renamed from
-`CsdLean4.Mathlib` to `SolovayKitaevLean`. The code is unchanged. The comments were edited for this
-repository to remove csd-lean4's internal notes and references to files that are not here.
+*Provenance:* adapted from the standalone Solovay–Kitaev release. The earlier
+csd-lean4 source at commit `30850da3` is
+`CsdLean4/Mathlib/QuantumInfo/CommutatorDecomposition.lean`.
 
 References: C. Dawson, M. Nielsen, *The Solovay-Kitaev algorithm*, Quantum Inf. Comput. 6 (2006) 81,
 §4 (the group-commutator decomposition); M. Nielsen, I. Chuang, *Quantum Computation and Quantum

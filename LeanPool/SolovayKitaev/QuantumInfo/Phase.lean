@@ -7,7 +7,13 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
-/-! # The Clifford+T phase and its eighth-root identities -/
+/-!
+# The Clifford+T phase and its eighth-root identities
+
+The phase definitions and identities come from
+`SolovayKitaevLean/QuantumInfo/Magic.lean` in Zayn Blore’s standalone release
+at commit `4579418f`.
+-/
 
 @[expose] public section
 

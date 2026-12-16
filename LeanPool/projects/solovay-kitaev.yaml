@@ -12,9 +12,8 @@ entry_module: LeanPool.SolovayKitaev
 authors:
   - Zayn Blore
 source:
-  title: The Solovay–Kitaev algorithm
-  arxiv: quant-ph/0505030
-  url: https://github.com/zblore/solovay-kitaev-lean/tree/4579418fe09fefdfee33f54e018c854e14ff86fb
+  title: The Solovay–Kitaev theorem for Clifford+T words
+  url: https://github.com/zblore/solovay-kitaev-lean/blob/4579418fe09fefdfee33f54e018c854e14ff86fb/SolovayKitaevLean/Basic.lean
   github_repo: zblore/solovay-kitaev-lean
   commit: 4579418fe09fefdfee33f54e018c854e14ff86fb
   announcement_url: https://data.palomar-registry.org/entries/PALOMAR-2026-11-17-000008-v1.json
@@ -34,10 +33,15 @@ main_results:
       every SU(2) matrix is within ε in the operator norm of the value of an
       H, T, T⁻¹ word of length at most K times log(1/ε) to the power
       log(5)/log(3/2).
-    source_ref: Dawson and Nielsen, Sections 3 and 4, specialized to the concrete gates.
+    source_ref: >-
+      Zayn Blore, solovay_kitaev in the pinned Basic.lean.
+      The proof adapts Dawson and Nielsen’s recursion in Sections 3 and 4
+      using a determinant-gap argument for the original H, T and T⁻¹ gates.
   - declaration: SolovayKitaev.exponent_mem_Ioo
     informal: The exponent log(5)/log(3/2) is strictly between 3 and 4.
-    source_ref: The exact exponent in the proof of the Dawson–Nielsen recursion bound.
+    source_ref: >-
+      Zayn Blore, exponent_mem_Ioo in the pinned Basic.lean,
+      for the exponent from Dawson and Nielsen’s recursion bound.
 tags:
   - quantum-circuits
   - approximation

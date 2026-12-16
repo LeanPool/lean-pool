@@ -41,11 +41,8 @@ One axis. Filling `SU(2)` needs a second, non-parallel axis and the Euler decomp
 `U = R_u(α) R_v(β) R_u(γ)`. That is in `CliffordTDensity.lean`, whose header describes the route.
 Nothing here claims density in `U(2)`.
 
-*Provenance:* copied from csd-lean4 (`zblore/csd-lean4`, commit `30850da3`), file
-`CsdLean4/Mathlib/SolovayKitaev/SU2Rotation.lean`,
-with imports renamed from `CsdLean4.Mathlib` to
-`SolovayKitaevLean`. The code is unchanged. The comments were edited for this repository to remove
-csd-lean4's internal notes and references to files that are not here.
+*Provenance:* adapted from the standalone Solovay–Kitaev release. The earlier
+csd-lean4 source at commit `30850da3` is `CsdLean4/Mathlib/QuantumInfo/SU2Rotation.lean`.
 
 References: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information* §4.2 (the
 Bloch/axis–angle form) and §4.5.3.

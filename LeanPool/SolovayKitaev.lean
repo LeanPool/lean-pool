@@ -10,7 +10,7 @@ public import LeanPool.SolovayKitaev.Basic
 /-!
 # Solovay–Kitaev approximation by Clifford+T words
 
-Source: arxiv:quant-ph/0505030, url:https://github.com/zblore/solovay-kitaev-lean/tree/4579418fe09fefdfee33f54e018c854e14ff86fb
+Source: url:https://github.com/zblore/solovay-kitaev-lean/blob/4579418fe09fefdfee33f54e018c854e14ff86fb/SolovayKitaevLean/Basic.lean
 Authors: Zayn Blore
 Status: verified
 Main declarations: `SolovayKitaev.solovay_kitaev`, `SolovayKitaev.exponent_mem_Ioo`

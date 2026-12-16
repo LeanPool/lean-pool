@@ -54,11 +54,8 @@ product of two `CNOT`s and single-qubit gates — is not in this repository.
 matrices readable. It is the value of Mathlib's `Circle.exp t`. Nothing here needs the circle
 group.
 
-*Provenance:* copied from csd-lean4 (`zblore/csd-lean4`, commit `30850da3`), file
-`CsdLean4/Mathlib/SolovayKitaev/EulerDecomposition.lean`,
-with imports renamed from `CsdLean4.Mathlib`
-to `SolovayKitaevLean`. The code is unchanged. The comments were edited for this repository to
-remove csd-lean4's internal notes and references to files that are not here.
+*Provenance:* adapted from the standalone Solovay–Kitaev release. The earlier
+csd-lean4 source at commit `30850da3` is `CsdLean4/Mathlib/QuantumInfo/EulerDecomposition.lean`.
 
 References: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information* Theorem 4.1
 and Corollary 4.2 (§4.2, §4.3); `SU2Rotation.lean` for the axis–angle layer.

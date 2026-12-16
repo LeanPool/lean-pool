@@ -56,11 +56,8 @@ produces; nothing here claims it is attained, or that these are the shortest wor
 `CliffordTNet.lean`: `ℓ₀` is whatever the compactness argument produced, with no bound in terms
 of `ε₀`.
 
-*Provenance:* copied from csd-lean4 (`zblore/csd-lean4`, commit `30850da3`), file
-`CsdLean4/Mathlib/SolovayKitaev/CliffordTWords.lean`,
-with imports renamed from `CsdLean4.Mathlib` to
-`SolovayKitaevLean`. The code is unchanged. The comments were edited for this repository to remove
-csd-lean4's internal notes and references to files that are not here.
+*Provenance:* adapted from the standalone Solovay–Kitaev release. The earlier
+csd-lean4 source at commit `30850da3` is `CsdLean4/Mathlib/QuantumInfo/CliffordTWords.lean`.
 
 References: C. Dawson, M. Nielsen, *The Solovay-Kitaev algorithm*, Quantum Inf. Comput. 6 (2006) 81,
 §3, eqs. (2), (5) and (8) (the gate count); `CliffordTNet.lean`, `SolovayKitaevStep.lean`,

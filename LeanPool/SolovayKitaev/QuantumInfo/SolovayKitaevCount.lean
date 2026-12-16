@@ -77,11 +77,8 @@ claimed here.
 **Nothing is computed.** The word is produced by a recursion over an existence statement, not by
 an algorithm, and `skErr`'s constant `33` is a sufficient one rather than the best.
 
-*Provenance:* copied from csd-lean4 (`zblore/csd-lean4`, commit `30850da3`), file
-`CsdLean4/Mathlib/SolovayKitaev/SolovayKitaevCount.lean`,
-with imports renamed from `CsdLean4.Mathlib`
-to `SolovayKitaevLean`. The code is unchanged. The comments were edited for this repository to
-remove csd-lean4's internal notes and references to files that are not here.
+*Provenance:* adapted from the standalone Solovay–Kitaev release. The earlier
+csd-lean4 source at commit `30850da3` is `CsdLean4/Mathlib/QuantumInfo/SolovayKitaevCount.lean`.
 
 References: C. Dawson, M. Nielsen, *The Solovay-Kitaev algorithm*, Quantum Inf. Comput. 6 (2006) 81,
 §§3–4; `SolovayKitaevStep.lean`, `CliffordTWords.lean`, `CliffordTNet.lean`,

@@ -56,11 +56,8 @@ indifferent to it.
 what the recursion's error does *given* the recurrence, and the recurrence is justified by the
 estimates above rather than by an implemented algorithm.
 
-*Provenance:* copied from csd-lean4 (`zblore/csd-lean4`, commit `30850da3`), file
-`CsdLean4/Mathlib/SolovayKitaev/SolovayKitaevStep.lean`,
-with imports renamed from `CsdLean4.Mathlib`
-to `SolovayKitaevLean`. The code is unchanged. The comments were edited for this repository to
-remove csd-lean4's internal notes and references to files that are not here.
+*Provenance:* adapted from the standalone Solovay–Kitaev release. The earlier
+csd-lean4 source at commit `30850da3` is `CsdLean4/Mathlib/QuantumInfo/SolovayKitaevStep.lean`.
 
 References: C. Dawson, M. Nielsen, *The Solovay-Kitaev algorithm*, Quantum Inf. Comput. 6 (2006) 81,
 §3 (the recursion, eq. (1)) and §4.2, Lemma 1 (the perturbation bound);

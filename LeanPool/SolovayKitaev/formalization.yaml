@@ -17,10 +17,16 @@ classification:
   - 68Q12
   - 81P65
 sources:
+- title: The Solovay–Kitaev theorem for Clifford+T words
+  relationship: adapts
+  id: https://github.com/zblore/solovay-kitaev-lean/blob/4579418fe09fefdfee33f54e018c854e14ff86fb/SolovayKitaevLean/Basic.lean
+  location: Blore’s single-qubit gate-count theorem and exponent bounds in Basic.lean.
 - title: The Solovay–Kitaev algorithm
-  relationship: formalizes
+  relationship: adapts
   id: https://arxiv.org/abs/quant-ph/0505030
-  location: Sections 3 and 4. The Lean theorem gives the concrete single-qubit gate-count bound.
+  location: Sections 3 and 4 supply the recursion and exponent. Blore proves that
+    the original Clifford+T gates yield a determinant-one residual at the base
+    of that recursion. The recursive step therefore works in SU(2).
 related_formalizations:
 - name: zblore/solovay-kitaev-lean
   id: https://github.com/zblore/solovay-kitaev-lean/tree/4579418fe09fefdfee33f54e018c854e14ff86fb

@@ -49,11 +49,8 @@ what is used; the sphere picture appears nowhere below.
 **Modulo phase is not addressed.** The net is for `det = 1`. The phase quotient of
 `exists_phase_mem_cliffordTLim` is not used.
 
-*Provenance:* copied from csd-lean4 (`zblore/csd-lean4`, commit `30850da3`), file
-`CsdLean4/Mathlib/SolovayKitaev/CliffordTNet.lean`,
-with imports renamed from `CsdLean4.Mathlib` to
-`SolovayKitaevLean`. The code is unchanged. The comments were edited for this repository to remove
-csd-lean4's internal notes and references to files that are not here.
+*Provenance:* adapted from the standalone Solovay–Kitaev release. The earlier
+csd-lean4 source at commit `30850da3` is `CsdLean4/Mathlib/QuantumInfo/CliffordTNet.lean`.
 
 References: C. Dawson, M. Nielsen, *The Solovay-Kitaev algorithm*, Quantum Inf. Comput. 6 (2006) 81,
 §3 (the `ε₀`-net as the base case); M. Nielsen, I. Chuang, *Quantum Computation and Quantum

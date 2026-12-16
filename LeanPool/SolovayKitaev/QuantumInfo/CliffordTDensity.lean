@@ -76,11 +76,8 @@ that is true (the monoid itself is countable). The `n`-qubit statement is not in
 This file makes no efficiency claim. How many gates an `ε`-approximation costs is the
 Solovay–Kitaev theorem, which is in `SolovayKitaevCount.lean`.
 
-*Provenance:* copied from csd-lean4 (`zblore/csd-lean4`, commit `30850da3`), file
-`CsdLean4/Mathlib/SolovayKitaev/CliffordTDensity.lean`,
-with imports renamed from `CsdLean4.Mathlib`
-to `SolovayKitaevLean`. The code is unchanged. The comments were edited for this repository to
-remove csd-lean4's internal notes and references to files that are not here.
+*Provenance:* adapted from the standalone Solovay–Kitaev release. The earlier
+csd-lean4 source at commit `30850da3` is `CsdLean4/Mathlib/QuantumInfo/CliffordTDensity.lean`.
 
 References: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information* §4.5.3 and
 Exercise 4.11; C. M. Dawson, M. A. Nielsen, quant-ph/0505030 §2;
@@ -262,50 +259,46 @@ theorem axisRot_neg_axis (a b c θ : ℝ) : axisRot (-a) (-b) (-c) θ = axisRot 
   rw [axisRot, axisRot, show -θ / 2 = -(θ / 2) by ring, Real.cos_neg, Real.sin_neg]
   congr 1 <;> ring
 
+private theorem cos_sq_sub_sin_sq_pi_div_eight :
+    Real.cos (π / 8) ^ 2 - Real.sin (π / 8) ^ 2 = Real.sqrt 2 / 2 := by
+  have h := Real.cos_two_mul' (π / 8)
+  rw [show 2 * (π / 8) = π / 4 by ring, Real.cos_pi_div_four] at h
+  linarith [h]
+
+private theorem two_mul_sin_mul_cos_pi_div_eight :
+    2 * (Real.sin (π / 8) * Real.cos (π / 8)) = Real.sqrt 2 / 2 := by
+  have h := Real.sin_two_mul (π / 8)
+  rw [show 2 * (π / 8) = π / 4 by ring, Real.sin_pi_div_four] at h
+  linarith [h]
+
 /-- Conjugating a `z` rotation by `R_y(π/4)` tilts its axis to `(1, 0, 1)/√2`. -/
 theorem ryMat_conj_rzMat (t : ℝ) :
     Euler.ryMat (π / 4) * Euler.rzMat t * Euler.ryMat (-(π / 4))
       = axisRot (Real.sqrt 2 / 2) 0 (Real.sqrt 2 / 2) t := by
   have h2 : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
   have hpy : Real.sin (π / 8) ^ 2 + Real.cos (π / 8) ^ 2 = 1 := Real.sin_sq_add_cos_sq _
-  have hdiff : Real.cos (π / 8) ^ 2 - Real.sin (π / 8) ^ 2 = Real.sqrt 2 / 2 := by
-    have h := Real.cos_two_mul' (π / 8)
-    rw [show 2 * (π / 8) = π / 4 by ring, Real.cos_pi_div_four] at h
-    linarith [h]
-  have hprod : 2 * (Real.sin (π / 8) * Real.cos (π / 8)) = Real.sqrt 2 / 2 := by
-    have h := Real.sin_two_mul (π / 8)
-    rw [show 2 * (π / 8) = π / 4 by ring, Real.sin_pi_div_four] at h
-    linarith [h]
   rw [Euler.ryMat, Euler.rzMat, Euler.ryMat, axisRot, axisRot, axisRot, axisRot,
     show π / 4 / 2 = π / 8 by ring, show -(π / 4) / 2 = -(π / 8) by ring,
     Real.cos_neg, Real.sin_neg, su2_mul, su2_mul]
   congr 1
   · linear_combination Real.cos (t / 2) * hpy
-  · linear_combination Real.sin (t / 2) * hprod
+  · linear_combination Real.sin (t / 2) * two_mul_sin_mul_cos_pi_div_eight
   · ring
-  · linear_combination Real.sin (t / 2) * hdiff
+  · linear_combination Real.sin (t / 2) * cos_sq_sub_sin_sq_pi_div_eight
 
 /-- Conjugating an `x` rotation by `R_y(π/4)` tilts its axis to `(1, 0, -1)/√2`. -/
 theorem ryMat_conj_axisRot_x (t : ℝ) :
     Euler.ryMat (π / 4) * axisRot 1 0 0 t * Euler.ryMat (-(π / 4))
       = axisRot (Real.sqrt 2 / 2) 0 (-(Real.sqrt 2 / 2)) t := by
   have hpy : Real.sin (π / 8) ^ 2 + Real.cos (π / 8) ^ 2 = 1 := Real.sin_sq_add_cos_sq _
-  have hdiff : Real.cos (π / 8) ^ 2 - Real.sin (π / 8) ^ 2 = Real.sqrt 2 / 2 := by
-    have h := Real.cos_two_mul' (π / 8)
-    rw [show 2 * (π / 8) = π / 4 by ring, Real.cos_pi_div_four] at h
-    linarith [h]
-  have hprod : 2 * (Real.sin (π / 8) * Real.cos (π / 8)) = Real.sqrt 2 / 2 := by
-    have h := Real.sin_two_mul (π / 8)
-    rw [show 2 * (π / 8) = π / 4 by ring, Real.sin_pi_div_four] at h
-    linarith [h]
   rw [Euler.ryMat, axisRot, Euler.ryMat, axisRot, axisRot, axisRot,
     show π / 4 / 2 = π / 8 by ring, show -(π / 4) / 2 = -(π / 8) by ring,
     Real.cos_neg, Real.sin_neg, su2_mul, su2_mul]
   congr 1
   · linear_combination Real.cos (t / 2) * hpy
-  · linear_combination Real.sin (t / 2) * hdiff
+  · linear_combination Real.sin (t / 2) * cos_sq_sub_sin_sq_pi_div_eight
   · ring
-  · linear_combination (-(Real.sin (t / 2))) * hprod
+  · linear_combination (-(Real.sin (t / 2))) * two_mul_sin_mul_cos_pi_div_eight
 
 /-- Conjugating a `y` rotation by `R_z(-π/2)` turns its axis into `x`. -/
 theorem rzMat_conj_ryMat (γ : ℝ) :
@@ -509,11 +502,8 @@ theorem uAxis_unit : (Real.sqrt 2 / 2) ^ 2 + (0 : ℝ) ^ 2 + (Real.sqrt 2 / 2) ^
   have h2 : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
   nlinarith [h2]
 
-theorem sqrt_two_inv_eq : (Real.sqrt 2)⁻¹ = Real.sqrt 2 / 2 := by
-  have h2 : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
-  have hne : Real.sqrt 2 ≠ 0 := by positivity
-  field_simp
-  linarith [h2]
+theorem sqrt_two_inv_eq : (Real.sqrt 2)⁻¹ = Real.sqrt 2 / 2 :=
+  sqrt_two_div_two.symm
 
 /-- `H` is the `π` rotation about `(1, 0, 1)/√2`, up to the phase `i`. -/
 theorem hGateM_eq_smul_su2 :
