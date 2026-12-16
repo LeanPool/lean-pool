@@ -26,11 +26,13 @@ def pull (m : Matrix α α (W p s R)) :
     WP α s R →ₐ[R] WP α s R :=
   waeval <| (m.map (W.map C)).mulVec wx
 
-/-- Degree and simultaneous divisibility. Use patterns `r` with `0 ≤ r j ≤ E`.
-We count the powers of a shared factor's base, allowing also a perturbation
-charged `E+s` times slot weight. Thus truncating in perturbation slots through
-weight `ρ D` we retain at least
-`((|r|-1)/n - |r|/E) * D` powers: `eq:witt-order`. -/
+/-- Degree and weighted vanishing after pulling back to every frame.
+For a pattern `r` with `r j ≤ E`, substitute `G ^ r j * Y j + Δ j` in slot `j`.
+The base of `G` has weighted order at least one and each `Δ j` satisfies
+`WLow w (E + s)`. The resulting order is bounded below by
+`((t - 1) / n - t / E + (E + s) * ρ) * D`, where `t` is the sum of the
+pattern and `n` is the number of slots. See `JetCount.target_regular` in
+`JetCount/InitialPolynomial.lean` for the regular-row criterion. -/
 structure IsTarget [DecidableEq α] [NeZero s] (E : ℕ)
     (M : β → (Matrix α α (W p s R))ˣ) (ρ D : ℝ)
     (f : WP α s R) : Prop where

@@ -16,9 +16,10 @@ import LeanPool.ABCConjecture.Cost.UpperBasic
 import LeanPool.ABCConjecture.ScaleLogs
 
 /-!
-# Saving on the stacked tail ([WJ] Section 12.1)
+# Saving on the stacked tail
 
-This bounds the price by applying the rectangle lemma with the rank bounds
+The tail bound adapts the rank argument in §12.1 of *The abc conjecture*.
+It bounds the price by applying the rectangle lemma with the rank bounds
 on the two cuts, using the common master-scale choices.
 
 The horizontal log-rank estimate pays:

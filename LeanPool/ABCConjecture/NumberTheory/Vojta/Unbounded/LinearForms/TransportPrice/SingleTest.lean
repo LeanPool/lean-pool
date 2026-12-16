@@ -14,9 +14,10 @@ import LeanPool.ABCConjecture.Cost.RestoreTest
 /-!
 # One test: restoring and pricing
 
-End of [WJ] §12.1. See `Restore.test_error` for the tensor identity describing either
-test error, `Restore.route_res` for the restriction used to bound its price, and
-`tailBound` for the key input.
+This adapts the decoding error bound of §12.1 of *The abc conjecture*.
+See `Restore.test_error` for the tensor identity describing either test error,
+`Restore.route_res` for the restriction used to bound its price, and `tailBound`
+for the key input.
 -/
 
 namespace OAI.NumberTheory.Vojta.Unbounded.LinearForms.TransportPrice

@@ -18,7 +18,7 @@ import LeanPool.ExtendedRiemannHypothesis.Transcendence.Arith.Place.Value
 /-!
 # Paying for the distinguished position
 
-Variant of the coupon bound of §11.3 of [WJ].
+Variant of the coupon bound of §11.3 of *The abc conjecture*.
 In the estimates of absolute values we describe bounds
 on log sizes as "costs" (distinct from tensor price). We bound absolute
 values at each place directly since the transport entries are integral;

@@ -13,8 +13,8 @@ public import LeanPool.ABCConjecture.Cost.FocusSpec
 /-!
 # Price of one test's errors: statement
 
-This is the analogue of Lemma "Price of the decoding errors" in §12.1 of
-*The abc conjecture*.
+This is the analogue of Lemma `activation:error` ("An upper bound for the decoding
+errors") in §12.1 of *The abc conjecture*.
 See `ABC.Cost.RestoreResult` for `testSpec (h : TailSpec) : TestSpec`.
 
 Compared to the manuscript:

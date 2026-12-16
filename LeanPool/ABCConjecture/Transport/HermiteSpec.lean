@@ -14,7 +14,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-!
 # Hermite move on a simple-root line
 
-The elementary-line interpolation interface in §7.2 of *The abc conjecture*.
+The repeated-node transport interface of Lemma `transport:hermite` in §7.3 of
+*The abc conjecture*.
 The masks are consecutive integer nodes repeated with a uniform multiplicity.
 Push them along the line by an arbitrary integer offset, at small leakage and
 controlled cost.
