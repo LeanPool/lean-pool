@@ -89,15 +89,6 @@ namespace SolovayKitaev.SU2
 
 /-! ### The quaternion conjugate, and the distance to the identity -/
 
-theorem su2_star (w x y z : ℝ) : star (su2 w x y z) = su2 w (-x) (-y) (-z) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [su2, Matrix.star_apply, Complex.ext_iff]
-
-theorem su2_star_mul_self {w x y z : ℝ} (hu : w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 = 1) :
-    star (su2 w x y z) * su2 w x y z = 1 := by
-  rw [su2_star, su2_mul, ← su2_one]
-  congr 1 <;> (first | linear_combination hu | linear_combination -hu | ring)
-
 theorem su2_add_star (w x y z : ℝ) :
     su2 w x y z + star (su2 w x y z) = ((2 * w : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
   rw [su2_star]
@@ -258,45 +249,6 @@ theorem exists_skComm_norm_eq {ε : ℝ} (h0 : 0 ≤ ε) (h2 : ε ≤ 2) :
   · have hW := norm_skW_sub_one_le h0φ hpiφ
     rwa [hnorm] at hW
 
-/-! ### Every determinant-one unitary is a unit quaternion -/
-
-/-- **The `su2` parametrisation is onto the determinant-one unitaries.** For `det U = 1` the
-inverse is the adjugate, and for a unitary it is the adjoint, so comparing the two gives
-`U 1 1 = conj (U 0 0)` and `U 1 0 = -conj (U 0 1)` — which is exactly the shape `su2` has. -/
-theorem exists_su2_of_det_one {U : Matrix (Fin 2) (Fin 2) ℂ}
-    (hU : U ∈ Matrix.unitaryGroup (Fin 2) ℂ) (hdet : U.det = 1) :
-    ∃ w x y z : ℝ, w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 = 1 ∧ U = su2 w x y z := by
-  have hstar : U⁻¹ = star U :=
-    Matrix.inv_eq_left_inv (Unitary.star_mul_self_of_mem hU)
-  have hadj : U⁻¹ = U.adjugate := by
-    rw [Matrix.inv_def, hdet]
-    simp
-  have hkey : star U = !![U 1 1, -U 0 1; -U 1 0, U 0 0] := by
-    rw [← hstar, hadj, Matrix.adjugate_fin_two]
-  have h11 : U 1 1 = starRingEnd ℂ (U 0 0) := by
-    have h : (star U) 0 0
-        = (!![U 1 1, -U 0 1; -U 1 0, U 0 0] : Matrix (Fin 2) (Fin 2) ℂ) 0 0 := by rw [hkey]
-    simp [Matrix.star_apply] at h
-    linear_combination -h
-  have h10 : U 1 0 = -starRingEnd ℂ (U 0 1) := by
-    have h : (star U) 1 0
-        = (!![U 1 1, -U 0 1; -U 1 0, U 0 0] : Matrix (Fin 2) (Fin 2) ℂ) 1 0 := by rw [hkey]
-    simp [Matrix.star_apply] at h
-    linear_combination h
-  have hrow : U 0 0 * starRingEnd ℂ (U 0 0) + U 0 1 * starRingEnd ℂ (U 0 1) = 1 := by
-    have h : (U * star U) 0 0 = (1 : Matrix (Fin 2) (Fin 2) ℂ) 0 0 := by
-      rw [Unitary.mul_star_self_of_mem hU]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply] at h
-    linear_combination h
-  have hrow' : Complex.normSq (U 0 0) + Complex.normSq (U 0 1) = 1 := by
-    rw [Complex.mul_conj, Complex.mul_conj] at hrow
-    exact_mod_cast hrow
-  refine ⟨(U 0 0).re, -(U 0 1).im, -(U 0 1).re, -(U 0 0).im, ?_, ?_⟩
-  · simp only [Complex.normSq_apply] at hrow'
-    linear_combination hrow'
-  · ext i j
-    fin_cases i <;> fin_cases j <;> simp [su2, h11, h10, Complex.ext_iff]
-
 /-! ### Moving the axis: conjugation by a `π`-rotation reflects it -/
 
 /-- **Conjugating by a `π`-rotation about `m̂` reflects the vector part in `m̂`**, fixing the
@@ -314,24 +266,6 @@ theorem su2_conj_pure {m₁ m₂ m₃ : ℝ} (hm : m₁ ^ 2 + m₂ ^ 2 + m₃ ^ 
   · linear_combination (-x) * hm
   · linear_combination (-y) * hm
   · linear_combination (-z) * hm
-
-/-- A unit quaternion is a unitary matrix. -/
-theorem su2_mem_unitary {w x y z : ℝ} (hu : w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 = 1) :
-    su2 w x y z ∈ unitary (Matrix (Fin 2) (Fin 2) ℂ) := by
-  refine Unitary.mem_iff.2 ⟨su2_star_mul_self hu, ?_⟩
-  rw [su2_star, su2_mul, ← su2_one]
-  congr 1
-  · linear_combination hu
-  · ring
-  · ring
-  · ring
-
-theorem axisRot_mem_unitary {a b c : ℝ} (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) (θ : ℝ) :
-    axisRot a b c θ ∈ unitary (Matrix (Fin 2) (Fin 2) ℂ) := by
-  rw [axisRot]
-  refine su2_mem_unitary ?_
-  have h := Real.sin_sq_add_cos_sq (θ / 2)
-  linear_combination Real.sin (θ / 2) ^ 2 * hu + h
 
 /-- **The bisector reflection swaps two vectors of equal length.** No normalisation is needed: the
 same bisector works at any common length, which is what keeps the assembly free of axis arithmetic.
@@ -459,26 +393,22 @@ theorem exists_commutator_of_det_one {U : Matrix (Fin 2) (Fin 2) ℂ}
   have hsq : (2 * Real.sin (φ / 2) ^ 2) ^ 2 = 2 - 2 * w := by
     rw [h2s, hnormU, Real.sq_sqrt hnn]
   have hw' : w = 1 - 2 * Real.sin (φ / 2) ^ 4 := by linear_combination hsq / 2
-  -- the commutator as a quaternion with the same scalar part
-  have hKeq : skComm φ = su2 w (2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3)
-      (-(2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3))
-      (2 * Real.cos (φ / 2) ^ 2 * Real.sin (φ / 2) ^ 2) := by
+  let firstCoordinate := 2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3
+  let thirdCoordinate := 2 * Real.cos (φ / 2) ^ 2 * Real.sin (φ / 2) ^ 2
+  have hKeq : skComm φ = su2 w firstCoordinate (-firstCoordinate) thirdCoordinate := by
     rw [skComm_eq, hw']
   have hKunit := skComm_unit φ
   rw [← hw'] at hKunit
-  -- the two vector parts have the same length
+  change w ^ 2 + firstCoordinate ^ 2 + (-firstCoordinate) ^ 2 + thirdCoordinate ^ 2 = 1 at hKunit
   have hlenU : x ^ 2 + y ^ 2 + z ^ 2 = 1 - w ^ 2 := by linarith [hunit]
-  have hlenK : (2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3) ^ 2
-      + (-(2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3)) ^ 2
-      + (2 * Real.cos (φ / 2) ^ 2 * Real.sin (φ / 2) ^ 2) ^ 2 = 1 - w ^ 2 := by
+  have hlenK : firstCoordinate ^ 2 + (-firstCoordinate) ^ 2 + thirdCoordinate ^ 2 = 1 - w ^ 2 := by
     linear_combination hKunit
   have hVu : skV φ ∈ unitary (Matrix (Fin 2) (Fin 2) ℂ) := by
     rw [skV]; exact axisRot_mem_unitary (by norm_num) φ
   have hWu : skW φ ∈ unitary (Matrix (Fin 2) (Fin 2) ℂ) := by
     rw [skW]; exact axisRot_mem_unitary (by norm_num) φ
-  by_cases hopp : (0 : ℝ) < (2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3 + x) ^ 2
-      + (-(2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3) + y) ^ 2
-      + (2 * Real.cos (φ / 2) ^ 2 * Real.sin (φ / 2) ^ 2 + z) ^ 2
+  by_cases hopp : 0 < (firstCoordinate + x) ^ 2 + (-firstCoordinate + y) ^ 2
+      + (thirdCoordinate + z) ^ 2
   · -- the generic case: rotate the commutator's axis onto `U`'s
     obtain ⟨m₁, m₂, m₃, hm, hr₁, hr₂, hr₃⟩ := bisector_reflect hlenK hlenU hopp
     have hSu : su2 0 m₁ m₂ m₃ ∈ unitary (Matrix (Fin 2) (Fin 2) ℂ) :=
@@ -497,38 +427,15 @@ theorem exists_commutator_of_det_one {U : Matrix (Fin 2) (Fin 2) ℂ}
     · rw [norm_conj_sub_one hSu]
       exact hWb
   · -- the opposite case: `U` is the adjoint of the commutator, i.e. the same pair swapped
-    have hzero : (2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3 + x) ^ 2
-        + (-(2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3) + y) ^ 2
-        + (2 * Real.cos (φ / 2) ^ 2 * Real.sin (φ / 2) ^ 2 + z) ^ 2 = 0 := by
-      have hge : (0 : ℝ) ≤ (2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3 + x) ^ 2
-          + (-(2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3) + y) ^ 2
-          + (2 * Real.cos (φ / 2) ^ 2 * Real.sin (φ / 2) ^ 2 + z) ^ 2 := by positivity
-      linarith [not_lt.1 hopp]
-    have hsq1 : (2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3 + x) ^ 2 = 0 := by
-      linarith [sq_nonneg (-(2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3) + y),
-        sq_nonneg (2 * Real.cos (φ / 2) ^ 2 * Real.sin (φ / 2) ^ 2 + z),
-        sq_nonneg (2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3 + x), hzero]
-    have hsq2 : (-(2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3) + y) ^ 2 = 0 := by
-      linarith [sq_nonneg (-(2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3) + y),
-        sq_nonneg (2 * Real.cos (φ / 2) ^ 2 * Real.sin (φ / 2) ^ 2 + z),
-        sq_nonneg (2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3 + x), hzero]
-    have hsq3 : (2 * Real.cos (φ / 2) ^ 2 * Real.sin (φ / 2) ^ 2 + z) ^ 2 = 0 := by
-      linarith [sq_nonneg (-(2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3) + y),
-        sq_nonneg (2 * Real.cos (φ / 2) ^ 2 * Real.sin (φ / 2) ^ 2 + z),
-        sq_nonneg (2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3 + x), hzero]
-    have hx : x = -(2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3) := by
-      have h := sq_eq_zero_iff.1 hsq1
-      linarith
-    have hy : y = 2 * Real.cos (φ / 2) * Real.sin (φ / 2) ^ 3 := by
-      have h := sq_eq_zero_iff.1 hsq2
-      linarith
-    have hz : z = -(2 * Real.cos (φ / 2) ^ 2 * Real.sin (φ / 2) ^ 2) := by
-      have h := sq_eq_zero_iff.1 hsq3
-      linarith
+    have hzero : (firstCoordinate + x) ^ 2 + (-firstCoordinate + y) ^ 2
+        + (thirdCoordinate + z) ^ 2 = 0 :=
+      le_antisymm (le_of_not_gt hopp) (by positivity)
+    obtain ⟨hxSum, hySum, hzSum⟩ := eq_zero_of_sum_three_sq_eq_zero hzero
+    have hx : x = -firstCoordinate := by linarith
+    have hy : y = firstCoordinate := by linarith
+    have hz : z = -thirdCoordinate := by linarith
     have hUstar : U = star (skComm φ) := by
-      rw [hKeq, su2_star, hUeq, hx, hy, hz]
-      congr 1
-      ring
+      rw [hKeq, su2_star, hUeq, hx, hy, hz, neg_neg]
     refine ⟨skW φ, skV φ, hWu, hVu, ?_, ?_, ?_, ?_, ?_⟩
     · rw [skW, axisRot_det (by norm_num)]
     · rw [skV, axisRot_det (by norm_num)]

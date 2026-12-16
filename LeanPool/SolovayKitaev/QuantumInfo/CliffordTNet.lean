@@ -24,9 +24,8 @@ that is all this file does.
 * `isClosed_unitaryGroup` — the unitary group of any finite index type is closed, as the preimage
   of `{1}` under `U ↦ U⋆U`. Mathlib has `IsCompact.matrix` for entrywise-compact sets but not
   this statement about the unitary group;
-* `isCompact_su2Set` — **the special unitary `2 × 2` matrices are compact**: closed (the unitary
-  condition and `det = 1` are both closed conditions) and inside the closed unit ball, because a
-  unitary has operator norm `1` in the C\*-norm;
+* `isCompact_specialUnitaryGroup` — **the special unitary `2 × 2` matrices are compact**:
+  the unitary and determinant conditions are closed, and every unitary has operator norm `1`;
 * `exists_finite_cliffordT_net` — **the base case**: for every `ε > 0` there is a `Finset` of
   genuine Clifford+T *words* such that every determinant-one unitary is within `ε` of one of them.
 
@@ -99,34 +98,38 @@ theorem isClosed_unitaryGroup {n : Type*} [Fintype n] [DecidableEq n] :
 
 /-! ### SU(2) is compact -/
 
-/-- The determinant-one unitaries: the target set Solovay–Kitaev approximates. -/
-def su2Set : Set (Matrix (Fin 2) (Fin 2) ℂ) :=
-  {U | U ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧ U.det = 1}
-
-theorem isClosed_su2Set : IsClosed su2Set := by
-  have hset : su2Set = (Matrix.unitaryGroup (Fin 2) ℂ : Set (Matrix (Fin 2) (Fin 2) ℂ))
-      ∩ (fun U : Matrix (Fin 2) (Fin 2) ℂ => U.det) ⁻¹' {1} := rfl
+/-- Determinant one is a closed condition on the unitary group. -/
+theorem isClosed_specialUnitaryGroup :
+    IsClosed (Matrix.specialUnitaryGroup (Fin 2) ℂ : Set (Matrix (Fin 2) (Fin 2) ℂ)) := by
+  have hset : (Matrix.specialUnitaryGroup (Fin 2) ℂ : Set (Matrix (Fin 2) (Fin 2) ℂ)) =
+      (Matrix.unitaryGroup (Fin 2) ℂ : Set (Matrix (Fin 2) (Fin 2) ℂ))
+        ∩ (fun U : Matrix (Fin 2) (Fin 2) ℂ => U.det) ⁻¹' {1} := rfl
   rw [hset]
   exact isClosed_unitaryGroup.inter (isClosed_singleton.preimage continuous_id.matrix_det)
 
 /-- A unitary has operator norm `1`, so the target set sits in the closed unit ball. -/
-theorem su2Set_subset_closedBall :
-    su2Set ⊆ closedBall (0 : Matrix (Fin 2) (Fin 2) ℂ) 1 := by
+theorem specialUnitaryGroup_subset_closedBall :
+    (Matrix.specialUnitaryGroup (Fin 2) ℂ : Set (Matrix (Fin 2) (Fin 2) ℂ)) ⊆ closedBall 0 1 := by
   intro U hU
-  rw [mem_closedBall_zero_iff, _root_.CStarRing.norm_of_mem_unitary hU.1]
+  rw [mem_closedBall_zero_iff,
+    _root_.CStarRing.norm_of_mem_unitary (Matrix.mem_specialUnitaryGroup_iff.1 hU).1]
 
 /-- **The special unitary `2 × 2` matrices are compact**: closed, and bounded because a unitary
 has operator norm `1`. -/
-theorem isCompact_su2Set : IsCompact su2Set :=
+theorem isCompact_specialUnitaryGroup :
+    IsCompact (Matrix.specialUnitaryGroup (Fin 2) ℂ : Set (Matrix (Fin 2) (Fin 2) ℂ)) :=
   (isCompact_closedBall (0 : Matrix (Fin 2) (Fin 2) ℂ) 1).of_isClosed_subset
-    isClosed_su2Set su2Set_subset_closedBall
+    isClosed_specialUnitaryGroup specialUnitaryGroup_subset_closedBall
 
 /-! ### The base case -/
 
 /-- The density of `CliffordTDensity.lean`, as an inclusion of sets. -/
-theorem su2Set_subset_closure_cliffordT :
-    su2Set ⊆ closure (cliffordT : Set (Matrix (Fin 2) (Fin 2) ℂ)) :=
-  fun _ hU => det_one_mem_cliffordTLim hU.1 hU.2
+theorem specialUnitaryGroup_subset_closure_cliffordT :
+    (Matrix.specialUnitaryGroup (Fin 2) ℂ : Set (Matrix (Fin 2) (Fin 2) ℂ)) ⊆
+      closure (cliffordT : Set (Matrix (Fin 2) (Fin 2) ℂ)) := by
+  intro U hU
+  obtain ⟨hunitary, hdet⟩ := Matrix.mem_specialUnitaryGroup_iff.1 hU
+  exact det_one_mem_cliffordTLim hunitary hdet
 
 /-- **The base case of Solovay–Kitaev.** For every `ε > 0` there are **finitely many** genuine
 Clifford+T words such that every determinant-one unitary is within `ε` of one of them.
@@ -136,9 +139,10 @@ list. Existence only — the net's size and its words' lengths are not bounded h
 exactly why the recursion is needed on top of it. -/
 theorem exists_finite_cliffordT_net {ε : ℝ} (hε : 0 < ε) :
     ∃ F : Finset (Matrix (Fin 2) (Fin 2) ℂ),
-      (∀ A ∈ F, A ∈ cliffordT) ∧ ∀ U ∈ su2Set, ∃ A ∈ F, dist U A < ε := by
+      (∀ A ∈ F, A ∈ cliffordT) ∧
+      ∀ U ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∃ A ∈ F, dist U A < ε := by
   obtain ⟨F, hFsub, hFnet⟩ :=
-    isCompact_su2Set.exists_finite_net su2Set_subset_closure_cliffordT hε
+    isCompact_specialUnitaryGroup.exists_finite_net specialUnitaryGroup_subset_closure_cliffordT hε
   exact ⟨F, fun A hA => hFsub hA, hFnet⟩
 
 end SolovayKitaev.SU2

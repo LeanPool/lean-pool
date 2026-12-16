@@ -192,7 +192,7 @@ of every determinant-one unitary. This is the `ℓ₀` the recursion starts from
 theorem exists_word_net {ε : ℝ} (hε : 0 < ε) :
     ∃ (F : Finset (List (Fin 3))) (ℓ₀ : ℕ),
       (∀ w ∈ F, w.length ≤ ℓ₀) ∧
-      ∀ U ∈ su2Set, ∃ w ∈ F, dist U (ctEval w) < ε := by
+      ∀ U ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∃ w ∈ F, dist U (ctEval w) < ε := by
   classical
   obtain ⟨F₀, hF₀mem, hF₀net⟩ := exists_finite_cliffordT_net hε
   refine ⟨F₀.image wordOf, (F₀.image wordOf).sup List.length, ?_, ?_⟩
@@ -238,10 +238,6 @@ theorem length_le_of_mem_skWords {F : Finset (List (Fin 3))} {ℓ₀ : ℕ}
           ≤ 5 ^ n * ℓ₀ + 5 ^ n * ℓ₀ + 5 ^ n * ℓ₀ + 5 ^ n * ℓ₀ + 5 ^ n * ℓ₀ :=
             Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add hv' hw') hv') hw') ha'
         _ = 5 ^ (n + 1) * ℓ₀ := by ring
-
-/-- **And every level-`n` word still evaluates into `cliffordT`.** -/
-theorem ctEval_mem_cliffordT_of_mem_skWords {F : Finset (List (Fin 3))} (n : ℕ) :
-    ∀ u ∈ skWords F n, ctEval u ∈ cliffordT := fun u _ => ctEval_mem_cliffordT u
 
 end SolovayKitaev.SU2
 

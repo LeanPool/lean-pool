@@ -6,6 +6,7 @@ Authors: Zayn Blore
 module
 
 public import LeanPool.SolovayKitaev.QuantumInfo.CliffordTAngle
+public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Topology.Instances.Matrix
 
 /-!
@@ -25,15 +26,16 @@ them as the axis `(1, √2−1, 1)/‖·‖` and the angle `htAngle` of that fil
 irrational multiple of `2π` (and hence of `4π`), the powers of the word fill its own rotation
 circle densely: `mem_closure_range_axisRot`.
 
-* `su2`, `su2_mul`, `su2_one`, `su2_det`, `su2_trace`;
+* `su2`, `su2_mul`, `su2_one`, `su2_star`, `su2_det`, `su2_trace`, `su2_mem_unitary`,
+  `exists_su2_of_det_one`;
 * `axisRot`, `axisRot_zero`, `axisRot_add`, `axisRot_nat_mul`, `axisRot_add_int_mul_four_pi`,
-  `continuous_axisRot`;
+  `continuous_axisRot`, `axisRot_mem_unitary`;
 * `htSin`, `htSin_sq`, `htSin_pos`, `htA`, `htB`, `htAxis_unit` — the unit axis, radical-free
   through the products `htSin · htA = √2/4` and `htSin · htB = (2−√2)/4`;
 * `htht_eq_su2`, `htht_eq_axisRot`, `htht_pow` — the word, its powers, and their phases;
 * `irrational_htAngle_div_four_pi`, `dense_closure_htAngle_four_pi`;
-* `mem_closure_range_axisRot` — **every rotation about the word's own axis is a limit of
-  integer multiples of its angle**, so (up to phase) of its powers.
+* `mem_closure_range_axisRot_of_irrational` and `mem_closure_range_axisRot` — every rotation about
+  the word's axis is a limit of integer multiples of its angle, hence of its powers up to phase.
 
 ## Scope
 
@@ -78,6 +80,15 @@ theorem su2_one : su2 1 0 0 0 = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [su2]
 
+theorem su2_star (w x y z : ℝ) : star (su2 w x y z) = su2 w (-x) (-y) (-z) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [su2, Matrix.star_apply, Complex.ext_iff]
+
+theorem su2_star_mul_self {w x y z : ℝ} (hu : w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 = 1) :
+    star (su2 w x y z) * su2 w x y z = 1 := by
+  rw [su2_star, su2_mul, ← su2_one]
+  congr 1 <;> (first | linear_combination hu | linear_combination -hu | ring)
+
 theorem su2_det (w x y z : ℝ) : (su2 w x y z).det = ((w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 : ℝ) : ℂ) := by
   rw [su2, Matrix.det_fin_two_of]
   push_cast
@@ -88,6 +99,67 @@ theorem su2_trace (w x y z : ℝ) : (su2 w x y z).trace = 2 * (w : ℂ) := by
   rw [su2, Matrix.trace_fin_two_of]
   ring
 
+/-- A unit quaternion is a unitary matrix. -/
+theorem su2_mem_unitary {w x y z : ℝ} (hu : w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 = 1) :
+    su2 w x y z ∈ unitary (Matrix (Fin 2) (Fin 2) ℂ) :=
+  Matrix.mem_unitaryGroup_iff'.2 (su2_star_mul_self hu)
+
+/-- The first column of a unitary matrix is a unit vector. -/
+theorem normSq_col_zero {U : Matrix (Fin 2) (Fin 2) ℂ}
+    (hU : U ∈ Matrix.unitaryGroup (Fin 2) ℂ) : ‖U 0 0‖ ^ 2 + ‖U 1 0‖ ^ 2 = 1 := by
+  have e : ∀ z : ℂ, star z * z = ((‖z‖ ^ 2 : ℝ) : ℂ) := by
+    intro z
+    rw [mul_comm, ← starRingEnd_apply, Complex.mul_conj']
+    push_cast
+    ring
+  have h0 := congrFun (congrFun (Matrix.mem_unitaryGroup_iff'.mp hU) 0) 0
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose,
+    Matrix.conjTranspose_apply, Matrix.one_apply_eq, e] at h0
+  exact_mod_cast h0
+
+/-- **A determinant-one unitary is `!![a, -star b; b, star a]`**, because `Uᴴ` is its adjugate. -/
+theorem adjugate_entries {U : Matrix (Fin 2) (Fin 2) ℂ}
+    (hU : U ∈ Matrix.unitaryGroup (Fin 2) ℂ) (hdet : U.det = 1) :
+    U 1 1 = star (U 0 0) ∧ U 0 1 = -star (U 1 0) := by
+  have hinv : U⁻¹ = Uᴴ := by
+    refine Matrix.inv_eq_left_inv ?_
+    rw [← Matrix.star_eq_conjTranspose]
+    exact Matrix.mem_unitaryGroup_iff'.mp hU
+  have h1 : Uᴴ = U.adjugate := by
+    rw [← hinv, Matrix.inv_def, hdet, Ring.inverse_one, one_smul]
+  rw [Matrix.adjugate_fin_two] at h1
+  refine ⟨?_, ?_⟩
+  · simpa [Matrix.conjTranspose_apply] using (congrFun (congrFun h1 0) 0).symm
+  · have h2 : star (U 1 0) = -U 0 1 := by
+      simpa [Matrix.conjTranspose_apply] using congrFun (congrFun h1 0) 1
+    rw [h2, neg_neg]
+
+/-- Every determinant-one unitary is a unit quaternion. The first column fixes the four real
+coordinates, and `adjugate_entries` determines the second column. -/
+theorem exists_su2_of_det_one {U : Matrix (Fin 2) (Fin 2) ℂ}
+    (hU : U ∈ Matrix.unitaryGroup (Fin 2) ℂ) (hdet : U.det = 1) :
+    ∃ w x y z : ℝ, w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 = 1 ∧ U = su2 w x y z := by
+  obtain ⟨h11, h01⟩ := adjugate_entries hU hdet
+  have hcol := normSq_col_zero hU
+  have hsq : ∀ z : ℂ, ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
+    intro z
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    ring
+  refine ⟨(U 0 0).re, -(U 1 0).im, (U 1 0).re, -(U 0 0).im, ?_, ?_⟩
+  · rw [hsq, hsq] at hcol
+    linarith
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [su2, h11, h01, Complex.ext_iff]
+
+/-- A real vector with zero squared length vanishes in every coordinate. -/
+theorem eq_zero_of_sum_three_sq_eq_zero {x y z : ℝ} (h : x ^ 2 + y ^ 2 + z ^ 2 = 0) :
+    x = 0 ∧ y = 0 ∧ z = 0 := by
+  have hxyNonneg : 0 ≤ x ^ 2 + y ^ 2 := add_nonneg (sq_nonneg x) (sq_nonneg y)
+  obtain ⟨hxy, hz⟩ := (add_eq_zero_iff_of_nonneg hxyNonneg (sq_nonneg z)).mp h
+  obtain ⟨hx, hy⟩ := sq_add_sq_eq_zero.mp hxy
+  exact ⟨hx, hy, sq_eq_zero_iff.mp hz⟩
+
 /-! ### Rotation by an angle about an axis -/
 
 /-- The rotation by `θ` about the unit vector `(a, b, c)`. -/
@@ -97,6 +169,13 @@ noncomputable def axisRot (a b c θ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
 @[simp] theorem axisRot_zero (a b c : ℝ) : axisRot a b c 0 = 1 := by
   rw [axisRot]
   norm_num [su2_one]
+
+/-- A rotation about a unit axis is unitary. -/
+theorem axisRot_mem_unitary {a b c : ℝ} (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) (θ : ℝ) :
+    axisRot a b c θ ∈ unitary (Matrix (Fin 2) (Fin 2) ℂ) := by
+  rw [axisRot]
+  refine su2_mem_unitary ?_
+  linear_combination (Real.sin (θ / 2)) ^ 2 * hu + Real.sin_sq_add_cos_sq (θ / 2)
 
 /-- A rotation about a unit axis has determinant one. -/
 theorem axisRot_det {a b c : ℝ} (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) (θ : ℝ) :
@@ -254,29 +333,37 @@ theorem dense_closure_htAngle_four_pi :
     Dense (AddSubgroup.closure {htAngle, 4 * π} : Set ℝ) :=
   dense_addSubgroupClosure_pair_iff.mpr irrational_htAngle_div_four_pi
 
+/-- The rotations about a fixed axis by the integer multiples of an angle that is an irrational
+multiple of `4π` are dense in the whole circle of rotations about that axis. -/
+theorem mem_closure_range_axisRot_of_irrational {a b c θ : ℝ}
+    (hirr : Irrational (θ / (4 * π))) (α : ℝ) :
+    axisRot a b c α ∈ closure (Set.range fun k : ℤ => axisRot a b c ((k : ℝ) * θ)) := by
+  set f : ℝ → Matrix (Fin 2) (Fin 2) ℂ := axisRot a b c with hf
+  have hdense : Dense (AddSubgroup.closure {θ, 4 * π} : Set ℝ) :=
+    dense_addSubgroupClosure_pair_iff.mpr hirr
+  have hsub : f '' (AddSubgroup.closure {θ, 4 * π} : Set ℝ)
+      ⊆ Set.range fun k : ℤ => f ((k : ℝ) * θ) := by
+    rintro y ⟨t, ht, rfl⟩
+    obtain ⟨k, m, hkm⟩ := AddSubgroup.mem_closure_pair.mp ht
+    refine ⟨k, ?_⟩
+    rw [← hkm, zsmul_eq_mul, zsmul_eq_mul, hf]
+    exact (axisRot_add_int_mul_four_pi a b c ((k : ℝ) * θ) m).symm
+  have hcl : f '' closure (AddSubgroup.closure {θ, 4 * π} : Set ℝ)
+      ⊆ closure (f '' (AddSubgroup.closure {θ, 4 * π} : Set ℝ)) :=
+    image_closure_subset_closure_image (continuous_axisRot a b c)
+  have hmem : f α ∈ f '' closure (AddSubgroup.closure {θ, 4 * π} : Set ℝ) := by
+    refine ⟨α, ?_, rfl⟩
+    rw [hdense.closure_eq]
+    trivial
+  exact closure_mono hsub (hcl hmem)
+
 /-- **The word's powers fill its own rotation circle.** Every rotation about the axis of
 `T·HTH` is a limit of integer multiples of its angle — equivalently, up to phase, of its powers
 (`htht_pow`). -/
 theorem mem_closure_range_axisRot (α : ℝ) :
     axisRot htA htB htA α
-      ∈ closure (Set.range fun k : ℤ => axisRot htA htB htA ((k : ℝ) * htAngle)) := by
-  set f : ℝ → Matrix (Fin 2) (Fin 2) ℂ := axisRot htA htB htA with hf
-  -- the angle subgroup is dense in `ℝ`, and `f` maps it into the range of the multiples
-  have hsub : f '' (AddSubgroup.closure {htAngle, 4 * π} : Set ℝ)
-      ⊆ Set.range fun k : ℤ => f ((k : ℝ) * htAngle) := by
-    rintro y ⟨t, ht, rfl⟩
-    obtain ⟨k, m, hkm⟩ := AddSubgroup.mem_closure_pair.mp ht
-    refine ⟨k, ?_⟩
-    rw [← hkm, zsmul_eq_mul, zsmul_eq_mul, hf]
-    exact (axisRot_add_int_mul_four_pi htA htB htA ((k : ℝ) * htAngle) m).symm
-  have hcl : f '' closure (AddSubgroup.closure {htAngle, 4 * π} : Set ℝ)
-      ⊆ closure (f '' (AddSubgroup.closure {htAngle, 4 * π} : Set ℝ)) :=
-    image_closure_subset_closure_image (continuous_axisRot htA htB htA)
-  have hmem : f α ∈ f '' closure (AddSubgroup.closure {htAngle, 4 * π} : Set ℝ) := by
-    refine ⟨α, ?_, rfl⟩
-    rw [dense_closure_htAngle_four_pi.closure_eq]
-    trivial
-  exact closure_mono hsub (hcl hmem)
+      ∈ closure (Set.range fun k : ℤ => axisRot htA htB htA ((k : ℝ) * htAngle)) :=
+  mem_closure_range_axisRot_of_irrational irrational_htAngle_div_four_pi α
 
 end SU2
 

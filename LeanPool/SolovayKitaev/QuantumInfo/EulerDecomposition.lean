@@ -7,7 +7,6 @@ module
 
 public import LeanPool.SolovayKitaev.QuantumInfo.SU2Rotation
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-public import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
 # The `z`-`y`-`z` Euler decomposition of a `2 × 2` unitary, and the `ABC` identity
@@ -69,32 +68,20 @@ namespace SolovayKitaev
 
 namespace SU2
 
-/-! ### Unitarity of the quaternion matrices
+/-! ### Unitarity of the quaternion matrices -/
 
-The `2 × 2` layer of `SU2Rotation.lean` gains the three facts this file needs: a unit quaternion is
-a unitary matrix.
--/
+theorem su2_conjTranspose (w x y z : ℝ) : (su2 w x y z)ᴴ = su2 w (-x) (-y) (-z) :=
+  (Matrix.star_eq_conjTranspose _).symm.trans (su2_star w x y z)
 
-theorem su2_conjTranspose (w x y z : ℝ) : (su2 w x y z)ᴴ = su2 w (-x) (-y) (-z) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [su2, Complex.ext_iff]
-
-/-- A **unit** quaternion is a unitary matrix. -/
+/-- A unit quaternion is a unitary matrix. -/
 theorem su2_mem_unitaryGroup {w x y z : ℝ} (h : w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 = 1) :
-    su2 w x y z ∈ Matrix.unitaryGroup (Fin 2) ℂ := by
-  rw [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose, su2_conjTranspose, su2_mul]
-  rw [show w * w - x * -x - y * -y - z * -z = 1 by linear_combination h,
-    show w * -x + x * w + y * -z - z * -y = 0 by ring,
-    show w * -y - x * -z + y * w + z * -x = 0 by ring,
-    show w * -z + x * -y - y * -x + z * w = 0 by ring]
-  exact su2_one
+    su2 w x y z ∈ Matrix.unitaryGroup (Fin 2) ℂ :=
+  su2_mem_unitary h
 
 /-- A rotation about a unit axis is unitary. -/
 theorem axisRot_mem_unitaryGroup {a b c : ℝ} (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) (θ : ℝ) :
-    axisRot a b c θ ∈ Matrix.unitaryGroup (Fin 2) ℂ := by
-  rw [axisRot]
-  refine su2_mem_unitaryGroup ?_
-  linear_combination (Real.sin (θ / 2)) ^ 2 * hu + Real.sin_sq_add_cos_sq (θ / 2)
+    axisRot a b c θ ∈ Matrix.unitaryGroup (Fin 2) ℂ :=
+  axisRot_mem_unitary hu θ
 
 end SU2
 
@@ -245,33 +232,14 @@ theorem rz_ry_rz_eq (β γ δ : ℝ) :
 
 /-- The first column of a unitary matrix is a unit vector. -/
 theorem normSq_col_zero {U : Matrix (Fin 2) (Fin 2) ℂ}
-    (hU : U ∈ Matrix.unitaryGroup (Fin 2) ℂ) : ‖U 0 0‖ ^ 2 + ‖U 1 0‖ ^ 2 = 1 := by
-  have e : ∀ z : ℂ, star z * z = ((‖z‖ ^ 2 : ℝ) : ℂ) := by
-    intro z
-    rw [mul_comm, ← starRingEnd_apply, Complex.mul_conj']
-    push_cast
-    ring
-  have h0 := congrFun (congrFun (Matrix.mem_unitaryGroup_iff'.mp hU) 0) 0
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose,
-    Matrix.conjTranspose_apply, Matrix.one_apply_eq, e] at h0
-  exact_mod_cast h0
+    (hU : U ∈ Matrix.unitaryGroup (Fin 2) ℂ) : ‖U 0 0‖ ^ 2 + ‖U 1 0‖ ^ 2 = 1 :=
+  SU2.normSq_col_zero hU
 
-/-- **A determinant-one unitary is `!![a, -star b; b, star a]`**, because `Uᴴ` is its adjugate. -/
+/-- The first column determines a determinant-one unitary. -/
 theorem adjugate_entries {U : Matrix (Fin 2) (Fin 2) ℂ}
     (hU : U ∈ Matrix.unitaryGroup (Fin 2) ℂ) (hdet : U.det = 1) :
-    U 1 1 = star (U 0 0) ∧ U 0 1 = -star (U 1 0) := by
-  have hinv : U⁻¹ = Uᴴ := by
-    refine Matrix.inv_eq_left_inv ?_
-    rw [← Matrix.star_eq_conjTranspose]
-    exact Matrix.mem_unitaryGroup_iff'.mp hU
-  have h1 : Uᴴ = U.adjugate := by
-    rw [← hinv, Matrix.inv_def, hdet, Ring.inverse_one, one_smul]
-  rw [Matrix.adjugate_fin_two] at h1
-  refine ⟨?_, ?_⟩
-  · simpa [Matrix.conjTranspose_apply] using (congrFun (congrFun h1 0) 0).symm
-  · have h2 : star (U 1 0) = -U 0 1 := by
-      simpa [Matrix.conjTranspose_apply] using congrFun (congrFun h1 0) 1
-    rw [h2, neg_neg]
+    U 1 1 = star (U 0 0) ∧ U 0 1 = -star (U 1 0) :=
+  SU2.adjugate_entries hU hdet
 
 /-! ### The Euler decomposition -/
 
@@ -408,19 +376,8 @@ theorem expI_smul_mem_unitaryGroup (t : ℝ) {n : Type*} [Fintype n] [DecidableE
 /-- **A determinant-one unitary is a unit quaternion.** -/
 theorem exists_su2_of_det_one {U : Matrix (Fin 2) (Fin 2) ℂ}
     (hU : U ∈ Matrix.unitaryGroup (Fin 2) ℂ) (hdet : U.det = 1) :
-    ∃ w x y z : ℝ, w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 = 1 ∧ U = su2 w x y z := by
-  obtain ⟨h11, h01⟩ := adjugate_entries hU hdet
-  have hcol := normSq_col_zero hU
-  have hsq : ∀ z : ℂ, ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
-    intro z
-    rw [Complex.sq_norm, Complex.normSq_apply]
-    ring
-  refine ⟨(U 0 0).re, -(U 1 0).im, (U 1 0).re, -(U 0 0).im, ?_, ?_⟩
-  · rw [hsq, hsq] at hcol
-    linarith
-  · ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [su2, h11, h01, Complex.ext_iff]
+    ∃ w x y z : ℝ, w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 = 1 ∧ U = su2 w x y z :=
+  SU2.exists_su2_of_det_one hU hdet
 
 /-- **A determinant-one unitary is a rotation about a unit axis.** -/
 theorem exists_axisRot_of_det_one {U : Matrix (Fin 2) (Fin 2) ℂ}
@@ -435,9 +392,7 @@ theorem exists_axisRot_of_det_one {U : Matrix (Fin 2) (Fin 2) ℂ}
     rw [show 2 * Real.arccos w / 2 = Real.arccos w by ring, Real.sin_arccos,
       show 1 - w ^ 2 = x ^ 2 + y ^ 2 + z ^ 2 by linarith]
   by_cases hr : x ^ 2 + y ^ 2 + z ^ 2 = 0
-  · have hx : x = 0 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
-    have hy : y = 0 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
-    have hz : z = 0 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
+  · obtain ⟨hx, hy, hz⟩ := eq_zero_of_sum_three_sq_eq_zero hr
     refine ⟨0, 0, 1, 2 * Real.arccos w, by norm_num, ?_⟩
     rw [hU', axisRot, hcos, hsin, hr, hx, hy, hz]
     norm_num

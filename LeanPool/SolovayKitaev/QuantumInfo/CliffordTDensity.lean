@@ -441,30 +441,6 @@ theorem isClosed_cliffordTLim : IsClosed (cliffordTLim : Set (Matrix (Fin 2) (Fi
 
 /-! ### A dense circle of angles fills the circle -/
 
-/-- The rotations about a fixed axis by the integer multiples of an angle that is an irrational
-multiple of `4π` are dense in the whole circle of rotations about that axis. -/
-theorem mem_closure_range_axisRot_of_irrational {a b c θ : ℝ}
-    (hirr : Irrational (θ / (4 * π))) (α : ℝ) :
-    axisRot a b c α ∈ closure (Set.range fun k : ℤ => axisRot a b c ((k : ℝ) * θ)) := by
-  set f : ℝ → Matrix (Fin 2) (Fin 2) ℂ := axisRot a b c with hf
-  have hdense : Dense (AddSubgroup.closure {θ, 4 * π} : Set ℝ) :=
-    dense_addSubgroupClosure_pair_iff.mpr hirr
-  have hsub : f '' (AddSubgroup.closure {θ, 4 * π} : Set ℝ)
-      ⊆ Set.range fun k : ℤ => f ((k : ℝ) * θ) := by
-    rintro y ⟨t, ht, rfl⟩
-    obtain ⟨k, m, hkm⟩ := AddSubgroup.mem_closure_pair.mp ht
-    refine ⟨k, ?_⟩
-    rw [← hkm, zsmul_eq_mul, zsmul_eq_mul, hf]
-    exact (axisRot_add_int_mul_four_pi a b c ((k : ℝ) * θ) m).symm
-  have hcl : f '' closure (AddSubgroup.closure {θ, 4 * π} : Set ℝ)
-      ⊆ closure (f '' (AddSubgroup.closure {θ, 4 * π} : Set ℝ)) :=
-    image_closure_subset_closure_image (continuous_axisRot a b c)
-  have hmem : f α ∈ f '' closure (AddSubgroup.closure {θ, 4 * π} : Set ℝ) := by
-    refine ⟨α, ?_, rfl⟩
-    rw [hdense.closure_eq]
-    trivial
-  exact closure_mono hsub (hcl hmem)
-
 theorem axisRot_int_mul_mem {K : Submonoid (Matrix (Fin 2) (Fin 2) ℂ)} {a b c θ : ℝ}
     (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) (hg : axisRot a b c θ ∈ K)
     (hg' : axisRot a b c (-θ) ∈ K) (k : ℤ) : axisRot a b c ((k : ℝ) * θ) ∈ K := by

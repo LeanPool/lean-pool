@@ -436,8 +436,8 @@ a word is an eighth root of unity (`det_ctEval_pow_eight`), the residual is near
 theorem exists_mem_skWords_norm_sub_le {F : Finset (List (Fin 3))} {e r : ℝ}
     (he : 0 ≤ e) (hsmall : Real.sqrt e ≤ 1 / 33) (hr : e < r)
     (hdet : ∀ A : Matrix (Fin 2) (Fin 2) ℂ, ‖A - 1‖ < r → ‖A.det - 1‖ ≤ 1 / 8)
-    (hnet : ∀ U ∈ su2Set, ∃ w ∈ F, ‖U - ctEval w‖ ≤ e) (n : ℕ) :
-    ∀ U ∈ su2Set, ∃ u ∈ skWords F n, ‖U - ctEval u‖ ≤ skErr e n := by
+    (hnet : ∀ U ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∃ w ∈ F, ‖U - ctEval w‖ ≤ e) (n : ℕ) :
+    ∀ U ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∃ u ∈ skWords F n, ‖U - ctEval u‖ ≤ skErr e n := by
   induction n with
   | zero =>
       intro U hU
@@ -449,7 +449,7 @@ theorem exists_mem_skWords_norm_sub_le {F : Finset (List (Fin 3))} {e r : ℝ}
       have hε0 : 0 ≤ skErr e n := skErr_nonneg he n
       have hεe : skErr e n ≤ e := skErr_le_base he hsmall n
       have hAu : ctEval u ∈ unitary (Matrix (Fin 2) (Fin 2) ℂ) := ctEval_mem_unitary u
-      have hUu : U ∈ unitary (Matrix (Fin 2) (Fin 2) ℂ) := hU.1
+      obtain ⟨hUu, hUd⟩ := Matrix.mem_specialUnitaryGroup_iff.1 hU
       -- the residual, and why it is determinant one
       have hΔu : U * star (ctEval u) ∈ unitary (Matrix (Fin 2) (Fin 2) ℂ) :=
         mul_mem hUu (Unitary.star_mem hAu)
@@ -460,15 +460,15 @@ theorem exists_mem_skWords_norm_sub_le {F : Finset (List (Fin 3))} {e r : ℝ}
       have hΔle : ‖U * star (ctEval u) - 1‖ ≤ skErr e n := by rw [hΔnorm]; exact hdu
       have hΔlt : ‖U * star (ctEval u) - 1‖ < r := lt_of_le_of_lt (le_trans hΔle hεe) hr
       have hΔdet8 : (U * star (ctEval u)).det ^ 8 = 1 := by
-        rw [Matrix.det_mul, Matrix.star_eq_conjTranspose, Matrix.det_conjTranspose, hU.2,
+        rw [Matrix.det_mul, Matrix.star_eq_conjTranspose, Matrix.det_conjTranspose, hUd,
           one_mul, ← star_pow, det_ctEval_pow_eight, star_one]
       have hΔdet : (U * star (ctEval u)).det = 1 :=
         eq_one_of_pow_eight_eq_one hΔdet8 (hdet _ hΔlt)
       -- the commutator, and its two factors at level `n`
       obtain ⟨V, W, hVu, hWu, hVd, hWd, hΔfactor, hVb, hWb⟩ :=
         exists_commutator_of_det_one hΔu hΔdet
-      obtain ⟨v, hv, hdv⟩ := ih V ⟨hVu, hVd⟩
-      obtain ⟨w, hw, hdw⟩ := ih W ⟨hWu, hWd⟩
+      obtain ⟨v, hv, hdv⟩ := ih V (Matrix.mem_specialUnitaryGroup_iff.2 ⟨hVu, hVd⟩)
+      obtain ⟨w, hw, hdw⟩ := ih W (Matrix.mem_specialUnitaryGroup_iff.2 ⟨hWu, hWd⟩)
       have hcvu : ctEval v ∈ unitary (Matrix (Fin 2) (Fin 2) ℂ) := ctEval_mem_unitary v
       have hcwu : ctEval w ∈ unitary (Matrix (Fin 2) (Fin 2) ℂ) := ctEval_mem_unitary w
       have hsqle : Real.sqrt ‖U * star (ctEval u) - 1‖ ≤ Real.sqrt (skErr e n) :=
@@ -477,31 +477,23 @@ theorem exists_mem_skWords_norm_sub_le {F : Finset (List (Fin 3))} {e r : ℝ}
           ≤ Real.sqrt 2 * Real.sqrt (skErr e n) :=
         mul_le_mul_of_nonneg_left hsqle (Real.sqrt_nonneg 2)
       -- the four distances to the identity, at the common radius `a`
-      have haV : ‖V - 1‖ ≤ Real.sqrt 2 * Real.sqrt (skErr e n) + skErr e n := by
-        refine le_trans hVb ?_
-        linarith
-      have haW : ‖W - 1‖ ≤ Real.sqrt 2 * Real.sqrt (skErr e n) + skErr e n := by
-        refine le_trans hWb ?_
-        linarith
-      have haV' : ‖ctEval v - 1‖ ≤ Real.sqrt 2 * Real.sqrt (skErr e n) + skErr e n := by
-        have hsplit : ctEval v - 1 = ctEval v - V + (V - 1) := by abel
-        have hrev : ‖ctEval v - V‖ ≤ skErr e n := by rwa [norm_sub_rev]
-        calc ‖ctEval v - 1‖ ≤ ‖ctEval v - V‖ + ‖V - 1‖ := by
-              rw [hsplit]; exact norm_add_le _ _
-          _ ≤ skErr e n + Real.sqrt 2 * Real.sqrt ‖U * star (ctEval u) - 1‖ := by
-              gcongr
-          _ ≤ Real.sqrt 2 * Real.sqrt (skErr e n) + skErr e n := by linarith
-      have haW' : ‖ctEval w - 1‖ ≤ Real.sqrt 2 * Real.sqrt (skErr e n) + skErr e n := by
-        have hsplit : ctEval w - 1 = ctEval w - W + (W - 1) := by abel
-        have hrev : ‖ctEval w - W‖ ≤ skErr e n := by rwa [norm_sub_rev]
-        calc ‖ctEval w - 1‖ ≤ ‖ctEval w - W‖ + ‖W - 1‖ := by
-              rw [hsplit]; exact norm_add_le _ _
-          _ ≤ skErr e n + Real.sqrt 2 * Real.sqrt ‖U * star (ctEval u) - 1‖ := by
-              gcongr
-          _ ≤ Real.sqrt 2 * Real.sqrt (skErr e n) + skErr e n := by linarith
+      have hfactorRadius : Real.sqrt 2 * Real.sqrt ‖U * star (ctEval u) - 1‖ ≤
+          Real.sqrt 2 * Real.sqrt (skErr e n) + skErr e n :=
+        hmul.trans (le_add_of_nonneg_right hε0)
+      have approximantRadius {A B : Matrix (Fin 2) (Fin 2) ℂ}
+          (happrox : ‖A - B‖ ≤ skErr e n)
+          (hfactor : ‖A - 1‖ ≤ Real.sqrt 2 * Real.sqrt ‖U * star (ctEval u) - 1‖) :
+          ‖B - 1‖ ≤ Real.sqrt 2 * Real.sqrt (skErr e n) + skErr e n := by
+        have hrev : ‖B - A‖ ≤ skErr e n := by rwa [norm_sub_rev]
+        calc
+          ‖B - 1‖ ≤ ‖B - A‖ + ‖A - 1‖ := norm_sub_le_norm_sub_add_norm_sub B A 1
+          _ ≤ skErr e n + Real.sqrt 2 * Real.sqrt (skErr e n) :=
+            add_le_add hrev (hfactor.trans hmul)
+          _ = _ := add_comm _ _
       -- the commutator of the two approximants, as a word
-      have hcomm := SolovayKitaev.Recursion.norm_groupCommutator_sub_le hVu hWu hcvu hcwu haV haW
-        haV' haW' hdv hdw
+      have hcomm := SolovayKitaev.Recursion.norm_groupCommutator_sub_le hVu hWu hcvu hcwu
+        (hVb.trans hfactorRadius) (hWb.trans hfactorRadius)
+        (approximantRadius hdv hVb) (approximantRadius hdw hWb) hdv hdw
       have hword : ctEval (v ++ w ++ ctInvWord v ++ ctInvWord w)
           = ctEval v * ctEval w * star (ctEval v) * star (ctEval w) := by
         rw [ctEval_append, ctEval_append, ctEval_append, star_ctEval, star_ctEval]
@@ -543,7 +535,7 @@ quantitative is the *exponent*.
 file's header. The literature's `3 + δ` needs a different net and stays unclaimed. -/
 theorem exists_word_approx_polylog :
     ∃ K e : ℝ, 0 < K ∧ 0 < e ∧ ∀ ε : ℝ, 0 < ε → ε ≤ e →
-      ∀ U ∈ su2Set, ∃ u : List (Fin 3),
+      ∀ U ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∃ u : List (Fin 3),
         ‖U - ctEval u‖ ≤ ε ∧ (u.length : ℝ) ≤ K * (Real.log ε⁻¹) ^ skExponent := by
   obtain ⟨r, hr0, hrdet⟩ := exists_det_radius
   obtain ⟨e, he0, her, hesmall⟩ : ∃ e : ℝ, 0 < e ∧ e < r ∧ e ≤ 1 / 2178 :=
@@ -554,7 +546,7 @@ theorem exists_word_approx_polylog :
       _ = 1 / 33 := by
           rw [show (1 : ℝ) / 1089 = (1 / 33) ^ 2 from by norm_num, Real.sqrt_sq (by norm_num)]
   obtain ⟨F, l₀, hFlen, hFnet⟩ := exists_word_net he0
-  have hnet : ∀ U ∈ su2Set, ∃ w ∈ F, ‖U - ctEval w‖ ≤ e := by
+  have hnet : ∀ U ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∃ w ∈ F, ‖U - ctEval w‖ ≤ e := by
     intro U hU
     obtain ⟨w, hw, hd⟩ := hFnet U hU
     exact ⟨w, hw, le_of_lt (by rwa [← dist_eq_norm])⟩

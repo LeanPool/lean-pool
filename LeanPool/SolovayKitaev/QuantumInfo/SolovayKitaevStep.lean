@@ -98,28 +98,22 @@ theorem norm_mul_sub_mul_comm_sub_le {V W V' W' : E} {a δ : ℝ}
   have hid : (V * W - W * V) - (V' * W' - W' * V')
       = ((V - 1) * (W - 1) - (V' - 1) * (W' - 1))
         - ((W - 1) * (V - 1) - (W' - 1) * (V' - 1)) := by noncomm_ring
-  have h1 : ‖(V - 1) * (W - 1) - (V' - 1) * (W' - 1)‖ ≤ 2 * a * δ := by
-    refine le_trans (norm_mul_sub_mul_le' (V - 1) (W - 1) (V' - 1) (W' - 1)) ?_
-    have e1 : (V - 1) - (V' - 1) = V - V' := by noncomm_ring
-    have e2 : (W - 1) - (W' - 1) = W - W' := by noncomm_ring
-    rw [e1, e2]
-    have := mul_le_mul hδV haW (norm_nonneg _) hδ0
-    have := mul_le_mul haV' hδW (norm_nonneg _) ha0
-    nlinarith [mul_le_mul hδV haW (norm_nonneg _) hδ0,
-      mul_le_mul haV' hδW (norm_nonneg _) ha0]
-  have h2 : ‖(W - 1) * (V - 1) - (W' - 1) * (V' - 1)‖ ≤ 2 * a * δ := by
-    refine le_trans (norm_mul_sub_mul_le' (W - 1) (V - 1) (W' - 1) (V' - 1)) ?_
-    have e1 : (W - 1) - (W' - 1) = W - W' := by noncomm_ring
-    have e2 : (V - 1) - (V' - 1) = V - V' := by noncomm_ring
-    rw [e1, e2]
-    nlinarith [mul_le_mul hδW haV (norm_nonneg _) hδ0,
-      mul_le_mul haW' hδV (norm_nonneg _) ha0]
+  have product_bound {X Y X' Y' : E} (haY : ‖Y - 1‖ ≤ a) (haX' : ‖X' - 1‖ ≤ a)
+      (hδX : ‖X - X'‖ ≤ δ) (hδY : ‖Y - Y'‖ ≤ δ) :
+      ‖(X - 1) * (Y - 1) - (X' - 1) * (Y' - 1)‖ ≤ 2 * a * δ := by
+    refine (norm_mul_sub_mul_le' (X - 1) (Y - 1) (X' - 1) (Y' - 1)).trans ?_
+    simp only [sub_sub_sub_cancel_right]
+    calc
+      _ ≤ δ * a + a * δ := add_le_add
+        (mul_le_mul hδX haY (norm_nonneg _) hδ0) (mul_le_mul haX' hδY (norm_nonneg _) ha0)
+      _ = 2 * a * δ := by ring
   rw [hid]
   calc ‖((V - 1) * (W - 1) - (V' - 1) * (W' - 1))
         - ((W - 1) * (V - 1) - (W' - 1) * (V' - 1))‖
       ≤ ‖(V - 1) * (W - 1) - (V' - 1) * (W' - 1)‖
         + ‖(W - 1) * (V - 1) - (W' - 1) * (V' - 1)‖ := norm_sub_le _ _
-    _ ≤ 2 * a * δ + 2 * a * δ := add_le_add h1 h2
+    _ ≤ 2 * a * δ + 2 * a * δ :=
+      add_le_add (product_bound haW haV' hδV hδW) (product_bound haV haW' hδW hδV)
     _ = 4 * a * δ := by ring
 
 /-- **The sharp commutator-perturbation estimate**, and the reason Solovay–Kitaev converges.

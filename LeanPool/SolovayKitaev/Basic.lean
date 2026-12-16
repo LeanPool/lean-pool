@@ -17,8 +17,7 @@ base net gives a determinant-one residual via the gap between eighth roots
 of unity, so the commutator recursion applies even though the input
 generators need not have determinant one.
 
-`solovay_kitaev` is `SolovayKitaev.SU2.exists_word_approx_polylog`, restated with Mathlib's
-`Matrix.specialUnitaryGroup` in place of `SolovayKitaev.SU2.su2Set` and with the exponent written
+`solovay_kitaev` is `SolovayKitaev.SU2.exists_word_approx_polylog` with the exponent written
 out in place of `SolovayKitaev.SU2.skExponent`. `exponent_mem_Ioo` is `three_lt_skExponent` and
 `skExponent_lt_four`.
 -/
@@ -39,11 +38,8 @@ theorem solovay_kitaev :
     ∃ K e : ℝ, 0 < K ∧ 0 < e ∧ ∀ ε : ℝ, 0 < ε → ε ≤ e →
       ∀ U ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∃ w : List (Fin 3),
         ‖U - ctEval w‖ ≤ ε ∧
-          (w.length : ℝ) ≤ K * Real.log ε⁻¹ ^ (Real.log 5 / Real.log (3 / 2)) := by
-  obtain ⟨K, e, hK, he, h⟩ := exists_word_approx_polylog
-  refine ⟨K, e, hK, he, fun ε hε hεe U hU => ?_⟩
-  have hU' : U ∈ su2Set := Matrix.mem_specialUnitaryGroup_iff.1 hU
-  exact h ε hε hεe U hU'
+          (w.length : ℝ) ≤ K * Real.log ε⁻¹ ^ (Real.log 5 / Real.log (3 / 2)) :=
+  exists_word_approx_polylog
 
 /-- The exponent `log 5 / log (3/2)` lies strictly between `3` and `4`. -/
 theorem exponent_mem_Ioo : Real.log 5 / Real.log (3 / 2) ∈ Set.Ioo (3 : ℝ) 4 :=

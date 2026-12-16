@@ -10,9 +10,10 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 /-!
 # The Clifford+T phase and its eighth-root identities
 
-The phase definitions and identities come from
+Lean Pool extracted the phase definitions and eighth-root identities from
 `SolovayKitaevLean/QuantumInfo/Magic.lean` in Zayn Blore’s standalone release
-at commit `4579418f`.
+at commit `4579418f`. The standalone module narrows the imports and uses Mathlib’s
+complex-exponential identity for the two explicit phase evaluations.
 -/
 
 @[expose] public section
