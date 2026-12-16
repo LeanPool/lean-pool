@@ -36,7 +36,8 @@ SOFTWARE.
 -/
 
 /-
-Gauge modules adapted from gpartin/LeanGaugeDerivation.
+Gauge and Metric modules adapted from gpartin/LeanGaugeDerivation and
+gpartin/LeanMetricDerivation.
 
 MIT License
 
@@ -74,6 +75,7 @@ public import LeanPool.LatticeDiracDerivation.Gauge.Source
 public import LeanPool.LatticeDiracDerivation.Gauge.Split
 public import LeanPool.LatticeDiracDerivation.Gauge.SquareEnergy
 public import LeanPool.LatticeDiracDerivation.Gauge.TimeCharge
+public import LeanPool.LatticeDiracDerivation.Metric.OpticalBridge
 public import LeanPool.LatticeDiracDerivation.RealToComplexSpinor
 
 /-!
@@ -102,7 +104,9 @@ Main declarations: `LeanDirac.complete_dirac_derivation`,
   `LeanGauge.plane_preserved`, `LeanGauge.rank_bound`, `LeanGauge.Axial.native_density_limit`,
   `LeanGauge.Face.ampere`, `LeanGauge.Face.source_without_matter`, `LeanGauge.Matter.continuity`,
   `LeanGauge.Matter.neutral_mismatch`, `LeanGauge.Matter.mismatch_exists`,
-  `LeanGauge.Matter.paired_obstruction`
+  `LeanGauge.Matter.paired_obstruction`, `LeanMetric.LocalTensor.opticalMetric`,
+  `LeanMetric.LocalTensor.rotatingBackground`, `LeanMetric.LocalTensor.realized`,
+  `LeanMetric.LocalTensor.speedLimit`, `LeanMetric.LocalTensor.vacuumLimit`
 Tags: mathematical-physics, dirac-operator, clifford-algebra, lattice, fourier-analysis
 MSC: 81Q05, 15A66, 65M06, 81R20
 -/
