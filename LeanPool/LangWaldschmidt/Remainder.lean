@@ -17,7 +17,11 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! # Taylor coefficient cancellation and logarithmic remainder -/
+/-! # Taylor coefficient cancellation and logarithmic remainder
+
+Lean Pool narrowed the tactic imports and the arithmetic proofs of the remainder bounds.
+It also exposed `nodes_bounds` for reuse in the logarithm module.
+-/
 
 @[expose] public noncomputable section
 

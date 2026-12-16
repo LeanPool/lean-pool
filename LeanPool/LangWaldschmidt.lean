@@ -22,6 +22,11 @@ Tags: linear forms in logarithms, asymptotics, Diophantine approximation
 MSC: 11J86
 -/
 
+/-!
+Lean Pool narrowed the tactic imports, updated the project import path, and renamed
+`main_result` to `admissible_and_normalized_asymptotic`.
+-/
+
 public noncomputable section
 
 open Filter Topology

@@ -10,7 +10,11 @@ public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Finset.Lattice.Fold
 
-/-! # The explicit eight-pair family -/
+/-! # The explicit eight-pair family
+
+Lean Pool added source attribution and clarified the documentation of the fifth exponent
+and the admissibility conditions.
+-/
 
 @[expose] public noncomputable section
 

@@ -15,7 +15,11 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! # Growth of the height and maximum exponent -/
+/-! # Growth of the height and maximum exponent
+
+Lean Pool narrowed the tactic imports and renamed `W` and `W_pos` to
+`heightLimit` and `heightLimit_pos`.
+-/
 
 public noncomputable section
 
