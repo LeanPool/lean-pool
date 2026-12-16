@@ -1940,17 +1940,240 @@ private theorem checkPackedBlocks_append {mask start packed : Nat} (lower upper 
     ← checkPackedBlocks_eq, first, second]
   rfl
 
--- Each closed check covers 512 witnesses, bounding the kernel's reduction cache.
+/-- Dividing a packed table into equal-width chunks preserves its check. -/
+private theorem checkPacked_of_chunks {mask width : Nat} (chunks start packed : Nat)
+    (checked : ∀ digit < chunks, checkPacked mask width (start + digit * width)
+      (packed / (262144 ^ width) ^ digit % 262144 ^ width) = true) :
+    checkPacked mask (chunks * width) start packed = true := by
+  induction chunks generalizing start packed with
+  | zero => simp only [Nat.zero_mul, checkPacked]
+  | succ chunks ih =>
+    rw [Nat.succ_mul, Nat.add_comm (chunks * width) width, checkPacked_split, Bool.and_eq_true]
+    refine ⟨?_, ih (start + width) (packed / 262144 ^ width) ?_⟩
+    · simpa only [Nat.zero_mul, Nat.add_zero, Nat.pow_zero, Nat.div_one] using
+        checked 0 (Nat.zero_lt_succ chunks)
+    · intro digit bound
+      simpa only [Nat.succ_mul, Nat.add_assoc, Nat.add_comm (digit * width) width,
+        Nat.pow_succ', Nat.div_div_eq_div_mul] using
+        checked (digit + 1) (Nat.succ_lt_succ bound)
+
+private theorem checkPacked_congr_start {mask : Nat} (count start other packed : Nat)
+    (same : ∀ offset < count, ∀ witness,
+      checkWitness mask (other + offset) witness = checkWitness mask (start + offset) witness) :
+    checkPacked mask count other packed = checkPacked mask count start packed := by
+  induction count generalizing start other packed with
+  | zero => rfl
+  | succ count ih =>
+    rw [checkPacked, checkPacked,
+      show checkWitness mask other (packed % 262144) = checkWitness mask start (packed % 262144)
+        from same 0 (Nat.zero_lt_succ count) _,
+      ih (start + 1) (other + 1) (packed / 262144)]
+    intro offset bound witness
+    simpa only [Nat.add_assoc, Nat.add_comm 1 offset] using
+      same (offset + 1) (Nat.succ_lt_succ bound) witness
+
+/-- Replacing one base-four digit preserves the digits at all other positions. -/
+private theorem dig_of_other_block (upperDigits digit depth offset position : Nat)
+    (digitBound : digit < 4) (offsetBound : offset < 4 ^ depth) (different : position ≠ depth) :
+    dig (upperDigits * 4 ^ (depth + 1) + digit * 4 ^ depth + offset) position =
+      dig (upperDigits * 4 ^ (depth + 1) + offset) position := by
+  rcases Nat.lt_or_gt_of_ne different with lower | higher
+  · have modulus : 4 ^ depth = 4 ^ (position + 1) * 4 ^ (depth - (position + 1)) := by
+      rw [← Nat.pow_add, Nat.add_sub_of_le (Nat.succ_le_of_lt lower)]
+    have masked (index : Nat) :
+        dig index position = index % 4 ^ (position + 1) / 4 ^ position := by
+      delta dig
+      rw [Nat.pow_succ, Nat.mod_mul_right_div_self]
+    have multiple : digit * 4 ^ depth =
+        (digit * 4 ^ (depth - (position + 1))) * 4 ^ (position + 1) := by
+      rw [modulus]
+      ac_rfl
+    rw [masked, masked, Nat.add_right_comm, multiple, Nat.add_mul_mod_self_right]
+  · have small : digit * 4 ^ depth + offset < 4 ^ (depth + 1) := by
+      calc
+        digit * 4 ^ depth + offset < (digit + 1) * 4 ^ depth := by
+          rw [Nat.add_mul, Nat.one_mul]
+          exact Nat.add_lt_add_left offsetBound _
+        _ ≤ 4 ^ (depth + 1) := by
+          rw [Nat.pow_succ, Nat.mul_comm (4 ^ depth) 4]
+          exact Nat.mul_le_mul_right _ digitBound
+    have quotient (tail : Nat) (bound : tail < 4 ^ (depth + 1)) :
+        (upperDigits * 4 ^ (depth + 1) + tail) / 4 ^ position =
+          upperDigits / 4 ^ (position - (depth + 1)) := by
+      have power : 4 ^ position = 4 ^ (depth + 1) * 4 ^ (position - (depth + 1)) := by
+        rw [← Nat.pow_add, Nat.add_sub_of_le (Nat.succ_le_of_lt higher)]
+      rw [power, ← Nat.div_div_eq_div_mul, Nat.add_comm (upperDigits * _), Nat.add_mul_div_right
+        _ _ (Nat.pow_pos (by decide)), Nat.div_eq_of_lt bound, Nat.zero_add]
+    delta dig
+    rw [Nat.add_assoc, quotient _ small,
+      quotient _ (offsetBound.trans_le (Nat.pow_le_pow_right (by decide) (Nat.le_succ _)))]
+
+/-- The checker ignores both pendant digits of a pair carrying a diagonal. -/
+private theorem checkWitness_congr_pendant {mask left right depth : Nat}
+    (diagonal : inD mask (depth % 3) = true)
+    (same : ∀ position, position ≠ depth → dig left position = dig right position)
+    (witness : Nat) : checkWitness mask left witness = checkWitness mask right witness := by
+  have pendant : (List.range 3).all (fun i => inD mask i || dig left i != dig left (i + 3)) =
+      (List.range 3).all (fun i => inD mask i || dig right i != dig right (i + 3)) := by
+    rw [Bool.eq_iff_iff, List.all_eq_true, List.all_eq_true]
+    apply forall_congr'
+    intro i
+    by_cases member : i ∈ List.range 3
+    · have indexBound := List.mem_range.mp member
+      by_cases diagonalAt : inD mask i = true
+      · simp only [diagonalAt, Bool.true_or]
+      · have first : i ≠ depth := by
+          intro h
+          exact diagonalAt (by simpa only [← h, Nat.mod_eq_of_lt indexBound] using diagonal)
+        have second : i + 3 ≠ depth := by
+          intro h
+          exact diagonalAt (by
+            simpa only [← h, Nat.add_mod_right, Nat.mod_eq_of_lt indexBound] using diagonal)
+        rw [same _ first, same _ second]
+    · simp only [member, false_implies]
+  have third (i : Nat) : qv mask left witness i = qv mask right witness i := by
+    unfold qv
+    split
+    · rfl
+    · next absent =>
+      apply same
+      intro h
+      subst i
+      exact absent diagonal
+  rw [checkWitness_eq, checkWitness_eq, pendant]
+  have proper : okVertex mask left witness = okVertex mask right witness := by
+    funext i
+    delta okVertex
+    rw [third]
+  delta sumAt
+  simp only [proper, third]
+
+/-- Split on the most significant remaining pendant digit. If a diagonal makes that digit
+irrelevant, compare the four packed blocks and replay just the first one. -/
+private def checkPackedDigits (mask : Nat) : Nat → Nat → Nat → Bool
+  | 0, start, packed => checkWitness mask start (packed % 262144)
+  | depth + 1, start, packed =>
+    let width := 4 ^ depth
+    let radix := 262144 ^ width
+    let block := fun digit => packed / radix ^ digit % radix
+    if inD mask (depth % 3) then
+      (List.range 4).all (fun digit => block digit == block 0) &&
+        checkPackedDigits mask depth start (block 0)
+    else
+      (List.range 4).all fun digit =>
+        checkPackedDigits mask depth (start + digit * width) (block digit)
+
+private theorem checkPackedDigits_sound {mask : Nat} (depth upperDigits packed : Nat)
+    (checked : checkPackedDigits mask depth (upperDigits * 4 ^ depth) packed = true) :
+    checkPacked mask (4 ^ depth) (upperDigits * 4 ^ depth) packed = true := by
+  induction depth generalizing upperDigits packed with
+  | zero =>
+    simpa only [checkPackedDigits, Nat.pow_zero, Nat.mul_one, checkPacked, Bool.and_true] using
+      checked
+  | succ depth ih =>
+    nth_rw 1 [Nat.pow_succ']
+    apply checkPacked_of_chunks
+    intro digit bound
+    let start := upperDigits * 4 ^ (depth + 1)
+    let radix := 262144 ^ (4 ^ depth)
+    let block := fun digit => packed / radix ^ digit % radix
+    have start_eq (d : Nat) : (upperDigits * 4 + d) * 4 ^ depth = start + d * 4 ^ depth := by
+      simp only [start, Nat.add_mul, Nat.pow_succ', Nat.mul_assoc]
+    change checkPacked mask (4 ^ depth) (start + digit * 4 ^ depth) (block digit) = true
+    change (if inD mask (depth % 3) then
+      (List.range 4).all (fun d => block d == block 0) &&
+        checkPackedDigits mask depth start (block 0)
+      else (List.range 4).all (fun d =>
+        checkPackedDigits mask depth (start + d * 4 ^ depth) (block d))) = true at checked
+    split at checked
+    · next diagonal =>
+      obtain ⟨equal, first⟩ := Bool.and_eq_true_iff.mp checked
+      have block_eq := beq_iff_eq.mp (List.all_eq_true.mp equal _ (List.mem_range.mpr bound))
+      calc
+        _ = checkPacked mask (4 ^ depth) start (block 0) := by
+          rw [block_eq]
+          apply checkPacked_congr_start
+          exact fun offset offsetBound witness =>
+            checkWitness_congr_pendant diagonal (fun position different =>
+              dig_of_other_block upperDigits digit depth offset position
+                bound offsetBound different)
+              witness
+        _ = true := by
+          have start_zero : (upperDigits * 4) * 4 ^ depth = start := by
+            simpa only [Nat.zero_mul, Nat.add_zero] using start_eq 0
+          rw [← start_zero]
+          exact ih (upperDigits * 4) (block 0) (by rwa [start_zero])
+    · rw [← start_eq]
+      apply ih
+      rw [start_eq]
+      exact List.all_eq_true.mp checked _ (List.mem_range.mpr bound)
+
+private theorem checkPackedBlocks_halves {mask start packed : Nat} (half : Nat)
+    (checked : checkPackedBlocks mask (half + half) start packed = true) :
+    checkPackedBlocks mask half start (packed % 262144 ^ (half * 64)) = true ∧
+      checkPackedBlocks mask half (start + half * 64)
+        (packed / 262144 ^ (half * 64)) = true := by
+  simpa only [checkPackedBlocks_eq, Nat.add_mul, checkPacked_split, Bool.and_eq_true] using checked
+
+private theorem packedBlocksCheck_with_diagonal (mask : Nat) (positive : 0 < mask)
+    (bound : mask < 7) : checkPackedBlocks mask 64 0 (table mask) = true := by
+  have masks := List.mem_range.mpr bound
+  change mask ∈ [0, 1, 2, 3, 4, 5, 6] at masks
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at masks
+  rcases masks with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact (Nat.lt_irrefl _ positive).elim
+  all_goals
+    rw [checkPackedBlocks_eq]
+    exact checkPackedDigits_sound 6 0 _ (by decide +kernel)
+
+-- The diagonal-free case still replays 512 witnesses at a time. For the other
+-- masks, recover the same auxiliary block statements from the compressed check.
 private theorem packedBlocksCheck_of_lt_seven (mask : Nat) (bound : mask < 7) :
     checkPackedBlocks mask 64 0 (table mask) = true := by
   have masks := List.mem_range.mpr bound
   change mask ∈ [0, 1, 2, 3, 4, 5, 6] at masks
   simp only [List.mem_cons, List.not_mem_nil, or_false] at masks
-  rcases masks with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+  rcases masks with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · apply checkPackedBlocks_append 32 32 <;>
+      apply checkPackedBlocks_append 16 16 <;>
+      apply checkPackedBlocks_append 8 8 <;>
+      decide +kernel
+  all_goals
     apply checkPackedBlocks_append 32 32 <;>
-    apply checkPackedBlocks_append 16 16 <;>
-    apply checkPackedBlocks_append 8 8 <;>
-    decide +kernel
+      apply checkPackedBlocks_append 16 16 <;>
+      apply checkPackedBlocks_append 8 8
+    · as_aux_lemma =>
+        exact (checkPackedBlocks_halves 8
+          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
+            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).1).1).1
+    · as_aux_lemma =>
+        exact (checkPackedBlocks_halves 8
+          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
+            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).1).1).2
+    · as_aux_lemma =>
+        exact (checkPackedBlocks_halves 8
+          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
+            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).1).2).1
+    · as_aux_lemma =>
+        exact (checkPackedBlocks_halves 8
+          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
+            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).1).2).2
+    · as_aux_lemma =>
+        exact (checkPackedBlocks_halves 8
+          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
+            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2).1).1
+    · as_aux_lemma =>
+        exact (checkPackedBlocks_halves 8
+          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
+            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2).1).2
+    · as_aux_lemma =>
+        exact (checkPackedBlocks_halves 8
+          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
+            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2).2).1
+    · as_aux_lemma =>
+        exact (checkPackedBlocks_halves 8
+          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
+            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2).2).2
 
 -- Keep the original kernel auxiliary declarations at their original statements.
 private theorem packedBlocksCheck0 :
@@ -2001,9 +2224,38 @@ private theorem checkWitness_seven (index witness : Nat) :
     checkWitness 7 index witness = checkWitness 7 0 witness := by
   rfl
 
+private theorem repeatWitness_append (witness left right : Nat) :
+    repeatWitness witness (left + right) =
+      repeatWitness witness left + 262144 ^ left * repeatWitness witness right := by
+  induction left with
+  | zero => simp only [Nat.zero_add, repeatWitness, Nat.pow_zero, Nat.one_mul]
+  | succ left ih =>
+    simp only [Nat.succ_add, repeatWitness, ih, Nat.pow_succ', Nat.mul_add, Nat.mul_assoc,
+      Nat.add_assoc]
+
+/-- Double the number of copies of the same witness at each step. -/
+private def repeatWitnessDoubling (witness : Nat) : Nat → Nat
+  | 0 => witness
+  | depth + 1 =>
+    let half := repeatWitnessDoubling witness depth
+    half + 262144 ^ (2 ^ depth) * half
+
+private theorem repeatWitnessDoubling_eq (witness depth : Nat) :
+    repeatWitnessDoubling witness depth = repeatWitness witness (2 ^ depth) := by
+  induction depth with
+  | zero => simp only [repeatWitnessDoubling, Nat.pow_zero, repeatWitness,
+      Nat.mul_zero, Nat.add_zero]
+  | succ depth ih =>
+    rw [Nat.pow_succ, Nat.mul_two, repeatWitness_append]
+    simp only [repeatWitnessDoubling, ih]
+
+private theorem table_seven_doubled :
+    table 7 = repeatWitnessDoubling (table 7 % 262144) 12 := by
+  decide +kernel
+
 private theorem table_seven :
     table 7 = repeatWitness (table 7 % 262144) 4096 := by
-  decide +kernel
+  as_aux_lemma => exact table_seven_doubled.trans (repeatWitnessDoubling_eq _ 12)
 
 private theorem witness_seven :
     checkWitness 7 0 (table 7 % 262144) = true := by
