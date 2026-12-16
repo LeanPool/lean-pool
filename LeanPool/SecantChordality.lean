@@ -10,7 +10,7 @@ public import LeanPool.SecantChordality.Main
 /-!
 # The odd-cycle obstruction for higher secant complexes
 
-Source: arxiv:2502.20987v2, url:https://github.com/linh-math-proofs/choe-jung-2502-20987-q71/blob/21c07e566daeb9932c549287a4445a846189d6a7/RESEARCH_NOTE.pdf
+Source: url:https://github.com/linh-math-proofs/choe-jung-2502-20987-q71/blob/21c07e566daeb9932c549287a4445a846189d6a7/RESEARCH_NOTE.pdf
 Authors: Linh V. H. Le
 Status: verified
 Main declarations: `ChoeJung2502.secantChordalStep_true`
