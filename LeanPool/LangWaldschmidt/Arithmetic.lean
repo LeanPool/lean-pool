@@ -17,8 +17,8 @@ import Mathlib.Tactic.Ring
 
 /-! # Growth of the height and maximum exponent
 
-Lean Pool adapted the upstream growth arguments by narrowing the imports and simplifying
-the finite arithmetic used in the height and maximum-exponent estimates.
+Lean Pool narrowed the tactic imports and renamed `W` and `W_pos` to
+`heightLimit` and `heightLimit_pos`.
 -/
 
 public noncomputable section

@@ -23,8 +23,8 @@ MSC: 11J86
 -/
 
 /-!
-Lean Pool adapted the upstream entry point by updating the imports and exposing the
-asymptotic and strict counterexample statements as the project’s public entry points.
+Lean Pool narrowed the tactic imports, updated the project import path, and renamed
+`main_result` to `admissible_and_normalized_asymptotic`.
 -/
 
 public noncomputable section

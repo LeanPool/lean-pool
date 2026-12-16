@@ -12,8 +12,8 @@ public import Mathlib.Data.Finset.Lattice.Fold
 
 /-! # The explicit eight-pair family
 
-Lean Pool adapted the upstream family definitions by using descriptive declaration names and
-replacing blanket tactic imports with the dependencies used here.
+Lean Pool added source attribution and clarified the documentation of the fifth exponent
+and the admissibility conditions.
 -/
 
 @[expose] public noncomputable section

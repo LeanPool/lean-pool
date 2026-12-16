@@ -19,8 +19,8 @@ import Mathlib.Tactic.Ring
 
 /-! # Taylor coefficient cancellation and logarithmic remainder
 
-Lean Pool adapted the upstream Taylor argument by narrowing the imports and simplifying
-the arithmetic steps in the finite coefficients and remainder estimates.
+Lean Pool narrowed the tactic imports and the arithmetic proofs of the remainder bounds.
+It also exposed `nodes_bounds` for reuse in the logarithm module.
 -/
 
 @[expose] public noncomputable section

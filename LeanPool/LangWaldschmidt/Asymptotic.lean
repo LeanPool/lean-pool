@@ -14,8 +14,8 @@ import Mathlib.Tactic.Ring
 
 /-! # Asymptotic factorization of the normalized gap
 
-Lean Pool adapted the upstream asymptotic proof to use the Lean Pool module hierarchy
-and narrowed its tactic imports.
+Lean Pool narrowed the tactic imports and updated the proof to use `heightLimit`
+and `gapLeadingConstant` under the new module paths.
 -/
 
 public noncomputable section
