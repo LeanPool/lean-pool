@@ -8,7 +8,8 @@ Authors: Lean Pool contributors
 The first three exercises adapt gpartin/LeanLorentzInvariance at commit
 d57b98dc2b62998b4b7b140c95c5940babd85f2a.
 The later packet, dispersion, and frame exercises use upstream commit
-a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a.
+a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a, with the collected rotation
+revision at 63307b2a2c82d27e4cebdbd56b67887a3b00070f.
 The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
 -/
 module
@@ -20,12 +21,16 @@ public import LeanPool.C19FreeWaveLorentz.MassiveWaveCertificate
 public import LeanPool.C19FreeWaveLorentz.MatterPacketInterference
 public import LeanPool.C19FreeWaveLorentz.DiracPacketAmplitude
 public import LeanPool.C19FreeWaveLorentz.DiracPacketFrame
+public import LeanPool.C19FreeWaveLorentz.RotationReadout
+public import LeanPool.C19FreeWaveLorentz.DiracPacketWindow
+public import LeanPool.C19FreeWaveLorentz.FixedBoostRefinement
+public import LeanPool.C19FreeWaveLorentz.CommonClock
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
 challenge_pair
 
-open LeanLorentz BigOperators
+open LeanLorentz BigOperators Filter Topology LeanEinstein.V37Substrate
 
 public theorem problem_free_wave_frame_refinement :
     ∀ {I : Type*} [Fintype I] {branch : PropagatingBranch},
@@ -167,4 +172,141 @@ public theorem problem_face_diagonal_frame_direction :
         (Real.cosh η * energy,
           ![Real.sqrt 2 / 2 * Real.sinh η * energy,
             Real.sqrt 2 / 2 * Real.sinh η * energy, 0]) :=
+  sorry
+
+public theorem problem_clock_fringe_motion_correction :
+    ∀ (q ω clock movingClock duration displacement : ℝ)
+    (_hclock : clock ≠ 0) (_hmoving : movingClock ≠ 0) (_htime : duration ≠ 0),
+      let optical := (ω * duration - q * displacement) / (2 * Real.pi)
+      let fringes := q * displacement / (2 * Real.pi)
+      let receiver := movingClock * duration / (2 * Real.pi)
+      let reference := clock * duration / (2 * Real.pi)
+      ((optical + fringes) / receiver) * (receiver / reference) = ω / clock :=
+  sorry
+
+public theorem problem_aligned_material_receiver_residual :
+    ∀ {S : Type} (g : C19Lattice S) (state : State S) (i : S),
+      let p := state.psi
+      let c := state.chi
+      let gy := Stage1Native.scalarC19Laplacian g (fun j => cartesianCross (c j) (p j) 1) i
+      let gx := Stage1Native.scalarC19Laplacian g (fun j => cartesianCross (c j) (p j) 0) i
+      let basis := Stage1Native.scalarC19Laplacian g (fun j => c j 2 * p j 0) i
+      let mix := Stage1Native.scalarC19Laplacian g (fun j => c j 0 * p j 2) i
+      let aligned := -(2 / (chi0 : ℂ) ^ 2) * (gx * star (c i 1) - gy * star (c i 0))
+      aligned = (2 / (chi0 : ℂ) ^ 2) * basis * star (c i 0) -
+          (2 / (chi0 : ℂ) ^ 2) * (mix * star (c i 0) + gx * star (c i 1)) :=
+  sorry
+
+public theorem problem_clock_normalized_axis_face_rotation :
+    ∀ (v r dt axis face clock : ℝ)
+    (_hr : 0 ≤ r) (_hsmall : 2 * r ≤ 1)
+    (_ha : ∀ j, |axialMomentum (Real.sqrt 2 * v) j| ≤ r)
+    (_hf : ∀ j, |(![v, v, 0] : LeanDirac.LatticeMomentum) j| ≤ r)
+    (_hv : v ≠ 0) (_hdt : 0 < dt) (_hclock : 0 ≤ clock)
+    (_hrest : 2 * (1 - Real.cos clock) =
+      dt ^ 2 * branchNativeSq .matter (axialMomentum 0))
+    (_haxis : axis ∈ Set.Icc 0 1) (_hface : face ∈ Set.Icc 0 1)
+    (_hla : 2 * (1 - Real.cos axis) =
+      dt ^ 2 * branchNativeSq .light (axialMomentum (Real.sqrt 2 * v)))
+    (_hlf : 2 * (1 - Real.cos face) =
+      dt ^ 2 * branchNativeSq .light ![v, v, 0]),
+      let s := 2 * v ^ 2
+      let restRate := clock / dt
+      let gap := (face / clock) ^ 2 - (axis / clock) ^ 2
+      0 < (s ^ 3 / 60 - s ^ 4 / 560) / restRate ^ 2 ∧
+        (s ^ 3 / 60 - s ^ 4 / 560) / restRate ^ 2 ≤ gap ∧
+        gap ≤ (36 / 25 : ℝ) * (s ^ 3 / 60 + s ^ 4 / 560) / restRate ^ 2 :=
+  sorry
+
+public theorem problem_dirac_joint_packet_bound :
+    ∀ {I : Type*} [Fintype I]
+    (a b : PacketChart I .matter) (steps : List FrameStep)
+    (data : I → LeanDirac.UniformTwoChannelPhase)
+    (t t' : ℝ) (x x' : Fin 3 → ℝ) (_hA : a.dt ≤ 1 / 40) (_hB : b.dt ≤ 1 / 40),
+      let amplitudes := diracFrameAmplitudes a b steps data
+      diracSpinorSize (fun j => chartPacket a (amplitudes.1 j) t x -
+        chartPacket b (amplitudes.2 j) t' x') ≤ Real.sqrt (∑ j,
+          (‖correctedMatterPacket a (amplitudes.1 j) t x -
+            correctedMatterPacket b (amplitudes.2 j) t' x'‖ +
+          (correctedMatterPacketRemainder a (amplitudes.1 j) t +
+            correctedMatterPacketRemainder b (amplitudes.2 j) t')) ^ 2) :=
+  sorry
+
+public theorem problem_dirac_packet_window_bound :
+    ∀ {I : Type*} [Fintype I]
+    (a b : PacketChart I .matter) (steps : List FrameStep)
+    (data : I → LeanDirac.UniformTwoChannelPhase)
+    (timeBound timeShiftBound : ℝ) (_hA : a.dt ≤ 1 / 40) (_hB : b.dt ≤ 1 / 40)
+    (_hmode : ∀ i, observedMomentum .matter (b.k i) =
+      steps.foldl (fun v step => step.apply v) (observedMomentum .matter (a.k i))),
+      let amplitudes := diracFrameAmplitudes a b steps data
+      ∀ (t t' : ℝ) (x x' : Fin 3 → ℝ), |t| ≤ timeBound → |t' - t| ≤ timeShiftBound →
+        observedEvent t' x' = steps.foldl (fun v step => step.apply v) (observedEvent t x) →
+        diracSpinorSize (fun j => chartPacket a (amplitudes.1 j) t x -
+          chartPacket b (amplitudes.2 j) t' x') ≤
+          Real.sqrt (∑ j, packetWindowBudget a b (amplitudes.1 j) (amplitudes.2 j)
+            timeBound timeShiftBound ^ 2) :=
+  sorry
+
+public theorem problem_fixed_boost_rest_dispersion_floor :
+    ∀ (η dt θ : ℝ)
+    (_hη : η ≠ 0) (_hband : |axialRestBoostMomentum η| ≤ 1 / 2) (_hdt : 0 < dt)
+    (_hθ : θ ∈ Set.Icc 0 1)
+    (_hlaw : 2 * (1 - Real.cos θ) =
+      dt ^ 2 * branchNativeSq .matter (axialMomentum (axialRestBoostMomentum η)))
+    (_hstep : (12 / 121 : ℝ) * dt ^ 2 *
+      branchNativeSq .matter (axialMomentum (axialRestBoostMomentum η)) ^ 2 ≤
+        (119 / 240 : ℝ) * axialRestBoostMomentum η ^ 4),
+      0 < (119 / 240 : ℝ) * axialRestBoostMomentum η ^ 4 ∧
+        (119 / 240 : ℝ) * axialRestBoostMomentum η ^ 4 ≤
+          branchContinuumSq .matter (axialMomentum (axialRestBoostMomentum η)) - (θ / dt) ^ 2 :=
+  sorry
+
+public theorem problem_fixed_calibrated_cell_cannot_shrink :
+    ∀ {α : Type*} {l : Filter α} [NeBot l]
+    (cell tick nativeGap : α → ℝ) (mass speed : ℝ)
+    (_htick : ∀ n, tick n ≠ 0) (_hgap : ∀ n, nativeGap n ≠ 0)
+    (_hmass : 0 < mass) (_hspeed : 0 < speed)
+    (_hnative : Tendsto nativeGap l (𝓝 chi0))
+    (_hfrequency : Tendsto (fun n => nativeGap n / tick n) l (𝓝 mass))
+    (_hcone : Tendsto (fun n => LeanDirac.c19ContinuumSpeed * cell n / tick n)
+      l (𝓝 speed)),
+      ¬ Tendsto cell l (𝓝 0) :=
+  sorry
+
+public theorem problem_rotation_pair_exists :
+    ∀ (dt v : ℝ) (_hd : 0 < dt) (_ht : dt ≤ 1 / 40)
+    (_h0 : 0 < 2 * v ^ 2) (_hs : 2 * v ^ 2 ≤ 1 / 4),
+    Nonempty (RotationPair dt v) :=
+  sorry
+
+public theorem problem_rotation_pair_calibration :
+    ∀ (dt v : ℝ) (p : RotationPair dt v)
+    (_hd : 0 < dt) (_h0 : 0 < 2 * v ^ 2) (_hs : 2 * v ^ 2 ≤ 1 / 4),
+    let ε := (p.matterGap - p.lightGap) / 4
+    0 < p.lightGap ∧ p.lightGap < p.matterGap ∧
+    27 * dt ^ 2 * p.nativeGap / 4 ≤ ε ∧ ε ≤ 364 * dt ^ 2 * p.nativeGap / 4 ∧
+    ∀ e, (∃ L R f g, p.Fits L R f g e) ↔ ε ≤ e :=
+  sorry
+
+public theorem problem_rotation_pair_fixed_wavelength :
+    ∀ {ι : Type*} {l : Filter ι}
+    (dt : ι → ℝ) (v : ℝ)
+    (p : ∀ i, RotationPair (dt i) v) (_hd : ∀ i, 0 < dt i)
+    (_h0 : 0 < 2 * v ^ 2) (_hs : 2 * v ^ 2 ≤ 1 / 4) (_ht : Tendsto dt l (𝓝 0)),
+    let limit := (faceSymbol v - axisSymbol v) / chi0 ^ 2
+    0 < limit ∧ Tendsto (fun i => (p i).lightGap) l (𝓝 limit) ∧
+      Tendsto (fun i => (p i).matterGap) l (𝓝 limit) :=
+  sorry
+
+public theorem problem_rotation_pair_joint_limit :
+    ∀ {ι : Type*} {l : Filter ι}
+    (dt v : ι → ℝ)
+    (p : ∀ i, RotationPair (dt i) (v i)) (_hd : ∀ i, 0 < dt i)
+    (_h0 : ∀ i, 0 < 2 * v i ^ 2) (_hs : ∀ i, 2 * v i ^ 2 ≤ 1 / 4)
+    (_ht : Tendsto dt l (𝓝 0)) (_hw : Tendsto v l (𝓝 0)),
+    Tendsto (fun i => (p i).lightGap / (2 * v i ^ 2) ^ 3) l (𝓝 (1 / 60 / chi0 ^ 2)) ∧
+    Tendsto (fun i => (p i).matterGap / (2 * v i ^ 2) ^ 3) l (𝓝 (1 / 60 / chi0 ^ 2)) ∧
+    Tendsto (fun i => ((p i).matterGap - (p i).lightGap) /
+      (dt i ^ 2 * (2 * v i ^ 2) ^ 3)) l (𝓝 (1 / 360)) :=
   sorry

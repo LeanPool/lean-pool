@@ -7,7 +7,9 @@ Authors: G. D. Partin
 /-
 Original port from gpartin/LeanLorentzInvariance at commit
 d57b98dc2b62998b4b7b140c95c5940babd85f2a.
-The project card below records the current source pin for the later additions.
+The project card records the rotation revision. The window and fixed-boost results
+come from 6d9b2df936716af6407c46f2270d62a21c46fede. The paired calibration
+and mixed limit were developed here as a separate extension.
 The upstream source is licensed under the MIT License.
 
 Vasily Ilin's LeanPool PR #1325 review clarified the statement hypotheses in
@@ -50,12 +52,16 @@ public import LeanPool.C19FreeWaveLorentz.MatterPacketInterference
 public import LeanPool.C19FreeWaveLorentz.DiracPacketAmplitude
 public import LeanPool.C19FreeWaveLorentz.DiracPacketFrame
 public import LeanPool.C19FreeWaveLorentz.Obstructions
+public import LeanPool.C19FreeWaveLorentz.RotationReadout
+public import LeanPool.C19FreeWaveLorentz.DiracPacketWindow
+public import LeanPool.C19FreeWaveLorentz.FixedBoostRefinement
+public import LeanPool.C19FreeWaveLorentz.CommonClock
 public import LeanPool.C19FreeWaveLorentz.VacuumFourierBasis
 
 /-!
 # Quantitative Lorentz bounds for free waves on the C19 cubic lattice
 
-Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
+Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/63307b2a2c82d27e4cebdbd56b67887a3b00070f
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanLorentz.free_wave_frame_refinement`,
@@ -63,7 +69,13 @@ Main declarations: `LeanLorentz.free_wave_frame_refinement`,
   `LeanLorentz.massive_wave_frame_refinement`, `LeanLorentz.massive_wave_interference_bound`,
   `LeanLorentz.dirac_axial_packet_interference_bound`,
   `LeanLorentz.centered_equal_wavelength_sharp`, `LeanLorentz.dirac_frame_packet_bound`,
-  `LeanLorentz.face_diagonal_frame_direction`
+  `LeanLorentz.face_diagonal_frame_direction`, `LeanLorentz.clock_fringe_motion_correction`,
+  `LeanLorentz.aligned_material_receiver_residual`,
+  `LeanLorentz.clock_normalized_axis_face_rotation`, `LeanLorentz.dirac_joint_packet_bound`,
+  `LeanLorentz.dirac_packet_window_bound`, `LeanLorentz.fixed_boost_rest_dispersion_floor`,
+  `LeanLorentz.fixed_calibrated_cell_cannot_shrink`, `LeanLorentz.rotation_pair_exists`,
+  `LeanLorentz.rotation_pair_calibration`, `LeanLorentz.rotation_pair_fixed_wavelength`,
+  `LeanLorentz.rotation_pair_joint_limit`
 Tags: mathematical-physics, cubic-lattice, lorentz-invariance, wave-equations, dispersion
 MSC: 81T25, 35L05, 65M06
 -/

@@ -7,6 +7,8 @@ Authors: G. D. Partin
 /-
 Adapted from gpartin/LeanLorentzInvariance at commit
 d57b98dc2b62998b4b7b140c95c5940babd85f2a.
+The shared packet comparison incorporates Vilin97's LeanPool PR #1325 revision
+e19538f82cda038ad2ec24d4e8ad6874699f0a18.
 The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
 -/
 

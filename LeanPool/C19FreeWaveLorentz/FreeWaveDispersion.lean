@@ -27,10 +27,9 @@ namespace LeanLorentz
 noncomputable section
 open BigOperators
 
-/-- For phases in the small band, the sixth-order cosine remainder has
-a sign as well as a magnitude bound. -/
-theorem centered_bond_quartic_bounds (x : ℝ) (hx : |x| ≤ 1) :
-    x ^ 2 - x ^ 4 / 12 ≤ 2 * (1 - Real.cos x) ∧
+/-- Enclose the sixth-order bond polynomial by the signed eighth-order remainder. -/
+theorem centered_bond_sixth_bounds (x : ℝ) (hx : |x| ≤ 1) :
+    x ^ 2 - x ^ 4 / 12 + x ^ 6 / 360 - x ^ 8 / 20160 ≤ 2 * (1 - Real.cos x) ∧
       2 * (1 - Real.cos x) ≤ x ^ 2 - x ^ 4 / 12 + x ^ 6 / 360 := by
   by_cases hzero : x = 0
   · simp [hzero]
@@ -39,35 +38,42 @@ theorem centered_bond_quartic_bounds (x : ℝ) (hx : |x| ≤ 1) :
       iteratedDeriv i Real.cos 0 :=
     iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_uIcc hne)
       Real.contDiff_cos.contDiffAt Set.left_mem_uIcc
-  have h₁ : iteratedDeriv 1 Real.cos 0 = 0 := by
-    exact (by simp : iteratedDeriv 1 Real.cos 0 = 0)
-  have h₂ : iteratedDeriv 2 Real.cos 0 = -1 := by
-    simp
-  have h₃ : iteratedDeriv 3 Real.cos 0 = 0 := by
-    simp [show 3 = 2 * 1 + 1 by decide]
-  have h₄ : iteratedDeriv 4 Real.cos 0 = 1 := by
-    simp [show 4 = 2 * 2 by decide]
-  have h₅ : iteratedDeriv 5 Real.cos 0 = 0 := by
-    simp [show 5 = 2 * 2 + 1 by decide]
-  have hpoly : taylorWithinEval Real.cos 5 (Set.uIcc 0 x) 0 x =
-      1 - x ^ 2 / 2 + x ^ 4 / 24 := by
+  have h₃ : iteratedDeriv 3 Real.cos 0 = 0 := by simp [show 3 = 2 * 1 + 1 by decide]
+  have h₄ : iteratedDeriv 4 Real.cos 0 = 1 := by simp [show 4 = 2 * 2 by decide]
+  have h₅ : iteratedDeriv 5 Real.cos 0 = 0 := by simp [show 5 = 2 * 2 + 1 by decide]
+  have h₆ : iteratedDeriv 6 Real.cos 0 = -1 := by simp [show 6 = 2 * 3 by decide]
+  have h₇ : iteratedDeriv 7 Real.cos 0 = 0 := by simp [show 7 = 2 * 3 + 1 by decide]
+  have hpoly : taylorWithinEval Real.cos 7 (Set.uIcc 0 x) 0 x =
+      1 - x ^ 2 / 2 + x ^ 4 / 24 - x ^ 6 / 720 := by
     rw [taylor_within_apply]
     simp_rw [hdiff]
-    norm_num [Finset.sum_range_succ, h₁, h₂, h₃, h₄, h₅]
+    norm_num [Finset.sum_range_succ, h₃, h₄, h₅, h₆, h₇]
     ring
   obtain ⟨y, hy, hrest⟩ := taylor_mean_remainder_lagrange_iteratedDeriv
-    (n := 5) hne Real.contDiff_cos.contDiffOn
+    (n := 7) hne Real.contDiff_cos.contDiffOn
   have hylo : -1 ≤ y := (le_min (by norm_num) (abs_le.mp hx).1).trans hy.1.le
   have hyhi : y ≤ 1 := hy.2.le.trans (max_le (by norm_num) (abs_le.mp hx).2)
   have hcos : 0 ≤ Real.cos y :=
     Real.cos_nonneg_of_mem_Icc ⟨by linarith [Real.pi_gt_three], by linarith [Real.pi_gt_three]⟩
-  have h₆ : iteratedDeriv 6 Real.cos y = -Real.cos y := by
-    rw [show 6 = 2 * 3 by decide, Real.iteratedDeriv_even_cos]
+  have h₈ : iteratedDeriv 8 Real.cos y = Real.cos y := by
+    rw [show 8 = 2 * 4 by decide, Real.iteratedDeriv_even_cos]
     norm_num
-  rw [hpoly, show 5 + 1 = 6 by decide, h₆] at hrest
+  rw [hpoly, show 7 + 1 = 8 by decide, h₈] at hrest
   norm_num [Nat.factorial] at hrest
-  constructor <;> nlinarith [mul_nonneg hcos (pow_nonneg (sq_nonneg x) 3),
-    mul_nonneg (sub_nonneg.mpr (Real.cos_le_one y)) (pow_nonneg (sq_nonneg x) 3)]
+  constructor <;> nlinarith only [hrest,
+    mul_nonneg hcos (pow_nonneg (sq_nonneg x) 4),
+    mul_nonneg (sub_nonneg.mpr (Real.cos_le_one y)) (pow_nonneg (sq_nonneg x) 4)]
+
+/-- The signed sixth-order expansion also bounds the quartic truncation. -/
+theorem centered_bond_quartic_bounds (x : ℝ) (hx : |x| ≤ 1) :
+    x ^ 2 - x ^ 4 / 12 ≤ 2 * (1 - Real.cos x) ∧
+      2 * (1 - Real.cos x) ≤ x ^ 2 - x ^ 4 / 12 + x ^ 6 / 360 := by
+  have h := centered_bond_sixth_bounds x hx
+  have hxSq : x ^ 2 ≤ 1 := by nlinarith [abs_le.mp hx]
+  have hremainder : 0 ≤ x ^ 6 / 360 - x ^ 8 / 20160 := by
+    rw [show x ^ 6 / 360 - x ^ 8 / 20160 = x ^ 6 * (1 / 360 - x ^ 2 / 20160) by ring]
+    exact mul_nonneg (by positivity) (by linarith only [hxSq])
+  exact ⟨by linarith only [h.1, hremainder], h.2⟩
 
 private theorem c19_bond_square_le (k : LeanDirac.LatticeMomentum)
     (n : LeanDirac.C19Neighbor) :
@@ -189,6 +195,24 @@ private theorem low_phase_square_difference (x y : ℝ)
   dsimp [a,b] at hprod
   nlinarith only [hprod]
 
+private theorem centered_rate_square_gap_le (branch : PropagatingBranch)
+    (k k' : LeanDirac.LatticeMomentum) (dt θ θ' : ℝ)
+    (hdt : 0 < dt) (hθ : θ ∈ Set.Icc 0 1) (hθ' : θ' ∈ Set.Icc 0 1)
+    (hlaw : 2 * (1 - Real.cos θ) = dt ^ 2 * branchNativeSq branch k)
+    (hlaw' : 2 * (1 - Real.cos θ') = dt ^ 2 * branchNativeSq branch k') :
+    |(θ / dt) ^ 2 - (θ' / dt) ^ 2| ≤
+      (36 / 25 : ℝ) * |LeanDirac.c19TransportSymbol k - LeanDirac.c19TransportSymbol k'| := by
+  have hd : 0 < dt ^ 2 := sq_pos_of_pos hdt
+  have he : 2 * (Real.cos θ' - Real.cos θ) =
+      dt ^ 2 * (LeanDirac.c19TransportSymbol k - LeanDirac.c19TransportSymbol k') := by
+    unfold branchNativeSq at hlaw hlaw'
+    linear_combination hlaw - hlaw'
+  have h := low_phase_square_difference θ θ' hθ hθ'
+  rw [he, abs_mul, abs_of_nonneg hd.le] at h
+  rw [div_pow, div_pow, ← sub_div, abs_div, abs_of_nonneg hd.le]
+  apply (div_le_iff₀ hd).2
+  linarith only [h]
+
 /-- The all-direction sixth-order bound holds for squared centered frequencies of two
 equal-wavelength modes on the same branch. Both phases lie in `[0, 1]` and satisfy
 the centered dispersion law at a common positive time step. -/
@@ -200,18 +224,10 @@ theorem centered_equal_wavelength_bound (branch : PropagatingBranch)
     (hlaw : 2 * (1 - Real.cos θ) = dt ^ 2 * branchNativeSq branch k)
     (hlaw' : 2 * (1 - Real.cos θ') = dt ^ 2 * branchNativeSq branch k') :
     |(θ / dt) ^ 2 - (θ' / dt) ^ 2| ≤ (12 / 125 : ℝ) * momentumNormSq k ^ 3 := by
-  have hd : 0 < dt ^ 2 := sq_pos_of_pos hdt
-  have he : 2 * (Real.cos θ' - Real.cos θ) =
-      dt ^ 2 * (LeanDirac.c19TransportSymbol k - LeanDirac.c19TransportSymbol k') := by
-    unfold branchNativeSq at hlaw hlaw'
-    linear_combination hlaw - hlaw'
-  have h := low_phase_square_difference θ θ' hθ hθ'
-  rw [he, abs_mul, abs_of_nonneg hd.le] at h
-  have hle := transport_equal_wavelength_bound k k' r hr hk hk' hsmall hequal
-  have hmult := mul_le_mul_of_nonneg_left hle hd.le
-  rw [div_pow, div_pow, ← sub_div, abs_div, abs_of_nonneg hd.le]
-  apply (div_le_iff₀ hd).2
-  linarith only [h,hmult]
+  apply (centered_rate_square_gap_le branch k k' dt θ θ' hdt hθ hθ' hlaw hlaw').trans
+  have h := transport_equal_wavelength_bound k k' r hr hk hk' hsmall hequal
+  linarith only [h]
+
 
 private theorem c19_sixth_moment_cartesian (k : LeanDirac.LatticeMomentum) :
     let x := k 0 ^ 2
@@ -268,43 +284,6 @@ theorem c19_sixth_moment_sharp_bounds (k : LeanDirac.LatticeMomentum) :
   change 12 * s ^ 3 ≤ 12 * s ^ 3 + 24 * (s * (x * y + x * z + y * z) - 6 * x * y * z) ∧
     12 * s ^ 3 + 24 * (s * (x * y + x * z + y * z) - 6 * x * y * z) ≤ 18 * s ^ 3
   exact ⟨by linarith only [hlower], by linarith only [hupper]⟩
-
-/-- Enclose the sixth-order bond polynomial by the signed eighth-order remainder. -/
-theorem centered_bond_sixth_bounds (x : ℝ) (hx : |x| ≤ 1) :
-    x ^ 2 - x ^ 4 / 12 + x ^ 6 / 360 - x ^ 8 / 20160 ≤ 2 * (1 - Real.cos x) ∧
-      2 * (1 - Real.cos x) ≤ x ^ 2 - x ^ 4 / 12 + x ^ 6 / 360 := by
-  by_cases hzero : x = 0
-  · simp [hzero]
-  have hne : (0 : ℝ) ≠ x := fun h => hzero h.symm
-  have hdiff (i : ℕ) : iteratedDerivWithin i Real.cos (Set.uIcc 0 x) 0 =
-      iteratedDeriv i Real.cos 0 :=
-    iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_uIcc hne)
-      Real.contDiff_cos.contDiffAt Set.left_mem_uIcc
-  have h₃ : iteratedDeriv 3 Real.cos 0 = 0 := by simp [show 3 = 2 * 1 + 1 by decide]
-  have h₄ : iteratedDeriv 4 Real.cos 0 = 1 := by simp [show 4 = 2 * 2 by decide]
-  have h₅ : iteratedDeriv 5 Real.cos 0 = 0 := by simp [show 5 = 2 * 2 + 1 by decide]
-  have h₆ : iteratedDeriv 6 Real.cos 0 = -1 := by simp [show 6 = 2 * 3 by decide]
-  have h₇ : iteratedDeriv 7 Real.cos 0 = 0 := by simp [show 7 = 2 * 3 + 1 by decide]
-  have hpoly : taylorWithinEval Real.cos 7 (Set.uIcc 0 x) 0 x =
-      1 - x ^ 2 / 2 + x ^ 4 / 24 - x ^ 6 / 720 := by
-    rw [taylor_within_apply]
-    simp_rw [hdiff]
-    norm_num [Finset.sum_range_succ, h₃, h₄, h₅, h₆, h₇]
-    ring
-  obtain ⟨y, hy, hrest⟩ := taylor_mean_remainder_lagrange_iteratedDeriv
-    (n := 7) hne Real.contDiff_cos.contDiffOn
-  have hylo : -1 ≤ y := (le_min (by norm_num) (abs_le.mp hx).1).trans hy.1.le
-  have hyhi : y ≤ 1 := hy.2.le.trans (max_le (by norm_num) (abs_le.mp hx).2)
-  have hcos : 0 ≤ Real.cos y :=
-    Real.cos_nonneg_of_mem_Icc ⟨by linarith [Real.pi_gt_three], by linarith [Real.pi_gt_three]⟩
-  have h₈ : iteratedDeriv 8 Real.cos y = Real.cos y := by
-    rw [show 8 = 2 * 4 by decide, Real.iteratedDeriv_even_cos]
-    norm_num
-  rw [hpoly, show 7 + 1 = 8 by decide, h₈] at hrest
-  norm_num [Nat.factorial] at hrest
-  constructor <;> nlinarith only [hrest,
-    mul_nonneg hcos (pow_nonneg (sq_nonneg x) 4),
-    mul_nonneg (sub_nonneg.mpr (Real.cos_le_one y)) (pow_nonneg (sq_nonneg x) 4)]
 
 /-- Two-sided native C19 transport expansion through the sixth-order term. -/
 theorem c19_transport_sixth_bounds (k : LeanDirac.LatticeMomentum)
@@ -412,18 +391,10 @@ theorem centered_equal_wavelength_sharp (branch : PropagatingBranch)
     (hlaw' : 2 * (1 - Real.cos θ') = dt ^ 2 * branchNativeSq branch k') :
     |(θ / dt) ^ 2 - (θ' / dt) ^ 2| ≤
       (36 / 25 : ℝ) * (momentumNormSq k ^ 3 / 60 + momentumNormSq k ^ 4 / 560) := by
-  have hd : 0 < dt ^ 2 := sq_pos_of_pos hdt
-  have he : 2 * (Real.cos θ' - Real.cos θ) =
-      dt ^ 2 * (LeanDirac.c19TransportSymbol k - LeanDirac.c19TransportSymbol k') := by
-    unfold branchNativeSq at hlaw hlaw'
-    linear_combination hlaw - hlaw'
-  have h := low_phase_square_difference θ θ' hθ hθ'
-  rw [he, abs_mul, abs_of_nonneg hd.le] at h
-  have hle := c19_transport_equal_wavelength_sharp k k' r hr hk hk' hsmall hequal
-  have hmult := mul_le_mul_of_nonneg_left hle hd.le
-  rw [div_pow, div_pow, ← sub_div, abs_div, abs_of_nonneg hd.le]
-  apply (div_le_iff₀ hd).2
-  nlinarith only [h, hmult]
+  exact (centered_rate_square_gap_le branch k k' dt θ θ' hdt hθ hθ' hlaw hlaw').trans
+    (mul_le_mul_of_nonneg_left (c19_transport_equal_wavelength_sharp k k' r hr hk hk' hsmall
+      hequal) (by norm_num))
+
 
 end
 end LeanLorentz

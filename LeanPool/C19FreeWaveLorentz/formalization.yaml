@@ -9,6 +9,8 @@ project:
     axial boost under a whole-packet momentum-band condition, and retains an exact
     finite-spacing obstruction. The massive refinement certifies the remainder of
     a signed frequency correction and carries it through the two-frame phase comparison.
+    Two branches measured against one rest clock give an exact calibration error
+    and separate fixed-wavelength and joint refinement limits.
   authors:
   - G. D. Partin
   license: MIT
@@ -19,14 +21,22 @@ classification:
   - 65M06
 sources:
 - title: LeanLorentzInvariance
-  id: https://github.com/gpartin/LeanLorentzInvariance/tree/a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
+  id: https://github.com/gpartin/LeanLorentzInvariance/tree/63307b2a2c82d27e4cebdbd56b67887a3b00070f
   relationship: other
-  note: Upstream formalization of the results.
+  note: Rotation and earlier results. The paired calibration is new here.
+- title: LeanLorentzInvariance packet windows and fixed boosts
+  id: https://github.com/gpartin/LeanLorentzInvariance/tree/6d9b2df936716af6407c46f2270d62a21c46fede
+  relationship: other
+  note: Source of the packet and fixed-boost results adapted in LeanPool PR 1338.
+- title: LeanPool PR 1325 proof revisions by Vilin97
+  id: https://github.com/LeanPool/lean-pool/commit/e19538f82cda038ad2ec24d4e8ad6874699f0a18
+  relationship: other
+  note: Source of the retained chart and packet proof refactors and stencil moment reuse.
 related_formalizations:
 - name: gpartin/LeanLorentzInvariance
   id: https://github.com/gpartin/LeanLorentzInvariance
   relationship: adapts
-  note: 'Source revision recorded on import: a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a.'
+  note: 'Source revision recorded on import: 63307b2a2c82d27e4cebdbd56b67887a3b00070f.'
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -40,6 +50,17 @@ status:
   - declaration: LeanLorentz.centered_equal_wavelength_sharp
   - declaration: LeanLorentz.dirac_frame_packet_bound
   - declaration: LeanLorentz.face_diagonal_frame_direction
+  - declaration: LeanLorentz.clock_fringe_motion_correction
+  - declaration: LeanLorentz.aligned_material_receiver_residual
+  - declaration: LeanLorentz.clock_normalized_axis_face_rotation
+  - declaration: LeanLorentz.dirac_joint_packet_bound
+  - declaration: LeanLorentz.dirac_packet_window_bound
+  - declaration: LeanLorentz.fixed_boost_rest_dispersion_floor
+  - declaration: LeanLorentz.fixed_calibrated_cell_cannot_shrink
+  - declaration: LeanLorentz.rotation_pair_exists
+  - declaration: LeanLorentz.rotation_pair_calibration
+  - declaration: LeanLorentz.rotation_pair_fixed_wavelength
+  - declaration: LeanLorentz.rotation_pair_joint_limit
 automation:
   methods:
   - method: other

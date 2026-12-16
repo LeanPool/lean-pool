@@ -13,6 +13,7 @@ The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
 module
 
 public import LeanPool.C19FreeWaveLorentz.VacuumQuadratic
+public import LeanPool.C19FieldSectors.Stage1.OrbitTools
 public import LeanPool.LatticeDiracDerivation.FinitePeriodicTangent
 
 /-! # All polarizations of a finite periodic vacuum character -/
@@ -20,31 +21,33 @@ public import LeanPool.LatticeDiracDerivation.FinitePeriodicTangent
 @[expose] public section
 
 namespace LeanLorentz
+
+open Stage1Native (c3ScaleComplex)
 noncomputable section
 open LeanEinstein.V37Substrate
 open BigOperators
 
 /-- Componentwise multiplication of a three-component field by one complex scalar. -/
-def complexScale (z : ℂ) (u : C3) : C3 := fun j => z * u j
+abbrev complexScale (z : ℂ) (u : C3) : C3 := c3ScaleComplex z u
 
 private theorem density_cscale (z : ℂ) (u : C3) :
-    density (complexScale z u) = Complex.normSq z * density u := by
-  unfold density complexScale
+    density (c3ScaleComplex z u) = Complex.normSq z * density u := by
+  unfold density c3ScaleComplex
   simp_rw [Complex.normSq_mul]
   rw [Finset.mul_sum]
 
 private theorem wedge_cscale (z : ℂ) (c u : C3) :
-    wedge c (complexScale z u) = complexScale z (wedge c u) := by
+    wedge c (c3ScaleComplex z u) = c3ScaleComplex z (wedge c u) := by
   funext j
-  fin_cases j <;> simp [wedge, complexScale] <;> ring
+  fin_cases j <;> simp [wedge, c3ScaleComplex] <;> ring
 
 private theorem mode_bond_density (z w : ℂ) (u : C3) (hz : Complex.normSq z = 1) :
-    density (difference (complexScale z u) (complexScale (z * w) u)) =
+    density (difference (c3ScaleComplex z u) (c3ScaleComplex (z * w) u)) =
       Complex.normSq (1 - w) * density u := by
-  have he : difference (complexScale z u) (complexScale (z * w) u) =
-      complexScale (z * (-(1 - w))) u := by
+  have he : difference (c3ScaleComplex z u) (c3ScaleComplex (z * w) u) =
+      c3ScaleComplex (z * (-(1 - w))) u := by
     funext j
-    simp [difference, complexScale]
+    simp [difference, c3ScaleComplex]
     ring
   rw [he, density_cscale, Complex.normSq_mul, hz, one_mul, Complex.normSq_neg]
 
@@ -53,13 +56,13 @@ amplitudes on the same genuine finite-torus character. -/
 def vacuumModeState {L : ℕ} [NeZero L] {k : LeanDirac.LatticeMomentum}
     (mode : LeanDirac.PeriodicC19FourierMode L k) (p d : C3) :
     State (PeriodicCubicSite L) :=
-  ⟨fun i => complexScale (mode.character i) p, fun i => complexScale (mode.character i) d⟩
+  ⟨fun i => c3ScaleComplex (mode.character i) p, fun i => c3ScaleComplex (mode.character i) d⟩
 
 /-- A Fourier-mode velocity with separate amplitudes for the two native fields. -/
 def vacuumModeVelocity {L : ℕ} [NeZero L] {k : LeanDirac.LatticeMomentum}
     (mode : LeanDirac.PeriodicC19FourierMode L k) (p d : C3) :
     Velocity (PeriodicCubicSite L) :=
-  ⟨fun i => complexScale (mode.character i) p, fun i => complexScale (mode.character i) d⟩
+  ⟨fun i => c3ScaleComplex (mode.character i) p, fun i => c3ScaleComplex (mode.character i) d⟩
 
 theorem vacuum_mode_kinetic [NeZero L] {k : LeanDirac.LatticeMomentum}
     (mode : LeanDirac.PeriodicC19FourierMode L k) (p d : C3) :
@@ -75,7 +78,7 @@ private theorem modal_potential [Fintype S] (g : C19Lattice S)
     (hs : ∀ i n, character (g.neighbor i n) = character i * step n)
     (c p d : C3) :
     vacuumQuadraticPotential g c
-        ⟨fun i => complexScale (character i) p, fun i => complexScale (character i) d⟩ =
+        ⟨fun i => c3ScaleComplex (character i) p, fun i => c3ScaleComplex (character i) d⟩ =
       (Fintype.card S : ℝ) / 2 *
         (chi0 ^ 2 * density p +
           (∑ n, c19Weight n * Complex.normSq (1 - step n)) / chi0 ^ 2 * density (wedge c p) +

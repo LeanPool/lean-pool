@@ -7,6 +7,10 @@ summary: >-
   axial boost under a whole-packet momentum-band condition, and retains an exact
   finite-spacing obstruction. The signed massive-wave estimate compares leading
   phase corrections across charts before taking their difference in absolute value.
+  For admitted axial and face-diagonal light modes, it bounds a positive directional
+  difference in squared optical frequency measured against a common matter rest clock.
+  On a shared clock it separates temporal and spatial errors for matched light
+  and matter modes and determines the exact least error of a common calibration.
 branch: mathematical physics
 entry_module: LeanPool.C19FreeWaveLorentz
 authors:
@@ -15,15 +19,18 @@ source:
   title: LeanLorentzInvariance
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanLorentzInvariance/tree/a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
+  url: https://github.com/gpartin/LeanLorentzInvariance/tree/63307b2a2c82d27e4cebdbd56b67887a3b00070f
   github_repo: gpartin/LeanLorentzInvariance
-  commit: a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
+  commit: 63307b2a2c82d27e4cebdbd56b67887a3b00070f
 license: MIT
 status: verified
 provenance: AI
 provenance_evidence: >-
   G. D. Partin directed the project. AI agents produced most of the Lean
-  implementation, including the port and verification tooling.
+  implementation, including the port and verification tooling. This port retains
+  Vilin97's proof revisions from LeanPool PR #1325 at e19538f82cda038ad2ec24d4e8ad6874699f0a18.
+  The window and fixed-boost extensions use revision 6d9b2df936716af6407c46f2270d62a21c46fede.
+  The common-clock calibration and two-scale results are original to this extension.
 main_declarations:
 - LeanLorentz.free_wave_frame_refinement
 - LeanLorentz.centered_equal_wavelength_bound
@@ -34,6 +41,17 @@ main_declarations:
 - LeanLorentz.centered_equal_wavelength_sharp
 - LeanLorentz.dirac_frame_packet_bound
 - LeanLorentz.face_diagonal_frame_direction
+- LeanLorentz.clock_fringe_motion_correction
+- LeanLorentz.aligned_material_receiver_residual
+- LeanLorentz.clock_normalized_axis_face_rotation
+- LeanLorentz.dirac_joint_packet_bound
+- LeanLorentz.dirac_packet_window_bound
+- LeanLorentz.fixed_boost_rest_dispersion_floor
+- LeanLorentz.fixed_calibrated_cell_cannot_shrink
+- LeanLorentz.rotation_pair_exists
+- LeanLorentz.rotation_pair_calibration
+- LeanLorentz.rotation_pair_fixed_wavelength
+- LeanLorentz.rotation_pair_joint_limit
 main_results:
 - declaration: LeanLorentz.free_wave_frame_refinement
   informal: >-
@@ -98,6 +116,75 @@ main_results:
     rest four-vector, the x and y components are equal multiples of the rest energy,
     and the z component vanishes. The x and y components are positive for positive
     rapidity and positive rest energy.
+- declaration: LeanLorentz.clock_fringe_motion_correction
+  informal: >-
+    A phase-count identity for a plane carrier and a fringe ruler with the same
+    wave number. With nonzero elapsed time and nonzero receiver and reference
+    clock rates, adding signed displacement fringes to the received carrier count
+    and converting to reference ticks gives the optical-to-reference rate ratio.
+- declaration: LeanLorentz.aligned_material_receiver_residual
+  informal: >-
+    Expands the specified aligned cross-product stencil at a site of a complex
+    field layer. The pickup is a scalar C19 difference of the product of two
+    field components, multiplied by the local conjugate optical component and
+    the stated coefficient. The identity keeps the two remaining products explicit.
+- declaration: LeanLorentz.clock_normalized_axis_face_rotation
+  informal: >-
+    For equal nonzero wave-number magnitude q in a common momentum cube of
+    radius at most 1/2, the face-diagonal squared optical-to-clock frequency
+    ratio exceeds the axial one. The two optical phases lie in [0, 1] and the
+    zero-momentum matter clock phase is nonnegative. All three phases satisfy
+    their native centered laws at the same positive time step. The theorem gives
+    positive lower and upper bounds proportional to q^6 with q^8 corrections,
+    divided by the common squared rest-clock frequency.
+- declaration: LeanLorentz.dirac_joint_packet_bound
+  informal: >-
+    Bounds the four-component distance between centered massive readouts using
+    positive time steps at most 1/40. The corrected reconstructions keep the two
+    exact native amplitudes inside their respective mode sums, and the separate
+    remainders bound the signed phase approximations.
+- declaration: LeanLorentz.dirac_packet_window_bound
+  informal: >-
+    Gives a single four-component bound for all related observation events with
+    prescribed bounds on the first chart time and the charts' time difference.
+    Both centered matter charts have positive time steps at most 1/40. The
+    reference momenta and events are related by the same generated path.
+- declaration: LeanLorentz.fixed_boost_rest_dispersion_floor
+  informal: >-
+    At fixed nonzero axial rapidity and boosted-rest momentum k with |k| ≤ 1/2,
+    bounds the squared-frequency deficit below by the positive quantity
+    (119/240) k^4. This requires a positive step dt and phase θ in [0, 1]
+    satisfying 2(1 − cos θ) = dt² N, where N is the native squared rate at k,
+    and the sufficient step condition (12/121) dt² N² ≤ (119/240) k^4.
+- declaration: LeanLorentz.fixed_calibrated_cell_cannot_shrink
+  informal: >-
+    Along a nontrivial filter, the cell scale cannot tend to zero when the
+    native gap tends to 19 and the physical rest frequency and cone speed
+    tend to positive limits. The frequency is the native gap divided by the
+    tick, and the speed is the fixed C19 native cone speed times the cell
+    scale divided by the same tick. Each tick and native gap is nonzero.
+- declaration: LeanLorentz.rotation_pair_exists
+  informal: >-
+    For each positive step at most 1/40 and each 0 < s = 2v² ≤ 1/4, the two
+    light phases, two matter phases and shared rest phase exist on the low
+    centered branch for the axis and face diagonal.
+- declaration: LeanLorentz.rotation_pair_calibration
+  informal: >-
+    At any positive common step with those five low phases and 0 < s ≤ 1/4,
+    the squared-frequency splitting is larger for matter. Even with two
+    arbitrary offsets and arbitrary common spatial values, the optimal maximum
+    absolute error equals one quarter of the difference between the splittings.
+- declaration: LeanLorentz.rotation_pair_fixed_wavelength
+  informal: >-
+    With fixed 0 < s ≤ 1/4 and the five low phases at each positive step,
+    as the step tends to zero both angular gaps converge to the same positive
+    symbol difference divided by the squared native rest gap.
+- declaration: LeanLorentz.rotation_pair_joint_limit
+  informal: >-
+    For the same five low phases with 0 < s ≤ 1/4 and positive dt, along
+    every joint limit v → 0 and dt → 0 the light and matter gaps divided by
+    s³ each tend to 1/(60·19²). The matter gap minus the light gap divided by
+    dt² s³ tends to 1/360. No ratio between the refinement rates is prescribed.
 tags:
 - mathematical-physics
 - cubic-lattice
