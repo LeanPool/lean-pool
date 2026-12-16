@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The abc conjecture and effective bounds
+  description: >-
+    Proves abc for positive coprime summands and their sum, gives an explicit multiplier and
+    finite search cutoff, and constructs primitive recursive computations of the optimum for
+    positive rational exponent increments. The higher version bounds heights of zero-sum
+    tuples of nonzero elements of number fields with bounded relative ratio-field degree,
+    outside the zero set of a nonzero homogeneous polynomial. The four-term result gives the
+    smallest closed exceptional locus in the nonzero-coordinate chart for each real radical
+    coefficient greater than one and computes its equations for rational coefficients
+    greater than one.
+  authors:
+  - OpenAI
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11D75
+  - 11G50
+sources:
+- title: The abc conjecture
+  relationship: formalizes
+  note: The Lean scope covers classical abc and an effective bound with its own
+    cutoff. The higher and four-term results are specified by the upstream Comparator.
+  id: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf
+related_formalizations:
+- name: openai/math
+  id: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md
+  relationship: adapts
+  note: 'Source revision recorded on import: d8a83e95f2784780115951f4e26343f0de305676.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OAI.NumberTheory.ABC.abc
+  - declaration: OAI.NumberTheory.ABC.abc.variants.lt_constant_mul
+  - declaration: OAI.NumberTheory.ABC.abc.variants.quality
+  - declaration: OAI.NumberTheory.ABC.Effective.log_radical_bound
+  - declaration: OAI.NumberTheory.ABC.Effective.explicit_abc_bound
+  - declaration: OAI.NumberTheory.ABC.Effective.strict_cutoff
+  - declaration: OAI.NumberTheory.ABC.Effective.optimal_multiplier
+  - declaration: OAI.NumberTheory.ABC.Effective.primrec_maximizers
+  - declaration: OAI.NumberTheory.ABC.Effective.primrec_optimum
+  - declaration: OAI.NumberTheory.Vojta.Unbounded.sharp_higher_abc
+  - declaration: OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: Independently replayed upstream
+  notes: All eleven endpoint proofs passed Andrew Sutherland’s upstream replay at the pinned revision.
