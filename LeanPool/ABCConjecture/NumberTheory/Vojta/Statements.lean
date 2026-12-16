@@ -363,7 +363,7 @@ def Weil (L : X.Modules) (h : AlgPt π → ℝ) : Prop :=
   ∃ (m : Model π L) (b : StalkCoordinates L) (H : Hermitian π b) (C : ℝ),
     ∀ x : AlgPt π, ∀ P : FieldOfDefinition x, |h x - formula m b H P.desc 1| ≤ C
 
-/-! ### Theorem A -/
+/-! ### Truncated counting and discriminants -/
 
 /-- The truncated counting and discriminant inequality stated for smooth proper integral
 varieties. -/
@@ -488,7 +488,7 @@ def samples (π : X ⟶ sp k) (D : Set X) (H : X.Modules) : Set (Set ℝ) :=
 def slopeThreshold (π : X ⟶ sp k) (D : Set X) (H : X.Modules) :=
   sInf (sSup '' samples (geom π) (proj π ⁻¹' D) (pb (proj π) H))
 
-/-! ### Theorems B and C -/
+/-! ### Heights and finiteness on the geometric open -/
 
 attribute [local instance] FieldOfDefinition.num
 
@@ -539,7 +539,7 @@ def StrongBombieriLang : Prop :=
 
 /-! ### Setup
 
-Further results to go with A, B, C; see `Setup` at the end.
+Further geometric conditions for the height and finiteness statements are collected in `Setup`.
 -/
 
 /-- For smooth proper integral varieties (in char zero). -/

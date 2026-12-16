@@ -10,7 +10,7 @@ module
 public import LeanPool.ABCConjecture.Rational.ListAux
 
 /-!
-# From finite lists to Theorem A -/
+# From finite lists to the classical abc multiplier -/
 
 @[expose] public section
 noncomputable section

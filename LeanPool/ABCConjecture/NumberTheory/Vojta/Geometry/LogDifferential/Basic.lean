@@ -14,8 +14,7 @@ public import Mathlib.RingTheory.Valuation.ValuationSubring
 # Logarithmic differentials over a valued field
 
 Definitions and statement of the isometry and residue lemmas. Used to
-control loss in local Jacobian inequalities when passing between fields
-in the proof of Theorem A.
+control loss in local Jacobian inequalities when passing between fields.
 
 All valuations here may have arbitrary rank and value group; we only need
 that they are trivial on the ground field of characteristic zero.

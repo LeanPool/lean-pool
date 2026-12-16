@@ -35,8 +35,8 @@ Here:
   column dimension (bounded by log probe row dimension under full column rank).
 
 The obstruction is stated separately as the proposition `NoTransport`.
-It is this variant we use on the route to Theorems A-C here; we aren't claiming
-to have derived `assembly:impossible` in full generality from it.
+This variant supplies the transport obstruction in the proofs of
+`sharp_higher_abc` and `minimal_four_term_exception`.
 -/
 
 @[expose] public section

@@ -21,7 +21,7 @@ generous: e.g. `k ≥ exp(S^225)`. We always use a Witt length `s ≥ 10^6`.
 Other minor differences:
 
 * We allow any number field `K`, not necessarily totally imaginary;
-  for Theorem A we use `ℚ`.
+  the classical integer abc proof uses `ℚ`.
 * One may use arbitrary reductions into `𝔽_p`; bad primes do not matter.
 * Alternative row blocks need only be disjoint from the first.
 * Full rank is not a hypothesis here.

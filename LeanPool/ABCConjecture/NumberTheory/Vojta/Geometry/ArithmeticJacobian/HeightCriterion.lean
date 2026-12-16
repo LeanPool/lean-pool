@@ -32,10 +32,9 @@ proof, using a valuation-wise limit (variant) and a tensor norm over conjugates
   eventually specializes to nonzero elements.
 * The scale `H` tends to infinity. The fields are allowed to change,
   of bounded degree. The discriminant term has exactly the normalization
-  of Theorem A of Main (and `logDiscr`).
+  used in `logDiscr`.
 
-This asymptotic Jacobian estimate will be used on a finite system of log
-charts to give a proof of Theorem A.
+The criterion packages the asymptotic estimate for use with finitely many log charts.
 -/
 
 @[expose] public section

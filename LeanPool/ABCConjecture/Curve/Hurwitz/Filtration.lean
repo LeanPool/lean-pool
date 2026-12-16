@@ -16,7 +16,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 /-!
 # An affine Hurwitz lower bound
 
-Algebraic statement used for the projection step of Theorem C.
+The filtration gives an algebraic lower bound for affine curve projections.
 -/
 
 @[expose] public section

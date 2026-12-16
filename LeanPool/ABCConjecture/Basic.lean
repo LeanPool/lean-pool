@@ -20,8 +20,8 @@ namespace OAI.NumberTheory.ABC
 are used in the classical abc conjecture. -/
 def radical (n : ℕ) : ℕ := n.primeFactors.prod id
 
-/-- Theorem A for ordinary positive integers, with one constant per
-positive real exponent increment. -/
+/-- The classical abc multiplier statement for positive coprime summands and their sum,
+with one constant per positive real exponent increment. -/
 def Conjecture : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, 0 < K ∧
     ∀ a b c : ℕ, 0 < a → 0 < b → 0 < c → a + b = c → Nat.Coprime a b →

@@ -21,7 +21,11 @@ import LeanPool.ABCConjecture.Rational.Residual
 import LeanPool.ABCConjecture.Rational.Split
 
 /-!
-# Theorem A reduced to the finite obstruction
+# Classical abc from the finite obstruction
+
+The reduction obtains the existential multiplier from the finite-list obstruction.
+The released preprint *The abc conjecture* uses the analogous separated-height
+argument for the exceptional-range theorem `thm:scales` in §13.1.
 -/
 
 namespace OAI.NumberTheory.ABC.Rational

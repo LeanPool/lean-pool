@@ -258,7 +258,7 @@ lemma residue_aux [IsAlgClosed L] (P : ValuationSubring L)
 
 end Dlog
 
-/-- Isometry and residue lemmas, for use in the proof of Theorem A. -/
+/-- The isometry and residue bounds for pullback of logarithmic differentials. -/
 public theorem dlogIsometry : DlogIsometry := by
   constructor
   · intro k E K _ _ _ _ _ _ _ _ O

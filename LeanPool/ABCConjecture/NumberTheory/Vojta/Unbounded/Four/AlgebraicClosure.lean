@@ -10,11 +10,11 @@ module
 public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Basic
 
 /-!
-# Algebraic closure for theorem C
+# Algebraic closure for the four-term exceptional locus
 
-For C we fix an algebraic closure K of ℚ; we take curves over K,
-and number fields inside K. For the algorithm's output we can view
-elements of K as complex numbers using `toQbar`.
+The proof of `minimal_four_term_exception` uses curves over an algebraic
+closure K of ℚ and number fields inside K. The algorithm represents
+coefficients as algebraic complex numbers using `toQbar`.
 -/
 
 public section
