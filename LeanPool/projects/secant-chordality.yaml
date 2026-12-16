@@ -1,0 +1,40 @@
+slug: secant-chordality
+title: The odd-cycle obstruction for higher secant complexes
+summary: >-
+  Answers Question 7.1 of Choe and Jung. For q ≥ 3, a finite simple graph
+  without induced obstructions in F(q,1), F(q,2), or the cycle of length 2q+3
+  has no induced F(q+1,1) obstruction. The proof builds galleries of
+  independent sets, uses them to compare colorings of complements, and
+  shows that a minimal obstruction under the stated assumptions contains
+  the forbidden odd cycle.
+branch: structural graph theory
+entry_module: LeanPool.SecantChordality
+authors:
+  - Linh V. H. Le
+source:
+  title: Uniqueness of the Odd-Cycle Obstruction for Higher Secant Complexes
+  url: https://github.com/linh-math-proofs/choe-jung-2502-20987-q71/blob/21c07e566daeb9932c549287a4445a846189d6a7/RESEARCH_NOTE.pdf
+  github_repo: linh-math-proofs/choe-jung-2502-20987-q71
+  commit: 21c07e566daeb9932c549287a4445a846189d6a7
+  announcement_url: https://github.com/linh-math-proofs/choe-jung-2502-20987-q71/commit/c019d98b54d4840b7ce43a98aa5e74b47d7310fd
+  announcement_date: '2026-12-05T23:18:10Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream formalization metadata reports extensive agent assistance with the Lean proofs.
+main_declarations:
+  - ChoeJung2502.secantChordalStep_true
+main_results:
+  - declaration: ChoeJung2502.secantChordalStep_true
+    informal: >-
+      For q ≥ 3, each finite simple graph avoiding the induced families
+      F(q,1) and F(q,2) and the induced (2q+3)-cycle also avoids F(q+1,1).
+    source_ref: Choe and Jung, Section 7, Question 7.1, and Le's pinned Lean solution.
+tags:
+  - graph-coloring
+  - induced-subgraphs
+  - secant-complexes
+msc:
+  - 05C15
+  - 05C69
+  - 13F55

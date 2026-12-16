@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The odd-cycle obstruction for higher secant complexes
+  description: Answers Question 7.1 of Choe and Jung. For q ≥ 3, a finite simple graph
+    without induced obstructions in F(q,1), F(q,2), or the cycle of length 2q+3 has
+    no induced F(q+1,1) obstruction. The proof builds galleries of independent sets,
+    uses them to compare colorings of complements, and shows that a minimal obstruction
+    under the stated assumptions contains the forbidden odd cycle.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+  - 05C69
+  - 13F55
+sources:
+- title: Uniqueness of the Odd-Cycle Obstruction for Higher Secant Complexes
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/choe-jung-2502-20987-q71/blob/21c07e566daeb9932c549287a4445a846189d6a7/RESEARCH_NOTE.pdf
+  location: The graph-theoretic answer to Question 7.1.
+- title: A Fröberg type theorem for higher secant complexes
+  relationship: background
+  id: https://arxiv.org/abs/2502.20987v2
+  location: Section 7, Question 7.1.
+related_formalizations:
+- name: linh-math-proofs/choe-jung-2502-20987-q71
+  id: https://github.com/linh-math-proofs/choe-jung-2502-20987-q71
+  relationship: adapts
+  note: 'Source revision recorded on import: 21c07e566daeb9932c549287a4445a846189d6a7.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ChoeJung2502.secantChordalStep_true
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini
+    - Claude
+  notes: The upstream metadata describes extensive agent assistance with the Lean formalization.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
