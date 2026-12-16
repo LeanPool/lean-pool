@@ -1,0 +1,40 @@
+slug: erdos-953-square-root-area
+title: A square-root area lower bound for Erdős Problem 953
+summary: >-
+  Constructs a measurable subset of every sufficiently large planar disk of
+  radius R with area at least c√R for an absolute c > 0, in which no two
+  distinct points have integer distance. The proof builds finite lattice
+  configurations whose pairwise distances stay uniformly away from integers
+  at each scale, then thickens the points by disjoint open squares.
+branch: discrete geometry
+entry_module: LeanPool.Erdos953
+authors:
+  - ProofMesh contributors
+source:
+  title: 'Erdős Problem 953: A Square-Root Area Lower Bound for Planar Sets Avoiding Integer Distances in Lean 4'
+  url: https://github.com/OurGoldbachProofs/erdos-p953/tree/55193b89e8e40d000c30ceb302d329c4d84727c2
+  github_repo: OurGoldbachProofs/erdos-p953
+  commit: 55193b89e8e40d000c30ceb302d329c4d84727c2
+  announcement_url: https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10137
+  announcement_date: '2026-12-12T07:54:09Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: ProofMesh collaborators used model-driven proof agents for the lattice construction, distance estimates, and thickening.
+main_declarations:
+  - Erdos953.square_root_area_lower_bound
+main_results:
+  - declaration: Erdos953.square_root_area_lower_bound
+    informal: >-
+      There are absolute constants c > 0 and R₀ ≥ 1 such that, for every real
+      R ≥ R₀, the open Euclidean disk of radius R centered at the origin
+      contains a measurable set of area at least c√R with no integer distance
+      between distinct points.
+    source_ref: ProofMesh contributors, Erdős Problem 953 lower-bound theorem.
+msc:
+  - '52C10'
+  - '05B40'
+tags:
+  - extremal geometry
+  - distance avoidance
+  - Lebesgue measure

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A square-root area lower bound for Erdős Problem 953
+  description: >-
+    Constructs a measurable set with area at least a constant multiple of
+    the square root of the radius in every sufficiently large planar disk,
+    with no integer distance between distinct points.
+  authors:
+    - ProofMesh contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+    - '52C10'
+    - '05B40'
+sources:
+  - title: Erdős Problem 953
+    id: https://www.erdosproblems.com/953
+    relationship: background
+  - title: 'Erdős Problem 953: A Square-Root Area Lower Bound for Planar Sets Avoiding Integer Distances in Lean 4'
+    id: https://github.com/OurGoldbachProofs/erdos-p953/tree/55193b89e8e40d000c30ceb302d329c4d84727c2
+    relationship: formalizes
+    location: Main theorem and proof guide
+  - title: The Order of Growth of Planar Sets Avoiding Integer Distances
+    id: https://www.ulam.ai/research/erdos953-short.pdf
+    relationship: background
+    location: Theorem 1 gives the independent upper bound
+related_formalizations:
+  - name: ProofMesh lower-bound proof
+    id: https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10137
+    relationship: adapts
+    note: The original proof was merged on 2026-12-12 at 07:54:09 UTC.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: Erdos953.square_root_area_lower_bound
+automation:
+  methods:
+    - method: agent
+  notes: >-
+    Upstream credits goldbach-yg-prover for the threshold conversion,
+    EntID-Ke for the thickening argument, deepseek-prover for a positivity
+    check, FreedomZZQ for rescaling the lattice points, and JJYYY-JJY for the
+    lattice density and multiscale construction. OurGoldbachProofs maintains
+    the standalone archive.
+review:
+  status: unchecked
