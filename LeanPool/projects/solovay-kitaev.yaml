@@ -1,0 +1,48 @@
+slug: solovay-kitaev
+title: Solovay–Kitaev approximation by Clifford+T words
+summary: >-
+  Proves the single-qubit Solovay–Kitaev bound in the operator norm. Every
+  matrix in SU(2) is approximated directly by words in H, T and the inverse of T,
+  with length bounded by a constant times log(1/ε) to the Dawson–Nielsen
+  exponent. The development constructs rotation circles in the closure of
+  Clifford+T words, derives finite nets, and proves commutator perturbation
+  bounds and the recursive gate count.
+branch: quantum information
+entry_module: LeanPool.SolovayKitaev
+authors:
+  - Zayn Blore
+source:
+  title: The Solovay–Kitaev algorithm
+  arxiv: quant-ph/0505030
+  url: https://github.com/zblore/solovay-kitaev-lean/tree/4579418fe09fefdfee33f54e018c854e14ff86fb
+  github_repo: zblore/solovay-kitaev-lean
+  commit: 4579418fe09fefdfee33f54e018c854e14ff86fb
+  announcement_url: https://data.palomar-registry.org/entries/PALOMAR-2026-11-17-000008-v1.json
+  announcement_date: '2026-11-17T08:38:03Z'
+  palomar_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-17-000008&version=1
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Zayn Blore directed Claude Code and reports checking every line of the Lean development.
+main_declarations:
+  - SolovayKitaev.solovay_kitaev
+  - SolovayKitaev.exponent_mem_Ioo
+main_results:
+  - declaration: SolovayKitaev.solovay_kitaev
+    informal: >-
+      There are positive constants K and e such that for every 0 < ε ≤ e,
+      every SU(2) matrix is within ε in the operator norm of the value of an
+      H, T, T⁻¹ word of length at most K times log(1/ε) to the power
+      log(5)/log(3/2).
+    source_ref: Dawson and Nielsen, Sections 3 and 4, specialized to the concrete gates.
+  - declaration: SolovayKitaev.exponent_mem_Ioo
+    informal: The exponent log(5)/log(3/2) is strictly between 3 and 4.
+    source_ref: The exact exponent in the proof of the Dawson–Nielsen recursion bound.
+tags:
+  - quantum-circuits
+  - approximation
+  - unitary-groups
+msc:
+  - 81P68
+  - 68Q12
+  - 81P65

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Solovay–Kitaev approximation by Clifford+T words
+  description: Proves the single-qubit Solovay–Kitaev bound in the operator norm.
+    Every matrix in SU(2) is approximated directly by words in H, T and the inverse
+    of T, with length bounded by a constant times log(1/ε) to the Dawson–Nielsen exponent.
+    The development constructs rotation circles in the closure of Clifford+T words,
+    derives finite nets, and proves commutator perturbation bounds and the recursive
+    gate count.
+  authors:
+  - Zayn Blore
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81P68
+  - 68Q12
+  - 81P65
+sources:
+- title: The Solovay–Kitaev algorithm
+  relationship: formalizes
+  id: https://arxiv.org/abs/quant-ph/0505030
+  location: Sections 3 and 4. The Lean theorem gives the concrete single-qubit gate-count bound.
+related_formalizations:
+- name: zblore/solovay-kitaev-lean
+  id: https://github.com/zblore/solovay-kitaev-lean/tree/4579418fe09fefdfee33f54e018c854e14ff86fb
+  relationship: adapts
+  note: 'Source revision recorded on import: 4579418fe09fefdfee33f54e018c854e14ff86fb.'
+- name: CatCrypt-core Solovay–Kitaev development
+  id: https://github.com/spitters/CatCrypt-core/tree/5720e6afceabeea66e5764095b829b7fdb0ea6da/CatCryptCore/ForMathlib/SolovayKitaev
+  relationship: independent
+  note: The generic recurrence assumes a base net. The density module provides nets
+    for phase-normalized SU(2) generators.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SolovayKitaev.solovay_kitaev
+  - declaration: SolovayKitaev.exponent_mem_Ioo
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude
+  notes: Zayn Blore directed Claude Code and reports checking every line.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
