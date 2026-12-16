@@ -27,13 +27,13 @@ def IsIndepSet {n : ℕ} (G : SimpleGraph (Fin n)) (I : Finset (Fin n)) : Prop :
 
 /-- Vertex subset `W` is a union of `q` cliques in `G` (`arXiv:2502.20987v2`, Definition 1.1 &
 Definition 4.6(1), pp. 2, 15; equivalent to proper `q`-colorability of the complement of `G[W]`,
-verified in `sanity_cliqueCoverable_iff_complColorable`). -/
+proved for positive `q` by `cliqueCoverable_iff_isProperOn` in `Gallery.lean`). -/
 def IsCliqueCoverable {n : ℕ} (G : SimpleGraph (Fin n)) (q : ℕ) (W : Finset (Fin n)) : Prop :=
   ∃ f : Fin q → Finset (Fin n),
     (∀ i : Fin q, IsClique G (f i)) ∧ W = Finset.biUnion Finset.univ f
 
-/-- Induced subgraph `G[W]` belongs to `\mathcal F_{q,1}` (`arXiv:2502.20987v2`, Definition 1.1(1)
-& Definition 4.6(1), pp. 2, 15): `G[W] ≠ \overline{K_{q+1}}`, `W` is not a union of `q` cliques in
+/-- Induced subgraph `G[W]` belongs to `\mathcal F_{q,1}` (`arXiv:2502.20987v2`, Definition 4.6(1),
+p. 15): `G[W] ≠ \overline{K_{q+1}}`, `W` is not a union of `q` cliques in
 `G[W]`, and every proper subset `W' ⊂ W` is a union of `q` cliques in `G[W]`. -/
 def InducesFq1 {n : ℕ} (G : SimpleGraph (Fin n)) (q : ℕ) (W : Finset (Fin n)) : Prop :=
   ¬ (W.card = q + 1 ∧ IsIndepSet G W) ∧
@@ -64,9 +64,9 @@ def IsElemBipartiteWith {n : ℕ} (G : SimpleGraph (Fin n)) (j : ℕ)
 def IsElemBipartite {n : ℕ} (G : SimpleGraph (Fin n)) (j : ℕ) (S : Finset (Fin n)) : Prop :=
   ∃ U W : Finset (Fin n), U ∪ W = S ∧ IsElemBipartiteWith G j U W
 
-/-- Induced subgraph `G[T]` belongs to `\mathcal F_{q,2}` (`arXiv:2502.20987v2`, Definition 1.1(2)
-& Definition 4.6(2), pp. 2, 15): `G[T] ≅ H ⊔ \overline{K_{q-j}}` for some `1 ≤ j ≤ q`, where `G[S]`
-is elementary bipartite on `2j + 2` vertices, `G[I] ≅ \overline{K_{q-j}}`, and there are no edges
+/-- Induced subgraph `G[T]` belongs to `\mathcal F_{q,2}` (`arXiv:2502.20987v2`, Definition 4.6(2),
+p. 15): `G[T] ≅ H ⊔ \overline{K_{q-j}}` for some `1 ≤ j ≤ q`, where `G[S]` is
+elementary bipartite on `2j + 2` vertices, `G[I] ≅ \overline{K_{q-j}}`, and there are no edges
 between `S` and `I`. -/
 def InducesFq2 {n : ℕ} (G : SimpleGraph (Fin n)) (q : ℕ) (T : Finset (Fin n)) : Prop :=
   ∃ (j : ℕ) (S I : Finset (Fin n)),
