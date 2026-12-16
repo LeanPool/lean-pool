@@ -20,13 +20,22 @@ open C19Pulse.SpatialRelease C19Pulse.Line C19Pulse.Line.Enclose.Rules
 open Set
 noncomputable section
 
+/-- The fixed time step of the pulse construction. -/
 def dt : ℝ := Real.sqrt (1/12)
+/-- The positive increment contributed by the radial term at each pulse step. -/
 def deltaW : ℝ := 361 / 12500
+/-- The incident line coefficient used to normalize the pulse phase. -/
 def amp : ℝ := 25 * deltaW
+/-- The material contribution that reduces the pulse coefficient at amplitude `p`. -/
 def drag (p : ℝ) := (3+24/361)*p^2/12
+/-- The line coefficient after accumulating `n` radial increments and subtracting the material
+contribution. -/
 def boost (p : ℝ) (n : ℕ) := amp + n*deltaW - drag p
+/-- The optical phase increment for a given real line coefficient. -/
 def phase (x : ℝ) := Real.arctan (amp / x)
+/-- The fractional decrease in optical phase after `n` pulse steps at amplitude `p`. -/
 def loss (p : ℝ) (n : ℕ) := 1 - phase (boost p n) / phase amp
+/-- The closed interval of material amplitudes used in the estimates. -/
 def domain := Icc (1/16 : ℝ) (1 / 3)
 
 theorem stepSq : (dt : ℂ)^2 = 1/12 := by
@@ -155,22 +164,36 @@ noncomputable section
 
 /- All events are prepared on just two global layers. Algebraic inversion
 and finite dependence let us specify disjoint patches at different epochs. -/
+/-- Consecutive circular-sector amplitude layers, with the earlier layer first. -/
 abbrev Block := Amplitudes × Amplitudes
+/-- The four circular-sector amplitudes at a single site. -/
 structure Point where
+  /-- The axial component of psi at the site. -/
   a : ℂ
+  /-- The circular transverse amplitude of psi at the site. -/
   b : ℂ
+  /-- The axial component of chi at the site. -/
   r : ℂ
+  /-- The circular transverse amplitude of chi at the site. -/
   z : ℂ
 
+/-- The four circular-sector amplitudes of a layer at a chosen site. -/
 def get (q : Amplitudes) (i : ℤ) : Point := ⟨q.a i,q.b i,q.r i,q.z i⟩
+/-- A spatial amplitude layer assembled from the local state at each site. -/
 def layer (v : ℤ → Point) : Amplitudes := ⟨fun i ↦ (v i).a,fun i ↦ (v i).b,
   fun i ↦ (v i).r,fun i ↦ (v i).z⟩
+/-- The local states of both layers at one site, ordered from earlier to later. -/
 def pair (P : Block) (i : ℤ) := (get P.1 i, get P.2 i)
+/-- A two-layer state assembled by taking each site's values from its assigned block. -/
 def stitch (f : ℤ → Block) : Block :=
   (layer (fun i ↦ get (f i).1 i),layer (fun i ↦ get (f i).2 i))
+/-- The forward update on a block of consecutive layers. -/
 def step (P : Block) : Block := (P.2,next dt P.1 P.2)
+/-- The block reached after `n` forward updates. -/
 def run (P : Block) (n : ℕ) := step^[n] P
+/-- The backward update on a block, using the same time-symmetric difference equation. -/
 def back (P : Block) : Block := (next dt P.2 P.1,P.1)
+/-- The block reached after `a` backward updates. -/
 def seed (P : Block) (a : ℕ) := back^[a] P
 
 theorem succ (P : Block) (n : ℕ) : run P (n + 1) = step (run P n) :=
@@ -194,12 +217,14 @@ theorem restore (P : Block) (n : ℕ) : run (seed P n) n = P := by
     rw [Function.iterate_succ_apply' back,Function.iterate_succ_apply step,undo]
     exact ih
 
+/-- The full vector-field history obtained by advancing the amplitude block. -/
 def history (P : Block) : WaveHistory := fun t ↦ (fields (run P t).1,fields (run P t).2)
 theorem free (P : Block) : Clump.Free axial dt (history P) := by
   intro t
   rw [history,succ,history,closed]
   rfl
 
+/-- Two blocks have the same four amplitudes in both layers at the specified site. -/
 def matchAt (P Q : Block) (i : ℤ) := pair P i = pair Q i
 theorem matchStep {P Q : Block} (i : ℤ)
     (h : ∀ j, i - 1 ≤ j → j ≤ i + 1 → matchAt P Q j) :
@@ -244,15 +269,25 @@ open C19Pulse.SpatialRelease C19Pulse.Line C19Pulse.Line.Enclose.Rules
 open Set
 noncomputable section
 
+/-- The chi amplitude at the pulse front with phase tag `T`. -/
 def Z (T : ℂ) := (Real.sqrt (722/5) : ℂ) * T
+/-- The chi amplitude directly behind the pulse front with real line coefficient `v`. -/
 def tailZ (T : ℂ) (v : ℝ) := ((v : ℂ) - Complex.I * amp) * Z T
+/-- The real coefficient in the transverse psi update at a prepared pulse head. -/
 def B (p : ℝ) := (3*p^2+1444/5)/12-3
+/-- The coefficient in the axial psi update at the pulse head, including its cross-area
+correction. -/
 def A (p : ℝ) := B p + 4/361*(722/5)
+/-- The clock phase increment at a pulse head prepared with amplitude `p`. -/
 def clk (p : ℝ) := Real.arctan (1/B p)
+/-- The next axial psi amplitude at the prepared pulse head. -/
 def ac (p : ℝ) : ℂ := -(A p : ℂ)*p
+/-- The next transverse psi amplitude for the head coefficient and phase factor `T`. -/
 def bc (p : ℝ) (T : ℂ) : ℂ := -((B p : ℂ)+Complex.I)*((p : ℂ)*T)
+/-- The prior axial chi amplitude chosen to make the outgoing cross-area determinant vanish. -/
 def beforeR (p : ℝ) (T : ℂ) :=
   4/361*Z T*p*star ((p : ℂ)*1) - tailZ T amp*ac p/bc p 1
+/-- The prior transverse chi amplitude chosen to give the outgoing incident line coefficient. -/
 def beforeZ (p : ℝ) (T : ℂ) := ((deltaW-drag p : ℝ) : ℂ)*Z T - tailZ T amp
 
 theorem Zsize {T : ℂ} (u : Complex.normSq T = 1) :
@@ -341,15 +376,22 @@ open C19Pulse.SpatialRelease C19Pulse.Line C19Pulse.Line.Enclose.Rules
 open Set
 noncomputable section
 
+/-- The axial and circular transverse amplitudes of psi at one site. -/
 abbrev Dial := ℂ × ℂ
+/-- The local psi amplitudes at two consecutive times. -/
 abbrev Device := Dial × Dial
+/-- The two-layer local psi state read from the block at site `j`. -/
 def psi (P : Block) (j : ℤ) : Device :=
   ((P.1.a j,P.1.b j),(P.2.a j,P.2.b j))
+/-- The centered local psi update when chi vanishes. -/
 def motion (u v : Dial) : Dial :=
   let m := (density (vec v.1 v.2) : ℂ)
   (advance dt u.1 v.1 (-m*v.1),advance dt u.2 v.2 (-m*v.2))
+/-- The forward update of the two-layer local psi state. -/
 def tick (d : Device) : Device := (d.2,motion d.1 d.2)
+/-- The backward update of the two-layer local psi state. -/
 def prior (d : Device) : Device := (motion d.2 d.1,d.1)
+/-- The two-layer psi state prepared for a phase tag and material amplitude. -/
 def face (T : ℂ) (p : ℝ) : Device :=
   ((-p,(-1+Complex.I)*((p : ℂ)*T)),(p,(p : ℂ)*T))
 
@@ -370,6 +412,7 @@ theorem emptyDial (n : ℕ) : tick^[n] 0 = 0 := by
     simp [tick,motion,advance]
   exact Function.iterate_fixed t _
 
+/-- Both chi amplitudes vanish at the given site in both time layers. -/
 def quiet (P : Block) (j : ℤ) :=
   P.1.r j = 0 ∧ P.1.z j = 0 ∧ P.2.r j = 0 ∧ P.2.z j = 0
 
@@ -398,8 +441,11 @@ theorem blankStep {P : Block} {j : ℤ} (b : quiet P j)
   · simp [a,c,bond,r,rj,zj,e.2.2.1,e.2.2.2]
     ring
 
+/-- The pulse has tag `T` at site `i`, with vanishing chi in both layers ahead of it. -/
 def tagAt (P : Block) (i : ℤ) (T : ℂ) : Prop :=
   P.2.r i = 0 ∧ P.2.z i = Z T ∧ ∀ j, i < j → quiet P j
+/-- The tagged pulse front and its rear data, including the line coefficient and zero rear
+determinant. -/
 def strikes (P : Block) (i : ℤ) (T : ℂ) (L : ℝ) : Prop :=
   tagAt P i T ∧ P.1.z i = 0 ∧ det P.2 (i - 1) = 0 ∧ P.2.z (i - 1) = tailZ T L
 
@@ -463,6 +509,7 @@ of the free dark clock law. -/
 def deviceAt (s : ℤ) (N : ℕ) (p : ℝ) (j : ℤ) : Device :=
   if j=s+N then prior^[N] (face 1 p) else 0
 
+/-- The initial two-layer state for emission at `s` and detection at `s + N`. -/
 def launch (s : ℤ) (N : ℕ) (T : ℂ) (p : ℝ) : Block :=
   (layer (fun j ↦ if j=s then
     ⟨-p,(-1+Complex.I)*((p : ℂ)*1),beforeR p T,beforeZ p T⟩ else

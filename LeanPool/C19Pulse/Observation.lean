@@ -18,9 +18,12 @@ open Set
 noncomputable section
 
 open C19Pulse.EnergyTransfer
+/-- The clock, line, and energy read at one site over the next update. -/
 def value (P : Block) (i : ℤ) :=
   sample axial i (fields P.1) (fields P.2) (fields (step P).2)
+/-- The transverse chi phase tag at the current layer and specified site. -/
 def lineTag (P : Block) (i : ℤ) := helix ((fields P.2).chi i)
+/-- The local psi beat at the current layer and specified site. -/
 def beatTag (P : Block) (i : ℤ) := beat ((fields P.2).psi i)
 
 theorem valueEq (P : Block) (i : ℤ) (n : ℕ) :
@@ -35,6 +38,7 @@ theorem constants {p : ℝ} (_hp : p ∈ domain) : 0 < A p ∧ 0 < B p ∧ 0 < c
   have b : 0 < B p := by unfold B; nlinarith [sq_nonneg p]
   exact ⟨by unfold A; linarith,b,Real.arctan_pos.mpr (by positivity)⟩
 
+/-- The local phase, clock, and energy measurements associated with a tagged pulse. -/
 structure Measured (P : Block) (i : ℤ) (T : ℂ) (p v : ℝ) : Prop where
   tag : lineTag P i = Z T
   beat : beatTag P i = (p : ℂ)^2
@@ -183,12 +187,18 @@ open C19Pulse.SpatialRelease C19Pulse.Line C19Pulse.Line.Enclose.Rules
 open Set
 noncomputable section
 
+/-- The phase step of each of the two counter-rotating clock components. -/
 def phi := Real.pi/8
+/-- The common amplitude of the counter-rotating components in the spatially uniform clock. -/
 def rad := Real.sqrt (8*(1-Real.cos phi))
+/-- The complex unit phase corresponding to the real angle `t`. -/
 def turn (t : ℝ) := Complex.exp (t*Complex.I)
+/-- The phase tag at step `n` in the reference clock. -/
 def mark (n : ℕ) := turn (2*(n*phi))
+/-- A spatially uniform clock layer with counter-rotating psi components and zero chi. -/
 def pend (v : ℝ) : Amplitudes :=
   ⟨fun _ ↦ rad*turn (-v),fun _ ↦ rad*turn v,fun _ ↦ 0,fun _ ↦ 0⟩
+/-- Consecutive uniform clock layers whose current phase parameter is `v`. -/
 def dialAt (v : ℝ) : Block := (pend (v-phi),pend v)
 
 theorem radRule : 0 < rad ∧ rad^2 = 8*(1-Real.cos phi) := by
@@ -316,6 +326,8 @@ theorem transfer {P Q : Block} {i : ℤ} {T : ℂ} {p v : ℝ}
     simp only [fields,h.2.2.2.1,h.2.2.2.2,k.2.2.2.1,k.2.2.2.2]
     exact m.rise
 
+/-- The source blocks agree with the backward preparation on the spatial interval needed for a
+reading. -/
 def lands (f : ℤ → Block) (P : Block) (a n : ℕ) (i : ℤ) :=
   ∀ j : ℤ, i-↑(a+n)-1 ≤ j → j ≤ i+↑(a+n)+2 → f j = seed P a
 
@@ -330,15 +342,21 @@ theorem measuredPatch {f : ℤ → Block} {P : Block} {a n : ℕ} {i : ℤ}
   · rw [←succ,←succ,Nat.add_assoc]
     exact atPatch fun j l u ↦ h j (by omega) (by omega)
 
+/-- The site-dependent preparation for both trips, the reference emitter, and the uniform clock. -/
 def patches (p : ℝ) (j : ℤ) : Block :=
   if j < 16 then seed (launch 0 4 (mark 0) p) 0
   else if j < 48 then seed (launch 32 2 (mark 2) p) 2
   else if j < 80 then seed (launch 64 2 (mark 4) p) 4
   else seed (dialAt 0) 0
+/-- The global initial block assembled site by site from the prepared patches. -/
 def world (p : ℝ) := stitch (patches p)
+/-- The station record at the common observation time, step four. -/
 def nowAt (P : Block) (i : ℤ) := record axial i (history P) 4
+/-- The line phase tag at the common observation time. -/
 def signal (P : Block) (i : ℤ) := lineTag (run P 4) i
+/-- The phase interval between the line tags at sites `i` and `j`. -/
 def age (P : Block) (i j : ℤ) := delta (signal P i) (signal P j)
+/-- The total clock phase accumulated at site 96 from step `a` up to step `b`. -/
 def watch (P : Block) (a b : ℕ) := (collect (record axial 96 (history P)) a b).clock
 
 theorem synced (p : ℝ) (n : ℕ) (hn : n ≤ 4) :
@@ -375,11 +393,15 @@ noncomputable section
 /- E and the forward magnetic difference in transverse complex coordinates.
 The quarter-turn of the magnetic basis and the common 1/dt are absorbed
 into the units. The effective source is entirely native. -/
+/-- The electric component, given by the transverse chi difference between the two time layers. -/
 def E (P : Block) (i : ℤ) := P.2.z i - P.1.z i
+/-- The magnetic component, given by the forward spatial difference in the current chi layer. -/
 def M (P : Block) (i : ℤ) := P.2.z i - P.2.z (i + 1)
+/-- The local source in the electric update, including the chi load and cross-area response. -/
 def source (P : Block) (i : ℤ) :=
   (dt : ℂ)^2 * (-(loadTerm (fields P.2) i : ℂ)*P.2.z i +
       strength*bond (det P.2) i*star (P.2.a i))
+/-- The coupled discrete curl equations for one electric and magnetic update at a site. -/
 def Maxwell (P : Block) (i : ℤ) :=
   E (step P) i = E P i + M P (i - 1) - M P i + source P i ∧
   M (step P) i = M P i + E (step P) i - E (step P) (i + 1)
@@ -454,6 +476,7 @@ open C19Pulse.SpatialRelease C19Pulse.Line C19Pulse.Line.Enclose.Rules
 open Set
 noncomputable section
 
+/-- A measured trip from site `s` at time `a` to site `s + N` at time `a + N`. -/
 structure Trip (P : Block) (s : ℤ) (a N : ℕ) (p : ℝ) : Prop where
   start : Measured (run P a) s (mark a) p amp
   finish : Measured (run P (a+N)) (s+N) (mark a) p (boost p N)

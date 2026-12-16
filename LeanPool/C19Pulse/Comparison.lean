@@ -24,6 +24,7 @@ theorem onRecord {P : Block} {i : ℤ} {T : ℂ} {p v : ℝ} {n : ℕ}
   rw [valueEq]
   exact observed hp b m
 
+/-- The incident frequencies at both emitters agree with the reference frequency. -/
 def standard (P : Block) :=
   frequency (record axial 0 (history P) 0) = frequency (nowAt P 64) ∧
   frequency (record axial 32 (history P) 2) = frequency (nowAt P 64)
@@ -84,6 +85,7 @@ theorem compareData {r n f : Sample} {d e : ℝ}
   have s := u m G i fit
   exact ⟨s,by rw [s]; norm_num⟩
 
+/-- The comparison predicate applied to the three recorded samples and their phase intervals. -/
 def inference (P : Block) :=
   comparison (nowAt P 64) (nowAt P 34) (nowAt P 4) (age P 34 64) (age P 4 34)
 
@@ -115,6 +117,8 @@ theorem excess {p : ℝ} (hp : p ∈ domain) (n : ℕ) (l : 2 ≤ n) (u : n ≤ 
   unfold deltaW at *
   and_intros <;> linarith
 
+/-- At the pulse front, the chi density is below its reference value and the radial term gives
+the positive increment `deltaW`. -/
 def recovery (P : Block) (i : ℤ) :=
   P.1.z i = 0 ∧ Complex.normSq (P.2.z i) = 722/5 ∧
   density ((fields P.2).chi i) < chi0^2 ∧
@@ -145,6 +149,8 @@ theorem signTest {p : ℝ} (hp : p ∈ domain) (n : ℕ) (l : 2 ≤ n) (u : n �
   exact ⟨Real.arctan_strictMono (div_lt_div_of_pos_left pos pos m),
     Real.arctan_strictMono (div_lt_div_of_pos_left pos low b)⟩
 
+/-- The lattice evolution, pulse measurements, and synchronization conditions for a preparation
+of amplitude `p`. -/
 def Realization (P : Block) (p : ℝ) :=
   Clump.Free axial dt (history P) ∧
   (∀ t i, Maxwell (run P t) i) ∧
@@ -178,9 +184,13 @@ namespace C19Pulse.Station.CircularSector.Pulse.VersionOne
 open C19Pulse.Line C19Pulse.Line.Enclose.Rules
 noncomputable section
 
+/-- The near receiver's fractional frequency deficit relative to the reference. -/
 def nearLoss (P : Block) := deficit (nowAt P 64) (nowAt P 34)
+/-- The far receiver's fractional frequency deficit relative to the reference. -/
 def farLoss (P : Block) := deficit (nowAt P 64) (nowAt P 4)
+/-- The frequency deficit per unit phase interval from the near receiver to the reference. -/
 def recent (P : Block) := nearLoss P / age P 34 64
+/-- The additional deficit between the far and near receivers divided by their phase interval. -/
 def earlier (P : Block) := (farLoss P - nearLoss P) / age P 4 34
 
 /-- No target fraction or expansion model enters this predicate. -/

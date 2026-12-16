@@ -41,9 +41,15 @@ noncomputable section
 /-- x = 1 - F/F0. Continuous extension outside the small observational
 domain only. On the domain the max disappears by 'exactWeight'. -/
 def den (m x : ℝ) := m+(1-m)*(1-x)^3
+/-- The comparison integrand, using a lower bound on the denominator for its continuous
+extension. -/
 def weight (m x : ℝ) := Real.sqrt ((1-x)/max (1/2) (den m x))
+/-- The integral of the comparison weight over the directed interval from `a` to `b`. -/
 def span (m a b : ℝ) := ∫ x in a..b, weight m x
+/-- The cross-multiplied difference of the two interval integrals per unit measured duration. -/
 def gap (x y d e m : ℝ) := e*span m 0 x - d*span m x y
+/-- Both interval integrals agree with the measured durations after scaling by the same positive
+factor. -/
 def fitsBoth (x y d e m H : ℝ) := 0 < H ∧ span m 0 x = H*d ∧ span m x y = H*e
 
 theorem denom {m x : ℝ} (hm : m ∈ Icc (0 : ℝ) 1) (hx : x ∈ Icc (0 : ℝ) 0.1) :
