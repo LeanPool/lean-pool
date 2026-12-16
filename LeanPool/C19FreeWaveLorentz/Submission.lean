@@ -22,12 +22,15 @@ public import LeanPool.C19FreeWaveLorentz.MatterPacketInterference
 public import LeanPool.C19FreeWaveLorentz.DiracPacketAmplitude
 public import LeanPool.C19FreeWaveLorentz.DiracPacketFrame
 public import LeanPool.C19FreeWaveLorentz.RotationReadout
+public import LeanPool.C19FreeWaveLorentz.DiracPacketWindow
+public import LeanPool.C19FreeWaveLorentz.FixedBoostRefinement
+public import LeanPool.C19FreeWaveLorentz.CommonClock
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
 challenge_pair
 
-open LeanLorentz BigOperators LeanEinstein.V37Substrate
+open LeanLorentz BigOperators Filter Topology LeanEinstein.V37Substrate
 
 public theorem problem_free_wave_frame_refinement :
     ∀ {I : Type*} [Fintype I] {branch : PropagatingBranch},
@@ -205,3 +208,96 @@ public theorem problem_clock_normalized_axis_face_rotation :
         (s ^ 3 / 60 - s ^ 4 / 560) / restRate ^ 2 ≤ gap ∧
         gap ≤ (36 / 25 : ℝ) * (s ^ 3 / 60 + s ^ 4 / 560) / restRate ^ 2 :=
   _root_.LeanLorentz.clock_normalized_axis_face_rotation
+
+public theorem problem_dirac_joint_packet_bound :
+    ∀ {I : Type*} [Fintype I]
+    (a b : PacketChart I .matter) (steps : List FrameStep)
+    (data : I → LeanDirac.UniformTwoChannelPhase)
+    (t t' : ℝ) (x x' : Fin 3 → ℝ) (_hA : a.dt ≤ 1 / 40) (_hB : b.dt ≤ 1 / 40),
+      let amplitudes := diracFrameAmplitudes a b steps data
+      diracSpinorSize (fun j => chartPacket a (amplitudes.1 j) t x -
+        chartPacket b (amplitudes.2 j) t' x') ≤ Real.sqrt (∑ j,
+          (‖correctedMatterPacket a (amplitudes.1 j) t x -
+            correctedMatterPacket b (amplitudes.2 j) t' x'‖ +
+          (correctedMatterPacketRemainder a (amplitudes.1 j) t +
+            correctedMatterPacketRemainder b (amplitudes.2 j) t')) ^ 2) :=
+  _root_.LeanLorentz.dirac_joint_packet_bound
+
+public theorem problem_dirac_packet_window_bound :
+    ∀ {I : Type*} [Fintype I]
+    (a b : PacketChart I .matter) (steps : List FrameStep)
+    (data : I → LeanDirac.UniformTwoChannelPhase)
+    (timeBound timeShiftBound : ℝ) (_hA : a.dt ≤ 1 / 40) (_hB : b.dt ≤ 1 / 40)
+    (_hmode : ∀ i, observedMomentum .matter (b.k i) =
+      steps.foldl (fun v step => step.apply v) (observedMomentum .matter (a.k i))),
+      let amplitudes := diracFrameAmplitudes a b steps data
+      ∀ (t t' : ℝ) (x x' : Fin 3 → ℝ), |t| ≤ timeBound → |t' - t| ≤ timeShiftBound →
+        observedEvent t' x' = steps.foldl (fun v step => step.apply v) (observedEvent t x) →
+        diracSpinorSize (fun j => chartPacket a (amplitudes.1 j) t x -
+          chartPacket b (amplitudes.2 j) t' x') ≤
+          Real.sqrt (∑ j, packetWindowBudget a b (amplitudes.1 j) (amplitudes.2 j)
+            timeBound timeShiftBound ^ 2) :=
+  _root_.LeanLorentz.dirac_packet_window_bound
+
+public theorem problem_fixed_boost_rest_dispersion_floor :
+    ∀ (η dt θ : ℝ)
+    (_hη : η ≠ 0) (_hband : |axialRestBoostMomentum η| ≤ 1 / 2) (_hdt : 0 < dt)
+    (_hθ : θ ∈ Set.Icc 0 1)
+    (_hlaw : 2 * (1 - Real.cos θ) =
+      dt ^ 2 * branchNativeSq .matter (axialMomentum (axialRestBoostMomentum η)))
+    (_hstep : (12 / 121 : ℝ) * dt ^ 2 *
+      branchNativeSq .matter (axialMomentum (axialRestBoostMomentum η)) ^ 2 ≤
+        (119 / 240 : ℝ) * axialRestBoostMomentum η ^ 4),
+      0 < (119 / 240 : ℝ) * axialRestBoostMomentum η ^ 4 ∧
+        (119 / 240 : ℝ) * axialRestBoostMomentum η ^ 4 ≤
+          branchContinuumSq .matter (axialMomentum (axialRestBoostMomentum η)) - (θ / dt) ^ 2 :=
+  _root_.LeanLorentz.fixed_boost_rest_dispersion_floor
+
+public theorem problem_fixed_calibrated_cell_cannot_shrink :
+    ∀ {α : Type*} {l : Filter α} [NeBot l]
+    (cell tick nativeGap : α → ℝ) (mass speed : ℝ)
+    (_htick : ∀ n, tick n ≠ 0) (_hgap : ∀ n, nativeGap n ≠ 0)
+    (_hmass : 0 < mass) (_hspeed : 0 < speed)
+    (_hnative : Tendsto nativeGap l (𝓝 chi0))
+    (_hfrequency : Tendsto (fun n => nativeGap n / tick n) l (𝓝 mass))
+    (_hcone : Tendsto (fun n => LeanDirac.c19ContinuumSpeed * cell n / tick n)
+      l (𝓝 speed)),
+      ¬ Tendsto cell l (𝓝 0) :=
+  _root_.LeanLorentz.fixed_calibrated_cell_cannot_shrink
+
+public theorem problem_rotation_pair_exists :
+    ∀ (dt v : ℝ) (_hd : 0 < dt) (_ht : dt ≤ 1 / 40)
+    (_h0 : 0 < 2 * v ^ 2) (_hs : 2 * v ^ 2 ≤ 1 / 4),
+    Nonempty (RotationPair dt v) :=
+  _root_.LeanLorentz.rotation_pair_exists
+
+public theorem problem_rotation_pair_calibration :
+    ∀ (dt v : ℝ) (p : RotationPair dt v)
+    (_hd : 0 < dt) (_h0 : 0 < 2 * v ^ 2) (_hs : 2 * v ^ 2 ≤ 1 / 4),
+    let ε := (p.matterGap - p.lightGap) / 4
+    0 < p.lightGap ∧ p.lightGap < p.matterGap ∧
+    27 * dt ^ 2 * p.nativeGap / 4 ≤ ε ∧ ε ≤ 364 * dt ^ 2 * p.nativeGap / 4 ∧
+    ∀ e, (∃ L R f g, p.Fits L R f g e) ↔ ε ≤ e :=
+  _root_.LeanLorentz.rotation_pair_calibration
+
+public theorem problem_rotation_pair_fixed_wavelength :
+    ∀ {ι : Type*} {l : Filter ι}
+    (dt : ι → ℝ) (v : ℝ)
+    (p : ∀ i, RotationPair (dt i) v) (_hd : ∀ i, 0 < dt i)
+    (_h0 : 0 < 2 * v ^ 2) (_hs : 2 * v ^ 2 ≤ 1 / 4) (_ht : Tendsto dt l (𝓝 0)),
+    let limit := (faceSymbol v - axisSymbol v) / chi0 ^ 2
+    0 < limit ∧ Tendsto (fun i => (p i).lightGap) l (𝓝 limit) ∧
+      Tendsto (fun i => (p i).matterGap) l (𝓝 limit) :=
+  _root_.LeanLorentz.rotation_pair_fixed_wavelength
+
+public theorem problem_rotation_pair_joint_limit :
+    ∀ {ι : Type*} {l : Filter ι}
+    (dt v : ι → ℝ)
+    (p : ∀ i, RotationPair (dt i) (v i)) (_hd : ∀ i, 0 < dt i)
+    (_h0 : ∀ i, 0 < 2 * v i ^ 2) (_hs : ∀ i, 2 * v i ^ 2 ≤ 1 / 4)
+    (_ht : Tendsto dt l (𝓝 0)) (_hw : Tendsto v l (𝓝 0)),
+    Tendsto (fun i => (p i).lightGap / (2 * v i ^ 2) ^ 3) l (𝓝 (1 / 60 / chi0 ^ 2)) ∧
+    Tendsto (fun i => (p i).matterGap / (2 * v i ^ 2) ^ 3) l (𝓝 (1 / 60 / chi0 ^ 2)) ∧
+    Tendsto (fun i => ((p i).matterGap - (p i).lightGap) /
+      (dt i ^ 2 * (2 * v i ^ 2) ^ 3)) l (𝓝 (1 / 360)) :=
+  _root_.LeanLorentz.rotation_pair_joint_limit
