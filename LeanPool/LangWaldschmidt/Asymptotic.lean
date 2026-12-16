@@ -12,7 +12,11 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! # Asymptotic factorization of the normalized gap -/
+/-! # Asymptotic factorization of the normalized gap
+
+Lean Pool adapted the upstream asymptotic proof to use the Lean Pool module hierarchy
+and narrowed its tactic imports.
+-/
 
 public noncomputable section
 

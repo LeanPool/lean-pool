@@ -14,7 +14,11 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! # The logarithm and absolute gap of the rational product -/
+/-! # The logarithm and absolute gap of the rational product
+
+Lean Pool adapted the upstream logarithmic regrouping to reuse the Taylor module’s
+node-bound lemma and use narrower Mathlib imports.
+-/
 
 public noncomputable section
 

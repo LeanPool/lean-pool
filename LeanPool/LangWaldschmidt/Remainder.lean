@@ -17,7 +17,11 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! # Taylor coefficient cancellation and logarithmic remainder -/
+/-! # Taylor coefficient cancellation and logarithmic remainder
+
+Lean Pool adapted the upstream Taylor argument by narrowing the imports and simplifying
+the arithmetic steps in the finite coefficients and remainder estimates.
+-/
 
 @[expose] public noncomputable section
 

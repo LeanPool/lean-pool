@@ -10,7 +10,11 @@ public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Finset.Lattice.Fold
 
-/-! # The explicit eight-pair family -/
+/-! # The explicit eight-pair family
+
+Lean Pool adapted the upstream family definitions by using descriptive declaration names and
+replacing blanket tactic imports with the dependencies used here.
+-/
 
 @[expose] public noncomputable section
 
