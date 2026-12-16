@@ -6,11 +6,14 @@ Authors: Linh V. H. Le
 module
 
 public import LeanPool.SecantChordality.Definitions
-public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 public import Mathlib.Combinatorics.SimpleGraph.Matching
 
-/-! # Induced cycles in connected graphs of degree two -/
+/-! # Induced cycles in connected graphs of degree two
+
+Lean Pool rewrote the two-regular cycle argument from Le's `HelperMonodromy.lean` as a separate
+module using Mathlib's cycle and Hamiltonian-cycle results.
+-/
 
 public section
 
@@ -50,7 +53,8 @@ theorem hasInducedCycle_of_two_regular_connected {n : ℕ} (hn : 3 ≤ n)
       ⟨hp, fun w ↦ p.mem_verts_toSubgraph.mp (by rw [hs, hfull]; exact Set.mem_univ _)⟩
   have hlen : p.length = n := by simpa using hham.length_eq
   obtain ⟨f⟩ := (SimpleGraph.cycleGraph_isContained_iff (by omega)).mpr ⟨v, p, hp, hlen⟩
-  refine ⟨hn, f, f.injective, fun i j ↦ ?_⟩
+  refine ⟨hn, ⟨{ toEmbedding := f.toEmbedding, map_rel_iff' := ?_ }⟩⟩
+  intro i j
   have cycle_degree (i : Fin n) : ((SimpleGraph.cycleGraph n).neighborSet i).ncard = 2 := by
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
     rw [SimpleGraph.ncard_neighborSet, SimpleGraph.cycleGraph_degree_three_le]
@@ -60,19 +64,10 @@ theorem hasInducedCycle_of_two_regular_connected {n : ℕ} (hn : 3 ≤ n)
       exact f.toHom.map_adj hw
     · rw [degree, Set.ncard_image_of_injective _ (show Function.Injective (⇑f) from f.injective),
         cycle_degree]
-  have hreflect : G.Adj (f i) (f j) ↔ (SimpleGraph.cycleGraph n).Adj i j := by
-    refine ⟨fun hij ↦ ?_, f.toHom.map_adj⟩
-    have hmem : f j ∈ G.neighborSet (f i) := hij
-    rw [← himage] at hmem
-    obtain ⟨w, hw, h⟩ := hmem
-    exact f.injective h ▸ hw
-  let : NeZero n := ⟨by omega⟩
-  have hone : (1 : Fin n).val = 1 := by rw [Fin.val_one', Nat.mod_eq_of_lt (by omega)]
-  have step (i j : Fin n) : (j - i).val = 1 ↔ j.val = (i.val + 1) % n := calc
-    _ ↔ j - i = 1 := by rw [Fin.ext_iff, hone]
-    _ ↔ j = 1 + i := sub_eq_iff_eq_add
-    _ ↔ _ := by rw [add_comm (1 : Fin n), Fin.ext_iff, Fin.val_add, hone]
-  rw [hreflect, SimpleGraph.cycleGraph_adj', step, step]
-  exact or_comm
+  refine ⟨fun hij ↦ ?_, f.toHom.map_adj⟩
+  have hmem : f j ∈ G.neighborSet (f i) := hij
+  rw [← himage] at hmem
+  obtain ⟨w, hw, h⟩ := hmem
+  exact f.injective h ▸ hw
 
 end ChoeJung2502

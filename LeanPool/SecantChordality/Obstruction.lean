@@ -11,7 +11,11 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Fin.SuccPred
 public import Mathlib.Data.Fintype.EquivFin
 
-/-! # Minimal clique-cover obstructions -/
+/-! # Minimal clique-cover obstructions
+
+Lean Pool adapted `HelperStructure.lean` from Le's source at commit `21c07e5` by extracting the
+critical partition contradiction, sharing clique-cover conversions, and updating module imports.
+-/
 
 @[expose] public section
 
@@ -19,45 +23,29 @@ namespace ChoeJung2502
 
 /-! ### 1. Basic Clique, Independent Set, and Clique-Cover Lemmas -/
 
-private theorem mem_biUnion_univ {α β : Type} [Fintype α] [DecidableEq β]
-    {f : α → Finset β} {x : β} (h : x ∈ Finset.biUnion Finset.univ f) :
-    ∃ i : α, x ∈ f i := by
-  rcases Finset.mem_biUnion.mp h with ⟨i, _, hi⟩
-  exact ⟨i, hi⟩
-
-private theorem isClique_empty {n : ℕ} (G : SimpleGraph (Fin n)) :
-    IsClique G ∅ :=
-  fun u _ hu _ ↦ False.elim (Finset.notMem_empty u hu)
+private theorem isClique_empty {n : ℕ} (G : SimpleGraph (Fin n)) : IsClique G ∅ := by
+  change G.IsClique ((∅ : Finset (Fin n)) : Set (Fin n))
+  rw [Finset.coe_empty]
+  exact SimpleGraph.isClique_empty
 
 private theorem isClique_singleton {n : ℕ} (G : SimpleGraph (Fin n)) (v : Fin n) :
     IsClique G {v} := by
-  intro a b ha hb hab
-  rw [Finset.mem_singleton.mp ha, Finset.mem_singleton.mp hb] at hab
-  exact False.elim (hab rfl)
+  change G.IsClique (({v} : Finset (Fin n)) : Set (Fin n))
+  rw [Finset.coe_singleton]
+  exact SimpleGraph.isClique_singleton v
 
 private theorem isClique_pair {n : ℕ} (G : SimpleGraph (Fin n)) {u v : Fin n}
     (hadj : G.Adj u v) : IsClique G {u, v} := by
-  intro a b ha hb hab
-  simp only [Finset.mem_insert, Finset.mem_singleton] at ha hb
-  rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
-  · exact False.elim (hab rfl)
-  · exact hadj
-  · exact G.adj_symm hadj
-  · exact False.elim (hab rfl)
-
-private theorem isClique_mono {n : ℕ} {G : SimpleGraph (Fin n)} {C' C : Finset (Fin n)}
-    (hsub : C' ⊆ C) (hC : IsClique G C) : IsClique G C' :=
-  fun _ _ hu hv huv ↦ hC (hsub hu) (hsub hv) huv
-
-private theorem isIndepSet_mono {n : ℕ} {G : SimpleGraph (Fin n)} {I' I : Finset (Fin n)}
-    (hsub : I' ⊆ I) (hI : IsIndepSet G I) : IsIndepSet G I' :=
-  fun _ _ hu hv ↦ hI (hsub hu) (hsub hv)
+  change G.IsClique (({u, v} : Finset (Fin n)) : Set (Fin n))
+  rw [Finset.coe_insert, Finset.coe_singleton, SimpleGraph.isClique_pair]
+  exact fun _ ↦ hadj
 
 private theorem cliqueCoverable_mono {n k : ℕ} {G : SimpleGraph (Fin n)}
     {W' W : Finset (Fin n)} (hsub : W' ⊆ W) (hcov : IsCliqueCoverable G k W) :
     IsCliqueCoverable G k W' := by
   rcases hcov with ⟨f, hf, hW⟩
-  refine ⟨fun i ↦ W' ∩ f i, fun i ↦ isClique_mono Finset.inter_subset_right (hf i), ?_⟩
+  refine ⟨fun i ↦ W' ∩ f i,
+    fun i ↦ SimpleGraph.IsClique.subset Finset.inter_subset_right (hf i), ?_⟩
   ext x
   simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_inter]
   constructor
@@ -211,9 +199,8 @@ private theorem cliqueCoverable_of_card_eq_succ_not_indep {n q : ℕ} (hq : 1 �
     IsCliqueCoverable G q W := by
   by_contra hncov
   apply hni
-  intro u v hu hv hadj
+  intro u hu v hv huv hadj
   apply hncov
-  have huv : u ≠ v := G.ne_of_adj hadj
   let W' : Finset (Fin n) := (W.erase u).erase v
   have hv_er : v ∈ W.erase u := Finset.mem_erase.mpr ⟨huv.symm, hv⟩
   have hcard' : W'.card ≤ q - 1 := by
@@ -255,7 +242,7 @@ private theorem card_le_of_indep_cliqueCoverable {n q : ℕ}
     have hbI : b ∈ I := by
       rw [hI]
       exact Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ i, hb⟩
-    exact hi haI hbI (hf i ha hb hab)
+    exact hi.not_adj haI hbI (hf i ha hb hab)
   calc
     I.card = (Finset.biUnion Finset.univ f).card := by rw [← hI]
     _ ≤ Finset.sum Finset.univ (fun i : Fin q ↦ (f i).card) := Finset.card_biUnion_le
@@ -320,11 +307,7 @@ theorem heredity_to_univ {n₀ q : ℕ} (G₀ : SimpleGraph (Fin n₀)) (W₀ : 
   let m : ℕ := W₀.card
   let e : Fin m ≃ ↥W₀ := W₀.equivFin.symm
   let emb : Fin m ↪ Fin n₀ := ⟨fun i ↦ (e i).1, fun i j hij ↦ e.injective (Subtype.ext hij)⟩
-  let G : SimpleGraph (Fin m) := {
-    Adj := fun i j ↦ G₀.Adj (emb i) (emb j)
-    symm := ⟨fun _ _ h ↦ G₀.adj_symm h⟩
-    loopless := ⟨fun i h ↦ G₀.loopless.irrefl (emb i) h⟩
-  }
+  let G : SimpleGraph (Fin m) := G₀.comap emb
   let pull : Finset (Fin n₀) → Finset (Fin m) :=
     fun S' ↦ Finset.univ.filter (fun i ↦ emb i ∈ S')
   have hmem_pull : ∀ (S' : Finset (Fin n₀)) (i : Fin m), i ∈ pull S' ↔ emb i ∈ S' := by
@@ -359,26 +342,15 @@ theorem heredity_to_univ {n₀ q : ℕ} (G₀ : SimpleGraph (Fin n₀)) (W₀ : 
       refine Finset.mem_map.mpr ⟨i, (hmem_pull S' i).mpr ?_, hemb_i⟩
       rw [hemb_i]
       exact hy
-  have hclique_iff : ∀ C : Finset (Fin m), IsClique G C ↔ IsClique G₀ (C.map emb) := by
-    intro C
-    constructor
-    · intro hC x y hx hy hxy
-      rcases Finset.mem_map.mp hx with ⟨u, hu, rfl⟩
-      rcases Finset.mem_map.mp hy with ⟨v, hv, rfl⟩
-      have huv : u ≠ v := fun h ↦ hxy (congrArg emb h)
-      exact hC hu hv huv
-    · intro hC u v hu hv huv
-      exact hC (Finset.mem_map_of_mem emb hu) (Finset.mem_map_of_mem emb hv)
-        (fun h ↦ huv (emb.injective h))
-  have hindep_iff : ∀ I : Finset (Fin m), IsIndepSet G I ↔ IsIndepSet G₀ (I.map emb) := by
-    intro I
-    constructor
-    · intro hI x y hx hy
-      rcases Finset.mem_map.mp hx with ⟨u, hu, rfl⟩
-      rcases Finset.mem_map.mp hy with ⟨v, hv, rfl⟩
-      exact hI hu hv
-    · intro hI u v hu hv
-      exact hI (Finset.mem_map_of_mem emb hu) (Finset.mem_map_of_mem emb hv)
+  have hpairwise_iff (S : Finset (Fin m)) (r : Fin n₀ → Fin n₀ → Prop) :
+      (S : Set (Fin m)).Pairwise (fun a b ↦ r (emb a) (emb b)) ↔
+        (S.map emb : Set (Fin n₀)).Pairwise r := by
+    rw [Finset.coe_map]
+    exact (emb.injective.injOn.pairwise_image).symm
+  have hclique_iff (C : Finset (Fin m)) : IsClique G C ↔ IsClique G₀ (C.map emb) :=
+    hpairwise_iff C G₀.Adj
+  have hindep_iff (I : Finset (Fin m)) : IsIndepSet G I ↔ IsIndepSet G₀ (I.map emb) :=
+    hpairwise_iff I (fun a b ↦ ¬ G₀.Adj a b)
   have hcov_iff : ∀ (k : ℕ) (S : Finset (Fin m)),
       IsCliqueCoverable G k S ↔ IsCliqueCoverable G₀ k (S.map emb) := by
     intro k S
@@ -397,7 +369,7 @@ theorem heredity_to_univ {n₀ q : ℕ} (G₀ : SimpleGraph (Fin n₀)) (W₀ : 
         exact Finset.mem_biUnion.mpr ⟨r, Finset.mem_univ r, hir⟩
     · rintro ⟨f₀, hf₀, hS₀⟩
       refine ⟨fun r ↦ pull (f₀ r), ?_, ?_⟩
-      · intro r u v hu hv huv
+      · intro r u hu v hv huv
         exact hf₀ r ((hmem_pull (f₀ r) u).mp hu) ((hmem_pull (f₀ r) v).mp hv)
           (fun h ↦ huv (emb.injective h))
       · ext i
@@ -492,8 +464,8 @@ theorem heredity_to_univ {n₀ q : ℕ} (G₀ : SimpleGraph (Fin n₀)) (W₀ : 
       rcases Finset.mem_map.mp hyS with ⟨s, hs, rfl⟩
       rcases Finset.mem_map.mp hzI with ⟨x, hx, rfl⟩
       exact hnoSI hs hx
-  · rintro ⟨h3, v, hvinj, hvadj⟩
-    exact hnoC ⟨h3, emb ∘ v, emb.injective.comp hvinj, hvadj⟩
+  · rintro ⟨h3, ⟨cycle⟩⟩
+    exact hnoC ⟨h3, ⟨cycle.trans (SimpleGraph.Embedding.comap emb G₀)⟩⟩
   · rw [hfq1_iff (q + 1) Finset.univ, huniv_map]
     exact hW₀
 
@@ -529,7 +501,7 @@ theorem cliqueCoverable_of_fq1Free_no_indep {n q : ℕ} (G : SimpleGraph (Fin n)
 /-! ### 4. Lemma 4(a)–(e): Critical Structure, Vertex Lower Bound `2q + 3`, and Connectedness -/
 
 /-- **Lemma 4(a):** Minimum degree of `G` is at least `1`. -/
-theorem crit_min_deg_pos {n q : ℕ} (_hq : 1 ≤ q) (G : SimpleGraph (Fin n))
+theorem crit_min_deg_pos {n q : ℕ} (G : SimpleGraph (Fin n))
     (hfq1 : IsFq1Free G q) (hcrit : InducesFq1 G (q + 1) Finset.univ) :
     ∀ v : Fin n, ∃ u : Fin n, G.Adj v u := by
   intro v
@@ -542,12 +514,12 @@ theorem crit_min_deg_pos {n q : ℕ} (_hq : 1 ≤ q) (G : SimpleGraph (Fin n))
     apply crit_no_indep G hcrit
     refine ⟨insert v K, ?_, ?_⟩
     · rw [Finset.card_insert_of_notMem hv_not, hKcard]
-    · intro a b ha hb hadj
+    · intro a ha b hb _ hadj
       rcases Finset.mem_insert.mp ha with rfl | haK
       · exact hno_adj b hadj
       · rcases Finset.mem_insert.mp hb with rfl | hbK
         · exact hno_adj a (G.adj_symm hadj)
-        · exact hKind haK hbK hadj
+        · exact hKind.not_adj haK hbK hadj
   have hcovS : IsCliqueCoverable G q S := cliqueCoverable_of_fq1Free_no_indep G hfq1 S hnoK_S
   have hcovU : IsCliqueCoverable G (q + 1) (S ∪ {v}) :=
     cliqueCoverable_insert_clique hcovS (isClique_singleton G v)
@@ -561,7 +533,7 @@ theorem crit_min_deg_pos {n q : ℕ} (_hq : 1 ≤ q) (G : SimpleGraph (Fin n))
 
 /-- **Lemma 4(b):** Every clique `C` of `G` is disjoint from at least one `(q + 1)`-independent set
 of `G`. -/
-theorem crit_clique_misses_indep {n q : ℕ} (_hq : 1 ≤ q) (G : SimpleGraph (Fin n))
+theorem crit_clique_misses_indep {n q : ℕ} (G : SimpleGraph (Fin n))
     (hfq1 : IsFq1Free G q) (hcrit : InducesFq1 G (q + 1) Finset.univ) :
     ∀ C : Finset (Fin n), IsClique G C →
       ∃ K : Finset (Fin n), Disjoint K C ∧ K.card = q + 1 ∧ IsIndepSet G K := by
@@ -587,7 +559,7 @@ private theorem cliqueCoverable_avoid_one {n q : ℕ} (G : SimpleGraph (Fin n))
     (hK : ∀ y ∈ K, ∃ i : Fin (q + 1), i ≠ r ∧ y ∈ f i) :
     IsCliqueCoverable G q K := by
   let g : Fin q → Finset (Fin n) := fun s ↦ K ∩ f (r.succAbove s)
-  refine ⟨g, fun s ↦ isClique_mono Finset.inter_subset_right (hf (r.succAbove s)), ?_⟩
+  refine ⟨g, fun s ↦ SimpleGraph.IsClique.subset Finset.inter_subset_right (hf (r.succAbove s)), ?_⟩
   ext y
   simp only [g, Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_inter]
   constructor
@@ -628,7 +600,6 @@ private theorem cliqueCoverable_replace_one {n q : ℕ} (G : SimpleGraph (Fin n)
         dsimp only [g]
         simp [hir, hyi]
 
-open Classical in
 private theorem exists_disjoint_clique_partition {n k : ℕ} (hk : 1 ≤ k)
     (G : SimpleGraph (Fin n)) (W : Finset (Fin n)) (hcov : IsCliqueCoverable G k W) :
     ∃ J : Fin k → Finset (Fin n),
@@ -636,48 +607,21 @@ private theorem exists_disjoint_clique_partition {n k : ℕ} (hk : 1 ≤ k)
       (∀ i, IsClique G (J i)) ∧
       Finset.biUnion Finset.univ J = W ∧
       Finset.sum Finset.univ (fun i ↦ (J i).card) = W.card := by
-  rcases hcov with ⟨f, hf, hW⟩
-  have hex : ∀ x : Fin n, x ∈ W → ∃ i : Fin k, x ∈ f i :=
-    fun x hx ↦ mem_biUnion_univ (hW ▸ hx)
-  let c : Fin n → Fin k :=
-    fun x ↦ if hx : x ∈ W then Classical.choose (hex x hx) else ⟨0, hk⟩
-  let J : Fin k → Finset (Fin n) := fun i ↦ W.filter (fun x ↦ c x = i)
-  have hbiU : Finset.biUnion Finset.univ J = W := by
-    ext x
-    simp only [J, Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_filter]
-    constructor
-    · rintro ⟨_, hxW, _⟩
-      exact hxW
-    · intro hxW
-      exact ⟨c x, hxW, rfl⟩
-  have hpdisj : ((Finset.univ : Finset (Fin k)) : Set (Fin k)).PairwiseDisjoint J := by
+  obtain ⟨c, hc⟩ := (cliqueCoverable_iff_isProperOn hk G W).mp hcov
+  have hbiU := biUnion_colorClasses W c
+  have hpdisj : ((Finset.univ : Finset (Fin k)) : Set (Fin k)).PairwiseDisjoint
+      (colorClasses W c) := by
     intro i _ j _ hij
-    change Disjoint (J i) (J j)
+    change Disjoint (colorClasses W c i) (colorClasses W c j)
     rw [Finset.disjoint_left]
     intro x hxi hxj
     exact hij ((Finset.mem_filter.mp hxi).2.symm.trans (Finset.mem_filter.mp hxj).2)
-  refine ⟨J, fun i ↦ Finset.filter_subset _ W, ?_, hbiU, ?_⟩
-  · intro i a b ha hb hab
-    have haW : a ∈ W := (Finset.mem_filter.mp ha).1
-    have hbW : b ∈ W := (Finset.mem_filter.mp hb).1
-    have hca : c a = i := (Finset.mem_filter.mp ha).2
-    have hcb : c b = i := (Finset.mem_filter.mp hb).2
-    have hca' : Classical.choose (hex a haW) = i := by
-      dsimp only [c] at hca
-      simp only [haW, ↓reduceDIte] at hca
-      exact hca
-    have hcb' : Classical.choose (hex b hbW) = i := by
-      dsimp only [c] at hcb
-      simp only [hbW, ↓reduceDIte] at hcb
-      exact hcb
-    have haf : a ∈ f i := hca' ▸ Classical.choose_spec (hex a haW)
-    have hbf : b ∈ f i := hcb' ▸ Classical.choose_spec (hex b hbW)
-    exact hf i haf hbf hab
-  · rw [← hbiU, Finset.card_biUnion hpdisj]
+  refine ⟨colorClasses W c, fun _ ↦ Finset.filter_subset _ W, hc.clique_colorClasses, hbiU, ?_⟩
+  exact (Finset.card_biUnion hpdisj).symm.trans (congrArg Finset.card hbiU)
 
 /-- **Lemma 4(c):** For any distinct vertices `x ≠ v`, there exists a `(q + 1)`-independent set of
 `G` containing `x` and avoiding `v`. -/
-theorem crit_sep_indep {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
+theorem crit_sep_indep {n q : ℕ} (G : SimpleGraph (Fin n))
     (hfq1 : IsFq1Free G q) (hcrit : InducesFq1 G (q + 1) Finset.univ) :
     ∀ x v : Fin n, x ≠ v →
       ∃ K : Finset (Fin n), x ∈ K ∧ v ∉ K ∧ K.card = q + 1 ∧ IsIndepSet G K := by
@@ -692,7 +636,7 @@ theorem crit_sep_indep {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
   rcases hcrit.2.2 hWss with ⟨f, hf, hW⟩
   have hvW : v ∈ W := Finset.mem_erase.mpr ⟨hxv.symm, Finset.mem_univ v⟩
   rcases mem_biUnion_univ (hW ▸ hvW) with ⟨r, hvr⟩
-  rcases crit_clique_misses_indep hq G hfq1 hcrit (f r) (hf r) with ⟨K, hdisj, hKcard, hKind⟩
+  rcases crit_clique_misses_indep G hfq1 hcrit (f r) (hf r) with ⟨K, hdisj, hKcard, hKind⟩
   have hx_not_K : x ∉ K := by
     intro hxK
     have hv_not_K : v ∉ K := Finset.disjoint_right.mp hdisj hvr
@@ -710,7 +654,7 @@ theorem crit_sep_indep {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
   omega
 
 /-- Every vertex of `G` belongs to at least one `(q + 1)`-independent set of `G`. -/
-theorem crit_mem_indep {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
+theorem crit_mem_indep {n q : ℕ} (G : SimpleGraph (Fin n))
     (hfq1 : IsFq1Free G q) (hcrit : InducesFq1 G (q + 1) Finset.univ) :
     ∀ x : Fin n, ∃ K : Finset (Fin n), x ∈ K ∧ K.card = q + 1 ∧ IsIndepSet G K := by
   intro x
@@ -723,11 +667,11 @@ theorem crit_mem_indep {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
     split_ifs at hval with hx0
     · simp only at hval; omega
     · simp only at hval; exact hx0 hval
-  rcases crit_sep_indep hq G hfq1 hcrit x v hxv with ⟨K, hxK, _, hKcard, hKind⟩
+  rcases crit_sep_indep G hfq1 hcrit x v hxv with ⟨K, hxK, _, hKcard, hKind⟩
   exact ⟨K, hxK, hKcard, hKind⟩
 
 /-- **Lemma 4(d):** `G` has at least `2 * q + 3` vertices. -/
-theorem crit_card_ge {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
+theorem crit_card_ge {n q : ℕ} (G : SimpleGraph (Fin n))
     (hfq1 : IsFq1Free G q) (hcrit : InducesFq1 G (q + 1) Finset.univ) :
     2 * q + 3 ≤ n := by
   have hn : q + 3 ≤ n := crit_card_ge_q_add_three G hcrit
@@ -764,10 +708,10 @@ theorem crit_card_ge {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
         have hcovU := cliqueCoverable_replace_one G v J hJcl hWsub r {v, x}
           (isClique_pair G hadj_vx) (Finset.mem_insert_self v {x}) hsub_vx
         exact hcrit.2.1 hcovU
-      · rcases crit_min_deg_pos hq G hfq1 hcrit x with ⟨y, hadj_xy⟩
+      · rcases crit_min_deg_pos G hfq1 hcrit x with ⟨y, hadj_xy⟩
         have hyv : y ≠ v := fun h ↦ hadj_vx (G.adj_symm (h ▸ hadj_xy))
-        rcases crit_sep_indep hq G hfq1 hcrit y v hyv with ⟨K, hyK, hv_not_K, hKcard, hKind⟩
-        have hx_not_K : x ∉ K := fun hxK ↦ hKind hxK hyK hadj_xy
+        rcases crit_sep_indep G hfq1 hcrit y v hyv with ⟨K, hyK, hv_not_K, hKcard, hKind⟩
+        have hx_not_K : x ∉ K := fun hxK ↦ hKind.not_adj hxK hyK hadj_xy
         have hK_avoid : ∀ z ∈ K, ∃ i : Fin (q + 1), i ≠ r ∧ z ∈ J i := by
           intro z hzK
           have hzv : z ≠ v := fun h ↦ hv_not_K (h ▸ hzK)
@@ -851,7 +795,7 @@ private theorem cliqueCoverable_split_no_edges {n : ℕ} (G : SimpleGraph (Fin n
       have hcov₁' : IsCliqueCoverable G (k₁ + 1) A₁ := by
         rw [← hA₁_eq]
         exact cliqueCoverable_insert_clique hcov₁
-          (isClique_mono Finset.inter_subset_right (hf (Fin.last k)))
+          (SimpleGraph.IsClique.subset Finset.inter_subset_right (hf (Fin.last k)))
       exact ⟨k₁ + 1, k₂, by omega, hcov₁', hcov₂⟩
     · have hsubR : A₁ ∪ (A₂ ∩ R) ⊆ R := by
         refine Finset.union_subset ?_ Finset.inter_subset_right
@@ -878,163 +822,82 @@ private theorem cliqueCoverable_split_no_edges {n : ℕ} (G : SimpleGraph (Fin n
       have hcov₂' : IsCliqueCoverable G (k₂ + 1) A₂ := by
         rw [← hA₂_eq]
         exact cliqueCoverable_insert_clique hcov₂
-          (isClique_mono Finset.inter_subset_right (hf (Fin.last k)))
+          (SimpleGraph.IsClique.subset Finset.inter_subset_right (hf (Fin.last k)))
       exact ⟨k₁, k₂ + 1, by omega, hcov₁, hcov₂'⟩
 
 private theorem critical_partition_false {n q k₁ k₂ : ℕ} (G : SimpleGraph (Fin n))
-    (hq : 1 ≤ q) (hfq1 : IsFq1Free G q) (hcrit : InducesFq1 G (q + 1) Finset.univ)
+    (hfq1 : IsFq1Free G q) (hcrit : InducesFq1 G (q + 1) Finset.univ)
     {V₁ V₂ : Finset (Fin n)} (hV₁ne : V₁.Nonempty) (hV₂ne : V₂.Nonempty)
     (hdisj : Disjoint V₁ V₂) (huniv : V₁ ∪ V₂ = Finset.univ)
     (hno_edge : ∀ a ∈ V₁, ∀ b ∈ V₂, ¬ G.Adj a b) (hsum_eq : k₁ + k₂ = q + 2)
-    (hk₁_pos : 1 ≤ k₁) (hk₂_pos : 1 ≤ k₂)
     (hind₁_tight : ∀ A ⊆ V₁, IsIndepSet G A → A.card ≤ k₁ ∧ (A.card = k₁ → A = V₁))
     (hind₂_tight : ∀ A ⊆ V₂, IsIndepSet G A → A.card ≤ k₂ ∧ (A.card = k₂ → A = V₂)) :
     False := by
-  have hind_union : ∀ (A₁ A₂ : Finset (Fin n)),
-      A₁ ⊆ V₁ → A₂ ⊆ V₂ → IsIndepSet G A₁ → IsIndepSet G A₂ → IsIndepSet G (A₁ ∪ A₂) := by
-    intro A₁ A₂ hA₁ hA₂ hi₁ hi₂ a b ha hb hadj
-    rcases Finset.mem_union.mp ha with ha₁ | ha₂ <;>
-      rcases Finset.mem_union.mp hb with hb₁ | hb₂
-    · exact hi₁ ha₁ hb₁ hadj
-    · exact hno_edge a (hA₁ ha₁) b (hA₂ hb₂) hadj
-    · exact hno_edge b (hA₁ hb₁) a (hA₂ ha₂) (G.adj_symm hadj)
-    · exact hi₂ ha₂ hb₂ hadj
-  by_cases hexA₁ : ∃ A₁ : Finset (Fin n), A₁ ⊆ V₁ ∧ A₁.card = k₁ ∧ IsIndepSet G A₁
-  · rcases hexA₁ with ⟨A₁, hA₁sub, hA₁card, hA₁ind⟩
-    have hA₁eq : A₁ = V₁ := (hind₁_tight A₁ hA₁sub hA₁ind).2 hA₁card
-    subst hA₁eq
-    have hnoA₂ : ∀ B₂ : Finset (Fin n), B₂ ⊆ V₂ → IsIndepSet G B₂ → B₂.card ≤ k₂ - 1 := by
-      intro B₂ hB₂sub hB₂ind
-      have ⟨hle₂, _⟩ := hind₂_tight B₂ hB₂sub hB₂ind
-      by_contra hgt
-      have heq₂ : B₂.card = k₂ := by omega
-      apply crit_no_indep G hcrit
-      refine ⟨A₁ ∪ B₂, ?_, hind_union A₁ B₂ (Finset.Subset.refl A₁) hB₂sub hA₁ind hB₂ind⟩
-      rw [Finset.card_union_of_disjoint (Disjoint.mono_right hB₂sub hdisj)]
-      omega
-    rcases hV₁ne with ⟨u, hu⟩
-    let S' : Finset (Fin n) := Finset.univ.erase u
-    have hnoK_S' : ∀ K : Finset (Fin n), K ⊆ S' → K.card = q + 1 → ¬ IsIndepSet G K := by
-      intro K hKS' hKcard hKind
-      let K₁ : Finset (Fin n) := K ∩ A₁
-      let K₂ : Finset (Fin n) := K ∩ V₂
-      have hK_eq : K₁ ∪ K₂ = K := by
-        ext x
-        simp only [K₁, K₂, Finset.mem_union, Finset.mem_inter]
-        constructor
-        · rintro (⟨hx, _⟩ | ⟨hx, _⟩) <;> exact hx
-        · intro hx
-          have hxU : x ∈ A₁ ∪ V₂ := huniv ▸ Finset.mem_univ x
-          rcases Finset.mem_union.mp hxU with hx₁ | hx₂
-          · exact Or.inl ⟨hx, hx₁⟩
-          · exact Or.inr ⟨hx, hx₂⟩
-      have hK₁sub : K₁ ⊆ A₁.erase u := by
-        intro x hx
-        rcases Finset.mem_inter.mp hx with ⟨hxK, hx₁⟩
-        exact Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp (hKS' hxK)).1, hx₁⟩
-      have hK₁le : K₁.card ≤ k₁ - 1 := by
-        have hle := Finset.card_le_card hK₁sub
-        rw [Finset.card_erase_of_mem hu, hA₁card] at hle
-        exact hle
-      have hK₂le : K₂.card ≤ k₂ - 1 :=
-        hnoA₂ K₂ Finset.inter_subset_right (isIndepSet_mono Finset.inter_subset_left hKind)
-      have hKsum : K.card = K₁.card + K₂.card := by
-        rw [← hK_eq, Finset.card_union_of_disjoint
-          (Disjoint.mono Finset.inter_subset_right Finset.inter_subset_right hdisj)]
-      omega
-    have hcovS' : IsCliqueCoverable G q S' := cliqueCoverable_of_fq1Free_no_indep G hfq1 S' hnoK_S'
-    have hcovU : IsCliqueCoverable G (q + 1) (S' ∪ {u}) :=
-      cliqueCoverable_insert_clique hcovS' (isClique_singleton G u)
-    have hS'U : S' ∪ {u} = Finset.univ := by
-      ext x
-      simp only [S', Finset.mem_union, Finset.mem_erase, Finset.mem_singleton, Finset.mem_univ,
-        and_true, iff_true]
-      exact ne_or_eq x u
-    rw [hS'U] at hcovU
-    exact hcrit.2.1 hcovU
-  · have hnoA₁ : ∀ B₁ : Finset (Fin n), B₁ ⊆ V₁ → IsIndepSet G B₁ → B₁.card ≤ k₁ - 1 := by
-      intro B₁ hB₁sub hB₁ind
-      have ⟨hle₁, _⟩ := hind₁_tight B₁ hB₁sub hB₁ind
-      by_contra hgt
-      have heq₁ : B₁.card = k₁ := by omega
-      exact hexA₁ ⟨B₁, hB₁sub, heq₁, hB₁ind⟩
-    by_cases hexA₂ : ∃ A₂ : Finset (Fin n), A₂ ⊆ V₂ ∧ A₂.card = k₂ ∧ IsIndepSet G A₂
-    · rcases hexA₂ with ⟨A₂, hA₂sub, hA₂card, hA₂ind⟩
-      have hA₂eq : A₂ = V₂ := (hind₂_tight A₂ hA₂sub hA₂ind).2 hA₂card
-      have hV₂card : V₂.card = k₂ := hA₂eq ▸ hA₂card
-      rcases hV₂ne with ⟨w, hw⟩
-      let S' : Finset (Fin n) := Finset.univ.erase w
-      have hnoK_S' : ∀ K : Finset (Fin n), K ⊆ S' → K.card = q + 1 → ¬ IsIndepSet G K := by
-        intro K hKS' hKcard hKind
-        let K₁ : Finset (Fin n) := K ∩ V₁
-        let K₂ : Finset (Fin n) := K ∩ V₂
-        have hK_eq : K₁ ∪ K₂ = K := by
-          ext x
-          simp only [K₁, K₂, Finset.mem_union, Finset.mem_inter]
-          constructor
-          · rintro (⟨hx, _⟩ | ⟨hx, _⟩) <;> exact hx
-          · intro hx
-            have hxU : x ∈ V₁ ∪ V₂ := huniv ▸ Finset.mem_univ x
-            rcases Finset.mem_union.mp hxU with hx₁ | hx₂
-            · exact Or.inl ⟨hx, hx₁⟩
-            · exact Or.inr ⟨hx, hx₂⟩
-        have hK₁le : K₁.card ≤ k₁ - 1 :=
-          hnoA₁ K₁ Finset.inter_subset_right (isIndepSet_mono Finset.inter_subset_left hKind)
-        have hK₂sub : K₂ ⊆ V₂.erase w := by
-          intro x hx
-          rcases Finset.mem_inter.mp hx with ⟨hxK, hx₂⟩
-          exact Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp (hKS' hxK)).1, hx₂⟩
-        have hK₂le : K₂.card ≤ k₂ - 1 := by
-          have hle := Finset.card_le_card hK₂sub
-          rw [Finset.card_erase_of_mem hw, hV₂card] at hle
-          exact hle
-        have hKsum : K.card = K₁.card + K₂.card := by
-          rw [← hK_eq, Finset.card_union_of_disjoint
-            (Disjoint.mono Finset.inter_subset_right Finset.inter_subset_right hdisj)]
-        omega
-      have hcovS' : IsCliqueCoverable G q S' :=
-        cliqueCoverable_of_fq1Free_no_indep G hfq1 S' hnoK_S'
-      have hcovU : IsCliqueCoverable G (q + 1) (S' ∪ {w}) :=
-        cliqueCoverable_insert_clique hcovS' (isClique_singleton G w)
-      have hS'U : S' ∪ {w} = Finset.univ := by
-        ext x
-        simp only [S', Finset.mem_union, Finset.mem_erase, Finset.mem_singleton, Finset.mem_univ,
-          and_true, iff_true]
-        exact ne_or_eq x w
-      rw [hS'U] at hcovU
-      exact hcrit.2.1 hcovU
-    · have hnoA₂ : ∀ B₂ : Finset (Fin n), B₂ ⊆ V₂ → IsIndepSet G B₂ → B₂.card ≤ k₂ - 1 := by
-        intro B₂ hB₂sub hB₂ind
-        have ⟨hle₂, _⟩ := hind₂_tight B₂ hB₂sub hB₂ind
-        by_contra hgt
-        have heq₂ : B₂.card = k₂ := by omega
-        exact hexA₂ ⟨B₂, hB₂sub, heq₂, hB₂ind⟩
-      rcases crit_clique_misses_indep hq G hfq1 hcrit ∅ (isClique_empty G) with
-        ⟨K, _, hKcard, hKind⟩
-      let K₁ : Finset (Fin n) := K ∩ V₁
-      let K₂ : Finset (Fin n) := K ∩ V₂
-      have hK_eq : K₁ ∪ K₂ = K := by
-        ext x
-        simp only [K₁, K₂, Finset.mem_union, Finset.mem_inter]
-        constructor
-        · rintro (⟨hx, _⟩ | ⟨hx, _⟩) <;> exact hx
-        · intro hx
-          have hxU : x ∈ V₁ ∪ V₂ := huniv ▸ Finset.mem_univ x
-          rcases Finset.mem_union.mp hxU with hx₁ | hx₂
-          · exact Or.inl ⟨hx, hx₁⟩
-          · exact Or.inr ⟨hx, hx₂⟩
-      have hK₁le : K₁.card ≤ k₁ - 1 :=
-        hnoA₁ K₁ Finset.inter_subset_right (isIndepSet_mono Finset.inter_subset_left hKind)
-      have hK₂le : K₂.card ≤ k₂ - 1 :=
-        hnoA₂ K₂ Finset.inter_subset_right (isIndepSet_mono Finset.inter_subset_left hKind)
-      have hKsum : K.card = K₁.card + K₂.card := by
-        rw [← hK_eq, Finset.card_union_of_disjoint
-          (Disjoint.mono Finset.inter_subset_right Finset.inter_subset_right hdisj)]
-      omega
+  have hparts (K : Finset (Fin n)) : K.card = (K ∩ V₁).card + (K ∩ V₂).card := by
+    have heq : (K ∩ V₁) ∪ (K ∩ V₂) = K := by
+      rw [← Finset.inter_union_distrib_left, huniv, Finset.inter_univ]
+    exact (congrArg Finset.card heq.symm).trans (Finset.card_union_of_disjoint
+      (Disjoint.mono Finset.inter_subset_right Finset.inter_subset_right hdisj))
+  have hpart_lt {V : Finset (Fin n)} {k : ℕ}
+      (htight : ∀ A ⊆ V, IsIndepSet G A → A.card ≤ k ∧ (A.card = k → A = V))
+      {K : Finset (Fin n)} (hK : IsIndepSet G K)
+      (hnot : ¬ (V ⊆ K ∧ V.card = k ∧ IsIndepSet G V)) : (K ∩ V).card < k := by
+    have hIndependent : IsIndepSet G (K ∩ V) :=
+      Set.Pairwise.mono Finset.inter_subset_left hK
+    obtain ⟨hle, htight_eq⟩ := htight _ Finset.inter_subset_right hIndependent
+    by_contra hlt
+    have hcard : (K ∩ V).card = k := by omega
+    have heq := htight_eq hcard
+    apply hnot
+    rw [← heq]
+    exact ⟨Finset.inter_subset_left, hcard, hIndependent⟩
+  have hdeleted (u : Fin n)
+      (hbound : ∀ K ⊆ Finset.univ.erase u, IsIndepSet G K →
+        (K ∩ V₁).card < k₁ ∧ (K ∩ V₂).card < k₂) : False := by
+    have hcov := cliqueCoverable_of_fq1Free_no_indep G hfq1 (Finset.univ.erase u) (by
+      intro K hsub hcard hKind
+      obtain ⟨hleft, hright⟩ := hbound K hsub hKind
+      have hsum := hparts K
+      omega)
+    have hall := cliqueCoverable_insert_clique hcov (isClique_singleton G u)
+    rw [Finset.union_singleton, Finset.insert_erase (Finset.mem_univ u)] at hall
+    exact hcrit.2.1 hall
+  have havoids {V K : Finset (Fin n)} {u : Fin n} (hu : u ∈ V)
+      (hK : K ⊆ Finset.univ.erase u) : ¬ V ⊆ K :=
+    fun hsub ↦ (Finset.mem_erase.mp (hK (hsub hu))).1 rfl
+  have hnot_both : ¬ ((V₁.card = k₁ ∧ IsIndepSet G V₁) ∧ (V₂.card = k₂ ∧ IsIndepSet G V₂)) := by
+    rintro ⟨⟨hcard₁, hind₁⟩, ⟨hcard₂, hind₂⟩⟩
+    apply crit_no_indep G hcrit
+    refine ⟨V₁ ∪ V₂, ?_, ?_⟩
+    · rw [Finset.card_union_of_disjoint hdisj, hcard₁, hcard₂, hsum_eq]
+    · intro a ha b hb _ hadj
+      rcases Finset.mem_union.mp ha with ha₁ | ha₂ <;> rcases Finset.mem_union.mp hb with hb₁ | hb₂
+      · exact hind₁.not_adj ha₁ hb₁ hadj
+      · exact hno_edge a ha₁ b hb₂ hadj
+      · exact hno_edge b hb₁ a ha₂ (G.adj_symm hadj)
+      · exact hind₂.not_adj ha₂ hb₂ hadj
+  by_cases ht₁ : V₁.card = k₁ ∧ IsIndepSet G V₁
+  · obtain ⟨u, hu⟩ := hV₁ne
+    apply hdeleted u
+    intro K hK hind
+    exact ⟨hpart_lt hind₁_tight hind (fun h ↦ havoids hu hK h.1),
+      hpart_lt hind₂_tight hind (fun h ↦ hnot_both ⟨ht₁, h.2⟩)⟩
+  by_cases ht₂ : V₂.card = k₂ ∧ IsIndepSet G V₂
+  · obtain ⟨u, hu⟩ := hV₂ne
+    apply hdeleted u
+    intro K hK hind
+    exact ⟨hpart_lt hind₁_tight hind (fun h ↦ ht₁ h.2),
+      hpart_lt hind₂_tight hind (fun h ↦ havoids hu hK h.1)⟩
+  obtain ⟨K, _, hcard, hind⟩ := crit_clique_misses_indep G hfq1 hcrit ∅ (isClique_empty G)
+  have hleft := hpart_lt hind₁_tight hind (fun h ↦ ht₁ h.2)
+  have hright := hpart_lt hind₂_tight hind (fun h ↦ ht₂ h.2)
+  have hsum := hparts K
+  omega
+
 /-- **Lemma 4(e):** `G` is connected (every nonempty proper subset `S ⊂ Finset.univ`
 has at least one
 edge crossing to `Finset.univ \ S`). -/
-theorem crit_connected {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
+theorem crit_connected {n q : ℕ} (G : SimpleGraph (Fin n))
     (hfq1 : IsFq1Free G q) (hcrit : InducesFq1 G (q + 1) Finset.univ) :
     ∀ S : Finset (Fin n), S.Nonempty → S ⊂ Finset.univ →
       ∃ a ∈ S, ∃ b ∉ S, G.Adj a b := by
@@ -1067,26 +930,12 @@ theorem crit_connected {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
     fun m hm ↦ @Nat.find_min' P₁ (Classical.decPred P₁) hex₁ m hm
   have hk₂_min : ∀ m : ℕ, IsCliqueCoverable G m V₂ → k₂ ≤ m :=
     fun m hm ↦ @Nat.find_min' P₂ (Classical.decPred P₂) hex₂ m hm
-  have hk₁_pos : 1 ≤ k₁ := by
-    by_contra h0
-    have hk₁0 : k₁ = 0 := by omega
-    rw [hk₁0] at hk₁_cov
-    rcases hk₁_cov with ⟨f, _, hV₁eq⟩
-    have hemp : Finset.biUnion (Finset.univ : Finset (Fin 0)) f = ∅ := by simp
-    rw [hemp] at hV₁eq
-    rcases hV₁ne with ⟨x, hx⟩
-    rw [hV₁eq] at hx
-    exact Finset.notMem_empty x hx
-  have hk₂_pos : 1 ≤ k₂ := by
-    by_contra h0
-    have hk₂0 : k₂ = 0 := by omega
-    rw [hk₂0] at hk₂_cov
-    rcases hk₂_cov with ⟨f, _, hV₂eq⟩
-    have hemp : Finset.biUnion (Finset.univ : Finset (Fin 0)) f = ∅ := by simp
-    rw [hemp] at hV₂eq
-    rcases hV₂ne with ⟨x, hx⟩
-    rw [hV₂eq] at hx
-    exact Finset.notMem_empty x hx
+  have hpos {V : Finset (Fin n)} {k : ℕ} (hV : V.Nonempty)
+      (hcov : IsCliqueCoverable G k V) : 1 ≤ k := by
+    obtain ⟨u, hu⟩ := hV
+    obtain ⟨f, _, heq⟩ := hcov
+    obtain ⟨i, _⟩ := mem_biUnion_univ (heq ▸ hu)
+    exact Nat.succ_le_of_lt (lt_of_le_of_lt (Nat.zero_le _) i.isLt)
   have hsum_ge : q + 2 ≤ k₁ + k₂ := by
     by_contra hlt
     have hle : k₁ + k₂ ≤ q + 1 := by omega
@@ -1142,38 +991,22 @@ theorem crit_connected {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
     have hk₁_le_a : k₁ ≤ a := hk₁_min a ha_cov
     have hb_le : b ≤ k₂ - 1 := by omega
     exact cliqueCoverable_mono_num hb_le hb_cov
-  have hind₁_tight : ∀ A₁ : Finset (Fin n), A₁ ⊆ V₁ → IsIndepSet G A₁ →
-      A₁.card ≤ k₁ ∧ (A₁.card = k₁ → A₁ = V₁) := by
-    intro A₁ hA₁ hA₁ind
-    have hle : A₁.card ≤ k₁ :=
-      card_le_of_indep_cliqueCoverable G A₁ hA₁ind (cliqueCoverable_mono hA₁ hk₁_cov)
-    refine ⟨hle, fun heq ↦ ?_⟩
-    apply Finset.Subset.antisymm hA₁
-    intro u huV₁
-    by_contra hu_not
-    have hsub : A₁ ⊆ V₁.erase u :=
-      fun z hz ↦ Finset.mem_erase.mpr ⟨fun hzu ↦ hu_not (hzu ▸ hz), hA₁ hz⟩
-    have hle' : A₁.card ≤ k₁ - 1 :=
-      card_le_of_indep_cliqueCoverable G A₁ hA₁ind
-        (cliqueCoverable_mono hsub (herase₁ u huV₁).1)
+  have hind_tight {V A : Finset (Fin n)} {k : ℕ} (hk : 1 ≤ k)
+      (hcover : IsCliqueCoverable G k V)
+      (herase : ∀ u ∈ V, IsCliqueCoverable G (k - 1) (V.erase u))
+      (hA : A ⊆ V) (hAind : IsIndepSet G A) : A.card ≤ k ∧ (A.card = k → A = V) := by
+    have hle := card_le_of_indep_cliqueCoverable G A hAind (cliqueCoverable_mono hA hcover)
+    refine ⟨hle, fun heq ↦ Finset.Subset.antisymm hA ?_⟩
+    intro u hu
+    by_contra hnot
+    have hsub : A ⊆ V.erase u :=
+      fun z hz ↦ Finset.mem_erase.mpr ⟨fun hzu ↦ hnot (hzu ▸ hz), hA hz⟩
+    have hle' := card_le_of_indep_cliqueCoverable G A hAind
+      (cliqueCoverable_mono hsub (herase u hu))
     omega
-  have hind₂_tight : ∀ A₂ : Finset (Fin n), A₂ ⊆ V₂ → IsIndepSet G A₂ →
-      A₂.card ≤ k₂ ∧ (A₂.card = k₂ → A₂ = V₂) := by
-    intro A₂ hA₂ hA₂ind
-    have hle : A₂.card ≤ k₂ :=
-      card_le_of_indep_cliqueCoverable G A₂ hA₂ind (cliqueCoverable_mono hA₂ hk₂_cov)
-    refine ⟨hle, fun heq ↦ ?_⟩
-    apply Finset.Subset.antisymm hA₂
-    intro w hwV₂
-    by_contra hw_not
-    have hsub : A₂ ⊆ V₂.erase w :=
-      fun z hz ↦ Finset.mem_erase.mpr ⟨fun hzw ↦ hw_not (hzw ▸ hz), hA₂ hz⟩
-    have hle' : A₂.card ≤ k₂ - 1 :=
-      card_le_of_indep_cliqueCoverable G A₂ hA₂ind
-        (cliqueCoverable_mono hsub (herase₂ w hwV₂))
-    omega
-  exact critical_partition_false G hq hfq1 hcrit hV₁ne hV₂ne hdisj huniv hno_edge hsum_eq
-    hk₁_pos hk₂_pos hind₁_tight hind₂_tight
+  exact critical_partition_false G hfq1 hcrit hV₁ne hV₂ne hdisj huniv hno_edge hsum_eq
+    (fun _ ↦ hind_tight (hpos hV₁ne hk₁_cov) hk₁_cov (fun u hu ↦ (herase₁ u hu).1))
+    (fun _ ↦ hind_tight (hpos hV₂ne hk₂_cov) hk₂_cov herase₂)
 
 end ChoeJung2502
 

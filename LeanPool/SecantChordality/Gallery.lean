@@ -12,66 +12,16 @@ public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.Pigeonhole
 
-/-! # Complement colorings, independent-set galleries, and the odd-cycle endgame -/
+/-! # Complement colorings, independent-set galleries, and the odd-cycle endgame
+
+Lean Pool adapted the upstream `HelperMonodromy.lean` by moving the cycle construction to
+`Cycle.lean`, extracting the unique-edge argument, and sharing the clique-cover conversion
+with the obstruction proof.
+-/
 
 @[expose] public section
 
 namespace ChoeJung2502
-
-/-! ### Proper Complement Colorings via Total Maps -/
-
-/-- A total map `c : Fin n → Fin k` properly colors the complement of `G` on `S`. -/
-def IsProperOn {n k : ℕ} (G : SimpleGraph (Fin n)) (S : Finset (Fin n))
-    (c : Fin n → Fin k) : Prop :=
-  ∀ ⦃u v : Fin n⦄, u ∈ S → v ∈ S → u ≠ v → ¬ G.Adj u v → c u ≠ c v
-
-private theorem IsProperOn.mono {n k : ℕ} {G : SimpleGraph (Fin n)}
-    {S S' : Finset (Fin n)} {c : Fin n → Fin k} (hsub : S' ⊆ S)
-    (hc : IsProperOn G S c) : IsProperOn G S' c :=
-  fun _ _ hu hv ↦ hc (hsub hu) (hsub hv)
-
-private theorem mem_biUnion_univ_aux {α β : Type} [Fintype α] [DecidableEq β]
-    {f : α → Finset β} {x : β} (h : x ∈ Finset.biUnion Finset.univ f) :
-    ∃ i : α, x ∈ f i := by
-  rcases Finset.mem_biUnion.mp h with ⟨i, _, hi⟩
-  exact ⟨i, hi⟩
-
-private theorem cliqueCoverable_iff_isProperOn {n k : ℕ} (hk : 1 ≤ k)
-    (G : SimpleGraph (Fin n)) (S : Finset (Fin n)) :
-    IsCliqueCoverable G k S ↔ ∃ c : Fin n → Fin k, IsProperOn G S c := by
-  constructor
-  · rintro ⟨f, hf, hS⟩
-    have hex : ∀ x : Fin n, x ∈ S → ∃ i : Fin k, x ∈ f i := fun x hx ↦
-      mem_biUnion_univ_aux (hS ▸ hx)
-    let c : Fin n → Fin k := fun x ↦
-      if hx : x ∈ S then Classical.choose (hex x hx) else ⟨0, hk⟩
-    refine ⟨c, ?_⟩
-    intro u v hu hv huv hna heq
-    have hcu : c u = Classical.choose (hex u hu) := by simp only [c, hu, ↓reduceDIte]
-    have hcv : c v = Classical.choose (hex v hv) := by simp only [c, hv, ↓reduceDIte]
-    rw [hcu, hcv] at heq
-    have hfu : u ∈ f (Classical.choose (hex u hu)) := Classical.choose_spec (hex u hu)
-    have hfv : v ∈ f (Classical.choose (hex u hu)) := by
-      rw [heq]
-      exact Classical.choose_spec (hex v hv)
-    exact hna (hf _ hfu hfv huv)
-  · rintro ⟨c, hc⟩
-    let f : Fin k → Finset (Fin n) := fun i ↦ S.filter (fun x ↦ c x = i)
-    refine ⟨f, ?_, ?_⟩
-    · intro i u v hu hv huv
-      have huS : u ∈ S := (Finset.mem_filter.mp hu).1
-      have hvS : v ∈ S := (Finset.mem_filter.mp hv).1
-      have hcu : c u = i := (Finset.mem_filter.mp hu).2
-      have hcv : c v = i := (Finset.mem_filter.mp hv).2
-      by_contra hna
-      exact hc huS hvS huv hna (hcu.trans hcv.symm)
-    · ext x
-      simp only [f, Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_filter]
-      constructor
-      · intro hx
-        exact ⟨c x, hx, rfl⟩
-      · rintro ⟨_, hx, _⟩
-        exact hx
 
 /-! ### Lemma 2: Gallery Existence from `IsFq2Free` -/
 
@@ -99,7 +49,7 @@ private theorem GalleryIn.mono {n q : ℕ} {G : SimpleGraph (Fin n)}
   | trans _ _ ih1 ih2 =>
     exact GalleryIn.trans ih1 ih2
 
-private theorem gallery_exists_aux {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
+private theorem gallery_exists_aux {n q : ℕ} (G : SimpleGraph (Fin n))
     (hfq2 : IsFq2Free G q) :
     ∀ (d : ℕ) {A B : Finset (Fin n)},
       A.card = q + 1 → IsIndepSet G A →
@@ -115,7 +65,7 @@ private theorem gallery_exists_aux {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (
     exact GalleryIn.refl hAc hAi Finset.inter_subset_left Finset.subset_union_left
   | d + 1, A, B, hAc, hAi, hBc, hBi, hle => by
     by_cases hle_d : (q + 1) - (A ∩ B).card ≤ d
-    · exact gallery_exists_aux hq G hfq2 d hAc hAi hBc hBi hle_d
+    · exact gallery_exists_aux G hfq2 d hAc hAi hBc hBi hle_d
     · have hinter_le : (A ∩ B).card ≤ q + 1 := by
         have := Finset.card_le_card (Finset.inter_subset_left : A ∩ B ⊆ A)
         omega
@@ -125,11 +75,10 @@ private theorem gallery_exists_aux {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (
           Finset.inter_subset_left Finset.subset_union_left
           Finset.inter_subset_right Finset.subset_union_right hcard_q
       · let I : Finset (Fin n) := A ∩ B
-        have hI_le : I.card ≤ q - 1 := by
-          dsimp only [I]
-          omega
         let j : ℕ := q - I.card
-        have hj1 : 1 ≤ j := by omega
+        have hj1 : 1 ≤ j := by
+          dsimp only [j, I]
+          omega
         have hjq : j ≤ q := Nat.sub_le q I.card
         have hIcard : I.card = q - j := by omega
         let U : Finset (Fin n) := A \ I
@@ -156,17 +105,17 @@ private theorem gallery_exists_aux {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (
             Finset.card_union_of_disjoint Finset.sdiff_disjoint
           rw [hWI, hBc, hIcard] at hc
           omega
-        have hUind : IsIndepSet G U := fun _ _ ha hb ↦
-          hAi (Finset.sdiff_subset ha) (Finset.sdiff_subset hb)
-        have hWind : IsIndepSet G W := fun _ _ ha hb ↦
-          hBi (Finset.sdiff_subset ha) (Finset.sdiff_subset hb)
-        have hIind : IsIndepSet G I := fun _ _ ha hb ↦
-          hAi (Finset.inter_subset_left ha) (Finset.inter_subset_left hb)
+        have hUind : IsIndepSet G U := fun _ ha _ hb _ ↦
+          hAi.not_adj (Finset.sdiff_subset ha) (Finset.sdiff_subset hb)
+        have hWind : IsIndepSet G W := fun _ ha _ hb _ ↦
+          hBi.not_adj (Finset.sdiff_subset ha) (Finset.sdiff_subset hb)
+        have hIind : IsIndepSet G I := fun _ ha _ hb _ ↦
+          hAi.not_adj (Finset.inter_subset_left ha) (Finset.inter_subset_left hb)
         have hnoCross : ∀ ⦃s x : Fin n⦄, s ∈ S → x ∈ I → ¬ G.Adj s x := by
           intro s x hs hx
           rcases Finset.mem_union.mp hs with hsU | hsW
-          · exact hAi (Finset.sdiff_subset hsU) (Finset.inter_subset_left hx)
-          · exact hBi (Finset.sdiff_subset hsW) (Finset.inter_subset_right hx)
+          · exact hAi.not_adj (Finset.sdiff_subset hsU) (Finset.inter_subset_left hx)
+          · exact hBi.not_adj (Finset.sdiff_subset hsW) (Finset.inter_subset_right hx)
         have hTAB : T = A ∪ B := by
           ext x
           simp only [T, S, U, W, I, Finset.mem_union, Finset.mem_sdiff, Finset.mem_inter]
@@ -222,10 +171,10 @@ private theorem gallery_exists_aux {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (
         rcases Finset.exists_subsuperset_card_eq Finset.subset_union_left
           (Nat.le_of_lt hU'lt) hge_cand with ⟨K₀, hU'K₀, hK₀sub, hK₀card⟩
         have hK₀ind : IsIndepSet G K₀ := by
-          intro a b ha hb hadj
+          intro a ha b hb _ hadj
           rcases Finset.mem_union.mp (hK₀sub ha) with haU' | haWb
           · rcases Finset.mem_union.mp (hK₀sub hb) with hbU' | hbWb
-            · exact hUind (hU'ss.1 haU') (hU'ss.1 hbU') hadj
+            · exact hUind.not_adj (hU'ss.1 haU') (hU'ss.1 hbU') hadj
             · have hbW : b ∈ W := (Finset.mem_sdiff.mp hbWb).1
               have hbN : b ∉ N := (Finset.mem_sdiff.mp hbWb).2
               exact hbN ((@Finset.mem_filter _ _ (Classical.decPred _) W b).mpr
@@ -235,7 +184,7 @@ private theorem gallery_exists_aux {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (
               have haN : a ∉ N := (Finset.mem_sdiff.mp haWb).2
               exact haN ((@Finset.mem_filter _ _ (Classical.decPred _) W a).mpr
                 ⟨haW, b, hbU', G.adj_symm hadj⟩)
-            · exact hWind (Finset.sdiff_subset haWb) (Finset.sdiff_subset hbWb) hadj
+            · exact hWind.not_adj (Finset.sdiff_subset haWb) (Finset.sdiff_subset hbWb) hadj
         have hK₀S : K₀ ⊆ S :=
           hK₀sub.trans (Finset.union_subset_union hU'ss.1 Finset.sdiff_subset)
         let C : Finset (Fin n) := K₀ ∪ I
@@ -246,14 +195,14 @@ private theorem gallery_exists_aux {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (
           rw [hc, hK₀card, hIcard]
           omega
         have hCi : IsIndepSet G C := by
-          intro a b ha hb hadj
+          intro a ha b hb _ hadj
           rcases Finset.mem_union.mp ha with haK | haI
           · rcases Finset.mem_union.mp hb with hbK | hbI
-            · exact hK₀ind haK hbK hadj
+            · exact hK₀ind.not_adj haK hbK hadj
             · exact hnoCross (hK₀S haK) hbI hadj
           · rcases Finset.mem_union.mp hb with hbK | hbI
             · exact hnoCross (hK₀S hbK) haI (G.adj_symm hadj)
-            · exact hIind haI hbI hadj
+            · exact hIind.not_adj haI hbI hadj
         have hIC : I ⊆ C := Finset.subset_union_right
         have hCAB : C ⊆ A ∪ B := by
           rw [← hTAB]
@@ -302,8 +251,8 @@ private theorem gallery_exists_aux {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (
         have hdCB : (q + 1) - (C ∩ B).card ≤ d := by
           dsimp only [I] at hCB_gt
           omega
-        have gAC := gallery_exists_aux hq G hfq2 d hAc hAi hCc hCi hdAC
-        have gCB := gallery_exists_aux hq G hfq2 d hCc hCi hBc hBi hdCB
+        have gAC := gallery_exists_aux G hfq2 d hAc hAi hCc hCi hdAC
+        have gCB := gallery_exists_aux G hfq2 d hCc hCi hBc hBi hdCB
         have gAC' : GalleryIn G q (A ∩ B) (A ∪ B) A C :=
           gAC.mono (Finset.subset_inter Finset.inter_subset_left hIC)
             (Finset.union_subset Finset.subset_union_left hCAB)
@@ -312,12 +261,12 @@ private theorem gallery_exists_aux {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (
             (Finset.union_subset hCAB Finset.subset_union_right)
         exact GalleryIn.trans gAC' gCB'
 
-theorem gallery_exists {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
+theorem gallery_exists {n q : ℕ} (G : SimpleGraph (Fin n))
     (hfq2 : IsFq2Free G q) {A B : Finset (Fin n)}
     (hAc : A.card = q + 1) (hAi : IsIndepSet G A)
     (hBc : B.card = q + 1) (hBi : IsIndepSet G B) :
     GalleryIn G q (A ∩ B) (A ∪ B) A B :=
-  gallery_exists_aux hq G hfq2 ((q + 1) - (A ∩ B).card) hAc hAi hBc hBi (le_refl _)
+  gallery_exists_aux G hfq2 ((q + 1) - (A ∩ B).card) hAc hAi hBc hBi (le_refl _)
 
 /-! ### Lemma 3: Gallery Step Forcing, Uniqueness, and Permutation Normalization -/
 
@@ -328,10 +277,16 @@ private theorem indep_injOn_and_image_univ {n k : ℕ} {G : SimpleGraph (Fin n)}
   have hinj : Set.InjOn c (D : Set (Fin n)) := by
     intro x hx y hy heq
     by_contra hxy
-    exact hc (hDS hx) (hDS hy) hxy (hDi hx hy) heq
+    exact hc (hDS hx) (hDS hy) hxy (hDi.not_adj hx hy) heq
   refine ⟨hinj, ?_⟩
   apply Finset.eq_univ_of_card
   rw [Finset.card_image_of_injOn hinj, hDc, Fintype.card_fin]
+
+private theorem eq_insert_of_subset_of_card_eq {α : Type*} [DecidableEq α]
+    {S T : Finset α} {a : α} (hST : S ⊆ T) (haT : a ∈ T) (haS : a ∉ S)
+    (hcard : T.card = S.card + 1) : T = insert a S := by
+  apply (Finset.eq_of_subset_of_card_le (Finset.insert_subset haT hST) ?_).symm
+  rw [Finset.card_insert_of_notMem haS, hcard]
 
 private theorem step_color_eq {n q : ℕ} {G : SimpleGraph (Fin n)}
     {S D D' : Finset (Fin n)} {c : Fin n → Fin (q + 1)}
@@ -343,12 +298,8 @@ private theorem step_color_eq {n q : ℕ} {G : SimpleGraph (Fin n)}
     (hwD' : w ∈ D') (hwNot : w ∉ D ∩ D') :
     c u = c w := by
   let Q : Finset (Fin n) := D ∩ D'
-  have hQD : Q ⊆ D := Finset.inter_subset_left
-  have hD_eq : D = insert u Q := by
-    have hsub : insert u Q ⊆ D := Finset.insert_subset huD hQD
-    apply (Finset.eq_of_subset_of_card_le hsub ?_).symm
-    rw [Finset.card_insert_of_notMem huNot]
-    omega
+  have hD_eq : D = insert u Q := eq_insert_of_subset_of_card_eq Finset.inter_subset_left huD huNot
+    (by simpa only [Q, hinter] using hDc)
   rcases indep_injOn_and_image_univ hc hDS hDc hDi with ⟨_, himgD⟩
   rcases indep_injOn_and_image_univ hc hD'S hD'c hD'i with ⟨hinjD', _⟩
   have hcw_not_Q : c w ∉ Q.image c := by
@@ -373,15 +324,8 @@ private theorem step_agree_forcing {n q : ℕ} {G : SimpleGraph (Fin n)}
     (hinter : (D ∩ D').card = q)
     (hagree : ∀ x ∈ D, c x = c' x) :
     ∀ x ∈ D', c x = c' x := by
-  have hex_u : ∃ u ∈ D, u ∉ D ∩ D' := by
-    by_contra hall
-    have hsub : D ⊆ D ∩ D' := by
-      intro u hu
-      by_contra hnot
-      exact hall ⟨u, hu, hnot⟩
-    have := Finset.card_le_card hsub
-    omega
-  rcases hex_u with ⟨u, huD, huNot⟩
+  obtain ⟨u, huD, huNot⟩ := Finset.exists_mem_notMem_of_card_lt_card
+    (show (D ∩ D').card < D.card by omega)
   intro x hxD'
   by_cases hxQ : x ∈ D ∩ D'
   · exact hagree x (Finset.inter_subset_left hxQ)
@@ -452,7 +396,7 @@ private theorem exists_proper_extending {n q : ℕ} {G : SimpleGraph (Fin n)}
   rcases (cliqueCoverable_iff_isProperOn (by omega : 1 ≤ q + 1) G S).mp hcov with ⟨φ₀, hφ₀⟩
   exact normalize_proper_on hφ₀ hD₀S hD₀c hD₀i hβ
 
-theorem monodromy_spanning_step {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
+theorem monodromy_spanning_step {n q : ℕ} (G : SimpleGraph (Fin n))
     (hfq2 : IsFq2Free G q)
     (hcrit : InducesFq1 G (q + 1) Finset.univ)
     (hmem : ∀ x : Fin n, ∃ K : Finset (Fin n), x ∈ K ∧ K.card = q + 1 ∧ IsIndepSet G K)
@@ -505,7 +449,7 @@ theorem monodromy_spanning_step {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin
       ∀ z ∈ B, ψ z = cAB B z := by
     intro B ψ hBc hBi hψ hψA
     rcases hcAB_spec hBc hBi with ⟨hcAB_p, hcAB_A⟩
-    have hgal := gallery_exists hq G hfq2 hAc hAi hBc hBi
+    have hgal := gallery_exists G hfq2 hAc hAi hBc hBi
     exact gallery_unique hψ hcAB_p (Finset.Subset.refl (A ∪ B)) hgal
       (fun x hx ↦ (hψA x hx).trans (hcAB_A x hx).symm)
   -- Step 2: Adjacent-step compatibility (`M-inter` and `M-swap`)
@@ -559,7 +503,7 @@ theorem monodromy_spanning_step {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin
   have hc₀_eq : ∀ {B : Finset (Fin n)} {x : Fin n},
       B.card = q + 1 → IsIndepSet G B → x ∈ B → c₀ x = cAB B x := by
     intro B x hBc hBi hxB
-    have hgal := gallery_exists hq G hfq2 (hB_of_card x) (hB_of_ind x) hBc hBi
+    have hgal := gallery_exists G hfq2 (hB_of_card x) (hB_of_ind x) hBc hBi
     exact hcAB_inter_gal hgal (Finset.mem_inter.mpr ⟨hB_of_mem x, hxB⟩)
   -- Step 4: Properness of `c₀` on `Finset.univ`
   have hc₀_proper : IsProperOn G Finset.univ c₀ := by
@@ -581,7 +525,7 @@ theorem monodromy_spanning_step {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin
         (Finset.Subset.refl B₁) hB₁c hB₁i).1
     rcases exists_proper_extending hcrit (ssubset_univ_of_card_lt hB12_lt)
       Finset.subset_union_left hB₁c hB₁i hB₁_inj with ⟨ψ, hψ, hψB₁⟩
-    have hgal12 := gallery_exists hq G hfq2 hB₁c hB₁i hB₂c hB₂i
+    have hgal12 := gallery_exists G hfq2 hB₁c hB₁i hB₂c hB₂i
     have hψ_track : ∀ {E F : Finset (Fin n)},
         GalleryIn G q (B₁ ∩ B₂) (B₁ ∪ B₂) E F →
         (∀ z ∈ E, ψ z = cAB E z) → (∀ z ∈ F, ψ z = cAB F z) := by
@@ -594,15 +538,8 @@ theorem monodromy_spanning_step {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin
         · have h1 : ψ z = cAB E₀ z := hE z (Finset.inter_subset_left hzQ)
           have h2 : cAB E₀ z = cAB F₀ z := (hM_step hEc hEi hFc hFi hinter).1 z hzQ
           exact h1.trans h2
-        · have hex_u : ∃ u ∈ E₀, u ∉ E₀ ∩ F₀ := by
-            by_contra hall
-            have hsub : E₀ ⊆ E₀ ∩ F₀ := by
-              intro u hu
-              by_contra hnot
-              exact hall ⟨u, hu, hnot⟩
-            have hc := Finset.card_le_card hsub
-            omega
-          rcases hex_u with ⟨u, huE, huNot⟩
+        · obtain ⟨u, huE, huNot⟩ := Finset.exists_mem_notMem_of_card_lt_card
+            (show (E₀ ∩ F₀).card < E₀.card by omega)
           have hψuw : ψ u = ψ z :=
             step_color_eq hψ hEM hEc hEi hFM hFc hFi hinter huE huNot hzF hzQ
           have hMuw : cAB E₀ u = cAB F₀ z :=
@@ -621,18 +558,18 @@ theorem monodromy_spanning_step {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin
 /-! ### Section 7: Endgame — `n = 2q + 3`, `2`-Regularity, and Induced `C_{2q+3}` -/
 
 private theorem exists_unique_edge_outside_independent
-    {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
+    {n q : ℕ} (G : SimpleGraph (Fin n))
     (hfq2 : IsFq2Free G q) (hcrit : InducesFq1 G (q + 1) Finset.univ)
     (hnoK : ¬ ∃ K : Finset (Fin n), K.card = q + 2 ∧ IsIndepSet G K)
     (hmem : ∀ x : Fin n, ∃ K : Finset (Fin n), x ∈ K ∧ K.card = q + 1 ∧ IsIndepSet G K)
-    (hcard : 2 * q + 3 ≤ n) (hn_eq : n = 2 * q + 3)
+    (hn_eq : n = 2 * q + 3)
     {A : Finset (Fin n)} (hAc : A.card = q + 1) (hAi : IsIndepSet G A) :
     ∃ a b : Fin n,
       a ∉ A ∧ b ∉ A ∧ a ≠ b ∧ G.Adj a b ∧
       (((Finset.univ \ A).erase b).card = q + 1 ∧ IsIndepSet G ((Finset.univ \ A).erase b)) ∧
       (((Finset.univ \ A).erase a).card = q + 1 ∧ IsIndepSet G ((Finset.univ \ A).erase a)) ∧
       ∀ ⦃x y : Fin n⦄, x ∉ A → y ∉ A → G.Adj x y → (x = a ∧ y = b) ∨ (x = b ∧ y = a) := by
-  rcases monodromy_spanning_step hq G hfq2 hcrit hmem hcard hAc hAi with
+  rcases monodromy_spanning_step G hfq2 hcrit hmem (by omega) hAc hAi with
     ⟨D, D', hDc, hDi, hD'c, hD'i, hinter, hcov⟩
   have hDD_card : (D ∪ D').card = q + 2 := by
     have h := Finset.card_union_add_card_inter D D'
@@ -658,38 +595,17 @@ private theorem exists_unique_edge_outside_independent
       · exact False.elim (hnotA hA)
       · exact hzDD
   let Q : Finset (Fin n) := D ∩ D'
-  have hex_a : ∃ a ∈ D, a ∉ Q := by
-    by_contra hall
-    have hsub : D ⊆ Q := by
-      intro x hx
-      by_contra hn
-      exact hall ⟨x, hx, hn⟩
-    have hc := Finset.card_le_card hsub
-    dsimp only [Q] at hc
-    omega
-  have hex_b : ∃ b ∈ D', b ∉ Q := by
-    by_contra hall
-    have hsub : D' ⊆ Q := by
-      intro x hx
-      by_contra hn
-      exact hall ⟨x, hx, hn⟩
-    have hc := Finset.card_le_card hsub
-    dsimp only [Q] at hc
-    omega
-  rcases hex_a with ⟨a, haD, haNotQ⟩
-  rcases hex_b with ⟨b, hbD', hbNotQ⟩
-  have hD_eq : D = insert a Q := by
-    have hsub : insert a Q ⊆ D := Finset.insert_subset haD Finset.inter_subset_left
-    apply (Finset.eq_of_subset_of_card_le hsub ?_).symm
-    rw [Finset.card_insert_of_notMem haNotQ]
-    dsimp only [Q]
-    omega
-  have hD'_eq : D' = insert b Q := by
-    have hsub : insert b Q ⊆ D' := Finset.insert_subset hbD' Finset.inter_subset_right
-    apply (Finset.eq_of_subset_of_card_le hsub ?_).symm
-    rw [Finset.card_insert_of_notMem hbNotQ]
-    dsimp only [Q]
-    omega
+  have hQcard : Q.card = q := hinter
+  obtain ⟨a, haD, haNotQ⟩ := Finset.exists_mem_notMem_of_card_lt_card
+    (show Q.card < D.card by omega)
+  obtain ⟨b, hbD', hbNotQ⟩ := Finset.exists_mem_notMem_of_card_lt_card
+    (show Q.card < D'.card by omega)
+  have hD_eq : D = insert a Q :=
+    eq_insert_of_subset_of_card_eq Finset.inter_subset_left haD haNotQ
+      (by simpa only [hQcard] using hDc)
+  have hD'_eq : D' = insert b Q :=
+    eq_insert_of_subset_of_card_eq Finset.inter_subset_right hbD' hbNotQ
+      (by simpa only [hQcard] using hD'c)
   have ha_notD' : a ∉ D' := fun h ↦ haNotQ (Finset.mem_inter.mpr ⟨haD, h⟩)
   have hb_notD : b ∉ D := fun h ↦ hbNotQ (Finset.mem_inter.mpr ⟨h, hbD'⟩)
   have hab_ne : a ≠ b := fun h ↦ ha_notD' (h ▸ hbD')
@@ -724,17 +640,16 @@ private theorem exists_unique_edge_outside_independent
   have huniq_pair : ∀ ⦃x y : Fin n⦄, x ∈ D ∪ D' → y ∈ D ∪ D' → G.Adj x y →
       (x = a ∧ y = b) ∨ (x = b ∧ y = a) := by
     intro x y hx hy hadj
-    have hxy_ne : x ≠ y := G.ne_of_adj hadj
     have h_has_a : x = a ∨ y = a := by
       by_contra hna
       have hxa : x ≠ a := fun h ↦ hna (Or.inl h)
       have hya : y ≠ a := fun h ↦ hna (Or.inr h)
-      exact hD'i (hDD_ins_a x hx hxa) (hDD_ins_a y hy hya) hadj
+      exact hD'i.not_adj (hDD_ins_a x hx hxa) (hDD_ins_a y hy hya) hadj
     have h_has_b : x = b ∨ y = b := by
       by_contra hnb
       have hxb : x ≠ b := fun h ↦ hnb (Or.inl h)
       have hyb : y ≠ b := fun h ↦ hnb (Or.inr h)
-      exact hDi (hDD_ins_b x hx hxb) (hDD_ins_b y hy hyb) hadj
+      exact hDi.not_adj (hDD_ins_b x hx hxb) (hDD_ins_b y hy hyb) hadj
     rcases h_has_a with hxa | hya <;> rcases h_has_b with hxb | hyb
     · exact False.elim (hab_ne (hxa.symm.trans hxb))
     · exact Or.inl ⟨hxa, hyb⟩
@@ -744,7 +659,7 @@ private theorem exists_unique_edge_outside_independent
     by_contra hnab
     apply hnoK
     refine ⟨D ∪ D', hDD_card, ?_⟩
-    intro x y hx hy hadj
+    intro x hx y hy _ hadj
     rcases huniq_pair hx hy hadj with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · exact hnab hadj
     · exact hnab (G.adj_symm hadj)
@@ -759,7 +674,7 @@ private theorem exists_unique_edge_outside_independent
 /-- Complete Section 7 endgame: under `(H0)` + `IsFq2Free G q` + the structural properties from
 Lemma 4, `G` is a connected `2`-regular graph on `n = 2q + 3` vertices, hence contains an induced
 `(2q + 3)`-cycle. -/
-theorem endgame_hasInducedCycle {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin n))
+theorem endgame_hasInducedCycle {n q : ℕ} (G : SimpleGraph (Fin n))
     (hfq2 : IsFq2Free G q)
     (hcrit : InducesFq1 G (q + 1) Finset.univ)
     (hnoK : ¬ ∃ K : Finset (Fin n), K.card = q + 2 ∧ IsIndepSet G K)
@@ -772,9 +687,10 @@ theorem endgame_hasInducedCycle {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin
       ∃ a ∈ S, ∃ b ∉ S, G.Adj a b) :
     HasInducedCycle G (2 * q + 3) := by
   -- Step 1a: Exact vertex count `n = 2 * q + 3`
-  have hempty_cl : IsClique G ∅ := fun u _ hu _ ↦ False.elim (Finset.notMem_empty u hu)
+  have hempty_cl : IsClique G ∅ := by
+    simpa only [IsClique, Finset.coe_empty] using (SimpleGraph.isClique_empty (G := G))
   rcases hmiss ∅ hempty_cl with ⟨A₀, _, hA₀c, hA₀i⟩
-  rcases monodromy_spanning_step hq G hfq2 hcrit hmem hcard hA₀c hA₀i with
+  rcases monodromy_spanning_step G hfq2 hcrit hmem hcard hA₀c hA₀i with
     ⟨D₀, D₀', hD₀c, _, hD₀'c, _, hinter₀, hcov₀⟩
   have hDD₀_card : (D₀ ∪ D₀').card = q + 2 := by
     have h := Finset.card_union_add_card_inter D₀ D₀'
@@ -788,20 +704,15 @@ theorem endgame_hasInducedCycle {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin
     have hle := Finset.card_union_le A₀ (D₀ ∪ D₀')
     omega
   have huniq_outside {A : Finset (Fin n)} (hAc : A.card = q + 1) (hAi : IsIndepSet G A) :=
-    exists_unique_edge_outside_independent hq G hfq2 hcrit hnoK hmem hcard hn_eq hAc hAi
+    exists_unique_edge_outside_independent G hfq2 hcrit hnoK hmem hn_eq hAc hAi
   -- Step 2: Every vertex `v : Fin n` has degree `2`
   have hdeg2 : ∀ v : Fin n, ∃ u w : Fin n, u ≠ w ∧ ∀ z : Fin n, G.Adj v z ↔ z = u ∨ z = w := by
     intro v
     rcases hmindeg v with ⟨u, hv_adj_u⟩
-    have huv_ne : u ≠ v := (G.ne_of_adj hv_adj_u).symm
     have hcl_uv : IsClique G {u, v} := by
-      intro x y hx hy hxy
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
-      rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
-      · exact False.elim (hxy rfl)
-      · exact G.adj_symm hv_adj_u
-      · exact hv_adj_u
-      · exact False.elim (hxy rfl)
+      simpa only [IsClique, Finset.coe_insert, Finset.coe_singleton] using
+        (SimpleGraph.isClique_pair (G := G) (a := u) (b := v)).2
+          (fun _ ↦ G.adj_symm hv_adj_u)
     rcases hmiss {u, v} hcl_uv with ⟨A, hdisjAuv, hAc, hAi⟩
     have hu_notA : u ∉ A := fun h ↦
       Finset.disjoint_left.mp hdisjAuv h (Finset.mem_insert_self u {v})
@@ -829,7 +740,7 @@ theorem endgame_hasInducedCycle {n q : ℕ} (hq : 1 ≤ q) (G : SimpleGraph (Fin
     have hex_w : ∃ w ∈ A, G.Adj v w ∧ ∀ z ∈ A, G.Adj v z → z = w := by
       rcases (hnotE_iff a').mp ha'_notE with ha'A | rfl
       · rcases (hnotE_iff b').mp hb'_notE with hb'A | rfl
-        · exact False.elim (hAi ha'A hb'A hadj_a'b')
+        · exact False.elim (hAi.not_adj ha'A hb'A hadj_a'b')
         · refine ⟨a', ha'A, G.adj_symm hadj_a'b', ?_⟩
           intro z hzA hadj_vz
           rcases huniqE hv_notE ((hnotE_iff z).mpr (Or.inl hzA)) hadj_vz with
