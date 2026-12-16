@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A counterexample to the product form of the Lang–Waldschmidt conjecture
+  description: >-
+    Formalizes the eventual admissibility, normalized gap asymptotic, and
+    failure of the product-form bound for an explicit eight-pair family.
+  authors:
+    - Quanyu Tang
+    - Lei Wu
+    - Shenhao Xu
+  license: Apache-2.0
+classification:
+  msc2020:
+    - '11J86'
+sources:
+  - title: A counterexample to the Lang–Waldschmidt conjecture in its product form
+    id: https://hexagonmath.org/2612.01271v1
+    relationship: formalizes
+    location: Theorem 1, the discussion following it, and Section 3
+    note: Section 3 derives the fifth exponent as 94M/495.
+  - title: Open Diophantine problems
+    id: https://doi.org/10.17323/1609-4514-2004-4-1-245-305
+    relationship: background
+    location: Conjecture 2.5, p. 257
+related_formalizations:
+  - name: Lang–Waldschmidt product-form counterexample
+    id: https://github.com/QuanyuTang-alt/lang-waldschmidt-product-lean/tree/8b880c6f68c8ff29b09340e93dffeb97132638b6
+    relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: LangWaldschmidt.admissible_and_normalized_asymptotic
+    - declaration: LangWaldschmidt.eventually_violates_product_bound
+automation:
+  methods:
+    - method: agent
+      models:
+        - Doubao
+      framework: Doubao Work
+    - method: agent
+      models:
+        - GPT-6
+      framework: OpenAI Codex
+  notes: >-
+    Upstream credits Doubao with the initial Lean proofs and Codex with checking
+    the table and formalizing the counterexample corollary.
+review:
+  status: unchecked
