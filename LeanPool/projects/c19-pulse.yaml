@@ -1,0 +1,47 @@
+slug: c19-pulse
+title: Ordered phase shifts and opposite rate comparisons in a cubic lattice
+summary: A freely evolving axial C19 lattice gives two ordered positive pulse phase
+  shifts relative to material clocks for every load in a prepared interval.
+  The inferred mean rates have opposite weak orderings at the endpoints.
+  A separate preparation chosen for a 6/19 target gives a unique fit to the
+  specified flat two-interval comparison. The model does not select that target.
+branch: mathematical physics
+entry_module: LeanPool.C19Pulse
+authors:
+- Greg D. Partin
+source:
+  title: C19Fields v1.0.0 — Finite phase shifts and apparent acceleration in a prepared v40.5 lattice
+  authors:
+  - Greg D. Partin
+  url: https://github.com/gpartin/LeanDarkEnergyDerivation/blob/af82ee47ec9f202b9628c8d51abd2cb74ddcc3f0/README.md
+  github_repo: gpartin/LeanDarkEnergyDerivation
+  commit: af82ee47ec9f202b9628c8d51abd2cb74ddcc3f0
+license: MIT
+status: verified
+provenance: AI
+provenance_note: Greg D. Partin directed the research and selected the framework.
+  AI produced most of the Lean proofs and the port.
+main_declarations:
+- C19Pulse.Station.CircularSector.Pulse.VersionOne.observedFamily
+- C19Pulse.Station.CircularSector.Pulse.VersionOne.fixedExample
+- C19Pulse.Station.CircularSector.Pulse.VersionOne.control
+- C19Pulse.Station.CircularSector.Pulse.VersionOne.selectedFit
+main_results:
+- declaration: C19Pulse.Station.CircularSector.Pulse.VersionOne.observedFamily
+  informal: All admitted loads give ordered positive helix shifts relative to material
+    beats.
+- declaration: C19Pulse.Station.CircularSector.Pulse.VersionOne.fixedExample
+  informal: At the lower endpoint the positive earlier mean is at most 95 percent
+    of the recent mean.
+- declaration: C19Pulse.Station.CircularSector.Pulse.VersionOne.control
+  informal: At the upper endpoint the recent mean is at most the earlier one.
+- declaration: C19Pulse.Station.CircularSector.Pulse.VersionOne.selectedFit
+  informal: A preparation selected for a 6/19 target has this unique fitting matter
+    fraction under the specified flat comparison.
+tags:
+- mathematical-physics
+- lattice
+- difference-equations
+msc:
+- 39A12
+- 65M06

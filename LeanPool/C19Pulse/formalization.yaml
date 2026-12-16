@@ -1,0 +1,40 @@
+version: v0.4
+project:
+  name: Ordered phase shifts and opposite rate comparisons in a cubic lattice
+  description: A freely evolving axial C19 lattice gives two ordered positive pulse phase
+    shifts relative to material clocks for every load in a prepared interval.
+    The inferred mean rates have opposite weak orderings at the endpoints.
+    A separate preparation chosen for a 6/19 target gives a unique fit to the
+    specified flat two-interval comparison. The model does not select that target.
+  authors:
+  - Greg D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 39A12
+  - 65M06
+sources:
+- title: C19Fields v1.0.0 — Finite phase shifts and apparent acceleration in a prepared v40.5 lattice
+  id: https://github.com/gpartin/LeanDarkEnergyDerivation/blob/af82ee47ec9f202b9628c8d51abd2cb74ddcc3f0/README.md
+  relationship: other
+  note: Original V1 proof and scope. The related C19FieldSectors project provides the earlier lattice background.
+related_formalizations:
+- name: C19FieldSectors
+  id: https://github.com/LeanPool/lean-pool/tree/891d7761a8647b9e631295615a017ac344eab52a/LeanPool/C19FieldSectors
+  relationship: other
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Pulse.Station.CircularSector.Pulse.VersionOne.observedFamily
+  - declaration: C19Pulse.Station.CircularSector.Pulse.VersionOne.fixedExample
+  - declaration: C19Pulse.Station.CircularSector.Pulse.VersionOne.control
+  - declaration: C19Pulse.Station.CircularSector.Pulse.VersionOne.selectedFit
+automation:
+  methods:
+  - method: other
+  notes: Greg D. Partin directed the research and selected the framework. AI produced
+    most of the Lean proofs and the port.
+review:
+  status: Local review
+  notes: Prepared finite phase comparison. No prediction of cosmological fractions.
