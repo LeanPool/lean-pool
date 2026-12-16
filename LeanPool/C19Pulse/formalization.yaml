@@ -3,7 +3,8 @@ project:
   name: Ordered phase shifts and opposite rate comparisons in a cubic lattice
   description: A freely evolving axial C19 lattice gives two ordered positive pulse phase
     shifts relative to material clocks for every load in a prepared interval.
-    The inferred mean rates have opposite weak orderings at the endpoints.
+    The mean rates of normalized frequency deficit have opposite orderings
+    at the endpoints.
     A separate preparation chosen for a 6/19 target gives a unique fit to the
     specified flat two-interval comparison. The model does not select that target.
   authors:
