@@ -1,0 +1,50 @@
+slug: lang-waldschmidt-counterexample
+title: A counterexample to the product form of the Lang–Waldschmidt conjecture
+summary: >-
+  Proves eventual admissibility and the sharp asymptotic equivalent for the
+  explicit eight-pair family of Tang, Wu, and Xu. For every 0 < ε < 2/15 and
+  every proposed positive constant, the family eventually violates the
+  product-form bound in Waldschmidt's Conjecture 2.5.
+branch: number theory
+entry_module: LeanPool.LangWaldschmidt
+authors:
+  - Quanyu Tang
+  - Lei Wu
+  - Shenhao Xu
+source:
+  title: A counterexample to the Lang–Waldschmidt conjecture in its product form
+  url: https://hexagonmath.org/2612.01271v1
+  github_repo: QuanyuTang-alt/lang-waldschmidt-product-lean
+  commit: 8b880c6f68c8ff29b09340e93dffeb97132638b6
+  announcement_url: https://hexagonmath.org/2612.01271v1
+  announcement_date: '2026-12-11'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The authors credit Doubao for the initial Lean formalization and Codex for checking and extending it.
+main_declarations:
+  - LangWaldschmidt.admissible_and_normalized_asymptotic
+  - LangWaldschmidt.eventually_violates_product_bound
+main_results:
+  - declaration: LangWaldschmidt.admissible_and_normalized_asymptotic
+    informal: >-
+      For all sufficiently large natural numbers n, the eight-pair family has
+      nonzero entries and its rational product of powers differs from one.
+      For every ε > 0, the normalized gap is asymptotic to k n^(-2 + 15 ε)
+      with k positive.
+    source_ref: >-
+      Tang, Wu, and Xu, Theorem 1, with the fifth exponent given by the
+      derivation in Section 3.
+  - declaration: LangWaldschmidt.eventually_violates_product_bound
+    informal: >-
+      For every 0 < ε < 2/15 and C > 0, all sufficiently large n yield
+      admissible tuples that violate the proposed lower bound with constant C.
+    source_ref: >-
+      Tang, Wu, and Xu, the paragraph following Theorem 1, applied to the
+      product bound in Conjecture 2.5 of Waldschmidt's Open Diophantine problems.
+msc:
+  - '11J86'
+tags:
+  - linear forms in logarithms
+  - asymptotics
+  - Diophantine approximation
