@@ -17,8 +17,8 @@ import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.Four.CurveHeight.Heig
 
 Height estimate from the common setup. Key ingredients:
 
-* Error cancellation for opposite pairs: as in Main's opposite-heights
-  formula, but without needing canonical heights. We choose the better sign.
+* The opposite-pair height formula cancels errors. Choose the sign that
+  gives the larger excess.
 * Precise radical bookkeeping. We charge to 1/(t−1) or to a Weierstrass
   x-coordinate the saving from truncation (contact with `O` above 2).
   So even when the degrees balance we get an unbounded excess.

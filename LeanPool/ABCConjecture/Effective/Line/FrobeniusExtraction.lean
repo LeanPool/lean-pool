@@ -22,8 +22,7 @@ This serves both as
 * a way of dropping a level in the valued zero estimate;
 * a way of restoring the degree without losing nonvanishing.
 
-This replaces uses of Lemma `lem:frob-coeff`. We need only a suitable
-extraction, not a reconstruction as a sum of terms.
+`Reach` records the operations used to extract one suitable Frobenius power.
 
 Each step applies
 

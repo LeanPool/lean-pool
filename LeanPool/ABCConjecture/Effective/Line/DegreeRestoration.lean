@@ -16,9 +16,8 @@ import LeanPool.ABCConjecture.Witt.Determinant
 /-!
 # Degree restoration
 
-Finish the last part of Proposition `prop:line`. Assume an auxiliary
-polynomial good in every direction and nonvanishing at target `x`,
-but at degree multiplied by `p^n`.
+`restore` starts with an auxiliary polynomial good in every direction and
+nonvanishing at the target `x`, with degree bound multiplied by `p^n`.
 
 Use greedy extraction (`FrobeniusExtraction`, same as for the valued zero
 estimate) repeatedly, each time:

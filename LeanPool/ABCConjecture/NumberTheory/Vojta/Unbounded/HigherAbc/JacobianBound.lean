@@ -14,7 +14,7 @@ import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.HigherAbc.GenericFunc
 import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.HigherAbc.LocalHeight
 
 /-!
-# Theorem B from the relative Jacobian inequality
+# Higher abc from the relative Jacobian inequality
 
 The Jacobian estimate controls generic sequences. Normalization and extraction
 give a single rational equation outside which the estimate is uniform.
@@ -32,7 +32,7 @@ private theorem generic (jt : RelativeJacobianBound) : GenericBound := by
   rw [← sub_le_iff_le_add, add_assoc, ← sub_le_iff_le_add']
   exact h.trans (hb sel)
 
-/-- The relative Jacobian inequality implies Theorem B. -/
+/-- The relative Jacobian inequality implies the sharp higher abc inequality. -/
 public theorem of_relativeJacobian (jt : RelativeJacobianBound) : SharpHigherAbc :=
   reduction (extract (generic jt))
 

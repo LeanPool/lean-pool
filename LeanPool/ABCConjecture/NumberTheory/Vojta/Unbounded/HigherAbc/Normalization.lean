@@ -14,7 +14,7 @@ import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.RadicalExtension
 import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.HigherAbc.ProjectiveInvariance
 
 /-!
-# Reduction in Theorem B
+# Normalization for the higher abc inequality
 
 For proving B it suffices:
 

@@ -16,7 +16,6 @@ import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.RadicalProperties
 
 Deduces cheap probes, given a match and a winning tuple, for
 height high enough by a margin depending on the given plan.
-See Main, "One local estimate at all places".
 -/
 
 public section

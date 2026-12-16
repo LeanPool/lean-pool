@@ -17,9 +17,8 @@ import LeanPool.ExtendedRiemannHypothesis.Transcendence.Arith.Place.Approx
 /-!
 # Switch parameter with prescribed local values
 
-Variant of Main `lem:simultaneous-parameter`. We need a parameter in a
-number field very close to one or the other switch state, with the state
-prescribed independently at each place in a finite set. At one distinguished
+The switching estimate needs a parameter in a number field close to a switch
+state prescribed separately at each place in a finite set. At one distinguished
 infinite place we want it close to infinity instead. We control its height
 and the *signed* sum of log distances to the states (including at the
 distinguished place).

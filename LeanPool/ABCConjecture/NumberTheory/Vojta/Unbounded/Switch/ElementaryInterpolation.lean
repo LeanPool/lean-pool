@@ -14,7 +14,7 @@ import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 /-!
 # Interpolation for level one
 
-Main lines 3484ff. We use reflections and changes of affine chart
+We use reflections and changes of affine chart
 (in one or two variables), and interpolate them together by
 one formula with a distinguished principal coordinate.
 
@@ -23,8 +23,8 @@ one formula with a distinguished principal coordinate.
 * At a new place we seek shifts $c_k$ of the new coordinates such that
   each $|y_k-c_k|$ is at most the size of the corresponding
   factor of $\Delta$, with some strict inequality. For the
-  main coordinate use fixed-point shifts as in Main
-  (we use such a shift also when only the spatial denominator degenerates).
+  main coordinate use a fixed-point shift, including when only the
+  spatial denominator degenerates.
 -/
 
 namespace OAI.NumberTheory.Vojta.Unbounded.Switch

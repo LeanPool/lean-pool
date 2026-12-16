@@ -59,7 +59,7 @@ def Avoids {s p : ℕ} [NeZero s] [Fact p.Prime] {α β : Type}
     ∀ T : ℕ, T₀ ∣ T →
       ∃ f, IsTarget E M ρ (T * (p : ℝ) ^ (s - 1)) f ∧ waeval x f ≠ 0
 
-/-- Version of `lem:witt`. -/
+/-- Effective degree bound on exceptions for simultaneous Witt-polynomial nonvanishing. -/
 def WittPolynomialBound (deg : ℕ → ℕ → ℕ → ℕ) : Prop :=
   ∀ (α β : Type) [Fintype α] [DecidableEq α] [Nontrivial α] [Fintype β],
     let d := deg (Fintype.card α) (Fintype.card β)

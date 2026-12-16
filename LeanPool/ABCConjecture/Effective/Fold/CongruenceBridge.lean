@@ -28,8 +28,7 @@ as a word with small shifts divisible by `ℓ` as in `IntegralWord`.
 Each letter gives a Hermite move on a repeated box whose matrix
 reduces to the identity. Conjugation by `IdTrip.rematch` removes the
 node offsets and lets us compose the repairs using bounds on
-individual shifts alone. This gives the padded version of the
-congruence bridge in §9.
+individual shifts alone. This gives the congruence bridge for padded packets.
 -/
 
 noncomputable section

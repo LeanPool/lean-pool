@@ -18,7 +18,7 @@ import LeanPool.ExtendedRiemannHypothesis.Transcendence.Arith.Scl
 /-!
 # The folded elementary move
 
-Our padding approach to §9 is described at `Fold.Encoding`. Here we
+The padded packet encoding is described in `Fold.Encoding`. Here we
 show that the foldable-ride requirement with that encoding permits elementary
 moves (`Pad.canMove`).
 -/

@@ -19,8 +19,7 @@ import LeanPool.ABCConjecture.NumberTheory.Transcendence.Arith.AlgHeight.Basic
   need the explicit formulas, not the group law.
   (See also Mathlib's EllipticCurve.Affine.Formula for general
   Weierstrass curves.)
-* The corresponding genus zero construction uses squaring, as in the
-  paper (there cubing and the prime 3).
+* The genus zero construction uses iterated squaring at the dyadic places.
 -/
 
 noncomputable section

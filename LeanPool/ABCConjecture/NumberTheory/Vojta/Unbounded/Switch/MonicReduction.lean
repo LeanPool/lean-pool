@@ -22,9 +22,7 @@ monic in the distinguished variable.
 
 The integral reduction to the subfield in fewer variables uses
 `OAI.NumberTheory.Vojta.Geometry.dlogIsometry` from the bounded-degree library. The shear
-follows Main lines 3790–3797; we reuse
-`LinearNormalization` (which notes ports under
-Apache License 2.0; see its header). In particular our restriction
+uses `LinearNormalization`. In particular our restriction
 and scaling along a line are adapted from the proofs of
 `base_shear` and `isIntegral_of_line_root` there.
 -/

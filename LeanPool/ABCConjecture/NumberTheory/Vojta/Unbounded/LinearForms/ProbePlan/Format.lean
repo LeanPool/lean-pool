@@ -23,7 +23,7 @@ open MvPolynomial OAI.NumberTheory.Transcendence.PolyAction
 
 /-- `α` indexes coordinates within a basis, `β` bases, `γ` all forms;
 `τ` indexes factors, `σ` variables. `E` is the pattern cap; we tie
-the paper's parameter σ to it by σ=1/E. `k` is k_* (degree budget). -/
+the error scale to `1/E`. The degree budget is `k`. -/
 structure ProbePlan {α β γ : Type} (idx : β → α → γ)
     (τ σ : Type) [Fintype τ] (E k : ℕ) where
   /-- The exponent with which a probe factor appears in each target coordinate. -/
@@ -61,15 +61,15 @@ variable [Fintype α]
 def mass (b : β) (e : τ) : ℕ :=
   ∑ i, F.mult e (idx b i)
 
-/-- β in the paper. -/
+/-- Exponent budget for one factor in the chosen basis. -/
 def quota (T : ℕ) (b : β) (e : τ) : ℕ :=
   ⌊(T : ℝ) * (((F.mass b e : ℝ) - 1) / Fintype.card α - F.mass b e / (E : ℝ))⌋₊
 
-/-- β' in the paper. -/
+/-- Exponent budget after deducting the loss allowance. -/
 def quota' (T J : ℕ) (b : β) (e : τ) : ℕ :=
   F.quota T b e - 2 * J
 
-/-- p_B in the paper. -/
+/-- Product of the probe factors raised to their reduced exponent budgets. -/
 def h (T J : ℕ) (b : β) : MvPolynomial σ ℤ :=
   ∏ e, F.g e ^ F.quota' T J b e
 

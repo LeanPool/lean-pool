@@ -13,11 +13,9 @@ public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.RadicalPropert
 /-!
 ## Radical in field extensions
 
-The radical can only decrease in a larger ambient field, as in the proof
-of C (e.g. lines 5315–5321). But after adding relative ramification
-`charge` (over a fixed base), it can only increase. We use the latter in
-the proof of B to reduce to a bounded relative field degree, exactly as
-for reduced boundary counts in the proof of A.
+The radical decreases under extension of the ambient field. The radical
+plus relative ramification `charge` over a fixed base increases instead.
+The latter comparison reduces higher abc to bounded relative degree.
 -/
 
 public section

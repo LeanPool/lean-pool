@@ -16,7 +16,7 @@ public import LeanPool.ABCConjecture.Cost.TailSplit
 # Endpoint of transport, starting point of the price argument
 
 Variant of the statement in `assembly:data`, `assembly:impossible`
-of *Witt jets, the abc conjecture, and uniform heights on marked curves*.
+of *The abc conjecture*.
 Here:
 
 * parameters are specialized to master-scale choices;

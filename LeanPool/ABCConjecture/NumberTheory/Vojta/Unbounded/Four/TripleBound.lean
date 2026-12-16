@@ -18,7 +18,7 @@ import LeanPool.BealConjecture.Transcendence.Shared.MvPolynomial.Support
 
 * Absolute triple inequality
 * Initial estimate outside an equation of bounded degree (apply
-  `ComputableExceptionalDegree 3 D` then dehomogenize its form; paper 5798–5812)
+  `ComputableExceptionalDegree 3 D` and dehomogenize its form in `initial`)
 -/
 
 namespace OAI.NumberTheory.Vojta.Unbounded.Four

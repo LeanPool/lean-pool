@@ -47,7 +47,7 @@ private lemma price_growth {σ : Scale} {P y x : ℝ}
     _ ≤ 3 * σ.n * σ.S ^ 120 := by linear_combination hy + hx
     _ ≤ _ := by unfold Scale.B; gcongr <;> norm_num
 
-/-- Incompatibility of transport and saving (variant of Main `lem:price`). -/
+/-- Incompatibility of transport and saving for the linear-forms probes. -/
 public theorem noTransport : NoTransport := by
   intro σ
   obtain ⟨h₀, pick⟩ := markedTensorBound σ

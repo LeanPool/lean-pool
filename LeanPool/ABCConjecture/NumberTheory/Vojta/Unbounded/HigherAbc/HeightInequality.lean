@@ -22,7 +22,7 @@ def ratioField (F : Type) [Field F] {ι E : Type} [Field E] [Algebra F E] (a : �
     IntermediateField F E :=
   IntermediateField.adjoin F {x | ∃ i j, a i / a j = x}
 
-/-- Sharp higher abc (Theorem B). -/
+/-- The sharp higher abc inequality. -/
 def SharpHigherAbc : Prop :=
   ∀ (n : ℕ), 2 ≤ n → ∀ (ε : ℝ), 0 < ε → ∀ (b : ℕ), 1 ≤ b →
     ∃ P : MvPolynomial (Fin n) ℚ,

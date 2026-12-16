@@ -14,11 +14,12 @@ public import Mathlib.Data.Fin.VecNotation
 /-!
 # The four-term first-order curve test
 
-This is the test described in the proof of the proposition at paper lines 5795ff., on the
-affine chart where the first coordinate is one. Applied to a normalized irreducible equation
-of a curve not at the boundary. Genus option `g` is zero or one, `m` is the plane degree, and
-`r` the number of marks expected on the normalization. All the conditions in `test`, when
-`g m r` and polynomial are fixed, are first-order in field operations.
+The first-order test in `LowGenus.test` works in the affine chart where the
+first coordinate is one. It applies to normalized irreducible equations of curves
+meeting the complement of the boundary. The genus `g` is zero or one, the
+plane degree is `m`, and the normalization is expected to have `r` marks. With
+`g m r` and the polynomial fixed, the conditions of `test` are first-order
+conditions in field operations.
 -/
 
 @[expose] public section

@@ -12,9 +12,8 @@ public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.Switch.Algebra
 /-!
 # Generating transformations
 
-Main (lines 3262ff), with some generator restriction as in `Generated`.
-Realizing shears and other transformations by sequences of moves of bounded level,
-tracking the determinant factors needed for generated chart expressions.
+Realize shears and other transformations from `Generated` by sequences of
+moves of bounded level, keeping track of their determinant factors.
 -/
 
 public section

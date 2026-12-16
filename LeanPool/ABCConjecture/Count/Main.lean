@@ -44,7 +44,7 @@ For `AuxBound` take K equal to one plus the number of systems. The variance
 estimate in `Concentration` gives the sufficient condition 4 + 8 K ≤ ε log s
 used in `AuxBound` and `Vanishing.TargetLemma`. We retain exact homogeneity
 for the exponent tests for coprime triples in the effective abc proof
-(lines 919–1078 of the manuscript).
+(“Number of vanishing conditions” in §3.1 of *The abc conjecture*).
 
 Though `AuxBound` for abc is stated over a field (not necessarily algebraically closed)
 in universe 0, `recipe` allows systems over rings and is universe-polymorphic.

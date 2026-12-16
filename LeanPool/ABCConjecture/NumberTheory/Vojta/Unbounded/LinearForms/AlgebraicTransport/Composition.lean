@@ -12,7 +12,7 @@ public import LeanPool.ABCConjecture.Transport.Matrix
 import LeanPool.ABCConjecture.NumberTheory.Transcendence.MatrixApprox.Factor
 
 /-!
-# Closure properties of transports (Main, ll.2103–2160)
+# Closure properties of algebraic transports
 
 `Good` keeps track of estimates for a specific algebraic-integer transport matrix. We show
 compatibility with matrix multiplication, reindexing and forming block diagonal

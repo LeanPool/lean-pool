@@ -31,11 +31,10 @@ def ComputableExceptionalDegree (n : ℕ) (D : ℕ → ℕ) : Prop :=
             MvPolynomial.aeval (a ∘ Fin.castSucc) P ≠ 0 →
               tupleHeight a ≤ (1 + 1 / (N : ℝ)) * radical a + C * cost u E
 
-/-- Especially, for four terms. Cf. lines 5798–5812. -/
+/-- The four-term case of the computable degree bound. -/
 def ComputableFourTermDegree : Prop := ∃ D, ComputableExceptionalDegree 3 D
 
-/-- Absolute abc for triples without exception. This is included in
-Theorem B; we also want it (for Theorem C) without using Part II. -/
+/-- The absolute abc inequality for triples used by the four-term exceptional-locus argument. -/
 def AbsoluteTriple : Prop :=
   ∀ c : ℝ, 1 < c → ∀ u : ℝ, 0 < u →
     ∃ C : ℝ, ∀ (E : Type) [Field E] [NumberField E] (a : Fin 3 → E),

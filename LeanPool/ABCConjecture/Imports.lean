@@ -447,7 +447,6 @@ public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Shared.Matrix.Bl
 public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Shared.Matrix.UnitriangularGrowth
 public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Shared.MvPolynomial.CoeffsSubring
 public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Shared.MvPolynomial.Sum
-public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Shared.MvPolynomial.SumNorm
 public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Shared.PadicSpread
 public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Shared.Rank
 public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Shared.SpecCycle

@@ -10,8 +10,7 @@ module
 public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.Switch.GeneratedExpressions
 public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.Switch.ProjectiveLineSpecialization
 
-/-! The interpolation-family condition for a single move, to be used
-for switching as in Main lines 3370–3483.
+/-! The interpolation-family condition for a single switch.
 
 For each of the two choices `a`, we ask for a tuple and a scalar depending
 on `t`. They stand for $y=g_t(x)$ and $\Delta$. They have the prescribed

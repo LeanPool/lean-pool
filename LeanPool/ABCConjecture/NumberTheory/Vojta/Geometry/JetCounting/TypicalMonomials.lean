@@ -21,7 +21,8 @@ in every chart. Two key estimates:
 
 * Concentration of row weights about a common value `D` on an energy simplex,
   with high moments controlling also the energy slack
-  (cf. Main, lem:row-weights). We use energy `(2j-1)p^j`.
+  (see `lem:row-weights` in *Vojta’s conjecture and strong Bombieri–Lang*).
+  We use energy `(2j-1)p^j`.
 * Slow dimension growth for coefficients of bounded cost. Typical coordinates
   hence give large finite-dimensional spaces almost invariant under elementary
   transforms: the cost per output coefficient is small on typical monomials

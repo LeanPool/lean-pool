@@ -15,7 +15,7 @@ import Mathlib.Data.Set.Card.Arithmetic
 /-!
 # Counting preimages on the line
 
-For the fixed-curve argument (Main 5253ff). Start with an arbitrary
+For the fixed-curve argument in `CurveEstimate`, start with an arbitrary
 nonconstant function x on the curve. Postcompose with a marked Belyi
 polynomial f whose finite preimage of 0, 1 contains the desired finite
 list and has size at most deg f + 1. Adding ∞ gives a list of values

@@ -12,7 +12,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 /-! # Semialgebraic spaces
 
 The real-closed-field geometry used for triangulation, computability of Betti
-homology and the Kontsevich--Zagier definition of periods (Paper 1 §§M, A).
+homology and the Kontsevich–Zagier definition of periods.
 
 We give a small definability calculus suitable for concrete geometric spaces.
 Coefficients `k : Set ℝ` are arbitrary. Taking `k = ∅` means definable over

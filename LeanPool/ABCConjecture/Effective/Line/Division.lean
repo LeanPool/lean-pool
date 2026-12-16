@@ -14,8 +14,8 @@ import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 /-!
 # Division at an admissible ratio
 
-The projective-line algebra for specialising an identity obtained over
-generic bases (compare `prop:line` in the paper).
+The projective-line algebra for specializing the identity in `Span.identity`
+from the generic base to an admissible target ratio.
 
 Let X,Y be the base variables, L = X − aY where a = x/y is the target ratio.
 Suppose a homogeneous space V meets the following conditions:

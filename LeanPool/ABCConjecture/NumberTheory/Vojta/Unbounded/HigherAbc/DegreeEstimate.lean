@@ -16,10 +16,9 @@ import Mathlib.Tactic.FieldSimp
 /-!
 ## Effective-degree version in the absolute case
 
-Proof at lines 686–697. The coefficient error is requested
-here on a sequence `1/N`; we invoke the forms theorem at a computable
-precision along that sequence, so we inherit computable bounds for
-degrees. This implication is used in Theorem C.
+`computableExceptionalDegree_of_forms` invokes the uniform forms bound at
+computable precision for errors `1/N`. The resulting degree bound is used
+to compute the four-term exceptional locus.
 -/
 
 namespace OAI.NumberTheory.Vojta.Unbounded

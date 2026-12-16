@@ -18,7 +18,6 @@ import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.Switch.AlgebraicIndep
 /-!
 # Separated expressions: change of variables by Belyi polynomial
 
-Compare the proof of the separated case in Main (l.3189ff).
 Given finitely many translated charts of a generic tuple, take a
 Belyi map per-variable (we even use the same polynomial `R`),
 sending all the translation marks into `{0,1}`. Get a new tuple
@@ -30,8 +29,7 @@ the marked divisor after enlarging the marks.
 Record how the pullback factor interacts with valuations: `j * e`
 is controlled by the local height of `z`; where all the `x` are
 integral, `e` earns a gain if the joint radical incurs a cost.
-These comparisons replace some of Main's height counting
-and are statements over value groups rather than ℝ.
+These are comparisons in ordered value groups, allowing application to the local valuations.
 -/
 
 namespace OAI.NumberTheory.Vojta.Unbounded.Switch.Separated

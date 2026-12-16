@@ -11,7 +11,7 @@ public import Mathlib.Computability.Partrec
 public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Eff.ExternalDefs
 
 /-!
-# Algorithmic output for Theorem C
+# Algorithmic output for the four-term locus
 
 The input and output are concrete lists and products of integers and
 naturals, with the standard Mathlib encodings.

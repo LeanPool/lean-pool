@@ -18,10 +18,10 @@ import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.Switch.LocalSteps
 /-!
 # Switch principle
 
-This is the interpolation estimate of the manuscript's switch lemma. Given a
-choice of Jacobian at each place, `exists_state_interpolation` supplies a common interpolation
-parameter. The lemma `exists_admissible_extension` enlarges the set of places, preserves
-admissibility for the target tuple and bounds the cost at each additional place.
+Given a choice of Jacobian at each place, `exists_state_interpolation`
+supplies a common interpolation parameter. The lemma `exists_admissible_extension`
+enlarges the set of places, preserves admissibility for the target tuple and
+bounds the cost at each additional place.
 -/
 
 namespace OAI.NumberTheory.Vojta.Unbounded.Switch.Stage

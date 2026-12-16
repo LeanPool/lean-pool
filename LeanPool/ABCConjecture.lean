@@ -29,3 +29,17 @@ Main declarations: `OAI.NumberTheory.ABC.abc`, `OAI.NumberTheory.ABC.abc.variant
 Tags: diophantine-equations, height-functions, primitive-recursion
 MSC: 11D75, 11G50
 -/
+
+/-!
+## Sources for the supporting arguments
+
+`WJ` in the supporting modules refers to the classical Witt-jet development
+published in OpenAI's *The abc conjecture*. The one-target strategy is also
+discussed there in §13.2, with the companion argument in Appendix A of OpenAI's
+*Vojta’s conjecture and strong Bombieri–Lang*.
+
+The four abc comparator files linked from the project card specify the Lean
+endpoints. The higher abc and four-term statements use their respective
+comparators as references. The supporting Lean modules describe the
+relative Jacobian, linear-forms, and exceptional-curve arguments.
+-/

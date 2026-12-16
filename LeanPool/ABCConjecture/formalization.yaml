@@ -2,12 +2,15 @@
 version: v0.4
 project:
   name: The abc conjecture and effective bounds
-  description: Proves the abc conjecture over the positive integers, gives an explicit
-    multiplier and finite search cutoff, and constructs primitive recursive computations
-    of the optimum for rational exponent increments. The higher version bounds heights
-    of zero-sum tuples of bounded relative ratio-field degree over number fields. The
-    four-term result gives the smallest closed exceptional locus in the nonzero-coordinate
-    chart and computes its equations for rational radical coefficients greater than one.
+  description: >-
+    Proves abc for positive coprime summands and their sum, gives an explicit multiplier and
+    finite search cutoff, and constructs primitive recursive computations of the optimum for
+    positive rational exponent increments. The higher version bounds heights of zero-sum
+    tuples of nonzero elements of number fields with bounded relative ratio-field degree,
+    outside the zero set of a nonzero homogeneous polynomial. The four-term result gives the
+    smallest closed exceptional locus in the nonzero-coordinate chart for each real radical
+    coefficient greater than one and computes its equations for rational coefficients
+    greater than one.
   authors:
   - OpenAI
   license: Apache-2.0
@@ -47,5 +50,5 @@ automation:
   notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
     credits: OpenAI.'
 review:
-  status: Under Lean Pool validation
+  status: Independently replayed upstream
   notes: All eleven endpoint proofs passed Andrew Sutherland’s upstream replay at the pinned revision.

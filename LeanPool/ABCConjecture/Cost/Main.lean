@@ -33,7 +33,7 @@ public theorem prices (K : Type) [Field K] [NumberField K] :
   exact ⟨H, menu, recovery_of_productFormulaAt H pf⟩
 
 /-- Price jump at a single winning label
-(Lemma `lem:price-jump` for effective abc in stack form). -/
+This version uses the stacked form of the tensor comparison. -/
 public theorem price_jump : PriceJump :=
   price_jump_of boundSpec markedBound (testSpec tailSpec) activation
 

@@ -17,9 +17,10 @@ public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Geo.Proj.LineSch
 We use an intrinsic local description of absolute logarithmic Weil
 heights. On integral proper varieties over number fields we prove that
 this description is valid, i.e. iff the height differs by bounded error
-from the model/archimedean formula of [CV, §2.1]; that such heights/model
-data always exist; and the Weil height machine properties, including
-agreement with projective coordinates up to bounded error. The definition
+from the model and archimedean formula in the “Heights on proper varieties”
+subsection of *Vojta’s conjecture and strong Bombieri–Lang*. The model data
+exist and satisfy the Weil height properties, including agreement with
+projective coordinates up to bounded error. The definition
 does not require properties of a height machine as hypotheses.
 
 Fix stalkwise bases as in the representation of line bundles

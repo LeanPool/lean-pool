@@ -23,7 +23,7 @@ Use a cofinal ultrafilter on
 If the theorem fails for *every* exceptional equation, we get
 a violating generic sequence. Using all proposed functions ensures
 `Cheap`, so we can test the generic bound, even if the rates of
-violation are tending to 0. Cf. lines 4035ff.
+violation are tending to zero.
 -/
 
 namespace OAI.NumberTheory.Vojta.Unbounded.HigherAbc

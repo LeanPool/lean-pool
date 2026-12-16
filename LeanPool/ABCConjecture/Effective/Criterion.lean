@@ -11,13 +11,16 @@ public import LeanPool.ABCConjecture.Effective.Controlled
 public import LeanPool.ABCConjecture.Certificate
 
 /-!
-# One-target criterion (paper §2)
+# One-target criterion
 
 An exceptional triple gives a saving at one label. Each auxiliary prime
 indexes a cheaper congruent replacement. The criterion rules out these
 data when polynomial certificates exist at every label for arbitrarily
 large characteristics. This form works over ℚ and allows general number
 fields without a separate unramifiedness or rank hypothesis.
+
+For the one-target strategy, see §13.2 of *The abc conjecture* and Appendix A
+of *Vojta’s conjecture and strong Bombieri–Lang*. The Lean interface is `Criterion`.
 -/
 
 @[expose] public section

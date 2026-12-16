@@ -12,8 +12,8 @@ public import LeanPool.BealConjecture.Transcendence.MatrixApprox.PiKronecker
 /-!
 # The stacked error array in one test
 
-Definitions for Section 12.1 of “Witt jets, the abc conjecture, and uniform heights
-on marked curves”. We use one array for both tests: we stack *all* labels, and can
+Definitions for §12.1 of *The abc conjecture*. We use one array for both tests.
+We stack all labels, and can
 select any substack by a local map at M.
 -/
 

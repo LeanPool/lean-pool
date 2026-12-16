@@ -12,7 +12,7 @@ public import Mathlib.NumberTheory.Height.NumberField
 /-!
 # Absolute logarithmic Weil heights of algebraic data in an arbitrary ambient field
 
-These definitions support Diophantine measures on complex tuples (P1, P2, P4) and
+These definitions support Diophantine measures on complex tuples and
 `p`-adic tuples (P5). Indices need not be finite as long as the range is:
 for example one can apply `affineHeight` to a polynomial coefficient function.
 Natural logarithms throughout; to convert the height to bits divide by `Real.log 2`.

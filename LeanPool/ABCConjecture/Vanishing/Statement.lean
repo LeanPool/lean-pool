@@ -13,7 +13,7 @@ public import Mathlib.FieldTheory.Perfect
 /-!
 # Simultaneous vanishing in Witt coordinates: stability and targets
 
-§§3.2 and 3.4 of “Witt jets, the abc conjecture, and uniform heights on marked curves”.
+§§3.2 and 3.4 of *The abc conjecture*.
 
 * `StabilityLemma` is the loss estimate for divisibility under translation.
 * `TargetLemma` is the form of `wit:target` needed in §4. Together with

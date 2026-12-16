@@ -15,11 +15,9 @@ public import Mathlib.LinearAlgebra.Alternating.Basic
 /-!
 # Valuative domination lemma (statement)
 
-Cf. Main lines 3763–3848 on dominating rational charts by generated ones.
-Here we need a statement one valuation at a time, also with a strictness
-clause. Our proof will eliminate one variable at a time as in Main (including
-the general rational linear change of variables), but using the dlog isometry
-instead of splitting the monic polynomials and using partial fractions.
+A generated chart dominates the rational charts for a single valuation, with
+a strictness clause. The proof eliminates the variables one at a time using
+the general rational linear change of variables and the dlog isometry.
 
 Informal reading: work in a field `K` of characteristic zero with a tuple
 `x` algebraically independent over ℚ and a volume functional `ℓ` on

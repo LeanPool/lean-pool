@@ -13,7 +13,7 @@ public import Mathlib.Algebra.Polynomial.Monic
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 
-/-! A grammar for generated chart expressions (Main lines 3262ff).
+/-! A grammar for generated chart expressions.
 
 We work in an ambient field, on a tuple of elements algebraically independent over
 the rationals. Regard the tuple as generic affine coordinates. Instead of formal syntax

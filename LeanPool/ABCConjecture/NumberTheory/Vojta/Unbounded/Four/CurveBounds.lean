@@ -15,10 +15,9 @@ import Mathlib.Algebra.MvPolynomial.Funext
 # The two inputs on each curve
 
 We will prove a per-curve criterion: an estimate on each good curve,
-and fixed-field forcing on each bad curve ("bad" = satisfies one of
-the tests of C). Following the surface argument in Main, these inputs
-allow us to start with *some* exceptional equation and extract exactly
-the necessary curves.
+and fixed-field forcing on each bad curve, classified by `Box`. These
+inputs let us extract exactly the necessary curves from an initial
+exceptional equation.
 
 First, consequences of the criterion alone.
 -/

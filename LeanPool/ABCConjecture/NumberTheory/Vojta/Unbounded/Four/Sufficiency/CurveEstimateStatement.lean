@@ -14,7 +14,7 @@ public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.Four.MarkedDiv
 # Four terms on a non-exceptional curve
 
 `Sufficiency` is the statement needed to show **sufficiency** of removing the
-curves of the two exceptional types in Theorem C, abstracting from the
+curves of the two exceptional types in `Box`, abstracting from the
 embedding in the plane. Use the tuple of coordinate ratios generating
 the curve function field. The hypothesis says that the geometric genus
 is at least two or that the log genus `2 * g - 2 + r`, times the factor

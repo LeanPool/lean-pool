@@ -12,7 +12,7 @@ public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.Four.MarkedDiv
 public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.Four.Arithmetic
 
 /-!
-# The smallest exception (Theorem C)
+# The smallest four-term exceptional locus
 
 * `K` fixed algebraic closure of ℚ, `coords x` the four coordinates,
   `U` the boundary complement.

@@ -18,15 +18,13 @@ import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.RamificationMean
 import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.Four.CurveHeight.HeightMachine
 
 /-!
-# Curve sufficiency proof for Theorem C
+# Curve sufficiency for the four-term locus
 
 Here we prove `Sufficiency` from `Triple` (absolute triple abc over number fields
 inside K), using the function-field and height theories of this project.
-As in Main lines 5253–5348, following the Belyi map method [Bel79, Elk91,
-vF07] (see Main for references). Just the applications needed here, not
-the general statements for surfaces or heights of arbitrary divisors. We
-combine the comparisons to avoid working with the canonical divisor
-itself. We use the field cost of the main statement throughout.
+The Belyi map argument uses the function-field and divisor height comparisons
+in `MarkedTriple`, `Preimages`, and `CompositumCost`. It yields the curve bound
+with the field cost used in the exceptional-locus statement.
 
 Notation for the proof:
 
@@ -40,8 +38,8 @@ Notation for the proof:
   `Sufficiency.MarkedTriple`. We have `deg(lineDiv t) - deg V ≥ 2g - 2 + r`. Thus
   the divisor
   `c (α lineDiv t - V) - lineDiv x`
-  has positive degree, where α is slightly less than 1 (corresponds to
-  1-ρ in Main). The associated height is bounded below; we obtain
+  has positive degree, where α is slightly less than 1. Its height is bounded
+  below, giving
   `h(x(P)) ≤ c (α h(t(P)) - hV(P)) + O(1)`. See `compare`.
 * Suppose x(P) and z(P) have entries in E. To contain t(P) and the
   auxiliary evaluations needed to compare radicals, we pass to L = E k

@@ -1,13 +1,13 @@
 slug: abc-conjecture
 title: The abc conjecture and effective bounds
 summary: >-
-  Proves the abc conjecture over the positive integers, gives an explicit
-  multiplier and finite search cutoff, and constructs primitive recursive
-  computations of the optimum for rational exponent increments. The higher
-  version bounds heights of zero-sum tuples of bounded relative ratio-field
-  degree over number fields. The four-term result gives the smallest closed
-  exceptional locus in the nonzero-coordinate chart and computes its equations
-  for rational radical coefficients greater than one.
+  Proves abc for positive coprime summands and their sum, gives an explicit multiplier and
+  finite search cutoff, and constructs primitive recursive computations of the optimum for
+  positive rational exponent increments. The higher version bounds heights of zero-sum tuples
+  of nonzero elements of number fields with bounded relative ratio-field degree, outside the
+  zero set of a nonzero homogeneous polynomial. The four-term result gives the smallest closed
+  exceptional locus in the nonzero-coordinate chart for each real radical coefficient greater
+  than one and computes its equations for rational coefficients greater than one.
 branch: number theory
 entry_module: LeanPool.ABCConjecture
 authors:
@@ -38,37 +38,62 @@ main_declarations:
   - OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception
 main_results:
   - declaration: OAI.NumberTheory.ABC.abc
-    informal: For any positive exponent increment, only finitely many coprime positive triples violate the radical inequality.
+    informal: >-
+      For every positive exponent increment, only finitely many pairwise coprime positive
+      triples with a + b = c violate the radical inequality.
     source_ref: lean/ComparatorChallenges/ClassicalABC.lean, abc
   - declaration: OAI.NumberTheory.ABC.abc.variants.lt_constant_mul
-    informal: For any positive exponent increment, a constant multiplier makes the radical inequality hold for every coprime positive triple.
+    informal: >-
+      For every positive exponent increment, one constant multiplier makes the radical
+      inequality hold for every pairwise coprime positive triple with a + b = c.
     source_ref: lean/ComparatorChallenges/ClassicalABC.lean, abc.variants.lt_constant_mul
   - declaration: OAI.NumberTheory.ABC.abc.variants.quality
-    informal: Only finitely many coprime positive triples have quality above one plus any prescribed positive increment.
+    informal: >-
+      For every positive exponent increment, only finitely many pairwise coprime positive
+      triples with a + b = c have quality above one plus the increment.
     source_ref: lean/ComparatorChallenges/ClassicalABC.lean, abc.variants.quality
   - declaration: OAI.NumberTheory.ABC.Effective.log_radical_bound
-    informal: Above an explicit logarithmic height threshold, the log radical exceeds one minus the prescribed loss times the log height.
+    informal: >-
+      For a loss η with 0 < η < 1/2, the log radical of the product of positive coprime
+      summands and their sum c exceeds (1 − η) times the log of c whenever the log of c
+      meets or exceeds the explicit logarithmic height threshold.
     source_ref: lean/ComparatorChallenges/EffectiveABC.lean, log_radical_bound
   - declaration: OAI.NumberTheory.ABC.Effective.explicit_abc_bound
-    informal: Gives an explicit multiplier for the abc inequality at every strictly positive real exponent increment.
+    informal: >-
+      For every positive real exponent increment, gives an explicit abc multiplier for
+      positive coprime summands and their sum.
     source_ref: lean/ComparatorChallenges/EffectiveABC.lean, explicit_abc_bound
   - declaration: OAI.NumberTheory.ABC.Effective.strict_cutoff
-    informal: Every admissible triple at or above the cutoff has ratio below that of the triple (1, 1, 2).
+    informal: >-
+      For every positive exponent increment, an admissible triple at or above the cutoff has
+      ratio smaller than that of (1, 1, 2).
     source_ref: lean/ComparatorChallenges/EffectiveABC.lean, strict_cutoff
   - declaration: OAI.NumberTheory.ABC.Effective.optimal_multiplier
-    informal: The least valid multiplier is attained by an admissible triple below the cutoff.
+    informal: >-
+      For every positive exponent increment, the least valid multiplier is attained by an
+      admissible triple strictly below the cutoff.
     source_ref: lean/ComparatorChallenges/EffectiveABC.lean, optimal_multiplier
   - declaration: OAI.NumberTheory.ABC.Effective.primrec_maximizers
-    informal: At positive rational increments, the cutoff and the list of all maximizing triples are primitive recursive.
+    informal: >-
+      For positive rational increments, the cutoff and the list of all maximizing triples of
+      positive coprime summands and their sum are primitive recursive.
     source_ref: lean/ComparatorChallenges/EffectiveABC.lean, primrec_maximizers
   - declaration: OAI.NumberTheory.ABC.Effective.primrec_optimum
-    informal: At a positive increment p/q, primitive recursive functions compute the q-th power of the optimum and its dyadic approximations.
+    informal: >-
+      At a positive rational increment p/q, primitive recursive functions compute the q-th
+      power of the optimum and the dyadic approximations of the optimum.
     source_ref: lean/ComparatorChallenges/EffectiveABC.lean, primrec_optimum
   - declaration: OAI.NumberTheory.Vojta.Unbounded.sharp_higher_abc
-    informal: A height inequality holds for nonzero zero-sum tuples of bounded relative ratio-field degree outside one homogeneous equation, with no exceptional locus for triples.
+    informal: >-
+      The height inequality holds for zero-sum tuples whose coordinates are all nonzero and
+      whose relative ratio-field degree is bounded, outside the zero set of a nonzero
+      homogeneous polynomial. For triples the polynomial is one.
     source_ref: lean/ComparatorChallenges/SharpHigherABC.lean, sharp_higher_abc
   - declaration: OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception
-    informal: There is a smallest closed four-term exceptional locus for each radical coefficient above one, and its equations can be computed for rational coefficients.
+    informal: >-
+      For every real radical coefficient above one there is a smallest closed four-term
+      exceptional locus in the nonzero-coordinate chart. Its equations are computable for
+      rational coefficients above one.
     source_ref: lean/ComparatorChallenges/MinimalFourTermException.lean, minimal_four_term_exception
 tags:
   - diophantine-equations

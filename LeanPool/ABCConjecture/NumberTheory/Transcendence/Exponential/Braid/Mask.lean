@@ -10,10 +10,10 @@ module
 public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Shared.LogCard
 
 /-!
-# Mask interface for exponential circuits (P3/P4)
+# Mask interface for exponential circuits
 
 This shared interface abstracts the two-stage read restrictions used to obtain
-an embedding-local price drop in P4, §§12–14. A label splits (up to tiny padding)
+an embedding-local price drop. A label splits (up to tiny padding)
 into controllers (`c`, `d`) and followers (`E`, `F`). The first phase A may read
 the followers, each translated by the corresponding mask `μ` or `ν` depending
 on slot and controllers (both controllers for `F`, just `c` for `E`). The

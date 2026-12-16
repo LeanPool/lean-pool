@@ -13,8 +13,6 @@ public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.LinearForms.Ho
 /-!
 # Algebraic Hermite transport
 
-Variant of Main Lemma Horizontal interpolation, lines 2168–2184.
-
 Starting from packet properties along a horizontal polynomial curve,
 build a transport (with a return trip) between its values on an integer
 grid and on the grid with an algebraic shift.

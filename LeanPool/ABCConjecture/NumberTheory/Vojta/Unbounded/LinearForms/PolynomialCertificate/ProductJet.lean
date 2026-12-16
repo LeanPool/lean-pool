@@ -16,8 +16,7 @@ import LeanPool.BealConjecture.ABC.Witt.Eval
 # Splitting powers on a product jet
 
 For each basis, move high powers out of Witt base slots to the ordinary
-variables. See “Separating the two Taylor expansions” in the main
-paper. We can reuse the WJ splitting step: `displacementEncoded_prod` handles the
+variables. The splitting lemma `displacementEncoded_prod` handles the
 movement and re-expansion, and `DisplacementAgreement.rect` justifies specializing
 the jets disregarding terms trimmed in that step.
 -/

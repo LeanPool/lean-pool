@@ -16,8 +16,8 @@ import LeanPool.ExtendedRiemannHypothesis.Transcendence.Arith.Place.Value
 /-!
 # The joint radical bound (interface)
 
-Version of thm:joint in affine coordinates, with the simpler
-(larger) field cost used in the main results.
+The joint radical estimate in affine coordinates uses the field cost in the
+higher abc inequality.
 -/
 
 public section

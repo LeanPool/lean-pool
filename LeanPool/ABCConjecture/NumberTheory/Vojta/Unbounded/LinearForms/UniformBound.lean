@@ -16,7 +16,8 @@ public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.ProjectiveRadi
 /-!
 # Linear forms bound with effective degree control (interface)
 
-A version of the paper's thm:forms with the following conventions.
+`UniformFormsBound` is the linear-forms input used by the higher abc and
+four-term exceptional-locus arguments. Its conventions are as follows.
 
 * It's enough to handle unimodular frames over ℤ as basis changes, and
   we allow a list of just some bases.

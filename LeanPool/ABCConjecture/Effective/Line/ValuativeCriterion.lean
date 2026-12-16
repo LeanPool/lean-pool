@@ -13,7 +13,7 @@ import LeanPool.ABCConjecture.RingTheory.LogValuation.Extension
 /-!
 # A valuative criterion for spanning by products
 
-Abstract core of the span lemma for the effective abc paper.
+The valuative spanning argument used by `Span.identity`.
 If the nonempty words in generators do not span 1 over the generic
 base, there is a separating log valuation. Instead of passing
 to fractions in the hypothesis, we work directly with polynomial

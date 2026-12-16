@@ -13,8 +13,7 @@ public import Mathlib.Algebra.Field.ZMod
 /-!
 # Transport primitives
 
-Shared definitions for Section 7 of "Witt jets, the abc conjecture, and uniform heights
-on marked curves".  Includes:
+Shared definitions for Section 7 of *The abc conjecture*.  Includes:
 
 * `discrepancy x y R`: the defect of a transport matrix, as a matrix on packet coordinates;
 * `red`: reduction of an integer matrix modulo a prime;

@@ -25,8 +25,7 @@ Constructs the common setup in each case, then concludes via
 
 ## Guide
 
-We follow Main (roughly lines 5350–5415) with a few changes, notably
-dyadic constructions in both cases. Notation below:
+Both cases use dyadic constructions. Notation below:
 
 * points = places on the function field F over K
 * M = line divisor for tuple f, degree m
@@ -52,8 +51,7 @@ We construct data (`Setup`) providing:
 In genus zero (`rational_setup`), pick t such that t=∞,0 at two chosen marks
 (pad if needed); do this easily by Riemann-Roch in degree zero. Then
 card(S) = max(r−2, 0). Arrange t(O)=1; take x=1/(t−1). j is trivial.
-Use t-values 9^(2^n), so our sequence has high contact as desired. This
-is like the 4^(3^n) in Main.
+The values `t = 9^(2^n)` give the required high dyadic contact.
 
 In genus one (`elliptic_setup`), take t=1; S=R. Use `Classification` for
 Weierstrass coordinates x,y with O at infinity and involution (j) on the
@@ -67,8 +65,7 @@ The unbounded excess now follows uniformly (`Estimate`).
 
 * For each divisor H, h(H)(P) + h(H)(jP) =
   deg(H) h(2[O])(P) + O(1) by functoriality and the principal-divisor
-  relations; this is our form of Main's opposite-heights equality
-  (no need for canonical heights).
+  relations. This gives the opposite-pair height equality.
 * Put D = reduced(S), D' = reduced(S ∪ {O}). Then
   deg(M) ≥ (c−1) deg(D) + deg(D') by a case split on S empty,
   using m ≥ 1 if empty.

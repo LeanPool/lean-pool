@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.Data.Nat.Choose.Basic
 
 /-!
-# Arithmetic jet programs (§L.3 of paper 1)
+# Arithmetic jet programs
 
 This file defines the matrix of a program of "sandwiches" over a commutative
 ring. The program is specified by length multipliers, centers (one chain per

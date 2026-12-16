@@ -1,14 +1,22 @@
 /-
-Copyright (c) 2026 Lean Pool contributors. All rights reserved.
+Copyright (c) 2025 The Formal Conjectures Authors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Lean Pool contributors
+Authors: The Formal Conjectures Authors, OpenAI, Lean Pool contributors
 -/
+
+-- Adapted by Lean Pool for the challenge and submission interface.
+
 module
 
 public import LeanPool.ABCConjecture
 meta import LeanPoolLinters.Challenge
 
-/-! # Challenges for the abc conjecture -/
+/-! # Challenges for the abc conjecture
+
+The integer statements adapt OpenAI's `ClassicalABC` comparator, which credits
+the Formal Conjectures authors. The remaining statements adapt OpenAI's
+`EffectiveABC`, `SharpHigherABC`, and `MinimalFourTermException` comparators.
+-/
 
 challenge_pair
 

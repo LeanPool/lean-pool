@@ -14,8 +14,8 @@ import LeanPool.ABCConjecture.NumberTheory.Transcendence.Exponential.RR.FieldSpa
 /-!
 # Cost upon adjoining a fixed number field
 
-For Theorem C. In place of Main's comparison of generator costs under
-compositum we need a comparison for the headline field cost itself:
+The four-term argument needs a bound for the degree-and-discriminant cost
+on a compositum.
 `bound_sup_cost` lets us adjoin a fixed field if we first ask for `u / 2` in
 place of `u`. Indeed, short integral bases (here meaning bases over ℚ)
 give a short integral spanning family for the compositum, bounding its

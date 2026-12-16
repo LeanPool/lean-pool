@@ -19,9 +19,8 @@ Both must be within the mask budgets from WJ and make leakage
 sufficiently small. As in WJ, for a fixed packet group (`d` here) we can
 meet these demands by choosing X, Y to have roughly appropriate powers
 of the master scale parameter S. The estimates here abstract away from
-the digit and polarization data of WJ's `ABC.Assembly.Plan`, and target
-the leakage of Main `prop:central` at scale Y in place of the
-expand–match–contract leakage.
+the digit and polarization data of `ABC.Assembly.Plan`. They control
+the leakage of the central move at the hub scale `Y`.
 -/
 
 @[expose] public section

@@ -14,8 +14,9 @@ import Mathlib.NumberTheory.Chebyshev
 /-!
 # Supply of auxiliary primes
 
-Adapted from the argument at the end of §9 (conclusion of
-one-target criterion); use Mathlib's elementary Chebyshev bound.
+`primes_card` supplies the auxiliary primes required by the one-target argument
+using Mathlib's elementary Chebyshev bound. The role of the auxiliary primes
+is described in §13.2 of *The abc conjecture*.
 -/
 
 namespace OAI.NumberTheory.ABC.Effective.Params

@@ -15,8 +15,8 @@ import LeanPool.ABCConjecture.Witt.Bounds
 /-!
 # Simultaneous vanishing with a target
 
-The target proposition, §3.4 (`wit:target`) in “Witt jets, the abc conjecture,
-and uniform heights on marked curves”. `target_of_aux_bad` deduces
+The target proposition (`wit:target`) in §3 of *The abc conjecture*, whose
+nonvanishing argument is in §3.4. `target_of_aux_bad` deduces
 our version (`TargetLemma`) from the counting result (`Count.AuxBound`)
 and the one-variable zero estimate (`Zero.BadBound`).
 

@@ -12,7 +12,7 @@ public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.ProjectiveRadi
 public import Mathlib.Algebra.MvPolynomial.Eval
 
 /-!
-# Theorem B: generic sequence interface
+# Higher abc for generic sequences
 
 Asymptotic version used to extract an exceptional equation. In affine
 coordinates normalized as in `NormalizedBound`.

@@ -13,9 +13,9 @@ public import LeanPool.ABCConjecture.Decoder.Packet
 /-!
 # Transport interfaces
 
-Definitions for Section 7 of "Witt jets, the abc conjecture, and uniform heights
-on marked curves". A `Trip` asserts existence of an integer transport matrix from
-one list of masks to another, valid simultaneously at all sufficiently large primes,
+Definitions for §7 of *The abc conjecture*. A `Trip` asserts existence of an
+integer transport matrix from one list of masks to another, valid at all
+sufficiently large primes simultaneously,
 with bounds on log row sums and on leakage (= relative rank of the discrepancy). We
 ask for the latter bound also after any simultaneous left translation: this stronger
 invariant will let us bypass equivariance considerations in reversing box expansions.

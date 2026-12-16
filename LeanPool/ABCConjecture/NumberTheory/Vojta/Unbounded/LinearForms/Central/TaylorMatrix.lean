@@ -14,8 +14,7 @@ public import LeanPool.ABCConjecture.Decoder.Group
 /-!
 # The Taylor-matrix motion
 
-This is the horizontal motion `A_F` of Main, §“From a constant Taylor
-expansion to a central translation”. The rows are the Taylor expansions
+The horizontal motion `A_F` is a matrix whose rows are the Taylor expansions
 of a list of polynomials: `F`, followed by all monomials of degree
 less than `s` in decreasing degree order. Therefore any linear combination
 of rows is another Taylor expansion. In particular changing coordinates

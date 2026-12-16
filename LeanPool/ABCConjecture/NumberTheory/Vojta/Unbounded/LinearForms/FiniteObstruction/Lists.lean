@@ -14,8 +14,8 @@ public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.FieldTerms
 /-!
 # Finite obstruction for lists over number fields
 
-A form of Main `thm:fo` for use in the linear forms argument. Like
-`ABC.finite_obstruction` from the WJ formalization this incorporates
+The finite obstruction used in the linear forms argument. Like
+`ABC.finite_obstruction`, it incorporates
 explicit thresholds (e.g., Witt length at least 10⁶) and uses WJ's
 special pattern `ABC.Scale` of degrees, radii, savings, list lengths,
 separations, etc., rather than arbitrary input constants.
@@ -43,7 +43,7 @@ namespace OAI.NumberTheory.Vojta.Unbounded.LinearForms.FiniteObstruction
 
 open NumberField Filter OAI.NumberTheory.ABC OAI.NumberTheory.ABC.Witt
 
-/-- Polynomial certificates as in Main `eq:fo-cert`. -/
+/-- Polynomial certificates for the finite obstruction. -/
 def Certified (σ : Scale) (s : ℕ) [NeZero s] {Axis K : Type} [Field K] [NumberField K]
     (z : Fin σ.N → Axis → 𝓞 K) (T : ℕ) (d : ProbeData K σ) {p : ℕ} [Fact p.Prime]
     (red : 𝓞 K →+* W p s (ZMod p)) : Prop :=

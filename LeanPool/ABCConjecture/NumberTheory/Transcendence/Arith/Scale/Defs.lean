@@ -13,9 +13,9 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.Filter.Ultrafilter.Basic
 
 /-!
-# Sequence fields at a given scale (P4)
+# Sequence fields at a given scale
 
-Following P4 Section `sec:4`, we encode extraordinarily small values as
+The construction represents extraordinarily small values as
 zeros in a new field. The field consists of sequences of controlled growth modulo
 sequences smaller than every exponential in the scale, with bounds interpreted
 on sets large for the ultrafilter.
@@ -28,9 +28,9 @@ of constant sequences: use the explicit map `σ.ι`.
 
 The structure `Scale` bundles a choice of scale, ultrafilter and presentation
 of the quotient as just described; `ScaleExistence` asserts availability for
-every sequence and ultrafilter as in P4. The presentation is by the map
-`σ.valSeq` which on moderate sequences is a surjective ring hom with exactly
-the kernel in P4. Also bundled are data such as `σ.S` for the field of small
+every admissible sequence and ultrafilter. On moderate sequences `σ.valSeq`
+is a surjective ring homomorphism with the negligible sequences as kernel.
+The presentation also includes `σ.S` for the field of small
 parameters, precisely specified as part of this presentation.
 -/
 
@@ -51,7 +51,7 @@ def ScaleModerate (z : ℕ → ℂ) : Prop :=
 def ScaleNegligible (z : ℕ → ℂ) : Prop :=
   ∀ C : ℝ, 0 < C → ∀ᶠ n in ultra, ‖z n‖ < (2 : ℝ) ^ (-C * h n)
 
-/-- The small parameters of P4 are classes admitting light representatives:
+/-- Small parameters are classes admitting light representatives:
 values in some fixed number field, logarithmic heights O(h), on a large set.
 We use natural log in the height, giving the same O(h) as base two. -/
 def ScaleLight (z : ℕ → ℂ) : Prop :=
@@ -94,12 +94,12 @@ structure Scale where
   conj_spec {x} : ScaleModerate h ultra x →
     conj (valSeq x) = valSeq (fun n ↦ star (x n))
 
-  /-- Small parameters (P4 S). -/
+  /-- The field of small parameters. -/
   S : IntermediateField qbar ℂ
   S_spec (w : ℂ) :
     w ∈ S ↔ ∃ x, ScaleLight h ultra x ∧ ScaleModerate h ultra x ∧ valSeq x = w
 
-  /-- Allowing varying number fields (P4 S'). -/
+  /-- Small parameters allowing varying number fields. -/
   S' : IntermediateField qbar ℂ
   S'_spec (w : ℂ) :
     w ∈ S' ↔ ∃ x, ScaleLight' h ultra x ∧ ScaleModerate h ultra x ∧ valSeq x = w

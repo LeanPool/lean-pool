@@ -19,8 +19,7 @@ import Mathlib.Algebra.CharP.Invertible
 /-!
 # Divisibility under translation
 
-Here we prove `wit:stability` from §3.2 of “Witt jets, the abc conjecture, and
-uniform heights on marked curves”. The result is `Stability.translation`,
+We prove `wit:stability` from §3.2 of *The abc conjecture* as `Stability.translation`,
 over any coefficient ring of characteristic p, with a convenient
 specialization `stability` (see `Statement`).
 

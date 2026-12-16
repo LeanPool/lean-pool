@@ -16,7 +16,7 @@ public import LeanPool.BealConjecture.Transcendence.Shared.PolyAction.Defs
 /-!
 # Interface between geometry and gates
 
-As in the circuit argument of P4, transport of positional periods gives two
+Transport of positional periods gives two
 simultaneous types of identities: complex (at scale) and finite (torsion).
 Here we formulate just what is needed of those identities and their
 Galois covariance to implement column instruction gates. This variant

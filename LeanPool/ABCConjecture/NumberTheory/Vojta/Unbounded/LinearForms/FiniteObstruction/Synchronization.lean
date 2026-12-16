@@ -14,7 +14,7 @@ import LeanPool.ABCConjecture.Transport.EvenFibers
 # Synchronization
 
 Reduce connectivity to shuttle availability for the two individual
-stages. Use product lengths as in Main.
+stages, synchronizing their product lengths.
 -/
 
 @[expose] public section

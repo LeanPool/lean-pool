@@ -14,8 +14,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-!
 # Hermite move on a simple-root line
 
-Interface for `transport:hermite` in §7 of
-"Witt jets, the abc conjecture, and uniform heights on marked curves."
+The elementary-line interpolation interface in §7.2 of *The abc conjecture*.
 The masks are consecutive integer nodes repeated with a uniform multiplicity.
 Push them along the line by an arbitrary integer offset, at small leakage and
 controlled cost.

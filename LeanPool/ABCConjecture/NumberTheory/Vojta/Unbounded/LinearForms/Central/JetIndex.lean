@@ -13,8 +13,8 @@ import Mathlib.Data.Fin.Tuple.Sort
 /-!
 # Ordering a Taylor coefficient array
 
-Following Main §`moves`, index the columns (apart from the first) of the
-encoding's Taylor matrix by monomials of degree less than `s`. Assign to such a
+Index the columns after the first in the encoding's Taylor matrix by monomials
+of degree less than `s`. Assign to such a
 column its block number `s - degree`, leaving block zero for the very first
 column.
 -/

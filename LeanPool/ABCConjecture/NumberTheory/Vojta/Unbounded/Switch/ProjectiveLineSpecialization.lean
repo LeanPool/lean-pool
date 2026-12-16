@@ -13,7 +13,7 @@ public import Mathlib.Order.Filter.Cocardinal
 /-!
 # Specialization at a point of the projective line
 
-For switching logarithmic Jacobians (Main §"Interpolating logarithmic Jacobians"),
+For the interpolation of logarithmic Jacobians in `SwitchPrinciple`,
 we work over an ultraproduct-type field and present rational functions by their
 values (up to even cocountable equivalence). To specify behavior at a switch state
 or at infinity, we only need a presentation by a quotient in a local parameter;

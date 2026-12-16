@@ -16,9 +16,8 @@ import LeanPool.ABCConjecture.NumberTheory.Vojta.Geometry.ArithmeticJacobian.Ram
 /-!
 # Precision estimates for specializations
 
-As in Main proof of `lem:switch`, the local precision needed for a
-specialization of a rational function costs at most the total step cost
-plus heights and a constant (all at scale `O(H)`). A single specialization
+The local precision needed to specialize a rational function costs at
+most the total step cost plus heights and a constant, all at scale `O(H)`. A single specialization
 condition thus produces an affordable precision. We can then dominate any
 finite number of these precisions by a common one.
 

@@ -134,8 +134,8 @@ private lemma abv_tpow {U : X → 𝓞 K} {A : ℝ} (v : Place K)
   rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_nat_mul,
     ← Gauge.arch_const_mul, mul_left_comm (n : ℝ)]
 
-/-- Price transfer from many integral congruences (`lem:price-transfer`, specialized and with
-different constants). Among a sufficiently large set of primes there is one whose replacement
+/-- Price transfer from many integral congruences. Among a sufficiently large
+set of primes there is one whose replacement
 tensor retains nearly the entire price. As usual, `real` is assigned the dummy value zero on the
 zero tensor; in our use, all the relevant tensors are nonzero. -/
 public theorem transfer (P : ColdPrice K) (menu : HeightPrice.Menu P)

@@ -14,7 +14,7 @@ import LeanPool.ABCConjecture.Witt.AxisPowers
 /-!
 # Residuals after shared factors
 
-See “A common jet for all bases” in the main paper. In one frame write
+In one frame write
 `f` for the auxiliary Witt polynomial in those coordinates. At Witt
 arguments comprising products of powers of shared factors (with small
 discrepancies), it admits representatives with large powers of their base

@@ -13,8 +13,8 @@ public import LeanPool.ABCConjecture.NumberTheory.Vojta.Geometry.ArithmeticJacob
 
 /-! Interface for interpolation arguments.
 
-We derive a version of (JT), Main l.3167, for **generic sequences**, allowing a variable
-rate to address the requirement that the final locus be uniform in all cost exponents.
+The bounded-height field carries the tuple estimate (JT) for generic sequences.
+It allows a variable rate so the final locus is uniform in all cost exponents.
 For the rate hypothesis used with this interface see `NegligibleFieldCost` (Transfer.Statement).
 The main arithmetic inputs for (JT) are the joint radical bound and geometry-of-numbers
 covering estimate.

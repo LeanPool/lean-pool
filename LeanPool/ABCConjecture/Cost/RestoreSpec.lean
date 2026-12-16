@@ -14,7 +14,7 @@ public import LeanPool.ABCConjecture.Cost.FocusSpec
 # Price of one test's errors: statement
 
 This is the analogue of Lemma "Price of the decoding errors" in §12.1 of
-“Witt jets, the abc conjecture, and uniform heights on marked curves”.
+*The abc conjecture*.
 See `ABC.Cost.RestoreResult` for `testSpec (h : TailSpec) : TestSpec`.
 
 Compared to the manuscript:

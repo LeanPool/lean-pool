@@ -13,7 +13,6 @@ public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.Switch.Interpo
 /-!
 # Local interpolation principle: analytic part
 
-This is a version of Main Lemma "Local interpolation" (`lem:switch`).
 We work in the stage field (generic sequences of moderate height),
 where the formal logarithmic Jacobians are just field elements. A family
 need only interpolate the Jacobians in the precise sense stated below;

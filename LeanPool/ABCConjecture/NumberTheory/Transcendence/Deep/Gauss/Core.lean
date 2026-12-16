@@ -16,7 +16,7 @@ import Mathlib.Analysis.Normed.Ring.Lemmas
 /-!
 # Gauss fields: basics
 
-Tools for vertical estimates in sections V, N, R (paper 1).
+Tools for vertical estimates.
 
 * `OAI.NumberTheory.Transcendence.IsGauss`: a variable inside a normed field having
   the Gauss property over a smaller field.

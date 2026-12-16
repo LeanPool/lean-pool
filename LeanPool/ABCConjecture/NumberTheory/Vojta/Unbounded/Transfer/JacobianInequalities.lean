@@ -14,9 +14,8 @@ public import LeanPool.ABCConjecture.NumberTheory.Vojta.Geometry.Ultrafield.Basi
 /-!
 # Jacobian inequalities at high points
 
-Two milestones. The proofs use `RationalJac` as input to `RelativeJac`,
-and the latter for both A and B. Compare Main lines 3139 (Jacobian
-estimates on affine space) and 3920 (the passage through tuples).
+`RationalJac` bounds rational charts. It is the input to `RelativeJac`, whose
+relative Jacobian estimate is used in the higher abc argument.
 
 We present open-subset bounds via asymptotic evaluations of the
 function field at sequences of points. A fixed list of logarithmic

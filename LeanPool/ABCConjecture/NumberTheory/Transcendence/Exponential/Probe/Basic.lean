@@ -16,7 +16,7 @@ public import Mathlib.Data.Fintype.Option
 /-!
 # Displacement boards, phases and reads
 
-Fixed finite combinatorial data for the probes in the exponential argument (paper 4).
+Fixed finite combinatorial data for the probes in the exponential argument.
 Our proof has a nonlinear variant of the masking mechanism; see later modules.
 
 A slot consists of one A island followed by `ib` B islands. Displacements `T` and

@@ -16,9 +16,9 @@ import LeanPool.ABCConjecture.NumberTheory.Transcendence.Tensor.Dual.SplitPowerE
 # Hermite transport matrix with the shift written as a fraction
 
 For a shift `t = x / y`, use the Hermite matrix from WJ multiplied by
-`y^(m*ν)`. (As there, relative to Main we also have independent mixing
-of the columns at each node.) We define our matrix formally in terms of
-`x,y`, as the entries use basis polynomials which factor linearly:
+`y^(m*ν)`. The construction allows independent mixing of the columns at
+each node. We define the matrix in terms of `x,y` using basis polynomials
+that factor linearly:
 
   * For column `j` the WJ fundamental polynomial has a product with
     `ν` factors `X-node` at each node except the column's own node;

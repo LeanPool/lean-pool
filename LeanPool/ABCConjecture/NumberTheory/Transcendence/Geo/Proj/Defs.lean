@@ -14,7 +14,7 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 /-!
 # Projective space as a scheme: definitions
 
-Foundations used e.g. in reductions to smooth projective varieties for paper 1.
+Foundations for reductions to smooth projective varieties.
 
 * `PSpace`: projective space over ℤ, with structural map proper
 * `IsProjective`, `IsQuasiProjective`: strong versions, with global embedding

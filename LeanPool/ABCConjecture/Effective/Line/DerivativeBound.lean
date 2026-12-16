@@ -13,10 +13,9 @@ public import LeanPool.ABCConjecture.RingTheory.LogValuation.Basic
 /-!
 # From valued estimate to invariant derivative
 
-The output used for the span lemma (`lem:span` in the Effective abc paper).
-Uniform for large primes. The bound on derivative weight is P = p^(s−1)
-rather than ρD₀. We allow several Witt vectors, an arbitrary value group,
-and even support (nonzero elements of norm zero) for the valuation.
+The derivative estimate used in `Span.identity` is uniform for large primes.
+The bound on derivative weight is `p^(s−1)`. The estimate allows several Witt
+vectors, an arbitrary value group, and valuations with nonzero support.
 -/
 
 @[expose] public section

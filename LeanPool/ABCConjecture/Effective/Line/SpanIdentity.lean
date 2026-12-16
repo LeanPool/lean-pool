@@ -27,23 +27,19 @@ it by lexicographic extension to an infinitesimally larger scale.
 * `GenericSpan` says we can express a nonzero pure-base polynomial as a
   pure-base linear combination of nonempty products of generators.
   This is how we formulate that the products span 1 over the generic
-  base (Effective abc paper, `lem:span`). We do not pass to ratios
-  first: we use several Witt vectors and all their base variables,
-  and no semi-invariance. In particular this saves having to lift
-  generators from a slice. We also vary the generator parameters
-  and build the "products of nearly equal length" maneuver into
-  the statement (we can even make the lower length bound a power
-  of p). We don't bound degrees of base coefficients; as in the
-  paper this is a step toward a later specialization argument.
+  base. The identity uses all base variables of several Witt vectors,
+  so its generators are already defined over the base polynomial ring.
+  Products have nearly equal lengths with a power of `p` as lower bound.
+  The subsequent specialization step uses the identity without a bound on
+  the degrees of its base coefficients.
 * `ValuativeCriterion` proves this kind of result from a valuation condition:
   every valuation trivial on the base hits at least one generator
   at nonnegative log value. First this forces a polynomial relation
   among the generators with nonzero constant term: otherwise 0 in
   formal generator space gives an available center for a valuation
   negative on all generators (seed `LogValuation.exists_subring_with_center`).
-  We differ slightly from the paper (which works over the base
-  fraction field and uses a DVR). Then expand and pack by elementary
-  span inductions.
+  The argument works with polynomial relations and uses elementary span
+  inductions to pack the product lengths.
 * Here we verify the valuation condition. `at_scale` finds, for
   some derivative index of weight ≤ P := p^(s−1), that the log
   valuation on the invariant derivative plus t is nonnegative;

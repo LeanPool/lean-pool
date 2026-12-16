@@ -19,20 +19,16 @@ import LeanPool.ABCConjecture.NumberTheory.Transcendence.Geo.SA.EffBaseStep
 /-!
 # Algorithm computing the exceptional curves for four terms
 
-This module combines the algorithmic steps from the manuscript's
-`sec:algorithm`, culminating in a single computability theorem.
-Its geometric/arithmetic hypotheses are supplied in proving
-Theorem C. For the exact list, see `algorithm` below. In particular,
-those inputs include a **computable degree bound** from the proof, but
-not computability of any of the height constants.
+`algorithm` supplies the computability clause of the upstream
+`MinimalFourTermException` comparator. Its geometric and arithmetic inputs
+include a computable degree bound for the exceptional curves.
 
 ## Output
 
 Input a rational c > 1, numerator and denominator; output all
 exceptional-curve equations (normalized as explained in
 `Four.Plane.PlaneCurve`) and the one rational equation
-for their union. See `Computability` for codes. This conforms to the stronger
-computability proposition (`prop:compute`), in the affine chart
+for their union. See `CanCompute` for the encoding specification in the affine chart
 `[1:x:y:-1-x-y]`. Affine rather than homogeneous equations to
 keep the normalization and factoring simpler. The required locus
 is **off-boundary**, hence in this chart. Nothing is lost even as regards
@@ -45,7 +41,7 @@ to test for zero to find the actual total degree).
 Here is how to compute the output, given the degree-bound algorithm.
 Let n ≥ 1 be such that 1 + 1/n ≤ c and let d be the resulting
 bound. The verifier uses first-order conditions on unknown coefficients
-in Qbar as in the manuscript:
+over the algebraic closure of ℚ:
 
 * Eligibility of a polynomial: for a given m ≤ d and polynomial p of
   degree m, require `PlaneCurve p`.
@@ -54,21 +50,17 @@ in Qbar as in the manuscript:
   degree ≤ m suffice.
 * For each g ∈ {0,1} and r ≤ 4m with c(2g−2+r) ≤ m, apply
   `LowGenus.test g m r p` — the polynomial conditions (witnessing
-  a normalization of the right genus with exactly r marks) of
-  the manuscript.
+  a normalization of the right genus with exactly r marks).
   Require the disjunction of these tests as well; this completes
   the eligibility test on p (`criterion`).
 * A list is exhaustive and accurate iff every polynomial on the
   list has degree ≤ d and for each m ≤ d and polynomial p of
   degree m, eligibility is equivalent to p being on the list.
 
-As in the manuscript use ACF quantifier elimination. Whereas it
-projects to coefficients one by one to get univariate polynomials
-and finitely many candidates, we instead search all lists of polynomials
-over Qbar and check exhaustiveness and accuracy by quantifier elimination
-as above; termination by finiteness. Search only for lists without
-duplicates, and simultaneously for the rational polynomial (check
-it equals the product of those on the list).
+Enumerate lists of polynomials over the algebraic closure of ℚ. Use quantifier
+elimination for algebraically closed fields to check exhaustiveness and accuracy.
+Finiteness ensures termination. The search checks that the list is duplicate-free
+and that its product equals the proposed rational polynomial.
 
 All primitives above have ordinary algorithms:
 
