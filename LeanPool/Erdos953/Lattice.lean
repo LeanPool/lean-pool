@@ -16,7 +16,11 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 
-/-! # A multiscale lattice construction for integer-distance avoidance -/
+/-! # A multiscale lattice construction for integer-distance avoidance
+
+Lean Pool extracted the lattice construction from the upstream monolithic proof, narrowed its
+imports, and factored the energy and score estimates through one quadratic charge predicate.
+-/
 
 @[expose] public noncomputable section
 

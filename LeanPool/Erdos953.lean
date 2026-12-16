@@ -17,6 +17,9 @@ Status: verified
 Main declarations: `Erdos953.square_root_area_lower_bound`
 Tags: extremal geometry, distance avoidance, Lebesgue measure
 MSC: 52C10, 05B40
+
+Lean Pool adapted this file from the upstream monolithic proof by moving lattice, scaling, and
+thickening lemmas into separate modules and preserving the original endpoint here.
 -/
 
 @[expose] public noncomputable section

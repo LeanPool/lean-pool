@@ -15,7 +15,11 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! # Thickening separated configurations in the plane -/
+/-! # Thickening separated configurations in the plane
+
+Lean Pool extracted the measurable thickening argument from the upstream monolithic proof and
+replaced its blanket Mathlib import with the dependencies needed by this module.
+-/
 
 @[expose] public noncomputable section
 

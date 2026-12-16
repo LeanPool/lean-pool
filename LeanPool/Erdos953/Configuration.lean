@@ -12,7 +12,11 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 
-/-! # Scaling the lattice construction to arbitrary large radii -/
+/-! # Scaling the lattice construction to arbitrary large radii
+
+Lean Pool extracted the rescaling and finite configuration arguments from the upstream
+monolithic proof and adjusted their imports to use the standalone lattice module.
+-/
 
 @[expose] public noncomputable section
 
