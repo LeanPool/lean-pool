@@ -20,7 +20,10 @@ summary: A collection of general results in commutative algebra and neighbouring
   e₁, …, eₘ when 2 ≠ 0 in K, and the Vandermonde product ∏_{i<j} (Xᵢ − Xⱼ) itself is when 2 = 0
   in K. For R equal to ℤ, to ℤ/n with n ≥ 1, or to a field, R² is presented by its unimodular
   vectors, as the free abelian group on them modulo the relations [x + y] = [x] + [y] for every
-  basis (x, y) of R² is isomorphic to R² by [x] ↦ x.
+  basis (x, y) of R² is isomorphic to R² by [x] ↦ x. Over a semiring, two linear maps g and h
+  from a projective semimodule P with an additive commutative group structure to a semimodule X
+  with an additive commutative monoid structure admit an explicit four-shear automorphism of
+  P × P when they have equal ranges. Precomposing (g, 0) with this automorphism gives (h, 0).
 branch: commutative algebra
 entry_module: LeanPool.CommutativeAlgebraToolkit
 authors:
@@ -48,6 +51,7 @@ main_declarations:
 - Unimodular.ker_sum_int
 - Unimodular.ker_sum_zmod
 - Unimodular.ker_sum_field
+- LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq
 main_results:
 - declaration: Polynomial.intValuedBasis
   informal: The binomial polynomials X choose n, for n ≥ 0, form a basis over ℤ of the
@@ -113,6 +117,25 @@ main_results:
 - declaration: Unimodular.map_neg_of_add
   informal: Over any commutative ring, if φ(x + y) = φ(x) + φ(y) for every basis (x, y) of R²,
     then φ(−x) = −φ(x) for every unimodular x.
+- declaration: LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq
+  informal: Let R be a semiring, P a projective R-semimodule with an additive commutative
+    group structure, and X an R-semimodule with an additive commutative monoid structure.
+    If linear maps g and h from P to X have equal ranges, there are endomorphisms B and C
+    of P such that precomposing (g, 0) with the four block shears in prodShearSwap B C
+    gives (h, 0).
+  source_ref: Lemma 2.1 of Uniform presentation bounds characterize ordinary finite-presentation
+    effectivity on countable surjective ring towers gives the finite-free block calculation
+    (Hexagon contributor Floris Alderliefste, https://hexagonmath.org/2612.00979v1).
+    GrothendieckArchivesProofs extends the calculation to projective modules over commutative rings
+    in exists_equiv_of_range_eq. This version works over semirings with an additive group structure
+    on P and an additive commutative monoid structure on X. The supporting range equivalence
+    specializes TauCeti.exists_linearEquiv_comp_fst_eq_comp_snd_comp.
+- declaration: LinearMap.comp_fst_comp_prodShearSwap
+  informal: Over a semiring, let P have an additive commutative group structure and X be a
+    semimodule. For linear maps g and h from P to X and endomorphisms B and C of P with
+    g B = h and h C = g, the composite of the four shears carries (g ∘ pr₁) to (h ∘ pr₁).
+  source_ref: GrothendieckArchivesProofs comp_fourStep, adapting the four block operations in the
+    proof of Lemma 2.1.
 tags:
 - commutative-algebra
 - integer-valued-polynomials
@@ -126,3 +149,4 @@ msc:
 - 11C08
 - 13A50
 - 20F05
+- 13C10

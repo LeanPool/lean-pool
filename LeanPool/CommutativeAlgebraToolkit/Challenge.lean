@@ -12,6 +12,7 @@ public import LeanPool.CommutativeAlgebraToolkit.InjectiveIffDivisible
 public import LeanPool.CommutativeAlgebraToolkit.IsNoetherianRingIffFinitePresentation
 public import LeanPool.CommutativeAlgebraToolkit.IsSimpleModuleTrace
 public import LeanPool.CommutativeAlgebraToolkit.PolynomialIntegerValued
+public import LeanPool.CommutativeAlgebraToolkit.ProjectiveSameRange
 public import LeanPool.CommutativeAlgebraToolkit.UnimodularPresentation
 public import LeanPool.CommutativeAlgebraToolkit.VandermondeIrreducible
 meta import LeanPoolLinters.Challenge
@@ -155,4 +156,14 @@ public theorem problem_ker_sum_zmod :
 
 public theorem problem_ker_sum_field.{u_1} :
     ∀ (K : Type u_1) [Field K], (Unimodular.sum K).ker = Unimodular.relations K :=
+  sorry
+
+public theorem problem_exists_comp_fst_comp_prodShearSwap_eq_of_range_eq.{u_1, u_2, u_3} :
+    ∀ {R : Type u_1} {P : Type u_2} {X : Type u_3} [Semiring R] [AddCommGroup P]
+      [Module R P] [AddCommMonoid X] [Module R X]
+      [Module.Projective R P] {g h : P →ₗ[R] X},
+      LinearMap.range g = LinearMap.range h →
+        ∃ B C : P →ₗ[R] P,
+          (g ∘ₗ LinearMap.fst R P P) ∘ₗ (LinearEquiv.prodShearSwap B C).toLinearMap =
+            h ∘ₗ LinearMap.fst R P P :=
   sorry

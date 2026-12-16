@@ -4,11 +4,11 @@ Reservoir excludes packages that lack a root ``lake-manifest.json``,
 have a non-OSI license, are forks, or have fewer than two stars (see
 https://reservoir.lean-lang.org/inclusion-criteria). Several real,
 completed Lean formalisation projects fail one of those rules but are
-still worth tracking. We keep a hand-edited URL list and fetch their
+still worth tracking. A local URL list lets us fetch their
 metadata from the GitHub REST API at the same time we fetch the
 Reservoir manifest.
 
-The list lives at ``candidates/manual.txt`` — one GitHub URL per line,
+The default list is ``.candidate-discovery/manual.txt`` with one GitHub URL per line,
 ``#`` comments and blank lines allowed.
 """
 

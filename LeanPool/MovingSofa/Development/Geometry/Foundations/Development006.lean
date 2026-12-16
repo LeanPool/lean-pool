@@ -12,11 +12,8 @@ public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development00
 
 
 
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development002
 
 
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development003
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development001
 
 
 
@@ -24,13 +21,6 @@ public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development00
 
 public import Mathlib.Analysis.Convex.Exposed
 public import Mathlib.Analysis.Convex.Join
-public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
-public import Mathlib.MeasureTheory.Constructions.Polish.Basic
-public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.Order.IntermediateValue
 import LeanPool.MovingSofa.Development.Geometry.Foundations.CapArcBounds
 /-!
 # Moving sofa: related mathematical developments
@@ -566,6 +556,21 @@ theorem exists_motion_rotation (m : I → Point ≃ᵃⁱ[ℝ] Point)
   change m t (x + 0) = (m t).linearIsometryEquiv x + m t 0 at he
   simpa only [add_zero, hθ, rotationMap] using he
 
+private theorem continuous_rotation_linear {X : Type*} [TopologicalSpace X]
+    {angle : X → Real.Angle} (continuousAngle : Continuous angle) :
+    Continuous (fun x ↦
+      ((EuclideanGeometry.o.rotation (angle x)).toContinuousLinearMap : Point →L[ℝ] Point)) := by
+  have representation :
+      (fun x ↦
+        ((EuclideanGeometry.o.rotation (angle x)).toContinuousLinearMap : Point →L[ℝ] Point)) =
+        (fun x ↦ (angle x).cos • ContinuousLinearMap.id ℝ Point +
+          (angle x).sin • EuclideanGeometry.o.rightAngleRotation.toContinuousLinearMap) := by
+    funext x
+    exact ContinuousLinearMap.ext (EuclideanGeometry.o.rotation_apply (angle x))
+  rw [representation]
+  exact ((Real.Angle.continuous_cos.comp continuousAngle).smul continuous_const).add
+    ((Real.Angle.continuous_sin.comp continuousAngle).smul continuous_const)
+
 /-- Translation followed by a varying rotation depends continuously on both parameters. -/
 theorem continuous_vaddConst_trans_rotation :
     Continuous (fun q : Real.Angle × Point ↦ ((AffineIsometryEquiv.vaddConst ℝ q.2).trans
@@ -575,31 +580,11 @@ theorem continuous_vaddConst_trans_rotation :
   · intro p
     change Continuous (fun q : Real.Angle × Point ↦
       (EuclideanGeometry.o.rotation q.1) (p + q.2))
-    simp only [Orientation.rotation_apply]
-    exact ((Real.Angle.continuous_cos.comp continuous_fst).smul
-      (continuous_const.add continuous_snd)).add
-      ((Real.Angle.continuous_sin.comp continuous_fst).smul
-        (EuclideanGeometry.o.rightAngleRotation.continuous.comp
-          (continuous_const.add continuous_snd)))
-  · have heq : (fun q : Real.Angle × Point ↦
-        (((AffineIsometryEquiv.vaddConst ℝ q.2).trans
-        (EuclideanGeometry.o.rotation
-          q.1).toAffineIsometryEquiv)).toAffineIsometry.toContinuousAffineMap.contLinear) =
-        (fun q : Real.Angle × Point ↦
-          q.1.cos • ContinuousLinearMap.id ℝ Point +
-          q.1.sin • EuclideanGeometry.o.rightAngleRotation.toContinuousLinearMap) := by
-      funext q
-      apply ContinuousLinearMap.ext
-      intro p
-      change (EuclideanGeometry.o.rotation q.1) p = _
-      exact EuclideanGeometry.o.rotation_apply q.1 p
-    change Continuous (fun q : Real.Angle × Point ↦
-      (((AffineIsometryEquiv.vaddConst ℝ q.2).trans
-        (EuclideanGeometry.o.rotation
-          q.1).toAffineIsometryEquiv)).toAffineIsometry.toContinuousAffineMap.contLinear)
-    rw [heq]
-    exact ((Real.Angle.continuous_cos.comp continuous_fst).smul continuous_const).add
-      ((Real.Angle.continuous_sin.comp continuous_fst).smul continuous_const)
+    exact (continuous_rotation_linear continuous_fst).clm_apply
+      (continuous_const.add continuous_snd)
+  · change Continuous (fun q : Real.Angle × Point ↦
+      ((EuclideanGeometry.o.rotation q.1).toContinuousLinearMap : Point →L[ℝ] Point))
+    exact continuous_rotation_linear continuous_fst
 
 /-- A continuously varying rotation about the origin followed by a continuously varying
 translation is a continuous family of rigid motions. -/
@@ -611,27 +596,10 @@ theorem continuous_rotation_trans_vaddConst {X : Type*} [TopologicalSpace X]
   apply ContinuousAffineMap.continuous_rng
   · intro p
     change Continuous (fun x ↦ (EuclideanGeometry.o.rotation (θ x)) p + c x)
-    simp only [Orientation.rotation_apply]
-    exact (((Real.Angle.continuous_cos.comp hθ).smul continuous_const).add
-      ((Real.Angle.continuous_sin.comp hθ).smul continuous_const)).add hc
-  · have heq : (fun x ↦
-        ((EuclideanGeometry.o.rotation (θ x)).toAffineIsometryEquiv.trans
-          (AffineIsometryEquiv.vaddConst ℝ
-            (c x))).toAffineIsometry.toContinuousAffineMap.contLinear) =
-        (fun x ↦ (θ x).cos • ContinuousLinearMap.id ℝ Point +
-            (θ x).sin • EuclideanGeometry.o.rightAngleRotation.toContinuousLinearMap) := by
-      funext x
-      apply ContinuousLinearMap.ext
-      intro p
-      change (EuclideanGeometry.o.rotation (θ x)) p = _
-      exact EuclideanGeometry.o.rotation_apply (θ x) p
-    change Continuous (fun x ↦
-      ((EuclideanGeometry.o.rotation (θ x)).toAffineIsometryEquiv.trans
-        (AffineIsometryEquiv.vaddConst ℝ
-          (c x))).toAffineIsometry.toContinuousAffineMap.contLinear)
-    rw [heq]
-    exact ((Real.Angle.continuous_cos.comp hθ).smul continuous_const).add
-      ((Real.Angle.continuous_sin.comp hθ).smul continuous_const)
+    exact ((continuous_rotation_linear hθ).clm_apply continuous_const).add hc
+  · change Continuous (fun x ↦
+      ((EuclideanGeometry.o.rotation (θ x)).toContinuousLinearMap : Point →L[ℝ] Point))
+    exact continuous_rotation_linear hθ
 
 /-- Planar area is invariant under rotation about the origin, with no measurability
 hypothesis on the set. -/
@@ -776,29 +744,26 @@ theorem rotationCalculation_convex (d : ℝ) (hd : 1 ≤ d) :
       (fun t ↦ Real.cos t ^ 2) := by
   let D := Set.Icc (Real.pi / 4) (Real.pi / 2)
   have hsin (t : ℝ) (ht : t ∈ D) : Real.sin t ≠ 0 := by
-    have hpi : 0 < Real.pi := Real.pi_pos
-    have ht0 : 0 < t := lt_of_lt_of_le (by positivity : 0 < Real.pi / 4) ht.1
-    have htpi : t < Real.pi := lt_of_le_of_lt ht.2 (by linarith)
+    have ht0 : 0 < t := lt_of_lt_of_le (div_pos Real.pi_pos (by norm_num)) ht.1
+    have htpi : t < Real.pi := lt_of_le_of_lt ht.2 (half_lt_self Real.pi_pos)
     exact (Real.sin_pos_of_pos_of_lt_pi ht0 htpi).ne'
+  have hcircle (t : ℝ) : -(Real.sin t * Real.sin t) - Real.cos t * Real.cos t = -1 := by
+    nlinarith only [Real.sin_sq_add_cos_sq t]
   have hfirst (t : ℝ) (ht : t ∈ D) : HasDerivAt
       (fun s ↦ (1 - d * (Real.cos s / Real.sin s)) ^ 2)
       (2 * d * (1 - d * (Real.cos t / Real.sin t)) / Real.sin t ^ 2) t := by
-    have htrig : -(Real.sin t * Real.sin t) - Real.cos t * Real.cos t = -1 := by
-      nlinarith [Real.sin_sq_add_cos_sq t]
     convert (((hasDerivAt_const t 1).sub
       ((hasDerivAt_const t d).mul ((Real.hasDerivAt_cos t).div
         (Real.hasDerivAt_sin t) (hsin t ht)))).pow 2) using 1
     simp only [Pi.mul_apply, Pi.sub_apply, Pi.div_apply]
     norm_num
-    simp only [htrig]
+    simp only [hcircle t]
     field_simp [hsin t ht]
   have hsecond (t : ℝ) (ht : t ∈ D) : HasDerivAt
       (fun s ↦ 2 * d * (1 - d * (Real.cos s / Real.sin s)) / Real.sin s ^ 2)
       (2 * d / Real.sin t ^ 4 *
         (d + 2 * d * Real.cos t ^ 2 - 2 * Real.sin t * Real.cos t)) t := by
     have hs := hsin t ht
-    have htrig : -(Real.sin t * Real.sin t) - Real.cos t * Real.cos t = -1 := by
-      nlinarith [Real.sin_sq_add_cos_sq t]
     convert (((hasDerivAt_const t (2 * d)).mul
       ((hasDerivAt_const t 1).sub
         ((hasDerivAt_const t d).mul ((Real.hasDerivAt_cos t).div
@@ -806,7 +771,7 @@ theorem rotationCalculation_convex (d : ℝ) (hd : 1 ≤ d) :
       ((Real.hasDerivAt_sin t).pow 2) (pow_ne_zero 2 hs)) using 1
     simp only [Pi.mul_apply, Pi.sub_apply, Pi.div_apply, Pi.pow_apply]
     norm_num
-    simp only [htrig]
+    simp only [hcircle t]
     field_simp [hs]
     ring
   constructor
@@ -814,21 +779,24 @@ theorem rotationCalculation_convex (d : ℝ) (hd : 1 ≤ d) :
       (f' := fun t ↦ 2 * d * (1 - d * (Real.cos t / Real.sin t)) / Real.sin t ^ 2)
       (f'' := fun t ↦ 2 * d / Real.sin t ^ 4 *
         (d + 2 * d * Real.cos t ^ 2 - 2 * Real.sin t * Real.cos t)) (convex_Icc _ _)
-    · fun_prop
+    · exact (continuousOn_const.sub (continuousOn_const.mul
+        (Real.continuous_cos.continuousOn.div Real.continuous_sin.continuousOn hsin))).pow 2
     · intro t ht
       exact (hfirst t (interior_subset ht)).hasDerivWithinAt
     · intro t ht
       exact (hsecond t (interior_subset ht)).hasDerivWithinAt
     · intro t ht
       have hc : 2 * Real.sin t * Real.cos t ≤ 1 := by
-        nlinarith [sq_nonneg (Real.sin t - Real.cos t), Real.sin_sq_add_cos_sq t]
+        nlinarith only [sq_nonneg (Real.sin t - Real.cos t), Real.sin_sq_add_cos_sq t]
       have : 0 ≤ d + 2 * d * Real.cos t ^ 2 - 2 * Real.sin t * Real.cos t := by
-        nlinarith [sq_nonneg (Real.cos t)]
+        have hd0 : 0 ≤ d := zero_le_one.trans hd
+        have hprod := mul_nonneg hd0 (sq_nonneg (Real.cos t))
+        nlinarith only [hd, hc, hprod]
       positivity
   · apply convexOn_of_hasDerivWithinAt2_nonneg
       (f' := fun t ↦ -2 * Real.sin t * Real.cos t)
       (f'' := fun t ↦ -2 * Real.cos (2 * t)) (convex_Icc _ _)
-    · fun_prop
+    · exact (Real.continuous_cos.pow 2).continuousOn
     · intro t ht
       convert ((Real.hasDerivAt_cos t).mul (Real.hasDerivAt_cos t)).hasDerivWithinAt using 1 <;>
         first | funext s; simp [Pi.mul_apply]; ring | ring
@@ -951,10 +919,8 @@ private theorem rotationCalculation_sin_bound (ω : RotationCalculationAngle) :
         constructor <;> linarith [ω.property.1, ω.property.2, Real.pi_pos]) ω.property.1
     rw [Real.sin_arccos] at hs
     norm_num at hs
-    have hsqrt := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 96)
-    have hp := Real.sqrt_nonneg 96
-    have : 44 / 5 < Real.sqrt 96 := by nlinarith only [hsqrt, hp]
-    nlinarith only [hs, this]
+    have hroot : 44 / 5 < Real.sqrt 96 := Real.lt_sqrt_of_sq_lt (by norm_num)
+    linarith only [hs, hroot]
   · have hs := hsinmono
       (show Real.arctan (11 / 5 : ℝ) ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) by
         constructor <;> linarith [Real.pi_pos])
@@ -962,11 +928,10 @@ private theorem rotationCalculation_sin_bound (ω : RotationCalculationAngle) :
         constructor <;> linarith [ω.property.1, ω.property.2, Real.pi_pos]) (le_of_not_gt h)
     rw [Real.sin_arctan] at hs
     norm_num at hs
-    have hsqrt := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 146)
-    have hp : 0 < Real.sqrt 146 := by positivity
-    have hupper : Real.sqrt 146 < 121 / 10 := by nlinarith only [hsqrt, hp]
-    have hbase : 10 / 11 < 11 / Real.sqrt 146 := (lt_div_iff₀ hp).2 (by nlinarith only [hupper])
-    nlinarith only [hs, hbase]
+    have hp : 0 < Real.sqrt 146 := Real.sqrt_pos.2 (by norm_num)
+    have hupper : Real.sqrt 146 < 121 / 10 := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
+    have hbase : 10 / 11 < 11 / Real.sqrt 146 := (lt_div_iff₀ hp).2 (by linarith only [hupper])
+    linarith only [hs, hbase]
 
 private theorem rotationCalculation_g_bound (ω : RotationCalculationAngle)
     (d : Set.Icc (rotationCalculationMinimum ω) (Real.tan ω.val))
@@ -1543,6 +1508,14 @@ private theorem exists_lineMap_fan_boundary (x y u v : Point)
       linarith only [hmul]
     exact ⟨s, hs, hsu, hsv.ge, Or.inr hsv⟩
 
+private theorem coordinate_lt_of_support_bound {cosine sine coordinate bound support : ℝ}
+    (positive : 0 < cosine) (sineBound : sine < 1)
+    (coordinateBound : cosine * coordinate < support - 1)
+    (supportBound : support ≤ cosine * bound + sine) :
+    coordinate < bound := by
+  apply (mul_lt_mul_iff_left₀ positive).mp
+  linarith only [coordinateBound, supportBound, sineBound]
+
 private theorem cap_fan_boundary_mem {ω : ℝ} (K : CapSpace ω)
     (t : ℝ) (ht : t ∈ Set.Ioo 0 ω) (p : Point)
     (hpy : 0 ≤ inner ℝ p (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)))
@@ -1554,7 +1527,13 @@ private theorem cap_fan_boundary_mem {ω : ℝ} (K : CapSpace ω)
     (hptv : inner ℝ p (tangentVector (t : Real.Angle)) <
       supportValue K.val ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1) :
     p ∈ (K.val : Set Point) := by
-  obtain ⟨hsint, hcost, hsinδ, hcosδ⟩ := sin_cos_pos_of_mem_cap_angles K.property.2.1 ht
+  obtain ⟨hsint, hcost, _, hcosδ⟩ := sin_cos_pos_of_mem_cap_angles K.property.2.1 ht
+  have htp : t < Real.pi / 2 := ht.2.trans_le K.property.2.1
+  have hsint_lt : Real.sin t < 1 := by
+    rw [← Real.sin_pi_div_two]
+    exact Real.sin_lt_sin_of_lt_of_le_pi_div_two
+      ((neg_nonpos.mpr Real.pi_div_two_pos.le).trans ht.1.le) le_rfl htp
+  have hbounds := K.supportValue_upper_bounds ht
   by_cases hωeq : ω = Real.pi / 2
   · have hpy0 : p 1 = 0 := by
       rcases hpboundary with hpy0 | hpω0
@@ -1570,16 +1549,13 @@ private theorem cap_fan_boundary_mem {ω : ℝ} (K : CapSpace ω)
       fin_cases i <;> simp [l, normalVector, frame]
     have hright : r • normalVector (0 : Real.Angle) ∈ (K.val : Set Point) := by
       exact supportValue_zero_smul_normalVector_mem K
-    have hbounds := K.supportValue_upper_bounds ht
-    have hsint_lt : Real.sin t < 1 := by
-      nlinarith only [Real.sin_sq_add_cos_sq t, sq_pos_of_pos hcost]
     have hcost_lt : Real.cos t < 1 := by
-      nlinarith only [Real.sin_sq_add_cos_sq t, sq_pos_of_pos hsint]
+      rw [← Real.cos_zero]
+      exact Real.cos_lt_cos_of_nonneg_of_le_pi_div_two le_rfl htp.le ht.1
     have hpr : p 0 ≤ r := by
-      have hpt' := hpt
-      simp [normalVector, frame, PiLp.inner_apply, hpy0] at hpt'
-      dsimp [r]
-      nlinarith only [hbounds, hsint_lt, hpt', hcost, hbounds.1]
+      have hpt' : Real.cos t * p 0 < supportValue K.val (t : Real.Angle) - 1 := by
+        simpa [normalVector, frame, PiLp.inner_apply, hpy0] using hpt
+      exact (coordinate_lt_of_support_bound hcost hsint_lt hpt' hbounds.1).le
     have hangle : ((ω + Real.pi / 2 : ℝ) : Real.Angle) =
         (Real.pi : Real.Angle) := by
       congr 1
@@ -1625,7 +1601,6 @@ private theorem cap_fan_boundary_mem {ω : ℝ} (K : CapSpace ω)
     exact smul_mem_of_mem_of_le_of_le hleft hright hlp hpr
   · have hωlt : ω < Real.pi / 2 := K.property.2.1.lt_of_ne hωeq
     have hzero := zero_mem_cap_of_lt K hωlt
-    have hbounds := K.supportValue_upper_bounds ht
     have hcosω : 0 < Real.cos ω := Real.cos_pos_of_mem_Ioo
       ⟨by linarith only [hωlt, K.property.1, Real.pi_pos], hωlt⟩
     rcases hpboundary with hpy0 | hpω0
@@ -1637,12 +1612,10 @@ private theorem cap_fan_boundary_mem {ω : ℝ} (K : CapSpace ω)
         by_contra hneg
         have := mul_neg_of_pos_of_neg hcosω (lt_of_not_ge hneg)
         linarith only [hpω', this]
-      have hsint_lt : Real.sin t < 1 := by
-        nlinarith only [hcost, hsint, Real.sin_sq_add_cos_sq t, sq_pos_of_pos hcost]
       have hpxr : p 0 ≤ supportValue K.val (0 : Real.Angle) := by
-        have hpt' := hpt
-        simp [normalVector, frame, PiLp.inner_apply, hpy0'] at hpt'
-        nlinarith only [hbounds, hsint_lt, hpt', hcost, hbounds.1]
+        have hpt' : Real.cos t * p 0 < supportValue K.val (t : Real.Angle) - 1 := by
+          simpa [normalVector, frame, PiLp.inner_apply, hpy0'] using hpt
+        exact (coordinate_lt_of_support_bound hcost hsint_lt hpt' hbounds.1).le
       have hpEq : p = p 0 • normalVector (0 : Real.Angle) := by
         ext i
         fin_cases i <;> simp [normalVector, frame, hpy0']
@@ -1665,7 +1638,10 @@ private theorem cap_fan_boundary_mem {ω : ℝ} (K : CapSpace ω)
         have := mul_neg_of_neg_of_pos (lt_of_not_ge hneg) hcosω
         linarith only [hpy', this]
       have hsinδ_lt : Real.sin (ω - t) < 1 := by
-        nlinarith only [Real.sin_sq_add_cos_sq (ω - t), sq_pos_of_pos hcosδ]
+        rw [← Real.sin_pi_div_two]
+        exact Real.sin_lt_sin_of_lt_of_le_pi_div_two
+          ((neg_nonpos.mpr Real.pi_div_two_pos.le).trans (sub_nonneg.mpr ht.2.le))
+          le_rfl ((sub_lt_self ω ht.1).trans hωlt)
       have htv : inner ℝ (tangentVector (ω : Real.Angle))
           (tangentVector (t : Real.Angle)) = Real.cos (ω - t) := by
         simp [tangentVector, frame, PiLp.inner_apply, Real.cos_sub]
@@ -1673,8 +1649,9 @@ private theorem cap_fan_boundary_mem {ω : ℝ} (K : CapSpace ω)
       have hμL : μ ≤ supportValue K.val
           ((ω + Real.pi / 2 : ℝ) : Real.Angle) := by
         have hptv' := hptv
-        rw [← hpEq, real_inner_smul_left, htv] at hptv'
-        nlinarith only [hbounds, hsinδ_lt, hptv', hcosδ, hbounds.2]
+        rw [← hpEq, real_inner_smul_left, htv, mul_comm μ] at hptv'
+        exact (coordinate_lt_of_support_bound hcosδ hsinδ_lt hptv'
+          (hbounds.2.trans_eq (add_comm _ _))).le
       rw [← hpEq]
       exact K.val.convex.smul_mem_of_nonneg_of_le hzero
         (supportValue_add_pi_div_two_smul_tangentVector_mem_of_lt K hωlt) hμ0 hμL
@@ -1877,10 +1854,18 @@ private theorem clippedArea_bound_low {u t : ℝ}
     (ht : 39 / 20 < t) (ht' : t ≤ 11 / 5) (hu : u < 121 / 50) :
     u - (t - 5 / 4) ^ 2 / t < 11 / 5 := by
   have ht0 : 0 < t := by linarith only [ht]
-  have hsq : 49 / 100 < (t - 5 / 4) ^ 2 := by nlinarith only [ht]
+  have hshift : (7 / 10 : ℝ) < t - 5 / 4 := by linarith only [ht]
+  have hsq : 49 / 100 < (t - 5 / 4) ^ 2 := by
+    have h := (sq_lt_sq₀ (by norm_num : (0 : ℝ) ≤ 7 / 10)
+      ((by norm_num : (0 : ℝ) ≤ 7 / 10).trans hshift.le)).mpr hshift
+    norm_num at h
+    exact h
   have hquot : 49 / 220 < (t - 5 / 4) ^ 2 / t := by
     apply (lt_div_iff₀ ht0).2
-    nlinarith only [ht', hsq]
+    have hmul : (49 / 220 : ℝ) * t ≤ (49 / 220 : ℝ) * (11 / 5) :=
+      mul_le_mul_of_nonneg_left ht' (by norm_num)
+    norm_num at hmul
+    exact hmul.trans_lt hsq
   linarith only [hu, hquot]
 
 private theorem clippedArea_bound {C S : ℝ} (hC : 0 < C) (hS : 0 < S)
@@ -1896,10 +1881,17 @@ private theorem clippedArea_bound {C S : ℝ} (hC : 0 < C) (hS : 0 < S)
     have hu : 11 / 5 ≤ 1 / C := by
       apply (le_div_iff₀ hC).2
       linarith only [hC']
-    have hlo : 39 / 20 < S / C := by nlinarith only [hC', hid, hu, hC, ht]
+    have hlo : 39 / 20 < S / C := by
+      apply (sq_lt_sq₀ (by norm_num : (0 : ℝ) ≤ 39 / 20) ht.le).mp
+      have lowerSquare : (11 / 5 : ℝ) ^ 2 ≤ (1 / C) ^ 2 :=
+        pow_le_pow_left₀ (by norm_num) hu 2
+      linarith only [hid, lowerSquare]
     have hhi : 1 / C < 121 / 50 := by
-      have hu0 : 0 < 1 / C := by positivity
-      nlinarith only [hC', hid, hC, h, ht, hu]
+      apply (sq_lt_sq₀ (div_nonneg zero_le_one hC.le)
+        (by norm_num : (0 : ℝ) ≤ 121 / 50)).mp
+      have upperSquare : (S / C) ^ 2 < (11 / 5 : ℝ) ^ 2 :=
+        (sq_lt_sq₀ ht.le (by norm_num)).mpr h
+      linarith only [hid, upperSquare]
     have hb := clippedArea_bound_low hlo h.le hhi
     convert hb using 1
     field_simp
@@ -2739,8 +2731,10 @@ private theorem niche_coordinate_bounds {c s l r x y : ℝ}
   have hxhi : x < r := by nlinarith only [hx, hs1, hs, hy, hc, mul_nonneg hs.le hy]
   have h₁ := mul_lt_mul_of_pos_left hx hs
   have h₂ := mul_lt_mul_of_pos_left hz hc
+  have hcircleY : s ^ 2 * y + c ^ 2 * y = y := by
+    rw [← add_mul, hcircle, one_mul]
   have hcomb : y < s * c * (r - l) + 1 - s - c := by
-    nlinarith only [hcircle, h₁, h₂, hy, show s ^ 2 * y + c ^ 2 * y = y by nlinarith [hcircle]]
+    linarith only [h₁, h₂, hcircleY, hcircle]
   refine ⟨hxlo, hxhi, hcomb.trans_le ?_⟩
   have := mul_le_mul_of_nonneg_right hsc (sub_nonneg.mpr hlr)
   linarith only [hsum, this]
@@ -2927,19 +2921,9 @@ theorem polygonNiche_subset_capNiche (Θ : AngleSet) (K : CapSpace Θ.angle) :
 
 private theorem isBounded_coordinate_rectangle (l r h : ℝ) :
     Bornology.IsBounded {p : Point | l < p 0 ∧ p 0 < r ∧ 0 ≤ p 1 ∧ p 1 < h} := by
-  apply isBounded_iff_forall_norm_le.mpr
-  refine ⟨|l| + |r| + |h|, ?_⟩
+  apply (EuclideanSpace.isBounded_coordinate_rectangle l r 0 h).subset
   rintro p ⟨hl, hr, hy, hh⟩
-  have hx : |p 0| ≤ |l| + |r| := abs_le.mpr ⟨by
-    have := neg_abs_le l
-    linarith only [abs_nonneg r, hl, this], by linarith only [le_abs_self r, abs_nonneg l, hr]⟩
-  have hy' : |p 1| ≤ |h| := by rw [abs_of_nonneg hy]; exact hh.le.trans (le_abs_self h)
-  have hx2 := sq_le_sq₀ (abs_nonneg (p 0)) (by positivity : 0 ≤ |l| + |r|) |>.mpr hx
-  have hy2 := sq_le_sq₀ (abs_nonneg (p 1)) (abs_nonneg h) |>.mpr hy'
-  have hn := EuclideanSpace.norm_sq_eq p
-  simp only [Fin.sum_univ_two, Real.norm_eq_abs, sq_abs] at hn hx2 hy2
-  nlinarith [mul_nonneg (by positivity : 0 ≤ |l| + |r|) (abs_nonneg h), norm_nonneg p,
-    abs_nonneg l, abs_nonneg r, abs_nonneg h, sq_abs h]
+  exact ⟨hl.le, hr.le, hy, hh.le⟩
 
 private theorem isClosed_capFan (ω : ℝ) : IsClosed (capFan ω) := by
   apply IsClosed.inter

@@ -5,7 +5,12 @@ summary: 'Formalizes the finite-N Kuramoto model of coupled phase oscillators: t
   and local Lipschitz continuity of the vector field with ODE existence and uniqueness,
   Lyapunov descent along trajectories, pairwise and semicircle contraction estimates,
   Hebbian phase/weight dynamics, and full convergence to synchrony under all-to-all
-  coupling from initial phases in an open semicircle.'
+  coupling from initial phases in an open semicircle. The discrete model has
+  diameter convergence under a step bound for positive off-diagonal couplings
+  and initial phase diameter below π. For two unit-coupled nodes, the positive
+  Euler step and positive coupling strength have product at most one half. In
+  detuned dynamics, local memory admits zero-diameter locked states even when
+  natural frequencies differ.'
 branch: dynamical systems
 entry_module: LeanPool.Kuramoto
 authors:
@@ -22,6 +27,8 @@ provenance: AI
 main_declarations:
 - kuramotoR_norm_le_one
 - weighted_lyapunov_descent
+- Kuramoto.two_node_flow_tendsto_zero
+- Kuramoto.memory_separation
 main_results:
 - declaration: kuramotoR_norm_le_one
   informal: The Kuramoto order parameter has norm at most one for any phase configuration.
@@ -33,6 +40,17 @@ main_results:
   informal: Under all-to-all coupling with positive strength and initial phases in
     an open semicircle, the order parameter norm tends to one, i.e. the oscillators
     synchronize.
+- declaration: Kuramoto.two_node_flow_tendsto_zero
+  informal: For two oscillators with unit coupling weights and initial real phase
+    diameter below π, the diameter tends to zero if the Euler step and coupling
+    strength are both positive and their product is at most one half.
+- declaration: Kuramoto.memory_separation
+  informal: Assume unequal natural frequencies, a nonzero Euler step, a nonzero
+    memory gain, positive coupling strength, a positive off-diagonal weight floor, and
+    a positive upper bound on the off-diagonal row sums. Without memory, locked
+    phases have a positive lower bound on their diameter. With memory, a
+    zero-diameter locked state exists, and every locked state whose real phase
+    diameter is below π has zero diameter.
 tags:
 - dynamical-systems
 - synchronization

@@ -18,6 +18,7 @@ martingales) but not the sub-gamma / Freedman version. Built on the sub-gamma MG
 of `Contrib.BennettBernstein`, with kernel-level tower additivity of the variance factors.
 
 * `Contrib.Freedman.subgamma_bernstein_tail` — the Freedman/Bernstein upper tail.
+* The maximal and anytime forms control a crossing at some prefix, with no horizon factor.
 * `Contrib.Freedman.Kernel.HasSubgammaMGF` (+ `add_compProd`, `add_of_indep`) — kernel-valued
   sub-gamma MGF with tower additivity.
 * `Contrib.Freedman.MeasureSubgammaMGF`, `Contrib.Freedman.HasCondSubgammaMGF` — the measure- and
@@ -362,5 +363,153 @@ theorem subgamma_bernstein_tail [IsZeroOrProbabilityMeasure μ]
   exact hsum.integrable_exp_mul _
 
 end Martingale
+
+/-!
+## Crossing probabilities
+
+Stop the increments after the first crossing. The choice to include an increment
+is measurable before it is observed, so the conditional bound still holds.
+The resulting terminal sum witnesses every crossing of the original path.
+
+The maximal and anytime extensions were formalized with Codex (OpenAI GPT-6).
+-/
+
+variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} [StandardBorelSpace Ω]
+  {μ : Measure Ω} {hm : m ≤ mΩ} {X : Ω → ℝ} {v c : ℝ≥0}
+
+private lemma ae_mem_iff_of_condExpKernel [IsFiniteMeasure μ] {s : Set Ω} (hs : MeasurableSet[m] s)
+    (hm : m ≤ mΩ) :
+    ∀ᵐ ω ∂μ.trim hm, ∀ᵐ z ∂condExpKernel μ m ω, ω ∈ s ↔ z ∈ s := by
+  apply Measure.ae_ae_of_ae_compProd (p := fun p ↦ p.1 ∈ s ↔ p.2 ∈ s)
+  rw [compProd_trim_condExpKernel hm]
+  let : MeasurableSpace (Ω × Ω) := m.prod mΩ
+  have hdiag : Measurable (Function.diag : Ω → Ω × Ω) :=
+    (measurable_id'' hm).prodMk measurable_id
+  have hfst := (@measurable_fst Ω Ω m mΩ) hs
+  have hsnd := (@measurable_snd Ω Ω m mΩ) (hm s hs)
+  exact (ae_map_iff hdiag.aemeasurable (hfst.iff hsnd)).2 <|
+    Filter.Eventually.of_forall fun _ ↦ Iff.rfl
+
+/-- A predictable decision to skip an increment preserves its variance budget. -/
+lemma HasCondSubgammaMGF.indicator [IsFiniteMeasure μ] (h : HasCondSubgammaMGF m hm X v c μ)
+    {s : Set Ω} (hs : MeasurableSet[m] s) :
+    HasCondSubgammaMGF m hm (s.indicator X) v c μ := by
+  constructor
+  · intro t
+    rw [condExpKernel_comp_trim hm]
+    have hs' : MeasurableSet s := hm s hs
+    classical
+    refine (Integrable.piecewise hs'.nullMeasurableSet (h.integrable_exp_mul t).integrableOn
+      (integrable_const (1 : ℝ)).integrableOn).congr ?_
+    filter_upwards with ω
+    by_cases hω : ω ∈ s <;> simp [Set.piecewise, hω]
+  · filter_upwards [Kernel.HasSubgammaMGF.mgf_le h, ae_mem_iff_of_condExpKernel (μ := μ) hs hm]
+      with ω hmgf hmem
+    intro t ht htc
+    by_cases hω : ω ∈ s
+    · have hEq : s.indicator X =ᵐ[condExpKernel μ m ω] X := by
+        filter_upwards [hmem] with z hz
+        exact Set.indicator_of_mem (hz.mp hω) _
+      rw [mgf_congr hEq]
+      exact hmgf t ht htc
+    · have hEq : s.indicator X =ᵐ[condExpKernel μ m ω] 0 := by
+        filter_upwards [hmem] with z hz
+        exact Set.indicator_of_notMem (mt hz.mpr hω) _
+      rw [mgf_congr hEq, mgf_zero_fun, probReal_univ]
+      exact Real.one_le_exp (div_nonneg (by positivity)
+        (mul_nonneg (by norm_num) (sub_nonneg.mpr htc.le)))
+
+variable {Y : ℕ → Ω → ℝ} {V : ℕ → ℝ≥0} {ℱ : Filtration ℕ mΩ}
+
+/-- The paths that have not reached the threshold before increment `i`. -/
+private def below (Y : ℕ → Ω → ℝ) (ε : ℝ) (i : ℕ) : Set Ω :=
+  {ω | ∀ k < i, ∑ j ∈ Finset.range (k + 1), Y j ω < ε}
+
+omit [StandardBorelSpace Ω] in
+private lemma below_measurable (ha : StronglyAdapted ℱ Y) (ε : ℝ) (i : ℕ) :
+    MeasurableSet[ℱ i] (below Y ε (i + 1)) := by
+  have he : below Y ε (i + 1) =
+      ⋂ k : ℕ, ⋂ (_ : k < i + 1), {ω | ∑ j ∈ Finset.range (k + 1), Y j ω < ε} := by
+    ext ω
+    simp [below]
+  rw [he]
+  refine MeasurableSet.iInter fun k ↦ MeasurableSet.iInter fun hk ↦ ?_
+  refine measurableSet_lt (Finset.measurable_fun_sum _ fun j hj ↦ ?_) measurable_const
+  exact ((ha j).mono (ℱ.mono (by simp only [Finset.mem_range] at hj; omega))).measurable
+
+private lemma first_crossing {n : ℕ} {ε : ℝ} :
+    {ω | ∃ k < n, ε ≤ ∑ j ∈ Finset.range (k + 1), Y j ω} ⊆
+      {ω | ε ≤ ∑ j ∈ Finset.range n, (below Y ε j).indicator (Y j) ω} := by
+  classical
+  rintro ω ⟨i, hi, hε⟩
+  have hex : ∃ k, ε ≤ ∑ j ∈ Finset.range (k + 1), Y j ω := ⟨i, hε⟩
+  let k := Nat.find hex
+  have hk : k < n := lt_of_le_of_lt (Nat.find_min' hex hε) hi
+  have hcross : ε ≤ ∑ j ∈ Finset.range (k + 1), Y j ω := Nat.find_spec hex
+  change ε ≤ ∑ j ∈ Finset.range n, (below Y ε j).indicator (Y j) ω
+  refine hcross.trans_eq (Eq.trans ?_ (Finset.sum_subset (Finset.range_mono hk) ?_))
+  · refine Finset.sum_congr rfl fun j hj ↦ ?_
+    apply (Set.indicator_of_mem _ _).symm
+    intro l hl
+    have hle : j ≤ k := Nat.le_of_lt_succ (Finset.mem_range.mp hj)
+    exact lt_of_not_ge (Nat.find_min hex (hl.trans_le hle))
+  · intro j _ hj
+    apply Set.indicator_of_notMem
+    intro h
+    exact (not_lt_of_ge hcross) (h k (by simp only [Finset.mem_range] at hj; omega))
+
+variable [IsZeroOrProbabilityMeasure μ]
+
+/-- Freedman–Bernstein bound for reaching a level at any nonempty prefix through
+time `n`. The deterministic budget `B` bounds the sum of the variance factors. -/
+theorem subgamma_bernstein_maximal (ha : StronglyAdapted ℱ Y)
+    (h0 : MeasureSubgammaMGF (Y 0) (V 0) c μ) (n : ℕ)
+    (hsub : ∀ i < n - 1, HasCondSubgammaMGF (ℱ i) (ℱ.le i) (Y (i + 1)) (V (i + 1)) c μ)
+    {B : ℝ≥0} (hV : ∑ i ∈ Finset.range n, V i ≤ B) (hB : 0 < B)
+    (hc : 0 < c) {ε : ℝ} (hε : 0 ≤ ε) :
+    μ.real {ω | ∃ k < n, ε ≤ ∑ j ∈ Finset.range (k + 1), Y j ω} ≤
+      Real.exp (-ε ^ 2 / (2 * ((B : ℝ) + (c : ℝ) * ε))) := by
+  let Z := fun i ↦ (below Y ε i).indicator (Y i)
+  have hZ0 : Z 0 = Y 0 := by
+    ext ω
+    simp [Z, below]
+  have hZa : StronglyAdapted ℱ Z := by
+    intro i
+    cases i with
+    | zero => rw [hZ0]; exact ha 0
+    | succ i =>
+      exact (ha _).indicator (ℱ.mono (Nat.le_succ i) _ (below_measurable ha ε i))
+  have hs := MeasureSubgammaMGF.sum_of_hasCondSubgammaMGF hZa
+    (show MeasureSubgammaMGF (Z 0) (V 0) c μ by rw [hZ0]; exact h0) n
+    (V := V) (fun i hi ↦ (hsub i hi).indicator (below_measurable ha ε i))
+  refine (measureReal_mono (first_crossing (Y := Y) (ε := ε) (n := n))).trans ?_
+  apply Contrib.Bennett.subgamma_tail (V := B) (c := c) _ (by exact_mod_cast hB)
+    (by exact_mod_cast hc) hε (hs.integrable_exp_mul _)
+  intro t ht htc
+  refine (hs.mgf_le t ht htc).trans (Real.exp_le_exp.mpr ?_)
+  exact div_le_div_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (by exact_mod_cast hV) (sq_nonneg t))
+    (mul_nonneg (by norm_num) (sub_nonneg.mpr htc.le))
+
+/-- An anytime Freedman–Bernstein bound. A shared deterministic budget controls
+the probability of ever crossing, even if the observation time is not bounded. -/
+theorem subgamma_bernstein_anytime (ha : StronglyAdapted ℱ Y)
+    (h0 : MeasureSubgammaMGF (Y 0) (V 0) c μ)
+    (hsub : ∀ i, HasCondSubgammaMGF (ℱ i) (ℱ.le i) (Y (i + 1)) (V (i + 1)) c μ)
+    {B : ℝ≥0} (hV : ∀ n, ∑ i ∈ Finset.range n, V i ≤ B) (hB : 0 < B)
+    (hc : 0 < c) {ε : ℝ} (hε : 0 ≤ ε) :
+    μ.real {ω | ∃ k : ℕ, ε ≤ ∑ j ∈ Finset.range (k + 1), Y j ω} ≤
+      Real.exp (-ε ^ 2 / (2 * ((B : ℝ) + (c : ℝ) * ε))) := by
+  let A := fun k : ℕ ↦ {ω | ε ≤ ∑ j ∈ Finset.range (k + 1), Y j ω}
+  rw [← Set.iUnion_ofPred, measureReal_def]
+  have hlim := (ENNReal.tendsto_toReal (measure_ne_top μ (⋃ n, A n))).comp
+    (tendsto_measure_iUnion_accumulate (μ := μ) (s := A))
+  refine le_of_tendsto hlim (Filter.Eventually.of_forall fun n ↦ ?_)
+  have hacc : Set.accumulate A n = {ω | ∃ k < n + 1, ε ≤ ∑ j ∈ Finset.range (k + 1), Y j ω} := by
+    ext ω
+    simp [A, Set.mem_accumulate]
+  change μ.real (Set.accumulate A n) ≤ _
+  rw [hacc]
+  exact subgamma_bernstein_maximal ha h0 (n + 1) (fun i _ ↦ hsub i) (hV (n + 1)) hB hc hε
 
 end Contrib.Freedman

@@ -7,7 +7,14 @@ project:
     smoothness and local Lipschitz continuity of the vector field with ODE existence
     and uniqueness, Lyapunov descent along trajectories, pairwise and semicircle contraction
     estimates, Hebbian phase/weight dynamics, and full convergence to synchrony under
-    all-to-all coupling from initial phases in an open semicircle.'
+    all-to-all coupling from initial phases in an open semicircle. The discrete model
+    has diameter convergence under a step bound, positive off-diagonal couplings,
+    and an initial real phase diameter below π. For two unit-coupled nodes the
+    Euler step and coupling strength must be positive, with product at most one
+    half. With detuning, local memory admits zero-diameter locked states even
+    when natural frequencies differ. With nonzero step and gain, positive
+    coupling strength, and a positive off-diagonal weight floor, every
+    memory-locked state of real phase diameter below π has zero diameter.'
   authors:
   - Ben Cassie
   license: MIT
@@ -23,6 +30,10 @@ related_formalizations:
 - name: velvetmonkey/kuramoto-lean
   id: https://github.com/velvetmonkey/kuramoto-lean
   relationship: adapts
+- name: velvetmonkey/kuramoto-lean (discrete dynamics)
+  id: https://github.com/velvetmonkey/kuramoto-lean/tree/3fa904f3bc7ac856a8692bbd0743eafd0a598808/Kuramoto
+  relationship: adapts
+  note: Ports Detuned, Discrete, DiscreteConvergence and TwoNodeConvergence.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -30,6 +41,8 @@ status:
   - declaration: kuramotoR_norm_le_one
   - declaration: weighted_lyapunov_descent
   - declaration: allToAll_convergence_to_synchrony
+  - declaration: Kuramoto.two_node_flow_tendsto_zero
+  - declaration: Kuramoto.memory_separation
 automation:
   methods:
   - method: other

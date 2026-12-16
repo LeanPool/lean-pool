@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Fourier decay on a compact interval
+  description: Proves two integration-by-parts decay estimates, with explicit constants, for
+    the Fourier integral of a real-valued function on a compact interval at every nonzero real
+    frequency.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 42A38
+  - 42A16
+  - 26A46
+sources:
+- title: An Introduction to Harmonic Analysis
+  id: https://doi.org/10.1017/CBO9781139165372
+  location: Chapter I, Section 4
+  relationship: adapts
+  note: Katznelson bounds Fourier coefficients of periodic functions on the circle by
+    integration by parts (O(1/|n|) under bounded variation, O(|n|^-k) for smoother
+    functions). The results here are adaptations to the Fourier integral over a compact
+    interval at a real frequency, with the endpoint terms in the constants.
+  authors:
+  - Yitzhak Katznelson
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.FourierDecayInterval.norm_integral_mul_cexp_le_of_contDiffOn
+  - declaration: LeanPool.FourierDecayInterval.norm_integral_mul_cexp_le_of_lipschitzOn
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

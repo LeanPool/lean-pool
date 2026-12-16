@@ -12,6 +12,7 @@ public import LeanPool.NumberTheoryToolkit.OrderOfTraceMatrix
 public import LeanPool.NumberTheoryToolkit.PerfectPowerSeries
 public import LeanPool.NumberTheoryToolkit.RationalDigitsPeriodic
 public import LeanPool.NumberTheoryToolkit.SigmaRatio
+public import LeanPool.NumberTheoryToolkit.SquareRootsOfOne
 public import LeanPool.NumberTheoryToolkit.SquarefreePowers
 meta import LeanPoolLinters.Challenge
 
@@ -113,4 +114,16 @@ public theorem problem_orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt.{u_1} :
                   orderOf (G := Matrix (Fin 2) (Fin 2) k)
                       (!![α, -1; 1, 0] : Matrix (Fin 2) (Fin 2) k) =
                     m :=
+  sorry
+
+public theorem problem_natCard_sq_eq_one_of_odd :
+    ∀ {N : ℕ},
+      Odd N → Nat.card {u : ZMod N // u ^ 2 = 1} = 2 ^ ArithmeticFunction.cardDistinctFactors N :=
+  sorry
+
+public theorem problem_natCard_isIdempotentElem_of_odd :
+    ∀ {N : ℕ},
+      Odd N →
+        Nat.card {e : ZMod N // IsIdempotentElem e} =
+          2 ^ ArithmeticFunction.cardDistinctFactors N :=
   sorry

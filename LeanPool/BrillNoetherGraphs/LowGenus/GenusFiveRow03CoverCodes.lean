@@ -212,16 +212,41 @@ private theorem checkEndpointCodes_of_ranges {vertices edges : ℕ}
       exact ⟨index.val - cut, by omega, by omega⟩
     exact List.all_eq_true.mp suffixChecked index.val within
 
+private theorem checkEndpointCodeRange_of_short
+    {start count : ℕ}
+    (checked : (List.range' start count).all
+      (checkWitnessEndpointCodesShort row03Core 0 rowWitnessLookup rowCodeDictionary
+        (expandEndpointCodes 12 rowEndpointCodes)) = true) :
+    checkEndpointCodeRange row03Core 0 rowWitnessLookup rowCodeDictionary
+      (expandEndpointCodes 12 rowEndpointCodes) start count = true := by
+  apply List.all_eq_true.mpr
+  intro index member
+  exact checkWitnessEndpointCodes_of_short (List.all_eq_true.mp checked index member)
+
+private theorem firstEndpointCodesCheckedWithOppositeSlopes :
+    (List.range' 0 25).all
+      (checkWitnessEndpointCodesShort row03Core 0 rowWitnessLookup rowCodeDictionary
+        (expandEndpointCodes 12 rowEndpointCodes)) = true := by
+  decide +kernel
+
 private theorem firstEndpointCodesChecked :
     checkEndpointCodeRange row03Core 0 rowWitnessLookup rowCodeDictionary
       (expandEndpointCodes 12 rowEndpointCodes) 0 25 = true := by
+  as_aux_lemma =>
+    exact checkEndpointCodeRange_of_short firstEndpointCodesCheckedWithOppositeSlopes
+
+private theorem remainingEndpointCodesCheckedWithOppositeSlopes :
+    (List.range' 25 ((expandEndpointCodes 12 rowEndpointCodes).length - 25)).all
+      (checkWitnessEndpointCodesShort row03Core 0 rowWitnessLookup rowCodeDictionary
+        (expandEndpointCodes 12 rowEndpointCodes)) = true := by
   decide +kernel
 
 private theorem remainingEndpointCodesChecked :
     checkEndpointCodeRange row03Core 0 rowWitnessLookup rowCodeDictionary
       (expandEndpointCodes 12 rowEndpointCodes) 25
       ((expandEndpointCodes 12 rowEndpointCodes).length - 25) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkEndpointCodeRange_of_short remainingEndpointCodesCheckedWithOppositeSlopes
 
 private theorem rowEndpointCodesChecked :
     checkEndpointCodes row03Core 0 rowWitnessLookup rowCodeDictionary
@@ -260,5 +285,15 @@ theorem checkRowsUsingWitnessCodes (selection extraRows : List ℕ) {hints : Lis
       (List.range' 1 12 ++ extraRows) hints
       rowLoopless rowDegree rowSegmentCode rowEndpointCodesChecked
         (checkCodedCell_of_sparse checked))
+
+/-- Verify the row's cell hints by scanning each witness's endpoints in order. -/
+theorem checkRowsUsingOrderedWitnessCodes (cell : CoordinateCell row03Core)
+    (selection extraRows : List ℕ) {hints : List (List ℕ)}
+    (cell_eq : codedCell row03Core rowDivisor (fun index => witnesses.getD index defaultWitness)
+      rowCodeDictionary selection (List.range' 1 12 ++ extraRows) = cell)
+    (checked : checkOrderedCodedCell 8 12 rowEndpointCodes selection extraRows hints = true) :
+    cell.certificate.checkClosedRows 4 hints = true := by
+  rw [← cell_eq]
+  exact checkRowsUsingWitnessCodes selection extraRows (checkSparseCodedCell_of_ordered checked)
 
 end AtanasovRanganathan.GenusFiveRow03CoverCodes

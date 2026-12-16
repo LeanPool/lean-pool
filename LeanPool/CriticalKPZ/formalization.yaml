@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Construction and convergence of the critical two-dimensional KPZ process
+  description: Constructs the critical two-dimensional stochastic heat flow for each
+    fixed critical parameter. Proves that the associated KPZ field is measurable with
+    respect to the heat flow and is locally in every negative Sobolev space. The centered
+    log heat-kernel pairings of the flow at time t − δ converge in probability in localized
+    negative Sobolev seminorms and in Lᵖ for 1 ≤ p < ∞ against smooth compactly supported tests.
+    The lattice fields for planar simple random walk with independent standard Gaussian disorder
+    and a fixed critical parameter converge jointly in law at finitely many positive times
+    and bounded continuous initial conditions.
+  authors:
+  - Scott Armstrong
+  - Ahmed Bou-Rabee
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60H17
+  - 60G60
+  - 82D60
+sources:
+- title: The Critical 2D KPZ Process
+  relationship: formalizes
+  id: https://arxiv.org/abs/2610.31614v1
+  note: Berger et al., Theorem A and Theorem 1.2 with Remark 6.5 in the fixed-coupling
+    Gaussian setting. Theorem A is based on Caravenna, Sun and Zygouras, Theorems 1.1 and 9.1.
+  authors:
+  - Quentin Berger
+  - Francesco Caravenna
+  - Jeremy Clark
+  - Alexander Dunlap
+  - Yu Gu
+  - Ziyang Liu
+  - Shuta Nakajima
+  - Rongfeng Sun
+  - Li-Cheng Tsai
+  - Zuodi Xie
+  - Nikos Zygouras
+related_formalizations:
+- name: scottnarmstrong/Critical2DKPZ
+  id: https://github.com/scottnarmstrong/Critical2DKPZ/tree/f1c98dacb2a83737096bd976019dfa2c5986ee5a
+  relationship: adapts
+  note: 'Source revision recorded on import: f1c98dacb2a83737096bd976019dfa2c5986ee5a.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Critical2DKPZ.Provider.exists_isCriticalSHF
+  - declaration: Critical2DKPZ.Provider.criticalKPZ_main
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

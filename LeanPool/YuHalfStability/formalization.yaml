@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The symmetric one-half stability conjecture on the Boolean cube
+  description: Proves Yu's symmetric q-stability inequality at q = 1/2 for every balanced
+    bounded function on a finite Boolean cube and every correlation in [-1, 1]. At
+    0 < |ρ| < 1 the signed coordinate functions are exactly the equality cases. The
+    proof develops noise-operator identities, analytic profile bounds and soundness
+    theorems for kernel-checked interval and branch-and-bound certificates.
+  authors:
+  - Adel Javanmard
+  - Vahab Mirrokni
+  - David P. Woodruff
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 94A15
+  - 60E15
+  - 42C10
+sources:
+- title: A Proof of the Symmetric q-Stability Conjecture for Boolean Functions on
+    [1/2, 9]
+  relationship: formalizes
+  id: https://arxiv.org/abs/2612.11578
+related_formalizations:
+- name: google-research/symmetric-q-stability-lean
+  id: https://github.com/google-research/symmetric-q-stability-lean/tree/d891d0d792fccc54fb9d4cd7a61ac6756678141d
+  relationship: adapts
+  note: 'Source revision recorded on import: d891d0d792fccc54fb9d4cd7a61ac6756678141d.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: YuHalf.yuHalfFullBounded
+  - declaration: YuHalf.yuHalfFullBoundedEq
+automation:
+  methods:
+  - method: agent
+  notes: Google Gemini models and multi-agent tooling assisted with the mathematical
+    proofs, numerical certificates and Lean formalization under the authors’ direction.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

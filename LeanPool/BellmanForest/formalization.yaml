@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Gibbs’ conjecture for Bellman’s lost-in-a-forest problem
+  description: Proves that the least length of a fixed path guaranteed to escape an isosceles triangle
+    with angles 80°, 80°, and 20° and unit base is two. The argument develops a support-point method
+    for Lipschitz paths with unknown initial position and heading, and verifies rational interval
+    certificates for the possible orders of six contacts.
+  authors:
+  - Jean-Charles Gouleau
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52A10
+  - 49Q10
+sources:
+- title: 'Bellman''s lost-in-a-forest problem: a Lean 4 proof of Gibbs'' conjecture for the 80-80-20
+    triangle'
+  relationship: formalizes
+  id: https://doi.org/10.5281/zenodo.25036898
+related_formalizations:
+- name: Jean-Charles Gouleau/bellman-lost-in-forest
+  id: https://github.com/specialjcg/bellman-lost-in-forest/tree/f4798e0b525985c6daa18ff7d2bce24afdfb82c8
+  relationship: adapts
+  note: 'Source revision recorded on import: f4798e0b525985c6daa18ff7d2bce24afdfb82c8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BellmanForest.bellmanConstant_eq_two
+  - declaration: BellmanForest.escapeLength_two
+automation:
+  methods:
+  - method: other
+  notes: The repository author says they guided Claude in producing the Lean proof.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

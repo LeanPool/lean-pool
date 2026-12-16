@@ -1,0 +1,60 @@
+slug: extended-riemann-hypothesis
+title: The extended Riemann hypothesis for Dedekind zeta functions
+summary: >-
+  Constructs an analytic continuation of the Dedekind zeta function of each
+  number field, with its simple pole at one removed, and proves that every
+  zero in the open critical strip has real part one half. The proof develops
+  arithmetic comparison and tensor geometry. It also constructs finite-order
+  Hecke and Artin L-functions and locates their zeros and poles in the strip.
+branch: analytic number theory
+entry_module: LeanPool.ExtendedRiemannHypothesis
+authors:
+- OpenAI
+source:
+  title: The extended Riemann hypothesis for Dedekind zeta functions
+  url: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean
+  paper_url: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf
+  github_repo: openai/math
+  commit: 0a7d702ba75db81ba09de7600adeefcd637588c1
+  announcement_url: https://github.com/openai/math/pull/8
+  announcement_date: '2026-12-12T17:28:30Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream OpenAI Math Release attributes the manuscripts and Lean formalizations to its models.
+main_declarations:
+- OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine
+- OAI.NumberTheory.ERH.extended_riemann_hypothesis
+- OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction
+- OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction
+main_results:
+- declaration: OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine
+  informal: >-
+    For each number field, an entire function agrees with its Dedekind zeta
+    series times s minus one on the half-plane of convergence. The function is
+    nonzero at one and its zeros in the open critical strip have real part one half.
+- declaration: OAI.NumberTheory.ERH.extended_riemann_hypothesis
+  informal: >-
+    In every universe, any holomorphic continuation of a number field's
+    Dedekind zeta series away from one has its open-strip zeros on the critical line.
+- declaration: OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction
+  informal: >-
+    A finite-order Hecke character gives a meromorphic L-function after omitting
+    any finite set of Euler factors. The function is holomorphic throughout
+    the open critical strip and has all its zeros there on the critical line.
+- declaration: OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction
+  informal: >-
+    The Artin L-function of a finite-dimensional complex representation of
+    a number field's finite Galois extension has a meromorphic continuation
+    with all open-strip zeros and poles on the critical line. Any finite set
+    of Euler factors may be omitted.
+tags:
+- number-fields
+- dedekind-zeta
+- hecke-l-functions
+- artin-l-functions
+- riemann-hypothesis
+msc:
+- 11M41
+- 11R42
+- 11R39

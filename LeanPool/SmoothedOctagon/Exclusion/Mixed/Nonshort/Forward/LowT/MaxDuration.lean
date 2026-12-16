@@ -118,19 +118,86 @@ private noncomputable def basePoly : Polynomial ℝ :=
 private noncomputable def gapPoly (h : ℝ) : Polynomial ℝ :=
   face (Polynomial.C h) Polynomial.X
 
+private theorem map_evaluate {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (cs : List R) (x : R) :
+    f (evaluate cs x) = evaluate (cs.map f) (f x) := by
+  induction cs with
+  | nil => simp only [evaluate, map_zero, List.map_nil]
+  | cons c cs ih => simp only [evaluate, List.map_cons, map_add, map_mul, ih]
+
+private theorem map_weighted {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (n : ℕ) (cs : List R) :
+    (weighted n cs).map f = weighted n (cs.map f) := by
+  induction cs generalizing n with
+  | nil => rfl
+  | cons c cs ih => simp only [weighted, List.map_cons, map_mul, map_natCast, ih]
+
+private theorem map_secant {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (cs : List R) (a x : R) :
+    f (secant cs a x) = secant (cs.map f) (f a) (f x) := by
+  induction cs with
+  | nil => simp only [secant, map_zero, List.map_nil]
+  | cons c cs ih => simp only [secant, List.map_cons, map_add, map_mul, map_evaluate, ih]
+
+private theorem map_nltPqL {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (h : R) : (nltPqL h).map f = nltPqL (f h) := by
+  simp only [nltPqL, List.map_cons, List.map_nil, map_add, map_sub, map_mul, map_pow,
+    map_ofNat, map_neg]
+
+/-- The weighted coefficients represent `X P' + n P` for the Horner polynomial `P`. -/
+private theorem evaluate_weighted (n : ℕ) (cs : List ℝ) :
+    (evaluate (cs.map Polynomial.C) Polynomial.X).derivative * Polynomial.X +
+        Polynomial.C (n : ℝ) * evaluate (cs.map Polynomial.C) Polynomial.X =
+      evaluate ((weighted n cs).map Polynomial.C) Polynomial.X := by
+  induction cs generalizing n with
+  | nil => simp only [List.map_nil, evaluate, weighted, Polynomial.derivative_zero, zero_mul,
+      mul_zero, add_zero]
+  | cons c cs ih =>
+    simp only [List.map_cons, evaluate, weighted, Polynomial.derivative_add,
+      Polynomial.derivative_C, Polynomial.derivative_mul, Polynomial.derivative_X, zero_add,
+      one_mul]
+    rw [← ih (n + 1)]
+    simp only [Nat.cast_succ, map_add, map_one, map_mul]
+    ring
+
 private theorem slope_eval (h z : ℝ) : (slopePoly z).eval h = boundarySlope h z := by
-  simp [slopePoly, boundarySlope, secant, evaluate, derivativeCoefficients, weighted, nltPqL]
+  change (Polynomial.evalRingHom h) (boundarySlope Polynomial.X (Polynomial.C z)) = _
+  unfold boundarySlope derivativeCoefficients
+  rw [map_neg, map_secant, map_weighted, List.map_tail, map_nltPqL]
+  simp only [map_mul, map_ofNat, Polynomial.coe_evalRingHom, Polynomial.eval_X, Polynomial.eval_C]
 
 private theorem base_eval (h : ℝ) : basePoly.eval h = face h (1 / 30) := by
-  simp [basePoly, face, evaluate, nltPqL]
+  change (Polynomial.evalRingHom h) (face Polynomial.X (Polynomial.C (1 / 30))) = _
+  rw [face, map_evaluate, map_nltPqL]
+  simp only [Polynomial.coe_evalRingHom, Polynomial.eval_X, Polynomial.eval_C]
+  rfl
 
 private theorem gap_eval (h j : ℝ) : (gapPoly h).eval j = face h j := by
-  simp [gapPoly, face, evaluate, nltPqL]
+  simp only [gapPoly]
+  change (Polynomial.evalRingHom j) (face (Polynomial.C h) Polynomial.X) = _
+  rw [face, map_evaluate, map_nltPqL]
+  simp only [Polynomial.coe_evalRingHom, Polynomial.eval_X, Polynomial.eval_C]
+  rfl
 
 private theorem gap_deriv_eval (h j : ℝ) : (gapPoly h).derivative.eval j = gapDerivative h j := by
-  simp [gapPoly, face, gapDerivative, derivativeCoefficients, weighted, nltPqL, evaluate,
-    Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring
+  have polynomialDerivative (cs : List ℝ) :
+      (evaluate (cs.map Polynomial.C) Polynomial.X).derivative =
+        evaluate ((derivativeCoefficients cs).map Polynomial.C) Polynomial.X := by
+    cases cs with
+    | nil => simp only [List.map_nil, evaluate, Polynomial.derivative_zero,
+        derivativeCoefficients, List.tail_nil, weighted]
+    | cons c cs =>
+      simp only [List.map_cons, evaluate, Polynomial.derivative_add, Polynomial.derivative_C,
+        Polynomial.derivative_mul, Polynomial.derivative_X, zero_add, one_mul,
+        derivativeCoefficients, List.tail_cons]
+      rw [← evaluate_weighted 1 cs]
+      norm_num only [Nat.cast_one, map_one, one_mul]
+      ring
+  change (Polynomial.evalRingHom j)
+      (evaluate (nltPqL (Polynomial.C h)) Polynomial.X).derivative = _
+  rw [← map_nltPqL Polynomial.C h, polynomialDerivative, map_evaluate]
+  simp only [gapDerivative, List.map_map, Function.comp_def, Polynomial.coe_evalRingHom,
+    Polynomial.eval_C, Polynomial.eval_X, List.map_id']
 
 private theorem slope_first_left {z : ℝ} (hz0 : 0 ≤ z) (hz1 : z ≤ 1) :
     0 ≤ (slopePoly z).derivative.eval (1 / 28) := by
