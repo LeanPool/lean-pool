@@ -18,7 +18,7 @@ import LeanPool.ABCConjecture.Effective.OptimalMultiplier
 
 namespace OAI.NumberTheory.ABC.Effective
 
-/-- The large-height inequality implies Theorem A, including the optimal multiplier. -/
+/-- The large-height inequality gives the effective abc bound and the optimal multiplier. -/
 public theorem effective_abc_of_log_radical_bound (hB : LogRadicalBound) : EffectiveBound where
   bound _ hδ a b c ha hb hadd hcop :=
     cutoff_mem_multipliers hB hδ a b c ⟨ha, hb, hadd, hcop⟩

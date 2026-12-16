@@ -15,11 +15,8 @@ public import LeanPool.ABCConjecture.Transport.ExpansionSchedule
 /-!
 # Conditions for expanding and folding paths
 
-Sections 8–9 of OpenAI's *Effective abc and exceptional hypersurfaces for
-higher sums* adapt box expansion from *Witt jets, the abc conjecture,
-and uniform heights on marked curves*. Here the expansion must respect
-explicit dimension and height bounds and allow folding modulo any
-auxiliary prime.
+The box expansion used in the effective abc argument respects explicit
+dimension and height bounds and allows folding modulo any auxiliary prime.
 
 The relation `Routing.ride` allows reversal, composition and batching
 of steps. A `Routing.Shuttle` between boxes gives transport between

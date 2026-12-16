@@ -85,7 +85,7 @@ theorem plan_exists (signs : Polar.SignsStatement) (seed : Seed σ) : Nonempty (
             (seed.pow_le_k.trans (seed.k_le_div i))
   choose far grid_far lo' hi' using
     fun i => exists_grid_scale hs' (lt_of_lt_of_le (by positivity) lo) (lower i)
-  refine ⟨⟨A,hs,hm,_,hub,far,rfl,grid_hub,lo,hi,grid_far,lo',fun i => ?_⟩⟩
+  refine ⟨⟨A, hs, hm, _, hub, far, ⟨rfl, grid_hub, lo, hi, grid_far, lo', fun i => ?_⟩⟩⟩
   calc
     _ ≤ _ := hi' i
     _ = _ := by ring

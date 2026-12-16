@@ -22,8 +22,7 @@ Performance: keeps strict reindexing. When only using abstract functoriality
 and not looking inside, consider:
 
     open OAI.NumberTheory.Transcendence
-    attribute [local irreducible]
-      DiffSpace.derived LogFam.space LogFam.Map.space LogFam.spaceScalar
+    attribute [local irreducible] LogFam.space LogFam.Map.space LogFam.spaceScalar
 
 When crossing into the Godement definitions, `DR_eq`, `DMap.dr_eq`,
 `drScalar_eq` identify this API definitionally, also
@@ -137,18 +136,19 @@ lemma spaceScalars_maps (f : DMap X Y u) (σ : R →+* L)
 
 end DMap
 
-attribute [local irreducible] DiffSpace.derived
+attribute [local irreducible] CxSh.sectionCx CxSh.god CxSh.Arrow.rg
 
 /-- Relative log de Rham cochains on each log family in a diagram. -/
 @[implicit_reducible]
 def DR (X : J ⥤ LogFam S) : Jᵒᵖ ⥤ Cx :=
-  DiffSpace.derived.eval (spaces X)
+  (coeffs X).Rsections
 
 /-- The scalar action. -/
 @[implicit_reducible]
 def drScalar (X : J ⥤ LogFam S) (β : L →+* S.X.𝒪.Sections) :
     Cx.ScalarF L (DR X) :=
-  DiffSpace.derived.scalars (spaceScalars X β)
+  letI : (coeffs X).Scalar L := (constMap X β).scalar
+  inferInstanceAs (Cx.ScalarF L (coeffs X).Rsections)
 
 lemma DR_pre (X : J ⥤ LogFam S) (G : I ⥤ J) :
     DR (G ⋙ X) = G.op ⋙ DR X := rfl
@@ -157,24 +157,24 @@ namespace DMap
 
 /-- The contravariant natural map on derived de Rham complexes induced by the diagram map. -/
 def dr (f : DMap X Y u) : Cx.NatX (DR Y) (DR X) :=
-  DiffSpace.derived.nat f.spacesMap
+  f.coeffArrow.rg
 
 lemma dr_congr {f : DMap X Y u} {u' : S ⟶ T} {g : DMap X Y u'}
     (h : ∀ i, (f.app i).hom = (g.app i).hom) :
     f.dr = g.dr :=
-  congrArg DiffSpace.derived.nat (spacesMap_congr h)
+  congrArg Coeffs.Arrow.rg (coeffArrow_congr f g h)
 
 @[simp] lemma dr_castBase (f : DMap X Y u) {u' : S ⟶ T} (e : u = u') :
     (f.castBase e).dr = f.dr := dr_congr fun _ => rfl
 
 @[simp] lemma dr_id : (ofHom (𝟙 X)).dr = .id _ := by
-  rw [dr, spacesMap_id]
-  exact DiffSpace.derived.nat_id
+  rw [dr, coeffArrow_id, Coeffs.Arrow.rg_id]
+  rfl
 
 lemma dr_comp (f : DMap X Y u) (g : DMap Y Z v) :
     (g.comp f).dr = f.dr.comp g.dr := by
-  rw [dr, spacesMap_comp]
-  exact DiffSpace.derived.nat_comp ..
+  rw [dr, coeffArrow_comp, Coeffs.Arrow.rg_comp]
+  rfl
 
 lemma dr_whisker (f : DMap X Y u) (G : I ⥤ J) :
     (f.whisker G).dr = f.dr.whisker G.op := rfl
@@ -187,8 +187,10 @@ lemma dr_semi (f : DMap X Y u) (σ : R →+* L)
     (h : ∀ r, u.mapSec (α r) = β (σ r)) :
     letI := drScalar Y α
     letI := drScalar X β
-    f.dr.Semilinear σ :=
-  DiffSpace.derived.semi_nat (f.spaceScalars_maps σ h)
+    f.dr.Semilinear σ := by
+  let : (coeffs Y).Scalar R := (constMap Y α).scalar
+  let : (coeffs X).Scalar L := (constMap X β).scalar
+  exact (f.semilinear σ h).rg
 
 lemma dr_linear {X' : J ⥤ LogFam S} (f : DMap X X' (𝟙 S)) (β : L →+* S.X.𝒪.Sections) :
     letI := drScalar X' β
@@ -204,9 +206,6 @@ end
 lemma spaces_eq (X : J ⥤ LogFam S) : spaces X = (diffs X).spaces := rfl
 
 lemma spaces_diffs (X : J ⥤ LogFam S) : DiffSpace.diffs (spaces X) = diffs X := rfl
-
-attribute [local irreducible] CxSh.sectionCx CxSh.god CxSh.Arrow.rg
-
 lemma DR_eq (X : J ⥤ LogFam S) :
     DR X = (coeffs X).Rsections := rfl
 

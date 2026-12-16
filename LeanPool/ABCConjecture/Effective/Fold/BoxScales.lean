@@ -21,6 +21,17 @@ namespace OAI.NumberTheory.ABC.Effective.Fold
 
 open ABC.Transport
 
+/-- Grid and size conditions for the logarithmic scales of a fold plan. -/
+structure ScaleConditions (p : Params) (start hub far pad : ℝ) : Prop where
+  grid_hub : ∃ j, hub = Expansion.level p.s start j
+  grid_far : ∃ j, far = Expansion.level p.s hub j
+  grid_pad : ∃ j, pad = Expansion.level p.s hub j
+  bounds :
+    start = 512 * (p.s : ℝ) ^ 196 ∧
+    (p.s : ℝ) ^ 214 ≤ hub ∧ hub ≤ 2 * (p.s : ℝ) ^ 214 ∧
+    10 * p.H / p.k ≤ far ∧ far ≤ 2 * (10 * p.H / p.k) ∧
+    p.X ^ 100 ≤ pad ∧ pad ≤ 2 * p.X ^ 100
+
 /-- Scales on the geometric grid. We work with *log* sizes as in
 `ABC.Transport.Box`. -/
 structure Plan (p : Params) where
@@ -32,18 +43,29 @@ structure Plan (p : Params) where
   far : ℝ
   /-- Logarithmic size of the auxiliary padding box. -/
   pad : ℝ
-  grid_hub : ∃ j, hub = Expansion.level p.s start j
-  grid_far : ∃ j, far = Expansion.level p.s hub j
-  grid_pad : ∃ j, pad = Expansion.level p.s hub j
-  bounds :
-    start = 512 * (p.s : ℝ) ^ 196 ∧
-    (p.s : ℝ) ^ 214 ≤ hub ∧ hub ≤ 2 * (p.s : ℝ) ^ 214 ∧
-    10 * p.H / p.k ≤ far ∧ far ≤ 2 * (10 * p.H / p.k) ∧
-    p.X ^ 100 ≤ pad ∧ pad ≤ 2 * p.X ^ 100
+  scaleConditions : ScaleConditions p start hub far pad
 
--- The scale numerals are used through their individual bounds. Expanding them in
--- constructor simplification creates large powers unrelated to the goal.
-attribute [-simp] Plan.mk.injEq Plan.mk.sizeOf_spec
+namespace Plan
+
+variable {p : Params} (r : Plan p)
+
+theorem grid_hub : ∃ j, r.hub = Expansion.level p.s r.start j :=
+  r.scaleConditions.grid_hub
+
+theorem grid_far : ∃ j, r.far = Expansion.level p.s r.hub j :=
+  r.scaleConditions.grid_far
+
+theorem grid_pad : ∃ j, r.pad = Expansion.level p.s r.hub j :=
+  r.scaleConditions.grid_pad
+
+theorem bounds :
+    r.start = 512 * (p.s : ℝ) ^ 196 ∧
+    (p.s : ℝ) ^ 214 ≤ r.hub ∧ r.hub ≤ 2 * (p.s : ℝ) ^ 214 ∧
+    10 * p.H / p.k ≤ r.far ∧ r.far ≤ 2 * (10 * p.H / p.k) ∧
+    p.X ^ 100 ≤ r.pad ∧ r.pad ≤ 2 * p.X ^ 100 :=
+  r.scaleConditions.bounds
+
+end Plan
 
 /-- Put the scales on the grid. -/
 theorem plan (p : Params) : Nonempty (Plan p) := by
@@ -55,6 +77,6 @@ theorem plan (p : Params) : Nonempty (Plan p) := by
     p.one_le_s hB (by scl only [p.bounds, Bhi])
   obtain ⟨L, gL, Llo, Lhi⟩ := ABC.Assembly.exists_grid_scale (x := p.X ^ 100)
     p.one_le_s hB (by scl only [p.bounds, Bhi])
-  exact ⟨⟨_, B, F, L, gB, gF, gL, rfl, Blo, Bhi, Flo, Fhi, Llo, Lhi⟩⟩
+  exact ⟨⟨_, B, F, L, ⟨gB, gF, gL, rfl, Blo, Bhi, Flo, Fhi, Llo, Lhi⟩⟩⟩
 
 end OAI.NumberTheory.ABC.Effective.Fold

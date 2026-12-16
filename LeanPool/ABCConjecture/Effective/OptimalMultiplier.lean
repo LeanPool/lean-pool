@@ -121,8 +121,7 @@ private lemma discount (hδ : 0 < δ) (H : ℝ) :
   field_simp
   ring
 
-/-- Strict comparison for triples at or above the cutoff, as in the paper's deduction
-of Theorem A from Theorem B. -/
+/-- Strict comparison with the seed triple for every triple at or above the cutoff. -/
 theorem ratio_lt_seed_of_cutoff_le (hB : LogRadicalBound) (hδ : 0 < δ)
     (ht : Admissible t) (h : cutoff δ ≤ t.2.2) :
     ratio δ t < ratio δ (1, 1, 2) := by

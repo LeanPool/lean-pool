@@ -18,10 +18,10 @@ import LeanPool.ABCConjecture.Effective.Line.Nonvanishing
 /-!
 # Effective abc
 
-Theorem A of OpenAI, *Effective abc and exceptional hypersurfaces for
-higher sums*. Nonvanishing on the line and the one-target obstruction
-give a strict radical bound at each sufficiently large height. This
-provides a stopping point for the search for the best multiplier.
+The effective integer abc result with the cutoff from the upstream Lean
+comparator. Nonvanishing on the line and the one-target obstruction
+give a strict radical bound above the height threshold, which provides
+a stopping point for the search for the best multiplier.
 -/
 
 namespace OAI.NumberTheory.ABC.Effective
@@ -35,7 +35,7 @@ public theorem log_radical_bound :
     (1 - η) * Real.log c < Real.log (radical (a * b * c)) :=
   Rational.log_radical_bound_of_nonvanishing Line.nonvanishing one_target
 
-/-- Theorem A with its explicit inequality and optimal multiplier. For rational
+/-- The explicit abc inequality and optimal multiplier. For rational
 exponent increments the optimum and all triples attaining it are computable. -/
 public theorem effective_abc : EffectiveBound :=
   effective_abc_of_log_radical_bound log_radical_bound

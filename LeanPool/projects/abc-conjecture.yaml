@@ -4,9 +4,10 @@ summary: >-
   Proves the abc conjecture over the positive integers, gives an explicit
   multiplier and finite search cutoff, and constructs primitive recursive
   computations of the optimum for rational exponent increments. The higher
-  version gives a height inequality for zero-sum tuples over number fields,
-  and the four-term result gives the smallest closed exceptional locus
-  and computes its equations for rational radical coefficients.
+  version bounds heights of zero-sum tuples of bounded relative ratio-field
+  degree over number fields. The four-term result gives the smallest closed
+  exceptional locus in the nonzero-coordinate chart and computes its equations
+  for rational radical coefficients greater than one.
 branch: number theory
 entry_module: LeanPool.ABCConjecture
 authors:
@@ -38,37 +39,37 @@ main_declarations:
 main_results:
   - declaration: OAI.NumberTheory.ABC.abc
     informal: For any positive exponent increment, only finitely many coprime positive triples violate the radical inequality.
-    source_ref: ClassicalABC comparator, abc
+    source_ref: lean/ComparatorChallenges/ClassicalABC.lean, abc
   - declaration: OAI.NumberTheory.ABC.abc.variants.lt_constant_mul
     informal: For any positive exponent increment, a constant multiplier makes the radical inequality hold for every coprime positive triple.
-    source_ref: ClassicalABC comparator, abc.variants.lt_constant_mul
+    source_ref: lean/ComparatorChallenges/ClassicalABC.lean, abc.variants.lt_constant_mul
   - declaration: OAI.NumberTheory.ABC.abc.variants.quality
     informal: Only finitely many coprime positive triples have quality above one plus any prescribed positive increment.
-    source_ref: ClassicalABC comparator, abc.variants.quality
+    source_ref: lean/ComparatorChallenges/ClassicalABC.lean, abc.variants.quality
   - declaration: OAI.NumberTheory.ABC.Effective.log_radical_bound
     informal: Above an explicit logarithmic height threshold, the log radical exceeds one minus the prescribed loss times the log height.
-    source_ref: EffectiveABC comparator, log_radical_bound
+    source_ref: lean/ComparatorChallenges/EffectiveABC.lean, log_radical_bound
   - declaration: OAI.NumberTheory.ABC.Effective.explicit_abc_bound
     informal: Gives an explicit multiplier for the abc inequality at every strictly positive real exponent increment.
-    source_ref: EffectiveABC comparator, explicit_abc_bound
+    source_ref: lean/ComparatorChallenges/EffectiveABC.lean, explicit_abc_bound
   - declaration: OAI.NumberTheory.ABC.Effective.strict_cutoff
     informal: Every admissible triple at or above the cutoff has ratio below that of the triple (1, 1, 2).
-    source_ref: EffectiveABC comparator, strict_cutoff
+    source_ref: lean/ComparatorChallenges/EffectiveABC.lean, strict_cutoff
   - declaration: OAI.NumberTheory.ABC.Effective.optimal_multiplier
     informal: The least valid multiplier is attained by an admissible triple below the cutoff.
-    source_ref: EffectiveABC comparator, optimal_multiplier
+    source_ref: lean/ComparatorChallenges/EffectiveABC.lean, optimal_multiplier
   - declaration: OAI.NumberTheory.ABC.Effective.primrec_maximizers
     informal: At positive rational increments, the cutoff and the list of all maximizing triples are primitive recursive.
-    source_ref: EffectiveABC comparator, primrec_maximizers
+    source_ref: lean/ComparatorChallenges/EffectiveABC.lean, primrec_maximizers
   - declaration: OAI.NumberTheory.ABC.Effective.primrec_optimum
     informal: At a positive increment p/q, primitive recursive functions compute the q-th power of the optimum and its dyadic approximations.
-    source_ref: EffectiveABC comparator, primrec_optimum
+    source_ref: lean/ComparatorChallenges/EffectiveABC.lean, primrec_optimum
   - declaration: OAI.NumberTheory.Vojta.Unbounded.sharp_higher_abc
     informal: A height inequality holds for nonzero zero-sum tuples of bounded relative ratio-field degree outside one homogeneous equation, with no exceptional locus for triples.
-    source_ref: SharpHigherABC comparator, sharp_higher_abc
+    source_ref: lean/ComparatorChallenges/SharpHigherABC.lean, sharp_higher_abc
   - declaration: OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception
     informal: There is a smallest closed four-term exceptional locus for each radical coefficient above one, and its equations can be computed for rational coefficients.
-    source_ref: MinimalFourTermException comparator, minimal_four_term_exception
+    source_ref: lean/ComparatorChallenges/MinimalFourTermException.lean, minimal_four_term_exception
 tags:
   - diophantine-equations
   - height-functions

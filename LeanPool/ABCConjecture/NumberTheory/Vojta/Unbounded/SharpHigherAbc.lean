@@ -15,7 +15,7 @@ import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.RelativeJacobian
 
 namespace OAI.NumberTheory.Vojta.Unbounded
 
-/-- Theorem B. Sharp higher abc holds over varying number fields off a single
+/-- Sharp higher abc holds over varying number fields off a single
 homogeneous equation. For triples this equation is 1. -/
 public theorem sharp_higher_abc :
   ∀ (n : ℕ), 2 ≤ n → ∀ (ε : ℝ), 0 < ε → ∀ (b : ℕ), 1 ≤ b →

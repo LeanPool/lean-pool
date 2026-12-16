@@ -446,16 +446,41 @@ attribute [local irreducible] CxSh.sectionCx CxSh.god CxSh.Arrow.rg
   CxSh.Arrow.onSection CxSh.intoRsections
 
 lemma global_eval (X : J ⥤ DiffSpace) :
-    S.global.eval X = (S.coeffs X).globalCx := rfl
+    S.global.eval X = (S.coeffs X).globalCx :=
+  CategoryTheory.Functor.ext (fun _ => rfl) (fun _ _ _ => by
+    simp only [eqToHom_refl, Category.id_comp, Category.comp_id]; rfl)
 
 lemma global_nat (η : X ⟶ Y) :
-    S.global.nat η = (S.nat η).global := rfl
+    S.global.nat η = (S.nat η).global :=
+  Cx.NatX.ext fun _ => rfl
 
 lemma hyper_eval (X : J ⥤ DiffSpace) :
-    S.hyper.eval X = (S.coeffs X).Rsections := rfl
+    S.hyper.eval X = (S.coeffs X).Rsections := by
+  refine CategoryTheory.Functor.ext (fun i => ?_) (fun i j f => ?_)
+  · rw [Theory.eval_obj, Coeffs.Rsections_obj]
+    rfl
+  · simp only [eqToHom_refl, Category.id_comp, Category.comp_id,
+      Theory.eval_map, Coeffs.Rsections_map]
+    rfl
 
+private theorem naturalMap_heq_of_app_heq
+    {F F' G G' : Jᵒᵖ ⥤ Cx} (hF : F = F') (hG : G = G')
+    {f : Cx.NatX F G} {f' : Cx.NatX F' G'}
+    (h : ∀ i, HEq (f.app i) (f'.app i)) : HEq f f' := by
+  cases hF
+  cases hG
+  exact heq_of_eq (Cx.NatX.ext fun i => eq_of_heq (h i))
+
+/-- The two derived cochain maps agree under the identifications in `hyper_eval`. -/
 lemma hyper_nat (η : X ⟶ Y) :
-    S.hyper.nat η = (S.nat η).rg := rfl
+    HEq (S.hyper.nat η) (S.nat η).rg :=
+  naturalMap_heq_of_app_heq
+    (f := S.hyper.nat η) (f' := (S.nat η).rg)
+    (S.hyper_eval Y) (S.hyper_eval X)
+    (fun i => by
+      change HEq (CxSh.Arrow.rg (S.data.map (η.app i.unop)))
+        (CxSh.Arrow.rg ((S.data.preMap η).app i.unop))
+      rw [Coeffs.preMap_app])
 
 /-- The natural comparison from ordinary to derived global sections. -/
 def into : TheoryMap S.global S.hyper where
@@ -464,7 +489,8 @@ def into : TheoryMap S.global S.hyper where
   linear {A} {_} _ s := letI := S.scalar s; CxSh.intoRsections_linear (S.data.obj A)
 
 lemma into_eval (X : J ⥤ DiffSpace) :
-    S.into.eval X = (S.coeffs X).intoRsections := rfl
+    S.into.eval X = (S.coeffs X).intoRsections :=
+  Cx.NatX.ext fun _ => rfl
 
 end SheafTheory
 

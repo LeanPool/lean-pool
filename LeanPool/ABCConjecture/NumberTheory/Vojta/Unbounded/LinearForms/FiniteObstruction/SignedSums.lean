@@ -43,7 +43,7 @@ private theorem signed_house {L Axis : Type} [Field L] [Fintype Axis]
       mul_le_mul_of_nonneg_right (hc.trans (by linarith [add_one_le_exp B])) (exp_pos _).le
     _ = _ := by rw [← exp_add]; congr 1; ring
 
-private theorem bump {L : Type} [Field L] [NumberField L]
+private theorem bump {L : Type} [Field L]
     {s r : ℕ} {y : 𝓞 L} {J A B : ℝ} (e : Encoded s r y J A) (h : A ≤ B) :
     Encoded s r y J B := by
   obtain ⟨D, hs, H, hl, hu, p, hd, hn, rest⟩ := e
