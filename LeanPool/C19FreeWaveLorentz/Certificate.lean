@@ -14,7 +14,6 @@ module
 
 public import LeanPool.C19FreeWaveLorentz.AxialBoost
 public import LeanPool.C19FreeWaveLorentz.PacketSectorReadouts
-public import LeanPool.LatticeDiracDerivation.GeneratedLorentzTransformations
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
 
 /-! # Uniform free-packet comparison on the native momentum band -/
@@ -131,12 +130,14 @@ theorem chart_uniform_budget {I : Type*} [Fintype I] {branch : PropagatingBranch
     mul_le_mul_of_nonneg_left (packet_chart_frequency_budget chart i) (norm_nonneg _)
 
 /-- An elementary axial boost or spatial rotation of the continuum reference coordinates. -/
-abbrev FrameStep := LeanDirac.CovariantObservableLorentzStep
+inductive FrameStep where
+  | boost (axis : Fin 3) (rapidity : ℝ)
+  | rotate (axis : Fin 3) (angle : ℝ)
 
 /-- Apply a reference frame step to the temporal and spatial parts of a four-vector. -/
 def FrameStep.apply : FrameStep → FourVector → FourVector
   | .boost axis η => nativeContinuumBoost axis η
-  | .rotation axis θ => nativeContinuumRotation axis θ
+  | .rotate axis θ => nativeContinuumRotation axis θ
 
 theorem frame_path_preserves_interval (steps : List FrameStep) (a b : FourVector) :
     intervalPair (steps.foldl (fun v step => step.apply v) a)
@@ -147,7 +148,7 @@ theorem frame_path_preserves_interval (steps : List FrameStep) (a b : FourVector
     simp only [List.foldl_cons, ih]
     cases step with
     | boost axis η => exact native_boost_preserves_interval_pair axis η a b
-    | rotation axis θ => exact native_rotation_preserves_interval_pair axis θ a b
+    | rotate axis θ => exact native_rotation_preserves_interval_pair axis θ a b
 
 /-- End charts share the band, and reference momenta and events are
 transported together. The component amplitude mismatch remains in the

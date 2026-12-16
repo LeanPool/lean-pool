@@ -90,7 +90,7 @@ main_results:
 - declaration: LeanLorentz.dirac_axial_packet_interference_bound
   informal: >-
     Takes two centered matter packet charts with positive steps at most 1/40 and with
-    reference momenta related by one axial boost. The first chart's reference
+    reference momenta and events related by one axial boost. The first chart's reference
     data satisfy the free Dirac residual. The theorem constructs spinor data for the
     supplied second chart and compares one native component after inverse transport.
     The bound uses the centered-velocity amplitude errors and the sums of the complex
@@ -105,7 +105,7 @@ main_results:
 - declaration: LeanLorentz.dirac_frame_packet_bound
   informal: >-
     Takes two centered matter packet charts with positive steps at most 1/40. Their
-    reference momenta are related by the given generated path, and the first
+    reference momenta and events are related by the same generated path, and the first
     chart's reference data satisfy the free Dirac residual. The theorem constructs
     spinor data for the supplied second chart. After inverse transport it bounds the
     four-component Euclidean difference using the centered amplitudes and signed phase

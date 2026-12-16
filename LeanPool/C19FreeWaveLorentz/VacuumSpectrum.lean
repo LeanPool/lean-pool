@@ -28,6 +28,8 @@ open LeanEinstein.V37Substrate
 open BigOperators
 
 /-- Componentwise multiplication of a three-component field by one complex scalar. -/
+abbrev complexScale (z : ℂ) (u : C3) : C3 := c3ScaleComplex z u
+
 private theorem density_cscale (z : ℂ) (u : C3) :
     density (c3ScaleComplex z u) = Complex.normSq z * density u := by
   unfold density c3ScaleComplex

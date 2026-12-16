@@ -102,7 +102,8 @@ public theorem problem_dirac_axial_packet_interference_bound :
       (_hstepA : a.dt ≤ 1 / 40) (_hstepB : b.dt ≤ 1 / 40)
       (_hsolve : ∀ i, diracChartResidual a i (data i) = 0)
       (_hmode : ∀ i, observedMomentum .matter (b.k i) =
-        nativeContinuumBoost axis η (observedMomentum .matter (a.k i))),
+        nativeContinuumBoost axis η (observedMomentum .matter (a.k i)))
+      (_hevent : observedEvent t' x' = nativeContinuumBoost axis η (observedEvent t x)),
       let boosted := boostedDiracChartData a b axis η data
       let reference i := diracChartSpinor a i (data i) j
       let nativeA i := centeredDiracChartSpinor a i (data i).1 j
@@ -111,10 +112,12 @@ public theorem problem_dirac_axial_packet_interference_bound :
       let factor := |Real.cosh ((-η) / 2)| + |Real.sinh ((-η) / 2)|
       let correctedGap :=
         ‖correctedMatterPacket a reference t x - correctedMatterPacket b reference t' x'‖
+      let signedSum := ∑ i, ‖reference i‖ * |t * matterFrequencyCorrection a.dt (a.k i) -
+        t' * matterFrequencyCorrection b.dt (b.k i)|
       ‖chartPacket a nativeA t x - chartPacket b nativeB t' x'‖ ≤
         ((∑ i, diracChartAmplitudeError a i (data i).1) +
           (∑ i, factor * diracChartAmplitudeError b i (boosted i).1)) +
-        (correctedGap +
+        (min correctedGap signedSum +
           (correctedMatterPacketRemainder a reference t +
             correctedMatterPacketRemainder b reference t')) :=
   _root_.LeanLorentz.dirac_axial_packet_interference_bound
@@ -138,8 +141,11 @@ public theorem problem_dirac_frame_packet_bound :
     (_hstepA : a.dt ≤ 1 / 40) (_hstepB : b.dt ≤ 1 / 40)
     (_hsolve : ∀ i, diracChartResidual a i (data i) = 0)
     (_hmode : ∀ i, observedMomentum .matter (b.k i) =
-      steps.foldl (fun v step => step.apply v) (observedMomentum .matter (a.k i))),
-      let backward := LeanDirac.covariantObservableInverseLorentzWord steps
+      steps.foldl (fun v step => step.apply v) (observedMomentum .matter (a.k i)))
+    (_hevent : observedEvent t' x' =
+      steps.foldl (fun v step => step.apply v) (observedEvent t x)),
+      let forward := steps.map FrameStep.spinorStep
+      let backward := LeanDirac.covariantObservableInverseLorentzWord forward
       let moved := transportedDiracChartData a b steps data
       let reference (j : Fin 4) (i : I) := diracChartSpinor a i (data i) j
       let nativeA (j : Fin 4) (i : I) := centeredDiracChartSpinor a i (data i).1 j
@@ -148,8 +154,11 @@ public theorem problem_dirac_frame_packet_bound :
       let amp := (∑ i, diracChartAmplitudeError a i (data i).1) +
         (∑ i, (backward.map diracStepErrorFactor).prod * diracChartAmplitudeError b i (moved i).1)
       let phase (j : Fin 4) :=
-        ‖correctedMatterPacket a (reference j) t x -
-        correctedMatterPacket b (reference j) t' x'‖ +
+        min (‖correctedMatterPacket a (reference j) t x -
+            correctedMatterPacket b (reference j) t' x'‖)
+          (∑ i, ‖reference j i‖ *
+            |t * matterFrequencyCorrection a.dt (a.k i) -
+              t' * matterFrequencyCorrection b.dt (b.k i)|) +
         (correctedMatterPacketRemainder a (reference j) t +
           correctedMatterPacketRemainder b (reference j) t')
       diracSpinorSize (fun j => chartPacket a (nativeA j) t x - chartPacket b (nativeB j) t' x') ≤
