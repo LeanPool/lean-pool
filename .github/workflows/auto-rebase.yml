@@ -247,4 +247,4 @@ jobs:
           so the overlap needs a human. Remove the \`needs-manual-rebase\` label once
           resolved to re-enable automatic updates."
           fi
-          gh pr comment "$NUMBER" --repo "$REPO" --body "$body" || true
+          gh pr comment "$NUMBER" --repo "$REPO" --body "$(printf '[job:auto-rebase]\n\n%s' "$body")" || true

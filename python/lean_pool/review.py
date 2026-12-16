@@ -105,6 +105,7 @@ DEFAULT_REASONING_EFFORT = "xhigh"
 # and xhigh reasoning stretches generation further.
 REQUEST_TIMEOUT_SECONDS = 6000.0
 LLM_REVIEW_MARKER = "<!-- lean-pool-llm-review -->"
+LLM_REVIEW_JOB_LABEL = "[job:llm-review]"
 
 
 # Per-call input ceiling, including instructions, PR context, and evidence.
@@ -1895,19 +1896,27 @@ def render_infra_skip_comment(reviewed_head_sha: str) -> str:
 
 def post_comment(pr_number: str, body: str, repo_full_name: str) -> None:
     """Create or update the sticky LLM review PR comment."""
+    job_prefix = f"{LLM_REVIEW_JOB_LABEL}\n\n"
+    publisher_id = int(run_gh("api", "user", "--jq", ".id"))
     comments_json = run_gh(
         "api",
+        "--paginate",
+        "--slurp",
         f"repos/{repo_full_name}/issues/{pr_number}/comments?per_page=100",
     )
-    comments = json.loads(comments_json)
     existing_id = next(
         (
             comment["id"]
-            for comment in comments
-            if (comment.get("body") or "").startswith(LLM_REVIEW_MARKER)
+            for page in json.loads(comments_json)
+            for comment in page
+            if (comment.get("user") or {}).get("id") == publisher_id
+            and (comment.get("body") or "").startswith(
+                (LLM_REVIEW_MARKER, job_prefix + LLM_REVIEW_MARKER)
+            )
         ),
         None,
     )
+    body = job_prefix + body.removeprefix(job_prefix)
     if existing_id is not None:
         run_gh(
             "api",

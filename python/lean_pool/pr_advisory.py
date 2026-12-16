@@ -35,6 +35,7 @@ import yaml
 from lean_pool.registry import RemoteRegistryError, remote_text
 
 ADVISORY_MARKER = "<!-- lean-pool-project-advisory -->"
+ADVISORY_JOB_PREFIX = f"[job:project-advisory]\n\n{ADVISORY_MARKER}"
 # The account the workflow's token comments as. Anyone can write the marker
 # into a comment of their own, so the marker alone does not make a comment ours.
 ADVISORY_AUTHOR = "github-actions[bot]"
@@ -311,7 +312,7 @@ def advisory_rows_for_pr(
 def render_comment(rows: list[AdvisoryRow]) -> str:
     """Render the sticky advisory comment body."""
     lines = [
-        ADVISORY_MARKER,
+        ADVISORY_JOB_PREFIX,
         "## Project metadata advisory",
         "",
         (
@@ -687,7 +688,9 @@ def _find_existing_comment(
         comment = json.loads(line)
         author = (comment.get("user") or {}).get("login")
         body = str(comment.get("body") or "")
-        if author == ADVISORY_AUTHOR and body.startswith(ADVISORY_MARKER):
+        if author == ADVISORY_AUTHOR and body.startswith(
+            (ADVISORY_MARKER, ADVISORY_JOB_PREFIX)
+        ):
             return comment
     return None
 
