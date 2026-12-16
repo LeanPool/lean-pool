@@ -5,6 +5,8 @@ Authors: Vladislav Kuznetsov
 -/
 module
 
+import LeanPool.ConwaySoifer.Certificates.CheckpointOwnerProofs
+
 import LeanPool.ConwaySoifer.Certificates.FanCertificate
 
 public import LeanPool.ConwaySoifer.Simplified.Certificates.Checkpoints.Aown180000190000
@@ -436,8 +438,8 @@ theorem checked8 : StepValid model8 9000000000000 step8 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact (hj rfl).elim
     · exact excluded8_1
     · exact excluded8_2
@@ -449,8 +451,7 @@ theorem checked8 : StepValid model8 9000000000000 step8 0 1 100 := by
     · exact excluded8_8
     · exact excluded8_9
 theorem next8 : model8.insert step8 = model9 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded9_0 : ExcludedOn (model9.B 0 ++ [step9.q]) 9000000000000 (model9.caps 0) (model9.ord
     0) 0 1 100 := by
@@ -554,8 +555,8 @@ theorem checked9 : StepValid model9 9000000000000 step9 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded9_0
     · exact excluded9_1
     · exact (hj rfl).elim
@@ -567,8 +568,7 @@ theorem checked9 : StepValid model9 9000000000000 step9 0 1 100 := by
     · exact excluded9_8
     · exact excluded9_9
 theorem next9 : model9.insert step9 = model10 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded10_0 : ExcludedOn (model10.B 0 ++ [step10.q]) 9000000000000 (model10.caps 0)
     (model10.ord 0) 0 1 100 := by
@@ -671,8 +671,8 @@ theorem checked10 : StepValid model10 9000000000000 step10 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded10_0
     · exact excluded10_1
     · exact (hj rfl).elim
@@ -684,8 +684,7 @@ theorem checked10 : StepValid model10 9000000000000 step10 0 1 100 := by
     · exact excluded10_8
     · exact excluded10_9
 theorem next10 : model10.insert step10 = model11 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded11_0 : ExcludedOn (model11.B 0 ++ [step11.q]) 9000000000000 (model11.caps 0)
     (model11.ord 0) 0 1 100 := by
@@ -747,8 +746,8 @@ theorem checked11 : StepValid model11 9000000000000 step11 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded11_0
     · exact excluded11_1
     · exact excluded11_2
@@ -760,8 +759,7 @@ theorem checked11 : StepValid model11 9000000000000 step11 0 1 100 := by
     · exact excluded11_8
     · exact excluded11_9
 theorem next11 : model11.insert step11 = model12 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded12_0 : ExcludedOn (model12.B 0 ++ [step12.q]) 9000000000000 (model12.caps 0)
     (model12.ord 0) 0 1 100 := by
@@ -832,8 +830,8 @@ theorem checked12 : StepValid model12 9000000000000 step12 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded12_0
     · exact (hj rfl).elim
     · exact excluded12_2
@@ -845,8 +843,7 @@ theorem checked12 : StepValid model12 9000000000000 step12 0 1 100 := by
     · exact excluded12_8
     · exact excluded12_9
 theorem next12 : model12.insert step12 = model13 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded13_0 : ExcludedOn (model13.B 0 ++ [step13.q]) 9000000000000 (model13.caps 0)
     (model13.ord 0) 0 1 100 := by
@@ -915,8 +912,8 @@ theorem checked13 : StepValid model13 9000000000000 step13 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded13_0
     · exact excluded13_1
     · exact excluded13_2
@@ -928,8 +925,7 @@ theorem checked13 : StepValid model13 9000000000000 step13 0 1 100 := by
     · exact excluded13_8
     · exact excluded13_9
 theorem next13 : model13.insert step13 = model14 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded14_0 : ExcludedOn (model14.B 0 ++ [step14.q]) 9000000000000 (model14.caps 0)
     (model14.ord 0) 0 1 100 := by
@@ -1011,8 +1007,8 @@ theorem checked14 : StepValid model14 9000000000000 step14 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded14_0
     · exact excluded14_1
     · exact excluded14_2
@@ -1024,8 +1020,7 @@ theorem checked14 : StepValid model14 9000000000000 step14 0 1 100 := by
     · exact excluded14_8
     · exact excluded14_9
 theorem next14 : model14.insert step14 = model15 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded15_0 : ExcludedOn (model15.B 0 ++ [step15.q]) 9000000000000 (model15.caps 0)
     (model15.ord 0) 0 1 100 := by
@@ -1087,8 +1082,8 @@ theorem checked15 : StepValid model15 9000000000000 step15 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded15_0
     · exact excluded15_1
     · exact excluded15_2
@@ -1100,8 +1095,7 @@ theorem checked15 : StepValid model15 9000000000000 step15 0 1 100 := by
     · exact excluded15_8
     · exact excluded15_9
 theorem next15 : model15.insert step15 = model16 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 end Aown180000190000
 end ConwaySoifer.Simplified.Certificates

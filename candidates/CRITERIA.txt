@@ -4,7 +4,8 @@ lean-pool inclusion criteria
 Goal: arXiv-style index of Lean formalisations whose results could
 plausibly merge into mathlib, cslib, or PhysLean.
 
-Import only completed, medium- to large-scale formalizations with all their stated results.
+Import only completed formalizations with all their stated results. Imports
+are normally medium to large in scale.
 
 The criteria below govern candidate discovery. An INCLUDE decision lists a repository
 for later evaluation. Promising work with planned results or a few unfinished proofs
@@ -18,7 +19,10 @@ INCLUDE if all hold:
                    OS or hardware specs, network protocols, parsers,
                    data structures, verified algorithms)
      - physlean  = physics
-  2. >=250 LOC of the project's own .lean code (not vendored deps).
+  2. The planned import normally has at least 1,000 lines of the project's own
+     Lean source, counted as in CONTRIBUTING.md. List a smaller candidate only
+     when there is a specific case for exceptional significance, and record
+     the estimated import size and that case in the rationale.
   3. Reads like theorems / lemmas / definitions a big library could
      absorb. Blueprints with stubs OK if stubs are real planned results.
 
@@ -30,6 +34,8 @@ EXCLUDE if any apply:
   - translation = Lean 3->4, mathport, mathlib3port
   - fork        = mirror / fork of mathlib / cslib / PhysLean
   - empty       = no theorems, no stated next step, abandoned
+  - small       = fewer than 1,000 imported Lean lines with no compelling
+                  significance exception
   - scaffold    = excessive sorrys / mostly placeholders. We want
                   completed code. A few sorrys in actively developed
                   files is fine; a majority-sorry repo is not.
@@ -48,7 +54,7 @@ Output: append one JSON line per repo to decisions.jsonl:
   {"repo":"owner/name","include":true,"category":"mathlib","confidence":"high","rationale":"<=200 chars, specific"}
 
 Categories on include: mathlib | cslib | physlean | multi
-Categories on exclude: tool | educational | personal | translation | fork | empty | scaffold
+Categories on exclude: tool | educational | personal | translation | fork | empty | small | scaffold
 
 repo = canonical owner/name (lowercase, strip .lean/.git), matches clone dir.
 

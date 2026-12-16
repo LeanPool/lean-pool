@@ -23,7 +23,10 @@ project:
     2 ≠ 0 in K, and the Vandermonde product ∏_{i<j} (Xᵢ − Xⱼ) itself is when 2 = 0 in K.
     For R equal to ℤ, to ℤ/n with n ≥ 1, or to a field, R² is presented by its unimodular
     vectors, as the free abelian group on them modulo the relations [x + y] = [x] + [y] for
-    every basis (x, y) of R² is isomorphic to R² by [x] ↦ x.
+    every basis (x, y) of R² is isomorphic to R² by [x] ↦ x. Over a semiring, if
+    g and h are linear maps with equal ranges from a projective semimodule P with an
+    additive commutative group structure to a semimodule with an additive commutative
+    monoid structure, four explicit block shears on P × P carry (g, 0) to (h, 0).
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -36,6 +39,7 @@ classification:
   - 11C08
   - 13A50
   - 20F05
+  - 13C10
 sources:
 - title: Commutative algebra toolkit
   id: https://stacks.math.columbia.edu
@@ -53,6 +57,12 @@ sources:
   id: https://hexagonmath.org/2612.00009v2
   relationship: formalizes
   note: Theorem 7.1 covers the integers and residue rings of modulus at least two.
+- title: Uniform presentation bounds characterize ordinary finite-presentation effectivity
+    on countable surjective ring towers
+  id: https://hexagonmath.org/2612.00979v1
+  relationship: formalizes
+  note: Floris Alderliefste is the Hexagon contributor. The proof of Lemma 2.1 supplies the
+    four block operations for finite generating tuples.
 related_formalizations:
 - name: mycaule/lean-pool
   id: https://github.com/mycaule/lean-pool
@@ -66,6 +76,18 @@ related_formalizations:
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/00a05570e63b1257ee1dd3b4536be3c8c6d22f19/Literature/Combinatorics/Alderliefste2612_00481Envelope.lean
   relationship: adapts
   note: Source of the unimodular presentation adaptation, including the modulus-one extension.
+- name: GrothendieckArchivesProofs surjective towers proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/32889970a497038421616c000bc88039261f49e5/Literature/RingTheory/Alderliefste2612_00979SurjectiveTowers.lean
+  relationship: adapts
+  note: The declarations comp_fourStep and exists_equiv_of_range_eq adapt the calculation to
+    projective modules over commutative rings. The four-shear result here permits semiring
+    scalars and an additive commutative monoid codomain.
+- name: Tau Ceti same-range stabilization
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/Module/Projective/Schanuel.lean#L66-L90
+  relationship: builds-on
+  note: The four-shear theorem uses the projective lifting lemma. The supporting
+    range equivalence specializes the two-projective-module stabilization theorem to
+    a common domain and recovers equality of ranges by surjectivity.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -87,6 +109,8 @@ status:
   - declaration: MvPolynomial.isUnit_or_associated_vandermonde_sq_of_dvd
   - declaration: Unimodular.exists_addMonoidHom_int
   - declaration: Unimodular.map_neg_of_add
+  - declaration: LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq
+  - declaration: LinearMap.comp_fst_comp_prodShearSwap
 automation:
   methods:
   - method: other

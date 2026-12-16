@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A minimal subshift of finite type on a non-finitely generated group
+  description: Constructs a countable non-finitely generated group admitting a nontrivial
+    minimal subshift of finite type over a binary alphabet. The proof realizes the
+    Cantor action of Thompson's group V by local constraints and co-induces along
+    a semidirect product. The library includes finite generation of V, normal generation
+    by an explicit three-cycle, and a criterion for minimality in terms of dense orbits.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 37B10
+  - 37B05
+  - 20F65
+sources:
+- title: A Minimal Subshift of Finite Type on a Non-Finitely Generated Group
+  id: https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i/blob/e4ffeebbecd610d84f3148c77d0d26d6992c2384/RESEARCH_NOTE.pdf
+  authors:
+  - Linh V. H. Le
+  relationship: formalizes
+  note: Theorem 1 and its proof in §4, with the Thompson coding in Lemma 2 and Proposition 3
+    and the group construction in Proposition 4. The Lean model adapts the wandering subgroup
+    as a kernel in the free group on two generators.
+- title: Dense and comeager conjugacy classes in zero-dimensional dynamics
+  id: https://arxiv.org/abs/2507.05474v2
+  authors:
+  - Michal Doucha
+  - Julien Melleray
+  - Todor Tsankov
+  relationship: background
+  note: Question 7.18(i), on subshifts of finite type. Definition 2.1, Definition 2.5, and §2.2
+    give the subflow, minimality, and subshift definitions used in the development.
+- title: Minimal sofic shift on a group that is not finitely-generated
+  id: https://arxiv.org/abs/2507.06599
+  authors:
+  - Ville Salo
+  relationship: background
+  note: Question 1 asks the finite-type question. Theorem 1 concerns sofic shifts.
+related_formalizations:
+- name: linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i
+  id: https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i
+  relationship: adapts
+  note: The exact six-generator and longer-cycle normal-closure theorems are in ThompsonVGen.lean
+    at revision e4ffeebbecd610d84f3148c77d0d26d6992c2384.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MinimalSubshift.exists_non_finitely_generated_minimal_subshift
+  - declaration: MinimalSubshift.closure_SV_eq_top
+  - declaration: MinimalSubshift.normalClosure_c3_eq_top
+  axioms:
+  - Classical.choice
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: other
+  notes: The upstream README discloses extensive AI assistance. The upstream
+    formalization.yaml names Gemini and Claude for proof search and Lean formalization
+    under Linh V. H. Le's direction.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

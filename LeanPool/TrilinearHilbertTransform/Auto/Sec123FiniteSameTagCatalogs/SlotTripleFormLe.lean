@@ -9,6 +9,8 @@ module
 7b4209609e6a7fb9d9935973ee8541495f943660. Imports, names, proof organization and
 Mathlib interfaces have been updated; original authorship is retained above. -/
 
+meta import LeanPool.TrilinearHilbertTransform.Auto.ProofTools -- shake: keep
+
 public import LeanPool.TrilinearHilbertTransform.Auto.Sec123FiniteSameTagCatalogs.Setup
 
 /-!
@@ -313,18 +315,18 @@ private theorem slotTriple_form_le_stage_1 : SlotTripleFormLeStage1Statement := 
   classical
   intro κ a₀ r hr w j a b hab hja hjb G Fa Fb M I hM hIm Gg hGg Ga hGa Gb hGb hGam hGbm hGa2 hGb2
     hGg1 hGa1 hGb1 hsq ar br jr hab' hja' hjb' Tr hTr c hcs hct c₀ E hE hpt hchm hΨi P hΨn
-  have hsumm : Summable (fun v => ∫ z, ‖c v * (E v z * Tr z)‖) :=
+  have! hsumm : Summable (fun v => ∫ z, ‖c v * (E v z * Tr z)‖) :=
     Summable.of_nonneg_of_le (fun v => integral_nonneg fun _ => norm_nonneg _) hΨn
       (hcs.mul_right P)
-  have hint : ∫ z : ℝ × ℝ, w z * Tr z = ∑' v, c v * ∫ z, E v z * Tr z := by
-    have h := integral_tsum_of_summable_integral_norm (fun v => (hΨi v).const_mul (c v)) hsumm
+  have! hint : ∫ z : ℝ × ℝ, w z * Tr z = ∑' v, c v * ∫ z, E v z * Tr z := by
+    have! h := integral_tsum_of_summable_integral_norm (fun v => (hΨi v).const_mul (c v)) hsumm
     simp_rw [integral_const_mul] at h
     rw [h]
     congr 1; funext z; exact (hpt z).tsum_eq.symm
   -- each term is a modulated slot triple
   set! Sa := Real.sqrt (∫ x, ‖Ga x‖ ^ 2) with hSa
   set! Sb := Real.sqrt (∫ x, ‖Gb x‖ ^ 2) with hSb
-  have hM' : ∀ ξ, ‖𝓕 Gg ξ‖ ≤ M := by
+  have! hM' : ∀ ξ, ‖𝓕 Gg ξ‖ ≤ M := by
     intro ξ
     rw [Real.fourier_real_eq]
     have : ∫ v, (Real.fourierChar (-(v * ξ)) : ℂ) • Gg v =
@@ -336,18 +338,18 @@ private theorem slotTriple_form_le_stage_1 : SlotTripleFormLeStage1Statement := 
       · simp [hGg, Set.indicator_of_notMem hy]
     change ‖∫ v, (Real.fourierChar (-(v * ξ)) : ℂ) • Gg v‖ ≤ M
     rw [this]; exact hM ξ
-  have hcst := slotConst_le hab hja hjb
+  have! hcst := slotConst_le hab hja hjb
   have hterm (v : Fin 2 → ℤ) : ‖∫ z, E v z * Tr z‖ ≤ 3 * M * Sa * Sb := by
     expose_names
     exact @slotTriple_form_le_hterm a₀ r hr j a b G Fa Fb M hGam hGbm hGa2 hGb2 hGg1 hGa1 hGb1
       hab' hja' hjb' hTr hE hchm hM' hcst v
-  have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM' 0)
-  have hK0 : 0 ≤ 3 * M * Sa * Sb := by positivity
-  have hsum2 : Summable (fun v => ‖c v * ∫ z, E v z * Tr z‖) :=
+  have! hM0 : 0 ≤ M := (norm_nonneg _).trans (hM' 0)
+  have! hK0 : 0 ≤ 3 * M * Sa * Sb := by positivity
+  have! hsum2 : Summable (fun v => ‖c v * ∫ z, E v z * Tr z‖) :=
     Summable.of_nonneg_of_le (fun _ => norm_nonneg _)
       (fun v => by rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hterm v) (norm_nonneg _))
       (hcs.mul_right _)
-  have hbound : ‖∑' v, c v * ∫ z, E v z * Tr z‖ ≤ kernelFourierConst κ * (3 * M * Sa * Sb) := by
+  have! hbound : ‖∑' v, c v * ∫ z, E v z * Tr z‖ ≤ kernelFourierConst κ * (3 * M * Sa * Sb) := by
     calc ‖∑' v, c v * ∫ z, E v z * Tr z‖ ≤ ∑' v, ‖c v * ∫ z, E v z * Tr z‖ :=
           norm_tsum_le_tsum_norm hsum2
       _ ≤ ∑' v, ‖c v‖ * (3 * M * Sa * Sb) :=
@@ -357,12 +359,12 @@ private theorem slotTriple_form_le_stage_1 : SlotTripleFormLeStage1Statement := 
       _ = (∑' v, ‖c v‖) * (3 * M * Sa * Sb) := tsum_mul_right
       _ ≤ _ := mul_le_mul_of_nonneg_right hct hK0
   rw [hint, norm_mul, norm_pow, norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr]
-  have hSa' : Real.sqrt (r⁻¹ * ∫ x in I, ‖Fa x‖ ^ 2) = Real.sqrt r⁻¹ * Sa := by
+  have! hSa' : Real.sqrt (r⁻¹ * ∫ x in I, ‖Fa x‖ ^ 2) = Real.sqrt r⁻¹ * Sa := by
     rw [Real.sqrt_mul (inv_nonneg.mpr hr.le), hSa, hGa, hsq]
-  have hSb' : Real.sqrt (r⁻¹ * ∫ x in I, ‖Fb x‖ ^ 2) = Real.sqrt r⁻¹ * Sb := by
+  have! hSb' : Real.sqrt (r⁻¹ * ∫ x in I, ‖Fb x‖ ^ 2) = Real.sqrt r⁻¹ * Sb := by
     rw [Real.sqrt_mul (inv_nonneg.mpr hr.le), hSb, hGb, hsq]
   rw [hSa', hSb']
-  have hrr : Real.sqrt r⁻¹ * Real.sqrt r⁻¹ = r⁻¹ := Real.mul_self_sqrt (inv_nonneg.mpr hr.le)
+  have! hrr : Real.sqrt r⁻¹ * Real.sqrt r⁻¹ = r⁻¹ := Real.mul_self_sqrt (inv_nonneg.mpr hr.le)
   calc r⁻¹ ^ 2 * ‖∑' v, c v * ∫ z, E v z * Tr z‖ ≤
       r⁻¹ ^ 2 * (kernelFourierConst κ * (3 * M * Sa * Sb)) :=
         mul_le_mul_of_nonneg_left hbound (by positivity)
@@ -392,16 +394,16 @@ theorem slotTriple_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {
         Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fa x‖ ^ 2) *
         Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fb x‖ ^ 2) := by
   set I := Set.Icc a₀ (a₀ + r) with hI
-  have hIm : MeasurableSet I := measurableSet_Icc
+  have! hIm : MeasurableSet I := measurableSet_Icc
   set Gg := I.indicator G with hGg
   set Ga := I.indicator Fa with hGa
   set! Gb := I.indicator Fb with hGb
-  have hGgm : Measurable Gg := hGm.indicator hIm
-  have hGam : Measurable Ga := hFam.indicator hIm
-  have hGbm : Measurable Gb := hFbm.indicator hIm
-  have hGg2 : MemLp Gg 2 := (memLp_indicator_iff_restrict hIm.nullMeasurableSet).mpr hG2
-  have hGa2 : MemLp Ga 2 := (memLp_indicator_iff_restrict hIm.nullMeasurableSet).mpr hFa2
-  have hGb2 : MemLp Gb 2 := (memLp_indicator_iff_restrict hIm.nullMeasurableSet).mpr hFb2
+  have! hGgm : Measurable Gg := hGm.indicator hIm
+  have! hGam : Measurable Ga := hFam.indicator hIm
+  have! hGbm : Measurable Gb := hFbm.indicator hIm
+  have! hGg2 : MemLp Gg 2 := (memLp_indicator_iff_restrict hIm.nullMeasurableSet).mpr hG2
+  have! hGa2 : MemLp Ga 2 := (memLp_indicator_iff_restrict hIm.nullMeasurableSet).mpr hFa2
+  have! hGb2 : MemLp Gb 2 := (memLp_indicator_iff_restrict hIm.nullMeasurableSet).mpr hFb2
   have hGg1 : Integrable Gg := (integrable_indicator_iff hIm).mpr (hG2.integrable one_le_two)
   have hGa1 : Integrable Ga := (integrable_indicator_iff hIm).mpr (hFa2.integrable one_le_two)
   have hGb1 : Integrable Gb := (integrable_indicator_iff hIm).mpr (hFb2.integrable one_le_two)
@@ -414,27 +416,27 @@ theorem slotTriple_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {
   set! ar : ℝ := ((a : ℕ) : ℝ) with har
   set! br : ℝ := ((b : ℕ) : ℝ) with hbr
   set! jr : ℝ := ((j : ℕ) : ℝ) with hjr
-  have hab' : ar ≠ br := by
+  have! hab' : ar ≠ br := by
     intro h; have := fin4_slot_sep hab; rw [← hbr, ← har, h, sub_self, abs_zero] at this
     norm_num at this
-  have hja' : jr ≠ ar := by
+  have! hja' : jr ≠ ar := by
     intro h; have := fin4_slot_sep hja; rw [← har, ← hjr, h, sub_self, abs_zero] at this
     norm_num at this
-  have hjb' : jr ≠ br := by
+  have! hjb' : jr ≠ br := by
     intro h; have := fin4_slot_sep hjb; rw [← hbr, ← hjr, h, sub_self, abs_zero] at this
     norm_num at this
   have hcoord (l : Fin 4) (z : ℝ × ℝ) :
       realProgressionCoordinate l z = z.1 + ((l : ℕ) : ℝ) * z.2 := rfl
   -- restrict the inputs to the cell
-  have hrestr : ∀ z : ℝ × ℝ, w z * G (realProgressionCoordinate j z) *
+  have! hrestr : ∀ z : ℝ × ℝ, w z * G (realProgressionCoordinate j z) *
       Fa (realProgressionCoordinate a z) * Fb (realProgressionCoordinate b z) =
       w z * (Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2) * Gg (z.1 + jr * z.2)) := by
     intro z
     by_cases hz : w z = 0
     · simp [hz]
     have hmem (l : Fin 4) : realProgressionCoordinate l z ∈ I := by
-      have h := hw.support z hz l
-      have hm := mul_nonneg κ.margin_pos.le hr.le
+      have! h := hw.support z hz l
+      have! hm := mul_nonneg κ.margin_pos.le hr.le
       exact ⟨by linarith [h.1], by linarith [h.2]⟩
     rw [hGa, hGb, hGg, ← hcoord a, ← hcoord b, ← hcoord j, Set.indicator_of_mem (hmem a),
       Set.indicator_of_mem (hmem b), Set.indicator_of_mem (hmem j)]
@@ -442,9 +444,9 @@ theorem slotTriple_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {
   simp_rw [hrestr]
   set! Tr : ℝ × ℝ → ℂ := fun z => Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2) * Gg (z.1 + jr * z.2)
     with hTr
-  have hTri : Integrable Tr :=
+  have! hTri : Integrable Tr :=
     slotTriple_integrable hab' hja' hjb' hGam hGbm hGgm hGa2 hGb2 hGg1
-  have hTrnorm : Integrable (fun z => ‖Tr z‖) := hTri.norm
+  have! hTrnorm : Integrable (fun z => ‖Tr z‖) := hTri.norm
   -- the kernel expansion
   obtain ⟨hcs, hct, hexp⟩ := admissibleKernel_fourier_expansion hr hw
   set c := periodicFourierCoeff (cubePeriodization (kernelUnitRescale a₀ r w) 16) with hc
@@ -452,14 +454,14 @@ theorem slotTriple_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {
   set! E : (Fin 2 → ℤ) → ℝ × ℝ → ℂ := fun v z =>
     (Real.fourierChar ((v 0 : ℝ) * ((z.1 - c₀) / r / 16) + (v 1 : ℝ) * (z.2 / r / 16)) : ℂ)
     with hE
-  have hab1 := fin4_slot_sep hab
-  have har3 : |ar| ≤ 3 := by
+  have! hab1 := fin4_slot_sep hab
+  have! har3 : |ar| ≤ 3 := by
     rw [har, abs_of_nonneg (Nat.cast_nonneg _)]
     have := a.isLt; exact_mod_cast (by omega : (a : ℕ) ≤ 3)
-  have hpt : ∀ z : ℝ × ℝ, HasSum (fun v => c v * (E v z * Tr z)) (w z * Tr z) := by
+  have! hpt : ∀ z : ℝ × ℝ, HasSum (fun v => c v * (E v z * Tr z)) (w z * Tr z) := by
     expose_names
     exact @slotTriple_form_le_hpt a₀ r hr w j a b G Fa Fb hGa hGb hexp hc₀ hE hab1 har3
-  have hchm : Continuous (fun t : ℝ => (Real.fourierChar t : ℂ)) :=
+  have! hchm : Continuous (fun t : ℝ => (Real.fourierChar t : ℂ)) :=
     continuous_subtype_val.comp Real.continuous_fourierChar
   have hEm (v : Fin 2 → ℤ) : Measurable (E v) := hchm.measurable.comp (by fun_prop)
   have hE1 (v : Fin 2 → ℤ) (z : ℝ × ℝ) : ‖E v z‖ ≤ 1 := by simp [hE]
@@ -642,14 +644,14 @@ theorem tag_phase_identity {d : ℕ} (C : Matrix (Fin d) (Fin d) ℚ) (θ : Fin 
         (fun b => Di b + (tagWeight i l : ℝ) * (Dp b - Di b) - k l b)) =
       -∑ l : Fin 4, (slotCoeff l : ℝ) *
         chartMatrixPhase C (fun a => θ a * (x + ((l : ℕ) : ℝ) * t)) (k l) := by
-  have hw : ∀ l : Fin 4, (tagWeight i l : ℝ) =
+  have! hw : ∀ l : Fin 4, (tagWeight i l : ℝ) =
       (((l : ℕ) : ℝ) - ((i : ℕ) : ℝ)) * (((tagPartner i : ℕ) : ℝ) - ((i : ℕ) : ℝ)) := by
     intro l; simp [tagWeight]
-  have key : ∀ a b : Fin d, ∑ l : Fin 4, (slotCoeff l : ℝ) *
+  have! key : ∀ a b : Fin d, ∑ l : Fin 4, (slotCoeff l : ℝ) *
       (θ a * (x + ((l : ℕ) : ℝ) * t) * (C a b : ℝ) *
         (Di b + (tagWeight i l : ℝ) * (Dp b - Di b))) = 0 := by
     intro a b
-    have h := slotCoeff_quadratic
+    have! h := slotCoeff_quadratic
       (θ a * (C a b : ℝ) * (x * Di b - x * ((i : ℕ) : ℝ) * (((tagPartner i : ℕ) : ℝ) -
         ((i : ℕ) : ℝ)) * (Dp b - Di b)))
       (θ a * (C a b : ℝ) * (t * Di b + (x - t * ((i : ℕ) : ℝ)) *
@@ -660,8 +662,8 @@ theorem tag_phase_identity {d : ℕ} (C : Matrix (Fin d) (Fin d) ℚ) (θ : Fin 
     intro l _
     rw [hw l]
     ring
-  have hq := slotCoeff_quadratic (lam * x ^ 2) (2 * lam * x * t) (lam * t ^ 2)
-  have hsplit : ∀ l : Fin 4, chartMatrixPhase C (fun a => θ a * (x + ((l : ℕ) : ℝ) * t))
+  have! hq := slotCoeff_quadratic (lam * x ^ 2) (2 * lam * x * t) (lam * t ^ 2)
+  have! hsplit : ∀ l : Fin 4, chartMatrixPhase C (fun a => θ a * (x + ((l : ℕ) : ℝ) * t))
       (fun b => Di b + (tagWeight i l : ℝ) * (Dp b - Di b) - k l b) =
       ∑ a, ∑ b, θ a * (x + ((l : ℕ) : ℝ) * t) * (C a b : ℝ) *
         (Di b + (tagWeight i l : ℝ) * (Dp b - Di b)) -
@@ -674,7 +676,7 @@ theorem tag_phase_identity {d : ℕ} (C : Matrix (Fin d) (Fin d) ℚ) (θ : Fin 
     apply Finset.sum_congr rfl; intro b _
     ring
   simp_rw [hsplit]
-  have e1 : ∀ l : Fin 4, (slotCoeff l : ℝ) * (lam * (x + ((l : ℕ) : ℝ) * t) ^ 2 +
+  have! e1 : ∀ l : Fin 4, (slotCoeff l : ℝ) * (lam * (x + ((l : ℕ) : ℝ) * t) ^ 2 +
       (∑ a, ∑ b, θ a * (x + ((l : ℕ) : ℝ) * t) * (C a b : ℝ) *
         (Di b + (tagWeight i l : ℝ) * (Dp b - Di b)) -
       chartMatrixPhase C (fun a => θ a * (x + ((l : ℕ) : ℝ) * t)) (k l))) =
@@ -684,7 +686,7 @@ theorem tag_phase_identity {d : ℕ} (C : Matrix (Fin d) (Fin d) ℚ) (θ : Fin 
         (Di b + (tagWeight i l : ℝ) * (Dp b - Di b))) -
       (slotCoeff l : ℝ) * chartMatrixPhase C (fun a => θ a * (x + ((l : ℕ) : ℝ) * t)) (k l) := by
     intro l
-    have hc : ∑ a, ∑ b, (slotCoeff l : ℝ) * (θ a * (x + ((l : ℕ) : ℝ) * t) * (C a b : ℝ) *
+    have! hc : ∑ a, ∑ b, (slotCoeff l : ℝ) * (θ a * (x + ((l : ℕ) : ℝ) * t) * (C a b : ℝ) *
         (Di b + (tagWeight i l : ℝ) * (Dp b - Di b))) =
         (slotCoeff l : ℝ) * ∑ a, ∑ b, θ a * (x + ((l : ℕ) : ℝ) * t) * (C a b : ℝ) *
           (Di b + (tagWeight i l : ℝ) * (Dp b - Di b)) := by
@@ -1026,22 +1028,22 @@ theorem tagTerm_factor (θ : Fin d → ℝ) (C : Matrix (Fin d) (Fin d) ℚ) (la
   set X₃ := ∑ a, (s₃ a : ℝ) * ((tagCarry i (tagThird i) n mp m₃ a : ℝ) - (k₃ a : ℝ)) / 9
   set X₄ := ∑ a, (s₄ a : ℝ) * ((tagCarry i (tagFourth i) n mp m₄ a : ℝ) - (k₄ a : ℝ)) / 9
   set Φ := tagPhiArg θ C lam μ i x t mp m₃ m₄ k₃ k₄
-  have hZ : K + 0 * yi ^ 2 + μ * yi + S1 + Z0 + Pq + Pl + S2 + Pc + Tq3 + Tl3 + S3 + Tc3 +
+  have! hZ : K + 0 * yi ^ 2 + μ * yi + S1 + Z0 + Pq + Pl + S2 + Pc + Tq3 + Tl3 + S3 + Tc3 +
       Tq4 + Tl4 + S4 + Tc4 = X₃ + X₄ + Φ := by
-    have hres := tag_residue_args θ i x t n mp m₃ m₄ k₃ k₄ s₃ s₄
-    have h0 : Z0 = 0 := chartMatrixPhase_zero_matrix _ _
-    have hPl : Pl = 0 := by simp only [Pl, chartMatrixPhase_zero_vec, mul_zero, zero_mul]
-    have hPc : Pc = -(slotCoeff (tagPartner i) : ℝ) *
+    have! hres := tag_residue_args θ i x t n mp m₃ m₄ k₃ k₄ s₃ s₄
+    have! h0 : Z0 = 0 := chartMatrixPhase_zero_matrix _ _
+    have! hPl : Pl = 0 := by simp only [Pl, chartMatrixPhase_zero_vec, mul_zero, zero_mul]
+    have! hPc : Pc = -(slotCoeff (tagPartner i) : ℝ) *
         chartMatrixPhase C (fun a => θ a * yp) (tagLift θ yp mp) := by
       simp only [Pc, chartMatrixPhase_intSmul]; push_cast; ring
-    have hTc3 : Tc3 = -(slotCoeff (tagThird i) : ℝ) *
+    have! hTc3 : Tc3 = -(slotCoeff (tagThird i) : ℝ) *
         chartMatrixPhase C (fun a => θ a * y₃) (tagLift θ y₃ m₃) := by
       simp only [Tc3, chartMatrixPhase_intSmul]; push_cast; ring
-    have hTc4 : Tc4 = -(slotCoeff (tagFourth i) : ℝ) *
+    have! hTc4 : Tc4 = -(slotCoeff (tagFourth i) : ℝ) *
         chartMatrixPhase C (fun a => θ a * y₄) (tagLift θ y₄ m₄) := by
       simp only [Tc4, chartMatrixPhase_intSmul]; push_cast; ring
-    have hl3 := chartMatrixPhase_lineLeft C θ y₃ (fun a => (k₃ a : ℝ))
-    have hl4 := chartMatrixPhase_lineLeft C θ y₄ (fun a => (k₄ a : ℝ))
+    have! hl3 := chartMatrixPhase_lineLeft C θ y₃ (fun a => (k₃ a : ℝ))
+    have! hl4 := chartMatrixPhase_lineLeft C θ y₄ (fun a => (k₄ a : ℝ))
     simp only [Φ, tagPhiArg]
     rw [h0, hPl, hPc, hTc3, hTc4, hl3, hl4]
     simp only [Tl3, Tl4, Pq, Tq3, Tq4]
@@ -1177,27 +1179,27 @@ theorem tag_tuple_sum (θ : Fin d → ℝ) (C : Matrix (Fin d) (Fin d) ℚ) (lam
   set A := χ Di * tagPart Dp * tagPart D₃ * tagPart D₄ with hAdef
   set κ₃ := tagCarry i (tagThird i) n mp m₃
   set κ₄ := tagCarry i (tagFourth i) n mp m₄
-  have hc := chartMatrixPhase_intSmul C (slotCoeff i) (fun a => θ a * (x + ((i : ℕ) : ℝ) * t)) Di
+  have! hc := chartMatrixPhase_intSmul C (slotCoeff i) (fun a => θ a * (x + ((i : ℕ) : ℝ) * t)) Di
   by_cases hA : A = 0
   · have hR : ∀ e₁ e₂ : ℂ, e₁ * (χ Di * e₂) * tagPart Dp * tagPart D₃ * tagPart D₄ =
         A * (e₁ * e₂) := fun e₁ e₂ => by rw [hAdef]; ring
     rw [hR, hA]
     simp
-  have hχ : χ Di ≠ 0 := by
+  have! hχ : χ Di ≠ 0 := by
     intro h; apply hA; rw [hAdef, h]; ring
-  have hp : tagPart Dp ≠ 0 := by
+  have! hp : tagPart Dp ≠ 0 := by
     intro h; apply hA; rw [hAdef, h]; ring
-  have h3 : tagPart D₃ ≠ 0 := by
+  have! h3 : tagPart D₃ ≠ 0 := by
     intro h; apply hA; rw [hAdef, h]; ring
-  have h4 : tagPart D₄ ≠ 0 := by
+  have! h4 : tagPart D₄ ≠ 0 := by
     intro h; apply hA; rw [hAdef, h]; ring
-  have hκ₃ : κ₃ ∈ slowValueBox d 4 :=
+  have! hκ₃ : κ₃ ∈ slowValueBox d 4 :=
     tagCarry_mem θ i (tagThird i) x t n mp m₃ (hχs _ hχ) (tagPart_ne_zero hp)
       (tagPart_ne_zero h3)
-  have hκ₄ : κ₄ ∈ slowValueBox d 4 :=
+  have! hκ₄ : κ₄ ∈ slowValueBox d 4 :=
     tagCarry_mem θ i (tagFourth i) x t n mp m₄ (hχs _ hχ) (tagPart_ne_zero hp)
       (tagPart_ne_zero h4)
-  have inner : ∀ (k₃ : Fin d → ℤ) (s₃ : Fin d → ℕ), ∑ k₄ ∈ slowValueBox d 4, ∑ s₄ ∈ residueBox d 9,
+  have! inner : ∀ (k₃ : Fin d → ℤ) (s₃ : Fin d → ℕ), ∑ k₄ ∈ slowValueBox d 4, ∑ s₄ ∈ residueBox d 9,
       A * ((((9 : ℂ) ^ d)⁻¹ * (Real.fourierChar (∑ a, (s₃ a : ℝ) *
           ((κ₃ a : ℝ) - (k₃ a : ℝ)) / 9) : ℂ)) *
         (((9 : ℂ) ^ d)⁻¹ * (Real.fourierChar (∑ a, (s₄ a : ℝ) *
@@ -1396,11 +1398,11 @@ theorem tag_unit_decomposition (A : QuadraticChartData d) {H : ℝ}
     intro n hn
     by_contra hb
     apply hn
-    have h0 : χ (u - fun a => (n a : ℝ)) = 0 := by
+    have! h0 : χ (u - fun a => (n a : ℝ)) = 0 := by
       by_contra hne
       exact hb (mem_chartLatticeBox_of_bound (hχs _ hne))
     simp [h0]
-  have hatom : ∀ (B : QuadraticChartData d), B.horizontal = A.horizontal →
+  have! hatom : ∀ (B : QuadraticChartData d), B.horizontal = A.horizontal →
       quadraticChartAtom B y = (Real.fourierChar (B.quadratic * y ^ 2 + B.linear * y) : ℂ) *
         ∑' n : Fin d → ℤ, B.amplitude (u - fun a => (n a : ℝ)) *
           (Real.fourierChar (chartMatrixPhase B.matrix u (u - fun a => (n a : ℝ))) : ℂ) := by
@@ -1408,13 +1410,13 @@ theorem tag_unit_decomposition (A : QuadraticChartData d) {H : ℝ}
     rw [quadraticChartAtom]
     congr 1
     apply tsum_congr; intro n
-    have h1 : chartLatticeRemainder B y n = u - fun a => (n a : ℝ) := by
+    have! h1 : chartLatticeRemainder B y n = u - fun a => (n a : ℝ) := by
       funext a; simp [chartLatticeRemainder, hB, hu]
-    have h2 : chartHorizontalPosition B y = u := by
+    have! h2 : chartHorizontalPosition B y = u := by
       funext a; simp [chartHorizontalPosition, hB, hu]
     rw [quadraticChartLatticeSummand, h1, h2]
   rw [hatom A rfl]
-  have step1 : (∑' n : Fin d → ℤ, χ (u - fun a => (n a : ℝ)) *
+  have! step1 : (∑' n : Fin d → ℤ, χ (u - fun a => (n a : ℝ)) *
       (Real.fourierChar (chartMatrixPhase M u (u - fun a => (n a : ℝ))) : ℂ)) =
       ∑' n : Fin d → ℤ, ∑ q ∈ slowValueBox d K,
         χ (u - fun a => (n a : ℝ)) * tagPart ((u - fun a => (n a : ℝ)) - fun a => (q a : ℝ)) *
@@ -1434,7 +1436,7 @@ theorem tag_unit_decomposition (A : QuadraticChartData d) {H : ℝ}
     (tagPiece A.amplitude q) (tagPiece_smooth A.smooth q)
     (tagPiece_hasCompactSupport A.amplitude q)) rfl]
   simp only [mkQuadraticChart]
-  have hre : (∑' n : Fin d → ℤ, χ (u - fun a => (n a : ℝ)) *
+  have! hre : (∑' n : Fin d → ℤ, χ (u - fun a => (n a : ℝ)) *
       tagPart ((u - fun a => (n a : ℝ)) - fun a => (q a : ℝ)) *
         (Real.fourierChar (chartMatrixPhase M u (u - fun a => (n a : ℝ))) : ℂ)) =
       (∑' n : Fin d → ℤ, tagPiece χ q (u - fun a => (n a : ℝ)) *
@@ -1443,12 +1445,12 @@ theorem tag_unit_decomposition (A : QuadraticChartData d) {H : ℝ}
     rw [← tsum_mul_right, ← (Equiv.subRight q).tsum_eq]
     apply tsum_congr; intro n
     simp only [Equiv.subRight_apply, tagPiece]
-    have e1 : (u - fun a => ((n - q) a : ℝ)) = (u - fun a => (n a : ℝ)) + fun a => (q a : ℝ) := by
+    have! e1 : (u - fun a => ((n - q) a : ℝ)) = (u - fun a => (n a : ℝ)) + fun a => (q a : ℝ) := by
       funext a; simp; ring
-    have e2 : ((u - fun a => (n a : ℝ)) + fun a => (q a : ℝ)) - (fun a => (q a : ℝ)) =
+    have! e2 : ((u - fun a => (n a : ℝ)) + fun a => (q a : ℝ)) - (fun a => (q a : ℝ)) =
         u - fun a => (n a : ℝ) := by
       funext a; simp
-    have e3 : chartMatrixPhase M u (fun a => (q a : ℝ)) =
+    have! e3 : chartMatrixPhase M u (fun a => (q a : ℝ)) =
         y * chartMatrixPhase M A.horizontal (fun a => (q a : ℝ)) := by
       rw [hu]; exact chartMatrixPhase_lineLeft _ _ _ _
     rw [e1, e2, chartMatrixPhase_add_right, fc_add, e3]
@@ -1651,66 +1653,66 @@ theorem tagPieceEnv_budget (c₀ : ℕ) :
   set c₁ : ℝ := (eR : ℝ) + 3 * c₀ + 10 with hc₁
   set f : ℝ := (Kρ : ℝ) + 20 with hf
   set c₂ : ℝ := Real.log f + 1 with hc₂
-  have hf1 : 20 ≤ f := by rw [hf]; have : (0 : ℝ) ≤ Kρ := Nat.cast_nonneg _; linarith
-  have hc₂0 : 0 ≤ c₂ := by
+  have! hf1 : 20 ≤ f := by rw [hf]; have : (0 : ℝ) ≤ Kρ := Nat.cast_nonneg _; linarith
+  have! hc₂0 : 0 ≤ c₂ := by
     rw [hc₂]; have := Real.log_nonneg (by linarith : (1 : ℝ) ≤ f); linarith
-  have hc₁0 : 0 ≤ c₁ := by rw [hc₁]; positivity
+  have! hc₁0 : 0 ≤ c₁ := by rw [hc₁]; positivity
   refine ⟨⌈2 * c₁ * c₂⌉₊ + 2, by omega, ?_⟩
   intro d H S hH hdH hS0 hS
   set X := 1 + Real.log H with hX
-  have hH1 : 1 ≤ H := by linarith [Real.add_one_le_exp (2 : ℝ)]
-  have hH0 : 0 < H := by linarith
-  have hlogH2 : 2 ≤ Real.log H := by
+  have! hH1 : 1 ≤ H := by linarith [Real.add_one_le_exp (2 : ℝ)]
+  have! hH0 : 0 < H := by linarith
+  have! hlogH2 : 2 ≤ Real.log H := by
     rw [Real.le_log_iff_exp_le hH0]; exact hH
-  have hX1 : 1 ≤ X := by linarith
+  have! hX1 : 1 ≤ X := by linarith
   set W := f * H with hW
-  have hW20 : 20 ≤ W := hf1.trans (le_mul_of_one_le_right (by linarith) hH1)
-  have hW1 : 1 ≤ W := by linarith
-  have hHW : H ≤ W := le_mul_of_one_le_left hH0.le (by linarith)
-  have hlogW : Real.log W ≤ c₂ * X := by
+  have! hW20 : 20 ≤ W := hf1.trans (le_mul_of_one_le_right (by linarith) hH1)
+  have! hW1 : 1 ≤ W := by linarith
+  have! hHW : H ≤ W := le_mul_of_one_le_left hH0.le (by linarith)
+  have! hlogW : Real.log W ≤ c₂ * X := by
     rw [hW, Real.log_mul (by linarith) hH0.ne', hc₂]
-    have hlf := Real.log_nonneg (by linarith : (1 : ℝ) ≤ f)
-    have hlH := Real.log_nonneg hH1
+    have! hlf := Real.log_nonneg (by linarith : (1 : ℝ) ≤ f)
+    have! hlH := Real.log_nonneg hH1
     have := mul_nonneg hlf hlH
     calc Real.log f + Real.log H ≤ Real.log f + Real.log f * Real.log H + 1 + Real.log H := by
           linarith
       _ = (Real.log f + 1) * X := by rw [hX]; ring
-  have hlogle : Real.log H + 1 ≤ H := by
+  have! hlogle : Real.log H + 1 ≤ H := by
     have := Real.log_le_sub_one_of_pos hH0; linarith
-  have hd0 : (0 : ℝ) ≤ d := Nat.cast_nonneg d
-  have hdW : (d : ℝ) + 2 ≤ W := by nlinarith only [hf, hdH, hlogle]
-  have hKρW : (Kρ : ℝ) ≤ W := by
+  have! hd0 : (0 : ℝ) ≤ d := Nat.cast_nonneg d
+  have! hdW : (d : ℝ) + 2 ≤ W := by nlinarith only [hf, hdH, hlogle]
+  have! hKρW : (Kρ : ℝ) ≤ W := by
     have : (Kρ : ℝ) ≤ f := by rw [hf]; linarith
     exact this.trans (le_mul_of_one_le_right (by linarith) hH1)
-  have henv : ∀ m : ℕ, m ≤ d + 1 → tagPieceEnv d c₀ H S m ≤ W ^ (3 * c₀ + (eR + 1) * m) := by
+  have! henv : ∀ m : ℕ, m ≤ d + 1 → tagPieceEnv d c₀ H S m ≤ W ^ (3 * c₀ + (eR + 1) * m) := by
     intro m hm
-    have hm1 : (m + 1 : ℝ) ≤ W := by
+    have! hm1 : (m + 1 : ℝ) ≤ W := by
       have : (m : ℝ) ≤ d + 1 := by exact_mod_cast hm
       linarith
-    have hKχ : H ^ (2 * c₀) * (m + 1 : ℝ) ^ c₀ ≤ W ^ (3 * c₀) := by
+    have! hKχ : H ^ (2 * c₀) * (m + 1 : ℝ) ^ c₀ ≤ W ^ (3 * c₀) := by
       calc H ^ (2 * c₀) * (m + 1 : ℝ) ^ c₀ ≤ W ^ (2 * c₀) * W ^ c₀ :=
             mul_le_mul (pow_le_pow_left₀ hH0.le hHW _) (pow_le_pow_left₀ (by positivity) hm1 _)
               (by positivity) (by positivity)
         _ = W ^ (3 * c₀) := by rw [← pow_add]; ring_nf
-    have hT2 : (d : ℝ) * ((Kρ : ℝ) * (m + 1 : ℝ)) ^ (2 * Kρ) ≤ W ^ eR := by
-      have h1 : (Kρ : ℝ) * (m + 1 : ℝ) ≤ W ^ 2 := by
+    have! hT2 : (d : ℝ) * ((Kρ : ℝ) * (m + 1 : ℝ)) ^ (2 * Kρ) ≤ W ^ eR := by
+      have! h1 : (Kρ : ℝ) * (m + 1 : ℝ) ≤ W ^ 2 := by
         rw [sq]; exact mul_le_mul hKρW hm1 (by positivity) (by linarith)
       calc (d : ℝ) * ((Kρ : ℝ) * (m + 1 : ℝ)) ^ (2 * Kρ) ≤ W * (W ^ 2) ^ (2 * Kρ) :=
             mul_le_mul (by linarith) (pow_le_pow_left₀ (by positivity) h1 _) (by positivity)
               (by linarith)
         _ = W ^ (1 + 4 * Kρ) := by rw [← pow_mul, ← pow_succ']; ring_nf
         _ ≤ W ^ eR := pow_le_pow_right₀ hW1 (by rw [heR]; omega)
-    have hT3 : (m + 1 : ℝ) * (2 * Real.pi) * S ≤ W ^ eR := by
-      have hpi : 2 * Real.pi ≤ W := by linarith [Real.pi_lt_d2]
-      have hSW : S ≤ W := by nlinarith only [hdH, hS, hlogle, hKρW]
+    have! hT3 : (m + 1 : ℝ) * (2 * Real.pi) * S ≤ W ^ eR := by
+      have! hpi : 2 * Real.pi ≤ W := by linarith [Real.pi_lt_d2]
+      have! hSW : S ≤ W := by nlinarith only [hdH, hS, hlogle, hKρW]
       calc (m + 1 : ℝ) * (2 * Real.pi) * S ≤ W * W * W := by
             apply mul_le_mul (mul_le_mul hm1 hpi (by positivity) (by linarith)) hSW hS0
               (by positivity)
         _ = W ^ 3 := by ring
         _ ≤ W ^ eR := pow_le_pow_right₀ hW1 (by rw [heR]; omega)
-    have hT1 : H ^ (2 * c₀) * (m + 1 : ℝ) ^ c₀ ≤ W ^ eR :=
+    have! hT1 : H ^ (2 * c₀) * (m + 1 : ℝ) ^ c₀ ≤ W ^ eR :=
       hKχ.trans (pow_le_pow_right₀ hW1 (by rw [heR]; omega))
-    have hR : H ^ (2 * c₀) * (m + 1 : ℝ) ^ c₀ + (d : ℝ) * ((Kρ : ℝ) * (m + 1 : ℝ)) ^ (2 * Kρ) +
+    have! hR : H ^ (2 * c₀) * (m + 1 : ℝ) ^ c₀ + (d : ℝ) * ((Kρ : ℝ) * (m + 1 : ℝ)) ^ (2 * Kρ) +
         (m + 1) * (2 * Real.pi) * S ≤ W ^ (eR + 1) := by
       rw [pow_succ]
       have : 0 ≤ W ^ eR := by positivity
@@ -1721,46 +1723,46 @@ theorem tagPieceEnv_budget (c₀ : ℕ) :
         W ^ (3 * c₀) * (W ^ (eR + 1)) ^ m :=
           mul_le_mul hKχ (pow_le_pow_left₀ (by positivity) hR m) (by positivity) (by positivity)
       _ = W ^ (3 * c₀ + (eR + 1) * m) := by rw [← pow_mul, ← pow_add]
-  have hN : (2 * (3 / 4 + 1) + 3 : ℝ) ^ d ≤ W ^ d :=
+  have! hN : (2 * (3 / 4 + 1) + 3 : ℝ) ^ d ≤ W ^ d :=
     pow_le_pow_left₀ (by norm_num) (by linarith) d
-  have h7 : (7 : ℝ) ^ d ≤ W ^ d := pow_le_pow_left₀ (by norm_num) (by linarith) d
-  have hsq : Real.sqrt d ^ (d + 1) ≤ W ^ (d + 1) := by
+  have! h7 : (7 : ℝ) ^ d ≤ W ^ d := pow_le_pow_left₀ (by norm_num) (by linarith) d
+  have! hsq : Real.sqrt d ^ (d + 1) ≤ W ^ (d + 1) := by
     apply pow_le_pow_left₀ (Real.sqrt_nonneg _)
     calc Real.sqrt d ≤ Real.sqrt (W ^ 2) := Real.sqrt_le_sqrt (by nlinarith only [hdH, hHW, hlogle])
       _ = W := Real.sqrt_sq (by linarith)
   set! E := 3 * d + 2 + 3 * c₀ + (eR + 1) * (d + 1) with hE
-  have hE0 : tagPieceEnv d c₀ H S 0 ≤ W ^ E :=
+  have! hE0 : tagPieceEnv d c₀ H S 0 ≤ W ^ E :=
     (henv 0 (by omega)).trans (pow_le_pow_right₀ hW1 (by rw [hE]; nlinarith only))
-  have hE1 := henv (d + 1) le_rfl
-  have hEnv0 : 0 ≤ tagPieceEnv d c₀ H S 0 := by unfold tagPieceEnv; positivity
-  have hEnv1 : 0 ≤ tagPieceEnv d c₀ H S (d + 1) := by unfold tagPieceEnv; positivity
-  have a1 : (2 * (3 / 4 + 1) + 3 : ℝ) ^ d * tagPieceEnv d c₀ H S 0 ≤ W ^ d * W ^ E :=
+  have! hE1 := henv (d + 1) le_rfl
+  have! hEnv0 : 0 ≤ tagPieceEnv d c₀ H S 0 := by unfold tagPieceEnv; positivity
+  have! hEnv1 : 0 ≤ tagPieceEnv d c₀ H S (d + 1) := by unfold tagPieceEnv; positivity
+  have! a1 : (2 * (3 / 4 + 1) + 3 : ℝ) ^ d * tagPieceEnv d c₀ H S 0 ≤ W ^ d * W ^ E :=
     mul_le_mul hN hE0 hEnv0 (by positivity)
-  have a2 : 7 ^ d * ((2 * (3 / 4 + 1) + 3 : ℝ) ^ d * tagPieceEnv d c₀ H S (d + 1)) *
+  have! a2 : 7 ^ d * ((2 * (3 / 4 + 1) + 3 : ℝ) ^ d * tagPieceEnv d c₀ H S (d + 1)) *
       Real.sqrt d ^ (d + 1) ≤
       W ^ d * (W ^ d * W ^ (3 * c₀ + (eR + 1) * (d + 1))) * W ^ (d + 1) := by
     apply mul_le_mul (mul_le_mul h7 (mul_le_mul hN hE1 hEnv1 (by positivity)) (by positivity)
       (by positivity)) hsq (by positivity) (by positivity)
-  have b1 : W ^ d * W ^ E ≤ W ^ (E + d + 1) := by
+  have! b1 : W ^ d * W ^ E ≤ W ^ (E + d + 1) := by
     rw [← pow_add]; exact pow_le_pow_right₀ hW1 (by omega)
-  have b2 : W ^ d * (W ^ d * W ^ (3 * c₀ + (eR + 1) * (d + 1))) * W ^ (d + 1) ≤
+  have! b2 : W ^ d * (W ^ d * W ^ (3 * c₀ + (eR + 1) * (d + 1))) * W ^ (d + 1) ≤
       W ^ (E + d + 1) := by
     rw [← pow_add, ← pow_add, ← pow_add]
     exact pow_le_pow_right₀ hW1 (by rw [hE]; nlinarith only)
-  have htot : (2 * (3 / 4 + 1) + 3 : ℝ) ^ d * tagPieceEnv d c₀ H S 0 +
+  have! htot : (2 * (3 / 4 + 1) + 3 : ℝ) ^ d * tagPieceEnv d c₀ H S 0 +
       2 * (7 ^ d * ((2 * (3 / 4 + 1) + 3 : ℝ) ^ d * tagPieceEnv d c₀ H S (d + 1)) *
         Real.sqrt d ^ (d + 1)) ≤ W ^ (E + d + 1) * 3 := by
     linarith [a2.trans b2]
-  have hE' : ((E + d + 1 + 2 : ℕ) : ℝ) ≤ c₁ * X := by
+  have! hE' : ((E + d + 1 + 2 : ℕ) : ℝ) ≤ c₁ * X := by
     rw [hE, hc₁, hX, heR]
     push_cast
-    have hdX : (d : ℝ) ≤ Real.log H := hdH
-    have hc0 : (0 : ℝ) ≤ c₀ := Nat.cast_nonneg _
-    have hK0 : (0 : ℝ) ≤ Kρ := Nat.cast_nonneg _
+    have! hdX : (d : ℝ) ≤ Real.log H := hdH
+    have! hc0 : (0 : ℝ) ≤ c₀ := Nat.cast_nonneg _
+    have! hK0 : (0 : ℝ) ≤ Kρ := Nat.cast_nonneg _
     nlinarith only [hdH]
-  have hfin : W ^ (E + d + 1) * 3 ≤ W ^ (E + d + 1 + 2) := by
+  have! hfin : W ^ (E + d + 1) * 3 ≤ W ^ (E + d + 1 + 2) := by
     rw [pow_add _ (E + d + 1) 2]
-    have h3 : (3 : ℝ) ≤ W ^ 2 := by
+    have! h3 : (3 : ℝ) ≤ W ^ 2 := by
       have := le_self_pow₀ hW1 (by norm_num : (2 : ℕ) ≠ 0); linarith
     exact mul_le_mul_of_nonneg_left h3 (by positivity)
   calc _ ≤ W ^ (E + d + 1) * 3 := htot
@@ -1954,26 +1956,26 @@ theorem tag_single_term_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {
     ‖(r : ℂ)⁻¹ ^ 2 * ∫ z : ℝ × ℝ, w z * S (realProgressionCoordinate i z) *
         G (realProgressionCoordinate j z) * Fa (realProgressionCoordinate a z) *
         Fb (realProgressionCoordinate b z)‖ ≤ kernelFourierConst κ * (3 * t) * B := by
-  have ht : 0 ≤ t := by
-    have h0 := (norm_nonneg _).trans (hM 0)
+  have! ht : 0 ≤ t := by
+    have! h0 := (norm_nonneg _).trans (hM 0)
     exact nonneg_of_mul_nonneg_right (by linarith) hr
-  have hK := kernelFourierConst_nonneg κ
-  have hchm : Continuous (fun s : ℝ => (Real.fourierChar s : ℂ)) :=
+  have! hK := kernelFourierConst_nonneg κ
+  have! hchm : Continuous (fun s : ℝ => (Real.fourierChar s : ℂ)) :=
     continuous_subtype_val.comp Real.continuous_fourierChar
-  have hT := kernelTriple_integrable hr hw hab hja hjb hGm hFam hFbm hG2 hFa2 hFb2
+  have! hT := kernelTriple_integrable hr hw hab hja hjb hGm hFam hFbm hG2 hFa2 hFb2
   set! α := slotAlpha ((a : ℕ) : ℝ) ((b : ℕ) : ℝ) ((i : ℕ) : ℝ)
   set! α' := slotBeta ((a : ℕ) : ℝ) ((b : ℕ) : ℝ) ((i : ℕ) : ℝ)
-  have hab' : ((a : ℕ) : ℝ) ≠ ((b : ℕ) : ℝ) := by
+  have! hab' : ((a : ℕ) : ℝ) ≠ ((b : ℕ) : ℝ) := by
     intro h; have := fin4_slot_sep hab; rw [h, sub_self, abs_zero] at this; norm_num at this
   set! Ψ : ι → ℝ × ℝ → ℂ := fun ν z => w z * (Real.fourierChar (β ν * realProgressionCoordinate i
       z) : ℂ) *
     G (realProgressionCoordinate j z) * Fa (realProgressionCoordinate a z) *
     Fb (realProgressionCoordinate b z) with hΨ
   have hΨi (ν : ι) : Integrable (Ψ ν) := by
-    have hcz : Continuous (fun z : ℝ × ℝ =>
+    have! hcz : Continuous (fun z : ℝ × ℝ =>
         (Real.fourierChar (β ν * realProgressionCoordinate i z) : ℂ)) :=
       hchm.comp (continuous_const.mul (continuous_realProgressionCoordinate i))
-    have h := hT.bdd_mul (c := 1) hcz.aestronglyMeasurable
+    have! h := hT.bdd_mul (c := 1) hcz.aestronglyMeasurable
       (Filter.Eventually.of_forall fun z => by simp)
     refine h.congr (Filter.Eventually.of_forall fun z => ?_)
     simp only [hΨ]; ring
@@ -1983,16 +1985,16 @@ theorem tag_single_term_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {
     rw [← integral_const_mul]
     congr 1; funext z
     simp only [hΨ, norm_mul, Circle.norm_coe, mul_one]
-  have hsumm : Summable (fun ν => ∫ z, ‖c ν * Ψ ν z‖) := by
+  have! hsumm : Summable (fun ν => ∫ z, ‖c ν * Ψ ν z‖) := by
     simp_rw [hΨn]; exact hcs.mul_right P
-  have hint : ∫ z : ℝ × ℝ, w z * S (realProgressionCoordinate i z) *
+  have! hint : ∫ z : ℝ × ℝ, w z * S (realProgressionCoordinate i z) *
       G (realProgressionCoordinate j z) * Fa (realProgressionCoordinate a z) *
       Fb (realProgressionCoordinate b z) = ∑' ν, c ν * ∫ z, Ψ ν z := by
-    have h := integral_tsum_of_summable_integral_norm (fun ν => (hΨi ν).const_mul (c ν)) hsumm
+    have! h := integral_tsum_of_summable_integral_norm (fun ν => (hΨi ν).const_mul (c ν)) hsumm
     simp_rw [integral_const_mul] at h
     rw [h]
     congr 1; funext z
-    have hz := ((hS (realProgressionCoordinate i z)).mul_left (w z)).mul_right
+    have! hz := ((hS (realProgressionCoordinate i z)).mul_left (w z)).mul_right
       (G (realProgressionCoordinate j z) * Fa (realProgressionCoordinate a z) *
         Fb (realProgressionCoordinate b z))
     calc _ = w z * S (realProgressionCoordinate i z) * (G (realProgressionCoordinate j z) *
@@ -2003,22 +2005,22 @@ theorem tag_single_term_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {
   have hterm (ν : ι) : ‖(r : ℂ)⁻¹ ^ 2 * ∫ z, Ψ ν z‖ ≤ kernelFourierConst κ * (3 * t) := by
     set! A' : ℝ → ℂ := fun y => (Real.fourierChar (β ν * α * y) : ℂ) * Fa y
     set! B' : ℝ → ℂ := fun y => (Real.fourierChar (β ν * α' * y) : ℂ) * Fb y
-    have hA'm : Measurable A' := (hchm.measurable.comp (measurable_const.mul measurable_id)).mul
+    have! hA'm : Measurable A' := (hchm.measurable.comp (measurable_const.mul measurable_id)).mul
         hFam
-    have hB'm : Measurable B' := (hchm.measurable.comp (measurable_const.mul measurable_id)).mul
+    have! hB'm : Measurable B' := (hchm.measurable.comp (measurable_const.mul measurable_id)).mul
         hFbm
-    have hA'n : ∀ y, ‖A' y‖ = ‖Fa y‖ := fun y => by simp [A']
-    have hB'n : ∀ y, ‖B' y‖ = ‖Fb y‖ := fun y => by simp [B']
-    have hA'2 : MemLp A' 2 (volume.restrict (Set.Icc a₀ (a₀ + r))) :=
+    have! hA'n : ∀ y, ‖A' y‖ = ‖Fa y‖ := fun y => by simp [A']
+    have! hB'n : ∀ y, ‖B' y‖ = ‖Fb y‖ := fun y => by simp [B']
+    have! hA'2 : MemLp A' 2 (volume.restrict (Set.Icc a₀ (a₀ + r))) :=
       hFa2.of_le hA'm.aestronglyMeasurable (Filter.Eventually.of_forall fun y => (hA'n y).le)
-    have hB'2 : MemLp B' 2 (volume.restrict (Set.Icc a₀ (a₀ + r))) :=
+    have! hB'2 : MemLp B' 2 (volume.restrict (Set.Icc a₀ (a₀ + r))) :=
       hFb2.of_le hB'm.aestronglyMeasurable (Filter.Eventually.of_forall fun y => (hB'n y).le)
-    have hΨe : ∀ z, Ψ ν z = w z * G (realProgressionCoordinate j z) *
+    have! hΨe : ∀ z, Ψ ν z = w z * G (realProgressionCoordinate j z) *
         A' (realProgressionCoordinate a z) * B' (realProgressionCoordinate b z) := by
       intro z
-      have hc := slot_comb (a := ((a : ℕ) : ℝ)) (b := ((b : ℕ) : ℝ)) (j := ((i : ℕ) : ℝ)) hab' z.1
+      have! hc := slot_comb (a := ((a : ℕ) : ℝ)) (b := ((b : ℕ) : ℝ)) (j := ((i : ℕ) : ℝ)) hab' z.1
           z.2
-      have hph : (Real.fourierChar (β ν * realProgressionCoordinate i z) : ℂ) =
+      have! hph : (Real.fourierChar (β ν * realProgressionCoordinate i z) : ℂ) =
           (Real.fourierChar (β ν * α * realProgressionCoordinate a z) : ℂ) *
             (Real.fourierChar (β ν * α' * realProgressionCoordinate b z) : ℂ) := by
         rw [← fc_add]
@@ -2027,27 +2029,27 @@ theorem tag_single_term_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {
         rw [← hc]; ring
       simp only [hΨ, A', B', hph]; ring
     simp_rw [hΨe]
-    have h := slotTriple_form_le hr hw hab hja hjb hGm hA'm hB'm hG2 hA'2 hB'2 hM
+    have! h := slotTriple_form_le hr hw hab hja hjb hGm hA'm hB'm hG2 hA'2 hB'2 hM
     have hn1 : ∫ x in Set.Icc a₀ (a₀ + r), ‖A' x‖ ^ 2 = ∫ x in Set.Icc a₀ (a₀ + r), ‖Fa x‖ ^ 2 := by
       simp_rw [hA'n]
     have hn2 : ∫ x in Set.Icc a₀ (a₀ + r), ‖B' x‖ ^ 2 = ∫ x in Set.Icc a₀ (a₀ + r), ‖Fb x‖ ^ 2 := by
       simp_rw [hB'n]
     rw [hn1, hn2] at h
     refine h.trans ?_
-    have hs1 : Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fa x‖ ^ 2) ≤ 1 :=
+    have! hs1 : Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fa x‖ ^ 2) ≤ 1 :=
       Real.sqrt_le_one.mpr hFa1
-    have hs2 : Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fb x‖ ^ 2) ≤ 1 :=
+    have! hs2 : Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fb x‖ ^ 2) ≤ 1 :=
       Real.sqrt_le_one.mpr hFb1
-    have hrt : r * t / r = t := by field_simp
+    have! hrt : r * t / r = t := by field_simp
     rw [hrt]
-    have h0 : 0 ≤ kernelFourierConst κ * (3 * t) := by positivity
+    have! h0 : 0 ≤ kernelFourierConst κ * (3 * t) := by positivity
     calc kernelFourierConst κ * (3 * t) * Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fa x‖ ^ 2) *
           Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fb x‖ ^ 2) ≤
         kernelFourierConst κ * (3 * t) * 1 * 1 := by gcongr
       _ = _ := by ring
   rw [hint]
   rw [← tsum_mul_left]
-  have hs2 : Summable (fun ν => ‖(r : ℂ)⁻¹ ^ 2 * (c ν * ∫ z, Ψ ν z)‖) := by
+  have! hs2 : Summable (fun ν => ‖(r : ℂ)⁻¹ ^ 2 * (c ν * ∫ z, Ψ ν z)‖) := by
     refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun ν => ?_)
       (hcs.mul_right (kernelFourierConst κ * (3 * t)))
     rw [show (r : ℂ)⁻¹ ^ 2 * (c ν * ∫ z, Ψ ν z) = c ν * ((r : ℂ)⁻¹ ^ 2 * ∫ z, Ψ ν z) by ring,
@@ -2298,9 +2300,9 @@ theorem tag_integrand_expansion {c₀ : ℕ} {H : ℝ} (A : QuadraticChartData d
                 (z b (x + ((b : ℕ) : ℝ) * t) *
                   quadraticChartAtom (tagFactorAt θ C lam i k₃ s₃ k₄ s₄ b)
                     (x + ((b : ℕ) : ℝ) * t)))) := by
-  have hK : H + 1 ≤ ((⌈H⌉₊ + 2 : ℕ) : ℝ) := by
+  have! hK : H + 1 ≤ ((⌈H⌉₊ + 2 : ℕ) : ℝ) := by
     push_cast; have := Nat.le_ceil H; linarith
-  have hdec := tag_unit_decomposition A hA.support hK (x + ((i : ℕ) : ℝ) * t)
+  have! hdec := tag_unit_decomposition A hA.support hK (x + ((i : ℕ) : ℝ) * t)
   rw [hθ, hq, hM] at hdec
   rw [prod_four_distinct hij hia hib hja hjb hab (fun l => z l (x + ((l : ℕ) : ℝ) * t))]
   rw [hzi, hdec]
@@ -2313,7 +2315,7 @@ theorem tag_integrand_expansion {c₀ : ℕ} {H : ℝ} (A : QuadraticChartData d
   apply Finset.sum_congr rfl; intro s₃ _
   apply Finset.sum_congr rfl; intro k₄ _
   apply Finset.sum_congr rfl; intro s₄ _
-  have hp := tag_factor_product θ C lam hij hia hib hja hjb hab k₃ s₃ k₄ s₄ x t
+  have! hp := tag_factor_product θ C lam hij hia hib hja hjb hab k₃ s₃ k₄ s₄ x t
   rw [tagCoef]
   set S := quadraticChartAtom (tagSourceChart θ
     (A.linear + chartMatrixPhase ((slotCoeff i : ℚ) • C) θ (fun a => (q a : ℝ)))
@@ -2343,41 +2345,41 @@ theorem sameTag_final_budget (κ : LocalKernelClass) (D₁ : ℕ) :
         (kernelFourierConst κ * 3 * Real.exp (D₁ * (1 + Real.log H) ^ D₁))) ≤
         Real.exp (D * (1 + Real.log H) ^ D) := by
   set c : ℝ := Real.log (6 * kernelFourierConst κ + 1) with hcdef
-  have hK0 := kernelFourierConst_nonneg κ
-  have hc0 : 0 ≤ c := Real.log_nonneg (by linarith)
+  have! hK0 := kernelFourierConst_nonneg κ
+  have! hc0 : 0 ≤ c := Real.log_nonneg (by linarith)
   refine ⟨⌈c⌉₊ + 7 + D₁ + 2, by omega, ?_⟩
   intro d H hH hdH
   set X := 1 + Real.log H with hX
-  have hH0 : 0 < H := lt_of_lt_of_le (Real.exp_pos 2) hH
-  have hlogH2 : 2 ≤ Real.log H := by rw [Real.le_log_iff_exp_le hH0]; exact hH
-  have hX1 : 1 ≤ X := by linarith
-  have hd0 : (0 : ℝ) ≤ d := Nat.cast_nonneg d
+  have! hH0 : 0 < H := lt_of_lt_of_le (Real.exp_pos 2) hH
+  have! hlogH2 : 2 ≤ Real.log H := by rw [Real.le_log_iff_exp_le hH0]; exact hH
+  have! hX1 : 1 ≤ X := by linarith
+  have! hd0 : (0 : ℝ) ≤ d := Nat.cast_nonneg d
   set D := ⌈c⌉₊ + 7 + D₁ + 2 with hD
   -- the box count
-  have hbox : (2 * ((⌈H⌉₊ + 2 : ℕ) : ℝ) + 1) ^ d * (81 : ℝ) ^ d ≤ Real.exp (7 * X ^ 2) := by
-    have hce : ((⌈H⌉₊ : ℕ) : ℝ) ≤ H + 1 := (Nat.ceil_lt_add_one hH0.le).le
-    have hH1 : (1 : ℝ) ≤ H := by linarith [Real.add_one_le_exp (2 : ℝ)]
-    have h1 : 2 * ((⌈H⌉₊ + 2 : ℕ) : ℝ) + 1 ≤ 9 * H := by push_cast; linarith
-    have h2 : (2 * ((⌈H⌉₊ + 2 : ℕ) : ℝ) + 1) ^ d * (81 : ℝ) ^ d ≤ (729 * H) ^ d := by
+  have! hbox : (2 * ((⌈H⌉₊ + 2 : ℕ) : ℝ) + 1) ^ d * (81 : ℝ) ^ d ≤ Real.exp (7 * X ^ 2) := by
+    have! hce : ((⌈H⌉₊ : ℕ) : ℝ) ≤ H + 1 := (Nat.ceil_lt_add_one hH0.le).le
+    have! hH1 : (1 : ℝ) ≤ H := by linarith [Real.add_one_le_exp (2 : ℝ)]
+    have! h1 : 2 * ((⌈H⌉₊ + 2 : ℕ) : ℝ) + 1 ≤ 9 * H := by push_cast; linarith
+    have! h2 : (2 * ((⌈H⌉₊ + 2 : ℕ) : ℝ) + 1) ^ d * (81 : ℝ) ^ d ≤ (729 * H) ^ d := by
       rw [← mul_pow]
       exact pow_le_pow_left₀ (by positivity) (by nlinarith) d
     refine h2.trans ?_
     rw [← Real.exp_log (pow_pos (by positivity : (0 : ℝ) < 729 * H) d), Real.log_pow,
       Real.log_mul (by norm_num) hH0.ne']
     apply Real.exp_le_exp.mpr
-    have h729 : Real.log 729 ≤ 7 := by
+    have! h729 : Real.log 729 ≤ 7 := by
       rw [Real.log_le_iff_le_exp (by norm_num)]
       have := Real.add_one_le_exp 7
-      have h7 : Real.exp 7 = Real.exp 1 ^ 7 := by rw [← Real.exp_nat_mul]; norm_num
-      have he : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
+      have! h7 : Real.exp 7 = Real.exp 1 ^ 7 := by rw [← Real.exp_nat_mul]; norm_num
+      have! he : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
       rw [h7]
       calc (729 : ℝ) ≤ 2.7 ^ 7 := by norm_num
         _ ≤ Real.exp 1 ^ 7 := pow_le_pow_left₀ (by norm_num) he 7
-    have hlog0 : 0 ≤ Real.log H := by linarith
+    have! hlog0 : 0 ≤ Real.log H := by linarith
     nlinarith only [hdH, h729]
-  have hcK : 2 * (kernelFourierConst κ * 3) ≤ Real.exp c := by
+  have! hcK : 2 * (kernelFourierConst κ * 3) ≤ Real.exp c := by
     rw [hcdef, Real.exp_log (by linarith)]; linarith
-  have hXD : ∀ e : ℕ, e ≤ D → X ^ e ≤ X ^ D := fun e he => pow_le_pow_right₀ hX1 he
+  have! hXD : ∀ e : ℕ, e ≤ D → X ^ e ≤ X ^ D := fun e he => pow_le_pow_right₀ hX1 he
   calc 2 * ((2 * ((⌈H⌉₊ + 2 : ℕ) : ℝ) + 1) ^ d * (81 : ℝ) ^ d *
         (kernelFourierConst κ * 3 * Real.exp (D₁ * X ^ D₁))) =
       (2 * (kernelFourierConst κ * 3)) * ((2 * ((⌈H⌉₊ + 2 : ℕ) : ℝ) + 1) ^ d * (81 : ℝ) ^ d) *
@@ -2387,15 +2389,15 @@ theorem sameTag_final_budget (κ : LocalKernelClass) (D₁ : ℕ) :
     _ = Real.exp (c + 7 * X ^ 2 + D₁ * X ^ D₁) := by rw [Real.exp_add, Real.exp_add]
     _ ≤ Real.exp (D * X ^ D) := by
         apply Real.exp_le_exp.mpr
-        have e1 : c ≤ (⌈c⌉₊ : ℝ) * X ^ D := by
+        have! e1 : c ≤ (⌈c⌉₊ : ℝ) * X ^ D := by
           have := Nat.le_ceil c
           have : (1 : ℝ) ≤ X ^ D := one_le_pow₀ hX1
           nlinarith
-        have e2 : 7 * X ^ 2 ≤ 7 * X ^ D := by
+        have! e2 : 7 * X ^ 2 ≤ 7 * X ^ D := by
           have := hXD 2 (by omega); linarith
-        have e3 : (D₁ : ℝ) * X ^ D₁ ≤ D₁ * X ^ D := by
+        have! e3 : (D₁ : ℝ) * X ^ D₁ ≤ D₁ * X ^ D := by
           have := hXD D₁ (by omega); exact mul_le_mul_of_nonneg_left this (Nat.cast_nonneg _)
-        have hDc : ((D : ℕ) : ℝ) = ⌈c⌉₊ + 7 + D₁ + 2 := by rw [hD]; push_cast; ring
+        have! hDc : ((D : ℕ) : ℝ) = ⌈c⌉₊ + 7 + D₁ + 2 := by rw [hD]; push_cast; ring
         rw [hDc]
         have : 0 ≤ X ^ D := by positivity
         nlinarith only [e1, e2, e3]
@@ -2465,32 +2467,32 @@ theorem sameTagTemplateTest (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c�
   set X := 1 + Real.log H with hX
   set H₀ := Real.exp (D * X ^ D) with hH₀def
   set F := localProgressionForm r w z with hF
-  have hH₀ : 0 < H₀ := Real.exp_pos _
+  have! hH₀ : 0 < H₀ := Real.exp_pos _
   by_contra hcon
   push Not at hcon
   set! t := ‖F‖ / H₀ with ht
-  have hmom : ∀ R ∈ residueBox v.dim 9, ∀ γ : ℝ,
+  have! hmom : ∀ R ∈ residueBox v.dim 9, ∀ γ : ℝ,
       ‖∫ y, z j y * (starRingEnd ℂ) (quadraticChartAtom (tagTemplateData v.θ v.C v.lam j R) y *
         (Real.fourierChar (γ * y) : ℂ)) ∂μ‖ ≤ t := by
     intro R hR γ
     rw [ht, le_div_iff₀ hH₀]
     have := hcon R hR γ
     linarith
-  have hdH : (v.dim : ℝ) ≤ Real.log H := hA.dimension
+  have! hdH : (v.dim : ℝ) ≤ Real.log H := hA.dimension
   set! B := Real.exp (D₁ * X ^ D₁) with hB
   -- inputs on the cell
-  have hres : volume.restrict (Set.Ico a₀ (a₀ + r)) = volume.restrict I :=
+  have! hres : volume.restrict (Set.Ico a₀ (a₀ + r)) = volume.restrict I :=
     Measure.restrict_congr_set Ico_ae_eq_Icc
-  have hzj2I : MemLp (z j) 2 (volume.restrict I) := by
+  have! hzj2I : MemLp (z j) 2 (volume.restrict I) := by
     have := memLp_restrict_of_normalized hr hzj2; rwa [hres] at this
   obtain ⟨hza2, hza1⟩ := normalized_sq_le_one hr hza
   obtain ⟨hzb2, hzb1⟩ := normalized_sq_le_one hr hzb
-  have hza2I : MemLp (z a) 2 (volume.restrict I) := by
+  have! hza2I : MemLp (z a) 2 (volume.restrict I) := by
     have := memLp_restrict_of_normalized hr hza2; rwa [hres] at this
-  have hzb2I : MemLp (z b) 2 (volume.restrict I) := by
+  have! hzb2I : MemLp (z b) 2 (volume.restrict I) := by
     have := memLp_restrict_of_normalized hr hzb2; rwa [hres] at this
   -- the bound for one term
-  have hterm : ∀ (q : Fin v.dim → ℤ) (k₃ : Fin v.dim → ℤ) (s₃ : Fin v.dim → ℕ) (k₄ : Fin v.dim → ℤ)
+  have! hterm : ∀ (q : Fin v.dim → ℤ) (k₃ : Fin v.dim → ℤ) (s₃ : Fin v.dim → ℕ) (k₄ : Fin v.dim → ℤ)
       (s₄ : Fin v.dim → ℕ), s₃ ∈ residueBox v.dim 9 → s₄ ∈ residueBox v.dim 9 →
       let S := quadraticChartAtom (tagSourceChart v.θ
         (A.linear + chartMatrixPhase ((slotCoeff i : ℚ) • v.C) v.θ (fun a => (q a : ℝ)))
@@ -2512,35 +2514,35 @@ theorem sameTagTemplateTest (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c�
     obtain ⟨c, β, hS, hcs, hmass, hcont⟩ := tag_source_expansion hd hA hc v.θ
       (A.linear + chartMatrixPhase ((slotCoeff i : ℚ) • v.C) v.θ (fun a => (q a : ℝ))) q
       (tagSigma i s₃ s₄)
-    have hS' : ∀ y, HasSum (fun ν => c ν * (Real.fourierChar (β ν * y) : ℂ)) (S y) := by
+    have! hS' : ∀ y, HasSum (fun ν => c ν * (Real.fourierChar (β ν * y) : ℂ)) (S y) := by
       intro y; simp only [S]; exact hS y
-    have hmassB : ∑' ν, ‖c ν‖ ≤ B :=
+    have! hmassB : ∑' ν, ‖c ν‖ ≤ B :=
       hmass.trans (hbud hH hdH (by positivity) (tagSigma_mass_le i hs₃ hs₄))
-    have hSb : ∀ y, ‖S y‖ ≤ B := by
+    have! hSb : ∀ y, ‖S y‖ ≤ B := by
       intro y
       rw [← (hS' y).tsum_eq]
       refine (norm_tsum_le_tsum_norm ?_).trans ?_
       · exact hcs.congr fun ν => by rw [norm_mul, Circle.norm_coe, mul_one]
       · refine le_trans (le_of_eq ?_) hmassB
         congr 1; funext ν; rw [norm_mul, Circle.norm_coe, mul_one]
-    have hTm : ∀ l, Measurable (T l) := fun l => quadraticChartAtom_measurable _
-    have hT1 : ∀ l y, ‖T l y‖ ≤ 1 := fun l y => tagFactorAt_norm_le v.θ v.C v.lam i k₃ s₃ k₄ s₄ l y
+    have! hTm : ∀ l, Measurable (T l) := fun l => quadraticChartAtom_measurable _
+    have! hT1 : ∀ l y, ‖T l y‖ ≤ 1 := fun l y => tagFactorAt_norm_le v.θ v.C v.lam i k₃ s₃ k₄ s₄ l y
     set! Gj : ℝ → ℂ := fun y => z j y * T j y
     set! Ga : ℝ → ℂ := fun y => z a y * T a y
     set! Gb : ℝ → ℂ := fun y => z b y * T b y
-    have hGjm : Measurable Gj := hzjm.mul (hTm j)
-    have hGam : Measurable Ga := hzam.mul (hTm a)
-    have hGbm : Measurable Gb := hzbm.mul (hTm b)
-    have hGj2 : MemLp Gj 2 (volume.restrict I) :=
+    have! hGjm : Measurable Gj := hzjm.mul (hTm j)
+    have! hGam : Measurable Ga := hzam.mul (hTm a)
+    have! hGbm : Measurable Gb := hzbm.mul (hTm b)
+    have! hGj2 : MemLp Gj 2 (volume.restrict I) :=
       hzj2I.of_le hGjm.aestronglyMeasurable (Filter.Eventually.of_forall fun y => by
         simp only [Gj, norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (hT1 j y))
     obtain ⟨hGa2, hGa1⟩ := normalized_sq_mul_le hr hzam (hTm a) (hT1 a) hza2I hza1
     obtain ⟨hGb2, hGb1⟩ := normalized_sq_mul_le hr hzbm (hTm b) (hT1 b) hzb2I hzb1
     -- the residual moments
     obtain ⟨R, hR, γ₀, hT⟩ := tagFactorAt_template v.θ v.C v.lam i k₃ s₃ k₄ s₄ j
-    have hM : ∀ ξ, ‖∫ y in I, (Real.fourierChar (-(y * ξ)) : ℂ) * Gj y‖ ≤ r * t := by
+    have! hM : ∀ ξ, ‖∫ y in I, (Real.fourierChar (-(y * ξ)) : ℂ) * Gj y‖ ≤ r * t := by
       intro ξ
-      have h1 : ∫ y in I, (Real.fourierChar (-(y * ξ)) : ℂ) * Gj y =
+      have! h1 : ∫ y in I, (Real.fourierChar (-(y * ξ)) : ℂ) * Gj y =
           (r : ℂ) * ∫ y, z j y * (starRingEnd ℂ) (quadraticChartAtom
             (tagTemplateData v.θ v.C v.lam j R) y * (Real.fourierChar ((ξ - γ₀) * y) : ℂ)) ∂μ := by
         rw [integral_normalizedIntervalMeasure_eq hr, ← mul_assoc,
@@ -2555,17 +2557,17 @@ theorem sameTagTemplateTest (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c�
       exact mul_le_mul_of_nonneg_left (hmom R hR _) hr.le
     have hsingle := tag_single_term_le (i := i) hr hw hab hja hjb hGjm hGam hGbm hGj2 hGa2 hGb2 hGa1
       hGb1 hM hS' hcs hmassB
-    have hint0 := kernelTriple_integrable hr hw hab hja hjb hGjm hGam hGbm hGj2 hGa2 hGb2
-    have hScont : Continuous S := by simp only [S]; exact hcont
-    have hint1 : Integrable (fun p : ℝ × ℝ => w p * S (realProgressionCoordinate i p) *
+    have! hint0 := kernelTriple_integrable hr hw hab hja hjb hGjm hGam hGbm hGj2 hGa2 hGb2
+    have! hScont : Continuous S := by simp only [S]; exact hcont
+    have! hint1 : Integrable (fun p : ℝ × ℝ => w p * S (realProgressionCoordinate i p) *
         Gj (realProgressionCoordinate j p) * Ga (realProgressionCoordinate a p) *
         Gb (realProgressionCoordinate b p)) := by
-      have h := hint0.bdd_mul (c := B)
+      have! h := hint0.bdd_mul (c := B)
         (hScont.comp (continuous_realProgressionCoordinate i)).aestronglyMeasurable
         (Filter.Eventually.of_forall fun p => hSb _)
       refine h.congr (Filter.Eventually.of_forall fun p => ?_)
       simp only [Function.comp]; ring
-    have heq : (fun p : ℝ × ℝ => w p * (tagCoef k₃ s₃ k₄ s₄ *
+    have! heq : (fun p : ℝ × ℝ => w p * (tagCoef k₃ s₃ k₄ s₄ *
         (S (realProgressionCoordinate i p) *
           ((z j (realProgressionCoordinate j p) * T j (realProgressionCoordinate j p)) *
             (z a (realProgressionCoordinate a p) * T a (realProgressionCoordinate a p)) *
@@ -2603,47 +2605,47 @@ theorem sameTagTemplateTest (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c�
           (z b (realProgressionCoordinate b p) * quadraticChartAtom
             (tagFactorAt v.θ v.C v.lam i τ.2.1 τ.2.2.1 τ.2.2.2.1 τ.2.2.2.2 b)
             (realProgressionCoordinate b p))))) with hg
-  have hexp : ∀ p : ℝ × ℝ, w p * ∏ l, z l (realProgressionCoordinate l p) =
+  have! hexp : ∀ p : ℝ × ℝ, w p * ∏ l, z l (realProgressionCoordinate l p) =
       ∑ τ ∈ Tset, g τ p := by
     intro p
-    have h := tag_integrand_expansion A hA v.θ v.C v.lam hij hia hib hja hjb hab hθ hM hq z hzi
+    have! h := tag_integrand_expansion A hA v.θ v.C v.lam hij hia hib hja hjb hab hθ hM hq z hzi
       p.1 p.2
     change w p * ∏ l, z l (p.1 + ((l : ℕ) : ℝ) * p.2) = _
     rw [h]
     simp only [Finset.mul_sum]
     rw [sum5_product]
     rfl
-  have hτ : ∀ τ ∈ Tset, Integrable (g τ) ∧ ‖(r : ℂ)⁻¹ ^ 2 * ∫ p, g τ p‖ ≤
+  have! hτ : ∀ τ ∈ Tset, Integrable (g τ) ∧ ‖(r : ℂ)⁻¹ ^ 2 * ∫ p, g τ p‖ ≤
       ((9 : ℝ) ^ v.dim)⁻¹ * ((9 : ℝ) ^ v.dim)⁻¹ * (kernelFourierConst κ * (3 * t) * B) := by
     intro τ hτ
     simp only [hTset, Finset.mem_product] at hτ
     exact hterm τ.1 τ.2.1 τ.2.2.1 τ.2.2.2.1 τ.2.2.2.2 hτ.2.2.1 hτ.2.2.2.2
-  have hFeq : F = ∑ τ ∈ Tset, (r : ℂ)⁻¹ ^ 2 * ∫ p, g τ p := by
+  have! hFeq : F = ∑ τ ∈ Tset, (r : ℂ)⁻¹ ^ 2 * ∫ p, g τ p := by
     rw [hF, localProgressionForm, ← Finset.mul_sum]
     congr 1
     rw [← integral_finsetSum _ (fun τ hτ' => (hτ τ hτ').1)]
     congr 1
     funext p
     exact hexp p
-  have hcard : (Tset.card : ℝ) = (2 * ((⌈H⌉₊ + 2 : ℕ) : ℝ) + 1) ^ v.dim * (9 : ℝ) ^ v.dim *
+  have! hcard : (Tset.card : ℝ) = (2 * ((⌈H⌉₊ + 2 : ℕ) : ℝ) + 1) ^ v.dim * (9 : ℝ) ^ v.dim *
       (9 : ℝ) ^ v.dim * (9 : ℝ) ^ v.dim * (9 : ℝ) ^ v.dim := by
     simp only [hTset, Finset.card_product, slowValueBox_card, residueBox_card]
     push_cast
     ring
-  have hbound : ‖F‖ ≤ (2 * ((⌈H⌉₊ + 2 : ℕ) : ℝ) + 1) ^ v.dim * (81 : ℝ) ^ v.dim *
+  have! hbound : ‖F‖ ≤ (2 * ((⌈H⌉₊ + 2 : ℕ) : ℝ) + 1) ^ v.dim * (81 : ℝ) ^ v.dim *
       (kernelFourierConst κ * 3 * B) * t := by
     rw [hFeq]
     refine (norm_sum_le _ _).trans ?_
     refine (Finset.sum_le_sum fun τ hτ' => (hτ τ hτ').2).trans (le_of_eq ?_)
     rw [Finset.sum_const, nsmul_eq_mul, hcard]
-    have h9 : (9 : ℝ) ^ v.dim ≠ 0 := pow_ne_zero _ (by norm_num)
-    have h81 : (81 : ℝ) ^ v.dim = (9 : ℝ) ^ v.dim * (9 : ℝ) ^ v.dim := by
+    have! h9 : (9 : ℝ) ^ v.dim ≠ 0 := pow_ne_zero _ (by norm_num)
+    have! h81 : (81 : ℝ) ^ v.dim = (9 : ℝ) ^ v.dim * (9 : ℝ) ^ v.dim := by
       rw [← mul_pow]; norm_num
     rw [h81]
     field_simp
-  have hfin' := hfin (d := v.dim) hH hdH
-  have hFle : ‖F‖ ≤ ‖F‖ / 2 := by
-    have ht0 : 0 ≤ t := div_nonneg (norm_nonneg _) hH₀.le
+  have! hfin' := hfin (d := v.dim) hH hdH
+  have! hFle : ‖F‖ ≤ ‖F‖ / 2 := by
+    have! ht0 : 0 ≤ t := div_nonneg (norm_nonneg _) hH₀.le
     calc ‖F‖ ≤ (2 * ((⌈H⌉₊ + 2 : ℕ) : ℝ) + 1) ^ v.dim * (81 : ℝ) ^ v.dim *
           (kernelFourierConst κ * 3 * B) * t := hbound
       _ ≤ (H₀ / 2) * t := by
@@ -2651,10 +2653,10 @@ theorem sameTagTemplateTest (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c�
           rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 2)]
           linarith [hfin']
       _ = ‖F‖ / 2 := by rw [ht]; field_simp
-  have hF0 : ‖F‖ = 0 := by linarith [norm_nonneg F]
+  have! hF0 : ‖F‖ = 0 := by linarith [norm_nonneg F]
   have := hcon (fun _ => 0) (zero_mem_residueBox v.dim) 0
   rw [hF0] at this
-  have h0 := mul_nonneg hH₀.le (norm_nonneg (∫ y, z j y * (starRingEnd ℂ)
+  have! h0 := mul_nonneg hH₀.le (norm_nonneg (∫ y, z j y * (starRingEnd ℂ)
     (quadraticChartAtom (tagTemplateData v.θ v.C v.lam j (fun _ => 0)) y *
       (Real.fourierChar (0 * y) : ℂ)) ∂μ))
   linarith
@@ -2765,23 +2767,23 @@ theorem catalog_trial_count (T m : ℕ) (Q : ℕ → ℕ → H →L[𝕜] H)
   · simp only [hSe, Finset.card_empty, Nat.cast_zero, zero_mul]
     exact mul_nonneg (by positivity)
       (pow_nonneg (le_trans zero_le_one (projectionPrefixConstant_one_le T)) _)
-  have hg : 0 < ‖g‖ := by
+  have! hg : 0 < ‖g‖ := by
     by_contra h0
-    have h0' : g = 0 := norm_eq_zero.mp (le_antisymm (not_lt.mp h0) (norm_nonneg _))
+    have! h0' : g = 0 := norm_eq_zero.mp (le_antisymm (not_lt.mp h0) (norm_nonneg _))
     have := hfail n₀ hn₀
     rw [h0'] at this
     simp at this
   set L := projectionPrefixConstant T
-  have hL : 0 ≤ L := le_trans zero_le_one (projectionPrefixConstant_one_le T)
+  have! hL : 0 ≤ L := le_trans zero_le_one (projectionPrefixConstant_one_le T)
   -- the row bound for the complement products
   set! B : S → H →L[𝕜] H := fun ν => P ν - P (ν - 1)
-  have hB : ∀ h, ∑ ν, ‖B ν h‖ ^ 2 ≤ ‖h‖ ^ 2 :=
+  have! hB : ∀ h, ∑ ν, ‖B ν h‖ ^ 2 ≤ ‖h‖ ^ 2 :=
     fun h => target_increments_bessel P T hP hPnest S hS h
-  have hsub : ∀ σ : ℕ → Bool, finiteRowNorm (fun ν : S =>
+  have! hsub : ∀ σ : ℕ → Bool, finiteRowNorm (fun ν : S =>
       B ν (operatorSubproduct ((fun ν : S => fun l => Q l ((ν : ℕ) - 1)) ν) σ m g)) ≤
       L ^ m * ‖g‖ := by
     intro σ
-    have heq : ∀ ν : S, operatorSubproduct (fun l => Q l ((ν : ℕ) - 1)) σ m =
+    have! heq : ∀ ν : S, operatorSubproduct (fun l => Q l ((ν : ℕ) - 1)) σ m =
         nestedProjectionProduct (fun l s => if σ l then Q l s else ContinuousLinearMap.id 𝕜 H)
           m ((ν : ℕ) - 1) := fun ν => operatorSubproduct_eq_nested Q σ _ m
     simp only [heq]
@@ -2796,13 +2798,13 @@ theorem catalog_trial_count (T m : ℕ) (Q : ℕ → ℕ → H →L[𝕜] H)
       · rfl
     · exact hB
     · intro ν; have := hS ν ν.2; omega
-  have hrow := operatorComplementProduct_rows_bound (fun ν : S => fun l => Q l ((ν : ℕ) - 1)) θ m
+  have! hrow := operatorComplementProduct_rows_bound (fun ν : S => fun l => Q l ((ν : ℕ) - 1)) θ m
     g B (by positivity) hsub
-  have hsq : ∑ ν : S, ‖B ν (operatorComplementProduct (fun l => Q l ((ν : ℕ) - 1)) θ m g)‖ ^ 2 ≤
+  have! hsq : ∑ ν : S, ‖B ν (operatorComplementProduct (fun l => Q l ((ν : ℕ) - 1)) θ m g)‖ ^ 2 ≤
       (2 ^ m * (L ^ m * ‖g‖)) ^ 2 := by
     rw [← finiteRowNorm_sq]
     exact pow_le_pow_left₀ (finiteRowNorm_nonneg _) hrow 2
-  have hlow : (S.card : ℝ) * (δ * ‖g‖) ^ 2 ≤
+  have! hlow : (S.card : ℝ) * (δ * ‖g‖) ^ 2 ≤
       ∑ ν : S, ‖B ν (operatorComplementProduct (fun l => Q l ((ν : ℕ) - 1)) θ m g)‖ ^ 2 := by
     have : ∀ ν : S, (δ * ‖g‖) ^ 2 ≤
         ‖B ν (operatorComplementProduct (fun l => Q l ((ν : ℕ) - 1)) θ m g)‖ ^ 2 := fun ν =>
@@ -2810,8 +2812,8 @@ theorem catalog_trial_count (T m : ℕ) (Q : ℕ → ℕ → H →L[𝕜] H)
     calc (S.card : ℝ) * (δ * ‖g‖) ^ 2 = ∑ _ν : S, (δ * ‖g‖) ^ 2 := by
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul]
       _ ≤ _ := Finset.sum_le_sum fun ν _ => this ν
-  have hg2 : 0 < ‖g‖ ^ 2 := by positivity
-  have key : (S.card : ℝ) * δ ^ 2 * ‖g‖ ^ 2 ≤ 4 ^ m * L ^ (2 * m) * ‖g‖ ^ 2 := by
+  have! hg2 : 0 < ‖g‖ ^ 2 := by positivity
+  have! key : (S.card : ℝ) * δ ^ 2 * ‖g‖ ^ 2 ≤ 4 ^ m * L ^ (2 * m) * ‖g‖ ^ 2 := by
     calc (S.card : ℝ) * δ ^ 2 * ‖g‖ ^ 2 = (S.card : ℝ) * (δ * ‖g‖) ^ 2 := by ring
       _ ≤ _ := hlow.trans hsq
       _ = 4 ^ m * L ^ (2 * m) * ‖g‖ ^ 2 := by
@@ -2895,93 +2897,93 @@ theorem closure_parameters (c : ℕ) :
     have : (0 : ℝ) ≤ 8 * (c : ℝ) ^ 2 + 28 * c := by positivity
     linarith, ?_⟩
   intro X hX Lr m K hLr hm hK T hT
-  have hX2 : 2 ≤ X := le_trans (by
+  have! hX2 : 2 ≤ X := le_trans (by
     have : (0 : ℝ) ≤ 8 * (c : ℝ) ^ 2 + 28 * c := by positivity
     linarith) hX
-  have hX1 : 1 ≤ X := by linarith
-  have hX0 : 0 < X := by linarith
-  have hlogX0 : 0 ≤ Real.log X := Real.log_nonneg hX1
-  have hlogX : Real.log X ≤ X := (Real.log_le_sub_one_of_pos hX0).trans (by linarith)
-  have hc0 : (0 : ℝ) ≤ c := Nat.cast_nonneg c
-  have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+  have! hX1 : 1 ≤ X := by linarith
+  have! hX0 : 0 < X := by linarith
+  have! hlogX0 : 0 ≤ Real.log X := Real.log_nonneg hX1
+  have! hlogX : Real.log X ≤ X := (Real.log_le_sub_one_of_pos hX0).trans (by linarith)
+  have! hc0 : (0 : ℝ) ≤ c := Nat.cast_nonneg c
+  have! hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   set L := projectionPrefixConstant T with hLdef
-  have hL1 : 1 ≤ L := projectionPrefixConstant_one_le T
+  have! hL1 : 1 ≤ L := projectionPrefixConstant_one_le T
   -- the size of the trial constant
-  have hXc1 : 1 ≤ X ^ c := one_le_pow₀ hX1
-  have hXC : X ^ c * X ^ (c + 3) = X ^ (c + (c + 3)) := by rw [← pow_add]
-  have hT1 : Real.log (T + 1) ≤ 1 + X ^ (c + (c + 3)) := by
-    have hTpos : (0 : ℝ) < T + 1 := by positivity
-    have h1 : (T : ℝ) + 1 ≤ 2 * closureCount (c + 3) X Lr := by
+  have! hXc1 : 1 ≤ X ^ c := one_le_pow₀ hX1
+  have! hXC : X ^ c * X ^ (c + 3) = X ^ (c + (c + 3)) := by rw [← pow_add]
+  have! hT1 : Real.log (T + 1) ≤ 1 + X ^ (c + (c + 3)) := by
+    have! hTpos : (0 : ℝ) < T + 1 := by positivity
+    have! h1 : (T : ℝ) + 1 ≤ 2 * closureCount (c + 3) X Lr := by
       have := Real.one_le_exp (by positivity : (0 : ℝ) ≤ Lr * X ^ (c + 3))
       unfold closureCount at hT ⊢; linarith
-    have h2 := Real.log_le_log hTpos h1
+    have! h2 := Real.log_le_log hTpos h1
     rw [closureCount, Real.log_mul (by norm_num) (Real.exp_pos _).ne', Real.log_exp] at h2
-    have hl2 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
-    have h3 : (Lr : ℝ) * X ^ (c + 3) ≤ X ^ (c + (c + 3)) := by
+    have! hl2 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
+    have! h3 : (Lr : ℝ) * X ^ (c + 3) ≤ X ^ (c + (c + 3)) := by
       rw [← hXC]; exact mul_le_mul_of_nonneg_right hLr (by positivity)
     linarith
-  have hLb : L ≤ 8 * X ^ (c + (c + 3)) := by
+  have! hLb : L ≤ 8 * X ^ (c + (c + 3)) := by
     have := projectionPrefixConstant_le_log T
-    have h1 : 1 ≤ X ^ (c + (c + 3)) := one_le_pow₀ hX1
+    have! h1 : 1 ≤ X ^ (c + (c + 3)) := one_le_pow₀ hX1
     rw [← hLdef] at this
     linarith
-  have hlogL : Real.log L ≤ 3 + (2 * c + 3) * X := by
-    have hLpos : 0 < L := by linarith
-    have h1 := Real.log_le_log hLpos hLb
+  have! hlogL : Real.log L ≤ 3 + (2 * c + 3) * X := by
+    have! hLpos : 0 < L := by linarith
+    have! h1 := Real.log_le_log hLpos hLb
     rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow] at h1
-    have hl6 : Real.log 8 ≤ 3 := by
+    have! hl6 : Real.log 8 ≤ 3 := by
       rw [Real.log_le_iff_le_exp (by norm_num)]
       have := Real.add_one_le_exp (3 : ℝ)
-      have h3 : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
+      have! h3 : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
       rw [h3]
-      have he : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
+      have! he : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
       calc (8 : ℝ) ≤ 2.7 ^ 3 := by norm_num
         _ ≤ Real.exp 1 ^ 3 := pow_le_pow_left₀ (by norm_num) he 3
     push_cast at h1
     nlinarith only [hlogX, hl6, h1]
-  have hlog4 : Real.log 4 ≤ 2 := by
+  have! hlog4 : Real.log 4 ≤ 2 := by
     rw [Real.log_le_iff_le_exp (by norm_num)]
-    have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have! h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
     rw [h2]
-    have he : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
+    have! he : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
     calc (4 : ℝ) ≤ 2.7 ^ 2 := by norm_num
       _ ≤ Real.exp 1 ^ 2 := pow_le_pow_left₀ (by norm_num) he 2
-  have hmX : (m : ℝ) ≤ 2 * c * X := by nlinarith only [hX, hm, hlogX]
+  have! hmX : (m : ℝ) ≤ 2 * c * X := by nlinarith only [hX, hm, hlogX]
   -- the exponent estimate
-  have hexpo : X ^ c + m * Real.log 4 + 2 * m * Real.log L < X ^ (c + 3) := by
-    have e1 : (m : ℝ) * Real.log 4 ≤ 4 * c * X := by
+  have! hexpo : X ^ c + m * Real.log 4 + 2 * m * Real.log L < X ^ (c + 3) := by
+    have! e1 : (m : ℝ) * Real.log 4 ≤ 4 * c * X := by
       nlinarith only [Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 4), hX, hm, hlogX, hlog4]
-    have hlogL0 : 0 ≤ Real.log L := Real.log_nonneg hL1
-    have e2 : 2 * (m : ℝ) * Real.log L ≤ 4 * c * X * (3 + (2 * c + 3) * X) := by
+    have! hlogL0 : 0 ≤ Real.log L := Real.log_nonneg hL1
+    have! e2 : 2 * (m : ℝ) * Real.log L ≤ 4 * c * X * (3 + (2 * c + 3) * X) := by
       have := mul_le_mul hmX hlogL (by positivity) (by positivity)
       linarith
-    have e3 : 4 * (c : ℝ) * X + 4 * c * X * (3 + (2 * c + 3) * X) ≤
+    have! e3 : 4 * (c : ℝ) * X + 4 * c * X * (3 + (2 * c + 3) * X) ≤
         (8 * (c : ℝ) ^ 2 + 28 * c) * X ^ 2 := by nlinarith only [hX, hmX]
-    have e4 : X ^ (c + 3) ≥ X ^ c * ((8 * (c : ℝ) ^ 2 + 28 * c + 2) * X ^ 2) := by
+    have! e4 : X ^ (c + 3) ≥ X ^ c * ((8 * (c : ℝ) ^ 2 + 28 * c + 2) * X ^ 2) := by
       rw [pow_add]
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       calc (8 * (c : ℝ) ^ 2 + 28 * c + 2) * X ^ 2 ≤ X * X ^ 2 :=
             mul_le_mul_of_nonneg_right hX (by positivity)
         _ = X ^ 3 := by ring
-    have hX2' : 1 ≤ X ^ 2 := one_le_pow₀ hX1
-    have f1 : (8 * (c : ℝ) ^ 2 + 28 * c) * X ^ 2 ≤ X ^ c * ((8 * (c : ℝ) ^ 2 + 28 * c) * X ^ 2) :=
+    have! hX2' : 1 ≤ X ^ 2 := one_le_pow₀ hX1
+    have! f1 : (8 * (c : ℝ) ^ 2 + 28 * c) * X ^ 2 ≤ X ^ c * ((8 * (c : ℝ) ^ 2 + 28 * c) * X ^ 2) :=
       le_mul_of_one_le_left (by positivity) hXc1
-    have f2 : X ^ c < X ^ c * (2 * X ^ 2) := by
+    have! f2 : X ^ c < X ^ c * (2 * X ^ 2) := by
       have : 0 < X ^ c := by positivity
       nlinarith only [hXc1, hX2']
-    have f3 : X ^ c * ((8 * (c : ℝ) ^ 2 + 28 * c + 2) * X ^ 2) =
+    have! f3 : X ^ c * ((8 * (c : ℝ) ^ 2 + 28 * c + 2) * X ^ 2) =
         X ^ c * ((8 * (c : ℝ) ^ 2 + 28 * c) * X ^ 2) + X ^ c * (2 * X ^ 2) := by ring
     linarith
   constructor
   · intro r
-    have hpos : 0 < 4 ^ m * L ^ (2 * m) := by positivity
-    have hK' : K * (4 ^ m * L ^ (2 * m)) < Real.exp (X ^ (c + 3)) := by
+    have! hpos : 0 < 4 ^ m * L ^ (2 * m) := by positivity
+    have! hK' : K * (4 ^ m * L ^ (2 * m)) < Real.exp (X ^ (c + 3)) := by
       calc K * (4 ^ m * L ^ (2 * m)) ≤ Real.exp (X ^ c) * (4 ^ m * L ^ (2 * m)) :=
             mul_le_mul_of_nonneg_right hK hpos.le
         _ = Real.exp (X ^ c + m * Real.log 4 + 2 * m * Real.log L) := by
-            have h4 : Real.exp (m * Real.log 4) = 4 ^ m := by
+            have! h4 : Real.exp (m * Real.log 4) = 4 ^ m := by
               rw [← Real.log_pow, Real.exp_log (by positivity)]
-            have hLm : Real.exp (2 * m * Real.log L) = L ^ (2 * m) := by
+            have! hLm : Real.exp (2 * m * Real.log L) = L ^ (2 * m) := by
               rw [show (2 * m * Real.log L) = ((2 * m : ℕ) : ℝ) * Real.log L by push_cast; ring,
                 ← Real.log_pow, Real.exp_log (by positivity)]
             rw [Real.exp_add, Real.exp_add, h4, hLm]; ring

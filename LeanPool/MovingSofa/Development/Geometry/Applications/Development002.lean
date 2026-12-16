@@ -5,12 +5,9 @@ Authors: Dean Cureton, The Moving Sofa contributors
 -/
 module
 
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development005
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development006
 public import LeanPool.MovingSofa.Development.Geometry.Applications.Development001
 
 
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development007
 
 
 
@@ -20,8 +17,6 @@ public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development00
 
 
 
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development001
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development002
 
 
 
@@ -395,13 +390,15 @@ private theorem maximumPolygonCap_diam_le (n : ℕ) (K : RightAngleCapSpace)
     rw [hd, show (2 : ℝ) * hgt = Real.sqrt ((2 * hgt) ^ 2) from
       (Real.sqrt_sq (by linarith)).symm]
     apply Real.sqrt_le_sqrt
+    have horizontal : |p 0 - q 0| ≤ 2 * hgt - p 1 - q 1 := by
+      exact abs_le.mpr ⟨by linarith only [hp2, hq1], by linarith only [hp1, hq2]⟩
     have kx : (p 0 - q 0) ^ 2 ≤ (2 * hgt - p 1 - q 1) ^ 2 := by
-      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 2 * hgt - p 1 - q 1 - (p 0 - q 0))
-        (by linarith : (0 : ℝ) ≤ 2 * hgt - p 1 - q 1 + (p 0 - q 0))]
-    nlinarith [kx, mul_nonneg (by linarith : (0 : ℝ) ≤ 4 * hgt - 2)
-      (by linarith : (0 : ℝ) ≤ p 1 + q 1),
-      mul_nonneg hpb (by linarith : (0 : ℝ) ≤ 1 - p 1),
-      mul_nonneg hqb (by linarith : (0 : ℝ) ≤ 1 - q 1)]
+      simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) horizontal 2
+    have heightProduct : 0 ≤ (4 * hgt - 2) * (p 1 + q 1) :=
+      mul_nonneg (by linarith only [hgtge]) (add_nonneg hpb hqb)
+    have insideP := mul_nonneg hpb (sub_nonneg.mpr hpt)
+    have insideQ := mul_nonneg hqb (sub_nonneg.mpr hqt)
+    nlinarith only [kx, heightProduct, insideP, insideQ]
   have hdiam5 : Metric.diam (K.val : Set Point) ≤ 5 := by linarith
   exact hdiam5
 

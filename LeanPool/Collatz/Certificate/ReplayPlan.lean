@@ -109,10 +109,10 @@ private def plan (residue : Nat) (before : Work) :
     let weight := finish.cost - before.cost
     return (finish, if level ≥ 21 then .leaf weight else .split weight even odd)
 
-private def cut : Partition → Partition
+private def cut (budget : Nat) : Partition → Partition
   | .leaf weight => .leaf weight
   | .split weight even odd =>
-    if weight ≤ 6000 then .leaf weight else .split weight (cut even) (cut odd)
+    if weight ≤ budget then .leaf weight else .split weight (cut budget even) (cut budget odd)
 
 private def coalesce : Partition → Partition
   | .leaf weight => .leaf weight
@@ -134,7 +134,41 @@ def partition : Except String (Array Slice) := do
   for residue in [:1024] do
     let (finish, tree) ← plan residue work 14
     work := finish
-    result := result ++ (collect (coalesce (cut tree)) 10 residue []).toArray
+    result := result ++ (collect (coalesce (cut 6000 tree)) 10 residue []).toArray
   return result
+
+/-- A replay checked in one kernel computation or joined from two smaller replays. -/
+inductive ReplayLayout where
+  /-- Replay this subtree in one kernel check. -/
+  | check
+  /-- Join the two child replays at this subtree root. -/
+  | join (even odd : ReplayLayout)
+
+private def packedWork : Nat → Nat → Nat → Except String Partition
+  | 0, level, residue => do
+    if Replay.classCheck 1000 level residue then
+      return .leaf 0
+    let (success, steps) := countPrefix level residue
+    unless success do
+      throw s!"Packed descent failed at level {level}, residue {residue}."
+    return .leaf steps
+  | depth + 1, level, residue => do
+    if Replay.classCheck 1000 level residue then
+      return .leaf 0
+    let even ← packedWork depth (level + 1) residue
+    let odd ← packedWork depth (level + 1) (residue + 2 ^ level)
+    return .split (even.cost + odd.cost) even odd
+
+private def toReplayLayout (budget : Nat) : Partition → Except String ReplayLayout
+  | .leaf weight =>
+    if weight ≤ budget then .ok .check else
+      .error s!"A single packed replay needs {weight} steps, exceeding the budget {budget}."
+  | .split _ even odd => do
+    return .join (← toReplayLayout budget even) (← toReplayLayout budget odd)
+
+/-- Split a selected residue class into replays within the given packed-step budget. -/
+def planReplay (budget : Nat) (slice : Slice) : Except String ReplayLayout := do
+  let tree ← packedWork (24 - slice.level) slice.level slice.residue
+  toReplayLayout budget (cut budget tree)
 
 end Collatz.Certificate.Regenerate

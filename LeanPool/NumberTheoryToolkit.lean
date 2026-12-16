@@ -14,6 +14,8 @@ public import LeanPool.NumberTheoryToolkit.PerfectPowerSeries
 public import LeanPool.NumberTheoryToolkit.PrimesBelowProduct
 public import LeanPool.NumberTheoryToolkit.RationalDigitsPeriodic
 public import LeanPool.NumberTheoryToolkit.SigmaRatio
+public import LeanPool.NumberTheoryToolkit.SqAddMulSqEqOne
+public import LeanPool.NumberTheoryToolkit.SquareRootsOfOne
 public import LeanPool.NumberTheoryToolkit.SquarefreePowers
 
 /-!
@@ -29,9 +31,10 @@ Main declarations: `ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul`,
   `Real.exists_ratCast_eq_iff_digits_eventually_periodic`,
   `Squarefree.zmod_pow_mul_carmichael_add_one`, `Polynomial.compAddInv_minpoly_two_mul_cos`,
   `Polynomial.map_minpoly_two_mul_cos_prime`,
-  `Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt`
+  `Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt`, `ZMod.natCard_sq_eq_one_of_odd`,
+  `ZMod.natCard_isIdempotentElem_of_odd`
 Tags: divisor-sums, legendre-symbol, chinese-remainder-theorem, perfect-powers, euler-products
-MSC: 11A25, 11A15, 11A07, 11N25, 11M06, 40A05, 11A63, 11A51, 11R18
+MSC: 11A25, 11A15, 11A07, 11N25, 11M06, 40A05, 11A63, 11A51, 11R18, 11T24
 -/
 
 /-!
@@ -51,4 +54,13 @@ The smooth-number sum specializes Mathlib's Euler-product identity. The divergen
 uses Tau Ceti's `Nat.tendsto_prod_primesLE_filter_notMem_one_sub_inv_inv_atTop`
 with an empty excluded set. The pool's `LongGapsBetweenPrimes.log_le_eulerProduct_one`
 also gives a logarithmic lower bound with a shifted cutoff.
+
+The conic point count is the rank-two specialization of Tau Ceti's
+`TauCeti.card_sum_mul_sq_eq_of_card_eq_two_mul_add_two` with weights `![1, d]` and right-hand
+side `1`. At odd prime powers the square-root count specializes
+`TauCeti.ZMod.natCard_sqrts_prime_pow_eq_legendreSym_add_one` at `a = 1`. For general odd `N`,
+`ZMod.natCard_aeval_eq_zero_eq_prod_primeFactors` combines those counts. The local-ring
+classification also applies to noncommutative local rings in which `2` is a unit. The conic and
+square-root counts adapt GrothendieckArchivesProofs'
+`Literature/Geometry/Alderliefste2612_00011v4SupportPlanes.lean`.
 -/

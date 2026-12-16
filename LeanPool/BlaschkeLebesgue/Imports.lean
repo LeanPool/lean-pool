@@ -219,6 +219,7 @@ public import LeanPool.BlaschkeLebesgue.Certificates.InverseTrigIntervalJet
 public import LeanPool.BlaschkeLebesgue.Certificates.PairChordCell
 public import LeanPool.BlaschkeLebesgue.Certificates.PairChordComputation
 public import LeanPool.BlaschkeLebesgue.Certificates.PairChordCover
+public import LeanPool.BlaschkeLebesgue.Certificates.PairChordDirectReplay
 public import LeanPool.BlaschkeLebesgue.Certificates.PairChordGrid
 public import LeanPool.BlaschkeLebesgue.Certificates.PairChordInterpolation
 public import LeanPool.BlaschkeLebesgue.Certificates.PairChordPath

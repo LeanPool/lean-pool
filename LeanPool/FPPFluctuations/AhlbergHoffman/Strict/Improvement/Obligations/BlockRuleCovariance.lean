@@ -1,0 +1,161 @@
+/-
+Copyright (c) 2026 Scott Armstrong and Ahmed Bou-Rabee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong, Ahmed Bou-Rabee
+-/
+
+/- Adapted for Lean Pool and its pinned dependencies. -/
+
+module
+
+public import LeanPool.FPPLimitShape.AhlbergHoffman.Statements.IsIIDWeights
+public import LeanPool.FPPLimitShape.AhlbergHoffman.Statements.IsShapeNorm
+public import LeanPool.FPPLimitShape.AhlbergHoffman.Strict.Statements.WeightEssInf
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import LeanPool.FPPFluctuations.AhlbergHoffman.Strict.Improvement.Core.BlockWalk
+public import LeanPool.FPPFluctuations.AhlbergHoffman.Strict.Improvement.Core.Swap
+public import LeanPool.FPPFluctuations.AhlbergHoffman.Strict.Improvement.Core.Cap
+public import LeanPool.FPPFluctuations.AhlbergHoffman.Strict.Improvement.Obligations.BlockRuleCovarianceAux
+
+/-!
+# The output rule is covariant
+
+Source: Part V, Section 9.5 ("At every fixed phase this rule commutes with translation by `b A` and
+shift of the block index by one"), Part V, Section 9.5 ("Translation through `D d₀` in the old
+coordinates shifts the outcome by one new period in direction `d₀`"). Piece of
+`blockRoadA`: the field `covariance` of an admissible road. For `n` large and divisible, `b ∣ D`,
+every pair, phase `a σ`, every integer `i` and lattice vector `z` with `toPlane z = (D n) (i A)`,
+EVERY rule `Rw` of the shared description with a good
+reference world: almost surely in `x`, with `T = translateBlockWorld π z (i D) (i D / b)`, there is
+an integer `k'` with `(Rw x).1.1 (j + k') = (Rw (T x)).1.1 j + z` for all `j` and `(Rw x).1.2 (t +
+k') = (Rw (T x)).1.2 t + i` for all `t`.
+Proof: by `hy₀` and `blockWalk_reference`, a.s. `Rw x` and `Rw (T x)` are the concatenations of the
+block walks of `x` and `T x` (`blockWalk_tracking`, `blockWalk_chain`: good clocks, joined walks),
+and by `blockWalk_covariance` (`T` is measure preserving, so the a.s. statements for `T x`
+hold a.s. in `x`) the walk of block `m + i D / b` of `x` is the translate by `z` of the walk of
+block `m` of `T x`, with the selected ends shifted by `i D`; hence the vertex sequences agree after
+the shift `k'` of the cumulative lengths and the nominal clocks differ by `i` (levels `/ D`).
+Uniform over the initial direction neighborhoods (Part V, Section 9.2) through
+`blockWalk_covariance`'s `∀ g`. Uses `blockWalk_covariance`, `blockWalk_chain`, `blockWalk_tracking`
+and `blockWalk_reference`.
+
+Shared description of the output rule (`hRw`, common to all the lemmas on the output rule and to the
+existence lemma `blockRule_exists`; the same technique as the pieces `ConcatRule*` of
+`patchRoad_mean`: every piece takes ANY rule satisfying
+the description, plus one existence lemma). The rule is a function `Rw` of the master world `x` (the
+output road is `q ↦ Rw (Ψ q)` for an encoding `Ψ`, `blockEncoding`). Fix a block tube radius `Lb`,
+the tubes
+`tube m` of the blocks (the tube of radius `Lb` about the nominal range `[m b, (m + 1) b + a₁]` of
+the block `m`, in old scaled units), a reference world `y₀`, a family `conn a b` of lattice walks
+from `a` to `b` with `conn a a` empty, and
+default block walks `blk m` of positive length (the grid is connected; these only serve the null
+event where a block walk is missing or has no admissible clock). For the world `x` the LOCALIZED
+block walk of the block `m` is
+`blockWalk π L φ m (mergeWorld (tube m) x y₀)` (exactly a function of the inputs in `tube m`), `T m`
+is its selected end `selectedEnd π L φ m (mergeWorld (tube m) x y₀)`, `good m w` says that `w` has
+positive length and that its clock
+`walkClock g n (T m) (T (m+1)) w` is continuous, strictly increasing and runs from `T m` to `T
+(m+1)`; the used block `W m` is the localized block walk if it exists and is good, else `blk m`,
+with the clock `θ m` (the `walkClock`, resp. the
+linear clock from `T m` to `T (m+1)` for a default block). Consecutive blocks are joined by the
+connector `conn (W (m-1)).finish (W m).start` (empty when they match), traversed at the constant
+nominal level `T m`. The rule visits the
+vertices of the connector and then of `W m` at the occurrence labels `idx m + i + k`, with `idx 0 =
+0`, `idx (m + 1) = idx m + len (connector) + len (W m)` and the normalization `k`, and its nominal
+clock is the clock of the pieces divided by `D`
+(scale `D n`). These conditions determine the rule uniquely (the normalization of a
+`ParametrizedWalk` fixes `k`), so a piece quantified over every `Rw` satisfying them is not vacuous
+(`blockRule_exists`). On the full-measure event where the
+localized walks equal the unlocalized ones (`hy₀`, `blockWalk_reference`), all block walks exist
+with a good clock (`blockWalk_tracking`) and consecutive walks join (`blockWalk_chain`), this is the
+concatenation of the block walks of the paper (Part V, Section 9.5).
+By construction the rule is exactly local (the default and the connectors are functions of the
+neighboring localized blocks).
+-/
+
+@[expose] public section
+
+open MeasureTheory ProbabilityTheory Filter Set
+open scoped NNReal ENNReal Topology
+
+namespace AhlbergHoffman.Strict.Improvement
+
+/-- Every rule of the shared description commutes with translation by one output period (Part V,
+Section 9.5).
+-/
+theorem blockRule_covariance
+    (P : Measure Config) [IsProbabilityMeasure P]
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hPF : IsIIDWeights P F) (p : ℝ) (hp : 1 < p)
+    (hMoment : ∫⁻ t, (t : ℝ≥0∞) ^ p ∂F < ∞)
+    (hAtom : F {weightEssInf F} < (1 / 2 : ℝ≥0∞))
+    (μ : PlaneNorm) (hμ : IsShapeNorm P μ)
+    (f : FlatFace μ) :
+    ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∃ L₀ : ℕ, 10 ≤ L₀ ∧ ∀ L : ℕ, L₀ ≤ L → ∃ s₁ : ℝ, 0 < s₁ ∧
+      ∀ q_s : ℕ, q_s % 8000 = 1 → 8000 / (q_s : ℝ) < s₁ →
+      ∀ D : ℕ+, (blockLength L).toNat ∣ (D : ℕ) →
+      ∀ g : RoadGeometry f, (g.s : ℝ) = 8000 / (q_s : ℝ) → NearFaceEndpoints δ₀ g →
+        ∃ N q : ℕ+, ∀ n : ℕ+, N ≤ n → (q : ℕ) ∣ (n : ℕ) → ∀ π : RoadPair P g n, ∀ a : ℕ, a < q_s →
+          letI := worldMeasurableSpace π.U BlockLabel
+          ∀ (Lb : ℝ) (tube : ℤ → Set Plane)
+              (_htube : ∀ m : ℤ, tube m = {z : Plane | ∃ τ ∈ Icc (((m * blockLength L : ℤ) : ℝ))
+                  ((((m + 1) * blockLength L + blockShift L : ℤ) : ℝ)),
+                  ‖g.frame ((1 / (n : ℝ)) • z - τ • directionA g)‖ ≤ Lb})
+              (y₀ : World π.U BlockLabel)
+              (conn : ∀ a b : ℤ × ℤ, grid.Walk a b) (_hconn : ∀ a : ℤ × ℤ, (conn a a).length = 0)
+              (blk : ℤ → AnyWalk) (_hblk : ∀ m : ℤ, 1 ≤ (blk m).length)
+              (Rw : World π.U BlockLabel → ParametrizedWalk)
+              (_hRw : ∀ x : World π.U BlockLabel,
+                ∃ (k : ℤ) (idx : ℤ → ℤ) (W : ℤ → AnyWalk) (T : ℤ → ℤ) (θ : ℤ → ℝ → ℝ) (good : ℤ →
+                  AnyWalk → Prop),
+                  idx 0 = 0 ∧
+                  (∀ m : ℤ, T m = selectedEnd π L ((a : ℝ) * rowSpacing g) m (mergeWorld (tube m) x
+                    y₀)) ∧
+                  (∀ (m : ℤ) (w : AnyWalk), good m w ↔
+                    (1 ≤ w.length ∧
+                      ContinuousOn (walkClock g n (T m : ℝ) (T (m + 1) : ℝ) w) (Icc (0 : ℝ)
+                        (w.length : ℝ)) ∧
+                      StrictMonoOn (walkClock g n (T m : ℝ) (T (m + 1) : ℝ) w) (Icc (0 : ℝ)
+                        (w.length : ℝ)) ∧
+                      walkClock g n (T m : ℝ) (T (m + 1) : ℝ) w 0 = (T m : ℝ) ∧ walkClock g n (T m
+                        : ℝ) (T (m + 1) : ℝ) w (w.length : ℝ) = (T (m + 1) : ℝ))) ∧
+                  (∀ (m : ℤ) (w : AnyWalk),
+                    blockWalk π L ((a : ℝ) * rowSpacing g) m (mergeWorld (tube m) x y₀) = some w →
+                      good m w →
+                      W m = w ∧ θ m = walkClock g n (T m : ℝ) (T (m + 1) : ℝ) w) ∧
+                  (∀ m : ℤ, (¬ ∃ w : AnyWalk, blockWalk π L ((a : ℝ) * rowSpacing g) m (mergeWorld
+                    (tube m) x y₀) = some w ∧ good m w) →
+                    W m = blk m ∧ ∀ y : ℝ, θ m y =
+                      (T m : ℝ) + ((T (m + 1) : ℝ) - (T m : ℝ)) * (y / ((blk m).length : ℝ))) ∧
+                  (∀ m : ℤ, idx (m + 1) = idx m + ((conn (W (m - 1)).finish (W m).start).length :
+                    ℤ) + ((W m).length : ℤ)) ∧
+                  (∀ (m : ℤ) (i : ℕ), i ≤ (conn (W (m - 1)).finish (W m).start).length →
+                    (Rw x).1.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W
+                      m).start).getVert i) ∧
+                  (∀ (m : ℤ) (i : ℕ), i ≤ (W m).length →
+                    (Rw x).1.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i :
+                      ℤ) + k) = (W m).2.2.getVert i) ∧
+                  (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((conn (W (m - 1)).finish (W m).start).length :
+                    ℝ) →
+                    (Rw x).1.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / (D : ℝ)) ∧
+                  (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((W m).length : ℝ) →
+                    (Rw x).1.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k :
+                      ℤ) : ℝ) + y) = θ m y / (D : ℝ)))
+              (_hy₀ : ∀ m : ℤ, ∀ᵐ x ∂(worldLaw P π.U BlockLabel),
+                selectedEnd π L ((a : ℝ) * rowSpacing g) m (mergeWorld (tube m) x y₀) =
+                  selectedEnd π L ((a : ℝ) * rowSpacing g) m x ∧
+                selectedEnd π L ((a : ℝ) * rowSpacing g) (m + 1) (mergeWorld (tube m) x y₀) =
+                  selectedEnd π L ((a : ℝ) * rowSpacing g) (m + 1) x ∧
+                blockWalk π L ((a : ℝ) * rowSpacing g) m (mergeWorld (tube m) x y₀) = blockWalk π L
+                  ((a : ℝ) * rowSpacing g) m x),
+              ∀ (i : ℤ) (z : ℤ × ℤ), toPlane z = ((D * n : ℕ+) : ℝ) • ((i : ℝ) • directionA g) →
+                ∀ᵐ x ∂(worldLaw P π.U BlockLabel), ∃ k' : ℤ,
+                  (∀ j : ℤ, (Rw x).1.1 (j + k') =
+                    (Rw (translateBlockWorld π z (i * (D : ℤ)) (i * (D : ℤ) / blockLength L)
+                      x)).1.1 j + z) ∧
+                  ∀ t : ℝ, (Rw x).1.2 (t + k') =
+                    (Rw (translateBlockWorld π z (i * (D : ℤ)) (i * (D : ℤ) / blockLength L)
+                      x)).1.2 t + i := by
+  exact BlockRuleCovarianceAux.blockRule_covariance_near P F hPF p hp hMoment hAtom μ hμ f
+
+end AhlbergHoffman.Strict.Improvement

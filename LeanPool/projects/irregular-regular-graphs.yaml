@@ -1,0 +1,50 @@
+slug: irregular-regular-graphs
+title: Irregular subgraphs of regular graphs
+summary: >-
+  Realizes prescribed nearly uniform degree histograms by spanning subgraphs
+  of finite regular graphs. The proof develops finite binomial convolution
+  bounds, concentration for dependent edge counts, and vertex-disjoint
+  edge corrections.
+branch: Probabilistic combinatorics
+entry_module: LeanPool.IrregularRegular
+authors:
+  - Quanyu Tang
+source:
+  title: Irregular subgraph in a regular graph
+  arxiv: 2607.06465v1
+  url: https://arxiv.org/abs/2607.06465v1
+  github_repo: QuanyuTang-alt/irregular-regular-graphs-palomar
+  commit: a0eb96f111693d7546164584198627f74fe9dede
+  announcement_url: https://delphi.science/r/palomar/PALOMAR-2026-12-11-000025
+  announcement_date: '2026-12-11'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream repository credits Doubao with producing the Lean formalization
+  under Quanyu Tang's direction and credits Codex with review and revisions.
+main_declarations:
+  - IrregularRegular.exact_degree_histogram
+  - IrregularRegular.degree_histogram_within_one
+main_results:
+  - declaration: IrregularRegular.exact_degree_histogram
+    informal: >-
+      For every positive ε and all sufficiently large n, every d-regular graph
+      on n vertices with 2 ≤ d ≤ n^(1/12 − ε) has a spanning subgraph realizing
+      any nonnegative degree histogram on 0 through d whose total is n, whose
+      weighted sum is even, and whose entries differ from n/(d+1) by at most one.
+    source_ref: Cao, Tang, and Wu, Theorem 2.1.
+  - declaration: IrregularRegular.degree_histogram_within_one
+    informal: >-
+      Under the same size and degree hypotheses, a spanning subgraph exists
+      whose degree histogram differs from n/(d+1) by at most one in each entry.
+    source_ref: Cao, Tang, and Wu, Theorem 2.1 and its additive-one consequence.
+tags:
+  - regular graphs
+  - degree sequences
+  - random graphs
+  - concentration
+msc:
+  - '05C07'
+  - '05D40'
+  - '05C35'

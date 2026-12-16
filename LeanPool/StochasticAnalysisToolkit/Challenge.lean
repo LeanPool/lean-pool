@@ -5,20 +5,35 @@ Authors: Lean Pool contributors
 -/
 module
 
+public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.GaussianSteinCharacterization
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
+public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionL2
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
 public import LeanPool.StochasticAnalysisToolkit.KLDivergencePi
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceSufficiency
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
+public import LeanPool.StochasticAnalysisToolkit.KolmogorovMultivariate
+public import LeanPool.StochasticAnalysisToolkit.KolmogorovConvex
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
+public import LeanPool.StochasticAnalysisToolkit.PoissonInfiniteProduct
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
 public import LeanPool.StochasticAnalysisToolkit.SubgaussianTransport
 public import LeanPool.StochasticAnalysisToolkit.UStatisticVariance
+public import LeanPool.StochasticAnalysisToolkit.LindebergFellerConverse
+public import LeanPool.StochasticAnalysisToolkit.ProductFourthMoment
+public import LeanPool.StochasticAnalysisToolkit.GaussianSteinKolmogorov
+public import LeanPool.StochasticAnalysisToolkit.GaussianDeconvolution
+public import LeanPool.StochasticAnalysisToolkit.DoblerPeccatiConstant
+public import LeanPool.StochasticAnalysisToolkit.Kakutani
+public import LeanPool.StochasticAnalysisToolkit.KolmogorovConvexCorrelated
+public import LeanPool.StochasticAnalysisToolkit.MalliavinClarkInfinite
+public import LeanPool.StochasticAnalysisToolkit.PoissonKakutani
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -54,6 +69,11 @@ public theorem problem_lipschitzWith_deriv_steinSolution :
 public theorem problem_abs_deriv_steinSolution_le :
     ∀ {K : ℝ≥0} {h : ℝ → ℝ} (_hh : LipschitzWith K h) (w : ℝ),
       |deriv (steinSolution h) w| ≤ (1 + √(2 / Real.pi)) * K :=
+  sorry
+
+public theorem problem_abs_deriv_steinSolution_le_sqrt_two_div_pi :
+    ∀ {K : ℝ≥0} {h : ℝ → ℝ} (_hh : LipschitzWith K h) (w : ℝ),
+      |deriv (steinSolution h) w| ≤ √(2 / Real.pi) * K :=
   sorry
 
 public theorem problem_abs_measureReal_Iio_sub_le_sqrt :
@@ -244,4 +264,247 @@ public theorem problem_mul_klFun_le_toReal_klDiv_poissonLaw :
           (1 + |∫ ξ, F (cellCounts A ξ) ∂ν - ∫ ξ, F (cellCounts A ξ) ∂Λ.poissonLaw| /
             (Λ Set.univ).toReal) ≤
         (InformationTheory.klDiv ν Λ.poissonLaw).toReal :=
+  sorry
+
+public theorem problem_integral_sq_eq_sum_hoeffding :
+    ∀ {ι : Type*} {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)] [Fintype ι] [DecidableEq ι]
+      {μ : ∀ i, Measure (Ω i)} [∀ i, IsProbabilityMeasure (μ i)] {F : (∀ i, Ω i) → ℝ}
+      (_hF : MemLp F 2 (Measure.pi μ)),
+      ∫ x, F x ^ 2 ∂Measure.pi μ =
+        ∑ S, ∫ x, ProductMalliavin.hoeffding μ S F x ^ 2 ∂Measure.pi μ :=
+  sorry
+
+public theorem problem_tendsto_eLpNorm_sum_hoeffdingKeep_sub :
+    ∀ {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {μ : ∀ n, Measure (Ω n)}
+      [∀ n, IsProbabilityMeasure (μ n)] {F : (∀ n, Ω n) → ℝ}
+      (_hF : MemLp F 2 (Measure.infinitePi μ)),
+      Filter.Tendsto (fun n => eLpNorm
+          (∑ S ∈ (Finset.Iic n).powerset, ProductMalliavin.hoeffdingKeep μ S F - F) 2
+          (Measure.infinitePi μ)) Filter.atTop (nhds 0) :=
+  sorry
+
+public theorem problem_abs_measureReal_orthant_sub_le_sqrt :
+    ∀ {ι : Type*} [Fintype ι] (μ ν : Measure (ι → ℝ)) [IsProbabilityMeasure μ]
+      [IsProbabilityMeasure ν] {C δ : ℝ} (_hC : 0 ≤ C) (_hδ : 0 ≤ δ)
+      (_hμ : ∀ i, μ.map (fun x => x i) ≤ ENNReal.ofReal C • volume)
+      (_hd : ∀ h : (ι → ℝ) → ℝ, LipschitzWith 1 h → |∫ x, h x ∂ν - ∫ x, h x ∂μ| ≤ δ)
+      (t : ι → ℝ),
+      |ν.real (Set.univ.pi fun i => Set.Iio (t i)) - μ.real (Set.univ.pi fun i => Set.Iio (t i))| ≤
+        2 * √(2 * Fintype.card ι * C * δ) :=
+  sorry
+
+public theorem problem_abs_measureReal_convex_pi_sub_le :
+    ∀ {ι : Type*} [Fintype ι] (m : ι → Measure ℝ) [∀ i, IsProbabilityMeasure (m i)]
+      (ν : Measure (ι → ℝ)) [IsProbabilityMeasure ν] {C δ : ℝ} (_hC : 0 ≤ C) (_hδ : 0 ≤ δ)
+      (_hm : ∀ i, m i ≤ ENNReal.ofReal C • volume)
+      (_hd : ∀ h : (ι → ℝ) → ℝ, LipschitzWith 1 h →
+        |∫ x, h x ∂ν - ∫ x, h x ∂(Measure.pi m)| ≤ δ)
+      {K : Set (ι → ℝ)} (_hK : Convex ℝ K) (_hKm : MeasurableSet K),
+      |ν.real K - (Measure.pi m).real K| ≤ 4 * Fintype.card ι * √(C * δ) :=
+  sorry
+
+public theorem problem_hoeffding_eq_of_sum :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) {W : Finset ι → (∀ i, Ω i) → ℝ}
+      (_hW : ∀ S, IsHoeffdingTerm p S (W S)) {F : (∀ i, Ω i) → ℝ} (_hF : F = ∑ S, W S)
+      (S : Finset ι),
+      hoeffding p S F = W S :=
+  sorry
+
+public theorem problem_ouSemigroup_eq_resample :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) (t : ℝ) (F : (∀ i, Ω i) → ℝ),
+      ouSemigroup p t F = resample p univ t F :=
+  sorry
+
+public theorem problem_integral_ouSemigroup :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} {F : (∀ i, Ω i) → ℝ} (_hF : expect p F = 0) (x : ∀ i, Ω i),
+      ∫ t in Set.Ioi 0, ouSemigroup p t F x = -pseudoInv p F x :=
+  sorry
+
+public theorem problem_ouSemigroup_grad_eq_resample :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) (a : ι) (t : ℝ) (F : (∀ i, Ω i) → ℝ),
+      ouSemigroup p t (grad p a F) =
+        Real.exp (-t) • resample p (univ.erase a) t (grad p a F) :=
+  sorry
+
+public theorem problem_mutuallySingular_infinitePi_poissonMeasure :
+    ∀ {m φ : ℝ≥0} (_hm : 0 < m) (_hφ : φ ≠ 1),
+      Measure.infinitePi (fun _ : ℕ => poissonMeasure m) ⟂ₘ
+        Measure.infinitePi (fun _ : ℕ => poissonMeasure (φ * m)) :=
+  sorry
+
+public theorem problem_infinitePi_poissonMeasure_eq_withDensity :
+    ∀ {m φ : ℕ → ℝ≥0} (_hm : ∀ i, m i ≠ 0) {I : Finset ℕ} (_hφ : ∀ i ∉ I, φ i = 1),
+      Measure.infinitePi (fun i ↦ poissonMeasure (φ i * m i)) =
+        (Measure.infinitePi (fun i ↦ poissonMeasure (m i))).withDensity
+          (fun ω ↦ ENNReal.ofReal (∏ i ∈ I, poissonLR (m i) (φ i * m i) (ω i))) :=
+  sorry
+
+public theorem problem_infinitePi_poissonMeasure_equivalent_iff :
+    ∀ {m φ : ℕ → ℝ≥0} (_hm : ∀ i, m i ≠ 0) (_hφ0 : ∀ i, 0 < φ i) {K : ℕ} {m₀ g : ℝ≥0}
+      (_hmK : ∀ i, K ≤ i → m i = m₀) (_hφK : ∀ i, K ≤ i → φ i = g),
+      (Measure.infinitePi (fun i ↦ poissonMeasure (φ i * m i)) ≪
+          Measure.infinitePi (fun i ↦ poissonMeasure (m i)) ∧
+        Measure.infinitePi (fun i ↦ poissonMeasure (m i)) ≪
+          Measure.infinitePi (fun i ↦ poissonMeasure (φ i * m i))) ↔ g = 1 :=
+  sorry
+
+public theorem problem_lindeberg_of_tendstoInDistribution_sum :
+    ∀ {Ω : ℕ → Type*} {_mΩ : ∀ n, MeasurableSpace (Ω n)} {P : (n : ℕ) → Measure (Ω n)}
+      [∀ n, IsProbabilityMeasure (P n)] {Ω' : Type*} {_mΩ' : MeasurableSpace Ω'}
+      {P' : Measure Ω'} [IsProbabilityMeasure P'] {Y : Ω' → ℝ} {ι : ℕ → Type*}
+      [∀ n, Fintype (ι n)] {X : (n : ℕ) → ι n → Ω n → ℝ}
+      (_hY : HasLaw Y (gaussianReal 0 1) P') (_hindep : ∀ n, iIndepFun (X n) (P n))
+      (_hL2 : ∀ n i, MemLp (X n i) 2 (P n)) (_h0 : ∀ n i, (P n)[X n i] = 0)
+      (_hvar : ∀ᶠ n in Filter.atTop, ∑ i, Var[X n i; P n] = 1)
+      (_hmax : ∀ δ > 0, ∀ᶠ n in Filter.atTop, ∀ i, Var[X n i; P n] ≤ δ)
+      (_hclt : TendstoInDistribution (fun n ω ↦ ∑ i, X n i ω) Filter.atTop Y P P'),
+      ∀ ε > 0, Filter.Tendsto
+        (fun n ↦ ∑ i, (P n)[{ω | ε ≤ |X n i ω|}.indicator (fun ω ↦ X n i ω ^ 2)])
+        Filter.atTop (nhds 0) :=
+  sorry
+
+public theorem problem_tendstoInDistribution_sum_iff_lindeberg :
+    ∀ {Ω : ℕ → Type*} {_mΩ : ∀ n, MeasurableSpace (Ω n)} {P : (n : ℕ) → Measure (Ω n)}
+      [∀ n, IsProbabilityMeasure (P n)] {Ω' : Type*} {_mΩ' : MeasurableSpace Ω'}
+      {P' : Measure Ω'} [IsProbabilityMeasure P'] {Y : Ω' → ℝ} {ι : ℕ → Type*}
+      [∀ n, Fintype (ι n)] {X : (n : ℕ) → ι n → Ω n → ℝ}
+      (_hY : HasLaw Y (gaussianReal 0 1) P') (_hindep : ∀ n, iIndepFun (X n) (P n))
+      (_hL2 : ∀ n i, MemLp (X n i) 2 (P n)) (_h0 : ∀ n i, (P n)[X n i] = 0)
+      (_hvar : ∀ᶠ n in Filter.atTop, ∑ i, Var[X n i; P n] = 1)
+      (_hmax : ∀ δ > 0, ∀ᶠ n in Filter.atTop, ∀ i, Var[X n i; P n] ≤ δ),
+      TendstoInDistribution (fun n ω ↦ ∑ i, X n i ω) Filter.atTop Y P P' ↔
+        ∀ ε > 0, Filter.Tendsto
+          (fun n ↦ ∑ i, (P n)[{ω | ε ≤ |X n i ω|}.indicator (fun ω ↦ X n i ω ^ 2)])
+          Filter.atTop (nhds 0) :=
+  sorry
+
+public theorem problem_abs_integral_sub_gaussianReal_le_fourthMoment_pi :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)]
+      {μ : ∀ i, Measure (Ω i)} [∀ i, IsProbabilityMeasure (μ i)] {F : (∀ i, Ω i) → ℝ}
+      (_hFm : Measurable F) (_hF4 : MemLp F 4 (Measure.pi μ)) {k : ℕ} (_hk : 1 ≤ k)
+      (_hL : ∀ᵐ x ∂Measure.pi μ, ∑ a, (F x - ProductMalliavin.condOn μ {a} F x) = k * F x)
+      (_hq : ∀ S : Finset ι, 2 * k < #S →
+        ProductMalliavin.hoeffding μ S (fun x => F x ^ 2 - 1) =ᵐ[Measure.pi μ] 0)
+      (_h2 : ∫ x, F x ^ 2 ∂Measure.pi μ = 1) {h : ℝ → ℝ} (_hh : LipschitzWith 1 h),
+      |∫ x, h (F x) ∂Measure.pi μ - ∫ z, h z ∂gaussianReal 0 1| ≤
+        √(2 / Real.pi) * √((∫ x, F x ^ 4 ∂Measure.pi μ - 3) / 3 +
+          ProductMalliavin.remainderPi μ F / (12 * k)) +
+          √(ProductMalliavin.remainderPi μ F / (2 * k)) :=
+  sorry
+
+public theorem problem_steinSolution_indicator_Iic :
+    ∀ (z : ℝ), steinSolution ((Set.Iic z).indicator 1) = steinKolmogorov z :=
+  sorry
+
+public theorem problem_abs_steinKolmogorovDeriv_le :
+    ∀ (z w : ℝ), |steinKolmogorovDeriv z w| ≤ 1 :=
+  sorry
+
+public theorem problem_tendstoInDistribution_gaussian_of_mul_add_mul :
+    ∀ {Ω : ℕ → Type*} {_mΩ : ∀ k, MeasurableSpace (Ω k)} {μ : (k : ℕ) → Measure (Ω k)}
+      [∀ k, IsProbabilityMeasure (μ k)] {U V : (k : ℕ) → Ω k → ℝ}
+      (_hind : ∀ k, IndepFun (U k) (V k) (μ k))
+      (_hU2 : ∀ k, MemLp (U k) 2 (μ k)) (_hV2 : ∀ k, MemLp (V k) 2 (μ k))
+      (_hU1 : ∀ k, ∫ ω, U k ω ^ 2 ∂μ k ≤ 1) (_hV1 : ∀ k, ∫ ω, V k ω ^ 2 ∂μ k ≤ 1)
+      {a b : ℕ → ℝ} {a₀ b₀ : ℝ} (_ha : Filter.Tendsto a Filter.atTop (nhds a₀))
+      (_hb : Filter.Tendsto b Filter.atTop (nhds b₀))
+      (_hab : a₀ ^ 2 + b₀ ^ 2 = 1) (_hb₀ : b₀ ≠ 0)
+      (_hU : a₀ = 0 ∨ TendstoInDistribution U Filter.atTop id μ (gaussianReal 0 1))
+      (_hS : TendstoInDistribution (fun k ω => a k * U k ω + b k * V k ω) Filter.atTop id μ
+        (gaussianReal 0 1)),
+      TendstoInDistribution V Filter.atTop id μ (gaussianReal 0 1) :=
+  sorry
+
+public theorem problem_integral_steinOperator_eq_zero_iff :
+    ∀ {μ : Measure ℝ} [IsProbabilityMeasure μ] (_hμ : Integrable id μ) {a b c : ℝ}
+      (_ha : 0 < a) (_hb : 0 < b) (_hc : 0 < c),
+      (∀ F ∈ steinClass a b c, ∫ x, (F.2.1 x - x * F.1 x) ∂μ = 0) ↔ μ = gaussianReal 0 1 :=
+  sorry
+
+public theorem problem_dpConstant_two :
+    DoblerPeccati.dpConstant 2 = 19 :=
+  sorry
+
+public theorem problem_centralBinom_coeff_lt_dpConstant :
+    ∀ {k : ℕ} (_hk : 1 ≤ k),
+      ((6 * (2 * k - 1) * ((2 * k - 2).choose (k - 1) + 2) : ℕ) : ℚ) <
+        12 * (DoblerPeccati.dpConstant k + 2 * k) :=
+  sorry
+
+public theorem problem_abs_measureReal_convex_sub_gaussian_map_le :
+    ∀ {ι : Type*} [Fintype ι] (A : (ι → ℝ) ≃L[ℝ] (ι → ℝ)) (ν : Measure (ι → ℝ))
+      [IsProbabilityMeasure ν] {δ : ℝ} (_hδ : 0 ≤ δ)
+      (_hd : ∀ h : (ι → ℝ) → ℝ, LipschitzWith 1 h →
+        |∫ x, h x ∂ν - ∫ x, h x ∂((Measure.pi fun _ : ι => gaussianReal 0 1).map A)| ≤ δ)
+      {K : Set (ι → ℝ)} (_hK : Convex ℝ K) (_hKm : MeasurableSet K),
+      |ν.real K - ((Measure.pi fun _ : ι => gaussianReal 0 1).map A).real K| ≤
+        2 * Fintype.card ι * √(2 * (‖(A.symm : (ι → ℝ) →L[ℝ] (ι → ℝ))‖ * δ)) :=
+  sorry
+
+public theorem problem_kakutani_rnDeriv :
+    ∀ {X : ℕ → Type*} [∀ i, MeasurableSpace (X i)] {μ ν : ∀ i, Measure (X i)}
+      [∀ i, IsProbabilityMeasure (μ i)] [∀ i, IsProbabilityMeasure (ν i)]
+      (_hac : ∀ i, ν i ≪ μ i),
+      (Measure.infinitePi ν ≪ Measure.infinitePi μ ↔
+        Summable fun i ↦ 1 - ∫ x, √((ν i).rnDeriv (μ i) x).toReal ∂μ i) ∧
+      (Measure.infinitePi μ ⟂ₘ Measure.infinitePi ν ↔
+        ¬ Summable fun i ↦ 1 - ∫ x, √((ν i).rnDeriv (μ i) x).toReal ∂μ i) :=
+  sorry
+
+public theorem problem_infinitePi_equivalent_or_mutuallySingular :
+    ∀ {X : ℕ → Type*} [∀ i, MeasurableSpace (X i)] {μ ν : ∀ i, Measure (X i)}
+      [∀ i, IsProbabilityMeasure (μ i)] [∀ i, IsProbabilityMeasure (ν i)]
+      (_hac : ∀ i, ν i ≪ μ i) (_hac' : ∀ i, μ i ≪ ν i),
+      (Measure.infinitePi ν ≪ Measure.infinitePi μ ∧
+        Measure.infinitePi μ ≪ Measure.infinitePi ν) ∨
+        Measure.infinitePi μ ⟂ₘ Measure.infinitePi ν :=
+  sorry
+
+public theorem problem_infinitePi_poissonMeasure_absolutelyContinuous_iff :
+    ∀ {m r : ℕ → ℝ≥0} (_hm : ∀ i, m i ≠ 0),
+      Measure.infinitePi (fun i ↦ poissonMeasure (r i)) ≪
+          Measure.infinitePi (fun i ↦ poissonMeasure (m i)) ↔
+        Summable fun i ↦ (√(m i : ℝ) - √(r i : ℝ)) ^ 2 :=
+  sorry
+
+public theorem problem_poissonLaw_withDensity_absolutelyContinuous_iff :
+    ∀ {X : Type*} [MeasurableSpace X] {Λ : Measure X} [SigmaFinite Λ] {φ : X → ℝ≥0∞}
+      (_hφ : Measurable φ) (_hφ0 : ∀ x, φ x ≠ 0) (_hφt : ∀ x, φ x ≠ ∞)
+      [SigmaFinite (Λ.withDensity φ)],
+      (Λ.withDensity φ).poissonLaw ≪ Λ.poissonLaw ↔
+        ∫⁻ x, ENNReal.ofReal ((1 - √(φ x).toReal) ^ 2) ∂Λ ≠ ∞ :=
+  sorry
+
+public theorem problem_poissonLaw_withDensity_equivalent_or_mutuallySingular :
+    ∀ {X : Type*} [MeasurableSpace X] {Λ : Measure X} [SigmaFinite Λ] {φ : X → ℝ≥0∞}
+      (_hφ : Measurable φ) (_hφ0 : ∀ x, φ x ≠ 0) (_hφt : ∀ x, φ x ≠ ∞)
+      [SigmaFinite (Λ.withDensity φ)],
+      ((Λ.withDensity φ).poissonLaw ≪ Λ.poissonLaw ∧
+        Λ.poissonLaw ≪ (Λ.withDensity φ).poissonLaw) ∨
+        Λ.poissonLaw ⟂ₘ (Λ.withDensity φ).poissonLaw :=
+  sorry
+
+public theorem problem_lintegral_comp_map_mul_rnDeriv_poissonLaw :
+    ∀ {X : Type*} [MeasurableSpace X] {Λ : Measure X} [SigmaFinite Λ] {φ : X → ℝ≥0∞}
+      (_hφ : Measurable φ) (_hφ0 : ∀ x, φ x ≠ 0) (_hφt : ∀ x, φ x ≠ ∞)
+      [SigmaFinite (Λ.withDensity φ)]
+      (_h : ∫⁻ x, ENNReal.ofReal ((1 - √(φ x).toReal) ^ 2) ∂Λ ≠ ∞) {γ : X → X}
+      (_hγ : Measurable γ) (_hmap : (Λ.withDensity φ).map γ = Λ) {f : Measure X → ℝ≥0∞}
+      (_hf : Measurable f),
+      ∫⁻ ξ, f (ξ.map γ) * (Λ.withDensity φ).poissonLaw.rnDeriv Λ.poissonLaw ξ ∂Λ.poissonLaw =
+        ∫⁻ ξ, f ξ ∂Λ.poissonLaw :=
+  sorry
+
+public theorem problem_tendsto_eLpNorm_clark_condExp :
+    ∀ {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {μ : ∀ n, Measure (Ω n)}
+      [∀ n, IsProbabilityMeasure (μ n)] {F : (∀ n, Ω n) → ℝ}
+      (_hF : MemLp F 2 (Measure.infinitePi μ)),
+      Filter.Tendsto (fun n => eLpNorm (fun x => ∑ a ∈ range n, (Measure.infinitePi μ)[F -
+          (Measure.infinitePi μ)[F | ProductMalliavin.sigmaExcept Ω a] | Filtration.piLE a] x -
+          (F x - ∫ y, F y ∂Measure.infinitePi μ)) 2 (Measure.infinitePi μ)) Filter.atTop
+        (nhds 0) :=
   sorry

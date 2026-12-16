@@ -1,0 +1,44 @@
+slug: at-most-one-cnf
+title: The asymptotic clause lower bound for AtMostOne in 2-CNF
+summary: >-
+  Proves the conjectured asymptotic lower bound of 2n + (4 − ε)√n clauses
+  for every 2-CNF encoding of AtMostOne on sufficiently many inputs,
+  allowing any finite number of auxiliary variables. The proof uses
+  majority closure of 2-CNF satisfiability, clause-counting reductions,
+  and a real-valued induction bound for the resulting recurrence.
+branch: computational complexity
+entry_module: LeanPool.AtMostOneCNF
+authors:
+- Linh V. H. Le
+source:
+  title: Every 2-CNF Encoding of AtMostOne Has at Least 2n + 4 sqrt(n) - o(sqrt(n)) Clauses
+  url: https://github.com/linh-math-proofs/krapivin-2cnf-at-most-one/tree/248ddbb15c9d0af7827a100b18d832f546772bf5
+  github_repo: linh-math-proofs/krapivin-2cnf-at-most-one
+  commit: 248ddbb15c9d0af7827a100b18d832f546772bf5
+  announcement_url: https://github.com/linh-math-proofs/krapivin-2cnf-at-most-one/commit/248ddbb15c9d0af7827a100b18d832f546772bf5
+  announcement_date: '2026-12-04T19:43:50Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Linh V. H. Le reports extensive Claude and Gemini assistance for proof search and Lean
+  formalization, and reports personally auditing the statement against the source.
+main_declarations:
+- KPS2603.atMostOne_lower_bound
+main_results:
+- declaration: KPS2603.atMostOne_lower_bound
+  informal: >-
+    For every ε > 0, sufficiently large n, and any finite number of auxiliary Boolean variables,
+    every 2-CNF whose satisfying assignments project exactly to AtMostOne on the n input
+    variables has at least 2n + (4 − ε)√n distinct clauses.
+  source_ref: >-
+    Le, Every 2-CNF Encoding of AtMostOne Has at Least 2n + 4 sqrt(n) - o(sqrt(n)) Clauses,
+    NOTE.pdf at the pinned revision. The conjecture and definition of encoding are in
+    Krapivin, Przybocki, and Subercaseaux, arXiv:2603.28954v2, Section 6 and Definition 1.
+tags:
+- Boolean satisfiability
+- combinatorics
+- lower bounds
+msc:
+- 68Q17
+- 03B05

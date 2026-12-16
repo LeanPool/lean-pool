@@ -131,11 +131,46 @@ theorem rotation_inverse : ∀ r : Fin 24, ∃ s : Fin 24,
 private def composition_index (r s : Fin 24) : Fin 24 :=
   rotation_index (rotations r (rotations s 0)) (rotations r (rotations s 2))
 
+/-- Decode the signed axes from the rotation index. The first two axes give the row
+index and the orientation determines the sign of the remaining axis. -/
+private def rotationFormula (r : Fin 24) (f : Fin 6) : Fin 6 :=
+  let first := r.val / 4
+  let offset := r.val % 4
+  let second := if offset / 2 < first / 2 then offset else offset + 2
+  let thirdAxis := 3 - (first / 2 + second / 2)
+  let oddOrder := if (first / 2 + 1) % 3 = second / 2 then 0 else 1
+  let third := 2 * thirdAxis + (first + second + oddOrder) % 2
+  let positive := if f.val < 2 then first else if f.val < 4 then second else third
+  Fin.ofNat 6 (positive ^^^ (f.val % 2))
+
+private theorem rotationFormula_eq : ∀ r f, rotationFormula r f = rotations r f := by
+  decide +kernel
+
+/-- Replay composition using the arithmetic decoder, avoiding nested tuple lookups. -/
+private theorem rotationFormula_composition_check :
+    (List.finRange 24).all (fun r => (List.finRange 24).all fun s =>
+      (List.finRange 6).all fun f =>
+        rotationFormula
+          (rotation_index (rotationFormula r (rotationFormula s 0))
+            (rotationFormula r (rotationFormula s 2))) f ==
+          rotationFormula r (rotationFormula s f)) = true := by
+  decide +kernel
+
+private theorem rotationFormula_composition_eq (r s : Fin 24) (f : Fin 6) :
+    rotations (composition_index r s) f = rotations r (rotations s f) := by
+  have checked := rotationFormula_composition_check |> fin_range_all r |>
+    fin_range_all s |> fin_range_all f
+  change rotations (rotation_index (rotations r (rotations s 0))
+    (rotations r (rotations s 2))) f = _
+  simpa only [rotationFormula_eq] using (beq_iff_eq.mp checked)
+
 private theorem composition_check :
     (List.finRange 24).all (fun r => (List.finRange 24).all fun s =>
       (List.finRange 6).all fun f =>
         rotations (composition_index r s) f == rotations r (rotations s f)) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact List.all_eq_true.mpr fun r _ => List.all_eq_true.mpr fun s _ =>
+      List.all_eq_true.mpr fun f _ => beq_iff_eq.mpr (rotationFormula_composition_eq r s f)
 
 theorem rotation_composition : ∀ r s : Fin 24, ∃ t : Fin 24,
     ∀ f : Fin 6, rotations t f = rotations r (rotations s f) := by

@@ -130,10 +130,17 @@ def rowEndpointCodes : List (List (ℕ × ℕ)) :=
 private def rowWitnessLookup (index : ℕ) : AnchorWitness 12 8 12 :=
   witnesses.getD index defaultWitness
 
+private theorem endpointCodesCheckedWithOppositeSlopes :
+    (allFinFold fun index : Fin (expandEndpointCodes 12 rowEndpointCodes).length =>
+      checkWitnessEndpointCodesShort row04Core 0 rowWitnessLookup rowCodeDictionary
+        (expandEndpointCodes 12 rowEndpointCodes) index.val) = true := by
+  decide +kernel
+
 private theorem rowEndpointCodesChecked :
     checkEndpointCodes row04Core 0 rowWitnessLookup rowCodeDictionary
       (expandEndpointCodes 12 rowEndpointCodes) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkEndpointCodes_of_short endpointCodesCheckedWithOppositeSlopes
 
 private theorem rowSegmentCodesChecked :
     allFinFold (fun edge : Fin 12 =>
@@ -166,5 +173,15 @@ theorem checkRowsUsingWitnessCodes (selection extraRows : List ℕ) {hints : Lis
       (List.range' 1 12 ++ extraRows) hints
       rowLoopless rowDegree rowSegmentCode rowEndpointCodesChecked
         (checkCodedCell_of_sparse checked))
+
+/-- Verify the row's cell hints by scanning each witness's endpoints in order. -/
+theorem checkRowsUsingOrderedWitnessCodes (cell : CoordinateCell row04Core)
+    (selection extraRows : List ℕ) {hints : List (List ℕ)}
+    (cell_eq : codedCell row04Core rowDivisor (fun index => witnesses.getD index defaultWitness)
+      rowCodeDictionary selection (List.range' 1 12 ++ extraRows) = cell)
+    (checked : checkOrderedCodedCell 8 12 rowEndpointCodes selection extraRows hints = true) :
+    cell.certificate.checkClosedRows 4 hints = true := by
+  rw [← cell_eq]
+  exact checkRowsUsingWitnessCodes selection extraRows (checkSparseCodedCell_of_ordered checked)
 
 end AtanasovRanganathan.GenusFiveRow04CoverCodes

@@ -65,15 +65,22 @@ jobs:
           fi
 
           # Marker so subsequent runs update the same comment instead of
-          # stacking new ones.
+          # stacking new ones. Keep it first for default-branch versions
+          # that only match that prefix.
           marker="<!-- proof-profile-comment -->"
+          job_label="[job:proof-profile]"
           {
-            printf '%s\n' "$marker"
+            printf '%s\n%s\n\n' "$marker" "$job_label"
             cat payload/proof-profile.md
           } > comment-body.md
 
-          existing=$(gh api "repos/$REPO/issues/$pr/comments" --paginate \
-            --jq "[.[] | select(.body | startswith(\"$marker\"))] | first | .id // empty")
+          # GITHUB_TOKEN publishes as github-actions[bot] (account 41898282).
+          existing=$(gh api "repos/$REPO/issues/$pr/comments?per_page=100" --paginate --slurp \
+            | jq -r --arg marker "$marker" --arg job_label "$job_label" '
+                [.[][] | select(.user.id == 41898282)
+                  | select(.body | startswith($marker) or startswith($job_label + "\n\n" + $marker))]
+                | first | .id // empty
+              ')
 
           if [ -n "$existing" ]; then
             jq -n --rawfile body comment-body.md '{body: $body}' \

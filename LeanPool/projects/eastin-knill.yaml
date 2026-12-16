@@ -1,0 +1,57 @@
+slug: eastin-knill
+title: The Eastin–Knill theorem for transversal quantum gates
+summary: >-
+  Proves finiteness up to scalar of the logical transversal operations of a finite
+  quantum code that detects every single-site error. If the code has dimension at
+  least two, a logical unitary stays a positive distance from every transversal
+  logical operation even after arbitrary rescaling. The scalar-action subgroup is
+  open in the compact group of logical transversal gates. The argument also applies
+  to transversal gates across several code blocks.
+branch: quantum information
+entry_module: LeanPool.EastinKnill
+authors:
+- Zayn Blore
+source:
+  title: Restrictions on Transversal Encoded Quantum Gate Sets
+  doi: 10.1103/PhysRevLett.102.110502
+  arxiv: '0811.4262'
+  url: https://github.com/zblore/eastin-knill-lean/tree/bbdd876e794a6137ae2fdcc35cf4d88a15dd346a
+  github_repo: zblore/eastin-knill-lean
+  commit: bbdd876e794a6137ae2fdcc35cf4d88a15dd346a
+  announcement_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000012&version=1
+  announcement_date: '2026-11-26'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Zayn Blore credits Claude Code with drafting the Lean development in the upstream README.
+main_declarations:
+- EastinKnill.isLogical_iff
+- EastinKnill.finitely_many_logical_gates
+- EastinKnill.eastin_knill
+- EastinKnill.eastin_knill_transversal
+main_results:
+- declaration: EastinKnill.isLogical_iff
+  informal: A product of single-site unitaries commutes with the code projector if and only if it preserves its image.
+  source_ref: Eastin and Knill (2009), Equation (1) and Lemma 1.
+- declaration: EastinKnill.finitely_many_logical_gates
+  informal: If a code detects every single-site error, logical transversal gates have only finitely many actions on the code up to scalar.
+  source_ref: Eastin and Knill (2009), Theorem 1 and its proof. Blore's Lean formulation makes
+    scalar freedom explicit.
+- declaration: EastinKnill.eastin_knill
+  informal: For a code of rank at least two detecting every single-site error, some logical unitary is at uniformly positive entrywise distance on the code from every rescaled logical transversal gate.
+  source_ref: Eastin and Knill (2009), Theorem 1 for non-universality. The uniform entrywise gap
+    over arbitrary complex rescalings is Blore's Lean formulation of that conclusion.
+- declaration: EastinKnill.eastin_knill_transversal
+  informal: Gates transversal across code blocks that detect all single-site errors have finitely
+    many logical actions up to scalar for any combined code rank. If the combined rank is at least
+    two, the uniform entrywise separation conclusion also holds.
+  source_ref: Eastin and Knill (2009), Corollary 1 for non-universality. Blore's Lean formulation
+    applies the phase-corrected finiteness argument to the transversal parts without a rank
+    hypothesis and gives the uniform entrywise gap on the combined code.
+tags:
+- quantum-information
+- quantum-error-correction
+- unitary-groups
+msc:
+- 81P73
+- 81P68

@@ -41,36 +41,36 @@ theorem Model.ext_checkpoint_owners (M N : Model)
   Model.ext_fields M N (fun owner => (fields owner).1)
     (fun owner => (fields owner).2.1) (fun owner => (fields owner).2.2)
 
+/-- Reconstruct a checkpoint model from point, cap, and flag checks on its owners.
+
+Using `List.finRange` retains the enumeration used by `fin_cases`, so each field
+check has the same owner order and the same auxiliary equality statements. -/
+theorem Model.ext_checkpoint_field_checks (M N : Model)
+    (points : List.Forall (fun owner => M.B owner = N.B owner) (List.finRange 10))
+    (caps : List.Forall (fun owner => M.caps owner = N.caps owner) (List.finRange 10))
+    (flags : List.Forall (fun owner => M.ord owner = N.ord owner) (List.finRange 10)) :
+    M = N := by
+  have check {predicate : Fin 10 → Prop}
+      (checks : List.Forall predicate (List.finRange 10)) (owner : Fin 10) :
+      predicate owner :=
+    List.forall_iff_forall_mem.mp checks owner (List.mem_finRange owner)
+  exact Model.ext_fields M N (check points) (check caps) (check flags)
+
 public meta section
 
 open Lean Elab Tactic
 
-/-- Prove a closed checkpoint equality, checking points, caps, and flags in that
-order across the ten owners. The order preserves the generated auxiliary lemmas. -/
+/-- Prove a closed checkpoint equality by checking each field in owner order.
+The field checks use auxiliary reflexivity proofs in points, caps, and flags order. -/
 elab (name := tacticCheckCheckpointFields) "check_checkpoint_fields" : tactic =>
   withoutRecover <| focusAndDone do
     evalTactic (← `(tactic| (
-      apply Model.ext_checkpoint_owners
-      intro owner
-      fin_cases owner
-      all_goals refine ⟨?_, ?_, ?_⟩)))
-    let goals := (← getGoals).toArray
-    let fields := #[
-      ((← `(term| List IPoint)), "point lists"),
-      ((← `(term| List Cap)), "cap lists"),
-      ((← `(term| Option (Fin 6))), "flags")]
-    let ownerCount := 10
-    unless goals.size == ownerCount * fields.size do
-      throwError "checkpoint replay expected a point, cap, and flag equality for each of ten owners"
-    -- Split goals are grouped by owner, while auxiliary numbering follows field order.
-    for ((fieldType, label), field) in fields.zipIdx do
-      setGoals ((List.range ownerCount).map fun owner => goals[fields.size * owner + field]!)
-      let mismatch := Syntax.mkStrLit s!"checkpoint replay expected an equality of {label}"
-      evalTactic (← `(tactic| all_goals
-        first
-        | guard_target = (_ : $fieldType) = _
-        | fail $mismatch
-        as_aux_lemma => rfl))
+      apply Model.ext_checkpoint_field_checks
+      all_goals
+        repeat' apply And.intro
+        all_goals
+          change _ = _
+          as_aux_lemma => rfl)))
 
 end
 

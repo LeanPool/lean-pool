@@ -263,16 +263,105 @@ private theorem prunedCheck_of_leafCheck (fuel : ℕ) (capacities : List ℕ)
       intro part member
       exact Bool.or_eq_true_iff.mpr (Or.inr (ih _ _ (checked part member)))
 
+/-- Check each unordered pair of distinct vertices once. -/
+private def checkUpperTriangle (rows : List (List ℕ)) (index : Fin 20)
+    (permutation : List (Fin 8)) : Bool :=
+  (List.finRange 8).all fun left =>
+    ((List.finRange 8).drop (left.val + 1)).all fun right =>
+      (rows.getD left.val []).getD (right.val - left.val - 1) 0 ==
+        atlasEntry index (permOf permutation left) (permOf permutation right)
+
+private theorem atlasEntry_symmetric : ∀ (index : Fin 20) (left right : Fin 8),
+    atlasEntry index left right = atlasEntry index right left := by
+  decide +kernel
+
+private theorem atlasEntry_diagonal : ∀ (index : Fin 20) (vertex : Fin 8),
+    atlasEntry index vertex vertex = 0 := by
+  decide +kernel
+
+private theorem checkUpperTriangle_sound {rows : List (List ℕ)} {index : Fin 20}
+    {permutation : List (Fin 8)} (checked : checkUpperTriangle rows index permutation = true) :
+    ∀ (left right : Fin 8), entryOf rows left.val right.val =
+      atlasEntry index (permOf permutation left) (permOf permutation right) := by
+  have upper (left right : Fin 8) (ordered : left < right) :
+      entryOf rows left.val right.val =
+        atlasEntry index (permOf permutation left) (permOf permutation right) := by
+    have member : right ∈ (List.finRange 8).drop (left.val + 1) := by
+      have below : right.val - (left.val + 1) <
+          ((List.finRange 8).drop (left.val + 1)).length := by
+        simp only [List.length_drop, List.length_finRange]
+        omega
+      have atIndex := List.getElem_mem below
+      simp only [List.getElem_drop, List.getElem_finRange] at atIndex
+      have shifted : left.val + 1 + (right.val - (left.val + 1)) = right.val :=
+        Nat.add_sub_of_le ordered
+      convert atIndex using 1
+      exact Fin.ext shifted.symm
+    have tests := List.all_eq_true.mp checked left (List.mem_finRange left)
+    have orderedValues : left.val < right.val := ordered
+    simpa only [entryOf, ite_eq_left orderedValues] using
+      beq_iff_eq.mp (List.all_eq_true.mp tests right member)
+  intro left right
+  rcases lt_trichotomy left right with ordered | rfl | ordered
+  · exact upper left right ordered
+  · simp only [entryOf, lt_irrefl, ite_false, atlasEntry_diagonal]
+  · have orderedValues : right.val < left.val := ordered
+    rw [atlasEntry_symmetric index (permOf permutation left) (permOf permutation right)]
+    simpa only [entryOf, ite_eq_right (not_lt_of_gt orderedValues), ite_eq_left orderedValues] using
+      upper right left ordered
+
+/-- Replay the atlas data using symmetry of the generated tables. -/
+private def leafCheckUpperTriangle (rows : List (List ℕ)) : Bool :=
+  match lookupByBlock (rowKey rows) with
+  | some (index, permutation) =>
+    distinctVertices (List.ofFn (permOf permutation)) && checkUpperTriangle rows index permutation
+  | none =>
+    let matrix := entryOf rows
+    checkClosedCut 8 matrix (growReachable 8 matrix 7 [0])
+
+private theorem leafCheck_of_upperTriangle {rows : List (List ℕ)}
+    (checked : leafCheckUpperTriangle rows = true) : leafCheck rows = true := by
+  unfold leafCheckUpperTriangle leafCheck at *
+  cases lookup : lookupByBlock (rowKey rows) with
+  | some payload =>
+    obtain ⟨index, permutation⟩ := payload
+    simp only [lookup] at checked ⊢
+    obtain ⟨distinct, triangle⟩ := Bool.and_eq_true_iff.mp checked
+    refine Bool.and_eq_true_iff.mpr ⟨distinct, List.all_eq_true.mpr fun left _ => ?_⟩
+    exact List.all_eq_true.mpr fun right _ => beq_iff_eq.mpr
+      (checkUpperTriangle_sound triangle left right)
+  | none => simpa only [lookup] using checked
+
+private theorem prunedCheck_of_upperTriangle (fuel : ℕ) (capacities : List ℕ)
+    (path : List (List ℕ))
+    (checked : prunedCheck (fun _ => true) leafCheckUpperTriangle fuel capacities path = true) :
+    prunedCheck (fun _ => true) leafCheck fuel capacities path = true := by
+  induction fuel generalizing capacities path with
+  | zero => exact checked
+  | succ fuel ih =>
+    cases capacities with
+    | nil => exact leafCheck_of_upperTriangle checked
+    | cons capacity capacities =>
+      rw [prunedCheck, List.all_eq_true] at checked ⊢
+      intro part member
+      exact ih _ _ (checked part member)
+
 /-! ## The chunks
 
 Each proof checks the completions of one canonical choice of rows `0` and `1`.
 The named checks use kernel reduction, and the wrappers retain the original
 auxiliary declarations. -/
 
+private theorem chunk00_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 3, 3, 0, 0]
+      [[0, 0, 0, 0, 0, 0, 3], [0, 0, 0, 0, 3, 0]] = true := by
+  decide +kernel
+
 private theorem chunk00_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 3, 3, 0, 0]
       [[0, 0, 0, 0, 0, 0, 3], [0, 0, 0, 0, 3, 0]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk00_triangleChecked
 
 /-- 10 leaves. -/
 theorem chunk00 :
@@ -281,10 +370,16 @@ theorem chunk00 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk00_checked
 
+private theorem chunk01_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 3, 2, 1, 0]
+      [[0, 0, 0, 0, 0, 0, 3], [0, 0, 0, 1, 2, 0]] = true := by
+  decide +kernel
+
 private theorem chunk01_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 3, 2, 1, 0]
       [[0, 0, 0, 0, 0, 0, 3], [0, 0, 0, 1, 2, 0]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk01_triangleChecked
 
 /-- 21 leaves. -/
 theorem chunk01 :
@@ -293,10 +388,16 @@ theorem chunk01 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk01_checked
 
+private theorem chunk02_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 2, 2, 2, 0]
+      [[0, 0, 0, 0, 0, 0, 3], [0, 0, 1, 1, 1, 0]] = true := by
+  decide +kernel
+
 private theorem chunk02_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 2, 2, 2, 0]
       [[0, 0, 0, 0, 0, 0, 3], [0, 0, 1, 1, 1, 0]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk02_triangleChecked
 
 /-- 29 leaves. -/
 theorem chunk02 :
@@ -305,10 +406,16 @@ theorem chunk02 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk02_checked
 
+private theorem chunk03_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 3, 3, 0, 0]
+      [[0, 0, 0, 0, 0, 1, 2], [0, 0, 0, 0, 2, 1]] = true := by
+  decide +kernel
+
 private theorem chunk03_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 3, 3, 0, 0]
       [[0, 0, 0, 0, 0, 1, 2], [0, 0, 0, 0, 2, 1]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk03_triangleChecked
 
 /-- 10 leaves. -/
 theorem chunk03 :
@@ -317,10 +424,16 @@ theorem chunk03 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk03_checked
 
+private theorem chunk04_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 3, 2, 1, 0]
+      [[0, 0, 0, 0, 0, 1, 2], [0, 0, 0, 1, 1, 1]] = true := by
+  decide +kernel
+
 private theorem chunk04_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 3, 2, 1, 0]
       [[0, 0, 0, 0, 0, 1, 2], [0, 0, 0, 1, 1, 1]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk04_triangleChecked
 
 /-- 21 leaves. -/
 theorem chunk04 :
@@ -329,10 +442,16 @@ theorem chunk04 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk04_checked
 
+private theorem chunk05_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 3, 2, 0, 1]
+      [[0, 0, 0, 0, 0, 1, 2], [0, 0, 0, 1, 2, 0]] = true := by
+  decide +kernel
+
 private theorem chunk05_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 3, 2, 0, 1]
       [[0, 0, 0, 0, 0, 1, 2], [0, 0, 0, 1, 2, 0]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk05_triangleChecked
 
 /-- 21 leaves. -/
 theorem chunk05 :
@@ -341,10 +460,16 @@ theorem chunk05 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk05_checked
 
+private theorem chunk06_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 3, 1, 2, 0]
+      [[0, 0, 0, 0, 0, 1, 2], [0, 0, 0, 2, 0, 1]] = true := by
+  decide +kernel
+
 private theorem chunk06_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 3, 1, 2, 0]
       [[0, 0, 0, 0, 0, 1, 2], [0, 0, 0, 2, 0, 1]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk06_triangleChecked
 
 /-- 21 leaves. -/
 theorem chunk06 :
@@ -353,10 +478,16 @@ theorem chunk06 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk06_checked
 
+private theorem chunk07_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 3, 1, 1, 1]
+      [[0, 0, 0, 0, 0, 1, 2], [0, 0, 0, 2, 1, 0]] = true := by
+  decide +kernel
+
 private theorem chunk07_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 3, 1, 1, 1]
       [[0, 0, 0, 0, 0, 1, 2], [0, 0, 0, 2, 1, 0]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk07_triangleChecked
 
 /-- 36 leaves. -/
 theorem chunk07 :
@@ -365,10 +496,16 @@ theorem chunk07 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk07_checked
 
+private theorem chunk08_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 3, 0, 2, 1]
+      [[0, 0, 0, 0, 0, 1, 2], [0, 0, 0, 3, 0, 0]] = true := by
+  decide +kernel
+
 private theorem chunk08_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 3, 0, 2, 1]
       [[0, 0, 0, 0, 0, 1, 2], [0, 0, 0, 3, 0, 0]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk08_triangleChecked
 
 /-- 21 leaves. -/
 theorem chunk08 :
@@ -377,10 +514,16 @@ theorem chunk08 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk08_checked
 
+private theorem chunk09_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 2, 2, 2, 0]
+      [[0, 0, 0, 0, 0, 1, 2], [0, 0, 1, 1, 0, 1]] = true := by
+  decide +kernel
+
 private theorem chunk09_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 2, 2, 2, 0]
       [[0, 0, 0, 0, 0, 1, 2], [0, 0, 1, 1, 0, 1]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk09_triangleChecked
 
 /-- 29 leaves. -/
 theorem chunk09 :
@@ -389,10 +532,16 @@ theorem chunk09 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk09_checked
 
+private theorem chunk10_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 2, 2, 1, 1]
+      [[0, 0, 0, 0, 0, 1, 2], [0, 0, 1, 1, 1, 0]] = true := by
+  decide +kernel
+
 private theorem chunk10_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 2, 2, 1, 1]
       [[0, 0, 0, 0, 0, 1, 2], [0, 0, 1, 1, 1, 0]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk10_triangleChecked
 
 /-- 56 leaves. -/
 theorem chunk10 :
@@ -401,10 +550,16 @@ theorem chunk10 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk10_checked
 
+private theorem chunk11_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 2, 1, 2, 1]
+      [[0, 0, 0, 0, 0, 1, 2], [0, 0, 1, 2, 0, 0]] = true := by
+  decide +kernel
+
 private theorem chunk11_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 2, 1, 2, 1]
       [[0, 0, 0, 0, 0, 1, 2], [0, 0, 1, 2, 0, 0]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk11_triangleChecked
 
 /-- 56 leaves. -/
 theorem chunk11 :
@@ -413,10 +568,42 @@ theorem chunk11 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk11_checked
 
+private def checkCompletionRows (fuel : ℕ) (capacities : List ℕ)
+    (path choices : List (List ℕ)) : Bool :=
+  choices.all fun choice =>
+    prunedCheck (fun _ => true) leafCheckUpperTriangle fuel
+      (List.zipWith (· - ·) capacities choice) (path ++ [choice])
+
+/-- Check the completions of a prefix in two consecutive batches. -/
+private theorem prunedCheck_of_completion_batches {fuel capacity cut : ℕ}
+    {capacities : List ℕ} {path : List (List ℕ)}
+    (front : checkCompletionRows fuel capacities path
+      ((boundedCompositions capacity capacities).take cut) = true)
+    (back : checkCompletionRows fuel capacities path
+      ((boundedCompositions capacity capacities).drop cut) = true) :
+    prunedCheck (fun _ => true) leafCheck (fuel + 1) (capacity :: capacities) path = true := by
+  apply prunedCheck_of_upperTriangle
+  change checkCompletionRows fuel capacities path (boundedCompositions capacity capacities) = true
+  rw [← List.take_append_drop cut (boundedCompositions capacity capacities)]
+  unfold checkCompletionRows
+  rw [List.all_append]
+  exact Bool.and_eq_true_iff.mpr ⟨front, back⟩
+
+private theorem chunk12_frontChecked :
+    checkCompletionRows 6 [2, 2, 2, 2, 1] [[0, 0, 0, 0, 0, 1, 2], [0, 1, 1, 1, 0, 0]]
+      ((boundedCompositions 3 [2, 2, 2, 2, 1]).take 15) = true := by
+  decide +kernel
+
+private theorem chunk12_backChecked :
+    checkCompletionRows 6 [2, 2, 2, 2, 1] [[0, 0, 0, 0, 0, 1, 2], [0, 1, 1, 1, 0, 0]]
+      ((boundedCompositions 3 [2, 2, 2, 2, 1]).drop 15) = true := by
+  decide +kernel
+
 private theorem chunk12_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 2, 2, 2, 2, 1]
       [[0, 0, 0, 0, 0, 1, 2], [0, 1, 1, 1, 0, 0]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_completion_batches chunk12_frontChecked chunk12_backChecked
 
 /-- 82 leaves. -/
 theorem chunk12 :
@@ -425,10 +612,16 @@ theorem chunk12 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk12_checked
 
+private theorem chunk13_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 3, 2, 1, 0]
+      [[0, 0, 0, 0, 1, 1, 1], [0, 0, 0, 0, 1, 2]] = true := by
+  decide +kernel
+
 private theorem chunk13_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 3, 2, 1, 0]
       [[0, 0, 0, 0, 1, 1, 1], [0, 0, 0, 0, 1, 2]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk13_triangleChecked
 
 /-- 21 leaves. -/
 theorem chunk13 :
@@ -437,10 +630,16 @@ theorem chunk13 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk13_checked
 
+private theorem chunk14_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 3, 1, 1, 1]
+      [[0, 0, 0, 0, 1, 1, 1], [0, 0, 0, 1, 1, 1]] = true := by
+  decide +kernel
+
 private theorem chunk14_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 3, 1, 1, 1]
       [[0, 0, 0, 0, 1, 1, 1], [0, 0, 0, 1, 1, 1]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk14_triangleChecked
 
 /-- 36 leaves. -/
 theorem chunk14 :
@@ -449,10 +648,16 @@ theorem chunk14 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk14_checked
 
+private theorem chunk15_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 2, 2, 2, 0]
+      [[0, 0, 0, 0, 1, 1, 1], [0, 0, 1, 0, 0, 2]] = true := by
+  decide +kernel
+
 private theorem chunk15_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 2, 2, 2, 0]
       [[0, 0, 0, 0, 1, 1, 1], [0, 0, 1, 0, 0, 2]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk15_triangleChecked
 
 /-- 29 leaves. -/
 theorem chunk15 :
@@ -461,10 +666,16 @@ theorem chunk15 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk15_checked
 
+private theorem chunk16_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 2, 2, 1, 1]
+      [[0, 0, 0, 0, 1, 1, 1], [0, 0, 1, 0, 1, 1]] = true := by
+  decide +kernel
+
 private theorem chunk16_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 2, 2, 1, 1]
       [[0, 0, 0, 0, 1, 1, 1], [0, 0, 1, 0, 1, 1]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk16_triangleChecked
 
 /-- 56 leaves. -/
 theorem chunk16 :
@@ -473,10 +684,16 @@ theorem chunk16 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk16_checked
 
+private theorem chunk17_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 1, 2, 2, 1]
+      [[0, 0, 0, 0, 1, 1, 1], [0, 0, 2, 0, 0, 1]] = true := by
+  decide +kernel
+
 private theorem chunk17_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 1, 2, 2, 1]
       [[0, 0, 0, 0, 1, 1, 1], [0, 0, 2, 0, 0, 1]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk17_triangleChecked
 
 /-- 56 leaves. -/
 theorem chunk17 :
@@ -485,10 +702,16 @@ theorem chunk17 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk17_checked
 
+private theorem chunk18_triangleChecked :
+    prunedCheck (fun _ => true) leafCheckUpperTriangle 7 [3, 3, 0, 2, 2, 2]
+      [[0, 0, 0, 0, 1, 1, 1], [0, 0, 3, 0, 0, 0]] = true := by
+  decide +kernel
+
 private theorem chunk18_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 3, 0, 2, 2, 2]
       [[0, 0, 0, 0, 1, 1, 1], [0, 0, 3, 0, 0, 0]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_upperTriangle _ _ _ chunk18_triangleChecked
 
 /-- 29 leaves. -/
 theorem chunk18 :
@@ -497,10 +720,21 @@ theorem chunk18 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk18_checked
 
+private theorem chunk19_frontChecked :
+    checkCompletionRows 6 [2, 2, 2, 2, 1] [[0, 0, 0, 0, 1, 1, 1], [0, 1, 1, 0, 0, 1]]
+      ((boundedCompositions 3 [2, 2, 2, 2, 1]).take 15) = true := by
+  decide +kernel
+
+private theorem chunk19_backChecked :
+    checkCompletionRows 6 [2, 2, 2, 2, 1] [[0, 0, 0, 0, 1, 1, 1], [0, 1, 1, 0, 0, 1]]
+      ((boundedCompositions 3 [2, 2, 2, 2, 1]).drop 15) = true := by
+  decide +kernel
+
 private theorem chunk19_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 2, 2, 2, 2, 1]
       [[0, 0, 0, 0, 1, 1, 1], [0, 1, 1, 0, 0, 1]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_completion_batches chunk19_frontChecked chunk19_backChecked
 
 /-- 82 leaves. -/
 theorem chunk19 :
@@ -509,10 +743,21 @@ theorem chunk19 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk19_checked
 
+private theorem chunk20_frontChecked :
+    checkCompletionRows 6 [2, 1, 2, 2, 2] [[0, 0, 0, 0, 1, 1, 1], [0, 1, 2, 0, 0, 0]]
+      ((boundedCompositions 3 [2, 1, 2, 2, 2]).take 14) = true := by
+  decide +kernel
+
+private theorem chunk20_backChecked :
+    checkCompletionRows 6 [2, 1, 2, 2, 2] [[0, 0, 0, 0, 1, 1, 1], [0, 1, 2, 0, 0, 0]]
+      ((boundedCompositions 3 [2, 1, 2, 2, 2]).drop 14) = true := by
+  decide +kernel
+
 private theorem chunk20_checked :
     prunedCheck (fun _ => true) leafCheck 7 [3, 2, 1, 2, 2, 2]
       [[0, 0, 0, 0, 1, 1, 1], [0, 1, 2, 0, 0, 0]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_completion_batches chunk20_frontChecked chunk20_backChecked
 
 /-- 82 leaves. -/
 theorem chunk20 :
@@ -521,10 +766,21 @@ theorem chunk20 :
   as_aux_lemma =>
     exact prunedCheck_of_leafCheck _ _ _ chunk20_checked
 
+private theorem chunk21_frontChecked :
+    checkCompletionRows 6 [2, 2, 2, 2, 2] [[0, 0, 0, 0, 1, 1, 1], [1, 1, 1, 0, 0, 0]]
+      ((boundedCompositions 2 [2, 2, 2, 2, 2]).take 8) = true := by
+  decide +kernel
+
+private theorem chunk21_backChecked :
+    checkCompletionRows 6 [2, 2, 2, 2, 2] [[0, 0, 0, 0, 1, 1, 1], [1, 1, 1, 0, 0, 0]]
+      ((boundedCompositions 2 [2, 2, 2, 2, 2]).drop 8) = true := by
+  decide +kernel
+
 private theorem chunk21_checked :
     prunedCheck (fun _ => true) leafCheck 7 [2, 2, 2, 2, 2, 2]
       [[0, 0, 0, 0, 1, 1, 1], [1, 1, 1, 0, 0, 0]] = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact prunedCheck_of_completion_batches chunk21_frontChecked chunk21_backChecked
 
 /-- 130 leaves. -/
 theorem chunk21 :

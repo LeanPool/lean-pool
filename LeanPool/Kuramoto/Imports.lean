@@ -9,10 +9,14 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.Kuramoto
 public import LeanPool.Kuramoto.Connections
 public import LeanPool.Kuramoto.Contraction
+public import LeanPool.Kuramoto.Detuned
+public import LeanPool.Kuramoto.Discrete
+public import LeanPool.Kuramoto.DiscreteConvergence
 public import LeanPool.Kuramoto.Frontier
 public import LeanPool.Kuramoto.GradientFlow
 public import LeanPool.Kuramoto.Hebbian
 public import LeanPool.Kuramoto.OrderParameter
 public import LeanPool.Kuramoto.Submission
+public import LeanPool.Kuramoto.TwoNodeConvergence
 public import LeanPool.Kuramoto.Weighted
 public import LeanPool.Kuramoto.WitnessGeometry

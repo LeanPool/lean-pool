@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The extended Riemann hypothesis for Dedekind zeta functions
+  description: Constructs an analytic continuation of the Dedekind zeta function of
+    each number field, with its simple pole at one removed, and proves that every
+    zero in the open critical strip has real part one half. The proof develops arithmetic
+    comparison and tensor geometry. It also constructs finite-order Hecke and Artin
+    L-functions and locates their zeros and poles in the strip.
+  authors:
+  - OpenAI
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11M41
+  - 11R42
+  - 11R39
+sources:
+- title: The extended Riemann hypothesis for Dedekind zeta functions
+  relationship: formalizes
+  id: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf
+related_formalizations:
+- name: openai/math
+  id: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 0a7d702ba75db81ba09de7600adeefcd637588c1.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine
+  - declaration: OAI.NumberTheory.ERH.extended_riemann_hypothesis
+  - declaration: OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction
+  - declaration: OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: 'Upstream independently replayed'
+  notes: Andrew Sutherland independently replayed the upstream Lean proof.
+  url: https://math.mit.edu/~drew/erh/

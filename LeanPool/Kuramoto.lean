@@ -13,6 +13,8 @@ public import LeanPool.Kuramoto.Hebbian
 public import LeanPool.Kuramoto.Connections
 public import LeanPool.Kuramoto.WitnessGeometry
 public import LeanPool.Kuramoto.Frontier
+public import LeanPool.Kuramoto.TwoNodeConvergence
+public import LeanPool.Kuramoto.Detuned
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.MeasureTheory.Covering.Besicovitch
 
@@ -22,7 +24,8 @@ import Mathlib.MeasureTheory.Covering.Besicovitch
 Source: url:https://github.com/velvetmonkey/kuramoto-lean
 Authors: Ben Cassie
 Status: verified
-Main declarations: `kuramotoR_norm_le_one`, `weighted_lyapunov_descent`
+Main declarations: `kuramotoR_norm_le_one`, `weighted_lyapunov_descent`,
+  `Kuramoto.two_node_flow_tendsto_zero`, `Kuramoto.memory_separation`
 Tags: dynamical-systems, synchronization, kuramoto
 MSC: 34D06
 -/

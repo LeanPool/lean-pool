@@ -24,7 +24,12 @@ project:
     finite measure spaces. It proves multiplicativity and a trace-norm upper semicontinuity variant
     at functions bounded away from zero with integrable differences. On 1 + L¹(μ), every approximant
     has its own positive almost-everywhere lower norm bound. A shrinking-set example gives L¹
-    discontinuity on invertible L^∞ elements. Supporting files restate,
+    discontinuity on invertible L^∞ elements. For a real square matrix with a complex
+    eigenvector x + i y for a non-real eigenvalue a + b i, the real and imaginary parts
+    x and y are linearly independent and span a plane stable under the matrix, on which
+    it acts in the basis (x, y) by [[a, b], [−b, a]]. A supporting result computes the
+    order of Tau Ceti's rotation through 2π/h via Mathlib's primitive-root theorem.
+    Supporting files restate,
     in the forms these proofs use, results that also exist elsewhere, namely Cauchy–Binet
     for minors (in the pool and Tau Ceti), perfectness of E(n, A) and the Whitehead
     lemma (Tau Ceti), the finite q-binomial theorem (in the pool) and the class-two
@@ -74,6 +79,14 @@ related_formalizations:
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/3b0861cd44fee5e47a06d5339a0ca303717c823f/Grothendieck/LinearAlgebra/Folder1DeterminantContinuity.lean
   relationship: adapts
   note: Source for the commutative Fuglede–Kadison determinant, generalised here.
+- name: GrothendieckArchivesProofs Kostant Coxeter plane proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/63e29584130873cdfe56cd69e6d7db2ce24afc97/Grothendieck/RepresentationTheory/Folder123KostantCoxeterPlane.lean
+  relationship: adapts
+  note: Source for the real and imaginary parts of a complex eigenvector and the rotation
+    plane. The generalization gives span preservation over a ring, the restriction matrix
+    over a commutative ring, and pair independence for torsion-free modules over linearly
+    ordered commutative rings. The rotation laws use Tau Ceti’s special linear group
+    rotation and its order uses Mathlib’s primitive-root theorem.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -95,6 +108,12 @@ status:
   - declaration: MeasureTheory.eventually_fugledeKadisonDet_lt_of_memLp_top
   - declaration: MeasureTheory.fugledeKadisonDet_one_add_mul
   - declaration: MeasureTheory.eventually_fugledeKadisonDet_one_add_lt
+  - declaration: Matrix.linearIndependent_re_im_of_mulVec_eq_smul
+  - declaration: LinearMap.toMatrix_restrict_span_pair_of_rotation
+  - declaration: Matrix.mulVec_re_of_mulVec_eq_smul
+  - declaration: Matrix.mulVec_im_of_mulVec_eq_smul
+  - declaration: LinearMap.linearIndependent_pair_of_rotation
+  - declaration: LinearMap.mapsTo_span_pair_of_rotation
 automation:
   methods:
   - method: other

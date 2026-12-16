@@ -5,17 +5,12 @@ Authors: Dawid Trela
 -/
 module
 
-public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle002
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle004
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle003
 
-public import Mathlib.Data.Nat.Find
-public import Mathlib.Tactic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Ring
 import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.NewtonImageCertificates
 import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.CachedTrigonometry
+import LeanPool.MovingSofa.KernelCertificate -- shake: keep
 /-!
 # Gerver sofa: related certificate and semantic modules
 
@@ -3960,91 +3955,91 @@ attribute [local instance 1100] decideCachedJacobianRow
 
 theorem jacobianRow00_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (0 : Fin 22) j =
-      jacobianCache (0 : Fin 22) j := by decide +kernel
+      jacobianCache (0 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow01_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (1 : Fin 22) j =
-      jacobianCache (1 : Fin 22) j := by decide +kernel
+      jacobianCache (1 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow02_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (2 : Fin 22) j =
-      jacobianCache (2 : Fin 22) j := by decide +kernel
+      jacobianCache (2 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow03_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (3 : Fin 22) j =
-      jacobianCache (3 : Fin 22) j := by decide +kernel
+      jacobianCache (3 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow04_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (4 : Fin 22) j =
-      jacobianCache (4 : Fin 22) j := by decide +kernel
+      jacobianCache (4 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow05_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (5 : Fin 22) j =
-      jacobianCache (5 : Fin 22) j := by decide +kernel
+      jacobianCache (5 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow06_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (6 : Fin 22) j =
-      jacobianCache (6 : Fin 22) j := by decide +kernel
+      jacobianCache (6 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow07_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (7 : Fin 22) j =
-      jacobianCache (7 : Fin 22) j := by decide +kernel
+      jacobianCache (7 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow08_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (8 : Fin 22) j =
-      jacobianCache (8 : Fin 22) j := by decide +kernel
+      jacobianCache (8 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow09_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (9 : Fin 22) j =
-      jacobianCache (9 : Fin 22) j := by decide +kernel
+      jacobianCache (9 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow10_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (10 : Fin 22) j =
-      jacobianCache (10 : Fin 22) j := by decide +kernel
+      jacobianCache (10 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow11_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (11 : Fin 22) j =
-      jacobianCache (11 : Fin 22) j := by decide +kernel
+      jacobianCache (11 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow12_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (12 : Fin 22) j =
-      jacobianCache (12 : Fin 22) j := by decide +kernel
+      jacobianCache (12 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow13_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (13 : Fin 22) j =
-      jacobianCache (13 : Fin 22) j := by decide +kernel
+      jacobianCache (13 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow14_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (14 : Fin 22) j =
-      jacobianCache (14 : Fin 22) j := by decide +kernel
+      jacobianCache (14 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow15_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (15 : Fin 22) j =
-      jacobianCache (15 : Fin 22) j := by decide +kernel
+      jacobianCache (15 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow16_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (16 : Fin 22) j =
-      jacobianCache (16 : Fin 22) j := by decide +kernel
+      jacobianCache (16 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow17_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (17 : Fin 22) j =
-      jacobianCache (17 : Fin 22) j := by decide +kernel
+      jacobianCache (17 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow18_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (18 : Fin 22) j =
-      jacobianCache (18 : Fin 22) j := by decide +kernel
+      jacobianCache (18 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow19_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (19 : Fin 22) j =
-      jacobianCache (19 : Fin 22) j := by decide +kernel
+      jacobianCache (19 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow20_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (20 : Fin 22) j =
-      jacobianCache (20 : Fin 22) j := by decide +kernel
+      jacobianCache (20 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow21_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (21 : Fin 22) j =
-      jacobianCache (21 : Fin 22) j := by decide +kernel
+      jacobianCache (21 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianCache_eq :
     intervalJacobian fullExpr (unitBox (n := 22)) cfg = jacobianCache := by
@@ -4233,7 +4228,7 @@ theorem full_row_0_lt :
     intervalMatrixRowBound fullPJ (0 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -4346,7 +4341,7 @@ theorem full_row_1_lt :
     intervalMatrixRowBound fullPJ (1 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -4459,7 +4454,7 @@ theorem full_row_2_lt :
     intervalMatrixRowBound fullPJ (2 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -4572,7 +4567,7 @@ theorem full_row_3_lt :
     intervalMatrixRowBound fullPJ (3 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -4685,7 +4680,7 @@ theorem full_row_4_lt :
     intervalMatrixRowBound fullPJ (4 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -4798,7 +4793,7 @@ theorem full_row_5_lt :
     intervalMatrixRowBound fullPJ (5 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -4949,7 +4944,7 @@ theorem full_row_6_lt :
     intervalMatrixRowBound fullPJ (6 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5062,7 +5057,7 @@ theorem full_row_7_lt :
     intervalMatrixRowBound fullPJ (7 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5175,7 +5170,7 @@ theorem full_row_8_lt :
     intervalMatrixRowBound fullPJ (8 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5288,7 +5283,7 @@ theorem full_row_9_lt :
     intervalMatrixRowBound fullPJ (9 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5401,7 +5396,7 @@ theorem full_row_10_lt :
     intervalMatrixRowBound fullPJ (10 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5552,7 +5547,7 @@ theorem full_row_11_lt :
     intervalMatrixRowBound fullPJ (11 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5665,7 +5660,7 @@ theorem full_row_12_lt :
     intervalMatrixRowBound fullPJ (12 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5778,7 +5773,7 @@ theorem full_row_13_lt :
     intervalMatrixRowBound fullPJ (13 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5891,7 +5886,7 @@ theorem full_row_14_lt :
     intervalMatrixRowBound fullPJ (14 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -6004,7 +5999,7 @@ theorem full_row_15_lt :
     intervalMatrixRowBound fullPJ (15 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -6155,7 +6150,7 @@ theorem full_row_16_lt :
     intervalMatrixRowBound fullPJ (16 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -6268,7 +6263,7 @@ theorem full_row_17_lt :
     intervalMatrixRowBound fullPJ (17 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -6381,7 +6376,7 @@ theorem full_row_18_lt :
     intervalMatrixRowBound fullPJ (18 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -6494,7 +6489,7 @@ theorem full_row_19_lt :
     intervalMatrixRowBound fullPJ (19 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -6607,7 +6602,7 @@ theorem full_row_20_lt :
     intervalMatrixRowBound fullPJ (20 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -6720,7 +6715,7 @@ theorem full_row_21_lt :
     intervalMatrixRowBound fullPJ (21 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -8016,8 +8011,16 @@ theorem scaledResidual_mem_kernelInterval (i : Fin 2)
   change evalFin (scaledResidualExpr i) u ∈
     scaledResidualKernelInterval i phiI thetaI cfg at hcore
   fin_cases i
-  · simpa [u, scaledResidualExpr_eval_zero] using hcore
-  · simpa [u, scaledResidualExpr_eval_one] using hcore
+  · change evalFin (scaledResidualExpr 0) u ∈
+      scaledResidualKernelInterval 0 phiI thetaI cfg at hcore
+    change scaledResidualOne phi theta ∈ scaledResidualKernelInterval 0 phiI thetaI cfg
+    rwa [show evalFin (scaledResidualExpr 0) u = scaledResidualOne phi theta from
+      scaledResidualExpr_eval_zero phi theta] at hcore
+  · change evalFin (scaledResidualExpr 1) u ∈
+      scaledResidualKernelInterval 1 phiI thetaI cfg at hcore
+    change scaledResidualTwo phi theta ∈ scaledResidualKernelInterval 1 phiI thetaI cfg
+    rwa [show evalFin (scaledResidualExpr 1) u = scaledResidualTwo phi theta from
+      scaledResidualExpr_eval_one phi theta] at hcore
 
 /-- A rational rectangle in the two-angle plane. -/
 structure AngleCell where

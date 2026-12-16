@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The asymptotic clause lower bound for AtMostOne in 2-CNF
+  description: Proves the conjectured asymptotic lower bound of 2n + (4 − ε)√n clauses for every 2-CNF
+    encoding of AtMostOne on sufficiently many inputs, allowing any finite number of auxiliary variables.
+    The proof uses majority closure of 2-CNF satisfiability, clause-counting reductions, and a real-valued
+    induction bound for the resulting recurrence.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q17
+  - 03B05
+  arxiv:
+  - cs.LO
+  - math.CO
+sources:
+- title: Every 2-CNF Encoding of AtMostOne Has at Least 2n + 4 sqrt(n) - o(sqrt(n)) Clauses
+  id: https://github.com/linh-math-proofs/krapivin-2cnf-at-most-one/blob/248ddbb15c9d0af7827a100b18d832f546772bf5/NOTE.pdf
+  type: original-proof
+  relationship: formalizes
+  authors:
+  - Linh V. H. Le
+- title: Near-Optimal Encodings of Cardinality Constraints
+  id: https://arxiv.org/abs/2603.28954v2
+  type: preprint
+  relationship: background
+  authors:
+  - Andrew Krapivin
+  - Benjamin Przybocki
+  - Bernardo Subercaseaux
+  location: Definition 1 and Section 6
+- title: A Lower Bound on CNF Encodings of the At-Most-One Constraint
+  id: https://arxiv.org/abs/1704.08934v3
+  type: preprint
+  relationship: background
+  authors:
+  - Petr Kučera
+  - Petr Savický
+  - Vojtěch Vorel
+  location: Proposition 4.5(b) and Lemma 6.5
+related_formalizations:
+- name: linh-math-proofs/krapivin-2cnf-at-most-one
+  id: https://github.com/linh-math-proofs/krapivin-2cnf-at-most-one/tree/248ddbb15c9d0af7827a100b18d832f546772bf5
+  relationship: adapts
+  note: 'Source revision recorded on import: 248ddbb15c9d0af7827a100b18d832f546772bf5.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KPS2603.atMostOne_lower_bound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude (Anthropic)
+    - Gemini (Google DeepMind)
+  notes: Linh V. H. Le reports extensive Claude and Gemini assistance for proof search and Lean formalization,
+    and reports personally auditing the statement against the source.
+review:
+  status: Palomar Registry
+  notes: Registered as PALOMAR-2026-12-05-000094 at the pinned upstream revision.

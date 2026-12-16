@@ -8,6 +8,9 @@ project:
     shifting, product-measure comparison, and stability estimates for uniform slices.
     The biased result also bounds the measure of families with fractional matching
     number below three and the tail of countable weighted sums of Bernoulli variables.
+    The uniform bound covers every ground-set size for sufficiently large uniformity.
+    Five equal stakes give a counterexample to extending the biased formula to
+    bias 0.38 and threshold 0.4.
   authors:
   - Daniel-Antoniu Bence-Muk
   license: MIT
@@ -31,6 +34,10 @@ related_formalizations:
   id: https://github.com/bence-muk/emc-three-disjoint/tree/bb5bce14e0ce6e09da767f16950c9037cb50c616
   relationship: adapts
   note: 'Source revision recorded on import: bb5bce14e0ce6e09da767f16950c9037cb50c616.'
+- name: bence-muk/emc-three-disjoint (Corollary and Remarks)
+  id: https://github.com/bence-muk/emc-three-disjoint/tree/bd5892b4f83ff01052592e069926e0c123834210
+  relationship: adapts
+  note: Ports lean_uniform/Corollary.lean and lean_p_biased/Remarks.lean.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -40,6 +47,8 @@ status:
   - declaration: FullEMC.emc_p_le_third
   - declaration: FullEMC.emc_eq_iff
   - declaration: FullEMC.csoka_countable
+  - declaration: UniformEMC.EMC_all_n
+  - declaration: FullEMC.csoka_near_diagonal
 automation:
   methods:
   - method: agent

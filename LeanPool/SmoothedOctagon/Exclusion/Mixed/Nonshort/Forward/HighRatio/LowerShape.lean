@@ -341,90 +341,71 @@ theorem hrl_S_split (t x y : ℝ) :
     hrlS t x (1 + y) = hrlSt0 t x * y ^ (0 : ℕ) + hrlSt1 t x * y ^ (1 : ℕ) + hrlSt2 t x
       * y ^ (2 : ℕ) + hrlSt3 t x * y ^ (3 : ℕ) + hrlSt4 t x * y ^ (4 : ℕ) + hrlSt5 t x
       * y ^ (5 : ℕ) + hrlSt6 t x * y ^ (6 : ℕ) := by
-  have e0 : hrlSt0 t x = (8) * hrlA0 t x * hrlVn t x + (8) * hrlA1 t x * hrlVn t x + (8)
-    * hrlA2 t x * hrlVn t x + (8) * hrlA3 t x * hrlVn t x + (8) * hrlA4 t x * hrlVn t x
-    + (-14592 * x - 14592 * t - 32448 * x ^ (2 : ℕ) - 32448 * t * x - 21120 * x ^ (3 : ℕ)
-    - 21120 * t * x ^ (2 : ℕ) - 3264 * x ^ (4 : ℕ) - 3264 * t * x ^ (3 : ℕ)) * hrlBs0 t x
-    + (-14592 * x - 14592 * t - 32448 * x ^ (2 : ℕ) - 32448 * t * x - 21120 * x ^ (3 : ℕ)
-    - 21120 * t * x ^ (2 : ℕ) - 3264 * x ^ (4 : ℕ) - 3264 * t * x ^ (3 : ℕ)) * hrlBs1 t x
-    + (-14592 * x - 14592 * t - 32448 * x ^ (2 : ℕ) - 32448 * t * x - 21120 * x ^ (3 : ℕ)
-    - 21120 * t * x ^ (2 : ℕ) - 3264 * x ^ (4 : ℕ) - 3264 * t * x ^ (3 : ℕ)) * hrlBs2 t x
-    + (-14592 * x - 14592 * t - 32448 * x ^ (2 : ℕ) - 32448 * t * x - 21120 * x ^ (3 : ℕ)
-    - 21120 * t * x ^ (2 : ℕ) - 3264 * x ^ (4 : ℕ) - 3264 * t * x ^ (3 : ℕ)) * hrlBs3 t x
-    + (3648 + 4464 * x + 816 * x ^ (2 : ℕ)) * hrlCs0 t x + (3648 + 4464 * x + 816 * x ^ (2
-    : ℕ)) * hrlCs1 t x + (3648 + 4464 * x + 816 * x ^ (2 : ℕ)) * hrlCs2 t x + (3648 + 4464
-    * x + 816 * x ^ (2 : ℕ)) * hrlCs3 t x + (3648 + 4464 * x + 816 * x ^ (2 : ℕ))
-    * hrlCs4 t x + (3648 + 4464 * x + 816 * x ^ (2 : ℕ)) * hrlCs5 t x := by
-    simp only [hrlSt0, hrlA0, hrlA1, hrlA2, hrlA3, hrlA4, hrlBs0, hrlBs1, hrlBs2, hrlBs3,
-      hrlCs0, hrlCs1, hrlCs2, hrlCs3, hrlCs4, hrlCs5, hrlVn]; ring
-  have e1 : hrlSt1 t x = (4) * hrlA0 t x * hrlVn t x + (12) * hrlA1 t x * hrlVn t x + (20)
-    * hrlA2 t x * hrlVn t x + (28) * hrlA3 t x * hrlVn t x + (36) * hrlA4 t x * hrlVn t x
-    + (-29184 * x - 29184 * t - 64896 * x ^ (2 : ℕ) - 64896 * t * x - 42240 * x ^ (3 : ℕ)
-    - 42240 * t * x ^ (2 : ℕ) - 6528 * x ^ (4 : ℕ) - 6528 * t * x ^ (3 : ℕ)) * hrlBs0 t x
-    + (-43776 * x - 43776 * t - 97344 * x ^ (2 : ℕ) - 97344 * t * x - 63360 * x ^ (3 : ℕ)
-    - 63360 * t * x ^ (2 : ℕ) - 9792 * x ^ (4 : ℕ) - 9792 * t * x ^ (3 : ℕ)) * hrlBs1 t x
-    + (-58368 * x - 58368 * t - 129792 * x ^ (2 : ℕ) - 129792 * t * x - 84480 * x ^ (3 : ℕ)
-    - 84480 * t * x ^ (2 : ℕ) - 13056 * x ^ (4 : ℕ) - 13056 * t * x ^ (3 : ℕ)) * hrlBs2 t x
-    + (-72960 * x - 72960 * t - 162240 * x ^ (2 : ℕ) - 162240 * t * x - 105600 * x ^ (3 : ℕ)
-    - 105600 * t * x ^ (2 : ℕ) - 16320 * x ^ (4 : ℕ) - 16320 * t * x ^ (3 : ℕ)) * hrlBs3 t x
-    + (1824 + 2232 * x + 408 * x ^ (2 : ℕ)) * hrlCs0 t x + (5472 + 6696 * x + 1224 * x ^ (2
-    : ℕ)) * hrlCs1 t x + (9120 + 11160 * x + 2040 * x ^ (2 : ℕ)) * hrlCs2 t x + (12768
-    + 15624 * x + 2856 * x ^ (2 : ℕ)) * hrlCs3 t x + (16416 + 20088 * x + 3672 * x ^ (2 : ℕ))
-    * hrlCs4 t x + (20064 + 24552 * x + 4488 * x ^ (2 : ℕ)) * hrlCs5 t x := by
-    simp only [hrlSt1, hrlA0, hrlA1, hrlA2, hrlA3, hrlA4, hrlBs0, hrlBs1, hrlBs2, hrlBs3,
-      hrlCs0, hrlCs1, hrlCs2, hrlCs3, hrlCs4, hrlCs5, hrlVn]; ring
-  have e2 : hrlSt2 t x = (4) * hrlA1 t x * hrlVn t x + (16) * hrlA2 t x * hrlVn t x + (36)
-    * hrlA3 t x * hrlVn t x + (64) * hrlA4 t x * hrlVn t x + (-15808 * x - 15808 * t - 35152
-    * x ^ (2 : ℕ) - 35152 * t * x - 22880 * x ^ (3 : ℕ) - 22880 * t * x ^ (2 : ℕ) - 3536
-    * x ^ (4 : ℕ) - 3536 * t * x ^ (3 : ℕ)) * hrlBs0 t x + (-44992 * x - 44992 * t - 100048
-    * x ^ (2 : ℕ) - 100048 * t * x - 65120 * x ^ (3 : ℕ) - 65120 * t * x ^ (2 : ℕ) - 10064
-    * x ^ (4 : ℕ) - 10064 * t * x ^ (3 : ℕ)) * hrlBs1 t x + (-88768 * x - 88768 * t - 197392
-    * x ^ (2 : ℕ) - 197392 * t * x - 128480 * x ^ (3 : ℕ) - 128480 * t * x ^ (2 : ℕ) - 19856
-    * x ^ (4 : ℕ) - 19856 * t * x ^ (3 : ℕ)) * hrlBs2 t x + (-147136 * x - 147136 * t
-    - 327184 * x ^ (2 : ℕ) - 327184 * t * x - 212960 * x ^ (3 : ℕ) - 212960 * t * x ^ (2 : ℕ)
-    - 32912 * x ^ (4 : ℕ) - 32912 * t * x ^ (3 : ℕ)) * hrlBs3 t x + (1824 + 2232 * x + 408
-    * x ^ (2 : ℕ)) * hrlCs1 t x + (7296 + 8928 * x + 1632 * x ^ (2 : ℕ)) * hrlCs2 t x
-    + (16416 + 20088 * x + 3672 * x ^ (2 : ℕ)) * hrlCs3 t x + (29184 + 35712 * x + 6528
-    * x ^ (2 : ℕ)) * hrlCs4 t x + (45600 + 55800 * x + 10200 * x ^ (2 : ℕ)) * hrlCs5 t x := by
-    simp only [hrlSt2, hrlA1, hrlA2, hrlA3, hrlA4, hrlBs0, hrlBs1, hrlBs2, hrlBs3, hrlCs1,
-      hrlCs2, hrlCs3, hrlCs4, hrlCs5, hrlVn]; ring
-  have e3 : hrlSt3 t x = (4) * hrlA2 t x * hrlVn t x + (20) * hrlA3 t x * hrlVn t x + (56)
-    * hrlA4 t x * hrlVn t x + (-1216 * x - 1216 * t - 2704 * x ^ (2 : ℕ) - 2704 * t * x
-    - 1760 * x ^ (3 : ℕ) - 1760 * t * x ^ (2 : ℕ) - 272 * x ^ (4 : ℕ) - 272 * t * x ^ (3
-    : ℕ)) * hrlBs0 t x + (-17024 * x - 17024 * t - 37856 * x ^ (2 : ℕ) - 37856 * t * x
-    - 24640 * x ^ (3 : ℕ) - 24640 * t * x ^ (2 : ℕ) - 3808 * x ^ (4 : ℕ) - 3808 * t * x ^ (3
-    : ℕ)) * hrlBs1 t x + (-62016 * x - 62016 * t - 137904 * x ^ (2 : ℕ) - 137904 * t * x
-    - 89760 * x ^ (3 : ℕ) - 89760 * t * x ^ (2 : ℕ) - 13872 * x ^ (4 : ℕ) - 13872 * t
-    * x ^ (3 : ℕ)) * hrlBs2 t x + (-150784 * x - 150784 * t - 335296 * x ^ (2 : ℕ) - 335296
-    * t * x - 218240 * x ^ (3 : ℕ) - 218240 * t * x ^ (2 : ℕ) - 33728 * x ^ (4 : ℕ) - 33728
-    * t * x ^ (3 : ℕ)) * hrlBs3 t x + (1824 + 2232 * x + 408 * x ^ (2 : ℕ)) * hrlCs2 t x
-    + (9120 + 11160 * x + 2040 * x ^ (2 : ℕ)) * hrlCs3 t x + (25536 + 31248 * x + 5712
-    * x ^ (2 : ℕ)) * hrlCs4 t x + (54720 + 66960 * x + 12240 * x ^ (2 : ℕ)) * hrlCs5 t x := by
-    simp only [hrlSt3, hrlA2, hrlA3, hrlA4, hrlBs0, hrlBs1, hrlBs2, hrlBs3, hrlCs2, hrlCs3,
-      hrlCs4, hrlCs5, hrlVn]; ring
-  have e4 : hrlSt4 t x = (4) * hrlA3 t x * hrlVn t x + (24) * hrlA4 t x * hrlVn t x + (-1216
-    * x - 1216 * t - 2704 * x ^ (2 : ℕ) - 2704 * t * x - 1760 * x ^ (3 : ℕ) - 1760 * t
-    * x ^ (2 : ℕ) - 272 * x ^ (4 : ℕ) - 272 * t * x ^ (3 : ℕ)) * hrlBs1 t x + (-18240 * x
-    - 18240 * t - 40560 * x ^ (2 : ℕ) - 40560 * t * x - 26400 * x ^ (3 : ℕ) - 26400 * t
-    * x ^ (2 : ℕ) - 4080 * x ^ (4 : ℕ) - 4080 * t * x ^ (3 : ℕ)) * hrlBs2 t x + (-80256 * x
-    - 80256 * t - 178464 * x ^ (2 : ℕ) - 178464 * t * x - 116160 * x ^ (3 : ℕ) - 116160 * t
-    * x ^ (2 : ℕ) - 17952 * x ^ (4 : ℕ) - 17952 * t * x ^ (3 : ℕ)) * hrlBs3 t x + (1824
-    + 2232 * x + 408 * x ^ (2 : ℕ)) * hrlCs3 t x + (10944 + 13392 * x + 2448 * x ^ (2 : ℕ))
-    * hrlCs4 t x + (36480 + 44640 * x + 8160 * x ^ (2 : ℕ)) * hrlCs5 t x := by
-    simp only [hrlSt4, hrlA3, hrlA4, hrlBs1, hrlBs2, hrlBs3, hrlCs3, hrlCs4, hrlCs5, hrlVn]; ring
-  have e5 : hrlSt5 t x = (4) * hrlA4 t x * hrlVn t x + (-1216 * x - 1216 * t - 2704 * x ^ (2
-    : ℕ) - 2704 * t * x - 1760 * x ^ (3 : ℕ) - 1760 * t * x ^ (2 : ℕ) - 272 * x ^ (4 : ℕ)
-    - 272 * t * x ^ (3 : ℕ)) * hrlBs2 t x + (-19456 * x - 19456 * t - 43264 * x ^ (2 : ℕ)
-    - 43264 * t * x - 28160 * x ^ (3 : ℕ) - 28160 * t * x ^ (2 : ℕ) - 4352 * x ^ (4 : ℕ)
-    - 4352 * t * x ^ (3 : ℕ)) * hrlBs3 t x + (1824 + 2232 * x + 408 * x ^ (2 : ℕ))
-    * hrlCs4 t x + (12768 + 15624 * x + 2856 * x ^ (2 : ℕ)) * hrlCs5 t x := by
-    simp only [hrlSt5, hrlA4, hrlBs2, hrlBs3, hrlCs4, hrlCs5, hrlVn]; ring
-  have e6 : hrlSt6 t x = (-1216 * x - 1216 * t - 2704 * x ^ (2 : ℕ) - 2704 * t * x - 1760
-    * x ^ (3 : ℕ) - 1760 * t * x ^ (2 : ℕ) - 272 * x ^ (4 : ℕ) - 272 * t * x ^ (3 : ℕ))
-    * hrlBs3 t x + (1824 + 2232 * x + 408 * x ^ (2 : ℕ)) * hrlCs5 t x := by
-    simp only [hrlSt6, hrlBs3, hrlCs5]; ring
-  unfold hrlS
-  rw [e0, e1, e2, e3, e4, e5, e6]
+  let scaleA := 4 * hrlVn t x
+  let scaleB := 16 * (1 + x) ^ 2 * (17 * x + 76) * (t + x)
+  let scaleC := 24 * (1 + x) * (17 * x + 76)
+  -- Keep the three circuit factors intact while collecting each coefficient.
+  have e0 : hrlSt0 t x =
+      scaleA * (2 * hrlA0 t x + 2 * hrlA1 t x + 2 * hrlA2 t x + 2 * hrlA3 t x + 2 * hrlA4 t x)
+      - scaleB * (12 * hrlBs0 t x + 12 * hrlBs1 t x + 12 * hrlBs2 t x + 12 * hrlBs3 t x)
+      + scaleC * (2 * hrlCs0 t x + 2 * hrlCs1 t x + 2 * hrlCs2 t x + 2 * hrlCs3 t x +
+        2 * hrlCs4 t x + 2 * hrlCs5 t x) := by
+    simp only [hrlSt0, scaleA, scaleB, scaleC, hrlVn, hrlA0, hrlA1, hrlA2, hrlA3, hrlA4, hrlBs0,
+      hrlBs1, hrlBs2, hrlBs3, hrlCs0, hrlCs1, hrlCs2, hrlCs3, hrlCs4, hrlCs5]
+    ring
+  have e1 : hrlSt1 t x =
+      scaleA * (hrlA0 t x + 3 * hrlA1 t x + 5 * hrlA2 t x + 7 * hrlA3 t x + 9 * hrlA4 t x)
+      - scaleB * (24 * hrlBs0 t x + 36 * hrlBs1 t x + 48 * hrlBs2 t x + 60 * hrlBs3 t x)
+      + scaleC * (hrlCs0 t x + 3 * hrlCs1 t x + 5 * hrlCs2 t x + 7 * hrlCs3 t x +
+        9 * hrlCs4 t x + 11 * hrlCs5 t x) := by
+    simp only [hrlSt1, scaleA, scaleB, scaleC, hrlVn, hrlA0, hrlA1, hrlA2, hrlA3, hrlA4, hrlBs0,
+      hrlBs1, hrlBs2, hrlBs3, hrlCs0, hrlCs1, hrlCs2, hrlCs3, hrlCs4, hrlCs5]
+    ring
+  have e2 : hrlSt2 t x =
+      scaleA * (hrlA1 t x + 4 * hrlA2 t x + 9 * hrlA3 t x + 16 * hrlA4 t x)
+      - scaleB * (13 * hrlBs0 t x + 37 * hrlBs1 t x + 73 * hrlBs2 t x + 121 * hrlBs3 t x)
+      + scaleC * (hrlCs1 t x + 4 * hrlCs2 t x + 9 * hrlCs3 t x + 16 * hrlCs4 t x +
+        25 * hrlCs5 t x) := by
+    simp only [hrlSt2, scaleA, scaleB, scaleC, hrlVn, hrlA1, hrlA2, hrlA3, hrlA4, hrlBs0, hrlBs1,
+      hrlBs2, hrlBs3, hrlCs1, hrlCs2, hrlCs3, hrlCs4, hrlCs5]
+    ring
+  have e3 : hrlSt3 t x =
+      scaleA * (hrlA2 t x + 5 * hrlA3 t x + 14 * hrlA4 t x)
+      - scaleB * (hrlBs0 t x + 14 * hrlBs1 t x + 51 * hrlBs2 t x + 124 * hrlBs3 t x)
+      + scaleC * (hrlCs2 t x + 5 * hrlCs3 t x + 14 * hrlCs4 t x + 30 * hrlCs5 t x) := by
+    simp only [hrlSt3, scaleA, scaleB, scaleC, hrlVn, hrlA2, hrlA3, hrlA4, hrlBs0, hrlBs1, hrlBs2,
+      hrlBs3, hrlCs2, hrlCs3, hrlCs4, hrlCs5]
+    ring
+  have e4 : hrlSt4 t x =
+      scaleA * (hrlA3 t x + 6 * hrlA4 t x)
+      - scaleB * (hrlBs1 t x + 15 * hrlBs2 t x + 66 * hrlBs3 t x)
+      + scaleC * (hrlCs3 t x + 6 * hrlCs4 t x + 20 * hrlCs5 t x) := by
+    simp only [hrlSt4, scaleA, scaleB, scaleC, hrlVn, hrlA3, hrlA4, hrlBs1, hrlBs2, hrlBs3,
+      hrlCs3, hrlCs4, hrlCs5]
+    ring
+  have e5 : hrlSt5 t x =
+      scaleA * hrlA4 t x
+      - scaleB * (hrlBs2 t x + 16 * hrlBs3 t x)
+      + scaleC * (hrlCs4 t x + 7 * hrlCs5 t x) := by
+    simp only [hrlSt5, scaleA, scaleB, scaleC, hrlVn, hrlA4, hrlBs2, hrlBs3, hrlCs4, hrlCs5]
+    ring
+  have e6 : hrlSt6 t x =
+      -scaleB * (hrlBs3 t x)
+      + scaleC * (hrlCs5 t x) := by
+    simp only [hrlSt6, scaleB, scaleC, hrlBs3, hrlCs5]
+    ring
+  have collected : hrlS t x (1 + y) =
+      scaleA * ((2 + y) * (hrlA0 t x + hrlA1 t x * (1 + y) + hrlA2 t x * (1 + y) ^ 2 +
+        hrlA3 t x * (1 + y) ^ 3 + hrlA4 t x * (1 + y) ^ 4)) -
+      scaleB * ((1 + y) * ((1 + y) ^ 2 + 10 * (1 + y) + 1) *
+        (hrlBs0 t x + hrlBs1 t x * (1 + y) + hrlBs2 t x * (1 + y) ^ 2 +
+          hrlBs3 t x * (1 + y) ^ 3)) +
+      scaleC * ((2 + y) * (hrlCs0 t x + hrlCs1 t x * (1 + y) + hrlCs2 t x * (1 + y) ^ 2 +
+        hrlCs3 t x * (1 + y) ^ 3 + hrlCs4 t x * (1 + y) ^ 4 + hrlCs5 t x * (1 + y) ^ 5)) := by
+    unfold hrlS
+    dsimp only [scaleA, scaleB, scaleC]
+    ring
+  rw [collected, e0, e1, e2, e3, e4, e5, e6]
   ring
 
 theorem hrl_St_face0 (x : ℝ) : hrlSt0 (3 / 8) x = hrlCF0 x := by

@@ -25,6 +25,11 @@ slop. Single utility lemmas, refactors-without-headlines, undergraduate
 exercises, and pure problem-solving on obscure problems do not belong,
 no matter how technical the proof.
 
+For each new project import, verify its Lean line count at the reviewed head
+using the significance rubric. Request changes below 1,000 lines unless the
+completed result warrants an exception for unusual significance. Record the
+count and evidence for any exception in the review.
+
 ## What to assess
 
 Each PR gets a short structured judgement covering:

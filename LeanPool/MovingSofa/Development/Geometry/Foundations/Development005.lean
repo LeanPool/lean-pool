@@ -7,19 +7,8 @@ module
 
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development004
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle008
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development002
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development003
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development001
 public import Mathlib.Analysis.Convex.Continuous
-public import Mathlib.Analysis.Convex.Segment
-public import Mathlib.Analysis.Normed.Affine.Isometry
-public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
-public import Mathlib.LinearAlgebra.AffineSpace.Independent
-public import Mathlib.MeasureTheory.Constructions.Polish.Basic
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-public import Mathlib.Tactic.FunProp
-public import Mathlib.Tactic.Positivity
 import LeanPool.MovingSofa.Development.Geometry.Foundations.FrameMeasures
 /-!
 # Moving sofa: related mathematical developments
@@ -1877,6 +1866,15 @@ private def swapCoordinates (e : Point ≃ₗᵢ[ℝ] Point) : Point ≃ₗᵢ[�
     (p : Point) : swapCoordinates e p 1 = e p 0 := by
   simp [swapCoordinates, coordinateSwap]
 
+private theorem continuous_frameCoordinate (o : Point) (e : Point ≃ₗᵢ[ℝ] Point) (i : Fin 2) :
+    Continuous (fun p : Point ↦ e (p - o) i) :=
+  (PiLp.continuous_apply 2 (fun _ : Fin 2 ↦ ℝ) i).comp
+    (e.continuous.comp (continuous_id.sub continuous_const))
+
+private theorem isCompact_horizontalProjection (K : ConvexBody Point) (o : Point)
+    (e : Point ≃ₗᵢ[ℝ] Point) : IsCompact (horizontalProjection K o e) :=
+  K.isCompact.image (continuous_frameCoordinate o e 0)
+
 /-- The upper graph height is the greatest vertical coordinate in its fiber. -/
 theorem upperGraphHeight_isGreatest (K : ConvexBody Point) (o : Point)
     (e : Point ≃ₗᵢ[ℝ] Point) {x : ℝ} (hx : x ∈ horizontalProjection K o e) :
@@ -1884,7 +1882,7 @@ theorem upperGraphHeight_isGreatest (K : ConvexBody Point) (o : Point)
       (upperGraphHeight K o e x) := by
   let F : Set ℝ := {y | o + e.symm !₂[x, y] ∈ (K : Set Point)}
   let Y : Set ℝ := (fun p : Point ↦ e (p - o) 1) '' (K : Set Point)
-  have hY : IsCompact Y := K.isCompact.image (by fun_prop)
+  have hY : IsCompact Y := K.isCompact.image (continuous_frameCoordinate o e 1)
   have hFc : IsClosed F := K.isClosed.preimage (by fun_prop)
   have hFY : F ⊆ Y := by
     intro y hy
@@ -1982,7 +1980,7 @@ private theorem eq_upperCoordinateGraph_of_maximal_verticalCoordinate
 private theorem horizontalCoordinate_le_rightBound (K : ConvexBody Point) (o : Point)
     (e : Point ≃ₗᵢ[ℝ] Point) {p : Point} (hp : p ∈ K) :
     e (p - o) 0 ≤ (horizontalBounds K o e).2 := by
-  exact (K.isCompact.image (by fun_prop)).isGreatest_sSup (K.nonempty.image _)
+  exact (isCompact_horizontalProjection K o e).isGreatest_sSup (K.nonempty.image _)
     |>.2 ⟨p, hp, rfl⟩
 
 private theorem horizontalProjection_negCoordinates (K : ConvexBody Point) (o : Point)
@@ -2008,7 +2006,7 @@ private theorem horizontalBounds_negCoordinates (K : ConvexBody Point) (o : Poin
 private theorem leftBound_le_horizontalCoordinate (K : ConvexBody Point) (o : Point)
     (e : Point ≃ₗᵢ[ℝ] Point) {p : Point} (hp : p ∈ K) :
     (horizontalBounds K o e).1 ≤ e (p - o) 0 := by
-  exact (K.isCompact.image (by fun_prop)).isLeast_sInf (K.nonempty.image _)
+  exact (isCompact_horizontalProjection K o e).isLeast_sInf (K.nonempty.image _)
     |>.2 ⟨p, hp, rfl⟩
 
 private theorem eq_swapUpperGraph_of_horizontalCoordinate_eq_rightBound
@@ -2112,7 +2110,7 @@ theorem horizontalProjection_eq_Icc (K : ConvexBody Point) (o : Point)
     horizontalProjection K o e =
       Set.Icc (horizontalBounds K o e).1 (horizontalBounds K o e).2 := by
   let s := horizontalProjection K o e
-  have hscompact : IsCompact s := K.isCompact.image (by fun_prop)
+  have hscompact : IsCompact s := isCompact_horizontalProjection K o e
   have hsne : s.Nonempty := K.nonempty.image _
   have hsconv : Convex ℝ s := (concaveOn_upperGraphHeight K o e).1
   change s = Set.Icc (sInf s) (sSup s)
@@ -2208,7 +2206,8 @@ private theorem horizontalCoordinate_eq_endpoint_of_isExteriorNormal_of_vertical
         Fin.sum_univ_two, PiLp.sub_apply, hzero] at hs
       have hxcoord : e (q - o) 0 - e (p - o) 0 = e q 0 - e p 0 := by simp
       nlinarith only [hs, hneg, hxcoord]
-    exact hleast.unique ((K.isCompact.image (by fun_prop)).isLeast_sInf (K.nonempty.image _))
+    exact hleast.unique
+      ((isCompact_horizontalProjection K o e).isLeast_sInf (K.nonempty.image _))
   · right
     have hgreatest : IsGreatest (horizontalProjection K o e) (e (p - o) 0) := by
       refine ⟨⟨p, hp, rfl⟩, ?_⟩
@@ -2219,7 +2218,7 @@ private theorem horizontalCoordinate_eq_endpoint_of_isExteriorNormal_of_vertical
         Fin.sum_univ_two, PiLp.sub_apply, hzero] at hs
       have hxcoord : e (q - o) 0 - e (p - o) 0 = e q 0 - e p 0 := by simp
       nlinarith only [hs, hpos, hxcoord]
-    exact hgreatest.unique ((K.isCompact.image (by fun_prop)).isGreatest_sSup
+    exact hgreatest.unique ((isCompact_horizontalProjection K o e).isGreatest_sSup
       (K.nonempty.image _))
 
 /-- A point of a convex body admitting an exterior unit normal belongs to its frontier. -/
@@ -2841,7 +2840,8 @@ private theorem measurable_upperGraphWeight (K : ConvexBody Point) (o : Point)
     Measurable (upperGraphWeight K o e ψ) := by
   unfold upperGraphWeight
   apply hψ.measurable.comp (measurable_vectorNormalAngle.comp ?_)
-  have hx : Measurable (fun p : Point ↦ e (p - o) 0) := by fun_prop
+  have hx : Measurable (fun p : Point ↦ e (p - o) 0) :=
+    (continuous_frameCoordinate o e 0).measurable
   have hd : Measurable (fun p : Point ↦
       deriv (upperGraphHeight K o e) (e (p - o) 0)) :=
     (measurable_deriv _).comp hx

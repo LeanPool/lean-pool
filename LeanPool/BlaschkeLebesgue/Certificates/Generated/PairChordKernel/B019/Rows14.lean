@@ -11,6 +11,7 @@ Modified by Lean Pool for the port and certificate replay.
 module
 
 public import LeanPool.BlaschkeLebesgue.Certificates.Generated.PairChordKernel.B019.Parameters
+import LeanPool.BlaschkeLebesgue.Certificates.PairChordDirectReplay
 
 /-! Checked quadrature rows 14 through 17 of parameter rectangle B019. -/
 
@@ -19,6 +20,19 @@ public import LeanPool.BlaschkeLebesgue.Certificates.Generated.PairChordKernel.B
 namespace BlaschkeLebesgue.Certificates.PairChord.Kernel.B019
 
 open FixedPoint
+
+-- Use the direct evaluator for the kernel-checked block sums in this file.
+@[instance_reducible] private def replayBlockDecision
+    (count row : ℕ) (column : ℕ → ℕ) (result : Corners ℤ) :
+    Decidable (sumRange count (fun j ↦ term row (column j)) = some result) :=
+  directSumDecision 52 18 masks params
+    (directCell_eq 52 18 masks params) count row column result
+
+@[instance_reducible] private def replayPrefixDecision (count row : ℕ) (result : Corners ℤ) :
+    Decidable (sumRange count (term row) = some result) :=
+  replayBlockDecision count row id result
+
+attribute [local instance] replayPrefixDecision replayBlockDecision
 
 private theorem b14_0 : sumRange 4 (term 14) = some ⟨31928919157, 38273512858, 34738094034,
     41687321624⟩ := by

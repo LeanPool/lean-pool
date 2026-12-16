@@ -4,11 +4,11 @@ Run with ``uv run python -m lean_pool.aggregator <subcommand>`` from
 ``python/``. Subcommands:
 
 - ``fetch``: download the Reservoir manifest and the manual package
-  list into ``raw_data/``.
+  list into ``.candidate-discovery/``.
 - ``clone``: shallow-clone every candidate repo into
-  ``raw_data/clones/`` so downstream classification can read source
+  ``.candidate-discovery/clones/`` so downstream classification can read source
   files locally.
-- ``render``: regenerate the candidates README table from those files.
+- ``render``: generate a local candidates report from those files.
 """
 
 import json
@@ -39,15 +39,15 @@ from lean_pool.aggregator.reservoir import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-CANDIDATES_DIR = REPO_ROOT / "candidates"
-DEFAULT_MANIFEST = CANDIDATES_DIR / "raw_data" / "manifest.json"
-DEFAULT_MANUAL_LIST = CANDIDATES_DIR / "manual.txt"
-DEFAULT_MANUAL_DATA = CANDIDATES_DIR / "raw_data" / "manual_packages.json"
-DEFAULT_MANUAL_CACHE = CANDIDATES_DIR / "raw_data" / "manual_cache"
-DEFAULT_CLONES_DIR = CANDIDATES_DIR / "raw_data" / "clones"
-DEFAULT_DECISIONS = CANDIDATES_DIR / "decisions.jsonl"
-DEFAULT_README = CANDIDATES_DIR / "README.md"
-DEFAULT_PROJECTS_YML = REPO_ROOT / "LeanPool" / "projects.yml"
+DISCOVERY_DIRECTORY = REPO_ROOT / ".candidate-discovery"
+DEFAULT_MANIFEST = DISCOVERY_DIRECTORY / "manifest.json"
+DEFAULT_MANUAL_LIST = DISCOVERY_DIRECTORY / "manual.txt"
+DEFAULT_MANUAL_DATA = DISCOVERY_DIRECTORY / "manual_packages.json"
+DEFAULT_MANUAL_CACHE = DISCOVERY_DIRECTORY / "manual_cache"
+DEFAULT_CLONES_DIR = DISCOVERY_DIRECTORY / "clones"
+DEFAULT_DECISIONS = DISCOVERY_DIRECTORY / "decisions.jsonl"
+DEFAULT_README = DISCOVERY_DIRECTORY / "README.md"
+DEFAULT_PROJECTS_YML = REPO_ROOT / "LeanPool" / "projects"
 
 
 @click.group()
@@ -229,10 +229,10 @@ def clone(
 @click.option(
     "--readme",
     "readme_path",
-    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    type=click.Path(dir_okay=False, path_type=Path),
     default=DEFAULT_README,
     show_default=True,
-    help="Candidates README to update in place.",
+    help="Local candidates report to create or update.",
 )
 @click.option(
     "--projects-yml",

@@ -8,8 +8,8 @@
 #      with a detailed prompt covering the bump, vendoring, project cards
 #      entry, file headers, and CI checks documented in
 #      .github/CODE_QUALITY.md.
-#   4. Whatever progress the agent makes, push the branch and open a PR in
-#      lean-pool. Partial progress is acceptable and expected.
+#   4. Push the completed import and open a PR in lean-pool after the agent
+#      records its final significance decision. Keep unfinished work locally.
 #
 # Usage:
 #   scripts/import-formalization.sh <source-repo-url> [options]
@@ -336,6 +336,8 @@ fi
 # --- Build the agent prompt --------------------------------------------------
 
 LEAN_TOOLCHAIN="$(cat "$LEAN_POOL_ROOT/lean-toolchain")"
+ACCEPTED_HEADING="# Import accepted on significance"
+DECLINED_HEADING="# Import declined on significance"
 LEGACY_LAYOUT=false
 REGISTRY_LOCATION="LeanPool/projects/${SLUG}.yaml"
 INDEX_INSTRUCTION='Run `lake exe mk_all` to regenerate the project Imports.lean. LeanPool.lean is fixed; do not edit it.'
@@ -376,7 +378,7 @@ Vendor the source repo's Lean content into LeanPool/${SLUG}/, bump it to lean-po
 
 # Step-by-step
 1. Read ${SOURCE_DIR}/README.md (and the source repo's lakefile, lean-toolchain, LICENSE) to figure out: title, authors, main declarations, tags, license. lean-pool is Apache-2.0: an Apache-2.0 upstream is redistributed directly, MIT/BSD and similar permissive upstreams are sublicensed under Apache-2.0, and copyleft (GPL/LGPL/AGPL, CC-BY-SA) is incompatible — if the upstream is copyleft, STOP and write IMPORT_NOTES.md explaining (do NOT commit it; see note below). Unless the upstream is Apache-2.0, record its provenance in IMPORT_NOTES.md under a "NOTICE entry" heading — source repo URL, upstream license, and the upstream copyright notice verbatim if present — so the maintainer can add a matching entry to the root NOTICE file after merge; NOTICE is a non-content file and cannot be committed in the import PR.
-2. Decide which .lean files to vendor. Skip examples/tests/scratch unless the formalization depends on them.
+2. Decide which .lean files to vendor. Skip examples/tests/scratch unless the formalization depends on them. Apply the small-import rule in CONTRIBUTING.md before porting. If the planned import has fewer than 1,000 Lean lines and the completed result does not warrant an exception for unusual significance, stop before copying files. Record the count and reason in IMPORT_NOTES.md under the heading "${DECLINED_HEADING}" so the wrapper skips publication.
 3. Copy the chosen .lean files into LeanPool/${SLUG}/, preserving subdirectory structure. The Lean module path for vendored files becomes \`LeanPool.${SLUG_CAMEL}.…\`; suggested top-level Lean namespace is \`LeanPool.${SLUG_CAMEL}\` (existing inner namespaces from the source repo can be kept underneath).
 4. Update each vendored .lean file:
    - Prepend the lean-pool file header (the four-line header required by .github/CODE_QUALITY.md, Repository Quality Checker; any existing LeanPool file shows it). Year 2026, the source authors, Apache-2.0.
@@ -393,7 +395,7 @@ Vendor the source repo's Lean content into LeanPool/${SLUG}/, bump it to lean-po
    - \`lake exe runLinter LeanPool\`
    - \`lake exe lint-style LeanPool\`
    - \`cd python && uv sync --locked && uv run python -m lean_pool.quality --repo ..\`
-9. Commit your work with a clear message. Use multiple commits if it helps — first \`Vendor <name> from <url>\`, then \`Bump to ${LEAN_TOOLCHAIN}\`, etc. Do NOT \`git add\`/commit \`IMPORT_NOTES.md\` (it's read for the PR body only — committing it fails the Content-only PR gate). Do not include AI-generated tags ("Generated with Claude", "Co-Authored-By: …") in commit messages — see CONTRIBUTING.md.
+9. Recount the final import using CONTRIBUTING.md. If the final import falls below 1,000 lines without a supported exception, record the count and reason in IMPORT_NOTES.md under the "${DECLINED_HEADING}" heading and stop. Otherwise record the final count and any exception justification under the exact heading "${ACCEPTED_HEADING}" only after all checks in step 8 pass. The wrapper requires this heading and a clean agent exit before it publishes. Commit your work with a clear message. Use multiple commits if it helps — first \`Vendor <name> from <url>\`, then \`Bump to ${LEAN_TOOLCHAIN}\`, etc. Do NOT \`git add\`/commit \`IMPORT_NOTES.md\` (it's read for the PR body only — committing it fails the Content-only PR gate). Do not include AI-generated tags ("Generated with Claude", "Co-Authored-By: …") in commit messages — see CONTRIBUTING.md.
 10. STOP. Do not push. Do not open a PR. The wrapper script handles that.
 
 # Hard rules (CI will fail otherwise — see .github/CODE_QUALITY.md)
@@ -478,11 +480,22 @@ case "$AGENT" in
     ;;
 esac
 
-if [[ $AGENT_EXIT -eq 0 ]]; then
-  ok "Agent exited cleanly."
-else
-  warn "Agent exited with code $AGENT_EXIT. Will still push and open a PR with whatever progress it made."
+# A declined import may still have local progress from before the final count.
+if [[ -f "$WORKTREE/IMPORT_NOTES.md" ]] &&
+   grep -Fxq "$DECLINED_HEADING" "$WORKTREE/IMPORT_NOTES.md"; then
+  die "Import declined on significance. Worktree left at $WORKTREE. See IMPORT_NOTES.md for the count and reason."
 fi
+
+if [[ $AGENT_EXIT -ne 0 ]]; then
+  die "Agent exited with code $AGENT_EXIT. Worktree left at $WORKTREE. See $AGENT_LOG."
+fi
+
+if [[ ! -f "$WORKTREE/IMPORT_NOTES.md" ]] ||
+   ! grep -Fxq "$ACCEPTED_HEADING" "$WORKTREE/IMPORT_NOTES.md"; then
+  die "No final significance acceptance recorded. Worktree left at $WORKTREE."
+fi
+
+ok "Agent finished and recorded final significance acceptance."
 
 # --- Commit any uncommitted progress, push, and open the PR -----------------
 
@@ -505,7 +518,7 @@ if ! git diff --quiet || ! git diff --cached --quiet || [[ -n "$(git ls-files --
   # nothing left to commit if the agent only added those. That's not an error.
   if ! git diff --cached --quiet; then
     git commit -m "WIP: agent partial progress on $SLUG import" \
-      -m "The wrapper script committed this on the agent's behalf because the agent left changes uncommitted (likely exited early)."
+      -m "The agent recorded its final significance decision but left these changes uncommitted."
   fi
 fi
 

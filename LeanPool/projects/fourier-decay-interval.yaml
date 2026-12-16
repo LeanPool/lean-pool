@@ -1,0 +1,64 @@
+slug: fourier-decay-interval
+title: Fourier decay on a compact interval
+summary: >-
+  Proves two integration-by-parts decay estimates, with explicit constants, for the
+  Fourier integral of a real-valued function h on a compact interval [a, b], at every
+  nonzero real frequency ω. If h is Lipschitz on [a, b], the integral is O(1/|ω|). If
+  a < b, h is C^p on [a, b], its p-th derivative within [a, b] is Lipschitz, and its
+  derivatives within [a, b] of order below p vanish at both ends, the integral is
+  O(|ω|^-(p+1)). The whole-line Fourier decay estimates in Mathlib and Tau Ceti
+  require global derivatives. For p ≥ 1, the zero extension need not be C^p
+  when the p-th derivative does not vanish at an endpoint.
+branch: harmonic analysis
+entry_module: LeanPool.FourierDecayInterval
+authors:
+- Michel Hua
+source:
+  title: An Introduction to Harmonic Analysis
+  authors:
+  - Yitzhak Katznelson
+  doi: 10.1017/CBO9781139165372
+  mathematical_source: >-
+    Adapted from Y. Katznelson, An Introduction to Harmonic Analysis, 3rd ed., Cambridge
+    University Press, 2004, doi:10.1017/CBO9781139165372, Chapter I, Section 4 (the order
+    of magnitude of Fourier coefficients), where integration by parts bounds the Fourier
+    coefficients of periodic functions on the circle: O(1/|n|) under bounded variation
+    and O(|n|^-k) for smoother functions. The results here are adaptations to the
+    Fourier integral over a compact interval at a real frequency, where the endpoint
+    terms do not cancel and appear in the constants; they are not stated in the book.
+  github_repo: mycaule/lean-pool
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.FourierDecayInterval.norm_integral_mul_cexp_le_of_contDiffOn
+- LeanPool.FourierDecayInterval.norm_integral_mul_cexp_le_of_lipschitzOn
+main_results:
+- declaration: LeanPool.FourierDecayInterval.norm_integral_mul_cexp_le_of_contDiffOn
+  informal: >-
+    Let a < b and let h be a real-valued function that is C^p on [a, b]. Take the
+    derivatives of h within [a, b], so that at a and b they are one-sided. If the p-th
+    derivative is K-Lipschitz on [a, b] and the derivatives of order below p vanish at a
+    and b, then for every nonzero real frequency ω the integral of h(y) e^{iωy} over
+    [a, b] has norm at most 2 (|h^(p)(a)| + |h^(p)(b)| + K (b - a)) / |ω|^(p+1).
+  source_ref: >-
+    Adapted from Katznelson, Chapter I, Section 4 (Fourier coefficients of smooth periodic
+    functions are O(|n|^-k)), transferred to a compact interval with endpoint terms
+- declaration: LeanPool.FourierDecayInterval.norm_integral_mul_cexp_le_of_lipschitzOn
+  informal: >-
+    Let a ≤ b and let h be a real-valued function that is K-Lipschitz on [a, b]. Then
+    for every nonzero real frequency ω the integral of h(y) e^{iωy} over [a, b] has
+    norm at most 2 (|h(a)| + |h(b)| + K (b - a)) / |ω|, by one integration by parts for
+    absolutely continuous functions.
+  source_ref: >-
+    Adapted from Katznelson, Chapter I, Section 4 (Fourier coefficients of periodic
+    functions of bounded variation are O(1/|n|)), transferred to a compact interval with
+    endpoint terms
+tags:
+- fourier-analysis
+- integration-by-parts
+- harmonic-analysis
+msc:
+- 42A38
+- 42A16
+- 26A46

@@ -12,7 +12,16 @@ summary: >-
   finite-lattice and centered-time remainders.
   Downstream results cover scoped Lorentz, spin-one-half, spectral,
   free-spinor, bilinear, helicity, Gordon, and propagator identities. The
-  endpoint is not a nonlinear localized or interacting electron.
+  real cube has a quaternion commutant and a sphere of compatible complex
+  structures with equivalent free evolution. The endpoint remains a free
+  linearized mode with no claim of an interacting or localized electron.
+  The gauge extension proves a Hopf obstruction and an overlap formula
+  for polarized native bonds. The centered update with nonzero time step
+  conserves matter phase charge. A neutral example, a charged trajectory
+  and a conjugation test rule out a universal identification with the
+  effective face source. The axial scalar limit and the calculation with
+  an added link action have distinct assumptions. No physical charge
+  normalization is inferred.
 branch: mathematical physics
 entry_module: LeanPool.LatticeDiracDerivation
 authors:
@@ -21,16 +30,19 @@ source:
   title: Lean LFM-to-Dirac Derivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanDiracDerivation/tree/4235b8fa94d3e362d08a57a2dd18d89496fd3a2f
+  url: https://github.com/gpartin/LeanDiracDerivation/tree/6d625e07be36489b870455d68f3496227b8eb442
   github_repo: gpartin/LeanDiracDerivation
-  commit: 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f
+  commit: 6d625e07be36489b870455d68f3496227b8eb442
 license: MIT
 status: verified
 provenance: mix
 provenance_evidence: >-
   G. D. Partin directed the mathematical development and reviewed the proofs;
   AI agents assisted with Lean implementation, refactoring, documentation,
-  and verification.
+  and verification. The real-cube extension was implemented by an AI agent
+  under the author’s direction.
+  AI generated the gauge proofs under the author’s direction.
+  Gauge source at https://github.com/gpartin/LeanGaugeDerivation/tree/e48eb1187de34bd8cd3a44634bce118365b20ee6.
 main_declarations:
 - LeanDirac.complete_dirac_derivation
 - LeanDirac.substrate_action_mode_to_free_dirac
@@ -49,6 +61,31 @@ main_declarations:
 - LeanDirac.covariant_observable_on_shell_pauli_lubanski_spin_half
 - LeanDirac.free_fermion_no_global_exact_local_oriented_root
 - LeanDirac.free_fermion_absolute_energy_scale_not_selected
+- LeanDirac.realCube_spin_half
+- LeanDirac.realCube_dirac_trajectory_iff
+- LeanDirac.cube_commutant_classification
+- LeanDirac.cube_complex_sphere
+- LeanDirac.cube_two_generators
+- LeanDirac.cube_sphere_trajectory
+- LeanDirac.cube_no_preferred_unit
+- LeanDirac.cube_oriented_entry
+- LeanGauge.no_section
+- LeanGauge.curved_square
+- LeanGauge.native_overlap
+- LeanGauge.cut_gap
+- LeanGauge.identity_variation
+- LeanGauge.local_symmetry
+- LeanGauge.discrete_continuity
+- LeanGauge.smooth_maxwell
+- LeanGauge.plane_preserved
+- LeanGauge.rank_bound
+- LeanGauge.Axial.native_density_limit
+- LeanGauge.Face.ampere
+- LeanGauge.Face.source_without_matter
+- LeanGauge.Matter.continuity
+- LeanGauge.Matter.neutral_mismatch
+- LeanGauge.Matter.mismatch_exists
+- LeanGauge.Matter.paired_obstruction
 main_results:
 - declaration: LeanDirac.complete_dirac_derivation
   informal: >-
@@ -126,6 +163,73 @@ main_results:
   informal: >-
     Proves that the dimensionless native mass does not by itself select a
     physical energy conversion factor.
+- declaration: LeanDirac.realCube_spin_half
+  informal: >-
+    The nonzero scale satisfying the oriented real rotation bracket is
+    uniquely one half.
+- declaration: LeanDirac.realCube_dirac_trajectory_iff
+  informal: >-
+    The real eight-corner evolution and free Dirac spinor evolution correspond
+    in both directions, including the time derivative at any given instant.
+- declaration: LeanDirac.cube_commutant_classification
+  informal: >-
+    Every real-linear map commuting with parity and all three signed flips has
+    unique quaternion coordinates, and every such quaternion acts compatibly.
+- declaration: LeanDirac.cube_complex_sphere
+  informal: >-
+    The compatible real maps squaring to minus the identity correspond exactly
+    to the unit sphere of purely imaginary quaternions.
+- declaration: LeanDirac.cube_two_generators
+  informal: >-
+    Every real cube has a unique expansion with two quaternion coefficients on
+    the corner impulses at zero and one.
+- declaration: LeanDirac.cube_sphere_trajectory
+  informal: >-
+    For each fixed compatible imaginary unit a single orthogonal frame carries
+    all free modes to the standard Dirac equation, including derivative
+    existence at each time in both directions.
+- declaration: LeanDirac.cube_no_preferred_unit
+  informal: >-
+    No compatible imaginary unit commutes with both distinguished signed
+    double flips.
+- declaration: LeanDirac.cube_oriented_entry
+  informal: >-
+    Within the sphere, fixing one oriented matrix entry to minus one selects
+    the signed yz flip. This condition is extra data.
+- declaration: LeanGauge.no_section
+  informal: No continuous choice of unit frame represents every compatible orientation.
+- declaration: LeanGauge.curved_square
+  informal: The normalized projected comparison has a square with positive imaginary loop phase.
+- declaration: LeanGauge.native_overlap
+  informal: On the stated polarized family the native wedge energy retains the full complex overlap.
+- declaration: LeanGauge.cut_gap
+  informal: For constant chi = (19,0,0) and psi = (0,±1,0), the potential above the all-positive configuration is twice the sum of directed sign-crossing weights.
+- declaration: LeanGauge.identity_variation
+  informal: Identity links recover the imported substrate first variation in every direction.
+- declaration: LeanGauge.local_symmetry
+  informal: Transforming the added links together with the matter field preserves the modified potential.
+- declaration: LeanGauge.discrete_continuity
+  informal: Stationarity of the added real field action at every link implies zero discrete current divergence.
+- declaration: LeanGauge.smooth_maxwell
+  informal: Stationarity on exact smooth slice samples with convergent sources gives the pointwise Maxwell limit.
+- declaration: LeanGauge.plane_preserved
+  informal: The centered native update preserves the selected component subspace for two prepared initial layers.
+- declaration: LeanGauge.rank_bound
+  informal: The curvature of a single unit complex pair has vanishing four-dimensional Pfaffian.
+- declaration: LeanGauge.Axial.native_density_limit
+  informal: For independent scalar time and axial profiles differentiable at zero and fixed nonzero time scale, the scaled kinetic-minus-spring difference quotient tends to half the squared time derivative minus six times the squared axial derivative.
+- declaration: LeanGauge.Face.ampere
+  informal: The native update gives a staggered Ampere equation with longitudinal, stencil and potential terms.
+- declaration: LeanGauge.Face.source_without_matter
+  informal: A periodic longitudinal texture has effective current minus 912 at the origin despite zero matter.
+- declaration: LeanGauge.Matter.continuity
+  informal: The phase charge and directed wedge flux obey an exact local conservation law for the native centered update.
+- declaration: LeanGauge.Matter.neutral_mismatch
+  informal: On identical uniform layers with chi = (19,0,0) and psi = (0,0,1), both densities vanish yet no constant rescales the routed matter flux to the first face-current component.
+- declaration: LeanGauge.Matter.mismatch_exists
+  informal: A trajectory on any nonempty closed finite additive grid excludes every nonzero constant charge identification at every step.
+- declaration: LeanGauge.Matter.paired_obstruction
+  informal: Matching the face and phase currents at the same nonzero scale on a state and its conjugate forces zero response.
 tags:
 - mathematical-physics
 - dirac-operator

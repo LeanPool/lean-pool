@@ -1,10 +1,13 @@
-"""Tests for PR project metadata advisory comments."""
+"""Tests for sticky pull request advisory comments."""
 
 from __future__ import annotations
 
 import base64
 import json
+import os
 import subprocess
+from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 import yaml
@@ -29,6 +32,69 @@ from lean_pool.pr_advisory import (
     update_pr_advisory,
 )
 from lean_pool.registry import RemoteRegistryError
+
+
+@pytest.mark.parametrize(
+    ("workflow_name", "job", "step_name"),
+    [
+        ("proof-profile.yml", "report", "Post sticky PR comment (writable-token runs)"),
+        (
+            "proof-profile-comment.yml",
+            "comment",
+            "Post sticky PR comment with profile",
+        ),
+    ],
+)
+@pytest.mark.parametrize("tag_first", [False, True], ids=["marker-first", "tag-first"])
+def test_proof_profile_updates_the_actions_comment_across_versions(
+    tmp_path: Path, workflow_name: str, job: str, step_name: str, tag_first: bool
+) -> None:
+    """Both publishers update the bot's comment and keep it visible to older readers."""
+    marker = "<!-- proof-profile-comment -->"
+    job_label = "[job:proof-profile]"
+    prefix = f"{job_label}\n\n{marker}" if tag_first else marker
+    foreign_comment = {"id": 41, "user": {"id": 17}, "body": prefix}
+    profile_comment = {"id": 42, "user": {"id": 41898282}, "body": prefix}
+    (tmp_path / "comments.json").write_text(
+        json.dumps([[foreign_comment], [profile_comment]])
+    )
+    (tmp_path / "proof-profile.md").write_text("New profile\n")
+    with ZipFile(tmp_path / "artifact.zip", "w") as archive:
+        archive.write(tmp_path / "proof-profile.md", "proof-profile.md")
+        archive.writestr("proof-profile-pr.txt", "7\n")
+    fake_gh = tmp_path / "gh"
+    fake_gh.write_text(
+        r"""#!/bin/sh
+case "$*" in
+  'api repos/acme/pool/actions/artifacts/1/zip') cat artifact.zip ;;
+  'api repos/acme/pool/issues/7/comments?per_page=100 --paginate --slurp')
+    cat comments.json ;;
+  'api -X PATCH repos/acme/pool/issues/comments/42 --input -') cat > updated.json ;;
+  *) printf 'Unexpected GitHub command: %s\n' "$*" >&2; exit 1 ;;
+esac
+"""
+    )
+    fake_gh.chmod(0o755)
+
+    workflows = Path(__file__).resolve().parents[2] / ".github/workflows"
+    workflow = yaml.safe_load((workflows / workflow_name).read_text())
+    step = next(
+        step for step in workflow["jobs"][job]["steps"] if step.get("name") == step_name
+    )
+    subprocess.run(
+        ["bash", "-c", step["run"]],
+        cwd=tmp_path,
+        env={
+            **os.environ,
+            "PATH": f"{tmp_path}{os.pathsep}{os.environ['PATH']}",
+            "ARTIFACT_ID": "1",
+            "PR_NUMBER": "7",
+            "REPO": "acme/pool",
+        },
+        check=True,
+    )
+    body = json.loads((tmp_path / "updated.json").read_text())["body"]
+    assert body == f"{marker}\n{job_label}\n\nNew profile\n"
 
 
 def _projects_yaml(*entries: str) -> str:
@@ -91,7 +157,7 @@ def test_render_comment_includes_marker_and_metadata_table() -> None:
         ]
     )
 
-    assert body.startswith(ADVISORY_MARKER)
+    assert body.startswith(f"[job:project-advisory]\n\n{ADVISORY_MARKER}")
     assert "| `demo` | added | [acme/demo](https://github.com/acme/demo) |" in body
     assert "`Apache-2.0`" in body
     assert "`2026-06-20`" in body
@@ -102,7 +168,7 @@ def test_render_comment_handles_pr_without_project_changes() -> None:
     """Non-content PRs still get a clear advisory comment."""
     body = render_comment([])
 
-    assert body.startswith(ADVISORY_MARKER)
+    assert body.startswith(f"[job:project-advisory]\n\n{ADVISORY_MARKER}")
     assert "No added or changed `LeanPool/projects.yml`" in body
 
 
@@ -780,15 +846,16 @@ def test_a_marker_in_someone_elses_comment_is_not_the_sticky_comment(
     )
 
 
+@pytest.mark.parametrize("job_prefix", ["", "[job:project-advisory]\n\n"])
 def test_the_writers_own_comment_is_found_after_someone_elses(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, job_prefix: str
 ) -> None:
     """An earlier comment with the marker does not hide the sticky one."""
     comments = [
         {"id": 98, "body": f"{ADVISORY_MARKER}\ntheirs", "user": {"login": "x"}},
         {
             "id": 99,
-            "body": f"{ADVISORY_MARKER}\nold",
+            "body": f"{job_prefix}{ADVISORY_MARKER}\nold",
             "user": {"login": ADVISORY_AUTHOR},
         },
     ]

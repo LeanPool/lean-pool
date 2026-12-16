@@ -29,7 +29,28 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   case of the data processing inequality, which holds exactly for sufficient maps. Finally they
   give Hoeffding's variance formula for U-statistics of finitely many i.i.d. variables with
   finite range, and the bound of the Kolmogorov distance to a law of bounded density by a power
-  1/(k + 1) of the smooth Wasserstein distance of order k.
+  1/(k + 1) of the smooth Wasserstein distance of order k. The toolkit proves the Hellinger
+  series form of Kakutani's dichotomy for countable products of equivalent probability
+  measures and applies it to products of Poisson laws. The Poisson random measure laws for
+  σ-finite intensities Λ and φΛ with measurable 0 < φ < ∞ are equivalent or mutually singular
+  according as ∫ (1 - √φ)² dΛ is finite or infinite. The equivalent case gives a Girsanov
+  identity under measurable deterministic transport taking φΛ to Λ. For infinitely many
+  independent variables the toolkit gives the unconditional Hoeffding expansion in L², the
+  gradient, number operator on its weighted square-summability domain, and Efron–Stein
+  inequality. For sequences it proves the Clark formula and the divergence of square-summable
+  adapted processes. It also computes Döbler and Peccati's combinatorial constant C_d for
+  d ≤ 10 and transfers the convex-set Kolmogorov bound to correlated Gaussian targets.
+  Limit-theorem files add Feller's converse to the Lindeberg theorem (the Lindeberg condition is
+  necessary for the central limit theorem of an infinitesimal triangular array, which with Tau
+  Ceti's sufficiency direction gives the Lindeberg–Feller characterisation), and a
+  fourth-moment bound of Döbler–Peccati type for functionals in a Hoeffding chaos of
+  independent variables with arbitrary laws, proved by Stein's method with resampling. They
+  also give the Gaussian Stein solution for the test functions 1_{(-∞, z]} with its bounds and
+  Taylor estimate, Gaussian convolution and deconvolution along sequences on varying
+  probability spaces with an L² Slutsky lemma and the subsequence principle, moment bounds for
+  polynomials in centred independent Bernoulli variables, and the Harris inequality for product
+  Bernoulli measures as a corollary of Mathlib's FKG inequality. The toolkit also proves Stein's
+  characterization of the standard Gaussian law by the operator f' - x f on bounded smooth tests.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -50,6 +71,7 @@ main_declarations:
 - ProbabilityTheory.DiscreteMalliavin.abs_expect_deriv_sub_mul_le
 - ProbabilityTheory.lipschitzWith_deriv_steinSolution
 - ProbabilityTheory.abs_deriv_steinSolution_le
+- ProbabilityTheory.abs_deriv_steinSolution_le_sqrt_two_div_pi
 - MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
 - ProbabilityTheory.DiscreteMalliavin.integration_by_parts
 - ProbabilityTheory.DiscreteMalliavin.sum_hoeffding
@@ -73,6 +95,34 @@ main_declarations:
 - InformationTheory.mul_klFun_le_toReal_klDiv_poissonMeasure
 - InformationTheory.mul_klFun_le_toReal_klDiv_pi_poissonMeasure
 - InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw
+- ProbabilityTheory.ProductMalliavin.integral_sq_eq_sum_hoeffding
+- ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub
+- MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
+- MeasureTheory.abs_measureReal_convex_pi_sub_le
+- ProbabilityTheory.DiscreteMalliavin.hoeffding_eq_of_sum
+- ProbabilityTheory.DiscreteMalliavin.ouSemigroup_eq_resample
+- ProbabilityTheory.DiscreteMalliavin.integral_ouSemigroup
+- ProbabilityTheory.DiscreteMalliavin.ouSemigroup_grad_eq_resample
+- ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure
+- ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity
+- ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff
+- ProbabilityTheory.lindeberg_of_tendstoInDistribution_sum
+- ProbabilityTheory.tendstoInDistribution_sum_iff_lindeberg
+- ProbabilityTheory.ProductMalliavin.abs_integral_sub_gaussianReal_le_fourthMoment_pi
+- ProbabilityTheory.steinSolution_indicator_Iic
+- ProbabilityTheory.abs_steinKolmogorovDeriv_le
+- ProbabilityTheory.tendstoInDistribution_gaussian_of_mul_add_mul
+- ProbabilityTheory.integral_steinOperator_eq_zero_iff
+- ProbabilityTheory.DoblerPeccati.dpConstant_two
+- ProbabilityTheory.DoblerPeccati.centralBinom_coeff_lt_dpConstant
+- MeasureTheory.abs_measureReal_convex_sub_gaussian_map_le
+- ProbabilityTheory.Kakutani.kakutani_rnDeriv
+- ProbabilityTheory.Kakutani.infinitePi_equivalent_or_mutuallySingular
+- ProbabilityTheory.Kakutani.infinitePi_poissonMeasure_absolutelyContinuous_iff
+- MeasureTheory.Measure.poissonLaw_withDensity_absolutelyContinuous_iff
+- MeasureTheory.Measure.poissonLaw_withDensity_equivalent_or_mutuallySingular
+- MeasureTheory.Measure.lintegral_comp_map_mul_rnDeriv_poissonLaw
+- ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_clark_condExp
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -101,6 +151,11 @@ main_results:
     equation is bounded by (1 + √(2/π)) K.
   source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's Method,
     Springer (2011), Lemma 2.4 (with the sharper constant √(2/π)).
+- declaration: ProbabilityTheory.abs_deriv_steinSolution_le_sqrt_two_div_pi
+  informal: For a K-Lipschitz function h, the derivative of the solution f_h of the Gaussian Stein
+    equation is bounded by √(2/π) K.
+  source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's Method,
+    Springer (2011), Lemma 2.4.
 - declaration: MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
   informal: Let μ be a probability measure on ℝ with a density bounded by C, and ν a
     probability measure with |∫ h dν - ∫ h dμ| ≤ d for every 1-Lipschitz function h. Then
@@ -260,6 +315,201 @@ main_results:
   source_ref: Y. Ma, S. Shen, X. Wang, and L. Wu, Transportation inequalities from Poisson to
     Gibbs measures, Bernoulli 17 (2011), 155–169, doi:10.3150/00-BEJ268, Proposition 2.8,
     equation (2.4), tested against an observable of finitely many disjoint cell counts.
+- declaration: ProbabilityTheory.ProductMalliavin.integral_sq_eq_sum_hoeffding
+  informal: For a square-integrable functional F of finitely many independent variables with
+    arbitrary state spaces, E[F²] = ∑_S E[F_S²], where F_S are the components of the Hoeffding
+    decomposition. The components are in L², centred for S ≠ ∅ and orthogonal.
+  source_ref: B. Efron and C. Stein, The jackknife estimate of variance, Ann. Statist. 9 (1981),
+    586–596, doi:10.1214/aos/1176345462, Section 2.
+- declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub
+  informal: For a square-integrable functional F of an independent sequence X_0, X_1, …, the
+    partial sums ∑_{S ⊆ {0, …, n}} F_S of its Hoeffding decomposition converge to F in L², by
+    the L^p martingale convergence theorem.
+  source_ref: S. Kwapień, On Hoeffding decomposition in L_p, Illinois J. Math. 54 (2010),
+    1205–1211, doi:10.1215/ijm/1336049990, Section 1; C. Döbler, On the Malliavin calculus on
+    product spaces and an infinite de Jong theorem, arXiv:2609.15725 (2026), Proposition 2.1.
+    The Malliavin construction follows L. Decreusefond and H. Halconruy, Stochastic Process.
+    Appl. 129 (2019), 2611–2653, doi:10.1016/j.spa.2018.07.019.
+- declaration: MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
+  informal: Let μ, ν be probability measures on ℝ^d with the sup metric, where the marginals of μ
+    have densities bounded by C, and |∫ h dν - ∫ h dμ| ≤ δ for every 1-Lipschitz h. Then for
+    every orthant K = ∏ (-∞, t_i), |ν(K) - μ(K)| ≤ 2 √(2 d C δ).
+  source_ref: N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011), 210–293,
+    doi:10.1214/11-PS182, Proposition 1.2, extended from half-lines to orthants.
+- declaration: MeasureTheory.abs_measureReal_convex_pi_sub_le
+  informal: Let μ = ⊗ m_i on ℝ^d with the sup metric, where every m_i is a probability measure
+    with density bounded by C, and let ν satisfy |∫ h dν - ∫ h dμ| ≤ δ for every 1-Lipschitz h.
+    Then every measurable convex K satisfies |ν(K) - μ(K)| ≤ 4 d √(C δ). The boundary layer of K
+    is covered by d sets of points that leave the ε-neighbourhood of K along a coordinate axis,
+    each of μ-measure at most 4 d C ε by Fubini.
+  source_ref: N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011), 210–293,
+    doi:10.1214/11-PS182, Proposition 1.2, extended from half-lines to convex sets of R^d.
+- declaration: ProbabilityTheory.DiscreteMalliavin.hoeffding_eq_of_sum
+  informal: On a finite product of finite probability spaces, if F = ∑_S W_S where each W_S
+    depends only on the coordinates in S and is centred in each of them, then W_S is the S-th
+    Hoeffding component π_S F.
+  source_ref: B. Efron and C. Stein, The jackknife estimate of variance, Ann. Statist. 9 (1981),
+    586–596, doi:10.1214/aos/1176345462, Section 2.
+- declaration: ProbabilityTheory.DiscreteMalliavin.ouSemigroup_eq_resample
+  informal: The semigroup P_t = ∑_S e^{-|S| t} π_S generated by the number operator is the
+    resampling operator (the Mehler formula). For t ≥ 0 it refreshes each coordinate independently
+    with probability 1 - e^{-t} and keeps it with probability e^{-t}.
+  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for
+    independent random variables, Stoch. Process. Appl. 129 (2019), 2611–2653,
+    doi:10.1016/j.spa.2018.07.019, Theorem 2.12, with the keep and refresh probabilities as
+    above so that P_0 is the identity. The operator identity extends algebraically to all real t.
+- declaration: ProbabilityTheory.DiscreteMalliavin.integral_ouSemigroup
+  informal: For a centred functional F, -L⁻¹ F = ∫_0^∞ P_t F dt.
+  source_ref: C. Döbler, On the Malliavin calculus on product spaces and an infinite de Jong
+    theorem, arXiv:2609.15725v1, Lemma 2.14, specialized to finite products.
+- declaration: ProbabilityTheory.DiscreteMalliavin.ouSemigroup_grad_eq_resample
+  informal: The algebraic identities D_a P_t = P_t D_a and
+    P_t D_a F = e^{-t} P^{(a)}_t D_a F hold for every real t. For t ≥ 0 the operator
+    P^{(a)}_t refreshes the coordinates other than a.
+  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for
+    independent random variables, Stoch. Process. Appl. 129 (2019), 2611–2653,
+    doi:10.1016/j.spa.2018.07.019, Theorem 2.13, equation (6), with the semigroup on the right
+    acting on the coordinates other than a.
+- declaration: ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure
+  informal: For m > 0 and φ ≠ 1, the infinite products ⊗ Po(m) and ⊗ Po(φ m) on ℕ → ℕ are mutually
+    singular.
+  source_ref: S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948), 214–224,
+    doi:10.2307/1969123 (background). The Poisson result here follows directly from the
+    strong law of large numbers, including when φ = 0.
+- declaration: ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity
+  informal: If m_i ≠ 0 for all i and φ_i = 1 outside a finite set I, then ⊗ Po(φ_i m_i) has density
+    ∏_{i ∈ I} dPo(φ_i m_i)/dPo(m_i)(ω_i) with respect to ⊗ Po(m_i).
+  source_ref: S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948), 214–224,
+    doi:10.2307/1969123 (background). The one-sided density follows directly by multiplying
+    the finitely many marginal likelihood ratios and allows zero factors.
+- declaration: ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff
+  informal: If m_i = m₀ and φ_i = g for all i ≥ K, with m_i ≠ 0 and φ_i > 0, then ⊗ Po(φ_i m_i) and
+    ⊗ Po(m_i) are equivalent iff g = 1.
+  source_ref: S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948), 214–224,
+    doi:10.2307/1969123.
+- declaration: ProbabilityTheory.lindeberg_of_tendstoInDistribution_sum
+  informal: Feller's theorem. Let X_{n,i}, i in a finite set, be a triangular array whose n-th
+    row is independent, centred and square integrable on its own probability space, with row
+    variances summing to 1 for all large n and max_i Var X_{n,i} → 0. If the row sums converge in
+    distribution to a standard Gaussian, then for every ε > 0 the Lindeberg sum
+    ∑_i E[X_{n,i}²; |X_{n,i}| ≥ ε] tends to 0.
+  source_ref: W. Feller, Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung,
+    Math. Z. 40 (1936), 521–559, doi:10.1007/BF01218878. The Lean proof uses the characteristic-function
+    product approximation in P. Billingsley, Probability and Measure, 3rd ed., Wiley, 1995,
+    Section 28, equation (28.7), and finishes the converse with a direct cosine-tail estimate.
+    Section 28, Example 28.4 gives the corresponding Gaussian characterization.
+- declaration: ProbabilityTheory.tendstoInDistribution_sum_iff_lindeberg
+  informal: Under the same hypotheses on the array (independent centred square-integrable rows,
+    row variances eventually summing to 1, max_i Var X_{n,i} → 0), the row sums converge in
+    distribution to a standard Gaussian if and only if the Lindeberg condition holds. The
+    sufficiency direction is Tau Ceti's HasLaw.tendstoInDistribution_sum_of_lindeberg.
+  source_ref: W. Feller, Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung,
+    Math. Z. 40 (1936), 521–559, doi:10.1007/BF01218878.
+- declaration: ProbabilityTheory.ProductMalliavin.abs_integral_sub_gaussianReal_le_fourthMoment_pi
+  informal: On a finite product of arbitrary probability spaces, let F ∈ L⁴ with E[F²] = 1
+    satisfy ∑_a (F - E_a F) = k F almost everywhere for some k ≥ 1 (F lies in the k-th Hoeffding
+    chaos), and assume that F² - 1 has no Hoeffding components of order > 2k; both conditions
+    are hypotheses. Then for every 1-Lipschitz h,
+    |E h(F) - E h(N)| ≤ √(2/π) √((E[F⁴] - 3)/3 + R/(12k)) + √(R/(2k)), where N is standard
+    Gaussian and R = ∑_a E E'[(F(x) - F(x^a))⁴], x^a being x with its a-th coordinate resampled.
+  source_ref: C. Döbler and G. Peccati, Quantitative de Jong theorems in any dimension,
+    Electron. J. Probab. 22 (2017), paper no. 2, doi:10.1214/16-EJP19. The Lean result is a
+    resampling variant inspired by the proof of Theorem 1.3. It uses an explicit fourth-order
+    resampling remainder R and assumes that the components of F² − 1 above order 2k vanish.
+- declaration: ProbabilityTheory.steinSolution_indicator_Iic
+  informal: The solution of the Gaussian Stein equation f'(w) - w f(w) = 1_{w ≤ z} - Φ(z) given
+    by the standard formula is f_z(w) = (Φ(min(w, z)) - Φ(w) Φ(z)) / φ(w).
+  source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's
+    Method, Springer, 2011, doi:10.1007/978-3-642-15007-4, Section 2.1, equation (2.3).
+- declaration: ProbabilityTheory.abs_steinKolmogorovDeriv_le
+  informal: For all w and z, |f_z'(w)| ≤ 1, where f_z'(w) = w f_z(w) + 1_{w ≤ z} - Φ(z) is the
+    derivative of f_z off z and its left derivative at z.
+  source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's
+    Method, Springer, 2011, doi:10.1007/978-3-642-15007-4, Lemma 2.3.
+- declaration: ProbabilityTheory.tendstoInDistribution_gaussian_of_mul_add_mul
+  informal: Gaussian deconvolution. Let U_k and V_k be independent and square integrable on
+    probability spaces that may depend on k, with E[U_k²] ≤ 1 and E[V_k²] ≤ 1. Let a_k → a₀ and b_k → b₀ with
+    a₀² + b₀² = 1 and b₀ ≠ 0. If U_k converges in distribution to N(0, 1) (or a₀ = 0) and
+    a_k U_k + b_k V_k converges in distribution to N(0, 1), then V_k converges in distribution
+    to N(0, 1).
+  source_ref: Proved with characteristic functions and Lévy's continuity theorem, P. Billingsley,
+    Probability and Measure, 3rd ed., Wiley, 1995, Theorem 26.3.
+- declaration: ProbabilityTheory.integral_steinOperator_eq_zero_iff
+  informal: A probability measure μ on ℝ with a finite first moment is the standard Gaussian law
+    if and only if ∫ (f'(x) - x f(x)) dμ(x) = 0 for every twice differentiable f with |f| ≤ a,
+    |f'| ≤ b and |f''| ≤ c, for any fixed a, b, c > 0.
+  source_ref: C. Stein, A bound for the error in the normal approximation to the distribution of
+    a sum of dependent random variables, Proc. Sixth Berkeley Symp. Math. Statist. Probab. 2
+    (1972), 583–602; N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011),
+    210–293, doi:10.1214/11-PS182, Lemma 2.1, here for a smaller class of test functions.
+- declaration: ProbabilityTheory.DoblerPeccati.dpConstant_two
+  informal: Döbler and Peccati's combinatorial constant C_d, defined as d! (d-1)! times the sum
+    over the orbits of the symmetric group on the quadruples of d-sets induced by their set T of
+    the inverse orders of the stabilisers, equals 19 for d = 2.
+  source_ref: C. Döbler and G. Peccati, Quantitative de Jong theorems in any dimension, Electron.
+    J. Probab. 22 (2017), paper no. 2, 1–35, doi:10.1214/16-EJP19. The orbit sum in
+    arXiv:1603.00804v4, equation (50), gives 19. Proposition 2.9 permits C_2 = 13 in the bound.
+- declaration: ProbabilityTheory.DoblerPeccati.centralBinom_coeff_lt_dpConstant
+  informal: For every k ≥ 1, 6 (2k - 1) (C(2k - 2, k - 1) + 2) < 12 (C_k + 2k), where C_k is the
+    Döbler–Peccati constant of order k. The proof uses the exact values C_1, …, C_10 and the bound
+    (k - 1)! ≤ C_k.
+  source_ref: The comparison is proved in Lean using the orbit sum defined in C. Döbler and
+    G. Peccati, Quantitative de Jong theorems in any dimension, arXiv:1603.00804v4, equation (50).
+- declaration: MeasureTheory.abs_measureReal_convex_sub_gaussian_map_le
+  informal: Let A be an invertible linear map of ℝ^d with the sup norm, Z a standard Gaussian
+    vector, ν a probability measure and δ ≥ 0. If |∫ h dν - E h(A Z)| ≤ δ for every 1-Lipschitz h,
+    then every measurable convex K
+    satisfies |ν(K) - P(A Z ∈ K)| ≤ 2 d √(2 ‖A⁻¹‖ δ).
+  source_ref: N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011), 210–293,
+    doi:10.1214/11-PS182, Proposition 1.2, extended from half-lines to convex sets and to the
+    correlated Gaussian law of A Z.
+- declaration: ProbabilityTheory.Kakutani.kakutani_rnDeriv
+  informal: Let μ_i and ν_i be probability measures with ν_i ≪ μ_i. Then ⊗ ν_i ≪ ⊗ μ_i iff
+    ∑_i (1 - ∫ √(dν_i/dμ_i) dμ_i) < ∞, and ⊗ μ_i and ⊗ ν_i are mutually singular otherwise.
+  source_ref: S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948),
+    214–224, doi:10.2307/1969123. The proof shows that the density martingale is Cauchy in L¹
+    through the Hellinger affinities, and uses the Borel–Cantelli lemma for singularity.
+- declaration: ProbabilityTheory.Kakutani.infinitePi_equivalent_or_mutuallySingular
+  informal: If μ_i and ν_i are equivalent probability measures for every i, then ⊗ μ_i and ⊗ ν_i
+    are either equivalent or mutually singular.
+  source_ref: S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948),
+    214–224, doi:10.2307/1969123.
+- declaration: ProbabilityTheory.Kakutani.infinitePi_poissonMeasure_absolutelyContinuous_iff
+  informal: For rates m_i > 0 and r_i ≥ 0, ⊗ Po(r_i) ≪ ⊗ Po(m_i) iff ∑_i (√m_i - √r_i)² < ∞.
+  source_ref: S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948),
+    214–224, doi:10.2307/1969123, with the Hellinger affinity
+    H(Po(a), Po(b)) = exp(-(√a - √b)² / 2).
+- declaration: MeasureTheory.Measure.poissonLaw_withDensity_absolutelyContinuous_iff
+  informal: Let Λ be a σ-finite measure and φ measurable with 0 < φ < ∞ and φΛ σ-finite. The
+    Poisson random measure law with intensity φΛ is absolutely continuous with respect to the one
+    with intensity Λ iff ∫ (1 - √φ)² dΛ < ∞.
+  source_ref: Y. Takahashi, Absolute continuity of Poisson random fields, Publ. Res. Inst. Math.
+    Sci. 26 (1990), 629–647, doi:10.2977/prims/1195170849, for the Radon setting. L. Leskelä,
+    Information divergences and likelihood ratios of Poisson processes and point patterns,
+    arXiv:2404.00294, Theorems 5.5–5.6, gives the general measurable-space results. The Lean
+    proof cuts the space into cells of finite mass and applies Kakutani to the restrictions.
+- declaration: MeasureTheory.Measure.poissonLaw_withDensity_equivalent_or_mutuallySingular
+  informal: Under the same hypotheses, the Poisson laws with intensities φΛ and Λ are either
+    equivalent or mutually singular.
+  source_ref: L. Leskelä, Information divergences and likelihood ratios of Poisson processes
+    and point patterns, arXiv:2404.00294, Theorem 5.6. Takahashi treats the antecedent Radon case.
+- declaration: MeasureTheory.Measure.lintegral_comp_map_mul_rnDeriv_poissonLaw
+  informal: Let π and π_φ be the Poisson laws with σ-finite intensities Λ and φΛ and measurable
+    0 < φ < ∞, with ∫ (1 - √φ)² dΛ < ∞ and Z = dπ_φ/dπ. If a measurable γ maps φΛ to Λ, then
+    E_π[f(γ_# ξ) Z(ξ)] = E_π[f(ξ)] for every measurable f ≥ 0.
+  source_ref: Combines the mapping theorem for Poisson processes (G. Last and M. Penrose,
+    Lectures on the Poisson Process, Cambridge University Press (2017),
+    doi:10.1017/9781316104477, Theorem 5.1) with the change of intensity in the equivalent case
+    of the Poisson dichotomy on general measurable spaces in L. Leskelä, arXiv:2404.00294,
+    Theorems 5.5–5.6.
+- declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_clark_condExp
+  informal: For a square-integrable functional F of an independent sequence X_0, X_1, …,
+    ∑_{a < n} E[F - E[F | X_j, j ≠ a] | X_0, …, X_a] → F - E[F] in L². This is the Clark formula
+    F = E[F] + ∑_a E[D_a F | X_0, …, X_a] for the gradient D_a F = F - E[F | X_j, j ≠ a].
+  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for
+    independent random variables, doi:10.1016/j.spa.2018.07.019, Lemma 3.2 and Theorem 3.3.
+    Their product formula is stated on the gradient domain. The Lean proof gives L² convergence
+    for all square-integrable functionals by grouping the Hoeffding expansion by greatest index.
 tags:
 - malliavin-calculus
 - steins-method

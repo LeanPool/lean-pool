@@ -7,7 +7,10 @@ project:
     A stable-matching theorem for strict preferences and incomplete acceptability
     lists supplies kernels for Galvin's orientation of the line graph. This gives
     list edge colouring from lists of size at least the maximum degree and the Dinitz
-    array theorem. Gallai–Hasse–Roy–Vitaver relates graph colourings to directed paths
+    array theorem. A bipartite gadget derives Galvin's original multigraph
+    theorem from Lean Pool's simple-graph formalization, counting parallel edges
+    in the degree.
+    Gallai–Hasse–Roy–Vitaver relates graph colourings to directed paths
     (with a bridge to Lean Pool's digraph simple-path API), while Wilf's and Hoffman's
     eigenvalue bounds control the chromatic and independence numbers. Two interface
     corollaries turn the spectral colouring bounds into directed-path bounds. Existing
@@ -33,11 +36,18 @@ related_formalizations:
   id: https://github.com/jtraverso/galvin-dinitz
   relationship: adapts
   note: 'Source revision recorded on import: 0aa98fc17e1e96ec408f7bad3198ce37a08d26fc.'
+- name: jtraverso/galvin-dinitz (GalvinMultigraph)
+  id: https://github.com/jtraverso/galvin-dinitz/tree/84dcda4c2a760f2b52b7e813affe7e6968f8bfce/GalvinMultigraph
+  relationship: adapts
+  note: Ports Gadget.lean and Main.lean using Lean Pool's simple-graph Galvin theorem.
+    Ordinary multigraph edge colouring is a corollary in this endpoint model.
+    Tau Ceti proves the ordinary Kőnig theorem for its indexed multigraphs.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
   - declaration: Galvin.galvin
+  - declaration: GalvinMultigraph.galvin
   - declaration: SpectralBounds.hoffman_chromatic
   - declaration: Konig.lineGraph_colorable_of_colorable_two
   - declaration: Konig.lineGraph_chromaticNumber_of_colorable_two
