@@ -13,6 +13,14 @@ dependencies: reuse their modules directly, and submit independent formalization
 or substantive extensions instead. Novelty review compares against Mathlib, Tau
 Ceti, and the pool.
 
+New project imports with fewer than 1,000 lines of Lean are exceptional.
+Most projects that small fall short of the significance bar. Include the line
+count and explain why the completed result is unusually significant in the PR
+description if you are proposing an exception.
+Count each project's own imported `.lean` source with `wc -l`. Exclude vendored
+dependencies, generated import indexes, challenge/submission scaffolding, and
+unrelated examples or tests. Each project is assessed on its own.
+
 There are two paths:
 
 - **Propose a repo.** [Open an issue](https://github.com/LeanPool/lean-pool/issues/new) with the GitHub URL and a brief description. Name the part you want imported if your proposal covers only part of the repository.

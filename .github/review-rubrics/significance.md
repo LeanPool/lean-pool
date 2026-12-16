@@ -16,9 +16,35 @@ You are reviewing **one dimension** of this PR: whether the mathematics (or comp
 - Undergraduate-textbook exercises (basic real analysis identities, group-axiom-style lemmas, intro probability calculations).
 - **Bulk that someone else has to maintain.** Where most of the added lines are machine-emitted — proof certificates, extracted terms, generated case tables — say what fraction they are, whether the repository can regenerate them, and what they are built on. Generated bulk riding an internal or unstable Mathlib API turns every version bump into a regeneration liability, and that cost lands on the pool.
 
-## Calibration
+## Small project imports
 
-The median pooled project is ~2,800 lines of Lean, the tenth percentile ~900, and only four of 138 are under 500. Small is not disqualifying — but a small project has to carry its weight on significance.
+Check the imported line count of each new project at the reviewed head. Use
+verified totals identified by that revision if supplied with the review
+evidence. When working from a checkout, verify the revision, identify all of
+the project's eligible files, and use `wc -l` on the committed contents.
+Exclude vendored dependencies, generated import indexes, challenge/submission
+scaffolding, and unrelated examples or tests. Assess each project separately.
+
+A source portion's paths and the coverage manifest's character offsets do
+not establish a project total. In a text-only review, use the complete
+patches for newly added files. If the review is split and an exact total is
+unavailable, record the paths and counts of eligible files whose complete
+patches you have checked in `evidence_summary`. Identify incomplete patches in
+`open_questions`. The integration review must reconcile all eligible paths
+without counting a file twice and use source requests for missing evidence.
+Keep the question open if the evidence still does not support a project
+total.
+
+An import below 1,000 lines normally falls short of the significance bar.
+Accept it only when the completed result is unusually significant in its own
+right, such as a concise formalization of a major research result. Name the
+result, give the count, and explain the evidence for the exception in
+`significance_one_sentence`. If the evidence does not support an exception,
+return `block` with a `small-project-significance` finding giving the count
+and reason. Exactly 1,000 lines meets the ordinary size threshold. Padding
+adds no mathematical significance.
+
+## Calibration
 
 **Worth having:** `clawristotle` (Vlasov-Maxwell-Landau steady-state classification, ~10K LOC, paper-anchored); `formal-learning-theory` (~19K LOC, several named theorems); `hadwiger-nelson-bounds` (kernel-checked 5 ≤ χ(ℝ²) ≤ 7 — a named open problem honestly bounded); `erdos132-n14` (~2K LOC conditional case of Erdős 132, conditionality disclosed); `sensitivity`, `circuit-complexity`, `pumping-cfg` (theoretical CS at the same bar).
 
@@ -31,8 +57,11 @@ A mixed PR can arrive with no new project in it — a Mathlib bump repairing eve
 ## Verdict
 
 - `pass` — graduate-or-research-level content a mathematician would name, or `not_applicable`.
-- `block` — undergraduate exercise, utility lemma, no headline result, or unmaintainable generated bulk.
-There is no third verdict; decide. Real research-level content passes even when modest. Generated bulk passes when a stated verifier checks it and its maintenance cost is proportionate to the result; otherwise it is a `block`.
+- `block` — undergraduate exercise, utility lemma, no headline result, sub-1,000-line import without a supported exception, or unmaintainable generated bulk.
+
+There is no third verdict. Generated bulk passes when a stated verifier checks
+it and its maintenance cost is proportionate to the result. Otherwise it is a
+`block`.
 
 ## Output
 

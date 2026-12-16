@@ -155,11 +155,27 @@ def _git(directory: Path, *arguments: str, check: bool = True) -> str:
     ).stdout.strip()
 
 
-@pytest.mark.parametrize("manifest_state", ["valid", "missing", "stale"])
+@pytest.mark.parametrize(
+    ("manifest_state", "decision", "agent_exit", "expected_error"),
+    [
+        ("valid", "accepted", 0, ""),
+        ("missing", "accepted", 0, "does not commit"),
+        ("stale", "accepted", 0, "did not validate"),
+        ("valid", "declined", 0, "Import declined on significance"),
+        ("valid", None, 0, "No final significance acceptance recorded"),
+        ("valid", None, 7, "Agent exited with code 7"),
+        ("valid", "accepted", 7, "Agent exited with code 7"),
+    ],
+)
 def test_import_checks_committed_manifest_after_cleanup(
-    tmp_path: Path, project: Path, manifest_state: str
+    tmp_path: Path,
+    project: Path,
+    manifest_state: str,
+    decision: str | None,
+    agent_exit: int,
+    expected_error: str,
 ) -> None:
-    """Exercise the wrapper against a local remote with a deterministic fake agent."""
+    """Exercise publication guards against a local remote with a fake agent."""
     assert check(tmp_path, initialize=True) == (1, [])
     imported = tmp_path / "source"
     imported.mkdir()
@@ -173,6 +189,11 @@ def test_import_checks_committed_manifest_after_cleanup(
         manifest["status"]["main_results"][0]["declaration"] = "Example.stale"
     if manifest_state != "missing":
         (imported / FILENAME).write_text(yaml.safe_dump(manifest))
+    if decision is not None:
+        (imported / "IMPORT_NOTES.md").write_text(
+            f"# Import {decision} on significance\n\n"
+            "1 imported line of Lean in this test fixture.\n"
+        )
 
     checkout = tmp_path / "lean-pool"
     checkout.mkdir()
@@ -204,8 +225,14 @@ def test_import_checks_committed_manifest_after_cleanup(
 
     binaries = tmp_path / "bin"
     binaries.mkdir()
+    pr_created = tmp_path / "pr-created"
     commands = {
-        "gh": 'if [ "$1" = pr ]; then echo "local test PR"; fi',
+        "gh": (
+            'if [ "$1" = pr ]; then\n'
+            '  touch "$IMPORT_TEST_PR_CREATED"\n'
+            '  echo "local test PR"\n'
+            "fi"
+        ),
         "lake": "exit 0",
         "uv": 'shift 5\nexec "$IMPORT_TEST_PYTHON" "$@"',
         "claude": (
@@ -214,7 +241,12 @@ def test_import_checks_committed_manifest_after_cleanup(
             'if [ -f "$IMPORT_TEST_SOURCE/formalization.yaml" ]; then\n'
             '  cp "$IMPORT_TEST_SOURCE/formalization.yaml" LeanPool/Imported/\n'
             "fi\n"
-            'echo "out-of-scope change" > LeanPool/Example/formalization.yaml'
+            'if [ -f "$IMPORT_TEST_SOURCE/IMPORT_NOTES.md" ]; then\n'
+            '  cp "$IMPORT_TEST_SOURCE/IMPORT_NOTES.md" .\n'
+            "fi\n"
+            'echo "example : True := trivial" > LeanPool/Imported/Draft.lean\n'
+            'echo "out-of-scope change" > LeanPool/Example/formalization.yaml\n'
+            f"exit {agent_exit}"
         ),
     }
     for name, body in commands.items():
@@ -246,11 +278,13 @@ def test_import_checks_committed_manifest_after_cleanup(
             "PATH": f"{binaries}{os.pathsep}{os.environ['PATH']}",
             "IMPORT_TEST_PYTHON": sys.executable,
             "IMPORT_TEST_SOURCE": str(imported),
+            "IMPORT_TEST_PR_CREATED": str(pr_created),
         },
         timeout=30,
     )
-    if manifest_state == "valid":
+    if not expected_error:
         assert result.returncode == 0, result.stderr
+        assert pr_created.is_file()
         committed = _git(remote, "show", f"{branch}:LeanPool/Imported/{FILENAME}")
         assert yaml.safe_load(committed) == manifest
         assert _git(remote, "show", f"{branch}:LeanPool/Example/{FILENAME}") == (
@@ -258,5 +292,9 @@ def test_import_checks_committed_manifest_after_cleanup(
         )
     else:
         assert result.returncode != 0
+        assert expected_error in result.stderr
         assert "Worktree left at" in result.stderr
+        assert not pr_created.exists()
         assert not _git(remote, "show-ref", "--verify", branch, check=False)
+        worktree = tmp_path / "worktrees/lean-pool-imported"
+        assert (worktree / "LeanPool/Imported/Draft.lean").is_file()
