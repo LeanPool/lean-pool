@@ -41,7 +41,10 @@ local macro "hexadecimal%" pieces:str+ : term => do
     16 * value + (if digit <= '9' then digit.toNat - 48 else digit.toNat - 87)) 0
   return Lean.Syntax.mkNumLit (toString value)
 
-/-- One packed certificate for each of the eight diagonal masks. -/
+/-- One packed certificate for each of the eight diagonal masks. When regenerating a mask
+with diagonals, copy the representative witness to every slot that differs only in the
+pendant digits ignored by those diagonals. The compressed replay checks this equality even
+at slots whose indices are inadmissible in the full replay. -/
 def table (mask : Nat) : Nat :=
   match mask with
   | 0 => hexadecimal%
@@ -2126,6 +2129,31 @@ private theorem packedBlocksCheck_with_diagonal (mask : Nat) (positive : 0 < mas
     rw [checkPackedBlocks_eq]
     exact checkPackedDigits_sound 6 0 _ (by decide +kernel)
 
+private theorem checkPackedBlocks_eighths {mask start packed : Nat}
+    (checked : checkPackedBlocks mask 64 start packed = true) :
+    let low := packed % 262144 ^ (32 * 64)
+    let high := packed / 262144 ^ (32 * 64)
+    let first := low % 262144 ^ (16 * 64)
+    let second := low / 262144 ^ (16 * 64)
+    let third := high % 262144 ^ (16 * 64)
+    let fourth := high / 262144 ^ (16 * 64)
+    checkPackedBlocks mask 8 start (first % 262144 ^ (8 * 64)) = true ∧
+      checkPackedBlocks mask 8 (start + 8 * 64) (first / 262144 ^ (8 * 64)) = true ∧
+      checkPackedBlocks mask 8 (start + 16 * 64) (second % 262144 ^ (8 * 64)) = true ∧
+      checkPackedBlocks mask 8 (start + 24 * 64) (second / 262144 ^ (8 * 64)) = true ∧
+      checkPackedBlocks mask 8 (start + 32 * 64) (third % 262144 ^ (8 * 64)) = true ∧
+      checkPackedBlocks mask 8 (start + 40 * 64) (third / 262144 ^ (8 * 64)) = true ∧
+      checkPackedBlocks mask 8 (start + 48 * 64) (fourth % 262144 ^ (8 * 64)) = true ∧
+      checkPackedBlocks mask 8 (start + 56 * 64) (fourth / 262144 ^ (8 * 64)) = true := by
+  obtain ⟨low, high⟩ := checkPackedBlocks_halves 32 checked
+  obtain ⟨first, second⟩ := checkPackedBlocks_halves 16 low
+  obtain ⟨third, fourth⟩ := checkPackedBlocks_halves 16 high
+  obtain ⟨block0, block1⟩ := checkPackedBlocks_halves 8 first
+  obtain ⟨block2, block3⟩ := checkPackedBlocks_halves 8 second
+  obtain ⟨block4, block5⟩ := checkPackedBlocks_halves 8 third
+  obtain ⟨block6, block7⟩ := checkPackedBlocks_halves 8 fourth
+  exact ⟨block0, block1, block2, block3, block4, block5, block6, block7⟩
+
 -- The diagonal-free case still replays 512 witnesses at a time. For the other
 -- masks, recover the same auxiliary block statements from the compressed check.
 private theorem packedBlocksCheck_of_lt_seven (mask : Nat) (bound : mask < 7) :
@@ -2139,41 +2167,45 @@ private theorem packedBlocksCheck_of_lt_seven (mask : Nat) (bound : mask < 7) :
       apply checkPackedBlocks_append 8 8 <;>
       decide +kernel
   all_goals
-    apply checkPackedBlocks_append 32 32 <;>
-      apply checkPackedBlocks_append 16 16 <;>
-      apply checkPackedBlocks_append 8 8
-    · as_aux_lemma =>
-        exact (checkPackedBlocks_halves 8
-          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
-            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).1).1).1
-    · as_aux_lemma =>
-        exact (checkPackedBlocks_halves 8
-          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
-            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).1).1).2
-    · as_aux_lemma =>
-        exact (checkPackedBlocks_halves 8
-          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
-            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).1).2).1
-    · as_aux_lemma =>
-        exact (checkPackedBlocks_halves 8
-          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
-            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).1).2).2
-    · as_aux_lemma =>
-        exact (checkPackedBlocks_halves 8
-          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
-            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2).1).1
-    · as_aux_lemma =>
-        exact (checkPackedBlocks_halves 8
-          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
-            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2).1).2
-    · as_aux_lemma =>
-        exact (checkPackedBlocks_halves 8
-          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
-            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2).2).1
-    · as_aux_lemma =>
-        exact (checkPackedBlocks_halves 8
-          (checkPackedBlocks_halves 16 (checkPackedBlocks_halves 32
-            (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2).2).2
+    refine checkPackedBlocks_append 32 32
+      (checkPackedBlocks_append 16 16
+        (checkPackedBlocks_append 8 8 ?first ?second)
+        (checkPackedBlocks_append 8 8 ?third ?fourth))
+      (checkPackedBlocks_append 16 16
+        (checkPackedBlocks_append 8 8 ?fifth ?sixth)
+        (checkPackedBlocks_append 8 8 ?seventh ?eighth))
+    case first =>
+      as_aux_lemma =>
+        exact (checkPackedBlocks_eighths
+          (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).1
+    case second =>
+      as_aux_lemma =>
+        exact (checkPackedBlocks_eighths
+          (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2.1
+    case third =>
+      as_aux_lemma =>
+        exact (checkPackedBlocks_eighths
+          (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2.2.1
+    case fourth =>
+      as_aux_lemma =>
+        exact (checkPackedBlocks_eighths
+          (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2.2.2.1
+    case fifth =>
+      as_aux_lemma =>
+        exact (checkPackedBlocks_eighths
+          (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2.2.2.2.1
+    case sixth =>
+      as_aux_lemma =>
+        exact (checkPackedBlocks_eighths
+          (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2.2.2.2.2.1
+    case seventh =>
+      as_aux_lemma =>
+        exact (checkPackedBlocks_eighths
+          (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2.2.2.2.2.2.1
+    case eighth =>
+      as_aux_lemma =>
+        exact (checkPackedBlocks_eighths
+          (packedBlocksCheck_with_diagonal _ (by decide) (by decide))).2.2.2.2.2.2.2
 
 -- Keep the original kernel auxiliary declarations at their original statements.
 private theorem packedBlocksCheck0 :
