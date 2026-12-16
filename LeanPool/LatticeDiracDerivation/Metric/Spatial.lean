@@ -58,6 +58,7 @@ theorem parts (G : C19Lattice S) (f g : S → ℂ) :
   intro n _
   ring
 
+/-- First variation of the complex area component under the state variation `d`. -/
 def alter (r p u v : S → ℂ) (d : State S) (i : S) :=
   d.chi i 0 * p i - d.chi i 2 * v i + (u i * d.psi i 2 - r i * d.psi i 0)
 
@@ -74,8 +75,11 @@ theorem split_bonds (r p u v : S → ℂ) (d : State S) (e : Bond S) :
     jump, area, alter, dotC]
   ring
 
+/-- Site-potential load of the first field, including its nonlinear radial contribution. -/
 def loadR (r p u v : ℂ) :=
   radial (Complex.normSq r + Complex.normSq u) + (Complex.normSq p + Complex.normSq v)
+
+/-- Site-potential load of the second field, equal to the total local squared amplitude. -/
 def loadP (r p u v : ℂ) :=
   Complex.normSq r + Complex.normSq u + Complex.normSq p + Complex.normSq v
 

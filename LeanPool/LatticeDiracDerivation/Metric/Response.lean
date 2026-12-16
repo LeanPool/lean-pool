@@ -35,6 +35,7 @@ theorem bond (w : ℝ) (r p u v : ℂ) :
     wedge, Fin.sum_univ_succ]
   ring
 
+/-- Transverse bond stiffness from the spring and exterior-area terms on an aligned background. -/
 def stiffness (r p u v : ℝ) := u ^ 2 + (p * u - r * v) ^ 2 / 361
 
 /-- Independent background phases, with each perturbation in its own field's phase. -/

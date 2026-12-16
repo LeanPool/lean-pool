@@ -22,12 +22,14 @@ public import Mathlib.Data.Matrix.Mul
 namespace LeanMetric.LocalTensor
 noncomputable section
 
+/-- Real four-by-four matrix representing a tensor in one time and three space coordinates. -/
 abbrev Tensor := Matrix (Fin 4) (Fin 4) ℝ
 
 /-- Coordinate 0 is time. The remaining indices label spatial directions. -/
 def metric (x f : ℝ) : Tensor :=
   Matrix.diagonal (fun i => if i = 0 then -x else x / f)
 
+/-- Diagonal tensor with reciprocal entries of the calibrated covariant tensor. -/
 def dual (x f : ℝ) : Tensor :=
   Matrix.diagonal (fun i => if i = 0 then (-x)⁻¹ else (x / f)⁻¹)
 

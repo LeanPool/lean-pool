@@ -23,6 +23,7 @@ open LeanGauge LeanDirac
 noncomputable section
 variable {S : Type} [Fintype S]
 
+/-- Force on the two fields in the longitudinal and transverse components retained by `fields`. -/
 def push (G : C19Lattice S) (r p u v : S → ℂ) : State S :=
   let j := lap G (area r p u v)
   let A := fun i => (loadR (r i) (p i) (u i) (v i) : ℂ)
@@ -32,6 +33,7 @@ def push (G : C19Lattice S) (r p u v : S → ℂ) : State S :=
     (fun i => lap G u i + j i * star (p i) / 361 - A i * u i)
     (fun i => -j i * star (r i) / 361 - B i * v i)
 
+/-- Negative real pairing of the force and a state variation, summed over lattice sites. -/
 def pairing (s d : State S) :=
   ∑ i, -(c3RealPair (s.chi i) (d.chi i) + c3RealPair (s.psi i) (d.psi i))
 

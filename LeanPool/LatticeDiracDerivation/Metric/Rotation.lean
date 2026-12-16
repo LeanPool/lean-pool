@@ -23,9 +23,13 @@ open LeanGauge LeanDirac
 noncomputable section
 variable {S : Type} [Fintype S]
 
+/-- Pointwise multiplication of an amplitude field by its site phases. -/
 def dress (a u : S → ℂ) := fun i => a i * u i
+
+/-- Condition that a complex phase has modulus one. -/
 def unit (a : ℂ) := star a * a = 1
 
+/-- Lattice Laplacian on a phase-dressed field transported back by the conjugate local phase. -/
 def transport (G : C19Lattice S) (a f : S → ℂ) (i : S) :=
   star (a i) * lap G (dress a f) i
 
@@ -43,6 +47,7 @@ theorem norm_unit {a : ℂ} (h : unit a) : Complex.normSq a = 1 := by
   have q := congrArg Complex.re h
   simpa [Complex.normSq_apply] using q
 
+/-- Linearized transverse force expressed in the rotating frame of the two background fields. -/
 def rotating (G : C19Lattice S) (a b r p u v : S → ℂ) : State S :=
   let j := transport G (dress a b) (area r p u v)
   fields 0 0
@@ -75,6 +80,7 @@ theorem unit_pow {z : ℂ} (h : unit z) (n : ℕ) : unit (z ^ n) := by
   unfold unit at *
   rw [star_pow, ← mul_pow, h, one_pow]
 
+/-- Complex phase factor for the discrete oscillator with time step `h` and local load `k`. -/
 def rotor (h k : ℝ) : ℂ :=
   ⟨1 - h ^ 2 * k / 2, h * Real.sqrt (k * (1 - h ^ 2 * k / 4))⟩
 

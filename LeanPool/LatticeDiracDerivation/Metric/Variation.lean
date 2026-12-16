@@ -22,8 +22,13 @@ open LeanDirac
 noncomputable section
 variable {S E : Type}
 
+/-- Real inner product on complex amplitudes. -/
 def dotC (x y : ℂ) := (x * star y).re
+
+/-- Target-minus-source difference of a complex field across a directed bond. -/
 def jump (f : S → ℂ) (e : Bond S) := f e.target - f e.source
+
+/-- Complex exterior-area component of the two fields in the retained coordinates. -/
 def area (r p u v : S → ℂ) := fun i => u i * p i - r i * v i
 
 /-- One transverse complex component, allowing both endpoint phases to vary. -/
@@ -39,8 +44,10 @@ theorem weak_bond (r p u v a b : S → ℂ) (e : Bond S) :
     jump, area, dotC]
   ring
 
+/-- Radial part of the first-field site load as a function of its squared amplitude. -/
 def radial (y : ℝ) := 3 * (y - 361) ^ 5 / 19 ^ 8
 
+/-- Linearization of the site-potential first variation in the transverse amplitudes. -/
 def localTerm (r p u v a b : ℂ) :=
   (radial (Complex.normSq r) + Complex.normSq p) * dotC u a +
     (Complex.normSq r + Complex.normSq p) * dotC v b
@@ -56,6 +63,7 @@ theorem weak_site (r p u v a b : S → ℂ) (i : S) :
     density, c3RealPair, Fin.sum_univ_succ, dotC, radial]
   ring
 
+/-- Pointwise multiplication of a complex field by a real perturbation parameter. -/
 def scale (t : ℝ) (u : S → ℂ) := fun i => (t : ℂ) * u i
 
 theorem site_linear (r p u v a b : S → ℂ) (i : S) :
@@ -75,6 +83,7 @@ theorem site_linear (r p u v a b : S → ℂ) (i : S) :
     (hg.hasDerivAt.mul ((hasDerivAt_id' (0:ℝ)).mul_const (dotC (v i) (b i)))) using 1
   simp [localTerm, f, g]
 
+/-- Linearization of the bond-energy first variation in the transverse amplitudes. -/
 def spatialTerm (r p u v a b : S → ℂ) (e : Bond S) :=
   e.weight / 361 * dotC (jump (area r p u v) e) (jump (area r p a b) e) +
   e.weight * dotC (jump u e) (jump a e)

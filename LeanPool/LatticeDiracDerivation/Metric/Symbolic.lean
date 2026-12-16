@@ -24,7 +24,7 @@ namespace LeanMetric.Symbolic
 open LeanDirac LeanGauge Filter Topology
 noncomputable section
 
-/- A local density invariant. The two area gradients need not be aligned. -/
+/-- A local density invariant. The two area gradients need not be aligned. -/
 def quad (x z a t : ℝ) := t ^ 2 - (1 + x + z) * t + x + a
 
 theorem aligned (r p t : ℝ) :

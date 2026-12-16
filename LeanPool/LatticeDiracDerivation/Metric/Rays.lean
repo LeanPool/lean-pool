@@ -121,6 +121,7 @@ def offset (c μ b L z : ℝ) :=
   -(c * μ / b) * (Real.sqrt (b ^ 2 + z ^ 2) - Real.sqrt (b ^ 2 + L ^ 2) +
     (z + L) * L / Real.sqrt (b ^ 2 + L ^ 2))
 
+/-- Transverse slope of the weak-field ray profile with initial slope zero at `z = -L`. -/
 def heading (c μ b L z : ℝ) :=
   -(c * μ / b) * (z / Real.sqrt (b ^ 2 + z ^ 2) + L / Real.sqrt (b ^ 2 + L ^ 2))
 

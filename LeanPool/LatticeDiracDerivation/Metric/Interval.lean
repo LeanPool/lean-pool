@@ -22,8 +22,13 @@ namespace LeanMetric.Interval
 open Filter Topology Regulation Ranging
 noncomputable section
 
+/-- Discriminant of the normalized two-branch characteristic polynomial. -/
 def disc (x z : ℝ) := (1 + x + z) ^ 2 - 4 * x
+
+/-- Larger root of the normalized characteristic polynomial. -/
 def fast (x z : ℝ) := (1 + x + z + Real.sqrt (disc x z)) / 2
+
+/-- Squared spatial scale calibrated by the fast branch and the local clock coefficient `x`. -/
 def spatial (x z : ℝ) := x / fast x z
 
 theorem discriminant {x z : ℝ} (hz : 0 < z) : 0 < disc x z := by

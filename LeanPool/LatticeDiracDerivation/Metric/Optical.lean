@@ -34,6 +34,7 @@ theorem rotor_scale (T e A : ℝ) (he : 0 ≤ e) :
     rw [← v, Real.sqrt_mul' _ (sq_nonneg e), Real.sqrt_sq he]
     ring
 
+/-- Rescaled rotating determinant at temporal scale `T` and relative step size `e`. -/
 def response (A B r p T e y : ℝ) :=
   jointChar T 1 (e ^ 2 * A) (e ^ 2 * B) r p y
 

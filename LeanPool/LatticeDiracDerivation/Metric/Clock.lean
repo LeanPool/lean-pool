@@ -26,6 +26,7 @@ noncomputable section
 def fields {S : Type} (r p u v : S → ℂ) : State S :=
   ⟨fun i => ![v i, 0, p i], fun i => ![u i, 0, r i]⟩
 
+/-- Combined spring and exterior-area energy on a directed C19 bond. -/
 def cost {S : Type} (s : State S) (e : Bond S) :=
   substrateChiSpringBond s e + exteriorAreaBond 19 s e
 

@@ -23,6 +23,7 @@ open LeanGauge LeanDirac
 noncomputable section
 variable {S : Type} [Fintype S]
 
+/-- Aligned history with a common first-field phase and site-dependent second-field phases. -/
 def orbit (a : ℂ) (b : S → ℂ) (r p : S → ℝ) (n : ℕ) :=
   fields (fun i => a ^ n * r i) (fun i => b i ^ n * p i) 0 0
 

@@ -25,7 +25,10 @@ variable {S : Type}
 
 open Filter Topology
 
+/-- Point on the complex unit circle at angle `x`. -/
 def circle (x : ℝ) : ℂ := ⟨Real.cos x, Real.sin x⟩
+
+/-- Real temporal symbol obtained by subtracting the shifted carrier from the unshifted one. -/
 def shift (a : ℂ) (x : ℝ) := 2 * (a.re * (1 - Real.cos x) + a.im * Real.sin x)
 
 theorem carrier (a : ℂ) (x : ℝ) :
@@ -52,6 +55,7 @@ theorem row (a U V : ℂ) (x h L m d c : ℝ)
   · intro e
     linear_combination U * ha - e
 
+/-- Determinant of the two-field dispersion system at phase increment `x` and scale `t`. -/
 def det (a b : ℂ) (r p t x : ℝ) :=
   (shift a x - t * m11 p) * (shift b x - t * m22 r) - (t * mix r p) ^ 2
 
@@ -105,6 +109,7 @@ theorem slow (a b : ℂ) (r p : ℝ) (ha : a.im ≠ 0) (hb : b.im ≠ 0)
   have ne : 2*a.im*s*(2*b.im*s) ≠ 0 := by positivity
   exact ne (by simpa using e)
 
+/-- Axial C19 spatial symbol multiplied by the square of the time step `h`. -/
 def axial (h k : ℝ) := h ^ 2 * (24 * (1 - Real.cos k))
 
 theorem axial_slow (a b : ℂ) (r p h : ℝ) (ha : a.im ≠ 0) (hb : b.im ≠ 0)

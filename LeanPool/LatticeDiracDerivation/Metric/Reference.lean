@@ -25,11 +25,23 @@ noncomputable section
 
 /-- Numerical preparation from C19FieldSectors/Stage2.lean. -/
 def radius0 : ℝ := 7565233 / 500000
+
+/-- Derivative of the radial load at the squared reference amplitude `radius0 ^ 2`. -/
 def slope0 : ℝ := 15 * (radius0 ^ 2 - 361) ^ 4 / 19 ^ 8
+
+/-- Squared amplitude of the second field selected by the reference preparation law. -/
 def bath0 : ℝ := (slope0 * radius0 ^ 2 - radial (radius0 ^ 2)) / (3 / 2 * (1 - slope0))
+
+/-- Second-field amplitude in the reference preparation. -/
 def pop0 := Real.sqrt bath0
+
+/-- Time step used in the reference preparation. -/
 def dt : ℝ := 1 / 19
+
+/-- First-field rotor in the reference preparation. -/
 def alpha := rotor dt (massA radius0 pop0)
+
+/-- Second-field rotor in the reference preparation. -/
 def beta := rotor dt (massB radius0 pop0)
 
 theorem reference_data :

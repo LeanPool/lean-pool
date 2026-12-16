@@ -24,6 +24,7 @@ noncomputable section
 variable {S : Type}
 open Filter Topology
 
+/-- Phase multiplier for a C19 bond with axial displacement in {-1, 0, 1}. -/
 def multiplier (k : ℝ) (m : ℤ) : ℂ :=
   if m = 0 then 1 else if m = 1 then circle k else star (circle k)
 

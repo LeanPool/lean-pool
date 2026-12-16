@@ -23,10 +23,15 @@ open LeanGauge LeanDirac
 noncomputable section
 
 
+/-- First-field diagonal recurrence coefficient at spatial eigenvalue `L`. -/
 def diagonalA (h r p L : ℝ) : ℂ :=
   2 - (h : ℂ) ^ 2 * (massA r p + L * m11 p : ℝ)
+
+/-- Second-field diagonal recurrence coefficient at spatial eigenvalue `L`. -/
 def diagonalB (h r p L : ℝ) : ℂ :=
   2 - (h : ℂ) ^ 2 * (massB r p + L * m22 r : ℝ)
+
+/-- Off-diagonal coefficient of the coupled recurrence at spatial eigenvalue `L`. -/
 def coupling (h r p L : ℝ) : ℂ := ↑(h ^ 2 * L * mix r p)
 
 /-- Detectability at a specified root. For both pure launches the same

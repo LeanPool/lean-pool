@@ -23,6 +23,7 @@ open LeanGauge LeanDirac
 noncomputable section
 open Filter Topology
 
+/-- Leading determinant after the phase increment and spatial scale tend to zero together. -/
 def leading (a b : ℂ) (r p y : ℝ) :=
   (2 * a.im * y - m11 p) * (2 * b.im * y - m22 r) - mix r p ^ 2
 

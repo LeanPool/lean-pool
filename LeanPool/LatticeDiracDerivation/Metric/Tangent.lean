@@ -23,12 +23,14 @@ open LeanGauge LeanDirac
 noncomputable section
 variable {S : Type} [Fintype S]
 
+/-- Linearized force on transverse perturbations of an aligned background. -/
 def tangent (G : C19Lattice S) (r p u v : S → ℂ) : State S :=
   let j := lap G (area r p u v)
   fields 0 0
     (fun i => lap G u i + j i * star (p i) / 361 - (loadR (r i) (p i) 0 0 : ℂ) * u i)
     (fun i => -j i * star (r i) / 361 - (loadP (r i) (p i) 0 0 : ℂ) * v i)
 
+/-- Componentwise derivative of a state-valued curve at parameter zero. -/
 def Along (f : ℝ → State S) (s : State S) :=
   ∀ i k, HasDerivAt (fun t => (f t).chi i k) (s.chi i k) 0 ∧
     HasDerivAt (fun t => (f t).psi i k) (s.psi i k) 0
@@ -85,6 +87,7 @@ theorem acceleration_tangent (G : C19Lattice S) (r p u v : S → ℂ) :
     · simpa [fields, scale] using! (((j.mul (ray (u i)).star).div_const 361).sub
         (b.mul_const (p i)))
 
+/-- Linearized Verlet update of the two transverse fields from successive input layers. -/
 def step (h : ℝ) (G : C19Lattice S) (r p oldU oldV u v : S → ℂ) : State S :=
   let a := tangent G r p u v
   fields 0 0 (fun i => 2 * u i - oldU i + (h : ℂ) ^ 2 * a.chi i 0)

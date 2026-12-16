@@ -27,6 +27,7 @@ The spatial variable f is 24 (1 - cos q) / 361 for an axial plane wave. -/
 def frozenPoly (y p m k f : ℝ) : ℝ :=
   y * f ^ 2 / 2 - (y * k + (1 / 2 + p) * m) * f + m * k
 
+/-- Variation of the frozen characteristic polynomial with respect to its loads at fixed `f`. -/
 def fixedLoadTerm (y p m k f dy dp dm dk : ℝ) : ℝ :=
   dy * f ^ 2 / 2 - (dy * k + y * dk + dp * m + (1 / 2 + p) * dm) * f + dm * k + m * dk
 

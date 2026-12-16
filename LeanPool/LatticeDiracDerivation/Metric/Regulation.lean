@@ -54,7 +54,10 @@ from the joint change of both field densities. -/
 def prepared (x z : ℝ) :=
   z * (3 / 2) * (1 - 15 * (x - 1) ^ 4) = 15 * (x - 1) ^ 4 * x - 3 * (x - 1) ^ 5
 
+/-- Numerator factor in the prepared density law after removing the factor `1 - x`. -/
 def numerator (x : ℝ) := 2 * (1 - x) ^ 3 * (1 + 4 * x)
+
+/-- Denominator in the prepared density law as a function of the first density `x`. -/
 def denominator (x : ℝ) := 1 - 15 * (1 - x) ^ 4
 
 theorem balance {x z : ℝ} (h : prepared x z) :

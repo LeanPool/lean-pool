@@ -57,6 +57,7 @@ theorem meshLimit {a e : ℕ → ℝ} {i j k : ℝ} (dir : i ^ 2 + j ^ 2 + k ^ 2
   filter_upwards [z.eventually (lt_mem_nhds (by norm_num : (0:ℝ) < 12))] with n h
   exact meshLaw (pos n).1 (pos n).2 h
 
+/-- Nonnegativity condition for the rotor radicand at time step `h` and load `A`. -/
 def admissible (h A : ℝ) := 0 ≤ A * (1 - h ^ 2 * A / 4)
 
 private theorem smallStep {t : ℕ → ℝ} (ht : Tendsto t atTop (𝓝 0))

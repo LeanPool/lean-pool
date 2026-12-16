@@ -28,6 +28,7 @@ def rowZoom (t L M y : ℝ) : ℝ :=
   (1 - t ^ 2 * M / 2) * L * centered (t * L) y +
   2 * Real.sqrt (M * (1 - t ^ 2 * M / 4)) * y * Real.sinc (t * L * y)
 
+/-- Characteristic determinant after jointly rescaling the time step and spatial symbol. -/
 def jointChar (t L A B r p y : ℝ) : ℝ :=
   (rowZoom t L A y - m11 p) * (rowZoom t L B y - m22 r) - mix r p ^ 2
 
@@ -47,6 +48,7 @@ theorem joint_exact (t L A B r p y : ℝ) :
   rw [rowZoom_exact,rowZoom_exact]
   ring
 
+/-- Purely imaginary coefficient of the limiting temporal symbol at load `M`. -/
 def limitingRotor (M : ℝ) : ℂ := ⟨0, Real.sqrt M⟩
 
 theorem joint_zero (A B r p y : ℝ) :

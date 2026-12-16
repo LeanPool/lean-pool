@@ -54,6 +54,7 @@ theorem centered_limit {t w : ℕ → ℝ} {W : ℝ}
     fun_prop
   simpa [centered, Function.comp_def] using (hc.tendsto (0,W)).comp (ht.prodMk_nhds hw)
 
+/-- Projection of a C19 neighbor displacement onto the direction `(i, j, k)`. -/
 def proj19 (i j k : ℝ) (b : C19Neighbor) : ℝ :=
   i * c19Coord 0 b + j * c19Coord 1 b + k * c19Coord 2 b
 
@@ -61,6 +62,7 @@ def proj19 (i j k : ℝ) (b : C19Neighbor) : ℝ :=
 def raw19 (a i j k : ℝ) : ℝ :=
   ∑ b : C19Neighbor, c19Weight b * (2 * (1 - Real.cos (a * proj19 i j k b)))
 
+/-- C19 spatial symbol divided by the squared scale, with an extension to zero scale. -/
 def zoom19 (a i j k : ℝ) : ℝ :=
   ∑ b : C19Neighbor, c19Weight b * centered a (proj19 i j k b)
 

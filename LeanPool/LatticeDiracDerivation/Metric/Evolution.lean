@@ -23,8 +23,10 @@ open LeanGauge LeanDirac
 noncomputable section
 variable {S : Type}
 
+/-- Sitewise phase accumulated after `n` steps. -/
 def phaseLayer (z : S → ℂ) (n : ℕ) := fun i => z i ^ n
 
+/-- Amplitude field multiplied by its accumulated phase at time layer `n`. -/
 def layer (z : S → ℂ) (n : ℕ) (u : S → ℂ) := dress (phaseLayer z n) u
 
 /-- Temporal and spatial comparisons both retain the phases of the background. -/
@@ -61,11 +63,19 @@ theorem eigen_scale (G : C19Lattice S) (f : S → ℂ) (L : ℝ) (hf : Eigen G f
   intro n _
   ring
 
+/-- First diagonal coefficient of the transverse spatial response at background amplitude `p`. -/
 def m11 (p : ℝ) := 1 + p ^ 2 / 361
+
+/-- Second diagonal coefficient of the transverse spatial response at background amplitude `r`. -/
 def m22 (r : ℝ) := r ^ 2 / 361
+
+/-- Coupling coefficient of the transverse spatial response at background amplitudes `r` and `p`. -/
 def mix (r p : ℝ) := p * r / 361
 
+/-- Local load of the first field on an aligned background with zero transverse components. -/
 def massA (r p : ℝ) := loadR r p 0 0
+
+/-- Local load of the second field on an aligned background with zero transverse components. -/
 def massB (r p : ℝ) := loadP r p 0 0
 
 theorem uniform_symbol (G : C19Lattice S) (f : S → ℂ) (L : ℝ) (hf : Eigen G f L)
