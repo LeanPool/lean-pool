@@ -8,6 +8,15 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.C19Maxwell
 public import LeanPool.C19Maxwell.ApprovedLight
+public import LeanPool.C19Maxwell.Carrier
 public import LeanPool.C19Maxwell.Corkscrew
+public import LeanPool.C19Maxwell.Dispersion
 public import LeanPool.C19Maxwell.Maxwell
+public import LeanPool.C19Maxwell.NativeEnergy
+public import LeanPool.C19Maxwell.Polarization
+public import LeanPool.C19Maxwell.Radiation
+public import LeanPool.C19Maxwell.Readout
+public import LeanPool.C19Maxwell.Sampling
 public import LeanPool.C19Maxwell.Submission
+public import LeanPool.C19Maxwell.Transport
+public import LeanPool.C19Maxwell.Vacuum

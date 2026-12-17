@@ -54,6 +54,6 @@ automation:
     extension was implemented by an AI agent under the author’s direction. The reorganization
     preserves the reviewed Lean Pool adaptation at 3bd5a9a3fa55fc75099ac90a48da4cafe8e08151.
 review:
-  status: 'Lean Pool: verified'
+  status: Local verification
   notes: Verified declarations relocated from the accepted Lean Pool project. Card grouping
     proposed for review.

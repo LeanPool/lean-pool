@@ -9,16 +9,17 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
-public import LeanPool.C19Maxwell.Maxwell
+public import LeanPool.C19Maxwell.Radiation
 
 /-!
-# Source-free Maxwell fields from a prepared C19 wave
+# Polarized vacuum Maxwell waves and their energy and momentum on C19
 
-Source: url:https://github.com/gpartin/LeanMaxwellDerivation/tree/cf286dd640731f6266bc4b017abcd0c9f0197813
+Source: url:https://github.com/gpartin/LeanMaxwellDerivation/tree/8ba1c40fa36fa88d01a8c658680f2f33d920c64f
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell`,
-  `LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields`
+  `LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields`, `LeanEinstein.Wave.every_wavevector`,
+  `LeanEinstein.Wave.directed_transport`, `LeanEinstein.Wave.energy_limit`
 Tags: mathematical-physics, maxwell-equations, waves, continuum-limit
 MSC: 78A25, 35L05
 -/

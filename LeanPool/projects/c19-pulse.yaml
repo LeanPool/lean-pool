@@ -20,7 +20,7 @@ source:
 license: MIT
 status: verified
 provenance: AI
-provenance_note: Greg D. Partin directed the research and selected the framework.
+provenance_note: G. D. Partin directed the research and selected the framework.
   AI produced most of the Lean proofs and the port.
 main_declarations:
 - C19Pulse.Station.CircularSector.Pulse.VersionOne.observedFamily

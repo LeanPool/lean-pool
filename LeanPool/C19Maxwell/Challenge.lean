@@ -5,7 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
-public import LeanPool.C19Maxwell.Maxwell
+public import LeanPool.C19Maxwell.Radiation
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -20,4 +20,25 @@ public theorem problem_vacuum_maxwell :
 public theorem problem_measured_fields :
     ∀ (p : LeanEinstein.ApprovedLight.Probe) (k t z : ℝ) (j : Fin 3),
       LeanEinstein.Stage2.CorkscrewMaxwell.MeasuredFields p k t z j :=
+  sorry
+
+open LeanEinstein.Wave Filter Topology
+
+public theorem problem_every_wavevector :
+    ∀ (k : V), k ≠ 0 → ∀ (a b : ℝ), 0 < a → a ^ 2 + b ^ 2 ≤ 361 →
+      ∃ m : Mode k, Radiation m ∧ electric m (Real.pi / 2) ≠ 0 ∧
+        inner3 m.u m.u = a ^ 2 ∧ inner3 m.v m.v = b ^ 2 ∧ inner3 m.u m.v = 0 :=
+  sorry
+
+public theorem problem_directed_transport :
+    ∀ {d : V}, inner3 d d = 1 → ∀ {r : ℝ}, 0 < r → ∀ (m : Mode (scale r d)) (θ : ℝ),
+      poynting m θ = scale (Real.sqrt 12 * energy m θ) d ∧
+      momentum m θ = scale (energy m θ / Real.sqrt 12) d ∧
+      (∀ i, inner3 d (stressFlux m i θ) = energy m θ * d i) :=
+  sorry
+
+public theorem problem_energy_limit :
+    ∀ {k : V} (m : Mode k) (θ : ℝ) (n : ℕ) (i : Stage1Native.SharedAction.CubicSite),
+      Tendsto (fun e => (siteKinetic m e n i + sitePotential m e n i) / e ^ 2)
+        (𝓝[≠] 0) (𝓝 (energy m θ + energy m (θ - Real.pi / 2))) :=
   sorry

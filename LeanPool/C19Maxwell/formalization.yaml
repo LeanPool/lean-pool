@@ -1,11 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Source-free Maxwell fields from a prepared C19 wave
-  description: Takes an exact circular wave on the vacuum branch and proves that its transverse
-    face differences converge at fixed macroscopic phase. The measured fields satisfy the source-free
-    Maxwell equations. This result concerns a prepared family and does not derive charged sources
-    or general electromagnetic initial data.
+  name: Polarized vacuum Maxwell waves and their energy and momentum on C19
+  description: Constructs freely evolving vacuum plane waves for every nonzero spatial wave vector.
+    For prepared transverse polarizations, differences measured on integer sites and time layers
+    converge to fields satisfying all four vacuum Maxwell equations and local energy and momentum
+    conservation. The native energy limit accounts for both quadratures. Exact staggered Maxwell
+    laws are retained for the original axial launch. Charged sources and unrestricted superpositions
+    are outside this result.
   authors:
   - G. D. Partin
   license: MIT
@@ -15,7 +17,7 @@ classification:
   - 35L05
 sources:
 - title: LeanMaxwellDerivation
-  id: https://github.com/gpartin/LeanMaxwellDerivation/tree/cf286dd640731f6266bc4b017abcd0c9f0197813
+  id: https://github.com/gpartin/LeanMaxwellDerivation/tree/8ba1c40fa36fa88d01a8c658680f2f33d920c64f
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
 related_formalizations:
@@ -33,13 +35,15 @@ status:
   main_results:
   - declaration: LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell
   - declaration: LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields
+  - declaration: LeanEinstein.Wave.every_wavevector
+  - declaration: LeanEinstein.Wave.directed_transport
+  - declaration: LeanEinstein.Wave.energy_limit
 automation:
   methods:
   - method: other
-  notes: G. D. Partin directed the mathematical investigation and reviewed its scope. AI assistants
-    produced the Lean implementation and this port. The reorganization preserves the reviewed
-    Lean Pool adaptation at 3bd5a9a3fa55fc75099ac90a48da4cafe8e08151.
+  notes: G. D. Partin directed the research. AI assistants produced the Lean proofs and this port.
+    The axial proofs retain the reviewed Lean Pool adaptation at 3bd5a9a3fa55fc75099ac90a48da4cafe8e08151.
+    The additional arbitrary-direction results are proposed for review.
 review:
-  status: 'Lean Pool: verified'
-  notes: Verified declarations relocated from the accepted Lean Pool project. Card grouping
-    proposed for review.
+  status: Local verification
+  notes: The accepted axial results are preserved. The expanded project awaits Lean Pool review.

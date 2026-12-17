@@ -63,7 +63,7 @@ public import LeanPool.C19FreeWaveLorentz.MovingClock
 /-!
 # Quantitative Lorentz bounds for free waves on the C19 cubic lattice
 
-Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/6f1aac2b5d2d97b99544b831b947ca263cca7d71
+Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/30e72d0c6faf72ab2dbebbf6e42c11bc5113acc3
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanLorentz.free_wave_frame_refinement`,

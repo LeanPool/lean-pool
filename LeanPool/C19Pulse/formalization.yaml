@@ -34,7 +34,7 @@ status:
 automation:
   methods:
   - method: other
-  notes: Greg D. Partin directed the research and selected the framework. AI produced
+  notes: G. D. Partin directed the research and selected the framework. AI produced
     most of the Lean proofs and the port.
 review:
   status: Local review

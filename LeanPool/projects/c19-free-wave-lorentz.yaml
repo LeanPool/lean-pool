@@ -19,9 +19,9 @@ source:
   title: LeanLorentzInvariance
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanLorentzInvariance/tree/6f1aac2b5d2d97b99544b831b947ca263cca7d71
+  url: https://github.com/gpartin/LeanLorentzInvariance/tree/30e72d0c6faf72ab2dbebbf6e42c11bc5113acc3
   github_repo: gpartin/LeanLorentzInvariance
-  commit: 6f1aac2b5d2d97b99544b831b947ca263cca7d71
+  commit: 30e72d0c6faf72ab2dbebbf6e42c11bc5113acc3
 license: MIT
 status: verified
 provenance: AI
