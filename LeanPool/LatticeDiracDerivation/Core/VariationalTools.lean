@@ -154,13 +154,13 @@ theorem density_quadratic_line_hasDerivAt (u v q : C3) :
 /-- Triplet with all three complex components zero. -/
 abbrev c3Zero : C3 := LeanDirac.c3Zero
 
-@[simp] theorem c3_scale_zero (a : ℝ) : c3ScaleReal a c3Zero = c3Zero :=
+theorem c3_scale_zero (a : ℝ) : c3ScaleReal a c3Zero = c3Zero :=
   LeanDirac.c3_scale_zero a
 
-@[simp] theorem c3_zero_scale (u : C3) : c3ScaleReal 0 u = c3Zero :=
+theorem c3_zero_scale (u : C3) : c3ScaleReal 0 u = c3Zero :=
   LeanDirac.c3_zero_scale u
 
-@[simp] theorem c3_add_zero_right (u : C3) : c3Add u c3Zero = u :=
+theorem c3_add_zero_right (u : C3) : c3Add u c3Zero = u :=
   LeanDirac.c3_add_zero_right u
 
 /-- Affine line in triplet space through a base point in a given direction. -/
