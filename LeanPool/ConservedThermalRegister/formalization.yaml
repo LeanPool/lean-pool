@@ -117,8 +117,10 @@ automation:
       '
 fidelity:
   divergences: The entropy argument uses Gaussian Poisson summation and an explicit carry code. It concerns
-    the full-charge law on all integer outcomes. The storage argument represents polynomial-time calibration
-    by fixed finite binary tape names and counts the implementation's gate, bit, field and container operations.
+    the full-charge law on all integer outcomes. The storage theorem assumes fixed finite binary tape
+    programs that halt within a polynomial in the requested precision b and approximate their
+    parameters within 2⁻ᵇ.
+    The storage argument counts the implementation's gate, bit, field and container operations.
     The elapsed-time operating bound uses inverse-polynomial intensity. Whole-origin and uncoded-command
     comparisons concern the ideal experiment.
 review:

@@ -72,22 +72,13 @@ theorem rho_eq (w : ℤ → ℝ≥0∞) (K : ℕ) : rho w K = C200.Physical.rho 
   rfl
 theorem integerCharge_eq (w : ℤ → ℝ≥0∞) (d : ℕ) :
     integerCharge w d = C200.Physical.integerCharge w d :=
-  by
-  unfold integerCharge C200.Physical.integerCharge
-  change epush _ _ = epush _ _
-  congr 1
-  funext x
-  change ((raw d x : ℤ) : ZMod (2 ^ d)) = (U3.raw d x : ℤ)
-  rw [C200.P6Physical.NativeKernel.raw_eq]
+  RegistrySurface.integerCharge_eq w d
+
 theorem chargeMass_eq (w : ℤ → ℝ≥0∞) (d : ℕ) :
     chargeMass w d = C200.Physical.chargeMass w d :=
-  by
-  funext g
-  unfold chargeMass C200.Physical.chargeMass
-  rw [integerCharge_eq]
+  RegistrySurface.chargeMass_eq w d
+
 theorem capacity_eq (w : ℤ → ℝ≥0∞) : integerCapacity w = C200.Physical.integerCapacity w :=
-  by
-  unfold integerCapacity C200.Physical.integerCapacity
-  simp only [chargeMass_eq]
-  rfl
+  RegistrySurface.capacity_eq w
+
 end C200.P6Ideal.Native

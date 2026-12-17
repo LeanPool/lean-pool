@@ -8,6 +8,7 @@ module
 
 public import LeanPool.ConservedThermalRegister.C200P6MergedNativeModel
 public import LeanPool.ConservedThermalRegister.C200Jump
+public import LeanPool.ConservedThermalRegister.C200VenueAgreement
 public import LeanPool.ConservedThermalRegister.U3.Arithmetic
 
 /-! # storage and readout Kernel Native Readback -/
@@ -94,24 +95,11 @@ theorem oldHold_uses_native_clock {d : ℕ} (u T : ℝ) (t : ℝ≥0) (x y : Sta
 
 open C200.RegistrySurface
 
-theorem recurrence_eq (n : ℕ) : F n = U3.F n := by
-  induction n using Nat.strong_induction_on with
-  | ind n ih =>
-      cases n with
-      | zero => rfl
-      | succ n =>
-          cases n with
-          | zero => rfl
-          | succ n =>
-              rw [show F (n + 2) = F (n + 1) - 4 * F n from rfl,
-                show U3.F (n + 2) = U3.F (n + 1) - 4 * U3.F n from rfl,
-                ih (n + 1) (by omega), ih n (by omega)]
+theorem recurrence_eq (n : ℕ) : F n = U3.F n :=
+  RegistrySurface.recurrence_eq n
 
-theorem raw_eq {d : ℕ} (x : Fin d → ℤ) : raw d x = U3.raw d x := by
-  induction d with
-  | zero => rfl
-  | succ d ih =>
-      rw [raw, U3.raw, ih, recurrence_eq]
+theorem raw_eq {d : ℕ} (x : Fin d → ℤ) : raw d x = U3.raw d x :=
+  RegistrySurface.raw_eq d x
 
 theorem charge_eq {d : ℕ} (x : State d) : charge x = U3.Q (fun i => x i.succ.succ) := by
   unfold charge Q U3.Q

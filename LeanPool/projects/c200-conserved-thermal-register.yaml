@@ -36,9 +36,11 @@ main_results:
     · [Lean statement](https://github.com/VanGogh7777/c200-lean/blob/d472ac323b94ff483b4236d04ccf4037bf55559d/entropy-deficit/src/Solution.lean#L50)
     · [Native coverage](https://github.com/VanGogh7777/c200-lean/blob/d472ac323b94ff483b4236d04ccf4037bf55559d/entropy-deficit/paper/NATIVE_COVERAGE_20261209.md)'
 - declaration: C200.P6.Public.metered_storage_and_three_tasks
-  informal: For fixed finite binary tape names of the real offset and positive temperature and any fixed
-    positive rate strictly below full-charge capacity, the generated code attains maximal physical message
-    error exponentially small in register depth. Code constants and a polynomial budget for setup, writing
+  informal: Given fixed finite binary tape programs for the real offset and positive temperature that
+    halt within a polynomial in the requested precision b and return dyadic approximations within 2⁻ᵇ
+    of their parameters, at any fixed positive rate strictly below full-charge capacity the generated
+    code attains maximal physical message error exponentially small in register depth. Code constants
+    and a polynomial budget for setup, writing
     and reading are fixed before the depth tends to infinity. The experiment uses the literal generated
     table, writer, fused reader and marked non-resetting counter. The same statement gives sparse elapsed-time
     bounds at inverse-polynomial intensity, closed-hold bounds, the expected number of extra attempts,
