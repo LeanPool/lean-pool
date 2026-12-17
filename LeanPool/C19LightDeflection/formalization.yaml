@@ -2,12 +2,16 @@
 version: v0.4
 project:
   name: Finite-time transverse energy transport in a nonlinear C19 lattice
-  description: A finite patch of a Maxwell carrier meets a weak point-source background. For an isolated
-    leading site at lateral offset at least two, the first component-0 reading is straight and the
-    next slanted transfers give a strict inward signal. Finite propagation gives a sign test on the
-    full reachable region. For a two-site launch we bound the cost of reversing the early signal at
-    each fixed cutoff. Persistence on a six-site detector requires additional uniform bounds. The
-    outgoing angle remains open.
+  description: A finite patch of a Maxwell carrier traveling along (0, 1, 1) meets a weak point source.
+    The component-0 amplitude and component-2 bias are both nonzero, with amp² + bias² = 361.
+    When the splice passes through a tip at lateral offset at least two and every other prepared site
+    lies at least two depth layers behind it, the first component-0 reading is straight and the next
+    update gives a strict inward signal. Finite propagation gives a sign test on the full reachable
+    region. For the tip and its C19 neighbor two depth layers back on the same diagonal, the joint-change
+    penalty is bounded at each fixed cutoff. Persistence on a six-site detector assumes uniform
+    reference and response bounds and a strict inequality involving the limit of the early inward
+    magnitude divided by source strength as the strength tends to zero from above. The outgoing angle
+    remains open.
   authors:
   - G. D. Partin
   license: MIT
