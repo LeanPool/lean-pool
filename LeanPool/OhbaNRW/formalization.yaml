@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Ohba's theorem on list colouring
+  description: Proves the Noel–Reed–Wu theorem that a finite graph on at most 2χ(G)+1
+    vertices has list chromatic number χ(G). The development formalizes the reduction
+    to complete multipartite graphs, the minimal counterexample, and the construction
+    of near-acceptable colourings. The graph K₃,₃ shows that the bound is sharp.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+sources:
+- title: A proof of a conjecture of Ohba
+  relationship: formalizes
+  id: https://doi.org/10.1002/jgt.21819
+  authors:
+  - Jonathan A. Noel
+  - Bruce A. Reed
+  - Hehui Wu
+related_formalizations:
+- name: jtraverso/ohba-conjecture-noel-reed-wu
+  id: https://github.com/jtraverso/ohba-conjecture-noel-reed-wu/tree/98dcae82a3cb294cfcf131118dbba1af7701e6de
+  relationship: adapts
+  note: 'Source revision recorded on import: 98dcae82a3cb294cfcf131118dbba1af7701e6de.'
+- name: jtraverso/planar-list-colouring
+  id: https://github.com/jtraverso/planar-list-colouring/blob/5b262124ae6c99661cf1e75bd0351cc7faab80c5/LeanPool/K5MinorFreeChoosability/Basic.lean
+  relationship: builds-on
+  note: The two list-colouring predicates agree with this earlier project and were reproduced in the Ohba challenge by the same author.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OhbaNRW.ohba
+  - declaration: OhbaNRW.ohba_chromatic_choosable
+  - declaration: OhbaNRW.ohba_core
+  - declaration: OhbaNRW.K33_not_two_choosable
+  - declaration: OhbaNRW.cocktailParty_choosable
+  - declaration: OhbaNRW.K222_three_choosable
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    framework: Claude Code
+  notes: Upstream credits Claude Code with the proofs under Juan Pablo Traverso Gianini's direction.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
