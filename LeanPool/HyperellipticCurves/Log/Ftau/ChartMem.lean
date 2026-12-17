@@ -261,25 +261,6 @@ section Main
 
 universe u'
 
-/-- **The chart parametrization is injective**: equal chart classes have equal
-coordinates, by uniqueness of reduced Mumford representatives. The completion instance
-preserves the chart-membership API. -/
-theorem chartClass_injective {O : Type u'} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
-    [UniformSpace O] [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O]
-    [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
-    [IsAdicComplete (IsLocalRing.maximalIdeal O) O] [NeZero (2 : FractionRing O)]
-    {n : ℕ} {f u v w c₁ c₂ : O[X]}
-    (hu : u.Monic) (hne : u.natDegree = n) (hv : v.degree < u.degree)
-    (hw : v ^ 2 - f = u * w) (hbez : c₁ * u + c₂ * (2 * v) = 1)
-    [Fact (Odd (f.map (algebraMap O (FractionRing O))).natDegree)]
-    [Fact (Squarefree (f.map (algebraMap O (FractionRing O))))]
-    (hfdeg : (f.map (algebraMap O (FractionRing O))).natDegree = 2 * n + 1)
-    {z z' : Fin n → O} (hz : ∀ j, z j ∈ maximalIdeal O)
-    (hz' : ∀ j, z' j ∈ maximalIdeal O)
-    (h : chartClass hu hne hv hw hbez hz = chartClass hu hne hv hw hbez hz') :
-    z = z' :=
-  chartClass_injective_of_natDegree hu hne hv hw hbez hfdeg hz hz' h
-
 variable {O : Type u'} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [UniformSpace O] [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O]
   [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
@@ -289,6 +270,17 @@ variable {O : Type u'} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   (hw : v ^ 2 - f = u * w) (hbez : c₁ * u + c₂ * (2 * v) = 1)
   [Fact (Odd (f.map (algebraMap O (FractionRing O))).natDegree)]
   [Fact (Squarefree (f.map (algebraMap O (FractionRing O))))]
+
+omit [IsAdicComplete (IsLocalRing.maximalIdeal O) O] in
+/-- **The chart parametrization is injective**: equal chart classes have equal
+coordinates, by uniqueness of reduced Mumford representatives. -/
+theorem chartClass_injective
+    (hfdeg : (f.map (algebraMap O (FractionRing O))).natDegree = 2 * n + 1)
+    {z z' : Fin n → O} (hz : ∀ j, z j ∈ maximalIdeal O)
+    (hz' : ∀ j, z' j ∈ maximalIdeal O)
+    (h : chartClass hu hne hv hw hbez hz = chartClass hu hne hv hw hbez hz') :
+    z = z' :=
+  chartClass_injective_of_natDegree hu hne hv hw hbez hfdeg hz hz' h
 
 variable [CharZero (FractionRing O)] [IsAlgClosed (ResidueField O)]
   [NeZero (2 : ResidueField O)]
