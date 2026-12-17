@@ -7,7 +7,7 @@ Authors: Mark Gladden and AbPh contributors
 module
 
 public import LeanPool.NoisyCubicShell.U1.CubicTwoAdicRadius
-public import LeanPool.NoisyCubicShell.C202CommonModel
+public import LeanPool.NoisyCubicShell.U1.DyadicHaarMeasure
 public import Mathlib.NumberTheory.Padics.ProperSpace
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure

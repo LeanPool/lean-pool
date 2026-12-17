@@ -7,6 +7,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.NoisyCubicShell
+public import LeanPool.NoisyCubicShell.C202AlgebraicModel
 public import LeanPool.NoisyCubicShell.C202CommonModel
 public import LeanPool.NoisyCubicShell.C202InverseRadius
 public import LeanPool.NoisyCubicShell.C202OpenFace
@@ -19,6 +20,7 @@ public import LeanPool.NoisyCubicShell.C202ThermalBinding
 public import LeanPool.NoisyCubicShell.FiniteDecision
 public import LeanPool.NoisyCubicShell.Solution
 public import LeanPool.NoisyCubicShell.Submission
+public import LeanPool.NoisyCubicShell.U1.BoxDimension
 public import LeanPool.NoisyCubicShell.U1.ChiBinary
 public import LeanPool.NoisyCubicShell.U1.ChiControls
 public import LeanPool.NoisyCubicShell.U1.ChiGeometry
@@ -110,6 +112,7 @@ public import LeanPool.NoisyCubicShell.U1.CubicOppositePanelThermal
 public import LeanPool.NoisyCubicShell.U1.CubicOppositePanelTwoAdicMinimum
 public import LeanPool.NoisyCubicShell.U1.CubicOppositeUpperRisk
 public import LeanPool.NoisyCubicShell.U1.CubicPeriodicComponentPartition
+public import LeanPool.NoisyCubicShell.U1.CubicPeriodicModel
 public import LeanPool.NoisyCubicShell.U1.CubicPeriodicWrapBound
 public import LeanPool.NoisyCubicShell.U1.CubicPeriodicWrapCover
 public import LeanPool.NoisyCubicShell.U1.CubicPeriodicWrapLimit
@@ -184,7 +187,9 @@ public import LeanPool.NoisyCubicShell.U1.CubicWeightedRows
 public import LeanPool.NoisyCubicShell.U1.CubicWrappingAggregate
 public import LeanPool.NoisyCubicShell.U1.CubicZeroAnchorPacking
 public import LeanPool.NoisyCubicShell.U1.Detector
+public import LeanPool.NoisyCubicShell.U1.DetectorChannel
 public import LeanPool.NoisyCubicShell.U1.DetectorHoeffding
+public import LeanPool.NoisyCubicShell.U1.DyadicHaarMeasure
 public import LeanPool.NoisyCubicShell.U1.FaceBranchCount
 public import LeanPool.NoisyCubicShell.U1.FaceCenterExpansion
 public import LeanPool.NoisyCubicShell.U1.FaceCleanDecoder
@@ -200,6 +205,8 @@ public import LeanPool.NoisyCubicShell.U1.FacePhysicalCode
 public import LeanPool.NoisyCubicShell.U1.FaceThermalTransfer
 public import LeanPool.NoisyCubicShell.U1.FaceTicketNativeHigh
 public import LeanPool.NoisyCubicShell.U1.FaceTicketNativeLow
+public import LeanPool.NoisyCubicShell.U1.FiniteCarrierSum
+public import LeanPool.NoisyCubicShell.U1.FiniteGasModel
 public import LeanPool.NoisyCubicShell.U1.HighLiftBasisChance
 public import LeanPool.NoisyCubicShell.U1.LowTicketPattern
 public import LeanPool.NoisyCubicShell.U1.Mass
@@ -207,6 +214,7 @@ public import LeanPool.NoisyCubicShell.U1.OrderedSubsetCount
 public import LeanPool.NoisyCubicShell.U1.PhysicalDetectorFlipBound
 public import LeanPool.NoisyCubicShell.U1.PhysicalDetectorPairedRisk
 public import LeanPool.NoisyCubicShell.U1.PhysicalProductDetector
+public import LeanPool.NoisyCubicShell.U1.RadiusEmpiricalMeasure
 public import LeanPool.NoisyCubicShell.U1.ShellCoefficients
 public import LeanPool.NoisyCubicShell.U1.ShellConverse
 public import LeanPool.NoisyCubicShell.U1.ShellPhysicalConverse
