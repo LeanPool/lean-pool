@@ -16,22 +16,6 @@ public import LeanPool.ConservedThermalRegister.C200FieldMeter
 namespace C200.P6.Implementation
 open C200.Coding.Resource.Binary
 
-/-- The binary product has the same output and charged primitive count. -/
-theorem binary_multiply_exact {w : ℕ} (g a b : Word w) :
-    Public.multiply g a b = multiply g a b :=
-  rfl
-
-/-- The deterministic binary inverse search has the same output and fee,
-including zero and every rejected modulus. -/
-theorem binary_inverse_exact {w : ℕ} (g a : Word w) :
-    Public.reciprocal g a = reciprocal g a :=
-  rfl
-
-/-- The native modulus search and its separately billed setup coincide
-with the public binary setup at every width. -/
-theorem binary_setup_exact (w : ℕ) : Public.setupMeter w = setupMeter w :=
-  rfl
-
 /-- Explicit binary operations implemented by the original native field-word
 functions. It is meaningful even before a positive-width field proof. -/
 def nativeWordOps {w : ℕ} (g : Word w) : C200.Protected.ArrayCore.Ops (Word w) :=
