@@ -26,7 +26,7 @@ used in Section 3.3 of `paper/paper.tex`.
 
 * `Lieb.YoungTab.exists_swap_of_not_decomp`: the pigeonhole swap lemma.
 * `Lieb.YoungTab.eq_smul_ysym_of_invariant`, `Lieb.eq_smul_youngSymmetrizer_of_invariant`:
-  von Neumann's lemma (Fulton–Harris, Lemma 4.25).
+  uniqueness of the Young symmetrizer up to a scalar (Fulton–Harris, Lemma 4.21(3)).
 * `Lieb.youngSymmetrizer_mul_mul_youngSymmetrizer`, `Lieb.youngSymmetrizer_sq`,
   `Lieb.youngIdempotent_mul_self`: `c_p x c_p ∈ ℂ c_p`, `c_p² = (n! / f^p) c_p`, and the Young
   idempotent.
@@ -414,9 +414,9 @@ theorem coeff_one_ysym : (ysym cell).coeff 1 = 1 := by
   · intro h
     exact (h (one_mem_colStab cell)).elim
 
-/-- **von Neumann's lemma** (Fulton–Harris, Lemma 4.25): every element satisfying
-`q * y * r = sgn(q) y` for column permutations `q` and row permutations `r` is a scalar multiple of
-the Young symmetrizer. -/
+/-- The scalar-multiple characterization of the Young symmetrizer from Fulton–Harris,
+Lemma 4.21(3), with products reversed by permutation inversion. The invariance condition is
+`q * y * r = sgn(q) y` for column permutations `q` and row permutations `r`. -/
 theorem eq_smul_ysym_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invariant cell y) :
     y = y.coeff 1 • ysym cell := by
   ext τ

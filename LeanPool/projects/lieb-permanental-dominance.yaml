@@ -32,19 +32,31 @@ main_declarations:
   - Lieb.normImmanant_le_permanent_of_le_63
 main_results:
   - declaration: Lieb.normImmanant_le_permanent
-    informal: The normalized immanant of every partition is real and at most the permanent for every positive semidefinite complex matrix of positive order.
+    informal: >-
+      For every complex Hermitian positive semidefinite matrix of positive order and every
+      partition of that order, the normalized immanant and the permanent are both real,
+      and the normalized immanant is at most the permanent.
     source_ref: LiebAll/Frozen/Dominance.lean in the v2.0.0 release
   - declaration: Lieb.normImmanant_le_permanent_of_ge_10_132
-    informal: The original explicit large-order comparison holds for matrices of order at least 10^132.
+    informal: >-
+      For every complex Hermitian positive semidefinite matrix of order at least 10^132
+      and every partition of that order, the normalized immanant is at most the permanent.
     source_ref: Lieb/Frozen/DominanceLargeOrder.lean in the v2.0.0 release
   - declaration: Lieb.exists_normImmanant_le_permanent
-    informal: There is a uniform threshold beyond which permanental dominance holds for all partitions.
+    informal: >-
+      There is a uniform order threshold such that, at every order at or above it, the
+      normalized immanant is at most the permanent for every complex Hermitian positive
+      semidefinite matrix and every partition of that order.
     source_ref: Lieb/Frozen/DominanceEventually.lean in the v2.0.0 release
   - declaration: Lieb.normImmanant_le_permanent_of_durfeeRank_le_seven
-    informal: For partitions of Durfee rank at most seven, permanental dominance holds at every order.
+    informal: >-
+      For every complex Hermitian positive semidefinite matrix and every partition of its order
+      with Durfee rank at most seven, the normalized immanant is at most the permanent.
     source_ref: Lieb/Frozen/DominanceBoundedDurfee.lean in the v2.0.0 release
   - declaration: Lieb.normImmanant_le_permanent_of_le_63
-    informal: Permanental dominance holds for all partitions and matrices of order at most 63.
+    informal: >-
+      For every complex Hermitian positive semidefinite matrix of order at most 63 and every
+      partition of that order, the normalized immanant is at most the permanent.
     source_ref: Lieb/Frozen/DominanceSmallOrder.lean in the v2.0.0 release
 tags:
   - permanents
