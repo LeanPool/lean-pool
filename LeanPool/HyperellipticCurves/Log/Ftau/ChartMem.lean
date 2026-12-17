@@ -261,6 +261,25 @@ section Main
 
 universe u'
 
+/-- **The chart parametrization is injective**: equal chart classes have equal
+coordinates, by uniqueness of reduced Mumford representatives. The completion instance
+preserves the chart-membership API. -/
+theorem chartClass_injective {O : Type u'} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
+    [UniformSpace O] [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O]
+    [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+    [IsAdicComplete (IsLocalRing.maximalIdeal O) O] [NeZero (2 : FractionRing O)]
+    {n : ℕ} {f u v w c₁ c₂ : O[X]}
+    (hu : u.Monic) (hne : u.natDegree = n) (hv : v.degree < u.degree)
+    (hw : v ^ 2 - f = u * w) (hbez : c₁ * u + c₂ * (2 * v) = 1)
+    [Fact (Odd (f.map (algebraMap O (FractionRing O))).natDegree)]
+    [Fact (Squarefree (f.map (algebraMap O (FractionRing O))))]
+    (hfdeg : (f.map (algebraMap O (FractionRing O))).natDegree = 2 * n + 1)
+    {z z' : Fin n → O} (hz : ∀ j, z j ∈ maximalIdeal O)
+    (hz' : ∀ j, z' j ∈ maximalIdeal O)
+    (h : chartClass hu hne hv hw hbez hz = chartClass hu hne hv hw hbez hz') :
+    z = z' :=
+  chartClass_injective_of_natDegree hu hne hv hw hbez hfdeg hz hz' h
+
 variable {O : Type u'} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [UniformSpace O] [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O]
   [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
@@ -270,45 +289,6 @@ variable {O : Type u'} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   (hw : v ^ 2 - f = u * w) (hbez : c₁ * u + c₂ * (2 * v) = 1)
   [Fact (Odd (f.map (algebraMap O (FractionRing O))).natDegree)]
   [Fact (Squarefree (f.map (algebraMap O (FractionRing O))))]
-
-/-- **The chart parametrization is injective**: equal chart classes have equal
-coordinates, by uniqueness of reduced Mumford representatives. -/
-theorem chartClass_injective
-    (hfdeg : (f.map (algebraMap O (FractionRing O))).natDegree = 2 * n + 1)
-    {z z' : Fin n → O} (hz : ∀ j, z j ∈ maximalIdeal O)
-    (hz' : ∀ j, z' j ∈ maximalIdeal O)
-    (h : chartClass hu hne hv hw hbez hz = chartClass hu hne hv hw hbez hz') :
-    z = z' := by
-  set K := FractionRing O
-  set ε := MvPSeries.evalRingHom (MvPSeries.hasEval_of_mem hz)
-  set ε' := MvPSeries.evalRingHom (MvPSeries.hasEval_of_mem hz')
-  -- the two evaluated data are reduced Mumford data over `K`
-  have hm₁ := (chartU_map_evalRingHom_monic hu hne hz).map (algebraMap O K)
-  have hm₂ := (chartU_map_evalRingHom_monic hu hne hz').map (algebraMap O K)
-  have hnat₁ : (((chartU u n).map ε).map (algebraMap O K)).natDegree = n := by
-    rw [(chartU_map_evalRingHom_monic hu hne hz).natDegree_map,
-      chartU_map_evalRingHom_natDegree hu hne hz]
-  have hnat₂ : (((chartU u n).map ε').map (algebraMap O K)).natDegree = n := by
-    rw [(chartU_map_evalRingHom_monic hu hne hz').natDegree_map,
-      chartU_map_evalRingHom_natDegree hu hne hz']
-  -- uniqueness of reduced representatives identifies the `u`-parts
-  rw [chartClass_eq hu hne hv hw hbez hz rfl rfl hm₁.ne_zero,
-    chartClass_eq hu hne hv hw hbez hz' rfl rfl hm₂.ne_zero] at h
-  obtain ⟨hUeq, -⟩ := mumfordIdeal_reduced_unique _ hm₁ hm₂
-    ((chartU_map_evalRingHom_monic hu hne hz).degree_map_lt_degree_map _
-      (chartV_map_evalRingHom_degree_lt hu hne hv hw hbez hz))
-    ((chartU_map_evalRingHom_monic hu hne hz').degree_map_lt_degree_map _
-      (chartV_map_evalRingHom_degree_lt hu hne hv hw hbez hz'))
-    (by lia) (by lia)
-    (map_dvd_sq_sub _ (chartU_map_evalRingHom_dvd hu hne hv hw hbez hz))
-    (map_dvd_sq_sub _ (chartU_map_evalRingHom_dvd hu hne hv hw hbez hz')) h
-  -- extract the coordinates
-  have hUeqO : (chartU u n).map ε = (chartU u n).map ε' :=
-    Polynomial.map_injective _ (FaithfulSMul.algebraMap_injective O K) hUeq
-  rw [chartU_map_evalRingHom hz, chartU_map_evalRingHom hz'] at hUeqO
-  funext j
-  rw [← Polynomial.coeff_sum_C_mul_X_pow z j, ← Polynomial.coeff_sum_C_mul_X_pow z' j,
-    add_left_cancel hUeqO]
 
 variable [CharZero (FractionRing O)] [IsAlgClosed (ResidueField O)]
   [NeZero (2 : ResidueField O)]

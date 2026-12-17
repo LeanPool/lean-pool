@@ -251,9 +251,10 @@ theorem exists_isPipelineCerts_phi_weierstrass (hf : f.Monic) (hdeg : 0 < f.natD
   have hd₃ : phiU₃ ω xQ ∣ phiV₃ xQ yQ m₀ ^ 2 - f.map PowerSeries.C :=
     map_dvd_sq_sub _ (pair_dvd (neg_sub xQ ω ▸ hsep.neg) hm₀ hyQ
       (by rw [neg_zero, zero_pow two_ne_zero]; exact hω.symm))
-  refine exists_isPipelineCerts_powerSeries
-    (D := diskConfig ((X - C (weierstrassSeries hf hdeg hω hωu)) * (X - C (PowerSeries.C xQ)))
-      (pairV (weierstrassSeries hf hdeg hω hωu) PowerSeries.X m) ω xQ yQ m₀ uτ vτ)
+  let configuration :=
+    diskConfig ((X - C (weierstrassSeries hf hdeg hω hωu)) * (X - C (PowerSeries.C xQ)))
+      (pairV (weierstrassSeries hf hdeg hω hωu) PowerSeries.X m) ω xQ yQ m₀ uτ vτ
+  refine exists_isPipelineCerts_powerSeries (D := configuration)
     (hf.map _) ((monic_X_sub_C _).mul (monic_X_sub_C _)) (hu.map _) hu₃ hd₁
     (map_dvd_sq_sub _ hdvdτ) hd₃ d' ?_
   have hres : seriesResidue O (weierstrassSeries hf hdeg hω hωu) = residue O ω := by
@@ -266,11 +267,9 @@ theorem exists_isPipelineCerts_phi_weierstrass (hf : f.Monic) (hdeg : 0 < f.natD
   have hV₁ : (pairV (weierstrassSeries hf hdeg hω hωu) PowerSeries.X m).map (seriesResidue O)
       = (pairV ω 0 (PowerSeries.constantCoeff m)).map (residue O) := by
     rw [pairV_map, pairV_map, hres, seriesResidue_X, seriesResidue_apply, map_zero]
-  have hcfg : (diskConfig ((X - C (weierstrassSeries hf hdeg hω hωu)) * (X - C (PowerSeries.C xQ)))
-        (pairV (weierstrassSeries hf hdeg hω hωu) PowerSeries.X m) ω xQ yQ m₀ uτ vτ).map
-        (seriesResidue O)
+  have hcfg : configuration.map (seriesResidue O)
       = (diskCenterConfig ω 0 xQ yQ (PowerSeries.constantCoeff m) m₀ uτ vτ).map (residue O) := by
-    simp only [PipelineData.map, diskConfig, diskCenterConfig, hU₁, hV₁,
+    simp only [configuration, PipelineData.map, diskConfig, diskCenterConfig, hU₁, hV₁,
       map_C_map_seriesResidue, phiU₃, phiV₃]
   rwa [map_C_map_seriesResidue, hcfg]
 
