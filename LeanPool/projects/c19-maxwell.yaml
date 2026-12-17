@@ -1,11 +1,11 @@
 slug: c19-maxwell
 title: Polarized vacuum Maxwell waves and their energy and momentum on C19
-summary: Constructs freely evolving vacuum plane waves for every nonzero spatial wave vector. For
-  prepared transverse polarizations, differences measured on integer sites and time layers converge
-  to fields satisfying all four vacuum Maxwell equations and local energy and momentum conservation.
-  The native energy limit accounts for both quadratures. Exact staggered Maxwell laws are retained
-  for the original axial launch. Charged sources and unrestricted superpositions are outside this
-  result.
+summary: Constructs freely evolving vacuum plane waves for every nonzero spatial wave vector and admissible
+  transverse semiaxes. At nonnegative macroscopic times the electric and magnetic readings converge
+  along positive refinements whose rescaled integer sites and time layers approach the observation
+  point. The limiting fields satisfy the four vacuum Maxwell equations and local energy and momentum
+  conservation. The native energy limit accounts for both quadratures. The original axial launch satisfies
+  exact staggered Maxwell laws.
 branch: mathematical physics
 entry_module: LeanPool.C19Maxwell
 authors:
@@ -20,8 +20,8 @@ source:
 license: MIT
 status: verified
 provenance: AI
-provenance_evidence: G. D. Partin directed the research. AI assistants produced the Lean proofs
-  and this port. The axial proofs retain the reviewed Lean Pool adaptation at 3bd5a9a3fa55fc75099ac90a48da4cafe8e08151.
+provenance_evidence: G. D. Partin directed the research. AI assistants produced the Lean proofs and
+  this port. The axial proofs retain the reviewed Lean Pool adaptation at 3bd5a9a3fa55fc75099ac90a48da4cafe8e08151.
   The additional arbitrary-direction results are proposed for review.
 main_declarations:
 - LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell
@@ -37,15 +37,19 @@ main_results:
   informal: Refining the native face differences along the dispersion branch at fixed macroscopic
     phase kz − √12 kt gives the electric and magnetic fields used in the continuum Maxwell solution.
 - declaration: LeanEinstein.Wave.every_wavevector
-  informal: For every nonzero wave vector and admissible pair of semiaxes with positive first axis,
-    a nonzero optical measurement occurs on a freely evolving preparation. Integer samples converge
-    to vacuum Maxwell fields with energy and momentum conservation.
+  informal: For every nonzero wave vector and semiaxes a and b with a > 0 and a² + b² ≤ 361, a freely
+    evolving preparation yields a nonzero optical measurement. Sampling sequences exist for any position
+    and nonnegative macroscopic time. Readings converge along any positive refinement whose rescaled
+    integer sites and time layers tend to the observation point, yielding vacuum Maxwell fields with
+    local energy and momentum conservation.
 - declaration: LeanEinstein.Wave.directed_transport
-  informal: For positive wave number the measured energy flux and momentum point along the propagation
-    direction. The normal component of the momentum flux equals the energy density.
+  informal: For positive wave number the energy flux and momentum are nonnegative multiples of the
+    propagation direction. Both point along it where energy density is positive and vanish at zero
+    energy density. The projection of each stress-flux column onto the propagation direction is the
+    energy density times the corresponding direction component.
 - declaration: LeanEinstein.Wave.energy_limit
-  informal: The scaled forward kinetic and site potential energies together converge to the sum
-    of the energy densities in two real quadrature readings.
+  informal: The scaled forward kinetic and site potential energies together converge to the sum of
+    the energy densities in two real quadrature readings.
 tags:
 - mathematical-physics
 - maxwell-equations

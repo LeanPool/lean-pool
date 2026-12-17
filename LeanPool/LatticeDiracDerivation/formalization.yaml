@@ -2,17 +2,21 @@
 version: v0.4
 project:
   name: Free linearized Dirac sector from a reciprocal C19 lattice action
-  description: Machine-checks a single proof chain from a declared reciprocal two-field action
-    on directed C19 cubic geometry to a free linearized Dirac sector. The current sixth-power-plus-chi-spring
+  description: Machine-checks a single proof chain from a declared reciprocal two-field action on
+    directed C19 cubic geometry to a free linearized Dirac sector. The current sixth-power-plus-chi-spring
     action is a nonlinear extension of the retained quartic reference action; their proved equality
     is restricted to the selected uniform-vacuum transverse family. The chain derives the action's
     first variation, proves the simultaneous two-profile Hessian, constructs a lossless four-component
-    readout and cubical Clifford factorization, and proves the covariant free Dirac residual
-    with explicit finite-lattice and centered-time remainders. Downstream results cover scoped
-    Lorentz, spin-one-half, spectral, free-spinor, bilinear, helicity, Gordon, and propagator
-    identities. The real cube has a quaternion commutant and a sphere of compatible complex
-    structures with equivalent free evolution. The endpoint remains a free linearized mode with
-    no claim of an interacting or localized electron.
+    readout and cubical Clifford factorization, and proves the covariant free Dirac residual with
+    explicit finite-lattice and centered-time remainders. Downstream results cover scoped Lorentz,
+    spin-one-half, spectral, free-spinor, bilinear, helicity, Gordon, and propagator identities. The
+    real cube has a quaternion commutant and a sphere of compatible complex structures with equivalent
+    free evolution. The endpoint remains a free linearized mode with no claim of an interacting or
+    localized electron. The shared action and first variation support a gauge extension and an optical
+    metric. The centered gauge update conserves phase charge at nonzero time step, while native examples
+    obstruct a universal identification with the effective face source. For aligned nonzero backgrounds
+    the optical extension derives a symmetric tensor from a prescribed radius clock and isotropic
+    outer cone, with a bracket realization under joint positive refinement.
   authors:
   - G. D. Partin
   license: MIT
@@ -27,6 +31,30 @@ sources:
   id: https://github.com/gpartin/LeanDiracDerivation/tree/ea8060a4994a36c8b0f7c457f859759a680bc1de
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
+- title: C19Core
+  id: https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481
+  relationship: other
+  note: Primary upstream project. The reviewed Lean Pool port has its own history.
+- title: LeanGaugeDerivation
+  id: https://github.com/gpartin/LeanGaugeDerivation/tree/f6de20bd2b62e6c4960f279b0f2e3745242ec32e
+  relationship: other
+  note: Primary upstream project. The reviewed Lean Pool port has its own history.
+- title: LeanMetricDerivation
+  id: https://github.com/gpartin/LeanMetricDerivation/tree/baecb6ed73140d018e817291b609d29e85c48594
+  relationship: other
+  note: Primary upstream project. The reviewed Lean Pool port has its own history.
+- title: A χ-regulated local optical metric on the C19 lattice
+  id: https://doi.org/10.5281/zenodo.25305648
+  relationship: other
+  note: Local optical calibration and refined two-field symbol.
+- title: Lean LFM-to-Dirac Derivation
+  id: https://github.com/gpartin/LeanDiracDerivation/tree/6d625e07be36489b870455d68f3496227b8eb442
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+- title: The Dirac cube, local frames and the gauge-field question
+  id: https://github.com/gpartin/LeanGaugeDerivation/tree/e48eb1187de34bd8cd3a44634bce118365b20ee6
+  relationship: other
+  note: Source for the Gauge subdirectory.
 related_formalizations:
 - name: gpartin/LeanDiracDerivation
   id: https://github.com/gpartin/LeanDiracDerivation
@@ -40,12 +68,22 @@ related_formalizations:
   id: https://github.com/LeanPool/lean-pool/tree/3bd5a9a3fa55fc75099ac90a48da4cafe8e08151/LeanPool/LatticeDiracDerivation
   relationship: adapts
   note: Preserves the accepted statements and hypotheses, including downstream review edits.
+- name: gpartin/LeanMetricDerivation
+  id: https://github.com/gpartin/LeanMetricDerivation
+  relationship: adapts
+  note: 'Metric source revision: 8b01b216ff3f9ea58f01e04bce61d60f05f3f103.'
+- name: gpartin/LeanGaugeDerivation
+  id: https://github.com/gpartin/LeanGaugeDerivation
+  relationship: adapts
+  note: 'Gauge source revision: e48eb1187de34bd8cd3a44634bce118365b20ee6.'
 status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
   - declaration: LeanDirac.complete_dirac_derivation
   - declaration: LeanDirac.substrate_action_mode_to_free_dirac
+  - declaration: LeanDirac.substrate_action
+  - declaration: LeanDirac.substrate_action_variation
   - declaration: LeanDirac.substrate_transverse_action_compatibility
   - declaration: LeanDirac.periodic_modal_action_hessian
   - declaration: LeanDirac.cubical_vector_bivector_isometry
@@ -67,14 +105,38 @@ status:
   - declaration: LeanDirac.cube_sphere_trajectory
   - declaration: LeanDirac.cube_no_preferred_unit
   - declaration: LeanDirac.cube_oriented_entry
+  - declaration: LeanGauge.no_section
+  - declaration: LeanGauge.curved_square
+  - declaration: LeanGauge.native_overlap
+  - declaration: LeanGauge.cut_gap
+  - declaration: LeanGauge.identity_variation
+  - declaration: LeanGauge.local_symmetry
+  - declaration: LeanGauge.discrete_continuity
+  - declaration: LeanGauge.smooth_maxwell
+  - declaration: LeanGauge.plane_preserved
+  - declaration: LeanGauge.rank_bound
+  - declaration: LeanGauge.Axial.native_density_limit
+  - declaration: LeanGauge.Face.ampere
+  - declaration: LeanGauge.Face.source_without_matter
+  - declaration: LeanGauge.Matter.continuity
+  - declaration: LeanGauge.Matter.neutral_mismatch
+  - declaration: LeanGauge.Matter.mismatch_exists
+  - declaration: LeanGauge.Matter.paired_obstruction
+  - declaration: LeanMetric.LocalTensor.opticalMetric
+  - declaration: LeanMetric.LocalTensor.rotatingBackground
+  - declaration: LeanMetric.LocalTensor.realized
+  - declaration: LeanMetric.LocalTensor.speedLimit
+  - declaration: LeanMetric.LocalTensor.vacuumLimit
 automation:
   methods:
   - method: other
-  notes: G. D. Partin directed the mathematical development and reviewed the proofs; AI agents
-    assisted with Lean implementation, refactoring, documentation, and verification. The real-cube
-    extension was implemented by an AI agent under the author’s direction. The reorganization
-    preserves the reviewed Lean Pool adaptation at 3bd5a9a3fa55fc75099ac90a48da4cafe8e08151.
+  notes: G. D. Partin directed the mathematical development and reviewed the proofs; AI agents assisted
+    with Lean implementation, refactoring, documentation, and verification. The real-cube extension
+    was implemented by an AI agent under the author’s direction. The reorganization preserves the
+    reviewed Lean Pool adaptation at 3bd5a9a3fa55fc75099ac90a48da4cafe8e08151. AI agents also implemented
+    the gauge and optical proofs under the author’s direction. The shared core, gauge and optical
+    source revisions are recorded in the formalization metadata.
 review:
   status: 'Lean Pool: verified'
-  notes: Verified declarations relocated from the accepted Lean Pool project. Card grouping
-    proposed for review.
+  notes: The shared C19 action, gauge and optical developments retain their place in the accepted
+    Dirac project. Their source revisions and the reviewed Lean Pool adaptation are recorded above.
