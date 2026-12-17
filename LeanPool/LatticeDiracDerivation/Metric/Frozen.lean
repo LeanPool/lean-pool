@@ -13,7 +13,9 @@ the permission granted by that license.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.Metric.Domain
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! # Frozen spatial response of the C19 lattice -/
 

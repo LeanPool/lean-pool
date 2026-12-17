@@ -13,7 +13,9 @@ the permission granted by that license.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.Metric.Occupied
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! # Relative phase on lattice links -/
 

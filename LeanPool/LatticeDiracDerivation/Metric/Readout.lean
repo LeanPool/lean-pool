@@ -13,7 +13,7 @@ the permission granted by that license.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.Metric.Axial
+public import LeanPool.LatticeDiracDerivation.Metric.Dispersion
 
 /-! # Linear observations of two successive layers -/
 

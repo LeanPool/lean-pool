@@ -13,6 +13,7 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.LatticeDiracDerivation.Metric.Branches
 public import LeanPool.LatticeDiracDerivation.Metric.Readout
 
 /-! # Diagonal terms of the coupled response -/
@@ -55,7 +56,9 @@ theorem shared_root (a b : ℂ) (h r p L x : ℝ)
     (hb : b + star b = 2 - (h : ℂ) ^ 2 * massB r p)
     (nz : h ^ 2 * L * mix r p ≠ 0)
     (e : det a b r p (h ^ 2 * L) x = 0) : Seen a b h r p L x := by
-  obtain ⟨U,V,u,v,ea,eb⟩ := amplitudes a b r p x h L ha hb nz e
+  obtain ⟨U,V,u,v,rows⟩ := amplitudes a b r p x h L ha hb nz e
+  rcases rows with ⟨ea, eb⟩
+  unfold RotatingRow at ea eb
   refine ⟨e,U,V,u,v,?_,?_,
     fun w f hw hf => matter_detect a b _ U V f w ua ub (unit_circle x) hw v hf⟩
   · intro ou ov s t m n hu ht

@@ -28,6 +28,11 @@ noncomputable section
 twelve times the squared mesh, in units with vacuum speed one. -/
 def pitch (a e i j k : ℝ) := a * e * Real.sqrt (zoom19 a i j k / 12)
 
+private theorem normalizedZoomLimit {a : ℕ → ℝ} {i j k : ℝ}
+    (dir : i ^ 2 + j ^ 2 + k ^ 2 = 1) (ha : Tendsto a atTop (𝓝 0)) :
+    Tendsto (fun n => zoom19 (a n) i j k) atTop (𝓝 12) := by
+  simpa only [dir, mul_one] using (spatial_refinement ha i j k).2
+
 theorem meshLaw {a e i j k : ℝ} (ha : 0 < a) (he : 0 < e)
     (hz : 0 < zoom19 a i j k) :
     0 < pitch a e i j k ∧ raw19 a i j k / (12 * pitch a e i j k ^ 2) = 1 / e ^ 2 := by
@@ -44,8 +49,7 @@ theorem meshLimit {a e : ℕ → ℝ} {i j k : ℝ} (dir : i ^ 2 + j ^ 2 + k ^ 2
     Tendsto (fun n => pitch (a n) (e n) i j k / (a n * e n)) atTop (𝓝 1) ∧
     ∀ᶠ n in atTop, 0 < pitch (a n) (e n) i j k ∧
       raw19 (a n) i j k / (12 * pitch (a n) (e n) i j k ^ 2) = 1 / (e n) ^ 2 := by
-  have z := (spatial_refinement ha i j k).2
-  rw [dir,mul_one] at z
+  have z := normalizedZoomLimit dir ha
   have u := (z.div_const 12).sqrt
   rw [show Real.sqrt ((12:ℝ)/12) = 1 by norm_num] at u
   refine ⟨by simpa only [pitch,zero_mul] using (ha.mul he).mul u,?_,?_⟩
@@ -71,11 +75,7 @@ private theorem smallStep {t : ℕ → ℝ} (ht : Tendsto t atTop (𝓝 0))
 def Rows (r p h L w : ℝ) :=
   let a := rotor h (massA r p)
   let b := rotor h (massB r p)
-  unit a ∧ unit b ∧ ∃ U V : ℂ, U ≠ 0 ∧ V ≠ 0 ∧
-    a * (circle w * U) = 2 * U - star a * (star (circle w) * U) +
-      (h : ℂ) ^ 2 * (-(massA r p : ℂ) * U - L * ((m11 p : ℂ) * U - mix r p * V)) ∧
-    b * (circle w * V) = 2 * V - star b * (star (circle w) * V) +
-      (h : ℂ) ^ 2 * (-(massB r p : ℂ) * V - L * ((m22 r : ℂ) * V - mix r p * U))
+  unit a ∧ unit b ∧ ∃ U V : ℂ, U ≠ 0 ∧ V ≠ 0 ∧ CoupledRows a b U V r p w h L
 
 /-- The background is an actual uniform orbit for sufficiently small steps. -/
 theorem rotatingBackground {r p : ℝ} (ha : 0 ≤ massA r p) (hb : 0 ≤ massB r p)
@@ -104,7 +104,7 @@ theorem realized {r p : ℝ} (hr : r ≠ 0) (hp : p ≠ 0)
     ∀ᶠ n in atTop, ∃ y : ℝ, l < y ^ 2 ∧ y ^ 2 < b ∧ 0 < pitch (a n) (e n) i j k ∧
       Rows r p (T n * e n) (raw19 (a n) i j k / (12 * pitch (a n) (e n) i j k ^ 2)) (T n * y) := by
   have m := (opticalMetric hr hp).modes (massA r p) (massB r p) l b T e ht he
-    (fun n => ⟨(pos n).2.2,(pos n).2.1⟩) ll lf fb
+    (fun n => (pos n).2.1) ll lf fb
   have mesh := (meshLimit dir ha' he (fun n => ⟨(pos n).1,(pos n).2.1⟩)).2.2
   have h : Tendsto (fun n => T n*e n) atTop (𝓝 0) := by simpa using ht.mul he
   filter_upwards [m,mesh,smallStep h ha,smallStep h hb] with n q d u v
@@ -124,18 +124,19 @@ theorem realized {r p : ℝ} (hr : r ≠ 0) (hp : p ≠ 0)
 /-- Connection to squared coordinate phase speed. Time step = T e,
 temporal phase = T y, spatial phase per mesh = a along the unit direction. -/
 theorem speedLimit {a e T y : ℕ → ℝ} {i j k f : ℝ} (dir : i ^ 2 + j ^ 2 + k ^ 2 = 1)
-    (ha : Tendsto a atTop (𝓝 0)) (he : Tendsto e atTop (𝓝 0))
-    (pos : ∀ n, 0 < a n ∧ 0 < e n ∧ 0 < T n)
+    (ha : Tendsto a atTop (𝓝 0)) (nonzero : ∀ᶠ n in atTop, a n ≠ 0 ∧ e n ≠ 0 ∧ T n ≠ 0)
     (hy : Tendsto (fun n => y n ^ 2) atTop (𝓝 f)) :
     Tendsto (fun n => ((T n * y n) / (T n * e n) /
       (a n / pitch (a n) (e n) i j k)) ^ 2) atTop (𝓝 f) := by
-  obtain ⟨_,ratio,good⟩ := meshLimit dir ha he (fun n => ⟨(pos n).1,(pos n).2.1⟩)
-  have v := hy.mul (ratio.pow 2)
-  rw [one_pow,mul_one] at v
-  apply v.congr'
-  filter_upwards [good] with n hn
-  obtain ⟨x,u,t⟩ := pos n
-  have h := hn.1
+  have zoom := ((normalizedZoomLimit dir ha).div_const 12).sqrt
+  rw [show Real.sqrt ((12 : ℝ) / 12) = 1 by norm_num] at zoom
+  have speed := hy.mul (zoom.pow 2)
+  rw [one_pow, mul_one] at speed
+  apply speed.congr'
+  filter_upwards [nonzero] with n ⟨mesh, scale, step⟩
+  rw [← mul_pow, div_div_eq_mul_div]
+  unfold pitch
+  congr 1
   field_simp
 
 end

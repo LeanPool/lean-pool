@@ -63,15 +63,6 @@ theorem eigen_scale (G : C19Lattice S) (f : S → ℂ) (L : ℝ) (hf : Eigen G f
   intro n _
   ring
 
-/-- First diagonal coefficient of the transverse spatial response at background amplitude `p`. -/
-def m11 (p : ℝ) := 1 + p ^ 2 / 361
-
-/-- Second diagonal coefficient of the transverse spatial response at background amplitude `r`. -/
-def m22 (r : ℝ) := r ^ 2 / 361
-
-/-- Coupling coefficient of the transverse spatial response at background amplitudes `r` and `p`. -/
-def mix (r p : ℝ) := p * r / 361
-
 /-- Local load of the first field on an aligned background with zero transverse components. -/
 def massA (r p : ℝ) := loadR r p 0 0
 

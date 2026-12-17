@@ -14,7 +14,6 @@ the permission granted by that license.
 module
 
 public import LeanPool.LatticeDiracDerivation.Metric.Regulation
-public import LeanPool.LatticeDiracDerivation.Metric.Optical
 
 /-! # Separation of the two ranging branches -/
 

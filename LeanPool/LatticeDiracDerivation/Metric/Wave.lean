@@ -13,8 +13,7 @@ the permission granted by that license.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.Metric.Branches
-public import LeanPool.LatticeDiracDerivation.Metric.History
+public import LeanPool.LatticeDiracDerivation.Metric.Dispersion
 
 /-! # Harmonic equations after removal of the carrier phases -/
 
@@ -33,16 +32,15 @@ theorem undo (c a w x : ℂ) (hc : unit c) (h : star c * x = a * w) :
 U,V are measured at the middle layer after removing its two carrier phases. -/
 theorem wave_step (G : C19Lattice S) (f : S → ℂ) (L : ℝ) (hf : Eigen G f L)
     (a b U V : ℂ) (r p x h : ℝ) (n : ℕ) (i : S) (ua : unit a) (ub : unit b)
-    (ea : a * (circle x * U) = 2 * U - star a * (star (circle x) * U) +
-      (h : ℂ) ^ 2 * (-(massA r p : ℂ) * U - L * ((m11 p : ℂ) * U - mix r p * V)))
-    (eb : b * (circle x * V) = 2 * V - star b * (star (circle x) * V) +
-      (h : ℂ) ^ 2 * (-(massB r p : ℂ) * V - L * ((m22 r : ℂ) * V - mix r p * U))) :
+    (rows : CoupledRows a b U V r p x h L) :
     let out := step h G (fun _ => a ^ (n + 1) * r) (fun _ => b ^ (n + 1) * p)
       (fun j => a ^ n * (star (circle x) * U * f j)) (fun j => b ^ n * (star (circle x) * V * f j))
       (fun j => a ^ (n + 1) * (U * f j)) (fun j => b ^ (n + 1) * (V * f j))
     out.chi i 0 = a ^ (n + 2) * (circle x * U * f i) ∧
     out.psi i 0 = b ^ (n + 2) * (circle x * V * f i) := by
   intro out
+  unfold CoupledRows RotatingRow at rows
+  obtain ⟨ea, eb⟩ := rows
   obtain ⟨c,d⟩ := rotating_step h G (fun _ => a) (fun _ => b) (fun _ => r) (fun _ => p)
     (fun j => star (circle x)*U*f j) (fun j => star (circle x)*V*f j)
     (fun j => U*f j) (fun j => V*f j) n i ua ub

@@ -13,7 +13,11 @@ the permission granted by that license.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.Metric.Attainment
+public import LeanPool.LatticeDiracDerivation.Metric.Frozen
+public import LeanPool.LatticeDiracDerivation.Metric.MassSplit
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-! # Directional constraints on the optical interval -/
 

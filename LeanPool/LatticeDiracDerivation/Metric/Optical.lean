@@ -13,7 +13,8 @@ the permission granted by that license.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.Metric.Symbolic
+public import LeanPool.LatticeDiracDerivation.Metric.Clock
+public import LeanPool.LatticeDiracDerivation.Metric.Joint
 public import LeanPool.LatticeDiracDerivation.Metric.Radar
 
 /-! # Persistence of outer roots under refinement -/
@@ -76,6 +77,40 @@ theorem cone {T e y : ℕ → ℝ} {Y : ℝ} (A B r p : ℝ)
   rw [scaled_det A B r p _ _ _ (nz n).2.le] at q
   exact ((mul_eq_zero.mp q).resolve_left (pow_ne_zero _ (nz n).1)).symm
 
+private theorem bracket_modes {T e : ℕ → ℝ} {r p a b : ℝ} (A B : ℝ)
+    (ht : Tendsto T atTop (𝓝 0)) (he : Tendsto e atTop (𝓝 0))
+    (pos : ∀ n, 0 < e n) (pa : 0 < a) (hab : a < b)
+    (opposite : (0 : ℝ) ∈ Set.uIoo (poly r p a) (poly r p b)) :
+    ∀ᶠ n in atTop, ∃ y : ℝ, a < y ^ 2 ∧ y ^ 2 < b ∧
+      det (rotor (T n * e n) A) (rotor (T n * e n) B) r p ((T n) ^ 2) (T n * y) = 0 := by
+  have pb := pa.trans hab
+  have lower := scaled_limit A B r p ht he (tendsto_const_nhds (x := Real.sqrt a))
+  have upper := scaled_limit A B r p ht he (tendsto_const_nhds (x := Real.sqrt b))
+  rw [Real.sq_sqrt pa.le] at lower
+  rw [Real.sq_sqrt pb.le] at upper
+  have signs : ∀ᶠ n in atTop, (0 : ℝ) ∈
+      Set.uIoo (response A B r p (T n) (e n) (Real.sqrt a))
+        (response A B r p (T n) (e n) (Real.sqrt b)) := by
+    exact ((lower.min upper).eventually (gt_mem_nhds opposite.1)).and
+      ((lower.max upper).eventually (lt_mem_nhds opposite.2))
+  filter_upwards [signs] with n hn
+  have h : Real.sqrt a ≤ Real.sqrt b := Real.sqrt_le_sqrt hab.le
+  have cont : Continuous (response A B r p (T n) (e n)) := by
+    unfold response jointChar rowZoom centered
+    fun_prop
+  have zero : (0 : ℝ) ∈ response A B r p (T n) (e n) '' Set.Ioo (Real.sqrt a) (Real.sqrt b) := by
+    simp only [Set.uIoo_eq_union, Set.mem_union] at hn
+    exact hn.elim (fun forward => intermediate_value_Ioo h cont.continuousOn forward)
+      (fun backward => intermediate_value_Ioo' h cont.continuousOn backward)
+  obtain ⟨y, ⟨lo, hi⟩, eq⟩ := zero
+  have hy := (Real.sqrt_nonneg a).trans lo.le
+  refine ⟨y, ?_, ?_, ?_⟩
+  · rw [← Real.sq_sqrt pa.le]
+    exact (sq_lt_sq₀ (Real.sqrt_nonneg a) hy).2 lo
+  · rw [← Real.sq_sqrt pb.le]
+    exact (sq_lt_sq₀ hy (Real.sqrt_nonneg b)).2 hi
+  · rw [scaled_det A B r p _ _ _ (pos n).le, eq, mul_zero]
+
 /-- A real mode of the actual homogeneous determinant exists inside
 each strict bracket around the outer root for sufficiently refined data. -/
 theorem outer_modes {T e : ℕ → ℝ} {r p l f a b : ℝ} (A B : ℝ)
@@ -85,24 +120,10 @@ theorem outer_modes {T e : ℕ → ℝ} {r p l f a b : ℝ} (A B : ℝ)
     (la : l < a) (pa : 0 < a) (af : a < f) (fb : f < b) :
     ∀ᶠ n in atTop, ∃ y : ℝ, a < y ^ 2 ∧ y ^ 2 < b ∧
       det (rotor (T n * e n) A) (rotor (T n * e n) B) r p ((T n) ^ 2) (T n * y) = 0 := by
-  have pb : 0 < b := by linarith
-  have u := scaled_limit A B r p ht he (tendsto_const_nhds (x:=Real.sqrt a))
-  have v := scaled_limit A B r p ht he (tendsto_const_nhds (x:=Real.sqrt b))
-  rw [Real.sq_sqrt pa.le,fac] at u
-  rw [Real.sq_sqrt pb.le,fac] at v
-  filter_upwards [u.eventually (gt_mem_nhds (mul_neg_of_pos_of_neg
-    (sub_pos.mpr la) (sub_neg.mpr af))), v.eventually (lt_mem_nhds
-    (mul_pos (sub_pos.mpr (la.trans (af.trans fb))) (sub_pos.mpr fb)))] with n un vn
-  have h : Real.sqrt a < Real.sqrt b := Real.sqrt_lt_sqrt pa.le (af.trans fb)
-  have cont : Continuous (response A B r p (T n) (e n)) := by
-    unfold response jointChar rowZoom centered
-    fun_prop
-  obtain ⟨y,⟨lo,hi⟩,eq⟩ := intermediate_value_Ioo h.le cont.continuousOn
-    (show (0:ℝ) ∈ Set.Ioo _ _ from ⟨un,vn⟩)
-  refine ⟨y, ?_, ?_, ?_⟩
-  · nlinarith [Real.sq_sqrt pa.le,Real.sqrt_pos.mpr pa]
-  · nlinarith [Real.sq_sqrt pb.le,Real.sqrt_pos.mpr pa]
-  · rw [scaled_det A B r p _ _ _ (pos n).le, eq, mul_zero]
+  apply bracket_modes A B ht he pos pa (af.trans fb)
+  rw [fac a, fac b]
+  exact Set.mem_uIoo_of_lt (mul_neg_of_pos_of_neg (sub_pos.mpr la) (sub_neg.mpr af))
+    (mul_pos (sub_pos.mpr (la.trans (af.trans fb))) (sub_pos.mpr fb))
 
 /-- A real mode of the actual homogeneous determinant exists inside
 each strict bracket around the inner root for sufficiently refined data. -/
@@ -113,29 +134,15 @@ theorem inner_modes {T e : ℕ → ℝ} {r p l f a b : ℝ} (A B : ℝ)
     (pa : 0 < a) (al : a < l) (lb : l < b) (bf : b < f) :
     ∀ᶠ n in atTop, ∃ y : ℝ, a < y ^ 2 ∧ y ^ 2 < b ∧
       det (rotor (T n * e n) A) (rotor (T n * e n) B) r p ((T n) ^ 2) (T n * y) = 0 := by
-  have pb : 0 < b := by linarith
-  have u := scaled_limit A B r p ht he (tendsto_const_nhds (x:=Real.sqrt a))
-  have v := scaled_limit A B r p ht he (tendsto_const_nhds (x:=Real.sqrt b))
-  rw [Real.sq_sqrt pa.le,fac] at u
-  rw [Real.sq_sqrt pb.le,fac] at v
-  filter_upwards [u.eventually (lt_mem_nhds (mul_pos_of_neg_of_neg
-    (sub_neg.mpr al) (sub_neg.mpr (al.trans (lb.trans bf))))), v.eventually
-      (gt_mem_nhds (mul_neg_of_pos_of_neg (sub_pos.mpr lb) (sub_neg.mpr bf)))] with n un vn
-  have h : Real.sqrt a < Real.sqrt b := Real.sqrt_lt_sqrt pa.le (al.trans lb)
-  have cont : Continuous (response A B r p (T n) (e n)) := by
-    unfold response jointChar rowZoom centered
-    fun_prop
-  obtain ⟨y,⟨lo,hi⟩,eq⟩ := intermediate_value_Ioo' h.le cont.continuousOn
-    (show (0:ℝ) ∈ Set.Ioo _ _ from ⟨vn,un⟩)
-  refine ⟨y, ?_, ?_, ?_⟩
-  · nlinarith [Real.sq_sqrt pa.le,Real.sqrt_pos.mpr pa]
-  · nlinarith [Real.sq_sqrt pb.le,Real.sqrt_pos.mpr pa]
-  · rw [scaled_det A B r p _ _ _ (pos n).le, eq, mul_zero]
+  apply bracket_modes A B ht he pos pa (al.trans lb)
+  rw [fac a, fac b]
+  exact Set.mem_uIoo_of_gt (mul_neg_of_pos_of_neg (sub_pos.mpr lb) (sub_neg.mpr bf))
+    (mul_pos_of_neg_of_neg (sub_neg.mpr al) (sub_neg.mpr (al.trans (lb.trans bf))))
 
 /-- Normalize the local clock and the fastest squared coordinate
 characteristic by the same reference. The complementary root gives
 the squared local length per coordinate displacement. -/
-theorem ruler {l f L F r R : ℝ} (hr : 0 < r) (hR : 0 < R)
+theorem ruler {l f L F r R : ℝ} (hR : 0 < R)
     (here : l * f = clock r ^ 2) (base : L * F = clock R ^ 2) :
     (r / R) ^ 2 = (l / L) * (f / F) := by
   rw [div_mul_div_comm,here,base]

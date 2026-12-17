@@ -366,8 +366,8 @@ public theorem problem_LocalTensor_realized :
 
 public theorem problem_LocalTensor_speedLimit :
     ∀ {a e T y : ℕ → ℝ} {i j k f : ℝ}, i ^ 2 + j ^ 2 + k ^ 2 = 1 →
-      Filter.Tendsto a Filter.atTop (nhds 0) → Filter.Tendsto e Filter.atTop (nhds 0) →
-      (∀ n, 0 < a n ∧ 0 < e n ∧ 0 < T n) →
+      Filter.Tendsto a Filter.atTop (nhds 0) →
+      (∀ᶠ n in Filter.atTop, a n ≠ 0 ∧ e n ≠ 0 ∧ T n ≠ 0) →
       Filter.Tendsto (fun n => y n ^ 2) Filter.atTop (nhds f) →
       Filter.Tendsto (fun n => ((T n * y n) / (T n * e n) /
         (a n / LeanMetric.LocalTensor.pitch (a n) (e n) i j k)) ^ 2)

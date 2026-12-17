@@ -13,7 +13,9 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.LatticeDiracDerivation.Metric.Optical
 public import LeanPool.LatticeDiracDerivation.Metric.Ranging
+public import LeanPool.LatticeDiracDerivation.Metric.Rays
 
 /-! # Calibrating the spatial interval by a round trip -/
 
@@ -143,7 +145,7 @@ theorem exterior_metric {A x : ℝ} (p : 0 < exterior A x) (px : 0 < x) (ux : x 
 /-- Even a massive metric shell of fixed local mass must approach the
 same limiting cone. A second principal root cannot be hidden in the mass. -/
 theorem massive_limit {x B V M : ℝ} {K E : ℕ → ℝ}
-    (hb : 0 < B) (kin : Tendsto (fun n => 1 / K n) atTop (𝓝 0))
+    (kin : Tendsto (fun n => 1 / K n) atTop (𝓝 0))
     (nz : ∀ n, K n ≠ 0)
     (ray : Tendsto (fun n => E n / K n) atTop (𝓝 V))
     (law : ∀ n, E n = x * (M + K n / B)) : V = x / B := by
@@ -152,9 +154,9 @@ theorem massive_limit {x B V M : ℝ} {K E : ℕ → ℝ}
   rw [mul_zero,zero_add] at lim
   apply lim.congr'
   filter_upwards with n
-  rw [law]
-  have := nz n
-  field_simp
+  rw [mul_one_div, law, mul_add, add_div]
+  congr 1
+  rw [← mul_div_assoc, mul_comm x (K n), mul_div_assoc, mul_div_cancel_left₀ _ (nz n)]
 
 /-- Weak static geodesic response with this clock and differentiable
 spatial ruler. M is squared rest mass and K is the incident kinetic term. -/
@@ -173,14 +175,13 @@ theorem no_shared {x z M : ℝ} {K E : ℕ → ℝ} (px : 0 < x) (pz : 0 < z)
     (ray : Tendsto (fun n => E n / K n) atTop (𝓝 (spatial x z))) :
     ¬ ∀ n, E n = x * (M + K n / spatial x z) := by
   intro law
-  obtain ⟨b,lo,_,_⟩ := local_metric px pz
-  have h := massive_limit b kin nz ray law
+  have h := massive_limit kin nz ray law
   have pf := (fast_law (x:=x) pz).1
   rw [show x/spatial x z = fast x z by
     unfold spatial
     have pos : 0 < fast x z := by linarith
-    field_simp] at h
-  linarith
+    field_simp [px.ne', pos.ne']] at h
+  exact ((local_metric px pz).2.1.trans pf).ne h
 
 end
 end LeanMetric.Interval

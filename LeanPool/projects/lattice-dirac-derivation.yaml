@@ -260,8 +260,9 @@ main_results:
     prescribed refined spatial symbol and time step.
 - declaration: LeanMetric.LocalTensor.speedLimit
   informal: >-
-    If the squared modulation parameter converges to f, the corresponding
-    squared coordinate phase speed converges to f under the specified mesh scaling.
+    Along a fixed unit direction, if the spatial step a tends to zero, a, e,
+    and T are eventually nonzero, and the squared modulation parameter converges
+    to f, then the squared coordinate phase speed converges to f.
 - declaration: LeanMetric.LocalTensor.vacuumLimit
   informal: >-
     As the squared normalized regulator and matter amplitudes approach one and

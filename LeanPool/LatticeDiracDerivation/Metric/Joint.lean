@@ -13,7 +13,10 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.LatticeDiracDerivation.Metric.Clock
+public import LeanPool.LatticeDiracDerivation.Metric.Reference
 public import LeanPool.LatticeDiracDerivation.Metric.Refinement
+public import LeanPool.LatticeDiracDerivation.Metric.Scaling
 
 /-! # Joint scaling of phase and time step -/
 

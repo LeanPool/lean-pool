@@ -41,12 +41,23 @@ theorem carrier (a : ℂ) (x : ℝ) :
     simp [circle, Complex.mul_im]
     ring
 
+/-- One step of a rotating field at phase increment `x`, with load `m`,
+diagonal coefficient `d`, and coupling coefficient `c`. -/
+def RotatingRow (a U V : ℂ) (x h L m d c : ℝ) : Prop :=
+  a * (circle x * U) = 2 * U - star a * (star (circle x) * U) +
+    (h : ℂ) ^ 2 * (-(m : ℂ) * U - L * ((d : ℂ) * U - c * V))
+
+/-- The regulator and matter rows at a common spatial eigenvalue and phase increment. -/
+def CoupledRows (a b U V : ℂ) (r p x h L : ℝ) : Prop :=
+  RotatingRow a U V x h L (massA r p) (m11 p) (mix r p) ∧
+    RotatingRow b V U x h L (massB r p) (m22 r) (mix r p)
+
 /-- Harmonic test of one row after removing the known carrier phase. -/
 theorem row (a U V : ℂ) (x h L m d c : ℝ)
     (ha : a + star a = 2 - (h : ℂ) ^ 2 * m) :
-    (a * (circle x * U) = 2 * U - star a * (star (circle x) * U) +
-      (h : ℂ) ^ 2 * (-(m : ℂ) * U - L * ((d : ℂ) * U - c * V))) ↔
+    RotatingRow a U V x h L m d c ↔
     ((shift a x - h ^ 2 * L * d : ℝ) : ℂ) * U + ((h ^ 2 * L * c : ℝ) : ℂ) * V = 0 := by
+  unfold RotatingRow
   push_cast
   rw [← carrier]
   constructor
@@ -72,14 +83,10 @@ theorem eliminate (A B C : ℝ) (U V : ℂ) (ne : U ≠ 0 ∨ V ≠ 0)
 theorem dispersion (a b U V : ℂ) (r p x h L : ℝ)
     (ha : a + star a = 2 - (h : ℂ) ^ 2 * massA r p)
     (hb : b + star b = 2 - (h : ℂ) ^ 2 * massB r p)
-    (ne : U ≠ 0 ∨ V ≠ 0)
-    (ea : a * (circle x * U) = 2 * U - star a * (star (circle x) * U) +
-      (h : ℂ) ^ 2 * (-(massA r p : ℂ) * U - L * ((m11 p : ℂ) * U - mix r p * V)))
-    (eb : b * (circle x * V) = 2 * V - star b * (star (circle x) * V) +
-      (h : ℂ) ^ 2 * (-(massB r p : ℂ) * V - L * ((m22 r : ℂ) * V - mix r p * U))) :
+    (ne : U ≠ 0 ∨ V ≠ 0) (rows : CoupledRows a b U V r p x h L) :
     det a b r p (h ^ 2 * L) x = 0 :=
-  eliminate _ _ _ U V ne ((row a U V x h L _ _ _ ha).mp ea)
-    ((row b V U x h L _ _ _ hb).mp eb)
+  eliminate _ _ _ U V ne ((row a U V x h L _ _ _ ha).mp rows.1)
+    ((row b V U x h L _ _ _ hb).mp rows.2)
 
 theorem shift_slope (a : ℂ) (x : ℝ → ℝ) (s : ℝ) (hx : HasDerivAt x s 0)
     (hz : x 0 = 0) : HasDerivAt (fun k => shift a (x k)) (2 * a.im * s) 0 := by

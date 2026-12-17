@@ -13,8 +13,8 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.LatticeDiracDerivation.Metric.Clock
 public import LeanPool.LatticeDiracDerivation.Metric.Joint
-public import LeanPool.LatticeDiracDerivation.Metric.Rays
 
 /-! # Readings relative to an occupied reference state -/
 

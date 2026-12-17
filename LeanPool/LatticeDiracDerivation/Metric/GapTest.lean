@@ -14,6 +14,8 @@ the permission granted by that license.
 module
 
 public import LeanPool.LatticeDiracDerivation.Metric.Frozen
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! # Compatibility tests at the vacuum matter gap -/

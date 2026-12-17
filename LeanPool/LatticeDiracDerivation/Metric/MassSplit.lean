@@ -47,7 +47,6 @@ theorem restSubtraction (r p A B X u v : ℝ) :
     (A + X * m11 p) * u ^ 2 - 2 * X * mix r p * u * v + (B + X * m22 r) * v ^ 2 -
       (A * u ^ 2 + B * v ^ 2) = X * stiffness r p u v := by
   rw [matrix_form]
-  unfold m11 m22 mix
   ring
 
 theorem commonAfterRest (r p A B X : ℝ) (moving : X ≠ 0) :

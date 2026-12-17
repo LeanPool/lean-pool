@@ -13,7 +13,7 @@ the permission granted by that license.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.Metric.Front
+public import LeanPool.LatticeDiracDerivation.C19Geometry
 
 /-! # Dependence on initial data inside a C19 neighborhood -/
 

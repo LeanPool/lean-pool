@@ -13,16 +13,15 @@ the permission granted by that license.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.Metric.MassSplit
-public import LeanPool.LatticeDiracDerivation.Metric.Reference
-public import LeanPool.LatticeDiracDerivation.Metric.Axial
+public import LeanPool.LatticeDiracDerivation.C19Fourier
+public import LeanPool.LatticeDiracDerivation.Metric.Response
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 
 /-! # Isotropic limit of the weighted C19 spatial response -/
 
 @[expose] public section
 namespace LeanMetric
-open Filter Topology LeanDirac LeanGauge
+open Filter Topology LeanDirac
 noncomputable section
 
 /-- Continuous extension of the centered second difference on a single
@@ -56,28 +55,30 @@ theorem centered_limit {t w : ℕ → ℝ} {W : ℝ}
 
 /-- Projection of a C19 neighbor displacement onto the direction `(i, j, k)`. -/
 def proj19 (i j k : ℝ) (b : C19Neighbor) : ℝ :=
-  i * c19Coord 0 b + j * c19Coord 1 b + k * c19Coord 2 b
+  c19PhaseAngle ![i, j, k] b
 
-/-- The directed C19 symbol in the convention of uniform_symbol. -/
+/-- The C19 transport symbol at the scaled momentum `a • (i, j, k)`. -/
 def raw19 (a i j k : ℝ) : ℝ :=
-  ∑ b : C19Neighbor, c19Weight b * (2 * (1 - Real.cos (a * proj19 i j k b)))
+  c19TransportSymbol ![a * i, a * j, a * k]
 
 /-- C19 spatial symbol divided by the squared scale, with an extension to zero scale. -/
 def zoom19 (a i j k : ℝ) : ℝ :=
   ∑ b : C19Neighbor, c19Weight b * centered a (proj19 i j k b)
 
 theorem raw_zoom (a i j k : ℝ) : raw19 a i j k = a ^ 2 * zoom19 a i j k := by
-  unfold raw19 zoom19
+  unfold raw19 c19TransportSymbol zoom19
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro b _
-  rw [← centered_exact, mul_left_comm]
+  have phase : c19PhaseAngle ![a * i, a * j, a * k] b = a * proj19 i j k b := by
+    simp [proj19, c19PhaseAngle, Fin.sum_univ_three]
+    ring
+  rw [c19Character, normSq_one_sub_exp_I, phase, ← centered_exact, mul_left_comm]
 
 theorem zoom_zero (i j k : ℝ) : zoom19 0 i j k = 12 * (i ^ 2 + j ^ 2 + k ^ 2) := by
   simp only [zoom19, centered, zero_mul, zero_div, Real.sinc_zero, one_pow, mul_one, proj19]
-  have e := Face.gradient_weight i j k
-  rw [show (12:ℝ)*(i^2+j^2+k^2) = 2*(6*(i^2+j^2+k^2)) by ring, ← e, Finset.mul_sum]
-  exact Finset.sum_congr rfl (fun _ _ => by ring)
+  rw [← c19_quadratic_symbol_is_phase_square_sum]
+  rfl
 
 theorem spatial_refinement {a : ℕ → ℝ} (ha : Tendsto a atTop (𝓝 0)) (i j k : ℝ) :
     Tendsto (fun n => raw19 (a n) i j k) atTop (𝓝 0) ∧
@@ -142,10 +143,11 @@ theorem limitMetricTest (R P : ℝ) :
 retains only its rest load in the raw physical frequency. -/
 theorem rawFrequency {a t w : ℕ → ℝ} {W : ℝ} (i j k M B : ℝ)
     (ha : Tendsto a atTop (𝓝 0)) (ht : Tendsto t atTop (𝓝 0))
-    (hw : Tendsto w atTop (𝓝 W)) (nz : ∀ n, a n ≠ 0)
+    (hw : Tendsto w atTop (𝓝 W))
     (shell : ∀ n, centered (t n) (w n) = M + B * raw19 (a n) i j k) :
-    W ^ 2 = M :=
-  tendsto_nhds_unique (centered_limit ht hw) (nativeAndZoom i j k M B ha nz shell).1
+    W ^ 2 = M := by
+  apply tendsto_nhds_unique (centered_limit ht hw)
+  simpa [shell] using ((spatial_refinement ha i j k).1.const_mul B).const_add M
 
 /-- Both vacuum readings use precisely the same step and spatial momentum.
 These are limits of subtracted symbols, not of the unscaled frequencies. -/

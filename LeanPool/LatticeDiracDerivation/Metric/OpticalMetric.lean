@@ -14,6 +14,7 @@ the permission granted by that license.
 module
 
 public import LeanPool.LatticeDiracDerivation.Metric.LocalTensor
+public import LeanPool.LatticeDiracDerivation.Metric.Optical
 
 /-! # A calibrated local optical metric and its vacuum limit -/
 
@@ -27,7 +28,7 @@ determinant zero under the joint scaling. A and B are the two loads. -/
 def Resolved (r p l f : ℝ) : Prop :=
   ∀ (A B a b : ℝ) (T e : ℕ → ℝ),
     Tendsto T atTop (𝓝 0) → Tendsto e atTop (𝓝 0) →
-    (∀ n, 0 < T n ∧ 0 < e n) → l < a → a < f → f < b →
+    (∀ n, 0 < e n) → l < a → a < f → f < b →
     ∀ᶠ n in atTop, ∃ y : ℝ, a < y ^ 2 ∧ y ^ 2 < b ∧
       det (rotor (T n * e n) A) (rotor (T n * e n) B) r p ((T n) ^ 2) (T n * y) = 0
 
@@ -38,7 +39,7 @@ structure OpticalResult (r p x l f : ℝ) : Prop where
   bondLaw : ∀ (w u v : ℝ) (a b : ℂ), Complex.normSq a = 1 → Complex.normSq b = 1 →
     let s := pair (a * r) (b * p) (a * u) (b * v)
     substrateChiSpringBond s (edge w) + exteriorAreaBond 19 s (edge w) =
-      w / 2 * ((1 + p ^ 2 / 361) * u ^ 2 - 2 * (p * r / 361) * u * v + (r ^ 2 / 361) * v ^ 2)
+      w / 2 * (m11 p * u ^ 2 - 2 * mix r p * u * v + m22 r * v ^ 2)
   inertiaLaw : ∀ u v : ℝ,
     kinetic 1 (⟨fun _ : Unit => ![v, 0, 0], fun _ => ![u, 0, 0]⟩ : Velocity Unit)
       = (u ^ 2 + v ^ 2) / 2
@@ -94,8 +95,8 @@ theorem opticalMetric {r p : ℝ} (hr : r ≠ 0) (hp : p ≠ 0) :
   · intro w u v a b ha hb
     exact (LeanMetric.phased w r p u v a b ha hb).trans
       (congrArg (fun t => w/2*t) (matrix_form r p u v))
-  · intro A B a b T e ht he k la af fb
-    exact Optical.outer_modes A B ht he (fun n => (k n).2) fac la (hl.trans la) af fb
+  · intro A B a b T e ht he posE la af fb
+    exact Optical.outer_modes A B ht he posE fac la (hl.trans la) af fb
   · intro v
     exact (evaluation fit.symm v).trans (interval x (fast x z) _ _ _ _)
   · intro g h h'

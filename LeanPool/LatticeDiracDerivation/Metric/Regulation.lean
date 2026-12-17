@@ -13,7 +13,7 @@ the permission granted by that license.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.Metric.Symbolic
+public import LeanPool.LatticeDiracDerivation.Metric.Response
 
 /-! # The normalized characteristic polynomial -/
 
@@ -27,7 +27,7 @@ def shell (x z f : ℝ) := (f - 1) * (f - x) - z * f
 
 theorem fromAction (r p f : ℝ) :
     shell (r ^ 2 / 361) (p ^ 2 / 361) f = poly r p f := by
-  unfold shell poly
+  unfold shell poly m11 m22 mix
   ring
 
 /-- A finite comparison, without assuming any occupancy law. -/

@@ -28,18 +28,16 @@ theorem amplitudes (a b : ℂ) (r p x h L : ℝ)
     (ha : a + star a = 2 - (h : ℂ) ^ 2 * massA r p)
     (hb : b + star b = 2 - (h : ℂ) ^ 2 * massB r p)
     (nz : h ^ 2 * L * mix r p ≠ 0) (e : det a b r p (h ^ 2 * L) x = 0) :
-    ∃ U V : ℂ, U ≠ 0 ∧ V ≠ 0 ∧
-      a * (circle x * U) = 2 * U - star a * (star (circle x) * U) +
-        (h : ℂ) ^ 2 * (-(massA r p : ℂ) * U - L * ((m11 p : ℂ) * U - mix r p * V)) ∧
-      b * (circle x * V) = 2 * V - star b * (star (circle x) * V) +
-        (h : ℂ) ^ 2 * (-(massB r p : ℂ) * V - L * ((m22 r : ℂ) * V - mix r p * U)) := by
+    ∃ U V : ℂ, U ≠ 0 ∧ V ≠ 0 ∧ CoupledRows a b U V r p x h L := by
   unfold det at e
   have nz' : shift a x - h^2*L*m11 p ≠ 0 := by
     intro q
     rw [q, zero_mul] at e
     nlinarith [sq_pos_of_ne_zero nz]
   refine ⟨↑(h^2*L*mix r p), -↑(shift a x-h^2*L*m11 p),
-    Complex.ofReal_ne_zero.mpr nz, neg_ne_zero.mpr (Complex.ofReal_ne_zero.mpr nz'), ?_, ?_⟩
+    Complex.ofReal_ne_zero.mpr nz, neg_ne_zero.mpr (Complex.ofReal_ne_zero.mpr nz'), ?_⟩
+  unfold CoupledRows
+  constructor
   · rw [row a _ _ x h L _ _ _ ha]
     ring
   · rw [row b _ _ x h L _ _ _ hb]

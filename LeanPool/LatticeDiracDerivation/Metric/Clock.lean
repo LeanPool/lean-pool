@@ -44,15 +44,15 @@ theorem excess {S : Type} (r p u v : S → ℂ) (e : Bond S) :
 def clock (r : ℝ) := r / 19
 
 theorem determinant_clock (r p : ℝ) : poly r p 0 = clock r ^ 2 := by
-  unfold poly clock
+  unfold poly m11 m22 mix clock
   ring
 
 /-- Any two distinct roots, independent of their labeling. -/
 theorem product_clock {r p a b : ℝ} (ha : poly r p a = 0)
     (hb : poly r p b = 0) (hne : a ≠ b) : a * b = clock r ^ 2 := by
   have h : (a-b)*(a*b-clock r^2) = 0 := by
-    unfold poly at ha hb
-    unfold clock
+    rw [← determinant_clock r p]
+    unfold poly at ha hb ⊢
     linear_combination b*ha - a*hb
   exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr hne))
 

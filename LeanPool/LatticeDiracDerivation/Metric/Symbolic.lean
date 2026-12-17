@@ -13,9 +13,8 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.LatticeDiracDerivation.Metric.Clock
 public import LeanPool.LatticeDiracDerivation.Metric.Transport
-public import LeanPool.LatticeDiracDerivation.Metric.History
-public import LeanPool.LatticeDiracDerivation.Gauge.Noether
 
 /-! # Local density identities -/
 
@@ -29,7 +28,7 @@ def quad (x z a t : ℝ) := t ^ 2 - (1 + x + z) * t + x + a
 
 theorem aligned (r p t : ℝ) :
     quad (r ^ 2 / 361) (p ^ 2 / 361) 0 t = poly r p t := by
-  unfold quad poly
+  unfold quad poly m11 m22 mix
   ring
 
 theorem extremePair {r p : ℝ} (hr : r ≠ 0) (hp : p ≠ 0) :
@@ -41,7 +40,7 @@ theorem extremePair {r p : ℝ} (hr : r ≠ 0) (hp : p ≠ 0) :
   have prod := product_clock el ef ne
   have sum : l+f = 1+(r^2+p^2)/361 := by
     apply mul_left_cancel₀ (sub_ne_zero.mpr ne)
-    unfold poly at el ef
+    unfold poly m11 m22 mix at el ef
     linear_combination el - ef
   refine ⟨l,f,hl,lo,hi,?_,prod,sum⟩
   intro t

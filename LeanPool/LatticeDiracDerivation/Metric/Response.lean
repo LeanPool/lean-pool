@@ -88,22 +88,31 @@ theorem scalar_iff (r p : ℝ) :
     unfold stiffness
     linear_combination v^2/361 * h
 
+/-- First diagonal coefficient of the transverse spatial response at background amplitude `p`. -/
+def m11 (p : ℝ) := 1 + p ^ 2 / 361
+
+/-- Second diagonal coefficient of the transverse spatial response at background amplitude `r`. -/
+def m22 (r : ℝ) := r ^ 2 / 361
+
+/-- Coupling coefficient of the transverse spatial response at background amplitudes `r` and `p`. -/
+def mix (r p : ℝ) := p * r / 361
+
 /-- Characteristic determinant of the stiffness matrix relative to unit inertia. -/
-def poly (r p s : ℝ) := (1 + p ^ 2 / 361 - s) * (r ^ 2 / 361 - s) - (p * r / 361) ^ 2
+def poly (r p s : ℝ) := (m11 p - s) * (m22 r - s) - (mix r p) ^ 2
 
 theorem straddle (r p : ℝ) (hr : r ≠ 0) (hp : p ≠ 0) :
     0 < poly r p 0 ∧ poly r p 1 < 0 ∧ 0 < poly r p (1 + (p ^ 2 + r ^ 2) / 361) := by
   have a : 0 < r^2 := sq_pos_of_ne_zero hr
   have b : 0 < p^2 := sq_pos_of_ne_zero hp
-  unfold poly
+  unfold poly m11 m22 mix
   constructor
   · linarith
   constructor <;> linarith
 
 theorem matrix_form (r p u v : ℝ) :
     stiffness r p u v =
-      (1 + p ^ 2 / 361) * u ^ 2 - 2 * (p * r / 361) * u * v + (r ^ 2 / 361) * v ^ 2 := by
-  unfold stiffness
+      m11 p * u ^ 2 - 2 * mix r p * u * v + m22 r * v ^ 2 := by
+  unfold stiffness m11 m22 mix
   ring
 
 theorem spectrum (r p : ℝ) (hr : r ≠ 0) (hp : p ≠ 0) :
@@ -115,7 +124,7 @@ theorem spectrum (r p : ℝ) (hr : r ≠ 0) (hp : p ≠ 0) :
     hc.continuousOn (show (0:ℝ) ∈ Set.Ioo (poly r p 1) (poly r p 0) from ⟨h1,h0⟩)
   let b := 1+(p^2+r^2)/361-a
   have factor (s : ℝ) : poly r p s = (s-a)*(s-b) := by
-    unfold poly at *
+    unfold poly m11 m22 mix at ea ⊢
     unfold b
     linear_combination ea
   rw [factor] at h1
@@ -125,7 +134,7 @@ theorem spectrum (r p : ℝ) (hr : r ≠ 0) (hp : p ≠ 0) :
   refine ⟨a,b,ha,ha',hb,ea,?_,?_⟩
   · rw [factor, sub_self, mul_zero]
   · have e := factor 0
-    unfold poly at e
+    unfold poly m11 m22 mix at e
     linarith
 
 end

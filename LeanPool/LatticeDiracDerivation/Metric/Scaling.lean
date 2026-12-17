@@ -13,7 +13,7 @@ the permission granted by that license.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.Metric.Wave
+public import LeanPool.LatticeDiracDerivation.Metric.Dispersion
 
 /-! # Rescaling the rotating determinant -/
 
