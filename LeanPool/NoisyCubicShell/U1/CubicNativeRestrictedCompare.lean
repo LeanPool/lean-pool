@@ -66,7 +66,7 @@ theorem torusRestrictedFailure_overlay {W : Type*} (hEll : 2 * ell + 1 ≤ N)
   exact
     hBuffer w
       (possibleFillRoots_mono N (Nat.mul_le_mul_left 2 hM) (q w)
-        (torusOverlay_near_filled_site N ell hEll X U hUX (q w) hHit b hbT (hConn b hbT)))
+        (torusOverlay_near_filled_site N ell hEll X U hUX (q w) hHit b (hConn b hbT)))
 
 /-- The deterministic rooted census and geometric tail work for the mixed
 full/restricted gas anchored at any one observation. -/

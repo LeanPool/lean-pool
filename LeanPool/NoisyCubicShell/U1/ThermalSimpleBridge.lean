@@ -97,7 +97,7 @@ omit [DecidableEq Γ] in
 on adjacent roots imply that every long bridge has large total syndrome mass. -/
 theorem SpeciesPath.metric_budget {V : Type*} [PseudoMetricSpace V] {C : Γ → Γ → Prop}
     {U : Finset Γ} {a b : Γ} {xs : List Γ} (p : SpeciesPath C U a b xs) (root : Γ → V)
-    (m : Γ → ℝ) (D : ℝ) (_hm : ∀ γ, 0 ≤ m γ) (_hD : 0 ≤ D)
+    (m : Γ → ℝ) (D : ℝ)
     (hf : ∀ γ ζ, C γ ζ → dist (root γ) (root ζ) ≤ D * (m γ + m ζ)) :
     dist (root a) (root b) + D * m a + D * m b ≤ 2 * D * (xs.map m).sum := by
   induction p with
@@ -118,14 +118,14 @@ omit [DecidableEq Γ] in
 also localized. This is the analytic geometry used by the contour bridge tail. -/
 theorem SpeciesPath.bridge_distance {V : Type*} [PseudoMetricSpace V] {C : Γ → Γ → Prop}
     {U : Finset Γ} {a b : Γ} {xs : List Γ} (p : SpeciesPath C U a b xs) (root : Γ → V)
-    (m : Γ → ℝ) (D : ℝ) (hm : ∀ γ, 0 ≤ m γ) (hD : 0 ≤ D)
+    (m : Γ → ℝ) (D : ℝ)
     (hf : ∀ γ ζ, C γ ζ → dist (root γ) (root ζ) ≤ D * (m γ + m ζ)) (x y : V)
     (hx : dist x (root a) ≤ D * m a) (hy : dist (root b) y ≤ D * m b) :
     dist x y ≤ 2 * D * (xs.map m).sum :=
   by
   have h₁ := dist_triangle x (root a) y
   have h₂ := dist_triangle (root a) (root b) y
-  have h₃ := p.metric_budget root m D hm hD hf
+  have h₃ := p.metric_budget root m D hf
   linarith only [h₁, h₂, h₃, hx, hy]
 
 end

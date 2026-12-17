@@ -89,7 +89,6 @@ mass of a physical fill hit. This controls restricted boundary seeds directly. -
 theorem torusOverlay_near_filled_site (hEll : 2 * ell + 1 ≤ N)
     (X : Finset (TorusSmallSpec N ell)) (U : TorusSmallSpec N ell) (hU : U ∈ X)
     (p : TorusSite N) (hp : torusSmallFill N ell hEll U p ≠ 0) (b : TypedTorusCheck N)
-    (_hb : b ∈ torusGasSupport N ell X)
     (hP :
       Relation.ReflTransGen (shortEdgeIn N (torusGasSupport N ell X)) (torusSmallRoot N ell U)
         b) :

@@ -114,7 +114,7 @@ deletion, fill-intersection and rooted activity bounds which must come from the 
 Gibbs construction. This is the probabilistic step, not that construction. -/
 theorem planar_fault_tail {Q Γ : Type*} [Fintype Q] [Fintype Γ]
     (μ : Q → ℝ) (hμ : ∀ q, 0 ≤ μ q) (occ : Q → Γ → Bool)
-    (act a mass : Γ → ℝ) (C B w : ℝ) (hw : 0 < w) (hB : 0 ≤ B) (_hC : 0 ≤ C)
+    (act a mass : Γ → ℝ) (C B w : ℝ) (hw : 0 < w) (hB : 0 ≤ B)
     (ha : ∀ γ, 0 ≤ a γ) (hact : ∀ γ, 0 ≤ act γ)
     (hcap : ∀ γ, a γ ≤ C * mass γ * Real.sqrt w)
     (hDelete : ∀ S : Finset Γ, jointOccupation μ occ S ≤ ∏ γ ∈ S, act γ)

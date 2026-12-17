@@ -90,7 +90,7 @@ theorem planar_gas_detector_contest {Γ Q : Type*} [Fintype Γ] [DecidableEq Γ]
     (hher : ∀ U V : Finset Γ, V ⊆ U → Allowed U → Allowed V) (act coverage objectMass : Γ → ℝ)
     (hact : ∀ γ, 0 ≤ act γ) (conditional : Finset Γ → Q → ℝ)
     (hcond : ∀ h q, 0 ≤ conditional h q) (hcondNorm : ∀ h, ∑ q, conditional h q = 1)
-    (E : Q → Prop) (good : Finset Γ → Prop) (α B C w : ℝ) (hB : 0 ≤ B) (hC : 0 ≤ C)
+    (E : Q → Prop) (good : Finset Γ → Prop) (α B C w : ℝ) (hB : 0 ≤ B) (_hC : 0 ≤ C)
     (hw : 0 < w) (ha : ∀ γ, 0 ≤ coverage γ)
     (hcap : ∀ γ, coverage γ ≤ C * objectMass γ * Real.sqrt w)
     (hRoot : ∑ γ, act γ * coverage γ * Real.exp (8 * C * B * objectMass γ) ≤ w / 8)
@@ -106,7 +106,7 @@ theorem planar_gas_detector_contest {Γ Q : Type*} [Fintype Γ] [DecidableEq Γ]
       (fun h => finiteEventMass_le_one_of_total _ (hcond h) (hcondNorm h) E) hGood
   have ht :=
     planar_fault_tail (gasMass Allowed act) (gasMass_nonneg Allowed h₀ act hact) gasOcc act
-      coverage objectMass C B w hw hB hC ha hact hcap (gas_delete Allowed h₀ hher act hact)
+      coverage objectMass C B w hw hB ha hact hcap (gas_delete Allowed h₀ hher act hact)
       hRoot
   have ha' :
     finiteEventMass (gasMass Allowed act) (fun h => ¬good h) ≤

@@ -152,7 +152,7 @@ theorem native_planar_thermal_fault_tail (N : ℕ) [NeZero N] (ell : ℕ) (hEll 
     native_planar_thermal_bounds N ell hEll E axis b hPlane u B hu hSmall
   have htail :=
     planar_fault_tail (gasMass (pairAllowed C) t) hprob gasOcc t a m 3 B E.card
-      (by exact_mod_cast hE.card_pos) hB (by norm_num) (fun U => Nat.cast_nonneg _) ht hcap
+      (by exact_mod_cast hE.card_pos) hB (fun U => Nat.cast_nonneg _) ht hcap
       (gas_delete _ (pairAllowed_empty C) (pairAllowed_hereditary C) t ht) hroots
   exact
     (finiteEventMass_mono_pred _ hprob

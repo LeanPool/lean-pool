@@ -87,7 +87,7 @@ theorem selectedHaarRisk_alignment (r : ℕ) (u : ℝ) (hu : 0 ≤ u) (hs : 6298
   exact tripleProduct_advantage T G D hT hG hD d' t'
 
 theorem selectedHaarRisk_half_upper (r : ℕ) (u : ℝ) (hu : 0 ≤ u) (hs : 629856 * u < 1) (δ : ℝ)
-    (_hδ₀ : 0 ≤ δ) (_hδ₁ : δ ≤ 1) : cubicSelectedHaarRisk (r + 1) u hu hs δ ≤ 1 / 2 :=
+    : cubicSelectedHaarRisk (r + 1) u hu hs δ ≤ 1 / 2 :=
   by
   let O := cubicPredictionPacket (r + 1)
   let : DecidableEq ↥O := Classical.decEq _
@@ -136,7 +136,7 @@ theorem cubicSelectedHaarRisk_weak (r : ℕ) (u : ℝ) (hu : 0 ≤ u) (hs : 6298
     selectedBestRule Subtype.val (cubicPacketCenter (r + 1)) (cubicPacketShell (r + 1)) u hu
       hs δ (cubicHaarMass O) (cubicHaarExtend O)
   have h := selectedHaarRisk_alignment r u hu hs δ d
-  refine ⟨sub_nonneg.mpr (selectedHaarRisk_half_upper r u hu hs δ hδ₀ hδ₁), ?_⟩
+  refine ⟨sub_nonneg.mpr (selectedHaarRisk_half_upper r u hu hs δ), ?_⟩
   change 1 / 2 - cubicHaarDecisionRisk (r + 1) u hu hs δ d ≤ _
   rw [h]
   refine div_le_div_of_nonneg_right ?_ (by norm_num : (0 : ℝ) ≤ 2)

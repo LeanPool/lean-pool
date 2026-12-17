@@ -76,7 +76,7 @@ internally. The bound has no factor for the size of the remote set. -/
 theorem gas_bridge_geometric_of_census (C : Γ → Γ → Prop) (m : Γ → ℕ) (hm : ∀ γ, 0 < m γ)
     (fill : Γ → V → Bit) (root : V) (remote : W → V) (u D : ℝ) (hu : 0 ≤ u) (hD : 0 ≤ D)
     (hsmall : D * (2 * u) < 1) (N : ℕ) (P : Finset (List Γ))
-    (hMass : ∀ xs ∈ P, N ≤ contourPathMass m xs) (hNodup : ∀ xs ∈ P, xs.Nodup)
+    (hMass : ∀ xs ∈ P, N ≤ contourPathMass m xs)
     (hCensus : ∀ k, ((P.filter (fun xs => contourPathMass m xs = k)).card : ℝ) ≤ D ^ k)
     (hCover :
       ∀ (p : Finset Γ × Finset Γ),
@@ -101,7 +101,7 @@ theorem gas_bridge_geometric_of_census (C : Γ → Γ → Prop) (m : Γ → ℕ)
       ?_
   calc
     _ ≤ ∑ xs ∈ P, (2 * u) ^ (contourPathMass m xs) :=
-      sum_le_sum fun xs hx => simple_path_gas_mass C m hm u hu xs (hNodup xs hx)
+      sum_le_sum fun xs _ => simple_path_gas_mass C m hm u hu xs.toFinset
     _ =
         ∑ k ∈ T,
           ∑ xs ∈ P.filter (fun xs => contourPathMass m xs = k),

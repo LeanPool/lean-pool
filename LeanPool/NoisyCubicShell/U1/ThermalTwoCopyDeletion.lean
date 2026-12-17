@@ -96,16 +96,15 @@ theorem gas_union_occupation (C : Γ → Γ → Prop) (act : Γ → ℝ) (ha : �
       exact h₁.trans_eq (by rw [mul_comm, prod_sdiff (mem_powerset.mp hT)])
     _ = _ := by simp [sum_const, nsmul_eq_mul, card_powerset, prod_mul_distrib, prod_const]
 
-/-- A genuinely simple occupied path pays at most u^path_mass times 2^length; for
-positive integer masses this is no more than (2u)^path_mass. -/
+/-- Any prescribed finite set of occupied species pays at most (2u) raised to its total mass. -/
 theorem simple_path_gas_mass (C : Γ → Γ → Prop) (m : Γ → ℕ) (hm : ∀ γ, 0 < m γ) (u : ℝ)
-    (hu : 0 ≤ u) (xs : List Γ) (_hxs : xs.Nodup) :
+    (hu : 0 ≤ u) (species : Finset Γ) :
     finiteEventMass (doubleMass (gasMass (pairAllowed C) (fun γ => u ^ m γ)))
-        (fun p => xs.toFinset ⊆ p.1 ∪ p.2) ≤
-      (2 * u) ^ (∑ γ ∈ xs.toFinset, m γ) :=
+        (fun p => species ⊆ p.1 ∪ p.2) ≤
+      (2 * u) ^ (∑ γ ∈ species, m γ) :=
   by
   refine
-    (gas_union_occupation C (fun γ => u ^ m γ) (fun _ => pow_nonneg hu _) xs.toFinset).trans
+    (gas_union_occupation C (fun γ => u ^ m γ) (fun _ => pow_nonneg hu _) species).trans
       ?_
   rw [← prod_pow_eq_pow_sum]
   apply prod_le_prod₀ (fun _ _ => by positivity)

@@ -85,7 +85,7 @@ here is uniform on its genuine scalar fiber and all high coordinates are indepen
 theorem liftSolutions_fraction_le_basis (A : I → Finset F) (v : I → V) (h : V)
     (b : Finset I) (hBasis : LinearIndependent F (fun i : ↥b => v i.val))
     (hA : ∀ i, (A i).Nonempty)
-    (P : ℝ) (_hP : 0 ≤ P) (hAtom : ∀ i ∈ b, (1:ℝ)/((A i).card:ℝ) ≤ P) :
+    (P : ℝ) (hAtom : ∀ i ∈ b, (1:ℝ)/((A i).card:ℝ) ≤ P) :
     ((liftSolutions A v h).card:ℝ)/(Fintype.card (LiftSpace A):ℝ) ≤ P^b.card := by
   classical
   let m : ℝ := ∏ i ∈ b, ((A i).card:ℝ)

@@ -92,7 +92,7 @@ theorem profileHighCount_le (p : T → L) (s : T → F) (v : I → V) (l : I →
     (S : Finset (I → T)) (hS : ∀ x ∈ S, (fun i => p (x i)) = l ∧ (∑ i, s (x i) • v i) = h)
     (hs : ∀ q : L, Set.InjOn s (↑(profileTicketFiber p q)))
     (hInhabited : (wordsOfProfile p l).Nonempty) (b : Finset I)
-    (hBasis : LinearIndependent F (fun i : ↥b => v i.val)) (P : ℝ) (hP : 0 ≤ P)
+    (hBasis : LinearIndependent F (fun i : ↥b => v i.val)) (P : ℝ) (_hP : 0 ≤ P)
     (hAtom : ∀ i ∈ b, (1 : ℝ) / ((profileTicketFiber p (l i)).card : ℝ) ≤ P) :
     (S.card : ℝ) ≤ P ^ b.card * ((wordsOfProfile p l).card : ℝ) := by
   classical
@@ -128,7 +128,7 @@ theorem profileHighCount_le (p : T → L) (s : T → F) (v : I → V) (l : I →
     by
     rw [hcast]
     exact_mod_cast card_pos.mpr hInhabited
-  have hb := (div_le_iff₀ hp).mp (liftSolutions_fraction_le_basis A v h b hBasis hA P hP hC)
+  have hb := (div_le_iff₀ hp).mp (liftSolutions_fraction_le_basis A v h b hBasis hA P hC)
   rw [hcast] at hb
   exact hct'.trans hb
 
