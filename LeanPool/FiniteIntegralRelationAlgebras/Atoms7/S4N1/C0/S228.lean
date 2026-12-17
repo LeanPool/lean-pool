@@ -10,6 +10,7 @@ module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S4N1.C0.Columns
 import LeanPool.FiniteIntegralRelationAlgebras.Cert.SegmentReplay
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -1286,6 +1287,12 @@ private noncomputable def ev8 : List ℕ :=
   98, 0, 94, 79, 79, 103, 86, 79, 79, 84, 84, 98, 86, 0, 86, 98, 98, 0, 94, 64, 86, 91, 86, 64, 64,
   0, 0, 91, 86, 91, 86]
 
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount8 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg8 ev8
+      0 574010112 = true) :=
+  P.decideSumEvESplit (middle := 290844096) 54 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount8 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg8 ev8 0 total = true } :=
   ⟨574010112, by decide +kernel⟩
@@ -1379,6 +1386,12 @@ private noncomputable def ev9 : List ℕ :=
   0, 64, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, 64, 91, 91, 64, 64, 84, 84, 91, 91, 91, 91, 0, 0, 0,
   0, 64, 64, 84, 84, 64, 64, 84, 84, 0, 0, 0, 0, 0, 0, 0, 0, 64, 64, 91, 91, 64, 64, 0, 0, 91, 91,
   91, 91]
+
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount9 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg9 ev9
+      0 255176400 = true) :=
+  P.decideSumEvESplit (middle := 140384064) 209 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount9 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg9 ev9 0 total = true } :=

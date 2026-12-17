@@ -1250,6 +1250,12 @@ private noncomputable def ev14 : List ℕ :=
   105, 105, 0, 0, 0, 0, 105, 105, 105, 105, 0, 0, 0, 0, 105, 105, 105, 105, 0, 0, 0, 0, 105, 105,
   105, 105]
 
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount14 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg14 ev14
+      0 588195552 = true) :=
+  P.decideSumEvESplit (middle := 218288352) 70 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount14 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg14 ev14 0 total = true } :=
   ⟨588195552, by decide +kernel⟩

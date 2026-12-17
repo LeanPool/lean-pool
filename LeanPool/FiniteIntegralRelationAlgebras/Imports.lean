@@ -1364,10 +1364,12 @@ public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Group
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.GroupParts
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Model
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Orbit
+public import LeanPool.FiniteIntegralRelationAlgebras.Cert.OrbitCheckpoints
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.PermutationReplay
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Popcount
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Prim
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Problem
+public import LeanPool.FiniteIntegralRelationAlgebras.Cert.ProfiledCheckpointSelection
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.SegmentColumns
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.SegmentReplay
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Side
