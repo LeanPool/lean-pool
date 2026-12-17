@@ -72,7 +72,8 @@ theorem codec_poly {D M k w n m b : ℕ} (hw : 0 < w) (span : w ≤ geom M D)
   rw [dims]
   simp only [codecPolynomial, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow,
     Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_ofNat, Polynomial.eval_one,
-    checkBudget, lookupBudget, fieldOpBudget, blockCost]
+    checkBudget, lookupBudget, fieldOpBudget, blockCost,
+    C200.Protected.ArrayCore.binaryPrimitivePrice, C200.Protected.ArrayCore.binaryInversePrice]
   dsimp only [L, Q, S] at nb ww LL sb hb
   gcongr
 
