@@ -6,6 +6,7 @@ Authors: Michael Stoll
 module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
+-- Lean Pool also streamlined proof elaboration in this file.
 
 public import LeanPool.HyperellipticCurves.Log.Cantor.ReduceCommutes
 public import LeanPool.HyperellipticCurves.Log.Fold.FtauFoldBasic
@@ -103,11 +104,7 @@ coordinates. -/
 theorem chartU_map_evalRingHom {z : Fin n → O} (hz : ∀ j, z j ∈ maximalIdeal O) :
     (chartU u n).map (MvPSeries.evalRingHom (MvPSeries.hasEval_of_mem hz))
       = u + ∑ j : Fin n, Polynomial.C (z j) * Polynomial.X ^ (j : ℕ) := by
-  rw [chartU, Polynomial.map_add, Polynomial.map_map, MvPSeries.evalRingHom_comp_C,
-    Polynomial.map_id, Polynomial.map_sum]
-  refine congrArg _ (Finset.sum_congr rfl fun j _ ↦ ?_)
-  rw [Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_C, Polynomial.map_X,
-    MvPSeries.evalRingHom_apply, MvPSeries.eval_X]
+  exact chartU_map_evalRingHom_eq z hz
 
 /-- The evaluated chart datum satisfies the Mumford divisibility over `O`. -/
 theorem chartU_map_evalRingHom_dvd {z : Fin n → O} (hz : ∀ j, z j ∈ maximalIdeal O) :
