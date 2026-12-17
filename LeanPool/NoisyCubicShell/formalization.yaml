@@ -1,0 +1,171 @@
+version: v0.4
+project:
+  name: Predicting a central spin from a noisy cubic shell
+  description: For the original cubic-shell spin experiment, the weak and strong prediction bounds give an
+    attained inverse-radius threshold for squared detector bias at sufficiently low activity. A decoder reads
+    the strictly open negative-y face in the strong regime. At fixed strict detector bias, the actual opposite
+    z-panel risk has a continuous two-adic profile, a singular empirical limit and an arithmetic characterization
+    of convergence to the thermal floor.
+  authors:
+  - Mark Gladden
+  - AbPh contributors
+  responsible_maintainers:
+  - Mark Gladden (VanGogh7777)
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math-ph
+  - math.PR
+  - math.IT
+  msc2020:
+  - 82B20
+  - 62C10
+  - 28C10
+sources:
+- type: paper
+  title: Predicting a central spin from a noisy cubic shell
+  authors:
+  - Mark Gladden
+  id: sha256:2016bb19334d9acd7994a0d1aade5055ea7ab0198ef5025d0b38d8d302b08577
+  location: Printed p. 2, Theorem 1(1)–(2), with Sections 6–7 for the thermal state and open-face decoder,
+    and printed pp. 11–12, A singular distribution of opposite-panel risks.
+  relationship: formalizes
+  note: The unchanged v1 PDF has SHA-256 2016bb19334d9acd7994a0d1aade5055ea7ab0198ef5025d0b38d8d302b08577.
+    The selected machine-checked coverage after the p. 13 disclosure is recorded in https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/NATIVE_COVERAGE_20261210.md.
+  url: https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/C202_noisy_cubic_shell_v1.pdf
+- type: paper
+  title: Almost mixing of all orders and CLT for some Z^d-actions on subgroups of F_p^{Z^d}
+  authors:
+  - Guy Cohen
+  - Jean-Pierre Conze
+  id: arxiv:1609.06484
+  url: https://arxiv.org/abs/1609.06484
+  location: Manuscript reference [1], Theorem 2.6.
+  relationship: background
+  note: Fixed-order relation estimates for algebraic shifts provide context for the selected all-order shell
+    bound.
+- type: paper
+  title: Fractal symmetric phases of matter
+  authors:
+  - Trithep Devakul
+  - Yizhi You
+  - F. J. Burnell
+  - Shivaji Sondhi
+  id: doi:10.21468/SciPostPhys.6.1.007
+  url: https://doi.org/10.21468/SciPostPhys.6.1.007
+  location: Manuscript reference [2].
+  relationship: background
+  note: Fractal symmetries motivate the underlying lattice interactions.
+- type: paper
+  title: Smoothing of Binary Codes, Uniform Distributions, and Applications
+  authors:
+  - Madhura Pathegama
+  - Alexander Barg
+  id: doi:10.3390/e25111515
+  url: https://doi.org/10.3390/e25111515
+  location: Manuscript reference [3].
+  relationship: background
+  note: Binary code smoothing explains the relation-counting perspective of the conditional weak regime.
+- type: paper
+  title: Loss network representation of Peierls contours
+  authors:
+  - Roberto Fernández
+  - Pablo A. Ferrari
+  - Nancy L. Garcia
+  id: arxiv:math/9806131
+  url: https://arxiv.org/abs/math/9806131
+  location: Manuscript reference [7], Section 6 thermal-state methods.
+  relationship: background
+  note: Loss-network methods motivate the finite compatible contour gas and its local thermal limit.
+- type: formalization
+  title: C202 v1 joint Palomar proof source
+  authors:
+  - Mark Gladden
+  - AbPh contributors
+  url: https://github.com/VanGogh7777/c202-lean/tree/c2e815f3429d40d5737dc614f6ca45284005a123
+  location: The seven declarations selected by comparator.json
+  relationship: adapts
+  note: The accepted C202 scientific definitions and theorem declarations are carried into one Lean Pool project.
+status:
+  scope: 'Theorem 1(1)–(2) with the actual finite periodic Gibbs cylinder law, weak and strong prediction
+    bounds along all ordinary radii, and the strictly open negative-y face. The two-panel claim uses the actual
+    opposite z-panels with one independent binary detector per distinct site, the same center and heat law,
+    fixed strict detector bias, normalized additive Haar on the two-adic integers, and weak convergence of
+    probability measures.
+
+    '
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: C202.selectedPhysicalLaw
+    file: LeanPool/NoisyCubicShell/C202PhysicalBinding.lean
+  - declaration: C202.weakPrediction
+    file: LeanPool/NoisyCubicShell/C202InverseRadius.lean
+  - declaration: C202.weakLimits
+    file: LeanPool/NoisyCubicShell/C202InverseRadius.lean
+  - declaration: C202.conditionalPatternIndependence
+    file: LeanPool/NoisyCubicShell/C202InverseRadius.lean
+  - declaration: C202.strongPrediction
+    file: LeanPool/NoisyCubicShell/C202InverseRadius.lean
+  - declaration: C202.inverseRadiusThreshold
+    file: LeanPool/NoisyCubicShell/C202InverseRadius.lean
+  - declaration: C202.oppositePanelProfileLaw
+    file: LeanPool/NoisyCubicShell/C202OppositePanelLaw.lean
+automation:
+  methods:
+  - method: agent
+    framework: Phaedrus, DOT, and OpenAI Codex in the AbPh research workflow
+    notes: 'Mark Gladden directed the research and selected the claims. Phaedrus assisted with the research
+      development and original finite proof sources. DOT and Codex contributed the native mathematical proofs,
+      their portable proof interfaces, and independent source comparison. The formalization was mostly written
+      with AI assistance.
+
+      '
+fidelity:
+  divergences: 'The selected low-activity hypotheses are explicit sufficient bounds. The strong regime uses
+    an explicit sufficient scale constant and the theorem on minimum squared bias retains its actual interval
+    and finite-radius attainment. The two-panel theorem combines the separate printed assertions into one
+    statement about the same continuous profile and its actual probability law. The empirical sequence indexes
+    sample sizes by N+1, so the first radius is 1. Upper box dimension uses the infimum of polynomial metric
+    covering exponents of the actual range.
+
+    '
+review:
+  status: agent-reviewed
+  notes: The exact joint scientific model and proof endpoints were independently checked against the immutable
+    public source and frozen v1 manuscript.
+alignment:
+  namespace: C202
+  statements:
+  - source: Sections 1 and 6, actual two-interaction Gibbs and contour heat cylinders
+    lean: C202.selectedPhysicalLaw
+    module: LeanPool.NoisyCubicShell.C202PhysicalBinding
+    status: proved
+  - source: Printed p. 2, Theorem 1(1), explicit weak-channel prediction bound
+    lean: C202.weakPrediction
+    module: LeanPool.NoisyCubicShell.C202InverseRadius
+    status: proved
+  - source: Printed p. 2, Theorem 1(1), chance risk and heat-retaining Pearson divergence limits
+    lean: C202.weakLimits
+    module: LeanPool.NoisyCubicShell.C202InverseRadius
+    status: proved
+  - source: Printed p. 2, Theorem 1(1), conditional Pearson divergence is independent of the heat pattern
+    lean: C202.conditionalPatternIndependence
+    module: LeanPool.NoisyCubicShell.C202InverseRadius
+    status: proved
+  - source: Printed p. 2, Theorem 1(2), and Section 7, thermal floor and the open-face decoder
+    lean: C202.strongPrediction
+    module: LeanPool.NoisyCubicShell.C202InverseRadius
+    status: proved
+  - source: Printed p. 2, Theorem 1(2), attained inverse-radius threshold for prescribed risk
+    lean: C202.inverseRadiusThreshold
+    module: LeanPool.NoisyCubicShell.C202InverseRadius
+    status: proved
+  - source: Printed pp. 11–12, A singular distribution of opposite-panel risks
+    lean: C202.oppositePanelProfileLaw
+    module: LeanPool.NoisyCubicShell.C202OppositePanelLaw
+    status: proved
