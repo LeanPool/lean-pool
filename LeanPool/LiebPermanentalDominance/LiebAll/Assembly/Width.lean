@@ -20,8 +20,8 @@ open scoped ComplexOrder
 
 variable {n r q : ℕ}
 
-theorem square_area (p : Nat.Partition n) (hh : (ofPartition p).colLen 0 = r+1)
-    (hrow : ∀ i < r+1, r+1 ≤ (ofPartition p).rowLen i) :
+theorem square_area (p : Nat.Partition n) (hh : (ofPartition p).colLen 0 = r + 1)
+    (hrow : ∀ i < r + 1, r + 1 ≤ (ofPartition p).rowLen i) :
     (ofPartition p).rowLen 0 + r*(r+1) ≤ n := by
   have he := YoungAux.card_eq_sum_rowLen (ofPartition p) hh.le
   rw [card_ofPartition,sum_range_succ',add_comm] at he
@@ -41,8 +41,8 @@ theorem square_area (p : Nat.Partition n) (hh : (ofPartition p).colLen 0 = r+1)
     (∀ r, 11 ≤ r → r ≤ 78 → late regions r = true)
 
 theorem narrow (hs : ValidSchedule) (p : Nat.Partition n)
-    (hh : (ofPartition p).colLen 0 = r+1) (hq : (ofPartition p).rowLen 0 = q)
-    (hr : 11 ≤ r) (hrow : ∀ i < r+1, r+1 ≤ (ofPartition p).rowLen i)
+    (hh : (ofPartition p).colLen 0 = r + 1) (hq : (ofPartition p).rowLen 0 = q)
+    (hr : 11 ≤ r) (hrow : ∀ i < r + 1, r + 1 ≤ (ofPartition p).rowLen i)
     (A : Matrix (Fin n) (Fin n) ℂ) (ha : A.PosSemidef)
     (hmax : ∀ ν : Nat.Partition n, (normImmanant ν A).re ≤ (normImmanant p A).re)
     (hmin : ∀ ν : Nat.Partition n, (normImmanant ν A).re = (normImmanant p A).re →

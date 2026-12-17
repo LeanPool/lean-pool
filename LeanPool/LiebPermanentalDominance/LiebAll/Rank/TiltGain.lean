@@ -43,7 +43,8 @@ theorem tiltGain_le {γ : YoungDiagram} {s k : ℕ} {t μ ν : ℚ} {T I : Finse
   apply le_trans _ (tilt_gain hw (by omega) (by omega) hv ht _ _ (tip_center hc hw hk) ?_)
   · rw [Rat.cast_le, ← hr]
     have he := tilt_cap_le (s := s) ht hm hn hT hi hb hj' hcard hk'
-    apply (mul_le_mul_of_nonneg_left he (div_nonneg (Nat.cast_nonneg (Nat.choose 14 k)) hK.le)).trans
+    apply (mul_le_mul_of_nonneg_left he (div_nonneg (Nat.cast_nonneg
+      (Nat.choose 14 k)) hK.le)).trans
     rw [← mul_assoc, div_mul_cancel₀ _ hK.ne', mul_assoc]
   intro K hK'
   obtain ⟨hks,hkc⟩ := mem_powersetCard.mp hK'

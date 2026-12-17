@@ -29,7 +29,7 @@ open Finset
         (Nat.choose 16 5 : ℚ)/M/125000
 
 theorem Covers.left {lo hi : ℕ} {T : Finset ℕ}
-    (h₁ : Covers (lo+1) hi T) (h₂ : Covers (lo+1) hi (insert lo T)) : Covers lo hi T := by
+    (h₁ : Covers (lo + 1) hi T) (h₂ : Covers (lo + 1) hi (insert lo T)) : Covers lo hi T := by
   intro S ht hs
   by_cases he : lo ∈ S \ T
   · apply h₂ S (insert_subset (mem_sdiff.mp he).1 ht)
@@ -44,7 +44,7 @@ theorem Covers.left {lo hi : ℕ} {T : Finset ℕ}
   exact mem_Icc.mpr (by omega)
 
 theorem Covers.right {lo hi : ℕ} {T : Finset ℕ}
-    (h₁ : Covers lo (hi-1) T) (h₂ : Covers lo (hi-1) (insert hi T)) : Covers lo hi T := by
+    (h₁ : Covers lo (hi - 1) T) (h₂ : Covers lo (hi - 1) (insert hi T)) : Covers lo hi T := by
   intro S ht hs
   by_cases he : hi ∈ S \ T
   · apply h₂ S (insert_subset (mem_sdiff.mp he).1 ht)
@@ -63,7 +63,8 @@ theorem Covers.leaf {lo hi : ℕ} {T : Finset ℕ} (c a b d e : ℚ)
     (hc : let K := regionCap 16 10 3 a b T (Icc lo hi)
           let M := regionCap 16 10 5 d e T (Icc lo hi)
           0 < c ∧ 0 < a ∧ 0 < b ∧ 0 < d ∧ 0 < e ∧ 0 < K ∧ 0 < M ∧
-            4/(27*c^2) ≤ (Nat.choose 16 3 : ℚ)/K/615 + (Nat.choose 16 5 : ℚ)/M/125000) :
+            4 / (27 * c ^ 2) ≤ (Nat.choose 16 3 : ℚ) / K / 615 +
+              (Nat.choose 16 5 : ℚ) / M / 125000) :
     Covers lo hi T :=
   fun _ ht hi' => ⟨lo, hi, T, c, a, b, d, e, ht, hi', hf, hc⟩
 

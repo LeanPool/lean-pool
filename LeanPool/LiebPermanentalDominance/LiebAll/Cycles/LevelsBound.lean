@@ -48,7 +48,7 @@ theorem Levels.anti (h : e.basic v i = true) (p : ℕ) : Antitone (e.value p) :=
 
 theorem Heights.low (hf : Heights v i f) (hD : 0 < v.D)
     (ht : e.testLow v i j = true)
-    (hlo : (↑(i*j:ℕ):ℚ) ≤ (∑ s ∈ range i, f s) * v.D) :
+    (hlo : (↑(i * j : ℕ) : ℚ) ≤ (∑ s ∈ range i, f s) * v.D) :
     ∀ a ≤ i, ∑ s ∈ range a, e.value (v.R+1) s ≤ ∑ s ∈ range a, f s := by
   simp only [Levels.testLow, Bool.and_eq_true, decide_eq_true_eq] at ht
   have hd := (Levels.basic_ok ht.1).1
@@ -75,7 +75,7 @@ theorem Heights.low (hf : Heights v i f) (hD : 0 < v.D)
 
 theorem Heights.high (hf : Heights v i f) (hD : 0 < v.D)
     (ht : e.testHigh v i j = true)
-    (hhi : (∑ s ∈ range i, f s) * v.D ≤ (↑(i*(j+1):ℕ):ℚ)) :
+    (hhi : (∑ s ∈ range i, f s) * v.D ≤ (↑(i * (j + 1) : ℕ) : ℚ)) :
     Below i f (e.value (v.R+1)) := by
   simp only [Levels.testHigh, Bool.and_eq_true, decide_eq_true_eq] at ht
   have hd := (Levels.basic_ok ht.1).1

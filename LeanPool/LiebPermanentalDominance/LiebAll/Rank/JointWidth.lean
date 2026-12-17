@@ -18,10 +18,10 @@ namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee Lieb.SWD Lieb.Durfee.HD7 Matrix
 
 theorem width_payment {s n r : ℕ} (γ : Nat.Partition s) (hr : 1 ≤ r)
-    (hrq : r < n+2) (hc : (YoungDiagram.ofPartition γ).colLen 0 ≤ r)
-    (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n+2)
-    (a : (Fin s → Fin (n+2)) → ℂ) (ha : centralProj (d := n+2) γ *ᵥ a = a)
-    (w : (Fin (n+2) → Fin (n+2)) → ℂ) (hp : IsSymProd w) :
+    (hrq : r < n + 2) (hc : (YoungDiagram.ofPartition γ).colLen 0 ≤ r)
+    (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n + 2)
+    (a : (Fin s → Fin (n + 2)) → ℂ) (ha : centralProj (d := n + 2) γ *ᵥ a = a)
+    (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) (hp : IsSymProd w) :
     ∀ i k : ℕ, 1 ≤ k → k < i → i ≤ (YoungDiagram.ofPartition γ).rowLen 0 →
       sectorMass γ a w (fun S => if S.card = i then widthGain (n+2) r S k else 0) ≤
         sectorMass γ a w (fun S => newtonCoeff (n+2) k S / up r k) := by

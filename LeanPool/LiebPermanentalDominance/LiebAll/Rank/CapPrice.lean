@@ -15,9 +15,9 @@ open Finset Lieb Lieb.Durfee
 
 theorem cap_pay {S J : Finset ℕ} {q r D : ℕ}
     (hr : 0 < r) (hrq : r ≤ q) (hq : 3 ≤ q) (hD : 0 < D)
-    (hs : S ⊆ Icc (q-r) (2*q-2)) (hj : J ⊆ S) (hc : J.card = 3) (hi : S.card = q)
-    (hcost : 60 * 32 * q^6 * up r q ≤ D * up (2*q) q)
-    (hcap : (27/256)*(60/59)^3 * cap q r (Icc (q-r) (2*q-2)) * D ≤ (q.choose 3 : ℚ)) :
+    (hs : S ⊆ Icc (q - r) (2 * q - 2)) (hj : J ⊆ S) (hc : J.card = 3) (hi : S.card = q)
+    (hcost : 60 * 32 * q ^ 6 * up r q ≤ D * up (2 * q) q)
+    (hcap : (27 / 256) * (60 / 59) ^ 3 * cap q r (Icc (q - r) (2 * q - 2)) * D ≤ (q.choose 3 : ℚ)) :
     third q (poly q S) / D ≤
       (∏ x ∈ S, (((r+q : ℕ) : ℚ) + x)) / up r q - (∏ x ∈ S, (x : ℚ)) / down q q +
       ((q.choose 3 : ℚ) * (∏ x ∈ J, ((2*q-2+1-x : ℕ) : ℚ)) *
@@ -50,8 +50,8 @@ theorem cap_pay {S J : Finset ℕ} {q r D : ℕ}
 theorem cap_price {q r D : ℕ} {γ : YoungDiagram}
     (hr : 0 < r) (hrq : r < q) (hq : 3 ≤ q) (hD : 0 < D) (he : Even q)
     (hcol : γ.colLen 0 ≤ r) (hrow : γ.rowLen 0 = q)
-    (hcost : 60 * 32 * q^6 * up r q ≤ D * up (2*q) q)
-    (hcap : (27/256)*(60/59)^3 * cap q r (Icc (q-r) (2*q-2)) * D ≤ (q.choose 3 : ℚ)) :
+    (hcost : 60 * 32 * q ^ 6 * up r q ≤ D * up (2 * q) q)
+    (hcap : (27 / 256) * (60 / 59) ^ 3 * cap q r (Icc (q - r) (2 * q - 2)) * D ≤ (q.choose 3 : ℚ)) :
     (newtonCoeff q 3 (fullStrip γ) : ℝ) / D ≤
       (mixedGap q r (fullStrip γ) : ℝ) + sharedSchmidtGain q 3 (fullStrip γ) / D := by
   let S := fullStrip γ

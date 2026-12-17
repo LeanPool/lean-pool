@@ -61,9 +61,10 @@ theorem gain_witness {q r k : ℕ} {γ : YoungDiagram}
 theorem quadratic_pay {q r k D E : ℕ} {μ ν c : ℚ} {γ : YoungDiagram}
     (hr : 0 < r) (hrq : r < q) (hk : k ≤ q) (hD : 0 < D) (he : Even q)
     (hcol : γ.colLen 0 ≤ r) (hrow : γ.rowLen 0 = q)
-    (hm : 0 < μ) (hn : 0 < ν) (hc : 0 < c) (he' : (1-c)*E = 1)
+    (hm : 0 < μ) (hn : 0 < ν) (hc : 0 < c) (he' : (1 - c) * E = 1)
     (ht : slots q r k D E = true)
-    (hcap : 4/(27*c^2) * quadraticCap q r k μ ν (Icc (q-r) (2*q-2)) * D ≤ (q.choose k : ℚ)) :
+    (hcap : 4 / (27 * c ^ 2) * quadraticCap q r k μ ν (Icc (q - r) (2 * q - 2)) * D ≤
+      (q.choose k : ℚ)) :
     (newtonCoeff q k (fullStrip γ) : ℝ) / D ≤
       (mixedGap q r (fullStrip γ) : ℝ) + sharedSchmidtGain q k (fullStrip γ) / D := by
   let S := fullStrip γ

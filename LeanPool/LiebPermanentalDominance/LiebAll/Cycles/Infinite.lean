@@ -28,7 +28,7 @@ theorem immanant_le_infinite {n h : ℕ} (p : Nat.Partition n)
     (hw : 1000 * (ofPartition p).rowLen 0 ≤ widthFactor n * h)
     {A : Matrix (Fin n) (Fin n) ℂ} (hdiag : ∀ i, A i i = 1)
     {H x : ℝ} (hH : 0 ≤ H) (hx : 0 ≤ x)
-    (hsigned : SignedHypothesis A H x (15/4) (matchCap n)) :
+    (hsigned : SignedHypothesis A H x (15 / 4) (matchCap n)) :
     (normImmanant p A).re ≤ exp (H + envelope n x) := by
   unfold widthFactor at hw
   by_cases h1100 : n ≤ 1100

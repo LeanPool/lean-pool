@@ -24,7 +24,7 @@ private theorem value {q r : ℕ} {γ : YoungDiagram} {S : Finset (ℕ × ℕ)}
 
 private theorem total_gain {q m a b : ℕ} {γ : YoungDiagram}
     (hrow : γ.rowLen 0 = q) (hcol : γ.colLen 0 < q) (hq : 3 ≤ q)
-    (hg : Tips (2*q-2) m a b ((fullStrip γ).image (shift q))) (u v : ℕ) :
+    (hg : Tips (2 * q - 2) m a b ((fullStrip γ).image (shift q))) (u v : ℕ) :
     (((reward q u v m a b : ℚ) / 2 * ratio q (fullStrip γ) : ℚ) : ℝ) ≤
       u * sharedSchmidtGain q 1 (fullStrip γ) + v * sharedSchmidtGain q 3 (fullStrip γ) := by
   have h₁ := gain_tip hrow hcol hq hg
@@ -39,7 +39,8 @@ theorem cubic_full_price {q r D u v : ℕ} {γ : YoungDiagram}
     0 ≤ mixedGap q r (fullStrip γ) ∨
       ((u : ℝ) * newtonCoeff q 1 (fullStrip γ) + (v : ℝ) * newtonCoeff q 3 (fullStrip γ)) / D ≤
         (mixedGap q r (fullStrip γ) : ℝ) +
-          (u * sharedSchmidtGain q 1 (fullStrip γ) + v * sharedSchmidtGain q 3 (fullStrip γ)) / D := by
+          (u * sharedSchmidtGain q 1 (fullStrip γ) + v *
+            sharedSchmidtGain q 3 (fullStrip γ)) / D := by
   let S := fullStrip γ
   let T := S.image (shift q)
   have hs := isLegalRemoval_fullStrip γ

@@ -71,7 +71,8 @@ theorem fourteen (γ : YoungDiagram) (hc : γ.colLen 0 ≤ 10) (hw : γ.rowLen 0
       linear_combination tilt_payment hc heq
     · have hne' : S ≠ fullStrip γ := by intro h'; rw [h', card_fullStrip, heq] at h; omega
       simp only [hne', ite_false, sub_zero]
-      have h₂ := Rat.cast_le (K := ℝ) |>.mpr (pair_proper_bound (by decide) pairProper_fourteen hc hw hs h)
+      have h₂ := Rat.cast_le (K := ℝ) |>.mpr (pair_proper_bound
+        (by decide) pairProper_fourteen hc hw hs h)
       push_cast at h₂
       linear_combination h₂
   refine ⟨[], by simp, fun S hs _ _ => ?_⟩

@@ -34,7 +34,8 @@ theorem height_drop_ten {n : ℕ} (p : Nat.Partition n)
   by_cases he : q ∈ [10,12,14,16,18,20,22]
   · apply firstRow_height_drop_of_productCerts p hh (by decide : 1 ≤ 9) hq
     intro γ hc hw
-    have hw' : γ.rowLen 0 ≤ q := hw.trans ((YoungDiagram.ofPartition p).rowLen_anti 0 1 (Nat.zero_le _))
+    have hw' : γ.rowLen 0 ≤ q := hw.trans ((YoungDiagram.ofPartition p).rowLen_anti 0 1
+      (Nat.zero_le _))
     change ∃ cert : ProductTypeCert q, ProductTypeCertValid q 9 γ cert
     clear_value q
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he

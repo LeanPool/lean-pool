@@ -32,8 +32,8 @@ The prices for all removals of a given size are paid simultaneously. -/
 variable {n r q : ℕ}
 
 theorem sector_of_cover (hpay : Paid) (p : Nat.Partition n)
-    (hh : (ofPartition p).colLen 0 = r+1) (hq : (ofPartition p).rowLen 0 = q)
-    (hr : 1 ≤ r) (hrow : ∀ i < r+1, r+1 ≤ (ofPartition p).rowLen i)
+    (hh : (ofPartition p).colLen 0 = r + 1) (hq : (ofPartition p).rowLen 0 = q)
+    (hr : 1 ≤ r) (hrow : ∀ i < r + 1, r + 1 ≤ (ofPartition p).rowLen i)
     (hcover : Cover n r q) :
     SectorBoundOver q r (stripTail (ofPartition p)) := by
   obtain ⟨hc,hw₀,hw,hcard⟩ :=
@@ -49,8 +49,8 @@ theorem sector_of_cover (hpay : Paid) (p : Nat.Partition n)
     (hpay γ hr hrq hγr hγw a ha w hp)
 
 theorem width_of_cover_of_paid (hpay : Paid) (p : Nat.Partition n)
-    (hh : (ofPartition p).colLen 0 = r+1) (hq : (ofPartition p).rowLen 0 = q)
-    (hr : 11 ≤ r) (hrow : ∀ i < r+1, r+1 ≤ (ofPartition p).rowLen i)
+    (hh : (ofPartition p).colLen 0 = r + 1) (hq : (ofPartition p).rowLen 0 = q)
+    (hr : 11 ≤ r) (hrow : ∀ i < r + 1, r + 1 ≤ (ofPartition p).rowLen i)
     (A : Matrix (Fin n) (Fin n) ℂ) (ha : A.PosSemidef)
     (hmax : ∀ ν : Nat.Partition n, (normImmanant ν A).re ≤ (normImmanant p A).re)
     (hmin : ∀ ν : Nat.Partition n, (normImmanant ν A).re = (normImmanant p A).re →

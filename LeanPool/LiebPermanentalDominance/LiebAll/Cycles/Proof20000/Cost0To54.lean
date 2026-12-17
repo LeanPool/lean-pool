@@ -5,8 +5,8 @@ Authors: Dmitriy Kunisky
 -/
 module
 
-public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Front20000
-public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.FrontTest
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Proof20000.Cost0To54.Indices0To27
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Proof20000.Cost0To54.Indices28To54
 
 /-! # Cost indices 0 through 54 for order 20000 -/
 
@@ -16,6 +16,7 @@ namespace LiebAll.Cycles.Mesh
 
 theorem check20000Cost0To54 :
     window (costCheck cell20000 targets20000 linear) 0 55 = true := by
-  decide +kernel
+  let test := costCheck cell20000 targets20000 linear
+  exact @window_append test 0 28 27 check20000Cost0To27 check20000Cost28To54
 
 end LiebAll.Cycles.Mesh

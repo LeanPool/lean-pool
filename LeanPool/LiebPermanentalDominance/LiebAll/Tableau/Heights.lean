@@ -19,7 +19,7 @@ variable {β γ : YoungDiagram} {S : Finset (ℕ × ℕ)} {r : ℕ}
     {e : ℕ → ℕ × ℕ} {d : ℕ → ℕ} {v : Prices}
 
 theorem ColumnData.heights (h : ColumnData β γ S r v.q e d) (hle : γ ≤ β)
-    (hrR : r ≤ v.R) (ha : β.card ≤ v.area) (he : β.card-r*(r+1) ≤ v.E) :
+    (hrR : r ≤ v.R) (ha : β.card ≤ v.area) (he : β.card - r * (r + 1) ≤ v.E) :
     Heights v S.card (fun s => (d s : ℚ)) := by
   have ht (s : ℕ) (hs : s < S.card) : d s ≤ v.q-S.card+v.R :=
     (h.upper s hs).trans (Nat.add_le_add_left hrR _)

@@ -24,7 +24,7 @@ theorem prod_two {α : Type*} [CommMonoid α] (f : ℕ → α) (hi : i < j) (hj 
     ← mul_prod_erase _ f (mem_erase.mpr ⟨hi.ne',mem_range.mpr hj⟩), mul_assoc]
 
 private theorem pair_le {a b d : ℚ} (ht : 0 ≤ t) (ha : 0 < a) (hb : 0 < b)
-    (hd : 0 ≤ d) (hs : b+d ≤ a-d) :
+    (hd : 0 ≤ d) (hs : b + d ≤ a - d) :
     a/(a+t) * (b/(b+t)) ≤ (a-d)/(a-d+t) * ((b+d)/(b+d+t)) := by
   have ha' := (add_pos_of_pos_of_nonneg hb hd).trans_le hs
   have hx : 0 ≤ a-b-d := by linarith only [hd,hs]

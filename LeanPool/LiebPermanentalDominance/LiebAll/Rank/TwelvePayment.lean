@@ -70,7 +70,8 @@ theorem payment_result (hplan : ∀ L ∈ remaining, ∃ P, verify L P) :
       unfold f
       rw [mass_add,mass_add,mass_scale,mass_scale,mass_scale]
       exact add_nonneg (add_nonneg (mul_nonneg (by positivity) (hnn 1 (by decide)))
-        (mul_nonneg (by positivity) (hnn 2 (by decide)))) (mul_nonneg (by positivity) (hnn 3 (by decide)))
+        (mul_nonneg (by positivity) (hnn 2 (by decide)))) (mul_nonneg (by positivity) (hnn 3
+          (by decide)))
     have hh : sectorMass γ a w f ≤ sectorMass γ a w (fun S => 16500 * mixedGap 12 10 S) := by
       apply hmon
       intro S hS

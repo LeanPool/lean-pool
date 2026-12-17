@@ -35,7 +35,8 @@ open Finset
         ((Nat.choose 14 3 : ℚ)/K/608 + (Nat.choose 14 5 : ℚ)/M/134000) * slope s S
 
 theorem TiltCovers.left {lo hi : ℕ} {T : Finset ℕ}
-    (h₁ : TiltCovers (lo+1) hi T) (h₂ : TiltCovers (lo+1) hi (insert lo T)) : TiltCovers lo hi T := by
+    (h₁ : TiltCovers (lo + 1) hi T) (h₂ : TiltCovers (lo + 1) hi
+      (insert lo T)) : TiltCovers lo hi T := by
   intro S ht hs
   by_cases he : lo ∈ S \ T
   · apply h₂ S (insert_subset (mem_sdiff.mp he).1 ht)
@@ -50,7 +51,8 @@ theorem TiltCovers.left {lo hi : ℕ} {T : Finset ℕ}
   exact mem_Icc.mpr (by omega)
 
 theorem TiltCovers.right {lo hi : ℕ} {T : Finset ℕ}
-    (h₁ : TiltCovers lo (hi-1) T) (h₂ : TiltCovers lo (hi-1) (insert hi T)) : TiltCovers lo hi T := by
+    (h₁ : TiltCovers lo (hi - 1) T) (h₂ : TiltCovers lo (hi - 1)
+      (insert hi T)) : TiltCovers lo hi T := by
   intro S ht hs
   by_cases he : hi ∈ S \ T
   · apply h₂ S (insert_subset (mem_sdiff.mp he).1 ht)
@@ -69,9 +71,9 @@ theorem TiltCovers.leaf {lo hi : ℕ} {T : Finset ℕ} (s : ℕ) (c t a b u d e 
     (hc : let I := Icc lo hi
           let K := tiltCap s 3 t a b T I
           let M := tiltCap s 5 u d e T I
-          let R := (Nat.choose 14 3 : ℚ)/K/608 + (Nat.choose 14 5 : ℚ)/M/134000
+          let R := (Nat.choose 14 3 : ℚ) / K / 608 + (Nat.choose 14 5 : ℚ) / M / 134000
           0 < c ∧ 0 < t ∧ 0 < a ∧ 0 < b ∧ 0 < u ∧ 0 < d ∧ 0 < e ∧ 0 < K ∧ 0 < M ∧
-          ((s = 1 ∧ 1/(4*c) ≤ R) ∨ (s = 2 ∧ 4/(27*c^2) ≤ R) ∨
+          ((s = 1 ∧ 1 / (4 * c) ≤ R) ∨ (s = 2 ∧ 4 / (27 * c ^ 2) ≤ R) ∨
             ((T ∪ I).card = 14 ∧ low14 (T ∪ I) - c * high14 (T ∪ I) ≤ R * slope s (T ∪ I)))) :
     TiltCovers lo hi T := by
   intro S ht hi' hs
@@ -187,19 +189,22 @@ private theorem tilt_15_21_9_10_11_12_23_13_22 : TiltCovers 15 21 {22, 13, 23, 1
     (1+1/172) (609196/1000000) (2546064/1000000)
     (by decide +kernel) (by decide +kernel)
 
-private theorem tilt_15_20_9_10_11_12_23_13_22_14 : TiltCovers 15 20 {14, 22, 13, 23, 12, 11, 10, 9} :=
+private theorem tilt_15_20_9_10_11_12_23_13_22_14 : TiltCovers 15 20 {14, 22, 13, 23, 12, 11, 10,
+    9} :=
   TiltCovers.leaf 2 (77589/100000)
     (1+1/163) (315135/1000000) (1214494/1000000)
     (1+1/181) (266289/1000000) (1195741/1000000)
     (by decide +kernel) (by decide +kernel)
 
-private theorem tilt_15_20_9_10_11_12_23_13_22_14_21 : TiltCovers 15 20 {21, 14, 22, 13, 23, 12, 11, 10, 9} :=
+private theorem tilt_15_20_9_10_11_12_23_13_22_14_21 : TiltCovers 15 20 {21, 14, 22, 13, 23, 12,
+    11, 10, 9} :=
   TiltCovers.leaf 2 (77752/100000)
     (1+1/152) (366525/1000000) (1267756/1000000)
     (1+1/172) (281744/1000000) (1176732/1000000)
     (by decide +kernel) (by decide +kernel)
 
-private theorem tilt_15_21_9_10_11_12_23_13_22_14 : TiltCovers 15 21 {14, 22, 13, 23, 12, 11, 10, 9} :=
+private theorem tilt_15_21_9_10_11_12_23_13_22_14 : TiltCovers 15 21 {14, 22, 13, 23, 12, 11, 10,
+    9} :=
   TiltCovers.right tilt_15_20_9_10_11_12_23_13_22_14 tilt_15_20_9_10_11_12_23_13_22_14_21
 
 private theorem tilt_14_21_9_10_11_12_23_13_22 : TiltCovers 14 21 {22, 13, 23, 12, 11, 10, 9} :=
@@ -241,7 +246,8 @@ private theorem tilt_15_21_9_10_11_24_12_13_22 : TiltCovers 15 21 {22, 13, 12, 2
     (1+1/172) (609196/1000000) (2546064/1000000)
     (by decide +kernel) (by decide +kernel)
 
-private theorem tilt_15_21_9_10_11_24_12_13_22_14 : TiltCovers 15 21 {14, 22, 13, 12, 24, 11, 10, 9} :=
+private theorem tilt_15_21_9_10_11_24_12_13_22_14 : TiltCovers 15 21 {14, 22, 13, 12, 24, 11, 10,
+    9} :=
   TiltCovers.leaf 2 (77733/100000)
     (1+1/163) (315135/1000000) (1214494/1000000)
     (1+1/172) (281744/1000000) (1176732/1000000)
@@ -268,7 +274,8 @@ private theorem tilt_15_21_9_10_11_24_12_23_13 : TiltCovers 15 21 {13, 23, 12, 2
     (1+1/172) (609196/1000000) (2546064/1000000)
     (by decide +kernel) (by decide +kernel)
 
-private theorem tilt_15_21_9_10_11_24_12_23_13_14 : TiltCovers 15 21 {14, 13, 23, 12, 24, 11, 10, 9} :=
+private theorem tilt_15_21_9_10_11_24_12_23_13_14 : TiltCovers 15 21 {14, 13, 23, 12, 24, 11, 10,
+    9} :=
   TiltCovers.leaf 2 (77883/100000)
     (1+1/163) (315135/1000000) (1214494/1000000)
     (1+1/172) (281744/1000000) (1176732/1000000)
@@ -277,7 +284,8 @@ private theorem tilt_15_21_9_10_11_24_12_23_13_14 : TiltCovers 15 21 {14, 13, 23
 private theorem tilt_14_21_9_10_11_24_12_23_13 : TiltCovers 14 21 {13, 23, 12, 24, 11, 10, 9} :=
   TiltCovers.left tilt_15_21_9_10_11_24_12_23_13 tilt_15_21_9_10_11_24_12_23_13_14
 
-private theorem tilt_14_21_9_10_11_24_12_23_13_22 : TiltCovers 14 21 {22, 13, 23, 12, 24, 11, 10, 9} :=
+private theorem tilt_14_21_9_10_11_24_12_23_13_22 : TiltCovers 14 21 {22, 13, 23, 12, 24, 11, 10,
+    9} :=
   TiltCovers.leaf 1 (78199/100000)
     (1+1/142) (927519/1000000) (2837619/1000000)
     (1+1/181) (624153/1000000) (2805688/1000000)

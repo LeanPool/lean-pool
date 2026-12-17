@@ -17,8 +17,8 @@ theorem cap_cert_exists {q r D : ℕ}
     (hr : r < q) (hr' : 0 < r) (hq : 3 < q) (hD : 0 < D) (he : Even q)
     (hp : properCheck q r 10 = true)
     (ht : cubicCheck q r D 0 1 = true)
-    (hcost : 60 * 32 * q^6 * up r q ≤ D * up (2*q) q)
-    (hcap : (27/256)*(60/59)^3 * cap q r (Icc (q-r) (2*q-2)) * D ≤ (q.choose 3 : ℚ))
+    (hcost : 60 * 32 * q ^ 6 * up r q ≤ D * up (2 * q) q)
+    (hcap : (27 / 256) * (60 / 59) ^ 3 * cap q r (Icc (q - r) (2 * q - 2)) * D ≤ (q.choose 3 : ℚ))
     (γ : YoungDiagram) (hc : γ.colLen 0 ≤ r) (hw : γ.rowLen 0 ≤ q) :
     ∃ cert : ProductTypeCert q, ProductTypeCertValid q r γ cert := by
   rcases hw.eq_or_lt with heq | hlt
@@ -36,8 +36,9 @@ theorem cap_cert_exists {q r D : ℕ}
       linear_combination hf'
     · have hne' : S ≠ fullStrip γ := by intro h'; rw [h', card_fullStrip, heq] at h; omega
       rw [ite_eq_right hne', sub_zero]
-      have h₁ := cubic_bound ht hr' hD (by rw [card_image_of_injOn (shift_inj hr hc hw hs)]; exact h)
-        (shift_bounds hr hc hw hs)
+      have hcard : (S.image (shift q)).card < q := by
+        rwa [card_image_of_injOn (shift_inj hr hc hw hs)]
+      have h₁ := cubic_bound ht hr' hD hcard (shift_bounds hr hc hw hs)
       rw [← mixedGap_shift hr hc hw hs, cost, card_image_of_injOn (shift_inj hr hc hw hs),
         Nat.cast_zero, Nat.cast_one, zero_mul, zero_add, one_mul,
         ← (get_prices hr hc hw hs hq.le (card_pos.mpr hne)).2] at h₁

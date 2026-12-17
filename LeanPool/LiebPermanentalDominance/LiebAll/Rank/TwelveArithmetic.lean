@@ -44,7 +44,8 @@ theorem coeffN_eq (T : List ℕ) (k : ℕ) (h : T.Nodup) :
   split
   · rename_i hk
     rw [Int.cast_mul, Int.cast_natCast, Int.cast_sub, Int.cast_natCast, apply_ite Int.cast,
-      Int.cast_natCast, Int.cast_zero, altern_eq, ← Nat.factorial_mul_descFactorial hk, Nat.cast_mul]
+      Int.cast_natCast, Int.cast_zero, altern_eq, ← Nat.factorial_mul_descFactorial hk,
+        Nat.cast_mul]
     simp only [valN,prodN_eq _ _ h, Nat.cast_mul, value]
     field_simp
   · simp
@@ -77,8 +78,9 @@ theorem properOK_sound (T : List ℕ) (P : Plan) (h : T.Nodup) (hi : T.length �
   have ha := up_pos (by decide : 0 < 10) T.length
   have hc := down_pos hi
   have hh := (Int.cast_le (R := ℚ)).mpr (of_decide_eq_true hp)
-  simp only [Int.cast_mul,Int.cast_natCast,Int.cast_sub,Int.cast_pow,Int.cast_neg,Int.cast_one,Int.cast_ofNat,
-    Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,paymentN_eq _ _ h hi hb, valN, prodN_eq _ _ h] at hh
+  simp only [Int.cast_mul, Int.cast_natCast, Int.cast_sub, Int.cast_pow, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat,
+    paymentN_eq _ _ h hi hb, valN, prodN_eq _ _ h] at hh
   rw [gap,List.toFinset_card_of_nodup h]
   unfold value
   field_simp

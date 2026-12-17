@@ -59,7 +59,8 @@ theorem adjust_eq (hc : γ.colLen 0 ≤ 10) (hw : γ.rowLen 0 ≤ 12)
     {S : Finset (ℕ × ℕ)} (hs : IsLegalRemoval γ S) :
     adjust (S.image (shift 12)) 1 = filteredCost 12 S := by
   have hi := shift_inj (by decide) hc hw hs
-  rw [adjust,ite_eq_right (by decide : (1 : ℕ) ≠ 0),card_image_of_injOn hi,prod_image hi,prod_image hi,
+  rw [adjust,ite_eq_right (by decide : (1 : ℕ) ≠ 0),card_image_of_injOn hi,prod_image
+    hi,prod_image hi,
     Nat.cast_prod,Nat.cast_prod,mul_div_assoc, ← prod_div_distrib,filteredCost]
   congr 1
   refine prod_congr rfl fun x hx => ?_

@@ -32,9 +32,9 @@ theorem quadratic_margin {L H c : ℚ} (hl : 0 ≤ L) (hh : 0 < H) (hc : 0 < c) 
 
 theorem quadratic_of_prod {S J : Finset ℕ} {q r : ℕ} {K : ℚ}
     (hj : J ⊆ S)
-    (h₃ : ((up r q : ℚ)^2 / (down q q : ℚ)^3) *
+    (h₃ : ((up r q : ℚ) ^ 2 / (down q q : ℚ) ^ 3) *
       (∏ x ∈ J, weightAt q r x) * (∏ x ∈ S \ J, weightRest q r x) ≤ K)
-    (hb : ∀ x ∈ S, x ≤ 2*q-2) :
+    (hb : ∀ x ∈ S, x ≤ 2 * q - 2) :
     let H := (∏ x ∈ S, (((r+q : ℕ) : ℚ) + x)) / up r q
     let L := (∏ x ∈ S, (x : ℚ)) / down q q
     L^3/H^2 ≤ K *
@@ -50,7 +50,8 @@ theorem quadratic_of_prod {S J : Finset ℕ} {q r : ℕ} {K : ℚ}
     omega
   refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_right h₃ hv)
   unfold weightRest
-  rw [prod_mul_distrib, mul_assoc _ (∏ x ∈ J, weightAt q r x), ← mul_assoc (∏ x ∈ J, weightAt q r x),
+  rw [prod_mul_distrib, mul_assoc _ (∏ x ∈ J, weightAt q r x), ← mul_assoc (∏ x ∈ J,
+    weightAt q r x),
     mul_comm (∏ x ∈ J, weightAt q r x), prod_sdiff hj]
   have hd := prod_sdiff (f := fun x => ((2*q-2+1-x : ℕ) : ℚ)) hj
   rw [prod_div_distrib]
@@ -68,7 +69,7 @@ theorem quadratic_of_prod {S J : Finset ℕ} {q r : ℕ} {K : ℚ}
 theorem quadratic_cap_le {S J I : Finset ℕ} {q r k : ℕ} {μ ν : ℚ}
     (hm : 0 < μ) (hn : 0 < ν)
     (hs : S ⊆ I) (hj : J ⊆ S) (hc : J.card = k) (hi : S.card = q)
-    (hb : ∀ x ∈ S, x ≤ 2*q-2) :
+    (hb : ∀ x ∈ S, x ≤ 2 * q - 2) :
     let H := (∏ x ∈ S, (((r+q : ℕ) : ℚ) + x)) / up r q
     let L := (∏ x ∈ S, (x : ℚ)) / down q q
     L^3/H^2 ≤ quadraticCap q r k μ ν I *

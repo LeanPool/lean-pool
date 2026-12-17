@@ -53,7 +53,7 @@ theorem Removal.refl_pos (h : Removal v S a f) (hS : IsLegalRemoval γ S)
 theorem Removal.refl_le (h : Removal v S a f)
     (hi : 0 < S.card) (hk : k ≤ S.card) (hD : 0 < v.D)
     (ht : e.testHigh v S.card j = true)
-    (hhi : (∑ s ∈ range S.card, f s) * v.D ≤ (↑(S.card*(j+1):ℕ):ℚ)) :
+    (hhi : (∑ s ∈ range S.card, f s) * v.D ≤ (↑(S.card * (j + 1) : ℕ) : ℚ)) :
     let c := reflectedCost e (v.R+1) S.card k
     reflCoeff S k v.q * c.2 ≤ c.1 := by
   have hb : e.basic v S.card = true := (Bool.and_eq_true_iff.mp ht).1
@@ -80,7 +80,7 @@ theorem Removal.gain_nonneg (h : Removal v S a f) (hS : IsLegalRemoval γ S)
 private theorem gain_cross {x a b c d s z l u w t y P : ℚ}
     (hx : 0 ≤ x) (ha : 0 ≤ a) (hc : 0 ≤ c) (hd : 0 < d)
     (hs : 0 ≤ s) (hz : 0 < z) (hl : 0 < l) (hu : 0 < u) (ht : 0 < t)
-    (hh : u*l*y ≤ w*P) :
+    (hh : u * l * y ≤ w * P) :
     a*b^2*c*s*y*x ≤ d*z*(w*P*t) * (x*a*b^2*c/d*s/z/(u*l*t)) := by
   have he := mul_le_mul_of_nonneg_left hh (show 0 ≤ x*a*b^2*c*s by positivity)
   field_simp
@@ -90,7 +90,7 @@ theorem Removal.gain (h : Removal v S a f) (hS : IsLegalRemoval γ S)
     (hr : 0 < r) (hrR : r ≤ v.R)
     (hi : 0 < S.card) (hk : k ≤ S.card) (hD : 0 < v.D)
     (ht : e.testHigh v S.card j = true)
-    (hhi : (∑ s ∈ range S.card, f s) * v.D ≤ (↑(S.card*(j+1):ℕ):ℚ)) :
+    (hhi : (∑ s ∈ range S.card, f s) * v.D ≤ (↑(S.card * (j + 1) : ℕ) : ℚ)) :
     ((gain v S.card k e).1:ℚ) * negVal v.q S ≤
       (gain v S.card k e).2 * widthGain v.q r S k := by
   have hR := h.hR

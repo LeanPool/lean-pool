@@ -48,7 +48,7 @@ theorem share_sum {q : ℕ} {γ : YoungDiagram} (hr : 10 < q)
 
 theorem almost_factor_nonneg {q : ℕ} {γ : YoungDiagram} {Y S : Finset (ℕ × ℕ)}
     (hc : γ.colLen 0 < q) (hw : γ.rowLen 0 = q)
-    (hk : Y.card = q-1) (hs : IsLegalRemoval γ S) : 0 ≤ markedContractionFactor q Y S := by
+    (hk : Y.card = q - 1) (hs : IsLegalRemoval γ S) : 0 ≤ markedContractionFactor q Y S := by
   unfold markedContractionFactor
   split
   · rename_i hy

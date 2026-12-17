@@ -77,7 +77,7 @@ theorem positivePart_anti (h : Heights v i f) (hR : v.R < v.q)
 
 private theorem reserve_cross {c d u x y z w : ℚ}
     (hc : 0 < c) (hd : 0 < d) (hu : 0 < u) (hz : 0 < z) (hw : 0 < w)
-    (h : x/z ≤ y/w) :
+    (h : x / z ≤ y / w) :
     c*d*w * (x/d) ≤ c*u*y * (z/u) := by
   rw [div_le_div_iff₀ hz hw] at h
   field_simp
@@ -86,7 +86,7 @@ private theorem reserve_cross {c d u x y z w : ℚ}
 theorem Removal.reserve {e : Levels} (h : Removal v S a f)
     (hr : 0 < r) (hrR : r ≤ v.R) (hD : 0 < v.D)
     (ht : e.testLow v S.card j = true)
-    (hlo : (↑(S.card*j:ℕ):ℚ) ≤ (∑ s ∈ range S.card, f s) * v.D) :
+    (hlo : (↑(S.card * j : ℕ) : ℚ) ≤ (∑ s ∈ range S.card, f s) * v.D) :
     ((raw v S.card e).1:ℚ)*negVal v.q S ≤
       (raw v S.card e).2*posVal v.q r S := by
   have hb : e.basic v S.card = true := (Bool.and_eq_true_iff.mp ht).1

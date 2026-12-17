@@ -27,7 +27,8 @@ theorem charge_nonneg {s : ℕ} {γ : Nat.Partition s}
     (P : Plan)
     (h : ∀ v ∈ P, 1 ≤ v.2.1 ∧ v.2.1 ≤ 5 ∧
       (v.1 = 0 ∨ v.1 = 1 ∧ 22 ∉ (fullStrip (YoungDiagram.ofPartition γ)).image (shift 12))) :
-    0 ≤ sectorMass γ a w (charge ((fullStrip (YoungDiagram.ofPartition γ)).image (shift 12)) P) := by
+    0 ≤ sectorMass γ a w (charge ((fullStrip (YoungDiagram.ofPartition γ)).image
+      (shift 12)) P) := by
   induction P with
   | nil => simp [sectorMass,charge]
   | cons v P ih =>
@@ -95,7 +96,8 @@ theorem verify_bound (hc : γ.colLen 0 ≤ 10) (hw : γ.rowLen 0 = 12)
     (by rw [hL]; exact image_subset_image (subset_fullStrip_of_isLegalRemoval hs))
     (by rw [hL]; exact closed_shift hc hw hs)
   have hy : Y.length = S.card := by
-    rw [← List.toFinset_card_of_nodup hnd,heq,card_image_of_injOn (shift_inj (by decide) hc hw.le hs)]
+    rw [← List.toFinset_card_of_nodup hnd,heq,card_image_of_injOn (shift_inj
+      (by decide) hc hw.le hs)]
   have hh := List.all_eq_true.mp hp Y hY
   simp only [Bool.or_eq_true,beq_iff_eq,hy,he,false_or] at hh
   rw [← heq]

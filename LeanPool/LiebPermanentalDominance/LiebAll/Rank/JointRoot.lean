@@ -16,7 +16,7 @@ namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee Lieb.SWD Lieb.Durfee.HD7 Matrix
 
 variable {s n k q : ℕ} {γ : Nat.Partition s}
-    {a : (Fin s → Fin (n+2)) → ℂ} {w : (Fin (n+2) → Fin (n+2)) → ℂ}
+    {a : (Fin s → Fin (n + 2)) → ℂ} {w : (Fin (n + 2) → Fin (n + 2)) → ℂ}
     {J S : Finset (ℕ × ℕ)}
 
 theorem below_width {α : YoungDiagram} (hS : IsLegalRemoval α S) :
@@ -74,7 +74,7 @@ private theorem root_eq (γ : YoungDiagram) (q k : ℕ) (hS : IsLegalRemoval γ 
     simp
 
 private theorem priced_term {m j b u v c : ℝ} (hm : 0 < m) (hj : 0 < j) (hc : 0 < c)
-    (h : b*v ≤ u*j*m) :
+    (h : b * v ≤ u * j * m) :
     (Real.sqrt m)⁻¹ ^ 2 * (b/c) * (v/j) ≤ u/c := by
   rw [inv_pow,Real.sq_sqrt hm.le]
   field_simp
@@ -82,7 +82,7 @@ private theorem priced_term {m j b u v c : ℝ} (hm : 0 < m) (hj : 0 < j) (hc : 
 
 private theorem joint_finish {c d m root P V : ℝ}
     (hc : 0 < c) (hd : 0 < d) (hm : 0 < m) (hp : 0 ≤ P)
-    (h : c^3/m ≤ root^2) (h' : (root/c)^2 * P ≤ d * (V/c)) :
+    (h : c ^ 3 / m ≤ root ^ 2) (h' : (root / c) ^ 2 * P ≤ d * (V / c)) :
     c^2 / m * P / d ≤ V := by
   have hh := le_trans (mul_le_mul_of_nonneg_right
     (div_le_div_of_nonneg_right h (sq_nonneg c)) hp) (by rw [← div_pow]; exact h' :
@@ -91,14 +91,15 @@ private theorem joint_finish {c d m root P V : ℝ}
   linarith only [hh]
 
 theorem joint_root
-    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n+2)
-    (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n+2)
-    (ha : centralProj (d := n+2) γ *ᵥ a = a) (hp : IsSymProd w)
+    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n + 2)
+    (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n + 2)
+    (ha : centralProj (d := n + 2) γ *ᵥ a = a) (hp : IsSymProd w)
     (hS : IsLegalRemoval (YoungDiagram.ofPartition γ) S) (hk : k ≤ S.card) :
     let α := YoungDiagram.ofPartition γ
     let Z := fullStrip α
     (S.card.choose k : ℝ)^2 / (reflCoeff S k (n+2:ℕ) : ℝ) * pool γ a w S /
-      (n+2).choose S.card ≤ ∑ J ∈ marks α S k, (sliceWeight (S \ J) (Z \ J) : ℝ) * pool γ a w J := by
+      (n+2).choose S.card ≤ ∑ J ∈ marks α S k, (sliceWeight (S \ J) (Z \ J) : ℝ) *
+        pool γ a w J := by
   intro α Z
   have hi := boxContent_injOn_of_isLegalRemoval hS
   have ht : ∀ x ∈ S, (boxContent x : ℚ) < (n+2:ℕ) :=

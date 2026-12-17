@@ -19,7 +19,7 @@ namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee
 
 private theorem exp_bound {p M t : ℝ} (hm : 0 ≤ M) (ht : 0 < t)
-    {a b : ℕ} (h : M * t^a / t^b ≤ p) :
+    {a b : ℕ} (h : M * t ^ a / t ^ b ≤ p) :
     Real.sqrt M * (1 + ((a : ℝ)-b) * Real.log t / 2) ≤ Real.sqrt p := by
   let x := ((a : ℝ)-b) * Real.log t / 2
   have he : Real.exp x ^ 2 = t^a / t^b := by
@@ -39,9 +39,9 @@ theorem tilt_gain {q k : ℕ} {γ : YoungDiagram}
     {M t : ℚ} (hm : 0 ≤ M) (ht : 0 < t)
     (a b : Finset (ℕ × ℕ) → ℕ)
     (hz : ∑ J ∈ (fullStrip γ).powersetCard k,
-      (sliceWeight J (fullStrip γ) : ℝ) * ((a J : ℝ)-b J) = 0)
+      (sliceWeight J (fullStrip γ) : ℝ) * ((a J : ℝ) - b J) = 0)
     (h : ∀ J ∈ (fullStrip γ).powersetCard k,
-      (M : ℝ) * (t : ℝ)^(a J) / (t : ℝ)^(b J) ≤ ∏ x ∈ J, ((q : ℝ) - boxContent x)) :
+      (M : ℝ) * (t : ℝ) ^ (a J) / (t : ℝ) ^ (b J) ≤ ∏ x ∈ J, ((q : ℝ) - boxContent x)) :
     ((q.choose k * M * ratio q (fullStrip γ) : ℚ) : ℝ) ≤
       sharedSchmidtGain q k (fullStrip γ) := by
   have hm' := Rat.cast_nonneg (K := ℝ) |>.mpr hm
@@ -95,7 +95,8 @@ private theorem tip_center_aux {γ : YoungDiagram} {m : ℕ}
   · rw [sum_mul, mul_sum, ← sum_sub_distrib]
     refine sum_congr rfl fun J hJ => ?_
     obtain ⟨hj,hcard⟩ := mem_powersetCard.mp hJ
-    rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, tipSum_eq hc hw hj, tipSum_eq hc hw (Subset.refl _),
+    rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, tipSum_eq hc hw hj,
+      tipSum_eq hc hw (Subset.refl _),
       hcard, card_fullStrip, hw]
     unfold C S
     push_cast

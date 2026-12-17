@@ -66,8 +66,8 @@ theorem fee_nonneg (hc : γ.colLen 0 < q) (hw : γ.rowLen 0 ≤ q)
     (Nat.cast_nonneg _)) (front_pos hc hw hs).le
 
 private theorem fee_price {P D I C A B U V E W M F G : ℚ}
-    (hi : 0 < I) (hc : 0 < C) (hd : D = I*C) (hu : 0 < U) (hv : 0 < V)
-    (he : 0 < E) (h : P * A / B * F / G ≤ W*M) (K : ℚ) :
+    (hi : 0 < I) (hc : 0 < C) (hd : D = I * C) (hu : 0 < U) (hv : 0 < V)
+    (he : 0 < E) (h : P * A / B * F / G ≤ W * M) (K : ℚ) :
     (U*V) * (P / D * I * K^2 * A / B * F / G / (U * E * V)) ≤
       (K^2 / E / C * W) * M := by
   rw [hd]

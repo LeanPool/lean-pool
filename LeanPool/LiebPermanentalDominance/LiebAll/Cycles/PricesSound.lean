@@ -39,7 +39,7 @@ theorem priceCheck_iff (v : Prices) : priceCheck v = true ↔
 private theorem bin_sound (h : Removal v S a f) (hS : IsLegalRemoval γ S)
     (hr : 0 < r) (hrR : r ≤ v.R)
     (hi : 0 < S.card) (hD : 0 < v.D)
-    (hj : (↑(S.card*j:ℕ):ℚ) ≤ (∑ s ∈ range S.card, f s) * v.D)
+    (hj : (↑(S.card * j : ℕ) : ℚ) ≤ (∑ s ∈ range S.card, f s) * v.D)
     (hc : bins v S.card j m = true) :
     ∃ b : ℕ × ℕ, ∃ e : Levels, (b.1:ℚ) * negVal v.q S ≤ b.2 * posVal v.q r S ∧
       (units > charge v v.reserve b → ∀ k ∈ Ico 1 S.card,
@@ -63,9 +63,9 @@ private theorem bin_sound (h : Removal v S a f) (hS : IsLegalRemoval γ S)
     · exact ⟨_,_,hb,fun _ _ hk => h.gain hS hr hrR hi (mem_Ico.mp hk).2.le hD ht hh,hu⟩
     exact ih hh hc
 
-theorem prices_sound (hβ : β.colLen 0 = r) (htail : r+1 ≤ β.rowLen (r-1))
+theorem prices_sound (hβ : β.colLen 0 = r) (htail : r + 1 ≤ β.rowLen (r - 1))
     (hle : γ ≤ β) (hrow : β.rowLen 0 ≤ v.q)
-    (hr : 1 ≤ r) (hrR : r ≤ v.R) (ha : β.card ≤ v.area) (he : β.card-r*(r+1) ≤ v.E)
+    (hr : 1 ≤ r) (hrR : r ≤ v.R) (ha : β.card ≤ v.area) (he : β.card - r * (r + 1) ≤ v.E)
     (hc : priceCheck v = true) : WidthCertificate γ v.q r := by
   obtain ⟨hb,hc⟩ := (priceCheck_iff v).mp hc
   obtain ⟨A,p,hA,hA',hp,hp',halloc⟩ := allocation hb

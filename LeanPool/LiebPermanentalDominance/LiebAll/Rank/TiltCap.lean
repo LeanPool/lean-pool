@@ -71,7 +71,8 @@ theorem tilt_cap_le {s k : ℕ} {t μ ν : ℚ} {T I S J : Finset ℕ}
   rw [prod_div_distrib, prod_mul_distrib, prod_mul_distrib, prod_pow, prod_pow,
     scale_prod, prod_div_distrib, pow_add t]
   have hd := prod_sdiff (f := fun x => ((27-x : ℕ) : ℚ)) hj
-  rw [mul_assoc, mul_assoc, mul_assoc _ (∏ x ∈ S \ J, ((27-x : ℕ) : ℚ)), show (∏ x ∈ S \ J, ((27-x : ℕ) : ℚ)) *
+  rw [mul_assoc, mul_assoc, mul_assoc _ (∏ x ∈ S \ J, ((27-x : ℕ) : ℚ)), show (∏ x ∈ S \ J,
+    ((27-x : ℕ) : ℚ)) *
       ((∏ x ∈ J, ((27-x : ℕ) : ℚ)) * t^(k * tipSum S) /
       (t^(14 * tipSum J) * t^(phase k)) *
       ((∏ x ∈ S, ((x : ℚ)+1)) / (∏ x ∈ S, ((27-x : ℕ) : ℚ)))) =

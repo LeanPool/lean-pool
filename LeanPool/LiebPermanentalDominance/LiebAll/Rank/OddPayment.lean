@@ -16,7 +16,7 @@ namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee Lieb.SWD Lieb.Durfee.HD7 Matrix
 
 variable {s n : ℕ} {γ : Nat.Partition s}
-    {a : (Fin s → Fin (n+2)) → ℂ} {w : (Fin (n+2) → Fin (n+2)) → ℂ}
+    {a : (Fin s → Fin (n + 2)) → ℂ} {w : (Fin (n + 2) → Fin (n + 2)) → ℂ}
 
 theorem mass_scale (f : Finset (ℕ × ℕ) → ℚ) (c : ℚ) :
     sectorMass γ a w (fun S => c * f S) = c * sectorMass γ a w f := by
@@ -25,10 +25,10 @@ theorem mass_scale (f : Finset (ℕ × ℕ) → ℚ) (c : ℚ) :
   exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => mul_left_comm _ _ _
 
 private theorem pay_one
-    (hq : n+2 = 11 ∨ n+2 = 13)
+    (hq : n + 2 = 11 ∨ n + 2 = 13)
     (hc : (YoungDiagram.ofPartition γ).colLen 0 ≤ 10)
-    (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n+2)
-    (ha : centralProj (d := n+2) γ *ᵥ a = a) (hw' : IsSymT w)
+    (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n + 2)
+    (ha : centralProj (d := n + 2) γ *ᵥ a = a) (hw' : IsSymT w)
     (u : ℕ × ℕ) (hu : u ∈ fullStrip (YoungDiagram.ofPartition γ)) :
     let Z := fullStrip (YoungDiagram.ofPartition γ)
     let Y := Z.erase u
@@ -53,9 +53,12 @@ private theorem pay_one
       exact hpay
     rw [mass_scale]
     exact stripGain_le γ hr heq a ha w hw' hX h.1 hcard hxy hp
-  refine ⟨fun _ => 0, fun _ _ => le_rfl, fun hy => by rw [mul_zero]; exact le_of_not_gt (fun h' => h ⟨hy,h'⟩), ?_⟩
-  simpa only [sectorMass, Rat.cast_zero, mul_zero, sum_const_zero] using
-    mass_one_nonneg hr hw ha hw'
+  refine ⟨fun _ => 0, fun _ _ => le_rfl, ?_, ?_⟩
+  · intro hy
+    rw [mul_zero]
+    exact le_of_not_gt (fun h' => h ⟨hy, h'⟩)
+  · simpa only [sectorMass, Rat.cast_zero, mul_zero, sum_const_zero] using
+      mass_one_nonneg hr hw ha hw'
 
 theorem odd_sector_bound {q : ℕ} (hq : q = 11 ∨ q = 13) : SectorBound q 10 q := by
   classical
@@ -97,7 +100,8 @@ theorem odd_sector_bound {q : ℕ} (hq : q = 11 ∨ q = 13) : SectorBound q 10 q
   have htotal : ∑ u ∈ Z.attach, (v u : ℝ) * sectorMass γ a w (f u) ≤
       sectorMass γ a w (newtonCoeff (n+2) 1) := by
     apply (sum_le_sum (fun u (_ : u ∈ Z.attach) =>
-      mul_le_mul_of_nonneg_left (hle u) (Rat.cast_nonneg.mpr (share_nonneg _) : 0 ≤ (v u : ℝ)))).trans
+      mul_le_mul_of_nonneg_left (hle u) (Rat.cast_nonneg.mpr (share_nonneg _) : 0 ≤
+        (v u : ℝ)))).trans
     rw [← sum_mul, ← Rat.cast_sum]
     exact mul_le_of_le_one_left (mass_one_nonneg hcol hw ha hs) (by exact_mod_cast hsum)
   change 0 ≤ sectorMass γ a w (mixedGap (n+2) 10)

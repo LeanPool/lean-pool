@@ -13,7 +13,7 @@ namespace LiebAll.Rank.Twelve
 open Finset Lieb Lieb.Durfee
 
 theorem choices_cover (L : List ℕ) (T : Finset ℕ) (hn : L.Nodup)
-    (hs : T ⊆ L.toFinset) (hc : ∀ x ∈ T, x+1 ∈ L.toFinset → x+1 ∈ T) :
+    (hs : T ⊆ L.toFinset) (hc : ∀ x ∈ T, x + 1 ∈ L.toFinset → x + 1 ∈ T) :
     ∃ Y ∈ choices L, Y.Nodup ∧ Y.toFinset = T := by
   induction L generalizing T with
   | nil =>

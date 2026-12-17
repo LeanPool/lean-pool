@@ -82,7 +82,7 @@ theorem raw_eq (h : e.basic v i = true) (hR : v.R < v.q) (hi : i ≤ v.q) :
 
 theorem Heights.ratio_le (hf : Heights v i f) (hR : v.R < v.q)
     {j : ℕ} (hD : 0 < v.D) (ht : e.testLow v i j = true)
-    (hlo : (↑(i*j:ℕ):ℚ) ≤ (∑ s ∈ range i, f s) * v.D) :
+    (hlo : (↑(i * j : ℕ) : ℚ) ≤ (∑ s ∈ range i, f s) * v.D) :
     let u := e.value (v.R+1)
     (∏ s ∈ range i, shifted v.q i f s / (shifted v.q i f s + ↑(v.R+v.q:ℕ))) ≤
       ∏ s ∈ range i, shifted v.q i u s / (shifted v.q i u s + ↑(v.R+v.q:ℕ)) := by

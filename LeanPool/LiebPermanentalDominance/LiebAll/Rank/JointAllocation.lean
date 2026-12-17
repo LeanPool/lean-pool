@@ -40,7 +40,8 @@ theorem allocation_total (hc : Set.InjOn boxContent Z)
       _ = T := sdiff_union_of_subset (mem_filter.mp hT).2
   have h := sum_le_sum_of_subset_of_nonneg (f := fun X => (sliceWeight X (Z \ J) : ℝ)) hs
     (fun _ h _ => slice_nonneg hu (mem_powersetCard.mp h).1)
-  have hsum := congrArg (fun x : ℚ => (x : ℝ)) (sum_sliceWeight_powersetCard hu (by omega : i-k ≤ (Z \ J).card))
+  have hsum := congrArg (fun x : ℚ => (x : ℝ)) (sum_sliceWeight_powersetCard hu (by omega : i-k ≤
+    (Z \ J).card))
   simp only [Rat.cast_sum,Rat.cast_natCast] at hsum
   rw [sum_image hinj,hsum,hd] at h
   refine h.trans ?_

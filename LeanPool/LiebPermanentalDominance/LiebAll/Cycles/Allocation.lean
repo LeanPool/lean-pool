@@ -32,11 +32,11 @@ private theorem spent (l : Entries) (q k : ℕ) :
     · simp [he]
 
 private theorem charge_bound {v : Prices} {b : ℕ × ℕ} {x y : ℚ}
-    (w : ℕ) (hx : 0 ≤ x) (hy : 0 ≤ y) (h : (b.1:ℚ)*x ≤ b.2*y) :
+    (w : ℕ) (hx : 0 ≤ x) (hy : 0 ≤ y) (h : (b.1 : ℚ) * x ≤ b.2 * y) :
     (charge v w b : ℚ) * x * v.scale ≤ (units:ℚ) * (w*y) := by
   rcases b.2.eq_zero_or_pos with hz|hp
-  · simp [charge,hz]
-    positivity
+  · have hnonneg : (0 : ℚ) ≤ units * (w * y) := by positivity
+    simpa only [charge, hz, mul_zero, Nat.div_zero, Nat.cast_zero, zero_mul] using hnonneg
   have hh : (charge v w b : ℚ) * (v.scale * (b.2:ℚ)) ≤ units * (w:ℚ) * b.1 := by
     exact_mod_cast Nat.div_mul_le_self (units*w*b.1) (v.scale*b.2)
   apply le_of_mul_le_mul_right _ (Nat.cast_pos (α := ℚ) |>.mpr hp)
@@ -46,7 +46,7 @@ private theorem charge_bound {v : Prices} {b : ℕ × ℕ} {x y : ℚ}
 private theorem extra_bound {v : Prices} {i : ℕ} {e : Levels} {f : ℕ → ℚ} {x : ℚ}
     (l : Entries) (hl : ∀ z ∈ l, 1 ≤ z.2.1 ∧ z.2.1 < z.1 ∧ z.1 ≤ v.q)
     (hx : 0 ≤ x) (hf : ∀ k ∈ Ico 1 i, 0 ≤ f k)
-    (hg : ∀ k ∈ Ico 1 i, ((gain v i k e).1:ℚ)*x ≤ (gain v i k e).2*f k) :
+    (hg : ∀ k ∈ Ico 1 i, ((gain v i k e).1 : ℚ) * x ≤ (gain v i k e).2 * f k) :
     (extra v i e l : ℚ) * x * v.scale ≤
       (units:ℚ) * ∑ k ∈ Ico 1 i, (paid l i k:ℚ) * f k := by
   induction l with
