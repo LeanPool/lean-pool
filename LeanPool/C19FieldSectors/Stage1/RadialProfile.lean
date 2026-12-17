@@ -251,7 +251,9 @@ theorem fixed_bath_body :
     unfold V37CycleClockLoad.clock V37CycleClockLoad.y
     rw [c]
     have z : density (c3ScaleReal (r i) haloDirection)=r i^2 := by
-      simp [density,haloDirection,c3ScaleReal,basis,Fin.sum_univ_three,Complex.normSq_apply]; ring
+      simp [density,haloDirection,LeanDirac.c3ScaleReal,basis,Fin.sum_univ_three,
+        Complex.normSq_apply]
+      ring
     rw [z,Real.sqrt_sq (by linarith [(bound i).1])]; rfl
   · intro i hi
     apply lt_of_le_of_ne (bound i).2

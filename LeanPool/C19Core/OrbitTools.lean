@@ -32,7 +32,7 @@ def c3Inner (u v : C3) : ℂ :=
 
 theorem c3_real_pair_eq_inner_re (u v : C3) :
     c3RealPair u v = (c3Inner u v).re := by
-  simp [c3RealPair, c3Inner]
+  simp [LeanDirac.c3RealPair, c3Inner]
 
 theorem c3_inner_self (u : C3) :
     c3Inner u u = (density u : ℂ) := by
@@ -75,7 +75,7 @@ def haloDirection : C3 := basis 2
 
 @[simp] theorem c3_real_pair_zero_left (u : C3) :
     c3RealPair c3Zero u = 0 := by
-  simp [c3RealPair, c3Zero]
+  simp [LeanDirac.c3RealPair, LeanDirac.c3Zero]
 
 end
 end Stage1Native
@@ -217,7 +217,7 @@ theorem trial_bond_direction (c p c' p' w : C3) (a : ℝ) :
   rw [hw]
   congr 2
   funext k
-  simp [difference, c3QuadraticLine, c3Add, c3ScaleReal]
+  simp [difference, LeanDirac.c3QuadraticLine, LeanDirac.c3Add, LeanDirac.c3ScaleReal]
   ring
 
 open Stage1Native.V2 (clockAmplitude centeredPhaseRateSq clock_norm)
@@ -276,7 +276,7 @@ theorem clock_acceleration_scaled (x dt k : ℝ) (ray : C3)
     (fun j => f (n+2) j-2*f (n+1) j+f n j) = c3ScaleReal (-(dt^2*k)) (f (n+1)) := by
   have h := clock_recurrence x dt k n hk
   funext j
-  simp only [c3ScaleComplex,c3ScaleReal]
+  simp only [c3ScaleComplex,LeanDirac.c3ScaleReal]
   rw [h]
   push_cast
   ring
@@ -401,7 +401,7 @@ theorem chi_spatial_incident_hasDerivAt (g : C19Lattice Site) (c : Site → C3) 
       (chiSpatialIncidentVariation g c i v) 0 := by
   have line (u w : C3) (t : ℝ) : difference u (c3Line w v t) = c3Line (difference u w) v t := by
     funext k
-    simp [difference, c3Line, c3Add, c3ScaleReal]
+    simp [difference, LeanDirac.c3Line, LeanDirac.c3Add, LeanDirac.c3ScaleReal]
     ring
   unfold chiSpatialIncidentEnergy chiSpatialIncidentVariation
   rw [Finset.mul_sum]
@@ -455,7 +455,7 @@ theorem spring_empty_force_pair (c : CubicSite → C3) (i : CubicSite) (v : C3) 
       2*c3RealPair (fun k => scalarC19Laplacian infiniteGeometry (fun j => c j k) i) v := by
   unfold chiSpatialIncidentVariation
   congr 1
-  simp only [c3RealPair, difference, scalarC19Laplacian, Finset.sum_mul, Complex.re_sum]
+  simp only [LeanDirac.c3RealPair, difference, scalarC19Laplacian, Finset.sum_mul, Complex.re_sum]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro t _
@@ -483,7 +483,8 @@ theorem v37_site_slope (R : ℝ) (s : State CubicSite) (i : CubicSite) (u v : C3
     (chi_spatial_incident_hasDerivAt infiniteGeometry s.chi i v)).fun_add
       (((density_line_hasDerivAt p u).pow 2).div_const 4)
   apply h.congr_deriv
-  have hl (a b : C3) : c3Line a b 0 = a := by funext k; simp [c3Line,c3Add,c3ScaleReal]
+  have hl (a b : C3) : c3Line a b 0 = a := by
+    simp [LeanDirac.c3Line]
   simp only [hl,Nat.cast_ofNat,Nat.reduceSub,pow_one]
   have hb' : (∑ n, c19Weight n/R^2*(2*c3RealPair
       (difference (W (infiniteGeometry.neighbor i n)) (W i)) D)) =
@@ -599,13 +600,14 @@ theorem flat_rotating_site_iff (R h K : ℝ) (hh : h ≠ 0) (f ρ : CubicSite �
   have ps (i) : density (s.psi i)=ρ i := (density_aligned_complex_scale _ _ unit).trans
     (infinite_clock_density _ _ _ _ (occ i) (hp i))
   have eqc (i) : s.chi i=c3ScaleReal (f i) ray := by
-    funext k; dsimp [s,q,rotatingLayers,ray,c3ScaleReal,c3ScaleComplex]; ring
+    funext k; dsimp [s,q,rotatingLayers,ray,LeanDirac.c3ScaleReal,c3ScaleComplex]; ring
   have cs (i) : density (s.chi i)=f i^2 := by
     rw [eqc]; change density (c3ScaleComplex (f i:ℂ) ray)=_
     rw [density_aligned_complex_scale _ _ ur, Complex.normSq_ofReal,sq]
   have wedgeZero (i) : wedge (s.chi i) (s.psi i)=c3Zero := by
-    funext k; fin_cases k <;> simp [s,q,rotatingLayers,c3ScaleComplex,c3ScaleReal,haloDirection,
-      basis,wedge,c3Zero]
+    funext k
+    fin_cases k <;> simp [s,q,rotatingLayers,c3ScaleComplex,LeanDirac.c3ScaleReal,
+      haloDirection,basis,wedge,LeanDirac.c3Zero]
   have residual (i : CubicSite) (p c : C3) :
       ∃ a, HasDerivAt (fun t => incident R s i (c3Line (s.psi i) p t)
         (c3Line (s.chi i) c t)) a 0 ∧
@@ -621,7 +623,7 @@ theorem flat_rotating_site_iff (R h K : ℝ) (hh : h ≠ 0) (f ρ : CubicSite �
       intro n _
       have eq : difference (s.chi (infiniteGeometry.neighbor i n)) (s.chi i) =
           c3ScaleReal (f i-f (infiniteGeometry.neighbor i n)) ray := by
-        rw [eqc,eqc]; funext k; dsimp [difference,c3ScaleReal]; push_cast; ring
+        rw [eqc,eqc]; funext k; dsimp [difference,LeanDirac.c3ScaleReal]; push_cast; ring
       rw [eq,c3_real_pair_scale_left]; ring
     have hd := v37_site_slope R s i p c
     dsimp only at hd
@@ -631,7 +633,8 @@ theorem flat_rotating_site_iff (R h K : ℝ) (hh : h ≠ 0) (f ρ : CubicSite �
       c3_real_pair_zero_left _
     rw [z,ps,cs,spring] at hd
     have well := (((density_line_hasDerivAt (s.chi i) c).sub_const (R^2)).pow 6).div_const (4*R^8)
-    have line : c3Line (s.chi i) c 0 = s.chi i := by funext k; simp [c3Line,c3Add,c3ScaleReal]
+    have line : c3Line (s.chi i) c 0 = s.chi i := by
+      simp [LeanDirac.c3Line]
     refine ⟨_,hd.fun_add well,?_⟩
     have ap := clock_acceleration_scaled (ρ i) h (f i ^ 2 + ρ i) haloDirection (hp i) m
     have ac := clock_acceleration_scaled 1 h K (c3ScaleReal (f i) haloDirection) hk m
@@ -679,8 +682,9 @@ theorem orbit_readings {h : ℝ} (hh : h ≠ 0) (r ρ : Site → ℝ) (occ : ∀
     funext j; simp [q,rotatingLayers,V2.clockAmplitude,phase,c3ScaleComplex]
   refine ⟨(density_aligned_complex_scale _ _ unit).trans (infinite_clock_density _ _ _ _ (occ i)
     (hp i)),fixed n,?_,?_⟩
-  · funext k; fin_cases k <;> simp [q,rotatingLayers,c3ScaleComplex,c3ScaleReal,haloDirection,
-      basis,wedge,c3Zero]
+  · funext k
+    fin_cases k <;> simp [q,rotatingLayers,c3ScaleComplex,LeanDirac.c3ScaleReal,
+      haloDirection,basis,wedge,LeanDirac.c3Zero]
   · have kp := clock_endpoint_density (ρ i) h (r i ^ 2 + ρ i) n (occ i) (hp i) haloDirection unit
     change density (difference ((q n).psi i) ((q (n+1)).psi i))=_ at kp
     rw [kp,fixed,fixed]; simp [difference,density]; field_simp [hh]

@@ -14,6 +14,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Order.FixedPoints
 public import Mathlib.Order.CompleteLatticeIntervals
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import LeanPool.C19Core.Differential
 public import LeanPool.C19Core.V37Substrate
 
 /-! # Variational Tools -/
@@ -56,9 +57,8 @@ end Stage1Native
 namespace Stage1Native
 
 theorem c19_weight_positive (neighbor : C19Neighbor) :
-    0 < c19Weight neighbor := by
-  unfold c19Weight
-  split <;> norm_num
+    0 < c19Weight neighbor :=
+  LeanDirac.c19_weight_positive neighbor
 
 /-- Weighted directed bond determined by a C19 site and direction. -/
 def c19Bond (geometry : C19Lattice Site) (edge : C19Edge Site) : Bond Site where
@@ -125,80 +125,54 @@ open BigOperators
 
 /-- Real derivative predicate used for one-parameter field variations. -/
 abbrev AnalyticHasDerivAt (f : ℝ → ℝ) (f' x : ℝ) : Prop :=
-  @HasDerivAt ℝ inferInstance ℝ
-    Real.normedAddCommGroup.toAddCommGroup
-    RCLike.toInnerProductSpaceReal.toModule
-    inferInstance inferInstance f f' x
+  LeanDirac.AnalyticHasDerivAt f f' x
 
 /-- Real bilinear pairing underlying variations of the complex triplets. -/
-def c3RealPair (u v : C3) : ℝ :=
-  ∑ component, (u component * star (v component)).re
+abbrev c3RealPair (u v : C3) : ℝ := LeanDirac.c3RealPair u v
 
 /-- Componentwise addition of triplets. -/
-def c3Add (u v : C3) : C3 := fun component => u component + v component
+abbrev c3Add (u v : C3) : C3 := LeanDirac.c3Add u v
 
 /-- Multiply each complex component by a real scalar. -/
-def c3ScaleReal (a : ℝ) (u : C3) : C3 :=
-  fun component => (a : ℂ) * u component
+abbrev c3ScaleReal (a : ℝ) (u : C3) : C3 := LeanDirac.c3ScaleReal a u
 
 /-- Triplet polynomial with specified constant, linear and quadratic coefficients. -/
-def c3QuadraticLine (u v q : C3) (eps : ℝ) : C3 :=
-  c3Add (c3Add u (c3ScaleReal eps v)) (c3ScaleReal (eps^2) q)
+abbrev c3QuadraticLine (u v q : C3) (eps : ℝ) : C3 := LeanDirac.c3QuadraticLine u v q eps
 
 theorem density_quadratic_line_exact (u v q : C3) (eps : ℝ) :
     density (c3QuadraticLine u v q eps) =
       density u + 2 * eps * c3RealPair u v +
       eps^2 * (density v + 2 * c3RealPair u q) +
-      2 * eps^3 * c3RealPair v q + eps^4 * density q := by
-  simp [density, c3QuadraticLine, c3Add, c3ScaleReal, c3RealPair,
-    Fin.sum_univ_succ, Complex.normSq]
-  simp only [← Complex.ofReal_pow, Complex.ofReal_re, Complex.ofReal_im]
-  ring_nf
+      2 * eps^3 * c3RealPair v q + eps^4 * density q :=
+  LeanDirac.density_quadratic_line_exact u v q eps
 
 theorem density_quadratic_line_hasDerivAt (u v q : C3) :
     AnalyticHasDerivAt (fun eps : ℝ => density (c3QuadraticLine u v q eps))
-      (2 * c3RealPair u v) 0 := by
-  have hfun :
-      (fun eps : ℝ => density (c3QuadraticLine u v q eps)) =
-      (fun eps : ℝ =>
-        density u + 2 * eps * c3RealPair u v +
-        eps^2 * (density v + 2 * c3RealPair u q) +
-        2 * eps^3 * c3RealPair v q + eps^4 * density q) := by
-    funext eps
-    exact density_quadratic_line_exact u v q eps
-  rw [hfun]
-  have hconst := hasDerivAt_const (𝕜 := ℝ) 0 (density u)
-  have hlinear := (HasDerivAt.const_mul (2 : ℝ)
-    (hasDerivAt_id (0 : ℝ))).mul_const (c3RealPair u v)
-  have hquad := (hasDerivAt_pow 2 (0 : ℝ)).mul_const
-    (density v + 2 * c3RealPair u q)
-  have hcubic := (HasDerivAt.const_mul (2 : ℝ)
-    (hasDerivAt_pow 3 (0 : ℝ))).mul_const (c3RealPair v q)
-  have hquartic := (hasDerivAt_pow 4 (0 : ℝ)).mul_const (density q)
-  have hsum := (((hconst.add hlinear).add hquad).add hcubic).add hquartic
-  convert hsum using 1
-  · funext eps
-    simp only [Pi.add_apply, id_eq]
-  · norm_num
+      (2 * c3RealPair u v) 0 :=
+  LeanDirac.density_quadratic_line_hasDerivAt u v q
 
 /-- Triplet with all three complex components zero. -/
-def c3Zero : C3 := fun _ => 0
+abbrev c3Zero : C3 := LeanDirac.c3Zero
 
-@[simp] theorem c3_scale_zero (a : ℝ) : c3ScaleReal a c3Zero = c3Zero := by
-  funext component
-  simp [c3ScaleReal, c3Zero]
+@[simp] theorem c3_scale_zero (a : ℝ) : c3ScaleReal a c3Zero = c3Zero :=
+  LeanDirac.c3_scale_zero a
 
-@[simp] theorem c3_zero_scale (u : C3) : c3ScaleReal 0 u = c3Zero := by
-  funext component
-  simp [c3ScaleReal, c3Zero]
+@[simp] theorem c3_zero_scale (u : C3) : c3ScaleReal 0 u = c3Zero :=
+  LeanDirac.c3_zero_scale u
 
-@[simp] theorem c3_add_zero_right (u : C3) : c3Add u c3Zero = u := by
-  funext component
-  simp [c3Add, c3Zero]
+@[simp] theorem c3_add_zero_right (u : C3) : c3Add u c3Zero = u :=
+  LeanDirac.c3_add_zero_right u
 
 /-- Affine line in triplet space through a base point in a given direction. -/
-def c3Line (u v : C3) (eps : ℝ) : C3 :=
-  c3Add u (c3ScaleReal eps v)
+abbrev c3Line (u v : C3) (eps : ℝ) : C3 := LeanDirac.c3Line u v eps
+
+/-- Regard a V3.7 configuration as the pair of fields used by the shared differentials. -/
+private def diracState (state : State Site) : LeanDirac.State Site :=
+  ⟨state.psi, state.chi⟩
+
+/-- Regard a V3.7 bond as a directed weighted bond for the shared differentials. -/
+private def diracBond (bond : Bond Site) : LeanDirac.Bond Site :=
+  ⟨bond.source, bond.target, bond.weight⟩
 
 /-- Vary both fields along their specified affine lines. -/
 def stateLine (state direction : State Site) (eps : ℝ) : State Site where
@@ -222,12 +196,8 @@ theorem wedge_state_line_exact (state direction : State Site)
       c3QuadraticLine
         (wedge (state.chi site) (state.psi site))
         (wedgeFirstVariation state direction site)
-        (wedgeSecondVariation direction site) eps := by
-  funext component
-  fin_cases component <;>
-    simp [stateLine, c3Line, c3Add, c3ScaleReal, c3QuadraticLine,
-      wedgeFirstVariation, wedgeSecondVariation, wedge] <;>
-    ring
+        (wedgeSecondVariation direction site) eps :=
+  LeanDirac.wedge_state_line_exact (diracState state) (diracState direction) site eps
 
 /-- Exterior product at the target minus that at the source. -/
 def bondAreaDifference (state : State Site) (edge : Bond Site) : C3 :=
@@ -255,12 +225,9 @@ theorem bond_area_state_line_exact (state direction : State Site)
       c3QuadraticLine
         (bondAreaDifference state edge)
         (bondAreaFirstVariation state direction edge)
-        (bondAreaSecondVariation direction edge) eps := by
-  funext component
-  simp only [bondAreaDifference, difference,
-    wedge_state_line_exact, c3QuadraticLine, c3Add, c3ScaleReal,
-    bondAreaFirstVariation, bondAreaSecondVariation]
-  ring_nf
+        (bondAreaSecondVariation direction edge) eps :=
+  LeanDirac.bond_area_state_line_exact
+    (diracState state) (diracState direction) (diracBond edge) eps
 
 /-- Directional derivative of one exterior-area bond energy. -/
 def exteriorAreaBondFirstVariation (chi0 : ℝ)
@@ -273,20 +240,9 @@ theorem exterior_area_bond_hasDerivAt (chi0 : ℝ)
     (state direction : State Site) (edge : Bond Site) :
     AnalyticHasDerivAt
       (fun eps : ℝ => exteriorAreaBond chi0 (stateLine state direction eps) edge)
-      (exteriorAreaBondFirstVariation chi0 state direction edge) 0 := by
-  have h := HasDerivAt.const_mul (edge.weight / (2 * chi0^2))
-    (density_quadratic_line_hasDerivAt
-      (bondAreaDifference state edge)
-      (bondAreaFirstVariation state direction edge)
-      (bondAreaSecondVariation direction edge))
-  convert h using 1
-  · funext eps
-    unfold exteriorAreaBond
-    change edge.weight / (2 * chi0^2) *
-      density (bondAreaDifference (stateLine state direction eps) edge) = _
-    rw [bond_area_state_line_exact]
-  · unfold exteriorAreaBondFirstVariation
-    ring
+      (exteriorAreaBondFirstVariation chi0 state direction edge) 0 :=
+  LeanDirac.exterior_area_bond_hasDerivAt chi0
+    (diracState state) (diracState direction) (diracBond edge)
 
 /-- Directional derivative of the onsite potential. -/
 def sitePotentialFirstVariation (chi0 : ℝ)
@@ -312,13 +268,13 @@ theorem site_potential_hasDerivAt (chi0 : ℝ)
       (2 * c3RealPair (state.chi site) (direction.chi site)) 0 := by
     convert hChi using 1
     funext eps
-    simp [stateLine, c3Line, c3QuadraticLine]
+    simp [stateLine, LeanDirac.c3Line, LeanDirac.c3QuadraticLine]
   have hPsi' : AnalyticHasDerivAt
       (fun eps : ℝ => density ((stateLine state direction eps).psi site))
       (2 * c3RealPair (state.psi site) (direction.psi site)) 0 := by
     convert hPsi using 1
     funext eps
-    simp [stateLine, c3Line, c3QuadraticLine]
+    simp [stateLine, LeanDirac.c3Line, LeanDirac.c3QuadraticLine]
   have h :=
     ((((hChi'.sub_const (chi0^2)).pow 2).div_const 4).add
       ((hChi'.mul hPsi').div_const 2)).add
@@ -328,7 +284,7 @@ theorem site_potential_hasDerivAt (chi0 : ℝ)
     simp [sitePotential, Pi.add_apply, Pi.mul_apply, Pi.pow_apply]
   · unfold sitePotentialFirstVariation
     dsimp
-    simp [stateLine, c3Line]
+    simp [stateLine, LeanDirac.c3Line]
     ring
 
 /-- Total first variation of the site and exterior-area energies. -/
@@ -418,7 +374,7 @@ theorem density_line_hasDerivAt (u v : C3) :
       (2 * c3RealPair u v) 0 := by
   convert density_quadratic_line_hasDerivAt u v c3Zero using 1
   funext eps
-  simp [c3Line, c3QuadraticLine]
+  simp [LeanDirac.c3Line, LeanDirac.c3QuadraticLine]
 
 /-- Directional derivative of the kinetic energy in velocity space. -/
 def kineticVelocityFirstVariation [Fintype Site]
@@ -455,8 +411,8 @@ def scaleC3Field (a : ℝ) (eta : Site → C3) : Site → C3 :=
 
 theorem c3_real_pair_scale_right (a : ℝ) (u v : C3) :
     c3RealPair u (c3ScaleReal a v) = a * c3RealPair u v := by
-  simp only [c3RealPair, c3ScaleReal, star_mul', RCLike.star_def, Complex.conj_ofReal,
-    Complex.mul_re, Complex.ofReal_re, Complex.conj_re, Complex.ofReal_im, Complex.conj_im,
+  simp only [LeanDirac.c3RealPair, LeanDirac.c3ScaleReal, star_mul', RCLike.star_def,
+    Complex.conj_ofReal, Complex.mul_re, Complex.ofReal_re, Complex.conj_re, Complex.ofReal_im, Complex.conj_im,
     mul_neg, zero_mul, neg_zero, sub_zero, Complex.mul_im, add_zero, sub_neg_eq_add,
     Finset.mul_sum]
   apply Finset.sum_congr rfl
@@ -529,7 +485,7 @@ theorem difference_velocity_vary_right (dt : ℝ)
         (stateDirectionVelocity dt direction) eps := by
   apply congrArg₂ (fun a b => (⟨a, b⟩ : Velocity Site)) <;> funext site component <;>
     simp [stateDifferenceVelocity, stateDirectionVelocity,
-      stateLine, c3Line, c3Add, c3ScaleReal] <;> ring
+      stateLine, LeanDirac.c3Line, LeanDirac.c3Add, LeanDirac.c3ScaleReal] <;> ring
 
 theorem difference_velocity_vary_left (dt : ℝ)
     (left right direction : State Site) (eps : ℝ) :
@@ -538,7 +494,7 @@ theorem difference_velocity_vary_left (dt : ℝ)
         (stateDirectionVelocity (-dt) direction) eps := by
   apply congrArg₂ (fun a b => (⟨a, b⟩ : Velocity Site)) <;> funext site component <;>
     simp [stateDifferenceVelocity, stateDirectionVelocity,
-      stateLine, c3Line, c3Add, c3ScaleReal] <;> ring
+      stateLine, LeanDirac.c3Line, LeanDirac.c3Add, LeanDirac.c3ScaleReal] <;> ring
 
 /-- Single-interval discrete Lagrangian evaluated on its two endpoint states. -/
 def discreteLagrangian [Fintype Site] [Fintype Edge]
@@ -612,8 +568,8 @@ def scaleVelocity (a : ℝ) (velocity : Velocity Site) : Velocity Site where
 
 theorem c3_real_pair_scale_left (a : ℝ) (u v : C3) :
     c3RealPair (c3ScaleReal a u) v = a * c3RealPair u v := by
-  simp only [c3RealPair, c3ScaleReal, RCLike.star_def, mul_re, ofReal_re, ofReal_im, zero_mul,
-    sub_zero, conj_re, mul_im, add_zero, conj_im, mul_neg, sub_neg_eq_add, Finset.mul_sum]
+  simp only [LeanDirac.c3RealPair, LeanDirac.c3ScaleReal, RCLike.star_def, mul_re,
+    ofReal_re, ofReal_im, zero_mul, sub_zero, conj_re, mul_im, add_zero, conj_im, mul_neg, sub_neg_eq_add, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro component _
   ring
@@ -621,7 +577,7 @@ theorem c3_real_pair_scale_left (a : ℝ) (u v : C3) :
 theorem c3_real_pair_add_left (u v z : C3) :
     c3RealPair (fun component => u component + v component) z =
       c3RealPair u z + c3RealPair v z := by
-  unfold c3RealPair
+  unfold LeanDirac.c3RealPair
   rw [← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro component _
@@ -670,23 +626,23 @@ theorem centered_difference_as_velocity_difference (dt : ℝ)
           (scaleVelocity (-1) (stateDifferenceVelocity dt previous current))) := by
   apply congrArg₂ (fun a b => (⟨a, b⟩ : Velocity Site)) <;> funext site component <;>
     simp [scaleVelocity, addVelocity,
-      stateDifferenceVelocity, scaleC3Field, addC3Field, c3ScaleReal] <;>
+      stateDifferenceVelocity, scaleC3Field, addC3Field, LeanDirac.c3ScaleReal] <;>
     field_simp [hdt] <;> ring
 
 theorem state_direction_velocity_pure_psi (dt : ℝ) (eta : Site → C3) :
     stateDirectionVelocity dt (purePsiDirection eta) =
       purePsiVelocity (scaleC3Field (1 / dt) eta) := by
   apply congrArg₂ (fun a b => (⟨a, b⟩ : Velocity Site)) <;> funext site component
-  · simp [purePsiDirection, scaleC3Field, c3ScaleReal]
+  · simp [purePsiDirection, scaleC3Field, LeanDirac.c3ScaleReal]
     ring
-  · simp [purePsiDirection, c3Zero]
+  · simp [purePsiDirection, LeanDirac.c3Zero]
 
 theorem state_direction_velocity_pure_chi (dt : ℝ) (eta : Site → C3) :
     stateDirectionVelocity dt (pureChiDirection eta) =
       pureChiVelocity (scaleC3Field (1 / dt) eta) := by
   apply congrArg₂ (fun a b => (⟨a, b⟩ : Velocity Site)) <;> funext site component
-  · simp [pureChiDirection, c3Zero]
-  · simp [pureChiDirection, scaleC3Field, c3ScaleReal]
+  · simp [pureChiDirection, LeanDirac.c3Zero]
+  · simp [pureChiDirection, scaleC3Field, LeanDirac.c3ScaleReal]
     ring
 
 theorem discrete_psi_variation_eq_residual
@@ -699,8 +655,9 @@ theorem discrete_psi_variation_eq_residual
         psiMomentumPair (centeredSecondDifference dt previous current next) eta) := by
   unfold discreteActionFirstVariation kineticVelocityFirstVariation
   rw [state_direction_velocity_pure_psi, state_direction_velocity_pure_psi]
-  simp only [purePsiVelocity, one_div, chiMomentumPair, c3RealPair, c3Zero, star_zero, mul_zero,
-    zero_re, Finset.sum_const_zero, add_zero, inv_neg, mul_eq_mul_left_iff]
+  simp only [purePsiVelocity, one_div, chiMomentumPair, LeanDirac.c3RealPair,
+    LeanDirac.c3Zero, star_zero, mul_zero, zero_re, Finset.sum_const_zero,
+    add_zero, inv_neg, mul_eq_mul_left_iff]
   rw [psi_momentum_scale, psi_momentum_scale]
   rw [centered_difference_as_velocity_difference dt previous current next hdt]
   rw [psi_momentum_velocity_scale, psi_momentum_velocity_add,
@@ -719,8 +676,9 @@ theorem discrete_chi_variation_eq_residual
           (centeredSecondDifference dt previous current next) eta) := by
   unfold discreteActionFirstVariation kineticVelocityFirstVariation
   rw [state_direction_velocity_pure_chi, state_direction_velocity_pure_chi]
-  simp only [psiMomentumPair, c3RealPair, pureChiVelocity, one_div, c3Zero, star_zero, mul_zero,
-    zero_re, Finset.sum_const_zero, zero_add, inv_neg, mul_eq_mul_left_iff]
+  simp only [psiMomentumPair, LeanDirac.c3RealPair, pureChiVelocity, one_div,
+    LeanDirac.c3Zero, star_zero, mul_zero, zero_re, Finset.sum_const_zero,
+    zero_add, inv_neg, mul_eq_mul_left_iff]
   rw [chi_momentum_scale, chi_momentum_scale]
   rw [centered_difference_as_velocity_difference dt previous current next hdt]
   rw [chi_momentum_velocity_scale, chi_momentum_velocity_add,
@@ -752,7 +710,7 @@ private theorem chi_spatial_difference_line (q v p u : C3) (t : ℝ) :
     difference (c3Line q v t) (c3Line p u t) =
       c3Line (difference q p) (difference v u) t := by
   funext k
-  simp [difference, c3Line, c3Add, c3ScaleReal]
+  simp [difference, LeanDirac.c3Line, LeanDirac.c3Add, LeanDirac.c3ScaleReal]
   ring
 
 /-- Both endpoints vary, with arbitrary complex directions on all sites. -/
@@ -828,7 +786,7 @@ theorem positionVariation [Fintype S] (g : C19Lattice S) (q d : State S) :
   convert base using 1
   · funext t; rw [FlatV37.exact_delta]; rfl
   · congr 1; apply Finset.sum_congr rfl; intro i _
-    simp [c3Line,c3_zero_scale,c3_add_zero_right]; ring
+    simp [LeanDirac.c3Line,c3_zero_scale,c3_add_zero_right]; ring
 /-- V3.7 action summed over two adjacent time intervals. -/
 def twoStepAction [Fintype Site] (g : C19Lattice Site)
     (dt : ℝ) (p q r : State Site) : ℝ :=

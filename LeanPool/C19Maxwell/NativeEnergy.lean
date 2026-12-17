@@ -63,10 +63,10 @@ theorem spring_only (e : ℝ) (n : ℕ) (i : CubicSite) :
   let q := history m e n
   have z (l) : q.psi l = c3Zero := rfl
   have w (l) : wedge (q.chi l) (q.psi l) = c3Zero := by
-    rw [z]; funext j; fin_cases j <;> simp [wedge,c3Zero]
+    rw [z]; funext j; fin_cases j <;> simp [wedge,LeanDirac.c3Zero]
   have a : density (q.chi i) = 361 := carrier_density m _
-  have b : density c3Zero = 0 := by simp [density, c3Zero]
-  have d : difference c3Zero c3Zero = c3Zero := by funext j; simp [difference,c3Zero]
+  have b : density c3Zero = 0 := by simp [density, LeanDirac.c3Zero]
+  have d : difference c3Zero c3Zero = c3Zero := by funext j; simp [difference,LeanDirac.c3Zero]
   change Stage1.incidentPotential infiniteGeometry q i (q.psi i) (q.chi i) / 2 = _
   rw [← Stage1.incident_is_native]
   unfold FlatClock.incident springSourceSitePotential cubeTraceSitePotential FlatClock.well

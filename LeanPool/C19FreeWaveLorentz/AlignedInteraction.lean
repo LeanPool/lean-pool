@@ -22,7 +22,7 @@ public import LeanPool.LatticeDiracDerivation.FinitePeriodicTangent
 namespace LeanLorentz
 noncomputable section
 open LeanEinstein.V37Substrate
-open Stage1Native (c19Bond c3RealPair c3Zero c3Add purePsiDirection)
+open Stage1Native (c19Bond purePsiDirection)
 open BigOperators
 
 /-- Instantaneous real data from collinearly polarized transverse
@@ -49,14 +49,14 @@ def realSiteDifference (g : C19Lattice S) (u : S → ℝ) (i : S) : ℝ :=
 private theorem aligned_local_pair_zero (u v z : S → ℝ) (i : S) :
     Stage1Native.sitePotentialFirstVariation chi0 (crossingState u v)
       (purePsiDirection (axisThreeProbe z)) i = 0 := by
-  simp [Stage1Native.sitePotentialFirstVariation, c3RealPair, purePsiDirection,
-    crossingState, axisThreeProbe, c3Zero, Fin.sum_univ_three]
+  simp [Stage1Native.sitePotentialFirstVariation, LeanDirac.c3RealPair, purePsiDirection,
+    crossingState, axisThreeProbe, LeanDirac.c3Zero, Fin.sum_univ_three]
 
 private theorem aligned_delta_zero [Fintype S] (g : C19Lattice S) (u v z : S → ℝ) :
     LeanEinstein.FlatClock.variationDelta g (crossingState u v)
       (purePsiDirection (axisThreeProbe z)) = 0 := by
   simp [LeanEinstein.FlatClock.variationDelta, LeanEinstein.chiSpatialKineticVariation,
-    purePsiDirection, c3RealPair, c3Zero, difference]
+    purePsiDirection, LeanDirac.c3RealPair, LeanDirac.c3Zero, difference]
 
 private theorem aligned_bond_pair (g : C19Lattice S) (u v z : S → ℝ) (e : C19Edge S) :
     Stage1Native.exteriorAreaBondFirstVariation chi0 (crossingState u v)
@@ -65,8 +65,8 @@ private theorem aligned_bond_pair (g : C19Lattice S) (u v z : S → ℝ) (e : C1
       realBondDifference g (fun i => v i * z i) e) / chi0 := by
   simp [Stage1Native.exteriorAreaBondFirstVariation, Stage1Native.bondAreaDifference,
     Stage1Native.bondAreaFirstVariation, Stage1Native.wedgeFirstVariation,
-    crossingState, purePsiDirection, axisThreeProbe, c19Bond, c3RealPair, c3Add,
-    c3Zero, difference, wedge, realBondDifference, Fin.sum_univ_three,
+    crossingState, purePsiDirection, axisThreeProbe, c19Bond, LeanDirac.c3RealPair, LeanDirac.c3Add,
+    LeanDirac.c3Zero, difference, wedge, realBondDifference, Fin.sum_univ_three,
     Complex.mul_re, Complex.mul_im]
   have h : chi0 ≠ 0 := by norm_num [chi0]
   field_simp
@@ -96,13 +96,10 @@ private theorem real_periodic_green {L : ℕ} [NeZero L]
       2 * ∑ i, realSiteDifference (periodicC19Geometry L) u i * v i := by
   have h := LeanDirac.periodic_c19_scalar_green_real_identity
     (fun i => (u i : ℂ)) (fun i => (v i : ℂ))
-  have hw (n : C19Neighbor) : LeanDirac.c19Weight n = c19Weight n := rfl
-  have hn (i : PeriodicCubicSite L) (n : C19Neighbor) :
-      LeanDirac.periodicC19Neighbor L i n = periodicC19Neighbor L i n := rfl
   simp [LeanDirac.periodicC19ScalarDifference, LeanDirac.periodicC19ScalarLaplacian,
-    Complex.mul_re, Complex.mul_im, hw, hn] at h
+    Complex.mul_re, Complex.mul_im] at h
   simpa only [realBondDifference, realSiteDifference, periodicC19Geometry,
-    mul_assoc] using h
+    periodicC19Neighbor, c19Weight, mul_assoc] using h
 
 /-- On the periodic lattice, the aligned acceleration is
 2 * v * D(u) / χ₀, in weak form against every real site probe. -/
@@ -160,8 +157,8 @@ theorem orthogonal_aligned_force_zero [Fintype S] (g : C19Lattice S) (u v z : S 
     Stage1Native.exteriorAreaBondFirstVariation, Stage1Native.bondAreaDifference,
     Stage1Native.bondAreaFirstVariation, Stage1Native.wedgeFirstVariation,
     LeanEinstein.FlatClock.variationDelta, LeanEinstein.chiSpatialKineticVariation,
-    orthogonalCrossingState, purePsiDirection, axisThreeProbe, c19Bond, c3RealPair, c3Add,
-    c3Zero, difference, wedge, Fin.sum_univ_three]
+    orthogonalCrossingState, purePsiDirection, axisThreeProbe, c19Bond, LeanDirac.c3RealPair,
+    LeanDirac.c3Add, LeanDirac.c3Zero, difference, wedge, Fin.sum_univ_three]
 
 end
 end LeanLorentz

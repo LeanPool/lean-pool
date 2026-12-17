@@ -40,28 +40,28 @@ private theorem density_scale (t : ℝ) (a : C3) :
 private theorem density_line (t : ℝ) (c a : C3) :
     density (c3Line c a t) = density c + 2 * t * c3RealPair c a + t ^ 2 * density a := by
   have h := Stage1Native.density_quadratic_line_exact c a Stage1Native.c3Zero t
-  simpa [Stage1Native.c3QuadraticLine, c3Line, Stage1Native.c3Zero,
-    Stage1Native.c3RealPair, density] using h
+  simpa [LeanDirac.c3QuadraticLine, LeanDirac.c3Line, LeanDirac.c3Zero,
+    LeanDirac.c3RealPair, density] using h
 
 private theorem wedge_scale_right (t : ℝ) (c a : C3) :
     wedge c (c3ScaleReal t a) = c3ScaleReal t (wedge c a) := by
   funext j
-  fin_cases j <;> simp [wedge, c3ScaleReal] <;> ring
+  fin_cases j <;> simp [wedge, LeanDirac.c3ScaleReal] <;> ring
 
 private theorem difference_scale (t : ℝ) (a b : C3) :
     difference (c3ScaleReal t a) (c3ScaleReal t b) = c3ScaleReal t (difference a b) := by
   funext j
-  simp [difference, c3ScaleReal, mul_sub]
+  simp [difference, LeanDirac.c3ScaleReal, mul_sub]
 
 private theorem difference_lines (t : ℝ) (c a b : C3) :
     difference (c3Line c a t) (c3Line c b t) = c3ScaleReal t (difference a b) := by
   funext j
-  simp [difference, c3Line, c3Add, c3ScaleReal, mul_sub]
+  simp [difference, LeanDirac.c3Line, LeanDirac.c3Add, LeanDirac.c3ScaleReal, mul_sub]
 
 private theorem vacuum_line_psi (c : C3) (u : State S) (t : ℝ) (i : S) :
     (stateLine (vacuum c) u t).psi i = c3ScaleReal t (u.psi i) := by
   funext j
-  simp [stateLine, vacuum, c3Line, c3Add]
+  simp [stateLine, vacuum, LeanDirac.c3Line, LeanDirac.c3Add]
 
 private theorem vacuum_line_chi (c : C3) (u : State S) (t : ℝ) (i : S) :
     (stateLine (vacuum c) u t).chi i = c3Line c (u.chi i) t := rfl
@@ -112,7 +112,7 @@ theorem vacuum_factor_at_zero [Fintype S] (g : C19Lattice S)
     vacuumEnergyFactor g c u 0 = vacuumQuadraticPotential g c u := by
   have hz (a : C3) : c3Line c a 0 = c := by
     funext j
-    simp [c3Line, c3Add, c3ScaleReal]
+    simp [LeanDirac.c3Line, LeanDirac.c3Add, LeanDirac.c3ScaleReal]
   simp [vacuumEnergyFactor, vacuumQuadraticPotential, hz, hc]
 
 theorem continuous_vacuum_energy_factor [Fintype S] (g : C19Lattice S)
@@ -125,7 +125,8 @@ theorem continuous_vacuum_energy_factor [Fintype S] (g : C19Lattice S)
     fun_prop
   · apply continuous_finsetSum _ (fun e _ => ?_)
     unfold density
-    simp only [Fin.sum_univ_three, difference, wedge, c3Line, c3Add, c3ScaleReal]
+    simp only [Fin.sum_univ_three, difference, wedge, LeanDirac.c3Line, LeanDirac.c3Add,
+      LeanDirac.c3ScaleReal]
     simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im, Complex.add_re,
       Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
     fun_prop
