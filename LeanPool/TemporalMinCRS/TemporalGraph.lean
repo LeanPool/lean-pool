@@ -41,7 +41,7 @@ private theorem journey_induction {n : ℕ} (G : Finset (TemporalEdge n)) (u : F
       snoc _ _ _ _ ih.1 ih.2 hbc.1 hbc.2⟩
 
 /-- Sorting `G` by appearance time yields a valid call list of length `G.card` whose
-knowledge map captures all strict journeys in `G` (Section 2 of Le’s accompanying note). -/
+knowledge map captures all strict journeys in `G` (Theorem 1, proof step (1), in Le’s note). -/
 theorem temporalGraph_to_calls {n : ℕ} (G : Finset (TemporalEdge n)) (hG : IsTemporalGraph G) :
     ∃ L : List (Sym2 (Fin n)),
       ValidCalls L ∧ L.length = G.card ∧ ∀ u v : Fin n, Reaches G u v → u ∈ foldCalls L v := by
@@ -109,7 +109,7 @@ theorem temporalGraph_to_calls {n : ℕ} (G : Finset (TemporalEdge n)) (hG : IsT
 
 /-- Assigning successive times to a repeat-free valid call list gives a simple temporal graph
 with at most the length of the list and realizing all distinct-vertex knowledge pairs
-(Section 2 of Le’s accompanying note). -/
+(Theorem 1, proof step (1), in Le’s note). -/
 theorem simple_calls_to_temporalGraph {n : ℕ} (L' : List (Sym2 (Fin n)))
     (hValid : ValidCalls L') (hNodup : L'.Nodup) :
     ∃ G' : Finset (TemporalEdge n),

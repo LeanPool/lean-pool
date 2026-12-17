@@ -27,12 +27,12 @@ main_results:
     informal: >-
       Every finite temporal graph can be replaced by a simple temporal graph of at most the same size that preserves all strict-journey reachabilities between distinct vertices.
     source_ref: >-
-      Le’s registered note, Theorem 1(1). The upstream GraphBridge proof calls this ReachDominationForm.
+      The reachability-domination statement of Theorem 1 on page 1 of Le’s registered note.
   - declaration: TemporalMinCRS.exists_simple_optimal_solution
     informal: >-
       Every finite loopless request digraph has a minimum-edge temporal graph satisfying every request, with each unordered vertex pair appearing at most once.
     source_ref: >-
-      Le’s registered note, Theorem 1(2). The problem is the final conjecture of Bellitto,
+      The MinCRS consequence of Theorem 1 on page 1 of Le’s registered note. The problem is the final conjecture of Bellitto,
       Bouton Popper, Cauvi, Escoffier and Maistre-Matus in Section 5
       (https://arxiv.org/html/2604.27227v1#S5).
 tags:
