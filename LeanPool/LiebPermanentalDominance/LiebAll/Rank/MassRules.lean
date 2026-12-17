@@ -17,12 +17,12 @@ open Lieb Lieb.SWD Lieb.Durfee Lieb.Durfee.HD7
 open scoped ComplexOrder
 
 variable {s n : ℕ} {γ : Nat.Partition s}
-    {a : (Fin s → Fin (n+2)) → ℂ} {w : (Fin (n+2) → Fin (n+2)) → ℂ}
+    {a : (Fin s → Fin (n + 2)) → ℂ} {w : (Fin (n + 2) → Fin (n + 2)) → ℂ}
 
 theorem mass_mono
-    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n+2)
-    (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n+2)
-    (ha : centralProj (d := n+2) γ *ᵥ a = a) (hw' : IsSymT w)
+    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n + 2)
+    (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n + 2)
+    (ha : centralProj (d := n + 2) γ *ᵥ a = a) (hw' : IsSymT w)
     {f g : Finset (ℕ × ℕ) → ℚ}
     (hfg : ∀ S, IsLegalRemoval (YoungDiagram.ofPartition γ) S → f S ≤ g S) :
     sectorMass γ a w f ≤ sectorMass γ a w g := by
@@ -34,9 +34,9 @@ theorem mass_mono
   apply hfg
   have hhor : IsHorizStripOver (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν) := by
     by_contra h; exact hE0 (eigenW_eq_zero_of_not_horiz _ w hw' h)
-  have hνcol : (YoungDiagram.ofPartition ν).colLen 0 ≤ n+2 := by
+  have hνcol : (YoungDiagram.ofPartition ν).colLen 0 ≤ n + 2 := by
     by_contra h; exact hE0 (eigenW_eq_zero_of_lt_colLen _ w (by omega))
-  have hproj : centralProj (d := n+2) μ *ᵥ dualTN a ≠ 0 := fun h =>
+  have hproj : centralProj (d := n + 2) μ *ᵥ dualTN a ≠ 0 := fun h =>
     hE0 (eigenW_eq_zero_of_proj _ w ν h)
   obtain ⟨γ',hγ'a,hμγ'⟩ := exists_of_centralProj_dualTN_ne_zero a μ hproj
   have hγeq : γ' = γ := by
@@ -67,10 +67,10 @@ theorem mass_sub (f g : Finset (ℕ × ℕ) → ℚ) (c : ℚ) :
   exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => mul_left_comm _ _ _
 
 theorem mass_one_nonneg
-    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n+2)
-    (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n+2)
-    (ha : centralProj (d := n+2) γ *ᵥ a = a) (hw' : IsSymT w) :
-    0 ≤ sectorMass γ a w (newtonCoeff (n+2) 1) := by
+    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n + 2)
+    (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n + 2)
+    (ha : centralProj (d := n + 2) γ *ᵥ a = a) (hw' : IsSymT w) :
+    0 ≤ sectorMass γ a w (newtonCoeff (n + 2) 1) := by
   have h : sectorMass γ a w (fun _ => 0) = 0 := by simp [sectorMass]
   rw [← h]
   apply mass_mono hc hw ha hw'
@@ -79,12 +79,12 @@ theorem mass_one_nonneg
   apply sub_nonneg.mpr
   have hcard := (card_le_rowLen_of_isLegalRemoval hs).trans hw
   calc
-    _ ≤ ∑ _ ∈ range S.card, ((n+2 : ℕ) : ℚ) :=
+    _ ≤ ∑ _ ∈ range S.card, ((n + 2 : ℕ) : ℚ) :=
       sum_le_sum fun _ hi => Nat.cast_le.mpr ((mem_range.mp hi).le.trans hcard)
-    _ = ∑ _ ∈ S, ((n+2 : ℕ) : ℚ) := by rw [sum_const, sum_const, card_range]
+    _ = ∑ _ ∈ S, ((n + 2 : ℕ) : ℚ) := by rw [sum_const, sum_const, card_range]
     _ ≤ _ := by
       refine sum_le_sum fun x hx => ?_
       have := shift_spec hc le_rfl hw hs x hx
-      exact_mod_cast (by omega : ((n+2 : ℕ) : ℤ) ≤ 2 * ((n+2 : ℕ) : ℤ) - 1 + boxContent x)
+      exact_mod_cast (by omega : ((n + 2 : ℕ) : ℤ) ≤ 2 * ((n + 2 : ℕ) : ℤ) - 1 + boxContent x)
 
 end LiebAll.Rank

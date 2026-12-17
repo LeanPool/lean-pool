@@ -44,13 +44,13 @@ theorem branchLift_not_hor (ht : t ≤ s) (η : Nat.Partition t) (γ : Nat.Parti
     hP, hPE, Matrix.mul_assoc, hE, ← hPE, hzero]
 
 theorem lastProj_central (ht : t ≤ s) (γ : Nat.Partition s) :
-    lastProj d s (s-t) * centralProj γ =
+    lastProj d s (s - t) * centralProj γ =
     ∑ η : Nat.Partition t, branchLift ht (centralProj (d := d) η) * centralProj γ := by
   rw [lastProj_eq ht, ← sum_centralProj_eq_one, branchLift_sum, Matrix.sum_mul]
 
 public theorem saturated_support (γ : Nat.Partition s)
-    (v : (Fin s → Fin (d+1)) → ℂ) (hv : centralProj γ *ᵥ v = v)
-    (f : Fin s → Fin (d+1)) (hf : v f ≠ 0) :
+    (v : (Fin s → Fin (d + 1)) → ℂ) (hv : centralProj γ *ᵥ v = v)
+    (f : Fin s → Fin (d + 1)) (hf : v f ≠ 0) :
     fillContent f (Fin.last d) ≤ (YoungDiagram.ofPartition γ).rowLen 0 := by
   let k := fillContent f (Fin.last d)
   have hk : k ≤ s := by
@@ -71,11 +71,12 @@ public theorem saturated_support (γ : Nat.Partition s)
   rwa [lastProj_mulVec, ite_eq_left rfl] at he
 
 theorem branchLift_saturated (ht : t ≤ s) (γ : Nat.Partition s)
-    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = s-t)
+    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = s - t)
     (β : Nat.Partition t) (hβ : YoungDiagram.ofPartition β = stripTail (YoungDiagram.ofPartition γ))
-    (v : (Fin s → Fin (d+1)) → ℂ) (hv : centralProj γ *ᵥ v = v) :
-    branchLift ht (centralProj (d := d) β) *ᵥ v = lastProj d s (s-t) *ᵥ v := by
-  rw [← hv, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, lastProj_central ht, sum_eq_single β _ (by simp)]
+    (v : (Fin s → Fin (d + 1)) → ℂ) (hv : centralProj γ *ᵥ v = v) :
+    branchLift ht (centralProj (d := d) β) *ᵥ v = lastProj d s (s - t) *ᵥ v := by
+  rw [← hv, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, lastProj_central ht,
+    sum_eq_single β _ (by simp)]
   intro η _ hne
   apply branchLift_not_hor
   intro h
@@ -88,7 +89,8 @@ theorem branchLift_saturated (ht : t ≤ s) (γ : Nat.Partition s)
   apply ofPartition_injective
   rw [hβ]
   have hsub := YoungDiagram.cells_subset_iff.mpr h.1
-  have hsub' := YoungDiagram.cells_subset_iff.mpr (isHorizStripOver_stripTail (YoungDiagram.ofPartition γ)).1
+  have hsub' := YoungDiagram.cells_subset_iff.mpr (isHorizStripOver_stripTail
+    (YoungDiagram.ofPartition γ)).1
   have he := congrArg ((YoungDiagram.ofPartition γ).cells \ ·) hc
   rw [Finset.sdiff_sdiff_eq_self hsub, Finset.sdiff_sdiff_eq_self hsub'] at he
   exact le_antisymm (YoungDiagram.cells_subset_iff.mpr he.subset)

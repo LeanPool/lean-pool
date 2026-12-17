@@ -50,14 +50,14 @@ private theorem contract_strip_orth {q s k D : ℕ} (hks : k ≤ s) (hkq : k ≤
 
 public theorem joint_trace {s q D k R : ℕ} {ι : Type} [Fintype ι]
     (hkle : k ≤ q) (hqs : q ≤ s)
-    (γ : Nat.Partition s) (α₀ : Nat.Partition (s-q))
-    (μ : ι → Nat.Partition (s-k)) (hi : Function.Injective μ)
+    (γ : Nat.Partition s) (α₀ : Nat.Partition (s - q))
+    (μ : ι → Nat.Partition (s - k)) (hi : Function.Injective μ)
     (hhorZ : IsHorizStripOver (YoungDiagram.ofPartition α₀) (YoungDiagram.ofPartition γ))
     (hb : ∀ j, YoungDiagram.ofPartition α₀ ≤ YoungDiagram.ofPartition (μ j))
     (hm : ∀ j, YoungDiagram.ofPartition (μ j) ≤ YoungDiagram.ofPartition γ)
     (a : (Fin s → Fin D) → ℂ) (ha : centralProj (d := D) γ *ᵥ a = a)
     (w : (Fin q → Fin D) → ℂ) (hwS : IsSymT w)
-    (uW : Fin R → (Fin k → Fin D) → ℂ) (vW : Fin R → (Fin (q-k) → Fin D) → ℂ)
+    (uW : Fin R → (Fin k → Fin D) → ℂ) (vW : Fin R → (Fin (q - k) → Fin D) → ℂ)
     (hw_fac : ∀ c g, w (joinHead hkle c g) = ∑ j, uW j c * vW j g)
     (βJ : ι → ℂ) :
     let p := fun j => ((sliceWeight ((YoungDiagram.ofPartition γ).cells \

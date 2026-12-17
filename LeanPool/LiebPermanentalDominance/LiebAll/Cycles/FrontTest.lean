@@ -36,10 +36,20 @@ open Bands
   (List.range count).all fun i => f (lo+i)
 
 theorem window_sound {f : ℕ → Bool} {lo count j : ℕ}
-    (ht : window f lo count = true) (hl : lo ≤ j) (hu : j < lo+count) :
+    (ht : window f lo count = true) (hl : lo ≤ j) (hu : j < lo + count) :
     f j = true := by
   have h := List.all_eq_true.mp ht (j-lo) (List.mem_range.mpr (by omega))
   simpa only [Nat.add_sub_of_le hl] using h
+
+theorem window_append {f : ℕ → Bool} {lo m n : ℕ}
+    (left : window f lo m = true) (right : window f (lo + m) n = true) :
+    window f lo (m + n) = true := by
+  apply List.all_eq_true.mpr
+  intro i hi
+  have hi' := List.mem_range.mp hi
+  by_cases hm : i < m
+  · exact window_sound left (by omega) (by omega)
+  · exact window_sound right (by omega) (by omega)
 
 structure Checked (t : Tier) (z : Cell) (u : Targets) (d : Band) : Prop where
   mass : ∀ l ≤ 220, massTest t z u l = true

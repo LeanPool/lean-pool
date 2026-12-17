@@ -31,7 +31,7 @@ private theorem product_choose (m i : ℕ) (h : i ≤ m) :
     Nat.sub_add_cancel h, Nat.cast_mul]
 
 private theorem product_cross (hrq : r < q) (hc : γ.colLen 0 ≤ r) (hw : γ.rowLen 0 ≤ q)
-    (hs : IsLegalRemoval γ S) (t : ℕ) (hi : S.card ≤ 2*q-2) :
+    (hs : IsLegalRemoval γ S) (t : ℕ) (hi : S.card ≤ 2 * q - 2) :
     (∏ x ∈ S, ((q:ℚ)-1+boxContent x)) * ((2*q+t-1).choose S.card : ℚ) ≤
       (∏ x ∈ S, ((q:ℚ)+t+boxContent x)) * ((2*q-2).choose S.card : ℚ) := by
   obtain ⟨e,he,hinc⟩ := Lieb.Tableau.Columns.sorted hs
@@ -41,7 +41,8 @@ private theorem product_cross (hrq : r < q) (hc : γ.colLen 0 ≤ r) (hw : γ.ro
   have hj (i) (h : i < S.card) : (e i).2 < q :=
     (Lieb.Tableau.Columns.last hs (he.mapsTo (mem_range.mpr h))).2.trans_le hw
   have hs' : S.card ≤ 2*q+t-1 := by omega
-  apply le_of_mul_le_mul_left _ (Nat.cast_pos.mpr (Nat.factorial_pos S.card) : 0 < (S.card.factorial : ℚ))
+  apply le_of_mul_le_mul_left _ (Nat.cast_pos.mpr (Nat.factorial_pos S.card) : 0 <
+    (S.card.factorial : ℚ))
   rw [hp, hp (fun x => (q:ℚ)+t+boxContent x), mul_left_comm, ← product_choose _ _ hs',
     mul_left_comm (S.card.factorial : ℚ) _ ((2*q-2).choose S.card : ℚ), ← product_choose _ _ hi,
     ← prod_mul_distrib, ← prod_mul_distrib]

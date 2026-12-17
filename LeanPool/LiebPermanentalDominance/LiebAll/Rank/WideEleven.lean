@@ -5,15 +5,9 @@ Authors: Dmitriy Kunisky
 -/
 module
 
-public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.Certificate
+public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.WideEleven.Full24
+public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.WideEleven.Full26
+public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.WideEleven.Proper24
+public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.WideEleven.Proper26
 
 /-! # The two widest exceptional widths at height eleven -/
-public section
-namespace LiebAll.Rank
-
-theorem proper_10_26 : properCheck 26 10 10 = true := by decide +kernel
-theorem full_10_26 : fullCheck 26 10 10 = true := by decide +kernel
-theorem proper_10_24 : properCheck 24 10 10 = true := by decide +kernel
-theorem full_10_24 : fullCheck 24 10 10 = true := by decide +kernel
-
-end LiebAll.Rank

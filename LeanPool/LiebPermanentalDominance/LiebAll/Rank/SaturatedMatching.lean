@@ -6,6 +6,7 @@ Authors: Dmitriy Kunisky
 module
 
 public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedBranch
+import all LeanPool.LiebPermanentalDominance.Lieb.BoundedBox.SharpWidthDrop
 import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
 
 /-! # Restriction of the matching sums to a fixed set of saturated slots -/
@@ -19,8 +20,8 @@ namespace Lieb.Durfee
 
 variable {s d t : ℕ}
 
-private theorem kept_last {M : Fin s → Option (Fin (d+1))} (hM : IsPInj M)
-    (f : Fin s → Fin (d+1)) (g : Fin (d+1) → Fin (d+1))
+private theorem kept_last {M : Fin s → Option (Fin (d + 1))} (hM : IsPInj M)
+    (f : Fin s → Fin (d + 1)) (g : Fin (d + 1) → Fin (d + 1))
     (h : ∀ j, (g j : ℕ) < d) (h' : ∀ j, (mRight M f g j : ℕ) < d) :
     hiSet d (mLeft M f g) = hiSet d f := by
   ext i
@@ -31,8 +32,8 @@ private theorem kept_last {M : Fin s → Option (Fin (d+1))} (hM : IsPInj M)
     rw [mRight_of_some hM he] at hi
     simp [mLeft, he, (h j).not_ge, hi.not_ge]
 
-theorem sum_patterns (k : ℕ) (v : (Fin s → Fin (d+1)) → ℂ)
-    (w : (Fin (d+1) → Fin (d+1)) → ℂ) (hw : ∀ g, w g ≠ 0 → ∀ j, (g j : ℕ) < d) :
+theorem sum_patterns (k : ℕ) (v : (Fin s → Fin (d + 1)) → ℂ)
+    (w : (Fin (d + 1) → Fin (d + 1)) → ℂ) (hw : ∀ g, w g ≠ 0 → ∀ j, (g j : ℕ) < d) :
     mSumK k v w = ∑ H : Finset (Fin s), mSumK k (patR d v H) w := by
   unfold mSumK
   rw [sum_comm]
@@ -53,25 +54,26 @@ theorem sum_patterns (k : ℕ) (v : (Fin s → Fin (d+1)) → ℂ)
     simp [patR, Ne.symm hH]
   simp
 
-private theorem ext_card (M : Fin t → Option (Fin (d+1))) :
+private theorem ext_card (M : Fin t → Option (Fin (d + 1))) :
     (msupp (extM (m := s) M)).card = (msupp M).card := by
   have he : msupp (extM (m := s) M) = (msupp M).map ⟨Sum.inl, Sum.inl_injective⟩ := by
     ext l
     rcases l with l | l <;> simp [mem_msupp, extM]
   rw [he, card_map]
 
-private theorem relabel_card {ι : Type} [Fintype ι] [DecidableEq ι] (e : ι ≃ Fin s)
-    (M : Fin s → Option (Fin (d+1))) :
+private theorem relabel_card {ι : Type} [Fintype ι] (e : ι ≃ Fin s)
+    (M : Fin s → Option (Fin (d + 1))) :
     (msupp (M ∘ e)).card = (msupp M).card := by
+  classical
   have he : msupp (M ∘ e) = (msupp M).map e.symm.toEmbedding := by
     ext l
     simp [mem_msupp]
   rw [he, card_map]
 
-private theorem mVal_high_zero {m : ℕ} (x : (Fin t ⊕ Fin m → Fin (d+1)) → ℂ)
-    (w : (Fin (d+1) → Fin (d+1)) → ℂ) (hw : ∀ g, w g ≠ 0 → ∀ j, (g j : ℕ) < d)
+private theorem mVal_high_zero {m : ℕ} (x : (Fin t ⊕ Fin m → Fin (d + 1)) → ℂ)
+    (w : (Fin (d + 1) → Fin (d + 1)) → ℂ) (hw : ∀ g, w g ≠ 0 → ∀ j, (g j : ℕ) < d)
     (hx : ∀ F, x F ≠ 0 → ∀ i, F (Sum.inr i) = Fin.last d)
-    {M : Fin t ⊕ Fin m → Option (Fin (d+1))} (hM : IsPInj M)
+    {M : Fin t ⊕ Fin m → Option (Fin (d + 1))} (hM : IsPInj M)
     (hn : ¬ ∀ i, M (Sum.inr i) = none) : mVal x w M = 0 := by
   obtain ⟨i,hi⟩ := not_forall.mp hn
   obtain ⟨j,hj⟩ := Option.isSome_iff_exists.mp (Option.isSome_iff_ne_none.mpr hi)
@@ -85,10 +87,10 @@ private theorem mVal_high_zero {m : ℕ} (x : (Fin t ⊕ Fin m → Fin (d+1)) �
     omega
   simp [he]
 
-private theorem mVal_low {m : ℕ} (x : (Fin t ⊕ Fin m → Fin (d+1)) → ℂ)
-    (w : (Fin (d+1) → Fin (d+1)) → ℂ)
+private theorem mVal_low {m : ℕ} (x : (Fin t ⊕ Fin m → Fin (d + 1)) → ℂ)
+    (w : (Fin (d + 1) → Fin (d + 1)) → ℂ)
     (hx : ∀ F, x F ≠ 0 → ∀ i, F (Sum.inr i) = Fin.last d)
-    {M : Fin t → Option (Fin (d+1))} (hM : IsPInj M) :
+    {M : Fin t → Option (Fin (d + 1))} (hM : IsPInj M) :
     mVal x w (extM M) = mVal (fun f => x (Sum.elim f fun _ => Fin.last d)) w M := by
   rw [mVal_extM le_rfl x w (fun g _ j => (g j).isLt) (fun f _ i => (f _).isLt) hM,
     sum_eq_single (fun _ => Fin.last d)]
@@ -102,8 +104,8 @@ private theorem mVal_low {m : ℕ} (x : (Fin t ⊕ Fin m → Fin (d+1)) → ℂ)
   simp
 
 theorem pattern_moment {m : ℕ} (e : Fin t ⊕ Fin m ≃ Fin s)
-    (k : ℕ) (v : (Fin s → Fin (d+1)) → ℂ)
-    (w : (Fin (d+1) → Fin (d+1)) → ℂ) (hw : ∀ g, w g ≠ 0 → ∀ j, (g j : ℕ) < d)
+    (k : ℕ) (v : (Fin s → Fin (d + 1)) → ℂ)
+    (w : (Fin (d + 1) → Fin (d + 1)) → ℂ) (hw : ∀ g, w g ≠ 0 → ∀ j, (g j : ℕ) < d)
     (hv : ∀ f, v f ≠ 0 → ∀ i, f (e (Sum.inr i)) = Fin.last d) :
     mSumK k v w =
       mSumK k (fun f => v (Sum.elim f (fun _ => Fin.last d) ∘ e.symm)) w := by
@@ -113,7 +115,7 @@ theorem pattern_moment {m : ℕ} (e : Fin t ⊕ Fin m ≃ Fin s)
     simpa using hv _ h i
   unfold mSumK
   rw [← sum_filter_add_sum_filter_not _ (fun M => ∀ i, M (e (Sum.inr i)) = none)]
-  have hz : ∑ M ∈ (univ.filter (fun M : Fin s → Option (Fin (d+1)) =>
+  have hz : ∑ M ∈ (univ.filter (fun M : Fin s → Option (Fin (d + 1)) =>
       IsPInj M ∧ (msupp M).card = k)).filter (fun M => ¬ ∀ i, M (e (Sum.inr i)) = none),
       mVal v w M = 0 := by
     refine sum_eq_zero fun M hM => ?_
@@ -134,9 +136,7 @@ theorem pattern_moment {m : ℕ} (e : Fin t ⊕ Fin m ≃ Fin s)
     rw [← ext_card (s := m), ← he, relabel_card, hM.1.2]
   · intro M hM
     simp only [mem_filter, mem_univ, true_and] at hM ⊢
-    have hp : IsPInj (extM (m := m) M) := by
-      rintro (l | l) (l' | l') j h h' <;> simp [extM] at h h'
-      rw [hM.1 l l' j h h']
+    have hp := isPInj_extM (m := m) hM.1
     refine ⟨⟨fun _ _ _ h h' => e.symm.injective (hp _ _ _ h h'), ?_⟩, fun i => by simp [extM]⟩
     rw [← relabel_card e, Function.comp_assoc, Equiv.symm_comp_self, Function.comp_id,
       ext_card, hM.2]

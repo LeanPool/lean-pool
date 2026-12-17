@@ -17,9 +17,9 @@ public section
 namespace LiebAll.Cycles.Bands
 
 theorem scan960_741 : cell960.window targets960 741 180 = true := by
-  exact Cell.window_append
-    (Cell.window_append scan960_741_45 scan960_786_45)
-    (Cell.window_append scan960_831_45 scan960_876_45)
+  exact @Cell.window_append cell960 targets960 741 90 90
+    (@Cell.window_append cell960 targets960 741 45 45 scan960_741_45 scan960_786_45)
+    (@Cell.window_append cell960 targets960 831 45 45 scan960_831_45 scan960_876_45)
 
 theorem scan960_921 : cell960.window targets960 921 40 = true := by
   decide +kernel

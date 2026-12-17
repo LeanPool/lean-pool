@@ -46,8 +46,8 @@ theorem Tips.push {hi m a b x : ℕ} {T : Finset ℕ}
 
 /-- The search returns either the original comparison or explicit bounds for both gains. -/
 theorem search_sound {q r D u v n lo m a b : ℕ} {j : Jet} {T S : Finset ℕ}
-    (ha : 0 < r+q) (hs : S.card = n) (hb : ∀ x ∈ S, lo ≤ x ∧ x ≤ 2*q-2)
-    (ht : ∀ x ∈ T, x < lo) (hg : Tips (2*q-2) m a b T)
+    (ha : 0 < r + q) (hs : S.card = n) (hb : ∀ x ∈ S, lo ≤ x ∧ x ≤ 2 * q - 2)
+    (ht : ∀ x ∈ T, x < lo) (hg : Tips (2 * q - 2) m a b T)
     (hj : j.Models (poly q T))
     (hc : search q r D u v n lo (raw q r T) (low q r T) (num T) (den q T) m a b j = true) :
     let Z := T ∪ S

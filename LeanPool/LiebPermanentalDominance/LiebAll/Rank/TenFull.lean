@@ -5,14 +5,10 @@ Authors: Dmitriy Kunisky
 -/
 module
 
-public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.CubicVisit
+public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.TenFull.Width10
+public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.TenFull.Width12
+public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.TenFull.Width14
+public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.TenFull.Width16
+public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.TenFull.Width18
 
 /-! # Full-strip checks at height ten -/
-public section
-namespace LiebAll.Rank
-theorem leaves_9_10 : cubicFull 10 9 560 112 1 = true := by decide +kernel
-theorem leaves_9_12 : cubicFull 12 9 4200 600 7 = true := by decide +kernel
-theorem leaves_9_14 : cubicFull 14 9 4200 600 7 = true := by decide +kernel
-theorem leaves_9_16 : cubicFull 16 9 4200 600 7 = true := by decide +kernel
-theorem leaves_9_18 : cubicFull 18 9 4200 600 7 = true := by decide +kernel
-end LiebAll.Rank

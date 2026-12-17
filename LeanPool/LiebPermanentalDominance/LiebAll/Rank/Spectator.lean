@@ -20,11 +20,11 @@ open scoped ComplexOrder
 namespace Lieb.Durfee
 
 noncomputable def freeze {b q D : ℕ} (hb : b ≤ q)
-    (w : (Fin q → Fin D) → ℂ) (g : Fin (q-b) → Fin D) :
+    (w : (Fin q → Fin D) → ℂ) (g : Fin (q - b) → Fin D) :
     (Fin b → Fin D) → ℂ := fun f => w (joinHead hb f g)
 
 theorem freeze_sym {b q D : ℕ} (hb : b ≤ q)
-    (w : (Fin q → Fin D) → ℂ) (hw : IsSymT w) (g : Fin (q-b) → Fin D) :
+    (w : (Fin q → Fin D) → ℂ) (hw : IsSymT w) (g : Fin (q - b) → Fin D) :
     IsSymT (freeze hb w g) := by
   intro τ f
   unfold freeze
@@ -61,7 +61,7 @@ private theorem join_spectator {b q k D : ℕ} (hk : k ≤ b) (hb : b ≤ q)
   omega
 
 theorem sum_freeze {s b q k D : ℕ} (hks : k ≤ s) (hk : k ≤ b) (hb : b ≤ q)
-    (μ : Nat.Partition (s-k)) (a : (Fin s → Fin D) → ℂ) (w : (Fin q → Fin D) → ℂ) :
+    (μ : Nat.Partition (s - k)) (a : (Fin s → Fin D) → ℂ) (w : (Fin q → Fin D) → ℂ) :
     ∑ g, markedNormSq k hks hk μ a (freeze hb w g) =
       markedNormSq k hks (hk.trans hb) μ a w := by
   unfold markedNormSq
@@ -79,7 +79,7 @@ theorem sum_freeze {s b q k D : ℕ} (hks : k ≤ s) (hk : k ≤ b) (hb : b ≤ 
   rfl
 
 theorem marked_strip_compare {s b q D : ℕ} (h1 : 1 ≤ b) (hbs : b ≤ s) (hbq : b ≤ q)
-    (γ : Nat.Partition s) (β : Nat.Partition (s-b)) (μ : Nat.Partition (s-1))
+    (γ : Nat.Partition s) (β : Nat.Partition (s - b)) (μ : Nat.Partition (s - 1))
     (hh : IsHorizStripOver (YoungDiagram.ofPartition β) (YoungDiagram.ofPartition γ))
     (hb : YoungDiagram.ofPartition β ≤ YoungDiagram.ofPartition μ)
     (hm : YoungDiagram.ofPartition μ ≤ YoungDiagram.ofPartition γ)

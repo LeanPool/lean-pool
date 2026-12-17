@@ -21,13 +21,13 @@ public section
 namespace LiebAll.Cycles.Bands
 
 theorem scan960_21 : cell960.window targets960 21 180 = true := by
-  exact Cell.window_append
-    (Cell.window_append scan960_21_45 scan960_66_45)
-    (Cell.window_append scan960_111_45 scan960_156_45)
+  exact @Cell.window_append cell960 targets960 21 90 90
+    (@Cell.window_append cell960 targets960 21 45 45 scan960_21_45 scan960_66_45)
+    (@Cell.window_append cell960 targets960 111 45 45 scan960_111_45 scan960_156_45)
 
 theorem scan960_201 : cell960.window targets960 201 180 = true := by
-  exact Cell.window_append
-    (Cell.window_append scan960_201_45 scan960_246_45)
-    (Cell.window_append scan960_291_45 scan960_336_45)
+  exact @Cell.window_append cell960 targets960 201 90 90
+    (@Cell.window_append cell960 targets960 201 45 45 scan960_201_45 scan960_246_45)
+    (@Cell.window_append cell960 targets960 291 45 45 scan960_291_45 scan960_336_45)
 
 end LiebAll.Cycles.Bands

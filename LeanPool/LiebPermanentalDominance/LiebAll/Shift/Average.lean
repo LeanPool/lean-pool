@@ -37,7 +37,7 @@ theorem sum {f : Fin n → (Fin n → ℂ) → ℝ} {g : Fin n → ℝ} (h : ∀
     rw [integral_finsetSum _ (fun i _ => (h i).integ)]
     exact sum_congr rfl fun i _ => (h i).eq⟩
 
-theorem bound (hf : Average F u) (hg : Average G v) {a b : ℝ} (h : ∀ z, a-F z+G z ≤ b) :
+theorem bound (hf : Average F u) (hg : Average G v) {a b : ℝ} (h : ∀ z, a - F z + G z ≤ b) :
     a-u+v ≤ b := by
   have he := integral_mono (((integrable_const a).sub hf.integ).add hg.integ)
     (integrable_const b) h

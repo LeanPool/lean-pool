@@ -23,7 +23,7 @@ theorem envelope_anti {m : ℕ} (hn : n ≤ m) (x : ℝ) : envelope m x ≤ enve
   gcongr
 
 private theorem linear_cost {S E k : ℕ} {f : ℝ} (hS : 0 < S)
-    (hf : S*f ≤ E) (he : 20 * E * 5000000^k ≤ 19 * S * 279849^k) :
+    (hf : S * f ≤ E) (he : 20 * E * 5000000 ^ k ≤ 19 * S * 279849 ^ k) :
     f ≤ 19/20 * (279849/5000000:ℝ)^k := by
   have hu : 20 * (E:ℝ) * 5000000^k ≤ 19 * S * (279849:ℝ)^k := by exact_mod_cast he
   rw [div_pow]
@@ -33,17 +33,17 @@ private theorem linear_cost {S E k : ℕ} {f : ℝ} (hS : 0 < S)
   linarith only [hu]
 
 private theorem poly_cost {S E v : ℕ} {f : ℝ} (hS : 0 < S)
-    (hf : S*f ≤ E) (he : 20 * E ≤ 19 * v) :
+    (hf : S * f ≤ E) (he : 20 * E ≤ 19 * v) :
     f ≤ 19/20 * (v / (S:ℝ)) := by
   have hu : 20 * (E:ℝ) ≤ 19 * v := by exact_mod_cast he
   field_simp
   linarith only [hu,hf]
 
 private theorem series_le (h : FrontData μ t z u)
-    (f : ℕ → ℝ) (hf : ∀ j < 110, front μ (matchCap n (j+1)) (j+1) ≤ 19/20 * f (j+1))
+    (f : ℕ → ℝ) (hf : ∀ j < 110, front μ (matchCap n (j + 1)) (j + 1) ≤ 19 / 20 * f (j + 1))
     {x : ℝ} (hx : 0 ≤ x)
-    (he : (∑ j ∈ range 110, f (j+1) * x^(j+1) / (j+1).factorial) ≤
-      exp (envelope n x)-1) :
+    (he : (∑ j ∈ range 110, f (j + 1) * x ^ (j + 1) / (j + 1).factorial) ≤
+      exp (envelope n x) - 1) :
     (∑ j ∈ range (n/2), front μ (matchCap n (j+1)) (j+1) *
       x^(j+1) / (j+1).factorial) ≤ 19/20 * (exp (envelope n x)-1) := by
   have hn := h.ht.hn

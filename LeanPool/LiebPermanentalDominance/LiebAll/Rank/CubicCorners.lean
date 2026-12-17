@@ -81,13 +81,15 @@ private theorem fits_of_ends {lo hi l h a q i w z : ℕ} {A B C : ℚ} {S : Fins
     have left (x : ℕ) (hx : x ∈ S) (hl : ∀ t ∈ S.erase x, L < t) :
         0 ≤ F (S.erase x) L := by
       have h₁ := step x hx hl
-      simpa only [fits, F, L, endsProd, endsPoly, prod_range_succ, block, Nat.cast_mul, Nat.cast_add,
+      simpa only [fits, F, L, endsProd, endsPoly, prod_range_succ, block, Nat.cast_mul,
+        Nat.cast_add,
         Nat.cast_zero, add_zero, zero_add, ge_iff_le, mul_assoc, mul_comm, mul_left_comm, add_assoc,
         add_comm, add_left_comm] using h₁
     have right (x : ℕ) (hx : x ∈ S) (hh : ∀ t ∈ S.erase x, t < H) :
         0 ≤ F (S.erase x) H := by
       have h₁ := step' x hx hh
-      simpa only [fits, F, H, endsProd, endsPoly, prod_range_succ, block, Nat.cast_mul, Nat.cast_add,
+      simpa only [fits, F, H, endsProd, endsPoly, prod_range_succ, block, Nat.cast_mul,
+        Nat.cast_add,
         Nat.cast_zero, add_zero, zero_add, ge_iff_le, mul_assoc, mul_comm, mul_left_comm, add_assoc,
         add_comm, add_left_comm] using h₁
     by_cases hl : L ∈ S
@@ -128,7 +130,7 @@ private theorem fits_of_ends {lo hi l h a q i w z : ℕ} {A B C : ℚ} {S : Fins
 
 theorem cubic_bound {S : Finset ℕ} {q r D u v : ℕ}
     (hc : cubicCheck q r D u v = true) (hr : 0 < r) (hD : 0 < D)
-    (hi : S.card < q) (hb : ∀ x ∈ S, q-r ≤ x ∧ x ≤ 2*q-2) :
+    (hi : S.card < q) (hb : ∀ x ∈ S, q - r ≤ x ∧ x ≤ 2 * q - 2) :
     cost S.card u v (poly q S) / D ≤
       (∏ x ∈ S, (((r+q : ℕ) : ℚ) + x)) / up r S.card -
       (-1 : ℚ)^S.card * (∏ x ∈ S, (x : ℚ)) / down q S.card := by

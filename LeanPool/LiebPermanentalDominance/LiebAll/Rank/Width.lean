@@ -106,7 +106,7 @@ private theorem binomial_test_of_prod_rhoB_self_le_one {r q b K0 : ℕ}
 theorem width_drop {n r : ℕ} (p : Nat.Partition n)
     (hh : (YoungDiagram.ofPartition p).colLen 0 = r + 1) (hr : 1 ≤ r)
     (hq : r + 1 ≤ (YoungDiagram.ofPartition p).rowLen 0)
-    (ht : 1019*r ≤ 250*(YoungDiagram.ofPartition p).rowLen 0 ∨
+    (ht : 1019 * r ≤ 250 * (YoungDiagram.ofPartition p).rowLen 0 ∨
       widthCheck r ((YoungDiagram.ofPartition p).rowLen 0) = true) :
     ∃ w : Nat.Partition n → ℝ, (∀ ν, 0 ≤ w ν) ∧ ∑ ν, w ν = 1 ∧
       (∀ ν, w ν ≠ 0 → (YoungDiagram.ofPartition ν).colLen 0 ≤ r) ∧
@@ -139,7 +139,8 @@ theorem width_of_check {r q : ℕ} {exc : List ℕ}
 theorem ordinary_7 : ordinaryWidths 7 [8,10,12,14] = true := by decide +kernel
 theorem ordinary_8 : ordinaryWidths 8 [10,12,14,16,18] = true := by decide +kernel
 theorem ordinary_9 : ordinaryWidths 9 [10,12,14,16,18,20,22] = true := by decide +kernel
-theorem ordinary_10 : ordinaryWidths 10 [11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27] = true :=
+theorem ordinary_10 : ordinaryWidths 10 [11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27] =
+    true :=
   by decide +kernel
 
 end LiebAll.Rank

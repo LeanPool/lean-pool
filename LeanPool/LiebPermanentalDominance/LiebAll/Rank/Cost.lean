@@ -46,7 +46,7 @@ private theorem coeff_bound (S : Finset ℕ) (f : ℕ → ℕ) (B : ℕ)
       linarith only [hu3,h,h',h'',h''']
 
 theorem third_le {q : ℕ} (hq : 3 ≤ q) {S : Finset ℕ} (hS : S.card = q)
-    (hb : ∀ x ∈ S, x ≤ 2*q-2) :
+    (hb : ∀ x ∈ S, x ≤ 2 * q - 2) :
     third q (poly q S) ≤ 32*(q : ℚ)^6 := by
   have hs := coeff_bound S (fun x => q+x) (3*q) (fun x hx => by have := hb x hx; omega)
   rw [hS] at hs
@@ -95,7 +95,7 @@ theorem third_le {q : ℕ} (hq : 3 ≤ q) {S : Finset ℕ} (hS : S.card = q)
 
 
 theorem high_ge {q r : ℕ} {S : Finset ℕ} (hr : r ≤ q)
-    (hS : S.card = q) (hb : ∀ x ∈ S, q-r ≤ x) :
+    (hS : S.card = q) (hb : ∀ x ∈ S, q - r ≤ x) :
     (up (2*q) q : ℚ) ≤ ∏ x ∈ S, (((r+q : ℕ) : ℚ) + x) := by
   have h (T : Finset ℕ) (ht : ∀ x ∈ T, q-r ≤ x) :
       (∏ j ∈ range T.card, (((2*q : ℕ) : ℚ) + j)) ≤ ∏ x ∈ T, (((r+q : ℕ) : ℚ) + x) := by

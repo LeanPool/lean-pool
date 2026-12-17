@@ -81,7 +81,7 @@ theorem tree_sound {a hi C n lo A B : ℕ} {leaf : Finset ℕ → Bool} {S T : F
     leaf i (q-10) (down q i*6) (up 10 i*6) ∅
 
 theorem odd_tree_bound {q : ℕ} {Y : Finset ℕ} {leaf : Finset ℕ → Bool}
-    (hc : Y.card = q-1) (hb : ∀ x ∈ Y, q-10 ≤ x ∧ x ≤ 2*q-2)
+    (hc : Y.card = q - 1) (hb : ∀ x ∈ Y, q - 10 ≤ x ∧ x ≤ 2 * q - 2)
     (ht : oddTree q leaf = true) :
     (∑ x ∈ Y, ((q : ℚ)+x)) / 6 ≤ evals Y (10+q) / up 10 Y.card -
       evals Y 0 / down q Y.card ∨ leaf Y = true := by

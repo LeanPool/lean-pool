@@ -23,7 +23,8 @@ theorem shift_spec {q r : ℕ} {γ : YoungDiagram} {S : Finset (ℕ × ℕ)}
   simp only [fullStrip, mem_image, mem_range] at hx'
   obtain ⟨j, hj, rfl⟩ := hx'
   have := γ.colLen_anti 0 j (Nat.zero_le _)
-  have hpos : 0 < γ.colLen j := YoungDiagram.mem_iff_lt_colLen.mp (YoungDiagram.mem_iff_lt_rowLen.mpr hj)
+  have hpos : 0 < γ.colLen j := YoungDiagram.mem_iff_lt_colLen.mp
+    (YoungDiagram.mem_iff_lt_rowLen.mpr hj)
   simp only [shift, boxContent]
   omega
 

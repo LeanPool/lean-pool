@@ -18,7 +18,7 @@ open Columns Durfee Finset
 
 variable {β γ : YoungDiagram} {r q : ℕ} {S : Finset (ℕ × ℕ)}
 
-theorem columns (hβ : β.colLen 0 = r) (htail : r+1 ≤ β.rowLen (r-1)) (hle : γ ≤ β)
+theorem columns (hβ : β.colLen 0 = r) (htail : r + 1 ≤ β.rowLen (r - 1)) (hle : γ ≤ β)
     (hrow : β.rowLen 0 ≤ q) (hr : 1 ≤ r) (hrq : r < q) (hS : IsLegalRemoval γ S) :
     ∃ e d, ColumnData β γ S r q e d := by
   obtain ⟨e,hbij,hinc⟩ := Columns.sorted hS

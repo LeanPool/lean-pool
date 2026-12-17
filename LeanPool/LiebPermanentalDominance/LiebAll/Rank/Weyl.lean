@@ -15,10 +15,11 @@ namespace LiebAll.Rank
 open Finset Lieb Lieb.SWD Lieb.Durfee Lieb.Durfee.HD7
 
 theorem sliceWeight_spechtChar {s k b : ℕ}
-    (γ : Nat.Partition s) (μ : Nat.Partition (s-k))
+    (γ : Nat.Partition s) (μ : Nat.Partition (s - k))
     (hrow : (YoungDiagram.ofPartition γ).rowLen 0 = b)
     {J : Finset (ℕ × ℕ)} (hJ : IsLegalRemoval (YoungDiagram.ofPartition γ) J)
-    (hJk : J.card = k) (hμ : YoungDiagram.ofPartition μ = removeDiag (YoungDiagram.ofPartition γ) J) :
+    (hJk : J.card = k) (hμ : YoungDiagram.ofPartition μ =
+      removeDiag (YoungDiagram.ofPartition γ) J) :
     spechtChar μ 1 = (sliceWeight J (fullStrip (YoungDiagram.ofPartition γ)) : ℂ) *
       (∏ x ∈ J, ((b:ℂ)-boxContent x)) / (s.descFactorial k:ℂ) * spechtChar γ 1 := by
   have h := arbitrary_hook_ratio hrow hJ

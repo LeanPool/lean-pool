@@ -31,7 +31,7 @@ private theorem specht_ofReal {m : ℕ} (β : Nat.Partition m) :
   simp
 
 private theorem strip_specht {s q k : ℕ} (hkq : k ≤ q) (hqs : q ≤ s)
-    (γ : Nat.Partition s) (α₀ : Nat.Partition (s-q)) (μ : Nat.Partition (s-k))
+    (γ : Nat.Partition s) (α₀ : Nat.Partition (s - q)) (μ : Nat.Partition (s - k))
     (hrow : (YoungDiagram.ofPartition γ).rowLen 0 = q)
     (hcol : (YoungDiagram.ofPartition γ).colLen 0 < q)
     (hα₀ : YoungDiagram.ofPartition α₀ = removeDiag (YoungDiagram.ofPartition γ)
@@ -56,10 +56,10 @@ private theorem shape_from_strip {γ : YoungDiagram} {s k : ℕ} (hc : γ.card =
   exact ⟨_, YoungDiagram.ofPartition_toPartition hcard⟩
 
 public theorem stripGain_le {n s : ℕ} (γ : Nat.Partition s)
-    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n+2)
-    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = n+2)
-    (a : (Fin s → Fin (n+2)) → ℂ) (ha : centralProj (d := n+2) γ *ᵥ a = a)
-    (w : (Fin (n+2) → Fin (n+2)) → ℂ) (hw' : IsSymT w)
+    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n + 2)
+    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = n + 2)
+    (a : (Fin s → Fin (n + 2)) → ℂ) (ha : centralProj (d := n + 2) γ *ᵥ a = a)
+    (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) (hw' : IsSymT w)
     {X Y : Finset (ℕ × ℕ)} (hX : IsLegalRemoval (YoungDiagram.ofPartition γ) X)
     (hY : IsLegalRemoval (YoungDiagram.ofPartition γ) Y)
     (hx : X.card = 1) (hxy : X ⊆ Y) (hp : 0 < sliceWeight X Y) :
