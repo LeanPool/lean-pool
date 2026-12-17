@@ -21,9 +21,9 @@ classification:
   - 65M06
 sources:
 - title: LeanLorentzInvariance
-  id: https://github.com/gpartin/LeanLorentzInvariance/tree/63307b2a2c82d27e4cebdbd56b67887a3b00070f
+  id: https://github.com/gpartin/LeanLorentzInvariance/tree/ba1c66eb7764d62e64ec71a0d7cdf13090886ab1
   relationship: other
-  note: Rotation and earlier results. The paired calibration is new here.
+  note: The upstream port includes the reviewed extensions originally proved here.
 - title: LeanLorentzInvariance packet windows and fixed boosts
   id: https://github.com/gpartin/LeanLorentzInvariance/tree/6d9b2df936716af6407c46f2270d62a21c46fede
   relationship: other

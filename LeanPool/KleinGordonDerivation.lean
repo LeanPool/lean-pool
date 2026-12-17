@@ -19,7 +19,7 @@ public import LeanPool.KleinGordonDerivation.Core.KleinGordon014EvolutionConverg
 /-!
 # General smooth-reference convergence for a C19 Klein-Gordon lattice
 
-Source: url:https://github.com/gpartin/LeanKleinGordonDerivation/tree/267aa174933cae6ddf1f7807a5198a5a318d8572
+Source: url:https://github.com/gpartin/LeanKleinGordonDerivation/tree/f7175e54e59c65d28dc6b5bf060a4d36f8ea74c8
 Authors: G. D. Partin
 Status: verified
 Main declarations: `KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger`,
