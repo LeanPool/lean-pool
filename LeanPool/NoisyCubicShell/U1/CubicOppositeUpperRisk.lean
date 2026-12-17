@@ -77,7 +77,8 @@ theorem upperPanelMass_total (R : ℕ) (u : ℝ) (hu : 0 ≤ u) (hs : 629856 * u
   apply spinDataProduct_total
   · exact (U1.sum_univ_with_fintype _ _ _ _).trans (selectedThermalAtom_total u hu hs Q)
   · exact
-      (U1.sum_univ_with_fintype _ _ _ _).trans (physicalDetectorMass_total (W := OppositePanelIndex R) δ)
+      (U1.sum_univ_with_fintype _ _ _ _).trans
+        (physicalDetectorMass_total (W := OppositePanelIndex R) δ)
 
 private def rawUpperExtension (R : ℕ) (g : UpperPanelDual R) : RF →+ Bit :=
   let W := (Submodule.exists_isCompl (upperPanelSpan R)).choose

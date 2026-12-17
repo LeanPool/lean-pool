@@ -124,7 +124,7 @@ theorem selectedHaarRisk_half_upper (r : ℕ) (u : ℝ) (hu : 0 ≤ u) (hs : 629
 /-- Native weak bound for the exact same selected Haar + thermal + detector
 Bayes risk as the strong theorem. No external zero-label theorem is used. -/
 theorem cubicSelectedHaarRisk_weak (r : ℕ) (u : ℝ) (hu : 0 ≤ u) (hs : 629856 * u < 1) (δ : ℝ)
-    (hδ₀ : 0 ≤ δ) (hδ₁ : δ ≤ 1) {a₀ : ℝ} (ha : biasScale r (δ ^ 2) ≤ a₀) (ha₁ : a₀ < 1) :
+    (_hδ₀ : 0 ≤ δ) (_hδ₁ : δ ≤ 1) {a₀ : ℝ} (ha : biasScale r (δ ^ 2) ≤ a₀) (ha₁ : a₀ < 1) :
     0 ≤ 1 / 2 - cubicSelectedHaarRisk (r + 1) u hu hs δ ∧
       1 / 2 - cubicSelectedHaarRisk (r + 1) u hu hs δ ≤
         Real.sqrt (16 / sideLength r * (a₀ / (1 - a₀) ^ 2)) / 2 :=
