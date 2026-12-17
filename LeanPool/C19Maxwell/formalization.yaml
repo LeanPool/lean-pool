@@ -15,7 +15,7 @@ classification:
   - 35L05
 sources:
 - title: LeanMaxwellDerivation
-  id: https://github.com/gpartin/LeanMaxwellDerivation/tree/d097c32c77979b0fdd37470f9c70de91e99d6f5a
+  id: https://github.com/gpartin/LeanMaxwellDerivation/tree/cf286dd640731f6266bc4b017abcd0c9f0197813
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
 related_formalizations:

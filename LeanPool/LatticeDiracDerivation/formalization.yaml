@@ -24,7 +24,7 @@ classification:
   - 81R20
 sources:
 - title: LeanDiracDerivation
-  id: https://github.com/gpartin/LeanDiracDerivation/tree/88320fa6e5e5be5f8333c09e674867fc4c8947a1
+  id: https://github.com/gpartin/LeanDiracDerivation/tree/ea8060a4994a36c8b0f7c457f859759a680bc1de
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
 related_formalizations:

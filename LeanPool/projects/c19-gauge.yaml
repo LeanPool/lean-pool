@@ -13,9 +13,9 @@ source:
   title: LeanGaugeDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanGaugeDerivation/tree/4a767cd083b7b983f7473f0bc54ae13b73ea259c
+  url: https://github.com/gpartin/LeanGaugeDerivation/tree/f6de20bd2b62e6c4960f279b0f2e3745242ec32e
   github_repo: gpartin/LeanGaugeDerivation
-  commit: 4a767cd083b7b983f7473f0bc54ae13b73ea259c
+  commit: f6de20bd2b62e6c4960f279b0f2e3745242ec32e
 license: MIT
 status: verified
 provenance: AI

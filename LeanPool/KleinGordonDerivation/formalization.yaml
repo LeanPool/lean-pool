@@ -20,7 +20,7 @@ classification:
   - 81T25
 sources:
 - title: Lean Klein-Gordon and Schrodinger Derivation
-  id: https://github.com/gpartin/LeanKleinGordonDerivation/tree/f7175e54e59c65d28dc6b5bf060a4d36f8ea74c8
+  id: https://github.com/gpartin/LeanKleinGordonDerivation/tree/f9d90a57d891ddec4bdc9008cab667f95ed7ff86
   relationship: other
   note: The Lean Pool card cites the upstream formalization revision.
 related_formalizations:

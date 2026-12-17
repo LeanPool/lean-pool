@@ -16,7 +16,7 @@ classification:
   - 65M06
 sources:
 - title: C19Core
-  id: https://github.com/gpartin/C19Core/tree/42fa2f292425e150ec916830c7422ad3d5ef5d6b
+  id: https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
 related_formalizations:

@@ -68,11 +68,12 @@ public import LeanPool.C19Core.Dynamics
 public import LeanPool.C19Core.Incident
 public import LeanPool.C19Core.C19Fourier
 public import LeanPool.C19Core.V37Substrate
+public import LeanPool.C19Core.Reversal
 
 /-!
 # Reciprocal C19 lattice action and first variation
 
-Source: url:https://github.com/gpartin/C19Core/tree/42fa2f292425e150ec916830c7422ad3d5ef5d6b
+Source: url:https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanDirac.substrate_action`, `LeanDirac.substrate_action_variation`

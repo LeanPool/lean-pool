@@ -9,14 +9,14 @@ summary: A freely evolving axial C19 lattice gives two ordered positive pulse ph
 branch: mathematical physics
 entry_module: LeanPool.C19Pulse
 authors:
-- Greg D. Partin
+- G. D. Partin
 source:
   title: C19Fields v1.0.0 — Finite phase shifts and apparent acceleration in a prepared v40.5 lattice
   authors:
-  - Greg D. Partin
-  url: https://github.com/gpartin/LeanDarkEnergyDerivation/blob/af82ee47ec9f202b9628c8d51abd2cb74ddcc3f0/README.md
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanDarkEnergyDerivation/blob/a17b8326a6982231586fd0cad19fa6befad17b45/README.md
   github_repo: gpartin/LeanDarkEnergyDerivation
-  commit: af82ee47ec9f202b9628c8d51abd2cb74ddcc3f0
+  commit: a17b8326a6982231586fd0cad19fa6befad17b45
 license: MIT
 status: verified
 provenance: AI

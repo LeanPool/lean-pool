@@ -69,7 +69,7 @@ public import LeanPool.C19OpticalMetric.OpticalBridge
 /-!
 # A local optical metric from the C19 lattice symbol
 
-Source: url:https://github.com/gpartin/LeanMetricDerivation/tree/a019e3a76543bca1a612f7807443cf86ab775ef9
+Source: url:https://github.com/gpartin/LeanMetricDerivation/tree/baecb6ed73140d018e817291b609d29e85c48594
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanMetric.LocalTensor.opticalMetric`,

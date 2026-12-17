@@ -21,7 +21,7 @@ classification:
   - 65M06
 sources:
 - title: LeanLorentzInvariance
-  id: https://github.com/gpartin/LeanLorentzInvariance/tree/ba1c66eb7764d62e64ec71a0d7cdf13090886ab1
+  id: https://github.com/gpartin/LeanLorentzInvariance/tree/6f1aac2b5d2d97b99544b831b947ca263cca7d71
   relationship: other
   note: The upstream port includes the reviewed extensions originally proved here.
 - title: LeanLorentzInvariance packet windows and fixed boosts

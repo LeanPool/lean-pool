@@ -19,9 +19,9 @@ source:
   title: LeanDiracDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanDiracDerivation/tree/88320fa6e5e5be5f8333c09e674867fc4c8947a1
+  url: https://github.com/gpartin/LeanDiracDerivation/tree/ea8060a4994a36c8b0f7c457f859759a680bc1de
   github_repo: gpartin/LeanDiracDerivation
-  commit: 88320fa6e5e5be5f8333c09e674867fc4c8947a1
+  commit: ea8060a4994a36c8b0f7c457f859759a680bc1de
 license: MIT
 status: verified
 provenance: mix

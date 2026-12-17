@@ -82,7 +82,7 @@ public import LeanPool.LatticeDiracDerivation.FieldBridge
 /-!
 # Free linearized Dirac sector from a reciprocal C19 lattice action
 
-Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/88320fa6e5e5be5f8333c09e674867fc4c8947a1
+Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/ea8060a4994a36c8b0f7c457f859759a680bc1de
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanDirac.complete_dirac_derivation`,

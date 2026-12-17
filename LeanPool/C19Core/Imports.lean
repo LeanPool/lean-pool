@@ -15,6 +15,7 @@ public import LeanPool.C19Core.ExteriorArea
 public import LeanPool.C19Core.Foundation
 public import LeanPool.C19Core.Incident
 public import LeanPool.C19Core.OrbitTools
+public import LeanPool.C19Core.Reversal
 public import LeanPool.C19Core.Stationarity
 public import LeanPool.C19Core.Submission
 public import LeanPool.C19Core.SubstrateAction

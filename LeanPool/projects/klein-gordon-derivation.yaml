@@ -17,9 +17,9 @@ source:
   title: Lean Klein-Gordon and Schrodinger Derivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanKleinGordonDerivation/tree/f7175e54e59c65d28dc6b5bf060a4d36f8ea74c8
+  url: https://github.com/gpartin/LeanKleinGordonDerivation/tree/f9d90a57d891ddec4bdc9008cab667f95ed7ff86
   github_repo: gpartin/LeanKleinGordonDerivation
-  commit: f7175e54e59c65d28dc6b5bf060a4d36f8ea74c8
+  commit: f9d90a57d891ddec4bdc9008cab667f95ed7ff86
 license: MIT
 status: verified
 provenance: AI

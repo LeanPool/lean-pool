@@ -12,9 +12,9 @@ source:
   title: LeanGravityDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanGravityDerivation/tree/dc23a2b0e899feb807e326cf0e5ec1b8f2194670
+  url: https://github.com/gpartin/LeanGravityDerivation/tree/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d
   github_repo: gpartin/LeanGravityDerivation
-  commit: dc23a2b0e899feb807e326cf0e5ec1b8f2194670
+  commit: dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d
 license: MIT
 status: verified
 provenance: AI

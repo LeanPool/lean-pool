@@ -12,9 +12,9 @@ source:
   title: LeanMaxwellDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanMaxwellDerivation/tree/d097c32c77979b0fdd37470f9c70de91e99d6f5a
+  url: https://github.com/gpartin/LeanMaxwellDerivation/tree/cf286dd640731f6266bc4b017abcd0c9f0197813
   github_repo: gpartin/LeanMaxwellDerivation
-  commit: d097c32c77979b0fdd37470f9c70de91e99d6f5a
+  commit: cf286dd640731f6266bc4b017abcd0c9f0197813
 license: MIT
 status: verified
 provenance: AI

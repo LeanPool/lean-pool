@@ -58,11 +58,12 @@ public import LeanPool.C19FreeWaveLorentz.DiracPacketWindow
 public import LeanPool.C19FreeWaveLorentz.FixedBoostRefinement
 public import LeanPool.C19FreeWaveLorentz.CommonClock
 public import LeanPool.C19FreeWaveLorentz.VacuumFourierBasis
+public import LeanPool.C19FreeWaveLorentz.MovingClock
 
 /-!
 # Quantitative Lorentz bounds for free waves on the C19 cubic lattice
 
-Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/ba1c66eb7764d62e64ec71a0d7cdf13090886ab1
+Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/6f1aac2b5d2d97b99544b831b947ca263cca7d71
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanLorentz.free_wave_frame_refinement`,

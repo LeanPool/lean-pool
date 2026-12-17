@@ -28,7 +28,7 @@ noncomputable section
 twelve times the squared mesh, in units with vacuum speed one. -/
 def pitch (a e i j k : ℝ) := a * e * Real.sqrt (zoom19 a i j k / 12)
 
-private theorem normalizedZoomLimit {a : ℕ → ℝ} {i j k : ℝ}
+theorem normalizedZoomLimit {a : ℕ → ℝ} {i j k : ℝ}
     (dir : i ^ 2 + j ^ 2 + k ^ 2 = 1) (ha : Tendsto a atTop (𝓝 0)) :
     Tendsto (fun n => zoom19 (a n) i j k) atTop (𝓝 12) := by
   simpa only [dir, mul_one] using (spatial_refinement ha i j k).2
@@ -138,6 +138,8 @@ theorem speedLimit {a e T y : ℕ → ℝ} {i j k f : ℝ} (dir : i ^ 2 + j ^ 2 
   unfold pitch
   congr 1
   field_simp
+
+alias speedLimitEventually := speedLimit
 
 end
 end LeanMetric.LocalTensor

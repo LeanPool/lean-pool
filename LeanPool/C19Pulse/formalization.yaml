@@ -8,7 +8,7 @@ project:
     A separate preparation chosen for a 6/19 target gives a unique fit to the
     specified flat two-interval comparison. The model does not select that target.
   authors:
-  - Greg D. Partin
+  - G. D. Partin
   license: MIT
 classification:
   msc2020:
@@ -16,7 +16,7 @@ classification:
   - 65M06
 sources:
 - title: C19Fields v1.0.0 — Finite phase shifts and apparent acceleration in a prepared v40.5 lattice
-  id: https://github.com/gpartin/LeanDarkEnergyDerivation/blob/af82ee47ec9f202b9628c8d51abd2cb74ddcc3f0/README.md
+  id: https://github.com/gpartin/LeanDarkEnergyDerivation/blob/a17b8326a6982231586fd0cad19fa6befad17b45/README.md
   relationship: other
   note: Original V1 proof and scope. The related C19FieldSectors project provides the earlier lattice background.
 related_formalizations:

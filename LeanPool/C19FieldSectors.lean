@@ -17,7 +17,7 @@ public import LeanPool.C19FieldSectors.Stage2.ThreeSectors
 /-!
 # Clock Green function and inverse-distance response on C19
 
-Source: url:https://github.com/gpartin/LeanGravityDerivation/tree/dc23a2b0e899feb807e326cf0e5ec1b8f2194670
+Source: url:https://github.com/gpartin/LeanGravityDerivation/tree/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanEinstein.Stage2.clock_from_measured_energy`,

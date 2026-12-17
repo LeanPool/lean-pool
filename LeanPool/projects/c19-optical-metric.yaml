@@ -12,9 +12,9 @@ source:
   title: LeanMetricDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanMetricDerivation/tree/a019e3a76543bca1a612f7807443cf86ab775ef9
+  url: https://github.com/gpartin/LeanMetricDerivation/tree/baecb6ed73140d018e817291b609d29e85c48594
   github_repo: gpartin/LeanMetricDerivation
-  commit: a019e3a76543bca1a612f7807443cf86ab775ef9
+  commit: baecb6ed73140d018e817291b609d29e85c48594
 license: MIT
 status: verified
 provenance: AI

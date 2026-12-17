@@ -14,7 +14,7 @@ public import LeanPool.C19Maxwell.Maxwell
 /-!
 # Source-free Maxwell fields from a prepared C19 wave
 
-Source: url:https://github.com/gpartin/LeanMaxwellDerivation/tree/d097c32c77979b0fdd37470f9c70de91e99d6f5a
+Source: url:https://github.com/gpartin/LeanMaxwellDerivation/tree/cf286dd640731f6266bc4b017abcd0c9f0197813
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell`,

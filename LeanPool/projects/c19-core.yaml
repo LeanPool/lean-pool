@@ -12,9 +12,9 @@ source:
   title: C19Core
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/C19Core/tree/42fa2f292425e150ec916830c7422ad3d5ef5d6b
+  url: https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481
   github_repo: gpartin/C19Core
-  commit: 42fa2f292425e150ec916830c7422ad3d5ef5d6b
+  commit: 256162ba4119650411258c4776638458ad21a481
 license: MIT
 status: verified
 provenance: mix

@@ -16,7 +16,7 @@ classification:
   - 53Z05
 sources:
 - title: LeanGaugeDerivation
-  id: https://github.com/gpartin/LeanGaugeDerivation/tree/4a767cd083b7b983f7473f0bc54ae13b73ea259c
+  id: https://github.com/gpartin/LeanGaugeDerivation/tree/f6de20bd2b62e6c4960f279b0f2e3745242ec32e
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
 related_formalizations:

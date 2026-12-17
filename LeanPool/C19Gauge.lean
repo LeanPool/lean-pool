@@ -77,7 +77,7 @@ public import LeanPool.C19Gauge.TimeCharge
 /-!
 # Phase symmetry and source obstructions on the C19 lattice
 
-Source: url:https://github.com/gpartin/LeanGaugeDerivation/tree/4a767cd083b7b983f7473f0bc54ae13b73ea259c
+Source: url:https://github.com/gpartin/LeanGaugeDerivation/tree/f6de20bd2b62e6c4960f279b0f2e3745242ec32e
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanGauge.no_section`, `LeanGauge.curved_square`, `LeanGauge.native_overlap`,

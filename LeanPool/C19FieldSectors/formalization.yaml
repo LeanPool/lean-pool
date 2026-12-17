@@ -16,7 +16,7 @@ classification:
   - 35J08
 sources:
 - title: LeanGravityDerivation
-  id: https://github.com/gpartin/LeanGravityDerivation/tree/dc23a2b0e899feb807e326cf0e5ec1b8f2194670
+  id: https://github.com/gpartin/LeanGravityDerivation/tree/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
 related_formalizations:
@@ -29,7 +29,7 @@ related_formalizations:
   relationship: adapts
   note: Preserves the accepted statements and hypotheses, including downstream review edits.
 - name: C19FieldSectors legacy joint theorem
-  id: https://github.com/gpartin/C19FieldSectors/tree/f32161f73a1791e94881dc7fff30d82504553789
+  id: https://github.com/gpartin/C19FieldSectors/tree/34aec22ed64eefd1da6036b797392b114913926f
   relationship: adapts
   note: The two joint results remain accessible through their original imports and are excluded
     from the gravity headline results.

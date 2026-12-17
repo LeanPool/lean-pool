@@ -15,7 +15,7 @@ classification:
   - 35L05
 sources:
 - title: LeanMetricDerivation
-  id: https://github.com/gpartin/LeanMetricDerivation/tree/a019e3a76543bca1a612f7807443cf86ab775ef9
+  id: https://github.com/gpartin/LeanMetricDerivation/tree/baecb6ed73140d018e817291b609d29e85c48594
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
 - title: A χ-regulated local optical metric on the C19 lattice
