@@ -12,7 +12,7 @@ classification:
   - 05C62
   - 05C75
 sources:
-- title: 'Three open questions on multithreshold graphs'
+- title: 'On Three Open Questions of Puleo on Multithreshold Graphs'
   id: https://github.com/linh-math-proofs/puleo-multithreshold-graphs/blob/7737283b4bc1845418f39ac0412759fcde3ba7fe/NOTE.pdf
   relationship: adapts
 - title: 'Some results on multithreshold graphs'

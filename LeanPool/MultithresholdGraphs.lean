@@ -11,7 +11,7 @@ public import LeanPool.MultithresholdGraphs.Results
 /-!
 # Three open questions on multithreshold graphs
 
-Source: arxiv:1905.00099v1, url:https://github.com/linh-math-proofs/puleo-multithreshold-graphs/tree/7737283b4bc1845418f39ac0412759fcde3ba7fe
+Source: url:https://github.com/linh-math-proofs/puleo-multithreshold-graphs/blob/7737283b4bc1845418f39ac0412759fcde3ba7fe/NOTE.pdf
 Authors: Linh V. H. Le
 Status: verified
 Main declarations: `MultithresholdGraphs.thresholdNumber_spec`,

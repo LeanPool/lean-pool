@@ -7,9 +7,8 @@ entry_module: LeanPool.MultithresholdGraphs
 authors:
   - Linh V. H. Le
 source:
-  title: 'Three open questions on multithreshold graphs'
-  url: https://github.com/linh-math-proofs/puleo-multithreshold-graphs/tree/7737283b4bc1845418f39ac0412759fcde3ba7fe
-  arxiv: 1905.00099v1
+  title: 'On Three Open Questions of Puleo on Multithreshold Graphs'
+  url: https://github.com/linh-math-proofs/puleo-multithreshold-graphs/blob/7737283b4bc1845418f39ac0412759fcde3ba7fe/NOTE.pdf
   github_repo: linh-math-proofs/puleo-multithreshold-graphs
   commit: 7737283b4bc1845418f39ac0412759fcde3ba7fe
   announcement_date: '2026-11-28T00:43:42Z'
@@ -57,7 +56,8 @@ main_results:
     informal: >-
       The threshold number is unbounded when the threshold dimension of the complement is two.
     source_ref: >-
-      Le’s registered note, Part II, and Puleo’s Open Question 4 in Section 4.
+      Le’s registered note, Part II. Puleo poses Open Question 4 in Section 4
+      (https://arxiv.org/pdf/1905.00099#page=6).
 tags:
   - simple-graphs
   - threshold-graphs
