@@ -27,7 +27,8 @@ Complete Lean 4 proof resolving both open questions of Gregory J. Puleo,
 
 ## Proof Architecture
 1. Isomorphism invariance and strict perturbation of vertex ranks.
-2. Puleo's complement involution (`isMinusOneOneTThreshold_compl_iff`, `t ↦ (t + 3) / (t - 1)`).
+2. The complement involution from the proof of Theorem 1 in Le's note
+   (`isMinusOneOneTThreshold_compl_iff`, `t ↦ (t + 3) / (t - 1)`).
 3. Exact threshold cutoffs `I(3 K_2) = (3, ∞)` and `I((3 K_2)ᶜ) = (1, 3)` separating across `t = 3`.
 4. Master gluing reduction from dense separation on `(1, 3)` to injectivity on `(1, ∞)`.
 5. Rescaling a `(1/2 + ℤ/Q)` lattice to construct open-band representations.
@@ -171,9 +172,9 @@ lemma IsStrictMinusOneOneTRep.nonedge_lt_t {V : Type*} {t : ℝ} (ht : 1 < t) {G
     r v + r w < t := by
   rcases (hr v w hvw).2 h with h1 | ⟨_, h2⟩ <;> linarith
 
-/-- **Strict Perturbation Lemma** (Jamison–Sprague 2020, Lemma 2.1): on any finite vertex type `V`
-and `t > 1`, `G` is `(-1, 1, t)`-threshold iff `G` admits a strict representation avoiding
-`{-1, 1, t}`. -/
+/-- Three-threshold boundary avoidance, a consequence of the general perturbation lemma
+in Jamison and Sprague, *Double-threshold permutation graphs*, Lemma 2.1. The ranks
+can be chosen so every distinct-vertex rank sum avoids the fixed thresholds `{-1, 1, t}`. -/
 theorem isMinusOneOneTThreshold_iff_strict {V : Type*} [Finite V] {t : ℝ} (ht : 1 < t)
     (G : SimpleGraph V) :
     IsMinusOneOneTThreshold t G ↔ ∃ r : V → ℝ, IsStrictMinusOneOneTRep t G r := by
@@ -232,7 +233,7 @@ theorem isMinusOneOneTThreshold_iff_strict {V : Type*} [Finite V] {t : ℝ} (ht 
 
 /-! ### 2. Complement Involution (`t ↦ (t + 3) / (t - 1)`) -/
 
-/-- Puleo's complement parameter involution `φ(t) = (t + 3) / (t - 1) = 1 + 4 / (t - 1)`. -/
+/-- Complement involution `φ(t) = (t + 3) / (t - 1)` from the proof of Theorem 1 in Le's note. -/
 noncomputable def complementParam (t : ℝ) : ℝ := (t + 3) / (t - 1)
 
 lemma complementParam_gt_one {t : ℝ} (ht : 1 < t) : 1 < complementParam t := by

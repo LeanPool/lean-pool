@@ -31,32 +31,32 @@ main_results:
     informal: >-
       Every finite simple graph has a multithreshold representation with its minimum threshold number.
     source_ref: >-
-      Le’s registered Solution, thresholdNumber_spec. Puleo defines threshold number in Section 1.
+      Le’s registered BoundednessOQ4, thresholdNumber_spec. Puleo defines threshold number in Section 1.
   - declaration: MultithresholdGraphs.thresholdDim_spec
     informal: >-
       Every finite simple graph has a threshold cover with its minimum threshold dimension.
     source_ref: >-
-      Le’s registered Solution, thresholdDim_spec. Puleo uses the threshold-cover dimension in Section 4.
+      Le’s registered BoundednessOQ4, thresholdDim_spec. Puleo defines threshold dimension in Section 1.
   - declaration: MultithresholdGraphs.classCt_ne_of_ne
     informal: >-
       Distinct real parameters above one define distinct classes of finite simple graphs.
     source_ref: >-
-      Le’s registered note, Theorem I.1. This resolves Puleo’s Open Question 3 in Section 4.
+      The pairwise-distinctness statement of Theorem 1 on page 1 of Le’s registered note. This resolves Puleo’s Open Question 3 in Section 4.
   - declaration: MultithresholdGraphs.puleo_open_question_2_true
     informal: >-
       The classes with real parameter above one are uncountable.
     source_ref: >-
-      Le’s registered note, Part I, and the second question in Section 4 of Puleo.
+      The cardinality consequence of Theorem 1 on page 1 of Le’s registered note. Puleo poses Open Question 2 in Section 4.
   - declaration: MultithresholdGraphs.puleo_open_question_3_false
     informal: >-
       No two distinct parameters above one give the same class.
     source_ref: >-
-      Le’s registered Solution, puleo_open_question_3_false, answering Puleo’s Open Question 3.
+      The pairwise-distinctness statement of Theorem 1 on page 1 of Le’s registered note, answering Puleo’s Open Question 3.
   - declaration: MultithresholdGraphs.puleo_open_question_4_false
     informal: >-
       The threshold number is unbounded when the threshold dimension of the complement is two.
     source_ref: >-
-      Le’s registered note, Part II. Puleo poses Open Question 4 in Section 4
+      Theorem 2 and its unboundedness consequence on page 2 of Le’s registered note. Puleo poses Open Question 4 in Section 4
       (https://arxiv.org/pdf/1905.00099#page=6).
 tags:
   - simple-graphs
