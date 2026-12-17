@@ -7,7 +7,7 @@ Authors: Mark Gladden and AbPh contributors
 module
 
 public import LeanPool.NoisyCubicShell.U1.CubicQuadrantCutoffRemoval
-public import Mathlib.NumberTheory.Padics.RingHoms
+public import LeanPool.NoisyCubicShell.U1.CubicTwoAdicRadius
 public import Mathlib.Topology.UniformSpace.UniformApproximation
 
 /-! # Cubic Quadrant Padic Profile -/
@@ -152,23 +152,11 @@ theorem quadrantPadicDecision_oscillation (hδ₀ : 0 < δ) (hδ₁ : δ ≤ 1) 
 /-- Every fixed digit projection is constant in a metric neighborhood. -/
 theorem toZModPow_eq_of_dist_le (s : ℕ) (a b : ℤ_[2]) (h : dist a b ≤ (2 : ℝ) ^ (-(s : ℤ))) :
     PadicInt.toZModPow s a = PadicInt.toZModPow s b :=
-  by
-  have hd := PadicInt.norm_le_pow_iff_mem_span_pow (a - b) s
-  have hm := hd.mp (by simpa only [dist_eq_norm, Nat.cast_ofNat] using h)
-  rwa [← PadicInt.ker_toZModPow, RingHom.mem_ker, map_sub, sub_eq_zero] at hm
+  dyadicResidue_eq_of_dist_le h
 
 theorem quadrantPadicCutoff_continuous (s : ℕ) :
     Continuous (quadrantPadicCutoff u hu hs δ s) :=
-  by
-  refine Metric.continuous_iff.mpr fun a ε hε => ⟨(2 : ℝ) ^ (-(s : ℤ)), by positivity, ?_⟩
-  intro b hb
-  have h := toZModPow_eq_of_dist_le s b a hb.le
-  have he := congrArg (fun z => quadrantDigitLimit s z u hu hs δ) h
-  change
-    dist (quadrantDigitLimit s (PadicInt.toZModPow s b) u hu hs δ)
-        (quadrantDigitLimit s (PadicInt.toZModPow s a) u hu hs δ) <
-      ε
-  simpa only [he, dist_self] using hε
+  continuous_dyadicResidue s (fun z => quadrantDigitLimit s z u hu hs δ)
 
 theorem quadrantPadicCutoff_tendstoUniformly (hδ₀ : 0 < δ) (hδ₁ : δ ≤ 1) :
     TendstoUniformly (quadrantPadicCutoff u hu hs δ) (quadrantPadicDecision u hu hs δ)

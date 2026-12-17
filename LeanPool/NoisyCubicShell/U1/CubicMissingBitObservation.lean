@@ -6,6 +6,7 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 
+public import LeanPool.NoisyCubicShell.U1.FiniteCarrierSum
 public import LeanPool.NoisyCubicShell.U1.CubicMissingBitRate
 
 /-! # Cubic Missing Bit Observation -/
@@ -60,30 +61,9 @@ theorem physicalDetectorMass_embedding_expectation {V W : Type*} [Fintype V] [Fi
       sum_congr rfl fun b _ => by ring
     _ = _ := by rw [← sum_mul, physicalDetectorMass_total, one_mul]
 
-private theorem spinDataProduct_expectation {A A' B B' : Type*} [Fintype A] [Fintype A']
-    [Fintype B] [Fintype B'] (P : A → ℝ) (P' : A' → ℝ) (Q : B → ℝ) (Q' : B' → ℝ) (r : A' → A)
-    (s : B' → B) (hP : ∀ f : A → ℝ, (∑ a, P a * f a) = ∑ a', P' a' * f (r a'))
-    (hQ : ∀ f : B → ℝ, (∑ b, Q b * f b) = ∑ b', Q' b' * f (s b')) (f : A × B → ℝ) :
-    (∑ z, spinDataProduct P Q z * f z) =
-      ∑ z', spinDataProduct P' Q' z' * f (r z'.1, s z'.2) :=
-  by
-  rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
-  simp only [spinDataProduct, mul_assoc, ← mul_sum]
-  rw [hP]
-  apply sum_congr rfl
-  intro a _
-  rw [hQ]
-
 /-- The actual noisy reading uses only the original three additive contributions. -/
 def missingBitRead {Z W : Type*} (Q : Z → Site) (a : W → Z) (C : RF →+ Bit) (h : Z → Bit)
     (e : W → Bool) : W → Bit := fun i => C (siteM (Q (a i))) + h (a i) + detectorBit (e i)
-
-private theorem sum_complete_carrier (X : Type*) (i j : Fintype X) (f : X → ℝ) :
-    @Finset.sum X ℝ _ (@univ X i) f = @Finset.sum X ℝ _ (@univ X j) f :=
-  by
-  refine sum_congr ?_ (fun _ _ => rfl)
-  ext x
-  exact ⟨fun _ => @mem_univ X j x, fun _ => @mem_univ X i x⟩
 
 private theorem bitRisk_indicator {X : Type*} [Fintype X] (μ : X → ℝ)
     (decision target : X → Bit) :
@@ -115,13 +95,13 @@ theorem missingBitRead_risk {Z W : Type*} [Fintype Z] [Fintype W] [DecidableEq Z
   have hT (F : (MissingBitLeaf t K → Bit) → ℝ) :
     (∑ h, selectedThermalAtom u hu hs (Q ∘ a ∘ j) h * F h) =
       ∑ h, selectedThermalAtom u hu hs Q h * F (h ∘ a ∘ j) :=
-    (sum_complete_carrier _ _ _ _).trans
+    (U1.sum_univ_with_fintype _ _ _ _).trans
       ((selectedThermalAtom_pullback u hu hs Q (a ∘ j) F).trans
-        (sum_complete_carrier _ _ _ _))
+        (U1.sum_univ_with_fintype _ _ _ _))
   let f (x : (MissingBitLeaf t K → Bit) × (MissingBitLeaf t K → Bool)) : ℝ :=
     if missingBitDecode (missingBitActualRead C n p x.1 x.2) ≠ C (siteM p) then 1 else 0
   have hf :=
-    spinDataProduct_expectation (selectedThermalAtom u hu hs (Q ∘ a ∘ j))
+    spinDataProduct_pullback (selectedThermalAtom u hu hs (Q ∘ a ∘ j))
       (selectedThermalAtom u hu hs Q) (physicalDetectorMass δ) (physicalDetectorMass δ)
       (fun h => h ∘ a ∘ j) (fun e => e ∘ j) hT
       (physicalDetectorMass_embedding_expectation j hj' δ) f
@@ -226,7 +206,7 @@ theorem missingBitObservation_polynomial (u : ℝ) (hu : 0 ≤ u) (hs : 629856 *
     intro C
     have htotal :=
       spinDataProduct_total (selectedThermalAtom u hu hs Q) (physicalDetectorMass (W := W) δ)
-        ((sum_complete_carrier _ _ _ _).trans (selectedThermalAtom_total u hu hs Q))
+        ((U1.sum_univ_with_fintype _ _ _ _).trans (selectedThermalAtom_total u hu hs Q))
         (physicalDetectorMass_total δ)
     have hnonneg :=
       spinDataProduct_nonneg (selectedThermalAtom u hu hs Q) (physicalDetectorMass (W := W) δ)
@@ -258,7 +238,7 @@ private theorem bitRisk_push_carrier {X Y : Type*} (i j : Fintype X) [Fintype Y]
     calc
     _ = @finiteEventMass X i μ (fun x => decision (read x) ≠ b) :=
       @finiteEventMass_push X Y i _ μ read (fun y => decision y ≠ b)
-    _ = _ := sum_complete_carrier _ _ _ _
+    _ = _ := U1.sum_univ_with_fintype _ _ _ _
 
 /-- A decision on distinct recorded shell sites has the same risk under the
 full physical shell law and under the exact restricted detector law. -/
@@ -286,7 +266,7 @@ theorem missingBitRead_shell_risk {Z W : Type*} [Fintype Z] [Fintype W] [Decidab
   rw [bitRisk_indicator, bitRisk_indicator]
   symm
   refine
-    (spinDataProduct_expectation T T (physicalDetectorMass δ) (physicalDetectorMass δ) id
+    (spinDataProduct_pullback T T (physicalDetectorMass δ) (physicalDetectorMass δ) id
           (fun e => e ∘ j) (fun _ => rfl) (physicalDetectorMass_embedding_expectation j hj δ)
           F).trans
       ?_

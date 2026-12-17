@@ -136,13 +136,6 @@ private theorem lowerPanelMass_nonneg (R : ℕ) (u : ℝ) (hu : 0 ≤ u) (hs : 6
       (physicalDetectorMass_nonneg δ hδ₀ hδ₁))
     z
 
-private theorem complete_sum (A : Type*) (i j : Fintype A) (f : A → ℝ) :
-    @Finset.sum A ℝ _ (@univ A i) f = @Finset.sum A ℝ _ (@univ A j) f :=
-  by
-  refine sum_congr ?_ (fun _ _ => rfl)
-  ext a
-  exact ⟨fun _ => @mem_univ A j a, fun _ => @mem_univ A i a⟩
-
 private theorem lowerPanelMass_total (R : ℕ) (u : ℝ) (hu : 0 ≤ u) (hs : 629856 * u < 1)
     (δ : ℝ) : ∑ z, lowerPanelMass R u hu hs δ z = 1 :=
   by
@@ -154,11 +147,11 @@ private theorem lowerPanelMass_total (R : ℕ) (u : ℝ) (hu : 0 ≤ u) (hs : 62
     exact mul_one_div_cancel h
   · apply spinDataProduct_total
     · exact
-        (complete_sum _ _ _ _).trans
+        (U1.sum_univ_with_fintype _ _ _ _).trans
           (selectedThermalAtom_total u hu hs
             (fun i : OppositePanelIndex R => lowerPanelSite R i.1 i.2))
     · exact
-        (complete_sum _ _ _ _).trans
+        (U1.sum_univ_with_fintype _ _ _ _).trans
           (physicalDetectorMass_total (W := OppositePanelIndex R) δ)
 
 /-- The lower key-oriented decision has the exact product-law comparison,

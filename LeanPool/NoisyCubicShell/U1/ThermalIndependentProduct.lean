@@ -22,6 +22,21 @@ attribute [local instance] Classical.propDecidable
 def spinDataProduct {H G : Type*} (μ : H → ℝ) (ν : G → ℝ) (p : H × G) : ℝ :=
   μ p.1 * ν p.2
 
+/-- Transport of a weighted sum along independent maps of the two factors. -/
+theorem spinDataProduct_pullback {A A' B B' : Type*} [Fintype A] [Fintype A']
+    [Fintype B] [Fintype B'] (P : A → ℝ) (P' : A' → ℝ) (Q : B → ℝ) (Q' : B' → ℝ) (r : A' → A)
+    (s : B' → B) (hP : ∀ f : A → ℝ, (∑ a, P a * f a) = ∑ a', P' a' * f (r a'))
+    (hQ : ∀ f : B → ℝ, (∑ b, Q b * f b) = ∑ b', Q' b' * f (s b')) (f : A × B → ℝ) :
+    (∑ z, spinDataProduct P Q z * f z) =
+      ∑ z', spinDataProduct P' Q' z' * f (r z'.1, s z'.2) :=
+  by
+  rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
+  simp only [spinDataProduct, mul_assoc, ← mul_sum]
+  rw [hP]
+  apply sum_congr rfl
+  intro a _
+  rw [hQ]
+
 theorem spinDataProduct_nonneg {H G : Type*} (μ : H → ℝ) (ν : G → ℝ) (hμ : ∀ h, 0 ≤ μ h)
     (hν : ∀ g, 0 ≤ ν g) (p : H × G) : 0 ≤ spinDataProduct μ ν p :=
   mul_nonneg (hμ _) (hν _)

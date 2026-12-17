@@ -6,6 +6,7 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 
+public import LeanPool.NoisyCubicShell.U1.FiniteCarrierSum
 public import LeanPool.NoisyCubicShell.U1.CubicFiniteLawRestriction
 
 /-! # Cubic Puncture Law -/
@@ -52,15 +53,6 @@ theorem punctureMass_nonneg (S : Finset Site) (u : ℝ) (hu : 0 ≤ u) (hs : 629
       (physicalDetectorMass_nonneg δ hδ₀ hδ₁))
     _
 
-/-- The finite thermal and packet enumerations have the same complete carrier.
-Keep the enumerations abstract here, as in the C202 risk binding. -/
-private theorem sum_with_complete_carriers (α : Type*) (i j : Fintype α) (f : α → ℝ) :
-    @Finset.sum α ℝ _ (@univ α i) f = @Finset.sum α ℝ _ (@univ α j) f :=
-  by
-  refine sum_congr ?_ (fun _ _ => rfl)
-  ext a
-  exact ⟨fun _ => @mem_univ α j a, fun _ => @mem_univ α i a⟩
-
 theorem punctureMass_total (S : Finset Site) (u : ℝ) (hu : 0 ≤ u) (hs : 629856 * u < 1)
     (δ : ℝ) : ∑ z, punctureMass S u hu hs δ z = 1 :=
   by
@@ -68,7 +60,7 @@ theorem punctureMass_total (S : Finset Site) (u : ℝ) (hu : 0 ≤ u) (hs : 6298
   apply spinDataProduct_total
   · refine
       Eq.trans ?_ (selectedThermalAtom_total (W := ↥(puncturePacket S)) u hu hs Subtype.val)
-    exact sum_with_complete_carriers _ _ _ _
+    exact U1.sum_univ_with_fintype _ _ _ _
   · exact
       spinDataProduct_total _ _ (cubicHaarMass_total _)
         (physicalDetectorMass_total (W := ↥S) δ)
@@ -78,20 +70,6 @@ def punctureLatentRestrict {S T : Finset Site} (h : S ⊆ T) (z : PunctureLatent
     PunctureLatent S :=
   (z.1 ∘ packetInclusion (puncturePacket_mono h),
     cubicDualRestrict (puncturePacket_mono h) z.2.1, z.2.2 ∘ packetInclusion h)
-
-private theorem spinDataProduct_pullback {A A' B B' : Type*} [Fintype A] [Fintype A']
-    [Fintype B] [Fintype B'] (P : A → ℝ) (P' : A' → ℝ) (Q : B → ℝ) (Q' : B' → ℝ) (r : A' → A)
-    (s : B' → B) (hP : ∀ f : A → ℝ, (∑ a, P a * f a) = ∑ a', P' a' * f (r a'))
-    (hQ : ∀ f : B → ℝ, (∑ b, Q b * f b) = ∑ b', Q' b' * f (s b')) (f : A × B → ℝ) :
-    (∑ z, spinDataProduct P Q z * f z) =
-      ∑ z', spinDataProduct P' Q' z' * f (r z'.1, s z'.2) :=
-  by
-  rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
-  simp only [spinDataProduct, mul_assoc, ← mul_sum]
-  rw [hP]
-  apply sum_congr rfl
-  intro a _
-  rw [hQ]
 
 theorem punctureMass_pullback {S T : Finset Site} (h : S ⊆ T) (u : ℝ) (hu : 0 ≤ u)
     (hs : 629856 * u < 1) (δ : ℝ) (f : PunctureLatent S → ℝ) :
@@ -112,8 +90,8 @@ theorem punctureMass_pullback {S T : Finset Site} (h : S ⊆ T) (u : ℝ) (hu : 
   · intro F
     have hF := selectedThermalAtom_pullback u hu hs Subtype.val i F
     refine Eq.trans ?_ (hF.trans ?_)
-    · exact sum_with_complete_carriers _ _ _ _
-    · exact sum_with_complete_carriers _ _ _ _
+    · exact U1.sum_univ_with_fintype _ _ _ _
+    · exact U1.sum_univ_with_fintype _ _ _ _
   · intro F
     exact
       spinDataProduct_pullback _ _ _ _ (⇑(cubicDualRestrict (puncturePacket_mono h)))

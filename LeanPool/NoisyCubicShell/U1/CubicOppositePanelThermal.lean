@@ -6,6 +6,7 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 
+public import LeanPool.NoisyCubicShell.U1.FiniteCarrierSum
 public import LeanPool.NoisyCubicShell.U1.CubicOppositePanelRisk
 public import LeanPool.NoisyCubicShell.U1.CubicSelectedThermalBlocks
 
@@ -95,19 +96,12 @@ private theorem bitRisk_average {H G : Type*} [Fintype H] [Fintype G] (μ : H �
   intro g _
   by_cases he : d h g ≠ t g <;> simp [he]
 
-private theorem complete_sum (A : Type*) (i j : Fintype A) (f : A → ℝ) :
-    @Finset.sum A ℝ _ (@univ A i) f = @Finset.sum A ℝ _ (@univ A j) f :=
-  by
-  refine sum_congr ?_ (fun _ _ => rfl)
-  ext a
-  exact ⟨fun _ => @mem_univ A j a, fun _ => @mem_univ A i a⟩
-
 private theorem complete_sum2 (A B : Type*) (i i' : Fintype A) (j j' : Fintype B)
     (f : A → B → ℝ) :
     (∑ a ∈ @univ A i, ∑ b ∈ @univ B j, f a b) = ∑ a ∈ @univ A i', ∑ b ∈ @univ B j', f a b :=
   by
-  rw [complete_sum A i i']
-  exact sum_congr rfl fun a _ => complete_sum B j j' (f a)
+  rw [U1.sum_univ_with_fintype A i i']
+  exact sum_congr rfl fun a _ => U1.sum_univ_with_fintype B j j' (f a)
 
 /-- The thermal block estimate passes to the finite minimum without changing
 any within-panel thermal correlation. -/
@@ -172,7 +166,7 @@ theorem oppositePanelCleanRisk_independent (R : ℕ) (hR : 0 < R) (M : ℕ) (hM 
       ∑ h,
         selectedThermalAtom u hu hs (Sum.elim left right) h * f (h ∘ Sum.inl) (h ∘ Sum.inr) :=
     by
-    refine Eq.trans ?_ (hpull.symm.trans (complete_sum _ _ _ _))
+    refine Eq.trans ?_ (hpull.symm.trans (U1.sum_univ_with_fintype _ _ _ _))
     unfold punctureMass
     change
       bitRisk (spinDataProduct (selectedThermalAtom u hu hs Q) ν)
@@ -188,7 +182,7 @@ theorem oppositePanelCleanRisk_independent (R : ℕ) (hR : 0 < R) (M : ℕ) (hM 
         f ((h ∘ j) ∘ Sum.inl) ((h ∘ j) ∘ Sum.inr) :=
       by simp only [f, hread]
     simp_rw [hfRead]
-    exact complete_sum _ _ _ _
+    exact U1.sum_univ_with_fintype _ _ _ _
   have h₂ :
     bitRisk (oppositePanelIndependentMass R u hu hs δ) (d ∘ oppositePanelIndependentRead R hR)
         (oppositePanelIndependentTarget R) =
@@ -217,7 +211,7 @@ theorem oppositePanelCleanRisk_independent (R : ℕ) (hR : 0 < R) (M : ℕ) (hM 
   rw [h₁, h₂]
   convert hblock using 2
   apply congrArg₂ (· - ·)
-  · exact complete_sum _ _ _ _
+  · exact U1.sum_univ_with_fintype _ _ _ _
   · exact complete_sum2 _ _ _ _ _ _ _
 
 end

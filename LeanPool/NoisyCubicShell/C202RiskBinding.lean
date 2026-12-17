@@ -6,6 +6,7 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 
+public import LeanPool.NoisyCubicShell.U1.FiniteCarrierSum
 public import LeanPool.NoisyCubicShell.C202ThermalBinding
 public import LeanPool.NoisyCubicShell.U1.CubicSelectedThreshold
 
@@ -22,10 +23,8 @@ theorem sum_with_complete_carriers (α : Type*) (i j : Fintype α) (f g : α →
     (h : ∀ a, f a = g a) :
     @Finset.sum α ℝ _ (@Finset.univ α i) f = @Finset.sum α ℝ _ (@Finset.univ α j) g :=
   by
-  refine Finset.sum_congr ?_ (fun a _ => h a)
-  apply Finset.ext
-  intro a
-  exact ⟨fun _ => @Finset.mem_univ α j a, fun _ => @Finset.mem_univ α i a⟩
+  rw [U1.sum_univ_with_fintype α i j f]
+  exact Finset.sum_congr rfl fun a _ => h a
 
 theorem decisionRisk_eq_native (R : ℕ) (u : ℝ) (hu : 0 ≤ u) (hs : 629856 * u < 1) (δ : ℝ)
     (D : Word R → Bit) : decisionRisk R u δ D = U1.Chi.cubicHaarDecisionRisk R u hu hs δ D :=

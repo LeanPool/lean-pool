@@ -6,6 +6,7 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 
+public import LeanPool.NoisyCubicShell.U1.FiniteCarrierSum
 public import LeanPool.NoisyCubicShell.U1.CubicOppositePanelRisk
 public import LeanPool.NoisyCubicShell.U1.CubicMissingBitPanels
 
@@ -67,13 +68,6 @@ theorem upperPanelUniform_total (R : ℕ) :
   rw [sum_const, card_univ, nsmul_eq_mul, ← Nat.card_eq_fintype_card]
   exact mul_one_div_cancel h
 
-private theorem complete_sum (A : Type*) (i j : Fintype A) (f : A → ℝ) :
-    @Finset.sum A ℝ _ (@univ A i) f = @Finset.sum A ℝ _ (@univ A j) f :=
-  by
-  refine sum_congr ?_ (fun _ _ => rfl)
-  ext a
-  exact ⟨fun _ => @mem_univ A j a, fun _ => @mem_univ A i a⟩
-
 theorem upperPanelMass_total (R : ℕ) (u : ℝ) (hu : 0 ≤ u) (hs : 629856 * u < 1) (δ : ℝ) :
     (∑ z, upperPanelMass R u hu hs δ z) = 1 :=
   by
@@ -81,9 +75,9 @@ theorem upperPanelMass_total (R : ℕ) (u : ℝ) (hu : 0 ≤ u) (hs : 629856 * u
   unfold upperPanelMass upperPanelHeatDetectorMass
   apply spinDataProduct_total _ _ (upperPanelUniform_total R)
   apply spinDataProduct_total
-  · exact (complete_sum _ _ _ _).trans (selectedThermalAtom_total u hu hs Q)
+  · exact (U1.sum_univ_with_fintype _ _ _ _).trans (selectedThermalAtom_total u hu hs Q)
   · exact
-      (complete_sum _ _ _ _).trans (physicalDetectorMass_total (W := OppositePanelIndex R) δ)
+      (U1.sum_univ_with_fintype _ _ _ _).trans (physicalDetectorMass_total (W := OppositePanelIndex R) δ)
 
 private def rawUpperExtension (R : ℕ) (g : UpperPanelDual R) : RF →+ Bit :=
   let W := (Submodule.exists_isCompl (upperPanelSpan R)).choose

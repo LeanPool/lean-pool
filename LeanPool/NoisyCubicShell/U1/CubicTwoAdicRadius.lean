@@ -19,7 +19,7 @@ open scoped Topology PadicInt
 
 noncomputable section
 
-private theorem twoAdic_dist_le_of_same_digit {s : ℕ} {a b : ℤ_[2]}
+theorem dyadicResidue_dist_le {s : ℕ} {a b : ℤ_[2]}
     (h : PadicInt.toZModPow s a = PadicInt.toZModPow s b) : dist a b ≤ (2 : ℝ) ^ (-(s : ℤ)) :=
   by
   have hmem : a - b ∈ RingHom.ker (PadicInt.toZModPow s) := by
@@ -27,6 +27,23 @@ private theorem twoAdic_dist_le_of_same_digit {s : ℕ} {a b : ℤ_[2]}
   rw [PadicInt.ker_toZModPow] at hmem
   simpa only [dist_eq_norm, Nat.cast_ofNat] using
     (PadicInt.norm_le_pow_iff_mem_span_pow (a - b) s).mpr hmem
+
+theorem dyadicResidue_eq_of_dist_le {s : ℕ} {a b : ℤ_[2]}
+    (h : dist a b ≤ (2 : ℝ) ^ (-(s : ℤ))) : PadicInt.toZModPow s a = PadicInt.toZModPow s b :=
+  by
+  have hmem :=
+    (PadicInt.norm_le_pow_iff_mem_span_pow (a - b) s).mp
+      (by simpa only [dist_eq_norm, Nat.cast_ofNat] using h)
+  rwa [← PadicInt.ker_toZModPow, RingHom.mem_ker, map_sub, sub_eq_zero] at hmem
+
+/-- Functions of a fixed number of residue digits are continuous. -/
+theorem continuous_dyadicResidue (s : ℕ) (g : ZMod (2 ^ s) → ℝ) :
+    Continuous (fun a : ℤ_[2] => g (PadicInt.toZModPow s a)) :=
+  by
+  refine Metric.continuous_iff.mpr fun a ε hε => ⟨(2 : ℝ) ^ (-(s : ℤ)), by positivity, ?_⟩
+  intro b hb
+  rw [dyadicResidue_eq_of_dist_le hb.le, dist_self]
+  exact hε
 
 /-- Stabilization in each finite residue quotient implies 2-adic convergence. -/
 theorem tendsto_twoAdic_of_eventually_digits {α : Type*} {l : Filter α} {a : ℤ_[2]}
@@ -36,7 +53,7 @@ theorem tendsto_twoAdic_of_eventually_digits {α : Type*} {l : Filter α} {a : �
   by
   refine Metric.tendsto_nhds.mpr fun ε hε => ?_
   obtain ⟨s, hs⟩ := PadicInt.exists_pow_neg_lt 2 hε
-  exact (h s).mono fun _ hi => (twoAdic_dist_le_of_same_digit hi).trans_lt hs
+  exact (h s).mono fun _ hi => (dyadicResidue_dist_le hi).trans_lt hs
 
 /-- Positive integer lifts of the germ, with an additive term ensuring that
 the same lifts diverge in the ordinary order. -/

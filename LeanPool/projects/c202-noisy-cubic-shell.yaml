@@ -79,8 +79,9 @@ main_results:
     · [Lean statement](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/src/C202InverseRadius.lean#L61)
     · [Native coverage](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/NATIVE_COVERAGE_20261210.md)'
 - declaration: C202.oppositePanelProfileLaw
-  informal: For u ≥ 0, 629856u < 1 and fixed 0 < δ < 1, the actual opposite z-panel risk is asymptotic to
-    one continuous profile on the two-adic integers. The same profile has superpolynomial oscillation bounds
+  informal: For u ≥ 0, 629856u < 1 and fixed 0 < δ < 1, the difference between the actual opposite z-panel
+    risk and one continuous two-adic profile evaluated at the radius tends to zero as the radius tends to
+    infinity. The same profile has superpolynomial oscillation bounds
     on congruence classes and its normalized additive Haar pushforward is the weak limit of the empirical
     laws over positive radii. Its range equals the limiting support and is infinite, with upper box dimension
     and Lebesgue measure zero. The limit is singular and has no atom at the thermal floor, which is attained

@@ -6,6 +6,7 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 
+public import LeanPool.NoisyCubicShell.U1.FiniteCarrierSum
 public import LeanPool.NoisyCubicShell.U1.CubicOppositePanelNativeHaar
 public import LeanPool.NoisyCubicShell.U1.CubicPunctureLaw
 public import LeanPool.NoisyCubicShell.U1.CubicSelectedThermalRiskTransfer
@@ -18,18 +19,11 @@ namespace U1.N5
 open Finset U1.Chi U1.OpenFace Submodule
 noncomputable section
 
-private theorem complete_sum (A : Type*) (i j : Fintype A) (f : A → ℝ) :
-    @Finset.sum A ℝ _ (@univ A i) f = @Finset.sum A ℝ _ (@univ A j) f :=
-  by
-  refine sum_congr ?_ (fun _ _ => rfl)
-  ext a
-  exact ⟨fun _ => @mem_univ A j a, fun _ => @mem_univ A i a⟩
-
 theorem bitRisk_complete (A : Type*) (i j : Fintype A) (μ : A → ℝ) (d t : A → Bit) :
     @bitRisk A i μ d t = @bitRisk A j μ d t := by
   classical
   unfold bitRisk finiteEventMass
-  exact complete_sum A i j _
+  exact U1.sum_univ_with_fintype A i j _
 
 /-- Minimum over the rules on one finite observation space. -/
 def finiteBitMinimum {O : Type*} (f : (O → Bit) → ℝ) :=

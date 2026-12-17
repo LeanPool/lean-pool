@@ -6,6 +6,7 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 
+public import LeanPool.NoisyCubicShell.U1.CubicTwoAdicRadius
 public import LeanPool.NoisyCubicShell.C202CommonModel
 public import Mathlib.NumberTheory.Padics.ProperSpace
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
@@ -28,23 +29,6 @@ instance : (dyadicHaarProbability : Measure ℤ_[2]).IsAddHaarMeasure :=
   change (Measure.addHaarMeasure dyadicUniv).IsAddHaarMeasure
   infer_instance
 
-private theorem dyadicResidue_dist_le {s : ℕ} {a b : ℤ_[2]}
-    (h : PadicInt.toZModPow s a = PadicInt.toZModPow s b) : dist a b ≤ (2 : ℝ) ^ (-(s : ℤ)) :=
-  by
-  have hmem : a - b ∈ RingHom.ker (PadicInt.toZModPow s) := by
-    rw [RingHom.mem_ker, map_sub, h, sub_self]
-  rw [PadicInt.ker_toZModPow] at hmem
-  simpa only [dist_eq_norm, Nat.cast_ofNat] using
-    (PadicInt.norm_le_pow_iff_mem_span_pow (a - b) s).mpr hmem
-
-private theorem dyadicResidue_eq_of_dist_le {s : ℕ} {a b : ℤ_[2]}
-    (h : dist a b ≤ (2 : ℝ) ^ (-(s : ℤ))) : PadicInt.toZModPow s a = PadicInt.toZModPow s b :=
-  by
-  have hmem :=
-    (PadicInt.norm_le_pow_iff_mem_span_pow (a - b) s).mp
-      (by simpa only [dist_eq_norm, Nat.cast_ofNat] using h)
-  rwa [← PadicInt.ker_toZModPow, RingHom.mem_ker, map_sub, sub_eq_zero] at hmem
-
 private theorem isOpen_dyadicResidue (s : ℕ) (d : ZMod (2 ^ s)) :
     IsOpen (PadicInt.toZModPow s ⁻¹' { d } : Set ℤ_[2]) :=
   by
@@ -53,15 +37,6 @@ private theorem isOpen_dyadicResidue (s : ℕ) (d : ZMod (2 ^ s)) :
   refine ⟨(2 : ℝ) ^ (-(s : ℤ)), by positivity, ?_⟩
   intro b hb
   exact (dyadicResidue_eq_of_dist_le (Metric.mem_ball.mp hb).le).trans ha
-
-/-- Functions of a fixed number of residue digits are continuous. -/
-theorem continuous_dyadicResidue (s : ℕ) (g : ZMod (2 ^ s) → ℝ) :
-    Continuous (fun a : ℤ_[2] => g (PadicInt.toZModPow s a)) :=
-  by
-  refine Metric.continuous_iff.mpr fun a ε hε => ⟨(2 : ℝ) ^ (-(s : ℤ)), by positivity, ?_⟩
-  intro b hb
-  rw [dyadicResidue_eq_of_dist_le hb.le, dist_self]
-  exact hε
 
 /-- Every fiber of the original finite ring quotient has Haar mass 1/2ˢ. -/
 theorem dyadicHaar_residue (s : ℕ) (d : ZMod (2 ^ s)) :
