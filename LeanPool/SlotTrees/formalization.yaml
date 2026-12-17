@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Slot trees and additive configuration LP gaps
+  description: Constructs distinct rational bin-packing instances at every sufficiently
+    large size with both configuration LP optima equal to one third of the item count.
+    Slot-tree matchings give the exact integer optimum of the constructed family and
+    a normalized additive gap tending to 1/4. The development also covers half-integral
+    matchings, binary encodings, and exact-volume packing and skiving.
+  authors:
+  - Artem Ripatti
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 90C27
+  - 05C65
+sources:
+- title: Slot trees and the additive configuration gap in bin packing
+  relationship: formalizes
+  id: https://arxiv.org/abs/2612.24601v1
+  authors:
+  - Artem Ripatti
+related_formalizations:
+- name: aripatti/slot-trees
+  id: https://github.com/aripatti/slot-trees/tree/c6ed3caefadd7e440031985022c5c1958c379a03
+  relationship: adapts
+  note: 'Source revision recorded on import: c6ed3caefadd7e440031985022c5c1958c379a03.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SlotTree.main_explicit
+  - declaration: SlotTree.exact_transfer_real
+  - declaration: SlotTree.half_integral
+  - declaration: SlotTree.bit_complexity
+  - declaration: SlotTree.skiving
+  - declaration: SlotTree.exact_volume
+  - declaration: SlotTree.exact_volume_skiving
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
