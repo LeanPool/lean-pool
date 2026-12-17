@@ -49,23 +49,24 @@ theorem vacuum_euler_step (q : ℕ → State CubicSite) (h : ℝ) (n : ℕ)
   intro i u v
   let mid := q (n + 1)
   have empty (l) : mid.psi l = c3Zero := emptyAt _ _
+  have componentZero (j : Fin 3) : c3Zero j = 0 := rfl
   have wedgeZero (l) : wedge (mid.chi l) (mid.psi l) = c3Zero := by
     rw [empty]
     funext j
-    fin_cases j <;> simp [wedge, c3Zero]
+    fin_cases j <;> simp [wedge, componentZero]
   have slope := v37_site_slope 19 mid i u v
   dsimp only at slope
   simp only [wedgeZero, scalarC19Laplacian, sub_self, mul_zero,
     Finset.sum_const_zero] at slope
-  have pairZero (x : C3) : c3RealPair (fun _ => 0) x = 0 := by simp [c3RealPair]
-  have densityZero : density c3Zero = 0 := by simp [density, c3Zero]
+  have pairZero (x : C3) : c3RealPair (fun _ => 0) x = 0 := c3_real_pair_zero_left x
+  have densityZero : density c3Zero = 0 := by simp [density, componentZero]
   simp only [pairZero, empty, densityZero, c3_real_pair_zero_left, mul_zero, zero_mul,
     add_zero, zero_add] at slope
   have well := (((density_line_hasDerivAt (mid.chi i) v).sub_const (19 ^ 2)).pow 6).div_const
     (4 * 19 ^ 8)
   have line : c3Line (mid.chi i) v 0 = mid.chi i := by
-    funext j
-    simp [c3Line, c3Add, c3ScaleReal]
+    change c3Add (mid.chi i) (c3ScaleReal 0 v) = mid.chi i
+    rw [c3_zero_scale, c3_add_zero_right]
   rw [line, densityAt i] at well
   norm_num at well
   refine ⟨chiSpatialIncidentVariation infiniteGeometry mid.chi i v, ?_, ?_⟩
@@ -81,7 +82,7 @@ theorem vacuum_euler_step (q : ℕ → State CubicSite) (h : ℝ) (n : ℕ)
     have psiAcceleration : (fun j => (q (n + 2)).psi i j - 2 * (q (n + 1)).psi i j +
         (q n).psi i j) = c3Zero := by
       funext j
-      simp [emptyAt, c3Zero]
+      simp [emptyAt, componentZero]
     rw [psiAcceleration, c3_real_pair_zero_left]
     ring
 
