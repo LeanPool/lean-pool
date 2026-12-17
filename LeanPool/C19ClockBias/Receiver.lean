@@ -22,8 +22,11 @@ open scoped LeanEinstein.Stage2 BigOperators ComplexConjugate Topology
 /-- Three successive ratios, representing four local samples of one material wave.
 The middle ratio is reversed so its magnitude measures the previous intensity. -/
 structure Trace where
+  /-- First complex sample divided by the second, giving the earlier backward ratio. -/
   prior : ℂ
+  /-- Second sample divided by the third, linking the two clock readings. -/
   middle : ℂ
+  /-- Fourth sample divided by the third, giving the later forward ratio. -/
   later : ℂ
 
 /-- Three complex ratios with a shared middle comparison. -/

@@ -119,10 +119,15 @@ open scoped LeanEinstein.Stage2 BigOperators ComplexConjugate Topology
 /-- Local scalar observations of the material field. The last two entries are
 squared increments, proportional to the two consecutive kinetic readings. -/
 structure Pulses where
+  /-- Material intensity one layer before the clock reading. -/
   past : ℝ
+  /-- Material intensity on the layer whose clock is reconstructed. -/
   present : ℝ
+  /-- Material intensity one layer after the clock reading. -/
   future : ℝ
+  /-- Squared modulus of the material field change from the first sample to the middle one. -/
   left : ℝ
+  /-- Squared modulus of the material field change from the middle sample to the last one. -/
   right : ℝ
 
 /-- Three intensities and two squared increments. -/

@@ -27,7 +27,9 @@ abbrev Field := Site → ℂ
 
 /-- A transverse subspace. Prove stationarity against all three complex coordinates below. -/
 structure Slice where
+  /-- Complex amplitude of the material field Ψ at each site on this layer. -/
   p : Field
+  /-- Complex amplitude of the substrate field χ at each site on this layer. -/
   c : Field
 
 /-- First-axis embedding for the transverse comparison. -/
