@@ -7,6 +7,7 @@ Authors: Mark Gladden and AbPh contributors
 module
 
 public import LeanPool.ConservedThermalRegister.C200FieldSearch
+public import LeanPool.ConservedThermalRegister.C200FusedBinaryPrice
 
 /-! # Metered finite-field search and inversion for the original binary word representation
 Meters count base Boolean checks and component bit operations. Word storage, addressing and
@@ -49,7 +50,7 @@ def seekMeter {w : ℕ} (g a : Word w) :=
   scan (productTest g a) (alphabet w)
 /-- Maximum cost to look up a possibly missing multiplicative inverse. -/
 def lookupBudget (w : ℕ) :=
-  2 ^ w * (10 * w * w + w + 1)
+  C200.Protected.ArrayCore.binaryInversePrice w
 theorem seekMeter_spec {w : ℕ} (g a : Word w) :
     (seekMeter g a).1 = seek g a ∧ (seekMeter g a).2 ≤ lookupBudget w :=
   by
@@ -58,7 +59,8 @@ theorem seekMeter_spec {w : ℕ} (g a : Word w) :
       (fun b _ => by
         change (multiply g a b).2 + w ≤ _
         exact Nat.add_le_add_right (multiply_spec g a b).2 _)
-  simpa [seekMeter, productTest, same, seek, alphabet_length, lookupBudget] using h
+  simpa [seekMeter, productTest, same, seek, alphabet_length, lookupBudget,
+    C200.Protected.ArrayCore.binaryInversePrice] using h
 /-- True if the candidate modulus fails the test for this element. -/
 def detectFailure {w : ℕ} (g a : Word w) : Bool × ℕ :=
   let z := same a (zeroWord w)

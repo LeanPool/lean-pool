@@ -64,6 +64,9 @@ def plus {w : ℕ} (a b : Word w) : Word w := Vector.ofFn fun i => a[i] + b[i]
 theorem val_plus {w : ℕ} (g a b : Word w) : val g (plus a b) = val g a + val g b := by
   unfold val; rw [←map_add]
   congr 1; ext i; by_cases hi : i < w <;> simp [plus, vector_coeff, hi]
+/-- Negation of a polynomial-basis bit vector. -/
+def negate {w : ℕ} (a : Word w) : Word w :=
+  Vector.ofFn fun i => -a[i]
 /-- Preserve only the terminal remainder of the checked dense monic division. -/
 def remain {w : ℕ} (g : Word w) : (n : ℕ) → Word (n + w) → Word w × ℕ
   | 0, v => (v.cast (by omega), 0)

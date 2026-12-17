@@ -41,15 +41,15 @@ def taggedBank (h w : ℕ) (table : Fin (2 ^ h) → List Bool) (address : List B
 
 /-- Read a vector entry and record its indexed access fee. -/
 def memoryRead {A : Type u} (w : ℕ) (v : Vector A n) (i : Fin n) : A × ℕ :=
-  (v[i], (i.val + 1) * (w + 2) + n * (w + 2) + i.val + 1)
+  Public.read w v i v[i]
 
 /-- Store the supplied values and charge their production and storage. -/
 def store {A : Type u} (w : ℕ) (xs : List (A × ℕ)) : List A × ℕ :=
-  (xs.map Prod.fst, (xs.map Prod.snd).sum + xs.length * (w + 2) + 1)
+  Public.store w xs
 
 /-- Build a vector from charged entries and add the assembly overhead. -/
 def assemble {A : Type u} (w n : ℕ) (f : Fin n → A × ℕ) : Vector A n × ℕ :=
-  (Vector.ofFn (fun i => (f i).1), (store w (List.ofFn f)).2 + n * (w + 2) + n * (n + 1))
+  Public.assemble w n f
 
 open C200.Coding.InnerBits (word word_spec plus_spec compareWords compareWords_spec mask_value
   wireRead wireRead_spec lowBit)
@@ -143,7 +143,8 @@ theorem memoryRead_exact {A : Type u} (w : ℕ) (a : Vector A n) (i : Fin n) (fa
   apply Prod.ext
   · exact (read_ok w a i fallback).1.symm
   · have fit : i.val < a.toList.length := by simp
-    simp only [memoryRead, C200.Protected.ArrayCore.read, readScan_cost_inRange w _ _ fit]
+    simp only [memoryRead, Public.read, C200.Protected.ArrayCore.read,
+      readScan_cost_inRange w _ _ fit]
 
 /-- The exact materialized output and successor-by-successor write charges. -/
 theorem store_exact {A : Type u} (w : ℕ) (a : List (A × ℕ)) :
@@ -152,10 +153,10 @@ theorem store_exact {A : Type u} (w : ℕ) (a : List (A × ℕ)) :
   apply Prod.ext
   · exact (store_data w a).symm
   · induction a with
-    | nil => simp [store, C200.Protected.ArrayCore.store]
+    | nil => simp [store, Public.store, C200.Protected.ArrayCore.store]
     | cons a as
       ih =>
-      simp only [store, C200.Protected.ArrayCore.store, List.map_cons, List.sum_cons,
+      simp only [store, Public.store, C200.Protected.ArrayCore.store, List.map_cons, List.sum_cons,
         List.length_cons, Nat.add_one_mul] at ih ⊢
       omega
 
@@ -166,7 +167,9 @@ theorem assemble_exact {A : Type u} (w n : ℕ) (f : Fin n → A × ℕ) :
   by
   apply Prod.ext
   · exact (assemble_data w n f).symm
-  · simp only [assemble, C200.Protected.ArrayCore.assemble, store_exact]
+  · have writes := congrArg Prod.snd (store_exact w (List.ofFn f))
+    simpa only [assemble, store, Public.assemble, C200.Protected.ArrayCore.assemble] using
+      congrArg (fun cost => cost + n * (w + 2) + n * (n + 1)) writes
 
 theorem variant_add_exact (a b : List Bool) (carry : Bool) :
     Public.Routing.add a b carry = C200.Coding.InnerBits.plus a b carry :=

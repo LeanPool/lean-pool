@@ -6,6 +6,8 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 public import Init.Data.Vector.OfFn
+public import LeanPool.ConservedThermalRegister.C200FieldMeter
+public import LeanPool.ConservedThermalRegister.C200FusedBinaryPrice
 public import LeanPool.ConservedThermalRegister.C200ProtectedTapeModel
 public import LeanPool.ConservedThermalRegister.C200VenueModel
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
@@ -18,7 +20,7 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 
 /-! ## Binary code and metered wire frontend -/
 namespace C200.P6.Public
-open Finset
+
 /-- Reads the indexed vector entry and charges for its position and the vector width. The finite
 index makes the default argument redundant. -/
 def read {A : Type u} (w : ℕ) (v : Vector A n) (i : Fin n) (_default : A) : A × ℕ :=
@@ -30,300 +32,41 @@ def store {A : Type u} (w : ℕ) (xs : List (A × ℕ)) : List A × ℕ :=
 vector assembly. -/
 def assemble {A : Type u} (w n : ℕ) (f : Fin n → A × ℕ) : Vector A n × ℕ :=
   (Vector.ofFn (fun i => (f i).1), (store w (List.ofFn f)).2 + n * (w + 2) + n * (n + 1))
-/-- Scalar operations supplied to the metered elimination and polynomial routines, with no
-algebraic laws imposed. -/
-structure Ops (A : Type u) where
-  /-- The designated zero scalar. -/
-  zero : A
-  /-- The designated unit scalar. -/
-  one : A
-  /-- The addition operation used in sums. -/
-  add : A → A → A
-  /-- The subtraction operation used in elimination and monic division. -/
-  sub : A → A → A
-  /-- The multiplication operation used in dot products and polynomial arithmetic. -/
-  mul : A → A → A
-  /-- The division operation used for pivot ratios and back substitution. -/
-  div : A → A → A
-  /-- The Boolean pivot eligibility test for a scalar. -/
-  nonzero : A → Bool
-/-- A linear equation given by its fixed-length coefficient vector and right-hand side. -/
-structure Equation (A : Type u) (n : Nat) where
-  /-- The coefficients in variable order, with the leading variable first. -/
-  coeff : Vector A n
-  /-- The scalar on the right side of the equation. -/
-  rhs : A
-/-- Eliminates the leading coefficient of a row by subtracting its pivot multiple and records the
-charge for the reduced row. -/
-def reduceWords (w : Nat) (op : Ops A) (p r : Equation A (n + 1)) : Equation A n × Nat :=
-  let rp := read w r.coeff 0 op.zero;
-  let pp := read w p.coeff 0 op.zero
-  let c := op.div rp.1 pp.1
-  let out :=
-    assemble w n fun i =>
-      let x := read w r.coeff i.succ op.zero;
-      let y := read w p.coeff i.succ op.zero
-      (op.sub x.1 (op.mul c y.1), x.2 + y.2)
-  (⟨out.1, op.sub r.rhs (op.mul c p.rhs)⟩, out.2 + rp.2 + pp.2 + 4 * (w + 2))
-/-- Drops the leading coefficient without altering the right-hand side and records the charge. -/
-def dropWords (w : Nat) (op : Ops A) (r : Equation A (n + 1)) : Equation A n × Nat :=
-  let out := assemble w n fun i => read w r.coeff i.succ op.zero
-  (⟨out.1, r.rhs⟩, out.2 + 2 * (w + 2))
-/-- The storage width charged for a row with `n` coefficients and a right-hand side. -/
-def rowWidth (w n : Nat) :=
-  (n + 1) * (w + 2)
-/-- Forms the coordinatewise products and folds them with the supplied addition, returning the dot
-product and its charge. -/
-def dotWords (w : Nat) (op : Ops A) (v x : Vector A n) : A × Nat :=
-  let products :=
-    assemble w n fun i =>
-      let a := read w v i op.zero;
-      let b := read w x i op.zero
-      (op.mul a.1 b.1, a.2 + b.2)
-  (products.1.toList.foldr op.add op.zero, products.2 + 2 * rowWidth w n)
-/-- Reads and assembles the coefficient vector after its first entry. -/
-def tailWords (w : Nat) (op : Ops A) (v : Vector A (n + 1)) : Vector A n × Nat :=
-  assemble w n (fun i => read w v i.succ op.zero)
-/-- Assembles a longer vector with the supplied scalar before the old entries. -/
-def prependWords (w : Nat) (op : Ops A) (head : A) (v : Vector A n) :
-    Vector A (n + 1) × Nat :=
-  assemble w (n + 1) (Fin.cases (head, 0) fun i => read w v i op.zero)
-/-- Reduces all rows by the selected pivot. If the search failed, it drops the first column in
-each row. -/
-def nextRows (w : Nat) (op : Ops A) (pivot : Option (Equation A (n + 1)))
-    (rows : List (Equation A (n + 1))) : List (Equation A n) × Nat :=
-  store (rowWidth w n)
-    (rows.map fun r =>
-      match pivot with
-      | some p => reduceWords w op p r
-      | none => dropWords w op r)
-/-- Computes the leading variable by subtracting the tail dot product from the pivot right-hand
-side and dividing by the leading coefficient. -/
-def backWords (w : Nat) (op : Ops A) (p : Equation A (n + 1)) (x : Vector A n) : A × Nat :=
-  let tail := tailWords w op p.coeff;
-  let d := dotWords w op tail.1 x
-  let lead := read w p.coeff 0 op.zero
-  (op.div (op.sub p.rhs d.1) lead.1, tail.2 + d.2 + lead.2 + 4 * (w + 2))
-/-- A result with separate memory charges and a count of scalar operations. -/
-structure Paid (A : Type u) where
-  /-- The computed value. -/
-  data : A
-  /-- The accumulated memory charge. -/
-  memory : Nat
-  /-- The accumulated scalar-operation count to be priced separately. -/
-  scalar : Nat
-/-- Scans rows for the first leading coefficient accepted by `op.nonzero`, recording the reads and
-tests performed. -/
-def pivotBoth (w : Nat) (op : Ops A) :
-    List (Equation A (n + 1)) → Paid (Option (Equation A (n + 1)))
-  | [] => ⟨none, 1, 0⟩
-  | r :: rs =>
-    let a := read w r.coeff 0 op.zero;
-    let mem := a.2 + rowWidth w (n + 1) + 1
-    if op.nonzero a.1 then ⟨some r, mem, 1⟩
-    else
-      let tail := pivotBoth w op rs
-      ⟨tail.data, tail.memory + mem, tail.scalar + 1⟩
-/-- Counts the affine scalar operations for a reduction and back-substitution step with a pivot.
-The count is zero when no pivot is found. -/
-def affineScalars {A : Type u} (n rows : Nat) : Option (Equation A (n + 1)) → Nat
-  | none => 0
-  | some _ => rows * (2 * (n + 1) + 1) + (2 * n + 2)
-/-- Eliminates one column at a time and back-substitutes the selected pivots, assigning the
-designated zero to columns without pivots. -/
-def solveBoth (w : Nat) (op : Ops A) : {n : Nat} → List (Equation A n) → Paid (Vector A n)
-  | 0, _ => ⟨#v[], 0, 0⟩
-  | n + 1, rows =>
-    let p := pivotBoth w op rows;
-    let down := nextRows w op p.data rows
-    let x := solveBoth w op down.1
-    let lead :=
-      match p.data with
-      | none => (op.zero, 0)
-      | some q => backWords w op q x.data
-    let answer := prependWords w op lead.1 x.data
-    ⟨answer.1, p.memory + down.2 + x.memory + lead.2 + answer.2,
-      p.scalar + x.scalar + affineScalars n rows.length p.data⟩
-/-- Removes the highest coefficient and subtracts the appropriate shifted multiple of the divisor
-tail, recording the metered reads and assembly. -/
-def lowerWords (w : Nat) (op : Ops A) {k t : Nat} (lead : A) (e : Vector A t)
-    (v : Vector A ((k + 1) + t)) : Vector A (k + t) × Nat :=
-  assemble w (k + t) fun i =>
-    let a :=
-      read w v ⟨i.val, i.isLt.trans_le (Nat.add_le_add_right (Nat.le_succ k) t)⟩ op.zero
-    if h : k ≤ i.val then
-      let b := read w e ⟨i.val - k, Nat.sub_lt_left_of_lt_add h i.isLt⟩ op.zero
-      (op.sub a.1 (op.mul lead b.1), a.2 + b.2 + 2 * (k + t + 1))
-    else (a.1, a.2 + 2 * (k + t + 1))
-/-- Appends a supplied highest coefficient after the existing vector entries. -/
-def appendWords (w : Nat) (op : Ops A) (x : Vector A n) (lead : A) : Vector A (n + 1) × Nat :=
-  assemble w (n + 1) fun i => if h : i.val < n then read w x ⟨i.val, h⟩ op.zero else (lead, 0)
-/-- Extracts the monic polynomial quotient by removing one leading term at a time. It returns the
-quotient coefficients and the accumulated charge. -/
-def quotientWords (w : Nat) (op : Ops A) {t : Nat} (e : Vector A t) :
-    (k : Nat) → Vector A (k + t) → Vector A k × Nat
-  | 0, _ => (#v[], 0)
-  | k + 1, v =>
-    let lead := read w v ⟨k + t, Nat.add_lt_add_right (Nat.lt_succ_self k) t⟩ op.zero
-    let low := lowerWords w op lead.1 e v;
-    let c := quotientWords w op e k low.1
-    let ans := appendWords w op c.1 lead.1
-    (ans.1, lead.2 + low.2 + c.2 + ans.2)
-/-- Builds the first `n` powers of a scalar from exponent zero, returning the vector, the next
-power and the charge. -/
-def powerWords (w : Nat) (op : Ops A) (x : A) : (n : Nat) → Vector A n × A × Nat
-  | 0 => (#v[], op.one, 0)
-  | n + 1 =>
-    let old := powerWords w op x n;
-    let out := appendWords w op old.1 old.2.1
-    (out.1, op.mul old.2.1 x, old.2.2 + out.2 + 3 * (w + 2))
-/-- Builds the interpolation equation from the first `b` node powers and the first `t` negative
-sample-scaled powers, with the sample-scaled degree-`t` power on the right. -/
-def makeWords (w : Nat) (op : Ops A) (b t : Nat) (x y : A) : Equation A (b + t) × Nat :=
-  let a := powerWords w op x b
-  let e := powerWords w op x t;
-  let coeff :=
-    assemble w (b + t)
-      (Fin.addCases (fun i => read w a.1 i op.zero)
-        (fun j =>
-          let c := read w e.1 j op.zero
-          (op.sub op.zero (op.mul y c.1), c.2 + 3 * (w + 2))))
-  (⟨coeff.1, op.mul y e.2.1⟩, a.2.2 + e.2.2 + coeff.2 + 3 * (w + 2))
-/-- Assembles a degree-`k + t` numerator and degree-`t` monic locator equation for each
-node/sample pair, including the input and row storage charges. -/
-def makeAllWords (w k t : Nat) {n : Nat} (op : Ops A) (nodes samples : Vector A n) :
-    List (Equation A ((k + t) + t)) × Nat :=
-  let src :=
-    List.ofFn fun i : Fin n =>
-      let a := read w nodes i op.zero;
-      let y := read w samples i op.zero
-      let r := makeWords w op (k + t) t a.1 y.1
-      (r.1, r.2 + a.2 + y.2)
-  let z := store (rowWidth w ((k + t) + t)) src
-  (z.1, z.2 + n * (n + 1))
-/-- The scalar-operation count assigned to building the interpolation matrix. -/
-def matrixScalars (k t n : Nat) : Nat :=
-  n * (k + 4 * t + 1)
-/-- The scalar-operation count assigned to extracting the quotient by a monic divisor. -/
-def monicScalars (k t : Nat) : Nat :=
-  2 * k * t
-/-- Runs interpolation, splits the solution into numerator and locator coefficients, and extracts
-the degree-bounded quotient with both charge totals. -/
-def outerBoth (w : Nat) (op : Ops A) (k t : Nat) (nodes samples : Vector A n) :
-    Paid (Vector A k) :=
-  let rows := makeAllWords w k t op nodes samples;
-  let a := solveBoth w op rows.1
-  let e := assemble w t (fun j => read w a.data (j.natAdd (k + t)) op.zero)
-  let v := assemble w (k + t) (fun i => read w a.data (i.castAdd t) op.zero)
-  let ans := quotientWords w op e.1 k v.1
-  ⟨ans.1, rows.2 + a.memory + e.2 + v.2 + ans.2 + 2 * rowWidth w n,
-    matrixScalars k t n + a.scalar + monicScalars k t⟩
-/-- Adds the setup and memory charges to the scalar count multiplied by the primitive-operation
-allowance. -/
-def paidRuntime (setup primitive : Nat) (r : Paid A) : Nat :=
-  r.memory + setup + r.scalar * primitive
-/-- The scalar allowance for checking up to `2 ^ w` candidates in a width-`w` inverse search. -/
-def binaryInversePrice (w : Nat) : Nat :=
-  2 ^ w * (10 * w * w + w + 1)
-/-- The width-dependent scalar allowance covering the binary word operations, including exhaustive
-inversion. -/
-def binaryPrimitivePrice (w : Nat) : Nat :=
-  w + 1 + binaryInversePrice w + 10 * w * w + w + 1
-/-- A binary coefficient in `ZMod 2`. -/
-abbrev Bit :=
-  ZMod 2
-/-- A fixed-width word of binary coefficients in increasing degree order. -/
-abbrev Word (w : ℕ) :=
-  Vector Bit w
-/-- Reads a coefficient by natural index, returning zero beyond the word width. -/
-def atBit {w : ℕ} (a : Word w) (j : ℕ) : Bit :=
-  if h : j < w then a[j]'h else 0
-/-- Adds two binary words coordinatewise. -/
-def plus {w : ℕ} (a b : Word w) : Word w :=
-  Vector.ofFn fun i => a.get i + b.get i
-/-- Cancels the highest binary coefficient using the shifted monic modulus whose tail is `e`. -/
+/-! The public and native decoders use the same implementation with both resource
+counts. The closed forms above describe the primitive reads and writes. -/
+
+export C200.Protected.ArrayCore
+  (Ops Equation Paid reduceWords dropWords rowWidth dotWords tailWords prependWords
+   nextRows backWords pivotBoth affineScalars solveBoth lowerWords appendWords quotientWords
+   powerWords makeWords makeAllWords matrixScalars monicScalars outerBoth paidRuntime
+   binaryInversePrice binaryPrimitivePrice)
+
+namespace Ops
+export C200.Protected.ArrayCore.Ops
+  (mk rec recOn casesOn ctorIdx noConfusion noConfusionType
+   mk.inj mk.injEq mk.noConfusion mk.sizeOf_spec zero one add sub mul div nonzero)
+end Ops
+
+namespace Equation
+export C200.Protected.ArrayCore.Equation
+  (mk rec recOn casesOn ctorIdx noConfusion noConfusionType
+   mk.inj mk.injEq mk.noConfusion mk.sizeOf_spec coeff rhs)
+end Equation
+
+namespace Paid
+export C200.Protected.ArrayCore.Paid
+  (mk rec recOn casesOn ctorIdx noConfusion noConfusionType
+   mk.inj mk.injEq mk.noConfusion mk.sizeOf_spec data memory scalar)
+end Paid
+
+export C200.Coding.Resource.Binary
+  (Bit Word atBit plus remain productWide multiply alphabet zeroWord oneWord scan same
+   productTest seekMeter detectFailure checkMeter setupMeter reciprocal negate)
+
+/-- Cancels the highest binary coefficient using the shifted monic modulus with tail `e`. -/
 def lowerRow {k t : ℕ} (e : Word t) (v : Word ((k + 1) + t)) : Word (k + t) :=
-  Vector.ofFn fun i =>
-    let base := v.get ⟨i.val, i.isLt.trans_le (Nat.add_le_add_right (Nat.le_succ k) t)⟩
-    let lead := v.get ⟨k + t, Nat.add_lt_add_right (Nat.lt_succ_self k) t⟩
-    if h : k ≤ i.val then base - lead * e.get ⟨i.val - k, Nat.sub_lt_left_of_lt_add h i.isLt⟩
-    else base
-/-- Reduces a binary polynomial to width `w` using the monic modulus with tail `g`, charging
-`2 * w` per canceled degree. -/
-def remain {w : ℕ} (g : Word w) : (n : ℕ) → Word (n + w) → Word w × ℕ
-  | 0, v => (v.cast (Nat.zero_add w), 0)
-  | n + 1, v =>
-    let (a, c) := remain g n (lowerRow g v);
-    (a, c + 2 * w)
-/-- Computes the wide coefficient convolution before reduction by a modulus. -/
-def productWide {w : ℕ} (a b : Word w) : Word (w + w) :=
-  Vector.ofFn fun n => ∑ i ∈ range (n.val + 1), atBit a i * atBit b (n.val - i)
-/-- Multiplies two binary words by convolution and monic reduction, returning the result and both
-charges. -/
-def multiply {w : ℕ} (g a b : Word w) : Word w × ℕ :=
-  let (r, c) := remain g w (productWide a b)
-  (r, (∑ i ∈ range (w + w), 2 * (i + 1)) + c)
-/-- Enumerates all binary words recursively, listing the words with the new last bit zero before
-those with it one. -/
-def alphabet : (w : ℕ) → List (Word w)
-  | 0 => [#v[]]
-  | w + 1 =>
-    let a := alphabet w;
-    a.map (fun x => x.push 0) ++ a.map (fun x => x.push 1)
-/-- The all-zero word of the requested width. -/
-def zeroWord (w : ℕ) : Word w :=
-  Vector.replicate w 0
-/-- The word with a one in position zero when that position exists. Width zero gives the empty
-word. -/
-def oneWord (w : ℕ) : Word w :=
-  Vector.ofFn fun i => if i.val = 0 then 1 else 0
-/-- Scans until the first successful test, charging each visited test and one unit per visited
-element. -/
-def scan {α : Type*} (test : α → Bool × ℕ) : List α → Option α × ℕ
-  | [] => (none, 0)
-  | x :: xs =>
-    let b := test x
-    if b.1 then (some x, b.2 + 1)
-    else
-      let s := scan test xs;
-      (s.1, b.2 + 1 + s.2)
-/-- Tests equality of two width-`w` words with the declared width charge. -/
-def same {w : ℕ} (a b : Word w) : Bool × ℕ :=
-  (decide (a = b), w)
-/-- Tests whether the reduced product of two words equals `oneWord` and charges both operations. -/
-def productTest {w : ℕ} (g a b : Word w) : Bool × ℕ :=
-  let p := multiply g a b;
-  let e := same p.1 (oneWord w);
-  (e.1, p.2 + e.2)
-/-- Returns the first enumerated word that passes the inverse test, with the search fee. -/
-def seekMeter {w : ℕ} (g a : Word w) :=
-  scan (productTest g a) (alphabet w)
-/-- Flags a nonzero word with no inverse candidate and bills the zero test and search. -/
-def detectFailure {w : ℕ} (g a : Word w) : Bool × ℕ :=
-  let z := same a (zeroWord w)
-  if z.1 then (false, z.2 + 1)
-  else
-    let s := seekMeter g a;
-    (!s.1.isSome, z.2 + 1 + s.2)
-/-- Checks whether every enumerated nonzero word passes the inverse search for this modulus tail. -/
-def checkMeter {w : ℕ} (g : Word w) : Bool × ℕ :=
-  let s := scan (detectFailure g) (alphabet w)
-  (!s.1.isSome, s.2 + 1)
-/-- Searches in word order for the first modulus tail passing the exhaustive inverse test,
-returning the result and setup charge. -/
-def setupMeter (w : ℕ) :=
-  scan checkMeter (alphabet w)
-/-- Returns the found inverse of a nonzero word, or the zero word for zero input or an
-unsuccessful search. The result includes the search charge when incurred. -/
-def reciprocal {w : ℕ} (g a : Word w) : Word w × ℕ :=
-  let b := same a (zeroWord w)
-  if b.1 then (zeroWord w, b.2 + 1)
-  else
-    let s := seekMeter g a;
-    (s.1.getD (zeroWord w), b.2 + 1 + s.2)
-/-- Negates a binary word coefficientwise in `ZMod 2`. -/
-def negate {w : ℕ} (a : Word w) : Word w :=
-  Vector.ofFn fun i => -a.get i
+  C200.Coding.Resource.lowerRow e v
+
 /-- Instantiates the generic scalar operations using binary word arithmetic modulo the chosen
 monic polynomial, with the reciprocal search's zero fallback. -/
 def wordOps {w : ℕ} (g : Word w) : Ops (Word w)

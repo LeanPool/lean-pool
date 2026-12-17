@@ -18,9 +18,6 @@ addition, multiplication and search-based inversion. -/
 
 namespace C200.Coding.Resource.Binary
 open Polynomial
-/-- Negation of a polynomial-basis bit vector. -/
-def negate {w : ℕ} (a : Word w) : Word w :=
-  Vector.ofFn fun i => -a[i]
 theorem val_neg {w : ℕ} (g a : Word w) : val g (negate a) = -val g a := by
   unfold val
   rw [← map_neg]; congr 1; ext i; by_cases hi : i < w <;> simp [negate, vector_coeff, hi]
@@ -72,7 +69,7 @@ def wordField {w : ℕ} (hw : 0 < w) : Field (Word w) :=
 /-- Every charged field primitive of the outer decoder fits in this many bit arithmetic/check
 steps: division calls a finite inverse scan followed by one schoolbook multiplication. -/
 def fieldOpBudget (w : ℕ) : ℕ :=
-  w + 1 + lookupBudget w + 10 * w * w + w + 1
+  C200.Protected.ArrayCore.binaryPrimitivePrice w
 /-- Set up the field once and perform outer decoding with native binary primitive operations.
 The meter uses the uniform worst-case cost for each field op; container access is separate. -/
 def binaryDecode {w n : ℕ} (hw : 0 < w) (k t : ℕ) (nodes input : Fin n → Word w) :
