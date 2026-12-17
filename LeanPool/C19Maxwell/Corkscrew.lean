@@ -38,7 +38,8 @@ theorem fixed_density (a s b θ : ℝ) (hand : s ^ 2 = 1) (radius : a ^ 2 + b ^ 
 private theorem axial (f : ℤ → ℂ) (i : Site) :
     scalarC19Laplacian infiniteGeometry (fun j => f (j 2)) i =
       6*(2*f (i 2)-f (i 2+1)-f (i 2-1)) := by
-  norm_num [scalarC19Laplacian,infiniteGeometry,Fin.sum_univ_succ,c19Weight,c19Coord,sub_eq_add_neg]
+  norm_num [scalarC19Laplacian, infiniteGeometry, Fin.sum_univ_succ, c19Weight, c19Coord,
+    LeanDirac.c19Weight, LeanDirac.c19Coord, sub_eq_add_neg]
   ring
 
 private theorem even_difference (a s b θ δ : ℝ) (j : Fin 3) :

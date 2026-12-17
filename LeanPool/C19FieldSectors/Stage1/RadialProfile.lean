@@ -103,7 +103,7 @@ private theorem bounds (N : ℝ) (hn : 0 ≤ N) (i : Site) :
     · exact ⟨le_rfl,by positivity [(wb i).1],hn⟩
 
 private theorem sum_weights : (∑ e : C19Neighbor, 2*c19Weight e)=48 := by
-  norm_num [c19Weight,Fin.sum_univ_succ]
+  norm_num [c19Weight, LeanDirac.c19Weight, Fin.sum_univ_succ]
 
 /-- Solve the nonlinear increment about the fixed bath on the infinite
 lattice. Only the eight positive excess populations are prescribed. -/

@@ -117,7 +117,7 @@ theorem c19_spatial_remainder_bound
         (le_of_lt (c19_weight_positive direction))
     _ = 40 * radius^4 := by
       have hweights : ∑ direction, c19Weight direction = 24 := by
-        norm_num [c19Weight, Fin.sum_univ_succ]
+        norm_num [c19Weight, LeanDirac.c19Weight, Fin.sum_univ_succ]
       rw [← Finset.sum_mul, hweights]
       ring
 end
@@ -153,7 +153,7 @@ variable {Site : Type}
 theorem c19_radial_laplacian_of_average (g : C19Lattice Site) (q : Site → ℝ) (i : Site) :
     radialLaplacian g q i = 4*(q i-c19Average g q i) := by
   have hWeight : ∑ n : C19Neighbor, normalizedWeight n = 4 := by
-    norm_num [Fin.sum_univ_succ, normalizedWeight, c19Weight]
+    norm_num [Fin.sum_univ_succ, normalizedWeight, c19Weight, LeanDirac.c19Weight]
   unfold c19Average radialLaplacian
   simp_rw [mul_sub]
   rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hWeight, Finset.mul_sum]
