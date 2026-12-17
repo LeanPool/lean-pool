@@ -5,6 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
+public import LeanPool.C19Maxwell.Maxwell
 public import LeanPool.C19Maxwell.Radiation
 meta import LeanPoolLinters.Challenge
 
