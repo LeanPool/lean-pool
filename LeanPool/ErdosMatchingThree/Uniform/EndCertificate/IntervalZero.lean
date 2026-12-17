@@ -33,6 +33,8 @@ module
 
 public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate
 
+import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.Checks.IntervalZero
+
 /-! # End-potential certificate for one shift interval -/
 
 @[expose] public section
@@ -41,7 +43,7 @@ namespace UniformEMC
 
 private theorem leftRectangle1 :
     okB 1 0 2 506 0 0 0 0 4 (-667) 0 = true := by
-  decide +kernel
+  as_aux_lemma => exact EndCertificateChecks.IntervalZero.leftRectangle1
 
 private theorem leftChain :
     okC 1 0 2 506 0 0 0
@@ -51,23 +53,23 @@ private theorem leftChain :
 
 private theorem rightRectangle1 :
     okB 0 0 2 506 0 0 0 4 12 (-667) 0 = true := by
-  decide +kernel
+  as_aux_lemma => exact EndCertificateChecks.IntervalZero.rightRectangle1
 
 private theorem rightRectangle2 :
     okB 0 0 2 506 0 0 0 12 16 (-667) 0 = true := by
-  decide +kernel
+  as_aux_lemma => exact EndCertificateChecks.IntervalZero.rightRectangle2
 
 private theorem rightRectangle3 :
     okB 0 0 2 506 0 0 0 16 24 (-667) 0 = true := by
-  decide +kernel
+  as_aux_lemma => exact EndCertificateChecks.IntervalZero.rightRectangle3
 
 private theorem rightRectangle4 :
     okB 0 0 2 506 0 0 0 24 40 (-667) 0 = true := by
-  decide +kernel
+  as_aux_lemma => exact EndCertificateChecks.IntervalZero.rightRectangle4
 
 private theorem rightRectangle5 :
     okB 0 0 2 506 0 0 0 40 48 (-667) 0 = true := by
-  decide +kernel
+  as_aux_lemma => exact EndCertificateChecks.IntervalZero.rightRectangle5
 
 private theorem rightChain :
     okC 0 0 2 506 0 0 0
