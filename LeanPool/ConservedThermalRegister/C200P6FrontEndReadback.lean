@@ -85,10 +85,7 @@ private theorem hard_eq (tab : Tables L k m) (v : Bundle L k) :
     readTable, any_eq, first_eq, flag_eq]
   rfl
 
-private theorem alphabet_eq (w : ℕ) : Public.alphabet w = alphabet w := by
-  induction w with
-  | zero => rfl
-  | succ w ih => simp only [Public.alphabet, alphabet, ih]
+private theorem alphabet_eq (w : ℕ) : Public.alphabet w = alphabet w := rfl
 
 private def endpoint (r : EndpointWord) : Public.Routing.EndpointWord :=
   ⟨r.bits, r.pay⟩
