@@ -618,10 +618,12 @@ private noncomputable def seg : List (ℕ × ℕ) :=
   seg0 ++ (seg1 ++ (seg2 ++ (seg3 ++ (seg4 ++ (seg5 ++ (seg6 ++ (seg7 ++
   (seg8 ++ (seg9 ++ (seg10 ++ (seg11 ++ (seg12))))))))))))
 
+-- Generated from the compiler memory profile.
 private noncomputable local instance (priority := high) orbitCheckpoint :
     Decidable (checkSeg 15 perms 0 32768 seg = true) :=
   SegmentReplay.decideCheckpoint (size := perms.length) (columns := cols 15 perms.length perms)
-    grpOK rfl rfl (mid := 6811) (left := seg0 ++ seg1 ++ seg2 ++ seg3 ++ seg4 ++ seg5)
+    grpOK rfl rfl (mid := 6811)
+    (left := seg0 ++ seg1 ++ seg2 ++ seg3 ++ seg4 ++ seg5)
     (right := seg6 ++ seg7 ++ seg8 ++ seg9 ++ seg10 ++ seg11 ++ seg12)
     (by simp only [seg, List.append_assoc]) (by decide +kernel) (by decide +kernel)
 
