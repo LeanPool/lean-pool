@@ -38,7 +38,7 @@ private theorem coverage :
         (n ≤ 171 ↔ z.hi ≤ 171) ∧ (n ≤ 203 ↔ z.hi ≤ 203)))) = true := by
   decide +kernel
 
-theorem cellFor_mem {n h : ℕ} (hn : n ≤ 219) (hh : 12 ≤ h) (hs : h*h ≤ n) :
+theorem cellFor_mem {n h : ℕ} (hn : n ≤ 219) (hh : 12 ≤ h) (hs : h * h ≤ n) :
     (cellFor n h).lo ≤ n ∧ n ≤ (cellFor n h).hi ∧ (cellFor n h).height = h ∧
       targets n = targets (cellFor n h).hi := by
   have h15 : h < 15 := by

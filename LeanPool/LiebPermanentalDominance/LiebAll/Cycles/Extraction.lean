@@ -43,7 +43,7 @@ theorem desc_eq_prod (k l : ℕ) (hl : l ≤ k) :
       prod_range_succ, mul_comm]
 
 theorem desc_ge_floor (hr : 0 < r) (hn : 0 < n) (hl : l ≤ k)
-    (hq : (l:ℝ) ≤ q*n) (hq' : 0 ≤ q) (hs : q < s) (hk : s*n ≤ k) :
+    (hq : (l : ℝ) ≤ q * n) (hq' : 0 ≤ q) (hs : q < s) (hk : s * n ≤ k) :
     (∏ j ∈ range r, floorRate q s r j)^l ≤
       ((k.descFactorial l:ℝ)/(n:ℝ)^l)^r := by
   rw [desc_eq_prod k l hl, ← show ∏ _ ∈ range l, (n:ℝ) = (n:ℝ)^l by simp,
@@ -61,7 +61,7 @@ theorem moment_mesh (μ : Nat.Partition n) (hk : k ≤ n) (hr : 0 < r)
     (hcap : ∀ x ∈ (YoungDiagram.ofPartition μ).cells, ((x.2 : ℝ) - x.1) ^ 2 ≤ A * n)
     (hU : contentSq μ ≤ U * (n : ℝ) ^ 2)
     (G : ℕ → ℝ)
-    (hg : ∀ i < k, ∀ j < r, i*r < (j+1)*k → 1+intervalRate n n A U 0 i ≤ G j) :
+    (hg : ∀ i < k, ∀ j < r, i * r < (j + 1) * k → 1 + intervalRate n n A U 0 i ≤ G j) :
     (moment μ hk)^r ≤ (∏ j ∈ range r, G j)^k := by
   have hz : 0 * (n : ℝ) ^ 3 ≤ (contentSum μ : ℝ) ^ 2 := by rw [zero_mul]; exact sq_nonneg _
   apply le_trans (pow_le_pow_left₀ (moment_nonneg ..)
@@ -71,7 +71,7 @@ theorem moment_mesh (μ : Nat.Partition n) (hk : k ≤ n) (hr : 0 < r)
 
 theorem normalized_support (μ : Nat.Partition n) (hln : l ≤ n) (hl : 0 < l)
     (hk : k ≤ n) (hlk : l ≤ k) (hr : 0 < r)
-    (hq : (l:ℝ) ≤ q*n) (hq' : 0 ≤ q) (hs : q < s) (hks : s*n ≤ k) :
+    (hq : (l : ℝ) ≤ q * n) (hq' : 0 ≤ q) (hs : q < s) (hks : s * n ≤ k) :
     (supportMass μ hln * n^l)^r * (∏ j ∈ range r, floorRate q s r j)^l ≤
       (moment μ hk)^r := by
   have hn := hl.trans_le hln
@@ -103,7 +103,7 @@ theorem desc_exp (hl : l ≤ n) :
   rw [← pow_add, Nat.add_sub_of_le hl]
 
 theorem normalized_support_hook (μ : Nat.Partition n) (hln : l ≤ n) (hl : 0 < l)
-    {Z : ℝ} (hz : moment μ le_rfl ≤ exp (Z*n)) :
+    {Z : ℝ} (hz : moment μ le_rfl ≤ exp (Z * n)) :
     supportMass μ hln * (n:ℝ)^l ≤ exp ((Z+1)*n) := by
   have hm := (supportMass_le μ le_rfl hln hl).trans
     (div_le_div_of_nonneg_right ((sub_le_self _ zero_le_one).trans hz) (Nat.cast_nonneg _))

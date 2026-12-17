@@ -557,7 +557,8 @@ private theorem sharp_cap_core {L₀ r cP : ℝ} (hr0 : 0 ≤ r)
     have e : (n : ℝ) * cφ * β₂ = cφ * β₂ * x * x := by rw [← hxx]; ring
     rw [e]
     exact mul_le_mul_of_nonneg_right hkx hx0.le
-  exact sharp_cap_numeric hP0 hx hk0 hkx hM₀def (lt_of_lt_of_le hPI (hgen.trans_eq (add_assoc _ _ _))) hl2pi
+  exact sharp_cap_numeric hP0 hx hk0 hkx hM₀def
+    (lt_of_lt_of_le hPI (hgen.trans_eq (add_assoc _ _ _))) hl2pi
     hN hSum hSb0 hSb hSu0 hSu hSG hr0 hL hκ hcP hfin
 
 /-! ### The explicit caps -/

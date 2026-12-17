@@ -79,7 +79,8 @@ theorem moment_le_interval_prod (p : Nat.Partition n) (hlo : lo ≤ n) (hhi : n 
   | succ k ih =>
     rw [prod_range_succ, mul_comm]
     exact (moment_succ_le_interval p hlo hhi hk hA hcap hU hG).trans (mul_le_mul_of_nonneg_left
-      (ih (Nat.le_of_succ_le hk)) (add_nonneg zero_le_one (intervalRate_nonneg p hlo hhi hk hA hU hG)))
+      (ih (Nat.le_of_succ_le hk)) (add_nonneg zero_le_one
+        (intervalRate_nonneg p hlo hhi hk hA hU hG)))
 
 theorem supportMass_le_interval_prod (p : Nat.Partition n) (hlo : lo ≤ n) (hhi : n ≤ hi)
     (hk : k ≤ lo) (hl : l ≤ k) (hpos : 0 < l)

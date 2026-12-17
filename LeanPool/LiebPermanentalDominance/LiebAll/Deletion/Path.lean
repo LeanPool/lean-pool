@@ -34,9 +34,10 @@ theorem Expect.mul {f : (ι → ℂ) → ℝ} {x : ℝ} (h : Expect f x) (a : �
     Expect (fun z => a * f z) (a*x) :=
   ⟨h.1.const_mul a, by rw [integral_const_mul, h.2]⟩
 
-theorem path_expect [DecidableEq ι] (ht : 0 ≤ t) (ht' : t ≤ 1) {A : Frame.Mat n} (V : Fin n → ι → ℂ)
+theorem path_expect (ht : 0 ≤ t) (ht' : t ≤ 1) {A : Frame.Mat n} (V : Fin n → ι → ℂ)
     (hA : ∀ i j, A i j = V i ⬝ᵥ star (V j)) :
     Expect (fun z => ∏ i, factor t (V i ⬝ᵥ z)) (pathMat A t).permanent.re := by
+  classical
   let b := fun i => (Real.sqrt t : ℂ) • V i
   have hD (i j : Fin n) : pathMat A t i j =
       (∑ r, b i r * star (b j r)) + if i = j then ((1-t : ℝ) : ℂ) else 0 := by
@@ -55,8 +56,8 @@ theorem path_expect [DecidableEq ι] (ht : 0 ≤ t) (ht' : t ≤ 1) {A : Frame.M
   refine ⟨hi.re.congr (ae_of_all _ fun _ => Complex.ofReal_re _), ?_⟩
   rw [hv, integral_complex_ofReal, Complex.ofReal_re]
 
-theorem products (f : Fin (n+2) → ℝ) (hf : ∀ i, 0 < f i)
-    (i : Fin (n+2)) (j : Fin (n+1)) :
+theorem products (f : Fin (n + 2) → ℝ) (hf : ∀ i, 0 < f i)
+    (i : Fin (n + 2)) (j : Fin (n + 1)) :
     let W := ∏ k, f (i.succAbove (j.succAbove k))
     let r := i.succAbove j
     (∏ k, f k) = f i * (f r * W) ∧

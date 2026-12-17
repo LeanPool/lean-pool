@@ -106,7 +106,8 @@ theorem trSpecht_of_scalar (p : Nat.Partition n) {a : MonoidAlgebra ℂ (Perm (F
     have hv := trSpecht_centralIdempotent_mul p 1
     rw [mul_one, MonoidAlgebra.one_def, trSpecht_single, one_mul] at hv
     exact hv
-  rw [← trSpecht_mul_idem, h, trSpecht_smul, hi, mul_div_cancel_right₀ _ (spechtChar_one_ne_zero' p)]
+  rw [← trSpecht_mul_idem, h, trSpecht_smul, hi, mul_div_cancel_right₀ _
+    (spechtChar_one_ne_zero' p)]
 
 theorem markedTrace_X (p : Nat.Partition n) (z : ℂ) (j : Fin n) :
     n * markedTrace p z j X 1 = z * (2 * contentSum p) := by

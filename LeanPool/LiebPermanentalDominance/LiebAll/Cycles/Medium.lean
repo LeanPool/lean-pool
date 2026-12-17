@@ -7,6 +7,7 @@ module
 
 public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.TailCost
 public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Cell
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.FieldSimp
 
 /-! # Splitting the series at support 140
@@ -44,7 +45,7 @@ theorem front_zero (p : Nat.Partition n) (R : ℝ) (hk : 70 < k) :
 
 theorem front_le (d : Band) (t : Targets) (p : Nat.Partition n)
     (hd : 2 ≤ d.top) {R : ℝ} {i : ℕ}
-    (hR : 0 ≤ R) (hcap : R ≤ matchCap d.top (i+1))
+    (hR : 0 ≤ R) (hcap : R ≤ matchCap d.top (i + 1))
     (he : ∀ l, 21 ≤ l → ∀ hl : l ≤ n, Tableau.supportMass p hl ≤ t.cap l)
     (hs : units * shortCoeff p R (i+1) ≤ t.head (i+1))
     (h : frontCheck d t i = true) :

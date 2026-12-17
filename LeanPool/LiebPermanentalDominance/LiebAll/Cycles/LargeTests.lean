@@ -33,7 +33,7 @@ open Lieb Tableau Machine Bands
   (List.range count).all fun i => (List.range 19).all fun j => largeTest (lo+i) (12+j)
 
 theorem largeChunk_sound {lo count n h : ℕ} (ht : largeChunk lo count = true)
-    (hl : lo ≤ n) (hu : n < lo+count) (hh : 12 ≤ h) (hu' : h < 31) :
+    (hl : lo ≤ n) (hu : n < lo + count) (hh : 12 ≤ h) (hu' : h < 31) :
     largeTest n h = true := by
   have hn := List.all_eq_true.mp ht (n-lo) (List.mem_range.mpr (by omega))
   have hr := List.all_eq_true.mp hn (h-12) (List.mem_range.mpr (by omega))

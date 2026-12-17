@@ -68,7 +68,8 @@ theorem sum_stripCoeff_eq_skewSYTCount {N m : ℕ} (hm : m ≤ N) (ν : Nat.Part
   simp_rw [spechtChar_indiscrete, mul_one, spechtChar_one_eq_sytCount]
   rw [← Finset.sum_div, mul_div_assoc]
 
-/-- **Single-row strip-coefficient sum**: for `r ≤ N`, the total strip coefficient for strips of length
+/-- **Single-row strip-coefficient sum**: for `r ≤ N`, the total strip coefficient for strips
+of length
 `r` is `f^{ν/(r)} / f^ν`. -/
 theorem sum_stripCoeff_eq_skewSYTCount_row {N r : ℕ} (hr : r ≤ N) (ν : Nat.Partition N) :
     ∑ α : Nat.Partition (N - r), stripCoeff ν α =
@@ -231,7 +232,8 @@ theorem eq_of_card_filter_fst_eq {ν : YoungDiagram} {r : ℕ} {E E' : Finset (�
     intro j hj
     have key : ∀ i, d j < i ↔ d' j < i := by
       intro i
-      rw [lt_card_filter_iff (P := fun j => d j < i) (fun a b hab hb hP => (hd a b hab hb).trans_lt hP) hj,
+      rw [lt_card_filter_iff (P := fun j => d j < i) (fun a b hab hb hP =>
+        (hd a b hab hb).trans_lt hP) hj,
         lt_card_filter_iff (P := fun j => d' j < i)
           (fun a b hab hb hP => (hd' a b hab hb).trans_lt hP) hj,
         ← card_filter_fst_lt rfl, ← card_filter_fst_lt hE'eq, hlt i]
@@ -276,7 +278,8 @@ theorem sum_excited_row_le {ν : YoungDiagram} {r : ℕ} (g y : ℕ → ℝ) (hg
   have hsumv : ∀ E ∈ X, ∑ i : Fin δ, v E i = r := by
     intro E hE
     rw [Fin.sum_univ_eq_sum_range (fun i => #(E.filter fun u => u.1 = i)),
-      sum_card_fiberwise_eq_card_filter, filter_true_of_mem fun u hu => mem_range.2 (hfst E hE u hu),
+      sum_card_fiberwise_eq_card_filter, filter_true_of_mem fun u hu => mem_range.2
+        (hfst E hE u hu),
       hcard E hE]
   have hvle : ∀ E ∈ X, ∀ i, v E i ≤ r := fun E hE i =>
     (card_le_card (filter_subset _ _)).trans (hcard E hE).le
@@ -614,7 +617,8 @@ theorem regime1_bound {s : ℝ} (hs : 10 ^ 5 ≤ s) {n : ℕ} (hn : (n : ℝ) = 
         rw [div_le_iff₀ (by positivity)]
         have he := Real.exp_one_lt_d9
         have he0 : 0 < Real.exp 1 := Real.exp_pos 1
-        have hZ : 1269 / 250 * s * ((r : ℝ) + p) ≤ 1269 / 250 * s * (s / 10) + n + (s + 1) ^ 2 / 4 := by
+        have hZ : 1269 / 250 * s * ((r : ℝ) + p) ≤ 1269 / 250 * s * (s / 10) + n + (s +
+          1) ^ 2 / 4 := by
           have : 1269 / 250 * s * (r : ℝ) ≤ 1269 / 250 * s * (s / 10) :=
             mul_le_mul_of_nonneg_left hr (by positivity)
           linarith

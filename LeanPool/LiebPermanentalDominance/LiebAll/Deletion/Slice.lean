@@ -30,11 +30,13 @@ private theorem integral_preserved {α β : Type} [MeasurableSpace α] [Measurab
   have h : AEStronglyMeasurable f (μ.map g) := by rw [hm.map_eq]; exact hf.aestronglyMeasurable
   rw [← hm.map_eq, integral_map hm.measurable.aemeasurable h]
 
+omit [DecidableEq ι] in
 theorem slice {w : ι → ℂ} (hw : w ⬝ᵥ star w = 1 ∨ w = 0)
     {F : (ι → ℂ) → ℝ} (hi : Integrable F (stdComplexGaussian ι)) :
     let G := fun z => ∫ ξ : Unit → ℂ, F (perp w z + ξ () • star w) ∂stdComplexGaussian Unit
     Integrable G (stdComplexGaussian ι) ∧
       (∫ z, F z ∂stdComplexGaussian ι) = ∫ z, G z ∂stdComplexGaussian ι := by
+  classical
   rcases hw with hw | rfl
   · have hm : MeasurePreserving (replace w).mulVec (stdComplexGaussian (ι ⊕ Unit))
         (stdComplexGaussian ι) := ⟨measurable_mul _, gaussian_map (replace_gram hw)⟩
@@ -55,6 +57,7 @@ theorem plane_eq {u v : ι → ℂ} (h : v ⬝ᵥ star u = 0) (z : ι → ℂ) (
   rw [dotProduct_add, dotProduct_smul, h, smul_zero, add_zero]
   abel
 
+omit [DecidableEq ι] in
 theorem integral_plane_nonneg {u v : ι → ℂ}
     (hu : u ⬝ᵥ star u = 1 ∨ u = 0) (hv : v ⬝ᵥ star v = 1 ∨ v = 0)
     (h : v ⬝ᵥ star u = 0) {F : (ι → ℂ) → ℝ} (hi : Integrable F (stdComplexGaussian ι))

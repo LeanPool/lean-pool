@@ -43,17 +43,18 @@ theorem scaled_model (ht : 0 < t) (V : Matrix (Fin n) κ ℂ) :
   rw [← hs]
   ring
 
-variable {D : Matrix (Fin (n+1)) (Fin (n+1)) ℂ} {V : Matrix (Fin (n+1)) κ ℂ}
+variable {D : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ} {V : Matrix (Fin (n + 1)) κ ℂ}
 
-@[expose] noncomputable def term (c : ℝ) (η : Fin (n+1) → ℂ) (j : Fin (n+1)) :=
+@[expose] noncomputable def term (c : ℝ) (η : Fin (n + 1) → ℂ) (j : Fin (n + 1)) :=
   weight c η / (‖η j‖^2+c)^2
 
-theorem term_eq {c : ℝ} (hc : 0 < c) (η : Fin (n+1) → ℂ) (j : Fin (n+1)) :
+theorem term_eq {c : ℝ} (hc : 0 < c) (η : Fin (n + 1) → ℂ) (j : Fin (n + 1)) :
     term c η j = weight c (η ∘ j.succAbove) / (‖η j‖^2+c) := by
   rw [term, weight_split η j]
   field_simp
 
-theorem Model.term_int {c : ℝ} (h : Model c V D) (hc : 0 < c) (j : Fin (n+1)) :
+omit [DecidableEq κ] in
+theorem Model.term_int {c : ℝ} (h : Model c V D) (hc : 0 < c) (j : Fin (n + 1)) :
     Integrable (fun z => term c (V *ᵥ z) j) (stdComplexGaussian κ) := by
   refine (((h.drop j).weigh hc).1.div_const c).mono' ?_ (ae_of_all _ fun z => ?_)
   · apply Measurable.aestronglyMeasurable
@@ -62,11 +63,13 @@ theorem Model.term_int {c : ℝ} (h : Model c V D) (hc : 0 < c) (j : Fin (n+1)) 
   rw [term_eq hc, Real.norm_of_nonneg (div_nonneg (weight_nonneg hc _) (by positivity))]
   exact div_le_div_of_nonneg_left (weight_nonneg hc _) hc (le_add_of_nonneg_left (sq_nonneg _))
 
-theorem Model.term_lower (h : Model (1-t) (scaled t V) D)
+omit [DecidableEq κ] in
+theorem Model.term_lower (h : Model (1 - t) (scaled t V) D)
     (ht : 0 < t) (hu : t < 1) (hv : ∀ i, V i ⬝ᵥ star (V i) = 1)
-    (hg : Radial (test t m v)) (j : Fin (n+1)) :
+    (hg : Radial (test t m v)) (j : Fin (n + 1)) :
     (m+v) * (delMat j D).permanent.re - v * D.permanent.re ≤
       ∫ z, term (1-t) (scaled t V *ᵥ z) j ∂stdComplexGaussian κ := by
+  classical
   let b := scaled t V
   have hc := sub_pos.mpr hu
   obtain ⟨hw,ew⟩ := h.weigh hc

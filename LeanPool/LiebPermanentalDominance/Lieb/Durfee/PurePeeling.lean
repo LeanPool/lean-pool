@@ -18,7 +18,8 @@ import all LeanPool.LiebPermanentalDominance.Lieb.PermCap.FlagAndSquarefree
 /-!
 # Pure peeling and iterated reduction to a Durfee core
 
-For a partition `lam = (β, p)` of height `r + 1` with `1 ≤ p ≤ r` and `p ≤ β_{r-1}`, pure peeling proves the pure normalized
+For a partition `lam = (β, p)` of height `r + 1` with `1 ≤ p ≤ r` and `p ≤ β_{r-1}`, pure
+peeling proves the pure normalized
 immanant comparison
 
 `Re I_{lam}(A) ≤ Re I_{mu}(A)`
@@ -166,7 +167,8 @@ variable {n : ℕ} (P : PeelData n)
 private def allEndCells (P : PeelData n) : Finset (ℕ × ℕ) :=
   (Finset.range P.r).image (zc P.D.rowLen)
 
-/-- Downward-closedness of a subset `S ⊆ Z` within equal-length row runs of `P.D` above row `P.r`. -/
+/-- Downward-closedness of a subset `S ⊆ Z` within equal-length row runs of `P.D` above row
+`P.r`. -/
 private def LegalSub (P : PeelData n) (Z S : Finset (ℕ × ℕ)) : Prop :=
   S ⊆ Z ∧ ∀ k k', k ≤ k' → k' < P.r → P.D.rowLen k' = P.D.rowLen k →
     zc P.D.rowLen k ∈ S → zc P.D.rowLen k' ∈ S
@@ -629,7 +631,10 @@ private theorem colPart_colLen (k : ℕ) :
       simp [Nat.Partition.indiscrete, Nat.Partition.ofSums, hk]
     have hrl := YoungDiagram.rowLens_ofPartition_eq_sort_parts (Nat.Partition.indiscrete k)
     rw [hparts] at hrl
-    have h0 : (YoungDiagram.ofPartition (Nat.Partition.indiscrete k)).rowLens[0]'(by rw [hrl]; simp) =
+    have hin : 0 < (YoungDiagram.ofPartition (Nat.Partition.indiscrete k)).rowLens.length := by
+      rw [hrl]
+      simp
+    have h0 : (YoungDiagram.ofPartition (Nat.Partition.indiscrete k)).rowLens[0]'hin =
         (YoungDiagram.ofPartition (Nat.Partition.indiscrete k)).rowLen 0 :=
       YoungDiagram.get_rowLens (μ := YoungDiagram.ofPartition (Nat.Partition.indiscrete k))
     simp only [hrl] at h0
@@ -833,9 +838,11 @@ private theorem trace_tensorAction_mul_centralProj {n d : ℕ} (ν : Nat.Partiti
       Matrix.mul_zero, Matrix.trace_zero, mul_zero]
   · intro h; exact absurd (Finset.mem_univ ν) h
 
-/-- Trace of the prefix projector times the tail antisymmetrizer for one fixed prefix tableau `R`. -/
+/-- Trace of the prefix projector times the tail antisymmetrizer for one fixed prefix tableau
+`R`. -/
 private theorem trace_dRQ_SQ_eq_one {N m k : ℕ} (hmk : m + k = N) {γ : Nat.Partition N}
-    {β : Nat.Partition m} (hβγ : (YoungDiagram.ofPartition β).cells ⊆ (YoungDiagram.ofPartition γ).cells)
+    {β : Nat.Partition m} (hβγ : (YoungDiagram.ofPartition β).cells ⊆
+      (YoungDiagram.ofPartition γ).cells)
     (hnh : NoHoriz ((YoungDiagram.ofPartition γ).cells \ (YoungDiagram.ofPartition β).cells))
     (R : SYT m (YoungDiagram.ofPartition β)) :
     Matrix.trace (Matrix.diagonal (dRQ (n := N) (μ := YoungDiagram.ofPartition γ) R) *
@@ -882,7 +889,7 @@ private theorem trace_dRQ_SQ_eq_one {N m k : ℕ} (hmk : m + k = N) {γ : Nat.Pa
   set c0 : SYT N μ := ⟨filOfList L hlen hnd hmem, isStd_filOfList hleg⟩
   have hPA : PA R c0 m := by
     intro i j hij hj
-    show cellOf (filOfList L hlen hnd hmem) i = _
+    change cellOf (filOfList L hlen hnd hmem) i = _
     rw [cellOf_filOfList]
     simp only [L]
     rw [List.getElem_append_left (by omega)]
@@ -971,6 +978,100 @@ private theorem trace_dRQ_SQ_eq_one {N m k : ℕ} (hmk : m + k = N) {γ : Nat.Pa
   · rw [show f0 c = 0 by simp [f0, dRQ, hc], show dRQ R c = 0 by simp [dRQ, hc],
       zero_mul, mul_zero]
 
+private theorem tau_colPart_expression {N m : ℕ} (hm : m ≤ N)
+    (γ : Nat.Partition N) (β : Nat.Partition m) :
+    let k := N - m
+    ∀ (hmk : m + k = N) (x : MonoidAlgebra ℂ (Perm (Fin N))),
+      x = E hm β * (∑ τ : Perm (Fin k),
+        (((Perm.sign τ : ℤ) : ℂ) / (k.factorial : ℂ)) •
+          MonoidAlgebra.single (segHom m k hmk.le τ) (1 : ℂ)) →
+      tau γ x = spechtChar β 1 * lrCoeff hm γ β (colPart k) := by
+  intro k hmk x hx_def
+  have hE : E hm β = ∑ σ : Perm (Fin m),
+      (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ) •
+        MonoidAlgebra.single (blockPerm hm σ 1) (1 : ℂ) := by
+    rw [E, centralIdempotent, map_smul, map_sum, Finset.smul_sum]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    rw [map_smul, blockLeftAlg_single, smul_smul]
+  have hseg : ∀ τ : Perm (Fin k), segHom m k hmk.le τ = blockPerm hm 1 τ := by
+    intro τ
+    ext i
+    by_cases hi : i.val < m
+    · have hnot : ¬ InSeg m k i := by simp [InSeg]; omega
+      rw [segHom_apply_not _ _ _ _ hnot]
+      have he : i = blockEquiv hm (Sum.inl ⟨i.val, hi⟩) :=
+        Fin.ext (by simp [blockEquiv, finSumFinEquiv_apply_left])
+      have hbp : blockPerm hm 1 τ i = i := by
+        conv_lhs => rw [he]
+        simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
+          Sum.map_inl, Perm.coe_one, id_eq]
+        exact he.symm
+      exact congrArg Fin.val hbp.symm
+    · set j : Fin k := ⟨i.val - m, by omega⟩
+      have he1 : i = ⟨m + j.val, by omega⟩ := Fin.ext (by simp [j]; omega)
+      have he2 : i = blockEquiv hm (Sum.inr j) :=
+        Fin.ext (by simp [blockEquiv, finSumFinEquiv_apply_right, j]; omega)
+      have hbp : blockPerm hm 1 τ i = blockEquiv hm (Sum.inr (τ j)) := by
+        conv_lhs => rw [he2]
+        simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
+          Sum.map_inr]
+      rw [hbp]
+      conv_lhs => rw [he1]
+      rw [segHom_apply_seg]
+      simp [blockEquiv, finSumFinEquiv_apply_right]
+  have hx_sum : x = ∑ σ : Perm (Fin m), ∑ τ : Perm (Fin k),
+      (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ *
+        (((Perm.sign τ : ℤ) : ℂ) / (k.factorial : ℂ))) •
+        MonoidAlgebra.single (blockPerm hm σ τ) (1 : ℂ) := by
+    rw [hx_def, hE, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun τ _ => ?_
+    rw [smul_mul_smul_comm, MonoidAlgebra.single_mul_single, mul_one, hseg]
+    congr 1
+    have : blockPerm hm σ 1 * blockPerm hm 1 τ = blockPerm hm σ τ := by
+      change blockHom hm (σ, 1) * blockHom hm (1, τ) = blockHom hm (σ, τ)
+      rw [← map_mul]; simp
+    rw [this]
+  have htau_single : ∀ (g : Perm (Fin N)) (c : ℂ),
+      tau γ (c • MonoidAlgebra.single g (1 : ℂ)) = c * spechtChar γ g := by
+    intro g c
+    classical
+    simp only [tau, MonoidAlgebra.coeff_smul_apply, smul_eq_mul, MonoidAlgebra.coeff_single,
+      Finsupp.single_apply, mul_ite, mul_one, mul_zero, ite_mul, zero_mul, Finset.sum_ite_eq,
+      Finset.mem_univ, ite_true]
+  rw [hx_sum]
+  have hlin : ∀ (s : Finset (Perm (Fin m))) (F : Perm (Fin m) → MonoidAlgebra ℂ (Perm (Fin N))),
+      tau γ (∑ a ∈ s, F a) = ∑ a ∈ s, tau γ (F a) := by
+    intro s F
+    simp only [tau, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_mul]
+    exact Finset.sum_comm
+  rw [hlin]
+  have hlin2 : ∀ (σ : Perm (Fin m)),
+      tau γ (∑ τ : Perm (Fin k),
+        (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ *
+          (((Perm.sign τ : ℤ) : ℂ) / (k.factorial : ℂ))) •
+          MonoidAlgebra.single (blockPerm hm σ τ) (1 : ℂ)) =
+      ∑ τ : Perm (Fin k),
+        (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ *
+          (((Perm.sign τ : ℤ) : ℂ) / (k.factorial : ℂ))) *
+          spechtChar γ (blockPerm hm σ τ) := by
+    intro σ
+    simp only [tau, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_mul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun τ _ => htau_single _ _
+  simp_rw [hlin2]
+  rw [lrCoeff, Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun τ _ => ?_
+  rw [spechtChar_inv β, spechtChar_colPart, Perm.sign_inv]
+  have hm_ne : (m.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero m)
+  have hk_ne : (k.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)
+  have hfac : ((N - m).factorial : ℂ) = (k.factorial : ℂ) := rfl
+  rw [hfac]
+  field_simp
+
 /-- **Vertical Pieri rule for Littlewood–Richardson coefficients**:
 `c^γ_{β, (1^k)} = 1` if `β ⊆ γ` and `γ / β` is a vertical strip, and `0` otherwise. -/
 private theorem lrCoeff_colPart {N m : ℕ} (hm : m ≤ N) (γ : Nat.Partition N)
@@ -985,91 +1086,7 @@ private theorem lrCoeff_colPart {N m : ℕ} (hm : m ≤ N) (γ : Nat.Partition N
     E hm β * (∑ τ : Perm (Fin k), (((Perm.sign τ : ℤ) : ℂ) / (k.factorial : ℂ)) •
       MonoidAlgebra.single (segHom m k hmk.le τ) (1 : ℂ)) with hx_def
   -- Step 1: `tau γ x = f^β * lrCoeff hm γ β (colPart k)`
-  have htau1 : tau γ x = spechtChar β 1 * lrCoeff hm γ β (colPart k) := by
-    have hE : E hm β = ∑ σ : Perm (Fin m),
-        (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ) •
-          MonoidAlgebra.single (blockPerm hm σ 1) (1 : ℂ) := by
-      rw [E, centralIdempotent, map_smul, map_sum, Finset.smul_sum]
-      refine Finset.sum_congr rfl fun σ _ => ?_
-      rw [map_smul, blockLeftAlg_single, smul_smul]
-    have hseg : ∀ τ : Perm (Fin k), segHom m k hmk.le τ = blockPerm hm 1 τ := by
-      intro τ
-      ext i
-      by_cases hi : i.val < m
-      · have hnot : ¬ InSeg m k i := by simp [InSeg]; omega
-        rw [segHom_apply_not _ _ _ _ hnot]
-        have he : i = blockEquiv hm (Sum.inl ⟨i.val, hi⟩) :=
-          Fin.ext (by simp [blockEquiv, finSumFinEquiv_apply_left])
-        have hbp : blockPerm hm 1 τ i = i := by
-          conv_lhs => rw [he]
-          simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
-            Sum.map_inl, Perm.coe_one, id_eq]
-          exact he.symm
-        exact congrArg Fin.val hbp.symm
-      · set j : Fin k := ⟨i.val - m, by omega⟩
-        have he1 : i = ⟨m + j.val, by omega⟩ := Fin.ext (by simp [j]; omega)
-        have he2 : i = blockEquiv hm (Sum.inr j) :=
-          Fin.ext (by simp [blockEquiv, finSumFinEquiv_apply_right, j]; omega)
-        have hbp : blockPerm hm 1 τ i = blockEquiv hm (Sum.inr (τ j)) := by
-          conv_lhs => rw [he2]
-          simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
-            Sum.map_inr]
-        rw [hbp]
-        conv_lhs => rw [he1]
-        rw [segHom_apply_seg]
-        simp [blockEquiv, finSumFinEquiv_apply_right]
-    have hx_sum : x = ∑ σ : Perm (Fin m), ∑ τ : Perm (Fin k),
-        (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ *
-          (((Perm.sign τ : ℤ) : ℂ) / (k.factorial : ℂ))) •
-          MonoidAlgebra.single (blockPerm hm σ τ) (1 : ℂ) := by
-      rw [hx_def, hE, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun σ _ => ?_
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun τ _ => ?_
-      rw [smul_mul_smul_comm, MonoidAlgebra.single_mul_single, mul_one, hseg]
-      congr 1
-      have : blockPerm hm σ 1 * blockPerm hm 1 τ = blockPerm hm σ τ := by
-        change blockHom hm (σ, 1) * blockHom hm (1, τ) = blockHom hm (σ, τ)
-        rw [← map_mul]; simp
-      rw [this]
-    have htau_single : ∀ (g : Perm (Fin N)) (c : ℂ),
-        tau γ (c • MonoidAlgebra.single g (1 : ℂ)) = c * spechtChar γ g := by
-      intro g c
-      classical
-      simp only [tau, MonoidAlgebra.coeff_smul_apply, smul_eq_mul, MonoidAlgebra.coeff_single,
-        Finsupp.single_apply, mul_ite, mul_one, mul_zero, ite_mul, zero_mul, Finset.sum_ite_eq,
-        Finset.mem_univ, ite_true]
-    rw [hx_sum]
-    have hlin : ∀ (s : Finset (Perm (Fin m))) (F : Perm (Fin m) → MonoidAlgebra ℂ (Perm (Fin N))),
-        tau γ (∑ a ∈ s, F a) = ∑ a ∈ s, tau γ (F a) := by
-      intro s F
-      simp only [tau, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_mul]
-      exact Finset.sum_comm
-    rw [hlin]
-    have hlin2 : ∀ (σ : Perm (Fin m)),
-        tau γ (∑ τ : Perm (Fin k),
-          (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ *
-            (((Perm.sign τ : ℤ) : ℂ) / (k.factorial : ℂ))) •
-            MonoidAlgebra.single (blockPerm hm σ τ) (1 : ℂ)) =
-        ∑ τ : Perm (Fin k),
-          (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ *
-            (((Perm.sign τ : ℤ) : ℂ) / (k.factorial : ℂ))) *
-            spechtChar γ (blockPerm hm σ τ) := by
-      intro σ
-      simp only [tau, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_mul]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun τ _ => htau_single _ _
-    simp_rw [hlin2]
-    rw [lrCoeff, Finset.mul_sum, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun σ _ => ?_
-    rw [Finset.mul_sum, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun τ _ => ?_
-    rw [spechtChar_inv β, spechtChar_colPart, Perm.sign_inv]
-    have hm_ne : (m.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero m)
-    have hk_ne : (k.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)
-    have hfac : ((N - m).factorial : ℂ) = (k.factorial : ℂ) := rfl
-    rw [hfac]
-    field_simp
+  have htau1 := tau_colPart_expression hm γ β hmk x hx_def
   -- Step 2: `tau γ x = Tr(Pr m β * SQ m k)`
   have hrep_x : repA N (YoungDiagram.ofPartition γ) x =
       Pr (n := N) (μ := YoungDiagram.ofPartition γ) m β * (SQ m k hmk.le).map (algebraMap ℚ ℂ) := by
@@ -1080,7 +1097,8 @@ private theorem lrCoeff_colPart {N m : ℕ} (hm : m ≤ N) (γ : Nat.Partition N
     ext i j
     simp [Matrix.sum_apply, Matrix.map_apply]
   have htau2 : tau γ x =
-      ((Matrix.trace (PrQ (n := N) (μ := YoungDiagram.ofPartition γ) m β * SQ m k hmk.le) : ℚ) : ℂ) := by
+      ((Matrix.trace (PrQ (n := N) (μ := YoungDiagram.ofPartition γ) m β *
+        SQ m k hmk.le) : ℚ) : ℂ) := by
     rw [tau_eq_trace_repA, hrep_x]
     have hPr : Pr (n := N) (μ := YoungDiagram.ofPartition γ) m β =
         (PrQ (n := N) (μ := YoungDiagram.ofPartition γ) m β).map (algebraMap ℚ ℂ) := by
@@ -1153,7 +1171,8 @@ private theorem lrCoeff_colPart {N m : ℕ} (hm : m ≤ N) (γ : Nat.Partition N
       simp
     rw [htr, Rat.cast_natCast, card_SYT_eq_finrank, spechtChar_one_eq_finrank', mul_one]
   · -- Non-vertical-strip case: trace is 0
-    have htr0 : Matrix.trace (PrQ (n := N) (μ := YoungDiagram.ofPartition γ) m β * SQ m k hmk.le) = 0 := by
+    have htr0 : Matrix.trace (PrQ (n := N) (μ := YoungDiagram.ofPartition γ) m β *
+      SQ m k hmk.le) = 0 := by
       rw [Matrix.trace]
       refine Finset.sum_eq_zero fun c _ => ?_
       simp only [Matrix.diag, PrQ, Matrix.diagonal_mul]
@@ -1164,12 +1183,14 @@ private theorem lrCoeff_colPart {N m : ℕ} (hm : m ≤ N) (γ : Nat.Partition N
           rw [sh_cells hm hsh, mem_prefixDiagram_iff] at hx
           obtain ⟨i, -, rfl⟩ := hx
           exact (YoungDiagram.mem_cells _).2 (cellOf_mem _ i)
-        have hnh : ¬ NoHoriz ((YoungDiagram.ofPartition γ).cells \ (YoungDiagram.ofPartition β).cells) :=
+        have hnh : ¬ NoHoriz ((YoungDiagram.ofPartition γ).cells \
+          (YoungDiagram.ofPartition β).cells) :=
           fun h => hgood ⟨hsub, h⟩
         simp only [NoHoriz, not_forall, not_not] at hnh
         obtain ⟨x, hx, hx'⟩ := hnh
         obtain ⟨i, hi⟩ := exists_cellOf c.1 ((YoungDiagram.mem_cells _).1 (Finset.mem_sdiff.1 hx).1)
-        obtain ⟨j, hj⟩ := exists_cellOf c.1 ((YoungDiagram.mem_cells _).1 (Finset.mem_sdiff.1 hx').1)
+        obtain ⟨j, hj⟩ := exists_cellOf c.1 ((YoungDiagram.mem_cells _).1
+          (Finset.mem_sdiff.1 hx').1)
         have hi1 : m ≤ i.val := by
           by_contra hlt; exact (Finset.mem_sdiff.1 hx).2 (hi ▸ (hsh i).1 (by omega))
         have hj1 : m ≤ j.val := by
@@ -1196,7 +1217,8 @@ section TensorTools
 open Equiv MonoidAlgebra Matrix MeasureTheory Lieb.Seminormal Lieb.GZ Lieb.Cone
 open scoped ComplexOrder
 
-/-- Split `f : Fin N → Fin d` along `blockEquiv hm` into `(Fin m → Fin d) × (Fin (N - m) → Fin d)`. -/
+/-- Split `f : Fin N → Fin d` along `blockEquiv hm` into `(Fin m → Fin d) × (Fin (N - m) → Fin
+d)`. -/
 private def splitFun {N m d : ℕ} (hm : m ≤ N) (f : Fin N → Fin d) :
     (Fin m → Fin d) × (Fin (N - m) → Fin d) :=
   (fun i => f (blockEquiv hm (Sum.inl i)), fun j => f (blockEquiv hm (Sum.inr j)))
@@ -1259,7 +1281,8 @@ private theorem kronMat_one {N m d : ℕ} (hm : m ≤ N) :
     kronMat (d := d) hm 1 1 = 1 := by
   ext f g
   simp only [kronMat, Matrix.one_apply]
-  have hiff : f = g ↔ (splitFun hm f).1 = (splitFun hm g).1 ∧ (splitFun hm f).2 = (splitFun hm g).2 := by
+  have hiff : f = g ↔ (splitFun hm f).1 = (splitFun hm g).1 ∧ (splitFun hm f).2 =
+    (splitFun hm g).2 := by
     rw [← Prod.ext_iff]
     exact ((splitEquiv hm).injective.eq_iff).symm
   by_cases h1 : (splitFun hm f).1 = (splitFun hm g).1 <;>
@@ -1421,7 +1444,8 @@ private theorem partialTrans_conj_left {N m d : ℕ} (hm : m ≤ N)
   have h1 : ∀ (Y : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ) (u v : Fin N → Fin d),
       (kronMat hm L 1 * Y * kronMat hm R 1) u v =
         ∑ a : Fin m → Fin d, ∑ b : Fin m → Fin d,
-          L (splitFun hm u).1 a * Y (joinFun hm a (splitFun hm u).2) (joinFun hm b (splitFun hm v).2) *
+          L (splitFun hm u).1 a * Y (joinFun hm a (splitFun hm u).2) (joinFun hm b
+            (splitFun hm v).2) *
             R b (splitFun hm v).1 := by
     intro Y u v
     simp only [Matrix.mul_apply, kronMat, Matrix.one_apply]
@@ -1434,7 +1458,8 @@ private theorem partialTrans_conj_left {N m d : ℕ} (hm : m ≤ N)
             (if (splitFun hm u).2 = (splitFun hm x).2 then 1 else 0) *
             Y x (joinFun hm a b)) *
           (R a (splitFun hm v).1 * if b = (splitFun hm v).2 then 1 else 0) =
-        (∑ c : Fin m → Fin d, L (splitFun hm u).1 c * Y (joinFun hm c (splitFun hm u).2) (joinFun hm a b)) *
+        (∑ c : Fin m → Fin d, L (splitFun hm u).1 c * Y (joinFun hm c (splitFun hm u).2)
+          (joinFun hm a b)) *
           (R a (splitFun hm v).1 * if b = (splitFun hm v).2 then 1 else 0) := by
       intro a b
       congr 1
@@ -1472,7 +1497,8 @@ private theorem partialTrans_conj_right {N m d : ℕ} (hm : m ≤ N)
       (Y : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ) (u v : Fin N → Fin d),
       (kronMat hm 1 P * Y * kronMat hm 1 Q) u v =
         ∑ a : Fin (N - m) → Fin d, ∑ b : Fin (N - m) → Fin d,
-          P (splitFun hm u).2 a * Y (joinFun hm (splitFun hm u).1 a) (joinFun hm (splitFun hm v).1 b) *
+          P (splitFun hm u).2 a * Y (joinFun hm (splitFun hm u).1 a) (joinFun hm
+            (splitFun hm v).1 b) *
             Q b (splitFun hm v).2 := by
     intro P Q Y u v
     simp only [Matrix.mul_apply, kronMat, Matrix.one_apply]
@@ -1487,7 +1513,8 @@ private theorem partialTrans_conj_right {N m d : ℕ} (hm : m ≤ N)
               P (splitFun hm u).2 (splitFun hm x).2 * Y x (joinFun hm (splitFun hm v).1 b)) *
             Q b (splitFun hm v).2 =
           (∑ a : Fin (N - m) → Fin d,
-            P (splitFun hm u).2 a * Y (joinFun hm (splitFun hm u).1 a) (joinFun hm (splitFun hm v).1 b)) *
+            P (splitFun hm u).2 a * Y (joinFun hm (splitFun hm u).1 a) (joinFun hm
+              (splitFun hm v).1 b)) *
             Q b (splitFun hm v).2 := by
         intro b
         congr 1
@@ -1624,10 +1651,106 @@ private theorem sum_mul_eps_eq_det (r : ℕ) (M : Matrix (Fin r) (Fin r) ℂ) (f
     obtain ⟨i, j, hij, hne⟩ := hni
     exact Matrix.det_zero_of_row_eq hne (funext fun k => by simp [Matrix.submatrix_apply, hij])
 
-/-- Unnormalized Hodge star matrix `H_{w, z} = eps(z ⊕ w)` from `(ℂ^r)^{⊗ p}` to `(ℂ^r)^{⊗ (r - p)}`. -/
+/-- Unnormalized Hodge star matrix `H_{w, z} = eps(z ⊕ w)` from `(ℂ^r)^{⊗ p}` to `(ℂ^r)^{⊗ (r
+- p)}`. -/
 private noncomputable def hodgeMat (p r : ℕ) (hpr : p ≤ r) :
     Matrix (Fin (r - p) → Fin r) (Fin p → Fin r) ℂ :=
   fun w z => eps r (joinFun hpr z w)
+
+private theorem sum_eps_mul_of_comp {p r : ℕ} (hpr : p ≤ r)
+    (z z' : Fin p → Fin r) (hz : Function.Injective z) (σ : Perm (Fin p))
+    (hz'σ : z' = z ∘ ⇑σ) :
+    ∑ w : Fin (r - p) → Fin r, eps r (joinFun hpr z w) * eps r (joinFun hpr z' w) =
+      ((r - p).factorial : ℂ) * ((Perm.sign σ : ℤ) : ℂ) := by
+  have hrange_card : (Finset.univ.image z).card = p := by
+    rw [Finset.card_image_of_injective _ hz, Finset.card_univ, Fintype.card_fin]
+  have hcompl_card : (Finset.univ.image z)ᶜ.card = r - p := by
+    rw [Finset.card_compl, Fintype.card_fin, hrange_card]
+  have hterm : ∀ w : Fin (r - p) → Fin r,
+      eps r (joinFun hpr z w) * eps r (joinFun hpr z' w) =
+        if Function.Bijective (joinFun hpr z w) then ((Perm.sign σ : ℤ) : ℂ) else 0 := by
+    intro w
+    have hcomp : joinFun hpr z' w = joinFun hpr z w ∘ ⇑(blockPerm hpr σ 1) := by
+      funext x
+      simp only [joinFun, Function.comp_apply, blockPerm, Equiv.permCongr_apply]
+      cases h : (blockEquiv hpr).symm x with
+      | inl i => simp [hz'σ]
+      | inr j => simp
+    rw [hcomp, eps_comp_perm]
+    have hsign_bp : Perm.sign (blockPerm hpr σ 1) = Perm.sign σ := by
+      simp [blockPerm, Perm.sign_permCongr]
+    rw [hsign_bp]
+    unfold eps
+    split_ifs with hb
+    · have hsq : ((Perm.sign (Equiv.ofBijective (joinFun hpr z w) hb) : ℤ) : ℂ) *
+          ((Perm.sign (Equiv.ofBijective (joinFun hpr z w) hb) : ℤ) : ℂ) = 1 := by
+        rcases Int.units_eq_one_or (Perm.sign (Equiv.ofBijective
+          (joinFun hpr z w) hb)) with h | h <;> simp [h]
+      linear_combination ((Perm.sign σ : ℤ) : ℂ) * hsq
+    · ring
+  simp_rw [hterm]
+  rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
+  congr 1
+  -- Count `w` such that `joinFun hpr z w` is bijective: equals `(r - p)!`
+  let eC : Fin (r - p) ≃ ↥((Finset.univ.image z)ᶜ) :=
+    ((Finset.univ.image z)ᶜ.orderIsoOfFin hcompl_card).toEquiv
+  have hcard : (Finset.univ.filter fun w : Fin (r - p) → Fin r =>
+      Function.Bijective (joinFun hpr z w)).card = (r - p).factorial := by
+    have hfac : (r - p).factorial = (Finset.univ : Finset (Perm (Fin (r - p)))).card := by
+      rw [Finset.card_univ, Fintype.card_perm, Fintype.card_fin]
+    rw [hfac]
+    symm
+    refine Finset.card_bij (fun τ : Perm (Fin (r - p)) => fun _ => fun j => (eC (τ j)).1)
+      ?_ ?_ ?_
+    · intro τ _
+      rw [Finset.mem_filter]
+      refine ⟨Finset.mem_univ _, (Finite.injective_iff_bijective).1 fun x y hxy => ?_⟩
+      apply (blockEquiv hpr).symm.injective
+      cases hx : (blockEquiv hpr).symm x with
+      | inl i =>
+        cases hy : (blockEquiv hpr).symm y with
+        | inl i' =>
+          simp only [joinFun, hx, hy, Sum.elim_inl] at hxy
+          exact congrArg Sum.inl (hz hxy)
+        | inr j' =>
+          simp only [joinFun, hx, hy, Sum.elim_inl, Sum.elim_inr] at hxy
+          exfalso
+          have hmem : (eC (τ j')).1 ∈ (Finset.univ.image z)ᶜ := (eC (τ j')).2
+          rw [Finset.mem_compl, ← hxy] at hmem
+          exact hmem (Finset.mem_image_of_mem _ (Finset.mem_univ i))
+      | inr j =>
+        cases hy : (blockEquiv hpr).symm y with
+        | inl i' =>
+          simp only [joinFun, hx, hy, Sum.elim_inl, Sum.elim_inr] at hxy
+          exfalso
+          have hmem : (eC (τ j)).1 ∈ (Finset.univ.image z)ᶜ := (eC (τ j)).2
+          rw [Finset.mem_compl, hxy] at hmem
+          exact hmem (Finset.mem_image_of_mem _ (Finset.mem_univ i'))
+        | inr j' =>
+          simp only [joinFun, hx, hy, Sum.elim_inr] at hxy
+          exact congrArg Sum.inr (τ.injective (eC.injective (Subtype.ext hxy)))
+    · intro τ₁ _ τ₂ _ h
+      exact Equiv.ext fun j => eC.injective (Subtype.ext (congrFun h j))
+    · intro w hw
+      have hb : Function.Bijective (joinFun hpr z w) := (Finset.mem_filter.1 hw).2
+      have hw_compl : ∀ j : Fin (r - p), w j ∈ (Finset.univ.image z)ᶜ := fun j => by
+        rw [Finset.mem_compl]
+        intro hmem
+        obtain ⟨i, -, hi⟩ := Finset.mem_image.1 hmem
+        have h1 := hb.1 (show joinFun hpr z w (blockEquiv hpr (Sum.inl i)) =
+            joinFun hpr z w (blockEquiv hpr (Sum.inr j)) by simp [joinFun, hi])
+        exact Sum.inl_ne_inr ((blockEquiv hpr).injective h1)
+      have hw_inj : Function.Injective fun j : Fin (r - p) => eC.symm ⟨w j, hw_compl j⟩ := by
+        intro j₁ j₂ hj
+        have hval : w j₁ = w j₂ := congrArg Subtype.val (eC.symm.injective hj)
+        have h1 := hb.1 (show joinFun hpr z w (blockEquiv hpr (Sum.inr j₁)) =
+            joinFun hpr z w (blockEquiv hpr (Sum.inr j₂)) by simp [joinFun, hval])
+        exact Sum.inr.inj ((blockEquiv hpr).injective h1)
+      refine ⟨Equiv.ofBijective _ ((Finite.injective_iff_bijective).1 hw_inj), Finset.mem_univ _,
+        ?_⟩
+      funext j
+      simp [Equiv.ofBijective_apply]
+  exact_mod_cast hcard
 
 private theorem hodgeMat_conjTranspose_mul (p r : ℕ) (hpr : p ≤ r) :
     (hodgeMat p r hpr)ᴴ * hodgeMat p r hpr =
@@ -1640,109 +1763,27 @@ private theorem hodgeMat_conjTranspose_mul (p r : ℕ) (hpr : p ≤ r) :
   · -- `z` is injective; sum over `w` bijecting onto `(range z)ᶜ`
     have hrange_card : (Finset.univ.image z).card = p := by
       rw [Finset.card_image_of_injective _ hz, Finset.card_univ, Fintype.card_fin]
-    have hcompl_card : (Finset.univ.image z)ᶜ.card = r - p := by
-      rw [Finset.card_compl, Fintype.card_fin, hrange_card]
     by_cases heq_img : Finset.univ.image z' = Finset.univ.image z
     · -- Unique permutation `σ : Perm (Fin p)` with `z' = z ∘ σ`
       have hsurj : ∀ i : Fin p, ∃ j : Fin p, z j = z' i := fun i => by
-        have hi : z' i ∈ Finset.univ.image z := by rw [← heq_img]; exact Finset.mem_image_of_mem _ (Finset.mem_univ i)
+        have hi : z' i ∈ Finset.univ.image z := by
+          rw [← heq_img]
+          exact Finset.mem_image_of_mem _ (Finset.mem_univ i)
         exact Finset.mem_image.1 hi |>.imp fun j hj => hj.2
       choose fσ hfσ using hsurj
       have hfσ_inj : Function.Injective fσ := by
         intro a b hab
         have h1 : z' a = z' b := by rw [← hfσ a, ← hfσ b, hab]
         have hz' : Function.Injective z' := fun x y hxy =>
-          (Finset.card_image_iff.1 (by rw [heq_img, hrange_card, Finset.card_univ, Fintype.card_fin]))
+          (Finset.card_image_iff.1 (by rw [heq_img, hrange_card, Finset.card_univ,
+            Fintype.card_fin]))
             (Finset.mem_univ x) (Finset.mem_univ y) hxy
         exact hz' h1
       let σ : Perm (Fin p) := Equiv.ofBijective fσ ((Finite.injective_iff_bijective).1 hfσ_inj)
       have hz'σ : z' = z ∘ ⇑σ := funext fun i => (hfσ i).symm
-      -- LHS: every bijective `joinFun hpr z w` gives `eps(z' ⊕ w) = sgn(σ) * eps(z ⊕ w)`, so product is `sgn(σ)`
-      have hlhs : ∑ w : Fin (r - p) → Fin r, eps r (joinFun hpr z w) * eps r (joinFun hpr z' w) =
-          ((r - p).factorial : ℂ) * ((Perm.sign σ : ℤ) : ℂ) := by
-        have hterm : ∀ w : Fin (r - p) → Fin r,
-            eps r (joinFun hpr z w) * eps r (joinFun hpr z' w) =
-              if Function.Bijective (joinFun hpr z w) then ((Perm.sign σ : ℤ) : ℂ) else 0 := by
-          intro w
-          have hcomp : joinFun hpr z' w = joinFun hpr z w ∘ ⇑(blockPerm hpr σ 1) := by
-            funext x
-            simp only [joinFun, Function.comp_apply, blockPerm, Equiv.permCongr_apply]
-            cases h : (blockEquiv hpr).symm x with
-            | inl i => simp [hz'σ]
-            | inr j => simp
-          rw [hcomp, eps_comp_perm]
-          have hsign_bp : Perm.sign (blockPerm hpr σ 1) = Perm.sign σ := by
-            simp [blockPerm, Perm.sign_permCongr]
-          rw [hsign_bp]
-          unfold eps
-          split_ifs with hb
-          · have hsq : ((Perm.sign (Equiv.ofBijective (joinFun hpr z w) hb) : ℤ) : ℂ) *
-                ((Perm.sign (Equiv.ofBijective (joinFun hpr z w) hb) : ℤ) : ℂ) = 1 := by
-              rcases Int.units_eq_one_or (Perm.sign (Equiv.ofBijective (joinFun hpr z w) hb)) with h | h <;> simp [h]
-            linear_combination ((Perm.sign σ : ℤ) : ℂ) * hsq
-          · ring
-        simp_rw [hterm]
-        rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
-        congr 1
-        -- Count `w` such that `joinFun hpr z w` is bijective: equals `(r - p)!`
-        let eC : Fin (r - p) ≃ ↥((Finset.univ.image z)ᶜ) :=
-          ((Finset.univ.image z)ᶜ.orderIsoOfFin hcompl_card).toEquiv
-        have hcard : (Finset.univ.filter fun w : Fin (r - p) → Fin r =>
-            Function.Bijective (joinFun hpr z w)).card = (r - p).factorial := by
-          have hfac : (r - p).factorial = (Finset.univ : Finset (Perm (Fin (r - p)))).card := by
-            rw [Finset.card_univ, Fintype.card_perm, Fintype.card_fin]
-          rw [hfac]
-          symm
-          refine Finset.card_bij (fun τ : Perm (Fin (r - p)) => fun _ => fun j => (eC (τ j)).1)
-            ?_ ?_ ?_
-          · intro τ _
-            rw [Finset.mem_filter]
-            refine ⟨Finset.mem_univ _, (Finite.injective_iff_bijective).1 fun x y hxy => ?_⟩
-            apply (blockEquiv hpr).symm.injective
-            cases hx : (blockEquiv hpr).symm x with
-            | inl i =>
-              cases hy : (blockEquiv hpr).symm y with
-              | inl i' =>
-                simp only [joinFun, hx, hy, Sum.elim_inl] at hxy
-                exact congrArg Sum.inl (hz hxy)
-              | inr j' =>
-                simp only [joinFun, hx, hy, Sum.elim_inl, Sum.elim_inr] at hxy
-                exfalso
-                have hmem : (eC (τ j')).1 ∈ (Finset.univ.image z)ᶜ := (eC (τ j')).2
-                rw [Finset.mem_compl, ← hxy] at hmem
-                exact hmem (Finset.mem_image_of_mem _ (Finset.mem_univ i))
-            | inr j =>
-              cases hy : (blockEquiv hpr).symm y with
-              | inl i' =>
-                simp only [joinFun, hx, hy, Sum.elim_inl, Sum.elim_inr] at hxy
-                exfalso
-                have hmem : (eC (τ j)).1 ∈ (Finset.univ.image z)ᶜ := (eC (τ j)).2
-                rw [Finset.mem_compl, hxy] at hmem
-                exact hmem (Finset.mem_image_of_mem _ (Finset.mem_univ i'))
-              | inr j' =>
-                simp only [joinFun, hx, hy, Sum.elim_inr] at hxy
-                exact congrArg Sum.inr (τ.injective (eC.injective (Subtype.ext hxy)))
-          · intro τ₁ _ τ₂ _ h
-            exact Equiv.ext fun j => eC.injective (Subtype.ext (congrFun h j))
-          · intro w hw
-            have hb : Function.Bijective (joinFun hpr z w) := (Finset.mem_filter.1 hw).2
-            have hw_compl : ∀ j : Fin (r - p), w j ∈ (Finset.univ.image z)ᶜ := fun j => by
-              rw [Finset.mem_compl]
-              intro hmem
-              obtain ⟨i, -, hi⟩ := Finset.mem_image.1 hmem
-              have h1 := hb.1 (show joinFun hpr z w (blockEquiv hpr (Sum.inl i)) =
-                  joinFun hpr z w (blockEquiv hpr (Sum.inr j)) by simp [joinFun, hi])
-              exact Sum.inl_ne_inr ((blockEquiv hpr).injective h1)
-            have hw_inj : Function.Injective fun j : Fin (r - p) => eC.symm ⟨w j, hw_compl j⟩ := by
-              intro j₁ j₂ hj
-              have hval : w j₁ = w j₂ := congrArg Subtype.val (eC.symm.injective hj)
-              have h1 := hb.1 (show joinFun hpr z w (blockEquiv hpr (Sum.inr j₁)) =
-                  joinFun hpr z w (blockEquiv hpr (Sum.inr j₂)) by simp [joinFun, hval])
-              exact Sum.inr.inj ((blockEquiv hpr).injective h1)
-            refine ⟨Equiv.ofBijective _ ((Finite.injective_iff_bijective).1 hw_inj), Finset.mem_univ _, ?_⟩
-            funext j
-            simp [Equiv.ofBijective_apply]
-        exact_mod_cast hcard
+      -- LHS: every bijective `joinFun hpr z w` gives `eps(z' ⊕ w) = sgn(σ) * eps(z ⊕ w)`, so
+      -- product is `sgn(σ)`
+      have hlhs := sum_eps_mul_of_comp hpr z z' hz σ hz'σ
       -- RHS: unique `σ` matches `z' = z ∘ σ`
       have hrhs : ((p.factorial * (r - p).factorial : ℕ) : ℂ) *
           ∑ τ : Perm (Fin p), ((p.factorial : ℂ)⁻¹ * ((Perm.sign τ : ℤ) : ℂ)) *
@@ -1759,7 +1800,8 @@ private theorem hodgeMat_conjTranspose_mul (p r : ℕ) (hpr : p ≤ r) :
         · intro h; exact absurd (Finset.mem_univ σ) h
       rw [hlhs, hrhs]
     · -- `image z' ≠ image z`: both sides are `0`
-      have hlhs : ∑ w : Fin (r - p) → Fin r, eps r (joinFun hpr z w) * eps r (joinFun hpr z' w) = 0 := by
+      have hlhs : ∑ w : Fin (r - p) → Fin r, eps r (joinFun hpr z w) * eps r (joinFun hpr z' w) =
+        0 := by
         refine Finset.sum_eq_zero fun w _ => ?_
         by_cases h1 : Function.Bijective (joinFun hpr z w)
         · have h2 : ¬ Function.Bijective (joinFun hpr z' w) := by
@@ -1800,7 +1842,8 @@ private theorem hodgeMat_conjTranspose_mul (p r : ℕ) (hpr : p ≤ r) :
         simp [hne]
       rw [hlhs, hrhs, mul_zero]
   · -- `z` is not injective: both sides are `0`
-    have hlhs : ∑ w : Fin (r - p) → Fin r, eps r (joinFun hpr z w) * eps r (joinFun hpr z' w) = 0 := by
+    have hlhs : ∑ w : Fin (r - p) → Fin r, eps r (joinFun hpr z w) * eps r (joinFun hpr z' w) =
+      0 := by
       refine Finset.sum_eq_zero fun w _ => ?_
       have hnb : ¬ Function.Bijective (joinFun hpr z w) := by
         intro hb
@@ -1872,7 +1915,8 @@ private theorem tensorMat_mul_hodgeMat (p r : ℕ) (hpr : p ≤ r)
     (U : Matrix.unitaryGroup (Fin r) ℂ) :
     tensorMat (fun _ : Fin (r - p) => (U : Matrix (Fin r) (Fin r) ℂ)) * hodgeMat p r hpr =
       (U : Matrix (Fin r) (Fin r) ℂ).det •
-        (hodgeMat p r hpr * tensorMat (fun _ : Fin p => (U : Matrix (Fin r) (Fin r) ℂ).map star)) := by
+        (hodgeMat p r hpr * tensorMat (fun _ : Fin p => (U : Matrix (Fin r)
+          (Fin r) ℂ).map star)) := by
   set M : Matrix (Fin r) (Fin r) ℂ := (U : Matrix (Fin r) (Fin r) ℂ)
   have hU_mul : M.map star * Mᵀ = 1 := by
     ext i j
@@ -1962,7 +2006,8 @@ private noncomputable def detMat (a r : ℕ) :
     else 0
 
 private theorem detMat_conjTranspose_mul (a r : ℕ) :
-    (detMat a r)ᴴ * detMat a r = (r.factorial : ℂ) • (1 : Matrix (Fin a → Fin r) (Fin a → Fin r) ℂ) := by
+    (detMat a r)ᴴ * detMat a r = (r.factorial : ℂ) • (1 : Matrix (Fin a → Fin r) (Fin a →
+      Fin r) ℂ) := by
   have har : a ≤ a + r := Nat.le_add_right a r
   let eR : Fin (a + r - a) ≃ Fin r := finCongr (Nat.add_sub_cancel_left a r)
   ext x y
@@ -1976,15 +2021,18 @@ private theorem detMat_conjTranspose_mul (a r : ℕ) :
   · subst hxy
     rw [Finset.sum_eq_single x]
     · simp only [ite_true]
-      rw [Fintype.sum_equiv (eR.arrowCongr (Equiv.refl _)) _ (fun u : Fin r → Fin r => eps r u * eps r u)
+      rw [Fintype.sum_equiv (eR.arrowCongr (Equiv.refl _)) _ (fun u : Fin r → Fin r => eps r u *
+        eps r u)
         fun u => by rfl]
-      have hterm : ∀ u : Fin r → Fin r, eps r u * eps r u = if Function.Bijective u then 1 else 0 := by
+      have hterm : ∀ u : Fin r → Fin r, eps r u * eps r u =
+        if Function.Bijective u then 1 else 0 := by
         intro u; unfold eps; split_ifs with hb
         · rcases Int.units_eq_one_or (Perm.sign (Equiv.ofBijective u hb)) with h | h <;> simp [h]
         · ring
       simp_rw [hterm]
       rw [Finset.sum_boole, mul_one]
-      have hcard : (Finset.univ.filter fun u : Fin r → Fin r => Function.Bijective u).card = r.factorial := by
+      have hcard : (Finset.univ.filter fun u : Fin r → Fin r => Function.Bijective u).card =
+        r.factorial := by
         have hfac : r.factorial = (Finset.univ : Finset (Perm (Fin r))).card := by
           rw [Finset.card_univ, Fintype.card_perm, Fintype.card_fin]
         rw [hfac]
@@ -2024,7 +2072,8 @@ private theorem tensorMat_mul_detMat (a r : ℕ) (U : Matrix.unitaryGroup (Fin r
             tensorMat (fun _ : Fin (a + r - a) => M) (splitFun har f).2 u *
             eps r (u ∘ finCongr (Nat.add_sub_cancel_left a r).symm) =
           tensorMat (fun _ : Fin a => M) (splitFun har f).1 x *
-            ∑ v : Fin r → Fin r, (∏ i : Fin r, M (((splitFun har f).2 ∘ eR.symm) i) (v i)) * eps r v := by
+            ∑ v : Fin r → Fin r, (∏ i : Fin r, M (((splitFun har f).2 ∘ eR.symm) i) (v i)) *
+              eps r v := by
         rw [Finset.mul_sum]
         rw [← Fintype.sum_equiv (eR.arrowCongr (Equiv.refl _)) _ _ fun v => ?_]
         have hv : (eR.arrowCongr (Equiv.refl _)) v = v ∘ eR.symm := rfl
@@ -2036,7 +2085,8 @@ private theorem tensorMat_mul_detMat (a r : ℕ) (U : Matrix.unitaryGroup (Fin r
         rw [hprod, ← hv]
         rfl
       rw [hsum, sum_mul_eps_eq_det]
-      have heR_symm : (finCongr (Nat.add_sub_cancel_left a r).symm : Fin r → Fin (a + r - a)) = eR.symm := rfl
+      have heR_symm : (finCongr (Nat.add_sub_cancel_left a r).symm : Fin r → Fin (a + r - a)) =
+        eR.symm := rfl
       rw [heR_symm]
       ring
     · intro x' _ hx'; simp [hx'.symm]
@@ -2071,9 +2121,11 @@ private theorem kronMat_colPart_mul_detMat (a r : ℕ) :
           ((a + r - a).factorial : ℂ)⁻¹ *
             eps r ((splitFun har f).2 ∘ finCongr (Nat.add_sub_cancel_left a r).symm) := by
         intro σ
-        rw [Finset.sum_ite_eq' Finset.univ ((splitFun har f).2 ∘ ⇑σ), ite_eq_left (Finset.mem_univ _)]
+        rw [Finset.sum_ite_eq' Finset.univ ((splitFun har f).2 ∘ ⇑σ),
+          ite_eq_left (Finset.mem_univ _)]
         have hcomp : ((splitFun har f).2 ∘ ⇑σ) ∘ finCongr (Nat.add_sub_cancel_left a r).symm =
-            ((splitFun har f).2 ∘ finCongr (Nat.add_sub_cancel_left a r).symm) ∘ ⇑(eR.permCongr σ) := by
+            ((splitFun har f).2 ∘ finCongr (Nat.add_sub_cancel_left a r).symm) ∘ ⇑(eR.permCongr
+              σ) := by
           funext i; simp [eR, Equiv.permCongr_apply]
         rw [hcomp, eps_comp_perm, Perm.sign_permCongr]
         have hsq : ((Perm.sign σ : ℤ) : ℂ) * ((Perm.sign σ : ℤ) : ℂ) = 1 := by
@@ -2092,8 +2144,9 @@ private theorem kronMat_colPart_mul_detMat (a r : ℕ) :
 /-! #### Schur's lemma on tensor space -/
 
 /-- A PSD matrix with trace `0` is `0`. -/
-private theorem eq_zero_of_posSemidef_trace_eq_zero {ι : Type*} [Fintype ι] [DecidableEq ι]
+private theorem eq_zero_of_posSemidef_trace_eq_zero {ι : Type*} [Fintype ι]
     {A : Matrix ι ι ℂ} (hA : A.PosSemidef) (htr : Matrix.trace A = 0) : A = 0 := by
+  classical
   have hdiag : ∀ i, A i i = 0 := by
     have hnn : ∀ i, 0 ≤ (A i i).re := fun i => by
       have h := hA.dotProduct_mulVec_nonneg (Pi.single i 1)
@@ -2143,7 +2196,8 @@ private theorem eq_zero_of_posSemidef_trace_eq_zero {ι : Type*} [Fintype ι] [D
   have hnorm : ‖A i j‖ = 0 := by nlinarith [sq_nonneg ‖A i j‖]
   exact norm_eq_zero.1 hnorm
 
-/-- If no bounded semistandard tableau of shape `p` has weight `w`, then `Z_p * weightProj w = 0`. -/
+/-- If no bounded semistandard tableau of shape `p` has weight `w`, then `Z_p * weightProj w =
+0`. -/
 private theorem centralProj_mul_weightProj_eq_zero_of_no_ssyt {N d : ℕ} (p : Nat.Partition N)
     (w : Fin d → ℕ)
     (hno : ∀ T : ssytBounded (YoungDiagram.ofPartition p) d, T.labelCount ≠ w) :
@@ -2245,13 +2299,15 @@ private theorem mul_centralProj_eq_zero_of_kill_hwVec {N r : ℕ} (γ : Nat.Part
     have hcard : ((YoungTab.rowStab (tabCell γ)).card : ℂ) ≠ 0 :=
       Nat.cast_ne_zero.2 (Finset.card_ne_zero_of_mem (YoungTab.one_mem_rowStab _))
     exact (smul_eq_zero.1 hNA).resolve_left hcard
-  rw [centralProj, centralIdempotent_eq_sum_conj, map_smul, map_sum, Matrix.mul_smul, Matrix.mul_sum]
+  rw [centralProj, centralIdempotent_eq_sum_conj, map_smul, map_sum, Matrix.mul_smul,
+    Matrix.mul_sum]
   rw [Finset.sum_eq_zero, smul_zero]
   intro g _
   rw [map_mul, map_mul, tensorAction_single, tensorAction_single, one_smul, one_smul]
   have h1 : R * permTensorMat g * tensorAction (d := r) (youngSymmetrizer γ) = 0 := by
     have := hstep g
-    rw [show E = (spechtChar γ 1 / (N.factorial : ℂ)) • tensorAction (d := r) (youngSymmetrizer γ) by
+    rw [show E = (spechtChar γ 1 / (N.factorial : ℂ)) • tensorAction (d :=
+      r) (youngSymmetrizer γ) by
       rw [show E = tensorAction (youngIdempotent γ) from rfl, youngIdempotent, map_smul],
       Matrix.mul_smul] at this
     exact (smul_eq_zero.1 this).resolve_left
@@ -2273,7 +2329,8 @@ private theorem eq_zero_of_comm_unitary_centralProj_ne {N r : ℕ} {γ γ' : Nat
   by_cases hcol2 : (YoungDiagram.ofPartition γ').colLen 0 ≤ r
   swap
   · rw [← hR, centralProj_eq_zero_of_lt_colLen γ' (by omega), Matrix.mul_zero]
-  -- Helper proving `G = 0` when `Z_α G = G = G Z_β` and `α` has strictly fewer boxes in rows `≤ k` than `β`
+  -- Helper proving `G = 0` when `Z_α G = G = G Z_β` and `α` has strictly fewer boxes in rows
+  -- `≤ k` than `β`
   have hlex : ∀ (α β : Nat.Partition N) (hα : (YoungDiagram.ofPartition α).colLen 0 ≤ r)
       (hβ : (YoungDiagram.ofPartition β).colLen 0 ≤ r)
       (G : Matrix (Fin N → Fin r) (Fin N → Fin r) ℂ),
@@ -2351,8 +2408,10 @@ private theorem eq_zero_of_comm_unitary_centralProj_ne {N r : ℕ} {γ γ' : Nat
           ∑ i : Fin (k + 1), (YoungDiagram.ofPartition β).rowLen i.val := by
         refine Finset.sum_congr rfl fun i _ => ?_
         rw [hT, hwβ_eq]
-      rw [Fin.sum_univ_eq_sum_range (f := fun i => (YoungDiagram.ofPartition α).rowLen i)] at hsum_le
-      rw [Fin.sum_univ_eq_sum_range (f := fun i => (YoungDiagram.ofPartition β).rowLen i)] at hsum_eq
+      rw [Fin.sum_univ_eq_sum_range
+        (f := fun i => (YoungDiagram.ofPartition α).rowLen i)] at hsum_le
+      rw [Fin.sum_univ_eq_sum_range
+        (f := fun i => (YoungDiagram.ofPartition β).rowLen i)] at hsum_eq
       omega
     have hZαw : centralProj (d := r) α * weightProj wβ = 0 :=
       centralProj_mul_weightProj_eq_zero_of_no_ssyt α wβ hno
@@ -2386,7 +2445,8 @@ private theorem eq_zero_of_comm_unitary_centralProj_ne {N r : ℕ} {γ γ' : Nat
     rw [← hGR]
     exact mul_centralProj_eq_zero_of_kill_hwVec β hβ G hGM hkill
   -- Find the first row `k < r` where `γ` and `γ'` differ
-  have hex : ∃ k < r, (YoungDiagram.ofPartition γ).rowLen k ≠ (YoungDiagram.ofPartition γ').rowLen k := by
+  have hex : ∃ k < r, (YoungDiagram.ofPartition γ).rowLen k ≠
+    (YoungDiagram.ofPartition γ').rowLen k := by
     by_contra hall
     push Not at hall
     apply hne
@@ -2411,7 +2471,8 @@ private theorem eq_zero_of_comm_unitary_centralProj_ne {N r : ℕ} {γ γ' : Nat
   set k := Nat.find hex with hk_def
   have hk_spec : k < r ∧ (YoungDiagram.ofPartition γ).rowLen k ≠
       (YoungDiagram.ofPartition γ').rowLen k := Nat.find_spec hex
-  have hk_min : ∀ i < k, (YoungDiagram.ofPartition γ).rowLen i = (YoungDiagram.ofPartition γ').rowLen i := by
+  have hk_min : ∀ i < k, (YoungDiagram.ofPartition γ).rowLen i =
+    (YoungDiagram.ofPartition γ').rowLen i := by
     intro i hi
     by_contra hne_i
     exact Nat.find_min hex hi ⟨lt_trans hi hk_spec.1, hne_i⟩
@@ -2430,7 +2491,8 @@ private theorem eq_zero_of_comm_unitary_centralProj_ne {N r : ℕ} {γ γ' : Nat
             (U : Matrix (Fin r) (Fin r) ℂ) := by
           change (star (U : Matrix (Fin r) (Fin r) ℂ))ᴴ = (U : Matrix (Fin r) (Fin r) ℂ)
           rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_conjTranspose]
-        rw [show (fun _ : Fin N => ((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ)ᴴ) =
+        rw [show (fun _ : Fin N => ((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r)
+          (Fin r) ℂ)ᴴ) =
             (fun _ : Fin N => (U : Matrix (Fin r) (Fin r) ℂ)) from funext fun _ => hUinv] at h1
         exact h1.symm
       · calc centralProj (d := r) γ' * Fᴴ = (F * centralProj (d := r) γ')ᴴ := by
@@ -2443,7 +2505,7 @@ private theorem eq_zero_of_comm_unitary_centralProj_ne {N r : ℕ} {γ γ' : Nat
 
 /-- Trace of a commuting operator restricted to the range of an idempotent matrix `Q` equals
 `Matrix.trace (A * Q)`. -/
-private theorem trace_restrict_range_of_idem {ι : Type*} [Fintype ι] [DecidableEq ι]
+private theorem trace_restrict_range_of_idem {ι : Type*} [Fintype ι]
     {Q A : Matrix ι ι ℂ} (hQ : Q * Q = Q) (hAQ : A * Q = Q * A) :
     LinearMap.trace ℂ (LinearMap.range Q.mulVecLin)
       (A.mulVecLin.restrict fun x hx => by
@@ -2452,6 +2514,7 @@ private theorem trace_restrict_range_of_idem {ι : Type*} [Fintype ι] [Decidabl
           change Q *ᵥ (A *ᵥ y) = A *ᵥ (Q *ᵥ y)
           rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, hAQ]⟩) =
       Matrix.trace (A * Q) := by
+  classical
   set W := LinearMap.range Q.mulVecLin
   set W' := LinearMap.ker Q.mulVecLin
   have hcompl : IsCompl W W' := by
@@ -2525,11 +2588,13 @@ private theorem trace_permTensorMat_mul_centralProj_weightProj {N r : ℕ} (γ :
             weightProj w0) * permTensorMat τ⁻¹) := by
           congr 1
           simp only [Matrix.mul_assoc]
-          rw [← Matrix.mul_assoc (permTensorMat τ⁻¹), hZτ, Matrix.mul_assoc (centralProj γ), hgw τ⁻¹]
+          rw [← Matrix.mul_assoc (permTensorMat τ⁻¹), hZτ, Matrix.mul_assoc (centralProj γ),
+            hgw τ⁻¹]
       _ = Matrix.trace (permTensorMat σ * centralProj γ * weightProj w0) := by
           rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel,
             permTensorMat_one, Matrix.one_mul]
-  rw [show Matrix.trace (permTensorMat (d := r) g * centralProj (d := r) γ * weightProj w0) = ψ g from rfl,
+  rw [show Matrix.trace (permTensorMat (d := r) g * centralProj (d := r) γ * weightProj w0) =
+    ψ g from rfl,
     classFun_eq_sum_spechtChar ψ hclass g]
   have hcoef : ∀ π : Nat.Partition N,
       (N.factorial : ℂ)⁻¹ * ∑ τ : Perm (Fin N), ψ τ * spechtChar π τ⁻¹ =
@@ -2582,6 +2647,267 @@ private theorem trace_permTensorMat_mul_centralProj_weightProj {N r : ℕ} (γ :
   simp_rw [hcoef]
   simp
 
+private theorem kronMat_centralProj_colPart_eq_sum {N m r : ℕ}
+    (hm : m ≤ N) (β : Nat.Partition m) :
+    let k := N - m
+    kronMat hm (centralProj (d := r) β) (centralProj (d := r) (colPart k)) =
+      ∑ σ' : Perm (Fin m), ∑ τ' : Perm (Fin k),
+        (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ' *
+          ((k.factorial : ℂ)⁻¹ * ((Perm.sign τ' : ℤ) : ℂ))) •
+          permTensorMat (d := r) (blockPerm hm σ' τ') := by
+  intro k
+  ext f g
+  change (centralProj (d := r) β (splitFun hm f).1 (splitFun hm g).1) *
+      (centralProj (d := r) (colPart k) (splitFun hm f).2 (splitFun hm g).2) = _
+  rw [centralProj_eq_sum (d := r) β, centralProj_eq_sum (d := r) (colPart k)]
+  simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, spechtChar_colPart,
+    map_one, Units.val_one, Int.cast_one, one_div]
+  rw [Finset.sum_mul]
+  refine Finset.sum_congr rfl fun σ' _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun τ' _ => ?_
+  rw [← kronMat_permTensorMat hm σ' τ']
+  simp only [kronMat]; ring
+
+private theorem trace_blockPerm_mul_pieri_weightProj {N m r : ℕ} (hm : m ≤ N)
+    (γ : Nat.Partition N) (hcol : (YoungDiagram.ofPartition γ).colLen 0 ≤ r)
+    (β : Nat.Partition m) (hlr : lrCoeff hm γ β (colPart (N - m)) = 1)
+    (σ : Perm (Fin m)) (τ : Perm (Fin (N - m))) :
+    let k := N - m
+    let B := kronMat hm (centralProj (d := r) β) (centralProj (d := r) (colPart k))
+    let Pγ := B * centralProj (d := r) γ
+    let w0 := fillContent (hwFill γ r hcol)
+    let Q := Pγ * weightProj w0
+    Matrix.trace (permTensorMat (d := r) (blockPerm hm σ τ) * Q) =
+      spechtChar β σ * ((Perm.sign τ : ℤ) : ℂ) := by
+  intro k B Pγ w0 Q
+  have hB_sum : B = ∑ σ' : Perm (Fin m), ∑ τ' : Perm (Fin k),
+      (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ' *
+        ((k.factorial : ℂ)⁻¹ * ((Perm.sign τ' : ℤ) : ℂ))) •
+        permTensorMat (d := r) (blockPerm hm σ' τ') :=
+    kronMat_centralProj_colPart_eq_sum hm β
+  simp only [Q, Pγ, ← Matrix.mul_assoc]
+  rw [hB_sum, Matrix.mul_sum, Finset.sum_mul, Finset.sum_mul, Matrix.trace_sum]
+  have hstep : ∀ σ' : Perm (Fin m),
+      Matrix.trace (permTensorMat (d := r) (blockPerm hm σ τ) *
+        (∑ τ' : Perm (Fin k),
+          (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ' *
+            ((k.factorial : ℂ)⁻¹ * ((Perm.sign τ' : ℤ) : ℂ))) •
+            permTensorMat (d := r) (blockPerm hm σ' τ')) *
+        centralProj (d := r) γ * weightProj w0) =
+      ∑ τ' : Perm (Fin k),
+        (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ' *
+          ((k.factorial : ℂ)⁻¹ * ((Perm.sign τ' : ℤ) : ℂ))) *
+          spechtChar γ (blockPerm hm (σ * σ') (τ * τ')) := by
+    intro σ'
+    rw [Matrix.mul_sum, Finset.sum_mul, Finset.sum_mul, Matrix.trace_sum]
+    refine Finset.sum_congr rfl fun τ' _ => ?_
+    rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
+    congr 1
+    have hmul : blockPerm hm σ τ * blockPerm hm σ' τ' = blockPerm hm (σ * σ') (τ * τ') := by
+      change blockHom hm (σ, τ) * blockHom hm (σ', τ') = blockHom hm (σ * σ', τ * τ')
+      exact (map_mul _ _ _).symm
+    rw [← permTensorMat_mul, hmul, trace_permTensorMat_mul_centralProj_weightProj γ hcol]
+  simp_rw [hstep]
+  -- Expand `χ^γ(blockPerm hm (σ * σ') (τ * τ'))` via `spechtChar_blockPerm_eq_sum` and
+  -- orthogonality
+  simp_rw [spechtChar_blockPerm_eq_sum hm γ]
+  -- Reindex `(σ', τ') ↦ (σ⁻¹ * a, τ⁻¹ * b)`
+  rw [Fintype.sum_equiv (Equiv.mulLeft σ) _
+    (fun a : Perm (Fin m) => ∑ τ' : Perm (Fin k),
+      (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
+        ((k.factorial : ℂ)⁻¹ * ((Perm.sign τ' : ℤ) : ℂ))) *
+        ∑ α : Nat.Partition m, ∑ η : Nat.Partition k,
+          lrCoeff hm γ α η * spechtChar α a * spechtChar η (τ * τ')) fun σ' => by
+    simp only [Equiv.coe_mulLeft, inv_mul_cancel_left]; rfl]
+  have hre : ∀ a : Perm (Fin m),
+      ∑ τ' : Perm (Fin k),
+        (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
+          ((k.factorial : ℂ)⁻¹ * ((Perm.sign τ' : ℤ) : ℂ))) *
+          ∑ α : Nat.Partition m, ∑ η : Nat.Partition k,
+            lrCoeff hm γ α η * spechtChar α a * spechtChar η (τ * τ') =
+      ∑ b : Perm (Fin k),
+        (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
+          ((k.factorial : ℂ)⁻¹ * ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ))) *
+          ∑ α : Nat.Partition m, ∑ η : Nat.Partition k,
+            lrCoeff hm γ α η * spechtChar α a * spechtChar η b := fun a =>
+    Fintype.sum_equiv (Equiv.mulLeft τ) _ _ fun τ' => by simp
+  have hre1 : ∑ a : Perm (Fin m), ∑ τ' : Perm (Fin k),
+        (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
+          ((k.factorial : ℂ)⁻¹ * ((Perm.sign τ' : ℤ) : ℂ))) *
+          ∑ α : Nat.Partition m, ∑ η : Nat.Partition k,
+            lrCoeff hm γ α η * spechtChar α a * spechtChar η (τ * τ') =
+      ∑ a : Perm (Fin m), ∑ b : Perm (Fin k),
+        (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
+          ((k.factorial : ℂ)⁻¹ * ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ))) *
+          ∑ α : Nat.Partition m, ∑ η : Nat.Partition k,
+            lrCoeff hm γ α η * spechtChar α a * spechtChar η b :=
+    Finset.sum_congr rfl fun a _ => hre a
+  rw [hre1]
+  simp_rw [Finset.mul_sum]
+  rw [sum_comm₄]
+  refine (Finset.sum_eq_single β (fun α _ hα => ?_) (fun h => absurd
+    (Finset.mem_univ β) h)).trans ?_
+  · refine Finset.sum_eq_zero fun η _ => ?_
+    -- `∑ a, χ^β(σ⁻¹ * a) χ^α(a) = 0` when `α ≠ β`
+    have hzero : ∑ a : Perm (Fin m), spechtChar β (σ⁻¹ * a) * spechtChar α a = 0 := by
+      have := congrArg (fun z : MonoidAlgebra ℂ (Perm (Fin m)) => z.coeff σ⁻¹)
+        (centralIdempotent_mul_of_ne (p := β) (q := α) hα.symm)
+      simp only [MonoidAlgebra.coeff_zero, Finsupp.zero_apply] at this
+      rw [centralIdempotent, centralIdempotent, smul_mul_smul_comm,
+        MonoidAlgebra.coeff_smul_apply,
+        smul_eq_mul, coeff_mul_fintype] at this
+      have hne_c : (spechtChar β 1 / (m.factorial : ℂ)) *
+        (spechtChar α 1 / (m.factorial : ℂ)) ≠ 0 :=
+        mul_ne_zero (div_ne_zero (spechtChar_one_ne_zero' β) (Nat.cast_ne_zero.2
+          (Nat.factorial_ne_zero m)))
+          (div_ne_zero (spechtChar_one_ne_zero' α) (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero m)))
+      have hsum0 := (mul_eq_zero.1 this).resolve_left hne_c
+      have hcoeff : ∀ (p : Nat.Partition m) (g : Perm (Fin m)),
+          (∑ x : Perm (Fin m), spechtChar p x • MonoidAlgebra.single x (1 : ℂ)).coeff g =
+            spechtChar p g := fun p g => by
+        classical
+        simp [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
+          MonoidAlgebra.coeff_single, Finsupp.single_apply]
+      simp_rw [hcoeff] at hsum0
+      rw [← hsum0]
+      refine Fintype.sum_equiv (Equiv.mulLeft σ⁻¹) _ _ fun a => ?_
+      simp only [Equiv.coe_mulLeft, _root_.mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel,
+        mul_one,
+        spechtChar_inv]
+    -- Factor the sum over `a` out
+    have hfac : ∑ a : Perm (Fin m), ∑ b : Perm (Fin k),
+        spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
+          ((k.factorial : ℂ)⁻¹ * ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ)) *
+          (lrCoeff hm γ α η * spechtChar α a * spechtChar η b) =
+        (∑ a : Perm (Fin m), spechtChar β (σ⁻¹ * a) * spechtChar α a) *
+        (∑ b : Perm (Fin k), spechtChar β 1 / (m.factorial : ℂ) *
+          ((k.factorial : ℂ)⁻¹ * ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ)) *
+          lrCoeff hm γ α η * spechtChar η b) := by
+      rw [Finset.sum_mul_sum]
+      refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
+    rw [hfac, hzero, zero_mul]
+  · -- `α = β`, now only `η = colPart k` survives
+    refine (Finset.sum_eq_single (colPart k) (fun η _ hη => ?_)
+      (fun h => absurd (Finset.mem_univ _) h)).trans ?_
+    · have hzero : ∑ b : Perm (Fin k), ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ) * spechtChar η b = 0 := by
+        have h1 : ∑ b : Perm (Fin k), spechtChar (colPart k) b⁻¹ * spechtChar η b = 0 := by
+          have := sum_spechtChar_mul_spechtChar_inv η (colPart k)
+          rw [ite_eq_right hη] at this
+          rw [← this]
+          refine Finset.sum_congr rfl fun b _ => by rw [mul_comm]
+        rw [← mul_zero ((Perm.sign τ⁻¹ : ℤ) : ℂ), ← h1, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun b _ => ?_
+        rw [spechtChar_colPart, Perm.sign_inv b, Perm.sign_mul, Units.val_mul, Int.cast_mul,
+          mul_assoc]
+      have hfac : ∑ a : Perm (Fin m), ∑ b : Perm (Fin k),
+          spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
+            ((k.factorial : ℂ)⁻¹ * ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ)) *
+            (lrCoeff hm γ β η * spechtChar β a * spechtChar η b) =
+          (∑ a : Perm (Fin m), spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
+            lrCoeff hm γ β η * spechtChar β a) *
+          (∑ b : Perm (Fin k), (k.factorial : ℂ)⁻¹ *
+            (((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ) * spechtChar η b)) := by
+        rw [Finset.sum_mul_sum]
+        refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
+      rw [hfac, ← Finset.mul_sum, hzero, mul_zero, mul_zero]
+    · -- `α = β`, `η = colPart k`: evaluate both sums!
+      have hsum_m : spechtChar β 1 / (m.factorial : ℂ) *
+          ∑ a : Perm (Fin m), spechtChar β (σ⁻¹ * a) * spechtChar β a = spechtChar β σ := by
+        have := congrArg (fun z : MonoidAlgebra ℂ (Perm (Fin m)) => z.coeff σ⁻¹)
+          (centralIdempotent_mul_self β)
+        rw [centralIdempotent, smul_mul_smul_comm, MonoidAlgebra.coeff_smul_apply,
+          MonoidAlgebra.coeff_smul_apply, smul_eq_mul, smul_eq_mul, coeff_mul_fintype] at this
+        have hcoeff : ∀ g : Perm (Fin m),
+            (∑ x : Perm (Fin m), spechtChar β x • MonoidAlgebra.single x (1 : ℂ)).coeff g =
+              spechtChar β g := fun g => by
+          classical
+          simp [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
+            MonoidAlgebra.coeff_single, Finsupp.single_apply]
+        simp_rw [hcoeff] at this
+        have hne_c : spechtChar β 1 / (m.factorial : ℂ) ≠ 0 :=
+          div_ne_zero (spechtChar_one_ne_zero' β) (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero m))
+        have h1 : spechtChar β 1 / (m.factorial : ℂ) *
+            ∑ x : Perm (Fin m), spechtChar β x * spechtChar β (x⁻¹ * σ⁻¹) = spechtChar β σ⁻¹ :=
+          mul_left_cancel₀ hne_c (by rw [← mul_assoc]; exact this)
+        rw [spechtChar_inv] at h1
+        rw [← h1]
+        congr 1
+        refine Fintype.sum_equiv (Equiv.mulLeft σ⁻¹) _ _ fun a => ?_
+        simp only [Equiv.coe_mulLeft, _root_.mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel,
+          mul_one, spechtChar_inv]
+      have hsum_k : (k.factorial : ℂ)⁻¹ *
+          ∑ b : Perm (Fin k), ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ) * spechtChar (colPart k) b =
+          ((Perm.sign τ : ℤ) : ℂ) := by
+        have hterm : ∀ b : Perm (Fin k),
+            ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ) * spechtChar (colPart k) b =
+              ((Perm.sign τ : ℤ) : ℂ) := fun b => by
+          rw [spechtChar_colPart, Perm.sign_mul, Perm.sign_inv, Units.val_mul, Int.cast_mul,
+            mul_assoc]
+          have hsq : ((Perm.sign b : ℤ) : ℂ) * ((Perm.sign b : ℤ) : ℂ) = 1 := by
+            rcases Int.units_eq_one_or (Perm.sign b) with h | h <;> simp [h]
+          rw [hsq, mul_one]
+        simp_rw [hterm]
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
+          nsmul_eq_mul, ← mul_assoc,
+          inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)), one_mul]
+      have hfac : ∑ a : Perm (Fin m), ∑ b : Perm (Fin k),
+          spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
+            ((k.factorial : ℂ)⁻¹ * ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ)) *
+            (lrCoeff hm γ β (colPart k) * spechtChar β a * spechtChar (colPart k) b) =
+          lrCoeff hm γ β (colPart k) *
+          (spechtChar β 1 / (m.factorial : ℂ) *
+            ∑ a : Perm (Fin m), spechtChar β (σ⁻¹ * a) * spechtChar β a) *
+          ((k.factorial : ℂ)⁻¹ *
+            ∑ b : Perm (Fin k), ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ) * spechtChar (colPart k) b) := by
+        rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.sum_mul_sum]
+        refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
+      rw [hfac, hlr, one_mul, hsum_m, hsum_k]
+
+private theorem finrank_intertwiningMap_of_specht_sign {m k : ℕ}
+    {V : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
+    (β : Nat.Partition m) (ρ : Representation ℂ (Perm (Fin m) × Perm (Fin k)) V)
+    (hchar : ∀ (σ : Perm (Fin m)) (τ : Perm (Fin k)),
+      ρ.character (σ, τ) = spechtChar β σ * ((Perm.sign τ : ℤ) : ℂ)) :
+    Module.finrank ℂ (Representation.IntertwiningMap ρ ρ) = 1 := by
+  have hcard : (Nat.card (Perm (Fin m) × Perm (Fin k)) : ℂ) =
+      (m.factorial * k.factorial : ℂ) := by
+    rw [Nat.card_prod, Nat.card_perm, Nat.card_perm, Nat.card_eq_fintype_card,
+      Nat.card_eq_fintype_card, Fintype.card_fin, Fintype.card_fin]
+    push_cast; rfl
+  have : Invertible (Nat.card (Perm (Fin m) × Perm (Fin k)) : ℂ) :=
+    invertibleOfNonzero (by
+      rw [hcard]
+      exact mul_ne_zero (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
+        (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)))
+  have h := Representation.card_inv_mul_sum_char_mul_char_eq_finrank ρ ρ
+  rw [hcard, Fintype.sum_prod_type] at h
+  have hsum : ∑ σ : Perm (Fin m), ∑ τ : Perm (Fin k),
+      ρ.character (σ, τ) * ρ.character (σ, τ)⁻¹ = (m.factorial * k.factorial : ℂ) := by
+    have hinv_prod : ∀ (σ : Perm (Fin m)) (τ : Perm (Fin k)), (σ, τ)⁻¹ = (σ⁻¹, τ⁻¹) :=
+      fun _ _ => rfl
+    simp_rw [hinv_prod, hchar]
+    have hfac : ∑ σ : Perm (Fin m), ∑ τ : Perm (Fin k),
+        spechtChar β σ * ((Perm.sign τ : ℤ) : ℂ) *
+          (spechtChar β σ⁻¹ * ((Perm.sign τ⁻¹ : ℤ) : ℂ)) =
+        (∑ σ : Perm (Fin m), spechtChar β σ * spechtChar β σ⁻¹) *
+        (∑ τ : Perm (Fin k), ((Perm.sign τ : ℤ) : ℂ) * ((Perm.sign τ⁻¹ : ℤ) : ℂ)) := by
+      rw [Finset.sum_mul_sum]
+      refine Finset.sum_congr rfl fun σ _ => Finset.sum_congr rfl fun τ _ => by ring
+    rw [hfac, sum_spechtChar_mul_spechtChar_inv, ite_eq_left rfl]
+    have hk_sum : ∑ τ : Perm (Fin k), ((Perm.sign τ : ℤ) : ℂ) * ((Perm.sign τ⁻¹ : ℤ) : ℂ) =
+        (k.factorial : ℂ) := by
+      have ht : ∀ τ : Perm (Fin k), ((Perm.sign τ : ℤ) : ℂ) * ((Perm.sign τ⁻¹ : ℤ) : ℂ) = 1 := by
+        intro τ; rw [Perm.sign_inv]
+        rcases Int.units_eq_one_or (Perm.sign τ) with h | h <;> simp [h]
+      simp_rw [ht]
+      rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul,
+        mul_one]
+    rw [hk_sum]
+  rw [hsum, inv_mul_cancel₀ (mul_ne_zero (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
+    (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)))] at h
+  exact_mod_cast h.symm
+
 /-- **Schur's lemma on a multiplicity-one Pieri block (Lemma 4B)**: if `c^γ_{β, (1^{N-m})} = 1`,
 then any operator supported on `P_γ = (Z_β ⊗ Z_{(1^{N-m})}) Z_γ` that commutes with `U^{⊗ N}` and
 with `S_m × S_{N-m}` is a scalar multiple of `P_γ`. -/
@@ -2617,7 +2943,8 @@ private theorem eq_smul_of_comm_unitary_and_blockPerm {N m r : ℕ} (hm : m ≤ 
   have hPγ_idem : Pγ * Pγ = Pγ := by
     calc B * centralProj γ * (B * centralProj γ)
         = (B * B) * (centralProj γ * centralProj γ) := by
-          simp only [Matrix.mul_assoc]; rw [← Matrix.mul_assoc (centralProj γ), ← hBZ, Matrix.mul_assoc]
+          simp only [Matrix.mul_assoc]; rw [← Matrix.mul_assoc (centralProj γ), ← hBZ,
+            Matrix.mul_assoc]
       _ = B * centralProj γ := by rw [hBB, centralProj_mul_self]
   have hPγ_w0 : Pγ * weightProj w0 = weightProj w0 * Pγ := by
     rw [show Pγ = tensorAction (d := r) (blockLeftAlg hm (centralIdempotent β) *
@@ -2634,7 +2961,8 @@ private theorem eq_smul_of_comm_unitary_and_blockPerm {N m r : ℕ} (hm : m ≤ 
       permTensorMat (d := r) (blockPerm hm σ τ) * Q =
         Q * permTensorMat (d := r) (blockPerm hm σ τ) := by
     intro σ τ
-    have h1 : permTensorMat (d := r) (blockPerm hm σ τ) * B = B * permTensorMat (blockPerm hm σ τ) := by
+    have h1 : permTensorMat (d := r) (blockPerm hm σ τ) * B = B *
+      permTensorMat (blockPerm hm σ τ) := by
       rw [← kronMat_permTensorMat, kronMat_mul, kronMat_mul]
       congr 1
       · rw [centralProj, ← one_smul ℂ (permTensorMat σ), ← tensorAction_single, ← map_mul,
@@ -2650,7 +2978,8 @@ private theorem eq_smul_of_comm_unitary_and_blockPerm {N m r : ℕ} (hm : m ≤ 
       simpa [tensorAction_single] using tensorAction_mul_weightProj_comm
         (d := r) (MonoidAlgebra.single (blockPerm hm σ τ) (1 : ℂ)) w0
     simp only [Q, Pγ, Matrix.mul_assoc]
-    rw [← Matrix.mul_assoc (permTensorMat _), h1, Matrix.mul_assoc, ← Matrix.mul_assoc (permTensorMat _),
+    rw [← Matrix.mul_assoc (permTensorMat _), h1, Matrix.mul_assoc,
+      ← Matrix.mul_assoc (permTensorMat _),
       h2, Matrix.mul_assoc, h3]
   -- Build the `S_m × S_k`-representation `ρ` on `V = range Q`
   set V := LinearMap.range Q.mulVecLin
@@ -2663,7 +2992,8 @@ private theorem eq_smul_of_comm_unitary_and_blockPerm {N m r : ℕ} (hm : m ≤ 
       permTensorMat (blockPerm hm g.1 g.2) *ᵥ (Q *ᵥ y)
     rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, hbp_Q]
   let ρ : Representation ℂ (Perm (Fin m) × Perm (Fin k)) V :=
-    { toFun := fun g => (permTensorMat (d := r) (blockPerm hm g.1 g.2)).mulVecLin.restrict (hV_inv g)
+    { toFun := fun g =>
+        (permTensorMat (d := r) (blockPerm hm g.1 g.2)).mulVecLin.restrict (hV_inv g)
       map_one' := by
         apply LinearMap.ext; intro ⟨x, hx⟩; apply Subtype.ext
         change permTensorMat (blockPerm hm 1 1) *ᵥ x = x
@@ -2685,231 +3015,8 @@ private theorem eq_smul_of_comm_unitary_and_blockPerm {N m r : ℕ} (hm : m ≤ 
     change LinearMap.trace ℂ V
       ((permTensorMat (d := r) (blockPerm hm σ τ)).mulVecLin.restrict (hV_inv (σ, τ))) = _
     rw [trace_restrict_range_of_idem hQ_idem (hbp_Q σ τ)]
-    have hB_sum : B = ∑ σ' : Perm (Fin m), ∑ τ' : Perm (Fin k),
-        (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ' *
-          ((k.factorial : ℂ)⁻¹ * ((Perm.sign τ' : ℤ) : ℂ))) •
-          permTensorMat (d := r) (blockPerm hm σ' τ') := by
-      ext f g
-      change (centralProj (d := r) β (splitFun hm f).1 (splitFun hm g).1) *
-          (centralProj (d := r) (colPart k) (splitFun hm f).2 (splitFun hm g).2) = _
-      rw [centralProj_eq_sum (d := r) β, centralProj_eq_sum (d := r) (colPart k)]
-      simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, spechtChar_colPart,
-        map_one, Units.val_one, Int.cast_one, one_div]
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl fun σ' _ => ?_
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun τ' _ => ?_
-      rw [← kronMat_permTensorMat hm σ' τ']
-      simp only [kronMat]; ring
-    simp only [Q, Pγ, ← Matrix.mul_assoc]
-    rw [hB_sum, Matrix.mul_sum, Finset.sum_mul, Finset.sum_mul, Matrix.trace_sum]
-    have hstep : ∀ σ' : Perm (Fin m),
-        Matrix.trace (permTensorMat (d := r) (blockPerm hm σ τ) *
-          (∑ τ' : Perm (Fin k),
-            (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ' *
-              ((k.factorial : ℂ)⁻¹ * ((Perm.sign τ' : ℤ) : ℂ))) •
-              permTensorMat (d := r) (blockPerm hm σ' τ')) *
-          centralProj (d := r) γ * weightProj w0) =
-        ∑ τ' : Perm (Fin k),
-          (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β σ' *
-            ((k.factorial : ℂ)⁻¹ * ((Perm.sign τ' : ℤ) : ℂ))) *
-            spechtChar γ (blockPerm hm (σ * σ') (τ * τ')) := by
-      intro σ'
-      rw [Matrix.mul_sum, Finset.sum_mul, Finset.sum_mul, Matrix.trace_sum]
-      refine Finset.sum_congr rfl fun τ' _ => ?_
-      rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
-      congr 1
-      have hmul : blockPerm hm σ τ * blockPerm hm σ' τ' = blockPerm hm (σ * σ') (τ * τ') := by
-        change blockHom hm (σ, τ) * blockHom hm (σ', τ') = blockHom hm (σ * σ', τ * τ')
-        exact (map_mul _ _ _).symm
-      rw [← permTensorMat_mul, hmul, trace_permTensorMat_mul_centralProj_weightProj γ hcol]
-    simp_rw [hstep]
-    -- Expand `χ^γ(blockPerm hm (σ * σ') (τ * τ'))` via `spechtChar_blockPerm_eq_sum` and orthogonality
-    simp_rw [spechtChar_blockPerm_eq_sum hm γ]
-    -- Reindex `(σ', τ') ↦ (σ⁻¹ * a, τ⁻¹ * b)`
-    rw [Fintype.sum_equiv (Equiv.mulLeft σ) _
-      (fun a : Perm (Fin m) => ∑ τ' : Perm (Fin k),
-        (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
-          ((k.factorial : ℂ)⁻¹ * ((Perm.sign τ' : ℤ) : ℂ))) *
-          ∑ α : Nat.Partition m, ∑ η : Nat.Partition k,
-            lrCoeff hm γ α η * spechtChar α a * spechtChar η (τ * τ')) fun σ' => by
-      simp only [Equiv.coe_mulLeft, inv_mul_cancel_left]; rfl]
-    have hre : ∀ a : Perm (Fin m),
-        ∑ τ' : Perm (Fin k),
-          (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
-            ((k.factorial : ℂ)⁻¹ * ((Perm.sign τ' : ℤ) : ℂ))) *
-            ∑ α : Nat.Partition m, ∑ η : Nat.Partition k,
-              lrCoeff hm γ α η * spechtChar α a * spechtChar η (τ * τ') =
-        ∑ b : Perm (Fin k),
-          (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
-            ((k.factorial : ℂ)⁻¹ * ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ))) *
-            ∑ α : Nat.Partition m, ∑ η : Nat.Partition k,
-              lrCoeff hm γ α η * spechtChar α a * spechtChar η b := fun a =>
-      Fintype.sum_equiv (Equiv.mulLeft τ) _ _ fun τ' => by simp
-    have hre1 : ∑ a : Perm (Fin m), ∑ τ' : Perm (Fin k),
-          (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
-            ((k.factorial : ℂ)⁻¹ * ((Perm.sign τ' : ℤ) : ℂ))) *
-            ∑ α : Nat.Partition m, ∑ η : Nat.Partition k,
-              lrCoeff hm γ α η * spechtChar α a * spechtChar η (τ * τ') =
-        ∑ a : Perm (Fin m), ∑ b : Perm (Fin k),
-          (spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
-            ((k.factorial : ℂ)⁻¹ * ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ))) *
-            ∑ α : Nat.Partition m, ∑ η : Nat.Partition k,
-              lrCoeff hm γ α η * spechtChar α a * spechtChar η b :=
-      Finset.sum_congr rfl fun a _ => hre a
-    rw [hre1]
-    simp_rw [Finset.mul_sum]
-    rw [sum_comm₄]
-    refine (Finset.sum_eq_single β (fun α _ hα => ?_) (fun h => absurd (Finset.mem_univ β) h)).trans ?_
-    · refine Finset.sum_eq_zero fun η _ => ?_
-      -- `∑ a, χ^β(σ⁻¹ * a) χ^α(a) = 0` when `α ≠ β`
-      have hzero : ∑ a : Perm (Fin m), spechtChar β (σ⁻¹ * a) * spechtChar α a = 0 := by
-        have := congrArg (fun z : MonoidAlgebra ℂ (Perm (Fin m)) => z.coeff σ⁻¹)
-          (centralIdempotent_mul_of_ne (p := β) (q := α) hα.symm)
-        simp only [MonoidAlgebra.coeff_zero, Finsupp.zero_apply] at this
-        rw [centralIdempotent, centralIdempotent, smul_mul_smul_comm, MonoidAlgebra.coeff_smul_apply,
-          smul_eq_mul, coeff_mul_fintype] at this
-        have hne_c : (spechtChar β 1 / (m.factorial : ℂ)) * (spechtChar α 1 / (m.factorial : ℂ)) ≠ 0 :=
-          mul_ne_zero (div_ne_zero (spechtChar_one_ne_zero' β) (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero m)))
-            (div_ne_zero (spechtChar_one_ne_zero' α) (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero m)))
-        have hsum0 := (mul_eq_zero.1 this).resolve_left hne_c
-        have hcoeff : ∀ (p : Nat.Partition m) (g : Perm (Fin m)),
-            (∑ x : Perm (Fin m), spechtChar p x • MonoidAlgebra.single x (1 : ℂ)).coeff g =
-              spechtChar p g := fun p g => by
-          classical
-          simp [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
-            MonoidAlgebra.coeff_single, Finsupp.single_apply]
-        simp_rw [hcoeff] at hsum0
-        rw [← hsum0]
-        refine Fintype.sum_equiv (Equiv.mulLeft σ⁻¹) _ _ fun a => ?_
-        simp only [Equiv.coe_mulLeft, _root_.mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel, mul_one,
-          spechtChar_inv]
-      -- Factor the sum over `a` out
-      have hfac : ∑ a : Perm (Fin m), ∑ b : Perm (Fin k),
-          spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
-            ((k.factorial : ℂ)⁻¹ * ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ)) *
-            (lrCoeff hm γ α η * spechtChar α a * spechtChar η b) =
-          (∑ a : Perm (Fin m), spechtChar β (σ⁻¹ * a) * spechtChar α a) *
-          (∑ b : Perm (Fin k), spechtChar β 1 / (m.factorial : ℂ) *
-            ((k.factorial : ℂ)⁻¹ * ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ)) *
-            lrCoeff hm γ α η * spechtChar η b) := by
-        rw [Finset.sum_mul_sum]
-        refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
-      rw [hfac, hzero, zero_mul]
-    · -- `α = β`, now only `η = colPart k` survives
-      refine (Finset.sum_eq_single (colPart k) (fun η _ hη => ?_)
-        (fun h => absurd (Finset.mem_univ _) h)).trans ?_
-      · have hzero : ∑ b : Perm (Fin k), ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ) * spechtChar η b = 0 := by
-          have h1 : ∑ b : Perm (Fin k), spechtChar (colPart k) b⁻¹ * spechtChar η b = 0 := by
-            have := sum_spechtChar_mul_spechtChar_inv η (colPart k)
-            rw [ite_eq_right hη] at this
-            rw [← this]
-            refine Finset.sum_congr rfl fun b _ => by rw [mul_comm]
-          rw [← mul_zero ((Perm.sign τ⁻¹ : ℤ) : ℂ), ← h1, Finset.mul_sum]
-          refine Finset.sum_congr rfl fun b _ => ?_
-          rw [spechtChar_colPart, Perm.sign_inv b, Perm.sign_mul, Units.val_mul, Int.cast_mul,
-            mul_assoc]
-        have hfac : ∑ a : Perm (Fin m), ∑ b : Perm (Fin k),
-            spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
-              ((k.factorial : ℂ)⁻¹ * ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ)) *
-              (lrCoeff hm γ β η * spechtChar β a * spechtChar η b) =
-            (∑ a : Perm (Fin m), spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
-              lrCoeff hm γ β η * spechtChar β a) *
-            (∑ b : Perm (Fin k), (k.factorial : ℂ)⁻¹ *
-              (((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ) * spechtChar η b)) := by
-          rw [Finset.sum_mul_sum]
-          refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
-        rw [hfac, ← Finset.mul_sum, hzero, mul_zero, mul_zero]
-      · -- `α = β`, `η = colPart k`: evaluate both sums!
-        have hsum_m : spechtChar β 1 / (m.factorial : ℂ) *
-            ∑ a : Perm (Fin m), spechtChar β (σ⁻¹ * a) * spechtChar β a = spechtChar β σ := by
-          have := congrArg (fun z : MonoidAlgebra ℂ (Perm (Fin m)) => z.coeff σ⁻¹)
-            (centralIdempotent_mul_self β)
-          rw [centralIdempotent, smul_mul_smul_comm, MonoidAlgebra.coeff_smul_apply,
-            MonoidAlgebra.coeff_smul_apply, smul_eq_mul, smul_eq_mul, coeff_mul_fintype] at this
-          have hcoeff : ∀ g : Perm (Fin m),
-              (∑ x : Perm (Fin m), spechtChar β x • MonoidAlgebra.single x (1 : ℂ)).coeff g =
-                spechtChar β g := fun g => by
-            classical
-            simp [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
-              MonoidAlgebra.coeff_single, Finsupp.single_apply]
-          simp_rw [hcoeff] at this
-          have hne_c : spechtChar β 1 / (m.factorial : ℂ) ≠ 0 :=
-            div_ne_zero (spechtChar_one_ne_zero' β) (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero m))
-          have h1 : spechtChar β 1 / (m.factorial : ℂ) *
-              ∑ x : Perm (Fin m), spechtChar β x * spechtChar β (x⁻¹ * σ⁻¹) = spechtChar β σ⁻¹ :=
-            mul_left_cancel₀ hne_c (by rw [← mul_assoc]; exact this)
-          rw [spechtChar_inv] at h1
-          rw [← h1]
-          congr 1
-          refine Fintype.sum_equiv (Equiv.mulLeft σ⁻¹) _ _ fun a => ?_
-          simp only [Equiv.coe_mulLeft, _root_.mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel,
-            mul_one, spechtChar_inv]
-        have hsum_k : (k.factorial : ℂ)⁻¹ *
-            ∑ b : Perm (Fin k), ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ) * spechtChar (colPart k) b =
-            ((Perm.sign τ : ℤ) : ℂ) := by
-          have hterm : ∀ b : Perm (Fin k),
-              ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ) * spechtChar (colPart k) b =
-                ((Perm.sign τ : ℤ) : ℂ) := fun b => by
-            rw [spechtChar_colPart, Perm.sign_mul, Perm.sign_inv, Units.val_mul, Int.cast_mul,
-              mul_assoc]
-            have hsq : ((Perm.sign b : ℤ) : ℂ) * ((Perm.sign b : ℤ) : ℂ) = 1 := by
-              rcases Int.units_eq_one_or (Perm.sign b) with h | h <;> simp [h]
-            rw [hsq, mul_one]
-          simp_rw [hterm]
-          rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
-            nsmul_eq_mul, ← mul_assoc,
-            inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)), one_mul]
-        have hfac : ∑ a : Perm (Fin m), ∑ b : Perm (Fin k),
-            spechtChar β 1 / (m.factorial : ℂ) * spechtChar β (σ⁻¹ * a) *
-              ((k.factorial : ℂ)⁻¹ * ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ)) *
-              (lrCoeff hm γ β (colPart k) * spechtChar β a * spechtChar (colPart k) b) =
-            lrCoeff hm γ β (colPart k) *
-            (spechtChar β 1 / (m.factorial : ℂ) *
-              ∑ a : Perm (Fin m), spechtChar β (σ⁻¹ * a) * spechtChar β a) *
-            ((k.factorial : ℂ)⁻¹ *
-              ∑ b : Perm (Fin k), ((Perm.sign (τ⁻¹ * b) : ℤ) : ℂ) * spechtChar (colPart k) b) := by
-          rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.sum_mul_sum]
-          refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
-        rw [hfac, hlr, one_mul, hsum_m, hsum_k]
-  -- Now `finrank (IntertwiningMap ρ ρ) = 1` by character orthogonality!
-  have hfinrank : Module.finrank ℂ (Representation.IntertwiningMap ρ ρ) = 1 := by
-    have hcard : (Nat.card (Perm (Fin m) × Perm (Fin k)) : ℂ) =
-        (m.factorial * k.factorial : ℂ) := by
-      rw [Nat.card_prod, Nat.card_perm, Nat.card_perm, Nat.card_eq_fintype_card,
-        Nat.card_eq_fintype_card, Fintype.card_fin, Fintype.card_fin]
-      push_cast; rfl
-    have : Invertible (Nat.card (Perm (Fin m) × Perm (Fin k)) : ℂ) :=
-      invertibleOfNonzero (by
-        rw [hcard]
-        exact mul_ne_zero (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
-          (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)))
-    have h := Representation.card_inv_mul_sum_char_mul_char_eq_finrank ρ ρ
-    rw [hcard, Fintype.sum_prod_type] at h
-    have hsum : ∑ σ : Perm (Fin m), ∑ τ : Perm (Fin k),
-        ρ.character (σ, τ) * ρ.character (σ, τ)⁻¹ = (m.factorial * k.factorial : ℂ) := by
-      have hinv_prod : ∀ (σ : Perm (Fin m)) (τ : Perm (Fin k)), (σ, τ)⁻¹ = (σ⁻¹, τ⁻¹) := fun _ _ => rfl
-      simp_rw [hinv_prod, hchar]
-      have hfac : ∑ σ : Perm (Fin m), ∑ τ : Perm (Fin k),
-          spechtChar β σ * ((Perm.sign τ : ℤ) : ℂ) *
-            (spechtChar β σ⁻¹ * ((Perm.sign τ⁻¹ : ℤ) : ℂ)) =
-          (∑ σ : Perm (Fin m), spechtChar β σ * spechtChar β σ⁻¹) *
-          (∑ τ : Perm (Fin k), ((Perm.sign τ : ℤ) : ℂ) * ((Perm.sign τ⁻¹ : ℤ) : ℂ)) := by
-        rw [Finset.sum_mul_sum]
-        refine Finset.sum_congr rfl fun σ _ => Finset.sum_congr rfl fun τ _ => by ring
-      rw [hfac, sum_spechtChar_mul_spechtChar_inv, ite_eq_left rfl]
-      have hk_sum : ∑ τ : Perm (Fin k), ((Perm.sign τ : ℤ) : ℂ) * ((Perm.sign τ⁻¹ : ℤ) : ℂ) =
-          (k.factorial : ℂ) := by
-        have ht : ∀ τ : Perm (Fin k), ((Perm.sign τ : ℤ) : ℂ) * ((Perm.sign τ⁻¹ : ℤ) : ℂ) = 1 := by
-          intro τ; rw [Perm.sign_inv]
-          rcases Int.units_eq_one_or (Perm.sign τ) with h | h <;> simp [h]
-        simp_rw [ht]
-        rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul,
-          mul_one]
-      rw [hk_sum]
-    rw [hsum, inv_mul_cancel₀ (mul_ne_zero (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
-      (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)))] at h
-    exact_mod_cast h.symm
+    exact trace_blockPerm_mul_pieri_weightProj hm γ hcol β hlr σ τ
+  have hfinrank := finrank_intertwiningMap_of_specht_sign β ρ hchar
   -- Restrict `X` to `V`: it is an intertwiner of `ρ`
   have hX_Q : X * Q = Q * X := by
     have hXM : ∀ M : Matrix (Fin r) (Fin r) ℂ,
@@ -2937,7 +3044,8 @@ private theorem eq_smul_of_comm_unitary_and_blockPerm {N m r : ℕ} (hm : m ≤ 
   have hfId_ne : fId ≠ 0 := by
     intro h0
     have htr_id : LinearMap.trace ℂ V (LinearMap.id : V →ₗ[ℂ] V) = 0 := by
-      have : (LinearMap.id : V →ₗ[ℂ] V) = 0 := congrArg Representation.IntertwiningMap.toLinearMap h0
+      have : (LinearMap.id : V →ₗ[ℂ] V) = 0 :=
+        congrArg Representation.IntertwiningMap.toLinearMap h0
       rw [this, map_zero]
     have htr1 : ρ.character (1, 1) = LinearMap.trace ℂ V (LinearMap.id : V →ₗ[ℂ] V) := by
       change LinearMap.trace ℂ V (ρ (1, 1)) = _
@@ -2945,7 +3053,7 @@ private theorem eq_smul_of_comm_unitary_and_blockPerm {N m r : ℕ} (hm : m ≤ 
       rfl
     rw [← htr1, hchar 1 1, map_one, Units.val_one, Int.cast_one, mul_one] at htr_id
     exact spechtChar_one_ne_zero' β htr_id
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' fId hfId_ne).1 hfinrank fX
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' fId hfId_ne).1 hfinrank fX
   refine ⟨c, ?_⟩
   set R := X - c • Pγ
   have hR_comm : ∀ M : Matrix (Fin r) (Fin r) ℂ,
@@ -3012,9 +3120,11 @@ private theorem col_trace_anyR {n a t : ℕ} (hn : a + t + t = n) (ν : Nat.Part
     (hγβ : (YoungDiagram.ofPartition γ).cells ⊆ (YoungDiagram.ofPartition β).cells)
     (hβν : (YoungDiagram.ofPartition β).cells ⊆ (YoungDiagram.ofPartition ν).cells)
     (LO LN : List (ℕ × ℕ)) (hLOn : LO.Nodup)
-    (hLOm : ∀ x, x ∈ LO ↔ x ∈ (YoungDiagram.ofPartition β).cells \ (YoungDiagram.ofPartition γ).cells)
+    (hLOm : ∀ x, x ∈ LO ↔ x ∈ (YoungDiagram.ofPartition β).cells \
+      (YoungDiagram.ofPartition γ).cells)
     (hLOl : LO.Pairwise fun x y => ¬ y ≤ x) (hLNn : LN.Nodup)
-    (hLNm : ∀ x, x ∈ LN ↔ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition β).cells)
+    (hLNm : ∀ x, x ∈ LN ↔ x ∈ (YoungDiagram.ofPartition ν).cells \
+      (YoungDiagram.ofPartition β).cells)
     (hLNl : LN.Pairwise fun x y => ¬ y ≤ x)
     (hZ : NoHoriz ((YoungDiagram.ofPartition β).cells \ (YoungDiagram.ofPartition γ).cells))
     (hU : NoHoriz ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition β).cells)) :
@@ -3083,7 +3193,7 @@ private theorem col_trace_anyR {n a t : ℕ} (hn : a + t + t = n) (ν : Nat.Part
   have hlen1 : (RList ++ LO).length = a + t := by simp only [List.length_append, hRlen, hLOlen]
   have hPA : PA R c0 a := by
     intro i j hij hj
-    show cellOf (filOfList L hlen hnd hmem) i = _
+    change cellOf (filOfList L hlen hnd hmem) i = _
     rw [cellOf_filOfList]
     simp only [hL]
     rw [List.getElem_append_left (by omega), List.getElem_append_left (by rw [hRlen]; omega)]
@@ -3091,16 +3201,16 @@ private theorem col_trace_anyR {n a t : ℕ} (hn : a + t + t = n) (ν : Nat.Part
     congr 1; exact Fin.ext hij
   have hO : cellsIn c0.1 a t = B \ Γ := by
     ext x
-    show x ∈ cellsIn (filOfList L hlen hnd hmem) a t ↔ _
+    change x ∈ cellsIn (filOfList L hlen hnd hmem) a t ↔ _
     rw [mem_cellsIn_filOfList, hL, List.append_assoc, List.drop_left' hRlen,
       List.take_left' hLOlen, hLOm]
   have hN : cellsIn c0.1 (a + t) t = Nν \ B := by
     ext x
-    show x ∈ cellsIn (filOfList L hlen hnd hmem) (a + t) t ↔ _
+    change x ∈ cellsIn (filOfList L hlen hnd hmem) (a + t) t ↔ _
     rw [mem_cellsIn_filOfList, hL, List.drop_left' hlen1, List.take_of_length_le (by omega), hLNm]
   have hSh : Sh c0 (a + t) β := by
     intro i
-    show i.val < a + t ↔ cellOf (filOfList L hlen hnd hmem) i ∈ B
+    change i.val < a + t ↔ cellOf (filOfList L hlen hnd hmem) i ∈ B
     rw [cellOf_filOfList]
     simp only [hL]
     by_cases hi : i.val < a + t
@@ -3114,9 +3224,9 @@ private theorem col_trace_anyR {n a t : ℕ} (hn : a + t + t = n) (ν : Nat.Part
     rw [List.getElem_ofFn]
     have e1 : cellOf c0.1 ⟨a + t + t - t + k, by simp at h1; omega⟩ =
         L[a + t + k]'(by rw [hlen]; simp at h1; omega) := by
-      show cellOf (filOfList L hlen hnd hmem) _ = _
+      change cellOf (filOfList L hlen hnd hmem) _ = _
       rw [cellOf_filOfList]
-      congr 1; show a + t + t - t + k = a + t + k; omega
+      congr 1; change a + t + t - t + k = a + t + k; omega
     rw [e1]
     simp only [hL]
     rw [List.getElem_append_right (as := RList ++ LO) (bs := LN) (by rw [hlen1]; omega)]
@@ -3126,7 +3236,8 @@ private theorem col_trace_anyR {n a t : ℕ} (hn : a + t + t = n) (ν : Nat.Part
     intro x hx z hz hxz
     exact (Finset.mem_sdiff.1 hx).2
       ((YoungDiagram.ofPartition β).isLowerSet hxz (Finset.mem_sdiff.1 hz).1)
-  rw [dRQ_eq_d0 _ c0 hPA, col_trace hn.le c0 hn (by rw [hO]; exact hZ) (by rw [hN]; exact hU) hUZ hSh,
+  rw [dRQ_eq_d0 _ c0 hPA,
+    col_trace hn.le c0 hn (by rw [hO]; exact hZ) (by rw [hN]; exact hU) hUZ hSh,
     hO, hVr, hOcard]
   have he : Even ((t - 1) * t) := by rw [mul_comm]; exact Nat.even_mul_pred_self t
   rw [he.neg_one_pow, one_mul]
@@ -3267,7 +3378,8 @@ private theorem centralIdempotent_mul_youngIdempotent {n : ℕ} (p : Nat.Partiti
   simp only [ite_true, one_smul] at h1
   rw [youngIdempotent, mul_smul_comm, h1]
 
-/-- Decomposition of the prefix shape projector `PrQ m β` into single-tableau prefix projectors `dRQ R`. -/
+/-- Decomposition of the prefix shape projector `PrQ m β` into single-tableau prefix
+projectors `dRQ R`. -/
 private theorem PrQ_eq_sum_dRQ {N m : ℕ} (hm : m ≤ N) (γ : Nat.Partition N) (β : Nat.Partition m) :
     PrQ (n := N) (μ := YoungDiagram.ofPartition γ) m β =
       ∑ R : SYT m (YoungDiagram.ofPartition β),
@@ -3400,10 +3512,12 @@ private theorem hodgeAdj_mul_conjTranspose (a p r : ℕ) (hpr : p ≤ r) :
 
 private theorem tensorMat_mul_hodgeAdj (a p r : ℕ) (hpr : p ≤ r)
     (U : Matrix.unitaryGroup (Fin r) ℂ) :
-    tensorMat (fun _ : Fin (a + r - (a + p)) => (U : Matrix (Fin r) (Fin r) ℂ)) * hodgeAdj a p r hpr =
+    tensorMat (fun _ : Fin (a + r - (a + p)) => (U : Matrix (Fin r) (Fin r) ℂ)) *
+      hodgeAdj a p r hpr =
       (U : Matrix (Fin r) (Fin r) ℂ).det •
         (hodgeAdj a p r hpr *
-          tensorMat (fun _ : Fin (a + p + p - (a + p)) => (U : Matrix (Fin r) (Fin r) ℂ).map star)) := by
+          tensorMat (fun _ : Fin (a + p + p - (a + p)) => (U : Matrix (Fin r)
+            (Fin r) ℂ).map star)) := by
   let e1 : Fin (r - p) ≃ Fin (a + r - (a + p)) := finCongr (by omega)
   let e2 : Fin p ≃ Fin (a + p + p - (a + p)) := finCongr (by omega)
   ext w z
@@ -3428,14 +3542,17 @@ private theorem tensorMat_mul_hodgeAdj (a p r : ℕ) (hpr : p ≤ r)
       hodgeAdj a p r hpr w x *
         tensorMat (fun _ => (U : Matrix (Fin r) (Fin r) ℂ).map star) x z =
       (hodgeMat p r hpr *
-        tensorMat (fun _ : Fin p => (U : Matrix (Fin r) (Fin r) ℂ).map star)) (w ∘ e1) (z ∘ e2) := by
+        tensorMat (fun _ : Fin p => (U : Matrix (Fin r) (Fin r) ℂ).map star)) (w ∘ e1)
+          (z ∘ e2) := by
     rw [Fintype.sum_equiv (e2.arrowCongr (Equiv.refl _)).symm _
       (fun x : Fin p → Fin r =>
         hodgeMat p r hpr (w ∘ e1) x *
-          tensorMat (fun _ : Fin p => (U : Matrix (Fin r) (Fin r) ℂ).map star) x (z ∘ e2)) fun x => by
+          tensorMat (fun _ : Fin p => (U : Matrix (Fin r) (Fin r) ℂ).map star) x
+            (z ∘ e2)) fun x => by
         simp only [tensorMat, hodgeAdj, Function.comp_apply]
         congr 1
-        exact (Equiv.prod_comp e2 fun i => ((U : Matrix (Fin r) (Fin r) ℂ).map star) (x i) (z i)).symm]
+        exact (Equiv.prod_comp e2 fun i => ((U : Matrix (Fin r) (Fin r) ℂ).map star) (x i)
+          (z i)).symm]
     rfl
   rw [hL, hR, tensorMat_mul_hodgeMat p r hpr U]
   rfl
@@ -3456,16 +3573,19 @@ private theorem hodgeAdj_conjTranspose_mul_tensorMat (a p r : ℕ) (hpr : p ≤ 
   have hU2 : (((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ).map star)ᴴ =
       (U : Matrix (Fin r) (Fin r) ℂ).map star := by
     ext i j
-    change star (star ((star (U : Matrix (Fin r) (Fin r) ℂ)) j i)) = star ((U : Matrix (Fin r) (Fin r) ℂ) i j)
+    change star (star ((star (U : Matrix (Fin r) (Fin r) ℂ)) j i)) =
+      star ((U : Matrix (Fin r) (Fin r) ℂ) i j)
     rw [star_star, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply]
   have hdet : star ((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ).det =
       (U : Matrix (Fin r) (Fin r) ℂ).det := by
     change star (star (U : Matrix (Fin r) (Fin r) ℂ)).det = _
     rw [Matrix.star_eq_conjTranspose, Matrix.det_conjTranspose, star_star]
   rw [hdet] at h1
-  rw [show (fun _ : Fin (a + r - (a + p)) => ((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ)ᴴ) =
+  rw [show (fun _ : Fin (a + r - (a + p)) => ((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix
+    (Fin r) (Fin r) ℂ)ᴴ) =
       (fun _ => (U : Matrix (Fin r) (Fin r) ℂ)) from funext fun _ => hU1] at h1
-  rw [show (fun _ : Fin (a + p + p - (a + p)) => (((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ).map star)ᴴ) =
+  rw [show (fun _ : Fin (a + p + p - (a + p)) => (((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix
+    (Fin r) (Fin r) ℂ).map star)ᴴ) =
       (fun _ => (U : Matrix (Fin r) (Fin r) ℂ).map star) from funext fun _ => hU2] at h1
   exact h1
 
@@ -3508,7 +3628,8 @@ private theorem hodgeAdj_mul_permTensorMat (a p r : ℕ) (hpr : p ≤ r)
     ((Perm.sign (e2.symm.permCongr σ) : ℤ) : ℂ) * hodgeMat p r hpr (w ∘ e1) (z ∘ e2) at h1
   simp only [permTensorMat_apply, mul_ite, mul_one, mul_zero, Perm.sign_permCongr] at h1
   have hiff2 : ∀ x : Fin p → Fin r,
-      (z ∘ ⇑e2 = x ∘ ⇑(e2.symm.permCongr σ)) ↔ (x = (z ∘ ⇑e2) ∘ ⇑(e2.symm.permCongr σ)⁻¹) := fun x =>
+      (z ∘ ⇑e2 = x ∘ ⇑(e2.symm.permCongr σ)) ↔ (x = (z ∘ ⇑e2) ∘ ⇑(e2.symm.permCongr σ)⁻¹) :=
+        fun x =>
     ⟨fun h => by
       funext i
       have hi := congrFun h ((e2.symm.permCongr σ)⁻¹ i)
@@ -3639,7 +3760,8 @@ private theorem card_addColR {D : YoungDiagram} {r : ℕ} (hcol : D.colLen 0 ≤
         obtain ⟨_, _, h2⟩ := Finset.mem_image.1 hxj
         exact hij (Prod.ext_iff.1 h2).1.symm
   have h2 : D.card = ∑ i ∈ Finset.range r, D.rowLen i := by
-    have hcells : D.cells = (Finset.range r).biUnion fun i => (Finset.range (D.rowLen i)).image fun j => (i, j) := by
+    have hcells : D.cells = (Finset.range r).biUnion fun i => (Finset.range
+      (D.rowLen i)).image fun j => (i, j) := by
       ext ⟨i, j⟩
       simp only [YoungDiagram.mem_cells, Finset.mem_biUnion, Finset.mem_range, Finset.mem_image,
         Prod.mk.injEq, YoungDiagram.mem_iff_lt_rowLen]
@@ -3727,7 +3849,8 @@ private theorem addColR_subColR {D : YoungDiagram} {r : ℕ} (hcol : D.colLen 0 
 
 /-! #### Partial-transpose factorization of the full-swap operator `cSwap` -/
 
-/-- `signN a p le_rfl = blockRightAlg (a + p ≤ a + p + p) (centralIdempotent (colPart (a + p + p - (a + p))))`. -/
+/-- `signN a p le_rfl = blockRightAlg (a + p ≤ a + p + p) (centralIdempotent (colPart (a + p +
+p - (a + p))))`. -/
 private theorem signN_eq_blockRightAlg (a p : ℕ) :
     signN (n := a + p + p) a p le_rfl =
       blockRightAlg (Nat.le_add_right (a + p) p)
@@ -3769,6 +3892,232 @@ private theorem signN_eq_blockRightAlg (a p : ℕ) :
       rw [segHom_apply_seg]
       simp [blockEquiv, finSumFinEquiv_apply_right, eP]
 
+private theorem signN_mul_blockSwap {a p : ℕ} :
+    let ha_m : a ≤ a + p := Nat.le_add_right a p
+    let hm_n : a + p ≤ a + p + p := Nat.le_add_right (a + p) p
+    signN (n := a + p + p) a p le_rfl * MonoidAlgebra.single (blockSwap a p) (1 : ℂ) =
+      MonoidAlgebra.single (blockSwap a p) (1 : ℂ) *
+        blockLeftAlg hm_n (blockRightAlg ha_m (centralIdempotent (colPart (a + p - a)))) := by
+  intro ha_m hm_n
+  let ePn : Fin (a + p + p - (a + p)) ≃ Fin (a + p - a) := finCongr (by omega)
+  have h1 : signN (n := a + p + p) a p le_rfl =
+      blockRightAlg hm_n (centralIdempotent (colPart (a + p + p - (a + p)))) :=
+    signN_eq_blockRightAlg a p
+  rw [h1, centralIdempotent_colPart, centralIdempotent_colPart, map_smul, map_sum, map_smul,
+    map_sum, map_smul, map_sum, Finset.smul_sum, Finset.smul_sum, Finset.sum_mul, Finset.mul_sum]
+  refine Fintype.sum_equiv ePn.permCongr _ _ fun σ => ?_
+  rw [map_smul, blockRightAlg_single, map_smul, blockRightAlg_single, map_smul,
+    blockLeftAlg_single, smul_smul, smul_smul, smul_mul_assoc, mul_smul_comm,
+    MonoidAlgebra.single_mul_single, MonoidAlgebra.single_mul_single, one_mul,
+    Perm.sign_permCongr]
+  have hfac : (a + p - a).factorial = (a + p + p - (a + p)).factorial := by congr 1; omega
+  rw [hfac]
+  congr 2
+  -- `blockPerm hm_n 1 σ * blockSwap a p = blockSwap a p * blockPerm hm_n (blockPerm ha_m 1
+  -- (ePn.permCongr σ)) 1`
+  ext i
+  simp only [Perm.mul_apply]
+  by_cases h1 : i.val < a
+  · have hw1 : blockSwap a p i = i := blockSwap_out i (Or.inl h1)
+    have hhe : i = blockEquiv hm_n (Sum.inl (blockEquiv ha_m (Sum.inl ⟨i.val, h1⟩))) :=
+      Fin.ext (by simp [blockEquiv, finSumFinEquiv_apply_left])
+    have hl : blockPerm hm_n 1 σ i = i := by
+      conv_lhs => rw [hhe]
+      simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
+        Sum.map_inl, Perm.one_apply]
+      exact hhe.symm
+    have hr : blockPerm hm_n (blockPerm ha_m 1 (ePn.permCongr σ)) 1 i = i := by
+      conv_lhs => rw [hhe]
+      simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
+        Sum.map_inl, Perm.one_apply]
+      exact hhe.symm
+    rw [hw1, hl, hr, hw1]
+  · by_cases h2 : i.val < a + p
+    · set j : Fin p := ⟨i.val - a, by omega⟩
+      have hwi : blockSwap a p i = ⟨a + p + j.val, by omega⟩ := by
+        have hi_eq' : i = ⟨a + j.val, by omega⟩ := Fin.ext (by simp [j]; omega)
+        exact (congrArg (blockSwap a p) hi_eq').trans (blockSwap_old le_rfl j.val j.2)
+      have hwi_eq : (⟨a + p + j.val, by omega⟩ : Fin (a + p + p)) =
+          blockEquiv hm_n (Sum.inr ⟨j.val, by omega⟩) :=
+        Fin.ext (by simp [blockEquiv, finSumFinEquiv_apply_right])
+      have hi_eq : i = blockEquiv hm_n (Sum.inl (blockEquiv ha_m (Sum.inr ⟨j.val, by omega⟩))) :=
+        Fin.ext (by
+          simp [blockEquiv, finSumFinEquiv_apply_left, finSumFinEquiv_apply_right, j]
+          omega)
+      have hl : blockPerm hm_n 1 σ (blockSwap a p i) =
+          blockEquiv hm_n (Sum.inr (σ ⟨j.val, by omega⟩)) := by
+        rw [hwi, hwi_eq]; simp [blockPerm, Equiv.permCongr_apply]
+      have hr1 : blockPerm hm_n (blockPerm ha_m 1 (ePn.permCongr σ)) 1 i =
+          ⟨a + (σ ⟨j.val, by omega⟩).val, by omega⟩ := by
+        conv_lhs => rw [hi_eq]
+        simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
+          Sum.map_inl, Sum.map_inr]
+        apply Fin.ext
+        simp [blockEquiv, finSumFinEquiv_apply_left, finSumFinEquiv_apply_right, ePn]
+      rw [hl, hr1, blockSwap_old le_rfl _ (by have := (σ ⟨j.val, by omega⟩).2; omega)]
+      simp [blockEquiv, finSumFinEquiv_apply_right]
+    · set j : Fin p := ⟨i.val - (a + p), by omega⟩
+      have hwi : blockSwap a p i = ⟨a + j.val, by omega⟩ := by
+        have hi_eq' : i = ⟨a + p + j.val, by omega⟩ := Fin.ext (by simp [j]; omega)
+        exact (congrArg (blockSwap a p) hi_eq').trans (blockSwap_new le_rfl j.val j.2)
+      have hwi_eq : (⟨a + j.val, by omega⟩ : Fin (a + p + p)) =
+          blockEquiv hm_n (Sum.inl ⟨a + j.val, by omega⟩) :=
+        Fin.ext (by simp [blockEquiv, finSumFinEquiv_apply_left])
+      have hi_eq : i = blockEquiv hm_n (Sum.inr ⟨j.val, by omega⟩) :=
+        Fin.ext (by simp [blockEquiv, finSumFinEquiv_apply_right, j]; omega)
+      have hl : blockPerm hm_n 1 σ (blockSwap a p i) = blockSwap a p i := by
+        rw [hwi]
+        conv_lhs => rw [hwi_eq]
+        simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
+          Sum.map_inl, Perm.one_apply]
+        exact hwi_eq.symm
+      have hr : blockPerm hm_n (blockPerm ha_m 1 (ePn.permCongr σ)) 1 i = i := by
+        conv_lhs => rw [hi_eq]
+        simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
+          Sum.map_inr, Perm.one_apply]
+        exact hi_eq.symm
+      rw [hl, hr]
+
+private theorem tensorAction_swap_projector {a p r : ℕ}
+    (β : Nat.Partition (a + p)) (δ : Nat.Partition a) :
+    let ha_m : a ≤ a + p := Nat.le_add_right a p
+    let hm_n : a + p ≤ a + p + p := Nat.le_add_right (a + p) p
+    let Qδ : Matrix (Fin (a + p) → Fin r) (Fin (a + p) → Fin r) ℂ :=
+      centralProj (d := r) β *
+        kronMat ha_m (centralProj (d := r) δ) (centralProj (d := r) (colPart (a + p - a)))
+    let q := blockLeftAlg hm_n (E ha_m δ * centralIdempotent β) * signN a p le_rfl
+    tensorAction (d := r) (q * MonoidAlgebra.single (blockSwap a p) (1 : ℂ) * q) =
+      kronMat hm_n Qδ 1 * permTensorMat (blockSwap a p) * kronMat hm_n Qδ 1 := by
+  intro ha_m hm_n Qδ q
+  have hS_swap := signN_mul_blockSwap (a := a) (p := p)
+  have hswap_S : MonoidAlgebra.single (blockSwap a p) (1 : ℂ) * signN (n := a + p + p) a p le_rfl =
+      blockLeftAlg hm_n (blockRightAlg ha_m (centralIdempotent (colPart (a + p - a)))) *
+        MonoidAlgebra.single (blockSwap a p) (1 : ℂ) := by
+    have h1 := congrArg (fun x => MonoidAlgebra.single (blockSwap a p) (1 : ℂ) * x *
+        MonoidAlgebra.single (blockSwap a p) (1 : ℂ)) hS_swap
+    simp only [mul_assoc, MonoidAlgebra.single_mul_single, mul_one, blockSwap_mul_self,
+      ← MonoidAlgebra.one_def] at h1
+    simp only [← mul_assoc, MonoidAlgebra.single_mul_single, mul_one, blockSwap_mul_self,
+      ← MonoidAlgebra.one_def, one_mul] at h1
+    simpa [mul_one] using h1
+  set L := blockLeftAlg hm_n (E ha_m δ * centralIdempotent β)
+  set Snew := signN (n := a + p + p) a p le_rfl
+  set Sold := blockLeftAlg hm_n (blockRightAlg ha_m (centralIdempotent (colPart (a + p - a))))
+  set W := MonoidAlgebra.single (blockSwap a p) (1 : ℂ)
+  have hLS : L * Snew = Snew * L := by
+    rw [show Snew = blockRightAlg hm_n (centralIdempotent (colPart (a + p + p - (a + p)))) from
+      signN_eq_blockRightAlg a p]
+    have hcomm : ∀ (x : MonoidAlgebra ℂ (Perm (Fin (a + p))))
+        (y : MonoidAlgebra ℂ (Perm (Fin (a + p + p - (a + p))))),
+        blockLeftAlg hm_n x * blockRightAlg hm_n y = blockRightAlg hm_n y *
+          blockLeftAlg hm_n x := by
+      intro x y
+      induction x using MonoidAlgebra.induction_linear with
+      | zero => simp
+      | add x₁ x₂ h₁ h₂ => rw [map_add, add_mul, mul_add, h₁, h₂]
+      | single σ s =>
+        induction y using MonoidAlgebra.induction_linear with
+        | zero => simp
+        | add y₁ y₂ h₁ h₂ => rw [map_add, mul_add, add_mul, h₁, h₂]
+        | single τ t =>
+          rw [blockLeftAlg_single, blockRightAlg_single, MonoidAlgebra.single_mul_single,
+            MonoidAlgebra.single_mul_single]
+          congr 1
+          · change blockHom hm_n (σ, 1) * blockHom hm_n (1, τ) =
+              blockHom hm_n (1, τ) * blockHom hm_n (σ, 1)
+            rw [← map_mul, ← map_mul]; simp
+          · ring
+    exact hcomm _ _
+  have hSnew2 : Snew * Snew = Snew := by
+    rw [show Snew = blockRightAlg hm_n (centralIdempotent (colPart (a + p + p - (a + p)))) from
+      signN_eq_blockRightAlg a p, ← map_mul, centralIdempotent_mul_self]
+  have hSold2 : Sold * Sold = Sold := by
+    rw [← map_mul, ← map_mul, centralIdempotent_mul_self]
+  have hqWq_alg : q * W * q = (L * Sold) * W * (L * Sold) := by
+    calc (L * Snew) * W * (L * Snew)
+        = L * (Snew * W) * (Snew * L) := by
+            conv_rhs => rw [← hLS]
+            simp only [mul_assoc]
+      _ = L * (W * Sold) * (Snew * L) := by rw [hS_swap]
+      _ = L * W * (Sold * Snew) * L := by simp only [mul_assoc]
+      _ = L * (W * Snew) * Sold * L := by
+          have hSS : Sold * Snew = Snew * Sold := by
+            rw [show Snew = blockRightAlg hm_n (centralIdempotent (colPart (a + p + p - (a +
+              p)))) from
+              signN_eq_blockRightAlg a p]
+            have hcomm : ∀ (x : MonoidAlgebra ℂ (Perm (Fin (a + p))))
+                (y : MonoidAlgebra ℂ (Perm (Fin (a + p + p - (a + p))))),
+                blockLeftAlg hm_n x * blockRightAlg hm_n y =
+                  blockRightAlg hm_n y * blockLeftAlg hm_n x := by
+              intro x y
+              induction x using MonoidAlgebra.induction_linear with
+              | zero => simp
+              | add x₁ x₂ h₁ h₂ => rw [map_add, add_mul, mul_add, h₁, h₂]
+              | single σ s =>
+                induction y using MonoidAlgebra.induction_linear with
+                | zero => simp
+                | add y₁ y₂ h₁ h₂ => rw [map_add, mul_add, add_mul, h₁, h₂]
+                | single τ t =>
+                  rw [blockLeftAlg_single, blockRightAlg_single, MonoidAlgebra.single_mul_single,
+                    MonoidAlgebra.single_mul_single]
+                  congr 1
+                  · change blockHom hm_n (σ, 1) * blockHom hm_n (1, τ) =
+                      blockHom hm_n (1, τ) * blockHom hm_n (σ, 1)
+                    rw [← map_mul, ← map_mul]; simp
+                  · ring
+            exact hcomm _ _
+          rw [hSS]; simp only [mul_assoc]
+      _ = L * (Sold * W) * Sold * L := by rw [hswap_S]
+      _ = (L * Sold) * W * (L * Sold) := by
+          have hLSold : Sold * L = L * Sold := by
+            rw [← map_mul, ← map_mul]
+            congr 1
+            have hcomm : ∀ (x : MonoidAlgebra ℂ (Perm (Fin a)))
+                (y : MonoidAlgebra ℂ (Perm (Fin (a + p - a)))),
+                blockLeftAlg ha_m x * blockRightAlg ha_m y =
+                  blockRightAlg ha_m y * blockLeftAlg ha_m x := by
+              intro x y
+              induction x using MonoidAlgebra.induction_linear with
+              | zero => simp
+              | add x₁ x₂ h₁ h₂ => rw [map_add, add_mul, mul_add, h₁, h₂]
+              | single σ s =>
+                induction y using MonoidAlgebra.induction_linear with
+                | zero => simp
+                | add y₁ y₂ h₁ h₂ => rw [map_add, mul_add, add_mul, h₁, h₂]
+                | single τ t =>
+                  rw [blockLeftAlg_single, blockRightAlg_single, MonoidAlgebra.single_mul_single,
+                    MonoidAlgebra.single_mul_single]
+                  congr 1
+                  · change blockHom ha_m (σ, 1) * blockHom ha_m (1, τ) =
+                      blockHom ha_m (1, τ) * blockHom ha_m (σ, 1)
+                    rw [← map_mul, ← map_mul]; simp
+                  · ring
+            calc blockRightAlg ha_m (centralIdempotent (colPart (a + p - a))) *
+                  (E ha_m δ * centralIdempotent β)
+                = (blockRightAlg ha_m (centralIdempotent (colPart (a + p - a))) *
+                    blockLeftAlg ha_m (centralIdempotent δ)) * centralIdempotent β := by
+                  rw [E, mul_assoc]
+              _ = (E ha_m δ * blockRightAlg ha_m (centralIdempotent (colPart (a + p - a)))) *
+                    centralIdempotent β := by rw [← hcomm, E]
+              _ = (E ha_m δ * centralIdempotent β) *
+                    blockRightAlg ha_m (centralIdempotent (colPart (a + p - a))) := by
+                  rw [mul_assoc, centralIdempotent_mul_comm β, ← mul_assoc]
+          simp only [mul_assoc]
+          rw [hLSold]
+  rw [hqWq_alg, map_mul, map_mul, tensorAction_single, one_smul]
+  have hLSold_TA : tensorAction (d := r) (L * Sold) = kronMat hm_n Qδ 1 := by
+    have h1 : L * Sold = blockLeftAlg hm_n (centralIdempotent β *
+        (blockLeftAlg ha_m (centralIdempotent δ) *
+          blockRightAlg ha_m (centralIdempotent (colPart (a + p - a))))) *
+        blockRightAlg hm_n 1 := by
+      rw [map_one, mul_one, ← map_mul]
+      congr 1
+      rw [E, centralIdempotent_mul_comm β, mul_assoc]
+    rw [h1, tensorAction_blockLeft_mul_blockRight hm_n, map_one, map_mul,
+      tensorAction_blockLeft_mul_blockRight ha_m]
+    rfl
+  rw [hLSold_TA]
+
 /-- Partial transpose of `tensorAction (cSwap)` factors as `Mδᴴ * Mδ`, where `Mδ` is the contraction
 of `Qδ = centralProj β * (centralProj δ ⊗ centralProj (1^p))`. -/
 private theorem partialTrans_tensorAction_cSwap {a p r : ℕ} (β : Nat.Partition (a + p))
@@ -3782,7 +4131,8 @@ private theorem partialTrans_tensorAction_cSwap {a p r : ℕ} (β : Nat.Partitio
     let Mδ : Matrix (Fin a → Fin r) (Fin (a + p + p) → Fin r) ℂ :=
       fun x₁ f => Qδ (joinFun ha_m x₁ ((splitFun hm_n f).2 ∘ ePn.symm)) (splitFun hm_n f).1
     let q := blockLeftAlg hm_n (E ha_m δ * centralIdempotent β) * signN a p le_rfl
-    partialTrans hm_n (tensorAction (d := r) (q * MonoidAlgebra.single (blockSwap a p) (1 : ℂ) * q)) =
+    partialTrans hm_n (tensorAction (d := r) (q * MonoidAlgebra.single (blockSwap a p) (1 : ℂ) *
+      q)) =
       Mδᴴ * Mδ := by
   intro ha_m hm_n ePn Qδ Mδ q
   have hcommQ : centralProj (d := r) β *
@@ -3792,7 +4142,8 @@ private theorem partialTrans_tensorAction_cSwap {a p r : ℕ} (β : Nat.Partitio
     rw [centralProj, centralProj, centralProj, ← tensorAction_blockLeft_mul_blockRight ha_m,
       ← map_mul, ← map_mul, centralIdempotent_mul_comm]
   have hQδ_symm : Qδᵀ = Qδ := by
-    have hkT : (kronMat ha_m (centralProj (d := r) δ) (centralProj (d := r) (colPart (a + p - a))))ᵀ =
+    have hkT : (kronMat ha_m (centralProj (d := r) δ) (centralProj (d := r) (colPart (a +
+      p - a))))ᵀ =
         kronMat ha_m (centralProj (d := r) δ) (centralProj (d := r) (colPart (a + p - a))) := by
       ext f g
       simp only [Matrix.transpose_apply, kronMat]
@@ -3804,212 +4155,7 @@ private theorem partialTrans_tensorAction_cSwap {a p r : ℕ} (β : Nat.Partitio
     dsimp only [Qδ]
     rw [Matrix.conjTranspose_mul, kronMat_conjTranspose, (centralProj_isHermitian _).eq,
       (centralProj_isHermitian _).eq, (centralProj_isHermitian _).eq, ← hcommQ]
-  -- Simplify `tensorAction (q * W * q) = kronMat hm_n Qδ 1 * permTensorMat (blockSwap a p) * kronMat hm_n Qδ 1`
-  have hS_swap : signN (n := a + p + p) a p le_rfl * MonoidAlgebra.single (blockSwap a p) (1 : ℂ) =
-      MonoidAlgebra.single (blockSwap a p) (1 : ℂ) *
-        blockLeftAlg hm_n (blockRightAlg ha_m (centralIdempotent (colPart (a + p - a)))) := by
-    have h1 : signN (n := a + p + p) a p le_rfl =
-        blockRightAlg hm_n (centralIdempotent (colPart (a + p + p - (a + p)))) :=
-      signN_eq_blockRightAlg a p
-    rw [h1, centralIdempotent_colPart, centralIdempotent_colPart, map_smul, map_sum, map_smul,
-      map_sum, map_smul, map_sum, Finset.smul_sum, Finset.smul_sum, Finset.sum_mul, Finset.mul_sum]
-    refine Fintype.sum_equiv ePn.permCongr _ _ fun σ => ?_
-    rw [map_smul, blockRightAlg_single, map_smul, blockRightAlg_single, map_smul,
-      blockLeftAlg_single, smul_smul, smul_smul, smul_mul_assoc, mul_smul_comm,
-      MonoidAlgebra.single_mul_single, MonoidAlgebra.single_mul_single, one_mul,
-      Perm.sign_permCongr]
-    have hfac : (a + p - a).factorial = (a + p + p - (a + p)).factorial := by congr 1; omega
-    rw [hfac]
-    congr 2
-    -- `blockPerm hm_n 1 σ * blockSwap a p = blockSwap a p * blockPerm hm_n (blockPerm ha_m 1 (ePn.permCongr σ)) 1`
-    ext i
-    simp only [Perm.mul_apply]
-    by_cases h1 : i.val < a
-    · have hw1 : blockSwap a p i = i := blockSwap_out i (Or.inl h1)
-      have hhe : i = blockEquiv hm_n (Sum.inl (blockEquiv ha_m (Sum.inl ⟨i.val, h1⟩))) :=
-        Fin.ext (by simp [blockEquiv, finSumFinEquiv_apply_left])
-      have hl : blockPerm hm_n 1 σ i = i := by
-        conv_lhs => rw [hhe]
-        simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
-          Sum.map_inl, Perm.one_apply]
-        exact hhe.symm
-      have hr : blockPerm hm_n (blockPerm ha_m 1 (ePn.permCongr σ)) 1 i = i := by
-        conv_lhs => rw [hhe]
-        simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
-          Sum.map_inl, Perm.one_apply]
-        exact hhe.symm
-      rw [hw1, hl, hr, hw1]
-    · by_cases h2 : i.val < a + p
-      · set j : Fin p := ⟨i.val - a, by omega⟩
-        have hwi : blockSwap a p i = ⟨a + p + j.val, by omega⟩ := by
-          have hi_eq' : i = ⟨a + j.val, by omega⟩ := Fin.ext (by simp [j]; omega)
-          exact (congrArg (blockSwap a p) hi_eq').trans (blockSwap_old le_rfl j.val j.2)
-        have hwi_eq : (⟨a + p + j.val, by omega⟩ : Fin (a + p + p)) =
-            blockEquiv hm_n (Sum.inr ⟨j.val, by omega⟩) :=
-          Fin.ext (by simp [blockEquiv, finSumFinEquiv_apply_right])
-        have hi_eq : i = blockEquiv hm_n (Sum.inl (blockEquiv ha_m (Sum.inr ⟨j.val, by omega⟩))) :=
-          Fin.ext (by simp [blockEquiv, finSumFinEquiv_apply_left, finSumFinEquiv_apply_right, j]; omega)
-        have hl : blockPerm hm_n 1 σ (blockSwap a p i) =
-            blockEquiv hm_n (Sum.inr (σ ⟨j.val, by omega⟩)) := by
-          rw [hwi, hwi_eq]; simp [blockPerm, Equiv.permCongr_apply]
-        have hr1 : blockPerm hm_n (blockPerm ha_m 1 (ePn.permCongr σ)) 1 i =
-            ⟨a + (σ ⟨j.val, by omega⟩).val, by omega⟩ := by
-          conv_lhs => rw [hi_eq]
-          simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
-            Sum.map_inl, Sum.map_inr]
-          apply Fin.ext
-          simp [blockEquiv, finSumFinEquiv_apply_left, finSumFinEquiv_apply_right, ePn]
-        rw [hl, hr1, blockSwap_old le_rfl _ (by have := (σ ⟨j.val, by omega⟩).2; omega)]
-        simp [blockEquiv, finSumFinEquiv_apply_right]
-      · set j : Fin p := ⟨i.val - (a + p), by omega⟩
-        have hwi : blockSwap a p i = ⟨a + j.val, by omega⟩ := by
-          have hi_eq' : i = ⟨a + p + j.val, by omega⟩ := Fin.ext (by simp [j]; omega)
-          exact (congrArg (blockSwap a p) hi_eq').trans (blockSwap_new le_rfl j.val j.2)
-        have hwi_eq : (⟨a + j.val, by omega⟩ : Fin (a + p + p)) =
-            blockEquiv hm_n (Sum.inl ⟨a + j.val, by omega⟩) :=
-          Fin.ext (by simp [blockEquiv, finSumFinEquiv_apply_left])
-        have hi_eq : i = blockEquiv hm_n (Sum.inr ⟨j.val, by omega⟩) :=
-          Fin.ext (by simp [blockEquiv, finSumFinEquiv_apply_right, j]; omega)
-        have hl : blockPerm hm_n 1 σ (blockSwap a p i) = blockSwap a p i := by
-          rw [hwi]
-          conv_lhs => rw [hwi_eq]
-          simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
-            Sum.map_inl, Perm.one_apply]
-          exact hwi_eq.symm
-        have hr : blockPerm hm_n (blockPerm ha_m 1 (ePn.permCongr σ)) 1 i = i := by
-          conv_lhs => rw [hi_eq]
-          simp only [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply, Perm.sumCongr_apply,
-            Sum.map_inr, Perm.one_apply]
-          exact hi_eq.symm
-        rw [hl, hr]
-  have hswap_S : MonoidAlgebra.single (blockSwap a p) (1 : ℂ) * signN (n := a + p + p) a p le_rfl =
-      blockLeftAlg hm_n (blockRightAlg ha_m (centralIdempotent (colPart (a + p - a)))) *
-        MonoidAlgebra.single (blockSwap a p) (1 : ℂ) := by
-    have h1 := congrArg (fun x => MonoidAlgebra.single (blockSwap a p) (1 : ℂ) * x *
-        MonoidAlgebra.single (blockSwap a p) (1 : ℂ)) hS_swap
-    simp only [mul_assoc, MonoidAlgebra.single_mul_single, mul_one, blockSwap_mul_self,
-      ← MonoidAlgebra.one_def] at h1
-    simp only [← mul_assoc, MonoidAlgebra.single_mul_single, mul_one, blockSwap_mul_self,
-      ← MonoidAlgebra.one_def, one_mul] at h1
-    simpa [mul_one] using h1
-  -- Rewrite `q * W * q` so both sides carry `Qδ ⊗ 1`
-  have hTA_qWq : tensorAction (d := r) (q * MonoidAlgebra.single (blockSwap a p) (1 : ℂ) * q) =
-      kronMat hm_n Qδ 1 * permTensorMat (blockSwap a p) * kronMat hm_n Qδ 1 := by
-    set L := blockLeftAlg hm_n (E ha_m δ * centralIdempotent β)
-    set Snew := signN (n := a + p + p) a p le_rfl
-    set Sold := blockLeftAlg hm_n (blockRightAlg ha_m (centralIdempotent (colPart (a + p - a))))
-    set W := MonoidAlgebra.single (blockSwap a p) (1 : ℂ)
-    have hLS : L * Snew = Snew * L := by
-      rw [show Snew = blockRightAlg hm_n (centralIdempotent (colPart (a + p + p - (a + p)))) from
-        signN_eq_blockRightAlg a p]
-      have hcomm : ∀ (x : MonoidAlgebra ℂ (Perm (Fin (a + p))))
-          (y : MonoidAlgebra ℂ (Perm (Fin (a + p + p - (a + p))))),
-          blockLeftAlg hm_n x * blockRightAlg hm_n y = blockRightAlg hm_n y * blockLeftAlg hm_n x := by
-        intro x y
-        induction x using MonoidAlgebra.induction_linear with
-        | zero => simp
-        | add x₁ x₂ h₁ h₂ => rw [map_add, add_mul, mul_add, h₁, h₂]
-        | single σ s =>
-          induction y using MonoidAlgebra.induction_linear with
-          | zero => simp
-          | add y₁ y₂ h₁ h₂ => rw [map_add, mul_add, add_mul, h₁, h₂]
-          | single τ t =>
-            rw [blockLeftAlg_single, blockRightAlg_single, MonoidAlgebra.single_mul_single,
-              MonoidAlgebra.single_mul_single]
-            congr 1
-            · change blockHom hm_n (σ, 1) * blockHom hm_n (1, τ) =
-                blockHom hm_n (1, τ) * blockHom hm_n (σ, 1)
-              rw [← map_mul, ← map_mul]; simp
-            · ring
-      exact hcomm _ _
-    have hSnew2 : Snew * Snew = Snew := by
-      rw [show Snew = blockRightAlg hm_n (centralIdempotent (colPart (a + p + p - (a + p)))) from
-        signN_eq_blockRightAlg a p, ← map_mul, centralIdempotent_mul_self]
-    have hSold2 : Sold * Sold = Sold := by
-      rw [← map_mul, ← map_mul, centralIdempotent_mul_self]
-    have hqWq_alg : q * W * q = (L * Sold) * W * (L * Sold) := by
-      calc (L * Snew) * W * (L * Snew)
-          = L * (Snew * W) * (Snew * L) := by
-              conv_rhs => rw [← hLS]
-              simp only [mul_assoc]
-        _ = L * (W * Sold) * (Snew * L) := by rw [hS_swap]
-        _ = L * W * (Sold * Snew) * L := by simp only [mul_assoc]
-        _ = L * (W * Snew) * Sold * L := by
-            have hSS : Sold * Snew = Snew * Sold := by
-              rw [show Snew = blockRightAlg hm_n (centralIdempotent (colPart (a + p + p - (a + p)))) from
-                signN_eq_blockRightAlg a p]
-              have hcomm : ∀ (x : MonoidAlgebra ℂ (Perm (Fin (a + p))))
-                  (y : MonoidAlgebra ℂ (Perm (Fin (a + p + p - (a + p))))),
-                  blockLeftAlg hm_n x * blockRightAlg hm_n y =
-                    blockRightAlg hm_n y * blockLeftAlg hm_n x := by
-                intro x y
-                induction x using MonoidAlgebra.induction_linear with
-                | zero => simp
-                | add x₁ x₂ h₁ h₂ => rw [map_add, add_mul, mul_add, h₁, h₂]
-                | single σ s =>
-                  induction y using MonoidAlgebra.induction_linear with
-                  | zero => simp
-                  | add y₁ y₂ h₁ h₂ => rw [map_add, mul_add, add_mul, h₁, h₂]
-                  | single τ t =>
-                    rw [blockLeftAlg_single, blockRightAlg_single, MonoidAlgebra.single_mul_single,
-                      MonoidAlgebra.single_mul_single]
-                    congr 1
-                    · change blockHom hm_n (σ, 1) * blockHom hm_n (1, τ) =
-                        blockHom hm_n (1, τ) * blockHom hm_n (σ, 1)
-                      rw [← map_mul, ← map_mul]; simp
-                    · ring
-              exact hcomm _ _
-            rw [hSS]; simp only [mul_assoc]
-        _ = L * (Sold * W) * Sold * L := by rw [hswap_S]
-        _ = (L * Sold) * W * (L * Sold) := by
-            have hLSold : Sold * L = L * Sold := by
-              rw [← map_mul, ← map_mul]
-              congr 1
-              have hcomm : ∀ (x : MonoidAlgebra ℂ (Perm (Fin a)))
-                  (y : MonoidAlgebra ℂ (Perm (Fin (a + p - a)))),
-                  blockLeftAlg ha_m x * blockRightAlg ha_m y =
-                    blockRightAlg ha_m y * blockLeftAlg ha_m x := by
-                intro x y
-                induction x using MonoidAlgebra.induction_linear with
-                | zero => simp
-                | add x₁ x₂ h₁ h₂ => rw [map_add, add_mul, mul_add, h₁, h₂]
-                | single σ s =>
-                  induction y using MonoidAlgebra.induction_linear with
-                  | zero => simp
-                  | add y₁ y₂ h₁ h₂ => rw [map_add, mul_add, add_mul, h₁, h₂]
-                  | single τ t =>
-                    rw [blockLeftAlg_single, blockRightAlg_single, MonoidAlgebra.single_mul_single,
-                      MonoidAlgebra.single_mul_single]
-                    congr 1
-                    · change blockHom ha_m (σ, 1) * blockHom ha_m (1, τ) =
-                        blockHom ha_m (1, τ) * blockHom ha_m (σ, 1)
-                      rw [← map_mul, ← map_mul]; simp
-                    · ring
-              calc blockRightAlg ha_m (centralIdempotent (colPart (a + p - a))) *
-                    (E ha_m δ * centralIdempotent β)
-                  = (blockRightAlg ha_m (centralIdempotent (colPart (a + p - a))) *
-                      blockLeftAlg ha_m (centralIdempotent δ)) * centralIdempotent β := by
-                    rw [E, mul_assoc]
-                _ = (E ha_m δ * blockRightAlg ha_m (centralIdempotent (colPart (a + p - a)))) *
-                      centralIdempotent β := by rw [← hcomm, E]
-                _ = (E ha_m δ * centralIdempotent β) *
-                      blockRightAlg ha_m (centralIdempotent (colPart (a + p - a))) := by
-                    rw [mul_assoc, centralIdempotent_mul_comm β, ← mul_assoc]
-            simp only [mul_assoc]
-            rw [hLSold]
-    rw [hqWq_alg, map_mul, map_mul, tensorAction_single, one_smul]
-    have hLSold_TA : tensorAction (d := r) (L * Sold) = kronMat hm_n Qδ 1 := by
-      have h1 : L * Sold = blockLeftAlg hm_n (centralIdempotent β *
-          (blockLeftAlg ha_m (centralIdempotent δ) *
-            blockRightAlg ha_m (centralIdempotent (colPart (a + p - a))))) *
-          blockRightAlg hm_n 1 := by
-        rw [map_one, mul_one, ← map_mul]
-        congr 1
-        rw [E, centralIdempotent_mul_comm β, mul_assoc]
-      rw [h1, tensorAction_blockLeft_mul_blockRight hm_n, map_one, map_mul,
-        tensorAction_blockLeft_mul_blockRight ha_m]
-      rfl
-    rw [hLSold_TA]
+  have hTA_qWq := tensorAction_swap_projector (r := r) β δ
   rw [hTA_qWq]
   -- Explicit entrywise computation of `partialTrans hm_n ((Qδ ⊗ 1) * W * (Qδ ⊗ 1)) = Mδᴴ * Mδ`
   have hW_entry : ∀ (f g : Fin (a + p + p) → Fin r),
@@ -4057,7 +4203,7 @@ private theorem partialTrans_tensorAction_cSwap {a p r : ℕ} (β : Nat.Partitio
         simp only [splitFun, Function.comp_apply]
         by_cases hk : k.val < a
         · have hk1 : (blockEquiv hm_n (Sum.inl k)).val < a := by
-            simp [blockEquiv, finSumFinEquiv_apply_left]; exact hk
+            simpa [blockEquiv, finSumFinEquiv_apply_left] using hk
           rw [blockSwap_out _ (Or.inl hk1)]
           simp only [joinFun, Equiv.symm_apply_apply, Sum.elim_inl]
           have hk2 : k = blockEquiv ha_m (Sum.inl ⟨k.val, hk⟩) :=
@@ -4182,7 +4328,8 @@ private noncomputable def hodgeJ (a p r : ℕ) (hpr : p ≤ r) :
 private theorem hodgeJ_mul_conjTranspose (a p r : ℕ) (hpr : p ≤ r) :
     hodgeJ a p r hpr * (hodgeJ a p r hpr)ᴴ =
       ((p.factorial * (r - p).factorial : ℕ) : ℂ) •
-        kronMat (Nat.add_le_add_left hpr a) 1 (centralProj (d := r) (colPart (a + r - (a + p)))) := by
+        kronMat (Nat.add_le_add_left hpr a) 1 (centralProj (d := r) (colPart (a + r - (a +
+          p)))) := by
   rw [hodgeJ, kronRect_conjTranspose, kronRect_mul_kronRect, hodgeAdj_mul_conjTranspose,
     kronRect_self, kronMat_smul_right]
 
@@ -4210,11 +4357,13 @@ private theorem tensorMat_mul_hodgeJ (a p r : ℕ) (hpr : p ≤ r)
   have hsmul : kronRect hm_N hm_n
       ((U : Matrix (Fin r) (Fin r) ℂ).det •
         (hodgeAdj a p r hpr *
-          tensorMat (fun _ : Fin (a + p + p - (a + p)) => (U : Matrix (Fin r) (Fin r) ℂ).map star))) =
+          tensorMat (fun _ : Fin (a + p + p - (a + p)) => (U : Matrix (Fin r)
+            (Fin r) ℂ).map star))) =
       (U : Matrix (Fin r) (Fin r) ℂ).det •
         kronRect hm_N hm_n
           (hodgeAdj a p r hpr *
-            tensorMat (fun _ : Fin (a + p + p - (a + p)) => (U : Matrix (Fin r) (Fin r) ℂ).map star)) := by
+            tensorMat (fun _ : Fin (a + p + p - (a + p)) => (U : Matrix (Fin r)
+              (Fin r) ℂ).map star)) := by
     ext f g; simp [kronRect]
   rw [hsmul, Matrix.smul_mul]
   congr 1
@@ -4247,7 +4396,8 @@ private theorem hodgeJ_conjTranspose_mul_tensorMat (a p r : ℕ) (hpr : p ≤ r)
           (hodgeAdj a p r hpr)ᴴ)) =
       (U : Matrix (Fin r) (Fin r) ℂ).det •
         kronRect hm_n hm_N
-          (tensorMat (fun _ : Fin (a + p + p - (a + p)) => (U : Matrix (Fin r) (Fin r) ℂ).map star) *
+          (tensorMat (fun _ : Fin (a + p + p - (a + p)) => (U : Matrix (Fin r)
+            (Fin r) ℂ).map star) *
             (hodgeAdj a p r hpr)ᴴ) := by
     ext f g; simp [kronRect]
   rw [hsmul, Matrix.mul_smul]
@@ -4268,10 +4418,12 @@ private theorem hodgeJ_conj_U (a p r : ℕ) (hpr : p ≤ r)
     (U : Matrix.unitaryGroup (Fin r) ℂ)
     (hXU : kronMat (Nat.le_add_right (a + p) p)
         (tensorMat (fun _ : Fin (a + p) => (U : Matrix (Fin r) (Fin r) ℂ)))
-        (tensorMat (fun _ : Fin (a + p + p - (a + p)) => (U : Matrix (Fin r) (Fin r) ℂ).map star)) * X =
+        (tensorMat (fun _ : Fin (a + p + p - (a + p)) => (U : Matrix (Fin r)
+          (Fin r) ℂ).map star)) * X =
       X * kronMat (Nat.le_add_right (a + p) p)
         (tensorMat (fun _ : Fin (a + p) => (U : Matrix (Fin r) (Fin r) ℂ)))
-        (tensorMat (fun _ : Fin (a + p + p - (a + p)) => (U : Matrix (Fin r) (Fin r) ℂ).map star))) :
+        (tensorMat (fun _ : Fin (a + p + p - (a + p)) => (U : Matrix (Fin r)
+          (Fin r) ℂ).map star))) :
     tensorMat (fun _ : Fin (a + r) => (U : Matrix (Fin r) (Fin r) ℂ)) *
         (hodgeJ a p r hpr * X * (hodgeJ a p r hpr)ᴴ) =
       (hodgeJ a p r hpr * X * (hodgeJ a p r hpr)ᴴ) *
@@ -4329,7 +4481,8 @@ private theorem hodgeJ_conj_S (a p r : ℕ) (hpr : p ≤ r)
     rw [hinv1, hinv2] at h1
     exact h1
   calc permTensorMat (d := r) (blockPerm hm_N σ τ) * (J * X * Jᴴ)
-      = (permTensorMat (d := r) (blockPerm hm_N σ τ) * J) * X * Jᴴ := by simp only [Matrix.mul_assoc]
+      = (permTensorMat (d := r) (blockPerm hm_N σ τ) * J) * X * Jᴴ :=
+        by simp only [Matrix.mul_assoc]
     _ = ((Perm.sign τ : ℤ) : ℂ) • (J * (permTensorMat (d := r) (blockPerm hm_n σ 1) * X) * Jᴴ) := by
         rw [hL σ τ]; simp only [Matrix.smul_mul, Matrix.mul_assoc]
     _ = ((Perm.sign τ : ℤ) : ℂ) • (J * (X * permTensorMat (d := r) (blockPerm hm_n σ 1)) * Jᴴ) := by
@@ -4358,7 +4511,8 @@ private noncomputable def purePeelingPγ {a p r : ℕ} (hpr : p ≤ r) (β : Nat
 private theorem purePeelingBN_alg {a p r : ℕ} (hpr : p ≤ r) (β : Nat.Partition (a + p)) :
     purePeelingBN hpr β = tensorAction (d := r)
       (blockLeftAlg (Nat.add_le_add_left hpr a) (centralIdempotent β) *
-        blockRightAlg (Nat.add_le_add_left hpr a) (centralIdempotent (colPart (a + r - (a + p))))) :=
+        blockRightAlg (Nat.add_le_add_left hpr a) (centralIdempotent (colPart (a + r - (a +
+          p))))) :=
   (tensorAction_blockLeft_mul_blockRight (Nat.add_le_add_left hpr a) _ _).symm
 
 private theorem purePeelingBn_alg {a p : ℕ} (r : ℕ) (β : Nat.Partition (a + p)) :
@@ -4370,7 +4524,8 @@ private theorem purePeelingBn_alg {a p : ℕ} (r : ℕ) (β : Nat.Partition (a +
 
 private theorem purePeelingBN_comm_centralProj {a p r : ℕ} (hpr : p ≤ r)
     (β : Nat.Partition (a + p)) (γ : Nat.Partition (a + r)) :
-    purePeelingBN hpr β * centralProj (d := r) γ = centralProj (d := r) γ * purePeelingBN hpr β := by
+    purePeelingBN hpr β * centralProj (d := r) γ = centralProj (d := r) γ *
+      purePeelingBN hpr β := by
   rw [purePeelingBN_alg, centralProj, ← map_mul, ← map_mul, centralIdempotent_mul_comm]
 
 private theorem purePeelingBN_isHermitian {a p r : ℕ} (hpr : p ≤ r) (β : Nat.Partition (a + p)) :
@@ -4394,8 +4549,10 @@ private theorem purePeelingPγ_mul_self {a p r : ℕ} (hpr : p ≤ r) (β : Nat.
 
 private theorem purePeelingPγ_isHermitian {a p r : ℕ} (hpr : p ≤ r) (β : Nat.Partition (a + p))
     (γ : Nat.Partition (a + r)) : (purePeelingPγ hpr β γ).IsHermitian := by
-  change (purePeelingBN hpr β * centralProj (d := r) γ)ᴴ = purePeelingBN hpr β * centralProj (d := r) γ
-  rw [Matrix.conjTranspose_mul, (centralProj_isHermitian γ).eq, (purePeelingBN_isHermitian hpr β).eq,
+  change (purePeelingBN hpr β * centralProj (d := r) γ)ᴴ = purePeelingBN hpr β *
+    centralProj (d := r) γ
+  rw [Matrix.conjTranspose_mul, (centralProj_isHermitian γ).eq,
+    (purePeelingBN_isHermitian hpr β).eq,
     purePeelingBN_comm_centralProj]
 
 private theorem purePeelingPγ_posSemidef {a p r : ℕ} (hpr : p ≤ r) (β : Nat.Partition (a + p))
@@ -4421,7 +4578,8 @@ private theorem purePeelingBN_mul_hodgeJ {a p r : ℕ} (hpr : p ≤ r) (β : Nat
     rw [centralProj_eq_sum, Matrix.sum_mul]
     have ht : ∀ τ : Perm (Fin (a + r - (a + p))),
         (spechtChar (colPart (a + r - (a + p))) 1 / ((a + r - (a + p)).factorial : ℂ) *
-          spechtChar (colPart (a + r - (a + p))) τ) • permTensorMat (d := r) τ * hodgeAdj a p r hpr =
+          spechtChar (colPart (a + r - (a + p))) τ) • permTensorMat (d := r) τ *
+            hodgeAdj a p r hpr =
         (((a + r - (a + p)).factorial : ℂ)⁻¹) • hodgeAdj a p r hpr := fun τ => by
       rw [Matrix.smul_mul,
         show permTensorMat (d := r) τ * hodgeAdj a p r hpr =
@@ -4481,7 +4639,8 @@ private theorem eq_deltaPlus_of_lrCoeff_ne_zero {a r : ℕ} {δ : Nat.Partition 
   have hgood : (YoungDiagram.ofPartition δ).cells ⊆ (YoungDiagram.ofPartition γ).cells ∧
       NoHoriz ((YoungDiagram.ofPartition γ).cells \ (YoungDiagram.ofPartition δ).cells) := by
     by_contra hn; exact hlr (ite_eq_right hn)
-  have hrow_bounds : ∀ i < r, (YoungDiagram.ofPartition δ).rowLen i ≤ (YoungDiagram.ofPartition γ).rowLen i ∧
+  have hrow_bounds : ∀ i < r, (YoungDiagram.ofPartition δ).rowLen i ≤
+    (YoungDiagram.ofPartition γ).rowLen i ∧
       (YoungDiagram.ofPartition γ).rowLen i ≤ (YoungDiagram.ofPartition δ).rowLen i + 1 := by
     intro i _
     constructor
@@ -4547,13 +4706,15 @@ private theorem exists_deltaPlus_of_lrCoeff_beta_ne_zero {a p r : ℕ} (hp : 1 �
   have hgood : (YoungDiagram.ofPartition β).cells ⊆ (YoungDiagram.ofPartition γ).cells ∧
       NoHoriz ((YoungDiagram.ofPartition γ).cells \ (YoungDiagram.ofPartition β).cells) := by
     by_contra hn; exact hlr (ite_eq_right hn)
-  have hγ_ge_β : ∀ i, (YoungDiagram.ofPartition β).rowLen i ≤ (YoungDiagram.ofPartition γ).rowLen i := by
+  have hγ_ge_β : ∀ i, (YoungDiagram.ofPartition β).rowLen i ≤
+    (YoungDiagram.ofPartition γ).rowLen i := by
     intro i; by_contra hlt
     have hmem : (i, (YoungDiagram.ofPartition γ).rowLen i) ∈ (YoungDiagram.ofPartition β).cells :=
       (YoungDiagram.mem_cells _).2 (YoungDiagram.mem_iff_lt_rowLen.2 (by omega))
     have := YoungDiagram.mem_iff_lt_rowLen.1 ((YoungDiagram.mem_cells _).1 (hgood.1 hmem))
     omega
-  have hγ_le_β1 : ∀ i, (YoungDiagram.ofPartition γ).rowLen i ≤ (YoungDiagram.ofPartition β).rowLen i + 1 := by
+  have hγ_le_β1 : ∀ i, (YoungDiagram.ofPartition γ).rowLen i ≤
+    (YoungDiagram.ofPartition β).rowLen i + 1 := by
     intro i; by_contra hlt
     have h1 : (i, (YoungDiagram.ofPartition β).rowLen i) ∈
         (YoungDiagram.ofPartition γ).cells \ (YoungDiagram.ofPartition β).cells := by
@@ -4608,7 +4769,8 @@ private theorem deltaPlus_legal_injective {a p r : ℕ} {β : Nat.Partition (a +
   apply Subtype.ext
   apply ofPartition_injective
   ext ⟨i, j⟩
-  have hrow : (YoungDiagram.ofPartition (deltaPlus d₁.1 (isLegalRem_colLen hβ_colLen d₁.2))).rowLen i =
+  have hrow : (YoungDiagram.ofPartition (deltaPlus d₁.1 (isLegalRem_colLen hβ_colLen
+    d₁.2))).rowLen i =
       (YoungDiagram.ofPartition (deltaPlus d₂.1 (isLegalRem_colLen hβ_colLen d₂.2))).rowLen i := by
     dsimp only at h; rw [h]
   rw [deltaPlus_ofPartition, deltaPlus_ofPartition, rowLen_addColR, rowLen_addColR] at hrow
@@ -4640,7 +4802,8 @@ private theorem purePeelingPγ_eq_zero_of_not_deltaPlus {a p r : ℕ} (hp : 1 �
   by_cases hγcol : (YoungDiagram.ofPartition γ).colLen 0 ≤ r
   · have hlr0 : lrCoeff (Nat.add_le_add_left hpr a) γ β (colPart (a + r - (a + p))) = 0 := by
       by_contra hne
-      obtain ⟨d, hd⟩ := exists_deltaPlus_of_lrCoeff_beta_ne_zero hp hpr hβ_colLen hβ_ge_p γ hγcol hne
+      obtain ⟨d, hd⟩ := exists_deltaPlus_of_lrCoeff_beta_ne_zero hp hpr hβ_colLen hβ_ge_p γ hγcol
+        hne
       exact hnot d hd
     rw [hlr0, mul_zero]
   · rw [schurPoly_zero_of_lt_colLen (by omega)]; simp
@@ -4649,7 +4812,8 @@ private theorem purePeelingPγ_trace_pos {a p r : ℕ} (hpr : p ≤ r)
     {β : Nat.Partition (a + p)} (hβ_colLen : (YoungDiagram.ofPartition β).colLen 0 ≤ r)
     (d : {δ : Nat.Partition a // IsLegalRem β δ}) :
     0 < (Matrix.trace (purePeelingPγ hpr β (deltaPlus d.1 (isLegalRem_colLen hβ_colLen d.2)))).re ∧
-      (Matrix.trace (purePeelingPγ hpr β (deltaPlus d.1 (isLegalRem_colLen hβ_colLen d.2)))).im = 0 := by
+      (Matrix.trace (purePeelingPγ hpr β (deltaPlus d.1 (isLegalRem_colLen hβ_colLen d.2)))).im =
+        0 := by
   rw [purePeelingPγ_trace, lrCoeff_deltaPlus_beta hpr hβ_colLen d.2, mul_one, spechtChar_one_real]
   have hs_pos : 0 < schurPoly
       (YoungDiagram.ofPartition (deltaPlus d.1 (isLegalRem_colLen hβ_colLen d.2)))
@@ -4660,7 +4824,8 @@ private theorem purePeelingPγ_trace_pos {a p r : ℕ} (hpr : p ≤ r)
     rw [heq, h1]
     exact Nat.cast_pos.2 (Fintype.card_pos_iff.2
       ⟨ssytBounded.highestWeight (by rw [deltaPlus_ofPartition, colLen_addColR])⟩)
-  have hf_pos : (0 : ℝ) < Module.finrank ℂ (spechtSpace β) := Nat.cast_pos.2 (finrank_spechtSpace_pos β)
+  have hf_pos : (0 : ℝ) < Module.finrank ℂ (spechtSpace β) :=
+    Nat.cast_pos.2 (finrank_spechtSpace_pos β)
   rw [← Complex.ofReal_mul]
   exact ⟨by simpa using mul_pos hs_pos hf_pos, Complex.ofReal_im _⟩
 
@@ -4763,7 +4928,8 @@ private theorem tau_cSwapAvgOp {a p r : ℕ} (hp : 1 ≤ p) (hpr : p ≤ r)
             (SQ (a + p) p le_rfl * SQ (a + p) p le_rfl) := by simp only [Matrix.mul_assoc]
       _ = Qmat := by rw [hP2, SQ_mul_SQ]
   have htr_cSwap : Matrix.trace (repA (a + p + p) (YoungDiagram.ofPartition ν) (cSwapOp β d.1)) =
-      ((Matrix.trace (Qmat * rep (a + p + p) (YoungDiagram.ofPartition ν) (blockSwap a p)) : ℚ) : ℂ) := by
+      ((Matrix.trace (Qmat * rep (a + p + p) (YoungDiagram.ofPartition ν)
+        (blockSwap a p)) : ℚ) : ℂ) := by
     dsimp only [cSwapOp]
     rw [map_mul, map_mul, hrep_q, repA_single, one_smul]
     rw [show (Qmat.map (algebraMap ℚ ℂ) * (rep (a + p + p) _ (blockSwap a p)).map (algebraMap ℚ ℂ) *
@@ -4791,7 +4957,8 @@ private theorem tau_cSwapAvgOp {a p r : ℕ} (hp : 1 ≤ p) (hpr : p ≤ r)
       by_cases hv : Valid (YoungDiagram.ofPartition lam) r 0 (YoungDiagram.ofPartition ν)
       · rw [TJSZ_eval ⟨YoungDiagram.ofPartition lam, r, p, hcol, hlast, hpr, hp,
             YoungDiagram.card_ofPartition lam⟩ hZd hc0 ν hv]
-        obtain ⟨hLNn, hLNm, hLNl⟩ := LNj_props hcol hlast (by omega : 0 < p) (YoungDiagram.ofPartition ν)
+        obtain ⟨hLNn, hLNm, hLNl⟩ := LNj_props hcol hlast (by omega : 0 < p)
+          (YoungDiagram.ofPartition ν)
         exact col_trace_anyR (n := a + p + p) rfl ν d.1 β R d.2.1 (by rw [hβ_diag]; exact hv.1)
           (cmList Z) (LNj (YoungDiagram.ofPartition lam) r 0 (YoungDiagram.ofPartition ν))
           (nodup_cmList _) (fun x => mem_cmList) (legal_of_keyLt (pairwise_cmList _))
@@ -4799,7 +4966,8 @@ private theorem tau_cSwapAvgOp {a p r : ℕ} (hp : 1 ≤ p) (hpr : p ≤ r)
       · rw [TJSZ_zero ⟨YoungDiagram.ofPartition lam, r, p, hcol, hlast, hpr, hp,
             YoungDiagram.card_ofPartition lam⟩ hZd ν hv]
         refine col_trace_zero le_rfl β rfl (prefInv_dRQ R) fun c _ hs => ?_
-        have hsub : (stageD (YoungDiagram.ofPartition lam) r 0).cells ⊆ (YoungDiagram.ofPartition ν).cells := by
+        have hsub : (stageD (YoungDiagram.ofPartition lam) r 0).cells ⊆
+          (YoungDiagram.ofPartition ν).cells := by
           intro x hx
           rw [← hβ_diag, sh_cells hm_n hs, mem_prefixDiagram_iff] at hx
           obtain ⟨i, -, rfl⟩ := hx
@@ -4816,13 +4984,15 @@ private theorem tau_cSwapAvgOp {a p r : ℕ} (hp : 1 ≤ p) (hpr : p ≤ r)
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   rw [hsum_R, Rat.cast_mul, Rat.cast_natCast, card_SYT_eq_finrank, spechtChar_one_eq_finrank']
 
-private noncomputable def cSwapQδ {a p : ℕ} (r : ℕ) (β : Nat.Partition (a + p)) (δ : Nat.Partition a) :
+private noncomputable def cSwapQδ {a p : ℕ} (r : ℕ) (β : Nat.Partition (a +
+    p)) (δ : Nat.Partition a) :
     Matrix (Fin (a + p) → Fin r) (Fin (a + p) → Fin r) ℂ :=
   centralProj (d := r) β *
     kronMat (Nat.le_add_right a p) (centralProj (d := r) δ)
       (centralProj (d := r) (colPart (a + p - a)))
 
-private noncomputable def cSwapMδ {a p : ℕ} (r : ℕ) (β : Nat.Partition (a + p)) (δ : Nat.Partition a) :
+private noncomputable def cSwapMδ {a p : ℕ} (r : ℕ) (β : Nat.Partition (a +
+    p)) (δ : Nat.Partition a) :
     Matrix (Fin a → Fin r) (Fin (a + p + p) → Fin r) ℂ :=
   fun x₁ f =>
     cSwapQδ r β δ
@@ -4852,7 +5022,8 @@ private theorem cSwapMδ_mul_unitary {a p r : ℕ} (β : Nat.Partition (a + p)) 
     rw [hQ_alg]; exact tensorAction_mul_tensorMat _ MU
   ext x₁ f
   change ∑ g : Fin (a + p + p) → Fin r,
-      cSwapMδ r β δ x₁ g * kronMat hm_n (tensorMat (fun _ => MU)) (tensorMat (fun _ => MU.map star)) g f =
+      cSwapMδ r β δ x₁ g * kronMat hm_n (tensorMat (fun _ => MU)) (tensorMat
+        (fun _ => MU.map star)) g f =
     ∑ y₁ : Fin a → Fin r, tensorMat (fun _ => MU) x₁ y₁ * cSwapMδ r β δ y₁ f
   rw [← Fintype.sum_equiv (splitEquiv hm_n).symm _ _ fun pair => by
     simp only [splitEquiv, Equiv.coe_fn_symm_mk]; rfl]
@@ -4878,7 +5049,8 @@ private theorem cSwapMδ_mul_unitary {a p r : ℕ} (β : Nat.Partition (a + p)) 
           (tensorMat (fun _ => MU) g₁ (splitFun hm_n f).1 *
             tensorMat (fun _ => MU.map star) g₂ (splitFun hm_n f).2) =
         (∑ g₁ : Fin (a + p) → Fin r,
-          Qδ (joinFun ha_m x₁ (g₂ ∘ ePn.symm)) g₁ * tensorMat (fun _ => MU) g₁ (splitFun hm_n f).1) *
+          Qδ (joinFun ha_m x₁ (g₂ ∘ ePn.symm)) g₁ * tensorMat (fun _ => MU) g₁
+            (splitFun hm_n f).1) *
           tensorMat (fun _ => MU.map star) g₂ (splitFun hm_n f).2 := by
       rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun g₁ _ => by ring
     rw [h2, h1, ← kronMat_tensorMat ha_m MU]
@@ -4967,23 +5139,27 @@ private theorem cSwapMδ_mul_hodgeJ_conjTranspose_kill {a p r : ℕ} (hpr : p �
       have hcomm : centralProj (d := r) β * kronMat ha_m (centralProj (d := r) d.1) 1 =
           kronMat ha_m (centralProj (d := r) d.1) 1 * centralProj (d := r) β := by
         rw [show kronMat ha_m (centralProj (d := r) d.1) 1 =
-            tensorAction (d := r) (blockLeftAlg ha_m (centralIdempotent d.1) * blockRightAlg ha_m 1) by
+            tensorAction (d := r) (blockLeftAlg ha_m (centralIdempotent d.1) *
+              blockRightAlg ha_m 1) by
           rw [tensorAction_blockLeft_mul_blockRight ha_m, map_one]; rfl,
           centralProj, ← map_mul, ← map_mul, centralIdempotent_mul_comm]
       calc kronMat ha_m (centralProj (d := r) d.1) 1 * cSwapQδ r β d.1
           = centralProj (d := r) β * (kronMat ha_m (centralProj (d := r) d.1) 1 *
-            kronMat ha_m (centralProj (d := r) d.1) (centralProj (d := r) (colPart (a + p - a)))) := by
+            kronMat ha_m (centralProj (d := r) d.1) (centralProj (d := r) (colPart (a +
+              p - a)))) := by
             dsimp only [cSwapQδ]; rw [← Matrix.mul_assoc, ← hcomm, Matrix.mul_assoc]
         _ = cSwapQδ r β d.1 := by
             dsimp only [cSwapQδ]; rw [kronMat_mul, centralProj_mul_self, Matrix.one_mul]
     ext x₁ f
-    have h1 := congrFun (congrFun hZ_Q (joinFun ha_m x₁ ((splitFun hm_n f).2 ∘ ePn.symm))) (splitFun hm_n f).1
+    have h1 := congrFun (congrFun hZ_Q (joinFun ha_m x₁ ((splitFun hm_n f).2 ∘ ePn.symm)))
+      (splitFun hm_n f).1
     change ∑ y₁ : Fin a → Fin r, centralProj (d := r) d.1 x₁ y₁ * Mδ y₁ f =
       cSwapQδ r β d.1 (joinFun ha_m x₁ ((splitFun hm_n f).2 ∘ ePn.symm)) (splitFun hm_n f).1
     rw [← h1]
     change ∑ y₁ : Fin a → Fin r, centralProj (d := r) d.1 x₁ y₁ * Mδ y₁ f =
       ∑ y : Fin (a + p) → Fin r,
-        kronMat ha_m (centralProj (d := r) d.1) 1 (joinFun ha_m x₁ ((splitFun hm_n f).2 ∘ ePn.symm)) y *
+        kronMat ha_m (centralProj (d := r) d.1) 1 (joinFun ha_m x₁
+          ((splitFun hm_n f).2 ∘ ePn.symm)) y *
           cSwapQδ r β d.1 y (splitFun hm_n f).1
     rw [← Fintype.sum_equiv (splitEquiv ha_m).symm _ _ fun pair => by
       simp only [splitEquiv, Equiv.coe_fn_symm_mk]; rfl]
@@ -5020,13 +5196,17 @@ private theorem cSwapMδ_mul_hodgeJ_conjTranspose_kill {a p r : ℕ} (hpr : p �
         MU.det • (detMat a r * tensorMat (fun _ : Fin a => MU)) :=
       tensorMat_mul_detMat a r U
     calc tensorMat (fun _ : Fin (a + r) => MU) * (detMat a r * (Mδ * Jᴴ) * centralProj (d := r) γ)
-        = (tensorMat (fun _ : Fin (a + r) => MU) * detMat a r) * (Mδ * Jᴴ) * centralProj (d := r) γ := by
+        = (tensorMat (fun _ : Fin (a + r) => MU) * detMat a r) * (Mδ * Jᴴ) * centralProj (d :=
+          r) γ := by
           simp only [Matrix.mul_assoc]
-      _ = detMat a r * (MU.det • (tensorMat (fun _ : Fin a => MU) * (Mδ * Jᴴ))) * centralProj (d := r) γ := by
+      _ = detMat a r * (MU.det • (tensorMat (fun _ : Fin a => MU) * (Mδ * Jᴴ))) *
+        centralProj (d := r) γ := by
           rw [hdetU]; simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_assoc]
-      _ = detMat a r * (Mδ * Jᴴ) * (tensorMat (fun _ : Fin (a + r) => MU) * centralProj (d := r) γ) := by
+      _ = detMat a r * (Mδ * Jᴴ) * (tensorMat (fun _ : Fin (a + r) => MU) * centralProj (d :=
+        r) γ) := by
           rw [← hMhat_U]; simp only [Matrix.mul_assoc]
-      _ = detMat a r * (Mδ * Jᴴ) * centralProj (d := r) γ * tensorMat (fun _ : Fin (a + r) => MU) := by
+      _ = detMat a r * (Mδ * Jᴴ) * centralProj (d := r) γ * tensorMat (fun _ : Fin (a +
+        r) => MU) := by
           rw [← hZU]; simp only [Matrix.mul_assoc]
   have hF_L : centralProj (d := r) γd * F = F := by
     have hdet_Z : detMat a r * centralProj (d := r) d.1 =
@@ -5063,7 +5243,8 @@ private theorem cSwapMδ_mul_hodgeJ_conjTranspose_kill {a p r : ℕ} (hpr : p �
             rw [← Matrix.mul_assoc, kronMat_mul, Matrix.mul_one, Matrix.one_mul]
     have hZ_kill_other : ∀ η : Nat.Partition (a + r), η ≠ γd →
         centralProj (d := r) η *
-          kronMat ha_N (centralProj (d := r) d.1) (centralProj (d := r) (colPart (a + r - a))) = 0 := by
+          kronMat ha_N (centralProj (d := r) d.1) (centralProj (d := r) (colPart (a + r - a))) =
+            0 := by
       intro η hηne
       set K := kronMat ha_N (centralProj (d := r) d.1) (centralProj (d := r) (colPart (a + r - a)))
       have hK_alg : K = tensorAction (d := r) (blockLeftAlg ha_N (centralIdempotent d.1) *
@@ -5110,8 +5291,279 @@ private theorem cSwapMδ_mul_hodgeJ_conjTranspose_kill {a p r : ℕ} (hpr : p �
     simp only [F, Matrix.mul_assoc, centralProj_mul_self]
   have hF0 : F = 0 := eq_zero_of_comm_unitary_centralProj_ne hγne.symm F hF_comm hF_L hF_R
   have hmul : (detMat a r)ᴴ * F = 0 := by rw [hF0, Matrix.mul_zero]
-  simp only [F, ← Matrix.mul_assoc, detMat_conjTranspose_mul, Matrix.smul_mul, Matrix.one_mul] at hmul
+  simp only [F, ← Matrix.mul_assoc, detMat_conjTranspose_mul, Matrix.smul_mul,
+    Matrix.one_mul] at hmul
   exact (smul_eq_zero.1 hmul).resolve_left (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero r))
+
+private theorem partialTrans_cSwapAvgOp_eq {a p : ℕ} (r : ℕ)
+    (β : Nat.Partition (a + p)) (δ : Nat.Partition a) :
+    let hm_n : a + p ≤ a + p + p := Nat.le_add_right (a + p) p
+    let Mδ := cSwapMδ r β δ
+    partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β δ)) =
+      (((a + p).factorial : ℂ)⁻¹) •
+        ∑ σ : Perm (Fin (a + p)),
+          permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
+            permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1) := by
+  intro hm_n Mδ
+  have hPT_cSwap : partialTrans hm_n (tensorAction (d := r) (cSwapOp β δ)) = Mδᴴ * Mδ :=
+    partialTrans_tensorAction_cSwap β δ
+  simp only [cSwapAvgOp, map_smul, map_sum, partialTrans_smul, partialTrans_sum]
+  congr 1
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [map_mul, map_mul, tensorAction_single, tensorAction_single, one_smul, one_smul,
+    ← kronMat_permTensorMat hm_n σ 1, ← kronMat_permTensorMat hm_n σ⁻¹ 1, permTensorMat_one,
+    partialTrans_conj_left, hPT_cSwap]
+
+private theorem purePeeling_Rhat_commutes_unitary {a p r : ℕ} (hpr : p ≤ r)
+    (β : Nat.Partition (a + p)) (δ : Nat.Partition a) :
+    let hm_n : a + p ≤ a + p + p := Nat.le_add_right (a + p) p
+    let J := hodgeJ a p r hpr
+    let Rhat := J * partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β δ)) * Jᴴ
+    ∀ U : Matrix.unitaryGroup (Fin r) ℂ,
+      tensorMat (fun _ : Fin (a + r) => (U : Matrix (Fin r) (Fin r) ℂ)) * Rhat =
+        Rhat * tensorMat (fun _ : Fin (a + r) => (U : Matrix (Fin r) (Fin r) ℂ)) := by
+  intro hm_n J Rhat
+  let Mδ := cSwapMδ r β δ
+  have hPT_avg := partialTrans_cSwapAvgOp_eq r β δ
+  intro U
+  refine hodgeJ_conj_U a p r hpr _ U ?_
+  set MU : Matrix (Fin r) (Fin r) ℂ := (U : Matrix (Fin r) (Fin r) ℂ)
+  set KU := kronMat hm_n (tensorMat (fun _ : Fin (a + p) => MU))
+    (tensorMat (fun _ : Fin (a + p + p - (a + p)) => MU.map star))
+  have hKU_conj : KU * (Mδᴴ * Mδ) = (Mδᴴ * Mδ) * KU := by
+    have hM_star : (tensorMat (fun _ : Fin a => MU))ᴴ * Mδ = Mδ * KUᴴ := by
+      have h1 := cSwapMδ_mul_unitary β δ U⁻¹
+      have hU1 : ((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ) = MUᴴ := by
+        change star MU = MUᴴ; exact Matrix.star_eq_conjTranspose MU
+      have hU2 : (((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ).map star) =
+          (MU.map star)ᴴ := by
+        ext i j
+        change star ((star MU) i j) = star (star (MU j i))
+        rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply]
+      rw [show (fun _ : Fin a => ((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r)
+        (Fin r) ℂ)) =
+          (fun _ => MUᴴ) from funext fun _ => hU1,
+        show (fun _ : Fin (a + p) => ((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r)
+          (Fin r) ℂ)) =
+          (fun _ => MUᴴ) from funext fun _ => hU1,
+        show (fun _ : Fin (a + p + p - (a + p)) => (((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) :
+            Matrix (Fin r) (Fin r) ℂ).map star)) =
+          (fun _ => (MU.map star)ᴴ) from funext fun _ => hU2] at h1
+      rw [tensorMat_conjTranspose, tensorMat_conjTranspose, tensorMat_conjTranspose,
+        ← kronMat_conjTranspose] at h1
+      exact h1.symm
+    have hM_H : KU * Mδᴴ = Mδᴴ * tensorMat (fun _ : Fin a => MU) := by
+      have := congrArg Matrix.conjTranspose hM_star
+      simpa [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose] using this.symm
+    calc KU * (Mδᴴ * Mδ) = (KU * Mδᴴ) * Mδ := by rw [Matrix.mul_assoc]
+      _ = Mδᴴ * (tensorMat (fun _ : Fin a => MU) * Mδ) := by rw [hM_H, Matrix.mul_assoc]
+      _ = Mδᴴ * (Mδ * KU) := by rw [← cSwapMδ_mul_unitary β δ U]
+      _ = (Mδᴴ * Mδ) * KU := by rw [Matrix.mul_assoc]
+  have hKU_perm : ∀ σ : Perm (Fin (a + p)),
+      KU * permTensorMat (d := r) (blockPerm hm_n σ 1) =
+        permTensorMat (d := r) (blockPerm hm_n σ 1) * KU := fun σ => by
+    rw [← kronMat_permTensorMat hm_n, kronMat_mul, kronMat_mul, permTensorMat_one,
+      Matrix.mul_one, Matrix.one_mul, permTensorMat_mul_tensorMat]
+  rw [hPT_avg, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sum, Finset.sum_mul]
+  congr 1
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  calc KU * (permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
+          permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1))
+      = permTensorMat (d := r) (blockPerm hm_n σ 1) * (KU * (Mδᴴ * Mδ)) *
+          permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1) := by
+        simp only [← Matrix.mul_assoc]; rw [hKU_perm σ]
+    _ = permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
+          (KU * permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1)) := by
+        rw [hKU_conj]; simp only [Matrix.mul_assoc]
+    _ = permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
+          permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1) * KU := by
+        rw [hKU_perm σ⁻¹]; simp only [Matrix.mul_assoc]
+
+private theorem purePeeling_Rhat_trace {a p r : ℕ} (hpr : p ≤ r)
+    (β : Nat.Partition (a + p)) (δ : Nat.Partition a) :
+    let hm_n : a + p ≤ a + p + p := Nat.le_add_right (a + p) p
+    let J := hodgeJ a p r hpr
+    let Rhat := J * partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β δ)) * Jᴴ
+    Matrix.trace Rhat =
+      ((p.factorial * (r - p).factorial : ℕ) : ℂ) * Matrix.trace (cSwapQδ r β δ) := by
+  intro hm_n J Rhat
+  have ha_m : a ≤ a + p := Nat.le_add_right a p
+  let ePn : Fin (a + p + p - (a + p)) ≃ Fin (a + p - a) := finCongr (by omega)
+  let Qδ := cSwapQδ r β δ
+  let Mδ := cSwapMδ r β δ
+  let cHodge : ℂ := ((p.factorial * (r - p).factorial : ℕ) : ℂ)
+  have hPT_avg := partialTrans_cSwapAvgOp_eq r β δ
+  have hS_Mδ : Mδ * kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) = Mδ := by
+    have hS_Q : kronMat ha_m 1 (centralProj (d := r) (colPart (a + p - a))) * Qδ = Qδ := by
+      have hcomm : centralProj (d := r) β * kronMat ha_m 1 (centralProj (d := r) (colPart (a +
+        p - a))) =
+          kronMat ha_m 1 (centralProj (d := r) (colPart (a + p - a))) * centralProj (d := r) β := by
+        rw [show kronMat ha_m 1 (centralProj (d := r) (colPart (a + p - a))) =
+            tensorAction (d := r) (blockLeftAlg ha_m 1 *
+              blockRightAlg ha_m (centralIdempotent (colPart (a + p - a)))) by
+          rw [tensorAction_blockLeft_mul_blockRight ha_m, map_one]; rfl,
+          centralProj, ← map_mul, ← map_mul, centralIdempotent_mul_comm]
+      calc kronMat ha_m 1 (centralProj (d := r) (colPart (a + p - a))) * Qδ
+          = centralProj (d := r) β * (kronMat ha_m 1 (centralProj (d := r) (colPart (a + p - a))) *
+            kronMat ha_m (centralProj (d := r) δ) (centralProj (d := r) (colPart (a +
+              p - a)))) := by
+            dsimp only [Qδ, cSwapQδ]; rw [← Matrix.mul_assoc, ← hcomm, Matrix.mul_assoc]
+        _ = Qδ := by dsimp only [Qδ, cSwapQδ]; rw [kronMat_mul, Matrix.one_mul,
+          centralProj_mul_self]
+    ext x₁ f
+    have h1 := congrFun (congrFun hS_Q (joinFun ha_m x₁ ((splitFun hm_n f).2 ∘ ePn.symm)))
+      (splitFun hm_n f).1
+    change ∑ g : Fin (a + p + p) → Fin r,
+        Mδ x₁ g * kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) g f =
+      Qδ (joinFun ha_m x₁ ((splitFun hm_n f).2 ∘ ePn.symm)) (splitFun hm_n f).1
+    rw [← h1]
+    change ∑ g : Fin (a + p + p) → Fin r,
+        Mδ x₁ g * kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) g f =
+      ∑ y : Fin (a + p) → Fin r,
+        kronMat ha_m 1 (centralProj (d := r) (colPart (a + p - a)))
+          (joinFun ha_m x₁ ((splitFun hm_n f).2 ∘ ePn.symm)) y * Qδ y (splitFun hm_n f).1
+    rw [← Fintype.sum_equiv (splitEquiv hm_n).symm _ _ fun pair => by
+      simp only [splitEquiv, Equiv.coe_fn_symm_mk]; rfl]
+    rw [← Fintype.sum_equiv (splitEquiv ha_m).symm _ _ fun pair => by
+      simp only [splitEquiv, Equiv.coe_fn_symm_mk]; rfl]
+    rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
+    simp only [Mδ, cSwapMδ, kronMat, splitFun_joinFun, Matrix.one_apply]
+    rw [Finset.sum_eq_single (splitFun hm_n f).1, Finset.sum_eq_single x₁]
+    · simp only [ite_true, one_mul]
+      refine Fintype.sum_equiv (ePn.arrowCongr (Equiv.refl _)) _ _ fun g₂ => ?_
+      rw [mul_comm]
+      congr 1
+      rw [← Matrix.transpose_apply (centralProj (d := r) (colPart (a + p + p - (a + p)))),
+        centralProj_transpose]
+      simp only [centralProj_eq_sum, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,
+        permTensorMat_apply, spechtChar_colPart, map_one, Units.val_one, Int.cast_one, one_div]
+      have hfac : (a + p - a).factorial = (a + p + p - (a + p)).factorial := by congr 1; omega
+      refine Fintype.sum_equiv ePn.permCongr _ _ fun σ => ?_
+      simp only [hfac, Perm.sign_permCongr]
+      congr 1
+      have hiff : (g₂ = (splitFun hm_n f).2 ∘ ⇑σ) ↔
+          (g₂ ∘ ⇑ePn.symm = ((splitFun hm_n f).2 ∘ ⇑ePn.symm) ∘ ⇑(ePn.permCongr σ)) := by
+        constructor
+        · intro h; funext j; simp [h, Equiv.permCongr_apply]
+        · intro h; funext j
+          have := congrFun h (ePn j)
+          simpa [Equiv.permCongr_apply] using this
+      change (if g₂ = (splitFun hm_n f).2 ∘ ⇑σ then (1 : ℂ) else 0) =
+        if g₂ ∘ ⇑ePn.symm = ((splitFun hm_n f).2 ∘ ⇑ePn.symm) ∘ ⇑(ePn.permCongr σ) then 1 else 0
+      by_cases hc : g₂ = (splitFun hm_n f).2 ∘ ⇑σ
+      · rw [ite_eq_left hc, ite_eq_left (hiff.1 hc)]
+      · rw [ite_eq_right hc, ite_eq_right fun h => hc (hiff.2 h)]
+    · intro y₁ _ hy₁; simp [Ne.symm hy₁]
+    · intro h; exact absurd (Finset.mem_univ _) h
+    · intro g₁ _ hg₁; simp [hg₁]
+    · intro h; exact absurd (Finset.mem_univ _) h
+  have htr_M : Matrix.trace (Mδᴴ * Mδ) = Matrix.trace Qδ := by
+    have hcommQ : centralProj (d := r) β *
+        kronMat ha_m (centralProj (d := r) δ) (centralProj (d := r) (colPart (a + p - a))) =
+        kronMat ha_m (centralProj (d := r) δ) (centralProj (d := r) (colPart (a + p - a))) *
+          centralProj (d := r) β := by
+      rw [centralProj, centralProj, centralProj, ← tensorAction_blockLeft_mul_blockRight ha_m,
+        ← map_mul, ← map_mul, centralIdempotent_mul_comm]
+    have hQ2 : Qδ * Qδ = Qδ := by
+      calc Qδ * Qδ = (centralProj (d := r) β * centralProj (d := r) β) *
+            (kronMat ha_m (centralProj (d := r) δ) (centralProj (d := r) (colPart (a + p - a))) *
+              kronMat ha_m (centralProj (d := r) δ) (centralProj (d := r) (colPart (a +
+                p - a)))) := by
+            dsimp only [Qδ, cSwapQδ]
+            simp only [Matrix.mul_assoc]
+            rw [← Matrix.mul_assoc (kronMat ha_m _ _), ← hcommQ, Matrix.mul_assoc]
+        _ = Qδ := by
+            dsimp only [Qδ, cSwapQδ]
+            rw [centralProj_mul_self, kronMat_mul, centralProj_mul_self, centralProj_mul_self]
+    have hQ_herm : Qδᴴ = Qδ := by
+      dsimp only [Qδ, cSwapQδ]
+      rw [Matrix.conjTranspose_mul, kronMat_conjTranspose, (centralProj_isHermitian _).eq,
+        (centralProj_isHermitian _).eq, (centralProj_isHermitian _).eq, ← hcommQ]
+    rw [← hQ2]
+    simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply, Mδ, cSwapMδ]
+    rw [← Fintype.sum_equiv (splitEquiv hm_n).symm _ _ fun pair => by
+      simp only [splitEquiv, Equiv.coe_fn_symm_mk]; rfl]
+    rw [Fintype.sum_prod_type]
+    simp only [splitFun_joinFun]
+    rw [Finset.sum_comm]
+    have hstep : ∑ f₂ : Fin (a + p + p - (a + p)) → Fin r, ∑ f₁ : Fin (a + p) → Fin r,
+        ∑ x₁ : Fin a → Fin r,
+          star (Qδ (joinFun ha_m x₁ (f₂ ∘ ePn.symm)) f₁) *
+            Qδ (joinFun ha_m x₁ (f₂ ∘ ePn.symm)) f₁ =
+        ∑ x₁ : Fin a → Fin r, ∑ y₂ : Fin (a + p - a) → Fin r, ∑ f₁ : Fin (a + p) → Fin r,
+          Qδ (joinFun ha_m x₁ y₂) f₁ * Qδ f₁ (joinFun ha_m x₁ y₂) := by
+      have hstep1 : ∑ f₂ : Fin (a + p + p - (a + p)) → Fin r, ∑ f₁ : Fin (a + p) → Fin r,
+          ∑ x₁ : Fin a → Fin r,
+            star (Qδ (joinFun ha_m x₁ (f₂ ∘ ePn.symm)) f₁) *
+              Qδ (joinFun ha_m x₁ (f₂ ∘ ePn.symm)) f₁ =
+          ∑ y₂ : Fin (a + p - a) → Fin r, ∑ f₁ : Fin (a + p) → Fin r, ∑ x₁ : Fin a → Fin r,
+            Qδ (joinFun ha_m x₁ y₂) f₁ * Qδ f₁ (joinFun ha_m x₁ y₂) := by
+        refine Fintype.sum_equiv (ePn.arrowCongr (Equiv.refl (Fin r))) _ _ fun f₂ => ?_
+        refine Finset.sum_congr rfl fun f₁ _ => Finset.sum_congr rfl fun x₁ _ => ?_
+        have h1 := congrFun (congrFun hQ_herm f₁) (joinFun ha_m x₁ (f₂ ∘ ePn.symm))
+        simp only [Matrix.conjTranspose_apply] at h1
+        rw [h1, mul_comm]
+        rfl
+      rw [hstep1]
+      trans ∑ y₂ : Fin (a + p - a) → Fin r, ∑ x₁ : Fin a → Fin r, ∑ f₁ : Fin (a + p) → Fin r,
+          Qδ (joinFun ha_m x₁ y₂) f₁ * Qδ f₁ (joinFun ha_m x₁ y₂)
+      · exact Finset.sum_congr rfl fun y₂ _ => Finset.sum_comm
+      · exact Finset.sum_comm
+    rw [hstep]
+    symm
+    rw [← Fintype.sum_equiv (splitEquiv ha_m).symm _ _ fun pair => by
+      simp only [splitEquiv, Equiv.coe_fn_symm_mk]; rfl]
+    rw [Fintype.sum_prod_type]
+  calc Matrix.trace Rhat
+      = Matrix.trace ((Jᴴ * J) * partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β δ))) := by
+        rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc]
+    _ = cHodge * Matrix.trace (kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a +
+      p)))) *
+          partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β δ))) := by
+        rw [hodgeJ_conjTranspose_mul a p r hpr, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
+    _ = cHodge * Matrix.trace (partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β δ))) := by
+        congr 1; congr 1
+        rw [hPT_avg, Matrix.mul_smul, Matrix.mul_sum]
+        congr 1
+        refine Finset.sum_congr rfl fun σ _ => ?_
+        have hcomm_S : kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
+            permTensorMat (d := r) (blockPerm hm_n σ 1) =
+            permTensorMat (d := r) (blockPerm hm_n σ 1) *
+              kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) := by
+          rw [← kronMat_permTensorMat hm_n, kronMat_mul, kronMat_mul, permTensorMat_one,
+            Matrix.mul_one, Matrix.one_mul, Matrix.one_mul, Matrix.mul_one]
+        have hS_MH : kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
+          Mδᴴ = Mδᴴ := by
+          have := congrArg Matrix.conjTranspose hS_Mδ
+          rwa [Matrix.conjTranspose_mul, kronMat_conjTranspose, Matrix.conjTranspose_one,
+            (centralProj_isHermitian _).eq] at this
+        calc kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
+              (permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
+                permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1))
+            = permTensorMat (d := r) (blockPerm hm_n σ 1) *
+              ((kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) * Mδᴴ) * Mδ) *
+                permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1) := by
+              simp only [← Matrix.mul_assoc]; rw [hcomm_S]
+          _ = permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
+                permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1) := by rw [hS_MH]
+    _ = cHodge * Matrix.trace Qδ := by
+        congr 1
+        rw [hPT_avg, Matrix.trace_smul, Matrix.trace_sum, smul_eq_mul]
+        have hconj : ∀ σ : Perm (Fin (a + p)),
+            Matrix.trace (permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
+              permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1)) = Matrix.trace (Mδᴴ * Mδ) :=
+                fun σ => by
+          rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, ← permTensorMat_mul]
+          have h1 : blockPerm hm_n σ⁻¹ 1 * blockPerm hm_n σ 1 = 1 := by
+            change blockHom hm_n (σ⁻¹, 1) * blockHom hm_n (σ, 1) = 1
+            rw [← map_mul]; simp only [Prod.mk_mul_mk, inv_mul_cancel, mul_one]
+            change blockHom hm_n 1 = 1; exact map_one _
+          rw [h1, permTensorMat_one, Matrix.one_mul]
+        dsimp only [Mδ] at hconj
+        simp_rw [hconj]
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
+          nsmul_eq_mul, ← mul_assoc,
+          inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)), one_mul, htr_M]
 
 private theorem purePeeling_Rhat_spec {a p r : ℕ} (hpr : p ≤ r)
     (β : Nat.Partition (a + p)) (hβ_colLen : (YoungDiagram.ofPartition β).colLen 0 ≤ r)
@@ -5130,19 +5582,7 @@ private theorem purePeeling_Rhat_spec {a p r : ℕ} (hpr : p ≤ r)
   set Mδ := cSwapMδ r β d.1
   set γd := deltaPlus d.1 (isLegalRem_colLen hβ_colLen d.2)
   set Rhat := J * partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) * Jᴴ
-  have hPT_cSwap : partialTrans hm_n (tensorAction (d := r) (cSwapOp β d.1)) = Mδᴴ * Mδ :=
-    partialTrans_tensorAction_cSwap β d.1
-  have hPT_avg : partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) =
-      (((a + p).factorial : ℂ)⁻¹) •
-        ∑ σ : Perm (Fin (a + p)),
-          permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
-            permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1) := by
-    simp only [cSwapAvgOp, map_smul, map_sum, partialTrans_smul, partialTrans_sum]
-    congr 1
-    refine Finset.sum_congr rfl fun σ _ => ?_
-    rw [map_mul, map_mul, tensorAction_single, tensorAction_single, one_smul, one_smul,
-      ← kronMat_permTensorMat hm_n σ 1, ← kronMat_permTensorMat hm_n σ⁻¹ 1, permTensorMat_one,
-      partialTrans_conj_left, hPT_cSwap]
+  have hPT_avg := partialTrans_cSwapAvgOp_eq r β d.1
   have hRhat_eq : Rhat = (((a + p).factorial : ℂ)⁻¹) •
       ∑ σ : Perm (Fin (a + p)),
         permTensorMat (d := r) (blockPerm hm_N σ 1) * ((Mδ * Jᴴ)ᴴ * (Mδ * Jᴴ)) *
@@ -5230,8 +5670,10 @@ private theorem purePeeling_Rhat_spec {a p r : ℕ} (hpr : p ≤ r)
         (tensorAction (d := r) (cSwapAvgOp β d.1))
       rw [kronMat_one, Matrix.mul_one, Matrix.mul_one] at h3
       rwa [← h3]
-    calc purePeelingBN hpr β * (J * partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) * Jᴴ)
-        = (purePeelingBN hpr β * J) * partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) * Jᴴ := by
+    calc purePeelingBN hpr β * (J * partialTrans hm_n (tensorAction (d :=
+      r) (cSwapAvgOp β d.1)) * Jᴴ)
+        = (purePeelingBN hpr β * J) * partialTrans hm_n (tensorAction (d :=
+          r) (cSwapAvgOp β d.1)) * Jᴴ := by
           simp only [Matrix.mul_assoc]
       _ = J * (kronMat hm_n (centralProj (d := r) β) 1 *
             partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1))) * Jᴴ := by
@@ -5248,60 +5690,7 @@ private theorem purePeeling_Rhat_spec {a p r : ℕ} (hpr : p ≤ r)
   have hRhat_PR : Rhat * purePeelingPγ hpr β γd = Rhat := by
     have := congrArg Matrix.conjTranspose hRhat_PL
     rwa [Matrix.conjTranspose_mul, (purePeelingPγ_isHermitian hpr β γd).eq, hRhat_herm] at this
-  have hRhat_U : ∀ U : Matrix.unitaryGroup (Fin r) ℂ,
-      tensorMat (fun _ : Fin (a + r) => (U : Matrix (Fin r) (Fin r) ℂ)) * Rhat =
-        Rhat * tensorMat (fun _ : Fin (a + r) => (U : Matrix (Fin r) (Fin r) ℂ)) := by
-    intro U
-    refine hodgeJ_conj_U a p r hpr _ U ?_
-    set MU : Matrix (Fin r) (Fin r) ℂ := (U : Matrix (Fin r) (Fin r) ℂ)
-    set KU := kronMat hm_n (tensorMat (fun _ : Fin (a + p) => MU))
-      (tensorMat (fun _ : Fin (a + p + p - (a + p)) => MU.map star))
-    have hKU_conj : KU * (Mδᴴ * Mδ) = (Mδᴴ * Mδ) * KU := by
-      have hM_star : (tensorMat (fun _ : Fin a => MU))ᴴ * Mδ = Mδ * KUᴴ := by
-        have h1 := cSwapMδ_mul_unitary β d.1 U⁻¹
-        have hU1 : ((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ) = MUᴴ := by
-          change star MU = MUᴴ; exact Matrix.star_eq_conjTranspose MU
-        have hU2 : (((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ).map star) =
-            (MU.map star)ᴴ := by
-          ext i j
-          change star ((star MU) i j) = star (star (MU j i))
-          rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply]
-        rw [show (fun _ : Fin a => ((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ)) =
-            (fun _ => MUᴴ) from funext fun _ => hU1,
-          show (fun _ : Fin (a + p) => ((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ)) =
-            (fun _ => MUᴴ) from funext fun _ => hU1,
-          show (fun _ : Fin (a + p + p - (a + p)) => (((U⁻¹ : Matrix.unitaryGroup (Fin r) ℂ) :
-              Matrix (Fin r) (Fin r) ℂ).map star)) =
-            (fun _ => (MU.map star)ᴴ) from funext fun _ => hU2] at h1
-        rw [tensorMat_conjTranspose, tensorMat_conjTranspose, tensorMat_conjTranspose,
-          ← kronMat_conjTranspose] at h1
-        exact h1.symm
-      have hM_H : KU * Mδᴴ = Mδᴴ * tensorMat (fun _ : Fin a => MU) := by
-        have := congrArg Matrix.conjTranspose hM_star
-        simpa [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose] using this.symm
-      calc KU * (Mδᴴ * Mδ) = (KU * Mδᴴ) * Mδ := by rw [Matrix.mul_assoc]
-        _ = Mδᴴ * (tensorMat (fun _ : Fin a => MU) * Mδ) := by rw [hM_H, Matrix.mul_assoc]
-        _ = Mδᴴ * (Mδ * KU) := by rw [← cSwapMδ_mul_unitary β d.1 U]
-        _ = (Mδᴴ * Mδ) * KU := by rw [Matrix.mul_assoc]
-    have hKU_perm : ∀ σ : Perm (Fin (a + p)),
-        KU * permTensorMat (d := r) (blockPerm hm_n σ 1) =
-          permTensorMat (d := r) (blockPerm hm_n σ 1) * KU := fun σ => by
-      rw [← kronMat_permTensorMat hm_n, kronMat_mul, kronMat_mul, permTensorMat_one,
-        Matrix.mul_one, Matrix.one_mul, permTensorMat_mul_tensorMat]
-    rw [hPT_avg, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sum, Finset.sum_mul]
-    congr 1
-    refine Finset.sum_congr rfl fun σ _ => ?_
-    calc KU * (permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
-            permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1))
-        = permTensorMat (d := r) (blockPerm hm_n σ 1) * (KU * (Mδᴴ * Mδ)) *
-            permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1) := by
-          simp only [← Matrix.mul_assoc]; rw [hKU_perm σ]
-      _ = permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
-            (KU * permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1)) := by
-          rw [hKU_conj]; simp only [Matrix.mul_assoc]
-      _ = permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
-            permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1) * KU := by
-          rw [hKU_perm σ⁻¹]; simp only [Matrix.mul_assoc]
+  have hRhat_U := purePeeling_Rhat_commutes_unitary hpr β d.1
   have hRhat_S : ∀ (σ : Perm (Fin (a + p))) (τ : Perm (Fin (a + r - (a + p)))),
       permTensorMat (d := r) (blockPerm hm_N σ τ) * Rhat =
         Rhat * permTensorMat (d := r) (blockPerm hm_N σ τ) := by
@@ -5324,176 +5713,14 @@ private theorem purePeeling_Rhat_spec {a p r : ℕ} (hpr : p ≤ r)
     Rhat hRhat_PL hRhat_PR hRhat_U hRhat_S
   change Rhat = cC • purePeelingPγ hpr β γd at hcC
   -- Compute `Matrix.trace Rhat = cHodge * Tr(Qδ) > 0`, showing `cC` is positive real!
-  set cHodge : ℂ := ((p.factorial * (r - p).factorial : ℕ) : ℂ)
-  have htr_Rhat : Matrix.trace Rhat = cHodge * Matrix.trace Qδ := by
-    have hS_Mδ : Mδ * kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) = Mδ := by
-      have hS_Q : kronMat ha_m 1 (centralProj (d := r) (colPart (a + p - a))) * Qδ = Qδ := by
-        have hcomm : centralProj (d := r) β * kronMat ha_m 1 (centralProj (d := r) (colPart (a + p - a))) =
-            kronMat ha_m 1 (centralProj (d := r) (colPart (a + p - a))) * centralProj (d := r) β := by
-          rw [show kronMat ha_m 1 (centralProj (d := r) (colPart (a + p - a))) =
-              tensorAction (d := r) (blockLeftAlg ha_m 1 *
-                blockRightAlg ha_m (centralIdempotent (colPart (a + p - a)))) by
-            rw [tensorAction_blockLeft_mul_blockRight ha_m, map_one]; rfl,
-            centralProj, ← map_mul, ← map_mul, centralIdempotent_mul_comm]
-        calc kronMat ha_m 1 (centralProj (d := r) (colPart (a + p - a))) * Qδ
-            = centralProj (d := r) β * (kronMat ha_m 1 (centralProj (d := r) (colPart (a + p - a))) *
-              kronMat ha_m (centralProj (d := r) d.1) (centralProj (d := r) (colPart (a + p - a)))) := by
-              dsimp only [Qδ, cSwapQδ]; rw [← Matrix.mul_assoc, ← hcomm, Matrix.mul_assoc]
-          _ = Qδ := by dsimp only [Qδ, cSwapQδ]; rw [kronMat_mul, Matrix.one_mul, centralProj_mul_self]
-      ext x₁ f
-      have h1 := congrFun (congrFun hS_Q (joinFun ha_m x₁ ((splitFun hm_n f).2 ∘ ePn.symm))) (splitFun hm_n f).1
-      change ∑ g : Fin (a + p + p) → Fin r,
-          Mδ x₁ g * kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) g f =
-        Qδ (joinFun ha_m x₁ ((splitFun hm_n f).2 ∘ ePn.symm)) (splitFun hm_n f).1
-      rw [← h1]
-      change ∑ g : Fin (a + p + p) → Fin r,
-          Mδ x₁ g * kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) g f =
-        ∑ y : Fin (a + p) → Fin r,
-          kronMat ha_m 1 (centralProj (d := r) (colPart (a + p - a)))
-            (joinFun ha_m x₁ ((splitFun hm_n f).2 ∘ ePn.symm)) y * Qδ y (splitFun hm_n f).1
-      rw [← Fintype.sum_equiv (splitEquiv hm_n).symm _ _ fun pair => by
-        simp only [splitEquiv, Equiv.coe_fn_symm_mk]; rfl]
-      rw [← Fintype.sum_equiv (splitEquiv ha_m).symm _ _ fun pair => by
-        simp only [splitEquiv, Equiv.coe_fn_symm_mk]; rfl]
-      rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
-      simp only [Mδ, cSwapMδ, kronMat, splitFun_joinFun, Matrix.one_apply]
-      rw [Finset.sum_eq_single (splitFun hm_n f).1, Finset.sum_eq_single x₁]
-      · simp only [ite_true, one_mul]
-        refine Fintype.sum_equiv (ePn.arrowCongr (Equiv.refl _)) _ _ fun g₂ => ?_
-        rw [mul_comm]
-        congr 1
-        rw [← Matrix.transpose_apply (centralProj (d := r) (colPart (a + p + p - (a + p)))),
-          centralProj_transpose]
-        simp only [centralProj_eq_sum, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,
-          permTensorMat_apply, spechtChar_colPart, map_one, Units.val_one, Int.cast_one, one_div]
-        have hfac : (a + p - a).factorial = (a + p + p - (a + p)).factorial := by congr 1; omega
-        refine Fintype.sum_equiv ePn.permCongr _ _ fun σ => ?_
-        simp only [hfac, Perm.sign_permCongr]
-        congr 1
-        have hiff : (g₂ = (splitFun hm_n f).2 ∘ ⇑σ) ↔
-            (g₂ ∘ ⇑ePn.symm = ((splitFun hm_n f).2 ∘ ⇑ePn.symm) ∘ ⇑(ePn.permCongr σ)) := by
-          constructor
-          · intro h; funext j; simp [h, Equiv.permCongr_apply]
-          · intro h; funext j
-            have := congrFun h (ePn j)
-            simpa [Equiv.permCongr_apply] using this
-        change (if g₂ = (splitFun hm_n f).2 ∘ ⇑σ then (1 : ℂ) else 0) =
-          if g₂ ∘ ⇑ePn.symm = ((splitFun hm_n f).2 ∘ ⇑ePn.symm) ∘ ⇑(ePn.permCongr σ) then 1 else 0
-        by_cases hc : g₂ = (splitFun hm_n f).2 ∘ ⇑σ
-        · rw [ite_eq_left hc, ite_eq_left (hiff.1 hc)]
-        · rw [ite_eq_right hc, ite_eq_right fun h => hc (hiff.2 h)]
-      · intro y₁ _ hy₁; simp [Ne.symm hy₁]
-      · intro h; exact absurd (Finset.mem_univ _) h
-      · intro g₁ _ hg₁; simp [hg₁]
-      · intro h; exact absurd (Finset.mem_univ _) h
-    have htr_M : Matrix.trace (Mδᴴ * Mδ) = Matrix.trace Qδ := by
-      have hcommQ : centralProj (d := r) β *
-          kronMat ha_m (centralProj (d := r) d.1) (centralProj (d := r) (colPart (a + p - a))) =
-          kronMat ha_m (centralProj (d := r) d.1) (centralProj (d := r) (colPart (a + p - a))) *
-            centralProj (d := r) β := by
-        rw [centralProj, centralProj, centralProj, ← tensorAction_blockLeft_mul_blockRight ha_m,
-          ← map_mul, ← map_mul, centralIdempotent_mul_comm]
-      have hQ2 : Qδ * Qδ = Qδ := by
-        calc Qδ * Qδ = (centralProj (d := r) β * centralProj (d := r) β) *
-              (kronMat ha_m (centralProj (d := r) d.1) (centralProj (d := r) (colPart (a + p - a))) *
-                kronMat ha_m (centralProj (d := r) d.1) (centralProj (d := r) (colPart (a + p - a)))) := by
-              dsimp only [Qδ, cSwapQδ]
-              simp only [Matrix.mul_assoc]
-              rw [← Matrix.mul_assoc (kronMat ha_m _ _), ← hcommQ, Matrix.mul_assoc]
-          _ = Qδ := by
-              dsimp only [Qδ, cSwapQδ]
-              rw [centralProj_mul_self, kronMat_mul, centralProj_mul_self, centralProj_mul_self]
-      have hQ_herm : Qδᴴ = Qδ := by
-        dsimp only [Qδ, cSwapQδ]
-        rw [Matrix.conjTranspose_mul, kronMat_conjTranspose, (centralProj_isHermitian _).eq,
-          (centralProj_isHermitian _).eq, (centralProj_isHermitian _).eq, ← hcommQ]
-      rw [← hQ2]
-      simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply, Mδ, cSwapMδ]
-      rw [← Fintype.sum_equiv (splitEquiv hm_n).symm _ _ fun pair => by
-        simp only [splitEquiv, Equiv.coe_fn_symm_mk]; rfl]
-      rw [Fintype.sum_prod_type]
-      simp only [splitFun_joinFun]
-      rw [Finset.sum_comm]
-      have hstep : ∑ f₂ : Fin (a + p + p - (a + p)) → Fin r, ∑ f₁ : Fin (a + p) → Fin r,
-          ∑ x₁ : Fin a → Fin r,
-            star (Qδ (joinFun ha_m x₁ (f₂ ∘ ePn.symm)) f₁) *
-              Qδ (joinFun ha_m x₁ (f₂ ∘ ePn.symm)) f₁ =
-          ∑ x₁ : Fin a → Fin r, ∑ y₂ : Fin (a + p - a) → Fin r, ∑ f₁ : Fin (a + p) → Fin r,
-            Qδ (joinFun ha_m x₁ y₂) f₁ * Qδ f₁ (joinFun ha_m x₁ y₂) := by
-        have hstep1 : ∑ f₂ : Fin (a + p + p - (a + p)) → Fin r, ∑ f₁ : Fin (a + p) → Fin r,
-            ∑ x₁ : Fin a → Fin r,
-              star (Qδ (joinFun ha_m x₁ (f₂ ∘ ePn.symm)) f₁) *
-                Qδ (joinFun ha_m x₁ (f₂ ∘ ePn.symm)) f₁ =
-            ∑ y₂ : Fin (a + p - a) → Fin r, ∑ f₁ : Fin (a + p) → Fin r, ∑ x₁ : Fin a → Fin r,
-              Qδ (joinFun ha_m x₁ y₂) f₁ * Qδ f₁ (joinFun ha_m x₁ y₂) := by
-          refine Fintype.sum_equiv (ePn.arrowCongr (Equiv.refl (Fin r))) _ _ fun f₂ => ?_
-          refine Finset.sum_congr rfl fun f₁ _ => Finset.sum_congr rfl fun x₁ _ => ?_
-          have h1 := congrFun (congrFun hQ_herm f₁) (joinFun ha_m x₁ (f₂ ∘ ePn.symm))
-          simp only [Matrix.conjTranspose_apply] at h1
-          rw [h1, mul_comm]
-          rfl
-        rw [hstep1]
-        trans ∑ y₂ : Fin (a + p - a) → Fin r, ∑ x₁ : Fin a → Fin r, ∑ f₁ : Fin (a + p) → Fin r,
-            Qδ (joinFun ha_m x₁ y₂) f₁ * Qδ f₁ (joinFun ha_m x₁ y₂)
-        · exact Finset.sum_congr rfl fun y₂ _ => Finset.sum_comm
-        · exact Finset.sum_comm
-      rw [hstep]
-      symm
-      rw [← Fintype.sum_equiv (splitEquiv ha_m).symm _ _ fun pair => by
-        simp only [splitEquiv, Equiv.coe_fn_symm_mk]; rfl]
-      rw [Fintype.sum_prod_type]
-    calc Matrix.trace Rhat
-        = Matrix.trace ((Jᴴ * J) * partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1))) := by
-          rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc]
-      _ = cHodge * Matrix.trace (kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
-            partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1))) := by
-          rw [hodgeJ_conjTranspose_mul a p r hpr, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
-      _ = cHodge * Matrix.trace (partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1))) := by
-          congr 1; congr 1
-          rw [hPT_avg, Matrix.mul_smul, Matrix.mul_sum]
-          congr 1
-          refine Finset.sum_congr rfl fun σ _ => ?_
-          have hcomm_S : kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
-              permTensorMat (d := r) (blockPerm hm_n σ 1) =
-              permTensorMat (d := r) (blockPerm hm_n σ 1) *
-                kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) := by
-            rw [← kronMat_permTensorMat hm_n, kronMat_mul, kronMat_mul, permTensorMat_one,
-              Matrix.mul_one, Matrix.one_mul, Matrix.one_mul, Matrix.mul_one]
-          have hS_MH : kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) * Mδᴴ = Mδᴴ := by
-            have := congrArg Matrix.conjTranspose hS_Mδ
-            rwa [Matrix.conjTranspose_mul, kronMat_conjTranspose, Matrix.conjTranspose_one,
-              (centralProj_isHermitian _).eq] at this
-          calc kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
-                (permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
-                  permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1))
-              = permTensorMat (d := r) (blockPerm hm_n σ 1) *
-                ((kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) * Mδᴴ) * Mδ) *
-                  permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1) := by
-                simp only [← Matrix.mul_assoc]; rw [hcomm_S]
-            _ = permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
-                  permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1) := by rw [hS_MH]
-      _ = cHodge * Matrix.trace Qδ := by
-          congr 1
-          rw [hPT_avg, Matrix.trace_smul, Matrix.trace_sum, smul_eq_mul]
-          have hconj : ∀ σ : Perm (Fin (a + p)),
-              Matrix.trace (permTensorMat (d := r) (blockPerm hm_n σ 1) * (Mδᴴ * Mδ) *
-                permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1)) = Matrix.trace (Mδᴴ * Mδ) := fun σ => by
-            rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, ← permTensorMat_mul]
-            have h1 : blockPerm hm_n σ⁻¹ 1 * blockPerm hm_n σ 1 = 1 := by
-              change blockHom hm_n (σ⁻¹, 1) * blockHom hm_n (σ, 1) = 1
-              rw [← map_mul]; simp only [Prod.mk_mul_mk, inv_mul_cancel, mul_one]
-              change blockHom hm_n 1 = 1; exact map_one _
-            rw [h1, permTensorMat_one, Matrix.one_mul]
-          simp_rw [hconj]
-          rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
-            nsmul_eq_mul, ← mul_assoc,
-            inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)), one_mul, htr_M]
+  have htr_Rhat := purePeeling_Rhat_trace hpr β d.1
   have htr_Qδ_pos : 0 < (Matrix.trace Qδ).re ∧ (Matrix.trace Qδ).im = 0 := by
     have hQ_tr : Matrix.trace Qδ =
         ((schurPoly (YoungDiagram.ofPartition β) (fun _ : Fin r => (1 : ℝ)) : ℝ) : ℂ) *
           spechtChar d.1 1 := by
       have hQ_eq : Qδ = tensorAction (d := r) (blockLeftAlg ha_m (centralIdempotent d.1) *
-          blockRightAlg ha_m (centralIdempotent (colPart (a + p - a)))) * centralProj (d := r) β := by
+          blockRightAlg ha_m (centralIdempotent (colPart (a + p - a)))) * centralProj (d :=
+            r) β := by
         dsimp only [Qδ, cSwapQδ]
         rw [centralProj, centralProj, centralProj, ← tensorAction_blockLeft_mul_blockRight ha_m,
           ← map_mul, ← map_mul, centralIdempotent_mul_comm]
@@ -5523,10 +5750,11 @@ private theorem purePeeling_Rhat_spec {a p r : ℕ} (hpr : p ≤ r)
     rw [← htr_eq]
     have hQ_eq : Matrix.trace Qδ = ((Matrix.trace Qδ).re : ℂ) :=
       Complex.ext rfl (by simp [htr_Qδ_pos.2])
-    have hP_eq : Matrix.trace (purePeelingPγ hpr β γd) = ((Matrix.trace (purePeelingPγ hpr β γd)).re : ℂ) :=
+    have hP_eq : Matrix.trace (purePeelingPγ hpr β γd) =
+      ((Matrix.trace (purePeelingPγ hpr β γd)).re : ℂ) :=
       Complex.ext rfl (by simp [hPγ_pos.2])
     rw [hQ_eq, hP_eq]
-    simp only [Complex.ofReal_re, cHodge]
+    simp only [Complex.ofReal_re]
     push_cast
     have hPre : ((Matrix.trace (purePeelingPγ hpr β γd)).re : ℂ) ≠ 0 :=
       Complex.ofReal_ne_zero.2 hPγ_pos.1.ne'
@@ -5551,6 +5779,324 @@ private noncomputable def purePeelingHbar {a p r : ℕ} (hpr : p ≤ r)
       permTensorMat (d := r) (blockPerm hm_n σ 1) * H *
         permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1)
 
+private theorem weightProj_kron_hwVec {a p r : ℕ} (hp : 1 ≤ p) (hpr : p ≤ r)
+    (β : Nat.Partition (a + p)) (hβ_colLen : (YoungDiagram.ofPartition β).colLen 0 ≤ r)
+    (mu : Nat.Partition (a + p + p)) (hmu_colLen : (YoungDiagram.ofPartition mu).colLen 0 ≤ r)
+    (hmu_β : ∀ i : ℕ, (YoungDiagram.ofPartition mu).rowLen i =
+      if i < p then (YoungDiagram.ofPartition β).rowLen i + 1
+      else (YoungDiagram.ofPartition β).rowLen i) (hm_n : a + p ≤ a + p + p) :
+    let u0 : (Fin (a + p) → Fin r) → ℂ := hwVec β r hβ_colLen
+    let w0 : (Fin (a + p + p - (a + p)) → Fin r) → ℂ :=
+      hwVec (colPart (a + p + p - (a + p))) r (by rw [colPart_colLen]; omega)
+    let v0 : (Fin (a + p + p) → Fin r) → ℂ := kronVec hm_n u0 w0
+    weightProj (fillContent (hwFill mu r hmu_colLen)) *ᵥ v0 = v0 := by
+  intro u0 w0 v0
+  have hmu_w : fillContent (hwFill mu r hmu_colLen) =
+      fun i : Fin r => fillContent (hwFill β r hβ_colLen) i +
+        fillContent (hwFill (colPart (a + p + p - (a + p))) r
+          (by rw [colPart_colLen]; omega)) i := by
+    have hcnt : ∀ {M : ℕ} (q : Nat.Partition M) (hq : (YoungDiagram.ofPartition q).colLen 0 ≤
+      r) (i : Fin r),
+        fillContent (hwFill q r hq) i = (YoungDiagram.ofPartition q).rowLen i.val := by
+      intro M q hq i
+      rw [fillContent_hwFill q r hq]
+      simp only [ssytBounded.labelCount, ssytBounded.label, ssytBounded.highestWeight,
+        YoungDiagram.rowLen_eq_card, YoungDiagram.row]
+      refine Finset.card_bij (fun c _ => c.1)
+        (fun c hc => Finset.mem_filter.2 ⟨c.2, by
+          have := congrArg Fin.val (Finset.mem_filter.1 hc).2
+          simp only [SemistandardYoungTableau.highestWeight_apply,
+            (YoungDiagram.mem_cells _).1 c.2, ite_true] at this
+          exact this⟩)
+        (fun _ _ _ _ h => Subtype.ext h)
+        (fun c hc => ⟨⟨c, (Finset.mem_filter.1 hc).1⟩, Finset.mem_filter.2 ⟨Finset.mem_univ _,
+          Fin.ext (by
+            simp only [SemistandardYoungTableau.highestWeight_apply,
+              (YoungDiagram.mem_cells _).1 (Finset.mem_filter.1 hc).1, ite_true]
+            exact (Finset.mem_filter.1 hc).2)⟩, rfl⟩)
+    funext i
+    rw [hcnt mu hmu_colLen i, hcnt β hβ_colLen i, hcnt (colPart _) _ i, hmu_β i.val]
+    have hcol_row : (YoungDiagram.ofPartition (colPart (a + p + p - (a + p)))).rowLen i.val =
+        if i.val < p then 1 else 0 := by
+      have hμ : YoungDiagram.ofPartition (colPart (a + p + p - (a + p))) =
+          (YoungDiagram.ofPartition (Nat.Partition.indiscrete (a + p + p - (a +
+            p)))).transpose := by
+        simp [colPart, Nat.Partition.conjugate]
+      have hlen : a + p + p - (a + p) = p := by omega
+      by_cases hip : i.val < p
+      · rw [ite_eq_left hip]
+        refine le_antisymm ?_ ?_
+        · by_contra hlt
+          have hmem : (i.val, 1) ∈ YoungDiagram.ofPartition (colPart (a + p + p - (a + p))) :=
+            YoungDiagram.mem_iff_lt_rowLen.2 (by omega)
+          rw [hμ, YoungDiagram.mem_transpose] at hmem
+          have hcol0 := YoungDiagram.mem_iff_lt_colLen.1
+            ((YoungDiagram.ofPartition (Nat.Partition.indiscrete (a + p + p - (a + p)))).up_left_mem
+              le_rfl (Nat.zero_le _) hmem)
+          have hparts : (Nat.Partition.indiscrete (a + p + p - (a + p))).parts = {p} := by
+            simp [Nat.Partition.indiscrete, Nat.Partition.ofSums, hlen, show p ≠ 0 by omega]
+          have hcl : (YoungDiagram.ofPartition (Nat.Partition.indiscrete (a + p + p - (a +
+            p)))).colLen 0 = 1 := by
+            rw [colLen_ofPartition, hparts]; simp
+          omega
+        · by_contra hlt
+          have hmem : (i.val, 0) ∈ YoungDiagram.ofPartition (colPart (a + p + p - (a + p))) :=
+            YoungDiagram.mem_iff_lt_colLen.2 (by rw [colPart_colLen]; omega)
+          have := YoungDiagram.mem_iff_lt_rowLen.1 hmem
+          omega
+      · rw [ite_eq_right hip]
+        by_contra hne
+        have hmem : (i.val, 0) ∈ YoungDiagram.ofPartition (colPart (a + p + p - (a + p))) :=
+          YoungDiagram.mem_iff_lt_rowLen.2 (Nat.pos_of_ne_zero hne)
+        have := YoungDiagram.mem_iff_lt_colLen.1 hmem
+        rw [colPart_colLen] at this; omega
+    rw [hcol_row]
+    by_cases hip : i.val < p <;> simp [hip]
+  have hu_w : weightProj (fillContent (hwFill β r hβ_colLen)) *ᵥ u0 = u0 := by
+    rw [show u0 = youngWeightMat (d := r) β (fillContent (hwFill β r hβ_colLen)) *ᵥ
+        Pi.single (hwFill β r hβ_colLen) 1 from (youngWeightMat_mulVec_single_hwFill β r
+          hβ_colLen).symm,
+      youngWeightMat, Matrix.mulVec_mulVec, ← Matrix.mul_assoc, ← tensorAction_mul_weightProj_comm,
+      Matrix.mul_assoc, weightProj_mul_self]
+  have hw_w : weightProj (fillContent (hwFill (colPart (a + p + p - (a + p))) r
+      (by rw [colPart_colLen]; omega))) *ᵥ w0 = w0 := by
+    rw [show w0 = youngWeightMat (d := r) (colPart (a + p + p - (a + p)))
+        (fillContent (hwFill (colPart (a + p + p - (a + p))) r (by rw [colPart_colLen]; omega))) *ᵥ
+        Pi.single _ 1 from (youngWeightMat_mulVec_single_hwFill _ r _).symm,
+      youngWeightMat, Matrix.mulVec_mulVec, ← Matrix.mul_assoc, ← tensorAction_mul_weightProj_comm,
+      Matrix.mul_assoc, weightProj_mul_self]
+  funext f
+  simp only [weightProj, Matrix.mulVec_diagonal]
+  have hsplit_fc : ∀ i : Fin r, fillContent f i =
+      fillContent (splitFun hm_n f).1 i + fillContent (splitFun hm_n f).2 i := by
+    intro i
+    unfold fillContent
+    have h1 : (Finset.univ.filter fun k : Fin (a + p + p) => f k = i).card =
+        (Finset.univ.filter fun x : Fin (a + p) ⊕ Fin (a + p + p - (a + p)) =>
+          f (blockEquiv hm_n x) = i).card := by
+      symm
+      refine Finset.card_bij (fun x _ => blockEquiv hm_n x)
+        (fun x hx => Finset.mem_filter.2 ⟨Finset.mem_univ _, (Finset.mem_filter.1 hx).2⟩)
+        (fun _ _ _ _ h => (blockEquiv hm_n).injective h)
+        (fun k hk => ⟨(blockEquiv hm_n).symm k, Finset.mem_filter.2 ⟨Finset.mem_univ _, by
+          simpa using (Finset.mem_filter.1 hk).2⟩, by simp⟩)
+    rw [h1]
+    have hdisj : Finset.univ.filter (fun x : Fin (a + p) ⊕ Fin (a + p + p - (a + p)) =>
+          f (blockEquiv hm_n x) = i) =
+        (Finset.univ.filter fun j : Fin (a + p) => (splitFun hm_n f).1 j = i).image Sum.inl ∪
+        (Finset.univ.filter fun j : Fin (a + p + p - (a + p)) => (splitFun hm_n f).2 j =
+          i).image Sum.inr := by
+      ext x; cases x with
+      | inl j =>
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union,
+          Finset.mem_image, reduceCtorEq, and_false, exists_false, or_false]
+        exact ⟨fun h => ⟨j, h, rfl⟩, fun ⟨a, ha, heq⟩ => by cases heq; exact ha⟩
+      | inr j =>
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union,
+          Finset.mem_image, reduceCtorEq, and_false, exists_false, false_or]
+        exact ⟨fun h => ⟨j, h, rfl⟩, fun ⟨a, ha, heq⟩ => by cases heq; exact ha⟩
+    rw [hdisj, Finset.card_union_of_disjoint]
+    · rw [Finset.card_image_of_injective _ Sum.inl_injective,
+        Finset.card_image_of_injective _ Sum.inr_injective]
+    · rw [Finset.disjoint_left]; intro x hx1 hx2
+      obtain ⟨_, _, rfl⟩ := Finset.mem_image.1 hx1
+      obtain ⟨_, _, h2⟩ := Finset.mem_image.1 hx2
+      exact Sum.inr_ne_inl h2
+  by_cases hv : v0 f = 0
+  · simp [hv]
+  · have hu_ne : u0 (splitFun hm_n f).1 ≠ 0 := left_ne_zero_of_mul hv
+    have hw_ne : w0 (splitFun hm_n f).2 ≠ 0 := right_ne_zero_of_mul hv
+    have hf1 : fillContent (splitFun hm_n f).1 = fillContent (hwFill β r hβ_colLen) := by
+      have := congrFun hu_w (splitFun hm_n f).1
+      simp only [weightProj, Matrix.mulVec_diagonal] at this
+      by_contra hne; rw [ite_eq_right hne, zero_mul] at this; exact hu_ne this.symm
+    have hf2 : fillContent (splitFun hm_n f).2 =
+        fillContent (hwFill (colPart (a + p + p - (a + p))) r (by rw [colPart_colLen]; omega)) := by
+      have := congrFun hw_w (splitFun hm_n f).2
+      simp only [weightProj, Matrix.mulVec_diagonal] at this
+      by_contra hne; rw [ite_eq_right hne, zero_mul] at this; exact hw_ne this.symm
+    have hfc : fillContent f = fillContent (hwFill mu r hmu_colLen) := by
+      funext i; rw [hsplit_fc i, hf1, hf2, hmu_w]
+    simp [hfc]
+
+private theorem centralProj_mul_Hbar_eq_zero {a p r : ℕ} (hpr : p ≤ r)
+    (β : Nat.Partition (a + p)) (hβ_colLen : (YoungDiagram.ofPartition β).colLen 0 ≤ r)
+    (mu : Nat.Partition (a + p + p)) (hmu_colLen : (YoungDiagram.ofPartition mu).colLen 0 ≤ r)
+    (hmu_β : ∀ i : ℕ, (YoungDiagram.ofPartition mu).rowLen i =
+      if i < p then (YoungDiagram.ofPartition β).rowLen i + 1
+      else (YoungDiagram.ofPartition β).rowLen i) :
+    let hm_n : a + p ≤ a + p + p := Nat.le_add_right (a + p) p
+    let u0 : (Fin (a + p) → Fin r) → ℂ := hwVec β r hβ_colLen
+    let w0 : (Fin (a + p + p - (a + p)) → Fin r) → ℂ :=
+      hwVec (colPart (a + p + p - (a + p))) r (by rw [colPart_colLen]; omega)
+    let v0 : (Fin (a + p + p) → Fin r) → ℂ := kronVec hm_n u0 w0
+    let Hbar := purePeelingHbar hpr β hβ_colLen
+    let Bn := purePeelingBn r β
+    Bn *ᵥ v0 = v0 →
+      weightProj (fillContent (hwFill mu r hmu_colLen)) *ᵥ v0 = v0 →
+      ∀ ν : Nat.Partition (a + p + p), ν ≠ mu → centralProj (d := r) ν * Hbar = 0 := by
+  intro hm_n u0 w0 v0 Hbar Bn hBn_v0 hw0_v0
+  let H : Matrix (Fin (a + p + p) → Fin r) (Fin (a + p + p) → Fin r) ℂ := haarGram v0
+  have hZν_v0 : ∀ ν : Nat.Partition (a + p + p), ν ≠ mu → centralProj (d := r) ν *ᵥ v0 = 0 := by
+    intro ν hνne
+    by_cases hgood : (YoungDiagram.ofPartition β).cells ⊆ (YoungDiagram.ofPartition ν).cells ∧
+        NoHoriz ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition β).cells)
+    · have hν_le : ∀ i < p, (YoungDiagram.ofPartition ν).rowLen i ≤
+        (YoungDiagram.ofPartition mu).rowLen i := by
+        intro i hip
+        rw [hmu_β i, ite_eq_left hip]
+        by_contra hlt
+        have h1 : (i, (YoungDiagram.ofPartition β).rowLen i) ∈
+            (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition β).cells := by
+          rw [Finset.mem_sdiff, YoungDiagram.mem_cells, YoungDiagram.mem_cells,
+            YoungDiagram.mem_iff_lt_rowLen, YoungDiagram.mem_iff_lt_rowLen]; omega
+        have h2 : (i, (YoungDiagram.ofPartition β).rowLen i + 1) ∈
+            (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition β).cells := by
+          rw [Finset.mem_sdiff, YoungDiagram.mem_cells, YoungDiagram.mem_cells,
+            YoungDiagram.mem_iff_lt_rowLen, YoungDiagram.mem_iff_lt_rowLen]; omega
+        exact hgood.2 _ h1 h2
+      have hν_lt_ex : ∃ i < p, (YoungDiagram.ofPartition ν).rowLen i <
+        (YoungDiagram.ofPartition mu).rowLen i := by
+        by_contra hall
+        push Not at hall
+        have hsub : (YoungDiagram.ofPartition mu).cells ⊆ (YoungDiagram.ofPartition ν).cells := by
+          intro ⟨i, j⟩ hj
+          rw [YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen] at hj ⊢
+          by_cases hip : i < p
+          · have := hall i hip; omega
+          · rw [hmu_β i, ite_eq_right hip] at hj
+            have hmem : (i, j) ∈ (YoungDiagram.ofPartition β).cells :=
+              (YoungDiagram.mem_cells _).2 (YoungDiagram.mem_iff_lt_rowLen.2 hj)
+            exact YoungDiagram.mem_iff_lt_rowLen.1 ((YoungDiagram.mem_cells _).1 (hgood.1 hmem))
+        have heq := Finset.eq_of_subset_of_card_le hsub (by
+          rw [← YoungDiagram.card, ← YoungDiagram.card, YoungDiagram.card_ofPartition,
+            YoungDiagram.card_ofPartition])
+        exact hνne (ofPartition_injective _ (by ext x; exact (Finset.ext_iff.1 heq x).symm))
+      have hsum_lt : ∑ i : Fin p, (YoungDiagram.ofPartition ν).rowLen i.val <
+          ∑ i : Fin p, (YoungDiagram.ofPartition mu).rowLen i.val :=
+        Finset.sum_lt_sum (fun i _ => hν_le i.val i.2) (by
+          obtain ⟨i, hip, hlt⟩ := hν_lt_ex
+          exact ⟨⟨i, hip⟩, Finset.mem_univ _, hlt⟩)
+      have hno : ∀ T : ssytBounded (YoungDiagram.ofPartition ν) r,
+          T.labelCount ≠ fillContent (hwFill mu r hmu_colLen) := by
+        intro T hT
+        have h1 : ∑ i : Fin p, T.labelCount ⟨i.val, by omega⟩ ≤
+            ∑ i : Fin p, (YoungDiagram.ofPartition ν).rowLen i.val := by
+          have hA : ∑ i : Fin p, T.labelCount ⟨i.val, by omega⟩ =
+              ((YoungDiagram.ofPartition ν).cells.filter fun c => T.1 c.1 c.2 < p).card := by
+            trans ∑ i : Fin p,
+                ((YoungDiagram.ofPartition ν).cells.filter fun c => T.1 c.1 c.2 = i.val).card
+            · refine Finset.sum_congr rfl fun i _ => ?_
+              simp only [ssytBounded.labelCount, ssytBounded.label]
+              refine Finset.card_bij (fun c _ => c.1)
+                (fun c hc => Finset.mem_filter.2 ⟨c.2, by
+                  have := congrArg Fin.val (Finset.mem_filter.1 hc).2; simpa using this⟩)
+                (fun _ _ _ _ h => Subtype.ext h)
+                (fun c hc => ⟨⟨c, (Finset.mem_filter.1 hc).1⟩, Finset.mem_filter.2
+                  ⟨Finset.mem_univ _, Fin.ext (Finset.mem_filter.1 hc).2⟩, rfl⟩)
+            · rw [← Finset.card_biUnion]
+              · congr 1; ext c
+                simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_filter]
+                exact ⟨fun ⟨i, hc, hci⟩ => ⟨hc, by omega⟩,
+                  fun ⟨hc, hlt⟩ => ⟨⟨T.1 c.1 c.2, hlt⟩, hc, rfl⟩⟩
+              · intro i _ j _ hij
+                exact Finset.disjoint_left.2 fun c hci hcj =>
+                  hij (Fin.ext ((Finset.mem_filter.1 hci).2.symm.trans (Finset.mem_filter.1 hcj).2))
+          have hB : ∑ i : Fin p, (YoungDiagram.ofPartition ν).rowLen i.val =
+              ((YoungDiagram.ofPartition ν).cells.filter fun c => c.1 < p).card := by
+            trans ∑ i : Fin p,
+                ((YoungDiagram.ofPartition ν).cells.filter fun c => c.1 = i.val).card
+            · refine Finset.sum_congr rfl fun i _ => ?_; rw [YoungDiagram.rowLen_eq_card]; rfl
+            · rw [← Finset.card_biUnion]
+              · congr 1; ext c
+                simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_filter]
+                exact ⟨fun ⟨i, hc, hci⟩ => ⟨hc, by omega⟩,
+                  fun ⟨hc, hlt⟩ => ⟨⟨c.1, hlt⟩, hc, rfl⟩⟩
+              · intro i _ j _ hij
+                exact Finset.disjoint_left.2 fun c hci hcj =>
+                  hij (Fin.ext ((Finset.mem_filter.1 hci).2.symm.trans (Finset.mem_filter.1 hcj).2))
+          rw [hA, hB]
+          refine Finset.card_le_card fun c hc => ?_
+          rw [Finset.mem_filter] at hc ⊢
+          exact ⟨hc.1, lt_of_le_of_lt (ssyt_row_le_entry T.1
+            ((YoungDiagram.mem_cells _).1 hc.1)) hc.2⟩
+        have h2 : ∑ i : Fin p, T.labelCount ⟨i.val, by omega⟩ =
+            ∑ i : Fin p, (YoungDiagram.ofPartition mu).rowLen i.val := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [hT, fillContent_hwFill mu r hmu_colLen]
+          simp only [ssytBounded.labelCount, ssytBounded.label, ssytBounded.highestWeight,
+            YoungDiagram.rowLen_eq_card, YoungDiagram.row]
+          refine Finset.card_bij (fun c _ => c.1)
+            (fun c hc => Finset.mem_filter.2 ⟨c.2, by
+              have := congrArg Fin.val (Finset.mem_filter.1 hc).2
+              simp only [SemistandardYoungTableau.highestWeight_apply,
+                (YoungDiagram.mem_cells _).1 c.2, ite_true] at this
+              exact this⟩)
+            (fun _ _ _ _ h => Subtype.ext h)
+            (fun c hc => ⟨⟨c, (Finset.mem_filter.1 hc).1⟩, Finset.mem_filter.2 ⟨Finset.mem_univ _,
+              Fin.ext (by
+                simp only [SemistandardYoungTableau.highestWeight_apply,
+                  (YoungDiagram.mem_cells _).1 (Finset.mem_filter.1 hc).1, ite_true]
+                exact (Finset.mem_filter.1 hc).2)⟩, rfl⟩)
+        omega
+      have hZw0 : centralProj (d := r) ν * weightProj (fillContent (hwFill mu r hmu_colLen)) = 0 :=
+        centralProj_mul_weightProj_eq_zero_of_no_ssyt ν _ hno
+      calc centralProj (d := r) ν *ᵥ v0
+          = (centralProj (d := r) ν * weightProj (fillContent (hwFill mu r hmu_colLen))) *ᵥ v0 := by
+            rw [← Matrix.mulVec_mulVec, hw0_v0]
+        _ = 0 := by rw [hZw0, Matrix.zero_mulVec]
+    · have hBn_comm : centralProj (d := r) ν * Bn = Bn * centralProj (d := r) ν := by
+        rw [show Bn = purePeelingBn r β from rfl, purePeelingBn_alg, centralProj, ← map_mul,
+          ← map_mul, centralIdempotent_mul_comm]
+      have hZBn_psd : (centralProj (d := r) ν * Bn).PosSemidef := by
+        have hBn_idem : Bn * Bn = Bn := by
+          rw [show Bn = kronMat hm_n (centralProj (d := r) β)
+              (centralProj (d := r) (colPart (a + p + p - (a + p)))) from rfl,
+            kronMat_mul, centralProj_mul_self, centralProj_mul_self]
+        have hBn_herm : Bnᴴ = Bn := by
+          rw [show Bn = kronMat hm_n (centralProj (d := r) β)
+              (centralProj (d := r) (colPart (a + p + p - (a + p)))) from rfl,
+            kronMat_conjTranspose, (centralProj_isHermitian _).eq, (centralProj_isHermitian _).eq]
+        have h := Matrix.posSemidef_conjTranspose_mul_self (centralProj (d := r) ν * Bn)
+        rw [Matrix.conjTranspose_mul, hBn_herm, (centralProj_isHermitian ν).eq, Matrix.mul_assoc,
+          ← Matrix.mul_assoc (centralProj (d := r) ν), centralProj_mul_self, ← Matrix.mul_assoc,
+          ← hBn_comm, Matrix.mul_assoc, hBn_idem] at h
+        exact h
+      have hZBn0 : centralProj (d := r) ν * Bn = 0 := by
+        refine eq_zero_of_posSemidef_trace_eq_zero hZBn_psd ?_
+        rw [hBn_comm, show Bn = purePeelingBn r β from rfl, purePeelingBn_alg,
+          trace_tensorAction_mul_centralProj ν, tau_blockLeft_mul_blockRight_colPart hm_n,
+          lrCoeff_colPart hm_n, ite_eq_right hgood, mul_zero, mul_zero]
+      calc centralProj (d := r) ν *ᵥ v0 = (centralProj (d := r) ν * Bn) *ᵥ v0 := by
+            rw [← Matrix.mulVec_mulVec, hBn_v0]
+        _ = 0 := by rw [hZBn0, Matrix.zero_mulVec]
+  intro ν hνne
+  have hZν_H : centralProj (d := r) ν * H = 0 := by
+    have h1 : (1 - centralProj (d := r) ν) * H = H := by
+      refine mul_haarGram_of_mulVec v0 (1 - centralProj (d := r) ν) fun U => ?_
+      rw [Matrix.sub_mulVec, Matrix.one_mulVec]
+      have hZU : centralProj (d := r) ν * tensorMat (fun _ : Fin (a + p +
+        p) => (U : Matrix (Fin r) (Fin r) ℂ)) =
+          tensorMat (fun _ : Fin (a + p + p) => (U : Matrix (Fin r) (Fin r) ℂ)) *
+            centralProj (d := r) ν :=
+        tensorAction_mul_tensorMat _ _
+      change tensorOrbit v0 U - centralProj (d := r) ν *ᵥ (tensorMat (fun _ =>
+        (U : Matrix _ _ ℂ)) *ᵥ v0) =
+        tensorOrbit v0 U
+      rw [Matrix.mulVec_mulVec, hZU, ← Matrix.mulVec_mulVec, hZν_v0 ν hνne, Matrix.mulVec_zero,
+        sub_zero]
+    rw [Matrix.sub_mul, Matrix.one_mul, sub_eq_self] at h1
+    exact h1
+  simp only [Hbar, purePeelingHbar, Matrix.mul_smul, Matrix.mul_sum]
+  rw [Finset.sum_eq_zero, smul_zero]
+  intro σ _
+  have hZσ : centralProj (d := r) ν * permTensorMat (d := r) (blockPerm hm_n σ 1) =
+      permTensorMat (d := r) (blockPerm hm_n σ 1) * centralProj (d := r) ν := by
+    rw [centralProj, ← one_smul ℂ (permTensorMat (d := r) _), ← tensorAction_single, ← map_mul,
+      ← map_mul, centralIdempotent_mul_comm]
+  rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hZσ, Matrix.mul_assoc (permTensorMat (d := r) _),
+    hZν_H, Matrix.mul_zero, Matrix.zero_mul]
+
 private theorem purePeelingHbar_kill_and_trace {a p r : ℕ} (hp : 1 ≤ p) (hpr : p ≤ r)
     (β : Nat.Partition (a + p)) (hβ_colLen : (YoungDiagram.ofPartition β).colLen 0 ≤ r)
     (mu : Nat.Partition (a + p + p)) (hmu_colLen : (YoungDiagram.ofPartition mu).colLen 0 ≤ r)
@@ -5574,291 +6120,19 @@ private theorem purePeelingHbar_kill_and_trace {a p r : ℕ} (hp : 1 ≤ p) (hpr
         (centralProj (d := r) (colPart (a + p + p - (a + p)))) from rfl,
       kronMat_mulVec_kronVec]
     have hu : centralProj (d := r) β *ᵥ u0 = u0 := by
-      have hv : u0 = tensorAction (d := r) (youngIdempotent β) *ᵥ Pi.single (hwFill β r hβ_colLen) 1 := by
+      have hv : u0 = tensorAction (d := r) (youngIdempotent β) *ᵥ Pi.single
+        (hwFill β r hβ_colLen) 1 := by
         funext f; simp [u0, hwVec, Matrix.mulVec, dotProduct, Pi.single_apply]
       rw [hv, Matrix.mulVec_mulVec, centralProj, ← map_mul, centralIdempotent_mul_youngIdempotent]
     have hw : centralProj (d := r) (colPart (a + p + p - (a + p))) *ᵥ w0 = w0 := by
       have hv : w0 = tensorAction (d := r) (youngIdempotent (colPart (a + p + p - (a + p)))) *ᵥ
-          Pi.single (hwFill (colPart (a + p + p - (a + p))) r (by rw [colPart_colLen]; omega)) 1 := by
+          Pi.single (hwFill (colPart (a + p + p - (a + p))) r
+            (by rw [colPart_colLen]; omega)) 1 := by
         funext f; simp [w0, hwVec, Matrix.mulVec, dotProduct, Pi.single_apply]
       rw [hv, Matrix.mulVec_mulVec, centralProj, ← map_mul, centralIdempotent_mul_youngIdempotent]
     rw [hu, hw]
-  have hw0_v0 : weightProj (fillContent (hwFill mu r hmu_colLen)) *ᵥ v0 = v0 := by
-    have hmu_w : fillContent (hwFill mu r hmu_colLen) =
-        fun i : Fin r => fillContent (hwFill β r hβ_colLen) i +
-          fillContent (hwFill (colPart (a + p + p - (a + p))) r (by rw [colPart_colLen]; omega)) i := by
-      have hcnt : ∀ {M : ℕ} (q : Nat.Partition M) (hq : (YoungDiagram.ofPartition q).colLen 0 ≤ r) (i : Fin r),
-          fillContent (hwFill q r hq) i = (YoungDiagram.ofPartition q).rowLen i.val := by
-        intro M q hq i
-        rw [fillContent_hwFill q r hq]
-        simp only [ssytBounded.labelCount, ssytBounded.label, ssytBounded.highestWeight,
-          YoungDiagram.rowLen_eq_card, YoungDiagram.row]
-        refine Finset.card_bij (fun c _ => c.1)
-          (fun c hc => Finset.mem_filter.2 ⟨c.2, by
-            have := congrArg Fin.val (Finset.mem_filter.1 hc).2
-            simp only [SemistandardYoungTableau.highestWeight_apply,
-              (YoungDiagram.mem_cells _).1 c.2, ite_true] at this
-            exact this⟩)
-          (fun _ _ _ _ h => Subtype.ext h)
-          (fun c hc => ⟨⟨c, (Finset.mem_filter.1 hc).1⟩, Finset.mem_filter.2 ⟨Finset.mem_univ _,
-            Fin.ext (by
-              simp only [SemistandardYoungTableau.highestWeight_apply,
-                (YoungDiagram.mem_cells _).1 (Finset.mem_filter.1 hc).1, ite_true]
-              exact (Finset.mem_filter.1 hc).2)⟩, rfl⟩)
-      funext i
-      rw [hcnt mu hmu_colLen i, hcnt β hβ_colLen i, hcnt (colPart _) _ i, hmu_β i.val]
-      have hcol_row : (YoungDiagram.ofPartition (colPart (a + p + p - (a + p)))).rowLen i.val =
-          if i.val < p then 1 else 0 := by
-        have hμ : YoungDiagram.ofPartition (colPart (a + p + p - (a + p))) =
-            (YoungDiagram.ofPartition (Nat.Partition.indiscrete (a + p + p - (a + p)))).transpose := by
-          simp [colPart, Nat.Partition.conjugate]
-        have hlen : a + p + p - (a + p) = p := by omega
-        by_cases hip : i.val < p
-        · rw [ite_eq_left hip]
-          refine le_antisymm ?_ ?_
-          · by_contra hlt
-            have hmem : (i.val, 1) ∈ YoungDiagram.ofPartition (colPart (a + p + p - (a + p))) :=
-              YoungDiagram.mem_iff_lt_rowLen.2 (by omega)
-            rw [hμ, YoungDiagram.mem_transpose] at hmem
-            have hcol0 := YoungDiagram.mem_iff_lt_colLen.1
-              ((YoungDiagram.ofPartition (Nat.Partition.indiscrete (a + p + p - (a + p)))).up_left_mem
-                le_rfl (Nat.zero_le _) hmem)
-            have hparts : (Nat.Partition.indiscrete (a + p + p - (a + p))).parts = {p} := by
-              simp [Nat.Partition.indiscrete, Nat.Partition.ofSums, hlen, show p ≠ 0 by omega]
-            have hcl : (YoungDiagram.ofPartition (Nat.Partition.indiscrete (a + p + p - (a + p)))).colLen 0 = 1 := by
-              rw [colLen_ofPartition, hparts]; simp
-            omega
-          · by_contra hlt
-            have hmem : (i.val, 0) ∈ YoungDiagram.ofPartition (colPart (a + p + p - (a + p))) :=
-              YoungDiagram.mem_iff_lt_colLen.2 (by rw [colPart_colLen]; omega)
-            have := YoungDiagram.mem_iff_lt_rowLen.1 hmem
-            omega
-        · rw [ite_eq_right hip]
-          by_contra hne
-          have hmem : (i.val, 0) ∈ YoungDiagram.ofPartition (colPart (a + p + p - (a + p))) :=
-            YoungDiagram.mem_iff_lt_rowLen.2 (Nat.pos_of_ne_zero hne)
-          have := YoungDiagram.mem_iff_lt_colLen.1 hmem
-          rw [colPart_colLen] at this; omega
-      rw [hcol_row]
-      by_cases hip : i.val < p <;> simp [hip]
-    have hu_w : weightProj (fillContent (hwFill β r hβ_colLen)) *ᵥ u0 = u0 := by
-      rw [show u0 = youngWeightMat (d := r) β (fillContent (hwFill β r hβ_colLen)) *ᵥ
-          Pi.single (hwFill β r hβ_colLen) 1 from (youngWeightMat_mulVec_single_hwFill β r hβ_colLen).symm,
-        youngWeightMat, Matrix.mulVec_mulVec, ← Matrix.mul_assoc, ← tensorAction_mul_weightProj_comm,
-        Matrix.mul_assoc, weightProj_mul_self]
-    have hw_w : weightProj (fillContent (hwFill (colPart (a + p + p - (a + p))) r
-        (by rw [colPart_colLen]; omega))) *ᵥ w0 = w0 := by
-      rw [show w0 = youngWeightMat (d := r) (colPart (a + p + p - (a + p)))
-          (fillContent (hwFill (colPart (a + p + p - (a + p))) r (by rw [colPart_colLen]; omega))) *ᵥ
-          Pi.single _ 1 from (youngWeightMat_mulVec_single_hwFill _ r _).symm,
-        youngWeightMat, Matrix.mulVec_mulVec, ← Matrix.mul_assoc, ← tensorAction_mul_weightProj_comm,
-        Matrix.mul_assoc, weightProj_mul_self]
-    funext f
-    simp only [weightProj, Matrix.mulVec_diagonal]
-    have hsplit_fc : ∀ i : Fin r, fillContent f i =
-        fillContent (splitFun hm_n f).1 i + fillContent (splitFun hm_n f).2 i := by
-      intro i
-      unfold fillContent
-      have h1 : (Finset.univ.filter fun k : Fin (a + p + p) => f k = i).card =
-          (Finset.univ.filter fun x : Fin (a + p) ⊕ Fin (a + p + p - (a + p)) =>
-            f (blockEquiv hm_n x) = i).card := by
-        symm
-        refine Finset.card_bij (fun x _ => blockEquiv hm_n x)
-          (fun x hx => Finset.mem_filter.2 ⟨Finset.mem_univ _, (Finset.mem_filter.1 hx).2⟩)
-          (fun _ _ _ _ h => (blockEquiv hm_n).injective h)
-          (fun k hk => ⟨(blockEquiv hm_n).symm k, Finset.mem_filter.2 ⟨Finset.mem_univ _, by
-            simpa using (Finset.mem_filter.1 hk).2⟩, by simp⟩)
-      rw [h1]
-      have hdisj : Finset.univ.filter (fun x : Fin (a + p) ⊕ Fin (a + p + p - (a + p)) =>
-            f (blockEquiv hm_n x) = i) =
-          (Finset.univ.filter fun j : Fin (a + p) => (splitFun hm_n f).1 j = i).image Sum.inl ∪
-          (Finset.univ.filter fun j : Fin (a + p + p - (a + p)) => (splitFun hm_n f).2 j = i).image Sum.inr := by
-        ext x; cases x with
-        | inl j =>
-          simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union,
-            Finset.mem_image, reduceCtorEq, and_false, exists_false, or_false]
-          exact ⟨fun h => ⟨j, h, rfl⟩, fun ⟨a, ha, heq⟩ => by cases heq; exact ha⟩
-        | inr j =>
-          simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union,
-            Finset.mem_image, reduceCtorEq, and_false, exists_false, false_or]
-          exact ⟨fun h => ⟨j, h, rfl⟩, fun ⟨a, ha, heq⟩ => by cases heq; exact ha⟩
-      rw [hdisj, Finset.card_union_of_disjoint]
-      · rw [Finset.card_image_of_injective _ Sum.inl_injective,
-          Finset.card_image_of_injective _ Sum.inr_injective]
-      · rw [Finset.disjoint_left]; intro x hx1 hx2
-        obtain ⟨_, _, rfl⟩ := Finset.mem_image.1 hx1
-        obtain ⟨_, _, h2⟩ := Finset.mem_image.1 hx2
-        exact Sum.inr_ne_inl h2
-    by_cases hv : v0 f = 0
-    · simp [hv]
-    · have hu_ne : u0 (splitFun hm_n f).1 ≠ 0 := left_ne_zero_of_mul hv
-      have hw_ne : w0 (splitFun hm_n f).2 ≠ 0 := right_ne_zero_of_mul hv
-      have hf1 : fillContent (splitFun hm_n f).1 = fillContent (hwFill β r hβ_colLen) := by
-        have := congrFun hu_w (splitFun hm_n f).1
-        simp only [weightProj, Matrix.mulVec_diagonal] at this
-        by_contra hne; rw [ite_eq_right hne, zero_mul] at this; exact hu_ne this.symm
-      have hf2 : fillContent (splitFun hm_n f).2 =
-          fillContent (hwFill (colPart (a + p + p - (a + p))) r (by rw [colPart_colLen]; omega)) := by
-        have := congrFun hw_w (splitFun hm_n f).2
-        simp only [weightProj, Matrix.mulVec_diagonal] at this
-        by_contra hne; rw [ite_eq_right hne, zero_mul] at this; exact hw_ne this.symm
-      have hfc : fillContent f = fillContent (hwFill mu r hmu_colLen) := by
-        funext i; rw [hsplit_fc i, hf1, hf2, hmu_w]
-      simp [hfc]
-  have hZν_Hbar : ∀ ν : Nat.Partition (a + p + p), ν ≠ mu → centralProj (d := r) ν * Hbar = 0 := by
-    have hZν_v0 : ∀ ν : Nat.Partition (a + p + p), ν ≠ mu → centralProj (d := r) ν *ᵥ v0 = 0 := by
-      intro ν hνne
-      by_cases hgood : (YoungDiagram.ofPartition β).cells ⊆ (YoungDiagram.ofPartition ν).cells ∧
-          NoHoriz ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition β).cells)
-      · have hν_le : ∀ i < p, (YoungDiagram.ofPartition ν).rowLen i ≤ (YoungDiagram.ofPartition mu).rowLen i := by
-          intro i hip
-          rw [hmu_β i, ite_eq_left hip]
-          by_contra hlt
-          have h1 : (i, (YoungDiagram.ofPartition β).rowLen i) ∈
-              (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition β).cells := by
-            rw [Finset.mem_sdiff, YoungDiagram.mem_cells, YoungDiagram.mem_cells,
-              YoungDiagram.mem_iff_lt_rowLen, YoungDiagram.mem_iff_lt_rowLen]; omega
-          have h2 : (i, (YoungDiagram.ofPartition β).rowLen i + 1) ∈
-              (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition β).cells := by
-            rw [Finset.mem_sdiff, YoungDiagram.mem_cells, YoungDiagram.mem_cells,
-              YoungDiagram.mem_iff_lt_rowLen, YoungDiagram.mem_iff_lt_rowLen]; omega
-          exact hgood.2 _ h1 h2
-        have hν_lt_ex : ∃ i < p, (YoungDiagram.ofPartition ν).rowLen i < (YoungDiagram.ofPartition mu).rowLen i := by
-          by_contra hall
-          push Not at hall
-          have hsub : (YoungDiagram.ofPartition mu).cells ⊆ (YoungDiagram.ofPartition ν).cells := by
-            intro ⟨i, j⟩ hj
-            rw [YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen] at hj ⊢
-            by_cases hip : i < p
-            · have := hall i hip; omega
-            · rw [hmu_β i, ite_eq_right hip] at hj
-              have hmem : (i, j) ∈ (YoungDiagram.ofPartition β).cells :=
-                (YoungDiagram.mem_cells _).2 (YoungDiagram.mem_iff_lt_rowLen.2 hj)
-              exact YoungDiagram.mem_iff_lt_rowLen.1 ((YoungDiagram.mem_cells _).1 (hgood.1 hmem))
-          have heq := Finset.eq_of_subset_of_card_le hsub (by
-            rw [← YoungDiagram.card, ← YoungDiagram.card, YoungDiagram.card_ofPartition,
-              YoungDiagram.card_ofPartition])
-          exact hνne (ofPartition_injective _ (by ext x; exact (Finset.ext_iff.1 heq x).symm))
-        have hsum_lt : ∑ i : Fin p, (YoungDiagram.ofPartition ν).rowLen i.val <
-            ∑ i : Fin p, (YoungDiagram.ofPartition mu).rowLen i.val :=
-          Finset.sum_lt_sum (fun i _ => hν_le i.val i.2) (by
-            obtain ⟨i, hip, hlt⟩ := hν_lt_ex
-            exact ⟨⟨i, hip⟩, Finset.mem_univ _, hlt⟩)
-        have hno : ∀ T : ssytBounded (YoungDiagram.ofPartition ν) r,
-            T.labelCount ≠ fillContent (hwFill mu r hmu_colLen) := by
-          intro T hT
-          have h1 : ∑ i : Fin p, T.labelCount ⟨i.val, by omega⟩ ≤
-              ∑ i : Fin p, (YoungDiagram.ofPartition ν).rowLen i.val := by
-            have hA : ∑ i : Fin p, T.labelCount ⟨i.val, by omega⟩ =
-                ((YoungDiagram.ofPartition ν).cells.filter fun c => T.1 c.1 c.2 < p).card := by
-              trans ∑ i : Fin p,
-                  ((YoungDiagram.ofPartition ν).cells.filter fun c => T.1 c.1 c.2 = i.val).card
-              · refine Finset.sum_congr rfl fun i _ => ?_
-                simp only [ssytBounded.labelCount, ssytBounded.label]
-                refine Finset.card_bij (fun c _ => c.1)
-                  (fun c hc => Finset.mem_filter.2 ⟨c.2, by
-                    have := congrArg Fin.val (Finset.mem_filter.1 hc).2; simpa using this⟩)
-                  (fun _ _ _ _ h => Subtype.ext h)
-                  (fun c hc => ⟨⟨c, (Finset.mem_filter.1 hc).1⟩, Finset.mem_filter.2
-                    ⟨Finset.mem_univ _, Fin.ext (Finset.mem_filter.1 hc).2⟩, rfl⟩)
-              · rw [← Finset.card_biUnion]
-                · congr 1; ext c
-                  simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_filter]
-                  exact ⟨fun ⟨i, hc, hci⟩ => ⟨hc, by omega⟩,
-                    fun ⟨hc, hlt⟩ => ⟨⟨T.1 c.1 c.2, hlt⟩, hc, rfl⟩⟩
-                · intro i _ j _ hij
-                  exact Finset.disjoint_left.2 fun c hci hcj =>
-                    hij (Fin.ext ((Finset.mem_filter.1 hci).2.symm.trans (Finset.mem_filter.1 hcj).2))
-            have hB : ∑ i : Fin p, (YoungDiagram.ofPartition ν).rowLen i.val =
-                ((YoungDiagram.ofPartition ν).cells.filter fun c => c.1 < p).card := by
-              trans ∑ i : Fin p,
-                  ((YoungDiagram.ofPartition ν).cells.filter fun c => c.1 = i.val).card
-              · refine Finset.sum_congr rfl fun i _ => ?_; rw [YoungDiagram.rowLen_eq_card]; rfl
-              · rw [← Finset.card_biUnion]
-                · congr 1; ext c
-                  simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_filter]
-                  exact ⟨fun ⟨i, hc, hci⟩ => ⟨hc, by omega⟩,
-                    fun ⟨hc, hlt⟩ => ⟨⟨c.1, hlt⟩, hc, rfl⟩⟩
-                · intro i _ j _ hij
-                  exact Finset.disjoint_left.2 fun c hci hcj =>
-                    hij (Fin.ext ((Finset.mem_filter.1 hci).2.symm.trans (Finset.mem_filter.1 hcj).2))
-            rw [hA, hB]
-            refine Finset.card_le_card fun c hc => ?_
-            rw [Finset.mem_filter] at hc ⊢
-            exact ⟨hc.1, lt_of_le_of_lt (ssyt_row_le_entry T.1 ((YoungDiagram.mem_cells _).1 hc.1)) hc.2⟩
-          have h2 : ∑ i : Fin p, T.labelCount ⟨i.val, by omega⟩ =
-              ∑ i : Fin p, (YoungDiagram.ofPartition mu).rowLen i.val := by
-            refine Finset.sum_congr rfl fun i _ => ?_
-            rw [hT, fillContent_hwFill mu r hmu_colLen]
-            simp only [ssytBounded.labelCount, ssytBounded.label, ssytBounded.highestWeight,
-              YoungDiagram.rowLen_eq_card, YoungDiagram.row]
-            refine Finset.card_bij (fun c _ => c.1)
-              (fun c hc => Finset.mem_filter.2 ⟨c.2, by
-                have := congrArg Fin.val (Finset.mem_filter.1 hc).2
-                simp only [SemistandardYoungTableau.highestWeight_apply,
-                  (YoungDiagram.mem_cells _).1 c.2, ite_true] at this
-                exact this⟩)
-              (fun _ _ _ _ h => Subtype.ext h)
-              (fun c hc => ⟨⟨c, (Finset.mem_filter.1 hc).1⟩, Finset.mem_filter.2 ⟨Finset.mem_univ _,
-                Fin.ext (by
-                  simp only [SemistandardYoungTableau.highestWeight_apply,
-                    (YoungDiagram.mem_cells _).1 (Finset.mem_filter.1 hc).1, ite_true]
-                  exact (Finset.mem_filter.1 hc).2)⟩, rfl⟩)
-          omega
-        have hZw0 : centralProj (d := r) ν * weightProj (fillContent (hwFill mu r hmu_colLen)) = 0 :=
-          centralProj_mul_weightProj_eq_zero_of_no_ssyt ν _ hno
-        calc centralProj (d := r) ν *ᵥ v0
-            = (centralProj (d := r) ν * weightProj (fillContent (hwFill mu r hmu_colLen))) *ᵥ v0 := by
-              rw [← Matrix.mulVec_mulVec, hw0_v0]
-          _ = 0 := by rw [hZw0, Matrix.zero_mulVec]
-      · have hBn_comm : centralProj (d := r) ν * Bn = Bn * centralProj (d := r) ν := by
-          rw [show Bn = purePeelingBn r β from rfl, purePeelingBn_alg, centralProj, ← map_mul,
-            ← map_mul, centralIdempotent_mul_comm]
-        have hZBn_psd : (centralProj (d := r) ν * Bn).PosSemidef := by
-          have hBn_idem : Bn * Bn = Bn := by
-            rw [show Bn = kronMat hm_n (centralProj (d := r) β)
-                (centralProj (d := r) (colPart (a + p + p - (a + p)))) from rfl,
-              kronMat_mul, centralProj_mul_self, centralProj_mul_self]
-          have hBn_herm : Bnᴴ = Bn := by
-            rw [show Bn = kronMat hm_n (centralProj (d := r) β)
-                (centralProj (d := r) (colPart (a + p + p - (a + p)))) from rfl,
-              kronMat_conjTranspose, (centralProj_isHermitian _).eq, (centralProj_isHermitian _).eq]
-          have h := Matrix.posSemidef_conjTranspose_mul_self (centralProj (d := r) ν * Bn)
-          rw [Matrix.conjTranspose_mul, hBn_herm, (centralProj_isHermitian ν).eq, Matrix.mul_assoc,
-            ← Matrix.mul_assoc (centralProj (d := r) ν), centralProj_mul_self, ← Matrix.mul_assoc,
-            ← hBn_comm, Matrix.mul_assoc, hBn_idem] at h
-          exact h
-        have hZBn0 : centralProj (d := r) ν * Bn = 0 := by
-          refine eq_zero_of_posSemidef_trace_eq_zero hZBn_psd ?_
-          rw [hBn_comm, show Bn = purePeelingBn r β from rfl, purePeelingBn_alg,
-            trace_tensorAction_mul_centralProj ν, tau_blockLeft_mul_blockRight_colPart hm_n,
-            lrCoeff_colPart hm_n, ite_eq_right hgood, mul_zero, mul_zero]
-        calc centralProj (d := r) ν *ᵥ v0 = (centralProj (d := r) ν * Bn) *ᵥ v0 := by
-              rw [← Matrix.mulVec_mulVec, hBn_v0]
-          _ = 0 := by rw [hZBn0, Matrix.zero_mulVec]
-    intro ν hνne
-    have hZν_H : centralProj (d := r) ν * H = 0 := by
-      have h1 : (1 - centralProj (d := r) ν) * H = H := by
-        refine mul_haarGram_of_mulVec v0 (1 - centralProj (d := r) ν) fun U => ?_
-        rw [Matrix.sub_mulVec, Matrix.one_mulVec]
-        have hZU : centralProj (d := r) ν * tensorMat (fun _ : Fin (a + p + p) => (U : Matrix (Fin r) (Fin r) ℂ)) =
-            tensorMat (fun _ : Fin (a + p + p) => (U : Matrix (Fin r) (Fin r) ℂ)) * centralProj (d := r) ν :=
-          tensorAction_mul_tensorMat _ _
-        change tensorOrbit v0 U - centralProj (d := r) ν *ᵥ (tensorMat (fun _ => (U : Matrix _ _ ℂ)) *ᵥ v0) =
-          tensorOrbit v0 U
-        rw [Matrix.mulVec_mulVec, hZU, ← Matrix.mulVec_mulVec, hZν_v0 ν hνne, Matrix.mulVec_zero,
-          sub_zero]
-      rw [Matrix.sub_mul, Matrix.one_mul, sub_eq_self] at h1
-      exact h1
-    simp only [Hbar, purePeelingHbar, Matrix.mul_smul, Matrix.mul_sum]
-    rw [Finset.sum_eq_zero, smul_zero]
-    intro σ _
-    have hZσ : centralProj (d := r) ν * permTensorMat (d := r) (blockPerm hm_n σ 1) =
-        permTensorMat (d := r) (blockPerm hm_n σ 1) * centralProj (d := r) ν := by
-      rw [centralProj, ← one_smul ℂ (permTensorMat (d := r) _), ← tensorAction_single, ← map_mul,
-        ← map_mul, centralIdempotent_mul_comm]
-    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hZσ, Matrix.mul_assoc (permTensorMat (d := r) _),
-      hZν_H, Matrix.mul_zero, Matrix.zero_mul]
+  have hw0_v0 := weightProj_kron_hwVec hp hpr β hβ_colLen mu hmu_colLen hmu_β hm_n
+  have hZν_Hbar := centralProj_mul_Hbar_eq_zero hpr β hβ_colLen mu hmu_colLen hmu_β hBn_v0 hw0_v0
   have htr_Hbar_ne : Matrix.trace Hbar ≠ 0 := by
     have htr_H : Matrix.trace H = star v0 ⬝ᵥ v0 := by
       have h1 := integral_star_dotProduct_mulVec v0 (1 : Matrix (Fin (a + p + p) → Fin r) _ ℂ)
@@ -5907,9 +6181,11 @@ private theorem purePeelingHbar_kill_and_trace {a p r : ℕ} (hp : 1 ≤ p) (hpr
     have hre := congrArg Complex.re h0
     simp only [dotProduct, Pi.star_apply, Complex.re_sum, Complex.zero_re] at hre
     have hterm_re : ∀ g, (star (v0 g) * v0 g).re = ‖v0 g‖ ^ 2 := fun g => by
-      rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_re]
+      rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq,
+        Complex.ofReal_re]
     simp_rw [hterm_re] at hre
-    have hf0 := (Finset.sum_eq_zero_iff_of_nonneg fun g _ => sq_nonneg ‖v0 g‖).1 hre f (Finset.mem_univ f)
+    have hf0 := (Finset.sum_eq_zero_iff_of_nonneg fun g _ => sq_nonneg ‖v0 g‖).1 hre f
+      (Finset.mem_univ f)
     exact hf (norm_eq_zero.1 (sq_eq_zero_iff.1 hf0))
   have hHbar_Bn : Bn * Hbar = Hbar := by
     have hBn_H : Bn * H = H := by
@@ -5967,12 +6243,14 @@ private theorem purePeelingHhat_comm_U {a p r : ℕ} (hpr : p ≤ r)
     rw [hHbar_def, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sum, Finset.sum_mul]
     refine congrArg ((((a + p).factorial : ℂ)⁻¹) • ·) ?_
     refine Finset.sum_congr rfl fun σ _ => ?_
-    have h1 : tensorMat (fun _ : Fin (a + p + p) => MU) * permTensorMat (d := r) (blockPerm hm_n σ 1) =
+    have h1 : tensorMat (fun _ : Fin (a + p + p) => MU) * permTensorMat (d :=
+      r) (blockPerm hm_n σ 1) =
         permTensorMat (d := r) (blockPerm hm_n σ 1) * tensorMat (fun _ : Fin (a + p + p) => MU) :=
       (permTensorMat_mul_tensorMat _ MU).symm
     have h2 : permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1) *
           (tensorMat (fun _ : Fin (a + p + p) => MU))ᴴ =
-        (tensorMat (fun _ : Fin (a + p + p) => MU))ᴴ * permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1) := by
+        (tensorMat (fun _ : Fin (a + p + p) => MU))ᴴ * permTensorMat (d :=
+          r) (blockPerm hm_n σ⁻¹ 1) := by
       rw [← tensorMat_conjTranspose]; exact permTensorMat_mul_tensorMat _ MUᴴ
     calc tensorMat (fun _ => MU) * (permTensorMat (d := r) (blockPerm hm_n σ 1) * H *
             permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1)) * (tensorMat (fun _ => MU))ᴴ
@@ -6058,7 +6336,8 @@ private theorem purePeelingHbar_PT_invariance {a p r : ℕ} (hpr : p ≤ r)
         permTensorMat (d := r) (blockPerm hm_n σ 1) * H *
           permTensorMat (d := r) (blockPerm hm_n σ⁻¹ 1) := rfl
   have hHbar_PT_psd : (partialTrans hm_n Hbar).PosSemidef := by
-    have hPT_H : (partialTrans hm_n H).PosSemidef := partialTrans_haarGram_kronVec_posSemidef hm_n u0 w0
+    have hPT_H : (partialTrans hm_n H).PosSemidef := partialTrans_haarGram_kronVec_posSemidef
+      hm_n u0 w0
     have hPT_eq : partialTrans hm_n Hbar =
         (((a + p).factorial : ℝ)⁻¹ : ℂ) •
           ∑ σ : Perm (Fin (a + p)),
@@ -6116,7 +6395,8 @@ private theorem purePeelingHbar_PT_invariance {a p r : ℕ} (hpr : p ≤ r)
           show Bnᴴ = Bn by
             rw [show Bn = kronMat hm_n (centralProj (d := r) β)
                 (centralProj (d := r) (colPart (a + p + p - (a + p)))) from rfl,
-              kronMat_conjTranspose, (centralProj_isHermitian _).eq, (centralProj_isHermitian _).eq],
+              kronMat_conjTranspose, (centralProj_isHermitian _).eq,
+                (centralProj_isHermitian _).eq],
           hHbar_herm] at this
       calc kronMat hm_n (centralProj (d := r) β) 1 * Hbar *
             kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p))))
@@ -6131,13 +6411,15 @@ private theorem purePeelingHbar_PT_invariance {a p r : ℕ} (hpr : p ≤ r)
                 rw [show Bn = kronMat hm_n (centralProj (d := r) β)
                     (centralProj (d := r) (colPart (a + p + p - (a + p)))) from rfl,
                   kronMat_mul, centralProj_mul_self, Matrix.one_mul],
-              show Bn * kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) = Bn by
+              show Bn * kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) =
+                Bn by
                 rw [show Bn = kronMat hm_n (centralProj (d := r) β)
                     (centralProj (d := r) (colPart (a + p + p - (a + p)))) from rfl,
                   kronMat_mul, Matrix.mul_one, centralProj_mul_self]]
         _ = Hbar := by rw [hHbar_Bn, hR]
     have h2 := congrArg (partialTrans hm_n) h1
-    have hR2 := partialTrans_conj_right hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p))))
+    have hR2 := partialTrans_conj_right hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a +
+      p))))
       (kronMat hm_n (centralProj (d := r) β) 1 * Hbar)
     rw [kronMat_one, Matrix.one_mul, Matrix.transpose_one, kronMat_one, Matrix.mul_one,
       centralProj_transpose] at hR2
@@ -6237,7 +6519,8 @@ private theorem purePeelingHhat_decomp {a p r : ℕ} (hp : 1 ≤ p) (hpr : p ≤
       tensorMat (fun _ : Fin (a + r) => (U : Matrix (Fin r) (Fin r) ℂ)) * purePeelingPγ hpr β η =
         purePeelingPγ hpr β η * tensorMat (fun _ : Fin (a + r) => (U : Matrix (Fin r) (Fin r) ℂ)) :=
     fun η U => by
-      rw [show purePeelingPγ hpr β η = tensorAction (d := r) (blockLeftAlg hm_N (centralIdempotent β) *
+      rw [show purePeelingPγ hpr β η = tensorAction (d :=
+        r) (blockLeftAlg hm_N (centralIdempotent β) *
           blockRightAlg hm_N (centralIdempotent (colPart (a + r - (a + p)))) *
           centralIdempotent η) by rw [map_mul, ← purePeelingBN_alg]; rfl]
       exact (tensorAction_mul_tensorMat _ _).symm
@@ -6270,7 +6553,8 @@ private theorem purePeelingHhat_decomp {a p r : ℕ} (hp : 1 ≤ p) (hpr : p ≤
           centralProj (d := r) γd * permTensorMat (d := r) (blockPerm hm_N σ τ) := by
         rw [centralProj, ← one_smul ℂ (permTensorMat (d := r) _), ← tensorAction_single,
           ← map_mul, ← map_mul, centralIdempotent_mul_comm]
-      simp only [purePeelingPγ, ← Matrix.mul_assoc]; rw [h1, Matrix.mul_assoc, h2, ← Matrix.mul_assoc]
+      simp only [purePeelingPγ, ← Matrix.mul_assoc]; rw [h1, Matrix.mul_assoc, h2,
+        ← Matrix.mul_assoc]
     have hXU : ∀ U : Matrix.unitaryGroup (Fin r) ℂ,
         tensorMat (fun _ : Fin (a + r) => (U : Matrix (Fin r) (Fin r) ℂ)) * X =
           X * tensorMat (fun _ : Fin (a + r) => (U : Matrix (Fin r) (Fin r) ℂ)) := fun U => by
@@ -6307,13 +6591,16 @@ private theorem purePeelingHhat_decomp {a p r : ℕ} (hp : 1 ≤ p) (hpr : p ≤
         (Matrix.trace (purePeelingPγ hpr β γd)).im = 0 := purePeelingPγ_trace_pos hpr hβ_colLen d
     have htr_eq := congrArg Matrix.trace hαC
     rw [Matrix.trace_smul, smul_eq_mul] at htr_eq
-    have hα_real : αC = (((Matrix.trace X).re / (Matrix.trace (purePeelingPγ hpr β γd)).re : ℝ) : ℂ) := by
+    have hα_real : αC = (((Matrix.trace X).re / (Matrix.trace
+      (purePeelingPγ hpr β γd)).re : ℝ) : ℂ) := by
       have hP_ne : Matrix.trace (purePeelingPγ hpr β γd) ≠ 0 := fun h => by
         have := congrArg Complex.re h; rw [Complex.zero_re] at this; linarith [hPγ_pos.1]
       apply mul_right_cancel₀ hP_ne
       rw [← htr_eq]
-      have hX_eq : Matrix.trace X = ((Matrix.trace X).re : ℂ) := Complex.ext rfl (by simp [htr_X_nn.2])
-      have hP_eq : Matrix.trace (purePeelingPγ hpr β γd) = ((Matrix.trace (purePeelingPγ hpr β γd)).re : ℂ) :=
+      have hX_eq : Matrix.trace X = ((Matrix.trace X).re : ℂ) :=
+        Complex.ext rfl (by simp [htr_X_nn.2])
+      have hP_eq : Matrix.trace (purePeelingPγ hpr β γd) =
+        ((Matrix.trace (purePeelingPγ hpr β γd)).re : ℂ) :=
         Complex.ext rfl (by simp [hPγ_pos.2])
       rw [hX_eq, hP_eq]
       simp only [Complex.ofReal_re]
@@ -6356,7 +6643,8 @@ private theorem purePeelingHhat_decomp {a p r : ℕ} (hp : 1 ≤ p) (hpr : p ≤
   rw [hdiag]
   symm
   refine Fintype.sum_of_injective (fun d : {δ : Nat.Partition a // IsLegalRem β δ} =>
-      deltaPlus d.1 (isLegalRem_colLen hβ_colLen d.2)) (deltaPlus_legal_injective hβ_colLen) _ _ ?_ ?_
+      deltaPlus d.1 (isLegalRem_colLen hβ_colLen d.2)) (deltaPlus_legal_injective hβ_colLen) _ _
+        ?_ ?_
   · intro γ hγ
     have hnot : ∀ d : {δ : Nat.Partition a // IsLegalRem β δ},
         deltaPlus d.1 (isLegalRem_colLen hβ_colLen d.2) ≠ γ := fun d hd => hγ ⟨d, hd⟩
@@ -6366,6 +6654,152 @@ private theorem purePeelingHhat_decomp {a p r : ℕ} (hp : 1 ≤ p) (hpr : p ≤
     exact (hαR_eq d).symm
 
 /-! #### Part C: Assembly of the pure peeling weights -/
+
+private theorem purePeeling_Hbar_eq_sum {a p r : ℕ} (hpr : p ≤ r)
+    (β : Nat.Partition (a + p))
+    (Hbar : Matrix (Fin (a + p + p) → Fin r) (Fin (a + p + p) → Fin r) ℂ)
+    (weights : {δ : Nat.Partition a // IsLegalRem β δ} → ℂ) :
+    let hm_n : a + p ≤ a + p + p := Nat.le_add_right (a + p) p
+    let J := hodgeJ a p r hpr
+    (partialTrans hm_n Hbar).PosSemidef →
+      purePeelingBn r β * partialTrans hm_n Hbar = partialTrans hm_n Hbar →
+      J * partialTrans hm_n Hbar * Jᴴ =
+        (∑ d, weights d •
+          (J * partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) * Jᴴ)) →
+      Hbar = ∑ d, weights d • tensorAction (d := r) (cSwapAvgOp β d.1) := by
+  intro hm_n J hHbar_PT_psd hHbar_PT_Bn hHhat_sum
+  set cHodge : ℂ := ((p.factorial * (r - p).factorial : ℕ) : ℂ)
+  have hcHodge_ne : cHodge ≠ 0 :=
+    Nat.cast_ne_zero.2 (Nat.mul_ne_zero (Nat.factorial_ne_zero p) (Nat.factorial_ne_zero (r - p)))
+  have hconj := congrArg (fun X => Jᴴ * X * J) hHhat_sum
+  simp only [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_smul, Matrix.smul_mul] at hconj
+  have hS_PT : ∀ (X : Matrix (Fin (a + p + p) → Fin r) (Fin (a + p + p) → Fin r) ℂ),
+      kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) * X = X →
+      X * kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) = X →
+      Jᴴ * (J * X * Jᴴ) * J = (cHodge * cHodge) • X := fun X hXL hXR => by
+    calc Jᴴ * (J * X * Jᴴ) * J = (Jᴴ * J) * X * (Jᴴ * J) := by simp only [Matrix.mul_assoc]
+      _ = (cHodge * cHodge) • (kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a +
+        p)))) *
+            X * kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p))))) := by
+          rw [hodgeJ_conjTranspose_mul a p r hpr]
+          simp only [Matrix.smul_mul, Matrix.mul_smul, smul_smul]; rfl
+      _ = (cHodge * cHodge) • X := by rw [hXL, hXR]
+  have hHbar_SL : kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
+      partialTrans hm_n Hbar = partialTrans hm_n Hbar := by
+    calc kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
+      partialTrans hm_n Hbar
+        = kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
+            (purePeelingBn r β * partialTrans hm_n Hbar) := by rw [hHbar_PT_Bn]
+      _ = purePeelingBn r β * partialTrans hm_n Hbar := by
+          rw [← Matrix.mul_assoc, purePeelingBn, kronMat_mul, Matrix.one_mul,
+            centralProj_mul_self]
+      _ = partialTrans hm_n Hbar := hHbar_PT_Bn
+  have hHbar_SR : partialTrans hm_n Hbar *
+      kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) =
+        partialTrans hm_n Hbar := by
+    have := congrArg Matrix.conjTranspose hHbar_SL
+    rwa [Matrix.conjTranspose_mul, kronMat_conjTranspose, Matrix.conjTranspose_one,
+      (centralProj_isHermitian _).eq, hHbar_PT_psd.isHermitian.eq] at this
+  have hcSwap_S : ∀ d : {δ : Nat.Partition a // IsLegalRem β δ},
+      kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
+        partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) =
+        partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) ∧
+      partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) *
+        kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) =
+        partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) := by
+    intro d
+    have hS2 : signN (n := a + p + p) a p le_rfl * signN (n := a + p + p) a p le_rfl =
+        signN (n := a + p + p) a p le_rfl := by
+      rw [signN_eq_blockRightAlg, ← map_mul, centralIdempotent_mul_self]
+    have hS_comm_L : ∀ x : MonoidAlgebra ℂ (Perm (Fin (a + p))),
+        signN (n := a + p + p) a p le_rfl * blockLeftAlg hm_n x =
+          blockLeftAlg hm_n x * signN (n := a + p + p) a p le_rfl := fun x => by
+      rw [signN_eq_blockRightAlg]
+      induction x using MonoidAlgebra.induction_linear with
+      | zero => simp
+      | add x₁ x₂ h₁ h₂ => rw [map_add, mul_add, add_mul, h₁, h₂]
+      | single σ s =>
+        rw [centralIdempotent_colPart, map_smul, map_sum, Finset.smul_sum, Finset.sum_mul,
+          Finset.mul_sum]
+        refine Finset.sum_congr rfl fun τ _ => ?_
+        rw [map_smul, blockRightAlg_single, blockLeftAlg_single, smul_smul, smul_mul_assoc,
+          mul_smul_comm, MonoidAlgebra.single_mul_single, MonoidAlgebra.single_mul_single]
+        congr 2
+        · change blockHom hm_n (1, τ) * blockHom hm_n (σ, 1) =
+            blockHom hm_n (σ, 1) * blockHom hm_n (1, τ)
+          rw [← map_mul, ← map_mul]; simp
+        · ring
+    have hS_alg_L : signN (n := a + p + p) a p le_rfl * cSwapAvgOp β d.1 = cSwapAvgOp β d.1 := by
+      simp only [cSwapAvgOp, mul_smul_comm, Finset.mul_sum]
+      congr 1
+      refine Finset.sum_congr rfl fun σ _ => ?_
+      have hσ := hS_comm_L (MonoidAlgebra.single σ 1)
+      rw [blockLeftAlg_single] at hσ
+      rw [← mul_assoc, ← mul_assoc, hσ, mul_assoc (MonoidAlgebra.single (blockPerm hm_n σ 1) 1)]
+      congr 1; congr 1
+      dsimp only [cSwapOp]
+      calc signN a p le_rfl *
+            (blockLeftAlg hm_n (E (Nat.le_add_right a p) d.1 * centralIdempotent β) *
+              signN a p le_rfl * MonoidAlgebra.single (blockSwap a p) (1 : ℂ) *
+              (blockLeftAlg hm_n (E (Nat.le_add_right a p) d.1 * centralIdempotent β) *
+                signN a p le_rfl))
+          = (signN a p le_rfl *
+              blockLeftAlg hm_n (E (Nat.le_add_right a p) d.1 * centralIdempotent β)) *
+              signN a p le_rfl * MonoidAlgebra.single (blockSwap a p) (1 : ℂ) *
+              (blockLeftAlg hm_n (E (Nat.le_add_right a p) d.1 * centralIdempotent β) *
+                signN a p le_rfl) := by simp only [mul_assoc]
+        _ = blockLeftAlg hm_n (E (Nat.le_add_right a p) d.1 * centralIdempotent β) *
+              (signN a p le_rfl * signN a p le_rfl) * MonoidAlgebra.single (blockSwap a p)
+                (1 : ℂ) *
+              (blockLeftAlg hm_n (E (Nat.le_add_right a p) d.1 * centralIdempotent β) *
+                signN a p le_rfl) := by rw [hS_comm_L]; simp only [mul_assoc]
+        _ = _ := by rw [hS2]
+    have hS_alg_R : cSwapAvgOp β d.1 * signN (n := a + p + p) a p le_rfl = cSwapAvgOp β d.1 := by
+      simp only [cSwapAvgOp, smul_mul_assoc, Finset.sum_mul]
+      congr 1
+      refine Finset.sum_congr rfl fun σ _ => ?_
+      have hσ := (hS_comm_L (MonoidAlgebra.single σ⁻¹ 1)).symm
+      rw [blockLeftAlg_single] at hσ
+      rw [mul_assoc, hσ, ← mul_assoc]
+      congr 1
+      simp only [cSwapOp, mul_assoc, hS2]
+    have hTA_S : tensorAction (d := r) (signN (n := a + p + p) a p le_rfl) =
+        kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) := by
+      rw [signN_eq_blockRightAlg, ← one_mul (blockRightAlg hm_n _), ← map_one (blockLeftAlg hm_n),
+        tensorAction_blockLeft_mul_blockRight hm_n, map_one]; rfl
+    have hL1 := congrArg (fun x => partialTrans hm_n (tensorAction (d := r) x)) hS_alg_R
+    rw [map_mul, hTA_S] at hL1
+    have hL2 := partialTrans_conj_right hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a +
+      p))))
+      (tensorAction (d := r) (cSwapAvgOp β d.1))
+    rw [kronMat_one, Matrix.one_mul, Matrix.transpose_one, kronMat_one, Matrix.mul_one,
+      centralProj_transpose] at hL2
+    have hR1 := congrArg (fun x => partialTrans hm_n (tensorAction (d := r) x)) hS_alg_L
+    rw [map_mul, hTA_S] at hR1
+    have hR2 := partialTrans_conj_right hm_n (centralProj (d := r) (colPart (a + p + p - (a +
+      p)))) 1
+      (tensorAction (d := r) (cSwapAvgOp β d.1))
+    rw [kronMat_one, Matrix.mul_one, Matrix.transpose_one, kronMat_one, Matrix.one_mul,
+      centralProj_transpose] at hR2
+    exact ⟨by rwa [← hL2], by rwa [← hR2]⟩
+  rw [hS_PT _ hHbar_SL hHbar_SR] at hconj
+  have hrhs : ∑ d, weights d •
+      (Jᴴ * (J * partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) * Jᴴ) * J) =
+      (cHodge * cHodge) • ∑ d, weights d •
+        partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) := by
+    rw [Finset.smul_sum]
+    refine Finset.sum_congr rfl fun d _ => ?_
+    rw [hS_PT _ (hcSwap_S d).1 (hcSwap_S d).2, smul_comm]
+  rw [hrhs] at hconj
+  have hPT_eq : partialTrans hm_n Hbar =
+      ∑ d, weights d • partialTrans hm_n (tensorAction (d :=
+        r) (cSwapAvgOp β d.1)) := by
+    have h := congrArg ((cHodge * cHodge)⁻¹ • ·) hconj
+    simp only [smul_smul, inv_mul_cancel₀ (mul_ne_zero hcHodge_ne hcHodge_ne), one_smul] at h
+    exact h
+  have hback := congrArg (partialTrans hm_n) hPT_eq
+  rwa [partialTrans_invol, partialTrans_sum, Finset.sum_congr rfl fun d _ => by
+    rw [partialTrans_smul, partialTrans_invol]] at hback
 
 /-- Given `lam = (β, p)` and `mu = β + (1^p)` with `n = a + p + p`, `1 ≤ p ≤ r`, constructs
 nonnegative real weights `w_δ` on the legal vertical removals `δ ⊢ a` from `β` with positive sum
@@ -6390,7 +6824,8 @@ private theorem exists_pure_peeling_weights {a p r : ℕ} (hp : 1 ≤ p) (hpr : 
       ∀ ν : Nat.Partition (a + p + p), (YoungDiagram.ofPartition ν).colLen 0 ≤ r → ν ≠ mu →
         ∑ d, w d * ((KνZ P.D r p (Z d) (YoungDiagram.ofPartition ν) : ℚ) : ℝ) = 0 := by
   intro P β
-  have hβ_diag : YoungDiagram.ofPartition β = stageD P.D r 0 := YoungDiagram.ofPartition_toPartition _
+  have hβ_diag : YoungDiagram.ofPartition β = stageD P.D r 0 :=
+    YoungDiagram.ofPartition_toPartition _
   have hβ_rowLen : ∀ i : ℕ, (YoungDiagram.ofPartition β).rowLen i =
       if i < r then P.D.rowLen i else 0 := by
     intro i
@@ -6400,7 +6835,8 @@ private theorem exists_pure_peeling_weights {a p r : ℕ} (hp : 1 ≤ p) (hpr : 
       · by_contra h
         have hmem : (i, P.D.rowLen i) ∈ stageD P.D r 0 :=
           (stageD P.D r 0).mem_iff_lt_rowLen.2 (by omega)
-        have hmem' := (mem_stageD (D := P.D) (r := r) (j := 0)).1 ((YoungDiagram.mem_cells _).2 hmem)
+        have hmem' := (mem_stageD (D := P.D) (r := r) (j :=
+          0)).1 ((YoungDiagram.mem_cells _).2 hmem)
         exact absurd (YoungDiagram.mem_iff_lt_rowLen.1 hmem'.1) (lt_irrefl _)
       · by_contra h
         have hmem : (i, (stageD P.D r 0).rowLen i) ∈ stageD P.D r 0 := by
@@ -6450,10 +6886,12 @@ private theorem exists_pure_peeling_weights {a p r : ℕ} (hp : 1 ≤ p) (hpr : 
       have hx2_lt : x.2 < P.D.rowLen x.1 := by
         have := YoungDiagram.mem_iff_lt_rowLen.1 hx.1
         rwa [hβ_rowLen x.1, ite_eq_left hx1] at this
-      have hge1 : 1 ≤ P.D.rowLen x.1 := le_trans hp (rowLen_ge P.hq (show x.1 ≤ P.r from Nat.le_of_lt hx1))
+      have hge1 : 1 ≤ P.D.rowLen x.1 := le_trans hp (rowLen_ge P.hq (show x.1 ≤
+        P.r from Nat.le_of_lt hx1))
       have hx2_eq : x.2 = P.D.rowLen x.1 - 1 := by
         by_contra hne
-        have hnext : (x.1, x.2 + 1) ∈ (YoungDiagram.ofPartition β).cells \ (YoungDiagram.ofPartition δ).cells := by
+        have hnext : (x.1, x.2 + 1) ∈ (YoungDiagram.ofPartition β).cells \
+          (YoungDiagram.ofPartition δ).cells := by
           rw [Finset.mem_sdiff, YoungDiagram.mem_cells, YoungDiagram.mem_cells]
           refine ⟨YoungDiagram.mem_iff_lt_rowLen.2 (by rw [hβ_rowLen x.1, ite_eq_left hx1]; omega),
             fun hmem => hx.2 ((YoungDiagram.ofPartition δ).up_left_mem le_rfl (Nat.le_succ _) hmem)⟩
@@ -6462,7 +6900,8 @@ private theorem exists_pure_peeling_weights {a p r : ℕ} (hp : 1 ≤ p) (hpr : 
       exact Finset.mem_image.2 ⟨x.1, Finset.mem_range.2 hx1, Prod.ext rfl (by simp [zc, hx2_eq])⟩
     · intro k k' hkk hk'r hreq hkZ
       rw [Finset.mem_sdiff] at hkZ ⊢
-      have hbk : 1 ≤ P.D.rowLen k := le_trans hp (rowLen_ge P.hq (show k ≤ P.r by dsimp only [P] at hk'r ⊢; omega))
+      have hbk : 1 ≤ P.D.rowLen k := le_trans hp (rowLen_ge P.hq (show k ≤
+        P.r by dsimp only [P] at hk'r ⊢; omega))
       refine ⟨(YoungDiagram.mem_cells _).2 (YoungDiagram.mem_iff_lt_rowLen.2
         (by rw [hβ_rowLen k', ite_eq_left hk'r]; simp; omega)), fun hmem => hkZ.2 ?_⟩
       exact (YoungDiagram.mem_cells _).2 ((YoungDiagram.ofPartition δ).up_left_mem hkk
@@ -6473,9 +6912,6 @@ private theorem exists_pure_peeling_weights {a p r : ℕ} (hp : 1 ≤ p) (hpr : 
       omega
   have hm_n : a + p ≤ a + p + p := Nat.le_add_right (a + p) p
   set J := hodgeJ a p r hpr
-  set cHodge : ℂ := ((p.factorial * (r - p).factorial : ℕ) : ℂ)
-  have hcHodge_ne : cHodge ≠ 0 :=
-    Nat.cast_ne_zero.2 (Nat.mul_ne_zero (Nat.factorial_ne_zero p) (Nat.factorial_ne_zero (r - p)))
   set Hbar := purePeelingHbar hpr β hβ_colLen
   obtain ⟨hZν_Hbar, htr_Hbar_ne, hHbar_Bn⟩ :=
     purePeelingHbar_kill_and_trace hp hpr β hβ_colLen mu hmu_colLen hmu_β
@@ -6488,128 +6924,8 @@ private theorem exists_pure_peeling_weights {a p r : ℕ} (hp : 1 ≤ p) (hpr : 
     rw [hHhat_alpha]
     refine Finset.sum_congr rfl fun d _ => ?_
     rw [hcR_eq d, smul_smul, ← Complex.ofReal_mul, div_mul_cancel₀ _ (hcR_pos d).ne']
-  have hHbar_eq : Hbar = ∑ d, ((αR d / cR d : ℝ) : ℂ) • tensorAction (d := r) (cSwapAvgOp β d.1) := by
-    have hconj := congrArg (fun X => Jᴴ * X * J) hHhat_sum
-    simp only [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_smul, Matrix.smul_mul] at hconj
-    have hS_PT : ∀ (X : Matrix (Fin (a + p + p) → Fin r) (Fin (a + p + p) → Fin r) ℂ),
-        kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) * X = X →
-        X * kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) = X →
-        Jᴴ * (J * X * Jᴴ) * J = (cHodge * cHodge) • X := fun X hXL hXR => by
-      calc Jᴴ * (J * X * Jᴴ) * J = (Jᴴ * J) * X * (Jᴴ * J) := by simp only [Matrix.mul_assoc]
-        _ = (cHodge * cHodge) • (kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
-              X * kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p))))) := by
-            rw [hodgeJ_conjTranspose_mul a p r hpr]
-            simp only [Matrix.smul_mul, Matrix.mul_smul, smul_smul]; rfl
-        _ = (cHodge * cHodge) • X := by rw [hXL, hXR]
-    have hHbar_SL : kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
-        partialTrans hm_n Hbar = partialTrans hm_n Hbar := by
-      calc kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) * partialTrans hm_n Hbar
-          = kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
-              (purePeelingBn r β * partialTrans hm_n Hbar) := by rw [hHbar_PT_Bn]
-        _ = purePeelingBn r β * partialTrans hm_n Hbar := by
-            rw [← Matrix.mul_assoc, purePeelingBn, kronMat_mul, Matrix.one_mul, centralProj_mul_self]
-        _ = partialTrans hm_n Hbar := hHbar_PT_Bn
-    have hHbar_SR : partialTrans hm_n Hbar *
-        kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) = partialTrans hm_n Hbar := by
-      have := congrArg Matrix.conjTranspose hHbar_SL
-      rwa [Matrix.conjTranspose_mul, kronMat_conjTranspose, Matrix.conjTranspose_one,
-        (centralProj_isHermitian _).eq, hHbar_PT_psd.isHermitian.eq] at this
-    have hcSwap_S : ∀ d : {δ : Nat.Partition a // IsLegalRem β δ},
-        kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) *
-          partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) =
-          partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) ∧
-        partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) *
-          kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) =
-          partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) := by
-      intro d
-      have hS2 : signN (n := a + p + p) a p le_rfl * signN (n := a + p + p) a p le_rfl =
-          signN (n := a + p + p) a p le_rfl := by
-        rw [signN_eq_blockRightAlg, ← map_mul, centralIdempotent_mul_self]
-      have hS_comm_L : ∀ x : MonoidAlgebra ℂ (Perm (Fin (a + p))),
-          signN (n := a + p + p) a p le_rfl * blockLeftAlg hm_n x =
-            blockLeftAlg hm_n x * signN (n := a + p + p) a p le_rfl := fun x => by
-        rw [signN_eq_blockRightAlg]
-        induction x using MonoidAlgebra.induction_linear with
-        | zero => simp
-        | add x₁ x₂ h₁ h₂ => rw [map_add, mul_add, add_mul, h₁, h₂]
-        | single σ s =>
-          rw [centralIdempotent_colPart, map_smul, map_sum, Finset.smul_sum, Finset.sum_mul,
-            Finset.mul_sum]
-          refine Finset.sum_congr rfl fun τ _ => ?_
-          rw [map_smul, blockRightAlg_single, blockLeftAlg_single, smul_smul, smul_mul_assoc,
-            mul_smul_comm, MonoidAlgebra.single_mul_single, MonoidAlgebra.single_mul_single]
-          congr 2
-          · change blockHom hm_n (1, τ) * blockHom hm_n (σ, 1) =
-              blockHom hm_n (σ, 1) * blockHom hm_n (1, τ)
-            rw [← map_mul, ← map_mul]; simp
-          · ring
-      have hS_alg_L : signN (n := a + p + p) a p le_rfl * cSwapAvgOp β d.1 = cSwapAvgOp β d.1 := by
-        simp only [cSwapAvgOp, mul_smul_comm, Finset.mul_sum]
-        congr 1
-        refine Finset.sum_congr rfl fun σ _ => ?_
-        have hσ := hS_comm_L (MonoidAlgebra.single σ 1)
-        rw [blockLeftAlg_single] at hσ
-        rw [← mul_assoc, ← mul_assoc, hσ, mul_assoc (MonoidAlgebra.single (blockPerm hm_n σ 1) 1)]
-        congr 1; congr 1
-        dsimp only [cSwapOp]
-        calc signN a p le_rfl *
-              (blockLeftAlg hm_n (E (Nat.le_add_right a p) d.1 * centralIdempotent β) *
-                signN a p le_rfl * MonoidAlgebra.single (blockSwap a p) (1 : ℂ) *
-                (blockLeftAlg hm_n (E (Nat.le_add_right a p) d.1 * centralIdempotent β) *
-                  signN a p le_rfl))
-            = (signN a p le_rfl *
-                blockLeftAlg hm_n (E (Nat.le_add_right a p) d.1 * centralIdempotent β)) *
-                signN a p le_rfl * MonoidAlgebra.single (blockSwap a p) (1 : ℂ) *
-                (blockLeftAlg hm_n (E (Nat.le_add_right a p) d.1 * centralIdempotent β) *
-                  signN a p le_rfl) := by simp only [mul_assoc]
-          _ = blockLeftAlg hm_n (E (Nat.le_add_right a p) d.1 * centralIdempotent β) *
-                (signN a p le_rfl * signN a p le_rfl) * MonoidAlgebra.single (blockSwap a p) (1 : ℂ) *
-                (blockLeftAlg hm_n (E (Nat.le_add_right a p) d.1 * centralIdempotent β) *
-                  signN a p le_rfl) := by rw [hS_comm_L]; simp only [mul_assoc]
-          _ = _ := by rw [hS2]
-      have hS_alg_R : cSwapAvgOp β d.1 * signN (n := a + p + p) a p le_rfl = cSwapAvgOp β d.1 := by
-        simp only [cSwapAvgOp, smul_mul_assoc, Finset.sum_mul]
-        congr 1
-        refine Finset.sum_congr rfl fun σ _ => ?_
-        have hσ := (hS_comm_L (MonoidAlgebra.single σ⁻¹ 1)).symm
-        rw [blockLeftAlg_single] at hσ
-        rw [mul_assoc, hσ, ← mul_assoc]
-        congr 1
-        simp only [cSwapOp, mul_assoc, hS2]
-      have hTA_S : tensorAction (d := r) (signN (n := a + p + p) a p le_rfl) =
-          kronMat hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p)))) := by
-        rw [signN_eq_blockRightAlg, ← one_mul (blockRightAlg hm_n _), ← map_one (blockLeftAlg hm_n),
-          tensorAction_blockLeft_mul_blockRight hm_n, map_one]; rfl
-      have hL1 := congrArg (fun x => partialTrans hm_n (tensorAction (d := r) x)) hS_alg_R
-      rw [map_mul, hTA_S] at hL1
-      have hL2 := partialTrans_conj_right hm_n 1 (centralProj (d := r) (colPart (a + p + p - (a + p))))
-        (tensorAction (d := r) (cSwapAvgOp β d.1))
-      rw [kronMat_one, Matrix.one_mul, Matrix.transpose_one, kronMat_one, Matrix.mul_one,
-        centralProj_transpose] at hL2
-      have hR1 := congrArg (fun x => partialTrans hm_n (tensorAction (d := r) x)) hS_alg_L
-      rw [map_mul, hTA_S] at hR1
-      have hR2 := partialTrans_conj_right hm_n (centralProj (d := r) (colPart (a + p + p - (a + p)))) 1
-        (tensorAction (d := r) (cSwapAvgOp β d.1))
-      rw [kronMat_one, Matrix.mul_one, Matrix.transpose_one, kronMat_one, Matrix.one_mul,
-        centralProj_transpose] at hR2
-      exact ⟨by rwa [← hL2], by rwa [← hR2]⟩
-    rw [hS_PT _ hHbar_SL hHbar_SR] at hconj
-    have hrhs : ∑ d, ((αR d / cR d : ℝ) : ℂ) •
-        (Jᴴ * (J * partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) * Jᴴ) * J) =
-        (cHodge * cHodge) • ∑ d, ((αR d / cR d : ℝ) : ℂ) •
-          partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) := by
-      rw [Finset.smul_sum]
-      refine Finset.sum_congr rfl fun d _ => ?_
-      rw [hS_PT _ (hcSwap_S d).1 (hcSwap_S d).2, smul_comm]
-    rw [hrhs] at hconj
-    have hPT_eq : partialTrans hm_n Hbar =
-        ∑ d, ((αR d / cR d : ℝ) : ℂ) • partialTrans hm_n (tensorAction (d := r) (cSwapAvgOp β d.1)) := by
-      have h := congrArg ((cHodge * cHodge)⁻¹ • ·) hconj
-      simp only [smul_smul, inv_mul_cancel₀ (mul_ne_zero hcHodge_ne hcHodge_ne), one_smul] at h
-      exact h
-    have hback := congrArg (partialTrans hm_n) hPT_eq
-    rwa [partialTrans_invol, partialTrans_sum, Finset.sum_congr rfl fun d _ => by
-      rw [partialTrans_smul, partialTrans_invol]] at hback
+  have hHbar_eq := purePeeling_Hbar_eq_sum hpr β Hbar
+    (fun d => ((αR d / cR d : ℝ) : ℂ)) hHbar_PT_psd hHbar_PT_Bn hHhat_sum
   let w : {δ : Nat.Partition a // IsLegalRem β δ} → ℝ :=
     fun d => (αR d / cR d) * (Module.finrank ℂ (spechtSpace d.1) : ℝ)
   refine ⟨Z, hZ, w, fun d => ?_, ?_, fun ν hνcol hνne => ?_⟩
@@ -6748,12 +7064,14 @@ theorem pure_peeling_immanant_le {n p : ℕ} (hp : 1 ≤ p)
     exact_mod_cast h
   have hlam_ne_mu : lam ≠ mu := by
     intro heq
-    have h1 := congrArg (fun x : Nat.Partition (a + p + p) => (YoungDiagram.ofPartition x).rowLen r) heq
+    have h1 := congrArg (fun x : Nat.Partition (a + p + p) =>
+      (YoungDiagram.ofPartition x).rowLen r) heq
     rw [hlast, hmu r, ite_eq_right (by omega), ite_eq_right (lt_irrefl r)] at h1
     omega
   have hcF_lam_neg : cF lam < 0 := by
     have hscale := coefF_scale_pos lam
-    have hsum_neg : ∑ d, w d * ((KνZ P.D r p (Z d) (YoungDiagram.ofPartition lam) : ℚ) : ℝ) < 0 := by
+    have hsum_neg : ∑ d, w d * ((KνZ P.D r p (Z d) (YoungDiagram.ofPartition lam) : ℚ) : ℝ) <
+      0 := by
       obtain ⟨d0, -, hd0⟩ : ∃ d0 ∈ Finset.univ, 0 < w d0 := by
         by_contra hall
         push Not at hall
@@ -6765,7 +7083,8 @@ theorem pure_peeling_immanant_le {n p : ℕ} (hp : 1 ≤ p)
       have hd0_neg : w d0 * ((KνZ P.D r p (Z d0) (YoungDiagram.ofPartition lam) : ℚ) : ℝ) < 0 :=
         mul_neg_of_pos_of_neg hd0 (by exact_mod_cast KνZ_source P (hZ d0))
       have hpos : 0 < ∑ d, -(w d * ((KνZ P.D r p (Z d) (YoungDiagram.ofPartition lam) : ℚ) : ℝ)) :=
-        Finset.sum_pos' (fun d hd => neg_nonneg.2 (hterm_le d hd)) ⟨d0, Finset.mem_univ _, neg_pos.2 hd0_neg⟩
+        Finset.sum_pos' (fun d hd => neg_nonneg.2 (hterm_le d hd)) ⟨d0, Finset.mem_univ _,
+          neg_pos.2 hd0_neg⟩
       rw [Finset.sum_neg_distrib] at hpos
       linarith
     exact mul_neg_of_pos_of_neg hscale hsum_neg
@@ -6777,7 +7096,8 @@ theorem pure_peeling_immanant_le {n p : ℕ} (hp : 1 ≤ p)
         hw_orth ν hνcol hνmu
       rw [h0, mul_zero]
     · have hm1 : 1 ≤ (YoungDiagram.ofPartition ν).rowLen r := by
-        have hmem : (r, 0) ∈ YoungDiagram.ofPartition ν := YoungDiagram.mem_iff_lt_colLen.2 (by omega)
+        have hmem : (r, 0) ∈ YoungDiagram.ofPartition ν :=
+          YoungDiagram.mem_iff_lt_colLen.2 (by omega)
         exact YoungDiagram.mem_iff_lt_rowLen.1 hmem
       have hneD : YoungDiagram.ofPartition ν ≠ P.D := fun h => hνlam (ofPartition_injective _ h)
       have hcard : (YoungDiagram.ofPartition ν).card = P.D.card := by
@@ -6798,7 +7118,8 @@ theorem pure_peeling_immanant_le {n p : ℕ} (hp : 1 ≤ p)
     have := (Complex.le_def.1 hcone).1
     simpa [Complex.re_sum, Complex.re_ofReal_mul] using this
   rw [Finset.sum_eq_add lam mu hlam_ne_mu (fun ν _ hν => by rw [hcF_other ν hν.1 hν.2, zero_mul])
-    (fun h => absurd (Finset.mem_univ _) h) (fun h => absurd (Finset.mem_univ _) h), hcF_mu_eq] at hre
+    (fun h => absurd (Finset.mem_univ _) h) (fun h => absurd (Finset.mem_univ _) h),
+      hcF_mu_eq] at hre
   nlinarith
 
 /-- **Iterated pure peeling to a Durfee core**: for every `n ≥ 1` and partition `p ⊢ n`, there is a
@@ -6859,7 +7180,8 @@ theorem exists_durfee_core_ge {n : ℕ} (hn : 1 ≤ n) (p : Nat.Partition n) :
     have hbr : b ≤ r := le_trans hbd hdr
     have hprev : b ≤ (YoungDiagram.ofPartition q).rowLen (r - 1) :=
       (YoungDiagram.ofPartition q).rowLen_anti (r - 1) r (Nat.sub_le r 1)
-    -- Construct the peeled diagram `D'` with row lengths `q_i + 1` for `i < b`, `q_i` for `b ≤ i < r`, `0` for `i ≥ r`
+    -- Construct the peeled diagram `D'` with row lengths `q_i + 1` for `i < b`, `q_i` for `b
+    -- ≤ i < r`, `0` for `i ≥ r`
     let fRow : ℕ → ℕ := fun i =>
       if i < b then (YoungDiagram.ofPartition q).rowLen i + 1
       else if i < r then (YoungDiagram.ofPartition q).rowLen i
@@ -6897,7 +7219,8 @@ theorem exists_durfee_core_ge {n : ℕ} (hn : 1 ≤ n) (p : Nat.Partition n) :
           dsimp only at hmem
           omega
         · by_contra h
-          have hmem : (i, D'.rowLen i) ∈ D' := (hmemD' (i, D'.rowLen i)).2 ⟨hi, by dsimp only; omega⟩
+          have hmem : (i, D'.rowLen i) ∈ D' := (hmemD' (i, D'.rowLen i)).2 ⟨hi,
+            by dsimp only; omega⟩
           have := D'.mem_iff_lt_rowLen.1 hmem
           omega
       · have h0 : fRow i = 0 := by simp [fRow, show ¬ (i < b) by omega, hi]
@@ -6911,7 +7234,8 @@ theorem exists_durfee_core_ge {n : ℕ} (hn : 1 ≤ n) (p : Nat.Partition n) :
         dsimp only [D']
         rw [Finset.card_biUnion]
         · refine Finset.sum_congr rfl fun i _ => ?_
-          rw [Finset.card_image_of_injective _ (fun x y h => (Prod.ext_iff.1 h).2), Finset.card_range]
+          rw [Finset.card_image_of_injective _ (fun x y h => (Prod.ext_iff.1 h).2),
+            Finset.card_range]
         · intro i _ j _ hij
           exact Finset.disjoint_left.2 fun x hxi hxj => by
             obtain ⟨_, _, rfl⟩ := Finset.mem_image.1 hxi
@@ -6935,7 +7259,8 @@ theorem exists_durfee_core_ge {n : ℕ} (hn : 1 ≤ n) (p : Nat.Partition n) :
           · rintro ⟨i', _, j', hj', rfl, rfl⟩; exact hj'
         rw [YoungDiagram.card, hcells, Finset.card_biUnion]
         · refine Finset.sum_congr rfl fun i _ => ?_
-          rw [Finset.card_image_of_injective _ (fun x y h => (Prod.ext_iff.1 h).2), Finset.card_range]
+          rw [Finset.card_image_of_injective _ (fun x y h => (Prod.ext_iff.1 h).2),
+            Finset.card_range]
         · intro i _ j _ hij
           exact Finset.disjoint_left.2 fun x hxi hxj => by
             obtain ⟨_, _, rfl⟩ := Finset.mem_image.1 hxi
@@ -6944,7 +7269,8 @@ theorem exists_durfee_core_ge {n : ℕ} (hn : 1 ≤ n) (p : Nat.Partition n) :
       have hsplit : ∑ i ∈ Finset.range r, fRow i =
           (∑ i ∈ Finset.range r, (YoungDiagram.ofPartition q).rowLen i) + b := by
         have hterm : ∀ i ∈ Finset.range r,
-            fRow i = (YoungDiagram.ofPartition q).rowLen i + if i < b then 1 else 0 := fun i hi => by
+            fRow i = (YoungDiagram.ofPartition q).rowLen i + if i < b then 1 else 0 :=
+              fun i hi => by
           have hir := Finset.mem_range.1 hi
           simp only [fRow, hir, ite_true]
           split_ifs <;> omega

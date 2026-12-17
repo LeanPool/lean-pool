@@ -49,7 +49,7 @@ theorem Witness.normalize (p : Witness u) (r : ℝ) :
   simp [G]
 
 theorem factor_lower {F t : ℝ} (hf : 0 < F) (x y : ℂ)
-    (hh : F + t^2*‖x‖^2*‖y‖^2/F ≤ 1-t+t*(‖x‖^2+‖y‖^2)) :
+    (hh : F + t ^ 2 * ‖x‖ ^ 2 * ‖y‖ ^ 2 / F ≤ 1 - t + t * (‖x‖ ^ 2 + ‖y‖ ^ 2)) :
     ∃ ρ : ℂ, ∀ z : ℂ, ‖z‖ = 1 → F * ‖1+ρ*z‖^2 ≤ 1-t+t*‖x+z*y‖^2 := by
   refine ⟨((t/F:ℝ):ℂ) * (conj x*y), fun z hz => ?_⟩
   rw [expand_norm, expand_norm x, map_one, one_mul, norm_one, norm_mul, norm_mul, norm_mul,
@@ -64,7 +64,7 @@ theorem factor_lower {F t : ℝ} (hf : 0 < F) (x y : ℂ)
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 theorem linearize (G F d : ι → ℝ) (hg : ∀ i, 0 < G i) (hf : ∀ i, 0 < F i)
-    (hd : ∀ i, d i ≤ G i - (G i)^2/F i) :
+    (hd : ∀ i, d i ≤ G i - (G i) ^ 2 / F i) :
     (∏ i, G i) + ∑ i, (∏ j ∈ univ.erase i, G j) * d i ≤ ∏ i, F i := by
   have hl (i) : d i / G i ≤ log (F i/G i) := by
     have h := log_le_sub_one_of_pos (div_pos (hg i) (hf i))

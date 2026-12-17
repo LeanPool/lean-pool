@@ -188,7 +188,8 @@ namespace Lieb.Tableau.Machine
           if i ≤ 20 then
             if i = 18 then input18 else if i = 19 then input19 else input20
           else
-            if i = 21 then input21 else if i = 22 then input22 else if i = 23 then input23 else input24
+            if i = 21 then input21 else if i = 22 then input22 else if i =
+              23 then input23 else input24
     else
       if i ≤ 36 then
         if i ≤ 30 then
@@ -211,7 +212,8 @@ namespace Lieb.Tableau.Machine
           if i ≤ 45 then
             if i = 43 then input43 else if i = 44 then input44 else input45
           else
-            if i = 46 then input46 else if i = 47 then input47 else if i = 48 then input48 else input49
+            if i = 46 then input46 else if i = 47 then input47 else if i =
+              48 then input48 else input49
   else
     if i ≤ 74 then
       if i ≤ 61 then
@@ -235,7 +237,8 @@ namespace Lieb.Tableau.Machine
           if i ≤ 70 then
             if i = 68 then input68 else if i = 69 then input69 else input70
           else
-            if i = 71 then input71 else if i = 72 then input72 else if i = 73 then input73 else input74
+            if i = 71 then input71 else if i = 72 then input72 else if i =
+              73 then input73 else input74
     else
       if i ≤ 87 then
         if i ≤ 80 then
@@ -247,7 +250,8 @@ namespace Lieb.Tableau.Machine
           if i ≤ 83 then
             if i = 81 then input81 else if i = 82 then input82 else input83
           else
-            if i = 84 then input84 else if i = 85 then input85 else if i = 86 then input86 else input87
+            if i = 84 then input84 else if i = 85 then input85 else if i =
+              86 then input86 else input87
       else
         if i ≤ 93 then
           if i ≤ 90 then
@@ -258,6 +262,7 @@ namespace Lieb.Tableau.Machine
           if i ≤ 96 then
             if i = 94 then input94 else if i = 95 then input95 else input96
           else
-            if i = 97 then input97 else if i = 98 then input98 else if i = 99 then input99 else input100
+            if i = 97 then input97 else if i = 98 then input98 else if i =
+              99 then input99 else input100
 
 end Lieb.Tableau.Machine

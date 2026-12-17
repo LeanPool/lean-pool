@@ -18,18 +18,18 @@ open scoped ComplexOrder
 variable {n : ℕ} {V : Mat n} {w : Fin n → ℂ}
 
 @[expose] noncomputable def affine (V : Mat n) {w : Fin n → ℂ}
-    (p : ∀ i, Witness (‖(V *ᵥ w) i‖^2)) (z : Fin n → ℂ) (i : Fin n) :=
+    (p : ∀ i, Witness (‖(V *ᵥ w) i‖ ^ 2)) (z : Fin n → ℂ) (i : Fin n) :=
   (p i).G (‖(V *ᵥ z) i‖^2)
 
 @[expose] noncomputable def error (V : Mat n) {w : Fin n → ℂ}
-    (p : ∀ i, Witness (‖(V *ᵥ w) i‖^2)) (i : Fin n) (z : Fin n → ℂ) :=
+    (p : ∀ i, Witness (‖(V *ᵥ w) i‖ ^ 2)) (i : Fin n) (z : Fin n → ℂ) :=
   (∏ j ∈ univ.erase i, affine V p z j) * (p i).d (‖(V *ᵥ z) i‖^2)
 
 @[expose] noncomputable def total (V : Mat n) {w : Fin n → ℂ}
-    (p : ∀ i, Witness (‖(V *ᵥ w) i‖^2)) (z : Fin n → ℂ) :=
+    (p : ∀ i, Witness (‖(V *ᵥ w) i‖ ^ 2)) (z : Fin n → ℂ) :=
   ∏ i, affine V p z i
 
-variable (p : ∀ i, Witness (‖(V *ᵥ w) i‖^2))
+variable (p : ∀ i, Witness (‖(V *ᵥ w) i‖ ^ 2))
 
 theorem normalized_product (z : Fin n → ℂ) :
     total V p z = (∏ i, (p i).G 1) * integrand V (fun i => (p i).prob) z := by

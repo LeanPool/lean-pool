@@ -40,7 +40,7 @@ private theorem tail_sq_sum (hi : i < h) (hx : h ≤ x) :
     nlinarith only [ih, pow_le_pow_left₀ (sub_nonneg.mpr hh)
       (sub_le_self (x:ℝ) (Nat.cast_nonneg i)) 2, Nat.cast_nonneg x (α := ℝ)]
 
-theorem row_le_sq_sum (hi : i < h) (hx : h ≤ x) (hw : (x:ℝ) ≤ w*h) :
+theorem row_le_sq_sum (hi : i < h) (hx : h ≤ x) (hw : (x : ℝ) ≤ w * h) :
     6 * (∑ j ∈ range x, ((j:ℝ)-i)^2) ≤ 6 * (∑ j ∈ range h, ((j:ℝ)-i)^2) +
       2*(w^2+w+1)*(h:ℝ)^2*((x:ℝ)-h) := by
   rw [← sum_range_add_sum_Ico _ hx, mul_add]
@@ -54,8 +54,8 @@ theorem row_le_sq_sum (hi : i < h) (hx : h ≤ x) (hw : (x:ℝ) ≤ w*h) :
 theorem square_upper (p : Nat.Partition n)
     (he : (ofPartition p).colLen 0 = h)
     (hrow : ∀ i < h, h ≤ (ofPartition p).rowLen i)
-    (hw : ((ofPartition p).rowLen 0:ℝ) ≤ w*h) (hw' : 0 ≤ w)
-    (hs : h*h ≤ n) (ht : (w^2+w+1)/12+1/6 ≤ U) :
+    (hw : ((ofPartition p).rowLen 0 : ℝ) ≤ w * h) (hw' : 0 ≤ w)
+    (hs : h * h ≤ n) (ht : (w ^ 2 + w + 1) / 12 + 1 / 6 ≤ U) :
     Tableau.contentSq p ≤ U*(n:ℝ)^2 := by
   let μ := ofPartition p
   have hi (i : ℕ) (hi : i ∈ range h) :=

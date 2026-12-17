@@ -31,11 +31,11 @@ def endsEquiv (a b : ℕ) : (Fin a ⊕ Fin b) × Bool ≃ Fixed a b ⊕ Fin b wh
   right_inv := by rintro ((⟨i,t⟩|i)|i) <;> rfl
 
 open scoped Classical in
-def point (v : Fixed a b ⊕ Fin b ↪ Fin n) (j : Fin (a+b)) (t : Bool) :=
+def point (v : Fixed a b ⊕ Fin b ↪ Fin n) (j : Fin (a + b)) (t : Bool) :=
   v (endsEquiv a b (finSumFinEquiv.symm j, t))
 
 open scoped Classical in
-theorem point_inj (v : Fixed a b ⊕ Fin b ↪ Fin n) {i j : Fin (a+b)} {s t : Bool}
+theorem point_inj (v : Fixed a b ⊕ Fin b ↪ Fin n) {i j : Fin (a + b)} {s t : Bool}
     (h : point v i s = point v j t) : i = j ∧ s = t := by
   have he := (endsEquiv a b).injective (v.injective h)
   exact ⟨finSumFinEquiv.symm.injective (congrArg Prod.fst he), congrArg Prod.snd he⟩
@@ -85,7 +85,7 @@ open scoped Classical in
   ((n/2).descFactorial r : ℝ) / ((n/2 : ℕ) : ℝ)^r
 
 open scoped Classical in
-theorem edges_bound (hb : a+b ≤ n/2) (w : Fin n × Fin n → ℝ) (hw : ∀ e, 0 ≤ w e) :
+theorem edges_bound (hb : a + b ≤ n / 2) (w : Fin n × Fin n → ℝ) (hw : ∀ e, 0 ≤ w e) :
     ∑ v : Fixed a b ⊕ Fin b ↪ Fin n, edgeProduct w v ≤
       saving n (a+b) * (∑ e ∈ edges n, w e)^(a+b) := by
   have h (v : Fixed a b ⊕ Fin b ↪ Fin n) : edgeProduct w v = ∏ i, w (edgeList v i) := by

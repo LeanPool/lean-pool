@@ -57,7 +57,7 @@ theorem ramp (hu : 0 < u) (hs : 0 ≤ s) :
   rw [mul_add, mul_div_cancel₀ _ hu.ne', add_sub_cancel_left]
 
 theorem Δ_upper (hu : 0 < u) (hq : 0 < q) (hs : 0 ≤ s) (hs' : s ≤ 2)
-    (he : s = 12/5 - 4*D*q) :
+    (he : s = 12 / 5 - 4 * D * q) :
     Δ q u ≤ (u*(exp (-(s/u))-exp (-(2/u)))/4 + exp (-(2/u))/10)/q := by
   have ht : Mean (tail (2/u) (fun _ => 1)) (1*exp (-(2/u))) :=
     Mean.shift (by positivity) (Mean.const _)

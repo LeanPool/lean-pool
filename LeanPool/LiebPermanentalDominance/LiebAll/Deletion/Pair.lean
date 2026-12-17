@@ -31,7 +31,7 @@ private theorem defect_sum (x y : ℂ) :
   rw [defect, h, ← mul_pow, ← norm_mul, ← sq_sub_sq, hab, norm_pow, norm_pow]
   ring
 
-theorem defect_eq {z a b : ℝ} (ha : a^2 = leftWeight z) (hb : b^2 = rightWeight z)
+theorem defect_eq {z a b : ℝ} (ha : a ^ 2 = leftWeight z) (hb : b ^ 2 = rightWeight z)
     (w : Plane) :
     defect (w.1 * a + w.2 * b) (w.1 * a - w.2 * b) = kernel z w := by
   have hn (x : ℂ) (r : ℝ) : ‖x * r‖^2 = ‖x‖^2 * r^2 := by
@@ -85,9 +85,9 @@ theorem pair_axes (ha : a ⬝ᵥ star a = 1) (hb : b ⬝ᵥ star b = 1) :
   change defect (a ⬝ᵥ Z) (b ⬝ᵥ Z) = kernel t w
   rw [hf, ← defect_eq hx hy, ← hg, defect, defect, hc]
 
-theorem pair_nonneg [DecidableEq ι] (ha : a ⬝ᵥ star a = 1) (hb : b ⬝ᵥ star b = 1)
+theorem pair_nonneg (ha : a ⬝ᵥ star a = 1) (hb : b ⬝ᵥ star b = 1)
     {κ : Type} (s : Finset κ) (V : κ → ι → ℂ) {c d : ℝ} (hc : 0 ≤ c) (hd : 0 ≤ d)
-    (hi : Integrable (fun z => (∏ i ∈ s, (c+d*‖V i ⬝ᵥ z‖^2)) * defect (a ⬝ᵥ z) (b ⬝ᵥ z))
+    (hi : Integrable (fun z => (∏ i ∈ s, (c + d * ‖V i ⬝ᵥ z‖ ^ 2)) * defect (a ⬝ᵥ z) (b ⬝ᵥ z))
       (stdComplexGaussian ι)) :
     0 ≤ ∫ z, (∏ i ∈ s, (c+d*‖V i ⬝ᵥ z‖^2)) * defect (a ⬝ᵥ z) (b ⬝ᵥ z)
       ∂stdComplexGaussian ι := by

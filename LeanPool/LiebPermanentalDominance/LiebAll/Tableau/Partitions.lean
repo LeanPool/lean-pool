@@ -86,7 +86,8 @@ theorem class_size (hq : q.sum = l) (hb : ∀ a ∈ q, 2 ≤ a) :
   have h := Perm.card_of_cycleType_mul_eq (Fin l) (q : Multiset ℕ)
   have he : (q : Multiset ℕ).toFinset = q.dedup.toFinset := by ext; simp
   rw [Fintype.card_fin, Multiset.sum_coe, hq, ite_eq_left ⟨le_rfl, hb⟩, Nat.sub_self,
-    Nat.factorial_zero, one_mul, Multiset.prod_coe, he, List.prod_toFinset _ (List.nodup_dedup _)] at h
+    Nat.factorial_zero, one_mul, Multiset.prod_coe, he,
+    List.prod_toFinset _ (List.nodup_dedup _)] at h
   simpa only [Multiset.coe_count, divisor] using h
 
 theorem divisor_pos (hb : ∀ a ∈ q, 2 ≤ a) : 0 < divisor q := by

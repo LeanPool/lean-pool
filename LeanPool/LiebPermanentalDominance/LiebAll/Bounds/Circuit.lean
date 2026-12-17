@@ -54,7 +54,7 @@ noncomputable def arrangeEquiv (a : ℕ) (k : Fin b → ℕ) : Fixed a b ⊕ Slo
       omega⟩
 
 open scoped Classical in
-theorem cycle_chain (D : Matrix ι ι ℂ) {m : ℕ} (v : Fin (m+3) → ι) :
+theorem cycle_chain (D : Matrix ι ι ℂ) {m : ℕ} (v : Fin (m + 3) → ι) :
     (∏ i, D (v i) (v (i+1))) =
     D (v 0) (v ((0 : Fin (m+1)).succ.castSucc)) *
     chain D (v ((0 : Fin (m+1)).succ.castSucc)) (v (Fin.last _))

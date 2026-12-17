@@ -15,7 +15,8 @@ This file proves the first-row height drop for every partition `p ⊢ n` with he
 first row `q ≥ h`.
 
 * For `2 ≤ h ≤ 6` (`1 ≤ r ≤ 5`), every `(q, b)` with `r + 1 ≤ q` and `b ≤ q` satisfies the
-  binomial test in `paper/paper.tex`: `q ≥ 25` by `sharp_width_drop_immanant_le`, and `q ≤ 24` by the
+  binomial test in `paper/paper.tex`: `q ≥ 25` by `sharp_width_drop_immanant_le`, and `q ≤ 24`
+  by the
   descending-product form of `∏_{j < K} ρ_B(r, q, q, j) ≤ 1`.
 * For `h = 7` (`r = 6`), every `(q, b)` with `7 ≤ q` and `b ≤ q` passes the same binomial test
   except the two pairs `(q, b) = (8, 8)` and `(q, b) = (10, 10)`.
@@ -23,7 +24,9 @@ first row `q ≥ h`.
   reduces to single shapes `γ ⊆ (q^6)`. Every shape except `(8), (8, 1), (8, 2)` (at `q = 8`) and
   `(10)` (at `q = 10`) passes the original mixed-Pieri eigenvalue bound by monotonicity from the
   minimal passing shapes `(8, 3)`, `(8, 1, 1)`, and `(10, 1)`.
-* On the four remaining restricted types, the product contraction inequality `E_q ≤ q E_1` in `paper/paper.tex` (proved without SVD via Gram–Schmidt orthogonalization of the `q`-rank slice) supplies a
+* On the four remaining restricted types, the product contraction inequality `E_q ≤ q E_1` in
+  `paper/paper.tex` (proved without SVD via Gram–Schmidt orthogonalization of the `q`-rank
+  slice) supplies a
   nonnegative correction whose repaired mixed eigenvalues are strictly positive on all nonempty
   horizontal removals.
 
@@ -44,7 +47,8 @@ namespace HD7
 
 section SmallBinomial
 
-/-- Fast kernel-computable check of `∏_{j < K} (r + j)(2q - 2 - j) ≤ ∏_{j < K} (r + 3q - 2 - j)(q - j)`. -/
+/-- Fast kernel-computable check of `∏_{j < K} (r + j)(2q - 2 - j) ≤ ∏_{j < K} (r + 3q - 2 -
+j)(q - j)`. -/
 def rhoProdLe (r q K : ℕ) : Bool :=
   let num := (List.range K).foldl (fun acc j => acc * ((r + j) * (2 * q - 2 - j))) 1
   let den := (List.range K).foldl (fun acc j => acc * ((r + 3 * q - 2 - j) * (q - j))) 1
@@ -247,13 +251,14 @@ open scoped ComplexOrder
 
 /-- Elementary Gram–Schmidt orthogonalization without square roots: any `q` vectors in `I → ℂ`
 lie in the linear span of `q` pairwise orthogonal vectors. -/
-private theorem exists_orthogonal_span {I : Type*} [Fintype I] [DecidableEq I] :
+private theorem exists_orthogonal_span {I : Type*} [Fintype I] :
     ∀ (q : ℕ) (v : Fin q → I → ℂ),
       ∃ (e : Fin q → I → ℂ) (c : Fin q → Fin q → ℂ),
         (∀ j k, j ≠ k → ∑ d : I, star (e j d) * e k d = 0) ∧
         (∀ m d, v m d = ∑ k : Fin q, c m k * e k d)
   | 0, _ => ⟨Fin.elim0, Fin.elim0, fun j => j.elim0, fun m => m.elim0⟩
   | q + 1, v => by
+    classical
     obtain ⟨e0, c0, horth0, hspan0⟩ := exists_orthogonal_span q (fun j => v j.castSucc)
     let normSq : Fin q → ℂ := fun k => ∑ d : I, star (e0 k d) * e0 k d
     let coeff : Fin q → ℂ := fun k =>
@@ -264,7 +269,8 @@ private theorem exists_orthogonal_span {I : Type*} [Fintype I] [DecidableEq I] :
       have hre := congrArg Complex.re hk
       rw [Complex.zero_re, Complex.re_sum] at hre
       have hterm : ∀ x : I, (star (e0 k x) * e0 k x).re = ‖e0 k x‖ ^ 2 := fun x => by
-        rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+        rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.ofReal_re,
+          Complex.normSq_eq_norm_sq]
       simp_rw [hterm] at hre
       have h0 := (Finset.sum_eq_zero_iff_of_nonneg (fun x _ => sq_nonneg ‖e0 k x‖)).1 hre d
         (Finset.mem_univ d)
@@ -317,10 +323,11 @@ private theorem exists_orthogonal_span {I : Type*} [Fintype I] [DecidableEq I] :
 
 /-- **Rank-trace inequality**: if `M c d = ∑_{k < q} u k c * v k d`, then
 `|Tr M|² ≤ q ‖M‖_HS²` (stated directly in `ℂ` with `ComplexOrder`). -/
-theorem trace_sq_le_rank_mul_hs {I : Type*} [Fintype I] [DecidableEq I] {q : ℕ}
+theorem trace_sq_le_rank_mul_hs {I : Type*} [Fintype I] {q : ℕ}
     (u v : Fin q → I → ℂ) (M : I → I → ℂ) (hM : ∀ c d, M c d = ∑ k : Fin q, u k c * v k d) :
     star (∑ c : I, M c c) * (∑ c : I, M c c) ≤
       (q : ℂ) * ∑ c : I, ∑ d : I, star (M c d) * M c d := by
+  classical
   obtain ⟨e, coeff, horth, hspan⟩ := exists_orthogonal_span q v
   set a : Fin q → I → ℂ := fun k c => ∑ m : Fin q, u m c * coeff m k with ha_def
   have hMa : ∀ c d, M c d = ∑ k : Fin q, a k c * e k d := by
@@ -473,7 +480,8 @@ theorem mVal_full_le_q_mul_single {s q : ℕ} (a : (Fin s → Fin q) → ℂ)
   let eL : Fin q ≃ {l : Fin s // ¬ l ∉ msupp M} :=
     Equiv.ofBijective (fun j => ⟨σ j, not_not.2 (hσ_mem j)⟩)
       ⟨fun j1 j2 h => hσ_inj (congrArg Subtype.val h),
-        fun ⟨l, hl⟩ => by obtain ⟨j, hj⟩ := (hmem_iff l).1 (not_not.1 hl); exact ⟨j, Subtype.ext hj⟩⟩
+        fun ⟨l, hl⟩ => by obtain ⟨j, hj⟩ := (hmem_iff l).1 (not_not.1 hl); exact ⟨j,
+          Subtype.ext hj⟩⟩
   let eS : {l : Fin s // l ∉ msupp M} ⊕ Fin q ≃ Fin s :=
     (Equiv.sumCongr (Equiv.refl _) eL).trans (Equiv.sumCompl (fun l => l ∉ msupp M))
   have heS_inr : ∀ j : Fin q, eS (Sum.inr j) = σ j := fun j => rfl
@@ -566,7 +574,8 @@ theorem mVal_full_le_q_mul_single {s q : ℕ} (a : (Fin s → Fin q) → ℂ)
     have hR : ∀ x z, mRight (singleM l₀ j₀) (merge f_out (ins x c')) (ins z d') = ins x d' := by
       intro x z; funext j
       by_cases hj : j = j₀
-      · rw [hj, mRight_of_some (isPInj_singleM l₀ j₀) (show singleM l₀ j₀ l₀ = some j₀ by simp [singleM]),
+      · rw [hj, mRight_of_some (isPInj_singleM l₀ j₀) (show singleM l₀ j₀ l₀ =
+          some j₀ by simp [singleM]),
           ← hσ_j0, hmerge_σ, hins_eq, hins_eq]
       · rw [mRight_of_not (fun l hl => by
           simp only [singleM] at hl
@@ -625,33 +634,148 @@ noncomputable def mSum {s q : ℕ} (k : ℕ) (a : (Fin s → Fin q) → ℂ) (w 
   ∑ M ∈ univ.filter (fun M : Fin s → Option (Fin q) => IsPInj M ∧ (msupp M).card = k),
     mVal a w M
 
+private theorem full_matching_hits_every_column {s q : ℕ} {M : Fin s → Option (Fin q)}
+    (hM : IsPInj M) (hsize : (msupp M).card = q) (j₀ : Fin q) :
+    ∃ l₀ : Fin s, M l₀ = some j₀ := by
+  have hinj : Set.InjOn (fun l => (M l).getD j₀) (msupp M : Set (Fin s)) := by
+    intro l hl l' hl' he
+    simp only [msupp, Finset.coe_filter, Finset.mem_univ, true_and] at hl hl'
+    obtain ⟨j1, hj1⟩ := Option.isSome_iff_exists.1 hl
+    obtain ⟨j2, hj2⟩ := Option.isSome_iff_exists.1 hl'
+    simp only [hj1, hj2, Option.getD_some] at he
+    subst he; exact hM _ _ _ hj1 hj2
+  have hcard : ((msupp M).image (fun l => (M l).getD j₀)).card = Fintype.card (Fin q) := by
+    rw [Finset.card_image_of_injOn hinj, hsize, Fintype.card_fin]
+  have himg : (msupp M).image (fun l => (M l).getD j₀) = univ :=
+    Finset.eq_univ_of_card _ hcard
+  have hj : j₀ ∈ (msupp M).image (fun l => (M l).getD j₀) :=
+    by rw [himg]; exact Finset.mem_univ j₀
+  obtain ⟨l, hl, hlj⟩ := Finset.mem_image.1 hj
+  simp only [msupp, Finset.mem_filter, Finset.mem_univ, true_and] at hl
+  obtain ⟨j', hj'⟩ := Option.isSome_iff_exists.1 hl
+  simp only [hj', Option.getD_some] at hlj
+  subst hlj; exact ⟨l, hj'⟩
+
+private theorem card_full_matching_fiber {s q : ℕ} (l₀ : Fin s) (j₀ : Fin q) :
+    let Fq := univ.filter (fun M : Fin s → Option (Fin q) => IsPInj M ∧ (msupp M).card = q)
+    (Fq.filter (fun M => M l₀ = some j₀)).card = (s - 1).descFactorial (q - 1) := by
+  intro Fq
+  have hex : ∀ M ∈ Fq, ∀ j : Fin q, ∃ l : Fin s, M l = some j := by
+    intro M hM j
+    simp only [Fq, Finset.mem_filter, Finset.mem_univ, true_and] at hM
+    exact full_matching_hits_every_column hM.1 hM.2 j
+  rw [← Fintype.card_coe]
+  let invM (f : {j : Fin q // j ≠ j₀} ↪ {l : Fin s // l ≠ l₀}) : Fin s → Option (Fin q) :=
+    fun l => if l = l₀ then some j₀
+      else if h : ∃ j : {j : Fin q // j ≠ j₀}, (f j).1 = l then some h.choose.1 else none
+  have hinvM_mem : ∀ f, invM f ∈ Fq.filter (fun M => M l₀ = some j₀) := by
+    intro f
+    simp only [Finset.mem_filter, Fq, Finset.mem_univ, true_and]
+    have hM0 : invM f l₀ = some j₀ := by simp [invM]
+    have hP : IsPInj (invM f) := by
+      intro l1 l2 j h1 h2
+      simp only [invM] at h1 h2
+      by_cases hl1 : l1 = l₀ <;> by_cases hl2 : l2 = l₀
+      · rw [hl1, hl2]
+      · simp only [hl1, hl2, ↓reduceIte] at h1 h2
+        split_ifs at h2 with hex2
+        have := Option.some_injective _ (h1.trans h2.symm)
+        exact absurd this.symm hex2.choose.2
+      · simp only [hl1, hl2, ↓reduceIte] at h1 h2
+        split_ifs at h1 with hex1
+        have := Option.some_injective _ (h1.trans h2.symm)
+        exact absurd this hex1.choose.2
+      · simp only [hl1, hl2, ↓reduceIte] at h1 h2
+        split_ifs at h1 with hex1
+        split_ifs at h2 with hex2
+        have hjeq : hex1.choose = hex2.choose :=
+          Subtype.ext (Option.some_injective _ (h1.trans h2.symm))
+        rw [← hex1.choose_spec, ← hex2.choose_spec, hjeq]
+    have hsupp : msupp (invM f) = insert l₀ (univ.image (fun j : {j : Fin q // j ≠ j₀} =>
+      (f j).1)) := by
+      ext l
+      simp only [msupp, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
+        Finset.mem_image, invM]
+      by_cases hl : l = l₀
+      · simp [hl]
+      · simp only [hl, ↓reduceIte, false_or]
+        split_ifs with h <;> simp [h]
+    have hnotmem : l₀ ∉ univ.image (fun j : {j : Fin q // j ≠ j₀} => (f j).1) := by
+      simp only [Finset.mem_image, Finset.mem_univ, true_and, not_exists]
+      intro j; exact (f j).2
+    have hcard : (msupp (invM f)).card = q := by
+      rw [hsupp, Finset.card_insert_of_notMem hnotmem,
+        Finset.card_image_of_injective _ (fun j1 j2 h => f.injective (Subtype.ext h)),
+        Finset.card_univ, Fintype.card_subtype_compl, Fintype.card_fin, Fintype.card_unique]
+      have := j₀.isLt
+      omega
+    exact ⟨⟨hP, hcard⟩, hM0⟩
+  let toEmb (M : Fin s → Option (Fin q)) (hM : M ∈ Fq.filter (fun M => M l₀ = some j₀)) :
+      {j : Fin q // j ≠ j₀} ↪ {l : Fin s // l ≠ l₀} :=
+    have hMF : M ∈ Fq := (Finset.mem_filter.1 hM).1
+    have hMl0 : M l₀ = some j₀ := (Finset.mem_filter.1 hM).2
+    ⟨fun j => ⟨(hex M hMF j.1).choose, fun h => by
+      have hspec := (hex M hMF j.1).choose_spec
+      rw [h, hMl0] at hspec
+      exact j.2 (Option.some_injective _ hspec).symm⟩,
+    fun j1 j2 h => Subtype.ext (by
+      have h1 := (hex M hMF j1.1).choose_spec
+      have h2 := (hex M hMF j2.1).choose_spec
+      have heq : (hex M hMF j1.1).choose = (hex M hMF j2.1).choose := congrArg Subtype.val h
+      rw [heq] at h1
+      exact Option.some_injective _ (h1.symm.trans h2))⟩
+  let e : {M // M ∈ Fq.filter (fun M => M l₀ = some j₀)} ≃
+      ({j : Fin q // j ≠ j₀} ↪ {l : Fin s // l ≠ l₀}) :=
+    { toFun := fun M => toEmb M.1 M.2
+      invFun := fun f => ⟨invM f, hinvM_mem f⟩
+      left_inv := fun ⟨M, hM⟩ => by
+        apply Subtype.ext
+        have hMF : M ∈ Fq := (Finset.mem_filter.1 hM).1
+        have hMl0 : M l₀ = some j₀ := (Finset.mem_filter.1 hM).2
+        have hP : IsPInj M := (Finset.mem_filter.1 hMF).2.1
+        funext l
+        simp only [invM]
+        by_cases hl : l = l₀
+        · subst hl; simp [hMl0]
+        · simp only [hl, ↓reduceIte]
+          split_ifs with h
+          · have hspec := (hex M hMF h.choose.1).choose_spec
+            have hval : (hex M hMF h.choose.1).choose = l := h.choose_spec
+            rw [hval] at hspec
+            exact hspec.symm
+          · symm
+            by_contra hne
+            obtain ⟨j, hj⟩ := Option.ne_none_iff_exists'.1 hne
+            have hj0 : j ≠ j₀ := fun he => hl (hP l l₀ j hj (he ▸ hMl0))
+            apply h
+            refine ⟨⟨j, hj0⟩, hP _ l j (hex M hMF j).choose_spec hj⟩
+      right_inv := fun f => by
+        apply Function.Embedding.ext
+        intro j
+        apply Subtype.ext
+        have hMF : invM f ∈ Fq := (Finset.mem_filter.1 (hinvM_mem f)).1
+        have hspec : invM f (hex (invM f) hMF j.1).choose = some j.1 :=
+          (hex (invM f) hMF j.1).choose_spec
+        change (hex (invM f) hMF j.1).choose = (f j).1
+        simp only [invM] at hspec
+        split_ifs at hspec with hl0 hex1
+        · exact absurd (Option.some_injective _ hspec).symm j.2
+        · have hjeq : hex1.choose = j := Subtype.ext (Option.some_injective _ hspec)
+          exact (hjeq ▸ hex1.choose_spec).symm }
+  rw [Fintype.card_congr e, Fintype.card_embedding_eq, Fintype.card_subtype_compl,
+    Fintype.card_subtype_compl, Fintype.card_fin, Fintype.card_fin, Fintype.card_unique,
+    Fintype.card_unique]
+
 /-- **Averaged product contraction inequality**: for `1 ≤ q ≤ s` and a symmetrized product `w`,
 `mSum q a w / s^{\underline q} ≤ mSum 1 a w / s`. -/
 theorem mSum_q_div_le_mSum_one_div {s q : ℕ} (hq : 1 ≤ q) (hqs : q ≤ s)
     (a : (Fin s → Fin q) → ℂ) (w : (Fin q → Fin q) → ℂ) (hw : IsSymProdT w) :
     mSum q a w / (s.descFactorial q : ℂ) ≤ mSum 1 a w / (s : ℂ) := by
   set Fq := univ.filter (fun M : Fin s → Option (Fin q) => IsPInj M ∧ (msupp M).card = q)
-  -- For every `M ∈ Fq` and `j₀ : Fin q`, there is a unique `l₀` with `M l₀ = some j₀`
-  have hex : ∀ M ∈ Fq, ∀ j₀ : Fin q, ∃ l₀ : Fin s, M l₀ = some j₀ := by
-    intro M hM j₀
+  have hex : ∀ M ∈ Fq, ∀ j : Fin q, ∃ l : Fin s, M l = some j := by
+    intro M hM j
     simp only [Fq, Finset.mem_filter, Finset.mem_univ, true_and] at hM
-    have hinj : Set.InjOn (fun l => (M l).getD j₀) (msupp M : Set (Fin s)) := by
-      intro l hl l' hl' he
-      simp only [msupp, Finset.coe_filter, Finset.mem_univ, true_and] at hl hl'
-      obtain ⟨j1, hj1⟩ := Option.isSome_iff_exists.1 hl
-      obtain ⟨j2, hj2⟩ := Option.isSome_iff_exists.1 hl'
-      simp only [hj1, hj2, Option.getD_some] at he
-      subst he; exact hM.1 _ _ _ hj1 hj2
-    have hcard : ((msupp M).image (fun l => (M l).getD j₀)).card = Fintype.card (Fin q) := by
-      rw [Finset.card_image_of_injOn hinj, hM.2, Fintype.card_fin]
-    have himg : (msupp M).image (fun l => (M l).getD j₀) = univ :=
-      Finset.eq_univ_of_card _ hcard
-    have hj : j₀ ∈ (msupp M).image (fun l => (M l).getD j₀) := by rw [himg]; exact Finset.mem_univ j₀
-    obtain ⟨l, hl, hlj⟩ := Finset.mem_image.1 hj
-    simp only [msupp, Finset.mem_filter, Finset.mem_univ, true_and] at hl
-    obtain ⟨j', hj'⟩ := Option.isSome_iff_exists.1 hl
-    simp only [hj', Option.getD_some] at hlj
-    subst hlj; exact ⟨l, hj'⟩
+    exact full_matching_hits_every_column hM.1 hM.2 j
   -- Sum the single-matching bound over `M ∈ Fq` and `j₀ : Fin q`
   have hsum_le : ∑ M ∈ Fq, ∑ j₀ : Fin q, mVal a w M ≤
       ∑ M ∈ Fq, ∑ j₀ : Fin q, (q : ℂ) * ∑ l₀ : Fin s,
@@ -671,107 +795,8 @@ theorem mSum_q_div_le_mSum_one_div {s q : ℕ} (hq : 1 ≤ q) (hqs : q ≤ s)
       ← Finset.mul_sum, mSum, Fq]
   -- Simplify RHS to `q * (s - 1).descFactorial (q - 1) * mSum 1 a w`
   have hfiber : ∀ (l₀ : Fin s) (j₀ : Fin q),
-      (Fq.filter (fun M => M l₀ = some j₀)).card = (s - 1).descFactorial (q - 1) := by
-    intro l₀ j₀
-    rw [← Fintype.card_coe]
-    let invM (f : {j : Fin q // j ≠ j₀} ↪ {l : Fin s // l ≠ l₀}) : Fin s → Option (Fin q) :=
-      fun l => if l = l₀ then some j₀
-        else if h : ∃ j : {j : Fin q // j ≠ j₀}, (f j).1 = l then some h.choose.1 else none
-    have hinvM_mem : ∀ f, invM f ∈ Fq.filter (fun M => M l₀ = some j₀) := by
-      intro f
-      simp only [Finset.mem_filter, Fq, Finset.mem_univ, true_and]
-      have hM0 : invM f l₀ = some j₀ := by simp [invM]
-      have hP : IsPInj (invM f) := by
-        intro l1 l2 j h1 h2
-        simp only [invM] at h1 h2
-        by_cases hl1 : l1 = l₀ <;> by_cases hl2 : l2 = l₀
-        · rw [hl1, hl2]
-        · simp only [hl1, hl2, ↓reduceIte] at h1 h2
-          split_ifs at h2 with hex2
-          have := Option.some_injective _ (h1.trans h2.symm)
-          exact absurd this.symm hex2.choose.2
-        · simp only [hl1, hl2, ↓reduceIte] at h1 h2
-          split_ifs at h1 with hex1
-          have := Option.some_injective _ (h1.trans h2.symm)
-          exact absurd this hex1.choose.2
-        · simp only [hl1, hl2, ↓reduceIte] at h1 h2
-          split_ifs at h1 with hex1
-          split_ifs at h2 with hex2
-          have hjeq : hex1.choose = hex2.choose :=
-            Subtype.ext (Option.some_injective _ (h1.trans h2.symm))
-          rw [← hex1.choose_spec, ← hex2.choose_spec, hjeq]
-      have hsupp : msupp (invM f) = insert l₀ (univ.image (fun j : {j : Fin q // j ≠ j₀} => (f j).1)) := by
-        ext l
-        simp only [msupp, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
-          Finset.mem_image, invM]
-        by_cases hl : l = l₀
-        · simp [hl]
-        · simp only [hl, ↓reduceIte, false_or]
-          split_ifs with h <;> simp [h]
-      have hnotmem : l₀ ∉ univ.image (fun j : {j : Fin q // j ≠ j₀} => (f j).1) := by
-        simp only [Finset.mem_image, Finset.mem_univ, true_and, not_exists]
-        intro j; exact (f j).2
-      have hcard : (msupp (invM f)).card = q := by
-        rw [hsupp, Finset.card_insert_of_notMem hnotmem,
-          Finset.card_image_of_injective _ (fun j1 j2 h => f.injective (Subtype.ext h)),
-          Finset.card_univ, Fintype.card_subtype_compl, Fintype.card_fin, Fintype.card_unique]
-        omega
-      exact ⟨⟨hP, hcard⟩, hM0⟩
-    let toEmb (M : Fin s → Option (Fin q)) (hM : M ∈ Fq.filter (fun M => M l₀ = some j₀)) :
-        {j : Fin q // j ≠ j₀} ↪ {l : Fin s // l ≠ l₀} :=
-      have hMF : M ∈ Fq := (Finset.mem_filter.1 hM).1
-      have hMl0 : M l₀ = some j₀ := (Finset.mem_filter.1 hM).2
-      ⟨fun j => ⟨(hex M hMF j.1).choose, fun h => by
-        have hspec := (hex M hMF j.1).choose_spec
-        rw [h, hMl0] at hspec
-        exact j.2 (Option.some_injective _ hspec).symm⟩,
-      fun j1 j2 h => Subtype.ext (by
-        have h1 := (hex M hMF j1.1).choose_spec
-        have h2 := (hex M hMF j2.1).choose_spec
-        have heq : (hex M hMF j1.1).choose = (hex M hMF j2.1).choose := congrArg Subtype.val h
-        rw [heq] at h1
-        exact Option.some_injective _ (h1.symm.trans h2))⟩
-    let e : {M // M ∈ Fq.filter (fun M => M l₀ = some j₀)} ≃
-        ({j : Fin q // j ≠ j₀} ↪ {l : Fin s // l ≠ l₀}) :=
-      { toFun := fun M => toEmb M.1 M.2
-        invFun := fun f => ⟨invM f, hinvM_mem f⟩
-        left_inv := fun ⟨M, hM⟩ => by
-          apply Subtype.ext
-          have hMF : M ∈ Fq := (Finset.mem_filter.1 hM).1
-          have hMl0 : M l₀ = some j₀ := (Finset.mem_filter.1 hM).2
-          have hP : IsPInj M := (Finset.mem_filter.1 hMF).2.1
-          funext l
-          simp only [invM]
-          by_cases hl : l = l₀
-          · subst hl; simp [hMl0]
-          · simp only [hl, ↓reduceIte]
-            split_ifs with h
-            · have hspec := (hex M hMF h.choose.1).choose_spec
-              have hval : (hex M hMF h.choose.1).choose = l := h.choose_spec
-              rw [hval] at hspec
-              exact hspec.symm
-            · symm
-              by_contra hne
-              obtain ⟨j, hj⟩ := Option.ne_none_iff_exists'.1 hne
-              have hj0 : j ≠ j₀ := fun he => hl (hP l l₀ j hj (he ▸ hMl0))
-              apply h
-              refine ⟨⟨j, hj0⟩, hP _ l j (hex M hMF j).choose_spec hj⟩
-        right_inv := fun f => by
-          apply Function.Embedding.ext
-          intro j
-          apply Subtype.ext
-          have hMF : invM f ∈ Fq := (Finset.mem_filter.1 (hinvM_mem f)).1
-          have hspec : invM f (hex (invM f) hMF j.1).choose = some j.1 :=
-            (hex (invM f) hMF j.1).choose_spec
-          change (hex (invM f) hMF j.1).choose = (f j).1
-          simp only [invM] at hspec
-          split_ifs at hspec with hl0 hex1
-          · exact absurd (Option.some_injective _ hspec).symm j.2
-          · have hjeq : hex1.choose = j := Subtype.ext (Option.some_injective _ hspec)
-            exact (hjeq ▸ hex1.choose_spec).symm }
-    rw [Fintype.card_congr e, Fintype.card_embedding_eq, Fintype.card_subtype_compl,
-      Fintype.card_subtype_compl, Fintype.card_fin, Fintype.card_fin, Fintype.card_unique,
-      Fintype.card_unique]
+      (Fq.filter (fun M => M l₀ = some j₀)).card = (s - 1).descFactorial (q - 1) :=
+    card_full_matching_fiber
   have hmSum1 : mSum 1 a w = ∑ l₀ : Fin s, ∑ j₀ : Fin q, mVal a w (singleM l₀ j₀) := by
     unfold mSum
     rw [← Fintype.sum_prod_type']
@@ -886,17 +911,19 @@ theorem mPhi_eq_sum_centralProj {s q : ℕ} (a : (Fin s → Fin q) → ℂ)
       _ = P * (P * Q) * P := by rw [← Matrix.mul_assoc P P Q, hPP]
   · intro γ' _ hne
     refine Finset.sum_eq_zero fun ν _ => ?_
-    have h0 : tensorAction (d := q) (centralIdempotent γ') *ᵥ (centralProj (d := q) γ *ᵥ a) = 0 := by
+    have h0 : tensorAction (d := q) (centralIdempotent γ') *ᵥ (centralProj (d := q) γ *ᵥ a) =
+      0 := by
       rw [Matrix.mulVec_mulVec, centralProj, ← map_mul, centralIdempotent_mul_of_ne hne,
         map_zero, Matrix.zero_mulVec]
     rw [eigenW_eq_zero_of_proj _ w ν h0, mul_zero]
   · simp
 
-private theorem prod_X_add_C_coeff {α : Type*} [DecidableEq α] (f : α → ℂ) :
+private theorem prod_X_add_C_coeff {α : Type*} (f : α → ℂ) :
     ∀ S : Finset α,
       (∏ x ∈ S, (X + C (f x))).coeff S.card = 1 ∧
       (∀ m, S.card < m → (∏ x ∈ S, (X + C (f x))).coeff m = 0) ∧
       (1 ≤ S.card → (∏ x ∈ S, (X + C (f x))).coeff (S.card - 1) = ∑ x ∈ S, f x) := by
+  classical
   intro S
   induction S using Finset.induction_on with
   | empty =>
@@ -917,7 +944,8 @@ private theorem prod_X_add_C_coeff {α : Type*} [DecidableEq α] (f : α → ℂ
     · rw [hstep, ite_eq_right (Nat.succ_ne_zero S.card), Nat.add_sub_cancel, hlead,
         hhi (S.card + 1) (Nat.lt_succ_self _), mul_zero, add_zero]
     · intro m hm
-      rw [hstep, ite_eq_right (by omega), hhi (m - 1) (by omega), hhi m (by omega), mul_zero, add_zero]
+      rw [hstep, ite_eq_right (by omega), hhi (m - 1) (by omega), hhi m (by omega), mul_zero,
+        add_zero]
     · intro _
       simp only [Nat.add_sub_cancel, Finset.sum_insert ha]
       rw [hstep]
@@ -962,7 +990,8 @@ theorem mSum_q_eq_eigenW {n s : ℕ} (a : (Fin s → Fin (n + 2)) → ℂ)
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hM
     rw [hM.2, Finset.Ico_self, Finset.prod_empty, one_mul]
   rw [← hL]
-  have hH : mPhi a w (1 - ((n + 2 : ℕ) : ℂ)) = c⁻¹ * ((-1) ^ (n + 2) * ∑ μ : Nat.Partition (s * (n + 1)),
+  have hH : mPhi a w (1 - ((n + 2 : ℕ) : ℂ)) = c⁻¹ * ((-1) ^ (n + 2) * ∑ μ : Nat.Partition (s *
+    (n + 1)),
       ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
         skewContentProd (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν)
           (1 - (1 - ((n + 2 : ℕ) : ℂ)) - s - (n + 2)) * eigenW (dualTN a) w μ ν) := by
@@ -981,7 +1010,8 @@ theorem mSum_q_eq_eigenW {n s : ℕ} (a : (Fin s → Fin (n + 2)) → ℂ)
   · simp [hE]
   have hle : YoungDiagram.ofPartition μ ≤ YoungDiagram.ofPartition ν := by
     by_contra h; exact hE (eigenW_eq_zero_of_not_le _ w h)
-  have hcard : ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells).card = n + 2 := by
+  have hcard : ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells).card =
+    n + 2 := by
     rw [Finset.card_sdiff_of_subset (YoungDiagram.cells_subset_iff.2 hle)]
     have h1 := YoungDiagram.card_ofPartition ν
     have h2 := YoungDiagram.card_ofPartition μ
@@ -991,7 +1021,8 @@ theorem mSum_q_eq_eigenW {n s : ℕ} (a : (Fin s → Fin (n + 2)) → ℂ)
   have hpow : (-1 : ℂ) ^ (n + 2) =
       ∏ _x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells, (-1 : ℂ) := by
     rw [Finset.prod_const, hcard]
-  have hneg : ((-1 : ℂ) ^ (n + 2)) * ∏ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells,
+  have hneg : ((-1 : ℂ) ^ (n + 2)) * ∏ x ∈ (YoungDiagram.ofPartition ν).cells \
+    (YoungDiagram.ofPartition μ).cells,
       (1 - (1 - ((n + 2 : ℕ) : ℂ)) - s - (n + 2) + ((x.2 : ℂ) - x.1)) =
       ∏ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells,
         ((s : ℂ) - ((x.2 : ℂ) - x.1)) := by
@@ -999,10 +1030,12 @@ theorem mSum_q_eq_eigenW {n s : ℕ} (a : (Fin s → Fin (n + 2)) → ℂ)
     refine Finset.prod_congr rfl fun x _ => by push_cast; ring
   calc (-1 : ℂ) ^ (n + 2) *
         ((∏ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells,
-          (1 - (1 - ((n + 2 : ℕ) : ℂ)) - s - (n + 2) + ((x.2 : ℂ) - x.1))) * eigenW (dualTN a) w μ ν)
+          (1 - (1 - ((n + 2 : ℕ) : ℂ)) - s - (n + 2) + ((x.2 : ℂ) - x.1))) *
+            eigenW (dualTN a) w μ ν)
       = ((-1 : ℂ) ^ (n + 2) *
           ∏ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells,
-            (1 - (1 - ((n + 2 : ℕ) : ℂ)) - s - (n + 2) + ((x.2 : ℂ) - x.1))) * eigenW (dualTN a) w μ ν := by ring
+            (1 - (1 - ((n + 2 : ℕ) : ℂ)) - s - (n + 2) + ((x.2 : ℂ) - x.1))) *
+              eigenW (dualTN a) w μ ν := by ring
     _ = eigenW (dualTN a) w μ ν *
         ∏ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells,
           ((s : ℂ) - ((x.2 : ℂ) - x.1)) := by rw [hneg, mul_comm]
@@ -1057,7 +1090,8 @@ theorem mSum_one_eq_eigenW {n s : ℕ} (a : (Fin s → Fin (n + 2)) → ℂ)
       · split_ifs <;> simp [hE]
       have hle : YoungDiagram.ofPartition μ ≤ YoungDiagram.ofPartition ν := by
         by_contra h; exact hE (eigenW_eq_zero_of_not_le _ w h)
-      have hcard : ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells).card = n + 2 := by
+      have hcard : ((YoungDiagram.ofPartition ν).cells \
+        (YoungDiagram.ofPartition μ).cells).card = n + 2 := by
         rw [Finset.card_sdiff_of_subset (YoungDiagram.cells_subset_iff.2 hle)]
         have h1 := YoungDiagram.card_ofPartition ν
         have h2 := YoungDiagram.card_ofPartition μ
@@ -1066,7 +1100,8 @@ theorem mSum_one_eq_eigenW {n s : ℕ} (a : (Fin s → Fin (n + 2)) → ℂ)
       simp only [Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C]
       unfold skewContentProd
       have hpow : (-1 : ℂ) ^ (n + 2) =
-          ∏ _x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells, (-1 : ℂ) := by
+          ∏ _x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells,
+            (-1 : ℂ) := by
         rw [Finset.prod_const, hcard]
       have hneg : ((-1 : ℂ) ^ (n + 2)) *
           ∏ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells,
@@ -1104,7 +1139,8 @@ theorem mSum_one_eq_eigenW {n s : ℕ} (a : (Fin s → Fin (n + 2)) → ℂ)
     rw [h0, add_zero, Finset.filter_filter]
     refine Finset.sum_congr rfl fun M hM => ?_
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hM
-    have hcIco : (Ico (msupp M).card (n + 2)).card = n + 2 := by rw [Nat.card_Ico, hM.2, Nat.sub_zero]
+    have hcIco : (Ico (msupp M).card (n + 2)).card = n + 2 := by rw [Nat.card_Ico, hM.2,
+      Nat.sub_zero]
     have hlead := (prod_X_add_C_coeff (fun i : ℕ => (i : ℂ)) (Ico (msupp M).card (n + 2))).1
     rw [hcIco] at hlead
     rw [hlead, mul_one]
@@ -1112,7 +1148,8 @@ theorem mSum_one_eq_eigenW {n s : ℕ} (a : (Fin s → Fin (n + 2)) → ℂ)
     simp only [pL, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul]
     rw [← Finset.sum_filter_add_sum_filter_not _ (fun M => (msupp M).card = 0)]
     rw [← Finset.sum_filter_add_sum_filter_not
-      ((univ.filter fun M : Fin s → Option (Fin (n + 2)) => IsPInj M).filter (fun M => ¬ (msupp M).card = 0))
+      ((univ.filter fun M : Fin s → Option (Fin (n + 2)) => IsPInj M).filter (fun M => ¬
+        (msupp M).card = 0))
       (fun M => (msupp M).card = 1)]
     have h2 : ∑ M ∈ ((univ.filter fun M : Fin s → Option (Fin (n + 2)) => IsPInj M).filter
         (fun M => ¬ (msupp M).card = 0)).filter (fun M => ¬ (msupp M).card = 1),
@@ -1127,7 +1164,8 @@ theorem mSum_one_eq_eigenW {n s : ℕ} (a : (Fin s → Fin (n + 2)) → ℂ)
     · rw [mSum, Finset.mul_sum]
       refine Finset.sum_congr rfl fun M hM => ?_
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hM
-      have hcIco : (Ico (msupp M).card (n + 2)).card = n + 2 := by rw [Nat.card_Ico, hM.2, Nat.sub_zero]
+      have hcIco : (Ico (msupp M).card (n + 2)).card = n + 2 := by rw [Nat.card_Ico, hM.2,
+        Nat.sub_zero]
       have hsub := (prod_X_add_C_coeff (fun i : ℕ => (i : ℂ)) (Ico (msupp M).card (n + 2))).2.2
         (by rw [hcIco]; omega)
       rw [hcIco] at hsub
@@ -1186,7 +1224,8 @@ theorem mSum_one_eq_eigenW {n s : ℕ} (a : (Fin s → Fin (n + 2)) → ℂ)
   rw [hpLq, hpRq] at hq_coeff
   rw [hpLq1, hpRq1] at hq1_coeff
   -- Subtract `(∑ i ∈ range (n + 2), i) * hq_coeff` from `hq1_coeff`
-  have hdiff : mSum 1 a w = pR.coeff (n + 1) - (∑ i ∈ range (n + 2), (i : ℂ)) * pR.coeff (n + 2) := by
+  have hdiff : mSum 1 a w = pR.coeff (n + 1) - (∑ i ∈ range (n + 2), (i : ℂ)) * pR.coeff (n +
+    2) := by
     rw [hpRq, hpRq1]
     linear_combination hq1_coeff - (∑ i ∈ range (n + 2), (i : ℂ)) * hq_coeff
   rw [hdiff, hpRq, hpRq1, mul_left_comm (∑ i ∈ range (n + 2), (i : ℂ)), ← mul_sub,
@@ -1278,9 +1317,149 @@ private theorem full_strip_ineq_of_upper {q : ℕ} (S1 : Finset (ℕ × ℕ)) (d
       = (∏ x ∈ S1, ((6 : ℝ) + q + d x)) *
         ((∏ x ∈ S1, d x / ((6 : ℝ) + q + d x)) * (∏ k ∈ range q, ((6 : ℝ) + k))) := by ring
     _ ≤ (∏ x ∈ S1, ((6 : ℝ) + q + d x)) *
-        ((∏ t ∈ range q, (u t : ℝ) / ((6 : ℝ) + q + (u t : ℝ))) * (∏ k ∈ range q, ((6 : ℝ) + k))) := by
+        ((∏ t ∈ range q, (u t : ℝ) / ((6 : ℝ) + q + (u t : ℝ))) * (∏ k ∈ range q, ((6 : ℝ) +
+          k))) := by
         gcongr
     _ ≤ (∏ x ∈ S1, ((6 : ℝ) + q + d x)) * (q.factorial : ℝ) := by gcongr
+
+private theorem full_horizontal_strip_bound {q s : ℕ} (hq : q = 8 ∨ q = 10)
+    (G : YoungDiagram) (hGcol : G.colLen 0 ≤ 6) (hGrow : G.rowLen 0 ≤ q)
+    (hnot : ¬ IsBadShape q G) {μ ν : YoungDiagram} {S S1 : Finset (ℕ × ℕ)}
+    (hhor : ∀ i, ν.rowLen (i + 1) ≤ μ.rowLen i)
+    (hμrow : ∀ i < q, μ.rowLen i = s - G.rowLen (q - 1 - i))
+    (hmem : ∀ x : ℕ × ℕ, x ∈ S ↔ x.2 < ν.rowLen x.1 ∧ μ.rowLen x.1 ≤ x.2)
+    (hS1 : ∀ x ∈ S1, 1 ≤ x.1 ∧ x.1 < q ∧ x.2 < s ∧ s - q ≤ x.2)
+    (hi_eq : S1.card = q) :
+    let d := fun x : ℕ × ℕ => (s : ℝ) - 1 - x.2 + x.1
+    let y := fun x : ℕ × ℕ => s - 1 - x.2
+    (∀ x ∈ S1, 1 ≤ d x) → (∀ x ∈ S1, y x < q) → Set.InjOn y S1 →
+    (∀ x ∈ S1, x ∈ S) →
+      (∏ x ∈ S1, d x) * ∏ k ∈ range q, ((6 : ℝ) + k) ≤
+        (∏ x ∈ S1, ((6 : ℝ) + q + d x)) * (q.factorial : ℝ) := by
+  intro d y hd1 hyq hyinj hsubset
+  have hyimg : S1.image y = range q := by
+    refine Finset.eq_of_subset_of_card_le ?_ ?_
+    · intro t ht
+      obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 ht
+      exact Finset.mem_range.2 (hyq x hx)
+    · rw [Finset.card_image_of_injOn hyinj, Finset.card_range]; exact hi_eq.ge
+  -- Exact column bound: `x.1 ≤ q - G.colLen (y x)` and `1 ≤ G.colLen (y x)` for all `x ∈ S1`
+  have hx_col : ∀ x ∈ S1, x.1 ≤ q - G.colLen (y x) ∧ 1 ≤ G.colLen (y x) := by
+    intro x hx
+    have hxS := hsubset x hx
+    obtain ⟨hxν, hxμ⟩ := (hmem x).1 hxS
+    obtain ⟨h1, h2, h3, -⟩ := hS1 x hx
+    -- Lower bound `1 ≤ G.colLen (y x)`:
+    have hlt_row : y x < G.rowLen (q - 1 - x.1) := by
+      rw [hμrow x.1 h2] at hxμ
+      simp only [y]; omega
+    have hmemG : (q - 1 - x.1, y x) ∈ G := (YoungDiagram.mem_iff_lt_rowLen).2 hlt_row
+    have hcol_gt : q - 1 - x.1 < G.colLen (y x) := (YoungDiagram.mem_iff_lt_colLen).1 hmemG
+    -- Upper bound `x.1 ≤ q - G.colLen (y x)`:
+    obtain ⟨k, hk⟩ : ∃ k, x.1 = k + 1 := ⟨x.1 - 1, by omega⟩
+    have hxν' : x.2 < μ.rowLen k := lt_of_lt_of_le (hk ▸ hxν) (hhor k)
+    rw [hμrow k (by omega)] at hxν'
+    have hge_row : G.rowLen (q - 1 - k) ≤ y x := by simp only [y]; omega
+    have hnotG : (q - 1 - k, y x) ∉ G := by
+      rw [YoungDiagram.mem_iff_lt_rowLen]; omega
+    have hcol_le : G.colLen (y x) ≤ q - 1 - k := by
+      by_contra hc
+      exact hnotG ((YoungDiagram.mem_iff_lt_colLen).2 (by omega))
+    exact ⟨by omega, by omega⟩
+  have hd_col : ∀ x ∈ S1, d x ≤ ((q + y x - G.colLen (y x) : ℕ) : ℝ) := by
+    intro x hx
+    obtain ⟨-, -, h3, -⟩ := hS1 x hx
+    obtain ⟨hxle, _⟩ := hx_col x hx
+    have hcol_le_q : G.colLen (y x) ≤ q := by
+      have := G.colLen_anti 0 (y x) (Nat.zero_le _); omega
+    simp only [d, y] at hxle hcol_le_q ⊢
+    rw [Nat.cast_sub (by omega), Nat.cast_add, Nat.cast_sub (by omega), Nat.cast_sub (by omega)]
+    have hx1 : (x.1 : ℝ) ≤ (q : ℝ) - G.colLen (s - 1 - x.2) := by
+      have : (x.1 : ℝ) ≤ ((q - G.colLen (s - 1 - x.2) : ℕ) : ℝ) := by exact_mod_cast hxle
+      rwa [Nat.cast_sub hcol_le_q] at this
+    push_cast; linarith
+  -- Deduce `G.rowLen 0 = q` from `q - 1 ∈ S1.image y`
+  have hG0_eq : G.rowLen 0 = q := by
+    have hmem_last : q - 1 ∈ S1.image y := by rw [hyimg]; exact Finset.mem_range.2 (by omega)
+    obtain ⟨x, hx, hxy⟩ := Finset.mem_image.1 hmem_last
+    have h1 := (hx_col x hx).2
+    rw [hxy] at h1
+    have hcell : (0, q - 1) ∈ G := (YoungDiagram.mem_iff_lt_colLen).2 (by omega)
+    have hlt : q - 1 < G.rowLen 0 := (YoungDiagram.mem_iff_lt_rowLen).1 hcell
+    omega
+  -- Case split on `q = 8` vs `q = 10` and apply the minimal passing shapes
+  rcases hq with rfl | rfl
+  · have hcase : 3 ≤ G.rowLen 1 ∨ 1 ≤ G.rowLen 2 := by
+      by_contra hc
+      push Not at hc
+      exact hnot (Or.inl ⟨rfl, hG0_eq, by omega, by omega⟩)
+    rcases hcase with hrow1 | hrow2
+    · -- `G ≥ (8, 3)`
+      refine full_strip_ineq_of_upper S1 d y (fun t => if t < 3 then 6 + t else 7 + t)
+        hd1 (fun x hx => (hd_col x hx).trans (by
+          have hc1 := (hx_col x hx).2
+          exact_mod_cast (show 8 + y x - G.colLen (y x) ≤ if y x < 3 then 6 + y x else 7 + y x by
+            split_ifs with h3
+            · have hcell : (1, y x) ∈ G := (YoungDiagram.mem_iff_lt_rowLen).2 (by omega)
+              have hc2 : 2 ≤ G.colLen (y x) := (YoungDiagram.mem_iff_lt_colLen).1 hcell
+              omega
+            · omega)))
+        hyinj hyimg minimal_passing_8_3
+    · -- `G ≥ (8, 1, 1)`
+      refine full_strip_ineq_of_upper S1 d y (fun t => if t = 0 then 5 else 7 + t)
+        hd1 (fun x hx => (hd_col x hx).trans (by
+          have hc1 := (hx_col x hx).2
+          exact_mod_cast (show 8 + y x - G.colLen (y x) ≤ if y x = 0 then 5 else 7 + y x by
+            split_ifs with h0
+            · have hcell : (2, 0) ∈ G := (YoungDiagram.mem_iff_lt_rowLen).2 (by omega)
+              have hc3 : 3 ≤ G.colLen 0 := (YoungDiagram.mem_iff_lt_colLen).1 hcell
+              rw [h0]; omega
+            · omega)))
+        hyinj hyimg minimal_passing_8_1_1
+  · -- `q = 10`, `G ≥ (10, 1)`
+    have hrow1 : 1 ≤ G.rowLen 1 := by
+      by_contra hc
+      exact hnot (Or.inr ⟨rfl, hG0_eq, by omega⟩)
+    refine full_strip_ineq_of_upper S1 d y (fun t => if t = 0 then 8 else 9 + t)
+      hd1 (fun x hx => (hd_col x hx).trans (by
+        have hc1 := (hx_col x hx).2
+        exact_mod_cast (show 10 + y x - G.colLen (y x) ≤ if y x = 0 then 8 else 9 + y x by
+          split_ifs with h0
+          · have hcell : (1, 0) ∈ G := (YoungDiagram.mem_iff_lt_rowLen).2 (by omega)
+            have hc2 : 2 ≤ G.colLen 0 := (YoungDiagram.mem_iff_lt_colLen).1 hcell
+            rw [h0]; omega
+          · omega)))
+      hyinj hyimg minimal_passing_10_1
+
+private theorem prod_rhoB_six_of_even_lt {q i : ℕ} (hq : q = 8 ∨ q = 10)
+    (heven : Even i) (hi_lt : i < q) : ∏ k ∈ range i, rhoB 6 q q k ≤ 1 := by
+  have hq2 : 2 ≤ q := by omega
+  have hi_le : i ≤ q - 2 := by
+    obtain ⟨k, hk⟩ := heven
+    rcases hq with rfl | rfl <;> omega
+  have hrho_K0 : ∏ k ∈ range (q - 2), rhoB 6 q q k ≤ 1 := by
+    rcases hq with rfl | rfl
+    · exact prod_rhoB_six_8_6
+    · exact prod_rhoB_six_10_8
+  rcases Nat.eq_zero_or_pos i with hi0 | hi0
+  · rw [hi0]; simp
+  have hposq : ∀ j, j < q → 0 < rhoB 6 q q j := fun j hj => rhoB_pos (by omega) hq2 le_rfl hj
+  by_cases hlast : rhoB 6 q q (i - 1) ≤ 1
+  · refine Finset.prod_le_one₀ (fun j hj => (hposq j (by
+      have := Finset.mem_range.1 hj; omega)).le) (fun j hj => ?_)
+    have hj := Finset.mem_range.1 hj
+    exact (rhoB_self_mono (by omega) hq2 (by omega : j ≤ i - 1) (by omega)).trans hlast
+  · replace hlast := not_le.1 hlast
+    rw [← Finset.prod_range_mul_prod_Ico _ hi_le] at hrho_K0
+    have hIco : 1 ≤ ∏ j ∈ Finset.Ico i (q - 2), rhoB 6 q q j := by
+      have h := Finset.prod_le_prod₀ (s := Finset.Ico i (q - 2)) (f := fun _ => (1 : ℝ))
+        (g := fun j => rhoB 6 q q j) (fun _ _ => zero_le_one) (fun j hj => by
+          have hj := Finset.mem_Ico.1 hj
+          exact (hlast.trans_le (rhoB_self_mono (by omega) hq2 (by omega) (by omega))).le)
+      simpa using h
+    have hP0 : 0 ≤ ∏ j ∈ range i, rhoB 6 q q j := Finset.prod_nonneg fun j hj =>
+      (hposq j (by have := Finset.mem_range.1 hj; omega)).le
+    nlinarith
 
 /-- **Non-bad shapes at `r = 6, q ∈ {8, 10}`**: every shape `G ⊆ (q^6)` other than the
 four bad shapes passes the original mixed-Pieri strip inequality. -/
@@ -1378,7 +1557,8 @@ theorem strip_ineq_of_not_bad {q s : ℕ} (hq : q = 8 ∨ q = 10)
   have hB0 : ∏ k ∈ range m, (1 - (s : ℝ) + ((((0 : ℕ), s + k).2 : ℝ) - (((0 : ℕ), s + k).1 : ℝ))) =
       ∏ k ∈ range m, ((k : ℝ) + 1) :=
     Finset.prod_congr rfl fun k _ => by push_cast; ring
-  have hA0 : ∏ k ∈ range m, ((6 : ℝ) + s + q - 1 - ((((0 : ℕ), s + k).2 : ℝ) - (((0 : ℕ), s + k).1 : ℝ))) =
+  have hA0 : ∏ k ∈ range m, ((6 : ℝ) + s + q - 1 - ((((0 : ℕ), s + k).2 : ℝ) - (((0 : ℕ), s +
+    k).1 : ℝ))) =
       ∏ k ∈ range m, ((6 : ℝ) + i + (m - 1 - k : ℕ)) := by
     refine Finset.prod_congr rfl fun k hk => ?_
     have hk' := Finset.mem_range.1 hk
@@ -1413,33 +1593,7 @@ theorem strip_ineq_of_not_bad {q s : ℕ} (hq : q = 8 ∨ q = 10)
   · rw [heven.neg_one_pow, one_mul]
     by_cases hi_lt : i < q
     · -- Even `i < q` implies `i ≤ q - 2`, covered by `prod_rhoB_six_8_6` / `prod_rhoB_six_10_8`
-      have hi_le : i ≤ q - 2 := by
-        obtain ⟨k, hk⟩ := heven
-        rcases hq with rfl | rfl <;> omega
-      have hrho_K0 : ∏ k ∈ range (q - 2), rhoB 6 q q k ≤ 1 := by
-        rcases hq with rfl | rfl
-        · exact prod_rhoB_six_8_6
-        · exact prod_rhoB_six_10_8
-      have hrho : ∏ k ∈ range i, rhoB 6 q q k ≤ 1 := by
-        rcases Nat.eq_zero_or_pos i with hi0 | hi0
-        · rw [hi0]; simp
-        have hposq : ∀ j, j < q → 0 < rhoB 6 q q j := fun j hj => rhoB_pos (by omega) hq2 le_rfl hj
-        by_cases hlast : rhoB 6 q q (i - 1) ≤ 1
-        · refine Finset.prod_le_one₀ (fun j hj => (hposq j (by
-            have := Finset.mem_range.1 hj; omega)).le) (fun j hj => ?_)
-          have hj := Finset.mem_range.1 hj
-          exact (rhoB_self_mono (by omega) hq2 (by omega : j ≤ i - 1) (by omega)).trans hlast
-        · replace hlast := not_le.1 hlast
-          rw [← Finset.prod_range_mul_prod_Ico _ hi_le] at hrho_K0
-          have hIco : 1 ≤ ∏ j ∈ Finset.Ico i (q - 2), rhoB 6 q q j := by
-            have h := Finset.prod_le_prod₀ (s := Finset.Ico i (q - 2)) (f := fun _ => (1 : ℝ))
-              (g := fun j => rhoB 6 q q j) (fun _ _ => zero_le_one) (fun j hj => by
-                have hj := Finset.mem_Ico.1 hj
-                exact (hlast.trans_le (rhoB_self_mono (by omega) hq2 (by omega) (by omega))).le)
-            simpa using h
-          have hP0 : 0 ≤ ∏ j ∈ range i, rhoB 6 q q j := Finset.prod_nonneg fun j hj =>
-            (hposq j (by have := Finset.mem_range.1 hj; omega)).le
-          nlinarith
+      have hrho := prod_rhoB_six_of_even_lt hq heven hi_lt
       have hratio : ∏ x ∈ S1, d x / ((6 : ℝ) + q + d x) ≤
           ∏ k ∈ range i, ((q : ℝ) - 1 + (q - 1 - k : ℕ)) /
             ((6 : ℝ) + q + ((q : ℝ) - 1 + (q - 1 - k : ℕ))) := by
@@ -1487,105 +1641,14 @@ theorem strip_ineq_of_not_bad {q s : ℕ} (hq : q = 8 ∨ q = 10)
     · -- Full horizontal strip `i = q`, `m = 0`: bound `d(x) ≤ q + y(x) - G.colLen (y x)`
       have hi_eq : i = q := by omega
       have hm0 : m = 0 := by omega
-      have hyimg : S1.image y = range q := by
-        refine Finset.eq_of_subset_of_card_le ?_ ?_
-        · intro t ht
-          obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 ht
-          exact Finset.mem_range.2 (hyq x hx)
-        · rw [Finset.card_image_of_injOn hyinj, Finset.card_range]; exact hi_eq.ge
-      -- Exact column bound: `x.1 ≤ q - G.colLen (y x)` and `1 ≤ G.colLen (y x)` for all `x ∈ S1`
-      have hx_col : ∀ x ∈ S1, x.1 ≤ q - G.colLen (y x) ∧ 1 ≤ G.colLen (y x) := by
-        intro x hx
-        have hxS := (Finset.mem_filter.1 hx).1
-        obtain ⟨hxν, hxμ⟩ := (hmem x).1 hxS
-        obtain ⟨h1, h2, h3, -⟩ := hS1 x hx
-        -- Lower bound `1 ≤ G.colLen (y x)`:
-        have hlt_row : y x < G.rowLen (q - 1 - x.1) := by
-          rw [hμrow x.1 h2] at hxμ
-          simp only [y]; omega
-        have hmemG : (q - 1 - x.1, y x) ∈ G := (YoungDiagram.mem_iff_lt_rowLen).2 hlt_row
-        have hcol_gt : q - 1 - x.1 < G.colLen (y x) := (YoungDiagram.mem_iff_lt_colLen).1 hmemG
-        -- Upper bound `x.1 ≤ q - G.colLen (y x)`:
-        obtain ⟨k, hk⟩ : ∃ k, x.1 = k + 1 := ⟨x.1 - 1, by omega⟩
-        have hxν' : x.2 < μ.rowLen k := lt_of_lt_of_le (hk ▸ hxν) (hhor k)
-        rw [hμrow k (by omega)] at hxν'
-        have hge_row : G.rowLen (q - 1 - k) ≤ y x := by simp only [y]; omega
-        have hnotG : (q - 1 - k, y x) ∉ G := by
-          rw [YoungDiagram.mem_iff_lt_rowLen]; omega
-        have hcol_le : G.colLen (y x) ≤ q - 1 - k := by
-          by_contra hc
-          exact hnotG ((YoungDiagram.mem_iff_lt_colLen).2 (by omega))
-        exact ⟨by omega, by omega⟩
-      have hd_col : ∀ x ∈ S1, d x ≤ ((q + y x - G.colLen (y x) : ℕ) : ℝ) := by
-        intro x hx
-        obtain ⟨-, -, h3, -⟩ := hS1 x hx
-        obtain ⟨hxle, _⟩ := hx_col x hx
-        have hcol_le_q : G.colLen (y x) ≤ q := by
-          have := G.colLen_anti 0 (y x) (Nat.zero_le _); omega
-        simp only [d, y] at hxle hcol_le_q ⊢
-        rw [Nat.cast_sub (by omega), Nat.cast_add, Nat.cast_sub (by omega), Nat.cast_sub (by omega)]
-        have hx1 : (x.1 : ℝ) ≤ (q : ℝ) - G.colLen (s - 1 - x.2) := by
-          have : (x.1 : ℝ) ≤ ((q - G.colLen (s - 1 - x.2) : ℕ) : ℝ) := by exact_mod_cast hxle
-          rwa [Nat.cast_sub hcol_le_q] at this
-        push_cast; linarith
-      -- Deduce `G.rowLen 0 = q` from `q - 1 ∈ S1.image y`
-      have hG0_eq : G.rowLen 0 = q := by
-        have hmem_last : q - 1 ∈ S1.image y := by rw [hyimg]; exact Finset.mem_range.2 (by omega)
-        obtain ⟨x, hx, hxy⟩ := Finset.mem_image.1 hmem_last
-        have h1 := (hx_col x hx).2
-        rw [hxy] at h1
-        have hcell : (0, q - 1) ∈ G := (YoungDiagram.mem_iff_lt_colLen).2 (by omega)
-        have hlt : q - 1 < G.rowLen 0 := (YoungDiagram.mem_iff_lt_rowLen).1 hcell
-        omega
       -- Simplify `m = 0` factors (`m! = 1`, `∏_{k < 0} = 1`, `∏_{k < q} (q - k) = q!`)
       have hQfull : ∏ k ∈ range q, ((q : ℝ) - k) = (q.factorial : ℝ) := by
         have := hqf; rw [hm0, hi_eq] at this; simpa using this.symm
       rw [hm0, hi_eq, hQfull]
       simp only [Nat.factorial_zero, Nat.cast_one, Finset.range_zero, Finset.prod_empty, one_mul,
         mul_one]
-      -- Case split on `q = 8` vs `q = 10` and apply the minimal passing shapes
-      rcases hq with rfl | rfl
-      · have hcase : 3 ≤ G.rowLen 1 ∨ 1 ≤ G.rowLen 2 := by
-          by_contra hc
-          push Not at hc
-          exact hnot (Or.inl ⟨rfl, hG0_eq, by omega, by omega⟩)
-        rcases hcase with hrow1 | hrow2
-        · -- `G ≥ (8, 3)`
-          refine full_strip_ineq_of_upper S1 d y (fun t => if t < 3 then 6 + t else 7 + t)
-            hd1 (fun x hx => (hd_col x hx).trans (by
-              have hc1 := (hx_col x hx).2
-              exact_mod_cast (show 8 + y x - G.colLen (y x) ≤ if y x < 3 then 6 + y x else 7 + y x by
-                split_ifs with h3
-                · have hcell : (1, y x) ∈ G := (YoungDiagram.mem_iff_lt_rowLen).2 (by omega)
-                  have hc2 : 2 ≤ G.colLen (y x) := (YoungDiagram.mem_iff_lt_colLen).1 hcell
-                  omega
-                · omega)))
-            hyinj hyimg minimal_passing_8_3
-        · -- `G ≥ (8, 1, 1)`
-          refine full_strip_ineq_of_upper S1 d y (fun t => if t = 0 then 5 else 7 + t)
-            hd1 (fun x hx => (hd_col x hx).trans (by
-              have hc1 := (hx_col x hx).2
-              exact_mod_cast (show 8 + y x - G.colLen (y x) ≤ if y x = 0 then 5 else 7 + y x by
-                split_ifs with h0
-                · have hcell : (2, 0) ∈ G := (YoungDiagram.mem_iff_lt_rowLen).2 (by omega)
-                  have hc3 : 3 ≤ G.colLen 0 := (YoungDiagram.mem_iff_lt_colLen).1 hcell
-                  rw [h0]; omega
-                · omega)))
-            hyinj hyimg minimal_passing_8_1_1
-      · -- `q = 10`, `G ≥ (10, 1)`
-        have hrow1 : 1 ≤ G.rowLen 1 := by
-          by_contra hc
-          exact hnot (Or.inr ⟨rfl, hG0_eq, by omega⟩)
-        refine full_strip_ineq_of_upper S1 d y (fun t => if t = 0 then 8 else 9 + t)
-          hd1 (fun x hx => (hd_col x hx).trans (by
-            have hc1 := (hx_col x hx).2
-            exact_mod_cast (show 10 + y x - G.colLen (y x) ≤ if y x = 0 then 8 else 9 + y x by
-              split_ifs with h0
-              · have hcell : (1, 0) ∈ G := (YoungDiagram.mem_iff_lt_rowLen).2 (by omega)
-                have hc2 : 2 ≤ G.colLen 0 := (YoungDiagram.mem_iff_lt_colLen).1 hcell
-                rw [h0]; omega
-              · omega)))
-          hyinj hyimg minimal_passing_10_1
+      exact full_horizontal_strip_bound hq G hGcol hGrow hnot hhor hμrow hmem hS1 hi_eq
+        hd1 hyq hyinj (fun x hx => (Finset.mem_filter.1 hx).1)
   · rw [hodd.neg_one_pow]
     have h1 : 0 ≤ (∏ k ∈ range m, ((6 : ℝ) + i + k)) * (∏ x ∈ S1, ((6 : ℝ) + q + d x)) *
         ((m.factorial : ℝ) * ∏ k ∈ range i, ((q : ℝ) - k)) := by positivity
@@ -1609,7 +1672,8 @@ def badRepairedInt (q g1 a b : ℕ) : ℤ :=
   let sumQD := (∑ k ∈ range a, (q + (q + g1 - 3 - k))) + (∑ j ∈ range b, (q + (2 * q - 2 - j)))
   let sumI := ∑ k ∈ range i, k
   let l1 : ℤ := (sumQD : ℤ) - (sumI : ℤ)
-  let lQ := if i = q then (∏ k ∈ range a, (q + g1 - 2 - k)) * (∏ j ∈ range b, (2 * q - 1 - j)) else 0
+  let lQ := if i = q then (∏ k ∈ range a, (q + g1 - 2 - k)) * (∏ j ∈ range b, (2 *
+    q - 1 - j)) else 0
   let dS := s.descFactorial q
   (pRqd : ℤ) * ((dQ * s * dS : ℕ) : ℤ)
     - (if i % 2 = 0 then (pD : ℤ) else -(pD : ℤ)) * ((dR * s * dS : ℕ) : ℤ)
@@ -1640,6 +1704,193 @@ private theorem badRepairedInt_nonneg {q g1 a b : ℕ}
   rw [List.all_eq_true] at ha'
   have hb' := ha' b (List.mem_range.2 (by omega))
   exact of_decide_eq_true hb'
+
+private theorem exceptional_strip_terms {q s g1 m a b : ℕ}
+    (hq3 : 3 ≤ q) (hs_eq : s = q + g1) (ha_le : a ≤ g1)
+    (hcardsplit : m + (a + b) = q) (S : Finset (ℕ × ℕ))
+    (hS0 : S.filter (fun x => x.1 = 0) = (range m).image (fun k => ((0 : ℕ), s + k))) :
+    let S1 := S.filter (fun x => ¬ x.1 = 0)
+    let Sa := (range a).image (fun k => (q - 2, q + k))
+    let Sb := (range b).image (fun j => (q - 1, g1 + j))
+    Disjoint Sa Sb → S1 = Sa ∪ Sb →
+    let i := a + b
+    let pRqd : ℕ := (∏ k ∈ range a, (6 + q + (q + g1 - 3 - k))) *
+                  (∏ j ∈ range b, (6 + q + (2 * q - 2 - j)))
+    let dR : ℕ := ∏ k ∈ range i, (6 + k)
+    let pD : ℕ := (∏ k ∈ range a, (q + g1 - 3 - k)) * (∏ j ∈ range b, (2 * q - 2 - j))
+    let dQ : ℕ := ∏ k ∈ range i, (q - k)
+    let sumQD : ℕ := (∑ k ∈ range a, (q + (q + g1 - 3 - k))) + (∑ j ∈ range b, (q + (2 *
+      q - 2 - j)))
+    let sumI : ℕ := ∑ k ∈ range i, k
+    let lQ : ℕ := if i = q then (∏ k ∈ range a, (q + g1 - 2 - k)) * (∏ j ∈ range b, (2 *
+      q - 1 - j)) else 0
+    let dS : ℕ := s.descFactorial q
+    ((∏ x ∈ S, ((6 : ℝ) + s + q - 1 - ((x.2 : ℝ) - x.1))) /
+      (∏ k ∈ range q, ((6 : ℝ) + k)) = (pRqd : ℝ) / (dR : ℝ)) ∧
+    ((∏ x ∈ S, (1 - (s : ℝ) + ((x.2 : ℝ) - x.1))) / (q.factorial : ℝ) =
+      ((if i % 2 = 0 then (pD : ℤ) else -(pD : ℤ) : ℤ) : ℝ) / (dQ : ℝ)) ∧
+    (((∑ x ∈ S, ((s : ℝ) + q - 1 - ((x.2 : ℝ) - x.1))) - ∑ k ∈ range q, (k : ℝ)) / (s : ℝ) =
+      (((sumQD : ℤ) - (sumI : ℤ) : ℤ) : ℝ) / (s : ℝ)) ∧
+    ((∏ x ∈ S, ((s : ℝ) - ((x.2 : ℝ) - x.1))) / (s.descFactorial q : ℝ) =
+      (lQ : ℝ) / (dS : ℝ)) := by
+  intro S1 Sa Sb hdisj hS1_eq i pRqd dR pD dQ sumQD sumI lQ dS
+  -- Helper: evaluate `s - 1 - c + r` on `Sa` and `Sb`
+  have hd_a : ∀ k ∈ range a, (s : ℝ) - 1 - ((q + k : ℕ) : ℝ) + ((q - 2 : ℕ) : ℝ) =
+      ((q + g1 - 3 - k : ℕ) : ℝ) := by
+    intro k hk
+    have hk' := Finset.mem_range.1 hk
+    rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega), Nat.cast_sub (by omega)]
+    rw [hs_eq]; push_cast; ring
+  have hd_b : ∀ j ∈ range b, (s : ℝ) - 1 - ((g1 + j : ℕ) : ℝ) + ((q - 1 : ℕ) : ℝ) =
+      ((2 * q - 2 - j : ℕ) : ℝ) := by
+    intro j hj
+    have hj' := Finset.mem_range.1 hj
+    rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega), Nat.cast_sub (by omega)]
+    rw [hs_eq]; push_cast; ring
+  -- Term 1: `A / P_6 = pRqd / dR`
+  have hT1 : (∏ x ∈ S, ((6 : ℝ) + s + q - 1 - ((x.2 : ℝ) - x.1))) /
+      (∏ k ∈ range q, ((6 : ℝ) + k)) = (pRqd : ℝ) / (dR : ℝ) := by
+    rw [← Finset.prod_filter_mul_prod_filter_not S (fun x => x.1 = 0), hS0,
+      Finset.prod_image (fun k _ k' _ h => by simpa using h)]
+    have hA0 : ∏ k ∈ range m, ((6 : ℝ) + s + q - 1 - ((((0 : ℕ), s + k).2 : ℝ) - (((0 : ℕ), s +
+      k).1 : ℝ))) =
+        ∏ k ∈ range m, ((6 : ℝ) + i + k) := by
+      rw [← Finset.prod_range_reflect (fun k => (6 : ℝ) + i + k) m]
+      refine Finset.prod_congr rfl fun k hk => ?_
+      have hk' := Finset.mem_range.1 hk
+      rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]
+      have : (m : ℝ) + i = q := by exact_mod_cast hcardsplit
+      push_cast; linarith
+    have hA1 : ∏ x ∈ S1, ((6 : ℝ) + s + q - 1 - ((x.2 : ℝ) - x.1)) = (pRqd : ℝ) := by
+      rw [hS1_eq, Finset.prod_union hdisj,
+        Finset.prod_image (fun k _ k' _ h => by simpa using h),
+        Finset.prod_image (fun j _ j' _ h => by simpa using h)]
+      simp only [pRqd, Nat.cast_mul, Nat.cast_prod]
+      congr 1
+      · refine Finset.prod_congr rfl fun k hk => ?_
+        have := hd_a k hk; simp only [Nat.cast_add, Nat.cast_ofNat] at this ⊢; linarith
+      · refine Finset.prod_congr rfl fun j hj => ?_
+        have := hd_b j hj; simp only [Nat.cast_add, Nat.cast_ofNat] at this ⊢; linarith
+    have hP6 : ∏ k ∈ range q, ((6 : ℝ) + k) = (dR : ℝ) * ∏ k ∈ range m, ((6 : ℝ) + i + k) := by
+      rw [← hcardsplit, add_comm m i, Finset.prod_range_add]
+      congr 1
+      · simp [dR]
+      · exact Finset.prod_congr rfl fun k _ => by push_cast; ring
+    have hR' : (∏ k ∈ range m, ((6 : ℝ) + i + k)) ≠ 0 :=
+      (Finset.prod_pos fun k _ => by positivity).ne'
+    rw [hA0, hA1, hP6, mul_comm (∏ k ∈ range m, _), mul_div_mul_right _ _ hR']
+  -- Term 2: `B / q! = (-1)^i * pD / dQ`
+  have hT2 : (∏ x ∈ S, (1 - (s : ℝ) + ((x.2 : ℝ) - x.1))) / (q.factorial : ℝ) =
+      ((if i % 2 = 0 then (pD : ℤ) else -(pD : ℤ) : ℤ) : ℝ) / (dQ : ℝ) := by
+    rw [← Finset.prod_filter_mul_prod_filter_not S (fun x => x.1 = 0), hS0,
+      Finset.prod_image (fun k _ k' _ h => by simpa using h)]
+    have hB0 : ∏ k ∈ range m, (1 - (s : ℝ) + ((((0 : ℕ), s + k).2 : ℝ) - (((0 : ℕ), s +
+      k).1 : ℝ))) =
+        (m.factorial : ℝ) := by
+      rw [← Finset.prod_range_add_one_eq_factorial]
+      push_cast
+      exact Finset.prod_congr rfl fun k _ => by ring
+    have hB1 : ∏ x ∈ S1, (1 - (s : ℝ) + ((x.2 : ℝ) - x.1)) = (-1 : ℝ) ^ i * (pD : ℝ) := by
+      have hneg : (-1 : ℝ) ^ i = (-1 : ℝ) ^ a * (-1 : ℝ) ^ b := pow_add (-1 : ℝ) a b
+      rw [hS1_eq, Finset.prod_union hdisj,
+        Finset.prod_image (fun k _ k' _ h => by simpa using h),
+        Finset.prod_image (fun j _ j' _ h => by simpa using h), hneg]
+      simp only [pD, Nat.cast_mul, Nat.cast_prod]
+      have hPa : ∏ k ∈ range a, (1 - (s : ℝ) + (((q + k : ℕ) : ℝ) - ((q - 2 : ℕ) : ℝ))) =
+          (-1 : ℝ) ^ a * ∏ k ∈ range a, ((q + g1 - 3 - k : ℕ) : ℝ) := by
+        rw [show (-1 : ℝ) ^ a = ∏ _k ∈ range a, (-1 : ℝ) by simp, ← Finset.prod_mul_distrib]
+        refine Finset.prod_congr rfl fun k hk => ?_
+        have := hd_a k hk; linarith
+      have hPb : ∏ j ∈ range b, (1 - (s : ℝ) + (((g1 + j : ℕ) : ℝ) - ((q - 1 : ℕ) : ℝ))) =
+          (-1 : ℝ) ^ b * ∏ j ∈ range b, ((2 * q - 2 - j : ℕ) : ℝ) := by
+        rw [show (-1 : ℝ) ^ b = ∏ _j ∈ range b, (-1 : ℝ) by simp, ← Finset.prod_mul_distrib]
+        refine Finset.prod_congr rfl fun j hj => ?_
+        have := hd_b j hj; linarith
+      rw [hPa, hPb]; ring
+    have hqf : (q.factorial : ℝ) = (m.factorial : ℝ) * (dQ : ℝ) := by
+      have hiq : i ≤ q := by omega
+      have h := Nat.factorial_mul_descFactorial hiq
+      rw [show q - i = m by omega] at h
+      rw [← h, Nat.cast_mul, descFactorial_cast q i hiq]
+      congr 1
+      simp only [dQ, Nat.cast_prod]
+      refine Finset.prod_congr rfl fun k hk => ?_
+      have := Finset.mem_range.1 hk
+      rw [Nat.cast_sub (by omega)]
+    have hsign : (-1 : ℝ) ^ i * (pD : ℝ) = ((if i % 2 = 0 then
+      (pD : ℤ) else -(pD : ℤ) : ℤ) : ℝ) := by
+      rcases Nat.even_or_odd i with hev | hod
+      · have hmod : i % 2 = 0 := Nat.even_iff.1 hev
+        rw [hev.neg_one_pow, one_mul, ite_eq_left hmod]; push_cast; rfl
+      · have hmod : i % 2 ≠ 0 := by rw [Nat.odd_iff.1 hod]; omega
+        rw [hod.neg_one_pow, ite_eq_right hmod]; push_cast; ring
+    have hmf : (m.factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero m
+    rw [hB0, hB1, hqf, hsign, mul_div_mul_left _ _ hmf]
+  -- Term 3: `L1 / s = (sumQD - sumI) / s`
+  have hT3 : ((∑ x ∈ S, ((s : ℝ) + q - 1 - ((x.2 : ℝ) - x.1))) - ∑ k ∈ range q, (k : ℝ)) / (s : ℝ) =
+      (((sumQD : ℤ) - (sumI : ℤ) : ℤ) : ℝ) / (s : ℝ) := by
+    congr 1
+    rw [← Finset.sum_filter_add_sum_filter_not S (fun x => x.1 = 0), hS0,
+      Finset.sum_image (fun k _ k' _ h => by simpa using h)]
+    have hL0 : ∑ k ∈ range m, ((s : ℝ) + q - 1 - ((((0 : ℕ), s + k).2 : ℝ) - (((0 : ℕ), s +
+      k).1 : ℝ))) =
+        ∑ k ∈ range m, ((i : ℝ) + k) := by
+      rw [← Finset.sum_range_reflect (fun k => (i : ℝ) + k) m]
+      refine Finset.sum_congr rfl fun k hk => ?_
+      have hk' := Finset.mem_range.1 hk
+      rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]
+      have : (m : ℝ) + i = q := by exact_mod_cast hcardsplit
+      push_cast; linarith
+    have hL1 : ∑ x ∈ S1, ((s : ℝ) + q - 1 - ((x.2 : ℝ) - x.1)) = (sumQD : ℝ) := by
+      rw [hS1_eq, Finset.sum_union hdisj,
+        Finset.sum_image (fun k _ k' _ h => by simpa using h),
+        Finset.sum_image (fun j _ j' _ h => by simpa using h)]
+      simp only [sumQD, Nat.cast_add, Nat.cast_sum]
+      congr 1
+      · refine Finset.sum_congr rfl fun k hk => ?_
+        have := hd_a k hk; simp only [Nat.cast_add] at this ⊢; linarith
+      · refine Finset.sum_congr rfl fun j hj => ?_
+        have := hd_b j hj; simp only [Nat.cast_add] at this ⊢; linarith
+    have hsumq : ∑ k ∈ range q, (k : ℝ) = (sumI : ℝ) + ∑ k ∈ range m, ((i : ℝ) + k) := by
+      rw [← hcardsplit, add_comm m i, Finset.sum_range_add]
+      congr 1
+      · simp [sumI]
+      · exact Finset.sum_congr rfl fun k _ => by push_cast; ring
+    rw [hL0, hL1, hsumq]
+    push_cast; ring
+  -- Term 4: `Lq / dS = lQ / dS`
+  have hT4 : (∏ x ∈ S, ((s : ℝ) - ((x.2 : ℝ) - x.1))) / (s.descFactorial q : ℝ) =
+      (lQ : ℝ) / (dS : ℝ) := by
+    congr 1
+    rw [← Finset.prod_filter_mul_prod_filter_not S (fun x => x.1 = 0), hS0,
+      Finset.prod_image (fun k _ k' _ h => by simpa using h)]
+    by_cases hiq : i = q
+    · have hm0 : m = 0 := by omega
+      rw [hm0, Finset.range_zero, Finset.prod_empty, one_mul]
+      simp only [lQ, hiq, ↓reduceIte, Nat.cast_mul, Nat.cast_prod]
+      change (∏ x ∈ S1, ((s : ℝ) - ((x.2 : ℝ) - x.1))) = _
+      rw [hS1_eq, Finset.prod_union hdisj,
+        Finset.prod_image (fun k _ k' _ h => by simpa using h),
+        Finset.prod_image (fun j _ j' _ h => by simpa using h)]
+      congr 1
+      · refine Finset.prod_congr rfl fun k hk => ?_
+        have hk' := Finset.mem_range.1 hk
+        have := hd_a k hk
+        have hsub : ((q + g1 - 2 - k : ℕ) : ℝ) = ((q + g1 - 3 - k : ℕ) : ℝ) + 1 := by
+          have : q + g1 - 2 - k = (q + g1 - 3 - k) + 1 := by omega
+          rw [this]; push_cast; rfl
+        rw [hsub]; linarith
+      · refine Finset.prod_congr rfl fun j hj => ?_
+        have hj' := Finset.mem_range.1 hj
+        have := hd_b j hj
+        have hsub : ((2 * q - 1 - j : ℕ) : ℝ) = ((2 * q - 2 - j : ℕ) : ℝ) + 1 := by
+          have : 2 * q - 1 - j = (2 * q - 2 - j) + 1 := by omega
+          rw [this]; push_cast; rfl
+        rw [hsub]; linarith
+    · have hmpos : 0 < m := by omega
+      rw [Finset.prod_eq_zero (i := 0) (Finset.mem_range.2 hmpos) (by simp), zero_mul]
+      simp [lQ, hiq]
+  exact ⟨hT1, hT2, hT3, hT4⟩
 
 /-- **Repaired eigenvalue positivity on the four bad shapes**. -/
 theorem repaired_eigen_nonneg_of_bad {q s : ℕ} (G : YoungDiagram) (hbad : IsBadShape q G)
@@ -1753,7 +2004,6 @@ theorem repaired_eigen_nonneg_of_bad {q s : ℕ} (G : YoungDiagram) (hbad : IsBa
   set i := a + b
   have hcardsplit : m + i = q := by
     rw [← hcard0, ← hcard1, Finset.card_filter_add_card_filter_not, hcard]
-  -- Evaluate the 4 terms in terms of `(q, g1, a, b)`
   set pRqd : ℕ := (∏ k ∈ range a, (6 + q + (q + g1 - 3 - k))) *
                   (∏ j ∈ range b, (6 + q + (2 * q - 2 - j)))
   set dR : ℕ := ∏ k ∈ range i, (6 + k)
@@ -1761,160 +2011,11 @@ theorem repaired_eigen_nonneg_of_bad {q s : ℕ} (G : YoungDiagram) (hbad : IsBa
   set dQ : ℕ := ∏ k ∈ range i, (q - k)
   set sumQD : ℕ := (∑ k ∈ range a, (q + (q + g1 - 3 - k))) + (∑ j ∈ range b, (q + (2 * q - 2 - j)))
   set sumI : ℕ := ∑ k ∈ range i, k
-  set lQ : ℕ := if i = q then (∏ k ∈ range a, (q + g1 - 2 - k)) * (∏ j ∈ range b, (2 * q - 1 - j)) else 0
+  set lQ : ℕ := if i = q then (∏ k ∈ range a, (q + g1 - 2 - k)) * (∏ j ∈ range b, (2 *
+    q - 1 - j)) else 0
   set dS : ℕ := s.descFactorial q
-  -- Helper: evaluate `s - 1 - c + r` on `Sa` and `Sb`
-  have hd_a : ∀ k ∈ range a, (s : ℝ) - 1 - ((q + k : ℕ) : ℝ) + ((q - 2 : ℕ) : ℝ) =
-      ((q + g1 - 3 - k : ℕ) : ℝ) := by
-    intro k hk
-    have hk' := Finset.mem_range.1 hk
-    rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega), Nat.cast_sub (by omega)]
-    rw [hs_eq]; push_cast; ring
-  have hd_b : ∀ j ∈ range b, (s : ℝ) - 1 - ((g1 + j : ℕ) : ℝ) + ((q - 1 : ℕ) : ℝ) =
-      ((2 * q - 2 - j : ℕ) : ℝ) := by
-    intro j hj
-    have hj' := Finset.mem_range.1 hj
-    rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega), Nat.cast_sub (by omega)]
-    rw [hs_eq]; push_cast; ring
-  -- Term 1: `A / P_6 = pRqd / dR`
-  have hT1 : (∏ x ∈ S, ((6 : ℝ) + s + q - 1 - ((x.2 : ℝ) - x.1))) /
-      (∏ k ∈ range q, ((6 : ℝ) + k)) = (pRqd : ℝ) / (dR : ℝ) := by
-    rw [← Finset.prod_filter_mul_prod_filter_not S (fun x => x.1 = 0), hS0,
-      Finset.prod_image (fun k _ k' _ h => by simpa using h)]
-    have hA0 : ∏ k ∈ range m, ((6 : ℝ) + s + q - 1 - ((((0 : ℕ), s + k).2 : ℝ) - (((0 : ℕ), s + k).1 : ℝ))) =
-        ∏ k ∈ range m, ((6 : ℝ) + i + k) := by
-      rw [← Finset.prod_range_reflect (fun k => (6 : ℝ) + i + k) m]
-      refine Finset.prod_congr rfl fun k hk => ?_
-      have hk' := Finset.mem_range.1 hk
-      rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]
-      have : (m : ℝ) + i = q := by exact_mod_cast hcardsplit
-      push_cast; linarith
-    have hA1 : ∏ x ∈ S1, ((6 : ℝ) + s + q - 1 - ((x.2 : ℝ) - x.1)) = (pRqd : ℝ) := by
-      rw [hS1_eq, Finset.prod_union hdisj,
-        Finset.prod_image (fun k _ k' _ h => by simpa using h),
-        Finset.prod_image (fun j _ j' _ h => by simpa using h)]
-      simp only [pRqd, Nat.cast_mul, Nat.cast_prod]
-      congr 1
-      · refine Finset.prod_congr rfl fun k hk => ?_
-        have := hd_a k hk; simp only [Nat.cast_add, Nat.cast_ofNat] at this ⊢; linarith
-      · refine Finset.prod_congr rfl fun j hj => ?_
-        have := hd_b j hj; simp only [Nat.cast_add, Nat.cast_ofNat] at this ⊢; linarith
-    have hP6 : ∏ k ∈ range q, ((6 : ℝ) + k) = (dR : ℝ) * ∏ k ∈ range m, ((6 : ℝ) + i + k) := by
-      rw [← hcardsplit, add_comm m i, Finset.prod_range_add]
-      congr 1
-      · simp [dR]
-      · exact Finset.prod_congr rfl fun k _ => by push_cast; ring
-    have hR' : (∏ k ∈ range m, ((6 : ℝ) + i + k)) ≠ 0 :=
-      (Finset.prod_pos fun k _ => by positivity).ne'
-    rw [hA0, hA1, hP6, mul_comm (∏ k ∈ range m, _), mul_div_mul_right _ _ hR']
-  -- Term 2: `B / q! = (-1)^i * pD / dQ`
-  have hT2 : (∏ x ∈ S, (1 - (s : ℝ) + ((x.2 : ℝ) - x.1))) / (q.factorial : ℝ) =
-      ((if i % 2 = 0 then (pD : ℤ) else -(pD : ℤ) : ℤ) : ℝ) / (dQ : ℝ) := by
-    rw [← Finset.prod_filter_mul_prod_filter_not S (fun x => x.1 = 0), hS0,
-      Finset.prod_image (fun k _ k' _ h => by simpa using h)]
-    have hB0 : ∏ k ∈ range m, (1 - (s : ℝ) + ((((0 : ℕ), s + k).2 : ℝ) - (((0 : ℕ), s + k).1 : ℝ))) =
-        (m.factorial : ℝ) := by
-      rw [← Finset.prod_range_add_one_eq_factorial]
-      push_cast
-      exact Finset.prod_congr rfl fun k _ => by ring
-    have hB1 : ∏ x ∈ S1, (1 - (s : ℝ) + ((x.2 : ℝ) - x.1)) = (-1 : ℝ) ^ i * (pD : ℝ) := by
-      have hneg : (-1 : ℝ) ^ i = (-1 : ℝ) ^ a * (-1 : ℝ) ^ b := pow_add (-1 : ℝ) a b
-      rw [hS1_eq, Finset.prod_union hdisj,
-        Finset.prod_image (fun k _ k' _ h => by simpa using h),
-        Finset.prod_image (fun j _ j' _ h => by simpa using h), hneg]
-      simp only [pD, Nat.cast_mul, Nat.cast_prod]
-      have hPa : ∏ k ∈ range a, (1 - (s : ℝ) + (((q + k : ℕ) : ℝ) - ((q - 2 : ℕ) : ℝ))) =
-          (-1 : ℝ) ^ a * ∏ k ∈ range a, ((q + g1 - 3 - k : ℕ) : ℝ) := by
-        rw [show (-1 : ℝ) ^ a = ∏ _k ∈ range a, (-1 : ℝ) by simp, ← Finset.prod_mul_distrib]
-        refine Finset.prod_congr rfl fun k hk => ?_
-        have := hd_a k hk; linarith
-      have hPb : ∏ j ∈ range b, (1 - (s : ℝ) + (((g1 + j : ℕ) : ℝ) - ((q - 1 : ℕ) : ℝ))) =
-          (-1 : ℝ) ^ b * ∏ j ∈ range b, ((2 * q - 2 - j : ℕ) : ℝ) := by
-        rw [show (-1 : ℝ) ^ b = ∏ _j ∈ range b, (-1 : ℝ) by simp, ← Finset.prod_mul_distrib]
-        refine Finset.prod_congr rfl fun j hj => ?_
-        have := hd_b j hj; linarith
-      rw [hPa, hPb]; ring
-    have hqf : (q.factorial : ℝ) = (m.factorial : ℝ) * (dQ : ℝ) := by
-      have hiq : i ≤ q := by omega
-      have h := Nat.factorial_mul_descFactorial hiq
-      rw [show q - i = m by omega] at h
-      rw [← h, Nat.cast_mul, descFactorial_cast q i hiq]
-      congr 1
-      simp only [dQ, Nat.cast_prod]
-      refine Finset.prod_congr rfl fun k hk => ?_
-      have := Finset.mem_range.1 hk
-      rw [Nat.cast_sub (by omega)]
-    have hsign : (-1 : ℝ) ^ i * (pD : ℝ) = ((if i % 2 = 0 then (pD : ℤ) else -(pD : ℤ) : ℤ) : ℝ) := by
-      rcases Nat.even_or_odd i with hev | hod
-      · have hmod : i % 2 = 0 := Nat.even_iff.1 hev
-        rw [hev.neg_one_pow, one_mul, ite_eq_left hmod]; push_cast; rfl
-      · have hmod : i % 2 ≠ 0 := by rw [Nat.odd_iff.1 hod]; omega
-        rw [hod.neg_one_pow, ite_eq_right hmod]; push_cast; ring
-    have hmf : (m.factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero m
-    rw [hB0, hB1, hqf, hsign, mul_div_mul_left _ _ hmf]
-  -- Term 3: `L1 / s = (sumQD - sumI) / s`
-  have hT3 : ((∑ x ∈ S, ((s : ℝ) + q - 1 - ((x.2 : ℝ) - x.1))) - ∑ k ∈ range q, (k : ℝ)) / (s : ℝ) =
-      (((sumQD : ℤ) - (sumI : ℤ) : ℤ) : ℝ) / (s : ℝ) := by
-    congr 1
-    rw [← Finset.sum_filter_add_sum_filter_not S (fun x => x.1 = 0), hS0,
-      Finset.sum_image (fun k _ k' _ h => by simpa using h)]
-    have hL0 : ∑ k ∈ range m, ((s : ℝ) + q - 1 - ((((0 : ℕ), s + k).2 : ℝ) - (((0 : ℕ), s + k).1 : ℝ))) =
-        ∑ k ∈ range m, ((i : ℝ) + k) := by
-      rw [← Finset.sum_range_reflect (fun k => (i : ℝ) + k) m]
-      refine Finset.sum_congr rfl fun k hk => ?_
-      have hk' := Finset.mem_range.1 hk
-      rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]
-      have : (m : ℝ) + i = q := by exact_mod_cast hcardsplit
-      push_cast; linarith
-    have hL1 : ∑ x ∈ S1, ((s : ℝ) + q - 1 - ((x.2 : ℝ) - x.1)) = (sumQD : ℝ) := by
-      rw [hS1_eq, Finset.sum_union hdisj,
-        Finset.sum_image (fun k _ k' _ h => by simpa using h),
-        Finset.sum_image (fun j _ j' _ h => by simpa using h)]
-      simp only [sumQD, Nat.cast_add, Nat.cast_sum]
-      congr 1
-      · refine Finset.sum_congr rfl fun k hk => ?_
-        have := hd_a k hk; simp only [Nat.cast_add] at this ⊢; linarith
-      · refine Finset.sum_congr rfl fun j hj => ?_
-        have := hd_b j hj; simp only [Nat.cast_add] at this ⊢; linarith
-    have hsumq : ∑ k ∈ range q, (k : ℝ) = (sumI : ℝ) + ∑ k ∈ range m, ((i : ℝ) + k) := by
-      rw [← hcardsplit, add_comm m i, Finset.sum_range_add]
-      congr 1
-      · simp [sumI]
-      · exact Finset.sum_congr rfl fun k _ => by push_cast; ring
-    rw [hL0, hL1, hsumq]
-    push_cast; ring
-  -- Term 4: `Lq / dS = lQ / dS`
-  have hT4 : (∏ x ∈ S, ((s : ℝ) - ((x.2 : ℝ) - x.1))) / (s.descFactorial q : ℝ) =
-      (lQ : ℝ) / (dS : ℝ) := by
-    congr 1
-    rw [← Finset.prod_filter_mul_prod_filter_not S (fun x => x.1 = 0), hS0,
-      Finset.prod_image (fun k _ k' _ h => by simpa using h)]
-    by_cases hiq : i = q
-    · have hm0 : m = 0 := by omega
-      rw [hm0, Finset.range_zero, Finset.prod_empty, one_mul]
-      simp only [lQ, hiq, ↓reduceIte, Nat.cast_mul, Nat.cast_prod]
-      change (∏ x ∈ S1, ((s : ℝ) - ((x.2 : ℝ) - x.1))) = _
-      rw [hS1_eq, Finset.prod_union hdisj,
-        Finset.prod_image (fun k _ k' _ h => by simpa using h),
-        Finset.prod_image (fun j _ j' _ h => by simpa using h)]
-      congr 1
-      · refine Finset.prod_congr rfl fun k hk => ?_
-        have hk' := Finset.mem_range.1 hk
-        have := hd_a k hk
-        have hsub : ((q + g1 - 2 - k : ℕ) : ℝ) = ((q + g1 - 3 - k : ℕ) : ℝ) + 1 := by
-          have : q + g1 - 2 - k = (q + g1 - 3 - k) + 1 := by omega
-          rw [this]; push_cast; rfl
-        rw [hsub]; linarith
-      · refine Finset.prod_congr rfl fun j hj => ?_
-        have hj' := Finset.mem_range.1 hj
-        have := hd_b j hj
-        have hsub : ((2 * q - 1 - j : ℕ) : ℝ) = ((2 * q - 2 - j : ℕ) : ℝ) + 1 := by
-          have : 2 * q - 1 - j = (2 * q - 2 - j) + 1 := by omega
-          rw [this]; push_cast; rfl
-        rw [hsub]; linarith
-    · have hmpos : 0 < m := by omega
-      rw [Finset.prod_eq_zero (i := 0) (Finset.mem_range.2 hmpos) (by simp), zero_mul]
-      simp [lQ, hiq]
+  obtain ⟨hT1, hT2, hT3, hT4⟩ :=
+    exceptional_strip_terms hq3 hs_eq ha_le hcardsplit S hS0 hdisj hS1_eq
   -- Combine via `badRepairedInt_nonneg`
   rw [hT1, hT2, hT3, hT4]
   have hdR_pos : (0 : ℝ) < dR := by
@@ -2038,16 +2139,14 @@ theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
       simp only [YoungDiagram.card] at h1 h2; omega
     exact ⟨hμγ', hhor, hcard, hcol⟩
   by_cases hbad : IsBadShape (n + 2) (YoungDiagram.ofPartition γ)
-  · -- Bad shape: subtract the nonnegative product-contraction correction `mSum 1 a' w / s - mSum (n+2) a' w / s^{\underline (n+2)}`
+  · -- Bad shape: subtract the nonnegative product-contraction correction `mSum 1 a' w / s - mSum
+    -- (n + 2) a' w / s^{\underline (n + 2)}`
     have hqs : n + 2 ≤ s := by
       have hG0 : (YoungDiagram.ofPartition γ).rowLen 0 = n + 2 := by
         rcases hbad with ⟨h1, h2, _, _⟩ | ⟨h1, h2, _⟩ <;> omega
-      have hc := YoungDiagram.card_ofPartition γ
-      have hle := YoungAux.card_eq_sum_rowLen (YoungDiagram.ofPartition γ) hγ6
-      have h1 : (YoungDiagram.ofPartition γ).rowLen 0 ≤
-          ∑ k ∈ range 6, (YoungDiagram.ofPartition γ).rowLen k :=
-        Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_range.2 (by omega))
-      omega
+      have hb := rowLen_zero_le_card (YoungDiagram.ofPartition γ)
+      rw [hG0, YoungDiagram.card_ofPartition] at hb
+      exact hb
     have hcorr : 0 ≤ mSum 1 a' w / (s : ℂ) - mSum (n + 2) a' w / (s.descFactorial (n + 2) : ℂ) :=
       sub_nonneg.2 (mSum_q_div_le_mSum_one_div (by omega) hqs a' w hw)
     suffices hrep : 0 ≤ (mPhi a' w (6 : ℂ) / P6 - mPhi a' w (-((n + 2 : ℕ) : ℂ)) / Pq) -
@@ -2076,11 +2175,13 @@ theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
                 (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 -
               (-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
                 (YoungDiagram.ofPartition ν) (1 - (-((n + 2 : ℕ) : ℂ)) - s - (n + 2)) / Pq) -
-             (if ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells).card = n + 2
+             (if ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells).card =
+               n + 2
               then (∑ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells,
                 ((s : ℂ) + (n + 2 : ℕ) - 1 - ((x.2 : ℂ) - x.1))) - ∑ i ∈ range (n + 2), (i : ℂ)
               else 0) / (s : ℂ) +
-             (if ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells).card = n + 2
+             (if ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells).card =
+               n + 2
               then ∏ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells,
                 ((s : ℂ) - ((x.2 : ℂ) - x.1))
               else 0) / (s.descFactorial (n + 2) : ℂ)) := by
@@ -2111,7 +2212,8 @@ theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
         (-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
           (YoungDiagram.ofPartition ν) (1 - (-((n + 2 : ℕ) : ℂ)) - s - (n + 2)) / Pq) -
         (if S.card = n + 2
-         then (∑ x ∈ S, ((s : ℂ) + (n + 2 : ℕ) - 1 - ((x.2 : ℂ) - x.1))) - ∑ i ∈ range (n + 2), (i : ℂ)
+         then (∑ x ∈ S, ((s : ℂ) + (n + 2 : ℕ) - 1 - ((x.2 : ℂ) - x.1))) - ∑ i ∈ range (n + 2),
+           (i : ℂ)
          else 0) / (s : ℂ) +
         (if S.card = n + 2
          then ∏ x ∈ S, ((s : ℂ) - ((x.2 : ℂ) - x.1))
@@ -2319,7 +2421,8 @@ theorem pieriComb_immanant_nonneg_six_exc {t q : ℕ} (hq : q = 8 ∨ q = 10) (�
         alphaW t q 6 k * pieriCoeff β q k ν) * (normImmanant ν A).re) := by
     intro ν
     have hIm := normImmanant_im_eq_zero_of_posSemidef ν hA
-    have hI : normImmanant ν A = (((normImmanant ν A).re : ℝ) : ℂ) := Complex.ext rfl (by simp [hIm])
+    have hI : normImmanant ν A = (((normImmanant ν A).re : ℝ) : ℂ) :=
+      Complex.ext rfl (by simp [hIm])
     rw [hTr, hI, Finset.mul_sum, Finset.sum_mul, Complex.re_sum, Finset.sum_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     have hpc : pieriCoeff β q k ν = (spechtChar ν 1 *
@@ -2393,7 +2496,8 @@ theorem firstRow_height_drop_six_exc (n : ℕ) (lam : Nat.Partition n)
       ∑ ν : Nat.Partition n, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q z =
         ∑ ν : Nat.Partition n, pieriCol hsum β 0 ν := by
     intro z hz
-    have h1 : ∀ ν : Nat.Partition n, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q z =
+    have h1 : ∀ ν : Nat.Partition n, (spechtChar ν 1).re *
+      pieriEvalR Bd (YoungDiagram.ofPartition ν) q z =
         ∑ k ∈ range (min (n - q) q + 1), ((n - q).choose k * q.descFactorial k : ℝ) /
           (∏ i ∈ range k, (z + i)) * pieriCol hsum β k ν := by
       intro ν; rw [sum_pieriCol_eq hsum β ν z hz, hβ]
@@ -2413,7 +2517,7 @@ theorem firstRow_height_drop_six_exc (n : ℕ) (lam : Nat.Partition n)
     have h2 := hnorm (-(q : ℝ)) hzq
     rw [show N0 = ∑ ν, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q (6 : ℝ)
       from rfl, this, ← h2, Finset.sum_eq_single lam (fun ν _ hν => by
-        show (spechtChar ν 1).re * pq ν = 0
+        change (spechtChar ν 1).re * pq ν = 0
         rw [hpq0 ν hν, mul_zero]) (by simp)]
   have hN0pos : 0 < N0 := by rw [hN0]; exact mul_pos (hf lam) hpqlam
   have hpr_nonneg : ∀ ν, 0 ≤ pr ν := by
@@ -2474,7 +2578,8 @@ theorem height_drop_of_core_le_six {n : ℕ} (p : Nat.Partition n)
     firstRow_height_drop_of_binomial_test n r p hhr (by omega) (by omega) htest
   exact ⟨w, hw0, hw1, fun ν hν => by have := hsupp ν hν; omega, hineq⟩
 
-/-- **First-row height drop for all cores of height `2 ≤ h ≤ 7`** (Section 5.1 of `paper/paper.tex`). -/
+/-- **First-row height drop for all cores of height `2 ≤ h ≤ 7`** (Section 5.1 of
+`paper/paper.tex`). -/
 theorem height_drop_of_core_le_seven {n : ℕ} (p : Nat.Partition n)
     (h2 : 2 ≤ (YoungDiagram.ofPartition p).colLen 0)
     (h7 : (YoungDiagram.ofPartition p).colLen 0 ≤ 7)

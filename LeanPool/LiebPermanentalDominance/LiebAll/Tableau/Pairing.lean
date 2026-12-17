@@ -105,17 +105,21 @@ private theorem coord_inner (S : H →* G) (a b c d : MonoidAlgebra ℂ G)
   rw [h, Complex.mul_re, Complex.natCast_re, Complex.natCast_im, zero_mul, sub_zero]
   rfl
 
-theorem pairing_sq_nonneg (S : H →* G) {a b : MonoidAlgebra ℂ G}
+omit [Fintype G] in
+theorem pairing_sq_nonneg [Finite G] (S : H →* G) {a b : MonoidAlgebra ℂ G}
     (ha : IsSA a) (hb : IsSA b) : 0 ≤ pairing S (a * a) (b * b) := by
+  let _ := Fintype.ofFinite G
   apply nonneg_of_mul_nonneg_right _ (Nat.cast_pos (α := ℝ) |>.mpr (Fintype.card_pos (α := H)))
   rw [← coord_inner S a b a b ha hb]
   simp only [Complex.star_def, Complex.mul_conj, Complex.re_sum, Complex.ofReal_re]
   exact sum_nonneg fun _ _ => Complex.normSq_nonneg _
 
+omit [Fintype G] in
 /-- Cauchy–Schwarz on pairs of translated coefficient vectors. -/
-theorem pairing_self_le (S : H →* G) {a e : MonoidAlgebra ℂ G}
+theorem pairing_self_le [Finite G] (S : H →* G) {a e : MonoidAlgebra ℂ G}
     (ha : IsSA a) (he : IsSA e) (hee : e * e = e) (hae : a * e = a) (hea : e * a = a) :
     pairing S a a ≤ pairing S (a * a) e := by
+  let _ := Fintype.ofFinite G
   have h : (∑ g, coord S a e g * star (coord S e a g)).re +
       (∑ g, coord S e a g * star (coord S a e g)).re ≤
       (∑ g, coord S a e g * star (coord S a e g)).re +

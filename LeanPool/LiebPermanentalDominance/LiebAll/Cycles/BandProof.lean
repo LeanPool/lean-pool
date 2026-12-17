@@ -28,7 +28,7 @@ private theorem shortCoeff_zero (p : Nat.Partition n) (R : ℝ) {k : ℕ} (hk : 
 the actual order. The additional coefficients are nonnegative. -/
 theorem truncated_series (d : Band) (hd : d.check = true) (hn : n ≤ d.top)
     (c : ℕ → ℝ) {x : ℝ} (hx : 0 ≤ x)
-    (hc : ∀ j < n/2, c (j+1) ≤ (d.coeffs[j]?.getD 0 : ℕ) / (units : ℝ)) :
+    (hc : ∀ j < n / 2, c (j + 1) ≤ (d.coeffs[j]?.getD 0 : ℕ) / (units : ℝ)) :
     1 + (∑ j ∈ range (n/2), c (j+1) * x^(j+1) / (j+1).factorial) ≤
       exp (envelope d.top x) := by
   obtain ⟨hlen,hv⟩ := Bool.and_eq_true_iff.mp hd
@@ -52,16 +52,16 @@ theorem truncated_series (d : Band) (hd : d.check = true) (hn : n ≤ d.top)
 support estimates enter the character side of the inequality. -/
 theorem immanant_le_band {d : Band} {t : Targets} {z : Cell}
     (hd : d.check = true) (hc : z.check t = true)
-    (ht : ∀ j < d.top/2, accepts d t j = true)
+    (ht : ∀ j < d.top / 2, accepts d t j = true)
     (p : Nat.Partition n) (hn : 2 ≤ n) (hlo : z.lo ≤ n) (hhi : n ≤ z.hi) (hm : n ≤ d.top)
     {A : Matrix (Fin n) (Fin n) ℂ} (hdiag : ∀ i, A i i = 1)
     {H x : ℝ} (hH : 0 ≤ H) (hx : 0 ≤ x)
-    (h : SignedHypothesis A H x (15/4) (matchCap n))
+    (h : SignedHypothesis A H x (15 / 4) (matchCap n))
     (hA : ∀ y ∈ (YoungDiagram.ofPartition p).cells,
-      ((y.2 : ℝ) - y.1)^2 ≤ z.A / (Cell.scale : ℝ) * n)
-    (hU : Tableau.contentSq p ≤ z.U / (Cell.scale : ℝ) * (n : ℝ)^2)
-    (hG : z.G / (Cell.scale : ℝ) * (n : ℝ)^3 ≤ (contentSum p : ℝ)^2)
-    (hZ : (n.factorial : ℝ) / (sytCount (YoungDiagram.ofPartition p) : ℝ)^2 ≤
+      ((y.2 : ℝ) - y.1) ^ 2 ≤ z.A / (Cell.scale : ℝ) * n)
+    (hU : Tableau.contentSq p ≤ z.U / (Cell.scale : ℝ) * (n : ℝ) ^ 2)
+    (hG : z.G / (Cell.scale : ℝ) * (n : ℝ) ^ 3 ≤ (contentSum p : ℝ) ^ 2)
+    (hZ : (n.factorial : ℝ) / (sytCount (YoungDiagram.ofPartition p) : ℝ) ^ 2 ≤
       exp (z.Z / (Cell.scale : ℝ) * n))
     (hE : ∀ j ≤ 20, Tableau.mass p j ≤ Tableau.ratio (z.initial j))
     (hs : ∀ k, 1 ≤ k → k ≤ 10 → units * shortCoeff p (matchCap n k) k ≤ t.head k) :

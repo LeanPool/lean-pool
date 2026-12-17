@@ -62,7 +62,8 @@ theorem thin_inner (V : Mat n) (hq : ∀ i, 0 ≤ q i) (hu : ∀ i, q i ≤ 1) (
       ∂stdComplexGaussian (Fin n)) = (integrand V q z : ℂ) := by
   simp_rw [fun i ξ => augGram_apply_elim (weighted V q) (Real.sqrt (1-q i)) i z ξ]
   let w := weighted V q *ᵥ z
-  change (∫ ξ, ∏ i, (w i + Real.sqrt (1-q i) * ξ i) * star (w i + Real.sqrt (1-q i) * ξ i) ∂stdComplexGaussian (Fin n)) = _
+  change (∫ ξ, ∏ i, (w i + Real.sqrt (1-q i) * ξ i) * star (w i + Real.sqrt (1-q i) *
+    ξ i) ∂stdComplexGaussian (Fin n)) = _
   rw [stdComplexGaussian, integral_fintype_prod_eq_prod (f := fun i x =>
     (w i + Real.sqrt (1-q i) * x) * star (w i + Real.sqrt (1-q i) * x)), integrand,
     Complex.ofReal_prod]

@@ -29,7 +29,8 @@ This module is completely independent of the large-order analytic machinery (`De
 ## Main results
 
 * `Lieb.Durfee.normImmanant_le_permanent_of_durfeeRank_le_seven`: ordinary permanental dominance
-  for every `n : ℕ`, every partition `p : Nat.Partition n` with `Lieb.partitionDurfeeRank p ≤ 7`, and every
+  for every `n : ℕ`, every partition `p : Nat.Partition n` with `Lieb.partitionDurfeeRank p ≤
+  7`, and every
   complex Hermitian PSD matrix `A`.
 * `Lieb.Durfee.normImmanant_le_permanent_of_le_63`: ordinary permanental dominance for every
   `n ≤ 63`, every complex Hermitian PSD matrix `A`, and every partition `p : Nat.Partition n`.
@@ -97,7 +98,8 @@ private theorem normImmanant_re_le_permanent_of_durfeeRank_le_seven_aux :
         rwa [hmu_ind, Lieb.normImmanant_indiscrete] at hle
       · have h2 : 2 ≤ (YoungDiagram.ofPartition mu).colLen 0 := by omega
         have h7 : (YoungDiagram.ofPartition mu).colLen 0 ≤ 7 := by omega
-        have hsq : (YoungDiagram.ofPartition mu).colLen 0 ≤ (YoungDiagram.ofPartition mu).rowLen 0 := by
+        have hsq : (YoungDiagram.ofPartition mu).colLen 0 ≤
+          (YoungDiagram.ofPartition mu).rowLen 0 := by
           rw [hmu_col]
           exact hmu_rows 0 (by omega)
         obtain ⟨w, hw0, hw1, hsupp, hdrop⟩ :=
@@ -120,7 +122,8 @@ private theorem normImmanant_re_le_permanent_of_durfeeRank_le_seven_aux :
               rw [← Finset.sum_mul, hw1, one_mul]
 
 /-- **Bounded Durfee-rank ordinary permanental dominance (`δ(p) ≤ 7`)**: for every integer `n : ℕ`,
-every partition `p : Nat.Partition n` with `Lieb.partitionDurfeeRank p ≤ 7`, and every complex Hermitian
+every partition `p : Nat.Partition n` with `Lieb.partitionDurfeeRank p ≤ 7`, and every complex
+Hermitian
 positive semidefinite matrix `A : Matrix (Fin n) (Fin n) ℂ`, both `normImmanant p A` and
 `A.permanent` are real and `(normImmanant p A).re ≤ A.permanent.re`. -/
 theorem normImmanant_le_permanent_of_durfeeRank_le_seven :

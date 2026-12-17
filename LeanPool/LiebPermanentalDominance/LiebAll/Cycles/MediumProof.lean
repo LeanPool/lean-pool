@@ -21,8 +21,8 @@ private theorem front_sum_le (d : Band) (p : Nat.Partition n) (R : ℕ → ℝ)
     (hn : 220 ≤ n) {x : ℝ} (hx : 0 ≤ x)
     (hlen : d.coeffs.length = 70)
     (hv : verify units d.coeffs d.top d.start d.blocks = true)
-    (hc : ∀ j < 70, front p (R (j+1)) (j+1) ≤
-      19/20 * ((d.coeffs[j]?.getD 0 : ℕ) / (units : ℝ))) :
+    (hc : ∀ j < 70, front p (R (j + 1)) (j + 1) ≤
+      19 / 20 * ((d.coeffs[j]?.getD 0 : ℕ) / (units : ℝ))) :
     (∑ j ∈ range (n/2), front p (R (j+1)) (j+1) * x^(j+1) / (j+1).factorial) ≤
       19/20 * (exp (envelope d.top x) - 1) := by
   let c (k : ℕ) := (d.coeffs[k-1]?.getD 0 : ℕ) / (units : ℝ)
@@ -70,12 +70,12 @@ theorem immanant_le_medium {d : Band} {t : Targets} {z : Cell}
     (p : Nat.Partition n) (hn : 220 ≤ n) (hlo : z.lo ≤ n) (hhi : n ≤ z.hi) (hm : n ≤ d.top)
     {A : Matrix (Fin n) (Fin n) ℂ} (hdiag : ∀ i, A i i = 1)
     {H x : ℝ} (hH : 0 ≤ H) (hx : 0 ≤ x)
-    (h : SignedHypothesis A H x (15/4) (matchCap n))
+    (h : SignedHypothesis A H x (15 / 4) (matchCap n))
     (hA : ∀ y ∈ (YoungDiagram.ofPartition p).cells,
-      ((y.2 : ℝ) - y.1)^2 ≤ z.A / (Cell.scale : ℝ) * n)
-    (hU : Tableau.contentSq p ≤ z.U / (Cell.scale : ℝ) * (n : ℝ)^2)
-    (hG : z.G / (Cell.scale : ℝ) * (n : ℝ)^3 ≤ (contentSum p : ℝ)^2)
-    (hZ : (n.factorial : ℝ) / (sytCount (YoungDiagram.ofPartition p) : ℝ)^2 ≤
+      ((y.2 : ℝ) - y.1) ^ 2 ≤ z.A / (Cell.scale : ℝ) * n)
+    (hU : Tableau.contentSq p ≤ z.U / (Cell.scale : ℝ) * (n : ℝ) ^ 2)
+    (hG : z.G / (Cell.scale : ℝ) * (n : ℝ) ^ 3 ≤ (contentSum p : ℝ) ^ 2)
+    (hZ : (n.factorial : ℝ) / (sytCount (YoungDiagram.ofPartition p) : ℝ) ^ 2 ≤
       exp (z.Z / (Cell.scale : ℝ) * n))
     (hE : ∀ j ≤ 20, Tableau.mass p j ≤ Tableau.ratio (z.initial j))
     (hs : ∀ k, 1 ≤ k → k ≤ 10 → units * shortCoeff p (matchCap n k) k ≤ t.head k) :

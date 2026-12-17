@@ -54,7 +54,7 @@ theorem mono (h : Mean F u) (g : Mean G v) (he : ∀ x, 0 < x → F x ≤ G x) :
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
   exact mul_le_mul_of_nonneg_right (he x hx) (exp_pos _).le
 
-theorem shift (ht : 0 ≤ t) (h : Mean (fun x => F (t+x)) u) :
+theorem shift (ht : 0 ≤ t) (h : Mean (fun x => F (t + x)) u) :
     Mean (tail t F) (u * exp (-t)) := by
   have he : MeasurableEmbedding (fun x => t+x) := (MeasurableEquiv.addLeft t).measurableEmbedding
   have hm := (measurePreserving_add_left volume t).restrict_preimage_emb he (Ioi t)

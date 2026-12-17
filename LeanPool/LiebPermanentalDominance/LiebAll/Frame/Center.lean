@@ -103,7 +103,8 @@ theorem Capped.signed (h : Capped V q M) (hm : 0 ≤ M) (hq : ∀ i, 0 < q i) :
     by_cases hij : i = j
     · subst j
       simp [shifted, ← Complex.star_def, he]
-    · simp only [shifted, Matrix.sub_apply, diagonal_apply_ne _ hij, diagonal_apply_ne _ (Ne.symm hij), sub_zero]
+    · simp only [shifted, Matrix.sub_apply, diagonal_apply_ne _ hij,
+        diagonal_apply_ne _ (Ne.symm hij), sub_zero]
       exact ((isHermitian_mul_conjTranspose_self V).apply i j).symm
   · rw [scale_shifted _ _ hq, ← weighted_gram]
     exact centered_bound _ (h.weighted_energy hq)

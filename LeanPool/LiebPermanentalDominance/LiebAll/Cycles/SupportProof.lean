@@ -37,7 +37,7 @@ theorem multiplier_ge (hm : 2 ≤ m) {R : ℝ} (hR : R ≤ matchCap m k) :
   rw [show 8 / (15/4:ℝ)^2 = 128/225 by norm_num, div_pow]
   exact le_of_eq (by ring)
 
-theorem mass_impossible (r : Perm (Fin l) → ℝ) (hk : l < 2*k) :
+theorem mass_impossible (r : Perm (Fin l) → ℝ) (hk : l < 2 * k) :
     mass l k r = 0 := by
   have : IsEmpty (Class (Fin l) k) := by
     constructor
@@ -82,7 +82,7 @@ supports to the energy bounds. -/
 
 theorem accepts_sound (d : Band) (t : Targets) (p : Nat.Partition n)
     (hn : n ≤ d.top) (hd : 2 ≤ d.top) (R : ℕ → ℝ) {i : ℕ}
-    (hR : 0 ≤ R (i+1)) (hcap : R (i+1) ≤ matchCap d.top (i+1))
+    (hR : 0 ≤ R (i + 1)) (hcap : R (i + 1) ≤ matchCap d.top (i + 1))
     (he : ∀ l, 21 ≤ l → ∀ hl : l ≤ n, Tableau.supportMass p hl ≤ t.cap l)
     (hs : units * shortCoeff p (R (i+1)) (i+1) ≤ t.head (i+1))
     (h : accepts d t i = true) :
@@ -108,7 +108,7 @@ theorem matchCap_nonneg (m k : ℕ) : 0 ≤ matchCap m k :=
   div_nonneg (Nat.cast_nonneg _) (pow_nonneg (Nat.cast_nonneg _) _)
 
 /-- The matching factor may be evaluated at the larger order. -/
-theorem matchCap_mono (hn : 2 ≤ n) (hm : n ≤ m) (hk : k ≤ n/2) :
+theorem matchCap_mono (hn : 2 ≤ n) (hm : n ≤ m) (hk : k ≤ n / 2) :
     matchCap n k ≤ matchCap m k := by
   have hn' : 0 < n/2 := by omega
   have hm' : 0 < m/2 := by omega

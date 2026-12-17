@@ -989,7 +989,8 @@ theorem qtot_gram (U : Matrix (Fin n) (Fin n) ℂ) {a : ℕ → ℝ} (ha0 : 0 �
       simp [hs.2]
   rw [h0, add_zero, Finset.filter_mem_eq_inter, Finset.univ_inter]
   refine Finset.sum_congr rfl fun s hs => ?_
-  rw [heavyLightQ1_apply, bandMat, specMat_gram U (fun j => (bandW_props ha0 hmono (hev0 j) s).1) i l]
+  rw [heavyLightQ1_apply, bandMat, specMat_gram U (fun j => (bandW_props ha0 hmono
+    (hev0 j) s).1) i l]
   have h1e : 0 ≤ 1 - ε s := by linarith [hε1 s]
   by_cases hi : i ∈ H s
   · by_cases hl : l ∈ H s
@@ -1594,8 +1595,10 @@ theorem numA_0 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       (√L * Real.exp (-((1 / 6 + ed 0 / 2 - ed (0 + 1)) * L))) +
       Cγ * muB 0 * (L * Real.exp (-((1 / 6 + ed 0 - ed (0 + 1)) * L)))) ≤ Atab 0 := by
   exact numA_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 0 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 0 hL) 25 (1163 / 9375 : ℝ) (427733 / 2000000000000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
-      43 (83 / 1500 : ℝ) (243291 / 4000000000000000000000 : ℝ) _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 0 hL) 25 (1163 / 9375 : ℝ)
+        (427733 / 2000000000000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
+      43 (83 / 1500 : ℝ) (243291 / 4000000000000000000000 : ℝ) _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num) (by norm_num) (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7]) (by norm_num) (by norm_num [muB])
       (by norm_num [Atab, muB, ed, edgeN, kap2, K2c])
@@ -1606,8 +1609,10 @@ theorem numA_1 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       (√L * Real.exp (-((1 / 6 + ed 1 / 2 - ed (1 + 1)) * L))) +
       Cγ * muB 1 * (L * Real.exp (-((1 / 6 + ed 1 - ed (1 + 1)) * L)))) ≤ Atab 1 := by
   exact numA_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 1 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 1 hL) 21 (24379 / 75000 : ℝ) (9550527 / 1000000000000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
-      43 (83 / 1500 : ℝ) (243291 / 4000000000000000000000 : ℝ) _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 1 hL) 21 (24379 / 75000 : ℝ)
+        (9550527 / 1000000000000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
+      43 (83 / 1500 : ℝ) (243291 / 4000000000000000000000 : ℝ) _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num) (by norm_num) (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7]) (by norm_num) (by norm_num [muB])
       (by norm_num [Atab, muB, ed, edgeN, kap2, K2c])
@@ -1618,8 +1623,10 @@ theorem numA_2 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       (√L * Real.exp (-((1 / 6 + ed 2 / 2 - ed (2 + 1)) * L))) +
       Cγ * muB 2 * (L * Real.exp (-((1 / 6 + ed 2 - ed (2 + 1)) * L)))) ≤ Atab 2 := by
   exact numA_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 2 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 2 hL) 17 (19727 / 37500 : ℝ) (1066233 / 2500000000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
-      43 (83 / 1500 : ℝ) (243291 / 4000000000000000000000 : ℝ) _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 2 hL) 17 (19727 / 37500 : ℝ)
+        (1066233 / 2500000000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
+      43 (83 / 1500 : ℝ) (243291 / 4000000000000000000000 : ℝ) _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num) (by norm_num) (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7]) (by norm_num) (by norm_num [muB])
       (by norm_num [Atab, muB, ed, edgeN, kap2, K2c])
@@ -1630,8 +1637,10 @@ theorem numA_3 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       (√L * Real.exp (-((1 / 6 + ed 3 / 2 - ed (3 + 1)) * L))) +
       Cγ * muB 3 * (L * Real.exp (-((1 / 6 + ed 3 - ed (3 + 1)) * L)))) ≤ Atab 3 := by
   exact numA_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 3 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 3 hL) 13 (363821 / 375000 : ℝ) (1493509 / 100000000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
-      43 (55963 / 187500 : ℝ) (4769507 / 100000000000000000000000 : ℝ) _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 3 hL) 13 (363821 / 375000 : ℝ)
+        (1493509 / 100000000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
+      43 (55963 / 187500 : ℝ) (4769507 / 100000000000000000000000 : ℝ) _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num) (by norm_num) (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7]) (by norm_num) (by norm_num [muB])
       (by norm_num [Atab, muB, ed, edgeN, kap2, K2c])
@@ -1642,8 +1651,10 @@ theorem numA_4 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       (√L * Real.exp (-((1 / 6 + ed 4 / 2 - ed (4 + 1)) * L))) +
       Cγ * muB 4 * (L * Real.exp (-((1 / 6 + ed 4 - ed (4 + 1)) * L)))) ≤ Atab 4 := by
   exact numA_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 4 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 4 hL) 12 (169963 / 187500 : ℝ) (4326873 / 100000000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
-      45 (85517 / 93750 : ℝ) (3494259 / 1000000000000000000000000 : ℝ) _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 4 hL) 12 (169963 / 187500 : ℝ)
+        (4326873 / 100000000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
+      45 (85517 / 93750 : ℝ) (3494259 / 1000000000000000000000000 : ℝ) _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num) (by norm_num) (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7]) (by norm_num) (by norm_num [muB])
       (by norm_num [Atab, muB, ed, edgeN, kap2, K2c])
@@ -1654,8 +1665,10 @@ theorem numA_5 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       (√L * Real.exp (-((1 / 6 + ed 5 / 2 - ed (5 + 1)) * L))) +
       Cγ * muB 5 * (L * Real.exp (-((1 / 6 + ed 5 - ed (5 + 1)) * L)))) ≤ Atab 5 := by
   exact numA_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 5 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 5 hL) 12 (55001 / 375000 : ℝ) (1156269 / 12500000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
-      47 (196109 / 375000 : ℝ) (109049 / 156250000000000000000000 : ℝ) _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 5 hL) 12 (55001 / 375000 : ℝ)
+        (1156269 / 12500000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
+      47 (196109 / 375000 : ℝ) (109049 / 156250000000000000000000 : ℝ) _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num) (by norm_num) (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7]) (by norm_num) (by norm_num [muB])
       (by norm_num [Atab, muB, ed, edgeN, kap2, K2c])
@@ -1666,8 +1679,10 @@ theorem numA_6 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       (√L * Real.exp (-((1 / 6 + ed 6 / 2 - ed (6 + 1)) * L))) +
       Cγ * muB 6 * (L * Real.exp (-((1 / 6 + ed 6 - ed (6 + 1)) * L)))) ≤ Atab 6 := by
   exact numA_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 6 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 6 hL) 11 (461107 / 750000 : ℝ) (314893 / 2000000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
-      48 (208607 / 375000 : ℝ) (1241661 / 5000000000000000000000000 : ℝ) _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 6 hL) 11 (461107 / 750000 : ℝ)
+        (314893 / 2000000000 : ℝ) (1743331 / 100000 : ℝ) (8755287 / 10000000 : ℝ)
+      48 (208607 / 375000 : ℝ) (1241661 / 5000000000000000000000000 : ℝ) _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num) (by norm_num) (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7]) (by norm_num) (by norm_num [muB])
       (by norm_num [Atab, muB, ed, edgeN, kap2, K2c])
@@ -1678,8 +1693,10 @@ theorem numA_7 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       (√L * Real.exp (-((1 / 6 + ed 7 / 2 - ed (7 + 1)) * L))) +
       Cγ * muB 7 * (L * Real.exp (-((1 / 6 + ed 7 - ed (7 + 1)) * L)))) ≤ Atab 7 := by
   exact numA_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 7 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 7 hL) 11 (42503 / 375000 : ℝ) (1299833 / 5000000000 : ℝ) (1743331 / 100000 : ℝ) (7277253 / 10000000 : ℝ)
-      49 (38753 / 375000 : ℝ) (1436977 / 10000000000000000000000000 : ℝ) _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 7 hL) 11 (42503 / 375000 : ℝ)
+        (1299833 / 5000000000 : ℝ) (1743331 / 100000 : ℝ) (7277253 / 10000000 : ℝ)
+      49 (38753 / 375000 : ℝ) (1436977 / 10000000000000000000000000 : ℝ) _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num) (by norm_num) (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7]) (by norm_num) (by norm_num [muB])
       (by norm_num [Atab, muB, ed, edgeN, kap2, K2c])
@@ -1690,8 +1707,10 @@ theorem numA_8 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       (√L * Real.exp (-((1 / 6 + ed 8 / 2 - ed (8 + 1)) * L))) +
       Cγ * muB 8 * (L * Real.exp (-((1 / 6 + ed 8 - ed (8 + 1)) * L)))) ≤ Atab 8 := by
   exact numA_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 8 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 8 hL) 10 (595669 / 750000 : ℝ) (894229 / 2500000000 : ℝ) (1743331 / 100000 : ℝ) (7277253 / 10000000 : ℝ)
-      49 (52427 / 93750 : ℝ) (569303 / 6250000000000000000000000 : ℝ) _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 8 hL) 10 (595669 / 750000 : ℝ)
+        (894229 / 2500000000 : ℝ) (1743331 / 100000 : ℝ) (7277253 / 10000000 : ℝ)
+      49 (52427 / 93750 : ℝ) (569303 / 6250000000000000000000000 : ℝ) _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num) (by norm_num) (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7]) (by norm_num) (by norm_num [muB])
       (by norm_num [Atab, muB, ed, edgeN, kap2, K2c])
@@ -1702,8 +1721,10 @@ theorem numA_9 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       (√L * Real.exp (-((1 / 6 + ed 9 / 2 - ed (9 + 1)) * L))) +
       Cγ * muB 9 * (L * Real.exp (-((1 / 6 + ed 9 - ed (9 + 1)) * L)))) ≤ Atab 9 := by
   exact numA_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 9 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 9 hL) 10 (253759 / 750000 : ℝ) (5642791 / 10000000000 : ℝ) (1743331 / 100000 : ℝ) (7277253 / 10000000 : ℝ)
-      49 (243899 / 375000 : ℝ) (4157539 / 50000000000000000000000000 : ℝ) _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 9 hL) 10 (253759 / 750000 : ℝ)
+        (5642791 / 10000000000 : ℝ) (1743331 / 100000 : ℝ) (7277253 / 10000000 : ℝ)
+      49 (243899 / 375000 : ℝ) (4157539 / 50000000000000000000000000 : ℝ) _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num) (by norm_num) (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7]) (by norm_num) (by norm_num [muB])
       (by norm_num [Atab, muB, ed, edgeN, kap2, K2c])
@@ -1715,8 +1736,10 @@ theorem numB_10 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       √((2 * Cγ * muB 10 * (574 / 1000) / (kap2 * (ed 10 - K2c / L))) *
         (L * Real.exp (-((1 / 6 + ed 10 - ed (10 + 1)) * L)))) ≤ Dtab 10 := by
   exact numB_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 10 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 10 hL) 28 (5753 / 46875 : ℝ) (5649009 / 100000000000000 : ℝ)
-      49 (75221 / 93750 : ℝ) (1785713 / 25000000000000000000000000 : ℝ) _ _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 10 hL) 28 (5753 / 46875 : ℝ)
+        (5649009 / 100000000000000 : ℝ)
+      49 (75221 / 93750 : ℝ) (1785713 / 25000000000000000000000000 : ℝ) _ _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7])
       (by norm_num [Btab, muB, ed, edgeN, kap2, K2c]) (by norm_num [Dtab])
@@ -1729,8 +1752,10 @@ theorem numB_11 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       √((2 * Cγ * muB 11 * (574 / 1000) / (kap2 * (ed 11 - K2c / L))) *
         (L * Real.exp (-((1 / 6 + ed 11 - ed (11 + 1)) * L)))) ≤ Dtab 11 := by
   exact numB_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 11 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 11 hL) 28 (216979 / 375000 : ℝ) (3580851 / 100000000000000 : ℝ)
-      49 (152723 / 375000 : ℝ) (530187 / 5000000000000000000000000 : ℝ) _ _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 11 hL) 28 (216979 / 375000 : ℝ)
+        (3580851 / 100000000000000 : ℝ)
+      49 (152723 / 375000 : ℝ) (530187 / 5000000000000000000000000 : ℝ) _ _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7])
       (by norm_num [Btab, muB, ed, edgeN, kap2, K2c]) (by norm_num [Dtab])
@@ -1743,8 +1768,10 @@ theorem numB_12 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       √((2 * Cγ * muB 12 * (574 / 1000) / (kap2 * (ed 12 - K2c / L))) *
         (L * Real.exp (-((1 / 6 + ed 12 - ed (12 + 1)) * L)))) ≤ Dtab 12 := by
   exact numB_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 12 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 12 hL) 29 (115507 / 375000 : ℝ) (863333 / 50000000000000 : ℝ)
-      48 (166987 / 187500 : ℝ) (355529 / 2000000000000000000000000 : ℝ) _ _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 12 hL) 29 (115507 / 375000 : ℝ)
+        (863333 / 50000000000000 : ℝ)
+      48 (166987 / 187500 : ℝ) (355529 / 2000000000000000000000000 : ℝ) _ _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7])
       (by norm_num [Btab, muB, ed, edgeN, kap2, K2c]) (by norm_num [Dtab])
@@ -1757,8 +1784,10 @@ theorem numB_13 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       √((2 * Cγ * muB 13 * (574 / 1000) / (kap2 * (ed 13 - K2c / L))) *
         (L * Real.exp (-((1 / 6 + ed 13 - ed (13 + 1)) * L)))) ≤ Dtab 13 := by
   exact numB_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 13 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 13 hL) 30 (82417 / 375000 : ℝ) (3469013 / 500000000000000 : ℝ)
-      48 (7429 / 187500 : ℝ) (130097 / 312500000000000000000000 : ℝ) _ _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 13 hL) 30 (82417 / 375000 : ℝ)
+        (3469013 / 500000000000000 : ℝ)
+      48 (7429 / 187500 : ℝ) (130097 / 312500000000000000000000 : ℝ) _ _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7])
       (by norm_num [Btab, muB, ed, edgeN, kap2, K2c]) (by norm_num [Dtab])
@@ -1771,8 +1800,10 @@ theorem numB_14 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       √((2 * Cγ * muB 14 * (574 / 1000) / (kap2 * (ed 14 - K2c / L))) *
         (L * Real.exp (-((1 / 6 + ed 14 - ed (14 + 1)) * L)))) ≤ Dtab 14 := by
   exact numB_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 14 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 14 hL) 31 (254473 / 375000 : ℝ) (1613171 / 1000000000000000 : ℝ)
-      46 (82943 / 93750 : ℝ) (41289 / 31250000000000000000000 : ℝ) _ _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 14 hL) 31 (254473 / 375000 : ℝ)
+        (1613171 / 1000000000000000 : ℝ)
+      46 (82943 / 93750 : ℝ) (41289 / 31250000000000000000000 : ℝ) _ _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7])
       (by norm_num [Btab, muB, ed, edgeN, kap2, K2c]) (by norm_num [Dtab])
@@ -1785,8 +1816,10 @@ theorem numB_15 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       √((2 * Cγ * muB 15 * (574 / 1000) / (kap2 * (ed 15 - K2c / L))) *
         (L * Real.exp (-((1 / 6 + ed 15 - ed (15 + 1)) * L)))) ≤ Dtab 15 := by
   exact numB_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 15 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 15 hL) 33 (145433 / 187500 : ℝ) (990637 / 5000000000000000 : ℝ)
-      45 (79937 / 375000 : ℝ) (1405923 / 200000000000000000000000 : ℝ) _ _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 15 hL) 33 (145433 / 187500 : ℝ)
+        (990637 / 5000000000000000 : ℝ)
+      45 (79937 / 375000 : ℝ) (1405923 / 200000000000000000000000 : ℝ) _ _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7])
       (by norm_num [Btab, muB, ed, edgeN, kap2, K2c]) (by norm_num [Dtab])
@@ -1799,8 +1832,10 @@ theorem numB_16 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       √((2 * Cγ * muB 16 * (574 / 1000) / (kap2 * (ed 16 - K2c / L))) *
         (L * Real.exp (-((1 / 6 + ed 16 - ed (16 + 1)) * L)))) ≤ Dtab 16 := by
   exact numB_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 16 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 16 hL) 36 (70693 / 93750 : ℝ) (1007941 / 100000000000000000 : ℝ)
-      42 (14089 / 18750 : ℝ) (824247 / 10000000000000000000000 : ℝ) _ _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 16 hL) 36 (70693 / 93750 : ℝ)
+        (1007941 / 100000000000000000 : ℝ)
+      42 (14089 / 18750 : ℝ) (824247 / 10000000000000000000000 : ℝ) _ _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7])
       (by norm_num [Btab, muB, ed, edgeN, kap2, K2c]) (by norm_num [Dtab])
@@ -1813,8 +1848,10 @@ theorem numB_17 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       √((2 * Cγ * muB 17 * (574 / 1000) / (kap2 * (ed 17 - K2c / L))) *
         (L * Real.exp (-((1 / 6 + ed 17 - ed (17 + 1)) * L)))) ≤ Dtab 17 := by
   exact numB_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 17 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 17 hL) 41 (13073 / 187500 : ℝ) (336593 / 2500000000000000000 : ℝ)
-      39 (30967 / 187500 : ℝ) (2975419 / 1000000000000000000000 : ℝ) _ _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 17 hL) 41 (13073 / 187500 : ℝ)
+        (336593 / 2500000000000000000 : ℝ)
+      39 (30967 / 187500 : ℝ) (2975419 / 1000000000000000000000 : ℝ) _ _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7])
       (by norm_num [Btab, muB, ed, edgeN, kap2, K2c]) (by norm_num [Dtab])
@@ -1827,8 +1864,10 @@ theorem numB_18 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       √((2 * Cγ * muB 18 * (574 / 1000) / (kap2 * (ed 18 - K2c / L))) *
         (L * Real.exp (-((1 / 6 + ed 18 - ed (18 + 1)) * L)))) ≤ Dtab 18 := by
   exact numB_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 18 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 18 hL) 48 (159389 / 187500 : ℝ) (5626037 / 100000000000000000000000 : ℝ)
-      35 (343 / 750 : ℝ) (121293 / 1000000000000000000 : ℝ) _ _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 18 hL) 48 (159389 / 187500 : ℝ)
+        (5626037 / 100000000000000000000000 : ℝ)
+      35 (343 / 750 : ℝ) (121293 / 1000000000000000000 : ℝ) _ _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7])
       (by norm_num [Btab, muB, ed, edgeN, kap2, K2c]) (by norm_num [Dtab])
@@ -1841,8 +1880,10 @@ theorem numB_19 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       √((2 * Cγ * muB 19 * (574 / 1000) / (kap2 * (ed 19 - K2c / L))) *
         (L * Real.exp (-((1 / 6 + ed 19 - ed (19 + 1)) * L)))) ≤ Dtab 19 := by
   exact numB_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 19 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 19 hL) 64 (8639 / 187500 : ℝ) (1414693 / 100000000000000000000000000000 : ℝ)
-      35 (343 / 750 : ℝ) (121293 / 1000000000000000000 : ℝ) _ _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 19 hL) 64 (8639 / 187500 : ℝ)
+        (1414693 / 100000000000000000000000000000 : ℝ)
+      35 (343 / 750 : ℝ) (121293 / 1000000000000000000 : ℝ) _ _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7])
       (by norm_num [Btab, muB, ed, edgeN, kap2, K2c]) (by norm_num [Dtab])
@@ -1855,8 +1896,10 @@ theorem numB_20 {L Cγ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 ≤ Cγ)
       √((2 * Cγ * muB 20 * (574 / 1000) / (kap2 * (ed 20 - K2c / L))) *
         (L * Real.exp (-((1 / 6 + ed 20 - ed (20 + 1)) * L)))) ≤ Dtab 20 := by
   exact numB_gen hL hCγ0 hCγ (by norm_num [muB]) (c2h := kap2 * (ed 20 - K2c / (30392 / 100)))
-      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 20 hL) 79 (182153 / 187500 : ℝ) (214417 / 125000000000000000000000000000000000 : ℝ)
-      36 (17507 / 93750 : ℝ) (5848677 / 100000000000000000000 : ℝ) _ _ (by norm_num [ed, edgeN]) (by norm_num) (by norm_num [ed, edgeN])
+      (by norm_num [ed, edgeN, kap2, K2c]) (c2_le 20 hL) 79 (182153 / 187500 : ℝ)
+        (214417 / 125000000000000000000000000000000000 : ℝ)
+      36 (17507 / 93750 : ℝ) (5848677 / 100000000000000000000 : ℝ) _ _ (by norm_num [ed,
+        edgeN]) (by norm_num) (by norm_num [ed, edgeN])
       (by norm_num [taylor7]) (by norm_num [ed, edgeN]) (by norm_num)
       (by norm_num [ed, edgeN]) (by norm_num [taylor7])
       (by norm_num [Btab, muB, ed, edgeN, kap2, K2c]) (by norm_num [Dtab])
@@ -2079,7 +2122,8 @@ theorem band_frob_A {L P CP Cγ T Λ e e' μ c2 lam ρ ε U : ℝ} (hL : 0 < L) 
       Real.exp (-((1 / 6 + e - e') * L)) * (Real.exp (L / 3) * Real.exp (L / 3)) := by
     rw [hUdef, hE, exp_mul3, ← Real.exp_add, ← Real.exp_add]; congr 1; ring
   have hCeq : C = (2 * CP / c2) * (√(Cγ * μ) * (√L * Real.exp (-((1 / 6 + e / 2 - e') * L))) +
-      Cγ * μ * (L * Real.exp (-((1 / 6 + e - e') * L)))) * (Real.exp (L / 3) * Real.exp (L / 3)) := by
+      Cγ * μ * (L * Real.exp (-((1 / 6 + e - e') * L)))) * (Real.exp (L / 3) *
+        Real.exp (L / 3)) := by
     rw [hC, hsρb, hρb, hX]
     linear_combination (2 * CP / c2 * √(Cγ * μ) * √L) * he1 + (2 * CP / c2 * Cγ * μ * L) * he2
   rw [hCeq]
@@ -2209,7 +2253,8 @@ theorem band_frob_B {L P CP Cγ T Λ e e' μ c2 lam ρ ε U : ℝ} (hL : 0 < L) 
       _ = (4 * Cγ ^ 2 * μ ^ 2 * CP ^ 3 / c2 ^ 3) * L ^ 2 *
           (E ^ 2 * U * Real.exp (L / 2) ^ 3) := by rw [hρb, hX]; ring
       _ = _ := by rw [heB]; ring
-  have hD : 2 * U * ρb * X / c2 = ((2 * Cγ * μ * CP / c2) * (L * Real.exp (-((1 / 6 + e - e') * L)))) *
+  have hD : 2 * U * ρb * X / c2 = ((2 * Cγ * μ * CP / c2) * (L * Real.exp (-((1 / 6 + e - e') *
+    L)))) *
       (Real.exp (L / 3) * Real.exp (L / 3)) := by
     rw [hρb, hX]
     linear_combination (2 * Cγ * μ * CP * L / c2) * heD
@@ -3209,7 +3254,8 @@ theorem rf_Fd {L P Fd : ℝ} (hL : 30392 / 100 ≤ L)
 theorem ratio_final {L P Cγ Tlo Thi Klo Khi Mlo Mhi D Fd : ℝ} (hL : 30392 / 100 ≤ L)
     (hPlo : 47 / 4000 * (201 / 1000 * Real.exp (L / 3)) ≤ P)
     (_hPX : P ≤ 574 / 1000 * Real.exp (L / 2) * L)
-    (hCγ1 : 1 ≤ Cγ) (hCγ : Cγ ≤ 17952 / 10000) (_hCγdef : Cγ = Real.exp Real.eulerMascheroniConstant)
+    (hCγ1 : 1 ≤ Cγ) (hCγ : Cγ ≤ 17952 / 10000) (_hCγdef : Cγ =
+      Real.exp Real.eulerMascheroniConstant)
     (hTlo : 0 ≤ Tlo) (hThi : 0 ≤ Thi)
     (hGS1 : kap1 * (ed 0 * L - K1c) * Tlo + kap1 * (ed 7 * L - K1c) * Thi ≤ P)
     (hKlo0 : 0 ≤ Klo) (hKlo : Klo ≤ Tlo / Real.exp (ed 0 * L))
@@ -3591,6 +3637,91 @@ theorem step1_P (hn : 10 ^ 132 ≤ n) {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.P
   rw [← Real.exp_lt_exp, hexpP]
   exact lt_of_lt_of_le hlt h
 
+private theorem layer_cake_band_data {L P Cγ : ℝ}
+    (hL : (30392 / 100 : ℝ) ≤ L) (hexpL : Real.exp L = n) (hP1 : 1 ≤ P)
+    (hPX : P ≤ 574 / 1000 * Real.exp (L / 2) * L) (hlogP : 4 ≤ Real.log P)
+    (hCγ0 : 0 < Cγ) (hCγ : Cγ ≤ 17952 / 10000) :
+    let M : Fin 21 → ℕ := fun s => ⌈P * Real.exp ((1 / 2 - muB s) * L)⌉₊
+    let Λ : Fin 21 → ℝ := fun s => Real.log ((n : ℝ) / M s) + 3 + P / M s
+    let ρ : Fin 21 → ℝ := fun s => Cγ * Λ s * Real.exp (-(ed s * L))
+    (∀ s, (M s : ℝ) ≤ P * Real.exp ((1 / 2 - muB s) * L) + 1) ∧
+    (∀ s, P ≤ M s) ∧ (∀ s, 1 ≤ M s) ∧ (∀ s, M s < n) ∧
+    (∀ s, 0 < Λ s) ∧
+    (∀ s, Λ s ≤ muB s * L + Real.log (574 / 1000 * Real.exp (L / 2) * L / P)) ∧
+    (∀ s, Λ s ≤ L) ∧ (∀ s, 0 < ρ s) ∧
+    (∀ s, ρ s ≤ Cγ * L * Real.exp (-(ed s * L))) ∧ (∀ s, ρ s < 1) := by
+  intro M Λ ρ
+  have hnR : (0 : ℝ) < n := hexpL ▸ Real.exp_pos _
+  have hP0 : 0 < P := by linarith
+  have hL0 : 0 < L := by linarith
+  have hLdef : L = Real.log n := by rw [← hexpL, Real.log_exp]
+  -- heavy-set sizes
+  have hMx : ∀ s : Fin 21, 0 ≤ (1 / 2 - muB s) * L := fun s =>
+    mul_nonneg (by linarith [muB_le s]) hL0.le
+  have hMge : ∀ s : Fin 21, P * Real.exp ((1 / 2 - muB s) * L) ≤ M s := fun s => Nat.le_ceil _
+  have hMle : ∀ s : Fin 21, (M s : ℝ) ≤ P * Real.exp ((1 / 2 - muB s) * L) + 1 := fun s =>
+    (Nat.ceil_lt_add_one (by positivity)).le
+  have hPM : ∀ s : Fin 21, P ≤ M s := fun s =>
+    le_trans (le_mul_of_one_le_right hP0.le (Real.one_le_exp (hMx s))) (hMge s)
+  have hM1 : ∀ s : Fin 21, 1 ≤ M s := fun s => by
+    have : (1 : ℝ) ≤ M s := le_trans hP1 (hPM s)
+    exact_mod_cast this
+  have hMn : ∀ s : Fin 21, M s < n := fun s => by
+    have h2 := num_Mn hL (m := 1 / 2 - muB s) (by linarith [muB_ge s])
+    have h3 : P * Real.exp ((1 / 2 - muB s) * L) ≤
+        574 / 1000 * Real.exp (L / 2) * L * Real.exp ((1 / 2 - muB s) * L) :=
+      mul_le_mul_of_nonneg_right hPX (Real.exp_pos _).le
+    have : (M s : ℝ) < n := by rw [← hexpL]; linarith [hMle s]
+    exact_mod_cast this
+  -- the layer-cake factors
+  have hΛfacts : ∀ s : Fin 21, 0 < Λ s ∧ Λ s ≤ L - Real.log P - (1 / 2 - muB s) * L + 4 := by
+    intro s
+    have hMpos : (0 : ℝ) < M s := lt_of_lt_of_le hP0 (hPM s)
+    have hMnR : (M s : ℝ) ≤ n := by exact_mod_cast (hMn s).le
+    have hPMr : P / M s ≤ 1 := (div_le_one hMpos).2 (hPM s)
+    have hPM0 : 0 ≤ P / M s := div_nonneg hP0.le hMpos.le
+    constructor
+    · have : 0 ≤ Real.log ((n : ℝ) / M s) :=
+        Real.log_nonneg ((one_le_div hMpos).2 hMnR)
+      change 0 < Real.log ((n : ℝ) / M s) + 3 + P / M s
+      linarith
+    · change Real.log ((n : ℝ) / M s) + 3 + P / M s ≤ L - Real.log P - (1 / 2 - muB s) * L + 4
+      rw [Real.log_div hnR.ne' hMpos.ne']
+      have h1 : Real.log (P * Real.exp ((1 / 2 - muB s) * L)) ≤ Real.log (M s) :=
+        Real.log_le_log (by positivity) (hMge s)
+      rw [Real.log_mul hP0.ne' (Real.exp_pos _).ne', Real.log_exp] at h1
+      linarith
+  have hΛpos : ∀ s, 0 < Λ s := fun s => (hΛfacts s).1
+  have hΛtrick : ∀ s : Fin 21,
+      Λ s ≤ muB s * L + Real.log (574 / 1000 * Real.exp (L / 2) * L / P) := by
+    intro s
+    have h := (hΛfacts s).2
+    have hl : Real.log (574 / 1000 * Real.exp (L / 2) * L / P) =
+        Real.log (574 / 1000 * L) + L / 2 - Real.log P := by
+      rw [Real.log_div (by positivity) hP0.ne',
+        show 574 / 1000 * Real.exp (L / 2) * L = (574 / 1000 * L) * Real.exp (L / 2) by ring,
+        Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_exp]
+    have h4 : 4 ≤ Real.log (574 / 1000 * L) := by
+      rw [Real.le_log_iff_exp_le (by positivity)]; exact num_CPL hL
+    rw [hl]; linarith
+  have hΛL : ∀ s, Λ s ≤ L := fun s => by
+    have := (hΛfacts s).2
+    have := hMx s
+    linarith
+  -- the factors `ρ_s`
+  have hρ0 : ∀ s, 0 < ρ s := fun s => by
+    change 0 < Cγ * Λ s * Real.exp (-(ed s * L)); have := hΛpos s; positivity
+  have hρle : ∀ s : Fin 21, ρ s ≤ Cγ * L * Real.exp (-(ed s * L)) := fun s => by
+    change Cγ * Λ s * Real.exp (-(ed s * L)) ≤ Cγ * L * Real.exp (-(ed s * L))
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hΛL s) hCγ0.le)
+      (Real.exp_pos _).le
+  have hρlt : ∀ s : Fin 21, ρ s < 1 := fun s => by
+    refine lt_of_le_of_lt ((hρle s).trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_)
+      (by positivity))) (num_rhoA hL hCγ0.le hCγ)
+    have : ed 0 * L ≤ ed s * L := mul_le_mul_of_nonneg_right (ed_mono (Nat.zero_le _)) hL0.le
+    linarith
+  exact ⟨hMle, hPM, hM1, hMn, hΛpos, hΛtrick, hΛL, hρ0, hρle, hρlt⟩
+
 theorem core (hn : 10 ^ 132 ≤ n) {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
     (hdiag : ∀ i : Fin n, A i i = 1) (p : Nat.Partition n)
     (hh : (YoungDiagram.ofPartition p).colLen 0 * (YoungDiagram.ofPartition p).colLen 0 ≤ n)
@@ -3697,81 +3828,18 @@ theorem core (hn : 10 ^ 132 ≤ n) {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosS
       (kap2 * (ed 0 * L - K2c)) := fun s =>
     le_trans (Finset.single_le_sum (f := fun t : Fin 21 => T t) (fun t _ => hT0 t)
       (Finset.mem_univ s)) hTtotX
-  -- heavy-set sizes
   set M : Fin 21 → ℕ := fun s => ⌈P * Real.exp ((1 / 2 - muB s) * L)⌉₊ with hMdef
-  have hMx : ∀ s : Fin 21, 0 ≤ (1 / 2 - muB s) * L := fun s =>
-    mul_nonneg (by linarith [muB_le s]) hL0.le
-  have hMge : ∀ s : Fin 21, P * Real.exp ((1 / 2 - muB s) * L) ≤ M s := fun s => Nat.le_ceil _
-  have hMle : ∀ s : Fin 21, (M s : ℝ) ≤ P * Real.exp ((1 / 2 - muB s) * L) + 1 := fun s =>
-    (Nat.ceil_lt_add_one (by positivity)).le
-  have hPM : ∀ s : Fin 21, P ≤ M s := fun s =>
-    le_trans (le_mul_of_one_le_right hP0.le (Real.one_le_exp (hMx s))) (hMge s)
-  have hM1 : ∀ s : Fin 21, 1 ≤ M s := fun s => by
-    have : (1 : ℝ) ≤ M s := le_trans hP1 (hPM s)
-    exact_mod_cast this
-  have hMn : ∀ s : Fin 21, M s < n := fun s => by
-    have h2 := num_Mn hL (m := 1 / 2 - muB s) (by linarith [muB_ge s])
-    have h3 : P * Real.exp ((1 / 2 - muB s) * L) ≤
-        574 / 1000 * Real.exp (L / 2) * L * Real.exp ((1 / 2 - muB s) * L) :=
-      mul_le_mul_of_nonneg_right hPX (Real.exp_pos _).le
-    have : (M s : ℝ) < n := by rw [← hexpL]; linarith [hMle s]
-    exact_mod_cast this
-  -- the layer-cake factors
   set Λ : Fin 21 → ℝ := fun s => Real.log ((n : ℝ) / M s) + 3 + P / M s with hΛdef
-  have hΛfacts : ∀ s : Fin 21, 0 < Λ s ∧ Λ s ≤ L - Real.log P - (1 / 2 - muB s) * L + 4 := by
-    intro s
-    have hMpos : (0 : ℝ) < M s := lt_of_lt_of_le hP0 (hPM s)
-    have hMnR : (M s : ℝ) ≤ n := by exact_mod_cast (hMn s).le
-    have hPMr : P / M s ≤ 1 := (div_le_one hMpos).2 (hPM s)
-    have hPM0 : 0 ≤ P / M s := div_nonneg hP0.le hMpos.le
-    constructor
-    · have : 0 ≤ Real.log ((n : ℝ) / M s) :=
-        Real.log_nonneg ((one_le_div hMpos).2 hMnR)
-      show 0 < Real.log ((n : ℝ) / M s) + 3 + P / M s
-      linarith
-    · show Real.log ((n : ℝ) / M s) + 3 + P / M s ≤ L - Real.log P - (1 / 2 - muB s) * L + 4
-      rw [Real.log_div hnR.ne' hMpos.ne']
-      have h1 : Real.log (P * Real.exp ((1 / 2 - muB s) * L)) ≤ Real.log (M s) :=
-        Real.log_le_log (by positivity) (hMge s)
-      rw [Real.log_mul hP0.ne' (Real.exp_pos _).ne', Real.log_exp] at h1
-      linarith
-  have hΛpos : ∀ s, 0 < Λ s := fun s => (hΛfacts s).1
-  have hΛtrick : ∀ s : Fin 21,
-      Λ s ≤ muB s * L + Real.log (574 / 1000 * Real.exp (L / 2) * L / P) := by
-    intro s
-    have h := (hΛfacts s).2
-    have hl : Real.log (574 / 1000 * Real.exp (L / 2) * L / P) =
-        Real.log (574 / 1000 * L) + L / 2 - Real.log P := by
-      rw [Real.log_div (by positivity) hP0.ne',
-        show 574 / 1000 * Real.exp (L / 2) * L = (574 / 1000 * L) * Real.exp (L / 2) by ring,
-        Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_exp]
-    have h4 : 4 ≤ Real.log (574 / 1000 * L) := by
-      rw [Real.le_log_iff_exp_le (by positivity)]; exact num_CPL hL
-    rw [hl]; linarith
-  have hΛL : ∀ s, Λ s ≤ L := fun s => by
-    have := (hΛfacts s).2
-    have := hMx s
-    linarith
-  -- the factors `ρ_s`
   set ρ : Fin 21 → ℝ := fun s => Cγ * Λ s * Real.exp (-(ed s * L)) with hρdef
-  have hρ0 : ∀ s, 0 < ρ s := fun s => by
-    show 0 < Cγ * Λ s * Real.exp (-(ed s * L)); have := hΛpos s; positivity
-  have hρle : ∀ s : Fin 21, ρ s ≤ Cγ * L * Real.exp (-(ed s * L)) := fun s => by
-    show Cγ * Λ s * Real.exp (-(ed s * L)) ≤ Cγ * L * Real.exp (-(ed s * L))
-    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hΛL s) hCγ0.le)
-      (Real.exp_pos _).le
-  have hρlt : ∀ s : Fin 21, ρ s < 1 := fun s => by
-    refine lt_of_le_of_lt ((hρle s).trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_)
-      (by positivity))) (num_rhoA hL hCγ0.le hCγ)
-    have : ed 0 * L ≤ ed s * L := mul_le_mul_of_nonneg_right (ed_mono (Nat.zero_le _)) hL0.le
-    linarith
+  obtain ⟨hMle, hPM, hM1, hMn, hΛpos, hΛtrick, hΛL, hρ0, hρle, hρlt⟩ :=
+    layer_cake_band_data hL hexpL hP1 hPX hlogP hCγ0 hCγ
   have hρ1 : ∀ s : Fin 21, ρ s ≤ 1 := fun s => (hρlt s).le
   -- heavy sets
   have hheavy : ∀ s : Fin 21, ∃ H : Finset (Fin n), H.card ≤ M s ∧
       ∑ i ∈ Hᶜ, (bandMat U a ev s i i).re ≤ ρ s * T s := fun s =>
     exists_band_heavy hA hdiag ha0 hmono hev0 hAspec hP0 s (hM1 s) (hPM s) (hMn s) (by
       have : ρ s * a s = Cγ * Λ s := by
-        show Cγ * Λ s * Real.exp (-(ed s * L)) * Real.exp (ed s * L) = Cγ * Λ s
+        change Cγ * Λ s * Real.exp (-(ed s * L)) * Real.exp (ed s * L) = Cγ * Λ s
         rw [mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, mul_one]
       rw [this])
   choose H hHM hTL using hheavy

@@ -3799,7 +3799,8 @@ theorem ocm : ∀ (L p : ℕ) (hpL : p + L < n) (H : Fil n μ → ℚ)
           refine hdist _ _ ?_ ?_ ?_ ?_ ((Equiv.swap _ _).injective.ne hij)
           all_goals
             simp only [swap_apply_def]
-            split_ifs <;> simp_all [Fin.ext_iff] <;> omega)
+            split_ifs <;> simp_all [Fin.ext_iff]
+          all_goals omega)
         (fun i hi1 hi2 hvi => by
           intro S
           have hvi' : v = ((cellOf e i).1, (cellOf e i).2 + 1) := by

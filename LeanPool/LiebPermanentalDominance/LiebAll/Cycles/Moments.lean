@@ -70,7 +70,7 @@ theorem totals_quadratic (n h w y : ℕ) :
     ring
 
 theorem moments_upper (p : Nat.Partition n) (hμ : (YoungDiagram.ofPartition p).colLen 0 ≤ h)
-    (hs : h*h ≤ n) (hw : n ≤ h*w) (hhw : h ≤ w)
+    (hs : h * h ≤ n) (hw : n ≤ h * w) (hhw : h ≤ w)
     (hu : ∀ i < h, h ≤ (YoungDiagram.ofPartition p).rowLen i)
     (hwide : (YoungDiagram.ofPartition p).rowLen 0 ≤ w) :
     2 * (contentSum p : ℝ) ≤ (totals n h w h).1 ∧
@@ -78,7 +78,8 @@ theorem moments_upper (p : Nat.Partition n) (hμ : (YoungDiagram.ofPartition p).
   have hc := content_le_greedy (YoungDiagram.ofPartition p)
     (YoungDiagram.card_ofPartition p) hμ hs hw hhw hu hwide
   rw [totals_linear, totals_quadratic, contentSum_cast]
-  refine ⟨mul_le_mul_of_nonneg_left ?_ (by norm_num), mul_le_mul_of_nonneg_left (hc 2) (by norm_num)⟩
+  refine ⟨mul_le_mul_of_nonneg_left ?_ (by norm_num), mul_le_mul_of_nonneg_left (hc 2)
+    (by norm_num)⟩
   simpa only [pow_one] using hc 1
 
 theorem moments_lower (p : Nat.Partition n)

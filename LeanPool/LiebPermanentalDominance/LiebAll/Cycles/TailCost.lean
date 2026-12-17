@@ -19,7 +19,7 @@ open Lieb Real Finset
 
 variable {m n l k : ℕ}
 
-private theorem normalize_eq (hm : 2 ≤ m) (hk : 2*k ≤ l) :
+private theorem normalize_eq (hm : 2 ≤ m) (hk : 2 * k ≤ l) :
     (matchCap m k * k.factorial * (15/4:ℝ)^(l-2*k))^2 *
         derangementCount l k / l.factorial =
       normalized (m/2) l k * ((7/50:ℝ)^k)^2 := by

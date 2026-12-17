@@ -84,10 +84,10 @@ private theorem by_cycle_count (hl : 2 ≤ l) (hln : l ≤ n)
     · rintro ⟨hf,hj⟩
       exact ⟨mem_filter.mpr ⟨mem_univ _,hf⟩,by dsimp [idx]; omega⟩
   rw [sum_subtype _ hiff, mass, div_mul_eq_mul_div, sum_mul]
-  congr 1
-  apply sum_congr rfl
-  intro π _
-  rw [π.property.2]
+  · congr 1
+    apply sum_congr rfl
+    intro π _
+    rw [π.property.2]
 
 theorem norm_derangSum_le_coeffs (p : Nat.Partition n) {A : Matrix (Fin n) (Fin n) ℂ}
     {H x M : ℝ} {R : ℕ → ℝ} (h : SignedHypothesis A H x M R)

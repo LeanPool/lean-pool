@@ -58,14 +58,16 @@ def slotEquiv (k : Fin b → ℕ) :
   right_inv f := by funext x; rcases x with (i|i)|⟨l,t⟩ <;> rfl
 
 open scoped Classical in
-theorem sum_embeddings {α R : Type*} [Fintype α] [DecidableEq α] [AddCommMonoid R] (g : (α → ι) → R) :
+theorem sum_embeddings {α R : Type*} [Fintype α] [DecidableEq α] [AddCommMonoid R]
+    (g : (α → ι) → R) :
     ∑ f : α ↪ ι, g f = ∑ f : α → ι, if Function.Injective f then g f else 0 := by
   let e : (α ↪ ι) ≃ {f : α → ι // Function.Injective f} :=
     ⟨fun f => ⟨f, f.injective⟩, fun f => ⟨f.val, f.property⟩, fun _ => rfl, fun _ => rfl⟩
   rw [← Fintype.sum_subtype_add_sum_subtype (Function.Injective (α := α) (β := ι))]
   simp only [Subtype.property, ite_true]
   rw [Fintype.sum_equiv e (fun f => g f) (fun f => g f.val) (fun _ => rfl)]
-  exact (congrArg (_ + ·) (sum_eq_zero (fun i _ => ite_eq_right i.property)) |>.trans (add_zero _)).symm
+  exact (congrArg (_ + ·) (sum_eq_zero (fun i _ => ite_eq_right i.property))
+    |>.trans (add_zero _)).symm
 
 
 open scoped Classical in
@@ -73,7 +75,7 @@ open scoped Classical in
 remaining vertices range injectively over the allowed labels. -/
 theorem slot_bound (y : ι → ℝ) (hy : ∀ i, 0 < y i)
     (A : Fin b → ι → ℂ) {D : Matrix ι ι ℂ} {M : ℝ}
-    (hC : Bounded (scale D y) (M/2)) (hm : 0 ≤ M) (k : Fin b → ℕ) :
+    (hC : Bounded (scale D y) (M / 2)) (hm : 0 ≤ M) (k : Fin b → ℕ) :
     ‖∑ f : Slots k ↪ ι, slotTerm k A D f‖ ≤
     (∏ i, (retention (y i))⁻¹) * M^(∑ l, (k l + 1)) * outerSum A y := by
   let N := 2 * ((∑ l, k l) + 1) + 1

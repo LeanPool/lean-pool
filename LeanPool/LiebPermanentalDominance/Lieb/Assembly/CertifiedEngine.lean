@@ -250,9 +250,194 @@ section Decomposition
 
 variable {n : ℕ}
 
+private theorem two_band_weighted_gram {k₁ k₂ : ℕ}
+    {Q₁ Q₂ : Matrix (Fin n) (Fin n) ℂ}
+    {V₁ : Matrix (Fin n) (Fin k₁) ℂ} {V₂ : Matrix (Fin n) (Fin k₂) ℂ}
+    (hV₁ : Q₁ = V₁ * V₁ᴴ) (hV₂ : Q₂ = V₂ * V₂ᴴ)
+    (H₁ H₂ : Finset (Fin n)) {s ε : ℝ} (hsaR : s ^ 2 = 1 + ε) :
+    let a := 1 + ε
+    ∃ q : Fin n → Fin (k₁ + k₂) → ℂ, ∀ i l,
+      ((a : ℂ) • (blockRestrict H₁ Q₁ + blockRestrict H₂ Q₂)) i l =
+        ∑ r, q i r * star (q l r) := by
+  intro a
+  let Qtot := (a : ℂ) • (blockRestrict H₁ Q₁ + blockRestrict H₂ Q₂)
+  have hsa : (s : ℂ) * (s : ℂ) = (a : ℂ) := by
+    rw [← Complex.ofReal_mul, ← sq, hsaR]
+  set qq : Fin n → (Fin k₁ ⊕ Fin k₂) → ℂ := fun i x =>
+    Sum.elim (fun r => (s : ℂ) * (if i ∈ H₁ then V₁ i r else 0))
+      (fun r => (s : ℂ) * (if i ∈ H₂ then V₂ i r else 0)) x with hqq
+  set q : Fin n → Fin (k₁ + k₂) → ℂ := fun i r => qq i (finSumFinEquiv.symm r) with hq
+  have hgram_block : ∀ (H : Finset (Fin n)) {k : ℕ} (V : Matrix (Fin n) (Fin k) ℂ) (i l : Fin n),
+      ∑ r, (s : ℂ) * (if i ∈ H then V i r else 0) * star ((s : ℂ) * (if l ∈ H then V l r else 0)) =
+        (a : ℂ) * blockRestrict H (V * Vᴴ) i l := by
+    intro H k V i l
+    have hss : star (s : ℂ) = (s : ℂ) := Complex.conj_ofReal s
+    simp only [blockRestrict_apply, Matrix.mul_apply, Matrix.conjTranspose_apply, star_mul', hss]
+    by_cases hi : i ∈ H <;> by_cases hl : l ∈ H
+    · simp only [hi, hl, and_self, ↓reduceIte, Finset.mul_sum, ← hsa]
+      refine Finset.sum_congr rfl fun r _ => ?_
+      ring
+    · simp [hi, hl]
+    · simp [hi, hl]
+    · simp [hi, hl]
+  have hgram : ∀ i l, Qtot i l = ∑ r, q i r * star (q l r) := by
+    intro i l
+    have e1 : ∑ r, q i r * star (q l r) = ∑ x, qq i x * star (qq l x) :=
+      Equiv.sum_comp finSumFinEquiv.symm (fun x => qq i x * star (qq l x))
+    rw [e1, Fintype.sum_sum_type]
+    simp only [hqq, Sum.elim_inl, Sum.elim_inr]
+    rw [hgram_block H₁ V₁ i l, hgram_block H₂ V₂ i l, ← hV₁, ← hV₂]
+    simp only [Qtot, Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
+    ring
+  exact ⟨q, hgram⟩
+
+private theorem gram_prefix_sqrt_bound {A Qg Qh : Matrix (Fin n) (Fin n) ℂ}
+    {kg : ℕ} {Vg : Matrix (Fin n) (Fin kg) ℂ}
+    (hA : A.PosSemidef) (hdiag : ∀ i, A i i = 1) (hAQg : (A - Qg).PosSemidef)
+    (hVg : Qg = Vg * Vgᴴ) (hQh_psd : Qh.PosSemidef)
+    (H : Finset (Fin n)) (hMtot1 : 1 ≤ H.card) {u_cut T : ℝ}
+    (hP : 0 < Real.log A.permanent.re) (hu : 6 < u_cut) (huP : u_cut ≤ Real.log A.permanent.re)
+    (hQh_tr : ∑ i, (Qh i i).re ≤ T) (hQh_le : ∀ i, (Qh i i).re ≤ (Qg i i).re)
+    (hQh_support : ∀ i, (Qh i i).re ≠ 0 → i ∈ H) :
+    let P := Real.log A.permanent.re
+    let M_tot := H.card
+    ∑ i, √((Qh i i).re) ≤ √(P / u_cut * T) + √(Real.exp (1 + Real.eulerMascheroniConstant) * kg) *
+        (√(u_cut / P) * Real.exp (u_cut / 2) + √(P / 2) *
+          (2 * Real.exp (u_cut / 2) / (u_cut / 2) ^ ((3 : ℝ) / 2) +
+            2 * Real.exp 3 * √(2 * (M_tot : ℝ) / P))) := by
+  intro P M_tot
+  set RHS := √(P / u_cut * T) + √(Real.exp (1 + Real.eulerMascheroniConstant) * kg) *
+          (√(u_cut / P) * Real.exp (u_cut / 2) +
+            √(P / 2) *
+              (2 * Real.exp (u_cut / 2) / (u_cut / 2) ^ ((3 : ℝ) / 2) +
+                2 * Real.exp 3 * √(2 * (M_tot : ℝ) / P))) with hRHS
+  have hRHS0 : 0 ≤ RHS := by
+    have h32 : 0 ≤ (u_cut / 2) ^ ((3 : ℝ) / 2) := Real.rpow_nonneg (by linarith) _
+    have h1 : 0 ≤ 2 * Real.exp (u_cut / 2) / (u_cut / 2) ^ ((3 : ℝ) / 2) :=
+      div_nonneg (mul_nonneg (by norm_num) (Real.exp_pos _).le) h32
+    have h2 : 0 ≤ 2 * Real.exp 3 * √(2 * (M_tot : ℝ) / P) :=
+      mul_nonneg (mul_nonneg (by norm_num) (Real.exp_pos _).le) (Real.sqrt_nonneg _)
+    have h3 : 0 ≤ √(u_cut / P) * Real.exp (u_cut / 2) :=
+      mul_nonneg (Real.sqrt_nonneg _) (Real.exp_pos _).le
+    rw [hRHS]
+    exact add_nonneg (Real.sqrt_nonneg _) (mul_nonneg (Real.sqrt_nonneg _)
+      (add_nonneg h3 (mul_nonneg (Real.sqrt_nonneg _) (add_nonneg h1 h2))))
+  have hsqrt : ∑ i, √((Qh i i).re) ≤ RHS := by
+    rcases Nat.eq_zero_or_pos kg with hk0 | hk
+    · have hQg0 : ∀ i, Qg i i = 0 := fun i => by
+        rw [hVg, Matrix.mul_apply]
+        exact Finset.sum_eq_zero fun r _ => Fin.elim0 (hk0 ▸ r)
+      have hQh0 : ∀ i, (Qh i i).re = 0 := fun i => by
+        have hle := hQh_le i
+        rw [hQg0 i, Complex.zero_re] at hle
+        exact le_antisymm hle (posSemidef_diag_re_nonneg hQh_psd i)
+      simp only [hQh0, Real.sqrt_zero, Finset.sum_const_zero]
+      exact hRHS0
+    · have h := unified_prefix_sqrt_sum_le_0423_of_gram hA hdiag hAQg hVg hQh_psd
+        hQh_le hQh_support
+        rfl hMtot1 hP hu huP
+      refine h.trans ?_
+      have htr : Qh.trace.re ≤ T := by
+        rw [Matrix.trace, Complex.re_sum]
+        exact hQh_tr
+      have : √(P / u_cut * Qh.trace.re) ≤ √(P / u_cut * T) :=
+        Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left htr (by positivity))
+      rw [hRHS]
+      linarith
+  exact hsqrt
+
+private theorem two_band_light_diagonal_excess
+    {A₀ Q₁ Q₂ : Matrix (Fin n) (Fin n) ℂ} {H₁ H₂ : Finset (Fin n)} {b : ℝ}
+    (hb0 : 0 ≤ b) (hdiag_re : ∀ i, (A₀ i i).re + (Q₁ i i).re + (Q₂ i i).re = 1)
+    (hQ₁d : ∀ i, 0 ≤ (Q₁ i i).re) (hQ₂d : ∀ i, 0 ≤ (Q₂ i i).re) :
+    let Ptot := A₀ + (b : ℂ) • blockRestrict H₁ᶜ Q₁ + (b : ℂ) • blockRestrict H₂ᶜ Q₂
+    let TL₁ := ∑ i ∈ H₁ᶜ, (Q₁ i i).re
+    let TL₂ := ∑ i ∈ H₂ᶜ, (Q₂ i i).re
+    ∑ i, max ((Ptot i i).re - 1) 0 ≤ b * (TL₁ + TL₂) := by
+  intro Ptot TL₁ TL₂
+  have hPtot_ii : ∀ i, (Ptot i i).re = (A₀ i i).re +
+      b * ((if i ∈ H₁ᶜ then (Q₁ i i).re else 0) + (if i ∈ H₂ᶜ then (Q₂ i i).re else 0)) := by
+    intro i
+    have e : Ptot i i = A₀ i i + (b : ℂ) * blockRestrict H₁ᶜ Q₁ i i +
+        (b : ℂ) * blockRestrict H₂ᶜ Q₂ i i := rfl
+    rw [e, Complex.add_re, Complex.add_re, Complex.re_ofReal_mul, Complex.re_ofReal_mul,
+      blockRestrict_apply, blockRestrict_apply, mul_add]
+    by_cases h1 : i ∈ H₁ᶜ <;> by_cases h2 : i ∈ H₂ᶜ
+    · simp only [h1, h2, and_self, ↓reduceIte]; ring
+    · simp [h1, h2]
+    · simp [h1, h2]
+    · simp [h1, h2]
+  have hexcess : ∑ i, max ((Ptot i i).re - 1) 0 ≤ b * (TL₁ + TL₂) := by
+    have hpt : ∀ i, max ((Ptot i i).re - 1) 0 ≤
+        b * ((if i ∈ H₁ᶜ then (Q₁ i i).re else 0) + (if i ∈ H₂ᶜ then (Q₂ i i).re else 0)) := by
+      intro i
+      have h1 := hdiag_re i
+      have h0 : 0 ≤ (if i ∈ H₁ᶜ then (Q₁ i i).re else 0) +
+          (if i ∈ H₂ᶜ then (Q₂ i i).re else 0) := by
+        have := hQ₁d i
+        have := hQ₂d i
+        split_ifs <;> linarith
+      refine max_le ?_ (mul_nonneg hb0 h0)
+      rw [hPtot_ii]
+      linarith [hQ₁d i, hQ₂d i]
+    calc ∑ i, max ((Ptot i i).re - 1) 0
+        ≤ ∑ i, b * ((if i ∈ H₁ᶜ then (Q₁ i i).re else 0) +
+          (if i ∈ H₂ᶜ then (Q₂ i i).re else 0)) := Finset.sum_le_sum fun i _ => hpt i
+      _ = b * (TL₁ + TL₂) := by
+          rw [← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_ite_mem, Finset.sum_ite_mem,
+            Finset.univ_inter, Finset.univ_inter]
+  exact hexcess
+
+private theorem two_band_light_frob {U Q₁ Q₂ : Matrix (Fin n) (Fin n) ℂ} {B₂ : ℝ}
+    (hU : U * Uᴴ = 1) (hU' : Uᴴ * U = 1)
+    (hQ₁psd : Q₁.PosSemidef) (hQ₂psd : Q₂.PosSemidef)
+    (hQ₁op : ((B₂ : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ) - Q₁).PosSemidef)
+    (H₁ H₂ : Finset (Fin n)) (c₀ : Fin n → ℝ) (b : ℝ) :
+    let A₀ := specMat U c₀
+    let Ptot := A₀ + (b : ℂ) • blockRestrict H₁ᶜ Q₁ + (b : ℂ) • blockRestrict H₂ᶜ Q₂
+    let TL₁ := ∑ i ∈ H₁ᶜ, (Q₁ i i).re
+    let TL₂ := ∑ i ∈ H₂ᶜ, (Q₂ i i).re
+    ∑ i, ∑ j, (if i = j then 0 else ‖Ptot i j‖ ^ 2) ≤
+      3 * ∑ j, (c₀ j - 1) ^ 2 + 3 * b ^ 2 * (B₂ * TL₁ + TL₂ ^ 2) := by
+  intro A₀ Ptot TL₁ TL₂
+  obtain ⟨X, hX⟩ : ∃ X, X = A₀ - 1 := ⟨_, rfl⟩
+  obtain ⟨Y, hY⟩ : ∃ Y, Y = (b : ℂ) • blockRestrict H₁ᶜ Q₁ := ⟨_, rfl⟩
+  obtain ⟨Z, hZ⟩ : ∃ Z, Z = (b : ℂ) • blockRestrict H₂ᶜ Q₂ := ⟨_, rfl⟩
+  have hXf : ∑ i, ∑ j, ‖X i j‖ ^ 2 = ∑ j, (c₀ j - 1) ^ 2 := by
+    have h1 : X = specMat U (c₀ - fun _ => (1 : ℝ)) := by
+      rw [hX, specMat_sub, specMat_const U hU 1, Complex.ofReal_one, one_smul]
+    rw [h1, specMat_frob U hU']
+    rfl
+  have hYf : ∑ i, ∑ j, ‖Y i j‖ ^ 2 ≤ b ^ 2 * (B₂ * TL₁) := by
+    rw [hY, sum_norm_sq_smul]
+    exact mul_le_mul_of_nonneg_left (frob_blockRestrict_le_op hQ₁psd hQ₁op _) (sq_nonneg b)
+  have hZf : ∑ i, ∑ j, ‖Z i j‖ ^ 2 ≤ b ^ 2 * TL₂ ^ 2 := by
+    rw [hZ, sum_norm_sq_smul]
+    exact mul_le_mul_of_nonneg_left (frob_blockRestrict_le_sq hQ₂psd _) (sq_nonneg b)
+  have hentry : ∀ i j, (if i = j then 0 else ‖Ptot i j‖ ^ 2) ≤
+      3 * (‖X i j‖ ^ 2 + ‖Y i j‖ ^ 2 + ‖Z i j‖ ^ 2) := by
+    intro i j
+    split_ifs with hij
+    · positivity
+    · have he : Ptot i j = X i j + Y i j + Z i j := by
+        have e : Ptot i j = A₀ i j + ((b : ℂ) • blockRestrict H₁ᶜ Q₁) i j +
+            ((b : ℂ) • blockRestrict H₂ᶜ Q₂) i j := rfl
+        rw [e, hX, hY, hZ, Matrix.sub_apply, Matrix.one_apply_ne hij, sub_zero]
+      rw [he]
+      exact norm_add_add_sq_le _ _ _
+  calc ∑ i, ∑ j, (if i = j then 0 else ‖Ptot i j‖ ^ 2)
+      ≤ ∑ i, ∑ j, 3 * (‖X i j‖ ^ 2 + ‖Y i j‖ ^ 2 + ‖Z i j‖ ^ 2) :=
+        Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hentry i j
+    _ = 3 * (∑ i, ∑ j, ‖X i j‖ ^ 2 + ∑ i, ∑ j, ‖Y i j‖ ^ 2 + ∑ i, ∑ j, ‖Z i j‖ ^ 2) := by
+        simp only [← Finset.mul_sum, Finset.sum_add_distrib]
+    _ ≤ _ := by
+        rw [hXf]
+        nlinarith [hYf, hZf]
+
 /-- **Two-band decomposition with weighted pinching.** Let `A` be a PSD correlation matrix with
 eigenvalues `α_j`, and let `0 < B ≤ B₂`. Split the giant spectrum `α_j > B` into the bands
-`(B, B₂]` and `(B₂, ∞)`, cut each band along a heavy set of size `M` (the layer-cake bound controls the light diagonal mass `TL`), and dominate each band by
+`(B, B₂]` and `(B₂, ∞)`, cut each band along a heavy set of size `M` (the layer-cake bound
+controls the light diagonal mass `TL`), and dominate each band by
 `(1 + ε) Q_HH ⊕ (1 + ε⁻¹) Q_LL`. The heavy parts form the spike `Qtot` (a Gram matrix of width
 `k₁ + k₂`), and the bulk with the light parts forms `Ptot`. With `T = ∑_{α_j > B} α_j` and
 `s² = 1 + ε`, this records every bound used by the certification. -/
@@ -410,35 +595,7 @@ theorem twoBand_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemide
       abel
     rw [h]
     exact (posSemidef_weighted_pinch hQ₁psd H₁ hε).add (posSemidef_weighted_pinch hQ₂psd H₂ hε)
-  -- the Gram factor of the spike
-  have hsa : (s : ℂ) * (s : ℂ) = (a : ℂ) := by
-    rw [← Complex.ofReal_mul, ← sq, hs]
-  set qq : Fin n → (Fin k₁ ⊕ Fin k₂) → ℂ := fun i x =>
-    Sum.elim (fun r => (s : ℂ) * (if i ∈ H₁ then V₁ i r else 0))
-      (fun r => (s : ℂ) * (if i ∈ H₂ then V₂ i r else 0)) x with hqq
-  set q : Fin n → Fin (k₁ + k₂) → ℂ := fun i r => qq i (finSumFinEquiv.symm r) with hq
-  have hgram_block : ∀ (H : Finset (Fin n)) {k : ℕ} (V : Matrix (Fin n) (Fin k) ℂ) (i l : Fin n),
-      ∑ r, (s : ℂ) * (if i ∈ H then V i r else 0) * star ((s : ℂ) * (if l ∈ H then V l r else 0)) =
-        (a : ℂ) * blockRestrict H (V * Vᴴ) i l := by
-    intro H k V i l
-    have hss : star (s : ℂ) = (s : ℂ) := Complex.conj_ofReal s
-    simp only [blockRestrict_apply, Matrix.mul_apply, Matrix.conjTranspose_apply, star_mul', hss]
-    by_cases hi : i ∈ H <;> by_cases hl : l ∈ H
-    · simp only [hi, hl, and_self, ↓reduceIte, Finset.mul_sum, ← hsa]
-      refine Finset.sum_congr rfl fun r _ => ?_
-      ring
-    · simp [hi, hl]
-    · simp [hi, hl]
-    · simp [hi, hl]
-  have hgram : ∀ i l, Qtot i l = ∑ r, q i r * star (q l r) := by
-    intro i l
-    have e1 : ∑ r, q i r * star (q l r) = ∑ x, qq i x * star (qq l x) :=
-      Equiv.sum_comp finSumFinEquiv.symm (fun x => qq i x * star (qq l x))
-    rw [e1, Fintype.sum_sum_type]
-    simp only [hqq, Sum.elim_inl, Sum.elim_inr]
-    rw [hgram_block H₁ V₁ i l, hgram_block H₂ V₂ i l, ← hV₁, ← hV₂, hQtot, hQh]
-    simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
-    ring
+  obtain ⟨q, hgram⟩ := two_band_weighted_gram hV₁ hV₂ H₁ H₂ hs
   -- diagonal entries of the spike
   have hQh_ii : ∀ i, (Qh i i).re =
       (if i ∈ H₁ then (Q₁ i i).re else 0) + (if i ∈ H₂ then (Q₂ i i).re else 0) := by
@@ -450,7 +607,6 @@ theorem twoBand_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemide
     have := hQ₁d i
     have := hQ₂d i
     split_ifs <;> linarith
-  have hQh_d : ∀ i, 0 ≤ (Qh i i).re := fun i => posSemidef_diag_re_nonneg hQh_psd i
   have hQtot_ii : ∀ i, (Qtot i i).re = a * (Qh i i).re := fun i => by
     simp only [hQtot, Matrix.smul_apply, smul_eq_mul, Complex.re_ofReal_mul]
   have hQh_tr : ∑ i, (Qh i i).re ≤ T := by
@@ -467,126 +623,21 @@ theorem twoBand_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemide
   have hMtot1 : 1 ≤ M_tot := by
     have := Finset.card_le_card (Finset.subset_union_left (s₁ := H₁) (s₂ := H₂))
     omega
-  set RHS := √(P / u_cut * T) + √(Real.exp (1 + Real.eulerMascheroniConstant) * kg) *
-          (√(u_cut / P) * Real.exp (u_cut / 2) +
-            √(P / 2) *
-              (2 * Real.exp (u_cut / 2) / (u_cut / 2) ^ ((3 : ℝ) / 2) +
-                2 * Real.exp 3 * √(2 * (M_tot : ℝ) / P))) with hRHS
-  have hRHS0 : 0 ≤ RHS := by
-    have h32 : 0 ≤ (u_cut / 2) ^ ((3 : ℝ) / 2) := Real.rpow_nonneg (by linarith) _
-    have h1 : 0 ≤ 2 * Real.exp (u_cut / 2) / (u_cut / 2) ^ ((3 : ℝ) / 2) :=
-      div_nonneg (mul_nonneg (by norm_num) (Real.exp_pos _).le) h32
-    have h2 : 0 ≤ 2 * Real.exp 3 * √(2 * (M_tot : ℝ) / P) :=
-      mul_nonneg (mul_nonneg (by norm_num) (Real.exp_pos _).le) (Real.sqrt_nonneg _)
-    have h3 : 0 ≤ √(u_cut / P) * Real.exp (u_cut / 2) :=
-      mul_nonneg (Real.sqrt_nonneg _) (Real.exp_pos _).le
-    rw [hRHS]
-    exact add_nonneg (Real.sqrt_nonneg _) (mul_nonneg (Real.sqrt_nonneg _)
-      (add_nonneg h3 (mul_nonneg (Real.sqrt_nonneg _) (add_nonneg h1 h2))))
-  have hsqrt : ∑ i, √((Qh i i).re) ≤ RHS := by
-    rcases Nat.eq_zero_or_pos kg with hk0 | hk
-    · have hQg0 : ∀ i, Qg i i = 0 := fun i => by
-        rw [hVg, Matrix.mul_apply]
-        exact Finset.sum_eq_zero fun r _ => Fin.elim0 (hk0 ▸ r)
-      have hQh0 : ∀ i, (Qh i i).re = 0 := fun i => by
-        have h1 := hQh_le i
-        have h2 : (Qg i i).re = (Q₁ i i).re + (Q₂ i i).re := by
-          rw [hQgdec, Matrix.add_apply, Complex.add_re]
-        rw [hQg0 i, Complex.zero_re] at h2
-        linarith [hQh_d i]
-      simp only [hQh0, Real.sqrt_zero, Finset.sum_const_zero]
-      exact hRHS0
-    · have h := unified_prefix_sqrt_sum_le_0423_of_gram hA hdiag hAQg hVg hQh_psd
-        (fun i => by
-          have h2 : (Qg i i).re = (Q₁ i i).re + (Q₂ i i).re := by
-            rw [hQgdec, Matrix.add_apply, Complex.add_re]
-          rw [h2]; exact hQh_le i)
-        (fun i hi => by
-          rw [Finset.mem_union]
-          by_contra hn
-          push Not at hn
-          apply hi
-          rw [hQh_ii]
-          simp [hn.1, hn.2])
-        hMtot.symm hMtot1 hP hu huP
-      refine h.trans ?_
-      have htr : Qh.trace.re ≤ T := by
-        rw [Matrix.trace, Complex.re_sum]
-        exact hQh_tr
-      have : √(P / u_cut * Qh.trace.re) ≤ √(P / u_cut * T) :=
-        Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left htr (by positivity))
-      rw [hRHS]
-      linarith
-  -- the light parts and the diagonal excess
-  have hPtot_ii : ∀ i, (Ptot i i).re = (A₀ i i).re +
-      b * ((if i ∈ H₁ᶜ then (Q₁ i i).re else 0) + (if i ∈ H₂ᶜ then (Q₂ i i).re else 0)) := by
-    intro i
-    have e : Ptot i i = A₀ i i + (b : ℂ) * blockRestrict H₁ᶜ Q₁ i i +
-        (b : ℂ) * blockRestrict H₂ᶜ Q₂ i i := rfl
-    rw [e, Complex.add_re, Complex.add_re, Complex.re_ofReal_mul, Complex.re_ofReal_mul,
-      blockRestrict_apply, blockRestrict_apply, mul_add]
-    by_cases h1 : i ∈ H₁ᶜ <;> by_cases h2 : i ∈ H₂ᶜ
-    · simp only [h1, h2, and_self, ↓reduceIte]; ring
-    · simp [h1, h2]
-    · simp [h1, h2]
-    · simp [h1, h2]
-  have hexcess : ∑ i, max ((Ptot i i).re - 1) 0 ≤ b * (TL₁ + TL₂) := by
-    have hpt : ∀ i, max ((Ptot i i).re - 1) 0 ≤
-        b * ((if i ∈ H₁ᶜ then (Q₁ i i).re else 0) + (if i ∈ H₂ᶜ then (Q₂ i i).re else 0)) := by
-      intro i
-      have h1 := hdiag_re i
-      have h0 : 0 ≤ (if i ∈ H₁ᶜ then (Q₁ i i).re else 0) +
-          (if i ∈ H₂ᶜ then (Q₂ i i).re else 0) := by
-        have := hQ₁d i
-        have := hQ₂d i
-        split_ifs <;> linarith
-      refine max_le ?_ (mul_nonneg hb0 h0)
-      rw [hPtot_ii]
-      linarith [hQ₁d i, hQ₂d i]
-    calc ∑ i, max ((Ptot i i).re - 1) 0
-        ≤ ∑ i, b * ((if i ∈ H₁ᶜ then (Q₁ i i).re else 0) +
-          (if i ∈ H₂ᶜ then (Q₂ i i).re else 0)) := Finset.sum_le_sum fun i _ => hpt i
-      _ = b * (TL₁ + TL₂) := by
-          rw [← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_ite_mem, Finset.sum_ite_mem,
-            Finset.univ_inter, Finset.univ_inter]
-  -- the off-diagonal Frobenius norm of the bulk
-  have hfrob : ∑ i, ∑ j, (if i = j then 0 else ‖Ptot i j‖ ^ 2) ≤
-      3 * ∑ j, (ev j - cut B (ev j) - 1) ^ 2 + 3 * b ^ 2 * (B₂ * TL₁ + TL₂ ^ 2) := by
-    obtain ⟨X, hX⟩ : ∃ X, X = A₀ - 1 := ⟨_, rfl⟩
-    obtain ⟨Y, hY⟩ : ∃ Y, Y = (b : ℂ) • blockRestrict H₁ᶜ Q₁ := ⟨_, rfl⟩
-    obtain ⟨Z, hZ⟩ : ∃ Z, Z = (b : ℂ) • blockRestrict H₂ᶜ Q₂ := ⟨_, rfl⟩
-    have hXf : ∑ i, ∑ j, ‖X i j‖ ^ 2 = ∑ j, (ev j - cut B (ev j) - 1) ^ 2 := by
-      have h1 : X = specMat U (c₀ - fun _ => (1 : ℝ)) := by
-        rw [hX, specMat_sub, specMat_const U hU 1, Complex.ofReal_one, one_smul]
-      rw [h1, specMat_frob U hU']
-      rfl
-    have hYf : ∑ i, ∑ j, ‖Y i j‖ ^ 2 ≤ b ^ 2 * (B₂ * TL₁) := by
-      rw [hY, sum_norm_sq_smul]
-      exact mul_le_mul_of_nonneg_left (frob_blockRestrict_le_op hQ₁psd hQ₁op _) (sq_nonneg b)
-    have hZf : ∑ i, ∑ j, ‖Z i j‖ ^ 2 ≤ b ^ 2 * TL₂ ^ 2 := by
-      rw [hZ, sum_norm_sq_smul]
-      exact mul_le_mul_of_nonneg_left (frob_blockRestrict_le_sq hQ₂psd _) (sq_nonneg b)
-    have hentry : ∀ i j, (if i = j then 0 else ‖Ptot i j‖ ^ 2) ≤
-        3 * (‖X i j‖ ^ 2 + ‖Y i j‖ ^ 2 + ‖Z i j‖ ^ 2) := by
-      intro i j
-      split_ifs with hij
-      · positivity
-      · have he : Ptot i j = X i j + Y i j + Z i j := by
-          have e : Ptot i j = A₀ i j + ((b : ℂ) • blockRestrict H₁ᶜ Q₁) i j +
-              ((b : ℂ) • blockRestrict H₂ᶜ Q₂) i j := rfl
-          rw [e, hX, hY, hZ, Matrix.sub_apply, Matrix.one_apply_ne hij, sub_zero]
-        rw [he]
-        exact norm_add_add_sq_le _ _ _
-    calc ∑ i, ∑ j, (if i = j then 0 else ‖Ptot i j‖ ^ 2)
-        ≤ ∑ i, ∑ j, 3 * (‖X i j‖ ^ 2 + ‖Y i j‖ ^ 2 + ‖Z i j‖ ^ 2) :=
-          Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hentry i j
-      _ = 3 * (∑ i, ∑ j, ‖X i j‖ ^ 2 + ∑ i, ∑ j, ‖Y i j‖ ^ 2 + ∑ i, ∑ j, ‖Z i j‖ ^ 2) := by
-          simp only [← Finset.mul_sum, Finset.sum_add_distrib]
-      _ ≤ _ := by
-          rw [hXf]
-          nlinarith [hYf, hZf]
+  have hsqrt := gram_prefix_sqrt_bound hA hdiag hAQg hVg hQh_psd (H₁ ∪ H₂) hMtot1
+    hP hu huP hQh_tr (fun i => by
+      rw [hQgdec, Matrix.add_apply, Complex.add_re]
+      exact hQh_le i) (fun i hi => by
+        rw [Finset.mem_union]
+        by_contra hn
+        push Not at hn
+        apply hi
+        rw [hQh_ii]
+        simp [hn.1, hn.2])
+  have hexcess := two_band_light_diagonal_excess (H₁ := H₁) (H₂ := H₂)
+    hb0 hdiag_re hQ₁d hQ₂d
   refine ⟨k₁, k₂, kg, M_tot, Ptot, Qtot, q, TL₁, TL₂, hPtot_psd, hdom, hgram, hkgB, hk₁B, hk₂B,
-    hMtot2, ?_, ?_, hTL₁0, hTL₂0, hTL₁, hTL₂, hexcess, hfrob⟩
+    hMtot2, ?_, ?_, hTL₁0, hTL₂0, hTL₁, hTL₂, hexcess, two_band_light_frob hU hU' hQ₁psd hQ₂psd
+      hQ₁op H₁ H₂ c₀ b⟩
   · calc ∑ i, (Qtot i i).re = a * ∑ i, (Qh i i).re := by
           simp only [hQtot_ii, Finset.mul_sum]
       _ ≤ s ^ 2 * T := by rw [hs]; exact mul_le_mul_of_nonneg_left hQh_tr ha0
@@ -594,7 +645,7 @@ theorem twoBand_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemide
           rw [Finset.mul_sum]
           refine Finset.sum_congr rfl fun i _ => ?_
           rw [hQtot_ii, ← hs, Real.sqrt_mul (sq_nonneg s), Real.sqrt_sq hs0]
-      _ ≤ s * RHS := mul_le_mul_of_nonneg_left hsqrt hs0
+      _ ≤ _ := mul_le_mul_of_nonneg_left hsqrt hs0
 
 end Decomposition
 
@@ -604,7 +655,9 @@ section Decouple
 
 variable {n : ℕ}
 
-/-- **The decoupling step** (weighted Gram decoupling with `θ_i = q_i^{-1/2}`, the sharp derangement bound on every principal block of the bulk, and a spike bound with constant `C_sp`). If
+/-- **The decoupling step** (weighted Gram decoupling with `θ_i = q_i^{-1/2}`, the sharp
+derangement bound on every principal block of the bulk, and a spike bound with constant
+`C_sp`). If
 `A ≼ Ptot + Qtot` with `Qtot` a Gram matrix of width `k`, `1000 k λ₁ ≤ n`, and the off-diagonal
 Frobenius mass `F2` of `Ptot` satisfies `√F2 ≤ 0.201 (0.999 n)^{1/3}`, then
 `log I_λ(A) ≤ ∑ (√q_i + (Ptot_ii - 1)₊) + 75 F2 / √(0.999 n) + C_sp (∑ q_i + ∑ √q_i)`. -/
@@ -1191,7 +1244,8 @@ open CertifiedEngine QualAssembly
 
 /-! ### No bounded-box violation at `n ≥ 10^240` -/
 
-/-- **Explicit finite-order dominance for bounded-box partitions at `n ≥ 10^240`**. Let `n ≥ 10^240`, let `A`
+/-- **Explicit finite-order dominance for bounded-box partitions at `n ≥ 10^240`**. Let `n ≥
+10^240`, let `A`
 be an `n × n` PSD correlation matrix, and let `p ⊢ n` be a bounded-box partition (height `h` with
 `h² ≤ n`, width at most `(1019/250) √n`). If a violation `per A < I_p(A)` would force the
 permanent cap `log per A < 0.7 √n log n` (and the top-eigenvalue cap `α_j ≤ n^{0.51}`, which this
@@ -1201,7 +1255,8 @@ The certificate: the spectrum above `τ²⁸` (`τ = n^{1/240}`) is split into t
 and `(τ⁵⁴, ∞)`; each band is cut along a heavy set of size `⌈log per A⌉` and dominated by
 `(1 + ε) Q_HH ⊕ (1 + ε⁻¹) Q_LL` with `ε = 33/256`. The giant trace is bounded by the continuous
 Good-Set bound, the heavy square-root sum by the unified prefix bound,
-the light parts by the layer-cake bound, the spike by the Naruse bound (`C_spike = 4.91`), and the bulk by the derangement bound
+the light parts by the layer-cake bound, the spike by the Naruse bound (`C_spike = 4.91`), and
+the bulk by the derangement bound
 (`c_eff = 0.201`, `c_der = 75`). The resulting bound is `log I_p(A) < 0.85 log per A`. -/
 theorem no_boundedBox_violation_0423 (n : ℕ) (hn : 10 ^ 240 ≤ n)
     (A : Matrix (Fin n) (Fin n) ℂ) (hA : A.PosSemidef) (hdiag : ∀ i, A i i = 1)

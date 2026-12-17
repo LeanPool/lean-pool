@@ -63,7 +63,8 @@ theorem markedY_last (p : Nat.Partition (n + 1)) (z : ℂ) (Q : ℂ[X])
       ((n + 1 : ℕ) : ℂ) * z ^ 2 *
         ∑ q ∈ parents p, (spechtChar q 1 / spechtChar p 1) *
           Q.eval (z * ((contentSum p : ℂ) - contentSum q)) * unmarkedY q z cs := by
-  have hf : (cs.map (List.map (Fin.castLE (Nat.le_succ n)))).flatten.length = cs.flatten.length := by
+  have hf : (cs.map (List.map (Fin.castLE (Nat.le_succ n)))).flatten.length =
+    cs.flatten.length := by
     rw [← List.map_flatten, List.length_map]
   simp only [markedY, List.singleton_append, List.length_cons, hf, List.length_map,
     cycleTrace, List.formPerm_singleton, one_mul, cycles_map_castLE, markedTrace_last,

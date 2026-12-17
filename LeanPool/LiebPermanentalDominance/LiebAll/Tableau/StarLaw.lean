@@ -29,7 +29,8 @@ variable {n : ℕ}
   (sytCount (ofPartition q) : ℝ) / sytCount (ofPartition p)
 
 theorem parentWeight_pos (p : Nat.Partition (n + 1)) (q : Nat.Partition n) :
-    0 < parentWeight p q := div_pos (Nat.cast_pos.2 (sytCount_pos _)) (Nat.cast_pos.2 (sytCount_pos _))
+    0 < parentWeight p q := div_pos (Nat.cast_pos.2 (sytCount_pos _)) (Nat.cast_pos.2
+      (sytCount_pos _))
 
 theorem sum_parentWeight (p : Nat.Partition (n + 1)) :
     ∑ q ∈ parents p, parentWeight p q = 1 := by

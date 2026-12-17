@@ -18,7 +18,7 @@ open Lieb Tableau Machine Bands Real
 
 variable {n h w : ℕ}
 
-private theorem width_le {a b : ℕ} (hb : 0 < b) (hc : ((w-1)*b)^2 ≤ a^2*n) :
+private theorem width_le {a b : ℕ} (hb : 0 < b) (hc : ((w - 1) * b) ^ 2 ≤ a ^ 2 * n) :
     ((w-1:ℕ):ℝ) ≤ a / (b:ℝ) * sqrt n := by
   rw [div_mul_eq_mul_div, le_div_iff₀ (Nat.cast_pos.mpr hb)]
   apply le_of_sq_le_sq _ (by positivity)
@@ -26,15 +26,15 @@ private theorem width_le {a b : ℕ} (hb : 0 < b) (hc : ((w-1)*b)^2 ≤ a^2*n) :
   exact_mod_cast hc
 
 private theorem first_le {a b : ℕ} {v : ℤ} (hb : 0 < b)
-    (hc : (v*b)^2 ≤ (a:ℤ)^2*(n:ℤ)^3) :
+    (hc : (v * b) ^ 2 ≤ (a : ℤ) ^ 2 * (n : ℤ) ^ 3) :
     (v:ℝ) ≤ a / (b:ℝ) * n * sqrt n := by
   rw [div_mul_eq_mul_div, div_mul_eq_mul_div, le_div_iff₀ (Nat.cast_pos.mpr hb)]
   apply le_of_sq_le_sq _ (by positivity)
   rw [mul_pow _ (sqrt _), sq_sqrt (Nat.cast_nonneg _), mul_pow (a:ℝ), mul_assoc, ← pow_succ]
   exact_mod_cast hc
 
-private theorem last_le {a b : ℕ} (hh : 0 < h) (hs : h*h ≤ n) (hb : 0 < b)
-    (hc : (a*h)^2*n ≤ (b*(n-h*h))^2) :
+private theorem last_le {a b : ℕ} (hh : 0 < h) (hs : h * h ≤ n) (hb : 0 < b)
+    (hc : (a * h) ^ 2 * n ≤ (b * (n - h * h)) ^ 2) :
     a / (b:ℝ) * n * sqrt n * h ≤ (n:ℝ)^2 - h*h*n := by
   have he : (a:ℝ)*h*sqrt n ≤ b*(↑(n-h*h:ℕ):ℝ) := by
     apply le_of_sq_le_sq _ (by positivity)
@@ -47,7 +47,7 @@ private theorem last_le {a b : ℕ} (hh : 0 < h) (hs : h*h ≤ n) (hb : 0 < b)
   linarith only [mul_le_mul_of_nonneg_right he (Nat.cast_nonneg n)]
 
 theorem datumCheck_sound (p : Nat.Partition n) (hμ : (YoungDiagram.ofPartition p).colLen 0 ≤ h)
-    (hh : 0 < h) (hs : h*h ≤ n) (hw : n ≤ h*w) (hhw : h ≤ w)
+    (hh : 0 < h) (hs : h * h ≤ n) (hw : n ≤ h * w) (hhw : h ≤ w)
     (hu : ∀ i < h, h ≤ (YoungDiagram.ofPartition p).rowLen i)
     (hwide : (YoungDiagram.ofPartition p).rowLen 0 ≤ w)
     {d : Data} (ht : datumCheck n h w d = true) :

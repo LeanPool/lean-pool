@@ -48,14 +48,14 @@ theorem tilted_step (hn : 2 ≤ n) (hβ : 0 < β) (l k : ℕ) :
   field_simp
   ring
 
-theorem tilted_impossible (h : l < 2*k) : tilted n l k β = 0 := by
+theorem tilted_impossible (h : l < 2 * k) : tilted n l k β = 0 := by
   simp [tilted,normalized,derangementCount_zero h]
 
 private theorem cubic_le {x y : ℝ} (hx : 0 ≤ x) (hy : x ≤ y) :
     27*x*(y-x)^2 ≤ 4*y^3 := by
   nlinarith only [mul_nonneg (by linarith : 0 ≤ 4*y-3*x) (sq_nonneg (y-3*x))]
 
-theorem pair_le_local (hJ : 0 < J) (hk : 2*k ≤ l) :
+theorem pair_le_local (hJ : 0 < J) (hk : 2 * k ≤ l) :
     (pairFactor J k)^2 ≤ (l+2:ℝ)^2/4 := by
   have hk' : 2*(k:ℝ) ≤ l := by exact_mod_cast hk
   have hb : pairFactor J k ≤ (k:ℝ)+1 := by
@@ -64,14 +64,15 @@ theorem pair_le_local (hJ : 0 < J) (hk : 2*k ≤ l) :
   rw [show (l+2:ℝ)^2/4 = ((l+2:ℝ)/2)^2 by ring]
   exact pow_le_pow_left₀ (by unfold pairFactor; positivity) (by linarith) _
 
-theorem pair_le_global (hJ : 480 ≤ J) (hn : 2*J ≤ n) (hk : 2*k ≤ l) :
+theorem pair_le_global (hJ : 480 ≤ J) (hn : 2 * J ≤ n) (hk : 2 * k ≤ l) :
     (pairFactor J k)^2 ≤ 3/20 * (n:ℝ) * (l+2:ℝ)/4 := by
   have hp : (480:ℝ) ≤ J := by exact_mod_cast hJ
   have hn' : 2*(J:ℝ) ≤ n := by exact_mod_cast hn
   have hk' : 2*(k:ℝ) ≤ l := by exact_mod_cast hk
   by_cases h : k ≤ J
   · have hz : 0 < (J:ℝ) := by linarith
-    have ha := cubic_le (show 0 ≤ (k:ℝ)+1 by positivity) (show (k:ℝ)+1 ≤ (J:ℝ)+1 by exact_mod_cast Nat.succ_le_succ h)
+    have ha := cubic_le (show 0 ≤ (k : ℝ) + 1 by positivity)
+      (show (k : ℝ) + 1 ≤ (J : ℝ) + 1 by exact_mod_cast Nat.succ_le_succ h)
     have hb := pow_le_pow_left₀ (show 0 ≤ (J:ℝ)+1 by positivity)
       (show (J:ℝ)+1 ≤ 481/480 * (J:ℝ) by linarith) 3
     have hc : ((k:ℝ)+1) * ((J:ℝ)-k)^2 ≤ 3/20 * (J:ℝ)^3 := by

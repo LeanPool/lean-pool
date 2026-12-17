@@ -54,7 +54,7 @@ private theorem covered :
       decide (z.cell.lo ≤ n ∧ n ≤ z.cell.hi ∧ n ≤ z.band.top))) = true := by
   decide +kernel
 
-theorem midFor_mem {n h : ℕ} (hn : 220 ≤ n) (hu : n ≤ 528) (hs : h*h ≤ n) :
+theorem midFor_mem {n h : ℕ} (hn : 220 ≤ n) (hu : n ≤ 528) (hs : h * h ≤ n) :
     (midFor n h).cell.lo ≤ n ∧ n ≤ (midFor n h).cell.hi ∧ n ≤ (midFor n h).band.top := by
   have h23 : h < 23 := by
     by_contra! h'

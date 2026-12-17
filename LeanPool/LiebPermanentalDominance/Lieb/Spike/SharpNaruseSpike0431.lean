@@ -25,22 +25,27 @@ from it the rank-`k` spike bound `Re I_p(1 + Q) ≤ exp(3 tr Q)` for such `p ⊢
 
 ## Method
 
-1. *Separation inside `Λ`* (`Lieb.Sharp0431.hookLength_le_sep31`): the square and the area outside it,
+1. *Separation inside `Λ`* (`Lieb.Sharp0431.hookLength_le_sep31`): the square and the area
+outside it,
    `Δ = n - H²`, give `h_ν(i, j + i) ≤ g_j y_i` with `g_j = C_* H + m_j - (j + 1)`,
    `m_j = min(H, Δ/(j + 1 - H))` and `y_i = (Λ_i + H - 2 i)/((C_* + 1) H)`.
-2. *Displacement cap* (`Lieb.Sharp0431.lt_capRows_of_mem_excited`): every row `i` of an excited diagram of
+2. *Displacement cap* (`Lieb.Sharp0431.lt_capRows_of_mem_excited`): every row `i` of an
+excited diagram of
    `(r)` satisfies `(i + 1)(r + i - H) ≤ Δ`, so the Naruse sum runs over the rows `i < D`
    (`Lieb.Sharp0431.sum_excited_row_le_rows`).
-3. *Greedy profile by Lagrange duality* (`Lieb.Sharp0431.sum_neg_log_ySep31_le`): by concavity of `log`,
+3. *Greedy profile by Lagrange duality* (`Lieb.Sharp0431.sum_neg_log_ySep31_le`): by concavity
+of `log`,
    `-log(1 - c y_i) ≤ F(i/H) + θ_i log L` with `θ_i = (Λ_i - H)/((C_* - 1) H)` and `∑ θ_i ≤
    Δ/((C_* - 1) H)`, for every Lagrange multiplier `log L ≥ 0`.
 4. *Regime 1* (`r ≤ √n / 64`, `Lieb.Sharp0431.regime1_bound31`): `c = r / (r + p_1(y))` with
    `(C_* + 1) H p_1(y) ≤ n + H`.
-5. *Regime 2* (`r > √n / 64`): a fixed-point certificate (`Lieb.Sharp0431.certData0431`, checked by the
+5. *Regime 2* (`r > √n / 64`): a fixed-point certificate (`Lieb.Sharp0431.certData0431`,
+checked by the
    kernel in `Lieb.Sharp0431.certData0431_check`) covers `η = H/√n ∈ (507/1024, 1]` by 20 cells and
    `x = r/√n` by 212 ranges. On each range, tangent lines bound the content side, chords of the
    convex row function bound the row side, and Abel summation controls the floor effects
-   (`Lieb.Sharp0431.rangeCheck_sound`). Logarithms are bounded by the `atanh` series with a geometric tail
+   (`Lieb.Sharp0431.rangeCheck_sound`). Logarithms are bounded by the `atanh` series with a
+   geometric tail
    (`Lieb.Sharp0431.log_le_lnS`).
 6. *Spike bound*: the backward induction of `Lieb.spikeSum_diagonal_succ`, in which every
    intermediate diagram stays inside `Λ` by the containment of step 0
@@ -390,7 +395,8 @@ section Cap
 /-- The cap predicate `(i + 1)(r + i - H) ≤ n - H²` on the rows of an excited diagram. -/
 def capPred (n H r i : ℕ) : Prop := (i + 1) * (r + i - H) ≤ n - H * H
 
-instance (n H r i : ℕ) : Decidable (capPred n H r i) := inferInstanceAs (Decidable ((i + 1) * (r + i - H) ≤ n - H * H))
+instance (n H r i : ℕ) : Decidable (capPred n H r i) := inferInstanceAs (Decidable ((i + 1) *
+    (r + i - H) ≤ n - H * H))
 
 theorem capPred_anti {n H r : ℕ} {i i' : ℕ} (hii : i ≤ i') (h : capPred n H r i') :
     capPred n H r i := by
@@ -630,7 +636,8 @@ theorem lnNum_eq (a b : ℕ) : lnNum a b = 2 * a * (315 * (b * b * (b * b * (b *
       a * a * (63 * (b * b) * (b * b - a * a) + a * a * (45 * (b * b - a * a) + 35 * (a * a))))) :=
   rfl
 
-theorem lnDen_eq (a b : ℕ) : lnDen a b = 315 * (b * b * (b * b * (b * b))) * (b * (b * b - a * a)) :=
+theorem lnDen_eq (a b : ℕ) : lnDen a b = 315 * (b * b * (b * b * (b * b))) * (b * (b * b - a *
+    a)) :=
   rfl
 
 /-- The tail bound for `log((1 + z)/(1 - z))`. -/
@@ -901,7 +908,8 @@ structure CState where
         (Nat.sub (Nat.mul 83165184 B) (Nat.mul (Nat.mul 500 cN) (Nat.sub B (Nat.mul 16 l))))
     else fxOne
   let c1 := cdiv (Nat.mul fxOne (Nat.mul 5450313498624 B))
-    (Nat.mul (Nat.add (Nat.mul (Nat.mul 1269 B) (Nat.sub 65536 cN)) (Nat.mul (Nat.mul 8000 l) cN)) LN)
+    (Nat.mul (Nat.add (Nat.mul (Nat.mul 1269 B) (Nat.sub 65536 cN)) (Nat.mul
+      (Nat.mul 8000 l) cN)) LN)
   max fxOne (max c0 c1)
 
 /-- Whether row cell `l` is kept: `v_l < η_b` and the displacement cap does not exclude it. -/
@@ -910,7 +918,8 @@ structure CState where
     !(Nat.ble B (Nat.add (Nat.mul 16 K) (Nat.mul 16 l)) &&
       Nat.blt (wOf A) (Nat.mul (Nat.mul 16 l) (Nat.sub (Nat.add (Nat.mul 16 K) (Nat.mul 16 l)) B)))
 
-/-- The row product `∏_{l < L'} Z_l Z_{l+1}` over the kept prefix, returning the product and `L'`. -/
+/-- The row product `∏_{l < L'} Z_l Z_{l+1}` over the kept prefix, returning the product and
+`L'`. -/
 @[expose] def rowProd (A B K cN LN : ℕ) : ℕ → ℕ → ℕ → ℕ × ℤ → ℕ × ℤ × ℕ
   | 0, l, _, st => (st.1, st.2, l)
   | f + 1, l, zl, st =>
@@ -992,7 +1001,8 @@ theorem wOf_cast {A : ℕ} (hA : A ≤ 1024) : (wOf A : ℝ) = 1048576 - (A : �
 theorem cellEll_eq (A B k : ℕ) : cellEll A B k =
     if (Nat.blt B (16 * k) && Nat.blt (wOf A * (16 * k - B + (16 * k + 16 - B)))
       (2 * B * ((16 * k - B) * (16 * k + 16 - B)))) = true then
-      (1019 * B * ((16 * k - B) * (16 * k + 16 - B)) + 125 * wOf A * (16 * k - B + (16 * k + 16 - B)) -
+      (1019 * B * ((16 * k - B) * (16 * k + 16 - B)) + 125 * wOf A * (16 * k - B + (16 * k +
+        16 - B)) -
         (4000 * k + 2000) * ((16 * k - B) * (16 * k + 16 - B)),
         256000 * ((16 * k - B) * (16 * k + 16 - B)),
         (16 * k - B) * (16 * k + 16 - B) + wOf A, (16 * k - B) * (16 * k + 16 - B))
@@ -1082,7 +1092,8 @@ theorem cellEll_spec {A B k : ℕ} (hA : A ≤ 1024) (hpos : 0 < (cellEll A B k)
     have hm : (2 * (k : ℝ) + 1) / 128 = (B : ℝ) / 1024 + ((a : ℝ) + b) / 2048 := by
       rw [ha', hb']; ring
     have hab : (a : ℝ) * b ≠ 0 := by positivity
-    have e : ((1019 * (B : ℝ) * (a * b) + 125 * (wOf A : ℝ) * (a + b) - (4000 * k + 2000) * (a * b)) /
+    have e : ((1019 * (B : ℝ) * (a * b) + 125 * (wOf A : ℝ) * (a + b) - (4000 * k + 2000) * (a *
+      b)) /
         (256000 * (a * b)) - ((a : ℝ) * b + wOf A) / (a * b) * (u - (2 * (k : ℝ) + 1) / 128)) -
         (1019 / 250 * ((B : ℝ) / 1024) - u) =
         (wOf A : ℝ) * ((a : ℝ) + b - 1024 * X) / (1024 * ((a : ℝ) * b)) := by
@@ -1097,7 +1108,8 @@ theorem cellEll_spec {A B k : ℕ} (hA : A ≤ 1024) (hpos : 0 < (cellEll A B k)
     rw [Nat.cast_sub hsub.le]
     push_cast
     have := hR_le_affine A B u
-    have e : ((1269 * (B : ℝ) - (4000 * k + 2000)) / 256000 - 1 / 1 * (u - (2 * (k : ℝ) + 1) / 128)) =
+    have e : ((1269 * (B : ℝ) - (4000 * k + 2000)) / 256000 - 1 / 1 * (u - (2 * (k : ℝ) +
+      1) / 128)) =
         1269 / 250 * ((B : ℝ) / 1024) - u := by ring
     linarith
 
@@ -1277,7 +1289,7 @@ theorem cstate_spec {A : ℕ} (hA : A ≤ 1024) (B : ℕ) : ∀ K : ℕ, (cstate
         obtain ⟨hlY, hlN, hlD⟩ := hlast hK0
         have htvdef : (cstep A B K st).tv = st.tv +
             ratErr st.lastN st.lastD ((2 * K + 1) * Nl) (128 * Dl) := by
-          show (if K = 0 then st.tv else st.tv + ratErr st.lastN st.lastD ((2 * K + 1) * Nl)
+          change (if K = 0 then st.tv else st.tv + ratErr st.lastN st.lastD ((2 * K + 1) * Nl)
             (128 * Dl)) = _
           rw [ite_eq_right (by omega)]
         rw [htvdef]
@@ -1421,7 +1433,8 @@ theorem zRow_eq (B cN LN l : ℕ) : zRow B cN LN l = max fxOne (max
 
 theorem zRow_spec {B cN LN l : ℕ} (hB : 0 < B) (hc0 : 0 < cN) (hc1 : cN < 65536)
     (hL : 65536 ≤ LN) :
-    Zr ((cN : ℝ) / 65536) ((LN : ℝ) / 65536) (16 * (l : ℝ) / B) ≤ (zRow B cN LN l : ℝ) / 2 ^ 40 := by
+    Zr ((cN : ℝ) / 65536) ((LN : ℝ) / 65536) (16 * (l : ℝ) / B) ≤
+      (zRow B cN LN l : ℝ) / 2 ^ 40 := by
   set c := (cN : ℝ) / 65536 with hc
   set L := (LN : ℝ) / 65536 with hLdef
   set w := 16 * (l : ℝ) / B with hw
@@ -1447,10 +1460,18 @@ theorem zRow_spec {B cN LN l : ℕ} (hB : 0 < B) (hc0 : 0 < cN) (hc1 : cN < 6553
     have h := div_le_cdiv (fxOne * (5450313498624 * B)) _ hden
     rw [le_div_iff₀ (by positivity)]
     refine le_trans (le_of_eq ?_) h
+    have hden' : (0 : ℝ) <
+        (1269 * (B : ℝ) * (65536 - (cN : ℝ)) + 8000 * (l : ℝ) * cN) * LN := by
+      have hcast : (0 : ℝ) < ((1269 * B * (65536 - cN) + 8000 * l * cN) * LN : ℕ) :=
+        Nat.cast_pos.mpr hden
+      push_cast [Nat.cast_sub hc1.le] at hcast
+      exact hcast
+    have hLpos : 0 < L := by rw [hLdef]; positivity
     push_cast [Nat.cast_sub hc1.le]
     rw [fxOne_eq]
+    field_simp [hzM.ne', hLpos.ne', hden'.ne']
     simp only [zMR, hc, hLdef, hw]
-    field_simp
+    field_simp [hB'.ne']
     ring
   -- the first candidate
   have hc0b : (z0R c w)⁻¹ ≤ ((if Nat.ble (16 * l) B = true then
@@ -1515,7 +1536,8 @@ theorem FR_chord {c L : ℝ} (hc0 : 0 ≤ c) (hc1 : c < 1) (hL : 0 < L) {w₁ w�
     unfold zMR; ring
   have hb0 : ∀ w, 0 ≤ w → -Real.log (z0R c w) ≤ FR c L w := fun w hw => by
     rw [FR_eq_log_Zr, ← Real.log_inv]
-    exact Real.log_le_log (inv_pos.2 (z0R_pos hc0 hc1 hw)) ((le_max_left _ _).trans (le_max_right _ _))
+    exact Real.log_le_log (inv_pos.2 (z0R_pos hc0 hc1 hw)) ((le_max_left _ _).trans
+      (le_max_right _ _))
   have hbM : ∀ w, 0 ≤ w → -Real.log (zMR c w * L) ≤ FR c L w := fun w hw => by
     rw [FR_eq_log_Zr, ← Real.log_inv]
     exact Real.log_le_log (inv_pos.2 (mul_pos (zMR_pos hc0 hc1 hw) hL))
@@ -1679,7 +1701,8 @@ theorem tv_antitone (α : ℕ → ℝ) (hα : ∀ l, α (l + 1) ≤ α l) (hα0 
   rw [e, sum_range_sub', abs_of_nonneg (hα0 K)]
   ring
 
-/-- **The rows of a range**: `∑_{i < D} F((i/s)/η_b) ≤ (s/128) log ∏_{l < L'} Z_l Z_{l+1} + 3 F(0)`. -/
+/-- **The rows of a range**: `∑_{i < D} F((i/s)/η_b) ≤ (s/128) log ∏_{l < L'} Z_l Z_{l+1} + 3
+F(0)`. -/
 theorem rows_le {A B K0 cN LN : ℕ} (hB : 0 < B) (hB1 : B ≤ 1024) (hc0 : 0 < cN)
     (hc1 : cN < 65536) (hL : 65536 ≤ LN) {s : ℝ} (hs : 10 ^ 5 ≤ s) {r : ℕ}
     (hr : (K0 : ℝ) / 64 * s ≤ r) {D : ℕ}
@@ -1774,7 +1797,8 @@ theorem rows_le {A B K0 cN LN : ℕ} (hB : 0 < B) (hB1 : B ≤ 1024) (hc0 : 0 < 
       simp only [hα]; split_ifs
       · linarith [hganti 0]
       · exact hg0 0
-    have hκsum : ∑ l ∈ range (63 + 1), |κ l| * (((((l + 1 : ℕ) : ℝ) / 64) - (l : ℝ) / 64) + 1 / s) / 2 ≤
+    have hκsum : ∑ l ∈ range (63 + 1), |κ l| * (((((l + 1 : ℕ) : ℝ) / 64) - (l : ℝ) / 64) +
+      1 / s) / 2 ≤
         g 0 := by
       have hw : ∀ l : ℕ, (((l + 1 : ℕ) : ℝ) / 64 - (l : ℝ) / 64) = 1 / 64 := fun l => by
         push_cast; ring
@@ -1809,7 +1833,8 @@ theorem rows_le {A B K0 cN LN : ℕ} (hB : 0 < B) (hB1 : B ≤ 1024) (hc0 : 0 < 
         have h2 : 0 < Zr c L (16 * ((j : ℝ) + 1) / B) := lt_of_lt_of_le one_pos (le_max_left _ _)
         positivity)]
       rw [← sum_div]
-      have : ∀ j ∈ range Lp, Real.log (Zr c L (16 * (j : ℝ) / B) * Zr c L (16 * ((j : ℝ) + 1) / B)) =
+      have : ∀ j ∈ range Lp, Real.log (Zr c L (16 * (j : ℝ) / B) * Zr c L (16 * ((j : ℝ) +
+        1) / B)) =
           g j + g (j + 1) := fun j _ => by
         simp only [hg, FR_eq_log_Zr]
         rw [Real.log_mul (Zr_pos _ _ _).ne' (Zr_pos _ _ _).ne']
@@ -1916,7 +1941,8 @@ theorem partial_le {A B K0 K1 : ℕ} (hhp : 0 < (hAt A B K0).1) {s Tc : ℝ} (hs
     (ψ : ℕ → ℝ) (hψ : ∀ t : ℕ, 1 ≤ t → t ≤ r →
       0 < ψ t ∧ ψ t ≤ (t : ℝ) / s * hR A B ((t : ℝ) / s)) {lp : ℝ} (hlp0 : 0 ≤ lp)
     (hlp : Real.log ((K1 : ℝ) / 64 * (((hAt A B K0).1 : ℝ) / (hAt A B K0).2) / Tc) ≤ lp) :
-    ∑ t ∈ Ioc ⌊(K0 : ℝ) / 64 * s⌋₊ r, Real.log (ψ t / Tc) ≤ (((K1 : ℝ) - K0) / 64 * s + 1) * lp := by
+    ∑ t ∈ Ioc ⌊(K0 : ℝ) / 64 * s⌋₊ r, Real.log (ψ t / Tc) ≤ (((K1 : ℝ) - K0) / 64 * s + 1) *
+      lp := by
   obtain ⟨hD, hh⟩ := hAt_spec hhp
   have hx0 : (0 : ℝ) ≤ (K0 : ℝ) / 64 * s := by positivity
   have hfl : ⌊(K0 : ℝ) / 64 * s⌋₊ ≤ r := by
@@ -1961,6 +1987,38 @@ theorem log_le_of_le_fx {x : ℝ} {X : ℕ} (hx : 0 < x) (h : x ≤ (X : ℝ) / 
       linarith
     exact_mod_cast this
   exact (Real.log_le_log hx h).trans (log_le_lnU hX)
+
+private theorem log_last_cell_bound {cN lastNum lastDen : ℕ} {y : ℝ}
+    (hc0 : 0 < cN) (hlNum : 0 < lastNum) (hlDen : 0 < lastDen)
+    (hlY : (lastNum : ℝ) / lastDen = y) :
+    |Real.log (y / (29967 / 10000 * ((cN : ℝ) / 65536)))| ≤
+      (ratErr 1 1 (lastNum.mul 655360000) (lastDen.mul (Nat.mul 29967 cN)) : ℝ) / 2 ^ 40 := by
+  have h := ratErr_spec (p := 1) (q := 1) one_pos one_pos (p' := lastNum.mul 655360000)
+    (q' := lastDen.mul (Nat.mul 29967 cN)) (Nat.mul_pos hlNum (by norm_num))
+    (Nat.mul_pos hlDen (Nat.mul_pos (by norm_num) hc0))
+  rw [Nat.cast_one, div_one, Real.log_one, sub_zero] at h
+  refine le_trans (le_of_eq ?_) h
+  congr 2
+  rw [← hlY]
+  simp only [Nat.mul_eq]
+  push_cast
+  have : (lastDen : ℝ) ≠ 0 := by exact_mod_cast hlDen.ne'
+  field_simp
+  ring
+
+private theorem content_slope_sum_bound {s bound : ℝ} {K0 : ℕ} {f : ℕ → ℝ}
+    (hs : 10 ^ 5 ≤ s) (hf : ∀ k < K0, 0 ≤ f k) (hkb : (∑ k ∈ range K0, f k) ≤ bound) :
+    ∑ k ∈ range K0, f k * ((1 / 64 : ℝ) + 1 / s) / 2 ≤
+      bound * ((1 / 64 : ℝ) + 1 / 10 ^ 5) / 2 := by
+  have h1s : 1 / s ≤ 1 / 10 ^ 5 := one_div_le_one_div_of_le (by norm_num) hs
+  calc ∑ k ∈ range K0, f k * ((1 / 64 : ℝ) + 1 / s) / 2
+      ≤ ∑ k ∈ range K0, f k * ((1 / 64 : ℝ) + 1 / 10 ^ 5) / 2 :=
+        sum_le_sum fun k hk => by
+          have := hf k (mem_range.1 hk)
+          gcongr
+    _ = (∑ k ∈ range K0, f k) * ((1 / 64 : ℝ) + 1 / 10 ^ 5) / 2 := by
+        rw [sum_mul, sum_div]
+    _ ≤ _ := by gcongr
 
 /-- **Soundness of a range check.** If `rangeCheck` accepts the range `x ∈ [K0/64, K1/64]` on the
 `η`-cell `[A/1024, B/1024]`, then for every `s ≥ 10^5`, every `r ∈ [K0 s/64, K1 s/64]`, every
@@ -2024,19 +2082,8 @@ theorem rangeCheck_sound {A B K0 K1 cN LN : ℕ} (hA1 : A ≤ 1024) (hB : 0 < B)
     exact (Real.log_le_log hPpos hprod).trans (log_le_logBound hM _)
   -- F3: the last cell
   have F3 : |Real.log (Ycell A B (K0 - 1) / Tc)| ≤ (absA : ℝ) / 2 ^ 40 := by
-    have h := ratErr_spec (p := 1) (q := 1) one_pos one_pos (p' := st.lastN.mul 655360000)
-      (q' := st.lastD.mul (Nat.mul 29967 cN)) (Nat.mul_pos hlN (by norm_num))
-      (Nat.mul_pos hlD (Nat.mul_pos (by norm_num) hc0))
-    rw [Nat.cast_one, div_one, Real.log_one, sub_zero] at h
     rw [habsA]
-    refine le_trans (le_of_eq ?_) h
-    congr 2
-    rw [← hlY]
-    simp only [hTc, hc, Nat.mul_eq]
-    push_cast
-    have : (st.lastD : ℝ) ≠ 0 := by exact_mod_cast hlD.ne'
-    field_simp
-    ring
+    exact log_last_cell_bound hc0 hlN hlD hlY
   -- F4: the ratio errors
   have F4 : ∑ k ∈ range (K0 - 1),
       |Real.log (Ycell A B (k + 1) / Tc) - Real.log (Ycell A B k / Tc)| ≤ (st.tv : ℝ) / 2 ^ 40 := by
@@ -2045,19 +2092,9 @@ theorem rangeCheck_sound {A B K0 K1 cN LN : ℕ} (hA1 : A ≤ 1024) (hB : 0 < B)
     rw [Real.log_div (hYpos _ hk).ne' hTc0.ne', Real.log_div (hYpos _ (by omega)).ne' hTc0.ne']
     ring_nf
   -- F5: the slopes
-  have hKb0 : ∀ k < K0, 0 ≤ KbCell A B k := fun k hk => by
-    unfold KbCell; positivity
   have F5 : ∑ k ∈ range K0, KbCell A B k * ((1 / 64 : ℝ) + 1 / s) / 2 ≤
-      (st.kb : ℝ) / 2 ^ 40 * ((1 / 64 : ℝ) + 1 / 10 ^ 5) / 2 := by
-    have h1s : 1 / s ≤ 1 / 10 ^ 5 := one_div_le_one_div_of_le (by norm_num) hs
-    calc ∑ k ∈ range K0, KbCell A B k * ((1 / 64 : ℝ) + 1 / s) / 2
-        ≤ ∑ k ∈ range K0, KbCell A B k * ((1 / 64 : ℝ) + 1 / 10 ^ 5) / 2 :=
-          sum_le_sum fun k hk => by
-            have := hKb0 k (mem_range.1 hk)
-            gcongr
-      _ = (∑ k ∈ range K0, KbCell A B k) * ((1 / 64 : ℝ) + 1 / 10 ^ 5) / 2 := by
-          rw [sum_mul, sum_div]
-      _ ≤ _ := by gcongr
+      (st.kb : ℝ) / 2 ^ 40 * ((1 / 64 : ℝ) + 1 / 10 ^ 5) / 2 :=
+    content_slope_sum_bound hs (fun k _ => by unfold KbCell; positivity) hkb
   -- the content prefix
   have hψ' : ∀ t : ℕ, 1 ≤ t → (t : ℝ) ≤ (K0 : ℝ) / 64 * s →
       0 < ψ t ∧ ψ t ≤ (t : ℝ) / s * hR A B ((t : ℝ) / s) := fun t ht1 ht2 =>
@@ -2090,7 +2127,8 @@ theorem rangeCheck_sound {A B K0 K1 cN LN : ℕ} (hA1 : A ≤ 1024) (hB : 0 < B)
       have : (0 : ℝ) < (hAt A B K0).1 := by exact_mod_cast hhp
       have : (0 : ℝ) < K1 := by exact_mod_cast (show 0 < K1 by omega)
       positivity
-    have hle : (K1 : ℝ) / 64 * (((hAt A B K0).1 : ℝ) / (hAt A B K0).2) / Tc ≤ (Xp : ℝ) / 2 ^ 40 := by
+    have hle : (K1 : ℝ) / 64 * (((hAt A B K0).1 : ℝ) / (hAt A B K0).2) / Tc ≤
+      (Xp : ℝ) / 2 ^ 40 := by
       have hD2 := (hAt_spec hhp).1
       have h := div_le_cdiv (fxOne.mul ((K1.mul (hAt A B K0).1).mul 655360000))
         ((Nat.mul 64 (hAt A B K0).2).mul (Nat.mul 29967 cN))
@@ -2118,7 +2156,8 @@ theorem rangeCheck_sound {A B K0 K1 cN LN : ℕ} (hA1 : A ≤ 1024) (hB : 0 < B)
   obtain ⟨hrp1, -, -, -⟩ := rowProd_spec (A := A) (K := K0) hB hB1 hc0 hc1 hL 64 0 (1, 0) 1
     rfl (by simp) zero_le_one
   rw [one_mul] at hrp1
-  have hRpos : 0 < ∏ j ∈ Ico 0 rp.2.2, (Zr c L (16 * (j : ℝ) / B) * Zr c L (16 * ((j : ℝ) + 1) / B)) :=
+  have hRpos : 0 < ∏ j ∈ Ico 0 rp.2.2, (Zr c L (16 * (j : ℝ) / B) * Zr c L (16 * ((j : ℝ) +
+    1) / B)) :=
     prod_pos fun j _ => mul_pos (Zr_pos _ _ _) (Zr_pos _ _ _)
   have hMr : 0 < rp.1 := by
     by_contra h0
@@ -2839,9 +2878,11 @@ theorem rows_bound31 {Λ : YoungDiagram} {H : ℕ} (hHpos : 0 < H) (hsq : ∀ i 
     have ha0 : 0 < a := by positivity
     have hW : (wOf A : ℝ) = 1048576 * (1 - a ^ 2) := by rw [wOf_cast hA1024, ha]; ring
     rw [hn', hH_eq, hW]
-    have e1 : (s ^ 2 - η * s * (η * s)) / (769 / 250 * (η * s)) = s * ((1 - η ^ 2) / η) * (250 / 769) := by
+    have e1 : (s ^ 2 - η * s * (η * s)) / (769 / 250 * (η * s)) = s * ((1 - η ^ 2) / η) *
+      (250 / 769) := by
       field_simp
-    have e2 : s * (1048576 * (1 - a ^ 2) * 250 / (769 * 1024 * A)) = s * ((1 - a ^ 2) / a) * (250 / 769) := by
+    have e2 : s * (1048576 * (1 - a ^ 2) * 250 / (769 * 1024 * A)) = s * ((1 - a ^ 2) / a) *
+      (250 / 769) := by
       rw [ha]; field_simp; ring
     rw [e1, e2]
     apply mul_le_mul_of_nonneg_right _ (by norm_num)
@@ -3054,7 +3095,7 @@ theorem regime2_exists31 {Λ : YoungDiagram} {H : ℕ} (hH : Λ.colLen 0 = H)
     have ht0 : (0 : ℝ) < t := by exact_mod_cast ht1
     refine ⟨div_pos (mul_pos ht0 hg0) hn0, ?_⟩
     have e : ψ t = (t : ℝ) / s * (gSep31 n H (t - 1) / s) := by
-      show (t : ℝ) * gSep31 n H (t - 1) / n = _
+      change (t : ℝ) * gSep31 n H (t - 1) / n = _
       rw [hn']; field_simp
     rw [e]
     exact mul_le_mul_of_nonneg_left hg1 (div_nonneg ht0.le hs0.le)
@@ -3192,7 +3233,8 @@ theorem re_sum_stripCoeff_le_0431 {n : ℕ} (hn : 10 ^ 10 ≤ n) (Λ : YoungDiag
     rw [h0, Complex.zero_re]
     positivity
 
-/-- **Backward induction over the colours** with the one-step bound in `paper/paper.tex`; every intermediate
+/-- **Backward induction over the colours** with the one-step bound in `paper/paper.tex`;
+every intermediate
 diagram stays inside `Λ`. -/
 theorem spikeSum_re_le_0431 {n : ℕ} (hn : 10 ^ 10 ≤ n) (Λ : YoungDiagram) (hΛ : Λ.card = n)
     {H : ℕ} (hH : Λ.colLen 0 = H) (hHH : H * H ≤ n) (hsq : ∀ i < H, H ≤ Λ.rowLen i)
@@ -3278,7 +3320,8 @@ theorem spikeSum_re_le_0431 {n : ℕ} (hn : 10 ^ 10 ≤ n) (Λ : YoungDiagram) (
           ring
 
 open scoped ComplexOrder Matrix in
-/-- **Height-parametrized rank-`k` spike bound (`C_spike = 3`)**: for `n ≥ 10^10`, every `p ⊢ n` of height `H` that contains
+/-- **Height-parametrized rank-`k` spike bound (`C_spike = 3`)**: for `n ≥ 10^10`, every `p ⊢
+n` of height `H` that contains
 the `H × H` square and has width `p₁ ≤ C_* H` (`C_* = 4.076`), and every PSD `Q` with
 `rank(Q) p₁ ≤ n / 1000`, `Re I_p(1 + Q) ≤ exp(3 tr Q)`. -/
 theorem normImmanant_one_add_spike_le_0431 {n : ℕ} (hn : 10 ^ 10 ≤ n) (p : Nat.Partition n)

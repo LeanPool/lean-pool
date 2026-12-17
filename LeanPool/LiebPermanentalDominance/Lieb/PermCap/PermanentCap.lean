@@ -34,7 +34,8 @@ operator-norm cap for bounded-box partitions.
   unconditional lower bounds on `log per A` for a complex correlation matrix `A`.
 * `log_normImmanant_le_genfun_bound`: the
   generating-function upper bound on `log I_p(A)`.
-* `permanent_cap_of_boundedBox` and `opNorm_cap_of_boundedBox`: for bounded-box partitions with width at most `C_box √n`, if
+* `permanent_cap_of_boundedBox` and `opNorm_cap_of_boundedBox`: for partitions
+  with width at most `C_box √n`, if
   `per A < I_p(A)` then `log per A < C_P √n log n` for every `C_P > 1/2`, and every eigenvalue
   of `A` is below `C_op √n` for every `C_op > 2`, once `n` is large.
 -/
@@ -533,7 +534,7 @@ theorem log_normImmanant_le_genfun_bound {n : ℕ} (hn : 1 ≤ n) {A : Matrix (F
     split_ifs <;> simp [Real.log_pow]
   have hlogE : ∀ i ∈ range h, Real.log (E i) ≤ ∑ j, (t i * αt j + cφ * (t i * αt j) ^ 2) := by
     intro i hi
-    show Real.log (∏ j, (1 - t i * αt j)⁻¹) ≤ _
+    change Real.log (∏ j, (1 - t i * αt j)⁻¹) ≤ _
     rw [Real.log_prod fun j _ => (inv_pos.2 (by linarith [htx1 i j])).ne']
     refine sum_le_sum fun j _ => ?_
     rw [Real.log_inv]

@@ -129,18 +129,22 @@ theorem optExt_submatrix_some {m : ℕ} (D : Matrix κ κ ℂ) (L : Fin m → κ
 variable {N : ℕ}
 
 /-- The positions that carry a colour. -/
-@[expose] def usedSet [DecidableEq κ] (c : Fin N → Option κ) : Finset (Fin N) := univ.filter fun i => c i ≠ none
+@[expose] def usedSet [DecidableEq κ] (c : Fin N → Option κ) : Finset (Fin N) :=
+  univ.filter fun i => c i ≠ none
 
 /-- The number of uncoloured positions. -/
-@[expose] def noneCount [DecidableEq κ] (c : Fin N → Option κ) : ℕ := (univ.filter fun i => c i = none).card
+@[expose] def noneCount [DecidableEq κ] (c : Fin N → Option κ) : ℕ :=
+  (univ.filter fun i => c i = none).card
 
 /-- The matrix of a colouring: `D(c i, c j)` on the coloured positions and the identity on the
 others. -/
-@[expose] noncomputable def spikeMat [DecidableEq κ] (D : Matrix κ κ ℂ) (c : Fin N → Option κ) : Matrix (Fin N) (Fin N) ℂ :=
+@[expose] noncomputable def spikeMat [DecidableEq κ] (D : Matrix κ κ ℂ)
+    (c : Fin N → Option κ) : Matrix (Fin N) (Fin N) ℂ :=
   blockDiag (usedSet c) ((optExt D).submatrix c c) 1
 
 /-- The spike sum `∑_c (#uncoloured)! / N! ⋅ I_ν(D[c] ⊕ 1)` over partial colourings `c`. -/
-@[expose] noncomputable def spikeSum [Fintype κ] [DecidableEq κ] (ν : Nat.Partition N) (D : Matrix κ κ ℂ) : ℂ :=
+@[expose] noncomputable def spikeSum [Fintype κ] [DecidableEq κ]
+    (ν : Nat.Partition N) (D : Matrix κ κ ℂ) : ℂ :=
   ∑ c : Fin N → Option κ,
     ((noneCount c).factorial / N.factorial : ℂ) * normImmanant ν (spikeMat D c)
 
@@ -179,7 +183,8 @@ theorem noneCount_eq_of_usedSet [DecidableEq κ] (c : Fin N → Option κ) {U : 
     simp
   rw [← h, noneCount, usedSet, e, Finset.card_compl, Fintype.card_fin]
 
-theorem sum_ne_none_eq [Fintype κ] [DecidableEq κ] {m : ℕ} {M : Type*} [AddCommMonoid M] (Φ : (Fin m → Option κ) → M) :
+theorem sum_ne_none_eq [Fintype κ] {m : ℕ} {M : Type*} [AddCommMonoid M]
+    (Φ : (Fin m → Option κ) → M) :
     ∑ L ∈ univ.filter (fun L : Fin m → Option κ => ∀ j, L j ≠ none), Φ L =
       ∑ L : Fin m → κ, Φ (fun j => some (L j)) := by
   have hinj : Function.Injective (fun (L : Fin m → κ) (j : Fin m) => some (L j)) :=
@@ -211,7 +216,8 @@ theorem spikeSum_eq_prefixSum [Fintype κ] [DecidableEq κ] (ν : Nat.Partition 
     have h1 : ∀ c ∈ univ.filter (fun c : Fin N → Option κ => usedSet c = U),
         ((noneCount c).factorial / N.factorial : ℂ) * normImmanant ν (spikeMat D c) =
           ((N - U.card).factorial / N.factorial : ℂ) * ∑ α : Nat.Partition U.card,
-            blockCoeff ν α * normImmanant α ((optExt D).submatrix (c ∘ setEmb U) (c ∘ setEmb U)) := by
+            blockCoeff ν α *
+              normImmanant α ((optExt D).submatrix (c ∘ setEmb U) (c ∘ setEmb U)) := by
       intro c hc
       have hc' := (Finset.mem_filter.1 hc).2
       rw [noneCount_eq_of_usedSet c hc', spikeMat, hc', normImmanant_blockDiag_one,

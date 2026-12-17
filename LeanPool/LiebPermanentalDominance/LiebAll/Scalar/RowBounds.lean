@@ -23,18 +23,19 @@ theorem resolvent_anti {a b : ℝ} (ha : 0 ≤ a) (hb : a ≤ b) :
   apply intervalIntegral.integral_mono_on zero_le_one (resolvent_integrable (ha.trans hb))
     (resolvent_integrable ha)
   intro r hr
-  simpa only [one_div] using one_div_le_one_div_of_le (add_pos_of_pos_of_nonneg one_pos (mul_nonneg hr.1 ha))
+  simpa only [one_div] using one_div_le_one_div_of_le (add_pos_of_pos_of_nonneg one_pos
+    (mul_nonneg hr.1 ha))
     (add_le_add_right (mul_le_mul_of_nonneg_left hb hr.1) 1)
 
 theorem resolvent_lower (ht : 0 < t) (hm : 0 ≤ m) (hv : 0 < v) (hmv : m ≤ v)
-    (hL : exp (t*v*L) ≤ 1+t*v) : L ≤ averageResolvent (t*m) := by
+    (hL : exp (t * v * L) ≤ 1 + t * v) : L ≤ averageResolvent (t*m) := by
   refine le_trans ?_ (resolvent_anti (mul_nonneg ht.le hm) (mul_le_mul_of_nonneg_left hmv ht.le))
   have h := (le_log_iff_exp_le (by positivity : 0 < 1+t*v)).mpr hL
   rw [log_averageResolvent (by positivity : 0 ≤ t*v)] at h
   exact le_of_mul_le_mul_left h (by positivity)
 
 theorem lower_unthinned (hq : 0 < q) (hy : 0 < y) (hh : q ≤ hi)
-    (hD : D ≤ q*y) :
+    (hD : D ≤ q * y) :
     2*D / (1+hi^2) / exp (578/1000) ≤
       exp (log (retention q) + gain 1 y) := by
   rw [gain, ite_eq_left rfl, exp_add, exp_log (retention_pos hq), exp_sub, exp_log hy,
@@ -44,7 +45,7 @@ theorem lower_unthinned (hq : 0 < q) (hy : 0 < y) (hh : q ≤ hi)
   gcongr
 
 theorem lower_thinned (hq : 0 < q) (hy : 0 < y) (hh : q ≤ hi) (hd : 0 < D)
-    (hD : D ≤ q*y) (hu : 0 < u) (hl : 0 < lo) (hlq : lo ≤ q) {J : ℝ}
+    (hD : D ≤ q * y) (hu : 0 < u) (hl : 0 < lo) (hlq : lo ≤ q) {J : ℝ}
     (hJ : J ≤ integral 0 1 u) :
     2 / (1+hi^2) * (D * lo / (lo + u*D)) * u * exp J ≤
       exp (log (retention q) + gain (1/(1+u*y)) y) := by
@@ -62,9 +63,9 @@ theorem lower_thinned (hq : 0 < q) (hy : 0 < y) (hh : q ≤ hi) (hd : 0 < D)
   ring
 
 theorem lower_D (s r : ℝ) (hl : lo ≤ q) (hh : q ≤ hi)
-    (hw : x*q = s - (s-r)*q) (ht : 0 ≤ t) {l : ℝ} (hm : l ≤ m)
-    (hd₁ : D ≤ lo * (1+t*l) + 4*(s - (s-r)*lo))
-    (hd₂ : D ≤ hi * (1+t*l) + 4*(s - (s-r)*hi)) (hq : 0 ≤ q) :
+    (hw : x * q = s - (s - r) * q) (ht : 0 ≤ t) {l : ℝ} (hm : l ≤ m)
+    (hd₁ : D ≤ lo * (1 + t * l) + 4 * (s - (s - r) * lo))
+    (hd₂ : D ≤ hi * (1 + t * l) + 4 * (s - (s - r) * hi)) (hq : 0 ≤ q) :
     D ≤ q * (1 + 4*x + t*m) := by
   have h₁ : D ≤ q * (1+t*l) + 4*(s - (s-r)*q) := by
     rcases le_total 0 (1+t*l - 4*(s-r)) with h|h
@@ -75,8 +76,8 @@ theorem lower_D (s r : ℝ) (hl : lo ≤ q) (hh : q ≤ hi)
 
 theorem upper_cost {M β f : ℝ} (hM : 0 < M) (hb : 0 ≤ β)
     (hq : 0 < q) (hl : 0 ≤ lo) (hlq : lo ≤ q) (hh : q ≤ hi)
-    (ht : 0 < t) (hm : q ≤ m) (hv : m ≤ v) (hw : x*q ≤ f)
-    (hL : exp (t*v*L) ≤ 1+t*v) (hle : L ≤ 1) :
+    (ht : 0 < t) (hm : q ≤ m) (hv : m ≤ v) (hw : x * q ≤ f)
+    (hL : exp (t * v * L) ≤ 1 + t * v) (hle : L ≤ 1) :
     4*x*q/M + t*q * (1 - averageResolvent (t*m)) + β * ratio q ^ 2 * (q*(m-q)) ≤
       4*f/M + t*hi*(1-L) + β * ratio lo ^ 2 * (hi*(v-lo)) := by
   have hp := resolvent_lower ht (hq.le.trans hm) (hq.trans_le (hm.trans hv)) hv hL

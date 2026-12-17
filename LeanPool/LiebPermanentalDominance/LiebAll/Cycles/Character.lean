@@ -58,8 +58,8 @@ to that cycle count. -/
 theorem charCoeff_le_roundedTerm (p : Nat.Partition n) (hl : l ≤ n) (hk : 2 * k ≤ l)
     {M R V C : ℝ} (hM : 0 < M) (hR : 0 ≤ R) (hV : 0 ≤ V)
     (hC : Tableau.supportMass p hl ≤ C)
-    {c u v : ℕ} (hc : (8 / M^2) ^ k * (V * R) ≤ c) (hv : 0 < v)
-    (hcost : C * (M ^ 2/8) ^ l / l.factorial ≤ u / (v : ℝ)) :
+    {c u v : ℕ} (hc : (8 / M ^ 2) ^ k * (V * R) ≤ c) (hv : 0 < v)
+    (hcost : C * (M ^ 2 / 8) ^ l / l.factorial ≤ u / (v : ℝ)) :
     V * charCoeff p hl k M R ≤ roundedTerm l k c u v := by
   rw [charCoeff, ← mul_assoc, ← mul_assoc, ← mul_assoc]
   exact mass_le_roundedTerm l k (charNorm p hl) hk hM (mul_nonneg hV hR)

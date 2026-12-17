@@ -22,13 +22,13 @@ namespace LiebAll.Cycles.Bands.Cell
   (List.range count).all fun i => d.covers t (lo+i)
 
 theorem window_sound {d : Cell} {t : Targets} {lo count l : ℕ}
-    (ht : d.window t lo count = true) (hl : lo ≤ l) (hu : l < lo+count) :
+    (ht : d.window t lo count = true) (hl : lo ≤ l) (hu : l < lo + count) :
     d.covers t l = true := by
   have h := List.all_eq_true.mp ht (l-lo) (List.mem_range.mpr (by omega))
   simpa only [Nat.add_sub_of_le hl] using h
 
 private theorem scan_of_covers {d : Cell} {t : Targets} {j : ℕ}
-    (ht : ∀ l, 21 ≤ l → l ≤ j+20 → d.covers t l = true) :
+    (ht : ∀ l, 21 ≤ l → l ≤ j + 20 → d.covers t l = true) :
     d.scan t j = true := by
   induction j with
   | zero => rfl
@@ -37,7 +37,7 @@ private theorem scan_of_covers {d : Cell} {t : Targets} {j : ℕ}
       ⟨ih (fun l hl hu => ht l hl (by omega)),ht (j+21) (by omega) (by omega)⟩
 
 theorem check_of_covers {d : Cell} {t : Targets}
-    (hz : d.Z*d.hi < scale*2^30) (hh : 20 ≤ d.hi)
+    (hz : d.Z * d.hi < scale * 2 ^ 30) (hh : 20 ≤ d.hi)
     (ht : ∀ l, 21 ≤ l → l ≤ d.hi → d.covers t l = true) :
     d.check t = true := by
   apply Bool.and_eq_true_iff.mpr

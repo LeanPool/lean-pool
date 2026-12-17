@@ -27,7 +27,8 @@ theorem formPerm_join (i a : Fin n) (xs ys : List (Fin n)) (ha : a ∉ i :: xs) 
     swap a i * ((i :: xs).formPerm * (a :: ys).formPerm) =
       (i :: (xs ++ a :: ys)).formPerm := by
   induction xs generalizing i with
-  | nil => rw [List.nil_append, List.formPerm_singleton, one_mul, swap_comm, List.formPerm_cons_cons]
+  | nil => rw [List.nil_append, List.formPerm_singleton, one_mul, swap_comm,
+      List.formPerm_cons_cons]
   | cons b xs ih =>
     have hab : a ≠ b := fun e => ha (e.symm ▸ by simp)
     have hai : a ≠ i := fun e => ha (e.symm ▸ by simp)

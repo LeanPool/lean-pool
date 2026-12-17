@@ -18,12 +18,13 @@ open scoped ComplexOrder
 
 variable {n : ℕ} {κ : Type} [Fintype κ] [DecidableEq κ] {t m v θ : ℝ}
 
-theorem Model.cost_estimate {D : Matrix (Fin (n+1)) (Fin (n+1)) ℂ}
-    {V : Matrix (Fin (n+1)) κ ℂ}
-    (h : Model (1-t) (scaled t V) D)
+omit [DecidableEq κ] in
+theorem Model.cost_estimate {D : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ}
+    {V : Matrix (Fin (n + 1)) κ ℂ}
+    (h : Model (1 - t) (scaled t V) D)
     (ht : 0 < t) (hu : t < 1) (hv : ∀ i, V i ⬝ᵥ star (V i) = 1)
-    (hg : Radial (test t m v)) (u : Fin (n+1) → ℂ)
-    (hθ : 0 ≤ θ) (hs : θ ≤ t*(1-t)) :
+    (hg : Radial (test t m v)) (u : Fin (n + 1) → ℂ)
+    (hθ : 0 ≤ θ) (hs : θ ≤ t * (1 - t)) :
     Integrable (fun z => correction (1-t) (scaled t V *ᵥ z) u) (stdComplexGaussian κ) ∧
     t*θ * (∑ j, ‖u j‖^2 * ((m+v)*(delMat j D).permanent.re - v*D.permanent.re)) ≤
       t^2 * (∫ z, correction (1-t) (scaled t V *ᵥ z) u ∂stdComplexGaussian κ) := by
@@ -47,18 +48,18 @@ theorem Model.cost_estimate {D : Matrix (Fin (n+1)) (Fin (n+1)) ℂ}
   exact div_nonneg (weight_nonneg hc _) (sq_nonneg _)
 
 theorem scaled_row {P B K a : ℝ} (hp : 0 < P) (ht : 0 < t)
-    (h : t * θ * K ≤ (1-2*(t*a)) * (P-B) + (t*a)^2 * (P-(1-t)*B)) :
+    (h : t * θ * K ≤ (1 - 2 * (t * a)) * (P - B) + (t * a) ^ 2 * (P - (1 - t) * B)) :
     θ * (K/P) + (2*a*(1-B/P) - a^2*t*(t+(1-t)*(1-B/P))) ≤ (1-B/P)/t := by
   apply le_of_mul_le_mul_left _ (mul_pos ht hp)
   field_simp
   linarith
 
-@[expose] noncomputable def deficit (A : Matrix (Fin (n+1)) (Fin (n+1)) ℂ)
-    (t : ℝ) (i : Fin (n+1)) := 1 - pathDelRatio A i t
+@[expose] noncomputable def deficit (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)
+    (t : ℝ) (i : Fin (n + 1)) := 1 - pathDelRatio A i t
 
-theorem row {A : Matrix (Fin (n+2)) (Fin (n+2)) ℂ} (ha : A.PosSemidef)
+theorem row {A : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ} (ha : A.PosSemidef)
     (hd : ∀ i, A i i = 1) (ht : 0 < t) (hu : t < 1) (hg : Radial (test t m v))
-    (hθ : 0 ≤ θ) (hs : θ ≤ t*(1-t)) (i : Fin (n+2)) (a : ℝ) :
+    (hθ : 0 ≤ θ) (hs : θ ≤ t * (1 - t)) (i : Fin (n + 2)) (a : ℝ) :
     θ * (∑ j, ‖offCol A i j‖^2 *
       ((m+v)*pathDelRatio₂ A i j t - v * pathDelRatio A i t)) +
     (2*a*deficit A t i - a^2*t*(t+(1-t)*deficit A t i)) ≤ deficit A t i / t := by

@@ -45,7 +45,8 @@ theorem Sound.joins (hv : Sound p z H t v) (h : ((i :: xs) ++ cs.flatten).Nodup)
     rw [List.length_append]
     omega
   rw [heq]
-  exact (hv i (xs ++ cs[j]) _ d hn (hb.erase _) (by rwa [List.length_append, add_assoc xs.length, hj])
+  exact (hv i (xs ++ cs[j]) _ d hn (hb.erase _) (by rwa [List.length_append, add_assoc xs.length,
+    hj])
     (by rwa [List.length_append, add_assoc xs.length, hj])).1
 
 theorem Sound.remark (hv : Sound p z H t v) (h : cs.flatten.Nodup) (hb : Blocks cs)

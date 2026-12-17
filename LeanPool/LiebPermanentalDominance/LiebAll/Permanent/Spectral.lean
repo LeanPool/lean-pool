@@ -47,7 +47,7 @@ theorem row_spectral (V : Mat n) (hX : X.IsHermitian) (i : Fin n) :
   rw [mul_diagonal, conjTranspose_apply, mul_right_comm, Complex.star_def,
     Complex.mul_conj, Complex.normSq_eq_norm_sq, ← Complex.ofReal_mul, Complex.ofReal_re]
 
-theorem eigen_mono (hX : X.IsHermitian) (hY : Y.IsHermitian) (h : (Y-X).PosSemidef)
+theorem eigen_mono (hX : X.IsHermitian) (hY : Y.IsHermitian) (h : (Y - X).PosSemidef)
     (i : Fin n) : hX.eigenvalues i ≤ hY.eigenvalues i := by
   let k := (Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin n)))).symm i
   obtain ⟨S,hdim,hs⟩ := exists_submodule_eigenvalues₀_le_reQuadForm hX k
@@ -62,7 +62,7 @@ theorem eigen_mono (hX : X.IsHermitian) (hY : Y.IsHermitian) (h : (Y-X).PosSemid
 @[expose] noncomputable def logVolume (hX : X.IsHermitian) :=
   ∑ j, Real.log (1 + hX.eigenvalues j)
 
-theorem logVolume_le (hX : X.PosSemidef) (hY : Y.PosSemidef) (h : (Y-X).PosSemidef) :
+theorem logVolume_le (hX : X.PosSemidef) (hY : Y.PosSemidef) (h : (Y - X).PosSemidef) :
     logVolume hX.isHermitian ≤ logVolume hY.isHermitian := by
   refine sum_le_sum fun j _ => Real.log_le_log ?_
     (add_le_add_right (eigen_mono _ _ h j) _)

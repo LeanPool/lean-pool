@@ -65,7 +65,8 @@ theorem filter_slots (hζ : IsPrimitiveRoot ζ N) (hodd : Odd N)
     omega
   refine Eq.trans ?_ ((filter_all hζ hodd y hy (visits r) (visits s) hr hs).trans ?_)
   · refine sum_congr rfl fun f _ => ?_
-    rw [prod_mul_distrib, prod_mul_distrib, ← prod_visits r (fun i => endpoint (y i) (ζ ^ (f i).val)),
+    rw [prod_mul_distrib, prod_mul_distrib,
+      ← prod_visits r (fun i => endpoint (y i) (ζ ^ (f i).val)),
       ← prod_visits s (fun i => 2 * (y i : ℂ) * ζ ^ (f i).val),
       Fintype.prod_sum_type, Fintype.prod_sigma, mul_assoc]
     rfl

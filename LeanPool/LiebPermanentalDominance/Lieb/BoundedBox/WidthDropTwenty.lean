@@ -17,7 +17,8 @@ import Mathlib.Algebra.MvPolynomial.Funext
 
 This file proves three pieces of the bounded-box programme in `paper/paper.tex`:
 
-* **two-row dominance** (James–Liebeck 1987; the explicit sum of squares in `paper/paper.tex`): `I_λ(A) ≤ per(A)` for every partition `λ` with at most two rows and
+* **two-row dominance** (James–Liebeck 1987). The explicit sum of squares in
+  `paper/paper.tex` proves `I_λ(A) ≤ per(A)` for every partition `λ` with at most two rows and
   every positive semidefinite `A`;
 * the **horizontal Pieri rule** in `ℂ[S_{t+p}]`: `Tr_{V^ν}(e_β e_p) = f^β` if `ν / β` is a
   horizontal strip and `0` otherwise;
@@ -409,7 +410,8 @@ theorem trace_centralProj_mul_mul_permTensorMat (l : Nat.Partition n)
   have hclass : ∀ τ ρ : Perm (Fin n), ψ (ρ * τ * ρ⁻¹) = ψ τ := by
     intro τ ρ
     simp only [hψ, permTensorMat_mul]
-    rw [Matrix.mul_assoc _ (permTensorMat ρ⁻¹), hM ρ⁻¹, ← Matrix.mul_assoc, trace_mul_comm, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+    rw [Matrix.mul_assoc _ (permTensorMat ρ⁻¹), hM ρ⁻¹, ← Matrix.mul_assoc, trace_mul_comm,
+      ← Matrix.mul_assoc, ← Matrix.mul_assoc,
       ← permTensorMat_mul, inv_mul_cancel, permTensorMat_one, Matrix.one_mul]
   set a : Nat.Partition n → ℂ := fun ν =>
     (n.factorial : ℂ)⁻¹ * ∑ τ : Perm (Fin n), ψ τ * spechtChar ν τ⁻¹ with ha
@@ -480,7 +482,8 @@ theorem permTensorMat_mul_weightProj (σ : Perm (Fin n)) (w : Fin d → ℕ) :
 theorem trace_centralProj_mul_weightProj (l : Nat.Partition n) {w : Fin d → ℕ}
     (hw : w ∈ fillWeights n d) :
     (centralProj l * weightProj w).trace =
-      spechtChar l 1 * (#{T : ssytBounded (YoungDiagram.ofPartition l) d | T.labelCount = w} : ℂ) := by
+      spechtChar l 1 *
+        (#{T : ssytBounded (YoungDiagram.ofPartition l) d | T.labelCount = w} : ℂ) := by
   rw [trace_centralProj_mul_eq_of_comm l _ (fun σ => permTensorMat_mul_weightProj σ w)]
   congr 1
   have := trace_youngWeightMat l w
@@ -1200,7 +1203,8 @@ theorem blockPerm_eq_lrPerm (σ : Perm (Fin t)) :
 /-- The left block idempotent `e_β`, as a combination of block permutations. -/
 theorem blockLeftAlg_centralIdempotent_eq (β : Nat.Partition t) :
     blockLeftAlg (Nat.le_add_right t p) (centralIdempotent β) = ∑ σ : Perm (Fin t),
-      (spechtChar β 1 / (t.factorial : ℂ) * spechtChar β σ) • single (lrPerm σ (1 : Perm (Fin p))) 1 := by
+      (spechtChar β 1 / (t.factorial : ℂ) * spechtChar β σ) •
+        single (lrPerm σ (1 : Perm (Fin p))) 1 := by
   rw [blockLeftAlg_centralIdempotent]
   simp_rw [blockPerm_eq_lrPerm]
 

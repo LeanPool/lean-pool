@@ -67,7 +67,7 @@ theorem hookLength_area (μ : YoungDiagram) :
   linarith only [he]
 
 theorem rowArea_le (μ : YoungDiagram) (hn : μ.card = n) (he : μ.colLen 0 = h)
-    (hrow : ∀ i < h, h ≤ μ.rowLen i) (hw : (μ.rowLen 0:ℝ) ≤ w*h) :
+    (hrow : ∀ i < h, h ≤ μ.rowLen i) (hw : (μ.rowLen 0 : ℝ) ≤ w * h) :
     rowArea μ ≤ (w+1)*h*n - w*(h:ℝ)^3 := by
   have hsum : ∑ i ∈ range h, (μ.rowLen i:ℝ) = (n:ℝ) := by
     rw [← Nat.cast_sum, ← YoungAux.card_eq_sum_rowLen μ he.le, hn]

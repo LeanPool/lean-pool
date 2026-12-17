@@ -65,7 +65,7 @@ theorem Δ_quad (u : ℝ) : Δ 1 u ≤ 2/5*u^2 := by
   · linarith [sq_nonneg (u*x-5/8)]
   · nlinarith [show 2 ≤ u*x by linarith]
 
-theorem small_shift (hx : 0 ≤ x) (hu : x ≤ 6/1000) : Holds x 1 := by
+theorem small_shift (hx : 0 ≤ x) (hu : x ≤ 6 / 1000) : Holds x 1 := by
   have hψ := ψ_quad (show 0 ≤ a*x from mul_nonneg (by norm_num [a]) hx)
   have hΔ := Δ_quad (a*x)
   have hp := ψ_nonneg (L 1) (p*x)

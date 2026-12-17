@@ -6,6 +6,7 @@ Authors: Dmitriy Kunisky
 module
 
 public import LeanPool.LiebPermanentalDominance.Lieb.BoundedBox.WidthDropTwentyFinal
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
@@ -218,7 +219,8 @@ theorem xlx_mul {c q : ℝ} (hc : 0 < c) (hq : 0 < q) :
 theorem log_key :
     (1269 : ℝ) * Real.log 1269 + 2038 * Real.log 2 + 2288 * Real.log 2288 <
       250 * Real.log 250 + 3307 * Real.log 3307 := by
-  have hN : (1269 : ℕ) ^ 1269 * 2 ^ 2038 * 2288 ^ 2288 < 250 ^ 250 * 3307 ^ 3307 := by decide +kernel
+  have hN : (1269 : ℕ) ^ 1269 * 2 ^ 2038 * 2288 ^ 2288 < 250 ^ 250 * 3307 ^ 3307 :=
+    by decide +kernel
   have hR : ((1269 : ℝ) ^ 1269 * 2 ^ 2038 * 2288 ^ 2288) < 250 ^ 250 * 3307 ^ 3307 := by
     exact_mod_cast hN
   have h := Real.log_lt_log (by positivity) hR
@@ -428,7 +430,8 @@ theorem prod_rhoB_self_lt_one {r q : ℕ} (hr : 1 ≤ r) (hq : 2 ≤ q)
   have c4 : Real.log (2 * q + r - 1) + 1 ≤ xlx (2 * q + r) - xlx (2 * q + r - 1) := by
     have h := log_add_one_le_xlx_succ_sub (show (0 : ℝ) < 2 * q + r - 1 by linarith)
     rwa [show (2 : ℝ) * q + r - 1 + 1 = 2 * q + r by ring] at h
-  have lkey : Real.log q + Real.log (3 * q + r) ≤ Real.log (2 * q - 1) + Real.log (2 * q + r - 1) := by
+  have lkey : Real.log q + Real.log (3 * q + r) ≤ Real.log (2 * q - 1) + Real.log (2 * q +
+    r - 1) := by
     rw [← Real.log_mul (by positivity) (by positivity),
       ← Real.log_mul (by nlinarith) (by nlinarith)]
     exact Real.log_le_log (by positivity) (by nlinarith)
@@ -502,13 +505,15 @@ section Matchings
 variable {ι : Type*} {q D : ℕ}
 
 /-- A partial injection `ι ⇀ Fin q`, encoding a matching of left slots with right slots. -/
-@[expose] def IsPInj (M : ι → Option (Fin q)) : Prop := ∀ l l' j, M l = some j → M l' = some j → l = l'
+@[expose] def IsPInj (M : ι → Option (Fin q)) : Prop := ∀ l l' j, M l = some j → M l' = some j →
+    l = l'
 
 instance [Fintype ι] [DecidableEq ι] (M : ι → Option (Fin q)) : Decidable (IsPInj M) := by
   unfold IsPInj; infer_instance
 
 /-- The matched left slots. -/
-@[expose] def msupp [Fintype ι] (M : ι → Option (Fin q)) : Finset ι := univ.filter fun l => (M l).isSome
+@[expose] def msupp [Fintype ι] (M : ι → Option (Fin q)) : Finset ι :=
+    univ.filter fun l => (M l).isSome
 
 theorem mem_msupp [Fintype ι] {M : ι → Option (Fin q)} {l : ι} :
     l ∈ msupp M ↔ (M l).isSome := by
@@ -519,12 +524,14 @@ theorem mem_msupp [Fintype ι] {M : ι → Option (Fin q)} {l : ι} :
   fun l => (M l).elim (f l) g
 
 /-- The right index after the swaps of the matching `M`. -/
-@[expose] noncomputable def mRight [Fintype ι] (M : ι → Option (Fin q)) (f : ι → Fin D) (g : Fin q → Fin D) :
+@[expose] noncomputable def mRight [Fintype ι] (M : ι → Option (Fin q)) (f : ι →
+    Fin D) (g : Fin q → Fin D) :
     Fin q → Fin D :=
   fun j => if h : ∃ l, M l = some j then f h.choose else g j
 
 /-- The matching value `⟨x ⊗ w, π_M (x ⊗ w)⟩`. -/
-@[expose] noncomputable def mVal [Fintype ι] [DecidableEq ι] (x : (ι → Fin D) → ℂ) (w : (Fin q → Fin D) → ℂ) (M : ι → Option (Fin q)) :
+@[expose] noncomputable def mVal [Fintype ι] [DecidableEq ι] (x : (ι → Fin D) → ℂ) (w : (Fin q →
+    Fin D) → ℂ) (M : ι → Option (Fin q)) :
     ℂ :=
   ∑ f, ∑ g, star (x f) * star (w g) * (x (mLeft M f g) * w (mRight M f g))
 
@@ -548,7 +555,8 @@ theorem mRight_of_not [Fintype ι] {M : ι → Option (Fin q)} {j : Fin q} (h : 
   simp only [mRight, dite_eq_right_of_eq_false (eq_false he)]
 
 /-- The weighted matching sum `Φ_z(x) = ∑_M (z + |M|)^{\overline{q - |M|}} ⟨x ⊗ w, π_M (x ⊗ w)⟩`. -/
-@[expose] noncomputable def mPhi [Fintype ι] [DecidableEq ι] (x : (ι → Fin D) → ℂ) (w : (Fin q → Fin D) → ℂ) (z : ℂ) : ℂ :=
+@[expose] noncomputable def mPhi [Fintype ι] [DecidableEq ι] (x : (ι → Fin D) → ℂ) (w : (Fin q →
+    Fin D) → ℂ) (z : ℂ) : ℂ :=
   ∑ M ∈ univ.filter (fun M : ι → Option (Fin q) => IsPInj M),
     (∏ i ∈ Ico (msupp M).card q, (z + i)) * mVal x w M
 
@@ -559,7 +567,8 @@ section MatchingLink
 variable {N q D : ℕ}
 
 /-- The matching of `matchPerm K h`. -/
-@[expose] noncomputable def mOf (K : Finset (Fin N)) (h : Fin K.card ↪ Fin q) : Fin N → Option (Fin q) :=
+@[expose] noncomputable def mOf (K : Finset (Fin N)) (h : Fin K.card ↪ Fin q) : Fin N →
+    Option (Fin q) :=
   fun l => if hl : l ∈ K then some (h ((K.orderIsoOfFin rfl).symm ⟨l, hl⟩)) else none
 
 theorem mOf_apply_emb (K : Finset (Fin N)) (h : Fin K.card ↪ Fin q) (i : Fin K.card) :
@@ -649,7 +658,8 @@ theorem comp_matchPerm_natAdd (K : Finset (Fin N)) (h : Fin K.card ↪ Fin q)
       (Fin.natAdd N (h i))).prod from rfl, hs.1 j (fun i hi => hj ⟨i, hi⟩)]
 
 /-- The product tensor `x ⊗ w` on `Fin (N + q)`. -/
-@[expose] def prodT (x : (Fin N → Fin D) → ℂ) (w : (Fin q → Fin D) → ℂ) : (Fin (N + q) → Fin D) → ℂ :=
+@[expose] def prodT (x : (Fin N → Fin D) → ℂ) (w : (Fin q → Fin D) → ℂ) : (Fin (N + q) → Fin D) →
+    ℂ :=
   fun F => x (F ∘ Fin.castAdd q) * w (F ∘ Fin.natAdd N)
 
 theorem sum_append_eq {M : Type*} [AddCommMonoid M] (G : (Fin (N + q) → Fin D) → M) :
@@ -744,7 +754,8 @@ theorem sum_matchingSum_eq (x : (Fin N → Fin D) → ℂ) (w : (Fin q → Fin D
         exact hl.symm
 
 /-- A tensor of the right block is symmetric. -/
-@[expose] def IsSymT (w : (Fin q → Fin D) → ℂ) : Prop := ∀ (τ : Perm (Fin q)) (g : Fin q → Fin D), w (g ∘ τ) = w g
+@[expose] def IsSymT (w : (Fin q → Fin D) → ℂ) : Prop := ∀ (τ : Perm (Fin q)) (g : Fin q →
+    Fin D), w (g ∘ τ) = w g
 
 theorem permTensorMat_lrPerm_one_mulVec_prodT (x : (Fin N → Fin D) → ℂ) (w : (Fin q → Fin D) → ℂ)
     (hw : IsSymT w) (τ : Perm (Fin q)) :
@@ -763,7 +774,8 @@ theorem tensorAction_symIdemRight_mulVec_prodT (x : (Fin N → Fin D) → ℂ)
     tensorAction (symIdemRight N q) *ᵥ prodT x w = prodT x w := by
   rw [symIdemRight_eq, map_smul, map_sum, Matrix.smul_mulVec, Matrix.sum_mulVec]
   simp_rw [tensorAction_single, one_smul, permTensorMat_lrPerm_one_mulVec_prodT x w hw]
-  rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, ← Nat.cast_smul_eq_nsmul ℂ,
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
+    ← Nat.cast_smul_eq_nsmul ℂ,
     smul_smul, inv_mul_cancel₀ (by exact_mod_cast (Nat.factorial_ne_zero q)), one_smul]
 
 theorem tensorAction_symIdemRight_conjTranspose :
@@ -907,7 +919,8 @@ theorem eigenW_eq_zero_of_not_le (x : (Fin N → Fin D) → ℂ) (w : (Fin q →
     (h : ¬ YoungDiagram.ofPartition μ ≤ YoungDiagram.ofPartition ν) : eigenW x w μ ν = 0 := by
   have h2 := (jmPartial_mul_centralIdempotent (p := q) μ 0 q le_rfl ν).2
   rw [blockLeftAlg_refl] at h2
-  have hz : blockLeftAlg (Nat.le_add_right N q) (centralIdempotent μ) * centralIdempotent ν = 0 := by
+  have hz : blockLeftAlg (Nat.le_add_right N q) (centralIdempotent μ) * centralIdempotent ν =
+    0 := by
     by_contra hne; exact h (h2 hne)
   simp [eigenW, hz]
 
@@ -1055,7 +1068,7 @@ theorem sum_epsLC_mul_epsLC {m : ℕ} (e e' : Fin (m + 1)) :
       · rw [difNeg h2, mul_zero]
     · rw [difNeg h1, zero_mul]
 
-theorem sum_fin_succ_fun {n : ℕ} {X : Type*} [Fintype X] [DecidableEq X] {M : Type*}
+theorem sum_fin_succ_fun {n : ℕ} {X : Type*} [Fintype X] {M : Type*}
     [AddCommMonoid M] (f : (Fin (n + 1) → X) → M) :
     ∑ G, f G = ∑ c : X, ∑ H : Fin n → X, f (Fin.cons c H) := by
   rw [← Fintype.sum_prod_type']
@@ -1078,7 +1091,8 @@ theorem eps2_swap {n : ℕ} (a b : Fin (n + 2)) (H : Fin n → Fin (n + 2)) :
       · simp
       · have h1 : (swap (0 : Fin (n + 2)) 1) j.succ.succ = j.succ.succ :=
           swap_apply_of_ne_of_ne (Fin.succ_ne_zero _) (by
-            intro h; exact Fin.succ_ne_zero j (Fin.succ_injective _ (h.trans Fin.succ_zero_eq_one.symm)))
+            intro h; exact Fin.succ_ne_zero j (Fin.succ_injective _
+              (h.trans Fin.succ_zero_eq_one.symm)))
         simp [h1]
   rw [h, sgnC_comp_perm, Perm.sign_swap (show (0 : Fin (n + 2)) ≠ 1 from by simp)]
   simp
@@ -1094,7 +1108,8 @@ theorem bijective_cons_cons_iff {n : ℕ} (a b : Fin (n + 2)) (H : Fin n → Fin
   · rintro ⟨h1, h2, h3, h4⟩
     refine ⟨?_, h3, h4⟩
     rintro ⟨i, hi⟩
-    refine Fin.cases (fun hi => h1 (by simpa using hi.symm)) (fun j hj => h2 ⟨j, by simpa using hj⟩) i hi
+    refine Fin.cases (fun hi => h1 (by simpa using hi.symm)) (fun j hj => h2 ⟨j,
+      by simpa using hj⟩) i hi
 
 theorem sum_eps2_sq {n : ℕ} (a b : Fin (n + 2)) :
     ∑ H : Fin n → Fin (n + 2), eps2 a b H * eps2 a b H =
@@ -1271,8 +1286,10 @@ theorem mVal_eq_zero_of_antisymm (x : (ι → Fin D) → ℂ) (w : (Fin q → Fi
       · rw [swap_apply_of_ne_of_ne hj1 hj2]
         by_cases hex : ∃ l, M l = some j
         · obtain ⟨l, hl⟩ := hex
-          have h1 : l ≠ x₁ := fun h => hj1 (by rw [h, h₁] at hl; exact (Option.some_injective _ hl).symm)
-          have h2 : l ≠ x₂ := fun h => hj2 (by rw [h, h₂] at hl; exact (Option.some_injective _ hl).symm)
+          have h1 : l ≠ x₁ := fun h => hj1 (by rw [h, h₁] at hl; exact
+            (Option.some_injective _ hl).symm)
+          have h2 : l ≠ x₂ := fun h => hj2 (by rw [h, h₂] at hl; exact
+            (Option.some_injective _ hl).symm)
           rw [mRight_of_some hM hl, mRight_of_some hM hl]
           simp [swap_apply_of_ne_of_ne h1 h2]
         · have hn : ∀ l, M l ≠ some j := fun l h => hex ⟨l, h⟩
@@ -1397,7 +1414,8 @@ theorem schurPoly_xcomp (γ : YoungDiagram) (s : ℕ) (hγ : γ.colLen 0 ≤ d) 
     at hE1
   simp only [YoungAux.rowLen_bot, zero_add] at hE0
   rw [hprodpow] at hE1 hE0
-  have hsplit : ∏ j : Fin d, P ^ (γ.rowLen j + (d - 1 - j)) = P ^ s * ∏ j : Fin d, P ^ (d - 1 - j) := by
+  have hsplit : ∏ j : Fin d, P ^ (γ.rowLen j + (d - 1 - j)) = P ^ s * ∏ j : Fin d,
+    P ^ (d - 1 - j) := by
     rw [← hsum, ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib]
     exact Finset.prod_congr rfl fun j _ => pow_add _ _ _
   rw [hsplit] at hE1
@@ -1463,7 +1481,8 @@ theorem coeff_eq_zero_of_sum_schurPoly {N d : ℕ} (c : Nat.Partition N → ℝ)
       simpa [X] using this
     simp_rw [hs]
     exact h x
-  have hA : ∑ ν ∈ univ.filter (fun ν : Nat.Partition N => (YoungDiagram.ofPartition ν).colLen 0 ≤ d),
+  have hA : ∑ ν ∈ univ.filter (fun ν : Nat.Partition N => (YoungDiagram.ofPartition ν).colLen 0 ≤
+    d),
       C (c ν) * (alternantMatrix (YoungDiagram.ofPartition ν) X).det =
       C c0 * (alternantMatrix G X).det := by
     have := congrArg (· * (vandermondeRev X).det) hP
@@ -1499,13 +1518,15 @@ variable {L : Type*} [Fintype L] [DecidableEq L] {n : ℕ}
 /-- The kernel form `Θ(P) = ∑ a(e) ā(e') bar(w)(g) w(π_M(c, g)) P(e, e', c, g)`. -/
 @[expose] noncomputable def thetaP (a : (L → Fin (n + 2)) → ℂ) (w : (Fin (n + 2) → Fin (n + 2)) → ℂ)
     (M : L → Option (Fin (n + 2)))
-    (P : (L → Fin (n + 2)) → (L → Fin (n + 2)) → (L → Fin (n + 2)) → (Fin (n + 2) → Fin (n + 2)) → ℂ) :
+    (P : (L → Fin (n + 2)) → (L → Fin (n + 2)) → (L → Fin (n + 2)) → (Fin (n + 2) → Fin (n +
+      2)) → ℂ) :
     ℂ :=
   ∑ e', ∑ g, ∑ e, ∑ c, a e * star (a e') * star (w g) * w (mRight M c g) * P e e' c g
 
 theorem thetaP_sum {ι : Type*} (s : Finset ι) (a : (L → Fin (n + 2)) → ℂ)
     (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) (M : L → Option (Fin (n + 2)))
-    (f : ι → (L → Fin (n + 2)) → (L → Fin (n + 2)) → (L → Fin (n + 2)) → (Fin (n + 2) → Fin (n + 2)) → ℂ) :
+    (f : ι → (L → Fin (n + 2)) → (L → Fin (n + 2)) → (L → Fin (n + 2)) → (Fin (n + 2) → Fin (n +
+      2)) → ℂ) :
     thetaP a w M (fun e e' c g => ∑ i ∈ s, f i e e' c g) = ∑ i ∈ s, thetaP a w M (f i) := by
   unfold thetaP
   simp_rw [Finset.mul_sum]
@@ -1515,7 +1536,8 @@ theorem thetaP_sum {ι : Type*} (s : Finset ι) (a : (L → Fin (n + 2)) → ℂ
   rw [Finset.sum_comm]
 
 /-- The image of the matched right slot. -/
-@[expose] def gam (M : L → Option (Fin (n + 2))) (g : Fin (n + 2) → Fin (n + 2)) (l : L) : Fin (n + 2) :=
+@[expose] def gam (M : L → Option (Fin (n + 2))) (g : Fin (n + 2) → Fin (n +
+    2)) (l : L) : Fin (n + 2) :=
   (M l).elim 0 g
 
 omit [Fintype L] [DecidableEq L] in
@@ -1526,7 +1548,8 @@ theorem mLeft_eq_ite (M : L → Option (Fin (n + 2))) (f : L → Fin (n + 2))
   cases M l <;> simp
 
 /-- The kernel of the swaps. -/
-@[expose] noncomputable def kerO (M : L → Option (Fin (n + 2))) (l : L) (e e' c γ : Fin (n + 2)) : ℂ :=
+@[expose] noncomputable def kerO (M : L → Option (Fin (n + 2))) (l : L) (e e' c γ : Fin (n +
+    2)) : ℂ :=
   (if c = e' then 1 else 0) * (if e = (if (M l).isSome then γ else e') then 1 else 0)
 
 theorem mVal_eq_thetaP (a : (L → Fin (n + 2)) → ℂ) (w : (Fin (n + 2) → Fin (n + 2)) → ℂ)
@@ -1553,7 +1576,8 @@ theorem mVal_eq_thetaP (a : (L → Fin (n + 2)) → ℂ) (w : (Fin (n + 2) → F
   · simp
 
 /-- The Hodge dual `ã(F) = ∑_e ā(e) ∏_l ε(e_l, F_l)` on blocks of `n + 1` slots. -/
-@[expose] noncomputable def dualT (a : (L → Fin (n + 2)) → ℂ) : (L × Fin (n + 1) → Fin (n + 2)) → ℂ :=
+@[expose] noncomputable def dualT (a : (L → Fin (n + 2)) → ℂ) : (L × Fin (n + 1) → Fin (n + 2)) →
+    ℂ :=
   fun F => ∑ e, star (a e) * ∏ l, epsLC (e l) (fun x => F (l, x))
 
 /-- The dual matching, using the first slot of each block. -/
@@ -1569,7 +1593,7 @@ theorem star_epsLC {m : ℕ} (e : Fin (m + 1)) (G : Fin m → Fin (m + 1)) :
   unfold epsLC sgnC
   split_ifs <;> simp
 
-theorem sum_blocks {m : ℕ} {X : Type*} [Fintype X] [DecidableEq X] (h : L → (Fin m → X) → ℂ) :
+theorem sum_blocks {m : ℕ} {X : Type*} [Fintype X] (h : L → (Fin m → X) → ℂ) :
     ∑ F : L × Fin m → X, ∏ l, h l (fun x => F (l, x)) = ∏ l, ∑ G : Fin m → X, h l G := by
   rw [Fintype.prod_sum]
   exact Fintype.sum_equiv (Equiv.curry L (Fin m) X) _ _ (fun F => rfl)
@@ -1582,7 +1606,8 @@ theorem isPInj_dualM_restr {M : L → Option (Fin (n + 2))} (hM : IsPInj M) (I :
   by_cases hx : x = 0
   · by_cases hx' : x' = 0
     · subst hx; subst hx'
-      by_cases hl : l ∈ I <;> by_cases hl' : l' ∈ I <;> simp [hl, hl'] at h h'
+      by_cases hl : l ∈ I <;> by_cases hl' : l' ∈ I <;> simp only [hl, hl', ite_true, ite_false,
+        reduceCtorEq] at h h'
       rw [hM l l' j h h']
     · simp [hx'] at h'
   · simp [hx] at h
@@ -1603,7 +1628,8 @@ theorem mLeft_dualM_restr (M : L → Option (Fin (n + 2))) {I : Finset L} (hI : 
   · simp [hl]
 
 /-- The pinned value of the dual matching on the right slots. -/
-@[expose] def cstar (M : L → Option (Fin (n + 2))) (I : Finset L) (F : L × Fin (n + 1) → Fin (n + 2))
+@[expose] def cstar (M : L → Option (Fin (n + 2))) (I : Finset L) (F : L × Fin (n + 1) → Fin (n +
+    2))
     (e' : L → Fin (n + 2)) (g : Fin (n + 2) → Fin (n + 2)) : L → Fin (n + 2) :=
   fun l => if l ∈ I then F (l, 0) else if (M l).isSome then gam M g l else e' l
 
@@ -1704,7 +1730,8 @@ theorem mVal_dual_eq_thetaP (a : (L → Fin (n + 2)) → ℂ) (w : (Fin (n + 2) 
         (if c = cstar M I F e' g then 1 else 0) =
       ∏ l, (fun (l : L) (G : Fin (n + 1) → Fin (n + 2)) =>
         epsLC (e l) G * epsLC (e' l) (if l ∈ I then Function.update G 0 (gam M g l) else G) *
-          (if c l = (if l ∈ I then G 0 else if (M l).isSome then gam M g l else e' l) then 1 else 0))
+          (if c l = (if l ∈ I then G 0 else if (M l).isSome then gam M g l else e' l) then 1
+            else 0))
         l (fun x => F (l, x)) := by
     intro F
     simp only [psiE, Finset.prod_mul_distrib]
@@ -1717,13 +1744,15 @@ theorem mVal_dual_eq_thetaP (a : (L → Fin (n + 2)) → ℂ) (w : (Fin (n + 2) 
   rw [Finset.sum_congr rfl fun F _ => hblock F]
   refine (sum_blocks (L := L) (fun (l : L) (G : Fin (n + 1) → Fin (n + 2)) =>
     epsLC (e l) G * epsLC (e' l) (if l ∈ I then Function.update G 0 (gam M g l) else G) *
-      (if c l = (if l ∈ I then G 0 else if (M l).isSome then gam M g l else e' l) then 1 else 0))).trans
+      (if c l = (if l ∈ I then G 0 else if (M l).isSome then gam M g l else e' l) then 1
+        else 0))).trans
     ?_
   exact Finset.prod_congr rfl fun l _ => (kerD_eq_sum M I l _ _ _ g).symm
 
 theorem thetaP_mul (a : (L → Fin (n + 2)) → ℂ) (w : (Fin (n + 2) → Fin (n + 2)) → ℂ)
     (M : L → Option (Fin (n + 2))) (r : ℂ)
-    (P : (L → Fin (n + 2)) → (L → Fin (n + 2)) → (L → Fin (n + 2)) → (Fin (n + 2) → Fin (n + 2)) → ℂ) :
+    (P : (L → Fin (n + 2)) → (L → Fin (n + 2)) → (L → Fin (n + 2)) → (Fin (n + 2) → Fin (n +
+      2)) → ℂ) :
     thetaP a w M (fun e e' c g => r * P e e' c g) = r * thetaP a w M P := by
   unfold thetaP
   simp_rw [Finset.mul_sum]
@@ -1906,8 +1935,10 @@ theorem blockGood_blockM (M : L → Option (Fin (n + 2))) (χ : L → Fin (n + 1
   simp only [blockM] at h1 h2
   split_ifs at h1 h2 with e1 e2 <;> simp_all
 
+omit [DecidableEq L] in
 theorem card_msupp_blockM (M : L → Option (Fin (n + 2))) (χ : L → Fin (n + 1)) :
     (msupp (blockM M χ)).card = (msupp M).card := by
+  classical
   have key : ∀ l x, (blockM M χ (l, x)).isSome ↔ ((M l).isSome ∧ x = χ l) := by
     intro l x; simp only [blockM]; split_ifs with h <;> simp [h]
   have : msupp (blockM M χ) = (msupp M).image (fun l => (l, χ l)) := by
@@ -2016,7 +2047,8 @@ theorem mPhi_dualT (a : (L → Fin (n + 2)) → ℂ) (w : (Fin (n + 2) → Fin (
       · rfl
 
 /-- The extensions of `M'` on the free slots `A`. -/
-@[expose] def extSet (M' : L → Option (Fin (n + 2))) (A : Finset L) : Finset (L → Option (Fin (n + 2))) :=
+@[expose] def extSet (M' : L → Option (Fin (n + 2))) (A : Finset L) : Finset (L →
+    Option (Fin (n + 2))) :=
   univ.filter fun M => IsPInj M ∧ ∀ l ∉ A, M l = M' l
 
 omit [DecidableEq L] in
@@ -2307,9 +2339,11 @@ theorem mPhi_hodge (a : (L → Fin (n + 2)) → ℂ) (w : (Fin (n + 2) → Fin (
   have hi := card_msupp_le_q hM
   set i := (msupp M).card
   rw [Finset.prod_Ico_eq_prod_range]
-  have hrefl : ∏ k ∈ range (n + 2 - i), (1 - z - (Fintype.card L : ℂ) - (n + 2) + ((i + k : ℕ) : ℂ)) =
+  have hrefl : ∏ k ∈ range (n + 2 - i), (1 - z - (Fintype.card L : ℂ) - (n + 2) + ((i +
+    k : ℕ) : ℂ)) =
       (-1) ^ (n + 2 - i) * ∏ k ∈ range (n + 2 - i), (z + Fintype.card L + k) := by
-    have h1 : ∏ k ∈ range (n + 2 - i), (1 - z - (Fintype.card L : ℂ) - (n + 2) + ((i + k : ℕ) : ℂ)) =
+    have h1 : ∏ k ∈ range (n + 2 - i), (1 - z - (Fintype.card L : ℂ) - (n + 2) + ((i +
+      k : ℕ) : ℂ)) =
         ∏ k ∈ range (n + 2 - i), ((-1) * (z + Fintype.card L + ((n + 2 - i - 1 - k : ℕ) : ℂ))) := by
       refine Finset.prod_congr rfl fun k hk => ?_
       have hk' := Finset.mem_range.1 hk
@@ -2390,11 +2424,13 @@ variable {s n : ℕ}
 @[expose] def eB : Fin s × Fin (n + 1) ≃ Fin (s * (n + 1)) := finProdFinEquiv
 
 /-- The Hodge dual on `Fin (s * (n + 1))`. -/
-@[expose] noncomputable def dualTN (a : (Fin s → Fin (n + 2)) → ℂ) : (Fin (s * (n + 1)) → Fin (n + 2)) → ℂ :=
+@[expose] noncomputable def dualTN (a : (Fin s → Fin (n + 2)) → ℂ) : (Fin (s * (n + 1)) →
+    Fin (n + 2)) → ℂ :=
   fun F => dualT a (F ∘ eB)
 
 /-- The Hodge matrix `Ψ(F, b) = ∏_l ε(b_l, F_l)`. -/
-@[expose] noncomputable def PsiM : Matrix (Fin (s * (n + 1)) → Fin (n + 2)) (Fin s → Fin (n + 2)) ℂ :=
+@[expose] noncomputable def PsiM : Matrix (Fin (s * (n + 1)) → Fin (n + 2)) (Fin s → Fin (n +
+    2)) ℂ :=
   fun F b => ∏ l, epsLC (b l) (fun x => F (eB (l, x)))
 
 theorem dualTN_eq_mulVec (a : (Fin s → Fin (n + 2)) → ℂ) :
@@ -2403,7 +2439,7 @@ theorem dualTN_eq_mulVec (a : (Fin s → Fin (n + 2)) → ℂ) :
   simp only [dualTN, dualT, Matrix.mulVec, dotProduct, PsiM, Function.comp_apply]
   exact Finset.sum_congr rfl fun b _ => mul_comm _ _
 
-theorem sum_comp_eB {M : Type*} [AddCommMonoid M] {X : Type*} [Fintype X] [DecidableEq X]
+theorem sum_comp_eB {M : Type*} [AddCommMonoid M] {X : Type*} [Fintype X]
     (h : (Fin s × Fin (n + 1) → X) → M) :
     ∑ F : Fin (s * (n + 1)) → X, h (F ∘ eB) = ∑ F' : Fin s × Fin (n + 1) → X, h F' :=
   Fintype.sum_equiv (Equiv.arrowCongr eB.symm (Equiv.refl X)) _ _ (fun F => by
@@ -2416,7 +2452,8 @@ theorem star_PsiM (F : Fin (s * (n + 1)) → Fin (n + 2)) (b : Fin s → Fin (n 
 /-- `Ψ^* Ψ = (n+1)!^s`. -/
 theorem PsiM_conjTranspose_mul_self :
     (PsiM (s := s) (n := n))ᴴ * PsiM =
-      (((n + 1).factorial : ℂ) ^ s) • (1 : Matrix (Fin s → Fin (n + 2)) (Fin s → Fin (n + 2)) ℂ) := by
+      (((n + 1).factorial : ℂ) ^ s) • (1 : Matrix (Fin s → Fin (n + 2)) (Fin s → Fin (n +
+        2)) ℂ) := by
   ext b b'
   rw [Matrix.mul_apply, Matrix.smul_apply, Matrix.one_apply]
   simp only [Matrix.conjTranspose_apply, star_PsiM]
@@ -2529,7 +2566,7 @@ theorem permTensorMat_mul_apply' {N D : ℕ} {κ : Type*} (π : Perm (Fin N))
   rw [Matrix.mul_apply]
   simp [permTensorMat_apply]
 
-theorem mul_permTensorMat_apply' {N D : ℕ} {κ : Type*} [Fintype κ] (π : Perm (Fin N))
+theorem mul_permTensorMat_apply' {N D : ℕ} {κ : Type*} (π : Perm (Fin N))
     (A : Matrix κ (Fin N → Fin D) ℂ) (F : κ) (b : Fin N → Fin D) :
     (A * permTensorMat (d := D) π) F b = A F (b ∘ ⇑π⁻¹) := by
   rw [Matrix.mul_apply]
@@ -2770,7 +2807,8 @@ theorem centralProj_mulVec_dualTN (γ : Nat.Partition s) (μ : Nat.Partition (s 
     ring
   -- vanishing of the `μ`-trace
   have ht : LinearMap.trace ℂ (spechtSpace μ) (spechtAct μ y) = 0 := by
-    set t := fun ν : Nat.Partition (s * (n + 1)) => LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν y)
+    set t := fun ν : Nat.Partition (s * (n + 1)) => LinearMap.trace ℂ (spechtSpace ν)
+      (spechtAct ν y)
     have hγc : (YoungDiagram.ofPartition γ).card = s := YoungDiagram.card_ofPartition γ
     have hf : spechtChar γ 1 = ((Module.finrank ℂ (spechtSpace γ) : ℕ) : ℂ) :=
       spechtChar_one_eq_natCast γ
@@ -2784,14 +2822,16 @@ theorem centralProj_mulVec_dualTN (γ : Nat.Partition s) (μ : Nat.Partition (s 
       rw [this, hf, schurPoly_xcomp _ s hγrows hγc]
       simp only [c]
       push_cast; ring
-    have hre := coeff_eq_zero_of_sum_schurPoly (fun ν => (t ν).re) _ (compDiag_colLen_le _ s (n + 2))
+    have hre := coeff_eq_zero_of_sum_schurPoly (fun ν => (t ν).re) _ (compDiag_colLen_le _ s (n +
+      2))
       ((((n + 1).factorial : ℝ) ^ s) * (Module.finrank ℂ (spechtSpace γ) : ℝ)) (fun x => by
         have := congrArg Complex.re (hreal x)
         rw [Complex.ofReal_re, Complex.re_sum] at this
         simp only [Complex.re_ofReal_mul] at this
         rw [← this]
         exact Finset.sum_congr rfl fun ν _ => mul_comm _ _) μ hrows hμ
-    have him := coeff_eq_zero_of_sum_schurPoly (fun ν => (t ν).im) _ (compDiag_colLen_le _ s (n + 2))
+    have him := coeff_eq_zero_of_sum_schurPoly (fun ν => (t ν).im) _ (compDiag_colLen_le _ s (n +
+      2))
       0 (fun x => by
         have := congrArg Complex.im (hreal x)
         rw [Complex.ofReal_im, Complex.im_sum] at this
@@ -2803,8 +2843,10 @@ theorem centralProj_mulVec_dualTN (γ : Nat.Partition s) (μ : Nat.Partition (s 
   have hK : Zμ * PsiM (s := s) (n := n) * Zγ = 0 := by
     have hZμH : Zμᴴ = Zμ := centralProj_isHermitian μ
     have hZγH : Zγᴴ = Zγ := centralProj_isHermitian γ
-    have hZμ2 : Zμ * Zμ = Zμ := by simp only [Zμ, centralProj, ← map_mul, centralIdempotent_mul_self]
-    have hZγ2 : Zγ * Zγ = Zγ := by simp only [Zγ, centralProj, ← map_mul, centralIdempotent_mul_self]
+    have hZμ2 : Zμ * Zμ = Zμ := by simp only [Zμ, centralProj, ← map_mul,
+      centralIdempotent_mul_self]
+    have hZγ2 : Zγ * Zγ = Zγ := by simp only [Zγ, centralProj, ← map_mul,
+      centralIdempotent_mul_self]
     rw [← Matrix.trace_conjTranspose_mul_self_eq_zero_iff, Matrix.trace_mul_comm]
     have h1 : Zμ * PsiM (s := s) (n := n) * Zγ * (Zμ * PsiM (s := s) (n := n) * Zγ)ᴴ =
         Zμ * ((PsiM (s := s) (n := n) * Zγ * PsiMᴴ) * Zμ) := by
@@ -2932,7 +2974,8 @@ theorem descFactorial_cast (q : ℕ) : ∀ i, i ≤ q →
     ((q.descFactorial i : ℕ) : ℝ) = ∏ k ∈ range i, ((q : ℝ) - k)
   | 0, _ => by simp
   | i + 1, h => by
-    rw [Nat.descFactorial_succ, Nat.cast_mul, Nat.cast_sub (by omega), descFactorial_cast q i (by omega),
+    rw [Nat.descFactorial_succ, Nat.cast_mul, Nat.cast_sub (by omega),
+      descFactorial_cast q i (by omega),
       Finset.prod_range_succ]
     ring
 
@@ -2941,7 +2984,8 @@ theorem prod_ratio_le (r q b : ℕ) (hr : 1 ≤ r) (hq : 1 ≤ q) (S : Finset (�
     (y : ℕ × ℕ → ℕ) (hd1 : ∀ x ∈ S, 1 ≤ d x) (hdy : ∀ x ∈ S, d x ≤ (q : ℝ) - 1 + y x)
     (hyb : ∀ x ∈ S, y x < b) (hyinj : Set.InjOn y S) :
     ∏ x ∈ S, d x / ((r : ℝ) + q + d x) ≤
-      ∏ k ∈ range S.card, ((q : ℝ) - 1 + (b - 1 - k : ℕ)) / ((r : ℝ) + q + ((q : ℝ) - 1 + (b - 1 - k : ℕ))) := by
+      ∏ k ∈ range S.card, ((q : ℝ) - 1 + (b - 1 - k : ℕ)) / ((r : ℝ) + q + ((q : ℝ) - 1 +
+        (b - 1 - k : ℕ))) := by
   have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
   set φ : ℝ → ℝ := fun t => t / ((r : ℝ) + q + t)
   have hφmono : ∀ t u : ℝ, 0 ≤ t → t ≤ u → φ t ≤ φ u := by
@@ -3060,7 +3104,8 @@ theorem strip_ineq (r q b s : ℕ) (hr : 1 ≤ r) (hrq : r + 1 ≤ q) (hb : b �
     have hx0' : x' ∈ S := (Finset.mem_filter.1 hx').1
     exact hh.2 x hx0 x' hx0' hcol
   have hib : i ≤ b := by
-    have := Finset.card_le_card_of_injOn y (t := range b) (fun x hx => Finset.mem_range.2 (hyb x hx))
+    have := Finset.card_le_card_of_injOn y (t := range b) (fun x hx => Finset.mem_range.2
+      (hyb x hx))
       hyinj
     simpa using this
   -- split the products
@@ -3076,7 +3121,8 @@ theorem strip_ineq (r q b s : ℕ) (hr : 1 ≤ r) (hrq : r + 1 ≤ q) (hb : b �
   have hB0 : ∏ k ∈ range m, (1 - (s : ℝ) + ((((0 : ℕ), s + k).2 : ℝ) - (((0 : ℕ), s + k).1 : ℝ))) =
       ∏ k ∈ range m, ((k : ℝ) + 1) :=
     Finset.prod_congr rfl fun k _ => by push_cast; ring
-  have hA0 : ∏ k ∈ range m, ((r : ℝ) + s + q - 1 - ((((0 : ℕ), s + k).2 : ℝ) - (((0 : ℕ), s + k).1 : ℝ))) =
+  have hA0 : ∏ k ∈ range m, ((r : ℝ) + s + q - 1 - ((((0 : ℕ), s + k).2 : ℝ) - (((0 : ℕ), s +
+    k).1 : ℝ))) =
       ∏ k ∈ range m, ((r : ℝ) + i + (m - 1 - k : ℕ)) := by
     refine Finset.prod_congr rfl fun k hk => ?_
     have hk' := Finset.mem_range.1 hk
@@ -3209,13 +3255,15 @@ theorem exists_of_centralProj_dualTN_ne_zero (a : (Fin s → Fin (n + 2)) → �
 
 theorem prod_neg_add_range (q : ℕ) :
     ∏ k ∈ range q, (-((q : ℕ) : ℂ) + k) = (-1) ^ q * (q.factorial : ℂ) := by
-  have h : ∏ k ∈ range q, (-((q : ℕ) : ℂ) + k) = ∏ k ∈ range q, (-1 * (((q - 1 - k : ℕ) : ℂ) + 1)) := by
+  have h : ∏ k ∈ range q, (-((q : ℕ) : ℂ) + k) = ∏ k ∈ range q, (-1 * (((q - 1 - k : ℕ) : ℂ) +
+    1)) := by
     refine Finset.prod_congr rfl fun k hk => ?_
     have := Finset.mem_range.1 hk
     rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]
     push_cast; ring
   rw [h, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_range,
-    Finset.prod_range_reflect (fun k => ((k : ℕ) : ℂ) + 1) q, ← Finset.prod_range_add_one_eq_factorial]
+    Finset.prod_range_reflect (fun k => ((k : ℕ) : ℂ) + 1) q,
+      ← Finset.prod_range_add_one_eq_factorial]
   push_cast; rfl
 
 /-- The content product at the dual parameter, as a real number. -/
@@ -3449,6 +3497,14 @@ variable {s m : ℕ}
 @[expose] def extM (M0 : Fin s → Option (Fin q)) : Fin s ⊕ Fin m → Option (Fin q) :=
   Sum.elim M0 (fun _ => none)
 
+private theorem isPInj_extM {M0 : Fin s → Option (Fin q)} (hM0 : IsPInj M0) :
+    IsPInj (extM (m := m) M0) := by
+  rintro (l | l) (l' | l') j h h'
+  · exact congrArg Sum.inl (hM0 l l' j h h')
+  · cases h'
+  · cases h
+  · cases h
+
 /-- The slice of `x` at the high colours `η`. -/
 @[expose] def sliceT (hqd : q ≤ d) (x : (Fin s ⊕ Fin m → Fin d) → ℂ) (η : Fin m → Fin d) :
     (Fin s → Fin q) → ℂ :=
@@ -3459,8 +3515,7 @@ theorem mVal_extM (hqd : q ≤ d) (x : (Fin s ⊕ Fin m → Fin d) → ℂ) (w :
     {M0 : Fin s → Option (Fin q)} (hM0 : IsPInj M0) :
     mVal x w (extM (m := m) M0) = ∑ η : Fin m → Fin d, mVal (sliceT hqd x η) (wLow hqd w) M0 := by
   have hM : IsPInj (extM (m := m) M0) := by
-    rintro (l | l) (l' | l') j h h' <;> simp [extM] at h h'
-    rw [hM0 l l' j h h']
+    exact isPInj_extM hM0
   unfold mVal
   -- split the left sum
   rw [← Fintype.sum_equiv (Equiv.sumArrowEquivProdArrow (Fin s) (Fin m) (Fin d)).symm
@@ -3547,8 +3602,7 @@ theorem mPhi_slice (hqd : q ≤ d) (x : (Fin s ⊕ Fin m → Fin d) → ℂ) (w 
   · intro M0 hM0
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hM0 ⊢
     refine ⟨?_, fun j => rfl⟩
-    rintro (l | l) (l' | l') j h h' <;> simp [extM] at h h'
-    rw [hM0 l l' j h h']
+    exact isPInj_extM hM0
   · intro M hM
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hM
     funext l; rcases l with l | l
@@ -3854,7 +3908,7 @@ theorem exists_gram_low {A : Matrix (Fin N) (Fin N) ℂ} (hA : A.PosSemidef) (_h
       simp only [f, dite_eq_left j.isLt]
     have := InnerProductSpace.gramSchmidtOrthonormalBasis_inv_triangular' hdim f
       (i := ⟨j, by omega⟩) (j := c) (by
-        show (j : ℕ) < c
+        change (j : ℕ) < c
         omega)
     rw [hj] at this
     exact this
@@ -3934,7 +3988,8 @@ theorem dot_matchDiff_nonneg {t q r b : ℕ} (β : Nat.Partition t)
     (1 / ∏ i ∈ range k, ((r : ℝ) + i) - 1 / ∏ i ∈ range k, (-(q : ℝ) + i))
 
 theorem matchDiff_eq (t q r : ℕ) :
-    matchDiff t q r = ∑ k ∈ range (min t q + 1), ((alphaW t q r k : ℝ) : ℂ) • matchingAvg t q k := by
+    matchDiff t q r = ∑ k ∈ range (min t q + 1), ((alphaW t q r k : ℝ) : ℂ) •
+      matchingAvg t q k := by
   rw [matchDiff, matchF, matchF, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [← sub_smul]
@@ -3981,7 +4036,8 @@ theorem pieriComb_immanant_nonneg {t q r b : ℕ} (β : Nat.Partition t)
         alphaW t q r k * pieriCoeff β q k ν) * (normImmanant ν A).re) := by
     intro ν
     have hIm := normImmanant_im_eq_zero_of_posSemidef ν hA
-    have hI : normImmanant ν A = (((normImmanant ν A).re : ℝ) : ℂ) := Complex.ext rfl (by simp [hIm])
+    have hI : normImmanant ν A = (((normImmanant ν A).re : ℝ) : ℂ) :=
+      Complex.ext rfl (by simp [hIm])
     rw [hTr, hI, Finset.mul_sum, Finset.sum_mul, Complex.re_sum, Finset.sum_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     have hpc : pieriCoeff β q k ν = (spechtChar ν 1 *
@@ -4164,7 +4220,8 @@ theorem firstRow_height_drop_of_binomial_test (n r : ℕ) (lam : Nat.Partition n
       ∑ ν : Nat.Partition n, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q z =
         ∑ ν : Nat.Partition n, pieriCol hsum β 0 ν := by
     intro z hz
-    have h1 : ∀ ν : Nat.Partition n, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q z =
+    have h1 : ∀ ν : Nat.Partition n, (spechtChar ν 1).re *
+      pieriEvalR Bd (YoungDiagram.ofPartition ν) q z =
         ∑ k ∈ range (min (n - q) q + 1), ((n - q).choose k * q.descFactorial k : ℝ) /
           (∏ i ∈ range k, (z + i)) * pieriCol hsum β k ν := by
       intro ν; rw [sum_pieriCol_eq hsum β ν z hz, hβ]
@@ -4185,7 +4242,7 @@ theorem firstRow_height_drop_of_binomial_test (n r : ℕ) (lam : Nat.Partition n
     have h2 := hnorm (-(q : ℝ)) hzq
     rw [show N0 = ∑ ν, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q (r : ℝ)
       from rfl, this, ← h2, Finset.sum_eq_single lam (fun ν _ hν => by
-        show (spechtChar ν 1).re * pq ν = 0
+        change (spechtChar ν 1).re * pq ν = 0
         rw [hpq0 ν hν, mul_zero]) (by simp)]
   have hN0pos : 0 < N0 := by rw [hN0]; exact mul_pos (hf lam) hpqlam
   have hpr_nonneg : ∀ ν, 0 ≤ pr ν := by

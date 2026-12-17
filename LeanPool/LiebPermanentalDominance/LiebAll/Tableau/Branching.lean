@@ -30,7 +30,8 @@ theorem trSpecht_single (p : Nat.Partition n) (σ : Perm (Fin n)) (z : ℂ) :
 
 theorem trSpecht_add (p : Nat.Partition n) (a b : MonoidAlgebra ℂ (Perm (Fin n))) :
     trSpecht p (a + b) = trSpecht p a + trSpecht p b := by
-  simp only [trSpecht, trace_spechtAct, MonoidAlgebra.coeff_add, Finsupp.add_apply, add_mul, sum_add_distrib]
+  simp only [trSpecht, trace_spechtAct, MonoidAlgebra.coeff_add, Finsupp.add_apply, add_mul,
+    sum_add_distrib]
 
 theorem trSpecht_sum {ι : Type*} (p : Nat.Partition n) (s : Finset ι)
     (a : ι → MonoidAlgebra ℂ (Perm (Fin n))) :
@@ -44,7 +45,8 @@ theorem trSpecht_mul_idem (p : Nat.Partition n) (a : MonoidAlgebra ℂ (Perm (Fi
 open Classical in
 /-- Immediate predecessors in the Young graph. -/
 @[expose] noncomputable def parents (p : Nat.Partition (n + 1)) : Finset (Nat.Partition n) :=
-  univ.filter fun q => YoungDiagram.ofPartition q ∈ removableSubdiagrams (YoungDiagram.ofPartition p)
+  univ.filter fun q => YoungDiagram.ofPartition q ∈ removableSubdiagrams
+    (YoungDiagram.ofPartition p)
 
 theorem trSpecht_branch (p : Nat.Partition (n + 1)) (a : MonoidAlgebra ℂ (Perm (Fin n))) :
     trSpecht p (blockLeftAlg (Nat.le_succ n) a) = ∑ q ∈ parents p, trSpecht q a := by
@@ -52,7 +54,8 @@ theorem trSpecht_branch (p : Nat.Partition (n + 1)) (a : MonoidAlgebra ℂ (Perm
   | zero => simp [trSpecht, trace_spechtAct]
   | add a b ha hb => rw [map_add, trSpecht_add, ha, hb, ← sum_add_distrib]; simp_rw [trSpecht_add]
   | single σ z =>
-    rw [blockLeftAlg_single, blockPerm_one_right, trSpecht_single, spechtChar_embedPerm_eq_sum_cover,
+    rw [blockLeftAlg_single, blockPerm_one_right, trSpecht_single,
+      spechtChar_embedPerm_eq_sum_cover,
       mul_sum]
     exact sum_congr rfl fun q _ => (trSpecht_single q σ z).symm
 

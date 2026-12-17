@@ -68,7 +68,7 @@ theorem initial_pos (d : Cell) (j : ℕ) : 0 < (d.initial j).2 := by
   | _+2 => exact pow_pos (by decide : 0 < 10) _
 
 theorem scan_sound {d : Cell} {t : Targets} {j l : ℕ} (h : d.scan t j = true)
-    (hl : 21 ≤ l) (hj : l ≤ j+20) :
+    (hl : 21 ≤ l) (hj : l ≤ j + 20) :
     (d.bound l).1 * 10^(t.cost l).2 ≤ (t.cost l).1 * (d.bound l).2 := by
   induction j with
   | zero => omega
@@ -85,10 +85,10 @@ in the numerical comparison. -/
 theorem support_le {d : Cell} {t : Targets} {n : ℕ} (p : Nat.Partition n)
     (h : d.check t = true) (hlo : d.lo ≤ n) (hhi : n ≤ d.hi)
     (hA : ∀ x ∈ (YoungDiagram.ofPartition p).cells,
-      ((x.2 : ℝ) - x.1)^2 ≤ d.A / (scale : ℝ) * n)
-    (hU : Tableau.contentSq p ≤ d.U / (scale : ℝ) * (n : ℝ)^2)
-    (hG : d.G / (scale : ℝ) * (n : ℝ)^3 ≤ (contentSum p : ℝ)^2)
-    (hZ : (n.factorial : ℝ) / (sytCount (YoungDiagram.ofPartition p) : ℝ)^2 ≤
+      ((x.2 : ℝ) - x.1) ^ 2 ≤ d.A / (scale : ℝ) * n)
+    (hU : Tableau.contentSq p ≤ d.U / (scale : ℝ) * (n : ℝ) ^ 2)
+    (hG : d.G / (scale : ℝ) * (n : ℝ) ^ 3 ≤ (contentSum p : ℝ) ^ 2)
+    (hZ : (n.factorial : ℝ) / (sytCount (YoungDiagram.ofPartition p) : ℝ) ^ 2 ≤
       Real.exp (d.Z / (scale : ℝ) * n))
     (hE : ∀ j ≤ 20, Tableau.mass p j ≤ Tableau.ratio (d.initial j))
     (l : ℕ) (hl : 21 ≤ l) (hln : l ≤ n) : Tableau.supportMass p hln ≤ t.cap l := by

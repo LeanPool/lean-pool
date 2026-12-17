@@ -29,13 +29,13 @@ theorem axis_dot (a b : ι → ℂ) (r : ℝ) :
   rw [axis, star_smul, dotProduct_smul, smul_eq_mul, star_inv₀, Complex.star_def,
     Complex.conj_ofReal]
 
-theorem axis_self (ha : a ⬝ᵥ star a = (r : ℂ)^2) :
+theorem axis_self (ha : a ⬝ᵥ star a = (r : ℂ) ^ 2) :
     a ⬝ᵥ star (axis a r) = r := by
   rcases eq_or_ne r 0 with rfl | hr
   · simp [axis]
   rw [axis_dot, ha, sq, inv_mul_cancel_left₀ (by exact_mod_cast hr)]
 
-theorem axis_unit (ha : a ⬝ᵥ star a = (r : ℂ)^2) :
+theorem axis_unit (ha : a ⬝ᵥ star a = (r : ℂ) ^ 2) :
     axis a r ⬝ᵥ star (axis a r) = 1 ∨ axis a r = 0 := by
   rcases eq_or_ne r 0 with rfl | hr
   · right
@@ -45,7 +45,7 @@ theorem axis_unit (ha : a ⬝ᵥ star a = (r : ℂ)^2) :
     rw [axis, smul_dotProduct, smul_eq_mul, ← axis, h, inv_mul_cancel₀
       (by exact_mod_cast hr)]
 
-theorem axis_perp (ha : a ⬝ᵥ star a = (r : ℂ)^2) (z : ι → ℂ) :
+theorem axis_perp (ha : a ⬝ᵥ star a = (r : ℂ) ^ 2) (z : ι → ℂ) :
     a ⬝ᵥ perp (axis a r) z = 0 := by
   rcases eq_or_ne r 0 with rfl | hr
   · have h : a = 0 := dotProduct_star_self_eq_zero.mp (by rw [dotProduct_comm, ha]; simp)
@@ -60,7 +60,7 @@ theorem axis_orthogonal (hab : b ⬝ᵥ star a = 0) (s r : ℝ) :
     axis b s ⬝ᵥ star (axis a r) = 0 := by
   rw [axis_dot, axis, smul_dotProduct, hab, smul_zero, mul_zero]
 
-theorem plane_apply (ha : a ⬝ᵥ star a = (r : ℂ)^2) (hb : b ⬝ᵥ star b = (s : ℂ)^2)
+theorem plane_apply (ha : a ⬝ᵥ star a = (r : ℂ) ^ 2) (hb : b ⬝ᵥ star b = (s : ℂ) ^ 2)
     (hab : b ⬝ᵥ star a = 0) (z : ι → ℂ) (w : Plane) :
     a ⬝ᵥ plane (axis a r) (axis b s) z w = w.1 * r ∧
     b ⬝ᵥ plane (axis a r) (axis b s) z w = w.2 * s := by

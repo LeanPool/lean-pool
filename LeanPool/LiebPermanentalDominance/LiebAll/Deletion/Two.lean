@@ -17,14 +17,14 @@ open Matrix Finset
 open scoped ComplexOrder
 
 private theorem normalize {P X Y W t : ℝ} (hp : 0 < P) (ht : t < 1)
-    (h : 0 ≤ P + (t/5-1)*(X+Y) + (1-2*t/5)*W) :
+    (h : 0 ≤ P + (t / 5 - 1) * (X + Y) + (1 - 2 * t / 5) * W) :
     1 - (1 + 1/(1-2*t/5)) * (1-(X/P + Y/P)/2) ≤ W/P := by
   have ht' : 0 < 1-2*t/5 := by linarith
   have ht0 : 0 < 5 - 2*t := by linarith
   field_simp
   linarith
 
-private theorem pair_bound {ι : Type} [Fintype ι] [DecidableEq ι] {a b : ι → ℂ}
+private theorem pair_bound {ι : Type} [Fintype ι] {a b : ι → ℂ}
     {P X Y W t : ℝ} (hp : 0 < P) (ht : 0 < t) (hu : t < 1)
     (ha : a ⬝ᵥ star a = 1) (hb : b ⬝ᵥ star b = 1)
     {n : ℕ} (V : Fin n → ι → ℂ) :
@@ -34,6 +34,7 @@ private theorem pair_bound {ι : Type} [Fintype ι] [DecidableEq ι] {a b : ι �
     Expect (fun z => factor t (a ⬝ᵥ z) * w z) Y →
     Expect w W →
     1 - (1 + 1/(1-2*t/5)) * (1-(X/P + Y/P)/2) ≤ W/P := by
+  classical
   intro w hP hX hY hW
   have hh := ((hP.add ((hX.add hY).mul (t/5-1))).add (hW.mul (1-2*t/5))).mul (t^2)⁻¹
   have he : Expect (fun z => w z * defect (a ⬝ᵥ z) (b ⬝ᵥ z))
@@ -49,9 +50,9 @@ private theorem pair_bound {ι : Type} [Fintype ι] [DecidableEq ι] {a b : ι �
   exact pair_nonneg ha hb univ V (sub_nonneg.mpr hu.le) ht.le he.1
 
 /-- The mean of the two one-row losses controls the loss of deleting both rows. -/
-theorem two_deletion {n : ℕ} {A : Matrix (Fin (n+2)) (Fin (n+2)) ℂ}
+theorem two_deletion {n : ℕ} {A : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ}
     (hA : A.PosSemidef) (hdiag : ∀ i, A i i = 1) {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1)
-    (i : Fin (n+2)) (j : Fin (n+1)) :
+    (i : Fin (n + 2)) (j : Fin (n + 1)) :
     1 - (1 + 1/(1-2*t/5)) * (1-(pathDelRatio A i t + pathDelRatio A (i.succAbove j) t)/2) ≤
       pathDelRatio₂ A i j t := by
   obtain ⟨V,hV⟩ := Frame.gram_repr hA

@@ -30,7 +30,7 @@ variable {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ} {H x M : ℝ} {R : ℕ → �
 theorem series_le_of_verify {S : ℕ} {p : List ℕ} {m u : ℕ} {bs : List (Line × ℕ)}
     (h : verify S p m u bs = true) (hS : 0 < S)
     (c : ℕ → ℝ) (hx : 0 ≤ x)
-    (hc : ∀ j < p.length, c (j+1) ≤ (p[j]?.getD 0 : ℕ) / (S : ℝ)) :
+    (hc : ∀ j < p.length, c (j + 1) ≤ (p[j]?.getD 0 : ℕ) / (S : ℝ)) :
     1 + (∑ j ∈ range p.length, c (j+1) * x^(j+1) / (j+1).factorial) ≤
       exp (envelope m x) := by
   let v (i : ℕ) := if i = 0 then (1:ℝ) else c i
@@ -57,8 +57,8 @@ estimates. -/
 theorem immanant_le_of_verify (p : Nat.Partition n) (hdiag : ∀ i, A i i = 1)
     (hH : 0 ≤ H) (hx : 0 ≤ x) (h : SignedHypothesis A H x M R)
     {S : ℕ} {q : List ℕ} {m u : ℕ} {bs : List (Line × ℕ)}
-    (htest : verify S q m u bs = true) (hS : 0 < S) (hlen : q.length = n/2)
-    (hc : ∀ j < n/2, seriesCoeff p M R (j+1) ≤ (q[j]?.getD 0 : ℕ) / (S : ℝ)) :
+    (htest : verify S q m u bs = true) (hS : 0 < S) (hlen : q.length = n / 2)
+    (hc : ∀ j < n / 2, seriesCoeff p M R (j + 1) ≤ (q[j]?.getD 0 : ℕ) / (S : ℝ)) :
     (normImmanant p A).re ≤ exp (H + envelope m x) := by
   rw [exp_add, ← inv_mul_le_iff₀ (exp_pos H), ← exp_neg]
   apply (immanant_le_series p hdiag hH h).trans
@@ -70,7 +70,7 @@ immanant series. -/
 theorem Square.immanant_le (p : Nat.Partition 144)
     {A : Matrix (Fin 144) (Fin 144) ℂ} (hdiag : ∀ i, A i i = 1)
     (hH : 0 ≤ H) (hx : 0 ≤ x) (h : SignedHypothesis A H x M R)
-    (hc : ∀ j < 72, seriesCoeff p M R (j+1) ≤
+    (hc : ∀ j < 72, seriesCoeff p M R (j + 1) ≤
       (Square.positiveCoeffs[j]?.getD 0 : ℕ) / (Square.unitScale : ℝ)) :
     (normImmanant p A).re ≤ exp (H + envelope 144 x) := by
   exact immanant_le_of_verify p hdiag hH hx h Square.verified (by decide +kernel)
@@ -82,9 +82,9 @@ theorem immanant_le_of_charges (p : Nat.Partition n) (hdiag : ∀ i, A i i = 1)
     (hH : 0 ≤ H) (hx : 0 ≤ x) (h : SignedHypothesis A H x M R)
     (w : Line → ℝ) {m : ℕ} (hm : 220 ≤ m) (hw : ∀ l, 0 ≤ w l)
     (hbudget : ∑ l ∈ Line.all, w l ≤ 1)
-    (hc : ∀ j < n/2, ∃ l : Line,
-      seriesCoeff p M R (j+1) * exp (l.cost * (m : ℝ) / denominator) * l.penalty ≤
-        w l * (l.slope / (denominator : ℝ))^(j+1)) :
+    (hc : ∀ j < n / 2, ∃ l : Line,
+      seriesCoeff p M R (j + 1) * exp (l.cost * (m : ℝ) / denominator) * l.penalty ≤
+        w l * (l.slope / (denominator : ℝ)) ^ (j + 1)) :
     (normImmanant p A).re ≤ exp (H + envelope m x) := by
   rw [exp_add, ← inv_mul_le_iff₀ (exp_pos H), ← exp_neg]
   exact (immanant_le_series p hdiag hH h).trans (sum_le_envelope _ _ w hm hx hw hbudget hc)
@@ -94,9 +94,9 @@ immanant comparisons for an order band ending at `m`. -/
 theorem comparison_of_four_bounds (p : Nat.Partition n) {m : ℕ} (hm : n ≤ m)
     (him : (normImmanant p A).re ≤ exp (H + envelope m x))
     (h₀ : exp (H + 279849 / 5000000 * x) ≤ A.permanent.re)
-    (h₁ : exp (H + (1/10 * x - 17/1000 * n)) ≤ A.permanent.re)
-    (h₂ : exp (H + (3/25 * x - 1/40 * n)) ≤ A.permanent.re)
-    (h₃ : exp (H + (7/50 * x - 13/250 * n)) ≤ A.permanent.re) :
+    (h₁ : exp (H + (1 / 10 * x - 17 / 1000 * n)) ≤ A.permanent.re)
+    (h₂ : exp (H + (3 / 25 * x - 1 / 40 * n)) ≤ A.permanent.re)
+    (h₃ : exp (H + (7 / 50 * x - 13 / 250 * n)) ≤ A.permanent.re) :
     (normImmanant p A).re ≤ A.permanent.re := by
   have hm' : (n:ℝ) ≤ m := by exact_mod_cast hm
   apply him.trans

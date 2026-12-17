@@ -103,7 +103,7 @@ theorem divide_contains {l h n : ℕ} (hl : 0 < l) (hn : l ≤ n) (hn' : n ≤ h
   simpa [divide] using neg_le_neg (floorDiv_le hl hn hn' (-a.hi))
 
 theorem Contains.divide {l h n : ℕ} (ha : a.Contains x) (hl : 0 < l) (hn : l ≤ n)
-    (hn' : n ≤ h) {z : ℂ} (hz : n*z=1) : (divide l h a).Contains (z*x) := by
+    (hn' : n ≤ h) {z : ℂ} (hz : n * z = 1) : (divide l h a).Contains (z*x) := by
   obtain ⟨r,rfl,hr,hr'⟩ := ha
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hl.trans_le hn
   have he : z * (r : ℂ) = ↑(r/n) := by
@@ -114,13 +114,14 @@ theorem Contains.divide {l h n : ℕ} (ha : a.Contains x) (hl : 0 < l) (hn : l �
   · rwa [← mul_div_assoc, div_mul_cancel₀ _ hn0.ne']
   · rwa [← mul_div_assoc, div_mul_cancel₀ _ hn0.ne']
 
-private theorem corners {u v x y z : ℝ} (hx : u ≤ x) (hx' : x ≤ v) (ha : z ≤ u*y)
-    (hb : z ≤ v*y) : z ≤ x*y := by
+private theorem corners {u v x y z : ℝ} (hx : u ≤ x) (hx' : x ≤ v) (ha : z ≤ u * y)
+    (hb : z ≤ v * y) : z ≤ x*y := by
   rcases le_total 0 y with h | h
   · exact ha.trans (mul_le_mul_of_nonneg_right hx h)
   · exact hb.trans (mul_le_mul_of_nonpos_right hx' h)
 
-theorem Contains.product (ha : a.Contains x) (hb : b.Contains y) : (a.product b).Contains (x*y) := by
+theorem Contains.product (ha : a.Contains x) (hb : b.Contains y) :
+    (a.product b).Contains (x * y) := by
   obtain ⟨r,rfl,hr,hr'⟩ := ha
   obtain ⟨s,rfl,hs,hs'⟩ := hb
   rw [← Complex.ofReal_mul]

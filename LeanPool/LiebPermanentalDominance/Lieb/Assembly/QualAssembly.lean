@@ -20,7 +20,8 @@ This file assembles the asymptotic proof that bounded-box partitions cannot viol
 dominance at large orders, and reduces the qualitative large-order theorem to
 the bounded-box reduction.
 
-The argument follows `paper/paper.tex` with two simplifications. The heavy/light split of each spectral band
+The argument follows `paper/paper.tex` with two simplifications. The heavy/light split of each
+spectral band
 uses the pinching inequality `Q ≼ 2 Q_HH ⊕ 2 Q_LL` instead of the `ε`-weighted split, and the
 heavy-row square-root sum is bounded by Cauchy–Schwarz on the heavy set. The scale is
 `τ = n^{1/48}`, with six bands `(τ^{4s+4}, τ^{4s+8}]` covering the spectrum above `τ⁴`.
@@ -591,6 +592,169 @@ theorem gram_two (x y : ℂ) :
     norm_num
   linear_combination (x * star y) * h2
 
+private theorem upper_tail_trace_bound {A : Matrix (Fin n) (Fin n) ℂ}
+    (hA : A.PosSemidef) (hdiag : ∀ i, A i i = 1) {u₀ τ : ℝ}
+    (hτ0 : 1029 ≤ τ) (hlogτ : Real.log τ = u₀) (hτ4 : 8 ≤ τ ^ 4)
+    (hτ4pos : 0 < τ ^ 4) (hu0pos : 0 < u₀) :
+    let P := Real.log A.permanent.re
+    let ev := hA.isHermitian.eigenvalues
+    let TG := ∑ j, cut (τ ^ 4) (ev j)
+    TG ≤ 12 * P / u₀ := by
+  intro P ev TG
+  have hL : (1 : ℝ) < τ ^ 4 / 4 := by linarith
+  have h := log_permanent_ge_upper_tail hA hdiag hL
+  set S := ∑ j, (if 2 * (τ ^ 4 / 4) < ev j then ev j - 2 * (τ ^ 4 / 4) else 0) with hS
+  have hS0 : 0 ≤ S := Finset.sum_nonneg fun j _ => by split_ifs <;> linarith
+  have hlog : 2 * u₀ ≤ Real.log (1 + (8 / 1029 : ℝ) * (τ ^ 4 / 4 - 1)) := by
+    have h1 : τ ^ 2 ≤ 1 + (8 / 1029 : ℝ) * (τ ^ 4 / 4 - 1) := by
+      have : (1029 : ℝ) ^ 2 ≤ τ ^ 2 := pow_le_pow_left₀ (by norm_num) hτ0 2
+      nlinarith
+    calc 2 * u₀ = Real.log (τ ^ 2) := by rw [Real.log_pow, hlogτ]; push_cast; ring
+      _ ≤ _ := Real.log_le_log (by positivity) h1
+  have hTS : TG ≤ 2 * S := by
+    rw [hS, Finset.mul_sum]
+    exact Finset.sum_le_sum fun j _ => cut_le_two_tail hτ4pos.le
+  have hSP : u₀ * S ≤ 6 * P := by
+    have := mul_le_mul_of_nonneg_right hlog hS0
+    nlinarith
+  rw [le_div_iff₀ hu0pos]
+  nlinarith
+
+private theorem exists_specMat_gram_of_support (U : Matrix (Fin n) (Fin n) ℂ)
+    (c : Fin n → ℝ) (hc : ∀ j, 0 ≤ c j) :
+    ∃ V : Matrix (Fin n) (Fin (Fintype.card {j // c j ≠ 0})) ℂ, specMat U c = V * Vᴴ := by
+  classical
+  obtain ⟨q, hq⟩ := exists_fin_gram_of_support
+    (fun i j => ((√(c j) : ℝ) : ℂ) * U i j) (fun j => c j ≠ 0)
+    (fun i j hj => by
+      simp only [not_not] at hj
+      simp [hj])
+  refine ⟨Matrix.of q, ?_⟩
+  ext i l
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.of_apply]
+  rw [← hq i l]
+  exact specMat_gram U hc i l
+
+private theorem light_band_diagonal_excess {A Ab Ptot : Matrix (Fin n) (Fin n) ℂ}
+    {Qb Q2 : Fin 6 → Matrix (Fin n) (Fin n) ℂ} {H : Fin 6 → Finset (Fin n)} {bound : ℝ}
+    (hAdec : A = Ab + ∑ s, Qb s) (hPtot : Ptot = Ab + ∑ s, Q2 s)
+    (hQ2 : Q2 = fun s => (2 : ℂ) • blockRestrict (H s)ᶜ (Qb s))
+    (hdiag : ∀ i, A i i = 1) (hQb_psd : ∀ s, (Qb s).PosSemidef)
+    (hTL : ∀ s, ∑ i ∈ (H s)ᶜ, (Qb s i i).re ≤ bound) :
+    ∑ i, max ((Ptot i i).re - 1) 0 ≤ 6 * bound := by
+  classical
+  have hpt : ∀ i, max ((Ptot i i).re - 1) 0 ≤
+      ∑ s, (if i ∈ (H s)ᶜ then (Qb s i i).re else 0) := by
+    intro i
+    have hA1 : (A i i).re = (Ab i i).re + ∑ s, (Qb s i i).re := by
+      conv_lhs => rw [hAdec]
+      rw [Matrix.add_apply, Complex.add_re, Matrix.sum_apply, Complex.re_sum]
+    have hP1 : (Ptot i i).re = (Ab i i).re +
+        ∑ s, (if i ∈ (H s)ᶜ then 2 * (Qb s i i).re else 0) := by
+      rw [hPtot, Matrix.add_apply, Complex.add_re, Matrix.sum_apply, Complex.re_sum]
+      congr 1
+      refine Finset.sum_congr rfl fun s _ => ?_
+      simp only [hQ2, Matrix.smul_apply, smul_eq_mul, blockRestrict_apply, and_self]
+      split_ifs <;> simp
+    rw [hdiag i, Complex.one_re] at hA1
+    refine max_le ?_ (Finset.sum_nonneg fun s _ => by
+      split_ifs
+      · exact posSemidef_diag_re_nonneg (hQb_psd s) i
+      · exact le_rfl)
+    have : ∑ s, (if i ∈ (H s)ᶜ then 2 * (Qb s i i).re else 0) - ∑ s, (Qb s i i).re ≤
+        ∑ s, (if i ∈ (H s)ᶜ then (Qb s i i).re else 0) := by
+      rw [← Finset.sum_sub_distrib]
+      refine Finset.sum_le_sum fun s _ => ?_
+      have := posSemidef_diag_re_nonneg (hQb_psd s) i
+      split_ifs <;> linarith
+    linarith
+  calc ∑ i, max ((Ptot i i).re - 1) 0
+      ≤ ∑ i, ∑ s, (if i ∈ (H s)ᶜ then (Qb s i i).re else 0) := Finset.sum_le_sum fun i _ => hpt i
+    _ = ∑ s, ∑ i ∈ (H s)ᶜ, (Qb s i i).re := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun s _ => ?_
+        rw [Finset.sum_ite_mem, Finset.univ_inter]
+    _ ≤ ∑ _s : Fin 6, bound := Finset.sum_le_sum fun s _ => hTL s
+    _ = 6 * (bound) := by simp
+
+private theorem light_band_offDiag_frob {A U : Matrix (Fin n) (Fin n) ℂ}
+    (hA : A.PosSemidef) (hdiag : ∀ i, A i i = 1) {τ bound : ℝ}
+    (hτ4 : 8 ≤ τ ^ 4) (hU : U * Uᴴ = 1) (hU' : Uᴴ * U = 1)
+    {Ptot : Matrix (Fin n) (Fin n) ℂ} {Qb : Fin 6 → Matrix (Fin n) (Fin n) ℂ}
+    {H : Fin 6 → Finset (Fin n)} {a : Fin 6 → ℝ}
+    (hQb_psd : ∀ s, (Qb s).PosSemidef)
+    (hQop : ∀ s, ((a s : ℂ) • 1 - Qb s).PosSemidef)
+    (hTLa : ∀ s, a s * ∑ i ∈ (H s)ᶜ, (Qb s i i).re ≤ bound) :
+    let P := Real.log A.permanent.re
+    let ev := hA.isHermitian.eigenvalues
+    let TG := ∑ j, cut (τ ^ 4) (ev j)
+    let cbulk := fun j => ev j - cut (τ ^ 4) (ev j)
+    let Ab := specMat U cbulk
+    let Q2 := fun s => (2 : ℂ) • blockRestrict (H s)ᶜ (Qb s)
+    Ptot = Ab + ∑ s, Q2 s →
+      ∑ i, ∑ j, (if i = j then 0 else ‖Ptot i j‖ ^ 2) ≤
+        2 * ((1 + max 1 ((8 - 1) ^ 2)) / (47 / 2000 : ℝ) * P +
+          2 * τ ^ 4 * (12 * P / Real.log (1 + (8 / 1029 : ℝ) * (2 - 1))) + TG / τ ^ 4) +
+        2 * 6 * (6 * (4 * bound)) := by
+  classical
+  intro P ev TG cbulk Ab Q2 hPtot
+  have hev0 : ∀ j, 0 ≤ ev j := hA.eigenvalues_nonneg
+  set c1 : Fin n → ℝ := cbulk - fun _ => (1 : ℝ) with hc1
+  have hAb1 : Ab - 1 = specMat U c1 := by
+    rw [specMat_sub, specMat_const U hU 1, Complex.ofReal_one, one_smul]
+  have hAbfrob : ∑ i, ∑ j, ‖(Ab - 1) i j‖ ^ 2 ≤
+      (1 + max 1 ((8 - 1) ^ 2)) / (47 / 2000 : ℝ) * P +
+        2 * τ ^ 4 * (12 * P / Real.log (1 + (8 / 1029 : ℝ) * (2 - 1))) + TG / τ ^ 4 := by
+    rw [hAb1, specMat_frob U hU']
+    have hpw : ∀ j, c1 j ^ 2 ≤
+        (if ev j ≤ 8 then (ev j - 1) ^ 2 else 0) +
+          2 * τ ^ 4 * (if 2 * 2 < ev j then ev j - 2 * 2 else 0) + cut (τ ^ 4) (ev j) / τ ^ 4 :=
+      fun j => bulk_pointwise hτ4 (hev0 j)
+    have hbulk := log_permanent_ge_bulk hA hdiag (M := 8) (by norm_num)
+    have hL2 : (1 : ℝ) < 2 := by norm_num
+    have htail := log_permanent_ge_upper_tail hA hdiag hL2
+    have hc0 : 0 < Real.log (1 + (8 / 1029 : ℝ) * (2 - 1)) := Real.log_pos (by norm_num)
+    set T4 := ∑ j, (if 2 * 2 < ev j then ev j - 2 * 2 else 0) with hT4
+    have hT4le : T4 ≤ 12 * P / Real.log (1 + (8 / 1029 : ℝ) * (2 - 1)) := by
+      rw [le_div_iff₀ hc0]
+      linarith
+    calc ∑ j, c1 j ^ 2
+        ≤ ∑ j, ((if ev j ≤ 8 then (ev j - 1) ^ 2 else 0) +
+          2 * τ ^ 4 * (if 2 * 2 < ev j then ev j - 2 * 2 else 0) +
+            cut (τ ^ 4) (ev j) / τ ^ 4) := Finset.sum_le_sum fun j _ => hpw j
+      _ = ∑ j, (if ev j ≤ 8 then (ev j - 1) ^ 2 else 0) + 2 * τ ^ 4 * T4 + TG / τ ^ 4 := by
+          rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
+            ← Finset.sum_div]
+      _ ≤ _ := by gcongr
+  have hQ2frob : ∀ s, ∑ i, ∑ j, ‖Q2 s i j‖ ^ 2 ≤ 4 * (bound) := by
+    intro s
+    refine (frob_two_blockRestrict_le (hQb_psd s) (hQop s) (H s)ᶜ).trans ?_
+    linarith [hTLa s]
+  have hentry : ∀ i j, (if i = j then 0 else ‖Ptot i j‖ ^ 2) ≤
+      2 * ‖(Ab - 1) i j‖ ^ 2 + 2 * 6 * ∑ s, ‖Q2 s i j‖ ^ 2 := by
+    intro i j
+    split_ifs with hij
+    · positivity
+    · have h := norm_add_sum_sq_le ((Ab - 1) i j) (fun s => Q2 s i j)
+      have he : (Ab - 1) i j + ∑ s, Q2 s i j = Ptot i j := by
+        rw [hPtot, Matrix.add_apply, Matrix.sub_apply, Matrix.one_apply_ne hij, sub_zero,
+          Matrix.sum_apply]
+      rw [he] at h
+      exact_mod_cast h
+  calc ∑ i, ∑ j, (if i = j then 0 else ‖Ptot i j‖ ^ 2)
+      ≤ ∑ i, ∑ j, (2 * ‖(Ab - 1) i j‖ ^ 2 + 2 * 6 * ∑ s, ‖Q2 s i j‖ ^ 2) :=
+        Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hentry i j
+    _ = 2 * ∑ i, ∑ j, ‖(Ab - 1) i j‖ ^ 2 + 2 * 6 * ∑ s, ∑ i, ∑ j, ‖Q2 s i j‖ ^ 2 := by
+        have hswap : ∑ i, ∑ j, ∑ s, ‖Q2 s i j‖ ^ 2 = ∑ s, ∑ i, ∑ j, ‖Q2 s i j‖ ^ 2 :=
+          (Finset.sum_congr rfl fun i _ => Finset.sum_comm).trans Finset.sum_comm
+        rw [← hswap]
+        simp only [Finset.sum_add_distrib, Finset.mul_sum]
+    _ ≤ _ := by
+        gcongr
+        calc ∑ s, ∑ i, ∑ j, ‖Q2 s i j‖ ^ 2 ≤ ∑ _s : Fin 6, 4 * (bound) :=
+              Finset.sum_le_sum fun s _ => hQ2frob s
+          _ = 6 * (4 * (bound)) := by simp
+
 /-- **Spectral band decomposition** (`paper/paper.tex`, with the pinching split
 `Q ≼ 2 Q_HH ⊕ 2 Q_LL` in place of the `ε`-split). Six bands `(τ^{4s+4}, τ^{4s+8}]` cover the
 spectrum above `τ⁴`; the heavy parts form the low-rank spike `Qtot`, and the bulk together with the
@@ -658,25 +822,8 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
   have ha6 : a 6 = τ ^ 28 := by simp [ha]
   -- the giant trace `TG`
   set TG := ∑ j, cut (τ ^ 4) (ev j) with hTG
-  have hTG_le : TG ≤ 12 * P / u₀ := by
-    have hL : (1 : ℝ) < τ ^ 4 / 4 := by linarith
-    have h := log_permanent_ge_upper_tail hA hdiag hL
-    set S := ∑ j, (if 2 * (τ ^ 4 / 4) < ev j then ev j - 2 * (τ ^ 4 / 4) else 0) with hS
-    have hS0 : 0 ≤ S := Finset.sum_nonneg fun j _ => by split_ifs <;> linarith
-    have hlog : 2 * u₀ ≤ Real.log (1 + (8 / 1029 : ℝ) * (τ ^ 4 / 4 - 1)) := by
-      have h1 : τ ^ 2 ≤ 1 + (8 / 1029 : ℝ) * (τ ^ 4 / 4 - 1) := by
-        have : (1029 : ℝ) ^ 2 ≤ τ ^ 2 := pow_le_pow_left₀ (by norm_num) hτ0 2
-        nlinarith
-      calc 2 * u₀ = Real.log (τ ^ 2) := by rw [Real.log_pow, hlogτ]; push_cast; ring
-        _ ≤ _ := Real.log_le_log (by positivity) h1
-    have hTS : TG ≤ 2 * S := by
-      rw [hS, Finset.mul_sum]
-      exact Finset.sum_le_sum fun j _ => cut_le_two_tail hτ4pos.le
-    have hSP : u₀ * S ≤ 6 * P := by
-      have := mul_le_mul_of_nonneg_right hlog hS0
-      nlinarith
-    rw [le_div_iff₀ hu0pos]
-    nlinarith
+  have hTG_le : TG ≤ 12 * P / u₀ :=
+    upper_tail_trace_bound hA hdiag hτ0 hlogτ hτ4 hτ4pos hu0pos
   -- bands
   set cb : Fin 6 → Fin n → ℝ := fun s j => cut (a s) (ev j) - cut (a (s + 1)) (ev j) with hcb
   have hcbp : ∀ s j, 0 ≤ cb s j ∧ cb s j ≤ ev j ∧ cb s j ≤ a (s + 1) ∧
@@ -713,18 +860,7 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
       rw [← specMat_const U hU]
       exact specMat_sub_posSemidef U fun j => (hcbp s j).2.2.1
   have hfac : ∀ s : Fin 6, ∃ V : Matrix (Fin n) (Fin (Fintype.card {j // cb s j ≠ 0})) ℂ,
-      Qb s = V * Vᴴ := by
-    intro s
-    obtain ⟨q, hq⟩ := exists_fin_gram_of_support
-      (fun i j => ((√(cb s j) : ℝ) : ℂ) * U i j) (fun j => cb s j ≠ 0)
-      (fun i j hj => by
-        simp only [not_not] at hj
-        simp [hj])
-    refine ⟨Matrix.of q, ?_⟩
-    ext i l
-    simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.of_apply]
-    rw [← hq i l]
-    exact specMat_gram U (fun j => (hcbp s j).1) i l
+      Qb s = V * Vᴴ := fun s => exists_specMat_gram_of_support U (cb s) fun j => (hcbp s j).1
   have hks : ∀ s : Fin 6, (Fintype.card {j // cb s j ≠ 0} : ℝ) * a s ≤ TG := by
     intro s
     refine le_trans ?_ (hcbTG' s)
@@ -773,12 +909,10 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
     fun s => (2 : ℂ) • blockRestrict (H s)ᶜ (Qb s) with hQ2
   set Qtot := ∑ s, Q1 s with hQtot
   set Ptot := Ab + ∑ s, Q2 s with hPtot
-  have h2nn : (0 : ℂ) ≤ 2 := by norm_num
   have hQ2psd : ∀ s, (Q2 s).PosSemidef := fun s =>
-    (posSemidef_blockRestrict (hQb_psd s) _).smul h2nn
-  have hAb_psd : Ab.PosSemidef := specMat_posSemidef U hcbulk0
+    (posSemidef_blockRestrict (hQb_psd s) _).smul (by norm_num)
   have hPtot_psd : Ptot.PosSemidef :=
-    hAb_psd.add (Matrix.posSemidef_sum _ fun s _ => hQ2psd s)
+    (specMat_posSemidef U hcbulk0).add (Matrix.posSemidef_sum _ fun s _ => hQ2psd s)
   have hdom : (Ptot + Qtot - A).PosSemidef := by
     have h : Ptot + Qtot - A = ∑ s, (Q1 s + Q2 s - Qb s) := by
       rw [hAdec, hPtot, hQtot, Finset.sum_sub_distrib, Finset.sum_add_distrib]
@@ -786,7 +920,8 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
     rw [h]
     exact Matrix.posSemidef_sum _ fun s _ => by
       have h' := posSemidef_pinch (hQb_psd s) (H s)
-      rwa [add_comm ((2 : ℂ) • blockRestrict (H s) (Qb s))] at h' ⊢
+      rw [add_comm ((2 : ℂ) • blockRestrict (H s) (Qb s))] at h' ⊢
+      exact h'
   -- the Gram factor of the spike
   obtain ⟨q, hq⟩ := exists_fin_gram_of_support (X := Fin 6 × Fin n)
     (fun i x => (if i ∈ H x.1 then ((√2 : ℝ) : ℂ) else 0) *
@@ -853,96 +988,8 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
           exact_mod_cast Finset.card_biUnion_le
       _ ≤ ∑ _s : Fin 6, P / u₀ := Finset.sum_le_sum fun s _ => hHc s
       _ = 6 * (P / u₀) := by simp
-  · -- the diagonal excess of the bulk
-    have hpt : ∀ i, max ((Ptot i i).re - 1) 0 ≤
-        ∑ s, (if i ∈ (H s)ᶜ then (Qb s i i).re else 0) := by
-      intro i
-      have hA1 : (A i i).re = (Ab i i).re + ∑ s, (Qb s i i).re := by
-        conv_lhs => rw [hAdec]
-        rw [Matrix.add_apply, Complex.add_re, Matrix.sum_apply, Complex.re_sum]
-      have hP1 : (Ptot i i).re = (Ab i i).re +
-          ∑ s, (if i ∈ (H s)ᶜ then 2 * (Qb s i i).re else 0) := by
-        rw [hPtot, Matrix.add_apply, Complex.add_re, Matrix.sum_apply, Complex.re_sum]
-        congr 1
-        refine Finset.sum_congr rfl fun s _ => ?_
-        simp only [hQ2, Matrix.smul_apply, smul_eq_mul, blockRestrict_apply, and_self]
-        split_ifs <;> simp
-      rw [hdiag i, Complex.one_re] at hA1
-      refine max_le ?_ (Finset.sum_nonneg fun s _ => by
-        split_ifs
-        · exact posSemidef_diag_re_nonneg (hQb_psd s) i
-        · exact le_rfl)
-      have : ∑ s, (if i ∈ (H s)ᶜ then 2 * (Qb s i i).re else 0) - ∑ s, (Qb s i i).re ≤
-          ∑ s, (if i ∈ (H s)ᶜ then (Qb s i i).re else 0) := by
-        rw [← Finset.sum_sub_distrib]
-        refine Finset.sum_le_sum fun s _ => ?_
-        have := posSemidef_diag_re_nonneg (hQb_psd s) i
-        split_ifs <;> linarith
-      linarith
-    calc ∑ i, max ((Ptot i i).re - 1) 0
-        ≤ ∑ i, ∑ s, (if i ∈ (H s)ᶜ then (Qb s i i).re else 0) := Finset.sum_le_sum fun i _ => hpt i
-      _ = ∑ s, ∑ i ∈ (H s)ᶜ, (Qb s i i).re := by
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun s _ => ?_
-          rw [Finset.sum_ite_mem, Finset.univ_inter]
-      _ ≤ ∑ _s : Fin 6, Cγ * Λ * (TG / τ ^ 4) := Finset.sum_le_sum fun s _ => hTL s
-      _ = 6 * (Cγ * Λ * (TG / τ ^ 4)) := by simp
-  · -- the off-diagonal Frobenius norm of the bulk
-    set c1 : Fin n → ℝ := cbulk - fun _ => (1 : ℝ) with hc1
-    have hAb1 : Ab - 1 = specMat U c1 := by
-      rw [specMat_sub, specMat_const U hU 1, Complex.ofReal_one, one_smul]
-    have hAbfrob : ∑ i, ∑ j, ‖(Ab - 1) i j‖ ^ 2 ≤
-        (1 + max 1 ((8 - 1) ^ 2)) / (47 / 2000 : ℝ) * P +
-          2 * τ ^ 4 * (12 * P / Real.log (1 + (8 / 1029 : ℝ) * (2 - 1))) + TG / τ ^ 4 := by
-      rw [hAb1, specMat_frob U hU']
-      have hpw : ∀ j, c1 j ^ 2 ≤
-          (if ev j ≤ 8 then (ev j - 1) ^ 2 else 0) +
-            2 * τ ^ 4 * (if 2 * 2 < ev j then ev j - 2 * 2 else 0) + cut (τ ^ 4) (ev j) / τ ^ 4 :=
-        fun j => bulk_pointwise hτ4 (hev0 j)
-      have hbulk := log_permanent_ge_bulk hA hdiag (M := 8) (by norm_num)
-      have hL2 : (1 : ℝ) < 2 := by norm_num
-      have htail := log_permanent_ge_upper_tail hA hdiag hL2
-      have hc0 : 0 < Real.log (1 + (8 / 1029 : ℝ) * (2 - 1)) := Real.log_pos (by norm_num)
-      set T4 := ∑ j, (if 2 * 2 < ev j then ev j - 2 * 2 else 0) with hT4
-      have hT4le : T4 ≤ 12 * P / Real.log (1 + (8 / 1029 : ℝ) * (2 - 1)) := by
-        rw [le_div_iff₀ hc0]
-        linarith
-      calc ∑ j, c1 j ^ 2
-          ≤ ∑ j, ((if ev j ≤ 8 then (ev j - 1) ^ 2 else 0) +
-            2 * τ ^ 4 * (if 2 * 2 < ev j then ev j - 2 * 2 else 0) +
-              cut (τ ^ 4) (ev j) / τ ^ 4) := Finset.sum_le_sum fun j _ => hpw j
-        _ = ∑ j, (if ev j ≤ 8 then (ev j - 1) ^ 2 else 0) + 2 * τ ^ 4 * T4 + TG / τ ^ 4 := by
-            rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
-              ← Finset.sum_div]
-        _ ≤ _ := by gcongr
-    have hQ2frob : ∀ s, ∑ i, ∑ j, ‖Q2 s i j‖ ^ 2 ≤ 4 * (τ ^ 4 * TG * (Cγ * Λ)) := by
-      intro s
-      refine (frob_two_blockRestrict_le (hQb_psd s) (hQop s) (H s)ᶜ).trans ?_
-      linarith [hTLa s]
-    have hentry : ∀ i j, (if i = j then 0 else ‖Ptot i j‖ ^ 2) ≤
-        2 * ‖(Ab - 1) i j‖ ^ 2 + 2 * 6 * ∑ s, ‖Q2 s i j‖ ^ 2 := by
-      intro i j
-      split_ifs with hij
-      · positivity
-      · have h := norm_add_sum_sq_le ((Ab - 1) i j) (fun s => Q2 s i j)
-        have he : (Ab - 1) i j + ∑ s, Q2 s i j = Ptot i j := by
-          rw [hPtot, Matrix.add_apply, Matrix.sub_apply, Matrix.one_apply_ne hij, sub_zero,
-            Matrix.sum_apply]
-        rw [he] at h
-        exact_mod_cast h
-    calc ∑ i, ∑ j, (if i = j then 0 else ‖Ptot i j‖ ^ 2)
-        ≤ ∑ i, ∑ j, (2 * ‖(Ab - 1) i j‖ ^ 2 + 2 * 6 * ∑ s, ‖Q2 s i j‖ ^ 2) :=
-          Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hentry i j
-      _ = 2 * ∑ i, ∑ j, ‖(Ab - 1) i j‖ ^ 2 + 2 * 6 * ∑ s, ∑ i, ∑ j, ‖Q2 s i j‖ ^ 2 := by
-          have hswap : ∑ i, ∑ j, ∑ s, ‖Q2 s i j‖ ^ 2 = ∑ s, ∑ i, ∑ j, ‖Q2 s i j‖ ^ 2 :=
-            (Finset.sum_congr rfl fun i _ => Finset.sum_comm).trans Finset.sum_comm
-          rw [← hswap]
-          simp only [Finset.sum_add_distrib, Finset.mul_sum]
-      _ ≤ _ := by
-          gcongr
-          calc ∑ s, ∑ i, ∑ j, ‖Q2 s i j‖ ^ 2 ≤ ∑ _s : Fin 6, 4 * (τ ^ 4 * TG * (Cγ * Λ)) :=
-                Finset.sum_le_sum fun s _ => hQ2frob s
-            _ = 6 * (4 * (τ ^ 4 * TG * (Cγ * Λ))) := by simp
+  · exact light_band_diagonal_excess hAdec hPtot hQ2 hdiag hQb_psd hTL
+  · exact light_band_offDiag_frob hA hdiag hτ4 hU hU' hQb_psd hQop hTLa hPtot
 
 end Bands
 
@@ -1099,7 +1146,8 @@ theorem final_arith {P u₀ τ C_sp c_der C_F Cγ Λ TG F2 Sq Sqd Dp : ℝ} (hP 
   have : C_sp * (36 * (P / u₀)) = 36 * C_sp * (P / u₀) := by ring
   nlinarith
 
-/-- The spike side of the decoupling: the rescaled spike `tilde(Q)` factors through `ℂ^k` and its trace
+/-- The spike side of the decoupling: the rescaled spike `tilde(Q)` factors through `ℂ^k` and
+its trace
 is `∑ (q_i + √q_i)`. -/
 theorem spike_facts {k : ℕ} {Q : Matrix (Fin n) (Fin n) ℂ} (q : Fin n → Fin k → ℂ)
     (hgram : ∀ i j, Q i j = ∑ r, q i r * star (q j r)) (θ : Fin n → ℝ)
@@ -1503,7 +1551,8 @@ theorem no_boundedBox_violation_eventually (C_box : ℝ) (hC : 1 ≤ C_box) :
     (fun k Q hQ W hQW hk => hsp n (by omega) p hW hcol k Q hQ W hQW hk)
     hτdef c1 c2 c3 c4 c5 c6 c7 c8 c9 c10
 
-/-- **Qualitative bounded-box reduction.** If every violation of permanental dominance by a PSD correlation matrix
+/-- **Qualitative bounded-box reduction.** If every violation of permanental dominance by a
+PSD correlation matrix
 is witnessed by a bounded-box partition (box constant `C_box`), then for all large `n`, every
 `n × n` PSD matrix `A` and every partition `p ⊢ n` satisfy `I_p(A) ≤ per A`, both being real. -/
 theorem exists_normImmanant_le_permanent_of_boundedBox (C_box : ℝ) (hC : 1 ≤ C_box)

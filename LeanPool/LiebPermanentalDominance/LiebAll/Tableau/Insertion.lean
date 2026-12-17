@@ -38,7 +38,8 @@ theorem trSpecht_relabel (p : Nat.Partition n) (τ : Perm (Fin n))
   | zero => rw [map_zero]
   | add a b ha hb => rw [map_add, trSpecht_add, ha, hb, trSpecht_add]
   | single σ z =>
-    rw [relabel, domCongr_single, MulAut.conj_apply, trSpecht_single, spechtChar_conj, trSpecht_single]
+    rw [relabel, domCongr_single, MulAut.conj_apply, trSpecht_single, spechtChar_conj,
+      trSpecht_single]
 
 theorem relabel_markedStar (τ : Perm (Fin n)) (z : ℂ) (i : Fin n) :
     relabel τ (markedStar z i) = markedStar z (τ i) := by

@@ -42,7 +42,7 @@ theorem exists_mesh (l : ℕ) (hr : 0 < r) (F : ℕ → ℝ) :
   min (q*(j+1)/r + 2/N) (3/20) / (4*β^2*N)
 
 private theorem pair_fraction (hn : 961 ≤ n) (hN : 0 < N) (hNn : N ≤ n)
-    (hq : (l:ℝ) ≤ q*n) (hr : 0 < r) (hij : i*r < (j+1)*l) (hk : 2*k ≤ i) :
+    (hq : (l : ℝ) ≤ q * n) (hr : 0 < r) (hij : i * r < (j + 1) * l) (hk : 2 * k ≤ i) :
     (pairFactor (n/2) k)^2 * 4 / ((i+2:ℝ)*n) ≤ min (q*(j+1)/r + 2/N) (3/20) := by
   have hp : (0:ℝ) < n := hN.trans_le hNn
   have hi : (i:ℝ)*r < (j+1:ℝ)*l := by exact_mod_cast hij
@@ -59,7 +59,7 @@ private theorem pair_fraction (hn : 961 ≤ n) (hN : 0 < N) (hNn : N ≤ n)
   linarith only [pair_le_global (by omega : 480 ≤ n/2) (by omega : 2*(n/2) ≤ n) hk]
 
 theorem pairRate_ge (hn : 961 ≤ n) (hN : 0 < N) (hNn : N ≤ n)
-    (hq : (l:ℝ) ≤ q*n) (hr : 0 < r) (hij : i*r < (j+1)*l) (hk : 2*k ≤ i)
+    (hq : (l : ℝ) ≤ q * n) (hr : 0 < r) (hij : i * r < (j + 1) * l) (hk : 2 * k ≤ i)
     (hβ : 0 < β) :
     (pairFactor (n/2) k)^2 / ((i+2:ℝ)*β^2*(n:ℝ)^2) ≤ pairRate β N q r j := by
   have hp : (0:ℝ) < n := hN.trans_le hNn
@@ -79,8 +79,9 @@ private theorem linearRate_ge (hN : 0 < N) (hNn : N ≤ n) (i : ℕ) :
 
 private theorem tilted_le_prod (hn : 961 ≤ n) (hN : 0 < N) (hNn : N ≤ n)
     (hβ : 0 < β) (f : ℕ → ℝ) (hf : ∀ i < l, 0 ≤ f i)
-    (hs : ∀ i, i+2 ≤ l → ∀ k, 2*k ≤ i →
-      linearRate N * f i + (pairFactor (n/2) k)^2 / ((i+2:ℝ)*β^2*(n:ℝ)^2) ≤ f i * f (i+1))
+    (hs : ∀ i, i + 2 ≤ l → ∀ k, 2 * k ≤ i →
+      linearRate N * f i + (pairFactor (n / 2) k) ^ 2 / ((i + 2 : ℝ) * β ^ 2 * (n : ℝ) ^ 2) ≤ f i *
+        f (i + 1))
     (z : ℕ) (hz : z ≤ l) (k : ℕ) :
     tilted n z k β ≤ ∏ i ∈ range z, f i := by
   have hp (z : ℕ) (hz : z ≤ l) : 0 ≤ ∏ i ∈ range z, f i :=
@@ -114,9 +115,9 @@ private theorem tilted_le_prod (hn : 961 ≤ n) (hN : 0 < N) (hNn : N ≤ n)
       exact hp _ hz
 
 theorem tilted_product (hn : 961 ≤ n) (hN : 0 < N) (hNn : N ≤ n)
-    (hq : (l:ℝ) ≤ q*n) (hr : 0 < r) (hβ : 0 < β)
+    (hq : (l : ℝ) ≤ q * n) (hr : 0 < r) (hβ : 0 < β)
     (F : ℕ → ℝ) (hf : ∀ j < r, 0 ≤ F j)
-    (hstep : ∀ j < r, linearRate N * F j + pairRate β N q r j ≤ (F j)^2)
+    (hstep : ∀ j < r, linearRate N * F j + pairRate β N q r j ≤ (F j) ^ 2)
     (k : ℕ) :
     (tilted n l k β)^r ≤ (∏ j ∈ range r, F j)^l := by
   obtain ⟨f,hf₁,hf₂⟩ := exists_mesh l hr F

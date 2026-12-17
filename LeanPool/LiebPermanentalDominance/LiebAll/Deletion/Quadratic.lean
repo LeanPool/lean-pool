@@ -22,7 +22,7 @@ namespace Lieb.Deletion
 
 variable {z j v p : ℝ}
 
-private theorem intercept (hz : 1/5 ≤ z) (hu : z ≤ 1) :
+private theorem intercept (hz : 1 / 5 ≤ z) (hu : z ≤ 1) :
     0 ≤ 100*z^2*(z-1/2)^2 + 10*z*(1-z) - 1 := by
   rcases le_total z (4/5) with h | h
   · have h₁ := mul_nonneg (sub_nonneg.mpr hz) (sub_nonneg.mpr h)
@@ -34,11 +34,11 @@ private theorem intercept (hz : 1/5 ≤ z) (hu : z ≤ 1) :
       gcongr
     linarith only [h₁, mul_nonneg h₀.le (sub_nonneg.mpr hu)]
 
-private theorem slope (hz : 1/5 ≤ z) (hu : z ≤ 1) : 0 ≤ 30*z - 25*z^2 - 1 := by
+private theorem slope (hz : 1 / 5 ≤ z) (hu : z ≤ 1) : 0 ≤ 30*z - 25*z^2 - 1 := by
   linarith only [mul_nonneg (sub_nonneg.mpr hz) (sub_nonneg.mpr hu)]
 
-private theorem minimum_bound (hz : 1/5 ≤ z) (hu : z ≤ 1) (hj : 0 ≤ j)
-    (hp : p = 4*z/(1+z)) :
+private theorem minimum_bound (hz : 1 / 5 ≤ z) (hu : z ≤ 1) (hj : 0 ≤ j)
+    (hp : p = 4 * z / (1 + z)) :
     0 ≤ z^2 + (1/5+z)*(1+z)*j - (1+z)^2*j*p/4 -
       (j+1+p)*(z-1/5)^2/p - (1-z)*(z-1/5)/2 - p*(1-z)^2/(16*(1+p)) := by
   have hz' : 0 < z := by linarith
@@ -53,8 +53,8 @@ private theorem minimum_bound (hz : 1/5 ≤ z) (hu : z ≤ 1) (hj : 0 ≤ j)
   field_simp
   ring
 
-theorem residual_large (hz : 1/5 ≤ z) (hu : z ≤ 1) (hj : 0 ≤ j)
-    (hp : p = 4*z/(1+z)) (v : ℝ) :
+theorem residual_large (hz : 1 / 5 ≤ z) (hu : z ≤ 1) (hj : 0 ≤ j)
+    (hp : p = 4 * z / (1 + z)) (v : ℝ) :
     0 ≤ z^2 + (1/5-z)*v + (1/5+z)*(1+z)*j +
       p*(v^2-(1-z)*v)/(4*(j+1+p)) - (1+z)^2*j*p/4 := by
   have hz' : 0 < z := by linarith

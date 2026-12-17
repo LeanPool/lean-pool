@@ -76,7 +76,8 @@ theorem supportMass_le_bound (p : Nat.Partition n) (hlo : lo ≤ n) (hhi : n ≤
 
 @[simp] theorem mass_zero (p : Nat.Partition n) : mass p 0 = 1 := by
   have h := moment_range p (Nat.zero_le n)
-  simpa only [moment_zero, Nat.zero_add, sum_range_one, Nat.descFactorial_zero, Nat.cast_one, one_mul] using h.symm
+  simpa only [moment_zero, Nat.zero_add, sum_range_one, Nat.descFactorial_zero, Nat.cast_one,
+    one_mul] using h.symm
 
 @[simp] theorem mass_one (p : Nat.Partition n) : mass p 1 = 0 := by
   unfold mass

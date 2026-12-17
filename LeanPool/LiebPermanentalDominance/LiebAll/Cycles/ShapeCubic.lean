@@ -7,6 +7,7 @@ module
 
 public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.RowArea
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Field
 
 /-! # Uniform bounds on the first moment and the hook product -/
 
@@ -19,7 +20,7 @@ open Finset Lieb YoungDiagram Real
 variable {n h : ℕ} {w c Z : ℝ}
 
 private theorem cubic {a b x y : ℝ} (ha : 0 ≤ a)
-    (hy : 0 ≤ y) (hs : b*x^2 ≤ a*y) :
+    (hy : 0 ≤ y) (hs : b * x ^ 2 ≤ a * y) :
     27*b*(a*x*y-b*x^3)^2 ≤ 4*a^3*y^3 := by
   have hp : 0 ≤ 4*a*y - 3*b*x^2 := by linarith only [mul_nonneg ha hy, hs]
   nlinarith only [mul_nonneg hp (sq_nonneg (a*y-3*b*x^2))]
@@ -27,8 +28,8 @@ private theorem cubic {a b x y : ℝ} (ha : 0 ≤ a)
 theorem linear_upper (p : Nat.Partition n)
     (he : (ofPartition p).colLen 0 = h)
     (hrow : ∀ i < h, h ≤ (ofPartition p).rowLen i)
-    (hw : ((ofPartition p).rowLen 0:ℝ) ≤ w*h)
-    (hs : h*h ≤ n) (hc : 0 ≤ c) (ht : 4*(w+1)^2 ≤ 27*c^2) :
+    (hw : ((ofPartition p).rowLen 0 : ℝ) ≤ w * h)
+    (hs : h * h ≤ n) (hc : 0 ≤ c) (ht : 4 * (w + 1) ^ 2 ≤ 27 * c ^ 2) :
     2*(contentSum p : ℝ) ≤ c*n*sqrt n := by
   have hu := rowArea_le (ofPartition p) (card_ofPartition _) he hrow hw
   have hl := columnArea_lower (ofPartition p) he hrow
@@ -45,8 +46,8 @@ theorem linear_upper (p : Nat.Partition n)
 
 theorem hook_average (μ : YoungDiagram) (hn : μ.card = n) (hn' : 0 < n)
     (he : μ.colLen 0 = h) (hrow : ∀ i < h, h ≤ μ.rowLen i)
-    (hw : (μ.rowLen 0:ℝ) ≤ w*h) (hw' : 0 < w) (hs : h*h ≤ n)
-    (hc : (w+2)^3 ≤ 27*w*c) :
+    (hw : (μ.rowLen 0 : ℝ) ≤ w * h) (hw' : 0 < w) (hs : h * h ≤ n)
+    (hc : (w + 2) ^ 3 ≤ 27 * w * c) :
     ((∑ x ∈ μ.cells, (hookLength μ x:ℝ)) / n)^2 ≤ c*n := by
   have hu := rowArea_le μ hn he hrow hw
   have hv := columnArea_upper μ hn he
@@ -81,8 +82,8 @@ private theorem prod_le_avg_pow {ι : Type*} (s : Finset ι) (f : ι → ℝ)
 
 theorem hook_exp_bound (μ : YoungDiagram) (hn : μ.card = n) (hn' : 0 < n)
     (he : μ.colLen 0 = h) (hrow : ∀ i < h, h ≤ μ.rowLen i)
-    (hw : (μ.rowLen 0:ℝ) ≤ w*h) (hw' : 0 < w) (hs : h*h ≤ n)
-    (hc : (w+2)^3 ≤ 27*w*exp (Z-1)) :
+    (hw : (μ.rowLen 0 : ℝ) ≤ w * h) (hw' : 0 < w) (hs : h * h ≤ n)
+    (hc : (w + 2) ^ 3 ≤ 27 * w * exp (Z - 1)) :
     (n.factorial:ℝ) / (sytCount μ:ℝ)^2 ≤ exp (Z*n) := by
   let p := ∏ x ∈ μ.cells, (hookLength μ x:ℝ)
   have hpos : 0 < p := prod_hookLength_pos μ

@@ -69,15 +69,15 @@ theorem accepts_selected (n j : ℕ) (hj : j < (select n).top / 2) :
 hypotheses give the shape bounds in the selected cell, the short masses
 and the first ten coefficients. No additional numerical premise is
 needed for the supports above twenty. -/
-theorem immanant_le {n h : ℕ} (hn : n ≤ 219) (hh : 12 ≤ h) (hsq : h*h ≤ n)
+theorem immanant_le {n h : ℕ} (hn : n ≤ 219) (hh : 12 ≤ h) (hsq : h * h ≤ n)
     (p : Nat.Partition n) {A : Matrix (Fin n) (Fin n) ℂ} (hdiag : ∀ i, A i i = 1)
     {H x : ℝ} (hH : 0 ≤ H) (hx : 0 ≤ x)
-    (hsigned : SignedHypothesis A H x (15/4) (matchCap n))
+    (hsigned : SignedHypothesis A H x (15 / 4) (matchCap n))
     (hA : ∀ y ∈ (YoungDiagram.ofPartition p).cells,
-      ((y.2 : ℝ) - y.1)^2 ≤ (cellFor n h).A / (Cell.scale : ℝ) * n)
-    (hU : Tableau.contentSq p ≤ (cellFor n h).U / (Cell.scale : ℝ) * (n : ℝ)^2)
-    (hG : (cellFor n h).G / (Cell.scale : ℝ) * (n : ℝ)^3 ≤ (contentSum p : ℝ)^2)
-    (hZ : (n.factorial : ℝ) / (sytCount (YoungDiagram.ofPartition p) : ℝ)^2 ≤
+      ((y.2 : ℝ) - y.1) ^ 2 ≤ (cellFor n h).A / (Cell.scale : ℝ) * n)
+    (hU : Tableau.contentSq p ≤ (cellFor n h).U / (Cell.scale : ℝ) * (n : ℝ) ^ 2)
+    (hG : (cellFor n h).G / (Cell.scale : ℝ) * (n : ℝ) ^ 3 ≤ (contentSum p : ℝ) ^ 2)
+    (hZ : (n.factorial : ℝ) / (sytCount (YoungDiagram.ofPartition p) : ℝ) ^ 2 ≤
       Real.exp ((cellFor n h).Z / (Cell.scale : ℝ) * n))
     (hE : ∀ j ≤ 20, Tableau.mass p j ≤ Tableau.ratio ((cellFor n h).initial j))
     (hs : ∀ k, 1 ≤ k → k ≤ 10 → units * shortCoeff p (matchCap n k) k ≤

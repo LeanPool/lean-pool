@@ -80,7 +80,7 @@ private theorem cancel_mass (a b c d e : ℝ) (ha : 0 < a) :
 
 open scoped Classical in
 theorem Bounded.scale_rest (y : Fin n → ℝ) (f : Fixed a b ↪ Fin n)
-    (hC : Bounded (scale D y) (M/2)) :
+    (hC : Bounded (scale D y) (M / 2)) :
     Bounded (scale (restrict D f) (fun i => y i.val)) (M/2) := by
   have he : scale (restrict D f) (fun i => y i.val) = restrict (scale D y) f := by
     ext i j : 1
@@ -90,7 +90,7 @@ theorem Bounded.scale_rest (y : Fin n → ℝ) (f : Fixed a b ↪ Fin n)
 
 open scoped Classical in
 theorem fixed_bound (hd : ∀ i j, D i j = conj (D j i)) (y : Fin n → ℝ) (hy : ∀ i, 0 < y i)
-    (hC : Bounded (scale D y) (M/2)) (hm : 0 ≤ M) (k : Fin b → ℕ) (f : Fixed a b ↪ Fin n) :
+    (hC : Bounded (scale D y) (M / 2)) (hm : 0 ≤ M) (k : Fin b → ℕ) (f : Fixed a b ↪ Fin n) :
     ‖shortTerm D f * ∑ g : Slots k ↪ Rest f, slotTerm k (pivot D f) (restrict D f) g‖ ≤
       Real.exp (cost y) * M^(∑ l, (k l+1)) *
         ∑ g : Fin b ↪ Rest f, edgeProduct (edgeMass D y) (combine f g) := by
@@ -106,7 +106,7 @@ theorem fixed_bound (hd : ∀ i j, D i j = conj (D j i)) (y : Fin n → ℝ) (hy
 
 open scoped Classical in
 theorem signed_diagonal (hd : ∀ i j, D i j = conj (D j i)) (y : Fin n → ℝ) (hy : ∀ i, 0 < y i)
-    (hC : Bounded (scale D y) (M/2)) (hm : 0 ≤ M) :
+    (hC : Bounded (scale D y) (M / 2)) (hm : 0 ≤ M) :
     SignedHypothesis D (cost y) (frobSq D y) M (saving n) := by
   apply signedHypothesis_of_circuits
   intro a b k _ hsize
@@ -133,7 +133,7 @@ open scoped Classical in
 theorem signed {A : Matrix (Fin n) (Fin n) ℂ}
     (he : ∀ i j, i ≠ j → D i j = A i j)
     (hd : ∀ i j, D i j = conj (D j i)) (y : Fin n → ℝ) (hy : ∀ i, 0 < y i)
-    (hC : Bounded (scale D y) (M/2)) (hm : 0 ≤ M) :
+    (hC : Bounded (scale D y) (M / 2)) (hm : 0 ≤ M) :
     SignedHypothesis A (cost y) (frobSq A y) M (saving n) := by
   have hf : frobSq D y = frobSq A y := by
     unfold frobSq

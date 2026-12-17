@@ -42,13 +42,13 @@ theorem greedy_sum (hs : h * h ≤ n) (hw : n ≤ h * w) :
   omega
 
 private theorem greedy_before {i : ℕ} (hh : h ≤ w)
-    (hi : i < (n - h*h) / (w - h)) : greedy n h w i = w := by
+    (hi : i < (n - h * h) / (w - h)) : greedy n h w i = w := by
   have ht := (Nat.mul_le_mul_right (w-h) hi).trans (Nat.div_mul_le_self (n-h*h) (w-h))
   rw [Nat.succ_mul] at ht
   unfold greedy
   omega
 
-private theorem greedy_after {i : ℕ} (hi : (n - h*h) / (w - h) < i) : greedy n h w i = h := by
+private theorem greedy_after {i : ℕ} (hi : (n - h * h) / (w - h) < i) : greedy n h w i = h := by
   by_cases hh : h < w
   · have ht := (Nat.div_lt_iff_lt_mul (Nat.sub_pos_of_lt hh)).mp hi
     unfold greedy

@@ -22,10 +22,12 @@ This file completes the bounded-box programme in `paper/paper.tex` for wide diag
   proved without factorials: every summand is `(-1)^{|S|}` times an `S`-independent weight times an
   interlacing indicator, the signed indicators factor row by row, and the rows force `ν = λ`;
 * **the functional in `paper/paper.tex`** at `a ≥ 20 r`: `L` is evaluation at `a - 1/2` on
-  polynomials and on the simple fractions `1/u^{\underline s}`, `s ≤ 5r`, and `0` on the higher ones;
+  polynomials and on the simple fractions `1/u^{\underline s}`, `s ≤ 5r`, and `0` on the
+  higher ones;
   it respects rational identities, passes the rectangle tests, and by the rectangle transfer passes
   the tests for every tail;
-* **the width-drop theorem**: for `λ` with `h ≥ 3` rows and first row `a ≥ 20 (h - 1)`, `I_λ(A)` is at
+* **the width-drop theorem**: for `λ` with `h ≥ 3` rows and first row `a ≥ 20 (h - 1)`,
+  `I_λ(A)` is at
   most a convex combination of `I_ν(A)` over `ν` with fewer rows and first row at least `a`;
 * **dominance for wide diagrams**: `I_λ(A) ≤ per(A)` whenever `λ` has at most two rows or
   `a ≥ 20 (h - 1)`, by induction on the number of rows from two-row dominance.
@@ -126,8 +128,10 @@ theorem blockLeftAlg_centralIdempotent_mul_eq_zero {m : ℕ} (μ : Nat.Partition
   · subst hγq
     simp only [↓reduceIte, one_smul]
     have hz : spechtAct γ (blockLeftAlg (Nat.le_succ m) (centralIdempotent μ)) = 0 := by
-      refine spechtAct_eq_zero_of_trace_eq_zero γ _ (by rw [← map_mul, centralIdempotent_mul_self]) ?_
-      rw [trace_spechtAct_blockLeftAlg_centralIdempotent, res_one_mult_eq, ite_eq_right_iff.2 (fun h' => absurd h' h)]
+      refine spechtAct_eq_zero_of_trace_eq_zero γ _ (by rw [← map_mul,
+        centralIdempotent_mul_self]) ?_
+      rw [trace_spechtAct_blockLeftAlg_centralIdempotent, res_one_mult_eq,
+        ite_eq_right_iff.2 (fun h' => absurd h' h)]
       simp
     have := congrArg Subtype.val (LinearMap.congr_fun hz ⟨v, hv⟩)
     simpa using this
@@ -386,7 +390,8 @@ theorem trace_spechtAct_sum_smul {n : ℕ} (ν : Nat.Partition n) {ι : Type*} (
   ring
 
 open Classical in
-/-- The normalized Pieri evaluation `E_{p,β}(z)_ν = [ν/β horizontal] ∏_{x ∈ ν/β} (z + c(x)) / z^{\overline p}`. -/
+/-- The normalized Pieri evaluation `E_{p,β}(z)_ν = [ν/β horizontal] ∏_{x ∈ ν/β} (z + c(x)) /
+z^{\overline p}`. -/
 @[expose] noncomputable def pieriEval {t : ℕ} (β : Nat.Partition t) (p : ℕ) (z : ℂ)
     (ν : Nat.Partition (t + p)) : ℂ :=
   if IsHorizStripOver (YoungDiagram.ofPartition β) (YoungDiagram.ofPartition ν) then
@@ -554,7 +559,8 @@ section Functional
 /-- The rising factorial `x^{\overline k}`. -/
 @[expose] noncomputable def risingProdR (x : ℝ) (k : ℕ) : ℝ := ∏ i ∈ range k, (x + i)
 
-/-- The values `L[u^j / u^{\underline k}]` of the functional in `paper/paper.tex`: evaluation at `z` on the
+/-- The values `L[u^j / u^{\underline k}]` of the functional in `paper/paper.tex`: evaluation
+at `z` on the
 polynomial part and on the simple fractions `1 / u^{\underline s}` with `s ≤ K`, and `0` on the
 higher fractions. -/
 @[expose] noncomputable def lMonom (z : ℝ) (K : ℕ) : ℕ → ℕ → ℝ
@@ -610,14 +616,18 @@ theorem lEval_X_sub_C_mul_zero (ρ : ℝ) (Q : Polynomial ℝ) :
 theorem lEval_one (k : ℕ) : lEval z K k 1 = if k ≤ K then (fallingProdR z k)⁻¹ else 0 := by
   rw [← monomial_zero_one, lEval_monomial, mul_one, lMonom]
 
-theorem fallingProdR_succ (x : ℝ) (k : ℕ) : fallingProdR x (k + 1) = fallingProdR x k * (x - k) := by
+theorem fallingProdR_succ (x : ℝ) (k : ℕ) : fallingProdR x (k + 1) = fallingProdR x k *
+    (x - k) := by
   rw [fallingProdR, prod_range_succ]; rfl
 
 /-- For `k ≤ K` the functional is evaluation at `z`. -/
 theorem lMonom_of_le (hz : ∀ i < K, z - i ≠ 0) :
     ∀ j k, k ≤ K → lMonom z K j k = z ^ j / fallingProdR z k
   | 0, k, hk => by rw [lMonom, ite_eq_left_iff.2 (fun h => absurd hk h), pow_zero, one_div]
-  | j + 1, 0, _ => by rw [lMonom, lMonom_of_le hz j 0 (Nat.zero_le _)]; simp [fallingProdR, pow_succ]; ring
+  | j + 1, 0, _ => by
+    rw [lMonom, lMonom_of_le hz j 0 (Nat.zero_le _)]
+    simp [fallingProdR, pow_succ]
+    ring
   | j + 1, k + 1, hk => by
     rw [lMonom, lMonom_of_le hz j k (by omega), lMonom_of_le hz j (k + 1) hk, fallingProdR_succ]
     have hF : fallingProdR z k ≠ 0 := Finset.prod_ne_zero_iff.2 fun i hi =>
@@ -669,7 +679,8 @@ theorem sum_lEval_eq_of_eventually {ι : Type*} (s : Finset ι) (c : ι → ℝ)
   set T : Polynomial ℝ := ∑ i ∈ s, c i • (Q i * ∏ j ∈ Ico (k i) M, (X - C (j : ℝ))) with hT
   have hTL : lEval z K M T = ∑ i ∈ s, c i * lEval z K (k i) (Q i) := by
     rw [hT, map_sum]
-    exact Finset.sum_congr rfl fun i hi => by rw [map_smul, lEval_mul_prod_Ico _ (hkM i hi), smul_eq_mul]
+    exact Finset.sum_congr rfl fun i hi => by rw [map_smul, lEval_mul_prod_Ico _ (hkM i hi),
+      smul_eq_mul]
   have hTR : T = R * ∏ j ∈ Ico 0 M, (X - C (j : ℝ)) := by
     refine Polynomial.eq_of_infinite_eval_eq _ _ ?_
     refine Set.infinite_of_not_bddAbove fun ⟨b, hb⟩ => ?_
@@ -713,7 +724,8 @@ theorem eval_rectPoly (a : ℝ) (d l : ℕ) (u : ℝ) : (rectPoly a d l).eval u 
     exact Finset.prod_congr rfl fun i _ => by ring
   · exact Finset.prod_congr rfl fun i _ => by ring
 
-/-- Every function in the rectangle cone is a polynomial whose image under a linear functional that is
+/-- Every function in the rectangle cone is a polynomial whose image under a linear functional
+that is
 nonnegative on the rectangle polynomials is nonnegative. -/
 theorem exists_poly_of_inRectCone (Φ : Polynomial ℝ →ₗ[ℝ] ℝ) (a : ℝ) {d D : ℕ} {f : ℝ → ℝ}
     (hf : InRectCone d D f) (hΦ : ∀ d', d ≤ d' → d' ≤ D → 0 ≤ Φ (rectPoly a d' (D - d'))) :
@@ -731,7 +743,8 @@ theorem exists_poly_of_inRectCone (Φ : Polynomial ℝ →ₗ[ℝ] ℝ) (a : ℝ
 
 /-- **Rectangle transfer for polynomials.** If a linear functional is nonnegative on the rectangle
 polynomials `F_{d', d+m-d'}`, `d' ≥ d`, then its value on the tail polynomial
-`(-1)^d (u-a)^{\underline d} ∏_j (u - a + c_j)`, `c_j ≥ j + 1`, is at least its value on `F_{d,m}`. -/
+`(-1)^d (u-a)^{\underline d} ∏_j (u - a + c_j)`, `c_j ≥ j + 1`, is at least its value on
+`F_{d,m}`. -/
 theorem rectPoly_le_of_tail (Φ : Polynomial ℝ →ₗ[ℝ] ℝ) (a : ℝ) (d m : ℕ) (c : ℕ → ℝ)
     (hc : ∀ j < m, (j : ℝ) + 1 ≤ c j)
     (hΦ : ∀ d', d ≤ d' → d' ≤ d + m → 0 ≤ Φ (rectPoly a d' (d + m - d'))) (Q : Polynomial ℝ)
@@ -983,7 +996,8 @@ theorem pow_le_eval_rectPoly {d l : ℕ} (hdl : d + l = r) :
   have hval : (rectPoly a d l).eval (zPt a) =
       (∏ i ∈ range d, ((1 : ℝ) / 2 + i)) * ∏ i ∈ range l, ((1 : ℝ) / 2 + i) := by
     rw [eval_rectPoly, rectF, zPt]
-    have h1 : ∏ i ∈ range d, ((a : ℝ) - 1 / 2 - a - i) = (-1) ^ d * ∏ i ∈ range d, ((1 : ℝ) / 2 + i) := by
+    have h1 : ∏ i ∈ range d, ((a : ℝ) - 1 / 2 - a - i) = (-1) ^ d * ∏ i ∈ range d, ((1 : ℝ) / 2 +
+      i) := by
       rw [show ∏ i ∈ range d, ((a : ℝ) - 1 / 2 - a - i) = ∏ i ∈ range d, (-((1 : ℝ) / 2 + i)) from
         Finset.prod_congr rfl fun i _ => by ring, Finset.prod_neg, Finset.card_range]
     have h2 : ∏ i ∈ range l, ((a : ℝ) - 1 / 2 - a + 1 + i) = ∏ i ∈ range l, ((1 : ℝ) / 2 + i) :=
@@ -1074,7 +1088,8 @@ theorem rect_crossing_test (hr : 1 ≤ r) (ha : 20 * r ≤ a) {d : ℕ} (hd : d 
 
 /-- **The tail tests for a general tail at `a ≥ 20 r`.** For
 `Q(u) = (-1)^d (u - a)^{\underline d} ∏_{j<m} (u - a + c_j)` with `d + m = r` and `c_j ≥ j + 1`:
-`Q(a - 1/2) > 0`, and `Q(z) - (-1)^k r^{\overline k} L[Q / u^{\underline k}] ≥ 0` for all `k ≥ 1`. -/
+`Q(a - 1/2) > 0`, and `Q(z) - (-1)^k r^{\overline k} L[Q / u^{\underline k}] ≥ 0` for all `k ≥
+1`. -/
 theorem tail_tests (hr : 1 ≤ r) (ha : 20 * r ≤ a) (d m : ℕ) (hdm : d + m = r) (c : ℕ → ℝ)
     (hc : ∀ j < m, (j : ℝ) + 1 ≤ c j) (Q : Polynomial ℝ)
     (hQ : ∀ u, Q.eval u = (-1) ^ d * (∏ i ∈ range d, (u - a - i)) *
@@ -1162,7 +1177,8 @@ theorem fst_lt_of_mem {N : YoungDiagram} {R : ℕ} (hN : N.colLen 0 ≤ R) {x : 
 /-- A product over a skew diagram `N / B`, row by row. -/
 theorem prod_cells_sdiff {M : Type*} [CommMonoid M] (B N : YoungDiagram) (R : ℕ)
     (hN : N.colLen 0 ≤ R) (f : ℕ × ℕ → M) :
-    ∏ x ∈ N.cells \ B.cells, f x = ∏ i ∈ range R, ∏ j ∈ Ico (B.rowLen i) (N.rowLen i), f (i, j) := by
+    ∏ x ∈ N.cells \ B.cells, f x = ∏ i ∈ range R, ∏ j ∈ Ico (B.rowLen i) (N.rowLen i), f (i,
+      j) := by
   refine Finset.prod_finset_product _ _ _ fun x => ?_
   obtain ⟨i, j⟩ := x
   simp only [Finset.mem_sdiff, YoungDiagram.mem_cells, Finset.mem_range, Finset.mem_Ico]
@@ -1479,7 +1495,8 @@ theorem qPoly_mul_pieriEvalR (hΛ : Λ.colLen 0 = r + 1) {S : Finset ℕ} (hSr :
   simp only [Nat.cast_zero, add_zero, Nat.sub_zero]
   rw [show -x - (r : ℝ) = -(r : ℝ) - x by ring]
   generalize (∏ i ∈ range r, if i ∈ S then rhoR Λ i - x else 1) = P1
-  generalize (∏ i ∈ range r, pp (-x + (baseRow Λ r S i : ℝ) - i) (N.rowLen i - baseRow Λ r S i)) = P2
+  generalize (∏ i ∈ range r, pp (-x + (baseRow Λ r S i : ℝ) - i)
+    (N.rowLen i - baseRow Λ r S i)) = P2
   field_simp
 
 /-- The signed sum over all subsets factors row by row. -/
@@ -1615,7 +1632,8 @@ theorem eq_of_condRow_iff (hΛ : Λ.colLen 0 = r + 1) {N : YoungDiagram}
   · exact hrows i (by omega)
 
 open Classical in
-/-- **The identity in `paper/paper.tex`.** Let `λ` have `r + 1` rows and first row `a`. For every integer
+/-- **The identity in `paper/paper.tex`.** Let `λ` have `r + 1` rows and first row `a`. For
+every integer
 `u ≥ a + r` and every diagram `ν` with `|ν| = |λ|`,
 `∑_S Q_S(u) E_S(-u)_ν = (u + 1)^{\overline r} [ν = λ]`. -/
 theorem identity_0070 (hΛ : Λ.colLen 0 = r + 1) (u : ℕ) (hu : Λ.rowLen 0 + r ≤ u)
@@ -1893,7 +1911,8 @@ theorem ofPartition_wdBase (hΛ : Λ.colLen 0 = r + 1) (hn : Λ.card = n) {S : F
 @[expose] def wdRange (Λ : YoungDiagram) (r n : ℕ) (S : Finset ℕ) : Finset ℕ :=
   range (min (n - pStrip Λ r S) (pStrip Λ r S) + 1)
 
-/-- The scaled crossing weight `C(t,k) p^{\underline k} (Q_S(z) / r^{\overline k} - (-1)^k L[Q_S m_k])`. -/
+/-- The scaled crossing weight `C(t,k) p^{\underline k} (Q_S(z) / r^{\overline k} - (-1)^k
+L[Q_S m_k])`. -/
 @[expose] noncomputable def wdAlpha (Λ : YoungDiagram) (r n : ℕ) (S : Finset ℕ) (k : ℕ) : ℝ :=
   ((n - pStrip Λ r S).choose k * (pStrip Λ r S).descFactorial k : ℝ) *
     ((qPoly Λ r S).eval (zPt (Λ.rowLen 0)) / risingProdR r k -
@@ -2052,7 +2071,8 @@ theorem wdW_eq (hΛ : Λ.colLen 0 = r + 1) (hn : Λ.card = n) (hr1 : 1 ≤ r) (�
           ((n - pStrip Λ r S).choose k * (pStrip Λ r S).descFactorial k : ℝ) * (-1) ^ k *
             wdCol hΛ hn S k ν * (qPoly Λ r S).eval (u : ℝ) / fallingProdR u k =
           (qPoly Λ r S).eval (u : ℝ) * (f *
-            pieriEvalR (baseDiag Λ r S) (YoungDiagram.ofPartition ν) (pStrip Λ r S) (-(u : ℝ))) := by
+            pieriEvalR (baseDiag Λ r S) (YoungDiagram.ofPartition ν) (pStrip Λ r S)
+              (-(u : ℝ))) := by
         intro S hS
         rw [← sum_wdCol_falling hΛ hn hS ν hu', Finset.mul_sum]
         exact Finset.sum_congr rfl fun k _ => by ring

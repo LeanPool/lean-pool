@@ -59,7 +59,8 @@ theorem zero_weight (ha : 0 ≤ a) (hab : a ≤ b) :
     ∫ x in Ioc a b, exp (-x) = exp (-a) - exp (-b) := by
   have hi : IntegrableOn (fun x : ℝ => exp (-x)) (Ioi a) := by
     simpa using (Scalar.gamma_integrable 0).mono_set (Ioi_subset_Ioi ha)
-  exact eq_sub_of_add_eq (by rw [← integral_exp_neg_Ioi b, ← split_tail hab hi, integral_exp_neg_Ioi])
+  exact eq_sub_of_add_eq (by rw [← integral_exp_neg_Ioi b, ← split_tail hab hi,
+    integral_exp_neg_Ioi])
 
 theorem first_tail (ha : 0 ≤ a) :
     ∫ x in Ioi a, x * exp (-x) = (1+a)*exp (-a) := by

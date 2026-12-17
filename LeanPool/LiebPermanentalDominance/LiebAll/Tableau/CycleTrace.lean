@@ -59,7 +59,8 @@ theorem markedTrace_move (p : Nat.Partition n) (z : ℂ) (i : Fin n) (Q : ℂ[X]
   have hswap : τ * swap a i = swap (τ a) i * τ := by
     conv_rhs => rw [← show τ i = i from hi]
     rw [swap_apply_apply, inv_mul_cancel_right]
-  rw [hi, ← mul_assoc, hswap, mul_assoc (swap _ _) τ σ, hc.eq, ← mul_assoc (swap _ _), mul_assoc _ τ,
+  rw [hi, ← mul_assoc, hswap, mul_assoc (swap _ _) τ σ, hc.eq, ← mul_assoc (swap _ _),
+    mul_assoc _ τ,
     mul_inv_cancel, mul_one] at h
   exact h
 
