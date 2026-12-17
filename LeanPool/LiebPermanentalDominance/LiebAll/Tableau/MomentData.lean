@@ -22,7 +22,7 @@ structure Data where
   hi : ℕ
   /-- The upper endpoint of the normalized content support. -/
   a : ℕ × ℕ
-  /-- The upper bound on the normalized second content moment used to bound the transition measure. -/
+  /-- Upper bound on the normalized second content moment for the transition measure. -/
   U : ℕ × ℕ
   /-- The upper estimate for the first moment on the support. -/
   first : ℕ × ℕ

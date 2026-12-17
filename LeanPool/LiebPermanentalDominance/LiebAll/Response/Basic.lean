@@ -31,7 +31,7 @@ open Real MeasureTheory Set
 /-- The quadratic penalty at the given slope parameter. -/
 @[expose] noncomputable def L (q : ℝ) := 2*κ*q*(15/4-q)
 
-/-- The response profile with its quadratic small-argument and logarithmic large-argument pieces. -/
+/-- The quadratic-to-logarithmic response profile. -/
 @[expose] noncomputable def f (u : ℝ) :=
   if u ≤ 2 then 303/1000*u+21/1000*u^2 else 69/100+log (u/2)
 

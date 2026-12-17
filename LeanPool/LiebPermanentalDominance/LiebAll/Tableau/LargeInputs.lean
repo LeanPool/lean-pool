@@ -13,27 +13,27 @@ public section
 
 namespace Lieb.Tableau.Machine
 
-/-- Rational tableau moment bounds used by signed-character check 101 for orders 529 through 575. -/
+/-- Tableau moment bounds for signed-character check 101, orders 529 through 575. -/
 @[expose] def input101 : Data :=
   ⟨529, 575, (575000000, 292350389), (160552, 314721),
     (88000000000, 111618815599), (0, 1)⟩
 
-/-- Rational tableau moment bounds used by signed-character check 102 for orders 576 through 675. -/
+/-- Tableau moment bounds for signed-character check 102, orders 576 through 675. -/
 @[expose] def input102 : Data :=
   ⟨576, 675, (5200000000, 2596150997), (244720, 452929),
     (11660000000, 14258402589), (0, 1)⟩
 
-/-- Rational tableau moment bounds used by signed-character check 103 for orders 676 through 728. -/
+/-- Tableau moment bounds for signed-character check 103, orders 676 through 728. -/
 @[expose] def input103 : Data :=
   ⟨676, 728, (5400000000, 2649528259), (288847, 528529),
     (49725000000, 59370405067), (0, 1)⟩
 
-/-- Rational tableau moment bounds used by signed-character check 104 for orders 729 through 850. -/
+/-- Tableau moment bounds for signed-character check 104, orders 729 through 850. -/
 @[expose] def input104 : Data :=
   ⟨729, 850, (5700000000, 2716615541), (97221, 169744),
     (26845000000, 30867665923), (0, 1)⟩
 
-/-- Rational tableau moment bounds used by signed-character check 105 for orders 851 through 960. -/
+/-- Tableau moment bounds for signed-character check 105, orders 851 through 960. -/
 @[expose] def input105 : Data :=
   ⟨851, 960, (1300000000, 604317797), (271475, 456968),
     (39200000000, 44457383027), (0, 1)⟩

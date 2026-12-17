@@ -29,7 +29,7 @@ open Finset Lieb Lieb.Durfee
     let F := fun a => evals T a * (endsProd lo hi l (q-T.card-l) a : ℚ)
     decide (pairCost q d e q F ≤ (1-c) * (F (10+q) / up 10 q))
 
-/-- The full-strip pair check specialized to width sixteen and the fixed third and fifth charges. -/
+/-- The full-strip pair check at width sixteen with fixed third and fifth charges. -/
 @[expose] def pairFull := pairFullCheck 16 615 125000
 
 theorem pairProper_eq : pairProper 16 615 125000 = true := by decide +kernel

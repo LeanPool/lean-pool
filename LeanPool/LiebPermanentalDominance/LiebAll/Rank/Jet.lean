@@ -13,7 +13,7 @@ public section
 namespace LiebAll.Rank
 open Polynomial Finset
 
-/-- The degree-one, degree-two and degree-three coefficients of a product with unit constant term. -/
+/-- The coefficients of degrees one through three in a product with constant term one. -/
 structure Jet where
   /-- The coefficient of degree one. -/
   e₁ : ℕ
@@ -44,7 +44,7 @@ namespace Jet
   let a3 := (j.e₃ : ℤ) - b.e₃ - b.e₂*a1 - ((b.e₁ : ℤ)-1)*a2
   u*a1 + v*a3
 
-/-- Relates stored coefficient data to the constant and first three coefficients of a polynomial. -/
+/-- Matches stored data to the coefficients of degrees zero through three in a polynomial. -/
 @[expose] def Models (j : Jet) (P : Polynomial ℚ) : Prop :=
   P.coeff 0 = 1 ∧ P.coeff 1 = j.e₁ ∧ P.coeff 2 = j.e₂ ∧ P.coeff 3 = j.e₃
 

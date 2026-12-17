@@ -17,7 +17,7 @@ open Finset Lieb Lieb.Durfee
 
 variable {q r k i : ℕ} {γ : YoungDiagram} {S Y : Finset (ℕ × ℕ)}
 
-/-- The rational charge that converts reflected subset coefficients to the normalized strip scale. -/
+/-- The charge converting reflected subset coefficients to the normalized strip scale. -/
 def fee (q k : ℕ) (S : Finset (ℕ × ℕ)) : ℚ :=
   (S.card.choose k : ℚ)^2 / reflCoeff S k q / q.choose S.card *
     ∏ x ∈ S, ((q : ℚ) + boxContent x)

@@ -513,7 +513,7 @@ namespace Lieb.Tableau.Machine
   ⟨485, 528, (2800000, 1468181), (85737, 249001),
     (3442000000, 11146815193), (99, 2450)⟩
 
-/-- Rational tableau moment bounds used by signed-character check 100 for orders 485 through 503. -/
+/-- Tableau moment bounds for signed-character check 100, orders 485 through 503. -/
 @[expose] def input100 : Data :=
   ⟨485, 503, (6400000, 4449719), (51935, 253009),
     (986000000, 11281113483), (0, 1)⟩

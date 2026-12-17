@@ -48,7 +48,7 @@ abbrev Schedule := List (List Region)
 @[expose] def lowerWidth (n r : ℕ) :=
   if n ≤ 528 then widthBound n (r+1) else upperWidth n (r+1)
 
-/-- Checks that all width violations satisfying the shape limits are covered at one finite order. -/
+/-- Checks that all width violations within the shape limits are covered at one order. -/
 @[expose] def firstCheck (s : Schedule) (n r : ℕ) :=
   let w := lowerWidth n r
   (List.range (min (n-r*(r+1)) (1019*r/250) - w)).all fun j =>

@@ -78,7 +78,7 @@ theorem weighted_gram (V : Mat n) (q : Fin n → ℝ) :
   simp [scale, mul_assoc]
 
 
-/-- Subtracts the reciprocal-weight diagonal used in the centered positive semidefinite estimate. -/
+/-- Subtracts the reciprocal-weight diagonal in the centered positive semidefinite bound. -/
 @[expose] noncomputable def shifted (A : Mat n) (q : Fin n → ℝ) (M : ℝ) :=
   A - diagonal (fun i => (↑(M/2 / q i : ℝ) : ℂ))
 

@@ -27,7 +27,7 @@ open scoped ComplexConjugate
 variable {a b n : ℕ} {D : Matrix (Fin n) (Fin n) ℂ} {M : ℝ}
 
 open scoped Classical in
-/-- The squared mass of a directed matrix entry weighted by the retention factors of its endpoints. -/
+/-- Squared mass of a directed entry weighted by the retention factors of its endpoints. -/
 @[expose] noncomputable def edgeMass (D : Matrix (Fin n) (Fin n) ℂ) (y : Fin n → ℝ)
     (e : Fin n × Fin n) := retention (y e.1) * retention (y e.2) * ‖D e.1 e.2‖^2
 

@@ -50,7 +50,7 @@ open Finset
       decide (u < q-10 ∨ u ∈ Y ∨ sw Y Z = 0 ∨
         (0 ≤ oddGain q Y Z ∧ badCost q Y ≤ share (position Z u) * oddGain q Y Z * ownFactor Y)))
 
-/-- Checks the direct endpoint inequality at all odd-width strip sizes except the almost-full size. -/
+/-- Checks the endpoint inequality for odd-width strips outside the almost-full case. -/
 @[expose] def otherSizes (q : ℕ) : Bool :=
   (List.range (q+1)).all fun i =>
     decide (i = q-1) || (List.range (i+1)).all (cornerCheck q 10 6 i)

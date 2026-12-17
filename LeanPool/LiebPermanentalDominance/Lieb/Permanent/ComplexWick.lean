@@ -82,7 +82,7 @@ namespace Lieb
 /-- The density of a standard circular complex Gaussian with respect to planar Lebesgue measure. -/
 @[expose] noncomputable def complexGaussianPDF (z : ℂ) : ℝ := Real.pi⁻¹ * Real.exp (-‖z‖ ^ 2)
 
-/-- The law of two independent centered real Gaussians of variance one half as a complex variable. -/
+/-- The law of a complex variable with independent real and imaginary `N(0, 1/2)` parts. -/
 @[expose] noncomputable def stdComplexGaussianOne : Measure ℂ :=
   ((gaussianReal 0 (1 / 2 : NNReal)).prod (gaussianReal 0 (1 / 2 : NNReal))).map
     Complex.measurableEquivRealProd.symm
