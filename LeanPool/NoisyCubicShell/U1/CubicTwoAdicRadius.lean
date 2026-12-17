@@ -40,7 +40,7 @@ theorem dyadicResidue_eq_of_dist_le {s : ℕ} {a b : ℤ_[2]}
 theorem continuous_dyadicResidue (s : ℕ) (g : ZMod (2 ^ s) → ℝ) :
     Continuous (fun a : ℤ_[2] => g (PadicInt.toZModPow s a)) :=
   by
-  refine Metric.continuous_iff.mpr fun a ε hε => ⟨(2 : ℝ) ^ (-(s : ℤ)), by positivity, ?_⟩
+  refine Metric.continuous_iff.mpr fun a ε hε => ⟨(2 : ℝ) ^ (-(s : ℤ)), zpow_pos zero_lt_two _, ?_⟩
   intro b hb
   rw [dyadicResidue_eq_of_dist_le hb.le, dist_self]
   exact hε
