@@ -68,7 +68,6 @@ theorem magnetization_eq_native (u : ℝ) (hu : 0 ≤ u) (hs : 629856 * u < 1) :
   apply Finset.sum_congr rfl
   intro v _
   rw [heat_eq_native u hu hs]
-  rfl
 
 theorem admissible_eq_native (R : ℕ) (u e : ℝ) (hu : 0 ≤ u) (hs : 629856 * u < 1) :
     admissible R u e = U1.Chi.admissibleSquaredBias R u hu hs e :=
