@@ -12,6 +12,8 @@ meta import LeanPoolLinters.Challenge
 
 challenge_pair
 
+open scoped ComplexOrder
+
 public theorem problem_normImmanant_le_permanent :
     ∀ n : ℕ, 1 ≤ n → ∀ A : Matrix (Fin n) (Fin n) ℂ, A.PosSemidef →
       ∀ p : Nat.Partition n,
