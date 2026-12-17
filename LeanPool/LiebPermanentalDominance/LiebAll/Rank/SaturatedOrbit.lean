@@ -38,7 +38,7 @@ private theorem symProd_rotate {w : (Fin q → Fin d) → ℂ} (hw : IsSymProd w
   congr 1
   exact (Equiv.prod_comp τ fun j => A (c j) (g j)).symm
 
-private theorem symProd_cut {w : (Fin q → Fin (d+1)) → ℂ} (hw : IsSymProd w) :
+private theorem symProd_cut {w : (Fin q → Fin (d + 1)) → ℂ} (hw : IsSymProd w) :
     IsSymProd (lastProj d q 0 *ᵥ w) ∧
       ∀ g, (lastProj d q 0 *ᵥ w) g ≠ 0 → ∀ j, (g j : ℕ) < d := by
   have he : ∀ f : Fin q → Fin (d+1), fillContent f (Fin.last d) = 0 ↔
@@ -78,12 +78,13 @@ private theorem orbit_prodT (x : (Fin s → Fin d) → ℂ) (w : (Fin q → Fin 
   ring
 
 private theorem orbit_dual (γ : Nat.Partition s)
-    (a : (Fin s → Fin (n+2)) → ℂ) (ha : centralProj γ *ᵥ a = a)
-    (U : Matrix.unitaryGroup (Fin (n+2)) ℂ) :
+    (a : (Fin s → Fin (n + 2)) → ℂ) (ha : centralProj γ *ᵥ a = a)
+    (U : Matrix.unitaryGroup (Fin (n + 2)) ℂ) :
     ∃ b, centralProj γ *ᵥ b = b ∧ tensorOrbit (dualTN a) U = dualTN b := by
   let A : Matrix (Fin (n+2)) (Fin (n+2)) ℂ := U
   refine ⟨star (A.det ^ s) • tensorOrbit a U, ?_, ?_⟩
-  · rw [Matrix.mulVec_smul, tensorOrbit, Matrix.mulVec_mulVec, centralProj, tensorAction_mul_tensorMat,
+  · rw [Matrix.mulVec_smul, tensorOrbit, Matrix.mulVec_mulVec, centralProj,
+      tensorAction_mul_tensorMat,
       ← Matrix.mulVec_mulVec, ← centralProj, ha]
   have he : (fun i => star ((star (A.det ^ s) • tensorOrbit a U) i)) =
       (A.det ^ s) • (tensorMat (fun _ : Fin s => A.map (starRingEnd ℂ)) *ᵥ
@@ -95,7 +96,7 @@ private theorem orbit_dual (γ : Nat.Partition s)
   rw [dualTN_eq_mulVec, tensorOrbit, Matrix.mulVec_mulVec, tensorMat_mul_PsiM_of_unitary,
     dualTN_eq_mulVec, he, Matrix.mulVec_smul, Matrix.smul_mulVec, Matrix.mulVec_mulVec]
 
-private theorem last_dual_sum {F : Fin (s*(n+1)) → Fin (n+2)} {b : Fin s → Fin (n+2)}
+private theorem last_dual_sum {F : Fin (s * (n + 1)) → Fin (n + 2)} {b : Fin s → Fin (n + 2)}
     (h : PsiM F b ≠ 0) :
     fillContent F (Fin.last (n+1)) + fillContent b (Fin.last (n+1)) = s := by
   rw [fillContent_last_of_PsiM_ne_zero h, ← hiSet_card]
@@ -104,8 +105,8 @@ private theorem last_dual_sum {F : Fin (s*(n+1)) → Fin (n+2)} {b : Fin s → F
   rw [he, card_filter_add_card_filter_not, card_univ, Fintype.card_fin]
 
 private theorem last_dual (γ : Nat.Partition s)
-    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = n+2) (hs : n+2 ≤ s)
-    (a : (Fin s → Fin (n+2)) → ℂ) (ha : centralProj γ *ᵥ a = a) :
+    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = n + 2) (hs : n + 2 ≤ s)
+    (a : (Fin s → Fin (n + 2)) → ℂ) (ha : centralProj γ *ᵥ a = a) :
     lastProj (n+1) (s*(n+1)) (s-(n+2)) *ᵥ dualTN a =
       dualTN (lastProj (n+1) s (n+2) *ᵥ a) ∧
     ∀ F, dualTN a F ≠ 0 → s-(n+2) ≤ fillContent F (Fin.last (n+1)) := by
@@ -133,8 +134,8 @@ private theorem last_dual (γ : Nat.Partition s)
   have := saturated_support γ a ha b hb
   omega
 
-private theorem last_prodT {k : ℕ} (x : (Fin s → Fin (d+1)) → ℂ)
-    (hx : ∀ f, x f ≠ 0 → k ≤ fillContent f (Fin.last d)) (w : (Fin q → Fin (d+1)) → ℂ) :
+private theorem last_prodT {k : ℕ} (x : (Fin s → Fin (d + 1)) → ℂ)
+    (hx : ∀ f, x f ≠ 0 → k ≤ fillContent f (Fin.last d)) (w : (Fin q → Fin (d + 1)) → ℂ) :
     lastProj d (s+q) k *ᵥ prodT x w =
       prodT (lastProj d s k *ᵥ x) (lastProj d q 0 *ᵥ w) := by
   funext F
@@ -149,10 +150,10 @@ private theorem last_prodT {k : ℕ} (x : (Fin s → Fin (d+1)) → ℂ)
   split_ifs <;> first | rfl | omega | simp
 
 public theorem saturated_orbit (γ : Nat.Partition s)
-    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = n+2) (hs : n+2 ≤ s)
-    (a : (Fin s → Fin (n+2)) → ℂ) (ha : centralProj γ *ᵥ a = a)
-    (w : (Fin (n+2) → Fin (n+2)) → ℂ) (hw' : IsSymProd w)
-    (U : Matrix.unitaryGroup (Fin (n+2)) ℂ) :
+    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = n + 2) (hs : n + 2 ≤ s)
+    (a : (Fin s → Fin (n + 2)) → ℂ) (ha : centralProj γ *ᵥ a = a)
+    (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) (hw' : IsSymProd w)
+    (U : Matrix.unitaryGroup (Fin (n + 2)) ℂ) :
     ∃ b u, centralProj γ *ᵥ b = b ∧ IsSymProd u ∧
       (∀ g, u g ≠ 0 → ∀ j, (g j : ℕ) < n+1) ∧
       lastProj (n+1) _ (s-(n+2)) *ᵥ tensorOrbit (prodT (dualTN a) w) U =

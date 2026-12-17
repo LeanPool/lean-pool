@@ -54,4 +54,11 @@ theorem check_of_covers {d : Cell} {t : Targets}
   refine ⟨decide_eq_true hz,scan_of_covers ?_⟩
   rwa [Nat.sub_add_cancel hh]
 
+theorem check_of_window {d : Cell} {t : Targets}
+    (hz : d.Z * d.hi < scale * 2 ^ 30) (hh : 20 ≤ d.hi)
+    (checked : d.window t 21 (d.hi - 20) = true) : d.check t = true := by
+  apply check_of_covers hz hh
+  intro l hl hu
+  exact window_sound checked hl (by omega)
+
 end LiebAll.Cycles.Bands.Cell

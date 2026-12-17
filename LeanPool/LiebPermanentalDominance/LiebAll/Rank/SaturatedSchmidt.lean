@@ -32,7 +32,7 @@ private theorem match_cast {q k : ℕ} (hs : k ≤ s) (hk : k ≤ q)
 
 private theorem match_cancel {a b p u v r t D : ℝ} (ha : 0 < a) (hb : 0 < b) (hp : 0 < p)
     (hv : 0 < v) (hr : 0 ≤ r)
-    (h : (u / p)^2 * (r / a) ≤ b / a * v * (t / (b*p))) (hd : D * v * p ≤ u^2) :
+    (h : (u / p) ^ 2 * (r / a) ≤ b / a * v * (t / (b * p))) (hd : D * v * p ≤ u ^ 2) :
     D * r ≤ t := by
   have h₁ : u^2 * r ≤ t * v * p := by
     field_simp at h
@@ -45,13 +45,14 @@ private theorem match_cancel {a b p u v r t D : ℝ} (ha : 0 < a) (hb : 0 < b) (
     _ = _ := by ring
 
 private theorem match_gain (γ : Nat.Partition s)
-    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n+2)
-    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = n+2)
-    (a : (Fin s → Fin (n+2)) → ℂ) (ha : centralProj γ *ᵥ a = a)
-    (w : (Fin (n+2) → Fin (n+2)) → ℂ) (hwP : IsSymProd w)
-    {k : ℕ} (hk : k < n+2) (D : ℚ)
-    (hd : (D : ℝ) * (∏ x ∈ fullStrip (YoungDiagram.ofPartition γ), (((n+2 : ℕ) : ℝ) - boxContent x)) *
-      (n+2).choose k ≤ (rootSum (n+2) k (fullStrip (YoungDiagram.ofPartition γ)))^2) :
+    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n + 2)
+    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = n + 2)
+    (a : (Fin s → Fin (n + 2)) → ℂ) (ha : centralProj γ *ᵥ a = a)
+    (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) (hwP : IsSymProd w)
+    {k : ℕ} (hk : k < n + 2) (D : ℚ)
+    (hd : (D : ℝ) * (∏ x ∈ fullStrip (YoungDiagram.ofPartition γ),
+      (((n + 2 : ℕ) : ℝ) - boxContent x)) *
+      (n + 2).choose k ≤ (rootSum (n + 2) k (fullStrip (YoungDiagram.ofPartition γ))) ^ 2) :
     (D : ℂ) * mSumK (n+2) a w ≤ mSumK k a w := by
   let q := n+2
   let Z := fullStrip (YoungDiagram.ofPartition γ)
@@ -84,12 +85,12 @@ private theorem match_gain (γ : Nat.Partition s)
   exact h
 
 private theorem projected_mass_match (γ : Nat.Partition s)
-    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n+2)
-    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = n+2)
-    (a : (Fin s → Fin (n+2)) → ℂ) (ha : centralProj γ *ᵥ a = a)
-    (w : (Fin (n+2) → Fin (n+2)) → ℂ) (hwS : IsSymT w)
-    {k : ℕ} (hk : k < n+2) (D : ℚ)
-    (h : (D : ℂ) * mSumK (n+2) a w ≤ mSumK k a w) :
+    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n + 2)
+    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = n + 2)
+    (a : (Fin s → Fin (n + 2)) → ℂ) (ha : centralProj γ *ᵥ a = a)
+    (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) (hwS : IsSymT w)
+    {k : ℕ} (hk : k < n + 2) (D : ℚ)
+    (h : (D : ℂ) * mSumK (n + 2) a w ≤ mSumK k a w) :
     0 ≤ sectorMass γ a w (fun S => newtonCoeff (n+2) k S - D * newtonCoeff (n+2) (n+2) S) := by
   rw [mass_sub,sub_nonneg]
   have he (l : ℕ) (hl : l ≤ n+2) : mSumK l a w =
@@ -102,15 +103,15 @@ private theorem projected_mass_match (γ : Nat.Partition s)
   exact le_of_mul_le_mul_left h (by positivity)
 
 public theorem filtered_schmidt (γ : Nat.Partition s)
-    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n+2)
-    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = n+2)
-    (hw' : (YoungDiagram.ofPartition γ).rowLen 1 = n+2)
-    (a : (Fin s → Fin (n+2)) → ℂ) (ha : centralProj γ *ᵥ a = a)
-    (w : (Fin (n+2) → Fin (n+2)) → ℂ) (hwP : IsSymProd w)
-    {k : ℕ} (hk : k < n+2) (D : ℚ)
+    (hc : (YoungDiagram.ofPartition γ).colLen 0 < n + 2)
+    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = n + 2)
+    (hw' : (YoungDiagram.ofPartition γ).rowLen 1 = n + 2)
+    (a : (Fin s → Fin (n + 2)) → ℂ) (ha : centralProj γ *ᵥ a = a)
+    (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) (hwP : IsSymProd w)
+    {k : ℕ} (hk : k < n + 2) (D : ℚ)
     (hd : let Z := fullStrip (stripTail (YoungDiagram.ofPartition γ))
-      (D : ℝ) * (∏ x ∈ Z, (((n+2 : ℕ) : ℝ) - boxContent x)) *
-        (n+2).choose k ≤ (rootSum (n+2) k Z)^2) :
+      (D : ℝ) * (∏ x ∈ Z, (((n + 2 : ℕ) : ℝ) - boxContent x)) *
+        (n + 2).choose k ≤ (rootSum (n + 2) k Z) ^ 2) :
     0 ≤ sectorMass γ a w (fun S => filteredCost (n+2) S *
       (newtonCoeff (n+2) k S - D * newtonCoeff (n+2) (n+2) S)) := by
   refine saturated_mass γ hc hw hw' a ha w hwP _ (costScale_pos hw) _ _
@@ -126,7 +127,8 @@ public theorem filtered_schmidt (γ : Nat.Partition s)
   have hs : n+2 ≤ s := by omega
   have hp : centralProj γ *ᵥ (lastProj (n+1) s (n+2) *ᵥ b) =
       lastProj (n+1) s (n+2) *ᵥ b := by
-    have hcom : centralProj γ * lastProj (n+1) s (n+2) = lastProj (n+1) s (n+2) * centralProj γ := by
+    have hcom : centralProj γ * lastProj (n+1) s (n+2) = lastProj (n+1) s (n+2) *
+      centralProj γ := by
       exact last_comm γ hs
     rw [Matrix.mulVec_mulVec, hcom, ← Matrix.mulVec_mulVec, hb]
   apply projected_mass_match γ hc hw _ hp u (isSymT_of_isSymProd hu) hk D

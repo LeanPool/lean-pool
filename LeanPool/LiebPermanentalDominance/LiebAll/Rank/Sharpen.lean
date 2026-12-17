@@ -70,7 +70,7 @@ private theorem sharper_sum {γ : YoungDiagram} {m : ℕ} {x : ℕ × ℕ}
     (hx : x ∈ fullStrip γ) (hrow : γ.rowLen 0 = 10)
     (hm : m = 1 ∨ m = 2)
     (h₁ : (10 : ℤ) - boxContent x = m)
-    (h₂ : ∀ y ∈ fullStrip γ, y ≠ x → (m : ℤ)+2 ≤ 10 - boxContent y) :
+    (h₂ : ∀ y ∈ fullStrip γ, y ≠ x → (m : ℤ) + 2 ≤ 10 - boxContent y) :
     ((10 : ℝ) * (2*m+1) / 2) * 10 ≤ (rootSum 10 1 (fullStrip γ))^2 := by
   let Z := fullStrip γ
   let L := Z.powersetCard 1
@@ -111,7 +111,8 @@ private theorem sharper_sum {γ : YoungDiagram} {m : ℕ} {x : ℕ × ℕ}
         rw [Real.le_sqrt (by norm_num) (by norm_num)]
         norm_num
       norm_num
-      rw [show Real.sqrt 4 = 2 from (Real.sqrt_eq_iff_mul_self_eq (by norm_num) (by norm_num)).mpr (by norm_num)]
+      rw [show Real.sqrt 4 = 2 from (Real.sqrt_eq_iff_mul_self_eq (by norm_num)
+        (by norm_num)).mpr (by norm_num)]
       nlinarith [mul_le_mul_of_nonneg_left hl hp]
     norm_num
     nlinarith
@@ -119,7 +120,7 @@ private theorem sharper_sum {γ : YoungDiagram} {m : ℕ} {x : ℕ × ℕ}
 
 theorem gain_tip {q m a b : ℕ} {γ : YoungDiagram}
     (hrow : γ.rowLen 0 = q) (hcol : γ.colLen 0 < q) (hq : 3 ≤ q)
-    (hg : Tips (2*q-2) m a b ((fullStrip γ).image (shift q))) :
+    (hg : Tips (2 * q - 2) m a b ((fullStrip γ).image (shift q))) :
     ((q * (twice q m a : ℚ) / 2 * ratio q (fullStrip γ) : ℚ) : ℝ) ≤
       sharedSchmidtGain q 1 (fullStrip γ) := by
   have hspec := shift_spec hcol le_rfl hrow.le (isLegalRemoval_fullStrip γ)

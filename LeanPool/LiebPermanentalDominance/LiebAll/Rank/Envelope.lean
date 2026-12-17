@@ -36,7 +36,8 @@ theorem capped_prod {S U : Finset ℕ} (hs : S ⊆ U) (f : ℕ → ℚ)
   apply mul_le_mul_of_nonneg_left _ (pow_nonneg hc.le _)
   apply le_trans (prod_le_prod₀ (fun x hx => div_nonneg (hf x hx) hc.le)
     (fun x _ => le_max_right 1 (f x / c)))
-  exact prod_le_prod_of_subset_of_one_le₀ hs (fun _ _ => zero_le_one.trans (le_max_left _ _)) (fun x _ _ => le_max_left _ _)
+  exact prod_le_prod_of_subset_of_one_le₀ hs (fun _ _ => zero_le_one.trans (le_max_left _ _))
+    (fun x _ _ => le_max_left _ _)
 
 @[expose] def factor (q r x : ℕ) : ℚ :=
   (x : ℚ)^4 / ((((r+q : ℕ) : ℚ) + x)^3 * (x+1))
@@ -51,7 +52,7 @@ theorem capped_prod {S U : Finset ℕ} (hs : S ⊆ U) (f : ℕ → ℚ)
 
 theorem cap_le {S J I : Finset ℕ} {q r : ℕ}
     (hs : S ⊆ I) (hj : J ⊆ S) (hc : J.card = 3) (hi : S.card = q)
-    (hb : ∀ x ∈ S, x ≤ 2*q-2) :
+    (hb : ∀ x ∈ S, x ≤ 2 * q - 2) :
     let H := (∏ x ∈ S, (((r+q : ℕ) : ℚ) + x)) / up r q
     let L := (∏ x ∈ S, (x : ℚ)) / down q q
     L^4/H^3 ≤ cap q r I *

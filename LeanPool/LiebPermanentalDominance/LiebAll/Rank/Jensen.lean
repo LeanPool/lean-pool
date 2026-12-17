@@ -17,7 +17,8 @@ open Finset Lieb Lieb.Durfee
 
 theorem reflCoeff_eq {S : Finset (ℕ × ℕ)} (hi : Set.InjOn boxContent S) (k : ℕ) (t : ℚ) :
     reflCoeff S k t = ∑ J ∈ S.powersetCard k, sliceWeight J S * reflected (S \ J) t := by
-  rw [reflCoeff, div_eq_iff (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)), mul_comm _ (k.factorial : ℚ),
+  rw [reflCoeff, div_eq_iff (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)),
+    mul_comm _ (k.factorial : ℚ),
     ← reflected_iter hi, fwdDiff_iter_eq_sum_shift]
   simp [zsmul_eq_mul]
 
@@ -58,7 +59,7 @@ theorem refl_pos (ht : ∀ x ∈ S, (boxContent x : ℚ) < t) : 0 < reflected S 
 
 theorem recip_ge (hi : Set.InjOn boxContent S) (ht : ∀ x ∈ S, (boxContent x : ℚ) < t)
     (hk : k ≤ S.card) {u : ℝ} (hu : 0 ≤ u)
-    (h : u^2 * (reflCoeff S k t : ℝ) ≤ S.card.choose k) :
+    (h : u ^ 2 * (reflCoeff S k t : ℝ) ≤ S.card.choose k) :
     S.card.choose k * u ≤ recipRoot S k t := by
   have hc : ∑ J ∈ S.powersetCard k, (sliceWeight J S : ℝ) = S.card.choose k := by
     rw [← Rat.cast_sum,sum_sliceWeight_powersetCard hi hk,Rat.cast_natCast]

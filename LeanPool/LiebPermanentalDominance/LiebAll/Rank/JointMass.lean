@@ -34,7 +34,8 @@ variable {s n k : ℕ} {γ : Nat.Partition s}
 open scoped Classical in
 public noncomputable def pool (γ : Nat.Partition s) (a : (Fin s → Fin (n + 2)) → ℂ)
     (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) (J : Finset (ℕ × ℕ)) : ℝ :=
-  (∏ x ∈ J, (((n + 2 : ℕ) : ℝ) + boxContent x)) * sectorMass γ a w (markedContractionFactor (n + 2) J)
+  (∏ x ∈ J, (((n + 2 : ℕ) : ℝ) + boxContent x)) * sectorMass γ a w (markedContractionFactor (n +
+    2) J)
 
 open scoped Classical in
 public theorem marks_shape (γ : Nat.Partition s) (T : Finset (ℕ × ℕ)) (k : ℕ) :

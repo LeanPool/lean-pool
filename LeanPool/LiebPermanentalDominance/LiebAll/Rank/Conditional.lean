@@ -83,8 +83,9 @@ theorem condition_root (hi : Set.InjOn boxContent S) (k : ℕ) (t : ℚ) :
     mul_div_assoc]
 
 theorem conditional_root (hi : Set.InjOn boxContent S) (ht : ∀ x ∈ S, (boxContent x : ℚ) < t)
-    (hk : k+1 ≤ S.card) (u : ℕ × ℕ → ℚ)
-    (hu : ∀ x ∈ S, 0 ≤ u x ∧ (u x)^2 * reflCoeff (S.erase x) k t ≤ ((S.card-1).choose k : ℚ)^3) :
+    (hk : k + 1 ≤ S.card) (u : ℕ × ℕ → ℚ)
+    (hu : ∀ x ∈ S, 0 ≤ u x ∧ (u x) ^ 2 * reflCoeff (S.erase x) k t ≤
+      ((S.card - 1).choose k : ℚ) ^ 3) :
     ((∑ x ∈ S, sliceWeight {x} S * u x : ℚ) : ℝ) ≤
       ((k+1 : ℕ) : ℝ) * recipRoot S (k+1) t := by
   rw [condition_root hi, Rat.cast_sum]
@@ -95,7 +96,8 @@ theorem conditional_root (hi : Set.InjOn boxContent S) (ht : ∀ x ∈ S, (boxCo
   have hk' : k ≤ (S.erase x).card := by rw [card_erase_of_mem hx]; omega
   apply mul_le_mul_of_nonneg_left _ (slice_nonneg hi (singleton_subset_iff.mpr hx))
   have hn : 0 ≤ recipRoot (S.erase x) k t :=
-    sum_nonneg fun _ h => div_nonneg (slice_nonneg hi' (mem_powersetCard.mp h).1) (Real.sqrt_nonneg _)
+    sum_nonneg fun _ h => div_nonneg (slice_nonneg hi' (mem_powersetCard.mp h).1)
+      (Real.sqrt_nonneg _)
   apply le_of_sq_le_sq _ hn
   refine le_trans ?_ (recip_square hi' ht' hk')
   apply (le_div_iff₀ (Rat.cast_pos.mpr (reflCoeff_pos hi' ht' hk'))).mpr
@@ -110,11 +112,12 @@ theorem root_relation (ht : ∀ x ∈ S, (boxContent x : ℚ) < q) (k : ℕ) :
   have he : reflected S q = reflected (S \ J) q * reflected J q := (prod_sdiff hj).symm
   have hp : 0 < (reflected (S \ J) q : ℝ) :=
     Rat.cast_pos.mpr (refl_pos fun x hx => ht x (mem_sdiff.mp hx).1)
-  rw [he, Rat.cast_mul, Real.sqrt_mul hp.le, ← mul_assoc, div_mul_cancel₀ _ (Real.sqrt_pos.mpr hp).ne']
+  rw [he, Rat.cast_mul, Real.sqrt_mul hp.le, ← mul_assoc,
+    div_mul_cancel₀ _ (Real.sqrt_pos.mpr hp).ne']
   simp only [reflected,Rat.cast_prod,Rat.cast_sub,Rat.cast_natCast,Rat.cast_intCast]
 
 theorem root_transfer (ht : ∀ x ∈ S, (boxContent x : ℚ) < q) {D : ℚ}
-    (h : (D : ℝ) * q.choose k ≤ (recipRoot S k q)^2) :
+    (h : (D : ℝ) * q.choose k ≤ (recipRoot S k q) ^ 2) :
     (D : ℝ) * (∏ x ∈ S, ((q : ℝ) - boxContent x)) * q.choose k ≤ (rootSum q k S)^2 := by
   have hp : 0 < (reflected S q : ℝ) := Rat.cast_pos.mpr (refl_pos ht)
   rw [root_relation ht, mul_pow, Real.sq_sqrt hp.le, mul_right_comm]

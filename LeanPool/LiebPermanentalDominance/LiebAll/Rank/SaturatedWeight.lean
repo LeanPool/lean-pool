@@ -53,7 +53,7 @@ private theorem rowFactor (q i k : ℕ) (hk : k ≤ q) :
     rw [he, div_mul_div_cancel₀ (Nat.cast_ne_zero.mpr (by omega))]
 
 private theorem shapeFactor_rows {n q : ℕ} {γ : YoungDiagram}
-    (hc : γ.colLen 0 ≤ n+1) (hw : γ.rowLen 0 = q) :
+    (hc : γ.colLen 0 ≤ n + 1) (hw : γ.rowLen 0 = q) :
     shapeFactor q γ =
       ∏ i : Fin n, ((q+i.val+1 : ℕ) : ℝ) / ((q+i.val+1-γ.rowLen (i.val+1) : ℕ) : ℝ) := by
   rw [shapeFactor, YoungAux.prod_cells γ hc, prod_range_succ']
@@ -97,7 +97,7 @@ public noncomputable def costScale (n : ℕ) (γ : YoungDiagram) :=
     shapeFactor (n+2) γ
 
 public theorem conditioned_cost {n s : ℕ} {γ : YoungDiagram} (hsize : γ.card = s)
-    (hc : γ.colLen 0 < n+2) (hw : γ.rowLen 0 = n+2) (hw' : γ.rowLen 1 = n+2)
+    (hc : γ.colLen 0 < n + 2) (hw : γ.rowLen 0 = n + 2) (hw' : γ.rowLen 1 = n + 2)
     {S : Finset (ℕ × ℕ)} (hs : IsLegalRemoval γ S) :
     minFraction (dualStripDiag γ s (n+2) S) (n+1) =
       costScale n γ * (filteredCost (n+2) S : ℝ) := by
@@ -110,7 +110,8 @@ public theorem conditioned_cost {n s : ℕ} {γ : YoungDiagram} (hsize : γ.card
   have hδ := removeDiag_width hw hw' hs
   have hδc : δ.colLen 0 ≤ n+1 := by
     rw [← YoungAux.rowLen_eq_zero_iff]
-    exact Nat.eq_zero_of_le_zero ((YoungAux.rowLen_le_of_le (isHorizStripOver_removeDiag hs).1 _).trans
+    exact Nat.eq_zero_of_le_zero ((YoungAux.rowLen_le_of_le
+      (isHorizStripOver_removeDiag hs).1 _).trans
       ((YoungAux.rowLen_eq_zero_iff _ _).mpr (by omega)).le)
   have hi := (card_le_rowLen_of_isLegalRemoval hs).trans hw.le
   have hlast : ν.rowLen (n+1) = s-(n+2) := by simp [ν,dualStripDiag_rowLen,hδ]
@@ -149,7 +150,7 @@ public theorem conditioned_cost {n s : ℕ} {γ : YoungDiagram} (hsize : γ.card
     Rat.cast_one,Rat.cast_natCast,Rat.cast_intCast]
   ring
 
-public theorem costScale_pos {n : ℕ} {γ : YoungDiagram} (hw : γ.rowLen 0 = n+2) :
+public theorem costScale_pos {n : ℕ} {γ : YoungDiagram} (hw : γ.rowLen 0 = n + 2) :
     0 < costScale n γ := by
   refine mul_pos (mul_pos (by positivity) (prod_pos fun i _ => ?_)) (shapeFactor_pos hw)
   positivity

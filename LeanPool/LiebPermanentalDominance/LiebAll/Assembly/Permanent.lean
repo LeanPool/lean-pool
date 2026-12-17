@@ -16,7 +16,8 @@ public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.LargePeel
 
 public section
 namespace Lieb.AllOrders
-open Matrix YoungDiagram Real Lieb.Frame Phase LiebAll.Cycles LiebAll.Cycles.Bands LiebAll.Cycles.Shape
+open Matrix YoungDiagram Real Lieb.Frame Phase LiebAll.Cycles LiebAll.Cycles.Bands
+    LiebAll.Cycles.Shape
 open scoped ComplexOrder
 
 theorem calibrated : Shift.Calibrated := by

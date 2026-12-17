@@ -102,7 +102,7 @@ private theorem sum_over_slices {S : Finset (ℕ × ℕ)} {k : ℕ}
   rw [insert_erase (mem_sigma.mp hp).2]
 
 theorem slice_first_moment {S : Finset (ℕ × ℕ)} {k : ℕ}
-    (hi : Set.InjOn boxContent S) (hk : k+1 ≤ S.card) :
+    (hi : Set.InjOn boxContent S) (hk : k + 1 ≤ S.card) :
     ∑ J ∈ S.powersetCard (k+1), sliceWeight J S * ∑ x ∈ J, (boxContent x : ℚ) =
       ((S.card-1).choose k : ℚ) *
         ((∑ x ∈ S, (boxContent x : ℚ)) + S.card * ((S.card : ℚ)-1) / 2) -
