@@ -104,7 +104,8 @@ theorem list_subset_cols {v : V} (hv : v ∈ S) : L v ⊆ cols S L := by
   classical
   exact subset_biUnion_of_mem L hv
 
-/-- **Claim 2.4.** -/
+/-- **Claim 2.4 (Noel–Reed–Wu, §2).** The hypothesis `hfa` states explicitly the
+acceptability of every vertex in a nonsingleton colour class, used in the printed proof. -/
 theorem false_of_claim24 [Nonempty C] (h : MinCex p S L k) {f : V → C} (hf : IsProper p S f)
     (hsurj : S.image f = cols S L)
     (hfa : ∀ v ∈ S, f v ∉ L v → ∀ w ∈ S, f w = f v → w = v)
