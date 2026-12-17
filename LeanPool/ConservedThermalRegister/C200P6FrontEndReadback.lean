@@ -85,8 +85,6 @@ private theorem hard_eq (tab : Tables L k m) (v : Bundle L k) :
     readTable, any_eq, first_eq, flag_eq]
   rfl
 
-private theorem alphabet_eq (w : ℕ) : Public.alphabet w = alphabet w := rfl
-
 private def endpoint (r : EndpointWord) : Public.Routing.EndpointWord :=
   ⟨r.bits, r.pay⟩
 
@@ -127,7 +125,7 @@ private theorem idBits_eq {w : ℕ} (i : Fin (2 * 2 ^ w)) :
 private theorem rawRank_eq {w : ℕ} (a : Word w) :
     Public.Routing.rawRank a = endpoint (rawRank a) :=
   by
-  simp only [Public.Routing.rawRank, rawRank, alphabet_eq, eqBits_eq, rank_eq]
+  simp only [Public.Routing.rawRank, rawRank, eqBits_eq, rank_eq]
   rfl
 
 private theorem writeMap_eq {w : ℕ} (keep : Vector Bool (2 * 2 ^ w)) (a : Word w) :
@@ -140,13 +138,12 @@ private theorem writeMap_eq {w : ℕ} (keep : Vector Bool (2 * 2 ^ w)) (a : Word
 private theorem readMap_eq {w : ℕ} (keep : Vector Bool (2 * 2 ^ w)) (i : Fin (2 * 2 ^ w)) :
     Public.Routing.readMap keep i = endpoint (readMap keep i) :=
   by
-  simp only [Public.Routing.readMap, readMap, eqBits_eq, idBits_eq, rank_eq, select_eq,
-    alphabet_eq, endpoint]
+  simp only [Public.Routing.readMap, readMap, eqBits_eq, idBits_eq, rank_eq, select_eq, endpoint]
   rfl
 
 private theorem node_eq (w : ℕ) (i : Fin n) : Public.Routing.nodeOut w i = nodeOut w i :=
   by
-  simp only [Public.Routing.nodeOut, nodeOut, Public.Routing.nodeMap, nodeMap, alphabet_eq,
+  simp only [Public.Routing.nodeOut, nodeOut, Public.Routing.nodeMap, nodeMap,
     select_eq, Denotation.bitsOf_exact]
   rfl
 
@@ -202,7 +199,7 @@ private theorem horner_eq {w : ℕ} (hw : 0 < w) (m : ℕ) (msg : Fin m → Word
   | zero => rfl
   | succ m
     ih =>
-    simp only [Public.Routing.horner, hornerMsg, binary_multiply_exact, ih]
+    simp only [Public.Routing.horner, hornerMsg, ih]
     rfl
 
 /-- Exact bits on the specimen and the complete original paid-writer fee. -/
@@ -212,10 +209,9 @@ theorem paid_writer_exact {L k w n m b : ℕ} (hw : 0 < w) (tab : Tables L k (2 
       paidMappedWriter (n := n) (b := b) hw tab keep msg :=
   by
   have nodes : Public.Routing.nodeOut (n := n) w = nodeOut w := funext (node_eq w)
-  simp only [Public.Routing.writeCommand, paidMappedWriter, binary_setup_exact, nodes]
+  simp only [Public.Routing.writeCommand, paidMappedWriter, nodes]
   have nativeHorner (x : Word w) := horner_eq hw m msg x
-  have zero_def : Public.zeroWord w = zeroWord w := rfl
-  simp only [zero_def, nativeHorner, center_eq, place_exact]
+  simp only [nativeHorner, center_eq, place_exact]
   rfl
 
 /-- Native physical classification and reader, applied to the exact counter
