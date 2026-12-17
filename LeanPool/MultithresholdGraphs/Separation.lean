@@ -654,13 +654,11 @@ theorem openBandGraph_isMinusOneOneTThreshold_above {V : Type*} {Q m : ℕ}
       have hμ_bound : μ * ((Qr - 1) / Qr) < 1 := by
         rw [← mul_div_assoc, div_lt_one hQ_pos]
         exact hμQ_mul
-      have h1 : -1 < μ * S := by
-        have := mul_le_mul_of_nonneg_left hS_lo (le_of_lt hμ_pos)
-        linarith
-      have h2 : μ * S < 1 := by
-        have := mul_le_mul_of_nonneg_left hS_hi (le_of_lt hμ_pos)
-        linarith
-      exact ⟨le_of_lt h1, h2⟩
+      have hscaled_lo : -1 < μ * S := calc
+        -1 < -(μ * ((Qr - 1) / Qr)) := neg_lt_neg hμ_bound
+        _ = μ * -((Qr - 1) / Qr) := (mul_neg _ _).symm
+        _ ≤ μ * S := mul_le_mul_of_nonneg_left hS_lo hμ_pos.le
+      exact ⟨hscaled_lo.le, (mul_le_mul_of_nonneg_left hS_hi hμ_pos.le).trans_lt hμ_bound⟩
     · right
       have hc_eq : c = (((Q : ℤ) + (m : ℤ) : ℤ) : ℝ) / Qr := by
         dsimp [c, Qr]
@@ -677,14 +675,19 @@ theorem openBandGraph_isMinusOneOneTThreshold_above {V : Type*} {Q m : ℕ}
         have heq : c + 1 / Qr = (Qr + (m : ℝ) + 1) / Qr := by dsimp [c]; field_simp
         rw [heq]
         exact div_le_div_of_nonneg_right hN_ge_r (le_of_lt hQ_pos)
-      have := mul_le_mul_of_nonneg_left hS_ge (le_of_lt hμ_pos)
-      linarith
+      exact (hμ_sigma.trans_le (mul_le_mul_of_nonneg_left hS_ge hμ_pos.le)).le
   · intro hμS
     by_contra hn
     have hnot : ¬ ((-1 < S ∧ S < 1) ∨ c < S) := fun h ↦ hn ⟨hvw, h⟩
     by_cases hS_le : S ≤ -1
-    · have hμS_lt : μ * S < -1 := by nlinarith
-      rcases hμS with ⟨ha, _⟩ | hb <;> linarith
+    · have hμS_lt : μ * S < -1 := calc
+        μ * S ≤ μ * (-1) := mul_le_mul_of_nonneg_left hS_le hμ_pos.le
+        _ = -μ := by rw [mul_neg, mul_one]
+        _ < -1 := neg_lt_neg hμ1
+      rcases hμS with ⟨ha, _⟩ | hb
+      · exact (not_lt_of_ge ha) hμS_lt
+      · have ht_low : -1 < t' := by linarith only [hc_gt1, hlo]
+        exact (not_lt_of_ge hb) (hμS_lt.trans ht_low)
     · have hS_gt : -1 < S := not_le.mp hS_le
       have hS_ge1 : 1 ≤ S := by
         by_contra hlt1
@@ -692,9 +695,15 @@ theorem openBandGraph_isMinusOneOneTThreshold_above {V : Type*} {Q m : ℕ}
       have hS_lec : S ≤ c := by
         by_contra hgtc
         exact hnot (Or.inr (not_le.mp hgtc))
-      have hμS_gt1 : 1 < μ * S := by nlinarith
-      have hμS_ltt : μ * S < t' := by nlinarith
-      rcases hμS with ⟨_, hb⟩ | hb <;> linarith
+      have hμS_gt1 : 1 < μ * S := calc
+        1 < μ := hμ1
+        _ = μ * 1 := (mul_one μ).symm
+        _ ≤ μ * S := mul_le_mul_of_nonneg_left hS_ge1 hμ_pos.le
+      have hμS_ltt : μ * S < t' :=
+        (mul_le_mul_of_nonneg_left hS_lec hμ_pos.le).trans_lt hμc_lt
+      rcases hμS with ⟨_, hb⟩ | hb
+      · exact hμS_gt1.not_ge hb.le
+      · exact (not_lt_of_ge hb) hμS_ltt
 
 /-! ### 6. Abstract Reflection-Cycle Telescope Lemma -/
 
