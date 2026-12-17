@@ -22,6 +22,11 @@ summary: >-
   effective face source. The axial scalar limit and the calculation with
   an added link action have distinct assumptions. No physical charge
   normalization is inferred.
+  For aligned nonzero backgrounds the optical extension recovers a local
+  symmetric tensor from a prescribed radius clock and isotropic outer cone.
+  For admissible loads it realizes coupled amplitudes near the outer root
+  under refinement. Detector selection, packet transport in varying media
+  and massive-body free fall remain open.
 branch: mathematical physics
 entry_module: LeanPool.LatticeDiracDerivation
 authors:
@@ -43,6 +48,8 @@ provenance_evidence: >-
   under the author’s direction.
   AI generated the gauge proofs under the author’s direction.
   Gauge source at https://github.com/gpartin/LeanGaugeDerivation/tree/e48eb1187de34bd8cd3a44634bce118365b20ee6.
+  OpenAI Codex implemented the optical metric proofs under the author's direction.
+  Metric source at https://github.com/gpartin/LeanMetricDerivation/tree/8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
 main_declarations:
 - LeanDirac.complete_dirac_derivation
 - LeanDirac.substrate_action_mode_to_free_dirac
@@ -86,6 +93,11 @@ main_declarations:
 - LeanGauge.Matter.neutral_mismatch
 - LeanGauge.Matter.mismatch_exists
 - LeanGauge.Matter.paired_obstruction
+- LeanMetric.LocalTensor.opticalMetric
+- LeanMetric.LocalTensor.rotatingBackground
+- LeanMetric.LocalTensor.realized
+- LeanMetric.LocalTensor.speedLimit
+- LeanMetric.LocalTensor.vacuumLimit
 main_results:
 - declaration: LeanDirac.complete_dirac_derivation
   informal: >-
@@ -230,6 +242,31 @@ main_results:
   informal: A trajectory on any nonempty closed finite additive grid excludes every nonzero constant charge identification at every step.
 - declaration: LeanGauge.Matter.paired_obstruction
   informal: Matching the face and phase currents at the same nonzero scale on a state and its conjugate forces zero response.
+- declaration: LeanMetric.LocalTensor.opticalMetric
+  informal: >-
+    For aligned nonzero amplitudes r and p, the transverse action polynomial
+    has roots 0 < l < 1 < f. With x = r²/361, the prescribed radius clock and
+    isotropic outer cone determine the unique symmetric tensor diag(-x,l,l,l),
+    where l = x/f. It has a two-sided inverse and excludes the inner null cone.
+- declaration: LeanMetric.LocalTensor.rotatingBackground
+  informal: >-
+    Nonnegative native loads give an exact aligned homogeneous orbit of the
+    centered C19 update for all sufficiently small steps in a sequence tending to zero.
+- declaration: LeanMetric.LocalTensor.realized
+  informal: >-
+    For nonzero aligned amplitudes with nonnegative loads and a fixed unit
+    direction, every strict bracket around f above l eventually contains a
+    squared modulation parameter with two nonzero coupled amplitudes at the
+    prescribed refined spatial symbol and time step.
+- declaration: LeanMetric.LocalTensor.speedLimit
+  informal: >-
+    Along a fixed unit direction, if the spatial step a tends to zero, a, e,
+    and T are eventually nonzero, and the squared modulation parameter converges
+    to f, then the squared coordinate phase speed converges to f.
+- declaration: LeanMetric.LocalTensor.vacuumLimit
+  informal: >-
+    As the squared normalized regulator and matter amplitudes approach one and
+    zero respectively, the optical quadratic form tends pointwise to the flat interval.
 tags:
 - mathematical-physics
 - dirac-operator

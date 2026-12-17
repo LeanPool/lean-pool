@@ -20,6 +20,11 @@ project:
     effective face source. The axial scalar limit and the calculation with
     an added link action have distinct assumptions. No physical charge
     normalization is inferred.
+    For aligned nonzero backgrounds the optical extension recovers a local
+    symmetric tensor from a prescribed radius clock and isotropic outer cone.
+    For admissible loads it realizes coupled amplitudes near the outer root
+    under refinement. Detector selection, packet transport in varying media
+    and massive-body free fall remain open.
   authors:
   - G. D. Partin
   license: MIT
@@ -38,7 +43,15 @@ sources:
   id: https://github.com/gpartin/LeanGaugeDerivation/tree/e48eb1187de34bd8cd3a44634bce118365b20ee6
   relationship: other
   note: Source for the Gauge subdirectory.
+- title: A χ-regulated local optical metric on the C19 lattice
+  id: https://doi.org/10.5281/zenodo.25305648
+  relationship: other
+  note: Local optical calibration and refined two-field symbol.
 related_formalizations:
+- name: gpartin/LeanMetricDerivation
+  id: https://github.com/gpartin/LeanMetricDerivation
+  relationship: adapts
+  note: 'Metric source revision: 8b01b216ff3f9ea58f01e04bce61d60f05f3f103.'
 - name: gpartin/LeanGaugeDerivation
   id: https://github.com/gpartin/LeanGaugeDerivation
   relationship: adapts
@@ -93,10 +106,16 @@ status:
   - declaration: LeanGauge.Matter.neutral_mismatch
   - declaration: LeanGauge.Matter.mismatch_exists
   - declaration: LeanGauge.Matter.paired_obstruction
+  - declaration: LeanMetric.LocalTensor.opticalMetric
+  - declaration: LeanMetric.LocalTensor.rotatingBackground
+  - declaration: LeanMetric.LocalTensor.realized
+  - declaration: LeanMetric.LocalTensor.speedLimit
+  - declaration: LeanMetric.LocalTensor.vacuumLimit
 automation:
   methods:
   - method: other
   notes: Lean Pool records substantial human and AI contributions to the proofs.
+    OpenAI Codex implemented the optical metric proofs under the author's direction.
 review:
   status: 'Lean Pool: verified'
   notes: Status recorded in the Lean Pool project card.
