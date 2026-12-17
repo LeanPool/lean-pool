@@ -7,7 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
-public import LeanPool.C19Core.Incident
+public import LeanPool.LatticeDiracDerivation.Core.Incident
 
 /-! # Corkscrew -/
 

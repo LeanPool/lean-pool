@@ -7,7 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanMaxwellDerivation. -/
 module
 
-public import LeanPool.C19Core.Incident
+public import LeanPool.LatticeDiracDerivation.Core.Incident
 public import LeanPool.C19Maxwell.Dispersion
 
 /-! Plane waves in the unchanged infinite-lattice action. Each site carries

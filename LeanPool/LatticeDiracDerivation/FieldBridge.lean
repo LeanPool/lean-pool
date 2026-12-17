@@ -7,7 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
-public import LeanPool.C19Core.V37Substrate
+public import LeanPool.LatticeDiracDerivation.Core.V37Substrate
 public import LeanPool.LatticeDiracDerivation.SubstrateActionFreeDirac
 public import LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge
 

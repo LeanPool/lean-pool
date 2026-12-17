@@ -11,6 +11,7 @@ public import LeanPool.C19Maxwell.ApprovedLight
 public import LeanPool.C19Maxwell.Carrier
 public import LeanPool.C19Maxwell.Corkscrew
 public import LeanPool.C19Maxwell.Dispersion
+public import LeanPool.C19Maxwell.FaceDifferences
 public import LeanPool.C19Maxwell.Maxwell
 public import LeanPool.C19Maxwell.NativeEnergy
 public import LeanPool.C19Maxwell.Polarization

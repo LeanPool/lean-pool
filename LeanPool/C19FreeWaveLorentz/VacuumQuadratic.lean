@@ -30,7 +30,7 @@ def vacuum (c : C3) : State S :=
 
 private theorem density_scale (t : ℝ) (a : C3) :
     density (c3ScaleReal t a) = t ^ 2 * density a := by
-  unfold density c3ScaleReal
+  unfold density c3ScaleReal LeanDirac.c3ScaleReal
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _

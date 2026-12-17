@@ -7,6 +7,6 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module  -- shake: keep-all
 
-public import LeanPool.C19Core.VariationalTools
+public import LeanPool.LatticeDiracDerivation.Core.VariationalTools
 
 /-! Compatibility import for clients of the original module. -/

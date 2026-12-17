@@ -14,6 +14,6 @@ module  -- shake: keep-all
 
 public import LeanPool.LatticeDiracDerivation.SubstrateAction
 public import LeanPool.LatticeDiracDerivation.NativeVariation
-public import LeanPool.C19Core.SubstrateActionVariation
+public import LeanPool.LatticeDiracDerivation.Core.SubstrateActionVariation
 
 /-! Compatibility import for clients of the original module. -/

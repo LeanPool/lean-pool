@@ -7,7 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanMaxwellDerivation. -/
 module
 
-public import LeanPool.C19Core.C19Fourier
+public import LeanPool.LatticeDiracDerivation.Core.C19Fourier
 public import LeanPool.C19Maxwell.FaceDifferences
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
