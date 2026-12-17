@@ -5,8 +5,8 @@ Authors: Dmitriy Kunisky
 -/
 module
 
-public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Schedule
-import Mathlib.Tactic.IntervalCases
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Verify.EarlyBands.Bands16To17
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Verify.EarlyBands.Bands18To20
 
 /-! # Early width-band coverage for indices 16 through 20 -/
 
@@ -14,18 +14,9 @@ public section
 
 namespace LiebAll.PricesData
 
-private theorem early16 : early regions 16 = true := by decide +kernel
-private theorem early17 : early regions 17 = true := by decide +kernel
-private theorem early18 : early regions 18 = true := by decide +kernel
-private theorem early19 : early regions 19 = true := by decide +kernel
-private theorem early20 : early regions 20 = true := by decide +kernel
-
 theorem early_16_to_20 (r : ℕ) (hr : 16 ≤ r) (hs : r ≤ 20) : early regions r = true := by
-  interval_cases r
-  · exact early16
-  · exact early17
-  · exact early18
-  · exact early19
-  · exact early20
+  by_cases h : r ≤ 17
+  · exact early_16_to_17 r hr h
+  exact early_18_to_20 r (by omega) hs
 
 end LiebAll.PricesData
