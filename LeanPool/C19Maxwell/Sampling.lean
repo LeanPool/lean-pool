@@ -143,10 +143,7 @@ theorem sampled_difference (a j : Fin 3) :
 theorem sampled_magnetic (j : Fin 3) :
     Tendsto (fun l => spin (spatialSignal m (s.e l) (s.layer l) (s.site l)) j)
       atTop (𝓝 (magnetic m (phase k x t) j)) := by
-  fin_cases j
-  · exact (sampled_difference s m 1 2).sub (sampled_difference s m 2 1)
-  · exact (sampled_difference s m 2 0).sub (sampled_difference s m 0 2)
-  · exact (sampled_difference s m 0 1).sub (sampled_difference s m 1 0)
+  exact tendsto_antisymmetricComponents (sampled_difference s m) j
 
 end
 end LeanEinstein.Wave

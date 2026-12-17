@@ -58,12 +58,12 @@ theorem nonnegative_energy (θ : ℝ) : 0 ≤ energy m θ := by
   positivity
 
 theorem null_fields (θ : ℝ) : inner3 (electric m θ) (magnetic m θ) = 0 := by
-  simp [electric, magnetic, inner3, scale, cross3]; ring
+  simp [electric, magnetic, inner3, scale, cross3, antisymmetricComponents]; ring
 
 theorem momentum_formula (θ : ℝ) (i : Fin 3) :
     momentum m θ i = freq k * inner3 (tangent m θ) (tangent m θ) * k i := by
   have s (r : ℝ) (u v : V) : cross3 (scale r u) v i = r * cross3 u v i := by
-    fin_cases i <;> simp [scale, cross3] <;> ring
+    fin_cases i <;> simp [scale, cross3, antisymmetricComponents] <;> ring
   unfold momentum electric magnetic
   rw [s, triple, show inner3 (tangent m θ) k = 0 by
     rw [← transverse m θ]; unfold inner3; ring]

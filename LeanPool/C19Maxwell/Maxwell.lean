@@ -22,9 +22,6 @@ open Stage1Native Stage1Native.SharedAction Corkscrew Filter Topology
 abbrev h := ApprovedLight.step
 /-- Complex triplet field indexed by discrete time and cubic site. -/
 abbrev F := ℕ → CubicSite → C3
-/-- Translate an integer site along one coordinate axis. -/
-def shift (i : CubicSite) (axis : Fin 3) (s : ℤ) : CubicSite :=
-  fun j => i j + if j=axis then s else 0
 
 /-- E is minus the temporal difference of the native face amplitudes.
 B is their spatial curl. Both are observations of the approved launch. -/
@@ -42,8 +39,7 @@ def diff (forward : Bool) (v : CubicSite → C3) (i : CubicSite) (a j : Fin 3) :
 
 /-- Curl formed from the selected forward or backward lattice differences. -/
 def curl (s : Bool) (v : CubicSite → C3) (i : CubicSite) : C3 :=
-  let D := diff s v i
-  ![D 1 2-D 2 1,D 2 0-D 0 2,D 0 1-D 1 0]
+  antisymmetricComponents (diff s v i)
 /-- Sum of the three diagonal directional differences. -/
 def divg (s : Bool) (v : CubicSite → C3) (i : CubicSite) :=
   diff s v i 0 0+diff s v i 1 1+diff s v i 2 2
@@ -71,34 +67,34 @@ theorem vacuum_maxwell (p : ApprovedLight.Probe) : LatticeMaxwell p := by
   refine ⟨by simp [divg,diff,E,shift,ez],by simp [divg,diff,B,shift],?_,?_⟩
   · intro j
     fin_cases j
-    · simp only [B, Fin.isValue, Fin.zero_eta, Matrix.cons_val_zero, sub_neg_eq_add, curl, diff,
-        ↓reduceIte, E, shift, Fin.reduceEq, add_zero, ez, neg_zero, sub_self, zero_sub,
-        neg_add_rev, neg_neg, sub_zero, neg_mul]
+    · simp only [B, Fin.isValue, Fin.zero_eta, Matrix.cons_val_zero, sub_neg_eq_add, curl,
+        antisymmetricComponents, diff, ↓reduceIte, E, shift, Fin.reduceEq, add_zero, ez, neg_zero,
+        sub_self, zero_sub, neg_add_rev, neg_neg, sub_zero, neg_mul]
       linear_combination -y.1
     · simp only [B, Fin.isValue, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero, curl,
-        diff, ↓reduceIte, E, shift, Fin.reduceEq, add_zero, ez, neg_zero, sub_self,
-        sub_neg_eq_add, zero_sub, neg_add_rev, neg_neg, sub_zero, neg_mul]
+        antisymmetricComponents, diff, ↓reduceIte, E, shift, Fin.reduceEq, add_zero, ez, neg_zero,
+        sub_self, sub_neg_eq_add, zero_sub, neg_add_rev, neg_neg, sub_zero, neg_mul]
       linear_combination x.1
-    · simp only [B, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val, sub_self, curl, diff,
-        ↓reduceIte, E, shift, Fin.reduceEq, add_zero, ez, neg_zero, sub_neg_eq_add, zero_sub,
-        neg_add_rev, neg_neg, sub_zero, mul_zero]
+    · simp only [B, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val, sub_self, curl,
+        antisymmetricComponents, diff, ↓reduceIte, E, shift, Fin.reduceEq, add_zero, ez, neg_zero,
+        sub_neg_eq_add, zero_sub, neg_add_rev, neg_neg, sub_zero, mul_zero]
   · intro j
     simp only [sub_eq_add_neg] at x y
     fin_cases j
-    · simp only [E, Fin.zero_eta, Fin.isValue, sub_eq_add_neg, neg_neg, curl, diff,
-        Bool.false_eq_true, ↓reduceIte, B, Matrix.cons_val, shift, Fin.reduceEq, add_zero,
-        Matrix.cons_val_one, Matrix.cons_val_zero, Int.reduceNeg, neg_add_rev, zero_add,
-        neg_zero]
+    · simp only [E, Fin.zero_eta, Fin.isValue, sub_eq_add_neg, neg_neg, curl,
+        antisymmetricComponents, diff, Bool.false_eq_true, ↓reduceIte, B, Matrix.cons_val, shift,
+        Fin.reduceEq, add_zero, Matrix.cons_val_one, Matrix.cons_val_zero, Int.reduceNeg,
+        neg_add_rev, zero_add, neg_zero]
       linear_combination -x.2
-    · simp only [E, Fin.mk_one, Fin.isValue, sub_eq_add_neg, neg_neg, curl, diff,
-        Bool.false_eq_true, ↓reduceIte, B, Matrix.cons_val, shift, Fin.reduceEq, add_zero,
-        Matrix.cons_val_one, Matrix.cons_val_zero, Int.reduceNeg, neg_add_rev, zero_add,
-        neg_zero]
+    · simp only [E, Fin.mk_one, Fin.isValue, sub_eq_add_neg, neg_neg, curl,
+        antisymmetricComponents, diff, Bool.false_eq_true, ↓reduceIte, B, Matrix.cons_val, shift,
+        Fin.reduceEq, add_zero, Matrix.cons_val_one, Matrix.cons_val_zero, Int.reduceNeg,
+        neg_add_rev, zero_add, neg_zero]
       linear_combination -y.2
-    · simp only [E, Fin.reduceFinMk, Fin.isValue, ez, neg_zero, sub_self, curl, diff,
-        Bool.false_eq_true, ↓reduceIte, B, Matrix.cons_val, shift, Fin.reduceEq, add_zero,
-        Matrix.cons_val_one, Matrix.cons_val_zero, Int.reduceNeg, sub_eq_add_neg, neg_add_rev,
-        neg_neg, zero_add, mul_zero]
+    · simp only [E, Fin.reduceFinMk, Fin.isValue, ez, neg_zero, sub_self, curl,
+        antisymmetricComponents, diff, Bool.false_eq_true, ↓reduceIte, B, Matrix.cons_val, shift,
+        Fin.reduceEq, add_zero, Matrix.cons_val_one, Matrix.cons_val_zero, Int.reduceNeg,
+        sub_eq_add_neg, neg_add_rev, neg_neg, zero_add, mul_zero]
 
 /-- Positive-frequency continuation for positive wavenumber near zero. -/
 def phaseAdvance (k : ℝ) := 2*Real.arcsin (Real.sqrt 12*h*Real.sin (k/2))

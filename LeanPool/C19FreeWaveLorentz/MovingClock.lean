@@ -12,8 +12,8 @@ The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
 
 module
 
-public import LeanPool.C19FreeWaveLorentz.AlignedInteraction
-public import LeanPool.C19FreeWaveLorentz.PacketSectorReadouts
+public import LeanPool.C19Core.VariationalTools
+public import LeanPool.C19FreeWaveLorentz.PacketPhase
 
 /-! # Free phase records and a source obstruction for the same action -/
 
