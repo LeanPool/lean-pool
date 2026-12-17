@@ -1,0 +1,70 @@
+slug: ordinary-chowla
+title: Ordinary Chowla correlations of all orders
+summary: >-
+  For every fixed nonempty finite set of distinct nonnegative shifts, the ordinary
+  average of the corresponding product of Liouville values tends to zero through
+  all integer cutoffs. Every sign pattern on k distinct integer shifts has
+  relative density 2^(-k) in each fixed arithmetic progression. The affine
+  theorem allows real cutoffs, periodic weights and mixed Liouville and Möbius
+  products. The proof also gives a local Gowers uniformity criterion and decay
+  at every growing length up to the starting scale.
+  The proof uses Lean Pool’s theorem on Dirichlet L-functions.
+branch: analytic number theory
+entry_module: LeanPool.OrdinaryChowla
+authors:
+- Vlado Vojdanovski
+source:
+  url: https://github.com/Vlado-V/ordinary-chowla/tree/843dda52c32d74b2e6d7ad7901c478af935a7d9c
+  github_repo: Vlado-V/ordinary-chowla
+  commit: 843dda52c32d74b2e6d7ad7901c478af935a7d9c
+  paper_url: https://github.com/Vlado-V/ordinary-chowla/blob/843dda52c32d74b2e6d7ad7901c478af935a7d9c/paper/chowla.pdf
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- OrdinaryChowla.shifts
+- OrdinaryChowla.patternsInProgression
+- OrdinaryChowla.affineRealCutoff
+- OrdinaryChowla.localCriterionReal
+- OrdinaryChowla.localUniformityReal
+main_results:
+- declaration: OrdinaryChowla.shifts
+  informal: >-
+    For every nonempty finite set S of natural numbers, the average over
+    1 ≤ n ≤ N of the product of λ(n+h) over h in S tends to zero as N tends to infinity.
+- declaration: OrdinaryChowla.patternsInProgression
+  informal: >-
+    Fix k distinct integer shifts and assign a sign to each. Among positive
+    integers n ≤ x in any fixed residue class modulo d > 0, the proportion for
+    which all k shifted Liouville values have the assigned signs tends to 2^(-k).
+- declaration: OrdinaryChowla.affineRealCutoff
+  informal: >-
+    Take k ≥ 1 fixed integral affine forms of positive slope with pairwise
+    distinct rational roots. For each form choose its Liouville value or a
+    positive odd power of its Möbius value. Multiply by a fixed periodic complex
+    weight and any finite product of positive even Möbius powers on further
+    integral forms of positive slope. The sum over 1 ≤ n ≤ x is o(x) as the
+    real cutoff x tends to infinity. Nonpositive arguments contribute zero.
+- declaration: OrdinaryChowla.localCriterionReal
+  informal: >-
+    Ordinary cancellation at all orders for signed integer shifts is equivalent
+    to vanishing of the mean interval Gowers norms of each order s ≥ 2. For every
+    tolerance, all sufficiently large lengths H work for all sufficiently large
+    real starting scales x depending on H. The sum over integers x ≤ n < 2x
+    is normalized by x.
+- declaration: OrdinaryChowla.localUniformityReal
+  informal: >-
+    For every fixed order s ≥ 2 and every integer length H(x) tending to
+    infinity with H(x) ≤ x eventually, the sum of the interval Gowers norms
+    over integers x ≤ n < 2x divided by x tends to zero as the real scale x
+    tends to infinity.
+tags:
+- number-theory
+- liouville-function
+- moebius-function
+- chowla-conjecture
+- gowers-norms
+msc:
+- 11N37
+- 11N32
+- 11B30
