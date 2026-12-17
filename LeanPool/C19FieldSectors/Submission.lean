@@ -8,6 +8,7 @@ module
 public import LeanPool.C19FieldSectors.Stage2.CorkscrewMaxwell
 public import LeanPool.C19FieldSectors.Stage2.SourceAudit
 public import LeanPool.C19FieldSectors.Stage2.ThreeSectors
+public import LeanPool.C19FieldSectors.LegacyStatements
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -48,16 +49,6 @@ public theorem problem_massive_ball_clock :
             Filter.Tendsto a Filter.atTop (nhds 0) →
               ∀ (t : ℕ), LeanEinstein.Stage2.SolidBallClock R a t :=
   _root_.LeanEinstein.Stage2.massive_ball_clock
-
-public theorem problem_vacuum_maxwell :
-    ∀ (p : LeanEinstein.ApprovedLight.Probe),
-      LeanEinstein.Stage2.CorkscrewMaxwell.LatticeMaxwell p :=
-  _root_.LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell
-
-public theorem problem_measured_fields :
-    ∀ (p : LeanEinstein.ApprovedLight.Probe) (k t z : ℝ) (j : Fin 3),
-      LeanEinstein.Stage2.CorkscrewMaxwell.MeasuredFields p k t z j :=
-  _root_.LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields
 
 public theorem problem_three_sectors :
     ∀ (R : ℝ),
