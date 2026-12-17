@@ -8,6 +8,7 @@ module
 public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedReduction
 import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedReduction
 import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
+import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.CoherentBranching
 
 /-! # Saturating a coordinate on the unitary orbit of a mixed product -/
 open Equiv MonoidAlgebra Finset Matrix

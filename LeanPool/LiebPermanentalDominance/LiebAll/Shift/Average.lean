@@ -42,7 +42,8 @@ theorem bound (hf : Average F u) (hg : Average G v) {a b : ℝ} (h : ∀ z, a-F 
   have he := integral_mono (((integrable_const a).sub hf.integ).add hg.integ)
     (integrable_const b) h
   change (∫ z, a-F z+G z ∂stdComplexGaussian (Fin n)) ≤ _ at he
-  have hi : Integrable (fun z => a-F z) (stdComplexGaussian (Fin n)) := (integrable_const a).sub hf.integ
+  have hi : Integrable (fun z => a-F z) (stdComplexGaussian (Fin n)) :=
+    (integrable_const a).sub hf.integ
   rw [integral_add hi hg.integ,
     integral_sub (integrable_const a) hf.integ,hf.eq,hg.eq] at he
   simpa using he

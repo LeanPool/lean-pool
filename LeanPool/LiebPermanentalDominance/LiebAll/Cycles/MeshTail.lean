@@ -9,6 +9,7 @@ public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.StripsSound
 public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Charge
 import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Field
 
 /-! # Geometric bound for the part of the series above support 220 -/
 
@@ -66,9 +67,9 @@ theorem immanant_le_of_front {t : Tier} (ht : t.Bounds μ)
     {as : List Strip} (ha : check t 5 as = true)
     {A : Matrix (Fin n) (Fin n) ℂ} (hdiag : ∀ i, A i i = 1)
     {H : ℝ} (hH : 0 ≤ H) (hx : 0 ≤ x)
-    (h : SignedHypothesis A H x (15/4) (matchCap n))
-    (hf : (∑ j ∈ range (n/2), front μ (matchCap n (j+1)) (j+1) *
-      x^(j+1) / (j+1).factorial) ≤ 19/20 * (exp (envelope n x)-1)) :
+    (h : SignedHypothesis A H x (15 / 4) (matchCap n))
+    (hf : (∑ j ∈ range (n / 2), front μ (matchCap n (j + 1)) (j + 1) *
+      x ^ (j + 1) / (j + 1).factorial) ≤ 19 / 20 * (exp (envelope n x) - 1)) :
     (normImmanant μ A).re ≤ exp (H + envelope n x) := by
   rw [exp_add, ← inv_mul_le_iff₀ (exp_pos H), ← exp_neg]
   apply (immanant_le_series μ hdiag hH h).trans
@@ -78,7 +79,7 @@ theorem immanant_le_of_front {t : Tier} (ht : t.Bounds μ)
   simp only [seriesCoeff, ← sum_filter_add_sum_filter_not (Icc 2 n) (fun l : ℕ => l ≤ 220)
     , add_mul, add_div, sum_add_distrib]
   apply add_le_add hf
-  simp only [sum_mul, sum_div]
+  simp only [sum_mul, Finset.sum_div]
   rw [sum_comm]
   apply le_trans _ (mul_le_mul_of_nonneg_right (geom_tail n) (remaining_nonneg n hx))
   rw [sum_mul, sum_mul]

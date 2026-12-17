@@ -149,8 +149,8 @@ theorem down_pos {q i : ℕ} (hi : i ≤ q) : 0 < (down q i : ℚ) := by
   (List.range q).all fun i => (List.range (i+1)).all fun l => cornerCheck q r D i l
 
 theorem corner_bound {S : Finset ℕ} {q r D : ℕ}
-    (hc : (List.range (S.card+1)).all (cornerCheck q r D S.card) = true) (hr : 0 < r) (hD : 0 < D)
-    (hi : S.card ≤ q) (hb : ∀ x ∈ S, q-r ≤ x ∧ x ≤ 2*q-2) :
+    (hc : (List.range (S.card + 1)).all (cornerCheck q r D S.card) = true) (hr : 0 < r) (hD : 0 < D)
+    (hi : S.card ≤ q) (hb : ∀ x ∈ S, q - r ≤ x ∧ x ≤ 2 * q - 2) :
     (∑ x ∈ S, ((q : ℚ) + x)) / D ≤
       (∏ x ∈ S, (((r+q : ℕ) : ℚ) + x)) / up r S.card -
       (-1 : ℚ)^S.card * (∏ x ∈ S, (x : ℚ)) / down q S.card := by
@@ -190,7 +190,7 @@ theorem corner_bound {S : Finset ℕ} {q r D : ℕ}
 
 theorem proper_bound {S : Finset ℕ} {q r D : ℕ}
     (hc : properCheck q r D = true) (hr : 0 < r) (hD : 0 < D)
-    (hi : S.card < q) (hb : ∀ x ∈ S, q-r ≤ x ∧ x ≤ 2*q-2) :
+    (hi : S.card < q) (hb : ∀ x ∈ S, q - r ≤ x ∧ x ≤ 2 * q - 2) :
     (∑ x ∈ S, ((q : ℚ) + x)) / D ≤
       (∏ x ∈ S, (((r+q : ℕ) : ℚ) + x)) / up r S.card -
       (-1 : ℚ)^S.card * (∏ x ∈ S, (x : ℚ)) / down q S.card := by

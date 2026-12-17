@@ -11,8 +11,10 @@ public import LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundnes
 # Soundness of product-input restricted-type certificates
 
 This file formalizes the soundness of the product-input restricted-type certificate verifier
-used in `paper/paper.tex`, `certificates/verifiers/product_input/d12_even/prices.py`, `certificates/verifiers/product_input/d12_even/recheck.py`,
-`certificates/verifiers/product_input/d13_packed/mixed_height.py`, and `certificates/verifiers/product_input/d13_w18/verify_type.py`.
+used in `paper/paper.tex`, `certificates/verifiers/product_input/d12_even/prices.py`,
+`certificates/verifiers/product_input/d12_even/recheck.py`,
+`certificates/verifiers/product_input/d13_packed/mixed_height.py`, and
+`certificates/verifiers/product_input/d13_w18/verify_type.py`.
 
 For a first-row width `q ≥ 2`, tail height `r` (`1 ≤ r`, `r + 1 ≤ q`), and a restricted long
 type `γ` with `γ.colLen 0 ≤ r` and `γ.rowLen 0 ≤ q`, mixed sectors are indexed by legal
@@ -52,9 +54,649 @@ section TermSoundness
 
 open scoped ComplexOrder
 
+open scoped Classical ComplexOrder in
+private theorem marked_rank_contraction_norm :
+    ∀ {n : ℕ},
+    ∀ {s : ℕ},
+    ∀ (γ : Nat.Partition s),
+    ∀ (a : (Fin s → Fin (n + 2)) → ℂ),
+    ∀ (w : (Fin (n + 2) → Fin (n + 2)) → ℂ),
+    ∀ {j : ℕ},
+    ∀ (_hjq : j < n + 2),
+    let q : ℕ := n + 2
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hrow : (YoungDiagram.ofPartition γ).rowLen 0 = n + 2),
+    let Z := fullStrip γd
+    ∀ (_hZcard : Z.card = q),
+    ∀ (_hqs : q ≤ s),
+    ∀ (hjs : j ≤ s),
+    ∀ (hjle : j ≤ q),
+    let α₀d := removeDiag γd Z
+    ∀ (hα₀card : α₀d.card = s - q),
+    let α₀ : Nat.Partition (s - q) := α₀d.toPartition hα₀card
+    let P := blockLeftAlg (Nat.sub_le s q) (centralIdempotent α₀) * centralIdempotent γ *
+        symIdemTail (Nat.sub_le s q)
+    let L := (Z.powersetCard j).filter (fun J => IsLegalRemoval γd J)
+    ∀ (hμJ_card : ∀ J ∈ L, (removeDiag γd J).card = s - j),
+    let μOf : (J : Finset (ℕ × ℕ)) → J ∈ L → Nat.Partition (s - j) :=
+        fun J hJ => (removeDiag γd J).toPartition (hμJ_card J hJ)
+    ∀ (_hμOf_inj : ∀ J₁ (h₁ : J₁ ∈ L) J₂ (h₂ : J₂ ∈ L), μOf J₁ h₁ = μOf J₂ h₂ → J₁ = J₂),
+    let eOf : (J : Finset (ℕ × ℕ)) → J ∈ L → MonoidAlgebra ℂ (Perm (Fin s)) :=
+        fun J hJ => blockLeftAlg (Nat.sub_le s j) (centralIdempotent (μOf J hJ))
+    let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - j) → Fin q) → (Fin (q - j) →
+      Fin q) → ℂ :=
+        fun σ f0 cM gR =>
+          ∑ J ∈ L.attach,
+            contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+              q) σ *ᵥ a)) w
+              (joinFin (show s - q ≤ s - j by omega) f0 (cM ∘ finCongr (by omega))) gR
+    ∀ σ : Perm (Fin s),
+    ∑ f0 : Fin (s - q) → Fin q, ∑ cM : Fin (q - j) → Fin q, ∑ gR : Fin (q - j) → Fin q,
+      star (M σ f0 cM gR) * M σ f0 cM gR =
+    ∑ J ∈ L.attach, ∑ fL : Fin (s - j) → Fin q, ∑ gR : Fin (q - j) → Fin q,
+      star (contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+        q) σ *ᵥ a)) w fL gR) *
+        contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+          q) σ *ᵥ a)) w fL gR := by
+  classical
+  intro n s γ a w j hjq q γd hrow Z hZcard hqs hjs hjle α₀d hα₀card α₀ P L hμJ_card μOf hμOf_inj
+    eOf M σ
+  have hrecomb : ∀ F : (Fin (s - j) → Fin q) → ℂ,
+      ∑ f0 : Fin (s - q) → Fin q, ∑ cM : Fin (q - j) → Fin q,
+        F (joinFin (show s - q ≤ s - j by omega) f0 (cM ∘ finCongr (by omega))) =
+      ∑ fL : Fin (s - j) → Fin q, F fL := fun F => by
+    rw [sum_fin_eq_sum_joinFin (show s - q ≤ s - j by omega) F]
+    refine Finset.sum_congr rfl fun f0 _ => ?_
+    let eM : (Fin (q - j) → Fin q) ≃ (Fin ((s - j) - (s - q)) → Fin q) :=
+      Equiv.arrowCongr (finCongr (by omega : (s - j) - (s - q) = q - j)).symm (Equiv.refl _)
+    exact Fintype.sum_equiv eM _ _ fun _ => rfl
+  simp_rw [M]
+  rw [hrecomb (fun fL => ∑ gR : Fin (q - j) → Fin q,
+    star (∑ J ∈ L.attach, contractK j hjs hjle
+        (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
+      (∑ J ∈ L.attach, contractK j hjs hjle
+        (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR))]
+  rw [Finset.sum_comm]
+  have horth : ∀ gR : Fin (q - j) → Fin q,
+      ∑ fL : Fin (s - j) → Fin q,
+        star (∑ J ∈ L.attach, contractK j hjs hjle
+            (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
+          (∑ J ∈ L.attach, contractK j hjs hjle
+            (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) =
+      ∑ J ∈ L.attach, ∑ fL : Fin (s - j) → Fin q,
+        star (contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+          q) σ *ᵥ a)) w fL gR) *
+          contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+            q) σ *ᵥ a)) w fL gR := by
+    intro gR
+    simp_rw [star_sum, Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun J₁ _ => ?_
+    rw [Finset.sum_comm, Finset.sum_eq_single J₁]
+    · intro J₂ _ hJne
+      have hμne : μOf J₁.1 J₁.2 ≠ μOf J₂.1 J₂.2 := fun h =>
+        hJne (Subtype.ext (hμOf_inj J₁.1 J₁.2 J₂.1 J₂.2 h).symm)
+      exact contractK_blockLeft_orth hjs hjle hμne P (permTensorMat (d := q) σ *ᵥ a) w gR
+    · intro h; exact absurd (Finset.mem_attach _ _) h
+  simp_rw [horth]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun J _ => Finset.sum_comm
+
+open scoped Classical ComplexOrder in
+private theorem marked_rank_contraction_trace :
+    ∀ {n : ℕ},
+    ∀ {s : ℕ},
+    ∀ (γ : Nat.Partition s),
+    ∀ (a : (Fin s → Fin (n + 2)) → ℂ),
+    ∀ (w : (Fin (n + 2) → Fin (n + 2)) → ℂ),
+    ∀ {j : ℕ},
+    ∀ (_hjq : j < n + 2),
+    let q : ℕ := n + 2
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hrow : (YoungDiagram.ofPartition γ).rowLen 0 = n + 2),
+    let Z := fullStrip γd
+    ∀ (_hwS : IsSymT w),
+    ∀ (_hZcard : Z.card = q),
+    ∀ (_hZleg : IsLegalRemoval γd Z),
+    ∀ (hqs : q ≤ s),
+    ∀ (hjs : j ≤ s),
+    ∀ (hjle : j ≤ q),
+    let α₀d := removeDiag γd Z
+    ∀ (hα₀card : α₀d.card = s - q),
+    let α₀ : Nat.Partition (s - q) := α₀d.toPartition hα₀card
+    ∀ (_hα₀_eq : YoungDiagram.ofPartition α₀ = α₀d),
+    let P := blockLeftAlg (Nat.sub_le s q) (centralIdempotent α₀) * centralIdempotent γ *
+        symIdemTail (Nat.sub_le s q)
+    ∀ (_hhorZ : IsHorizStripOver (YoungDiagram.ofPartition α₀) γd),
+    let L := (Z.powersetCard j).filter (fun J => IsLegalRemoval γd J)
+    ∀ (hμJ_card : ∀ J ∈ L, (removeDiag γd J).card = s - j),
+    let μOf : (J : Finset (ℕ × ℕ)) → J ∈ L → Nat.Partition (s - j) :=
+        fun J hJ => (removeDiag γd J).toPartition (hμJ_card J hJ)
+    ∀ (_hμOf_eq : ∀ J (hJ : J ∈ L), YoungDiagram.ofPartition (μOf J hJ) = removeDiag γd J),
+    let eOf : (J : Finset (ℕ × ℕ)) → J ∈ L → MonoidAlgebra ℂ (Perm (Fin s)) :=
+        fun J hJ => blockLeftAlg (Nat.sub_le s j) (centralIdempotent (μOf J hJ))
+    let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - j) → Fin q) → (Fin (q - j) →
+      Fin q) → ℂ :=
+        fun σ f0 cM gR =>
+          ∑ J ∈ L.attach,
+            contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+              q) σ *ᵥ a)) w
+              (joinFin (show s - q ≤ s - j by omega) f0 (cM ∘ finCongr (by omega))) gR
+    let elim0q : Fin (q - q) → Fin q := Fin.elim0 ∘ finCongr (Nat.sub_self q)
+    ∀ σ f0,
+    ∑ cM, M σ f0 cM cM =
+      contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q := by
+  classical
+  intro n s γ a w j hjq q γd hrow Z hwS hZcard hZleg hqs hjs hjle α₀d hα₀card α₀ hα₀_eq P hhorZ L
+    hμJ_card μOf hμOf_eq eOf M elim0q σ f0
+  simp only [M]
+  rw [Finset.sum_comm]
+  have hJterm : ∀ J : {J // J ∈ L},
+      ∑ cM : Fin (q - j) → Fin q,
+        contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w
+          (joinFin (show s - q ≤ s - j by omega) f0 (cM ∘ finCongr (by omega))) cM =
+      ((sliceWeight J.1 Z / ((q.choose j : ℕ) : ℚ) : ℚ) : ℂ) *
+        contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d :=
+          q) σ *ᵥ a)) w f0 elim0q := by
+    intro J
+    have hα₀μ : YoungDiagram.ofPartition α₀ ≤ YoungDiagram.ofPartition (μOf J.1 J.2) := by
+      rw [hα₀_eq, hμOf_eq J.1 J.2, ← YoungDiagram.cells_subset_iff, removeDiag_cells hZleg,
+        removeDiag_cells (Finset.mem_filter.1 J.2).2]
+      exact Finset.sdiff_subset_sdiff Subset.rfl (Finset.mem_powersetCard.1
+        (Finset.mem_filter.1 J.2).1).1
+    have hμγ : YoungDiagram.ofPartition (μOf J.1 J.2) ≤ γd := by
+      rw [hμOf_eq J.1 J.2]; exact (isHorizStripOver_removeDiag (Finset.mem_filter.1 J.2).2).1
+    have hsd1 : γd.cells \ (YoungDiagram.ofPartition (μOf J.1 J.2)).cells = J.1 := by
+      rw [hμOf_eq J.1 J.2]; exact sdiff_removeDiag_cells (Finset.mem_filter.1 J.2).2
+    have hsd2 : γd.cells \ (YoungDiagram.ofPartition α₀).cells = Z := by
+      rw [hα₀_eq]; exact sdiff_removeDiag_cells hZleg
+    rw [sharedSchmidt_trace_term hjle hqs γ α₀ (μOf J.1 J.2) hhorZ hα₀μ hμγ a w hwS σ f0]
+    simp only [γd] at hsd1 hsd2; rw [hsd1, hsd2]
+  simp_rw [hJterm, ← Finset.sum_mul]
+  have hsum1 : ∑ J ∈ L.attach, ((sliceWeight J.1 Z / ((q.choose j : ℕ) : ℚ) : ℚ) : ℂ) = 1 := by
+    rw [Finset.sum_attach L (fun J => ((sliceWeight J Z / ((q.choose j : ℕ) : ℚ) : ℚ) : ℂ))]
+    have hsum_L : ∑ J ∈ L, ((sliceWeight J Z / ((q.choose j : ℕ) : ℚ) : ℚ) : ℂ) =
+        ∑ J ∈ Z.powersetCard j, ((sliceWeight J Z / ((q.choose j : ℕ) : ℚ) : ℚ) : ℂ) := by
+      refine Finset.sum_subset (Finset.filter_subset _ _) fun J hJ hJnot => ?_
+      have hnot : ¬ IsLegalRemoval γd J := fun h => hJnot (Finset.mem_filter.2 ⟨hJ, h⟩)
+      rw [sliceWeight_eq_zero_of_not_isLegalRemoval (Finset.mem_powersetCard.1 hJ).1 hnot,
+        zero_div]
+      simp
+    rw [hsum_L, ← Rat.cast_sum, ← Finset.sum_div,
+      sum_sliceWeight_powersetCard (boxContent_injOn_fullStrip γd) (by
+        rw [hZcard]
+        exact hjle), hZcard,
+      div_self (Nat.cast_ne_zero.2 (Nat.choose_pos hjle).ne'), Rat.cast_one]
+  rw [hsum1, one_mul]
+
+open scoped Classical ComplexOrder in
+private theorem marked_rank_difference_nonnegative :
+    ∀ {n : ℕ},
+    ∀ {s : ℕ},
+    ∀ (γ : Nat.Partition s),
+    ∀ (a : (Fin s → Fin (n + 2)) → ℂ),
+    ∀ (w : (Fin (n + 2) → Fin (n + 2)) → ℂ),
+    ∀ {j : ℕ},
+    let q : ℕ := n + 2
+    let γd := YoungDiagram.ofPartition γ
+    let Z := fullStrip γd
+    ∀ (hμc_card : (compDiag γd s q).card = s * (n + 1)),
+    let μc : Nat.Partition (s * (n + 1)) := (compDiag γd s q).toPartition hμc_card
+    let c : ℝ := ((n + 1).factorial : ℝ) ^ s
+    let fac : ℝ := c⁻¹ * (∏ x ∈ Z, ((q : ℝ) - (boxContent x : ℝ))) / ((s.descFactorial q : ℕ) : ℝ)
+    ∀ (_hreal : 0 ≤
+      fac *
+          ∑ ν,
+            (eigenW (dualTN a) w μc ν).re *
+              ↑(↑(q.choose j) * markedMoment q j (stripOfDualDiag γd s q
+                (YoungDiagram.ofPartition ν))) -
+        fac * ∑ ν, (eigenW (dualTN a) w μc ν).re * ↑(markedMoment q q (stripOfDualDiag γd s q
+          (YoungDiagram.ofPartition ν)))),
+    ∀ (_hfac_pos : 0 < fac),
+    0 ≤ ∑ ν : Nat.Partition (s * (n + 1) + q),
+    (eigenW (dualTN a) w μc ν).re *
+      ((((q.choose j : ℕ) : ℚ) * markedMoment q j (stripOfDualDiag γd s q
+        (YoungDiagram.ofPartition ν)) -
+        markedMoment q q (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℝ) := by
+  classical
+  intro n s γ a w j q γd Z hμc_card μc c fac hreal hfac_pos
+  have h1 : 0 ≤ fac * ∑ ν : Nat.Partition (s * (n + 1) + q),
+      (eigenW (dualTN a) w μc ν).re *
+        ((((q.choose j : ℕ) : ℚ) * markedMoment q j (stripOfDualDiag γd s q
+          (YoungDiagram.ofPartition ν)) -
+          markedMoment q q (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℝ) := by
+    have heq : fac * ∑ ν : Nat.Partition (s * (n + 1) + q),
+        (eigenW (dualTN a) w μc ν).re *
+          ((((q.choose j : ℕ) : ℚ) * markedMoment q j (stripOfDualDiag γd s q
+            (YoungDiagram.ofPartition ν)) -
+            markedMoment q q (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℝ) =
+        fac * ∑ ν : Nat.Partition (s * (n + 1) + q),
+          (eigenW (dualTN a) w μc ν).re *
+            ((((q.choose j : ℕ) : ℚ) * markedMoment q j (stripOfDualDiag γd s q
+              (YoungDiagram.ofPartition ν)) : ℚ) : ℝ) -
+        fac * ∑ ν : Nat.Partition (s * (n + 1) + q),
+          (eigenW (dualTN a) w μc ν).re *
+            (markedMoment q q (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℝ) := by
+      rw [← mul_sub, ← Finset.sum_sub_distrib]
+      congr 1; refine Finset.sum_congr rfl fun ν _ => ?_
+      rw [Rat.cast_sub, mul_sub]
+    rw [heq]; linarith
+  exact (mul_nonneg_iff_of_pos_left hfac_pos).1 h1
+
+open scoped Classical ComplexOrder in
+private theorem marked_rank_sum_bound :
+    ∀ {n : ℕ},
+    ∀ {s : ℕ},
+    ∀ (γ : Nat.Partition s),
+    ∀ (a : (Fin s → Fin (n + 2)) → ℂ),
+    ∀ (_ha : centralProj (d := n + 2) γ *ᵥ a = a),
+    ∀ (w : (Fin (n + 2) → Fin (n + 2)) → ℂ),
+    ∀ {j : ℕ},
+    ∀ (_hjq : j < n + 2),
+    let q : ℕ := n + 2
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hrow : (YoungDiagram.ofPartition γ).rowLen 0 = n + 2),
+    let Z := fullStrip γd
+    ∀ (_hwS : IsSymT w),
+    ∀ (_hZcard : Z.card = q),
+    ∀ (hqs : q ≤ s),
+    ∀ (hjs : j ≤ s),
+    ∀ (hjle : j ≤ q),
+    let α₀d := removeDiag γd Z
+    ∀ (hα₀card : α₀d.card = s - q),
+    let α₀ : Nat.Partition (s - q) := α₀d.toPartition hα₀card
+    ∀ (_hα₀_eq : YoungDiagram.ofPartition α₀ = α₀d),
+    let P := blockLeftAlg (Nat.sub_le s q) (centralIdempotent α₀) * centralIdempotent γ *
+        symIdemTail (Nat.sub_le s q)
+    let L := (Z.powersetCard j).filter (fun J => IsLegalRemoval γd J)
+    ∀ (hμJ_card : ∀ J ∈ L, (removeDiag γd J).card = s - j),
+    let μOf : (J : Finset (ℕ × ℕ)) → J ∈ L → Nat.Partition (s - j) :=
+        fun J hJ => (removeDiag γd J).toPartition (hμJ_card J hJ)
+    let eOf : (J : Finset (ℕ × ℕ)) → J ∈ L → MonoidAlgebra ℂ (Perm (Fin s)) :=
+        fun J hJ => blockLeftAlg (Nat.sub_le s j) (centralIdempotent (μOf J hJ))
+    let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - j) → Fin q) → (Fin (q - j) →
+      Fin q) → ℂ :=
+        fun σ f0 cM gR =>
+          ∑ J ∈ L.attach,
+            contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+              q) σ *ᵥ a)) w
+              (joinFin (show s - q ≤ s - j by omega) f0 (cM ∘ finCongr (by omega))) gR
+    ∀ (_hM_rank : ∀ σ f0,
+          star (∑ cM, M σ f0 cM cM) * (∑ cM, M σ f0 cM cM) ≤
+            ((q.choose j : ℕ) : ℂ) * ∑ cM, ∑ gR, star (M σ f0 cM gR) * M σ f0 cM gR),
+    let elim0q : Fin (q - q) → Fin q := Fin.elim0 ∘ finCongr (Nat.sub_self q)
+    ∀ (_hM_tr : ∀ σ f0,
+          ∑ cM, M σ f0 cM cM =
+            contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q),
+    mSumK q a w / ((s.descFactorial q : ℕ) : ℂ) ≤
+    ((q.choose j : ℕ) : ℂ) * ((s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) → Fin q,
+      ∑ cM : Fin (q - j) → Fin q, ∑ gR : Fin (q - j) → Fin q, star (M σ f0 cM gR) *
+        M σ f0 cM gR) := by
+  classical
+  intro n s γ a ha w j hjq q γd hrow Z hwS hZcard hqs hjs hjle α₀d hα₀card α₀ hα₀_eq P L hμJ_card
+    μOf eOf M hM_rank elim0q hM_tr
+  rw [← sharedSchmidt_mSumQ_eq_full hqs γ α₀ hrow hα₀_eq a ha w hwS]
+  have htr_sum : ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) → Fin q,
+        star (contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d :=
+          q) σ *ᵥ a)) w f0 elim0q) *
+          contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q =
+      ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) → Fin q,
+        star (∑ cM, M σ f0 cM cM) * (∑ cM, M σ f0 cM cM) :=
+    Finset.sum_congr rfl fun σ _ => Finset.sum_congr rfl fun f0 _ => by rw [hM_tr σ f0]
+  rw [htr_sum]
+  have hs0 : (0 : ℂ) ≤ (s.factorial : ℂ)⁻¹ := by
+    rw [show ((s.factorial : ℂ)⁻¹) = ((((s.factorial : ℝ)⁻¹) : ℝ) : ℂ) by push_cast; rfl]
+    exact Complex.zero_le_real.2 (inv_nonneg.2 (Nat.cast_nonneg _))
+  rw [mul_left_comm]
+  refine mul_le_mul_of_nonneg_left ?_ hs0
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun σ _ => ?_
+  rw [Finset.mul_sum]
+  exact Finset.sum_le_sum fun f0 _ => hM_rank σ f0
+
+open scoped Classical ComplexOrder in
+private theorem marked_rank_total_expansion :
+    ∀ {n : ℕ},
+    ∀ {s : ℕ},
+    ∀ (γ : Nat.Partition s),
+    ∀ (a : (Fin s → Fin (n + 2)) → ℂ),
+    ∀ (_ha : centralProj (d := n + 2) γ *ᵥ a = a),
+    ∀ (w : (Fin (n + 2) → Fin (n + 2)) → ℂ),
+    ∀ {_j : ℕ},
+    let q : ℕ := n + 2
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hcol : (YoungDiagram.ofPartition γ).colLen 0 < n + 2),
+    ∀ (_hrow : (YoungDiagram.ofPartition γ).rowLen 0 = n + 2),
+    let Z := fullStrip γd
+    ∀ (_hwS : IsSymT w),
+    ∀ (_hγcard : γd.card = s),
+    ∀ (_hZcard : Z.card = q),
+    ∀ (hμc_card : (compDiag γd s q).card = s * (n + 1)),
+    let μc : Nat.Partition (s * (n + 1)) := (compDiag γd s q).toPartition hμc_card
+    ∀ (_hμc : YoungDiagram.ofPartition μc = compDiag γd s q),
+    ∀ (_hqmc_pos : ∀ x ∈ Z, (0 : ℝ) < (q : ℝ) - (boxContent x : ℝ)),
+    let c : ℝ := ((n + 1).factorial : ℝ) ^ s
+    ∀ (_heig_other : ∀ (μ : Nat.Partition (s * (n + 1))) (ν : Nat.Partition (s * (n + 1) + q)),
+          μ ≠ μc → eigenW (dualTN a) w μ ν = 0),
+    mSumK q a w / ((s.descFactorial q : ℕ) : ℂ) =
+    ((((c⁻¹ * (∏ x ∈ Z, ((q : ℝ) - (boxContent x : ℝ))) / ((s.descFactorial q : ℕ) : ℝ)) *
+      ∑ ν : Nat.Partition (s * (n + 1) + q),
+        (eigenW (dualTN a) w μc ν).re *
+          (markedMoment q q (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℝ) : ℝ) :
+            ℂ)) := by
+  classical
+  intro n s γ a ha w j q γd hcol hrow Z hwS hγcard hZcard hμc_card μc hμc hqmc_pos c heig_other
+  rw [sharedSchmidt_mSumQ_re γ hcol hrow a ha w hwS]
+  rw [Finset.sum_eq_single μc (fun μ _ hne => Finset.sum_eq_zero fun ν _ => by
+    rw [heig_other μ ν hne, Complex.zero_re]; split_ifs <;> rfl) (by simp)]
+  simp only [c, ← Complex.ofReal_natCast, ← Complex.ofReal_div]
+  congr 1
+  rw [Finset.mul_sum, Finset.mul_sum, Finset.sum_div]
+  have hZ_fac : ∏ x ∈ Z, ((q : ℝ) + (boxContent x : ℝ)) =
+      (∏ x ∈ Z, ((q : ℝ) - (boxContent x : ℝ))) *
+        ∏ x ∈ Z, (((q : ℝ) + (boxContent x : ℝ)) / ((q : ℝ) - (boxContent x : ℝ))) := by
+    rw [← Finset.prod_mul_distrib]
+    refine Finset.prod_congr rfl fun x hx => ?_
+    field_simp [(hqmc_pos x hx).ne']
+  refine Finset.sum_congr rfl fun ν _ => ?_
+  by_cases hE0 : eigenW (dualTN a) w μc ν = 0
+  · rw [hE0, Complex.zero_re]; split_ifs <;> ring
+  have hhor : IsHorizStripOver (YoungDiagram.ofPartition μc) (YoungDiagram.ofPartition ν) := by
+    by_contra h; exact hE0 (eigenW_eq_zero_of_not_horiz _ w hwS h)
+  have hνcol : (YoungDiagram.ofPartition ν).colLen 0 ≤ q := by
+    by_contra h; exact hE0 (eigenW_eq_zero_of_lt_colLen _ w (by omega))
+  set S := stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)
+  have hSleg : IsLegalRemoval γd S := stripOfDualDiag_isLegalRemoval hγcard hcol hrow.le
+    (hμc ▸ hhor) hνcol
+  by_cases hSZ : S = Z
+  · rw [ite_eq_left hSZ]
+    have hmm : (markedMoment q q S : ℝ) =
+        ∏ x ∈ Z, (((q : ℝ) + (boxContent x : ℝ)) / ((q : ℝ) - (boxContent x : ℝ))) := by
+      rw [hSZ]; unfold markedMoment
+      have hpc : Z.powersetCard q = {Z} := by
+        ext K; simp only [Finset.mem_powersetCard, Finset.mem_singleton]
+        exact ⟨fun ⟨hsub, hc⟩ => Finset.eq_of_subset_of_card_le hsub (by omega),
+          fun h => by subst h; exact ⟨Subset.refl _, hZcard⟩⟩
+      rw [hpc, Finset.sum_singleton, Nat.choose_self, hZcard]
+      have hsw : sliceWeight Z Z = 1 := by simp [sliceWeight]
+      rw [hsw]
+      simp only [Nat.cast_one, mul_one, div_one, one_mul, Rat.cast_prod, Rat.cast_div,
+        Rat.cast_intCast, Rat.cast_sub, Rat.cast_natCast]
+      refine Finset.prod_congr rfl fun x _ => by push_cast; ring
+    rw [hmm, hZ_fac]; ring
+  · rw [ite_eq_right hSZ]
+    have hlt : S.card < q := by
+      have hle' := card_le_rowLen_of_isLegalRemoval hSleg
+      rw [hrow] at hle'
+      exact lt_of_le_of_ne hle' fun hc => hSZ (eq_fullStrip_of_card_eq hSleg (by rw [hc, hrow]))
+    have hpc : S.powersetCard q = ∅ := Finset.powersetCard_eq_empty.2 hlt
+    have hmm : markedMoment q q S = 0 := by simp [markedMoment, hpc]
+    rw [hmm, Rat.cast_zero]; ring
+
+open scoped Classical ComplexOrder in
+private theorem marked_rank_weighted_expansion :
+    ∀ {n : ℕ},
+    ∀ {s : ℕ},
+    ∀ (γ : Nat.Partition s),
+    ∀ (a : (Fin s → Fin (n + 2)) → ℂ),
+    ∀ (_ha : centralProj (d := n + 2) γ *ᵥ a = a),
+    ∀ (w : (Fin (n + 2) → Fin (n + 2)) → ℂ),
+    ∀ {j : ℕ},
+    ∀ (_hjq : j < n + 2),
+    let q : ℕ := n + 2
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hcol : (YoungDiagram.ofPartition γ).colLen 0 < n + 2),
+    ∀ (_hrow : (YoungDiagram.ofPartition γ).rowLen 0 = n + 2),
+    let Z := fullStrip γd
+    ∀ (_hwS : IsSymT w),
+    ∀ (_hγcard : γd.card = s),
+    ∀ (_hZcard : Z.card = q),
+    ∀ (_hZleg : IsLegalRemoval γd Z),
+    ∀ (_hqs : q ≤ s),
+    ∀ (hjs : j ≤ s),
+    ∀ (hjle : j ≤ q),
+    ∀ (hμc_card : (compDiag γd s q).card = s * (n + 1)),
+    let μc : Nat.Partition (s * (n + 1)) := (compDiag γd s q).toPartition hμc_card
+    ∀ (_hμc : YoungDiagram.ofPartition μc = compDiag γd s q),
+    let α₀d := removeDiag γd Z
+    ∀ (hα₀card : α₀d.card = s - q),
+    let α₀ : Nat.Partition (s - q) := α₀d.toPartition hα₀card
+    ∀ (_hα₀_eq : YoungDiagram.ofPartition α₀ = α₀d),
+    let P := blockLeftAlg (Nat.sub_le s q) (centralIdempotent α₀) * centralIdempotent γ *
+        symIdemTail (Nat.sub_le s q)
+    ∀ (_hhorZ : IsHorizStripOver (YoungDiagram.ofPartition α₀) γd),
+    let L := (Z.powersetCard j).filter (fun J => IsLegalRemoval γd J)
+    ∀ (hμJ_card : ∀ J ∈ L, (removeDiag γd J).card = s - j),
+    let μOf : (J : Finset (ℕ × ℕ)) → J ∈ L → Nat.Partition (s - j) :=
+        fun J hJ => (removeDiag γd J).toPartition (hμJ_card J hJ)
+    ∀ (_hμOf_eq : ∀ J (hJ : J ∈ L), YoungDiagram.ofPartition (μOf J hJ) = removeDiag γd J),
+    ∀ (_hqmc_pos : ∀ x ∈ Z, (0 : ℝ) < (q : ℝ) - (boxContent x : ℝ)),
+    let eOf : (J : Finset (ℕ × ℕ)) → J ∈ L → MonoidAlgebra ℂ (Perm (Fin s)) :=
+        fun J hJ => blockLeftAlg (Nat.sub_le s j) (centralIdempotent (μOf J hJ))
+    let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - j) → Fin q) → (Fin (q - j) →
+      Fin q) → ℂ :=
+        fun σ f0 cM gR =>
+          ∑ J ∈ L.attach,
+            contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+              q) σ *ᵥ a)) w
+              (joinFin (show s - q ≤ s - j by omega) f0 (cM ∘ finCongr (by omega))) gR
+    ∀ (_hM_hs : ∀ σ : Perm (Fin s),
+          ∑ f0 : Fin (s - q) → Fin q, ∑ cM : Fin (q - j) → Fin q, ∑ gR : Fin (q - j) → Fin q,
+            star (M σ f0 cM gR) * M σ f0 cM gR =
+          ∑ J ∈ L.attach, ∑ fL : Fin (s - j) → Fin q, ∑ gR : Fin (q - j) → Fin q,
+            star (contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+              q) σ *ᵥ a)) w fL gR) *
+              contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+                q) σ *ᵥ a)) w fL gR),
+    let c : ℝ := ((n + 1).factorial : ℝ) ^ s
+    ((q.choose j : ℕ) : ℂ) * ((s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) → Fin q,
+      ∑ cM : Fin (q - j) → Fin q, ∑ gR : Fin (q - j) → Fin q, star (M σ f0 cM gR) * M σ f0 cM gR) =
+    ((((c⁻¹ * (∏ x ∈ Z, ((q : ℝ) - (boxContent x : ℝ))) / ((s.descFactorial q : ℕ) : ℝ)) *
+      ∑ ν : Nat.Partition (s * (n + 1) + q),
+        (eigenW (dualTN a) w μc ν).re *
+          ((((q.choose j : ℕ) : ℚ) * markedMoment q j (stripOfDualDiag γd s q
+            (YoungDiagram.ofPartition ν)) : ℚ) : ℝ) : ℝ) : ℂ)) := by
+  classical
+  intro n s γ a ha w j hjq q γd hcol hrow Z hwS hγcard hZcard hZleg hqs hjs hjle hμc_card μc hμc
+    α₀d hα₀card α₀ hα₀_eq P hhorZ L hμJ_card μOf hμOf_eq hqmc_pos eOf M hM_hs c
+  simp_rw [hM_hs]
+  rw [Finset.sum_comm, Finset.mul_sum, Finset.mul_sum]
+  have hterm_J : ∀ J : {J // J ∈ L},
+      ((q.choose j : ℕ) : ℂ) * ((s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s),
+        ∑ fL : Fin (s - j) → Fin q, ∑ gR : Fin (q - j) → Fin q,
+          star (contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+            q) σ *ᵥ a)) w fL gR) *
+            contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+              q) σ *ᵥ a)) w fL gR) =
+      (((c : ℂ)⁻¹ * (∏ x ∈ Z, ((q : ℂ) - (boxContent x : ℂ))) / ((s.descFactorial q : ℕ) : ℂ)) *
+        ((q.choose j : ℕ) : ℂ)⁻¹) *
+      ∑ ν : Nat.Partition (s * (n + 1) + q),
+        eigenW (dualTN a) w μc ν *
+          (if J.1 ⊆ stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) then
+            ((sliceWeight J.1 (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) *
+              ∏ x ∈ J.1, ((((2 * q : ℤ) - ((stripOfDualDiag γd s q
+                (YoungDiagram.ofPartition ν)).card : ℤ) +
+                boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
+          else 0) := by
+    intro J
+    have hJleg : IsLegalRemoval γd J.1 := (Finset.mem_filter.1 J.2).2
+    have hJcard : J.1.card = j := (Finset.mem_powersetCard.1 (Finset.mem_filter.1 J.2).1).2
+    have hJZ : J.1 ⊆ Z := (Finset.mem_powersetCard.1 (Finset.mem_filter.1 J.2).1).1
+    have hα₀μ : YoungDiagram.ofPartition α₀ ≤ YoungDiagram.ofPartition (μOf J.1 J.2) := by
+      rw [hα₀_eq, hμOf_eq J.1 J.2, ← YoungDiagram.cells_subset_iff, removeDiag_cells hZleg,
+        removeDiag_cells hJleg]
+      exact Finset.sdiff_subset_sdiff Subset.rfl hJZ
+    have hμγ : YoungDiagram.ofPartition (μOf J.1 J.2) ≤ γd := by
+      rw [hμOf_eq J.1 J.2]; exact (isHorizStripOver_removeDiag hJleg).1
+    have havg := avg_perm_contractK_pieriTail_eq hjle hqs α₀
+      (μOf J.1 J.2) γ hhorZ hα₀μ hμγ a ha w hwS
+    have hsd1 : γd.cells \ (YoungDiagram.ofPartition (μOf J.1 J.2)).cells = J.1 := by
+      rw [hμOf_eq J.1 J.2]; exact sdiff_removeDiag_cells hJleg
+    have hsd2 : γd.cells \ (YoungDiagram.ofPartition α₀).cells = Z := by
+      rw [hα₀_eq]; exact sdiff_removeDiag_cells hZleg
+    rw [hsd1, hsd2] at havg
+    rw [havg]
+    have hratio := sliceWeight_mul_spechtChar_ratio hjle hqs γ α₀ (μOf J.1 J.2) hrow hcol hα₀_eq
+      hJleg hJcard (hμOf_eq J.1 J.2)
+    have hmns := markedNormSq_eq_sum_eigenW hjs hjle γ hcol hrow.le μc hμc J.1 hJleg hJcard
+      (μOf J.1 J.2) (hμOf_eq J.1 J.2) a ha w hwS
+    have hcj_ne : ((q.choose j : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.choose_pos hjle).ne'
+    have hdj_ne : ((s.descFactorial j : ℕ) : ℂ) ≠ 0 :=
+      Nat.cast_ne_zero.2 (Nat.descFactorial_pos.2 hjs).ne'
+    have hqmcJ_ne : ∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ)) ≠ 0 :=
+      Finset.prod_ne_zero_iff.2 fun x hx => by
+        have : (0 : ℝ) < (q : ℝ) - (boxContent x : ℝ) := hqmc_pos x (hJZ hx)
+        exact_mod_cast this.ne'
+    have hqpcJ_ne : ∀ x ∈ J.1, ((q : ℂ) + (boxContent x : ℂ)) ≠ 0 := fun x hx => by
+      have hxγ : x ∈ γd.cells := (Finset.mem_sdiff.1 ((sdiff_removeDiag_cells hJleg).symm ▸ hx)).1
+      have hrow' : x.1 < γd.colLen 0 :=
+        lt_of_lt_of_le (YoungDiagram.mem_iff_lt_colLen.1 ((YoungDiagram.mem_cells _).1 hxγ))
+          (γd.colLen_anti 0 x.2 (Nat.zero_le _))
+      have hq_row : x.1 < q := hrow'.trans (show γd.colLen 0 < q from hcol)
+      have : (0 : ℤ) < (q : ℤ) + boxContent x := by
+        simp only [boxContent]
+        omega
+      exact_mod_cast this.ne'
+    have hdq_ne : ((s.descFactorial q : ℕ) : ℂ) ≠ 0 :=
+      Nat.cast_ne_zero.2 (Nat.descFactorial_pos.2 hqs).ne'
+    have h1 : ((q.choose j : ℕ) : ℂ) * (((sliceWeight J.1 Z / ((q.choose j : ℕ) : ℚ) : ℚ) : ℂ) *
+          (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1) *
+            markedNormSq j hjs hjle (μOf J.1 J.2) a w) =
+        ((((s.descFactorial j : ℕ) : ℂ) / ((s.descFactorial q : ℕ) : ℂ)) *
+          (∏ x ∈ Z, ((q : ℂ) - (boxContent x : ℂ))) / (∏ x ∈ J.1,
+            ((q : ℂ) - (boxContent x : ℂ)))) *
+          (((s.descFactorial j : ℕ) : ℂ) * ((q.choose j : ℕ) : ℂ))⁻¹ *
+          (((s.descFactorial j : ℕ) : ℂ) * ((q.choose j : ℕ) : ℂ) *
+            markedNormSq j hjs hjle (μOf J.1 J.2) a w) := by
+      rw [Rat.cast_div, Rat.cast_natCast]
+      have hrat' : ((sliceWeight J.1 Z : ℚ) : ℂ) * (spechtChar α₀ 1 / spechtChar
+        (μOf J.1 J.2) 1) =
+          (((s.descFactorial j : ℕ) : ℂ) / ((s.descFactorial q : ℕ) : ℂ)) *
+            (∏ x ∈ Z, ((q : ℂ) - (boxContent x : ℂ))) / (∏ x ∈ J.1,
+              ((q : ℂ) - (boxContent x : ℂ))) := by
+        rw [eq_div_iff hqmcJ_ne]; exact hratio
+      have hre : ((q.choose j : ℕ) : ℂ) * (((sliceWeight J.1 Z : ℚ) : ℂ) /
+        ((q.choose j : ℕ) : ℂ) *
+            (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1) *
+              markedNormSq j hjs hjle (μOf J.1 J.2) a w) =
+          (((sliceWeight J.1 Z : ℚ) : ℂ) * (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1)) *
+            markedNormSq j hjs hjle (μOf J.1 J.2) a w := by field_simp [hcj_ne]
+      rw [hre, hrat']; field_simp [hcj_ne, hdj_ne, hdq_ne, hqmcJ_ne]
+    rw [h1, hmns]
+    rw [← mul_assoc, Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun ν _ => ?_
+    set S := stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)
+    by_cases hJS : J.1 ⊆ S
+    · rw [ite_eq_left hJS]
+      simp only [markedContractionFactor, hJS, ↓reduceIte, Rat.cast_mul, Rat.cast_prod,
+        Rat.cast_div,
+        Rat.cast_add, Rat.cast_natCast, Rat.cast_intCast]
+      have hprod_eq : (∏ x ∈ J.1, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ)) *
+            (∏ x ∈ J.1, ((((2 * (q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℂ)) /
+              ((q : ℂ) + (boxContent x : ℂ)))) /
+            (∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ))) =
+          ∏ x ∈ J.1, ((((2 * (q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℂ)) /
+            ((q : ℂ) - (boxContent x : ℂ))) := by
+        rw [← Finset.prod_mul_distrib, ← Finset.prod_div_distrib]
+        refine Finset.prod_congr rfl fun x hx => ?_
+        have hne1 := hqpcJ_ne x hx
+        have hne2 : (q : ℂ) - (boxContent x : ℂ) ≠ 0 := by
+          have : (0 : ℝ) < (q : ℝ) - (boxContent x : ℝ) := hqmc_pos x (hJZ hx)
+          exact_mod_cast this.ne'
+        have h1 : ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ) = (q : ℂ) + (boxContent x : ℂ) := by
+          push_cast; ring
+        rw [h1]; field_simp [hne1, hne2]
+      have hcC : (((n + 1).factorial : ℂ) ^ s) = (c : ℂ) := by simp [c]
+      rw [hcC, ← hprod_eq]
+      dsimp only [q] at hcj_ne hdq_ne hqmcJ_ne ⊢
+      have hre : ∀ (dj dq pZ pJ cj cC pqc eig sw p2q : ℂ),
+          dj ≠ 0 → cj ≠ 0 → dq ≠ 0 → pJ ≠ 0 →
+          ((dj / dq * pZ / pJ) * (dj * cj)⁻¹ * (cC⁻¹ * pqc)) * (eig * (sw * p2q)) =
+            ((cC⁻¹ * pZ / dq) * cj⁻¹) * (eig * (sw * (pqc * p2q / pJ))) := by
+        intro dj dq pZ pJ cj cC pqc eig sw p2q hdj hcj hdq hpJ
+        field_simp [hdj, hcj, hdq, hpJ]
+      exact hre _ _ _ _ _ _ _ _ _ _ hdj_ne hcj_ne hdq_ne hqmcJ_ne
+    · rw [ite_eq_right hJS]
+      simp only [markedContractionFactor, hJS, ↓reduceIte, Rat.cast_zero, mul_zero]
+  simp_rw [hterm_J, ← Finset.mul_sum]
+  rw [Finset.sum_comm]
+  simp only [Complex.ofReal_mul, Complex.ofReal_div, Complex.ofReal_inv, Complex.ofReal_prod,
+    Complex.ofReal_sub, Complex.ofReal_natCast, Complex.ofReal_intCast, Complex.ofReal_sum]
+  rw [Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun ν _ => ?_
+  by_cases hE0 : eigenW (dualTN a) w μc ν = 0
+  · rw [hE0, Complex.zero_re]; simp
+  have hhor : IsHorizStripOver (YoungDiagram.ofPartition μc) (YoungDiagram.ofPartition ν) := by
+    by_contra h; exact hE0 (eigenW_eq_zero_of_not_horiz _ w hwS h)
+  have hνcol : (YoungDiagram.ofPartition ν).colLen 0 ≤ q := by
+    by_contra h; exact hE0 (eigenW_eq_zero_of_lt_colLen _ w (by omega))
+  set S := stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)
+  have hSleg : IsLegalRemoval γd S := stripOfDualDiag_isLegalRemoval hγcard hcol hrow.le
+    (hμc ▸ hhor) hνcol
+  have hSZ : S ⊆ Z := subset_fullStrip_of_isLegalRemoval hSleg
+  have heig_re : eigenW (dualTN a) w μc ν = (((eigenW (dualTN a) w μc ν).re : ℝ) : ℂ) :=
+    Complex.ext rfl (by simp [(Complex.nonneg_iff.1 (eigenW_nonneg (dualTN a) w μc ν)).2])
+  conv_lhs => rw [← Finset.mul_sum, heig_re]
+  -- Compare `∑ J ∈ L.attach, if J ⊆ S then ...` with `C(q, j)^2 * markedMoment q j S`
+  have hsum_mm : ∑ J ∈ L.attach,
+        (if J.1 ⊆ S then
+          ((sliceWeight J.1 S : ℚ) : ℂ) *
+            ∏ x ∈ J.1, ((((2 * q : ℤ) - (S.card : ℤ) +
+              boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
+        else 0) =
+      ∑ J ∈ S.powersetCard j,
+        ((sliceWeight J S : ℚ) : ℂ) *
+          ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) -
+            (boxContent x : ℂ)) := by
+    rw [Finset.sum_attach L (fun J => if J ⊆ S then
+      ((sliceWeight J S : ℚ) : ℂ) *
+        ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) -
+          (boxContent x : ℂ))
+      else 0)]
+    rw [← Finset.sum_filter_add_sum_filter_not L (fun J => J ⊆ S)]
+    have h0 : ∑ J ∈ L.filter (fun J => ¬ J ⊆ S), (if J ⊆ S then
+          ((sliceWeight J S : ℚ) : ℂ) *
+            ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) -
+              (boxContent x : ℂ))
+          else 0) = 0 :=
+      Finset.sum_eq_zero fun J hJ => by simp [(Finset.mem_filter.1 hJ).2]
+    rw [h0, add_zero]
+    have hfilt_eq : L.filter (fun J => J ⊆ S) = (S.powersetCard j).filter
+      (fun J => IsLegalRemoval γd J) := by
+      ext J; simp only [L, Finset.mem_filter, Finset.mem_powersetCard]
+      exact ⟨fun ⟨⟨⟨_, hJc⟩, hJl⟩, hJS⟩ => ⟨⟨hJS, hJc⟩, hJl⟩,
+        fun ⟨⟨hJS, hJc⟩, hJl⟩ => ⟨⟨⟨hJS.trans hSZ, hJc⟩, hJl⟩, hJS⟩⟩
+    rw [hfilt_eq]
+    have hite : ∀ J ∈ (S.powersetCard j).filter (fun J => IsLegalRemoval γd J),
+        (if J ⊆ S then
+          ((sliceWeight J S : ℚ) : ℂ) *
+            ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) -
+              (boxContent x : ℂ))
+        else 0) =
+        ((sliceWeight J S : ℚ) : ℂ) *
+          ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) -
+            (boxContent x : ℂ)) :=
+      fun J hJ => ite_eq_left (Finset.mem_powersetCard.1 (Finset.mem_filter.1 hJ).1).1
+    rw [Finset.sum_congr rfl hite]
+    refine Finset.sum_subset (Finset.filter_subset _ _) fun J hJ hJnot => ?_
+    have hnot : ¬ IsLegalRemoval γd J := fun h => hJnot (Finset.mem_filter.2 ⟨hJ, h⟩)
+    rw [sliceWeight_eq_zero_of_not_isLegalRemoval_subset
+      (Finset.mem_powersetCard.1 hJ).1 hSleg hnot,
+      Rat.cast_zero, zero_mul]
+  rw [hsum_mm]
+  have hcj_ne : ((q.choose j : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.choose_pos hjle).ne'
+  rw [Complex.ofReal_ratCast]
+  simp only [markedMoment, Rat.cast_mul, Rat.cast_div, Rat.cast_one,
+    Rat.cast_natCast, Rat.cast_sum, Rat.cast_prod, Rat.cast_sub, Rat.cast_intCast]
+  have halg : ∀ (A B E Ssum : ℂ), B ≠ 0 →
+      A * B⁻¹ * (E * Ssum) = A * (E * (B * (1 / (B * B) * Ssum))) := fun A B E Ssum hB => by
+    field_simp [hB]
+  exact halg _ _ _ _ hcj_ne
+
 /-- **Family 1 (`markedRank`) soundness**:
 for `γ ⊢ s` with `γ.colLen 0 < q`, `γ.rowLen 0 = q` (`q = n + 2`), `centralProj γ *ᵥ a = a`,
-`IsSymProd w`, and `1 ≤ j < q`, the mixed-sector expectation of `productPriceCol q γ (.markedRank j)`
+`IsSymProd w`, and `1 ≤ j < q`, the mixed-sector expectation of `productPriceCol q γ
+(.markedRank j)`
 is nonnegative. -/
 theorem markedRank_nonneg {n s : ℕ} (γ : Nat.Partition s)
     (hcol : (YoungDiagram.ofPartition γ).colLen 0 < n + 2)
@@ -65,7 +707,8 @@ theorem markedRank_nonneg {n s : ℕ} (γ : Nat.Partition s)
     0 ≤ ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
       (eigenW (dualTN a) w μ ν).re *
         productPriceCol (n + 2) (YoungDiagram.ofPartition γ) (.markedRank j)
-          (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n + 2) (YoungDiagram.ofPartition ν)) := by
+          (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n +
+            2) (YoungDiagram.ofPartition ν)) := by
   classical
   let q : ℕ := n + 2
   set γd := YoungDiagram.ofPartition γ
@@ -81,7 +724,8 @@ theorem markedRank_nonneg {n s : ℕ} (γ : Nat.Partition s)
     rw [compDiag_card_eq γd hcol.le hγcard.le, hγcard,
       show s * q = s * (n + 1) + s by dsimp [q]; ring, Nat.add_sub_cancel]
   let μc : Nat.Partition (s * (n + 1)) := (compDiag γd s q).toPartition hμc_card
-  have hμc : YoungDiagram.ofPartition μc = compDiag γd s q := YoungDiagram.ofPartition_toPartition hμc_card
+  have hμc : YoungDiagram.ofPartition μc = compDiag γd s q :=
+    YoungDiagram.ofPartition_toPartition hμc_card
   let α₀d := removeDiag γd Z
   have hα₀card : α₀d.card = s - q := by
     have := removeDiag_card hZleg; change α₀d.card + Z.card = γd.card at this; omega
@@ -111,14 +755,16 @@ theorem markedRank_nonneg {n s : ℕ} (γ : Nat.Partition s)
     simp only [Z, fullStrip, Finset.mem_image, Finset.mem_range] at hx
     obtain ⟨c, hc, rfl⟩ := hx
     have hc' : c < q := by simp only [q, ← hrow]; exact hc
-    have hcp : 0 < γd.colLen c := (YoungDiagram.mem_iff_lt_colLen).1 ((YoungDiagram.mem_iff_lt_rowLen).2 hc)
+    have hcp : 0 < γd.colLen c := (YoungDiagram.mem_iff_lt_colLen).1
+      ((YoungDiagram.mem_iff_lt_rowLen).2 hc)
     have : (0 : ℤ) < (q : ℤ) - boxContent (γd.colLen c - 1, c) := by
       simp only [boxContent]; omega
     exact_mod_cast this
   obtain ⟨uW, vW, hw_fac⟩ := isSymProd_factor_choose hw hjle
   let eOf : (J : Finset (ℕ × ℕ)) → J ∈ L → MonoidAlgebra ℂ (Perm (Fin s)) :=
     fun J hJ => blockLeftAlg (Nat.sub_le s j) (centralIdempotent (μOf J hJ))
-  let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - j) → Fin q) → (Fin (q - j) → Fin q) → ℂ :=
+  let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - j) → Fin q) → (Fin (q - j) → Fin q) →
+    ℂ :=
     fun σ f0 cM gR =>
       ∑ J ∈ L.attach,
         contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w
@@ -146,112 +792,31 @@ theorem markedRank_nonneg {n s : ℕ} (γ : Nat.Partition s)
   let elim0q : Fin (q - q) → Fin q := Fin.elim0 ∘ finCongr (Nat.sub_self q)
   have hM_tr : ∀ σ f0,
       ∑ cM, M σ f0 cM cM =
-        contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q := by
-    intro σ f0
-    simp only [M]
-    rw [Finset.sum_comm]
-    have hJterm : ∀ J : {J // J ∈ L},
-        ∑ cM : Fin (q - j) → Fin q,
-          contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w
-            (joinFin (show s - q ≤ s - j by omega) f0 (cM ∘ finCongr (by omega))) cM =
-        ((sliceWeight J.1 Z / ((q.choose j : ℕ) : ℚ) : ℚ) : ℂ) *
-          contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q := by
-      intro J
-      have hα₀μ : YoungDiagram.ofPartition α₀ ≤ YoungDiagram.ofPartition (μOf J.1 J.2) := by
-        rw [hα₀_eq, hμOf_eq J.1 J.2, ← YoungDiagram.cells_subset_iff, removeDiag_cells hZleg,
-          removeDiag_cells (Finset.mem_filter.1 J.2).2]
-        exact Finset.sdiff_subset_sdiff Subset.rfl (Finset.mem_powersetCard.1 (Finset.mem_filter.1 J.2).1).1
-      have hμγ : YoungDiagram.ofPartition (μOf J.1 J.2) ≤ γd := by
-        rw [hμOf_eq J.1 J.2]; exact (isHorizStripOver_removeDiag (Finset.mem_filter.1 J.2).2).1
-      have hsd1 : γd.cells \ (YoungDiagram.ofPartition (μOf J.1 J.2)).cells = J.1 := by
-        rw [hμOf_eq J.1 J.2]; exact sdiff_removeDiag_cells (Finset.mem_filter.1 J.2).2
-      have hsd2 : γd.cells \ (YoungDiagram.ofPartition α₀).cells = Z := by
-        rw [hα₀_eq]; exact sdiff_removeDiag_cells hZleg
-      rw [sharedSchmidt_trace_term hjle hqs γ α₀ (μOf J.1 J.2) hhorZ hα₀μ hμγ a w hwS σ f0]
-      simp only [γd] at hsd1 hsd2; rw [hsd1, hsd2]
-    simp_rw [hJterm, ← Finset.sum_mul]
-    have hsum1 : ∑ J ∈ L.attach, ((sliceWeight J.1 Z / ((q.choose j : ℕ) : ℚ) : ℚ) : ℂ) = 1 := by
-      rw [Finset.sum_attach L (fun J => ((sliceWeight J Z / ((q.choose j : ℕ) : ℚ) : ℚ) : ℂ))]
-      have hsum_L : ∑ J ∈ L, ((sliceWeight J Z / ((q.choose j : ℕ) : ℚ) : ℚ) : ℂ) =
-          ∑ J ∈ Z.powersetCard j, ((sliceWeight J Z / ((q.choose j : ℕ) : ℚ) : ℚ) : ℂ) := by
-        refine Finset.sum_subset (Finset.filter_subset _ _) fun J hJ hJnot => ?_
-        have hnot : ¬ IsLegalRemoval γd J := fun h => hJnot (Finset.mem_filter.2 ⟨hJ, h⟩)
-        rw [sliceWeight_eq_zero_of_not_isLegalRemoval (Finset.mem_powersetCard.1 hJ).1 hnot, zero_div]
-        simp
-      rw [hsum_L, ← Rat.cast_sum, ← Finset.sum_div,
-        sum_sliceWeight_powersetCard (boxContent_injOn_fullStrip γd) (by rw [hZcard]; exact hjle), hZcard,
-        div_self (Nat.cast_ne_zero.2 (Nat.choose_pos hjle).ne'), Rat.cast_one]
-    rw [hsum1, one_mul]
+        contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q :=
+    @marked_rank_contraction_trace n s γ a w j hjq hrow hwS hZcard hZleg hqs hjs hjle hα₀card
+      hα₀_eq hhorZ hμJ_card hμOf_eq
   -- Step 3: HS norm squared of `M σ f0` (orthogonal over `J ∈ L`)
   have hM_hs : ∀ σ : Perm (Fin s),
       ∑ f0 : Fin (s - q) → Fin q, ∑ cM : Fin (q - j) → Fin q, ∑ gR : Fin (q - j) → Fin q,
         star (M σ f0 cM gR) * M σ f0 cM gR =
       ∑ J ∈ L.attach, ∑ fL : Fin (s - j) → Fin q, ∑ gR : Fin (q - j) → Fin q,
-        star (contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-          contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR := by
-    intro σ
-    have hrecomb : ∀ F : (Fin (s - j) → Fin q) → ℂ,
-        ∑ f0 : Fin (s - q) → Fin q, ∑ cM : Fin (q - j) → Fin q,
-          F (joinFin (show s - q ≤ s - j by omega) f0 (cM ∘ finCongr (by omega))) =
-        ∑ fL : Fin (s - j) → Fin q, F fL := fun F => by
-      rw [sum_fin_eq_sum_joinFin (show s - q ≤ s - j by omega) F]
-      refine Finset.sum_congr rfl fun f0 _ => ?_
-      let eM : (Fin (q - j) → Fin q) ≃ (Fin ((s - j) - (s - q)) → Fin q) :=
-        Equiv.arrowCongr (finCongr (by omega : (s - j) - (s - q) = q - j)).symm (Equiv.refl _)
-      exact Fintype.sum_equiv eM _ _ fun _ => rfl
-    simp_rw [M]
-    rw [hrecomb (fun fL => ∑ gR : Fin (q - j) → Fin q,
-      star (∑ J ∈ L.attach, contractK j hjs hjle
-          (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-        (∑ J ∈ L.attach, contractK j hjs hjle
-          (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR))]
-    rw [Finset.sum_comm]
-    have horth : ∀ gR : Fin (q - j) → Fin q,
-        ∑ fL : Fin (s - j) → Fin q,
-          star (∑ J ∈ L.attach, contractK j hjs hjle
-              (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-            (∑ J ∈ L.attach, contractK j hjs hjle
-              (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) =
-        ∑ J ∈ L.attach, ∑ fL : Fin (s - j) → Fin q,
-          star (contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-            contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR := by
-      intro gR
-      simp_rw [star_sum, Finset.sum_mul, Finset.mul_sum]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun J₁ _ => ?_
-      rw [Finset.sum_comm, Finset.sum_eq_single J₁]
-      · intro J₂ _ hJne
-        have hμne : μOf J₁.1 J₁.2 ≠ μOf J₂.1 J₂.2 := fun h =>
-          hJne (Subtype.ext (hμOf_inj J₁.1 J₁.2 J₂.1 J₂.2 h).symm)
-        exact contractK_blockLeft_orth hjs hjle hμne P (permTensorMat (d := q) σ *ᵥ a) w gR
-      · intro h; exact absurd (Finset.mem_attach _ _) h
-    simp_rw [horth]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun J _ => Finset.sum_comm
+        star (contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+          q) σ *ᵥ a)) w fL gR) *
+          contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+            q) σ *ᵥ a)) w fL gR :=
+    @marked_rank_contraction_norm n s γ a w j hjq hrow hZcard hqs hjs hjle hα₀card hμJ_card hμOf_inj
   -- Step 4: Average over `σ` and evaluate both sides via `sharedSchmidt_mSumQ_re` & Export 3C-1!
   have hsum_ineq : mSumK q a w / ((s.descFactorial q : ℕ) : ℂ) ≤
-      ((q.choose j : ℕ) : ℂ) * ((s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) → Fin q,
-        ∑ cM : Fin (q - j) → Fin q, ∑ gR : Fin (q - j) → Fin q, star (M σ f0 cM gR) * M σ f0 cM gR) := by
-    rw [← sharedSchmidt_mSumQ_eq_full hqs γ α₀ hrow hα₀_eq a ha w hwS]
-    have htr_sum : ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) → Fin q,
-          star (contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q) *
-            contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q =
-        ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) → Fin q,
-          star (∑ cM, M σ f0 cM cM) * (∑ cM, M σ f0 cM cM) :=
-      Finset.sum_congr rfl fun σ _ => Finset.sum_congr rfl fun f0 _ => by rw [hM_tr σ f0]
-    rw [htr_sum]
-    have hs0 : (0 : ℂ) ≤ (s.factorial : ℂ)⁻¹ := by
-      rw [show ((s.factorial : ℂ)⁻¹) = ((((s.factorial : ℝ)⁻¹) : ℝ) : ℂ) by push_cast; rfl]
-      exact Complex.zero_le_real.2 (inv_nonneg.2 (Nat.cast_nonneg _))
-    rw [mul_left_comm]
-    refine mul_le_mul_of_nonneg_left ?_ hs0
-    rw [Finset.mul_sum]
-    refine Finset.sum_le_sum fun σ _ => ?_
-    rw [Finset.mul_sum]
-    exact Finset.sum_le_sum fun f0 _ => hM_rank σ f0
+      ((q.choose j : ℕ) : ℂ) * ((s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) →
+        Fin q,
+        ∑ cM : Fin (q - j) → Fin q, ∑ gR : Fin (q - j) → Fin q, star (M σ f0 cM gR) *
+          M σ f0 cM gR) :=
+    @marked_rank_sum_bound n s γ a ha w j hjq hrow hwS hZcard hqs hjs hjle hα₀card hα₀_eq
+      hμJ_card hM_rank hM_tr
   set c : ℝ := ((n + 1).factorial : ℝ) ^ s
   have hc_pos : 0 < c := pow_pos (Nat.cast_pos.2 (Nat.factorial_pos _)) _
-  have hhdq_pos : (0 : ℝ) < ((s.descFactorial q : ℕ) : ℝ) := Nat.cast_pos.2 (Nat.descFactorial_pos.2 hqs)
+  have hhdq_pos : (0 : ℝ) < ((s.descFactorial q : ℕ) : ℝ) :=
+    Nat.cast_pos.2 (Nat.descFactorial_pos.2 hqs)
   have hqmc_prod_pos : (0 : ℝ) < ∏ x ∈ Z, ((q : ℝ) - (boxContent x : ℝ)) := Finset.prod_pos hqmc_pos
   have heig_other : ∀ (μ : Nat.Partition (s * (n + 1))) (ν : Nat.Partition (s * (n + 1) + q)),
       μ ≠ μc → eigenW (dualTN a) w μ ν = 0 := fun μ ν hne => by
@@ -260,8 +825,10 @@ theorem markedRank_nonneg {n s : ℕ} (γ : Nat.Partition s)
       tensorAction_blockLeftAlg_mulVec_prodT]
     have hμ0 : centralProj (d := q) μ *ᵥ dualTN a = 0 := by
       rw [← ha]
-      exact centralProj_mulVec_dualTN γ μ (fun h => hne (ofPartition_injective (h.trans hμc.symm))) a
-    change star (prodT (dualTN a) w) ⬝ᵥ (centralProj (d := q) ν *ᵥ prodT (centralProj (d := q) μ *ᵥ dualTN a) w) = 0
+      exact centralProj_mulVec_dualTN γ μ (fun h => hne (ofPartition_injective
+        (h.trans hμc.symm))) a
+    change star (prodT (dualTN a) w) ⬝ᵥ (centralProj (d := q) ν *ᵥ prodT (centralProj (d :=
+      q) μ *ᵥ dualTN a) w) = 0
     rw [hμ0]
     have hp0 : prodT (0 : (Fin (s * (n + 1)) → Fin q) → ℂ) w = 0 := by funext x; simp [prodT]
     rw [hp0, Matrix.mulVec_zero, dotProduct_zero]
@@ -270,225 +837,23 @@ theorem markedRank_nonneg {n s : ℕ} (γ : Nat.Partition s)
       ((((c⁻¹ * (∏ x ∈ Z, ((q : ℝ) - (boxContent x : ℝ))) / ((s.descFactorial q : ℕ) : ℝ)) *
         ∑ ν : Nat.Partition (s * (n + 1) + q),
           (eigenW (dualTN a) w μc ν).re *
-            (markedMoment q q (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℝ) : ℝ) : ℂ)) := by
-    rw [sharedSchmidt_mSumQ_re γ hcol hrow a ha w hwS]
-    rw [Finset.sum_eq_single μc (fun μ _ hne => Finset.sum_eq_zero fun ν _ => by
-      rw [heig_other μ ν hne, Complex.zero_re]; split_ifs <;> rfl) (by simp)]
-    simp only [c, ← Complex.ofReal_natCast, ← Complex.ofReal_div]
-    congr 1
-    rw [Finset.mul_sum, Finset.mul_sum, Finset.sum_div]
-    have hZ_fac : ∏ x ∈ Z, ((q : ℝ) + (boxContent x : ℝ)) =
-        (∏ x ∈ Z, ((q : ℝ) - (boxContent x : ℝ))) *
-          ∏ x ∈ Z, (((q : ℝ) + (boxContent x : ℝ)) / ((q : ℝ) - (boxContent x : ℝ))) := by
-      rw [← Finset.prod_mul_distrib]
-      refine Finset.prod_congr rfl fun x hx => ?_
-      field_simp [(hqmc_pos x hx).ne']
-    refine Finset.sum_congr rfl fun ν _ => ?_
-    by_cases hE0 : eigenW (dualTN a) w μc ν = 0
-    · rw [hE0, Complex.zero_re]; split_ifs <;> ring
-    have hhor : IsHorizStripOver (YoungDiagram.ofPartition μc) (YoungDiagram.ofPartition ν) := by
-      by_contra h; exact hE0 (eigenW_eq_zero_of_not_horiz _ w hwS h)
-    have hνcol : (YoungDiagram.ofPartition ν).colLen 0 ≤ q := by
-      by_contra h; exact hE0 (eigenW_eq_zero_of_lt_colLen _ w (by omega))
-    set S := stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)
-    have hSleg : IsLegalRemoval γd S := stripOfDualDiag_isLegalRemoval hγcard hcol hrow.le (hμc ▸ hhor) hνcol
-    by_cases hSZ : S = Z
-    · rw [ite_eq_left hSZ]
-      have hmm : (markedMoment q q S : ℝ) =
-          ∏ x ∈ Z, (((q : ℝ) + (boxContent x : ℝ)) / ((q : ℝ) - (boxContent x : ℝ))) := by
-        rw [hSZ]; unfold markedMoment
-        have hpc : Z.powersetCard q = {Z} := by
-          ext K; simp only [Finset.mem_powersetCard, Finset.mem_singleton]
-          exact ⟨fun ⟨hsub, hc⟩ => Finset.eq_of_subset_of_card_le hsub (by omega), fun h => by subst h; exact ⟨Subset.refl _, hZcard⟩⟩
-        rw [hpc, Finset.sum_singleton, Nat.choose_self, hZcard]
-        have hsw : sliceWeight Z Z = 1 := by simp [sliceWeight]
-        rw [hsw]
-        simp only [Nat.cast_one, mul_one, div_one, one_mul, Rat.cast_prod, Rat.cast_div,
-          Rat.cast_intCast, Rat.cast_sub, Rat.cast_natCast]
-        refine Finset.prod_congr rfl fun x _ => by push_cast; ring
-      rw [hmm, hZ_fac]; ring
-    · rw [ite_eq_right hSZ]
-      have hlt : S.card < q := by
-        have hle' := card_le_rowLen_of_isLegalRemoval hSleg
-        rw [hrow] at hle'
-        exact lt_of_le_of_ne hle' fun hc => hSZ (eq_fullStrip_of_card_eq hSleg (by rw [hc, hrow]))
-      have hpc : S.powersetCard q = ∅ := Finset.powersetCard_eq_empty.2 hlt
-      have hmm : markedMoment q q S = 0 := by simp [markedMoment, hpc]
-      rw [hmm, Rat.cast_zero]; ring
-  -- Evaluate RHS in terms of `C(q, j) * markedMoment q j` via `avg_perm_contractK_pieriTail_eq` + Export 3C-1!
-  have hRHS_eval : ((q.choose j : ℕ) : ℂ) * ((s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) → Fin q,
-        ∑ cM : Fin (q - j) → Fin q, ∑ gR : Fin (q - j) → Fin q, star (M σ f0 cM gR) * M σ f0 cM gR) =
+            (markedMoment q q (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℝ) : ℝ) :
+              ℂ)) :=
+    @marked_rank_total_expansion n s γ a ha w j hcol hrow hwS hγcard hZcard hμc_card hμc hqmc_pos
+      heig_other
+  -- Evaluate RHS in terms of `C(q, j) * markedMoment q j` via
+  -- `avg_perm_contractK_pieriTail_eq` + Export 3C-1!
+  have hRHS_eval : ((q.choose j : ℕ) : ℂ) * ((s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s),
+    ∑ f0 : Fin (s - q) → Fin q,
+        ∑ cM : Fin (q - j) → Fin q, ∑ gR : Fin (q - j) → Fin q, star (M σ f0 cM gR) *
+          M σ f0 cM gR) =
       ((((c⁻¹ * (∏ x ∈ Z, ((q : ℝ) - (boxContent x : ℝ))) / ((s.descFactorial q : ℕ) : ℝ)) *
         ∑ ν : Nat.Partition (s * (n + 1) + q),
           (eigenW (dualTN a) w μc ν).re *
-            ((((q.choose j : ℕ) : ℚ) * markedMoment q j (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℝ) : ℝ) : ℂ)) := by
-    simp_rw [hM_hs]
-    rw [Finset.sum_comm, Finset.mul_sum, Finset.mul_sum]
-    have hterm_J : ∀ J : {J // J ∈ L},
-        ((q.choose j : ℕ) : ℂ) * ((s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s),
-          ∑ fL : Fin (s - j) → Fin q, ∑ gR : Fin (q - j) → Fin q,
-            star (contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-              contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) =
-        (((c : ℂ)⁻¹ * (∏ x ∈ Z, ((q : ℂ) - (boxContent x : ℂ))) / ((s.descFactorial q : ℕ) : ℂ)) *
-          ((q.choose j : ℕ) : ℂ)⁻¹) *
-        ∑ ν : Nat.Partition (s * (n + 1) + q),
-          eigenW (dualTN a) w μc ν *
-            (if J.1 ⊆ stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) then
-              ((sliceWeight J.1 (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) *
-                ∏ x ∈ J.1, ((((2 * q : ℤ) - ((stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)).card : ℤ) +
-                  boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
-            else 0) := by
-      intro J
-      have hJleg : IsLegalRemoval γd J.1 := (Finset.mem_filter.1 J.2).2
-      have hJcard : J.1.card = j := (Finset.mem_powersetCard.1 (Finset.mem_filter.1 J.2).1).2
-      have hJZ : J.1 ⊆ Z := (Finset.mem_powersetCard.1 (Finset.mem_filter.1 J.2).1).1
-      have hα₀μ : YoungDiagram.ofPartition α₀ ≤ YoungDiagram.ofPartition (μOf J.1 J.2) := by
-        rw [hα₀_eq, hμOf_eq J.1 J.2, ← YoungDiagram.cells_subset_iff, removeDiag_cells hZleg,
-          removeDiag_cells hJleg]
-        exact Finset.sdiff_subset_sdiff Subset.rfl hJZ
-      have hμγ : YoungDiagram.ofPartition (μOf J.1 J.2) ≤ γd := by
-        rw [hμOf_eq J.1 J.2]; exact (isHorizStripOver_removeDiag hJleg).1
-      have havg := avg_perm_contractK_pieriTail_eq hjle hqs α₀ (μOf J.1 J.2) γ hhorZ hα₀μ hμγ a ha w hwS
-      have hsd1 : γd.cells \ (YoungDiagram.ofPartition (μOf J.1 J.2)).cells = J.1 := by
-        rw [hμOf_eq J.1 J.2]; exact sdiff_removeDiag_cells hJleg
-      have hsd2 : γd.cells \ (YoungDiagram.ofPartition α₀).cells = Z := by
-        rw [hα₀_eq]; exact sdiff_removeDiag_cells hZleg
-      rw [hsd1, hsd2] at havg
-      rw [havg]
-      have hratio := sliceWeight_mul_spechtChar_ratio hjle hqs γ α₀ (μOf J.1 J.2) hrow hcol hα₀_eq
-        hJleg hJcard (hμOf_eq J.1 J.2)
-      have hmns := markedNormSq_eq_sum_eigenW hjs hjle γ hcol hrow.le μc hμc J.1 hJleg hJcard
-        (μOf J.1 J.2) (hμOf_eq J.1 J.2) a ha w hwS
-      have hcj_ne : ((q.choose j : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.choose_pos hjle).ne'
-      have hdj_ne : ((s.descFactorial j : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.descFactorial_pos.2 hjs).ne'
-      have hqmcJ_ne : ∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ)) ≠ 0 :=
-        Finset.prod_ne_zero_iff.2 fun x hx => by
-          have : (0 : ℝ) < (q : ℝ) - (boxContent x : ℝ) := hqmc_pos x (hJZ hx)
-          exact_mod_cast this.ne'
-      have hqpcJ_ne : ∀ x ∈ J.1, ((q : ℂ) + (boxContent x : ℂ)) ≠ 0 := fun x hx => by
-        have hxγ : x ∈ γd.cells := (Finset.mem_sdiff.1 ((sdiff_removeDiag_cells hJleg).symm ▸ hx)).1
-        have hrow' : x.1 < γd.colLen 0 :=
-          lt_of_lt_of_le (YoungDiagram.mem_iff_lt_colLen.1 ((YoungDiagram.mem_cells _).1 hxγ))
-            (γd.colLen_anti 0 x.2 (Nat.zero_le _))
-        have : (0 : ℤ) < (q : ℤ) + boxContent x := by simp [boxContent]; omega
-        exact_mod_cast this.ne'
-      have hdq_ne : ((s.descFactorial q : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.descFactorial_pos.2 hqs).ne'
-      have h1 : ((q.choose j : ℕ) : ℂ) * (((sliceWeight J.1 Z / ((q.choose j : ℕ) : ℚ) : ℚ) : ℂ) *
-            (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1) * markedNormSq j hjs hjle (μOf J.1 J.2) a w) =
-          ((((s.descFactorial j : ℕ) : ℂ) / ((s.descFactorial q : ℕ) : ℂ)) *
-            (∏ x ∈ Z, ((q : ℂ) - (boxContent x : ℂ))) / (∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ)))) *
-            (((s.descFactorial j : ℕ) : ℂ) * ((q.choose j : ℕ) : ℂ))⁻¹ *
-            (((s.descFactorial j : ℕ) : ℂ) * ((q.choose j : ℕ) : ℂ) * markedNormSq j hjs hjle (μOf J.1 J.2) a w) := by
-        rw [Rat.cast_div, Rat.cast_natCast]
-        have hrat' : ((sliceWeight J.1 Z : ℚ) : ℂ) * (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1) =
-            (((s.descFactorial j : ℕ) : ℂ) / ((s.descFactorial q : ℕ) : ℂ)) *
-              (∏ x ∈ Z, ((q : ℂ) - (boxContent x : ℂ))) / (∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ))) := by
-          rw [eq_div_iff hqmcJ_ne]; exact hratio
-        have hre : ((q.choose j : ℕ) : ℂ) * (((sliceWeight J.1 Z : ℚ) : ℂ) / ((q.choose j : ℕ) : ℂ) *
-              (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1) * markedNormSq j hjs hjle (μOf J.1 J.2) a w) =
-            (((sliceWeight J.1 Z : ℚ) : ℂ) * (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1)) *
-              markedNormSq j hjs hjle (μOf J.1 J.2) a w := by field_simp [hcj_ne]
-        rw [hre, hrat']; field_simp [hcj_ne, hdj_ne, hdq_ne, hqmcJ_ne]
-      rw [h1, hmns]
-      rw [← mul_assoc, Finset.mul_sum, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun ν _ => ?_
-      set S := stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)
-      by_cases hJS : J.1 ⊆ S
-      · rw [ite_eq_left hJS]
-        simp only [markedContractionFactor, hJS, ↓reduceIte, Rat.cast_mul, Rat.cast_prod, Rat.cast_div,
-          Rat.cast_add, Rat.cast_natCast, Rat.cast_intCast]
-        have hprod_eq : (∏ x ∈ J.1, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ)) *
-              (∏ x ∈ J.1, ((((2 * (q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℂ)) /
-                ((q : ℂ) + (boxContent x : ℂ)))) /
-              (∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ))) =
-            ∏ x ∈ J.1, ((((2 * (q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℂ)) /
-              ((q : ℂ) - (boxContent x : ℂ))) := by
-          rw [← Finset.prod_mul_distrib, ← Finset.prod_div_distrib]
-          refine Finset.prod_congr rfl fun x hx => ?_
-          have hne1 := hqpcJ_ne x hx
-          have hne2 : (q : ℂ) - (boxContent x : ℂ) ≠ 0 := by
-            have : (0 : ℝ) < (q : ℝ) - (boxContent x : ℝ) := hqmc_pos x (hJZ hx)
-            exact_mod_cast this.ne'
-          have h1 : ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ) = (q : ℂ) + (boxContent x : ℂ) := by
-            push_cast; ring
-          rw [h1]; field_simp [hne1, hne2]
-        have hcC : (((n + 1).factorial : ℂ) ^ s) = (c : ℂ) := by simp [c]
-        rw [hcC, ← hprod_eq]
-        dsimp only [q] at hcj_ne hdq_ne hqmcJ_ne ⊢
-        have hre : ∀ (dj dq pZ pJ cj cC pqc eig sw p2q : ℂ),
-            dj ≠ 0 → cj ≠ 0 → dq ≠ 0 → pJ ≠ 0 →
-            ((dj / dq * pZ / pJ) * (dj * cj)⁻¹ * (cC⁻¹ * pqc)) * (eig * (sw * p2q)) =
-              ((cC⁻¹ * pZ / dq) * cj⁻¹) * (eig * (sw * (pqc * p2q / pJ))) := by
-          intro dj dq pZ pJ cj cC pqc eig sw p2q hdj hcj hdq hpJ
-          field_simp [hdj, hcj, hdq, hpJ]
-        exact hre _ _ _ _ _ _ _ _ _ _ hdj_ne hcj_ne hdq_ne hqmcJ_ne
-      · rw [ite_eq_right hJS]
-        simp only [markedContractionFactor, hJS, ↓reduceIte, Rat.cast_zero, mul_zero]
-    simp_rw [hterm_J, ← Finset.mul_sum]
-    rw [Finset.sum_comm]
-    simp only [Complex.ofReal_mul, Complex.ofReal_div, Complex.ofReal_inv, Complex.ofReal_prod,
-      Complex.ofReal_sub, Complex.ofReal_natCast, Complex.ofReal_intCast, Complex.ofReal_sum]
-    rw [Finset.mul_sum, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun ν _ => ?_
-    by_cases hE0 : eigenW (dualTN a) w μc ν = 0
-    · rw [hE0, Complex.zero_re]; simp
-    have hhor : IsHorizStripOver (YoungDiagram.ofPartition μc) (YoungDiagram.ofPartition ν) := by
-      by_contra h; exact hE0 (eigenW_eq_zero_of_not_horiz _ w hwS h)
-    have hνcol : (YoungDiagram.ofPartition ν).colLen 0 ≤ q := by
-      by_contra h; exact hE0 (eigenW_eq_zero_of_lt_colLen _ w (by omega))
-    set S := stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)
-    have hSleg : IsLegalRemoval γd S := stripOfDualDiag_isLegalRemoval hγcard hcol hrow.le (hμc ▸ hhor) hνcol
-    have hSZ : S ⊆ Z := subset_fullStrip_of_isLegalRemoval hSleg
-    have heig_re : eigenW (dualTN a) w μc ν = (((eigenW (dualTN a) w μc ν).re : ℝ) : ℂ) :=
-      Complex.ext rfl (by simp [(Complex.nonneg_iff.1 (eigenW_nonneg (dualTN a) w μc ν)).2])
-    conv_lhs => rw [← Finset.mul_sum, heig_re]
-    -- Compare `∑ J ∈ L.attach, if J ⊆ S then ...` with `C(q, j)^2 * markedMoment q j S`
-    have hsum_mm : ∑ J ∈ L.attach,
-          (if J.1 ⊆ S then
-            ((sliceWeight J.1 S : ℚ) : ℂ) *
-              ∏ x ∈ J.1, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
-          else 0) =
-        ∑ J ∈ S.powersetCard j,
-          ((sliceWeight J S : ℚ) : ℂ) *
-            ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ)) := by
-      rw [Finset.sum_attach L (fun J => if J ⊆ S then
-        ((sliceWeight J S : ℚ) : ℂ) *
-          ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
-        else 0)]
-      rw [← Finset.sum_filter_add_sum_filter_not L (fun J => J ⊆ S)]
-      have h0 : ∑ J ∈ L.filter (fun J => ¬ J ⊆ S), (if J ⊆ S then
-            ((sliceWeight J S : ℚ) : ℂ) *
-              ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
-            else 0) = 0 :=
-        Finset.sum_eq_zero fun J hJ => by simp [(Finset.mem_filter.1 hJ).2]
-      rw [h0, add_zero]
-      have hfilt_eq : L.filter (fun J => J ⊆ S) = (S.powersetCard j).filter (fun J => IsLegalRemoval γd J) := by
-        ext J; simp only [L, Finset.mem_filter, Finset.mem_powersetCard]
-        exact ⟨fun ⟨⟨⟨_, hJc⟩, hJl⟩, hJS⟩ => ⟨⟨hJS, hJc⟩, hJl⟩,
-          fun ⟨⟨hJS, hJc⟩, hJl⟩ => ⟨⟨⟨hJS.trans hSZ, hJc⟩, hJl⟩, hJS⟩⟩
-      rw [hfilt_eq]
-      have hite : ∀ J ∈ (S.powersetCard j).filter (fun J => IsLegalRemoval γd J),
-          (if J ⊆ S then
-            ((sliceWeight J S : ℚ) : ℂ) *
-              ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
-          else 0) =
-          ((sliceWeight J S : ℚ) : ℂ) *
-            ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ)) :=
-        fun J hJ => ite_eq_left (Finset.mem_powersetCard.1 (Finset.mem_filter.1 hJ).1).1
-      rw [Finset.sum_congr rfl hite]
-      refine Finset.sum_subset (Finset.filter_subset _ _) fun J hJ hJnot => ?_
-      have hnot : ¬ IsLegalRemoval γd J := fun h => hJnot (Finset.mem_filter.2 ⟨hJ, h⟩)
-      rw [sliceWeight_eq_zero_of_not_isLegalRemoval_subset (Finset.mem_powersetCard.1 hJ).1 hSleg hnot,
-        Rat.cast_zero, zero_mul]
-    rw [hsum_mm]
-    have hcj_ne : ((q.choose j : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.choose_pos hjle).ne'
-    rw [Complex.ofReal_ratCast]
-    simp only [markedMoment, Rat.cast_mul, Rat.cast_div, Rat.cast_one,
-      Rat.cast_natCast, Rat.cast_sum, Rat.cast_prod, Rat.cast_sub, Rat.cast_intCast]
-    have halg : ∀ (A B E Ssum : ℂ), B ≠ 0 →
-        A * B⁻¹ * (E * Ssum) = A * (E * (B * (1 / (B * B) * Ssum))) := fun A B E Ssum hB => by
-      field_simp [hB]
-    exact halg _ _ _ _ hcj_ne
+            ((((q.choose j : ℕ) : ℚ) * markedMoment q j (stripOfDualDiag γd s q
+              (YoungDiagram.ofPartition ν)) : ℚ) : ℝ) : ℝ) : ℂ)) :=
+    @marked_rank_weighted_expansion n s γ a ha w j hjq hcol hrow hwS hγcard hZcard hZleg hqs hjs
+      hjle hμc_card hμc hα₀card hα₀_eq hhorZ hμJ_card hμOf_eq hqmc_pos hM_hs
   -- Extract real inequality and cancel the strictly positive prefactor
   rw [hLHS_eval, hRHS_eval] at hsum_ineq
   have hreal := (Complex.nonneg_iff.1 (sub_nonneg.2 hsum_ineq)).1
@@ -497,30 +862,134 @@ theorem markedRank_nonneg {n s : ℕ} (γ : Nat.Partition s)
   have hfac_pos : 0 < fac := by positivity
   have hdiff_nn : 0 ≤ ∑ ν : Nat.Partition (s * (n + 1) + q),
       (eigenW (dualTN a) w μc ν).re *
-        ((((q.choose j : ℕ) : ℚ) * markedMoment q j (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) -
-          markedMoment q q (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℝ) := by
-    have h1 : 0 ≤ fac * ∑ ν : Nat.Partition (s * (n + 1) + q),
-        (eigenW (dualTN a) w μc ν).re *
-          ((((q.choose j : ℕ) : ℚ) * markedMoment q j (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) -
-            markedMoment q q (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℝ) := by
-      have heq : fac * ∑ ν : Nat.Partition (s * (n + 1) + q),
-          (eigenW (dualTN a) w μc ν).re *
-            ((((q.choose j : ℕ) : ℚ) * markedMoment q j (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) -
-              markedMoment q q (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℝ) =
-          fac * ∑ ν : Nat.Partition (s * (n + 1) + q),
-            (eigenW (dualTN a) w μc ν).re *
-              ((((q.choose j : ℕ) : ℚ) * markedMoment q j (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℝ) -
-          fac * ∑ ν : Nat.Partition (s * (n + 1) + q),
-            (eigenW (dualTN a) w μc ν).re *
-              (markedMoment q q (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℝ) := by
-        rw [← mul_sub, ← Finset.sum_sub_distrib]
-        congr 1; refine Finset.sum_congr rfl fun ν _ => ?_
-        rw [Rat.cast_sub, mul_sub]
-      rw [heq]; linarith
-    exact (mul_nonneg_iff_of_pos_left hfac_pos).1 h1
+        ((((q.choose j : ℕ) : ℚ) * markedMoment q j (stripOfDualDiag γd s q
+          (YoungDiagram.ofPartition ν)) -
+          markedMoment q q (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℝ) :=
+    @marked_rank_difference_nonnegative n s γ a w j hμc_card hreal hfac_pos
   rw [Finset.sum_eq_single μc (fun μ _ hne => Finset.sum_eq_zero fun ν _ => by
     rw [heig_other μ ν hne, Complex.zero_re, zero_mul]) (by simp)]
   exact hdiff_nn
+
+open scoped Classical ComplexOrder in
+private theorem signed_residual_expansion :
+    ∀ {n : ℕ},
+    ∀ {s : ℕ},
+    ∀ (γ : Nat.Partition s),
+    ∀ (a : (Fin s → Fin (n + 2)) → ℂ),
+    ∀ (_ha : centralProj (d := n + 2) γ *ᵥ a = a),
+    ∀ (w : (Fin (n + 2) → Fin (n + 2)) → ℂ),
+    ∀ (J : Finset (ℕ × ℕ)),
+    let q : ℕ := n + 2
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hcol : (YoungDiagram.ofPartition γ).colLen 0 < n + 2),
+    ∀ (_hrow : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n + 2),
+    ∀ (_hJ : IsLegalRemoval (YoungDiagram.ofPartition γ) J),
+    let k := J.card
+    ∀ (_hJq : J.card < n + 2),
+    ∀ (_hwS : IsSymT w),
+    ∀ (hks : k ≤ s),
+    ∀ (hkq : k ≤ q),
+    ∀ (hμJ_card : (removeDiag γd J).card = s - k),
+    let μJ : Nat.Partition (s - k) := (removeDiag γd J).toPartition hμJ_card
+    ∀ (_hμJ : YoungDiagram.ofPartition μJ = removeDiag γd J),
+    ∀ (hμc_card : (compDiag γd s q).card = s * (n + 1)),
+    let μc : Nat.Partition (s * (n + 1)) := (compDiag γd s q).toPartition hμc_card
+    ∀ (_hμc : YoungDiagram.ofPartition μc = compDiag γd s q),
+    let negSet := canonicalNegOutputs q γd J
+    let negParts : Finset (Nat.Partition (s - k + (q - k))) :=
+        Finset.univ.filter fun ν₀ => YoungDiagram.ofPartition ν₀ ∈ negSet
+    ((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ) *
+    ((((q.choose k : ℕ) : ℂ) - 1) * markedNormSq k hks hkq μJ a w +
+      2 * ∑ ν₀ ∈ negParts, markedPtQuad k hks hkq μJ (centralProj (d := q) ν₀) a w) =
+    ((((n + 1).factorial : ℂ) ^ s)⁻¹ * (∏ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ))) *
+      ∑ ν : Nat.Partition (s * (n + 1) + q),
+        eigenW (dualTN a) w μc ν *
+          ((signedResidualCol q γd J negSet (stripOfDualDiag γd s q
+            (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) := by
+  classical
+  intro n s γ a ha w J q γd hcol hrow hJ k hJq hwS hks hkq hμJ_card μJ hμJ hμc_card μc hμc negSet
+    negParts
+  rw [mul_add, ← mul_assoc, mul_comm (((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ)),
+    mul_assoc,
+    markedNormSq_eq_sum_eigenW hks hkq γ hcol hrow μc hμc J hJ rfl μJ hμJ a ha w hwS]
+  have hsum_neg : ((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ) *
+        (2 * ∑ ν₀ ∈ negParts, markedPtQuad k hks hkq μJ (centralProj (d := q) ν₀) a w) =
+      2 * ((((n + 1).factorial : ℂ) ^ s)⁻¹ * (∏ x ∈ J, ((((q : ℕ) : ℤ) +
+        boxContent x : ℤ) : ℂ))) *
+        ∑ ν : Nat.Partition (s * (n + 1) + q),
+          eigenW (dualTN a) w μc ν *
+            ((markedContractionFactor q J (stripOfDualDiag γd s q
+              (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) *
+            ∑ ν₀ ∈ negParts, ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ)
+              (YoungDiagram.ofPartition ν₀)
+              (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) \ J) : ℚ) : ℂ) := by
+    have hterm : ∀ ν₀ ∈ negParts,
+        ((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ) *
+          markedPtQuad k hks hkq μJ (centralProj (d := q) ν₀) a w =
+        (((n + 1).factorial : ℂ) ^ s)⁻¹ * (∏ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ)) *
+          ∑ ν : Nat.Partition (s * (n + 1) + q),
+            eigenW (dualTN a) w μc ν *
+              ((markedContractionFactor q J (stripOfDualDiag γd s q
+                (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) *
+              ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ)
+                (YoungDiagram.ofPartition ν₀)
+                (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) \ J) : ℚ) : ℂ) :=
+                  fun ν₀ hν₀ => by
+      have hmem : YoungDiagram.ofPartition ν₀ ∈ horizAdditions (removeDiag γd J) (q - k) :=
+        (Finset.mem_filter.1 (Finset.mem_filter.1 hν₀).2).1
+      have hhor : IsHorizStripOver (YoungDiagram.ofPartition μJ)
+        (YoungDiagram.ofPartition ν₀) := by
+        rw [hμJ]; exact (mem_horizAdditions.1 hmem).1
+      exact markedTransposedProj_eq_sum_eigenW hks hkq γ hcol hrow μc hμc J hJ rfl μJ hμJ ν₀
+        hhor a ha w hwS
+    calc ((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ) *
+            (2 * ∑ ν₀ ∈ negParts, markedPtQuad k hks hkq μJ (centralProj (d := q) ν₀) a w)
+        = 2 * ∑ ν₀ ∈ negParts, ((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ) *
+            markedPtQuad k hks hkq μJ (centralProj (d := q) ν₀) a w := by
+          rw [mul_left_comm, Finset.mul_sum]
+      _ = 2 * ((((n + 1).factorial : ℂ) ^ s)⁻¹ * (∏ x ∈ J, ((((q : ℕ) : ℤ) +
+        boxContent x : ℤ) : ℂ))) *
+            ∑ ν₀ ∈ negParts, ∑ ν : Nat.Partition (s * (n + 1) + q),
+              eigenW (dualTN a) w μc ν *
+                ((markedContractionFactor q J (stripOfDualDiag γd s q
+                  (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) *
+                ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ)
+                  (YoungDiagram.ofPartition ν₀)
+                  (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) \ J) : ℚ) : ℂ) := by
+          rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← mul_assoc]
+      _ = _ := by
+          congr 1; rw [Finset.sum_comm]
+          exact Finset.sum_congr rfl fun ν _ => by rw [Finset.mul_sum]
+  rw [hsum_neg]
+  -- Match `∑ ν₀ ∈ negParts, transposedProjEig ... ν₀` with `∑ νd ∈ negSet,
+  -- transposedProjEig ... νd`
+  have hbij_neg : ∀ T : Finset (ℕ × ℕ),
+      ∑ ν₀ ∈ negParts, ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ)
+        (YoungDiagram.ofPartition ν₀) T : ℚ) : ℂ) =
+      ∑ νd ∈ negSet, ((transposedProjEig q (q - k) (removeDiag γd J) νd T : ℚ) : ℂ) := fun T => by
+    rw [hμJ]
+    refine Finset.sum_bij (fun ν₀ _ => YoungDiagram.ofPartition ν₀) ?_ ?_ ?_ (fun _ _ => rfl)
+    · intro ν₀ hν₀; exact (Finset.mem_filter.1 hν₀).2
+    · intro ν₁ _ ν₂ _ h; exact ofPartition_injective h
+    · intro νd hνd
+      have hhor_card := mem_horizAdditions.1 (Finset.mem_filter.1 hνd).1
+      have hνd_card : νd.card = s - k + (q - k) := by
+        have hsub := YoungDiagram.cells_subset_iff.2 hhor_card.1.1
+        have h1 := Finset.card_sdiff_add_card_eq_card hsub
+        rw [hhor_card.2] at h1
+        simp only [YoungDiagram.card] at h1 hμJ_card ⊢; omega
+      refine ⟨νd.toPartition hνd_card, Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩,
+        YoungDiagram.ofPartition_toPartition hνd_card⟩
+      rwa [YoungDiagram.ofPartition_toPartition hνd_card]
+  simp_rw [hbij_neg]
+  rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun ν _ => ?_
+  set S := stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)
+  by_cases hJS : J ⊆ S
+  · simp only [signedResidualCol, hJS, ↓reduceIte, Rat.cast_mul, Rat.cast_add, Rat.cast_sub,
+      Rat.cast_natCast, Rat.cast_one, Rat.cast_ofNat, Rat.cast_sum]
+    ring
+  · simp [signedResidualCol, markedContractionFactor, hJS]
 
 /-- **Family 3 (`signedResidual`) soundness**:
 for `γ ⊢ s` with `γ.colLen 0 < q`, `γ.rowLen 0 ≤ q` (`q = n + 2`), `centralProj γ *ᵥ a = a`,
@@ -536,7 +1005,8 @@ theorem signedResidual_nonneg {n s : ℕ} (γ : Nat.Partition s)
     0 ≤ ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
       (eigenW (dualTN a) w μ ν).re *
         productPriceCol (n + 2) (YoungDiagram.ofPartition γ) (.signedResidual J)
-          (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n + 2) (YoungDiagram.ofPartition ν)) := by
+          (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n +
+            2) (YoungDiagram.ofPartition ν)) := by
   classical
   let q : ℕ := n + 2
   set γd := YoungDiagram.ofPartition γ
@@ -547,12 +1017,14 @@ theorem signedResidual_nonneg {n s : ℕ} (γ : Nat.Partition s)
   have hkq : k ≤ q := hJq.le
   have hμJ_card : (removeDiag γd J).card = s - k := by have := removeDiag_card hJ; omega
   let μJ : Nat.Partition (s - k) := (removeDiag γd J).toPartition hμJ_card
-  have hμJ : YoungDiagram.ofPartition μJ = removeDiag γd J := YoungDiagram.ofPartition_toPartition hμJ_card
+  have hμJ : YoungDiagram.ofPartition μJ = removeDiag γd J :=
+    YoungDiagram.ofPartition_toPartition hμJ_card
   have hμc_card : (compDiag γd s q).card = s * (n + 1) := by
     rw [compDiag_card_eq γd hcol.le hγcard.le, hγcard,
       show s * q = s * (n + 1) + s by dsimp [q]; ring, Nat.add_sub_cancel]
   let μc : Nat.Partition (s * (n + 1)) := (compDiag γd s q).toPartition hμc_card
-  have hμc : YoungDiagram.ofPartition μc = compDiag γd s q := YoungDiagram.ofPartition_toPartition hμc_card
+  have hμc : YoungDiagram.ofPartition μc = compDiag γd s q :=
+    YoungDiagram.ofPartition_toPartition hμc_card
   set negSet := canonicalNegOutputs q γd J
   set negParts : Finset (Nat.Partition (s - k + (q - k))) :=
     Finset.univ.filter fun ν₀ => YoungDiagram.ofPartition ν₀ ∈ negSet
@@ -573,14 +1045,16 @@ theorem signedResidual_nonneg {n s : ℕ} (γ : Nat.Partition s)
   obtain ⟨uW, vW, hw_fac⟩ := isSymProd_factor_choose hw hkq
   have hpt_σ : ∀ σ : Perm (Fin s),
       let X : (Fin (s - k) → Fin q) → (Fin (q - k) → Fin q) → ℂ := fun fL gR =>
-        (centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq (permTensorMat (d := q) σ *ᵥ a) w fL' gR)) fL
+        (centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq (permTensorMat (d :=
+          q) σ *ᵥ a) w fL' gR)) fL
       0 ≤ (((q.choose k : ℕ) : ℂ) - 1) * (∑ fL, ∑ gR, star (X fL gR) * X fL gR) +
         2 * ∑ ν₀ ∈ negParts, ptQuad (centralProj (d := q) ν₀) X := by
     intro σ X
     let uX : Fin (q.choose k) → (Fin (s - k) → Fin q) → ℂ := fun t =>
       centralProj (d := q) μJ *ᵥ fun fL' => ∑ c : Fin k → Fin q,
         (permTensorMat (d := q) σ *ᵥ a) (joinTail hks fL' c) * star (uW t c)
-    have hX_fac : ∀ fL gR, X fL gR = ∑ t : Fin (q.choose k), uX t fL * star (vW t gR) := fun fL gR => by
+    have hX_fac : ∀ fL gR, X fL gR = ∑ t : Fin (q.choose k), uX t fL * star (vW t gR) :=
+      fun fL gR => by
       simp only [X, uX, contractK, Matrix.mulVec, dotProduct, Finset.mul_sum, Finset.sum_mul]
       conv_rhs => rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun fL' _ => ?_
@@ -590,7 +1064,8 @@ theorem signedResidual_nonneg {n s : ℕ} (γ : Nat.Partition s)
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun t _ => Finset.sum_congr rfl fun _ _ => ?_
       rw [star_mul']; ring
-    have hbound := ptQuad_rank_unitary_bound P hPherm hPidem uX (fun t gR => star (vW t gR)) X hX_fac
+    have hbound := ptQuad_rank_unitary_bound P hPherm hPidem uX (fun t gR => star
+      (vW t gR)) X hX_fac
     have hptP : ptQuad P X = ∑ ν₀ ∈ negParts, ptQuad (centralProj (d := q) ν₀) X := by
       unfold ptQuad
       simp only [P, Matrix.sum_apply, Finset.mul_sum]
@@ -620,18 +1095,24 @@ theorem signedResidual_nonneg {n s : ℕ} (γ : Nat.Partition s)
     have hsum0 : (0 : ℂ) ≤ (s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s),
         ((((q.choose k : ℕ) : ℂ) - 1) *
           (∑ fL, ∑ gR,
-            star ((centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq (permTensorMat (d := q) σ *ᵥ a) w fL' gR)) fL) *
-              (centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq (permTensorMat (d := q) σ *ᵥ a) w fL' gR)) fL) +
+            star ((centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq (permTensorMat
+              (d := q) σ *ᵥ a) w fL' gR)) fL) *
+              (centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq (permTensorMat (d :=
+                q) σ *ᵥ a) w fL' gR)) fL) +
           2 * ∑ ν₀ ∈ negParts, ptQuad (centralProj (d := q) ν₀)
-            (fun fL gR => (centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq (permTensorMat (d := q) σ *ᵥ a) w fL' gR)) fL)) :=
+            (fun fL gR => (centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq
+              (permTensorMat (d := q) σ *ᵥ a) w fL' gR)) fL)) :=
       mul_nonneg hs0 (Finset.sum_nonneg fun σ _ => hpt_σ σ)
     have hrew : (s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s),
         ((((q.choose k : ℕ) : ℂ) - 1) *
           (∑ fL, ∑ gR,
-            star ((centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq (permTensorMat (d := q) σ *ᵥ a) w fL' gR)) fL) *
-              (centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq (permTensorMat (d := q) σ *ᵥ a) w fL' gR)) fL) +
+            star ((centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq (permTensorMat
+              (d := q) σ *ᵥ a) w fL' gR)) fL) *
+              (centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq (permTensorMat (d :=
+                q) σ *ᵥ a) w fL' gR)) fL) +
           2 * ∑ ν₀ ∈ negParts, ptQuad (centralProj (d := q) ν₀)
-            (fun fL gR => (centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq (permTensorMat (d := q) σ *ᵥ a) w fL' gR)) fL)) =
+            (fun fL gR => (centralProj (d := q) μJ *ᵥ (fun fL' => contractK k hks hkq
+              (permTensorMat (d := q) σ *ᵥ a) w fL' gR)) fL)) =
         (((q.choose k : ℕ) : ℂ) - 1) * markedNormSq k hks hkq μJ a w +
           2 * ∑ ν₀ ∈ negParts, markedPtQuad k hks hkq μJ (centralProj (d := q) ν₀) a w := by
       rw [Finset.sum_add_distrib, mul_add, ← Finset.mul_sum, ← Finset.mul_sum]
@@ -649,92 +1130,31 @@ theorem signedResidual_nonneg {n s : ℕ} (γ : Nat.Partition s)
       ((((n + 1).factorial : ℂ) ^ s)⁻¹ * (∏ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ))) *
         ∑ ν : Nat.Partition (s * (n + 1) + q),
           eigenW (dualTN a) w μc ν *
-            ((signedResidualCol q γd J negSet (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) := by
-    rw [mul_add, ← mul_assoc, mul_comm (((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ)), mul_assoc,
-      markedNormSq_eq_sum_eigenW hks hkq γ hcol hrow μc hμc J hJ rfl μJ hμJ a ha w hwS]
-    have hsum_neg : ((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ) *
-          (2 * ∑ ν₀ ∈ negParts, markedPtQuad k hks hkq μJ (centralProj (d := q) ν₀) a w) =
-        2 * ((((n + 1).factorial : ℂ) ^ s)⁻¹ * (∏ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ))) *
-          ∑ ν : Nat.Partition (s * (n + 1) + q),
-            eigenW (dualTN a) w μc ν *
-              ((markedContractionFactor q J (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) *
-              ∑ ν₀ ∈ negParts, ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀)
-                (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) \ J) : ℚ) : ℂ) := by
-      have hterm : ∀ ν₀ ∈ negParts,
-          ((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ) *
-            markedPtQuad k hks hkq μJ (centralProj (d := q) ν₀) a w =
-          (((n + 1).factorial : ℂ) ^ s)⁻¹ * (∏ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ)) *
-            ∑ ν : Nat.Partition (s * (n + 1) + q),
-              eigenW (dualTN a) w μc ν *
-                ((markedContractionFactor q J (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) *
-                ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀)
-                  (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) \ J) : ℚ) : ℂ) := fun ν₀ hν₀ => by
-        have hmem : YoungDiagram.ofPartition ν₀ ∈ horizAdditions (removeDiag γd J) (q - k) :=
-          (Finset.mem_filter.1 (Finset.mem_filter.1 hν₀).2).1
-        have hhor : IsHorizStripOver (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀) := by
-          rw [hμJ]; exact (mem_horizAdditions.1 hmem).1
-        exact markedTransposedProj_eq_sum_eigenW hks hkq γ hcol hrow μc hμc J hJ rfl μJ hμJ ν₀ hhor a ha w hwS
-      calc ((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ) *
-              (2 * ∑ ν₀ ∈ negParts, markedPtQuad k hks hkq μJ (centralProj (d := q) ν₀) a w)
-          = 2 * ∑ ν₀ ∈ negParts, ((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ) *
-              markedPtQuad k hks hkq μJ (centralProj (d := q) ν₀) a w := by
-            rw [mul_left_comm, Finset.mul_sum]
-        _ = 2 * ((((n + 1).factorial : ℂ) ^ s)⁻¹ * (∏ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ))) *
-              ∑ ν₀ ∈ negParts, ∑ ν : Nat.Partition (s * (n + 1) + q),
-                eigenW (dualTN a) w μc ν *
-                  ((markedContractionFactor q J (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) *
-                  ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀)
-                    (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) \ J) : ℚ) : ℂ) := by
-            rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← mul_assoc]
-        _ = _ := by
-            congr 1; rw [Finset.sum_comm]
-            exact Finset.sum_congr rfl fun ν _ => by rw [Finset.mul_sum]
-    rw [hsum_neg]
-    -- Match `∑ ν₀ ∈ negParts, transposedProjEig ... ν₀` with `∑ νd ∈ negSet, transposedProjEig ... νd`
-    have hbij_neg : ∀ T : Finset (ℕ × ℕ),
-        ∑ ν₀ ∈ negParts, ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀) T : ℚ) : ℂ) =
-        ∑ νd ∈ negSet, ((transposedProjEig q (q - k) (removeDiag γd J) νd T : ℚ) : ℂ) := fun T => by
-      rw [hμJ]
-      refine Finset.sum_bij (fun ν₀ _ => YoungDiagram.ofPartition ν₀) ?_ ?_ ?_ (fun _ _ => rfl)
-      · intro ν₀ hν₀; exact (Finset.mem_filter.1 hν₀).2
-      · intro ν₁ _ ν₂ _ h; exact ofPartition_injective h
-      · intro νd hνd
-        have hhor_card := mem_horizAdditions.1 (Finset.mem_filter.1 hνd).1
-        have hνd_card : νd.card = s - k + (q - k) := by
-          have hsub := YoungDiagram.cells_subset_iff.2 hhor_card.1.1
-          have h1 := Finset.card_sdiff_add_card_eq_card hsub
-          rw [hhor_card.2] at h1
-          simp only [YoungDiagram.card] at h1 hμJ_card ⊢; omega
-        refine ⟨νd.toPartition hνd_card, Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩,
-          YoungDiagram.ofPartition_toPartition hνd_card⟩
-        rwa [YoungDiagram.ofPartition_toPartition hνd_card]
-    simp_rw [hbij_neg]
-    rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun ν _ => ?_
-    set S := stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)
-    by_cases hJS : J ⊆ S
-    · simp only [signedResidualCol, hJS, ↓reduceIte, Rat.cast_mul, Rat.cast_add, Rat.cast_sub,
-        Rat.cast_natCast, Rat.cast_one, Rat.cast_ofNat, Rat.cast_sum]
-      ring
-    · simp [signedResidualCol, markedContractionFactor, hJS]
+            ((signedResidualCol q γd J negSet (stripOfDualDiag γd s q
+              (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) :=
+    @signed_residual_expansion n s γ a ha w J hcol hrow hJ hJq hwS hks hkq hμJ_card hμJ hμc_card hμc
   rw [hexpand] at havg_ineq
   -- Take real part and divide out strictly positive prefactor
   have hpref_pos : (0 : ℝ) < (((n + 1).factorial : ℝ) ^ s)⁻¹ *
       ∏ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℝ) := by
-    refine mul_pos (inv_pos.2 (pow_pos (Nat.cast_pos.2 (Nat.factorial_pos _)) _)) (Finset.prod_pos fun x hx => ?_)
+    refine mul_pos (inv_pos.2 (pow_pos (Nat.cast_pos.2 (Nat.factorial_pos _)) _))
+      (Finset.prod_pos fun x hx => ?_)
     have hxγ : x ∈ γd.cells := (Finset.mem_sdiff.1 ((sdiff_removeDiag_cells hJ).symm ▸ hx)).1
     have hrow' : x.1 < γd.colLen 0 :=
       lt_of_lt_of_le (YoungDiagram.mem_iff_lt_colLen.1 ((YoungDiagram.mem_cells _).1 hxγ))
         (γd.colLen_anti 0 x.2 (Nat.zero_le _))
     exact_mod_cast (show (0 : ℤ) < (q : ℤ) + boxContent x by simp [boxContent]; omega)
-  have hreal_eq : ((((n + 1).factorial : ℂ) ^ s)⁻¹ * (∏ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ))) *
+  have hreal_eq : ((((n + 1).factorial : ℂ) ^ s)⁻¹ * (∏ x ∈ J, ((((q : ℕ) : ℤ) +
+    boxContent x : ℤ) : ℂ))) *
         ∑ ν : Nat.Partition (s * (n + 1) + q),
           eigenW (dualTN a) w μc ν *
-            ((signedResidualCol q γd J negSet (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) =
+            ((signedResidualCol q γd J negSet (stripOfDualDiag γd s q
+              (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) =
       (((((n + 1).factorial : ℝ) ^ s)⁻¹ * ∏ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℝ)) *
         ∑ ν : Nat.Partition (s * (n + 1) + q),
           (eigenW (dualTN a) w μc ν).re *
-            (signedResidualCol q γd J negSet (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℝ) : ℝ) := by
+            (signedResidualCol q γd J negSet (stripOfDualDiag γd s q
+              (YoungDiagram.ofPartition ν)) : ℝ) : ℝ) := by
     simp only [Complex.ofReal_mul, Complex.ofReal_inv, Complex.ofReal_pow, Complex.ofReal_natCast,
       Complex.ofReal_prod, Complex.ofReal_intCast, Complex.ofReal_sum]
     congr 1; refine Finset.sum_congr rfl fun ν _ => ?_
@@ -753,8 +1173,10 @@ theorem signedResidual_nonneg {n s : ℕ} (γ : Nat.Partition s)
       tensorAction_blockLeftAlg_mulVec_prodT]
     have hμ0 : centralProj (d := q) μ *ᵥ dualTN a = 0 := by
       rw [← ha]
-      exact centralProj_mulVec_dualTN γ μ (fun h => hne (ofPartition_injective (h.trans hμc.symm))) a
-    change star (prodT (dualTN a) w) ⬝ᵥ (centralProj (d := q) ν *ᵥ prodT (centralProj (d := q) μ *ᵥ dualTN a) w) = 0
+      exact centralProj_mulVec_dualTN γ μ (fun h => hne (ofPartition_injective
+        (h.trans hμc.symm))) a
+    change star (prodT (dualTN a) w) ⬝ᵥ (centralProj (d := q) ν *ᵥ prodT (centralProj (d :=
+      q) μ *ᵥ dualTN a) w) = 0
     rw [hμ0]
     have hp0 : prodT (0 : (Fin (s * (n + 1)) → Fin q) → ℂ) w = 0 := by funext x; simp [prodT]
     rw [hp0, Matrix.mulVec_zero, dotProduct_zero]
@@ -772,7 +1194,8 @@ theorem productPriceTerm_nonneg {n s : ℕ} (γ : Nat.Partition s)
     0 ≤ ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
       (eigenW (dualTN a) w μ ν).re *
         productPriceCol (n + 2) (YoungDiagram.ofPartition γ) t
-          (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n + 2) (YoungDiagram.ofPartition ν)) := by
+          (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n +
+            2) (YoungDiagram.ofPartition ν)) := by
   cases t with
   | sharedSchmidt k =>
     exact sharedSchmidt_nonneg γ hcol ht.2.2 a ha w hw ht.1 ht.2.1
@@ -801,7 +1224,8 @@ private theorem mPhi_gap_eq_sum_mixedGap {n s r : ℕ} (hr : 1 ≤ r)
       ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
         eigenW (dualTN a) w μ ν *
           ((mixedGap (n + 2) r
-            (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n + 2) (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) := by
+            (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n +
+              2) (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) := by
   set γd := YoungDiagram.ofPartition γ
   have hγcard : γd.card = s := YoungDiagram.card_ofPartition γ
   set c : ℂ := ((n + 1).factorial : ℂ) ^ s
@@ -809,7 +1233,8 @@ private theorem mPhi_gap_eq_sum_mixedGap {n s r : ℕ} (hr : 1 ≤ r)
   have hH : ∀ z : ℂ, mPhi a w z = c⁻¹ * ((-1 : ℂ) ^ (n + 2) *
       ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
         eigenW (dualTN a) w μ ν *
-          skewContentProd (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν) (1 - z - s - ((n + 2 : ℕ) : ℂ))) := by
+          skewContentProd (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν) (1 - z - s -
+            ((n + 2 : ℕ) : ℂ))) := by
     intro z
     rw [eq_inv_mul_iff_mul_eq₀ hc]
     have hm := mPhi_eq_sum_eigenW (dualTN a) w hw (1 - z - s - ((n + 2 : ℕ) : ℂ))
@@ -823,7 +1248,8 @@ private theorem mPhi_gap_eq_sum_mixedGap {n s r : ℕ} (hr : 1 ≤ r)
     rw [hm]
     refine Finset.sum_congr rfl fun μ _ => Finset.sum_congr rfl fun ν _ => mul_comm _ _
   rw [hH (r : ℂ), hH (-((n + 2 : ℕ) : ℂ))]
-  have hdiv : ∀ (A B : ℂ), c⁻¹ * ((-1 : ℂ) ^ (n + 2) * A) / B = c⁻¹ * (((-1 : ℂ) ^ (n + 2) * A) / B) :=
+  have hdiv : ∀ (A B : ℂ), c⁻¹ * ((-1 : ℂ) ^ (n + 2) * A) / B = c⁻¹ * (((-1 : ℂ) ^ (n + 2) *
+    A) / B) :=
     fun _ _ => by ring
   rw [hdiv, hdiv, ← mul_sub]
   congr 1
@@ -843,7 +1269,8 @@ private theorem mPhi_gap_eq_sum_mixedGap {n s r : ℕ} (hr : 1 ≤ r)
     rw [← ha, Matrix.mulVec_mulVec, centralProj, centralProj, ← map_mul,
       centralIdempotent_mul_of_ne hne, map_zero, Matrix.zero_mulVec]
   rw [hγeq] at hμγ'
-  have hcard_sd : ((YoungDiagram.ofPartition ν).cells \ (compDiag γd s (n + 2)).cells).card = n + 2 := by
+  have hcard_sd : ((YoungDiagram.ofPartition ν).cells \ (compDiag γd s (n + 2)).cells).card = n +
+    2 := by
     rw [← hμγ', Finset.card_sdiff_of_subset (YoungDiagram.cells_subset_iff.2 hhor.1)]
     have h1 := YoungDiagram.card_ofPartition ν
     have h2 := YoungDiagram.card_ofPartition μ
@@ -855,17 +1282,21 @@ private theorem mPhi_gap_eq_sum_mixedGap {n s r : ℕ} (hr : 1 ≤ r)
   rw [hμγ', hν_eq]
   have hgap := dual_gap_eq_mixedGap hr hγcard hcol hrow hSleg
   have h1 : (-1 : ℂ) ^ (n + 2) * (eigenW (dualTN a) w μ ν *
-        skewContentProd (compDiag γd s (n + 2)) (dualStripDiag γd s (n + 2) S) (1 - (r : ℂ) - s - ((n + 2 : ℕ) : ℂ))) /
+        skewContentProd (compDiag γd s (n + 2)) (dualStripDiag γd s (n +
+          2) S) (1 - (r : ℂ) - s - ((n + 2 : ℕ) : ℂ))) /
         (∏ k ∈ range (n + 2), ((r : ℂ) + k)) -
       (-1 : ℂ) ^ (n + 2) * (eigenW (dualTN a) w μ ν *
-        skewContentProd (compDiag γd s (n + 2)) (dualStripDiag γd s (n + 2) S) (1 - -((n + 2 : ℕ) : ℂ) - s - ((n + 2 : ℕ) : ℂ))) /
+        skewContentProd (compDiag γd s (n + 2)) (dualStripDiag γd s (n + 2) S) (1 - -((n +
+          2 : ℕ) : ℂ) - s - ((n + 2 : ℕ) : ℂ))) /
         (∏ k ∈ range (n + 2), (-((n + 2 : ℕ) : ℂ) + k)) =
       eigenW (dualTN a) w μ ν *
         (((-1 : ℂ) ^ (n + 2) *
-          skewContentProd (compDiag γd s (n + 2)) (dualStripDiag γd s (n + 2) S) (1 - (r : ℂ) - s - ((n + 2 : ℕ) : ℂ))) /
+          skewContentProd (compDiag γd s (n + 2)) (dualStripDiag γd s (n +
+            2) S) (1 - (r : ℂ) - s - ((n + 2 : ℕ) : ℂ))) /
           (∏ k ∈ range (n + 2), ((r : ℂ) + k)) -
         ((-1 : ℂ) ^ (n + 2) *
-          skewContentProd (compDiag γd s (n + 2)) (dualStripDiag γd s (n + 2) S) (1 - -((n + 2 : ℕ) : ℂ) - s - ((n + 2 : ℕ) : ℂ))) /
+          skewContentProd (compDiag γd s (n + 2)) (dualStripDiag γd s (n + 2) S) (1 - -((n +
+            2 : ℕ) : ℂ) - s - ((n + 2 : ℕ) : ℂ))) /
           (∏ k ∈ range (n + 2), (-((n + 2 : ℕ) : ℂ) + k))) := by ring
   rw [h1, hgap]
 
@@ -907,7 +1338,8 @@ private theorem core_nonneg_of_productCerts {s n r q1 : ℕ} (hr : 1 ≤ r) (hrq
   set aγ := centralProj (d := n + 2) γ *ᵥ a
   by_cases haγ0 : aγ = 0
   · have hm0 : ∀ z, mPhi aγ w z = 0 := fun z => by
-      simp only [mPhi, mVal, haγ0, Pi.zero_apply, star_zero, zero_mul, Finset.sum_const_zero, mul_zero]
+      simp only [mPhi, mVal, haγ0, Pi.zero_apply, star_zero, zero_mul, Finset.sum_const_zero,
+        mul_zero]
     rw [hm0, hm0]; simp
   obtain ⟨hγr, hγq1⟩ := ha γ haγ0
   have hcol : (YoungDiagram.ofPartition γ).colLen 0 < n + 2 := by omega
@@ -926,7 +1358,8 @@ private theorem core_nonneg_of_productCerts {s n r q1 : ℕ} (hr : 1 ≤ r) (hrq
         0 ≤ (eigenW (dualTN aγ) w μ ν).re *
           ((mixedGap (n + 2) r (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν)) : ℝ) +
             (cert.map fun p => (p.2 : ℝ) *
-              productTermEval (n + 2) γd p.1 (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν))).sum) := by
+              productTermEval (n + 2) γd p.1 (stripOfDualDiag γd s (n +
+                2) (YoungDiagram.ofPartition ν))).sum) := by
       intro μ ν
       by_cases hE0 : eigenW (dualTN aγ) w μ ν = 0
       · rw [hE0, Complex.zero_re, zero_mul]
@@ -959,39 +1392,49 @@ private theorem core_nonneg_of_productCerts {s n r q1 : ℕ} (hr : 1 ≤ r) (hrq
           (eigenW (dualTN aγ) w μ ν).re *
             ((mixedGap (n + 2) r (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν)) : ℝ) +
               (cert.map fun p => (p.2 : ℝ) *
-                productTermEval (n + 2) γd p.1 (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν))).sum) :=
+                productTermEval (n + 2) γd p.1 (stripOfDualDiag γd s (n +
+                  2) (YoungDiagram.ofPartition ν))).sum) :=
       Finset.sum_nonneg fun μ _ => Finset.sum_nonneg fun ν _ => hpt_nn μ ν
-    have hterms_le : (∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
+    have hterms_le : (∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n +
+      2)),
           (eigenW (dualTN aγ) w μ ν).re *
             (cert.map fun p => (p.2 : ℝ) *
-              productTermEval (n + 2) γd p.1 (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν))).sum) ≤ 0 :=
+              productTermEval (n + 2) γd p.1 (stripOfDualDiag γd s (n +
+                2) (YoungDiagram.ofPartition ν))).sum) ≤ 0 :=
       sum_double_list_le_zero
         (fun μ ν => (eigenW (dualTN aγ) w μ ν).re)
-        (fun t ν => productPriceCol (n + 2) γd t (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν)))
+        (fun t ν => productPriceCol (n + 2) γd t (stripOfDualDiag γd s (n +
+          2) (YoungDiagram.ofPartition ν)))
         cert
-        (fun p hp => ⟨(hcert_w p hp).1, productPriceTerm_nonneg γ hcol hrow aγ haγ_fix w hw p.1 (hcert_w p hp).2⟩)
-    have hsplit_tot : ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
+        (fun p hp => ⟨(hcert_w p hp).1, productPriceTerm_nonneg γ hcol hrow aγ haγ_fix w hw p.1
+          (hcert_w p hp).2⟩)
+    have hsplit_tot : ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n +
+      2)),
           (eigenW (dualTN aγ) w μ ν).re *
             ((mixedGap (n + 2) r (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν)) : ℝ) +
               (cert.map fun p => (p.2 : ℝ) *
-                productTermEval (n + 2) γd p.1 (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν))).sum) =
+                productTermEval (n + 2) γd p.1 (stripOfDualDiag γd s (n +
+                  2) (YoungDiagram.ofPartition ν))).sum) =
         (∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
           (eigenW (dualTN aγ) w μ ν).re *
             (mixedGap (n + 2) r (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν)) : ℝ)) +
         (∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
           (eigenW (dualTN aγ) w μ ν).re *
             (cert.map fun p => (p.2 : ℝ) *
-              productTermEval (n + 2) γd p.1 (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν))).sum) := by
+              productTermEval (n + 2) γd p.1 (stripOfDualDiag γd s (n +
+                2) (YoungDiagram.ofPartition ν))).sum) := by
       simp only [mul_add, Finset.sum_add_distrib]
     rw [hsplit_tot] at htot; linarith
   have hC_eq : (((n + 1).factorial : ℂ) ^ s)⁻¹ *
         ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
           eigenW (dualTN aγ) w μ ν *
-            ((mixedGap (n + 2) r (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) =
+            ((mixedGap (n + 2) r (stripOfDualDiag γd s (n +
+              2) (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) =
       (((((n + 1).factorial : ℝ) ^ s)⁻¹ *
         ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
           (eigenW (dualTN aγ) w μ ν).re *
-            (mixedGap (n + 2) r (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν)) : ℝ) : ℝ) : ℂ) := by
+            (mixedGap (n + 2) r (stripOfDualDiag γd s (n +
+              2) (YoungDiagram.ofPartition ν)) : ℝ) : ℝ) : ℂ) := by
     simp only [Complex.ofReal_mul, Complex.ofReal_inv, Complex.ofReal_pow, Complex.ofReal_natCast,
       Complex.ofReal_sum]
     congr 1; refine Finset.sum_congr rfl fun μ _ => Finset.sum_congr rfl fun ν _ => ?_
@@ -1000,7 +1443,8 @@ private theorem core_nonneg_of_productCerts {s n r q1 : ℕ} (hr : 1 ≤ r) (hrq
     conv_lhs => rw [heig]
     rw [Complex.ofReal_ratCast]
   rw [hC_eq]
-  exact Complex.zero_le_real.2 (mul_nonneg (inv_nonneg.2 (pow_nonneg (Nat.cast_nonneg _) _)) hgap_nn)
+  exact Complex.zero_le_real.2 (mul_nonneg (inv_nonneg.2 (pow_nonneg
+    (Nat.cast_nonneg _) _)) hgap_nn)
 
 /-- Lifting `core_nonneg_of_productCerts` from `ℂ^q` to `ℂ^d`. -/
 private theorem r1_nonneg_of_productCerts {t n d r q1 : ℕ} (hr : 1 ≤ r) (hrq : r + 1 ≤ n + 2)
@@ -1130,7 +1574,8 @@ private theorem dot_matchDiff_nonneg_of_productCerts {t q r q1 : ℕ} (hr : 1 �
   exact r1_nonneg_of_productCerts hr hrq hq1 (Nat.le_add_left _ t) hcerts β hβr hβq1 u hu w hwP hwl
 
 /-- Combined Pieri inequality from per-type product certificates. -/
-private theorem pieriComb_immanant_nonneg_of_productCerts {t q r q1 : ℕ} (hr : 1 ≤ r) (hrq : r + 1 ≤ q)
+private theorem pieriComb_immanant_nonneg_of_productCerts {t q r q1 : ℕ} (hr : 1 ≤ r) (hrq : r +
+    1 ≤ q)
     (hq1 : q1 ≤ q)
     (hcerts : ∀ γ : YoungDiagram, γ.colLen 0 ≤ r → γ.rowLen 0 ≤ q1 →
       ∃ cert : ProductTypeCert q, ProductTypeCertValid q r γ cert)
@@ -1143,7 +1588,8 @@ private theorem pieriComb_immanant_nonneg_of_productCerts {t q r q1 : ℕ} (hr :
   set y := e * matchDiff t q r * e
   have hpos : 0 ≤ ∑ g : Perm (Fin (t + q)), ∑ τ : Perm (Fin (t + q)),
       y.coeff τ * ∏ i, A i ((g * τ * g⁻¹) i) :=
-    Finset.sum_nonneg fun g _ => dot_matchDiff_nonneg_of_productCerts hr hrq hq1 hcerts β hβr hβq1 A hA g
+    Finset.sum_nonneg fun g _ => dot_matchDiff_nonneg_of_productCerts hr hrq hq1 hcerts β hβr
+      hβq1 A hA g
   rw [sum_conj_eq_sum_spechtChar] at hpos
   have hTr : ∀ ν : Nat.Partition (t + q), LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν y) =
       ∑ k ∈ range (min t q + 1), ((alphaW t q r k : ℝ) : ℂ) *
@@ -1152,11 +1598,13 @@ private theorem pieriComb_immanant_nonneg_of_productCerts {t q r q1 : ℕ} (hr :
     have h1 : LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν y) =
         LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν (e * matchDiff t q r)) := by
       simp only [y]
-      rw [spechtAct_mul, LinearMap.trace_comp_comm', ← spechtAct_mul, ← mul_assoc, pieriIdem_mul_self]
+      rw [spechtAct_mul, LinearMap.trace_comp_comm', ← spechtAct_mul, ← mul_assoc,
+        pieriIdem_mul_self]
     rw [h1, matchDiff_eq, Finset.mul_sum]
     simp_rw [mul_smul_comm]
     exact trace_spechtAct_sum_smul ν _ _ _
-  have hNβ : spechtChar β 1 = ((Module.finrank ℂ (spechtSpace β) : ℕ) : ℂ) := spechtChar_one_eq_natCast β
+  have hNβ : spechtChar β 1 = ((Module.finrank ℂ (spechtSpace β) : ℕ) : ℂ) :=
+    spechtChar_one_eq_natCast β
   have hNpos : (0 : ℝ) < (Module.finrank ℂ (spechtSpace β) : ℕ) := by
     exact_mod_cast finrank_spechtSpace_pos β
   have hre : ∀ ν : Nat.Partition (t + q),
@@ -1165,7 +1613,8 @@ private theorem pieriComb_immanant_nonneg_of_productCerts {t q r q1 : ℕ} (hr :
         alphaW t q r k * pieriCoeff β q k ν) * (normImmanant ν A).re) := by
     intro ν
     have hIm := normImmanant_im_eq_zero_of_posSemidef ν hA
-    have hI : normImmanant ν A = (((normImmanant ν A).re : ℝ) : ℂ) := Complex.ext rfl (by simp [hIm])
+    have hI : normImmanant ν A = (((normImmanant ν A).re : ℝ) : ℂ) :=
+      Complex.ext rfl (by simp [hIm])
     rw [hTr, hI, Finset.mul_sum, Finset.sum_mul, Complex.re_sum, Finset.sum_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     have hpc : pieriCoeff β q k ν = (spechtChar ν 1 *
@@ -1194,7 +1643,8 @@ private theorem pieriComb_immanant_nonneg_of_productCerts' {t q n r q1 : ℕ} (h
   subst h
   exact pieriComb_immanant_nonneg_of_productCerts hr hrq hq1 hcerts β hβr hβq1 A hA
 
-/-- **Main soundness theorem for product-input restricted-type certificates** (Theorem 5.7 in `paper/paper.tex`): if every restricted long type `γ` with height `≤ r` and width `≤ λ_2`
+/-- **Main soundness theorem for product-input restricted-type certificates** (Theorem 5.7 in
+`paper/paper.tex`): if every restricted long type `γ` with height `≤ r` and width `≤ λ_2`
 admits a valid nonnegative rational certificate `cert : ProductTypeCert λ_1`, then `I_λ(A)` is
 bounded above by a convex combination of `I_ν(A)` over partitions `ν` of height `≤ r` for every
 positive semidefinite matrix `A`. -/
@@ -1249,7 +1699,8 @@ theorem firstRow_height_drop_of_productCerts {n r : ℕ} (lam : Nat.Partition n)
       ∑ ν : Nat.Partition n, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q z =
         ∑ ν : Nat.Partition n, pieriCol hsum β 0 ν := by
     intro z hz
-    have h1 : ∀ ν : Nat.Partition n, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q z =
+    have h1 : ∀ ν : Nat.Partition n, (spechtChar ν 1).re *
+      pieriEvalR Bd (YoungDiagram.ofPartition ν) q z =
         ∑ k ∈ range (min (n - q) q + 1), ((n - q).choose k * q.descFactorial k : ℝ) /
           (∏ i ∈ range k, (z + i)) * pieriCol hsum β k ν := by
       intro ν; rw [sum_pieriCol_eq hsum β ν z hz, hβ]
@@ -1267,9 +1718,11 @@ theorem firstRow_height_drop_of_productCerts {n r : ℕ} (lam : Nat.Partition n)
   have hN0 : N0 = (spechtChar lam 1).re * pq lam := by
     have := hnorm (r : ℝ) hzr
     have h2 := hnorm (-(q : ℝ)) hzq
-    rw [show N0 = ∑ ν, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q (r : ℝ) from rfl,
+    rw [show N0 = ∑ ν, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q
+      (r : ℝ) from rfl,
       this, ← h2, Finset.sum_eq_single lam (fun ν _ hν => by
-        show (spechtChar ν 1).re * pq ν = 0; rw [hpq0 ν hν, mul_zero]) (by simp)]
+        change (spechtChar ν 1).re * pq ν = 0
+        rw [hpq0 ν hν, mul_zero]) (by simp)]
   have hN0pos : 0 < N0 := by rw [hN0]; exact mul_pos (hf lam) hpqlam
   have hpr_nonneg : ∀ ν, 0 ≤ pr ν := by
     intro ν

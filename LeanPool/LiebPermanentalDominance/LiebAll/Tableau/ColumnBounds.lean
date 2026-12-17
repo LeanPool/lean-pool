@@ -36,7 +36,7 @@ theorem area (γ : YoungDiagram) : ∑ j ∈ range (γ.rowLen 0), γ.colLen j = 
 theorem prefix_le (h : i ≤ γ.rowLen 0) : ∑ s ∈ range i, γ.colLen s ≤ γ.card :=
   (sum_le_sum_of_subset (range_mono h)).trans_eq (area γ)
 
-theorem rectangle (hr : 1 ≤ r) (htail : r+1 ≤ β.rowLen (r-1)) :
+theorem rectangle (hr : 1 ≤ r) (htail : r + 1 ≤ β.rowLen (r - 1)) :
     r*(r+1) ≤ ∑ j ∈ range (r+1), β.colLen j := by
   have he : r*(r+1) = ∑ _j ∈ range (r+1), r := by simp [Nat.mul_comm]
   rw [he]
@@ -45,7 +45,7 @@ theorem rectangle (hr : 1 ≤ r) (htail : r+1 ≤ β.rowLen (r-1)) :
     (YoungDiagram.mem_iff_lt_rowLen.mpr ((mem_range.mp hj).trans_le htail))
   omega
 
-theorem excess (hr : 1 ≤ r) (htail : r+1 ≤ β.rowLen (r-1)) (hle : γ ≤ β)
+theorem excess (hr : 1 ≤ r) (htail : r + 1 ≤ β.rowLen (r - 1)) (hle : γ ≤ β)
     (hi : i ≤ γ.rowLen 0) :
     r*(r+1) ≤ β.card ∧ i ≤ r+1+(β.card-r*(r+1)) ∧
       ∑ s ∈ Ico (r+1) i, γ.colLen s ≤ β.card-r*(r+1) := by

@@ -19,7 +19,7 @@ open scoped ComplexOrder
 variable {n : ℕ} {A V : Mat n} {q : Fin n → ℝ}
 
 theorem quadratic (ha : A.PosSemidef) (hd : ∀ i, A i i = 1)
-    (hr : ∀ i, rowSq A 1 i ≤ 11/4) :
+    (hr : ∀ i, rowSq A 1 i ≤ 11 / 4) :
     Response.κ * mass A 1 ≤ log A.permanent.re := by
   match n with
   | 0 | 1 =>
@@ -31,7 +31,7 @@ theorem quadratic (ha : A.PosSemidef) (hd : ∀ i, A i i = 1)
 
 theorem quadratic_thin (hd : ∀ i, (V * Vᴴ) i i = 1)
     (hq : ∀ i, 0 ≤ q i) (hu : ∀ i, q i ≤ 1)
-    (hr : ∀ i, rowSq (V * Vᴴ) q i ≤ 11/4) :
+    (hr : ∀ i, rowSq (V * Vᴴ) q i ≤ 11 / 4) :
     Response.κ * mass (V * Vᴴ) q ≤ log (thin (V * Vᴴ) q).permanent.re := by
   have he (i) : rowSq (thin (V * Vᴴ) q) 1 i = rowSq (V * Vᴴ) q i := by
     simpa only [rowSq, Pi.one_apply, one_mul] using rowSq_thin (V * Vᴴ) hq i

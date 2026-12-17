@@ -40,7 +40,7 @@ theorem factorScale_pos : 0 < factorScale := by decide +kernel
 
 variable {n m k l : ℕ} {μ : Nat.Partition n} {t : Tier} {z : Cell} {u : Targets}
 
-theorem matchWeight_ge (hn : 2 ≤ n) (hm : m ≠ 0 → n ≤ m) (hk : k ≤ n/2) :
+theorem matchWeight_ge (hn : 2 ≤ n) (hm : m ≠ 0 → n ≤ m) (hk : k ≤ n / 2) :
     (8 / (15/4:ℝ)^2)^k * (factorScale * matchCap n k) ≤ matchWeight m k := by
   have hn' : 0 < n/2 := by omega
   unfold matchWeight
@@ -65,7 +65,7 @@ theorem matchWeight_ge (hn : 2 ≤ n) (hm : m ≠ 0 → n ≤ m) (hk : k ≤ n/2
   exact le_of_eq (by ring)
 
 theorem FrontData.piece (h : FrontData μ t z u) (hl : l ≤ n) (hl' : initialSize z < l)
-    (hk : k ≤ n/2) (he : Tableau.supportMass μ hl ≤ energyCap z u l) :
+    (hk : k ≤ n / 2) (he : Tableau.supportMass μ hl ≤ energyCap z u l) :
     factorScale * charCoeff μ hl k (15/4) (matchCap n k) ≤ piece z u k l := by
   by_cases hkl : 2*k ≤ l
   · rw [Mesh.piece, ite_eq_left ⟨hl',hkl⟩, fastWeight_eq]
@@ -88,7 +88,7 @@ theorem pieces_eq (z : Cell) (u : Targets) (k m : ℕ) :
   | zero => simp [pieces,piece]
   | succ m ih => rw [pieces, ih, sum_range_succ (n := m+1)]
 
-private theorem short_scale {x : ℝ} {m S T : ℕ} (h : (S:ℝ)*x ≤ m) :
+private theorem short_scale {x : ℝ} {m S T : ℕ} (h : (S : ℝ) * x ≤ m) :
     ((S*T:ℕ):ℝ)*x ≤ ((T*m:ℕ):ℝ) := by
   rw [Nat.cast_mul, Nat.cast_mul, mul_comm (S:ℝ), mul_assoc]
   exact mul_le_mul_of_nonneg_left h (Nat.cast_nonneg _)
@@ -114,7 +114,7 @@ theorem FrontData.short (h : FrontData μ t z u) (hk : 1 ≤ k) :
   exact Nat.cast_nonneg _
 
 theorem FrontData.budget (h : FrontData μ t z u)
-    (hm : ∀ l ≤ 220, massTest t z u l = true) (hk : 1 ≤ k) (hk' : k ≤ n/2) :
+    (hm : ∀ l ≤ 220, massTest t z u l = true) (hk : 1 ≤ k) (hk' : k ≤ n / 2) :
     factorScale * front μ (matchCap n k) k ≤ budget z u k := by
   rw [front, ← sum_filter_add_sum_filter_not _ (fun l : ℕ => l ≤ initialSize z),
     mul_add, Mesh.budget, Nat.cast_add]

@@ -36,9 +36,10 @@ private theorem sum_fin_addCases {a b D : ℕ} (F : (Fin (a + b) → Fin D) → 
   exact (Fintype.sum_equiv e (fun p => F (Fin.addCases p.1 p.2)) F fun _ => rfl).symm
 
 /-- Polarization identity for matrices over `ℂ`: equal quadratic forms imply equal matrices. -/
-private theorem matrix_eq_of_quad_eq {I : Type*} [Fintype I] [DecidableEq I]
+private theorem matrix_eq_of_quad_eq {I : Type*} [Fintype I]
     (M₁ M₂ : Matrix I I ℂ)
     (h : ∀ v : I → ℂ, star v ⬝ᵥ (M₁ *ᵥ v) = star v ⬝ᵥ (M₂ *ᵥ v)) : M₁ = M₂ := by
+  classical
   set D : Matrix I I ℂ := M₁ - M₂
   have h0 : ∀ v : I → ℂ, star v ⬝ᵥ (D *ᵥ v) = 0 := fun v => by
     simp only [D, Matrix.sub_mulVec, dotProduct_sub, h v, sub_self]
@@ -48,7 +49,8 @@ private theorem matrix_eq_of_quad_eq {I : Type*} [Fintype I] [DecidableEq I]
     have h2 := h0 (u + Complex.I • v)
     have hlin : ∀ (a b : I → ℂ),
         star (a + b) ⬝ᵥ (D *ᵥ (a + b)) =
-          star a ⬝ᵥ (D *ᵥ a) + star a ⬝ᵥ (D *ᵥ b) + star b ⬝ᵥ (D *ᵥ a) + star b ⬝ᵥ (D *ᵥ b) := fun a b => by
+          star a ⬝ᵥ (D *ᵥ a) + star a ⬝ᵥ (D *ᵥ b) + star b ⬝ᵥ (D *ᵥ a) + star b ⬝ᵥ (D *ᵥ b) :=
+            fun a b => by
       rw [star_add, Matrix.mulVec_add, add_dotProduct, dotProduct_add, dotProduct_add]; ring
     rw [hlin, h0 u, h0 v, zero_add, add_zero] at h1
     rw [hlin, h0 u, h0 (Complex.I • v), zero_add, add_zero, Matrix.mulVec_smul, dotProduct_smul,
@@ -75,7 +77,8 @@ private theorem star_centralProj_apply {N D : ℕ} (p : Nat.Partition N)
 /-- `PsiMᴴ * PsiM = ((n + 1)!^s) • 1`. -/
 private theorem PsiM_conjTranspose_mul_PsiM_eq {s n : ℕ} :
     (PsiM (s := s) (n := n))ᴴ * PsiM (s := s) (n := n) =
-      (((n + 1).factorial : ℂ) ^ s) • (1 : Matrix (Fin s → Fin (n + 2)) (Fin s → Fin (n + 2)) ℂ) := by
+      (((n + 1).factorial : ℂ) ^ s) • (1 : Matrix (Fin s → Fin (n + 2)) (Fin s → Fin (n +
+        2)) ℂ) := by
   have h := PsiM_conjTranspose_mul_diag_mul (s := s) (n := n) (fun _ => (1 : ℂ))
   have hx1 : xcomp (fun _ : Fin (n + 2) => (1 : ℂ)) = fun _ => (1 : ℂ) := by
     funext i; simp [xcomp]
@@ -151,14 +154,17 @@ private theorem ptQuad_pure {a b D : ℕ}
       ∑ f2 : Fin a → Fin D, ∑ g1 : Fin b → Fin D, ∑ g2 : Fin b → Fin D,
           star (u f1 * v g2) * (u f2 * v g1) * P (Fin.addCases f1 g1) (Fin.addCases f2 g2) =
       ∑ g1 : Fin b → Fin D, ∑ f2 : Fin a → Fin D, ∑ g2 : Fin b → Fin D,
-          star (u f1 * star (v g1)) * (P (Fin.addCases f1 g1) (Fin.addCases f2 g2) * (u f2 * star (v g2))) := by
+          star (u f1 * star (v g1)) * (P (Fin.addCases f1 g1) (Fin.addCases f2 g2) * (u f2 *
+            star (v g2))) := by
     intro f1
     rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun g1 _ => Finset.sum_congr rfl fun f2 _ => Finset.sum_congr rfl fun g2 _ => ?_
+    refine Finset.sum_congr rfl fun g1 _ => Finset.sum_congr rfl fun f2 _ => Finset.sum_congr rfl
+      fun g2 _ => ?_
     simp only [star_mul', star_star]; ring
   refine Finset.sum_congr rfl fun f1 _ => ?_
   rw [hswap f1]
-  refine Finset.sum_congr rfl fun g1 _ => Finset.sum_congr rfl fun f2 _ => Finset.sum_congr rfl fun g2 _ => ?_
+  refine Finset.sum_congr rfl fun g1 _ => Finset.sum_congr rfl fun f2 _ => Finset.sum_congr rfl
+    fun g2 _ => ?_
   rw [(hcomp f1 g1).1, (hcomp f1 g1).2, (hcomp f2 g2).1, (hcomp f2 g2).2]
 
 private theorem ptQuad_star_of_real_herm {a b D : ℕ}
@@ -171,7 +177,8 @@ private theorem ptQuad_star_of_real_herm {a b D : ℕ}
   refine Finset.sum_congr rfl fun f1 _ => Finset.sum_congr rfl fun f2 _ => ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun g1 _ => Finset.sum_congr rfl fun g2 _ => ?_
-  have hsym : P (Fin.addCases f2 g2) (Fin.addCases f1 g1) = P (Fin.addCases f1 g1) (Fin.addCases f2 g2) := by
+  have hsym : P (Fin.addCases f2 g2) (Fin.addCases f1 g1) =
+    P (Fin.addCases f1 g1) (Fin.addCases f2 g2) := by
     have h1 := congrFun (congrFun hherm (Fin.addCases f1 g1)) (Fin.addCases f2 g2)
     rw [Matrix.conjTranspose_apply, hreal] at h1
     exact h1
@@ -180,7 +187,8 @@ private theorem ptQuad_star_of_real_herm {a b D : ℕ}
 private theorem ptQuad_unitary {a b D : ℕ}
     (P : Matrix (Fin (a + b) → Fin D) (Fin (a + b) → Fin D) ℂ)
     (U : Matrix.unitaryGroup (Fin D) ℂ)
-    (hPU : tensorMat (fun _ : Fin (a + b) => (U : Matrix (Fin D) (Fin D) ℂ).map (starRingEnd ℂ)) * P =
+    (hPU : tensorMat (fun _ : Fin (a + b) => (U : Matrix (Fin D) (Fin D) ℂ).map
+      (starRingEnd ℂ)) * P =
       P * tensorMat (fun _ : Fin (a + b) => (U : Matrix (Fin D) (Fin D) ℂ).map (starRingEnd ℂ)))
     (X : (Fin a → Fin D) → (Fin b → Fin D) → ℂ) :
     let Um : Matrix (Fin D) (Fin D) ℂ := U
@@ -239,7 +247,8 @@ private theorem ptQuad_unitary {a b D : ℕ}
               ∑ f2 : Fin a → Fin D, ∑ g2 : Fin b → Fin D,
                 tensorMat (fun _ : Fin (a + b) => Um) (Fin.addCases f1 g1) (Fin.addCases f1' g1') *
                 P (Fin.addCases f1 g1) (Fin.addCases f2 g2) *
-                star (tensorMat (fun _ : Fin (a + b) => Um) (Fin.addCases f2 g2) (Fin.addCases f2' g2'))) := by
+                star (tensorMat (fun _ : Fin (a + b) => Um) (Fin.addCases f2 g2)
+                  (Fin.addCases f2' g2'))) := by
     have hreord : ∀ (T : (Fin a → Fin D) → (Fin a → Fin D) → (Fin b → Fin D) → (Fin b → Fin D) →
         (Fin a → Fin D) → (Fin a → Fin D) → (Fin b → Fin D) → (Fin b → Fin D) → ℂ),
         ∑ f1, ∑ f2, ∑ g1, ∑ g2, ∑ f1', ∑ g2', ∑ f2', ∑ g1', T f1 f2 g1 g2 f1' f2' g1' g2' =
@@ -269,7 +278,8 @@ private theorem ptQuad_unitary {a b D : ℕ}
           star (X f1' g2') * X f2' g1' *
           (tensorMat (fun _ : Fin (a + b) => Um) (Fin.addCases f1 g1) (Fin.addCases f1' g1') *
            P (Fin.addCases f1 g1) (Fin.addCases f2 g2) *
-           star (tensorMat (fun _ : Fin (a + b) => Um) (Fin.addCases f2 g2) (Fin.addCases f2' g2'))) := by
+           star (tensorMat (fun _ : Fin (a + b) => Um) (Fin.addCases f2 g2)
+             (Fin.addCases f2' g2'))) := by
       intro f1 f2 g1 g2
       simp_rw [Finset.sum_mul, Finset.mul_sum, Finset.sum_mul]
       refine Finset.sum_congr rfl fun f1' _ => Finset.sum_congr rfl fun g2' _ =>
@@ -296,7 +306,8 @@ private theorem ptQuad_unitary {a b D : ℕ}
               ∑ f2 : Fin a → Fin D, ∑ g2 : Fin b → Fin D,
                 tensorMat (fun _ : Fin (a + b) => Um) (Fin.addCases f1 g1) (Fin.addCases f1' g1') *
                 P (Fin.addCases f1 g1) (Fin.addCases f2 g2) *
-                star (tensorMat (fun _ : Fin (a + b) => Um) (Fin.addCases f2 g2) (Fin.addCases f2' g2'))) := by
+                star (tensorMat (fun _ : Fin (a + b) => Um) (Fin.addCases f2 g2)
+                  (Fin.addCases f2' g2'))) := by
     simp_rw [htm_conj']
     exact hlin
   rw [hLHS_clean]
@@ -314,13 +325,14 @@ private theorem ptQuad_unitary {a b D : ℕ}
   simp only [Matrix.conjTranspose_apply, Uc, htm_conj, ← htm_conj']
 
 /-- Local Gram–Schmidt helper (identical to `HD7.exists_orthogonal_span`). -/
-private theorem exists_orth_span {I : Type*} [Fintype I] [DecidableEq I] :
+private theorem exists_orth_span {I : Type*} [Fintype I] :
     ∀ (m : ℕ) (v : Fin m → I → ℂ),
       ∃ (e : Fin m → I → ℂ) (c : Fin m → Fin m → ℂ),
         (∀ j k, j ≠ k → ∑ d : I, star (e j d) * e k d = 0) ∧
         (∀ l d, v l d = ∑ k : Fin m, c l k * e k d)
   | 0, _ => ⟨Fin.elim0, Fin.elim0, fun j => j.elim0, fun l => l.elim0⟩
   | m + 1, v => by
+    classical
     obtain ⟨e0, c0, horth0, hspan0⟩ := exists_orth_span m (fun j => v j.castSucc)
     let normSq : Fin m → ℂ := fun k => ∑ d : I, star (e0 k d) * e0 k d
     let coeff : Fin m → ℂ := fun k =>
@@ -331,7 +343,8 @@ private theorem exists_orth_span {I : Type*} [Fintype I] [DecidableEq I] :
       have hre := congrArg Complex.re hk
       rw [Complex.zero_re, Complex.re_sum] at hre
       have hterm : ∀ x : I, (star (e0 k x) * e0 k x).re = ‖e0 k x‖ ^ 2 := fun x => by
-        rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+        rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.ofReal_re,
+          Complex.normSq_eq_norm_sq]
       simp_rw [hterm] at hre
       have h0 := (Finset.sum_eq_zero_iff_of_nonneg (fun x _ => sq_nonneg ‖e0 k x‖)).1 hre d
         (Finset.mem_univ d)
@@ -424,7 +437,8 @@ private theorem exists_orthonormal_decomp {a b D m : ℕ}
     · have hsq_ne : ((Real.sqrt (nR j) : ℝ) : ℂ) ≠ 0 := by
         exact_mod_cast (Real.sqrt_pos.2 (lt_of_le_of_ne (hnR_nonneg j) (Ne.symm h0))).ne'
       calc (((Real.sqrt (nR j) : ℝ) : ℂ) * A j f) * ((((Real.sqrt (nR j) : ℝ) : ℂ)⁻¹) * e j g)
-          = ((((Real.sqrt (nR j) : ℝ) : ℂ) * (((Real.sqrt (nR j) : ℝ) : ℂ)⁻¹)) * (A j f * e j g)) := by ring
+          = ((((Real.sqrt (nR j) : ℝ) : ℂ) * (((Real.sqrt (nR j) : ℝ) : ℂ)⁻¹)) * (A j f *
+            e j g)) := by ring
         _ = A j f * e j g := by rw [mul_inv_cancel₀ hsq_ne, one_mul]
   have he'_orth : ∀ j l, j ≠ l → ∑ g : Fin b → Fin D, star (e' j g) * e' l g = 0 := by
     intro j l hjl
@@ -434,7 +448,8 @@ private theorem exists_orthonormal_decomp {a b D m : ℕ}
       · simp [e', hl]
       · simp only [e', hj, hl, ↓reduceIte]
         have : ∑ g : Fin b → Fin D,
-              star ((((Real.sqrt (nR j) : ℝ) : ℂ)⁻¹) * e j g) * ((((Real.sqrt (nR l) : ℝ) : ℂ)⁻¹) * e l g) =
+              star ((((Real.sqrt (nR j) : ℝ) : ℂ)⁻¹) * e j g) *
+                ((((Real.sqrt (nR l) : ℝ) : ℂ)⁻¹) * e l g) =
             star (((Real.sqrt (nR j) : ℝ) : ℂ)⁻¹) * (((Real.sqrt (nR l) : ℝ) : ℂ)⁻¹) *
               ∑ g : Fin b → Fin D, star (e j g) * e l g := by
           rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun g _ => by rw [star_mul']; ring
@@ -449,7 +464,8 @@ private theorem exists_orthonormal_decomp {a b D m : ℕ}
       have hsqC : ((Real.sqrt (nR j) : ℝ) : ℂ) * ((Real.sqrt (nR j) : ℝ) : ℂ) = (nR j : ℂ) := by
         exact_mod_cast Real.mul_self_sqrt hpos.le
       have hpull : ∑ g : Fin b → Fin D,
-            star ((((Real.sqrt (nR j) : ℝ) : ℂ)⁻¹) * e j g) * ((((Real.sqrt (nR j) : ℝ) : ℂ)⁻¹) * e j g) =
+            star ((((Real.sqrt (nR j) : ℝ) : ℂ)⁻¹) * e j g) * ((((Real.sqrt (nR j) : ℝ) : ℂ)⁻¹) *
+              e j g) =
           ((((Real.sqrt (nR j) : ℝ) : ℂ) * ((Real.sqrt (nR j) : ℝ) : ℂ))⁻¹) *
             ∑ g : Fin b → Fin D, star (e j g) * e j g := by
         rw [Finset.mul_sum]
@@ -582,7 +598,8 @@ theorem ptQuad_rank_unitary_bound {a b D m : ℕ}
           simp only [I4, Fintype.sum_prod_type]
   have hptW_val : ptQuad W X = 2 * ptQuad P X -
       ∑ f : Fin a → Fin D, ∑ g : Fin b → Fin D, star (X f g) * X f g := by
-    have hWsub : ∀ F G, W F G = 2 * P F G - (1 : Matrix (Fin (a + b) → Fin D) (Fin (a + b) → Fin D) ℂ) F G :=
+    have hWsub : ∀ F G, W F G = 2 * P F G - (1 : Matrix (Fin (a + b) → Fin D) (Fin (a + b) →
+      Fin D) ℂ) F G :=
       fun F G => by simp [W]
     calc ptQuad W X
         = ∑ f1 : Fin a → Fin D, ∑ f2 : Fin a → Fin D, ∑ g1 : Fin b → Fin D, ∑ g2 : Fin b → Fin D,
@@ -598,7 +615,8 @@ theorem ptQuad_rank_unitary_bound {a b D m : ℕ}
       _ = 2 * ptQuad P X - ∑ f, ∑ g, star (X f g) * X f g := by rw [ptQuad_one]
   have hsum_le : ∑ j : Fin m, ∑ l : Fin m,
       star (z j l + W *ᵥ z l j) ⬝ᵥ (z j l + W *ᵥ z l j) ≤
-      2 * ((m : ℂ) * (∑ f : Fin a → Fin D, ∑ g : Fin b → Fin D, star (X f g) * X f g) + ptQuad W X) := by
+      2 * ((m : ℂ) * (∑ f : Fin a → Fin D, ∑ g : Fin b → Fin D, star (X f g) * X f g) +
+        ptQuad W X) := by
     simp_rw [hexpand, Finset.sum_add_distrib]
     have h1 : ∑ j : Fin m, ∑ l : Fin m, star (z j l) ⬝ᵥ z j l ≤
         (m : ℂ) * ∑ j : Fin m, ∑ f : Fin a → Fin D, star (a' j f) * a' j f := by
@@ -624,7 +642,8 @@ theorem ptQuad_rank_unitary_bound {a b D m : ℕ}
         (∑ j : Fin m, ∑ l : Fin m, star (z j l) ⬝ᵥ z j l) + ptQuad W X + ptQuad W X := by ring
     have hre2 : (ptQuad W X + ptQuad W X) +
         2 * ((m : ℂ) * ∑ j : Fin m, ∑ f : Fin a → Fin D, star (a' j f) * a' j f) =
-        2 * ((m : ℂ) * ∑ j : Fin m, ∑ f : Fin a → Fin D, star (a' j f) * a' j f + ptQuad W X) := by ring
+        2 * ((m : ℂ) * ∑ j : Fin m, ∑ f : Fin a → Fin D, star (a' j f) * a' j f + ptQuad W X) :=
+          by ring
     rwa [hre1, hre2] at hadd
   have h2le := hpos_sum.trans hsum_le
   rw [hptW_val] at h2le
@@ -635,9 +654,11 @@ theorem ptQuad_rank_unitary_bound {a b D m : ℕ}
   have hre := (Complex.nonneg_iff.1 h2le)
   rw [Complex.nonneg_iff]
   constructor
-  · have := hre.1; simp only [Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero] at this
+  · have := hre.1; simp only [Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul,
+      sub_zero] at this
     linarith
-  · have := hre.2; simp only [Complex.mul_im, Complex.re_ofNat, Complex.im_ofNat, zero_mul, add_zero] at this
+  · have := hre.2; simp only [Complex.mul_im, Complex.re_ofNat, Complex.im_ofNat, zero_mul,
+      add_zero] at this
     linarith
 
 /-- Marked partial-transpose quadratic form averaged over `σ ∈ S_s`:
@@ -650,7 +671,8 @@ at `P = 1` this is `markedNormSq`, and at `P = centralProj ν₀` this is `marke
     ptQuad P (fun fL gR => (centralProj (d := D) μ *ᵥ
       (fun fL' => contractK k hks hkq (permTensorMat (d := D) σ *ᵥ a) w fL' gR)) fL)
 
-private theorem contractK_tensorAction_blockLeftAlg_eq {s q D : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : k ≤ q)
+private theorem contractK_tensorAction_blockLeftAlg_eq {s q D : ℕ} (k : ℕ) (hks : k ≤
+    s) (hkq : k ≤ q)
     (z : MonoidAlgebra ℂ (Perm (Fin (s - k)))) (v : (Fin s → Fin D) → ℂ) (w : (Fin q → Fin D) → ℂ)
     (fL : Fin (s - k) → Fin D) (gR : Fin (q - k) → Fin D) :
     contractK k hks hkq (tensorAction (d := D) (blockLeftAlg (Nat.sub_le s k) z) *ᵥ v) w fL gR =
@@ -661,20 +683,24 @@ private theorem contractK_tensorAction_blockLeftAlg_eq {s q D : ℕ} (k : ℕ) (
     rw [map_add, map_add, Matrix.add_mulVec, map_add, Matrix.add_mulVec, Pi.add_apply, ← h₁, ← h₂]
     simp only [contractK, Pi.add_apply, add_mul, Finset.sum_add_distrib]
   | single τ r =>
-    rw [blockLeftAlg_single, tensorAction_single, tensorAction_single, Matrix.smul_mulVec, Matrix.smul_mulVec]
+    rw [blockLeftAlg_single, tensorAction_single, tensorAction_single, Matrix.smul_mulVec,
+      Matrix.smul_mulVec]
     simp only [Pi.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct, permTensorMat_apply,
       ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-    simp only [contractK, Pi.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct, permTensorMat_apply,
+    simp only [contractK, Pi.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct,
+      permTensorMat_apply,
       ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, Finset.mul_sum]
     refine Finset.sum_congr rfl fun c _ => ?_
     rw [mul_assoc]; congr 1; congr 1
-    have hcomp : joinTail hks fL c ∘ ⇑(blockPerm (Nat.sub_le s k) τ 1) = joinTail hks (fL ∘ ⇑τ) c := by
+    have hcomp : joinTail hks fL c ∘ ⇑(blockPerm (Nat.sub_le s k) τ 1) =
+      joinTail hks (fL ∘ ⇑τ) c := by
       funext i
       by_cases hi : i.1 < s - k
       · have hi1 : i = blockEquiv (Nat.sub_le s k) (Sum.inl ⟨i.1, hi⟩) := by ext; simp [blockEquiv]
         simp only [Function.comp_apply]
         conv_lhs => rw [hi1, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
-        have hi2 : blockEquiv (Nat.sub_le s k) (Sum.inl (τ ⟨i.1, hi⟩)) = ⟨(τ ⟨i.1, hi⟩).1, by omega⟩ := by
+        have hi2 : blockEquiv (Nat.sub_le s k) (Sum.inl (τ ⟨i.1, hi⟩)) = ⟨(τ ⟨i.1, hi⟩).1,
+          by omega⟩ := by
           ext; simp [blockEquiv]
         rw [Perm.sumCongr_apply, Sum.map_inl, hi2, joinTail_apply_lt hks fL c _ (τ ⟨i.1, hi⟩).2,
           joinTail_apply_lt hks (fL ∘ ⇑τ) c i hi]; rfl
@@ -695,7 +721,8 @@ theorem markedNormSq_eq_markedPtQuad_one {s q D : ℕ} (k : ℕ) (hks : k ≤ s)
     (fun fL' => contractK k hks hkq (permTensorMat (d := D) σ *ᵥ a) w fL' gR)) fL)).symm
   rw [← h1]
   refine Finset.sum_congr rfl fun fL _ => Finset.sum_congr rfl fun gR _ => ?_
-  rw [contractK_tensorAction_blockLeftAlg_eq k hks hkq (centralIdempotent μ) (permTensorMat (d := D) σ *ᵥ a) w fL gR]
+  rw [contractK_tensorAction_blockLeftAlg_eq k hks hkq (centralIdempotent μ) (permTensorMat (d :=
+    D) σ *ᵥ a) w fL gR]
   rfl
 
 /-- Linear pullback map `L_k` from `(ℂ^{n+2})^{⊗ (s(n+1) + (n+2))}` to bipartite tensors on
@@ -732,9 +759,11 @@ private theorem pullbackL_prodT_dualTN {s n : ℕ} (k : ℕ) (hks : k ≤ s) (hk
   rw [star_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun d _ => ?_
   have hprod : ∀ F : Fin (s * (n + 1)) → Fin (n + 2),
-      prodT (dualTN a) w (Fin.addCases F (joinHead hkq d gR)) = dualTN a F * w (joinHead hkq d gR) := by
+      prodT (dualTN a) w (Fin.addCases F (joinHead hkq d gR)) = dualTN a F *
+        w (joinHead hkq d gR) := by
     intro F
-    have h1 : Fin.addCases F (joinHead hkq d gR) ∘ Fin.castAdd (n + 2) = F := funext fun i => by simp
+    have h1 : Fin.addCases F (joinHead hkq d gR) ∘ Fin.castAdd (n + 2) = F :=
+      funext fun i => by simp
     have h2 : Fin.addCases F (joinHead hkq d gR) ∘ Fin.natAdd (s * (n + 1)) = joinHead hkq d gR :=
       funext fun j => by simp
     simp only [prodT, h1, h2]
@@ -747,7 +776,8 @@ private theorem pullbackL_prodT_dualTN {s n : ℕ} (k : ℕ) (hks : k ≤ s) (hk
 
 private theorem permTensorMat_blockPerm_blkPerm_prodT {s n : ℕ} (σ : Perm (Fin s))
     (a : (Fin s → Fin (n + 2)) → ℂ) (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) :
-    permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n + 2)) (blkPerm (n := n) σ) 1) *ᵥ
+    permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n + 2)) (blkPerm (n :=
+      n) σ) 1) *ᵥ
         prodT (dualTN a) w =
       prodT (dualTN (permTensorMat (d := n + 2) σ *ᵥ a)) w := by
   have hdual_perm : permTensorMat (d := n + 2) (blkPerm (n := n) σ) *ᵥ dualTN a =
@@ -773,7 +803,8 @@ private theorem permTensorMat_blockPerm_blkPerm_prodT {s n : ℕ} (σ : Perm (Fi
   have hL : (f ∘ ⇑(blockPerm (Nat.le_add_right (s * (n + 1)) (n + 2)) (blkPerm (n := n) σ) 1)) ∘
       Fin.castAdd (n + 2) = (f ∘ Fin.castAdd (n + 2)) ∘ ⇑(blkPerm (n := n) σ) := by
     funext i
-    have hi : Fin.castAdd (n + 2) i = blockEquiv (Nat.le_add_right (s * (n + 1)) (n + 2)) (Sum.inl i) := by
+    have hi : Fin.castAdd (n + 2) i = blockEquiv (Nat.le_add_right (s * (n + 1)) (n +
+      2)) (Sum.inl i) := by
       ext; simp [blockEquiv]
     simp only [Function.comp_apply]
     conv_lhs => rw [hi, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
@@ -794,6 +825,177 @@ private theorem permTensorMat_blockPerm_blkPerm_prodT {s n : ℕ} (σ : Perm (Fi
     Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte] at hval
   rw [hval]
 
+open scoped Classical in
+private theorem pullback_unitary_sum :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (k : ℕ),
+    ∀ (hks : k ≤ s),
+    ∀ (hkq : k ≤ n + 2),
+    ∀ (U : ↥(unitaryGroup (Fin (n + 2)) ℂ)),
+    ∀ (X : (Fin (s * (n + 1) + (n + 2)) → Fin (n + 2)) → ℂ),
+    ∀ (fL : Fin (s - k) → Fin (n + 2)),
+    ∀ (gR : Fin (n + 2 - k) → Fin (n + 2)),
+    let Um : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ := U
+    ∀ (_hU_orth : ∀ d' d'' : Fin k → Fin (n + 2),
+          ∑ d : Fin k → Fin (n + 2),
+            tensorMat (fun _ : Fin k => Um.map (starRingEnd ℂ)) d d' *
+              tensorMat (fun _ : Fin k => Um) d d'' =
+            if d' = d'' then 1 else 0),
+    ∀ (_hF_step : ∀ (d : Fin k → Fin (n + 2)) (F' : Fin (s * (n + 1)) → Fin (n + 2)),
+          ∑ F : Fin (s * (n + 1)) → Fin (n + 2),
+            star (PsiM (s := s) (n := n) F (joinTail hks fL d)) *
+              tensorMat (fun _ : Fin (s * (n + 1)) => Um) F F' =
+          (Um.det ^ s) * ∑ fL' : Fin (s - k) → Fin (n + 2), ∑ d' : Fin k → Fin (n + 2),
+            tensorMat (fun _ : Fin (s - k) => Um.map (starRingEnd ℂ)) fL fL' *
+              tensorMat (fun _ : Fin k => Um.map (starRingEnd ℂ)) d d' *
+              star (PsiM (s := s) (n := n) F' (joinTail hks fL' d'))),
+    ∑ d : Fin k → Fin (n + 2), ∑ F : Fin (s * (n + 1)) → Fin (n + 2),
+      star (PsiM (s := s) (n := n) F (joinTail hks fL d)) *
+        (∑ F' : Fin (s * (n + 1)) → Fin (n + 2), ∑ d'' : Fin k → Fin (n + 2),
+          ∑ gR' : Fin (n + 2 - k) → Fin (n + 2),
+            tensorMat (fun _ : Fin (s * (n + 1)) => Um) F F' *
+              tensorMat (fun _ : Fin k => Um) d d'' *
+              tensorMat (fun _ : Fin (n + 2 - k) => Um) gR gR' *
+              X (Fin.addCases F' (joinHead hkq d'' gR'))) =
+    (Um.det ^ s) * ∑ fL' : Fin (s - k) → Fin (n + 2), ∑ gR' : Fin (n + 2 - k) → Fin (n + 2),
+      tensorMat (fun _ : Fin (s - k) => Um.map (starRingEnd ℂ)) fL fL' *
+        tensorMat (fun _ : Fin (n + 2 - k) => Um) gR gR' *
+        (∑ d' : Fin k → Fin (n + 2), ∑ F' : Fin (s * (n + 1)) → Fin (n + 2),
+          star (PsiM (s := s) (n := n) F' (joinTail hks fL' d')) *
+            X (Fin.addCases F' (joinHead hkq d' gR'))) := by
+  classical
+  intro s n k hks hkq U X fL gR Um hU_orth hF_step
+  calc ∑ d, ∑ F, star (PsiM F (joinTail hks fL d)) *
+          (∑ F', ∑ d'', ∑ gR',
+            tensorMat (fun _ => Um) F F' * tensorMat (fun _ => Um) d d'' *
+              tensorMat (fun _ => Um) gR gR' * X (Fin.addCases F' (joinHead hkq d'' gR')))
+      = ∑ d, ∑ F', ∑ d'', ∑ gR',
+          (∑ F, star (PsiM F (joinTail hks fL d)) * tensorMat (fun _ => Um) F F') *
+            (tensorMat (fun _ => Um) d d'' * tensorMat (fun _ => Um) gR gR' *
+              X (Fin.addCases F' (joinHead hkq d'' gR'))) := by
+        refine Finset.sum_congr rfl fun d _ => ?_
+        simp_rw [Finset.mul_sum]
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun F' _ => ?_
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun d'' _ => ?_
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun gR' _ => ?_
+        rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl fun F _ => by ring
+    _ = ∑ d, ∑ F', ∑ d'', ∑ gR',
+          ((Um.det ^ s) * ∑ fL', ∑ d',
+            tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
+              tensorMat (fun _ => Um.map (starRingEnd ℂ)) d d' *
+              star (PsiM F' (joinTail hks fL' d'))) *
+            (tensorMat (fun _ => Um) d d'' * tensorMat (fun _ => Um) gR gR' *
+              X (Fin.addCases F' (joinHead hkq d'' gR'))) := by
+        simp_rw [hF_step]
+    _ = (Um.det ^ s) * ∑ fL', ∑ gR', ∑ d', ∑ d'', ∑ F',
+          (∑ d, tensorMat (fun _ => Um.map (starRingEnd ℂ)) d d' *
+            tensorMat (fun _ => Um) d d'') *
+            (tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
+              tensorMat (fun _ => Um) gR gR' *
+              (star (PsiM F' (joinTail hks fL' d')) * X (Fin.addCases F'
+                (joinHead hkq d'' gR')))) := by
+        -- Reindex via product types
+        let T := fun d F' d'' gR' fL' d' =>
+          tensorMat (fun _ : Fin k => Um.map (starRingEnd ℂ)) d d' *
+            tensorMat (fun _ : Fin k => Um) d d'' *
+            (tensorMat (fun _ : Fin (s - k) => Um.map (starRingEnd ℂ)) fL fL' *
+              tensorMat (fun _ : Fin (n + 2 - k) => Um) gR gR' *
+              (star (PsiM F' (joinTail hks fL' d')) * X (Fin.addCases F' (joinHead hkq d'' gR'))))
+        have hL : ∀ d F' d'' gR',
+            ((Um.det ^ s) * ∑ fL', ∑ d',
+              tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
+                tensorMat (fun _ => Um.map (starRingEnd ℂ)) d d' *
+                star (PsiM F' (joinTail hks fL' d'))) *
+              (tensorMat (fun _ => Um) d d'' * tensorMat (fun _ => Um) gR gR' *
+                X (Fin.addCases F' (joinHead hkq d'' gR'))) =
+            (Um.det ^ s) * ∑ fL', ∑ d', T d F' d'' gR' fL' d' := fun d F' d'' gR' => by
+          rw [mul_assoc]
+          congr 1
+          rw [Finset.sum_mul]
+          refine Finset.sum_congr rfl fun fL' _ => ?_
+          rw [Finset.sum_mul]
+          refine Finset.sum_congr rfl fun d' _ => by simp only [T]; ring
+        simp_rw [hL]
+        conv_lhs => simp only [← Finset.mul_sum]
+        congr 1
+        have hR : ∀ fL' gR' d' d'' F',
+            (∑ d, tensorMat (fun _ => Um.map (starRingEnd ℂ)) d d' *
+              tensorMat (fun _ => Um) d d'') *
+              (tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
+                tensorMat (fun _ => Um) gR gR' *
+                (star (PsiM F' (joinTail hks fL' d')) *
+                  X (Fin.addCases F' (joinHead hkq d'' gR')))) =
+            ∑ d, T d F' d'' gR' fL' d' := fun fL' gR' d' d'' F' => by
+          rw [Finset.sum_mul]
+        have hR_all :
+            ∑ fL', ∑ gR', ∑ d', ∑ d'', ∑ F',
+              (∑ d, tensorMat (fun _ => Um.map (starRingEnd ℂ)) d d' *
+                tensorMat (fun _ => Um) d d'') *
+                (tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
+                  tensorMat (fun _ => Um) gR gR' *
+                  (star (PsiM F' (joinTail hks fL' d')) *
+                    X (Fin.addCases F' (joinHead hkq d'' gR')))) =
+            ∑ fL', ∑ gR', ∑ d', ∑ d'', ∑ F', ∑ d, T d F' d'' gR' fL' d' :=
+          Finset.sum_congr rfl fun fL' _ => Finset.sum_congr rfl fun gR' _ =>
+            Finset.sum_congr rfl fun d' _ => Finset.sum_congr rfl fun d'' _ =>
+              Finset.sum_congr rfl fun F' _ => hR fL' gR' d' d'' F'
+        rw [hR_all]
+        let A := ((Fin k → Fin (n + 2)) × (Fin (s * (n + 1)) → Fin (n + 2))) ×
+                 ((Fin k → Fin (n + 2)) × (Fin (n + 2 - k) → Fin (n + 2)))
+        let B := (Fin (s - k) → Fin (n + 2)) × (Fin k → Fin (n + 2))
+        calc ∑ d, ∑ F', ∑ d'', ∑ gR', ∑ fL', ∑ d', T d F' d'' gR' fL' d'
+            = ∑ p : A, ∑ q : B, T p.1.1 p.1.2 p.2.1 p.2.2 q.1 q.2 := by
+              simp only [A, B, Fintype.sum_prod_type]
+          _ = ∑ q : B, ∑ p : A, T p.1.1 p.1.2 p.2.1 p.2.2 q.1 q.2 := Finset.sum_comm
+          _ = ∑ fL', ∑ d', ∑ d, ∑ F', ∑ d'', ∑ gR', T d F' d'' gR' fL' d' := by
+              simp only [A, B, Fintype.sum_prod_type]
+          _ = ∑ fL', ∑ gR', ∑ d', ∑ d'', ∑ F', ∑ d, T d F' d'' gR' fL' d' := by
+              refine Finset.sum_congr rfl fun fL' _ => ?_
+              let C1 := (Fin k → Fin (n + 2)) × (Fin (s * (n + 1)) → Fin (n + 2))
+              let C2 := (Fin k → Fin (n + 2)) × (Fin (n + 2 - k) → Fin (n + 2))
+              calc ∑ d', ∑ d, ∑ F', ∑ d'', ∑ gR', T d F' d'' gR' fL' d'
+                  = ∑ d', ∑ p : C1, ∑ q : C2, T p.1 p.2 q.1 q.2 fL' d' := by
+                    simp only [C1, C2, Fintype.sum_prod_type]
+                _ = ∑ d', ∑ q : C2, ∑ p : C1, T p.1 p.2 q.1 q.2 fL' d' := by
+                    refine Finset.sum_congr rfl fun d' _ => Finset.sum_comm
+                _ = ∑ d', ∑ d'', ∑ gR', ∑ d, ∑ F', T d F' d'' gR' fL' d' := by
+                    simp only [C1, C2, Fintype.sum_prod_type]
+                _ = ∑ gR', ∑ d', ∑ d'', ∑ F', ∑ d, T d F' d'' gR' fL' d' := by
+                    conv_lhs =>
+                      arg 2; ext d'; arg 2; ext d''; arg 2; ext gR'
+                      rw [Finset.sum_comm]
+                    conv_lhs => arg 2; ext d'; rw [Finset.sum_comm]
+                    rw [Finset.sum_comm]
+    _ = (Um.det ^ s) * ∑ fL', ∑ gR',
+          tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
+            tensorMat (fun _ => Um) gR gR' *
+            (∑ d', ∑ F', star (PsiM F' (joinTail hks fL' d')) *
+              X (Fin.addCases F' (joinHead hkq d' gR'))) := by
+        congr 1
+        refine Finset.sum_congr rfl fun fL' _ => Finset.sum_congr rfl fun gR' _ => ?_
+        simp_rw [hU_orth]
+        have hcollapse : ∀ d',
+            ∑ d'', ∑ F', (if d' = d'' then (1 : ℂ) else 0) *
+              (tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
+                tensorMat (fun _ => Um) gR gR' *
+                (star (PsiM F' (joinTail hks fL' d')) *
+                  X (Fin.addCases F' (joinHead hkq d'' gR')))) =
+            tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
+              tensorMat (fun _ => Um) gR gR' *
+              ∑ F', star (PsiM F' (joinTail hks fL' d')) *
+                X (Fin.addCases F' (joinHead hkq d' gR')) := by
+          intro d'
+          rw [Finset.sum_eq_single d']
+          · simp only [↓reduceIte, one_mul, Finset.mul_sum]
+          · intro d'' _ hne; simp [Ne.symm hne]
+          · simp
+        simp_rw [hcollapse, ← Finset.mul_sum]
+
 private theorem pullbackL_tensorMat_unitary {s n : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : k ≤ n + 2)
     (U : Matrix.unitaryGroup (Fin (n + 2)) ℂ)
     (X : (Fin (s * (n + 1) + (n + 2)) → Fin (n + 2)) → ℂ)
@@ -805,17 +1007,20 @@ private theorem pullbackL_tensorMat_unitary {s n : ℕ} (k : ℕ) (hks : k ≤ s
           tensorMat (fun _ : Fin (n + 2 - k) => Um) gR gR' *
           pullbackL k hks hkq X fL' gR' := by
   intro Um
-  -- Derive `PsiMᴴ * tensorMat U = (U.det ^ s) • (tensorMat Ū * PsiMᴴ)` from `tensorMat_mul_PsiM_of_unitary U⁻¹`
+  -- Apply `tensorMat_mul_PsiM_of_unitary` to the inverse and take adjoints.
   have hPsi_adj : (PsiM (s := s) (n := n))ᴴ * tensorMat (fun _ : Fin (s * (n + 1)) => Um) =
-      (Um.det ^ s) • (tensorMat (fun _ : Fin s => Um.map (starRingEnd ℂ)) * (PsiM (s := s) (n := n))ᴴ) := by
+      (Um.det ^ s) • (tensorMat (fun _ : Fin s => Um.map (starRingEnd ℂ)) * (PsiM (s := s) (n :=
+        n))ᴴ) := by
     have hinv := congrArg Matrix.conjTranspose (tensorMat_mul_PsiM_of_unitary (s := s) (n := n) U⁻¹)
-    have hUm_inv : ((U⁻¹ : Matrix.unitaryGroup (Fin (n + 2)) ℂ) : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ) = Umᴴ := by
+    have hUm_inv : ((U⁻¹ : Matrix.unitaryGroup (Fin (n + 2)) ℂ) : Matrix (Fin (n + 2)) (Fin (n +
+      2)) ℂ) = Umᴴ := by
       change star Um = Umᴴ; exact Matrix.star_eq_conjTranspose Um
     have hdet_inv : star (Umᴴ.det ^ s) = Um.det ^ s := by
       rw [star_pow, Matrix.det_conjTranspose, Complex.star_def, starRingEnd_self_apply]
     have hmap_h : (Umᴴ.map (starRingEnd ℂ))ᴴ = Um.map (starRingEnd ℂ) := by
       ext i j; simp [Matrix.conjTranspose_apply, Matrix.map_apply]
-    simp only [hUm_inv, Matrix.conjTranspose_mul, Matrix.conjTranspose_smul, ← tensorMat_conjTranspose,
+    simp only [hUm_inv, Matrix.conjTranspose_mul, Matrix.conjTranspose_smul,
+      ← tensorMat_conjTranspose,
       Matrix.conjTranspose_conjTranspose, hdet_inv, hmap_h] at hinv
     exact hinv
   have hU_orth : ∀ d' d'' : Fin k → Fin (n + 2),
@@ -837,7 +1042,8 @@ private theorem pullbackL_tensorMat_unitary {s n : ℕ} (k : ℕ) (hks : k ≤ s
     refine Finset.sum_congr rfl fun d _ => ?_
     simp only [Matrix.conjTranspose_apply, tensorMat, star_prod, Matrix.map_apply, Complex.star_def]
   have htm_joinTail : ∀ (a1 a2 : Fin (s - k) → Fin (n + 2)) (d1 d2 : Fin k → Fin (n + 2)),
-      tensorMat (fun _ : Fin s => Um.map (starRingEnd ℂ)) (joinTail hks a1 d1) (joinTail hks a2 d2) =
+      tensorMat (fun _ : Fin s => Um.map (starRingEnd ℂ)) (joinTail hks a1 d1)
+        (joinTail hks a2 d2) =
         tensorMat (fun _ : Fin (s - k) => Um.map (starRingEnd ℂ)) a1 a2 *
           tensorMat (fun _ : Fin k => Um.map (starRingEnd ℂ)) d1 d2 := by
     intro a1 a2 d1 d2
@@ -854,7 +1060,8 @@ private theorem pullbackL_tensorMat_unitary {s n : ℕ} (k : ℕ) (hks : k ≤ s
       simp [e, joinTail, joinFin]
   have htm_joinHead : ∀ (d1 d2 : Fin k → Fin (n + 2)) (b1 b2 : Fin (n + 2 - k) → Fin (n + 2)),
       tensorMat (fun _ : Fin (n + 2) => Um) (joinHead hkq d1 b1) (joinHead hkq d2 b2) =
-        tensorMat (fun _ : Fin k => Um) d1 d2 * tensorMat (fun _ : Fin (n + 2 - k) => Um) b1 b2 := by
+        tensorMat (fun _ : Fin k => Um) d1 d2 * tensorMat (fun _ : Fin (n +
+          2 - k) => Um) b1 b2 := by
     intro d1 d2 b1 b2
     unfold tensorMat
     rw [← Fintype.prod_equiv (blockEquiv hkq) (fun x => Um (joinHead hkq d1 b1 (blockEquiv hkq x))
@@ -866,8 +1073,10 @@ private theorem pullbackL_tensorMat_unitary {s n : ℕ} (k : ℕ) (hks : k ≤ s
   set c : ℂ := ((n + 1).factorial : ℂ) ^ s
   -- Expand `(tensorMat U *ᵥ X) (Fin.addCases F (joinHead d gR))`
   have hUX : ∀ (F : Fin (s * (n + 1)) → Fin (n + 2)) (d : Fin k → Fin (n + 2)),
-      (tensorMat (fun _ : Fin (s * (n + 1) + (n + 2)) => Um) *ᵥ X) (Fin.addCases F (joinHead hkq d gR)) =
-        ∑ F' : Fin (s * (n + 1)) → Fin (n + 2), ∑ d'' : Fin k → Fin (n + 2), ∑ gR' : Fin (n + 2 - k) → Fin (n + 2),
+      (tensorMat (fun _ : Fin (s * (n + 1) + (n + 2)) => Um) *ᵥ X) (Fin.addCases F
+        (joinHead hkq d gR)) =
+        ∑ F' : Fin (s * (n + 1)) → Fin (n + 2), ∑ d'' : Fin k → Fin (n + 2), ∑ gR' : Fin (n +
+          2 - k) → Fin (n + 2),
           tensorMat (fun _ : Fin (s * (n + 1)) => Um) F F' *
             tensorMat (fun _ : Fin k => Um) d d'' *
             tensorMat (fun _ : Fin (n + 2 - k) => Um) gR gR' *
@@ -914,134 +1123,220 @@ private theorem pullbackL_tensorMat_unitary {s n : ℕ} (k : ℕ) (hks : k ≤ s
           tensorMat (fun _ : Fin (n + 2 - k) => Um) gR gR' *
           (∑ d' : Fin k → Fin (n + 2), ∑ F' : Fin (s * (n + 1)) → Fin (n + 2),
             star (PsiM (s := s) (n := n) F' (joinTail hks fL' d')) *
-              X (Fin.addCases F' (joinHead hkq d' gR'))) := by
-    calc ∑ d, ∑ F, star (PsiM F (joinTail hks fL d)) *
-            (∑ F', ∑ d'', ∑ gR',
-              tensorMat (fun _ => Um) F F' * tensorMat (fun _ => Um) d d'' *
-                tensorMat (fun _ => Um) gR gR' * X (Fin.addCases F' (joinHead hkq d'' gR')))
-        = ∑ d, ∑ F', ∑ d'', ∑ gR',
-            (∑ F, star (PsiM F (joinTail hks fL d)) * tensorMat (fun _ => Um) F F') *
-              (tensorMat (fun _ => Um) d d'' * tensorMat (fun _ => Um) gR gR' *
-                X (Fin.addCases F' (joinHead hkq d'' gR'))) := by
-          refine Finset.sum_congr rfl fun d _ => ?_
-          simp_rw [Finset.mul_sum]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun F' _ => ?_
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun d'' _ => ?_
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun gR' _ => ?_
-          rw [Finset.sum_mul]
-          refine Finset.sum_congr rfl fun F _ => by ring
-      _ = ∑ d, ∑ F', ∑ d'', ∑ gR',
-            ((Um.det ^ s) * ∑ fL', ∑ d',
-              tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
-                tensorMat (fun _ => Um.map (starRingEnd ℂ)) d d' *
-                star (PsiM F' (joinTail hks fL' d'))) *
-              (tensorMat (fun _ => Um) d d'' * tensorMat (fun _ => Um) gR gR' *
-                X (Fin.addCases F' (joinHead hkq d'' gR'))) := by
-          simp_rw [hF_step]
-      _ = (Um.det ^ s) * ∑ fL', ∑ gR', ∑ d', ∑ d'', ∑ F',
-            (∑ d, tensorMat (fun _ => Um.map (starRingEnd ℂ)) d d' * tensorMat (fun _ => Um) d d'') *
-              (tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
-                tensorMat (fun _ => Um) gR gR' *
-                (star (PsiM F' (joinTail hks fL' d')) * X (Fin.addCases F' (joinHead hkq d'' gR')))) := by
-          -- Reindex via product types
-          let T := fun d F' d'' gR' fL' d' =>
-            tensorMat (fun _ : Fin k => Um.map (starRingEnd ℂ)) d d' *
-              tensorMat (fun _ : Fin k => Um) d d'' *
-              (tensorMat (fun _ : Fin (s - k) => Um.map (starRingEnd ℂ)) fL fL' *
-                tensorMat (fun _ : Fin (n + 2 - k) => Um) gR gR' *
-                (star (PsiM F' (joinTail hks fL' d')) * X (Fin.addCases F' (joinHead hkq d'' gR'))))
-          have hL : ∀ d F' d'' gR',
-              ((Um.det ^ s) * ∑ fL', ∑ d',
-                tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
-                  tensorMat (fun _ => Um.map (starRingEnd ℂ)) d d' *
-                  star (PsiM F' (joinTail hks fL' d'))) *
-                (tensorMat (fun _ => Um) d d'' * tensorMat (fun _ => Um) gR gR' *
-                  X (Fin.addCases F' (joinHead hkq d'' gR'))) =
-              (Um.det ^ s) * ∑ fL', ∑ d', T d F' d'' gR' fL' d' := fun d F' d'' gR' => by
-            rw [mul_assoc]
-            congr 1
-            rw [Finset.sum_mul]
-            refine Finset.sum_congr rfl fun fL' _ => ?_
-            rw [Finset.sum_mul]
-            refine Finset.sum_congr rfl fun d' _ => by simp only [T]; ring
-          simp_rw [hL]
-          conv_lhs => simp only [← Finset.mul_sum]
-          congr 1
-          have hR : ∀ fL' gR' d' d'' F',
-              (∑ d, tensorMat (fun _ => Um.map (starRingEnd ℂ)) d d' * tensorMat (fun _ => Um) d d'') *
-                (tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
-                  tensorMat (fun _ => Um) gR gR' *
-                  (star (PsiM F' (joinTail hks fL' d')) * X (Fin.addCases F' (joinHead hkq d'' gR')))) =
-              ∑ d, T d F' d'' gR' fL' d' := fun fL' gR' d' d'' F' => by
-            rw [Finset.sum_mul]
-          have hR_all :
-              ∑ fL', ∑ gR', ∑ d', ∑ d'', ∑ F',
-                (∑ d, tensorMat (fun _ => Um.map (starRingEnd ℂ)) d d' * tensorMat (fun _ => Um) d d'') *
-                  (tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
-                    tensorMat (fun _ => Um) gR gR' *
-                    (star (PsiM F' (joinTail hks fL' d')) * X (Fin.addCases F' (joinHead hkq d'' gR')))) =
-              ∑ fL', ∑ gR', ∑ d', ∑ d'', ∑ F', ∑ d, T d F' d'' gR' fL' d' :=
-            Finset.sum_congr rfl fun fL' _ => Finset.sum_congr rfl fun gR' _ =>
-              Finset.sum_congr rfl fun d' _ => Finset.sum_congr rfl fun d'' _ =>
-                Finset.sum_congr rfl fun F' _ => hR fL' gR' d' d'' F'
-          rw [hR_all]
-          let A := ((Fin k → Fin (n + 2)) × (Fin (s * (n + 1)) → Fin (n + 2))) ×
-                   ((Fin k → Fin (n + 2)) × (Fin (n + 2 - k) → Fin (n + 2)))
-          let B := (Fin (s - k) → Fin (n + 2)) × (Fin k → Fin (n + 2))
-          calc ∑ d, ∑ F', ∑ d'', ∑ gR', ∑ fL', ∑ d', T d F' d'' gR' fL' d'
-              = ∑ p : A, ∑ q : B, T p.1.1 p.1.2 p.2.1 p.2.2 q.1 q.2 := by
-                simp only [A, B, Fintype.sum_prod_type]
-            _ = ∑ q : B, ∑ p : A, T p.1.1 p.1.2 p.2.1 p.2.2 q.1 q.2 := Finset.sum_comm
-            _ = ∑ fL', ∑ d', ∑ d, ∑ F', ∑ d'', ∑ gR', T d F' d'' gR' fL' d' := by
-                simp only [A, B, Fintype.sum_prod_type]
-            _ = ∑ fL', ∑ gR', ∑ d', ∑ d'', ∑ F', ∑ d, T d F' d'' gR' fL' d' := by
-                refine Finset.sum_congr rfl fun fL' _ => ?_
-                let C1 := (Fin k → Fin (n + 2)) × (Fin (s * (n + 1)) → Fin (n + 2))
-                let C2 := (Fin k → Fin (n + 2)) × (Fin (n + 2 - k) → Fin (n + 2))
-                calc ∑ d', ∑ d, ∑ F', ∑ d'', ∑ gR', T d F' d'' gR' fL' d'
-                    = ∑ d', ∑ p : C1, ∑ q : C2, T p.1 p.2 q.1 q.2 fL' d' := by
-                      simp only [C1, C2, Fintype.sum_prod_type]
-                  _ = ∑ d', ∑ q : C2, ∑ p : C1, T p.1 p.2 q.1 q.2 fL' d' := by
-                      refine Finset.sum_congr rfl fun d' _ => Finset.sum_comm
-                  _ = ∑ d', ∑ d'', ∑ gR', ∑ d, ∑ F', T d F' d'' gR' fL' d' := by
-                      simp only [C1, C2, Fintype.sum_prod_type]
-                  _ = ∑ gR', ∑ d', ∑ d'', ∑ F', ∑ d, T d F' d'' gR' fL' d' := by
-                      conv_lhs =>
-                        arg 2; ext d'; arg 2; ext d''; arg 2; ext gR'
-                        rw [Finset.sum_comm]
-                      conv_lhs => arg 2; ext d'; rw [Finset.sum_comm]
-                      rw [Finset.sum_comm]
-      _ = (Um.det ^ s) * ∑ fL', ∑ gR',
-            tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
-              tensorMat (fun _ => Um) gR gR' *
-              (∑ d', ∑ F', star (PsiM F' (joinTail hks fL' d')) *
-                X (Fin.addCases F' (joinHead hkq d' gR'))) := by
-          congr 1
-          refine Finset.sum_congr rfl fun fL' _ => Finset.sum_congr rfl fun gR' _ => ?_
-          simp_rw [hU_orth]
-          have hcollapse : ∀ d',
-              ∑ d'', ∑ F', (if d' = d'' then (1 : ℂ) else 0) *
-                (tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
-                  tensorMat (fun _ => Um) gR gR' *
-                  (star (PsiM F' (joinTail hks fL' d')) * X (Fin.addCases F' (joinHead hkq d'' gR')))) =
-              tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
-                tensorMat (fun _ => Um) gR gR' *
-                ∑ F', star (PsiM F' (joinTail hks fL' d')) * X (Fin.addCases F' (joinHead hkq d' gR')) := by
-            intro d'
-            rw [Finset.sum_eq_single d']
-            · simp only [↓reduceIte, one_mul, Finset.mul_sum]
-            · intro d'' _ hne; simp [Ne.symm hne]
-            · simp
-          simp_rw [hcollapse, ← Finset.mul_sum]
+              X (Fin.addCases F' (joinHead hkq d' gR'))) :=
+    @pullback_unitary_sum s n k hks hkq U X fL gR hU_orth hF_step
   rw [hL1, ← mul_assoc, mul_comm c⁻¹, mul_assoc]
   congr 1
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun fL' _ => ?_
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun gR' _ => by ring
+
+open scoped Classical in
+private theorem marked_pullback_phi_eq :
+    ∀ {n : ℕ},
+    ∀ {s : ℕ},
+    ∀ (k : ℕ),
+    ∀ (hks : k ≤ s),
+    ∀ (hkq : k ≤ n + 2),
+    ∀ (μ : (s - k).Partition),
+    let N := s * (n + 1) + (n + 2)
+    let K : (Fin (s - k) → Fin (n + 2)) → (Fin (n + 2 - k) → Fin (n + 2)) → (Fin N → Fin (n +
+      2)) → ℂ :=
+        fun fL gR z =>
+          (((n + 1).factorial : ℂ) ^ s)⁻¹ *
+            ∑ fL' : Fin (s - k) → Fin (n + 2), centralProj (d := n + 2) μ fL fL' *
+              ∑ d : Fin k → Fin (n + 2),
+                if z ∘ Fin.natAdd (s * (n + 1)) = joinHead hkq d gR then
+                  star (PsiM (s := s) (n := n) (z ∘ Fin.castAdd (n + 2)) (joinTail hks fL' d))
+                else 0
+    ∀ (X : (Fin N → Fin (n + 2)) → ℂ) fL gR,
+    (centralProj (d := n + 2) μ *ᵥ (fun fL' => pullbackL k hks hkq X fL' gR)) fL =
+      ∑ z : Fin N → Fin (n + 2), K fL gR z * X z := by
+  classical
+  intro n s k hks hkq μ N K X fL gR
+  simp only [Matrix.mulVec, dotProduct, pullbackL, K]
+  rw [sum_fin_addCases]
+  have hR : ∑ F : Fin (s * (n + 1)) → Fin (n + 2), ∑ g : Fin (n + 2) → Fin (n + 2),
+        ((((n + 1).factorial : ℂ) ^ s)⁻¹ *
+          ∑ fL' : Fin (s - k) → Fin (n + 2), centralProj (d := n + 2) μ fL fL' *
+            ∑ d : Fin k → Fin (n + 2),
+              if (Fin.addCases F g ∘ Fin.natAdd (s * (n + 1))) = joinHead hkq d gR then
+                star (PsiM (Fin.addCases F g ∘ Fin.castAdd (n + 2)) (joinTail hks fL' d))
+              else 0) * X (Fin.addCases F g) =
+      ∑ fL' : Fin (s - k) → Fin (n + 2), centralProj (d := n + 2) μ fL fL' *
+        ((((n + 1).factorial : ℂ) ^ s)⁻¹ *
+          ∑ d : Fin k → Fin (n + 2), ∑ F : Fin (s * (n + 1)) → Fin (n + 2),
+            star (PsiM F (joinTail hks fL' d)) * X (Fin.addCases F (joinHead hkq d gR))) := by
+    have hcomp : ∀ (F : Fin (s * (n + 1)) → Fin (n + 2)) (g : Fin (n + 2) → Fin (n + 2)),
+        Fin.addCases F g ∘ Fin.castAdd (n + 2) = F ∧
+        Fin.addCases F g ∘ Fin.natAdd (s * (n + 1)) = g := fun F g =>
+      ⟨funext fun i => by simp, funext fun j => by simp⟩
+    have h1 : ∀ F : Fin (s * (n + 1)) → Fin (n + 2),
+        ∑ g : Fin (n + 2) → Fin (n + 2),
+          ((((n + 1).factorial : ℂ) ^ s)⁻¹ *
+            ∑ fL', centralProj (d := n + 2) μ fL fL' *
+              ∑ d, if g = joinHead hkq d gR then star (PsiM F (joinTail hks fL' d)) else 0) *
+            X (Fin.addCases F g) =
+        ∑ fL', ∑ d, centralProj (d := n + 2) μ fL fL' * ((((n + 1).factorial : ℂ) ^ s)⁻¹ *
+          (star (PsiM F (joinTail hks fL' d)) * X (Fin.addCases F (joinHead hkq d gR)))) := by
+      intro F
+      simp_rw [Finset.mul_sum, Finset.sum_mul]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun fL' _ => ?_
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun d _ => ?_
+      rw [Finset.sum_eq_single (joinHead hkq d gR)]
+      · simp only [↓reduceIte]; ring
+      · intro g _ hne; simp [hne]
+      · simp
+    have h2 : ∀ F g,
+        ((((n + 1).factorial : ℂ) ^ s)⁻¹ *
+          ∑ fL', centralProj (d := n + 2) μ fL fL' *
+            ∑ d, if (Fin.addCases F g ∘ Fin.natAdd (s * (n + 1))) = joinHead hkq d gR then
+              star (PsiM (Fin.addCases F g ∘ Fin.castAdd (n + 2)) (joinTail hks fL' d)) else 0) *
+          X (Fin.addCases F g) =
+        ((((n + 1).factorial : ℂ) ^ s)⁻¹ *
+          ∑ fL', centralProj (d := n + 2) μ fL fL' *
+            ∑ d, if g = joinHead hkq d gR then star (PsiM F (joinTail hks fL' d)) else 0) *
+          X (Fin.addCases F g) := fun F g => by rw [(hcomp F g).1, (hcomp F g).2]
+    simp_rw [h2, h1]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun fL' _ => ?_
+    rw [Finset.sum_comm]
+    simp_rw [← Finset.mul_sum]
+  exact hR.symm
+
+open scoped Classical in
+private theorem marked_operator_commutes_with_unitary :
+    ∀ {n : ℕ},
+    ∀ {s : ℕ},
+    ∀ (k : ℕ),
+    ∀ (hks : k ≤ s),
+    ∀ (hkq : k ≤ n + 2),
+    ∀ (μ : (s - k).Partition),
+    ∀ (P : Matrix (Fin (s - k + (n + 2 - k)) → Fin (n + 2)) (Fin (s - k + (n + 2 - k)) → Fin (n +
+      2)) ℂ),
+    ∀ (_hPcomm : ∀ (M : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ), (tensorMat fun _x ↦ M) * P = P *
+      tensorMat fun _x ↦ M),
+    let N := s * (n + 1) + (n + 2)
+    let K : (Fin (s - k) → Fin (n + 2)) → (Fin (n + 2 - k) → Fin (n + 2)) → (Fin N → Fin (n +
+      2)) → ℂ :=
+        fun fL gR z =>
+          (((n + 1).factorial : ℂ) ^ s)⁻¹ *
+            ∑ fL' : Fin (s - k) → Fin (n + 2), centralProj (d := n + 2) μ fL fL' *
+              ∑ d : Fin k → Fin (n + 2),
+                if z ∘ Fin.natAdd (s * (n + 1)) = joinHead hkq d gR then
+                  star (PsiM (s := s) (n := n) (z ∘ Fin.castAdd (n + 2)) (joinTail hks fL' d))
+                else 0
+    let Q0 : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ := Matrix.of fun z1 z2 =>
+        ∑ f1 : Fin (s - k) → Fin (n + 2), ∑ f2 : Fin (s - k) → Fin (n + 2),
+          ∑ g1 : Fin (n + 2 - k) → Fin (n + 2), ∑ g2 : Fin (n + 2 - k) → Fin (n + 2),
+            star (K f1 g2 z1) * K f2 g1 z2 * P (Fin.addCases f1 g1) (Fin.addCases f2 g2)
+    ∀ (_hQ0_quad : ∀ X : (Fin N → Fin (n + 2)) → ℂ,
+          star X ⬝ᵥ (Q0 *ᵥ X) =
+            ptQuad P (fun fL gR => (centralProj (d := n +
+              2) μ *ᵥ (fun fL' => pullbackL k hks hkq X fL' gR)) fL)),
+    ∀ U : Matrix.unitaryGroup (Fin (n + 2)) ℂ,
+    tensorMat (fun _ : Fin N => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) * Q0 =
+      Q0 * tensorMat (fun _ : Fin N => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) := by
+  classical
+  intro n s k hks hkq μ P hPcomm N K Q0 hQ0_quad U
+  set Um : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ := (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)
+  set TU := tensorMat (fun _ : Fin N => Um)
+  have hTU_unit : TUᴴ * TU = 1 := by
+    rw [← tensorMat_conjTranspose, tensorMat_mul]
+    have hUU : Umᴴ * Um = 1 := by have := U.2.1; rwa [Matrix.star_eq_conjTranspose] at this
+    have : (fun _ : Fin N => Umᴴ * Um) = fun _ => (1 : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ) := by
+      funext _; exact hUU
+    rw [this, tensorMat_one]
+  have hTU_quad : ∀ X : (Fin N → Fin (n + 2)) → ℂ,
+      star X ⬝ᵥ ((TUᴴ * Q0 * TU) *ᵥ X) = star X ⬝ᵥ (Q0 *ᵥ X) := by
+    intro X
+    have hL : star X ⬝ᵥ ((TUᴴ * Q0 * TU) *ᵥ X) = star (TU *ᵥ X) ⬝ᵥ (Q0 *ᵥ (TU *ᵥ X)) := by
+      symm
+      rw [Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul,
+        ← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec]
+    rw [hL, hQ0_quad (TU *ᵥ X), hQ0_quad X]
+    -- The central projector commutes with the tensor power of the conjugate unitary.
+    have hPhiU : ∀ fL gR,
+        (centralProj (d := n + 2) μ *ᵥ (fun fL' => pullbackL k hks hkq (TU *ᵥ X) fL' gR)) fL =
+        (Um.det ^ s) * ∑ fL' : Fin (s - k) → Fin (n + 2), ∑ gR' : Fin (n + 2 - k) → Fin (n + 2),
+          tensorMat (fun _ : Fin (s - k) => Um.map (starRingEnd ℂ)) fL fL' *
+            tensorMat (fun _ : Fin (n + 2 - k) => Um) gR gR' *
+            (centralProj (d := n + 2) μ *ᵥ (fun fL'' => pullbackL k hks hkq X fL'' gR')) fL' := by
+      intro fL gR
+      have hcomm_μ : centralProj (d := n + 2) μ *
+            tensorMat (fun _ : Fin (s - k) => Um.map (starRingEnd ℂ)) =
+          tensorMat (fun _ : Fin (s - k) => Um.map (starRingEnd ℂ)) *
+            centralProj (d := n + 2) μ :=
+        tensorAction_mul_tensorMat _ _
+      calc (centralProj (d := n + 2) μ *ᵥ (fun fL' => pullbackL k hks hkq (TU *ᵥ X) fL' gR)) fL
+          = ∑ fL1, centralProj (d := n + 2) μ fL fL1 *
+              ((Um.det ^ s) * ∑ fL2, ∑ gR',
+                tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL1 fL2 *
+                  tensorMat (fun _ => Um) gR gR' * pullbackL k hks hkq X fL2 gR') := by
+            simp only [Matrix.mulVec, dotProduct]
+            refine Finset.sum_congr rfl fun fL1 _ => ?_
+            rw [pullbackL_tensorMat_unitary k hks hkq U X fL1 gR]
+        _ = (Um.det ^ s) * ∑ fL2, ∑ gR',
+              (((centralProj (d := n + 2) μ *
+                tensorMat (fun _ : Fin (s - k) => Um.map (starRingEnd ℂ))) :
+                  Matrix (Fin (s - k) → Fin (n + 2)) (Fin (s - k) → Fin (n + 2)) ℂ) fL fL2) *
+                tensorMat (fun _ => Um) gR gR' *
+                pullbackL k hks hkq X fL2 gR' := by
+            simp only [Matrix.mul_apply, Finset.mul_sum, Finset.sum_mul]
+            rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl fun fL2 _ => ?_
+            rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl fun gR' _ => ?_
+            refine Finset.sum_congr rfl fun fL1 _ => by ring
+        _ = (Um.det ^ s) * ∑ fL', ∑ gR',
+              tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
+                tensorMat (fun _ => Um) gR gR' *
+                (centralProj (d := n + 2) μ *ᵥ (fun fL'' => pullbackL k hks hkq X fL'' gR'))
+                  fL' := by
+            rw [hcomm_μ]
+            congr 1
+            simp only [Matrix.mul_apply, Matrix.mulVec, dotProduct, Finset.mul_sum,
+              Finset.sum_mul]
+            rw [Finset.sum_comm]
+            conv_lhs => arg 2; ext gR'; rw [Finset.sum_comm]
+            rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl fun fL' _ => Finset.sum_congr rfl fun gR' _ =>
+              Finset.sum_congr rfl fun fL2 _ => by ring
+    have hdet_norm : star (Um.det ^ s) * (Um.det ^ s) = 1 := by
+      rw [star_pow, ← mul_pow]
+      have h1 : star Um.det * Um.det = 1 := by
+        rw [← Matrix.det_conjTranspose, ← Matrix.det_mul]
+        have hUU : Umᴴ * Um = 1 := by have := U.2.1; rwa [Matrix.star_eq_conjTranspose] at this
+        rw [hUU, Matrix.det_one]
+      rw [h1, one_pow]
+    have hpt_sc : ∀ (c0 : ℂ) (Y : (Fin (s - k) → Fin (n + 2)) → (Fin (n + 2 - k) → Fin (n +
+      2)) → ℂ),
+        ptQuad P (fun fL gR => c0 * Y fL gR) = (star c0 * c0) * ptQuad P Y := fun c0 Y => by
+      unfold ptQuad; simp_rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun f1 _ => Finset.sum_congr rfl fun f2 _ =>
+        Finset.sum_congr rfl fun g1 _ => Finset.sum_congr rfl fun g2 _ => by rw [star_mul']; ring
+    have hfn : (fun fL gR => (centralProj (d := n + 2) μ *ᵥ (fun fL' => pullbackL k hks hkq
+      (TU *ᵥ X) fL' gR)) fL) =
+        fun fL gR => (Um.det ^ s) * ∑ fL', ∑ gR',
+          tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' * tensorMat (fun _ => Um) gR gR' *
+            (centralProj (d := n + 2) μ *ᵥ (fun fL'' => pullbackL k hks hkq X fL'' gR')) fL' :=
+      funext fun fL => funext fun gR => hPhiU fL gR
+    rw [hfn, hpt_sc, hdet_norm, one_mul, ptQuad_unitary P U (hPcomm _)]
+  have hconj : TUᴴ * Q0 * TU = Q0 := matrix_eq_of_quad_eq _ _ hTU_quad
+  calc TU * Q0 = TU * (TUᴴ * Q0 * TU) := by rw [hconj]
+    _ = (TU * TUᴴ) * Q0 * TU := by simp only [Matrix.mul_assoc]
+    _ = Q0 * TU := by
+        have hUU : Um * Umᴴ = 1 := by have := U.2.2; rwa [Matrix.star_eq_conjTranspose] at this
+        have h1 : TU * TUᴴ = 1 := by
+          rw [← tensorMat_conjTranspose, tensorMat_mul]
+          have : (fun _ : Fin N => Um * Umᴴ) = fun _ => (1 : Matrix (Fin (n + 2)) (Fin (n +
+            2)) ℂ) := by
+            funext _; exact hUU
+          rw [this, tensorMat_one]
+        rw [h1, Matrix.one_mul]
 
 /-- **Multiplicity-one expansion for `markedPtQuad`**: for any real Hermitian `P` commuting with
 `tensorMat M` for all `M`, `markedPtQuad k μ P a w` expands as a fixed linear combination of
@@ -1063,9 +1358,11 @@ private theorem markedPtQuad_exists_coeff {n s : ℕ} (k : ℕ) (hks : k ≤ s) 
             cQ ν * eigenW (dualTN a) w μ' ν := by
   let N := s * (n + 1) + (n + 2)
   let ha := Nat.le_add_right (s * (n + 1)) (n + 2)
-  -- Linear map `Phi : (Fin N → Fin (n + 2)) → (Fin (s - k) → Fin (n + 2)) → (Fin (n + 2 - k) → Fin (n + 2)) → ℂ`
+  -- Linear map `Phi : (Fin N → Fin (n + 2)) → (Fin (s - k) → Fin (n + 2)) → (Fin (n + 2 - k)
+  -- → Fin (n + 2)) → ℂ`
   -- `Phi X fL gR = (centralProj μ *ᵥ (fun fL' => pullbackL k hks hkq X fL' gR)) fL`
-  let K : (Fin (s - k) → Fin (n + 2)) → (Fin (n + 2 - k) → Fin (n + 2)) → (Fin N → Fin (n + 2)) → ℂ :=
+  let K : (Fin (s - k) → Fin (n + 2)) → (Fin (n + 2 - k) → Fin (n + 2)) → (Fin N → Fin (n + 2)) →
+    ℂ :=
     fun fL gR z =>
       (((n + 1).factorial : ℂ) ^ s)⁻¹ *
         ∑ fL' : Fin (s - k) → Fin (n + 2), centralProj (d := n + 2) μ fL fL' *
@@ -1075,59 +1372,8 @@ private theorem markedPtQuad_exists_coeff {n s : ℕ} (k : ℕ) (hks : k ≤ s) 
             else 0
   have hPhi_eq : ∀ (X : (Fin N → Fin (n + 2)) → ℂ) fL gR,
       (centralProj (d := n + 2) μ *ᵥ (fun fL' => pullbackL k hks hkq X fL' gR)) fL =
-        ∑ z : Fin N → Fin (n + 2), K fL gR z * X z := by
-    intro X fL gR
-    simp only [Matrix.mulVec, dotProduct, pullbackL, K]
-    rw [sum_fin_addCases]
-    have hR : ∑ F : Fin (s * (n + 1)) → Fin (n + 2), ∑ g : Fin (n + 2) → Fin (n + 2),
-          ((((n + 1).factorial : ℂ) ^ s)⁻¹ *
-            ∑ fL' : Fin (s - k) → Fin (n + 2), centralProj (d := n + 2) μ fL fL' *
-              ∑ d : Fin k → Fin (n + 2),
-                if (Fin.addCases F g ∘ Fin.natAdd (s * (n + 1))) = joinHead hkq d gR then
-                  star (PsiM (Fin.addCases F g ∘ Fin.castAdd (n + 2)) (joinTail hks fL' d))
-                else 0) * X (Fin.addCases F g) =
-        ∑ fL' : Fin (s - k) → Fin (n + 2), centralProj (d := n + 2) μ fL fL' *
-          ((((n + 1).factorial : ℂ) ^ s)⁻¹ *
-            ∑ d : Fin k → Fin (n + 2), ∑ F : Fin (s * (n + 1)) → Fin (n + 2),
-              star (PsiM F (joinTail hks fL' d)) * X (Fin.addCases F (joinHead hkq d gR))) := by
-      have hcomp : ∀ (F : Fin (s * (n + 1)) → Fin (n + 2)) (g : Fin (n + 2) → Fin (n + 2)),
-          Fin.addCases F g ∘ Fin.castAdd (n + 2) = F ∧
-          Fin.addCases F g ∘ Fin.natAdd (s * (n + 1)) = g := fun F g =>
-        ⟨funext fun i => by simp, funext fun j => by simp⟩
-      have h1 : ∀ F : Fin (s * (n + 1)) → Fin (n + 2),
-          ∑ g : Fin (n + 2) → Fin (n + 2),
-            ((((n + 1).factorial : ℂ) ^ s)⁻¹ *
-              ∑ fL', centralProj (d := n + 2) μ fL fL' *
-                ∑ d, if g = joinHead hkq d gR then star (PsiM F (joinTail hks fL' d)) else 0) *
-              X (Fin.addCases F g) =
-          ∑ fL', ∑ d, centralProj (d := n + 2) μ fL fL' * ((((n + 1).factorial : ℂ) ^ s)⁻¹ *
-            (star (PsiM F (joinTail hks fL' d)) * X (Fin.addCases F (joinHead hkq d gR)))) := by
-        intro F
-        simp_rw [Finset.mul_sum, Finset.sum_mul]
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun fL' _ => ?_
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun d _ => ?_
-        rw [Finset.sum_eq_single (joinHead hkq d gR)]
-        · simp only [↓reduceIte]; ring
-        · intro g _ hne; simp [hne]
-        · simp
-      have h2 : ∀ F g,
-          ((((n + 1).factorial : ℂ) ^ s)⁻¹ *
-            ∑ fL', centralProj (d := n + 2) μ fL fL' *
-              ∑ d, if (Fin.addCases F g ∘ Fin.natAdd (s * (n + 1))) = joinHead hkq d gR then
-                star (PsiM (Fin.addCases F g ∘ Fin.castAdd (n + 2)) (joinTail hks fL' d)) else 0) *
-            X (Fin.addCases F g) =
-          ((((n + 1).factorial : ℂ) ^ s)⁻¹ *
-            ∑ fL', centralProj (d := n + 2) μ fL fL' *
-              ∑ d, if g = joinHead hkq d gR then star (PsiM F (joinTail hks fL' d)) else 0) *
-            X (Fin.addCases F g) := fun F g => by rw [(hcomp F g).1, (hcomp F g).2]
-      simp_rw [h2, h1]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun fL' _ => ?_
-      rw [Finset.sum_comm]
-      simp_rw [← Finset.mul_sum]
-    exact hR.symm
+        ∑ z : Fin N → Fin (n + 2), K fL gR z * X z :=
+    @marked_pullback_phi_eq n s k hks hkq μ
   -- Base matrix `Q0` whose quadratic form is `ptQuad P (Phi X)`
   let Q0 : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ := Matrix.of fun z1 z2 =>
     ∑ f1 : Fin (s - k) → Fin (n + 2), ∑ f2 : Fin (s - k) → Fin (n + 2),
@@ -1135,7 +1381,8 @@ private theorem markedPtQuad_exists_coeff {n s : ℕ} (k : ℕ) (hks : k ≤ s) 
         star (K f1 g2 z1) * K f2 g1 z2 * P (Fin.addCases f1 g1) (Fin.addCases f2 g2)
   have hQ0_quad : ∀ X : (Fin N → Fin (n + 2)) → ℂ,
       star X ⬝ᵥ (Q0 *ᵥ X) =
-        ptQuad P (fun fL gR => (centralProj (d := n + 2) μ *ᵥ (fun fL' => pullbackL k hks hkq X fL' gR)) fL) := by
+        ptQuad P (fun fL gR => (centralProj (d := n + 2) μ *ᵥ
+          (fun fL' => pullbackL k hks hkq X fL' gR)) fL) := by
     intro X
     unfold ptQuad
     simp_rw [hPhi_eq]
@@ -1171,98 +1418,8 @@ private theorem markedPtQuad_exists_coeff {n s : ℕ} (k : ℕ) (hks : k ≤ s) 
   -- `Q0` commutes with `tensorMat U` for all unitary `U ∈ U(n + 2)`
   have hQ0U : ∀ U : Matrix.unitaryGroup (Fin (n + 2)) ℂ,
       tensorMat (fun _ : Fin N => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) * Q0 =
-        Q0 * tensorMat (fun _ : Fin N => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) := by
-    intro U
-    set Um : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ := (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)
-    set TU := tensorMat (fun _ : Fin N => Um)
-    have hTU_unit : TUᴴ * TU = 1 := by
-      rw [← tensorMat_conjTranspose, tensorMat_mul]
-      have hUU : Umᴴ * Um = 1 := by have := U.2.1; rwa [Matrix.star_eq_conjTranspose] at this
-      have : (fun _ : Fin N => Umᴴ * Um) = fun _ => (1 : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ) := by
-        funext _; exact hUU
-      rw [this, tensorMat_one]
-    have hTU_quad : ∀ X : (Fin N → Fin (n + 2)) → ℂ,
-        star X ⬝ᵥ ((TUᴴ * Q0 * TU) *ᵥ X) = star X ⬝ᵥ (Q0 *ᵥ X) := by
-      intro X
-      have hL : star X ⬝ᵥ ((TUᴴ * Q0 * TU) *ᵥ X) = star (TU *ᵥ X) ⬝ᵥ (Q0 *ᵥ (TU *ᵥ X)) := by
-        symm
-        rw [Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul,
-          ← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec]
-      rw [hL, hQ0_quad (TU *ᵥ X), hQ0_quad X]
-      -- Use `pullbackL_tensorMat_unitary` + `centralProj μ` commuting with `tensorMat Ū` + `ptQuad_unitary`
-      have hPhiU : ∀ fL gR,
-          (centralProj (d := n + 2) μ *ᵥ (fun fL' => pullbackL k hks hkq (TU *ᵥ X) fL' gR)) fL =
-          (Um.det ^ s) * ∑ fL' : Fin (s - k) → Fin (n + 2), ∑ gR' : Fin (n + 2 - k) → Fin (n + 2),
-            tensorMat (fun _ : Fin (s - k) => Um.map (starRingEnd ℂ)) fL fL' *
-              tensorMat (fun _ : Fin (n + 2 - k) => Um) gR gR' *
-              (centralProj (d := n + 2) μ *ᵥ (fun fL'' => pullbackL k hks hkq X fL'' gR')) fL' := by
-        intro fL gR
-        have hcomm_μ : centralProj (d := n + 2) μ *
-              tensorMat (fun _ : Fin (s - k) => Um.map (starRingEnd ℂ)) =
-            tensorMat (fun _ : Fin (s - k) => Um.map (starRingEnd ℂ)) *
-              centralProj (d := n + 2) μ :=
-          tensorAction_mul_tensorMat _ _
-        calc (centralProj (d := n + 2) μ *ᵥ (fun fL' => pullbackL k hks hkq (TU *ᵥ X) fL' gR)) fL
-            = ∑ fL1, centralProj (d := n + 2) μ fL fL1 *
-                ((Um.det ^ s) * ∑ fL2, ∑ gR',
-                  tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL1 fL2 *
-                    tensorMat (fun _ => Um) gR gR' * pullbackL k hks hkq X fL2 gR') := by
-              simp only [Matrix.mulVec, dotProduct]
-              refine Finset.sum_congr rfl fun fL1 _ => ?_
-              rw [pullbackL_tensorMat_unitary k hks hkq U X fL1 gR]
-          _ = (Um.det ^ s) * ∑ fL2, ∑ gR',
-                (((centralProj (d := n + 2) μ *
-                  tensorMat (fun _ : Fin (s - k) => Um.map (starRingEnd ℂ))) :
-                    Matrix (Fin (s - k) → Fin (n + 2)) (Fin (s - k) → Fin (n + 2)) ℂ) fL fL2) *
-                  tensorMat (fun _ => Um) gR gR' *
-                  pullbackL k hks hkq X fL2 gR' := by
-              simp only [Matrix.mul_apply, Finset.mul_sum, Finset.sum_mul]
-              rw [Finset.sum_comm]
-              refine Finset.sum_congr rfl fun fL2 _ => ?_
-              rw [Finset.sum_comm]
-              refine Finset.sum_congr rfl fun gR' _ => ?_
-              refine Finset.sum_congr rfl fun fL1 _ => by ring
-          _ = (Um.det ^ s) * ∑ fL', ∑ gR',
-                tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' *
-                  tensorMat (fun _ => Um) gR gR' *
-                  (centralProj (d := n + 2) μ *ᵥ (fun fL'' => pullbackL k hks hkq X fL'' gR')) fL' := by
-              rw [hcomm_μ]
-              congr 1
-              simp only [Matrix.mul_apply, Matrix.mulVec, dotProduct, Finset.mul_sum, Finset.sum_mul]
-              rw [Finset.sum_comm]
-              conv_lhs => arg 2; ext gR'; rw [Finset.sum_comm]
-              rw [Finset.sum_comm]
-              refine Finset.sum_congr rfl fun fL' _ => Finset.sum_congr rfl fun gR' _ =>
-                Finset.sum_congr rfl fun fL2 _ => by ring
-      have hdet_norm : star (Um.det ^ s) * (Um.det ^ s) = 1 := by
-        rw [star_pow, ← mul_pow]
-        have h1 : star Um.det * Um.det = 1 := by
-          rw [← Matrix.det_conjTranspose, ← Matrix.det_mul]
-          have hUU : Umᴴ * Um = 1 := by have := U.2.1; rwa [Matrix.star_eq_conjTranspose] at this
-          rw [hUU, Matrix.det_one]
-        rw [h1, one_pow]
-      have hpt_sc : ∀ (c0 : ℂ) (Y : (Fin (s - k) → Fin (n + 2)) → (Fin (n + 2 - k) → Fin (n + 2)) → ℂ),
-          ptQuad P (fun fL gR => c0 * Y fL gR) = (star c0 * c0) * ptQuad P Y := fun c0 Y => by
-        unfold ptQuad; simp_rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl fun f1 _ => Finset.sum_congr rfl fun f2 _ =>
-          Finset.sum_congr rfl fun g1 _ => Finset.sum_congr rfl fun g2 _ => by rw [star_mul']; ring
-      have hfn : (fun fL gR => (centralProj (d := n + 2) μ *ᵥ (fun fL' => pullbackL k hks hkq (TU *ᵥ X) fL' gR)) fL) =
-          fun fL gR => (Um.det ^ s) * ∑ fL', ∑ gR',
-            tensorMat (fun _ => Um.map (starRingEnd ℂ)) fL fL' * tensorMat (fun _ => Um) gR gR' *
-              (centralProj (d := n + 2) μ *ᵥ (fun fL'' => pullbackL k hks hkq X fL'' gR')) fL' :=
-        funext fun fL => funext fun gR => hPhiU fL gR
-      rw [hfn, hpt_sc, hdet_norm, one_mul, ptQuad_unitary P U (hPcomm _)]
-    have hconj : TUᴴ * Q0 * TU = Q0 := matrix_eq_of_quad_eq _ _ hTU_quad
-    calc TU * Q0 = TU * (TUᴴ * Q0 * TU) := by rw [hconj]
-      _ = (TU * TUᴴ) * Q0 * TU := by simp only [Matrix.mul_assoc]
-      _ = Q0 * TU := by
-          have hUU : Um * Umᴴ = 1 := by have := U.2.2; rwa [Matrix.star_eq_conjTranspose] at this
-          have h1 : TU * TUᴴ = 1 := by
-            rw [← tensorMat_conjTranspose, tensorMat_mul]
-            have : (fun _ : Fin N => Um * Umᴴ) = fun _ => (1 : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ) := by
-              funext _; exact hUU
-            rw [this, tensorMat_one]
-          rw [h1, Matrix.one_mul]
+        Q0 * tensorMat (fun _ : Fin N => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) :=
+    @marked_operator_commutes_with_unitary n s k hks hkq μ P hPcomm hQ0_quad
   -- Average `Q0` over `σ ∈ S_s` via `blockPerm ha (blkPerm σ) 1`
   let Q : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ :=
     (s.factorial : ℂ)⁻¹ • ∑ σ : Perm (Fin s),
@@ -1275,23 +1432,30 @@ private theorem markedPtQuad_exists_coeff {n s : ℕ} (k : ℕ) (hks : k ≤ s) 
     simp only [Q, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sum, Matrix.sum_mul]
     congr 1; refine Finset.sum_congr rfl fun σ _ => ?_
     have hP : ∀ π : Perm (Fin N),
-        tensorMat (fun _ : Fin N => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) * permTensorMat (d := n + 2) π =
-          permTensorMat (d := n + 2) π * tensorMat (fun _ : Fin N => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) :=
+        tensorMat (fun _ : Fin N => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) *
+          permTensorMat (d := n + 2) π =
+          permTensorMat (d := n + 2) π * tensorMat (fun _ : Fin N => (U : Matrix (Fin (n +
+            2)) (Fin (n + 2)) ℂ)) :=
       fun π => by
-        have := (tensorAction_mul_tensorMat (MonoidAlgebra.single π (1 : ℂ)) (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)).symm
+        have := (tensorAction_mul_tensorMat (MonoidAlgebra.single π (1 : ℂ)) (U : Matrix (Fin
+          (n + 2)) (Fin (n + 2)) ℂ)).symm
         simpa [tensorAction_single] using this
     calc tensorMat (fun _ => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) *
-            (permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) * Q0 * permTensorMat (blockPerm ha (blkPerm σ) 1))
+            (permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) * Q0 *
+              permTensorMat (blockPerm ha (blkPerm σ) 1))
         = (tensorMat (fun _ => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) *
-            permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1)) * Q0 * permTensorMat (blockPerm ha (blkPerm σ) 1) := by
+            permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1)) * Q0 *
+              permTensorMat (blockPerm ha (blkPerm σ) 1) := by
           simp only [Matrix.mul_assoc]
       _ = permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) *
             (tensorMat (fun _ => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) * Q0) *
             permTensorMat (blockPerm ha (blkPerm σ) 1) := by rw [hP]; simp only [Matrix.mul_assoc]
       _ = permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) * Q0 *
             (tensorMat (fun _ => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) *
-              permTensorMat (blockPerm ha (blkPerm σ) 1)) := by rw [hQ0U U]; simp only [Matrix.mul_assoc]; rfl
-      _ = permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) * Q0 * permTensorMat (blockPerm ha (blkPerm σ) 1) *
+              permTensorMat (blockPerm ha (blkPerm σ) 1)) :=
+                by rw [hQ0U U]; simp only [Matrix.mul_assoc]; rfl
+      _ = permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) * Q0 *
+        permTensorMat (blockPerm ha (blkPerm σ) 1) *
             tensorMat (fun _ => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) := by
           rw [hP]; simp only [Matrix.mul_assoc]; rfl
   have hQblk : ∀ ρ : Perm (Fin s),
@@ -1309,21 +1473,27 @@ private theorem markedPtQuad_exists_coeff {n s : ℕ} (k : ℕ) (hks : k ≤ s) 
       change blkHom (σ * ρ⁻¹) * blkHom ρ = blkHom σ
       rw [← map_mul, inv_mul_cancel_right]
     calc permTensorMat (blockPerm ha (blkPerm ρ) 1) *
-            (permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) * Q0 * permTensorMat (blockPerm ha (blkPerm σ) 1))
-        = (permTensorMat (blockPerm ha (blkPerm ρ) 1) * permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1)) * Q0 *
+            (permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) * Q0 *
+              permTensorMat (blockPerm ha (blkPerm σ) 1))
+        = (permTensorMat (blockPerm ha (blkPerm ρ) 1) * permTensorMat (blockPerm ha
+          (blkPerm σ⁻¹) 1)) * Q0 *
             permTensorMat (blockPerm ha (blkPerm σ) 1) := by simp only [Matrix.mul_assoc]
       _ = permTensorMat (blockPerm ha (blkPerm (σ * ρ⁻¹)⁻¹) 1) * Q0 *
-            (permTensorMat (blockPerm ha (blkPerm (σ * ρ⁻¹)) 1) * permTensorMat (blockPerm ha (blkPerm ρ) 1)) := by
-          rw [← permTensorMat_mul, blockPerm_mul, mul_one, h1, ← permTensorMat_mul, blockPerm_mul, mul_one, h2]
+            (permTensorMat (blockPerm ha (blkPerm (σ * ρ⁻¹)) 1) *
+              permTensorMat (blockPerm ha (blkPerm ρ) 1)) := by
+          rw [← permTensorMat_mul, blockPerm_mul, mul_one, h1, ← permTensorMat_mul,
+            blockPerm_mul, mul_one, h2]
       _ = permTensorMat (blockPerm ha (blkPerm (σ * ρ⁻¹)⁻¹) 1) * Q0 *
-            permTensorMat (blockPerm ha (blkPerm (σ * ρ⁻¹)) 1) * permTensorMat (blockPerm ha (blkPerm ρ) 1) := by
+            permTensorMat (blockPerm ha (blkPerm (σ * ρ⁻¹)) 1) *
+              permTensorMat (blockPerm ha (blkPerm ρ) 1) := by
           simp only [Matrix.mul_assoc]
   obtain ⟨cQ, hcQ⟩ := dual_multiplicity_one_diag γ hγcol Q hQU hQblk
   refine ⟨cQ, fun a ha' w hw => ?_⟩
   rw [← hcQ a ha' w hw]
   set X := prodT (dualTN a) w
   have hQ_eval : star X ⬝ᵥ (Q *ᵥ X) = markedPtQuad k hks hkq μ P a w := by
-    simp only [Q, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, Matrix.sum_mulVec, dotProduct_sum,
+    simp only [Q, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, Matrix.sum_mulVec,
+      dotProduct_sum,
       markedPtQuad]
     congr 1; refine Finset.sum_congr rfl fun σ _ => ?_
     have hperm_h : (permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ) 1))ᴴ =
@@ -1351,7 +1521,8 @@ private theorem markedPtQuad_exists_coeff {n s : ℕ} (k : ℕ) (hks : k ≤ s) 
 
 end CoherentBranchingAndMarkedPullback
 
-/-! ### Section 3C Part 2.2: `liftCoh`, Master Trace Formula, `branchLift`, and Pointwise Formula (1) -/
+/-! ### Section 3C Part 2.2: `liftCoh`, Master Trace Formula, `branchLift`, and Pointwise
+Formula (1) -/
 
 section CoherentBranchingPart2
 
@@ -1394,7 +1565,8 @@ private theorem trace_permTensorMat_mul_of_central {t d : ℕ} (η : Nat.Partiti
       have huniv : (Finset.univ : Finset (Perm (Fin (t - t)))) = {1} := by
         ext τ; simp only [Finset.mem_univ, Finset.mem_singleton, true_iff]
         ext i; exact absurd i.2 (by omega)
-      have hf0 : ((t - t).factorial : ℂ) = 1 := by rw [Nat.sub_self, Nat.factorial_zero, Nat.cast_one]
+      have hf0 : ((t - t).factorial : ℂ) = 1 := by rw [Nat.sub_self, Nat.factorial_zero,
+        Nat.cast_one]
       rw [huniv, Finset.sum_singleton, hf0, inv_one, one_smul, blockPerm_one]; rfl
     have hbp_id : ∀ τ : Perm (Fin t), blockPerm (le_rfl : t ≤ t) τ 1 = τ := fun τ => by
       ext i
@@ -1455,22 +1627,27 @@ private theorem trace_permTensorMat_mul_of_central {t d : ℕ} (η : Nat.Partiti
     simp only [zavg, map_smul, map_sum, map_mul, tensorAction_single, one_smul, Matrix.smul_mul,
       Matrix.sum_mul, Matrix.trace_smul, Matrix.trace_sum]
     have ht : ∀ τ : Perm (Fin t),
-        Matrix.trace (permTensorMat (d := d) τ * (tensorAction (d := d) (centralIdempotent η) * permTensorMat (d := d) σ) *
+        Matrix.trace (permTensorMat (d := d) τ * (tensorAction (d := d) (centralIdempotent η) *
+          permTensorMat (d := d) σ) *
           permTensorMat (d := d) τ⁻¹ * A) = Matrix.trace (permTensorMat (d := d) σ * A) := by
       intro τ
-      change Matrix.trace (permTensorMat (d := d) τ * (centralProj (d := d) η * permTensorMat (d := d) σ) *
+      change Matrix.trace (permTensorMat (d := d) τ * (centralProj (d := d) η *
+        permTensorMat (d := d) σ) *
           permTensorMat (d := d) τ⁻¹ * A) = Matrix.trace (permTensorMat (d := d) σ * A)
       have hCσ : centralProj (d := d) η * permTensorMat (d := d) σ =
           permTensorMat (d := d) σ * centralProj (d := d) η := by
-        have := congrArg (tensorAction (d := d)) (centralIdempotent_mul_comm η (MonoidAlgebra.single σ (1 : ℂ)))
+        have := congrArg (tensorAction (d := d)) (centralIdempotent_mul_comm η
+          (MonoidAlgebra.single σ (1 : ℂ)))
         simpa [centralProj, map_mul, tensorAction_single] using this.symm
       rw [Matrix.mul_assoc (permTensorMat (d := d) τ * _), hAcomm τ⁻¹, ← Matrix.mul_assoc,
         Matrix.trace_mul_comm, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← permTensorMat_mul,
         inv_mul_cancel, permTensorMat_one, Matrix.one_mul, hCσ, Matrix.mul_assoc, hAη]
     simp_rw [ht]
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul,
-      smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero t)), one_mul]
-  rw [← htr_zavg, hzavg, map_smul, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul, ← centralProj, hAη]
+      smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero t)),
+        one_mul]
+  rw [← htr_zavg, hzavg, map_smul, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul,
+    ← centralProj, hAη]
 
 /-- Embed a `t`-tuple in `Fin d` into an `N`-tuple in `Fin (d + 1)` by placing `f` on the first `t`
 slots (via `blockEquiv ht`) and `Fin.last d` on the last `N - t` slots. -/
@@ -1533,7 +1710,8 @@ private theorem sum_embedLast_of_support {t N d : ℕ} (ht : t ≤ N)
   apply hsupp H
   intro hcond
   apply hH
-  refine Finset.mem_image.2 ⟨fun i => ⟨(H (blockEquiv ht (Sum.inl i))).1, hcond.1 i⟩, Finset.mem_univ _, ?_⟩
+  refine Finset.mem_image.2 ⟨fun i => ⟨(H (blockEquiv ht (Sum.inl i))).1, hcond.1 i⟩,
+    Finset.mem_univ _, ?_⟩
   funext x
   obtain ⟨u, rfl⟩ := (blockEquiv ht).surjective x
   cases u with
@@ -1557,7 +1735,8 @@ private theorem liftCoh_mul {t N d : ℕ} (ht : t ≤ N)
           (∀ j : Fin (N - t), embedLast ht h (blockEquiv ht (Sum.inr j)) = Fin.last d) :=
         ⟨fun i => by simp [embedLast, (h i).2], fun j => by simp [embedLast]⟩
       rw [dite_eq_left hF, dite_eq_left hH, dite_eq_left hH, dite_eq_left hG]
-      have hh : (fun i : Fin t => (⟨(embedLast ht h (blockEquiv ht (Sum.inl i))).1, hH.1 i⟩ : Fin d)) = h :=
+      have hh : (fun i : Fin t => (⟨(embedLast ht h (blockEquiv ht (Sum.inl i))).1,
+        hH.1 i⟩ : Fin d)) = h :=
         funext fun i => by simp [embedLast]
       rw [hh]
     · simp [liftCoh, hG]
@@ -1593,7 +1772,8 @@ private theorem trace_liftCoh {t N d : ℕ} (ht : t ≤ N)
   exact Finset.sum_congr rfl fun f _ => liftCoh_embedLast ht A f f
 
 private theorem exists_blockPerm_of_maps_inl {t N : ℕ} (ht : t ≤ N) (π : Perm (Fin N))
-    (hmaps : ∀ i : Fin t, ∃ i' : Fin t, π (blockEquiv ht (Sum.inl i)) = blockEquiv ht (Sum.inl i')) :
+    (hmaps : ∀ i : Fin t, ∃ i' : Fin t, π (blockEquiv ht (Sum.inl i)) =
+      blockEquiv ht (Sum.inl i')) :
     ∃ (σ : Perm (Fin t)) (τ : Perm (Fin (N - t))), π = blockPerm ht σ τ := by
   classical
   let fL : Fin t → Fin t := fun i => (hmaps i).choose
@@ -1654,7 +1834,8 @@ private theorem liftCoh_one_mul_permTensorMat_mul_liftCoh_one {t N d : ℕ} (ht 
           (∀ j : Fin (N - t), H (blockEquiv ht (Sum.inr j)) = Fin.last d)
       · rw [Matrix.mul_apply, sum_embedLast_of_support ht _ (fun K hK => by simp [liftCoh, hK])]
         have h1 : ∀ k : Fin t → Fin d,
-            liftCoh ht (1 : Matrix _ _ ℂ) F (embedLast ht k) * permTensorMat (d := d + 1) π (embedLast ht k) H = 0 := by
+            liftCoh ht (1 : Matrix _ _ ℂ) F (embedLast ht k) * permTensorMat (d := d +
+              1) π (embedLast ht k) H = 0 := by
           intro k
           by_cases hH' : H = embedLast ht k ∘ ⇑π
           · exfalso
@@ -1720,7 +1901,8 @@ private theorem liftCoh_one_mul_blockPerm_mul_liftCoh_one {t N d : ℕ} (ht : t 
 
 /-- **Master Trace Formula**: for `A` on `(ℂ^d)^{⊗ t}` commuting with `S_t` and supported on
 `centralProj η`, and any `z ∈ ℂ[S_N]`,
-`Tr(tensorAction z * liftCoh ht A)` evaluates via Wedderburn on `blockLeftAlg ht e_η * symIdemTail ht * z`. -/
+`Tr(tensorAction z * liftCoh ht A)` evaluates via Wedderburn on `blockLeftAlg ht e_η *
+symIdemTail ht * z`. -/
 private theorem trace_tensorAction_mul_liftCoh {t N d : ℕ} (ht : t ≤ N) (η : Nat.Partition t)
     (A : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ)
     (hAcomm : ∀ σ : Perm (Fin t), permTensorMat (d := d) σ * A = A * permTensorMat (d := d) σ)
@@ -1734,7 +1916,8 @@ private theorem trace_tensorAction_mul_liftCoh {t N d : ℕ} (ht : t ≤ N) (η 
           (spechtAct ν (blockLeftAlg ht (centralIdempotent η) * symIdemTail ht * z)) := by
   have hwrap : ∀ π : Perm (Fin N),
       Matrix.trace (permTensorMat (d := d + 1) π * liftCoh ht A) =
-        Matrix.trace ((liftCoh (d := d) ht 1 * permTensorMat (d := d + 1) π * liftCoh (d := d) ht 1) *
+        Matrix.trace ((liftCoh (d := d) ht 1 * permTensorMat (d := d + 1) π * liftCoh (d :=
+          d) ht 1) *
           liftCoh ht A) := fun π => by
     have hA1 : liftCoh ht A = liftCoh (d := d) ht 1 * liftCoh ht A * liftCoh (d := d) ht 1 := by
       rw [liftCoh_mul, liftCoh_mul, Matrix.one_mul, Matrix.mul_one]
@@ -1749,13 +1932,15 @@ private theorem trace_tensorAction_mul_liftCoh {t N d : ℕ} (ht : t ≤ N) (η 
   have hzero : ∀ π : Perm (Fin N),
       (∀ σ τ, π ≠ blockPerm ht σ τ) →
       Matrix.trace (permTensorMat (d := d + 1) π * liftCoh ht A) = 0 := fun π h => by
-    rw [hwrap, liftCoh_one_mul_permTensorMat_mul_liftCoh_one ht π h, Matrix.zero_mul, Matrix.trace_zero]
+    rw [hwrap, liftCoh_one_mul_permTensorMat_mul_liftCoh_one ht π h, Matrix.zero_mul,
+      Matrix.trace_zero]
   have hLHS : Matrix.trace (tensorAction (d := d + 1) z * liftCoh ht A) =
       (Matrix.trace A / spechtChar η 1) *
         ∑ σ : Perm (Fin t), ∑ τ : Perm (Fin (N - t)),
           z.coeff (blockPerm ht σ τ) * spechtChar η σ := by
     have hlin : Matrix.trace (tensorAction (d := d + 1) z * liftCoh ht A) =
-        ∑ π : Perm (Fin N), z.coeff π * Matrix.trace (permTensorMat (d := d + 1) π * liftCoh ht A) := by
+        ∑ π : Perm (Fin N), z.coeff π * Matrix.trace (permTensorMat (d := d + 1) π *
+          liftCoh ht A) := by
       induction z using MonoidAlgebra.induction_linear with
       | zero => simp
       | add x y hx hy =>
@@ -1769,11 +1954,13 @@ private theorem trace_tensorAction_mul_liftCoh {t N d : ℕ} (ht : t ≤ N) (η 
         · intro ρ _ hne; simp [MonoidAlgebra.coeff_single, hne]
         · simp
     rw [hlin]
-    have hbij : ∑ π : Perm (Fin N), z.coeff π * Matrix.trace (permTensorMat (d := d + 1) π * liftCoh ht A) =
+    have hbij : ∑ π : Perm (Fin N), z.coeff π * Matrix.trace (permTensorMat (d := d + 1) π *
+      liftCoh ht A) =
         ∑ σ : Perm (Fin t), ∑ τ : Perm (Fin (N - t)),
           z.coeff (blockPerm ht σ τ) * ((spechtChar η σ / spechtChar η 1) * Matrix.trace A) := by
       have hinj := blockPerm_pair_injective ht
-      have hsub : ∑ π : Perm (Fin N), z.coeff π * Matrix.trace (permTensorMat (d := d + 1) π * liftCoh ht A) =
+      have hsub : ∑ π : Perm (Fin N), z.coeff π * Matrix.trace (permTensorMat (d := d + 1) π *
+        liftCoh ht A) =
           ∑ π ∈ (Finset.univ : Finset (Perm (Fin t) × Perm (Fin (N - t)))).image
               (fun p => blockPerm ht p.1 p.2),
             z.coeff π * Matrix.trace (permTensorMat (d := d + 1) π * liftCoh ht A) := by
@@ -1789,7 +1976,8 @@ private theorem trace_tensorAction_mul_liftCoh {t N d : ℕ} (ht : t ≤ N) (η 
     refine Finset.sum_congr rfl fun σ _ => ?_
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun τ _ => by ring
-  -- Now relate `∑ σ, ∑ τ, z.coeff (blockPerm ht σ τ) * χ^η(σ)` to `(blockLeftAlg ht e_η * symIdemTail ht * z).coeff 1`
+  -- Now relate `∑ σ, ∑ τ, z.coeff (blockPerm ht σ τ) * χ^η(σ)` to `(blockLeftAlg ht e_η *
+  -- symIdemTail ht * z).coeff 1`
   have hRHS_coeff : (blockLeftAlg ht (centralIdempotent η) * symIdemTail ht * z).coeff 1 =
       (spechtChar η 1 / ((t.factorial * (N - t).factorial : ℕ) : ℂ)) *
         ∑ σ : Perm (Fin t), ∑ τ : Perm (Fin (N - t)),
@@ -1824,7 +2012,8 @@ private theorem trace_tensorAction_mul_liftCoh {t N d : ℕ} (ht : t ≤ N) (η 
     congr 1
     rw [Finset.sum_mul, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
     have hinv_sum : ∑ σ : Perm (Fin t),
-          ((∑ τ : Perm (Fin (N - t)), spechtChar η σ • MonoidAlgebra.single (blockPerm ht σ τ) (1 : ℂ)) * z).coeff 1 =
+          ((∑ τ : Perm (Fin (N - t)), spechtChar η σ • MonoidAlgebra.single (blockPerm ht σ τ)
+            (1 : ℂ)) * z).coeff 1 =
         ∑ σ : Perm (Fin t), ∑ τ : Perm (Fin (N - t)),
           spechtChar η σ * z.coeff (blockPerm ht σ⁻¹ τ⁻¹) := by
       refine Finset.sum_congr rfl fun σ _ => ?_
@@ -1845,7 +2034,8 @@ private theorem trace_tensorAction_mul_liftCoh {t N d : ℕ} (ht : t ≤ N) (η 
     refine Fintype.sum_equiv (Equiv.inv _) _ _ fun τ => ?_
     simp [spechtChar_inv, mul_comm]
   rw [hLHS]
-  have hwedd := coeff_one_eq_sum_trace_spechtAct (blockLeftAlg ht (centralIdempotent η) * symIdemTail ht * z)
+  have hwedd := coeff_one_eq_sum_trace_spechtAct (blockLeftAlg ht (centralIdempotent η) *
+    symIdemTail ht * z)
   rw [hRHS_coeff] at hwedd
   have hfac_ne : ((t.factorial * (N - t).factorial : ℕ) : ℂ) ≠ 0 :=
     Nat.cast_ne_zero.2 (Nat.mul_pos (Nat.factorial_pos _) (Nat.factorial_pos _)).ne'
@@ -1861,7 +2051,8 @@ private theorem trace_tensorAction_mul_liftCoh {t N d : ℕ} (ht : t ≤ N) (η 
     calc ∑ σ, ∑ τ, z.coeff (blockPerm ht σ τ) * spechtChar η σ
         = (((t.factorial * (N - t).factorial : ℕ) : ℂ) / spechtChar η 1) *
             ((spechtChar η 1 / ((t.factorial * (N - t).factorial : ℕ) : ℂ)) *
-              ∑ σ, ∑ τ, z.coeff (blockPerm ht σ τ) * spechtChar η σ) := by field_simp [hfac_ne, hfη_ne]
+              ∑ σ, ∑ τ, z.coeff (blockPerm ht σ τ) * spechtChar η σ) := by field_simp [hfac_ne,
+                hfη_ne]
       _ = (((t.factorial * (N - t).factorial : ℕ) : ℂ) / spechtChar η 1) *
             ((N.factorial : ℂ)⁻¹ * ∑ ν, spechtChar ν 1 *
               LinearMap.trace ℂ (spechtSpace ν)
@@ -1943,7 +2134,8 @@ private theorem permTensorMat_blockPerm_mul_liftCoh {t N d : ℕ} (ht : t ≤ N)
     · simp only [liftCoh, Matrix.of_apply]
       rw [dite_eq_left hF', dite_eq_left hG, dite_eq_left hF, dite_eq_left hG]
       rw [Matrix.mul_apply]
-      simp only [permTensorMat_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+      simp only [permTensorMat_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
+        Finset.mem_univ, ↓reduceIte]
       congr 1; funext i; ext; simp [blockPerm]
     · simp [liftCoh, hG]
   · have hF' : ¬ ((∀ i : Fin t, ((F ∘ ⇑(blockPerm ht σ τ)) (blockEquiv ht (Sum.inl i))).1 < d) ∧
@@ -1957,9 +2149,11 @@ private theorem liftCoh_mul_permTensorMat_blockPerm {t N d : ℕ} (ht : t ≤ N)
     (A : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ) :
     liftCoh ht A * permTensorMat (d := d + 1) (blockPerm ht σ τ) =
       liftCoh ht (A * permTensorMat (d := d) σ) := by
-  have h1 : permTensorMat (d := d + 1) (blockPerm ht σ τ) * liftCoh ht (permTensorMat (d := d) σ⁻¹ * A) =
+  have h1 : permTensorMat (d := d + 1) (blockPerm ht σ τ) * liftCoh ht (permTensorMat (d :=
+    d) σ⁻¹ * A) =
       liftCoh ht A := by
-    rw [permTensorMat_blockPerm_mul_liftCoh, ← Matrix.mul_assoc, ← permTensorMat_mul, mul_inv_cancel,
+    rw [permTensorMat_blockPerm_mul_liftCoh, ← Matrix.mul_assoc, ← permTensorMat_mul,
+      mul_inv_cancel,
       permTensorMat_one, Matrix.one_mul]
   have hinv : (blockPerm ht σ⁻¹ τ⁻¹)⁻¹ = blockPerm ht σ τ := by
     rw [← blockHom_apply ht (σ⁻¹, τ⁻¹), ← blockHom_apply ht (σ, τ), ← map_inv]; simp
@@ -1980,7 +2174,8 @@ private theorem branchLift_mul_liftCoh {t N d : ℕ} (ht : t ≤ N)
   unfold branchLift
   rw [Matrix.smul_mul, Matrix.sum_mul]
   have hterm : ∀ π : Perm (Fin N),
-      (permTensorMat (d := d + 1) π * liftCoh ht A * permTensorMat (d := d + 1) π⁻¹) * liftCoh ht B =
+      (permTensorMat (d := d + 1) π * liftCoh ht A * permTensorMat (d := d + 1) π⁻¹) *
+        liftCoh ht B =
         if ∃ (σ : Perm (Fin t)) (τ : Perm (Fin (N - t))), π = blockPerm ht σ τ then
           liftCoh ht (A * B)
         else 0 := by
@@ -1989,8 +2184,10 @@ private theorem branchLift_mul_liftCoh {t N d : ℕ} (ht : t ≤ N)
     · obtain ⟨σ, τ, rfl⟩ := h
       have hinv : (blockPerm ht σ τ)⁻¹ = blockPerm ht σ⁻¹ τ⁻¹ := by
         rw [← blockHom_apply ht (σ, τ), ← blockHom_apply ht (σ⁻¹, τ⁻¹), ← map_inv]; rfl
-      rw [hinv, permTensorMat_blockPerm_mul_liftCoh, liftCoh_mul_permTensorMat_blockPerm, liftCoh_mul,
-        hAcomm σ, Matrix.mul_assoc A, ← permTensorMat_mul, mul_inv_cancel, permTensorMat_one, Matrix.mul_one]
+      rw [hinv, permTensorMat_blockPerm_mul_liftCoh, liftCoh_mul_permTensorMat_blockPerm,
+        liftCoh_mul,
+        hAcomm σ, Matrix.mul_assoc A, ← permTensorMat_mul, mul_inv_cancel, permTensorMat_one,
+          Matrix.mul_one]
     · push Not at h
       have hnot_inv : ∀ σ τ, π⁻¹ ≠ blockPerm ht σ τ := by
         intro σ τ heq
@@ -1998,11 +2195,15 @@ private theorem branchLift_mul_liftCoh {t N d : ℕ} (ht : t ≤ N)
         have h1 := congrArg Inv.inv heq
         rw [inv_inv, ← blockHom_apply ht (σ, τ), ← map_inv] at h1
         exact h1
-      have hA1 : liftCoh ht A = liftCoh ht A * liftCoh (d := d) ht 1 := by rw [liftCoh_mul, Matrix.mul_one]
-      have hB1 : liftCoh ht B = liftCoh (d := d) ht 1 * liftCoh ht B := by rw [liftCoh_mul, Matrix.one_mul]
-      calc (permTensorMat (d := d + 1) π * liftCoh ht A * permTensorMat (d := d + 1) π⁻¹) * liftCoh ht B
+      have hA1 : liftCoh ht A = liftCoh ht A * liftCoh (d := d) ht 1 := by rw [liftCoh_mul,
+        Matrix.mul_one]
+      have hB1 : liftCoh ht B = liftCoh (d := d) ht 1 * liftCoh ht B := by rw [liftCoh_mul,
+        Matrix.one_mul]
+      calc (permTensorMat (d := d + 1) π * liftCoh ht A * permTensorMat (d := d + 1) π⁻¹) *
+        liftCoh ht B
           = permTensorMat π * liftCoh ht A *
-              (liftCoh (d := d) ht 1 * permTensorMat π⁻¹ * liftCoh (d := d) ht 1) * liftCoh ht B := by
+              (liftCoh (d := d) ht 1 * permTensorMat π⁻¹ * liftCoh (d := d) ht 1) *
+                liftCoh ht B := by
             conv_lhs => rw [hA1, hB1]
             simp only [Matrix.mul_assoc]
         _ = 0 := by
@@ -2022,7 +2223,8 @@ private theorem branchLift_mul_liftCoh {t N d : ℕ} (ht : t ≤ N)
       Fintype.card_perm, Fintype.card_perm, Fintype.card_fin, Fintype.card_fin]
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, hcard,
     ← Nat.cast_smul_eq_nsmul ℂ, smul_smul,
-    inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.mul_pos (Nat.factorial_pos _) (Nat.factorial_pos _)).ne'),
+    inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.mul_pos (Nat.factorial_pos _)
+      (Nat.factorial_pos _)).ne'),
     one_smul]
 
 private theorem branchLift_mul {t N d : ℕ} (ht : t ≤ N)
@@ -2034,10 +2236,13 @@ private theorem branchLift_mul {t N d : ℕ} (ht : t ≤ N)
   unfold branchLift
   congr 1
   refine Finset.sum_congr rfl fun π _ => ?_
-  calc branchLift ht A * (permTensorMat (d := d + 1) π * liftCoh ht B * permTensorMat (d := d + 1) π⁻¹)
-      = (branchLift ht A * permTensorMat (d := d + 1) π) * liftCoh ht B * permTensorMat (d := d + 1) π⁻¹ := by
+  calc branchLift ht A * (permTensorMat (d := d + 1) π * liftCoh ht B * permTensorMat (d := d +
+    1) π⁻¹)
+      = (branchLift ht A * permTensorMat (d := d + 1) π) * liftCoh ht B * permTensorMat (d := d +
+        1) π⁻¹ := by
         simp only [Matrix.mul_assoc]
-    _ = permTensorMat (d := d + 1) π * (branchLift ht A * liftCoh ht B) * permTensorMat (d := d + 1) π⁻¹ := by
+    _ = permTensorMat (d := d + 1) π * (branchLift ht A * liftCoh ht B) * permTensorMat (d := d +
+      1) π⁻¹ := by
         rw [← branchLift_comm_permTensorMat]; simp only [Matrix.mul_assoc]
     _ = permTensorMat (d := d + 1) π * liftCoh ht (A * B) * permTensorMat (d := d + 1) π⁻¹ := by
         rw [branchLift_mul_liftCoh ht A B hAcomm]
@@ -2071,15 +2276,18 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
              (∀ j : Fin (N - t), F (π (blockEquiv ht (Sum.inr j))) = Fin.last d) ∧
              fillContent F = Fin.snoc m (N - t) then 1 else 0 := by
       intro π
-      simp only [liftCoh, Matrix.of_apply, weightProj, Matrix.diagonal_apply, Function.comp_apply, ↓reduceIte]
+      simp only [liftCoh, Matrix.of_apply, weightProj, Matrix.diagonal_apply,
+        Function.comp_apply, ↓reduceIte]
       by_cases hcond : (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
           (∀ j : Fin (N - t), F (π (blockEquiv ht (Sum.inr j))) = Fin.last d)
       · rw [dite_eq_left hcond, dite_eq_left hcond]
-        have hfc : fillContent (fun i : Fin t => (⟨(F (π (blockEquiv ht (Sum.inl i)))).1, hcond.1 i⟩ : Fin d)) = m ↔
+        have hfc : fillContent (fun i : Fin t => (⟨(F (π (blockEquiv ht (Sum.inl i)))).1,
+          hcond.1 i⟩ : Fin d)) = m ↔
             fillContent F = Fin.snoc m (N - t) := by
           have hval : ∀ v : Fin (d + 1),
               fillContent F v = Fin.snoc (α := fun _ => ℕ)
-                (fillContent (fun i : Fin t => (⟨(F (π (blockEquiv ht (Sum.inl i)))).1, hcond.1 i⟩ : Fin d)))
+                (fillContent (fun i : Fin t => (⟨(F (π (blockEquiv ht (Sum.inl i)))).1,
+                  hcond.1 i⟩ : Fin d)))
                 (N - t) v := by
             intro v
             refine Fin.lastCases ?_ (fun a => ?_) v
@@ -2093,7 +2301,9 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
               cases hu : (blockEquiv ht).symm (π⁻¹ x) with
               | inl i =>
                 have h1 := hcond.1 i
-                have h2 : π (blockEquiv ht (Sum.inl i)) = x := by rw [← hu, Equiv.apply_symm_apply]; simp
+                have h2 : π (blockEquiv ht (Sum.inl i)) = x := by
+                  rw [← hu, Equiv.apply_symm_apply]
+                  simp
                 rw [h2, (Finset.mem_filter.1 hx).2] at h1
                 simp at h1
               | inr j =>
@@ -2107,11 +2317,15 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
                 (fun x hx => ?_)
               cases hu : (blockEquiv ht).symm (π⁻¹ x) with
               | inl i =>
-                have h2 : π (blockEquiv ht (Sum.inl i)) = x := by rw [← hu, Equiv.apply_symm_apply]; simp
+                have h2 : π (blockEquiv ht (Sum.inl i)) = x := by
+                  rw [← hu, Equiv.apply_symm_apply]
+                  simp
                 exact ⟨i, Finset.mem_filter.2 ⟨Finset.mem_univ _, Fin.ext (by
                   simp only [h2, (Finset.mem_filter.1 hx).2, Fin.val_castSucc])⟩, h2⟩
               | inr j =>
-                have h2 : π (blockEquiv ht (Sum.inr j)) = x := by rw [← hu, Equiv.apply_symm_apply]; simp
+                have h2 : π (blockEquiv ht (Sum.inr j)) = x := by
+                  rw [← hu, Equiv.apply_symm_apply]
+                  simp
                 have hlast := hcond.2 j
                 rw [h2, (Finset.mem_filter.1 hx).2] at hlast
                 exact absurd (congrArg Fin.val hlast) (by simp; omega)
@@ -2131,7 +2345,8 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
     simp_rw [hterm]
     by_cases hF : fillContent F = Fin.snoc m (N - t)
     · rw [ite_eq_left hF]
-      -- Count permutations mapping `inl` to `{x | (F x).1 < d}` and `inr` to `{x | F x = Fin.last d}`
+      -- Count permutations mapping `inl` to `{x | (F x).1 < d}` and `inr` to `{x | F x =
+      -- Fin.last d}`
       set R : Finset (Fin N) := Finset.univ.filter fun x : Fin N => F x = Fin.last d
       set L : Finset (Fin N) := Finset.univ.filter fun x : Fin N => (F x).1 < d
       have hRcard : R.card = N - t := by
@@ -2141,7 +2356,8 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
         have h1 := (Finset.mem_filter.1 hxL).2
         rw [(Finset.mem_filter.1 hxR).2] at h1; simp at h1
       have hunion : L ∪ R = Finset.univ := by
-        ext x; simp only [L, R, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
+        ext x; simp only [L, R, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and,
+          iff_true]
         by_cases h : (F x).1 < d
         · exact Or.inl h
         · exact Or.inr (Fin.ext (by have := (F x).2; simp; omega))
@@ -2170,7 +2386,8 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
           have hmaps : ∀ i : Fin t, ∃ i' : Fin t,
               (π0⁻¹ * π) (blockEquiv ht (Sum.inl i)) = blockEquiv ht (Sum.inl i') := by
             intro i
-            have hm : π (blockEquiv ht (Sum.inl i)) ∈ L := Finset.mem_filter.2 ⟨Finset.mem_univ _, h1 i⟩
+            have hm : π (blockEquiv ht (Sum.inl i)) ∈ L :=
+              Finset.mem_filter.2 ⟨Finset.mem_univ _, h1 i⟩
             refine ⟨eL.symm ⟨π (blockEquiv ht (Sum.inl i)), hm⟩, ?_⟩
             apply π0.injective
             simp [π0, eLR]
@@ -2205,7 +2422,8 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
           Finset.card_univ, Fintype.card_prod, Fintype.card_perm, Fintype.card_perm,
           Fintype.card_fin, Fintype.card_fin]
       rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, hcard, nsmul_eq_mul,
-        mul_one, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.mul_pos (Nat.factorial_pos _) (Nat.factorial_pos _)).ne')]
+        mul_one, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.mul_pos (Nat.factorial_pos _)
+          (Nat.factorial_pos _)).ne')]
     · rw [ite_eq_right hF]
       have h0 : ∑ π : Perm (Fin N),
           (if (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
@@ -2256,7 +2474,8 @@ private theorem trace_youngIdempotent_mul_branchLift {t N d : ℕ} (ht : t ≤ N
         liftCoh ht A) := fun π => by
     have hre : tensorAction (d := d + 1) (youngIdempotent α) *
           (permTensorMat (d := d + 1) π * liftCoh ht A * permTensorMat (d := d + 1) π⁻¹) =
-        (tensorAction (d := d + 1) (youngIdempotent α) * permTensorMat (d := d + 1) π * liftCoh ht A) *
+        (tensorAction (d := d + 1) (youngIdempotent α) * permTensorMat (d := d + 1) π *
+          liftCoh ht A) *
           permTensorMat (d := d + 1) π⁻¹ := by simp only [Matrix.mul_assoc]
     rw [hre, Matrix.trace_mul_comm]
     simp only [map_mul, tensorAction_single, one_smul, Matrix.mul_assoc]
@@ -2266,8 +2485,10 @@ private theorem trace_youngIdempotent_mul_branchLift {t N d : ℕ} (ht : t ≤ N
         MonoidAlgebra.single π⁻¹ (1 : ℂ) * youngIdempotent α * MonoidAlgebra.single π (1 : ℂ) =
       ((N.factorial : ℂ) / spechtChar α 1) • centralIdempotent α := by
     have h1 := Fintype.sum_equiv (Equiv.inv (Perm (Fin N)))
-      (fun π => MonoidAlgebra.single π⁻¹ (1 : ℂ) * youngIdempotent α * MonoidAlgebra.single π (1 : ℂ))
-      (fun π => MonoidAlgebra.single π (1 : ℂ) * youngIdempotent α * MonoidAlgebra.single π⁻¹ (1 : ℂ))
+      (fun π => MonoidAlgebra.single π⁻¹ (1 : ℂ) * youngIdempotent α *
+        MonoidAlgebra.single π (1 : ℂ))
+      (fun π => MonoidAlgebra.single π (1 : ℂ) * youngIdempotent α *
+        MonoidAlgebra.single π⁻¹ (1 : ℂ))
       (fun π => by simp)
     rw [h1]
     have h2 := congrArg ((N.factorial : ℂ) • ·) (avg_conj_youngIdempotent α)
@@ -2293,7 +2514,8 @@ private theorem trace_youngIdempotent_mul_branchLift {t N d : ℕ} (ht : t ≤ N
   · simp
 
 open Classical in
-/-- Trace of `centralProj α * branchLift ht A` when `A` commutes with `S_t` and `centralProj η * A = A`. -/
+/-- Trace of `centralProj α * branchLift ht A` when `A` commutes with `S_t` and `centralProj η
+* A = A`. -/
 private theorem trace_centralProj_mul_branchLift {t N d : ℕ} (ht : t ≤ N)
     (η : Nat.Partition t) (α : Nat.Partition N)
     (A : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ)
@@ -2309,7 +2531,8 @@ private theorem trace_centralProj_mul_branchLift {t N d : ℕ} (ht : t ≤ N)
     Matrix.sum_mul, Matrix.trace_smul, Matrix.trace_smul, Matrix.trace_sum]
   have hterm : ∀ σ : Perm (Fin N),
       Matrix.trace (tensorAction (d := d + 1)
-        (MonoidAlgebra.single σ 1 * youngIdempotent α * MonoidAlgebra.single σ⁻¹ 1) * branchLift ht A) =
+        (MonoidAlgebra.single σ 1 * youngIdempotent α * MonoidAlgebra.single σ⁻¹ 1) *
+          branchLift ht A) =
       Matrix.trace (tensorAction (d := d + 1) (youngIdempotent α) * branchLift ht A) := fun σ => by
     simp only [map_mul, tensorAction_single, one_smul]
     rw [Matrix.mul_assoc (permTensorMat σ * _), branchLift_comm_permTensorMat,
@@ -2369,7 +2592,8 @@ private theorem hwVec_hwFill_ne_zero {t d : ℕ} (η : Nat.Partition t)
   rw [hsum]
   exact Nat.cast_ne_zero.2 (Finset.card_ne_zero_of_mem (YoungTab.one_mem_rowStab _))
 
-/-- Trace of the rank-1 highest-weight idempotent `youngWeightMat η (fillContent (hwFill η))` is `1`. -/
+/-- Trace of the rank-1 highest-weight idempotent `youngWeightMat η (fillContent (hwFill η))`
+is `1`. -/
 private theorem trace_youngWeightMat_hwFill {t d : ℕ} (η : Nat.Partition t)
     (hcol : (YoungDiagram.ofPartition η).colLen 0 ≤ d) :
     Matrix.trace (youngWeightMat (d := d) η (fillContent (hwFill η d hcol))) = 1 := by
@@ -2378,14 +2602,16 @@ private theorem trace_youngWeightMat_hwFill {t d : ℕ} (η : Nat.Partition t)
   have hM_idem : M * M = M := by
     calc M * M = tensorAction (youngIdempotent η) *
           (weightProj (d := d) (fillContent (hwFill η d hcol)) * tensorAction (youngIdempotent η)) *
-          weightProj (d := d) (fillContent (hwFill η d hcol)) := by simp only [M, youngWeightMat, Matrix.mul_assoc]
+          weightProj (d := d) (fillContent (hwFill η d hcol)) := by simp only [M, youngWeightMat,
+            Matrix.mul_assoc]
       _ = (tensorAction (youngIdempotent η) * tensorAction (youngIdempotent η)) *
           (weightProj (d := d) (fillContent (hwFill η d hcol)) *
             weightProj (d := d) (fillContent (hwFill η d hcol))) := by
             rw [← tensorAction_mul_weightProj_comm]; simp only [Matrix.mul_assoc]
       _ = M := by rw [← map_mul, youngIdempotent_mul_self, weightProj_mul_self]; rfl
   have hMv0 : M *ᵥ v0 = v0 := by
-    rw [show v0 = M *ᵥ Pi.single (hwFill η d hcol) 1 from (youngWeightMat_mulVec_single_hwFill η d hcol).symm,
+    rw [show v0 = M *ᵥ Pi.single (hwFill η d hcol) 1 from
+      (youngWeightMat_mulVec_single_hwFill η d hcol).symm,
       Matrix.mulVec_mulVec, hM_idem]
   have hc : ∀ f : Fin t → Fin d, ∃ c : ℂ, M *ᵥ Pi.single f 1 = c • v0 :=
     fun f => exists_youngWeightMat_mulVec_eq_smul_hwVec η d hcol (Pi.single f 1)
@@ -2418,16 +2644,19 @@ private theorem trace_weightProj_mul_centralProj_hwFill {t d : ℕ} (η : Nat.Pa
     Matrix.mul_sum, Matrix.trace_smul, Matrix.trace_smul, Matrix.trace_sum]
   have hterm : ∀ σ : Perm (Fin t),
       Matrix.trace (P * tensorAction (d := d)
-        (MonoidAlgebra.single σ 1 * youngIdempotent η * MonoidAlgebra.single σ⁻¹ 1)) = 1 := fun σ => by
+        (MonoidAlgebra.single σ 1 * youngIdempotent η * MonoidAlgebra.single σ⁻¹ 1)) = 1 :=
+          fun σ => by
     simp only [map_mul, tensorAction_single, one_smul]
     have hPcomm : P * permTensorMat (d := d) σ = permTensorMat (d := d) σ * P := by
       have h1 := tensorAction_mul_weightProj_comm (d := d) (MonoidAlgebra.single σ (1 : ℂ))
         (fillContent (hwFill η d hcol))
       simpa [P, tensorAction_single] using h1.symm
     calc Matrix.trace (P * (permTensorMat σ * tensorAction (youngIdempotent η) * permTensorMat σ⁻¹))
-        = Matrix.trace ((P * permTensorMat σ * tensorAction (youngIdempotent η)) * permTensorMat σ⁻¹) := by
+        = Matrix.trace ((P * permTensorMat σ * tensorAction (youngIdempotent η)) *
+          permTensorMat σ⁻¹) := by
           simp only [Matrix.mul_assoc]
-      _ = Matrix.trace (permTensorMat σ⁻¹ * (permTensorMat σ * P * tensorAction (youngIdempotent η))) := by
+      _ = Matrix.trace (permTensorMat σ⁻¹ * (permTensorMat σ * P *
+        tensorAction (youngIdempotent η))) := by
           rw [Matrix.trace_mul_comm, hPcomm]
       _ = Matrix.trace (P * tensorAction (youngIdempotent η)) := by
           rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel,
@@ -2436,7 +2665,8 @@ private theorem trace_weightProj_mul_centralProj_hwFill {t d : ℕ} (η : Nat.Pa
       _ = 1 := trace_youngWeightMat_hwFill η hcol
   simp_rw [hterm]
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul,
-    mul_one, smul_eq_mul, smul_eq_mul, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero t)),
+    mul_one, smul_eq_mul, smul_eq_mul, inv_mul_cancel₀ (Nat.cast_ne_zero.2
+      (Nat.factorial_ne_zero t)),
     mul_one]
 
 private theorem trace_centralProj_ne_zero {t d : ℕ} (η : Nat.Partition t)
@@ -2464,9 +2694,10 @@ private theorem trace_centralProj_ne_zero {t d : ℕ} (η : Nat.Partition t)
 
 /-- Any idempotent matrix `H` (`H * H = H`) with `Matrix.trace H = 1` has rank 1, so any matrix `T`
 commuting with `H` acts as a scalar on `H`: `∃ c : ℂ, T * H = c • H`. -/
-private theorem rankOne_idem_comm_eq_smul {I : Type*} [Fintype I] [DecidableEq I]
+private theorem rankOne_idem_comm_eq_smul {I : Type*} [Fintype I]
     (H T : Matrix I I ℂ) (hH : H * H = H) (htr : Matrix.trace H = 1) (hcomm : T * H = H * T) :
     ∃ c : ℂ, T * H = c • H := by
+  classical
   let fH : (I → ℂ) →ₗ[ℂ] (I → ℂ) := Matrix.toLin' H
   let R := LinearMap.range fH
   let K := LinearMap.ker fH
@@ -2512,18 +2743,20 @@ private theorem rankOne_idem_comm_eq_smul {I : Type*} [Fintype I] [DecidableEq I
       simp [fH, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Pi.single_apply]
     rw [h1, LinearMap.trace_eq_matrix_trace ℂ b fH]
     simp only [Matrix.trace, Matrix.diag, Fintype.sum_sum_type, LinearMap.toMatrix_apply]
-    have hL : ∀ i : Fin (Module.finrank ℂ ↥R), b.repr (fH (b (Sum.inl i))) (Sum.inl i) = 1 := fun i => by
+    have hL : ∀ i : Fin (Module.finrank ℂ ↥R), b.repr (fH (b (Sum.inl i))) (Sum.inl i) = 1 :=
+      fun i => by
       have hfix : fH (b (Sum.inl i)) = b (Sum.inl i) := by
         obtain ⟨u, hu⟩ := (bR i).2
         have hb : b (Sum.inl i) = (bR i).1 := by
-          simp [b, eRK, Module.Basis.prod_apply]
+          simp only [b, eRK, Module.Basis.map_apply, Module.Basis.prod_apply]
           change (R.subtype.coprod K.subtype) (bR i, 0) = (bR i).1; simp
         rw [hb, ← hu]; change H *ᵥ (H *ᵥ u) = H *ᵥ u; rw [Matrix.mulVec_mulVec, hH]
       rw [hfix, b.repr_self, Finsupp.single_eq_same]
-    have hR : ∀ j : Fin (Module.finrank ℂ ↥K), b.repr (fH (b (Sum.inr j))) (Sum.inr j) = 0 := fun j => by
+    have hR : ∀ j : Fin (Module.finrank ℂ ↥K), b.repr (fH (b (Sum.inr j))) (Sum.inr j) = 0 :=
+      fun j => by
       have hzero : fH (b (Sum.inr j)) = 0 := by
         have hb : b (Sum.inr j) = (bK j).1 := by
-          simp [b, eRK, Module.Basis.prod_apply]
+          simp only [b, eRK, Module.Basis.map_apply, Module.Basis.prod_apply]
           change (R.subtype.coprod K.subtype) (0, bK j) = (bK j).1; simp
         rw [hb]; exact LinearMap.mem_ker.1 (bK j).2
       rw [hzero, map_zero, Finsupp.zero_apply]
@@ -2604,7 +2837,8 @@ private theorem tensorMat_blockDiagLast_mul_liftCoh {t N d : ℕ} (ht : t ≤ N)
           (∀ j : Fin (N - t), embedLast ht h (blockEquiv ht (Sum.inr j)) = Fin.last d) :=
         ⟨fun i => by simp [embedLast, (h i).2], fun j => by simp [embedLast]⟩
       rw [dite_eq_left hH, dite_eq_left hG]
-      have hh : (fun i : Fin t => (⟨(embedLast ht h (blockEquiv ht (Sum.inl i))).1, hH.1 i⟩ : Fin d)) = h :=
+      have hh : (fun i : Fin t => (⟨(embedLast ht h (blockEquiv ht (Sum.inl i))).1,
+        hH.1 i⟩ : Fin d)) = h :=
         funext fun i => by simp [embedLast]
       rw [hh]; congr 1
       unfold tensorMat
@@ -2649,7 +2883,8 @@ private theorem liftCoh_mul_tensorMat_blockDiagLast {t N d : ℕ} (ht : t ≤ N)
   exact h1
 
 /-- The `Fin.last d`-insertion operator on `(ℂ^{d+1})^{⊗ N}` associated to `ν ⊢ N + p`:
-`insLastMat ν F G = centralProj ν (addCases F (const (Fin.last d))) (addCases G (const (Fin.last d)))`. -/
+`insLastMat ν F G = centralProj ν (addCases F (const (Fin.last d))) (addCases G (const
+(Fin.last d)))`. -/
 private noncomputable def insLastMat {N p d : ℕ} (ν : Nat.Partition (N + p)) :
     Matrix (Fin N → Fin (d + 1)) (Fin N → Fin (d + 1)) ℂ :=
   Matrix.of fun F G =>
@@ -2668,7 +2903,8 @@ private theorem insLastMat_comm_permTensorMat {N p d : ℕ} (ν : Nat.Partition 
     have h2 := congrArg (tensorAction (d := d + 1)) h1
     simpa [centralProj, map_mul, tensorAction_single] using h2
   have hcomp : ∀ (ρ : Perm (Fin N)) (F : Fin N → Fin (d + 1)),
-      (Fin.addCases F (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d + 1)) ∘ ⇑(blockPerm ha ρ 1) =
+      (Fin.addCases F (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d +
+        1)) ∘ ⇑(blockPerm ha ρ 1) =
         Fin.addCases (F ∘ ⇑ρ) (fun _ : Fin p => Fin.last d) := fun ρ F => by
     funext x
     refine Fin.addCases (fun i => ?_) (fun j => ?_) x
@@ -2677,11 +2913,13 @@ private theorem insLastMat_comm_permTensorMat {N p d : ℕ} (ν : Nat.Partition 
       conv_lhs => rw [hi, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
       have hi2 : blockEquiv ha (Sum.inl (ρ i)) = Fin.castAdd p (ρ i) := by ext; simp [blockEquiv]
       rw [Perm.sumCongr_apply, Sum.map_inl, hi2, Fin.addCases_left, Fin.addCases_left]; rfl
-    · have hj : Fin.natAdd N j = blockEquiv ha (Sum.inr ((finCongr (Nat.add_sub_cancel_left N p)).symm j)) := by
+    · have hj : Fin.natAdd N j = blockEquiv ha (Sum.inr ((finCongr
+        (Nat.add_sub_cancel_left N p)).symm j)) := by
         ext; simp [blockEquiv]
       simp only [Function.comp_apply]
       conv_lhs => rw [hj, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
-      rw [Perm.sumCongr_apply, Sum.map_inr, Perm.one_apply, ← hj, Fin.addCases_right, Fin.addCases_right]
+      rw [Perm.sumCongr_apply, Sum.map_inr, Perm.one_apply, ← hj, Fin.addCases_right,
+        Fin.addCases_right]
   ext F G
   simp only [Matrix.mul_apply, permTensorMat_apply, ite_mul, one_mul, zero_mul, mul_ite, mul_one,
     mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, insLastMat, Matrix.of_apply]
@@ -2726,7 +2964,8 @@ private theorem insLastMat_comm_tensorAction {N p d : ℕ} (ν : Nat.Partition (
   induction z using MonoidAlgebra.induction_linear with
   | zero => simp
   | add x y hx hy => rw [map_add, Matrix.add_mul, Matrix.mul_add, hx, hy]
-  | single π r => rw [tensorAction_single, Matrix.smul_mul, Matrix.mul_smul, insLastMat_comm_permTensorMat]
+  | single π r => rw [tensorAction_single, Matrix.smul_mul, Matrix.mul_smul,
+      insLastMat_comm_permTensorMat]
 
 private theorem insLastMat_comm_blockDiagLast {N p d : ℕ} (ν : Nat.Partition (N + p))
     (M : Matrix (Fin d) (Fin d) ℂ) :
@@ -2768,7 +3007,8 @@ private theorem insLastMat_comm_blockDiagLast {N p d : ℕ} (ν : Nat.Partition 
     · simp
   have hR : ∑ H : Fin (N + p) → Fin (d + 1),
       tensorAction (centralIdempotent ν) (Fin.addCases F (fun _ => Fin.last d)) H *
-        tensorMat (fun _ : Fin (N + p) => blockDiagLast M) H (Fin.addCases G (fun _ => Fin.last d)) =
+        tensorMat (fun _ : Fin (N + p) => blockDiagLast M) H (Fin.addCases G
+          (fun _ => Fin.last d)) =
       ∑ H1 : Fin N → Fin (d + 1),
         tensorAction (centralIdempotent ν) (Fin.addCases F (fun _ => Fin.last d))
             (Fin.addCases H1 (fun _ => Fin.last d)) *
@@ -2813,14 +3053,18 @@ private theorem insLastMat_eq_zero_of_fillContent_ne {N p d : ℕ} (ν : Nat.Par
       have h1 : #(Finset.univ.filter fun x : Fin (N + p) =>
           (Fin.addCases H (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d + 1)) x = v) =
           #(Finset.univ.filter fun u : Fin N ⊕ Fin p =>
-            (Fin.addCases H (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d + 1)) (finSumFinEquiv u) = v) := by
+            (Fin.addCases H (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d +
+              1)) (finSumFinEquiv u) = v) := by
         refine Finset.card_bij (fun x _ => finSumFinEquiv.symm x) ?_ ?_ ?_
-        · intro x hx; exact Finset.mem_filter.2 ⟨Finset.mem_univ _, by simpa using (Finset.mem_filter.1 hx).2⟩
+        · intro x hx; exact Finset.mem_filter.2 ⟨Finset.mem_univ _,
+            by simpa using (Finset.mem_filter.1 hx).2⟩
         · intro x₁ _ x₂ _ h; exact finSumFinEquiv.symm.injective h
-        · intro u hu; exact ⟨finSumFinEquiv u, Finset.mem_filter.2 ⟨Finset.mem_univ _, (Finset.mem_filter.1 hu).2⟩, by simp⟩
+        · intro u hu; exact ⟨finSumFinEquiv u, Finset.mem_filter.2 ⟨Finset.mem_univ _,
+            (Finset.mem_filter.1 hu).2⟩, by simp⟩
       rw [h1]
       have hsplit : (Finset.univ.filter fun u : Fin N ⊕ Fin p =>
-          (Fin.addCases H (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d + 1)) (finSumFinEquiv u) = v) =
+          (Fin.addCases H (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d +
+            1)) (finSumFinEquiv u) = v) =
           (Finset.univ.filter fun i : Fin N => H i = v).image Sum.inl ∪
           (Finset.univ.filter fun _j : Fin p => Fin.last d = v).image Sum.inr := by
         ext u; cases u with
@@ -2837,7 +3081,8 @@ private theorem insLastMat_eq_zero_of_fillContent_ne {N p d : ℕ} (ν : Nat.Par
     · subst hv; simp
     · have : Fin.last d ≠ v := Ne.symm hv
       simp [hv, this]
-  have hne' : fillContent (Fin.addCases F (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d + 1)) ≠
+  have hne' : fillContent (Fin.addCases F (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d +
+    1)) ≠
       fillContent (Fin.addCases G (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d + 1)) := by
     intro heq; apply hne; funext v
     have hv := congrFun heq v
@@ -2884,7 +3129,8 @@ private theorem insLastMat_comm_branchLift_centralProj {t N p d : ℕ} (ht : t �
       branchLift (d := d) ht 1 := by
     rw [← branchLift_sum, sum_centralProj_eq_one]
   have hoff : ∀ η₁ η₂ : Nat.Partition t, η₁ ≠ η₂ →
-      branchLift ht (centralProj (d := d) η₁) * T * branchLift ht (centralProj (d := d) η₂) = 0 := by
+      branchLift ht (centralProj (d := d) η₁) * T * branchLift ht (centralProj (d := d) η₂) =
+        0 := by
     intro η₁ η₂ hne
     by_cases hcol₁ : (YoungDiagram.ofPartition η₁).colLen 0 ≤ d
     · by_cases hcol₂ : (YoungDiagram.ofPartition η₂).colLen 0 ≤ d
@@ -2919,7 +3165,8 @@ private theorem insLastMat_comm_branchLift_centralProj {t N p d : ℕ} (ht : t �
               simp_rw [liftCoh_embedLast, Matrix.one_apply]
               rw [Finset.sum_eq_single g]
               · simp only [↓reduceIte, mul_one]
-                rw [Matrix.mul_apply, sum_embedLast_of_support ht _ (fun K hK => by simp [liftCoh, hK])]
+                rw [Matrix.mul_apply, sum_embedLast_of_support ht _ (fun K hK => by simp
+                  [liftCoh, hK])]
                 simp_rw [liftCoh_embedLast, Matrix.one_apply]
                 rw [Finset.sum_eq_single f]
                 · simp [Q]
@@ -2940,17 +3187,23 @@ private theorem insLastMat_comm_branchLift_centralProj {t N p d : ℕ} (ht : t �
                 tensorMat (fun _ : Fin N => blockDiagLast Um) := by
             have hP : ∀ ρ : Perm (Fin N),
                 tensorMat (fun _ : Fin N => blockDiagLast Um) * permTensorMat (d := d + 1) ρ =
-                  permTensorMat (d := d + 1) ρ * tensorMat (fun _ : Fin N => blockDiagLast Um) := fun ρ => by
-              have := (tensorAction_mul_tensorMat (MonoidAlgebra.single ρ (1 : ℂ)) (blockDiagLast Um)).symm
+                  permTensorMat (d := d + 1) ρ * tensorMat (fun _ : Fin N => blockDiagLast Um) :=
+                    fun ρ => by
+              have := (tensorAction_mul_tensorMat (MonoidAlgebra.single ρ (1 : ℂ))
+                (blockDiagLast Um)).symm
               simpa [tensorAction_single] using this
             calc tensorMat (fun _ => blockDiagLast Um) * (permTensorMat π₁⁻¹ * T * permTensorMat π₂)
-                = (tensorMat (fun _ => blockDiagLast Um) * permTensorMat π₁⁻¹) * T * permTensorMat π₂ := by
+                = (tensorMat (fun _ => blockDiagLast Um) * permTensorMat π₁⁻¹) * T *
+                  permTensorMat π₂ := by
                   simp only [Matrix.mul_assoc]
-              _ = permTensorMat π₁⁻¹ * (tensorMat (fun _ => blockDiagLast Um) * T) * permTensorMat π₂ := by
+              _ = permTensorMat π₁⁻¹ * (tensorMat (fun _ => blockDiagLast Um) * T) *
+                permTensorMat π₂ := by
                   rw [hP]; simp only [Matrix.mul_assoc]
-              _ = permTensorMat π₁⁻¹ * T * (tensorMat (fun _ => blockDiagLast Um) * permTensorMat π₂) := by
+              _ = permTensorMat π₁⁻¹ * T * (tensorMat (fun _ => blockDiagLast Um) *
+                permTensorMat π₂) := by
                   rw [insLastMat_comm_blockDiagLast]; simp only [Matrix.mul_assoc]; rfl
-              _ = permTensorMat π₁⁻¹ * T * permTensorMat π₂ * tensorMat (fun _ => blockDiagLast Um) := by
+              _ = permTensorMat π₁⁻¹ * T * permTensorMat π₂ *
+                tensorMat (fun _ => blockDiagLast Um) := by
                   rw [hP]; simp only [Matrix.mul_assoc]
           have hcomm1 : tensorMat (fun _ : Fin N => blockDiagLast Um) * liftCoh (d := d) ht 1 =
               liftCoh (d := d) ht 1 * tensorMat (fun _ : Fin N => blockDiagLast Um) := by
@@ -2962,7 +3215,8 @@ private theorem insLastMat_comm_branchLift_centralProj {t N p d : ℕ} (ht : t �
             calc tensorMat (fun _ => blockDiagLast Um) *
                     (liftCoh ht 1 * (permTensorMat π₁⁻¹ * T * permTensorMat π₂) * liftCoh ht 1)
                 = (tensorMat (fun _ => blockDiagLast Um) * liftCoh ht 1) *
-                    (permTensorMat π₁⁻¹ * T * permTensorMat π₂) * liftCoh ht 1 := by simp only [Matrix.mul_assoc]
+                    (permTensorMat π₁⁻¹ * T * permTensorMat π₂) * liftCoh ht 1 :=
+                      by simp only [Matrix.mul_assoc]
               _ = liftCoh ht 1 * (tensorMat (fun _ => blockDiagLast Um) *
                     (permTensorMat π₁⁻¹ * T * permTensorMat π₂)) * liftCoh ht 1 := by
                     rw [hcomm1]; simp only [Matrix.mul_assoc]
@@ -2970,14 +3224,17 @@ private theorem insLastMat_comm_branchLift_centralProj {t N p d : ℕ} (ht : t �
                     (tensorMat (fun _ => blockDiagLast Um) * liftCoh ht 1) := by
                     rw [hT'comm]; simp only [Matrix.mul_assoc]
               _ = liftCoh ht 1 * (permTensorMat π₁⁻¹ * T * permTensorMat π₂) * liftCoh ht 1 *
-                    tensorMat (fun _ => blockDiagLast Um) := by rw [hcomm1]; simp only [Matrix.mul_assoc]
+                    tensorMat (fun _ => blockDiagLast Um) :=
+                      by rw [hcomm1]; simp only [Matrix.mul_assoc]
           ext f g
           have h1 := congrFun (congrFun hlift (embedLast ht f)) (embedLast ht g)
           rwa [liftCoh_embedLast, liftCoh_embedLast] at h1
         have hzeroQ := centralProj_mul_commU_mul_centralProj_eq_zero η₁ η₂ hne hcol₁ hcol₂ Q hQU
-        have h1 : liftCoh ht (centralProj (d := d) η₁) = liftCoh ht (centralProj (d := d) η₁) * liftCoh ht 1 := by
+        have h1 : liftCoh ht (centralProj (d := d) η₁) = liftCoh ht (centralProj (d := d) η₁) *
+          liftCoh ht 1 := by
           rw [liftCoh_mul, Matrix.mul_one]
-        have h2 : liftCoh ht (centralProj (d := d) η₂) = liftCoh ht 1 * liftCoh ht (centralProj (d := d) η₂) := by
+        have h2 : liftCoh ht (centralProj (d := d) η₂) = liftCoh ht 1 *
+          liftCoh ht (centralProj (d := d) η₂) := by
           rw [liftCoh_mul, Matrix.one_mul]
         calc permTensorMat π₁ * liftCoh ht (centralProj η₁) * permTensorMat π₁⁻¹ * T *
                 (permTensorMat π₂ * liftCoh ht (centralProj η₂) * permTensorMat π₂⁻¹)
@@ -2986,7 +3243,8 @@ private theorem insLastMat_comm_branchLift_centralProj {t N p d : ℕ} (ht : t �
               rw [hQ_eq]
               conv_lhs => rw [h1, h2]
               simp only [Matrix.mul_assoc]
-          _ = permTensorMat π₁ * liftCoh ht (centralProj η₁ * Q * centralProj η₂) * permTensorMat π₂⁻¹ := by
+          _ = permTensorMat π₁ * liftCoh ht (centralProj η₁ * Q * centralProj η₂) *
+            permTensorMat π₂⁻¹ := by
               rw [liftCoh_mul, liftCoh_mul]
           _ = 0 := by rw [hzeroQ, liftCoh_zero, Matrix.mul_zero, Matrix.zero_mul]
       · rw [centralProj_eq_zero_of_lt_colLen η₂ (not_le.1 hcol₂)]
@@ -2999,7 +3257,8 @@ private theorem insLastMat_comm_branchLift_centralProj {t N p d : ℕ} (ht : t �
         = (branchLift ht (centralProj (d := d) η) * branchLift (d := d) ht 1) * T := by
           rw [branchLift_mul ht _ _ (fun σ => by
             have := centralIdempotent_mul_comm η (MonoidAlgebra.single σ (1 : ℂ))
-            simpa [centralProj, map_mul, tensorAction_single] using congrArg (tensorAction (d := d)) this),
+            simpa [centralProj, map_mul, tensorAction_single] using congrArg (tensorAction (d :=
+              d)) this),
             Matrix.mul_one]
       _ = branchLift ht (centralProj (d := d) η) * T * branchLift (d := d) ht 1 := by
           rw [Matrix.mul_assoc, ← hPt_comm, ← Matrix.mul_assoc]
@@ -3014,7 +3273,8 @@ private theorem insLastMat_comm_branchLift_centralProj {t N p d : ℕ} (ht : t �
       branchLift ht (centralProj (d := d) η) * T * branchLift ht (centralProj (d := d) η) := by
     calc T * branchLift ht (centralProj (d := d) η)
         = T * (branchLift (d := d) ht 1 * branchLift ht (centralProj (d := d) η)) := by
-          rw [branchLift_mul ht _ _ (fun _ => by rw [Matrix.mul_one, Matrix.one_mul]), Matrix.one_mul]
+          rw [branchLift_mul ht _ _ (fun _ => by rw [Matrix.mul_one, Matrix.one_mul]),
+            Matrix.one_mul]
       _ = branchLift (d := d) ht 1 * T * branchLift ht (centralProj (d := d) η) := by
           rw [← Matrix.mul_assoc, hPt_comm]
       _ = ∑ η' : Nat.Partition t, branchLift ht (centralProj (d := d) η') * T *
@@ -3027,11 +3287,13 @@ private theorem insLastMat_comm_branchLift_centralProj {t N p d : ℕ} (ht : t �
   rw [h2, ← h1]
 
 /-- Key trace identity relating `Tr(centralProj α * insLastMat ν * liftCoh ht A)` at level `N`
-to `Tr(centralProj ν * blockLeftAlg (N ≤ N + p) (centralIdempotent α) * liftCoh (t ≤ N + p) A)` at level `N + p`. -/
+to `Tr(centralProj ν * blockLeftAlg (N ≤ N + p) (centralIdempotent α) * liftCoh (t ≤ N + p)
+A)` at level `N + p`. -/
 private theorem trace_centralProj_mul_insLastMat_mul_liftCoh {t N p d : ℕ} (ht : t ≤ N)
     (α : Nat.Partition N) (ν : Nat.Partition (N + p))
     (A : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ) :
-    Matrix.trace (centralProj (d := d + 1) α * insLastMat (N := N) (p := p) (d := d) ν * liftCoh ht A) =
+    Matrix.trace (centralProj (d := d + 1) α * insLastMat (N := N) (p := p) (d := d) ν *
+      liftCoh ht A) =
       Matrix.trace (tensorAction (d := d + 1)
         (centralIdempotent ν * blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α)) *
         liftCoh (ht.trans (Nat.le_add_right N p)) A) := by
@@ -3051,19 +3313,24 @@ private theorem trace_centralProj_mul_insLastMat_mul_liftCoh {t N p d : ℕ} (ht
       | single σ r =>
         rw [blockLeftAlg_single, tensorAction_single, tensorAction_single, Matrix.smul_apply,
           Matrix.smul_apply, smul_eq_mul, smul_eq_mul, permTensorMat_apply, permTensorMat_apply]
-        have hcomp : (Fin.addCases F g1 : Fin (N + p) → Fin (d + 1)) ∘ ⇑(blockPerm (Nat.le_add_right N p) σ 1) =
+        have hcomp : (Fin.addCases F g1 : Fin (N + p) → Fin (d +
+          1)) ∘ ⇑(blockPerm (Nat.le_add_right N p) σ 1) =
             Fin.addCases (F ∘ ⇑σ) g1 := by
           funext x; refine Fin.addCases (fun i => ?_) (fun j => ?_) x
-          · have hi : Fin.castAdd p i = blockEquiv (Nat.le_add_right N p) (Sum.inl i) := by ext; simp [blockEquiv]
+          · have hi : Fin.castAdd p i = blockEquiv (Nat.le_add_right N p) (Sum.inl i) :=
+              by ext; simp [blockEquiv]
             simp only [Function.comp_apply]
             conv_lhs => rw [hi, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
-            have hi2 : blockEquiv (Nat.le_add_right N p) (Sum.inl (σ i)) = Fin.castAdd p (σ i) := by ext; simp [blockEquiv]
+            have hi2 : blockEquiv (Nat.le_add_right N p) (Sum.inl (σ i)) = Fin.castAdd p (σ i) :=
+              by ext; simp [blockEquiv]
             rw [Perm.sumCongr_apply, Sum.map_inl, hi2, Fin.addCases_left, Fin.addCases_left]; rfl
           · have hj : Fin.natAdd N j = blockEquiv (Nat.le_add_right N p)
-                (Sum.inr ((finCongr (Nat.add_sub_cancel_left N p)).symm j)) := by ext; simp [blockEquiv]
+                (Sum.inr ((finCongr (Nat.add_sub_cancel_left N p)).symm j)) :=
+                  by ext; simp [blockEquiv]
             simp only [Function.comp_apply]
             conv_lhs => rw [hj, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
-            rw [Perm.sumCongr_apply, Sum.map_inr, Perm.one_apply, ← hj, Fin.addCases_right, Fin.addCases_right]
+            rw [Perm.sumCongr_apply, Sum.map_inr, Perm.one_apply, ← hj, Fin.addCases_right,
+              Fin.addCases_right]
         rw [hcomp]
         have hiff : (Fin.addCases G g2 : Fin (N + p) → Fin (d + 1)) = Fin.addCases (F ∘ ⇑σ) g1 ↔
             G = F ∘ ⇑σ ∧ g1 = g2 := by
@@ -3081,14 +3348,16 @@ private theorem trace_centralProj_mul_insLastMat_mul_liftCoh {t N p d : ℕ} (ht
     funext x; refine Fin.addCases (fun i => ?_) (fun j => ?_) x
     · rw [Fin.addCases_left]
       by_cases hi : i.1 < t
-      · have h1 : Fin.castAdd p i = blockEquiv (ht.trans (Nat.le_add_right N p)) (Sum.inl ⟨i.1, hi⟩) := by
+      · have h1 : Fin.castAdd p i = blockEquiv (ht.trans (Nat.le_add_right N p)) (Sum.inl ⟨i.1,
+          hi⟩) := by
           ext; simp [blockEquiv]
         have h2 : i = blockEquiv ht (Sum.inl ⟨i.1, hi⟩) := by ext; simp [blockEquiv]
         conv_lhs => rw [h1]; simp only [embedLast, Equiv.symm_apply_apply]
         conv_rhs => rw [h2]; simp only [embedLast, Equiv.symm_apply_apply]
       · have h1 : Fin.castAdd p i = blockEquiv (ht.trans (Nat.le_add_right N p))
             (Sum.inr ⟨i.1 - t, by omega⟩) := by ext; simp [blockEquiv]; omega
-        have h2 : i = blockEquiv ht (Sum.inr ⟨i.1 - t, by omega⟩) := by ext; simp [blockEquiv]; omega
+        have h2 : i = blockEquiv ht (Sum.inr ⟨i.1 - t, by omega⟩) :=
+          by ext; simp [blockEquiv]; omega
         conv_lhs => rw [h1]; simp only [embedLast, Equiv.symm_apply_apply]
         conv_rhs => rw [h2]; simp only [embedLast, Equiv.symm_apply_apply]
     · rw [Fin.addCases_right]
@@ -3100,11 +3369,13 @@ private theorem trace_centralProj_mul_insLastMat_mul_liftCoh {t N p d : ℕ} (ht
   rw [sum_embedLast_of_support ht _ (fun F hF => Finset.sum_eq_zero fun G _ => by
     have : liftCoh ht A G F = 0 := by simp [liftCoh, hF]
     rw [this, mul_zero])]
-  rw [sum_embedLast_of_support (ht.trans (Nat.le_add_right N p)) _ (fun F hF => Finset.sum_eq_zero fun G _ => by
+  rw [sum_embedLast_of_support (ht.trans (Nat.le_add_right N p)) _
+    (fun F hF => Finset.sum_eq_zero fun G _ => by
     have : liftCoh (ht.trans (Nat.le_add_right N p)) A G F = 0 := by simp [liftCoh, hF]
     rw [this, mul_zero])]
   refine Finset.sum_congr rfl fun f _ => ?_
-  rw [sum_embedLast_of_support ht _ (fun G hG => by rw [liftCoh_eq_zero_of_not_embed ht A G _ hG, mul_zero])]
+  rw [sum_embedLast_of_support ht _ (fun G hG => by rw [liftCoh_eq_zero_of_not_embed ht A G _ hG,
+    mul_zero])]
   rw [sum_embedLast_of_support (ht.trans (Nat.le_add_right N p)) _ (fun G hG => by
     rw [liftCoh_eq_zero_of_not_embed (ht.trans (Nat.le_add_right N p)) A G _ hG, mul_zero])]
   refine Finset.sum_congr rfl fun g _ => ?_
@@ -3119,7 +3390,176 @@ private theorem trace_centralProj_mul_insLastMat_mul_liftCoh {t N p d : ℕ} (ht
     rw [hblk (embedLast ht f) H (fun _ => Fin.last d) g2, ite_eq_right (Ne.symm hne), zero_mul]
   · simp
 
-/-- Existence of the scalar eigenvalue of `insLastMat ν` on `centralProj α * branchLift ht (centralProj η)`. -/
+open scoped Classical in
+private theorem residual_mul_highest_weight_proj :
+    ∀ {t : ℕ},
+    ∀ {N : ℕ},
+    ∀ {p : ℕ},
+    ∀ {d : ℕ},
+    ∀ (ht : t ≤ N),
+    ∀ (η : t.Partition),
+    ∀ (hηcol : (YoungDiagram.ofPartition η).colLen 0 ≤ d),
+    ∀ (α : N.Partition),
+    ∀ (ν : (N + p).Partition),
+    let T := insLastMat (N := N) (p := p) (d := d) ν
+    let Eα := tensorAction (d := d + 1) (youngIdempotent α)
+    let Cα := centralProj (d := d + 1) α
+    let Cη := centralProj (d := d) η
+    let f0 := hwFill η d hηcol
+    let m0 := fillContent f0
+    let A_hw : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ := weightProj (d := d) m0 * Cη
+    let Phw := branchLift ht A_hw
+    ∀ (cν : ℂ),
+    let R := Cα * (T - cν • (1 : Matrix (Fin N → Fin (d + 1)) (Fin N → Fin (d + 1)) ℂ)) * Cα
+    ∀ (_hRcommS : ∀ π : Perm (Fin N), permTensorMat (d := d + 1) π * R = R * permTensorMat (d :=
+      d + 1) π),
+    ∀ (_hR_Eα_Phw : R * Eα * Phw = 0),
+    R * Phw = 0 := by
+  classical
+  intro t N p d ht η hηcol α ν T Eα Cα Cη f0 m0 A_hw Phw cν R hRcommS hR_Eα_Phw
+  have havg := congrArg (tensorAction (d := d + 1)) (avg_conj_youngIdempotent α)
+  simp only [map_smul, map_sum, map_mul, tensorAction_single, one_smul] at havg
+  have hsum0 : R * ((N.factorial : ℂ)⁻¹ • ∑ π : Perm (Fin N),
+        permTensorMat (d := d + 1) π * Eα * permTensorMat (d := d + 1) π⁻¹) * Phw = 0 := by
+    rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sum, Matrix.sum_mul]
+    rw [smul_eq_zero]; right
+    refine Finset.sum_eq_zero fun π _ => ?_
+    calc R * (permTensorMat π * Eα * permTensorMat π⁻¹) * Phw
+        = (R * permTensorMat π) * Eα * (permTensorMat π⁻¹ * Phw) :=
+          by simp only [Matrix.mul_assoc]
+      _ = permTensorMat π * ((R * Eα * Phw) * permTensorMat π⁻¹) := by
+          rw [← hRcommS π, branchLift_comm_permTensorMat]
+          simp only [Matrix.mul_assoc]; rfl
+      _ = 0 := by rw [hR_Eα_Phw, Matrix.zero_mul, Matrix.mul_zero]
+  rw [havg, Matrix.mul_smul, Matrix.smul_mul, smul_eq_zero] at hsum0
+  have hRCα : R * Cα = R := by
+    simp only [R, Matrix.mul_assoc]; rw [show Cα * Cα = Cα from centralProj_mul_self α]
+  rw [← centralProj, hRCα] at hsum0
+  exact hsum0.resolve_left (inv_ne_zero (spechtChar_one_ne_zero' α))
+
+open scoped Classical in
+private theorem residual_mul_lift_eq_zero :
+    ∀ {t : ℕ},
+    ∀ {N : ℕ},
+    ∀ {p : ℕ},
+    ∀ {d : ℕ},
+    ∀ (ht : t ≤ N),
+    ∀ (η : t.Partition),
+    ∀ (hηcol : (YoungDiagram.ofPartition η).colLen 0 ≤ d),
+    ∀ (α : N.Partition),
+    ∀ (ν : (N + p).Partition),
+    let T := insLastMat (N := N) (p := p) (d := d) ν
+    let Cα := centralProj (d := d + 1) α
+    let f0 := hwFill η d hηcol
+    let m0 := fillContent f0
+    ∀ (cν : ℂ),
+    let R := Cα * (T - cν • (1 : Matrix (Fin N → Fin (d + 1)) (Fin N → Fin (d + 1)) ℂ)) * Cα
+    let Eη := tensorAction (d := d) (youngIdempotent η)
+    ∀ (_hR_hw_lift : R * liftCoh ht (youngWeightMat (d := d) η m0) = 0),
+    ∀ (_hR_comm_diag : ∀ M : Matrix (Fin d) (Fin d) ℂ,
+          tensorMat (fun _ : Fin N => blockDiagLast M) * R = R *
+            tensorMat (fun _ : Fin N => blockDiagLast M)),
+    R * liftCoh ht Eη = 0 := by
+  classical
+  intro t N p d ht η hηcol α ν T Cα f0 m0 cν R Eη hR_hw_lift hR_comm_diag
+  have hrow0 : ∀ F : Fin N → Fin (d + 1), ∀ g : Fin t → Fin d,
+      (R * liftCoh ht Eη) F (embedLast ht g) = 0 := by
+    intro F
+    let B : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ :=
+      Matrix.of fun _ h => (R * liftCoh ht Eη) F (embedLast ht h)
+    have hBN : ∀ (r : Fin t → Fin d) (M : Matrix (Fin d) (Fin d) ℂ),
+        ∑ h : Fin t → Fin d, B r h * tensorMat (fun _ : Fin t => M) h f0 = 0 := by
+      intro r M
+      have hC : ∀ M' : Matrix (Fin d) (Fin d) ℂ,
+          ∑ a, ∑ b, Matrix.of (fun a b => if b = f0 then B r a else 0) a b *
+            tensorMat (fun _ : Fin t => M') a b =
+          ∑ h, B r h * tensorMat (fun _ : Fin t => M') h f0 := fun M' => by
+        simp only [Matrix.of_apply, ite_mul, zero_mul]
+        exact sum_sum_ite_eq_right (fun a b => B r a * tensorMat (fun _ : Fin t => M') a b) f0
+      rw [← hC]
+      refine tensorPoly_eq_zero_of_unitary _ (fun U _ => ?_) M
+      rw [hC]
+      have h1 : ∑ h : Fin t → Fin d, B r h * tensorMat (fun _ : Fin t => U) h f0 =
+          (R * liftCoh ht (Eη * tensorMat (fun _ : Fin t => U))) F (embedLast ht f0) := by
+        rw [← liftCoh_mul_tensorMat_blockDiagLast, ← Matrix.mul_assoc, Matrix.mul_apply,
+          sum_embedLast_of_support ht _ (fun H hH => by
+            have h0 : (R * liftCoh ht Eη) F H = 0 := by
+              rw [Matrix.mul_apply]; exact Finset.sum_eq_zero fun K _ => by simp [liftCoh, hH]
+            rw [h0, zero_mul])]
+        refine Finset.sum_congr rfl fun h _ => ?_
+        simp only [B, Matrix.of_apply]
+        congr 1
+        have htm := congrFun (congrFun (tensorMat_blockDiagLast_mul_liftCoh ht U
+          (1 : Matrix _ _ ℂ))
+          (embedLast ht h)) (embedLast ht f0)
+        rw [Matrix.mul_one, liftCoh_embedLast, Matrix.mul_apply,
+          sum_embedLast_of_support ht _ (fun K hK => by simp [liftCoh, hK])] at htm
+        rw [Finset.sum_eq_single f0] at htm
+        · rw [liftCoh_embedLast, Matrix.one_apply_eq, mul_one] at htm; exact htm.symm
+        · intro k _ hne; rw [liftCoh_embedLast, Matrix.one_apply_ne hne, mul_zero]
+        · simp
+      rw [h1]
+      have hEηU : Eη * tensorMat (fun _ : Fin t => U) = tensorMat (fun _ : Fin t => U) * Eη :=
+        tensorAction_mul_tensorMat (youngIdempotent η) U
+      have hcol0 : (R * liftCoh ht (tensorMat (fun _ : Fin t => U) * Eη)) F (embedLast ht f0) =
+        0 := by
+        rw [← tensorMat_blockDiagLast_mul_liftCoh, ← Matrix.mul_assoc, ← hR_comm_diag U,
+          Matrix.mul_assoc]
+        have hvec : (R * liftCoh ht Eη) *ᵥ Pi.single (embedLast ht f0) 1 = 0 := by
+          have hW1 : liftCoh ht Eη *ᵥ Pi.single (embedLast ht f0) 1 =
+              liftCoh ht (youngWeightMat (d := d) η m0) *ᵥ Pi.single (embedLast ht f0) 1 := by
+            funext H
+            simp only [Matrix.mulVec, dotProduct, Pi.single_apply, mul_ite, mul_one, mul_zero,
+              Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+            by_cases hH : (∀ i : Fin t, (H (blockEquiv ht (Sum.inl i))).1 < d) ∧
+                (∀ j : Fin (N - t), H (blockEquiv ht (Sum.inr j)) = Fin.last d)
+            · set h : Fin t → Fin d := fun i => ⟨(H (blockEquiv ht (Sum.inl i))).1, hH.1 i⟩
+              have hHe : H = embedLast ht h := by
+                funext x; obtain ⟨u, rfl⟩ := (blockEquiv ht).surjective x
+                cases u with | inl i => ext; simp [embedLast, h] | inr j => simp [embedLast,
+                  hH.2 j]
+              rw [hHe, liftCoh_embedLast, liftCoh_embedLast, youngWeightMat, weightProj,
+                Matrix.mul_diagonal, ite_eq_left rfl, mul_one]
+            · rw [liftCoh_eq_zero_of_not_embed ht _ H _ hH,
+                liftCoh_eq_zero_of_not_embed ht _ H _ hH]
+          rw [← Matrix.mulVec_mulVec, hW1, Matrix.mulVec_mulVec, hR_hw_lift, Matrix.zero_mulVec]
+        have h2 : ((tensorMat (fun _ : Fin N => blockDiagLast U) * (R * liftCoh ht Eη)) *ᵥ
+            Pi.single (embedLast ht f0) 1) F = 0 := by
+          rw [← Matrix.mulVec_mulVec, hvec, Matrix.mulVec_zero, Pi.zero_apply]
+        simpa [Matrix.mulVec, dotProduct, Pi.single_apply] using h2
+      rw [hEηU, hcol0]
+    have hBA := mul_tensorAction_rowSym_eq_zero η hηcol B hBN
+    have hBEη : B * Eη = B := by
+      ext r g
+      rw [Matrix.mul_apply]
+      have h1m : R * liftCoh ht Eη = (R * liftCoh ht Eη) * liftCoh ht Eη := by
+        rw [Matrix.mul_assoc R, liftCoh_mul, ← map_mul, youngIdempotent_mul_self]
+      have h1 : (R * liftCoh ht Eη) F (embedLast ht g) =
+          ((R * liftCoh ht Eη) * liftCoh ht Eη) F (embedLast ht g) := congrFun (congrFun h1m F) _
+      conv_rhs => simp only [B, Matrix.of_apply]; rw [h1]
+      rw [Matrix.mul_apply, sum_embedLast_of_support ht _ (fun H hH => by
+        rw [liftCoh_eq_zero_of_not_embed ht Eη H _ hH, mul_zero])]
+      refine Finset.sum_congr rfl fun h _ => by rw [liftCoh_embedLast]; rfl
+    rw [← hBEη, Matrix.mul_assoc, tensorAction_youngIdempotent_mul_rowSym, Matrix.mul_smul] at hBA
+    have hcard : (#(YoungTab.rowStab (tabCell η)) : ℂ) ≠ 0 :=
+      Nat.cast_ne_zero.2 (Finset.card_ne_zero_of_mem (YoungTab.one_mem_rowStab _))
+    have hB0 : B = 0 := (smul_eq_zero.1 (by rwa [hBEη] at hBA)).resolve_left hcard
+    intro g
+    have := congrFun (congrFun hB0 f0) g
+    simpa [B] using this
+  ext F G
+  rw [Matrix.zero_apply]
+  by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).1 < d) ∧
+      (∀ j : Fin (N - t), G (blockEquiv ht (Sum.inr j)) = Fin.last d)
+  · set g : Fin t → Fin d := fun i => ⟨(G (blockEquiv ht (Sum.inl i))).1, hG.1 i⟩
+    have hGe : G = embedLast ht g := by
+      funext x; obtain ⟨u, rfl⟩ := (blockEquiv ht).surjective x
+      cases u with | inl i => ext; simp [embedLast, g] | inr j => simp [embedLast, hG.2 j]
+    rw [hGe]; exact hrow0 F g
+  · rw [Matrix.mul_apply]; exact Finset.sum_eq_zero fun H _ => by simp [liftCoh, hG]
+
+/-- Existence of the scalar eigenvalue of `insLastMat ν` on `centralProj α * branchLift ht
+(centralProj η)`. -/
 private theorem centralProj_mul_insLastMat_mul_branchLift_exists {t N p d : ℕ} (ht : t ≤ N)
     (η : Nat.Partition t) (hηcol : (YoungDiagram.ofPartition η).colLen 0 ≤ d)
     (α : Nat.Partition N)
@@ -3137,17 +3577,21 @@ private theorem centralProj_mul_insLastMat_mul_branchLift_exists {t N p d : ℕ}
   set f0 := hwFill η d hηcol
   set m0 := fillContent f0
   set A_hw : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ := weightProj (d := d) m0 * Cη
-  have hCη_comm : ∀ σ : Perm (Fin t), permTensorMat (d := d) σ * Cη = Cη * permTensorMat (d := d) σ := fun σ => by
+  have hCη_comm : ∀ σ : Perm (Fin t), permTensorMat (d := d) σ * Cη = Cη * permTensorMat (d :=
+    d) σ := fun σ => by
     have := centralIdempotent_mul_comm η (MonoidAlgebra.single σ (1 : ℂ))
-    simpa [Cη, centralProj, map_mul, tensorAction_single] using congrArg (tensorAction (d := d)) this
+    simpa [Cη, centralProj, map_mul, tensorAction_single] using congrArg (tensorAction (d :=
+      d)) this
   have hW_comm : ∀ σ : Perm (Fin t), permTensorMat (d := d) σ * weightProj (d := d) m0 =
       weightProj (d := d) m0 * permTensorMat (d := d) σ := fun σ => by
     have := tensorAction_mul_weightProj_comm (d := d) (MonoidAlgebra.single σ (1 : ℂ)) m0
     simpa [tensorAction_single] using this
-  have hAhw_comm : ∀ σ : Perm (Fin t), permTensorMat (d := d) σ * A_hw = A_hw * permTensorMat (d := d) σ := fun σ => by
+  have hAhw_comm : ∀ σ : Perm (Fin t), permTensorMat (d := d) σ * A_hw = A_hw *
+    permTensorMat (d := d) σ := fun σ => by
     calc permTensorMat (d := d) σ * A_hw
         = (permTensorMat (d := d) σ * weightProj (d := d) m0) * Cη := (Matrix.mul_assoc _ _ _).symm
-      _ = weightProj (d := d) m0 * (permTensorMat (d := d) σ * Cη) := by rw [hW_comm σ, Matrix.mul_assoc]
+      _ = weightProj (d := d) m0 * (permTensorMat (d := d) σ * Cη) := by rw [hW_comm σ,
+        Matrix.mul_assoc]
       _ = A_hw * permTensorMat (d := d) σ := by rw [hCη_comm σ, ← Matrix.mul_assoc]
   have hAhw_idem : A_hw * A_hw = A_hw := by
     have hWC : Cη * weightProj (d := d) m0 = weightProj (d := d) m0 * Cη :=
@@ -3187,12 +3631,15 @@ private theorem centralProj_mul_insLastMat_mul_branchLift_exists {t N p d : ℕ}
   obtain ⟨cν, hcν⟩ := rankOne_idem_comm_eq_smul H T hH_idem hH_tr hTH_comm
   refine ⟨cν, ?_⟩
   set R := Cα * (T - cν • (1 : Matrix (Fin N → Fin (d + 1)) (Fin N → Fin (d + 1)) ℂ)) * Cα
-  have hRcommS : ∀ π : Perm (Fin N), permTensorMat (d := d + 1) π * R = R * permTensorMat (d := d + 1) π := by
+  have hRcommS : ∀ π : Perm (Fin N), permTensorMat (d := d + 1) π * R = R * permTensorMat (d :=
+    d + 1) π := by
     intro π
     have hCcomm : permTensorMat (d := d + 1) π * Cα = Cα * permTensorMat (d := d + 1) π := by
       have := centralIdempotent_mul_comm α (MonoidAlgebra.single π (1 : ℂ))
-      simpa [Cα, centralProj, map_mul, tensorAction_single] using congrArg (tensorAction (d := d + 1)) this
-    have hsub : permTensorMat (d := d + 1) π * (T - cν • 1) = (T - cν • 1) * permTensorMat (d := d + 1) π := by
+      simpa [Cα, centralProj, map_mul, tensorAction_single] using congrArg (tensorAction (d :=
+        d + 1)) this
+    have hsub : permTensorMat (d := d + 1) π * (T - cν • 1) = (T - cν • 1) * permTensorMat (d :=
+      d + 1) π := by
       rw [Matrix.mul_sub, Matrix.sub_mul, insLastMat_comm_permTensorMat, Matrix.mul_smul,
         Matrix.smul_mul, Matrix.mul_one, Matrix.one_mul]
     calc permTensorMat π * (Cα * (T - cν • 1) * Cα)
@@ -3213,25 +3660,8 @@ private theorem centralProj_mul_insLastMat_mul_branchLift_exists {t N p d : ℕ}
         = Cα * ((T - cν • 1) * ((Cα * Eα) * Phw)) := by simp only [R, Matrix.mul_assoc]
       _ = Cα * ((T - cν • 1) * H) := by rw [hCE]
       _ = 0 := by rw [hsubH, Matrix.mul_zero]
-  have hR_Phw : R * Phw = 0 := by
-    have havg := congrArg (tensorAction (d := d + 1)) (avg_conj_youngIdempotent α)
-    simp only [map_smul, map_sum, map_mul, tensorAction_single, one_smul] at havg
-    have hsum0 : R * ((N.factorial : ℂ)⁻¹ • ∑ π : Perm (Fin N),
-          permTensorMat (d := d + 1) π * Eα * permTensorMat (d := d + 1) π⁻¹) * Phw = 0 := by
-      rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sum, Matrix.sum_mul]
-      rw [smul_eq_zero]; right
-      refine Finset.sum_eq_zero fun π _ => ?_
-      calc R * (permTensorMat π * Eα * permTensorMat π⁻¹) * Phw
-          = (R * permTensorMat π) * Eα * (permTensorMat π⁻¹ * Phw) := by simp only [Matrix.mul_assoc]
-        _ = permTensorMat π * ((R * Eα * Phw) * permTensorMat π⁻¹) := by
-            rw [← hRcommS π, branchLift_comm_permTensorMat]
-            simp only [Matrix.mul_assoc]; rfl
-        _ = 0 := by rw [hR_Eα_Phw, Matrix.zero_mul, Matrix.mul_zero]
-    rw [havg, Matrix.mul_smul, Matrix.smul_mul, smul_eq_zero] at hsum0
-    have hRCα : R * Cα = R := by
-      simp only [R, Matrix.mul_assoc]; rw [show Cα * Cα = Cα from centralProj_mul_self α]
-    rw [← centralProj, hRCα] at hsum0
-    exact hsum0.resolve_left (inv_ne_zero (spechtChar_one_ne_zero' α))
+  have hR_Phw : R * Phw = 0 :=
+    @residual_mul_highest_weight_proj t N p d ht η hηcol α ν cν hRcommS hR_Eα_Phw
   set Eη := tensorAction (d := d) (youngIdempotent η)
   have hR_hw_lift : R * liftCoh ht (youngWeightMat (d := d) η m0) = 0 := by
     have hCηEη : Cη * Eη = Eη := by
@@ -3245,117 +3675,34 @@ private theorem centralProj_mul_insLastMat_mul_branchLift_exists {t N p d : ℕ}
       congr 1
       calc A_hw * Eη = weightProj (d := d) m0 * (Cη * Eη) := by simp only [A_hw, Matrix.mul_assoc]
         _ = weightProj (d := d) m0 * Eη := by rw [hCηEη]
-        _ = youngWeightMat (d := d) η m0 := (tensorAction_mul_weightProj_comm (youngIdempotent η) m0).symm
+        _ = youngWeightMat (d := d) η m0 := (tensorAction_mul_weightProj_comm
+          (youngIdempotent η) m0).symm
     calc R * liftCoh ht (youngWeightMat (d := d) η m0)
         = R * (Phw * liftCoh ht Eη) := by rw [← hprod]
       _ = (R * Phw) * liftCoh ht Eη := (Matrix.mul_assoc _ _ _).symm
       _ = 0 := by rw [hR_Phw, Matrix.zero_mul]
   have hR_comm_diag : ∀ M : Matrix (Fin d) (Fin d) ℂ,
-      tensorMat (fun _ : Fin N => blockDiagLast M) * R = R * tensorMat (fun _ : Fin N => blockDiagLast M) := by
+      tensorMat (fun _ : Fin N => blockDiagLast M) * R = R *
+        tensorMat (fun _ : Fin N => blockDiagLast M) := by
     intro M
-    have hCαM : tensorMat (fun _ : Fin N => blockDiagLast M) * Cα = Cα * tensorMat (fun _ : Fin N => blockDiagLast M) :=
+    have hCαM : tensorMat (fun _ : Fin N => blockDiagLast M) * Cα = Cα *
+      tensorMat (fun _ : Fin N => blockDiagLast M) :=
       (tensorAction_mul_tensorMat (centralIdempotent α) (blockDiagLast M)).symm
     have hsub : tensorMat (fun _ : Fin N => blockDiagLast M) * (T - cν • 1) =
         (T - cν • 1) * tensorMat (fun _ : Fin N => blockDiagLast M) := by
       rw [Matrix.mul_sub, Matrix.sub_mul, insLastMat_comm_blockDiagLast, Matrix.mul_smul,
         Matrix.smul_mul, Matrix.mul_one, Matrix.one_mul]
     calc tensorMat (fun _ => blockDiagLast M) * (Cα * (T - cν • 1) * Cα)
-        = (tensorMat (fun _ => blockDiagLast M) * Cα) * (T - cν • 1) * Cα := by simp only [Matrix.mul_assoc]
-      _ = Cα * (tensorMat (fun _ => blockDiagLast M) * (T - cν • 1)) * Cα := by rw [hCαM]; simp only [Matrix.mul_assoc]
-      _ = Cα * (T - cν • 1) * (tensorMat (fun _ => blockDiagLast M) * Cα) := by rw [hsub]; simp only [Matrix.mul_assoc]
-      _ = Cα * (T - cν • 1) * Cα * tensorMat (fun _ => blockDiagLast M) := by rw [hCαM]; simp only [Matrix.mul_assoc]
-  have hR_Eη : R * liftCoh ht Eη = 0 := by
-    have hrow0 : ∀ F : Fin N → Fin (d + 1), ∀ g : Fin t → Fin d,
-        (R * liftCoh ht Eη) F (embedLast ht g) = 0 := by
-      intro F
-      let B : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ :=
-        Matrix.of fun _ h => (R * liftCoh ht Eη) F (embedLast ht h)
-      have hBN : ∀ (r : Fin t → Fin d) (M : Matrix (Fin d) (Fin d) ℂ),
-          ∑ h : Fin t → Fin d, B r h * tensorMat (fun _ : Fin t => M) h f0 = 0 := by
-        intro r M
-        have hC : ∀ M' : Matrix (Fin d) (Fin d) ℂ,
-            ∑ a, ∑ b, Matrix.of (fun a b => if b = f0 then B r a else 0) a b *
-              tensorMat (fun _ : Fin t => M') a b =
-            ∑ h, B r h * tensorMat (fun _ : Fin t => M') h f0 := fun M' => by
-          simp only [Matrix.of_apply, ite_mul, zero_mul]
-          exact sum_sum_ite_eq_right (fun a b => B r a * tensorMat (fun _ : Fin t => M') a b) f0
-        rw [← hC]
-        refine tensorPoly_eq_zero_of_unitary _ (fun U _ => ?_) M
-        rw [hC]
-        have h1 : ∑ h : Fin t → Fin d, B r h * tensorMat (fun _ : Fin t => U) h f0 =
-            (R * liftCoh ht (Eη * tensorMat (fun _ : Fin t => U))) F (embedLast ht f0) := by
-          rw [← liftCoh_mul_tensorMat_blockDiagLast, ← Matrix.mul_assoc, Matrix.mul_apply,
-            sum_embedLast_of_support ht _ (fun H hH => by
-              have h0 : (R * liftCoh ht Eη) F H = 0 := by
-                rw [Matrix.mul_apply]; exact Finset.sum_eq_zero fun K _ => by simp [liftCoh, hH]
-              rw [h0, zero_mul])]
-          refine Finset.sum_congr rfl fun h _ => ?_
-          simp only [B, Matrix.of_apply]
-          congr 1
-          have htm := congrFun (congrFun (tensorMat_blockDiagLast_mul_liftCoh ht U (1 : Matrix _ _ ℂ))
-            (embedLast ht h)) (embedLast ht f0)
-          rw [Matrix.mul_one, liftCoh_embedLast, Matrix.mul_apply,
-            sum_embedLast_of_support ht _ (fun K hK => by simp [liftCoh, hK])] at htm
-          rw [Finset.sum_eq_single f0] at htm
-          · rw [liftCoh_embedLast, Matrix.one_apply_eq, mul_one] at htm; exact htm.symm
-          · intro k _ hne; rw [liftCoh_embedLast, Matrix.one_apply_ne hne, mul_zero]
-          · simp
-        rw [h1]
-        have hEηU : Eη * tensorMat (fun _ : Fin t => U) = tensorMat (fun _ : Fin t => U) * Eη :=
-          tensorAction_mul_tensorMat (youngIdempotent η) U
-        have hcol0 : (R * liftCoh ht (tensorMat (fun _ : Fin t => U) * Eη)) F (embedLast ht f0) = 0 := by
-          rw [← tensorMat_blockDiagLast_mul_liftCoh, ← Matrix.mul_assoc, ← hR_comm_diag U,
-            Matrix.mul_assoc]
-          have hvec : (R * liftCoh ht Eη) *ᵥ Pi.single (embedLast ht f0) 1 = 0 := by
-            have hW1 : liftCoh ht Eη *ᵥ Pi.single (embedLast ht f0) 1 =
-                liftCoh ht (youngWeightMat (d := d) η m0) *ᵥ Pi.single (embedLast ht f0) 1 := by
-              funext H
-              simp only [Matrix.mulVec, dotProduct, Pi.single_apply, mul_ite, mul_one, mul_zero,
-                Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-              by_cases hH : (∀ i : Fin t, (H (blockEquiv ht (Sum.inl i))).1 < d) ∧
-                  (∀ j : Fin (N - t), H (blockEquiv ht (Sum.inr j)) = Fin.last d)
-              · set h : Fin t → Fin d := fun i => ⟨(H (blockEquiv ht (Sum.inl i))).1, hH.1 i⟩
-                have hHe : H = embedLast ht h := by
-                  funext x; obtain ⟨u, rfl⟩ := (blockEquiv ht).surjective x
-                  cases u with | inl i => ext; simp [embedLast, h] | inr j => simp [embedLast, hH.2 j]
-                rw [hHe, liftCoh_embedLast, liftCoh_embedLast, youngWeightMat, weightProj,
-                  Matrix.mul_diagonal, ite_eq_left rfl, mul_one]
-              · rw [liftCoh_eq_zero_of_not_embed ht _ H _ hH, liftCoh_eq_zero_of_not_embed ht _ H _ hH]
-            rw [← Matrix.mulVec_mulVec, hW1, Matrix.mulVec_mulVec, hR_hw_lift, Matrix.zero_mulVec]
-          have h2 : ((tensorMat (fun _ : Fin N => blockDiagLast U) * (R * liftCoh ht Eη)) *ᵥ
-              Pi.single (embedLast ht f0) 1) F = 0 := by
-            rw [← Matrix.mulVec_mulVec, hvec, Matrix.mulVec_zero, Pi.zero_apply]
-          simpa [Matrix.mulVec, dotProduct, Pi.single_apply] using h2
-        rw [hEηU, hcol0]
-      have hBA := mul_tensorAction_rowSym_eq_zero η hηcol B hBN
-      have hBEη : B * Eη = B := by
-        ext r g
-        rw [Matrix.mul_apply]
-        have h1m : R * liftCoh ht Eη = (R * liftCoh ht Eη) * liftCoh ht Eη := by
-          rw [Matrix.mul_assoc R, liftCoh_mul, ← map_mul, youngIdempotent_mul_self]
-        have h1 : (R * liftCoh ht Eη) F (embedLast ht g) =
-            ((R * liftCoh ht Eη) * liftCoh ht Eη) F (embedLast ht g) := congrFun (congrFun h1m F) _
-        conv_rhs => simp only [B, Matrix.of_apply]; rw [h1]
-        rw [Matrix.mul_apply, sum_embedLast_of_support ht _ (fun H hH => by
-          rw [liftCoh_eq_zero_of_not_embed ht Eη H _ hH, mul_zero])]
-        refine Finset.sum_congr rfl fun h _ => by rw [liftCoh_embedLast]; rfl
-      rw [← hBEη, Matrix.mul_assoc, tensorAction_youngIdempotent_mul_rowSym, Matrix.mul_smul] at hBA
-      have hcard : (#(YoungTab.rowStab (tabCell η)) : ℂ) ≠ 0 :=
-        Nat.cast_ne_zero.2 (Finset.card_ne_zero_of_mem (YoungTab.one_mem_rowStab _))
-      have hB0 : B = 0 := (smul_eq_zero.1 (by rwa [hBEη] at hBA)).resolve_left hcard
-      intro g
-      have := congrFun (congrFun hB0 f0) g
-      simpa [B] using this
-    ext F G
-    rw [Matrix.zero_apply]
-    by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).1 < d) ∧
-        (∀ j : Fin (N - t), G (blockEquiv ht (Sum.inr j)) = Fin.last d)
-    · set g : Fin t → Fin d := fun i => ⟨(G (blockEquiv ht (Sum.inl i))).1, hG.1 i⟩
-      have hGe : G = embedLast ht g := by
-        funext x; obtain ⟨u, rfl⟩ := (blockEquiv ht).surjective x
-        cases u with | inl i => ext; simp [embedLast, g] | inr j => simp [embedLast, hG.2 j]
-      rw [hGe]; exact hrow0 F g
-    · rw [Matrix.mul_apply]; exact Finset.sum_eq_zero fun H _ => by simp [liftCoh, hG]
+        = (tensorMat (fun _ => blockDiagLast M) * Cα) * (T - cν • 1) * Cα :=
+          by simp only [Matrix.mul_assoc]
+      _ = Cα * (tensorMat (fun _ => blockDiagLast M) * (T - cν • 1)) * Cα :=
+        by rw [hCαM]; simp only [Matrix.mul_assoc]
+      _ = Cα * (T - cν • 1) * (tensorMat (fun _ => blockDiagLast M) * Cα) :=
+        by rw [hsub]; simp only [Matrix.mul_assoc]
+      _ = Cα * (T - cν • 1) * Cα * tensorMat (fun _ => blockDiagLast M) :=
+        by rw [hCαM]; simp only [Matrix.mul_assoc]
+  have hR_Eη : R * liftCoh ht Eη = 0 :=
+    @residual_mul_lift_eq_zero t N p d ht η hηcol α ν cν hR_hw_lift hR_comm_diag
   have hR_Cη : R * liftCoh ht Cη = 0 := by
     have havg := congrArg (tensorAction (d := d)) (avg_conj_youngIdempotent η)
     simp only [map_smul, map_sum, map_mul, tensorAction_single, one_smul] at havg
@@ -3368,8 +3715,10 @@ private theorem centralProj_mul_insLastMat_mul_branchLift_exists {t N p d : ℕ}
             permTensorMat (d := d + 1) (blockPerm ht σ⁻¹ 1) := by
         rw [permTensorMat_blockPerm_mul_liftCoh, liftCoh_mul_permTensorMat_blockPerm]
       rw [hconj]
-      calc R * (permTensorMat (blockPerm ht σ 1) * liftCoh ht Eη * permTensorMat (blockPerm ht σ⁻¹ 1))
-          = permTensorMat (blockPerm ht σ 1) * (R * liftCoh ht Eη) * permTensorMat (blockPerm ht σ⁻¹ 1) := by
+      calc R * (permTensorMat (blockPerm ht σ 1) * liftCoh ht Eη *
+        permTensorMat (blockPerm ht σ⁻¹ 1))
+          = permTensorMat (blockPerm ht σ 1) * (R * liftCoh ht Eη) *
+            permTensorMat (blockPerm ht σ⁻¹ 1) := by
             rw [← Matrix.mul_assoc R, ← Matrix.mul_assoc R, ← hRcommS]; simp only [Matrix.mul_assoc]
         _ = 0 := by rw [hR_Eη, Matrix.mul_zero, Matrix.zero_mul]
     rw [havg, liftCoh_smul, Matrix.mul_smul, smul_eq_zero] at hsum0
@@ -3409,9 +3758,11 @@ private theorem eigenW_lastConst_eq_insLastMat {N p d : ℕ} (α : Nat.Partition
     have halg : blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α) * centralIdempotent ν =
         blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α) * centralIdempotent ν *
           blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α) := by
-      rw [mul_assoc, ← centralIdempotent_mul_comm ν, ← mul_assoc, ← map_mul, centralIdempotent_mul_self]
+      rw [mul_assoc, ← centralIdempotent_mul_comm ν, ← mul_assoc, ← map_mul,
+        centralIdempotent_mul_self]
     rw [halg, map_mul, map_mul,
-      star_dotProduct_mul_mul_mulVec _ _ (tensorAction_blockLeftAlg_centralIdempotent_conjTranspose α),
+      star_dotProduct_mul_mul_mulVec _ _
+        (tensorAction_blockLeftAlg_centralIdempotent_conjTranspose α),
       tensorAction_blockLeftAlg_mulVec_prodT]
     rfl
   rw [h2]
@@ -3421,32 +3772,213 @@ private theorem eigenW_lastConst_eq_insLastMat {N p d : ℕ} (α : Nat.Partition
   refine Finset.sum_congr rfl fun F _ => ?_
   rw [Finset.sum_eq_single (fun _ : Fin p => Fin.last d)]
   · simp only [prodT, wy, Pi.single_apply, ↓reduceIte, mul_one,
-      show (Fin.addCases F (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d + 1)) ∘ Fin.castAdd p = F from
+      show (Fin.addCases F (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d +
+        1)) ∘ Fin.castAdd p = F from
         funext fun i => by simp,
-      show (Fin.addCases F (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d + 1)) ∘ Fin.natAdd N =
+      show (Fin.addCases F (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d +
+        1)) ∘ Fin.natAdd N =
         (fun _ : Fin p => Fin.last d) from funext fun j => by simp]
     congr 1
     rw [sum_fin_addCases]
     refine Finset.sum_congr rfl fun G _ => ?_
     rw [Finset.sum_eq_single (fun _ : Fin p => Fin.last d)]
     · simp only [↓reduceIte, mul_one, insLastMat, Matrix.of_apply,
-        show (Fin.addCases G (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d + 1)) ∘ Fin.castAdd p = G from
+        show (Fin.addCases G (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d +
+          1)) ∘ Fin.castAdd p = G from
           funext fun i => by simp,
-        show (Fin.addCases G (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d + 1)) ∘ Fin.natAdd N =
+        show (Fin.addCases G (fun _ : Fin p => Fin.last d) : Fin (N + p) → Fin (d +
+          1)) ∘ Fin.natAdd N =
           (fun _ : Fin p => Fin.last d) from funext fun j => by simp]
     · intro g2 _ hne
       simp only [hne, ↓reduceIte, mul_zero,
-        show (Fin.addCases G g2 : Fin (N + p) → Fin (d + 1)) ∘ Fin.natAdd N = g2 from funext fun j => by simp]
+        show (Fin.addCases G g2 : Fin (N + p) → Fin (d + 1)) ∘ Fin.natAdd N =
+          g2 from funext fun j => by simp]
     · simp
   · intro g1 _ hne
     simp only [prodT, wy, Pi.single_apply, hne, ↓reduceIte, mul_zero, star_zero, zero_mul,
-      show (Fin.addCases F g1 : Fin (N + p) → Fin (d + 1)) ∘ Fin.natAdd N = g1 from funext fun j => by simp]
+      show (Fin.addCases F g1 : Fin (N + p) → Fin (d + 1)) ∘ Fin.natAdd N =
+        g1 from funext fun j => by simp]
   · simp
 
 open Classical in
+open scoped Classical ComplexOrder in
+private theorem branch_comparison_scalar :
+    ∀ {t : ℕ},
+    ∀ {N : ℕ},
+    ∀ {p : ℕ},
+    ∀ {d : ℕ},
+    ∀ (ht : t ≤ N),
+    ∀ (η : Nat.Partition t),
+    ∀ (_hηcol : (YoungDiagram.ofPartition η).colLen 0 ≤ d),
+    ∀ (α : Nat.Partition N),
+    ∀ (_hhor_ηα : IsHorizStripOver (YoungDiagram.ofPartition η) (YoungDiagram.ofPartition α)),
+    ∀ (ν : Nat.Partition (N + p)),
+    let T := insLastMat (N := N) (p := p) (d := d) ν
+    let Cα := centralProj (d := d + 1) α
+    let Cη := centralProj (d := d) η
+    let Pη := branchLift ht Cη
+    ∀ (cν : ℂ),
+    ∀ (_hmain_c : Cα * T * Pη = cν • (Cα * Pη)),
+    ∀ (_htr_RHS : Matrix.trace (Cα * Pη) = (spechtChar α 1 / spechtChar η 1) * Matrix.trace Cη),
+    ∀ (_htr_RHS_ne : Matrix.trace (Cα * Pη) ≠ 0),
+    ∀ (_htr_LHS : Matrix.trace (Cα * T * Pη) =
+      (N.factorial : ℂ) / (t.factorial * (N - t).factorial : ℕ) *
+        ((t.factorial * (N + p - t).factorial : ℕ) * Matrix.trace Cη /
+          ((N + p).factorial * spechtChar η 1 ^ 2) *
+          (spechtChar ν 1 * LinearMap.trace ℂ (spechtSpace ν)
+            (spechtAct ν (blockLeftAlg (ht.trans (Nat.le_add_right N p)) (centralIdempotent η) *
+              centralIdempotent ν * symIdemTail (ht.trans (Nat.le_add_right N p)) *
+              blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α)))))),
+    cν =
+    if IsHorizStripOver (YoungDiagram.ofPartition η) (YoungDiagram.ofPartition ν) ∧
+        YoungDiagram.ofPartition α ≤ YoungDiagram.ofPartition ν then
+      (spechtChar ν 1 / (((N + p).choose p : ℕ) : ℂ) / spechtChar α 1) *
+        ((sliceWeight ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition α).cells)
+            ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition η).cells) : ℚ) : ℂ)
+    else 0 := by
+  classical
+  intro t N p d ht η hηcol α hhor_ηα ν T Cα Cη Pη cν hmain_c htr_RHS htr_RHS_ne htr_LHS
+  have htr_eq := congrArg Matrix.trace hmain_c
+  rw [Matrix.trace_smul, smul_eq_mul, htr_LHS] at htr_eq
+  split_ifs with hcond
+  · obtain ⟨hhor_ην, hαν⟩ := hcond
+    set P_alg := blockLeftAlg (ht.trans (Nat.le_add_right N p)) (centralIdempotent η) *
+      centralIdempotent ν * symIdemTail (ht.trans (Nat.le_add_right N p))
+    have hP_idem : P_alg * P_alg = P_alg := by
+      simp only [P_alg]
+      rw [mul_three_mul_three _ _ _ _ _ _ (centralIdempotent_mul_comm ν _).symm
+        (symIdemTail_mul_comm_blockLeftAlg _ _) (centralIdempotent_mul_comm ν _),
+        ← map_mul, centralIdempotent_mul_self, centralIdempotent_mul_self, symIdemTail_mul_self]
+    have htr_P : LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν P_alg) = spechtChar η 1 := by
+      have hPe : P_alg = (blockLeftAlg (ht.trans (Nat.le_add_right N p)) (centralIdempotent η) *
+          symIdemTail (ht.trans (Nat.le_add_right N p))) * centralIdempotent ν := by
+        simp only [P_alg, mul_assoc, ← centralIdempotent_mul_comm]
+      rw [hPe, spechtAct_mul, spechtAct_centralIdempotent, ite_eq_left rfl, one_smul,
+        LinearMap.comp_id, trace_blockLeftAlg_centralIdempotent_mul_symIdemTail,
+          ite_eq_left hhor_ην]
+    have hslice := pieri_slice_alg_id_tail ht (Nat.le_add_right N p) η α ν hhor_ην hhor_ηα.1 hαν
+    have htr_slice : LinearMap.trace ℂ (spechtSpace ν)
+          (spechtAct ν (P_alg * blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α))) =
+        ((sliceWeight ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition α).cells)
+            ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition η).cells) /
+            ((((N + p) - t).choose ((N + p) - N) : ℕ) : ℚ) : ℚ) : ℂ) * spechtChar η 1 := by
+      calc LinearMap.trace ℂ (spechtSpace ν)
+            (spechtAct ν (P_alg * blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α)))
+          = LinearMap.trace ℂ (spechtSpace ν)
+              (spechtAct ν (P_alg * P_alg * blockLeftAlg (Nat.le_add_right N p)
+                (centralIdempotent α))) := by
+            rw [hP_idem]
+        _ = LinearMap.trace ℂ (spechtSpace ν)
+              (spechtAct ν (P_alg * blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α) *
+                P_alg)) := by
+            rw [mul_assoc P_alg P_alg, spechtAct_mul, LinearMap.trace_comp_comm',
+              ← spechtAct_mul, ← mul_assoc]
+        _ = _ := by rw [hslice, spechtAct_smul, map_smul, smul_eq_mul, htr_P]
+    rw [htr_slice, htr_RHS] at htr_eq
+    have hsubp : N + p - N = p := Nat.add_sub_cancel_left N p
+    have hchoose_eq : ((N + p - t).choose p * (N - t).factorial * p.factorial : ℕ) = (N +
+      p - t).factorial := by
+      have h1 := Nat.choose_mul_factorial_mul_factorial (show p ≤ N + p - t by omega)
+      have h2 : N + p - t - p = N - t := by omega
+      rw [h2] at h1; linarith
+    have hchoose_np : ((N + p).choose p * N.factorial * p.factorial : ℕ) = (N + p).factorial := by
+      have h1 := Nat.choose_mul_factorial_mul_factorial (Nat.le_add_left p N)
+      rw [Nat.add_sub_cancel] at h1; linarith
+    have hchoose_eqC : ((((N + p - t).choose p : ℕ) : ℂ) * ((N - t).factorial : ℂ) *
+      (p.factorial : ℂ)) =
+        ((N + p - t).factorial : ℂ) := by exact_mod_cast hchoose_eq
+    have hchoose_npC : ((((N + p).choose p : ℕ) : ℂ) * (N.factorial : ℂ) * (p.factorial : ℂ)) =
+        ((N + p).factorial : ℂ) := by exact_mod_cast hchoose_np
+    rw [hsubp, Rat.cast_div, Rat.cast_natCast] at htr_eq
+    have hfac_ne : (t.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+    have hNt_ne : ((N - t).factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+    have hNpt_ne : ((N + p - t).factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+    have hNp_ne : ((N + p).factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+    have hN_ne : (N.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+    have hp_ne : (p.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+    have hch1_ne : (((N + p - t).choose p : ℕ) : ℂ) ≠ 0 :=
+      Nat.cast_ne_zero.2 (Nat.choose_pos (by omega)).ne'
+    have hch2_ne : (((N + p).choose p : ℕ) : ℂ) ≠ 0 :=
+      Nat.cast_ne_zero.2 (Nat.choose_pos (Nat.le_add_left p N)).ne'
+    have hfα_ne : spechtChar α 1 ≠ 0 := spechtChar_one_ne_zero' α
+    have hfη_ne : spechtChar η 1 ≠ 0 := spechtChar_one_ne_zero' η
+    have htrCη_ne : Matrix.trace Cη ≠ 0 := trace_centralProj_ne_zero η hηcol
+    have hcancel : cν * ((spechtChar α 1 / spechtChar η 1) * Matrix.trace Cη) =
+        ((spechtChar ν 1 / (((N + p).choose p : ℕ) : ℂ) / spechtChar α 1) *
+          ((sliceWeight ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition α).cells)
+              ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition η).cells) : ℚ) :
+                ℂ)) *
+        ((spechtChar α 1 / spechtChar η 1) * Matrix.trace Cη) := by
+      rw [← htr_eq, Nat.cast_mul, Nat.cast_mul, ← hchoose_eqC, ← hchoose_npC]
+      field_simp [hfac_ne, hNt_ne, hNpt_ne, hNp_ne, hN_ne, hp_ne, hch1_ne, hch2_ne, hfα_ne,
+        hfη_ne, htrCη_ne]
+    exact mul_right_cancel₀ (mul_ne_zero (div_ne_zero hfα_ne hfη_ne) htrCη_ne) hcancel
+  · by_cases hhor_ην : IsHorizStripOver (YoungDiagram.ofPartition η) (YoungDiagram.ofPartition ν)
+    · have hnot_le : ¬ YoungDiagram.ofPartition α ≤ YoungDiagram.ofPartition ν :=
+        fun h => hcond ⟨hhor_ην, h⟩
+      have hnot_hor : ¬ IsHorizStripOver (YoungDiagram.ofPartition α)
+        (YoungDiagram.ofPartition ν) :=
+        fun h => hnot_le h.1
+      have hCαT0 : Cα * T * Cα = 0 := by
+        refine matrix_eq_of_quad_eq _ 0 fun v => ?_
+        rw [Matrix.zero_mulVec, dotProduct_zero]
+        set wy : (Fin p → Fin (d + 1)) → ℂ := Pi.single (fun _ : Fin p => Fin.last d) 1
+        have hwy : IsSymT wy := fun τ g => by
+          simp only [wy, Pi.single_apply]
+          have hiff : g ∘ ⇑τ = (fun _ : Fin p => Fin.last d) ↔ g =
+            (fun _ : Fin p => Fin.last d) := by
+            constructor
+            · intro h; funext j; have := congrFun h (τ⁻¹ j); simpa using this
+            · intro h; rw [h]; rfl
+          simp only [hiff]
+        rw [← eigenW_lastConst_eq_insLastMat α ν v]
+        exact eigenW_eq_zero_of_not_horiz v wy hwy hnot_hor
+      have hzero : Cα * T * Pη = 0 := by
+        have h1 : Cα * T = Cα * T * Cα := by
+          rw [Matrix.mul_assoc,
+            show T * Cα = Cα * T from (insLastMat_comm_tensorAction ν (centralIdempotent α)).symm,
+            ← Matrix.mul_assoc, show Cα * Cα = Cα from centralProj_mul_self α]
+        rw [h1, hCαT0, Matrix.zero_mul]
+      have htr0 : Matrix.trace (Cα * T * Pη) = 0 := by rw [hzero, Matrix.trace_zero]
+      rw [htr_LHS] at htr0
+      rw [htr0] at htr_eq
+      exact (mul_eq_zero.1 htr_eq.symm).resolve_right htr_RHS_ne
+    · set P_alg := blockLeftAlg (ht.trans (Nat.le_add_right N p)) (centralIdempotent η) *
+        centralIdempotent ν * symIdemTail (ht.trans (Nat.le_add_right N p))
+      have hP_zero : P_alg = 0 := by
+        have hP_idem : P_alg * P_alg = P_alg := by
+          simp only [P_alg]
+          rw [mul_three_mul_three _ _ _ _ _ _ (centralIdempotent_mul_comm ν _).symm
+            (symIdemTail_mul_comm_blockLeftAlg _ _) (centralIdempotent_mul_comm ν _),
+            ← map_mul, centralIdempotent_mul_self, centralIdempotent_mul_self,
+              symIdemTail_mul_self]
+        have hP_star : starAlg P_alg = P_alg := by
+          have hPe : P_alg = (blockLeftAlg (ht.trans (Nat.le_add_right N p))
+            (centralIdempotent η) *
+              symIdemTail (ht.trans (Nat.le_add_right N p))) * centralIdempotent ν := by
+            simp only [P_alg, mul_assoc, ← centralIdempotent_mul_comm]
+          rw [hPe, starAlg_mul, starAlg_mul, starAlg_centralIdempotent, starAlg_symIdemTail,
+            starAlg_blockLeftAlg, starAlg_centralIdempotent, symIdemTail_mul_comm_blockLeftAlg,
+            ← centralIdempotent_mul_comm]
+        refine eq_zero_of_herm_idem_of_trace_zero P_alg hP_idem hP_star fun β => ?_
+        have hPe : P_alg = (blockLeftAlg (ht.trans (Nat.le_add_right N p)) (centralIdempotent η) *
+            symIdemTail (ht.trans (Nat.le_add_right N p))) * centralIdempotent ν := by
+          simp only [P_alg, mul_assoc, ← centralIdempotent_mul_comm]
+        rw [hPe, spechtAct_mul, spechtAct_centralIdempotent]
+        by_cases hβ : ν = β
+        · subst hβ; rw [ite_eq_left rfl, one_smul, LinearMap.comp_id,
+            trace_blockLeftAlg_centralIdempotent_mul_symIdemTail, ite_eq_right hhor_ην]
+        · rw [ite_eq_right hβ, zero_smul, LinearMap.comp_zero, map_zero]
+      have hsz : spechtAct ν (0 : MonoidAlgebra ℂ (Perm (Fin (N + p)))) = 0 := by
+        ext ⟨x, hx⟩; simp [spechtAct]
+      rw [hP_zero, zero_mul, hsz, LinearMap.map_zero, mul_zero, mul_zero, mul_zero] at htr_eq
+      exact (mul_eq_zero.1 htr_eq.symm).resolve_right htr_RHS_ne
+
+open scoped Classical in
 /-- **Pointwise Formula (1)**: on the `(α, η)` branching isotypic space
 `centralProj α * branchLift ht (centralProj η)`, the `Fin.last d`-insertion operator `insLastMat ν`
-acts as the exact scalar `(f^ν / (C(N + p, p) * f^α)) * w(ν \ α, ν \ η)` (or `0` when `¬ (IsHorizStripOver η ν ∧ α ≤ ν)`). -/
+acts as the exact scalar `(f^ν / (C(N + p, p) * f^α)) * w(ν \ α, ν \ η)` (or `0` when `¬
+(IsHorizStripOver η ν ∧ α ≤ ν)`). -/
 private theorem centralProj_mul_insLastMat_mul_branchLift {t N p d : ℕ} (ht : t ≤ N)
     (η : Nat.Partition t) (hηcol : (YoungDiagram.ofPartition η).colLen 0 ≤ d)
     (α : Nat.Partition N)
@@ -3464,12 +3996,15 @@ private theorem centralProj_mul_insLastMat_mul_branchLift {t N p d : ℕ} (ht : 
   set Cα := centralProj (d := d + 1) α
   set Cη := centralProj (d := d) η
   set Pη := branchLift ht Cη
-  have hCη_comm : ∀ σ : Perm (Fin t), permTensorMat (d := d) σ * Cη = Cη * permTensorMat (d := d) σ := fun σ => by
+  have hCη_comm : ∀ σ : Perm (Fin t), permTensorMat (d := d) σ * Cη = Cη * permTensorMat (d :=
+    d) σ := fun σ => by
     have := centralIdempotent_mul_comm η (MonoidAlgebra.single σ (1 : ℂ))
-    simpa [Cη, centralProj, map_mul, tensorAction_single] using congrArg (tensorAction (d := d)) this
+    simpa [Cη, centralProj, map_mul, tensorAction_single] using congrArg (tensorAction (d :=
+      d)) this
   obtain ⟨cν, hmain_c⟩ := centralProj_mul_insLastMat_mul_branchLift_exists ht η hηcol α hhor_ηα ν
   have htr_RHS : Matrix.trace (Cα * Pη) = (spechtChar α 1 / spechtChar η 1) * Matrix.trace Cη := by
-    rw [trace_centralProj_mul_branchLift ht η α Cη hCη_comm (centralProj_mul_self η), ite_eq_left hhor_ηα]
+    rw [trace_centralProj_mul_branchLift ht η α Cη hCη_comm (centralProj_mul_self η),
+      ite_eq_left hhor_ηα]
   have htr_RHS_ne : Matrix.trace (Cα * Pη) ≠ 0 := by
     rw [htr_RHS]
     exact mul_ne_zero (div_ne_zero (spechtChar_one_ne_zero' α) (spechtChar_one_ne_zero' η))
@@ -3482,13 +4017,17 @@ private theorem centralProj_mul_insLastMat_mul_branchLift {t N p d : ℕ} (ht : 
     unfold Pη branchLift
     rw [Matrix.mul_smul, Matrix.mul_sum, Matrix.trace_smul, Matrix.trace_sum]
     have hterm : ∀ π : Perm (Fin N),
-        Matrix.trace (Cα * T * (permTensorMat (d := d + 1) π * liftCoh ht Cη * permTensorMat (d := d + 1) π⁻¹)) =
+        Matrix.trace (Cα * T * (permTensorMat (d := d + 1) π * liftCoh ht Cη *
+          permTensorMat (d := d + 1) π⁻¹)) =
         Matrix.trace (Cα * T * liftCoh ht Cη) := fun π => by
-      have hcomm : permTensorMat (d := d + 1) π * (Cα * T) = (Cα * T) * permTensorMat (d := d + 1) π := by
+      have hcomm : permTensorMat (d := d + 1) π * (Cα * T) = (Cα * T) * permTensorMat (d := d +
+        1) π := by
         have hC : permTensorMat (d := d + 1) π * Cα = Cα * permTensorMat (d := d + 1) π := by
           have := centralIdempotent_mul_comm α (MonoidAlgebra.single π (1 : ℂ))
-          simpa [Cα, centralProj, map_mul, tensorAction_single] using congrArg (tensorAction (d := d + 1)) this
-        rw [← Matrix.mul_assoc, hC, Matrix.mul_assoc, insLastMat_comm_permTensorMat, ← Matrix.mul_assoc]
+          simpa [Cα, centralProj, map_mul, tensorAction_single] using congrArg (tensorAction
+            (d := d + 1)) this
+        rw [← Matrix.mul_assoc, hC, Matrix.mul_assoc, insLastMat_comm_permTensorMat,
+          ← Matrix.mul_assoc]
       calc Matrix.trace (Cα * T * (permTensorMat π * liftCoh ht Cη * permTensorMat π⁻¹))
           = Matrix.trace ((Cα * T * permTensorMat π * liftCoh ht Cη) * permTensorMat π⁻¹) := by
             simp only [Matrix.mul_assoc]
@@ -3501,7 +4040,8 @@ private theorem centralProj_mul_insLastMat_mul_branchLift {t N p d : ℕ} (ht : 
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul,
       smul_eq_mul, ← trace_centralProj_mul_insLastMat_mul_liftCoh ht α ν Cη]
     ring
-  rw [trace_tensorAction_mul_liftCoh (ht.trans (Nat.le_add_right N p)) η Cη hCη_comm (centralProj_mul_self η)] at htr_LHS
+  rw [trace_tensorAction_mul_liftCoh (ht.trans (Nat.le_add_right N p)) η Cη hCη_comm
+    (centralProj_mul_self η)] at htr_LHS
   have htr_only : ∑ β : Nat.Partition (N + p), spechtChar β 1 *
         LinearMap.trace ℂ (spechtSpace β)
           (spechtAct β (blockLeftAlg (ht.trans (Nat.le_add_right N p)) (centralIdempotent η) *
@@ -3529,7 +4069,8 @@ private theorem centralProj_mul_insLastMat_mul_branchLift {t N p d : ℕ} (ht : 
       have h0 : LinearMap.trace ℂ (spechtSpace β)
           (spechtAct β (blockLeftAlg (ht.trans (Nat.le_add_right N p)) (centralIdempotent η) *
             symIdemTail (ht.trans (Nat.le_add_right N p)) *
-            (centralIdempotent ν * blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α)))) = 0 := by
+            (centralIdempotent ν * blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α)))) =
+              0 := by
         rw [spechtAct_mul, spechtAct_mul, spechtAct_mul, spechtAct_centralIdempotent,
           ite_eq_right (Ne.symm hne), zero_smul, LinearMap.zero_comp, LinearMap.comp_zero, map_zero]
       rw [h0, mul_zero]
@@ -3541,134 +4082,14 @@ private theorem centralProj_mul_insLastMat_mul_branchLift {t N p d : ℕ} (ht : 
         (spechtChar ν 1 / (((N + p).choose p : ℕ) : ℂ) / spechtChar α 1) *
           ((sliceWeight ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition α).cells)
               ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition η).cells) : ℚ) : ℂ)
-      else 0 := by
-    have htr_eq := congrArg Matrix.trace hmain_c
-    rw [Matrix.trace_smul, smul_eq_mul, htr_LHS] at htr_eq
-    split_ifs with hcond
-    · obtain ⟨hhor_ην, hαν⟩ := hcond
-      set P_alg := blockLeftAlg (ht.trans (Nat.le_add_right N p)) (centralIdempotent η) *
-        centralIdempotent ν * symIdemTail (ht.trans (Nat.le_add_right N p))
-      have hP_idem : P_alg * P_alg = P_alg := by
-        simp only [P_alg]
-        rw [mul_three_mul_three _ _ _ _ _ _ (centralIdempotent_mul_comm ν _).symm
-          (symIdemTail_mul_comm_blockLeftAlg _ _) (centralIdempotent_mul_comm ν _),
-          ← map_mul, centralIdempotent_mul_self, centralIdempotent_mul_self, symIdemTail_mul_self]
-      have htr_P : LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν P_alg) = spechtChar η 1 := by
-        have hPe : P_alg = (blockLeftAlg (ht.trans (Nat.le_add_right N p)) (centralIdempotent η) *
-            symIdemTail (ht.trans (Nat.le_add_right N p))) * centralIdempotent ν := by
-          simp only [P_alg, mul_assoc, ← centralIdempotent_mul_comm]
-        rw [hPe, spechtAct_mul, spechtAct_centralIdempotent, ite_eq_left rfl, one_smul,
-          LinearMap.comp_id, trace_blockLeftAlg_centralIdempotent_mul_symIdemTail, ite_eq_left hhor_ην]
-      have hslice := pieri_slice_alg_id_tail ht (Nat.le_add_right N p) η α ν hhor_ην hhor_ηα.1 hαν
-      have htr_slice : LinearMap.trace ℂ (spechtSpace ν)
-            (spechtAct ν (P_alg * blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α))) =
-          ((sliceWeight ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition α).cells)
-              ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition η).cells) /
-              ((((N + p) - t).choose ((N + p) - N) : ℕ) : ℚ) : ℚ) : ℂ) * spechtChar η 1 := by
-        calc LinearMap.trace ℂ (spechtSpace ν)
-              (spechtAct ν (P_alg * blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α)))
-            = LinearMap.trace ℂ (spechtSpace ν)
-                (spechtAct ν (P_alg * P_alg * blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α))) := by
-              rw [hP_idem]
-          _ = LinearMap.trace ℂ (spechtSpace ν)
-                (spechtAct ν (P_alg * blockLeftAlg (Nat.le_add_right N p) (centralIdempotent α) * P_alg)) := by
-              rw [mul_assoc P_alg P_alg, spechtAct_mul, LinearMap.trace_comp_comm', ← spechtAct_mul, ← mul_assoc]
-          _ = _ := by rw [hslice, spechtAct_smul, map_smul, smul_eq_mul, htr_P]
-      rw [htr_slice, htr_RHS] at htr_eq
-      have hsubp : N + p - N = p := Nat.add_sub_cancel_left N p
-      have hchoose_eq : ((N + p - t).choose p * (N - t).factorial * p.factorial : ℕ) = (N + p - t).factorial := by
-        have h1 := Nat.choose_mul_factorial_mul_factorial (show p ≤ N + p - t by omega)
-        have h2 : N + p - t - p = N - t := by omega
-        rw [h2] at h1; linarith
-      have hchoose_np : ((N + p).choose p * N.factorial * p.factorial : ℕ) = (N + p).factorial := by
-        have h1 := Nat.choose_mul_factorial_mul_factorial (Nat.le_add_left p N)
-        rw [Nat.add_sub_cancel] at h1; linarith
-      have hchoose_eqC : ((((N + p - t).choose p : ℕ) : ℂ) * ((N - t).factorial : ℂ) * (p.factorial : ℂ)) =
-          ((N + p - t).factorial : ℂ) := by exact_mod_cast hchoose_eq
-      have hchoose_npC : ((((N + p).choose p : ℕ) : ℂ) * (N.factorial : ℂ) * (p.factorial : ℂ)) =
-          ((N + p).factorial : ℂ) := by exact_mod_cast hchoose_np
-      rw [hsubp, Rat.cast_div, Rat.cast_natCast] at htr_eq
-      have hfac_ne : (t.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
-      have hNt_ne : ((N - t).factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
-      have hNpt_ne : ((N + p - t).factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
-      have hNp_ne : ((N + p).factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
-      have hN_ne : (N.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
-      have hp_ne : (p.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
-      have hch1_ne : (((N + p - t).choose p : ℕ) : ℂ) ≠ 0 :=
-        Nat.cast_ne_zero.2 (Nat.choose_pos (by omega)).ne'
-      have hch2_ne : (((N + p).choose p : ℕ) : ℂ) ≠ 0 :=
-        Nat.cast_ne_zero.2 (Nat.choose_pos (Nat.le_add_left p N)).ne'
-      have hfα_ne : spechtChar α 1 ≠ 0 := spechtChar_one_ne_zero' α
-      have hfη_ne : spechtChar η 1 ≠ 0 := spechtChar_one_ne_zero' η
-      have htrCη_ne : Matrix.trace Cη ≠ 0 := trace_centralProj_ne_zero η hηcol
-      have hcancel : cν * ((spechtChar α 1 / spechtChar η 1) * Matrix.trace Cη) =
-          ((spechtChar ν 1 / (((N + p).choose p : ℕ) : ℂ) / spechtChar α 1) *
-            ((sliceWeight ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition α).cells)
-                ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition η).cells) : ℚ) : ℂ)) *
-          ((spechtChar α 1 / spechtChar η 1) * Matrix.trace Cη) := by
-        rw [← htr_eq, Nat.cast_mul, Nat.cast_mul, ← hchoose_eqC, ← hchoose_npC]
-        field_simp [hfac_ne, hNt_ne, hNpt_ne, hNp_ne, hN_ne, hp_ne, hch1_ne, hch2_ne, hfα_ne, hfη_ne, htrCη_ne]
-      exact mul_right_cancel₀ (mul_ne_zero (div_ne_zero hfα_ne hfη_ne) htrCη_ne) hcancel
-    · by_cases hhor_ην : IsHorizStripOver (YoungDiagram.ofPartition η) (YoungDiagram.ofPartition ν)
-      · have hnot_le : ¬ YoungDiagram.ofPartition α ≤ YoungDiagram.ofPartition ν := fun h => hcond ⟨hhor_ην, h⟩
-        have hnot_hor : ¬ IsHorizStripOver (YoungDiagram.ofPartition α) (YoungDiagram.ofPartition ν) :=
-          fun h => hnot_le h.1
-        have hCαT0 : Cα * T * Cα = 0 := by
-          refine matrix_eq_of_quad_eq _ 0 fun v => ?_
-          rw [Matrix.zero_mulVec, dotProduct_zero]
-          set wy : (Fin p → Fin (d + 1)) → ℂ := Pi.single (fun _ : Fin p => Fin.last d) 1
-          have hwy : IsSymT wy := fun τ g => by
-            simp only [wy, Pi.single_apply]
-            have hiff : g ∘ ⇑τ = (fun _ : Fin p => Fin.last d) ↔ g = (fun _ : Fin p => Fin.last d) := by
-              constructor
-              · intro h; funext j; have := congrFun h (τ⁻¹ j); simpa using this
-              · intro h; rw [h]; rfl
-            simp only [hiff]
-          rw [← eigenW_lastConst_eq_insLastMat α ν v]
-          exact eigenW_eq_zero_of_not_horiz v wy hwy hnot_hor
-        have hzero : Cα * T * Pη = 0 := by
-          have h1 : Cα * T = Cα * T * Cα := by
-            rw [Matrix.mul_assoc,
-              show T * Cα = Cα * T from (insLastMat_comm_tensorAction ν (centralIdempotent α)).symm,
-              ← Matrix.mul_assoc, show Cα * Cα = Cα from centralProj_mul_self α]
-          rw [h1, hCαT0, Matrix.zero_mul]
-        have htr0 : Matrix.trace (Cα * T * Pη) = 0 := by rw [hzero, Matrix.trace_zero]
-        rw [htr_LHS] at htr0
-        rw [htr0] at htr_eq
-        exact (mul_eq_zero.1 htr_eq.symm).resolve_right htr_RHS_ne
-      · set P_alg := blockLeftAlg (ht.trans (Nat.le_add_right N p)) (centralIdempotent η) *
-          centralIdempotent ν * symIdemTail (ht.trans (Nat.le_add_right N p))
-        have hP_zero : P_alg = 0 := by
-          have hP_idem : P_alg * P_alg = P_alg := by
-            simp only [P_alg]
-            rw [mul_three_mul_three _ _ _ _ _ _ (centralIdempotent_mul_comm ν _).symm
-              (symIdemTail_mul_comm_blockLeftAlg _ _) (centralIdempotent_mul_comm ν _),
-              ← map_mul, centralIdempotent_mul_self, centralIdempotent_mul_self, symIdemTail_mul_self]
-          have hP_star : starAlg P_alg = P_alg := by
-            have hPe : P_alg = (blockLeftAlg (ht.trans (Nat.le_add_right N p)) (centralIdempotent η) *
-                symIdemTail (ht.trans (Nat.le_add_right N p))) * centralIdempotent ν := by
-              simp only [P_alg, mul_assoc, ← centralIdempotent_mul_comm]
-            rw [hPe, starAlg_mul, starAlg_mul, starAlg_centralIdempotent, starAlg_symIdemTail,
-              starAlg_blockLeftAlg, starAlg_centralIdempotent, symIdemTail_mul_comm_blockLeftAlg,
-              ← centralIdempotent_mul_comm]
-          refine eq_zero_of_herm_idem_of_trace_zero P_alg hP_idem hP_star fun β => ?_
-          have hPe : P_alg = (blockLeftAlg (ht.trans (Nat.le_add_right N p)) (centralIdempotent η) *
-              symIdemTail (ht.trans (Nat.le_add_right N p))) * centralIdempotent ν := by
-            simp only [P_alg, mul_assoc, ← centralIdempotent_mul_comm]
-          rw [hPe, spechtAct_mul, spechtAct_centralIdempotent]
-          by_cases hβ : ν = β
-          · subst hβ; rw [ite_eq_left rfl, one_smul, LinearMap.comp_id,
-              trace_blockLeftAlg_centralIdempotent_mul_symIdemTail, ite_eq_right hhor_ην]
-          · rw [ite_eq_right hβ, zero_smul, LinearMap.comp_zero, map_zero]
-        have hsz : spechtAct ν (0 : MonoidAlgebra ℂ (Perm (Fin (N + p)))) = 0 := by
-          ext ⟨x, hx⟩; simp [spechtAct]
-        rw [hP_zero, zero_mul, hsz, LinearMap.map_zero, mul_zero, mul_zero, mul_zero] at htr_eq
-        exact (mul_eq_zero.1 htr_eq.symm).resolve_right htr_RHS_ne
+      else 0 :=
+    @branch_comparison_scalar t N p d ht η hηcol α hhor_ηα ν cν hmain_c htr_RHS htr_RHS_ne htr_LHS
   rw [← hcν_eq]; exact hmain_c
 
 open Classical in
 /-- Vector corollary of Pointwise Formula (1): if `v` lies in the `(α, η)` branching isotypic space,
-then `eigenW v (Pi.single (const (Fin.last d)) 1) α ν` equals the exact slice-weight scalar times `‖v‖²`. -/
+then `eigenW v (Pi.single (const (Fin.last d)) 1) α ν` equals the exact slice-weight scalar
+times `‖v‖²`. -/
 private theorem eigenW_lastConst_of_branchLift {t N p d : ℕ} (ht : t ≤ N)
     (η : Nat.Partition t) (hηcol : (YoungDiagram.ofPartition η).colLen 0 ≤ d)
     (α : Nat.Partition N)
@@ -3704,7 +4125,10 @@ if `S ⊆ R`, `IsLegalRemoval γ R`, and `¬ IsLegalRemoval γ S`, then `sliceWe
 theorem sliceWeight_eq_zero_of_not_isLegalRemoval_subset {γ : YoungDiagram}
     {S R : Finset (ℕ × ℕ)} (hSR : S ⊆ R) (hR : IsLegalRemoval γ R) (hnot : ¬ IsLegalRemoval γ S) :
     sliceWeight S R = 0 := by
-  have hSsubγ : S ⊆ γ.cells := hSR.trans (by obtain ⟨μ, _, hsd⟩ := hR; rw [hsd]; exact Finset.sdiff_subset)
+  have hSsubγ : S ⊆ γ.cells := by
+    obtain ⟨μ, _, hsd⟩ := hR
+    rw [hsd] at hSR
+    exact hSR.trans Finset.sdiff_subset
   have hS_full : S ⊆ fullStrip γ := hSR.trans (subset_fullStrip_of_isLegalRemoval hR)
   have hnotDC : ¬ IsLowerSet ((γ.cells \ S : Finset (ℕ × ℕ)) : Set (ℕ × ℕ)) := by
     intro hDC
@@ -3749,7 +4173,8 @@ theorem sliceWeight_eq_zero_of_not_isLegalRemoval_subset {γ : YoungDiagram}
     have hpos : 0 < γ.colLen j :=
       (YoungDiagram.mem_iff_lt_colLen).1 ((YoungDiagram.mem_iff_lt_rowLen).2 hj)
     have hb1_le : b.1 ≤ a.1 := by
-      have hb_col : b.1 < γ.colLen b.2 := (YoungDiagram.mem_iff_lt_colLen).1 ((YoungDiagram.mem_cells _).1 hbγ)
+      have hb_col : b.1 < γ.colLen b.2 := (YoungDiagram.mem_iff_lt_colLen).1
+        ((YoungDiagram.mem_cells _).1 hbγ)
       have hanti : γ.colLen b.2 ≤ γ.colLen a.2 := γ.colLen_anti a.2 b.2 hab.2
       rw [ha2] at hanti
       omega
@@ -3769,10 +4194,12 @@ theorem sliceWeight_eq_zero_of_not_isLegalRemoval_subset {γ : YoungDiagram}
       | succ m ih =>
         have hcur : (a.1, a.2 + m) ∈ S := ih (by omega)
         have hnxtγ : (a.1, a.2 + m + 1) ∈ γ.cells :=
-          (YoungDiagram.mem_cells _).2 (γ.isLowerSet (show (a.1, a.2 + m + 1) ≤ b from ⟨hb1_eq.ge, by omega⟩)
+          (YoungDiagram.mem_cells _).2 (γ.isLowerSet (show (a.1, a.2 + m + 1) ≤
+            b from ⟨hb1_eq.ge, by omega⟩)
             ((YoungDiagram.mem_cells _).1 hbγ))
         have hnxtR : (a.1, a.2 + m + 1) ∈ R := by
-          -- Since `(a.1, a.2 + m) ∈ S ⊆ R` and `γ \ R` is downward closed, `(a.1, a.2 + m + 1) ∉ γ \ R`.
+          -- Since `(a.1, a.2 + m) ∈ S ⊆ R` and `γ \ R` is downward closed, `(a.1, a.2 + m +
+          -- 1) ∉ γ \ R`.
           obtain ⟨μR, hμR_hor, hμR_sdiff⟩ := hR
           by_contra hnotR
           have hmem_μR : (a.1, a.2 + m + 1) ∈ μR.cells := by
@@ -3799,7 +4226,8 @@ theorem sliceWeight_eq_zero_of_not_isLegalRemoval_subset {γ : YoungDiagram}
     simp only [boxContent]; push_cast; ring
   rw [hdiff]; norm_num
 
-/-- Left inverse `B * C = I` on `T.powerset` (from `cohMatC_mul_cohMatB` + `Matrix.mul_eq_one_comm`). -/
+/-- Left inverse `B * C = I` on `T.powerset` (from `cohMatC_mul_cohMatB` +
+`Matrix.mul_eq_one_comm`). -/
 private theorem cohMatB_mul_cohMatC (q p : ℕ) {T R : Finset (ℕ × ℕ)} (hRT : R ⊆ T)
     (hInj : Set.InjOn boxContent (T : Set (ℕ × ℕ))) (hTp : T.card ≤ p)
     (hpos : ∀ x ∈ T, (0 : ℤ) < (q : ℤ) - 1 + boxContent x) :
@@ -3843,7 +4271,8 @@ private theorem cohMatB_mul_cohMatC (q p : ℕ) {T R : Finset (ℕ × ℕ)} (hRT
       rw [Matrix.det_mul, h0, zero_mul, Matrix.det_one] at this
       exact zero_ne_one this
   have hmB : mB = mC⁻¹ := by
-    rw [← Matrix.one_mul mB, ← Matrix.nonsing_inv_mul mC hdet, Matrix.mul_assoc, hCB, Matrix.mul_one]
+    rw [← Matrix.one_mul mB, ← Matrix.nonsing_inv_mul mC hdet, Matrix.mul_assoc, hCB,
+      Matrix.mul_one]
   have hBC : mB * mC = 1 := by rw [hmB, Matrix.nonsing_inv_mul mC hdet]
   have hent := congrFun (congrFun hBC ⟨T, Finset.mem_powerset.2 (Subset.refl T)⟩)
     ⟨R, Finset.mem_powerset.2 hRT⟩
@@ -3872,7 +4301,8 @@ private theorem sum_cohMatC_eq_one (q p : ℕ) {R : Finset (ℕ × ℕ)}
     _ = ∑ S ∈ R.powerset, ∑ K ∈ R.powerset, cohMatC q p R S * cohMatB q p S K := by
         refine Finset.sum_congr rfl fun S hS => ?_
         rw [Finset.mul_sum]
-        refine Finset.sum_subset (Finset.powerset_mono.2 (Finset.mem_powerset.1 hS)) fun K _ hKS => ?_
+        refine Finset.sum_subset (Finset.powerset_mono.2
+          (Finset.mem_powerset.1 hS)) fun K _ hKS => ?_
         have hnot : ¬ K ⊆ S := fun h => hKS (Finset.mem_powerset.2 h)
         simp [cohMatB, hnot]
     _ = ∑ K ∈ R.powerset, ∑ S ∈ R.powerset, cohMatC q p R S * cohMatB q p S K := Finset.sum_comm
@@ -3901,7 +4331,8 @@ private theorem schurPoly_compDiag_add_cols {d t s : ℕ} (η : YoungDiagram) (h
     apply Matrix.ext; intro i j
     simp only [alternantMatrix, Matrix.of_apply, Matrix.diagonal_mul, hrow_eq j, pow_add]
     ring
-  have hdet_eq : (alternantMatrix μ' X).det = (∏ i : Fin d, X i) ^ k * (alternantMatrix μ X).det := by
+  have hdet_eq : (alternantMatrix μ' X).det = (∏ i : Fin d, X i) ^ k *
+    (alternantMatrix μ X).det := by
     rw [halt, Matrix.det_mul, Matrix.det_diagonal, Finset.prod_pow]
   have hmul : ((∏ i : Fin d, X i) ^ k * schurPoly μ X) * (vandermondeRev X).det =
       schurPoly μ' X * (vandermondeRev X).det := by
@@ -3970,7 +4401,8 @@ private theorem comm_perm_unitary_mul_centralProj {M d : ℕ}
     have h0 := tensorPoly_eq_zero_of_unitary
       (Matrix.of fun a b => (if a = f then X b g else 0) - (if b = g then X f a else 0))
       (fun U hU => by
-        have h1 : ((tensorMat (fun _ : Fin M => U)) * X - X * tensorMat (fun _ : Fin M => U)) f g = 0 := by
+        have h1 : ((tensorMat (fun _ : Fin M => U)) * X - X *
+          tensorMat (fun _ : Fin M => U)) f g = 0 := by
           have := congrFun (congrFun (sub_eq_zero.2 (hunit ⟨U, hU⟩)) f) g
           exact this
         simp only [Matrix.of_apply]
@@ -4032,7 +4464,8 @@ private theorem comm_perm_unitary_mul_centralProj {M d : ℕ}
       _ = H := by rw [← map_mul, youngIdempotent_mul_self, weightProj_mul_self]; rfl
   have hH_tr : Matrix.trace H = 1 := trace_youngWeightMat_hwFill α hαcol
   have hXH : X * H = H * X := by
-    calc X * H = (X * Eα) * weightProj (d := d) m0 := by simp only [H, youngWeightMat, Eα, Matrix.mul_assoc]
+    calc X * H = (X * Eα) * weightProj (d := d) m0 := by simp only [H, youngWeightMat, Eα,
+      Matrix.mul_assoc]
       _ = Eα * (X * weightProj (d := d) m0) := by rw [← hTA (youngIdempotent α), Matrix.mul_assoc]
       _ = H * X := by rw [← hW m0, ← Matrix.mul_assoc]; rfl
   obtain ⟨c, hc⟩ := rankOne_idem_comm_eq_smul H X hH_idem hH_tr hXH
@@ -4049,14 +4482,20 @@ private theorem comm_perm_unitary_mul_centralProj {M d : ℕ}
         Matrix.mul_one, Matrix.one_mul]
     calc tensorMat (fun _ => A) * (Cα * (X - c • 1) * Cα)
         = (tensorMat (fun _ => A) * Cα) * (X - c • 1) * Cα := by simp only [Matrix.mul_assoc]
-      _ = Cα * (tensorMat (fun _ => A) * (X - c • 1)) * Cα := by rw [hCA]; simp only [Matrix.mul_assoc]
-      _ = Cα * (X - c • 1) * (tensorMat (fun _ => A) * Cα) := by rw [hsub]; simp only [Matrix.mul_assoc]
-      _ = Cα * (X - c • 1) * Cα * tensorMat (fun _ => A) := by rw [hCA]; simp only [Matrix.mul_assoc]
-  have hR_comm_perm : ∀ σ : Perm (Fin M), permTensorMat (d := d) σ * R = R * permTensorMat (d := d) σ := fun σ => by
+      _ = Cα * (tensorMat (fun _ => A) * (X - c • 1)) * Cα :=
+        by rw [hCA]; simp only [Matrix.mul_assoc]
+      _ = Cα * (X - c • 1) * (tensorMat (fun _ => A) * Cα) :=
+        by rw [hsub]; simp only [Matrix.mul_assoc]
+      _ = Cα * (X - c • 1) * Cα * tensorMat (fun _ => A) :=
+        by rw [hCA]; simp only [Matrix.mul_assoc]
+  have hR_comm_perm : ∀ σ : Perm (Fin M), permTensorMat (d := d) σ * R = R * permTensorMat (d :=
+    d) σ := fun σ => by
     have hCσ : permTensorMat (d := d) σ * Cα = Cα * permTensorMat (d := d) σ := by
-      have := congrArg (tensorAction (d := d)) (centralIdempotent_mul_comm α (MonoidAlgebra.single σ (1 : ℂ)))
+      have := congrArg (tensorAction (d := d)) (centralIdempotent_mul_comm α
+        (MonoidAlgebra.single σ (1 : ℂ)))
       simpa [Cα, centralProj, map_mul, tensorAction_single] using this
-    have hsub : permTensorMat (d := d) σ * (X - c • 1) = (X - c • 1) * permTensorMat (d := d) σ := by
+    have hsub : permTensorMat (d := d) σ * (X - c • 1) = (X - c • 1) * permTensorMat (d :=
+      d) σ := by
       rw [Matrix.mul_sub, Matrix.sub_mul, hperm σ, Matrix.mul_smul, Matrix.smul_mul,
         Matrix.mul_one, Matrix.one_mul]
     calc permTensorMat σ * (Cα * (X - c • 1) * Cα)
@@ -4071,9 +4510,11 @@ private theorem comm_perm_unitary_mul_centralProj {M d : ℕ}
       unfold youngIdempotent; rw [mul_smul_comm, hsy]
     simpa [Cα, Eα, centralProj, map_mul] using congrArg (tensorAction (d := d)) h1
   have hRH : R * H = 0 := by
-    have hsubH : (X - c • 1) * H = 0 := by rw [Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul, hc, sub_self]
+    have hsubH : (X - c • 1) * H = 0 := by rw [Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul,
+      hc, sub_self]
     have hCH : Cα * H = H := by
-      calc Cα * H = (Cα * Eα) * weightProj (d := d) m0 := by simp only [H, youngWeightMat, Eα, Matrix.mul_assoc]
+      calc Cα * H = (Cα * Eα) * weightProj (d := d) m0 := by simp only [H, youngWeightMat, Eα,
+        Matrix.mul_assoc]
         _ = H := by rw [hCE]; rfl
     calc R * H = Cα * ((X - c • 1) * (Cα * H)) := by simp only [R, Matrix.mul_assoc]
       _ = Cα * ((X - c • 1) * H) := by rw [hCH]
@@ -4090,8 +4531,10 @@ private theorem comm_perm_unitary_mul_centralProj {M d : ℕ}
       have hvec : (R * Eα) *ᵥ Pi.single f0 1 = 0 := by
         have hW1 : Eα *ᵥ Pi.single f0 1 = H *ᵥ Pi.single f0 1 := by
           funext h
-          simp only [H, youngWeightMat, Eα, weightProj, Matrix.mul_diagonal, Matrix.mulVec, dotProduct,
-            Pi.single_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+          simp only [H, youngWeightMat, Eα, weightProj, Matrix.mul_diagonal, Matrix.mulVec,
+            dotProduct,
+            Pi.single_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
+              ↓reduceIte]
           rw [ite_eq_left rfl]
         rw [← Matrix.mulVec_mulVec, hW1, Matrix.mulVec_mulVec, hRH, Matrix.zero_mulVec]
       have h2 := congrFun (show (tensorMat (fun _ : Fin M => A) * (R * Eα)) *ᵥ Pi.single f0 1 = 0 by
@@ -4100,7 +4543,8 @@ private theorem comm_perm_unitary_mul_centralProj {M d : ℕ}
     have hBA := mul_tensorAction_rowSym_eq_zero α hαcol (R * Eα) hBN
     have hE2 : (R * Eα) * Eα = R * Eα := by
       rw [Matrix.mul_assoc, ← map_mul, youngIdempotent_mul_self]
-    rw [← hE2, Matrix.mul_assoc, tensorAction_youngIdempotent_mul_rowSym, Matrix.mul_smul, hE2] at hBA
+    rw [← hE2, Matrix.mul_assoc, tensorAction_youngIdempotent_mul_rowSym, Matrix.mul_smul,
+      hE2] at hBA
     exact (smul_eq_zero.1 hBA).resolve_left
       (Nat.cast_ne_zero.2 (Finset.card_ne_zero_of_mem (YoungTab.one_mem_rowStab _)))
   have hR0 : R = 0 := by
@@ -4132,14 +4576,16 @@ theorem compDiag_card_eq {d s : ℕ} (η : YoungDiagram) (hcol : η.colLen 0 ≤
   have hrow_le : ∀ i, η.rowLen i ≤ s := fun i => (rowLen_le_card η i).trans hle
   have hsum_card : ∀ (μ : YoungDiagram), μ.colLen 0 ≤ d → μ.card = ∑ i ∈ range d, μ.rowLen i := by
     intro μ hμcol
-    have hcells : μ.cells = (range d).biUnion fun i => (range (μ.rowLen i)).image fun j => (i, j) := by
+    have hcells : μ.cells = (range d).biUnion fun i => (range (μ.rowLen i)).image fun j => (i,
+      j) := by
       ext ⟨i, j⟩
       simp only [YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen, Finset.mem_biUnion,
         Finset.mem_range, Finset.mem_image, Prod.mk.injEq]
       constructor
       · intro hj
         have hi : i < μ.colLen 0 := by
-          by_contra hc; rw [(YoungAux.rowLen_eq_zero_iff μ i).2 (not_lt.1 hc)] at hj; exact Nat.not_lt_zero _ hj
+          by_contra hc; rw [(YoungAux.rowLen_eq_zero_iff μ i).2
+            (not_lt.1 hc)] at hj; exact Nat.not_lt_zero _ hj
         exact ⟨i, lt_of_lt_of_le hi hμcol, j, hj, rfl, rfl⟩
       · rintro ⟨i', _, j', hj', rfl, rfl⟩; exact hj'
     rw [YoungDiagram.card, hcells, Finset.card_biUnion]
@@ -4193,7 +4639,8 @@ private theorem fillContent_last_of_PsiM_ne_zero {s n : ℕ} {F : Fin (s * (n + 
       | zero => exact absurd (by simpa using hx) hne_last
       | succ y0 =>
         have hy0 : F (eB (l, y0)) = Fin.last (n + 1) := by simpa using hx
-        have hset : (univ.filter fun y : Fin (n + 1) => F (eB (l, y)) = Fin.last (n + 1)) = {y0} := by
+        have hset : (univ.filter fun y : Fin (n + 1) => F (eB (l, y)) = Fin.last (n + 1)) =
+          {y0} := by
           ext y; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
           exact ⟨fun h => hinj (h.trans hy0.symm), fun h => h ▸ hy0⟩
         rw [hset, Finset.card_singleton]
@@ -4208,9 +4655,11 @@ private theorem fillContent_last_of_PsiM_ne_zero {s n : ℕ} {F : Fin (s * (n + 
     have h1 : (univ.filter fun k : Fin (s * (n + 1)) => F k = Fin.last (n + 1)).card =
         (univ.filter fun p : Fin s × Fin (n + 1) => F (eB p) = Fin.last (n + 1)).card :=
       Finset.card_bij (fun k _ => eB.symm k)
-        (fun k hk => Finset.mem_filter.2 ⟨Finset.mem_univ _, by simpa using (Finset.mem_filter.1 hk).2⟩)
+        (fun k hk => Finset.mem_filter.2 ⟨Finset.mem_univ _,
+          by simpa using (Finset.mem_filter.1 hk).2⟩)
         (fun _ _ _ _ h => eB.symm.injective h)
-        (fun p hp => ⟨eB p, Finset.mem_filter.2 ⟨Finset.mem_univ _, (Finset.mem_filter.1 hp).2⟩, by simp⟩)
+        (fun p hp => ⟨eB p, Finset.mem_filter.2 ⟨Finset.mem_univ _, (Finset.mem_filter.1 hp).2⟩,
+          by simp⟩)
     rw [h1, Finset.card_eq_sum_ones, Finset.sum_filter, Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun l _ => ?_
     rw [Finset.card_eq_sum_ones, Finset.sum_filter]
@@ -4239,7 +4688,8 @@ private theorem branchLift_one_apply {t N d : ℕ} (ht : t ≤ N) (F G : Fin N �
       rw [ite_eq_left rfl, Finset.sum_eq_single mf]
       · simp [weightProj, mf]
       · intro m _ hm
-        have hne : fillContent f ≠ fun a => (m a).1 := fun h => hm (funext fun a => Fin.ext (congrFun h a).symm)
+        have hne : fillContent f ≠ fun a => (m a).1 := fun h => hm (funext fun a => Fin.ext
+          (congrFun h a).symm)
         simp [weightProj, hne]
       · simp
     · rw [ite_eq_right hfg]
@@ -4277,7 +4727,8 @@ private theorem branchLift_one_apply {t N d : ℕ} (ht : t ≤ N) (F G : Fin N �
       · intro m _ hm
         have hne : fillContent F ≠ Fin.snoc (α := fun _ => ℕ) (fun a => (m a).1) (N - t) := fun h =>
           hm (funext fun a => Fin.ext (by
-            have := congrFun h a.castSucc; simp [mF] at this ⊢; exact this.symm))
+            have heq := congrFun h a.castSucc
+            simpa [mF] using heq.symm))
         simp [hne]
       · simp
     · rw [ite_eq_right (fun h => hlast h.2)]
@@ -4305,9 +4756,1025 @@ private theorem blockDiagLast_last_last {d : ℕ} (A : Matrix (Fin d) (Fin d) �
   simp [blockDiagLast]
 
 open scoped ComplexOrder in
+open scoped Classical in
+private theorem branchLift_one_mul_Psi :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {t : ℕ},
+    ∀ (ht : t ≤ s),
+    ∀ (η : t.Partition),
+    let N := s * (n + 1)
+    let M := N - t
+    ∀ (hM : M ≤ N),
+    ∀ (_hNsubM : N - M = t),
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    branchLift (d := n + 1) hM (1 : Matrix (Fin M → Fin (n + 1)) _ ℂ) * (PsiM (s := s) (n := n) *
+      Pη) =
+    PsiM (s := s) (n := n) * Pη := by
+  classical
+  intro s n t ht η N M hM hNsubM Cη Pη
+  ext F G
+  rw [Matrix.mul_apply, Finset.sum_eq_single F]
+  · rw [branchLift_one_apply, hNsubM]
+    by_cases hlast : fillContent F (Fin.last (n + 1)) = t
+    · rw [ite_eq_left ⟨rfl, hlast⟩, one_mul]
+    · rw [ite_eq_right (fun h => hlast h.2), zero_mul]
+      symm
+      rw [Matrix.mul_apply]
+      refine Finset.sum_eq_zero fun b _ => ?_
+      by_cases hPsi0 : PsiM (s := s) (n := n) F b = 0
+      · rw [hPsi0, zero_mul]
+      · have hbc := fillContent_last_of_PsiM_ne_zero hPsi0
+        by_cases hP0 : Pη b G = 0
+        · rw [hP0, mul_zero]
+        · exfalso; apply hlast; rw [hbc]
+          simp only [Pη, branchLift, Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul] at hP0
+          obtain ⟨π, -, hπ⟩ := Finset.exists_ne_zero_of_sum_ne_zero (right_ne_zero_of_mul hP0)
+          have hent : (permTensorMat (d := n + 2) π * liftCoh ht Cη * permTensorMat (d := n +
+            2) π⁻¹) b G =
+              liftCoh ht Cη (b ∘ ⇑π) (G ∘ ⇑π) := by
+            simp only [Matrix.mul_apply, permTensorMat_apply, ite_mul, one_mul, zero_mul,
+              Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, mul_ite, mul_one, mul_zero]
+            rw [Finset.sum_eq_single (G ∘ ⇑π)]
+            · have hEq : G = (G ∘ ⇑π) ∘ ⇑π⁻¹ := funext fun x => by simp
+              rw [ite_eq_left hEq]
+            · intro H _ hH
+              have hne : G ≠ H ∘ ⇑π⁻¹ := fun h => hH (by rw [h]; funext x; simp)
+              rw [ite_eq_right hne]
+            · simp
+          rw [hent] at hπ
+          have hcond : (∀ i : Fin t, (b (π (blockEquiv ht (Sum.inl i)))).1 < n + 1) ∧
+              (∀ j : Fin (s - t), b (π (blockEquiv ht (Sum.inr j))) = Fin.last (n + 1)) := by
+            by_contra hnc
+            exact hπ (liftCoh_eq_zero_of_not_embed ht Cη (b ∘ ⇑π) (G ∘ ⇑π) hnc)
+          symm
+          rw [← Fintype.card_fin t]
+          refine Finset.card_bij (fun (i : Fin t) _ => π (blockEquiv ht (Sum.inl i)))
+            (fun i _ => Finset.mem_filter.2 ⟨Finset.mem_univ _, hcond.1 i⟩)
+            (fun i₁ _ i₂ _ h => Sum.inl.inj ((blockEquiv ht).injective (π.injective h)))
+            (fun l hl => ?_)
+          have hlt := (Finset.mem_filter.1 hl).2
+          cases hu : (blockEquiv ht).symm (π⁻¹ l) with
+          | inl i =>
+            exact ⟨i, Finset.mem_univ _, by rw [← hu, Equiv.apply_symm_apply]; simp⟩
+          | inr j =>
+            have h2 : π (blockEquiv ht (Sum.inr j)) = l := by
+              rw [← hu, Equiv.apply_symm_apply]
+              simp
+            have := hcond.2 j; rw [h2] at this; rw [this] at hlt; simp at hlt
+  · intro H _ hH; rw [branchLift_one_apply, ite_eq_right (fun h => hH h.1.symm), zero_mul]
+  · simp
+
+open scoped Classical in
+private theorem branchLift_operator_commutes_with_unitary :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {t : ℕ},
+    ∀ (ht : t ≤ s),
+    ∀ (η : t.Partition),
+    let N := s * (n + 1)
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    let X : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ := PsiM (s := s) (n := n) * Pη *
+      PsiMᴴ
+    ∀ U : Matrix.unitaryGroup (Fin (n + 1)) ℂ,
+    tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) * X =
+      X * tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n +
+        1)) ℂ)) := by
+  classical
+  intro s n t ht η N Cη Pη X U
+  set Um : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := U.1
+  have hUm_u : Umᴴ * Um = 1 := by have := U.2.1; rwa [Matrix.star_eq_conjTranspose] at this
+  have hUm_u' : Um * Umᴴ = 1 := by have := U.2.2; rwa [Matrix.star_eq_conjTranspose] at this
+  have hBD_conj : ∀ A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ,
+      (blockDiagLast A)ᴴ = blockDiagLast Aᴴ := fun A => by
+    ext i j
+    refine Fin.lastCases ?_ (fun a => ?_) i <;> refine Fin.lastCases ?_ (fun b => ?_) j
+    · simp [Matrix.conjTranspose_apply, blockDiagLast_last_last]
+    · simp [Matrix.conjTranspose_apply, blockDiagLast_last_castSucc, blockDiagLast_castSucc_last]
+    · simp [Matrix.conjTranspose_apply, blockDiagLast_last_castSucc, blockDiagLast_castSucc_last]
+    · simp [Matrix.conjTranspose_apply, blockDiagLast_castSucc_castSucc]
+  have hBD_mul : ∀ A B : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ,
+      blockDiagLast A * blockDiagLast B = blockDiagLast (A * B) := fun A B => by
+    ext i j
+    rw [Matrix.mul_apply, Fin.sum_univ_castSucc]
+    refine Fin.lastCases ?_ (fun a => ?_) i <;> refine Fin.lastCases ?_ (fun b => ?_) j
+    · simp [blockDiagLast_last_castSucc, blockDiagLast_last_last]
+    · simp [blockDiagLast_last_castSucc, blockDiagLast_last_last, blockDiagLast_castSucc_castSucc]
+    · simp [blockDiagLast_castSucc_castSucc, blockDiagLast_castSucc_last, blockDiagLast_last_last]
+    · simp [blockDiagLast_castSucc_castSucc, blockDiagLast_castSucc_last,
+        blockDiagLast_last_castSucc,
+        Matrix.mul_apply]
+  have hBD_one : blockDiagLast (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) = 1 := by
+    ext i j
+    refine Fin.lastCases ?_ (fun a => ?_) i <;> refine Fin.lastCases ?_ (fun b => ?_) j
+    · simp [blockDiagLast_last_last]
+    · simp [blockDiagLast_last_castSucc, (Fin.castSucc_ne_last b).symm]
+    · simp [blockDiagLast_castSucc_last, Fin.castSucc_ne_last a]
+    · simp [blockDiagLast_castSucc_castSucc, Matrix.one_apply, Fin.castSucc_inj]
+  let Ub : Matrix.unitaryGroup (Fin (n + 2)) ℂ :=
+    ⟨blockDiagLast Um, by
+      constructor
+      · rw [Matrix.star_eq_conjTranspose, hBD_conj, hBD_mul, hUm_u, hBD_one]
+      · rw [Matrix.star_eq_conjTranspose, hBD_conj, hBD_mul, hUm_u', hBD_one]⟩
+  have hPsiU := tensorMat_mul_PsiM_of_unitary (s := s) (n := n) Ub
+  have hmap_bd : (blockDiagLast Um).map (starRingEnd ℂ) =
+    blockDiagLast (Um.map (starRingEnd ℂ)) := by
+    ext i j
+    refine Fin.lastCases ?_ (fun a => ?_) i <;> refine Fin.lastCases ?_ (fun b => ?_) j
+    · simp [blockDiagLast_last_last]
+    · simp [blockDiagLast_last_castSucc]
+    · simp [blockDiagLast_castSucc_last]
+    · simp [blockDiagLast_castSucc_castSucc]
+  have hPη_comm : tensorMat (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ))) * Pη =
+      Pη * tensorMat (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ))) := by
+    unfold Pη branchLift
+    rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sum, Matrix.sum_mul]
+    congr 1; refine Finset.sum_congr rfl fun π _ => ?_
+    have hC_comm : tensorMat (fun _ : Fin t => Um.map (starRingEnd ℂ)) * Cη =
+        Cη * tensorMat (fun _ : Fin t => Um.map (starRingEnd ℂ)) :=
+      (tensorAction_mul_tensorMat (centralIdempotent η) _).symm
+    have hcomm_p : ∀ ρ : Perm (Fin s),
+        tensorMat (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ))) * permTensorMat ρ =
+          permTensorMat ρ * tensorMat (fun _ : Fin s => blockDiagLast (Um.map
+            (starRingEnd ℂ))) := fun ρ => by
+      have := tensorAction_mul_tensorMat (d := n + 2) (MonoidAlgebra.single ρ (1 : ℂ))
+        (blockDiagLast (Um.map (starRingEnd ℂ)))
+      simpa [tensorAction_single] using this.symm
+    calc tensorMat (fun _ => blockDiagLast (Um.map (starRingEnd ℂ))) *
+          (permTensorMat π * liftCoh ht Cη * permTensorMat π⁻¹)
+        = permTensorMat π * (tensorMat (fun _ => blockDiagLast (Um.map (starRingEnd ℂ))) *
+            liftCoh ht Cη) * permTensorMat π⁻¹ := by
+          rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hcomm_p π]; simp only [Matrix.mul_assoc]
+      _ = permTensorMat π * (liftCoh ht Cη *
+            tensorMat (fun _ => blockDiagLast (Um.map (starRingEnd ℂ)))) * permTensorMat π⁻¹ := by
+          rw [tensorMat_blockDiagLast_mul_liftCoh, hC_comm, ← liftCoh_mul_tensorMat_blockDiagLast]
+      _ = permTensorMat π * liftCoh ht Cη * permTensorMat π⁻¹ *
+            tensorMat (fun _ => blockDiagLast (Um.map (starRingEnd ℂ))) := by
+          simp only [Matrix.mul_assoc, hcomm_p π⁻¹]
+  have hTU_unit : (tensorMat (fun _ : Fin N => blockDiagLast Um)) *
+      (tensorMat (fun _ : Fin N => blockDiagLast Um))ᴴ = 1 := by
+    rw [← tensorMat_conjTranspose, tensorMat_mul]
+    have : (fun _ : Fin N => blockDiagLast Um * (blockDiagLast Um)ᴴ) = fun _ => 1 := by
+      funext _; rw [hBD_conj, hBD_mul, hUm_u', hBD_one]
+    rw [this, tensorMat_one]
+  have hTUs_unit : tensorMat (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ))) *
+      (tensorMat (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ))))ᴴ = 1 := by
+    rw [← tensorMat_conjTranspose, tensorMat_mul]
+    have hbar_u : Um.map (starRingEnd ℂ) * (Um.map (starRingEnd ℂ))ᴴ = 1 := by
+      have h := congrArg (Matrix.map · (starRingEnd ℂ)) hUm_u'
+      have h1 : (Um * Umᴴ).map (starRingEnd ℂ) = Um.map (starRingEnd ℂ) *
+        (Um.map (starRingEnd ℂ))ᴴ := by
+        ext i j; simp [Matrix.mul_apply, Matrix.conjTranspose_apply]
+      have h2 : (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ).map (starRingEnd ℂ) = 1 := by
+        ext i j; simp only [Matrix.map_apply, Matrix.one_apply]; split_ifs <;> simp
+      rwa [h1, h2] at h
+    have : (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ)) *
+          (blockDiagLast (Um.map (starRingEnd ℂ)))ᴴ) = fun _ => 1 := by
+      funext _; rw [hBD_conj, hBD_mul, hbar_u, hBD_one]
+    rw [this, tensorMat_one]
+  have hdet : ((Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ).det ^ s) *
+      star ((Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ).det ^ s) = 1 := by
+    rw [star_pow, ← mul_pow, ← Matrix.det_conjTranspose, ← Matrix.det_mul]
+    have hUU : (Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ) *
+        (Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)ᴴ = 1 := by
+      have := Ub.2.2; rwa [Matrix.star_eq_conjTranspose] at this
+    rw [hUU, Matrix.det_one, one_pow]
+  have hconj_eq : tensorMat (fun _ : Fin N => blockDiagLast Um) * X *
+      (tensorMat (fun _ : Fin N => blockDiagLast Um))ᴴ = X := by
+    have h1 : tensorMat (fun _ : Fin N => blockDiagLast Um) * X *
+          (tensorMat (fun _ : Fin N => blockDiagLast Um))ᴴ =
+        (tensorMat (fun _ : Fin N => (Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) * PsiM (s :=
+          s) (n := n)) * Pη *
+          (tensorMat (fun _ : Fin N => (Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) *
+            PsiM (s := s) (n := n))ᴴ := by
+      simp only [X, Ub, Matrix.conjTranspose_mul, Matrix.mul_assoc]
+    rw [h1, hPsiU, Matrix.conjTranspose_smul, Matrix.conjTranspose_mul]
+    simp only [Ub, hmap_bd, Matrix.smul_mul, Matrix.mul_smul, smul_smul, Matrix.mul_assoc]
+    rw [mul_comm (star _), show (blockDiagLast Um).det ^ s *
+      star ((blockDiagLast Um).det ^ s) = 1 from hdet,
+      one_smul, ← Matrix.mul_assoc (tensorMat (fun _ : Fin s => blockDiagLast (Um.map
+        (starRingEnd ℂ)))) Pη,
+      hPη_comm, Matrix.mul_assoc Pη, ← Matrix.mul_assoc (tensorMat
+        (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ)))),
+      hTUs_unit, Matrix.one_mul]
+    simp only [X, Matrix.mul_assoc]
+  have hTU_lunit : (tensorMat (fun _ : Fin N => blockDiagLast Um))ᴴ *
+      tensorMat (fun _ : Fin N => blockDiagLast Um) = 1 := by
+    rw [← tensorMat_conjTranspose, tensorMat_mul]
+    have : (fun _ : Fin N => (blockDiagLast Um)ᴴ * blockDiagLast Um) = fun _ => 1 := by
+      funext _; rw [hBD_conj, hBD_mul, hUm_u, hBD_one]
+    rw [this, tensorMat_one]
+  calc tensorMat (fun _ => blockDiagLast Um) * X
+      = (tensorMat (fun _ => blockDiagLast Um) * X) *
+          ((tensorMat (fun _ => blockDiagLast Um))ᴴ * tensorMat (fun _ => blockDiagLast Um)) := by
+        rw [hTU_lunit, Matrix.mul_one]
+    _ = (tensorMat (fun _ => blockDiagLast Um) * X *
+          (tensorMat (fun _ => blockDiagLast Um))ᴴ) * tensorMat (fun _ => blockDiagLast Um) := by
+        simp only [Matrix.mul_assoc]
+    _ = X * tensorMat (fun _ => blockDiagLast Um) := by rw [hconj_eq]
+
+open scoped Classical in
+private theorem branchLift_average_commutes_with_unitary :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {t : ℕ},
+    ∀ (ht : t ≤ s),
+    ∀ (η : t.Partition),
+    let N := s * (n + 1)
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    let X : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ := PsiM (s := s) (n := n) * Pη *
+      PsiMᴴ
+    let Xavg : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ :=
+        (N.factorial : ℂ)⁻¹ • ∑ π : Perm (Fin N),
+          permTensorMat (d := n + 2) π * X * permTensorMat (d := n + 2) π⁻¹
+    ∀ (_hXU : ∀ U : Matrix.unitaryGroup (Fin (n + 1)) ℂ,
+          tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) *
+            X =
+            X * tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n +
+              1)) ℂ))),
+    ∀ U : Matrix.unitaryGroup (Fin (n + 1)) ℂ,
+    tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) * Xavg =
+      Xavg * tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n +
+        1)) ℂ)) := by
+  classical
+  intro s n t ht η N Cη Pη X Xavg hXU U
+  set Um : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := U.1
+  have hcomm_p : ∀ π : Perm (Fin N),
+      tensorMat (fun _ : Fin N => blockDiagLast Um) * permTensorMat π =
+        permTensorMat π * tensorMat (fun _ : Fin N => blockDiagLast Um) := fun π => by
+    have := tensorAction_mul_tensorMat (d := n + 2) (MonoidAlgebra.single π (1 : ℂ))
+      (blockDiagLast Um)
+    simpa [tensorAction_single] using this.symm
+  simp only [Xavg, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sum, Matrix.sum_mul]
+  congr 1; refine Finset.sum_congr rfl fun π _ => ?_
+  calc tensorMat (fun _ => blockDiagLast Um) * (permTensorMat π * X * permTensorMat π⁻¹)
+      = permTensorMat π * (tensorMat (fun _ => blockDiagLast Um) * X) * permTensorMat π⁻¹ := by
+        rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hcomm_p π]; simp only [Matrix.mul_assoc]
+    _ = permTensorMat π * (X * tensorMat (fun _ => blockDiagLast Um)) * permTensorMat π⁻¹ := by
+        rw [hXU U]
+    _ = permTensorMat π * X * permTensorMat π⁻¹ * tensorMat (fun _ => blockDiagLast Um) := by
+        simp only [Matrix.mul_assoc, hcomm_p π⁻¹]
+
+open scoped Classical in
+private theorem branchLift_reduction_commutes_with_permutation :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {t : ℕ},
+    ∀ (ht : t ≤ s),
+    ∀ (η : t.Partition),
+    let N := s * (n + 1)
+    let M := N - t
+    ∀ (hM : M ≤ N),
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    let X : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ := PsiM (s := s) (n := n) * Pη *
+      PsiMᴴ
+    let Xavg : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ :=
+        (N.factorial : ℂ)⁻¹ • ∑ π : Perm (Fin N),
+          permTensorMat (d := n + 2) π * X * permTensorMat (d := n + 2) π⁻¹
+    ∀ (_hXavg_perm : ∀ ρ : Perm (Fin N), permTensorMat (d := n + 2) ρ * Xavg =
+          Xavg * permTensorMat (d := n + 2) ρ),
+    let Xred : Matrix (Fin M → Fin (n + 1)) (Fin M → Fin (n + 1)) ℂ :=
+        Matrix.of fun f g => Xavg (embedLast hM f) (embedLast hM g)
+    ∀ σ : Perm (Fin M), permTensorMat (d := n + 1) σ * Xred =
+    Xred * permTensorMat (d := n + 1) σ := by
+  classical
+  intro s n t ht η N M hM Cη Pη X Xavg hXavg_perm Xred σ
+  ext f g
+  rw [permTensorMat_mul_apply', mul_permTensorMat_apply']
+  simp only [Xred, Matrix.of_apply]
+  have h1 := congrFun (congrFun (hXavg_perm (blockPerm hM σ 1)) (embedLast hM f)) (embedLast hM g)
+  rw [permTensorMat_mul_apply', mul_permTensorMat_apply'] at h1
+  have hL : embedLast hM f ∘ ⇑(blockPerm hM σ 1) = embedLast hM (f ∘ ⇑σ) := by
+    funext x; obtain ⟨u, rfl⟩ := (blockEquiv hM).surjective x
+    cases u with
+    | inl i => simp [embedLast, blockPerm, Equiv.permCongr_apply]
+    | inr j => simp [embedLast, blockPerm, Equiv.permCongr_apply]
+  have hR : embedLast hM g ∘ ⇑(blockPerm hM σ 1)⁻¹ = embedLast hM (g ∘ ⇑σ⁻¹) := by
+    have hinv : (blockPerm hM σ 1)⁻¹ = blockPerm hM σ⁻¹ 1 := by
+      refine Equiv.ext fun x => (blockPerm hM σ 1).injective ?_
+      rw [Perm.inv_def, Equiv.apply_symm_apply]
+      obtain ⟨u, rfl⟩ := (blockEquiv hM).surjective x
+      cases u with
+      | inl i => simp [blockPerm]
+      | inr j => simp [blockPerm]
+    rw [hinv]
+    funext x; obtain ⟨u, rfl⟩ := (blockEquiv hM).surjective x
+    cases u with
+    | inl i => simp [embedLast, blockPerm]
+    | inr j => simp [embedLast, blockPerm]
+  rwa [hL, hR] at h1
+
+open scoped Classical in
+private theorem branchLift_reduction_commutes_with_unitary :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {t : ℕ},
+    ∀ (ht : t ≤ s),
+    ∀ (η : t.Partition),
+    let N := s * (n + 1)
+    let M := N - t
+    ∀ (hM : M ≤ N),
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    let X : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ := PsiM (s := s) (n := n) * Pη *
+      PsiMᴴ
+    let Xavg : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ :=
+        (N.factorial : ℂ)⁻¹ • ∑ π : Perm (Fin N),
+          permTensorMat (d := n + 2) π * X * permTensorMat (d := n + 2) π⁻¹
+    ∀ (_hXavgU : ∀ U : Matrix.unitaryGroup (Fin (n + 1)) ℂ,
+          tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) *
+            Xavg =
+            Xavg * tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n +
+              1)) ℂ))),
+    let Xred : Matrix (Fin M → Fin (n + 1)) (Fin M → Fin (n + 1)) ℂ :=
+        Matrix.of fun f g => Xavg (embedLast hM f) (embedLast hM g)
+    ∀ U : Matrix.unitaryGroup (Fin (n + 1)) ℂ,
+    tensorMat (fun _ : Fin M => (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) * Xred =
+      Xred * tensorMat (fun _ : Fin M => (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) := by
+  classical
+  intro s n t ht η N M hM Cη Pη X Xavg hXavgU Xred U
+  set Um : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := U.1
+  ext f g
+  have h1 := congrFun (congrFun (hXavgU U) (embedLast hM f)) (embedLast hM g)
+  have hBD_embL : ∀ (a : Fin M → Fin (n + 1)) (H : Fin N → Fin (n + 2)),
+      tensorMat (fun _ : Fin N => blockDiagLast Um) (embedLast hM a) H =
+        if h : (∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
+               (∀ j : Fin (N - M), H (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) then
+          tensorMat (fun _ : Fin M => Um) a (fun i => ⟨(H (blockEquiv hM (Sum.inl i))).1, h.1 i⟩)
+        else 0 := fun a H => by
+    have hprod : tensorMat (fun _ : Fin N => blockDiagLast Um) (embedLast hM a) H =
+        (∏ i : Fin M, blockDiagLast Um (a i).castSucc (H (blockEquiv hM (Sum.inl i)))) *
+        (∏ j : Fin (N - M), blockDiagLast Um (Fin.last (n +
+          1)) (H (blockEquiv hM (Sum.inr j)))) := by
+      unfold tensorMat
+      rw [← Fintype.prod_equiv (blockEquiv hM) _ _ (fun _ => rfl), Fintype.prod_sum_type]
+      congr 1
+      · exact Finset.prod_congr rfl fun i _ => by simp [embedLast]
+      · exact Finset.prod_congr rfl fun j _ => by simp [embedLast]
+    rw [hprod]
+    split_ifs with h
+    · have hR1 : ∏ j : Fin (N - M), blockDiagLast Um (Fin.last (n +
+        1)) (H (blockEquiv hM (Sum.inr j))) = 1 :=
+        Finset.prod_eq_one fun j _ => by rw [h.2 j]; simp [blockDiagLast]
+      rw [hR1, mul_one]; unfold tensorMat
+      refine Finset.prod_congr rfl fun i _ => ?_
+      have hH : H (blockEquiv hM (Sum.inl i)) = (⟨(H (blockEquiv hM (Sum.inl i))).1,
+        h.1 i⟩ : Fin (n + 1)).castSucc :=
+        Fin.ext rfl
+      rw [hH, blockDiagLast_castSucc_castSucc]
+    · by_cases h1 : ∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).1 < n + 1
+      · have h2 : ¬ ∀ j : Fin (N - M), H (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1) :=
+          fun h2 => h ⟨h1, h2⟩
+        push Not at h2; obtain ⟨j, hj⟩ := h2
+        have h0 : blockDiagLast Um (Fin.last (n + 1)) (H (blockEquiv hM (Sum.inr j))) = 0 := by
+          have hlt : (H (blockEquiv hM (Sum.inr j))).1 < n + 1 := by
+            have := (H (blockEquiv hM (Sum.inr j))).2
+            by_contra hge; exact hj (Fin.ext (by simp; omega))
+          have hH : H (blockEquiv hM (Sum.inr j)) = (⟨(H (blockEquiv hM (Sum.inr j))).1,
+            hlt⟩ : Fin (n + 1)).castSucc :=
+            Fin.ext rfl
+          rw [hH, blockDiagLast_last_castSucc]
+        rw [Finset.prod_eq_zero (Finset.mem_univ j) h0, mul_zero]
+      · push Not at h1; obtain ⟨i, hi⟩ := h1
+        have hH : H (blockEquiv hM (Sum.inl i)) = Fin.last (n + 1) :=
+          Fin.ext (by have := (H (blockEquiv hM (Sum.inl i))).2; simp; omega)
+        have h0 : blockDiagLast Um (a i).castSucc (H (blockEquiv hM (Sum.inl i))) = 0 := by
+          rw [hH, blockDiagLast_castSucc_last]
+        rw [Finset.prod_eq_zero (Finset.mem_univ i) h0, zero_mul]
+  have hBD_embR : ∀ (H : Fin N → Fin (n + 2)) (b : Fin M → Fin (n + 1)),
+      tensorMat (fun _ : Fin N => blockDiagLast Um) H (embedLast hM b) =
+        if h : (∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
+               (∀ j : Fin (N - M), H (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) then
+          tensorMat (fun _ : Fin M => Um) (fun i => ⟨(H (blockEquiv hM (Sum.inl i))).1, h.1 i⟩) b
+        else 0 := fun H b => by
+    have hprod : tensorMat (fun _ : Fin N => blockDiagLast Um) H (embedLast hM b) =
+        (∏ i : Fin M, blockDiagLast Um (H (blockEquiv hM (Sum.inl i))) (b i).castSucc) *
+        (∏ j : Fin (N - M), blockDiagLast Um (H (blockEquiv hM (Sum.inr j))) (Fin.last (n +
+          1))) := by
+      unfold tensorMat
+      rw [← Fintype.prod_equiv (blockEquiv hM) _ _ (fun _ => rfl), Fintype.prod_sum_type]
+      congr 1
+      · exact Finset.prod_congr rfl fun i _ => by simp [embedLast]
+      · exact Finset.prod_congr rfl fun j _ => by simp [embedLast]
+    rw [hprod]
+    split_ifs with h
+    · have hR1 : ∏ j : Fin (N - M), blockDiagLast Um (H (blockEquiv hM (Sum.inr j))) (Fin.last
+        (n + 1)) = 1 :=
+        Finset.prod_eq_one fun j _ => by rw [h.2 j, blockDiagLast_last_last]
+      rw [hR1, mul_one]; unfold tensorMat
+      refine Finset.prod_congr rfl fun i _ => ?_
+      have hH : H (blockEquiv hM (Sum.inl i)) = (⟨(H (blockEquiv hM (Sum.inl i))).1,
+        h.1 i⟩ : Fin (n + 1)).castSucc :=
+        Fin.ext rfl
+      rw [hH, blockDiagLast_castSucc_castSucc]
+    · by_cases h1 : ∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).1 < n + 1
+      · have h2 : ¬ ∀ j : Fin (N - M), H (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1) :=
+          fun h2 => h ⟨h1, h2⟩
+        push Not at h2; obtain ⟨j, hj⟩ := h2
+        have h0 : blockDiagLast Um (H (blockEquiv hM (Sum.inr j))) (Fin.last (n + 1)) = 0 := by
+          have hlt : (H (blockEquiv hM (Sum.inr j))).1 < n + 1 := by
+            have := (H (blockEquiv hM (Sum.inr j))).2
+            by_contra hge; exact hj (Fin.ext (by simp; omega))
+          have hH : H (blockEquiv hM (Sum.inr j)) = (⟨(H (blockEquiv hM (Sum.inr j))).1,
+            hlt⟩ : Fin (n + 1)).castSucc :=
+            Fin.ext rfl
+          rw [hH, blockDiagLast_castSucc_last]
+        rw [Finset.prod_eq_zero (Finset.mem_univ j) h0, mul_zero]
+      · push Not at h1; obtain ⟨i, hi⟩ := h1
+        have hH : H (blockEquiv hM (Sum.inl i)) = Fin.last (n + 1) :=
+          Fin.ext (by have := (H (blockEquiv hM (Sum.inl i))).2; simp; omega)
+        have h0 : blockDiagLast Um (H (blockEquiv hM (Sum.inl i))) (b i).castSucc = 0 := by
+          rw [hH, blockDiagLast_last_castSucc]
+        rw [Finset.prod_eq_zero (Finset.mem_univ i) h0, zero_mul]
+  rw [Matrix.mul_apply, Matrix.mul_apply] at h1
+  rw [sum_embedLast_of_support hM _ (fun H hH => by rw [hBD_embL f H, dite_eq_right hH,
+    zero_mul])] at h1
+  rw [sum_embedLast_of_support hM _ (fun H hH => by rw [hBD_embR H g, dite_eq_right hH,
+    mul_zero])] at h1
+  rw [Matrix.mul_apply, Matrix.mul_apply]
+  convert h1 using 1
+  · refine Finset.sum_congr rfl fun h _ => ?_
+    have hh : (∀ i : Fin M, (embedLast hM h (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
+        (∀ j : Fin (N - M), embedLast hM h (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) :=
+      ⟨fun i => by simp [embedLast, (h i).2], fun j => by simp [embedLast]⟩
+    rw [hBD_embL f (embedLast hM h), dite_eq_left hh]
+    congr 1; congr 1; funext i; ext; simp [embedLast]
+  · refine Finset.sum_congr rfl fun h _ => ?_
+    have hh : (∀ i : Fin M, (embedLast hM h (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
+        (∀ j : Fin (N - M), embedLast hM h (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) :=
+      ⟨fun i => by simp [embedLast, (h i).2], fun j => by simp [embedLast]⟩
+    rw [hBD_embR (embedLast hM h) g, dite_eq_left hh]
+    congr 1; congr 1; funext i; ext; simp [embedLast]
+
+open scoped Classical in
+private theorem branchLift_trace_average :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {t : ℕ},
+    ∀ (ht : t ≤ s),
+    ∀ (η : t.Partition),
+    let N := s * (n + 1)
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    let X : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ := PsiM (s := s) (n := n) * Pη *
+      PsiMᴴ
+    let Xavg : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ :=
+        (N.factorial : ℂ)⁻¹ • ∑ π : Perm (Fin N),
+          permTensorMat (d := n + 2) π * X * permTensorMat (d := n + 2) π⁻¹
+    ∀ (xW : Fin (n + 1) → ℂ),
+    let D : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ := Matrix.diagonal (Fin.snoc xW 1)
+    Matrix.trace (tensorMat (fun _ : Fin N => D) * X) =
+    Matrix.trace (tensorMat (fun _ : Fin N => D) * Xavg) := by
+  classical
+  intro s n t ht η N Cη Pη X Xavg xW D
+  simp only [Xavg, Matrix.mul_smul, Matrix.mul_sum, Matrix.trace_smul, Matrix.trace_sum]
+  have hterm : ∀ π : Perm (Fin N),
+      Matrix.trace (tensorMat (fun _ : Fin N => D) * (permTensorMat π * X *
+        permTensorMat π⁻¹)) =
+      Matrix.trace (tensorMat (fun _ : Fin N => D) * X) := fun π => by
+    have hDp : tensorMat (fun _ : Fin N => D) * permTensorMat π =
+        permTensorMat π * tensorMat (fun _ : Fin N => D) := by
+      have := tensorAction_mul_tensorMat (d := n + 2) (MonoidAlgebra.single π (1 : ℂ)) D
+      simpa [tensorAction_single] using this.symm
+    calc Matrix.trace (tensorMat (fun _ => D) * (permTensorMat π * X * permTensorMat π⁻¹))
+        = Matrix.trace ((permTensorMat π * (tensorMat (fun _ => D) * X)) *
+          permTensorMat π⁻¹) := by
+          rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hDp]; simp only [Matrix.mul_assoc]
+      _ = Matrix.trace (permTensorMat π⁻¹ * (permTensorMat π * (tensorMat (fun _ => D) * X))) :=
+          Matrix.trace_mul_comm _ _
+      _ = Matrix.trace (tensorMat (fun _ => D) * X) := by
+          rw [← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel, permTensorMat_one,
+            Matrix.one_mul]
+  simp_rw [hterm]
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul,
+    smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero N)),
+      one_mul]
+
+open scoped Classical ComplexOrder in
+private theorem branchLift_other_block_annihilates_Psi :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {t : ℕ},
+    ∀ (ht : t ≤ s),
+    ∀ (η : t.Partition),
+    ∀ (ηc : (s * (n + 1) - t).Partition),
+    let N := s * (n + 1)
+    let M := N - t
+    ∀ (hM : M ≤ N),
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    let X : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ := PsiM (s := s) (n := n) * Pη *
+      PsiMᴴ
+    let Xavg : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ :=
+        (N.factorial : ℂ)⁻¹ • ∑ π : Perm (Fin N),
+          permTensorMat (d := n + 2) π * X * permTensorMat (d := n + 2) π⁻¹
+    ∀ (_hXavg_perm : ∀ ρ : Perm (Fin N), permTensorMat (d := n + 2) ρ * Xavg =
+          Xavg * permTensorMat (d := n + 2) ρ),
+    let Xred : Matrix (Fin M → Fin (n + 1)) (Fin M → Fin (n + 1)) ℂ :=
+        Matrix.of fun f g => Xavg (embedLast hM f) (embedLast hM g)
+    ∀ (cα : M.Partition → ℂ),
+    ∀ (_hcα : ∀ (α : M.Partition), Xred * centralProj α = cα α • centralProj α),
+    ∀ (_hcα_zero : ∀ α : Nat.Partition M, (YoungDiagram.ofPartition α).colLen 0 ≤ n + 1 →
+          α ≠ ηc → cα α = 0),
+    ∀ α : Nat.Partition M, α ≠ ηc →
+    branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * PsiM (s := s) (n := n) * Pη = 0 := by
+  classical
+  intro s n t ht η ηc N M hM Cη Pη X Xavg hXavg_perm Xred cα hcα hcα_zero α hαne
+  by_cases hαcol : (YoungDiagram.ofPartition α).colLen 0 ≤ n + 1
+  · set Pα := branchLift (d := n + 1) hM (centralProj (d := n + 1) α)
+    have hPαH : Pαᴴ = Pα := by
+      simp only [Pα, branchLift, Matrix.conjTranspose_smul, Matrix.conjTranspose_sum,
+        Matrix.conjTranspose_mul, permTensorMat_conjTranspose, inv_inv, star_inv₀, star_natCast]
+      congr 1
+      refine Finset.sum_congr rfl fun π _ => ?_
+      have hlc : (liftCoh hM (centralProj (d := n + 1) α))ᴴ = liftCoh hM (centralProj (d := n +
+        1) α) := by
+        ext F G; simp only [Matrix.conjTranspose_apply, liftCoh, Matrix.of_apply]
+        split_ifs with h1 h2 h2
+        · exact congrFun (congrFun (centralProj_conjTranspose (d := n + 1) α) _) _
+        · simp
+        · simp
+        · simp
+      simp only [hlc, Matrix.mul_assoc]
+    have hPηH : Pηᴴ = Pη := by
+      simp only [Pη, branchLift, Matrix.conjTranspose_smul, Matrix.conjTranspose_sum,
+        Matrix.conjTranspose_mul, permTensorMat_conjTranspose, inv_inv, star_inv₀, star_natCast]
+      congr 1
+      refine Finset.sum_congr rfl fun π _ => ?_
+      have hlc : (liftCoh ht Cη)ᴴ = liftCoh ht Cη := by
+        ext F G; simp only [Matrix.conjTranspose_apply, liftCoh, Matrix.of_apply]
+        split_ifs with h1 h2 h2
+        · exact congrFun (congrFun (centralProj_conjTranspose (d := n + 1) η) _) _
+        · simp
+        · simp
+        · simp
+      simp only [hlc, Matrix.mul_assoc]
+    have hPα2 : Pα * Pα = Pα := by
+      rw [branchLift_mul hM _ _ (fun σ => by
+        have := congrArg (tensorAction (d := n + 1)) (centralIdempotent_mul_comm α
+          (MonoidAlgebra.single σ (1 : ℂ)))
+        simpa [centralProj, map_mul, tensorAction_single] using this), centralProj_mul_self α]
+    have hPη2 : Pη * Pη = Pη := by
+      rw [branchLift_mul ht _ _ (fun σ => by
+        have := congrArg (tensorAction (d := n + 1)) (centralIdempotent_mul_comm η
+          (MonoidAlgebra.single σ (1 : ℂ)))
+        simpa [Cη, centralProj, map_mul, tensorAction_single] using this), centralProj_mul_self η]
+    rw [← Matrix.trace_conjTranspose_mul_self_eq_zero_iff, Matrix.trace_mul_comm]
+    have h1 : (Pα * PsiM (s := s) (n := n) * Pη) * (Pα * PsiM (s := s) (n := n) * Pη)ᴴ = Pα *
+      X * Pα := by
+      rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, hPαH, hPηH]
+      simp only [X, Matrix.mul_assoc]
+      rw [← Matrix.mul_assoc Pη Pη, hPη2]
+    rw [h1, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hPα2]
+    -- Compute `trace (Pα * X) = C(N, M) * cα α * trace (centralProj α) = 0`!
+    have htr0 : Matrix.trace (Pα * X) =
+        ((N.factorial : ℂ) / ((M.factorial * (N - M).factorial : ℕ) : ℂ)) *
+          Matrix.trace (Xred * centralProj (d := n + 1) α) := by
+      -- Same averaging as in `hchar` at `xW = 1`!
+      have hPα_avg : Matrix.trace (Pα * X) = Matrix.trace (Pα * Xavg) := by
+        simp only [Xavg, Matrix.mul_smul, Matrix.mul_sum, Matrix.trace_smul, Matrix.trace_sum]
+        have ht1 : ∀ π : Perm (Fin N),
+            Matrix.trace (Pα * (permTensorMat π * X * permTensorMat π⁻¹)) = Matrix.trace (Pα *
+              X) := fun π => by
+          have hBp := branchLift_comm_permTensorMat hM (centralProj (d := n + 1) α) π
+          calc Matrix.trace (Pα * (permTensorMat π * X * permTensorMat π⁻¹))
+              = Matrix.trace ((permTensorMat π * (Pα * X)) * permTensorMat π⁻¹) := by
+                rw [← Matrix.mul_assoc Pα, ← Matrix.mul_assoc Pα, show Pα * permTensorMat π =
+                  permTensorMat π * Pα from hBp.symm]
+                simp only [Matrix.mul_assoc]
+            _ = Matrix.trace (permTensorMat π⁻¹ * (permTensorMat π * (Pα * X))) :=
+              Matrix.trace_mul_comm _ _
+            _ = _ := by rw [← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel,
+              permTensorMat_one, Matrix.one_mul]
+        simp_rw [ht1]
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul,
+          smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.2
+            (Nat.factorial_ne_zero N)), one_mul]
+      rw [hPα_avg]
+      unfold Pα branchLift
+      rw [Matrix.smul_mul, Matrix.sum_mul, Matrix.trace_smul, Matrix.trace_sum]
+      have ht2 : ∀ π : Perm (Fin N),
+          Matrix.trace (permTensorMat π * liftCoh hM (centralProj (d := n + 1) α) *
+            permTensorMat π⁻¹ * Xavg) =
+          Matrix.trace (liftCoh hM (centralProj (d := n + 1) α) * Xavg) := fun π => by
+        calc Matrix.trace (permTensorMat π * liftCoh hM (centralProj α) * permTensorMat π⁻¹ *
+          Xavg)
+            = Matrix.trace ((permTensorMat π * (liftCoh hM (centralProj α) * Xavg)) *
+              permTensorMat π⁻¹) := by
+              rw [Matrix.mul_assoc _ (permTensorMat π⁻¹) Xavg,
+                hXavg_perm π⁻¹]; simp only [Matrix.mul_assoc]
+          _ = Matrix.trace (permTensorMat π⁻¹ * (permTensorMat π *
+            (liftCoh hM (centralProj α) * Xavg))) :=
+              Matrix.trace_mul_comm _ _
+          _ = _ := by rw [← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel,
+            permTensorMat_one, Matrix.one_mul]
+      simp_rw [ht2]
+      rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
+        nsmul_eq_mul, smul_eq_mul]
+      have hl : Matrix.trace (liftCoh hM (centralProj (d := n + 1) α) * Xavg) =
+          Matrix.trace (Xred * centralProj (d := n + 1) α) := by
+        rw [Matrix.trace_mul_comm Xred]
+        simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply]
+        rw [sum_embedLast_of_support hM _ (fun F hF => Finset.sum_eq_zero fun H _ => by
+          rw [liftCoh_eq_zero_of_not_embed hM _ F H hF, zero_mul])]
+        refine Finset.sum_congr rfl fun f _ => ?_
+        rw [sum_embedLast_of_support hM _ (fun H hH => by
+          have h0 : liftCoh hM (centralProj (d := n + 1) α) (embedLast hM f) H = 0 := by
+            unfold liftCoh
+            have hem : (∀ i : Fin M, (embedLast hM f (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
+                (∀ j : Fin (N - M), embedLast hM f (blockEquiv hM (Sum.inr j)) = Fin.last (n +
+                  1)) :=
+              ⟨fun i => by simpa [embedLast] using Nat.lt_succ_iff.1 (f i).2,
+                fun j => by simp [embedLast]⟩
+            rw [Matrix.of_apply, dite_eq_left hem, dite_eq_right hH]
+          rw [h0, zero_mul])]
+        refine Finset.sum_congr rfl fun g _ => by rw [liftCoh_embedLast]; rfl
+      rw [hl]; ring
+    rw [htr0, hcα α, hcα_zero α hαcol hαne, zero_smul, Matrix.trace_zero, mul_zero]
+  · have h0 : centralProj (d := n + 1) α = 0 := centralProj_eq_zero_of_lt_colLen α
+      (not_le.1 hαcol)
+    rw [h0]
+    have hbl0 : branchLift (d := n + 1) hM (0 : Matrix (Fin M → Fin (n + 1)) _ ℂ) = 0 := by
+      have hlc0 : liftCoh hM (0 : Matrix (Fin M → Fin (n + 1)) _ ℂ) = 0 := by
+        ext F G; simp [liftCoh]
+      unfold branchLift; rw [hlc0]; simp
+    rw [hbl0, Matrix.zero_mul, Matrix.zero_mul]
+
+open scoped Classical in
+private theorem branchLift_reduced_other_coefficient_eq_zero :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {t : ℕ},
+    ∀ (_ht : t ≤ s),
+    ∀ (η : t.Partition),
+    ∀ (_hηcol : (YoungDiagram.ofPartition η).colLen 0 ≤ n + 1),
+    ∀ (ηc : (s * (n + 1) - t).Partition),
+    ∀ (_hηc : YoungDiagram.ofPartition ηc = compDiag (YoungDiagram.ofPartition η) s (n + 1)),
+    let N := s * (n + 1)
+    let M := N - t
+    ∀ (cα : M.Partition → ℂ),
+    ∀ (_hchar : ∀ xW : Fin (n + 1) → ℂ,
+          ∑ α : Nat.Partition M, (cα α * spechtChar α 1) *
+            schurPoly (YoungDiagram.ofPartition α) xW =
+            ((((M.factorial * (N - M).factorial : ℕ) : ℂ) / (N.factorial : ℂ)) *
+              ((s.factorial : ℂ) / ((t.factorial * (s - t).factorial : ℕ) : ℂ)) *
+              (((n + 1).factorial : ℂ) ^ s) * spechtChar η 1) *
+              ((∏ j : Fin (n + 1), xW j) ^ (s - t) * schurPoly (YoungDiagram.ofPartition η)
+                (xcomp xW))),
+    ∀ α : Nat.Partition M, (YoungDiagram.ofPartition α).colLen 0 ≤ n + 1 →
+    α ≠ ηc → cα α = 0 := by
+  classical
+  intro s n t ht η hηcol ηc hηc N M cα hchar α hαcol hαne
+  set c0R : ℝ := ((((M.factorial * (N - M).factorial : ℕ) : ℝ) / (N.factorial : ℝ)) *
+    ((s.factorial : ℝ) / ((t.factorial * (s - t).factorial : ℕ) : ℝ)) *
+    (((n + 1).factorial : ℝ) ^ s) * (Module.finrank ℂ (spechtSpace η) : ℝ))
+  have hreal : ∀ x : Fin (n + 1) → ℝ,
+      ∑ β : Nat.Partition M, ((schurPoly (YoungDiagram.ofPartition β) x : ℝ) : ℂ) * (cα β *
+        spechtChar β 1) =
+        ((c0R * schurPoly (YoungDiagram.ofPartition ηc) x : ℝ) : ℂ) := by
+    intro x
+    have hc := hchar (fun i => (x i : ℂ))
+    simp_rw [schurPoly_ofReal, xcomp_ofReal, schurPoly_ofReal] at hc
+    have hprod_ofReal : (∏ j : Fin (n + 1), (x j : ℂ)) ^ (s - t) = (((∏ j : Fin (n + 1),
+      x j) ^ (s - t) : ℝ) : ℂ) := by
+      simp
+    rw [hprod_ofReal, ← Complex.ofReal_mul,
+      schurPoly_xcomp (YoungDiagram.ofPartition η) t hηcol (YoungDiagram.card_ofPartition η),
+      schurPoly_compDiag_add_cols (YoungDiagram.ofPartition η) ht hηcol
+        (YoungDiagram.card_ofPartition η) x,
+      ← hηc, spechtChar_one_eq_natCast η] at hc
+    have hsum_comm : ∑ β : Nat.Partition M, ((schurPoly (YoungDiagram.ofPartition β) x : ℝ) : ℂ) *
+          (cα β * spechtChar β 1) =
+        ∑ β : Nat.Partition M, (cα β * spechtChar β 1) *
+          ((schurPoly (YoungDiagram.ofPartition β) x : ℝ) : ℂ) :=
+      Finset.sum_congr rfl fun β _ => mul_comm _ _
+    rw [hsum_comm, hc]
+    simp only [c0R]; push_cast; rfl
+  have hneq_yd : YoungDiagram.ofPartition α ≠ YoungDiagram.ofPartition ηc :=
+    fun h => hαne (ofPartition_injective h)
+  have hηc_col : (YoungDiagram.ofPartition ηc).colLen 0 ≤ n + 1 := by
+    rw [hηc]; exact compDiag_colLen_le _ s (n + 1)
+  have hre := coeff_eq_zero_of_sum_schurPoly (fun β => (cα β * spechtChar β 1).re)
+    (YoungDiagram.ofPartition ηc) hηc_col c0R (fun x => by
+      have := congrArg Complex.re (hreal x)
+      rw [Complex.ofReal_re, Complex.re_sum] at this
+      simp only [Complex.re_ofReal_mul] at this
+      rw [← this]; exact Finset.sum_congr rfl fun β _ => mul_comm _ _) α hαcol hneq_yd
+  have him := coeff_eq_zero_of_sum_schurPoly (fun β => (cα β * spechtChar β 1).im)
+    (YoungDiagram.ofPartition ηc) hηc_col 0 (fun x => by
+      have := congrArg Complex.im (hreal x)
+      rw [Complex.ofReal_im, Complex.im_sum] at this
+      simp only [Complex.im_ofReal_mul] at this
+      rw [zero_mul, ← this]; exact Finset.sum_congr rfl fun β _ => mul_comm _ _) α hαcol hneq_yd
+  have hmul0 : cα α * spechtChar α 1 = 0 := Complex.ext hre him
+  exact (mul_eq_zero.1 hmul0).resolve_right (spechtChar_one_ne_zero' α)
+
+open scoped Classical in
+private theorem branchLift_trace_character_sum :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {t : ℕ},
+    ∀ (ht : t ≤ s),
+    ∀ (η : t.Partition),
+    let N := s * (n + 1)
+    let M := N - t
+    ∀ (hM : M ≤ N),
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    ∀ (_hsum_Pα : ∑ α : Nat.Partition M, branchLift (d := n + 1) hM (centralProj (d := n + 1) α) =
+          branchLift (d := n + 1) hM (1 : Matrix (Fin M → Fin (n + 1)) _ ℂ)),
+    let X : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ := PsiM (s := s) (n := n) * Pη *
+      PsiMᴴ
+    let Xavg : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ :=
+        (N.factorial : ℂ)⁻¹ • ∑ π : Perm (Fin N),
+          permTensorMat (d := n + 2) π * X * permTensorMat (d := n + 2) π⁻¹
+    ∀ (_hXavg_perm : ∀ ρ : Perm (Fin N), permTensorMat (d := n + 2) ρ * Xavg =
+          Xavg * permTensorMat (d := n + 2) ρ),
+    let Xred : Matrix (Fin M → Fin (n + 1)) (Fin M → Fin (n + 1)) ℂ :=
+        Matrix.of fun f g => Xavg (embedLast hM f) (embedLast hM g)
+    ∀ (_hXred_perm : ∀ σ : Perm (Fin M), permTensorMat (d := n + 1) σ * Xred =
+          Xred * permTensorMat (d := n + 1) σ),
+    ∀ (cα : M.Partition → ℂ),
+    ∀ (_hcα : ∀ (α : M.Partition), Xred * centralProj α = cα α • centralProj α),
+    ∀ (xW : Fin (n + 1) → ℂ),
+    let D : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ := Matrix.diagonal (Fin.snoc xW 1)
+    ∀ (_hbl1_X : branchLift (d := n + 1) hM (1 : Matrix (Fin M → Fin (n + 1)) _ ℂ) * X = X),
+    Matrix.trace (tensorMat (fun _ : Fin N => D) * X) =
+    ((N.factorial : ℂ) / ((M.factorial * (N - M).factorial : ℕ) : ℂ)) *
+      ∑ α : Nat.Partition M, (cα α * spechtChar α 1) * schurPoly
+        (YoungDiagram.ofPartition α) xW := by
+  classical
+  intro s n t ht η N M hM Cη Pη hsum_Pα X Xavg hXavg_perm Xred hXred_perm cα hcα xW D hbl1_X
+  conv_lhs => rw [← hbl1_X, ← hsum_Pα]
+  rw [Matrix.sum_mul, Matrix.mul_sum, Matrix.trace_sum]
+  have hterm : ∀ α : Nat.Partition M,
+      Matrix.trace (tensorMat (fun _ : Fin N => D) * (branchLift (d := n +
+        1) hM (centralProj (d := n + 1) α) * X)) =
+      ((N.factorial : ℂ) / ((M.factorial * (N - M).factorial : ℕ) : ℂ)) *
+        ((cα α * spechtChar α 1) * schurPoly (YoungDiagram.ofPartition α) xW) := by
+    intro α
+    have hPα_avg : Matrix.trace (tensorMat (fun _ : Fin N => D) *
+          (branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * X)) =
+        Matrix.trace (tensorMat (fun _ : Fin N => D) *
+          (branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * Xavg)) := by
+      simp only [Xavg, Matrix.mul_smul, Matrix.mul_sum, Matrix.trace_smul, Matrix.trace_sum]
+      have ht1 : ∀ π : Perm (Fin N),
+          Matrix.trace (tensorMat (fun _ : Fin N => D) *
+            (branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * (permTensorMat π * X *
+              permTensorMat π⁻¹))) =
+          Matrix.trace (tensorMat (fun _ : Fin N => D) *
+            (branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * X)) := fun π => by
+        have hDp : tensorMat (fun _ : Fin N => D) * permTensorMat π =
+            permTensorMat π * tensorMat (fun _ : Fin N => D) := by
+          have := tensorAction_mul_tensorMat (d := n + 2) (MonoidAlgebra.single π (1 : ℂ)) D
+          simpa [tensorAction_single] using this.symm
+        have hBp := branchLift_comm_permTensorMat hM (centralProj (d := n + 1) α) π
+        calc Matrix.trace (tensorMat (fun _ => D) * (branchLift hM (centralProj α) *
+          (permTensorMat π * X * permTensorMat π⁻¹)))
+            = Matrix.trace ((permTensorMat π * (tensorMat (fun _ => D) *
+              (branchLift hM (centralProj α) * X))) * permTensorMat π⁻¹) := by
+              rw [← Matrix.mul_assoc (branchLift _ _) (permTensorMat π * X),
+                ← Matrix.mul_assoc (branchLift _ _) (permTensorMat π) X, ← hBp,
+                Matrix.mul_assoc (permTensorMat π) (branchLift _ _) X,
+                ← Matrix.mul_assoc (tensorMat _), ← Matrix.mul_assoc (tensorMat _), hDp]
+              simp only [Matrix.mul_assoc]
+          _ = Matrix.trace (permTensorMat π⁻¹ * (permTensorMat π * (tensorMat (fun _ => D) *
+            (branchLift hM (centralProj α) * X)))) :=
+              Matrix.trace_mul_comm _ _
+          _ = _ := by rw [← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel,
+            permTensorMat_one, Matrix.one_mul]
+      simp_rw [ht1]
+      rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul,
+        smul_eq_mul]
+      have hNf : (N.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero N)
+      field_simp [hNf]
+    rw [hPα_avg]
+    unfold branchLift
+    rw [Matrix.smul_mul, Matrix.mul_smul, Matrix.sum_mul, Matrix.mul_sum, Matrix.trace_smul,
+      Matrix.trace_sum]
+    have ht2 : ∀ π : Perm (Fin N),
+        Matrix.trace (tensorMat (fun _ : Fin N => D) *
+          (permTensorMat π * liftCoh hM (centralProj (d := n + 1) α) * permTensorMat π⁻¹ *
+            Xavg)) =
+        Matrix.trace (tensorMat (fun _ : Fin N => D) * (liftCoh hM (centralProj (d := n +
+          1) α) * Xavg)) := fun π => by
+      have hDp : tensorMat (fun _ : Fin N => D) * permTensorMat π =
+          permTensorMat π * tensorMat (fun _ : Fin N => D) := by
+        have := tensorAction_mul_tensorMat (d := n + 2) (MonoidAlgebra.single π (1 : ℂ)) D
+        simpa [tensorAction_single] using this.symm
+      calc Matrix.trace (tensorMat (fun _ => D) * (permTensorMat π *
+        liftCoh hM (centralProj α) * permTensorMat π⁻¹ * Xavg))
+          = Matrix.trace ((permTensorMat π * (tensorMat (fun _ => D) *
+            (liftCoh hM (centralProj α) * Xavg))) * permTensorMat π⁻¹) := by
+            rw [Matrix.mul_assoc _ (permTensorMat π⁻¹) Xavg, hXavg_perm π⁻¹,
+              ← Matrix.mul_assoc (permTensorMat π * liftCoh hM (centralProj α)) Xavg,
+              ← Matrix.mul_assoc (tensorMat _), ← Matrix.mul_assoc (tensorMat _),
+              ← Matrix.mul_assoc (tensorMat _) (permTensorMat π), hDp]
+            simp only [Matrix.mul_assoc]
+        _ = Matrix.trace (permTensorMat π⁻¹ * (permTensorMat π * (tensorMat (fun _ => D) *
+          (liftCoh hM (centralProj α) * Xavg)))) :=
+            Matrix.trace_mul_comm _ _
+        _ = _ := by rw [← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel,
+          permTensorMat_one, Matrix.one_mul]
+    simp_rw [ht2]
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
+      nsmul_eq_mul, smul_eq_mul]
+    -- Compute `trace (tensorMat D * (liftCoh hM (centralProj α) * Xavg))`
+    have htr_red : Matrix.trace (tensorMat (fun _ : Fin N => D) *
+          (liftCoh hM (centralProj (d := n + 1) α) * Xavg)) =
+        Matrix.trace (tensorMat (fun _ : Fin M => Matrix.diagonal xW) * (Xred *
+          centralProj (d := n + 1) α)) := by
+      have hCX_comm : centralProj (d := n + 1) α * Xred = Xred * centralProj (d := n +
+        1) α := by
+        have hTA : ∀ z : MonoidAlgebra ℂ (Perm (Fin M)),
+            tensorAction (d := n + 1) z * Xred = Xred * tensorAction (d := n + 1) z := by
+          intro z
+          induction z using MonoidAlgebra.induction_linear with
+          | zero => simp
+          | add a b ha hb => rw [map_add, Matrix.add_mul, Matrix.mul_add, ha, hb]
+          | single σ r => rw [tensorAction_single, Matrix.smul_mul, Matrix.mul_smul,
+              hXred_perm σ]
+        exact hTA (centralIdempotent α)
+      rw [← hCX_comm]
+      simp only [Matrix.trace, Matrix.diag]
+      rw [sum_embedLast_of_support hM _ (fun F hF => by
+        rw [tensorMat_diagonal, Matrix.diagonal_mul]
+        have h0 : (liftCoh hM (centralProj (d := n + 1) α) * Xavg) F F = 0 := by
+          rw [Matrix.mul_apply]; exact Finset.sum_eq_zero fun H _ => by
+            rw [liftCoh_eq_zero_of_not_embed hM _ F H hF, zero_mul]
+        simp [h0])]
+      refine Finset.sum_congr rfl fun f _ => ?_
+      rw [tensorMat_diagonal, Matrix.diagonal_mul, tensorMat_diagonal, Matrix.diagonal_mul]
+      have hprodD : ∏ k : Fin N, (Fin.snoc xW (1 : ℂ) : Fin (n + 2) → ℂ) (embedLast hM f k) =
+        ∏ i : Fin M, xW (f i) := by
+        rw [← Fintype.prod_equiv (blockEquiv hM) _ _ (fun _ => rfl), Fintype.prod_sum_type]
+        have h1 : ∏ i : Fin M, (Fin.snoc xW (1 : ℂ) : Fin (n + 2) →
+          ℂ) (embedLast hM f (blockEquiv hM (Sum.inl i))) =
+            ∏ i : Fin M, xW (f i) := Finset.prod_congr rfl fun i _ => by simp [embedLast]
+        have h2 : ∏ j : Fin (N - M), (Fin.snoc xW (1 : ℂ) : Fin (n + 2) →
+          ℂ) (embedLast hM f (blockEquiv hM (Sum.inr j))) = 1 :=
+          Finset.prod_eq_one fun j _ => by simp [embedLast]
+        rw [h1, h2, mul_one]
+      rw [hprodD]
+      congr 1
+      rw [Matrix.mul_apply, Matrix.mul_apply,
+        sum_embedLast_of_support hM _ (fun H hH => by
+          have h0 : liftCoh hM (centralProj (d := n + 1) α) (embedLast hM f) H = 0 := by
+            unfold liftCoh
+            have hem : (∀ i : Fin M, (embedLast hM f (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
+                (∀ j : Fin (N - M), embedLast hM f (blockEquiv hM (Sum.inr j)) =
+                  Fin.last (n + 1)) :=
+              ⟨fun i => by simpa [embedLast] using Nat.lt_succ_iff.1 (f i).2,
+                fun j => by simp [embedLast]⟩
+            rw [Matrix.of_apply, dite_eq_left hem, dite_eq_right hH]
+          rw [h0, zero_mul])]
+      refine Finset.sum_congr rfl fun g _ => by rw [liftCoh_embedLast]; rfl
+    rw [htr_red, hcα α, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul,
+      show centralProj (d := n + 1) α = tensorAction (centralIdempotent α) from rfl,
+      trace_diag_mul_tensorAction]
+    simp_rw [trace_spechtAct_centralIdempotent]
+    simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+    ring
+  simp_rw [hterm, ← Finset.mul_sum]
+
+open scoped Classical in
+private theorem branchLift_trace_schur :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {t : ℕ},
+    ∀ (ht : t ≤ s),
+    ∀ (η : t.Partition),
+    let N := s * (n + 1)
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    let X : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ := PsiM (s := s) (n := n) * Pη *
+      PsiMᴴ
+    ∀ (xW : Fin (n + 1) → ℂ),
+    let D : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ := Matrix.diagonal (Fin.snoc xW 1)
+    Matrix.trace (tensorMat (fun _ : Fin N => D) * X) =
+    ((s.factorial : ℂ) / ((t.factorial * (s - t).factorial : ℕ) : ℂ)) *
+      (((n + 1).factorial : ℂ) ^ s) * spechtChar η 1 *
+      ((∏ j : Fin (n + 1), xW j) ^ (s - t) * schurPoly (YoungDiagram.ofPartition η)
+        (xcomp xW)) := by
+  classical
+  intro s n t ht η N Cη Pη X xW D
+  have h1 : Matrix.trace (tensorMat (fun _ : Fin N => D) * X) =
+      (((n + 1).factorial : ℂ) ^ s) *
+        Matrix.trace (tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp (Fin.snoc xW 1))) *
+          Pη) := by
+    calc Matrix.trace (tensorMat (fun _ : Fin N => D) * (PsiM * Pη * PsiMᴴ))
+        = Matrix.trace ((tensorMat (fun _ : Fin N => D) * PsiM * Pη) * PsiMᴴ) := by
+          simp only [Matrix.mul_assoc]
+      _ = Matrix.trace (PsiMᴴ * (tensorMat (fun _ : Fin N => D) * PsiM * Pη)) :=
+          Matrix.trace_mul_comm _ _
+      _ = Matrix.trace ((PsiMᴴ * tensorMat (fun _ : Fin N => D) * PsiM) * Pη) := by
+          simp only [Matrix.mul_assoc]
+      _ = (((n + 1).factorial : ℂ) ^ s) *
+            Matrix.trace (tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp
+              (Fin.snoc xW 1))) * Pη) := by
+          rw [PsiM_conjTranspose_mul_diag_mul, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
+  rw [h1]
+  -- Compute `trace (tensorMat (diag (xcomp (snoc xW 1))) * Pη)`
+  have hxcomp_last : xcomp (Fin.snoc (α := fun _ => ℂ) xW (1 : ℂ)) (Fin.last (n + 1)) =
+    ∏ j : Fin (n + 1), xW j := by
+    unfold xcomp
+    have hL : ∏ i ∈ Finset.univ.erase (Fin.last (n + 1)), Fin.snoc (α :=
+      fun _ => ℂ) xW (1 : ℂ) i =
+        ∏ i : Fin (n + 2), (if i = Fin.last (n + 1) then (1 : ℂ) else Fin.snoc (α :=
+          fun _ => ℂ) xW 1 i) := by
+      rw [Finset.prod_ite, Finset.prod_const_one, one_mul]
+      congr 1; ext i; simp
+    rw [hL, Fin.prod_univ_castSucc, ite_eq_left rfl, mul_one]
+    refine Finset.prod_congr rfl fun j _ => by simp [Fin.castSucc_ne_last]
+  have hxcomp_cast : ∀ j : Fin (n + 1), xcomp (Fin.snoc (α :=
+    fun _ => ℂ) xW (1 : ℂ)) j.castSucc = xcomp xW j := fun j => by
+    unfold xcomp
+    have hL : ∏ i ∈ Finset.univ.erase j.castSucc, Fin.snoc (α := fun _ => ℂ) xW (1 : ℂ) i =
+        ∏ i : Fin (n + 2), (if i = j.castSucc then (1 : ℂ) else Fin.snoc (α :=
+          fun _ => ℂ) xW 1 i) := by
+      rw [Finset.prod_ite, Finset.prod_const_one, one_mul]
+      congr 1; ext i; simp
+    have hR : ∏ i ∈ Finset.univ.erase j, xW i =
+        ∏ i : Fin (n + 1), (if i = j then (1 : ℂ) else xW i) := by
+      rw [Finset.prod_ite, Finset.prod_const_one, one_mul]
+      congr 1; ext i; simp
+    rw [hL, hR, Fin.prod_univ_castSucc, ite_eq_right (Fin.castSucc_ne_last j).symm,
+      Fin.snoc_last, mul_one]
+    refine Finset.prod_congr rfl fun i _ => ?_
+    by_cases hij : i = j
+    · subst hij; simp
+    · simp [hij, Fin.castSucc_inj]
+  -- Expand `Pη = branchLift ht Cη`
+  have htr_Pη : Matrix.trace (tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp
+    (Fin.snoc xW 1))) * Pη) =
+      ((s.factorial : ℂ) / ((t.factorial * (s - t).factorial : ℕ) : ℂ)) *
+        ((∏ j : Fin (n + 1), xW j) ^ (s - t) *
+          (spechtChar η 1 * schurPoly (YoungDiagram.ofPartition η) (xcomp xW))) := by
+    unfold Pη branchLift
+    rw [Matrix.mul_smul, Matrix.mul_sum, Matrix.trace_smul, Matrix.trace_sum]
+    have htp : ∀ π : Perm (Fin s),
+        Matrix.trace (tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp (Fin.snoc xW 1))) *
+          (permTensorMat π * liftCoh ht Cη * permTensorMat π⁻¹)) =
+        Matrix.trace (tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp (Fin.snoc xW 1))) *
+          liftCoh ht Cη) := fun π => by
+      have hDp : tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp (Fin.snoc xW 1))) *
+        permTensorMat π =
+          permTensorMat π * tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp
+            (Fin.snoc xW 1))) := by
+        have := tensorAction_mul_tensorMat (d := n + 2) (MonoidAlgebra.single π (1 : ℂ))
+          (Matrix.diagonal (xcomp (Fin.snoc xW 1)))
+        simpa [tensorAction_single] using this.symm
+      calc Matrix.trace (tensorMat (fun _ => Matrix.diagonal (xcomp (Fin.snoc xW 1))) *
+              (permTensorMat π * liftCoh ht Cη * permTensorMat π⁻¹))
+          = Matrix.trace ((permTensorMat π * (tensorMat (fun _ => Matrix.diagonal (xcomp
+            (Fin.snoc xW 1))) *
+              liftCoh ht Cη)) * permTensorMat π⁻¹) := by
+            rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hDp]; simp only [Matrix.mul_assoc]
+        _ = Matrix.trace (permTensorMat π⁻¹ * (permTensorMat π *
+              (tensorMat (fun _ => Matrix.diagonal (xcomp (Fin.snoc xW 1))) *
+                liftCoh ht Cη))) :=
+            Matrix.trace_mul_comm _ _
+        _ = _ := by rw [← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel,
+          permTensorMat_one, Matrix.one_mul]
+    simp_rw [htp]
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
+      nsmul_eq_mul, smul_eq_mul]
+    have hlift : Matrix.trace (tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp
+      (Fin.snoc xW 1))) *
+          liftCoh ht Cη) =
+        (∏ j : Fin (n + 1), xW j) ^ (s - t) *
+          Matrix.trace (tensorMat (fun _ : Fin t => Matrix.diagonal (xcomp xW)) * Cη) := by
+      simp only [Matrix.trace, Matrix.diag, tensorMat_diagonal, Matrix.diagonal_mul]
+      rw [sum_embedLast_of_support ht _ (fun F hF => by
+        rw [liftCoh_eq_zero_of_not_embed ht Cη F F hF, mul_zero])]
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun f _ => ?_
+      rw [liftCoh_embedLast, ← Fintype.prod_equiv (blockEquiv ht) _ _ (fun _ => rfl),
+        Fintype.prod_sum_type]
+      have hL : ∏ i : Fin t, xcomp (Fin.snoc xW (1 : ℂ)) (embedLast ht f (blockEquiv ht
+        (Sum.inl i))) =
+          ∏ i : Fin t, xcomp xW (f i) :=
+        Finset.prod_congr rfl fun i _ => by simp [embedLast, hxcomp_cast]
+      have hR : ∏ j : Fin (s - t), xcomp (Fin.snoc xW (1 : ℂ)) (embedLast ht f (blockEquiv ht
+        (Sum.inr j))) =
+          (∏ j : Fin (n + 1), xW j) ^ (s - t) := by
+        simp [embedLast, hxcomp_last]
+      rw [hL, hR]; ring
+    rw [hlift, show Cη = tensorAction (centralIdempotent η) from rfl,
+      trace_diag_mul_tensorAction]
+    simp_rw [trace_spechtAct_centralIdempotent]
+    simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+    ring
+  rw [htr_Pη]; ring
+
 /-- **Dual branching theorem**: if `v` lies in the `(ℂ^{n+1})`-branching subspace
 `branchLift ht (centralProj η)` (`t ≤ s`, `η.colLen 0 ≤ n + 1`), then `dualTN v` lies in
-`branchLift hM (centralProj ηc)` where `M = s * (n + 1) - t` and `ofPartition ηc = compDiag η s (n + 1)`. -/
+`branchLift hM (centralProj ηc)` where `M = s * (n + 1) - t` and `ofPartition ηc = compDiag η
+s (n + 1)`. -/
 private theorem branchLift_mulVec_dualTN {s n t : ℕ} (ht : t ≤ s)
     (η : Nat.Partition t) (hηcol : (YoungDiagram.ofPartition η).colLen 0 ≤ n + 1)
     (ηc : Nat.Partition (s * (n + 1) - t))
@@ -4347,56 +5814,10 @@ private theorem branchLift_mulVec_dualTN {s n t : ℕ} (ht : t ≤ s)
     funext F
     simp only [Matrix.mulVec, dotProduct, Pi.star_apply, star_sum, star_mul', hPη_real]
   -- Support of `PsiM * Pη`: every nonzero row `F` has `fillContent F (Fin.last (n + 1)) = t`
-  have hbl1_Psi : branchLift (d := n + 1) hM (1 : Matrix (Fin M → Fin (n + 1)) _ ℂ) * (PsiM (s := s) (n := n) * Pη) =
-      PsiM (s := s) (n := n) * Pη := by
-    ext F G
-    rw [Matrix.mul_apply, Finset.sum_eq_single F]
-    · rw [branchLift_one_apply, hNsubM]
-      by_cases hlast : fillContent F (Fin.last (n + 1)) = t
-      · rw [ite_eq_left ⟨rfl, hlast⟩, one_mul]
-      · rw [ite_eq_right (fun h => hlast h.2), zero_mul]
-        symm
-        rw [Matrix.mul_apply]
-        refine Finset.sum_eq_zero fun b _ => ?_
-        by_cases hPsi0 : PsiM (s := s) (n := n) F b = 0
-        · rw [hPsi0, zero_mul]
-        · have hbc := fillContent_last_of_PsiM_ne_zero hPsi0
-          by_cases hP0 : Pη b G = 0
-          · rw [hP0, mul_zero]
-          · exfalso; apply hlast; rw [hbc]
-            simp only [Pη, branchLift, Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul] at hP0
-            obtain ⟨π, -, hπ⟩ := Finset.exists_ne_zero_of_sum_ne_zero (right_ne_zero_of_mul hP0)
-            have hent : (permTensorMat (d := n + 2) π * liftCoh ht Cη * permTensorMat (d := n + 2) π⁻¹) b G =
-                liftCoh ht Cη (b ∘ ⇑π) (G ∘ ⇑π) := by
-              simp only [Matrix.mul_apply, permTensorMat_apply, ite_mul, one_mul, zero_mul,
-                Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, mul_ite, mul_one, mul_zero]
-              rw [Finset.sum_eq_single (G ∘ ⇑π)]
-              · have hEq : G = (G ∘ ⇑π) ∘ ⇑π⁻¹ := funext fun x => by simp
-                rw [ite_eq_left hEq]
-              · intro H _ hH
-                have hne : G ≠ H ∘ ⇑π⁻¹ := fun h => hH (by rw [h]; funext x; simp)
-                rw [ite_eq_right hne]
-              · simp
-            rw [hent] at hπ
-            have hcond : (∀ i : Fin t, (b (π (blockEquiv ht (Sum.inl i)))).1 < n + 1) ∧
-                (∀ j : Fin (s - t), b (π (blockEquiv ht (Sum.inr j))) = Fin.last (n + 1)) := by
-              by_contra hnc
-              exact hπ (liftCoh_eq_zero_of_not_embed ht Cη (b ∘ ⇑π) (G ∘ ⇑π) hnc)
-            symm
-            rw [← Fintype.card_fin t]
-            refine Finset.card_bij (fun (i : Fin t) _ => π (blockEquiv ht (Sum.inl i)))
-              (fun i _ => Finset.mem_filter.2 ⟨Finset.mem_univ _, hcond.1 i⟩)
-              (fun i₁ _ i₂ _ h => Sum.inl.inj ((blockEquiv ht).injective (π.injective h)))
-              (fun l hl => ?_)
-            have hlt := (Finset.mem_filter.1 hl).2
-            cases hu : (blockEquiv ht).symm (π⁻¹ l) with
-            | inl i =>
-              exact ⟨i, Finset.mem_univ _, by rw [← hu, Equiv.apply_symm_apply]; simp⟩
-            | inr j =>
-              have h2 : π (blockEquiv ht (Sum.inr j)) = l := by rw [← hu, Equiv.apply_symm_apply]; simp
-              have := hcond.2 j; rw [h2] at this; rw [this] at hlt; simp at hlt
-    · intro H _ hH; rw [branchLift_one_apply, ite_eq_right (fun h => hH h.1.symm), zero_mul]
-    · simp
+  have hbl1_Psi : branchLift (d := n + 1) hM (1 : Matrix (Fin M → Fin (n + 1)) _ ℂ) * (PsiM (s :=
+    s) (n := n) * Pη) =
+      PsiM (s := s) (n := n) * Pη :=
+    @branchLift_one_mul_Psi s n t ht η hM hNsubM
   -- `∑ α, branchLift hM (centralProj α) = branchLift hM 1`
   have hsum_Pα : ∑ α : Nat.Partition M, branchLift (d := n + 1) hM (centralProj (d := n + 1) α) =
       branchLift (d := n + 1) hM (1 : Matrix (Fin M → Fin (n + 1)) _ ℂ) := by
@@ -4407,7 +5828,8 @@ private theorem branchLift_mulVec_dualTN {s n t : ℕ} (ht : t ≤ s)
     simp_rw [liftCoh_sum, Matrix.mul_sum, Matrix.sum_mul]
     rw [Finset.sum_comm, Finset.smul_sum]
   -- Now show `branchLift hM (centralProj α) * PsiM * Pη = 0` for every `α ≠ ηc`
-  set X : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ := PsiM (s := s) (n := n) * Pη * PsiMᴴ
+  set X : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ := PsiM (s := s) (n := n) * Pη *
+    PsiMᴴ
   set Xavg : Matrix (Fin N → Fin (n + 2)) (Fin N → Fin (n + 2)) ℂ :=
     (N.factorial : ℂ)⁻¹ • ∑ π : Perm (Fin N),
       permTensorMat (d := n + 2) π * X * permTensorMat (d := n + 2) π⁻¹
@@ -4419,297 +5841,43 @@ private theorem branchLift_mulVec_dualTN {s n t : ℕ} (ht : t ≤ s)
     refine Fintype.sum_equiv (Equiv.mulLeft ρ) _ _ fun π => ?_
     simp only [Equiv.coe_mulLeft]
     calc permTensorMat ρ * (permTensorMat π * X * permTensorMat π⁻¹)
-        = permTensorMat (ρ * π) * X * permTensorMat π⁻¹ := by simp only [← Matrix.mul_assoc, ← permTensorMat_mul]
+        = permTensorMat (ρ * π) * X * permTensorMat π⁻¹ := by simp only [← Matrix.mul_assoc,
+          ← permTensorMat_mul]
       _ = permTensorMat (ρ * π) * X * (permTensorMat (ρ * π)⁻¹ * permTensorMat ρ) := by
-          congr 1; rw [← permTensorMat_mul, _root_.mul_inv_rev, mul_assoc π⁻¹ ρ⁻¹ ρ, inv_mul_cancel, mul_one]
-      _ = permTensorMat (ρ * π) * X * permTensorMat (ρ * π)⁻¹ * permTensorMat ρ := by simp only [Matrix.mul_assoc]
+          congr 1; rw [← permTensorMat_mul, _root_.mul_inv_rev, mul_assoc π⁻¹ ρ⁻¹ ρ,
+            inv_mul_cancel, mul_one]
+      _ = permTensorMat (ρ * π) * X * permTensorMat (ρ * π)⁻¹ * permTensorMat ρ :=
+        by simp only [Matrix.mul_assoc]
   -- `X` commutes with `tensorMat (blockDiagLast U)` for all unitary `U ∈ U(n + 1)`
   have hXU : ∀ U : Matrix.unitaryGroup (Fin (n + 1)) ℂ,
       tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) * X =
-        X * tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) := by
-    intro U
-    set Um : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := U.1
-    have hUm_u : Umᴴ * Um = 1 := by have := U.2.1; rwa [Matrix.star_eq_conjTranspose] at this
-    have hUm_u' : Um * Umᴴ = 1 := by have := U.2.2; rwa [Matrix.star_eq_conjTranspose] at this
-    have hBD_conj : ∀ A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ,
-        (blockDiagLast A)ᴴ = blockDiagLast Aᴴ := fun A => by
-      ext i j
-      refine Fin.lastCases ?_ (fun a => ?_) i <;> refine Fin.lastCases ?_ (fun b => ?_) j
-      · simp [Matrix.conjTranspose_apply, blockDiagLast_last_last]
-      · simp [Matrix.conjTranspose_apply, blockDiagLast_last_castSucc, blockDiagLast_castSucc_last]
-      · simp [Matrix.conjTranspose_apply, blockDiagLast_last_castSucc, blockDiagLast_castSucc_last]
-      · simp [Matrix.conjTranspose_apply, blockDiagLast_castSucc_castSucc]
-    have hBD_mul : ∀ A B : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ,
-        blockDiagLast A * blockDiagLast B = blockDiagLast (A * B) := fun A B => by
-      ext i j
-      rw [Matrix.mul_apply, Fin.sum_univ_castSucc]
-      refine Fin.lastCases ?_ (fun a => ?_) i <;> refine Fin.lastCases ?_ (fun b => ?_) j
-      · simp [blockDiagLast_last_castSucc, blockDiagLast_last_last]
-      · simp [blockDiagLast_last_castSucc, blockDiagLast_last_last, blockDiagLast_castSucc_castSucc]
-      · simp [blockDiagLast_castSucc_castSucc, blockDiagLast_castSucc_last, blockDiagLast_last_last]
-      · simp [blockDiagLast_castSucc_castSucc, blockDiagLast_castSucc_last, blockDiagLast_last_castSucc,
-          Matrix.mul_apply]
-    have hBD_one : blockDiagLast (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) = 1 := by
-      ext i j
-      refine Fin.lastCases ?_ (fun a => ?_) i <;> refine Fin.lastCases ?_ (fun b => ?_) j
-      · simp [blockDiagLast_last_last]
-      · simp [blockDiagLast_last_castSucc, (Fin.castSucc_ne_last b).symm]
-      · simp [blockDiagLast_castSucc_last, Fin.castSucc_ne_last a]
-      · simp [blockDiagLast_castSucc_castSucc, Matrix.one_apply, Fin.castSucc_inj]
-    let Ub : Matrix.unitaryGroup (Fin (n + 2)) ℂ :=
-      ⟨blockDiagLast Um, by
-        constructor
-        · rw [Matrix.star_eq_conjTranspose, hBD_conj, hBD_mul, hUm_u, hBD_one]
-        · rw [Matrix.star_eq_conjTranspose, hBD_conj, hBD_mul, hUm_u', hBD_one]⟩
-    have hPsiU := tensorMat_mul_PsiM_of_unitary (s := s) (n := n) Ub
-    have hmap_bd : (blockDiagLast Um).map (starRingEnd ℂ) = blockDiagLast (Um.map (starRingEnd ℂ)) := by
-      ext i j
-      refine Fin.lastCases ?_ (fun a => ?_) i <;> refine Fin.lastCases ?_ (fun b => ?_) j
-      · simp [blockDiagLast_last_last]
-      · simp [blockDiagLast_last_castSucc]
-      · simp [blockDiagLast_castSucc_last]
-      · simp [blockDiagLast_castSucc_castSucc]
-    have hPη_comm : tensorMat (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ))) * Pη =
-        Pη * tensorMat (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ))) := by
-      unfold Pη branchLift
-      rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sum, Matrix.sum_mul]
-      congr 1; refine Finset.sum_congr rfl fun π _ => ?_
-      have hC_comm : tensorMat (fun _ : Fin t => Um.map (starRingEnd ℂ)) * Cη =
-          Cη * tensorMat (fun _ : Fin t => Um.map (starRingEnd ℂ)) :=
-        (tensorAction_mul_tensorMat (centralIdempotent η) _).symm
-      have hcomm_p : ∀ ρ : Perm (Fin s),
-          tensorMat (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ))) * permTensorMat ρ =
-            permTensorMat ρ * tensorMat (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ))) := fun ρ => by
-        have := tensorAction_mul_tensorMat (d := n + 2) (MonoidAlgebra.single ρ (1 : ℂ))
-          (blockDiagLast (Um.map (starRingEnd ℂ)))
-        simpa [tensorAction_single] using this.symm
-      calc tensorMat (fun _ => blockDiagLast (Um.map (starRingEnd ℂ))) *
-            (permTensorMat π * liftCoh ht Cη * permTensorMat π⁻¹)
-          = permTensorMat π * (tensorMat (fun _ => blockDiagLast (Um.map (starRingEnd ℂ))) *
-              liftCoh ht Cη) * permTensorMat π⁻¹ := by
-            rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hcomm_p π]; simp only [Matrix.mul_assoc]
-        _ = permTensorMat π * (liftCoh ht Cη *
-              tensorMat (fun _ => blockDiagLast (Um.map (starRingEnd ℂ)))) * permTensorMat π⁻¹ := by
-            rw [tensorMat_blockDiagLast_mul_liftCoh, hC_comm, ← liftCoh_mul_tensorMat_blockDiagLast]
-        _ = permTensorMat π * liftCoh ht Cη * permTensorMat π⁻¹ *
-              tensorMat (fun _ => blockDiagLast (Um.map (starRingEnd ℂ))) := by
-            simp only [Matrix.mul_assoc, hcomm_p π⁻¹]
-    have hTU_unit : (tensorMat (fun _ : Fin N => blockDiagLast Um)) *
-        (tensorMat (fun _ : Fin N => blockDiagLast Um))ᴴ = 1 := by
-      rw [← tensorMat_conjTranspose, tensorMat_mul]
-      have : (fun _ : Fin N => blockDiagLast Um * (blockDiagLast Um)ᴴ) = fun _ => 1 := by
-        funext _; rw [hBD_conj, hBD_mul, hUm_u', hBD_one]
-      rw [this, tensorMat_one]
-    have hTUs_unit : tensorMat (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ))) *
-        (tensorMat (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ))))ᴴ = 1 := by
-      rw [← tensorMat_conjTranspose, tensorMat_mul]
-      have hbar_u : Um.map (starRingEnd ℂ) * (Um.map (starRingEnd ℂ))ᴴ = 1 := by
-        have h := congrArg (Matrix.map · (starRingEnd ℂ)) hUm_u'
-        have h1 : (Um * Umᴴ).map (starRingEnd ℂ) = Um.map (starRingEnd ℂ) * (Um.map (starRingEnd ℂ))ᴴ := by
-          ext i j; simp [Matrix.mul_apply, Matrix.conjTranspose_apply]
-        have h2 : (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ).map (starRingEnd ℂ) = 1 := by
-          ext i j; simp only [Matrix.map_apply, Matrix.one_apply]; split_ifs <;> simp
-        rwa [h1, h2] at h
-      have : (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ)) *
-            (blockDiagLast (Um.map (starRingEnd ℂ)))ᴴ) = fun _ => 1 := by
-        funext _; rw [hBD_conj, hBD_mul, hbar_u, hBD_one]
-      rw [this, tensorMat_one]
-    have hdet : ((Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ).det ^ s) *
-        star ((Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ).det ^ s) = 1 := by
-      rw [star_pow, ← mul_pow, ← Matrix.det_conjTranspose, ← Matrix.det_mul]
-      have hUU : (Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ) *
-          (Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)ᴴ = 1 := by
-        have := Ub.2.2; rwa [Matrix.star_eq_conjTranspose] at this
-      rw [hUU, Matrix.det_one, one_pow]
-    have hconj_eq : tensorMat (fun _ : Fin N => blockDiagLast Um) * X *
-        (tensorMat (fun _ : Fin N => blockDiagLast Um))ᴴ = X := by
-      have h1 : tensorMat (fun _ : Fin N => blockDiagLast Um) * X *
-            (tensorMat (fun _ : Fin N => blockDiagLast Um))ᴴ =
-          (tensorMat (fun _ : Fin N => (Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) * PsiM (s := s) (n := n)) * Pη *
-            (tensorMat (fun _ : Fin N => (Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) * PsiM (s := s) (n := n))ᴴ := by
-        simp only [X, Ub, Matrix.conjTranspose_mul, Matrix.mul_assoc]
-      rw [h1, hPsiU, Matrix.conjTranspose_smul, Matrix.conjTranspose_mul]
-      simp only [Ub, hmap_bd, Matrix.smul_mul, Matrix.mul_smul, smul_smul, Matrix.mul_assoc]
-      rw [mul_comm (star _), show (blockDiagLast Um).det ^ s * star ((blockDiagLast Um).det ^ s) = 1 from hdet,
-        one_smul, ← Matrix.mul_assoc (tensorMat (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ)))) Pη,
-        hPη_comm, Matrix.mul_assoc Pη, ← Matrix.mul_assoc (tensorMat (fun _ : Fin s => blockDiagLast (Um.map (starRingEnd ℂ)))),
-        hTUs_unit, Matrix.one_mul]
-      simp only [X, Matrix.mul_assoc]
-    have hTU_lunit : (tensorMat (fun _ : Fin N => blockDiagLast Um))ᴴ *
-        tensorMat (fun _ : Fin N => blockDiagLast Um) = 1 := by
-      rw [← tensorMat_conjTranspose, tensorMat_mul]
-      have : (fun _ : Fin N => (blockDiagLast Um)ᴴ * blockDiagLast Um) = fun _ => 1 := by
-        funext _; rw [hBD_conj, hBD_mul, hUm_u, hBD_one]
-      rw [this, tensorMat_one]
-    calc tensorMat (fun _ => blockDiagLast Um) * X
-        = (tensorMat (fun _ => blockDiagLast Um) * X) *
-            ((tensorMat (fun _ => blockDiagLast Um))ᴴ * tensorMat (fun _ => blockDiagLast Um)) := by
-          rw [hTU_lunit, Matrix.mul_one]
-      _ = (tensorMat (fun _ => blockDiagLast Um) * X *
-            (tensorMat (fun _ => blockDiagLast Um))ᴴ) * tensorMat (fun _ => blockDiagLast Um) := by
-          simp only [Matrix.mul_assoc]
-      _ = X * tensorMat (fun _ => blockDiagLast Um) := by rw [hconj_eq]
+        X * tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n +
+          1)) ℂ)) :=
+    @branchLift_operator_commutes_with_unitary s n t ht η
   have hXavgU : ∀ U : Matrix.unitaryGroup (Fin (n + 1)) ℂ,
       tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) * Xavg =
-        Xavg * tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) := by
-    intro U
-    set Um : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := U.1
-    have hcomm_p : ∀ π : Perm (Fin N),
-        tensorMat (fun _ : Fin N => blockDiagLast Um) * permTensorMat π =
-          permTensorMat π * tensorMat (fun _ : Fin N => blockDiagLast Um) := fun π => by
-      have := tensorAction_mul_tensorMat (d := n + 2) (MonoidAlgebra.single π (1 : ℂ)) (blockDiagLast Um)
-      simpa [tensorAction_single] using this.symm
-    simp only [Xavg, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sum, Matrix.sum_mul]
-    congr 1; refine Finset.sum_congr rfl fun π _ => ?_
-    calc tensorMat (fun _ => blockDiagLast Um) * (permTensorMat π * X * permTensorMat π⁻¹)
-        = permTensorMat π * (tensorMat (fun _ => blockDiagLast Um) * X) * permTensorMat π⁻¹ := by
-          rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hcomm_p π]; simp only [Matrix.mul_assoc]
-      _ = permTensorMat π * (X * tensorMat (fun _ => blockDiagLast Um)) * permTensorMat π⁻¹ := by
-          rw [hXU U]
-      _ = permTensorMat π * X * permTensorMat π⁻¹ * tensorMat (fun _ => blockDiagLast Um) := by
-          simp only [Matrix.mul_assoc, hcomm_p π⁻¹]
+        Xavg * tensorMat (fun _ : Fin N => blockDiagLast (U : Matrix (Fin (n + 1)) (Fin (n +
+          1)) ℂ)) :=
+    @branchLift_average_commutes_with_unitary s n t ht η hXU
   -- Reduce `Xavg` to `Xred` on `Fin M → Fin (n + 1)`
   let Xred : Matrix (Fin M → Fin (n + 1)) (Fin M → Fin (n + 1)) ℂ :=
     Matrix.of fun f g => Xavg (embedLast hM f) (embedLast hM g)
   have hXred_perm : ∀ σ : Perm (Fin M), permTensorMat (d := n + 1) σ * Xred =
-      Xred * permTensorMat (d := n + 1) σ := by
-    intro σ
-    ext f g
-    rw [permTensorMat_mul_apply', mul_permTensorMat_apply']
-    simp only [Xred, Matrix.of_apply]
-    have h1 := congrFun (congrFun (hXavg_perm (blockPerm hM σ 1)) (embedLast hM f)) (embedLast hM g)
-    rw [permTensorMat_mul_apply', mul_permTensorMat_apply'] at h1
-    have hL : embedLast hM f ∘ ⇑(blockPerm hM σ 1) = embedLast hM (f ∘ ⇑σ) := by
-      funext x; obtain ⟨u, rfl⟩ := (blockEquiv hM).surjective x
-      cases u with
-      | inl i => simp [embedLast, blockPerm, Equiv.permCongr_apply]
-      | inr j => simp [embedLast, blockPerm, Equiv.permCongr_apply]
-    have hR : embedLast hM g ∘ ⇑(blockPerm hM σ 1)⁻¹ = embedLast hM (g ∘ ⇑σ⁻¹) := by
-      have hinv : (blockPerm hM σ 1)⁻¹ = blockPerm hM σ⁻¹ 1 := by
-        refine Equiv.ext fun x => (blockPerm hM σ 1).injective ?_
-        rw [Perm.inv_def, Equiv.apply_symm_apply]
-        obtain ⟨u, rfl⟩ := (blockEquiv hM).surjective x
-        cases u with
-        | inl i => simp [blockPerm]
-        | inr j => simp [blockPerm]
-      rw [hinv]
-      funext x; obtain ⟨u, rfl⟩ := (blockEquiv hM).surjective x
-      cases u with
-      | inl i => simp [embedLast, blockPerm]
-      | inr j => simp [embedLast, blockPerm]
-    rwa [hL, hR] at h1
+      Xred * permTensorMat (d := n + 1) σ :=
+    @branchLift_reduction_commutes_with_permutation s n t ht η hM hXavg_perm
   have hXred_unit : ∀ U : Matrix.unitaryGroup (Fin (n + 1)) ℂ,
       tensorMat (fun _ : Fin M => (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) * Xred =
-        Xred * tensorMat (fun _ : Fin M => (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) := by
-    intro U
-    set Um : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := U.1
-    ext f g
-    have h1 := congrFun (congrFun (hXavgU U) (embedLast hM f)) (embedLast hM g)
-    have hBD_embL : ∀ (a : Fin M → Fin (n + 1)) (H : Fin N → Fin (n + 2)),
-        tensorMat (fun _ : Fin N => blockDiagLast Um) (embedLast hM a) H =
-          if h : (∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
-                 (∀ j : Fin (N - M), H (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) then
-            tensorMat (fun _ : Fin M => Um) a (fun i => ⟨(H (blockEquiv hM (Sum.inl i))).1, h.1 i⟩)
-          else 0 := fun a H => by
-      have hprod : tensorMat (fun _ : Fin N => blockDiagLast Um) (embedLast hM a) H =
-          (∏ i : Fin M, blockDiagLast Um (a i).castSucc (H (blockEquiv hM (Sum.inl i)))) *
-          (∏ j : Fin (N - M), blockDiagLast Um (Fin.last (n + 1)) (H (blockEquiv hM (Sum.inr j)))) := by
-        unfold tensorMat
-        rw [← Fintype.prod_equiv (blockEquiv hM) _ _ (fun _ => rfl), Fintype.prod_sum_type]
-        congr 1
-        · exact Finset.prod_congr rfl fun i _ => by simp [embedLast]
-        · exact Finset.prod_congr rfl fun j _ => by simp [embedLast]
-      rw [hprod]
-      split_ifs with h
-      · have hR1 : ∏ j : Fin (N - M), blockDiagLast Um (Fin.last (n + 1)) (H (blockEquiv hM (Sum.inr j))) = 1 :=
-          Finset.prod_eq_one fun j _ => by rw [h.2 j]; simp [blockDiagLast]
-        rw [hR1, mul_one]; unfold tensorMat
-        refine Finset.prod_congr rfl fun i _ => ?_
-        have hH : H (blockEquiv hM (Sum.inl i)) = (⟨(H (blockEquiv hM (Sum.inl i))).1, h.1 i⟩ : Fin (n + 1)).castSucc :=
-          Fin.ext rfl
-        rw [hH, blockDiagLast_castSucc_castSucc]
-      · by_cases h1 : ∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).1 < n + 1
-        · have h2 : ¬ ∀ j : Fin (N - M), H (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1) :=
-            fun h2 => h ⟨h1, h2⟩
-          push Not at h2; obtain ⟨j, hj⟩ := h2
-          have h0 : blockDiagLast Um (Fin.last (n + 1)) (H (blockEquiv hM (Sum.inr j))) = 0 := by
-            have hlt : (H (blockEquiv hM (Sum.inr j))).1 < n + 1 := by
-              have := (H (blockEquiv hM (Sum.inr j))).2
-              by_contra hge; exact hj (Fin.ext (by simp; omega))
-            have hH : H (blockEquiv hM (Sum.inr j)) = (⟨(H (blockEquiv hM (Sum.inr j))).1, hlt⟩ : Fin (n + 1)).castSucc :=
-              Fin.ext rfl
-            rw [hH, blockDiagLast_last_castSucc]
-          rw [Finset.prod_eq_zero (Finset.mem_univ j) h0, mul_zero]
-        · push Not at h1; obtain ⟨i, hi⟩ := h1
-          have hH : H (blockEquiv hM (Sum.inl i)) = Fin.last (n + 1) :=
-            Fin.ext (by have := (H (blockEquiv hM (Sum.inl i))).2; simp; omega)
-          have h0 : blockDiagLast Um (a i).castSucc (H (blockEquiv hM (Sum.inl i))) = 0 := by
-            rw [hH, blockDiagLast_castSucc_last]
-          rw [Finset.prod_eq_zero (Finset.mem_univ i) h0, zero_mul]
-    have hBD_embR : ∀ (H : Fin N → Fin (n + 2)) (b : Fin M → Fin (n + 1)),
-        tensorMat (fun _ : Fin N => blockDiagLast Um) H (embedLast hM b) =
-          if h : (∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
-                 (∀ j : Fin (N - M), H (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) then
-            tensorMat (fun _ : Fin M => Um) (fun i => ⟨(H (blockEquiv hM (Sum.inl i))).1, h.1 i⟩) b
-          else 0 := fun H b => by
-      have hprod : tensorMat (fun _ : Fin N => blockDiagLast Um) H (embedLast hM b) =
-          (∏ i : Fin M, blockDiagLast Um (H (blockEquiv hM (Sum.inl i))) (b i).castSucc) *
-          (∏ j : Fin (N - M), blockDiagLast Um (H (blockEquiv hM (Sum.inr j))) (Fin.last (n + 1))) := by
-        unfold tensorMat
-        rw [← Fintype.prod_equiv (blockEquiv hM) _ _ (fun _ => rfl), Fintype.prod_sum_type]
-        congr 1
-        · exact Finset.prod_congr rfl fun i _ => by simp [embedLast]
-        · exact Finset.prod_congr rfl fun j _ => by simp [embedLast]
-      rw [hprod]
-      split_ifs with h
-      · have hR1 : ∏ j : Fin (N - M), blockDiagLast Um (H (blockEquiv hM (Sum.inr j))) (Fin.last (n + 1)) = 1 :=
-          Finset.prod_eq_one fun j _ => by rw [h.2 j, blockDiagLast_last_last]
-        rw [hR1, mul_one]; unfold tensorMat
-        refine Finset.prod_congr rfl fun i _ => ?_
-        have hH : H (blockEquiv hM (Sum.inl i)) = (⟨(H (blockEquiv hM (Sum.inl i))).1, h.1 i⟩ : Fin (n + 1)).castSucc :=
-          Fin.ext rfl
-        rw [hH, blockDiagLast_castSucc_castSucc]
-      · by_cases h1 : ∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).1 < n + 1
-        · have h2 : ¬ ∀ j : Fin (N - M), H (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1) :=
-            fun h2 => h ⟨h1, h2⟩
-          push Not at h2; obtain ⟨j, hj⟩ := h2
-          have h0 : blockDiagLast Um (H (blockEquiv hM (Sum.inr j))) (Fin.last (n + 1)) = 0 := by
-            have hlt : (H (blockEquiv hM (Sum.inr j))).1 < n + 1 := by
-              have := (H (blockEquiv hM (Sum.inr j))).2
-              by_contra hge; exact hj (Fin.ext (by simp; omega))
-            have hH : H (blockEquiv hM (Sum.inr j)) = (⟨(H (blockEquiv hM (Sum.inr j))).1, hlt⟩ : Fin (n + 1)).castSucc :=
-              Fin.ext rfl
-            rw [hH, blockDiagLast_castSucc_last]
-          rw [Finset.prod_eq_zero (Finset.mem_univ j) h0, mul_zero]
-        · push Not at h1; obtain ⟨i, hi⟩ := h1
-          have hH : H (blockEquiv hM (Sum.inl i)) = Fin.last (n + 1) :=
-            Fin.ext (by have := (H (blockEquiv hM (Sum.inl i))).2; simp; omega)
-          have h0 : blockDiagLast Um (H (blockEquiv hM (Sum.inl i))) (b i).castSucc = 0 := by
-            rw [hH, blockDiagLast_last_castSucc]
-          rw [Finset.prod_eq_zero (Finset.mem_univ i) h0, zero_mul]
-    rw [Matrix.mul_apply, Matrix.mul_apply] at h1
-    rw [sum_embedLast_of_support hM _ (fun H hH => by rw [hBD_embL f H, dite_eq_right hH, zero_mul])] at h1
-    rw [sum_embedLast_of_support hM _ (fun H hH => by rw [hBD_embR H g, dite_eq_right hH, mul_zero])] at h1
-    rw [Matrix.mul_apply, Matrix.mul_apply]
-    convert h1 using 1
-    · refine Finset.sum_congr rfl fun h _ => ?_
-      have hh : (∀ i : Fin M, (embedLast hM h (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
-          (∀ j : Fin (N - M), embedLast hM h (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) :=
-        ⟨fun i => by simp [embedLast, (h i).2], fun j => by simp [embedLast]⟩
-      rw [hBD_embL f (embedLast hM h), dite_eq_left hh]
-      congr 1; congr 1; funext i; ext; simp [embedLast]
-    · refine Finset.sum_congr rfl fun h _ => ?_
-      have hh : (∀ i : Fin M, (embedLast hM h (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
-          (∀ j : Fin (N - M), embedLast hM h (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) :=
-        ⟨fun i => by simp [embedLast, (h i).2], fun j => by simp [embedLast]⟩
-      rw [hBD_embR (embedLast hM h) g, dite_eq_left hh]
-      congr 1; congr 1; funext i; ext; simp [embedLast]
-  -- For each `α : Nat.Partition M`, get scalar `cα` with `Xred * centralProj α = cα • centralProj α`
-  have hsc : ∀ α : Nat.Partition M, ∃ cα : ℂ, Xred * centralProj (d := n + 1) α = cα • centralProj (d := n + 1) α := by
+        Xred * tensorMat (fun _ : Fin M => (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) :=
+    @branchLift_reduction_commutes_with_unitary s n t ht η hM hXavgU
+  -- For each `α : Nat.Partition M`, get scalar `cα` with `Xred * centralProj α = cα •
+  -- centralProj α`
+  have hsc : ∀ α : Nat.Partition M, ∃ cα : ℂ, Xred * centralProj (d := n + 1) α = cα •
+    centralProj (d := n + 1) α := by
     intro α
     by_cases hαcol : (YoungDiagram.ofPartition α).colLen 0 ≤ n + 1
     · exact comm_perm_unitary_mul_centralProj Xred hXred_perm hXred_unit α hαcol
-    · exact ⟨0, by rw [centralProj_eq_zero_of_lt_colLen α (not_le.1 hαcol), Matrix.mul_zero, smul_zero]⟩
+    · exact ⟨0, by rw [centralProj_eq_zero_of_lt_colLen α (not_le.1 hαcol), Matrix.mul_zero,
+        smul_zero]⟩
   choose cα hcα using hsc
   -- Character identity for all `xW : Fin (n + 1) → ℂ`
   have hchar : ∀ xW : Fin (n + 1) → ℂ,
@@ -4717,243 +5885,36 @@ private theorem branchLift_mulVec_dualTN {s n t : ℕ} (ht : t ≤ s)
         ((((M.factorial * (N - M).factorial : ℕ) : ℂ) / (N.factorial : ℂ)) *
           ((s.factorial : ℂ) / ((t.factorial * (s - t).factorial : ℕ) : ℂ)) *
           (((n + 1).factorial : ℂ) ^ s) * spechtChar η 1) *
-          ((∏ j : Fin (n + 1), xW j) ^ (s - t) * schurPoly (YoungDiagram.ofPartition η) (xcomp xW)) := by
+          ((∏ j : Fin (n + 1), xW j) ^ (s - t) * schurPoly (YoungDiagram.ofPartition η)
+            (xcomp xW)) := by
     intro xW
     set D : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ := Matrix.diagonal (Fin.snoc xW 1)
     -- Step A: `trace (tensorMat D * X) = trace (tensorMat D * Xavg)`
     have htr_avg : Matrix.trace (tensorMat (fun _ : Fin N => D) * X) =
-        Matrix.trace (tensorMat (fun _ : Fin N => D) * Xavg) := by
-      simp only [Xavg, Matrix.mul_smul, Matrix.mul_sum, Matrix.trace_smul, Matrix.trace_sum]
-      have hterm : ∀ π : Perm (Fin N),
-          Matrix.trace (tensorMat (fun _ : Fin N => D) * (permTensorMat π * X * permTensorMat π⁻¹)) =
-          Matrix.trace (tensorMat (fun _ : Fin N => D) * X) := fun π => by
-        have hDp : tensorMat (fun _ : Fin N => D) * permTensorMat π =
-            permTensorMat π * tensorMat (fun _ : Fin N => D) := by
-          have := tensorAction_mul_tensorMat (d := n + 2) (MonoidAlgebra.single π (1 : ℂ)) D
-          simpa [tensorAction_single] using this.symm
-        calc Matrix.trace (tensorMat (fun _ => D) * (permTensorMat π * X * permTensorMat π⁻¹))
-            = Matrix.trace ((permTensorMat π * (tensorMat (fun _ => D) * X)) * permTensorMat π⁻¹) := by
-              rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hDp]; simp only [Matrix.mul_assoc]
-          _ = Matrix.trace (permTensorMat π⁻¹ * (permTensorMat π * (tensorMat (fun _ => D) * X))) :=
-              Matrix.trace_mul_comm _ _
-          _ = Matrix.trace (tensorMat (fun _ => D) * X) := by
-              rw [← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel, permTensorMat_one, Matrix.one_mul]
-      simp_rw [hterm]
-      rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul,
-        smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero N)), one_mul]
-    -- Step B: LHS via `branchLift hM 1 * X = X` and `∑ α, branchLift hM (centralProj α) = branchLift hM 1`
+        Matrix.trace (tensorMat (fun _ : Fin N => D) * Xavg) :=
+      @branchLift_trace_average s n t ht η xW
+    -- Step B: LHS via `branchLift hM 1 * X = X` and `∑ α, branchLift hM (centralProj α) =
+    -- branchLift hM 1`
     have hbl1_X : branchLift (d := n + 1) hM (1 : Matrix (Fin M → Fin (n + 1)) _ ℂ) * X = X := by
       simp only [X, ← Matrix.mul_assoc, hbl1_Psi]
     have htr_LHS : Matrix.trace (tensorMat (fun _ : Fin N => D) * X) =
         ((N.factorial : ℂ) / ((M.factorial * (N - M).factorial : ℕ) : ℂ)) *
-          ∑ α : Nat.Partition M, (cα α * spechtChar α 1) * schurPoly (YoungDiagram.ofPartition α) xW := by
-      conv_lhs => rw [← hbl1_X, ← hsum_Pα]
-      rw [Matrix.sum_mul, Matrix.mul_sum, Matrix.trace_sum]
-      have hterm : ∀ α : Nat.Partition M,
-          Matrix.trace (tensorMat (fun _ : Fin N => D) * (branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * X)) =
-          ((N.factorial : ℂ) / ((M.factorial * (N - M).factorial : ℕ) : ℂ)) *
-            ((cα α * spechtChar α 1) * schurPoly (YoungDiagram.ofPartition α) xW) := by
-        intro α
-        have hPα_avg : Matrix.trace (tensorMat (fun _ : Fin N => D) *
-              (branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * X)) =
-            Matrix.trace (tensorMat (fun _ : Fin N => D) *
-              (branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * Xavg)) := by
-          simp only [Xavg, Matrix.mul_smul, Matrix.mul_sum, Matrix.trace_smul, Matrix.trace_sum]
-          have ht1 : ∀ π : Perm (Fin N),
-              Matrix.trace (tensorMat (fun _ : Fin N => D) *
-                (branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * (permTensorMat π * X * permTensorMat π⁻¹))) =
-              Matrix.trace (tensorMat (fun _ : Fin N => D) *
-                (branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * X)) := fun π => by
-            have hDp : tensorMat (fun _ : Fin N => D) * permTensorMat π =
-                permTensorMat π * tensorMat (fun _ : Fin N => D) := by
-              have := tensorAction_mul_tensorMat (d := n + 2) (MonoidAlgebra.single π (1 : ℂ)) D
-              simpa [tensorAction_single] using this.symm
-            have hBp := branchLift_comm_permTensorMat hM (centralProj (d := n + 1) α) π
-            calc Matrix.trace (tensorMat (fun _ => D) * (branchLift hM (centralProj α) * (permTensorMat π * X * permTensorMat π⁻¹)))
-                = Matrix.trace ((permTensorMat π * (tensorMat (fun _ => D) * (branchLift hM (centralProj α) * X))) * permTensorMat π⁻¹) := by
-                  rw [← Matrix.mul_assoc (branchLift _ _) (permTensorMat π * X),
-                    ← Matrix.mul_assoc (branchLift _ _) (permTensorMat π) X, ← hBp,
-                    Matrix.mul_assoc (permTensorMat π) (branchLift _ _) X,
-                    ← Matrix.mul_assoc (tensorMat _), ← Matrix.mul_assoc (tensorMat _), hDp]
-                  simp only [Matrix.mul_assoc]
-              _ = Matrix.trace (permTensorMat π⁻¹ * (permTensorMat π * (tensorMat (fun _ => D) * (branchLift hM (centralProj α) * X)))) :=
-                  Matrix.trace_mul_comm _ _
-              _ = _ := by rw [← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel, permTensorMat_one, Matrix.one_mul]
-          simp_rw [ht1]
-          rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul,
-            smul_eq_mul]
-          have hNf : (N.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero N)
-          field_simp [hNf]
-        rw [hPα_avg]
-        unfold branchLift
-        rw [Matrix.smul_mul, Matrix.mul_smul, Matrix.sum_mul, Matrix.mul_sum, Matrix.trace_smul, Matrix.trace_sum]
-        have ht2 : ∀ π : Perm (Fin N),
-            Matrix.trace (tensorMat (fun _ : Fin N => D) *
-              (permTensorMat π * liftCoh hM (centralProj (d := n + 1) α) * permTensorMat π⁻¹ * Xavg)) =
-            Matrix.trace (tensorMat (fun _ : Fin N => D) * (liftCoh hM (centralProj (d := n + 1) α) * Xavg)) := fun π => by
-          have hDp : tensorMat (fun _ : Fin N => D) * permTensorMat π =
-              permTensorMat π * tensorMat (fun _ : Fin N => D) := by
-            have := tensorAction_mul_tensorMat (d := n + 2) (MonoidAlgebra.single π (1 : ℂ)) D
-            simpa [tensorAction_single] using this.symm
-          calc Matrix.trace (tensorMat (fun _ => D) * (permTensorMat π * liftCoh hM (centralProj α) * permTensorMat π⁻¹ * Xavg))
-              = Matrix.trace ((permTensorMat π * (tensorMat (fun _ => D) * (liftCoh hM (centralProj α) * Xavg))) * permTensorMat π⁻¹) := by
-                rw [Matrix.mul_assoc _ (permTensorMat π⁻¹) Xavg, hXavg_perm π⁻¹,
-                  ← Matrix.mul_assoc (permTensorMat π * liftCoh hM (centralProj α)) Xavg,
-                  ← Matrix.mul_assoc (tensorMat _), ← Matrix.mul_assoc (tensorMat _),
-                  ← Matrix.mul_assoc (tensorMat _) (permTensorMat π), hDp]
-                simp only [Matrix.mul_assoc]
-            _ = Matrix.trace (permTensorMat π⁻¹ * (permTensorMat π * (tensorMat (fun _ => D) * (liftCoh hM (centralProj α) * Xavg)))) :=
-                Matrix.trace_mul_comm _ _
-            _ = _ := by rw [← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel, permTensorMat_one, Matrix.one_mul]
-        simp_rw [ht2]
-        rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul, smul_eq_mul]
-        -- Compute `trace (tensorMat D * (liftCoh hM (centralProj α) * Xavg))`
-        have htr_red : Matrix.trace (tensorMat (fun _ : Fin N => D) *
-              (liftCoh hM (centralProj (d := n + 1) α) * Xavg)) =
-            Matrix.trace (tensorMat (fun _ : Fin M => Matrix.diagonal xW) * (Xred * centralProj (d := n + 1) α)) := by
-          have hCX_comm : centralProj (d := n + 1) α * Xred = Xred * centralProj (d := n + 1) α := by
-            have hTA : ∀ z : MonoidAlgebra ℂ (Perm (Fin M)),
-                tensorAction (d := n + 1) z * Xred = Xred * tensorAction (d := n + 1) z := by
-              intro z
-              induction z using MonoidAlgebra.induction_linear with
-              | zero => simp
-              | add a b ha hb => rw [map_add, Matrix.add_mul, Matrix.mul_add, ha, hb]
-              | single σ r => rw [tensorAction_single, Matrix.smul_mul, Matrix.mul_smul, hXred_perm σ]
-            exact hTA (centralIdempotent α)
-          rw [← hCX_comm]
-          simp only [Matrix.trace, Matrix.diag]
-          rw [sum_embedLast_of_support hM _ (fun F hF => by
-            rw [tensorMat_diagonal, Matrix.diagonal_mul]
-            have h0 : (liftCoh hM (centralProj (d := n + 1) α) * Xavg) F F = 0 := by
-              rw [Matrix.mul_apply]; exact Finset.sum_eq_zero fun H _ => by
-                rw [liftCoh_eq_zero_of_not_embed hM _ F H hF, zero_mul]
-            simp [h0])]
-          refine Finset.sum_congr rfl fun f _ => ?_
-          rw [tensorMat_diagonal, Matrix.diagonal_mul, tensorMat_diagonal, Matrix.diagonal_mul]
-          have hprodD : ∏ k : Fin N, (Fin.snoc xW (1 : ℂ) : Fin (n + 2) → ℂ) (embedLast hM f k) = ∏ i : Fin M, xW (f i) := by
-            rw [← Fintype.prod_equiv (blockEquiv hM) _ _ (fun _ => rfl), Fintype.prod_sum_type]
-            have h1 : ∏ i : Fin M, (Fin.snoc xW (1 : ℂ) : Fin (n + 2) → ℂ) (embedLast hM f (blockEquiv hM (Sum.inl i))) =
-                ∏ i : Fin M, xW (f i) := Finset.prod_congr rfl fun i _ => by simp [embedLast]
-            have h2 : ∏ j : Fin (N - M), (Fin.snoc xW (1 : ℂ) : Fin (n + 2) → ℂ) (embedLast hM f (blockEquiv hM (Sum.inr j))) = 1 :=
-              Finset.prod_eq_one fun j _ => by simp [embedLast]
-            rw [h1, h2, mul_one]
-          rw [hprodD]
-          congr 1
-          rw [Matrix.mul_apply, Matrix.mul_apply,
-            sum_embedLast_of_support hM _ (fun H hH => by
-              have h0 : liftCoh hM (centralProj (d := n + 1) α) (embedLast hM f) H = 0 := by
-                unfold liftCoh
-                have hem : (∀ i : Fin M, (embedLast hM f (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
-                    (∀ j : Fin (N - M), embedLast hM f (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) :=
-                  ⟨fun i => by simp [embedLast]; exact Nat.lt_succ_iff.1 (f i).2, fun j => by simp [embedLast]⟩
-                rw [Matrix.of_apply, dite_eq_left hem, dite_eq_right hH]
-              rw [h0, zero_mul])]
-          refine Finset.sum_congr rfl fun g _ => by rw [liftCoh_embedLast]; rfl
-        rw [htr_red, hcα α, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul,
-          show centralProj (d := n + 1) α = tensorAction (centralIdempotent α) from rfl,
-          trace_diag_mul_tensorAction]
-        simp_rw [trace_spechtAct_centralIdempotent]
-        simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
-        ring
-      simp_rw [hterm, ← Finset.mul_sum]
+          ∑ α : Nat.Partition M, (cα α * spechtChar α 1) *
+            schurPoly (YoungDiagram.ofPartition α) xW :=
+      @branchLift_trace_character_sum s n t ht η hM hsum_Pα hXavg_perm hXred_perm cα hcα xW hbl1_X
     -- Step C: RHS via `PsiM_conjTranspose_mul_diag_mul`
     have htr_RHS : Matrix.trace (tensorMat (fun _ : Fin N => D) * X) =
         ((s.factorial : ℂ) / ((t.factorial * (s - t).factorial : ℕ) : ℂ)) *
           (((n + 1).factorial : ℂ) ^ s) * spechtChar η 1 *
-          ((∏ j : Fin (n + 1), xW j) ^ (s - t) * schurPoly (YoungDiagram.ofPartition η) (xcomp xW)) := by
-      have h1 : Matrix.trace (tensorMat (fun _ : Fin N => D) * X) =
-          (((n + 1).factorial : ℂ) ^ s) *
-            Matrix.trace (tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp (Fin.snoc xW 1))) * Pη) := by
-        calc Matrix.trace (tensorMat (fun _ : Fin N => D) * (PsiM * Pη * PsiMᴴ))
-            = Matrix.trace ((tensorMat (fun _ : Fin N => D) * PsiM * Pη) * PsiMᴴ) := by
-              simp only [Matrix.mul_assoc]
-          _ = Matrix.trace (PsiMᴴ * (tensorMat (fun _ : Fin N => D) * PsiM * Pη)) :=
-              Matrix.trace_mul_comm _ _
-          _ = Matrix.trace ((PsiMᴴ * tensorMat (fun _ : Fin N => D) * PsiM) * Pη) := by
-              simp only [Matrix.mul_assoc]
-          _ = (((n + 1).factorial : ℂ) ^ s) *
-                Matrix.trace (tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp (Fin.snoc xW 1))) * Pη) := by
-              rw [PsiM_conjTranspose_mul_diag_mul, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
-      rw [h1]
-      -- Compute `trace (tensorMat (diag (xcomp (snoc xW 1))) * Pη)`
-      have hxcomp_last : xcomp (Fin.snoc (α := fun _ => ℂ) xW (1 : ℂ)) (Fin.last (n + 1)) = ∏ j : Fin (n + 1), xW j := by
-        unfold xcomp
-        have hL : ∏ i ∈ Finset.univ.erase (Fin.last (n + 1)), Fin.snoc (α := fun _ => ℂ) xW (1 : ℂ) i =
-            ∏ i : Fin (n + 2), (if i = Fin.last (n + 1) then (1 : ℂ) else Fin.snoc (α := fun _ => ℂ) xW 1 i) := by
-          rw [Finset.prod_ite, Finset.prod_const_one, one_mul]
-          congr 1; ext i; simp
-        rw [hL, Fin.prod_univ_castSucc, ite_eq_left rfl, mul_one]
-        refine Finset.prod_congr rfl fun j _ => by simp [Fin.castSucc_ne_last]
-      have hxcomp_cast : ∀ j : Fin (n + 1), xcomp (Fin.snoc (α := fun _ => ℂ) xW (1 : ℂ)) j.castSucc = xcomp xW j := fun j => by
-        unfold xcomp
-        have hL : ∏ i ∈ Finset.univ.erase j.castSucc, Fin.snoc (α := fun _ => ℂ) xW (1 : ℂ) i =
-            ∏ i : Fin (n + 2), (if i = j.castSucc then (1 : ℂ) else Fin.snoc (α := fun _ => ℂ) xW 1 i) := by
-          rw [Finset.prod_ite, Finset.prod_const_one, one_mul]
-          congr 1; ext i; simp
-        have hR : ∏ i ∈ Finset.univ.erase j, xW i =
-            ∏ i : Fin (n + 1), (if i = j then (1 : ℂ) else xW i) := by
-          rw [Finset.prod_ite, Finset.prod_const_one, one_mul]
-          congr 1; ext i; simp
-        rw [hL, hR, Fin.prod_univ_castSucc, ite_eq_right (Fin.castSucc_ne_last j).symm, Fin.snoc_last, mul_one]
-        refine Finset.prod_congr rfl fun i _ => ?_
-        by_cases hij : i = j
-        · subst hij; simp
-        · simp [hij, Fin.castSucc_inj]
-      -- Expand `Pη = branchLift ht Cη`
-      have htr_Pη : Matrix.trace (tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp (Fin.snoc xW 1))) * Pη) =
-          ((s.factorial : ℂ) / ((t.factorial * (s - t).factorial : ℕ) : ℂ)) *
-            ((∏ j : Fin (n + 1), xW j) ^ (s - t) *
-              (spechtChar η 1 * schurPoly (YoungDiagram.ofPartition η) (xcomp xW))) := by
-        unfold Pη branchLift
-        rw [Matrix.mul_smul, Matrix.mul_sum, Matrix.trace_smul, Matrix.trace_sum]
-        have htp : ∀ π : Perm (Fin s),
-            Matrix.trace (tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp (Fin.snoc xW 1))) *
-              (permTensorMat π * liftCoh ht Cη * permTensorMat π⁻¹)) =
-            Matrix.trace (tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp (Fin.snoc xW 1))) * liftCoh ht Cη) := fun π => by
-          have hDp : tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp (Fin.snoc xW 1))) * permTensorMat π =
-              permTensorMat π * tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp (Fin.snoc xW 1))) := by
-            have := tensorAction_mul_tensorMat (d := n + 2) (MonoidAlgebra.single π (1 : ℂ))
-              (Matrix.diagonal (xcomp (Fin.snoc xW 1)))
-            simpa [tensorAction_single] using this.symm
-          calc Matrix.trace (tensorMat (fun _ => Matrix.diagonal (xcomp (Fin.snoc xW 1))) *
-                  (permTensorMat π * liftCoh ht Cη * permTensorMat π⁻¹))
-              = Matrix.trace ((permTensorMat π * (tensorMat (fun _ => Matrix.diagonal (xcomp (Fin.snoc xW 1))) *
-                  liftCoh ht Cη)) * permTensorMat π⁻¹) := by
-                rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hDp]; simp only [Matrix.mul_assoc]
-            _ = Matrix.trace (permTensorMat π⁻¹ * (permTensorMat π *
-                  (tensorMat (fun _ => Matrix.diagonal (xcomp (Fin.snoc xW 1))) * liftCoh ht Cη))) :=
-                Matrix.trace_mul_comm _ _
-            _ = _ := by rw [← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel, permTensorMat_one, Matrix.one_mul]
-        simp_rw [htp]
-        rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul, smul_eq_mul]
-        have hlift : Matrix.trace (tensorMat (fun _ : Fin s => Matrix.diagonal (xcomp (Fin.snoc xW 1))) *
-              liftCoh ht Cη) =
-            (∏ j : Fin (n + 1), xW j) ^ (s - t) *
-              Matrix.trace (tensorMat (fun _ : Fin t => Matrix.diagonal (xcomp xW)) * Cη) := by
-          simp only [Matrix.trace, Matrix.diag, tensorMat_diagonal, Matrix.diagonal_mul]
-          rw [sum_embedLast_of_support ht _ (fun F hF => by
-            rw [liftCoh_eq_zero_of_not_embed ht Cη F F hF, mul_zero])]
-          rw [Finset.mul_sum]
-          refine Finset.sum_congr rfl fun f _ => ?_
-          rw [liftCoh_embedLast, ← Fintype.prod_equiv (blockEquiv ht) _ _ (fun _ => rfl),
-            Fintype.prod_sum_type]
-          have hL : ∏ i : Fin t, xcomp (Fin.snoc xW (1 : ℂ)) (embedLast ht f (blockEquiv ht (Sum.inl i))) =
-              ∏ i : Fin t, xcomp xW (f i) :=
-            Finset.prod_congr rfl fun i _ => by simp [embedLast, hxcomp_cast]
-          have hR : ∏ j : Fin (s - t), xcomp (Fin.snoc xW (1 : ℂ)) (embedLast ht f (blockEquiv ht (Sum.inr j))) =
-              (∏ j : Fin (n + 1), xW j) ^ (s - t) := by
-            simp [embedLast, hxcomp_last]
-          rw [hL, hR]; ring
-        rw [hlift, show Cη = tensorAction (centralIdempotent η) from rfl, trace_diag_mul_tensorAction]
-        simp_rw [trace_spechtAct_centralIdempotent]
-        simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
-        ring
-      rw [htr_Pη]; ring
+          ((∏ j : Fin (n + 1), xW j) ^ (s - t) * schurPoly (YoungDiagram.ofPartition η)
+            (xcomp xW)) :=
+      @branchLift_trace_schur s n t ht η xW
     have hfac_ne : ((N.factorial : ℂ) / ((M.factorial * (N - M).factorial : ℕ) : ℂ)) ≠ 0 :=
       div_ne_zero (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
         (Nat.cast_ne_zero.2 (mul_ne_zero (Nat.factorial_ne_zero _) (Nat.factorial_ne_zero _)))
     have heq := htr_LHS.symm.trans htr_RHS
-    have hinv := congrArg (((((M.factorial * (N - M).factorial : ℕ) : ℂ) / (N.factorial : ℂ))) * ·) heq
+    have hinv := congrArg (((((M.factorial * (N - M).factorial : ℕ) : ℂ) / (N.factorial : ℂ))) *
+      ·) heq
     have hcan : ((((M.factorial * (N - M).factorial : ℕ) : ℂ) / (N.factorial : ℂ))) *
         ((N.factorial : ℂ) / ((M.factorial * (N - M).factorial : ℕ) : ℂ)) = 1 := by
       have h1 : (N.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
@@ -4962,158 +5923,22 @@ private theorem branchLift_mulVec_dualTN {s n t : ℕ} (ht : t ≤ s)
       field_simp
     rw [← mul_assoc, hcan, one_mul] at hinv
     rw [hinv]; ring
-  -- Deduce `cα α = 0` for all `α ≠ ηc` with `α.colLen 0 ≤ n + 1` via `coeff_eq_zero_of_sum_schurPoly`
+  -- Deduce `cα α = 0` for all `α ≠ ηc` with `α.colLen 0 ≤ n + 1` via
+  -- `coeff_eq_zero_of_sum_schurPoly`
   have hcα_zero : ∀ α : Nat.Partition M, (YoungDiagram.ofPartition α).colLen 0 ≤ n + 1 →
-      α ≠ ηc → cα α = 0 := by
-    intro α hαcol hαne
-    set c0R : ℝ := ((((M.factorial * (N - M).factorial : ℕ) : ℝ) / (N.factorial : ℝ)) *
-      ((s.factorial : ℝ) / ((t.factorial * (s - t).factorial : ℕ) : ℝ)) *
-      (((n + 1).factorial : ℝ) ^ s) * (Module.finrank ℂ (spechtSpace η) : ℝ))
-    have hreal : ∀ x : Fin (n + 1) → ℝ,
-        ∑ β : Nat.Partition M, ((schurPoly (YoungDiagram.ofPartition β) x : ℝ) : ℂ) * (cα β * spechtChar β 1) =
-          ((c0R * schurPoly (YoungDiagram.ofPartition ηc) x : ℝ) : ℂ) := by
-      intro x
-      have hc := hchar (fun i => (x i : ℂ))
-      simp_rw [schurPoly_ofReal, xcomp_ofReal, schurPoly_ofReal] at hc
-      have hprod_ofReal : (∏ j : Fin (n + 1), (x j : ℂ)) ^ (s - t) = (((∏ j : Fin (n + 1), x j) ^ (s - t) : ℝ) : ℂ) := by
-        simp
-      rw [hprod_ofReal, ← Complex.ofReal_mul,
-        schurPoly_xcomp (YoungDiagram.ofPartition η) t hηcol (YoungDiagram.card_ofPartition η),
-        schurPoly_compDiag_add_cols (YoungDiagram.ofPartition η) ht hηcol (YoungDiagram.card_ofPartition η) x,
-        ← hηc, spechtChar_one_eq_natCast η] at hc
-      have hsum_comm : ∑ β : Nat.Partition M, ((schurPoly (YoungDiagram.ofPartition β) x : ℝ) : ℂ) *
-            (cα β * spechtChar β 1) =
-          ∑ β : Nat.Partition M, (cα β * spechtChar β 1) * ((schurPoly (YoungDiagram.ofPartition β) x : ℝ) : ℂ) :=
-        Finset.sum_congr rfl fun β _ => mul_comm _ _
-      rw [hsum_comm, hc]
-      simp only [c0R]; push_cast; rfl
-    have hneq_yd : YoungDiagram.ofPartition α ≠ YoungDiagram.ofPartition ηc :=
-      fun h => hαne (ofPartition_injective h)
-    have hηc_col : (YoungDiagram.ofPartition ηc).colLen 0 ≤ n + 1 := by
-      rw [hηc]; exact compDiag_colLen_le _ s (n + 1)
-    have hre := coeff_eq_zero_of_sum_schurPoly (fun β => (cα β * spechtChar β 1).re)
-      (YoungDiagram.ofPartition ηc) hηc_col c0R (fun x => by
-        have := congrArg Complex.re (hreal x)
-        rw [Complex.ofReal_re, Complex.re_sum] at this
-        simp only [Complex.re_ofReal_mul] at this
-        rw [← this]; exact Finset.sum_congr rfl fun β _ => mul_comm _ _) α hαcol hneq_yd
-    have him := coeff_eq_zero_of_sum_schurPoly (fun β => (cα β * spechtChar β 1).im)
-      (YoungDiagram.ofPartition ηc) hηc_col 0 (fun x => by
-        have := congrArg Complex.im (hreal x)
-        rw [Complex.ofReal_im, Complex.im_sum] at this
-        simp only [Complex.im_ofReal_mul] at this
-        rw [zero_mul, ← this]; exact Finset.sum_congr rfl fun β _ => mul_comm _ _) α hαcol hneq_yd
-    have hmul0 : cα α * spechtChar α 1 = 0 := Complex.ext hre him
-    exact (mul_eq_zero.1 hmul0).resolve_right (spechtChar_one_ne_zero' α)
+      α ≠ ηc → cα α = 0 :=
+    @branchLift_reduced_other_coefficient_eq_zero s n t ht η hηcol ηc hηc cα hchar
   -- For `α ≠ ηc`, `branchLift hM (centralProj α) * PsiM * Pη = 0`
   have hkill : ∀ α : Nat.Partition M, α ≠ ηc →
-      branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * PsiM (s := s) (n := n) * Pη = 0 := by
-    intro α hαne
-    by_cases hαcol : (YoungDiagram.ofPartition α).colLen 0 ≤ n + 1
-    · set Pα := branchLift (d := n + 1) hM (centralProj (d := n + 1) α)
-      have hPαH : Pαᴴ = Pα := by
-        simp only [Pα, branchLift, Matrix.conjTranspose_smul, Matrix.conjTranspose_sum,
-          Matrix.conjTranspose_mul, permTensorMat_conjTranspose, inv_inv, star_inv₀, star_natCast]
-        congr 1
-        refine Finset.sum_congr rfl fun π _ => ?_
-        have hlc : (liftCoh hM (centralProj (d := n + 1) α))ᴴ = liftCoh hM (centralProj (d := n + 1) α) := by
-          ext F G; simp only [Matrix.conjTranspose_apply, liftCoh, Matrix.of_apply]
-          split_ifs with h1 h2 h2
-          · exact congrFun (congrFun (centralProj_conjTranspose (d := n + 1) α) _) _
-          · simp
-          · simp
-          · simp
-        simp only [hlc, Matrix.mul_assoc]
-      have hPηH : Pηᴴ = Pη := by
-        simp only [Pη, branchLift, Matrix.conjTranspose_smul, Matrix.conjTranspose_sum,
-          Matrix.conjTranspose_mul, permTensorMat_conjTranspose, inv_inv, star_inv₀, star_natCast]
-        congr 1
-        refine Finset.sum_congr rfl fun π _ => ?_
-        have hlc : (liftCoh ht Cη)ᴴ = liftCoh ht Cη := by
-          ext F G; simp only [Matrix.conjTranspose_apply, liftCoh, Matrix.of_apply]
-          split_ifs with h1 h2 h2
-          · exact congrFun (congrFun (centralProj_conjTranspose (d := n + 1) η) _) _
-          · simp
-          · simp
-          · simp
-        simp only [hlc, Matrix.mul_assoc]
-      have hPα2 : Pα * Pα = Pα := by
-        rw [branchLift_mul hM _ _ (fun σ => by
-          have := congrArg (tensorAction (d := n + 1)) (centralIdempotent_mul_comm α (MonoidAlgebra.single σ (1 : ℂ)))
-          simpa [centralProj, map_mul, tensorAction_single] using this), centralProj_mul_self α]
-      have hPη2 : Pη * Pη = Pη := by
-        rw [branchLift_mul ht _ _ (fun σ => by
-          have := congrArg (tensorAction (d := n + 1)) (centralIdempotent_mul_comm η (MonoidAlgebra.single σ (1 : ℂ)))
-          simpa [Cη, centralProj, map_mul, tensorAction_single] using this), centralProj_mul_self η]
-      rw [← Matrix.trace_conjTranspose_mul_self_eq_zero_iff, Matrix.trace_mul_comm]
-      have h1 : (Pα * PsiM (s := s) (n := n) * Pη) * (Pα * PsiM (s := s) (n := n) * Pη)ᴴ = Pα * X * Pα := by
-        rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, hPαH, hPηH]
-        simp only [X, Matrix.mul_assoc]
-        rw [← Matrix.mul_assoc Pη Pη, hPη2]
-      rw [h1, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hPα2]
-      -- Compute `trace (Pα * X) = C(N, M) * cα α * trace (centralProj α) = 0`!
-      have htr0 : Matrix.trace (Pα * X) =
-          ((N.factorial : ℂ) / ((M.factorial * (N - M).factorial : ℕ) : ℂ)) *
-            Matrix.trace (Xred * centralProj (d := n + 1) α) := by
-        -- Same averaging as in `hchar` at `xW = 1`!
-        have hPα_avg : Matrix.trace (Pα * X) = Matrix.trace (Pα * Xavg) := by
-          simp only [Xavg, Matrix.mul_smul, Matrix.mul_sum, Matrix.trace_smul, Matrix.trace_sum]
-          have ht1 : ∀ π : Perm (Fin N),
-              Matrix.trace (Pα * (permTensorMat π * X * permTensorMat π⁻¹)) = Matrix.trace (Pα * X) := fun π => by
-            have hBp := branchLift_comm_permTensorMat hM (centralProj (d := n + 1) α) π
-            calc Matrix.trace (Pα * (permTensorMat π * X * permTensorMat π⁻¹))
-                = Matrix.trace ((permTensorMat π * (Pα * X)) * permTensorMat π⁻¹) := by
-                  rw [← Matrix.mul_assoc Pα, ← Matrix.mul_assoc Pα, show Pα * permTensorMat π = permTensorMat π * Pα from hBp.symm]
-                  simp only [Matrix.mul_assoc]
-              _ = Matrix.trace (permTensorMat π⁻¹ * (permTensorMat π * (Pα * X))) := Matrix.trace_mul_comm _ _
-              _ = _ := by rw [← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel, permTensorMat_one, Matrix.one_mul]
-          simp_rw [ht1]
-          rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul,
-            smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero N)), one_mul]
-        rw [hPα_avg]
-        unfold Pα branchLift
-        rw [Matrix.smul_mul, Matrix.sum_mul, Matrix.trace_smul, Matrix.trace_sum]
-        have ht2 : ∀ π : Perm (Fin N),
-            Matrix.trace (permTensorMat π * liftCoh hM (centralProj (d := n + 1) α) * permTensorMat π⁻¹ * Xavg) =
-            Matrix.trace (liftCoh hM (centralProj (d := n + 1) α) * Xavg) := fun π => by
-          calc Matrix.trace (permTensorMat π * liftCoh hM (centralProj α) * permTensorMat π⁻¹ * Xavg)
-              = Matrix.trace ((permTensorMat π * (liftCoh hM (centralProj α) * Xavg)) * permTensorMat π⁻¹) := by
-                rw [Matrix.mul_assoc _ (permTensorMat π⁻¹) Xavg, hXavg_perm π⁻¹]; simp only [Matrix.mul_assoc]
-            _ = Matrix.trace (permTensorMat π⁻¹ * (permTensorMat π * (liftCoh hM (centralProj α) * Xavg))) :=
-                Matrix.trace_mul_comm _ _
-            _ = _ := by rw [← Matrix.mul_assoc, ← permTensorMat_mul, inv_mul_cancel, permTensorMat_one, Matrix.one_mul]
-        simp_rw [ht2]
-        rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul, smul_eq_mul]
-        have hl : Matrix.trace (liftCoh hM (centralProj (d := n + 1) α) * Xavg) =
-            Matrix.trace (Xred * centralProj (d := n + 1) α) := by
-          rw [Matrix.trace_mul_comm Xred]
-          simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply]
-          rw [sum_embedLast_of_support hM _ (fun F hF => Finset.sum_eq_zero fun H _ => by
-            rw [liftCoh_eq_zero_of_not_embed hM _ F H hF, zero_mul])]
-          refine Finset.sum_congr rfl fun f _ => ?_
-          rw [sum_embedLast_of_support hM _ (fun H hH => by
-            have h0 : liftCoh hM (centralProj (d := n + 1) α) (embedLast hM f) H = 0 := by
-              unfold liftCoh
-              have hem : (∀ i : Fin M, (embedLast hM f (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
-                  (∀ j : Fin (N - M), embedLast hM f (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) :=
-                ⟨fun i => by simp [embedLast]; exact Nat.lt_succ_iff.1 (f i).2, fun j => by simp [embedLast]⟩
-              rw [Matrix.of_apply, dite_eq_left hem, dite_eq_right hH]
-            rw [h0, zero_mul])]
-          refine Finset.sum_congr rfl fun g _ => by rw [liftCoh_embedLast]; rfl
-        rw [hl]; ring
-      rw [htr0, hcα α, hcα_zero α hαcol hαne, zero_smul, Matrix.trace_zero, mul_zero]
-    · have h0 : centralProj (d := n + 1) α = 0 := centralProj_eq_zero_of_lt_colLen α (not_le.1 hαcol)
-      rw [h0]
-      have hbl0 : branchLift (d := n + 1) hM (0 : Matrix (Fin M → Fin (n + 1)) _ ℂ) = 0 := by
-        have hlc0 : liftCoh hM (0 : Matrix (Fin M → Fin (n + 1)) _ ℂ) = 0 := by
-          ext F G; simp [liftCoh]
-        unfold branchLift; rw [hlc0]; simp
-      rw [hbl0, Matrix.zero_mul, Matrix.zero_mul]
+      branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * PsiM (s := s) (n := n) * Pη =
+        0 :=
+    @branchLift_other_block_annihilates_Psi s n t ht η ηc hM hXavg_perm cα hcα hcα_zero
   -- Assemble `Pηc * PsiM * Pη = PsiM * Pη`
   have hmat_eq : Pηc * PsiM (s := s) (n := n) * Pη = PsiM (s := s) (n := n) * Pη := by
     calc Pηc * PsiM (s := s) (n := n) * Pη
         = ∑ α : Nat.Partition M,
-            branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * PsiM (s := s) (n := n) * Pη := by
+            branchLift (d := n + 1) hM (centralProj (d := n + 1) α) * PsiM (s := s) (n := n) *
+              Pη := by
           symm; rw [Finset.sum_eq_single ηc]
           · intro α _ hαne; exact hkill α hαne
           · simp
@@ -5122,10 +5947,12 @@ private theorem branchLift_mulVec_dualTN {s n t : ℕ} (ht : t ≤ s)
           simp_rw [Matrix.mul_assoc]; rw [← Matrix.sum_mul]
       _ = PsiM (s := s) (n := n) * Pη := by rw [hsum_Pα, hbl1_Psi]
   rw [dualTN_eq_mulVec, show (fun b => star (v b)) = star v from rfl, ← hstar_v]
-  change Pηc *ᵥ (PsiM (s := s) (n := n) *ᵥ (Pη *ᵥ star v)) = PsiM (s := s) (n := n) *ᵥ (Pη *ᵥ star v)
+  change Pηc *ᵥ (PsiM (s := s) (n := n) *ᵥ (Pη *ᵥ star v)) = PsiM (s := s) (n :=
+    n) *ᵥ (Pη *ᵥ star v)
   rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, hmat_eq, ← Matrix.mulVec_mulVec]
 
-/-- For `η ≤ α ≤ ν` with `IsHorizStripOver η ν`, the slice weight `w(ν \ α, ν \ η)` is strictly positive. -/
+/-- For `η ≤ α ≤ ν` with `IsHorizStripOver η ν`, the slice weight `w(ν \ α, ν \ η)` is
+strictly positive. -/
 private theorem sliceWeight_pos_of_isHorizStripOver {η α ν : YoungDiagram}
     (hηα : η ≤ α) (_hαν : α ≤ ν) (hhor : IsHorizStripOver η ν) :
     (0 : ℚ) < sliceWeight (ν.cells \ α.cells) (ν.cells \ η.cells) := by
@@ -5143,7 +5970,8 @@ private theorem sliceWeight_pos_of_isHorizStripOver {η α ν : YoungDiagram}
     intro x hx y hy hxy
     by_contra hgt; push Not at hgt
     have hmem_ν : (x.1, y.2) ∈ ν.cells := (YoungDiagram.mem_cells _).2
-      (ν.isLowerSet (show (x.1, y.2) ≤ y from ⟨hgt.le, le_rfl⟩) ((YoungDiagram.mem_cells _).1 (Finset.mem_sdiff.1 hy).1))
+      (ν.isLowerSet (show (x.1, y.2) ≤ y from ⟨hgt.le, le_rfl⟩) ((YoungDiagram.mem_cells _).1
+        (Finset.mem_sdiff.1 hy).1))
     have hnot_η : (x.1, y.2) ∉ η.cells := fun h =>
       (Finset.mem_sdiff.1 hx).2 ((YoungDiagram.mem_cells _).2
         (η.isLowerSet (show x ≤ (x.1, y.2) from ⟨le_rfl, hxy.le⟩) ((YoungDiagram.mem_cells _).1 h)))
@@ -5182,6 +6010,1045 @@ private theorem prod_range_one_add_inv (z : ℚ) (m : ℕ) (hz : ∀ j ≤ m, z 
     have h0 : z ≠ 0 := by simpa using hz 0 (Nat.zero_le _)
     push_cast; field_simp; ring
 
+open scoped Classical in
+private theorem complement_removal_horizStrip :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : s.Partition),
+    ∀ (_R : Finset (ℕ × ℕ)),
+    let γd := YoungDiagram.ofPartition γ
+    let q := n + 2
+    ∀ (_hγs : ∀ k, γd.rowLen k ≤ s),
+    ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
+    IsHorizStripOver (compDiag (removeDiag γd X) s (n + 1)) (compDiag γd s q) := by
+  classical
+  intro s n γ R γd q hγs X hX
+  have hhor' := (isHorizStripOver_iff_rowLen (removeDiag γd X) γd).1
+    (isHorizStripOver_removeDiag hX)
+  rw [isHorizStripOver_iff_rowLen]
+  refine ⟨fun i => ?_, fun i => ?_⟩
+  · rw [compDiag_rowLen, compDiag_rowLen]; simp only [compRows]
+    by_cases hi : i < n + 1
+    · have hiq : i < q := by omega
+      rw [ite_eq_left hi, ite_eq_left hiq]
+      have hstep := hhor'.2 (n - i)
+      have hidx1 : n + 1 - 1 - i = n - i := by omega
+      have hidx2 : q - 1 - i = n - i + 1 := by omega
+      rw [hidx1, hidx2]
+      have := hγs (n - i + 1); omega
+    · rw [ite_eq_right hi]; exact Nat.zero_le _
+  · rw [compDiag_rowLen, compDiag_rowLen]; simp only [compRows]
+    by_cases hi1 : i + 1 < q
+    · have hi : i < n + 1 := by omega
+      rw [ite_eq_left hi1, ite_eq_left hi]
+      have hidx1 : q - 1 - (i + 1) = n - i := by omega
+      have hidx2 : n + 1 - 1 - i = n - i := by omega
+      rw [hidx1, hidx2]
+      have := hhor'.1 (n - i); have := hγs (n - i); omega
+    · rw [ite_eq_right hi1]; exact Nat.zero_le _
+
+open scoped Classical in
+private theorem complement_horizStrip_iff :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : s.Partition),
+    ∀ (R : Finset (ℕ × ℕ)),
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hγcol : γd.colLen 0 < n + 2),
+    let q := n + 2
+    ∀ (_hγs : ∀ k, γd.rowLen k ≤ s),
+    ∀ (_hR_le_s : R.card ≤ s),
+    ∀ (X Y : Finset (ℕ × ℕ)), IsLegalRemoval γd X → IsLegalRemoval γd Y →
+    (IsHorizStripOver (compDiag (removeDiag γd X) s (n + 1)) (dualStripDiag γd s q Y) ↔ Y ⊆ X) := by
+  classical
+  intro s n γ R γd hγcol q hγs hR_le_s X Y hX hY
+  have hhorX := (isHorizStripOver_iff_rowLen (removeDiag γd X) γd).1
+    (isHorizStripOver_removeDiag hX)
+  have hhorY := (isHorizStripOver_iff_rowLen (removeDiag γd Y) γd).1
+    (isHorizStripOver_removeDiag hY)
+  rw [isHorizStripOver_iff_rowLen]
+  constructor
+  · rintro ⟨_, h2⟩
+    have hle_rm : removeDiag γd X ≤ removeDiag γd Y := by
+      rw [le_iff_rowLen_le]
+      intro r
+      by_cases hr : r < n + 1
+      · have hi := h2 (n - r)
+        rw [dualStripDiag_rowLen, compDiag_rowLen] at hi
+        simp only [compRows, show n - r + 1 < q by omega, show n - r < n + 1 by omega,
+          Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte] at hi
+        have h1 : q - 1 - (n - r + 1) = r := by omega
+        have h3 : n + 1 - 1 - (n - r) = r := by omega
+        rw [h1, h3] at hi
+        have := hγs r; have := hhorX.1 r; have := hhorY.1 r; omega
+      · have h0 : (removeDiag γd X).rowLen r = 0 := by
+          have h1 := hhorX.1 r
+          have h2 := (YoungAux.rowLen_eq_zero_iff γd r).2 (by omega)
+          omega
+        omega
+    intro x hxY
+    have hx_sdiff : x ∈ γd.cells \ (removeDiag γd Y).cells :=
+      (sdiff_removeDiag_cells hY).symm ▸ hxY
+    have hx_notX : x ∉ (removeDiag γd X).cells := fun h =>
+      (Finset.mem_sdiff.1 hx_sdiff).2 (YoungDiagram.cells_subset_iff.2 hle_rm h)
+    exact sdiff_removeDiag_cells hX ▸ Finset.mem_sdiff.2 ⟨(Finset.mem_sdiff.1 hx_sdiff).1,
+      hx_notX⟩
+  · intro hYX
+    have hle_rm : removeDiag γd X ≤ removeDiag γd Y := by
+      rw [← YoungDiagram.cells_subset_iff, removeDiag_cells hX, removeDiag_cells hY]
+      exact Finset.sdiff_subset_sdiff Subset.rfl hYX
+    have hle_row := (le_iff_rowLen_le _ _).1 hle_rm
+    refine ⟨fun i => ?_, fun i => ?_⟩
+    · rw [compDiag_rowLen, dualStripDiag_rowLen]; simp only [compRows]
+      by_cases hi : i < n + 1
+      · rw [ite_eq_left hi, ite_eq_left (show i < q by omega)]
+        by_cases hi0 : i = 0
+        · subst hi0; simp only [↓reduceIte]; omega
+        · rw [ite_eq_right hi0]
+          have hidx1 : n + 1 - 1 - i = n - i := by omega
+          have hidx2 : q - 1 - i = n - i + 1 := by omega
+          rw [hidx1, hidx2]
+          exact Nat.sub_le_sub_left ((hhorY.1 (n - i + 1)).trans (hhorX.2 (n - i))) s
+      · rw [ite_eq_right hi]; exact Nat.zero_le _
+    · rw [compDiag_rowLen, dualStripDiag_rowLen]; simp only [compRows]
+      by_cases hi1 : i + 1 < q
+      · have hi : i < n + 1 := by omega
+        rw [ite_eq_left hi1, ite_eq_left hi, ite_eq_right (Nat.succ_ne_zero i)]
+        have hidx1 : q - 1 - (i + 1) = n - i := by omega
+        have hidx2 : n + 1 - 1 - i = n - i := by omega
+        rw [hidx1, hidx2]
+        have := hle_row (n - i); have := hγs (n - i); have := hhorY.1 (n - i); omega
+      · rw [ite_eq_right hi1]; exact Nat.zero_le _
+
+open scoped Classical in
+private theorem complement_cells_diff :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : s.Partition),
+    ∀ (_R : Finset (ℕ × ℕ)),
+    let γd := YoungDiagram.ofPartition γ
+    let q := n + 2
+    ∀ (_hγs : ∀ k, γd.rowLen k ≤ s),
+    ∀ (X : Finset (ℕ × ℕ)),
+    ∀ (Y : Finset (ℕ × ℕ)),
+    ∀ (_hX : IsLegalRemoval γd X),
+    ∀ (_hY : IsLegalRemoval γd Y),
+    let φ : ℕ × ℕ → ℕ × ℕ := fun x => (q - 2 - x.1, s - 1 - x.2)
+    ∀ (_hX_bd : ∀ x ∈ X, x.1 < q - 1 ∧ x.2 < s),
+    (compDiag (removeDiag γd X) s (n + 1)).cells \
+    (compDiag (removeDiag γd Y) s (n + 1)).cells = (X \ Y).image φ := by
+  classical
+  intro s n γ R γd q hγs X Y hX hY φ hX_bd
+  have hXY_mem : ∀ x, x ∈ X \ Y ↔
+      x.2 < (removeDiag γd Y).rowLen x.1 ∧ (removeDiag γd X).rowLen x.1 ≤ x.2 := fun x => by
+    have hsd : (removeDiag γd Y).cells \ (removeDiag γd X).cells = X \ Y := by
+      rw [removeDiag_cells hY, removeDiag_cells hX]
+      ext c; simp only [Finset.mem_sdiff]
+      constructor
+      · rintro ⟨⟨hcγ, hcY⟩, hnot⟩
+        refine ⟨?_, hcY⟩
+        by_contra hcX; exact hnot ⟨hcγ, hcX⟩
+      · rintro ⟨hcX, hcY⟩
+        have hcγ : c ∈ γd.cells := (Finset.mem_sdiff.1
+          ((sdiff_removeDiag_cells hX).symm ▸ hcX)).1
+        exact ⟨⟨hcγ, hcY⟩, fun h => h.2 hcX⟩
+    rw [← hsd, Finset.mem_sdiff, YoungDiagram.mem_cells, YoungDiagram.mem_cells,
+      YoungDiagram.mem_iff_lt_rowLen, YoungDiagram.mem_iff_lt_rowLen, not_lt]
+  ext ⟨i, j⟩
+  simp only [Finset.mem_sdiff, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen,
+    compDiag_rowLen, compRows, Finset.mem_image, Prod.mk.injEq, φ]
+  constructor
+  · rintro ⟨h1, h2⟩
+    have hi : i < n + 1 := by by_contra hc; simp [hc] at h1
+    rw [ite_eq_left hi] at h1 h2
+    have hrmY := ((isHorizStripOver_iff_rowLen _ _).1 (isHorizStripOver_removeDiag hY)).1
+      (n - i)
+    have hrmX := ((isHorizStripOver_iff_rowLen _ _).1 (isHorizStripOver_removeDiag hX)).1
+      (n - i)
+    have hgs := hγs (n - i)
+    have hidx : n + 1 - 1 - i = n - i := by omega
+    rw [hidx] at h1 h2
+    have hq_def : q = n + 2 := rfl
+    have hmem_pair : (n - i, s - 1 - j) ∈ X \ Y := (hXY_mem (n - i, s - 1 - j)).2
+      (show s - 1 - j < (removeDiag γd Y).rowLen (n - i) ∧ (removeDiag γd X).rowLen (n - i) ≤
+        s - 1 - j by
+        exact ⟨by omega, by omega⟩)
+    exact ⟨(n - i, s - 1 - j), Finset.mem_sdiff.1 hmem_pair, by omega, by omega⟩
+  · rintro ⟨x, hx, rfl, rfl⟩
+    have hxX := hx.1
+    have hbd := hX_bd x hxX
+    obtain ⟨hx1, hx2⟩ := (hXY_mem x).1 (Finset.mem_sdiff.2 hx)
+    have hrmY := ((isHorizStripOver_iff_rowLen _ _).1 (isHorizStripOver_removeDiag hY)).1 x.1
+    have hrmX := ((isHorizStripOver_iff_rowLen _ _).1 (isHorizStripOver_removeDiag hX)).1 x.1
+    have hgs := hγs x.1
+    have hq_def : q = n + 2 := rfl
+    have hi : q - 2 - x.1 < n + 1 := by omega
+    have hidx : n + 1 - 1 - (q - 2 - x.1) = x.1 := by omega
+    simp only [ite_eq_left hi, hidx]
+    exact ⟨by omega, by omega⟩
+
+open scoped Classical in
+private theorem complement_sliceWeight_ratio :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : s.Partition),
+    ∀ (_R : Finset (ℕ × ℕ)),
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hγcol : γd.colLen 0 < n + 2),
+    ∀ (_hγrow : γd.rowLen 0 ≤ n + 2),
+    let q := n + 2
+    ∀ (_hγcard : γd.card = s),
+    ∀ (X : Finset (ℕ × ℕ)),
+    ∀ (Y : Finset (ℕ × ℕ)),
+    ∀ (_hX : IsLegalRemoval γd X),
+    ∀ (_hY : IsLegalRemoval γd Y),
+    ∀ (_hYX : Y ⊆ X),
+    let A := (dualStripDiag γd s q Y).cells \ (compDiag γd s q).cells
+    let Bx := (compDiag γd s q).cells \ (compDiag (removeDiag γd X) s (n + 1)).cells
+    let By := (compDiag γd s q).cells \ (compDiag (removeDiag γd Y) s (n + 1)).cells
+    ∀ (_hηX_le_μ : compDiag (removeDiag γd X) s (n + 1) ≤ compDiag γd s q),
+    ∀ (_hηY_le_μ : compDiag (removeDiag γd Y) s (n + 1) ≤ compDiag γd s q),
+    ∀ (_hsdiff_eq : ∀ (ηc_d : YoungDiagram), ηc_d ≤ compDiag γd s q →
+            (((dualStripDiag γd s q Y).cells \ ηc_d.cells) \ A =
+              (compDiag γd s q).cells \ ηc_d.cells)),
+    ∀ (_hBy_split : By = Bx ∪ ((compDiag (removeDiag γd X) s (n + 1)).cells \
+            (compDiag (removeDiag γd Y) s (n + 1)).cells)),
+    ∀ (_hBy_disj : Disjoint Bx ((compDiag (removeDiag γd X) s (n + 1)).cells \
+            (compDiag (removeDiag γd Y) s (n + 1)).cells)),
+    let φ : ℕ × ℕ → ℕ × ℕ := fun x => (q - 2 - x.1, s - 1 - x.2)
+    ∀ (_hX_bd : ∀ x ∈ X, x.1 < q - 1 ∧ x.2 < s),
+    ∀ (_hdiff_img : (compDiag (removeDiag γd X) s (n + 1)).cells \
+            (compDiag (removeDiag γd Y) s (n + 1)).cells = (X \ Y).image φ),
+    sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd Y) s (n + 1)).cells) =
+    sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n + 1)).cells) *
+      (∏ x ∈ X \ Y, ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ) /
+        (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ))) *
+      (sliceWeight Y X)⁻¹ := by
+  classical
+  intro s n γ R γd hγcol hγrow q hγcard X Y hX hY hYX A Bx By hηX_le_μ hηY_le_μ hsdiff_eq
+    hBy_split hBy_disj φ hX_bd hdiff_img
+  -- First split `∏_{a ∈ A} ∏_{b ∈ By} = (∏_{a ∈ A} ∏_{b ∈ Bx}) * (∏_{x ∈ X \ Y} ∏_{a ∈ A}
+  -- (1 + 1/(c(a) - c(φ x))))`
+  have hsplit : sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd Y) s
+    (n + 1)).cells) =
+      sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n +
+        1)).cells) *
+        ∏ x ∈ X \ Y, ∏ a ∈ A, (1 + 1 / ((boxContent a : ℚ) - (boxContent (φ x) : ℚ))) := by
+    unfold sliceWeight
+    rw [hsdiff_eq _ hηY_le_μ, hsdiff_eq _ hηX_le_μ,
+      show (compDiag γd s q).cells \ (compDiag (removeDiag γd Y) s (n + 1)).cells =
+        By from rfl, hBy_split]
+    simp_rw [Finset.prod_union hBy_disj]
+    rw [Finset.prod_mul_distrib, hdiff_img]
+    congr 1
+    rw [Finset.prod_comm]
+    refine Finset.prod_image fun x hx y hy h => ?_
+    have hbx := hX_bd x (Finset.mem_sdiff.1 hx).1
+    have hby := hX_bd y (Finset.mem_sdiff.1 hy).1
+    have h1 := (Prod.mk.inj h).1; have h2 := (Prod.mk.inj h).2
+    exact Prod.ext (by omega) (by omega)
+  rw [hsplit]
+  -- Now evaluate `∏ a ∈ A, (1 + 1 / (c(a) - c(φ x)))` for each `x ∈ X \ Y`!
+  have hA_split := dualStripDiag_sdiff hγcard hγcol hγrow hY
+  have hA_disj : Disjoint ((range (q - Y.card)).image (fun k => ((0 : ℕ), s + k)))
+      (Y.image (fun y => (q - 1 - y.1, s - 1 - y.2))) := by
+    rw [Finset.disjoint_left]; intro c h1 h2
+    obtain ⟨k, _, rfl⟩ := Finset.mem_image.1 h1
+    obtain ⟨y, hy, heq⟩ := Finset.mem_image.1 h2
+    have hby := hX_bd y (hYX hy)
+    have := (Prod.mk.inj heq).1; omega
+  have hY_sq : Y.card ≤ q := (card_le_rowLen_of_isLegalRemoval hY).trans hγrow
+  have hper_x : ∀ x ∈ X \ Y,
+      ∏ a ∈ A, (1 + 1 / ((boxContent a : ℚ) - (boxContent (φ x) : ℚ))) =
+        ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ) /
+          (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ)) *
+        (∏ y ∈ Y, (1 + 1 / ((boxContent y : ℚ) - (boxContent x : ℚ))))⁻¹ := by
+    intro x hx
+    have hbx := hX_bd x (Finset.mem_sdiff.1 hx).1
+    have hφc : (boxContent (φ x) : ℚ) = (s : ℚ) - (q : ℚ) + 1 - (boxContent x : ℚ) := by
+      have hz : boxContent (φ x) = (s : ℤ) - (q : ℤ) + 1 - boxContent x := by
+        simp only [φ, boxContent]; omega
+      exact_mod_cast hz
+    have hAeq : A = (range (q - Y.card)).image (fun k => ((0 : ℕ), s + k)) ∪
+        Y.image (fun y => (q - 1 - y.1, s - 1 - y.2)) := hA_split
+    rw [hAeq, Finset.prod_union hA_disj]
+    congr 1
+    · -- Top row telescopes!
+      rw [Finset.prod_image (fun _ _ _ _ h => by have := (Prod.mk.inj h).2; omega)]
+      have htop_eq : ∏ j ∈ range (q - Y.card),
+            (1 + 1 / ((boxContent (0, s + j) : ℚ) - (boxContent (φ x) : ℚ))) =
+          ∏ j ∈ range (q - Y.card), (1 + 1 / ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) + j)) := by
+        refine Finset.prod_congr rfl fun j _ => ?_
+        rw [hφc]; simp only [boxContent]; push_cast; ring_nf
+      rw [htop_eq, prod_range_one_add_inv _ (q - Y.card) (fun j _ => by
+        have : (0 : ℤ) < (q : ℤ) - 1 + boxContent x := by simp [boxContent]; omega
+        have : (0 : ℚ) < (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) + j := by
+          have h1 : (0 : ℚ) < (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) := by exact_mod_cast this
+          positivity
+        exact this.ne')]
+      congr 1
+      have hz : ((q : ℤ) - 1 + boxContent x) + ((q - Y.card : ℕ) : ℤ) =
+          (2 * (q : ℤ) - 1 - (Y.card : ℤ) + boxContent x) := by omega
+      exact_mod_cast hz
+    · -- Lower strip flips sign to `(1 + 1 / (c(y) - c(x)))⁻¹`!
+      rw [Finset.prod_image (fun y₁ hy₁ y₂ hy₂ h => by
+        have h1 := hX_bd y₁ (hYX hy₁); have h2 := hX_bd y₂ (hYX hy₂)
+        have ha := (Prod.mk.inj h).1; have hb := (Prod.mk.inj h).2
+        exact Prod.ext (by omega) (by omega)), ← Finset.prod_inv_distrib]
+      refine Finset.prod_congr rfl fun y hy => ?_
+      have hby := hX_bd y (hYX hy)
+      have hψc : (boxContent (q - 1 - y.1, s - 1 - y.2) : ℚ) =
+        (s : ℚ) - (q : ℚ) - (boxContent y : ℚ) := by
+        have hz : boxContent (q - 1 - y.1, s - 1 - y.2) = (s : ℤ) - (q : ℤ) - boxContent y := by
+          simp only [boxContent]; omega
+        exact_mod_cast hz
+      rw [hψc, hφc]
+      -- Show `c(y) - c(x) ≠ 0` and `c(y) - c(x) ≠ -1` (since `Y ⊆ X` are both legal removals!)
+      have hxy_ne : y ≠ x := fun h => (Finset.mem_sdiff.1 hx).2 (h ▸ hy)
+      have hc_ne : boxContent y ≠ boxContent x := fun h =>
+        hxy_ne (boxContent_injOn_fullStrip γd (subset_fullStrip_of_isLegalRemoval hX (hYX hy))
+          (subset_fullStrip_of_isLegalRemoval hX (Finset.mem_sdiff.1 hx).1) h)
+      have hc_ne_m1 : boxContent y - boxContent x ≠ -1 := by
+        intro h
+        have hyF := subset_fullStrip_of_isLegalRemoval hX (hYX hy)
+        have hxF := subset_fullStrip_of_isLegalRemoval hX (Finset.mem_sdiff.1 hx).1
+        simp only [fullStrip, Finset.mem_image, Finset.mem_range] at hyF hxF
+        obtain ⟨cy, hcy, rfl⟩ := hyF; obtain ⟨cx, hcx, rfl⟩ := hxF
+        have hpy : 0 < γd.colLen cy := (YoungDiagram.mem_iff_lt_colLen).1
+          ((YoungDiagram.mem_iff_lt_rowLen).2 hcy)
+        have hpx : 0 < γd.colLen cx := (YoungDiagram.mem_iff_lt_colLen).1
+          ((YoungDiagram.mem_iff_lt_rowLen).2 hcx)
+        simp only [boxContent] at h
+        have hlt : cy < cx := by
+          by_contra hc; push Not at hc
+          have := γd.colLen_anti cx cy hc; omega
+        have hanti := γd.colLen_anti cy cx hlt.le
+        have hcx_eq : cx = cy + 1 := by omega
+        have hcol_eq : γd.colLen cx = γd.colLen cy := by omega
+        -- Now `(γd.colLen cy - 1, cy) ∈ Y` and `(γd.colLen cy - 1, cy + 1) ∈ γd \ Y`,
+        -- contradicting `removeDiag γd Y` lower set!
+        have hx_in_rmY : (γd.colLen cx - 1, cx) ∈ (removeDiag γd Y).cells := by
+          rw [removeDiag_cells hY]
+          exact Finset.mem_sdiff.2 ⟨(Finset.mem_sdiff.1 ((sdiff_removeDiag_cells hX).symm ▸
+            (Finset.mem_sdiff.1 hx).1)).1,
+            (Finset.mem_sdiff.1 hx).2⟩
+        have hy_in_rmY : (γd.colLen cy - 1, cy) ∈ (removeDiag γd Y).cells :=
+          (YoungDiagram.mem_cells _).2 ((removeDiag γd Y).isLowerSet
+            (show (γd.colLen cy - 1, cy) ≤ (γd.colLen cx - 1, cx) from ⟨by omega, by omega⟩)
+            ((YoungDiagram.mem_cells _).1 hx_in_rmY))
+        exact (Finset.mem_sdiff.1 (removeDiag_cells hY ▸ hy_in_rmY)).2 hy
+      have hd1 : (boxContent y : ℚ) - (boxContent x : ℚ) ≠ 0 := by
+        have : (boxContent y : ℤ) - boxContent x ≠ 0 := sub_ne_zero.2 hc_ne
+        exact_mod_cast this
+      have hd2 : (boxContent x : ℚ) - (boxContent y : ℚ) - 1 ≠ 0 := by
+        have : (boxContent x : ℤ) - boxContent y - 1 ≠ 0 := by omega
+        exact_mod_cast this
+      have hsub_eq : (s : ℚ) - (q : ℚ) - (boxContent y : ℚ) - ((s : ℚ) - (q : ℚ) +
+        1 - (boxContent x : ℚ)) =
+          (boxContent x : ℚ) - (boxContent y : ℚ) - 1 := by ring
+      rw [hsub_eq]
+      have hd3 : (boxContent y : ℚ) - (boxContent x : ℚ) + 1 ≠ 0 := by
+        intro h; apply hd2; linarith
+      field_simp [hd1, hd2, hd3]; ring
+  have hsw_inv : ∏ x ∈ X \ Y, (∏ y ∈ Y, (1 + 1 / ((boxContent y : ℚ) - (boxContent x : ℚ))))⁻¹ =
+      (sliceWeight Y X)⁻¹ := by
+    rw [Finset.prod_inv_distrib, Finset.prod_comm]; rfl
+  rw [Finset.prod_congr rfl hper_x, Finset.prod_mul_distrib, hsw_inv]; ring
+
+open scoped Classical in
+private theorem complement_coherent_sliceWeight :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : s.Partition),
+    let γd := YoungDiagram.ofPartition γ
+    let q := n + 2
+    ∀ (X : Finset (ℕ × ℕ)),
+    ∀ (Y : Finset (ℕ × ℕ)),
+    let A := (dualStripDiag γd s q Y).cells \ (compDiag γd s q).cells
+    ∀ (_hsw_ratio_Q : sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag
+      (removeDiag γd Y) s (n + 1)).cells) =
+            sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n +
+              1)).cells) *
+              (∏ x ∈ X \ Y, ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ) /
+                (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ))) *
+              (sliceWeight Y X)⁻¹),
+    ∀ (_hsw_pos : sliceWeight Y X ≠ 0),
+    ∀ (_hcoh_rel : cohMatC q q X Y = cohMatC q q Y Y * sliceWeight Y X *
+            ∏ x ∈ X \ Y, ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) /
+              (((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ))),
+    ∀ (_hprod_cancel : (∏ x ∈ X \ Y, ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ) /
+                (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ))) *
+              (∏ x ∈ X \ Y, ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) /
+                (((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ))) = 1),
+    sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n + 1)).cells) *
+      cohMatC q q Y Y =
+    sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd Y) s (n + 1)).cells) *
+      cohMatC q q X Y := by
+  classical
+  intro s n γ γd q X Y A hsw_ratio_Q hsw_pos hcoh_rel hprod_cancel
+  rw [hsw_ratio_Q, hcoh_rel]
+  have h3 : (sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s
+    (n + 1)).cells) *
+        (∏ x ∈ X \ Y, ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ) /
+          (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ))) * (sliceWeight Y X)⁻¹) *
+        (cohMatC q q Y Y * sliceWeight Y X *
+          ∏ x ∈ X \ Y, ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) /
+            (((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ))) =
+      sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n +
+        1)).cells) *
+        cohMatC q q Y Y *
+        ((sliceWeight Y X)⁻¹ * sliceWeight Y X) *
+        ((∏ x ∈ X \ Y, ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ) /
+            (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ))) *
+          (∏ x ∈ X \ Y, ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) /
+            (((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ)))) := by ring
+  rw [h3, inv_mul_cancel₀ hsw_pos, mul_one, hprod_cancel, mul_one]
+
+open scoped Classical in
+private theorem dual_eigenWeight_sum :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : s.Partition),
+    ∀ (μc : (s * (n + 1)).Partition),
+    let γd := YoungDiagram.ofPartition γ
+    let q := n + 2
+    ∀ (X : Finset (ℕ × ℕ)),
+    let tX := s - X.card
+    ∀ (htX : tX ≤ s),
+    ∀ (hrmX_card : (removeDiag γd X).card = tX),
+    let ηX : Nat.Partition tX := (removeDiag γd X).toPartition hrmX_card
+    let E := centralProj (d := n + 2) γ * branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX)
+    ∀ (F0 : Fin s → Fin (n + 2)),
+    let vX := E *ᵥ Pi.single F0 1
+    ∀ (_hdual_μc : centralProj (d := n + 2) μc *ᵥ dualTN vX = dualTN vX),
+    let wy : (Fin q → Fin (n + 2)) → ℂ := Pi.single (fun _ : Fin q => Fin.last (n + 1)) 1
+    ∑ ν : Nat.Partition (s * (n + 1) + q), eigenW (dualTN vX) wy μc ν =
+    star (dualTN vX) ⬝ᵥ dualTN vX := by
+  classical
+  intro s n γ μc γd q X tX htX hrmX_card ηX E F0 vX hdual_μc wy
+  simp only [eigenW, ← dotProduct_sum, ← Matrix.sum_mulVec, ← map_sum, ← Finset.mul_sum,
+    sum_centralIdempotent, mul_one, tensorAction_blockLeftAlg_mulVec_prodT]
+  change star (prodT (dualTN vX) wy) ⬝ᵥ prodT (centralProj (d := n + 2) μc *ᵥ dualTN vX) wy = _
+  rw [hdual_μc]
+  simp only [dotProduct, Pi.star_apply, prodT, star_mul']
+  rw [sum_fin_addCases]
+  have hwy_norm : ∑ g : Fin q → Fin (n + 2), star (wy g) * wy g = 1 := by
+    rw [Finset.sum_eq_single (fun _ : Fin q => Fin.last (n + 1))]
+    · simp [wy]
+    · intro g _ hne; simp [wy, hne]
+    · simp
+  have hfac : ∀ F : Fin (s * (n + 1)) → Fin (n + 2),
+      ∑ g : Fin q → Fin (n + 2),
+        star (dualTN vX (Fin.addCases F g ∘ Fin.castAdd q)) *
+          star (wy (Fin.addCases F g ∘ Fin.natAdd (s * (n + 1)))) *
+          (dualTN vX (Fin.addCases F g ∘ Fin.castAdd q) *
+            wy (Fin.addCases F g ∘ Fin.natAdd (s * (n + 1)))) =
+      star (dualTN vX F) * dualTN vX F * ∑ g : Fin q → Fin (n + 2), star (wy g) * wy g :=
+        fun F => by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun g _ => ?_
+    have h1 : Fin.addCases F g ∘ Fin.castAdd q = F := funext fun i => by simp
+    have h2 : Fin.addCases F g ∘ Fin.natAdd (s * (n + 1)) = g := funext fun j => by simp
+    rw [h1, h2]; ring
+  simp_rw [hfac, hwy_norm, mul_one]
+
+open scoped Classical in
+private theorem dualTN_norm_ne_zero_of_column :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : s.Partition),
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (X : Finset (ℕ × ℕ)),
+    let tX := s - X.card
+    ∀ (htX : tX ≤ s),
+    ∀ (hrmX_card : (removeDiag γd X).card = tX),
+    let ηX : Nat.Partition tX := (removeDiag γd X).toPartition hrmX_card
+    let E := centralProj (d := n + 2) γ * branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX)
+    ∀ (F0 : Fin s → Fin (n + 2)),
+    let vX := E *ᵥ Pi.single F0 1
+    ∀ (_hF0 : vX ≠ 0),
+    star (dualTN vX) ⬝ᵥ dualTN vX ≠ 0 := by
+  classical
+  intro s n γ γd X tX htX hrmX_card ηX E F0 vX hF0
+  have hvX_norm : star vX ⬝ᵥ vX ≠ 0 := by
+    intro h0
+    apply hF0
+    funext F
+    have hre := congrArg Complex.re h0
+    simp only [dotProduct, Pi.star_apply, Complex.re_sum, Complex.zero_re] at hre
+    have hnn : ∀ G : Fin s → Fin (n + 2), 0 ≤ (star (vX G) * vX G).re := fun G => by
+      rw [Complex.star_def, mul_comm, Complex.mul_conj,
+        Complex.ofReal_re]; exact Complex.normSq_nonneg _
+    have hF := (Finset.sum_eq_zero_iff_of_nonneg (fun G _ => hnn G)).1 hre F (Finset.mem_univ F)
+    rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.ofReal_re,
+      Complex.normSq_eq_zero] at hF
+    exact hF
+  have hdual_norm : star (dualTN vX) ⬝ᵥ dualTN vX = (((n + 1).factorial : ℂ) ^ s) *
+    (star vX ⬝ᵥ vX) := by
+    rw [dualTN_eq_mulVec, show (fun b => star (vX b)) = star vX from rfl,
+      Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul,
+      ← Matrix.dotProduct_mulVec, PsiM_conjTranspose_mul_self,
+      Matrix.smul_mulVec, Matrix.one_mulVec, dotProduct_smul, smul_eq_mul]
+    congr 1
+    simp only [dotProduct, Pi.star_apply, star_star]; exact Finset.sum_congr rfl fun _ _ =>
+      mul_comm _ _
+  rw [hdual_norm]
+  exact mul_ne_zero (pow_ne_zero _ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))) hvX_norm
+
+open scoped Classical in
+private theorem sum_cohMatC_of_legal_removal :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : s.Partition),
+    ∀ (_R : Finset (ℕ × ℕ)),
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hγcol : γd.colLen 0 < n + 2),
+    ∀ (_hγrow : γd.rowLen 0 ≤ n + 2),
+    let q := n + 2
+    ∀ (X : Finset (ℕ × ℕ)) (_hX : IsLegalRemoval γd X),
+    ∑ Y ∈ X.powerset.filter (IsLegalRemoval γd), ((cohMatC q q X Y : ℚ) : ℂ) = 1 := by
+  classical
+  intro s n γ R γd hγcol hγrow q X hX
+  have hX_full := subset_fullStrip_of_isLegalRemoval hX
+  have hInj : Set.InjOn boxContent (X : Set (ℕ × ℕ)) :=
+    (boxContent_injOn_fullStrip γd).mono (Finset.coe_subset.2 hX_full)
+  have hXq : X.card ≤ q := (card_le_rowLen_of_isLegalRemoval hX).trans hγrow
+  have hpos : ∀ x ∈ X, (0 : ℤ) < (q : ℤ) - 1 + boxContent x := fun x hx => by
+    have hxF := hX_full hx
+    simp only [fullStrip, Finset.mem_image, Finset.mem_range] at hxF
+    obtain ⟨j, _, rfl⟩ := hxF
+    have hle := γd.colLen_anti 0 j (Nat.zero_le _)
+    simp only [boxContent]; omega
+  have h1 := sum_cohMatC_eq_one q q hInj hXq hpos
+  rw [← Finset.sum_filter_add_sum_filter_not _ (IsLegalRemoval γd)] at h1
+  have h0 : ∑ Y ∈ X.powerset.filter (fun Y => ¬ IsLegalRemoval γd Y), cohMatC q q X Y = 0 := by
+    refine Finset.sum_eq_zero fun Y hY => ?_
+    obtain ⟨hYX', hnot⟩ := Finset.mem_filter.1 hY
+    have hYX := Finset.mem_powerset.1 hYX'
+    simp only [cohMatC, hYX, ↓reduceIte, sliceWeight_eq_zero_of_not_isLegalRemoval_subset hYX
+      hX hnot,
+      zero_mul, zero_div]
+  rw [h0, add_zero] at h1
+  have hC := congrArg (fun r : ℚ => (r : ℂ)) h1
+  simpa using hC
+
+open scoped Classical in
+private theorem dual_coherent_coefficient_eq :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : s.Partition),
+    ∀ (μc : (s * (n + 1)).Partition),
+    ∀ (_R : Finset (ℕ × ℕ)),
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hγcol : γd.colLen 0 < n + 2),
+    ∀ (_hγrow : γd.rowLen 0 ≤ n + 2),
+    let q := n + 2
+    ∀ (hdual_card : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
+          (dualStripDiag γd s q X).card = s * (n + 1) + q),
+    let dualPart (Y : Finset (ℕ × ℕ)) (hY : IsLegalRemoval γd Y) : Nat.Partition (s * (n + 1) +
+      q) :=
+        (dualStripDiag γd s q Y).toPartition (hdual_card Y hY)
+    let C' (X Y : Finset (ℕ × ℕ)) : ℂ :=
+        if _hX : IsLegalRemoval γd X then
+          if hY : IsLegalRemoval γd Y then
+            if Y ⊆ X then
+              (spechtChar (dualPart Y hY) 1 / (((s * (n + 1) +
+                q).choose q : ℕ) : ℂ) / spechtChar μc 1) *
+                ((sliceWeight ((dualStripDiag γd s q Y).cells \ (compDiag γd s q).cells)
+                  ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n +
+                    1)).cells) : ℚ) : ℂ)
+            else 0
+          else 0
+        else 0
+    ∀ (_hratio : ∀ (X Y : Finset (ℕ × ℕ)) (_hX : IsLegalRemoval γd X) (_hY : IsLegalRemoval γd Y),
+          Y ⊆ X → C' X Y * ((cohMatC q q Y Y : ℚ) : ℂ) = C' Y Y * ((cohMatC q q X Y : ℚ) : ℂ)),
+    ∀ (_hsum_C' : ∀ (X : Finset (ℕ × ℕ)) (_hX : IsLegalRemoval γd X),
+          ∑ Y ∈ X.powerset.filter (IsLegalRemoval γd), C' X Y = 1),
+    ∀ (_hsum_coh : ∀ (X : Finset (ℕ × ℕ)) (_hX : IsLegalRemoval γd X),
+          ∑ Y ∈ X.powerset.filter (IsLegalRemoval γd), ((cohMatC q q X Y : ℚ) : ℂ) = 1),
+    ∀ m, ∀ (X : Finset (ℕ × ℕ)), X.card = m → IsLegalRemoval γd X →
+    ∀ (Y : Finset (ℕ × ℕ)), IsLegalRemoval γd Y → C' X Y = ((cohMatC q q X Y : ℚ) : ℂ) := by
+  classical
+  intro s n γ μc R γd hγcol hγrow q hdual_card dualPart C' hratio hsum_C' hsum_coh m
+  induction m using Nat.strongRecOn with
+  | ind m ih =>
+    intro X hXm hX
+    have hdiag_ne : ∀ (Y : Finset (ℕ × ℕ)), IsLegalRemoval γd Y →
+      ((cohMatC q q Y Y : ℚ) : ℂ) ≠ 0 := by
+      intro Y hY
+      have hYq : Y.card ≤ q := (card_le_rowLen_of_isLegalRemoval hY).trans hγrow
+      have hY_full := subset_fullStrip_of_isLegalRemoval hY
+      have hpos : ∀ x ∈ Y, (0 : ℤ) < (q + q : ℤ) - (Y.card : ℤ) + boxContent x := fun x hx => by
+        have hxF := hY_full hx
+        simp only [fullStrip, Finset.mem_image, Finset.mem_range] at hxF
+        obtain ⟨j, _, rfl⟩ := hxF
+        have hle := γd.colLen_anti 0 j (Nat.zero_le _)
+        simp only [boxContent]; omega
+      have hq_ne : cohMatC q q Y Y ≠ 0 := by
+        simp only [cohMatC, Subset.refl, ↓reduceIte, Finset.sdiff_self, Finset.prod_empty,
+          mul_one]
+        have hsw1 : sliceWeight Y Y = 1 := by simp [sliceWeight]
+        rw [hsw1, one_mul]
+        refine div_ne_zero (Nat.cast_ne_zero.2 (Nat.descFactorial_pos.2 hYq).ne')
+          (Finset.prod_ne_zero_iff.2 fun x hx => by exact_mod_cast (hpos x hx).ne')
+      exact_mod_cast hq_ne
+    have hproper : ∀ Y ∈ X.powerset.filter (IsLegalRemoval γd), Y ≠ X →
+        C' X Y = ((cohMatC q q X Y : ℚ) : ℂ) := by
+      intro Y hY hYX_ne
+      have hYX := Finset.mem_powerset.1 (Finset.mem_filter.1 hY).1
+      have hY_leg := (Finset.mem_filter.1 hY).2
+      have hcard_lt : Y.card < m := hXm ▸ Finset.card_lt_card
+        (Finset.ssubset_iff_subset_ne.2 ⟨hYX, hYX_ne⟩)
+      have hY_diag := ih Y.card hcard_lt Y rfl hY_leg Y hY_leg
+      have hr := hratio X Y hX hY_leg hYX
+      rw [hY_diag] at hr
+      exact mul_right_cancel₀ (hdiag_ne Y hY_leg) (by linear_combination hr)
+    have hdiag : C' X X = ((cohMatC q q X X : ℚ) : ℂ) := by
+      have h1 := hsum_C' X hX
+      have h2 := hsum_coh X hX
+      have hmemX : X ∈ X.powerset.filter (IsLegalRemoval γd) :=
+        Finset.mem_filter.2 ⟨Finset.mem_powerset.2 (Subset.refl X), hX⟩
+      rw [← Finset.add_sum_erase _ _ hmemX] at h1 h2
+      have herase : ∑ Y ∈ (X.powerset.filter (IsLegalRemoval γd)).erase X, C' X Y =
+          ∑ Y ∈ (X.powerset.filter (IsLegalRemoval γd)).erase X, ((cohMatC q q X Y : ℚ) : ℂ) :=
+        Finset.sum_congr rfl fun Y hY => hproper Y (Finset.mem_of_mem_erase hY)
+          (Finset.ne_of_mem_erase hY)
+      linear_combination h1 - h2 - herase
+    intro Y hY
+    by_cases hYX : Y ⊆ X
+    · by_cases hEq : Y = X
+      · subst hEq; exact hdiag
+      · exact hproper Y (Finset.mem_filter.2 ⟨Finset.mem_powerset.2 hYX, hY⟩) hEq
+    · simp [C', hX, hY, hYX, cohMatC]
+
+open scoped Classical in
+private theorem dual_eigenWeight_expansion :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : s.Partition),
+    ∀ (μc : (s * (n + 1)).Partition),
+    ∀ (_R : Finset (ℕ × ℕ)),
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hγcol : γd.colLen 0 < n + 2),
+    ∀ (_hγrow : γd.rowLen 0 ≤ n + 2),
+    ∀ (_hμc : YoungDiagram.ofPartition μc = compDiag γd s (n + 2)),
+    let q := n + 2
+    ∀ (_hγcard : γd.card = s),
+    ∀ (hdual_card : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
+          (dualStripDiag γd s q X).card = s * (n + 1) + q),
+    ∀ (hηc_card : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
+          (compDiag (removeDiag γd X) s (n + 1)).card = s * (n + 1) - (s - X.card)),
+    ∀ (_hhor_ηc_μc : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
+          IsHorizStripOver (compDiag (removeDiag γd X) s (n + 1)) (compDiag γd s q)),
+    ∀ (_hhor_ηc_ν_iff : ∀ (X Y : Finset (ℕ × ℕ)), IsLegalRemoval γd X → IsLegalRemoval γd Y →
+          (IsHorizStripOver (compDiag (removeDiag γd X) s (n + 1)) (dualStripDiag γd s q Y) ↔
+            Y ⊆ X)),
+    let dualPart (Y : Finset (ℕ × ℕ)) (hY : IsLegalRemoval γd Y) : Nat.Partition (s * (n + 1) +
+      q) :=
+        (dualStripDiag γd s q Y).toPartition (hdual_card Y hY)
+    let C' (X Y : Finset (ℕ × ℕ)) : ℂ :=
+        if _hX : IsLegalRemoval γd X then
+          if hY : IsLegalRemoval γd Y then
+            if Y ⊆ X then
+              (spechtChar (dualPart Y hY) 1 / (((s * (n + 1) +
+                q).choose q : ℕ) : ℂ) / spechtChar μc 1) *
+                ((sliceWeight ((dualStripDiag γd s q Y).cells \ (compDiag γd s q).cells)
+                  ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n +
+                    1)).cells) : ℚ) : ℂ)
+            else 0
+          else 0
+        else 0
+    ∀ (X : Finset (ℕ × ℕ)),
+    ∀ (hX : IsLegalRemoval γd X),
+    let tX := s - X.card
+    ∀ (htX : tX ≤ s),
+    ∀ (hrmX_card : (removeDiag γd X).card = tX),
+    let ηX : Nat.Partition tX := (removeDiag γd X).toPartition hrmX_card
+    let E := centralProj (d := n + 2) γ * branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX)
+    ∀ (F0 : Fin s → Fin (n + 2)),
+    let vX := E *ᵥ Pi.single F0 1
+    let ηcX : Nat.Partition (s * (n + 1) - tX) := (compDiag (removeDiag γd X) s (n +
+      1)).toPartition (hηc_card X hX)
+    ∀ (_hηcX : YoungDiagram.ofPartition ηcX = compDiag (removeDiag γd X) s (n + 1)),
+    ∀ (_hdual_ηc : branchLift (d := n + 1) (Nat.sub_le (s * (n + 1)) tX) (centralProj (d := n +
+      1) ηcX) *ᵥ dualTN vX =
+            dualTN vX),
+    ∀ (_hdual_μc : centralProj (d := n + 2) μc *ᵥ dualTN vX = dualTN vX),
+    let wy : (Fin q → Fin (n + 2)) → ℂ := Pi.single (fun _ : Fin q => Fin.last (n + 1)) 1
+    ∀ (_hwy_sym : IsSymT wy),
+    ∀ (_hηcX_col : (YoungDiagram.ofPartition ηcX).colLen 0 ≤ n + 1),
+    ∑ ν : Nat.Partition (s * (n + 1) + q), eigenW (dualTN vX) wy μc ν =
+    (∑ Y ∈ X.powerset.filter (IsLegalRemoval γd), C' X Y) * (star (dualTN vX) ⬝ᵥ dualTN vX) := by
+  classical
+  intro s n γ μc R γd hγcol hγrow hμc q hγcard hdual_card hηc_card hhor_ηc_μc hhor_ηc_ν_iff
+    dualPart C' X hX tX htX hrmX_card ηX E F0 vX ηcX hηcX hdual_ηc hdual_μc wy hwy_sym hηcX_col
+  rw [Finset.sum_mul]
+  symm
+  refine Finset.sum_bij_ne_zero (fun Y hY _ => dualPart Y
+    (Finset.mem_filter.1 hY).2) ?_ ?_ ?_ ?_
+  · intro _ _ _; exact Finset.mem_univ _
+  · intro Y₁ hY₁ _ Y₂ hY₂ _ heq
+    have h1 := (Finset.mem_filter.1 hY₁).2
+    have h2 := (Finset.mem_filter.1 hY₂).2
+    have hyd : dualStripDiag γd s q Y₁ = dualStripDiag γd s q Y₂ := by
+      have := congrArg YoungDiagram.ofPartition heq
+      simpa [dualPart] using this
+    have := congrArg (stripOfDualDiag γd s q) hyd
+    rwa [stripOfDualDiag_dualStripDiag hγcard hγcol hγrow h1,
+      stripOfDualDiag_dualStripDiag hγcard hγcol hγrow h2] at this
+  · intro ν _ hν_ne
+    have hhor_μν : IsHorizStripOver (YoungDiagram.ofPartition μc)
+      (YoungDiagram.ofPartition ν) := by
+      by_contra hc; exact hν_ne (eigenW_eq_zero_of_not_horiz _ wy hwy_sym hc)
+    have hνcol : (YoungDiagram.ofPartition ν).colLen 0 ≤ q := by
+      by_contra hc; exact hν_ne (eigenW_eq_zero_of_lt_colLen _ wy (not_le.1 hc))
+    have hcard_sd : ((YoungDiagram.ofPartition ν).cells \ (compDiag γd s q).cells).card =
+      q := by
+      rw [← hμc, Finset.card_sdiff_of_subset (YoungDiagram.cells_subset_iff.2 hhor_μν.1)]
+      have h1 := YoungDiagram.card_ofPartition ν
+      have h2 := YoungDiagram.card_ofPartition μc
+      simp only [YoungDiagram.card] at h1 h2; omega
+    set Y := stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)
+    have hY_leg : IsLegalRemoval γd Y :=
+      stripOfDualDiag_isLegalRemoval hγcard hγcol hγrow (hμc ▸ hhor_μν) hνcol
+    have hν_eq : YoungDiagram.ofPartition ν = dualStripDiag γd s q Y :=
+      (dualStripDiag_stripOfDualDiag hγcard hγcol hγrow (hμc ▸ hhor_μν) hcard_sd hνcol).symm
+    have heig := eigenW_lastConst_of_branchLift (Nat.sub_le (s * (n + 1)) tX) ηcX hηcX_col μc
+      (by rw [hηcX, hμc]; exact hhor_ηc_μc X hX) ν (dualTN vX) hdual_μc hdual_ηc
+    have hhor_ηcν : IsHorizStripOver (YoungDiagram.ofPartition ηcX)
+      (YoungDiagram.ofPartition ν) := by
+      by_contra hc
+      rw [ite_eq_right (fun h => hc h.1), zero_mul] at heig
+      exact hν_ne heig
+    have hYX : Y ⊆ X := (hhor_ηc_ν_iff X Y hX hY_leg).1 (by rwa [← hηcX, ← hν_eq])
+    refine ⟨Y, Finset.mem_filter.2 ⟨Finset.mem_powerset.2 hYX, hY_leg⟩, ?_, ?_⟩
+    · intro h0; apply hν_ne
+      rw [heig]
+      have hνp : ν = dualPart Y hY_leg := ofPartition_injective (by rw [hν_eq]; simp [dualPart])
+      have hc' : C' X Y = (spechtChar (dualPart Y hY_leg) 1 / (((s * (n + 1) +
+        q).choose q : ℕ) : ℂ) / spechtChar μc 1) *
+          ((sliceWeight ((dualStripDiag γd s q Y).cells \ (compDiag γd s q).cells)
+            ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n +
+              1)).cells) : ℚ) : ℂ) := by
+        simp [C', hX, hY_leg, hYX]
+      rw [ite_eq_left ⟨hhor_ηcν, hhor_μν.1⟩, hηcX, hμc, hνp,
+        show YoungDiagram.ofPartition (dualPart Y hY_leg) =
+        dualStripDiag γd s q Y from YoungDiagram.ofPartition_toPartition _, ← hc', h0]
+    · exact ofPartition_injective (by rw [hν_eq]; simp [dualPart]) |>.symm
+  · intro Y hY _
+    have hYX := Finset.mem_powerset.1 (Finset.mem_filter.1 hY).1
+    have hY_leg := (Finset.mem_filter.1 hY).2
+    have heig := eigenW_lastConst_of_branchLift (Nat.sub_le (s * (n + 1)) tX) ηcX hηcX_col μc
+      (by rw [hηcX, hμc]; exact hhor_ηc_μc X hX) (dualPart Y hY_leg)
+        (dualTN vX) hdual_μc hdual_ηc
+    have hcond : IsHorizStripOver (YoungDiagram.ofPartition ηcX) (YoungDiagram.ofPartition
+      (dualPart Y hY_leg)) ∧
+        YoungDiagram.ofPartition μc ≤ YoungDiagram.ofPartition (dualPart Y hY_leg) := by
+      rw [hηcX, hμc, show YoungDiagram.ofPartition (dualPart Y hY_leg) =
+        dualStripDiag γd s q Y from
+        YoungDiagram.ofPartition_toPartition _]
+      exact ⟨(hhor_ηc_ν_iff X Y hX hY_leg).2 hYX, (dualStripDiag_isHorizStripOver hγcard
+        hγcol hγrow hY_leg).1⟩
+    rw [heig, ite_eq_left hcond]
+    congr 1
+    simp only [C', hX, hY_leg, hYX, ↓reduceDIte, ↓reduceIte, hηcX, hμc, q,
+      show YoungDiagram.ofPartition (dualPart Y hY_leg) = dualStripDiag γd s q Y from
+        YoungDiagram.ofPartition_toPartition _]
+
+open scoped Classical ComplexOrder in
+private theorem dual_coherent_row_ratio :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : Nat.Partition s),
+    ∀ (μc : Nat.Partition (s * (n + 1))),
+    ∀ (_R : Finset (ℕ × ℕ)),
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hγcol : (YoungDiagram.ofPartition γ).colLen 0 < n + 2),
+    ∀ (_hγrow : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n + 2),
+    let q := n + 2
+    ∀ (_hγcard : γd.card = s),
+    ∀ (_hγs : ∀ k, γd.rowLen k ≤ s),
+    ∀ (hdual_card : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
+          (dualStripDiag γd s q X).card = s * (n + 1) + q),
+    ∀ (_hhor_ηc_μc : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
+          IsHorizStripOver (compDiag (removeDiag γd X) s (n + 1)) (compDiag γd s q)),
+    let dualPart (Y : Finset (ℕ × ℕ)) (hY : IsLegalRemoval γd Y) : Nat.Partition (s * (n + 1) +
+      q) :=
+        (dualStripDiag γd s q Y).toPartition (hdual_card Y hY)
+    let C' (X Y : Finset (ℕ × ℕ)) : ℂ :=
+        if IsLegalRemoval γd X then
+          if hY : IsLegalRemoval γd Y then
+            if Y ⊆ X then
+              (spechtChar (dualPart Y hY) 1 / (((s * (n + 1) +
+                q).choose q : ℕ) : ℂ) / spechtChar μc 1) *
+                ((sliceWeight ((dualStripDiag γd s q Y).cells \ (compDiag γd s q).cells)
+                  ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n +
+                    1)).cells) : ℚ) : ℂ)
+            else 0
+          else 0
+        else 0
+    ∀ (X Y : Finset (ℕ × ℕ)) (_hX : IsLegalRemoval γd X) (_hY : IsLegalRemoval γd Y),
+    Y ⊆ X → C' X Y * ((cohMatC q q Y Y : ℚ) : ℂ) = C' Y Y * ((cohMatC q q X Y : ℚ) : ℂ) := by
+  classical
+  intro s n γ μc R γd hγcol hγrow q hγcard hγs hdual_card hhor_ηc_μc dualPart C'
+    X Y hX hY hYX
+  simp only [C', hX, hY, hYX, Subset.refl, ↓reduceDIte, ↓reduceIte]
+  set A := (dualStripDiag γd s q Y).cells \ (compDiag γd s q).cells
+  set Bx := (compDiag γd s q).cells \ (compDiag (removeDiag γd X) s (n + 1)).cells
+  set By := (compDiag γd s q).cells \ (compDiag (removeDiag γd Y) s (n + 1)).cells
+  have hηX_le_ηY : compDiag (removeDiag γd Y) s (n + 1) ≤ compDiag (removeDiag γd X) s (n +
+    1) := by
+    rw [le_iff_rowLen_le]; intro i
+    rw [compDiag_rowLen, compDiag_rowLen]; simp only [compRows]
+    by_cases hi : i < n + 1
+    · rw [ite_eq_left hi, ite_eq_left hi]
+      have hrm : removeDiag γd X ≤ removeDiag γd Y := by
+        rw [← YoungDiagram.cells_subset_iff, removeDiag_cells hX, removeDiag_cells hY]
+        exact Finset.sdiff_subset_sdiff Subset.rfl hYX
+      have := (le_iff_rowLen_le _ _).1 hrm (n + 1 - 1 - i)
+      omega
+    · rw [ite_eq_right hi, ite_eq_right hi]
+  have hηX_le_μ : compDiag (removeDiag γd X) s (n + 1) ≤ compDiag γd s q := (hhor_ηc_μc X hX).1
+  have hηY_le_μ : compDiag (removeDiag γd Y) s (n + 1) ≤ compDiag γd s q := (hhor_ηc_μc Y hY).1
+  have hμ_le_ν : compDiag γd s q ≤ dualStripDiag γd s q Y :=
+    (dualStripDiag_isHorizStripOver hγcard hγcol hγrow hY).1
+  have hsdiff_eq : ∀ (ηc_d : YoungDiagram), ηc_d ≤ compDiag γd s q →
+      (((dualStripDiag γd s q Y).cells \ ηc_d.cells) \ A =
+        (compDiag γd s q).cells \ ηc_d.cells) := by
+    intro ηc_d hle
+    ext c; simp only [A, Finset.mem_sdiff]
+    constructor
+    · rintro ⟨⟨hcν, hcη⟩, hnot⟩
+      refine ⟨?_, hcη⟩
+      by_contra hcμ; exact hnot ⟨hcν, hcμ⟩
+    · rintro ⟨hcμ, hcη⟩
+      exact ⟨⟨YoungDiagram.cells_subset_iff.2 hμ_le_ν hcμ, hcη⟩, fun h => h.2 hcμ⟩
+  have hBy_split : By = Bx ∪ ((compDiag (removeDiag γd X) s (n + 1)).cells \
+      (compDiag (removeDiag γd Y) s (n + 1)).cells) := by
+    ext c; simp only [By, Bx, Finset.mem_union, Finset.mem_sdiff]
+    constructor
+    · rintro ⟨hcμ, hcY⟩
+      by_cases hcX : c ∈ (compDiag (removeDiag γd X) s (n + 1)).cells
+      · exact Or.inr ⟨hcX, hcY⟩
+      · exact Or.inl ⟨hcμ, hcX⟩
+    · rintro (⟨hcμ, hcX⟩ | ⟨hcX, hcY⟩)
+      · exact ⟨hcμ, fun h => hcX (YoungDiagram.cells_subset_iff.2 hηX_le_ηY h)⟩
+      · exact ⟨YoungDiagram.cells_subset_iff.2 hηX_le_μ hcX, hcY⟩
+  have hBy_disj : Disjoint Bx ((compDiag (removeDiag γd X) s (n + 1)).cells \
+      (compDiag (removeDiag γd Y) s (n + 1)).cells) := by
+    rw [Finset.disjoint_left]; intro c h1 h2
+    exact (Finset.mem_sdiff.1 h1).2 (Finset.mem_sdiff.1 h2).1
+  -- Identify `η_X^c \ η_Y^c = (X \ Y).image φ` where `φ x = (q - 2 - x.1, s - 1 - x.2)`
+  let φ : ℕ × ℕ → ℕ × ℕ := fun x => (q - 2 - x.1, s - 1 - x.2)
+  have hX_bd : ∀ x ∈ X, x.1 < q - 1 ∧ x.2 < s := fun x hx => by
+    have hxγ : x ∈ γd.cells := (Finset.mem_sdiff.1 ((sdiff_removeDiag_cells hX).symm ▸ hx)).1
+    have h1 : x.1 < γd.colLen 0 := lt_of_lt_of_le ((YoungDiagram.mem_iff_lt_colLen).1
+      ((YoungDiagram.mem_cells _).1 hxγ)) (γd.colLen_anti 0 x.2 (Nat.zero_le _))
+    have h2 : x.2 < γd.rowLen 0 := lt_of_lt_of_le ((YoungDiagram.mem_iff_lt_rowLen).1
+      ((YoungDiagram.mem_cells _).1 hxγ)) (γd.rowLen_anti 0 x.1 (Nat.zero_le _))
+    have h3 : γd.rowLen 0 ≤ s := hγcard ▸ rowLen_le_card γd 0
+    change γd.colLen 0 < n + 2 at hγcol
+    dsimp [q]
+    omega
+  have hdiff_img : (compDiag (removeDiag γd X) s (n + 1)).cells \
+      (compDiag (removeDiag γd Y) s (n + 1)).cells = (X \ Y).image φ :=
+    @complement_cells_diff s n γ R hγs X Y hX hY hX_bd
+  -- Compute the ratio `sliceWeight A (ν_Y \ η_Y^c) / sliceWeight A (ν_Y \ η_X^c)` in `ℚ`!
+  have hsw_ratio_Q : sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag
+    (removeDiag γd Y) s (n + 1)).cells) =
+      sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n +
+        1)).cells) *
+        (∏ x ∈ X \ Y, ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ) /
+          (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ))) *
+        (sliceWeight Y X)⁻¹ :=
+    @complement_sliceWeight_ratio s n γ R hγcol hγrow hγcard X Y hX hY hYX hηX_le_μ hηY_le_μ
+      hsdiff_eq hBy_split hBy_disj hX_bd hdiff_img
+  -- Convert `hsw_ratio_Q` into the desired product identity in `ℂ`!
+  have hsw_pos : sliceWeight Y X ≠ 0 := by
+    have hpos := sliceWeight_pos_of_isHorizStripOver
+      (show removeDiag γd X ≤ removeDiag γd Y by
+        rw [← YoungDiagram.cells_subset_iff, removeDiag_cells hX, removeDiag_cells hY]
+        exact Finset.sdiff_subset_sdiff Subset.rfl hYX)
+      (isHorizStripOver_removeDiag hY).1 (isHorizStripOver_removeDiag hX)
+    have h1 : γd.cells \ (removeDiag γd Y).cells = Y := sdiff_removeDiag_cells hY
+    have h2 : γd.cells \ (removeDiag γd X).cells = X := sdiff_removeDiag_cells hX
+    rw [h1, h2] at hpos; exact hpos.ne'
+  have hcoh_rel : cohMatC q q X Y = cohMatC q q Y Y * sliceWeight Y X *
+      ∏ x ∈ X \ Y, ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) /
+        (((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ)) := by
+    simp only [cohMatC, hYX, Subset.refl, ↓reduceIte, Finset.sdiff_self, Finset.prod_empty,
+      mul_one]
+    have hswY : sliceWeight Y Y = 1 := by simp [sliceWeight]
+    rw [hswY, one_mul]
+    have h2q : (q + q : ℤ) = (2 * q : ℤ) := by omega
+    simp_rw [h2q]; ring
+  have hprod_cancel : (∏ x ∈ X \ Y, ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ) /
+          (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ))) *
+        (∏ x ∈ X \ Y, ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) /
+          (((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ))) = 1 := by
+    rw [← Finset.prod_mul_distrib]
+    refine Finset.prod_eq_one fun x hx => ?_
+    have hbx := hX_bd x (Finset.mem_sdiff.1 hx).1
+    have hY_sq : Y.card ≤ q := (card_le_rowLen_of_isLegalRemoval hY).trans hγrow
+    have h1 : ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ)) ≠ 0 := by
+      have : (0 : ℤ) < (q : ℤ) - 1 + boxContent x := by simp [boxContent]; omega
+      exact_mod_cast this.ne'
+    have h2 : ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ)) ≠ 0 := by
+      have : (0 : ℤ) < (2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x :=
+        by simp [boxContent]; omega
+      exact_mod_cast this.ne'
+    field_simp
+  have hQ : sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n +
+    1)).cells) *
+        cohMatC q q Y Y =
+      sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd Y) s (n +
+        1)).cells) *
+        cohMatC q q X Y :=
+    @complement_coherent_sliceWeight s n γ X Y hsw_ratio_Q hsw_pos hcoh_rel hprod_cancel
+  have hC := congrArg (fun r : ℚ => (r : ℂ)) hQ
+  simp only [Rat.cast_mul] at hC
+  linear_combination (spechtChar (dualPart Y hY) 1 / (((s * (n + 1) +
+    q).choose q : ℕ) : ℂ) / spechtChar μc 1) * hC
+
+open scoped Classical ComplexOrder in
+private theorem dual_coherent_row_sum :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : Nat.Partition s),
+    ∀ (μc : Nat.Partition (s * (n + 1))),
+    ∀ (_R : Finset (ℕ × ℕ)),
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hγcol : (YoungDiagram.ofPartition γ).colLen 0 < n + 2),
+    ∀ (_hγrow : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n + 2),
+    ∀ (_hμc : YoungDiagram.ofPartition μc = compDiag (YoungDiagram.ofPartition γ) s (n + 2)),
+    let q := n + 2
+    ∀ (_hγcard : γd.card = s),
+    ∀ (hdual_card : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
+          (dualStripDiag γd s q X).card = s * (n + 1) + q),
+    ∀ (_hηc_card : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
+          (compDiag (removeDiag γd X) s (n + 1)).card = s * (n + 1) - (s - X.card)),
+    ∀ (_hhor_ηc_μc : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
+          IsHorizStripOver (compDiag (removeDiag γd X) s (n + 1)) (compDiag γd s q)),
+    ∀ (_hhor_ηc_ν_iff : ∀ (X Y : Finset (ℕ × ℕ)), IsLegalRemoval γd X → IsLegalRemoval γd Y →
+          (IsHorizStripOver (compDiag (removeDiag γd X) s (n + 1)) (dualStripDiag γd s q Y) ↔
+            Y ⊆ X)),
+    let dualPart (Y : Finset (ℕ × ℕ)) (hY : IsLegalRemoval γd Y) : Nat.Partition (s * (n + 1) +
+      q) :=
+        (dualStripDiag γd s q Y).toPartition (hdual_card Y hY)
+    let C' (X Y : Finset (ℕ × ℕ)) : ℂ :=
+        if IsLegalRemoval γd X then
+          if hY : IsLegalRemoval γd Y then
+            if Y ⊆ X then
+              (spechtChar (dualPart Y hY) 1 / (((s * (n + 1) +
+                q).choose q : ℕ) : ℂ) / spechtChar μc 1) *
+                ((sliceWeight ((dualStripDiag γd s q Y).cells \ (compDiag γd s q).cells)
+                  ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n +
+                    1)).cells) : ℚ) : ℂ)
+            else 0
+          else 0
+        else 0
+    ∀ (X : Finset (ℕ × ℕ)) (_hX : IsLegalRemoval γd X),
+    ∑ Y ∈ X.powerset.filter (IsLegalRemoval γd), C' X Y = 1 := by
+  classical
+  intro s n γ μc R γd hγcol hγrow hμc q hγcard hdual_card hηc_card hhor_ηc_μc hhor_ηc_ν_iff
+    dualPart C' X hX
+  set tX := s - X.card
+  have htX : tX ≤ s := Nat.sub_le s X.card
+  have hrmX_card : (removeDiag γd X).card = tX := by have := removeDiag_card hX; omega
+  let ηX : Nat.Partition tX := (removeDiag γd X).toPartition hrmX_card
+  have hηX : YoungDiagram.ofPartition ηX = removeDiag γd X :=
+    YoungDiagram.ofPartition_toPartition hrmX_card
+  have hηX_col : (YoungDiagram.ofPartition ηX).colLen 0 ≤ n + 1 := by
+    rw [hηX]
+    have hle := (isHorizStripOver_removeDiag hX).1
+    have h1 := (le_iff_rowLen_le _ _).1 hle (γd.colLen 0)
+    rw [(YoungAux.rowLen_eq_zero_iff γd _).2 le_rfl] at h1
+    have h2 : (removeDiag γd X).colLen 0 ≤ γd.colLen 0 :=
+      by rw [← YoungAux.rowLen_eq_zero_iff]; omega
+    change γd.colLen 0 < n + 2 at hγcol
+    omega
+  have hηX_hor : IsHorizStripOver (YoungDiagram.ofPartition ηX) γd :=
+    hηX ▸ isHorizStripOver_removeDiag hX
+  -- Pick a nonzero vector `vX` in `centralProj γ * branchLift htX (centralProj ηX)`
+  set E := centralProj (d := n + 2) γ * branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX)
+  have hE_tr_ne : Matrix.trace E ≠ 0 := by
+    rw [trace_centralProj_mul_branchLift htX ηX γ (centralProj (d := n + 1) ηX)
+      (fun σ => by
+        have := congrArg (tensorAction (d := n + 1)) (centralIdempotent_mul_comm ηX
+          (MonoidAlgebra.single σ (1 : ℂ)))
+        simpa [centralProj, map_mul, tensorAction_single] using this)
+      (centralProj_mul_self ηX), ite_eq_left hηX_hor]
+    exact mul_ne_zero (div_ne_zero (spechtChar_one_ne_zero' γ) (spechtChar_one_ne_zero' ηX))
+      (trace_centralProj_ne_zero ηX hηX_col)
+  have hex_F : ∃ F : Fin s → Fin (n + 2), E *ᵥ Pi.single F 1 ≠ 0 := by
+    by_contra hall; push Not at hall
+    apply hE_tr_ne
+    have hE0 : E = 0 := by
+      ext G F
+      have := congrFun (hall F) G
+      simpa [Matrix.mulVec, dotProduct, Pi.single_apply] using this
+    rw [hE0, Matrix.trace_zero]
+  obtain ⟨F0, hF0⟩ := hex_F
+  set vX := E *ᵥ Pi.single F0 1
+  have hE_comm : centralProj (d := n + 2) γ * branchLift (d := n + 1) htX (centralProj (d :=
+    n + 1) ηX) =
+      branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX) * centralProj (d := n + 2) γ :=
+    branchLift_comm_tensorAction htX (centralProj (d := n + 1) ηX) (centralIdempotent γ)
+  have hPηX_idem : branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX) *
+      branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX) =
+      branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX) := by
+    rw [branchLift_mul htX _ _ (fun σ => by
+      have := congrArg (tensorAction (d := n + 1)) (centralIdempotent_mul_comm ηX
+        (MonoidAlgebra.single σ (1 : ℂ)))
+      simpa [centralProj, map_mul, tensorAction_single] using this), centralProj_mul_self ηX]
+  have hvX_γ : centralProj (d := n + 2) γ *ᵥ vX = vX := by
+    simp only [vX, E]; rw [Matrix.mulVec_mulVec, ← Matrix.mul_assoc, centralProj_mul_self γ]
+  have hvX_η : branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX) *ᵥ vX = vX := by
+    simp only [vX, E]; rw [Matrix.mulVec_mulVec, ← Matrix.mul_assoc, ← hE_comm,
+      Matrix.mul_assoc, hPηX_idem]
+  let ηcX : Nat.Partition (s * (n + 1) - tX) := (compDiag (removeDiag γd X) s (n +
+    1)).toPartition (hηc_card X hX)
+  have hηcX : YoungDiagram.ofPartition ηcX = compDiag (removeDiag γd X) s (n + 1) :=
+    YoungDiagram.ofPartition_toPartition (hηc_card X hX)
+  have hdual_ηc : branchLift (d := n + 1) (Nat.sub_le (s * (n + 1)) tX) (centralProj (d := n +
+    1) ηcX) *ᵥ dualTN vX =
+      dualTN vX :=
+    branchLift_mulVec_dualTN htX ηX hηX_col ηcX (by rw [hηcX, hηX]) vX hvX_η
+  have hdual_μc : centralProj (d := n + 2) μc *ᵥ dualTN vX = dualTN vX := by
+    have hsum := congrArg (· *ᵥ dualTN vX) (sum_centralProj (n := s * (n + 1)) (d := n + 2))
+    rw [Matrix.one_mulVec, Matrix.sum_mulVec] at hsum
+    conv_rhs => rw [← hsum]
+    rw [Finset.sum_eq_single μc]
+    · intro μ _ hμne
+      rw [← hvX_γ]
+      exact centralProj_mulVec_dualTN γ μ (fun h => hμne (ofPartition_injective
+        (h.trans hμc.symm))) vX
+    · simp
+  set wy : (Fin q → Fin (n + 2)) → ℂ := Pi.single (fun _ : Fin q => Fin.last (n + 1)) 1
+  have hwy_sym : IsSymT wy := fun τ g => by
+    simp only [wy, Pi.single_apply]
+    have hiff : g ∘ ⇑τ = (fun _ : Fin q => Fin.last (n + 1)) ↔ g =
+      (fun _ : Fin q => Fin.last (n + 1)) := by
+      constructor
+      · intro h; funext j; have := congrFun h (τ⁻¹ j); simpa using this
+      · intro h; rw [h]; rfl
+    simp only [hiff]
+  -- Total sum `∑ ν, eigenW (dualTN vX) wy μc ν = ‖dualTN vX‖²`
+  have htot : ∑ ν : Nat.Partition (s * (n + 1) + q), eigenW (dualTN vX) wy μc ν =
+      star (dualTN vX) ⬝ᵥ dualTN vX :=
+    @dual_eigenWeight_sum s n γ μc X htX hrmX_card F0 hdual_μc
+  -- On the other hand, compute each summand via `eigenW_lastConst_of_branchLift`
+  have hηcX_col : (YoungDiagram.ofPartition ηcX).colLen 0 ≤ n + 1 := by
+    rw [hηcX]; exact compDiag_colLen_le _ s (n + 1)
+  have hsum_eval : ∑ ν : Nat.Partition (s * (n + 1) + q), eigenW (dualTN vX) wy μc ν =
+      (∑ Y ∈ X.powerset.filter (IsLegalRemoval γd), C' X Y) *
+        (star (dualTN vX) ⬝ᵥ dualTN vX) :=
+    @dual_eigenWeight_expansion s n γ μc R hγcol hγrow hμc hγcard hdual_card hηc_card
+      hhor_ηc_μc hhor_ηc_ν_iff X hX htX hrmX_card F0 hηcX hdual_ηc hdual_μc hwy_sym hηcX_col
+  have hnorm_ne : star (dualTN vX) ⬝ᵥ dualTN vX ≠ 0 :=
+    @dualTN_norm_ne_zero_of_column s n γ X htX hrmX_card F0 hF0
+  exact mul_right_cancel₀ hnorm_ne (by rw [one_mul, ← hsum_eval, htot])
+
 /-- **Coherent dual branching eigenvalue equals `cohMatC q q R S`**:
 for a legal removal `R` of `γd` (`γd.colLen 0 < n + 2`, `γd.rowLen 0 ≤ n + 2`),
 `η := removeDiag γd R`, and any `v` fixed by `centralProj γ` and `branchLift ht (centralProj η)`,
@@ -5209,7 +7076,8 @@ private theorem dual_coh_coeff_eq_cohMatC {s n : ℕ} (γ : Nat.Partition s)
   have hγs : ∀ k, γd.rowLen k ≤ s := fun k => hγcard ▸ rowLen_le_card γd k
   have hR_le_s : R.card ≤ s := by
     have := removeDiag_card hR; omega
-  -- Helper: canonical partition for `dualStripDiag γd s q X` and `compDiag (removeDiag γd X) s (n + 1)`
+  -- Helper: canonical partition for `dualStripDiag γd s q X` and `compDiag (removeDiag γd X)
+  -- s (n + 1)`
   have hdual_card : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
       (dualStripDiag γd s q X).card = s * (n + 1) + q := fun X hX => by
     have hhor := dualStripDiag_isHorizStripOver hγcard hγcol hγrow hX
@@ -5233,86 +7101,12 @@ private theorem dual_coh_coeff_eq_cohMatC {s n : ℕ} (γ : Nat.Partition s)
       have := removeDiag_card hX; omega
     rw [compDiag_card_eq _ hrm_col (by omega), hrm_card]
   have hhor_ηc_μc : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
-      IsHorizStripOver (compDiag (removeDiag γd X) s (n + 1)) (compDiag γd s q) := by
-    intro X hX
-    have hhor' := (isHorizStripOver_iff_rowLen (removeDiag γd X) γd).1 (isHorizStripOver_removeDiag hX)
-    rw [isHorizStripOver_iff_rowLen]
-    refine ⟨fun i => ?_, fun i => ?_⟩
-    · rw [compDiag_rowLen, compDiag_rowLen]; simp only [compRows]
-      by_cases hi : i < n + 1
-      · have hiq : i < q := by omega
-        rw [ite_eq_left hi, ite_eq_left hiq]
-        have hstep := hhor'.2 (n - i)
-        have hidx1 : n + 1 - 1 - i = n - i := by omega
-        have hidx2 : q - 1 - i = n - i + 1 := by omega
-        rw [hidx1, hidx2]
-        have := hγs (n - i + 1); omega
-      · rw [ite_eq_right hi]; exact Nat.zero_le _
-    · rw [compDiag_rowLen, compDiag_rowLen]; simp only [compRows]
-      by_cases hi1 : i + 1 < q
-      · have hi : i < n + 1 := by omega
-        rw [ite_eq_left hi1, ite_eq_left hi]
-        have hidx1 : q - 1 - (i + 1) = n - i := by omega
-        have hidx2 : n + 1 - 1 - i = n - i := by omega
-        rw [hidx1, hidx2]
-        have := hhor'.1 (n - i); have := hγs (n - i); omega
-      · rw [ite_eq_right hi1]; exact Nat.zero_le _
+      IsHorizStripOver (compDiag (removeDiag γd X) s (n + 1)) (compDiag γd s q) :=
+    @complement_removal_horizStrip s n γ R hγs
   have hhor_ηc_ν_iff : ∀ (X Y : Finset (ℕ × ℕ)), IsLegalRemoval γd X → IsLegalRemoval γd Y →
-      (IsHorizStripOver (compDiag (removeDiag γd X) s (n + 1)) (dualStripDiag γd s q Y) ↔ Y ⊆ X) := by
-    intro X Y hX hY
-    have hhorX := (isHorizStripOver_iff_rowLen (removeDiag γd X) γd).1 (isHorizStripOver_removeDiag hX)
-    have hhorY := (isHorizStripOver_iff_rowLen (removeDiag γd Y) γd).1 (isHorizStripOver_removeDiag hY)
-    rw [isHorizStripOver_iff_rowLen]
-    constructor
-    · rintro ⟨_, h2⟩
-      have hle_rm : removeDiag γd X ≤ removeDiag γd Y := by
-        rw [le_iff_rowLen_le]
-        intro r
-        by_cases hr : r < n + 1
-        · have hi := h2 (n - r)
-          rw [dualStripDiag_rowLen, compDiag_rowLen] at hi
-          simp only [compRows, show n - r + 1 < q by omega, show n - r < n + 1 by omega,
-            Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte] at hi
-          have h1 : q - 1 - (n - r + 1) = r := by omega
-          have h3 : n + 1 - 1 - (n - r) = r := by omega
-          rw [h1, h3] at hi
-          have := hγs r; have := hhorX.1 r; have := hhorY.1 r; omega
-        · have h0 : (removeDiag γd X).rowLen r = 0 := by
-            have h1 := hhorX.1 r
-            have h2 := (YoungAux.rowLen_eq_zero_iff γd r).2 (by omega)
-            omega
-          omega
-      intro x hxY
-      have hx_sdiff : x ∈ γd.cells \ (removeDiag γd Y).cells := (sdiff_removeDiag_cells hY).symm ▸ hxY
-      have hx_notX : x ∉ (removeDiag γd X).cells := fun h =>
-        (Finset.mem_sdiff.1 hx_sdiff).2 (YoungDiagram.cells_subset_iff.2 hle_rm h)
-      exact sdiff_removeDiag_cells hX ▸ Finset.mem_sdiff.2 ⟨(Finset.mem_sdiff.1 hx_sdiff).1, hx_notX⟩
-    · intro hYX
-      have hle_rm : removeDiag γd X ≤ removeDiag γd Y := by
-        rw [← YoungDiagram.cells_subset_iff, removeDiag_cells hX, removeDiag_cells hY]
-        exact Finset.sdiff_subset_sdiff Subset.rfl hYX
-      have hle_row := (le_iff_rowLen_le _ _).1 hle_rm
-      refine ⟨fun i => ?_, fun i => ?_⟩
-      · rw [compDiag_rowLen, dualStripDiag_rowLen]; simp only [compRows]
-        by_cases hi : i < n + 1
-        · rw [ite_eq_left hi, ite_eq_left (show i < q by omega)]
-          by_cases hi0 : i = 0
-          · subst hi0; simp only [↓reduceIte]; omega
-          · rw [ite_eq_right hi0]
-            have hidx1 : n + 1 - 1 - i = n - i := by omega
-            have hidx2 : q - 1 - i = n - i + 1 := by omega
-            rw [hidx1, hidx2]
-            exact Nat.sub_le_sub_left ((hhorY.1 (n - i + 1)).trans (hhorX.2 (n - i))) s
-        · rw [ite_eq_right hi]; exact Nat.zero_le _
-      · rw [compDiag_rowLen, dualStripDiag_rowLen]; simp only [compRows]
-        by_cases hi1 : i + 1 < q
-        · have hi : i < n + 1 := by omega
-          rw [ite_eq_left hi1, ite_eq_left hi, ite_eq_right (Nat.succ_ne_zero i)]
-          have hidx1 : q - 1 - (i + 1) = n - i := by omega
-          have hidx2 : n + 1 - 1 - i = n - i := by omega
-          rw [hidx1, hidx2]
-          have := hle_row (n - i); have := hγs (n - i); have := hhorY.1 (n - i); omega
-        · rw [ite_eq_right hi1]; exact Nat.zero_le _
+      (IsHorizStripOver (compDiag (removeDiag γd X) s (n + 1)) (dualStripDiag γd s q Y) ↔
+        Y ⊆ X) :=
+    @complement_horizStrip_iff s n γ R hγcol hγs hR_le_s
   -- Define the scalar `C'(X, Y)` coming from `eigenW_lastConst_of_branchLift`
   let dualPart (Y : Finset (ℕ × ℕ)) (hY : IsLegalRemoval γd Y) : Nat.Partition (s * (n + 1) + q) :=
     (dualStripDiag γd s q Y).toPartition (hdual_card Y hY)
@@ -5320,555 +7114,32 @@ private theorem dual_coh_coeff_eq_cohMatC {s n : ℕ} (γ : Nat.Partition s)
     if hX : IsLegalRemoval γd X then
       if hY : IsLegalRemoval γd Y then
         if Y ⊆ X then
-          (spechtChar (dualPart Y hY) 1 / (((s * (n + 1) + q).choose q : ℕ) : ℂ) / spechtChar μc 1) *
+          (spechtChar (dualPart Y hY) 1 / (((s * (n + 1) +
+            q).choose q : ℕ) : ℂ) / spechtChar μc 1) *
             ((sliceWeight ((dualStripDiag γd s q Y).cells \ (compDiag γd s q).cells)
-              ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n + 1)).cells) : ℚ) : ℂ)
+              ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n +
+                1)).cells) : ℚ) : ℂ)
         else 0
       else 0
     else 0
   -- Key Lemma A: for any legal `Y ⊆ X`, `C' X Y * cohMatC q q Y Y = C' Y Y * cohMatC q q X Y`
   have hratio : ∀ (X Y : Finset (ℕ × ℕ)) (hX : IsLegalRemoval γd X) (hY : IsLegalRemoval γd Y),
-      Y ⊆ X → C' X Y * ((cohMatC q q Y Y : ℚ) : ℂ) = C' Y Y * ((cohMatC q q X Y : ℚ) : ℂ) := by
-    intro X Y hX hY hYX
-    simp only [C', hX, hY, hYX, Subset.refl, ↓reduceDIte, ↓reduceIte]
-    set A := (dualStripDiag γd s q Y).cells \ (compDiag γd s q).cells
-    set Bx := (compDiag γd s q).cells \ (compDiag (removeDiag γd X) s (n + 1)).cells
-    set By := (compDiag γd s q).cells \ (compDiag (removeDiag γd Y) s (n + 1)).cells
-    have hηX_le_ηY : compDiag (removeDiag γd Y) s (n + 1) ≤ compDiag (removeDiag γd X) s (n + 1) := by
-      rw [le_iff_rowLen_le]; intro i
-      rw [compDiag_rowLen, compDiag_rowLen]; simp only [compRows]
-      by_cases hi : i < n + 1
-      · rw [ite_eq_left hi, ite_eq_left hi]
-        have hrm : removeDiag γd X ≤ removeDiag γd Y := by
-          rw [← YoungDiagram.cells_subset_iff, removeDiag_cells hX, removeDiag_cells hY]
-          exact Finset.sdiff_subset_sdiff Subset.rfl hYX
-        have := (le_iff_rowLen_le _ _).1 hrm (n + 1 - 1 - i)
-        omega
-      · rw [ite_eq_right hi, ite_eq_right hi]
-    have hηX_le_μ : compDiag (removeDiag γd X) s (n + 1) ≤ compDiag γd s q := (hhor_ηc_μc X hX).1
-    have hηY_le_μ : compDiag (removeDiag γd Y) s (n + 1) ≤ compDiag γd s q := (hhor_ηc_μc Y hY).1
-    have hμ_le_ν : compDiag γd s q ≤ dualStripDiag γd s q Y := (dualStripDiag_isHorizStripOver hγcard hγcol hγrow hY).1
-    have hsdiff_eq : ∀ (ηc_d : YoungDiagram), ηc_d ≤ compDiag γd s q →
-        (((dualStripDiag γd s q Y).cells \ ηc_d.cells) \ A = (compDiag γd s q).cells \ ηc_d.cells) := by
-      intro ηc_d hle
-      ext c; simp only [A, Finset.mem_sdiff]
-      constructor
-      · rintro ⟨⟨hcν, hcη⟩, hnot⟩
-        refine ⟨?_, hcη⟩
-        by_contra hcμ; exact hnot ⟨hcν, hcμ⟩
-      · rintro ⟨hcμ, hcη⟩
-        exact ⟨⟨YoungDiagram.cells_subset_iff.2 hμ_le_ν hcμ, hcη⟩, fun h => h.2 hcμ⟩
-    have hBy_split : By = Bx ∪ ((compDiag (removeDiag γd X) s (n + 1)).cells \
-        (compDiag (removeDiag γd Y) s (n + 1)).cells) := by
-      ext c; simp only [By, Bx, Finset.mem_union, Finset.mem_sdiff]
-      constructor
-      · rintro ⟨hcμ, hcY⟩
-        by_cases hcX : c ∈ (compDiag (removeDiag γd X) s (n + 1)).cells
-        · exact Or.inr ⟨hcX, hcY⟩
-        · exact Or.inl ⟨hcμ, hcX⟩
-      · rintro (⟨hcμ, hcX⟩ | ⟨hcX, hcY⟩)
-        · exact ⟨hcμ, fun h => hcX (YoungDiagram.cells_subset_iff.2 hηX_le_ηY h)⟩
-        · exact ⟨YoungDiagram.cells_subset_iff.2 hηX_le_μ hcX, hcY⟩
-    have hBy_disj : Disjoint Bx ((compDiag (removeDiag γd X) s (n + 1)).cells \
-        (compDiag (removeDiag γd Y) s (n + 1)).cells) := by
-      rw [Finset.disjoint_left]; intro c h1 h2
-      exact (Finset.mem_sdiff.1 h1).2 (Finset.mem_sdiff.1 h2).1
-    -- Identify `η_X^c \ η_Y^c = (X \ Y).image φ` where `φ x = (q - 2 - x.1, s - 1 - x.2)`
-    let φ : ℕ × ℕ → ℕ × ℕ := fun x => (q - 2 - x.1, s - 1 - x.2)
-    have hX_bd : ∀ x ∈ X, x.1 < q - 1 ∧ x.2 < s := fun x hx => by
-      have hxγ : x ∈ γd.cells := (Finset.mem_sdiff.1 ((sdiff_removeDiag_cells hX).symm ▸ hx)).1
-      have h1 : x.1 < γd.colLen 0 := lt_of_lt_of_le ((YoungDiagram.mem_iff_lt_colLen).1
-        ((YoungDiagram.mem_cells _).1 hxγ)) (γd.colLen_anti 0 x.2 (Nat.zero_le _))
-      have h2 : x.2 < γd.rowLen 0 := lt_of_lt_of_le ((YoungDiagram.mem_iff_lt_rowLen).1
-        ((YoungDiagram.mem_cells _).1 hxγ)) (γd.rowLen_anti 0 x.1 (Nat.zero_le _))
-      have h3 : γd.rowLen 0 ≤ s := hγcard ▸ rowLen_le_card γd 0
-      omega
-    have hdiff_img : (compDiag (removeDiag γd X) s (n + 1)).cells \
-        (compDiag (removeDiag γd Y) s (n + 1)).cells = (X \ Y).image φ := by
-      have hXY_mem : ∀ x, x ∈ X \ Y ↔
-          x.2 < (removeDiag γd Y).rowLen x.1 ∧ (removeDiag γd X).rowLen x.1 ≤ x.2 := fun x => by
-        have hsd : (removeDiag γd Y).cells \ (removeDiag γd X).cells = X \ Y := by
-          rw [removeDiag_cells hY, removeDiag_cells hX]
-          ext c; simp only [Finset.mem_sdiff]
-          constructor
-          · rintro ⟨⟨hcγ, hcY⟩, hnot⟩
-            refine ⟨?_, hcY⟩
-            by_contra hcX; exact hnot ⟨hcγ, hcX⟩
-          · rintro ⟨hcX, hcY⟩
-            have hcγ : c ∈ γd.cells := (Finset.mem_sdiff.1 ((sdiff_removeDiag_cells hX).symm ▸ hcX)).1
-            exact ⟨⟨hcγ, hcY⟩, fun h => h.2 hcX⟩
-        rw [← hsd, Finset.mem_sdiff, YoungDiagram.mem_cells, YoungDiagram.mem_cells,
-          YoungDiagram.mem_iff_lt_rowLen, YoungDiagram.mem_iff_lt_rowLen, not_lt]
-      ext ⟨i, j⟩
-      simp only [Finset.mem_sdiff, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen,
-        compDiag_rowLen, compRows, Finset.mem_image, Prod.mk.injEq, φ]
-      constructor
-      · rintro ⟨h1, h2⟩
-        have hi : i < n + 1 := by by_contra hc; simp [hc] at h1
-        rw [ite_eq_left hi] at h1 h2
-        have hrmY := ((isHorizStripOver_iff_rowLen _ _).1 (isHorizStripOver_removeDiag hY)).1 (n - i)
-        have hrmX := ((isHorizStripOver_iff_rowLen _ _).1 (isHorizStripOver_removeDiag hX)).1 (n - i)
-        have hgs := hγs (n - i)
-        have hidx : n + 1 - 1 - i = n - i := by omega
-        rw [hidx] at h1 h2
-        have hq_def : q = n + 2 := rfl
-        have hmem_pair : (n - i, s - 1 - j) ∈ X \ Y := (hXY_mem (n - i, s - 1 - j)).2
-          (show s - 1 - j < (removeDiag γd Y).rowLen (n - i) ∧ (removeDiag γd X).rowLen (n - i) ≤ s - 1 - j by
-            exact ⟨by omega, by omega⟩)
-        exact ⟨(n - i, s - 1 - j), Finset.mem_sdiff.1 hmem_pair, by omega, by omega⟩
-      · rintro ⟨x, hx, rfl, rfl⟩
-        have hxX := hx.1
-        have hbd := hX_bd x hxX
-        obtain ⟨hx1, hx2⟩ := (hXY_mem x).1 (Finset.mem_sdiff.2 hx)
-        have hrmY := ((isHorizStripOver_iff_rowLen _ _).1 (isHorizStripOver_removeDiag hY)).1 x.1
-        have hrmX := ((isHorizStripOver_iff_rowLen _ _).1 (isHorizStripOver_removeDiag hX)).1 x.1
-        have hgs := hγs x.1
-        have hq_def : q = n + 2 := rfl
-        have hi : q - 2 - x.1 < n + 1 := by omega
-        have hidx : n + 1 - 1 - (q - 2 - x.1) = x.1 := by omega
-        simp only [ite_eq_left hi, hidx]
-        exact ⟨by omega, by omega⟩
-    -- Compute the ratio `sliceWeight A (ν_Y \ η_Y^c) / sliceWeight A (ν_Y \ η_X^c)` in `ℚ`!
-    have hsw_ratio_Q : sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd Y) s (n + 1)).cells) =
-        sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n + 1)).cells) *
-          (∏ x ∈ X \ Y, ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ) /
-            (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ))) *
-          (sliceWeight Y X)⁻¹ := by
-      -- First split `∏_{a ∈ A} ∏_{b ∈ By} = (∏_{a ∈ A} ∏_{b ∈ Bx}) * (∏_{x ∈ X \ Y} ∏_{a ∈ A} (1 + 1/(c(a) - c(φ x))))`
-      have hsplit : sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd Y) s (n + 1)).cells) =
-          sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n + 1)).cells) *
-            ∏ x ∈ X \ Y, ∏ a ∈ A, (1 + 1 / ((boxContent a : ℚ) - (boxContent (φ x) : ℚ))) := by
-        unfold sliceWeight
-        rw [hsdiff_eq _ hηY_le_μ, hsdiff_eq _ hηX_le_μ,
-          show (compDiag γd s q).cells \ (compDiag (removeDiag γd Y) s (n + 1)).cells = By from rfl, hBy_split]
-        simp_rw [Finset.prod_union hBy_disj]
-        rw [Finset.prod_mul_distrib, hdiff_img]
-        congr 1
-        rw [Finset.prod_comm]
-        refine Finset.prod_image fun x hx y hy h => ?_
-        have hbx := hX_bd x (Finset.mem_sdiff.1 hx).1
-        have hby := hX_bd y (Finset.mem_sdiff.1 hy).1
-        have h1 := (Prod.mk.inj h).1; have h2 := (Prod.mk.inj h).2
-        exact Prod.ext (by omega) (by omega)
-      rw [hsplit]
-      -- Now evaluate `∏ a ∈ A, (1 + 1 / (c(a) - c(φ x)))` for each `x ∈ X \ Y`!
-      have hA_split := dualStripDiag_sdiff hγcard hγcol hγrow hY
-      have hA_disj : Disjoint ((range (q - Y.card)).image (fun k => ((0 : ℕ), s + k)))
-          (Y.image (fun y => (q - 1 - y.1, s - 1 - y.2))) := by
-        rw [Finset.disjoint_left]; intro c h1 h2
-        obtain ⟨k, _, rfl⟩ := Finset.mem_image.1 h1
-        obtain ⟨y, hy, heq⟩ := Finset.mem_image.1 h2
-        have hby := hX_bd y (hYX hy)
-        have := (Prod.mk.inj heq).1; omega
-      have hY_sq : Y.card ≤ q := (card_le_rowLen_of_isLegalRemoval hY).trans hγrow
-      have hper_x : ∀ x ∈ X \ Y,
-          ∏ a ∈ A, (1 + 1 / ((boxContent a : ℚ) - (boxContent (φ x) : ℚ))) =
-            ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ) /
-              (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ)) *
-            (∏ y ∈ Y, (1 + 1 / ((boxContent y : ℚ) - (boxContent x : ℚ))))⁻¹ := by
-        intro x hx
-        have hbx := hX_bd x (Finset.mem_sdiff.1 hx).1
-        have hφc : (boxContent (φ x) : ℚ) = (s : ℚ) - (q : ℚ) + 1 - (boxContent x : ℚ) := by
-          have hz : boxContent (φ x) = (s : ℤ) - (q : ℤ) + 1 - boxContent x := by
-            simp only [φ, boxContent]; omega
-          exact_mod_cast hz
-        have hAeq : A = (range (q - Y.card)).image (fun k => ((0 : ℕ), s + k)) ∪
-            Y.image (fun y => (q - 1 - y.1, s - 1 - y.2)) := hA_split
-        rw [hAeq, Finset.prod_union hA_disj]
-        congr 1
-        · -- Top row telescopes!
-          rw [Finset.prod_image (fun _ _ _ _ h => by have := (Prod.mk.inj h).2; omega)]
-          have htop_eq : ∏ j ∈ range (q - Y.card),
-                (1 + 1 / ((boxContent (0, s + j) : ℚ) - (boxContent (φ x) : ℚ))) =
-              ∏ j ∈ range (q - Y.card), (1 + 1 / ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) + j)) := by
-            refine Finset.prod_congr rfl fun j _ => ?_
-            rw [hφc]; simp only [boxContent]; push_cast; ring_nf
-          rw [htop_eq, prod_range_one_add_inv _ (q - Y.card) (fun j _ => by
-            have : (0 : ℤ) < (q : ℤ) - 1 + boxContent x := by simp [boxContent]; omega
-            have : (0 : ℚ) < (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) + j := by
-              have h1 : (0 : ℚ) < (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) := by exact_mod_cast this
-              positivity
-            exact this.ne')]
-          congr 1
-          have hz : ((q : ℤ) - 1 + boxContent x) + ((q - Y.card : ℕ) : ℤ) =
-              (2 * (q : ℤ) - 1 - (Y.card : ℤ) + boxContent x) := by omega
-          exact_mod_cast hz
-        · -- Lower strip flips sign to `(1 + 1 / (c(y) - c(x)))⁻¹`!
-          rw [Finset.prod_image (fun y₁ hy₁ y₂ hy₂ h => by
-            have h1 := hX_bd y₁ (hYX hy₁); have h2 := hX_bd y₂ (hYX hy₂)
-            have ha := (Prod.mk.inj h).1; have hb := (Prod.mk.inj h).2
-            exact Prod.ext (by omega) (by omega)), ← Finset.prod_inv_distrib]
-          refine Finset.prod_congr rfl fun y hy => ?_
-          have hby := hX_bd y (hYX hy)
-          have hψc : (boxContent (q - 1 - y.1, s - 1 - y.2) : ℚ) = (s : ℚ) - (q : ℚ) - (boxContent y : ℚ) := by
-            have hz : boxContent (q - 1 - y.1, s - 1 - y.2) = (s : ℤ) - (q : ℤ) - boxContent y := by
-              simp only [boxContent]; omega
-            exact_mod_cast hz
-          rw [hψc, hφc]
-          -- Show `c(y) - c(x) ≠ 0` and `c(y) - c(x) ≠ -1` (since `Y ⊆ X` are both legal removals!)
-          have hxy_ne : y ≠ x := fun h => (Finset.mem_sdiff.1 hx).2 (h ▸ hy)
-          have hc_ne : boxContent y ≠ boxContent x := fun h =>
-            hxy_ne (boxContent_injOn_fullStrip γd (subset_fullStrip_of_isLegalRemoval hX (hYX hy))
-              (subset_fullStrip_of_isLegalRemoval hX (Finset.mem_sdiff.1 hx).1) h)
-          have hc_ne_m1 : boxContent y - boxContent x ≠ -1 := by
-            intro h
-            have hyF := subset_fullStrip_of_isLegalRemoval hX (hYX hy)
-            have hxF := subset_fullStrip_of_isLegalRemoval hX (Finset.mem_sdiff.1 hx).1
-            simp only [fullStrip, Finset.mem_image, Finset.mem_range] at hyF hxF
-            obtain ⟨cy, hcy, rfl⟩ := hyF; obtain ⟨cx, hcx, rfl⟩ := hxF
-            have hpy : 0 < γd.colLen cy := (YoungDiagram.mem_iff_lt_colLen).1 ((YoungDiagram.mem_iff_lt_rowLen).2 hcy)
-            have hpx : 0 < γd.colLen cx := (YoungDiagram.mem_iff_lt_colLen).1 ((YoungDiagram.mem_iff_lt_rowLen).2 hcx)
-            simp only [boxContent] at h
-            have hlt : cy < cx := by
-              by_contra hc; push Not at hc
-              have := γd.colLen_anti cx cy hc; omega
-            have hanti := γd.colLen_anti cy cx hlt.le
-            have hcx_eq : cx = cy + 1 := by omega
-            have hcol_eq : γd.colLen cx = γd.colLen cy := by omega
-            -- Now `(γd.colLen cy - 1, cy) ∈ Y` and `(γd.colLen cy - 1, cy + 1) ∈ γd \ Y`, contradicting `removeDiag γd Y` lower set!
-            have hx_in_rmY : (γd.colLen cx - 1, cx) ∈ (removeDiag γd Y).cells := by
-              rw [removeDiag_cells hY]
-              exact Finset.mem_sdiff.2 ⟨(Finset.mem_sdiff.1 ((sdiff_removeDiag_cells hX).symm ▸ (Finset.mem_sdiff.1 hx).1)).1,
-                (Finset.mem_sdiff.1 hx).2⟩
-            have hy_in_rmY : (γd.colLen cy - 1, cy) ∈ (removeDiag γd Y).cells :=
-              (YoungDiagram.mem_cells _).2 ((removeDiag γd Y).isLowerSet
-                (show (γd.colLen cy - 1, cy) ≤ (γd.colLen cx - 1, cx) from ⟨by omega, by omega⟩)
-                ((YoungDiagram.mem_cells _).1 hx_in_rmY))
-            exact (Finset.mem_sdiff.1 (removeDiag_cells hY ▸ hy_in_rmY)).2 hy
-          have hd1 : (boxContent y : ℚ) - (boxContent x : ℚ) ≠ 0 := by
-            have : (boxContent y : ℤ) - boxContent x ≠ 0 := sub_ne_zero.2 hc_ne
-            exact_mod_cast this
-          have hd2 : (boxContent x : ℚ) - (boxContent y : ℚ) - 1 ≠ 0 := by
-            have : (boxContent x : ℤ) - boxContent y - 1 ≠ 0 := by omega
-            exact_mod_cast this
-          have hsub_eq : (s : ℚ) - (q : ℚ) - (boxContent y : ℚ) - ((s : ℚ) - (q : ℚ) + 1 - (boxContent x : ℚ)) =
-              (boxContent x : ℚ) - (boxContent y : ℚ) - 1 := by ring
-          rw [hsub_eq]
-          have hd3 : (boxContent y : ℚ) - (boxContent x : ℚ) + 1 ≠ 0 := by
-            intro h; apply hd2; linarith
-          field_simp [hd1, hd2, hd3]; ring
-      have hsw_inv : ∏ x ∈ X \ Y, (∏ y ∈ Y, (1 + 1 / ((boxContent y : ℚ) - (boxContent x : ℚ))))⁻¹ =
-          (sliceWeight Y X)⁻¹ := by
-        rw [Finset.prod_inv_distrib, Finset.prod_comm]; rfl
-      rw [Finset.prod_congr rfl hper_x, Finset.prod_mul_distrib, hsw_inv]; ring
-    -- Convert `hsw_ratio_Q` into the desired product identity in `ℂ`!
-    have hsw_pos : sliceWeight Y X ≠ 0 := by
-      have hpos := sliceWeight_pos_of_isHorizStripOver
-        (show removeDiag γd X ≤ removeDiag γd Y by
-          rw [← YoungDiagram.cells_subset_iff, removeDiag_cells hX, removeDiag_cells hY]
-          exact Finset.sdiff_subset_sdiff Subset.rfl hYX)
-        (isHorizStripOver_removeDiag hY).1 (isHorizStripOver_removeDiag hX)
-      have h1 : γd.cells \ (removeDiag γd Y).cells = Y := sdiff_removeDiag_cells hY
-      have h2 : γd.cells \ (removeDiag γd X).cells = X := sdiff_removeDiag_cells hX
-      rw [h1, h2] at hpos; exact hpos.ne'
-    have hcoh_rel : cohMatC q q X Y = cohMatC q q Y Y * sliceWeight Y X *
-        ∏ x ∈ X \ Y, ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) /
-          (((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ)) := by
-      simp only [cohMatC, hYX, Subset.refl, ↓reduceIte, Finset.sdiff_self, Finset.prod_empty, mul_one]
-      have hswY : sliceWeight Y Y = 1 := by simp [sliceWeight]
-      rw [hswY, one_mul]
-      have h2q : (q + q : ℤ) = (2 * q : ℤ) := by omega
-      simp_rw [h2q]; ring
-    have hprod_cancel : (∏ x ∈ X \ Y, ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ) /
-            (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ))) *
-          (∏ x ∈ X \ Y, ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) /
-            (((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ))) = 1 := by
-      rw [← Finset.prod_mul_distrib]
-      refine Finset.prod_eq_one fun x hx => ?_
-      have hbx := hX_bd x (Finset.mem_sdiff.1 hx).1
-      have hY_sq : Y.card ≤ q := (card_le_rowLen_of_isLegalRemoval hY).trans hγrow
-      have h1 : ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ)) ≠ 0 := by
-        have : (0 : ℤ) < (q : ℤ) - 1 + boxContent x := by simp [boxContent]; omega
-        exact_mod_cast this.ne'
-      have h2 : ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ)) ≠ 0 := by
-        have : (0 : ℤ) < (2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x := by simp [boxContent]; omega
-        exact_mod_cast this.ne'
-      field_simp
-    have hQ : sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n + 1)).cells) *
-          cohMatC q q Y Y =
-        sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd Y) s (n + 1)).cells) *
-          cohMatC q q X Y := by
-      rw [hsw_ratio_Q, hcoh_rel]
-      have h3 : (sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n + 1)).cells) *
-            (∏ x ∈ X \ Y, ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ) /
-              (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ))) * (sliceWeight Y X)⁻¹) *
-            (cohMatC q q Y Y * sliceWeight Y X *
-              ∏ x ∈ X \ Y, ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) /
-                (((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ))) =
-          sliceWeight A ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n + 1)).cells) *
-            cohMatC q q Y Y *
-            ((sliceWeight Y X)⁻¹ * sliceWeight Y X) *
-            ((∏ x ∈ X \ Y, ((((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ) /
-                (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ))) *
-              (∏ x ∈ X \ Y, ((((q : ℤ) - 1 + boxContent x : ℤ) : ℚ) /
-                (((2 * q : ℤ) - 1 - (Y.card : ℤ) + boxContent x : ℤ) : ℚ)))) := by ring
-      rw [h3, inv_mul_cancel₀ hsw_pos, mul_one, hprod_cancel, mul_one]
-    have hC := congrArg (fun r : ℚ => (r : ℂ)) hQ
-    simp only [Rat.cast_mul] at hC
-    linear_combination (spechtChar (dualPart Y hY) 1 / (((s * (n + 1) + q).choose q : ℕ) : ℂ) / spechtChar μc 1) * hC
+      Y ⊆ X → C' X Y * ((cohMatC q q Y Y : ℚ) : ℂ) = C' Y Y * ((cohMatC q q X Y : ℚ) : ℂ) :=
+    @dual_coherent_row_ratio s n γ μc R hγcol hγrow hγcard hγs hdual_card hhor_ηc_μc
   -- Key Lemma B: row sum of `C' X Y` over legal `Y ⊆ X` equals `1`!
   have hsum_C' : ∀ (X : Finset (ℕ × ℕ)) (hX : IsLegalRemoval γd X),
-      ∑ Y ∈ X.powerset.filter (IsLegalRemoval γd), C' X Y = 1 := by
-    intro X hX
-    set tX := s - X.card
-    have htX : tX ≤ s := Nat.sub_le s X.card
-    have hrmX_card : (removeDiag γd X).card = tX := by have := removeDiag_card hX; omega
-    let ηX : Nat.Partition tX := (removeDiag γd X).toPartition hrmX_card
-    have hηX : YoungDiagram.ofPartition ηX = removeDiag γd X := YoungDiagram.ofPartition_toPartition hrmX_card
-    have hηX_col : (YoungDiagram.ofPartition ηX).colLen 0 ≤ n + 1 := by
-      rw [hηX]
-      have hle := (isHorizStripOver_removeDiag hX).1
-      have h1 := (le_iff_rowLen_le _ _).1 hle (γd.colLen 0)
-      rw [(YoungAux.rowLen_eq_zero_iff γd _).2 le_rfl] at h1
-      have h2 : (removeDiag γd X).colLen 0 ≤ γd.colLen 0 := by rw [← YoungAux.rowLen_eq_zero_iff]; omega
-      omega
-    have hηX_hor : IsHorizStripOver (YoungDiagram.ofPartition ηX) γd := hηX ▸ isHorizStripOver_removeDiag hX
-    -- Pick a nonzero vector `vX` in `centralProj γ * branchLift htX (centralProj ηX)`
-    set E := centralProj (d := n + 2) γ * branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX)
-    have hE_tr_ne : Matrix.trace E ≠ 0 := by
-      rw [trace_centralProj_mul_branchLift htX ηX γ (centralProj (d := n + 1) ηX)
-        (fun σ => by
-          have := congrArg (tensorAction (d := n + 1)) (centralIdempotent_mul_comm ηX (MonoidAlgebra.single σ (1 : ℂ)))
-          simpa [centralProj, map_mul, tensorAction_single] using this)
-        (centralProj_mul_self ηX), ite_eq_left hηX_hor]
-      exact mul_ne_zero (div_ne_zero (spechtChar_one_ne_zero' γ) (spechtChar_one_ne_zero' ηX))
-        (trace_centralProj_ne_zero ηX hηX_col)
-    have hex_F : ∃ F : Fin s → Fin (n + 2), E *ᵥ Pi.single F 1 ≠ 0 := by
-      by_contra hall; push Not at hall
-      apply hE_tr_ne
-      have hE0 : E = 0 := by
-        ext G F
-        have := congrFun (hall F) G
-        simpa [Matrix.mulVec, dotProduct, Pi.single_apply] using this
-      rw [hE0, Matrix.trace_zero]
-    obtain ⟨F0, hF0⟩ := hex_F
-    set vX := E *ᵥ Pi.single F0 1
-    have hE_comm : centralProj (d := n + 2) γ * branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX) =
-        branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX) * centralProj (d := n + 2) γ :=
-      branchLift_comm_tensorAction htX (centralProj (d := n + 1) ηX) (centralIdempotent γ)
-    have hPηX_idem : branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX) *
-        branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX) =
-        branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX) := by
-      rw [branchLift_mul htX _ _ (fun σ => by
-        have := congrArg (tensorAction (d := n + 1)) (centralIdempotent_mul_comm ηX (MonoidAlgebra.single σ (1 : ℂ)))
-        simpa [centralProj, map_mul, tensorAction_single] using this), centralProj_mul_self ηX]
-    have hvX_γ : centralProj (d := n + 2) γ *ᵥ vX = vX := by
-      simp only [vX, E]; rw [Matrix.mulVec_mulVec, ← Matrix.mul_assoc, centralProj_mul_self γ]
-    have hvX_η : branchLift (d := n + 1) htX (centralProj (d := n + 1) ηX) *ᵥ vX = vX := by
-      simp only [vX, E]; rw [Matrix.mulVec_mulVec, ← Matrix.mul_assoc, ← hE_comm, Matrix.mul_assoc, hPηX_idem]
-    let ηcX : Nat.Partition (s * (n + 1) - tX) := (compDiag (removeDiag γd X) s (n + 1)).toPartition (hηc_card X hX)
-    have hηcX : YoungDiagram.ofPartition ηcX = compDiag (removeDiag γd X) s (n + 1) :=
-      YoungDiagram.ofPartition_toPartition (hηc_card X hX)
-    have hdual_ηc : branchLift (d := n + 1) (Nat.sub_le (s * (n + 1)) tX) (centralProj (d := n + 1) ηcX) *ᵥ dualTN vX =
-        dualTN vX :=
-      branchLift_mulVec_dualTN htX ηX hηX_col ηcX (by rw [hηcX, hηX]) vX hvX_η
-    have hdual_μc : centralProj (d := n + 2) μc *ᵥ dualTN vX = dualTN vX := by
-      have hsum := congrArg (· *ᵥ dualTN vX) (sum_centralProj (n := s * (n + 1)) (d := n + 2))
-      rw [Matrix.one_mulVec, Matrix.sum_mulVec] at hsum
-      conv_rhs => rw [← hsum]
-      rw [Finset.sum_eq_single μc]
-      · intro μ _ hμne
-        rw [← hvX_γ]
-        exact centralProj_mulVec_dualTN γ μ (fun h => hμne (ofPartition_injective (h.trans hμc.symm))) vX
-      · simp
-    set wy : (Fin q → Fin (n + 2)) → ℂ := Pi.single (fun _ : Fin q => Fin.last (n + 1)) 1
-    have hwy_sym : IsSymT wy := fun τ g => by
-      simp only [wy, Pi.single_apply]
-      have hiff : g ∘ ⇑τ = (fun _ : Fin q => Fin.last (n + 1)) ↔ g = (fun _ : Fin q => Fin.last (n + 1)) := by
-        constructor
-        · intro h; funext j; have := congrFun h (τ⁻¹ j); simpa using this
-        · intro h; rw [h]; rfl
-      simp only [hiff]
-    -- Total sum `∑ ν, eigenW (dualTN vX) wy μc ν = ‖dualTN vX‖²`
-    have htot : ∑ ν : Nat.Partition (s * (n + 1) + q), eigenW (dualTN vX) wy μc ν =
-        star (dualTN vX) ⬝ᵥ dualTN vX := by
-      simp only [eigenW, ← dotProduct_sum, ← Matrix.sum_mulVec, ← map_sum, ← Finset.mul_sum,
-        sum_centralIdempotent, mul_one, tensorAction_blockLeftAlg_mulVec_prodT]
-      change star (prodT (dualTN vX) wy) ⬝ᵥ prodT (centralProj (d := n + 2) μc *ᵥ dualTN vX) wy = _
-      rw [hdual_μc]
-      simp only [dotProduct, Pi.star_apply, prodT, star_mul']
-      rw [sum_fin_addCases]
-      have hwy_norm : ∑ g : Fin q → Fin (n + 2), star (wy g) * wy g = 1 := by
-        rw [Finset.sum_eq_single (fun _ : Fin q => Fin.last (n + 1))]
-        · simp [wy]
-        · intro g _ hne; simp [wy, hne]
-        · simp
-      have hfac : ∀ F : Fin (s * (n + 1)) → Fin (n + 2),
-          ∑ g : Fin q → Fin (n + 2),
-            star (dualTN vX (Fin.addCases F g ∘ Fin.castAdd q)) *
-              star (wy (Fin.addCases F g ∘ Fin.natAdd (s * (n + 1)))) *
-              (dualTN vX (Fin.addCases F g ∘ Fin.castAdd q) *
-                wy (Fin.addCases F g ∘ Fin.natAdd (s * (n + 1)))) =
-          star (dualTN vX F) * dualTN vX F * ∑ g : Fin q → Fin (n + 2), star (wy g) * wy g := fun F => by
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl fun g _ => ?_
-        have h1 : Fin.addCases F g ∘ Fin.castAdd q = F := funext fun i => by simp
-        have h2 : Fin.addCases F g ∘ Fin.natAdd (s * (n + 1)) = g := funext fun j => by simp
-        rw [h1, h2]; ring
-      simp_rw [hfac, hwy_norm, mul_one]
-    -- On the other hand, compute each summand via `eigenW_lastConst_of_branchLift`
-    have hηcX_col : (YoungDiagram.ofPartition ηcX).colLen 0 ≤ n + 1 := by
-      rw [hηcX]; exact compDiag_colLen_le _ s (n + 1)
-    have hsum_eval : ∑ ν : Nat.Partition (s * (n + 1) + q), eigenW (dualTN vX) wy μc ν =
-        (∑ Y ∈ X.powerset.filter (IsLegalRemoval γd), C' X Y) * (star (dualTN vX) ⬝ᵥ dualTN vX) := by
-      rw [Finset.sum_mul]
-      symm
-      refine Finset.sum_bij_ne_zero (fun Y hY _ => dualPart Y (Finset.mem_filter.1 hY).2) ?_ ?_ ?_ ?_
-      · intro _ _ _; exact Finset.mem_univ _
-      · intro Y₁ hY₁ _ Y₂ hY₂ _ heq
-        have h1 := (Finset.mem_filter.1 hY₁).2
-        have h2 := (Finset.mem_filter.1 hY₂).2
-        have hyd : dualStripDiag γd s q Y₁ = dualStripDiag γd s q Y₂ := by
-          have := congrArg YoungDiagram.ofPartition heq
-          simpa [dualPart] using this
-        have := congrArg (stripOfDualDiag γd s q) hyd
-        rwa [stripOfDualDiag_dualStripDiag hγcard hγcol hγrow h1,
-          stripOfDualDiag_dualStripDiag hγcard hγcol hγrow h2] at this
-      · intro ν _ hν_ne
-        have hhor_μν : IsHorizStripOver (YoungDiagram.ofPartition μc) (YoungDiagram.ofPartition ν) := by
-          by_contra hc; exact hν_ne (eigenW_eq_zero_of_not_horiz _ wy hwy_sym hc)
-        have hνcol : (YoungDiagram.ofPartition ν).colLen 0 ≤ q := by
-          by_contra hc; exact hν_ne (eigenW_eq_zero_of_lt_colLen _ wy (not_le.1 hc))
-        have hcard_sd : ((YoungDiagram.ofPartition ν).cells \ (compDiag γd s q).cells).card = q := by
-          rw [← hμc, Finset.card_sdiff_of_subset (YoungDiagram.cells_subset_iff.2 hhor_μν.1)]
-          have h1 := YoungDiagram.card_ofPartition ν
-          have h2 := YoungDiagram.card_ofPartition μc
-          simp only [YoungDiagram.card] at h1 h2; omega
-        set Y := stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)
-        have hY_leg : IsLegalRemoval γd Y :=
-          stripOfDualDiag_isLegalRemoval hγcard hγcol hγrow (hμc ▸ hhor_μν) hνcol
-        have hν_eq : YoungDiagram.ofPartition ν = dualStripDiag γd s q Y :=
-          (dualStripDiag_stripOfDualDiag hγcard hγcol hγrow (hμc ▸ hhor_μν) hcard_sd hνcol).symm
-        have heig := eigenW_lastConst_of_branchLift (Nat.sub_le (s * (n + 1)) tX) ηcX hηcX_col μc
-          (by rw [hηcX, hμc]; exact hhor_ηc_μc X hX) ν (dualTN vX) hdual_μc hdual_ηc
-        have hhor_ηcν : IsHorizStripOver (YoungDiagram.ofPartition ηcX) (YoungDiagram.ofPartition ν) := by
-          by_contra hc
-          rw [ite_eq_right (fun h => hc h.1), zero_mul] at heig
-          exact hν_ne heig
-        have hYX : Y ⊆ X := (hhor_ηc_ν_iff X Y hX hY_leg).1 (by rwa [← hηcX, ← hν_eq])
-        refine ⟨Y, Finset.mem_filter.2 ⟨Finset.mem_powerset.2 hYX, hY_leg⟩, ?_, ?_⟩
-        · intro h0; apply hν_ne
-          rw [heig]
-          have hνp : ν = dualPart Y hY_leg := ofPartition_injective (by rw [hν_eq]; simp [dualPart])
-          have hc' : C' X Y = (spechtChar (dualPart Y hY_leg) 1 / (((s * (n + 1) + q).choose q : ℕ) : ℂ) / spechtChar μc 1) *
-              ((sliceWeight ((dualStripDiag γd s q Y).cells \ (compDiag γd s q).cells)
-                ((dualStripDiag γd s q Y).cells \ (compDiag (removeDiag γd X) s (n + 1)).cells) : ℚ) : ℂ) := by
-            simp [C', hX, hY_leg, hYX]
-          rw [ite_eq_left ⟨hhor_ηcν, hhor_μν.1⟩, hηcX, hμc, hνp, show YoungDiagram.ofPartition (dualPart Y hY_leg) =
-            dualStripDiag γd s q Y from YoungDiagram.ofPartition_toPartition _, ← hc', h0]
-        · exact ofPartition_injective (by rw [hν_eq]; simp [dualPart]) |>.symm
-      · intro Y hY _
-        have hYX := Finset.mem_powerset.1 (Finset.mem_filter.1 hY).1
-        have hY_leg := (Finset.mem_filter.1 hY).2
-        have heig := eigenW_lastConst_of_branchLift (Nat.sub_le (s * (n + 1)) tX) ηcX hηcX_col μc
-          (by rw [hηcX, hμc]; exact hhor_ηc_μc X hX) (dualPart Y hY_leg) (dualTN vX) hdual_μc hdual_ηc
-        have hcond : IsHorizStripOver (YoungDiagram.ofPartition ηcX) (YoungDiagram.ofPartition (dualPart Y hY_leg)) ∧
-            YoungDiagram.ofPartition μc ≤ YoungDiagram.ofPartition (dualPart Y hY_leg) := by
-          rw [hηcX, hμc, show YoungDiagram.ofPartition (dualPart Y hY_leg) = dualStripDiag γd s q Y from
-            YoungDiagram.ofPartition_toPartition _]
-          exact ⟨(hhor_ηc_ν_iff X Y hX hY_leg).2 hYX, (dualStripDiag_isHorizStripOver hγcard hγcol hγrow hY_leg).1⟩
-        rw [heig, ite_eq_left hcond]
-        congr 1
-        simp only [C', hX, hY_leg, hYX, ↓reduceDIte, ↓reduceIte, hηcX, hμc, q,
-          show YoungDiagram.ofPartition (dualPart Y hY_leg) = dualStripDiag γd s q Y from
-            YoungDiagram.ofPartition_toPartition _]
-    have hnorm_ne : star (dualTN vX) ⬝ᵥ dualTN vX ≠ 0 := by
-      have hvX_norm : star vX ⬝ᵥ vX ≠ 0 := by
-        intro h0
-        apply hF0
-        funext F
-        have hre := congrArg Complex.re h0
-        simp only [dotProduct, Pi.star_apply, Complex.re_sum, Complex.zero_re] at hre
-        have hnn : ∀ G : Fin s → Fin (n + 2), 0 ≤ (star (vX G) * vX G).re := fun G => by
-          rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.ofReal_re]; exact Complex.normSq_nonneg _
-        have hF := (Finset.sum_eq_zero_iff_of_nonneg (fun G _ => hnn G)).1 hre F (Finset.mem_univ F)
-        rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.ofReal_re, Complex.normSq_eq_zero] at hF
-        exact hF
-      have hdual_norm : star (dualTN vX) ⬝ᵥ dualTN vX = (((n + 1).factorial : ℂ) ^ s) * (star vX ⬝ᵥ vX) := by
-        rw [dualTN_eq_mulVec, show (fun b => star (vX b)) = star vX from rfl,
-          Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul,
-          ← Matrix.dotProduct_mulVec, PsiM_conjTranspose_mul_self,
-          Matrix.smul_mulVec, Matrix.one_mulVec, dotProduct_smul, smul_eq_mul]
-        congr 1
-        simp only [dotProduct, Pi.star_apply, star_star]; exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
-      rw [hdual_norm]
-      exact mul_ne_zero (pow_ne_zero _ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))) hvX_norm
-    exact mul_right_cancel₀ hnorm_ne (by rw [one_mul, ← hsum_eval, htot])
+      ∑ Y ∈ X.powerset.filter (IsLegalRemoval γd), C' X Y = 1 :=
+    @dual_coherent_row_sum s n γ μc R hγcol hγrow hμc hγcard hdual_card hηc_card hhor_ηc_μc
+      hhor_ηc_ν_iff
   -- Key Lemma C: row sum of `cohMatC q q X Y` over legal `Y ⊆ X` equals `1`!
   have hsum_coh : ∀ (X : Finset (ℕ × ℕ)) (hX : IsLegalRemoval γd X),
-      ∑ Y ∈ X.powerset.filter (IsLegalRemoval γd), ((cohMatC q q X Y : ℚ) : ℂ) = 1 := by
-    intro X hX
-    have hX_full := subset_fullStrip_of_isLegalRemoval hX
-    have hInj : Set.InjOn boxContent (X : Set (ℕ × ℕ)) :=
-      (boxContent_injOn_fullStrip γd).mono (Finset.coe_subset.2 hX_full)
-    have hXq : X.card ≤ q := (card_le_rowLen_of_isLegalRemoval hX).trans hγrow
-    have hpos : ∀ x ∈ X, (0 : ℤ) < (q : ℤ) - 1 + boxContent x := fun x hx => by
-      have hxF := hX_full hx
-      simp only [fullStrip, Finset.mem_image, Finset.mem_range] at hxF
-      obtain ⟨j, _, rfl⟩ := hxF
-      have hle := γd.colLen_anti 0 j (Nat.zero_le _)
-      simp only [boxContent]; omega
-    have h1 := sum_cohMatC_eq_one q q hInj hXq hpos
-    rw [← Finset.sum_filter_add_sum_filter_not _ (IsLegalRemoval γd)] at h1
-    have h0 : ∑ Y ∈ X.powerset.filter (fun Y => ¬ IsLegalRemoval γd Y), cohMatC q q X Y = 0 := by
-      refine Finset.sum_eq_zero fun Y hY => ?_
-      obtain ⟨hYX', hnot⟩ := Finset.mem_filter.1 hY
-      have hYX := Finset.mem_powerset.1 hYX'
-      simp only [cohMatC, hYX, ↓reduceIte, sliceWeight_eq_zero_of_not_isLegalRemoval_subset hYX hX hnot,
-        zero_mul, zero_div]
-    rw [h0, add_zero] at h1
-    have hC := congrArg (fun r : ℚ => (r : ℂ)) h1
-    simpa using hC
-  -- Key Lemma D: Strong induction on `X.card` proves `C' X Y = cohMatC q q X Y` for all legal `X, Y`!
+      ∑ Y ∈ X.powerset.filter (IsLegalRemoval γd), ((cohMatC q q X Y : ℚ) : ℂ) = 1 :=
+    @sum_cohMatC_of_legal_removal s n γ R hγcol hγrow
+  -- Key Lemma D: Strong induction on `X.card` proves `C' X Y = cohMatC q q X Y` for all legal
+  -- `X, Y`!
   have hC'_eq : ∀ m, ∀ (X : Finset (ℕ × ℕ)), X.card = m → IsLegalRemoval γd X →
-      ∀ (Y : Finset (ℕ × ℕ)), IsLegalRemoval γd Y → C' X Y = ((cohMatC q q X Y : ℚ) : ℂ) := by
-    intro m
-    induction m using Nat.strongRecOn with
-    | ind m ih =>
-      intro X hXm hX
-      have hdiag_ne : ∀ (Y : Finset (ℕ × ℕ)), IsLegalRemoval γd Y → ((cohMatC q q Y Y : ℚ) : ℂ) ≠ 0 := by
-        intro Y hY
-        have hYq : Y.card ≤ q := (card_le_rowLen_of_isLegalRemoval hY).trans hγrow
-        have hY_full := subset_fullStrip_of_isLegalRemoval hY
-        have hpos : ∀ x ∈ Y, (0 : ℤ) < (q + q : ℤ) - (Y.card : ℤ) + boxContent x := fun x hx => by
-          have hxF := hY_full hx
-          simp only [fullStrip, Finset.mem_image, Finset.mem_range] at hxF
-          obtain ⟨j, _, rfl⟩ := hxF
-          have hle := γd.colLen_anti 0 j (Nat.zero_le _)
-          simp only [boxContent]; omega
-        have hq_ne : cohMatC q q Y Y ≠ 0 := by
-          simp only [cohMatC, Subset.refl, ↓reduceIte, Finset.sdiff_self, Finset.prod_empty, mul_one]
-          have hsw1 : sliceWeight Y Y = 1 := by simp [sliceWeight]
-          rw [hsw1, one_mul]
-          refine div_ne_zero (Nat.cast_ne_zero.2 (Nat.descFactorial_pos.2 hYq).ne')
-            (Finset.prod_ne_zero_iff.2 fun x hx => by exact_mod_cast (hpos x hx).ne')
-        exact_mod_cast hq_ne
-      have hproper : ∀ Y ∈ X.powerset.filter (IsLegalRemoval γd), Y ≠ X →
-          C' X Y = ((cohMatC q q X Y : ℚ) : ℂ) := by
-        intro Y hY hYX_ne
-        have hYX := Finset.mem_powerset.1 (Finset.mem_filter.1 hY).1
-        have hY_leg := (Finset.mem_filter.1 hY).2
-        have hcard_lt : Y.card < m := hXm ▸ Finset.card_lt_card (Finset.ssubset_iff_subset_ne.2 ⟨hYX, hYX_ne⟩)
-        have hY_diag := ih Y.card hcard_lt Y rfl hY_leg Y hY_leg
-        have hr := hratio X Y hX hY_leg hYX
-        rw [hY_diag] at hr
-        exact mul_right_cancel₀ (hdiag_ne Y hY_leg) (by linear_combination hr)
-      have hdiag : C' X X = ((cohMatC q q X X : ℚ) : ℂ) := by
-        have h1 := hsum_C' X hX
-        have h2 := hsum_coh X hX
-        have hmemX : X ∈ X.powerset.filter (IsLegalRemoval γd) :=
-          Finset.mem_filter.2 ⟨Finset.mem_powerset.2 (Subset.refl X), hX⟩
-        rw [← Finset.add_sum_erase _ _ hmemX] at h1 h2
-        have herase : ∑ Y ∈ (X.powerset.filter (IsLegalRemoval γd)).erase X, C' X Y =
-            ∑ Y ∈ (X.powerset.filter (IsLegalRemoval γd)).erase X, ((cohMatC q q X Y : ℚ) : ℂ) :=
-          Finset.sum_congr rfl fun Y hY => hproper Y (Finset.mem_of_mem_erase hY) (Finset.ne_of_mem_erase hY)
-        linear_combination h1 - h2 - herase
-      intro Y hY
-      by_cases hYX : Y ⊆ X
-      · by_cases hEq : Y = X
-        · subst hEq; exact hdiag
-        · exact hproper Y (Finset.mem_filter.2 ⟨Finset.mem_powerset.2 hYX, hY⟩) hEq
-      · simp [C', hX, hY, hYX, cohMatC]
+      ∀ (Y : Finset (ℕ × ℕ)), IsLegalRemoval γd Y → C' X Y = ((cohMatC q q X Y : ℚ) : ℂ) :=
+    @dual_coherent_coefficient_eq s n γ μc R hγcol hγrow hdual_card hratio hsum_C' hsum_coh
   -- Finally apply `eigenW_lastConst_of_branchLift` to `dualTN v`!
   let ηcR : Nat.Partition (s * (n + 1) - (s - R.card)) :=
     (compDiag (removeDiag γd R) s (n + 1)).toPartition (hηc_card R hR)
@@ -5879,11 +7150,13 @@ private theorem dual_coh_coeff_eq_cohMatC {s n : ℕ} (γ : Nat.Partition s)
     have hle := (isHorizStripOver_removeDiag hR).1
     have h1 := (le_iff_rowLen_le _ _).1 hle (γd.colLen 0)
     rw [(YoungAux.rowLen_eq_zero_iff γd _).2 le_rfl] at h1
-    have h2 : (removeDiag γd R).colLen 0 ≤ γd.colLen 0 := by rw [← YoungAux.rowLen_eq_zero_iff]; omega
+    have h2 : (removeDiag γd R).colLen 0 ≤ γd.colLen 0 :=
+      by rw [← YoungAux.rowLen_eq_zero_iff]; omega
     omega
   have hηcR_col : (YoungDiagram.ofPartition ηcR).colLen 0 ≤ n + 1 := by
     rw [hηcR]; exact compDiag_colLen_le _ s (n + 1)
-  have hdual_ηc := branchLift_mulVec_dualTN (Nat.sub_le s R.card) η hη_col ηcR (by rw [hηcR, hη]) v hvη
+  have hdual_ηc := branchLift_mulVec_dualTN (Nat.sub_le s R.card) η hη_col ηcR (by rw [hηcR,
+    hη]) v hvη
   have hdual_μc : centralProj (d := n + 2) μc *ᵥ dualTN v = dualTN v := by
     have hsum := congrArg (· *ᵥ dualTN v) (sum_centralProj (n := s * (n + 1)) (d := n + 2))
     rw [Matrix.one_mulVec, Matrix.sum_mulVec] at hsum
@@ -5891,21 +7164,25 @@ private theorem dual_coh_coeff_eq_cohMatC {s n : ℕ} (γ : Nat.Partition s)
     rw [Finset.sum_eq_single μc]
     · intro μ _ hμne
       rw [← hvγ]
-      exact centralProj_mulVec_dualTN γ μ (fun h => hμne (ofPartition_injective (h.trans hμc.symm))) v
+      exact centralProj_mulVec_dualTN γ μ (fun h => hμne (ofPartition_injective
+        (h.trans hμc.symm))) v
     · simp
-  have heig := eigenW_lastConst_of_branchLift (Nat.sub_le (s * (n + 1)) (s - R.card)) ηcR hηcR_col μc
+  have heig := eigenW_lastConst_of_branchLift (Nat.sub_le (s * (n +
+    1)) (s - R.card)) ηcR hηcR_col μc
     (by rw [hηcR, hμc]; exact hhor_ηc_μc R hR) νS (dualTN v) hdual_μc hdual_ηc
   rw [heig]
   congr 1
   rw [← hC'_eq R.card R rfl hR S hS]
   have hνS_eq : νS = dualPart S hS := ofPartition_injective (by rw [hνS]; simp [dualPart, q])
   subst hνS_eq
-  have hcond_iff : (IsHorizStripOver (YoungDiagram.ofPartition ηcR) (YoungDiagram.ofPartition (dualPart S hS)) ∧
+  have hcond_iff : (IsHorizStripOver (YoungDiagram.ofPartition ηcR) (YoungDiagram.ofPartition
+    (dualPart S hS)) ∧
       YoungDiagram.ofPartition μc ≤ YoungDiagram.ofPartition (dualPart S hS)) ↔ S ⊆ R := by
     rw [hηcR, hμc, show YoungDiagram.ofPartition (dualPart S hS) = dualStripDiag γd s q S from
       YoungDiagram.ofPartition_toPartition _]
     exact ⟨fun h => (hhor_ηc_ν_iff R S hR hS).1 h.1,
-      fun h => ⟨(hhor_ηc_ν_iff R S hR hS).2 h, (dualStripDiag_isHorizStripOver hγcard hγcol hγrow hS).1⟩⟩
+      fun h => ⟨(hhor_ηc_ν_iff R S hR hS).2 h, (dualStripDiag_isHorizStripOver hγcard hγcol hγrow
+        hS).1⟩⟩
   by_cases hSR : S ⊆ R
   · rw [ite_eq_left (hcond_iff.2 hSR)]
     simp only [C', hR, hS, hSR, ↓reduceDIte, ↓reduceIte, hηcR, hμc, q,
@@ -5932,12 +7209,17 @@ private theorem branchLift_joinTail_last_eq_zero {t s k d : ℕ} (ht : t ≤ s) 
       Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, mul_ite, mul_one, mul_zero]
     rw [Finset.sum_eq_single (G ∘ ⇑π)]
     · rw [ite_eq_left (_root_.funext fun x => by simp)]
-    · intro H _ hH; rw [ite_eq_right (fun h => hH (by rw [h]; exact _root_.funext fun x => by simp))]
+    · intro H _ hH
+      rw [ite_eq_right fun h => hH (by
+        rw [h]
+        exact _root_.funext fun x => by simp)]
     · simp
   rw [hent]
   by_contra hne
-  have h1 : (∀ i : Fin t, ((joinTail hks fL (fun _ => Fin.last d)) (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
-      (∀ j : Fin (s - t), (joinTail hks fL (fun _ => Fin.last d)) (π (blockEquiv ht (Sum.inr j))) = Fin.last d) := by
+  have h1 : (∀ i : Fin t, ((joinTail hks fL (fun _ => Fin.last d)) (π (blockEquiv ht
+    (Sum.inl i)))).1 < d) ∧
+      (∀ j : Fin (s - t), (joinTail hks fL (fun _ => Fin.last d)) (π (blockEquiv ht
+        (Sum.inr j))) = Fin.last d) := by
     by_contra hnc; exact hne (liftCoh_eq_zero_of_not_embed ht A _ _ hnc)
   have h2 : (∀ i : Fin t, (G (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
       (∀ j : Fin (s - t), G (π (blockEquiv ht (Sum.inr j))) = Fin.last d) := by
@@ -5958,7 +7240,189 @@ private theorem branchLift_joinTail_last_eq_zero {t s k d : ℕ} (ht : t ≤ s) 
     have hpx : π (blockEquiv ht (Sum.inr j')) = x := by rw [← hu, Equiv.apply_symm_apply]; simp
     simpa [hpx] using h2.2 j'
 
-/-- Pointwise restriction of `branchLift ht A` to the `Fin.last d`-tail slice equals `branchLift ht' A`. -/
+open scoped Classical in
+private theorem branchLift_restricted_permutation_term :
+    ∀ {t : ℕ},
+    ∀ {_s : ℕ},
+    ∀ {_k : ℕ},
+    ∀ {d : ℕ},
+    ∀ (A : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ),
+    ∀ {N : ℕ},
+    ∀ (hN : t ≤ N),
+    ∀ (F : Fin N → Fin (d + 1)),
+    ∀ (G : Fin N → Fin (d + 1)),
+    ∀ (_hA_inv : ∀ (σ : Perm (Fin t)) (a b : Fin t → Fin d), A (a ∘ ⇑σ) (b ∘ ⇑σ) = A a b),
+    let SF : Finset (Fin N) := univ.filter fun x : Fin N => (F x).1 < d
+    let SG : Finset (Fin N) := univ.filter fun x : Fin N => (G x).1 < d
+    ∀ (hFG : SF = SG),
+    ∀ (hcard : SF.card = t),
+    let eF : Fin t ≃ {x : Fin N // (F x).1 < d} :=
+            (Fintype.equivFinOfCardEq (by rw [Fintype.card_subtype]; exact hcard)).symm
+    let val : ℂ := A (fun i => ⟨(F (eF i).1).1, (eF i).2⟩)
+            (fun i => ⟨(G (eF i).1).1,
+              (Finset.mem_filter.1 ((Finset.ext_iff.1 hFG (eF i).1).1
+                (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).2⟩))).2⟩)
+    ∀ π : Perm (Fin N),
+    liftCoh hN A (F ∘ ⇑π) (G ∘ ⇑π) =
+      if (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+         (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d) then val else 0 := by
+  classical
+  intro t s k d A N hN F G hA_inv SF SG hFG hcard eF val π
+  by_cases hcond : (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+      (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d)
+  · rw [ite_eq_left hcond]
+    have hcondG : (∀ i : Fin t, (G (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+        (∀ j : Fin (N - t), G (π (blockEquiv hN (Sum.inr j))) = Fin.last d) := by
+      constructor
+      · intro i
+        exact (Finset.mem_filter.1 ((Finset.ext_iff.1 hFG _).1
+          (Finset.mem_filter.2 ⟨Finset.mem_univ _, hcond.1 i⟩))).2
+      · intro j
+        have hnotSF : π (blockEquiv hN (Sum.inr j)) ∉ SF := by
+          simp only [SF, Finset.mem_filter, Finset.mem_univ, true_and, hcond.2 j]; simp
+        have hnotSG : π (blockEquiv hN (Sum.inr j)) ∉ SG :=
+          fun hm => hnotSF ((Finset.ext_iff.1 hFG _).2 hm)
+        simp only [SG, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hnotSG
+        exact Fin.ext (by have := (G (π (blockEquiv hN (Sum.inr j)))).2; simp; omega)
+    unfold liftCoh; rw [Matrix.of_apply]
+    dsimp only [Function.comp_apply]
+    rw [dite_eq_left hcond, dite_eq_left hcondG]
+    let σ : Perm (Fin t) := Equiv.ofBijective
+      (fun i => eF.symm ⟨π (blockEquiv hN (Sum.inl i)), hcond.1 i⟩)
+      ((Finite.injective_iff_bijective).1 fun i₁ i₂ heq =>
+        Sum.inl.inj ((blockEquiv hN).injective (π.injective (congrArg Subtype.val
+          (eF.symm.injective heq)))))
+    have hσF : (fun i => (⟨(F (π (blockEquiv hN (Sum.inl i)))).1, hcond.1 i⟩ : Fin d)) =
+        (fun i => ⟨(F (eF i).1).1, (eF i).2⟩) ∘ ⇑σ := by
+      funext i; ext; simp [σ]
+    have hσG : (fun i => (⟨(G (π (blockEquiv hN (Sum.inl i)))).1, hcondG.1 i⟩ : Fin d)) =
+        (fun i => ⟨(G (eF i).1).1,
+          (Finset.mem_filter.1 ((Finset.ext_iff.1 hFG (eF i).1).1
+            (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).2⟩))).2⟩) ∘ ⇑σ := by
+      funext i; ext; simp [σ]
+    rw [hσF, hσG, hA_inv σ]
+  · rw [ite_eq_right hcond]
+    exact liftCoh_eq_zero_of_not_embed hN A (F ∘ ⇑π) (G ∘ ⇑π) hcond
+
+open scoped Classical in
+private theorem branchLift_selected_permutation_iff :
+    ∀ {t : ℕ},
+    ∀ {_s : ℕ},
+    ∀ {_k : ℕ},
+    ∀ {d : ℕ},
+    ∀ {N : ℕ},
+    ∀ (hN : t ≤ N),
+    ∀ (F : Fin N → Fin (d + 1)),
+    let SF : Finset (Fin N) := univ.filter fun x : Fin N => (F x).1 < d
+    ∀ (hcard : #{x | ↑(F x) < d} = t),
+    let eF : Fin t ≃ {x : Fin N // (F x).1 < d} :=
+            (Fintype.equivFinOfCardEq (by rw [Fintype.card_subtype]; exact hcard)).symm
+    let R : Finset (Fin N) := univ.filter fun x : Fin N => F x = Fin.last d
+    ∀ (hdisj : Disjoint SF R),
+    ∀ (hRcard : R.card = N - t),
+    let eR : Fin (N - t) ≃ R := (Fintype.equivFinOfCardEq (by rw [Fintype.card_coe, hRcard])).symm
+    let eLR : Fin t ⊕ Fin (N - t) ≃ Fin N :=
+            Equiv.ofBijective (Sum.elim (fun i => (eF i).1) (fun j => (eR j).1)) <|
+              (Fintype.bijective_iff_injective_and_card _).2 ⟨by
+                rintro (i₁ | j₁) (i₂ | j₂) heq <;> simp only [Sum.elim_inl, Sum.elim_inr] at heq
+                · exact congrArg Sum.inl (eF.injective (Subtype.ext heq))
+                · exact absurd (Finset.disjoint_left.1 hdisj
+                    (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i₁).2⟩) (heq ▸ (eR j₂).2)) id
+                · exact absurd (Finset.disjoint_left.1 hdisj
+                    (heq ▸ Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i₂).2⟩) (eR j₁).2) id
+                · exact congrArg Sum.inr (eR.injective (Subtype.ext heq)), by
+                simp only [Fintype.card_sum, Fintype.card_fin]; omega⟩
+    let π0 : Perm (Fin N) := (blockEquiv hN).symm.trans eLR
+    ∀ π : Perm (Fin N),
+    ((∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+     (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d)) ↔
+    ∃ (σ : Perm (Fin t)) (τ : Perm (Fin (N - t))), π = π0 * blockPerm hN σ τ := by
+  classical
+  intro t s k d N hN F SF hcard eF R hdisj hRcard eR eLR π0 π
+  constructor
+  · rintro ⟨h1, h2⟩
+    have hmaps : ∀ i : Fin t, ∃ i' : Fin t,
+        (π0⁻¹ * π) (blockEquiv hN (Sum.inl i)) = blockEquiv hN (Sum.inl i') := fun i => by
+      let i' : Fin t := eF.symm ⟨π (blockEquiv hN (Sum.inl i)), h1 i⟩
+      refine ⟨i', ?_⟩
+      apply π0.injective
+      simp only [Perm.mul_apply, Perm.inv_def, Equiv.apply_symm_apply, π0,
+        Equiv.trans_apply, Equiv.symm_apply_apply,
+        eLR, Equiv.ofBijective_apply, Sum.elim_inl, i']
+    have hmapsR : ∀ j : Fin (N - t), ∃ j' : Fin (N - t),
+        (π0⁻¹ * π) (blockEquiv hN (Sum.inr j)) = blockEquiv hN (Sum.inr j') := fun j => by
+      have hm : π (blockEquiv hN (Sum.inr j)) ∈ R :=
+        Finset.mem_filter.2 ⟨Finset.mem_univ _, h2 j⟩
+      let j' : Fin (N - t) := eR.symm ⟨π (blockEquiv hN (Sum.inr j)), hm⟩
+      refine ⟨j', ?_⟩
+      apply π0.injective
+      simp only [Perm.mul_apply, Perm.inv_def, Equiv.apply_symm_apply, π0,
+        Equiv.trans_apply, Equiv.symm_apply_apply,
+        eLR, Equiv.ofBijective_apply, Sum.elim_inr, j']
+    choose σf hσf using hmaps; choose τf hτf using hmapsR
+    have hσinj : Function.Injective σf := fun i₁ i₂ heq =>
+      Sum.inl.inj ((blockEquiv hN).injective ((π0⁻¹ * π).injective (by rw [hσf, hσf, heq])))
+    have hτinj : Function.Injective τf := fun j₁ j₂ heq =>
+      Sum.inr.inj ((blockEquiv hN).injective ((π0⁻¹ * π).injective (by rw [hτf, hτf, heq])))
+    refine ⟨Equiv.ofBijective σf (Finite.injective_iff_bijective.1 hσinj),
+      Equiv.ofBijective τf (Finite.injective_iff_bijective.1 hτinj), ?_⟩
+    refine Equiv.ext fun x => ?_; obtain ⟨u, rfl⟩ := (blockEquiv hN).surjective x
+    cases u with
+    | inl i =>
+      have h3 := congrArg π0 (hσf i); simp only [Perm.mul_apply, Perm.inv_def,
+        Equiv.apply_symm_apply] at h3
+      rw [h3]; simp [blockPerm, Equiv.permCongr_apply]
+    | inr j =>
+      have h3 := congrArg π0 (hτf j); simp only [Perm.mul_apply, Perm.inv_def,
+        Equiv.apply_symm_apply] at h3
+      rw [h3]; simp [blockPerm, Equiv.permCongr_apply]
+  · rintro ⟨σ, τ, rfl⟩
+    refine ⟨fun i => ?_, fun j => ?_⟩
+    · simp only [Perm.mul_apply, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply,
+        Equiv.sumCongr_apply, Sum.map_inl, π0, Equiv.trans_apply, eLR,
+          Equiv.ofBijective_apply, Sum.elim_inl]
+      exact (eF (σ i)).2
+    · simp only [Perm.mul_apply, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply,
+        Equiv.sumCongr_apply, Sum.map_inr, π0, Equiv.trans_apply, eLR,
+          Equiv.ofBijective_apply, Sum.elim_inr]
+      exact (Finset.mem_filter.1 (eR (τ j)).2).2
+
+/-- Pointwise restriction of `branchLift ht A` to the `Fin.last d`-tail slice equals
+`branchLift ht' A`. -/
+private theorem filter_first_permutation_block {t N d : ℕ} (hN : t ≤ N)
+    (F : Fin N → Fin (d + 1)) (π : Perm (Fin N))
+    (h : (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+      (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d)) :
+    (univ.filter fun x : Fin N => (F x).1 < d) =
+      (univ : Finset (Fin t)).image (fun i => π (blockEquiv hN (Sum.inl i))) := by
+  ext x; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+  constructor
+  · intro hx
+    cases hu : (blockEquiv hN).symm (π⁻¹ x) with
+    | inl i => exact ⟨i, by rw [← hu, Equiv.apply_symm_apply]; simp⟩
+    | inr j =>
+      have hpx : π (blockEquiv hN (Sum.inr j)) = x := by
+        rw [← hu, Equiv.apply_symm_apply]
+        simp
+      have := h.2 j; rw [hpx] at this; rw [this] at hx; simp at hx
+  · rintro ⟨i, rfl⟩; exact h.1 i
+
+private theorem filter_joinTail_last {s k d : ℕ} (hks : k ≤ s)
+    (hL : Fin (s - k) → Fin (d + 1)) :
+      (univ.filter fun x : Fin s => (joinTail hks hL (fun _ => Fin.last d) x).1 < d) =
+      (univ.filter fun i : Fin (s - k) => (hL i).1 < d).image (Fin.castLE (Nat.sub_le s k)) := by
+  ext x
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+  constructor
+  · intro hx
+    have hlt : x.1 < s - k := by
+      by_contra hge; push Not at hge
+      rw [joinTail_apply_ge hks hL _ x hge] at hx; simp at hx
+    refine ⟨⟨x.1, hlt⟩, ?_, Fin.ext rfl⟩
+    rwa [joinTail_apply_lt hks hL _ x hlt] at hx
+  · rintro ⟨i, hi, rfl⟩
+    rw [joinTail_apply_lt hks hL _ (Fin.castLE _ i) i.2]; exact hi
+
 private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) (hks : k ≤ s)
     (A : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ)
     (hAcomm : ∀ σ : Perm (Fin t), permTensorMat (d := d) σ * A = A * permTensorMat (d := d) σ)
@@ -5970,7 +7434,8 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
   -- Helper: evaluate `branchLift hM A F G` explicitly when `A` commutes with `S_t`!
   have hval : ∀ {N : ℕ} (hN : t ≤ N) (F G : Fin N → Fin (d + 1)),
       branchLift hN A F G =
-        if h : (univ.filter fun x : Fin N => (F x).1 < d) = (univ.filter fun x : Fin N => (G x).1 < d) ∧
+        if h : (univ.filter fun x : Fin N => (F x).1 < d) =
+          (univ.filter fun x : Fin N => (G x).1 < d) ∧
                (univ.filter fun x : Fin N => (F x).1 < d).card = t then
           let eF : Fin t ≃ {x : Fin N // (F x).1 < d} :=
             (Fintype.equivFinOfCardEq (by rw [Fintype.card_subtype]; exact h.2)).symm
@@ -5980,7 +7445,8 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
                 (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).2⟩))).2⟩)
         else 0 := by
     intro N hN F G
-    have hA_inv : ∀ (σ : Perm (Fin t)) (a b : Fin t → Fin d), A (a ∘ ⇑σ) (b ∘ ⇑σ) = A a b := fun σ a b => by
+    have hA_inv : ∀ (σ : Perm (Fin t)) (a b : Fin t → Fin d), A (a ∘ ⇑σ) (b ∘ ⇑σ) = A a b :=
+      fun σ a b => by
       have h1 := congrFun (congrFun (hAcomm σ) a) (b ∘ ⇑σ)
       rw [permTensorMat_mul_apply', mul_permTensorMat_apply'] at h1
       have hcomp : (b ∘ ⇑σ) ∘ ⇑σ⁻¹ = b := funext fun i => by simp
@@ -5992,7 +7458,10 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
         Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, mul_ite, mul_one, mul_zero]
       rw [Finset.sum_eq_single (G ∘ ⇑π)]
       · rw [ite_eq_left (_root_.funext fun x => by simp)]
-      · intro H _ hH; rw [ite_eq_right (fun h => hH (by rw [h]; exact _root_.funext fun x => by simp))]
+      · intro H _ hH
+        rw [ite_eq_right fun h => hH (by
+          rw [h]
+          exact _root_.funext fun x => by simp)]
       · simp
     unfold branchLift
     rw [Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul]
@@ -6010,40 +7479,9 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
       have hterm : ∀ π : Perm (Fin N),
           liftCoh hN A (F ∘ ⇑π) (G ∘ ⇑π) =
             if (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
-               (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d) then val else 0 := by
-        intro π
-        by_cases hcond : (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
-            (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d)
-        · rw [ite_eq_left hcond]
-          have hcondG : (∀ i : Fin t, (G (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
-              (∀ j : Fin (N - t), G (π (blockEquiv hN (Sum.inr j))) = Fin.last d) := by
-            constructor
-            · intro i
-              exact (Finset.mem_filter.1 ((Finset.ext_iff.1 hFG _).1 (Finset.mem_filter.2 ⟨Finset.mem_univ _, hcond.1 i⟩))).2
-            · intro j
-              have hnotSF : π (blockEquiv hN (Sum.inr j)) ∉ SF := by
-                simp only [SF, Finset.mem_filter, Finset.mem_univ, true_and, hcond.2 j]; simp
-              have hnotSG : π (blockEquiv hN (Sum.inr j)) ∉ SG := fun hm => hnotSF ((Finset.ext_iff.1 hFG _).2 hm)
-              simp only [SG, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hnotSG
-              exact Fin.ext (by have := (G (π (blockEquiv hN (Sum.inr j)))).2; simp; omega)
-          unfold liftCoh; rw [Matrix.of_apply]
-          dsimp only [Function.comp_apply]
-          rw [dite_eq_left hcond, dite_eq_left hcondG]
-          let σ : Perm (Fin t) := Equiv.ofBijective
-            (fun i => eF.symm ⟨π (blockEquiv hN (Sum.inl i)), hcond.1 i⟩)
-            ((Finite.injective_iff_bijective).1 fun i₁ i₂ heq =>
-              Sum.inl.inj ((blockEquiv hN).injective (π.injective (congrArg Subtype.val (eF.symm.injective heq)))))
-          have hσF : (fun i => (⟨(F (π (blockEquiv hN (Sum.inl i)))).1, hcond.1 i⟩ : Fin d)) =
-              (fun i => ⟨(F (eF i).1).1, (eF i).2⟩) ∘ ⇑σ := by
-            funext i; ext; simp [σ]
-          have hσG : (fun i => (⟨(G (π (blockEquiv hN (Sum.inl i)))).1, hcondG.1 i⟩ : Fin d)) =
-              (fun i => ⟨(G (eF i).1).1,
-                (Finset.mem_filter.1 ((Finset.ext_iff.1 hFG (eF i).1).1
-                  (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).2⟩))).2⟩) ∘ ⇑σ := by
-            funext i; ext; simp [σ]
-          rw [hσF, hσG, hA_inv σ]
-        · rw [ite_eq_right hcond]
-          exact liftCoh_eq_zero_of_not_embed hN A (F ∘ ⇑π) (G ∘ ⇑π) hcond
+               (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) =
+                 Fin.last d) then val else 0 :=
+        @branchLift_restricted_permutation_term t s k d A N hN F G hA_inv hFG hcard
       simp_rw [hterm]
       -- Count permutations satisfying `hcond`: exactly `t! * (N - t)!`
       set R : Finset (Fin N) := univ.filter fun x : Fin N => F x = Fin.last d
@@ -6052,7 +7490,8 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
         have h1 := (Finset.mem_filter.1 hx1).2
         rw [(Finset.mem_filter.1 hx2).2] at h1; simp at h1
       have hunion : SF ∪ R = Finset.univ := by
-        ext x; simp only [SF, R, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
+        ext x; simp only [SF, R, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and,
+          iff_true]
         by_cases hx : (F x).1 < d
         · exact Or.inl hx
         · exact Or.inr (Fin.ext (by have := (F x).2; simp; omega))
@@ -6065,55 +7504,18 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
           (Fintype.bijective_iff_injective_and_card _).2 ⟨by
             rintro (i₁ | j₁) (i₂ | j₂) heq <;> simp only [Sum.elim_inl, Sum.elim_inr] at heq
             · exact congrArg Sum.inl (eF.injective (Subtype.ext heq))
-            · exact absurd (Finset.disjoint_left.1 hdisj (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i₁).2⟩) (heq ▸ (eR j₂).2)) id
-            · exact absurd (Finset.disjoint_left.1 hdisj (heq ▸ Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i₂).2⟩) (eR j₁).2) id
+            · exact absurd (Finset.disjoint_left.1 hdisj (Finset.mem_filter.2 ⟨Finset.mem_univ _,
+                (eF i₁).2⟩) (heq ▸ (eR j₂).2)) id
+            · exact absurd (Finset.disjoint_left.1 hdisj
+                (heq ▸ Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i₂).2⟩) (eR j₁).2) id
             · exact congrArg Sum.inr (eR.injective (Subtype.ext heq)), by
             simp only [Fintype.card_sum, Fintype.card_fin]; omega⟩
       let π0 : Perm (Fin N) := (blockEquiv hN).symm.trans eLR
       have hcond_iff : ∀ π : Perm (Fin N),
           ((∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
            (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d)) ↔
-          ∃ (σ : Perm (Fin t)) (τ : Perm (Fin (N - t))), π = π0 * blockPerm hN σ τ := by
-        intro π; constructor
-        · rintro ⟨h1, h2⟩
-          have hmaps : ∀ i : Fin t, ∃ i' : Fin t,
-              (π0⁻¹ * π) (blockEquiv hN (Sum.inl i)) = blockEquiv hN (Sum.inl i') := fun i => by
-            let i' : Fin t := eF.symm ⟨π (blockEquiv hN (Sum.inl i)), h1 i⟩
-            refine ⟨i', ?_⟩
-            apply π0.injective
-            simp only [Perm.mul_apply, Perm.inv_def, Equiv.apply_symm_apply, π0, Equiv.trans_apply, Equiv.symm_apply_apply,
-              eLR, Equiv.ofBijective_apply, Sum.elim_inl, i']
-          have hmapsR : ∀ j : Fin (N - t), ∃ j' : Fin (N - t),
-              (π0⁻¹ * π) (blockEquiv hN (Sum.inr j)) = blockEquiv hN (Sum.inr j') := fun j => by
-            have hm : π (blockEquiv hN (Sum.inr j)) ∈ R := Finset.mem_filter.2 ⟨Finset.mem_univ _, h2 j⟩
-            let j' : Fin (N - t) := eR.symm ⟨π (blockEquiv hN (Sum.inr j)), hm⟩
-            refine ⟨j', ?_⟩
-            apply π0.injective
-            simp only [Perm.mul_apply, Perm.inv_def, Equiv.apply_symm_apply, π0, Equiv.trans_apply, Equiv.symm_apply_apply,
-              eLR, Equiv.ofBijective_apply, Sum.elim_inr, j']
-          choose σf hσf using hmaps; choose τf hτf using hmapsR
-          have hσinj : Function.Injective σf := fun i₁ i₂ heq =>
-            Sum.inl.inj ((blockEquiv hN).injective ((π0⁻¹ * π).injective (by rw [hσf, hσf, heq])))
-          have hτinj : Function.Injective τf := fun j₁ j₂ heq =>
-            Sum.inr.inj ((blockEquiv hN).injective ((π0⁻¹ * π).injective (by rw [hτf, hτf, heq])))
-          refine ⟨Equiv.ofBijective σf (Finite.injective_iff_bijective.1 hσinj),
-            Equiv.ofBijective τf (Finite.injective_iff_bijective.1 hτinj), ?_⟩
-          refine Equiv.ext fun x => ?_; obtain ⟨u, rfl⟩ := (blockEquiv hN).surjective x
-          cases u with
-          | inl i =>
-            have h3 := congrArg π0 (hσf i); simp only [Perm.mul_apply, Perm.inv_def, Equiv.apply_symm_apply] at h3
-            rw [h3]; simp [blockPerm, Equiv.permCongr_apply]
-          | inr j =>
-            have h3 := congrArg π0 (hτf j); simp only [Perm.mul_apply, Perm.inv_def, Equiv.apply_symm_apply] at h3
-            rw [h3]; simp [blockPerm, Equiv.permCongr_apply]
-        · rintro ⟨σ, τ, rfl⟩
-          refine ⟨fun i => ?_, fun j => ?_⟩
-          · simp only [Perm.mul_apply, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply,
-              Equiv.sumCongr_apply, Sum.map_inl, π0, Equiv.trans_apply, eLR, Equiv.ofBijective_apply, Sum.elim_inl]
-            exact (eF (σ i)).2
-          · simp only [Perm.mul_apply, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply,
-              Equiv.sumCongr_apply, Sum.map_inr, π0, Equiv.trans_apply, eLR, Equiv.ofBijective_apply, Sum.elim_inr]
-            exact (Finset.mem_filter.1 (eR (τ j)).2).2
+          ∃ (σ : Perm (Fin t)) (τ : Perm (Fin (N - t))), π = π0 * blockPerm hN σ τ :=
+        @branchLift_selected_permutation_iff t s k d N hN F hcard hdisj hRcard
       rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
       have hcnt : (univ.filter fun π : Perm (Fin N) =>
             (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
@@ -6122,13 +7524,17 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
         have himg : (univ.filter fun π : Perm (Fin N) =>
               (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
               (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d)) =
-            (univ : Finset (Perm (Fin t) × Perm (Fin (N - t)))).image (fun p => π0 * blockPerm hN p.1 p.2) := by
-          ext π; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image, Prod.exists]
+            (univ : Finset (Perm (Fin t) × Perm (Fin (N - t)))).image (fun p => π0 *
+              blockPerm hN p.1 p.2) := by
+          ext π; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image,
+            Prod.exists]
           rw [hcond_iff]; exact ⟨fun ⟨σ, τ, h⟩ => ⟨σ, τ, h.symm⟩, fun ⟨σ, τ, h⟩ => ⟨σ, τ, h.symm⟩⟩
         rw [himg, Finset.card_image_of_injective _ (fun p₁ p₂ heq => by
           have := mul_left_cancel heq; exact blockPerm_pair_injective hN this),
-          Finset.card_univ, Fintype.card_prod, Fintype.card_perm, Fintype.card_perm, Fintype.card_fin, Fintype.card_fin]
-      rw [hcnt, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (mul_ne_zero (Nat.factorial_ne_zero _)
+          Finset.card_univ, Fintype.card_prod, Fintype.card_perm, Fintype.card_perm,
+            Fintype.card_fin, Fintype.card_fin]
+      rw [hcnt, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (mul_ne_zero
+        (Nat.factorial_ne_zero _)
         (Nat.factorial_ne_zero _))), one_mul]
     · rw [mul_eq_zero]; right
       refine Finset.sum_eq_zero fun π _ => ?_
@@ -6143,51 +7549,23 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
         · rfl
         · rfl
       apply h
-      have hSF_eq : SF = (univ : Finset (Fin t)).image (fun i => π (blockEquiv hN (Sum.inl i))) := by
-        ext x; simp only [SF, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
-        constructor
-        · intro hx
-          cases hu : (blockEquiv hN).symm (π⁻¹ x) with
-          | inl i => exact ⟨i, by rw [← hu, Equiv.apply_symm_apply]; simp⟩
-          | inr j =>
-            have hpx : π (blockEquiv hN (Sum.inr j)) = x := by rw [← hu, Equiv.apply_symm_apply]; simp
-            have := h1.2 j; rw [hpx] at this; rw [this] at hx; simp at hx
-        · rintro ⟨i, rfl⟩; exact h1.1 i
-      have hSG_eq : SG = (univ : Finset (Fin t)).image (fun i => π (blockEquiv hN (Sum.inl i))) := by
-        ext x; simp only [SG, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
-        constructor
-        · intro hx
-          cases hu : (blockEquiv hN).symm (π⁻¹ x) with
-          | inl i => exact ⟨i, by rw [← hu, Equiv.apply_symm_apply]; simp⟩
-          | inr j =>
-            have hpx : π (blockEquiv hN (Sum.inr j)) = x := by rw [← hu, Equiv.apply_symm_apply]; simp
-            have := h2.2 j; rw [hpx] at this; rw [this] at hx; simp at hx
-        · rintro ⟨i, rfl⟩; exact h2.1 i
+      have hSF_eq := filter_first_permutation_block hN F π h1
+      have hSG_eq := filter_first_permutation_block hN G π h2
       refine ⟨hSF_eq.trans hSG_eq.symm, ?_⟩
-      change SF.card = t
-      rw [hSF_eq, Finset.card_image_of_injective _ (fun _ _ heq => Sum.inl.inj ((blockEquiv hN).injective (π.injective heq))),
+      rw [hSF_eq, Finset.card_image_of_injective _ (fun _ _ heq => Sum.inl.inj
+        ((blockEquiv hN).injective (π.injective heq))),
         Finset.card_univ, Fintype.card_fin]
-  -- Compare `hval` on `joinTail hks fL last` and `fL`: their `< d` sets are in canonical bijection via `Fin.castLE`!
+  -- Compare `hval` on `joinTail hks fL last` and `fL`: their `< d` sets are in canonical
+  -- bijection via `Fin.castLE`!
   rw [hval ht, hval ht']
   let F := joinTail hks fL (fun _ => Fin.last d)
   let G := joinTail hks gL (fun _ => Fin.last d)
-  have himg : ∀ (hL : Fin (s - k) → Fin (d + 1)),
-      (univ.filter fun x : Fin s => (joinTail hks hL (fun _ => Fin.last d) x).1 < d) =
-      (univ.filter fun i : Fin (s - k) => (hL i).1 < d).image (Fin.castLE (Nat.sub_le s k)) := by
-    intro hL; ext x
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
-    constructor
-    · intro hx
-      have hlt : x.1 < s - k := by
-        by_contra hge; push Not at hge
-        rw [joinTail_apply_ge hks hL _ x hge] at hx; simp at hx
-      refine ⟨⟨x.1, hlt⟩, ?_, Fin.ext rfl⟩
-      rwa [joinTail_apply_lt hks hL _ x hlt] at hx
-    · rintro ⟨i, hi, rfl⟩
-      rw [joinTail_apply_lt hks hL _ (Fin.castLE _ i) i.2]; exact hi
-  have hiff : ((univ.filter fun x : Fin s => (F x).1 < d) = (univ.filter fun x : Fin s => (G x).1 < d) ∧
+  have himg (hL : Fin (s - k) → Fin (d + 1)) := filter_joinTail_last hks hL
+  have hiff : ((univ.filter fun x : Fin s => (F x).1 < d) =
+    (univ.filter fun x : Fin s => (G x).1 < d) ∧
         (univ.filter fun x : Fin s => (F x).1 < d).card = t) ↔
-      ((univ.filter fun i : Fin (s - k) => (fL i).1 < d) = (univ.filter fun i : Fin (s - k) => (gL i).1 < d) ∧
+      ((univ.filter fun i : Fin (s - k) => (fL i).1 < d) =
+        (univ.filter fun i : Fin (s - k) => (gL i).1 < d) ∧
         (univ.filter fun i : Fin (s - k) => (fL i).1 < d).card = t) := by
     simp only [F, G, himg]
     constructor
@@ -6200,8 +7578,9 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
       refine ⟨by rw [h1], ?_⟩
       rw [Finset.card_image_of_injective _ (Fin.castLE_injective (Nat.sub_le s k))]; exact h2
   split_ifs with h1 h2 h2
-  · -- Both hold: the two enumerations differ by a permutation `σ : Perm (Fin t)` and `A` is `S_t`-invariant!
-    have hA_inv : ∀ (σ : Perm (Fin t)) (a b : Fin t → Fin d), A (a ∘ ⇑σ) (b ∘ ⇑σ) = A a b := fun σ a b => by
+  · -- The two enumerations differ by a permutation, and `A` is invariant under it.
+    have hA_inv : ∀ (σ : Perm (Fin t)) (a b : Fin t → Fin d), A (a ∘ ⇑σ) (b ∘ ⇑σ) = A a b :=
+      fun σ a b => by
       have h := congrFun (congrFun (hAcomm σ) a) (b ∘ ⇑σ)
       rw [permTensorMat_mul_apply', mul_permTensorMat_apply'] at h
       rwa [show (b ∘ ⇑σ) ∘ ⇑σ⁻¹ = b from funext fun i => by simp] at h
@@ -6235,7 +7614,8 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
       funext i; ext; dsimp only [Function.comp_apply]
       rw [heF i]; dsimp only [G]
       rw [joinTail_apply_lt hks gL _ (Fin.castLE _ _) (efL (σ i)).1.2]; rfl
-    change A (fun i => (⟨(F (eF i).1).1, (eF i).2⟩ : Fin d)) _ = A (fun i => (⟨(fL (efL i).1).1, (efL i).2⟩ : Fin d)) _
+    change A (fun i => (⟨(F (eF i).1).1, (eF i).2⟩ : Fin d)) _ = A (fun i => (⟨(fL (efL i).1).1,
+      (efL i).2⟩ : Fin d)) _
     rw [h1F, h1G, hA_inv σ]
   · exact absurd (hiff.1 h1) h2
   · exact absurd (hiff.2 h2) h1
@@ -6283,7 +7663,8 @@ private theorem branchLift_evalLast {t s k d : ℕ} (ht' : t ≤ s - k) (hks : k
   · simp
 
 open scoped Classical in
-/-- `oldStripFactor μ ν x` product over `R \ J` matches `(if IsHorizStripOver η ν then sliceWeight (ν \ μ) (ν \ η) else 0)`. -/
+/-- `oldStripFactor μ ν x` product over `R \ J` matches `(if IsHorizStripOver η ν then
+sliceWeight (ν \ μ) (ν \ η) else 0)`. -/
 private theorem prod_oldStripFactor_eq_sliceWeight {η μ ν : YoungDiagram}
     (hημ : IsHorizStripOver η μ) (hμν : IsHorizStripOver μ ν) :
     ∏ x ∈ μ.cells \ η.cells, oldStripFactor μ ν x =
@@ -6381,25 +7762,704 @@ private theorem centralProj_joinTail_eq_insLastMat {s k d : ℕ} (hks : k ≤ s)
         rw [this, Fin.addCases_right]
       rw [hL, hR]
 
+open scoped Classical ComplexOrder in
+private theorem contractK_on_pure_tensor :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {k : ℕ},
+    ∀ (hks : k ≤ s),
+    ∀ (hkq : k ≤ n + 2),
+    ∀ (γ : Nat.Partition s),
+    ∀ (J : Finset (ℕ × ℕ)),
+    ∀ (_hJk : J.card = k),
+    ∀ (R : Finset (ℕ × ℕ)),
+    ∀ (η : Nat.Partition (s - R.card)),
+    let A_R := centralProj (d := n + 2) γ * branchLift (d := n +
+          1) (Nat.sub_le s R.card) (centralProj (d := n + 1) η)
+    let wy : (Fin (n + 2) → Fin (n + 2)) → ℂ := Pi.single (fun _ : Fin (n + 2) => Fin.last (n +
+          1)) 1
+    let wy' : (Fin (n + 2 - k) → Fin (n + 2)) → ℂ := Pi.single (fun _ => Fin.last (n + 1)) 1
+    let uOf (σ : Perm (Fin s)) (F : Fin s → Fin (n + 2)) : (Fin (s - k) → Fin (n + 2)) → ℂ :=
+        fun fL => (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) (joinTail hks fL
+          (fun _ => Fin.last (n + 1)))
+    ∀ (σ : Perm (Fin s)),
+    ∀ (F : Fin s → Fin (n + 2)),
+    ∀ (fL : Fin (s - k) → Fin (n + 2)),
+    ∀ (gR : Fin (n + 2 - k) → Fin (n + 2)),
+    contractK k hks hkq (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL gR =
+      uOf σ F fL * wy' gR := by
+  classical
+  intro s n k hks hkq γ J hJk R η A_R wy wy' uOf σ F fL gR
+  unfold contractK
+  rw [Finset.sum_eq_single (fun _ : Fin k => Fin.last (n + 1))]
+  · simp only [uOf, wy, wy', Pi.single_apply]
+    have hiff : joinHead hkq (fun _ : Fin k => Fin.last (n + 1)) gR = (fun _ : Fin (n +
+      2) => Fin.last (n + 1)) ↔
+        gR = (fun _ : Fin (n + 2 - k) => Fin.last (n + 1)) := by
+      constructor
+      · intro h; funext j
+        have := congrFun h ⟨k + j.1, by omega⟩
+        have hge := joinHead_apply_ge hkq (fun _ : Fin k => Fin.last (n + 1)) gR ⟨k + j.1,
+          by omega⟩ (by simp)
+        rw [hge] at this; simpa using this
+      · intro h; subst h; funext j
+        by_cases hj : j.1 < k
+        · rw [joinHead_apply_lt hkq _ _ j hj]
+        · rw [joinHead_apply_ge hkq _ _ j (not_lt.1 hj)]
+    simp only [hiff]; split_ifs <;> simp
+  · intro d _ hd
+    have hne : joinHead hkq d gR ≠ fun _ : Fin (n + 2) => Fin.last (n + 1) := by
+      intro h; apply hd; funext i
+      have := congrFun h ⟨i.1, by omega⟩
+      rwa [joinHead_apply_lt hkq d gR ⟨i.1, by omega⟩ i.2] at this
+    simp [wy, hne]
+  · simp
+
+open scoped Classical ComplexOrder in
+private theorem marked_branch_character_sum :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {k : ℕ},
+    ∀ (hks : k ≤ s),
+    ∀ (γ : Nat.Partition s),
+    ∀ (J : Finset (ℕ × ℕ)),
+    ∀ (_hJk : J.card = k),
+    ∀ (μJ : Nat.Partition (s - k)),
+    ∀ (R : Finset (ℕ × ℕ)),
+    ∀ (η : Nat.Partition (s - R.card)),
+    let A_R := centralProj (d := n + 2) γ * branchLift (d := n +
+          1) (Nat.sub_le s R.card) (centralProj (d := n + 1) η)
+    let γd := YoungDiagram.ofPartition γ
+    let t := s - R.card
+    ∀ (ht : t ≤ s),
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    ∀ (_hCη_comm : ∀ σ : Perm (Fin t), permTensorMat (d := n + 1) σ * Cη = Cη *
+        permTensorMat (d := n + 1) σ),
+    let uOf (σ : Perm (Fin s)) (F : Fin s → Fin (n + 2)) : (Fin (s - k) → Fin (n + 2)) → ℂ :=
+        fun fL => (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) (joinTail hks fL
+          (fun _ => Fin.last (n + 1)))
+    ∀ (_hAR_perm : ∀ σ : Perm (Fin s), permTensorMat (d := n + 2) σ * A_R = A_R *
+        permTensorMat (d := n + 2) σ),
+    ∀ (_hPη_H : Pηᴴ = Pη),
+    ∀ (_hAR_idem : A_R * A_R = A_R),
+    ∀ (_hAR_H : A_Rᴴ = A_R),
+    ∀ (ht' : t ≤ s - k),
+    let γ' : Nat.Partition ((s - k) + k) :=
+            γd.toPartition (by rw [YoungDiagram.card_ofPartition, Nat.sub_add_cancel hks])
+    ∀ (_hγ' : YoungDiagram.ofPartition γ' = γd),
+    ∀ σ : Perm (Fin s),
+    ∑ F : Fin s → Fin (n + 2),
+      star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n +
+        2) μJ *ᵥ uOf σ F) =
+    Matrix.trace (centralProj (d := n + 2) μJ * insLastMat (N := s - k) (p := k) (d := n +
+      1) γ' *
+      branchLift (d := n + 1) ht' Cη) := by
+  classical
+  intro s n k hks γ J hJk μJ R η A_R γd t ht Cη Pη hCη_comm uOf hAR_perm hPη_H hAR_idem hAR_H ht'
+    γ' hγ'
+    σ
+  -- Reindex `F ↦ F ∘ σ⁻¹` (using `permTensorMat σ * A_R = A_R * permTensorMat σ`)
+  have hreindex : ∑ F : Fin s → Fin (n + 2),
+        star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n +
+          2) μJ *ᵥ uOf σ F) =
+      ∑ F : Fin s → Fin (n + 2),
+        star (centralProj (d := n + 2) μJ *ᵥ uOf 1 F) ⬝ᵥ (centralProj (d := n +
+          2) μJ *ᵥ uOf 1 F) := by
+    refine Fintype.sum_equiv (Equiv.arrowCongr σ (Equiv.refl _)) _ _ fun F => ?_
+    have hu_eq : uOf σ F = uOf 1 (F ∘ ⇑σ⁻¹) := by
+      funext fL
+      simp only [uOf, permTensorMat_one, Matrix.mulVec_mulVec, hAR_perm σ]
+      rw [← Matrix.mulVec_mulVec, Matrix.one_mul]
+      have hp : permTensorMat (d := n + 2) σ *ᵥ Pi.single F (1 : ℂ) =
+        Pi.single (F ∘ ⇑σ⁻¹) 1 := by
+        funext H
+        simp only [Matrix.mulVec, dotProduct, permTensorMat_apply, ite_mul, one_mul, zero_mul,
+          Pi.single_apply, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+        have hiff : H ∘ ⇑σ = F ↔ H = F ∘ ⇑σ⁻¹ := by
+          constructor
+          · intro h; funext x; have := congrFun h (σ⁻¹ x); simpa using this
+          · intro h; funext x; rw [h]; simp
+        simp only [hiff]
+      rw [hp]
+    rw [hu_eq]; rfl
+  rw [hreindex]
+  -- Compute `∑ F, ‖CμJ *ᵥ uOf 1 F‖² = trace (CμJ * insLastMat γ' * branchLift ht' Cη)`
+  set CμJ := centralProj (d := n + 2) μJ
+  have hu1_val : ∀ F fL, uOf 1 F fL = A_R (joinTail hks fL (fun _ => Fin.last (n +
+    1))) F := fun F fL => by
+    simp only [uOf, permTensorMat_one, Matrix.one_mulVec]
+    simp only [Matrix.mulVec, dotProduct, Pi.single_apply, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+  have hstep1 : ∀ F,
+      star (CμJ *ᵥ uOf 1 F) ⬝ᵥ (CμJ *ᵥ uOf 1 F) =
+        ∑ fL, ∑ gL, CμJ fL gL * (A_R (joinTail hks gL (fun _ => Fin.last (n + 1))) F *
+          A_Rᴴ F (joinTail hks fL (fun _ => Fin.last (n + 1)))) := fun F => by
+    rw [Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul,
+      ← Matrix.dotProduct_mulVec,
+      show CμJᴴ = CμJ from centralProj_conjTranspose μJ,
+      show CμJ * CμJ = CμJ from centralProj_mul_self μJ]
+    simp only [dotProduct, Matrix.mulVec, Pi.star_apply, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun fL _ => Finset.sum_congr rfl fun gL _ => ?_
+    rw [hu1_val F fL, hu1_val F gL]
+    simp only [Matrix.conjTranspose_apply]
+    ring
+  simp_rw [hstep1]
+  rw [Finset.sum_comm]
+  have hswap : ∀ fL, ∑ F, ∑ gL, CμJ fL gL * (A_R (joinTail hks gL (fun _ => Fin.last (n +
+    1))) F *
+        A_Rᴴ F (joinTail hks fL (fun _ => Fin.last (n + 1)))) =
+      ∑ gL, CμJ fL gL * A_R (joinTail hks gL (fun _ => Fin.last (n + 1)))
+        (joinTail hks fL (fun _ => Fin.last (n + 1))) := fun fL => by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun gL _ => ?_
+    rw [← Finset.mul_sum]
+    congr 1
+    change (A_R * A_Rᴴ) (joinTail hks gL (fun _ => Fin.last (n + 1)))
+      (joinTail hks fL (fun _ => Fin.last (n + 1))) = _
+    rw [hAR_H, hAR_idem]
+  simp_rw [hswap]
+  let e : (Fin (s - k) → Fin (n + 2)) × (Fin k → Fin (n + 2)) ≃ (Fin s → Fin (n + 2)) :=
+    { toFun := fun p => joinTail hks p.1 p.2
+      invFun := fun G => (fun i => G ⟨i.1, by omega⟩, fun j => G ⟨s - k + j.1, by omega⟩)
+      left_inv := fun ⟨a, b⟩ => Prod.ext
+        (funext fun i => joinTail_apply_lt hks a b ⟨i.1, by omega⟩ i.2)
+        (funext fun j => by
+          have := joinTail_apply_ge hks a b ⟨s - k + j.1, by omega⟩ (by simp)
+          simpa using this)
+      right_inv := fun G => funext fun x => by
+        dsimp only
+        by_cases hx : x.1 < s - k
+        · rw [joinTail_apply_lt hks _ _ x hx]
+        · have := joinTail_apply_ge hks (fun i : Fin (s - k) => G ⟨i.1, by omega⟩)
+            (fun j : Fin k => G ⟨s - k + j.1, by omega⟩) x (not_lt.1 hx)
+          rw [this]; congr 1; ext; dsimp; omega }
+  have hAR_ent : ∀ gL fL,
+      A_R (joinTail hks gL (fun _ => Fin.last (n +
+        1))) (joinTail hks fL (fun _ => Fin.last (n + 1))) =
+        (insLastMat (N := s - k) (p := k) (d := n + 1) γ' * branchLift (d := n +
+          1) ht' Cη) gL fL := by
+    intro gL fL
+    change (centralProj (d := n + 2) γ * Pη)
+      (joinTail hks gL (fun _ => Fin.last (n + 1))) (joinTail hks fL (fun _ => Fin.last
+        (n + 1))) = _
+    rw [Matrix.mul_apply]
+    rw [← Fintype.sum_equiv e _ _ (fun _ => rfl), Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl fun hL _ => ?_
+    rw [Finset.sum_eq_single (fun _ : Fin k => Fin.last (n + 1))]
+    · simp only [e, Equiv.coe_fn_mk]
+      rw [centralProj_joinTail_eq_insLastMat hks γ γ' hγ' gL hL,
+        show Pη = branchLift (d := n + 1) ht Cη from rfl,
+        branchLift_joinTail_last_eq ht' hks Cη hCη_comm hL fL]
+    · intro c _ hc
+      have hnot : ¬ ∀ j : Fin k, joinTail hks hL c ⟨s - k + j.1, by omega⟩ = Fin.last (n +
+        1) := by
+        intro hall; apply hc; funext j
+        have := hall j
+        rw [joinTail_apply_ge hks hL c ⟨s - k + j.1, by omega⟩ (by simp)] at this
+        simpa using this
+      have hP0 : Pη (joinTail hks hL c) (joinTail hks fL (fun _ => Fin.last (n + 1))) =
+        0 := by
+        have h1 : Pη (joinTail hks hL c) (joinTail hks fL (fun _ => Fin.last (n + 1))) =
+            star (Pηᴴ (joinTail hks fL (fun _ => Fin.last (n + 1))) (joinTail hks hL c)) := by
+          simp [Matrix.conjTranspose_apply]
+        rw [h1, hPη_H]
+        have h2 := branchLift_joinTail_last_eq_zero ht hks Cη fL (joinTail hks hL c) hnot
+        rw [show Pη = branchLift (d := n + 1) ht Cη from rfl, h2, star_zero]
+      simp only [e, Equiv.coe_fn_mk]
+      rw [hP0, mul_zero]
+    · simp
+  simp_rw [hAR_ent]
+  rw [Matrix.mul_assoc]
+  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply]
+
+open scoped Classical ComplexOrder in
+private theorem marked_branch_is_hermitian :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (R : Finset (ℕ × ℕ)),
+    ∀ (η : Nat.Partition (s - R.card)),
+    let t := s - R.card
+    ∀ (ht : t ≤ s),
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    Pηᴴ = Pη := by
+  classical
+  intro s n R η t ht Cη Pη
+  simp only [Pη, branchLift, Matrix.conjTranspose_smul, Matrix.conjTranspose_sum,
+    Matrix.conjTranspose_mul, permTensorMat_conjTranspose, inv_inv, star_inv₀, star_natCast]
+  congr 1; refine Finset.sum_congr rfl fun π _ => ?_
+  have hlc : (liftCoh ht Cη)ᴴ = liftCoh ht Cη := by
+    ext F G; simp only [Matrix.conjTranspose_apply, liftCoh, Matrix.of_apply]
+    split_ifs with h1 h2 h2
+    · exact congrFun (congrFun (centralProj_conjTranspose (d := n + 1) η) _) _
+    · simp
+    · simp
+    · simp
+  simp only [hlc, Matrix.mul_assoc]
+
+open scoped Classical ComplexOrder in
+private theorem marked_branch_norm_eq :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {k : ℕ},
+    ∀ (hks : k ≤ s),
+    ∀ (hkq : k ≤ n + 2),
+    ∀ (γ : Nat.Partition s),
+    ∀ (μJ : Nat.Partition (s - k)),
+    ∀ (R : Finset (ℕ × ℕ)),
+    ∀ (η : Nat.Partition (s - R.card)),
+    let A_R := centralProj (d := n + 2) γ * branchLift (d := n +
+          1) (Nat.sub_le s R.card) (centralProj (d := n + 1) η)
+    let wy : (Fin (n + 2) → Fin (n + 2)) → ℂ := Pi.single (fun _ : Fin (n + 2) => Fin.last (n +
+          1)) 1
+    let wy' : (Fin (n + 2 - k) → Fin (n + 2)) → ℂ := Pi.single (fun _ => Fin.last (n + 1)) 1
+    let uOf (σ : Perm (Fin s)) (F : Fin s → Fin (n + 2)) : (Fin (s - k) → Fin (n + 2)) → ℂ :=
+        fun fL => (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) (joinTail hks fL
+          (fun _ => Fin.last (n + 1)))
+    ∀ (_hμJ_uOf : ∀ σ F fL gR,
+          (centralProj (d := n + 2) μJ *ᵥ (fun fL' => contractK k hks hkq
+              (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL =
+            (centralProj (d := n + 2) μJ *ᵥ uOf σ F) fL * wy' gR),
+    ∀ F, markedNormSq k hks hkq μJ (A_R *ᵥ Pi.single F 1) wy =
+    (s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s),
+      star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n +
+        2) μJ *ᵥ uOf σ F) := by
+  classical
+  intro s n k hks hkq γ μJ R η A_R wy wy' uOf hμJ_uOf F
+  rw [markedNormSq_eq_markedPtQuad_one]
+  unfold markedPtQuad
+  congr 1; refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [ptQuad_one]
+  simp_rw [hμJ_uOf]
+  have hwy'_norm : ∑ gR : Fin (n + 2 - k) → Fin (n + 2), star (wy' gR) * wy' gR = 1 := by
+    rw [Finset.sum_eq_single (fun _ => Fin.last (n + 1))]
+    · simp [wy']
+    · intro g _ hne; simp [wy', hne]
+    · simp
+  simp only [star_mul', dotProduct, Pi.star_apply]
+  calc ∑ fL, ∑ gR, star ((centralProj μJ *ᵥ uOf σ F) fL) * star (wy' gR) *
+          ((centralProj μJ *ᵥ uOf σ F) fL * wy' gR)
+      = ∑ fL, (star ((centralProj μJ *ᵥ uOf σ F) fL) * (centralProj μJ *ᵥ uOf σ F) fL) *
+          ∑ gR, star (wy' gR) * wy' gR := Finset.sum_congr rfl fun fL _ => by
+            rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun gR _ => by ring
+    _ = _ := by simp_rw [hwy'_norm, mul_one]
+
+open scoped Classical ComplexOrder in
+private theorem marked_branch_norm_term :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {k : ℕ},
+    ∀ (hks : k ≤ s),
+    ∀ (hkq : k ≤ n + 2),
+    ∀ (γ : Nat.Partition s),
+    ∀ (J : Finset (ℕ × ℕ)),
+    ∀ (μJ : Nat.Partition (s - k)),
+    ∀ (R : Finset (ℕ × ℕ)),
+    ∀ (η : Nat.Partition (s - R.card)),
+    let A_R := centralProj (d := n + 2) γ * branchLift (d := n +
+          1) (Nat.sub_le s R.card) (centralProj (d := n + 1) η)
+    let wy : (Fin (n + 2) → Fin (n + 2)) → ℂ := Pi.single (fun _ : Fin (n + 2) => Fin.last (n +
+          1)) 1
+    let _γd := YoungDiagram.ofPartition γ
+    ∀ (_hJ : IsLegalRemoval (YoungDiagram.ofPartition γ) J),
+    ∀ (_hμJ : YoungDiagram.ofPartition μJ =
+          removeDiag (YoungDiagram.ofPartition γ) J),
+    ∀ (_hR : IsLegalRemoval (YoungDiagram.ofPartition γ) R),
+    ∀ (_hη : YoungDiagram.ofPartition η =
+          removeDiag (YoungDiagram.ofPartition γ) R),
+    let t := s - R.card
+    ∀ (ht : t ≤ s),
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    ∀ (_hCη_comm : ∀ σ : Perm (Fin t), permTensorMat (d := n + 1) σ * Cη = Cη *
+        permTensorMat (d := n + 1) σ),
+    ∀ (_hηcol : (YoungDiagram.ofPartition η).colLen 0 ≤ n + 1),
+    let wy' : (Fin (n + 2 - k) → Fin (n + 2)) → ℂ := Pi.single (fun _ => Fin.last (n + 1)) 1
+    let uOf (σ : Perm (Fin s)) (F : Fin s → Fin (n + 2)) : (Fin (s - k) → Fin (n + 2)) → ℂ :=
+        fun fL => (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) (joinTail hks fL
+          (fun _ => Fin.last (n + 1)))
+    ∀ (_hμJ_uOf : ∀ σ F fL gR,
+          (centralProj (d := n + 2) μJ *ᵥ (fun fL' => contractK k hks hkq
+              (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL =
+            (centralProj (d := n + 2) μJ *ᵥ uOf σ F) fL * wy' gR),
+    ∀ (_ha_Pη : ∀ σ F, Pη *ᵥ (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) =
+          permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)),
+    ∀ (ν₀ : Nat.Partition (s - k + (n + 2 - k))),
+    ∀ (_hhor_μν₀ : IsHorizStripOver (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀)),
+    ∀ (_ht' : t ≤ s - k),
+    ∀ (_hhor_ημJ : IsHorizStripOver (YoungDiagram.ofPartition η)
+          (YoungDiagram.ofPartition μJ)),
+    ∀ F σ,
+    ptQuad (centralProj (d := n + 2) ν₀) (fun fL gR => (centralProj (d := n + 2) μJ *ᵥ
+      (fun fL' => contractK k hks hkq (permTensorMat (d := n +
+        2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL) =
+    ((spechtChar ν₀ 1 / ((((s - k + (n + 2 - k)).choose (n + 2 - k) : ℕ) : ℂ) *
+      spechtChar μJ 1)) *
+      ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ)
+        (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)) *
+    (star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n +
+      2) μJ *ᵥ uOf σ F)) := by
+  classical
+  intro s n k hks hkq γ J μJ R η A_R wy γd hJ hμJ hR hη t ht Cη Pη hCη_comm hηcol wy' uOf hμJ_uOf
+    ha_Pη ν₀ hhor_μν₀ ht' hhor_ημJ
+    F σ
+  set v := centralProj (d := n + 2) μJ *ᵥ uOf σ F
+  have hfun : (fun fL gR => (centralProj (d := n + 2) μJ *ᵥ
+      (fun fL' => contractK k hks hkq (permTensorMat (d := n +
+        2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL) =
+      fun fL gR => v fL * wy' gR := funext fun fL => funext fun gR => hμJ_uOf σ F fL gR
+  rw [hfun, ptQuad_pure]
+  have hv_μJ : centralProj (d := n + 2) μJ *ᵥ v = v := by
+    simp only [v, Matrix.mulVec_mulVec, centralProj_mul_self μJ]
+  have hv_η : branchLift (d := n + 1) ht' Cη *ᵥ v = v := by
+    simp only [v]
+    rw [Matrix.mulVec_mulVec]
+    change (branchLift (d := n + 1) ht' Cη * tensorAction (centralIdempotent μJ)) *ᵥ uOf σ F = _
+    rw [← branchLift_comm_tensorAction ht' Cη (centralIdempotent μJ),
+      ← Matrix.mulVec_mulVec, branchLift_evalLast ht' hks Cη hCη_comm _ (ha_Pη σ F)]
+    rfl
+  have hwy'_star : star wy' = wy' := funext fun g => by
+    simp only [Pi.star_apply, wy', Pi.single_apply]; split_ifs <;> simp
+  have heig_v : star (prodT v wy') ⬝ᵥ (centralProj (d := n + 2) ν₀ *ᵥ prodT v wy') =
+      eigenW v wy' μJ ν₀ := by
+    unfold eigenW
+    rw [centralIdempotent_mul_comm ν₀, map_mul, ← Matrix.mulVec_mulVec,
+      tensorAction_blockLeftAlg_mulVec_prodT]
+    change _ = star (prodT v wy') ⬝ᵥ (centralProj (d := n + 2) ν₀ *ᵥ prodT (centralProj (d :=
+      n + 2) μJ *ᵥ v) wy')
+    rw [hv_μJ]
+  rw [hwy'_star, heig_v, eigenW_lastConst_of_branchLift ht' η hηcol μJ hhor_ημJ ν₀ v hv_μJ hv_η]
+  congr 1
+  have hRJ_eq : (YoungDiagram.ofPartition μJ).cells \ (YoungDiagram.ofPartition η).cells =
+    R \ J := by
+    rw [hμJ, hη, removeDiag_cells hJ, removeDiag_cells hR]
+    ext c; simp only [Finset.mem_sdiff]
+    constructor
+    · rintro ⟨⟨hcγ, hcJ⟩, hnot⟩
+      refine ⟨?_, hcJ⟩
+      by_contra hcR; exact hnot ⟨hcγ, hcR⟩
+    · rintro ⟨hcR, hcJ⟩
+      have hcγ : c ∈ γd.cells := (Finset.mem_sdiff.1 ((sdiff_removeDiag_cells hR).symm ▸ hcR)).1
+      exact ⟨⟨hcγ, hcJ⟩, fun h => h.2 hcR⟩
+  have hosf := prod_oldStripFactor_eq_sliceWeight hhor_ημJ hhor_μν₀
+  rw [hRJ_eq] at hosf
+  have hosfC := congrArg (fun r : ℚ => (r : ℂ)) hosf
+  simp only [Rat.cast_prod] at hosfC
+  by_cases hhor_ην : IsHorizStripOver (YoungDiagram.ofPartition η) (YoungDiagram.ofPartition ν₀)
+  · rw [ite_eq_left ⟨hhor_ην, hhor_μν₀.1⟩, hosfC, ite_eq_left hhor_ην]; ring
+  · rw [ite_eq_right (fun h => hhor_ην h.1), hosfC, ite_eq_right hhor_ην, Rat.cast_zero,
+      mul_zero]
+
+open scoped Classical ComplexOrder in
+private theorem marked_branch_projection_vanishes :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {k : ℕ},
+    ∀ (hks : k ≤ s),
+    ∀ (γ : Nat.Partition s),
+    ∀ (J : Finset (ℕ × ℕ)),
+    ∀ (_hJk : J.card = k),
+    ∀ (μJ : Nat.Partition (s - k)),
+    ∀ (R : Finset (ℕ × ℕ)),
+    ∀ (η : Nat.Partition (s - R.card)),
+    let A_R := centralProj (d := n + 2) γ * branchLift (d := n +
+          1) (Nat.sub_le s R.card) (centralProj (d := n + 1) η)
+    let _γd := YoungDiagram.ofPartition γ
+    ∀ (_hJ : IsLegalRemoval (YoungDiagram.ofPartition γ) J),
+    ∀ (_hμJ : YoungDiagram.ofPartition μJ =
+          removeDiag (YoungDiagram.ofPartition γ) J),
+    ∀ (_hR : IsLegalRemoval (YoungDiagram.ofPartition γ) R),
+    ∀ (_hη : YoungDiagram.ofPartition η =
+          removeDiag (YoungDiagram.ofPartition γ) R),
+    let t := s - R.card
+    ∀ (ht : t ≤ s),
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    ∀ (_hCη_comm : ∀ σ : Perm (Fin t), permTensorMat (d := n + 1) σ * Cη = Cη *
+        permTensorMat (d := n + 1) σ),
+    let uOf (σ : Perm (Fin s)) (F : Fin s → Fin (n + 2)) : (Fin (s - k) → Fin (n + 2)) → ℂ :=
+        fun fL => (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) (joinTail hks fL
+          (fun _ => Fin.last (n + 1)))
+    ∀ (_ha_Pη : ∀ σ F, Pη *ᵥ (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) =
+          permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)),
+    ¬ J ⊆ R → ∀ σ F, centralProj (d := n + 2) μJ *ᵥ uOf σ F = 0 := by
+  classical
+  intro s n k hks γ J hJk μJ R η A_R γd hJ hμJ hR hη t ht Cη Pη hCη_comm uOf ha_Pη
+    hnot σ F
+  by_cases hkR : k ≤ R.card
+  · have ht' : t ≤ s - k := by omega
+    have hu_Pη : branchLift (d := n + 1) ht' Cη *ᵥ uOf σ F = uOf σ F :=
+      branchLift_evalLast ht' hks Cη hCη_comm _ (ha_Pη σ F)
+    have hnot_hor : ¬ IsHorizStripOver (YoungDiagram.ofPartition η)
+      (YoungDiagram.ofPartition μJ) := by
+      intro hhor
+      apply hnot
+      have hle : removeDiag γd R ≤ removeDiag γd J := hη ▸ hμJ ▸ hhor.1
+      intro x hxJ
+      have hx_sdiff := (sdiff_removeDiag_cells hJ).symm ▸ hxJ
+      have hx_notR : x ∉ (removeDiag γd R).cells := fun h =>
+        (Finset.mem_sdiff.1 hx_sdiff).2 (YoungDiagram.cells_subset_iff.2 hle h)
+      exact sdiff_removeDiag_cells hR ▸ Finset.mem_sdiff.2 ⟨(Finset.mem_sdiff.1 hx_sdiff).1,
+        hx_notR⟩
+    set B := centralProj (d := n + 2) μJ * branchLift (d := n + 1) ht' Cη
+    have hB_tr0 : Matrix.trace B = 0 := by
+      rw [trace_centralProj_mul_branchLift ht' η μJ Cη hCη_comm (centralProj_mul_self η),
+        ite_eq_right hnot_hor]
+    have hB_comm : branchLift (d := n + 1) ht' Cη * centralProj (d := n + 2) μJ =
+        centralProj (d := n + 2) μJ * branchLift (d := n + 1) ht' Cη :=
+      (branchLift_comm_tensorAction ht' Cη (centralIdempotent μJ)).symm
+    have hB_H : Bᴴ = B := by
+      have hP'H : (branchLift (d := n + 1) ht' Cη)ᴴ = branchLift (d := n + 1) ht' Cη := by
+        simp only [branchLift, Matrix.conjTranspose_smul, Matrix.conjTranspose_sum,
+          Matrix.conjTranspose_mul, permTensorMat_conjTranspose, inv_inv, star_inv₀, star_natCast]
+        congr 1; refine Finset.sum_congr rfl fun π _ => ?_
+        have hlc : (liftCoh ht' Cη)ᴴ = liftCoh ht' Cη := by
+          ext a b; simp only [Matrix.conjTranspose_apply, liftCoh, Matrix.of_apply]
+          split_ifs with h1 h2 h2
+          · exact congrFun (congrFun (centralProj_conjTranspose (d := n + 1) η) _) _
+          · simp
+          · simp
+          · simp
+        simp only [hlc, Matrix.mul_assoc]
+      simp only [B, Matrix.conjTranspose_mul, hP'H, centralProj_conjTranspose, hB_comm]
+    have hB_idem : B * B = B := by
+      have hP'2 : branchLift (d := n + 1) ht' Cη * branchLift (d := n + 1) ht' Cη =
+          branchLift (d := n + 1) ht' Cη := by rw [branchLift_mul ht' _ _ hCη_comm,
+            centralProj_mul_self η]
+      calc B * B = centralProj (d := n + 2) μJ * (branchLift ht' Cη * centralProj (d := n +
+        2) μJ) * branchLift ht' Cη := by
+            simp only [B, Matrix.mul_assoc]
+        _ = (centralProj (d := n + 2) μJ * centralProj (d := n + 2) μJ) * (branchLift ht' Cη *
+          branchLift ht' Cη) := by
+            rw [hB_comm]; simp only [Matrix.mul_assoc]
+        _ = B := by rw [centralProj_mul_self μJ, hP'2]
+    have hB0 : B = 0 := by
+      open scoped ComplexOrder in
+      rw [← Matrix.trace_conjTranspose_mul_self_eq_zero_iff, hB_H, hB_idem, hB_tr0]
+    rw [← hu_Pη, Matrix.mulVec_mulVec, show centralProj (d := n + 2) μJ * branchLift ht' Cη =
+      B from rfl,
+      hB0, Matrix.zero_mulVec]
+  · -- With fewer than `k` boxes in `R`, there are too many last entries for `uOf σ F`.
+    have hu0 : uOf σ F = 0 := by
+      funext fL
+      simp only [uOf, Pi.zero_apply]
+      rw [← ha_Pη σ F]
+      simp only [Matrix.mulVec, dotProduct]
+      refine Finset.sum_eq_zero fun G _ => ?_
+      have hP0 : Pη (joinTail hks fL (fun _ => Fin.last (n + 1))) G = 0 := by
+        unfold Pη branchLift
+        rw [Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul, mul_eq_zero]; right
+        refine Finset.sum_eq_zero fun π _ => ?_
+        have hent : (permTensorMat (d := n + 2) π * liftCoh ht Cη * permTensorMat (d := n +
+          2) π⁻¹)
+              (joinTail hks fL (fun _ => Fin.last (n + 1))) G =
+            liftCoh ht Cη ((joinTail hks fL (fun _ => Fin.last (n + 1))) ∘ ⇑π) (G ∘ ⇑π) := by
+          simp only [Matrix.mul_apply, permTensorMat_apply, ite_mul, one_mul, zero_mul,
+            Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, mul_ite, mul_one, mul_zero]
+          rw [Finset.sum_eq_single (G ∘ ⇑π)]
+          · rw [ite_eq_left (_root_.funext fun x => by simp)]
+          · intro H _ hH
+            rw [ite_eq_right fun h => hH (by
+              rw [h]
+              exact _root_.funext fun x => by simp)]
+          · simp
+        rw [hent]
+        refine liftCoh_eq_zero_of_not_embed ht Cη _ _ ?_
+        rintro ⟨h1, _⟩
+        have hcard_lt : (univ.filter fun x : Fin s => (joinTail hks fL (fun _ => Fin.last (n +
+          1)) x).1 < n + 1).card ≤ s - k := by
+          have hsub : (univ.filter fun x : Fin s => (joinTail hks fL (fun _ => Fin.last (n +
+            1)) x).1 < n + 1) ⊆
+              (univ : Finset (Fin (s - k))).image (Fin.castLE (Nat.sub_le s k)) := by
+            intro x hx
+            have hlt : x.1 < s - k := by
+              by_contra hge; push Not at hge
+              have := (Finset.mem_filter.1 hx).2
+              rw [joinTail_apply_ge hks fL _ x hge] at this; simp at this
+            exact Finset.mem_image.2 ⟨⟨x.1, hlt⟩, Finset.mem_univ _, Fin.ext rfl⟩
+          exact (Finset.card_le_card hsub).trans (by
+            rw [Finset.card_image_of_injective _ (Fin.castLE_injective (Nat.sub_le s k)),
+              Finset.card_univ, Fintype.card_fin])
+        have hcard_ge : t ≤ (univ.filter fun x : Fin s => (joinTail hks fL (fun _ => Fin.last
+          (n + 1)) x).1 < n + 1).card := by
+          have hsub : (univ : Finset (Fin t)).image (fun i => π (blockEquiv ht (Sum.inl i))) ⊆
+              univ.filter fun x : Fin s => (joinTail hks fL (fun _ => Fin.last (n +
+                1)) x).1 < n + 1 := by
+            intro x hx; obtain ⟨i, _, rfl⟩ := Finset.mem_image.1 hx
+            exact Finset.mem_filter.2 ⟨Finset.mem_univ _, h1 i⟩
+          exact (by
+            rw [Finset.card_image_of_injective _ (fun _ _ h => Sum.inl.inj
+              ((blockEquiv ht).injective (π.injective h))),
+              Finset.card_univ, Fintype.card_fin] :
+              t = ((univ : Finset (Fin t)).image (fun i => π (blockEquiv ht
+                (Sum.inl i)))).card).trans_le
+            (Finset.card_le_card hsub)
+        have hR_le_s : R.card ≤ s := by have := removeDiag_card hR; omega
+        omega
+      rw [hP0, zero_mul]
+    rw [hu0, Matrix.mulVec_zero]
+
+open scoped Classical ComplexOrder in
+private theorem marked_branch_trace_sum :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {k : ℕ},
+    ∀ (hks : k ≤ s),
+    ∀ (hkq : k ≤ n + 2),
+    ∀ (γ : Nat.Partition s),
+    ∀ (J : Finset (ℕ × ℕ)),
+    ∀ (μJ : Nat.Partition (s - k)),
+    ∀ (R : Finset (ℕ × ℕ)),
+    ∀ (η : Nat.Partition (s - R.card)),
+    let A_R := centralProj (d := n + 2) γ * branchLift (d := n +
+          1) (Nat.sub_le s R.card) (centralProj (d := n + 1) η)
+    let wy : (Fin (n + 2) → Fin (n + 2)) → ℂ := Pi.single (fun _ : Fin (n + 2) => Fin.last (n +
+          1)) 1
+    let wy' : (Fin (n + 2 - k) → Fin (n + 2)) → ℂ := Pi.single (fun _ => Fin.last (n + 1)) 1
+    let uOf (σ : Perm (Fin s)) (F : Fin s → Fin (n + 2)) : (Fin (s - k) → Fin (n + 2)) → ℂ :=
+        fun fL => (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) (joinTail hks fL
+          (fun _ => Fin.last (n + 1)))
+    ∀ (_hμJ_uOf : ∀ σ F fL gR,
+          (centralProj (d := n + 2) μJ *ᵥ (fun fL' => contractK k hks hkq
+              (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL =
+            (centralProj (d := n + 2) μJ *ᵥ uOf σ F) fL * wy' gR),
+    ∀ (ν₀ : Nat.Partition (s - k + (n + 2 - k))),
+    ∀ (_hterm_eq : ∀ F σ,
+            ptQuad (centralProj (d := n + 2) ν₀) (fun fL gR => (centralProj (d := n + 2) μJ *ᵥ
+              (fun fL' => contractK k hks hkq (permTensorMat (d := n +
+                2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL) =
+            ((spechtChar ν₀ 1 / ((((s - k + (n + 2 - k)).choose (n + 2 - k) : ℕ) : ℂ) *
+              spechtChar μJ 1)) *
+              ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ)
+                (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)) *
+            (star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n +
+              2) μJ *ᵥ uOf σ F))),
+    ∑ F : Fin s → Fin (n + 2),
+      markedPtQuad k hks hkq μJ (centralProj (d := n + 2) ν₀) (A_R *ᵥ Pi.single F 1) wy =
+    ((spechtChar ν₀ 1 / ((((s - k + (n + 2 - k)).choose (n + 2 - k) : ℕ) : ℂ) *
+      spechtChar μJ 1)) *
+      ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ)
+        (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)) *
+    ∑ F : Fin s → Fin (n + 2), markedNormSq k hks hkq μJ (A_R *ᵥ Pi.single F 1) wy := by
+  classical
+  intro s n k hks hkq γ J μJ R η A_R wy wy' uOf hμJ_uOf ν₀ hterm_eq
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun F _ => ?_
+  rw [markedNormSq_eq_markedPtQuad_one]
+  unfold markedPtQuad
+  simp_rw [hterm_eq F, ← Finset.mul_sum]
+  have hpt1_F : ∀ σ, ptQuad 1 (fun fL gR => (centralProj (d := n + 2) μJ *ᵥ
+      (fun fL' => contractK k hks hkq (permTensorMat (d := n +
+        2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL) =
+      star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n +
+        2) μJ *ᵥ uOf σ F) := fun σ => by
+    rw [ptQuad_one]; simp_rw [hμJ_uOf]
+    have hwy'_norm : ∑ gR : Fin (n + 2 - k) → Fin (n + 2), star (wy' gR) * wy' gR = 1 := by
+      rw [Finset.sum_eq_single (fun _ => Fin.last (n + 1))]
+      · simp [wy']
+      · intro g _ hne; simp [wy', hne]
+      · simp
+    simp only [star_mul', dotProduct, Pi.star_apply]
+    calc ∑ fL, ∑ gR, star ((centralProj μJ *ᵥ uOf σ F) fL) * star (wy' gR) *
+            ((centralProj μJ *ᵥ uOf σ F) fL * wy' gR)
+        = ∑ fL, (star ((centralProj μJ *ᵥ uOf σ F) fL) * (centralProj μJ *ᵥ uOf σ F) fL) *
+            ∑ gR, star (wy' gR) * wy' gR := Finset.sum_congr rfl fun fL _ => by
+              rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun gR _ => by ring
+      _ = _ := by simp_rw [hwy'_norm, mul_one]
+  simp_rw [hpt1_F]; ring
+
+open scoped Classical ComplexOrder in
+private theorem marked_operator_commutes_with_permutations :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : Nat.Partition s),
+    ∀ (R : Finset (ℕ × ℕ)),
+    ∀ (η : Nat.Partition (s - R.card)),
+    let A_R := centralProj (d := n + 2) γ * branchLift (d := n +
+          1) (Nat.sub_le s R.card) (centralProj (d := n + 1) η)
+    let t := s - R.card
+    ∀ (ht : t ≤ s),
+    let Cη := centralProj (d := n + 1) η
+    let _Pη := branchLift (d := n + 1) ht Cη
+    ∀ (σ : Perm (Fin s)),
+    permTensorMat (d := n + 2) σ * A_R = A_R *
+    permTensorMat (d := n + 2) σ := by
+  classical
+  intro s n γ R η A_R t ht Cη Pη σ
+  have hCγ : permTensorMat (d := n + 2) σ * centralProj (d := n + 2) γ =
+      centralProj (d := n + 2) γ * permTensorMat (d := n + 2) σ := by
+    have := congrArg (tensorAction (d := n + 2)) (centralIdempotent_mul_comm γ
+      (MonoidAlgebra.single σ (1 : ℂ)))
+    simpa [centralProj, map_mul, tensorAction_single] using this
+  calc permTensorMat (d := n + 2) σ * A_R
+      = (permTensorMat (d := n + 2) σ * centralProj (d := n + 2) γ) * Pη := by simp only [A_R,
+        Pη, Cη, Matrix.mul_assoc]
+    _ = centralProj (d := n + 2) γ * (permTensorMat (d := n + 2) σ * Pη) := by rw [hCγ,
+      Matrix.mul_assoc]
+    _ = A_R * permTensorMat (d := n + 2) σ := by rw [branchLift_comm_permTensorMat,
+      ← Matrix.mul_assoc]
+
+open scoped Classical ComplexOrder in
+private theorem marked_operator_fixed_by_branch :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ (γ : Nat.Partition s),
+    ∀ (R : Finset (ℕ × ℕ)),
+    ∀ (η : Nat.Partition (s - R.card)),
+    let A_R := centralProj (d := n + 2) γ * branchLift (d := n +
+          1) (Nat.sub_le s R.card) (centralProj (d := n + 1) η)
+    let t := s - R.card
+    ∀ (ht : t ≤ s),
+    let Cη := centralProj (d := n + 1) η
+    let Pη := branchLift (d := n + 1) ht Cη
+    ∀ (_hPη_comm_Cγ : Pη * centralProj (d := n + 2) γ = centralProj (d := n + 2) γ * Pη),
+    ∀ (_hPη_idem : Pη * Pη = Pη),
+    ∀ (σ : Perm (Fin s)),
+    ∀ (F : Fin s → Fin (n + 2)),
+    Pη *ᵥ (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) =
+    permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1) := by
+  classical
+  intro s n γ R η A_R t ht Cη Pη hPη_comm_Cγ hPη_idem σ F
+  have hPA : Pη * A_R = A_R := by
+    change Pη * (centralProj (d := n + 2) γ * Pη) = centralProj (d := n + 2) γ * Pη
+    rw [← Matrix.mul_assoc, hPη_comm_Cγ, Matrix.mul_assoc, hPη_idem]
+  calc Pη *ᵥ (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1))
+      = (Pη * permTensorMat (d := n + 2) σ) *ᵥ (A_R *ᵥ Pi.single F 1) :=
+        Matrix.mulVec_mulVec _ _ _
+    _ = (permTensorMat (d := n + 2) σ * Pη) *ᵥ (A_R *ᵥ Pi.single F 1) := by
+          rw [← branchLift_comm_permTensorMat]
+    _ = permTensorMat (d := n + 2) σ *ᵥ ((Pη * A_R) *ᵥ Pi.single F 1) := by
+          rw [← Matrix.mulVec_mulVec _ (permTensorMat (d := n + 2) σ) Pη,
+            Matrix.mulVec_mulVec _ Pη A_R]
+    _ = permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1) := by rw [hPA]
+
 /-- **Coherent trace evaluation for `markedNormSq` and `markedPtQuad (centralProj ν₀)`**. -/
 private theorem trace_markedPtQuad_coh {s n k : ℕ} (hks : k ≤ s) (hkq : k ≤ n + 2)
     (γ : Nat.Partition s) (hγcol : (YoungDiagram.ofPartition γ).colLen 0 < n + 2)
     (J : Finset (ℕ × ℕ)) (hJ : IsLegalRemoval (YoungDiagram.ofPartition γ) J) (hJk : J.card = k)
-    (μJ : Nat.Partition (s - k)) (hμJ : YoungDiagram.ofPartition μJ = removeDiag (YoungDiagram.ofPartition γ) J)
+    (μJ : Nat.Partition (s - k)) (hμJ : YoungDiagram.ofPartition μJ =
+      removeDiag (YoungDiagram.ofPartition γ) J)
     (R : Finset (ℕ × ℕ)) (hR : IsLegalRemoval (YoungDiagram.ofPartition γ) R)
-    (η : Nat.Partition (s - R.card)) (hη : YoungDiagram.ofPartition η = removeDiag (YoungDiagram.ofPartition γ) R) :
-    let A_R := centralProj (d := n + 2) γ * branchLift (d := n + 1) (Nat.sub_le s R.card) (centralProj (d := n + 1) η)
-    let wy : (Fin (n + 2) → Fin (n + 2)) → ℂ := Pi.single (fun _ : Fin (n + 2) => Fin.last (n + 1)) 1
+    (η : Nat.Partition (s - R.card)) (hη : YoungDiagram.ofPartition η =
+      removeDiag (YoungDiagram.ofPartition γ) R) :
+    let A_R := centralProj (d := n + 2) γ * branchLift (d := n +
+      1) (Nat.sub_le s R.card) (centralProj (d := n + 1) η)
+    let wy : (Fin (n + 2) → Fin (n + 2)) → ℂ := Pi.single (fun _ : Fin (n + 2) => Fin.last (n +
+      1)) 1
     (∑ F : Fin s → Fin (n + 2), markedNormSq k hks hkq μJ (A_R *ᵥ Pi.single F 1) wy =
-      (if J ⊆ R then ((sliceWeight J R : ℚ) : ℂ) / ((s.choose k : ℕ) : ℂ) else 0) * Matrix.trace A_R) ∧
+      (if J ⊆ R then ((sliceWeight J R : ℚ) : ℂ) / ((s.choose k : ℕ) : ℂ) else 0) *
+        Matrix.trace A_R) ∧
     (∀ (ν₀ : Nat.Partition (s - k + (n + 2 - k))),
       IsHorizStripOver (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀) →
       ∑ F : Fin s → Fin (n + 2),
         markedPtQuad k hks hkq μJ (centralProj (d := n + 2) ν₀) (A_R *ᵥ Pi.single F 1) wy =
       (if J ⊆ R then
         ((sliceWeight J R : ℚ) : ℂ) / ((s.choose k : ℕ) : ℂ) *
-          (spechtChar ν₀ 1 / ((((s - k + (n + 2 - k)).choose (n + 2 - k) : ℕ) : ℂ) * spechtChar μJ 1)) *
-          ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)
+          (spechtChar ν₀ 1 / ((((s - k + (n + 2 - k)).choose (n + 2 - k) : ℕ) : ℂ) *
+            spechtChar μJ 1)) *
+          ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ)
+            (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)
       else 0) * Matrix.trace A_R) := by
   classical
   intro A_R wy
@@ -6408,75 +8468,42 @@ private theorem trace_markedPtQuad_coh {s n k : ℕ} (hks : k ≤ s) (hkq : k �
   have ht : t ≤ s := Nat.sub_le s R.card
   set Cη := centralProj (d := n + 1) η
   set Pη := branchLift (d := n + 1) ht Cη
-  have hCη_comm : ∀ σ : Perm (Fin t), permTensorMat (d := n + 1) σ * Cη = Cη * permTensorMat (d := n + 1) σ := fun σ => by
-    have := congrArg (tensorAction (d := n + 1)) (centralIdempotent_mul_comm η (MonoidAlgebra.single σ (1 : ℂ)))
+  have hCη_comm : ∀ σ : Perm (Fin t), permTensorMat (d := n + 1) σ * Cη = Cη *
+    permTensorMat (d := n + 1) σ := fun σ => by
+    have := congrArg (tensorAction (d := n + 1)) (centralIdempotent_mul_comm η
+      (MonoidAlgebra.single σ (1 : ℂ)))
     simpa [Cη, centralProj, map_mul, tensorAction_single] using this
   have hηcol : (YoungDiagram.ofPartition η).colLen 0 ≤ n + 1 := by
     rw [hη]
     have hle := (isHorizStripOver_removeDiag hR).1
     have h1 := (le_iff_rowLen_le _ _).1 hle (γd.colLen 0)
     rw [(YoungAux.rowLen_eq_zero_iff γd _).2 le_rfl] at h1
-    have h2 : (removeDiag γd R).colLen 0 ≤ γd.colLen 0 := by rw [← YoungAux.rowLen_eq_zero_iff]; omega
+    have h2 : (removeDiag γd R).colLen 0 ≤ γd.colLen 0 :=
+      by rw [← YoungAux.rowLen_eq_zero_iff]; omega
     omega
   -- Pure-tensor reduction of `contractK k` against `wy`: `u_{σ, F} ⊗ wy'`
   let wy' : (Fin (n + 2 - k) → Fin (n + 2)) → ℂ := Pi.single (fun _ => Fin.last (n + 1)) 1
   let uOf (σ : Perm (Fin s)) (F : Fin s → Fin (n + 2)) : (Fin (s - k) → Fin (n + 2)) → ℂ :=
-    fun fL => (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) (joinTail hks fL (fun _ => Fin.last (n + 1)))
+    fun fL => (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) (joinTail hks fL
+      (fun _ => Fin.last (n + 1)))
   have hck_pure : ∀ σ F fL gR,
       contractK k hks hkq (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL gR =
-        uOf σ F fL * wy' gR := fun σ F fL gR => by
-    unfold contractK
-    rw [Finset.sum_eq_single (fun _ : Fin k => Fin.last (n + 1))]
-    · simp only [uOf, wy, wy', Pi.single_apply]
-      have hiff : joinHead hkq (fun _ : Fin k => Fin.last (n + 1)) gR = (fun _ : Fin (n + 2) => Fin.last (n + 1)) ↔
-          gR = (fun _ : Fin (n + 2 - k) => Fin.last (n + 1)) := by
-        constructor
-        · intro h; funext j
-          have := congrFun h ⟨k + j.1, by omega⟩
-          have hge := joinHead_apply_ge hkq (fun _ : Fin k => Fin.last (n + 1)) gR ⟨k + j.1, by omega⟩ (by simp)
-          rw [hge] at this; simpa using this
-        · intro h; subst h; funext j
-          by_cases hj : j.1 < k
-          · rw [joinHead_apply_lt hkq _ _ j hj]
-          · rw [joinHead_apply_ge hkq _ _ j (not_lt.1 hj)]
-      simp only [hiff]; split_ifs <;> simp
-    · intro d _ hd
-      have hne : joinHead hkq d gR ≠ fun _ : Fin (n + 2) => Fin.last (n + 1) := by
-        intro h; apply hd; funext i
-        have := congrFun h ⟨i.1, by omega⟩
-        rwa [joinHead_apply_lt hkq d gR ⟨i.1, by omega⟩ i.2] at this
-      simp [wy, hne]
-    · simp
+        uOf σ F fL * wy' gR :=
+    fun σ F fL gR => @contractK_on_pure_tensor s n k hks hkq γ J hJk R η σ F fL gR
   have hμJ_uOf : ∀ σ F fL gR,
       (centralProj (d := n + 2) μJ *ᵥ (fun fL' => contractK k hks hkq
           (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL =
         (centralProj (d := n + 2) μJ *ᵥ uOf σ F) fL * wy' gR := fun σ F fL gR => by
     simp only [hck_pure, Matrix.mulVec, dotProduct, Finset.sum_mul, mul_assoc]
   -- `A_R` commutes with `permTensorMat σ`, is Hermitian, and idempotent
-  have hAR_perm : ∀ σ : Perm (Fin s), permTensorMat (d := n + 2) σ * A_R = A_R * permTensorMat (d := n + 2) σ := fun σ => by
-    have hCγ : permTensorMat (d := n + 2) σ * centralProj (d := n + 2) γ =
-        centralProj (d := n + 2) γ * permTensorMat (d := n + 2) σ := by
-      have := congrArg (tensorAction (d := n + 2)) (centralIdempotent_mul_comm γ (MonoidAlgebra.single σ (1 : ℂ)))
-      simpa [centralProj, map_mul, tensorAction_single] using this
-    calc permTensorMat (d := n + 2) σ * A_R
-        = (permTensorMat (d := n + 2) σ * centralProj (d := n + 2) γ) * Pη := by simp only [A_R, Pη, Cη, Matrix.mul_assoc]
-      _ = centralProj (d := n + 2) γ * (permTensorMat (d := n + 2) σ * Pη) := by rw [hCγ, Matrix.mul_assoc]
-      _ = A_R * permTensorMat (d := n + 2) σ := by rw [branchLift_comm_permTensorMat, ← Matrix.mul_assoc]
+  have hAR_perm : ∀ σ : Perm (Fin s), permTensorMat (d := n + 2) σ * A_R = A_R *
+    permTensorMat (d := n + 2) σ :=
+    fun σ => @marked_operator_commutes_with_permutations s n γ R η ht σ
   have hPη_comm_Cγ : Pη * centralProj (d := n + 2) γ = centralProj (d := n + 2) γ * Pη :=
     (branchLift_comm_tensorAction ht Cη (centralIdempotent γ)).symm
   have hPη_idem : Pη * Pη = Pη := by rw [branchLift_mul ht _ _ hCη_comm, centralProj_mul_self η]
-  have hPη_H : Pηᴴ = Pη := by
-    simp only [Pη, branchLift, Matrix.conjTranspose_smul, Matrix.conjTranspose_sum,
-      Matrix.conjTranspose_mul, permTensorMat_conjTranspose, inv_inv, star_inv₀, star_natCast]
-    congr 1; refine Finset.sum_congr rfl fun π _ => ?_
-    have hlc : (liftCoh ht Cη)ᴴ = liftCoh ht Cη := by
-      ext F G; simp only [Matrix.conjTranspose_apply, liftCoh, Matrix.of_apply]
-      split_ifs with h1 h2 h2
-      · exact congrFun (congrFun (centralProj_conjTranspose (d := n + 1) η) _) _
-      · simp
-      · simp
-      · simp
-    simp only [hlc, Matrix.mul_assoc]
+  have hPη_H : Pηᴴ = Pη :=
+    @marked_branch_is_hermitian s n R η ht
   have hAR_idem : A_R * A_R = A_R := by
     calc A_R * A_R = centralProj (d := n + 2) γ * (Pη * centralProj (d := n + 2) γ) * Pη := by
           simp only [A_R, Pη, Cη, Matrix.mul_assoc]
@@ -6486,269 +8513,54 @@ private theorem trace_markedPtQuad_coh {s n k : ℕ} (hks : k ≤ s) (hkq : k �
   have hAR_H : A_Rᴴ = A_R := by
     change (centralProj (d := n + 2) γ * Pη)ᴴ = centralProj (d := n + 2) γ * Pη
     rw [Matrix.conjTranspose_mul, hPη_H, centralProj_conjTranspose, hPη_comm_Cγ]
-  -- Each `a_{σ, F} := permTensorMat σ *ᵥ (A_R *ᵥ Pi.single F 1)` satisfies `Pη *ᵥ a_{σ, F} = a_{σ, F}`!
+  -- Each `a_{σ, F} := permTensorMat σ *ᵥ (A_R *ᵥ Pi.single F 1)` satisfies `Pη *ᵥ a_{σ, F} =
+  -- a_{σ, F}`!
   have ha_Pη : ∀ σ F, Pη *ᵥ (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) =
-      permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1) := fun σ F => by
-    have hPA : Pη * A_R = A_R := by
-      change Pη * (centralProj (d := n + 2) γ * Pη) = centralProj (d := n + 2) γ * Pη
-      rw [← Matrix.mul_assoc, hPη_comm_Cγ, Matrix.mul_assoc, hPη_idem]
-    calc Pη *ᵥ (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1))
-        = (Pη * permTensorMat (d := n + 2) σ) *ᵥ (A_R *ᵥ Pi.single F 1) := Matrix.mulVec_mulVec _ _ _
-      _ = (permTensorMat (d := n + 2) σ * Pη) *ᵥ (A_R *ᵥ Pi.single F 1) := by
-            rw [← branchLift_comm_permTensorMat]
-      _ = permTensorMat (d := n + 2) σ *ᵥ ((Pη * A_R) *ᵥ Pi.single F 1) := by
-            rw [← Matrix.mulVec_mulVec _ (permTensorMat (d := n + 2) σ) Pη, Matrix.mulVec_mulVec _ Pη A_R]
-      _ = permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1) := by rw [hPA]
+      permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1) :=
+    fun σ F => @marked_operator_fixed_by_branch s n γ R η ht hPη_comm_Cγ hPη_idem σ F
   -- Step 1: Prove `centralProj μJ *ᵥ uOf σ F = 0` whenever `¬ J ⊆ R`!
-  have hvanish_not_sub : ¬ J ⊆ R → ∀ σ F, centralProj (d := n + 2) μJ *ᵥ uOf σ F = 0 := by
-    intro hnot σ F
-    by_cases hkR : k ≤ R.card
-    · have ht' : t ≤ s - k := by omega
-      have hu_Pη : branchLift (d := n + 1) ht' Cη *ᵥ uOf σ F = uOf σ F :=
-        branchLift_evalLast ht' hks Cη hCη_comm _ (ha_Pη σ F)
-      have hnot_hor : ¬ IsHorizStripOver (YoungDiagram.ofPartition η) (YoungDiagram.ofPartition μJ) := by
-        intro hhor
-        apply hnot
-        have hle : removeDiag γd R ≤ removeDiag γd J := hη ▸ hμJ ▸ hhor.1
-        intro x hxJ
-        have hx_sdiff := (sdiff_removeDiag_cells hJ).symm ▸ hxJ
-        have hx_notR : x ∉ (removeDiag γd R).cells := fun h =>
-          (Finset.mem_sdiff.1 hx_sdiff).2 (YoungDiagram.cells_subset_iff.2 hle h)
-        exact sdiff_removeDiag_cells hR ▸ Finset.mem_sdiff.2 ⟨(Finset.mem_sdiff.1 hx_sdiff).1, hx_notR⟩
-      set B := centralProj (d := n + 2) μJ * branchLift (d := n + 1) ht' Cη
-      have hB_tr0 : Matrix.trace B = 0 := by
-        rw [trace_centralProj_mul_branchLift ht' η μJ Cη hCη_comm (centralProj_mul_self η),
-          ite_eq_right hnot_hor]
-      have hB_comm : branchLift (d := n + 1) ht' Cη * centralProj (d := n + 2) μJ =
-          centralProj (d := n + 2) μJ * branchLift (d := n + 1) ht' Cη :=
-        (branchLift_comm_tensorAction ht' Cη (centralIdempotent μJ)).symm
-      have hB_H : Bᴴ = B := by
-        have hP'H : (branchLift (d := n + 1) ht' Cη)ᴴ = branchLift (d := n + 1) ht' Cη := by
-          simp only [branchLift, Matrix.conjTranspose_smul, Matrix.conjTranspose_sum,
-            Matrix.conjTranspose_mul, permTensorMat_conjTranspose, inv_inv, star_inv₀, star_natCast]
-          congr 1; refine Finset.sum_congr rfl fun π _ => ?_
-          have hlc : (liftCoh ht' Cη)ᴴ = liftCoh ht' Cη := by
-            ext a b; simp only [Matrix.conjTranspose_apply, liftCoh, Matrix.of_apply]
-            split_ifs with h1 h2 h2
-            · exact congrFun (congrFun (centralProj_conjTranspose (d := n + 1) η) _) _
-            · simp
-            · simp
-            · simp
-          simp only [hlc, Matrix.mul_assoc]
-        simp only [B, Matrix.conjTranspose_mul, hP'H, centralProj_conjTranspose, hB_comm]
-      have hB_idem : B * B = B := by
-        have hP'2 : branchLift (d := n + 1) ht' Cη * branchLift (d := n + 1) ht' Cη =
-            branchLift (d := n + 1) ht' Cη := by rw [branchLift_mul ht' _ _ hCη_comm, centralProj_mul_self η]
-        calc B * B = centralProj (d := n + 2) μJ * (branchLift ht' Cη * centralProj (d := n + 2) μJ) * branchLift ht' Cη := by
-              simp only [B, Matrix.mul_assoc]
-          _ = (centralProj (d := n + 2) μJ * centralProj (d := n + 2) μJ) * (branchLift ht' Cη * branchLift ht' Cη) := by
-              rw [hB_comm]; simp only [Matrix.mul_assoc]
-          _ = B := by rw [centralProj_mul_self μJ, hP'2]
-      have hB0 : B = 0 := by
-        open scoped ComplexOrder in
-        rw [← Matrix.trace_conjTranspose_mul_self_eq_zero_iff, hB_H, hB_idem, hB_tr0]
-      rw [← hu_Pη, Matrix.mulVec_mulVec, show centralProj (d := n + 2) μJ * branchLift ht' Cη = B from rfl,
-        hB0, Matrix.zero_mulVec]
-    · -- `R.card < k`, so `joinTail fL last` has `≥ k > s - t` entries equal to `Fin.last (n + 1)`, so `uOf σ F = 0`!
-      have hu0 : uOf σ F = 0 := by
-        funext fL
-        simp only [uOf, Pi.zero_apply]
-        rw [← ha_Pη σ F]
-        simp only [Matrix.mulVec, dotProduct]
-        refine Finset.sum_eq_zero fun G _ => ?_
-        have hP0 : Pη (joinTail hks fL (fun _ => Fin.last (n + 1))) G = 0 := by
-          unfold Pη branchLift
-          rw [Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul, mul_eq_zero]; right
-          refine Finset.sum_eq_zero fun π _ => ?_
-          have hent : (permTensorMat (d := n + 2) π * liftCoh ht Cη * permTensorMat (d := n + 2) π⁻¹)
-                (joinTail hks fL (fun _ => Fin.last (n + 1))) G =
-              liftCoh ht Cη ((joinTail hks fL (fun _ => Fin.last (n + 1))) ∘ ⇑π) (G ∘ ⇑π) := by
-            simp only [Matrix.mul_apply, permTensorMat_apply, ite_mul, one_mul, zero_mul,
-              Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, mul_ite, mul_one, mul_zero]
-            rw [Finset.sum_eq_single (G ∘ ⇑π)]
-            · rw [ite_eq_left (_root_.funext fun x => by simp)]
-            · intro H _ hH; rw [ite_eq_right (fun h => hH (by rw [h]; exact _root_.funext fun x => by simp))]
-            · simp
-          rw [hent]
-          refine liftCoh_eq_zero_of_not_embed ht Cη _ _ ?_
-          rintro ⟨h1, _⟩
-          have hcard_lt : (univ.filter fun x : Fin s => (joinTail hks fL (fun _ => Fin.last (n + 1)) x).1 < n + 1).card ≤ s - k := by
-            have hsub : (univ.filter fun x : Fin s => (joinTail hks fL (fun _ => Fin.last (n + 1)) x).1 < n + 1) ⊆
-                (univ : Finset (Fin (s - k))).image (Fin.castLE (Nat.sub_le s k)) := by
-              intro x hx
-              have hlt : x.1 < s - k := by
-                by_contra hge; push Not at hge
-                have := (Finset.mem_filter.1 hx).2
-                rw [joinTail_apply_ge hks fL _ x hge] at this; simp at this
-              exact Finset.mem_image.2 ⟨⟨x.1, hlt⟩, Finset.mem_univ _, Fin.ext rfl⟩
-            exact (Finset.card_le_card hsub).trans (by
-              rw [Finset.card_image_of_injective _ (Fin.castLE_injective (Nat.sub_le s k)),
-                Finset.card_univ, Fintype.card_fin])
-          have hcard_ge : t ≤ (univ.filter fun x : Fin s => (joinTail hks fL (fun _ => Fin.last (n + 1)) x).1 < n + 1).card := by
-            have hsub : (univ : Finset (Fin t)).image (fun i => π (blockEquiv ht (Sum.inl i))) ⊆
-                univ.filter fun x : Fin s => (joinTail hks fL (fun _ => Fin.last (n + 1)) x).1 < n + 1 := by
-              intro x hx; obtain ⟨i, _, rfl⟩ := Finset.mem_image.1 hx
-              exact Finset.mem_filter.2 ⟨Finset.mem_univ _, h1 i⟩
-            exact (by
-              rw [Finset.card_image_of_injective _ (fun _ _ h => Sum.inl.inj ((blockEquiv ht).injective (π.injective h))),
-                Finset.card_univ, Fintype.card_fin] :
-                t = ((univ : Finset (Fin t)).image (fun i => π (blockEquiv ht (Sum.inl i)))).card).trans_le
-              (Finset.card_le_card hsub)
-          have hR_le_s : R.card ≤ s := by have := removeDiag_card hR; omega
-          omega
-        rw [hP0, zero_mul]
-      rw [hu0, Matrix.mulVec_zero]
+  have hvanish_not_sub : ¬ J ⊆ R → ∀ σ F, centralProj (d := n + 2) μJ *ᵥ uOf σ F = 0 :=
+    @marked_branch_projection_vanishes s n k hks γ J hJk μJ R η hJ hμJ hR hη ht hCη_comm ha_Pη
   -- Step 2: Prove Part 1 (`P = 1`, `markedNormSq`)
   have hpart1 : ∑ F : Fin s → Fin (n + 2), markedNormSq k hks hkq μJ (A_R *ᵥ Pi.single F 1) wy =
-      (if J ⊆ R then ((sliceWeight J R : ℚ) : ℂ) / ((s.choose k : ℕ) : ℂ) else 0) * Matrix.trace A_R := by
+      (if J ⊆ R then ((sliceWeight J R : ℚ) : ℂ) / ((s.choose k : ℕ) : ℂ) else 0) *
+        Matrix.trace A_R := by
     have hpt1 : ∀ F, markedNormSq k hks hkq μJ (A_R *ᵥ Pi.single F 1) wy =
         (s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s),
-          star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n + 2) μJ *ᵥ uOf σ F) := by
-      intro F
-      rw [markedNormSq_eq_markedPtQuad_one]
-      unfold markedPtQuad
-      congr 1; refine Finset.sum_congr rfl fun σ _ => ?_
-      rw [ptQuad_one]
-      simp_rw [hμJ_uOf]
-      have hwy'_norm : ∑ gR : Fin (n + 2 - k) → Fin (n + 2), star (wy' gR) * wy' gR = 1 := by
-        rw [Finset.sum_eq_single (fun _ => Fin.last (n + 1))]
-        · simp [wy']
-        · intro g _ hne; simp [wy', hne]
-        · simp
-      simp only [star_mul', dotProduct, Pi.star_apply]
-      calc ∑ fL, ∑ gR, star ((centralProj μJ *ᵥ uOf σ F) fL) * star (wy' gR) *
-              ((centralProj μJ *ᵥ uOf σ F) fL * wy' gR)
-          = ∑ fL, (star ((centralProj μJ *ᵥ uOf σ F) fL) * (centralProj μJ *ᵥ uOf σ F) fL) *
-              ∑ gR, star (wy' gR) * wy' gR := Finset.sum_congr rfl fun fL _ => by
-                rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun gR _ => by ring
-        _ = _ := by simp_rw [hwy'_norm, mul_one]
+          star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n +
+            2) μJ *ᵥ uOf σ F) :=
+      @marked_branch_norm_eq s n k hks hkq γ μJ R η hμJ_uOf
     simp_rw [hpt1]
     by_cases hJR : J ⊆ R
     · rw [ite_eq_left hJR]
       have hkR : k ≤ R.card := hJk ▸ Finset.card_le_card hJR
       have ht' : t ≤ s - k := by omega
-      have hhor_ημJ : IsHorizStripOver (YoungDiagram.ofPartition η) (YoungDiagram.ofPartition μJ) := by
+      have hhor_ημJ : IsHorizStripOver (YoungDiagram.ofPartition η)
+        (YoungDiagram.ofPartition μJ) := by
         rw [hη, hμJ]
         have hle : removeDiag γd R ≤ removeDiag γd J := by
           rw [← YoungDiagram.cells_subset_iff, removeDiag_cells hR, removeDiag_cells hJ]
           exact Finset.sdiff_subset_sdiff Subset.rfl hJR
         refine ⟨hle, fun x hx y hy hcol => ?_⟩
-        have hsub : (removeDiag γd J).cells \ (removeDiag γd R).cells ⊆ γd.cells \ (removeDiag γd R).cells :=
-          Finset.sdiff_subset_sdiff (YoungDiagram.cells_subset_iff.2 (isHorizStripOver_removeDiag hJ).1) Subset.rfl
+        have hsub : (removeDiag γd J).cells \ (removeDiag γd R).cells ⊆ γd.cells \
+          (removeDiag γd R).cells :=
+          Finset.sdiff_subset_sdiff (YoungDiagram.cells_subset_iff.2
+            (isHorizStripOver_removeDiag hJ).1) Subset.rfl
         exact (isHorizStripOver_removeDiag hR).2 x (hsub hx) y (hsub hy) hcol
-      -- Sum over `F` is independent of `σ`, and equals `Matrix.trace (centralProj μJ * insLastMat γ' * branchLift ht' Cη)`!
+      -- Sum over `F` is independent of `σ`, and equals `Matrix.trace (centralProj μJ *
+      -- insLastMat γ' * branchLift ht' Cη)`!
       let γ' : Nat.Partition ((s - k) + k) :=
         γd.toPartition (by rw [YoungDiagram.card_ofPartition, Nat.sub_add_cancel hks])
       have hγ' : YoungDiagram.ofPartition γ' = γd := YoungDiagram.ofPartition_toPartition _
       have hsum_F_eq : ∀ σ : Perm (Fin s),
           ∑ F : Fin s → Fin (n + 2),
-            star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n + 2) μJ *ᵥ uOf σ F) =
-          Matrix.trace (centralProj (d := n + 2) μJ * insLastMat (N := s - k) (p := k) (d := n + 1) γ' *
-            branchLift (d := n + 1) ht' Cη) := by
-        intro σ
-        -- Reindex `F ↦ F ∘ σ⁻¹` (using `permTensorMat σ * A_R = A_R * permTensorMat σ`)
-        have hreindex : ∑ F : Fin s → Fin (n + 2),
-              star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n + 2) μJ *ᵥ uOf σ F) =
-            ∑ F : Fin s → Fin (n + 2),
-              star (centralProj (d := n + 2) μJ *ᵥ uOf 1 F) ⬝ᵥ (centralProj (d := n + 2) μJ *ᵥ uOf 1 F) := by
-          refine Fintype.sum_equiv (Equiv.arrowCongr σ (Equiv.refl _)) _ _ fun F => ?_
-          have hu_eq : uOf σ F = uOf 1 (F ∘ ⇑σ⁻¹) := by
-            funext fL
-            simp only [uOf, permTensorMat_one, Matrix.mulVec_mulVec, hAR_perm σ]
-            rw [← Matrix.mulVec_mulVec, Matrix.one_mul]
-            have hp : permTensorMat (d := n + 2) σ *ᵥ Pi.single F (1 : ℂ) = Pi.single (F ∘ ⇑σ⁻¹) 1 := by
-              funext H
-              simp only [Matrix.mulVec, dotProduct, permTensorMat_apply, ite_mul, one_mul, zero_mul,
-                Pi.single_apply, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-              have hiff : H ∘ ⇑σ = F ↔ H = F ∘ ⇑σ⁻¹ := by
-                constructor
-                · intro h; funext x; have := congrFun h (σ⁻¹ x); simpa using this
-                · intro h; funext x; rw [h]; simp
-              simp only [hiff]
-            rw [hp]
-          rw [hu_eq]; rfl
-        rw [hreindex]
-        -- Compute `∑ F, ‖CμJ *ᵥ uOf 1 F‖² = trace (CμJ * insLastMat γ' * branchLift ht' Cη)`
-        set CμJ := centralProj (d := n + 2) μJ
-        have hu1_val : ∀ F fL, uOf 1 F fL = A_R (joinTail hks fL (fun _ => Fin.last (n + 1))) F := fun F fL => by
-          simp only [uOf, permTensorMat_one, Matrix.one_mulVec]
-          simp only [Matrix.mulVec, dotProduct, Pi.single_apply, mul_ite, mul_one, mul_zero,
-            Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-        have hstep1 : ∀ F,
-            star (CμJ *ᵥ uOf 1 F) ⬝ᵥ (CμJ *ᵥ uOf 1 F) =
-              ∑ fL, ∑ gL, CμJ fL gL * (A_R (joinTail hks gL (fun _ => Fin.last (n + 1))) F *
-                A_Rᴴ F (joinTail hks fL (fun _ => Fin.last (n + 1)))) := fun F => by
-          rw [Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul,
-            ← Matrix.dotProduct_mulVec,
-            show CμJᴴ = CμJ from centralProj_conjTranspose μJ,
-            show CμJ * CμJ = CμJ from centralProj_mul_self μJ]
-          simp only [dotProduct, Matrix.mulVec, Pi.star_apply, Finset.mul_sum]
-          refine Finset.sum_congr rfl fun fL _ => Finset.sum_congr rfl fun gL _ => ?_
-          rw [hu1_val F fL, hu1_val F gL]
-          simp only [Matrix.conjTranspose_apply]
-          ring
-        simp_rw [hstep1]
-        rw [Finset.sum_comm]
-        have hswap : ∀ fL, ∑ F, ∑ gL, CμJ fL gL * (A_R (joinTail hks gL (fun _ => Fin.last (n + 1))) F *
-              A_Rᴴ F (joinTail hks fL (fun _ => Fin.last (n + 1)))) =
-            ∑ gL, CμJ fL gL * A_R (joinTail hks gL (fun _ => Fin.last (n + 1)))
-              (joinTail hks fL (fun _ => Fin.last (n + 1))) := fun fL => by
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun gL _ => ?_
-          rw [← Finset.mul_sum]
-          congr 1
-          change (A_R * A_Rᴴ) (joinTail hks gL (fun _ => Fin.last (n + 1)))
-            (joinTail hks fL (fun _ => Fin.last (n + 1))) = _
-          rw [hAR_H, hAR_idem]
-        simp_rw [hswap]
-        let e : (Fin (s - k) → Fin (n + 2)) × (Fin k → Fin (n + 2)) ≃ (Fin s → Fin (n + 2)) :=
-          { toFun := fun p => joinTail hks p.1 p.2
-            invFun := fun G => (fun i => G ⟨i.1, by omega⟩, fun j => G ⟨s - k + j.1, by omega⟩)
-            left_inv := fun ⟨a, b⟩ => Prod.ext
-              (funext fun i => joinTail_apply_lt hks a b ⟨i.1, by omega⟩ i.2)
-              (funext fun j => by
-                have := joinTail_apply_ge hks a b ⟨s - k + j.1, by omega⟩ (by simp)
-                simpa using this)
-            right_inv := fun G => funext fun x => by
-              dsimp only
-              by_cases hx : x.1 < s - k
-              · rw [joinTail_apply_lt hks _ _ x hx]
-              · have := joinTail_apply_ge hks (fun i : Fin (s - k) => G ⟨i.1, by omega⟩)
-                  (fun j : Fin k => G ⟨s - k + j.1, by omega⟩) x (not_lt.1 hx)
-                rw [this]; congr 1; ext; dsimp; omega }
-        have hAR_ent : ∀ gL fL,
-            A_R (joinTail hks gL (fun _ => Fin.last (n + 1))) (joinTail hks fL (fun _ => Fin.last (n + 1))) =
-              (insLastMat (N := s - k) (p := k) (d := n + 1) γ' * branchLift (d := n + 1) ht' Cη) gL fL := by
-          intro gL fL
-          change (centralProj (d := n + 2) γ * Pη)
-            (joinTail hks gL (fun _ => Fin.last (n + 1))) (joinTail hks fL (fun _ => Fin.last (n + 1))) = _
-          rw [Matrix.mul_apply]
-          rw [← Fintype.sum_equiv e _ _ (fun _ => rfl), Fintype.sum_prod_type]
-          refine Finset.sum_congr rfl fun hL _ => ?_
-          rw [Finset.sum_eq_single (fun _ : Fin k => Fin.last (n + 1))]
-          · simp only [e, Equiv.coe_fn_mk]
-            rw [centralProj_joinTail_eq_insLastMat hks γ γ' hγ' gL hL,
-              show Pη = branchLift (d := n + 1) ht Cη from rfl,
-              branchLift_joinTail_last_eq ht' hks Cη hCη_comm hL fL]
-          · intro c _ hc
-            have hnot : ¬ ∀ j : Fin k, joinTail hks hL c ⟨s - k + j.1, by omega⟩ = Fin.last (n + 1) := by
-              intro hall; apply hc; funext j
-              have := hall j
-              rw [joinTail_apply_ge hks hL c ⟨s - k + j.1, by omega⟩ (by simp)] at this
-              simpa using this
-            have hP0 : Pη (joinTail hks hL c) (joinTail hks fL (fun _ => Fin.last (n + 1))) = 0 := by
-              have h1 : Pη (joinTail hks hL c) (joinTail hks fL (fun _ => Fin.last (n + 1))) =
-                  star (Pηᴴ (joinTail hks fL (fun _ => Fin.last (n + 1))) (joinTail hks hL c)) := by
-                simp [Matrix.conjTranspose_apply]
-              rw [h1, hPη_H]
-              have h2 := branchLift_joinTail_last_eq_zero ht hks Cη fL (joinTail hks hL c) hnot
-              rw [show Pη = branchLift (d := n + 1) ht Cη from rfl, h2, star_zero]
-            simp only [e, Equiv.coe_fn_mk]
-            rw [hP0, mul_zero]
-          · simp
-        simp_rw [hAR_ent]
-        rw [Matrix.mul_assoc]
-        simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply]
+            star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n +
+              2) μJ *ᵥ uOf σ F) =
+          Matrix.trace (centralProj (d := n + 2) μJ * insLastMat (N := s - k) (p := k) (d := n +
+            1) γ' *
+            branchLift (d := n + 1) ht' Cη) :=
+        @marked_branch_character_sum s n k hks γ J hJk μJ R η ht hCη_comm hAR_perm hPη_H hAR_idem
+          hAR_H ht' hγ'
       simp_rw [← Finset.mul_sum]
       rw [Finset.sum_comm]
       simp_rw [hsum_F_eq]
@@ -6757,12 +8569,15 @@ private theorem trace_markedPtQuad_coh {s n k : ℕ} (hks : k ≤ s) (hkq : k �
       rw [centralProj_mul_insLastMat_mul_branchLift ht' η hηcol μJ hhor_ημJ γ']
       have hcond : IsHorizStripOver (YoungDiagram.ofPartition η) (YoungDiagram.ofPartition γ') ∧
           YoungDiagram.ofPartition μJ ≤ YoungDiagram.ofPartition γ' := by
-        rw [hγ', hη, hμJ]; exact ⟨isHorizStripOver_removeDiag hR, (isHorizStripOver_removeDiag hJ).1⟩
+        rw [hγ', hη, hμJ]; exact ⟨isHorizStripOver_removeDiag hR,
+          (isHorizStripOver_removeDiag hJ).1⟩
       rw [ite_eq_left hcond, Matrix.trace_smul, smul_eq_mul,
-        trace_centralProj_mul_branchLift ht' η μJ Cη hCη_comm (centralProj_mul_self η), ite_eq_left hhor_ημJ,
+        trace_centralProj_mul_branchLift ht' η μJ Cη hCη_comm (centralProj_mul_self η),
+          ite_eq_left hhor_ημJ,
         trace_centralProj_mul_branchLift ht η γ Cη hCη_comm (centralProj_mul_self η),
         ite_eq_left (hη ▸ isHorizStripOver_removeDiag hR)]
-      have hsd1 : (YoungDiagram.ofPartition γ').cells \ (YoungDiagram.ofPartition μJ).cells = J := by
+      have hsd1 : (YoungDiagram.ofPartition γ').cells \ (YoungDiagram.ofPartition μJ).cells =
+        J := by
         rw [hγ', hμJ]; exact sdiff_removeDiag_cells hJ
       have hsd2 : (YoungDiagram.ofPartition γ').cells \ (YoungDiagram.ofPartition η).cells = R := by
         rw [hγ', hη]; exact sdiff_removeDiag_cells hR
@@ -6779,97 +8594,45 @@ private theorem trace_markedPtQuad_coh {s n k : ℕ} (hks : k ≤ s) (hkq : k �
       refine Finset.sum_eq_zero fun F _ => ?_
       rw [mul_eq_zero]; right
       refine Finset.sum_eq_zero fun σ _ => by rw [hvanish_not_sub hJR σ F]; simp
-  -- Step 3: Prove Part 2 (`P = centralProj ν₀`) directly from `hpart1` + `eigenW_lastConst_of_branchLift`!
+  -- Step 3: Prove Part 2 (`P = centralProj ν₀`) directly from `hpart1` +
+  -- `eigenW_lastConst_of_branchLift`!
   refine ⟨hpart1, fun ν₀ hhor_μν₀ => ?_⟩
   by_cases hJR : J ⊆ R
   · rw [ite_eq_left hJR]
     have hkR : k ≤ R.card := hJk ▸ Finset.card_le_card hJR
     have ht' : t ≤ s - k := by omega
-    have hhor_ημJ : IsHorizStripOver (YoungDiagram.ofPartition η) (YoungDiagram.ofPartition μJ) := by
+    have hhor_ημJ : IsHorizStripOver (YoungDiagram.ofPartition η)
+      (YoungDiagram.ofPartition μJ) := by
       rw [hη, hμJ]
       have hle : removeDiag γd R ≤ removeDiag γd J := by
         rw [← YoungDiagram.cells_subset_iff, removeDiag_cells hR, removeDiag_cells hJ]
         exact Finset.sdiff_subset_sdiff Subset.rfl hJR
       refine ⟨hle, fun x hx y hy hcol => ?_⟩
-      have hsub : (removeDiag γd J).cells \ (removeDiag γd R).cells ⊆ γd.cells \ (removeDiag γd R).cells :=
-        Finset.sdiff_subset_sdiff (YoungDiagram.cells_subset_iff.2 (isHorizStripOver_removeDiag hJ).1) Subset.rfl
+      have hsub : (removeDiag γd J).cells \ (removeDiag γd R).cells ⊆ γd.cells \
+        (removeDiag γd R).cells :=
+        Finset.sdiff_subset_sdiff (YoungDiagram.cells_subset_iff.2
+          (isHorizStripOver_removeDiag hJ).1) Subset.rfl
       exact (isHorizStripOver_removeDiag hR).2 x (hsub hx) y (hsub hy) hcol
     have hterm_eq : ∀ F σ,
         ptQuad (centralProj (d := n + 2) ν₀) (fun fL gR => (centralProj (d := n + 2) μJ *ᵥ
-          (fun fL' => contractK k hks hkq (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL) =
-        ((spechtChar ν₀ 1 / ((((s - k + (n + 2 - k)).choose (n + 2 - k) : ℕ) : ℂ) * spechtChar μJ 1)) *
-          ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)) *
-        (star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n + 2) μJ *ᵥ uOf σ F)) := by
-      intro F σ
-      set v := centralProj (d := n + 2) μJ *ᵥ uOf σ F
-      have hfun : (fun fL gR => (centralProj (d := n + 2) μJ *ᵥ
-          (fun fL' => contractK k hks hkq (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL) =
-          fun fL gR => v fL * wy' gR := funext fun fL => funext fun gR => hμJ_uOf σ F fL gR
-      rw [hfun, ptQuad_pure]
-      have hv_μJ : centralProj (d := n + 2) μJ *ᵥ v = v := by
-        simp only [v, Matrix.mulVec_mulVec, centralProj_mul_self μJ]
-      have hv_η : branchLift (d := n + 1) ht' Cη *ᵥ v = v := by
-        simp only [v]
-        rw [Matrix.mulVec_mulVec]
-        change (branchLift (d := n + 1) ht' Cη * tensorAction (centralIdempotent μJ)) *ᵥ uOf σ F = _
-        rw [← branchLift_comm_tensorAction ht' Cη (centralIdempotent μJ),
-          ← Matrix.mulVec_mulVec, branchLift_evalLast ht' hks Cη hCη_comm _ (ha_Pη σ F)]
-        rfl
-      have hwy'_star : star wy' = wy' := funext fun g => by
-        simp only [Pi.star_apply, wy', Pi.single_apply]; split_ifs <;> simp
-      have heig_v : star (prodT v wy') ⬝ᵥ (centralProj (d := n + 2) ν₀ *ᵥ prodT v wy') =
-          eigenW v wy' μJ ν₀ := by
-        unfold eigenW
-        rw [centralIdempotent_mul_comm ν₀, map_mul, ← Matrix.mulVec_mulVec,
-          tensorAction_blockLeftAlg_mulVec_prodT]
-        change _ = star (prodT v wy') ⬝ᵥ (centralProj (d := n + 2) ν₀ *ᵥ prodT (centralProj (d := n + 2) μJ *ᵥ v) wy')
-        rw [hv_μJ]
-      rw [hwy'_star, heig_v, eigenW_lastConst_of_branchLift ht' η hηcol μJ hhor_ημJ ν₀ v hv_μJ hv_η]
-      congr 1
-      have hRJ_eq : (YoungDiagram.ofPartition μJ).cells \ (YoungDiagram.ofPartition η).cells = R \ J := by
-        rw [hμJ, hη, removeDiag_cells hJ, removeDiag_cells hR]
-        ext c; simp only [Finset.mem_sdiff]
-        constructor
-        · rintro ⟨⟨hcγ, hcJ⟩, hnot⟩
-          refine ⟨?_, hcJ⟩
-          by_contra hcR; exact hnot ⟨hcγ, hcR⟩
-        · rintro ⟨hcR, hcJ⟩
-          have hcγ : c ∈ γd.cells := (Finset.mem_sdiff.1 ((sdiff_removeDiag_cells hR).symm ▸ hcR)).1
-          exact ⟨⟨hcγ, hcJ⟩, fun h => h.2 hcR⟩
-      have hosf := prod_oldStripFactor_eq_sliceWeight hhor_ημJ hhor_μν₀
-      rw [hRJ_eq] at hosf
-      have hosfC := congrArg (fun r : ℚ => (r : ℂ)) hosf
-      simp only [Rat.cast_prod] at hosfC
-      by_cases hhor_ην : IsHorizStripOver (YoungDiagram.ofPartition η) (YoungDiagram.ofPartition ν₀)
-      · rw [ite_eq_left ⟨hhor_ην, hhor_μν₀.1⟩, hosfC, ite_eq_left hhor_ην]; ring
-      · rw [ite_eq_right (fun h => hhor_ην h.1), hosfC, ite_eq_right hhor_ην, Rat.cast_zero, mul_zero]
+          (fun fL' => contractK k hks hkq (permTensorMat (d := n +
+            2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL) =
+        ((spechtChar ν₀ 1 / ((((s - k + (n + 2 - k)).choose (n + 2 - k) : ℕ) : ℂ) *
+          spechtChar μJ 1)) *
+          ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ)
+            (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)) *
+        (star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n +
+          2) μJ *ᵥ uOf σ F)) :=
+      @marked_branch_norm_term s n k hks hkq γ J μJ R η hJ hμJ hR hη ht hCη_comm hηcol hμJ_uOf
+        ha_Pη ν₀ hhor_μν₀ ht' hhor_ημJ
     have hsum_eq : ∑ F : Fin s → Fin (n + 2),
           markedPtQuad k hks hkq μJ (centralProj (d := n + 2) ν₀) (A_R *ᵥ Pi.single F 1) wy =
-        ((spechtChar ν₀ 1 / ((((s - k + (n + 2 - k)).choose (n + 2 - k) : ℕ) : ℂ) * spechtChar μJ 1)) *
-          ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)) *
-        ∑ F : Fin s → Fin (n + 2), markedNormSq k hks hkq μJ (A_R *ᵥ Pi.single F 1) wy := by
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun F _ => ?_
-      rw [markedNormSq_eq_markedPtQuad_one]
-      unfold markedPtQuad
-      simp_rw [hterm_eq F, ← Finset.mul_sum]
-      have hpt1_F : ∀ σ, ptQuad 1 (fun fL gR => (centralProj (d := n + 2) μJ *ᵥ
-          (fun fL' => contractK k hks hkq (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL) =
-          star (centralProj (d := n + 2) μJ *ᵥ uOf σ F) ⬝ᵥ (centralProj (d := n + 2) μJ *ᵥ uOf σ F) := fun σ => by
-        rw [ptQuad_one]; simp_rw [hμJ_uOf]
-        have hwy'_norm : ∑ gR : Fin (n + 2 - k) → Fin (n + 2), star (wy' gR) * wy' gR = 1 := by
-          rw [Finset.sum_eq_single (fun _ => Fin.last (n + 1))]
-          · simp [wy']
-          · intro g _ hne; simp [wy', hne]
-          · simp
-        simp only [star_mul', dotProduct, Pi.star_apply]
-        calc ∑ fL, ∑ gR, star ((centralProj μJ *ᵥ uOf σ F) fL) * star (wy' gR) *
-                ((centralProj μJ *ᵥ uOf σ F) fL * wy' gR)
-            = ∑ fL, (star ((centralProj μJ *ᵥ uOf σ F) fL) * (centralProj μJ *ᵥ uOf σ F) fL) *
-                ∑ gR, star (wy' gR) * wy' gR := Finset.sum_congr rfl fun fL _ => by
-                  rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun gR _ => by ring
-          _ = _ := by simp_rw [hwy'_norm, mul_one]
-      simp_rw [hpt1_F]; ring
+        ((spechtChar ν₀ 1 / ((((s - k + (n + 2 - k)).choose (n + 2 - k) : ℕ) : ℂ) *
+          spechtChar μJ 1)) *
+          ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ)
+            (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)) *
+        ∑ F : Fin s → Fin (n + 2), markedNormSq k hks hkq μJ (A_R *ᵥ Pi.single F 1) wy :=
+      @marked_branch_trace_sum s n k hks hkq γ J μJ R η hμJ_uOf ν₀ hterm_eq
     rw [hsum_eq, hpart1, ite_eq_left hJR]; ring
   · rw [ite_eq_right hJR, zero_mul]
     refine Finset.sum_eq_zero fun F _ => ?_
@@ -6877,10 +8640,299 @@ private theorem trace_markedPtQuad_coh {s n k : ℕ} (hks : k ≤ s) (hkq : k �
     rw [mul_eq_zero]; right
     refine Finset.sum_eq_zero fun σ _ => ?_
     have h0 : (fun fL gR => (centralProj (d := n + 2) μJ *ᵥ
-        (fun fL' => contractK k hks hkq (permTensorMat (d := n + 2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL) =
+        (fun fL' => contractK k hks hkq (permTensorMat (d := n +
+          2) σ *ᵥ (A_R *ᵥ Pi.single F 1)) wy fL' gR)) fL) =
         fun _ _ => 0 := by
       funext fL gR; rw [hμJ_uOf, hvanish_not_sub hJR σ F]; simp
     rw [h0]; simp [ptQuad]
+
+open scoped Classical in
+private theorem invert_coherent_branch_coefficients :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {_k : ℕ},
+    ∀ (γ : s.Partition),
+    ∀ (rhsVal : Finset (ℕ × ℕ) → ℂ),
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hγcol : γd.colLen 0 < n + 2),
+    ∀ (_hγrow : γd.rowLen 0 ≤ n + 2),
+    let q := n + 2
+    let c : ℂ := ((n + 1).factorial : ℂ) ^ s
+    ∀ (hdual_card : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
+          (dualStripDiag γd s q X).card = s * (n + 1) + q),
+    let dualPart (X : Finset (ℕ × ℕ)) (hX : IsLegalRemoval γd X) : Nat.Partition (s * (n + 1) +
+      q) :=
+        (dualStripDiag γd s q X).toPartition (hdual_card X hX)
+    ∀ (cQ : (s * (n + 1) + (n + 2)).Partition → ℂ),
+    let cQ' (X : Finset (ℕ × ℕ)) : ℂ :=
+        if hX : IsLegalRemoval γd X then cQ (dualPart X hX) else 0
+    ∀ (_hC_eq : ∀ (R : Finset (ℕ × ℕ)) (_hR : IsLegalRemoval γd R),
+          c * ∑ S ∈ R.powerset, ((cohMatC q q R S : ℚ) : ℂ) * cQ' S = rhsVal R),
+    ∀ (T : Finset (ℕ × ℕ)) (hT : IsLegalRemoval γd T),
+    c * cQ (dualPart T hT) =
+      ∑ R ∈ T.powerset, ((cohMatB q q T R : ℚ) : ℂ) * rhsVal R := by
+  classical
+  intro s n k γ rhsVal γd hγcol hγrow q c hdual_card dualPart cQ cQ' hC_eq T hT
+  have hT_full := subset_fullStrip_of_isLegalRemoval hT
+  have hInj : Set.InjOn boxContent (T : Set (ℕ × ℕ)) :=
+    (boxContent_injOn_fullStrip γd).mono (Finset.coe_subset.2 hT_full)
+  have hTq : T.card ≤ q := (card_le_rowLen_of_isLegalRemoval hT).trans hγrow
+  have hpos : ∀ x ∈ T, (0 : ℤ) < (q : ℤ) - 1 + boxContent x := fun x hx => by
+    have hxF := hT_full hx
+    simp only [fullStrip, Finset.mem_image, Finset.mem_range] at hxF
+    obtain ⟨j, _, rfl⟩ := hxF
+    have hle := γd.colLen_anti 0 j (Nat.zero_le _)
+    simp only [boxContent]; omega
+  have hB_zero_not_leg : ∀ R ∈ T.powerset, ¬ IsLegalRemoval γd R → cohMatB q q T R = 0 :=
+    fun R hR hnot => by
+    have hRT := Finset.mem_powerset.1 hR
+    simp only [cohMatB, hRT, ↓reduceIte,
+      sliceWeight_eq_zero_of_not_isLegalRemoval_subset hRT hT hnot, mul_zero, zero_div, zero_mul]
+  symm
+  calc ∑ R ∈ T.powerset, ((cohMatB q q T R : ℚ) : ℂ) * rhsVal R
+      = ∑ R ∈ T.powerset, ((cohMatB q q T R : ℚ) : ℂ) *
+          (c * ∑ S ∈ R.powerset, ((cohMatC q q R S : ℚ) : ℂ) * cQ' S) := by
+        refine Finset.sum_congr rfl fun R hR => ?_
+        by_cases hRleg : IsLegalRemoval γd R
+        · rw [hC_eq R hRleg]
+        · rw [hB_zero_not_leg R hR hRleg, Rat.cast_zero, zero_mul, zero_mul]
+    _ = c * ∑ R ∈ T.powerset, ∑ S ∈ T.powerset,
+          ((cohMatB q q T R : ℚ) : ℂ) * ((cohMatC q q R S : ℚ) : ℂ) * cQ' S := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun R hR => ?_
+        have hRT := Finset.mem_powerset.1 hR
+        have hsub_sum : ∑ S ∈ R.powerset, ((cohMatC q q R S : ℚ) : ℂ) * cQ' S =
+            ∑ S ∈ T.powerset, ((cohMatC q q R S : ℚ) : ℂ) * cQ' S := by
+          refine Finset.sum_subset (Finset.powerset_mono.2 hRT) fun S _ hSR => ?_
+          have hnot : ¬ S ⊆ R := fun h => hSR (Finset.mem_powerset.2 h)
+          simp [cohMatC, hnot]
+        rw [hsub_sum, Finset.mul_sum, Finset.mul_sum]
+        conv_rhs => rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun S _ => by ring
+    _ = c * ∑ S ∈ T.powerset,
+          (∑ R ∈ T.powerset, ((cohMatB q q T R : ℚ) : ℂ) * ((cohMatC q q R S : ℚ) : ℂ)) *
+            cQ' S := by
+        congr 1; rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl fun S _ => by rw [Finset.sum_mul]
+    _ = c * ∑ S ∈ T.powerset, (if T = S then (1 : ℂ) else 0) * cQ' S := by
+        congr 1; refine Finset.sum_congr rfl fun S hS => ?_
+        have hbc := congrArg (fun r : ℚ => (r : ℂ))
+          (cohMatB_mul_cohMatC q q (Finset.mem_powerset.1 hS) hInj hTq hpos)
+        simp only [Rat.cast_sum, Rat.cast_mul, apply_ite (Rat.cast : ℚ → ℂ), Rat.cast_one,
+          Rat.cast_zero] at hbc
+        rw [hbc]
+    _ = c * cQ (dualPart T hT) := by
+        congr 1
+        rw [Finset.sum_eq_single T]
+        · simp [cQ', hT]
+        · intro S _ hne; simp [Ne.symm hne]
+        · intro h; exact absurd (Finset.mem_powerset.2 (Subset.refl T)) h
+
+open scoped Classical ComplexOrder in
+private theorem coherent_eigenWeight_eq :
+    ∀ {s : ℕ},
+    ∀ {n : ℕ},
+    ∀ {k : ℕ},
+    ∀ (hks : k ≤ s),
+    ∀ (hkq : k ≤ n + 2),
+    ∀ (γ : Nat.Partition s),
+    ∀ (μc : Nat.Partition (s * (n + 1))),
+    ∀ (μJ : Nat.Partition (s - k)),
+    ∀ (P : Matrix (Fin (s - k + (n + 2 - k)) → Fin (n + 2))
+                    (Fin (s - k + (n + 2 - k)) → Fin (n + 2)) ℂ),
+    ∀ (rhsVal : Finset (ℕ × ℕ) → ℂ),
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (_hγcol : (YoungDiagram.ofPartition γ).colLen 0 < n + 2),
+    ∀ (_hγrow : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n + 2),
+    ∀ (_hμc : YoungDiagram.ofPartition μc = compDiag (YoungDiagram.ofPartition γ) s (n + 2)),
+    ∀ (_hrhs : ∀ (R : Finset (ℕ × ℕ)), IsLegalRemoval (YoungDiagram.ofPartition γ) R →
+          ∀ (η : Nat.Partition (s - R.card)),
+            YoungDiagram.ofPartition η = removeDiag (YoungDiagram.ofPartition γ) R →
+          let A_R := centralProj (d := n + 2) γ *
+            branchLift (d := n + 1) (Nat.sub_le s R.card) (centralProj (d := n + 1) η)
+          ∑ F : Fin s → Fin (n + 2),
+            markedPtQuad k hks hkq μJ P (A_R *ᵥ Pi.single F 1)
+              (Pi.single (fun _ : Fin (n + 2) => Fin.last (n + 1)) 1) =
+            rhsVal R * Matrix.trace A_R),
+    let q := n + 2
+    let c : ℂ := ((n + 1).factorial : ℂ) ^ s
+    ∀ (_hγcard : γd.card = s),
+    ∀ (hdual_card : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
+          (dualStripDiag γd s q X).card = s * (n + 1) + q),
+    let dualPart (X : Finset (ℕ × ℕ)) (hX : IsLegalRemoval γd X) : Nat.Partition (s * (n + 1) +
+      q) :=
+        (dualStripDiag γd s q X).toPartition (hdual_card X hX)
+    ∀ (cQ : (s * (n + 1) + (n + 2)).Partition → ℂ),
+    ∀ (_hcQ_single : ∀ (u : (Fin s → Fin q) → ℂ), centralProj (d := q) γ *ᵥ u = u →
+          ∀ (w' : (Fin q → Fin q) → ℂ), IsSymT w' →
+            markedPtQuad k hks hkq μJ P u w' =
+              ∑ ν : Nat.Partition (s * (n + 1) + q), cQ ν * eigenW (dualTN u) w' μc ν),
+    let wy : (Fin q → Fin q) → ℂ := Pi.single (fun _ : Fin q => Fin.last (n + 1)) 1
+    ∀ (_hwy_sym : IsSymT wy),
+    let cQ' (X : Finset (ℕ × ℕ)) : ℂ :=
+        if hX : IsLegalRemoval γd X then cQ (dualPart X hX) else 0
+    ∀ (R : Finset (ℕ × ℕ)) (_hR : IsLegalRemoval γd R),
+    c * ∑ S ∈ R.powerset, ((cohMatC q q R S : ℚ) : ℂ) * cQ' S = rhsVal R := by
+  classical
+  intro s n k hks hkq γ μc μJ P rhsVal γd hγcol hγrow hμc hrhs q c hγcard hdual_card dualPart cQ
+    hcQ_single wy hwy_sym cQ'
+    R hR
+  have hrm_card : (removeDiag γd R).card = s - R.card := by have := removeDiag_card hR; omega
+  let η : Nat.Partition (s - R.card) := (removeDiag γd R).toPartition hrm_card
+  have hη : YoungDiagram.ofPartition η = removeDiag γd R :=
+    YoungDiagram.ofPartition_toPartition hrm_card
+  set ht := Nat.sub_le s R.card
+  set Cη := centralProj (d := n + 1) η
+  set Pη := branchLift (d := n + 1) ht Cη
+  set A_R := centralProj (d := q) γ * Pη
+  have hCη_comm : ∀ σ : Perm (Fin (s - R.card)), permTensorMat (d := n + 1) σ * Cη = Cη *
+    permTensorMat (d := n + 1) σ := fun σ => by
+    have := congrArg (tensorAction (d := n + 1)) (centralIdempotent_mul_comm η
+      (MonoidAlgebra.single σ (1 : ℂ)))
+    simpa [Cη, centralProj, map_mul, tensorAction_single] using this
+  have hPη_comm_Cγ : Pη * centralProj (d := q) γ = centralProj (d := q) γ * Pη :=
+    (branchLift_comm_tensorAction ht Cη (centralIdempotent γ)).symm
+  have hPη_idem : Pη * Pη = Pη := by rw [branchLift_mul ht _ _ hCη_comm, centralProj_mul_self η]
+  have hPη_H : Pηᴴ = Pη := by
+    simp only [Pη, branchLift, Matrix.conjTranspose_smul, Matrix.conjTranspose_sum,
+      Matrix.conjTranspose_mul, permTensorMat_conjTranspose, inv_inv, star_inv₀, star_natCast]
+    congr 1; refine Finset.sum_congr rfl fun π _ => ?_
+    have hlc : (liftCoh ht Cη)ᴴ = liftCoh ht Cη := by
+      ext F G; simp only [Matrix.conjTranspose_apply, liftCoh, Matrix.of_apply]
+      split_ifs with h1 h2 h2
+      · exact congrFun (congrFun (centralProj_conjTranspose (d := n + 1) η) _) _
+      · simp
+      · simp
+      · simp
+    simp only [hlc, Matrix.mul_assoc]
+  have hAR_idem : A_R * A_R = A_R := by
+    calc
+      A_R * A_R = centralProj (d := q) γ * (Pη * centralProj (d := q) γ) * Pη := by
+        simp only [A_R, Matrix.mul_assoc]
+      _ = (centralProj (d := q) γ * centralProj (d := q) γ) * (Pη * Pη) :=
+        by rw [hPη_comm_Cγ]; simp only [Matrix.mul_assoc]
+      _ = A_R := by rw [centralProj_mul_self γ, hPη_idem]
+  have hAR_H : A_Rᴴ = A_R := by
+    simp only [A_R, Matrix.conjTranspose_mul, hPη_H, centralProj_conjTranspose, hPη_comm_Cγ]
+  have htr_ne : Matrix.trace A_R ≠ 0 := by
+    rw [trace_centralProj_mul_branchLift ht η γ Cη hCη_comm (centralProj_mul_self η),
+      ite_eq_left (hη ▸ isHorizStripOver_removeDiag hR)]
+    have hηcol : (YoungDiagram.ofPartition η).colLen 0 ≤ n + 1 := by
+      rw [hη]
+      have h1 := (le_iff_rowLen_le _ _).1 (isHorizStripOver_removeDiag hR).1 (γd.colLen 0)
+      rw [(YoungAux.rowLen_eq_zero_iff γd _).2 le_rfl] at h1
+      have h2 : (removeDiag γd R).colLen 0 ≤ γd.colLen 0 :=
+        by rw [← YoungAux.rowLen_eq_zero_iff]; omega
+      change γd.colLen 0 < n + 2 at hγcol
+      omega
+    exact mul_ne_zero (div_ne_zero (spechtChar_one_ne_zero' γ) (spechtChar_one_ne_zero' η))
+      (trace_centralProj_ne_zero η hηcol)
+  have hsum_F : ∀ F : Fin s → Fin q,
+      markedPtQuad k hks hkq μJ P (A_R *ᵥ Pi.single F 1) wy =
+        (∑ S ∈ R.powerset, ((cohMatC q q R S : ℚ) : ℂ) * cQ' S) *
+          (star (dualTN (A_R *ᵥ Pi.single F 1)) ⬝ᵥ dualTN (A_R *ᵥ Pi.single F 1)) := by
+    intro F
+    set vF := A_R *ᵥ Pi.single F 1
+    have hvγ : centralProj (d := q) γ *ᵥ vF = vF := by
+      simp only [vF, A_R]; rw [Matrix.mulVec_mulVec, ← Matrix.mul_assoc, centralProj_mul_self γ]
+    have hvη : Pη *ᵥ vF = vF := by
+      simp only [vF, A_R]; rw [Matrix.mulVec_mulVec, ← Matrix.mul_assoc, hPη_comm_Cγ,
+        Matrix.mul_assoc, hPη_idem]
+    rw [hcQ_single vF hvγ wy hwy_sym, Finset.sum_mul]
+    -- Match nonzero `ν` with legal `S ∈ R.powerset`
+    symm
+    rw [← Finset.sum_filter_add_sum_filter_not R.powerset (IsLegalRemoval γd)]
+    have hnot_leg : ∑ S ∈ R.powerset.filter (fun S => ¬ IsLegalRemoval γd S),
+          ((cohMatC q q R S : ℚ) : ℂ) * cQ' S * (star (dualTN vF) ⬝ᵥ dualTN vF) = 0 :=
+      Finset.sum_eq_zero fun S hS => by simp [cQ', (Finset.mem_filter.1 hS).2]
+    rw [hnot_leg, add_zero]
+    refine Finset.sum_bij_ne_zero (fun S hS _ => dualPart S
+      (Finset.mem_filter.1 hS).2) ?_ ?_ ?_ ?_
+    · intro _ _ _; exact Finset.mem_univ _
+    · intro S₁ hS₁ _ S₂ hS₂ _ heq
+      have h1 := (Finset.mem_filter.1 hS₁).2
+      have h2 := (Finset.mem_filter.1 hS₂).2
+      have hyd : dualStripDiag γd s q S₁ = dualStripDiag γd s q S₂ := by
+        have := congrArg YoungDiagram.ofPartition heq; simpa [dualPart] using this
+      have := congrArg (stripOfDualDiag γd s q) hyd
+      rwa [stripOfDualDiag_dualStripDiag hγcard hγcol hγrow h1,
+        stripOfDualDiag_dualStripDiag hγcard hγcol hγrow h2] at this
+    · intro ν _ hν_ne
+      have heig_ne : eigenW (dualTN vF) wy μc ν ≠ 0 := fun h0 => hν_ne (by rw [h0, mul_zero])
+      have hhor_μν : IsHorizStripOver (YoungDiagram.ofPartition μc)
+        (YoungDiagram.ofPartition ν) := by
+        by_contra hc; exact heig_ne (eigenW_eq_zero_of_not_horiz _ wy hwy_sym hc)
+      have hνcol : (YoungDiagram.ofPartition ν).colLen 0 ≤ q := by
+        by_contra hc; exact heig_ne (eigenW_eq_zero_of_lt_colLen _ wy (not_le.1 hc))
+      have hcard_sd : ((YoungDiagram.ofPartition ν).cells \ (compDiag γd s q).cells).card =
+        q := by
+        rw [← hμc, Finset.card_sdiff_of_subset (YoungDiagram.cells_subset_iff.2 hhor_μν.1)]
+        have h1 := YoungDiagram.card_ofPartition ν
+        have h2 := YoungDiagram.card_ofPartition μc
+        simp only [YoungDiagram.card] at h1 h2; omega
+      set S := stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)
+      have hS_leg : IsLegalRemoval γd S :=
+        stripOfDualDiag_isLegalRemoval hγcard hγcol hγrow (hμc ▸ hhor_μν) hνcol
+      have hν_eq : YoungDiagram.ofPartition ν = dualStripDiag γd s q S :=
+        (dualStripDiag_stripOfDualDiag hγcard hγcol hγrow (hμc ▸ hhor_μν) hcard_sd hνcol).symm
+      have heig_coh := dual_coh_coeff_eq_cohMatC γ hγcol hγrow μc hμc R hR η hη S hS_leg ν
+        hν_eq vF hvγ hvη
+      have hSR : S ⊆ R := by
+        by_contra hc; rw [cohMatC, ite_eq_right hc, Rat.cast_zero, zero_mul] at heig_coh
+        exact heig_ne heig_coh
+      refine ⟨S, Finset.mem_filter.2 ⟨Finset.mem_powerset.2 hSR, hS_leg⟩, ?_, ?_⟩
+      · have hνp : ν = dualPart S hS_leg := ofPartition_injective (by rw [hν_eq]; simp [dualPart])
+        rw [heig_coh, hνp] at hν_ne
+        intro h0; apply hν_ne
+        have h1 : cQ (dualPart S hS_leg) * (((cohMatC q q R S : ℚ) : ℂ) *
+          (star (dualTN vF) ⬝ᵥ dualTN vF)) =
+            ((cohMatC q q R S : ℚ) : ℂ) * cQ' S * (star (dualTN vF) ⬝ᵥ dualTN vF) := by
+          simp only [cQ', hS_leg, ↓reduceDIte]; ring
+        rw [h1]; exact h0
+      · exact ofPartition_injective (by simp [dualPart, hν_eq])
+    · intro S hS _
+      have hS_leg := (Finset.mem_filter.1 hS).2
+      have hν_eq : YoungDiagram.ofPartition (dualPart S hS_leg) = dualStripDiag γd s q S :=
+        YoungDiagram.ofPartition_toPartition _
+      rw [dual_coh_coeff_eq_cohMatC γ hγcol hγrow μc hμc R hR η hη S hS_leg
+        (dualPart S hS_leg) hν_eq vF hvγ hvη]
+      simp only [cQ', hS_leg, ↓reduceDIte]; ring
+  have hsum_norm : ∑ F : Fin s → Fin q,
+        star (dualTN (A_R *ᵥ Pi.single F 1)) ⬝ᵥ dualTN (A_R *ᵥ Pi.single F 1) =
+      c * Matrix.trace A_R := by
+    have hdual_norm : ∀ F : Fin s → Fin q,
+        star (dualTN (A_R *ᵥ Pi.single F 1)) ⬝ᵥ dualTN (A_R *ᵥ Pi.single F 1) =
+          c * (star (A_R *ᵥ Pi.single F 1) ⬝ᵥ (A_R *ᵥ Pi.single F 1)) := fun F => by
+      rw [dualTN_eq_mulVec, show (fun b => star ((A_R *ᵥ Pi.single F 1) b)) =
+        star (A_R *ᵥ Pi.single F 1) from rfl,
+        Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul,
+        ← Matrix.dotProduct_mulVec, PsiM_conjTranspose_mul_self,
+        Matrix.smul_mulVec, Matrix.one_mulVec, dotProduct_smul, smul_eq_mul]
+      congr 1
+      simp only [dotProduct, Pi.star_apply, star_star]; exact Finset.sum_congr rfl fun _ _ =>
+        mul_comm _ _
+    simp_rw [hdual_norm, ← Finset.mul_sum]
+    congr 1
+    simp only [Matrix.trace, Matrix.diag]
+    refine Finset.sum_congr rfl fun F _ => ?_
+    rw [Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul,
+      ← Matrix.dotProduct_mulVec,
+      hAR_H, hAR_idem]
+    simp only [dotProduct, Matrix.mulVec, Pi.star_apply, Pi.single_apply]
+    rw [Finset.sum_eq_single F]
+    · simp only [↓reduceIte, star_one, one_mul]
+      rw [Finset.sum_eq_single F]
+      · simp
+      · intro G _ hG; simp [hG]
+      · simp
+    · intro G _ hG; simp [hG]
+    · simp
+  have hlhs := hrhs R hR η hη
+  change ∑ F : Fin s → Fin q, markedPtQuad k hks hkq μJ P (A_R *ᵥ Pi.single F 1) wy =
+    rhsVal R * Matrix.trace A_R at hlhs
+  simp_rw [hsum_F] at hlhs
+  rw [← Finset.mul_sum, hsum_norm] at hlhs
+  exact mul_right_cancel₀ htr_ne (by linear_combination hlhs)
 
 /-- **Triangular coherent inversion for `markedPtQuad`**: recovers the exact mixed-sector
 coefficients of `markedPtQuad k μJ P` from its coherent trace values on `A_R`. -/
@@ -6912,9 +8964,11 @@ private theorem markedPtQuad_coeff_inversion {s n k : ℕ} (hks : k ≤ s) (hkq 
       (((n + 1).factorial : ℂ) ^ s)⁻¹ *
         ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
           eigenW (dualTN a) w μc ν *
-            ∑ R ∈ (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n + 2) (YoungDiagram.ofPartition ν)).powerset,
+            ∑ R ∈ (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n +
+              2) (YoungDiagram.ofPartition ν)).powerset,
               ((cohMatB (n + 2) (n + 2)
-                (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n + 2) (YoungDiagram.ofPartition ν)) R : ℚ) : ℂ) *
+                (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n +
+                  2) (YoungDiagram.ofPartition ν)) R : ℚ) : ℂ) *
               rhsVal R := by
   classical
   set γd := YoungDiagram.ofPartition γ
@@ -6950,19 +9004,23 @@ private theorem markedPtQuad_coeff_inversion {s n k : ℕ} (hks : k ≤ s) (hkq 
           tensorAction_blockLeftAlg_mulVec_prodT]
         have hμ0 : centralProj (d := q) μ' *ᵥ dualTN u = 0 := by
           rw [← hu]
-          exact centralProj_mulVec_dualTN γ μ' (fun h => hne (ofPartition_injective (h.trans hμc.symm))) u
-        change star (prodT (dualTN u) w') ⬝ᵥ (centralProj (d := q) ν *ᵥ prodT (centralProj (d := q) μ' *ᵥ dualTN u) w') = 0
+          exact centralProj_mulVec_dualTN γ μ' (fun h => hne (ofPartition_injective
+            (h.trans hμc.symm))) u
+        change star (prodT (dualTN u) w') ⬝ᵥ (centralProj (d := q) ν *ᵥ prodT (centralProj (d :=
+          q) μ' *ᵥ dualTN u) w') = 0
         rw [hμ0]
         have hp0 : prodT (0 : (Fin (s * (n + 1)) → Fin q) → ℂ) w' = 0 := by
           funext x; simp [prodT]
         rw [hp0, Matrix.mulVec_zero, dotProduct_zero]
       rw [h0, mul_zero]
     · simp
-  -- Step 1: For every legal removal `R`, `c * ∑_{S ⊆ R, legal} C_{R, S} * cQ(dualPart S) = rhsVal R`
+  -- Step 1: For every legal removal `R`, `c * ∑_{S ⊆ R, legal} C_{R, S} * cQ(dualPart S) =
+  -- rhsVal R`
   let wy : (Fin q → Fin q) → ℂ := Pi.single (fun _ : Fin q => Fin.last (n + 1)) 1
   have hwy_sym : IsSymT wy := fun τ g => by
     simp only [wy, Pi.single_apply]
-    have hiff : g ∘ ⇑τ = (fun _ : Fin q => Fin.last (n + 1)) ↔ g = (fun _ : Fin q => Fin.last (n + 1)) := by
+    have hiff : g ∘ ⇑τ = (fun _ : Fin q => Fin.last (n + 1)) ↔ g =
+      (fun _ : Fin q => Fin.last (n + 1)) := by
       constructor
       · intro h; funext j; have := congrFun h (τ⁻¹ j); simpa using this
       · intro h; rw [h]; rfl
@@ -6970,202 +9028,14 @@ private theorem markedPtQuad_coeff_inversion {s n k : ℕ} (hks : k ≤ s) (hkq 
   let cQ' (X : Finset (ℕ × ℕ)) : ℂ :=
     if hX : IsLegalRemoval γd X then cQ (dualPart X hX) else 0
   have hC_eq : ∀ (R : Finset (ℕ × ℕ)) (hR : IsLegalRemoval γd R),
-      c * ∑ S ∈ R.powerset, ((cohMatC q q R S : ℚ) : ℂ) * cQ' S = rhsVal R := by
-    intro R hR
-    have hrm_card : (removeDiag γd R).card = s - R.card := by have := removeDiag_card hR; omega
-    let η : Nat.Partition (s - R.card) := (removeDiag γd R).toPartition hrm_card
-    have hη : YoungDiagram.ofPartition η = removeDiag γd R := YoungDiagram.ofPartition_toPartition hrm_card
-    set ht := Nat.sub_le s R.card
-    set Cη := centralProj (d := n + 1) η
-    set Pη := branchLift (d := n + 1) ht Cη
-    set A_R := centralProj (d := q) γ * Pη
-    have hCη_comm : ∀ σ : Perm (Fin (s - R.card)), permTensorMat (d := n + 1) σ * Cη = Cη * permTensorMat (d := n + 1) σ := fun σ => by
-      have := congrArg (tensorAction (d := n + 1)) (centralIdempotent_mul_comm η (MonoidAlgebra.single σ (1 : ℂ)))
-      simpa [Cη, centralProj, map_mul, tensorAction_single] using this
-    have hPη_comm_Cγ : Pη * centralProj (d := q) γ = centralProj (d := q) γ * Pη :=
-      (branchLift_comm_tensorAction ht Cη (centralIdempotent γ)).symm
-    have hPη_idem : Pη * Pη = Pη := by rw [branchLift_mul ht _ _ hCη_comm, centralProj_mul_self η]
-    have hPη_H : Pηᴴ = Pη := by
-      simp only [Pη, branchLift, Matrix.conjTranspose_smul, Matrix.conjTranspose_sum,
-        Matrix.conjTranspose_mul, permTensorMat_conjTranspose, inv_inv, star_inv₀, star_natCast]
-      congr 1; refine Finset.sum_congr rfl fun π _ => ?_
-      have hlc : (liftCoh ht Cη)ᴴ = liftCoh ht Cη := by
-        ext F G; simp only [Matrix.conjTranspose_apply, liftCoh, Matrix.of_apply]
-        split_ifs with h1 h2 h2
-        · exact congrFun (congrFun (centralProj_conjTranspose (d := n + 1) η) _) _
-        · simp
-        · simp
-        · simp
-      simp only [hlc, Matrix.mul_assoc]
-    have hAR_idem : A_R * A_R = A_R := by
-      calc A_R * A_R = centralProj (d := q) γ * (Pη * centralProj (d := q) γ) * Pη := by simp only [A_R, Matrix.mul_assoc]
-        _ = (centralProj (d := q) γ * centralProj (d := q) γ) * (Pη * Pη) := by rw [hPη_comm_Cγ]; simp only [Matrix.mul_assoc]
-        _ = A_R := by rw [centralProj_mul_self γ, hPη_idem]
-    have hAR_H : A_Rᴴ = A_R := by
-      simp only [A_R, Matrix.conjTranspose_mul, hPη_H, centralProj_conjTranspose, hPη_comm_Cγ]
-    have htr_ne : Matrix.trace A_R ≠ 0 := by
-      rw [trace_centralProj_mul_branchLift ht η γ Cη hCη_comm (centralProj_mul_self η),
-        ite_eq_left (hη ▸ isHorizStripOver_removeDiag hR)]
-      have hηcol : (YoungDiagram.ofPartition η).colLen 0 ≤ n + 1 := by
-        rw [hη]
-        have h1 := (le_iff_rowLen_le _ _).1 (isHorizStripOver_removeDiag hR).1 (γd.colLen 0)
-        rw [(YoungAux.rowLen_eq_zero_iff γd _).2 le_rfl] at h1
-        have h2 : (removeDiag γd R).colLen 0 ≤ γd.colLen 0 := by rw [← YoungAux.rowLen_eq_zero_iff]; omega
-        omega
-      exact mul_ne_zero (div_ne_zero (spechtChar_one_ne_zero' γ) (spechtChar_one_ne_zero' η))
-        (trace_centralProj_ne_zero η hηcol)
-    have hsum_F : ∀ F : Fin s → Fin q,
-        markedPtQuad k hks hkq μJ P (A_R *ᵥ Pi.single F 1) wy =
-          (∑ S ∈ R.powerset, ((cohMatC q q R S : ℚ) : ℂ) * cQ' S) *
-            (star (dualTN (A_R *ᵥ Pi.single F 1)) ⬝ᵥ dualTN (A_R *ᵥ Pi.single F 1)) := by
-      intro F
-      set vF := A_R *ᵥ Pi.single F 1
-      have hvγ : centralProj (d := q) γ *ᵥ vF = vF := by
-        simp only [vF, A_R]; rw [Matrix.mulVec_mulVec, ← Matrix.mul_assoc, centralProj_mul_self γ]
-      have hvη : Pη *ᵥ vF = vF := by
-        simp only [vF, A_R]; rw [Matrix.mulVec_mulVec, ← Matrix.mul_assoc, hPη_comm_Cγ, Matrix.mul_assoc, hPη_idem]
-      rw [hcQ_single vF hvγ wy hwy_sym, Finset.sum_mul]
-      -- Match nonzero `ν` with legal `S ∈ R.powerset`
-      symm
-      rw [← Finset.sum_filter_add_sum_filter_not R.powerset (IsLegalRemoval γd)]
-      have hnot_leg : ∑ S ∈ R.powerset.filter (fun S => ¬ IsLegalRemoval γd S),
-            ((cohMatC q q R S : ℚ) : ℂ) * cQ' S * (star (dualTN vF) ⬝ᵥ dualTN vF) = 0 :=
-        Finset.sum_eq_zero fun S hS => by simp [cQ', (Finset.mem_filter.1 hS).2]
-      rw [hnot_leg, add_zero]
-      refine Finset.sum_bij_ne_zero (fun S hS _ => dualPart S (Finset.mem_filter.1 hS).2) ?_ ?_ ?_ ?_
-      · intro _ _ _; exact Finset.mem_univ _
-      · intro S₁ hS₁ _ S₂ hS₂ _ heq
-        have h1 := (Finset.mem_filter.1 hS₁).2
-        have h2 := (Finset.mem_filter.1 hS₂).2
-        have hyd : dualStripDiag γd s q S₁ = dualStripDiag γd s q S₂ := by
-          have := congrArg YoungDiagram.ofPartition heq; simpa [dualPart] using this
-        have := congrArg (stripOfDualDiag γd s q) hyd
-        rwa [stripOfDualDiag_dualStripDiag hγcard hγcol hγrow h1,
-          stripOfDualDiag_dualStripDiag hγcard hγcol hγrow h2] at this
-      · intro ν _ hν_ne
-        have heig_ne : eigenW (dualTN vF) wy μc ν ≠ 0 := fun h0 => hν_ne (by rw [h0, mul_zero])
-        have hhor_μν : IsHorizStripOver (YoungDiagram.ofPartition μc) (YoungDiagram.ofPartition ν) := by
-          by_contra hc; exact heig_ne (eigenW_eq_zero_of_not_horiz _ wy hwy_sym hc)
-        have hνcol : (YoungDiagram.ofPartition ν).colLen 0 ≤ q := by
-          by_contra hc; exact heig_ne (eigenW_eq_zero_of_lt_colLen _ wy (not_le.1 hc))
-        have hcard_sd : ((YoungDiagram.ofPartition ν).cells \ (compDiag γd s q).cells).card = q := by
-          rw [← hμc, Finset.card_sdiff_of_subset (YoungDiagram.cells_subset_iff.2 hhor_μν.1)]
-          have h1 := YoungDiagram.card_ofPartition ν
-          have h2 := YoungDiagram.card_ofPartition μc
-          simp only [YoungDiagram.card] at h1 h2; omega
-        set S := stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)
-        have hS_leg : IsLegalRemoval γd S :=
-          stripOfDualDiag_isLegalRemoval hγcard hγcol hγrow (hμc ▸ hhor_μν) hνcol
-        have hν_eq : YoungDiagram.ofPartition ν = dualStripDiag γd s q S :=
-          (dualStripDiag_stripOfDualDiag hγcard hγcol hγrow (hμc ▸ hhor_μν) hcard_sd hνcol).symm
-        have heig_coh := dual_coh_coeff_eq_cohMatC γ hγcol hγrow μc hμc R hR η hη S hS_leg ν hν_eq vF hvγ hvη
-        have hSR : S ⊆ R := by
-          by_contra hc; rw [cohMatC, ite_eq_right hc, Rat.cast_zero, zero_mul] at heig_coh
-          exact heig_ne heig_coh
-        refine ⟨S, Finset.mem_filter.2 ⟨Finset.mem_powerset.2 hSR, hS_leg⟩, ?_, ?_⟩
-        · have hνp : ν = dualPart S hS_leg := ofPartition_injective (by rw [hν_eq]; simp [dualPart])
-          rw [heig_coh, hνp] at hν_ne
-          intro h0; apply hν_ne
-          have h1 : cQ (dualPart S hS_leg) * (((cohMatC q q R S : ℚ) : ℂ) * (star (dualTN vF) ⬝ᵥ dualTN vF)) =
-              ((cohMatC q q R S : ℚ) : ℂ) * cQ' S * (star (dualTN vF) ⬝ᵥ dualTN vF) := by
-            simp only [cQ', hS_leg, ↓reduceDIte]; ring
-          rw [h1]; exact h0
-        · exact ofPartition_injective (by simp [dualPart, hν_eq])
-      · intro S hS _
-        have hS_leg := (Finset.mem_filter.1 hS).2
-        have hν_eq : YoungDiagram.ofPartition (dualPart S hS_leg) = dualStripDiag γd s q S :=
-          YoungDiagram.ofPartition_toPartition _
-        rw [dual_coh_coeff_eq_cohMatC γ hγcol hγrow μc hμc R hR η hη S hS_leg (dualPart S hS_leg) hν_eq vF hvγ hvη]
-        simp only [cQ', hS_leg, ↓reduceDIte]; ring
-    have hsum_norm : ∑ F : Fin s → Fin q,
-          star (dualTN (A_R *ᵥ Pi.single F 1)) ⬝ᵥ dualTN (A_R *ᵥ Pi.single F 1) =
-        c * Matrix.trace A_R := by
-      have hdual_norm : ∀ F : Fin s → Fin q,
-          star (dualTN (A_R *ᵥ Pi.single F 1)) ⬝ᵥ dualTN (A_R *ᵥ Pi.single F 1) =
-            c * (star (A_R *ᵥ Pi.single F 1) ⬝ᵥ (A_R *ᵥ Pi.single F 1)) := fun F => by
-        rw [dualTN_eq_mulVec, show (fun b => star ((A_R *ᵥ Pi.single F 1) b)) = star (A_R *ᵥ Pi.single F 1) from rfl,
-          Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul,
-          ← Matrix.dotProduct_mulVec, PsiM_conjTranspose_mul_self,
-          Matrix.smul_mulVec, Matrix.one_mulVec, dotProduct_smul, smul_eq_mul]
-        congr 1
-        simp only [dotProduct, Pi.star_apply, star_star]; exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
-      simp_rw [hdual_norm, ← Finset.mul_sum]
-      congr 1
-      simp only [Matrix.trace, Matrix.diag]
-      refine Finset.sum_congr rfl fun F _ => ?_
-      rw [Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul, ← Matrix.dotProduct_mulVec,
-        hAR_H, hAR_idem]
-      simp only [dotProduct, Matrix.mulVec, Pi.star_apply, Pi.single_apply]
-      rw [Finset.sum_eq_single F]
-      · simp only [↓reduceIte, star_one, one_mul]
-        rw [Finset.sum_eq_single F]
-        · simp
-        · intro G _ hG; simp [hG]
-        · simp
-      · intro G _ hG; simp [hG]
-      · simp
-    have hlhs := hrhs R hR η hη
-    change ∑ F : Fin s → Fin q, markedPtQuad k hks hkq μJ P (A_R *ᵥ Pi.single F 1) wy =
-      rhsVal R * Matrix.trace A_R at hlhs
-    simp_rw [hsum_F] at hlhs
-    rw [← Finset.mul_sum, hsum_norm] at hlhs
-    exact mul_right_cancel₀ htr_ne (by linear_combination hlhs)
+      c * ∑ S ∈ R.powerset, ((cohMatC q q R S : ℚ) : ℂ) * cQ' S = rhsVal R :=
+    @coherent_eigenWeight_eq s n k hks hkq γ μc μJ P rhsVal hγcol hγrow hμc hrhs hγcard
+      hdual_card cQ hcQ_single hwy_sym
   -- Step 2: Invert via `cohMatB` on every legal removal `T`
   have hB_inv : ∀ (T : Finset (ℕ × ℕ)) (hT : IsLegalRemoval γd T),
       c * cQ (dualPart T hT) =
-        ∑ R ∈ T.powerset, ((cohMatB q q T R : ℚ) : ℂ) * rhsVal R := by
-    intro T hT
-    have hT_full := subset_fullStrip_of_isLegalRemoval hT
-    have hInj : Set.InjOn boxContent (T : Set (ℕ × ℕ)) :=
-      (boxContent_injOn_fullStrip γd).mono (Finset.coe_subset.2 hT_full)
-    have hTq : T.card ≤ q := (card_le_rowLen_of_isLegalRemoval hT).trans hγrow
-    have hpos : ∀ x ∈ T, (0 : ℤ) < (q : ℤ) - 1 + boxContent x := fun x hx => by
-      have hxF := hT_full hx
-      simp only [fullStrip, Finset.mem_image, Finset.mem_range] at hxF
-      obtain ⟨j, _, rfl⟩ := hxF
-      have hle := γd.colLen_anti 0 j (Nat.zero_le _)
-      simp only [boxContent]; omega
-    have hB_zero_not_leg : ∀ R ∈ T.powerset, ¬ IsLegalRemoval γd R → cohMatB q q T R = 0 := fun R hR hnot => by
-      have hRT := Finset.mem_powerset.1 hR
-      simp only [cohMatB, hRT, ↓reduceIte,
-        sliceWeight_eq_zero_of_not_isLegalRemoval_subset hRT hT hnot, mul_zero, zero_div, zero_mul]
-    symm
-    calc ∑ R ∈ T.powerset, ((cohMatB q q T R : ℚ) : ℂ) * rhsVal R
-        = ∑ R ∈ T.powerset, ((cohMatB q q T R : ℚ) : ℂ) *
-            (c * ∑ S ∈ R.powerset, ((cohMatC q q R S : ℚ) : ℂ) * cQ' S) := by
-          refine Finset.sum_congr rfl fun R hR => ?_
-          by_cases hRleg : IsLegalRemoval γd R
-          · rw [hC_eq R hRleg]
-          · rw [hB_zero_not_leg R hR hRleg, Rat.cast_zero, zero_mul, zero_mul]
-      _ = c * ∑ R ∈ T.powerset, ∑ S ∈ T.powerset,
-            ((cohMatB q q T R : ℚ) : ℂ) * ((cohMatC q q R S : ℚ) : ℂ) * cQ' S := by
-          rw [Finset.mul_sum]
-          refine Finset.sum_congr rfl fun R hR => ?_
-          have hRT := Finset.mem_powerset.1 hR
-          have hsub_sum : ∑ S ∈ R.powerset, ((cohMatC q q R S : ℚ) : ℂ) * cQ' S =
-              ∑ S ∈ T.powerset, ((cohMatC q q R S : ℚ) : ℂ) * cQ' S := by
-            refine Finset.sum_subset (Finset.powerset_mono.2 hRT) fun S _ hSR => ?_
-            have hnot : ¬ S ⊆ R := fun h => hSR (Finset.mem_powerset.2 h)
-            simp [cohMatC, hnot]
-          rw [hsub_sum, Finset.mul_sum, Finset.mul_sum]
-          conv_rhs => rw [Finset.mul_sum]
-          exact Finset.sum_congr rfl fun S _ => by ring
-      _ = c * ∑ S ∈ T.powerset,
-            (∑ R ∈ T.powerset, ((cohMatB q q T R : ℚ) : ℂ) * ((cohMatC q q R S : ℚ) : ℂ)) * cQ' S := by
-          congr 1; rw [Finset.sum_comm]
-          exact Finset.sum_congr rfl fun S _ => by rw [Finset.sum_mul]
-      _ = c * ∑ S ∈ T.powerset, (if T = S then (1 : ℂ) else 0) * cQ' S := by
-          congr 1; refine Finset.sum_congr rfl fun S hS => ?_
-          have hbc := congrArg (fun r : ℚ => (r : ℂ))
-            (cohMatB_mul_cohMatC q q (Finset.mem_powerset.1 hS) hInj hTq hpos)
-          simp only [Rat.cast_sum, Rat.cast_mul, apply_ite (Rat.cast : ℚ → ℂ), Rat.cast_one, Rat.cast_zero] at hbc
-          rw [hbc]
-      _ = c * cQ (dualPart T hT) := by
-          congr 1
-          rw [Finset.sum_eq_single T]
-          · simp [cQ', hT]
-          · intro S _ hne; simp [Ne.symm hne]
-          · intro h; exact absurd (Finset.mem_powerset.2 (Subset.refl T)) h
+        ∑ R ∈ T.powerset, ((cohMatB q q T R : ℚ) : ℂ) * rhsVal R :=
+    @invert_coherent_branch_coefficients s n k γ rhsVal hγcol hγrow hdual_card cQ hC_eq
   -- Step 3: Substitute `cQ ν` back into `hcQ_single a ha w hw`!
   rw [hcQ_single a ha w hw, Finset.mul_sum]
   refine Finset.sum_congr rfl fun ν _ => ?_
@@ -7197,7 +9067,8 @@ theorem markedNormSq_eq_sum_eigenW {s n k : ℕ} (hks : k ≤ s) (hkq : k ≤ n 
     (μc : Nat.Partition (s * (n + 1)))
     (hμc : YoungDiagram.ofPartition μc = compDiag (YoungDiagram.ofPartition γ) s (n + 2))
     (J : Finset (ℕ × ℕ)) (hJ : IsLegalRemoval (YoungDiagram.ofPartition γ) J) (hJk : J.card = k)
-    (μJ : Nat.Partition (s - k)) (hμJ : YoungDiagram.ofPartition μJ = removeDiag (YoungDiagram.ofPartition γ) J)
+    (μJ : Nat.Partition (s - k)) (hμJ : YoungDiagram.ofPartition μJ =
+      removeDiag (YoungDiagram.ofPartition γ) J)
     (a : (Fin s → Fin (n + 2)) → ℂ) (ha : centralProj (d := n + 2) γ *ᵥ a = a)
     (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) (hw : IsSymT w) :
     ((s.descFactorial k : ℕ) : ℂ) * (((n + 2).choose k : ℕ) : ℂ) *
@@ -7206,7 +9077,8 @@ theorem markedNormSq_eq_sum_eigenW {s n k : ℕ} (hks : k ≤ s) (hkq : k ≤ n 
         ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
           eigenW (dualTN a) w μc ν *
             ((markedContractionFactor (n + 2) J
-              (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n + 2) (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) := by
+              (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n +
+                2) (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) := by
   classical
   set γd := YoungDiagram.ofPartition γ
   let q := n + 2
@@ -7224,13 +9096,16 @@ theorem markedNormSq_eq_sum_eigenW {s n k : ℕ} (hks : k ≤ s) (hkq : k ≤ n 
   have hfact_eq : ((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ) =
       ((s.choose k : ℕ) : ℂ) * ((q.descFactorial k : ℕ) : ℂ) := by
     exact_mod_cast (show s.descFactorial k * q.choose k = s.choose k * q.descFactorial k by
-      rw [Nat.descFactorial_eq_factorial_mul_choose, Nat.descFactorial_eq_factorial_mul_choose]; ring)
+      rw [Nat.descFactorial_eq_factorial_mul_choose, Nat.descFactorial_eq_factorial_mul_choose];
+        ring)
   have hsch_ne : ((s.choose k : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.choose_pos hks).ne'
-  have hqdesc_ne : ((q.descFactorial k : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.descFactorial_pos.2 hkq).ne'
+  have hqdesc_ne : ((q.descFactorial k : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2
+    (Nat.descFactorial_pos.2 hkq).ne'
   have hprod_ne : ∀ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ) ≠ 0 := fun x hx => by
     have hxγ : x ∈ γd.cells := (Finset.mem_sdiff.1 ((sdiff_removeDiag_cells hJ).symm ▸ hx)).1
     have hrow : x.1 < γd.colLen 0 := by
-      have h1 : x.1 < γd.colLen x.2 := YoungDiagram.mem_iff_lt_colLen.1 ((YoungDiagram.mem_cells _).1 hxγ)
+      have h1 : x.1 < γd.colLen x.2 := YoungDiagram.mem_iff_lt_colLen.1
+        ((YoungDiagram.mem_cells _).1 hxγ)
       exact lt_of_lt_of_le h1 (γd.colLen_anti 0 x.2 (Nat.zero_le _))
     exact Int.cast_ne_zero.2 (by simp only [boxContent]; omega)
   rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
@@ -7245,7 +9120,8 @@ theorem markedNormSq_eq_sum_eigenW {s n k : ℕ} (hks : k ≤ s) (hkq : k ≤ n 
     have hT_leg : IsLegalRemoval γd T :=
       stripOfDualDiag_isLegalRemoval hγcard hγcol hγrow (hμc ▸ hhor_μν) hνcol
     have hInj : Set.InjOn boxContent (T : Set (ℕ × ℕ)) :=
-      (boxContent_injOn_fullStrip γd).mono (Finset.coe_subset.2 (subset_fullStrip_of_isLegalRemoval hT_leg))
+      (boxContent_injOn_fullStrip γd).mono (Finset.coe_subset.2
+        (subset_fullStrip_of_isLegalRemoval hT_leg))
     have hTq : T.card ≤ q := (card_le_rowLen_of_isLegalRemoval hT_leg).trans hγrow
     have hsum_B : ∑ R ∈ T.powerset, ((cohMatB q q T R : ℚ) : ℂ) *
           (if J ⊆ R then ((sliceWeight J R : ℚ) : ℂ) / ((s.choose k : ℕ) : ℂ) else 0) =
@@ -7269,14 +9145,16 @@ theorem markedNormSq_eq_sum_eigenW {s n k : ℕ} (hks : k ≤ s) (hkq : k ≤ n 
     rw [hsum_B]
     by_cases hJT : J ⊆ T
     · rw [ite_eq_left hJT]
-      simp only [markedContractionFactor, hJT, ↓reduceIte, Rat.cast_mul, Rat.cast_prod, Rat.cast_div]
+      simp only [markedContractionFactor, hJT, ↓reduceIte, Rat.cast_mul, Rat.cast_prod,
+        Rat.cast_div]
       have hprod_cancel : (∏ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ)) *
             (∏ x ∈ J, ((((2 * q : ℤ) - (T.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) /
               ((q : ℂ) + ((boxContent x : ℚ) : ℂ))) =
           ∏ x ∈ J, ((((q + q : ℤ) - (T.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) := by
         rw [← Finset.prod_mul_distrib]
         refine Finset.prod_congr rfl fun x hx => ?_
-        have h1 : ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ) = (q : ℂ) + ((boxContent x : ℚ) : ℂ) := by
+        have h1 : ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ) = (q : ℂ) +
+          ((boxContent x : ℚ) : ℂ) := by
           push_cast; ring
         have h2 : ((((2 * q : ℤ) - (T.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) =
             ((((q + q : ℤ) - (T.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) := by
@@ -7353,7 +9231,8 @@ private theorem sum_cohMatB_mul_sliceWeight_oldStripFactor (q s k : ℕ) (_hks :
           (hookDimQ ν / ((((s - k + p').choose p' : ℕ) : ℚ) * hookDimQ μ)) *
           (1 / ((p'.descFactorial T'.card : ℕ) : ℚ))) *
         ((-1 : ℚ) ^ (T'.card - K.card) * sliceWeight K T' *
-          (∏ x ∈ K, ((((q + p' : ℤ) - (T'.card : ℤ) + boxContent x : ℤ) : ℚ) * oldStripFactor μ ν x)) *
+          (∏ x ∈ K, ((((q + p' : ℤ) - (T'.card : ℤ) + boxContent x : ℤ) : ℚ) *
+            oldStripFactor μ ν x)) *
           (∏ x ∈ T' \ K, (((q : ℤ) - 1 + boxContent x : ℤ) : ℚ))) := by
     refine Finset.sum_bij (fun R _ => R \ J) ?_ ?_ ?_ ?_
     · intro R hR
@@ -7377,7 +9256,8 @@ private theorem sum_cohMatB_mul_sliceWeight_oldStripFactor (q s k : ℕ) (_hks :
       have hdisjJK : Disjoint J K := Finset.disjoint_sdiff
       have hTR_eq : T \ R = T' \ K := by ext x; simp only [T', K, Finset.mem_sdiff]; tauto
       have hcard_diff : T.card - R.card = T'.card - K.card := by
-        have h1 : R.card = k + K.card := by rw [hR_split, Finset.card_union_of_disjoint hdisjJK, hJk]
+        have h1 : R.card = k + K.card := by rw [hR_split, Finset.card_union_of_disjoint hdisjJK,
+          hJk]
         omega
       have hsw : sliceWeight R T * sliceWeight J R = sliceWeight J T * sliceWeight K T' := by
         have h := sliceWeight_mul_sliceWeight hJR hRT; linarith
@@ -7386,7 +9266,8 @@ private theorem sum_cohMatB_mul_sliceWeight_oldStripFactor (q s k : ℕ) (_hks :
           (∏ x ∈ K, (((q + p' : ℤ) - (T'.card : ℤ) + boxContent x : ℤ) : ℚ)) := by
         conv_lhs => rw [hR_split, Finset.prod_union hdisjJK]
         congr 1; refine Finset.prod_congr rfl fun x _ => ?_
-        have : (q + q : ℤ) - (T.card : ℤ) + boxContent x = (q + p' : ℤ) - (T'.card : ℤ) + boxContent x := by omega
+        have : (q + q : ℤ) - (T.card : ℤ) + boxContent x = (q + p' : ℤ) - (T'.card : ℤ) +
+          boxContent x := by omega
         rw [this]
       rw [ite_eq_left hJR, cohMatB, ite_eq_left hRT, hdesc_split, Nat.cast_mul, hTR_eq, hcard_diff,
         hprodR, Finset.prod_mul_distrib]
@@ -7413,7 +9294,8 @@ theorem markedTransposedProj_eq_sum_eigenW {s n k : ℕ} (hks : k ≤ s) (hkq : 
     (μc : Nat.Partition (s * (n + 1)))
     (hμc : YoungDiagram.ofPartition μc = compDiag (YoungDiagram.ofPartition γ) s (n + 2))
     (J : Finset (ℕ × ℕ)) (hJ : IsLegalRemoval (YoungDiagram.ofPartition γ) J) (hJk : J.card = k)
-    (μJ : Nat.Partition (s - k)) (hμJ : YoungDiagram.ofPartition μJ = removeDiag (YoungDiagram.ofPartition γ) J)
+    (μJ : Nat.Partition (s - k)) (hμJ : YoungDiagram.ofPartition μJ =
+      removeDiag (YoungDiagram.ofPartition γ) J)
     (ν₀ : Nat.Partition (s - k + (n + 2 - k)))
     (hhor_μν₀ : IsHorizStripOver (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀))
     (a : (Fin s → Fin (n + 2)) → ℂ) (ha : centralProj (d := n + 2) γ *ᵥ a = a)
@@ -7424,40 +9306,50 @@ theorem markedTransposedProj_eq_sum_eigenW {s n k : ℕ} (hks : k ≤ s) (hkq : 
         ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
           eigenW (dualTN a) w μc ν *
             ((markedContractionFactor (n + 2) J
-              (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n + 2) (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) *
-            ((transposedProjEig (n + 2) (n + 2 - k) (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀)
-              (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n + 2) (YoungDiagram.ofPartition ν) \ J) : ℚ) : ℂ) := by
+              (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n +
+                2) (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) *
+            ((transposedProjEig (n + 2) (n + 2 - k) (YoungDiagram.ofPartition μJ)
+              (YoungDiagram.ofPartition ν₀)
+              (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n +
+                2) (YoungDiagram.ofPartition ν) \ J) : ℚ) : ℂ) := by
   classical
   set γd := YoungDiagram.ofPartition γ
   let q := n + 2
   have hγcard : γd.card = s := YoungDiagram.card_ofPartition γ
-  have hPreal : ∀ F G, star (centralProj (d := q) ν₀ F G) = centralProj (d := q) ν₀ F G := fun F G =>
+  have hPreal : ∀ F G, star (centralProj (d := q) ν₀ F G) = centralProj (d := q) ν₀ F G :=
+    fun F G =>
     star_centralProj_apply (D := q) ν₀ F G
   have hPherm : (centralProj (d := q) ν₀)ᴴ = centralProj (d := q) ν₀ := centralProj_conjTranspose ν₀
   have hPcomm : ∀ M : Matrix (Fin q) (Fin q) ℂ,
       tensorMat (fun _ : Fin (s - k + (q - k)) => M) * centralProj (d := q) ν₀ =
         centralProj (d := q) ν₀ * tensorMat (fun _ : Fin (s - k + (q - k)) => M) := fun M =>
     (tensorAction_mul_tensorMat (centralIdempotent ν₀) M).symm
-  have hinv := markedPtQuad_coeff_inversion hks hkq γ hγcol hγrow μc hμc μJ (centralProj (d := q) ν₀)
+  have hinv := markedPtQuad_coeff_inversion hks hkq γ hγcol hγrow μc hμc μJ (centralProj (d :=
+    q) ν₀)
     hPreal hPherm hPcomm
     (fun R => if J ⊆ R then
       ((sliceWeight J R : ℚ) : ℂ) / ((s.choose k : ℕ) : ℂ) *
         (spechtChar ν₀ 1 / ((((s - k + (q - k)).choose (q - k) : ℕ) : ℂ) * spechtChar μJ 1)) *
-        ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)
+        ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ)
+          (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)
       else 0)
-    (fun R hR η hη => (trace_markedPtQuad_coh hks hkq γ hγcol J hJ hJk μJ hμJ R hR η hη).2 ν₀ hhor_μν₀)
+    (fun R hR η hη => (trace_markedPtQuad_coh hks hkq γ hγcol J hJ hJk μJ hμJ R hR η hη).2 ν₀
+      hhor_μν₀)
     a ha w hw
   rw [hinv]
   have hfact_eq : ((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ) =
       ((s.choose k : ℕ) : ℂ) * ((q.descFactorial k : ℕ) : ℂ) := by
     exact_mod_cast (show s.descFactorial k * q.choose k = s.choose k * q.descFactorial k by
-      rw [Nat.descFactorial_eq_factorial_mul_choose, Nat.descFactorial_eq_factorial_mul_choose]; ring)
+      rw [Nat.descFactorial_eq_factorial_mul_choose, Nat.descFactorial_eq_factorial_mul_choose];
+        ring)
   have hsch_ne : ((s.choose k : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.choose_pos hks).ne'
-  have hqdesc_ne : ((q.descFactorial k : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.descFactorial_pos.2 hkq).ne'
+  have hqdesc_ne : ((q.descFactorial k : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2
+    (Nat.descFactorial_pos.2 hkq).ne'
   have hprod_ne : ∀ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ) ≠ 0 := fun x hx => by
     have hxγ : x ∈ γd.cells := (Finset.mem_sdiff.1 ((sdiff_removeDiag_cells hJ).symm ▸ hx)).1
     have hrow : x.1 < γd.colLen 0 := by
-      have h1 : x.1 < γd.colLen x.2 := YoungDiagram.mem_iff_lt_colLen.1 ((YoungDiagram.mem_cells _).1 hxγ)
+      have h1 : x.1 < γd.colLen x.2 := YoungDiagram.mem_iff_lt_colLen.1
+        ((YoungDiagram.mem_cells _).1 hxγ)
       exact lt_of_lt_of_le h1 (γd.colLen_anti 0 x.2 (Nat.zero_le _))
     exact Int.cast_ne_zero.2 (by simp only [boxContent]; omega)
   have hfν₀ : spechtChar ν₀ 1 = ((hookDimQ (YoungDiagram.ofPartition ν₀) : ℚ) : ℂ) := by
@@ -7484,13 +9376,16 @@ theorem markedTransposedProj_eq_sum_eigenW {s n k : ℕ} (hks : k ≤ s) (hkq : 
       have hsum_R : ∑ R ∈ T.powerset, ((cohMatB q q T R : ℚ) : ℂ) *
             (if J ⊆ R then
               ((sliceWeight J R : ℚ) : ℂ) / ((s.choose k : ℕ) : ℂ) *
-                (spechtChar ν₀ 1 / ((((s - k + (q - k)).choose (q - k) : ℕ) : ℂ) * spechtChar μJ 1)) *
-                ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)
+                (spechtChar ν₀ 1 / ((((s - k + (q - k)).choose (q - k) : ℕ) : ℂ) *
+                  spechtChar μJ 1)) *
+                ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ)
+                  (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)
             else 0) =
           ((s.choose k : ℕ) : ℂ)⁻¹ * ((q.descFactorial k : ℕ) : ℂ)⁻¹ *
             ((sliceWeight J T : ℚ) : ℂ) *
             (∏ x ∈ J, ((((q + q : ℤ) - (T.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ)) *
-            ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀) (T \ J) : ℚ) : ℂ) := by
+            ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ)
+              (YoungDiagram.ofPartition ν₀) (T \ J) : ℚ) : ℂ) := by
         simp only [Rat.cast_mul, Rat.cast_inv, Rat.cast_natCast, Rat.cast_prod] at hsum_Q
         rw [← hsum_Q, Rat.cast_sum]
         refine Finset.sum_congr rfl fun R _ => ?_
@@ -7500,14 +9395,16 @@ theorem markedTransposedProj_eq_sum_eigenW {s n k : ℕ} (hks : k ≤ s) (hkq : 
           simp only [Rat.cast_mul, Rat.cast_div, Rat.cast_natCast, Rat.cast_prod]
         · rw [ite_eq_right hJR, ite_eq_right hJR, Rat.cast_zero]
       rw [hsum_R]
-      simp only [markedContractionFactor, hJT, ↓reduceIte, Rat.cast_mul, Rat.cast_prod, Rat.cast_div]
+      simp only [markedContractionFactor, hJT, ↓reduceIte, Rat.cast_mul, Rat.cast_prod,
+        Rat.cast_div]
       have hprod_cancel : (∏ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ)) *
             (∏ x ∈ J, ((((2 * q : ℤ) - (T.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) /
               ((q : ℂ) + ((boxContent x : ℚ) : ℂ))) =
           ∏ x ∈ J, ((((q + q : ℤ) - (T.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) := by
         rw [← Finset.prod_mul_distrib]
         refine Finset.prod_congr rfl fun x hx => ?_
-        have h1 : ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ) = (q : ℂ) + ((boxContent x : ℚ) : ℂ) := by
+        have h1 : ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ) = (q : ℂ) +
+          ((boxContent x : ℚ) : ℂ) := by
           push_cast; ring
         have h2 : ((((2 * q : ℤ) - (T.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) =
             ((((q + q : ℤ) - (T.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) := by
@@ -7519,27 +9416,32 @@ theorem markedTransposedProj_eq_sum_eigenW {s n k : ℕ} (hks : k ≤ s) (hkq : 
                   (((s.choose k : ℕ) : ℂ)⁻¹ * ((q.descFactorial k : ℕ) : ℂ)⁻¹ *
                     ((sliceWeight J T : ℚ) : ℂ) *
                     (∏ x ∈ J, ((((q + q : ℤ) - (T.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ)) *
-                    ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀) (T \ J) : ℚ) : ℂ))))
+                    ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ)
+                      (YoungDiagram.ofPartition ν₀) (T \ J) : ℚ) : ℂ))))
           = (((n + 1).factorial : ℂ) ^ s)⁻¹ * eigenW (dualTN a) w μc ν *
               (((s.descFactorial k : ℕ) : ℂ) * ((q.choose k : ℕ) : ℂ) /
                 (((s.choose k : ℕ) : ℂ) * ((q.descFactorial k : ℕ) : ℂ))) *
               (((sliceWeight J T : ℚ) : ℂ) *
                 (∏ x ∈ J, ((((q + q : ℤ) - (T.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ)) *
-                ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀) (T \ J) : ℚ) : ℂ)) := by ring
+                ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ)
+                  (YoungDiagram.ofPartition ν₀) (T \ J) : ℚ) : ℂ)) := by ring
         _ = (((n + 1).factorial : ℂ) ^ s)⁻¹ * eigenW (dualTN a) w μc ν * 1 *
               (((sliceWeight J T : ℚ) : ℂ) *
                 ((∏ x ∈ J, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ)) *
                   ∏ x ∈ J, ((((2 * q : ℤ) - (T.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) /
                     ((q : ℂ) + ((boxContent x : ℚ) : ℂ))) *
-                ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀) (T \ J) : ℚ) : ℂ)) := by
+                ((transposedProjEig q (q - k) (YoungDiagram.ofPartition μJ)
+                  (YoungDiagram.ofPartition ν₀) (T \ J) : ℚ) : ℂ)) := by
             rw [hfact_eq, div_self (mul_ne_zero hsch_ne hqdesc_ne), hprod_cancel]
         _ = _ := by
             simp only [Rat.cast_add, Rat.cast_natCast, Rat.cast_intCast]; ring
     · have hsum0 : ∑ R ∈ T.powerset, ((cohMatB q q T R : ℚ) : ℂ) *
             (if J ⊆ R then
               ((sliceWeight J R : ℚ) : ℂ) / ((s.choose k : ℕ) : ℂ) *
-                (spechtChar ν₀ 1 / ((((s - k + (q - k)).choose (q - k) : ℕ) : ℂ) * spechtChar μJ 1)) *
-                ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ) (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)
+                (spechtChar ν₀ 1 / ((((s - k + (q - k)).choose (q - k) : ℕ) : ℂ) *
+                  spechtChar μJ 1)) *
+                ∏ x ∈ R \ J, ((oldStripFactor (YoungDiagram.ofPartition μJ)
+                  (YoungDiagram.ofPartition ν₀) x : ℚ) : ℂ)
             else 0) = 0 :=
         Finset.sum_eq_zero fun R hR => by
           have hnot : ¬ J ⊆ R := fun h => hJT (h.trans (Finset.mem_powerset.1 hR))
@@ -7548,6 +9450,7 @@ theorem markedTransposedProj_eq_sum_eigenW {s n k : ℕ} (hks : k ≤ s) (hkq : 
 
 end CoherentEvalAndInversion
 
-/-! ### Section 4: Soundness of Families 1 (`markedRank`) and 3 (`signedResidual`), and term dispatcher -/
+/-! ### Section 4: Soundness of Families 1 (`markedRank`) and 3 (`signedResidual`), and term
+dispatcher -/
 
 end Lieb.Durfee

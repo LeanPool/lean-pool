@@ -63,7 +63,8 @@ theorem stripTail_properties (Λ : YoungDiagram) (r : ℕ) (hh : Λ.colLen 0 = r
     exact Λ.rowLen_anti _ _ (Nat.zero_le _)
   · rw [add_comm, tailDiag_card]
 
-private theorem core_nonneg_of_sectorBound {s n r : ℕ} {B : YoungDiagram} (hr : 1 ≤ r) (hrq : r + 1 ≤ n + 2)
+private theorem core_nonneg_of_sectorBound {s n r : ℕ} {B : YoungDiagram} (hr : 1 ≤ r) (hrq : r +
+    1 ≤ n + 2)
     (hBq : B.rowLen 0 ≤ n + 2)
     (hcerts : SectorBoundOver (n + 2) r B)
     (a : (Fin s → Fin (n + 2)) → ℂ)
@@ -79,7 +80,8 @@ private theorem core_nonneg_of_sectorBound {s n r : ℕ} {B : YoungDiagram} (hr 
   set aγ := centralProj (d := n + 2) γ *ᵥ a
   by_cases haγ0 : aγ = 0
   · have hm0 : ∀ z, mPhi aγ w z = 0 := fun z => by
-      simp only [mPhi, mVal, haγ0, Pi.zero_apply, star_zero, zero_mul, Finset.sum_const_zero, mul_zero]
+      simp only [mPhi, mVal, haγ0, Pi.zero_apply, star_zero, zero_mul, Finset.sum_const_zero,
+        mul_zero]
     rw [hm0, hm0]; simp
   obtain ⟨hγr, hγB⟩ := ha γ haγ0
   have hcol : (YoungDiagram.ofPartition γ).colLen 0 < n + 2 := by omega
@@ -93,11 +95,13 @@ private theorem core_nonneg_of_sectorBound {s n r : ℕ} {B : YoungDiagram} (hr 
   have hC_eq : (((n + 1).factorial : ℂ) ^ s)⁻¹ *
         ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
           eigenW (dualTN aγ) w μ ν *
-            ((mixedGap (n + 2) r (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) =
+            ((mixedGap (n + 2) r (stripOfDualDiag γd s (n +
+              2) (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) =
       (((((n + 1).factorial : ℝ) ^ s)⁻¹ *
         ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
           (eigenW (dualTN aγ) w μ ν).re *
-            (mixedGap (n + 2) r (stripOfDualDiag γd s (n + 2) (YoungDiagram.ofPartition ν)) : ℝ) : ℝ) : ℂ) := by
+            (mixedGap (n + 2) r (stripOfDualDiag γd s (n +
+              2) (YoungDiagram.ofPartition ν)) : ℝ) : ℝ) : ℂ) := by
     simp only [Complex.ofReal_mul, Complex.ofReal_inv, Complex.ofReal_pow, Complex.ofReal_natCast,
       Complex.ofReal_sum]
     congr 1; refine Finset.sum_congr rfl fun μ _ => Finset.sum_congr rfl fun ν _ => ?_
@@ -106,10 +110,12 @@ private theorem core_nonneg_of_sectorBound {s n r : ℕ} {B : YoungDiagram} (hr 
     conv_lhs => rw [heig]
     rw [Complex.ofReal_ratCast]
   rw [hC_eq]
-  exact Complex.zero_le_real.2 (mul_nonneg (inv_nonneg.2 (pow_nonneg (Nat.cast_nonneg _) _)) hgap_nn)
+  exact Complex.zero_le_real.2 (mul_nonneg (inv_nonneg.2 (pow_nonneg
+    (Nat.cast_nonneg _) _)) hgap_nn)
 
 /-- Lifting `core_nonneg_of_sectorBound` from `ℂ^q` to `ℂ^d`. -/
-private theorem r1_nonneg_of_sectorBound {t n d r : ℕ} {B : YoungDiagram} (hr : 1 ≤ r) (hrq : r + 1 ≤ n + 2)
+private theorem r1_nonneg_of_sectorBound {t n d r : ℕ} {B : YoungDiagram} (hr : 1 ≤ r) (hrq : r +
+    1 ≤ n + 2)
     (hBq : B.rowLen 0 ≤ n + 2) (hqd : n + 2 ≤ d)
     (hcerts : SectorBoundOver (n + 2) r B)
     (β : Nat.Partition t) (hβr : (YoungDiagram.ofPartition β).colLen 0 ≤ r)
@@ -172,7 +178,8 @@ private theorem r1_nonneg_of_sectorBound {t n d r : ℕ} {B : YoungDiagram} (hr 
     exact absurd rfl hγ
 
 /-- Product-tensor positivity of `e (F_r - F_{-q}) e` from the sector bound. -/
-private theorem dot_matchDiff_nonneg_of_sectorBound {t q r : ℕ} {B : YoungDiagram} (hr : 1 ≤ r) (hrq : r + 1 ≤ q)
+private theorem dot_matchDiff_nonneg_of_sectorBound {t q r : ℕ} {B : YoungDiagram} (hr : 1 ≤
+    r) (hrq : r + 1 ≤ q)
     (hBq : B.rowLen 0 ≤ q)
     (hcerts : SectorBoundOver q r B)
     (β : Nat.Partition t) (hβr : (YoungDiagram.ofPartition β).colLen 0 ≤ r)
@@ -234,7 +241,8 @@ private theorem dot_matchDiff_nonneg_of_sectorBound {t q r : ℕ} {B : YoungDiag
   exact r1_nonneg_of_sectorBound hr hrq hBq (Nat.le_add_left _ t) hcerts β hβr hβB u hu w hwP hwl
 
 /-- Combined Pieri inequality from the sector bound. -/
-private theorem pieriComb_immanant_nonneg_of_sectorBound {t q r : ℕ} {B : YoungDiagram} (hr : 1 ≤ r) (hrq : r + 1 ≤ q)
+private theorem pieriComb_immanant_nonneg_of_sectorBound {t q r : ℕ} {B : YoungDiagram} (hr : 1 ≤
+    r) (hrq : r + 1 ≤ q)
     (hBq : B.rowLen 0 ≤ q)
     (hcerts : SectorBoundOver q r B)
     (β : Nat.Partition t) (hβr : (YoungDiagram.ofPartition β).colLen 0 ≤ r)
@@ -246,7 +254,8 @@ private theorem pieriComb_immanant_nonneg_of_sectorBound {t q r : ℕ} {B : Youn
   set y := e * matchDiff t q r * e
   have hpos : 0 ≤ ∑ g : Perm (Fin (t + q)), ∑ τ : Perm (Fin (t + q)),
       y.coeff τ * ∏ i, A i ((g * τ * g⁻¹) i) :=
-    Finset.sum_nonneg fun g _ => dot_matchDiff_nonneg_of_sectorBound hr hrq hBq hcerts β hβr hβB A hA g
+    Finset.sum_nonneg fun g _ => dot_matchDiff_nonneg_of_sectorBound hr hrq hBq hcerts β hβr hβB
+      A hA g
   rw [sum_conj_eq_sum_spechtChar] at hpos
   have hTr : ∀ ν : Nat.Partition (t + q), LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν y) =
       ∑ k ∈ range (min t q + 1), ((alphaW t q r k : ℝ) : ℂ) *
@@ -255,11 +264,13 @@ private theorem pieriComb_immanant_nonneg_of_sectorBound {t q r : ℕ} {B : Youn
     have h1 : LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν y) =
         LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν (e * matchDiff t q r)) := by
       simp only [y]
-      rw [spechtAct_mul, LinearMap.trace_comp_comm', ← spechtAct_mul, ← mul_assoc, pieriIdem_mul_self]
+      rw [spechtAct_mul, LinearMap.trace_comp_comm', ← spechtAct_mul, ← mul_assoc,
+        pieriIdem_mul_self]
     rw [h1, matchDiff_eq, Finset.mul_sum]
     simp_rw [mul_smul_comm]
     exact trace_spechtAct_sum_smul ν _ _ _
-  have hNβ : spechtChar β 1 = ((Module.finrank ℂ (spechtSpace β) : ℕ) : ℂ) := spechtChar_one_eq_natCast β
+  have hNβ : spechtChar β 1 = ((Module.finrank ℂ (spechtSpace β) : ℕ) : ℂ) :=
+    spechtChar_one_eq_natCast β
   have hNpos : (0 : ℝ) < (Module.finrank ℂ (spechtSpace β) : ℕ) := by
     exact_mod_cast finrank_spechtSpace_pos β
   have hre : ∀ ν : Nat.Partition (t + q),
@@ -268,7 +279,8 @@ private theorem pieriComb_immanant_nonneg_of_sectorBound {t q r : ℕ} {B : Youn
         alphaW t q r k * pieriCoeff β q k ν) * (normImmanant ν A).re) := by
     intro ν
     have hIm := normImmanant_im_eq_zero_of_posSemidef ν hA
-    have hI : normImmanant ν A = (((normImmanant ν A).re : ℝ) : ℂ) := Complex.ext rfl (by simp [hIm])
+    have hI : normImmanant ν A = (((normImmanant ν A).re : ℝ) : ℂ) :=
+      Complex.ext rfl (by simp [hIm])
     rw [hTr, hI, Finset.mul_sum, Finset.sum_mul, Complex.re_sum, Finset.sum_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     have hpc : pieriCoeff β q k ν = (spechtChar ν 1 *
@@ -285,7 +297,8 @@ private theorem pieriComb_immanant_nonneg_of_sectorBound {t q r : ℕ} {B : Youn
   rw [← Finset.mul_sum] at h0
   exact (mul_nonneg_iff_of_pos_left hNpos).1 h0
 
-private theorem pieriComb_immanant_nonneg_of_sectorBound' {t q n r : ℕ} {B : YoungDiagram} (h : t + q = n)
+private theorem pieriComb_immanant_nonneg_of_sectorBound' {t q n r : ℕ} {B : YoungDiagram}
+    (h : t + q = n)
     (hr : 1 ≤ r) (hrq : r + 1 ≤ q) (hBq : B.rowLen 0 ≤ q)
     (hcerts : SectorBoundOver q r B)
     (β : Nat.Partition t) (hβr : (YoungDiagram.ofPartition β).colLen 0 ≤ r)
@@ -344,7 +357,8 @@ theorem firstRow_height_drop_of_sectorBoundOver {n r : ℕ} (lam : Nat.Partition
       ∑ ν : Nat.Partition n, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q z =
         ∑ ν : Nat.Partition n, pieriCol hsum β 0 ν := by
     intro z hz
-    have h1 : ∀ ν : Nat.Partition n, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q z =
+    have h1 : ∀ ν : Nat.Partition n, (spechtChar ν 1).re *
+      pieriEvalR Bd (YoungDiagram.ofPartition ν) q z =
         ∑ k ∈ range (min (n - q) q + 1), ((n - q).choose k * q.descFactorial k : ℝ) /
           (∏ i ∈ range k, (z + i)) * pieriCol hsum β k ν := by
       intro ν; rw [sum_pieriCol_eq hsum β ν z hz, hβ]
@@ -362,9 +376,10 @@ theorem firstRow_height_drop_of_sectorBoundOver {n r : ℕ} (lam : Nat.Partition
   have hN0 : N0 = (spechtChar lam 1).re * pq lam := by
     have := hnorm (r : ℝ) hzr
     have h2 := hnorm (-(q : ℝ)) hzq
-    rw [show N0 = ∑ ν, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q (r : ℝ) from rfl,
+    rw [show N0 = ∑ ν, (spechtChar ν 1).re * pieriEvalR Bd (YoungDiagram.ofPartition ν) q
+      (r : ℝ) from rfl,
       this, ← h2, Finset.sum_eq_single lam (fun ν _ hν => by
-        show (spechtChar ν 1).re * pq ν = 0; rw [hpq0 ν hν, mul_zero]) (by simp)]
+        change (spechtChar ν 1).re * pq ν = 0; rw [hpq0 ν hν, mul_zero]) (by simp)]
   have hN0pos : 0 < N0 := by rw [hN0]; exact mul_pos (hf lam) hpqlam
   have hpr_nonneg : ∀ ν, 0 ≤ pr ν := by
     intro ν

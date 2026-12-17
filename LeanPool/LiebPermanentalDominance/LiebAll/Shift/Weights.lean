@@ -56,7 +56,7 @@ theorem Diff.term_le (d : Diff) {j : ℕ} (hj : j ≤ 320) (w : ℕ) :
   rw [div_le_iff₀ (by positivity)]
   linear_combination hp + hq
 
-theorem Diff.entry_le (d : Diff) {j : ℕ} (hj : j+1 ≤ 320) (w : ℕ → ℕ) :
+theorem Diff.entry_le (d : Diff) {j : ℕ} (hj : j + 1 ≤ 320) (w : ℕ → ℕ) :
     (d.entry j w).score ≤ d.val *
       (w j / 12800 * exp (-(coord j).val) - w (j+1) / 12800 * exp (-(coord (j+1)).val)) := by
   rw [entry, add_score]

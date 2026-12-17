@@ -9,6 +9,9 @@ public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedBranch
 import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
 
 /-! # Restriction of the matching sums to a fixed set of saturated slots -/
+
+public section
+
 open Equiv MonoidAlgebra Finset Matrix
 open Lieb Lieb.SWD Lieb.Durfee.HD7
 open scoped ComplexOrder

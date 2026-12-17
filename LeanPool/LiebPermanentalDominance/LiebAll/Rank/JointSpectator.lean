@@ -10,6 +10,9 @@ import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.JointTrace
 import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.Spectator
 
 /-! # Joint comparison after freezing the uncontracted short slots -/
+
+public section
+
 open Equiv MonoidAlgebra Finset Matrix Polynomial
 open Lieb Lieb.SWD Lieb.Durfee.HD7
 open scoped ComplexOrder

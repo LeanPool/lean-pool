@@ -27,6 +27,16 @@ theorem window_sound {d : Cell} {t : Targets} {lo count l : ℕ}
   have h := List.all_eq_true.mp ht (l-lo) (List.mem_range.mpr (by omega))
   simpa only [Nat.add_sub_of_le hl] using h
 
+theorem window_append {d : Cell} {t : Targets} {lo m n : ℕ}
+    (left : d.window t lo m = true) (right : d.window t (lo + m) n = true) :
+    d.window t lo (m + n) = true := by
+  apply List.all_eq_true.mpr
+  intro i hi
+  have hi' := List.mem_range.mp hi
+  by_cases hm : i < m
+  · exact window_sound left (by omega) (by omega)
+  · exact window_sound right (by omega) (by omega)
+
 private theorem scan_of_covers {d : Cell} {t : Targets} {j : ℕ}
     (ht : ∀ l, 21 ≤ l → l ≤ j + 20 → d.covers t l = true) :
     d.scan t j = true := by

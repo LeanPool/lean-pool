@@ -65,7 +65,7 @@ theorem prune {a hi n A B : ℕ} {S : Finset ℕ}
   visit (r+q) q (2*q-2) D (up r q * down q q) q (q-r) (down q q) (up r q) 1 1 0
 
 private theorem visit_sound {a q hi D C n lo A B U V W : ℕ} {S : Finset ℕ}
-    (ha : 0 < a) (hlo : lo ≤ hi+2) (hs : S.card = n) (hb : ∀ x ∈ S, lo ≤ x ∧ x ≤ hi)
+    (ha : 0 < a) (hlo : lo ≤ hi + 2) (hs : S.card = n) (hb : ∀ x ∈ S, lo ≤ x ∧ x ≤ hi)
     (ht : visit a q hi D C n lo A B U V W = true) :
     B * (∏ x ∈ S, x) ≤ A * (∏ x ∈ S, (a+x)) ∨
       ∃ m : ℕ, m + lo ≤ hi+2 ∧ (∀ x ∈ S, m+x ≤ hi+1) ∧
@@ -115,7 +115,7 @@ private theorem visit_sound {a q hi D C n lo A B U V W : ℕ} {S : Finset ℕ}
 
 theorem full_bound {S : Finset ℕ} {q r D : ℕ}
     (hc : fullCheck q r D = true) (hr : 0 < r) (hD : 0 < D)
-    (hi : S.card = q) (hb : ∀ x ∈ S, q-r ≤ x ∧ x ≤ 2*q-2) :
+    (hi : S.card = q) (hb : ∀ x ∈ S, q - r ≤ x ∧ x ≤ 2 * q - 2) :
     let H := (∏ x ∈ S, (((r+q : ℕ) : ℚ) + x)) / up r q -
       (∏ x ∈ S, (x : ℚ)) / down q q
     0 ≤ H ∨ ∃ m : ℕ, (∀ x ∈ S, m+x ≤ 2*q-2+1) ∧

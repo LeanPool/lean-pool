@@ -16,10 +16,10 @@ namespace Lieb.Information
 open Scalar Matrix Lieb.Frame Real Set
 open scoped ComplexOrder
 
-variable {n : ℕ} {R : Frac} {A : Mat (n+2)}
+variable {n : ℕ} {R : Frac} {A : Mat (n + 2)}
 
 theorem join {start k l x y : ℕ} (hk : chunk R start k = x)
-    (hl : chunk R (start+k) l = y) : chunk R start (k+l) = x+y := by
+    (hl : chunk R (start + k) l = y) : chunk R start (k+l) = x+y := by
   subst x y
   induction l with
   | zero => simp [chunk]
@@ -28,7 +28,10 @@ theorem join {start k l x y : ℕ} (hk : chunk R start k = x)
     rfl
 
 theorem total : chunk (11/4) 1 638 = 7821010335 := by
-  exact join (join (join (join (join (join (join (join (join (part0) (k := 64) (l := 64) part1) (k := 128) (l := 64) part2) (k := 192) (l := 64) part3) (k := 256) (l := 64) part4) (k := 320) (l := 64) part5) (k := 384) (l := 64) part6) (k := 448) (l := 64) part7) (k := 512) (l := 64) part8) (k := 576) (l := 62) part9
+  exact join (join (join (join (join (join (join (join (join (part0) (k := 64) (l :=
+    64) part1) (k := 128) (l := 64) part2) (k := 192) (l := 64) part3) (k := 256) (l :=
+    64) part4) (k := 320) (l := 64) part5) (k := 384) (l := 64) part6) (k := 448) (l :=
+    64) part7) (k := 512) (l := 64) part8) (k := 576) (l := 62) part9
 
 theorem point_diff (i : ℕ) : (point (i+1)).val - (point i).val = 1 / (grid:ℝ) := by
   simp only [point, Frac.val_mk, ← sub_div, Nat.cast_add, Nat.cast_one, add_sub_cancel_left]
@@ -49,7 +52,7 @@ theorem increment (ha : A.PosSemidef) (hd : ∀ i, A i i = 1)
 
 theorem increments (ha : A.PosSemidef) (hd : ∀ i, A i i = 1)
     (hdels : Deletion A) (hR : 0 < R.val) (hr : ∀ i, rowSq A 1 i ≤ R.val)
-    (k : ℕ) (hk : 1+k < grid) :
+    (k : ℕ) (hk : 1 + k < grid) :
     (chunk R 1 k : ℝ) / units * mass A 1 / grid ≤
       pathLogPer A (point (1+k)).val - pathLogPer A (point 1).val := by
   induction k with
@@ -60,7 +63,7 @@ theorem increments (ha : A.PosSemidef) (hd : ∀ i, A i i = 1)
     exact (add_le_add (ih (by omega)) h).trans_eq (by ring)
 
 theorem quadratic (ha : A.PosSemidef) (hd : ∀ i, A i i = 1)
-    (hdels : Deletion A) (hr : ∀ i, rowSq A 1 i ≤ 11/4) :
+    (hdels : Deletion A) (hr : ∀ i, rowSq A 1 i ≤ 11 / 4) :
     1221/10000 * mass A 1 ≤ log A.permanent.re := by
   have he : (11/4:Frac).val = 11/4 := by
     have h : 0 < (4:Frac).val := by rw [Frac.four]; norm_num

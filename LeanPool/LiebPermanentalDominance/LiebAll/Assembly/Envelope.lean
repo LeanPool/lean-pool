@@ -26,10 +26,10 @@ variable {n : ℕ}
     exp (cost q + α * frobSq (V * Vᴴ) q) ≤ (V * Vᴴ).permanent.re
 
 theorem envelope_lower {P H x : ℝ}
-    (h₀ : exp (H + 279849/5000000 * x) ≤ P)
-    (h₁ : exp (H + (10/100 * x - 17/1000*n)) ≤ P)
-    (h₂ : exp (H + (12/100 * x - 25/1000*n)) ≤ P)
-    (h₃ : exp (H + (14/100 * x - 52/1000*n)) ≤ P)
+    (h₀ : exp (H + 279849 / 5000000 * x) ≤ P)
+    (h₁ : exp (H + (10 / 100 * x - 17 / 1000 * n)) ≤ P)
+    (h₂ : exp (H + (12 / 100 * x - 25 / 1000 * n)) ≤ P)
+    (h₃ : exp (H + (14 / 100 * x - 52 / 1000 * n)) ≤ P)
     (m : ℕ) (hm : n ≤ m) :
     exp (H + envelope m x) ≤ P := by
   have hnm : (n:ℝ) ≤ m := by exact_mod_cast hm
@@ -38,7 +38,7 @@ theorem envelope_lower {P H x : ℝ}
   rw [envelope, ← le_sub_iff_add_le', max_le_iff, max_le_iff, max_le_iff]
   exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
 
-theorem frame_comparison (hb : BaseBound (15/4) (14/100) (59/100) (279849/5000000))
+theorem frame_comparison (hb : BaseBound (15 / 4) (14 / 100) (59 / 100) (279849 / 5000000))
     (A : Mat n) (ha : A.PosSemidef) (hd : ∀ i, A i i = 1) :
     ∃ H x : ℝ, 0 ≤ H ∧ 0 ≤ x ∧ SignedHypothesis A H x (15/4) (matchCap n) ∧
       ∀ m : ℕ, n ≤ m → exp (H + envelope m x) ≤ A.permanent.re := by
@@ -63,7 +63,7 @@ open YoungDiagram LiebAll.Cycles.Shape
 
 /-- The finite comparison at a given partition with the remaining
 permanent, width and short-support assumptions made explicit. -/
-theorem finite_comparison (hb : BaseBound (15/4) (14/100) (59/100) (279849/5000000))
+theorem finite_comparison (hb : BaseBound (15 / 4) (14 / 100) (59 / 100) (279849 / 5000000))
     {h : ℕ} (p : Nat.Partition n) (he : (ofPartition p).colLen 0 = h)
     (hl : 144 ≤ n) (hu : n ≤ 528) (hh : 12 ≤ h)
     (hrow : ∀ i < h, h ≤ (ofPartition p).rowLen i)

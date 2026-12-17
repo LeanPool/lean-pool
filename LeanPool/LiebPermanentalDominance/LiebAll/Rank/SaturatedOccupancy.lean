@@ -8,8 +8,11 @@ module
 public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedDimension
 public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedTrace
 import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
+import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.CoherentBranching
 
 /-! # Trace of the projection onto the minimum occupancy -/
+
+
 open Equiv MonoidAlgebra Finset Matrix MeasureTheory
 open Lieb Lieb.SWD Lieb.Durfee.HD7
 open scoped ComplexOrder
@@ -27,19 +30,20 @@ theorem lastProj_eq {t : ℕ} (ht : t ≤ N) :
   rw [branchLift_one_apply]
   by_cases h : f = g <;> simp [lastProj, h]
 
-public theorem lastProj_mulVec (t : ℕ) (v : (Fin N → Fin (d+1)) → ℂ)
-    (f : Fin N → Fin (d+1)) :
+public theorem lastProj_mulVec (t : ℕ) (v : (Fin N → Fin (d + 1)) → ℂ)
+    (f : Fin N → Fin (d + 1)) :
     (lastProj d N t *ᵥ v) f = if fillContent f (Fin.last d) = t then v f else 0 := by
   simp [lastProj, Matrix.mulVec_diagonal]
 
 theorem trace_schur (ν : Nat.Partition N) :
     Matrix.trace (centralProj (d := d) ν) =
-    spechtChar ν 1 * Complex.ofReal (schurPoly (YoungDiagram.ofPartition ν) (fun _ : Fin d => (1 : ℝ))) := by
+    spechtChar ν 1 * Complex.ofReal (schurPoly (YoungDiagram.ofPartition ν) (fun _ : Fin d =>
+      (1 : ℝ))) := by
   have h := trace_centralProj_mul_tensorMat_eq ν (1 : Matrix (Fin d) (Fin d) ℂ)
   rwa [tensorMat_one, Matrix.mul_one, Matrix.mul_one, trace_tensorAction_youngIdempotent] at h
 
 theorem trace_lastProj (ν : Nat.Partition N)
-    (hc : (YoungDiagram.ofPartition ν).colLen 0 ≤ d+1) :
+    (hc : (YoungDiagram.ofPartition ν).colLen 0 ≤ d + 1) :
     Matrix.trace (centralProj ν * lastProj d N ((YoungDiagram.ofPartition ν).rowLen d)) =
     (minFraction (YoungDiagram.ofPartition ν) d : ℂ) * Matrix.trace (centralProj (d := d+1) ν) := by
   let α := YoungDiagram.ofPartition ν
@@ -47,7 +51,8 @@ theorem trace_lastProj (ν : Nat.Partition N)
   have hcard : t + α.rowLen d = N := (truncateRows_card hc).trans (YoungDiagram.card_ofPartition ν)
   have ht : t ≤ N := by omega
   let η : Nat.Partition t := (truncateRows α d).toPartition rfl
-  have hη : YoungDiagram.ofPartition η = truncateRows α d := YoungDiagram.ofPartition_toPartition rfl
+  have hη : YoungDiagram.ofPartition η = truncateRows α d :=
+    YoungDiagram.ofPartition_toPartition rfl
   change Matrix.trace (centralProj ν * lastProj d N (α.rowLen d)) = _
   rw [show α.rowLen d = N-t by omega, lastProj_eq ht, ← sum_centralProj_eq_one,
     branchLift_sum, Matrix.mul_sum, Matrix.trace_sum, sum_eq_single η _ (by simp)]
@@ -68,8 +73,8 @@ theorem trace_lastProj (ν : Nat.Partition N)
       simp [branchLift, liftCoh_zero]
 
 public theorem average_lastProj (ν : Nat.Partition N)
-    (hc : (YoungDiagram.ofPartition ν).colLen 0 ≤ d+1)
-    (v : (Fin N → Fin (d+1)) → ℂ) :
+    (hc : (YoungDiagram.ofPartition ν).colLen 0 ≤ d + 1)
+    (v : (Fin N → Fin (d + 1)) → ℂ) :
     (∫ U, star (tensorOrbit v U) ⬝ᵥ
       ((centralProj ν * lastProj d N ((YoungDiagram.ofPartition ν).rowLen d)) *ᵥ
         tensorOrbit v U) ∂unitaryHaar (d+1)) =

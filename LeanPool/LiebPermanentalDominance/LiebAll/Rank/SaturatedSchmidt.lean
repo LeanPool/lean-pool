@@ -12,6 +12,7 @@ import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.OddMass
 import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedOccupancy
 import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedAverage
 import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
+import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.TensorContractions
 
 /-! # Filtered Schmidt columns -/
 open Equiv MonoidAlgebra Finset Matrix

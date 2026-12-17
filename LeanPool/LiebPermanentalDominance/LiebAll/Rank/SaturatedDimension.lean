@@ -32,7 +32,7 @@ public theorem truncateRows_col (α : YoungDiagram) (d : ℕ) :
     (truncateRows α d).colLen 0 ≤ d := by
   rw [← YoungAux.rowLen_eq_zero_iff, truncateRows_len, ite_eq_right (by omega)]
 
-public theorem truncateRows_hor {α : YoungDiagram} (hc : α.colLen 0 ≤ d+1) :
+public theorem truncateRows_hor {α : YoungDiagram} (hc : α.colLen 0 ≤ d + 1) :
     IsHorizStripOver (truncateRows α d) α := by
   rw [← interlaces_iff_isHorizStripOver]
   constructor
@@ -46,7 +46,7 @@ public theorem truncateRows_hor {α : YoungDiagram} (hc : α.colLen 0 ≤ d+1) :
   · exact α.rowLen_anti _ _ (by omega)
   rw [(YoungAux.rowLen_eq_zero_iff _ _).mpr (by omega)]
 
-public theorem truncateRows_card {α : YoungDiagram} (hc : α.colLen 0 ≤ d+1) :
+public theorem truncateRows_card {α : YoungDiagram} (hc : α.colLen 0 ≤ d + 1) :
     (truncateRows α d).card + α.rowLen d = α.card := by
   rw [YoungAux.card_eq_sum_rowLen α hc, YoungAux.card_eq_sum_rowLen _ (truncateRows_col α d),
     sum_range_succ]
@@ -64,7 +64,7 @@ public theorem truncateRows_unique {α η : YoungDiagram} (h : η ≤ α) (hc : 
   exact le_antisymm ht (YoungDiagram.cells_subset_iff.mpr
     (eq_of_subset_of_card_le (YoungDiagram.cells_subset_iff.mp ht) he.ge).symm.subset)
 
-private theorem prod_last (f : Fin (d+1) → Fin (d+1) → ℝ) :
+private theorem prod_last (f : Fin (d + 1) → Fin (d + 1) → ℝ) :
     (∏ i, ∏ j ∈ Ioi i, f i j) =
       (∏ i : Fin d, ∏ j ∈ Ioi i, f i.castSucc j.castSucc) *
         ∏ i : Fin d, f i.castSucc (Fin.last d) := by
@@ -78,7 +78,7 @@ private theorem prod_last (f : Fin (d+1) → Fin (d+1) → ℝ) :
 public noncomputable def minFraction (α : YoungDiagram) (d : ℕ) : ℝ :=
   ∏ i : Fin d, ((d-i.val : ℕ) : ℝ) / ((α.rowLen i + (d-i.val) - α.rowLen d : ℕ) : ℝ)
 
-public theorem truncateRows_schur {α : YoungDiagram} (hc : α.colLen 0 ≤ d+1) :
+public theorem truncateRows_schur {α : YoungDiagram} (hc : α.colLen 0 ≤ d + 1) :
     schurPoly (truncateRows α d) (fun _ : Fin d => (1 : ℝ)) =
     minFraction α d * schurPoly α (fun _ : Fin (d+1) => (1 : ℝ)) := by
   rw [schurPoly_ones_eq_weyl _ (truncateRows_col _ _), schurPoly_ones_eq_weyl _ hc,

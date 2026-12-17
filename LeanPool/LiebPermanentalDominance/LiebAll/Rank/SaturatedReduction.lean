@@ -9,8 +9,11 @@ public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedMatching
 import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedMatching
 import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedBranch
 import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
+import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.CoherentBranching
 
 /-! # Applying a matching estimate after deleting a saturated row -/
+
+
 open Equiv MonoidAlgebra Finset Matrix
 open Lieb Lieb.SWD Lieb.Durfee.HD7
 open scoped ComplexOrder

@@ -24,8 +24,8 @@ private def fits (lo hi l h : ℕ) (P : (ℕ → ℚ) → Prop) (S : Finset ℕ)
 
 private theorem fits_of_ends {lo hi l h : ℕ} {P : (ℕ → ℚ) → Prop} {S : Finset ℕ}
     (hp : ∀ (f : ℕ → ℚ) (L x H : ℕ), L < x → x < H →
-      P (fun a => f a * ((a : ℚ)+L)) → P (fun a => f a * ((a : ℚ)+H)) →
-      P (fun a => f a * ((a : ℚ)+x)))
+      P (fun a => f a * ((a : ℚ) + L)) → P (fun a => f a * ((a : ℚ) + H)) →
+      P (fun a => f a * ((a : ℚ) + x)))
     (hb : ∀ x ∈ S, lo + l ≤ x ∧ x + h ≤ hi)
     (hc : ∀ u v : ℕ, l ≤ u → h ≤ v → u + v = S.card + l + h →
       fits lo hi u v P ∅) :
@@ -93,8 +93,8 @@ private theorem fits_of_ends {lo hi l h : ℕ} {P : (ℕ → ℚ) → Prop} {S :
 
 theorem of_endpoints {lo hi : ℕ} {P : (ℕ → ℚ) → Prop} {S : Finset ℕ}
     (hp : ∀ (f : ℕ → ℚ) (L x H : ℕ), L < x → x < H →
-      P (fun a => f a * ((a : ℚ)+L)) → P (fun a => f a * ((a : ℚ)+H)) →
-      P (fun a => f a * ((a : ℚ)+x)))
+      P (fun a => f a * ((a : ℚ) + L)) → P (fun a => f a * ((a : ℚ) + H)) →
+      P (fun a => f a * ((a : ℚ) + x)))
     (hb : ∀ x ∈ S, lo ≤ x ∧ x ≤ hi)
     (hc : ∀ l h : ℕ, l + h = S.card → P (fun a => (endsProd lo hi l h a : ℚ))) :
     P (evals S) := by

@@ -18,11 +18,12 @@ namespace LiebAll.Rank
 open Lieb Lieb.Durfee Lieb.SWD Finset Polynomial
 
 -- The following coefficient lemma is private in HeightDropSeven.
-private theorem prod_X_add_C_coeff {α : Type*} [DecidableEq α] (f : α → ℂ) :
+private theorem prod_X_add_C_coeff {α : Type*} (f : α → ℂ) :
     ∀ S : Finset α,
       (∏ x ∈ S, (X + C (f x))).coeff S.card = 1 ∧
       (∀ m, S.card < m → (∏ x ∈ S, (X + C (f x))).coeff m = 0) ∧
       (1 ≤ S.card → (∏ x ∈ S, (X + C (f x))).coeff (S.card - 1) = ∑ x ∈ S, f x) := by
+  classical
   intro S
   induction S using Finset.induction_on with
   | empty =>
@@ -43,7 +44,8 @@ private theorem prod_X_add_C_coeff {α : Type*} [DecidableEq α] (f : α → ℂ
     · rw [hstep, ite_eq_right (Nat.succ_ne_zero S.card), Nat.add_sub_cancel, hlead,
         hhi (S.card + 1) (Nat.lt_succ_self _), mul_zero, add_zero]
     · intro m hm
-      rw [hstep, ite_eq_right (by omega), hhi (m - 1) (by omega), hhi m (by omega), mul_zero, add_zero]
+      rw [hstep, ite_eq_right (by omega), hhi (m - 1) (by omega), hhi m (by omega), mul_zero,
+        add_zero]
     · intro _
       simp only [Nat.add_sub_cancel, Finset.sum_insert ha]
       rw [hstep]
@@ -94,7 +96,8 @@ theorem newton_one {γ : YoungDiagram} {q : ℕ} {S : Finset (ℕ × ℕ)}
     intro z
     have h := dual_skewContentProd_eq_sum_newtonCoeff rfl hcol hrow hS z
     rw [dual_skewContentProd_eq rfl hcol hrow hS] at h
-    simpa [Polynomial.eval_finsetSum, Polynomial.eval_prod, f, a, ← add_assoc, sub_eq_add_neg] using h
+    simpa [Polynomial.eval_finsetSum, Polynomial.eval_prod, f, a, ← add_assoc,
+      sub_eq_add_neg] using h
   let U := (Ico S.card q).disjSum S
   let g := Sum.elim (fun j : ℕ => (j : ℂ)) f
   have hu : U.card = q := by simp only [U, card_disjSum, Nat.card_Ico]; omega
@@ -133,13 +136,16 @@ theorem gain_one {q m : ℕ} {γ : YoungDiagram}
     intro J hJ
     obtain ⟨hJZ, _⟩ := Finset.mem_powersetCard.1 hJ
     -- Either `J` has adjacent same-row content `c` with `c + 1 ∈ Z \ J` (so `sliceWeight J Z = 0`),
-    -- or every factor `1 + 1/(c - a)` has `c - a ≠ -1` (since `c, a ∈ ℤ` are distinct, `1 + 1/(c - a) ≥ 0`!)
-    have hfac : ∀ x ∈ J, ∀ y ∈ Z \ J, (0 : ℚ) ≤ 1 + 1 / ((boxContent x : ℚ) - (boxContent y : ℚ)) := by
+    -- or every factor `1 + 1/(c - a)` has `c - a ≠ -1` (since `c, a ∈ ℤ` are distinct, `1 +
+    -- 1/(c - a) ≥ 0`!)
+    have hfac : ∀ x ∈ J, ∀ y ∈ Z \ J, (0 : ℚ) ≤ 1 + 1 / ((boxContent x : ℚ) -
+      (boxContent y : ℚ)) := by
       intro x hx y hy
       have hxZ := hJZ hx
       have hyZ := (Finset.mem_sdiff.1 hy).1
       have hxy : x ≠ y := fun h => (Finset.mem_sdiff.1 hy).2 (h ▸ hx)
-      have hcne : boxContent x ≠ boxContent y := fun h => hxy (boxContent_injOn_fullStrip γ hxZ hyZ h)
+      have hcne : boxContent x ≠ boxContent y := fun h => hxy
+        (boxContent_injOn_fullStrip γ hxZ hyZ h)
       set d : ℤ := boxContent x - boxContent y
       have hd : d ≠ 0 := sub_ne_zero.2 hcne
       have h1 : (1 : ℚ) + 1 / (d : ℚ) = ((d + 1 : ℤ) : ℚ) / (d : ℚ) := by

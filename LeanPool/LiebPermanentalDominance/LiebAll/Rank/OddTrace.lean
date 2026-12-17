@@ -5,7 +5,9 @@ Authors: Dmitriy Kunisky
 -/
 module
 
+public import LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
 import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
+import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.TensorContractions
 
 /-!
 # One-cell comparison for a marked horizontal strip
@@ -14,6 +16,9 @@ The trace calculation in ProductInputSoundness works unchanged with an arbitrary
 number of colors D. A single input slot gives rank at most D, even when the
 short tensor is only symmetric. This allows us to freeze a spectator slot later.
 -/
+
+public section
+
 open Equiv MonoidAlgebra Finset Matrix Polynomial
 open Lieb Lieb.SWD Lieb.Durfee.HD7
 open scoped ComplexOrder
@@ -41,7 +46,8 @@ private theorem strip_trace_term {q s k D : ℕ} (hkle : k ≤ q) (hqs : q ≤ s
         contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := D) σ *ᵥ a)) w f0 elim0q := by
   intro hks P eμ elim0q
   rw [trace_contractK_eq_contractK_full hkle hqs _ w hwS f0]
-  have hP_left : contractK q hqs le_rfl (tensorAction (eμ * P) *ᵥ (permTensorMat (d := D) σ *ᵥ a)) w =
+  have hP_left : contractK q hqs le_rfl (tensorAction (eμ * P) *ᵥ (permTensorMat (d :=
+    D) σ *ᵥ a)) w =
       contractK q hqs le_rfl (tensorAction (P * eμ * P) *ᵥ (permTensorMat (d := D) σ *ᵥ a)) w := by
     have h1 := (contractK_tensorAction_symIdemTail q hqs le_rfl
       (tensorAction (eμ * P) *ᵥ (permTensorMat (d := D) σ *ᵥ a)) w hwS).symm
@@ -64,7 +70,8 @@ private theorem strip_trace_term {q s k D : ℕ} (hkle : k ≤ q) (hqs : q ≤ s
       rw [← mul_assoc, symIdemTail_mul_comm_blockLeftAlg,
         mul_assoc (blockLeftAlg _ _), centralIdempotent_mul_comm γ, ← mul_assoc]
     calc symIdemTail (Nat.sub_le s q) * (eμ * P)
-        = symIdemTail (Nat.sub_le s q) * (eμ * (blockLeftAlg (Nat.sub_le s q) (centralIdempotent α₀) *
+        = symIdemTail (Nat.sub_le s q) * (eμ * (blockLeftAlg (Nat.sub_le s q)
+          (centralIdempotent α₀) *
           (centralIdempotent γ * P))) := by rw [hγ_P, hα₀_P]
       _ = symIdemTail (Nat.sub_le s q) * ((blockLeftAlg (Nat.sub_le s q) (centralIdempotent α₀) *
           centralIdempotent γ) * (eμ * P)) := by
@@ -79,15 +86,16 @@ private theorem strip_trace_term {q s k D : ℕ} (hkle : k ≤ q) (hqs : q ≤ s
   have hsub1 : s - (s - q) = q := Nat.sub_sub_self hqs
   have hsub2 : s - (s - k) = k := Nat.sub_sub_self hks
   rw [hsub1, hsub2] at hslice
-  change contractK q hqs le_rfl (tensorAction (P * eμ * P) *ᵥ (permTensorMat (d := D) σ *ᵥ a)) w f0 elim0q = _
+  change contractK q hqs le_rfl (tensorAction (P * eμ * P) *ᵥ (permTensorMat (d :=
+    D) σ *ᵥ a)) w f0 elim0q = _
   rw [show P * eμ * P = _ • P by simpa only [P, eμ, mul_assoc] using hslice]
   rw [map_smul, Matrix.smul_mulVec]
   simp only [contractK, Pi.smul_apply, smul_eq_mul, mul_assoc]
   rw [← Finset.mul_sum]
 
-theorem strip_rank {s q D : ℕ} (h1 : 1 ≤ q) (hqs : q ≤ s)
+public theorem strip_rank {s q D : ℕ} (h1 : 1 ≤ q) (hqs : q ≤ s)
     (a : (Fin s → Fin D) → ℂ) (w : (Fin q → Fin D) → ℂ)
-    (f0 : Fin (s-q) → Fin D) :
+    (f0 : Fin (s - q) → Fin D) :
     let M := fun (c g : Fin (q-1) → Fin D) =>
       contractK 1 (h1.trans hqs) h1 a w
         (joinFin (show s-q ≤ s-1 by omega) f0 (c ∘ finCongr (by omega))) g
@@ -102,8 +110,8 @@ theorem strip_rank {s q D : ℕ} (h1 : 1 ≤ q) (hqs : q ≤ s)
     (fun i g => star (w (joinHead h1 (e i) g))) M fun c g => ?_
   exact (Fintype.sum_equiv e _ _ fun _ => rfl).symm
 
-theorem strip_rank_avg {s q D : ℕ} (h1 : 1 ≤ q) (hqs : q ≤ s)
-    (γ : Nat.Partition s) (β : Nat.Partition (s-q)) (μ : Nat.Partition (s-1))
+public theorem strip_rank_avg {s q D : ℕ} (h1 : 1 ≤ q) (hqs : q ≤ s)
+    (γ : Nat.Partition s) (β : Nat.Partition (s - q)) (μ : Nat.Partition (s - 1))
     (hh : IsHorizStripOver (YoungDiagram.ofPartition β) (YoungDiagram.ofPartition γ))
     (hb : YoungDiagram.ofPartition β ≤ YoungDiagram.ofPartition μ)
     (hm : YoungDiagram.ofPartition μ ≤ YoungDiagram.ofPartition γ)
@@ -132,7 +140,8 @@ theorem strip_rank_avg {s q D : ℕ} (h1 : 1 ≤ q) (hqs : q ≤ s)
     funext i; exact absurd i.2 (by omega)
   unfold P at hp
   rw [hp] at hG
-  simp only [hg0, sum_singleton, sliceWeight, Finset.sdiff_self, prod_empty, prod_const_one, mul_one, Nat.choose_self,
+  simp only [hg0, sum_singleton, sliceWeight, Finset.sdiff_self, prod_empty, prod_const_one,
+    mul_one, Nat.choose_self,
     Nat.cast_one, div_one, Rat.cast_one, one_mul, div_self (spechtChar_one_ne_zero' β)] at hG
   rw [← hF, ← hG, mul_left_comm (star p * p), mul_left_comm (D : ℂ)]
   have hs0 : (0 : ℂ) ≤ (s.factorial : ℂ)⁻¹ := by

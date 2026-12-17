@@ -5,8 +5,10 @@ Authors: Dmitriy Kunisky
 -/
 module
 
-public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Orders960
-public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Window
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Verify960.LateWindows.Orders741To785
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Verify960.LateWindows.Orders786To830
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Verify960.LateWindows.Orders831To875
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Verify960.LateWindows.Orders876To920
 
 /-! # Late windows for order 960 -/
 
@@ -15,7 +17,9 @@ public section
 namespace LiebAll.Cycles.Bands
 
 theorem scan960_741 : cell960.window targets960 741 180 = true := by
-  decide +kernel
+  exact Cell.window_append
+    (Cell.window_append scan960_741_45 scan960_786_45)
+    (Cell.window_append scan960_831_45 scan960_876_45)
 
 theorem scan960_921 : cell960.window targets960 921 40 = true := by
   decide +kernel

@@ -5,10 +5,15 @@ Authors: Dmitriy Kunisky
 -/
 module
 
+public import LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
 import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
+import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.Algebra
 import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.OddTrace
 
 /-! # Freezing short tensor indices in a marked-strip comparison -/
+
+public section
+
 open Equiv MonoidAlgebra Finset Matrix Polynomial
 open Lieb Lieb.SWD Lieb.Durfee.HD7
 open scoped ComplexOrder
@@ -36,7 +41,7 @@ theorem freeze_sym {b q D : ℕ} (hb : b ≤ q)
     joinHead_apply_ge _ _ _ _ (by omega), joinHead_apply_ge _ _ _ _ (by omega)]
 
 private theorem join_spectator {b q k D : ℕ} (hk : k ≤ b) (hb : b ≤ q)
-    (c : Fin k → Fin D) (f : Fin (b-k) → Fin D) (g : Fin (q-b) → Fin D) :
+    (c : Fin k → Fin D) (f : Fin (b - k) → Fin D) (g : Fin (q - b) → Fin D) :
     joinHead hb (joinHead hk c f) g =
       joinHead (hk.trans hb) c (joinHead (show b-k ≤ q-k by omega) f
         (g ∘ finCongr (by omega))) := by

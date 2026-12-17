@@ -39,7 +39,10 @@ theorem Cell.witness {c : Cell} (hg : c.good = true) (hp : c.pass = true)
     ⟨c.t.val,c.base u,c.slope u,fun r => u*d r,c.t.nonneg,hc.1.le,
       add_pos_of_pos_of_nonneg (sub_pos.mpr hc.1)
         (mul_nonneg hu₀ (add_nonneg c.B.nonneg c.s.nonneg)), hb,
-      ⟨‖u‖*C,fun r hr => by rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hC r hr) (norm_nonneg _)⟩,scaled hR hu₀,fun r hr => h r hr u hl hu⟩
+      ⟨‖u‖ * C, fun r hr => by
+        rw [norm_mul]
+        exact mul_le_mul_of_nonneg_left (hC r hr) (norm_nonneg _)⟩,
+      scaled hR hu₀, fun r hr => h r hr u hl hu⟩
   have he : p.G 1 = 1+c.B.val*u := by change c.G u 1 = _; unfold G base slope; ring
   refine ⟨p,?_,?_⟩
   · rw [Response.f,ite_eq_left h₂,he]

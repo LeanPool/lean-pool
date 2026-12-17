@@ -7,6 +7,7 @@ module
 
 public import LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
 import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
+import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.CoherentBranching
 
 /-! # The average of a permutation-invariant test on one Schur summand -/
 open Equiv MonoidAlgebra Finset Matrix MeasureTheory
@@ -45,7 +46,8 @@ private theorem trace_orbitSum (v : (Fin N → Fin d) → ℂ)
     Matrix.trace (P * orbitSum v) = (N.factorial : ℂ) * Matrix.trace (P * haarGram v) := by
   unfold orbitSum
   rw [Matrix.mul_sum, Matrix.trace_sum]
-  have he : ∀ σ : Perm (Fin N), Matrix.trace (P * (permTensorMat σ * haarGram v * permTensorMat σ⁻¹)) =
+  have he : ∀ σ : Perm (Fin N), Matrix.trace (P * (permTensorMat σ * haarGram v *
+    permTensorMat σ⁻¹)) =
       Matrix.trace (P * haarGram v) := by
     intro σ
     rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, ← hP, Matrix.trace_mul_comm, ← Matrix.mul_assoc,
@@ -96,7 +98,8 @@ public theorem average_test (ν : Nat.Partition N)
   apply mul_left_cancel₀ (show (N.factorial : ℂ) ≠ 0 by exact_mod_cast Nat.factorial_ne_zero N)
   rw [← trace_orbitSum v _ hcomm, mul_left_comm, ← trace_orbitSum v _ (central_perm ν),
     Matrix.trace_mul_comm, ← Matrix.mul_assoc, hc', Matrix.smul_mul, Matrix.trace_smul,
-    Matrix.trace_mul_comm (centralProj _) (orbitSum v), hc', Matrix.trace_smul, hr, smul_eq_mul, smul_eq_mul,
+    Matrix.trace_mul_comm (centralProj _) (orbitSum v), hc', Matrix.trace_smul, hr, smul_eq_mul,
+      smul_eq_mul,
     mul_left_comm]
 
 end Lieb.Durfee

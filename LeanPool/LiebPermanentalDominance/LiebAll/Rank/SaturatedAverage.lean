@@ -10,8 +10,12 @@ public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.OddMass
 import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedOccupancy
 import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.OddMass
 import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
+import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.CoherentBranching
 
 /-! # The projected quadratic form averaged over unitary rotations -/
+
+public section
+
 open Equiv MonoidAlgebra Finset Matrix MeasureTheory
 open Lieb Lieb.SWD Lieb.Durfee.HD7
 open scoped ComplexOrder

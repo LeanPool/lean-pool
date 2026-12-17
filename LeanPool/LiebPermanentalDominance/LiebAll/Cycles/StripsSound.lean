@@ -29,8 +29,8 @@ structure Tier.Bounds (t : Tier) (μ : Nat.Partition n) : Prop where
   hook : moment μ le_rfl ≤ exp (coeff t.Z*n)
 
 private theorem order_bound {a : Strip} (h : t.Bounds μ)
-    (hl' : 220 ≤ l) (hq : (l:ℝ) ≤ fraction a.q*n)
-    (hb : a.N ≤ t.lo ∨ a.N*a.q ≤ 220000) : a.N ≤ n := by
+    (hl' : 220 ≤ l) (hq : (l : ℝ) ≤ fraction a.q * n)
+    (hb : a.N ≤ t.lo ∨ a.N * a.q ≤ 220000) : a.N ≤ n := by
   rcases hb with hb | hb
   · exact hb.trans h.hlo
   have hn : 0 < n := by have := h.hn; omega
@@ -51,7 +51,8 @@ private theorem drop_pos {q s : ℕ} (h : q < s) (r : ℕ) : 0 < ratio (dropCost
   gcongr
 
 theorem Strip.paid (a : Strip) (h : t.Bounds μ)
-    (hl : l ≤ n) (hl' : 220 ≤ l) (hp : fraction a.p*n ≤ l) (hq : (l:ℝ) ≤ fraction a.q*n)
+    (hl : l ≤ n) (hl' : 220 ≤ l) (hp : fraction a.p * n ≤ l)
+    (hq : (l : ℝ) ≤ fraction a.q * n)
     (ha : Strip.test t a = true) : Paid μ hl (slope a.b) (cost a.b) := by
   simp only [Strip.test, Bool.and_eq_true, decide_eq_true_eq] at ha
   obtain ⟨⟨hp₀,hN,hr,hb⟩,ht⟩ := ha
@@ -63,9 +64,13 @@ theorem Strip.paid (a : Strip) (h : t.Bounds μ)
   · rename_i hs
     simp only [Bool.and_eq_true, decide_eq_true_eq] at ht
     have hqs : fraction a.q < fraction a.s := by unfold fraction; gcongr; exact ht.1.1
-    have hs' : fraction a.s ≤ 1 := by unfold fraction; rw [div_le_one (by norm_num)]; exact_mod_cast hs.le
+    have hs' : fraction a.s ≤ 1 := by
+      unfold fraction
+      rw [div_le_one (by norm_num)]
+      exact_mod_cast hs.le
     have h₁ := growth_checked μ hl hl' hN hNn hp' hp hq hq₀ hqs hs' hr h.hU h.cap h.square ht.1.2
-    refine paid_checked (G := coeff a.g*(fraction a.s / fraction a.p + 1/220)) μ hl hl' h.hn hN hNn hp₀ hp hq hr (drop_pos ht.1.1 _) ?_ ?_ ht.2
+    refine paid_checked (G := coeff a.g*(fraction a.s / fraction a.p +
+      1/220)) μ hl hl' h.hn hN hNn hp₀ hp hq hr (drop_pos ht.1.1 _) ?_ ?_ ht.2
     · rw [dropCost_eq ht.1.1]
       exact h₁
     unfold coeff fraction
@@ -74,9 +79,13 @@ theorem Strip.paid (a : Strip) (h : t.Bounds μ)
     ring
   split at ht
   · simp only [Bool.and_eq_true, decide_eq_true_eq] at ht
-    have hqs : fraction a.q < 1 := by unfold fraction; rw [div_lt_one (by norm_num)]; exact_mod_cast ht.1
+    have hqs : fraction a.q < 1 := by
+      unfold fraction
+      rw [div_lt_one (by norm_num)]
+      exact_mod_cast ht.1
     have h₁ := hook_interval μ hl (by omega) hp' hp hq hq₀ hqs hr hZ h.hook
-    refine paid_checked (G := coeff t.Z / fraction a.p) μ hl hl' h.hn hN hNn hp₀ hp hq hr (drop_pos ht.1 _) ?_ ?_ ht.2
+    refine paid_checked (G := coeff t.Z / fraction a.p) μ hl hl' h.hn hN hNn hp₀ hp hq hr
+      (drop_pos ht.1 _) ?_ ?_ ht.2
     · rw [dropCost_eq ht.1, show fraction 1000 = 1 by norm_num [fraction]]
       exact h₁
     unfold coeff fraction
@@ -84,7 +93,8 @@ theorem Strip.paid (a : Strip) (h : t.Bounds μ)
     field_simp
     ring
   have h₁ := final_interval μ hl (by omega) hp' hp a.r hZ h.hook
-  refine paid_checked (G := (coeff t.Z+1) / fraction a.p) μ hl hl' h.hn hN hNn hp₀ hp hq hr (by norm_num [ratio]) ?_ ?_ ht
+  refine paid_checked (G := (coeff t.Z+1) / fraction a.p) μ hl hl' h.hn hN hNn hp₀ hp hq hr
+    (by norm_num [ratio]) ?_ ?_ ht
   · rw [show ratio (1,1) = 1 by norm_num [ratio]]
     exact h₁
   unfold coeff fraction

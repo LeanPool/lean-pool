@@ -9,8 +9,11 @@ public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.Weyl
 public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.OddCompare
 import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.OddMass
 import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
+import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.TensorContractions
 
 /-! # The mass available to a family of marks -/
+
+
 namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee Lieb.SWD Lieb.Durfee.HD7 Matrix
 open scoped ComplexOrder

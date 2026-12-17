@@ -98,7 +98,8 @@ theorem exists_sharpBoundedBox_violation {n : ℕ} (hn : 1 ≤ n)
     linarith
   exact ⟨p, hsq, hrow, hWh, hW_sqrt, hp_gt⟩
 
-/-- **Explicit Lieb permanental dominance for all `n ≥ 10 ^ 240`**: for every integer `n ≥ 10 ^ 240`, every complex
+/-- **Explicit Lieb permanental dominance for all `n ≥ 10 ^ 240`**: for every integer `n ≥ 10
+^ 240`, every complex
 Hermitian positive semidefinite matrix `A : Matrix (Fin n) (Fin n) ℂ`, and every partition
 `p : Nat.Partition n`, both `normImmanant p A` and `A.permanent` are real and
 `(normImmanant p A).re ≤ A.permanent.re`. -/

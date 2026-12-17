@@ -8,8 +8,11 @@ module
 public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedOccupancy
 import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedOccupancy
 import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
+import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.CoherentBranching
 
 /-! # Branching at a saturated coordinate -/
+
+
 open Equiv MonoidAlgebra Finset Matrix
 open Lieb Lieb.SWD Lieb.Durfee.HD7
 open scoped ComplexOrder

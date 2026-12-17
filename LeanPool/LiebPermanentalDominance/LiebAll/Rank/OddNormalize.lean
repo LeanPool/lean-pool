@@ -9,6 +9,9 @@ import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
 import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.Spectator
 
 /-! # Normalizing the one-cell comparison by the hook products -/
+
+public section
+
 open Equiv MonoidAlgebra Finset Matrix Polynomial
 open Lieb Lieb.SWD Lieb.Durfee.HD7
 open scoped ComplexOrder
