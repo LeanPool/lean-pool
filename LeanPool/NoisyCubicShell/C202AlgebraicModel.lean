@@ -149,6 +149,7 @@ abbrev bitmap (N : ℕ) (U : Finset (Check N)) : Spin N × Spin N :=
 abbrev Species (N : ℕ) (cutoff : ℕ) :=
   U1.Chi.TorusSmallSpec N cutoff
 
+/-- The finite enumeration of short contour species on the periodic lattice. -/
 abbrev speciesFintype (N cutoff : ℕ) [NeZero N] : Fintype (Species N cutoff) :=
   inferInstance
 
@@ -185,6 +186,7 @@ abbrev period (j : ℕ) : ℕ :=
 theorem period_ne_zero (j : ℕ) : period j ≠ 0 :=
   (U1.Chi.cubicSelectedPeriod_nonzero j).out
 
+/-- The stage-specific periodic lattice has nonzero side length. -/
 abbrev periodNeZero (j : ℕ) : NeZero (period j) :=
   U1.Chi.cubicSelectedPeriod_nonzero j
 
