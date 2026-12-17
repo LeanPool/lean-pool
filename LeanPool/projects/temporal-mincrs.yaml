@@ -7,9 +7,8 @@ entry_module: LeanPool.TemporalMinCRS
 authors:
   - Linh V. H. Le
 source:
-  title: 'Simple optimal solutions for temporal connectivity requirements'
-  url: https://github.com/linh-math-proofs/bellitto-temporal-graphs-mincrs/tree/d09a55447da3cbac1a572bcda7858458934af086
-  arxiv: 2604.27227v1
+  title: 'Every Instance of Minimum Connectivity Requirement Satisfiability Admits a Simple Optimal Solution'
+  url: https://github.com/linh-math-proofs/bellitto-temporal-graphs-mincrs/blob/d09a55447da3cbac1a572bcda7858458934af086/NOTE.pdf
   github_repo: linh-math-proofs/bellitto-temporal-graphs-mincrs
   commit: d09a55447da3cbac1a572bcda7858458934af086
   announcement_date: '2026-12-04T04:54:16Z'
@@ -31,9 +30,11 @@ main_results:
       Le’s registered note, Theorem 1(1). The upstream GraphBridge proof calls this ReachDominationForm.
   - declaration: TemporalMinCRS.exists_simple_optimal_solution
     informal: >-
-      Every finite loopless request digraph has a minimum-edge temporal realization in which each unordered vertex pair appears at most once.
+      Every finite loopless request digraph has a minimum-edge temporal graph satisfying every request, with each unordered vertex pair appearing at most once.
     source_ref: >-
-      Le’s registered note, Theorem 1(2), and the last conjecture in Section 5 of Bellitto, Bouton Popper, Cauvi, Escoffier and Maistre-Matus.
+      Le’s registered note, Theorem 1(2). The problem is the final conjecture of Bellitto,
+      Bouton Popper, Cauvi, Escoffier and Maistre-Matus in Section 5
+      (https://arxiv.org/html/2604.27227v1#S5).
 tags:
   - temporal-graphs
   - reachability

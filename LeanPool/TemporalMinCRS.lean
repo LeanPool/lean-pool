@@ -11,7 +11,7 @@ public import LeanPool.TemporalMinCRS.Results
 /-!
 # Simple optimal solutions for temporal connectivity requirements
 
-Source: arxiv:2604.27227v1, url:https://github.com/linh-math-proofs/bellitto-temporal-graphs-mincrs/tree/d09a55447da3cbac1a572bcda7858458934af086
+Source: url:https://github.com/linh-math-proofs/bellitto-temporal-graphs-mincrs/blob/d09a55447da3cbac1a572bcda7858458934af086/NOTE.pdf
 Authors: Linh V. H. Le
 Status: verified
 Main declarations: `TemporalMinCRS.exists_simple_reachability_domination`,

@@ -13,7 +13,7 @@ classification:
   - 05C40
   - 68R10
 sources:
-- title: 'Simple optimal solutions for temporal connectivity requirements'
+- title: 'Every Instance of Minimum Connectivity Requirement Satisfiability Admits a Simple Optimal Solution'
   id: https://github.com/linh-math-proofs/bellitto-temporal-graphs-mincrs/blob/d09a55447da3cbac1a572bcda7858458934af086/NOTE.pdf
   relationship: adapts
 - title: 'Designing sparse temporal graphs satisfying connectivity requirements'
