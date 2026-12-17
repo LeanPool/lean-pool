@@ -1,0 +1,57 @@
+slug: lieb-permanental-dominance
+title: Lieb’s permanental dominance for immanants
+summary: >-
+  For a complex Hermitian positive semidefinite matrix of every positive
+  order, each normalized immanant from an irreducible character of the full
+  symmetric group is real and bounded above by the permanent. The proof
+  develops Specht character, tableau, and cycle-sum estimates and checks
+  the finite comparisons in Lean.
+branch: algebraic combinatorics and matrix theory
+entry_module: LeanPool.LiebPermanentalDominance
+authors:
+  - Dmitriy Kunisky
+source:
+  title: Lieb’s permanental dominance conjecture for immanants
+  url: https://github.com/tkunisky/lieb-permanental-dominance/tree/24bd5ac59a73b688feaaad632cd51681320f473c
+  paper_url: https://github.com/tkunisky/lieb-permanental-dominance/blob/24bd5ac59a73b688feaaad632cd51681320f473c/paper/paper-all-orders.pdf
+  github_repo: tkunisky/lieb-permanental-dominance
+  commit: 24bd5ac59a73b688feaaad632cd51681320f473c
+  announcement_url: https://github.com/tkunisky/lieb-permanental-dominance/releases/tag/v2.0.0
+  announcement_date: '2026-12-14T10:46:31Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  In Section 11 of the all-orders manuscript, Dmitriy Kunisky describes
+  directing AI agents that found and formalized the proof.
+main_declarations:
+  - Lieb.normImmanant_le_permanent
+  - Lieb.normImmanant_le_permanent_of_ge_10_132
+  - Lieb.exists_normImmanant_le_permanent
+  - Lieb.normImmanant_le_permanent_of_durfeeRank_le_seven
+  - Lieb.normImmanant_le_permanent_of_le_63
+main_results:
+  - declaration: Lieb.normImmanant_le_permanent
+    informal: The normalized immanant of every partition is real and at most the permanent for every positive semidefinite complex matrix of positive order.
+    source_ref: LiebAll/Frozen/Dominance.lean in the v2.0.0 release
+  - declaration: Lieb.normImmanant_le_permanent_of_ge_10_132
+    informal: The original explicit large-order comparison holds for matrices of order at least 10^132.
+    source_ref: Lieb/Frozen/DominanceLargeOrder.lean in the v2.0.0 release
+  - declaration: Lieb.exists_normImmanant_le_permanent
+    informal: There is a uniform threshold beyond which permanental dominance holds for all partitions.
+    source_ref: Lieb/Frozen/DominanceEventually.lean in the v2.0.0 release
+  - declaration: Lieb.normImmanant_le_permanent_of_durfeeRank_le_seven
+    informal: For partitions of Durfee rank at most seven, permanental dominance holds at every order.
+    source_ref: Lieb/Frozen/DominanceBoundedDurfee.lean in the v2.0.0 release
+  - declaration: Lieb.normImmanant_le_permanent_of_le_63
+    informal: Permanental dominance holds for all partitions and matrices of order at most 63.
+    source_ref: Lieb/Frozen/DominanceSmallOrder.lean in the v2.0.0 release
+tags:
+  - permanents
+  - immanants
+  - symmetric-group
+  - young-tableaux
+msc:
+  - 15A15
+  - 20C30
+  - 05E10

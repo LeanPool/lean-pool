@@ -1,0 +1,49 @@
+/-
+Copyright (c) 2026 Dmitriy Kunisky. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Dmitriy Kunisky
+-/
+module
+
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.FrontWeights
+
+/-! # Two tests for the polynomial through degree 110
+
+With top zero we check each coefficient against the first exponential
+alone. For the other bands we bound the polynomial on a grid.
+-/
+
+public section
+
+namespace LiebAll.Cycles.Mesh
+
+open Bands
+
+@[expose] def linear : Band := ⟨0, [], 0, []⟩
+
+@[expose] def costCheck (z : Cell) (u : Targets) (d : Band) (j : ℕ) : Bool :=
+  if d.top = 0 then
+    decide (20 * budget z u (j+1) * 5000000^(j+1) ≤
+      19 * factorScale * 279849^(j+1))
+  else decide (20 * budget z u (j+1) ≤ 19 * d.coeffs[j]?.getD 0)
+
+@[expose] def polyCheck (z : Cell) (d : Band) : Bool :=
+  if d.top = 0 then true
+  else decide (z.hi ≠ 0 ∧ z.hi ≤ d.top ∧ d.coeffs.length = 110) &&
+    verify factorScale d.coeffs d.top d.start d.blocks
+
+@[expose] def window (f : ℕ → Bool) (lo count : ℕ) : Bool :=
+  (List.range count).all fun i => f (lo+i)
+
+theorem window_sound {f : ℕ → Bool} {lo count j : ℕ}
+    (ht : window f lo count = true) (hl : lo ≤ j) (hu : j < lo+count) :
+    f j = true := by
+  have h := List.all_eq_true.mp ht (j-lo) (List.mem_range.mpr (by omega))
+  simpa only [Nat.add_sub_of_le hl] using h
+
+structure Checked (t : Tier) (z : Cell) (u : Targets) (d : Band) : Prop where
+  mass : ∀ l ≤ 220, massTest t z u l = true
+  cost : ∀ j < 110, costCheck z u d j = true
+  poly : polyCheck z d = true
+
+end LiebAll.Cycles.Mesh
