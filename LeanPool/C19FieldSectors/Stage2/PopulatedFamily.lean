@@ -17,9 +17,6 @@ namespace LeanEinstein.Stage2
 noncomputable section
 open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction V37WeakSourceBalance
 
-/-- Site of the infinite cubic lattice. -/
-abbrev Site := FlatClock.Site
-
 /-- A common finite positive bound on the profile and its normalized lattice Laplacian. -/
 def BoundedProfile (u : Site → ℝ) := ∃ M : ℝ, 0 < M ∧
   (∀ i, |u i| ≤ M) ∧ (∀ i, |FlatClock.L u i| ≤ M)

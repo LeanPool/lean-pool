@@ -13,6 +13,7 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.LatticeDiracDerivation.NativeVariation
 public import LeanPool.LatticeDiracDerivation.Gauge.Connection
 public import LeanPool.LatticeDiracDerivation.Gauge.C19Test
 

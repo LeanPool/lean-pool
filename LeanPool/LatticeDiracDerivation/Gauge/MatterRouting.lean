@@ -13,6 +13,7 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.LatticeDiracDerivation.NativeVariation
 public import LeanPool.LatticeDiracDerivation.Gauge.Noether
 
 /-! # Conservative routing of reciprocal bond currents to coordinate faces -/

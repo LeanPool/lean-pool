@@ -13,6 +13,7 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.LatticeDiracDerivation.NativeVariation
 public import LeanPool.LatticeDiracDerivation.Metric.Frozen
 public import LeanPool.LatticeDiracDerivation.Metric.MassSplit
 public import Mathlib.Analysis.Calculus.Deriv.Inv

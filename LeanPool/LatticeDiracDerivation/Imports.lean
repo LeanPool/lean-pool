@@ -27,6 +27,21 @@ public import LeanPool.LatticeDiracDerivation.ComplexStructureSelection
 public import LeanPool.LatticeDiracDerivation.ComplexStructureSphere
 public import LeanPool.LatticeDiracDerivation.ContinuumOperatorConvergence
 public import LeanPool.LatticeDiracDerivation.CopyClassification
+public import LeanPool.LatticeDiracDerivation.Core
+public import LeanPool.LatticeDiracDerivation.Core.C19Fourier
+public import LeanPool.LatticeDiracDerivation.Core.C19Geometry
+public import LeanPool.LatticeDiracDerivation.Core.Differential
+public import LeanPool.LatticeDiracDerivation.Core.Dynamics
+public import LeanPool.LatticeDiracDerivation.Core.ExteriorArea
+public import LeanPool.LatticeDiracDerivation.Core.Foundation
+public import LeanPool.LatticeDiracDerivation.Core.Incident
+public import LeanPool.LatticeDiracDerivation.Core.OrbitTools
+public import LeanPool.LatticeDiracDerivation.Core.Reversal
+public import LeanPool.LatticeDiracDerivation.Core.Stationarity
+public import LeanPool.LatticeDiracDerivation.Core.SubstrateAction
+public import LeanPool.LatticeDiracDerivation.Core.SubstrateActionVariation
+public import LeanPool.LatticeDiracDerivation.Core.V37Substrate
+public import LeanPool.LatticeDiracDerivation.Core.VariationalTools
 public import LeanPool.LatticeDiracDerivation.CovariantFreeDirac
 public import LeanPool.LatticeDiracDerivation.CovariantObservableFramework
 public import LeanPool.LatticeDiracDerivation.CovariantSolutionTransport
@@ -37,6 +52,7 @@ public import LeanPool.LatticeDiracDerivation.CubicalVectorBivectorIsometry
 public import LeanPool.LatticeDiracDerivation.DiscreteSymmetries
 public import LeanPool.LatticeDiracDerivation.EqualMetricReferenceDirac
 public import LeanPool.LatticeDiracDerivation.ExteriorArea
+public import LeanPool.LatticeDiracDerivation.FieldBridge
 public import LeanPool.LatticeDiracDerivation.FiniteFramePairing
 public import LeanPool.LatticeDiracDerivation.FiniteLorentz
 public import LeanPool.LatticeDiracDerivation.FinitePeriodicFourierBasis
@@ -48,6 +64,7 @@ public import LeanPool.LatticeDiracDerivation.Foundation
 public import LeanPool.LatticeDiracDerivation.FreeFermionFramework
 public import LeanPool.LatticeDiracDerivation.FreePropagator
 public import LeanPool.LatticeDiracDerivation.FreeSpinorFramework
+public import LeanPool.LatticeDiracDerivation.Gauge
 public import LeanPool.LatticeDiracDerivation.Gauge.Amplitude
 public import LeanPool.LatticeDiracDerivation.Gauge.AxialAction
 public import LeanPool.LatticeDiracDerivation.Gauge.AxialLimit
@@ -88,6 +105,7 @@ public import LeanPool.LatticeDiracDerivation.Helicity
 public import LeanPool.LatticeDiracDerivation.IrreducibleParticle
 public import LeanPool.LatticeDiracDerivation.LatticeArtifacts
 public import LeanPool.LatticeDiracDerivation.LorentzSpin
+public import LeanPool.LatticeDiracDerivation.Metric
 public import LeanPool.LatticeDiracDerivation.Metric.Attainment
 public import LeanPool.LatticeDiracDerivation.Metric.Axial
 public import LeanPool.LatticeDiracDerivation.Metric.Branches

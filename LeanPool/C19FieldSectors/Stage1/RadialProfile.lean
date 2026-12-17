@@ -103,7 +103,7 @@ private theorem bounds (N : ℝ) (hn : 0 ≤ N) (i : Site) :
     · exact ⟨le_rfl,by positivity [(wb i).1],hn⟩
 
 private theorem sum_weights : (∑ e : C19Neighbor, 2*c19Weight e)=48 := by
-  norm_num [c19Weight,Fin.sum_univ_succ]
+  norm_num [c19Weight, LeanDirac.c19Weight, Fin.sum_univ_succ]
 
 /-- Solve the nonlinear increment about the fixed bath on the infinite
 lattice. Only the eight positive excess populations are prescribed. -/
@@ -251,7 +251,9 @@ theorem fixed_bath_body :
     unfold V37CycleClockLoad.clock V37CycleClockLoad.y
     rw [c]
     have z : density (c3ScaleReal (r i) haloDirection)=r i^2 := by
-      simp [density,haloDirection,c3ScaleReal,basis,Fin.sum_univ_three,Complex.normSq_apply]; ring
+      simp [density,haloDirection,LeanDirac.c3ScaleReal,basis,Fin.sum_univ_three,
+        Complex.normSq_apply]
+      ring
     rw [z,Real.sqrt_sq (by linarith [(bound i).1])]; rfl
   · intro i hi
     apply lt_of_le_of_ne (bound i).2

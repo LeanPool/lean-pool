@@ -13,6 +13,7 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.LatticeDiracDerivation.NativeVariation
 public import LeanPool.LatticeDiracDerivation.Metric.Clock
 public import LeanPool.LatticeDiracDerivation.Metric.Reference
 public import LeanPool.LatticeDiracDerivation.Metric.Refinement

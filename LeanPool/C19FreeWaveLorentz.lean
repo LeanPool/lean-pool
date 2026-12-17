@@ -7,7 +7,8 @@ Authors: G. D. Partin
 /-
 Original port from gpartin/LeanLorentzInvariance at commit
 d57b98dc2b62998b4b7b140c95c5940babd85f2a.
-The project card records the rotation revision. The window and fixed-boost results
+The rotation revision was
+63307b2a2c82d27e4cebdbd56b67887a3b00070f. The window and fixed-boost results
 come from 6d9b2df936716af6407c46f2270d62a21c46fede. The paired calibration
 and mixed limit were developed here as a separate extension.
 The upstream source is licensed under the MIT License.
@@ -57,11 +58,12 @@ public import LeanPool.C19FreeWaveLorentz.DiracPacketWindow
 public import LeanPool.C19FreeWaveLorentz.FixedBoostRefinement
 public import LeanPool.C19FreeWaveLorentz.CommonClock
 public import LeanPool.C19FreeWaveLorentz.VacuumFourierBasis
+public import LeanPool.C19FreeWaveLorentz.MovingClock
 
 /-!
 # Quantitative Lorentz bounds for free waves on the C19 cubic lattice
 
-Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/63307b2a2c82d27e4cebdbd56b67887a3b00070f
+Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/30e72d0c6faf72ab2dbebbf6e42c11bc5113acc3
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanLorentz.free_wave_frame_refinement`,

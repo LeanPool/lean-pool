@@ -13,7 +13,8 @@ the permission granted by that license.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.C19Fourier
+public import LeanPool.LatticeDiracDerivation.NativeVariation
+public import LeanPool.LatticeDiracDerivation.Core.C19Fourier
 public import LeanPool.LatticeDiracDerivation.Metric.Response
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 

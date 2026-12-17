@@ -9,6 +9,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.C19FieldSectors
 public import LeanPool.C19FieldSectors.ApprovedLight
 public import LeanPool.C19FieldSectors.Corkscrew
+public import LeanPool.C19FieldSectors.LegacyStatements
 public import LeanPool.C19FieldSectors.Stage1
 public import LeanPool.C19FieldSectors.Stage1.Equations
 public import LeanPool.C19FieldSectors.Stage1.Histories
@@ -28,6 +29,7 @@ public import LeanPool.C19FieldSectors.Stage2.Extended
 public import LeanPool.C19FieldSectors.Stage2.FreeDiracSector
 public import LeanPool.C19FieldSectors.Stage2.PointSource
 public import LeanPool.C19FieldSectors.Stage2.PopulatedFamily
+public import LeanPool.C19FieldSectors.Stage2.SolidBallClock
 public import LeanPool.C19FieldSectors.Stage2.SolidBody
 public import LeanPool.C19FieldSectors.Stage2.SourceAudit
 public import LeanPool.C19FieldSectors.Stage2.Stencil

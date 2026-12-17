@@ -103,7 +103,7 @@ private theorem c19_shifted_harmonic_zero (shift : ℝ) (hShift : 0 < shift) (u 
   have hLe (j : CubicSite) : |u j| ≤ M := le_csSup hbdd ⟨j,rfl⟩
   have hM₀ : 0 ≤ M := (abs_nonneg (u 0)).trans (hLe 0)
   have hW : (∑ d : C19Neighbor, normalizedWeight d/4) = 1 := by
-    norm_num [Fin.sum_univ_succ,normalizedWeight,c19Weight]
+    norm_num [Fin.sum_univ_succ, normalizedWeight, c19Weight, LeanDirac.c19Weight]
   have hAvg (j : CubicSite) : |c19Average infiniteGeometry u j| ≤ M := by
     unfold c19Average
     apply (Finset.abs_sum_le_sum_abs _ _).trans

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Greg D. Partin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Greg D. Partin
+Authors: G. D. Partin
 -/
 
 /-
@@ -38,8 +38,8 @@ public import LeanPool.C19Pulse.Comparison
 /-!
 # Ordered phase shifts and opposite rate comparisons in a cubic lattice
 
-Source: url:https://github.com/gpartin/LeanDarkEnergyDerivation/blob/af82ee47ec9f202b9628c8d51abd2cb74ddcc3f0/README.md
-Authors: Greg D. Partin
+Source: url:https://github.com/gpartin/LeanDarkEnergyDerivation/blob/a17b8326a6982231586fd0cad19fa6befad17b45/README.md
+Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Pulse.Station.CircularSector.Pulse.VersionOne.observedFamily`,
   `C19Pulse.Station.CircularSector.Pulse.VersionOne.fixedExample`,
