@@ -9,7 +9,8 @@ Authors: Chris Henson
 module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.Columns
-import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.OrbitReplay
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.OrbitCheckpoints
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -18,7 +19,6 @@ import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.OrbitReplay
 namespace RACert.S2N2.C0
 
 open RACert RACert.Problem
-open scoped OrbitReplay
 
 namespace S18
 
@@ -336,6 +336,12 @@ private noncomputable def ev0 : List ℕ :=
   117, 84, 117, 51, 117, 51, 117, 84, 117, 84, 117, 0, 117, 0, 117, 126, 117, 126, 117, 51, 117, 51,
   117, 51, 117, 51, 117, 0, 117, 0, 117]
 
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount0 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg0 ev0
+      0 8121024 = true) :=
+  P.decideSumEvESplit (middle := 3996096) 279 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount0 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg0 ev0 0 total = true } :=
   ⟨8121024, by decide +kernel⟩
@@ -459,6 +465,12 @@ private noncomputable def ev1 : List ℕ :=
   51, 117, 51, 117, 51, 117, 51, 117, 0, 117, 0, 117, 126, 117, 126, 117, 0, 117, 0, 117, 0, 117, 0,
   117, 0, 117, 0, 130, 130, 130, 130, 51, 51, 51, 51, 51, 51, 51, 51, 0, 0, 0, 0, 126, 126, 126,
   126, 51, 51, 51, 51, 51, 51, 51, 51]
+
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount1 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg1 ev1
+      0 7735760 = true) :=
+  P.decideSumEvESplit (middle := 2850256) 283 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount1 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg1 ev1 0 total = true } :=
@@ -775,6 +787,12 @@ private noncomputable def ev2 : List ℕ :=
   133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133,
   140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140,
   133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133]
+
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount2 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg2 ev2
+      0 27191328 = true) :=
+  P.decideSumEvESplit (middle := 7240896) 153 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount2 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg2 ev2 0 total = true } :=
@@ -1104,6 +1122,15 @@ private theorem sumOK3 :
 
 /-- All orbit minima of this file. -/
 private noncomputable def seg : List (ℕ × ℕ) := seg0 ++ (seg1 ++ (seg2 ++ (seg3)))
+
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) orbitCheckpoint :
+    Decidable (checkSegUsingColumns 22 16 431829 436886 orbitColumns seg = true) :=
+  SegmentReplay.decideCheckpoint grpOK orbitGroupSize orbitColumnsChecked
+    (mid := 435386)
+    (left := seg0 ++ seg1 ++ seg2)
+    (right := seg3)
+    (by simp only [seg, List.append_assoc]) (by decide +kernel) (by decide +kernel)
 
 private theorem segOK : checkSeg 22 perms 431829 436886 seg = true :=
   checkSeg_of_columns orbitGroupSize orbitColumnsChecked (by decide +kernel)

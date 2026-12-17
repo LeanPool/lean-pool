@@ -9,7 +9,8 @@ Authors: Chris Henson
 module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.Columns
-import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.OrbitReplay
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.OrbitCheckpoints
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -18,7 +19,6 @@ import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.OrbitReplay
 namespace RACert.S2N2.C0
 
 open RACert RACert.Problem
-open scoped OrbitReplay
 
 namespace S22
 
@@ -267,6 +267,12 @@ private noncomputable def ev0 : List ℕ :=
   0, 51, 51, 51, 51, 0, 0, 0, 0, 130, 130, 130, 130, 0, 0, 0, 0, 81, 81, 81, 81, 0, 0, 0, 0, 62, 62,
   62, 62, 56, 56, 56, 56, 62, 62, 62, 62, 56, 56, 56, 56, 62, 62, 62, 62, 56, 56, 56, 56, 62, 62,
   62, 62, 56, 56, 56, 56, 130, 130, 130, 130]
+
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount0 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg0 ev0
+      0 27118144 = true) :=
+  P.decideSumEvESplit (middle := 16460192) 839 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount0 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg0 ev0 0 total = true } :=
@@ -584,6 +590,12 @@ private noncomputable def ev1 : List ℕ :=
   61, 119, 61, 119, 91, 91, 0, 0, 61, 119, 61, 119, 91, 91, 0, 0, 61, 119, 61, 119, 91, 91, 0, 0,
   61, 119, 61, 119, 91, 91, 0, 0, 62, 62]
 
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount1 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg1 ev1
+      0 20823312 = true) :=
+  P.decideSumEvESplit (middle := 14272032) 919 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount1 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg1 ev1 0 total = true } :=
   ⟨20823312, by decide +kernel⟩
@@ -770,6 +782,12 @@ private noncomputable def ev2 : List ℕ :=
   0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 130, 130, 130,
   130, 53, 53, 53, 53, 81, 81, 81, 81, 0, 0, 0, 0, 81, 81, 81, 81, 53, 53, 53, 53, 81, 81, 81, 81]
 
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount2 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg2 ev2
+      0 23101136 = true) :=
+  P.decideSumEvESplit (middle := 13638992) 610 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount2 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg2 ev2 0 total = true } :=
   ⟨23101136, by decide +kernel⟩
@@ -849,6 +867,12 @@ private noncomputable def ev3 : List ℕ :=
   62, 62, 62, 62, 117, 53, 117, 53, 62, 62, 62, 62, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0,
   117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117]
 
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount3 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg3 ev3
+      0 13385824 = true) :=
+  P.decideSumEvESplit (middle := 3924640) 192 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount3 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg3 ev3 0 total = true } :=
   ⟨13385824, by decide +kernel⟩
@@ -921,6 +945,12 @@ private noncomputable def ev4 : List ℕ :=
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   0, 130, 130, 130, 130, 53, 53, 53, 53, 81, 81, 81, 81, 0, 0, 0, 0, 81, 81, 81, 81, 53, 53, 53, 53,
   81, 81, 81, 81]
+
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount4 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg4 ev4
+      0 20807568 = true) :=
+  P.decideSumEvESplit (middle := 5322032) 177 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount4 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg4 ev4 0 total = true } :=
@@ -1001,6 +1031,12 @@ private noncomputable def ev5 : List ℕ :=
   62, 62, 117, 0, 117, 0, 62, 62, 62, 62, 117, 0, 117, 0, 62, 62, 62, 62, 117, 0, 117, 0, 117, 0,
   117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117]
 
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount5 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg5 ev5
+      0 52375744 = true) :=
+  P.decideSumEvESplit (middle := 31487392) 128 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount5 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg5 ev5 0 total = true } :=
   ⟨52375744, by decide +kernel⟩
@@ -1071,6 +1107,12 @@ private noncomputable def ev6 : List ℕ :=
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 84, 84, 84, 84, 0, 0, 0, 0, 84, 84,
   84, 84, 0, 0, 0, 0, 84, 84, 84, 84]
 
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount6 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg6 ev6
+      0 12138896 = true) :=
+  P.decideSumEvESplit (middle := 4327296) 153 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount6 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg6 ev6 0 total = true } :=
   ⟨12138896, by decide +kernel⟩
@@ -1138,6 +1180,12 @@ private noncomputable def ev7 : List ℕ :=
   0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 117, 0, 130,
   130, 130, 130, 0, 0, 0, 0, 81, 81, 81, 81, 0, 0, 0, 0, 81, 81, 81, 81, 0, 0, 0, 0, 81, 81, 81, 81]
 
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount7 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg7 ev7
+      0 20483920 = true) :=
+  P.decideSumEvESplit (middle := 10919680) 140 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount7 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg7 ev7 0 total = true } :=
   ⟨20483920, by decide +kernel⟩
@@ -1191,6 +1239,12 @@ private noncomputable def ev8 : List ℕ :=
   0, 0, 0, 0, 0, 62, 62, 62, 62, 0, 0, 0, 0, 62, 62, 62, 62, 0, 0, 0, 0, 62, 62, 62, 62, 0, 0, 0, 0,
   62, 62, 62, 62]
 
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount8 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg8 ev8
+      0 56809248 = true) :=
+  P.decideSumEvESplit (middle := 21761984) 108 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount8 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg8 ev8 0 total = true } :=
   ⟨56809248, by decide +kernel⟩
@@ -1202,6 +1256,15 @@ private theorem sumOK8 :
 private noncomputable def seg : List (ℕ × ℕ) :=
   seg0 ++ (seg1 ++ (seg2 ++ (seg3 ++ (seg4 ++ (seg5 ++ (seg6 ++ (seg7 ++
   (seg8))))))))
+
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) orbitCheckpoint :
+    Decidable (checkSegUsingColumns 22 16 453350 458682 orbitColumns seg = true) :=
+  SegmentReplay.decideCheckpoint grpOK orbitGroupSize orbitColumnsChecked
+    (mid := 456066)
+    (left := seg0 ++ seg1)
+    (right := seg2 ++ seg3 ++ seg4 ++ seg5 ++ seg6 ++ seg7 ++ seg8)
+    (by simp only [seg, List.append_assoc]) (by decide +kernel) (by decide +kernel)
 
 private theorem segOK : checkSeg 22 perms 453350 458682 seg = true :=
   checkSeg_of_columns orbitGroupSize orbitColumnsChecked (by decide +kernel)

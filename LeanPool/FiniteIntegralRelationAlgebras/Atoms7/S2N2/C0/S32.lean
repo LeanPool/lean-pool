@@ -9,7 +9,8 @@ Authors: Chris Henson
 module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.Columns
-import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.OrbitReplay
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.OrbitCheckpoints
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -18,7 +19,6 @@ import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.OrbitReplay
 namespace RACert.S2N2.C0
 
 open RACert RACert.Problem
-open scoped OrbitReplay
 
 namespace S32
 
@@ -812,6 +812,12 @@ private noncomputable def ev2 : List ℕ :=
   126, 126, 126, 126, 0, 0, 0, 0, 51, 51, 51, 51, 0, 0, 0, 0, 68, 68, 68, 68, 97, 97, 97, 97, 68,
   68, 68, 68, 97, 97, 97, 97, 126, 126, 126, 126]
 
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount2 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg2 ev2
+      0 121440544 = true) :=
+  P.decideSumEvESplit (middle := 40325184) 435 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount2 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg2 ev2 0 total = true } :=
   ⟨121440544, by decide +kernel⟩
@@ -1130,6 +1136,12 @@ private noncomputable def ev3 : List ℕ :=
   131, 131, 131, 0, 131, 0, 131, 131, 131, 131, 131, 0, 131, 0, 126, 126, 126, 126, 53, 53, 53, 53,
   51, 51, 51, 51]
 
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) profiledReplayCount3 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg3 ev3
+      0 55263680 = true) :=
+  P.decideSumEvESplit (middle := 47314832) 1243 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount3 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg3 ev3 0 total = true } :=
   ⟨55263680, by decide +kernel⟩
@@ -1139,6 +1151,15 @@ private theorem sumOK3 :
 
 /-- All orbit minima of this file. -/
 private noncomputable def seg : List (ℕ × ℕ) := seg0 ++ (seg1 ++ (seg2 ++ (seg3)))
+
+-- Generated from the compiler memory profile.
+private noncomputable local instance (priority := high) orbitCheckpoint :
+    Decidable (checkSegUsingColumns 22 16 905514 910800 orbitColumns seg = true) :=
+  SegmentReplay.decideCheckpoint grpOK orbitGroupSize orbitColumnsChecked
+    (mid := 908514)
+    (left := seg0 ++ seg1)
+    (right := seg2 ++ seg3)
+    (by simp only [seg, List.append_assoc]) (by decide +kernel) (by decide +kernel)
 
 private theorem segOK : checkSeg 22 perms 905514 910800 seg = true :=
   checkSeg_of_columns orbitGroupSize orbitColumnsChecked (by decide +kernel)

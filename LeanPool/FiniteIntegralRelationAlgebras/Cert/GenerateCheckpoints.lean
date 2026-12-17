@@ -7,6 +7,7 @@ Authors: Lean Pool contributors
 module
 
 import LeanPool.FiniteIntegralRelationAlgebras.Cert.CheckpointSelection
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.ProfiledCheckpointSelection
 import LeanPool.FiniteIntegralRelationAlgebras.Cert.Elim
 import Std.Data.HashMap
 
@@ -21,14 +22,14 @@ lake env lean --run /dev/stdin <<'LEAN'
 import LeanPool.FiniteIntegralRelationAlgebras.Cert.GenerateCheckpoints
 
 def main (arguments : List String) : IO Unit :=
-  RACert.CheckpointGeneration.run arguments
+  RACert.CheckpointGeneration.runAll arguments
 LEAN
 ```
 
-By default the generator updates both `selectedReplayCertificates` and
-`highMemoryReplayCertificates`. Pass `--check` as the first argument to verify
-that their generated blocks are up to date. Project-relative certificate paths
-restrict either mode to the specified files.
+By default the generator updates the original checkpoint selection and the
+individual weighted and orbit checks in `profiledCertificates`. Pass `--check`
+as the first argument to verify both selections. Project-relative certificate
+paths restrict either mode to the specified files.
 Run it after regenerating the underlying certificates. It reads the literal
 orbit representatives, evidence, and elimination trees, and preserves any split
 already in the underlying certificate. It splits at the median of the evaluated
@@ -351,5 +352,113 @@ public def run (arguments : List String) : IO Unit := do
       pending := (path, rendered) :: pending
   for (path, rendered) in pending.reverse do
     IO.FS.writeFile path rendered
+
+
+private def profiledMarker : String := "-- Generated from the compiler memory profile."
+
+private def renderProfiled (tables : Tables) (source : String) (blocks : List String)
+    (index : Nat) : Replay (String × List String) := do
+  let header := s!"private def checkedCount{index} :"
+  let some block := blocks.find? (startsDefinition · header)
+    | throw s!"Missing weighted check {index}"
+  let segment ← readSegment tables source block
+  let previous := blocks.find? (startsDefinition · s!"{instanceStart}replayCount{index} :")
+  let checks ← renderSegment tables segment previous
+  unless !checks.isEmpty do throw s!"Weighted check {index} is too short for a checkpoint"
+  return (previous.getD block, checks.map fun check =>
+    (check.replace generatedMarker profiledMarker).replace "replayCount" "profiledReplayCount")
+
+private def splitOrbit (parts : List Segment) : List Segment × List Segment :=
+  let midpoint := (parts.map (·.entries.length)).sum / 2
+  let (cut, _) := parts.foldl (fun (cut, length) part =>
+    if length < midpoint then (cut + 1, length + part.entries.length)
+    else (cut, length)) (0, 0)
+  parts.splitAt (min cut (parts.length - 1))
+
+private def renderOrbitParts (argument : String) (parts : List Segment) : String :=
+  let names := parts.zipIdx.map fun (segment, index) =>
+    let separator := if index == 0 then "" else if index % 7 == 0 then " ++\n      " else " ++ "
+    separator ++ s!"seg{segment.index}"
+  s!"    ({argument} := " ++ String.intercalate "" names ++ ")\n"
+
+private def orbitCheckpoint (tables : Tables) (source columns : String) (blocks : List String) :
+    Except String (String × String) := do
+  let some segCheck := blocks.find? (startsDefinition · "private theorem segOK :")
+    | throw "Missing orbit segment check"
+  let original := "checkSeg_of_columns orbitGroupSize orbitColumnsChecked (by decide +kernel)"
+  unless (segCheck.splitOn "\n").any (·.trimAscii.toString == original) do
+    throw "Expected one unpartitioned orbit check"
+  let width :: "perms" :: lo :: hi :: _ := tokens (← tail segCheck "segOK : checkSeg ")
+    | throw "Unexpected orbit segment statement"
+  let size ← numeralPrefix (← tail columns "theorem orbitGroupSize : perms.length = ")
+  let weighted := blocks.filter (startsDefinition · "private def checkedCount")
+  let segments ← weighted.mapM (readSegment tables source)
+  let (left, right) := splitOrbit segments
+  let some (boundary, _) := right.head?.bind (·.entries.head?)
+    | throw "Expected a second orbit range"
+  unless !left.isEmpty do throw "Expected a first orbit range"
+  let body := s!"{profiledMarker}\n{instanceStart}orbitCheckpoint :\n" ++
+    s!"    Decidable (checkSegUsingColumns {width} {size} {lo} {hi} " ++
+    "orbitColumns seg = true) :=\n" ++
+    "  SegmentReplay.decideCheckpoint grpOK orbitGroupSize orbitColumnsChecked\n" ++
+    s!"    (mid := {boundary})\n" ++
+    renderOrbitParts "left" left ++ renderOrbitParts "right" right ++
+    "    (by simp only [seg, List.append_assoc]) (by decide +kernel) (by decide +kernel)"
+  return (segCheck, body)
+
+private def regenerateProfiled (tables : Tables) (source columns : String)
+    (target : ProfiledCertificate) : Except String String := do
+  let blocks := (source.splitOn "\n\n").filter (! ·.startsWith profiledMarker)
+  let weighted ← (target.weightedSegments.mapM (renderProfiled tables source blocks)).run' {}
+  let orbit ← if target.orbitSegment then some <$> orbitCheckpoint tables source columns blocks
+    else pure none
+  let rendered := blocks.flatMap fun block =>
+    let orbitChecks := match orbit with
+      | some (anchor, checkpoint) => if anchor == block then [checkpoint] else []
+      | none => []
+    (weighted.lookup block).getD [] ++ orbitChecks ++ [block]
+  let source := String.intercalate "\n\n" rendered
+  let source ← if target.weightedSegments.isEmpty then pure source else addImport source
+  if !target.orbitSegment then return source
+  let orbitImport := "import LeanPool.FiniteIntegralRelationAlgebras.Cert.OrbitCheckpoints"
+  let hasCheckpointImport := startsDefinition source orbitImport
+  let lines := (source.splitOn "\n").filterMap fun line =>
+    if line == "open scoped OrbitReplay" then none
+    else if line.startsWith "import " && line.endsWith ".OrbitReplay" then
+      if hasCheckpointImport then none else some orbitImport
+    else some line
+  let rendered := String.intercalate "\n" lines
+  unless startsDefinition rendered orbitImport do throw "Missing orbit replay import"
+  return rendered
+
+private def regenerateTargets (targets : List ProfiledCertificate) (check : Bool) : IO Unit := do
+  let mut pending := []
+  for target in targets do
+    let path ← orError target.path (sourcePath target.path)
+    let source ← IO.FS.readFile path
+    let directory := path.parent.getD projectRoot
+    let tables ← orError target.path (readTables (← IO.FS.readFile (directory / "Defs.lean")))
+    let columns ← if target.orbitSegment then IO.FS.readFile (directory / "Columns.lean")
+      else pure ""
+    let rendered ← orError target.path (regenerateProfiled tables source columns target)
+    if source != rendered then
+      if check then throw (IO.userError s!"{target.path}: regenerate its profiled checkpoints")
+      pending := (path, rendered) :: pending
+  for (path, rendered) in pending.reverse do
+    IO.FS.writeFile path rendered
+
+/-- Refresh both checkpoint selections. Explicit paths select their registered replay plan. -/
+public def runAll (arguments : List String) : IO Unit := do
+  let check := arguments.head? == some "--check"
+  let paths := if check then arguments.drop 1 else arguments
+  unless paths.eraseDups == paths do throw (IO.userError "Duplicate certificate path")
+  if paths.isEmpty then
+    run arguments
+    regenerateTargets profiledCertificates check
+  else
+    let targets := profiledCertificates.filter fun target => paths.contains target.path
+    let ordinary := paths.filter fun path => !targets.any (·.path == path)
+    unless ordinary.isEmpty do run (if check then "--check" :: ordinary else ordinary)
+    regenerateTargets targets check
 
 end RACert.CheckpointGeneration
