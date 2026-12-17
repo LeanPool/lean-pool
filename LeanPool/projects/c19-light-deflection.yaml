@@ -1,0 +1,62 @@
+slug: c19-light-deflection
+title: Finite-time transverse energy transport in a nonlinear C19 lattice
+summary: A finite patch of a Maxwell carrier meets a weak point-source background. For an isolated
+  leading site at lateral offset at least two, the first component-0 reading is straight and the next
+  slanted transfers give a strict inward signal. Finite propagation gives a sign test on the full
+  reachable region. For a two-site launch we bound the cost of reversing the early signal at each
+  fixed cutoff. Persistence on a six-site detector requires additional uniform bounds. The outgoing
+  angle remains open.
+branch: mathematical physics
+entry_module: LeanPool.C19LightDeflection
+authors:
+- G. D. Partin
+source:
+  title: LeanLensingDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanLensingDerivation/tree/81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90
+  github_repo: gpartin/LeanLensingDerivation
+  commit: 81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the research. AI assistants wrote the Lean proofs and this
+  port. The eight implementation files group 81 source modules. The separate optical model is excluded.
+main_declarations:
+- LightDeflection.Dynamic.behindTip
+- LightDeflection.Dynamic.allSitesTest
+- LightDeflection.Dynamic.noUniversalLimit
+- LightDeflection.Dynamic.cannotReverseAlone
+- LightDeflection.Dynamic.weakPassage
+main_results:
+- declaration: LightDeflection.Dynamic.behindTip
+  informal: For a finite launch with an isolated leading site at lateral offset at least two and a
+    sufficiently weak positive point source, the leading component-0 reading is forward with zero
+    sideways current. One update behind it, the sum over all seven advancing links has positive forward
+    and strictly inward transverse readings. The transverse result equals the six-site detector contrast.
+- declaration: LightDeflection.Dynamic.allSitesTest
+  informal: For any finite horizon and any finite detector covering the reachable sites, the cumulative
+    transverse component-0 reading is negative exactly when the change in the adjusted moment on the
+    reachable patch is smaller than the accumulated remainder there.
+- declaration: LightDeflection.Dynamic.noUniversalLimit
+  informal: For each screen there exists a freely evolving period-three history with zero χ and vanishing
+    component-0 current whose accumulated change term fails to converge. This example concerns unrestricted
+    free evolution.
+- declaration: LightDeflection.Dynamic.cannotReverseAlone
+  informal: For a two-site launch at lateral offset at least two and each fixed cutoff, sufficiently
+    weak positive sources make the joint-change penalty smaller than half the initial inward magnitude.
+    A nonnegative cumulative reading then requires a correction larger than that half.
+- declaration: LightDeflection.Dynamic.weakPassage
+  informal: For the same two-site launch, assume bounds R on the zero-source reference total and C
+    s² on the response penalty uniformly over cutoffs for sufficiently small positive strength s.
+    If twice the square root of C R is strictly below the initial margin, the six-site cumulative
+    reading stays negative from update two and converges to a negative limit for sufficiently small
+    positive s.
+tags:
+- mathematical-physics
+- lattice-dynamics
+- energy-transport
+- waves
+msc:
+- 39A14
+- 78A25

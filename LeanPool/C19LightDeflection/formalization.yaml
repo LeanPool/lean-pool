@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite-time transverse energy transport in a nonlinear C19 lattice
+  description: A finite patch of a Maxwell carrier meets a weak point-source background. For an isolated
+    leading site at lateral offset at least two, the first component-0 reading is straight and the
+    next slanted transfers give a strict inward signal. Finite propagation gives a sign test on the
+    full reachable region. For a two-site launch we bound the cost of reversing the early signal at
+    each fixed cutoff. Persistence on a six-site detector requires additional uniform bounds. The
+    outgoing angle remains open.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 39A14
+  - 78A25
+sources:
+- title: LeanLensingDerivation
+  id: https://github.com/gpartin/LeanLensingDerivation/tree/81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: gpartin/LeanLensingDerivation
+  id: https://github.com/gpartin/LeanLensingDerivation/tree/81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90
+  relationship: adapts
+  note: 'Source revision recorded on import: 81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LightDeflection.Dynamic.behindTip
+  - declaration: LightDeflection.Dynamic.allSitesTest
+  - declaration: LightDeflection.Dynamic.noUniversalLimit
+  - declaration: LightDeflection.Dynamic.cannotReverseAlone
+  - declaration: LightDeflection.Dynamic.weakPassage
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the research. AI assistants wrote the Lean proofs and this port. The
+    eight implementation files group 81 source modules. The separate optical model is excluded.
+review:
+  status: Local verification
+  notes: The transfer and fixed-cutoff bounds are unconditional under the stated preparation. Uniform
+    estimates in the persistence theorem are hypotheses. Lean Pool review is pending.
