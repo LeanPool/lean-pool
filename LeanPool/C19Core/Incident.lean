@@ -32,6 +32,59 @@ def FreelyEvolves (h : ℝ) (q : ℕ → State CubicSite) :=
   ∀ n, EulerStepForSitePotential (incidentPotential infiniteGeometry) 1 h
     (q n) (q (n+1)) (q (n+2))
 
+open Stage1Native Stage1Native.SharedAction in
+/-- For a history with zero Ψ field, a middle χ layer of density 361 and the χ
+spring balance suffice for the full site Euler test at unit mass. -/
+theorem vacuum_euler_step (q : ℕ → State CubicSite) (h : ℝ) (n : ℕ)
+    (emptyAt : ∀ t i, (q t).psi i = c3Zero)
+    (densityAt : ∀ i, density ((q (n + 1)).chi i) = 361)
+    (balance : ∀ i j, (q (n + 2)).chi i j - 2 * (q (n + 1)).chi i j + (q n).chi i j =
+      ((-(2 * h ^ 2) : ℝ) : ℂ) * scalarC19Laplacian infiniteGeometry
+        (fun l => (q (n + 1)).chi l j) i) :
+    EulerStepForSitePotential (incidentPotential infiniteGeometry) 1 h
+      (q n) (q (n + 1)) (q (n + 2)) := by
+  rw [← show FlatClock.incident 19 = incidentPotential infiniteGeometry from
+    funext fun s => funext fun i => funext fun p => funext fun c =>
+      incident_is_native s i p c]
+  intro i u v
+  let mid := q (n + 1)
+  have empty (l) : mid.psi l = c3Zero := emptyAt _ _
+  have wedgeZero (l) : wedge (mid.chi l) (mid.psi l) = c3Zero := by
+    rw [empty]
+    funext j
+    fin_cases j <;> simp [wedge, c3Zero]
+  have slope := v37_site_slope 19 mid i u v
+  dsimp only at slope
+  simp only [wedgeZero, scalarC19Laplacian, sub_self, mul_zero,
+    Finset.sum_const_zero] at slope
+  have pairZero (x : C3) : c3RealPair (fun _ => 0) x = 0 := by simp [c3RealPair]
+  have densityZero : density c3Zero = 0 := by simp [density, c3Zero]
+  simp only [pairZero, empty, densityZero, c3_real_pair_zero_left, mul_zero, zero_mul,
+    add_zero, zero_add] at slope
+  have well := (((density_line_hasDerivAt (mid.chi i) v).sub_const (19 ^ 2)).pow 6).div_const
+    (4 * 19 ^ 8)
+  have line : c3Line (mid.chi i) v 0 = mid.chi i := by
+    funext j
+    simp [c3Line, c3Add, c3ScaleReal]
+  rw [line, densityAt i] at well
+  norm_num at well
+  refine ⟨chiSpatialIncidentVariation infiniteGeometry mid.chi i v, ?_, ?_⟩
+  · change HasDerivAt (fun t => FlatClock.incident 19 mid i
+        (c3Line (mid.psi i) u t) (c3Line (mid.chi i) v t)) _ 0
+    rw [empty]
+    convert slope.fun_add well using 1 <;> norm_num [FlatClock.incident, FlatClock.well]
+  · have acceleration : (fun j => (q (n + 2)).chi i j - 2 * (q (n + 1)).chi i j +
+        (q n).chi i j) = c3ScaleReal (-(2 * h ^ 2))
+          (fun j => scalarC19Laplacian infiniteGeometry (fun l => mid.chi l j) i) :=
+      funext (balance i)
+    rw [acceleration, c3_real_pair_scale_left, spring_empty_force_pair]
+    have psiAcceleration : (fun j => (q (n + 2)).psi i j - 2 * (q (n + 1)).psi i j +
+        (q n).psi i j) = c3Zero := by
+      funext j
+      simp [emptyAt, c3Zero]
+    rw [psiAcceleration, c3_real_pair_zero_left]
+    ring
+
 end
 end LeanEinstein.Stage1
 

@@ -7,6 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanMaxwellDerivation. -/
 module
 
+public import LeanPool.C19Core.Incident
 public import LeanPool.C19Maxwell.Dispersion
 
 /-! Plane waves in the unchanged infinite-lattice action. Each site carries
@@ -18,7 +19,6 @@ namespace LeanEinstein.Wave
 noncomputable section
 open Filter Topology
 open Stage1Native Stage1Native.SharedAction
-open FlatClock (incident)
 open LeanDirac (c19PhaseAngle c19TransportSymbol latticePhase)
 
 /-- Two transverse amplitudes and a constant background at the native vacuum radius. -/
@@ -147,40 +147,8 @@ theorem vacuum_euler (q : ℕ → State CubicSite) (h : ℝ)
     (bal : ∀ n i j, (q (n + 2)).chi i j - 2 * (q (n + 1)).chi i j + (q n).chi i j =
       ((-(2 * h ^ 2) : ℝ) : ℂ) * scalarC19Laplacian infiniteGeometry
         (fun l => (q (n + 1)).chi l j) i) :
-    Stage1.FreelyEvolves h q := by
-  intro n
-  rw [← show incident 19 = Stage1.incidentPotential infiniteGeometry from
-    funext fun s => funext fun i => funext fun p => funext fun c =>
-      Stage1.incident_is_native s i p c]
-  intro i u v
-  let mid := q (n+1)
-  have den : density (mid.chi i)=361 := denAt _ _
-  have empty (l) : mid.psi l=c3Zero := emptyAt _ _
-  have wedge0 (l) : wedge (mid.chi l) (mid.psi l)=c3Zero := by
-    rw [empty]; funext j; fin_cases j <;> simp [wedge,c3Zero]
-  have hd := v37_site_slope 19 mid i u v
-  dsimp only at hd
-  simp only [wedge0,scalarC19Laplacian,sub_self,mul_zero,Finset.sum_const_zero] at hd
-  have wz (x : C3) : c3RealPair (fun _ => 0) x = 0 := by simp [c3RealPair]
-  have zz : density c3Zero=0 := by simp [density,c3Zero]
-  simp only [wz,empty,zz,c3_real_pair_zero_left,mul_zero,zero_mul,add_zero,zero_add] at hd
-  have well := (((density_line_hasDerivAt (mid.chi i) v).sub_const (19^2)).pow 6).div_const (4*19^8)
-  have line : c3Line (mid.chi i) v 0=mid.chi i := by funext j; simp [c3Line,c3Add,c3ScaleReal]
-  rw [line,den] at well
-  norm_num at well
-  refine ⟨chiSpatialIncidentVariation infiniteGeometry mid.chi i v,?_,?_⟩
-  · change HasDerivAt (fun t => incident 19 mid i
-        (c3Line (mid.psi i) u t) (c3Line (mid.chi i) v t)) _ 0
-    rw [empty]
-    convert hd.fun_add well using 1 <;> norm_num [incident,FlatClock.well]
-  · have sec : (fun j => (q (n+2)).chi i j-2*(q (n+1)).chi i j+(q n).chi i j) =
-        c3ScaleReal (-(2*h^2))
-          (fun j => scalarC19Laplacian infiniteGeometry (fun l => mid.chi l j) i) :=
-      funext (bal n i)
-    rw [sec,c3_real_pair_scale_left,spring_empty_force_pair]
-    have zp : (fun j => (q (n+2)).psi i j-2*(q (n+1)).psi i j+(q n).psi i j)=c3Zero := by
-      funext j; simp [emptyAt,c3Zero]
-    rw [zp,c3_real_pair_zero_left]; ring
+    Stage1.FreelyEvolves h q :=
+  fun n => Stage1.vacuum_euler_step q h n emptyAt (denAt (n + 1)) (bal n)
 
 theorem native_wave (e : ℝ) : Stage1.FreelyEvolves tick (history m e) :=
   vacuum_euler _ _ (fun _ _ => rfl) (fun _ _ => carrier_density m _) (recurrence m e)
