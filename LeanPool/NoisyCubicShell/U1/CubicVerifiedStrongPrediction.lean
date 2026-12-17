@@ -23,23 +23,7 @@ finite product measure theorem. This is the same detector law and same event. -/
 theorem nativeDetectorContest_verified : NativeDetectorContest :=
   by
   intro W _ _ S hS δ h₀ h₁ bad hgood
-  have h := finite_physical_detector_contest S hS δ h₀ h₁ bad hgood
-  refine le_trans (le_of_eq ?_) h
-  unfold finiteEventMass physicalDetectorMass
-  apply sum_congr rfl
-  intro e _
-  dsimp only
-  have hScore :
-    (∑ w ∈ S, sign (bad w) * sign (e w)) =
-      ∑ w ∈ S, physicalNoiseSign (bad w) * physicalNoiseSign (e w) :=
-    by rfl
-  have hMass : (∏ w, bsc δ (e w)) = ∏ w, physicalNoiseAtom δ (e w) := by rfl
-  rw [hMass]
-  by_cases he : (∑ w ∈ S, physicalNoiseSign (bad w) * physicalNoiseSign (e w)) ≤ 0
-  · have hx : (∑ w ∈ S, sign (bad w) * sign (e w)) ≤ 0 := hScore.symm ▸ he
-    rw [ite_eq_left hx, ite_eq_left he]
-  · have hx : ¬((∑ w ∈ S, sign (bad w) * sign (e w)) ≤ 0) := fun hx => he (hScore ▸ hx)
-    rw [ite_eq_right hx, ite_eq_right he]
+  exact finite_physical_detector_contest S hS δ h₀ h₁ bad hgood
 
 /-- Native strong half of the matching physical prediction scale: the actual
 Haar+thermal+detector shell-only Bayes risk tends to the thermal error floor.
