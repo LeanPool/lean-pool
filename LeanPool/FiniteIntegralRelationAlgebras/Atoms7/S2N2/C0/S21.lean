@@ -1172,9 +1172,9 @@ private noncomputable def seg : List (ℕ × ℕ) :=
 private noncomputable local instance (priority := high) orbitCheckpoint :
     Decidable (checkSegUsingColumns 22 16 448228 453350 orbitColumns seg = true) :=
   SegmentReplay.decideCheckpoint grpOK orbitGroupSize orbitColumnsChecked
-    (mid := 451850)
-    (left := seg0 ++ seg1 ++ seg2 ++ seg3 ++ seg4)
-    (right := seg5)
+    (mid := 450350)
+    (left := seg0 ++ seg1 ++ seg2 ++ seg3)
+    (right := seg4 ++ seg5)
     (by simp only [seg, List.append_assoc]) (by decide +kernel) (by decide +kernel)
 
 private theorem segOK : checkSeg 22 perms 448228 453350 seg = true :=

@@ -346,12 +346,18 @@ private def renderProfiled (tables : Tables) (source : String) (blocks : List St
   return (previous.getD block, checks.map fun check =>
     (check.replace generatedMarker profiledMarker).replace "replayCount" "profiledReplayCount")
 
-private def splitOrbit (parts : List Segment) : List Segment × List Segment :=
-  let midpoint := (parts.map (·.entries.length)).sum / 2
-  let (cut, _) := parts.foldl (fun (cut, length) part =>
-    if length < midpoint then (cut + 1, length + part.entries.length)
-    else (cut, length)) (0, 0)
-  parts.splitAt (min cut (parts.length - 1))
+private def splitOrbit (parts : List Segment) : List Segment × List Segment := Id.run do
+  let total := (parts.map (·.entries.length)).sum
+  let mut prefixLength := 0
+  let mut smallestPeak := total
+  let mut cut := 0
+  for (part, index) in parts.dropLast.zipIdx do
+    prefixLength := prefixLength + part.entries.length
+    let peak := max prefixLength (total - prefixLength)
+    if peak ≤ smallestPeak then
+      smallestPeak := peak
+      cut := index + 1
+  return parts.splitAt cut
 
 private def renderOrbitParts (argument : String) (parts : List Segment) : String :=
   let names := parts.zipIdx.map fun (segment, index) =>
