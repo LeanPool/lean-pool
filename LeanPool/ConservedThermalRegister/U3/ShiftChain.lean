@@ -82,10 +82,6 @@ def maskedNoise : {m : ℕ} → (Fin m → G d) → (Fin m → Bool) → (G d �
     if e 0 then shiftFair (w 0) (maskedNoise (w ∘ Fin.succ) (e ∘ Fin.succ) p)
     else maskedNoise (w ∘ Fin.succ) (e ∘ Fin.succ) p
 
-/-- The mass function after applying all listed fair shifts. -/
-def allNoise {m : ℕ} (w : Fin m → G d) (p : G d → ℝ) :=
-  maskedNoise w (fun _ => true) p
-
 theorem maskedNoise_nonneg {m : ℕ} (w : Fin m → G d) (e : Fin m → Bool)
     (p : G d → ℝ) (hp : ∀ g, 0 ≤ p g) : ∀ g, 0 ≤ maskedNoise w e p g := by
   induction m with

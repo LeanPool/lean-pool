@@ -427,7 +427,7 @@ theorem rotated_gibbs_cost {I : Type*} [Finite I] [Nonempty I] [LinearOrder I] {
     (mz : max (latticeEnergy u x) (latticeEnergy u (x + e)) = latticeEnergy u z) :
     ee (-(225 * L) / (2 * T)) * gibbsProduct u T z ≤ gibbsProduct u T (x + rotateP p e s i) :=
     by
-    rw [gaussian_atom u hT z, gaussian_atom u hT (x + rotateP p e s i), ← mul_assoc, ← ee_add]
+    rw [gaussian_atom u z, gaussian_atom u (x + rotateP p e s i), ← mul_assoc, ← ee_add]
     apply mul_le_mul_left; apply ENNReal.ofReal_le_ofReal; apply Real.exp_le_exp.mpr
     rw [← add_div]; apply div_le_div_of_nonneg_right _ (by positivity); rw [mz] at b; linarith
   rcases le_total (latticeEnergy u x) (latticeEnergy u (x + e)) with l | l

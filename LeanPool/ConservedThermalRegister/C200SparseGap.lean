@@ -94,7 +94,7 @@ theorem mass_barrier {L : ℕ} (u : ℝ) {T : ℝ} (hT : 0 < T) (x y v : Fin L �
     (mz : max (latticeEnergy u x) (latticeEnergy u y) = latticeEnergy u z) :
     ee (-(225 * L) / (2 * T)) * gibbsProduct u T z ≤ gibbsProduct u T v :=
     by
-    rw [gaussian_atom u hT z, gaussian_atom u hT v, ← mul_assoc, ← ee_add]
+    rw [gaussian_atom u z, gaussian_atom u v, ← mul_assoc, ← ee_add]
     apply mul_le_mul_left; apply ENNReal.ofReal_le_ofReal; apply Real.exp_le_exp.mpr
     rw [← add_div]; apply div_le_div_of_nonneg_right _ (by
     positivity); rw [mz] at hv

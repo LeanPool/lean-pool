@@ -29,7 +29,7 @@ private theorem one_sub_pow {x : ℝ} (hx : 0 ≤ x) (tx : x ≤ 1) (n : ℕ) :
   | succ n ih =>
     rw [pow_succ]; push_cast
     nlinarith [mul_nonneg (sub_nonneg.mpr (pow_le_one₀ hx tx (n := n))) (sub_nonneg.mpr tx)]
-theorem mass_pow {R : ℕ} (a : Fin R → ℝ) (_p : ∀ j, 0 ≤ a j) {δ : ℝ} (pos : 0 ≤ δ)
+theorem mass_pow {R : ℕ} (a : Fin R → ℝ) {δ : ℝ} (pos : 0 ≤ δ)
     (small : δ ≤ 1) (ha : ∀ j, 1 - δ ≤ a j) (L : ℕ) : 1 - (∏ j, a j) ^ L ≤ (R * L : ℕ) * δ :=
   by
   have h : (1 - δ) ^ R ≤ ∏ j, a j := by
@@ -110,7 +110,7 @@ noncomputable def coldCert {R : ℕ} (u T : Fin R → ℝ) (ht : ∀ j, 0 < T j)
       simpa only [Rat.cast_sub, Rat.cast_one, Rat.cast_div, Rat.cast_natCast] using
         (Rat.cast_le (K := ℝ)).mpr ba
     have h :=
-      mass_pow s (fun _ => ENNReal.toReal_nonneg) (by exact_mod_cast δp)
+      mass_pow s (by exact_mod_cast δp)
         (by exact_mod_cast δs) b L
     change 2 * (1 - (∏ j, s j) ^ L) ≤ _
     linarith only [h, target]

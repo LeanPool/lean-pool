@@ -56,8 +56,6 @@ def flagOf {V E : Type*} : V ⊕ E → Bool := Sum.elim (fun _ => false) (fun _ 
 weight. -/
 def descrP (f : V → ℚ) (t : E → ℚ) (lo hi : E → V) : V ⊕ E → ℚ :=
   Sum.elim (remMass f t lo hi) (fun e => 2 * t e)
-/-- The reference atom of a descriptor, using the vertex itself or the low endpoint of an edge. -/
-def baseAt {V E : Type*} (lo : E → V) : V ⊕ E → V := Sum.elim id lo
 /-- The atom selected by a descriptor and its switch bit. Only a true bit on an edge selects its
 high endpoint. -/
 def atomAt {V E : Type*} (lo hi : E → V) (s : V ⊕ E) (b : Bool) : V :=

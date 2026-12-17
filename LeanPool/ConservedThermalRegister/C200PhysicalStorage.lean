@@ -528,7 +528,7 @@ theorem stationary_transfer {X : Type*} (q : X → ℝ≥0∞) (H P : X → X �
 
 /-- Exact point mass of the true product Gibbs law, expressed by the actual
 partition function and the unshifted full configuration energy. -/
-theorem gaussian_atom {m : ℕ} (u : ℝ) {T : ℝ} (_hT : 0 < T) (x : Fin m → ℤ) :
+theorem gaussian_atom {m : ℕ} (u : ℝ) {T : ℝ} (x : Fin m → ℤ) :
     gibbsProduct u T x =
       ee (-(latticeEnergy u x) / (2 * T)) * ENNReal.ofReal ((∑' n, boltzmann u T n)⁻¹) ^ m :=
   by
@@ -565,7 +565,7 @@ binary write, once the correspondingly enlarged energy threshold is used. -/
 theorem shellFloor_le {m : ℕ} (u : ℝ) {T : ℝ} (hT : 0 < T) (A : ℝ) (x : Fin m → ℤ)
     (hx : latticeEnergy u x ≤ A * m) : shellFloor u T A m ≤ gibbsProduct u T x :=
   by
-  rw [gaussian_atom u hT]; unfold shellFloor
+  rw [gaussian_atom u]; unfold shellFloor
   apply mul_le_mul_left; apply ENNReal.ofReal_le_ofReal; apply Real.exp_le_exp.mpr
   exact div_le_div_of_nonneg_right (neg_le_neg hx) (by positivity)
 

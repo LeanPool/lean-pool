@@ -33,21 +33,6 @@ structure ColdOK {R : ℕ} (u T : Fin R → ℝ) (τ : ℝ) (L : ℕ) (B : Fin R
   le_true : ∀ j z, coldCommon B b j z ≤ thermalSite (u j) (T j) z
   le_finite : ∀ j z, coldCommon B b j z ≤ epush (fun i => posRat (coldRows B b j i)) site z
   error : 2 * (1 - ((∏ j, ∑' z, coldCommon B b j z) ^ L).toReal) ≤ Real.exp (-τ * L)
-/-- Convert a checked concrete row and carry its exact same finite alphabet to original
-all-depth near-capacity coding. -/
-noncomputable def ColdOK.toDigit {R : ℕ} {u T : Fin R → ℝ} {τ : ℝ} {L : ℕ}
-    {B : Fin R → ℕ → Box} {b : ℕ} (h : ColdOK u T τ L B b) : DigitCertificate u T τ L
-    where
-  X := Sites b
-  fin := inferInstance
-  q := coldRows B b
-  pos := by intro j i; dsimp [coldRows]; positivity
-  e := site
-  w := coldCommon B b
-  norm := h.norm
-  wp := h.le_true
-  wq := h.le_finite
-  eps := h.error
 private theorem margin_power (τ : ℝ) (R : ℕ) :
     ∃ M : ℕ,
       0 < M ∧

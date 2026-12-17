@@ -18,16 +18,12 @@ namespace C200.Entropy.Pulse
 open Finset Code
 noncomputable section
 
-private theorem rhas {n : ℕ} (q : ℤ → ℝ) (h : ∀ k, 0 ≤ q k) (norm : HasSum q 1) (r : U3.G n) :
-    HasSum (fun k : ℤ => if (k : U3.G n) = r then q k else 0) (periodMass n q r) := by
-  apply Summable.hasSum
-  apply Summable.of_nonneg_of_le (f := q) _ _ norm.summable <;> intro k <;> split <;> simp [h]
-
 /-- Every real test on the finite residue group has its exact expectation under the original law. -/
 theorem period_test (d : ℕ) {q : ℤ → ℝ} (hq : ∀ z, 0 ≤ q z) (qn : HasSum q 1) (f : U3.G d → ℝ) :
     HasSum (fun k : ℤ => q k * f (k : U3.G d)) (∑ a, periodMass d q a * f a) := by
   classical
-  have H := hasSum_sum (s := univ) (fun (a : U3.G d) _ => (rhas q hq qn a).mul_right (f a))
+  have H := hasSum_sum (s := univ)
+    (fun (a : U3.G d) _ => (periodMass_hasSum q hq qn a).mul_right (f a))
   simpa [ite_mul] using H
 
 /-- Congruence at a full dyadic depth implies congruence at every smaller depth. -/
@@ -50,7 +46,7 @@ theorem period_drop {d m : ℕ} (hm : m ≤ d) {q : ℤ → ℝ} (hq : ∀ z, 0 
     have eq := reduce_eq hm (z := (k : U3.G d).valMinAbs) (v := k) (ZMod.coe_valMinAbs _)
     simp [f, eq]
   simp_rw [X] at H
-  convert H.unique (rhas q hq qn g) using 1
+  convert H.unique (periodMass_hasSum q hq qn g) using 1
   unfold push; apply sum_congr rfl; intro a _
   simp [f]
 

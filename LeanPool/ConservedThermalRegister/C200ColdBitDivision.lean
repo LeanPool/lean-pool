@@ -16,15 +16,6 @@ use the actual adder and comparator from the native C200 inner machine. -/
 @[expose] public section
 
 namespace C200.Coding.InnerBits
-private theorem word_append_value (a b : List Bool) :
-    value (a ++ b) = value a + 2 ^ a.length * value b := by
-  induction a with
-  | nil => simp [value]
-  | cons x xs h => simp only [List.cons_append, List.length_cons, value, h, pow_succ]; ring
-private theorem zeros_val (h : ℕ) : value (List.replicate h false) = 0 := by
-  induction h with
-  | zero => rfl
-  | succ k ih => simp [List.replicate_succ, value, ih]
 /-- A quotient, a remainder, and number of Boolean/structural operations charged. -/
 structure QR where
   /-- The quotient word returned by binary division. -/
@@ -49,7 +40,7 @@ private theorem normalSub_spec (b t : List Bool) (width : t.length = b.length + 
   have vc := vv.1
   change value p.1 = value t + value ((b ++ [false]).map (!·)) + 1 at vc
   have minus := not_value (b ++ [false])
-  have app : value (b ++ [false]) = value b := by simp [word_append_value, value]
+  have app : value (b ++ [false]) = value b := by simp [value_append, value]
   rw [app] at minus
   simp only [List.length_append, List.length_cons, List.length_nil, zero_add] at minus
   have v : value p.1 = value t - value b + 2 ^ (b.length + 1) := by omega
@@ -132,6 +123,6 @@ private theorem qrStep_ok (b xs : List Bool) (x : Bool) (z : QR) (ok : z.Ok b xs
 /-- Every execution returns the true Euclidean q and r at quadratic bit cost. -/
 theorem qr_ok (b a : List Bool) (bp : 0 < value b) : (qr b a).Ok b a := by
   induction a with
-  | nil => constructor <;> simp [qr, value, zeros_val, bp]
+  | nil => constructor <;> simp [qr, value, value_replicate_false, bp]
   | cons x xs ih => exact qrStep_ok b xs x _ ih
 end C200.Coding.InnerBits

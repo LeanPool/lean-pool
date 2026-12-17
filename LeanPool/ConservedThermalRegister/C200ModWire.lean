@@ -19,18 +19,13 @@ open U3
 def pad (h : ℕ) (a : List Bool) :=
   (a.take h) ++ List.replicate (h - (a.take h).length) false
 
-private theorem zeroes (n : ℕ) : value (List.replicate n false) = 0 := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp [List.replicate_succ, value, ih]
-
 /-- Fixed-width register preserves exactly the native signed cyclic class. -/
 theorem pad_spec (h : ℕ) (a : List Bool) :
     (pad h a).length = h ∧ value (pad h a) = value a % 2 ^ h :=
   by
   constructor
   · simp [pad]
-  · simp [pad, value_append, zeroes, mask_value]
+  · simp [pad, value_append, value_replicate_false, mask_value]
 
 /-- Semantic interpretation of a bit array in the original periodic register. -/
 def residue (h : ℕ) (a : List Bool) : G h :=
@@ -104,6 +99,6 @@ theorem shiftMod_spec (h j : ℕ) (a : List Bool) :
     residue h (shiftMod h j a) = (2 : G h) ^ j * residue h a ∧ (shiftMod h j a).length = h :=
   by
   refine ⟨?_, (pad_spec ..).1⟩
-  unfold shiftMod; rw [residue_pad]; simp [residue, value_append, zeroes]
+  unfold shiftMod; rw [residue_pad]; simp [residue, value_append, value_replicate_false]
 
 end C200.Coding.InnerBits

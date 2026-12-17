@@ -21,6 +21,20 @@ def value : List Bool → ℕ
   | [] => 0
   | a :: xs => a.toNat + 2 * value xs
 
+/-- Little-endian concatenation shifts the upper word by the lower word's width. -/
+theorem value_append (a b : List Bool) : value (a ++ b) = value a + 2 ^ a.length * value b := by
+  induction a with
+  | nil => simp [value]
+  | cons x xs ih =>
+    simp only [List.cons_append, List.length_cons, value, ih, pow_succ]
+    ring
+
+/-- An all-zero bit word represents zero at any width. -/
+theorem value_replicate_false (width : ℕ) : value (List.replicate width false) = 0 := by
+  induction width with
+  | zero => rfl
+  | succ width ih => simp [List.replicate_succ, value, ih]
+
 /-- Boolean full-adder sum bit. -/
 def addBit (a b c : Bool) :=
   xor (xor a b) c

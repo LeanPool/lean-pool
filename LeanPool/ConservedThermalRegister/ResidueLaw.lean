@@ -21,7 +21,8 @@ noncomputable def periodMass (n : ℕ) (q : ℤ → ℝ) (r : U3.G n) : ℝ :=
 /-- Integer representative in [0,2^n) of the corresponding native residue. -/
 def rep {n : ℕ} (r : U3.G n) : ℤ := r.val
 
-private theorem per_has {n : ℕ} (q : ℤ → ℝ) (h : ∀ k, 0 ≤ q k) (norm : HasSum q 1) (r : U3.G n) :
+/-- The sum of the mass restricted to one residue equals its periodized mass. -/
+theorem periodMass_hasSum {n : ℕ} (q : ℤ → ℝ) (h : ∀ k, 0 ≤ q k) (norm : HasSum q 1) (r : U3.G n) :
     HasSum (fun k : ℤ => if (k : U3.G n) = r then q k else 0) (periodMass n q r) := by
   apply Summable.hasSum
   apply Summable.of_nonneg_of_le (f := q) _ _ norm.summable <;> intro k <;> split <;> simp [h]
@@ -35,7 +36,7 @@ tails. -/
 theorem period_one (n : ℕ) {q : ℤ → ℝ} (h : ∀ k, 0 ≤ q k) (norm : HasSum q 1) :
     ∑ r, periodMass n q r = 1 := by
   classical
-  have hh := hasSum_sum (s := Finset.univ) (fun (r : U3.G n) _ => per_has q h norm r)
+  have hh := hasSum_sum (s := Finset.univ) (fun (r : U3.G n) _ => periodMass_hasSum q h norm r)
   simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true] at hh
   exact hh.unique norm
 
@@ -67,7 +68,7 @@ theorem period_mean {n j : ℕ} (hj : j ≤ n) (f : ℕ → ℤ) {q : ℤ → �
   have hs (r : U3.G n) : HasSum
       (fun k : ℤ => ((if (k : U3.G n) = r then q k else 0 : ℝ) : ℂ) * v (rep r))
       ((periodMass n q r : ℂ) * v (rep r)) :=
-    (Complex.hasSum_ofReal.mpr (per_has q h norm r)).mul_right _
+    (Complex.hasSum_ofReal.mpr (periodMass_hasSum q h norm r)).mul_right _
   have hh := hasSum_sum (s := Finset.univ) (fun (r : U3.G n) _ => hs r)
   have eq (k : ℤ) : (∑ r : U3.G n, ((if (k : U3.G n) = r then q k else 0 : ℝ) : ℂ) * v (rep r)) =
                            (q k : ℂ) * v k := by

@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Probability.Distributions.Poisson.Basic
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
-public import Mathlib.Tactic
+import Mathlib.Tactic.Abel
 
 /-! # Countable Metropolis jump kernel and exact Poisson uniformization
 

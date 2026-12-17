@@ -33,7 +33,7 @@ private theorem upper_nat (s b : ℕ) (hs : 0 < s) (hb : b ≤ s) :
 /-- One exact directed integer squaring retains the real enclosed value x² and turns
 an integer-grid endpoint gap B−A into at most 2(B−A)+2 grid units. -/
 theorem directed_square {s a b : ℕ} (hs : 0 < s) (hb : b ≤ s) {x : ℝ}
-    (hx : 0 ≤ x) (_ux : x ≤ 1) (lo : (a : ℝ) ≤ s * x) (hi : (s : ℝ) * x ≤ b) :
+    (hx : 0 ≤ x) (lo : (a : ℝ) ≤ s * x) (hi : (s : ℝ) * x ≤ b) :
     (squareLow s a : ℝ) ≤ s * (x * x) ∧ (s : ℝ) * (x * x) ≤ squareUp s b ∧
     (squareUp s b : ℝ) - (squareLow s a : ℝ) ≤ 2 * ((b : ℝ) - a) + 2 := by
   have sp : (0 : ℝ) < s := by exact_mod_cast hs
@@ -64,7 +64,7 @@ theorem directed_square {s a b : ℕ} (hs : 0 < s) (hb : b ≤ s) {x : ℝ}
     nlinarith
 /-- Iterating the very same fixed-grid operations preserves exp(-y) through range
 restoration and produces at most 2^r (B−A+2)−2 units of width. -/
-theorem directed_restore {s a b : ℕ} (hs : 0 < s) (hb : b ≤ s) {x : ℝ} (hx : 0 ≤ x) (ux : x ≤ 1)
+theorem directed_restore {s a b : ℕ} (hs : 0 < s) (hb : b ≤ s) {x : ℝ} (hx : 0 ≤ x)
     (lo : (a : ℝ) ≤ s * x) (hi : (s : ℝ) * x ≤ b) (r : ℕ) :
     (((squareLow s)^[r] a : ℕ) : ℝ) ≤ s * x ^ (2 ^ r) ∧
     (s : ℝ) * x ^ (2 ^ r) ≤ ((squareUp s)^[r] b : ℕ) ∧
@@ -74,7 +74,7 @@ theorem directed_restore {s a b : ℕ} (hs : 0 < s) (hb : b ≤ s) {x : ℝ} (hx
   | zero => simpa using And.intro lo (And.intro hi (le_refl ((b : ℝ) - a)))
   | succ r ih =>
     have hbb := ((iter_square_fixed_storage (a := 0) (Nat.zero_le s) hb r).2)
-    obtain ⟨l, h, d⟩ := directed_square hs hbb (pow_nonneg hx _) (pow_le_one₀ hx ux) ih.1 ih.2.1
+    obtain ⟨l, h, d⟩ := directed_square hs hbb (pow_nonneg hx _) ih.1 ih.2.1
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', pow_succ, pow_mul, pow_two]
     exact ⟨l, h, by rw [pow_succ]; nlinarith [ih.2.2]⟩
 end C200.Coding.Resource

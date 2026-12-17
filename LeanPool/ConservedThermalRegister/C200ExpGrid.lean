@@ -71,8 +71,7 @@ theorem reducedExp_spec {y : ℚ} (hy : 0 ≤ y) (hh : y ≤ 1 / 2) (p r : ℕ) 
   have g := initial_grid (Real.exp_pos _).le (Real.exp_le_one_iff.mpr (neg_nonpos.mpr yn)) ep.1
     ep.2.1 scale
   have sp : 0 < s := by dsimp [s]; positivity
-  obtain ⟨l, h, width⟩ := directed_restore sp g.2.2.1 (Real.exp_pos _).le
-    (Real.exp_le_one_iff.mpr (neg_nonpos.mpr yn)) g.1 g.2.1 r
+  obtain ⟨l, h, width⟩ := directed_restore sp g.2.2.1 (Real.exp_pos _).le g.1 g.2.1 r
   have eq : Real.exp (-(y : ℝ)) ^ (2 ^ r) = Real.exp (-((2 : ℝ) ^ r * y)) := by
     rw [←Real.exp_nat_mul]; push_cast; ring_nf
   rw [eq] at l h

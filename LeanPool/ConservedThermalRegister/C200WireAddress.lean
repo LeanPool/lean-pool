@@ -21,13 +21,6 @@ def flatten (L : ℕ) : (r : ℕ) → (Fin r → G L) → List Bool
   | 0, _ => []
   | r + 1, f => word L (f 0).val ++ flatten L r (fun i => f i.succ)
 
-/-- Little-endian concatenation shifts only the upper part by the first length. -/
-theorem value_append (a b : List Bool) : value (a ++ b) = value a + 2 ^ a.length * value b :=
-  by
-  induction a with
-  | nil => simp [value]
-  | cons x xs ih => simp [value, ih, pow_succ]; ring
-
 /-- Concatenation has exactly rL bits and the array address is the true
 index used by every DP lookup. Cutting the result into limbs is therefore its inverse. -/
 theorem flatten_spec (L r : ℕ) (f : Fin r → G L) :

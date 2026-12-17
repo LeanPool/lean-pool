@@ -16,20 +16,11 @@ the Euclidean quotient use only the previously audited structural operations. -/
 
 namespace C200.Coding.InnerBits
 open C200.Coding.Resource
-private theorem append_val (a b : List Bool) :
-    value (a ++ b) = value a + 2 ^ a.length * value b := by
-  induction a with
-  | nil => simp [value]
-  | cons x xs h => simp only [List.cons_append, List.length_cons, value, h, pow_succ]; ring
-private theorem zeros (a : ℕ) : value (List.replicate a false) = 0 := by
-  induction a with
-  | zero => rfl
-  | succ n h => simp [List.replicate_succ, value, h]
 /-- Only redundant upper zeros are inserted; input of width at most w is never trimmed. -/
 def padRight (w : ℕ) (a : List Bool) : List Bool :=
   a ++ List.replicate (w - a.length) false
 private theorem padRight_val (w : ℕ) (a : List Bool) : value (padRight w a) = value a := by
-  simp [padRight, append_val, zeros]
+  simp [padRight, value_append, value_replicate_false]
 /-- Form max(A-B,0), preserving little-endian order, via a genuine compare and
 conditional two's complement addition rather than an integer subtraction oracle. -/
 def clampTape (w : ℕ) (a b : List Bool) : List Bool × ℕ :=

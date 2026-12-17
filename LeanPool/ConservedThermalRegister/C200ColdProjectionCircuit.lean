@@ -15,15 +15,6 @@ decoding an abstract integer, rational oracle, or uncharged general division. -/
 
 namespace C200.Coding.InnerBits
 open C200.Coding.Resource
-private theorem append (a b : List Bool) :
-    value (a ++ b) = value a + 2 ^ a.length * value b := by
-  induction a with
-  | nil => simp [value]
-  | cons x xs h => simp only [List.cons_append, List.length_cons, value, h, pow_succ]; ring
-private theorem zeros (n : ℕ) : value (List.replicate n false) = 0 := by
-  induction n with
-  | zero => rfl
-  | succ n h => simp [List.replicate_succ, value, h]
 /-- Apply the lower (up=false) or upper (true) projection; the quotient's nonzero
 remainder increments only the upper endpoint. The last mask restores a common width. -/
 def projectBits (w g : ℕ) (up : Bool) (p m d : List Bool) : EndpointWord :=
@@ -72,7 +63,7 @@ theorem projectBits_ok {w g : ℕ} {p m d : List Bool} (pw : p.length ≤ w) (mw
       · have q : value d ≤ n.toNat := le_of_lt (lt_of_not_ge (fun he => e (cle.mpr he)))
         simp [sel, e, min_eq_right q]
   let a := List.replicate g false ++ sel
-  have av : value a = S * value sel := by simp [a, append, zeros, S]
+  have av : value a = S * value sel := by simp [a, value_append, value_replicate_false, S]
   have aw : a.length ≤ g + w := by simpa [a] using sw
   let t := qr d a
   obtain ⟨qv, rv, tg⟩ := qr_div_mod d a dp
