@@ -1,0 +1,44 @@
+version: v0.4
+project:
+  name: Material clock reconstruction and opposite inference errors on a C19 lattice
+  description: In an aligned, freely evolving two-field lattice, local intensities
+    and squared increments of one field recover the normalized magnitude of the other.
+    Two prepared histories have equal clock estimates but opposite errors relative
+    to local energy. The inferred central source cancels against the surrounding shell.
+    At fixed finite time there is no extra inverse-distance term.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 39A12
+  - 65M06
+sources:
+- title: Local clock inference in a freely evolving C19 lattice, V1
+  id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/ff3e89c54ff99c53441060fed1d428f45a967e46/README.md
+  relationship: other
+  note: Original proof, calibration and critical controls.
+related_formalizations:
+- name: C19FieldSectors
+  id: https://github.com/LeanPool/lean-pool/tree/8e17d7e0f497f44a5a005787ff083a8399373cf2/LeanPool/C19FieldSectors
+  relationship: other
+- name: LatticeDiracDerivation
+  id: https://github.com/LeanPool/lean-pool/tree/8e17d7e0f497f44a5a005787ff083a8399373cf2/LeanPool/LatticeDiracDerivation
+  relationship: other
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Dent.Inference.scalar_read
+  - declaration: Dent.Inference.material_window
+  - declaration: Dent.Inference.scalar_witness
+  - declaration: Dent.Inference.zero_tail
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the research and selected the framework. AI produced
+    most of the proofs and the port.
+review:
+  status: Local review
+  notes: Calibrated local inference at a marked window. No net distant excess or halo
+    claim.
