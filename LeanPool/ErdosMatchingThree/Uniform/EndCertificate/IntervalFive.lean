@@ -42,7 +42,7 @@ import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.Checks.IntervalFive
 namespace UniformEMC
 
 private theorem leftRectangle1 :
-    okB 1 18 24 522 (-1152) 1911 (-395) 0 2 (-1055) 368 = true := by
+    type_of% EndCertificateChecks.IntervalFive.leftRectangle1 := by
   as_aux_lemma => exact EndCertificateChecks.IntervalFive.leftRectangle1
 
 private theorem leftChain :
@@ -52,19 +52,19 @@ private theorem leftChain :
   exact ⟨leftRectangle1, Or.inl (by decide)⟩
 
 private theorem rightRectangle1 :
-    okB 0 18 24 522 (-1152) 1911 (-395) 16 24 (-1314) 551 = true := by
+    type_of% EndCertificateChecks.IntervalFive.rightRectangle1 := by
   as_aux_lemma => exact EndCertificateChecks.IntervalFive.rightRectangle1
 
 private theorem rightRectangle2 :
-    okB 0 18 24 522 (-1152) 1911 (-395) 24 32 (-1773) 829 = true := by
+    type_of% EndCertificateChecks.IntervalFive.rightRectangle2 := by
   as_aux_lemma => exact EndCertificateChecks.IntervalFive.rightRectangle2
 
 private theorem rightRectangle3 :
-    okB 0 18 24 522 (-1152) 1911 (-395) 32 40 (-1452) 668 = true := by
+    type_of% EndCertificateChecks.IntervalFive.rightRectangle3 := by
   as_aux_lemma => exact EndCertificateChecks.IntervalFive.rightRectangle3
 
 private theorem rightRectangle4 :
-    okB 0 18 24 522 (-1152) 1911 (-395) 40 48 (-349) 227 = true := by
+    type_of% EndCertificateChecks.IntervalFive.rightRectangle4 := by
   as_aux_lemma => exact EndCertificateChecks.IntervalFive.rightRectangle4
 
 private theorem rightChain :
