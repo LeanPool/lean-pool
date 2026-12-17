@@ -21,7 +21,7 @@ Source: url:https://github.com/gpartin/LeanGravityDerivation/tree/dc23a2b0e899fe
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanEinstein.Stage2.clock_from_measured_energy`,
-  `LeanEinstein.Stage2.massive_ball_clock`, `LeanEinstein.Stage2.three_sectors`
+  `LeanEinstein.Stage2.massive_ball_clock`
 Tags: mathematical-physics, discrete-green-function, discrete-laplacian, continuum-limit
 MSC: 39A12, 35J08
 -/

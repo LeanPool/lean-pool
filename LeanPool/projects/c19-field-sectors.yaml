@@ -24,7 +24,6 @@ provenance_evidence: G. D. Partin directed the mathematical investigation and re
 main_declarations:
 - LeanEinstein.Stage2.clock_from_measured_energy
 - LeanEinstein.Stage2.massive_ball_clock
-- LeanEinstein.Stage2.three_sectors
 main_results:
 - declaration: LeanEinstein.Stage2.clock_from_measured_energy
   informal: A decaying tangent on the admitted rotating family has its magnitude-clock perturbation
@@ -32,9 +31,6 @@ main_results:
 - declaration: LeanEinstein.Stage2.massive_ball_clock
   informal: The native clock deficit of a positive-radius solid ball converges on refinement
     and its far-field coefficient is proportional to the measured first-order mass.
-- declaration: LeanEinstein.Stage2.three_sectors
-  informal: Combines the sphere clock tail, Maxwell solution and transverse free Dirac result,
-    including the common continuum speed in native units.
 tags:
 - mathematical-physics
 - discrete-green-function

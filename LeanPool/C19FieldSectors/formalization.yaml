@@ -28,13 +28,17 @@ related_formalizations:
   id: https://github.com/LeanPool/lean-pool/tree/3bd5a9a3fa55fc75099ac90a48da4cafe8e08151/LeanPool/C19FieldSectors
   relationship: adapts
   note: Preserves the accepted statements and hypotheses, including downstream review edits.
+- name: C19FieldSectors legacy joint theorem
+  id: https://github.com/gpartin/C19FieldSectors/tree/f32161f73a1791e94881dc7fff30d82504553789
+  relationship: adapts
+  note: The two joint results remain accessible through their original imports and are excluded
+    from the gravity headline results.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
   - declaration: LeanEinstein.Stage2.clock_from_measured_energy
   - declaration: LeanEinstein.Stage2.massive_ball_clock
-  - declaration: LeanEinstein.Stage2.three_sectors
 automation:
   methods:
   - method: other
