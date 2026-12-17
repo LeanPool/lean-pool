@@ -166,7 +166,7 @@ theorem normImmanant_blockDiag_one (ν : Nat.Partition N) (S : Finset (Fin N))
   simp only [normImmanant_one, mul_one, blockCoeff, card_le_of_finset_fin S, ↓reduceDIte,
     Finset.sum_mul]
 
-theorem usedSet_eq_iff [DecidableEq κ] (c : Fin N → Option κ) (U : Finset (Fin N)) :
+theorem usedSet_eq_iff (c : Fin N → Option κ) (U : Finset (Fin N)) :
     usedSet c = U ↔ ∀ i, c i = none ↔ i ∉ U := by
   constructor
   · rintro rfl i
@@ -176,7 +176,7 @@ theorem usedSet_eq_iff [DecidableEq κ] (c : Fin N → Option κ) (U : Finset (F
     simp only [usedSet, Finset.mem_filter, Finset.mem_univ, true_and]
     rw [← not_iff_not, not_not, h i]
 
-theorem noneCount_eq_of_usedSet [DecidableEq κ] (c : Fin N → Option κ) {U : Finset (Fin N)}
+theorem noneCount_eq_of_usedSet (c : Fin N → Option κ) {U : Finset (Fin N)}
     (h : usedSet c = U) : noneCount c = N - U.card := by
   have e : (univ.filter fun i => c i = none) = (univ.filter fun i => c i ≠ none)ᶜ := by
     ext i
@@ -203,8 +203,9 @@ theorem sum_ne_none_eq [Fintype κ] {m : ℕ} {M : Type*} [AddCommMonoid M]
     exact Option.some_ne_none _
 
 /-- **Prefix form of the spike sum.** -/
-theorem spikeSum_eq_prefixSum [Fintype κ] [DecidableEq κ] (ν : Nat.Partition N) (D : Matrix κ κ ℂ) :
+theorem spikeSum_eq_prefixSum [Fintype κ] (ν : Nat.Partition N) (D : Matrix κ κ ℂ) :
     spikeSum ν D = prefixSum ν D := by
+  classical
   set f : ℕ → ℂ := fun m => (((N - m).factorial / N.factorial : ℂ)) *
     ∑ L : Fin m → κ, ∑ α : Nat.Partition m, blockCoeff ν α * normImmanant α (D.submatrix L L)
     with hf
@@ -411,7 +412,7 @@ end Top
 
 section Entries
 
-variable {κ : Type*} [DecidableEq κ] {N : ℕ}
+variable {κ : Type*} {N : ℕ}
 
 theorem spikeMat_some_some (D : Matrix κ κ ℂ) (c : Fin N → Option κ) {i j : Fin N} {a b : κ}
     (hi : c i = some a) (hj : c j = some b) : spikeMat D c i j = D a b := by
