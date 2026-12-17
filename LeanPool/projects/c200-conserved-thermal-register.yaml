@@ -1,0 +1,54 @@
+slug: c200-conserved-thermal-register
+title: Reading a conserved thermal register
+entry_module: LeanPool.ConservedThermalRegister
+authors:
+- Mark Gladden
+- AbPh contributors
+source:
+  title: Reading a conserved thermal register
+  url: https://github.com/VanGogh7777/c200-lean/blob/d472ac323b94ff483b4236d04ccf4037bf55559d/entropy-deficit/paper/C200_Reading_a_conserved_thermal_register_v1.pdf
+  github_repo: VanGogh7777/c200-lean
+  commit: d472ac323b94ff483b4236d04ccf4037bf55559d
+  paper: https://github.com/VanGogh7777/c200-lean/blob/d472ac323b94ff483b4236d04ccf4037bf55559d/entropy-deficit/paper/C200_Reading_a_conserved_thermal_register_v1.pdf
+status: verified
+provenance: AI
+provenance_note: Mark Gladden directed the research and selected the claims. DOT and OpenAI Codex contributed
+  most of the Lean proof development.
+main_declarations:
+- C200.RegistrySurface.native_off_half_capacity_and_deficit
+- C200.P6.Public.metered_storage_and_three_tasks
+tags:
+- information-theory
+- coding-theory
+- integer-gaussians
+- markov-chains
+summary: Two results for the original thermal register in the v1 manuscript. The first gives off-half
+  full-charge capacity and entropy bounds. The second gives metered subcapacity storage and physical readout
+  with finite binary calibration names, together with native operating quantities and ideal decision comparisons.
+branch: Information theory
+main_results:
+- declaration: C200.RegistrySurface.native_off_half_capacity_and_deficit
+  informal: For every real offset outside the half-integers and every positive temperature, the full-charge
+    capacity of the original dyadic register is positive. The base-2 entropy of the pushforward of the
+    untruncated integer Gaussian product law under the original charge is at most d(1−ε) for some ε >
+    0 and every sufficiently large depth d. The offset and temperature are arbitrary reals.
+  source_ref: '[v1 §2 and Appendix C](https://github.com/VanGogh7777/c200-lean/blob/d472ac323b94ff483b4236d04ccf4037bf55559d/entropy-deficit/paper/C200_Reading_a_conserved_thermal_register_v1.pdf#page=13)
+    · [Lean statement](https://github.com/VanGogh7777/c200-lean/blob/d472ac323b94ff483b4236d04ccf4037bf55559d/entropy-deficit/src/Solution.lean#L50)
+    · [Native coverage](https://github.com/VanGogh7777/c200-lean/blob/d472ac323b94ff483b4236d04ccf4037bf55559d/entropy-deficit/paper/NATIVE_COVERAGE_20261209.md)'
+- declaration: C200.P6.Public.metered_storage_and_three_tasks
+  informal: For fixed finite binary tape names of the real offset and positive temperature and any fixed
+    positive rate strictly below full-charge capacity, the generated code attains maximal physical message
+    error exponentially small in register depth. Code constants and a polynomial budget for setup, writing
+    and reading are fixed before the depth tends to infinity. The experiment uses the literal generated
+    table, writer, fused reader and marked non-resetting counter. The same statement gives sparse elapsed-time
+    bounds at inverse-polynomial intensity, closed-hold bounds, the expected number of extra attempts,
+    and the finite and logarithmic whole-origin and optimum uncoded-command comparisons in the ideal experiment.
+  source_ref: '[v1 §§1–3, 5, 7 and Appendix A](https://github.com/VanGogh7777/c200-lean/blob/d472ac323b94ff483b4236d04ccf4037bf55559d/storage-readout/paper/C200_Reading_a_conserved_thermal_register_v1.pdf)
+    · [Lean statement](https://github.com/VanGogh7777/c200-lean/blob/d472ac323b94ff483b4236d04ccf4037bf55559d/storage-readout/src/Solution.lean#L57)
+    · [Native coverage](https://github.com/VanGogh7777/c200-lean/blob/d472ac323b94ff483b4236d04ccf4037bf55559d/storage-readout/paper/NATIVE_COVERAGE_20261210.md)'
+msc:
+- 94A17
+- 94B05
+- 60E10
+- 60J27
+license: Apache-2.0
