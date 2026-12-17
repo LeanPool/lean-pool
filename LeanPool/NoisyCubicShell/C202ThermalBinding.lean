@@ -38,7 +38,7 @@ theorem fill_eq_native (N e : ℕ) [NeZero N] (he : 2 * e + 1 ≤ N) (U : Specie
     U1.Chi.nativeSmallSpec_has_local_fill N e he U (U1.Chi.torusSmallRoot N e U)
       (U1.Chi.torusSmallRoot_mem N e U)
   unfold fill
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   rfl
 
 /-- The compact standalone observable is the literal checked contour observable on each torus.
@@ -46,11 +46,15 @@ theorem fill_eq_native (N e : ℕ) [NeZero N] (he : 2 * e + 1 ≤ N) (U : Specie
 theorem thermalExpectation_eq_native {W : Type*} (u : ℝ) (q : W → Site) (f : (W → Bit) → ℝ)
     (j : ℕ) : thermalExpectation u q f j = U1.Chi.selectedThermalExpect u q f j :=
   by
-  unfold thermalExpectation U1.Chi.selectedThermalExpect
-  congr 1
+  let N := period j
+  let e := cutoff N
+  let he : 2 * e + 1 ≤ N :=
+    U1.Chi.cubicWrapCutoff_legal (U1.Chi.cubicSelectedPeriod_large j)
+  change U1.Chi.torusThermalExpectation N e u q f (fun G => ∑ U ∈ G, fill N e U) =
+    U1.Chi.torusThermalExpectation N e u q f (U1.Chi.torusGasFill N e he)
+  apply congrArg (U1.Chi.torusThermalExpectation N e u q f)
   funext G
-  unfold U1.Chi.torusGasFill
-  exact Finset.sum_congr rfl fun U _ => fill_eq_native _ _ _ U
+  exact Finset.sum_congr rfl fun U _ => fill_eq_native N e he U
 
 /-- The compact atom is the native selected thermal atom for all the admitted activities. -/
 theorem heat_eq_native {W : Type*} [Fintype W] (u : ℝ) (hu : 0 ≤ u) (hs : 629856 * u < 1)
