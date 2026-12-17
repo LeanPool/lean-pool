@@ -9,6 +9,7 @@ Authors: Chang Su
 module
 
 public import LeanPool.Freely290.Candidate22Delta468BResidueData
+import LeanPool.Freely290.DiagonalResidueReplay
 
 /-! # Generated candidate 22 delta 468 bresidues 06
 
@@ -18,6 +19,8 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 
 @[expose] public section
 namespace Freely290
+
+open scoped DiagonalResidueReplay
 
 /-- The finite choice of a certified representation in the candidate 22 delta 468 b choose 6 0
 table.

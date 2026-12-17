@@ -9,6 +9,7 @@ Authors: Chang Su
 module
 
 public import LeanPool.Freely290.Candidate32PairCoset150Core
+import LeanPool.Freely290.DiagonalResidueReplay
 
 /-! # Generated candidate 32 pair coset 150 right selectors 00
 
@@ -19,6 +20,8 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 @[expose] public section
 
 namespace Freely290
+
+open scoped DiagonalResidueReplay
 
 /-- The finite choice of a certified representation in the candidate 32 pair coset 150 right
 selector 0 a 00 table.

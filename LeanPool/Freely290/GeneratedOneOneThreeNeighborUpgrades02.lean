@@ -9,6 +9,7 @@ Authors: Chang Su
 module
 
 public import LeanPool.Freely290.OneOneThreeNeighborEscalationCore
+import LeanPool.Freely290.NeighborWitnessReplay
 
 /-! # Generated one one three neighbor upgrades 02
 
@@ -19,6 +20,8 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 @[expose] public section
 
 namespace Freely290
+
+open scoped NeighborWitnessReplay
 
 /-- Escalation code for representative 080. -/
 def oneOneThreeNeighborUpgradeRepresentative080Code : OneOneThreeNeighborUpgradeCode :=
