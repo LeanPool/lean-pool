@@ -18,21 +18,6 @@ open scoped Topology
 noncomputable section
 attribute [local instance] Classical.propDecidable
 
-/-- Start the manuscript's exact dyadic-minus-one torus sequence after the
-irrelevant finite prefix, so the original cube-root cutoff is always legal. -/
-def cubicSelectedPeriod (j : ℕ) : ℕ :=
-  2 ^ (j + 4) - 1
-
-theorem cubicSelectedPeriod_large (j : ℕ) : 8 ≤ cubicSelectedPeriod j :=
-  by
-  unfold cubicSelectedPeriod
-  have h : 2 ^ 4 ≤ (2 : ℕ) ^ (j + 4) := Nat.pow_le_pow_right (by decide) (by omega)
-  norm_num at h
-  omega
-
-instance cubicSelectedPeriod_nonzero (j : ℕ) : NeZero (cubicSelectedPeriod j) :=
-  ⟨by have := cubicSelectedPeriod_large j; omega⟩
-
 theorem cubicSelectedPeriod_tendsto : Tendsto cubicSelectedPeriod atTop atTop :=
   by
   apply tendsto_atTop.mpr
@@ -79,14 +64,9 @@ selected period, before ground signs and detectors are independently applied. -/
 def selectedThermalExpect {W : Type*} (u : ℝ) (q : W → Site) (f : (W → Bit) → ℝ) (j : ℕ) :
     ℝ :=
   let N := cubicSelectedPeriod j
-  let : NeZero N := cubicSelectedPeriod_nonzero j
   let ell := cubicWrapCutoff N
-  ∑ G,
-    torusNativeGasMass N ell u G *
-      f
-        (fun w =>
-          torusGasFill N ell (cubicWrapCutoff_legal (cubicSelectedPeriod_large j)) G
-            (torusProject N (q w)))
+  torusThermalExpectation N ell u q f (torusGasFill N ell (cubicWrapCutoff_legal
+    (cubicSelectedPeriod_large j)))
 
 /-- One signed lattice catalog approximates all large tori at a fixed
 observation set and buffer length. No periodic restriction depends on j. -/

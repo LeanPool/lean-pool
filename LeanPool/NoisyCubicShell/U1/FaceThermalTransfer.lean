@@ -16,13 +16,6 @@ namespace U1.OpenFace
 open Finset
 noncomputable section
 
-/-- Convert a binary additive label to its physical sign. -/
-def bitSign (b : Bit) : ℝ :=
-  if b = 0 then 1 else -1
-
-theorem bit_cases (a : Bit) : a = 0 ∨ a = 1 :=
-  (show ∀ c : Bit, c = 0 ∨ c = 1 by decide) a
-
 theorem bitSign_add (a b : Bit) : bitSign (a + b) = bitSign a * bitSign b :=
   by
   have he : (1 : Bit) + 1 = 0 := by decide

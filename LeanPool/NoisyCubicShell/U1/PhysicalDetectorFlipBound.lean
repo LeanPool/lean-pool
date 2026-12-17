@@ -20,25 +20,6 @@ open Finset U1.OpenFace
 noncomputable section
 attribute [local instance] Classical.propDecidable
 
-/-- Recode a noise realization when the clean word changes by the fixed bit word e. -/
-def detectorFlipEquiv {W : Type*} (e : W → Bit) : (W → Bool) ≃ (W → Bool) :=
-  (show Function.Involutive (fun y : W → Bool => fun w => Bool.xor (decide (e w ≠ 0)) (y w))
-        by
-        intro y
-        funext w
-        cases h : decide (e w ≠ 0) <;> cases hy : y w <;> simp [h, hy]).toPerm
-    _
-
-@[simp]
-theorem detectorFlipEquiv_apply {W : Type*} (e : W → Bit) (y : W → Bool) (w : W) :
-    detectorFlipEquiv e y w = Bool.xor (decide (e w ≠ 0)) (y w) :=
-  rfl
-
-theorem detectorBit_flip {W : Type*} (e : W → Bit) (y : W → Bool) (w : W) :
-    detectorBit (detectorFlipEquiv e y w) = e w + detectorBit (y w) := by
-  rcases bit_cases (e w) with h | h <;> cases hy : y w <;>
-    simp [h, hy, detectorBit, show (1 : Bit) + 1 = 0 by decide]
-
 private theorem bsc_nonneg (δ : ℝ) (h₀ : 0 ≤ δ) (h₁ : δ ≤ 1) (y : Bool) : 0 ≤ bsc δ y :=
   physicalNoiseAtom_nonneg δ h₀ h₁ y
 

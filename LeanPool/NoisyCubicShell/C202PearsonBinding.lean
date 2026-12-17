@@ -21,11 +21,8 @@ attribute [local instance] Classical.propDecidable
 
 /-- The equivalence from a Boolean detector flag to its bit, with inverse testing for a nonzero
 bit. -/
-def flipEquiv : Bool ≃ Bit where
-  toFun := flipBit
-  invFun b := decide (b ≠ 0)
-  left_inv b := by cases b <;> decide
-  right_inv b := by rcases U1.OpenFace.bit_cases b with rfl | rfl <;> decide
+abbrev flipEquiv : Bool ≃ Bit :=
+  U1.Chi.detectorBitEquiv
 
 /-- The coordinatewise equivalence from Boolean detector flags on the shell to bit words. -/
 def wordEquiv (R : ℕ) : (Shell R → Bool) ≃ Word R :=

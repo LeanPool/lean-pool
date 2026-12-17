@@ -81,12 +81,6 @@ private theorem torusGround_expect_eq_haar (O : Finset Site) (j : ℕ)
         projectedUniform (haarGroundRead O)
       from torusGround_Haar_same_finite_law O (j + 4) (by omega) hj]
 
-/-- The actual Gibbs cylinder on a fixed set of signed lattice sites, with
-the spin read at its genuine periodic projection. -/
-def torusGibbsCylinder (N : ℕ) [NeZero N] (J β : ℝ) (O : Finset Site) (v : ↥O → Bit) : ℝ :=
-  ∑ q : TorusSpin N,
-    torusGibbsMass N J β q * (if (fun i : ↥O => q (torusProject N i.val)) = v then 1 else 0)
-
 private def conditionedGibbsCylinder (N : ℕ) [NeZero N] (ell : ℕ) (J β : ℝ) (O : Finset Site)
     (v : ↥O → Bit) : ℝ :=
   (∑ q : TorusGoodSpin N ell,

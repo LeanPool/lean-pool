@@ -79,10 +79,6 @@ theorem torusComponent_root_of_active (N : ℕ) [NeZero N] (s : TorusCheckPair N
     a ∈ torusSyndromeComponent N s a := by
   classical exact mem_filter.mpr ⟨ha, Relation.ReflTransGen.refl⟩
 
-/-- The physical syndrome whose reflected active support is the listed bitmap. -/
-def torusTypedBitmap (N : ℕ) (U : Finset (TypedTorusCheck N)) : TorusCheckPair N :=
-  ((fun p => if (false, -p) ∈ U then 1 else 0), (fun p => if (true, -p) ∈ U then 1 else 0))
-
 theorem torusTypedBitmap_value (N : ℕ) (U : Finset (TypedTorusCheck N))
     (p : TypedTorusCheck N) :
     torusTypedBit N (torusTypedBitmap N U) p = if p ∈ U then 1 else 0 :=

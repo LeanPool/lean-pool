@@ -68,12 +68,8 @@ def oppositeLowerWordEquiv (R : ℕ) (A : Type*) :
     · rfl
 
 /-- Identify a binary field element with the Boolean that tests whether it is nonzero. -/
-def oppositeLowerBitBoolEquiv : Bit ≃ Bool
-    where
-  toFun b := decide (b ≠ 0)
-  invFun := detectorBit
-  left_inv b := by rcases bit_cases b with h | h <;> simp [h, detectorBit]
-  right_inv b := by cases b <;> simp [detectorBit]
+abbrev oppositeLowerBitBoolEquiv : Bit ≃ Bool :=
+  detectorBitEquiv.symm
 
 /-- Split the lower panel word into its punctured quadrant readings and a Boolean corner. -/
 def oppositeLowerObservationEquiv (R : ℕ) :

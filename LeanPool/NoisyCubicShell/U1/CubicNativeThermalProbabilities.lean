@@ -18,13 +18,6 @@ open Finset U1.OpenFace
 noncomputable section
 attribute [local instance] Classical.propDecidable
 
-/-- The exact native good gas mass on arbitrary collections; forbidden collections
-have zero probability. -/
-def torusNativeGasMass (N : ℕ) [NeZero N] (ell : ℕ) (u : ℝ)
-    (G : Finset (TorusSmallSpec N ell)) : ℝ :=
-  gasMass (pairAllowed (fun U V : TorusSmallSpec N ell => torusContourConflict N U.val V.val))
-    (fun U => u ^ U.val.card) G
-
 theorem torusNativeGasMass_nonneg (N : ℕ) [NeZero N] (ell : ℕ) (u : ℝ) (hu : 0 ≤ u)
     (G : Finset (TorusSmallSpec N ell)) : 0 ≤ torusNativeGasMass N ell u G :=
   gasMass_nonneg _ (pairAllowed_empty _) _ (fun _ => pow_nonneg hu _) G

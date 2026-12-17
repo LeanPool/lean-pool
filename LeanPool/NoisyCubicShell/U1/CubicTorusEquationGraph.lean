@@ -22,11 +22,6 @@ noncomputable section
 def projectTypedCheck (N : ℕ) (p : TypedCheckSite) : TypedTorusCheck N :=
   (p.1, torusProject N p.2)
 
-/-- The same six typed incidences on actual torus coordinates. -/
-def torusIncidentChecks (N : ℕ) (p : TorusSite N) : List (TypedTorusCheck N) :=
-  [(false, p), (false, p - torusProject N (1, 1, 0)), (false, p - torusProject N (0, 0, 1)),
-    (true, p), (true, p - torusProject N (1, 0, 0)), (true, p - torusProject N (0, 1, 0))]
-
 theorem torusIncidentChecks_project (N : ℕ) (p : Site) :
     (incidentChecks p).map (projectTypedCheck N) = torusIncidentChecks N (torusProject N p) :=
   by simp [incidentChecks, projectTypedCheck, torusIncidentChecks, map_sub]

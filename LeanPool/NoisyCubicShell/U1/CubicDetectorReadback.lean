@@ -18,23 +18,13 @@ open Finset U1.OpenFace
 noncomputable section
 attribute [local instance] Classical.propDecidable
 
-/-- Reparameterize detector noise by the actual observed Boolean word when the
-underlying signal bits are fixed. This is exactly coordinatewise xor. -/
-def detectorResponseEquiv {I : Type*} (x : I → Bit) : (I → Bool) ≃ (I → Bool) :=
-  (show Function.Involutive (fun e i => Bool.xor (decide (x i ≠ 0)) (e i)) from
-        by
-        intro e
-        funext i
-        change Bool.xor (decide (x i ≠ 0)) (Bool.xor (decide (x i ≠ 0)) (e i)) = e i
-        cases decide (x i ≠ 0) <;> cases e i <;> rfl).toPerm
-    _
+/-- Reparameterize detector noise by the observed Boolean word for fixed signal bits. -/
+abbrev detectorResponseEquiv {I : Type*} (x : I → Bit) : (I → Bool) ≃ (I → Bool) :=
+  detectorFlipEquiv x
 
 theorem detectorBit_response {I : Type*} (x : I → Bit) (e : I → Bool) (i : I) :
     detectorBit (detectorResponseEquiv x e i) = x i + detectorBit (e i) :=
-  by
-  have h₁ : (1 : Bit) + 1 = 0 := by decide
-  change detectorBit (Bool.xor (decide (x i ≠ 0)) (e i)) = _
-  rcases bit_cases (x i) with h | h <;> cases he : e i <;> simp [h, h₁, detectorBit]
+  detectorBit_flip x e i
 
 theorem sign_bool_xor (a b : Bool) : sign (Bool.xor a b) = sign a * sign b := by
   cases a <;> cases b <;> norm_num [sign]

@@ -73,7 +73,7 @@ theorem selectedThermal_planar_fault_tail {W : Type*} [Fintype W] [Nonempty W] (
                     ((E.filter (fun p => torusGasFill N ell hEll G p ≠ 0)).card : ℝ))
             from ?_).le.trans
         hTor
-    unfold selectedThermalExpect finiteEventMass
+    unfold selectedThermalExpect torusThermalExpectation finiteEventMass
     apply sum_congr rfl
     intro G _
     have he :

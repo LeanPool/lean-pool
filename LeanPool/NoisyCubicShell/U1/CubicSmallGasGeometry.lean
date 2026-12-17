@@ -17,22 +17,11 @@ open Finset U1.OpenFace
 noncomputable section
 attribute [local instance] Classical.propDecidable
 
-/-- Typed sites are geometrically adjacent if one compatibility equation contains both. -/
-def torusRuleEdge (N : ℕ) (a b : TypedTorusCheck N) : Prop :=
-  ∃ p : TorusSite N, a ∈ torusIncidentChecks N p ∧ b ∈ torusIncidentChecks N p
-
 theorem torusRuleEdge_refl (N : ℕ) (a : TypedTorusCheck N) : torusRuleEdge N a a :=
   by
   obtain ⟨c, p⟩ := a
   exact
     ⟨p, by cases c <;> simp [torusIncidentChecks], by cases c <;> simp [torusIncidentChecks]⟩
-
-/-- Connectedness independent of any ambient spin word; each species is its own
-finite set of active vertices. -/
-def torusConnectedSupport (N : ℕ) (U : Finset (TypedTorusCheck N)) : Prop :=
-  U.Nonempty ∧
-    ∀ a ∈ U,
-      ∀ b ∈ U, Relation.ReflTransGen (fun x y => x ∈ U ∧ y ∈ U ∧ torusRuleEdge N x y) a b
 
 theorem torusComponent_actual_connected (N : ℕ) [NeZero N] (s : TorusCheckPair N)
     (a : TypedTorusCheck N) (ha : a ∈ torusActiveSet N s) :
@@ -50,11 +39,6 @@ theorem torusComponent_actual_connected (N : ℕ) [NeZero N] (s : TorusCheckPair
     have hX : x ∈ torusSyndromeComponent N s b :=
       mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _, hedge.1⟩, hpre⟩
     exact (ih hX).tail ⟨hX, hc, hedge.2.2⟩
-
-/-- Two species conflict if any typed vertices share a coefficient equation.
-Overlapping typed vertices therefore conflict as well. -/
-def torusContourConflict (N : ℕ) (A B : Finset (TypedTorusCheck N)) : Prop :=
-  ∃ a ∈ A, ∃ b ∈ B, torusRuleEdge N a b
 
 theorem torusContourConflict_disjoint (N : ℕ) {A B : Finset (TypedTorusCheck N)}
     (h : ¬torusContourConflict N A B) : Disjoint A B :=
@@ -74,16 +58,6 @@ theorem torusAllComponents_nonconflicting (N : ℕ) [NeZero N] (s : TorusCheckPa
     ((mem_filter.mp ha).2.tail hed).trans
       (reverse_reflTransGen (torusSyndromeTouch_symm N s) (mem_filter.mp hb).2)
   exact hne (torusComponent_same_of_reach N s hp)
-
-/-- Every admissible small species is a nonempty connected realizable bitmap of
-mass below ell. Its activity is exactly u to its mass. -/
-abbrev TorusSmallSpec (N : ℕ) (ell : ℕ) :=
-  { U : Finset (TypedTorusCheck N) //
-    U.card < ell ∧
-      torusConnectedSupport N U ∧ torusTypedBitmap N U ∈ LinearMap.range (torusSyndrome N) }
-
-noncomputable instance (N : ℕ) [NeZero N] (ell : ℕ) : Fintype (TorusSmallSpec N ell) :=
-  Fintype.ofFinite _
 
 /-- Good syndrome configurations use only the genuine small species. -/
 def torusNoLarge (N : ℕ) [NeZero N] (ell : ℕ) (s : TorusCheckPair N) : Prop :=

@@ -27,14 +27,6 @@ abbrev CubeSites (r : ℕ) :=
 def cubeLabel (r : ℕ) (s : CubeSites r) : RF :=
   siteM s.val
 
-/-- Side length of the cube when the natural index is radius minus one. -/
-def sideLength (r : ℕ) : ℝ :=
-  2 * ((r : ℝ) + 1) + 1
-
-/-- The natural dimensionless squared-bias scale used in the converse. -/
-def biasScale (r : ℕ) (u : ℝ) : ℝ :=
-  (192 * Real.exp 1 * sideLength r) * u
-
 /-- The actual all-order weighted relation sum for the prescribed label. -/
 def cubeW (r : ℕ) (b : RF) (u : ℝ) : ℝ :=
   ambientW (cubeLabel r) b u

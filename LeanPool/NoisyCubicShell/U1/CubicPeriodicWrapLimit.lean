@@ -19,10 +19,6 @@ open Filter Finset
 open scoped Topology
 noncomputable section
 
-/-- Exact integer cube-root cutoff used in the selected torus construction. -/
-def cubicWrapCutoff (N : ℕ) : ℕ :=
-  Nat.findGreatest (fun l => l ^ 3 ≤ N) N
-
 theorem cubicWrapCutoff_lower_pow (N : ℕ) : (cubicWrapCutoff N) ^ 3 ≤ N :=
   by
   unfold cubicWrapCutoff

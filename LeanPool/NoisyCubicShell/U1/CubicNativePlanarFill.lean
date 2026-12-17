@@ -16,11 +16,6 @@ namespace U1.Chi
 open Finset U1.OpenFace
 noncomputable section
 
-/-- A chosen occupied root of a native small contour. -/
-def torusSmallRoot (N : ℕ) (ell : ℕ) (U : TorusSmallSpec N ell) :
-    TypedTorusCheck N :=
-  U.property.2.1.1.choose
-
 theorem torusSmallRoot_mem (N : ℕ) (ell : ℕ) (U : TorusSmallSpec N ell) :
     torusSmallRoot N ell U ∈ U.val :=
   U.property.2.1.1.choose_spec
@@ -28,7 +23,8 @@ theorem torusSmallRoot_mem (N : ℕ) (ell : ℕ) (U : TorusSmallSpec N ell) :
 /-- Native localized correction for a species, using its fixed rooted finite fill. -/
 def torusSmallFill (N : ℕ) [NeZero N] (ell : ℕ) (hEll : 2 * ell + 1 ≤ N)
     (U : TorusSmallSpec N ell) : TorusSpin N :=
-  (nativeSmallSpec_has_local_fill N ell hEll U (torusSmallRoot N ell U)
+  (show ∃ s, torusLocalFill N ell U s from
+    nativeSmallSpec_has_local_fill N ell hEll U (torusSmallRoot N ell U)
       (torusSmallRoot_mem N ell U)).choose
 
 theorem torusSmallFill_syndrome (N : ℕ) [NeZero N] (ell : ℕ) (hEll : 2 * ell + 1 ≤ N)

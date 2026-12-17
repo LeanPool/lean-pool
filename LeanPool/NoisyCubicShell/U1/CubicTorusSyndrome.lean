@@ -17,38 +17,6 @@ open Finset
 noncomputable section
 attribute [local instance] Classical.propDecidable
 
-/-- An assignment of binary spins to the sites of the period-`N` torus. -/
-abbrev TorusSpin (N : ℕ) :=
-  TorusSite N → F₂
-/-- A pair of binary fields on the torus, one for each violation type. -/
-abbrev TorusCheckPair (N : ℕ) :=
-  TorusSpin N × TorusSpin N
-
-/-- The exact two violation fields of the original Hamiltonian, on the real finite torus. -/
-def torusSyndrome (N : ℕ) : TorusSpin N →ₗ[F₂] TorusCheckPair N
-    where
-  toFun
-    q :=
-    ((fun t => q t + q (t + torusProject N (1, 0, 0)) + q (t + torusProject N (0, 1, 0))),
-      (fun t => q t + q (t + torusProject N (1, 1, 0)) + q (t + torusProject N (0, 0, 1))))
-  map_add' a
-    b := by
-    apply Prod.ext <;> funext t <;> simp only [Pi.add_apply, Prod.fst_add, Prod.snd_add] <;>
-      ring
-  map_smul' c
-    a := by
-    apply Prod.ext <;> funext t
-    · change
-        c * a t + c * a (t + torusProject N (1, 0, 0)) +
-            c * a (t + torusProject N (0, 1, 0)) =
-          c * (a t + a (t + torusProject N (1, 0, 0)) + a (t + torusProject N (0, 1, 0)))
-      ring
-    · change
-        c * a t + c * a (t + torusProject N (1, 1, 0)) +
-            c * a (t + torusProject N (0, 0, 1)) =
-          c * (a t + a (t + torusProject N (1, 1, 0)) + a (t + torusProject N (0, 0, 1)))
-      ring
-
 theorem torusSyndrome_zero_iff (N : ℕ) (q : TorusSpin N) :
     torusSyndrome N q = 0 ↔ torusGroundChecks N q :=
   by

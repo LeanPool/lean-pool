@@ -6,6 +6,7 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 
+public import LeanPool.NoisyCubicShell.U1.DetectorChannel
 public import LeanPool.NoisyCubicShell.U1.DetectorHoeffding
 public import Mathlib.Probability.ProbabilityMassFunction.Integrals
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
@@ -20,27 +21,23 @@ open scoped ENNReal
 noncomputable section
 
 /-- The original detector sign, with Boolean true indicating a flip. -/
-def physicalNoiseSign (e : Bool) : ℝ :=
-  if e then -1 else 1
+abbrev physicalNoiseSign (e : Bool) : ℝ :=
+  U1.sign e
 
 /-- Single-detector law in the manuscript's bias convention. -/
-def physicalNoiseAtom (δ : ℝ) (e : Bool) : ℝ :=
-  (1 + δ * physicalNoiseSign e) / 2
+abbrev physicalNoiseAtom (δ : ℝ) (e : Bool) : ℝ :=
+  U1.bsc δ e
 
 theorem physicalNoiseAtom_nonneg (δ : ℝ) (h₀ : 0 ≤ δ) (h₁ : δ ≤ 1) (b : Bool) :
-    0 ≤ physicalNoiseAtom δ b := by
-  cases b <;> simp [physicalNoiseAtom, physicalNoiseSign] <;> linarith
+    0 ≤ physicalNoiseAtom δ b :=
+  U1.detector_nonneg δ h₀ h₁ b
 
 theorem physicalNoiseAtom_total (δ : ℝ) : ∑ e : Bool, physicalNoiseAtom δ e = 1 :=
-  by
-  simp [physicalNoiseAtom, physicalNoiseSign]
-  ring
+  U1.detector_sum δ
 
 theorem physicalNoiseAtom_first (δ : ℝ) :
     ∑ e : Bool, physicalNoiseAtom δ e * physicalNoiseSign e = δ :=
-  by
-  simp [physicalNoiseAtom, physicalNoiseSign]
-  ring
+  U1.detector_first δ
 
 /-- The signed law carried by the original physical detector atom. -/
 def physicalDetectorPMF (δ : ℝ) (h₀ : 0 ≤ δ) (h₁ : δ ≤ 1) : PMF Bool :=
@@ -78,7 +75,7 @@ theorem finite_physical_detector_contest {W : Type*} [Fintype W] [DecidableEq W]
     apply Eventually.of_forall
     intro v
     unfold X x
-    cases bad i <;> cases v i <;> norm_num [physicalNoiseSign]
+    cases bad i <;> cases v i <;> norm_num [physicalNoiseSign, U1.sign]
   have hE (i : W) (_ : i ∈ s) : (∫ v, X i v ∂μ) = if bad i then -δ else δ :=
     by
     change ∫ v, x i (Function.eval i v) ∂Measure.pi m = _
@@ -99,7 +96,7 @@ theorem finite_physical_detector_contest {W : Type*} [Fintype W] [DecidableEq W]
       by ring
     simp_rw [he]
     rw [← mul_sum, physicalNoiseAtom_first]
-    cases bad i <;> simp [physicalNoiseSign]
+    cases bad i <;> simp [physicalNoiseSign, U1.sign]
   have hTail := good_heat_detector_contest μ X hmeas hIndep hb s hs δ h₀ bad hGood hE
   let E : Finset (W → Bool) := univ.filter (fun v => (∑ i ∈ s, X i v) ≤ 0)
   have hCast : (↑E : Set (W → Bool)) = {v | (∑ i ∈ s, X i v) ≤ 0} := by ext v; simp [E]

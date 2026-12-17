@@ -6,7 +6,7 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 
-public import LeanPool.NoisyCubicShell.C202CommonModel
+public import LeanPool.NoisyCubicShell.C202AlgebraicModel
 
 public import LeanPool.NoisyCubicShell.U1.TriangleLinearWeight
 

@@ -28,13 +28,6 @@ def tangentB : CubicPrime → CubicPrime
   | .y => .z
   | .z => .y
 
-/-- Coordinate of a lattice site on the designated axis. -/
-def axisCoordinate (axis : CubicPrime) (p : Site) : ℤ :=
-  match axis with
-  | .x => p.1
-  | .y => p.2.1
-  | .z => p.2.2
-
 /-- One face's ticket label, with normal coordinate fixed, and each tangential
 coordinate enumerated independently from the upper endpoint. -/
 def faceTicketSite (axis : CubicPrime) (normal origin : ℤ) (i j : ℕ) : Site :=

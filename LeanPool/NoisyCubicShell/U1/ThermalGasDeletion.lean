@@ -6,6 +6,7 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 
+public import LeanPool.NoisyCubicShell.U1.FiniteGasModel
 public import LeanPool.NoisyCubicShell.U1.ThermalFiniteGas
 
 /-! # Thermal Gas Deletion -/
@@ -17,18 +18,6 @@ open Finset
 noncomputable section
 
 variable {Γ : Type*} [Fintype Γ] [DecidableEq Γ]
-
-/-- Unnormalized finite hard-core gas weight, zero for a forbidden configuration. -/
-def gasWeight (Allowed : Finset Γ → Prop) (activity : Γ → ℝ) (U : Finset Γ) : ℝ := by
-  classical exact if Allowed U then ∏ γ ∈ U, activity γ else 0
-
-/-- Finite partition function of the compatible-component gas. -/
-def gasPartition (Allowed : Finset Γ → Prop) (activity : Γ → ℝ) : ℝ :=
-  ∑ U : Finset Γ, gasWeight Allowed activity U
-
-/-- Normalized law of a finite collection of mutually compatible occupied components. -/
-def gasMass (Allowed : Finset Γ → Prop) (activity : Γ → ℝ) (U : Finset Γ) : ℝ :=
-  gasWeight Allowed activity U / gasPartition Allowed activity
 
 /-- The occupancy bit of a prescribed component in a finite gas configuration. -/
 def gasOcc (U : Finset Γ) (γ : Γ) : Bool :=

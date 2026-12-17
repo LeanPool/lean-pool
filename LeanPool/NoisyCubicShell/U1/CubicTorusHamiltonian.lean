@@ -17,10 +17,6 @@ open Finset
 noncomputable section
 attribute [local instance] Classical.propDecidable
 
-/-- Binary spin interpreted as a ±1 physical spin. -/
-def groundPhysicalSign (a : F₂) : ℝ :=
-  if a = 1 then -1 else 1
-
 theorem groundPhysicalSign_add (a b : F₂) :
     groundPhysicalSign (a + b) = groundPhysicalSign a * groundPhysicalSign b :=
   by
@@ -30,15 +26,6 @@ theorem groundPhysicalSign_add (a b : F₂) :
       simp only [groundPhysicalSign, zero_add, add_zero, he, zero_ne_one, ite_false,
         ite_true] <;>
     norm_num
-
-/-- The physical Hamiltonian's two spin triples, evaluated directly on the finite torus. -/
-def torusSpinHamiltonian (N : ℕ) [NeZero N] (J : ℝ) (q : TorusSpin N) : ℝ :=
-  (-J) *
-    ∑ t : TorusSite N,
-      (groundPhysicalSign (q t) * groundPhysicalSign (q (t + torusProject N (1, 0, 0))) *
-          groundPhysicalSign (q (t + torusProject N (0, 1, 0))) +
-        groundPhysicalSign (q t) * groundPhysicalSign (q (t + torusProject N (1, 1, 0))) *
-          groundPhysicalSign (q (t + torusProject N (0, 0, 1))))
 
 /-- Exact excess energy above the all-satisfied weight: each violation costs 2J. -/
 theorem torusSpinHamiltonian_eq_mass (N : ℕ) [NeZero N] (J : ℝ) (q : TorusSpin N) :
@@ -68,11 +55,6 @@ theorem torusSpinHamiltonian_eq_mass (N : ℕ) [NeZero N] (J : ℝ) (q : TorusSp
   rw [hs, hs]
   simp only [torusSyndromeMass, Nat.cast_add]
   ring
-
-/-- Gibbs mass of one finite spin configuration, using the original Hamiltonian. -/
-def torusGibbsMass (N : ℕ) [NeZero N] (J β : ℝ) (q : TorusSpin N) : ℝ :=
-  Real.exp (-β * torusSpinHamiltonian N J q) /
-    (∑ c : TorusSpin N, Real.exp (-β * torusSpinHamiltonian N J c))
 
 theorem torusBoltzmann_eq_weight (N : ℕ) [NeZero N] (J β : ℝ) (q : TorusSpin N) :
     Real.exp (-β * torusSpinHamiltonian N J q) =

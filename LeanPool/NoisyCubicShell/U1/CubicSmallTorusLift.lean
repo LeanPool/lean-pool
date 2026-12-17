@@ -19,10 +19,6 @@ open Finset
 open U1.OpenFace
 noncomputable section
 
-/-- Signed displacement has coordinatewise absolute value at most R. -/
-def cubicShort (R : ℕ) (p : Site) : Prop :=
-  ∀ i : CubicPrime, -(R : ℤ) ≤ axisCoordinate i p ∧ axisCoordinate i p ≤ (R : ℤ)
-
 theorem cubicShort_zero (R : ℕ) : cubicShort R 0 :=
   by
   intro i
@@ -64,10 +60,6 @@ theorem torusShort_injective (N R S : ℕ) (hN : R + S < N) (p q : Site) (hp : c
     have hz := Int.eq_zero_of_dvd_of_natAbs_lt_natAbs hd (by simpa using hlt)
     omega
   exact Prod.ext (hAxis .x) (Prod.ext (hAxis .y) (hAxis .z))
-
-/-- A torus site together with the Boolean distinguishing the two check types. -/
-abbrev TypedTorusCheck (N : ℕ) :=
-  Bool × TorusSite N
 
 /-- An admissible coordinate step between typed torus sites. The original
 equation-graph incidents each differ by a step of this form. -/

@@ -65,7 +65,7 @@ theorem selectedThermal_point_fault {W : Type*} [Fintype W] (u : ℝ) (hu : 0 �
                 (fun G => torusGasFill N ell hEll G (torusProject N (q w)) ≠ 0)
             from ?_).le.trans
         he
-    unfold selectedThermalExpect finiteEventMass f
+    unfold selectedThermalExpect torusThermalExpectation finiteEventMass f
     apply sum_congr rfl
     intro G _
     by_cases h0 : torusGasFill N ell hEll G (torusProject N (q w)) = 0 <;> simp [h0, N, ell]

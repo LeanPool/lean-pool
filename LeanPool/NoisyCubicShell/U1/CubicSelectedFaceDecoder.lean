@@ -19,16 +19,6 @@ open Finset U1.OpenFace
 noncomputable section
 attribute [local instance] Classical.propDecidable
 
-/-- The single original additive detector bit (true marks a flip). -/
-def detectorBit (e : Bool) : Bit :=
-  if e then 1 else 0
-
-theorem bitSign_detectorBit (e : Bool) : bitSign (detectorBit e) = sign e := by
-  cases e <;> simp [detectorBit, bitSign, sign]
-
-theorem bitSign_bad (a : Bit) : bitSign a = sign (decide (a ≠ 0)) := by
-  by_cases h : a = 0 <;> simp [h, bitSign, sign]
-
 /-- The actual shell output, with the original clean labels, thermal parity and
 independent detector flip added on their shared coordinates. -/
 def selectedShellOutput {R : ℕ} (g : RF →+ Bit) (v : CubeOutput R) (e : ↥(sites R) → Bool) :

@@ -20,10 +20,6 @@ attribute [local instance] Classical.propDecidable
 
 variable {Γ : Type*} [DecidableEq Γ]
 
-/-- Compatible sets of distinct object species in a finite repulsive gas. -/
-def pairAllowed (conflict : Γ → Γ → Prop) (S : Finset Γ) : Prop :=
-  ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ¬conflict x y
-
 omit [DecidableEq Γ] in
 theorem pairAllowed_empty (conflict : Γ → Γ → Prop) : pairAllowed conflict ∅ := by
   simp [pairAllowed]

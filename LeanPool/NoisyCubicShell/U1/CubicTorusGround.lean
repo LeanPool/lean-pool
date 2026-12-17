@@ -17,17 +17,6 @@ namespace U1.Chi
 open Finset
 noncomputable section
 
-/-- The original cubic periodic box, not a quotient of the observed labels. -/
-abbrev TorusSite (N : ℕ) :=
-  ZMod N × ZMod N × ZMod N
-
-/-- Coordinate reduction from the cubic lattice to the finite periodic box. -/
-def torusProject (N : ℕ) : Site →+ TorusSite N
-    where
-  toFun p := (p.1, p.2.1, p.2.2)
-  map_zero' := by simp
-  map_add' p q := by simp
-
 /-- A fixed lift for each torus site. -/
 def torusRepresentative (N : ℕ) (p : TorusSite N) : Site :=
   (ZMod.cast p.1, ZMod.cast p.2.1, ZMod.cast p.2.2)

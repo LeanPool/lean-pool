@@ -6,6 +6,7 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 
+public import LeanPool.NoisyCubicShell.U1.DetectorChannel
 public import Mathlib.Data.Fintype.BigOperators
 public import LeanPool.NoisyCubicShell.U1.Mass
 public import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -16,19 +17,6 @@ public import Mathlib.Data.Fintype.Prod
 @[expose] public section
 namespace U1
 open Finset
-
-/-- The real sign of a Boolean flag, equal to one for `false` and minus one for `true`. -/
-def sign (b : Bool) : ℝ :=
-  if b then -1 else 1
-/-- The binary symmetric detector mass `(1 + δ * sign b) / 2` assigned to flag `b`. -/
-noncomputable def bsc (δ : ℝ) (b : Bool) :=
-  (1 + δ * sign b) / 2
-
-theorem detector_sum (δ : ℝ) : (∑ b : Bool, bsc δ b) = 1 := by simp [bsc, sign]; ring
-
-theorem detector_first (δ : ℝ) : (∑ b : Bool, bsc δ b * sign b) = δ := by
-  simp [bsc, sign]
-  ring
 
 /--
 Independent detectors on distinct selected sites. No thermal variable appears in this product.

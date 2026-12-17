@@ -34,7 +34,7 @@ theorem selectedThermalAtom_tendsto {W : Type*} [Fintype W] (u : ℝ) (hu : 0 �
 theorem selectedThermalExpect_nonneg {W : Type*} (u : ℝ) (hu : 0 ≤ u) (q : W → Site)
     (f : (W → Bit) → ℝ) (hf : ∀ v, 0 ≤ f v) (j : ℕ) : 0 ≤ selectedThermalExpect u q f j :=
   by
-  unfold selectedThermalExpect
+  unfold selectedThermalExpect torusThermalExpectation
   exact
     sum_nonneg
       (fun G _ =>
@@ -51,7 +51,7 @@ theorem selectedThermalAtom_nonneg {W : Type*} [Fintype W] (u : ℝ) (hu : 0 ≤
 theorem selectedThermalExpect_one {W : Type*} (u : ℝ) (hu : 0 ≤ u) (q : W → Site) (j : ℕ) :
     selectedThermalExpect u q (fun _ => 1) j = 1 :=
   by
-  unfold selectedThermalExpect
+  unfold selectedThermalExpect torusThermalExpectation
   simpa only [mul_one] using torusNativeGasMass_total (cubicSelectedPeriod j) _ u hu
 
 /-- Any real-valued finite observable has the ordinary finite atom expansion,
@@ -61,7 +61,7 @@ theorem selectedThermalExpect_atom_expand {W : Type*} [Fintype W] (u : ℝ) (q :
     selectedThermalExpect u q f j =
       ∑ v, selectedThermalExpect u q (fun y => if y = v then 1 else 0) j * f v :=
   by
-  unfold selectedThermalExpect
+  unfold selectedThermalExpect torusThermalExpectation
   simp only [sum_mul]
   rw [sum_comm]
   apply sum_congr rfl

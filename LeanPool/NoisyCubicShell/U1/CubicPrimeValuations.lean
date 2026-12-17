@@ -23,13 +23,6 @@ noncomputable section
 abbrev BinaryPoly :=
   Polynomial (ZMod 2)
 
-/-- Label variable prime on each of the three cubic coordinate axes. -/
-inductive CubicPrime
-  | x
-  | y
-  | z
-  deriving DecidableEq
-
 /-- Native irreducible polynomials generating the three valuations of the shell count. -/
 def primePoly : CubicPrime → BinaryPoly
   | .x => Polynomial.X
