@@ -9,6 +9,7 @@ Authors: Chang Su
 module
 
 public import LeanPool.Freely290.Candidate26Aux14Rational268Core
+import LeanPool.Freely290.ResidueGridReplay
 
 /-! # Generated candidate 26 aux 14 rational 268 piece 02 selectors 02
 
@@ -19,6 +20,8 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 @[expose] public section
 
 namespace Freely290
+
+open scoped ResidueGridReplay
 
 /-- The finite choice of a certified representation in the candidate 26 aux 14 rational 268 piece 02
 selector 6 a 08 table.

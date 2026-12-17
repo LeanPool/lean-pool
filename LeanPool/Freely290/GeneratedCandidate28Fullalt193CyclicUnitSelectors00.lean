@@ -9,6 +9,7 @@ Authors: Chang Su
 module
 
 public import LeanPool.Freely290.Candidate28Fullalt193CyclicUnitNormalizationCore
+import LeanPool.Freely290.ResidueGridReplay
 
 /-! # Generated candidate 28 fullalt 193 cyclic unit selectors 00
 
@@ -19,6 +20,8 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 @[expose] public section
 
 namespace Freely290
+
+open scoped ResidueGridReplay
 
 /-- The finite choice of a certified representation in the candidate 28 fullalt 193 cyclic unit
 selector 1 a 00 table.
