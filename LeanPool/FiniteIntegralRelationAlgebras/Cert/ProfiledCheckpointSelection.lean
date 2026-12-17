@@ -48,7 +48,6 @@ def profiledCertificates : List ProfiledCertificate :=
    ⟨"Atoms7/S4N1/C0/S190.lean", [], true⟩,
    ⟨"Atoms7/S4N1/C0/S194.lean", [4], false⟩,
    ⟨"Atoms7/S4N1/C0/S228.lean", [8, 9], false⟩,
-   ⟨"Atoms7/S4N1/C0/S231.lean", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], false⟩,
    ⟨"Atoms7/S4N1/C0/S232.lean", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], false⟩,
    ⟨"Atoms7/S4N1/C0/S236.lean", [14], false⟩,
    ⟨"Atoms7/S4N1/C0/S248.lean", [6], false⟩,
