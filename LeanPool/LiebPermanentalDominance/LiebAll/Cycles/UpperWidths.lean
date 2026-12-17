@@ -18,6 +18,7 @@ public section
 
 namespace LiebAll.Rank
 
+/-- The upper-width lookup table indexed by order band, order within the band and height. -/
 @[expose] def upperRows : List (List (List Nat)) :=
   [[[0, 0, 0, 0, 0, 34, 38, 39, 43, 45, 45, 23, 0, 0, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 0, 34, 38, 39, 43, 45, 45, 24, 0, 0, 0, 0, 0, 0, 0],

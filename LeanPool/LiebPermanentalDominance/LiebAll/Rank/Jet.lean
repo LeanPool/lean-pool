@@ -13,22 +13,30 @@ public section
 namespace LiebAll.Rank
 open Polynomial Finset
 
+/-- The degree-one, degree-two and degree-three coefficients of a product with unit constant term. -/
 structure Jet where
+  /-- The coefficient of degree one. -/
   e₁ : ℕ
+  /-- The coefficient of degree two. -/
   e₂ : ℕ
+  /-- The coefficient of degree three. -/
   e₃ : ℕ
 
 namespace Jet
 
+/-- The coefficient data of the constant polynomial one. -/
 @[expose] def unit : Jet := ⟨0,0,0⟩
 
+/-- Updates the first three coefficients after multiplication by a unit-constant linear factor. -/
 @[expose] def push (j : Jet) (v : ℕ) : Jet :=
   ⟨j.e₁+v, j.e₂+v*j.e₁, j.e₃+v*j.e₂⟩
 
+/-- The low-degree data of the product indexed by an initial segment. -/
 @[expose] def indices (f : ℕ → ℕ) : ℕ → Jet
   | 0 => unit
   | i+1 => (indices f i).push (f i)
 
+/-- The integer price calculated from the first three coefficients relative to the base product. -/
 @[expose] def price (i u v : ℕ) (j : Jet) : ℤ :=
   let b := indices id i
   let a1 := (j.e₁ : ℤ) - b.e₁
@@ -36,6 +44,7 @@ namespace Jet
   let a3 := (j.e₃ : ℤ) - b.e₃ - b.e₂*a1 - ((b.e₁ : ℤ)-1)*a2
   u*a1 + v*a3
 
+/-- Relates stored coefficient data to the constant and first three coefficients of a polynomial. -/
 @[expose] def Models (j : Jet) (P : Polynomial ℚ) : Prop :=
   P.coeff 0 = 1 ∧ P.coeff 1 = j.e₁ ∧ P.coeff 2 = j.e₂ ∧ P.coeff 3 = j.e₃
 
@@ -69,6 +78,7 @@ theorem Models.price {j : Jet} {P : Polynomial ℚ} (h : j.Models P) (i u v : �
 
 end Jet
 
+/-- The combined first and corrected third coefficient charges. -/
 @[expose] noncomputable def cost (i u v : ℕ) (P : Polynomial ℚ) :=
   (u : ℚ) * first i P + (v : ℚ) * third i P
 

@@ -58,6 +58,7 @@ theorem simple_column
   push_cast
   exact le_of_eq (by ring)
 
+/-- The net charge of one offer on a removal after accounting for its gain and optional filter. -/
 def column (T : Finset ℕ) (b k : ℕ) (S : Finset (ℕ × ℕ)) : ℚ :=
   (if b = 0 then 1 else filteredCost 12 S) *
     (newtonCoeff 12 k S - gain T b k * newtonCoeff 12 12 S)

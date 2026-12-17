@@ -15,7 +15,9 @@ namespace Lieb.Response
 namespace Bound
 open Real Scalar
 
+/-- A rational lower bound on the exponential decay at the argument. -/
 @[expose] def lower (x : Frac) : Frac := if x.valid then 1/x.up else 0
+/-- A rational upper bound on the exponential decay at the argument. -/
 @[expose] def upper (x : Frac) : Frac := if 0 < x.down.num then 1/x.down else 1
 
 theorem lower_le (x : Frac) : (lower x).val ≤ exp (-x.val) := by
@@ -46,6 +48,8 @@ theorem sub_max (x y : Frac) : (x-y).val = max (x.val-y.val) 0 := by
     change (((x.num*y.den-y.num*x.den : ℕ) : ℝ) / ((x.den*y.den : ℕ) : ℝ)) = 0
     rw [Nat.sub_eq_zero_of_le hh, Nat.cast_zero, zero_div]
 
+/-- The lower reciprocal-integral estimate with a recurrence depth chosen according to the
+argument. -/
 @[expose] def reciprocal (x : Frac) : Frac :=
   let depth := if x.le ⟨2,25,by decide⟩ then 128 else if x.le ⟨1,3,by decide⟩ then 48 else 12
   ⟨pivot 0 x.num x.den (10^13) depth 0,10^13,by decide⟩
@@ -57,6 +61,7 @@ theorem reciprocal_le {x : Frac} (hx : 0 < x.val) :
   simp only [Nat.factorial_zero, Nat.cast_one, mul_one] at h
   exact h _
 
+/-- The exact integrated quadratic response contribution at the given scale. -/
 @[expose] def quad (s u : Frac) : Frac :=
   ⟨303,1000,by decide⟩ * s + ⟨21,1000,by decide⟩ * (s*s) +
     (⟨303,1000,by decide⟩ + ⟨42,1000,by decide⟩ * (s+u)) * u
@@ -64,6 +69,7 @@ theorem reciprocal_le {x : Frac} (hx : 0 < x.val) :
 theorem quad_eq (s u : Frac) : (quad s u).val = Response.quad s.val u.val := by
   simp only [quad, Response.quad, sq, Frac.val_add, Frac.val_mul, Frac.val_mk, Nat.cast_ofNat]
 
+/-- The lower response mass estimate combining the quadratic and logarithmic portions. -/
 @[expose] def mass (u c : Frac) : Frac :=
   let s := (3*c).min 2
   quad s u * lower (s/u) + reciprocal (2/u) * lower (2/u) -

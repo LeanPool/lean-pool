@@ -721,7 +721,7 @@ private noncomputable def permSplitEquiv (p : ℕ) : Fin (p + 1) × Perm (Fin p)
       exact Prod.ext rfl hσ
     · simp [Fintype.card_perm, Nat.factorial_succ]
 
-private theorem prod_linear_deg_and_coeff {R : Type*} [CommRing R] [Nontrivial R] [NoZeroDivisors R]
+private theorem prod_linear_deg_and_coeff {R : Type*} [CommRing R] [Nontrivial R]
     {ι : Type*} (s : Finset ι) (a b : ι → R) :
     (∏ i ∈ s, (Polynomial.C (a i) * Polynomial.X + Polynomial.C (b i))).natDegree ≤ s.card ∧
     (∏ i ∈ s, (Polynomial.C (a i) * Polynomial.X + Polynomial.C (b i))).coeff s.card =

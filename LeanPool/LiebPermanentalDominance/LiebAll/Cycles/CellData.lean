@@ -18,6 +18,8 @@ public section
 
 namespace LiebAll.Cycles.Bands
 
+/-- Tableau support and moment bounds for order 144 and height 12 used in the finite cycle
+comparison. -/
 @[expose] def cell144h12 : Cell where
   lo := 144
   hi := 144
@@ -32,6 +34,8 @@ namespace LiebAll.Cycles.Bands
      (254,24), (159,25), (108,26), (791,28), (629,29), (538,30),
      (496,31)]
 
+/-- Tableau support and moment bounds for order 145 and height 12 used in the finite cycle
+comparison. -/
 @[expose] def cell145h12 : Cell where
   lo := 145
   hi := 145
@@ -46,6 +50,8 @@ namespace LiebAll.Cycles.Bands
      (248,24), (154,25), (104,26), (754,28), (594,29), (504,30),
      (460,31)]
 
+/-- Tableau support and moment bounds for order 146 and height 12 used in the finite cycle
+comparison. -/
 @[expose] def cell146h12 : Cell where
   lo := 146
   hi := 146
@@ -60,6 +66,8 @@ namespace LiebAll.Cycles.Bands
      (240,24), (148,25), (986,27), (711,28), (556,29), (466,30),
      (421,31)]
 
+/-- Tableau support and moment bounds for order 147 and height 12 used in the finite cycle
+comparison. -/
 @[expose] def cell147h12 : Cell where
   lo := 147
   hi := 147
@@ -74,6 +82,8 @@ namespace LiebAll.Cycles.Bands
      (230,24), (140,25), (929,27), (664,28), (514,29), (427,30),
      (382,31)]
 
+/-- Tableau support and moment bounds for orders 148 through 151 and height 12 used in the finite
+cycle comparison. -/
 @[expose] def cell151h12 : Cell where
   lo := 148
   hi := 151
@@ -88,6 +98,8 @@ namespace LiebAll.Cycles.Bands
      (314,24), (192,25), (128,26), (909,28), (701,29), (581,30),
      (516,31)]
 
+/-- Tableau support and moment bounds for orders 152 through 155 and height 12 used in the finite
+cycle comparison. -/
 @[expose] def cell155h12 : Cell where
   lo := 152
   hi := 155
@@ -102,6 +114,8 @@ namespace LiebAll.Cycles.Bands
      (325,24), (193,25), (124,26), (852,28), (633,29), (504,30),
      (430,31)]
 
+/-- Tableau support and moment bounds for orders 156 through 163 and height 12 used in the finite
+cycle comparison. -/
 @[expose] def cell163h12 : Cell where
   lo := 156
   hi := 163
@@ -116,6 +130,8 @@ namespace LiebAll.Cycles.Bands
      (437,24), (253,25), (157,26), (105,27), (754,29), (580,30),
      (477,31)]
 
+/-- Tableau support and moment bounds for orders 164 through 171 and height 12 used in the finite
+cycle comparison. -/
 @[expose] def cell171h12 : Cell where
   lo := 164
   hi := 171
@@ -130,6 +146,8 @@ namespace LiebAll.Cycles.Bands
      (302,24), (163,25), (937,27), (583,28), (388,29), (276,30),
      (209,31)]
 
+/-- Tableau support and moment bounds for orders 169 through 171 and height 13 used in the finite
+cycle comparison. -/
 @[expose] def cell171h13 : Cell where
   lo := 169
   hi := 171
@@ -144,6 +162,8 @@ namespace LiebAll.Cycles.Bands
      (246,25), (118,26), (622,28), (352,29), (214,30), (140,31),
      (975,33)]
 
+/-- Tableau support and moment bounds for orders 172 through 179 and height 12 used in the finite
+cycle comparison. -/
 @[expose] def cell179h12 : Cell where
   lo := 172
   hi := 179
@@ -158,6 +178,8 @@ namespace LiebAll.Cycles.Bands
      (197,24), (987,26), (530,27), (306,28), (190,29), (125,30),
      (875,32)]
 
+/-- Tableau support and moment bounds for orders 172 through 179 and height 13 used in the finite
+cycle comparison. -/
 @[expose] def cell179h13 : Cell where
   lo := 172
   hi := 179
@@ -172,6 +194,8 @@ namespace LiebAll.Cycles.Bands
      (410,25), (198,26), (104,27), (580,29), (350,30), (226,31),
      (155,32)]
 
+/-- Tableau support and moment bounds for orders 180 through 187 and height 12 used in the finite
+cycle comparison. -/
 @[expose] def cell187h12 : Cell where
   lo := 180
   hi := 187
@@ -186,6 +210,8 @@ namespace LiebAll.Cycles.Bands
      (117,24), (549,26), (275,27), (148,28), (852,30), (522,31),
      (341,32)]
 
+/-- Tableau support and moment bounds for orders 180 through 187 and height 13 used in the finite
+cycle comparison. -/
 @[expose] def cell187h13 : Cell where
   lo := 180
   hi := 187
@@ -200,6 +226,8 @@ namespace LiebAll.Cycles.Bands
      (462,25), (212,26), (105,27), (556,29), (316,30), (191,31),
      (123,32)]
 
+/-- Tableau support and moment bounds for orders 188 through 195 and height 12 used in the finite
+cycle comparison. -/
 @[expose] def cell195h12 : Cell where
   lo := 188
   hi := 195
@@ -214,6 +242,8 @@ namespace LiebAll.Cycles.Bands
      (136,24), (595,26), (280,27), (141,28), (760,30), (436,31),
      (266,32)]
 
+/-- Tableau support and moment bounds for orders 188 through 195 and height 13 used in the finite
+cycle comparison. -/
 @[expose] def cell195h13 : Cell where
   lo := 188
   hi := 195
@@ -228,6 +258,8 @@ namespace LiebAll.Cycles.Bands
      (410,25), (178,26), (827,28), (414,29), (221,30), (125,31),
      (753,33)]
 
+/-- Tableau support and moment bounds for orders 196 through 203 and height 12 used in the finite
+cycle comparison. -/
 @[expose] def cell203h12 : Cell where
   lo := 196
   hi := 203
@@ -242,6 +274,8 @@ namespace LiebAll.Cycles.Bands
      (827,25), (341,26), (150,27), (709,29), (358,30), (192,31),
      (110,32)]
 
+/-- Tableau support and moment bounds for orders 196 through 203 and height 13 used in the finite
+cycle comparison. -/
 @[expose] def cell203h13 : Cell where
   lo := 196
   hi := 203
@@ -256,6 +290,8 @@ namespace LiebAll.Cycles.Bands
      (333,25), (137,26), (599,28), (282,29), (142,30), (753,32),
      (426,33)]
 
+/-- Tableau support and moment bounds for orders 196 through 203 and height 14 used in the finite
+cycle comparison. -/
 @[expose] def cell203h14 : Cell where
   lo := 196
   hi := 203
@@ -270,6 +306,8 @@ namespace LiebAll.Cycles.Bands
      (383,26), (147,27), (620,29), (280,30), (135,31), (695,33),
      (381,34)]
 
+/-- Tableau support and moment bounds for orders 204 through 211 and height 12 used in the finite
+cycle comparison. -/
 @[expose] def cell211h12 : Cell where
   lo := 204
   hi := 211
@@ -284,6 +322,8 @@ namespace LiebAll.Cycles.Bands
      (483,25), (187,26), (771,28), (342,29), (162,30), (815,32),
      (435,33)]
 
+/-- Tableau support and moment bounds for orders 204 through 211 and height 13 used in the finite
+cycle comparison. -/
 @[expose] def cell211h13 : Cell where
   lo := 204
   hi := 211
@@ -298,6 +338,8 @@ namespace LiebAll.Cycles.Bands
      (313,25), (122,26), (503,28), (224,29), (106,30), (530,32),
      (282,33)]
 
+/-- Tableau support and moment bounds for orders 204 through 211 and height 14 used in the finite
+cycle comparison. -/
 @[expose] def cell211h14 : Cell where
   lo := 204
   hi := 211
@@ -312,6 +354,8 @@ namespace LiebAll.Cycles.Bands
      (448,26), (167,27), (674,29), (292,30), (135,31), (658,33),
      (343,34)]
 
+/-- Tableau support and moment bounds for orders 212 through 219 and height 12 used in the finite
+cycle comparison. -/
 @[expose] def cell219h12 : Cell where
   lo := 212
   hi := 219
@@ -326,6 +370,8 @@ namespace LiebAll.Cycles.Bands
      (268,25), (971,27), (379,28), (159,29), (705,31), (334,32),
      (168,33)]
 
+/-- Tableau support and moment bounds for orders 212 through 219 and height 13 used in the finite
+cycle comparison. -/
 @[expose] def cell219h13 : Cell where
   lo := 212
   hi := 219
@@ -340,6 +386,8 @@ namespace LiebAll.Cycles.Bands
      (239,25), (878,27), (344,28), (144,29), (642,31), (304,32),
      (153,33)]
 
+/-- Tableau support and moment bounds for orders 212 through 219 and height 14 used in the finite
+cycle comparison. -/
 @[expose] def cell219h14 : Cell where
   lo := 212
   hi := 219

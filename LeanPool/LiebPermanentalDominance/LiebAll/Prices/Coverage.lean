@@ -21,37 +21,51 @@ public section
 namespace LiebAll.PricesData
 open LiebAll.Rank
 
+/-- The part of a payment entry that describes which shapes and orders it covers. -/
 structure Region where
+  /-- The width covered by this region. -/
   q : ℕ
+  /-- The maximum height index covered by the region. -/
   R : ℕ
+  /-- The upper allowance on order minus width. -/
   area : ℕ
+  /-- The upper allowance on order minus width and the square contribution. -/
   E : ℕ
   deriving DecidableEq
 
+/-- The lists of certified regions indexed by candidate width. -/
 abbrev Schedule := List (List Region)
 
+/-- Tests the width, height and area conditions for using this region. -/
 @[expose] def Region.pays (b : Region) (n r q : ℕ) := decide
   (b.q = q ∧ r ≤ b.R ∧ n ≤ q+b.area ∧ n ≤ q+r*(r+1)+b.E)
 
+/-- Whether any entry at the specified width covers the order and height index. -/
 @[expose] def covers (s : Schedule) (n r q : ℕ) :=
   (s[q]?.getD []).any fun b => b.pays n r q
 
+/-- The relevant desired width bound in the small and medium finite-order ranges. -/
 @[expose] def lowerWidth (n r : ℕ) :=
   if n ≤ 528 then widthBound n (r+1) else upperWidth n (r+1)
 
+/-- Checks that all width violations satisfying the shape limits are covered at one finite order. -/
 @[expose] def firstCheck (s : Schedule) (n r : ℕ) :=
   let w := lowerWidth n r
   (List.range (min (n-r*(r+1)) (1019*r/250) - w)).all fun j =>
     let q := w+1+j
     decide (q < r+1 ∨ (r+1)*q < n ∨ 1019*r ≤ 250*q) || covers s n r q
 
+/-- Checks the finite orders for which the specified height index is feasible. -/
 @[expose] def early (s : Schedule) (r : ℕ) :=
   (List.range (961-(r+1)^2)).all fun i => firstCheck s ((r+1)^2+i) r
 
+/-- Checks coverage for the highest relevant order in a tier when the width limit is violated. -/
 @[expose] def lastCheck (s : Schedule) (r q m c : ℕ) :=
   let n := min m ((r+1)*q)
   decide (1000*q ≤ c*(r+1) ∨ n < q+r*(r+1) ∨ 1019*r ≤ 250*q) || covers s n r q
 
+/-- Checks coverage for all relevant widths across the infinite comparison tiers that need
+payments. -/
 @[expose] def late (s : Schedule) (r : ℕ) :=
   (List.range (1019*r/250+1)).all fun q =>
     lastCheck s r q 1295 2500 && lastCheck s r q 2400 2680 && lastCheck s r q 6399 3080

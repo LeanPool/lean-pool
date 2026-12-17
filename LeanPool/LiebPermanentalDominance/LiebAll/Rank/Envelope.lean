@@ -39,12 +39,16 @@ theorem capped_prod {S U : Finset ℕ} (hs : S ⊆ U) (f : ℕ → ℚ)
   exact prod_le_prod_of_subset_of_one_le₀ hs (fun _ _ => zero_le_one.trans (le_max_left _ _))
     (fun x _ _ => le_max_left _ _)
 
+/-- The pointwise factor in the cubic comparison of reflected strip products. -/
 @[expose] def factor (q r x : ℕ) : ℚ :=
   (x : ℚ)^4 / ((((r+q : ℕ) : ℚ) + x)^3 * (x+1))
 
+/-- The cubic factor weighted by the distance to the upper endpoint. -/
 @[expose] def factorRest (q r x : ℕ) : ℚ :=
   factor q r x * ((2*q-2+1-x : ℕ) : ℚ)
 
+/-- An upper bound assembled from a baseline cubic factor and the exceptional factors on the
+interval. -/
 @[expose] def cap (q r : ℕ) (I : Finset ℕ) : ℚ :=
   ((up r q : ℚ)^3 / (down q q : ℚ)^4) *
     ((153/1000)^3 * ∏ x ∈ I, max 1 (factor q r x / (153/1000))) *

@@ -20,6 +20,7 @@ open Equiv Finset LiebAll.Cycles LiebAll.Cycles.Bands
 
 variable {n l k m H : ℕ} {p : Nat.Partition n} {v : Table}
 
+/-- The upward-rounded contribution of a cycle type with its multiplicity divisor. -/
 @[expose] def charge (d : ℕ) (q : List ℕ) (r : ℕ × ℕ) : ℕ :=
   ceilQuot (units * r.1^d) (r.2^d * divisor q)
 
@@ -32,6 +33,7 @@ theorem charge_le (d : ℕ) (q : List ℕ) (r : ℕ × ℕ)
   simp only [ratio, div_pow, Nat.cast_mul, Nat.cast_pow, ]
   exact le_of_eq (by ring)
 
+/-- The sum of the charged coefficient bounds over cycle types of the prescribed size. -/
 @[expose] def total (m : ℕ) (v : Table) (d k l : ℕ) : ℕ :=
   ((types l k).map fun q => charge d q (bound m v q)).sum
 

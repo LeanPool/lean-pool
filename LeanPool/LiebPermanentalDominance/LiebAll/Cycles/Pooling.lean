@@ -23,11 +23,14 @@ open Finset
 
 variable {n i j : ℕ} {x y : ℕ → ℚ}
 
+/-- Positivity of every entry in the prefix used for the product estimate. -/
 @[expose] def Positive (n : ℕ) (x : ℕ → ℚ) : Prop := ∀ i < n, 0 < x i
 
+/-- The order on profiles obtained by comparing every suffix sum of the prefix. -/
 @[expose] def Below (n : ℕ) (x y : ℕ → ℚ) : Prop :=
   ∀ a ≤ n, ∑ i ∈ Ico a n, x i ≤ ∑ i ∈ Ico a n, y i
 
+/-- The profile obtained by transferring mass d from site i to site j. -/
 @[expose] def moved (x : ℕ → ℚ) (i j : ℕ) (d : ℚ) (a : ℕ) :=
   x a - (if i = a then d else 0) + (if j = a then d else 0)
 

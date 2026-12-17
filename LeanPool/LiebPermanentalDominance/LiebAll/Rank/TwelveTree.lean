@@ -12,8 +12,10 @@ public section
 namespace LiebAll.Rank.Twelve
 open Finset
 
+/-- The reflected product at one evaluation point. -/
 def back (T : Finset ℕ) (a : ℕ) := ∏ x ∈ T, (a-x)
 
+/-- The four reflected-product values for a specified strip. -/
 def samples (T : Finset ℕ) : Samples := ⟨back T 23,back T 24,back T 25,back T 26⟩
 
 theorem samples_insert {T : Finset ℕ} {x : ℕ} (h : x ∉ T) :
@@ -21,6 +23,7 @@ theorem samples_insert {T : Finset ℕ} {x : ℕ} (h : x ∉ T) :
   simp only [samples,back,prod_insert h,Samples.push]
   congr 1 <;> exact mul_comm _ _
 
+/-- The alternatives accepted at a terminal strip of the width-twelve search. -/
 def Passed (E : List (List ℕ)) (T : Finset ℕ) : Prop :=
   low 12 10 T ≤ raw 12 10 T ∨
   (∃ j : Jet, j.Models (poly 12 T) ∧ basePass (raw 12 10 T) (low 12 10 T) (num T) (samples T) j) ∨

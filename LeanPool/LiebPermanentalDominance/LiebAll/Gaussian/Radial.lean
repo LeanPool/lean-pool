@@ -18,6 +18,7 @@ open scoped ComplexConjugate
 
 variable {g : ℝ → ℝ}
 
+/-- Measurability and weighted integrability conditions for all Gaussian radial moments. -/
 structure Radial (g : ℝ → ℝ) : Prop where
   meas : Measurable g
   integ (n : ℕ) : Integrable (fun z : ℂ => ‖z‖ ^ n * g (‖z‖^2)) stdComplexGaussianOne
@@ -42,6 +43,7 @@ theorem orthogonal (g : ℝ → ℝ) {a b : ℕ} (h : a ≠ b) :
       (fun θ : ℝ => Complex.exp (((a : ℤ) - (b : ℤ) : ℤ) * Complex.I * θ)),
     integral_Ioo_cexp_int_mul, ite_eq_right (by omega), mul_zero]
 
+/-- One term in the expansion of a squared polynomial norm with radial weight. -/
 @[expose] noncomputable def monom (g : ℝ → ℝ) (p : ℂ[X]) (i j : ℕ) (z : ℂ) :=
   (p.coeff i * conj (p.coeff j)) * (z^i * conj z^j * (g (‖z‖^2) : ℂ))
 

@@ -18,6 +18,8 @@ public section
 namespace LiebAll.Rank
 open Finset
 
+/-- The condition that every extension of the common part has a region certificate for the
+width-sixteen pair comparison. -/
 @[expose] def Covers (lo hi : ℕ) (T : Finset ℕ) : Prop :=
   ∀ S : Finset ℕ, T ⊆ S → S \ T ⊆ Icc lo hi →
   ∃ (l h : ℕ) (U : Finset ℕ) (c a b d e : ℚ),

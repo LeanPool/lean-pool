@@ -23,9 +23,11 @@ open scoped ComplexOrder ComplexConjugate
 
 variable {n : ℕ} {V A : Mat n} {p q : Fin n → ℝ}
 
+/-- The covariance with its off-diagonal entries thinned by independent coordinate selection. -/
 @[expose] noncomputable def thin (A : Mat n) (q : Fin n → ℝ) :=
   Phase.scale A q + diagonal (fun i => (↑(1-q i : ℝ) : ℂ))
 
+/-- The product integrand for the Gaussian representation of the thinned permanent. -/
 @[expose] noncomputable def integrand (V : Mat n) (q : Fin n → ℝ) (z : Fin n → ℂ) :=
   ∏ i, (1 - q i + q i * ‖(V *ᵥ z) i‖^2)
 

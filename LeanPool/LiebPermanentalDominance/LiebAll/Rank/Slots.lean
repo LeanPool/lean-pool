@@ -12,6 +12,7 @@ public section
 namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee
 
+/-- The integer forward difference for an endpoint strip configuration. -/
 @[expose] def intDiff (q i k lo hi l h : ℕ) : ℤ :=
   if k ≤ i then
     ∑ t ∈ range (i-k+1), (-1 : ℤ)^(i-k-t) * ((i-k).choose t : ℤ) *
@@ -24,6 +25,7 @@ theorem intDiff_eq (q i k lo hi l h : ℕ) :
   unfold intDiff diff
   split <;> push_cast <;> rfl
 
+/-- The denominator-cleared inequality for a specified pair of endpoint counts. -/
 @[expose] def slot (q r k D E i l : ℕ) : Bool :=
   let h := i-l
   let F := D*(i-k).factorial
@@ -34,6 +36,7 @@ theorem intDiff_eq (q i k lo hi l h : ℕ) :
     (C : ℤ) * intDiff q i k (q-r) (2*q-2) l h ≤
       (A : ℤ) * endsProd (q-r) (2*q-2) l h (r+q))
 
+/-- Checks the integer slot inequalities for all endpoint counts through width q. -/
 @[expose] def slots (q r k D E : ℕ) : Bool :=
   (List.range (q+1)).all fun i => (List.range (i+1)).all fun l => slot q r k D E i l
 

@@ -16,6 +16,7 @@ namespace LiebAll.Cycles.Mesh
 
 open Lieb Tableau Finset Real
 
+/-- The product of the nonnegative floor factors with its common denominator. -/
 @[expose] def dropCost (q s r : ℕ) : ℕ × ℕ :=
   (product (fun j => s*r-q*(j+1)) r, (1000*r)^r)
 
@@ -38,6 +39,7 @@ theorem dropCost_eq (hq : q < s) (r : ℕ) :
   push_cast
   field_simp
 
+/-- Checks the rational cost inequality associated with a line of the infinite-order mesh. -/
 @[expose] def costTest (b : Line) (N p q r X : ℕ) (D : ℕ × ℕ) : Bool :=
   let a := (3*X + 44000000*p + 264000*b.cost)*r
   let d := 660000000*p

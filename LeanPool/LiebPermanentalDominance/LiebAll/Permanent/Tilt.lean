@@ -16,13 +16,17 @@ open Matrix Finset MeasureTheory
 open scoped ComplexOrder
 variable {n : ℕ} {p x : Fin n → ℝ}
 
+/-- The expected logarithmic contribution of a tilted coordinate, with the endpoint at p = 1
+explicit. -/
 @[expose] noncomputable def gain (p y : ℝ) :=
   if p = 1 then Real.log y - Real.eulerMascheroniConstant
   else logGaussMoment (1-p) (p*y)
 
+/-- The thinned quadratic factor of one frame row under a complex Gaussian argument. -/
 @[expose] noncomputable def factor (p : ℝ) (w z : Fin n → ℂ) :=
   1 - p + p * ‖∑ j, w j * z j‖^2
 
+/-- The coordinate density multiplier for the Gaussian variance change. -/
 @[expose] noncomputable def tilt (x : Fin n → ℝ) (j : Fin n) (z : Fin n → ℂ) :=
   x j * Real.exp (-(x j - 1) * ‖z j‖^2)
 

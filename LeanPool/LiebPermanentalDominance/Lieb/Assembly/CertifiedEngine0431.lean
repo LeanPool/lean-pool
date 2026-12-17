@@ -1533,9 +1533,11 @@ theorem numB_gen {L Cγ c2 e e' μ : ℝ} (hL : 30392 / 100 ≤ L) (hCγ0 : 0 �
 
 /-- Good-Set constants for `(θ, δ) = (35, 3/200)`. -/
 @[expose] noncomputable def kap2 : ℝ := 5894097 / 25000000
+/-- The numerator of the inverse-order correction to the good-set bound at θ = 35. -/
 @[expose] noncomputable def K2c : ℝ := 15857077 / 1000000
 /-- Good-Set constants for `(θ, δ) = (10, 1/25)`. -/
 @[expose] noncomputable def kap1 : ℝ := 522727 / 2500000
+/-- The numerator of the inverse-order correction to the good-set bound at θ = 10. -/
 @[expose] noncomputable def K1c : ℝ := 11478629 / 1000000
 
 theorem c2_le (s : ℕ) {L : ℝ} (hL : 30392 / 100 ≤ L) :

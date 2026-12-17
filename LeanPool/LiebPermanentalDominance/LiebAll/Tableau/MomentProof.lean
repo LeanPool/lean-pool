@@ -19,6 +19,7 @@ open Real YoungDiagram Frac
 
 variable {n c : ℕ} {p : Nat.Partition (n + 1)} {d : Data} {z : ℝ}
 
+/-- The support and moment inequalities for the recurred tableau measure on a fixed partition. -/
 structure Bounds (d : Data) (p : Nat.Partition (n + 1)) (z : ℝ) : Prop where
   support : ∀ q ∈ parents p, lastContent p z q ∈ Set.Icc 0 (ratio d.a)
   low : ratio d.last ≤ starMean p z id

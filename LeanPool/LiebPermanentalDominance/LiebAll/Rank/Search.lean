@@ -34,14 +34,18 @@ theorem Tips.push {hi m a b x : ℕ} {T : Finset ℕ}
     exact h.2.1 t ((mem_insert.mp ht').resolve_left (by omega)) z
       ((mem_insert.mp hz).resolve_left (by omega)) hzt
 
+/-- The product for the unadjusted side of the full-strip inequality. -/
 @[expose] def raw (q r : ℕ) (Z : Finset ℕ) : ℕ :=
   down q q * ∏ x ∈ Z, (r+q+x)
 
+/-- The product for the lower side of the full-strip inequality. -/
 @[expose] def low (q r : ℕ) (Z : Finset ℕ) : ℕ :=
   up r q * ∏ x ∈ Z, x
 
+/-- The numerator factors of the correction product. -/
 @[expose] def num (Z : Finset ℕ) := ∏ x ∈ Z, (x+1)
 
+/-- The reflected denominator factors of the correction product. -/
 @[expose] def den (q : ℕ) (Z : Finset ℕ) := ∏ x ∈ Z, (2*q-2+1-x)
 
 /-- The search returns either the original comparison or explicit bounds for both gains. -/

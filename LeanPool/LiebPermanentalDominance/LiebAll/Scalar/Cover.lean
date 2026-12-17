@@ -13,10 +13,14 @@ public section
 namespace Lieb.Scalar.Data
 open Lieb.Frame
 
+/-- The common denominator for the adaptive scalar subdivision coordinates. -/
 @[expose] def K : ℕ := 100 * 2^24
+/-- Decodes a scalar subdivision coordinate as a fraction. -/
 @[expose] def coord (a : ℕ) : Frac := ⟨a,K,by decide⟩
+/-- The affine relation linking the normalized parameters in the nonflat domain. -/
 @[expose] def w (c : Data) (q : Frac) := c.s - (c.s-c.r)*q
 
+/-- The rational box test at a subdivision node of the scalar comparison. -/
 @[expose] def box (c : Data) (flat : Bool) (l h a v : ℕ) :=
   let A := 1 + c.t * coord a
   if flat then
@@ -27,6 +31,7 @@ open Lieb.Frame
     c.test lo hi (coord v) (c.w lo)
       ((lo*A + 4*c.w lo).min (hi*A + 4*c.w hi))
 
+/-- Recursively covers the scalar domain with boxes accepted by the checker. -/
 @[expose] def cover (c : Data) (flat : Bool) : ℕ → ℕ → ℕ → ℕ → ℕ → Bool
   | 0, _, _, _, _ => false
   | k+1, l, h, b, v =>
@@ -60,6 +65,7 @@ theorem w_val (hc : c.Valid) {z : Frac} (hz : z.val ≤ 1) :
     exact (mul_le_of_le_one_right (sub_nonneg.mpr hc.2.2) hz).trans (sub_le_self _ c.r.nonneg)
   rw [w, Frac.val_sub hs, Frac.val_mul, Frac.val_sub hc.2.2]
 
+/-- The parameter relation selecting either the flat or the affine comparison. -/
 @[expose] def InDomain (c : Data) (flat : Bool) (x q : ℝ) : Prop :=
   if flat then q = 1 else x*q = c.s.val - (c.s.val-c.r.val)*q
 

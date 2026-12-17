@@ -20,9 +20,11 @@ namespace LiebAll.Cycles.Shape
 
 open Lieb Tableau Machine Bands
 
+/-- Selects the support cell for the finite comparison at the given order and height. -/
 @[expose] def cell (n h : ℕ) : Cell :=
   if n ≤ 219 then cellFor n h else (midFor n h).cell
 
+/-- The rational tableau moment data selected by order and height. -/
 @[expose] def datum (n h : ℕ) : Data := data (Machine.select n h)
 
 /-- The four short-support shape inequalities with denominators cleared. -/
@@ -39,6 +41,7 @@ than those used in the short character recurrence. -/
   decide (d.a.1^2*Cell.scale ≤ z.A*d.a.2^2 ∧ d.U.1*Cell.scale ≤ z.U*d.U.2 ∧
     4*z.G*d.last.2^2 ≤ d.last.1^2*Cell.scale)
 
+/-- Checks the width bound and the support cell's numerical shape conditions. -/
 @[expose] def shapeCheck (n h : ℕ) : Bool :=
   let w := Rank.widthBound n h
   let z := cell n h
@@ -47,6 +50,7 @@ than those used in the short character recurrence. -/
     datumCheck n h w d && cellCheck d z && hookCheck n h w z.Z Cell.scale
   else true
 
+/-- Checks the small and medium shape bounds over an interval and heights 12 through 22. -/
 @[expose] def chunk (lo count : ℕ) : Bool :=
   (List.range count).all fun i => (List.range 11).all fun j => shapeCheck (lo+i) (12+j)
 

@@ -22,6 +22,7 @@ namespace LiebAll.Cycles
 
 open Real
 
+/-- The exponential hook bound divided by the falling factorial for support size l. -/
 @[expose] noncomputable def hookCost (a : ℝ) (l n : ℕ) :=
   exp (a*n) / (n.descFactorial l : ℝ)
 

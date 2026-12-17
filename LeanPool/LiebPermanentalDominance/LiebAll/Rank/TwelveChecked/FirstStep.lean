@@ -14,6 +14,7 @@ public section
 
 namespace LiebAll.Rank.Twelve
 
+/-- Checks the branch of the width-twelve search determined by its first entry. -/
 @[expose] def firstChoice (exceptions : List (List ℕ)) (i : ℕ) : Bool :=
   let x := 2 + i
   visit exceptions 11 (x + 1) (down 12 12 * (22 + x)) (up 10 12 * x) (x + 1)

@@ -28,8 +28,10 @@ namespace Lieb.Scalar
 open Filter Set MeasureTheory Topology Real
 variable {u : ℝ}
 
+/-- The exponential moment integrand with a shifted reciprocal power. -/
 @[expose] noncomputable def kernel (k j : ℕ) (u x : ℝ) := x^k * exp (-x) / (u+x)^j
 
+/-- The integral of the reciprocal moment kernel over the positive real axis. -/
 @[expose] noncomputable def integral (k j : ℕ) (u : ℝ) :=
   ∫ x in Ioi (0:ℝ), kernel k j u x
 
@@ -112,6 +114,7 @@ theorem kernel_split (k j : ℕ) (hu : 0 < u) :
   simp only [kernel, pow_succ]
   field_simp
 
+/-- The indexed reciprocal moment in the backward recurrence. -/
 @[expose] noncomputable def moment (k r : ℕ) (u : ℝ) := integral (k+r) (r+1) u
 
 theorem moment_base (k : ℕ) (hu : 0 < u) :

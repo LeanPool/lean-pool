@@ -17,8 +17,10 @@ namespace Lieb.Deletion
 open MeasureTheory Finset
 open scoped ComplexConjugate
 
+/-- The two independent complex coordinates in the deletion argument. -/
 abbrev Plane := ℂ × ℂ
 
+/-- The product standard Gaussian measure of the two distinguished coordinates. -/
 @[expose] noncomputable def noise := stdComplexGaussianOne.prod stdComplexGaussianOne
 
 /-- A monomial in the two distinguished directions. -/
@@ -59,6 +61,7 @@ theorem orthogonal (i j : Index) :
     · have hne : i ≠ j := fun e => h (congrArg Prod.fst e)
       simp [h, hne]
 
+/-- One term of the squared monomial expansion with its left and right degree shifts. -/
 @[expose] noncomputable def mixedTerm (c : Index → ℂ) (a b i j : Index) (w : Plane) :=
   (c i * conj (c j)) * (power (i+a) w * conj (power (j+b) w))
 

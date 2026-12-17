@@ -17,10 +17,13 @@ namespace Lieb.Deletion
 open Finset
 open scoped ComplexConjugate
 
+/-- The pair of monomial degrees in the two distinguished Gaussian directions. -/
 abbrev Index := ℕ × ℕ
 
+/-- The degree transfer by two units that can contribute a cross term to the plane integral. -/
 abbrev Adjacent (i j : Index) : Prop := i.1 + 2 = j.1 ∧ i.2 = j.2 + 2
 
+/-- The real off-diagonal contribution of a pair of adjacent monomials. -/
 @[expose] noncomputable def cross (z : ℝ) (c : Index → ℂ) (i j : Index) : ℝ :=
   2 * leftWeight z * rightWeight z * weight (i.1+2,i.2) * (c i * conj (c j)).re
 

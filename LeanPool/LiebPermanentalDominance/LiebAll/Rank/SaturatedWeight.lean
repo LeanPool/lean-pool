@@ -12,6 +12,7 @@ import all LeanPool.LiebPermanentalDominance.LiebAll.Rank.SaturatedDimension
 open Finset Lieb Lieb.SWD Lieb.Durfee
 namespace LiebAll.Rank
 
+/-- The cost of a strip after the filtered adjustment of its reflected factors. -/
 @[expose] public def filteredCost (q : ℕ) (S : Finset (ℕ × ℕ)) : ℚ :=
   1 / ((3*q-1-S.card : ℕ) : ℚ) *
     ∏ x ∈ S, (((q : ℚ) - 1 - boxContent x) / ((q : ℚ) - boxContent x))
@@ -92,6 +93,7 @@ private theorem shapeFactor_remove {q : ℕ} {γ : YoungDiagram}
     simp [cellFactor, hi]
   rw [hinv, mul_comm (_ * _) _, ← mul_assoc, inv_mul_cancel₀ hp, one_mul]
 
+/-- The shape-dependent real scale for the filtered cost estimate. -/
 public noncomputable def costScale (n : ℕ) (γ : YoungDiagram) :=
   ((n+1 : ℕ) : ℝ) * (∏ i : Fin n, ((i.val+1 : ℕ) : ℝ) / ((n+2+i.val+1 : ℕ) : ℝ)) *
     shapeFactor (n+2) γ

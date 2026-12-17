@@ -21,35 +21,49 @@ public section
 namespace Lieb.Tableau
 namespace Machine
 
+/-- An unsigned fixed-point interval with a shared translation used by the fast recurrence. -/
 structure Wide where
+  /-- The shared translation of the signed endpoints. -/
   s : ℕ
+  /-- The lower magnitude offset used to recover the signed lower endpoint. -/
   l : ℕ
+  /-- The upper magnitude offset used to recover the signed upper endpoint. -/
   h : ℕ
 
 namespace Wide
 
+/-- Converts the translated natural data back to a signed interval. -/
 @[expose] def decode (a : Wide) : Box := ⟨(a.s : ℤ) - a.l, (a.h : ℤ) - a.s⟩
 
+/-- Encodes a signed interval in the translated natural representation. -/
 @[expose] def embed (a : Box) : Wide :=
   let s := a.lo.toNat + (-a.hi).toNat
   ⟨s, s - a.lo.toNat + (-a.lo).toNat, s - (-a.hi).toNat + a.hi.toNat⟩
 
+/-- Adds intervals by adding the translations and corresponding endpoint offsets. -/
 @[expose] def add (a b : Wide) : Wide := ⟨a.s+b.s,a.l+b.l,a.h+b.h⟩
 
+/-- Negates an interval by swapping the lower and upper offsets. -/
 @[expose] def neg (a : Wide) : Wide := ⟨a.s,a.h,a.l⟩
 
+/-- Forms the interval difference by adding the reversed endpoint offsets. -/
 @[expose] def sub (a b : Wide) : Wide := ⟨a.s+b.s,a.l+b.h,a.h+b.l⟩
 
+/-- Scales all three parts of the interval by a natural number. -/
 @[expose] def times (m : ℕ) (a : Wide) : Wide := ⟨m*a.s,m*a.l,m*a.h⟩
 
+/-- Rounds one endpoint offset outward when dividing by a bounded positive denominator. -/
 @[expose] def quotient (x s l h : ℕ) : ℕ :=
   let d := if s < x then l else h
   (x+(d-1)*(s+1))/d
 
+/-- The translated interval enclosure for division by a denominator in the supplied bounds. -/
 @[expose] def divide (a : Wide) (l h : ℕ) : Wide := ⟨a.s,quotient a.l a.s l h,quotient a.h a.s l h⟩
 
+/-- The exact zero interval in the translated representation. -/
 @[expose] def zero : Wide := ⟨0,0,0⟩
 
+/-- The translated enclosure of a finite sum of intervals. -/
 @[expose] def sum : ℕ → (ℕ → Wide) → Wide
   | 0, _ => zero
   | m+1, f => add (sum m f) (f m)

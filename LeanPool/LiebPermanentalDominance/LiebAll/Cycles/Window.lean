@@ -13,11 +13,13 @@ public section
 
 namespace LiebAll.Cycles.Bands.Cell
 
+/-- Checks that the cell's bound meets the target at a single support size. -/
 @[expose] def covers (d : Cell) (t : Targets) (l : ℕ) : Bool :=
   let b := d.bound l
   let e := t.cost l
   decide (b.1 * 10^e.2 ≤ e.1 * b.2)
 
+/-- Checks support coverage over consecutive sizes starting at lo. -/
 @[expose] def window (d : Cell) (t : Targets) (lo count : ℕ) : Bool :=
   (List.range count).all fun i => d.covers t (lo+i)
 

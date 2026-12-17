@@ -15,10 +15,13 @@ namespace Lieb.Response
 namespace Bound
 open Real Scalar
 
+/-- The rational retention constant in the truncated response loss. -/
 @[expose] def retained : Frac := ⟨51,100,by decide⟩
 
+/-- The affine cutoff for the response loss as a function of the slope. -/
 @[expose] def cutoff (q : Frac) : Frac := ⟨12,5,by decide⟩ - 4*retained*q
 
+/-- The exact rational expression used to bound the truncated loss. -/
 @[expose] def loss (q u : Frac) : Frac :=
   let s := cutoff q
   if s.le 2 then

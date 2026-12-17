@@ -16,9 +16,12 @@ namespace LiebAll.Rank
 @[expose] def twice (q m a : ℕ) :=
   if q = 10 ∧ (m = 1 ∨ m = 2) ∧ m + 2 ≤ a then 2*m+1 else 2*m
 
+/-- The integer upper allowance for the quadratic and cubic corrections used in the full strip
+search. -/
 @[expose] def reward (q u v m a b : ℕ) :=
   u*q*twice q m a + 2*v*q.choose 3*m*a*b
 
+/-- The recursive certificate checker for full strips with a cubic correction. -/
 @[expose] def search (q r D u v : ℕ) :
     ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Jet → Bool
   | 0, _, A, B, U, V, m, a, b, j =>
@@ -33,6 +36,7 @@ namespace LiebAll.Rank
           search q r D u v n (x+1) (A*(r+q+x)) (B*x) (U*(x+1)) (V*(hi+1-x))
             (hi+1-x) m a (j.push (q+x))
 
+/-- Initializes the cubic search for all q entries of a full strip. -/
 @[expose] def cubicFull (q r D u v : ℕ) : Bool :=
   search q r D u v q (q-r) (down q q) (up r q) 1 1 0 0 0 Jet.unit
 

@@ -26,6 +26,7 @@ open Bands Lieb Finset
 
 variable {l k n J : ℕ} {β : ℝ}
 
+/-- The normalized cycle coefficient after weighting the number of pairs by the tilt factor. -/
 @[expose] noncomputable def tilted (n l k : ℕ) (β : ℝ) : ℝ :=
   normalized (n/2) l k * (((7/50)/β)^2)^k / (n:ℝ)^l
 
@@ -33,6 +34,7 @@ theorem tilted_nonneg (n l k : ℕ) (β : ℝ) : 0 ≤ tilted n l k β :=
   div_nonneg (mul_nonneg (normalized_nonneg ..) (pow_nonneg (sq_nonneg _) _))
     (pow_nonneg (Nat.cast_nonneg _) _)
 
+/-- The factor connecting neighboring coefficients when one more pair is selected. -/
 @[expose] noncomputable def pairFactor (J k : ℕ) : ℝ :=
   ((k:ℝ)+1) * (↑(J-k:ℕ) : ℝ) / J
 

@@ -19,6 +19,7 @@ public section
 namespace LiebAll.Rank
 open Finset
 
+/-- The shifted product obtained by taking successive values from the upper end of an interval. -/
 @[expose] def top (hi a : ℕ) : ℕ → ℕ
   | 0 => 1
   | n+1 => top (hi-1) a n * (a+hi)
@@ -52,6 +53,7 @@ theorem prune {a hi n A B : ℕ} {S : Finset ℕ}
       _ ≤ (a+x) * (A * (top (hi-1) a n * (a+hi))) := Nat.mul_le_mul_left _ ht
       _ = _ := by ring
 
+/-- Recursively explores the full-strip configurations or certifies them with product bounds. -/
 @[expose] def visit (a q hi D C : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool
   | 0, lo, A, B, U, V, W =>
       decide (B*D*V + C*W*V ≤ A*D*V + C*q*(hi+2-lo)*U)
@@ -61,6 +63,7 @@ theorem prune {a hi n A B : ℕ} {S : Finset ℕ}
           let x := lo+j
           visit a q hi D C n (x+1) (A*(a+x)) (B*x) (U*(x+1)) (V*(hi+1-x)) (W+(q+x))
 
+/-- Initializes the integer comparison over all full strips of width q. -/
 @[expose] def fullCheck (q r D : ℕ) : Bool :=
   visit (r+q) q (2*q-2) D (up r q * down q q) q (q-r) (down q q) (up r q) 1 1 0
 

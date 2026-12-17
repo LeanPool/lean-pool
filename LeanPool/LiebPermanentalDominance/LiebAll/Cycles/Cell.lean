@@ -24,20 +24,31 @@ namespace LiebAll.Cycles.Bands
 
 open Lieb
 
+/-- Order and height constraints with the moment bounds used by the tableau support scan. -/
 structure Cell where
+  /-- The least matrix order to which the support bounds apply. -/
   lo : ℕ
+  /-- The greatest matrix order to which the support bounds apply. -/
   hi : ℕ
+  /-- The Young diagram height covered by the cell. -/
   height : ℕ
+  /-- The scaled upper bound on maximum squared cell content per unit of order. -/
   A : ℕ
+  /-- The scaled upper bound on the sum of squared cell contents per square of the order. -/
   U : ℕ
+  /-- The scaled lower bound on squared total content per cube of the order. -/
   G : ℕ
+  /-- The scaled exponential rate in the bound for the inverse squared tableau dimension. -/
   Z : ℕ
+  /-- The short-support bounds encoded as numerators and powers of ten. -/
   early : List (ℕ × ℕ)
 
 namespace Cell
 
+/-- The fixed-point scale shared by the cell's moment parameters. -/
 @[expose] def scale : ℕ := 10^12
 
+/-- The initial support bounds before the recurrence begins. -/
 @[expose] def initial (d : Cell) : ℕ → ℕ × ℕ
   | 0 => (1,1)
   | 1 => (0,1)
@@ -45,6 +56,7 @@ namespace Cell
     let p := d.early[j]?.getD (0,0)
     (p.1,10^p.2)
 
+/-- The support-cost bound constructed from the cell's moment, hook and short-support estimates. -/
 @[expose] def bound (d : Cell) : ℕ → ℕ × ℕ :=
   Tableau.supportCost d.lo d.hi 20 scale d.A d.U d.G d.initial
     (hook scale d.Z scale d.lo d.hi)
@@ -57,6 +69,7 @@ namespace Cell
     let e := t.cost (j+21)
     scan d t j && decide (b.1 * 10^e.2 ≤ e.1 * b.2)
 
+/-- Checks that the hook bound is in range and the support scan meets the coefficient targets. -/
 @[expose] def check (d : Cell) (t : Targets) : Bool :=
   decide (d.Z*d.hi < scale*2^30) && d.scan t (d.hi-20)
 

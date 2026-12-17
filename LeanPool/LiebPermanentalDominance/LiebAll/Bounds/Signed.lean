@@ -27,14 +27,17 @@ open scoped ComplexConjugate
 variable {a b n : ℕ} {D : Matrix (Fin n) (Fin n) ℂ} {M : ℝ}
 
 open scoped Classical in
+/-- The squared mass of a directed matrix entry weighted by the retention factors of its endpoints. -/
 @[expose] noncomputable def edgeMass (D : Matrix (Fin n) (Fin n) ℂ) (y : Fin n → ℝ)
     (e : Fin n × Fin n) := retention (y e.1) * retention (y e.2) * ‖D e.1 e.2‖^2
 
 open scoped Classical in
+/-- The retention-weighted off-diagonal Frobenius mass. -/
 @[expose] noncomputable def frobSq (D : Matrix (Fin n) (Fin n) ℂ) (y : Fin n → ℝ) :=
   ∑ e ∈ edges n, edgeMass D y e
 
 open scoped Classical in
+/-- The logarithmic cost of the product of coordinate retention factors. -/
 @[expose] noncomputable def cost (y : Fin n → ℝ) := -∑ i, Real.log (retention (y i))
 
 open scoped Classical in

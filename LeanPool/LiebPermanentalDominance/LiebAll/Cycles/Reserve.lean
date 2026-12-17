@@ -18,12 +18,14 @@ open Finset Rank Lieb Lieb.Durfee
 
 variable {S : Finset (ℕ × ℕ)} {a : ℕ → ℕ × ℕ} {f : ℕ → ℚ} {v : Prices} {r i j : ℕ}
 
+/-- The indexing and height conditions for the width estimates on a legal removal. -/
 structure Removal (v : Prices) (S : Finset (ℕ × ℕ))
     (a : ℕ → ℕ × ℕ) (f : ℕ → ℚ) : Prop extends Heights v S.card f where
   bij : Set.BijOn a ↑(range S.card) ↑S
   content : ∀ s < S.card, f s = ↑(v.q-S.card+s+1 : ℕ) - (boxContent (a s):ℚ)
   hR : v.R < v.q
 
+/-- The product bound contributed by the positively shifted factors. -/
 @[expose] def positivePart (q i : ℕ) (f : ℕ → ℚ) (r : ℕ) : ℚ :=
   (∏ s ∈ range i, (shifted q i f s + ↑(r+q:ℕ))) / up r i
 

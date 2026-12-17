@@ -19,6 +19,7 @@ open Lieb Lieb.SWD Lieb.Durfee.HD7
 open scoped ComplexOrder
 namespace Lieb.Durfee
 
+/-- The tensor slice obtained by fixing the labels of the last q − b positions. -/
 noncomputable def freeze {b q D : ℕ} (hb : b ≤ q)
     (w : (Fin q → Fin D) → ℂ) (g : Fin (q - b) → Fin D) :
     (Fin b → Fin D) → ℂ := fun f => w (joinHead hb f g)

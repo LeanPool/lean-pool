@@ -14,6 +14,7 @@ public section
 namespace Lieb.Scalar
 variable {u : ℝ}
 
+/-- The inhomogeneous terms for the reciprocal moment recurrence. -/
 @[expose] noncomputable def source (k : ℕ) (u : ℝ) : ℕ → ℝ
   | 0 => k.factorial
   | r+1 => ((k:ℝ)+r+1) * moment k r u
@@ -27,6 +28,7 @@ theorem moment_eq (k r : ℕ) (hu : 0 < u) :
     convert moment_step k r hu using 2
     ring
 
+/-- The integer denominator in one backward continued-fraction step. -/
 @[expose] def denominator (k r N D S next : ℕ) :=
   S * (N + D * (k + 2*r + 1)) - D * (r+1)*(k+r+1) * next
 

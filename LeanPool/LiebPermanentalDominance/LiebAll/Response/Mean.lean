@@ -13,9 +13,11 @@ public section
 namespace Lieb.Response
 open MeasureTheory Set Real
 
+/-- Restricts the integrand to the region above the given threshold. -/
 @[expose] noncomputable def tail (t : ℝ) (F : ℝ → ℝ) (x : ℝ) :=
   if t < x then F x else 0
 
+/-- The integrability and prescribed integral of a function against the exponential density. -/
 structure Mean (F : ℝ → ℝ) (u : ℝ) : Prop where
   integrable : IntegrableOn (fun x => F x * exp (-x)) (Ioi 0)
   value : (∫ x in Ioi (0:ℝ), F x * exp (-x)) = u

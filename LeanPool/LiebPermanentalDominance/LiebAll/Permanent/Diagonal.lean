@@ -16,6 +16,8 @@ open Matrix Finset MeasureTheory
 open scoped ComplexOrder
 variable {n : ℕ} {V : Mat n} {p x : Fin n → ℝ}
 
+/-- The entries of a frame row after scaling each column by the square root of its coordinate
+weight. -/
 @[expose] noncomputable def tiltedRow (V : Mat n) (x : Fin n → ℝ) (i j : Fin n) :=
   V i j * Real.sqrt (x j)
 

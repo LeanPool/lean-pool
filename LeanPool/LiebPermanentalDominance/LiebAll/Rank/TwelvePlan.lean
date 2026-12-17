@@ -15,6 +15,7 @@ public section
 namespace LiebAll.Rank.Twelve
 open Finset Lieb Lieb.Durfee Lieb.SWD Lieb.Durfee.HD7 Matrix
 
+/-- The sum of the net offer charges on the specified removal. -/
 def charge (T : Finset ℕ) : Plan → Finset (ℕ × ℕ) → ℚ
   | [], _ => 0
   | (b,k,p)::P, S => p * column T b k S + charge T P S

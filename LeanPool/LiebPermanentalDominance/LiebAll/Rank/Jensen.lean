@@ -12,6 +12,7 @@ public section
 namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee
 
+/-- The Newton coefficient of the reflected content polynomial at shift t. -/
 @[expose] def reflCoeff (S : Finset (ℕ × ℕ)) (k : ℕ) (t : ℚ) : ℚ :=
   (∑ i ∈ range (k+1), (-1 : ℚ)^(k-i) * (k.choose i) * reflected S (t+i)) / k.factorial
 
@@ -22,6 +23,7 @@ theorem reflCoeff_eq {S : Finset (ℕ × ℕ)} (hi : Set.InjOn boxContent S) (k 
     ← reflected_iter hi, fwdDiff_iter_eq_sum_shift]
   simp [zsmul_eq_mul]
 
+/-- The reciprocal-root average over complements of marked subsets. -/
 noncomputable def recipRoot (S : Finset (ℕ × ℕ)) (k : ℕ) (t : ℚ) : ℝ :=
   ∑ J ∈ S.powersetCard k, (sliceWeight J S : ℝ) / Real.sqrt (reflected (S \ J) t)
 

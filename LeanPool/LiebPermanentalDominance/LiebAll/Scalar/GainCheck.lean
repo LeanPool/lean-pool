@@ -20,6 +20,7 @@ open Real Lieb.Frame Lieb.Phase
 @[simp] theorem Frac.two : (2:Frac).val = 2 := by simpa using Frac.val_lit 2
 @[simp] theorem Frac.four : (4:Frac).val = 4 := by simpa using Frac.val_lit 4
 
+/-- A rational lower estimate of the reciprocal integral at the specified grid point. -/
 @[expose] def recip (a : ℕ) : Frac := ⟨pivot 0 a 256 (10^13) 350 0,10^13,by decide⟩
 
 theorem recip_le (a : ℕ) (ha : 0 < a) : (recip a).val ≤ integral 0 1 (a/256) := by
@@ -27,6 +28,7 @@ theorem recip_le (a : ℕ) (ha : 0 < a) : (recip a).val ≤ integral 0 1 (a/256)
     (by decide) (by push_cast; ring)
   simpa only [recip, Frac.val_mk, Nat.factorial_zero, Nat.cast_one, mul_one] using h
 
+/-- The scalar gain lower estimate for a box and the selected trial numerator. -/
 @[expose] def gainCheck (lo hi D : Frac) (a : ℕ) : Frac :=
   if a = 0 ∨ lo.num = 0 then
     2*D / (1+hi*hi) / (⟨578,1000,by decide⟩ : Frac).up

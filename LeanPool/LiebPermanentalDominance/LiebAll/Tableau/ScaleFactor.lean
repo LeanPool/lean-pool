@@ -24,9 +24,11 @@ open Real
 
 variable {n l k m H : ℕ}
 
+/-- The scale used to round square roots in support normalization. -/
 @[expose] def rootUnit : ℕ := 10^8
 theorem rootUnit_pos : 0 < rootUnit := by decide
 
+/-- The scaled square root rounded down for computing a safe coefficient denominator. -/
 @[expose] def rootFloor (m : ℕ) := Nat.sqrt (m * rootUnit^2)
 
 theorem rootFloor_pos (hm : 0 < m) : 0 < rootFloor m :=
@@ -54,6 +56,7 @@ theorem prefactor_anti (hm : m ≤ n) (hl : l ≤ m) :
     exact mul_le_mul (ih (Nat.le_of_lt hl)) hs (div_nonneg (by positivity)
       (sub_nonneg.mpr (hlm.le.trans hmn))) (by positivity)
 
+/-- The scaled numerator and denominator in the normalized character bound. -/
 @[expose] def factor (m l k mag : ℕ) : ℕ × ℕ :=
   (mag * m^l * rootUnit^(l-k), Box.scale * m.descFactorial l * rootFloor m ^ (l-k))
 
@@ -72,6 +75,7 @@ theorem ratio_factor (hm : 0 < m) (hl : l ≤ m) (k mag : ℕ) :
   simp only [ratio, factor, Nat.cast_mul, Nat.cast_pow, div_pow]
   field_simp
 
+/-- The inverse square root used to normalize the complex content variable. -/
 @[expose] noncomputable def invRoot (n : ℕ) : ℂ := ↑(√(n : ℝ))⁻¹
 
 theorem invRoot_sq (hn : 0 < n) : (n : ℂ) * invRoot n ^ 2 = 1 := by

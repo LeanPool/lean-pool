@@ -22,20 +22,29 @@ public section
 
 namespace LiebAll.Cycles.Bands
 
+/-- The common fixed-point denominator for the finite-cycle comparison tables. -/
 @[expose] def units : ℕ := 10^132
 
+/-- The coefficient data and covering lines for an interval of matrix orders. -/
 structure Band where
+  /-- The greatest matrix order covered by the band. -/
   top : ℕ
+  /-- Integer mantissas and decimal exponents for the cycle coefficients. -/
   entries : List (ℕ × ℕ)
+  /-- The starting grid position for the line-by-line comparison. -/
   start : ℕ
+  /-- The bounding lines with the lengths of their respective grid intervals. -/
   blocks : List (Line × ℕ)
 
+/-- Decodes the scaled integer coefficients from the mantissa and exponent pairs. -/
 @[expose] def Band.coeffs (d : Band) : List ℕ :=
   d.entries.map (fun p => p.1 * 10^p.2)
 
+/-- Checks coefficient coverage and every bounding-line interval of the band. -/
 @[expose] def Band.check (d : Band) : Bool :=
   decide (d.coeffs.length = d.top / 2) && verify units d.coeffs d.top d.start d.blocks
 
+/-- Bounds for the exponential comparison through order 171. -/
 @[expose] def to171 : Band where
   top := 171
   entries :=
@@ -59,6 +68,7 @@ structure Band where
 
 theorem check171 : to171.check = true := by decide +kernel
 
+/-- Bounds for the exponential comparison through order 203. -/
 @[expose] def to203 : Band where
   top := 203
   entries :=
@@ -84,6 +94,7 @@ theorem check171 : to171.check = true := by decide +kernel
 
 theorem check203 : to203.check = true := by decide +kernel
 
+/-- Bounds for the exponential comparison through order 219. -/
 @[expose] def to219 : Band where
   top := 219
   entries :=

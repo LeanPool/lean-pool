@@ -12,13 +12,16 @@ public section
 namespace LiebAll.Rank
 open Finset Polynomial
 
+/-- The generating polynomial for the endpoint configuration of a strip. -/
 noncomputable def endsPoly (lo hi l h q : ℕ) :=
   (∏ j ∈ range l, lin (q+(lo+j))) * ∏ j ∈ range h, lin (q+(hi-j))
 
+/-- Extends initial low-degree coefficients by multiplying in n more linear factors. -/
 @[expose] def extend (j : Jet) (f : ℕ → ℕ) : ℕ → Jet
   | 0 => j
   | n+1 => (extend j f n).push (f n)
 
+/-- The first three nonconstant coefficients of the endpoint generating polynomial. -/
 @[expose] def endsJet (lo hi l h q : ℕ) :=
   extend (Jet.indices (fun j => q+(lo+j)) l) (fun j => q+(hi-j)) h
 
@@ -116,6 +119,7 @@ private theorem fits_of_ends {lo hi l h a q i w z : ℕ} {A B C : ℚ} {S : Fins
 
 
 
+/-- Checks the cubic allowance for a proper strip at an endpoint configuration. -/
 @[expose] def cubicCorner (q r D u v i l : ℕ) : Bool :=
   let hi := 2*q-2
   let lo := q-r
@@ -125,6 +129,7 @@ private theorem fits_of_ends {lo hi l h a q i w z : ℕ} {A B C : ℚ} {S : Fins
   let c := (up r i * down q i : ℕ) * (endsJet lo hi l h q).price i u v
   if i % 2 = 0 then decide ((b : ℤ) + c ≤ a) else decide (c ≤ (a : ℤ) + b)
 
+/-- Checks the cubic allowance across all endpoint configurations of a proper strip. -/
 @[expose] def cubicCheck (q r D u v : ℕ) : Bool :=
   (List.range q).all fun i => (List.range (i+1)).all fun l => cubicCorner q r D u v i l
 

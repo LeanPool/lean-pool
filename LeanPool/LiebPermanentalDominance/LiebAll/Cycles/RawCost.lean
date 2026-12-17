@@ -18,6 +18,7 @@ open Rank Finset
 
 variable {i : ℕ} {e : Levels} {v : Prices} {f : ℕ → ℚ}
 
+/-- The reflected site height used by the negative part of the cost. -/
 @[expose] def shifted (q i : ℕ) (f : ℕ → ℚ) (j : ℕ) : ℚ :=
   (↑(q+(q-i)+j:ℕ):ℚ) - f j
 

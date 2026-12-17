@@ -54,6 +54,7 @@ theorem scaled_row {P B K a : ℝ} (hp : 0 < P) (ht : 0 < t)
   field_simp
   linarith
 
+/-- One minus the single-deletion permanent ratio. -/
 @[expose] noncomputable def deficit (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)
     (t : ℝ) (i : Fin (n + 1)) := 1 - pathDelRatio A i t
 

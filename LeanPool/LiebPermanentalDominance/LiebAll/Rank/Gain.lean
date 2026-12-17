@@ -13,9 +13,11 @@ public section
 namespace LiebAll.Rank
 open Lieb Lieb.Durfee Finset
 
+/-- The ratio of shifted content factors to reflected content factors over the strip. -/
 @[expose] def ratio (q : ℕ) (Z : Finset (ℕ × ℕ)) : ℚ :=
   ∏ x ∈ Z, (((q : ℚ) + boxContent x) / (q - (boxContent x : ℚ)))
 
+/-- The weighted sum of square roots indexed by marked subsets of size k. -/
 @[expose] noncomputable def rootSum (q k : ℕ) (Z : Finset (ℕ × ℕ)) :=
   ∑ J ∈ Z.powersetCard k, (sliceWeight J Z : ℝ) *
     Real.sqrt (∏ x ∈ J, ((q : ℝ) - boxContent x))

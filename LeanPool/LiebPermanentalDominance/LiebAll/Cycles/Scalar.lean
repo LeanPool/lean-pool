@@ -77,6 +77,7 @@ theorem normalized_step (hJ : 0 < J) (l k : ℕ) :
     (z.2, ceilDiv ((l+1)*225*49*J^2*z.2 + 2500*quadratic J l ^2*z.1)
       (16*(l+2)*49*J^2))
 
+/-- The scaled scalar coefficient bound used in the finite-tail estimate. -/
 @[expose] def scalar (J l : ℕ) : ℕ := (scalarPair J l).1
 
 theorem scalar_step (J l : ℕ) :

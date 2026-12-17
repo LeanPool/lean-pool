@@ -21,6 +21,7 @@ namespace LiebAll.Cycles.Bands
 
 open Lieb
 
+/-- The verified coefficient, support and front comparisons for a selected medium cell. -/
 @[expose] def Mid.Checked (z : Mid) : Prop :=
   mediumCheck z.band z.target = true ∧ z.cell.check z.target = true ∧
     ∀ j < 70, frontCheck z.band z.target j = true

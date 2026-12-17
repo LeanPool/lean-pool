@@ -12,20 +12,24 @@ public section
 namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee
 
+/-- The charge from the third and fifth finite-difference coefficients. -/
 @[expose] def pairCost (q : ℕ) (d e : ℚ) (i : ℕ) (F : ℕ → ℚ) : ℚ :=
   diff q i 3 F / ((i-3).factorial : ℚ) / d +
   diff q i 5 F / ((i-5).factorial : ℚ) / e
 
+/-- Checks the paired charge for all proper-strip endpoint configurations. -/
 @[expose] def pairProper (q : ℕ) (d e : ℚ) : Bool :=
   (List.range q).all fun i => (List.range (i+1)).all fun l =>
     let F := fun a => (endsProd (q-10) (2*q-2) l (i-l) a : ℚ)
     decide (pairCost q d e i F ≤ F (10+q) / up 10 i - (-1)^i * F 0 / down q i)
 
+/-- Checks the paired charge for full strips extending the fixed subset within the interval. -/
 @[expose] def pairFullCheck (q : ℕ) (d e : ℚ) (lo hi : ℕ) (T : Finset ℕ) (c : ℚ) : Bool :=
   (List.range (q-T.card+1)).all fun l =>
     let F := fun a => evals T a * (endsProd lo hi l (q-T.card-l) a : ℚ)
     decide (pairCost q d e q F ≤ (1-c) * (F (10+q) / up 10 q))
 
+/-- The full-strip pair check specialized to width sixteen and the fixed third and fifth charges. -/
 @[expose] def pairFull := pairFullCheck 16 615 125000
 
 theorem pairProper_eq : pairProper 16 615 125000 = true := by decide +kernel

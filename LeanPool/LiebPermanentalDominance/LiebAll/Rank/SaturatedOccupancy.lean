@@ -20,6 +20,7 @@ namespace Lieb.Durfee
 
 variable {N d : ℕ}
 
+/-- The diagonal projector onto assignments with the prescribed multiplicity of the last label. -/
 public noncomputable def lastProj (d N t : ℕ) :
     Matrix (Fin N → Fin (d+1)) (Fin N → Fin (d+1)) ℂ :=
   Matrix.diagonal fun f => if fillContent f (Fin.last d) = t then 1 else 0

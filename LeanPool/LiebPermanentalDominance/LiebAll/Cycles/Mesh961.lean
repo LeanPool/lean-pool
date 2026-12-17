@@ -13,8 +13,10 @@ public section
 
 namespace LiebAll.Cycles.Mesh
 
+/-- The moment and width constants for the infinite comparison tier starting at order 961. -/
 @[expose] def tier961 : Tier := ⟨961, 2500, 6250000, 980000, 1350, 1310000⟩
 
+/-- The verified mesh strips for the tier starting at order 961. -/
 @[expose] def strips961 : List Strip :=
   [⟨5, 22, 10000, 40, 35, 109959, .base⟩,
    ⟨22, 48, 4583, 40, 75, 229911, .base⟩,

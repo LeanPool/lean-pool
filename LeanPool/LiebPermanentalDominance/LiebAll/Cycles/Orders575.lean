@@ -13,6 +13,7 @@ public section
 
 namespace LiebAll.Cycles.Bands
 
+/-- Cycle-coefficient target sequences for the comparison band ending at order 575. -/
 @[expose] def targets575 : Targets where
   short :=
     [(213,4), (441,6), (939,8), (206,9), (462,11), (107,12), (251,14),
@@ -99,6 +100,7 @@ namespace LiebAll.Cycles.Bands
      (277,1073), (133,1075), (632,1078), (302,1080), (144,1082), (682,1085), (324,1087),
      (154,1089), (725,1092)]
 
+/-- Bounds for the exponential comparison through order 575. -/
 @[expose] def to575 : Band where
   top := 575
   entries :=
@@ -116,6 +118,8 @@ namespace LiebAll.Cycles.Bands
   blocks :=
     [(.base, 157), (.base, 247), (.mid, 419), (.mid, 800)]
 
+/-- Tableau support and moment bounds for orders 529 through 575 used in the finite cycle
+comparison. -/
 @[expose] def cell575 : Cell where
   lo := 529
   hi := 575

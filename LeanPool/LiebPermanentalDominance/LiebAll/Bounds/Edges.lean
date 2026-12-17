@@ -18,6 +18,7 @@ open Finset Matching
 variable {a b n : ℕ}
 
 open scoped Classical in
+/-- Identifies the pair of endpoints of each edge with the corresponding fixed or free slot. -/
 def endsEquiv (a b : ℕ) : (Fin a ⊕ Fin b) × Bool ≃ Fixed a b ⊕ Fin b where
   toFun
     | (.inl i,t) => .inl (.inl (i,t))
@@ -31,6 +32,7 @@ def endsEquiv (a b : ℕ) : (Fin a ⊕ Fin b) × Bool ≃ Fixed a b ⊕ Fin b wh
   right_inv := by rintro ((⟨i,t⟩|i)|i) <;> rfl
 
 open scoped Classical in
+/-- The vertex at a specified end of a labeled edge. -/
 def point (v : Fixed a b ⊕ Fin b ↪ Fin n) (j : Fin (a + b)) (t : Bool) :=
   v (endsEquiv a b (finSumFinEquiv.symm j, t))
 
@@ -41,6 +43,7 @@ theorem point_inj (v : Fixed a b ⊕ Fin b ↪ Fin n) {i j : Fin (a + b)} {s t :
   exact ⟨finSumFinEquiv.symm.injective (congrArg Prod.fst he), congrArg Prod.snd he⟩
 
 open scoped Classical in
+/-- The injective list of ordered edges obtained from distinct endpoint labels. -/
 def edgeList (v : Fixed a b ⊕ Fin b ↪ Fin n) : Fin (a+b) ↪ Fin n × Fin n :=
   ⟨fun j => (point v j false,point v j true),
     fun _ _ h => (point_inj v (congrArg Prod.fst h)).1⟩
@@ -76,11 +79,14 @@ theorem edgeList_mem (v : Fixed a b ⊕ Fin b ↪ Fin n) :
       exact h (congrArg (edgeList v) (point_inj v hy).1)
 
 open scoped Classical in
+/-- The product of weights for all short edges and all pairs of path endpoints. -/
 @[expose] noncomputable def edgeProduct (w : Fin n × Fin n → ℝ) (v : Fixed a b ⊕ Fin b ↪ Fin n) :=
   (∏ i, w (v (.inl (.inl (i,false))), v (.inl (.inl (i,true))))) *
     ∏ i, w (v (.inl (.inr i)), v (.inr i))
 
 open scoped Classical in
+/-- The ratio of ordered sampling without replacement to sampling with replacement from half the
+vertices. -/
 @[expose] noncomputable def saving (n r : ℕ) : ℝ :=
   ((n/2).descFactorial r : ℝ) / ((n/2 : ℕ) : ℝ)^r
 

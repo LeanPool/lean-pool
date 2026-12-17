@@ -18,6 +18,7 @@ public section
 namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee
 
+/-- The product of the factors t minus box content over all selected cells. -/
 @[expose] def reflected (S : Finset (ℕ × ℕ)) (t : ℚ) := ∏ x ∈ S, (t - boxContent x)
 
 private theorem reflected_insert {a : ℕ × ℕ} {S : Finset (ℕ × ℕ)} (ha : a ∉ S) (t : ℚ) :

@@ -30,11 +30,13 @@ theorem square_area (p : Nat.Partition n) (hh : (ofPartition p).colLen 0 = r + 1
     simpa using sum_le_sum (s := range r) fun i hi =>
       hrow (i+1) (by simpa using mem_range.mp hi)) _
 
+/-- The width bound to use at the extremal diagram's order and height. -/
 @[expose] def Narrow (n h q : ℕ) : Prop :=
   (n ≤ 528 → q ≤ LiebAll.Rank.widthBound n h) ∧
   (529 ≤ n → n ≤ 960 → q ≤ LiebAll.Rank.upperWidth n h) ∧
   (961 ≤ n → 1000*q ≤ Mesh.widthFactor n * h)
 
+/-- Coverage of all early and late width violations by regions with realized payments. -/
 @[expose] def ValidSchedule : Prop :=
   Realized regions ∧
     (∀ r, 11 ≤ r → r ≤ 29 → early regions r = true) ∧

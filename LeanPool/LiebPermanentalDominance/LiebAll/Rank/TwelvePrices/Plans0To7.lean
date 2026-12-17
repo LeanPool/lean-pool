@@ -14,6 +14,7 @@ public section
 
 namespace LiebAll.Rank.Twelve
 
+/-- Payment plan 0 for the width-twelve strip comparison with its associated finite check. -/
 @[expose] def plan0 : List (List ℕ × Plan) := [
   ([20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9],
     [(1, 1, 9340649999999), (1, 2, 283050000000), (1, 3, 123361363636), (1, 4, 620979020), (1, 5,
@@ -30,6 +31,7 @@ namespace LiebAll.Rank.Twelve
 
 theorem plan0_ok : plan0.all (fun a => verify a.1 a.2) = true := by decide +kernel
 
+/-- Payment plan 1 for the width-twelve strip comparison with its associated finite check. -/
 @[expose] def plan1 : List (List ℕ × Plan) := [
   ([20, 19, 18, 17, 16, 15, 14, 13, 11, 10, 9, 8],
     [(1, 1, 6793200000000), (1, 2, 92331818181), (1, 3, 59749825174), (1, 5, 1272271435)]),
@@ -46,6 +48,7 @@ theorem plan0_ok : plan0.all (fun a => verify a.1 a.2) = true := by decide +kern
 
 theorem plan1_ok : plan1.all (fun a => verify a.1 a.2) = true := by decide +kernel
 
+/-- Payment plan 2 for the width-twelve strip comparison with its associated finite check. -/
 @[expose] def plan2 : List (List ℕ × Plan) := [
   ([21, 20, 18, 17, 16, 14, 13, 12, 11, 10, 9, 8],
     [(0, 2, 2623636363), (0, 3, 1375314121), (0, 5, 8189881), (1, 1, 7005487499999), (1, 5,
@@ -63,6 +66,7 @@ theorem plan1_ok : plan1.all (fun a => verify a.1 a.2) = true := by decide +kern
 
 theorem plan2_ok : plan2.all (fun a => verify a.1 a.2) = true := by decide +kernel
 
+/-- Payment plan 3 for the width-twelve strip comparison with its associated finite check. -/
 @[expose] def plan3 : List (List ℕ × Plan) := [
   ([21, 19, 18, 17, 15, 14, 13, 12, 11, 10, 9, 8],
     [(0, 2, 2746969696), (0, 3, 1366946762), (0, 5, 7906175), (1, 1, 7116685714285), (1, 5,
@@ -80,6 +84,7 @@ theorem plan2_ok : plan2.all (fun a => verify a.1 a.2) = true := by decide +kern
 
 theorem plan3_ok : plan3.all (fun a => verify a.1 a.2) = true := by decide +kernel
 
+/-- Payment plan 4 for the width-twelve strip comparison with its associated finite check. -/
 @[expose] def plan4 : List (List ℕ × Plan) := [
   ([21, 19, 18, 16, 15, 14, 13, 12, 11, 10, 9, 8],
     [(0, 2, 2901136363), (0, 3, 1357901251), (1, 1, 7264949999999), (1, 5, 513484895)]),
@@ -95,6 +100,7 @@ theorem plan3_ok : plan3.all (fun a => verify a.1 a.2) = true := by decide +kern
 
 theorem plan4_ok : plan4.all (fun a => verify a.1 a.2) = true := by decide +kernel
 
+/-- Payment plan 5 for the width-twelve strip comparison with its associated finite check. -/
 @[expose] def plan5 : List (List ℕ × Plan) := [
   ([21, 19, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8],
     [(0, 3, 1381135799), (1, 1, 7472519999999), (1, 2, 143190000000), (1, 5, 556510657)]),
@@ -110,6 +116,7 @@ theorem plan4_ok : plan4.all (fun a => verify a.1 a.2) = true := by decide +kern
 
 theorem plan5_ok : plan5.all (fun a => verify a.1 a.2) = true := by decide +kernel
 
+/-- Payment plan 6 for the width-twelve strip comparison with its associated finite check. -/
 @[expose] def plan6 : List (List ℕ × Plan) := [
   ([19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8],
     [(1, 1, 8302800000000), (1, 2, 205349999999), (1, 3, 98386363636), (1, 4, 146620046), (1, 5,
@@ -127,6 +134,7 @@ theorem plan5_ok : plan5.all (fun a => verify a.1 a.2) = true := by decide +kern
 
 theorem plan6_ok : plan6.all (fun a => verify a.1 a.2) = true := by decide +kernel
 
+/-- Payment plan 7 for the width-twelve strip comparison with its associated finite check. -/
 @[expose] def plan7 : List (List ℕ × Plan) := [
   ([20, 19, 18, 17, 16, 15, 14, 13, 11, 10, 9, 7],
     [(1, 1, 6642239999999), (1, 2, 98576969696), (1, 3, 58588763405), (1, 4, 197687244), (1, 5,

@@ -21,10 +21,12 @@ namespace Lieb.Deletion
 open MeasureTheory Finset
 open scoped ComplexConjugate
 
+/-- The part of the two-coordinate defect that depends only on the radii. -/
 @[expose] noncomputable def radial (z : ℝ) (w : Plane) :=
   leftWeight z ^ 2 * (‖w.1‖^2)^2 + rightWeight z ^ 2 * (‖w.2‖^2)^2 -
     8/5 * (leftWeight z * ‖w.1‖^2 + rightWeight z * ‖w.2‖^2) + 3/5
 
+/-- The two-coordinate defect including its cross term. -/
 @[expose] noncomputable def kernel (z : ℝ) (w : Plane) :=
   radial z w - 2 * leftWeight z * rightWeight z * (w.1^2 * conj (w.2^2)).re
 

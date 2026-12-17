@@ -13,6 +13,7 @@ public section
 
 namespace LiebAll.Cycles.Bands
 
+/-- Cycle-coefficient target sequences for the comparison band ending at order 850. -/
 @[expose] def targets850 : Targets where
   short :=
     [(193,4), (359,6), (680,8), (132,9), (259,11), (518,13), (106,14),
@@ -138,6 +139,7 @@ namespace LiebAll.Cycles.Bands
      (234,1731), (754,1734), (244,1736), (786,1739), (253,1741), (814,1744), (262,1746),
      (839,1749), (269,1751), (862,1754), (276,1756)]
 
+/-- Bounds for the exponential comparison through order 850. -/
 @[expose] def to850 : Band where
   top := 850
   entries :=
@@ -155,6 +157,8 @@ namespace LiebAll.Cycles.Bands
   blocks :=
     [(.base, 176), (.base, 397), (.mid, 799), (.high, 800)]
 
+/-- Tableau support and moment bounds for orders 729 through 850 used in the finite cycle
+comparison. -/
 @[expose] def cell850 : Cell where
   lo := 729
   hi := 850

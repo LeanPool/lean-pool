@@ -14,26 +14,36 @@ public section
 namespace Lieb.Scalar
 open Real Lieb.Frame Lieb.Phase
 
+/-- The rational cap, domain and correction parameters of a scalar certificate. -/
 structure Data where
+  /-- The cap used to normalize the linear cost. -/
   M : Frac
+  /-- The low endpoint parameter in the affine domain relation. -/
   r : Frac
+  /-- The high endpoint parameter in the affine domain relation. -/
   s : Frac
+  /-- The scale of the resolvent term. -/
   t : Frac
+  /-- The coefficient of the quadratic retention correction. -/
   β : Frac
+  /-- The additive allowance in the logarithmic comparison. -/
   δ : Frac
 
 namespace Data
 variable {c : Data} {x q m : ℝ}
 
+/-- The positivity and endpoint conditions required by the scalar certificate. -/
 @[expose] def Valid (c : Data) : Prop :=
   0 < c.M.val ∧ 0 < c.t.val ∧ c.r.val ≤ c.s.val
 
+/-- The scalar comparison with a witness for the thinning parameter. -/
 @[expose] def Pass (c : Data) (x q m : ℝ) : Prop :=
   ∃ p : ℝ, 0 ≤ p ∧ p ≤ 1 ∧
     4*x*q/c.M.val + c.t.val*q * (1-averageResolvent (c.t.val*m)) +
       c.β.val * ratio q ^ 2 * (q*(m-q)) ≤
     log (retention q) + gain p (1 + 4*x + c.t.val*m) + c.δ.val
 
+/-- The rational upper bound on the three cost terms over the box. -/
 @[expose] def budget (c : Data) (lo hi v f : Frac) :=
   let R := 2 / (1+lo*lo)
   4*f/c.M + c.t*hi*(1-logRatio (c.t*v)) + c.β*(R*R)*(hi*(v-lo))
@@ -45,11 +55,13 @@ unthinned estimate using Euler's constant. -/
     56, 48, 44, 40, 36,
       32,28,26,22,20,18,18,16,14,13,12,11,10,9,9,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8] : List ℕ)
 
+/-- Chooses an index into the table of candidate thinning numerators. -/
 @[expose] def trial (lo D : Frac) : ℕ :=
   if lo.num = 0 then 0 else
     let i := (16*D.num*lo.den) / (D.den*lo.num)
     numerators[i-16]?.getD 0
 
+/-- Evaluates the candidate at a list index, using the candidate at index zero on an empty list. -/
 @[expose] def pickAt {α : Type} (f : ℕ → α) : ℕ → List ℕ → α
 | _, [] => f 0
 | 0, x :: _ => f x
@@ -75,6 +87,7 @@ theorem pick_eq (lo D : Frac) (f : ℕ → Frac) :
   · rfl
   · exact pickAt_eq _ _ _
 
+/-- Checks the positive gain and the upward-rounded budget against the selected gain bound. -/
 @[expose] def test (c : Data) (lo hi v f D : Frac) : Bool :=
   let B := c.budget lo hi v f
   decide (0 < D.num) && B.valid && B.up.le (pick lo D (gainCheck lo hi D) * c.δ.down)

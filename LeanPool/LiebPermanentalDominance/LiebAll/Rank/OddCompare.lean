@@ -17,9 +17,11 @@ open Lieb Lieb.SWD Lieb.Durfee.HD7
 open scoped ComplexOrder
 namespace Lieb.Durfee
 
+/-- The normalized slice weight times the reflected factors contributed by its mark. -/
 @[expose] public def tipWeight (q : ℕ) (J Z : Finset (ℕ × ℕ)) : ℚ :=
   sliceWeight J Z * ∏ y ∈ J, ((q : ℚ) - (boxContent y : ℚ))
 
+/-- The weight transferred between a marked slice and a transverse full strip. -/
 @[expose] public def stripGain (q : ℕ) (X Y Z : Finset (ℕ × ℕ)) : ℚ :=
   sliceWeight X Y / (Y.card : ℚ) * tipWeight q X Z *
     (∏ y ∈ Y, ((q : ℚ) + (boxContent y : ℚ))) /

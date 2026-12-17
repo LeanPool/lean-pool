@@ -21,17 +21,21 @@ public section
 namespace Lieb.Tableau
 namespace Machine.Wide
 
+/-- The pair of translated interval entries indexed by a recurrence state. -/
 abbrev T := ℕ → List ℕ → ℕ → Wide × Wide
 variable (u : Input) (v : T)
 
+/-- The interval sum of terms that join a chosen cycle to the residual block. -/
 @[expose] def wideJoins (r : ℕ) (q : List ℕ) (d : ℕ) : Wide :=
   sum q.length fun j =>
     let m := q[j]?.getD 0
     times m (v (r + m - 1) (q.eraseIdx j) d).1
 
+/-- The interval sum of terms that split the residual block. -/
 @[expose] def wideCuts (r : ℕ) (q : List ℕ) (d : ℕ) : Wide :=
   sum r fun j => (v j ((r-j+1) :: q) d).1
 
+/-- The translated fixed-point term at a given cycle type and moment degree. -/
 @[expose] def fixedAt (q : List ℕ) (d : ℕ) : Wide :=
   match q with
   | [] => embed (u.moments d)
@@ -41,6 +45,7 @@ variable (u : Input) (v : T)
     else add (embed ((u.moments d).product (decode init))) (divide (neg
       (wideJoins v 0 q d)) u.lo u.hi)
 
+/-- The leading cut-and-join term using translated intervals. -/
 @[expose] def lead (r : ℕ) (q : List ℕ) (d : ℕ) : Wide :=
   match r with
   | 0 => fixedAt u v q d
@@ -50,6 +55,7 @@ variable (u : Input) (v : T)
     add (sub (v (m+1) q (d+1)).2 (wideCuts v m q d))
       (divide (sub weight (wideJoins v (m+2) q d)) u.lo u.hi)
 
+/-- Computes one pair of interval entries in the translated recurrence. -/
 @[expose] def next (r : ℕ) (q : List ℕ) (d : ℕ) : Wide × Wide :=
   let a := lead u v r q d
   let b := match r, d with
@@ -57,16 +63,20 @@ variable (u : Input) (v : T)
     | _, _ => a
   (b, a)
 
+/-- Evaluates table indices and sorts the cycle lengths for the translated recurrence. -/
 @[expose] def canonicalWide (v : T) : T := fun r q d =>
   withNat r fun i => withNat d fun j => withList (q.insertionSort (· ≤ ·)) fun a => v i a j
 
+/-- Retains the established entries and evaluates the next support layer. -/
 @[expose] def grow (u : Input) (t : ℕ) (v : T) : T := fun r q d =>
   if r + q.sum < t then v r q d else next u v r q d
 
+/-- Iterates the translated recurrence from the exact zero table. -/
 @[expose] def loop (u : Input) : ℕ → T
   | 0 => fun _ _ _ => (zero, zero)
   | t+1 => canonicalWide (grow u t (loop u t))
 
+/-- Decodes each pair of translated intervals into the signed interval table. -/
 @[expose] def read (v : T) : Table := fun r q d => (decode (v r q d).1, decode (v r q d).2)
 
 theorem read_joins (r : ℕ) (q : List ℕ) (d : ℕ) :

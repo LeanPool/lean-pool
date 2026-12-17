@@ -13,6 +13,7 @@ public section
 namespace LiebAll.Rank
 open Finset
 
+/-- The recursive search for a direct inequality or a separately certified leaf. -/
 @[expose] def treeCheck (a hi C : ℕ) (leaf : Finset ℕ → Bool) :
     ℕ → ℕ → ℕ → ℕ → Finset ℕ → Bool
   | 0, _, A, B, T => decide (B+C ≤ A) || leaf T
@@ -75,6 +76,7 @@ theorem tree_sound {a hi C n lo A B : ℕ} {leaf : Finset ℕ → Bool} {S T : F
     right
     rwa [insert_union, ← union_insert, insert_erase hx] at h
 
+/-- Initializes the strip search for the remaining almost-full odd-width cases. -/
 @[expose] def oddTree (q : ℕ) (leaf : Finset ℕ → Bool) :=
   let i := q-1
   treeCheck (10+q) (2*q-2) (up 10 i * down q i * (i*(q+(2*q-2))))

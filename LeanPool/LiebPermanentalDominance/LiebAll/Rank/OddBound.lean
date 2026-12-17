@@ -12,6 +12,7 @@ public section
 namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee
 
+/-- The unpaid part of the first Newton charge relative to six times the mixed gap. -/
 @[expose] def deficit (q : ℕ) (Y : Finset (ℕ × ℕ)) : ℚ :=
   newtonCoeff q 1 Y - 6 * mixedGap q 10 Y
 

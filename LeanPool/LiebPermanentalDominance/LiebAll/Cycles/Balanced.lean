@@ -23,6 +23,7 @@ open Real Finset Lieb
 
 variable {h q r w : ℕ}
 
+/-- The product of consecutive factorials used for rectangular Young diagram bounds. -/
 @[expose] def rect (q : ℕ) : ℕ → ℕ
   | 0 => 1
   | h+1 => rect q h * (q+h).factorial
@@ -45,10 +46,12 @@ theorem log_rect (q h : ℕ) :
   rw [rect_range, Fin.sum_univ_eq_sum_range (fun i => fac (q+(h-1-i))) h,
     sum_range_reflect (fun i => fac (q+i)) h]
 
+/-- The log of the Vandermonde product of the shifted row lengths. -/
 @[expose] noncomputable def logGaps (μ : YoungDiagram) (h : ℕ) : ℝ :=
   ∑ i : Fin h, ∑ j ∈ Ioi i,
     log ((↑(shiftedRowLen μ h i - shiftedRowLen μ h j : ℕ) : ℝ))
 
+/-- The product of hook lengths appearing in the Young tableau dimension formula. -/
 @[expose] noncomputable def hooks (μ : YoungDiagram) : ℝ :=
   ∏ c ∈ μ.cells, (hookLength μ c : ℝ)
 

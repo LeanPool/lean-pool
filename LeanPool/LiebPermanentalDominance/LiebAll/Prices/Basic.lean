@@ -13,7 +13,9 @@ public section
 namespace LiebAll.PricesData
 open Cycles.Width
 
+/-- A payment schedule entry paired with a proof that the kernel check succeeds. -/
 structure Checked where
+  /-- The width and shape data with the corresponding scaled payment allocations. -/
   data : Prices
   valid : priceCheck data = true
 

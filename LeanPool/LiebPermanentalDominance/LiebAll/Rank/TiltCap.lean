@@ -13,27 +13,34 @@ public section
 namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee
 
+/-- The common pointwise factor after extracting the exponential tilt. -/
 @[expose] def tiltBase (s k : ℕ) (t : ℚ) (x : ℕ) : ℚ :=
   (x : ℚ)^(s+1) / (((24:ℚ) + x)^s * (x+1) * t^(k*(27-x)))
 
+/-- The pointwise tilted factor for a selected marked entry. -/
 @[expose] def tiltAt (s k : ℕ) (t : ℚ) (x : ℕ) : ℚ :=
   tiltBase s k t x * t^(14*(27-x))
 
+/-- The complementary factor for an unmarked entry. -/
 @[expose] def tiltRest (s k : ℕ) (t : ℚ) (x : ℕ) : ℚ :=
   tiltBase s k t x * ((27-x : ℕ) : ℚ)
 
+/-- The joint product cap for the tilted weights of fixed and variable entries. -/
 @[expose] def tiltCap (s k : ℕ) (t μ ν : ℚ) (T I : Finset ℕ) : ℚ :=
   let W := fun x => max (tiltAt s k t x / μ) (tiltRest s k t x / ν)
   ((up 10 14 : ℚ)^s / (down 14 14 : ℚ)^(s+1)) * t^(phase k) *
     ((μ^k * ν^(14-k)) * ((∏ x ∈ T, W x) * ∏ x ∈ I, max 1 (W x)))
 
+/-- The reflected mark product together with the tilt and its correction exponent. -/
 @[expose] def tiltValue (k : ℕ) (t : ℚ) (S J : Finset ℕ) : ℚ :=
   (∏ x ∈ J, ((27-x : ℕ) : ℚ)) * t^(k * tipSum S) / t^(14 * tipSum J + phase k)
 
+/-- The normalized ratio of the low and high products raised to consecutive exponents. -/
 @[expose] def slope (s : ℕ) (S : Finset ℕ) : ℚ :=
   ((∏ x ∈ S, (x : ℚ)) / down 14 14)^(s+1) /
     ((∏ x ∈ S, (24+(x : ℚ))) / up 10 14)^s
 
+/-- The product of the forward-to-reflected factor ratios. -/
 @[expose] def rate (S : Finset ℕ) : ℚ :=
   ∏ x ∈ S, (((x : ℚ)+1) / ((27-x : ℕ) : ℚ))
 

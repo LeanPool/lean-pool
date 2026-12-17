@@ -38,6 +38,7 @@ variable {α : Type*} [DecidableEq α]
 @[expose] noncomputable def weight (T : Finset (Finset α)) (w : α → ℝ) : ℝ :=
   ∑ t ∈ T, ∏ i ∈ t, w i
 
+/-- The residual edges that can accompany vertex x in the original edge family. -/
 @[expose] def link (T : Finset (Finset α)) (x : α) : Finset (Finset α) :=
   (T.filter (x ∈ ·)).image (fun t => t.erase x)
 
@@ -339,9 +340,11 @@ variable {n : ℕ}
 /-- Keep the orientation when testing that no two edges share an endpoint. -/
 @[expose] def ends (e : Fin n × Fin n) : Finset (Fin n) := {e.1, e.2}
 
+/-- The set of ordered pairs of distinct vertices for the matching comparison. -/
 @[expose] def edges (n : ℕ) : Finset (Fin n × Fin n) :=
   univ.filter fun e => e.1 ≠ e.2
 
+/-- The size-b edge families with pairwise disjoint endpoints. -/
 @[expose] noncomputable def matchings (n b : ℕ) : Finset (Finset (Fin n × Fin n)) := by
   classical
   exact ((edges n).powersetCard b).filter fun t : Finset (Fin n × Fin n) =>

@@ -17,10 +17,12 @@ public section
 namespace LiebAll.Rank
 open Finset
 
+/-- The product of the values at the first n offsets. -/
 @[expose] def block (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => 1
   | n+1 => block f n * f n
 
+/-- The sum of the values at the first n offsets. -/
 @[expose] def total (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0
   | n+1 => total f n + f n
@@ -30,9 +32,11 @@ theorem block_prod (f : ℕ → ℕ) (n : ℕ) : (block f n : ℚ) = ∏ j ∈ r
   | zero => simp [block]
   | succ n ih => rw [block, Nat.cast_mul, ih, prod_range_succ]
 
+/-- The shifted product for a subset made of a lower prefix and upper suffix of an interval. -/
 @[expose] def endsProd (lo hi l h a : ℕ) : ℕ :=
   block (fun j => a + (lo + j)) l * block (fun j => a + (hi - j)) h
 
+/-- The shifted sum for the lower-prefix and upper-suffix configuration of a strip. -/
 @[expose] def endsSum (lo hi l h q : ℕ) : ℕ :=
   total (fun j => q + (lo + j)) l + total (fun j => q + (hi - j)) h
 
@@ -117,7 +121,9 @@ private theorem fits_of_ends {lo hi l h a q : ℕ} {A B C : ℚ} {S : Finset ℕ
     linear_combination (H - (x : ℚ)) * h₁ + ((x : ℚ) - L) * h₂
 
 
+/-- The rising factorial with first term r and i factors. -/
 @[expose] def up (r i : ℕ) := block (fun j => r + j) i
+/-- The natural-number falling factorial with first term q and i factors. -/
 @[expose] def down (q i : ℕ) := block (fun j => q - j) i
 
 theorem up_eq (r i : ℕ) : (up r i : ℚ) = ∏ j ∈ range i, ((r : ℚ) + j) := by
@@ -136,6 +142,7 @@ theorem down_pos {q i : ℕ} (hi : i ≤ q) : 0 < (down q i : ℚ) := by
   refine prod_pos fun j hj => sub_pos.mpr ?_
   exact_mod_cast (mem_range.mp hj).trans_le hi
 
+/-- Checks the rank inequality for a strip supported at the two ends of the interval. -/
 @[expose] def cornerCheck (q r D i l : ℕ) : Bool :=
   let hi := 2*q-2
   let lo := q-r
@@ -145,6 +152,7 @@ theorem down_pos {q i : ℕ} (hi : i ≤ q) : 0 < (down q i : ℚ) := by
   let c := up r i * down q i * endsSum lo hi l h q
   if i % 2 = 0 then decide (b + c ≤ a) else decide (c ≤ a + b)
 
+/-- Checks the rank inequality for all endpoint configurations of a proper strip. -/
 @[expose] def properCheck (q r D : ℕ) : Bool :=
   (List.range q).all fun i => (List.range (i+1)).all fun l => cornerCheck q r D i l
 

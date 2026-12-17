@@ -46,6 +46,7 @@ theorem coeff_sound (hv : Sound p (invRoot n) 20 20 v)
       simp only [matchCap, div_pow, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
       exact le_of_eq (by ring)
 
+/-- The coefficient allowance obtained by summing support sizes through 20. -/
 @[expose] def short (m b : ℕ) (v : Table) (k : ℕ) : ℕ :=
   ((List.range 21).map (coeff m b v k)).sum
 
@@ -72,6 +73,7 @@ theorem short_sound (hv : Sound p (invRoot n) 20 20 v)
 @[expose] def shortTest (z : Cell) (t : Targets) (v : Table) (k : ℕ) : Bool :=
   decide (short z.lo z.hi v k ≤ t.head k)
 
+/-- Checks the support-energy and short-coefficient allowances for a tableau table. -/
 @[expose] def check (z : Cell) (t : Targets) (v : Table) : Bool :=
   (List.range 21).all (energyTest z v) &&
     (List.range 10).all (fun j => shortTest z t v (j+1))

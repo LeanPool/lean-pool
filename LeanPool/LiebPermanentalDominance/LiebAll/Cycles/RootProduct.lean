@@ -36,8 +36,11 @@ theorem exists_mesh (l : ℕ) (hr : 0 < r) (F : ℕ → ℝ) :
   rw [dite_eq_left hi]
   exact inf'_le _ (mem_filter.mpr ⟨mem_range.mpr hj,hij⟩)
 
+/-- The linear contribution to the coefficient bound at order N. -/
 @[expose] noncomputable def linearRate (N : ℝ) := 225/(16*N)
 
+/-- The pairing contribution to the coefficient bound, capped before normalization by the order and
+slope. -/
 @[expose] noncomputable def pairRate (β N q : ℝ) (r j : ℕ) :=
   min (q*(j+1)/r + 2/N) (3/20) / (4*β^2*N)
 

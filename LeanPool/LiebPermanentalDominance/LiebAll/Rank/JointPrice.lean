@@ -21,6 +21,7 @@ variable {s n i k : ℕ} {γ : Nat.Partition s}
     {a : (Fin s → Fin (n + 2)) → ℂ} {w : (Fin (n + 2) → Fin (n + 2)) → ℂ}
     {J S : Finset (ℕ × ℕ)}
 
+/-- The tip weight of a mark inside the full strip at the diagram's width. -/
 public def stripPrice (α : YoungDiagram) (J : Finset (ℕ × ℕ)) : ℚ :=
   tipWeight (α.rowLen 0) J (fullStrip α)
 

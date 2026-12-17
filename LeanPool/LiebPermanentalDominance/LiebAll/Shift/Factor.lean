@@ -16,10 +16,15 @@ namespace Lieb.Shift
 open Real Finset Matrix
 open scoped ComplexConjugate
 
+/-- An affine lower factor and a controlled radial defect for a specified shift. -/
 structure Witness (u : ℝ) where
+  /-- The interpolation parameter of the witness inequality. -/
   t : ℝ
+  /-- The positive constant of the affine radial factor. -/
   a : ℝ
+  /-- The nonnegative slope of the affine radial factor. -/
   b : ℝ
+  /-- The radial defect admitted by the squared-factor inequality. -/
   d : ℝ → ℝ
   ht : 0 ≤ t
   hu : t ≤ 1
@@ -32,7 +37,9 @@ structure Witness (u : ℝ) where
 
 variable {u : ℝ}
 
+/-- The affine radial factor evaluated at squared radius r. -/
 @[expose] noncomputable def Witness.G (p : Witness u) (r : ℝ) := p.a + p.b*r
+/-- The share of the slope in the affine factor at unit squared radius. -/
 @[expose] noncomputable def Witness.prob (p : Witness u) := p.b / p.G 1
 
 theorem Witness.pos (p : Witness u) {r : ℝ} (hr : 0 ≤ r) : 0 < p.G r :=

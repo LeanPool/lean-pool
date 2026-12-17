@@ -28,11 +28,13 @@ namespace Lieb.Phase
 open Matrix Finset
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {b : ℕ}
 
+/-- The squared Euclidean norm used in the matrix operator bound. -/
 @[expose] noncomputable def energy (x : ι → ℂ) : ℝ := ∑ i, ‖x i‖^2
 
 omit [DecidableEq ι] in
 theorem energy_nonneg (x : ι → ℂ) : 0 ≤ energy x := sum_nonneg fun _ _ => sq_nonneg _
 
+/-- The squared-norm formulation of an operator norm bound by M. -/
 @[expose] def Bounded (C : Matrix ι ι ℂ) (M : ℝ) : Prop :=
   ∀ x, energy (C *ᵥ x) ≤ M^2 * energy x
 
@@ -67,6 +69,7 @@ theorem Bounded.bilinear {C : Matrix ι ι ℂ} {M : ℝ} (hC : Bounded C M) (hm
   rw [he, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hm, mul_left_comm,
     Real.mul_self_sqrt (energy_nonneg _)]
 
+/-- The matrix whose entries sum path products with the inserted diagonal phase weights. -/
 @[expose] noncomputable def path (C : Matrix ι ι ℂ) (z : ι → ℂ) (k : ℕ) : Matrix ι ι ℂ :=
   C * (Matrix.diagonal (fun i => 2 * z i) * C)^k
 
@@ -83,6 +86,7 @@ theorem Bounded.path {C : Matrix ι ι ℂ} {M : ℝ} (hC : Bounded C (M / 2))
     rw [show M^(k+1)/2 * (2 * (M/2)) = M^(k+1+1)/2 by ring] at h
     simpa only [Phase.path, pow_succ _ (k+1), pow_succ _ k, mul_assoc] using h
 
+/-- The coordinatewise tensor product of a family of matrices. -/
 @[expose] noncomputable def tensor (C : Fin b → Matrix ι ι ℂ) :
     Matrix (Fin b → ι) (Fin b → ι) ℂ := Matrix.of fun x y => ∏ i, C i (x i) (y i)
 

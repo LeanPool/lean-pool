@@ -20,17 +20,21 @@ public section
 
 namespace LiebAll.Cycles
 
+/-- The coefficient row formed by combining the two preceding rows of the weight recurrence. -/
 @[expose] def zipWeights (n k : ℕ) (p q : List ℕ) : List ℕ :=
   match p with
   | [] => []
   | h :: t => (n * (8 * q.headD 0 + k*k*h)) :: zipWeights n (k+1) t q.tail
 
+/-- Two successive rows maintained by the iterative cycle-weight recurrence. -/
 @[expose] def fastRows : ℕ → List ℕ × List ℕ
   | 0 => ([1],[0])
   | n+1 =>
     let p := fastRows n
     (p.2, 0 :: zipWeights (n+1) 1 p.1 p.2.tail)
 
+/-- The cycle coefficient obtained from the iterative recurrence, with zero outside the computed
+row. -/
 @[expose] def fastWeight (n k : ℕ) := (fastRows n).1[k]?.getD 0
 
 private theorem zipWeights_length (n k : ℕ) (p q : List ℕ) :

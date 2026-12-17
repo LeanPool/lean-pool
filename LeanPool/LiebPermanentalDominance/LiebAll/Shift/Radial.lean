@@ -18,9 +18,11 @@ open MeasureTheory Real Set Filter Topology
 
 variable {a b : ℝ} {f : ℝ → ℝ}
 
+/-- Measurability and uniform boundedness on the nonnegative real axis. -/
 @[expose] def Controlled (f : ℝ → ℝ) : Prop :=
   Measurable f ∧ ∃ C : ℝ, ∀ x : ℝ, 0 ≤ x → ‖f x‖ ≤ C
 
+/-- The tail integral of a function against the polynomially weighted exponential density. -/
 @[expose] noncomputable def moment (f : ℝ → ℝ) (k : ℕ) (a : ℝ) :=
   ∫ x in Ioi a, x^k * exp (-x) * f x
 

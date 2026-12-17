@@ -25,8 +25,10 @@ open Equiv LiebAll.Cycles
 
 variable {n H t l : ℕ} {p : Nat.Partition n} {z : ℂ} {v : Table} {u : Input}
 
+/-- Evaluates a function at a natural index through a kernel-friendly case split. -/
 @[expose] def withNat {α : Type} (i : ℕ) (f : ℕ → α) : α := Nat.casesOn (i+1) (f 0) f
 
+/-- Evaluates a function at a list after forcing its natural-number entries. -/
 @[expose] def withList {α : Type} : List ℕ → (List ℕ → α) → α
   | [], f => f []
   | x :: xs, f => withNat x fun m => withList xs fun ys => f (m :: ys)
@@ -36,6 +38,7 @@ theorem withList_eq {α : Type} (xs : List ℕ) (f : List ℕ → α) : withList
   | nil => rfl
   | cons x xs ih => exact ih (fun ys => f (x :: ys))
 
+/-- Indexes the coefficient table by sorted cycle lengths and evaluated natural indices. -/
 @[expose] def canonical (v : Table) : Table := fun r q d =>
   withNat r fun i => withNat d fun j => withList (q.insertionSort (· ≤ ·)) fun a => v i a j
 
@@ -44,9 +47,11 @@ theorem canonical_eq (v : Table) : canonical v = sorted v := by
   change withList _ (fun a => v r a d) = v r (q.mergeSort (fun a b => decide (a ≤ b))) d
   rw [withList_eq, List.mergeSort_eq_insertionSort]
 
+/-- Keeps entries below support t and computes the new layer using the recurrence. -/
 @[expose] def extend (u : Input) (t : ℕ) (v : Table) : Table := fun r q d =>
   if r + q.sum < t then v r q d else step u v r q d
 
+/-- Iterates the interval recurrence to build the coefficient table through a support cutoff. -/
 @[expose] def run (u : Input) : ℕ → Table
   | 0 => fun _ _ _ => (Box.zero, Box.zero)
   | t+1 => canonical (extend u t (run u t))

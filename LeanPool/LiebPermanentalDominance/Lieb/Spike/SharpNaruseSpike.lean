@@ -1029,40 +1029,52 @@ def tGrid (k : ℕ) : ℚ :=
 /-- The widths of the content grid, in units of `1/400`. -/
 def tW (k : ℕ) : ℕ := if k ≤ 1 then 1 else if k = 2 then 2 else if k = 3 then 4 else 8
 
+/-- The midpoint used to evaluate the content factor on a grid cell. -/
 def tMid (k : ℕ) : ℚ := (tGrid k + tGrid (k + 1)) / 2
 
+/-- The squared normalized content factor evaluated at a grid midpoint. -/
 def tQ (c : ℚ) (k : ℕ) : ℚ := (psiQ (tMid k) / (c * Tq)) ^ 2
 
+/-- The absolute logarithmic derivative of the content factor at a grid midpoint. -/
 def tK (k : ℕ) : ℚ := qabs (dpsiQ (tMid k)) / psiQ (tMid k)
 
 /-- The grid for the row sum: steps of `1/100`. -/
 def vGrid (l : ℕ) : ℚ := (l : ℚ) / 100
 
+/-- The reciprocal product of the row factors at the endpoints of a row cell. -/
 def vQ (c : ℚ) (l : ℕ) : ℚ :=
   if l = 24 then (zQ c (vGrid l) * zQ c (vGrid l))⁻¹ else (zQ c (vGrid l) * zQ c (vGrid (l + 1)))⁻¹
 
+/-- The logarithmic variation bound on a row cell, with zero variation at the plateau index. -/
 def vK (c : ℚ) (l : ℕ) : ℚ :=
   if l = 24 then 0 else lamQ (zQ c (vGrid l) / zQ c (vGrid (l + 1))) * 100
 
+/-- The rational prefix product of the factors with their prescribed natural multiplicities. -/
 def prodQ (Q : ℕ → ℚ) (W : ℕ → ℕ) : ℕ → ℚ
   | 0 => 1
   | k + 1 => prodQ Q W k * Q k ^ W k
 
+/-- The rational sum of the first n terms, including the empty prefix. -/
 def sumQ (f : ℕ → ℚ) : ℕ → ℚ
   | 0 => 0
   | k + 1 => sumQ f k + f k
 
+/-- The logarithmic error allowance for the weighted grid product. -/
 def errQ (Q Kb : ℕ → ℚ) (W : ℕ → ℕ) (K : ℕ) : ℚ :=
   lamQ (Q K) / 2 + sumQ (fun k => lamQ (Q (k + 1) / Q k) / 2) K +
     sumQ (fun k => Kb k * ((W k : ℚ) / 400 + 1 / 10 ^ 5) / 2) (K + 1)
 
+/-- The squared maximum of the normalized content factor on an interval, truncated below at one. -/
 def qPlus (c xlo xhi : ℚ) : ℚ :=
   if 1 ≤ psiMaxQ xlo xhi / (c * Tq) then (psiMaxQ xlo xhi / (c * Tq)) ^ 2 else 1
 
+/-- The error bound combining the content-grid, row-grid and endpoint allowances. -/
 def certE (c : ℚ) (K : ℕ) (xhi : ℚ) : ℚ :=
   errQ (tQ c) tK tW K + errQ (vQ c) (vK c) (fun _ => 4) 99 +
     logUB (qPlus c (tGrid (K + 1)) xhi) / 2 + logUB (((1 - c) ^ 2)⁻¹) / 2
 
+/-- The rational product of the weighted content factors, row factors and remaining endpoint
+contribution. -/
 def certP (c : ℚ) (K : ℕ) (xhi : ℚ) (ep : ℕ) : ℚ :=
   prodQ (tQ c) tW (K + 1) * prodQ (vQ c) (fun _ => 4) 100 * qPlus c (tGrid (K + 1)) xhi ^ ep
 

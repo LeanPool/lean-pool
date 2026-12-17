@@ -22,12 +22,15 @@ open scoped ComplexConjugate
 
 variable {n : ℕ} {c : ℝ}
 
+/-- The linear complex score formed from the normalized coordinates. -/
 @[expose] noncomputable def score (c : ℝ) (η u : Fin n → ℂ) :=
   ∑ j, η j / ((‖η j‖^2+c : ℝ) : ℂ) * star (u j)
 
+/-- The diagonal correction term in the score-square expansion. -/
 @[expose] noncomputable def correction (c : ℝ) (η u : Fin n → ℂ) :=
   c * ∑ j, ‖u j‖^2 * (weight c η / (‖η j‖^2+c)^2)
 
+/-- The mixed cofactor term between one distinguished coordinate and the remaining coordinates. -/
 @[expose] noncomputable def mixed (c : ℝ) (η : Fin (n + 1) → ℂ) (i : Fin (n + 1))
     (u : Fin n → ℂ) := ∑ j, star (u j) * cofactor c η (i.succAbove j) i
 

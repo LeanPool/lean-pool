@@ -13,6 +13,7 @@ public section
 
 namespace Lieb.Tableau.Machine
 
+/-- Chooses the small or medium tableau input by order and height. -/
 @[expose] def select (n h : ℕ) : ℕ :=
   if n ≤ 144 then
     0
@@ -164,6 +165,7 @@ namespace Lieb.Tableau.Machine
     if 2500*h*h ≤ 2401*n then 99 else
     100
 
+/-- Looks up the rational bounds for the selected finite tableau input. -/
 @[expose] def data (i : ℕ) : Data :=
   if i ≤ 49 then
     if i ≤ 24 then

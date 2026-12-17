@@ -17,9 +17,11 @@ open Finset Matrix
 variable {α β ι : Type*}
 
 open scoped Classical in
+/-- The vertices unused by a fixed embedding. -/
 abbrev Rest (f : α ↪ ι) := {i // i ∉ Set.range f}
 
 open scoped Classical in
+/-- Combines a fixed embedding and an embedding into its complement without label collisions. -/
 @[expose] def combine (f : α ↪ ι) (g : β ↪ Rest f) : α ⊕ β ↪ ι where
   toFun := Sum.elim f (fun j => g j)
   inj' := by
@@ -30,10 +32,12 @@ open scoped Classical in
     · exact congrArg Sum.inr (g.injective (Subtype.ext h))
 
 open scoped Classical in
+/-- The restriction of a disjoint-sum embedding to the fixed vertices. -/
 @[expose] def fixedPart (u : α ⊕ β ↪ ι) : α ↪ ι :=
   ⟨fun x => u (.inl x), fun _ _ h => Sum.inl.inj (u.injective h)⟩
 
 open scoped Classical in
+/-- The restriction to the free vertices with values in the complement of the fixed labels. -/
 @[expose] def freePart (u : α ⊕ β ↪ ι) : β ↪ Rest (fixedPart u) where
   toFun y := ⟨u (.inr y), by
     rintro ⟨x,h⟩
@@ -42,6 +46,8 @@ open scoped Classical in
   inj' _ _ h := Sum.inr.inj (u.injective (congrArg Subtype.val h))
 
 open scoped Classical in
+/-- The equivalence between embeddings of a disjoint sum and fixed embeddings with complementary
+free parts. -/
 @[expose] def parts : (α ⊕ β ↪ ι) ≃ Σ f : α ↪ ι, β ↪ Rest f where
   toFun u := ⟨fixedPart u, freePart u⟩
   invFun p := combine p.1 p.2
@@ -49,6 +55,8 @@ open scoped Classical in
   right_inv _ := rfl
 
 open scoped Classical in
+/-- The equivalence decomposing the vertex set into the image of the fixed embedding and its
+complement. -/
 noncomputable def partition (f : α ↪ ι) : α ⊕ Rest f ≃ ι :=
   (Equiv.sumCongr (Equiv.ofInjective f f.injective) (Equiv.refl _)).trans
     (Equiv.sumCompl (fun i => i ∈ Set.range f))

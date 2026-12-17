@@ -28,6 +28,7 @@ structure Bounds (p : Nat.Partition n) (d : Data) (z : Cell) : Prop where
   hooks : (n.factorial : ℝ) / (sytCount (ofPartition p) : ℝ)^2 ≤
     exp (z.Z / (Cell.scale : ℝ) * n)
 
+/-- The shape bounds required by the short-support certificate at the chosen height. -/
 abbrev Valid (p : Nat.Partition n) (h : ℕ) := Bounds p (datum n h) (cell n h)
 
 private theorem content_bound (μ : YoungDiagram) (hh : μ.colLen 0 ≤ μ.rowLen 0)

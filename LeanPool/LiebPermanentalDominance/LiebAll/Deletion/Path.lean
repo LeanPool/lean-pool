@@ -18,8 +18,11 @@ open MeasureTheory Matrix
 
 variable {ι : Type} [Fintype ι] {n : ℕ} {t : ℝ}
 
+/-- The interpolation factor between one and the squared complex norm. -/
 @[expose] noncomputable def factor (t : ℝ) (x : ℂ) := 1 - t + t * ‖x‖^2
 
+/-- The assertion that the integrand is integrable under the standard product Gaussian and has the
+specified expectation. -/
 @[expose] def Expect (f : (ι → ℂ) → ℝ) (x : ℝ) :=
   Integrable f (stdComplexGaussian ι) ∧ (∫ z, f z ∂stdComplexGaussian ι) = x
 

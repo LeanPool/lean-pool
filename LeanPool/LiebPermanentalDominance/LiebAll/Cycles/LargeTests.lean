@@ -19,8 +19,10 @@ namespace LiebAll.Cycles.Shape
 
 open Lieb Tableau Machine Bands
 
+/-- Selects the tableau input for the large finite band containing order n. -/
 @[expose] def largeDatum (n : ℕ) : Data := dataLarge (selectLarge n)
 
+/-- Checks the relaxed hook estimate at a fixed order and height in the large finite range. -/
 @[expose] def largeTest (n h : ℕ) : Bool :=
   let w := Rank.upperWidth n h
   let z := (largeFor n).cell
@@ -29,6 +31,7 @@ open Lieb Tableau Machine Bands
     datumCheck n h w d && cellCheck d z && looseCheck n h w
   else true
 
+/-- Checks the relaxed hook estimate over a contiguous order interval and heights 12 through 30. -/
 @[expose] def largeChunk (lo count : ℕ) : Bool :=
   (List.range count).all fun i => (List.range 19).all fun j => largeTest (lo+i) (12+j)
 

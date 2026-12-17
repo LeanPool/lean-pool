@@ -13,11 +13,13 @@ namespace LiebAll.Rank.Twelve
 open Finset Lieb Lieb.Durfee
 
 
+/-- The weighted finite-difference charge in the proper width-twelve comparison. -/
 @[expose] def cost (i : ℕ) (F : ℕ → ℚ) : ℚ :=
   3025 * (diff 12 i 1 F / ((i-1).factorial : ℚ)) +
     25 * (diff 12 i 2 F / ((i-2).factorial : ℚ)) +
     22 * (diff 12 i 3 F / ((i-3).factorial : ℚ))
 
+/-- Checks the width-twelve cost bound for all proper endpoint strips. -/
 @[expose] def checkProper : Bool :=
   (List.range 12).all fun i => (List.range (i+1)).all fun l =>
     let F := fun a => (endsProd (12-10) (2*12-2) l (i-l) a : ℚ)

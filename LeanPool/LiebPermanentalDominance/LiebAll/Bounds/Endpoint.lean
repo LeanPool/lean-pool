@@ -35,9 +35,11 @@ theorem prod_tuple {R : Type*} [CommMonoid R] {j : Fin b → ι} (hj : Function.
   rw [← prod_filter, show univ.filter (fun i => i ∈ univ.image j) = univ.image j by ext; simp,
     prod_image hj.injOn]
 
+/-- The product of the scalar quadrature weights over the phase coordinates. -/
 @[expose] noncomputable def weight (N : ℕ) (y : ι → ℝ) (z : ι → ℂ) :=
   ∏ i, measure N (y i) (z i)
 
+/-- The tuple of powers of the chosen phase root indexed by a grid point. -/
 @[expose] noncomputable def grid (ζ : ℂ) (f : ι → Fin N) (i : ι) := ζ ^ (f i).val
 
 theorem tuple_second (hζ : IsPrimitiveRoot ζ N) (hodd : Odd N) (hN : 1 < N)
@@ -62,12 +64,14 @@ theorem tuple_second (hζ : IsPrimitiveRoot ζ N) (hodd : Odd N) (hN : 1 < N)
     field_simp
   · simp only [g, hi, ite_false, mul_one, w, variation hζ hN (hy i)]
 
+/-- The endpoint contribution at a prescribed tuple of outer labels. -/
 @[expose] noncomputable def outer (A : Fin b → ι → ℂ) (y : ι → ℝ) (z : ι → ℂ)
     (j : Fin b → ι) : ℂ := by
   classical
   exact if Function.Injective j then
     ∏ l, A l (j l) * (endpoint (y (j l)) (z (j l)) / Real.sqrt (y (j l))) else 0
 
+/-- The sum of endpoint contributions over injective outer labelings. -/
 @[expose] noncomputable def outerSum (A : Fin b → ι → ℂ) (y : ι → ℝ) : ℝ := by
   classical
   exact ∑ j : Fin b → ι, if Function.Injective j then

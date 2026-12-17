@@ -16,9 +16,11 @@ public section
 namespace LiebAll.PricesData
 open Lieb.AllOrders Cycles.Width
 
+/-- Extracts the covered region from a verified payment entry. -/
 @[expose] def regionOf (p : Checked) : Region :=
   ⟨p.data.q,p.data.R,p.data.area,p.data.E⟩
 
+/-- The condition that every schedule entry is supplied by a matching verified payment. -/
 @[expose] def Realized (s : Schedule) : Prop :=
   ∃ l : List (List Checked), l.map (List.map regionOf) = s
 

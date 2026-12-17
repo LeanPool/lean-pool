@@ -21,26 +21,37 @@ public section
 namespace Lieb.Shift
 open Real Scalar
 
+/-- Grid endpoints and affine parameters for one range of shifts. -/
 structure Cell where
+  /-- The lower shift parameter of the grid cell. -/
   l : Frac
+  /-- The upper shift parameter of the grid cell. -/
   U : Frac
+  /-- The interpolation parameter used for this grid cell. -/
   t : Frac
+  /-- The coefficient of the shift in the affine slope adjustment. -/
   s : Frac
+  /-- The shift coefficient used in the affine constant term. -/
   B : Frac
 
 namespace Cell
 variable {c : Cell} {u r a b H d : ℝ}
 
+/-- The constant term of the affine radial bound at shift u. -/
 @[expose] noncomputable def base (c : Cell) (u : ℝ) :=
   1-c.t.val + u*(c.B.val+c.s.val)
+/-- The coefficient of the squared radius in the radial bound at shift u. -/
 @[expose] noncomputable def slope (c : Cell) (u : ℝ) := c.t.val - u*c.s.val
+/-- The affine radial bound chosen by the cell at the specified shift. -/
 @[expose] noncomputable def G (c : Cell) (u r : ℝ) := c.base u + c.slope u * r
 
+/-- The witness inequality required uniformly over the cell's shift range. -/
 @[expose] def Allowed (c : Cell) (r d : ℝ) : Prop :=
   ∀ u : ℝ, c.l.val ≤ u → u ≤ c.U.val →
     ∃ F : ℝ, 0 < F ∧ F + c.t.val^2*r*u/F ≤ 1-c.t.val+c.t.val*(r+u) ∧
       u*d ≤ c.G u r - (c.G u r)^2/F
 
+/-- The parameter inequalities ensuring that the cell's affine factors behave monotonically. -/
 @[expose] def Regular (c : Cell) : Prop :=
   c.t.val < 1 ∧ c.U.val * c.s.val ≤ c.t.val ∧ c.B.val ≤ 7*c.s.val
 

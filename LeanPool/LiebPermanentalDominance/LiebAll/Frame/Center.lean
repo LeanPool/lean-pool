@@ -35,6 +35,7 @@ theorem Capped.projector (h : Capped V q M) (z : Fin n → ℂ) :
   simp_rw [row_projector, trace_vecMulVec, dotProduct_comm z, dot_energy] at hz
   exact hz
 
+/-- Scales the rows of a factor matrix by the square roots of their respective weights. -/
 @[expose] noncomputable def weighted (V : Mat n) (q : Fin n → ℝ) : Mat n :=
   diagonal (fun i => (Real.sqrt (q i) : ℂ)) * V
 
@@ -77,6 +78,7 @@ theorem weighted_gram (V : Mat n) (q : Fin n → ℝ) :
   simp [scale, mul_assoc]
 
 
+/-- Subtracts the reciprocal-weight diagonal used in the centered positive semidefinite estimate. -/
 @[expose] noncomputable def shifted (A : Mat n) (q : Fin n → ℝ) (M : ℝ) :=
   A - diagonal (fun i => (↑(M/2 / q i : ℝ) : ℂ))
 

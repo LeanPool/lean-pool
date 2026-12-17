@@ -19,6 +19,7 @@ open Lieb Tableau Real Finset
 
 variable {n l : ℕ} {t : Tier} {μ : Nat.Partition n}
 
+/-- The order, width-related moment and dimension bounds for a partition in an infinite tier. -/
 structure Tier.Bounds (t : Tier) (μ : Nat.Partition n) : Prop where
   hn : 961 ≤ n
   hlo : t.lo ≤ n

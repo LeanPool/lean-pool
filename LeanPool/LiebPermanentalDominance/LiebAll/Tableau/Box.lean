@@ -17,39 +17,53 @@ namespace Lieb.Tableau
 
 /-- Signed endpoints in units of `2⁻⁴⁸`. -/
 structure Box where
+  /-- The signed lower endpoint in units of the interval scale. -/
   lo : ℤ
+  /-- The signed upper endpoint in units of the interval scale. -/
   hi : ℤ
 deriving Repr
 
 namespace Box
 
+/-- The fixed-point denominator for signed-character interval bounds. -/
 @[expose] def scale : ℕ := 2^48
 theorem scale_pos : 0 < scale := by decide
 
+/-- Whether a complex value is real and lies between the decoded endpoints. -/
 @[expose] def Contains (a : Box) (x : ℂ) : Prop :=
   ∃ r : ℝ, x = ↑r ∧ a.lo ≤ (scale : ℝ) * r ∧ (scale : ℝ) * r ≤ a.hi
 
+/-- The exact enclosure of zero. -/
 @[expose] def zero : Box := ⟨0, 0⟩
+/-- The interval sum obtained by adding corresponding endpoints. -/
 @[expose] def add (a b : Box) : Box := ⟨a.lo + b.lo, a.hi + b.hi⟩
+/-- The interval under sign reversal, exchanging the roles of its endpoints. -/
 @[expose] def neg (a : Box) : Box := ⟨-a.hi, -a.lo⟩
+/-- An enclosure of all differences between elements of the two intervals. -/
 @[expose] def sub (a b : Box) : Box := a.add b.neg
+/-- The interval scaled by a nonnegative integer. -/
 @[expose] def times (m : ℕ) (a : Box) : Box := ⟨m * a.lo, m * a.hi⟩
 
+/-- The rounded-down quotient bound with positive denominator between l and h. -/
 @[expose] def floorDiv (l h : ℕ) (a : ℤ) : ℤ :=
   if a < 0 then a / (l : ℤ) else a / (h : ℤ)
 
+/-- An outward-rounded enclosure after division by a positive denominator in the given interval. -/
 @[expose] def divide (l h : ℕ) (a : Box) : Box :=
   ⟨floorDiv l h a.lo, -floorDiv l h (-a.hi)⟩
 
+/-- The interval product with the common fixed-point scale restored by outward rounding. -/
 @[expose] def product (a b : Box) : Box :=
   divide scale scale
     ⟨min (min (a.lo * b.lo) (a.lo * b.hi)) (min (a.hi * b.lo) (a.hi * b.hi)),
      max (max (a.lo * b.lo) (a.lo * b.hi)) (max (a.hi * b.lo) (a.hi * b.hi))⟩
 
+/-- The enclosure obtained by summing the first m intervals. -/
 @[expose] def sum : (m : ℕ) → (ℕ → Box) → Box
   | 0, _ => zero
   | m+1, f => (sum m f).add (f m)
 
+/-- An upper bound on the absolute value of any member, in fixed-point units. -/
 @[expose] def magnitude (a : Box) : ℕ := (max (-a.lo) a.hi).toNat
 
 variable {a b : Box} {x y : ℂ}

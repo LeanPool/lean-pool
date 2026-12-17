@@ -15,10 +15,12 @@ namespace Lieb.Shift
 open Scalar Real
 namespace Cell
 
+/-- The rational endpoint inequality relating the response slope and correction. -/
 @[expose] def endpointTest (c : Cell) (x e : Frac) :=
   (x*c.s + (⟨3,5,by decide⟩ : Frac)*(1+c.B*x) + c.B*e*e/4).le
     (c.t + (1+c.B*x)*x/4)
 
+/-- Checks the cell's parameter inequalities and the endpoint conditions for calibration. -/
 @[expose] def good (c : Cell) :=
   decide (c.t.num < c.t.den) && (c.U*c.s).le c.t && c.B.le (7*c.s) &&
   decide (0 < c.U.num) && (poly c.U).valid && (poly c.U).up.le (1+c.B*c.U) &&

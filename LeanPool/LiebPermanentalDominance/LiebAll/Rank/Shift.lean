@@ -13,6 +13,7 @@ public section
 namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee
 
+/-- The shifted content of a cell, represented as a natural number. -/
 def shift (q : ℕ) (x : ℕ × ℕ) : ℕ := ((q : ℤ) - 1 + boxContent x).toNat
 
 theorem shift_spec {q r : ℕ} {γ : YoungDiagram} {S : Finset (ℕ × ℕ)}

@@ -13,6 +13,7 @@ public section
 
 namespace LiebAll.Rank
 
+/-- Checks a contiguous block of choices in a strip search. -/
 @[expose] def checkOffsets (f : ℕ → Bool) (lo count : ℕ) : Bool :=
   (List.range count).all fun i => f (lo + i)
 

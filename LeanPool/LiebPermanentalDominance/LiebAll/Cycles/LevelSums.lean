@@ -63,6 +63,7 @@ private theorem suffix (haj : a ≤ j) (hjb : j ≤ b) (hbi : b ≤ i)
 
 namespace Levels
 
+/-- The rational height at a site of the two-level profile. -/
 @[expose] def value (e : Levels) (p s : ℕ) : ℚ := (e.entry p s : ℚ) / e.den
 
 theorem head_eq (e : Levels) (h : j ≤ p) :

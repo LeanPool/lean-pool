@@ -18,6 +18,7 @@ namespace LiebAll.Cycles.Mesh
 
 open Bands Lieb.Tableau.Machine
 
+/-- Cycle-coefficient target sequences for the comparison band ending at order 961. -/
 @[expose] def targets961 : Targets where
   short :=
     [(257,4), (630,6), (156,7), (390,9), (982,11), (250,12), (640,14),
@@ -53,6 +54,7 @@ open Bands Lieb.Tableau.Machine
      (957,386), (106,387), (117,389), (129,391), (142,393), (156,395), (172,397),
      (189,399), (207,401), (227,403), (249,405)]
 
+/-- The polynomial comparison data for orders 961 through 1100. -/
 @[expose] def band961 : Band where
   top := 1100
   entries :=
@@ -77,6 +79,8 @@ open Bands Lieb.Tableau.Machine
     [(.base, 156), (.base, 307), (.base, 411), (.base, 435), (.low, 562),
      (.mid, 1072), (.high, 2095), (.high, 2400)]
 
+/-- Tableau support and moment bounds for orders 961 through 1100 used in the finite cycle
+comparison. -/
 @[expose] def cell961 : Cell where
   lo := 961
   hi := 1100
@@ -90,6 +94,7 @@ open Bands Lieb.Tableau.Machine
      (148,18), (919,20), (414,22), (174,23), (964,26), (296,27), (197,29),
      (470,31), (363,33), (709,35), (622,37), (104,38)]
 
+/-- The rational tableau input for orders 961 through 1100. -/
 @[expose] def data961 : Data :=
   ⟨961, 1100, (tier961.w,1000), (tier961.U,1000000), (tier961.c,1000), (0,1)⟩
 

@@ -25,6 +25,7 @@ theorem trunc_hi (x : Frac) : 1000000000*x.val ≤ ((truncate x + 1 : ℕ) : ℝ
   rw [mul_comm x.den] at h
   exact_mod_cast h.le
 
+/-- The signed difference decoded from its scaled positive and negative parts. -/
 @[expose] noncomputable def Diff.val (d : Diff) := ((d.p:ℝ)-d.q)/1000000000
 
 theorem enclosure (x y z : Frac) :

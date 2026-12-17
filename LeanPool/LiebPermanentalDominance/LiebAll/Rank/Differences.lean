@@ -13,6 +13,8 @@ public section
 namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee
 
+/-- The signed forward difference used to extract a strip coefficient before division by its
+factorial. -/
 @[expose] def diff (q i k : ℕ) (F : ℕ → ℚ) : ℚ :=
   if k ≤ i then
     ∑ t ∈ range (i-k+1), (-1 : ℚ)^(i-k-t) * ((i-k).choose t : ℚ) * F (q+1-i+t)

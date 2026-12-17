@@ -16,6 +16,7 @@ open Finset
 
 variable {ι α β : Type*} [Fintype ι] [DecidableEq ι] [Fintype α] [Fintype β]
 
+/-- The multiplicity of a vertex in a labeling. -/
 @[expose] def visits (u : α → ι) (i : ι) := #{x | u x = i}
 
 omit [Fintype ι] in
@@ -37,11 +38,14 @@ theorem prod_visits (u : α → ι) (g : ι → ℂ) :
   simpa only [visits, prod_const] using (prod_fiberwise' univ u g).symm
 
 variable {N b : ℕ} {ζ : ℂ}
+/-- The two endpoint slots per path and the prescribed interior slots of each path. -/
 abbrev Slots (k : Fin b → ℕ) := (Fin b ⊕ Fin b) ⊕ (Σ l : Fin b, Fin (k l))
 
+/-- Assembles the two endpoint labelings and the interior labels in a common slot type. -/
 @[expose] def labels {k : Fin b → ℕ} (p q : Fin b → ι) (u : ∀ l, Fin (k l) → ι) :
     Slots k → ι := Sum.elim (Sum.elim p q) (fun s => u s.1 s.2)
 
+/-- The phase factors contributed by the endpoints and interior vertices of all paths. -/
 @[expose] noncomputable def factors {k : Fin b → ℕ} (y : ι → ℝ) (z : ι → ℂ)
     (p q : Fin b → ι) (u : ∀ l, Fin (k l) → ι) :=
   (∏ l, endpoint (y (p l)) (z (p l))) * (∏ l, endpoint (y (q l)) (z (q l))) *

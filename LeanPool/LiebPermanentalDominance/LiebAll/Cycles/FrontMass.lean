@@ -23,19 +23,24 @@ namespace LiebAll.Cycles.Mesh
 
 open Lieb Bands Tableau
 
+/-- The initial support cutoff, with zero for an unbounded order cell. -/
 @[expose] def initialSize (z : Cell) : ℕ := if z.hi = 0 then 0 else 20
 
+/-- The encoded target at support size l after the initial-support prefix. -/
 @[expose] def target (z : Cell) (u : Targets) (l : ℕ) : ℕ × ℕ :=
   u.energy[l-initialSize z-1]?.getD (0,0)
 
+/-- The real support-energy bound obtained by decoding the target's decimal scale. -/
 @[expose] noncomputable def energyCap (z : Cell) (u : Targets) (l : ℕ) : ℝ :=
   (target z u l).1 / (10:ℝ)^(target z u l).2
 
+/-- The rational support bound obtained from the moment data and the selected pivot. -/
 @[expose] def extracted (t : Tier) (z : Cell) (l : ℕ) : ℕ × ℕ :=
   let k := seekPivot z.lo z.lo 1000000 t.A t.U 0 l l (z.lo-l)
   (momentNat z.lo z.lo (initialSize z) 1000000 t.A t.U 0 z.initial k - 1000000,
     1000000 * k.descFactorial l)
 
+/-- Checks the extracted support bound against the energy target beyond the initial range. -/
 @[expose] def massTest (t : Tier) (z : Cell) (u : Targets) (l : ℕ) : Bool :=
   if initialSize z < l then
     let b := extracted t z l
@@ -45,6 +50,7 @@ open Lieb Bands Tableau
 
 variable {n k l : ℕ} {μ : Nat.Partition n} {t : Tier} {z : Cell} {u : Targets}
 
+/-- The diagram, tier and support estimates used to bound the front of the cycle expansion. -/
 structure FrontData (μ : Nat.Partition n) (t : Tier) (z : Cell) (u : Targets) : Prop where
   ht : t.Bounds μ
   hmin : 220 ≤ z.lo

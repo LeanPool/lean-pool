@@ -31,6 +31,7 @@ namespace LiebAll.Cycles
     let p := rows n
     (p.2, nextRow n p.1 p.2)
 
+/-- The integer cycle coefficient from the recurrence, with zero outside the computed row. -/
 @[expose] def weight (n k : ℕ) : ℕ := (rows n).1[k]?.getD 0
 
 theorem weight_zero (k : ℕ) : weight 0 k = if k = 0 then 1 else 0 := by

@@ -45,9 +45,11 @@ theorem gain_nonneg (hc : γ.colLen 0 < q) (hw : γ.rowLen 0 ≤ q)
   unfold widthGain
   positivity
 
+/-- The width gain restricted to removals of a specified size. -/
 @[expose] def indexed (q r k i : ℕ) (S : Finset (ℕ × ℕ)) :=
   if S.card = i then widthGain q r S k else 0
 
+/-- The sum of gains allocated to one coefficient by larger removals. -/
 @[expose] def budget (q r : ℕ) (p : ℕ → ℕ → ℚ) (k : ℕ) (S : Finset (ℕ × ℕ)) :=
   ∑ i ∈ Icc (k+1) q, p i k * indexed q r k i S
 

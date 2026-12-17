@@ -6433,8 +6433,11 @@ open GZ Cone
 
 /-- The data of the source shape `(β, q)` with `r` rows above its last row. -/
 structure PeelData (n : ℕ) where
+  /-- The diagram before its first column is peeled. -/
   D : YoungDiagram
+  /-- The first-column height minus one. -/
   r : ℕ
+  /-- The length of the bottom row of the original diagram. -/
   q : ℕ
   hr : D.colLen 0 = r + 1
   hq : D.rowLen r = q

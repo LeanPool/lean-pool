@@ -17,6 +17,7 @@ namespace LiebAll.Cycles.Mesh
 
 open Lieb Tableau Finset Real
 
+/-- The finite product over the initial segment of natural indices. -/
 @[expose] def product (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => 1
   | j+1 => product f j * f j
@@ -26,12 +27,15 @@ theorem product_eq (f : ℕ → ℕ) (r : ℕ) : (product f r : ℝ) = ∏ i ∈
   | zero => simp [product]
   | succ j ih => rw [product, Nat.cast_mul, ih, prod_range_succ]
 
+/-- The support index used to bound one moment-product factor on a strip. -/
 @[expose] def index (s N r j : ℕ) := ceilDiv ((s*N+1000)*(j+1)) (1000*r)
 
+/-- The numerator and denominator of the bounded factor at one position of the strip. -/
 @[expose] def step (A U s N r j : ℕ) : ℕ × ℕ :=
   let x := rateNat N N 1000000 A U 0 (index s N r j)
   (x.2 + x.1, x.2)
 
+/-- Checks the product estimate used when the strip admits the moment bound. -/
 @[expose] def stepTest (A U s N r g : ℕ) : Bool :=
   decide (s * N + 1000 ≤ (N - 1) * 1000) &&
   decide (product (fun j => (step A U s N r j).1) r * scale ≤

@@ -18,6 +18,7 @@ open scoped ComplexOrder
 
 variable {n : ℕ} {V X Y : Mat n} {p : Fin n → ℝ}
 
+/-- The unitary eigenvector basis associated with a Hermitian matrix. -/
 noncomputable abbrev basis {X : Mat n} (hX : X.IsHermitian) : Mat n := hX.eigenvectorUnitary
 
 theorem basis_right (hX : X.IsHermitian) : basis hX * (basis hX)ᴴ = 1 := by
@@ -59,6 +60,7 @@ theorem eigen_mono (hX : X.IsHermitian) (hY : Y.IsHermitian) (h : (Y - X).PosSem
   rw [sub_mulVec, dotProduct_sub, Complex.sub_re] at hm
   exact le_of_mul_le_mul_right ((hs x hxs).trans ((sub_nonneg.mp hm).trans hy)) hp
 
+/-- The log-volume bound given by summing the logarithms of one plus each eigenvalue. -/
 @[expose] noncomputable def logVolume (hX : X.IsHermitian) :=
   ∑ j, Real.log (1 + hX.eigenvalues j)
 

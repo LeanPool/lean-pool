@@ -13,6 +13,7 @@ public section
 namespace LiebAll.Rank
 open Lieb
 
+/-- Checks the falling-factorial comparison at the even part of the selected width. -/
 @[expose] def binCheck (r q b : ℕ) : Bool :=
   let k := 2*(b/2)
   decide ((r+k-1).descFactorial k * (q+b-2).descFactorial k ≤
@@ -27,6 +28,7 @@ theorem binCheck_sound {r q b : ℕ} (ht : binCheck r q b = true) :
   rw [mul_mul_mul_comm, mul_mul_mul_comm _ (q.choose _)] at h
   exact le_of_mul_le_mul_left h (Nat.mul_pos (Nat.factorial_pos _) (Nat.factorial_pos _))
 
+/-- Screens widths and strip sizes, setting aside the given exceptional cases. -/
 @[expose] def screen (r : ℕ) (exc : List ℕ) : Bool :=
   (List.range 42).all fun q => decide (q ≤ r) ||
     (List.range (q+1)).all fun b => (exc.contains q && q == b) || binCheck r q b

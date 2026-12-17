@@ -26,11 +26,14 @@ open scoped ComplexOrder Matrix.Norms.Elementwise
 
 variable {n : ℕ} {M r s R : ℝ}
 
+/-- The real diagonal entry of the covariance matrix induced by the given factor and input. -/
 @[expose] noncomputable def row (V X : Mat n) (i : Fin n) := (V * X * Vᴴ) i i |>.re
 
+/-- The frame response weights evaluated on the diagonal covariance entries. -/
 @[expose] noncomputable def weights (V X : Mat n) (r s : ℝ) (i : Fin n) :=
   response r s (row V X i)
 
+/-- The sum of row potentials penalized by the trace of the input. -/
 @[expose] noncomputable def objective (V : Mat n) (r s M : ℝ) (X : Mat n) :=
   (∑ i, potential r s (row V X i)) - M * X.trace.re
 
@@ -90,6 +93,7 @@ theorem inward {V X : Mat n} (hs : 0 < s) (hX : X ∈ sectionAt n R)
   simpa [row, sum_neg_distrib] using hu
 
 
+/-- The uniform weighted row bound on positive semidefinite inputs in terms of their trace. -/
 @[expose] def Capped (V : Mat n) (q : Fin n → ℝ) (M : ℝ) : Prop :=
   ∀ Y : Mat n, Y.PosSemidef → ∑ i, q i * row V Y i ≤ M * Y.trace.re
 

@@ -16,11 +16,17 @@ namespace Machine
 
 /-- Each rational input is a numerator and a denominator. -/
 structure Data where
+  /-- The first order covered by these shape estimates. -/
   lo : ℕ
+  /-- The last order covered by these shape estimates. -/
   hi : ℕ
+  /-- The upper endpoint of the normalized content support. -/
   a : ℕ × ℕ
+  /-- The upper bound on the normalized second content moment used to bound the transition measure. -/
   U : ℕ × ℕ
+  /-- The upper estimate for the first moment on the support. -/
   first : ℕ × ℕ
+  /-- The last-moment bound used in the finite-support calculation. -/
   last : ℕ × ℕ
 
 /-- Shape estimates on one order and height interval. -/

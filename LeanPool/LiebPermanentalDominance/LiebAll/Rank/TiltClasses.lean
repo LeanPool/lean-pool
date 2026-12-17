@@ -19,10 +19,13 @@ public section
 namespace LiebAll.Rank
 open Finset
 
+/-- The normalized positive product in the width-fourteen comparison. -/
 @[expose] def high14 (S : Finset ℕ) : ℚ := evals S 24 / up 10 14
 
+/-- The normalized reflected product in the width-fourteen comparison. -/
 @[expose] def low14 (S : Finset ℕ) : ℚ := (∏ x ∈ S, (x : ℚ)) / down 14 14
 
+/-- The property that every full width-fourteen extension is covered by a certified tilted region. -/
 @[expose] def TiltCovers (lo hi : ℕ) (T : Finset ℕ) : Prop :=
   ∀ S : Finset ℕ, T ⊆ S → S \ T ⊆ Icc lo hi → S.card = 14 →
   ∃ (l h : ℕ) (U : Finset ℕ) (s : ℕ) (c t a b u d e : ℚ),

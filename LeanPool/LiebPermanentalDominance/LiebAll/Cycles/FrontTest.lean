@@ -19,19 +19,23 @@ namespace LiebAll.Cycles.Mesh
 
 open Bands
 
+/-- The sentinel band for which the polynomial comparison is replaced by the linear bound. -/
 @[expose] def linear : Band := ⟨0, [], 0, []⟩
 
+/-- Checks the front coefficient cost against its linear or polynomial allowance. -/
 @[expose] def costCheck (z : Cell) (u : Targets) (d : Band) (j : ℕ) : Bool :=
   if d.top = 0 then
     decide (20 * budget z u (j+1) * 5000000^(j+1) ≤
       19 * factorScale * 279849^(j+1))
   else decide (20 * budget z u (j+1) ≤ 19 * d.coeffs[j]?.getD 0)
 
+/-- Checks that the nonlinear band's coefficients cover the entire order cell. -/
 @[expose] def polyCheck (z : Cell) (d : Band) : Bool :=
   if d.top = 0 then true
   else decide (z.hi ≠ 0 ∧ z.hi ≤ d.top ∧ d.coeffs.length = 110) &&
     verify factorScale d.coeffs d.top d.start d.blocks
 
+/-- Conjunction of a Boolean test on a contiguous interval of indices. -/
 @[expose] def window (f : ℕ → Bool) (lo count : ℕ) : Bool :=
   (List.range count).all fun i => f (lo+i)
 
@@ -51,6 +55,7 @@ theorem window_append {f : ℕ → Bool} {lo m n : ℕ}
   · exact window_sound left (by omega) (by omega)
   · exact window_sound right (by omega) (by omega)
 
+/-- The verified support, coefficient and polynomial bounds for one infinite-order front. -/
 structure Checked (t : Tier) (z : Cell) (u : Targets) (d : Band) : Prop where
   mass : ∀ l ≤ 220, massTest t z u l = true
   cost : ∀ j < 110, costCheck z u d j = true

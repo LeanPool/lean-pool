@@ -19,12 +19,15 @@ theorem quadratic_margin {L H c : ℚ} (hl : 0 ≤ L) (hh : 0 < H) (hc : 0 < c) 
   field_simp
   linarith only [h]
 
+/-- The pointwise rational weight for the quadratic strip comparison. -/
 @[expose] def weightAt (q r x : ℕ) : ℚ :=
   (x : ℚ)^3 / ((((r+q : ℕ) : ℚ) + x)^2 * (x+1))
 
+/-- The quadratic comparison weight with its complementary endpoint factor. -/
 @[expose] def weightRest (q r x : ℕ) : ℚ :=
   weightAt q r x * ((2*q-2+1-x : ℕ) : ℚ)
 
+/-- The product cap for a quadratic comparison over an interval of strip entries. -/
 @[expose] def quadraticCap (q r k : ℕ) (μ ν : ℚ) (I : Finset ℕ) : ℚ :=
   ((up r q : ℚ)^2 / (down q q : ℚ)^3) *
     (μ^k * ∏ x ∈ I, max 1 (weightAt q r x / μ)) *

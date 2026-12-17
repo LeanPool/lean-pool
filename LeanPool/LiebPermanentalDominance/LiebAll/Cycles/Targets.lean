@@ -20,6 +20,7 @@ public section
 
 namespace LiebAll.Cycles.Bands
 
+/-- Cycle-coefficient target sequences for the comparison band ending at order 171. -/
 @[expose] def targets171 : Targets where
   short :=
     [(230,4), (620,6), (232,7), (127,8), (736,10), (356,11), (123,12),
@@ -48,6 +49,7 @@ namespace LiebAll.Cycles.Bands
      (161,236), (212,238), (278,240), (606,242), (787,244), (102,245), (131,247),
      (167,249), (211,251), (266,253), (334,255)]
 
+/-- Cycle-coefficient target sequences for the comparison band ending at order 203. -/
 @[expose] def targets203 : Targets where
   short :=
     [(272,4), (797,6), (277,7), (117,8), (566,10), (270,11), (105,12),
@@ -81,6 +83,7 @@ namespace LiebAll.Cycles.Bands
      (615,302), (682,304), (752,306), (825,308), (901,310), (979,312), (106,313),
      (114,315)]
 
+/-- Cycle-coefficient target sequences for the comparison band ending at order 219. -/
 @[expose] def targets219 : Targets where
   short :=
     [(266,4), (745,6), (236,7), (874,9), (372,10), (162,11), (611,13),
@@ -116,6 +119,7 @@ namespace LiebAll.Cycles.Bands
      (615,329), (641,331), (236,332), (245,334), (253,336), (260,338), (266,340),
      (271,342), (275,344), (278,346)]
 
+/-- Selects the coefficient targets for the short finite bands by order. -/
 @[expose] def targets (n : ℕ) : Targets :=
   if n ≤ 171 then targets171 else if n ≤ 203 then targets203 else targets219
 

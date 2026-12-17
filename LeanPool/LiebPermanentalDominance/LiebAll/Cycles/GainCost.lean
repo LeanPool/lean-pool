@@ -40,6 +40,7 @@ theorem Levels.integral_le (h : e.basic v i = true) :
     e.head/e.den ≤ v.q-i+v.R :=
   Nat.div_le_of_le_mul (by rw [Nat.mul_comm]; exact (Levels.basic_ok h).2.2.2)
 
+/-- The shifted column heights used in the product estimate for a removal. -/
 @[expose] def sites (i : ℕ) (f : ℕ → ℚ) (s : ℕ) : ℚ :=
   (↑(i-1-s:ℕ):ℚ) + f s
 

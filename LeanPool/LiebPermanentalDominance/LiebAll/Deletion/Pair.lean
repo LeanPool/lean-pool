@@ -16,6 +16,7 @@ namespace Lieb.Deletion
 open MeasureTheory Gaussian Matrix
 open scoped ComplexConjugate
 
+/-- The quadratic radial expression whose integral controls the pair deletion bound. -/
 @[expose] noncomputable def defect (x y : ℂ) :=
   ‖x‖^2 * ‖y‖^2 - 4/5 * (‖x‖^2 + ‖y‖^2) + 3/5
 

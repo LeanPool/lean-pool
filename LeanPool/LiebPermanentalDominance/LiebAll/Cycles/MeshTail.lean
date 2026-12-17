@@ -53,6 +53,7 @@ private theorem geom_tail (n : ℕ) :
     (by norm_num) (by norm_num)) (by norm_num))
   norm_num
 
+/-- The part of the infinite-tier coefficient sum from support sizes at most 220. -/
 @[expose] noncomputable def front (μ : Nat.Partition n) (R : ℝ) (k : ℕ) : ℝ :=
   ∑ l ∈ Icc 2 n with l ≤ 220, if hl : l ≤ n then charCoeff μ hl k (15/4) R else 0
 

@@ -17,6 +17,7 @@ open scoped ComplexOrder ComplexConjugate
 
 variable {n : ℕ} {V X : Mat n} {q : Fin n → ℝ}
 
+/-- The weighted Gram operator induced by the rows of V. -/
 @[expose] noncomputable def operator (V : Mat n) (q : Fin n → ℝ) : Mat n :=
   Vᴴ * diagonal (fun i => (q i : ℂ)) * V
 

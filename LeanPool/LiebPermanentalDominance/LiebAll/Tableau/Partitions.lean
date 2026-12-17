@@ -78,6 +78,7 @@ theorem mem_enumerate (h : q.sum = l) (hs : q.Pairwise (· ≤ ·)) (hr : ∀ a 
 @[expose] def types (l k : ℕ) :=
   if k = 0 then (List.range (l/2+1)).flatMap (fun j => enumerate j l 2) else enumerate k l 2
 
+/-- The cycle-length and multiplicity divisor for a partition of the support. -/
 @[expose] def divisor (q : List ℕ) : ℕ :=
   q.prod * (q.dedup.map fun a => (q.count a).factorial).prod
 

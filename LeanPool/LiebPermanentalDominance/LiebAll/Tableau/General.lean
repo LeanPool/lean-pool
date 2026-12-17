@@ -77,8 +77,10 @@ theorem Bounds.generalMoments {p : Nat.Partition (n + 1)} {z : ℝ} (hb : d.Boun
         exact starMean_lower (fun q hq => (hb.support q hq).1) _
     · simpa only [val_add, val_mul, val_one] using ht.2
 
+/-- The interval machine input built from general moment bounds on the order range. -/
 @[expose] def generalInput (d : Data) : Input := ⟨d.lo, d.hi, d.generalMoments⟩
 
+/-- Checks the coefficients and energy bounds using the general moment input. -/
 @[expose] def generalTest (d : Data) (z : Cell) (t : Targets) : Bool :=
   decide (20 ≤ d.lo) &&
     check {z with lo := d.lo, hi := d.hi} t (Wide.read (Wide.loop d.generalInput 20))

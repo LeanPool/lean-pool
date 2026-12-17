@@ -17,6 +17,7 @@ open Finset
 
 variable {s : Finset ℕ} {x y : ℕ → ℚ} {i n : ℕ}
 
+/-- The kth unit-step forward difference of the product of shifted site values. -/
 @[expose] def diffProd (s : Finset ℕ) (x : ℕ → ℚ) (k : ℕ) (t : ℚ) :=
   ((fwdDiff 1)^[k] (fun a => ∏ j ∈ s, (x j+a))) t
 

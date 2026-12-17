@@ -14,12 +14,16 @@ public section
 namespace LiebAll.Rank
 open Lieb Lieb.SWD Lieb.Durfee Finset Polynomial
 
+/-- The unit-constant linear factor for one shifted strip entry. -/
 @[expose] noncomputable def lin (v : ℕ) : Polynomial ℚ := 1 + C (v : ℚ) * X
 
+/-- The generating polynomial built from the shifted entries of a strip. -/
 @[expose] noncomputable def poly (q : ℕ) (T : Finset ℕ) := ∏ x ∈ T, lin (q+x)
 
+/-- The generating polynomial for the consecutive base entries. -/
 @[expose] noncomputable def base (i : ℕ) := ∏ j ∈ range i, lin j
 
+/-- The generating factors from k through i − 1 of the base product. -/
 @[expose] noncomputable def tail (k i : ℕ) := ∏ j ∈ Ico k i, lin j
 
 private theorem reverse_eval {q r : ℕ} {γ : YoungDiagram} {S : Finset (ℕ × ℕ)}
@@ -100,11 +104,14 @@ theorem coeff_formula {q r : ℕ} {γ : YoungDiagram} {S : Finset (ℕ × ℕ)}
   intro k _ hk
   rw [coeff_mul_X_pow', ite_eq_right (by simp only [mem_range] at hk; omega)]
 
+/-- The degree-one correction after subtracting the base coefficients. -/
 @[expose] noncomputable def first (i : ℕ) (P : Polynomial ℚ) := P.coeff 1 - (base i).coeff 1
 
+/-- The degree-two correction after accounting for the base and degree-one terms. -/
 @[expose] noncomputable def second (i : ℕ) (P : Polynomial ℚ) :=
   P.coeff 2 - (base i).coeff 2 - (base i).coeff 1 * first i P
 
+/-- The adjusted degree-three correction after removing lower-degree contributions. -/
 @[expose] noncomputable def third (i : ℕ) (P : Polynomial ℚ) :=
   P.coeff 3 - (base i).coeff 3 - (base i).coeff 2 * first i P -
     ((base i).coeff 1 - 1) * second i P

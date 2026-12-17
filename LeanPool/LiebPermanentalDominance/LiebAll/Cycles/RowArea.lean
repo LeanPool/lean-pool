@@ -17,6 +17,7 @@ open Finset Lieb YoungDiagram
 
 variable {n h : ℕ} {w : ℝ}
 
+/-- The sum of squared row lengths, obtained by counting each row length once at each of its cells. -/
 @[expose] noncomputable def rowArea (μ : YoungDiagram) : ℝ :=
   ∑ x ∈ μ.cells, (μ.rowLen x.1 : ℝ)
 

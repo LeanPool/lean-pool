@@ -19,11 +19,15 @@ public section
 namespace Lieb.Information
 open Gaussian Scalar
 
+/-- The denominator of the uniform parameter grid in the information estimate. -/
 @[expose] def grid : ℕ := 640
+/-- The rational parameter at the specified grid index. -/
 @[expose] def point (i : ℕ) : Frac := ⟨i,grid,by decide⟩
+/-- The grid value computed by a finite rational pivot search. -/
 @[expose] def digit (i k : ℕ) : Frac :=
   ⟨pivot k (grid-i) (i+1) (10^11) 24 0 * grid, 10^11*(i+1), by positivity⟩
 
+/-- The interior indices where a full adjacent grid interval is available. -/
 @[expose] def OnGrid (i : ℕ) := 0 < i ∧ i+1 < grid
 
 variable {i : ℕ} {t : ℝ}
@@ -53,20 +57,26 @@ theorem digit_le (hi : OnGrid i) (hl : (point i).val ≤ t) (hh : t ≤ (point (
   simp only [digit, Frac.val_mk, point, Nat.cast_mul]
   field_simp
 
+/-- The intercept and slope parameters of one bound in the information estimate. -/
 structure Line where
+  /-- The additive parameter of the line. -/
   m : Frac
+  /-- The slope parameter of the line. -/
   v : Frac
 
+/-- The rational tail parameter chosen from the grid location and line slope. -/
 @[expose] def tailPoint (l v : Frac) :=
   let a := 1 / (1+3*l)
   if (a*a).le v then a else v.min 1
 
+/-- Builds the bound from its grid location, slope and chosen tail parameter. -/
 @[expose] def makeLine (i : ℕ) (v : Frac) : Line :=
   let l := point i
   let a := tailPoint l v
   let tail := 2*a - a*a + 3*l*(v-a*a)
   ⟨((digit i 0).min (digit i 1 + v*l)).min ((digit i 2 + 2*v*l).min tail),v⟩
 
+/-- The line obtained by taking the difference of consecutive grid digits. -/
 @[expose] def candidate (i j : ℕ) :=
   makeLine i ((digit i j - digit i (j+1)) / point i)
 

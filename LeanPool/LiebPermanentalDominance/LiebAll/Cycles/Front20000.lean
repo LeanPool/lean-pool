@@ -18,6 +18,7 @@ namespace LiebAll.Cycles.Mesh
 
 open Bands Lieb.Tableau.Machine
 
+/-- Cycle-coefficient target sequences for the comparison band ending at order 20000. -/
 @[expose] def targets20000 : Targets where
   short :=
     []
@@ -55,6 +56,8 @@ open Bands Lieb.Tableau.Machine
      (171,512), (433,515), (110,517), (276,520), (694,523), (175,525), (437,528),
      (110,530), (274,533), (683,536)]
 
+/-- Tableau support and moment bounds for orders 20000 through 0 used in the finite cycle
+comparison. -/
 @[expose] def cell20000 : Cell where
   lo := 20000
   hi := 0

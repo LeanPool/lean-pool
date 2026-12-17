@@ -18,6 +18,7 @@ namespace LiebAll.Cycles.Mesh
 
 open Bands Lieb.Tableau.Machine
 
+/-- Cycle-coefficient target sequences for the comparison band ending at order 1701. -/
 @[expose] def targets1701 : Targets where
   short :=
     [(199,4), (375,6), (713,8), (136,9), (261,11), (502,13), (969,15),
@@ -53,6 +54,8 @@ open Bands Lieb.Tableau.Machine
      (543,412), (447,414), (367,416), (300,418), (245,420), (200,422), (162,424),
      (132,426), (107,428), (859,431), (692,433)]
 
+/-- Tableau support and moment bounds for orders 1701 through 2400 used in the finite cycle
+comparison. -/
 @[expose] def cell1701 : Cell where
   lo := 1701
   hi := 2400
@@ -66,6 +69,7 @@ open Bands Lieb.Tableau.Machine
      (150,19), (781,21), (244,23), (862,25), (325,27), (841,29), (370,31),
      (743,33), (372,35), (605,37), (338,39), (462,41)]
 
+/-- The rational tableau input for orders 1701 through 2400. -/
 @[expose] def data1701 : Data :=
   ⟨1701, 2400, (tier1296.w,1000), (tier1296.U,1000000), (tier1296.c,1000), (0,1)⟩
 

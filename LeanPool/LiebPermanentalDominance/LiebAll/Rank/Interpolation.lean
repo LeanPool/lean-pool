@@ -17,6 +17,7 @@ public section
 namespace LiebAll.Rank
 open Finset
 
+/-- Evaluates the strip's monic product of affine factors at a natural shift. -/
 @[expose] def evals (S : Finset ℕ) (a : ℕ) := ∏ x ∈ S, ((a : ℚ)+x)
 
 private def fits (lo hi l h : ℕ) (P : (ℕ → ℚ) → Prop) (S : Finset ℕ) :=

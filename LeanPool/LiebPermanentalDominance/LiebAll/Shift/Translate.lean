@@ -17,6 +17,8 @@ open scoped ComplexConjugate
 
 variable {ι : Type} [Fintype ι]
 
+/-- The average of the translated integrand and its Gaussian density multiplier over a full
+rotation. -/
 @[expose] noncomputable def average (w : ι → ℂ) (F : (ι → ℂ) → ℝ) (z : ι → ℂ) :=
   ∫ t, change (phase t • w) z * F (z + phase t • w) ∂arc
 

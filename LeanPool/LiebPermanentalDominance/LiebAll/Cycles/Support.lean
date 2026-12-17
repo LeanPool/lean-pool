@@ -106,6 +106,7 @@ theorem rootUp_sq_ge (a b : ℕ) (hb : 0 < b) :
   apply (div_le_iff₀ (by positivity : (0:ℝ) < b)).mpr
   exact_mod_cast hn.le
 
+/-- The upward-rounded square-root term used to sum support contributions in integer arithmetic. -/
 @[expose] def roundedTerm (n k c u v : ℕ) : ℕ := rootUp (weight n k * c^2 * u) v
 
 /-- The contribution of support `n` at cycle count `k` can be paid for by a

@@ -13,6 +13,8 @@ public section
 namespace Lieb.Shift
 open Scalar Real LiebAll.Cycles
 
+/-- The real integral bound obtained by decoding the difference and dividing by the common
+quadrature normalization. -/
 @[expose] noncomputable def Diff.score (d : Diff) :=
   ((d.p:ℝ)-d.q)/(1000000000*12800*scale*exp 8)
 

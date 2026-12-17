@@ -14,6 +14,7 @@ public section
 namespace Lieb.Tableau
 namespace Machine.Frac
 
+/-- Decodes the signed fraction as a real number. -/
 @[expose] noncomputable def val (a : Frac) : ℝ := a.num / (a.den : ℝ)
 
 @[simp] theorem val_ofPair (v : ℕ × ℕ) : (ofPair v).val = ratio v := by

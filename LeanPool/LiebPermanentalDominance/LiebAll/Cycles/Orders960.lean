@@ -13,6 +13,7 @@ public section
 
 namespace LiebAll.Cycles.Bands
 
+/-- Cycle-coefficient target sequences for the comparison band ending at order 960. -/
 @[expose] def targets960 : Targets where
   short :=
     [(179,4), (308,6), (539,8), (958,10), (173,11), (317,13), (587,15),
@@ -154,6 +155,7 @@ namespace LiebAll.Cycles.Bands
      (227,2013), (647,2016), (185,2018), (524,2021), (150,2023), (424,2026), (121,2028),
      (341,2031), (964,2034)]
 
+/-- Bounds for the exponential comparison through order 960. -/
 @[expose] def to960 : Band where
   top := 960
   entries :=
@@ -171,6 +173,8 @@ namespace LiebAll.Cycles.Bands
   blocks :=
     [(.base, 179), (.base, 480), (.mid, 800)]
 
+/-- Tableau support and moment bounds for orders 851 through 960 used in the finite cycle
+comparison. -/
 @[expose] def cell960 : Cell where
   lo := 851
   hi := 960

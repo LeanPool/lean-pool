@@ -18,6 +18,7 @@ namespace LiebAll.Cycles.Mesh
 
 open Bands Lieb.Tableau.Machine
 
+/-- Cycle-coefficient target sequences for the comparison band ending at order 6400. -/
 @[expose] def targets6400 : Targets where
   short :=
     [(140,4), (186,6), (247,8), (329,10), (438,12), (584,14), (779,16),
@@ -53,6 +54,8 @@ open Bands Lieb.Tableau.Machine
      (877,449), (481,451), (264,453), (144,455), (787,458), (430,460), (234,462),
      (128,464), (693,467), (377,469), (205,471)]
 
+/-- Tableau support and moment bounds for orders 6400 through 19999 used in the finite cycle
+comparison. -/
 @[expose] def cell6400 : Cell where
   lo := 6400
   hi := 19999
@@ -66,6 +69,7 @@ open Bands Lieb.Tableau.Machine
      (825,21), (244,22), (651,25), (132,26), (417,29), (626,31), (226,33),
      (267,35), (107,37), (104,39), (444,42), (371,44)]
 
+/-- The rational tableau input for orders 6400 through 19999. -/
 @[expose] def data6400 : Data :=
   ⟨6400, 19999, (tier6400.w,1000), (tier6400.U,1000000), (tier6400.c,1000), (0,1)⟩
 

@@ -15,13 +15,18 @@ namespace Lieb.Response
 namespace Bound
 open Scalar
 
+/-- The ith grid endpoint for the response argument. -/
 @[expose] def shift (i : ℕ) : Frac := ⟨3072+134*i,512000,by decide⟩
+/-- The ith grid endpoint for the slope parameter. -/
 @[expose] def weight (i : ℕ) : Frac := ⟨512+24*i,12800,by decide⟩
+/-- The rational threshold on the argument-weight product at a specified slope. -/
 @[expose] def budget (q : Frac) : Frac := ⟨59,100,by decide⟩ - ⟨45,100,by decide⟩*q
 
+/-- The grid box for the initial comparison at unit slope. -/
 @[expose] def first (i : ℕ) : Box :=
   ⟨shift i, shift (i+1), 1, 1, shift (i+1)⟩
 
+/-- The grid box for the slope interval determined by i. -/
 @[expose] def second (i : ℕ) : Box :=
   let l := weight i
   let h := weight (i+1)

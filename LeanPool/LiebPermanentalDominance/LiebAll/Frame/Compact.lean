@@ -17,6 +17,7 @@ namespace Lieb.Frame
 open Matrix Finset
 open scoped ComplexOrder Matrix.Norms.Elementwise
 
+/-- The complex square matrix type used in the frame estimates. -/
 abbrev Mat (n : ℕ) := Matrix (Fin n) (Fin n) ℂ
 
 variable {n : ℕ}
@@ -40,6 +41,7 @@ theorem entry_le_trace {X : Mat n} (hX : X.PosSemidef) (i j : Fin n) :
       nlinarith [sq_nonneg (‖u i r‖ - ‖u j r‖)]
     _ ≤ _ := by rw [← sum_div, sum_add_distrib]; linarith [hd i, hd j]
 
+/-- The positive semidefinite matrices below a prescribed trace cap. -/
 @[expose] def sectionAt (n : ℕ) (R : ℝ) := {X : Mat n | X.PosSemidef ∧ X.trace.re ≤ R}
 
 theorem compact_section {R : ℝ} (hR : 0 ≤ R) : IsCompact (sectionAt n R) := by

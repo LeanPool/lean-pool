@@ -16,17 +16,22 @@ open Matrix Finset Phase Matching
 open scoped ComplexConjugate
 variable {n : ℕ} {V A : Mat n} {q : Fin n → ℝ} {M : ℝ}
 
+/-- The squared magnitude of an off-diagonal entry, with zero on the diagonal. -/
 @[expose] noncomputable def off (A : Mat n) (i j : Fin n) :=
   if i = j then 0 else ‖A i j‖^2
 
+/-- The weighted squared magnitude of a column. -/
 @[expose] noncomputable def load (A : Mat n) (q : Fin n → ℝ) (i : Fin n) :=
   ∑ j, q j * ‖A j i‖^2
 
+/-- The retention-weighted off-diagonal mass of one row. -/
 @[expose] noncomputable def rowSq (A : Mat n) (q : Fin n → ℝ) (i : Fin n) :=
   ∑ j, q i * q j * off A i j
 
+/-- The total retention-weighted off-diagonal mass. -/
 @[expose] noncomputable def mass (A : Mat n) (q : Fin n → ℝ) := ∑ i, rowSq A q i
 
+/-- The factor that relates a coordinate to its retention weight. -/
 @[expose] noncomputable def ratio (x : ℝ) := 2 / (1+x^2)
 
 theorem retention_eq (x : ℝ) : retention x = x * ratio x := by

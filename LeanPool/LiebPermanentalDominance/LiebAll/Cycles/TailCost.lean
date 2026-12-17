@@ -54,16 +54,20 @@ theorem charCoeff_sq_le_scalar (p : Nat.Partition n) (hl : l ≤ n) (hm : 2 ≤ 
   · rw [charCoeff, mass_impossible _ (by omega), mul_zero, zero_pow (by decide : 2 ≠ 0)]
     positivity
 
+/-- The fixed-point scale used to estimate the tail of the cycle expansion. -/
 @[expose] def tailScale : ℕ := 10^40
 
+/-- The rounded upper bound for the contribution of one tail support size. -/
 @[expose] def tailTerm (t : Targets) (m l : ℕ) : ℕ :=
   let e := t.cost l
   rootBound (tailScale^2 * e.1 * scalar (m/2) l) (10^e.2)
 
+/-- The sum of the first j tail terms, starting at support size 141. -/
 @[expose] def tailCost (t : Targets) (m : ℕ) : ℕ → ℕ
   | 0 => 0
   | j+1 => tailCost t m j + tailTerm t m (j+141)
 
+/-- Checks the range and the final exponential bound for the medium-band tail. -/
 @[expose] def tailCheck (t : Targets) (m : ℕ) : Bool :=
   decide (13*m < 250*2^30 ∧
     101 * upperExp tailScale (13*m) 250 * tailCost t m (m-140) ≤ 5 * tailScale^2)

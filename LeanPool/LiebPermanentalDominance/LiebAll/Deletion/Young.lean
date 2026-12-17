@@ -24,7 +24,9 @@ open scoped ComplexConjugate
 
 variable {z j k : ℝ}
 
+/-- The weight of the first distinguished coordinate at correlation z. -/
 @[expose] noncomputable def leftWeight (z : ℝ) := (1+z)/2
+/-- The weight of the second distinguished coordinate at correlation z. -/
 @[expose] noncomputable def rightWeight (z : ℝ) := (1-z)/2
 
 /-- The diagonal part of the integral on a single squared monomial. -/
@@ -32,9 +34,11 @@ variable {z j k : ℝ}
   leftWeight z ^ 2 * (j+1)*(j+2) + rightWeight z ^ 2 * (k+1)*(k+2) -
     8/5 * (leftWeight z * (j+1) + rightWeight z * (k+1)) + 3/5
 
+/-- The forward endpoint weight in the adjacent-monomial comparison. -/
 @[expose] noncomputable def forward (z j k : ℝ) :=
   rightWeight z ^ 2 * k*(k-1)*(j+1)/(j+1+shift z)
 
+/-- The backward endpoint weight in the adjacent-monomial comparison. -/
 @[expose] noncomputable def backward (z j : ℝ) :=
   leftWeight z ^ 2 * j*(j-1+shift z)
 
@@ -88,6 +92,7 @@ theorem transfer (hz : 0 ≤ z) (hu : z ≤ 1) (hj : 0 ≤ j) (hk : 0 ≤ k)
     field_simp
     ring
 
+/-- The diagonal Gaussian moment of the two-coordinate monomial. -/
 @[expose] noncomputable def weight (i : ℕ × ℕ) : ℝ := i.1.factorial * (i.2.factorial : ℝ)
 
 theorem weight_nonneg (i : ℕ × ℕ) : 0 ≤ weight i := by unfold weight; positivity

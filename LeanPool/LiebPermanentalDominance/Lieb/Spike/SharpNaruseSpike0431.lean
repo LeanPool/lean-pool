@@ -865,11 +865,17 @@ chord of the hyperbolic branch). `N = 0` signals failure. -/
 /-- The content state after `k` cells: running product of `Y = m ℓ(m)`, the sum of the slope
 bounds, the sum of the ratio errors, the last `Y` as a fraction, and a success flag. -/
 structure CState where
+  /-- The running content product in mantissa and exponent form. -/
   prod : ℕ × ℤ
+  /-- The accumulated fixed-point upper bounds on the content slopes. -/
   kb : ℕ
+  /-- The accumulated fixed-point variation between consecutive content values. -/
   tv : ℕ
+  /-- The numerator of the last content grid value. -/
   lastN : ℕ
+  /-- The denominator of the last content grid value. -/
   lastD : ℕ
+  /-- Whether the content numerator was positive at every processed cell. -/
   ok : Bool
 
 /-- One content cell. -/

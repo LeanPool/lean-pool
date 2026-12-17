@@ -25,14 +25,17 @@ open Lieb Real Finset
 
 variable {m n k : ℕ}
 
+/-- Checks the short coefficients and partial support costs against the band allowance. -/
 @[expose] def frontCheck (d : Band) (t : Targets) (i : ℕ) : Bool :=
   decide (20 * (t.head (i+1) + partialCost t d.top (i+1) 140) ≤
     19 * d.coeffs[i]?.getD 0)
 
+/-- Checks the coefficient count, bounding lines and tail bound for a medium-order band. -/
 @[expose] def mediumCheck (d : Band) (t : Targets) : Bool :=
   decide (d.coeffs.length = 70) && verify units d.coeffs d.top d.start d.blocks &&
     tailCheck t d.top
 
+/-- The part of the coefficient sum from support sizes at most 140. -/
 @[expose] noncomputable def front (p : Nat.Partition n) (R : ℝ) (k : ℕ) : ℝ :=
   ∑ l ∈ Icc 2 n with l ≤ 140, if hl : l ≤ n then charCoeff p hl k (15/4) R else 0
 

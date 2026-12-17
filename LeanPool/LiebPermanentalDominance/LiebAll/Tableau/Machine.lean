@@ -22,11 +22,16 @@ namespace Lieb.Tableau
 
 namespace Machine
 
+/-- The order range and initial moment enclosures supplied to the character recurrence. -/
 structure Input where
+  /-- The least order for which the moment enclosures are valid. -/
   lo : ℕ
+  /-- The greatest order for which the moment enclosures are valid. -/
   hi : ℕ
+  /-- The signed fixed-point interval for each initial moment. -/
   moments : ℕ → Box
 
+/-- The two interval entries indexed by residual cycle size, cycle lengths and moment degree. -/
 abbrev Table := ℕ → List ℕ → ℕ → Box × Box
 
 variable (u : Input) (v : Table)
@@ -44,6 +49,7 @@ has already been absorbed into the leading term. -/
 @[expose] def cuts (r : ℕ) (q : List ℕ) (d : ℕ) : Box :=
   Box.sum r fun j => (v j ((r-j+1) :: q) d).1
 
+/-- The fixed-point contribution of a cycle type, using the initial moment for the empty type. -/
 @[expose] def fixed (q : List ℕ) (d : ℕ) : Box :=
   match q with
   | [] => u.moments d
@@ -52,6 +58,7 @@ has already been absorbed into the leading term. -/
     if d = 0 then init.add (Box.divide u.lo u.hi (Box.times q.sum init).neg)
     else ((u.moments d).product init).add (Box.divide u.lo u.hi (joins v 0 q d).neg)
 
+/-- The leading recurrence contribution at a specified residual size and moment degree. -/
 @[expose] def leading (r : ℕ) (q : List ℕ) (d : ℕ) : Box :=
   match r with
   | 0 => fixed u v q d
@@ -61,6 +68,7 @@ has already been absorbed into the leading term. -/
     ((v (m+1) q (d+1)).2.sub (cuts v m q d)).add
       (Box.divide u.lo u.hi (weight.sub (joins v (m+2) q d)))
 
+/-- Combines the recurrence contributions for the next pair of interval entries. -/
 @[expose] def step : Table := fun r q d =>
   let a := leading u v r q d
   let b := match r, d with
@@ -78,11 +86,13 @@ structure Admissible (u : Input) (p : Nat.Partition n) (z : ℂ) (H : ℕ) : Pro
   norm : n * z^2 = 1
   moment : ∀ i d, d ≤ H → (u.moments d).Contains (markedTrace p z i (starPoly d) 1)
 
+/-- The ordered size list of the cycle blocks. -/
 @[expose] def lengths (cs : List (List (Fin n))) := cs.map List.length
 
 theorem lengths_sum (cs : List (List (Fin n))) : (lengths cs).sum = cs.flatten.length :=
   List.length_flatten.symm
 
+/-- Whether every listed cycle block has at least two vertices. -/
 @[expose] def Blocks (cs : List (List (Fin n))) : Prop := ∀ a ∈ cs, 2 ≤ a.length
 
 theorem Blocks.ne {cs : List (List (Fin n))} (hb : Blocks cs) (j : Fin cs.length) :
@@ -94,6 +104,7 @@ theorem Blocks.ne {cs : List (List (Fin n))} (hb : Blocks cs) (j : Fin cs.length
 theorem Blocks.erase {cs : List (List (Fin n))} (hb : Blocks cs) (j : ℕ) :
     Blocks (cs.eraseIdx j) := fun _ h => hb _ (List.mem_of_mem_eraseIdx h)
 
+/-- The assertion that the indexed table intervals contain the relevant character statistics. -/
 @[expose] def Encloses (p : Nat.Partition n) (z : ℂ) (v : Table)
     (i : Fin n) (xs : List (Fin n)) (cs : List (List (Fin n))) (d : ℕ) : Prop :=
   (v xs.length (lengths cs) d).1.Contains (markedY p z i (starPoly d) xs cs) ∧
@@ -126,6 +137,7 @@ theorem markedY_perm {cs bs : List (List (Fin n))} (h : cs.Perm bs)
   simp only [markedY, List.length_append, h.flatten.length_eq, h.length_eq, cycleTrace,
     cycles_perm h hc]
 
+/-- Indexes the interval table by the nondecreasing list of cycle lengths. -/
 @[expose] def sorted (v : Table) : Table := fun r q d => v r q.mergeSort d
 
 theorem Sound.sorted {t : ℕ} {v : Table} (hv : Sound p z H t v) :

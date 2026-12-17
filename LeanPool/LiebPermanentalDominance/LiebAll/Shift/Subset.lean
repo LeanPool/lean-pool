@@ -17,6 +17,8 @@ open scoped ComplexOrder
 
 variable {n : ℕ} {V : Mat n} {w : Fin n → ℂ}
 
+/-- Existence of a shift witness meeting both the response and probability bounds at every
+nonnegative shift. -/
 @[expose] def Calibrated : Prop :=
   ∀ u : ℝ, 0 ≤ u → ∃ p : Witness u, exp (Response.f u) ≤ p.G 1 ∧ Response.g u ≤ p.prob
 
@@ -41,6 +43,7 @@ theorem support (hd : ∀ i, (V * Vᴴ) i i = 1)
   intro i _
   by_cases h : i ∈ S <;> simp [r,h]
 
+/-- The constant-factor witness with zero interpolation and zero defect. -/
 noncomputable def inactive (u : ℝ) : Witness u :=
   ⟨0,1,0,fun _ => 0,le_rfl,zero_le_one,one_pos,le_rfl,⟨0,by simp⟩,
     ⟨measurable_const,fun _ => by simp,fun _ => by simp⟩,fun r _ => ⟨1,by simp⟩⟩

@@ -11,6 +11,7 @@ public import LeanPool.LiebPermanentalDominance.LiebAll.Rank.TwelveScan
 public section
 namespace LiebAll.Rank.Twelve
 
+/-- The full strips requiring plans beyond the base comparison. -/
 @[expose] def remaining : List (List ℕ) := [
   [20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9],
   [20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 8],

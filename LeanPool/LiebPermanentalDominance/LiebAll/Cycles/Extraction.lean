@@ -24,6 +24,7 @@ open Lieb Tableau Finset Real
 
 variable {n l k r : ℕ} {p q s N : ℝ}
 
+/-- The real floor factor at position j in the cost product. -/
 @[expose] noncomputable def floorRate (q s : ℝ) (r j : ℕ) : ℝ :=
   s - q * (j+1)/r
 

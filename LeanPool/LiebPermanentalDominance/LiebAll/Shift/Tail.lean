@@ -20,6 +20,8 @@ open MeasureTheory Real Set
 
 variable {a b d M T : ℝ} {f : ℝ → ℝ} {P : ℝ → ℝ → Prop}
 
+/-- Existence of a controlled tail function satisfying the pointwise property and the required
+moment bounds. -/
 @[expose] def Tail (P : ℝ → ℝ → Prop) (a M T : ℝ) : Prop :=
   ∃ f : ℝ → ℝ, Controlled f ∧ (∀ r, a ≤ r → P r (f r)) ∧
     M ≤ moment f 0 a ∧ ∀ k : ℕ, a^k*T ≤ moment f (k+1) a
@@ -28,6 +30,7 @@ theorem Tail.zero (hp : ∀ r, a ≤ r → P r 0) : Tail P a 0 0 := by
   refine ⟨fun _ => 0, ⟨measurable_const, 0, fun _ _ => by simp⟩, hp, ?_, ?_⟩ <;>
     simp [moment]
 
+/-- Extends a tail function by a constant up to the chosen cutoff. -/
 @[expose] noncomputable def prepend (b d : ℝ) (f : ℝ → ℝ) (x : ℝ) :=
   if x ≤ b then d else f x
 

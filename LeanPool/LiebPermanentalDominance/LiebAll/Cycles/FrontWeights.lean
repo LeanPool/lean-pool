@@ -16,14 +16,17 @@ namespace LiebAll.Cycles.Mesh
 
 open Lieb Bands Finset
 
+/-- The common denominator for the rounded matching coefficients. -/
 @[expose] def factorScale : ℕ := units * 10^14
 
 theorem factorScale_pos : 0 < factorScale := by decide +kernel
 
+/-- A rounded upper bound on the rescaled matching coefficient at support size m. -/
 @[expose] def matchWeight (m k : ℕ) : ℕ :=
   if m = 0 then ceilDiv (factorScale * 128^k) (225^k)
   else ceilDiv (factorScale * 128^k * (m/2).descFactorial k) (225^k * (m/2)^k)
 
+/-- The support-size contribution to one coefficient budget. -/
 @[expose] def piece (z : Cell) (u : Targets) (k l : ℕ) : ℕ :=
   if initialSize z < l ∧ 2*k ≤ l then
     let e := target z u l
@@ -31,10 +34,12 @@ theorem factorScale_pos : 0 < factorScale := by decide +kernel
       (10^e.2 * 128^l * l.factorial)
   else 0
 
+/-- The cumulative support-size contributions through the last scanned index. -/
 @[expose] def pieces (z : Cell) (u : Targets) (k : ℕ) : ℕ → ℕ
   | 0 => 0
   | l+1 => pieces z u k l + piece z u k (l+1)
 
+/-- The coefficient allowance combining the short prefix with support sizes through 220. -/
 @[expose] def budget (z : Cell) (u : Targets) (k : ℕ) : ℕ :=
   10^14 * u.head k + pieces z u k 220
 

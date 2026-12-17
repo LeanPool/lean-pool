@@ -21,19 +21,25 @@ open scoped ComplexConjugate
 
 variable {n : ℕ} {κ : Type} [Fintype κ] [DecidableEq κ] {c : ℝ}
 
+/-- The product of the shifted squared magnitudes used to clear reciprocal factors. -/
 @[expose] noncomputable def weight (c : ℝ) (η : Fin n → ℂ) :=
   ∏ i, (‖η i‖^2 + c)
 
+/-- The entry of the quadratic form after all coordinate factors except the indicated slots are
+included. -/
 @[expose] noncomputable def cofactor (c : ℝ) (η : Fin n → ℂ) (j k : Fin n) :=
   ∏ l, ((if l = k then 1 else η l) * (if l = j then 1 else star (η l)) +
     (if ¬l = k ∧ ¬l = j then (c : ℂ) else 0))
 
+/-- The cofactor quadratic form evaluated on the given vector. -/
 @[expose] noncomputable def quad (c : ℝ) (η u : Fin n → ℂ) :=
   ∑ j, star (u j) * ∑ k, cofactor c η j k * u k
 
+/-- The representation of a matrix as the Gram product of b with a scalar diagonal shift. -/
 @[expose] def Model (c : ℝ) (b : Matrix (Fin n) κ ℂ) (D : Matrix (Fin n) (Fin n) ℂ) : Prop :=
   ∀ i j, D i j = (∑ r, b i r * star (b j r)) + if i = j then (c : ℂ) else 0
 
+/-- Removes one row from the factor matrix. -/
 @[expose] def erase (b : Matrix (Fin (n + 1)) κ ℂ) (i : Fin (n + 1)) :=
   b.submatrix i.succAbove id
 

@@ -14,8 +14,11 @@ public section
 namespace Lieb.Response
 open Real
 
+/-- The affine threshold used to select parameters for the response comparison. -/
 @[expose] noncomputable def w (q : ℝ) := 59/100 - (59/100-14/100)*q
 
+/-- The scalar inequality comparing the linear-plus-retention bound with the two averaged
+responses. -/
 @[expose] def Holds (x q : ℝ) : Prop :=
   b*x*q + α * (Frame.ratio q ^ 2 - 1) * q * (15/4-q) ≤
     (1-θ) * (ψ 0 (a*x) - D*L q*Δ q (a*x)) + θ*ψ (L q) (p*x) + log (Phase.retention q)

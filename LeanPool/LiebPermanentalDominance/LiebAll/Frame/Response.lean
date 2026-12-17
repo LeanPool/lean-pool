@@ -19,8 +19,10 @@ namespace Lieb.Frame
 open Filter Set Topology
 variable {r s x : ℝ}
 
+/-- The clipped rational response that equals one below the row threshold. -/
 @[expose] noncomputable def response (r s x : ℝ) := s / (s + max (x-r) 0)
 
+/-- The integrated row response with initial value zero. -/
 @[expose] noncomputable def potential (r s x : ℝ) := ∫ t in (0:ℝ)..x, response r s t
 
 theorem response_pos (r x : ℝ) (hs : 0 < s) : 0 < response r s x := by

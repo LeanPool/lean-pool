@@ -99,6 +99,7 @@ private theorem binomial_test_of_prod_rhoB_self_le_one {r q b K0 : ℕ}
   exact_mod_cast hfin
 
 
+/-- Checks the factorial product comparison used to screen a width. -/
 @[expose] def widthCheck (r q : ℕ) : Bool :=
   let k := 2 * (q / 2)
   decide (block (fun j => (r+j)*(2*q-2-j)) k ≤ block (fun j => (r+3*q-2-j)*(q-j)) k)
@@ -125,6 +126,7 @@ theorem width_drop {n r : ℕ} (p : Nat.Partition n)
   rw [block_prod, block_prod] at h'
   exact_mod_cast h'
 
+/-- Checks the screened widths for a given height cap after removing the listed exceptions. -/
 @[expose] def ordinaryWidths (r : ℕ) (exc : List ℕ) : Bool :=
   (List.range 42).all fun q => decide (q ≤ r) || exc.contains q || widthCheck r q
 

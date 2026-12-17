@@ -19,6 +19,7 @@ namespace LiebAll.Cycles.Mesh
 
 open Lieb YoungDiagram Real Tableau Bands
 
+/-- The scaled ratio of width to height required at each infinite-order tier. -/
 @[expose] def widthFactor (n : ℕ) : ℕ :=
   if n ≤ 1295 then 2500 else if n ≤ 2400 then 2680 else if n ≤ 6399 then 3080 else 4076
 

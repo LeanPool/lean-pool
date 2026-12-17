@@ -14,14 +14,23 @@ namespace Lieb.Response
 namespace Bound
 open Real Scalar
 
+/-- The exact rational scale of the first response component. -/
 @[expose] def A : Frac := ⟨926,100,by decide⟩
+/-- The exact rational scale of the second response component. -/
 @[expose] def P : Frac := ⟨1014,1000,by decide⟩
+/-- The rational normalized mixture scale in the checker. -/
 @[expose] def B : Frac := ⟨7050072,3750000,by decide⟩
+/-- The exact rational coefficient of the retention-ratio correction. -/
 @[expose] def K : Frac := ⟨1399245243,25000000000,by decide⟩
+/-- The exact weight of the second response term. -/
 @[expose] def T : Frac := ⟨268,1000,by decide⟩
+/-- The complementary weight of the first response term. -/
 @[expose] def S : Frac := ⟨732,1000,by decide⟩
+/-- The largest slope parameter allowed in the finite response checker. -/
 @[expose] def M : Frac := ⟨15,4,by decide⟩
+/-- The rational expression for the retention ratio. -/
 @[expose] def ratio (q : Frac) := 2/(1+q*q)
+/-- The rational quadratic penalty in the response comparison. -/
 @[expose] def penalty (q : Frac) := (⟨2442,10000,by decide⟩ : Frac)*q*(M-q)
 
 theorem A_eq : A.val = a := by norm_num [A,a,Frac.val_mk]
@@ -43,25 +52,34 @@ theorem penalty_eq {q : Frac} (hq : q.val ≤ 1) : (penalty q).val = L q.val := 
 
 /-- Endpoints for the shift, retention and product of the two. -/
 structure Box where
+  /-- The lower endpoint of the response argument. -/
   x : Frac
+  /-- The upper endpoint of the response argument. -/
   y : Frac
+  /-- The lower endpoint of the slope parameter. -/
   l : Frac
+  /-- The upper endpoint of the slope parameter. -/
   h : Frac
+  /-- An upper bound on the linear cost input over the box. -/
   cost : Frac
 
 namespace Box
 
 variable (d : Box)
 
+/-- The lower response estimate obtained from the two mixture terms. -/
 @[expose] def gain := S*mass (A*d.x) 0 + T*mass (P*d.x) (penalty d.h)
 
+/-- The upper cost estimate including the retention correction and the truncated loss. -/
 @[expose] def price :=
   B*d.cost + K*(ratio d.l*ratio d.l-1)*d.h*(M-d.h) +
     S*retained*penalty d.h*loss d.h (A*d.y)
 
+/-- Checks the directed-rounding conditions for the response bound on the box. -/
 @[expose] def check : Bool :=
   d.price.valid && d.price.up.le (d.l * ratio d.h * d.gain.down)
 
+/-- The domain and bounding inequalities relating a real input to a checked box. -/
 structure Contains (x q : ℝ) : Prop where
   hp : 0 < d.x.val
   hx : d.x.val ≤ x

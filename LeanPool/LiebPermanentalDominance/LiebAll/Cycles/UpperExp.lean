@@ -22,8 +22,10 @@ namespace LiebAll.Cycles
 
 open Real
 
+/-- Ceiling division of natural numbers for the positive denominators in the certificates. -/
 @[expose] def ceilDiv (a b : ℕ) := (a + (b-1)) / b
 
+/-- Repeated squaring at fixed scale K with upward rounding at each step. -/
 @[expose] def squareUp (K v : ℕ) : ℕ → ℕ
   | 0 => v
   | j+1 =>
@@ -43,6 +45,7 @@ theorem squareUp_ge {K v : ℕ} (hK : 0 < K) {x : ℝ} (hv : K * exp x ≤ v) (j
     rw [show (2:ℝ)^(j+1)*x = 2^j*x + 2^j*x by rw [pow_succ]; ring, exp_add]
     exact le_of_eq (by ring)
 
+/-- The fixed-point exponential upper bound formed by upward-rounded squaring. -/
 @[expose] def upperExp (K a b : ℕ) : ℕ :=
   squareUp K (ceilDiv (K * (b*2^30)) (b*2^30-a)) 30
 

@@ -30,11 +30,14 @@ open scoped ComplexConjugate
 
 variable {N : ℕ} {ζ : ℂ} {y : ℝ}
 
+/-- The scalar Laurent weight for summing over the N-point phase grid. -/
 @[expose] noncomputable def measure (N : ℕ) (y : ℝ) (z : ℂ) : ℂ :=
   (1 + y * z)^2 / (N * (2 * (y : ℂ) * z))
 
+/-- The correction to the Laurent weight at a path endpoint. -/
 @[expose] noncomputable def endpoint (y : ℝ) (z : ℂ) : ℂ := 2 * y * z / (1 + y * z)
 
+/-- The scalar retention factor entering the norm of the phase weight. -/
 @[expose] noncomputable def retention (y : ℝ) := 2 * y / (1 + y^2)
 
 theorem phase_norm (hζ : IsPrimitiveRoot ζ N) (hN : 1 < N) (i : Fin N) :

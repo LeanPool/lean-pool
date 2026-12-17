@@ -19,6 +19,7 @@ open Real Finset Lieb
 
 variable {n h w q r a b : ℕ}
 
+/-- The integer slope inequality in the relaxed hook estimate. -/
 @[expose] def slopeCheck (h w q : ℕ) : Bool :=
   decide ((w+q+2*h)^(w-h) * h^h ≤ (2*(h+1))^(w-h) * (h+2*(w-h))^h)
 
@@ -39,10 +40,12 @@ theorem slopeCheck_sound (hh : 0 < h) (hw : h ≤ w) (ht : slopeCheck h w q = tr
     field_simp
   rwa [log_pow, log_pow, Nat.cast_sub hw, ← he] at hl
 
+/-- Checks the factorial comparison for the two adjacent rectangular shapes. -/
 @[expose] def rectCheck (n h q r a b : ℕ) : Bool :=
   decide ((rect q h ^ (h-r) * rect (q+1) h ^ r)^2 * scale ≤
     (rect 0 h ^ h)^2 * n.factorial^h * lower (a*n*h) b)
 
+/-- Combines the slope and rectangle checks for the hook-product bound. -/
 @[expose] def hookCheck (n h w a b : ℕ) : Bool :=
   slopeCheck h w (n/h) && rectCheck n h (n/h) (n%h) a b
 

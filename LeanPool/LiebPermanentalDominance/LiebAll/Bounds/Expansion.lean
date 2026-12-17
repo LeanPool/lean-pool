@@ -22,6 +22,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {k b : ℕ}
 @[expose] noncomputable def scale (D : Matrix ι ι ℂ) (y : ι → ℝ) : Matrix ι ι ℂ :=
   Matrix.of fun i j => Real.sqrt (y i) * D i j * Real.sqrt (y j)
 
+/-- The product of matrix entries along a path from i to j through the ordered intermediate
+vertices. -/
 @[expose] noncomputable def chain (D : Matrix ι ι ℂ) (i j : ι) (u : Fin k → ι) : ℂ :=
   ∏ t : Fin (k+1), D (Fin.cons (α := fun _ => ι) i u t) (Fin.snoc (α := fun _ => ι) u j t)
 
@@ -64,6 +66,7 @@ theorem path_sum (D : Matrix ι ι ℂ) (y : ι → ℝ) (hy : ∀ i, 0 < y i) (
 open scoped ComplexConjugate
 variable {m : Fin b → ℕ}
 
+/-- The product of all path weights with the corresponding two endpoint factors. -/
 @[expose] noncomputable def pathTerm (A : Fin b → ι → ℂ) (D : Matrix ι ι ℂ)
     (p q : Fin b → ι) (u : ∀ l, Fin (m l) → ι) :=
   ∏ l, A l (p l) * chain D (p l) (q l) (u l) * conj (A l (q l))

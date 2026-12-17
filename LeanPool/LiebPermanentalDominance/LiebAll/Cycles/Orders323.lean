@@ -13,6 +13,7 @@ public section
 
 namespace LiebAll.Cycles.Bands
 
+/-- Cycle-coefficient target sequences for the comparison band ending at order 323. -/
 @[expose] def targets323 : Targets where
   short :=
     [(247,4), (626,6), (170,7), (500,9), (160,10), (539,12), (177,13),
@@ -63,6 +64,7 @@ namespace LiebAll.Cycles.Bands
      (136,543), (962,546), (684,548), (484,550), (341,552), (240,554), (169,556),
      (118,558), (818,561)]
 
+/-- Bounds for the exponential comparison through order 323. -/
 @[expose] def to323 : Band where
   top := 323
   entries :=
@@ -81,6 +83,8 @@ namespace LiebAll.Cycles.Bands
     [(.base, 107), (.base, 124), (.low, 129), (.low, 156), (.mid, 261),
      (.mid, 570), (.high, 800)]
 
+/-- Tableau support and moment bounds for orders 272 through 288 used in the finite cycle
+comparison. -/
 @[expose] def cell288b4 : Cell where
   lo := 272
   hi := 288
@@ -94,6 +98,8 @@ namespace LiebAll.Cycles.Bands
      (618,18), (150,19), (282,21), (662,23), (146,24), (359,26), (908,28),
      (248,29), (712,31), (217,32), (699,34), (238,35)]
 
+/-- Tableau support and moment bounds for orders 272 through 288 used in the finite cycle
+comparison. -/
 @[expose] def cell288b6 : Cell where
   lo := 272
   hi := 288
@@ -107,6 +113,8 @@ namespace LiebAll.Cycles.Bands
      (192,18), (385,20), (777,22), (168,23), (381,25), (918,27), (237,28),
      (644,30), (187,31), (570,33), (184,34), (625,36)]
 
+/-- Tableau support and moment bounds for orders 289 through 323 used in the finite cycle
+comparison. -/
 @[expose] def cell323b4 : Cell where
   lo := 289
   hi := 323
@@ -120,6 +128,8 @@ namespace LiebAll.Cycles.Bands
      (465,18), (112,19), (191,21), (425,23), (866,25), (199,26), (465,28),
      (117,29), (307,31), (856,33), (252,34), (778,36)]
 
+/-- Tableau support and moment bounds for orders 289 through 323 used in the finite cycle
+comparison. -/
 @[expose] def cell323b7 : Cell where
   lo := 289
   hi := 323

@@ -17,14 +17,17 @@ open scoped ComplexOrder
 
 variable {n : ℕ} {V : Mat n} {w : Fin n → ℂ}
 
+/-- The affine radial factor evaluated at one coordinate of the sample. -/
 @[expose] noncomputable def affine (V : Mat n) {w : Fin n → ℂ}
     (p : ∀ i, Witness (‖(V *ᵥ w) i‖ ^ 2)) (z : Fin n → ℂ) (i : Fin n) :=
   (p i).G (‖(V *ᵥ z) i‖^2)
 
+/-- The contribution obtained by replacing one coordinate factor with its radial defect. -/
 @[expose] noncomputable def error (V : Mat n) {w : Fin n → ℂ}
     (p : ∀ i, Witness (‖(V *ᵥ w) i‖ ^ 2)) (i : Fin n) (z : Fin n → ℂ) :=
   (∏ j ∈ univ.erase i, affine V p z j) * (p i).d (‖(V *ᵥ z) i‖^2)
 
+/-- The product of the affine factors across all coordinates. -/
 @[expose] noncomputable def total (V : Mat n) {w : Fin n → ℂ}
     (p : ∀ i, Witness (‖(V *ᵥ w) i‖ ^ 2)) (z : Fin n → ℂ) :=
   ∏ i, affine V p z i

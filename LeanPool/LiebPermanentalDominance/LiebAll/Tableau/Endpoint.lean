@@ -22,11 +22,13 @@ namespace Machine
 
 namespace Frac
 
+/-- The integer numerator sequence for the upper endpoint recurrence. -/
 @[expose] def numer (b : Frac) : ℕ → ℤ
   | 0 => 1
   | 1 => b.num
   | j+2 => b.num * numer b (j+1) - b.den^2 * numer b j
 
+/-- The rational endpoint bound at the given moment index. -/
 @[expose] def endpoint (b : Frac) (j : ℕ) : Frac :=
   ⟨numer b j, b.den^j, pow_pos b.pos _⟩
 
@@ -41,6 +43,7 @@ theorem val_endpoint (b : Frac) (j : ℕ) : (endpoint b j).val = starValue b.val
       Nat.cast_pow, Nat.cast_mul, pow_succ]
     field_simp
 
+/-- The reciprocal on positive fractions, constructed by exchanging numerator and denominator. -/
 @[expose] def recip (a : Frac) := ofPair (a.den, a.num.toNat)
 
 theorem val_recip {a : Frac} (h : 0 < a.val) : a.recip.val = a.val⁻¹ := by
@@ -56,8 +59,10 @@ namespace Data
 
 open Frac
 
+/-- The larger of two and the input support limit. -/
 @[expose] def edge (d : Data) := upper 2 (ofPair d.a)
 
+/-- The rational slope bound for the moment comparison at index j. -/
 @[expose] def slopeAt (d : Data) (j : ℕ) : Frac :=
   let b := d.edge
   upper (ofPair ((j+1)^2, 4*(j+2))) ((b.endpoint j - 1) * b.recip * b.recip)

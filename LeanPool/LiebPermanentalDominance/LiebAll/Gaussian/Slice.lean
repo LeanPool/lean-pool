@@ -17,9 +17,11 @@ open Matrix MeasureTheory
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 variable {w : ι → ℂ}
 
+/-- The matrix that keeps the orthogonal component and supplies a new independent coordinate. -/
 @[expose] noncomputable def replace (w : ι → ℂ) : Matrix ι (ι ⊕ Unit) ℂ :=
   fromCols (1 - vecMulVec (star w) w) (of fun i _ => star (w i))
 
+/-- Subtracts the component of z in the distinguished complex direction. -/
 @[expose] noncomputable def perp (w z : ι → ℂ) : ι → ℂ :=
   z - (w ⬝ᵥ z) • star w
 

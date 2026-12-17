@@ -16,8 +16,10 @@ open MeasureTheory Real Set
 
 variable {t h l m v : ℝ}
 
+/-- The affine interpolation between one and the radial variable. -/
 @[expose] noncomputable def factor (t x : ℝ) := 1-t+t*x
 
+/-- The centered reciprocal-affine expression used in the radial moment estimate. -/
 @[expose] noncomputable def test (t m v x : ℝ) :=
   1 / factor t x + v * factor t x - (m+v)
 
@@ -54,6 +56,7 @@ theorem factor_integral (k : ℕ) (t : ℝ) :
   push_cast
   ring
 
+/-- The Gaussian radial moment weighted by the reciprocal interpolation factor. -/
 @[expose] noncomputable def inverseMass (k : ℕ) (t : ℝ) :=
    ∫ z : ℂ, ‖z‖ ^ (2*k) * (1/factor t (‖z‖^2)) ∂stdComplexGaussianOne
 

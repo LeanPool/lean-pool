@@ -16,6 +16,7 @@ namespace Lieb.Durfee
 
 variable {N d : ℕ}
 
+/-- The Young diagram formed by retaining just the first d rows. -/
 public noncomputable def truncateRows (α : YoungDiagram) (d : ℕ) : YoungDiagram :=
   YoungAux.ofRowFun (fun i => if i < d then α.rowLen i else 0)
     (by
@@ -75,6 +76,7 @@ private theorem prod_last (f : Fin (d + 1) → Fin (d + 1) → ℝ) :
   rw [Fin.prod_univ_castSucc]
   simp
 
+/-- The product of lower fractional bounds associated with the truncated diagram. -/
 public noncomputable def minFraction (α : YoungDiagram) (d : ℕ) : ℝ :=
   ∏ i : Fin d, ((d-i.val : ℕ) : ℝ) / ((α.rowLen i + (d-i.val) - α.rowLen d : ℕ) : ℝ)
 

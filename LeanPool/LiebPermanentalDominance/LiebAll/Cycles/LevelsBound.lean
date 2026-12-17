@@ -19,6 +19,7 @@ open Finset
 
 variable {v : Prices} {e : Levels} {i j : ℕ} {f : ℕ → ℚ}
 
+/-- The bounds and monotonicity required of a removal profile. -/
 structure Heights (v : Prices) (i : ℕ) (f : ℕ → ℚ) : Prop where
   anti : AntitoneOn f (Set.Iio i)
   lower : ∀ s < i, 1 ≤ f s

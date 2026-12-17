@@ -46,6 +46,8 @@ theorem slice {w : ι → ℂ} (hw : w ⬝ᵥ star w = 1 ∨ w = 0)
     simpa only [Function.comp_apply, replace_apply] using he
   · simpa [perp] using hi
 
+/-- Replaces the two distinguished components of z with the specified independent plane
+coordinates. -/
 @[expose] noncomputable def plane (u v z : ι → ℂ) (w : Plane) :=
   perp v (perp u z) + w.1 • star u + w.2 • star v
 

@@ -53,6 +53,7 @@ theorem egf_le_horner (p : List ℕ) (a b k : ℕ) (hb : 0 < b) :
 
 theorem scale_pos : 0 < scale := by decide +kernel
 
+/-- A fixed-point lower power obtained by repeated squaring and downward rounding. -/
 @[expose] def squareDown (v : ℕ) : ℕ → ℕ
   | 0 => v
   | k+1 =>

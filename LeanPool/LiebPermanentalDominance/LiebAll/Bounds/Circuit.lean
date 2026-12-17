@@ -20,9 +20,12 @@ open scoped ComplexConjugate
 variable {a b : ℕ} {k : Fin b → ℕ} {ι : Type*}
 
 open scoped Classical in
+/-- The fixed circuit positions for both endpoints of each short edge and the first endpoint of
+each long path. -/
 abbrev Fixed (a b : ℕ) := (Fin a × Bool) ⊕ Fin b
 
 open scoped Classical in
+/-- Places the fixed positions and free slots in their corresponding circuit positions. -/
 @[expose] def arrange (a : ℕ) (k : Fin b → ℕ) : Fixed a b ⊕ Slots k → Circuit a k
   | .inl (.inl x) => .inl x
   | .inl (.inr l) => .inr ⟨l,0⟩
@@ -45,6 +48,7 @@ theorem arrange_surjective (a : ℕ) (k : Fin b → ℕ) : Function.Surjective (
       | succ t => exact ⟨.inr (.inr ⟨l,t⟩),rfl⟩
 
 open scoped Classical in
+/-- The bijection assembling the fixed and free circuit positions. -/
 noncomputable def arrangeEquiv (a : ℕ) (k : Fin b → ℕ) : Fixed a b ⊕ Slots k ≃ Circuit a k :=
   Equiv.ofBijective (arrange a k) <| (Fintype.bijective_iff_surjective_and_card _).mpr
     ⟨arrange_surjective a k, by
@@ -71,15 +75,18 @@ theorem cycle_chain (D : Matrix ι ι ℂ) {m : ℕ} (v : Fin (m + 3) → ι) :
     | cast t => rw [Fin.snoc_castSucc]; rfl
 
 open scoped Classical in
+/-- The product of both directed weights on each fixed short edge. -/
 @[expose] noncomputable def shortTerm (D : Matrix ι ι ℂ) (f : Fixed a b ↪ ι) :=
   ∏ i, D (f (.inl (i,false))) (f (.inl (i,true))) *
     D (f (.inl (i,true))) (f (.inl (i,false)))
 
 open scoped Classical in
+/-- The weight from the fixed first vertex of a long path to a vertex in the free set. -/
 @[expose] noncomputable def pivot (D : Matrix ι ι ℂ) (f : Fixed a b ↪ ι)
     (l : Fin b) (j : Rest f) := D (f (.inr l)) j
 
 open scoped Classical in
+/-- The submatrix on vertices outside the fixed circuit positions. -/
 @[expose] noncomputable def restrict (D : Matrix ι ι ℂ) (f : Fixed a b ↪ ι) :=
   D.submatrix (fun i : Rest f => i.val) (fun i : Rest f => i.val)
 

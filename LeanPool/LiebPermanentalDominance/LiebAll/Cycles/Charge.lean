@@ -177,6 +177,7 @@ theorem sum_le_of_groups {ι : Type*} (s : Finset ι) (n : ℕ) (c : ℕ → ℝ
   rw [← sum_mul]
   exact mul_le_of_le_one_left (sub_nonneg.mpr (one_le_exp hP)) hbudget
 
+/-- The four comparison lines available to the certificate checker. -/
 @[expose] def Line.all : Finset Line := {.base, .low, .mid, .high}
 
 theorem Line.mem_all (l : Line) : l ∈ Line.all := by cases l <;> decide

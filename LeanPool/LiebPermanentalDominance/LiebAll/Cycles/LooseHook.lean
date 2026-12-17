@@ -80,6 +80,7 @@ theorem loose_log_hooks_le (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ h)
     show (∑ i, fac (q+1 + b i)) = log (rect (q+1) h : ℝ) from (log_rect ..).symm] at hf
   linarith only [hf,hg,hp]
 
+/-- The relaxed slope inequality with a scaled lower correction in the hook comparison. -/
 @[expose] def looseSlope (h w q : ℕ) : Bool :=
   decide ((w+q+2*h)^(w-h) * h^h * scale ≤
     (2*(h+1))^(w-h) * (h+2*(w-h))^h * lower (w-h) 10)

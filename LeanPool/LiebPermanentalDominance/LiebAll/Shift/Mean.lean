@@ -14,10 +14,12 @@ public section
 namespace Lieb.Shift
 open MeasureTheory Real Set
 
+/-- Lebesgue measure restricted to one full phase period. -/
 @[expose] noncomputable def arc : Measure ℝ := volume.restrict (Ioc 0 (2*π))
 
 instance : IsFiniteMeasure arc := by unfold arc; infer_instance
 
+/-- The unit complex factor associated with the phase angle t. -/
 @[expose] noncomputable def phase := circleMap 0 1
 
 theorem phase_norm (t : ℝ) : ‖phase t‖ = 1 := by simp [phase]

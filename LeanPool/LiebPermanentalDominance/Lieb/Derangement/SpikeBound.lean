@@ -129,21 +129,21 @@ theorem optExt_submatrix_some {m : ℕ} (D : Matrix κ κ ℂ) (L : Fin m → κ
 variable {N : ℕ}
 
 /-- The positions that carry a colour. -/
-@[expose] def usedSet [DecidableEq κ] (c : Fin N → Option κ) : Finset (Fin N) :=
+@[expose] def usedSet (c : Fin N → Option κ) : Finset (Fin N) :=
   univ.filter fun i => c i ≠ none
 
 /-- The number of uncoloured positions. -/
-@[expose] def noneCount [DecidableEq κ] (c : Fin N → Option κ) : ℕ :=
+@[expose] def noneCount (c : Fin N → Option κ) : ℕ :=
   (univ.filter fun i => c i = none).card
 
 /-- The matrix of a colouring: `D(c i, c j)` on the coloured positions and the identity on the
 others. -/
-@[expose] noncomputable def spikeMat [DecidableEq κ] (D : Matrix κ κ ℂ)
+@[expose] noncomputable def spikeMat (D : Matrix κ κ ℂ)
     (c : Fin N → Option κ) : Matrix (Fin N) (Fin N) ℂ :=
   blockDiag (usedSet c) ((optExt D).submatrix c c) 1
 
 /-- The spike sum `∑_c (#uncoloured)! / N! ⋅ I_ν(D[c] ⊕ 1)` over partial colourings `c`. -/
-@[expose] noncomputable def spikeSum [Fintype κ] [DecidableEq κ]
+@[expose] noncomputable def spikeSum [Fintype κ]
     (ν : Nat.Partition N) (D : Matrix κ κ ℂ) : ℂ :=
   ∑ c : Fin N → Option κ,
     ((noneCount c).factorial / N.factorial : ℂ) * normImmanant ν (spikeMat D c)

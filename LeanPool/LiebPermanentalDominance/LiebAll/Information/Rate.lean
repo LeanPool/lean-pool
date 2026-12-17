@@ -20,6 +20,7 @@ open scoped ComplexOrder
 
 variable {n : ℕ} {l t h R m v : ℝ} {A : Mat (n + 2)}
 
+/-- The bounds on the scaled mass and trace quantities required by the information inequality. -/
 structure Rate (l h R W Y S : ℝ) : Prop where
   nonneg : 0 ≤ Y
   le : Y ≤ W

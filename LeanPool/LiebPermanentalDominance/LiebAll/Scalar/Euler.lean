@@ -15,6 +15,7 @@ public section
 namespace Lieb.Scalar
 open Real LiebAll.Cycles
 
+/-- The initial harmonic sum rounded upward at the integer scale S. -/
 @[expose] def harmonicUp (S : ℕ) : ℕ → ℕ
   | 0 => 0
   | k+1 => harmonicUp S k + ceilDiv S (k+1)

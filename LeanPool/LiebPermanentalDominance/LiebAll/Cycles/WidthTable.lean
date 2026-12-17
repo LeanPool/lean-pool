@@ -18,6 +18,7 @@ public section
 
 namespace LiebAll.Rank
 
+/-- The short and medium order width-bound table indexed by band, order and height. -/
 @[expose] def widthRows : List (List (List Nat)) :=
   [[[12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],

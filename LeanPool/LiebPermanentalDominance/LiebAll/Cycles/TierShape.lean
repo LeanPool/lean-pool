@@ -20,6 +20,7 @@ namespace LiebAll.Cycles.Mesh
 
 open Lieb YoungDiagram Real Tableau Bands
 
+/-- The numerical inequalities needed to derive the width, moment and hook estimates of a tier. -/
 structure Tier.Valid (t : Tier) : Prop where
   width : 0 < fraction t.w
   cap : (fraction t.w)^2 ≤ coeff t.A
@@ -43,6 +44,7 @@ theorem hook_check {w Z : ℕ} (hz : 1000000 ≤ Z)
 
 variable {n h : ℕ} {p : Nat.Partition n} {t : Tier}
 
+/-- The tier bounds together with the normalized width, content and row conditions of a shape. -/
 structure Tier.Shape (t : Tier) (p : Nat.Partition n) : Prop extends t.Bounds p where
   width : (((ofPartition p).rowLen 0 - 1 : ℕ) : ℝ) ≤ fraction t.w * sqrt n
   linear : 2 * (contentSum p : ℝ) ≤ fraction t.c * n * sqrt n

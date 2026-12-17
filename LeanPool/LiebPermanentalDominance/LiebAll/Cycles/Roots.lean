@@ -18,16 +18,21 @@ namespace LiebAll.Cycles.Mesh
 
 open Finset
 
+/-- Fixed-point denominator for the comparison of mesh rates. -/
 @[expose] def precision : ℕ := 10^12
 
 theorem precision_pos : 0 < precision := by decide
 
+/-- Decodes mesh parameters recorded in thousandths. -/
 @[expose] noncomputable def fraction (x : ℕ) : ℝ := (x:ℝ)/1000
 
+/-- Decodes mesh coefficients recorded in millionths. -/
 @[expose] noncomputable def coeff (x : ℕ) : ℝ := (x:ℝ)/1000000
 
+/-- The real slope of a comparison line used for the mesh estimate. -/
 @[expose] noncomputable def slope (b : Line) : ℝ := (b.slope:ℝ)/denominator
 
+/-- The real cost coefficient of a comparison line used for the mesh estimate. -/
 @[expose] noncomputable def cost (b : Line) : ℝ := (b.cost:ℝ)/denominator
 
 theorem slope_pos (b : Line) : 0 < slope b := by
@@ -36,6 +41,8 @@ theorem slope_pos (b : Line) : 0 < slope b := by
   unfold slope
   positivity
 
+/-- An integer upper bound for the positive root of the monic quadratic with linear coefficient −a
+and constant −b. -/
 @[expose] def quadratic (a b : ℕ) := ceilDiv (a + rootBound (a^2 + 4*b) 1) 2
 
 theorem quadratic_ge (a b : ℕ) :
@@ -51,12 +58,15 @@ theorem quadratic_ge (a b : ℕ) :
     (show (rootBound (a^2+4*b) 1:ℝ) ≤ 2 * quadratic a b - a by linarith only [hx])
   linarith only [h, he]
 
+/-- The upward-rounded linear-rate coefficient in fixed-point units. -/
 @[expose] def first (N : ℕ) := ceilDiv (precision*225) (16*N)
 
+/-- The upward-rounded pairing coefficient in squared fixed-point units. -/
 @[expose] def second (b : Line) (N q r j : ℕ) :=
   let v := min ((q*(j+1)*N + 2000*r)*20) (3000*r*N)
   ceilDiv (precision^2*v*denominator^2) (20000*r*N*4*b.slope^2*N)
 
+/-- The explicit upper bound on the quadratic comparison root for a mesh cell. -/
 @[expose] def root (b : Line) (N q r j : ℕ) := quadratic (first N) (second b N q r j)
 
 variable {N q r : ℕ}

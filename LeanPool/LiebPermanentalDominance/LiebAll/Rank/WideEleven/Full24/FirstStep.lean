@@ -14,6 +14,7 @@ public section
 
 namespace LiebAll.Rank
 
+/-- Runs the full-strip check with the first selected entry fixed. -/
 @[expose] def firstChoice (q r D i : ℕ) : Bool :=
   let x := (q - r) + i
   let hi := 2 * q - 2

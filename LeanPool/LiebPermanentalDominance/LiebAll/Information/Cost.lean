@@ -17,6 +17,7 @@ open scoped ComplexOrder
 
 variable {n : ℕ} {κ : Type} [Fintype κ] [DecidableEq κ] {t m v : ℝ}
 
+/-- Scales the factor matrix by the square root of the interpolation parameter. -/
 @[expose] noncomputable def scaled (t : ℝ) (V : Matrix (Fin n) κ ℂ) :=
   (Real.sqrt t : ℂ) • V
 
@@ -45,6 +46,7 @@ theorem scaled_model (ht : 0 < t) (V : Matrix (Fin n) κ ℂ) :
 
 variable {D : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ} {V : Matrix (Fin (n + 1)) κ ℂ}
 
+/-- The reciprocal-squared row contribution after clearing the common weight product. -/
 @[expose] noncomputable def term (c : ℝ) (η : Fin (n + 1) → ℂ) (j : Fin (n + 1)) :=
   weight c η / (‖η j‖^2+c)^2
 

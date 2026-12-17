@@ -44,12 +44,14 @@ theorem filter_path_terms (hζ : IsPrimitiveRoot ζ N) (hodd : Odd N)
     rcases not_and_or.mp h with h|h <;> simp [outer, h, he]
 
 open scoped Classical in
+/-- The path expansion summand indexed by one assignment to the endpoint and interior slots. -/
 @[expose] noncomputable def slotTerm (k : Fin b → ℕ) (A : Fin b → ι → ℂ)
     (D : Matrix ι ι ℂ) (f : Slots k → ι) :=
   pathTerm A D (fun i => f (.inl (.inl i))) (fun i => f (.inl (.inr i)))
     (fun l t => f (.inr ⟨l,t⟩) : ∀ l, Fin (k l) → ι)
 
 open scoped Classical in
+/-- Packages separate endpoint and interior labelings as a single slot labeling. -/
 def slotEquiv (k : Fin b → ℕ) :
     (Fin b → ι) × (Fin b → ι) × (∀ l, Fin (k l) → ι) ≃ (Slots k → ι) where
   toFun x := labels x.1 x.2.1 x.2.2

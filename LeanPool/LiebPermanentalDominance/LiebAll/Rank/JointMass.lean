@@ -19,6 +19,7 @@ open Finset Lieb Lieb.Durfee Lieb.SWD Lieb.Durfee.HD7 Matrix
 open scoped ComplexOrder
 
 open scoped Classical in
+/-- The size-k subsets of a candidate strip that are legal horizontal removals. -/
 public noncomputable def marks (γ : YoungDiagram) (T : Finset (ℕ × ℕ)) (k : ℕ) :=
   (T.powersetCard k).filter (IsLegalRemoval γ)
 
@@ -32,6 +33,7 @@ variable {s n k : ℕ} {γ : Nat.Partition s}
     {J T : Finset (ℕ × ℕ)}
 
 open scoped Classical in
+/-- The sector mass pooled over the legal removals contributing to a fixed mark. -/
 public noncomputable def pool (γ : Nat.Partition s) (a : (Fin s → Fin (n + 2)) → ℂ)
     (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) (J : Finset (ℕ × ℕ)) : ℝ :=
   (∏ x ∈ J, (((n + 2 : ℕ) : ℝ) + boxContent x)) * sectorMass γ a w (markedContractionFactor (n +

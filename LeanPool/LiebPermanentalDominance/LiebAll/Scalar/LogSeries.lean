@@ -15,6 +15,7 @@ public section
 namespace Lieb.Scalar
 open Real Finset
 
+/-- The integer approximation of a partial odd-denominator power series. -/
 @[expose] def series (S : ℕ) (x : Frac) : ℕ → ℕ → ℕ
   | 0, _ => 0
   | n+1, k => S / (2*k+1) + (x.num * series S x n (k+1)) / x.den
@@ -44,6 +45,7 @@ theorem series_bound (S : ℕ) (x : Frac) (n k : ℕ) :
       ring
     · simpa [div_eq_mul_inv] using floor_div S (2*k+1)
 
+/-- The rational logarithmic-series bound used in the average resolvent estimate. -/
 @[expose] def logRatio (a : Frac) :=
   let b := a + 2
   let z := a / b

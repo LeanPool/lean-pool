@@ -16,6 +16,7 @@ open scoped ComplexOrder
 
 variable {n : ℕ} {V X : Mat n} {q : Fin n → ℝ}
 
+/-- The correlated complex Gaussian sample scaled for the shifted comparison. -/
 @[expose] noncomputable def sample (Y : Mat n) (t : ℝ) (z : Fin n → ℂ) :=
   (↑(√t):ℂ) • (Y *ᵥ z)
 

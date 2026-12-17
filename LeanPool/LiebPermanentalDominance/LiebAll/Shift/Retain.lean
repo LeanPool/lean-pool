@@ -18,6 +18,7 @@ open scoped ComplexOrder
 
 variable {n : ℕ} {V : Mat n} {q : Fin n → ℝ}
 
+/-- The unit diagonal and positivity assumptions for the shifted frame estimate. -/
 structure Setup (V : Mat n) (q : Fin n → ℝ) : Prop where
   diag : ∀ i, (V * Vᴴ) i i = 1
   pos : ∀ i, 0 < q i

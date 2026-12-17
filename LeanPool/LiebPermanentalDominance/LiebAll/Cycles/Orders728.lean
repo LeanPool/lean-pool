@@ -13,6 +13,7 @@ public section
 
 namespace LiebAll.Cycles.Bands
 
+/-- Cycle-coefficient target sequences for the comparison band ending at order 728. -/
 @[expose] def targets728 : Targets where
   short :=
     [(195,4), (365,6), (699,8), (137,9), (273,11), (554,13), (115,14),
@@ -121,6 +122,7 @@ namespace LiebAll.Cycles.Bands
      (729,1439), (275,1441), (104,1443), (387,1446), (146,1448), (544,1451), (204,1453),
      (759,1456)]
 
+/-- Bounds for the exponential comparison through order 728. -/
 @[expose] def to728 : Band where
   top := 728
   entries :=
@@ -138,6 +140,8 @@ namespace LiebAll.Cycles.Bands
   blocks :=
     [(.base, 176), (.base, 386), (.mid, 800)]
 
+/-- Tableau support and moment bounds for orders 676 through 728 used in the finite cycle
+comparison. -/
 @[expose] def cell728 : Cell where
   lo := 676
   hi := 728

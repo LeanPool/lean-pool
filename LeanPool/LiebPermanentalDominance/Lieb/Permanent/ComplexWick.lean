@@ -79,8 +79,10 @@ open scoped ComplexOrder RealInnerProductSpace
 namespace Lieb
 
 
+/-- The density of a standard circular complex Gaussian with respect to planar Lebesgue measure. -/
 @[expose] noncomputable def complexGaussianPDF (z : ℂ) : ℝ := Real.pi⁻¹ * Real.exp (-‖z‖ ^ 2)
 
+/-- The law of two independent centered real Gaussians of variance one half as a complex variable. -/
 @[expose] noncomputable def stdComplexGaussianOne : Measure ℂ :=
   ((gaussianReal 0 (1 / 2 : NNReal)).prod (gaussianReal 0 (1 / 2 : NNReal))).map
     Complex.measurableEquivRealProd.symm
@@ -300,6 +302,7 @@ theorem card_perm_comp_eq {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype
     rw [← hσ]
     exact (Fintype.card_congr (σ.subtypeEquiv fun i => Iff.rfl)).symm
 
+/-- The product law of independent standard complex Gaussian coordinates indexed by κ. -/
 @[expose] noncomputable def stdComplexGaussian (κ : Type*) [Fintype κ] : Measure (κ → ℂ) :=
   Measure.pi fun _ => stdComplexGaussianOne
 

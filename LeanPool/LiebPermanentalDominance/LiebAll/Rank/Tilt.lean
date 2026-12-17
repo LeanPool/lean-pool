@@ -60,8 +60,10 @@ theorem tilt_gain {q k : ℕ} {γ : YoungDiagram}
   push_cast
   exact le_of_eq (by ring)
 
+/-- The sum of reflected tip coordinates relative to the width-fourteen cutoff. -/
 @[expose] def tipSum (S : Finset ℕ) := ∑ x ∈ S, (27-x)
 
+/-- The correction exponent for the size-k mark in the width-fourteen tilt. -/
 @[expose] def phase (k : ℕ) := 7*k*(14-k)
 
 theorem tipSum_eq {γ : YoungDiagram} {J : Finset (ℕ × ℕ)}

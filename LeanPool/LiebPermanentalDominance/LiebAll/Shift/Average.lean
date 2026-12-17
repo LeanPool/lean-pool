@@ -17,6 +17,7 @@ open scoped ComplexOrder
 
 variable {n : ℕ}
 
+/-- Integrability and the expected value of a function under product complex Gaussian measure. -/
 structure Average (F : (Fin n → ℂ) → ℝ) (v : ℝ) : Prop where
   integ : Integrable F (stdComplexGaussian (Fin n))
   eq : ∫ z, F z ∂stdComplexGaussian (Fin n) = v

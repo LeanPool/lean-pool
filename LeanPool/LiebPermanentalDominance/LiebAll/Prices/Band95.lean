@@ -12,7 +12,8 @@ public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band69
 public section
 namespace LiebAll.PricesData
 
-@[expose] def p80_0 : Checked :=
+/-- Checked payment for width 80, region 0 of the schedule, with height-index cap 30. -/
+@[expose] def payment80Region0 : Checked :=
   ⟨⟨80, 30, 2240, 2240, 1, 100000000000000000000, 84275906606400000000,
       [(78, 1, 15723993393500000000), (78, 2, 15723993393500000000),
        (78, 3, 15723993393500000000), (78, 4, 15723993393500000000),
@@ -36,9 +37,11 @@ namespace LiebAll.PricesData
        (80, 62, 15723993393500000000), (80, 63, 15723993393500000000),
        (80, 64, 15723993393500000000)]⟩, by decide +kernel⟩
 
-@[expose] def row80 : List Checked := [p80_0]
+/-- Checked payments for width 80 in the order of their scheduled regions. -/
+@[expose] def row80 : List Checked := [payment80Region0]
 
-@[expose] def p81_0 : Checked :=
+/-- Checked payment for width 81, region 0 of the schedule, with height-index cap 31. -/
+@[expose] def payment81Region0 : Checked :=
   ⟨⟨81, 31, 2319, 2319, 1, 100000000000000000000, 91931416514700000000,
       [(80, 33, 8068483485200000000), (80, 34, 8068483485200000000),
        (80, 35, 8068483485200000000), (80, 36, 8068483485200000000),
@@ -56,9 +59,11 @@ namespace LiebAll.PricesData
        (80, 59, 8068483485200000000), (80, 60, 8068483485200000000),
        (80, 61, 8068483485200000000)]⟩, by decide +kernel⟩
 
-@[expose] def row81 : List Checked := [p81_0]
+/-- Checked payments for width 81 in the order of their scheduled regions. -/
+@[expose] def row81 : List Checked := [payment81Region0]
 
-@[expose] def p82_0 : Checked :=
+/-- Checked payment for width 82, region 0 of the schedule, with height-index cap 31. -/
+@[expose] def payment82Region0 : Checked :=
   ⟨⟨82, 31, 2318, 2318, 1, 100000000000000000000, 59927260890300000000,
       [(80, 28, 1190859148600000000), (82, 33, 17859714099500000000),
        (82, 34, 40072639109600000000), (82, 35, 40072639109600000000),
@@ -78,9 +83,11 @@ namespace LiebAll.PricesData
        (82, 62, 40072639109600000000), (82, 63, 40072639109600000000),
        (82, 64, 40072639109600000000), (82, 65, 40072639109600000000)]⟩, by decide +kernel⟩
 
-@[expose] def row82 : List Checked := [p82_0]
+/-- Checked payments for width 82 in the order of their scheduled regions. -/
+@[expose] def row82 : List Checked := [payment82Region0]
 
-@[expose] def p83_0 : Checked :=
+/-- Checked payment for width 83, region 0 of the schedule, with height-index cap 32. -/
+@[expose] def payment83Region0 : Checked :=
   ⟨⟨83, 32, 2317, 2317, 1, 100000000000000000000, 87497789837200000000,
       [(82, 17, 12502110162700000000), (82, 18, 12502110162700000000),
        (82, 19, 12502110162700000000), (82, 20, 12502110162700000000),
@@ -105,9 +112,11 @@ namespace LiebAll.PricesData
        (82, 60, 12502110162700000000), (82, 61, 12502110162700000000),
        (82, 62, 12502110162700000000)]⟩, by decide +kernel⟩
 
-@[expose] def row83 : List Checked := [p83_0]
+/-- Checked payments for width 83 in the order of their scheduled regions. -/
+@[expose] def row83 : List Checked := [payment83Region0]
 
-@[expose] def p84_0 : Checked :=
+/-- Checked payment for width 84, region 0 of the schedule, with height-index cap 32. -/
+@[expose] def payment84Region0 : Checked :=
   ⟨⟨84, 32, 1211, 1211, 1, 100000000000000000000, 10000000000000000000,
       [(82, 7, 89999910000000000000), (82, 9, 89999910000000000000),
        (82, 11, 89999910000000000000), (82, 12, 89999910000000000000),
@@ -125,7 +134,8 @@ namespace LiebAll.PricesData
        (84, 64, 89999910000000000000), (84, 65, 89999910000000000000),
        (84, 66, 89999910000000000000), (84, 67, 89999910000000000000)]⟩, by decide +kernel⟩
 
-@[expose] def p84_1 : Checked :=
+/-- Checked payment for width 84, region 1 of the schedule, with height-index cap 30. -/
+@[expose] def payment84Region1 : Checked :=
   ⟨⟨84, 30, 2316, 2316, 1, 100000000000000000000, 86039917464900000000,
       [(82, 1, 13959982535000000000), (82, 2, 13959982535000000000),
        (84, 45, 2290397808200000000), (84, 46, 13959982535000000000),
@@ -141,9 +151,11 @@ namespace LiebAll.PricesData
        (84, 65, 13959982535000000000), (84, 66, 13959982535000000000),
        (84, 67, 13959982535000000000), (84, 68, 13959982535000000000)]⟩, by decide +kernel⟩
 
-@[expose] def row84 : List Checked := [p84_0, p84_1]
+/-- Checked payments for width 84 in the order of their scheduled regions. -/
+@[expose] def row84 : List Checked := [payment84Region0, payment84Region1]
 
-@[expose] def p85_0 : Checked :=
+/-- Checked payment for width 85, region 0 of the schedule, with height-index cap 32. -/
+@[expose] def payment85Region0 : Checked :=
   ⟨⟨85, 32, 2315, 2315, 1, 100000000000000000000, 94669820836000000000,
       [(84, 33, 5330079163900000000), (84, 34, 5330079163900000000),
        (84, 37, 5330079163900000000), (84, 38, 5330079163900000000),
@@ -159,9 +171,11 @@ namespace LiebAll.PricesData
        (84, 60, 5330079163900000000), (84, 61, 5330079163900000000),
        (84, 62, 5330079163900000000), (84, 63, 5330079163900000000)]⟩, by decide +kernel⟩
 
-@[expose] def row85 : List Checked := [p85_0]
+/-- Checked payments for width 85 in the order of their scheduled regions. -/
+@[expose] def row85 : List Checked := [payment85Region0]
 
-@[expose] def p86_0 : Checked :=
+/-- Checked payment for width 86, region 0 of the schedule, with height-index cap 33. -/
+@[expose] def payment86Region0 : Checked :=
   ⟨⟨86, 33, 1209, 1209, 1, 100000000000000000000, 12886152973000000000,
       [(84, 28, 87113747026900000000), (84, 34, 31195566164400000000),
        (84, 38, 87113747026900000000), (84, 39, 87113747026900000000),
@@ -179,7 +193,8 @@ namespace LiebAll.PricesData
        (86, 65, 87113747026900000000), (86, 66, 87113747026900000000),
        (86, 67, 87113747026900000000), (86, 68, 87113747026900000000)]⟩, by decide +kernel⟩
 
-@[expose] def p86_1 : Checked :=
+/-- Checked payment for width 86, region 1 of the schedule, with height-index cap 31. -/
+@[expose] def payment86Region1 : Checked :=
   ⟨⟨86, 31, 2314, 2314, 1, 100000000000000000000, 86296942683700000000,
       [(86, 45, 13702957316200000000), (86, 46, 13702957316200000000),
        (86, 47, 13702957316200000000), (86, 48, 13702957316200000000),
@@ -195,9 +210,11 @@ namespace LiebAll.PricesData
        (86, 67, 13702957316200000000), (86, 68, 13702957316200000000),
        (86, 69, 13702957316200000000)]⟩, by decide +kernel⟩
 
-@[expose] def row86 : List Checked := [p86_0, p86_1]
+/-- Checked payments for width 86 in the order of their scheduled regions. -/
+@[expose] def row86 : List Checked := [payment86Region0, payment86Region1]
 
-@[expose] def p87_0 : Checked :=
+/-- Checked payment for width 87, region 0 of the schedule, with height-index cap 33. -/
+@[expose] def payment87Region0 : Checked :=
   ⟨⟨87, 33, 2349, 2349, 1, 100000000000000000000, 87635854843100000000,
       [(86, 37, 12364045156800000000), (86, 38, 12364045156800000000),
        (86, 39, 12364045156800000000), (86, 40, 12364045156800000000),
@@ -215,9 +232,11 @@ namespace LiebAll.PricesData
        (86, 63, 12364045156800000000), (86, 64, 12364045156800000000),
        (86, 65, 12364045156800000000), (86, 66, 12364045156800000000)]⟩, by decide +kernel⟩
 
-@[expose] def row87 : List Checked := [p87_0]
+/-- Checked payments for width 87 in the order of their scheduled regions. -/
+@[expose] def row87 : List Checked := [payment87Region0]
 
-@[expose] def p88_0 : Checked :=
+/-- Checked payment for width 88, region 0 of the schedule, with height-index cap 34. -/
+@[expose] def payment88Region0 : Checked :=
   ⟨⟨88, 34, 1207, 1207, 1, 100000000000000000000, 87750709948000000000,
       [(86, 11, 12249190051900000000), (86, 12, 12249190051900000000),
        (86, 19, 12249190051900000000), (86, 20, 12249190051900000000),
@@ -226,7 +245,8 @@ namespace LiebAll.PricesData
        (86, 44, 12249190051900000000), (86, 45, 12249190051900000000),
        (86, 47, 12249190051900000000), (88, 39, 12249190051900000000)]⟩, by decide +kernel⟩
 
-@[expose] def p88_1 : Checked :=
+/-- Checked payment for width 88, region 1 of the schedule, with height-index cap 31. -/
+@[expose] def payment88Region1 : Checked :=
   ⟨⟨88, 31, 2376, 2376, 1, 100000000000000000000, 92774142866800000000,
       [(88, 48, 7225757133100000000), (88, 49, 7225757133100000000),
        (88, 50, 7225757133100000000), (88, 51, 7225757133100000000),
@@ -241,9 +261,11 @@ namespace LiebAll.PricesData
        (88, 68, 7225757133100000000), (88, 69, 7225757133100000000),
        (88, 70, 7225757133100000000), (88, 71, 7225757133100000000)]⟩, by decide +kernel⟩
 
-@[expose] def row88 : List Checked := [p88_0, p88_1]
+/-- Checked payments for width 88 in the order of their scheduled regions. -/
+@[expose] def row88 : List Checked := [payment88Region0, payment88Region1]
 
-@[expose] def p89_0 : Checked :=
+/-- Checked payment for width 89, region 0 of the schedule, with height-index cap 34. -/
+@[expose] def payment89Region0 : Checked :=
   ⟨⟨89, 34, 2403, 2403, 1, 100000000000000000000, 76196895130100000000,
       [(88, 36, 19766194609700000000), (88, 37, 23803004869800000000),
        (88, 38, 23803004869800000000), (88, 39, 23803004869800000000),
@@ -262,9 +284,11 @@ namespace LiebAll.PricesData
        (88, 64, 23803004869800000000), (88, 65, 23803004869800000000),
        (88, 66, 23803004869800000000), (88, 67, 23803004869800000000)]⟩, by decide +kernel⟩
 
-@[expose] def row89 : List Checked := [p89_0]
+/-- Checked payments for width 89 in the order of their scheduled regions. -/
+@[expose] def row89 : List Checked := [payment89Region0]
 
-@[expose] def p90_0 : Checked :=
+/-- Checked payment for width 90, region 0 of the schedule, with height-index cap 34. -/
+@[expose] def payment90Region0 : Checked :=
   ⟨⟨90, 34, 1205, 1205, 1, 100000000000000000000, 18368140610200000000,
       [(88, 40, 68930446353500000000), (88, 45, 81631759389700000000),
        (88, 47, 81631759389700000000), (90, 51, 81631759389700000000),
@@ -277,7 +301,8 @@ namespace LiebAll.PricesData
        (90, 68, 81631759389700000000), (90, 69, 81631759389700000000),
        (90, 70, 81631759389700000000)]⟩, by decide +kernel⟩
 
-@[expose] def p90_1 : Checked :=
+/-- Checked payment for width 90, region 1 of the schedule, with height-index cap 32. -/
+@[expose] def payment90Region1 : Checked :=
   ⟨⟨90, 32, 2520, 2520, 1, 100000000000000000000, 89940651441300000000,
       [(90, 48, 10059248558600000000), (90, 49, 10059248558600000000),
        (90, 50, 10059248558600000000), (90, 51, 10059248558600000000),
@@ -293,9 +318,11 @@ namespace LiebAll.PricesData
        (90, 70, 10059248558600000000), (90, 71, 10059248558600000000),
        (90, 72, 10059248558600000000)]⟩, by decide +kernel⟩
 
-@[expose] def row90 : List Checked := [p90_0, p90_1]
+/-- Checked payments for width 90 in the order of their scheduled regions. -/
+@[expose] def row90 : List Checked := [payment90Region0, payment90Region1]
 
-@[expose] def p91_0 : Checked :=
+/-- Checked payment for width 91, region 0 of the schedule, with height-index cap 34. -/
+@[expose] def payment91Region0 : Checked :=
   ⟨⟨91, 34, 2548, 2548, 1, 100000000000000000000, 94966915481900000000,
       [(90, 38, 5032984518000000000), (90, 39, 5032984518000000000),
        (90, 40, 5032984518000000000), (90, 41, 5032984518000000000),
@@ -313,9 +340,11 @@ namespace LiebAll.PricesData
        (90, 65, 5032984518000000000), (90, 66, 5032984518000000000),
        (90, 67, 5032984518000000000), (90, 69, 5032984518000000000)]⟩, by decide +kernel⟩
 
-@[expose] def row91 : List Checked := [p91_0]
+/-- Checked payments for width 91 in the order of their scheduled regions. -/
+@[expose] def row91 : List Checked := [payment91Region0]
 
-@[expose] def p92_0 : Checked :=
+/-- Checked payment for width 92, region 0 of the schedule, with height-index cap 34. -/
+@[expose] def payment92Region0 : Checked :=
   ⟨⟨92, 34, 2576, 2576, 1, 100000000000000000000, 81075165587200000000,
       [(90, 8, 18924734412700000000), (90, 9, 18924734412700000000),
        (90, 10, 18924734412700000000), (90, 11, 18924734412700000000),
@@ -339,9 +368,11 @@ namespace LiebAll.PricesData
        (92, 70, 18924734412700000000), (92, 71, 18924734412700000000),
        (92, 72, 18924734412700000000)]⟩, by decide +kernel⟩
 
-@[expose] def row92 : List Checked := [p92_0]
+/-- Checked payments for width 92 in the order of their scheduled regions. -/
+@[expose] def row92 : List Checked := [payment92Region0]
 
-@[expose] def p93_0 : Checked :=
+/-- Checked payment for width 93, region 0 of the schedule, with height-index cap 34. -/
+@[expose] def payment93Region0 : Checked :=
   ⟨⟨93, 34, 2697, 2697, 1, 100000000000000000000, 94841432103400000000,
       [(92, 45, 5158467896500000000), (92, 46, 5158467896500000000),
        (92, 48, 5158467896500000000), (92, 49, 5158467896500000000),
@@ -356,9 +387,11 @@ namespace LiebAll.PricesData
        (92, 66, 5158467896500000000), (92, 67, 5158467896500000000),
        (92, 68, 5158467896500000000), (92, 69, 5158467896500000000)]⟩, by decide +kernel⟩
 
-@[expose] def row93 : List Checked := [p93_0]
+/-- Checked payments for width 93 in the order of their scheduled regions. -/
+@[expose] def row93 : List Checked := [payment93Region0]
 
-@[expose] def p94_0 : Checked :=
+/-- Checked payment for width 94, region 0 of the schedule, with height-index cap 34. -/
+@[expose] def payment94Region0 : Checked :=
   ⟨⟨94, 34, 2726, 2726, 1, 100000000000000000000, 85612502896700000000,
       [(92, 4, 14387397103200000000), (92, 5, 14387397103200000000),
        (92, 6, 14387397103200000000), (92, 7, 14387397103200000000),
@@ -380,9 +413,11 @@ namespace LiebAll.PricesData
        (94, 72, 14387397103200000000), (94, 73, 14387397103200000000),
        (94, 74, 14387397103200000000)]⟩, by decide +kernel⟩
 
-@[expose] def row94 : List Checked := [p94_0]
+/-- Checked payments for width 94 in the order of their scheduled regions. -/
+@[expose] def row94 : List Checked := [payment94Region0]
 
-@[expose] def p95_0 : Checked :=
+/-- Checked payment for width 95, region 0 of the schedule, with height-index cap 34. -/
+@[expose] def payment95Region0 : Checked :=
   ⟨⟨95, 34, 2755, 2755, 1, 100000000000000000000, 64071516869100000000,
       [(94, 45, 4032329971900000000), (94, 57, 35928383130800000000),
        (94, 61, 35928383130800000000), (94, 62, 35928383130800000000),
@@ -390,6 +425,7 @@ namespace LiebAll.PricesData
        (94, 65, 35928383130800000000), (94, 66, 35928383130800000000),
        (94, 67, 35928383130800000000), (94, 68, 35928383130800000000)]⟩, by decide +kernel⟩
 
-@[expose] def row95 : List Checked := [p95_0]
+/-- Checked payments for width 95 in the order of their scheduled regions. -/
+@[expose] def row95 : List Checked := [payment95Region0]
 
 end LiebAll.PricesData

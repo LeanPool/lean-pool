@@ -14,8 +14,11 @@ public section
 namespace Lieb.Scalar
 open LiebAll.Cycles Real
 
+/-- A nonnegative fraction with a positive denominator, used for exact scalar certificates. -/
 structure Frac where
+  /-- The numerator of the nonnegative fraction. -/
   num : ℕ
+  /-- The positive denominator of the fraction. -/
   den : ℕ
   pos : 0 < den
 
@@ -31,12 +34,18 @@ instance : Mul Frac := ⟨fun x y =>
   ⟨x.num*y.num,x.den*y.den,Nat.mul_pos x.pos y.pos⟩⟩
 instance : Div Frac := ⟨fun x y =>
   ⟨x.num*y.den,x.den*max y.num 1,Nat.mul_pos x.pos (by omega)⟩⟩
+/-- Compares fractions using their cross products. -/
 @[expose] def le (x y : Frac) : Bool := decide (x.num*y.den ≤ y.num*x.den)
+/-- Chooses the lesser of two nonnegative fractions. -/
 @[expose] def min (x y : Frac) := if x.le y then x else y
+/-- The fixed-point upper bound on the exponential of a fraction. -/
 @[expose] def up (x : Frac) : Frac := ⟨upperExp scale x.num x.den,scale,scale_pos⟩
+/-- The fixed-point lower bound on the exponential of a fraction. -/
 @[expose] def down (x : Frac) : Frac := ⟨lower x.num x.den,scale,scale_pos⟩
+/-- Checks the argument range needed by the repeated-squaring upper bound. -/
 @[expose] def valid (x : Frac) : Bool := decide (x.num < x.den*2^30)
 
+/-- The real value of the exact fraction. -/
 @[expose] noncomputable def val (x : Frac) := x.num / (x.den:ℝ)
 
 variable {x y : Frac}

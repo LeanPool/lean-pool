@@ -31,23 +31,28 @@ inductive Line
   | high
   deriving DecidableEq, Repr
 
+/-- The common denominator of the affine comparison lines. -/
 @[expose] def denominator : ℕ := 5000000
 
+/-- The numerator of the slope of a comparison line. -/
 @[expose] def Line.slope : Line → ℕ
   | .base => 279849
   | .low => 500000
   | .mid => 600000
   | .high => 700000
 
+/-- The numerator of the order-dependent deduction in a comparison line. -/
 @[expose] def Line.cost : Line → ℕ
   | .base => 0
   | .low => 85000
   | .mid => 125000
   | .high => 260000
 
+/-- Evaluates the line at x with the deduction appropriate to order m. -/
 @[expose] noncomputable def Line.value (l : Line) (m : ℕ) (x : ℝ) : ℝ :=
   (l.slope : ℝ) / denominator * x - (l.cost : ℝ) * m / denominator
 
+/-- The maximum of the affine bounds used in the exponential comparison. -/
 @[expose] noncomputable def envelope (m : ℕ) (x : ℝ) : ℝ :=
   max (max (279849 / 5000000 * x) (1/10 * x - 17/1000 * m))
     (max (3/25 * x - 1/40 * m) (7/50 * x - 13/250 * m))
@@ -109,6 +114,7 @@ theorem blockTest_sound {S : ℕ} {p : List ℕ} {m : ℕ} {l : Line} {u v : ℕ
   rw [Nat.cast_mul, Nat.cast_pow, Nat.cast_sub huv, Nat.cast_mul, Nat.cast_ofNat]
   exact le_of_eq (by field_simp)
 
+/-- Checks the endpoint comparison and slope condition on the final unbounded ray. -/
 @[expose] def rayTest (S : ℕ) (p : List ℕ) (m u : ℕ) : Bool :=
   decide (0 < u ∧ p.length * denominator ≤ Line.high.slope * u) &&
     endpointTest S p m .high u 1 0

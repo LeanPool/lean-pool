@@ -16,19 +16,25 @@ open scoped ComplexOrder
 
 variable {n : ℕ} {t l h m v R : ℝ}
 
+/-- The rational deletion penalty at interpolation parameter h. -/
 @[expose] noncomputable def penalty (h : ℝ) := 1 + 1/(1-2*h/5)
 
+/-- The deletion-ratio constraint connecting single and double deletions along the interpolation
+path. -/
 @[expose] def Deletion (A : Mat (n + 2)) : Prop :=
   ∀ {t : ℝ}, 0 < t → t < 1 → ∀ (i : Fin (n+2)) (j : Fin (n+1)),
     1 - penalty t * (1 - (pathDelRatio A i t + pathDelRatio A (i.succAbove j) t)/2) ≤
       pathDelRatio₂ A i j t
 
+/-- The scalar first-and-second-deletion comparison evaluated at two ratios. -/
 @[expose] noncomputable def price (m v h x y : ℝ) :=
   (m+v) * (1-penalty h*((x+y)/2)) - v*(1-x)
 
+/-- The sum of the deletion comparisons weighted by off-diagonal matrix mass. -/
 @[expose] noncomputable def pairSum (A : Mat n) (f : Fin n → ℝ) (m v h : ℝ) :=
   ∑ i, ∑ j, off A i j * price m v h (f i) (f j)
 
+/-- The off-diagonal row-mass average with weights supplied by the given function. -/
 @[expose] noncomputable def moment (A : Mat n) (f : Fin n → ℝ) :=
   ∑ i, rowSq A 1 i * f i
 

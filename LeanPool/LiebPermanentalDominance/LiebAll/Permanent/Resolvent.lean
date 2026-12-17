@@ -18,6 +18,7 @@ public section
 namespace Lieb.Frame
 open Finset Set MeasureTheory
 
+/-- The average scalar resolvent over interpolation parameters from zero to one. -/
 @[expose] noncomputable def averageResolvent (m : ℝ) := ∫ u in (0:ℝ)..1, (1+u*m)⁻¹
 
 theorem resolvent_integrable {m : ℝ} (hm : 0 ≤ m) :

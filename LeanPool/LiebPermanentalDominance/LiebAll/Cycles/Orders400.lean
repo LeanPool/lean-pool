@@ -13,6 +13,7 @@ public section
 
 namespace LiebAll.Cycles.Bands
 
+/-- Cycle-coefficient target sequences for the comparison band ending at order 400. -/
 @[expose] def targets400 : Targets where
   short :=
     [(229,4), (532,6), (128,7), (322,9), (844,11), (233,12), (660,14),
@@ -74,6 +75,7 @@ namespace LiebAll.Cycles.Bands
      (327,708), (193,710), (113,712), (659,715), (385,717), (224,719), (130,721),
      (752,724), (434,726)]
 
+/-- Bounds for the exponential comparison through order 400. -/
 @[expose] def to400 : Band where
   top := 400
   entries :=
@@ -92,6 +94,8 @@ namespace LiebAll.Cycles.Bands
     [(.base, 127), (.base, 155), (.low, 186), (.mid, 317), (.mid, 723),
      (.high, 800)]
 
+/-- Tableau support and moment bounds for orders 324 through 360 used in the finite cycle
+comparison. -/
 @[expose] def cell360b7 : Cell where
   lo := 324
   hi := 360
@@ -105,6 +109,8 @@ namespace LiebAll.Cycles.Bands
      (233,18), (491,20), (770,22), (153,23), (272,25), (547,27), (110,28),
      (236,30), (528,32), (125,33), (310,35), (809,37)]
 
+/-- Tableau support and moment bounds for orders 361 through 400 used in the finite cycle
+comparison. -/
 @[expose] def cell400b7 : Cell where
   lo := 361
   hi := 400

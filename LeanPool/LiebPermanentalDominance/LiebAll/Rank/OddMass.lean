@@ -21,6 +21,7 @@ namespace Lieb.Durfee
 
 variable {n s : ℕ}
 
+/-- The weighted mass obtained by summing legal removal contributions in the specified sector. -/
 @[expose] public noncomputable def sectorMass (γ : Nat.Partition s)
     (a : (Fin s → Fin (n + 2)) → ℂ) (w : (Fin (n + 2) → Fin (n + 2)) → ℂ)
     (f : Finset (ℕ × ℕ) → ℚ) : ℝ :=

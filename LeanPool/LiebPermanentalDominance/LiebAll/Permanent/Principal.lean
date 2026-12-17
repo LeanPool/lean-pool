@@ -16,9 +16,11 @@ open Matrix Finset MeasureTheory
 open scoped ComplexOrder
 variable {n : ℕ} {V A : Mat n} {p q : Fin n → ℝ}
 
+/-- The real permanent of the principal submatrix indexed by S. -/
 @[expose] noncomputable def principal (A : Mat n) (S : Finset (Fin n)) :=
   (A.submatrix (Subtype.val : S → Fin n) Subtype.val).permanent.re
 
+/-- The independent selection probability of the subset S under coordinate probabilities q. -/
 @[expose] noncomputable def subsetWeight (q : Fin n → ℝ) (S : Finset (Fin n)) :=
   (∏ i ∈ S, q i) * ∏ i ∈ univ \ S, (1 - q i)
 

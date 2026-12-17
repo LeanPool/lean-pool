@@ -15,6 +15,7 @@ namespace Lieb.Shift
 open MeasureTheory Real Finset
 open scoped ENNReal
 
+/-- The density multiplier for translation of a single standard complex Gaussian coordinate. -/
 @[expose] noncomputable def density (w z : ℂ) :=
   ENNReal.ofReal (exp (‖z‖^2-‖z+w‖^2))
 
@@ -41,6 +42,7 @@ theorem density_one (w : ℂ) :
 
 variable {ι : Type} [Fintype ι]
 
+/-- The product of Gaussian density multipliers under a coordinatewise translation. -/
 @[expose] noncomputable def change (w z : ι → ℂ) :=
   ∏ i, exp (‖z i‖^2-‖z i+w i‖^2)
 

@@ -19,8 +19,11 @@ namespace LiebAll.Cycles.Bands
 
 /-- The data needed at a given order and height. -/
 structure Mid where
+  /-- The support and moment cell chosen for this medium band. -/
   cell : Cell
+  /-- The bounding-line and coefficient data for the chosen medium band. -/
   band : Band
+  /-- The short and tail coefficient targets paired with this medium cell. -/
   target : Targets
 
 /-- The two height cuts in the merged support bounds occur at

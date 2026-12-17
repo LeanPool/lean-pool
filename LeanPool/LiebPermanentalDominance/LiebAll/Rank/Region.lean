@@ -12,9 +12,12 @@ public section
 namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee
 
+/-- The larger of the two normalized weights for an individual strip entry. -/
 @[expose] def jointWeight (q r : ℕ) (μ ν : ℚ) (x : ℕ) : ℚ :=
   max (weightAt q r x / μ) (weightRest q r x / ν)
 
+/-- The joint product cap when a fixed subset is present and the remaining entries lie in an
+interval. -/
 @[expose] def regionCap (q r k : ℕ) (μ ν : ℚ) (T I : Finset ℕ) : ℚ :=
   ((up r q : ℚ)^2 / (down q q : ℚ)^3) * (μ^k * ν^(q-k)) *
     ((∏ x ∈ T, jointWeight q r μ ν x) * ∏ x ∈ I, max 1 (jointWeight q r μ ν x))

@@ -21,6 +21,7 @@ namespace LiebAll.Cycles.Square
 
 open Real
 
+/-- The common denominator of the square-shape comparison coefficients. -/
 @[expose] def unitScale : ℕ := 10^82
 
 /-- Coefficients in units of `10⁻⁸²`, rounded up to at most four significant
@@ -46,6 +47,7 @@ with support cutoff 20. The constant term is added separately. -/
    1677 * 10^7, 4400 * 10^5, 3765 * 10^4, 4312 * 10^3,
    4695 * 10^2, 4695 * 10^1, 3944, 185]
 
+/-- The scaled series coefficients including the unit constant term. -/
 @[expose] def coeffs : List ℕ := unitScale :: positiveCoeffs
 
 theorem verified : verify unitScale positiveCoeffs 144 18

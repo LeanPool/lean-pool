@@ -21,6 +21,7 @@ open Lieb Lieb.SWD Lieb.Durfee.HD7
 open scoped ComplexOrder
 namespace Lieb.Durfee
 
+/-- The uniform sector inequality at the given strip width and height cap. -/
 @[expose] def SectorBound (q r q1 : ℕ) : Prop :=
   ∀ {s n : ℕ}, q = n+2 →
     ∀ γ : Nat.Partition s, (YoungDiagram.ofPartition γ).colLen 0 ≤ r →
