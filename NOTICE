@@ -23,6 +23,7 @@ Projects originally licensed under the Apache License, Version 2.0
 These projects were imported from repositories already licensed under the
 Apache License, Version 2.0, and are redistributed here under the same license.
 
+  LeanPool/ABCConjecture             https://github.com/openai/math
   LeanPool/ABCExceptions             https://github.com/b-mehta/ABC-Exceptions
   LeanPool/ACMax                     https://github.com/MerLeanProver/ACMaxConjecture
   LeanPool/AFormalizationOfBorelDeterminacyInLean
@@ -182,6 +183,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Erdos81PaperIIContrib     https://github.com/jtraverso/lean-pool
   LeanPool/Erdos81PaperIIIContrib    https://github.com/jtraverso/erdos-81-chordal-clique-partitions
   LeanPool/Erdos865                  https://github.com/mrricky22/erdos-865-lean
+  LeanPool/Erdos953                  https://github.com/OurGoldbachProofs/erdos-p953
   LeanPool/Erdos97ConvexOctagon      https://github.com/lyfar/erdos-97-octagon-lean
   LeanPool/ErdosMoser                https://github.com/lyfar/erdos-moser-distinct-subset-sums-lean
   LeanPool/ErdosTuzaValtr            https://github.com/jcpaik/erdos-tuza-valtr
@@ -303,6 +305,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Kurosh                    https://github.com/Arthur742Ramos/KuroshSubgroupTheorem
   LeanPool/LCAnalysis                https://github.com/glaroton/LCAnalysis
   LeanPool/LPPCommonDirection        https://github.com/cjanjigi/LPP
+  LeanPool/LangWaldschmidt           https://github.com/QuanyuTang-alt/lang-waldschmidt-product-lean
   LeanPool/LanguageGeneration        https://github.com/xiaoyulics/language-generation-characterization
   LeanPool/LargePrimeGaps            https://github.com/razeghi71/large-prime-gaps
   LeanPool/LatinQuarter              https://github.com/RichardBean/latin-quarter-lean
@@ -453,6 +456,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/SardMoreira               https://github.com/urkud/SardMoreira
   LeanPool/Schoenflies               https://github.com/alonamaloh/schoenflies-lean
   LeanPool/ScottMeasurement          https://github.com/catskillsresearch/scott1964
+  LeanPool/SecantChordality          https://github.com/linh-math-proofs/choe-jung-2502-20987-q71
   LeanPool/SelbergSieve4             https://github.com/amellendijk/selberg-sieve4
   LeanPool/SemicircleCheck           https://github.com/Wondermonger-daydreaming/semicircle-catalan
   LeanPool/Sendov                    https://github.com/teorth/sendov
@@ -468,6 +472,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/SingularModuli            https://github.com/ElodinLaarz/lean-thesis
   LeanPool/SixExponentials           https://github.com/carlok/six-exponentials-lean
   LeanPool/SmoothedOctagon           https://github.com/vltanh/lean4-smoothed-octagon
+  LeanPool/SolovayKitaev             https://github.com/zblore/solovay-kitaev-lean
   LeanPool/SophieGermainArchives     https://github.com/mycaule/lean-pool
   LeanPool/SpectralPositivity        https://github.com/mrdouglasny/spectral-positivity
   LeanPool/SpectralTheory            https://github.com/savarin/lean-spectral-theory
@@ -551,6 +556,7 @@ MIT permission notice that follows them.
 
   LeanPool/C19FieldSectors           https://github.com/gpartin/LeanEinsteinDerivation
   LeanPool/C19FreeWaveLorentz        https://github.com/gpartin/LeanLorentzInvariance
+  LeanPool/C19Pulse                  https://github.com/gpartin/LeanDarkEnergyDerivation
   LeanPool/Chvatal                   https://github.com/boonsuan/chvatal
   LeanPool/CoboundaryK3              https://github.com/dicipler-pixel/coboundary-k3-lean
   LeanPool/Collatz                   https://github.com/visvirial/collatz-conjecture-lean
