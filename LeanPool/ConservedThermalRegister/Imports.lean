@@ -285,6 +285,7 @@ public import LeanPool.ConservedThermalRegister.C200TopFibers
 public import LeanPool.ConservedThermalRegister.C200UncodedHeld
 public import LeanPool.ConservedThermalRegister.C200UnconditionalDigits
 public import LeanPool.ConservedThermalRegister.C200VarianceTick
+public import LeanPool.ConservedThermalRegister.C200VenueAgreement
 public import LeanPool.ConservedThermalRegister.C200VenueModel
 public import LeanPool.ConservedThermalRegister.C200WB
 public import LeanPool.ConservedThermalRegister.C200WBCost
