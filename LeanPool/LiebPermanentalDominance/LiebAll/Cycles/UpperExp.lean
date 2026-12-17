@@ -46,7 +46,7 @@ theorem squareUp_ge {K v : ℕ} (hK : 0 < K) {x : ℝ} (hv : K * exp x ≤ v) (j
 @[expose] def upperExp (K a b : ℕ) : ℕ :=
   squareUp K (ceilDiv (K * (b*2^30)) (b*2^30-a)) 30
 
-theorem upperExp_ge {K a b : ℕ} (hK : 0 < K) (hb : 0 < b) (ha : a < b*2^30) :
+theorem upperExp_ge {K a b : ℕ} (hK : 0 < K) (hb : 0 < b) (ha : a < b * 2 ^ 30) :
     K * exp (a / (b:ℝ)) ≤ (upperExp K a b : ℝ) := by
   have hb' : (0:ℝ) < b := Nat.cast_pos.mpr hb
   have ha' : (a:ℝ) < (b:ℝ)*2^30 := by exact_mod_cast ha
@@ -69,8 +69,8 @@ with `a/b` bounding the exponential rate. -/
   (upperExp K (a*n) b, K * n.descFactorial l)
 
 theorem hookPoint_sound {K a b l n : ℕ} {z : ℝ}
-    (hK : 0 < K) (hb : 0 < b) (ha : a*n < b*2^30) (hl : l ≤ n)
-    (hz : z ≤ a / (b:ℝ)) :
+    (hK : 0 < K) (hb : 0 < b) (ha : a * n < b * 2 ^ 30) (hl : l ≤ n)
+    (hz : z ≤ a / (b : ℝ)) :
     0 < (hookPoint K a b l n).2 ∧
     hookCost z l n ≤ (hookPoint K a b l n).1 / ((hookPoint K a b l n).2 : ℝ) := by
   have hd := Nat.descFactorial_pos.mpr hl
@@ -107,8 +107,8 @@ theorem maxRatio_sound {p q : ℕ × ℕ} (hp : 0 < p.2) (hq : 0 < q.2) :
   maxRatio (hookPoint K a b l (max lo l)) (hookPoint K a b l hi)
 
 theorem hook_sound {K a b lo hi l : ℕ} {z : ℝ}
-    (hK : 0 < K) (hb : 0 < b) (ha : a*hi < b*2^30) (hlo : lo ≤ hi) (hl : l ≤ hi)
-    (hz : z ≤ a / (b:ℝ)) :
+    (hK : 0 < K) (hb : 0 < b) (ha : a * hi < b * 2 ^ 30) (hlo : lo ≤ hi) (hl : l ≤ hi)
+    (hz : z ≤ a / (b : ℝ)) :
     0 < (hook K a b lo hi l).2 ∧
     max (hookCost z l (max lo l)) (hookCost z l hi) ≤
       (hook K a b lo hi l).1 / ((hook K a b lo hi l).2 : ℝ) := by

@@ -24,9 +24,9 @@ This file proves three pieces of the bounded-box programme in `paper/paper.tex`:
   combination of the rectangle polynomials `F_{d', d+m-d'}`, so rectangle tests transfer to it.
 
 It does **not** prove the Pieri-cone immanant lemma (which needs the eigenvalues of `E_k` on the
-Pieri summands, i.e. the branching rule), the two-row dominance theorem of James and Liebeck, the rational identity in `paper/paper.tex`, or the
-construction of the `C_* = 20` functional in `paper/paper.tex` (only its final numerical estimate is in
-`Lieb.BoundedBox.PieriWidthDrop`).
+Pieri summands, i.e. the branching rule), the two-row dominance theorem of James and Liebeck,
+the rational identity in `paper/paper.tex`, or the construction of the `C_* = 20` functional.
+Its final numerical estimate is in `Lieb.BoundedBox.PieriWidthDrop`.
 
 ## Main definitions
 
@@ -37,7 +37,8 @@ construction of the `C_* = 20` functional in `paper/paper.tex` (only its final n
 * `Lieb.matchPerm`, `Lieb.matchingSum`, `Lieb.matchingAvg`: the matching permutation that swaps
   the sorted positions `K ⊆ Fin t` with the right positions `t + h i`, the sum over all
   `k`-matchings, and the average `E_k` over the `C(t,k) p^{\underline k}` of them.
-* `Lieb.MovesLeftInto`, `Lieb.compressedClass`: permutations moving exactly `K` into the right block,
+* `Lieb.MovesLeftInto`, `Lieb.compressedClass`: permutations moving exactly `K`
+  into the right block,
   and their common compression `e_p π e_p`.
 * `Lieb.choiceCount`: `m^{\underline k} (z + k)^{\overline{m-k}}`.
 * `Lieb.InRectCone`: nonnegative combinations of the rectangle polynomials `Lieb.rectF`.
@@ -54,7 +55,8 @@ construction of the `C_* = 20` functional in `paper/paper.tex` (only its final n
 * `Lieb.matchPerm_injective`: distinct `(K, h)` give distinct matchings.
 * `Lieb.symIdemRight_mul_jmProd_mul_symIdemRight`: the compressed identity in polynomial form,
   for every `z ∈ ℂ`.
-* `Lieb.compressed_jucysMurphy`: the compressed identity in the rational form in `paper/paper.tex`, for `z`
+* `Lieb.compressed_jucysMurphy`: the compressed identity in the rational form in
+  `paper/paper.tex`, for `z`
   off the poles `0, -1, …, -(p-1)`.
 * `Lieb.sum_star_mul_comp_matchPerm_nonneg`,
   `Lieb.star_dotProduct_tensorAction_matchingAvg_mulVec_nonneg`: `⟨u ⊗ w, π (u ⊗ w)⟩ ≥ 0` for
@@ -434,7 +436,8 @@ theorem movesLeftInto_matchPerm (K : Finset (Fin t)) (h : Fin K.card ↪ Fin p) 
 /-- Distinct pairs `(K, h)` give distinct matching permutations, so `matchingAvg` below is the
 uniform average over `C(t,k) p^{\underline k}` distinct permutations. -/
 theorem matchPerm_injective :
-    Function.Injective fun x : (Σ K : Finset (Fin t), (Fin K.card ↪ Fin p)) => matchPerm x.1 x.2 := by
+    Function.Injective fun x : (Σ K : Finset (Fin t), Fin K.card ↪ Fin p) =>
+      matchPerm x.1 x.2 := by
   rintro ⟨K, h⟩ ⟨K', h'⟩ heq
   simp only at heq
   have hmem : ∀ (K : Finset (Fin t)) (h : Fin K.card ↪ Fin p) (l : Fin t),
@@ -663,7 +666,8 @@ theorem symIdemRight_mul_jmProd_mul_symIdemRight_eq_sum (z : ℂ) :
   rw [Finset.sum_filter]
   simp only [mul_ite, mul_one, mul_zero]
 
-/-- The sum `∑_M π_M` over all `k`-matchings across the cut, each written once as `matchPerm K h`. -/
+/-- The sum `∑_M π_M` over all `k`-matchings across the cut, each written once as
+`matchPerm K h`. -/
 @[expose] noncomputable def matchingSum (t p k : ℕ) : MonoidAlgebra ℂ (Perm (Fin (t + p))) :=
   ∑ K ∈ Finset.powersetCard k (Finset.univ : Finset (Fin t)),
     ∑ h : Fin K.card ↪ Fin p, single (matchPerm K h) 1
@@ -687,7 +691,8 @@ theorem symIdemRight_mul_matchingSum_mul_symIdemRight (k : ℕ) :
 
 /-- **Compressed Jucys–Murphy identity, polynomial form**. In `ℂ[S_{t+p}]`,
 with `e_p` the right symmetrizer and `E_k` the `k`-matching average,
-`e_p ∏_{j=t}^{t+p-1} (z + J_j) e_p = ∑_k (z + k)^{\overline{p-k}} C(t,k) p^{\underline k} e_p E_k e_p`
+`e_p ∏_{j=t}^{t+p-1} (z + J_j) e_p =
+ ∑_k (z + k)^{\overline{p-k}} C(t,k) p^{\underline k} e_p E_k e_p`
 for every `z ∈ ℂ`. -/
 theorem symIdemRight_mul_jmProd_mul_symIdemRight (z : ℂ) :
     symIdemRight t p * jmProd t p z * symIdemRight t p =

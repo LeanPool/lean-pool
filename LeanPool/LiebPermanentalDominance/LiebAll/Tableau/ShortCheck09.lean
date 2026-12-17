@@ -21,8 +21,6 @@ namespace Lieb.Tableau.Machine
 open LiebAll.Cycles.Bands
 
 -- Release the previous kernel check before starting the next interval.
-set_option Elab.async false
-
 theorem test45 : input45.test 270913157204 cell271b7 targets271 = true := by
   decide +kernel
 

@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Stirling
+
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Data.Finset.Sym
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.RingTheory.PowerSeries.Basic
@@ -115,8 +118,10 @@ theorem fEnv_le_exp {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
   have hs := Real.hasSum_pow_div_log_of_abs_lt_one habs
   have h2 : ∑ n ∈ range 2, α ^ (n + 1) / ((n : ℝ) + 1) ≤ -Real.log (1 - α) :=
     sum_le_hasSum (range 2) (fun n _ => by positivity) hs
-  simp [Finset.sum_range_succ] at h2
-  have hlog : Real.log (1 - α) ≤ -α - α ^ 2 / 2 := by norm_num at h2; linarith
+  have hlog : Real.log (1 - α) ≤ -α - α ^ 2 / 2 := by
+    have hsum : α + α ^ 2 / 2 ≤ -Real.log (1 - α) := by
+      simpa [Finset.sum_range_succ, one_add_one_eq_two] using h2
+    linarith
   have h1 : 0 ≤ (1 - α) / α := div_nonneg (by linarith) hα0.le
   have := mul_le_mul_of_nonneg_left hlog h1
   have e : (1 - α) / α * (-α - α ^ 2 / 2) = -(1 - α) * (1 + α / 2) := by
@@ -228,7 +233,8 @@ theorem risingSeries_mul (x y M : ℝ) :
   ext n
   rw [PowerSeries.coeff_mul, risingSeries, risingSeries, risingSeries, PowerSeries.coeff_mk]
   simp only [PowerSeries.coeff_mk]
-  rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => risingTerm i x M * risingTerm j y M)]
+  rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ
+    (fun i j => risingTerm i x M * risingTerm j y M)]
   exact sum_range_risingTerm_mul x y M n
 
 theorem risingSeries_zero (M : ℝ) : risingSeries 0 M = 1 := by
@@ -1992,7 +1998,8 @@ section Main
 
 variable {N : ℕ}
 
-/-- Large-support bound through the Frobenius-hook Naruse bound, for `k ≤ α N` and any `B` dominating the
+/-- Large-support bound through the Frobenius-hook Naruse bound, for `k ≤ α N` and any `B`
+dominating the
 Frobenius-hook base. -/
 theorem norm_derangSum_le_frobeniusHook (p : Nat.Partition N) (E : Matrix (Fin N) (Fin N) ℂ)
     {k : ℕ} (hk1 : 1 ≤ k) (hkN : k ≤ N) {α B : ℝ} (hα : α ∈ Set.Ioc (0 : ℝ) 1)
@@ -2060,7 +2067,8 @@ theorem fs_gen_le {T a x y u : ℝ} {k : ℕ} (hk : 1 ≤ k) (hy : 0 < y) (hu0 :
   rw [div_pow, div_pow, mul_pow (a * x) y k]
   field_simp
 
-/-- A large-support term handled by the Frobenius-hook Naruse bound at level `α`, with `k ≤ κ² N`. -/
+/-- A large-support term handled by the Frobenius-hook Naruse bound at level `α`,
+with `k ≤ κ² N`. -/
 theorem tail_case_naruse (β : Nat.Partition N) (F : Matrix (Fin N) (Fin N) ℂ) {k : ℕ}
     (hkN : k ≤ N) {s : ℝ} (hs7 : 10 ^ 7 ≤ s) (hs0 : 0 < s) (hNs : (N : ℝ) = s ^ 2)
     (hk4 : 4 * s + 2 ≤ k)

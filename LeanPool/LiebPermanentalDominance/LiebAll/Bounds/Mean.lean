@@ -37,7 +37,7 @@ theorem moment_range (p : Nat.Partition n) (hk : k ≤ n) :
   refine sum_congr rfl fun j _ => ?_
   rw [mass, dite_eq_left ((Nat.le_of_lt_succ j.isLt).trans hk)]
 
-theorem moment_increment (p : Nat.Partition n) (hk : k+1 ≤ n) :
+theorem moment_increment (p : Nat.Partition n) (hk : k + 1 ≤ n) :
     ∑ j ∈ range (k+2), (j : ℝ) * ((Nat.descFactorial (k+1) j : ℝ) * mass p j) =
       (k+1 : ℝ) * (moment p hk - moment p (Nat.le_of_succ_le hk)) := by
   have he : moment p (Nat.le_of_succ_le hk) =
@@ -53,7 +53,7 @@ theorem moment_increment (p : Nat.Partition n) (hk : k+1 ≤ n) :
   linear_combination -mass p j * hd
 
 /-- Truncating after H loses only nonpositive terms in the difference of moments. -/
-theorem truncate_moment (p : Nat.Partition n) (hk : k+1 ≤ n) (H : ℕ) :
+theorem truncate_moment (p : Nat.Partition n) (hk : k + 1 ≤ n) (H : ℕ) :
     (H+1 : ℝ) * moment p hk - (k+1 : ℝ) * (moment p hk - moment p (Nat.le_of_succ_le hk)) ≤
       ∑ j ∈ range (H+1), (H+1 - j : ℝ) * ((Nat.descFactorial (k+1) j : ℝ) * mass p j) := by
   rw [← moment_increment p hk, moment_range, mul_sum, ← sum_sub_distrib]
@@ -73,9 +73,9 @@ theorem truncate_moment (p : Nat.Partition n) (hk : k+1 ≤ n) (H : ℕ) :
 
 /-- A second upper bound given any multiplicative growth bound and bounds for the
 derangement masses through H. -/
-theorem moment_le_of_mean (p : Nat.Partition n) (hk : k+1 ≤ n) (H : ℕ)
+theorem moment_le_of_mean (p : Nat.Partition n) (hk : k + 1 ≤ n) (H : ℕ)
     {χ : ℝ} (hχ : 0 ≤ χ) (hg : moment p hk ≤ (1 + χ) * moment p (Nat.le_of_succ_le hk))
-    (hcut : (k+1 : ℝ) * χ / (1 + χ) < H+1)
+    (hcut : (k + 1 : ℝ) * χ / (1 + χ) < H + 1)
     (E : ℕ → ℝ) (hE : ∀ j ≤ H, mass p j ≤ E j) :
     moment p hk ≤ (∑ j ∈ range (H+1),
       (H+1 - j : ℝ) * ((Nat.descFactorial (k+1) j : ℝ) * E j)) /

@@ -18,9 +18,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 This file proves Cauchy eigenvalue interlacing for principal submatrices of complex Hermitian
 matrices, the spectral-to-Frobenius inequalities it yields for correlation matrices, and an
-abstract integration engine that turns the Good-Set differential inequality in `paper/paper.tex` into the
-integrated permanent bounds in `paper/paper.tex`. The engine is stated for an arbitrary function `L` with derivative `L'`, so it
-is independent of any permanent calculus.
+abstract integration engine that turns the Good-Set differential inequality in `paper/paper.tex`
+into the integrated permanent bounds there. The engine is stated for an arbitrary function `L`
+with derivative `L'`, so it is independent of any permanent calculus.
 
 ## Main statements
 
@@ -78,8 +78,10 @@ private theorem reQuadForm_diagonal (d : ι → ℝ) (w : ι → ℂ) :
   rw [show star (w i) * ((d i : ℂ) * w i) = ((d i * ‖w i‖ ^ 2 : ℝ) : ℂ) by
     rw [Complex.star_def, mul_left_comm, Complex.conj_mul']; push_cast; ring, Complex.ofReal_re]
 
+omit [DecidableEq ι] in
 private theorem sum_norm_sq_mulVec_of_isometry (M : Matrix ι κ ℂ) (hM : Mᴴ * M = 1) (y : κ → ℂ) :
     ∑ i, ‖(M *ᵥ y) i‖ ^ 2 = ∑ i, ‖y i‖ ^ 2 := by
+  classical
   have h := star_mulVec_dotProduct_mulVec M 1 y
   rw [one_mulVec, Matrix.mul_one, hM, one_mulVec] at h
   rw [← re_star_dotProduct_self, ← re_star_dotProduct_self, h]
@@ -124,7 +126,8 @@ open HermitianSpectral
 omit [DecidableEq ι] in
 private theorem sum_norm_sq_pos {y : ι → ℂ} (hy : y ≠ 0) : 0 < ∑ i, ‖y i‖ ^ 2 := by
   obtain ⟨i, hi⟩ := Function.ne_iff.1 hy
-  exact Finset.sum_pos' (fun j _ => by positivity) ⟨i, Finset.mem_univ _, by positivity⟩
+  have hi' : 0 < ‖y i‖ := norm_pos_iff.mpr (by simpa using hi)
+  exact Finset.sum_pos' (fun j _ => by positivity) ⟨i, Finset.mem_univ _, pow_pos hi' 2⟩
 
 /-- Vectors `x` whose coordinates `(V *ᵥ x) i` vanish for every `i ∈ S`. -/
 private noncomputable def coordKer (V : Matrix ι ι ℂ) (S : Finset ι) : Submodule ℂ (ι → ℂ) :=
@@ -169,13 +172,13 @@ theorem exists_reQuadForm_le_eigenvalues₀ (k : Fin (Fintype.card ι))
     omega
   obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
   refine ⟨x, hx.1, hx0, ?_⟩
-  rw [reQuadForm_eq_sum, ← sum_norm_sq_coord hA, Finset.mul_sum]
-  refine Finset.sum_le_sum fun i _ => ?_
-  by_cases hi : e.symm i < k
-  · have : ((U hA)ᴴ *ᵥ x) i = 0 :=
-      mem_coordKer.1 hx.2 i (Finset.mem_map.2 ⟨e.symm i, Finset.mem_Iio.2 hi, by simp⟩)
-    simp [this]
-  · exact mul_le_mul_of_nonneg_right (hA.eigenvalues₀_antitone (not_lt.1 hi)) (by positivity)
+  rw [reQuadForm_eq_sum, ← sum_norm_sq_coord hA x, Finset.mul_sum]
+  · refine Finset.sum_le_sum fun i _ => ?_
+    by_cases hi : e.symm i < k
+    · have : ((U hA)ᴴ *ᵥ x) i = 0 :=
+        mem_coordKer.1 hx.2 i (Finset.mem_map.2 ⟨e.symm i, Finset.mem_Iio.2 hi, by simp⟩)
+      simp [this]
+    · exact mul_le_mul_of_nonneg_right (hA.eigenvalues₀_antitone (not_lt.1 hi)) (by positivity)
 
 /-- **Courant–Fischer, lower half.** There is a subspace of dimension `≥ k + 1` on which the
 Rayleigh quotient is at least the `k`-th largest eigenvalue. -/
@@ -188,13 +191,13 @@ theorem exists_submodule_eigenvalues₀_le_reQuadForm (k : Fin (Fintype.card ι)
     rw [Finset.card_map, Fin.card_Ioi] at hW
     have := k.isLt
     omega
-  · rw [reQuadForm_eq_sum, ← sum_norm_sq_coord hA, Finset.mul_sum]
-    refine Finset.sum_le_sum fun i _ => ?_
-    by_cases hi : k < e.symm i
-    · have : ((U hA)ᴴ *ᵥ x) i = 0 :=
-        mem_coordKer.1 hx i (Finset.mem_map.2 ⟨e.symm i, Finset.mem_Ioi.2 hi, by simp⟩)
-      simp [this]
-    · exact mul_le_mul_of_nonneg_right (hA.eigenvalues₀_antitone (not_lt.1 hi)) (by positivity)
+  · rw [reQuadForm_eq_sum, ← sum_norm_sq_coord hA x, Finset.mul_sum]
+    · refine Finset.sum_le_sum fun i _ => ?_
+      by_cases hi : k < e.symm i
+      · have : ((U hA)ᴴ *ᵥ x) i = 0 :=
+          mem_coordKer.1 hx i (Finset.mem_map.2 ⟨e.symm i, Finset.mem_Ioi.2 hi, by simp⟩)
+        simp [this]
+      · exact mul_le_mul_of_nonneg_right (hA.eigenvalues₀_antitone (not_lt.1 hi)) (by positivity)
 
 end CourantFischer
 
@@ -214,8 +217,10 @@ private theorem extMat_conjTranspose_mul_self (G : Finset ι) : (extMat G)ᴴ * 
   rw [Matrix.mul_one] at h
   rw [h, submatrix_one _ Subtype.val_injective]
 
-private theorem injective_extMat_mulVec (G : Finset ι) :
+omit [Fintype ι] in
+private theorem injective_extMat_mulVec [Finite ι] (G : Finset ι) :
     Function.Injective (extMat G).mulVecLin := by
+  let _ := Fintype.ofFinite ι
   intro y z h
   have := congrArg (fun v => (extMat G)ᴴ *ᵥ v) h
   simpa [mulVec_mulVec, extMat_conjTranspose_mul_self] using this
@@ -303,7 +308,7 @@ theorem cauchy_interlacing {A : Matrix ι ι ℂ} (hA : A.IsHermitian) (G : Fins
 omit [DecidableEq ι] in
 private theorem re_trace_conjTranspose_mul_self (C : Matrix ι ι ℂ) :
     (trace (Cᴴ * C)).re = ∑ i, ∑ j, ‖C i j‖ ^ 2 := by
-  simp only [trace, diag_apply, mul_apply, conjTranspose_apply, Complex.re_sum,
+  simp only [trace, diag_apply, Matrix.mul_apply, conjTranspose_apply, Complex.re_sum,
     Complex.star_def, Complex.conj_mul']
   rw [Finset.sum_comm]
   norm_cast
@@ -728,7 +733,8 @@ section GoodSetEngine
 
 open Set
 
-/-- `γ(t, ε) = (1 - t)⁻¹ (2 - 2ε - (1 - t)⁻¹)`, the two-deletion lower bound in `paper/paper.tex`. -/
+/-- `γ(t, ε) = (1 - t)⁻¹ (2 - 2ε - (1 - t)⁻¹)`, the two-deletion lower bound
+in `paper/paper.tex`. -/
 @[expose] noncomputable def goodSetGamma (t ε : ℝ) : ℝ := (1 - t)⁻¹ * (2 - 2 * ε - (1 - t)⁻¹)
 
 theorem goodSetGamma_anti {t b ε : ℝ} (ht : 0 ≤ t) (htb : t ≤ b) (hb : b < 1) (hε : 0 ≤ ε) :
@@ -1061,7 +1067,7 @@ theorem rowOffDiagSq_le_sqrt_frobOffDiagSq {A : Matrix ι ι ℂ} (hA : A.PosSem
     rw [Finset.sum_congr rfl fun j _ => this j, Finset.sum_add_distrib, Finset.sum_ite_eq]
     simp [hdiag, rowOffDiagSq]
   have hAA : reQuadForm (A * A) (Pi.single i 1) = 1 + rowOffDiagSq A i := by
-    rw [reQuadForm_single, ← hrow, mul_apply, Complex.re_sum]
+    rw [reQuadForm_single, ← hrow, Matrix.mul_apply, Complex.re_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [← hH.apply j i, Complex.star_def, Complex.mul_conj', ← Complex.ofReal_pow,
       Complex.ofReal_re]

@@ -35,20 +35,20 @@ private theorem greedy_sum_aux (n h w j : ℕ) :
     rw [sum_range_succ, greedy, Nat.succ_mul, Nat.succ_mul]
     omega
 
-theorem greedy_sum (hs : h*h ≤ n) (hw : n ≤ h*w) :
+theorem greedy_sum (hs : h * h ≤ n) (hw : n ≤ h * w) :
     ∑ i ∈ range h, greedy n h w i = n := by
   have ha := greedy_sum_aux n h w h
   rw [Nat.mul_sub] at ha
   omega
 
 private theorem greedy_before {i : ℕ} (hh : h ≤ w)
-    (hi : i < (n-h*h)/(w-h)) : greedy n h w i = w := by
+    (hi : i < (n - h*h) / (w - h)) : greedy n h w i = w := by
   have ht := (Nat.mul_le_mul_right (w-h) hi).trans (Nat.div_mul_le_self (n-h*h) (w-h))
   rw [Nat.succ_mul] at ht
   unfold greedy
   omega
 
-private theorem greedy_after {i : ℕ} (hi : (n-h*h)/(w-h) < i) : greedy n h w i = h := by
+private theorem greedy_after {i : ℕ} (hi : (n - h*h) / (w - h) < i) : greedy n h w i = h := by
   by_cases hh : h < w
   · have ht := (Nat.div_lt_iff_lt_mul (Nat.sub_pos_of_lt hh)).mp hi
     unfold greedy
@@ -75,7 +75,7 @@ theorem sum_cells (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ h) (f : ℕ × ℕ 
   sum_finset_product _ _ _ (YoungAux.mem_cells_iff_range μ hμ)
 
 theorem content_le_greedy (μ : YoungDiagram) (hn : μ.card = n)
-    (hμ : μ.colLen 0 ≤ h) (hs : h*h ≤ n) (hw : n ≤ h*w) (hhw : h ≤ w)
+    (hμ : μ.colLen 0 ≤ h) (hs : h * h ≤ n) (hw : n ≤ h * w) (hhw : h ≤ w)
     (hu : ∀ i < h, h ≤ μ.rowLen i) (hwide : μ.rowLen 0 ≤ w) (p : ℕ) :
     (∑ z ∈ μ.cells, ((z.2:ℝ)-z.1)^p) ≤
       ∑ i ∈ range h, ∑ j ∈ range (greedy n h w i), ((j:ℝ)-i)^p := by

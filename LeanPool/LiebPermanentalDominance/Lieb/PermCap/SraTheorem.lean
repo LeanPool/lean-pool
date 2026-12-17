@@ -1161,7 +1161,7 @@ theorem swapShift_swapShift {a k : Fin d → ℕ} {i j : Fin d} (ha : StrictAnti
   funext r
   have he := add_swapShift ha h (Equiv.swap i j r)
   rw [Equiv.swap_apply_self] at he
-  show a (Equiv.swap i j r) + swapShift a k i j (Equiv.swap i j r) - a r = k r
+  change a (Equiv.swap i j r) + swapShift a k i j (Equiv.swap i j r) - a r = k r
   omega
 
 theorem sum_swapShift {a k : Fin d → ℕ} {i j : Fin d} (ha : StrictAnti a)

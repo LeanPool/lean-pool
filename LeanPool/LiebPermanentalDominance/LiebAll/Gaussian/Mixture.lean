@@ -45,11 +45,12 @@ theorem Radial.product (hg : Radial g) (s : Finset ι) (P : ι → ℂ[X])
 
 variable [Fintype κ] [DecidableEq κ]
 
+omit [DecidableEq κ] in
 theorem Radial.tilt (hg : Radial g) (s : Finset ι) (v : ι → κ → ℂ)
     {c t : ι → ℝ} (hc : ∀ i, 0 ≤ c i) (ht : ∀ i, 0 ≤ t i)
     {w : κ → ℂ} (hw : w ⬝ᵥ star w = 1)
-    (hi : Integrable (fun z => (∏ i ∈ s, (c i + t i * ‖v i ⬝ᵥ z‖^2)) *
-      g (‖w ⬝ᵥ z‖^2)) (stdComplexGaussian κ)) :
+    (hi : Integrable (fun z => (∏ i ∈ s, (c i + t i * ‖v i ⬝ᵥ z‖ ^ 2)) *
+      g (‖w ⬝ᵥ z‖ ^ 2)) (stdComplexGaussian κ)) :
     0 ≤ ∫ z, (∏ i ∈ s, (c i + t i * ‖v i ⬝ᵥ z‖^2)) * g (‖w ⬝ᵥ z‖^2)
       ∂stdComplexGaussian κ := by
   have hm := hg.meas

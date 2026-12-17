@@ -103,7 +103,7 @@ theorem pooling (F : (ℕ → ℚ) → ℚ)
       ∀ d, 0 ≤ d → x j + d ≤ x i - d → F x ≤ F (moved x i j d))
     (hx : Positive n x) (hy : AntitoneOn y (Set.Iio n)) (h : Below n x y) : F x ≤ F y := by
   induction hm : (mismatch n x y).card using Nat.strong_induction_on generalizing x with
-  | h m ih =>
+  | ind m ih =>
     by_cases he : ∀ i < n, x i ≤ y i
     · exact hmono x y hx he
     push Not at he

@@ -358,7 +358,7 @@ theorem reflTransGen_of_diagMono {ν μ : YoungDiagram} :
     have hd'w : ∀ w, w ≠ u → d' w = d w := fun w hw => by rw [hd', Function.update_of_ne hw]
     have hsum : ∑ w ∈ μ.cells, d' w = n := by
       change μ.cells.sum d = n + 1 at hd
-      show μ.cells.sum d' = n
+      change μ.cells.sum d' = n
       have h1 := add_sum_erase μ.cells d hu
       have h2 := add_sum_erase μ.cells d' hu
       have h3 : (μ.cells.erase u).sum d' = (μ.cells.erase u).sum d :=

@@ -27,8 +27,8 @@ This file formalizes two core analytic/matrix lemmas for the spectral-band assem
 1. **Heavy/light block Loewner splitting:** For a complex Hermitian
    positive semidefinite matrix `Q : Matrix (Fin n) (Fin n) ℂ`, a subset `H : Finset (Fin n)`
    (with complement `Hᶜ`), and `ε ∈ (0, 1]`, splitting `Q` into
-   `Q₁ := heavyLightQ1 H ε Q` and `Q₂ := heavyLightQ2 H ε Q` gives `Q₁ ⪰ 0`, `Q₂ ⪰ 0`,
-   `Q₁ + Q₂ - Q ⪰ 0`, the off-diagonal Frobenius bound
+   `Q₁ := heavyLightQ1 H ε Q` and `Q₂ := heavyLightQ2 H ε Q` gives `Q₁ ≽ 0`, `Q₂ ≽ 0`,
+   `Q₁ + Q₂ - Q ≽ 0`, the off-diagonal Frobenius bound
    `∑ i ∈ H, ∑ j ∈ Hᶜ, ‖Q i j‖ ^ 2 ≤ opNormQ * ∑ j ∈ Hᶜ, (Q j j).re`, and the exact Frobenius
    norm decomposition of `Q₂`.
 
@@ -156,7 +156,7 @@ theorem heavyLightQ1_add_heavyLightQ2_sub_eq {n : ℕ} (H : Finset (Fin n)) (ε 
     heavyLightQ1_apply, heavyLightQ2_apply, blockRestrict_apply, Finset.mem_compl]
   by_cases hi : i ∈ H <;> by_cases hj : j ∈ H <;> simp [hi, hj] <;> ring
 
-/-- Loewner dominance `Q ⪯ Q₁ + Q₂`, i.e., `(Q₁ + Q₂ - Q).PosSemidef`, for `0 < ε ≤ 1`. -/
+/-- Loewner dominance `Q ≼ Q₁ + Q₂`, i.e., `(Q₁ + Q₂ - Q).PosSemidef`, for `0 < ε ≤ 1`. -/
 theorem posSemidef_heavyLightQ1_add_heavyLightQ2_sub {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℂ}
     (hQ : Q.PosSemidef) (H : Finset (Fin n)) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) :
     (heavyLightQ1 H ε Q + heavyLightQ2 H ε Q - Q).PosSemidef := by
@@ -167,7 +167,8 @@ theorem posSemidef_heavyLightQ1_add_heavyLightQ2_sub {n : ℕ} {Q : Matrix (Fin 
     exact ⟨by simp; linarith, by simp⟩
   exact (posSemidef_blockRestrict hQ Hᶜ).smul hnonneg
 
-/-- If `0 ⪯ Q ⪯ opNormQ • 1`, then `Q * Q ⪯ opNormQ • Q`, i.e., `(opNormQ • Q - Q * Q).PosSemidef`. -/
+/-- If `0 ≼ Q ≼ opNormQ • 1`, then `Q * Q ≼ opNormQ • Q`,
+i.e., `(opNormQ • Q - Q * Q).PosSemidef`. -/
 theorem posSemidef_smul_sub_mul_self {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℂ} (hQ : Q.PosSemidef)
     {opNormQ : ℝ} (hQle : ((opNormQ : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ) - Q).PosSemidef) :
     ((opNormQ : ℂ) • Q - Q * Q).PosSemidef := by
@@ -185,7 +186,8 @@ theorem posSemidef_smul_sub_mul_self {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℂ} 
       using hH.spectral_theorem
   have hconj_le :
       (Matrix.diagonal fun k => ((opNormQ - ev k : ℝ) : ℂ)).PosSemidef := by
-    have h1 : (U.conjTranspose * ((opNormQ : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ) - Q) * U).PosSemidef :=
+    have h1 :
+        (U.conjTranspose * ((opNormQ : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ) - Q) * U).PosSemidef :=
       hQle.conjTranspose_mul_mul_same U
     have hEq :
         U.conjTranspose * ((opNormQ : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ) - Q) * U =
@@ -262,7 +264,8 @@ theorem posSemidef_smul_sub_mul_self {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℂ} 
   rw [hEq2]
   exact hdiag_psd.conjTranspose_mul_mul_same U.conjTranspose
 
-/-- Column squared-norm bound `∑ i, ‖Q i j‖ ^ 2 ≤ opNormQ * (Q j j).re` for `0 ⪯ Q ⪯ opNormQ • 1`. -/
+/-- Column squared-norm bound `∑ i, ‖Q i j‖ ^ 2 ≤ opNormQ * (Q j j).re` for
+`0 ≼ Q ≼ opNormQ • 1`. -/
 theorem sum_norm_sq_col_le {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℂ} (hQ : Q.PosSemidef)
     {opNormQ : ℝ} (hQle : ((opNormQ : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ) - Q).PosSemidef)
     (j : Fin n) :
@@ -283,7 +286,8 @@ theorem sum_norm_sq_col_le {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℂ} (hQ : Q.Po
     Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero, hQ2_re] at hre
   linarith
 
-/-- Off-diagonal Frobenius bound `‖Q_HL‖_F^2 ≤ opNormQ * tr(Q_LL)` for `0 ⪯ Q ⪯ opNormQ • 1`. -/
+/-- Off-diagonal Frobenius bound `‖Q_HL‖_F^2 ≤ opNormQ * tr(Q_LL)` for
+`0 ≼ Q ≼ opNormQ • 1`. -/
 theorem frob_offDiag_le {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℂ} (hQ : Q.PosSemidef)
     {opNormQ : ℝ} (hQle : ((opNormQ : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ) - Q).PosSemidef)
     (H : Finset (Fin n)) :
@@ -675,7 +679,8 @@ private lemma sum_Icc_sub_pred {a b : ℕ} (hab : a ≤ b) (H : ℕ → ℝ) :
 
 end TailCalculus
 
-/-- Sharper tail sum bound (with exact factor `√(P / 2)`) for the tail `m ∈ [⌊P / u_cut⌋ + 2, M_tot]`. -/
+/-- Sharper tail sum bound (with exact factor `√(P / 2)`) for the tail
+`m ∈ [⌊P / u_cut⌋ + 2, M_tot]`. -/
 theorem tail_exp_div_sqrt_sum_le {M_tot : ℕ} {P u_cut : ℝ} (hu : 6 < u_cut) (hP : u_cut ≤ P) :
     ∑ m ∈ Finset.Icc (Nat.floor (P / u_cut) + 2) M_tot,
         Real.exp (P / (2 * (m : ℝ))) / Real.sqrt (m : ℝ) ≤
@@ -1020,7 +1025,8 @@ theorem finset_support_sqrt_sum_le_of_perm {n : ℕ} {C_k P u_cut : ℝ}
       _ ≤ (C_k / ((j₀ : ℕ) + 1 : ℝ)) * Real.exp (P / ((j₀ : ℕ) + 1 : ℝ)) := hd_bound j₀
       _ = (C_k / (m : ℝ)) * Real.exp (P / (m : ℝ)) := by rw [hj_cast]
 
-/-- Order-independent form of the unified prefix `∑ √(q_i)` tail bound: if every nonempty subset `S ⊆ Fin n` contains an element `i`
+/-- Order-independent form of the unified prefix `∑ √(q_i)` tail bound: if every nonempty
+subset `S ⊆ Fin n` contains an element `i`
 with `d i ≤ (C_k / S.card) * exp (P / S.card)`, then the unified prefix `∑ √(q_i)` bound holds. -/
 theorem finset_support_sqrt_sum_le_of_min_le {n : ℕ} {C_k P u_cut : ℝ}
     (H_tot : Finset (Fin n)) (q d : Fin n → ℝ)
@@ -1064,7 +1070,8 @@ theorem finset_support_sqrt_sum_le_of_min_le {n : ℕ} {C_k P u_cut : ℝ}
   push_cast at hid
   exact le_trans hd_le hid
 
-/-- Matrix-diagonal convenience form of the unified prefix `∑ √(q_i)` tail bound in terms of `Q_tot.trace.re`. -/
+/-- Matrix-diagonal convenience form of the unified prefix `∑ √(q_i)` tail bound in terms of
+`Q_tot.trace.re`. -/
 theorem matrix_diag_sqrt_sum_le_of_perm {n : ℕ} {C_k P u_cut : ℝ}
     (H_tot : Finset (Fin n)) (Q_tot : Matrix (Fin n) (Fin n) ℂ)
     (d : Fin n → ℝ) (σ : Equiv.Perm (Fin n))

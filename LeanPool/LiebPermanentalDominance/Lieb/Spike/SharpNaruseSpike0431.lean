@@ -976,7 +976,7 @@ end CertRun
 section CellSound
 
 /-- The real upper envelope of `g_{t-1}/s` at `u = t/s` on the `η`-cell `[A/1024, B/1024]`:
-`C_* η_b - u + μ̄(u)` with `μ̄(u) = η_b` for `u ≤ η_b`, and `min(η_b, (1 - η_a²)/(u - η_b))`
+`C_* η_b - u + bar(μ)(u)` with `bar(μ)(u) = η_b` for `u ≤ η_b`, and `min(η_b, (1 - η_a²)/(u - η_b))`
 beyond. -/
 noncomputable def hR (A B : ℕ) (u : ℝ) : ℝ :=
   1019 / 250 * ((B : ℝ) / 1024) - u + (if u ≤ (B : ℝ) / 1024 then (B : ℝ) / 1024 else

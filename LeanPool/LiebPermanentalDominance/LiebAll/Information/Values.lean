@@ -12,8 +12,6 @@ public import LeanPool.LiebPermanentalDominance.LiebAll.Information.Search
 public section
 namespace Lieb.Information
 
-set_option Elab.async false
-
 theorem part0 : chunk (11/4) 1 64 = 301208566 := by decide +kernel
 
 theorem part1 : chunk (11/4) 65 64 = 809008217 := by decide +kernel

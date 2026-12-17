@@ -9,7 +9,7 @@ public import Mathlib.Algebra.MonoidAlgebra.Defs
 public import Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Finset.Sort
-public import Mathlib.Data.Prod.Lex
+public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.GroupTheory.Perm.Sign
 
 /-!

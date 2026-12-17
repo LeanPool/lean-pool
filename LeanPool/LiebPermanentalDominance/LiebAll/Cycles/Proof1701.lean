@@ -14,8 +14,6 @@ public section
 
 namespace LiebAll.Cycles.Mesh
 
-set_option Elab.async false
-
 private theorem support1701 :
     window (massTest tier1296 cell1701 targets1701) 0 221 = true := by decide +kernel
 

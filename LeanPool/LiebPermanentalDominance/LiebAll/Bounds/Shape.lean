@@ -41,7 +41,7 @@ theorem area_lower (μ : YoungDiagram) (hh : 0 < μ.colLen 0)
 
 theorem square_of_tight_area (μ : YoungDiagram) (hh : 0 < μ.colLen 0)
     (hrow : ∀ i < μ.colLen 0, μ.colLen 0 ≤ μ.rowLen i)
-    (he : μ.card = (μ.colLen 0)^2) :
+    (he : μ.card = (μ.colLen 0) ^ 2) :
     ∀ i < μ.colLen 0, μ.rowLen i = μ.colLen 0 := by
   have h := area_lower μ hh hrow
   rw [he, sq, Nat.mul_sub, mul_one] at h

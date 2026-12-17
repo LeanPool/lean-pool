@@ -67,10 +67,10 @@ theorem ext_rowLen {μ ν : YoungDiagram} (h : ∀ i, μ.rowLen i = ν.rowLen i)
 theorem rowLen_le_of_le {ν μ : YoungDiagram} (h : ν ≤ μ) (i : ℕ) : ν.rowLen i ≤ μ.rowLen i := by
   by_contra hc
   have h1 : (i, μ.rowLen i) ∈ ν := ν.mem_iff_lt_rowLen.2 (not_le.1 hc)
-  exact lt_irrefl _ (μ.mem_iff_lt_rowLen.1 (SetLike.le_def.1 h h1))
+  exact lt_irrefl _ (μ.mem_iff_lt_rowLen.1 (IsConcreteLE.le_iff.1 h h1))
 
 theorem le_of_rowLen_le {ν μ : YoungDiagram} (h : ∀ i, ν.rowLen i ≤ μ.rowLen i) : ν ≤ μ :=
-  SetLike.le_def.2 fun c hc => by
+  IsConcreteLE.le_iff.2 fun c hc => by
     obtain ⟨i, j⟩ := c
     rw [YoungDiagram.mem_iff_lt_rowLen] at hc ⊢
     exact lt_of_lt_of_le hc (h i)
@@ -131,7 +131,7 @@ theorem mem_lowerShape (T : ssytBounded μ (d + 1)) {c : ℕ × ℕ} :
   exact Finset.mem_filter
 
 theorem interlaces_lowerShape (T : ssytBounded μ (d + 1)) : Interlaces (lowerShape T) μ := by
-  refine ⟨SetLike.le_def.2 fun c hc => ((mem_lowerShape T).1 hc).1, fun i => ?_⟩
+  refine ⟨IsConcreteLE.le_iff.2 fun c hc => ((mem_lowerShape T).1 hc).1, fun i => ?_⟩
   by_contra hc
   set j := (lowerShape T).rowLen i
   have h1 : (i + 1, j) ∈ μ := μ.mem_iff_lt_rowLen.2 (not_le.1 hc)
@@ -173,7 +173,7 @@ def lowerShapeI (T : ssytBounded μ (d + 1)) : {ν // Interlaces ν μ} :=
          exact S.2 _ ((ν.mem_cells _).2 h1)
      zeros' := by
        intro i j h
-       have h' : (i, j) ∉ ν := fun h' => h (SetLike.le_def.1 hν.1 h')
+       have h' : (i, j) ∉ ν := fun h' => h (IsConcreteLE.le_iff.1 hν.1 h')
        simp only [h, h', ↓reduceIte] },
     fun c hc => by
       change (if (c.1, c.2) ∈ ν then S.1 c.1 c.2 else if (c.1, c.2) ∈ μ then d else 0) < d + 1
@@ -193,7 +193,7 @@ theorem lowerShape_extend {ν : YoungDiagram} (hν : Interlaces ν μ) (S : ssyt
   rw [mem_lowerShape, extend_apply]
   by_cases h1 : (i, j) ∈ ν
   · simp only [h1, ↓reduceIte, iff_true]
-    exact ⟨SetLike.le_def.1 hν.1 h1, S.2 _ ((ν.mem_cells _).2 h1)⟩
+    exact ⟨IsConcreteLE.le_iff.1 hν.1 h1, S.2 _ ((ν.mem_cells _).2 h1)⟩
   · simp only [h1, iff_false, ↓reduceIte]
     rintro ⟨hμ, hlt⟩
     rw [ite_eq_left hμ] at hlt

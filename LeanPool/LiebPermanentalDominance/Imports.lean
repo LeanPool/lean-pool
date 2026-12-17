@@ -27,6 +27,9 @@ public import LeanPool.LiebPermanentalDominance.Lieb.Derangement.SpikeBound
 public import LeanPool.LiebPermanentalDominance.Lieb.Durfee.BoundedDurfee
 public import LeanPool.LiebPermanentalDominance.Lieb.Durfee.HeightDropSeven
 public import LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
+public import LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.Algebra
+public import LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.CoherentBranching
+public import LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.TensorContractions
 public import LeanPool.LiebPermanentalDominance.Lieb.Durfee.PurePeeling
 public import LeanPool.LiebPermanentalDominance.Lieb.Frozen.DominanceBoundedDurfee
 public import LeanPool.LiebPermanentalDominance.Lieb.Frozen.DominanceEventually

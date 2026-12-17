@@ -17,8 +17,8 @@ open scoped ComplexOrder
 
 variable {n : ℕ} {κ : Type} [Fintype κ] [DecidableEq κ] {c t : ℝ}
 
-theorem expansion {A : Matrix (Fin (n+1)) (Fin (n+1)) ℂ}
-    (ha : A.IsHermitian) (hd : ∀ i, A i i = 1) (i : Fin (n+1)) (t : ℝ) :
+theorem expansion {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ}
+    (ha : A.IsHermitian) (hd : ∀ i, A i i = 1) (i : Fin (n + 1)) (t : ℝ) :
     (pathMat A t).permanent = (delMat i (pathMat A t)).permanent +
       (t : ℂ) * ∑ j, star (offCol A i j) * permHessian (pathMat A t) (i.succAbove j) i := by
   rw [permanent_eq_sum_minor _ i, Fin.sum_univ_succAbove _ i, pathMat_apply_self hd, one_mul,
@@ -30,9 +30,10 @@ theorem expansion {A : Matrix (Fin (n+1)) (Fin (n+1)) ℂ}
 
 namespace Model
 
-theorem mixed_integral {b : Matrix (Fin (n+1)) κ ℂ}
-    {A : Matrix (Fin (n+1)) (Fin (n+1)) ℂ} (h : Model c b (pathMat A t)) (hc : 0 < c)
-    (ha : A.IsHermitian) (hd : ∀ i, A i i = 1) (i : Fin (n+1)) :
+omit [DecidableEq κ] in
+theorem mixed_integral {b : Matrix (Fin (n + 1)) κ ℂ}
+    {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ} (h : Model c b (pathMat A t)) (hc : 0 < c)
+    (ha : A.IsHermitian) (hd : ∀ i, A i i = 1) (i : Fin (n + 1)) :
     Integrable (fun z => (mixed c (b *ᵥ z) i (offCol A i)).re) (stdComplexGaussian κ) ∧
     t * (∫ z, (mixed c (b *ᵥ z) i (offCol A i)).re ∂stdComplexGaussian κ) =
       (pathMat A t).permanent.re - (delMat i (pathMat A t)).permanent.re := by
@@ -49,10 +50,11 @@ theorem mixed_integral {b : Matrix (Fin (n+1)) κ ℂ}
   refine ⟨hs.re, ?_⟩
   rw [hr, he, expansion ha hd i, Complex.add_re, Complex.re_ofReal_mul, add_sub_cancel_left]
 
-variable {b : Matrix (Fin (n+2)) κ ℂ} {A : Matrix (Fin (n+2)) (Fin (n+2)) ℂ}
+variable {b : Matrix (Fin (n + 2)) κ ℂ} {A : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ}
 
+omit [DecidableEq κ] in
 theorem square_integral (h : Model c b (pathMat A t)) (hc : 0 < c)
-    (ha : A.IsHermitian) (hd : ∀ i, A i i = 1) (i : Fin (n+2))
+    (ha : A.IsHermitian) (hd : ∀ i, A i i = 1) (i : Fin (n + 2))
     (hf : Integrable (fun z => correction c (erase b i *ᵥ z) (offCol A i))
       (stdComplexGaussian κ)) (a : ℝ) :
     t^2 * (∫ z, correction c (erase b i *ᵥ z) (offCol A i) ∂stdComplexGaussian κ) ≤

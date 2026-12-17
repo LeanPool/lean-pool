@@ -14,11 +14,12 @@ public section
 
 namespace Lieb.Phase
 open Finset Matrix
-open scoped Classical
 variable {α β ι : Type*}
 
+open scoped Classical in
 abbrev Rest (f : α ↪ ι) := {i // i ∉ Set.range f}
 
+open scoped Classical in
 @[expose] def combine (f : α ↪ ι) (g : β ↪ Rest f) : α ⊕ β ↪ ι where
   toFun := Sum.elim f (fun j => g j)
   inj' := by
@@ -28,9 +29,11 @@ abbrev Rest (f : α ↪ ι) := {i // i ∉ Set.range f}
     · exact ((g x).property ⟨y,h.symm⟩).elim
     · exact congrArg Sum.inr (g.injective (Subtype.ext h))
 
+open scoped Classical in
 @[expose] def fixedPart (u : α ⊕ β ↪ ι) : α ↪ ι :=
   ⟨fun x => u (.inl x), fun _ _ h => Sum.inl.inj (u.injective h)⟩
 
+open scoped Classical in
 @[expose] def freePart (u : α ⊕ β ↪ ι) : β ↪ Rest (fixedPart u) where
   toFun y := ⟨u (.inr y), by
     rintro ⟨x,h⟩
@@ -38,28 +41,33 @@ abbrev Rest (f : α ↪ ι) := {i // i ∉ Set.range f}
     contradiction⟩
   inj' _ _ h := Sum.inr.inj (u.injective (congrArg Subtype.val h))
 
+open scoped Classical in
 @[expose] def parts : (α ⊕ β ↪ ι) ≃ Σ f : α ↪ ι, β ↪ Rest f where
   toFun u := ⟨fixedPart u, freePart u⟩
   invFun p := combine p.1 p.2
   left_inv u := by ext (i|i) <;> rfl
   right_inv _ := rfl
 
+open scoped Classical in
 noncomputable def partition (f : α ↪ ι) : α ⊕ Rest f ≃ ι :=
   (Equiv.sumCongr (Equiv.ofInjective f f.injective) (Equiv.refl _)).trans
     (Equiv.sumCompl (fun i => i ∈ Set.range f))
 
 variable [Fintype ι] [Fintype α] [DecidableEq ι]
 
+open scoped Classical in
 theorem prod_rest (f : α ↪ ι) {R : Type*} [CommMonoid R] (w : ι → R) :
     (∏ i, w i) = (∏ x, w (f x)) * ∏ j : Rest f, w j := by
   rw [← (partition f).prod_comp, Fintype.prod_sum_type]
   rfl
 
+open scoped Classical in
 theorem sum_rest (f : α ↪ ι) {R : Type*} [AddCommMonoid R] (w : ι → R) :
     (∑ i, w i) = (∑ x, w (f x)) + ∑ j : Rest f, w j := by
   rw [← (partition f).sum_comp, Fintype.sum_sum_type]
   rfl
 
+open scoped Classical in
 theorem Bounded.rest {D : Matrix ι ι ℂ} {M : ℝ} (h : Bounded D M) (f : α ↪ ι) :
     Bounded (D.submatrix (fun i : Rest f => i.val) (fun i : Rest f => i.val)) M := by
   intro x

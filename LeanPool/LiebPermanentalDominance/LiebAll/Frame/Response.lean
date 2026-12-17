@@ -59,7 +59,7 @@ theorem potential_deriv (r x : ℝ) (hs : 0 < s) :
     h.stronglyMeasurable.stronglyMeasurableAtFilter h.continuousAt
 
 theorem nonpos_deriv {g : ℝ → ℝ} {v : ℝ} (hd : HasDerivAt g v 0)
-    (hg : ∀ᶠ t in 𝓝[>] (0:ℝ), g t ≤ g 0) : v ≤ 0 := by
+    (hg : ∀ᶠ t in 𝓝[>] (0 : ℝ), g t ≤ g 0) : v ≤ 0 := by
   apply le_of_tendsto hd.tendsto_slope_zero_right
   filter_upwards [hg, self_mem_nhdsWithin] with t ht hp
   rw [zero_add, smul_eq_mul]

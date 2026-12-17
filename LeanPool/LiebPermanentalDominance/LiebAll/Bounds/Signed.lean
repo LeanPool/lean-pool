@@ -22,23 +22,28 @@ public section
 
 namespace Lieb.Phase
 open Finset Matching LiebAll.Cycles
-open scoped Classical ComplexConjugate
+open scoped ComplexConjugate
 
 variable {a b n : ℕ} {D : Matrix (Fin n) (Fin n) ℂ} {M : ℝ}
 
+open scoped Classical in
 @[expose] noncomputable def edgeMass (D : Matrix (Fin n) (Fin n) ℂ) (y : Fin n → ℝ)
     (e : Fin n × Fin n) := retention (y e.1) * retention (y e.2) * ‖D e.1 e.2‖^2
 
+open scoped Classical in
 @[expose] noncomputable def frobSq (D : Matrix (Fin n) (Fin n) ℂ) (y : Fin n → ℝ) :=
   ∑ e ∈ edges n, edgeMass D y e
 
+open scoped Classical in
 @[expose] noncomputable def cost (y : Fin n → ℝ) := -∑ i, Real.log (retention (y i))
 
+open scoped Classical in
 theorem exp_cost (y : Fin n → ℝ) (hy : ∀ i, 0 < y i) :
     Real.exp (cost y) = (∏ i, retention (y i))⁻¹ := by
   rw [cost, Real.exp_neg, Real.exp_sum]
   simp_rw [fun i => Real.exp_log (retention_pos (hy i))]
 
+open scoped Classical in
 theorem edge_split (hd : ∀ i j, D i j = conj (D j i)) (y : Fin n → ℝ)
     (f : Fixed a b ↪ Fin n) (g : Fin b ↪ Rest f) :
     edgeProduct (edgeMass D y) (combine f g) =
@@ -56,6 +61,7 @@ theorem edge_split (hd : ∀ i j, D i j = conj (D j i)) (y : Fin n → ℝ)
   simp only [Fintype.prod_bool, edgeProduct, edgeMass, hl, hr, pivot, prod_mul_distrib]
   ring
 
+open scoped Classical in
 theorem edge_sum (hd : ∀ i j, D i j = conj (D j i)) (y : Fin n → ℝ)
     (f : Fixed a b ↪ Fin n) :
     (∑ g : Fin b ↪ Rest f, edgeProduct (edgeMass D y) (combine f g)) =
@@ -66,11 +72,13 @@ theorem edge_sum (hd : ∀ i j, D i j = conj (D j i)) (y : Fin n → ℝ)
   rw [sum_embeddings (fun g : Fin b → Rest f =>
     ∏ l, retention (y (g l)) * ‖pivot D f l (g l)‖^2)]
 
+open scoped Classical in
 private theorem cancel_mass (a b c d e : ℝ) (ha : 0 < a) :
     c * (b⁻¹ * d * e) = (a * b)⁻¹ * d * (a * c * e) := by
   rw [mul_inv]
   field_simp
 
+open scoped Classical in
 theorem Bounded.scale_rest (y : Fin n → ℝ) (f : Fixed a b ↪ Fin n)
     (hC : Bounded (scale D y) (M/2)) :
     Bounded (scale (restrict D f) (fun i => y i.val)) (M/2) := by
@@ -80,6 +88,7 @@ theorem Bounded.scale_rest (y : Fin n → ℝ) (f : Fixed a b ↪ Fin n)
   rw [he]
   exact hC.rest f
 
+open scoped Classical in
 theorem fixed_bound (hd : ∀ i j, D i j = conj (D j i)) (y : Fin n → ℝ) (hy : ∀ i, 0 < y i)
     (hC : Bounded (scale D y) (M/2)) (hm : 0 ≤ M) (k : Fin b → ℕ) (f : Fixed a b ↪ Fin n) :
     ‖shortTerm D f * ∑ g : Slots k ↪ Rest f, slotTerm k (pivot D f) (restrict D f) g‖ ≤
@@ -95,6 +104,7 @@ theorem fixed_bound (hd : ∀ i j, D i j = conj (D j i)) (y : Fin n → ℝ) (hy
 
 
 
+open scoped Classical in
 theorem signed_diagonal (hd : ∀ i j, D i j = conj (D j i)) (y : Fin n → ℝ) (hy : ∀ i, 0 < y i)
     (hC : Bounded (scale D y) (M/2)) (hm : 0 ≤ M) :
     SignedHypothesis D (cost y) (frobSq D y) M (saving n) := by
@@ -118,6 +128,7 @@ theorem signed_diagonal (hd : ∀ i j, D i j = conj (D j i)) (y : Fin n → ℝ)
   unfold frobSq
   ring
 
+open scoped Classical in
 /-- A diagonal change is invisible on every derangement. -/
 theorem signed {A : Matrix (Fin n) (Fin n) ℂ}
     (he : ∀ i j, i ≠ j → D i j = A i j)

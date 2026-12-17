@@ -38,8 +38,8 @@ by zero both return zero, a valid lower bound for every moment. -/
 
 theorem pivot_ratio {d a S D : ℕ} {x y : ℝ}
     (hx : 0 ≤ x) (hS : 0 < S) (hD : 0 < D)
-    (ha : (a:ℝ) * d ≤ S*S*D) (hd : 0 < d)
-    (h : (S:ℝ)*D*y ≤ d*x) : a*y ≤ S*x := by
+    (ha : (a : ℝ) * d ≤ S * S * D) (hd : 0 < d)
+    (h : (S : ℝ) * D * y ≤ d * x) : a*y ≤ S*x := by
   have hs : 0 < (S:ℝ) := by positivity
   have hi : 0 < (D:ℝ) := by positivity
   have he : 0 < (d:ℝ) := by positivity
@@ -52,8 +52,8 @@ theorem pivot_ratio {d a S D : ℕ} {x y : ℝ}
     _ = _ := by ring
 
 
-theorem pivot_step {k r N D S a : ℕ} (hu : 0 < u) (he : (D:ℝ) * u = N)
-    (h : (a:ℝ) * source k u (r+1) ≤ S * moment k (r+1) u) :
+theorem pivot_step {k r N D S a : ℕ} (hu : 0 < u) (he : (D : ℝ) * u = N)
+    (h : (a : ℝ) * source k u (r + 1) ≤ S * moment k (r + 1) u) :
     (S:ℝ)*D * source k u r ≤ (denominator k r N D S a : ℝ) * moment k r u := by
   have hh : 0 ≤ moment k r u := integral_nonneg _ _ hu
   have ha : ((S:ℝ) * (N + D * (k + 2*(r:ℝ) + 1)) - D * (r+1)*(k+r+1) * (a:ℝ)) ≤
@@ -69,7 +69,7 @@ theorem pivot_step {k r N D S a : ℕ} (hu : 0 < u) (he : (D:ℝ) * u = N)
   linear_combination ht - (S:ℝ)*D * moment_eq k r hu
 
 theorem pivot_sound (k N D S depth r : ℕ) (hu : 0 < u) (hD : 0 < D) (hS : 0 < S)
-    (he : (D:ℝ) * u = N) :
+    (he : (D : ℝ) * u = N) :
     (pivot k N D S depth r : ℝ) * source k u r ≤ S * moment k r u := by
   have hx : 0 ≤ moment k r u := integral_nonneg _ _ hu
   induction depth generalizing r with
@@ -86,7 +86,7 @@ theorem pivot_sound (k N D S depth r : ℕ) (hu : 0 < u) (hD : 0 < D) (hS : 0 < 
     · exact_mod_cast Nat.div_mul_le_self (S*S*D) d
 
 theorem reciprocal_bound (k N D S depth : ℕ) (hu : 0 < u) (hD : 0 < D) (hS : 0 < S)
-    (he : (D:ℝ) * u = N) :
+    (he : (D : ℝ) * u = N) :
     (pivot k N D S depth 0 : ℝ) / S * k.factorial ≤ integral k 1 u := by
   rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity : 0 < (S:ℝ)), mul_comm _ (S:ℝ)]
   exact pivot_sound k N D S depth 0 hu hD hS he

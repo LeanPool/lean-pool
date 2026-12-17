@@ -45,10 +45,12 @@ theorem replace_apply (w z : ι → ℂ) (ξ : Unit → ℂ) :
   ext i
   simp [perp, mulVec, dotProduct, mul_comm]
 
+omit [DecidableEq ι] in
 theorem integral_slice {F : (ι → ℂ) → ℝ} (hw : w ⬝ᵥ star w = 1)
     (hf : Measurable F) (hi : Integrable F (stdComplexGaussian ι)) :
     (∫ z, F z ∂stdComplexGaussian ι) =
       ∫ z, ∫ ξ, F (perp w z + ξ • star w) ∂stdComplexGaussianOne ∂stdComplexGaussian ι := by
+  classical
   have hm : MeasurePreserving (replace w).mulVec (stdComplexGaussian (ι ⊕ Unit))
       (stdComplexGaussian ι) := ⟨measurable_mul _, gaussian_map (replace_gram hw)⟩
   have hix := (hm.integrable_comp hi.aestronglyMeasurable).mpr hi
@@ -60,6 +62,7 @@ theorem integral_slice {F : (ι → ℂ) → ℝ} (hw : w ⬝ᵥ star w = 1)
   simp only [Function.comp_apply, replace_apply]
   have he : MeasurePreserving (Function.eval ()) (stdComplexGaussian Unit) stdComplexGaussianOne :=
     measurePreserving_eval _ _
-  conv_rhs => rw [← he.map_eq, integral_map he.measurable.aemeasurable (by apply Measurable.aestronglyMeasurable; fun_prop)]
+  have hF : Measurable (fun ξ : ℂ => F (perp w z + ξ • star w)) := by fun_prop
+  conv_rhs => rw [← he.map_eq, integral_map he.measurable.aemeasurable hF.aestronglyMeasurable]
 
 end Lieb.Gaussian

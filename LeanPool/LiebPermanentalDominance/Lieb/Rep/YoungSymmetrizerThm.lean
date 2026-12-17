@@ -19,7 +19,8 @@ import Mathlib.RepresentationTheory.Maschke
 # The Young symmetrizer theorem and the elementary Féray–Śniady character bound
 
 This file proves the Young symmetrizer theorem for the frozen `Lieb.youngSymmetrizer`
-(`c_p = b_p * a_p`) and `Lieb.spechtChar`, and the self-contained Féray–Śniady character bound used in Section 3.3 of `paper/paper.tex`.
+(`c_p = b_p * a_p`) and `Lieb.spechtChar`, and the self-contained Féray–Śniady character bound
+used in Section 3.3 of `paper/paper.tex`.
 
 ## Main results
 
@@ -37,7 +38,8 @@ This file proves the Young symmetrizer theorem for the frozen `Lieb.youngSymmetr
 * `Lieb.centralIdempotent_mul_comm`, `Lieb.centralIdempotent_mul_self`,
   `Lieb.centralIdempotent_mul_of_ne`, `Lieb.sum_centralIdempotent`: central orthogonal idempotents.
 * `Lieb.descFactorial_mul_spechtChar_div_eq_sum_injCompatCount`: trace formula on `S_l`.
-* `Lieb.descFactorial_mul_spechtChar_div_eq_sum_compatCount`: Stanley's character formula via the sign-reversing involution.
+* `Lieb.descFactorial_mul_spechtChar_div_eq_sum_compatCount`: Stanley's character formula via
+  the sign-reversing involution.
 * `Lieb.spechtChar_div_dim_le`: the explicit Féray–Śniady character bound.
 -/
 
@@ -65,8 +67,8 @@ theorem eq_of_rowOf_colOf {a b : α} (hr : rowOf cell a = rowOf cell b)
 
 theorem card_filter_cell [Fintype α] (P : ℕ × ℕ → Prop) [DecidablePred P] :
     (Finset.univ.filter fun a => P (cell a).1).card = (μ.cells.filter P).card := by
-  refine Finset.card_bij' (fun a _ => (cell a).1) (fun x hx => cell.symm ⟨x, (Finset.mem_filter.1 hx).1⟩)
-    ?_ ?_ ?_ ?_
+  refine Finset.card_bij' (fun a _ => (cell a).1)
+    (fun x hx => cell.symm ⟨x, (Finset.mem_filter.1 hx).1⟩) ?_ ?_ ?_ ?_
   · intro a ha
     exact Finset.mem_filter.2 ⟨(cell a).2, (Finset.mem_filter.1 ha).2⟩
   · intro x hx
@@ -79,9 +81,10 @@ theorem card_filter_cell [Fintype α] (P : ℕ × ℕ → Prop) [DecidablePred P
 /-- Pigeonhole step of the von Neumann lemma: if no two entries in a common column of the numbering
 `cell` lie in a common row after applying `σ`, then the row of `σ a` lies inside the column of
 `a`. -/
-theorem rowOf_lt_colLen [Fintype α] (σ : Perm α)
+theorem rowOf_lt_colLen (σ : Perm α)
     (H : ∀ a b, colOf cell a = colOf cell b → rowOf cell (σ a) = rowOf cell (σ b) → a = b)
     (a : α) : rowOf cell (σ a) < μ.colLen (colOf cell a) := by
+  let _ := Fintype.ofEquiv μ.cells cell.symm
   set K := μ.colLen (colOf cell a) with hK
   set T : Finset ℕ := Finset.univ.image (colOf cell) with hT
   let F : ℕ → Finset α := fun c => Finset.univ.filter fun j => colOf cell j = c
@@ -159,10 +162,11 @@ theorem rowOf_lt_colLen [Fintype α] (σ : Perm α)
 
 /-- If no two entries in a common column of `cell` share a row after applying `σ`, then
 `σ⁻¹ = q * r` with `q` a column permutation and `r` a row permutation. -/
-theorem exists_decomp [Fintype α] (σ : Perm α)
+theorem exists_decomp (σ : Perm α)
     (H : ∀ a b, colOf cell a = colOf cell b → rowOf cell (σ a) = rowOf cell (σ b) → a = b) :
     ∃ q r : Perm α, (∀ i, colOf cell (q i) = colOf cell i) ∧
       (∀ i, rowOf cell (r i) = rowOf cell i) ∧ σ⁻¹ = q * r := by
+  let _ := Fintype.ofEquiv μ.cells cell.symm
   have hmem : ∀ a, (rowOf cell (σ a), colOf cell a) ∈ μ.cells := fun a =>
     YoungDiagram.mem_iff_lt_colLen.2 (rowOf_lt_colLen cell σ H a)
   let φ : α → μ.cells := fun a => ⟨_, hmem a⟩
@@ -189,7 +193,7 @@ theorem exists_decomp [Fintype α] (σ : Perm α)
 /-- The pigeonhole swap lemma: if `τ` is not a product of a column permutation and a row
 permutation, then two distinct entries in a common column of `cell` share a row after
 applying `τ⁻¹`. -/
-theorem exists_swap_of_not_decomp [Fintype α] (τ : Perm α)
+theorem exists_swap_of_not_decomp (τ : Perm α)
     (h : ¬ ∃ q r : Perm α, (∀ i, colOf cell (q i) = colOf cell i) ∧
       (∀ i, rowOf cell (r i) = rowOf cell i) ∧ τ = q * r) :
     ∃ a b, a ≠ b ∧ colOf cell a = colOf cell b ∧ rowOf cell (τ⁻¹ a) = rowOf cell (τ⁻¹ b) := by
@@ -294,7 +298,8 @@ open MonoidAlgebra
 @[expose] noncomputable def ysym : MonoidAlgebra ℂ (Perm α) :=
   colAntisym cell * rowSym cell
 
-theorem sign_mul_self_complex (σ : Perm α) : ((Perm.sign σ : ℤ) : ℂ) * ((Perm.sign σ : ℤ) : ℂ) = 1 := by
+theorem sign_mul_self_complex (σ : Perm α) :
+    ((Perm.sign σ : ℤ) : ℂ) * ((Perm.sign σ : ℤ) : ℂ) = 1 := by
   rcases Int.units_eq_one_or (Perm.sign σ) with h | h <;> simp [h]
 
 theorem single_mul_colAntisym {q : Perm α} (hq : q ∈ colStab cell) :
@@ -420,8 +425,8 @@ theorem eq_smul_ysym_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invari
   · obtain ⟨q, r, hq, hr, rfl⟩ := hτ
     have hq' : q ∈ colStab cell := (mem_colStab cell).2 hq
     have hr' : r ∈ rowStab cell := (mem_rowStab cell).2 hr
-    rw [coeff_mul_of_invariant cell hy hq' hr', coeff_mul_of_invariant cell (invariant_ysym cell) hq' hr',
-      coeff_one_ysym]
+    rw [coeff_mul_of_invariant cell hy hq' hr',
+      coeff_mul_of_invariant cell (invariant_ysym cell) hq' hr', coeff_one_ysym]
     ring
   · rw [coeff_eq_zero_of_invariant cell hy hτ,
       coeff_eq_zero_of_invariant cell (invariant_ysym cell) hτ, mul_zero]
@@ -444,7 +449,8 @@ variable {n : ℕ}
 
 /-- The row-major numbering of the Young diagram of `p` used in the definition of
 `youngSymmetrizer`. -/
-@[expose] noncomputable def tabCell (p : Nat.Partition n) : Fin n ≃ (YoungDiagram.ofPartition p).cells :=
+@[expose] noncomputable def tabCell (p : Nat.Partition n) :
+    Fin n ≃ (YoungDiagram.ofPartition p).cells :=
   let μ : YoungDiagram := YoungDiagram.ofPartition p
   let cellsLex : Finset (ℕ ×ₗ ℕ) := μ.cells.map ⟨toLex, toLex.injective⟩
   let e : Fin n ≃o cellsLex :=
@@ -582,7 +588,8 @@ theorem youngSymmetrizer_sq (p : Nat.Partition n) :
   rw [youngSymmetrizer_mul_self_eq_kappa, youngKappa_eq]
 
 /-- The Young idempotent `p_p = (f^p / n!) • c_p`. -/
-@[expose] noncomputable def youngIdempotent (p : Nat.Partition n) : MonoidAlgebra ℂ (Perm (Fin n)) :=
+@[expose] noncomputable def youngIdempotent (p : Nat.Partition n) :
+    MonoidAlgebra ℂ (Perm (Fin n)) :=
   (spechtChar p 1 / (n.factorial : ℂ)) • youngSymmetrizer p
 
 theorem youngIdempotent_mul_self (p : Nat.Partition n) :
@@ -967,7 +974,7 @@ theorem descFactorial_mul_spechtChar_div_eq_sum_injCompatCount (p : Nat.Partitio
     have : (n.factorial : ℂ) = 0 := by rw [hF, Nat.cast_mul, h0, zero_mul]
     exact Nat.cast_ne_zero.2 (Nat.factorial_ne_zero n) this
   have hf := spechtChar_one_ne_zero' p
-  -- the trace formula with `π̃⁻¹`
+  -- the trace formula with `tilde(π)⁻¹`
   have htr := youngKappa_mul_spechtChar p (embedPerm h π)⁻¹
   rw [spechtChar_inv, inv_inv, youngKappa_eq] at htr
   have hconj : ∑ μ : Perm (Fin n), (youngSymmetrizer p).coeff (μ⁻¹ * embedPerm h π * μ) =
@@ -1108,8 +1115,8 @@ theorem sum_sign_injCompatCount_eq (μ : YoungDiagram) (π : Perm (Fin l)) :
 
 end Involution
 
-/-- **The sign-reversing involution in character form**: Stanley's formula with all (not necessarily injective)
-compatible maps. -/
+/-- **The sign-reversing involution in character form**: Stanley's formula with all
+compatible maps, including noninjective ones. -/
 theorem descFactorial_mul_spechtChar_div_eq_sum_compatCount {n : ℕ} (p : Nat.Partition n) {l : ℕ}
     (h : l ≤ n) (π : Perm (Fin l)) :
     (n.descFactorial l : ℂ) * (spechtChar p (embedPerm h π) / spechtChar p 1) =
@@ -1299,11 +1306,13 @@ theorem card_cells_col_lt (E : YoungDiagram) (c K : ℕ) :
 
 variable {α : Type*} [Fintype α] {D E : YoungDiagram} (cellD : α ≃ D.cells) (cellE : α ≃ E.cells)
 
+omit [Fintype α] in
 /-- Pigeonhole dominance: if no two entries in a common column of `cellE` share a row of `cellD`
 after applying `σ`, then the shape of `cellD` is dominated by the shape of `cellE`. -/
 theorem rowsBelow_le (σ : Perm α)
     (H : ∀ a b, colOf cellE a = colOf cellE b → rowOf cellD (σ a) = rowOf cellD (σ b) → a = b)
     (K : ℕ) : rowsBelow D K ≤ rowsBelow E K := by
+  let _ := Fintype.ofEquiv E.cells cellE.symm
   set T : Finset ℕ := Finset.univ.image (colOf cellE)
   have h1 : rowsBelow D K = (Finset.univ.filter fun a => rowOf cellD (σ a) < K).card := by
     rw [rowsBelow, ← card_filter_cell cellD (fun x => x.1 < K)]

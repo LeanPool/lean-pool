@@ -402,8 +402,9 @@ section Transfer
 
 variable {l n : ℕ} (h : l ≤ n)
 
-theorem sum_coeff_single_mul {G : Type*} [Fintype G] [DecidableEq G] (a : G) (r : ℂ)
+theorem sum_coeff_single_mul {G : Type*} [Fintype G] (a : G) (r : ℂ)
     (F : G → ℂ) : ∑ g, (single a r : MonoidAlgebra ℂ G).coeff g * F g = r * F a := by
+  classical
   rw [Fintype.sum_eq_single a]
   · rw [coeff_single, Finsupp.single_eq_same]
   · intro b hb
@@ -534,9 +535,8 @@ theorem sum_inv_add_one_mul_prod {d : ℕ} (y : Fin d → ℝ) (hy : Function.In
     eval_X, hP1, hP2] at hL
   set D : ℝ := ∏ j, (-1 - y j) with hD
   have hDne : D ≠ 0 := prod_ne_zero_iff.2 fun j _ => by
-    have := hne j
-    contrapose! this
-    linarith
+    intro hj
+    exact hne j (by linarith)
   have h0 : ∏ j, (-1 - (y j - 1)) = 0 := prod_eq_zero (mem_univ s) (by rw [hs]; ring)
   have hterm : ∀ r, (∏ j, (y r - (y j - 1)) - ∏ j, (y r - y j)) *
       ∏ j ∈ univ.erase r, ((y r - y j)⁻¹ * (-1 - y j)) =

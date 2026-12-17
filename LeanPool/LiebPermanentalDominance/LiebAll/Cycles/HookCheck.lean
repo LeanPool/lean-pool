@@ -28,7 +28,8 @@ theorem slopeCheck_sound (hh : 0 < h) (hw : h ≤ w) (ht : slopeCheck h w q = tr
   have hw' : (h:ℝ) ≤ w := Nat.cast_le.mpr hw
   have hr : (((w:ℝ)+q+2*h)/(2*(h+1)))^(w-h) ≤
       (((h:ℝ)+2*(w-h))/h)^h := by
-    rw [div_pow, div_pow, div_le_div_iff₀ (by positivity) (by positivity), mul_comm _ ((2*((h:ℝ)+1))^_)]
+    rw [div_pow, div_pow, div_le_div_iff₀ (by positivity) (by positivity),
+      mul_comm _ ((2 * ((h : ℝ) + 1)) ^ _)]
     rw [← Nat.cast_sub hw]
     exact_mod_cast of_decide_eq_true ht
   have hl := log_le_log (by positivity) hr
@@ -69,7 +70,7 @@ theorem rectCheck_log (hb : 0 < b) (hr : r < h) (ht : rectCheck n h q r a b = tr
   linarith only [hl]
 
 theorem hookCheck_sound (μ : YoungDiagram) (hn : μ.card = n) (hμ : μ.colLen 0 ≤ h)
-    (hh : 0 < h) (hs : h*h ≤ n) (hu : ∀ i : Fin h, h ≤ μ.rowLen i)
+    (hh : 0 < h) (hs : h * h ≤ n) (hu : ∀ i : Fin h, h ≤ μ.rowLen i)
     (hw : μ.rowLen 0 ≤ w) (hb : 0 < b) (ht : hookCheck n h w a b = true) :
     (n.factorial : ℝ) / (sytCount μ : ℝ)^2 ≤ exp (a / (b:ℝ) * n) := by
   obtain ⟨hc,hr⟩ := Bool.and_eq_true_iff.mp ht

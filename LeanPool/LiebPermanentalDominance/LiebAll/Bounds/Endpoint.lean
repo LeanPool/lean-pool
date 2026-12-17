@@ -102,7 +102,7 @@ theorem average_energy (hζ : IsPrimitiveRoot ζ N) (hodd : Odd N) (hN : 1 < N)
 /-- The complete bound after averaging, before summing the pivot images. -/
 theorem average_paths (hζ : IsPrimitiveRoot ζ N) (hodd : Odd N) (hN : 1 < N)
     (y : ι → ℝ) (hy : ∀ i, 0 < y i) (A : Fin b → ι → ℂ)
-    {C : Matrix ι ι ℂ} {M : ℝ} (hC : Bounded C (M/2)) (hm : 0 ≤ M) (k : Fin b → ℕ) :
+    {C : Matrix ι ι ℂ} {M : ℝ} (hC : Bounded C (M / 2)) (hm : 0 ≤ M) (k : Fin b → ℕ) :
     ‖∑ f : ι → Fin N, weight N y (grid ζ f) *
       ∑ i, ∑ j, outer A y (grid ζ f) i *
       (∏ l, path C (grid ζ f) (k l) (i l) (j l)) *

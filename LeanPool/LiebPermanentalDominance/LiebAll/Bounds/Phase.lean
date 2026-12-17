@@ -5,7 +5,8 @@ Authors: Dmitriy Kunisky
 -/
 module
 
-public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.Algebra.Field.GeomSum
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.FieldSimp
@@ -85,7 +86,7 @@ theorem measure_sum (hζ : IsPrimitiveRoot ζ N) (hN : 1 < N) (hy : 0 < y) :
 /-- An endpoint may occur twice, an internal factor any number of times up
 to the degree cutoff. Each repeated vertex kills the whole summand. -/
 theorem filter_vertex (hζ : IsPrimitiveRoot ζ N) (hodd : Odd N) (hy : 0 < y)
-    (a k : ℕ) (ha : a ≤ 2) (hk : k+2 < N) :
+    (a k : ℕ) (ha : a ≤ 2) (hk : k + 2 < N) :
     ∑ i : Fin N, measure N y (ζ ^ i.val) * endpoint y (ζ ^ i.val)^a *
       (2 * y * ζ ^ i.val)^k = if a + k ≤ 1 then 1 else 0 := by
   have hN' : (N : ℂ) ≠ 0 := by exact_mod_cast (by omega : N ≠ 0)

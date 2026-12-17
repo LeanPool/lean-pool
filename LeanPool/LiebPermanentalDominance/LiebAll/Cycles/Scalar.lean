@@ -29,7 +29,7 @@ variable {l J n k : ℕ}
   let j := (l+2)/2
   if 2*j ≤ J+1 then 4*j*(J+1-j) else (J+1)^2
 
-theorem quadratic_ge (J : ℕ) (hk : 2*k ≤ l) :
+theorem quadratic_ge (J : ℕ) (hk : 2 * k ≤ l) :
     4*(k+1)*(J-k) ≤ quadratic J l := by
   unfold quadratic
   dsimp only

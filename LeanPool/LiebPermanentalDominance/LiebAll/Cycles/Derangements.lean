@@ -274,7 +274,7 @@ theorem twice_card_cycleType_le (f : Perm α) :
   rw [sum_cycleType]
   exact Finset.card_le_univ _
 
-theorem derangementCount_zero {n k : ℕ} (h : n < 2*k) : derangementCount n k = 0 := by
+theorem derangementCount_zero {n k : ℕ} (h : n < 2 * k) : derangementCount n k = 0 := by
   apply Nat.card_eq_zero.mpr
   left
   constructor

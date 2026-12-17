@@ -18,8 +18,6 @@ public section
 namespace Lieb.Scalar.Data
 open Lieb.Frame
 
-set_option Elab.async false
-
 @[expose] def low375 : Data :=
   ⟨⟨375,100,by decide⟩,⟨14,100,by decide⟩,⟨59,100,by decide⟩,
     ⟨55,100,by decide⟩,⟨10,100,by decide⟩,⟨17,1000,by decide⟩⟩

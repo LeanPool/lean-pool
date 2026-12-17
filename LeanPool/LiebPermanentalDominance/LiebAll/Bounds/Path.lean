@@ -70,7 +70,7 @@ theorem Bounded.bilinear {C : Matrix ι ι ℂ} {M : ℝ} (hC : Bounded C M) (hm
 @[expose] noncomputable def path (C : Matrix ι ι ℂ) (z : ι → ℂ) (k : ℕ) : Matrix ι ι ℂ :=
   C * (Matrix.diagonal (fun i => 2 * z i) * C)^k
 
-theorem Bounded.path {C : Matrix ι ι ℂ} {M : ℝ} (hC : Bounded C (M/2))
+theorem Bounded.path {C : Matrix ι ι ℂ} {M : ℝ} (hC : Bounded C (M / 2))
     {z : ι → ℂ} (hz : ∀ i, ‖z i‖ = 1) (k : ℕ) :
     Bounded (Phase.path C z k) (M^(k+1)/2) := by
   have hd : Bounded (Matrix.diagonal (fun i => 2 * z i)) 2 := by
@@ -87,13 +87,13 @@ theorem Bounded.path {C : Matrix ι ι ℂ} {M : ℝ} (hC : Bounded C (M/2))
     Matrix (Fin b → ι) (Fin b → ι) ℂ := Matrix.of fun x y => ∏ i, C i (x i) (y i)
 
 omit [DecidableEq ι] in
-theorem energy_cons (x : (Fin (b+1) → ι) → ℂ) :
+theorem energy_cons (x : (Fin (b + 1) → ι) → ℂ) :
     energy x = ∑ i : ι, energy (fun t : Fin b → ι => x (Fin.cons i t)) := by
   rw [energy, ← (Fin.consEquiv (fun _ : Fin (b+1) => ι)).sum_comp, Fintype.sum_prod_type]
   rfl
 
 omit [DecidableEq ι] in
-theorem tensor_cons (C : Fin (b+1) → Matrix ι ι ℂ) (x : (Fin (b+1) → ι) → ℂ)
+theorem tensor_cons (C : Fin (b + 1) → Matrix ι ι ℂ) (x : (Fin (b + 1) → ι) → ℂ)
     (i : ι) (t : Fin b → ι) :
     (tensor C *ᵥ x) (Fin.cons i t) =
       (C 0 *ᵥ fun j => (tensor (fun k => C k.succ) *ᵥ fun u => x (Fin.cons j u)) t) i := by
@@ -101,7 +101,6 @@ theorem tensor_cons (C : Fin (b+1) → Matrix ι ι ℂ) (x : (Fin (b+1) → ι)
     Fintype.sum_prod_type]
   simp only [Matrix.mulVec, dotProduct, tensor, Matrix.of_apply, Fin.prod_univ_succ,
     Fin.consEquiv_apply, Fin.cons_zero, Fin.cons_succ, mul_sum, mul_assoc]
-  rfl
 
 omit [DecidableEq ι] in
 theorem tensor_bound (C : Fin b → Matrix ι ι ℂ) (M : Fin b → ℝ)
@@ -131,7 +130,7 @@ theorem tensor_bound (C : Fin b → Matrix ι ι ℂ) (M : Fin b → ℝ)
       (fun k => h k.succ) (v j)
 
 /-- Product of the path norms, with one factor of one half per long cycle. -/
-theorem paths_bound {C : Matrix ι ι ℂ} {M : ℝ} (hC : Bounded C (M/2)) (hm : 0 ≤ M)
+theorem paths_bound {C : Matrix ι ι ℂ} {M : ℝ} (hC : Bounded C (M / 2)) (hm : 0 ≤ M)
     {z : ι → ℂ} (hz : ∀ i, ‖z i‖ = 1) (k : Fin b → ℕ)
     (x y : (Fin b → ι) → ℂ) (he : energy y = energy x) :
     ‖∑ i, ∑ j, x i * (∏ l, path C z (k l) (i l) (j l)) * y j‖ ≤

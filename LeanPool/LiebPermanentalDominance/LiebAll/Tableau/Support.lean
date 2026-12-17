@@ -96,8 +96,6 @@ theorem moment_eq_sum_supportMass (p : Nat.Partition n) (hk : k ≤ n) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← sum_support_eq p hk (Nat.le_of_lt_succ i.isLt)]
   congr 1
-  ext σ
-  simp only [mem_filter, f, Fin.ext_iff]
 
 theorem supportMass_le (p : Nat.Partition n) (hk : k ≤ n) (hl : l ≤ k) (hpos : 0 < l) :
     supportMass p (hl.trans hk) ≤ (moment p hk - 1) / (k.descFactorial l : ℝ) := by

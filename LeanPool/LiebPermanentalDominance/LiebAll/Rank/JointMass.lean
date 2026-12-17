@@ -14,11 +14,12 @@ import all LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness
 namespace LiebAll.Rank
 open Finset Lieb Lieb.Durfee Lieb.SWD Lieb.Durfee.HD7 Matrix
 open scoped ComplexOrder
-open scoped Classical
 
+open scoped Classical in
 public noncomputable def marks (γ : YoungDiagram) (T : Finset (ℕ × ℕ)) (k : ℕ) :=
   (T.powersetCard k).filter (IsLegalRemoval γ)
 
+open scoped Classical in
 public theorem marks_mem {γ : YoungDiagram} {J T : Finset (ℕ × ℕ)} {k : ℕ} :
     J ∈ marks γ T k ↔ (J ⊆ T ∧ J.card = k) ∧ IsLegalRemoval γ J := by
   simp only [marks,mem_filter,mem_powersetCard]
@@ -27,10 +28,12 @@ variable {s n k : ℕ} {γ : Nat.Partition s}
     {a : (Fin s → Fin (n+2)) → ℂ} {w : (Fin (n+2) → Fin (n+2)) → ℂ}
     {J T : Finset (ℕ × ℕ)}
 
+open scoped Classical in
 public noncomputable def pool (γ : Nat.Partition s) (a : (Fin s → Fin (n+2)) → ℂ)
     (w : (Fin (n+2) → Fin (n+2)) → ℂ) (J : Finset (ℕ × ℕ)) : ℝ :=
   (∏ x ∈ J, (((n+2 : ℕ) : ℝ) + boxContent x)) * sectorMass γ a w (markedContractionFactor (n+2) J)
 
+open scoped Classical in
 public theorem marks_shape (γ : Nat.Partition s) (T : Finset (ℕ × ℕ)) (k : ℕ) :
     ∃ μ : (marks (YoungDiagram.ofPartition γ) T k) → Nat.Partition (s-k),
       Function.Injective μ ∧ ∀ j, YoungDiagram.ofPartition (μ j) = removeDiag (YoungDiagram.ofPartition γ) j := by
@@ -50,6 +53,7 @@ public theorem marks_shape (γ : Nat.Partition s) (T : Finset (ℕ × ℕ)) (k :
   rw [he,he] at hh
   rw [← sdiff_removeDiag_cells (marks_mem.mp j.2).2,← sdiff_removeDiag_cells (marks_mem.mp u.2).2,hh]
 
+open scoped Classical in
 theorem marked_value
     (hc : (YoungDiagram.ofPartition γ).colLen 0 < n+2)
     (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n+2)
@@ -63,6 +67,7 @@ theorem marked_value
   rw [mass_marked γ hc hw a ha w hp hJ hs hq μ hμ]
   simp [pool,mul_assoc]
 
+open scoped Classical in
 theorem paid_value
     (hc : (YoungDiagram.ofPartition γ).colLen 0 < n+2)
     (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n+2)
@@ -78,6 +83,7 @@ theorem paid_value
     (Nat.choose_pos hq).ne')),mul_comm]
   exact marked_value hc hw ha hp hJ hk hs hq μ hμ
 
+open scoped Classical in
 public theorem pool_nonneg
     (hc : (YoungDiagram.ofPartition γ).colLen 0 < n+2)
     (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n+2)
@@ -100,6 +106,7 @@ public theorem pool_nonneg
     (Nat.cast_pos.mpr (Nat.choose_pos hq))),zero_mul] at hh
   exact nonneg_of_mul_nonneg_right hh (by positivity)
 
+open scoped Classical in
 public theorem sum_pool
     (hc : (YoungDiagram.ofPartition γ).colLen 0 < n+2)
     (hw : (YoungDiagram.ofPartition γ).rowLen 0 ≤ n+2)

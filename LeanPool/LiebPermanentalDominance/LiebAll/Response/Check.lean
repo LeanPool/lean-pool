@@ -14,8 +14,6 @@ public section
 namespace Lieb.Response
 namespace Bound
 
-set_option Elab.async false
-
 private def batch (k : ℕ) := (List.range 32).all fun i =>
   (first (32*k+i)).check && (second (32*k+i)).check
 

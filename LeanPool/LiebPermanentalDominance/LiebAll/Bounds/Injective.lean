@@ -6,6 +6,7 @@ Authors: Dmitriy Kunisky
 module
 
 public import LeanPool.LiebPermanentalDominance.LiebAll.Bounds.Expansion
+import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-! # A signed sum over injective path labels -/
 
@@ -13,10 +14,11 @@ public section
 
 namespace Lieb.Phase
 open Finset
-open scoped Classical ComplexConjugate
+open scoped ComplexConjugate
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {N b : ℕ} {ζ : ℂ}
 
+open scoped Classical in
 theorem filter_path_terms (hζ : IsPrimitiveRoot ζ N) (hodd : Odd N)
     (y : ι → ℝ) (hy : ∀ i, 0 < y i) (k : Fin b → ℕ) (hk : (∑ l, k l) + 2 < N)
     (A : Fin b → ι → ℂ) (D : Matrix ι ι ℂ) (p q : Fin b → ι) :
@@ -41,11 +43,13 @@ theorem filter_path_terms (hζ : IsPrimitiveRoot ζ N) (hodd : Odd N)
           (hi (a₁ := .inl (.inr x)) (a₂ := .inl (.inr x')) hx))⟩
     rcases not_and_or.mp h with h|h <;> simp [outer, h, he]
 
+open scoped Classical in
 @[expose] noncomputable def slotTerm (k : Fin b → ℕ) (A : Fin b → ι → ℂ)
     (D : Matrix ι ι ℂ) (f : Slots k → ι) :=
   pathTerm A D (fun i => f (.inl (.inl i))) (fun i => f (.inl (.inr i)))
     (fun l t => f (.inr ⟨l,t⟩) : ∀ l, Fin (k l) → ι)
 
+open scoped Classical in
 def slotEquiv (k : Fin b → ℕ) :
     (Fin b → ι) × (Fin b → ι) × (∀ l, Fin (k l) → ι) ≃ (Slots k → ι) where
   toFun x := labels x.1 x.2.1 x.2.2
@@ -53,6 +57,7 @@ def slotEquiv (k : Fin b → ℕ) :
   left_inv _ := rfl
   right_inv f := by funext x; rcases x with (i|i)|⟨l,t⟩ <;> rfl
 
+open scoped Classical in
 theorem sum_embeddings {α R : Type*} [Fintype α] [DecidableEq α] [AddCommMonoid R] (g : (α → ι) → R) :
     ∑ f : α ↪ ι, g f = ∑ f : α → ι, if Function.Injective f then g f else 0 := by
   let e : (α ↪ ι) ≃ {f : α → ι // Function.Injective f} :=
@@ -63,6 +68,7 @@ theorem sum_embeddings {α R : Type*} [Fintype α] [DecidableEq α] [AddCommMono
   exact (congrArg (_ + ·) (sum_eq_zero (fun i _ => ite_eq_right i.property)) |>.trans (add_zero _)).symm
 
 
+open scoped Classical in
 /-- After fixing the short cycles and a pivot in each long cycle, all
 remaining vertices range injectively over the allowed labels. -/
 theorem slot_bound (y : ι → ℝ) (hy : ∀ i, 0 < y i)

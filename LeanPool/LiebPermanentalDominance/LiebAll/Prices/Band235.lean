@@ -12,8 +12,6 @@ public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band195
 public section
 namespace LiebAll.PricesData
 
-set_option Elab.async false
-
 @[expose] def p216_0 : Checked :=
   ⟨⟨216, 69, 6183, 6183, 1, 100000000000000000000, 50878711012400000000,
       [(214, 39, 14351021800000000), (214, 49, 31320100000000),

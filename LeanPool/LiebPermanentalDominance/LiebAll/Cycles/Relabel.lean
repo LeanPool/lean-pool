@@ -23,10 +23,11 @@ namespace LiebAll.Cycles
 open Equiv Equiv.Perm Finset
 
 private theorem cycleType_blocks {α ι : Type*} [Fintype α] [DecidableEq α]
-    [Fintype ι] [DecidableEq ι] (f : Perm α) (tag : α → ι) (g : ι → Perm α)
+    [Fintype ι] (f : Perm α) (tag : α → ι) (g : ι → Perm α)
     (htag : ∀ x, tag (f x) = tag x) (hon : ∀ x, g (tag x) x = f x)
     (hoff : ∀ i x, tag x ≠ i → g i x = x) :
     f.cycleType = ∑ i, (g i).cycleType := by
+  classical
   have aux (s : Finset ι) : ∃ p : Perm α,
       p.cycleType = ∑ i ∈ s, (g i).cycleType ∧
       ∀ x, p x = if tag x ∈ s then f x else x := by
@@ -167,10 +168,10 @@ theorem embedding_sum_equiv {n : ℕ} {α β : Type*} [Fintype α] [Fintype β]
 
 theorem signedHypothesis_of_circuits {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ}
     {H x M : ℝ} {R : ℕ → ℝ}
-    (h : ∀ (a b : ℕ) (k : Fin b → ℕ), 2 ≤ 2*a + (∑ i, (k i+3)) →
-      2*a + (∑ i, (k i+3)) ≤ n →
+    (h : ∀ (a b : ℕ) (k : Fin b → ℕ), 2 ≤ 2 * a + (∑ i, (k i + 3)) →
+      2 * a + (∑ i, (k i + 3)) ≤ n →
       ‖∑ f : Circuit a k ↪ Fin n, ∏ i, A (f i) (f (circuitPerm a k i))‖ ≤
-      Real.exp H * R (a+b) * x^(a+b) * M^((2*a + ∑ i, (k i+3)) - 2*(a+b))) :
+      Real.exp H * R (a + b) * x ^ (a + b) * M ^ ((2 * a + ∑ i, (k i + 3)) - 2 * (a + b))) :
     SignedHypothesis A H x M R := by
   intro l hlo hhi π hπ
   obtain ⟨a,b,k,hl,hc,e,he⟩ := exists_circuit π hπ

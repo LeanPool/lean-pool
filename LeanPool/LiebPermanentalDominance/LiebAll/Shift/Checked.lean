@@ -13,8 +13,6 @@ import Mathlib.Tactic.IntervalCases
 public section
 namespace Lieb.Shift
 
-set_option Elab.async false
-
 theorem pass0 : (row 0).pass = true := by decide +kernel
 theorem pass1 : (row 1).pass = true := by decide +kernel
 theorem pass2 : (row 2).pass = true := by decide +kernel

@@ -36,7 +36,8 @@ on the weight space of weight `w` (trace of an idempotent). Then:
   Pieri rule for `h₁` gives `d^n = ∑_p f^p_SYT ∑_w K_{p,w}` (`pow_eq_sum_sytCount_mul_card`), and
   `f^p ≥ f^p_SYT` because `f^p = r_{p,(1,…,1)} ≥ K_{p,(1,…,1)} = f^p_SYT`
   (`sytCount_le_finrank`, using the branching rule `schurPoly_succ_eq_sum_interlacing` to count
-  standard tableaux). Hence `r_{p,w} = K_{p,w}` for all `p, w`, and `Tr(p_p diag(β)^{⊗ n}) = s_p(β)`.
+  standard tableaux). Hence `r_{p,w} = K_{p,w}` for all `p, w`, and
+  `Tr(p_p diag(β)^{⊗ n}) = s_p(β)`.
 
 No Lie theory, Cauchy identity or RSK is used.
 
@@ -49,7 +50,8 @@ No Lie theory, Cauchy identity or RSK is used.
 * `Lieb.card_labelCount_one_eq_sytCount`: standard tableaux are the semistandard tableaux of weight
   `(1, …, 1)`.
 
-The unitary flag integral and the sharp squarefree fraction bound of `paper/paper.tex` are not formalized here.
+This file leaves the unitary flag integral and the sharp squarefree fraction bound
+of `paper/paper.tex` to later modules.
 -/
 
 public section
@@ -349,7 +351,8 @@ theorem colCnt_eq_add (f : Fin n → Fin d) (i₀ : Fin n) (k : ℕ) :
   split_ifs <;> simp
 
 theorem eq_of_fillPot_comp_colStab_eq (T : ssytBounded μ d) {q : Perm (Fin n)}
-    (hq : q ∈ colStab cell) (h : fillPot cell (tabFill cell T ∘ q) = fillPot cell (tabFill cell T)) :
+    (hq : q ∈ colStab cell)
+    (h : fillPot cell (tabFill cell T ∘ q) = fillPot cell (tabFill cell T)) :
     tabFill cell T ∘ q = tabFill cell T := by
   set g := tabFill cell T
   have hle : ∀ m k κ, colCnt cell (g ∘ q) κ m k ≤ colCnt cell g κ m k :=
@@ -491,8 +494,9 @@ theorem card_le_rank_of_det_submatrix_ne_zero {ι κ : Type*} [Fintype ι] [Deci
     Matrix.rank_of_isUnit _ ((Matrix.isUnit_iff_isUnit_det _).2 (Ne.isUnit hdet))
   omega
 
-theorem trace_eq_rank_of_mul_self {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℂ)
+theorem trace_eq_rank_of_mul_self {ι : Type*} [Fintype ι] (A : Matrix ι ι ℂ)
     (hA : A * A = A) : A.trace = (A.rank : ℂ) := by
+  classical
   have hid : IsIdempotentElem (Matrix.toLin' A) := by
     unfold IsIdempotentElem
     rw [Module.End.mul_eq_comp, ← Matrix.toLin'_mul, hA]
@@ -898,8 +902,8 @@ theorem coeff_onesWeight_X_pow_mul_rename (d k : ℕ) (Q : MvPolynomial (Fin d) 
             Finsupp.mapDomain_of_notMem_range _ _ (by simp)]
           rfl
         · rw [Finsupp.tsub_apply, onesWeight_apply, Finsupp.single_eq_of_ne
-            (Fin.castSucc_ne_last j), Finsupp.mapDomain_apply_of_injective (Fin.castSucc_injective d),
-            onesWeight_apply]
+            (Fin.castSucc_ne_last j), Finsupp.mapDomain_apply_of_injective
+              (Fin.castSucc_injective d), onesWeight_apply]
           rfl
       rw [hmap, MvPolynomial.coeff_rename_mapDomain _ (Fin.castSucc_injective d)]
 

@@ -34,22 +34,25 @@ variable {n : ℕ} {κ : Type} [Fintype κ] [DecidableEq κ] {c : ℝ}
 @[expose] def Model (c : ℝ) (b : Matrix (Fin n) κ ℂ) (D : Matrix (Fin n) (Fin n) ℂ) : Prop :=
   ∀ i j, D i j = (∑ r, b i r * star (b j r)) + if i = j then (c : ℂ) else 0
 
-@[expose] def erase (b : Matrix (Fin (n+1)) κ ℂ) (i : Fin (n+1)) :=
+@[expose] def erase (b : Matrix (Fin (n + 1)) κ ℂ) (i : Fin (n + 1)) :=
   b.submatrix i.succAbove id
 
 omit [DecidableEq κ] in
-theorem erase_apply (b : Matrix (Fin (n+1)) κ ℂ) (i : Fin (n+1)) (z : κ → ℂ) :
+theorem erase_apply (b : Matrix (Fin (n + 1)) κ ℂ) (i : Fin (n + 1)) (z : κ → ℂ) :
     erase b i *ᵥ z = (b *ᵥ z) ∘ i.succAbove := rfl
 
-theorem weight_split (η : Fin (n+1) → ℂ) (i : Fin (n+1)) :
+omit [DecidableEq κ] in
+theorem weight_split (η : Fin (n + 1) → ℂ) (i : Fin (n + 1)) :
     weight c η = (‖η i‖^2 + c) * weight c (η ∘ i.succAbove) :=
   Fin.prod_univ_succAbove (fun l => ‖η l‖^2+c) i
 
+omit [DecidableEq κ] in
 theorem weight_nonneg (hc : 0 < c) (η : Fin n → ℂ) : 0 ≤ weight c η :=
   prod_nonneg fun _ _ => by positivity
 
 namespace Model
 
+omit [DecidableEq κ] in
 theorem weigh {b : Matrix (Fin n) κ ℂ} {D : Matrix (Fin n) (Fin n) ℂ}
     (h : Model c b D) (hc : 0 < c) :
     Integrable (fun z => weight c (b *ᵥ z)) (stdComplexGaussian κ) ∧
@@ -59,14 +62,15 @@ theorem weigh {b : Matrix (Fin n) κ ℂ} {D : Matrix (Fin n) (Fin n) ℂ}
   rw [he, integral_complex_ofReal, Complex.ofReal_re]
   rfl
 
-variable {b : Matrix (Fin (n+1)) κ ℂ} {D : Matrix (Fin (n+1)) (Fin (n+1)) ℂ}
+variable {b : Matrix (Fin (n + 1)) κ ℂ} {D : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ}
 
 omit [DecidableEq κ] in
-theorem drop (h : Model c b D) (i : Fin (n+1)) : Model c (erase b i) (delMat i D) := by
+theorem drop (h : Model c b D) (i : Fin (n + 1)) : Model c (erase b i) (delMat i D) := by
   intro j k
   simp [delMat, erase, h _ _]
 
-theorem minor (h : Model c b D) (hc : 0 < c) (j k : Fin (n+1)) :
+omit [DecidableEq κ] in
+theorem minor (h : Model c b D) (hc : 0 < c) (j k : Fin (n + 1)) :
     Integrable (fun z => cofactor c (b *ᵥ z) j k) (stdComplexGaussian κ) ∧
     (∫ z, cofactor c (b *ᵥ z) j k ∂stdComplexGaussian κ) = permHessian D j k := by
   let s := Real.sqrt c
@@ -99,7 +103,8 @@ theorem minor (h : Model c b D) (hc : 0 < c) (j k : Fin (n+1)) :
   simp_rw [hpt]
   exact he.symm
 
-theorem quadratic (h : Model c b D) (hc : 0 < c) (u : Fin (n+1) → ℂ) :
+omit [DecidableEq κ] in
+theorem quadratic (h : Model c b D) (hc : 0 < c) (u : Fin (n + 1) → ℂ) :
     Integrable (fun z => (quad c (b *ᵥ z) u).re) (stdComplexGaussian κ) ∧
     (∫ z, (quad c (b *ᵥ z) u).re ∂stdComplexGaussian κ) =
       (star u ⬝ᵥ (permHessian D *ᵥ u)).re := by

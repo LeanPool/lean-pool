@@ -59,7 +59,7 @@ theorem mass_sq_le (n k : ℕ) (r : Perm (Fin n) → ℝ) :
   exact le_of_eq (by field_simp)
 
 /-- Algebraic identity behind the integer scaling, before rounding. -/
-theorem weight_rescale (n k : ℕ) (hk : 2*k ≤ n) {M : ℝ} (hM : 0 < M) :
+theorem weight_rescale (n k : ℕ) (hk : 2 * k ≤ n) {M : ℝ} (hM : 0 < M) :
     (M^2 / 8)^n * weight n k * ((8 / M^2)^k)^2 =
       (k.factorial : ℝ)^2 * (M^(n-2*k))^2 * derangementCount n k := by
   have hw : (weight n k : ℝ) * 8^(2*k) =
@@ -75,9 +75,9 @@ theorem weight_rescale (n k : ℕ) (hk : 2*k ≤ n) {M : ℝ} (hM : 0 < M) :
 
 /-- A bound on the scaled coefficient after rounding up the cost attached
 to `k`. The scale and the matching factor may both be included in `V`. -/
-theorem scaled_mass_sq_le (n k : ℕ) (r : Perm (Fin n) → ℝ) (hk : 2*k ≤ n)
+theorem scaled_mass_sq_le (n k : ℕ) (r : Perm (Fin n) → ℝ) (hk : 2 * k ≤ n)
     {M V C : ℝ} (hM : 0 < M) (hV : 0 ≤ V) (hC : energy n r ≤ C)
-    {c : ℕ} (hc : (8/M^2)^k * V ≤ c) :
+    {c : ℕ} (hc : (8 / M ^ 2) ^ k * V ≤ c) :
     (V * k.factorial * M^(n-2*k) * mass n k r)^2 ≤
       C * (M^2/8)^n / n.factorial * (weight n k : ℝ) * (c : ℝ)^2 := by
   have hC' := (energy_nonneg n r).trans hC
@@ -110,10 +110,10 @@ theorem rootUp_sq_ge (a b : ℕ) (hb : 0 < b) :
 
 /-- The contribution of support `n` at cycle count `k` can be paid for by a
 single integer when the two input bounds are rational. -/
-theorem mass_le_roundedTerm (n k : ℕ) (r : Perm (Fin n) → ℝ) (hk : 2*k ≤ n)
+theorem mass_le_roundedTerm (n k : ℕ) (r : Perm (Fin n) → ℝ) (hk : 2 * k ≤ n)
     {M V C : ℝ} (hM : 0 < M) (hV : 0 ≤ V) (hC : energy n r ≤ C)
-    {c u v : ℕ} (hc : (8/M^2)^k * V ≤ c) (hv : 0 < v)
-    (hcost : C * (M^2/8)^n / n.factorial ≤ u / (v : ℝ)) :
+    {c u v : ℕ} (hc : (8 / M ^ 2) ^ k * V ≤ c) (hv : 0 < v)
+    (hcost : C * (M ^ 2 / 8) ^ n / n.factorial ≤ u / (v : ℝ)) :
     V * k.factorial * M^(n-2*k) * mass n k r ≤ roundedTerm n k c u v := by
   have hn := mass_nonneg n k r
   apply (sq_le_sq₀ (by positivity) (Nat.cast_nonneg _)).mp

@@ -346,7 +346,8 @@ theorem isConj_viaFintypeEmbedding_embedPerm (hk : k ≤ n) (π : Perm (Fin k))
     cycleType_viaFintypeEmbedding]
 
 theorem spechtChar_viaFintypeEmbedding (p : Nat.Partition n) (hk : k ≤ n) (π : Perm (Fin k))
-    (f : Fin k ↪ Fin n) : spechtChar p (π.viaFintypeEmbedding f) = spechtChar p (embedPerm hk π) := by
+    (f : Fin k ↪ Fin n) :
+    spechtChar p (π.viaFintypeEmbedding f) = spechtChar p (embedPerm hk π) := by
   obtain ⟨c, hc⟩ := isConj_iff.1 (isConj_viaFintypeEmbedding_embedPerm hk π f)
   rw [← hc, spechtChar_conj]
 
@@ -396,7 +397,8 @@ theorem sum_embedding_fpf_eq {M : Type*} [AddCommMonoid M] (g : Perm (Fin n) →
     refine Finset.sum_congr rfl fun σ hσ => ?_
     rw [← Finset.sum_filter]
     dsimp only
-    rw [Finset.sum_const, card_embedding_map_eq (k := k) (S := σ.support) (Finset.mem_filter.1 hσ).2]
+    rw [Finset.sum_const, card_embedding_map_eq (k := k) (S := σ.support)
+      (Finset.mem_filter.1 hσ).2]
   rw [hR]
   refine Finset.sum_bij (fun q _ => (q.2.viaFintypeEmbedding q.1, q.1)) ?_ ?_ ?_ ?_
   · intro q hq
@@ -881,7 +883,7 @@ end Orthogonality
 
 section FpfWeights
 
-theorem two_mul_numCycles_le {α : Type*} [Fintype α] [DecidableEq α] (π : Perm α)
+theorem two_mul_numCycles_le {α : Type*} [Fintype α] (π : Perm α)
     (hπ : ∀ x, π x ≠ x) : 2 * numCycles π ≤ Fintype.card α := by
   classical
   unfold numCycles

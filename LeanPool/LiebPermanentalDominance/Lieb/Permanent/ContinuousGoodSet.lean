@@ -46,7 +46,8 @@ finite-order dominance theorems in `paper/paper.tex`.
 The continuous thresholds are integrated against `L(t) = log per((1 - t) I + t A)` with a
 mean-value comparison that allows finitely many kinks. For the smooth Good-Set bound the cut `ε`
 depends on `t` through an explicit quintic, so the integrand is a single polynomial whose
-admissibility is certified by Bernstein expansions. The `v ∈ [1/4, 3]` piece of the unified prefix tail uses a degree-7 polynomial majorant certified the same way.
+admissibility is certified by Bernstein expansions. The tail piece for `v ∈ [1/4, 3]` uses
+a degree-7 polynomial majorant certified the same way.
 -/
 
 public section
@@ -81,8 +82,10 @@ private theorem cgsReQuadForm_diagonal (d : ι → ℝ) (w : ι → ℂ) :
   rw [show star (w i) * ((d i : ℂ) * w i) = ((d i * ‖w i‖ ^ 2 : ℝ) : ℂ) by
     rw [Complex.star_def, mul_left_comm, Complex.conj_mul']; push_cast; ring, Complex.ofReal_re]
 
+omit [DecidableEq ι] in
 private theorem cgsSum_norm_sq_mulVec_of_isometry (M : Matrix ι κ ℂ) (hM : Mᴴ * M = 1)
     (y : κ → ℂ) : ∑ i, ‖(M *ᵥ y) i‖ ^ 2 = ∑ i, ‖y i‖ ^ 2 := by
+  classical
   have h := cgsStar_mulVec_dotProduct_mulVec M 1 y
   rw [one_mulVec, Matrix.mul_one, hM, one_mulVec] at h
   rw [← cgsRe_star_dotProduct_self, ← cgsRe_star_dotProduct_self, h]
@@ -615,7 +618,7 @@ private theorem cgsThreshold (hA : A.PosSemidef)
       rw [Finset.mul_sum]
       refine le_trans (Finset.sum_le_sum fun j hj => ?_)
         (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ s) fun j _ _ => ?_)
-      · show (if τ j < t then B' j t else 0) ≤
+      · change (if τ j < t then B' j t else 0) ≤
           W t * (if 1 + θ + K / t ^ 2 < α j then α j - (1 + θ + K / t ^ 2) else 0)
         by_cases h : τ j < t
         · have h' := (hτlt j hj t ht.1).1 h
@@ -2205,7 +2208,7 @@ private lemma pfx_gram_of_seq {n k : ℕ} {A Q Q_tot : Matrix (Fin n) (Fin n) �
 
 /-- Unified prefix `∑ √(Q_tot)_ii` bound for a Gram-dominated diagonal, with the
 sharp factor `√(P / 2)`, where `P = log per A`. If `A` is a PSD correlation matrix with
-`A ⪰ Q = U Uᴴ` (`rank Q ≤ k`), and the PSD matrix `Q_tot` has diagonal dominated by that of `Q`
+`A ≽ Q = U Uᴴ` (`rank Q ≤ k`), and the PSD matrix `Q_tot` has diagonal dominated by that of `Q`
 and supported on `H_tot` with `|H_tot| = M_tot`, then for `6 < u_cut ≤ P` the sum
 `∑ i, √((Q_tot)_ii)` is at most the Cauchy–Schwarz prefix term plus `√(e^{1+γ} k)` times the
 explicit tail bracket. -/
@@ -2402,7 +2405,8 @@ private theorem lyrTail_real {n M : ℕ} (q : Fin n → ℝ) (hq0 : ∀ i, 0 ≤
   have hPMt : (P - M) * t₂ ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith) ht₂0.le
   nlinarith
 
-/-- Wick–Jensen lower bound on a principal block: `∑_{i ∈ S} log Q_ii ≤ P + m (1 + γ + log k - log m)`. -/
+/-- Wick–Jensen lower bound on a principal block:
+`∑_{i ∈ S} log Q_ii ≤ P + m (1 + γ + log k - log m)`. -/
 private theorem lyrSumLog_le {n k : ℕ} {A Q : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
     (hdiag : ∀ i, A i i = 1) (hAQ : (A - Q).PosSemidef) {U : Matrix (Fin n) (Fin k) ℂ}
     (hQU : Q = U * Uᴴ) (hk : 1 ≤ k) {S : Finset (Fin n)} (hS : 0 < S.card)
@@ -2521,7 +2525,7 @@ theorem exists_gram_of_rank_le {n k : ℕ} {Q : Matrix (Fin n) (Fin n) ℂ} (hQ 
     simp [f.injective.extend_apply, V]
 
 /-- **Layer-cake light-tail bound.** Let `A` be a PSD correlation
-matrix with `P = log per A > 0`, let `A ⪰ Q = U Uᴴ` with `U` of width `k ≥ 1`, and let `σ` sort
+matrix with `P = log per A > 0`, let `A ≽ Q = U Uᴴ` with `U` of width `k ≥ 1`, and let `σ` sort
 the diagonal of `Q` in nonincreasing order. For every integer `M` with `1 ≤ M`, `P ≤ M < n`, the
 light tail `T_L = ∑_{i ≥ M} Q_{σ i, σ i}` satisfies
 `T_L ≤ e^γ k (log (n / M) + 3 + P / M)`. -/
@@ -2547,7 +2551,7 @@ theorem layerCake_light_tail_le_0431_of_gram {n k M : ℕ} {A Q : Matrix (Fin n)
       _ = _ := by rw [Real.exp_add]; ring
 
 /-- **Layer-cake light-tail bound.** Let `A` be a PSD correlation matrix with
-`P = log per A > 0`, let `A ⪰ Q ⪰ 0` with `rank Q ≤ k` and `k ≥ 1`, and let `σ` sort the diagonal
+`P = log per A > 0`, let `A ≽ Q ≽ 0` with `rank Q ≤ k` and `k ≥ 1`, and let `σ` sort the diagonal
 of `Q` in nonincreasing order. For every integer `M` with `1 ≤ M`, `P ≤ M < n`, the light tail
 `T_L = ∑_{i ≥ M} Q_{σ i, σ i}` satisfies `T_L ≤ e^γ k (log (n / M) + 3 + P / M)`. -/
 theorem layerCake_light_tail_le_0431 {n k M : ℕ} {A Q : Matrix (Fin n) (Fin n) ℂ}
@@ -2568,8 +2572,8 @@ section CgsPartRank
 open scoped Matrix ComplexOrder
 
 /-- **Unified prefix `√q_m` tail bound** (with the sharp factor
-`√(P/2)`). Let `A ⪰ Q ⪰ 0` with `A` a PSD correlation matrix, `rank Q ≤ k`, `P = log per A > 0`,
-and `Q_tot ⪰ 0` with `(Q_tot)_ii ≤ Q_ii` whose nonzero diagonal lies in `H_tot`,
+`√(P/2)`). Let `A ≽ Q ≽ 0` with `A` a PSD correlation matrix, `rank Q ≤ k`, `P = log per A > 0`,
+and `Q_tot ≽ 0` with `(Q_tot)_ii ≤ Q_ii` whose nonzero diagonal lies in `H_tot`,
 `|H_tot| = M_tot ≥ 1`. For every `u_cut ∈ (6, P]`,
 `∑ √(Q_tot)_ii ≤ √((P/u_cut) tr Q_tot) + √(e^{1+γ} k) (√(u_cut/P) e^{u_cut/2} +
 √(P/2) (2 e^{u_cut/2} / (u_cut/2)^{3/2} + 2 e³ √(2 M_tot / P)))`. -/

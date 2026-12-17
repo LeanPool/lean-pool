@@ -39,17 +39,17 @@ public section
 
 namespace Lieb
 
-open scoped Classical
-
 section PermCongrHelpers
 
 private lemma permCongr_mul {α β : Type*} (e : α ≃ β) (σ τ : Equiv.Perm α) :
     e.permCongr (σ * τ) = e.permCongr σ * e.permCongr τ := by
+  classical
   ext x
   simp [Equiv.permCongr_apply, Equiv.Perm.mul_apply]
 
 private lemma permCongr_inv {α β : Type*} (e : α ≃ β) (σ : Equiv.Perm α) :
     e.permCongr σ⁻¹ = (e.permCongr σ)⁻¹ := by
+  classical
   apply eq_inv_of_mul_eq_one_left
   rw [← permCongr_mul, inv_mul_cancel]
   ext x
@@ -57,6 +57,7 @@ private lemma permCongr_inv {α β : Type*} (e : α ≃ β) (σ : Equiv.Perm α)
 
 private lemma permCongr_pow {α β : Type*} (e : α ≃ β) (σ : Equiv.Perm α) (n : ℕ) :
     e.permCongr (σ ^ n) = (e.permCongr σ) ^ n := by
+  classical
   induction n with
   | zero =>
     ext x
@@ -66,6 +67,7 @@ private lemma permCongr_pow {α β : Type*} (e : α ≃ β) (σ : Equiv.Perm α)
 
 private lemma permCongr_zpow {α β : Type*} (e : α ≃ β) (σ : Equiv.Perm α) (n : ℤ) :
     e.permCongr (σ ^ n) = (e.permCongr σ) ^ n := by
+  classical
   cases n with
   | ofNat n => simpa using permCongr_pow e σ n
   | negSucc n =>
@@ -78,27 +80,33 @@ section CycleLength
 variable {α : Type*} [Fintype α]
 
 /-- Number of cycles (including fixed points) of a permutation `σ : Equiv.Perm α`. -/
-@[expose] noncomputable def numCycles (σ : Equiv.Perm α) : ℕ :=
-  Fintype.card (Quotient (Equiv.Perm.SameCycle.setoid σ))
+@[expose] noncomputable def numCycles (σ : Equiv.Perm α) : ℕ := by
+  classical
+  exact Fintype.card (Quotient (Equiv.Perm.SameCycle.setoid σ))
 
 /-- Transposition length `|σ| = |α| - c(σ)` of a permutation `σ : Equiv.Perm α`. -/
 @[expose] noncomputable def permLength (σ : Equiv.Perm α) : ℕ :=
   Fintype.card α - numCycles σ
 
-theorem numCycles_le_card (σ : Equiv.Perm α) : numCycles σ ≤ Fintype.card α :=
-  Fintype.card_le_of_surjective _ (Quotient.mk_surjective (s := Equiv.Perm.SameCycle.setoid σ))
+theorem numCycles_le_card (σ : Equiv.Perm α) : numCycles σ ≤ Fintype.card α := by
+  classical
+  exact Fintype.card_le_of_surjective _
+    (Quotient.mk_surjective (s := Equiv.Perm.SameCycle.setoid σ))
 
 theorem numCycles_pos [Nonempty α] (σ : Equiv.Perm α) : 0 < numCycles σ := by
+  classical
   obtain ⟨a⟩ := ‹Nonempty α›
   exact Fintype.card_pos_iff.mpr ⟨Quotient.mk (Equiv.Perm.SameCycle.setoid σ) a⟩
 
 theorem permLength_le_card_sub_one [Nonempty α] (σ : Equiv.Perm α) :
     permLength σ ≤ Fintype.card α - 1 := by
+  classical
   have hpos := numCycles_pos σ
   unfold permLength
   omega
 
 theorem numCycles_one : numCycles (1 : Equiv.Perm α) = Fintype.card α := by
+  classical
   unfold numCycles
   refine Fintype.card_congr ?_
   refine
@@ -108,9 +116,11 @@ theorem numCycles_one : numCycles (1 : Equiv.Perm α) = Fintype.card α := by
       right_inv := fun _ => rfl }
 
 theorem permLength_one : permLength (1 : Equiv.Perm α) = 0 := by
+  classical
   simp [permLength, numCycles_one]
 
 theorem numCycles_inv (σ : Equiv.Perm α) : numCycles σ⁻¹ = numCycles σ := by
+  classical
   unfold numCycles
   have hset : Equiv.Perm.SameCycle.setoid σ⁻¹ = Equiv.Perm.SameCycle.setoid σ := by
     ext x y
@@ -118,10 +128,12 @@ theorem numCycles_inv (σ : Equiv.Perm α) : numCycles σ⁻¹ = numCycles σ :=
   rw [hset]
 
 theorem permLength_inv (σ : Equiv.Perm α) : permLength σ⁻¹ = permLength σ := by
+  classical
   simp [permLength, numCycles_inv]
 
 theorem numCycles_equiv_conj {β : Type*} [Fintype β]
     (e : α ≃ β) (σ : Equiv.Perm α) : numCycles (e.permCongr σ) = numCycles σ := by
+  classical
   unfold numCycles
   have h1 : ∀ b₁ b₂ : β, (e.permCongr σ).SameCycle b₁ b₂ →
       Quotient.mk (Equiv.Perm.SameCycle.setoid σ) (e.symm b₁) =
@@ -140,7 +152,8 @@ theorem numCycles_equiv_conj {β : Type*} [Fintype β]
     rw [← permCongr_zpow, Equiv.permCongr_apply, e.symm_apply_apply, hk]
   refine Fintype.card_congr
     { toFun := Quotient.lift (fun b => Quotient.mk (Equiv.Perm.SameCycle.setoid σ) (e.symm b)) h1
-      invFun := Quotient.lift (fun a => Quotient.mk (Equiv.Perm.SameCycle.setoid (e.permCongr σ)) (e a)) h2
+      invFun := Quotient.lift (fun a => Quotient.mk (Equiv.Perm.SameCycle.setoid (e.permCongr σ))
+        (e a)) h2
       left_inv := fun q => Quotient.inductionOn q (fun _ => by
         simp only [Quotient.lift_mk, Equiv.apply_symm_apply])
       right_inv := fun q => Quotient.inductionOn q (fun _ => by
@@ -148,9 +161,11 @@ theorem numCycles_equiv_conj {β : Type*} [Fintype β]
 
 theorem permLength_equiv_conj {β : Type*} [Fintype β]
     (e : α ≃ β) (σ : Equiv.Perm α) : permLength (e.permCongr σ) = permLength σ := by
+  classical
   simp [permLength, numCycles_equiv_conj, Fintype.card_congr e]
 
 theorem numCycles_conj (g σ : Equiv.Perm α) : numCycles (g * σ * g⁻¹) = numCycles σ := by
+  classical
   have h : g * σ * g⁻¹ = g.permCongr σ := by
     ext x
     simp [Equiv.Perm.mul_apply]
@@ -158,18 +173,23 @@ theorem numCycles_conj (g σ : Equiv.Perm α) : numCycles (g * σ * g⁻¹) = nu
   exact numCycles_equiv_conj g σ
 
 theorem permLength_conj (g σ : Equiv.Perm α) : permLength (g * σ * g⁻¹) = permLength σ := by
+  classical
   simp [permLength, numCycles_conj]
 
 theorem numCycles_mul_comm (σ τ : Equiv.Perm α) : numCycles (σ * τ) = numCycles (τ * σ) := by
+  classical
   have h : τ * σ = σ⁻¹ * (σ * τ) * (σ⁻¹)⁻¹ := by group
   rw [h, numCycles_conj]
 
 theorem permLength_mul_comm (σ τ : Equiv.Perm α) : permLength (σ * τ) = permLength (τ * σ) := by
+  classical
   simp [permLength, numCycles_mul_comm]
 
-private theorem sameCycle_of_step {σ : Equiv.Perm α} {R : α → α → Prop}
+omit [Fintype α] in
+private theorem sameCycle_of_step [Finite α] {σ : Equiv.Perm α} {R : α → α → Prop}
     (hR : Equivalence R) (hstep : ∀ x, R x (σ x)) {x y : α}
     (h : σ.SameCycle x y) : R x y := by
+  classical
   obtain ⟨k, rfl⟩ := h.exists_nat_pow_eq
   clear h
   induction k with
@@ -181,6 +201,7 @@ private theorem sameCycle_of_step {σ : Equiv.Perm α} {R : α → α → Prop}
 private theorem exists_min_pow_eq {γ : Type*} {σ : Equiv.Perm γ} {a b : γ}
     (h : ∃ k : ℕ, 0 < k ∧ (σ ^ k) a = b) :
     ∃ k : ℕ, 0 < k ∧ (σ ^ k) a = b ∧ ∀ j, 0 < j → j < k → (σ ^ j) a ≠ b := by
+  classical
   let k := Nat.find h
   have hk := Nat.find_spec h
   refine ⟨k, hk.1, hk.2, ?_⟩
@@ -189,8 +210,10 @@ private theorem exists_min_pow_eq {γ : Type*} {σ : Equiv.Perm γ} {a b : γ}
 
 variable [DecidableEq α]
 
-private theorem swap_mul_sameCycle_of_not_sameCycle {σ : Equiv.Perm α} {a b : α}
+omit [Fintype α] in
+private theorem swap_mul_sameCycle_of_not_sameCycle [Finite α] {σ : Equiv.Perm α} {a b : α}
     (h : ¬ σ.SameCycle a b) : (Equiv.swap a b * σ).SameCycle a b := by
+  classical
   have hex : ∃ k : ℕ, 0 < k ∧ (σ ^ k) a = a :=
     ⟨orderOf σ, orderOf_pos σ, by rw [pow_orderOf_eq_one, Equiv.Perm.one_apply]⟩
   obtain ⟨k, hkpos, hka, hmin⟩ := exists_min_pow_eq hex
@@ -220,12 +243,14 @@ private theorem swap_mul_sameCycle_of_not_sameCycle {σ : Equiv.Perm α} {a b : 
     simpa [pow_succ', Equiv.Perm.mul_apply] using hka
   simp [Equiv.Perm.mul_apply, hσk]
 
-private theorem swap_mul_not_sameCycle_of_sameCycle {σ : Equiv.Perm α} {a b : α}
+omit [Fintype α] in
+private theorem swap_mul_not_sameCycle_of_sameCycle [Finite α] {σ : Equiv.Perm α} {a b : α}
     (h : σ.SameCycle a b) (hab : a ≠ b) : ¬ (Equiv.swap a b * σ).SameCycle a b := by
+  classical
   have hex : ∃ k : ℕ, 0 < k ∧ (σ ^ k) a = b := by
     obtain ⟨k, hk⟩ := h.exists_nat_pow_eq
     rcases Nat.eq_zero_or_pos k with rfl | hpos
-    · simp at hk
+    · simp only [pow_zero, Equiv.Perm.one_apply] at hk
       exact absurd hk hab
     · exact ⟨k, hpos, hk⟩
   obtain ⟨k, hkpos, hkb, hmin⟩ := exists_min_pow_eq hex
@@ -277,11 +302,13 @@ private theorem swap_mul_not_sameCycle_of_sameCycle {σ : Equiv.Perm α} {a b : 
     exact hab hn
   · exact hmin (n % k) hpos (Nat.mod_lt n hkpos) hn
 
-private theorem sameCycle_swap_mul_iff_of_not_sameCycle {σ : Equiv.Perm α} {a b : α}
+omit [Fintype α] in
+private theorem sameCycle_swap_mul_iff_of_not_sameCycle [Finite α] {σ : Equiv.Perm α} {a b : α}
     (h : ¬ σ.SameCycle a b) (x y : α) :
     (Equiv.swap a b * σ).SameCycle x y ↔
       σ.SameCycle x y ∨
         ((σ.SameCycle x a ∨ σ.SameCycle x b) ∧ (σ.SameCycle y a ∨ σ.SameCycle y b)) := by
+  classical
   let τ := Equiv.swap a b * σ
   have hτab : τ.SameCycle a b := swap_mul_sameCycle_of_not_sameCycle h
   have hstep_σ : ∀ z, τ.SameCycle z (σ z) := by
@@ -349,6 +376,7 @@ private theorem sameCycle_swap_mul_iff_of_not_sameCycle {σ : Equiv.Perm α} {a 
 
 theorem numCycles_swap_mul_of_not_sameCycle {σ : Equiv.Perm α} {a b : α}
     (h : ¬ σ.SameCycle a b) : numCycles (Equiv.swap a b * σ) + 1 = numCycles σ := by
+  classical
   let τ := Equiv.swap a b * σ
   let Qσ := Quotient (Equiv.Perm.SameCycle.setoid σ)
   let Qτ := Quotient (Equiv.Perm.SameCycle.setoid τ)
@@ -357,7 +385,8 @@ theorem numCycles_swap_mul_of_not_sameCycle {σ : Equiv.Perm α} {a b : α}
   have hqab : qa ≠ qb := fun heq => h (Quotient.exact heq)
   let f : {q : Qσ // q ≠ qb} → Qτ := fun q =>
     Quotient.liftOn q.1 (fun x => Quotient.mk (Equiv.Perm.SameCycle.setoid τ) x)
-      (fun x y hxy => Quotient.sound ((sameCycle_swap_mul_iff_of_not_sameCycle h x y).mpr (Or.inl hxy)))
+      (fun x y hxy => Quotient.sound ((sameCycle_swap_mul_iff_of_not_sameCycle h x y).mpr (Or.inl
+        hxy)))
   have hf_bij : Function.Bijective f := by
     constructor
     · rintro ⟨q₁, hq₁⟩ ⟨q₂, hq₂⟩ heq
@@ -394,6 +423,7 @@ theorem numCycles_swap_mul_of_not_sameCycle {σ : Equiv.Perm α} {a b : α}
 
 theorem numCycles_swap_mul_of_sameCycle {σ : Equiv.Perm α} {a b : α}
     (h : σ.SameCycle a b) (hab : a ≠ b) : numCycles (Equiv.swap a b * σ) = numCycles σ + 1 := by
+  classical
   have hnot : ¬ (Equiv.swap a b * σ).SameCycle a b :=
     swap_mul_not_sameCycle_of_sameCycle h hab
   have h1 := numCycles_swap_mul_of_not_sameCycle hnot
@@ -404,6 +434,7 @@ theorem numCycles_swap_mul_of_sameCycle {σ : Equiv.Perm α} {a b : α}
 
 theorem permLength_swap_mul_of_not_sameCycle {σ : Equiv.Perm α} {a b : α}
     (h : ¬ σ.SameCycle a b) : permLength (Equiv.swap a b * σ) = permLength σ + 1 := by
+  classical
   have h1 := numCycles_swap_mul_of_not_sameCycle h
   have h2 := numCycles_le_card σ
   unfold permLength
@@ -411,6 +442,7 @@ theorem permLength_swap_mul_of_not_sameCycle {σ : Equiv.Perm α} {a b : α}
 
 theorem permLength_swap_mul_of_sameCycle {σ : Equiv.Perm α} {a b : α}
     (h : σ.SameCycle a b) (hab : a ≠ b) : permLength (Equiv.swap a b * σ) + 1 = permLength σ := by
+  classical
   have h1 := numCycles_swap_mul_of_sameCycle h hab
   have h2 := numCycles_le_card (Equiv.swap a b * σ)
   unfold permLength
@@ -419,6 +451,7 @@ theorem permLength_swap_mul_of_sameCycle {σ : Equiv.Perm α} {a b : α}
 theorem permLength_swap_mul {σ : Equiv.Perm α} {a b : α} (hab : a ≠ b) :
     permLength (Equiv.swap a b * σ) =
       if σ.SameCycle a b then permLength σ - 1 else permLength σ + 1 := by
+  classical
   split_ifs with h
   · have := permLength_swap_mul_of_sameCycle h hab
     omega
@@ -426,6 +459,7 @@ theorem permLength_swap_mul {σ : Equiv.Perm α} {a b : α} (hab : a ≠ b) :
 
 theorem permLength_mul_swap_of_not_sameCycle {σ : Equiv.Perm α} {a b : α}
     (h : ¬ σ.SameCycle a b) : permLength (σ * Equiv.swap a b) = permLength σ + 1 := by
+  classical
   rw [← permLength_inv, mul_inv_rev, Equiv.swap_inv]
   have hinv : ¬ σ⁻¹.SameCycle a b := by
     rwa [Equiv.Perm.sameCycle_inv]
@@ -433,17 +467,20 @@ theorem permLength_mul_swap_of_not_sameCycle {σ : Equiv.Perm α} {a b : α}
 
 theorem permLength_mul_swap_of_sameCycle {σ : Equiv.Perm α} {a b : α}
     (h : σ.SameCycle a b) (hab : a ≠ b) : permLength (σ * Equiv.swap a b) + 1 = permLength σ := by
+  classical
   rw [← permLength_inv, mul_inv_rev, Equiv.swap_inv]
   have hinv : σ⁻¹.SameCycle a b := Equiv.Perm.sameCycle_inv.mpr h
   rw [permLength_swap_mul_of_sameCycle hinv hab, permLength_inv]
 
 theorem permLength_swap {a b : α} (hab : a ≠ b) : permLength (Equiv.swap a b) = 1 := by
+  classical
   have h : ¬ (1 : Equiv.Perm α).SameCycle a b := by
     rwa [Equiv.Perm.sameCycle_one]
   simpa [permLength_one] using permLength_swap_mul_of_not_sameCycle h
 
 theorem permLength_swap_mul_le (a b : α) (σ : Equiv.Perm α) :
     permLength (Equiv.swap a b * σ) ≤ permLength σ + 1 := by
+  classical
   by_cases hab : a = b
   · subst hab
     rw [Equiv.swap_self]
@@ -455,10 +492,13 @@ theorem permLength_swap_mul_le (a b : α) (σ : Equiv.Perm α) :
 
 theorem permLength_mul_swap_le (σ : Equiv.Perm α) (a b : α) :
     permLength (σ * Equiv.swap a b) ≤ permLength σ + 1 := by
+  classical
   rw [← permLength_inv, mul_inv_rev, Equiv.swap_inv, ← permLength_inv σ]
   exact permLength_swap_mul_le a b σ⁻¹
 
+omit [DecidableEq α] in
 theorem permLength_eq_zero_iff (σ : Equiv.Perm α) : permLength σ = 0 ↔ σ = 1 := by
+  classical
   constructor
   · intro h0
     by_contra hne
@@ -474,8 +514,10 @@ theorem permLength_eq_zero_iff (σ : Equiv.Perm α) : permLength σ = 0 ↔ σ =
   · rintro rfl
     exact permLength_one
 
+omit [DecidableEq α] in
 theorem permLength_mul_le (σ τ : Equiv.Perm α) :
     permLength (σ * τ) ≤ permLength σ + permLength τ := by
+  classical
   suffices h : ∀ k, ∀ σ : Equiv.Perm α, permLength σ = k →
       permLength (σ * τ) ≤ k + permLength τ from h (permLength σ) σ rfl
   intro k
@@ -507,6 +549,7 @@ theorem numCycles_subtypePerm_add {p : α → Prop} [DecidablePred p]
     numCycles σ =
       numCycles (σ.subtypePerm hp) +
         numCycles (σ.subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hp x))) := by
+  classical
   have hsc_iff : ∀ {x y : α}, σ.SameCycle x y → (p x ↔ p y) := fun hxy =>
     sameCycle_of_step (R := fun x y => p x ↔ p y)
       ⟨fun _ => Iff.rfl, fun h => h.symm, fun h1 h2 => h1.trans h2⟩
@@ -516,10 +559,14 @@ theorem numCycles_subtypePerm_add {p : α → Prop} [DecidablePred p]
   refine Fintype.card_congr ?_
   let hnp : ∀ x, (fun y => ¬ p y) (σ x) ↔ (fun y => ¬ p y) x := fun x => not_congr (hp x)
   have hlift : ∀ x y : α, σ.SameCycle x y →
-      (if hx : p x then Sum.inl (Quotient.mk (Equiv.Perm.SameCycle.setoid (σ.subtypePerm hp)) ⟨x, hx⟩)
-       else Sum.inr (Quotient.mk (Equiv.Perm.SameCycle.setoid (σ.subtypePerm (p := fun y => ¬ p y) hnp)) ⟨x, hx⟩)) =
-      (if hy : p y then Sum.inl (Quotient.mk (Equiv.Perm.SameCycle.setoid (σ.subtypePerm hp)) ⟨y, hy⟩)
-       else Sum.inr (Quotient.mk (Equiv.Perm.SameCycle.setoid (σ.subtypePerm (p := fun y => ¬ p y) hnp)) ⟨y, hy⟩)) := by
+      (if hx : p x then Sum.inl (Quotient.mk (Equiv.Perm.SameCycle.setoid (σ.subtypePerm hp)) ⟨x,
+        hx⟩)
+       else Sum.inr (Quotient.mk (Equiv.Perm.SameCycle.setoid (σ.subtypePerm (p := fun y => ¬ p y)
+         hnp)) ⟨x, hx⟩)) =
+      (if hy : p y then Sum.inl (Quotient.mk (Equiv.Perm.SameCycle.setoid (σ.subtypePerm hp)) ⟨y,
+        hy⟩)
+       else Sum.inr (Quotient.mk (Equiv.Perm.SameCycle.setoid (σ.subtypePerm (p := fun y => ¬ p y)
+         hnp)) ⟨y, hy⟩)) := by
     intro x y hxy
     have hpxy : p x ↔ p y := hsc_iff hxy
     by_cases hx : p x
@@ -552,6 +599,7 @@ theorem permLength_subtypePerm_add {p : α → Prop} [DecidablePred p]
     permLength σ =
       permLength (σ.subtypePerm hp) +
         permLength (σ.subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hp x))) := by
+  classical
   have hnc := numCycles_subtypePerm_add hp
   have hcard : Fintype.card α = Fintype.card {x // p x} + Fintype.card {x // ¬ p x} := by
     simpa [Fintype.card_sum] using (Fintype.card_congr (Equiv.sumCompl p)).symm
@@ -572,25 +620,30 @@ variable {α : Type*} [Fintype α]
   iseqv := Relation.EqvGen.is_equivalence _
 
 /-- Number of joint orbits of `⟨σ₁, σ₂⟩` on `α`. -/
-@[expose] noncomputable def jointOrbits (σ₁ σ₂ : Equiv.Perm α) : ℕ :=
-  Fintype.card (Quotient (jointOrbitRel σ₁ σ₂))
+@[expose] noncomputable def jointOrbits (σ₁ σ₂ : Equiv.Perm α) : ℕ := by
+  classical
+  exact Fintype.card (Quotient (jointOrbitRel σ₁ σ₂))
 
 /-- Orbit excess `o(σ₁, σ₂) = |α| + orbits(σ₁, σ₂) - c(σ₁) - c(σ₂)`. -/
 @[expose] noncomputable def excessO (σ₁ σ₂ : Equiv.Perm α) : ℕ :=
   Fintype.card α + jointOrbits σ₁ σ₂ - numCycles σ₁ - numCycles σ₂
 
-theorem sameCycle_left_imp_jointOrbitRel {σ₁ σ₂ : Equiv.Perm α} {x y : α}
+omit [Fintype α] in
+theorem sameCycle_left_imp_jointOrbitRel [Finite α] {σ₁ σ₂ : Equiv.Perm α} {x y : α}
     (h : σ₁.SameCycle x y) : (jointOrbitRel σ₁ σ₂).r x y :=
   sameCycle_of_step (jointOrbitRel σ₁ σ₂).iseqv
     (fun z => Relation.EqvGen.rel z (σ₁ z) (Or.inl rfl)) h
 
-theorem sameCycle_right_imp_jointOrbitRel {σ₁ σ₂ : Equiv.Perm α} {x y : α}
+omit [Fintype α] in
+theorem sameCycle_right_imp_jointOrbitRel [Finite α] {σ₁ σ₂ : Equiv.Perm α} {x y : α}
     (h : σ₂.SameCycle x y) : (jointOrbitRel σ₁ σ₂).r x y :=
   sameCycle_of_step (jointOrbitRel σ₁ σ₂).iseqv
     (fun z => Relation.EqvGen.rel z (σ₂ z) (Or.inr rfl)) h
 
-theorem sameCycle_mul_imp_jointOrbitRel {σ₁ σ₂ : Equiv.Perm α} {x y : α}
+omit [Fintype α] in
+theorem sameCycle_mul_imp_jointOrbitRel [Finite α] {σ₁ σ₂ : Equiv.Perm α} {x y : α}
     (h : (σ₁ * σ₂).SameCycle x y) : (jointOrbitRel σ₁ σ₂).r x y := by
+  classical
   refine sameCycle_of_step (jointOrbitRel σ₁ σ₂).iseqv ?_ h
   intro z
   exact (jointOrbitRel σ₁ σ₂).iseqv.trans
@@ -599,6 +652,7 @@ theorem sameCycle_mul_imp_jointOrbitRel {σ₁ σ₂ : Equiv.Perm α} {x y : α}
 
 theorem jointOrbits_le_numCycles_mul (σ₁ σ₂ : Equiv.Perm α) :
     jointOrbits σ₁ σ₂ ≤ numCycles (σ₁ * σ₂) := by
+  classical
   unfold jointOrbits numCycles
   refine Fintype.card_le_of_surjective
     (Quotient.lift (fun x => Quotient.mk (jointOrbitRel σ₁ σ₂) x)
@@ -610,6 +664,7 @@ theorem jointOrbits_le_numCycles_mul (σ₁ σ₂ : Equiv.Perm α) :
 private theorem jointOrbits_eq_numCycles_of_cycle_subset {σ₁ σ₂ : Equiv.Perm α}
     (hsub : ∀ x y, σ₁.SameCycle x y → σ₂.SameCycle x y) :
     jointOrbits σ₁ σ₂ = numCycles σ₂ := by
+  classical
   have hset : jointOrbitRel σ₁ σ₂ = Equiv.Perm.SameCycle.setoid σ₂ := by
     ext x y
     constructor
@@ -628,9 +683,11 @@ private theorem jointOrbits_eq_numCycles_of_cycle_subset {σ₁ σ₂ : Equiv.Pe
 
 variable [DecidableEq α]
 
-private theorem jointOrbitRel_swap_step {σ₁ σ₂ : Equiv.Perm α} {a b : α}
+omit [Fintype α] in
+private theorem jointOrbitRel_swap_step [Finite α] {σ₁ σ₂ : Equiv.Perm α} {a b : α}
     (h1 : σ₁.SameCycle a b) (h2 : ¬ σ₂.SameCycle a b) :
     jointOrbitRel (σ₁ * Equiv.swap a b) (Equiv.swap a b * σ₂) = jointOrbitRel σ₁ σ₂ := by
+  classical
   ext x y
   have hR_swap : ∀ z, (jointOrbitRel σ₁ σ₂).r z (Equiv.swap a b z) := by
     intro z
@@ -645,7 +702,8 @@ private theorem jointOrbitRel_swap_step {σ₁ σ₂ : Equiv.Perm α} {a b : α}
       · rw [Equiv.swap_apply_of_ne_of_ne hza hzb]
   have hτ2ab : (Equiv.swap a b * σ₂).SameCycle a b :=
     swap_mul_sameCycle_of_not_sameCycle h2
-  have hR'_swap : ∀ z, (jointOrbitRel (σ₁ * Equiv.swap a b) (Equiv.swap a b * σ₂)).r z (Equiv.swap a b z) := by
+  have hR'_swap : ∀ z,
+      (jointOrbitRel (σ₁ * Equiv.swap a b) (Equiv.swap a b * σ₂)).r z (Equiv.swap a b z) := by
     intro z
     by_cases hza : z = a
     · subst hza
@@ -687,6 +745,7 @@ private theorem jointOrbitRel_swap_step {σ₁ σ₂ : Equiv.Perm α} {a b : α}
     | symm _ _ _ ih => exact (jointOrbitRel _ _).iseqv.symm ih
     | trans _ _ _ _ _ ih1 ih2 => exact (jointOrbitRel _ _).iseqv.trans ih1 ih2
 
+omit [DecidableEq α] in
 private theorem exists_orbit_reduction_aux (k : ℕ) :
     ∀ (σ₁ σ₂ : Equiv.Perm α), permLength σ₁ = k →
       ∃ σ₁' σ₂' : Equiv.Perm α,
@@ -695,6 +754,7 @@ private theorem exists_orbit_reduction_aux (k : ℕ) :
         permLength σ₂' = permLength (σ₂' * σ₂⁻¹) + permLength σ₂ ∧
         jointOrbits σ₁' σ₂' = jointOrbits σ₁ σ₂ ∧
         (∀ x y, σ₁'.SameCycle x y → σ₂'.SameCycle x y) := by
+  classical
   induction k with
   | zero =>
     intro σ₁ σ₂ hk
@@ -718,7 +778,8 @@ private theorem exists_orbit_reduction_aux (k : ℕ) :
       have horb : jointOrbits (σ₁ * Equiv.swap a b) (Equiv.swap a b * σ₂) = jointOrbits σ₁ σ₂ := by
         unfold jointOrbits
         rw [jointOrbitRel_swap_step h1 h2]
-      obtain ⟨σ₁', σ₂', h1', h2', h3', h4', h5'⟩ := ih (σ₁ * Equiv.swap a b) (Equiv.swap a b * σ₂) hτ1_len
+      obtain ⟨σ₁', σ₂', h1', h2', h3', h4', h5'⟩ :=
+        ih (σ₁ * Equiv.swap a b) (Equiv.swap a b * σ₂) hτ1_len
       refine ⟨σ₁', σ₂', h1'.trans hprod, ?_, ?_, h4'.trans horb, h5'⟩
       · omega
       · have hle1 : permLength (σ₂' * σ₂⁻¹) ≤ permLength (σ₂' * (Equiv.swap a b * σ₂)⁻¹) + 1 := by
@@ -730,9 +791,11 @@ private theorem exists_orbit_reduction_aux (k : ℕ) :
           simpa using permLength_mul_le (σ₂' * σ₂⁻¹) σ₂
         omega
 
+omit [DecidableEq α] in
 /-- `numCycles σ₁ + numCycles σ₂ ≤ |α| + jointOrbits σ₁ σ₂` (non-negativity of `excessO`). -/
 theorem numCycles_add_numCycles_le (σ₁ σ₂ : Equiv.Perm α) :
     numCycles σ₁ + numCycles σ₂ ≤ Fintype.card α + jointOrbits σ₁ σ₂ := by
+  classical
   obtain ⟨σ₁', σ₂', _, hlen, _, horb, hsub⟩ :=
     exists_orbit_reduction_aux (permLength σ₁) σ₁ σ₂ rfl
   have hnc2' : numCycles σ₂' = jointOrbits σ₁ σ₂ := by
@@ -744,8 +807,10 @@ theorem numCycles_add_numCycles_le (σ₁ σ₂ : Equiv.Perm α) :
   unfold permLength at hlen
   omega
 
-/-- Lemma 2.4 (Orbit reduction): every `(σ₁, σ₂)` reduces to `(σ₁', σ₂')` with `σ₁' * σ₂' = σ₁ * σ₂`,
-preserving `|σ₁| + |σ₂|`, geodesic to `σ₂`, with every `σ₁'`-cycle inside a `σ₂'`-cycle and
+omit [DecidableEq α] in
+/-- Lemma 2.4 (Orbit reduction): every `(σ₁, σ₂)` reduces to `(σ₁', σ₂')`
+with `σ₁' * σ₂' = σ₁ * σ₂`, preserving `|σ₁| + |σ₂|`, geodesic to `σ₂`, with every
+`σ₁'`-cycle inside a `σ₂'`-cycle and
 `|σ₁'| = excessO σ₁ σ₂`. -/
 theorem exists_orbit_reduction (σ₁ σ₂ : Equiv.Perm α) :
     ∃ σ₁' σ₂' : Equiv.Perm α,
@@ -754,6 +819,7 @@ theorem exists_orbit_reduction (σ₁ σ₂ : Equiv.Perm α) :
       permLength σ₂' = permLength (σ₂' * σ₂⁻¹) + permLength σ₂ ∧
       (∀ x y, σ₁'.SameCycle x y → σ₂'.SameCycle x y) ∧
       permLength σ₁' = excessO σ₁ σ₂ := by
+  classical
   obtain ⟨σ₁', σ₂', h1, h2, h3, h4, h5⟩ :=
     exists_orbit_reduction_aux (permLength σ₁) σ₁ σ₂ rfl
   refine ⟨σ₁', σ₂', h1, h2, h3, h5, ?_⟩
@@ -780,6 +846,7 @@ section StarForest
 
 private lemma sum_rowLen_eq_card (μ : YoungDiagram) :
     ∑ r ∈ Finset.range (μ.colLen 0), μ.rowLen r = μ.card := by
+  classical
   have hdisj : (Finset.range (μ.colLen 0) : Set ℕ).PairwiseDisjoint (fun r => μ.row r) := by
     intro r₁ _ r₂ _ hne
     change Disjoint (μ.row r₁) (μ.row r₂)
@@ -806,6 +873,7 @@ private lemma sum_rowLen_eq_card (μ : YoungDiagram) :
     _ = μ.card := by rw [← hcells, YoungDiagram.card]
 
 private lemma card_transpose (μ : YoungDiagram) : μ.transpose.card = μ.card := by
+  classical
   unfold YoungDiagram.card
   refine Finset.card_bij (fun c _ => c.swap) ?_ ?_ ?_
   · intro c hc; simpa [YoungDiagram.mem_cells, YoungDiagram.mem_transpose] using hc
@@ -816,6 +884,7 @@ private lemma card_transpose (μ : YoungDiagram) : μ.transpose.card = μ.card :
 
 private lemma card_le_rowLen_mul_colLen (μ : YoungDiagram) :
     μ.card ≤ μ.rowLen 0 * μ.colLen 0 := by
+  classical
   rw [← sum_rowLen_eq_card]
   calc
     ∑ r ∈ Finset.range (μ.colLen 0), μ.rowLen r
@@ -828,6 +897,7 @@ private lemma sum_rowLen_pow_le (μ : YoungDiagram) {k : ℕ} (hk : 1 ≤ k) {A 
     (hrow : (μ.rowLen 0 : ℝ) ≤ A) (hA : 0 < A) :
     ∑ r ∈ Finset.range (μ.colLen 0), (μ.rowLen r : ℝ) ^ k ≤
       A ^ (k + 1) * ((μ.card : ℝ) / A ^ 2) := by
+  classical
   have hA0 : A ≠ 0 := ne_of_gt hA
   calc
     ∑ r ∈ Finset.range (μ.colLen 0), (μ.rowLen r : ℝ) ^ k
@@ -854,17 +924,19 @@ private def bipCompRel {U V : Type*} (E : Finset (U × V)) : Setoid (U ⊕ V) wh
   iseqv := Relation.EqvGen.is_equivalence _
 
 private noncomputable def bipComps {U V : Type*} [Fintype U] [Fintype V]
-    (E : Finset (U × V)) : ℕ :=
-  Fintype.card (Quotient (bipCompRel E))
+    (E : Finset (U × V)) : ℕ := by
+  classical
+  exact Fintype.card (Quotient (bipCompRel E))
 
 private noncomputable def bipCount {U V : Type*}
     (μ : YoungDiagram) (E : Finset (U × V)) : ℕ :=
   Nat.card {p : (U → Fin (μ.rowLen 0)) × (V → Fin (μ.colLen 0)) //
     ∀ e ∈ E, ((p.2 e.2).1, (p.1 e.1).1) ∈ μ}
 
-private lemma bipCount_mono {U V : Type*} [Fintype U] [Fintype V]
+private lemma bipCount_mono {U V : Type*} [Finite U] [Finite V]
     (μ : YoungDiagram) {E₁ E₂ : Finset (U × V)} (h : E₁ ⊆ E₂) :
     bipCount μ E₂ ≤ bipCount μ E₁ := by
+  classical
   unfold bipCount
   exact Nat.card_le_card_of_injective
     (fun x => ⟨x.1, fun e he => x.2 e (h he)⟩)
@@ -873,6 +945,7 @@ private lemma bipCount_mono {U V : Type*} [Fintype U] [Fintype V]
 private lemma bipComps_anti {U V : Type*} [Fintype U] [Fintype V]
     {E₁ E₂ : Finset (U × V)} (h : E₁ ⊆ E₂) :
     bipComps E₂ ≤ bipComps E₁ := by
+  classical
   unfold bipComps
   refine Fintype.card_le_of_surjective
     (Quotient.lift (fun x => Quotient.mk (bipCompRel E₂) x) fun x y hxy => by
@@ -888,9 +961,11 @@ private lemma bipComps_anti {U V : Type*} [Fintype U] [Fintype V]
   induction q using Quotient.inductionOn with
   | h x => exact ⟨Quotient.mk _ x, rfl⟩
 
+open scoped Classical in
 private lemma bipCount_swap {U V : Type*}
     (μ : YoungDiagram) (E : Finset (U × V)) :
     bipCount μ.transpose (E.image Prod.swap) = bipCount μ E := by
+  classical
   unfold bipCount
   refine Nat.card_congr ?_
   refine
@@ -910,8 +985,10 @@ private lemma bipCount_swap {U V : Type*}
       left_inv := fun ⟨⟨_, _⟩, _⟩ => rfl
       right_inv := fun ⟨⟨_, _⟩, _⟩ => rfl }
 
+open scoped Classical in
 private lemma bipComps_swap {U V : Type*} [Fintype U] [Fintype V]
     (E : Finset (U × V)) : bipComps (E.image Prod.swap) = bipComps E := by
+  classical
   unfold bipComps
   refine Fintype.card_congr ?_
   let sw : V ⊕ U → U ⊕ V := Sum.swap
@@ -928,7 +1005,8 @@ private lemma bipComps_swap {U V : Type*} [Fintype U] [Fintype V]
         | refl _ => exact (bipCompRel E).iseqv.refl _
         | symm _ _ _ ih => exact (bipCompRel E).iseqv.symm ih
         | trans _ _ _ _ _ ih1 ih2 => exact (bipCompRel E).iseqv.trans ih1 ih2)
-      invFun := Quotient.lift (fun x => Quotient.mk (bipCompRel (E.image Prod.swap)) (sw' x)) (fun x y hxy => by
+      invFun := Quotient.lift (fun x => Quotient.mk (bipCompRel (E.image Prod.swap)) (sw' x)) (fun
+        x y hxy => by
         apply Quotient.sound
         induction hxy with
         | rel a b hab =>
@@ -941,12 +1019,14 @@ private lemma bipComps_swap {U V : Type*} [Fintype U] [Fintype V]
       left_inv := fun q => Quotient.inductionOn q fun x => by cases x <;> rfl
       right_inv := fun q => Quotient.inductionOn q fun x => by cases x <;> rfl }
 
+open scoped Classical in
 private lemma bipComps_star_peel {U V : Type} [Fintype U] [Fintype V]
     (E : Finset (U × V)) (v₀ : V) (S : Finset U)
     (hS : ∀ u, u ∈ S ↔ (u, v₀) ∈ E)
     (hS_deg1 : ∀ u ∈ S, ∀ v', (u, v') ∈ E → v' = v₀) :
     bipComps E = bipComps (Finset.univ.filter (fun p : {u : U // u ∉ S} × {v : V // v ≠ v₀} =>
       (p.1.1, p.2.1) ∈ E)) + 1 := by
+  classical
   let U' := {u : U // u ∉ S}
   let V' := {v : V // v ≠ v₀}
   let E' : Finset (U' × V') := Finset.univ.filter (fun p => (p.1.1, p.2.1) ∈ E)
@@ -1000,16 +1080,23 @@ private lemma bipComps_star_peel {U V : Type} [Fintype U] [Fintype V]
           by_cases hv : v = v₀
           · subst hv; simp [toOpt, fromOpt]
           · simp [toOpt, hv, fromOpt, liftUV]
-      right_inv := fun o => by
+      right_inv := by
+        intro o
+        change Quotient.lift toOpt htoOpt (fromOpt o) = o
         cases o with
         | none => simp [fromOpt, toOpt]
         | some q =>
           induction q using Quotient.inductionOn with
           | h x =>
             cases x with
-            | inl u => simp [fromOpt, toOpt, liftUV, Quotient.liftOn_mk, Quotient.lift_mk, u.2]; rfl
-            | inr v => simp [fromOpt, toOpt, liftUV, Quotient.liftOn_mk, Quotient.lift_mk, v.2]; rfl }
+            | inl u =>
+              change toOpt (Sum.inl u.val) = some (Quotient.mk _ (Sum.inl u))
+              simp [toOpt, u.property]
+            | inr v =>
+              change toOpt (Sum.inr v.val) = some (Quotient.mk _ (Sum.inr v))
+              simp [toOpt, v.property] }
 
+open scoped Classical in
 private lemma bipCount_star_peel {U V : Type} [Fintype U] [Fintype V]
     (μ : YoungDiagram) (E : Finset (U × V)) (v₀ : V) (S : Finset U)
     (hS : ∀ u, u ∈ S ↔ (u, v₀) ∈ E)
@@ -1018,6 +1105,7 @@ private lemma bipCount_star_peel {U V : Type} [Fintype U] [Fintype V]
       (∑ r ∈ Finset.range (μ.colLen 0), μ.rowLen r ^ S.card) *
         bipCount μ (Finset.univ.filter (fun p : {u : U // u ∉ S} × {v : V // v ≠ v₀} =>
           (p.1.1, p.2.1) ∈ E)) := by
+  classical
   let U' := {u : U // u ∉ S}
   let V' := {v : V // v ≠ v₀}
   let E' : Finset (U' × V') := Finset.univ.filter (fun p => (p.1.1, p.2.1) ∈ E)
@@ -1044,7 +1132,8 @@ private lemma bipCount_star_peel {U V : Type} [Fintype U] [Fintype V]
     { toFun := fun ⟨⟨f, g⟩, hfg⟩ =>
         (⟨g v₀, fun u => ⟨(f u.1).1,
             YoungDiagram.mem_iff_lt_rowLen.mp (hfg (u.1, v₀) ((hS u.1).mp u.2))⟩⟩,
-         ⟨⟨fun u => f u.1, fun v => g v.1⟩, fun e he => hfg (e.1.1, e.2.1) (Finset.mem_filter.mp he).2⟩)
+         ⟨⟨fun u => f u.1, fun v => g v.1⟩, fun e he => hfg (e.1.1, e.2.1) (Finset.mem_filter.mp
+           he).2⟩)
       invFun := fun ⟨⟨r, hs⟩, ⟨⟨f', g'⟩, hfg'⟩⟩ =>
         ⟨⟨fun u => if hu : u ∈ S then
             ⟨(hs ⟨u, hu⟩).1, lt_of_lt_of_le (hs ⟨u, hu⟩).2 (μ.rowLen_anti 0 r.1 (Nat.zero_le _))⟩
@@ -1088,9 +1177,10 @@ private lemma bipCount_star_forest_aux :
       (∀ u v, (u, v) ∈ E → (∀ v', (u, v') ∈ E → v' = v) ∨ (∀ u', (u', v) ∈ E → u' = u)) →
       (bipCount μ E : ℝ) ≤
         A ^ (Fintype.card U + Fintype.card V) * ((μ.card : ℝ) / A ^ 2) ^ bipComps E := by
+  classical
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     intro μ A hrow hcol hA U V _ _ E hm hU hV hstar
     by_cases hE : E = ∅
     · have : IsEmpty U := ⟨fun u => by obtain ⟨v, hv⟩ := hU u; simp [hE] at hv⟩
@@ -1100,7 +1190,8 @@ private lemma bipCount_star_forest_aux :
         have : Unique {p : (U → Fin (μ.rowLen 0)) × (V → Fin (μ.colLen 0)) //
             ∀ e ∈ E, ((p.2 e.2).1, (p.1 e.1).1) ∈ μ} :=
           { default := ⟨(isEmptyElim, isEmptyElim), fun e he => by simp [hE] at he⟩
-            uniq := fun ⟨⟨_, _⟩, _⟩ => Subtype.ext (Prod.ext (funext isEmptyElim) (funext isEmptyElim)) }
+            uniq := fun ⟨⟨_, _⟩, _⟩ =>
+              Subtype.ext (Prod.ext (funext isEmptyElim) (funext isEmptyElim)) }
         exact Nat.card_unique
       have hcomp : bipComps E = 0 := by
         unfold bipComps
@@ -1159,11 +1250,13 @@ private lemma bipCount_star_forest_aux :
         have hm' : Fintype.card U' + Fintype.card V' < m := by omega
         have hcomp_eq := bipComps_star_peel E₁ v₁ S hS hS_deg1
         have hcount_eq := bipCount_star_peel ν E₁ v₁ S hS hS_deg1
-        have hIH := ih (Fintype.card U' + Fintype.card V') hm' ν hrow₁ hcol₁ hA E' rfl hU'_deg hV'_deg hstar'
+        have hIH :=
+          ih (Fintype.card U' + Fintype.card V') hm' ν hrow₁ hcol₁ hA E' rfl hU'_deg hV'_deg hstar'
         have hstar_le := sum_rowLen_pow_le ν hSpos hrow₁ hA
         calc
           (bipCount ν E₁ : ℝ)
-              = (∑ r ∈ Finset.range (ν.colLen 0), (ν.rowLen r : ℝ) ^ S.card) * (bipCount ν E' : ℝ) := by
+              = (∑ r ∈ Finset.range (ν.colLen 0), (ν.rowLen r : ℝ) ^ S.card) *
+                (bipCount ν E' : ℝ) := by
                   rw [hcount_eq, Nat.cast_mul, Nat.cast_sum]
                   congr 1; refine Finset.sum_congr rfl fun r _ => by rw [Nat.cast_pow]
           _ ≤ (A ^ (S.card + 1) * ((ν.card : ℝ) / A ^ 2)) *
@@ -1178,8 +1271,10 @@ private lemma bipCount_star_forest_aux :
       rcases hstar u₀ v₀ h0 with hu₀_deg1 | hv₀_deg1
       · exact hpeel μ E u₀ v₀ hrow hcol hm hU hV hstar h0 hu₀_deg1
       · -- Apply `hpeel` to the transposed graph `(V, U, E.image Prod.swap, μ.transpose)`
-        have hrow' : (μ.transpose.rowLen 0 : ℝ) ≤ A := by simpa [YoungDiagram.rowLen_transpose] using hcol
-        have hcol' : (μ.transpose.colLen 0 : ℝ) ≤ A := by simpa [YoungDiagram.colLen_transpose] using hrow
+        have hrow' : (μ.transpose.rowLen 0 : ℝ) ≤ A := by
+          simpa [YoungDiagram.rowLen_transpose] using hcol
+        have hcol' : (μ.transpose.colLen 0 : ℝ) ≤ A := by
+          simpa [YoungDiagram.colLen_transpose] using hrow
         have hU' : ∀ v : V, ∃ u : U, (v, u) ∈ E.image Prod.swap := fun v => by
           obtain ⟨u, huv⟩ := hV v; exact ⟨u, Finset.mem_image.mpr ⟨(u, v), huv, rfl⟩⟩
         have hV' : ∀ u : U, ∃ v : V, (v, u) ∈ E.image Prod.swap := fun u => by
@@ -1217,6 +1312,7 @@ private lemma bipCount_le_star_forest {U V : Type} [Fintype U] [Fintype V]
     (hU : ∀ u : U, ∃ v : V, (u, v) ∈ E) (hV : ∀ v : V, ∃ u : U, (u, v) ∈ E) :
     (bipCount μ E : ℝ) ≤
       A ^ (Fintype.card U + Fintype.card V) * ((μ.card : ℝ) / A ^ 2) ^ bipComps E := by
+  classical
   suffices h : ∀ k, ∀ E : Finset (U × V), E.card = k →
       (∀ u : U, ∃ v : V, (u, v) ∈ E) → (∀ v : V, ∃ u : U, (u, v) ∈ E) →
       (bipCount μ E : ℝ) ≤
@@ -1224,7 +1320,7 @@ private lemma bipCount_le_star_forest {U V : Type} [Fintype U] [Fintype V]
     h E.card E rfl hU hV
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro E hk hU hV
     by_cases hstar : ∀ u v, (u, v) ∈ E →
         (∀ v', (u, v') ∈ E → v' = v) ∨ (∀ u', (u', v) ∈ E → u' = u)
@@ -1264,12 +1360,14 @@ private lemma bipCount_le_star_forest {U V : Type} [Fintype U] [Fintype V]
               refine mul_le_mul_of_nonneg_left ?_ (by positivity)
               exact pow_le_pow_of_le_one hratio_nonneg hratio_le (bipComps_anti hsub)
 
+open scoped Classical in
 private lemma compatCount_eq_bipCount (μ : YoungDiagram) {l : ℕ}
     (σ₁ σ₂ : Equiv.Perm (Fin l)) :
     compatCount μ σ₁ σ₂ =
       bipCount μ (Finset.univ.image (fun i : Fin l =>
         (Quotient.mk (Equiv.Perm.SameCycle.setoid σ₁) i,
          Quotient.mk (Equiv.Perm.SameCycle.setoid σ₂) i))) := by
+  classical
   let q₁ : Fin l → Quotient (Equiv.Perm.SameCycle.setoid σ₁) := Quotient.mk _
   let q₂ : Fin l → Quotient (Equiv.Perm.SameCycle.setoid σ₂) := Quotient.mk _
   let E := Finset.univ.image (fun i : Fin l => (q₁ i, q₂ i))
@@ -1282,13 +1380,15 @@ private lemma compatCount_eq_bipCount (μ : YoungDiagram) {l : ℕ}
         ∀ e ∈ E, ((p.2 e.2).1, (p.1 e.1).1) ∈ μ} :=
     { toFun := fun ⟨f, hf1, hf2⟩ =>
         ⟨⟨Quotient.lift (fun i => ⟨(f i).1.2,
-              lt_of_lt_of_le (YoungDiagram.mem_iff_lt_rowLen.mp ((YoungDiagram.mem_cells _).mp (f i).2))
+              lt_of_lt_of_le (YoungDiagram.mem_iff_lt_rowLen.mp ((YoungDiagram.mem_cells _).mp (f
+                i).2))
                 (μ.rowLen_anti 0 _ (Nat.zero_le _))⟩)
             (fun _ _ hij => Fin.ext (sameCycle_of_step (R := fun i j => (f i).1.2 = (f j).1.2)
               ⟨fun _ => rfl, fun h => h.symm, fun h1 h2 => h1.trans h2⟩
               (fun k => (hf1 k).symm) hij)),
           Quotient.lift (fun i => ⟨(f i).1.1,
-              lt_of_lt_of_le (YoungDiagram.mem_iff_lt_colLen.mp ((YoungDiagram.mem_cells _).mp (f i).2))
+              lt_of_lt_of_le (YoungDiagram.mem_iff_lt_colLen.mp ((YoungDiagram.mem_cells _).mp (f
+                i).2))
                 (μ.colLen_anti 0 _ (Nat.zero_le _))⟩)
             (fun _ _ hij => Fin.ext (sameCycle_of_step (R := fun i j => (f i).1.1 = (f j).1.1)
               ⟨fun _ => rfl, fun h => h.symm, fun h1 h2 => h1.trans h2⟩
@@ -1317,10 +1417,12 @@ private lemma compatCount_eq_bipCount (μ : YoungDiagram) {l : ℕ}
         · funext v; exact Quotient.inductionOn v (fun _ => rfl) }
   exact (Nat.card_eq_fintype_card (α := _)).symm.trans (Nat.card_congr e)
 
+open scoped Classical in
 private lemma bipComps_eq_jointOrbits {l : ℕ} (σ₁ σ₂ : Equiv.Perm (Fin l)) :
     bipComps (Finset.univ.image (fun i : Fin l =>
       (Quotient.mk (Equiv.Perm.SameCycle.setoid σ₁) i,
        Quotient.mk (Equiv.Perm.SameCycle.setoid σ₂) i))) = jointOrbits σ₁ σ₂ := by
+  classical
   let q₁ : Fin l → Quotient (Equiv.Perm.SameCycle.setoid σ₁) := Quotient.mk _
   let q₂ : Fin l → Quotient (Equiv.Perm.SameCycle.setoid σ₂) := Quotient.mk _
   let E := Finset.univ.image (fun i : Fin l => (q₁ i, q₂ i))
@@ -1356,9 +1458,11 @@ private lemma bipComps_eq_jointOrbits {l : ℕ} (σ₁ σ₂ : Equiv.Perm (Fin l
       · have hq : q₂ (σ₂ a) = q₂ a :=
           Quotient.sound (Equiv.Perm.sameCycle_apply_left.mpr Equiv.Perm.SameCycle.rfl)
         have h1 : (bipCompRel E).r (Sum.inl (q₁ a)) (Sum.inr (q₂ a)) :=
-          Relation.EqvGen.rel _ _ ⟨q₁ a, q₂ a, Finset.mem_image.mpr ⟨a, Finset.mem_univ _, rfl⟩, rfl, rfl⟩
+          Relation.EqvGen.rel _ _ ⟨q₁ a, q₂ a, Finset.mem_image.mpr ⟨a, Finset.mem_univ _, rfl⟩,
+            rfl, rfl⟩
         have h2 : (bipCompRel E).r (Sum.inl (q₁ (σ₂ a))) (Sum.inr (q₂ (σ₂ a))) :=
-          Relation.EqvGen.rel _ _ ⟨q₁ (σ₂ a), q₂ (σ₂ a), Finset.mem_image.mpr ⟨σ₂ a, Finset.mem_univ _, rfl⟩, rfl, rfl⟩
+          Relation.EqvGen.rel _ _ ⟨q₁ (σ₂ a), q₂ (σ₂ a), Finset.mem_image.mpr ⟨σ₂ a,
+            Finset.mem_univ _, rfl⟩, rfl, rfl⟩
         rw [hq] at h2
         exact Quotient.sound ((bipCompRel E).iseqv.trans h1 ((bipCompRel E).iseqv.symm h2))
     | refl _ => rfl
@@ -1382,6 +1486,7 @@ theorem compatCount_le_cycle_orbit (μ : YoungDiagram) {l : ℕ}
     (hrow : (μ.rowLen 0 : ℝ) ≤ A) (hcol : (μ.colLen 0 : ℝ) ≤ A) (hA : 0 < A) :
     (compatCount μ σ₁ σ₂ : ℝ) ≤
       A ^ (numCycles σ₁ + numCycles σ₂) * ((μ.card : ℝ) / A ^ 2) ^ jointOrbits σ₁ σ₂ := by
+  classical
   let q₁ : Fin l → Quotient (Equiv.Perm.SameCycle.setoid σ₁) := Quotient.mk _
   let q₂ : Fin l → Quotient (Equiv.Perm.SameCycle.setoid σ₂) := Quotient.mk _
   let E := Finset.univ.image (fun i : Fin l => (q₁ i, q₂ i))
@@ -1393,7 +1498,8 @@ theorem compatCount_le_cycle_orbit (μ : YoungDiagram) {l : ℕ}
   exact bipCount_le_star_forest μ hrow hcol hA E hU hV
 
 /-- Lemma 2.3 (Star-forest bound): for `max (μ.rowLen 0) (μ.colLen 0) ≤ A ≤ μ.card` with `0 < A`,
-`(compatCount μ σ₁ σ₂ : ℝ) ≤ A ^ |σ₁ * σ₂| * (μ.card : ℝ) ^ (l - |σ₁ * σ₂|) * A ^ (-excessO σ₁ σ₂)`. -/
+`(compatCount μ σ₁ σ₂ : ℝ) ≤ A ^ |σ₁ * σ₂| * (μ.card : ℝ) ^ (l - |σ₁ * σ₂|) * A ^ (-excessO σ₁
+  σ₂)`. -/
 theorem star_forest_bound (μ : YoungDiagram) {l : ℕ}
     (σ₁ σ₂ : Equiv.Perm (Fin l)) {A : ℝ}
     (hmax : (max (μ.rowLen 0) (μ.colLen 0) : ℝ) ≤ A)
@@ -1401,6 +1507,7 @@ theorem star_forest_bound (μ : YoungDiagram) {l : ℕ}
     (compatCount μ σ₁ σ₂ : ℝ) ≤
       A ^ permLength (σ₁ * σ₂) * (μ.card : ℝ) ^ (l - permLength (σ₁ * σ₂)) *
         A ^ (-(excessO σ₁ σ₂ : ℤ)) := by
+  classical
   have hrow : (μ.rowLen 0 : ℝ) ≤ A := le_trans (by exact_mod_cast le_max_left _ _) hmax
   have hcol : (μ.colLen 0 : ℝ) ≤ A := le_trans (by exact_mod_cast le_max_right _ _) hmax
   refine le_trans (compatCount_le_cycle_orbit μ σ₁ σ₂ hrow hcol hA) ?_
@@ -1420,7 +1527,8 @@ theorem star_forest_bound (μ : YoungDiagram) {l : ℕ}
         A ^ (-(excessO σ₁ σ₂ : ℤ)) := by
     rw [hsub]
     have hδ : jointOrbits σ₁ σ₂ + δ = numCycles (σ₁ * σ₂) := Nat.add_sub_of_le hle_mul
-    have hexp : ((numCycles σ₁ + numCycles σ₂ : ℕ) : ℤ) - ((2 * jointOrbits σ₁ σ₂ : ℕ) : ℤ) - (δ : ℤ) =
+    have hexp : ((numCycles σ₁ + numCycles σ₂ : ℕ) : ℤ) - ((2 * jointOrbits σ₁ σ₂ : ℕ) : ℤ) - (δ :
+      ℤ) =
         (permLength (σ₁ * σ₂) : ℤ) - (excessO σ₁ σ₂ : ℤ) := by
       unfold permLength excessO
       simp only [Fintype.card_fin]
@@ -1438,7 +1546,8 @@ theorem star_forest_bound (μ : YoungDiagram) {l : ℕ}
             field_simp [hA0]
             rw [pow_add]
       _ = (μ.card : ℝ) ^ numCycles (σ₁ * σ₂) *
-            A ^ (((numCycles σ₁ + numCycles σ₂ : ℕ) : ℤ) - ((2 * jointOrbits σ₁ σ₂ : ℕ) : ℤ) - (δ : ℤ)) := by
+            A ^ (((numCycles σ₁ + numCycles σ₂ : ℕ) : ℤ) - ((2 * jointOrbits σ₁ σ₂ : ℕ) : ℤ) - (δ
+              : ℤ)) := by
             rw [hδ, ← zpow_add₀ hA0, ← zpow_add₀ hA0]
             congr 2
       _ = (μ.card : ℝ) ^ numCycles (σ₁ * σ₂) *
@@ -1462,14 +1571,17 @@ section CatalanGeodesics
 
 lemma mem_geodesicSet {α : Type*} [Fintype α] [DecidableEq α] {γ τ : Equiv.Perm α} :
     τ ∈ geodesicSet γ ↔ permLength (γ * τ⁻¹) + permLength τ = permLength γ := by
+  classical
   simp [geodesicSet]
 
 lemma mem_geodesicSet_iff_inv_mul {α : Type*} [Fintype α] [DecidableEq α] {γ τ : Equiv.Perm α} :
     τ ∈ geodesicSet γ ↔ permLength (τ⁻¹ * γ) + permLength τ = permLength γ := by
+  classical
   rw [mem_geodesicSet, permLength_mul_comm]
 
-private lemma permLength_le_mul_inv_add {α : Type*} [Fintype α] [DecidableEq α]
+private lemma permLength_le_mul_inv_add {α : Type*} [Fintype α]
     (σ τ : Equiv.Perm α) : permLength σ ≤ permLength (σ * τ⁻¹) + permLength τ := by
+  classical
   conv_lhs => rw [← inv_mul_cancel_right σ τ]
   exact permLength_mul_le (σ * τ⁻¹) τ
 
@@ -1477,6 +1589,7 @@ private lemma permLength_le_mul_inv_add {α : Type*} [Fintype α] [DecidableEq �
 theorem geodesic_preserves_cycles {α : Type*} [Fintype α] [DecidableEq α]
     {γ τ : Equiv.Perm α} (hτ : τ ∈ geodesicSet γ) :
     ∀ x, γ.SameCycle x (τ x) := by
+  classical
   suffices h : ∀ k, ∀ (γ τ : Equiv.Perm α), permLength τ = k → τ ∈ geodesicSet γ →
       ∀ x, γ.SameCycle x (τ x) from h (permLength τ) γ τ rfl hτ
   intro k
@@ -1520,20 +1633,24 @@ theorem geodesic_preserves_cycles {α : Type*} [Fintype α] [DecidableEq α]
       · by_cases hzb : z = τ a
         · subst hzb; simpa using hγ_sc.symm
         · rw [Equiv.swap_apply_of_ne_of_ne hza hzb]
-    have hγt_to_γ : ∀ u v, (γ * Equiv.swap a (τ a)).SameCycle u v → γ.SameCycle u v := fun u v huv =>
+    have hγt_to_γ : ∀ u v, (γ * Equiv.swap a (τ a)).SameCycle u v → γ.SameCycle u v := fun u v huv
+      =>
       sameCycle_of_step (σ := γ * Equiv.swap a (τ a)) (R := γ.SameCycle)
         (Equiv.Perm.SameCycle.equivalence γ)
         (fun z => (hγ_t z).trans (by
           rw [Equiv.Perm.mul_apply]
           exact Equiv.Perm.sameCycle_apply_right.mpr Equiv.Perm.SameCycle.rfl)) huv
-    have hstep := ih (γ * Equiv.swap a (τ a)) (τ * Equiv.swap a (τ a)) hτ'_len hτ'_geo (Equiv.swap a (τ a) x)
-    have hτx : (τ * Equiv.swap a (τ a)) (Equiv.swap a (τ a) x) = τ x := by simp [Equiv.Perm.mul_apply]
+    have hstep := ih (γ * Equiv.swap a (τ a)) (τ * Equiv.swap a (τ a)) hτ'_len hτ'_geo (Equiv.swap
+      a (τ a) x)
+    have hτx : (τ * Equiv.swap a (τ a)) (Equiv.swap a (τ a) x) = τ x := by simp
+      [Equiv.Perm.mul_apply]
     rw [hτx] at hstep
     exact (hγ_t x).trans (hγt_to_γ _ _ hstep)
 
 lemma card_geodesic_equiv_conj {α β : Type*} [Fintype α] [Fintype β]
     [DecidableEq α] [DecidableEq β] (e : α ≃ β) (γ : Equiv.Perm α) :
     (geodesicSet (e.permCongr γ)).card = (geodesicSet γ).card := by
+  classical
   refine Finset.card_bij (fun τ _ => e.symm.permCongr τ) ?_ ?_ ?_
   · intro τ hτ
     rw [mem_geodesicSet] at hτ ⊢
@@ -1556,12 +1673,14 @@ lemma card_geodesic_equiv_conj {α β : Type*} [Fintype α] [Fintype β]
     · ext x
       simp [Equiv.permCongr_apply]
 
-/-- Claim 2 of Lemma 2.5: factorization of `geodesicSet γ` across any `γ`-invariant predicate `p`. -/
+/-- Claim 2 of Lemma 2.5: factorization of `geodesicSet γ` across any `γ`-invariant predicate `p`.
+-/
 theorem card_geodesic_subtypePerm_mul {α : Type*} [Fintype α] [DecidableEq α]
     {p : α → Prop} [DecidablePred p] {γ : Equiv.Perm α} (hp : ∀ x, p (γ x) ↔ p x) :
     (geodesicSet γ).card =
       (geodesicSet (γ.subtypePerm hp)).card *
         (geodesicSet (γ.subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hp x)))).card := by
+  classical
   let hnp : ∀ x, (fun y => ¬ p y) (γ x) ↔ (fun y => ¬ p y) x := fun x => not_congr (hp x)
   let γ₁ := γ.subtypePerm hp
   let γ₂ := γ.subtypePerm (p := fun y => ¬ p y) hnp
@@ -1587,7 +1706,8 @@ theorem card_geodesic_subtypePerm_mul {α : Type*} [Fintype α] [DecidableEq α]
     have hsub2 : (γ * τ⁻¹).subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hmul_p x)) =
         γ₂ * (τ.subtypePerm (p := fun y => ¬ p y) hτnp)⁻¹ := by ext x; rfl
     rw [hsub1, hsub2] at hmul_split
-    have hle1 : permLength γ₁ ≤ permLength (γ₁ * (τ.subtypePerm hτp)⁻¹) + permLength (τ.subtypePerm hτp) :=
+    have hle1 : permLength γ₁ ≤ permLength (γ₁ * (τ.subtypePerm hτp)⁻¹) + permLength
+      (τ.subtypePerm hτp) :=
       permLength_le_mul_inv_add γ₁ (τ.subtypePerm hτp)
     have hle2 : permLength γ₂ ≤ permLength (γ₂ * (τ.subtypePerm (p := fun y => ¬ p y) hτnp)⁻¹) +
         permLength (τ.subtypePerm (p := fun y => ¬ p y) hτnp) :=
@@ -1595,7 +1715,8 @@ theorem card_geodesic_subtypePerm_mul {α : Type*} [Fintype α] [DecidableEq α]
     rw [mem_geodesicSet] at hτ
     rw [Finset.mem_product, mem_geodesicSet, mem_geodesicSet]
     dsimp only
-    change permLength (γ₁ * (τ.subtypePerm hτp)⁻¹) + permLength (τ.subtypePerm hτp) = permLength γ₁ ∧
+    change permLength (γ₁ * (τ.subtypePerm hτp)⁻¹) + permLength (τ.subtypePerm hτp) = permLength
+      γ₁ ∧
       permLength (γ₂ * (τ.subtypePerm (p := fun y => ¬ p y) hτnp)⁻¹) +
         permLength (τ.subtypePerm (p := fun y => ¬ p y) hτnp) = permLength γ₂
     have hγ_s : permLength γ = permLength γ₁ + permLength γ₂ := hγ_split
@@ -1666,12 +1787,14 @@ private lemma extendLast_castSucc {m : ℕ} (σ : Equiv.Perm (Fin m)) (i : Fin m
 
 private lemma extendLast_last {m : ℕ} (σ : Equiv.Perm (Fin m)) :
     extendLast σ (Fin.last m) = Fin.last m := by
+  classical
   apply Equiv.Perm.viaFintypeEmbedding_apply_notMem_range
   rintro ⟨i, hi⟩
   exact Fin.castSucc_ne_last i hi
 
 private lemma extendLast_mul {m : ℕ} (σ τ : Equiv.Perm (Fin m)) :
     extendLast (σ * τ) = extendLast σ * extendLast τ := by
+  classical
   ext x
   refine Fin.lastCases ?_ (fun i => ?_) x
   · simp [extendLast_last]
@@ -1679,6 +1802,7 @@ private lemma extendLast_mul {m : ℕ} (σ τ : Equiv.Perm (Fin m)) :
 
 private lemma extendLast_inv {m : ℕ} (σ : Equiv.Perm (Fin m)) :
     extendLast σ⁻¹ = (extendLast σ)⁻¹ := by
+  classical
   apply eq_inv_of_mul_eq_one_left
   rw [← extendLast_mul, inv_mul_cancel]
   ext x
@@ -1688,6 +1812,7 @@ private lemma extendLast_inv {m : ℕ} (σ : Equiv.Perm (Fin m)) :
 
 private lemma permLength_extendLast {m : ℕ} (σ : Equiv.Perm (Fin m)) :
     permLength (extendLast σ) = permLength σ := by
+  classical
   let p : Fin (m + 1) → Prop := fun x => x ≠ Fin.last m
   have hp : ∀ x, p (extendLast σ x) ↔ p x := by
     intro x
@@ -1718,11 +1843,13 @@ private lemma permLength_extendLast {m : ℕ} (σ : Equiv.Perm (Fin m)) :
 
 private lemma finRotate_apply_of_lt {n : ℕ} (x : Fin (n + 1)) (hx : x.val < n) :
     finRotate (n + 1) x = ⟨x.val + 1, by omega⟩ := by
+  classical
   cases x
   exact finRotate_of_lt hx
 
 private lemma finRotate_apply_val {m : ℕ} (i : Fin m) :
     (finRotate m i).val = if i.val + 1 = m then 0 else i.val + 1 := by
+  classical
   cases m with
   | zero => exact isEmptyElim i
   | succ m =>
@@ -1736,6 +1863,7 @@ private lemma finRotate_apply_val {m : ℕ} (i : Fin m) :
 private lemma finRotate_succ_eq_swap_mul_extendLast {m : ℕ} (hm : 1 ≤ m) :
     finRotate (m + 1) =
       Equiv.swap (0 : Fin (m + 1)) (Fin.last m) * extendLast (finRotate m) := by
+  classical
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hm)
   ext x
   refine Fin.lastCases ?_ (fun i => ?_) x
@@ -1749,7 +1877,8 @@ private lemma finRotate_succ_eq_swap_mul_extendLast {m : ℕ} (hm : 1 ≤ m) :
       have hlt : (Fin.last m).castSucc.val < m + 1 := by simp
       rw [finRotate_apply_of_lt _ hlt]
       simp [Fin.last]
-    · have hlt : i.val < m := Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp i.isLt) (fun h => hi (Fin.ext h))
+    · have hlt : i.val < m := Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp i.isLt) (fun h => hi (Fin.ext
+      h))
       have hlt1 : i.castSucc.val < m + 1 := by simp; omega
       rw [finRotate_apply_of_lt i hlt, finRotate_apply_of_lt i.castSucc hlt1]
       have hne0 : (⟨i.val + 1, by omega⟩ : Fin (m + 1)).castSucc ≠ (0 : Fin (m + 2)) := by
@@ -1760,6 +1889,7 @@ private lemma finRotate_succ_eq_swap_mul_extendLast {m : ℕ} (hm : 1 ≤ m) :
       rfl
 
 private lemma sameCycle_finRotate (m : ℕ) (x y : Fin m) : (finRotate m).SameCycle x y := by
+  classical
   cases m with
   | zero => exact isEmptyElim x
   | succ m =>
@@ -1775,6 +1905,7 @@ private lemma sameCycle_finRotate (m : ℕ) (x y : Fin m) : (finRotate m).SameCy
     exact (h0 x).symm.trans (h0 y)
 
 private lemma permLength_finRotate (m : ℕ) : permLength (finRotate m) = m - 1 := by
+  classical
   cases m with
   | zero =>
     unfold permLength numCycles
@@ -1794,6 +1925,7 @@ private lemma permLength_finRotate (m : ℕ) : permLength (finRotate m) = m - 1 
 
 private lemma inv_mul_swap_mul {α : Type*} [DecidableEq α] (τ : Equiv.Perm α) (a b : α) :
     τ⁻¹ * Equiv.swap a b * τ = Equiv.swap (τ⁻¹ a) (τ⁻¹ b) := by
+  classical
   ext y
   rw [Equiv.Perm.mul_apply, Equiv.Perm.mul_apply]
   by_cases hya : τ y = a
@@ -1829,6 +1961,7 @@ private noncomputable def restrictLast {m : ℕ} (τ : Equiv.Perm (Fin (m + 1)))
 private lemma extendLast_restrictLast {m : ℕ} (τ : Equiv.Perm (Fin (m + 1)))
     (hfix : τ (Fin.last m) = Fin.last m) :
     extendLast (restrictLast τ hfix) = τ := by
+  classical
   ext x
   refine Fin.lastCases ?_ (fun i => ?_) x
   · rw [extendLast_last, hfix]
@@ -1839,6 +1972,7 @@ private lemma extendLast_restrictLast {m : ℕ} (τ : Equiv.Perm (Fin (m + 1)))
 
 private lemma restrictLast_extendLast {m : ℕ} (τ' : Equiv.Perm (Fin m)) :
     restrictLast (extendLast τ') (extendLast_last τ') = τ' := by
+  classical
   ext i
   have h1 : ((restrictLast (extendLast τ') (extendLast_last τ') i).castSucc) = (τ' i).castSucc := by
     rw [← extendLast_castSucc, extendLast_restrictLast, extendLast_castSucc]
@@ -1849,9 +1983,11 @@ geodesics of `finRotate m`. -/
 private lemma card_geodesic_finRotate_fix_last (m : ℕ) :
     ((geodesicSet (finRotate (m + 1))).filter (fun τ => τ (Fin.last m) = Fin.last m)).card =
       (geodesicSet (finRotate m)).card := by
+  classical
   cases m with
   | zero =>
-    have h1 : ((geodesicSet (finRotate 1)).filter (fun τ => τ (Fin.last 0) = Fin.last 0)) = {1} := by
+    have h1 : ((geodesicSet (finRotate 1)).filter (fun τ => τ (Fin.last 0) = Fin.last 0)) = {1} :=
+      by
       ext τ
       have hτ : τ = 1 := Subsingleton.elim τ 1
       subst hτ
@@ -1880,7 +2016,8 @@ private lemma card_geodesic_finRotate_fix_last (m : ℕ) :
                   (τ⁻¹ * extendLast (finRotate (m + 1))) := by rw [hrot]; group
           _ = Equiv.swap (τ⁻¹ 0) (Fin.last (m + 1)) * extendLast (τ'⁻¹ * finRotate (m + 1)) := by
                 rw [inv_mul_swap_mul, hinv_last, extendLast_mul, extendLast_inv]
-      have hnot_sc : ¬ (extendLast (τ'⁻¹ * finRotate (m + 1))).SameCycle (τ⁻¹ 0) (Fin.last (m + 1)) := by
+      have hnot_sc : ¬ (extendLast (τ'⁻¹ * finRotate (m + 1))).SameCycle (τ⁻¹ 0) (Fin.last (m +
+        1)) := by
         intro hsc
         have heq := hsc.eq_of_right (extendLast_last _)
         have h0 : (0 : Fin (m + 2)) = Fin.last (m + 1) := by
@@ -1895,7 +2032,8 @@ private lemma card_geodesic_finRotate_fix_last (m : ℕ) :
       have hfix : τ (Fin.last (m + 1)) = Fin.last (m + 1) := (Finset.mem_filter.mp hτ).2
       have hgeo : τ ∈ geodesicSet (finRotate (m + 2)) := (Finset.mem_filter.mp hτ).1
       rw [mem_geodesicSet_iff_inv_mul] at hgeo ⊢
-      rw [← extendLast_restrictLast τ hfix, hlen_rel, permLength_extendLast, permLength_finRotate] at hgeo
+      rw [← extendLast_restrictLast τ hfix, hlen_rel, permLength_extendLast, permLength_finRotate]
+        at hgeo
       rw [permLength_finRotate]
       omega
     · intro τ₁ hτ₁ τ₂ hτ₂ heq
@@ -1910,11 +2048,388 @@ private lemma card_geodesic_finRotate_fix_last (m : ℕ) :
       rw [permLength_finRotate] at hτ'
       omega
 
+private def splitRotate {n : ℕ} (k : Fin (n + 1)) : Equiv.Perm (Fin (n + 1)) :=
+  Equiv.swap k (Fin.last n) * finRotate (n + 1)
+
+private def splitRotateLeft {n : ℕ} (k x : Fin (n + 1)) : Prop :=
+  x.val < k.val ∨ x = Fin.last n
+
+private theorem splitRotate_apply {n : ℕ} (k : Fin (n + 1)) :
+    let last := Fin.last n
+    ∀ x : Fin (n + 1),
+      splitRotate k x = if hx : x = last then (if k.val = 0 then last else ⟨0, Nat.succ_pos n⟩)
+    else if _h1 : x.val + 1 = k.val then last
+    else if _h2 : x.val + 1 = n then k
+    else ⟨x.val + 1, by
+      have hxn : x.val < n :=
+        Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp x.isLt) (fun h => hx (Fin.ext h))
+      omega⟩ := by
+  let last := Fin.last n
+  let α := splitRotate k
+  have hα_apply : ∀ x : Fin (n + 1),
+      α x = if hx : x = last then (if k.val = 0 then last else ⟨0, Nat.succ_pos n⟩)
+            else if _h1 : x.val + 1 = k.val then last
+            else if _h2 : x.val + 1 = n then k
+            else ⟨x.val + 1, by
+              have hxn : x.val < n :=
+                Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp x.isLt) (fun h => hx (Fin.ext h))
+              omega⟩ := by
+    intro x
+    change Equiv.swap k last (finRotate (n + 1) x) = _
+    by_cases hx : x = last
+    · subst hx
+      rw [dite_eq_left rfl, finRotate_last]
+      by_cases hk0 : k.val = 0
+      · have hk_eq : k = 0 := Fin.ext hk0
+        rw [ite_eq_left hk0, hk_eq, Equiv.swap_apply_left]
+      · have hk_ne : (0 : Fin (n + 1)) ≠ k := fun h => hk0 (congrArg Fin.val h).symm
+        have h0_ne : (0 : Fin (n + 1)) ≠ last := fun h => by
+          have := congrArg Fin.val h; simp [last] at this; omega
+        rw [ite_eq_right hk0, Equiv.swap_apply_of_ne_of_ne hk_ne h0_ne]
+        rfl
+    · have hxn : x.val < n :=
+        Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp x.isLt) (fun h => hx (Fin.ext h))
+      rw [dite_eq_right hx, finRotate_apply_of_lt x hxn]
+      by_cases h1 : x.val + 1 = k.val
+      · have heq : (⟨x.val + 1, by omega⟩ : Fin (n + 1)) = k := Fin.ext h1
+        rw [dite_eq_left h1, heq, Equiv.swap_apply_left]
+      · rw [dite_eq_right h1]
+        by_cases h2 : x.val + 1 = n
+        · have heq : (⟨x.val + 1, by omega⟩ : Fin (n + 1)) = last := Fin.ext h2
+          rw [dite_eq_left h2, heq, Equiv.swap_apply_right]
+        · have hnek : (⟨x.val + 1, by omega⟩ : Fin (n + 1)) ≠ k := fun h => h1 (congrArg Fin.val h)
+          have hnel : (⟨x.val + 1, by omega⟩ : Fin (n + 1)) ≠ last :=
+          fun h => h2 (congrArg Fin.val h)
+          rw [dite_eq_right h2, Equiv.swap_apply_of_ne_of_ne hnek hnel]
+  exact hα_apply
+
+private theorem splitRotate_preserves_left {n : ℕ} (k : Fin (n + 1)) (hk : k ≠ Fin.last n) :
+    ∀ x, splitRotateLeft k (splitRotate k x) ↔ splitRotateLeft k x := by
+  intro x
+  unfold splitRotateLeft
+  rw [splitRotate_apply k x]
+  by_cases hx : x = Fin.last n
+  · subst hx
+    rw [dite_eq_left rfl]
+    by_cases hk0 : k.val = 0
+    · simp [hk0]
+    · simp only [hk0, ↓reduceIte, or_true, iff_true]
+      exact Or.inl (Nat.pos_of_ne_zero hk0)
+  · have hxn : x.val < n :=
+      Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp x.isLt) (fun h => hx (Fin.ext h))
+    rw [dite_eq_right hx]
+    by_cases h1 : x.val + 1 = k.val
+    · rw [dite_eq_left h1]
+      simp only [or_true, true_iff]
+      exact Or.inl (by omega)
+    · rw [dite_eq_right h1]
+      by_cases h2 : x.val + 1 = n
+      · rw [dite_eq_left h2]
+        simp only [lt_self_iff_false, hk, or_self, false_iff, not_or]
+        exact ⟨by omega, hx⟩
+      · rw [dite_eq_right h2]
+        have hne : (⟨x.val + 1, by omega⟩ : Fin (n + 1)) ≠ Fin.last n :=
+          fun h => h2 (congrArg Fin.val h)
+        simp only [hne, hx, or_false]
+        omega
+
+private theorem card_geodesic_filter_subtypePerm_mul {X : Type*} [Fintype X] [DecidableEq X]
+    {p : X → Prop} [DecidablePred p] {α : Equiv.Perm X}
+    (hp : ∀ x, p (α x) ↔ p x) (last1 : {x // p x}) :
+    ((geodesicSet α).filter (fun τ => τ last1.val = last1.val)).card =
+      ((geodesicSet (α.subtypePerm hp)).filter (fun τ => τ last1 = last1)).card *
+        (geodesicSet (α.subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hp x)))).card := by
+  classical
+  let last := last1.val
+  let α₁ := α.subtypePerm hp
+  let α₂ := α.subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hp x))
+  have hsc_p : ∀ {x y}, α.SameCycle x y → (p x ↔ p y) := fun hxy =>
+    sameCycle_of_step (R := fun x y => p x ↔ p y)
+      ⟨fun _ => Iff.rfl, fun h => h.symm, fun h1 h2 => h1.trans h2⟩
+      (fun z => (hp z).symm) hxy
+  rw [← Finset.card_product]
+  refine Finset.card_bij (fun τ hτ =>
+    let hgeo : τ ∈ geodesicSet α := (Finset.mem_filter.mp hτ).1
+    let hτp : ∀ x, p (τ x) ↔ p x := fun x => (hsc_p (geodesic_preserves_cycles hgeo x)).symm
+    (τ.subtypePerm hτp, τ.subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hτp x)))) ?_ ?_ ?_
+  · intro τ hτ
+    obtain ⟨hgeo, hfix⟩ := Finset.mem_filter.mp hτ
+    dsimp only
+    have hτp : ∀ x, p (τ x) ↔ p x := fun x => (hsc_p (geodesic_preserves_cycles hgeo x)).symm
+    have hτnp : ∀ x, (fun y => ¬ p y) (τ x) ↔ (fun y => ¬ p y) x := fun x => not_congr (hτp x)
+    have hmul_p : ∀ x, p ((α * τ⁻¹) x) ↔ p x := fun x => by
+      rw [Equiv.Perm.mul_apply, hp]; simpa using (hτp (τ⁻¹ x)).symm
+    have hα_split := permLength_subtypePerm_add hp
+    have hτ_split := permLength_subtypePerm_add hτp
+    have hmul_split := permLength_subtypePerm_add hmul_p
+    have hsub1 : (α * τ⁻¹).subtypePerm hmul_p = α₁ * (τ.subtypePerm hτp)⁻¹ := by ext x; rfl
+    have hsub2 : (α * τ⁻¹).subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hmul_p x)) =
+        α₂ * (τ.subtypePerm (p := fun y => ¬ p y) hτnp)⁻¹ := by ext x; rfl
+    rw [hsub1, hsub2] at hmul_split
+    have hle1 : permLength α₁ ≤
+        permLength (α₁ * (τ.subtypePerm hτp)⁻¹) + permLength (τ.subtypePerm hτp) :=
+      permLength_le_mul_inv_add α₁ (τ.subtypePerm hτp)
+    have hle2 : permLength α₂ ≤ permLength (α₂ * (τ.subtypePerm (p := fun y => ¬ p y) hτnp)⁻¹) +
+        permLength (τ.subtypePerm (p := fun y => ¬ p y) hτnp) :=
+      permLength_le_mul_inv_add α₂ (τ.subtypePerm (p := fun y => ¬ p y) hτnp)
+    have hgeo' : permLength (α * τ⁻¹) + permLength τ = permLength α :=
+      mem_geodesicSet.mp hgeo
+    rw [Finset.mem_product, Finset.mem_filter]
+    dsimp only
+    have hα_s : permLength α = permLength α₁ + permLength α₂ := hα_split
+    have hτ_s : permLength τ = permLength (τ.subtypePerm hτp) +
+        permLength (τ.subtypePerm (p := fun y => ¬ p y) hτnp) := hτ_split
+    refine ⟨⟨mem_geodesicSet.mpr ?_, Subtype.ext hfix⟩, mem_geodesicSet.mpr ?_⟩
+    · change permLength (α₁ * (τ.subtypePerm hτp)⁻¹) +
+          permLength (τ.subtypePerm hτp) = permLength α₁
+      omega
+    · change permLength (α₂ * (τ.subtypePerm (p := fun y => ¬ p y) hτnp)⁻¹) +
+        permLength (τ.subtypePerm (p := fun y => ¬ p y) hτnp) = permLength α₂
+      omega
+  · intro τ₁ _ τ₂ _ heq
+    dsimp only at heq
+    obtain ⟨heq1, heq2⟩ := Prod.mk.inj heq
+    refine Equiv.Perm.ext fun x => ?_
+    by_cases hx : p x
+    · exact congrArg Subtype.val (Equiv.Perm.congr_fun heq1 ⟨x, hx⟩)
+    · exact congrArg Subtype.val (Equiv.Perm.congr_fun heq2 ⟨x, hx⟩)
+  · rintro ⟨τ₁, τ₂⟩ hmem
+    rw [Finset.mem_product, Finset.mem_filter, mem_geodesicSet, mem_geodesicSet] at hmem
+    dsimp only at hmem
+    obtain ⟨⟨hgeo1, hfix1⟩, hgeo2⟩ := hmem
+    let e := Equiv.sumCompl p
+    let τ : Equiv.Perm X := e.permCongr (Equiv.Perm.sumCongr τ₁ τ₂)
+    have hτp : ∀ x, p (τ x) ↔ p x := by
+      intro x
+      by_cases hx : p x
+      · have h1 : τ x = (τ₁ ⟨x, hx⟩).1 := by
+          simp [τ, e, Equiv.permCongr_apply, Equiv.sumCompl_symm_apply_of_pos hx]
+        rw [h1]; exact ⟨fun _ => hx, fun _ => (τ₁ ⟨x, hx⟩).2⟩
+      · have h1 : τ x = (τ₂ ⟨x, hx⟩).1 := by
+          simp [τ, e, Equiv.permCongr_apply, Equiv.sumCompl_symm_apply_of_neg hx]
+        rw [h1]; exact ⟨fun h => absurd h (τ₂ ⟨x, hx⟩).2, fun h => absurd h hx⟩
+    have hsub1 : τ.subtypePerm hτp = τ₁ := by
+      refine Equiv.Perm.ext fun ⟨x, hx⟩ => Subtype.ext ?_
+      simp [τ, e, Equiv.permCongr_apply, Equiv.sumCompl_symm_apply_of_pos hx]
+    have hsub2 : τ.subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hτp x)) = τ₂ := by
+      refine Equiv.Perm.ext fun ⟨x, hx⟩ => Subtype.ext ?_
+      simp [τ, e, Equiv.permCongr_apply, Equiv.sumCompl_symm_apply_of_neg hx]
+    have hmul_p : ∀ x, p ((α * τ⁻¹) x) ↔ p x := fun x => by
+      rw [Equiv.Perm.mul_apply, hp]; simpa using (hτp (τ⁻¹ x)).symm
+    have hτ_fix : τ last = last := by
+      have h1 : τ last = (τ₁ last1).1 := by
+        change e (Equiv.Perm.sumCongr τ₁ τ₂ (e.symm last)) = (τ₁ last1).1
+        rw [show e.symm last = Sum.inl last1 from Equiv.sumCompl_symm_apply_of_pos last1.property]
+        rfl
+      rw [h1, hfix1]
+    have hτ_geo : τ ∈ geodesicSet α := by
+      rw [mem_geodesicSet]
+      have hα_split : permLength α = permLength α₁ + permLength α₂ := permLength_subtypePerm_add hp
+      have hτ_split := permLength_subtypePerm_add hτp
+      have hmul_split := permLength_subtypePerm_add hmul_p
+      have hm1 : (α * τ⁻¹).subtypePerm hmul_p = α₁ * τ₁⁻¹ := by
+        refine Equiv.Perm.ext fun ⟨x, hx⟩ => Subtype.ext ?_
+        change α (τ⁻¹ x) = α (τ₁⁻¹ ⟨x, hx⟩).1
+        congr 1; rw [← hsub1]; rfl
+      have hm2 : (α * τ⁻¹).subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hmul_p x)) =
+          α₂ * τ₂⁻¹ := by
+        refine Equiv.Perm.ext fun ⟨x, hx⟩ => Subtype.ext ?_
+        change α (τ⁻¹ x) = α (τ₂⁻¹ ⟨x, hx⟩).1
+        congr 1; rw [← hsub2]; rfl
+      rw [hsub1, hsub2] at hτ_split
+      rw [hm1, hm2] at hmul_split
+      change permLength (α₁ * τ₁⁻¹) + permLength τ₁ = permLength α₁ at hgeo1
+      change permLength (α₂ * τ₂⁻¹) + permLength τ₂ = permLength α₂ at hgeo2
+      omega
+    exact ⟨τ, Finset.mem_filter.mpr ⟨hτ_geo, hτ_fix⟩, Prod.ext hsub1 hsub2⟩
+
+open scoped Classical in
+private theorem geodesic_splitRotate_component_counts {n : ℕ}
+    (k : Fin (n + 1)) (hkn : k.val < n)
+    (ih : ∀ m < n + 1, (geodesicSet (finRotate m)).card = catalan m) :
+    let α := splitRotate k
+    let p := splitRotateLeft k
+    let hp := splitRotate_preserves_left k (fun h => (Nat.ne_of_lt hkn) (congrArg Fin.val h))
+    let α₁ := α.subtypePerm hp
+    let α₂ := α.subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hp x))
+    let last1 : {x // p x} := ⟨Fin.last n, Or.inr rfl⟩
+    ((geodesicSet α₁).filter (fun τ => τ last1 = last1)).card = catalan k.val ∧
+      (geodesicSet α₂).card = catalan (n - k.val) := by
+  let last := Fin.last n
+  let α := splitRotate k
+  let p := splitRotateLeft k
+  let hp := splitRotate_preserves_left k (fun h => (Nat.ne_of_lt hkn) (congrArg Fin.val h))
+  let α₁ := α.subtypePerm hp
+  let α₂ := α.subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hp x))
+  let last1 : {x // p x} := ⟨last, Or.inr rfl⟩
+  have hα_apply := splitRotate_apply k
+  -- Identify α₁ with finRotate (k.val + 1) sending last1 ↦ Fin.last k.val
+  let e₁ : {x : Fin (n + 1) // p x} ≃ Fin (k.val + 1) :=
+    { toFun := fun ⟨x, _⟩ =>
+        if h : x.val < k.val then ⟨x.val, by omega⟩ else Fin.last k.val
+      invFun := fun i =>
+        if h : i.val < k.val then ⟨⟨i.val, by omega⟩, Or.inl h⟩ else last1
+      left_inv := fun ⟨x, hx⟩ => by
+        by_cases h : x.val < k.val
+        · simp [h]
+        · have hxl : x = last := hx.resolve_left h
+          subst hxl; simp [h, last1]
+      right_inv := fun i => by
+        by_cases h : i.val < k.val
+        · simp [h]
+        · have hil : i = Fin.last k.val := Fin.ext (by simp; omega)
+          subst hil
+          have hnot : ¬ last.val < k.val := by simp [last]; omega
+          dsimp only
+          rw [dite_eq_right h, dite_eq_right hnot] }
+  have he₁_last : e₁ last1 = Fin.last k.val := by
+    have hnot : ¬ last.val < k.val := by simp [last]; omega
+    dsimp only [e₁, last1]
+    exact dite_eq_right hnot
+  have he₁_conj : e₁.permCongr α₁ = finRotate (k.val + 1) := by
+    ext i
+    rw [Equiv.permCongr_apply]
+    by_cases hi : i.val < k.val
+    · have hinv : (e₁.symm i).1 = ⟨i.val, by omega⟩ := by
+        change (if h : i.val < k.val then
+        (⟨⟨i.val, by omega⟩, Or.inl h⟩ : {x // p x}) else last1).1 = _
+        rw [dite_eq_left hi]
+      have hne_last : (e₁.symm i).1 ≠ last := by
+        rw [hinv]; intro h; have := congrArg Fin.val h; simp [last] at this; omega
+      have hαi := hα_apply (e₁.symm i).1
+      rw [dite_eq_right hne_last] at hαi
+      rw [finRotate_apply_of_lt i hi]
+      by_cases hi1 : i.val + 1 = k.val
+      · have hαi' : (α₁ (e₁.symm i)).1 = last := by
+          change α (e₁.symm i).1 = last
+          rw [hαi, dite_eq_left (by rw [hinv]; exact hi1)]
+        have hnot : ¬ (α₁ (e₁.symm i)).1.val < k.val := by rw [hαi']; simp [last]; omega
+        change (if h : (α₁ (e₁.symm i)).1.val < k.val then _ else Fin.last k.val).val = _
+        rw [dite_eq_right hnot]; simp [hi1]
+      · have hne_n : i.val + 1 ≠ n := by omega
+        have hαi' : (α₁ (e₁.symm i)).1 = ⟨i.val + 1, by omega⟩ := by
+          change α (e₁.symm i).1 = _
+          rw [hαi, dite_eq_right (by rw [hinv]; exact hi1),
+          dite_eq_right (by rw [hinv]; exact hne_n)]
+          exact Fin.ext (by dsimp only; rw [hinv])
+        have hlt' : (α₁ (e₁.symm i)).1.val < k.val := by
+          have hv : (α₁ (e₁.symm i)).1.val = i.val + 1 := congrArg Fin.val hαi'
+          omega
+        change (if h : (α₁ (e₁.symm i)).1.val < k.val then _ else Fin.last k.val).val = _
+        rw [dite_eq_left hlt']
+        dsimp only
+        exact congrArg Fin.val hαi'
+    · have hil : i = Fin.last k.val := Fin.ext (by simp; omega)
+      subst hil
+      have hinv : e₁.symm (Fin.last k.val) = last1 := by
+        change (if h : (Fin.last k.val).val < k.val then _ else last1) = last1
+        exact dite_eq_right (by simp)
+      rw [hinv, finRotate_last]
+      have hαl : (α₁ last1).1 = if k.val = 0 then last else ⟨0, Nat.succ_pos n⟩ := by
+        change α last = _
+        rw [hα_apply last, dite_eq_left rfl]
+      by_cases hk0 : k.val = 0
+      · have hnot : ¬ (α₁ last1).1.val < k.val := by omega
+        change (if h : (α₁ last1).1.val < k.val then _ else Fin.last k.val).val = _
+        rw [dite_eq_right hnot]; simp [hk0]
+      · have hαl0 : (α₁ last1).1.val = 0 := by
+          have := congrArg Fin.val hαl
+          rw [ite_eq_right hk0] at this
+          exact this
+        have hlt' : (α₁ last1).1.val < k.val := by omega
+        change (if h : (α₁ last1).1.val < k.val then _ else Fin.last k.val).val = _
+        rw [dite_eq_left hlt']
+        exact hαl0
+  have hcard1 : ((geodesicSet α₁).filter (fun τ₁ => τ₁ last1 = last1)).card = catalan k.val := by
+    have hbij :
+        ((geodesicSet α₁).filter (fun τ₁ => τ₁ last1 = last1)).card =
+        ((geodesicSet (finRotate (k.val + 1))).filter
+          (fun τ₁ => τ₁ (Fin.last k.val) = Fin.last k.val)).card := by
+      refine Finset.card_bij (fun τ₁ _ => e₁.permCongr τ₁) ?_ ?_ ?_
+      · intro τ₁ hτ₁
+        obtain ⟨hgeo, hfix⟩ := Finset.mem_filter.mp hτ₁
+        rw [Finset.mem_filter, mem_geodesicSet]
+        rw [mem_geodesicSet] at hgeo
+        refine ⟨?_, ?_⟩
+        · rw [← he₁_conj, ← permCongr_inv, ← permCongr_mul, permLength_equiv_conj,
+            permLength_equiv_conj, permLength_equiv_conj]
+          exact hgeo
+        · rw [← he₁_last, Equiv.permCongr_apply, e₁.symm_apply_apply, hfix]
+      · intro τ₁ _ τ₂ _ h; exact e₁.permCongr.injective h
+      · intro τ₁ hτ₁
+        obtain ⟨hgeo, hfix⟩ := Finset.mem_filter.mp hτ₁
+        refine ⟨e₁.symm.permCongr τ₁, ?_, by ext x; simp [Equiv.permCongr_apply]⟩
+        rw [Finset.mem_filter, mem_geodesicSet]
+        rw [mem_geodesicSet] at hgeo
+        refine ⟨?_, ?_⟩
+        · have hm : α₁ * (e₁.symm.permCongr τ₁)⁻¹ =
+            e₁.symm.permCongr (finRotate (k.val + 1) * τ₁⁻¹) := by
+            rw [permCongr_mul, permCongr_inv, ← he₁_conj]
+            congr 1; ext x; simp [Equiv.permCongr_apply]
+          rw [hm, permLength_equiv_conj, permLength_equiv_conj,
+          ← permLength_equiv_conj e₁ α₁, he₁_conj]
+          exact hgeo
+        · rw [Equiv.permCongr_apply, Equiv.symm_symm, he₁_last, hfix,
+          ← he₁_last, e₁.symm_apply_apply]
+    rw [hbij, card_geodesic_finRotate_fix_last, ih k.val (by omega)]
+  -- Identify α₂ with finRotate (n - k.val)
+  let e₂ : {x : Fin (n + 1) // ¬ p x} ≃ Fin (n - k.val) :=
+    { toFun := fun ⟨x, hx⟩ =>
+        ⟨x.val - k.val, by
+          have h1 : ¬ x.val < k.val := fun h => hx (Or.inl h)
+          have h2 : x ≠ last := fun h => hx (Or.inr h)
+          have h3 : x.val < n :=
+            Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp x.isLt) (fun h => h2 (Fin.ext h))
+          omega⟩
+      invFun := fun i =>
+        ⟨⟨i.val + k.val, by omega⟩, by
+          intro h
+          rcases h with hlt | heq
+          · dsimp only at hlt; omega
+          · have hval : i.val + k.val = n := by simpa [last] using congrArg Fin.val heq
+            have hi := i.isLt
+            omega⟩
+      left_inv := fun ⟨x, hx⟩ => by
+        have h1 : ¬ x.val < k.val := fun h => hx (Or.inl h)
+        ext; dsimp; omega
+      right_inv := fun i => by ext; dsimp; omega }
+  have he₂_conj : e₂.permCongr α₂ = finRotate (n - k.val) := by
+    ext i
+    rw [Equiv.permCongr_apply, finRotate_apply_val]
+    have hinv : (e₂.symm i).1 = ⟨i.val + k.val, by omega⟩ := rfl
+    have hne_last : (e₂.symm i).1 ≠ last := fun h => (e₂.symm i).2 (Or.inr h)
+    have hαi := hα_apply (e₂.symm i).1
+    rw [dite_eq_right hne_last] at hαi
+    have hne_k : (e₂.symm i).1.val + 1 ≠ k.val := by rw [hinv]; dsimp; omega
+    rw [dite_eq_right hne_k] at hαi
+    by_cases hin : (i.val + k.val) + 1 = n
+    · have hαi' : (α₂ (e₂.symm i)).1 = k := by
+        change α (e₂.symm i).1 = k
+        rw [hαi, dite_eq_left (by rw [hinv]; exact hin)]
+      have hlhs : (e₂ (α₂ (e₂.symm i))).val = 0 := by
+        change (α₂ (e₂.symm i)).1.val - k.val = 0
+        rw [hαi']; omega
+      have hi_eq : i.val + 1 = n - k.val := by omega
+      rw [hlhs, ite_eq_left hi_eq]
+    · have hαi' : (α₂ (e₂.symm i)).1 = ⟨(i.val + k.val) + 1, by omega⟩ := by
+        change α (e₂.symm i).1 = _
+        rw [hαi, dite_eq_right (by rw [hinv]; exact hin)]
+        exact Fin.ext (by dsimp only; rw [hinv])
+      have hlhs : (e₂ (α₂ (e₂.symm i))).val = i.val + 1 := by
+        change (α₂ (e₂.symm i)).1.val - k.val = i.val + 1
+        rw [hαi']; dsimp only; omega
+      have hi_ne : i.val + 1 ≠ n - k.val := by omega
+      rw [hlhs, ite_eq_right hi_ne]
+  have hcard2 : (geodesicSet α₂).card = catalan (n - k.val) := by
+    rw [← card_geodesic_equiv_conj e₂ α₂, he₂_conj, ih (n - k.val) (by omega)]
+  exact ⟨hcard1, hcard2⟩
+
 /-- Exact Catalan count for a single `m`-cycle `finRotate m`. -/
 theorem card_geodesic_finRotate (m : ℕ) :
     (geodesicSet (finRotate m)).card = catalan m := by
+  classical
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     cases m with
     | zero =>
       rw [catalan_zero]
@@ -1945,68 +2460,11 @@ theorem card_geodesic_finRotate (m : ℕ) :
       · subst hk
         rw [card_geodesic_finRotate_fix_last n, ih n (Nat.lt_succ_self n)]
         simp [last, catalan_zero]
-      · have hkn : k.val < n := Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp k.isLt) (fun h => hk (Fin.ext h))
-        let α := Equiv.swap k last * finRotate (n + 1)
-        let p : Fin (n + 1) → Prop := fun x => x.val < k.val ∨ x = last
-        have hα_apply : ∀ x : Fin (n + 1),
-            α x = if hx : x = last then (if k.val = 0 then last else ⟨0, Nat.succ_pos n⟩)
-                  else if h1 : x.val + 1 = k.val then last
-                  else if h2 : x.val + 1 = n then k
-                  else ⟨x.val + 1, by
-                    have hxn : x.val < n :=
-                      Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp x.isLt) (fun h => hx (Fin.ext h))
-                    omega⟩ := by
-          intro x
-          change Equiv.swap k last (finRotate (n + 1) x) = _
-          by_cases hx : x = last
-          · subst hx
-            rw [dite_eq_left rfl, finRotate_last]
-            by_cases hk0 : k.val = 0
-            · have hk_eq : k = 0 := Fin.ext hk0
-              rw [ite_eq_left hk0, hk_eq, Equiv.swap_apply_left]
-            · have hk_ne : (0 : Fin (n + 1)) ≠ k := fun h => hk0 (congrArg Fin.val h).symm
-              have h0_ne : (0 : Fin (n + 1)) ≠ last := fun h => by
-                have := congrArg Fin.val h; simp [last] at this; omega
-              rw [ite_eq_right hk0, Equiv.swap_apply_of_ne_of_ne hk_ne h0_ne]
-              rfl
-          · have hxn : x.val < n :=
-              Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp x.isLt) (fun h => hx (Fin.ext h))
-            rw [dite_eq_right hx, finRotate_apply_of_lt x hxn]
-            by_cases h1 : x.val + 1 = k.val
-            · have heq : (⟨x.val + 1, by omega⟩ : Fin (n + 1)) = k := Fin.ext h1
-              rw [dite_eq_left h1, heq, Equiv.swap_apply_left]
-            · rw [dite_eq_right h1]
-              by_cases h2 : x.val + 1 = n
-              · have heq : (⟨x.val + 1, by omega⟩ : Fin (n + 1)) = last := Fin.ext h2
-                rw [dite_eq_left h2, heq, Equiv.swap_apply_right]
-              · have hnek : (⟨x.val + 1, by omega⟩ : Fin (n + 1)) ≠ k := fun h => h1 (congrArg Fin.val h)
-                have hnel : (⟨x.val + 1, by omega⟩ : Fin (n + 1)) ≠ last := fun h => h2 (congrArg Fin.val h)
-                rw [dite_eq_right h2, Equiv.swap_apply_of_ne_of_ne hnek hnel]
-        have hp : ∀ x : Fin (n + 1), p (α x) ↔ p x := by
-          intro x
-          rw [hα_apply x]
-          by_cases hx : x = last
-          · subst hx
-            rw [dite_eq_left rfl]
-            by_cases hk0 : k.val = 0
-            · simp [p, hk0]
-            · simp only [hk0, ↓reduceIte, p, or_true, iff_true]
-              left
-              exact Nat.pos_of_ne_zero hk0
-          · have hxn : x.val < n :=
-              Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp x.isLt) (fun h => hx (Fin.ext h))
-            rw [dite_eq_right hx]
-            by_cases h1 : x.val + 1 = k.val
-            · rw [dite_eq_left h1]; simp only [p, or_true, true_iff]; left; omega
-            · rw [dite_eq_right h1]
-              by_cases h2 : x.val + 1 = n
-              · rw [dite_eq_left h2]
-                simp only [p, lt_self_iff_false, hk, or_self, false_iff, not_or]
-                exact ⟨by omega, hx⟩
-              · rw [dite_eq_right h2]
-                have hne : (⟨x.val + 1, by omega⟩ : Fin (n + 1)) ≠ last := fun h => h2 (congrArg Fin.val h)
-                simp only [p, hne, hx, or_false]
-                omega
+      · have hkn : k.val < n :=
+          Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp k.isLt) (fun h => hk (Fin.ext h))
+        let α := splitRotate k
+        let p := splitRotateLeft k
+        have hp := splitRotate_preserves_left k hk
         -- Biject {τ ∈ G(finRotate (n+1)) | τ last = k} with {τ0 ∈ G(α) | τ0 last = last}
         have hlen_α : permLength α + 1 = permLength (finRotate (n + 1)) :=
           permLength_swap_mul_of_sameCycle (sameCycle_finRotate (n + 1) k last) hk
@@ -2024,7 +2482,7 @@ theorem card_geodesic_finRotate (m : ℕ) :
             have hlen_τ : permLength (Equiv.swap k last * τ) + 1 = permLength τ :=
               permLength_swap_mul_of_sameCycle hsc hk
             have hmul_eq : (Equiv.swap k last * τ)⁻¹ * α = τ⁻¹ * finRotate (n + 1) := by
-              simp [α, mul_inv_rev, mul_assoc]
+              simp [α, splitRotate, last, mul_inv_rev, mul_assoc]
             refine ⟨?_, ?_⟩
             · rw [hmul_eq]; omega
             · simp [Equiv.Perm.mul_apply, hτlast]
@@ -2046,282 +2504,29 @@ theorem card_geodesic_finRotate (m : ℕ) :
             have hτ0_not_sc : ¬ τ0.SameCycle k last := by
               intro hsc
               have hto_α : ∀ u v, τ0.SameCycle u v → α.SameCycle u v := fun u v huv =>
-                sameCycle_of_step (Equiv.Perm.SameCycle.equivalence α) (geodesic_preserves_cycles hgeo) huv
+                sameCycle_of_step (Equiv.Perm.SameCycle.equivalence α)
+                  (geodesic_preserves_cycles hgeo) huv
               exact hα_not_sc (hto_α k last hsc)
             have hlen_τ : permLength τ = permLength τ0 + 1 :=
               permLength_swap_mul_of_not_sameCycle hτ0_not_sc
             have hmul_eq : τ⁻¹ * finRotate (n + 1) = τ0⁻¹ * α := by
-              simp [τ, α, mul_inv_rev, mul_assoc]
+              simp [τ, α, splitRotate, last, mul_inv_rev, mul_assoc]
             refine ⟨τ, ?_, by simp [τ, ← mul_assoc]⟩
             rw [Finset.mem_filter, mem_geodesicSet_iff_inv_mul]
             rw [mem_geodesicSet_iff_inv_mul] at hgeo
             refine ⟨?_, ?_⟩
             · rw [hmul_eq]; omega
             · simp [τ, Equiv.Perm.mul_apply, hfix]
-        -- Factor {τ0 ∈ G(α) | τ0 last = last} across p into {τ₁ ∈ G(α₁) | τ₁ last1 = last1} × G(α₂)
-        let hnp : ∀ x, (fun y => ¬ p y) (α x) ↔ (fun y => ¬ p y) x := fun x => not_congr (hp x)
-        let α₁ := α.subtypePerm hp
-        let α₂ := α.subtypePerm (p := fun y => ¬ p y) hnp
         let last1 : {x : Fin (n + 1) // p x} := ⟨last, Or.inr rfl⟩
-        have hfactor :
-            ((geodesicSet α).filter (fun τ0 => τ0 last = last)).card =
-            ((geodesicSet α₁).filter (fun τ₁ => τ₁ last1 = last1)).card *
-              (geodesicSet α₂).card := by
-          have hsc_p : ∀ {x y}, α.SameCycle x y → (p x ↔ p y) := fun hxy =>
-            sameCycle_of_step (R := fun x y => p x ↔ p y)
-              ⟨fun _ => Iff.rfl, fun h => h.symm, fun h1 h2 => h1.trans h2⟩
-              (fun z => (hp z).symm) hxy
-          rw [← Finset.card_product]
-          refine Finset.card_bij (fun τ hτ =>
-            let hgeo : τ ∈ geodesicSet α := (Finset.mem_filter.mp hτ).1
-            let hτp : ∀ x, p (τ x) ↔ p x := fun x => (hsc_p (geodesic_preserves_cycles hgeo x)).symm
-            (τ.subtypePerm hτp, τ.subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hτp x)))) ?_ ?_ ?_
-          · intro τ hτ
-            obtain ⟨hgeo, hfix⟩ := Finset.mem_filter.mp hτ
-            dsimp only
-            have hτp : ∀ x, p (τ x) ↔ p x := fun x => (hsc_p (geodesic_preserves_cycles hgeo x)).symm
-            have hτnp : ∀ x, (fun y => ¬ p y) (τ x) ↔ (fun y => ¬ p y) x := fun x => not_congr (hτp x)
-            have hmul_p : ∀ x, p ((α * τ⁻¹) x) ↔ p x := fun x => by
-              rw [Equiv.Perm.mul_apply, hp]; simpa using (hτp (τ⁻¹ x)).symm
-            have hα_split := permLength_subtypePerm_add hp
-            have hτ_split := permLength_subtypePerm_add hτp
-            have hmul_split := permLength_subtypePerm_add hmul_p
-            have hsub1 : (α * τ⁻¹).subtypePerm hmul_p = α₁ * (τ.subtypePerm hτp)⁻¹ := by ext x; rfl
-            have hsub2 : (α * τ⁻¹).subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hmul_p x)) =
-                α₂ * (τ.subtypePerm (p := fun y => ¬ p y) hτnp)⁻¹ := by ext x; rfl
-            rw [hsub1, hsub2] at hmul_split
-            have hle1 : permLength α₁ ≤ permLength (α₁ * (τ.subtypePerm hτp)⁻¹) + permLength (τ.subtypePerm hτp) :=
-              permLength_le_mul_inv_add α₁ (τ.subtypePerm hτp)
-            have hle2 : permLength α₂ ≤ permLength (α₂ * (τ.subtypePerm (p := fun y => ¬ p y) hτnp)⁻¹) +
-                permLength (τ.subtypePerm (p := fun y => ¬ p y) hτnp) :=
-              permLength_le_mul_inv_add α₂ (τ.subtypePerm (p := fun y => ¬ p y) hτnp)
-            have hgeo' : permLength (α * τ⁻¹) + permLength τ = permLength α :=
-              mem_geodesicSet.mp hgeo
-            rw [Finset.mem_product, Finset.mem_filter]
-            dsimp only
-            have hα_s : permLength α = permLength α₁ + permLength α₂ := hα_split
-            have hτ_s : permLength τ = permLength (τ.subtypePerm hτp) +
-                permLength (τ.subtypePerm (p := fun y => ¬ p y) hτnp) := hτ_split
-            refine ⟨⟨mem_geodesicSet.mpr ?_, Subtype.ext hfix⟩, mem_geodesicSet.mpr ?_⟩
-            · change permLength (α₁ * (τ.subtypePerm hτp)⁻¹) + permLength (τ.subtypePerm hτp) = permLength α₁
-              omega
-            · change permLength (α₂ * (τ.subtypePerm (p := fun y => ¬ p y) hτnp)⁻¹) +
-                permLength (τ.subtypePerm (p := fun y => ¬ p y) hτnp) = permLength α₂
-              omega
-          · intro τ₁ _ τ₂ _ heq
-            dsimp only at heq
-            obtain ⟨heq1, heq2⟩ := Prod.mk.inj heq
-            refine Equiv.Perm.ext fun x => ?_
-            by_cases hx : p x
-            · exact congrArg Subtype.val (Equiv.Perm.congr_fun heq1 ⟨x, hx⟩)
-            · exact congrArg Subtype.val (Equiv.Perm.congr_fun heq2 ⟨x, hx⟩)
-          · rintro ⟨τ₁, τ₂⟩ hmem
-            rw [Finset.mem_product, Finset.mem_filter, mem_geodesicSet, mem_geodesicSet] at hmem
-            dsimp only at hmem
-            obtain ⟨⟨hgeo1, hfix1⟩, hgeo2⟩ := hmem
-            let e := Equiv.sumCompl p
-            let τ : Equiv.Perm (Fin (n + 1)) := e.permCongr (Equiv.Perm.sumCongr τ₁ τ₂)
-            have hτp : ∀ x, p (τ x) ↔ p x := by
-              intro x
-              by_cases hx : p x
-              · have h1 : τ x = (τ₁ ⟨x, hx⟩).1 := by
-                  simp [τ, e, Equiv.permCongr_apply, Equiv.sumCompl_symm_apply_of_pos hx]
-                rw [h1]; exact ⟨fun _ => hx, fun _ => (τ₁ ⟨x, hx⟩).2⟩
-              · have h1 : τ x = (τ₂ ⟨x, hx⟩).1 := by
-                  simp [τ, e, Equiv.permCongr_apply, Equiv.sumCompl_symm_apply_of_neg hx]
-                rw [h1]; exact ⟨fun h => absurd h (τ₂ ⟨x, hx⟩).2, fun h => absurd h hx⟩
-            have hsub1 : τ.subtypePerm hτp = τ₁ := by
-              refine Equiv.Perm.ext fun ⟨x, hx⟩ => Subtype.ext ?_
-              simp [τ, e, Equiv.permCongr_apply, Equiv.sumCompl_symm_apply_of_pos hx]
-            have hsub2 : τ.subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hτp x)) = τ₂ := by
-              refine Equiv.Perm.ext fun ⟨x, hx⟩ => Subtype.ext ?_
-              simp [τ, e, Equiv.permCongr_apply, Equiv.sumCompl_symm_apply_of_neg hx]
-            have hmul_p : ∀ x, p ((α * τ⁻¹) x) ↔ p x := fun x => by
-              rw [Equiv.Perm.mul_apply, hp]; simpa using (hτp (τ⁻¹ x)).symm
-            have hτ_fix : τ last = last := by
-              have hplast : p last := Or.inr rfl
-              have h1 : τ last = (τ₁ last1).1 := by
-                change e (Equiv.Perm.sumCongr τ₁ τ₂ (e.symm last)) = (τ₁ last1).1
-                rw [show e.symm last = Sum.inl last1 from Equiv.sumCompl_symm_apply_of_pos hplast]
-                rfl
-              rw [h1, hfix1]
-            have hτ_geo : τ ∈ geodesicSet α := by
-              rw [mem_geodesicSet]
-              have hα_split : permLength α = permLength α₁ + permLength α₂ := permLength_subtypePerm_add hp
-              have hτ_split := permLength_subtypePerm_add hτp
-              have hmul_split := permLength_subtypePerm_add hmul_p
-              have hm1 : (α * τ⁻¹).subtypePerm hmul_p = α₁ * τ₁⁻¹ := by
-                refine Equiv.Perm.ext fun ⟨x, hx⟩ => Subtype.ext ?_
-                change α (τ⁻¹ x) = α (τ₁⁻¹ ⟨x, hx⟩).1
-                congr 1; rw [← hsub1]; rfl
-              have hm2 : (α * τ⁻¹).subtypePerm (p := fun x => ¬ p x) (fun x => not_congr (hmul_p x)) =
-                  α₂ * τ₂⁻¹ := by
-                refine Equiv.Perm.ext fun ⟨x, hx⟩ => Subtype.ext ?_
-                change α (τ⁻¹ x) = α (τ₂⁻¹ ⟨x, hx⟩).1
-                congr 1; rw [← hsub2]; rfl
-              rw [hsub1, hsub2] at hτ_split
-              rw [hm1, hm2] at hmul_split
-              omega
-            exact ⟨τ, Finset.mem_filter.mpr ⟨hτ_geo, hτ_fix⟩, Prod.ext hsub1 hsub2⟩
-        -- Identify α₁ with finRotate (k.val + 1) sending last1 ↦ Fin.last k.val
-        let e₁ : {x : Fin (n + 1) // p x} ≃ Fin (k.val + 1) :=
-          { toFun := fun ⟨x, _⟩ =>
-              if h : x.val < k.val then ⟨x.val, by omega⟩ else Fin.last k.val
-            invFun := fun i =>
-              if h : i.val < k.val then ⟨⟨i.val, by omega⟩, Or.inl h⟩ else last1
-            left_inv := fun ⟨x, hx⟩ => by
-              by_cases h : x.val < k.val
-              · simp [h]
-              · have hxl : x = last := hx.resolve_left h
-                subst hxl; simp [h, last1]
-            right_inv := fun i => by
-              by_cases h : i.val < k.val
-              · simp [h]
-              · have hil : i = Fin.last k.val := Fin.ext (by simp; omega)
-                subst hil
-                have hnot : ¬ last.val < k.val := by simp [last]; omega
-                dsimp only
-                rw [dite_eq_right h, dite_eq_right hnot] }
-        have he₁_last : e₁ last1 = Fin.last k.val := by
-          have hnot : ¬ last.val < k.val := by simp [last]; omega
-          dsimp only [e₁, last1]
-          exact dite_eq_right hnot
-        have he₁_conj : e₁.permCongr α₁ = finRotate (k.val + 1) := by
-          ext i
-          rw [Equiv.permCongr_apply]
-          by_cases hi : i.val < k.val
-          · have hinv : (e₁.symm i).1 = ⟨i.val, by omega⟩ := by
-              change (if h : i.val < k.val then (⟨⟨i.val, by omega⟩, Or.inl h⟩ : {x // p x}) else last1).1 = _
-              rw [dite_eq_left hi]
-            have hne_last : (e₁.symm i).1 ≠ last := by
-              rw [hinv]; intro h; have := congrArg Fin.val h; simp [last] at this; omega
-            have hαi := hα_apply (e₁.symm i).1
-            rw [dite_eq_right hne_last] at hαi
-            rw [finRotate_apply_of_lt i hi]
-            by_cases hi1 : i.val + 1 = k.val
-            · have hαi' : (α₁ (e₁.symm i)).1 = last := by
-                change α (e₁.symm i).1 = last
-                rw [hαi, dite_eq_left (by rw [hinv]; exact hi1)]
-              have hnot : ¬ (α₁ (e₁.symm i)).1.val < k.val := by rw [hαi']; simp [last]; omega
-              change (if h : (α₁ (e₁.symm i)).1.val < k.val then _ else Fin.last k.val).val = _
-              rw [dite_eq_right hnot]; simp [hi1]
-            · have hne_n : i.val + 1 ≠ n := by omega
-              have hαi' : (α₁ (e₁.symm i)).1 = ⟨i.val + 1, by omega⟩ := by
-                change α (e₁.symm i).1 = _
-                rw [hαi, dite_eq_right (by rw [hinv]; exact hi1), dite_eq_right (by rw [hinv]; exact hne_n)]
-                exact Fin.ext (by dsimp only; rw [hinv])
-              have hlt' : (α₁ (e₁.symm i)).1.val < k.val := by
-                have hv : (α₁ (e₁.symm i)).1.val = i.val + 1 := congrArg Fin.val hαi'
-                omega
-              change (if h : (α₁ (e₁.symm i)).1.val < k.val then _ else Fin.last k.val).val = _
-              rw [dite_eq_left hlt']
-              dsimp only
-              exact congrArg Fin.val hαi'
-          · have hil : i = Fin.last k.val := Fin.ext (by simp; omega)
-            subst hil
-            have hinv : e₁.symm (Fin.last k.val) = last1 := by
-              change (if h : (Fin.last k.val).val < k.val then _ else last1) = last1
-              exact dite_eq_right (by simp)
-            rw [hinv, finRotate_last]
-            have hαl : (α₁ last1).1 = if k.val = 0 then last else ⟨0, Nat.succ_pos n⟩ := by
-              change α last = _
-              rw [hα_apply last, dite_eq_left rfl]
-            by_cases hk0 : k.val = 0
-            · have hnot : ¬ (α₁ last1).1.val < k.val := by omega
-              change (if h : (α₁ last1).1.val < k.val then _ else Fin.last k.val).val = _
-              rw [dite_eq_right hnot]; simp [hk0]
-            · have hαl0 : (α₁ last1).1.val = 0 := by
-                have := congrArg Fin.val hαl
-                rw [ite_eq_right hk0] at this
-                exact this
-              have hlt' : (α₁ last1).1.val < k.val := by omega
-              change (if h : (α₁ last1).1.val < k.val then _ else Fin.last k.val).val = _
-              rw [dite_eq_left hlt']
-              exact hαl0
-        have hcard1 : ((geodesicSet α₁).filter (fun τ₁ => τ₁ last1 = last1)).card = catalan k.val := by
-          have hbij :
-              ((geodesicSet α₁).filter (fun τ₁ => τ₁ last1 = last1)).card =
-              ((geodesicSet (finRotate (k.val + 1))).filter
-                (fun τ₁ => τ₁ (Fin.last k.val) = Fin.last k.val)).card := by
-            refine Finset.card_bij (fun τ₁ _ => e₁.permCongr τ₁) ?_ ?_ ?_
-            · intro τ₁ hτ₁
-              obtain ⟨hgeo, hfix⟩ := Finset.mem_filter.mp hτ₁
-              rw [Finset.mem_filter, mem_geodesicSet]
-              rw [mem_geodesicSet] at hgeo
-              refine ⟨?_, ?_⟩
-              · rw [← he₁_conj, ← permCongr_inv, ← permCongr_mul, permLength_equiv_conj,
-                  permLength_equiv_conj, permLength_equiv_conj]
-                exact hgeo
-              · rw [← he₁_last, Equiv.permCongr_apply, e₁.symm_apply_apply, hfix]
-            · intro τ₁ _ τ₂ _ h; exact e₁.permCongr.injective h
-            · intro τ₁ hτ₁
-              obtain ⟨hgeo, hfix⟩ := Finset.mem_filter.mp hτ₁
-              refine ⟨e₁.symm.permCongr τ₁, ?_, by ext x; simp [Equiv.permCongr_apply]⟩
-              rw [Finset.mem_filter, mem_geodesicSet]
-              rw [mem_geodesicSet] at hgeo
-              refine ⟨?_, ?_⟩
-              · have hm : α₁ * (e₁.symm.permCongr τ₁)⁻¹ = e₁.symm.permCongr (finRotate (k.val + 1) * τ₁⁻¹) := by
-                  rw [permCongr_mul, permCongr_inv, ← he₁_conj]
-                  congr 1; ext x; simp [Equiv.permCongr_apply]
-                rw [hm, permLength_equiv_conj, permLength_equiv_conj, ← permLength_equiv_conj e₁ α₁, he₁_conj]
-                exact hgeo
-              · rw [Equiv.permCongr_apply, Equiv.symm_symm, he₁_last, hfix, ← he₁_last, e₁.symm_apply_apply]
-          rw [hbij, card_geodesic_finRotate_fix_last, ih k.val (by omega)]
-        -- Identify α₂ with finRotate (n - k.val)
-        let e₂ : {x : Fin (n + 1) // ¬ p x} ≃ Fin (n - k.val) :=
-          { toFun := fun ⟨x, hx⟩ =>
-              ⟨x.val - k.val, by
-                have h1 : ¬ x.val < k.val := fun h => hx (Or.inl h)
-                have h2 : x ≠ last := fun h => hx (Or.inr h)
-                have h3 : x.val < n := Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp x.isLt) (fun h => h2 (Fin.ext h))
-                omega⟩
-            invFun := fun i =>
-              ⟨⟨i.val + k.val, by omega⟩, by
-                intro h
-                rcases h with hlt | heq
-                · dsimp only at hlt; omega
-                · have hval : i.val + k.val = n := by simpa [last] using congrArg Fin.val heq
-                  have hi := i.isLt
-                  omega⟩
-            left_inv := fun ⟨x, hx⟩ => by
-              have h1 : ¬ x.val < k.val := fun h => hx (Or.inl h)
-              ext; dsimp; omega
-            right_inv := fun i => by ext; dsimp; omega }
-        have he₂_conj : e₂.permCongr α₂ = finRotate (n - k.val) := by
-          ext i
-          rw [Equiv.permCongr_apply, finRotate_apply_val]
-          have hinv : (e₂.symm i).1 = ⟨i.val + k.val, by omega⟩ := rfl
-          have hne_last : (e₂.symm i).1 ≠ last := fun h => (e₂.symm i).2 (Or.inr h)
-          have hαi := hα_apply (e₂.symm i).1
-          rw [dite_eq_right hne_last] at hαi
-          have hne_k : (e₂.symm i).1.val + 1 ≠ k.val := by rw [hinv]; dsimp; omega
-          rw [dite_eq_right hne_k] at hαi
-          by_cases hin : (i.val + k.val) + 1 = n
-          · have hαi' : (α₂ (e₂.symm i)).1 = k := by
-              change α (e₂.symm i).1 = k
-              rw [hαi, dite_eq_left (by rw [hinv]; exact hin)]
-            have hlhs : (e₂ (α₂ (e₂.symm i))).val = 0 := by
-              change (α₂ (e₂.symm i)).1.val - k.val = 0
-              rw [hαi']; omega
-            have hi_eq : i.val + 1 = n - k.val := by omega
-            rw [hlhs, ite_eq_left hi_eq]
-          · have hαi' : (α₂ (e₂.symm i)).1 = ⟨(i.val + k.val) + 1, by omega⟩ := by
-              change α (e₂.symm i).1 = _
-              rw [hαi, dite_eq_right (by rw [hinv]; exact hin)]
-              exact Fin.ext (by dsimp only; rw [hinv])
-            have hlhs : (e₂ (α₂ (e₂.symm i))).val = i.val + 1 := by
-              change (α₂ (e₂.symm i)).1.val - k.val = i.val + 1
-              rw [hαi']; dsimp only; omega
-            have hi_ne : i.val + 1 ≠ n - k.val := by omega
-            rw [hlhs, ite_eq_right hi_ne]
-        have hcard2 : (geodesicSet α₂).card = catalan (n - k.val) := by
-          rw [← card_geodesic_equiv_conj e₂ α₂, he₂_conj, ih (n - k.val) (by omega)]
+        have hfactor := card_geodesic_filter_subtypePerm_mul (p := p) (α := α) hp last1
+        obtain ⟨hcard1, hcard2⟩ := geodesic_splitRotate_component_counts k hkn ih
         rw [hstep_bij, hfactor, hcard1, hcard2]
 
 /-- Any single-cycle permutation on a finite type `α` has `(geodesicSet γ).card = catalan |α|`. -/
 theorem card_geodesic_of_single_cycle {α : Type*} [Fintype α] [DecidableEq α]
     {γ : Equiv.Perm α} (hγ : ∀ x y : α, γ.SameCycle x y) :
     (geodesicSet γ).card = catalan (Fintype.card α) := by
+  classical
   by_cases hempty : IsEmpty α
   · have hcard : Fintype.card α = 0 := Fintype.card_eq_zero
     rw [hcard, catalan_zero]
@@ -2377,10 +2582,12 @@ theorem card_geodesic_of_single_cycle {α : Type*} [Fintype α] [DecidableEq α]
       · subst hi
         rw [finRotate_last]
         simpa [Fin.last] using hm_eq.symm
-      · have hlt : i.val < m' := Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp i.isLt) (fun h => hi (Fin.ext h))
+      · have hlt : i.val < m' := Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp i.isLt) (fun h => hi
+        (Fin.ext h))
         rw [finRotate_apply_of_lt i hlt]
     rw [hcard, ← hconj, card_geodesic_equiv_conj, card_geodesic_finRotate]
 
+open scoped Classical in
 /-- Lemma 2.5 (Exact Catalan geodesic count):
 `|G(γ)| = ∏_{C ∈ C(γ)} C_{|C|}`. -/
 theorem card_geodesic_eq_prod_catalan.{u} {α : Type u} [Fintype α] [DecidableEq α]
@@ -2388,6 +2595,7 @@ theorem card_geodesic_eq_prod_catalan.{u} {α : Type u} [Fintype α] [DecidableE
     (geodesicSet γ).card =
       ∏ c : Quotient (Equiv.Perm.SameCycle.setoid γ),
         catalan (Fintype.card {x : α // Quotient.mk (Equiv.Perm.SameCycle.setoid γ) x = c}) := by
+  classical
   suffices h : ∀ k, ∀ {β : Type u} [Fintype β] [DecidableEq β] (γ : Equiv.Perm β),
       Fintype.card β = k →
       (geodesicSet γ).card =
@@ -2396,7 +2604,7 @@ theorem card_geodesic_eq_prod_catalan.{u} {α : Type u} [Fintype α] [DecidableE
     h (Fintype.card α) γ rfl
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro β _ _ γ hk
     by_cases hsingle : ∀ x y : β, γ.SameCycle x y
     · rw [card_geodesic_of_single_cycle hsingle]
@@ -2463,10 +2671,13 @@ theorem card_geodesic_eq_prod_catalan.{u} {α : Type u} [Fintype α] [DecidableE
       let fSum : Quotient (Equiv.Perm.SameCycle.setoid γ₁) ⊕
                  Quotient (Equiv.Perm.SameCycle.setoid γ₂) → ℕ :=
         Sum.elim
-          (fun c => catalan (Fintype.card {x : {y : β // p y} // Quotient.mk (Equiv.Perm.SameCycle.setoid γ₁) x = c}))
-          (fun c => catalan (Fintype.card {x : {y : β // ¬ p y} // Quotient.mk (Equiv.Perm.SameCycle.setoid γ₂) x = c}))
+          (fun c => catalan (Fintype.card
+            {x : {y : β // p y} // Quotient.mk (Equiv.Perm.SameCycle.setoid γ₁) x = c}))
+          (fun c => catalan (Fintype.card
+            {x : {y : β // ¬ p y} // Quotient.mk (Equiv.Perm.SameCycle.setoid γ₂) x = c}))
       have hprod_eq := Fintype.prod_equiv eQ fSum
-        (fun c => catalan (Fintype.card {x : β // Quotient.mk (Equiv.Perm.SameCycle.setoid γ) x = c}))
+        (fun c => catalan (Fintype.card
+          {x : β // Quotient.mk (Equiv.Perm.SameCycle.setoid γ) x = c}))
         (fun s => by
           rcases s with q | q
           · induction q using Quotient.inductionOn with
@@ -2475,7 +2686,8 @@ theorem card_geodesic_eq_prod_catalan.{u} {α : Type u} [Fintype α] [DecidableE
               congr 1
               refine Fintype.card_congr ?_
               exact
-                { toFun := fun ⟨x, hx⟩ => ⟨x.1, Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp (Quotient.exact hx))⟩
+                { toFun := fun ⟨x, hx⟩ =>
+                    ⟨x.1, Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp (Quotient.exact hx))⟩
                   invFun := fun ⟨x, hx⟩ =>
                     ⟨⟨x, a.2.trans (Quotient.exact hx).symm⟩,
                      Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mpr (Quotient.exact hx))⟩
@@ -2487,7 +2699,8 @@ theorem card_geodesic_eq_prod_catalan.{u} {α : Type u} [Fintype α] [DecidableE
               congr 1
               refine Fintype.card_congr ?_
               exact
-                { toFun := fun ⟨x, hx⟩ => ⟨x.1, Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp (Quotient.exact hx))⟩
+                { toFun := fun ⟨x, hx⟩ =>
+                    ⟨x.1, Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp (Quotient.exact hx))⟩
                   invFun := fun ⟨x, hx⟩ =>
                     ⟨⟨x, fun hpx => a.2 (hpx.trans (Quotient.exact hx))⟩,
                      Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mpr (Quotient.exact hx))⟩
@@ -2497,6 +2710,7 @@ theorem card_geodesic_eq_prod_catalan.{u} {α : Type u} [Fintype α] [DecidableE
       rfl
 
 theorem catalan_le_four_pow_sub_one {m : ℕ} (hm : 1 ≤ m) : catalan m ≤ 4 ^ (m - 1) := by
+  classical
   induction m with
   | zero => omega
   | succ m ih =>
@@ -2534,6 +2748,7 @@ theorem catalan_le_four_pow_sub_one {m : ℕ} (hm : 1 ≤ m) : catalan m ≤ 4 ^
 /-- Lemma 2.5 (Exponential bound): `|G(γ)| ≤ 4 ^ |γ|`. -/
 theorem card_geodesic_le_four_pow {α : Type*} [Fintype α] [DecidableEq α]
     (γ : Equiv.Perm α) : (geodesicSet γ).card ≤ 4 ^ permLength γ := by
+  classical
   rw [card_geodesic_eq_prod_catalan]
   let sz : Quotient (Equiv.Perm.SameCycle.setoid γ) → ℕ :=
     fun c => Fintype.card {x : α // Quotient.mk (Equiv.Perm.SameCycle.setoid γ) x = c}
@@ -2574,6 +2789,7 @@ section StirlingAndAssembly
 theorem sum_pow_permLength (l : ℕ) (x : ℝ) :
     ∑ σ : Equiv.Perm (Fin l), x ^ permLength σ =
       ∏ j ∈ Finset.range l, (1 + (j : ℝ) * x) := by
+  classical
   induction l with
   | zero =>
     have : Unique (Equiv.Perm (Fin 0)) :=
@@ -2595,12 +2811,14 @@ theorem sum_pow_permLength (l : ℕ) (x : ℝ) :
           apply Prod.ext
           · exact hj
           · dsimp only
-            set τ := Equiv.swap ((Equiv.swap j (Fin.last l) * extendLast σ') (Fin.last l)) (Fin.last l) *
+            set τ := Equiv.swap ((Equiv.swap j (Fin.last l) * extendLast σ') (Fin.last l))
+              (Fin.last l) *
                 (Equiv.swap j (Fin.last l) * extendLast σ')
             have hτ : τ = extendLast σ' := by
               simp only [τ, hj, ← mul_assoc, Equiv.swap_mul_self, one_mul]
             ext i
-            have h1 : (restrictLast τ (by simp [τ, Equiv.Perm.mul_apply]) i).castSucc = (σ' i).castSucc := by
+            have h1 : (restrictLast τ (by simp [τ, Equiv.Perm.mul_apply]) i).castSucc = (σ'
+              i).castSucc := by
               rw [← extendLast_castSucc, extendLast_restrictLast, hτ, extendLast_castSucc]
             exact congrArg Fin.val (Fin.castSucc_injective l h1)
         right_inv := fun σ => by
@@ -2620,7 +2838,8 @@ theorem sum_pow_permLength (l : ℕ) (x : ℝ) :
         simp [permLength_extendLast]
       · have hnot : ¬ (extendLast σ').SameCycle j (Fin.last l) := fun hsc =>
           hj (hsc.eq_of_right (extendLast_last σ'))
-        rw [ite_eq_right hj, permLength_swap_mul_of_not_sameCycle hnot, permLength_extendLast, pow_succ']
+        rw [ite_eq_right hj, permLength_swap_mul_of_not_sameCycle hnot, permLength_extendLast,
+          pow_succ']
     simp_rw [hterm, ← Finset.mul_sum, ← Finset.sum_mul, ih]
     rw [Finset.prod_range_succ, mul_comm (∏ _ ∈ _, _)]
     congr 1
@@ -2634,6 +2853,7 @@ for `0 < A`, `∑ σ ∈ S_l, A⁻¹ ^ |σ| ≤ exp (l * (l - 1) / (2 * A))`. -/
 theorem sum_inv_pow_permLength {l : ℕ} {A : ℝ} (hA : 0 < A) :
     ∑ σ : Equiv.Perm (Fin l), A⁻¹ ^ permLength σ ≤
       Real.exp (((l : ℝ) * ((l : ℝ) - 1)) / (2 * A)) := by
+  classical
   rw [sum_pow_permLength]
   have h1 : ∀ m : ℕ, ∏ j ∈ Finset.range m, (1 + (j : ℝ) * A⁻¹) ≤
       ∏ j ∈ Finset.range m, Real.exp ((j : ℝ) * A⁻¹) := by
@@ -2671,6 +2891,7 @@ theorem sum_compatCount_le (μ : YoungDiagram) {l : ℕ} (hl : 1 ≤ l)
       (compatCount μ p.1 p.2 : ℝ) ≤
       (4 : ℝ) ^ (l - 1) * Real.exp (((l : ℝ) * ((l : ℝ) - 1)) / (2 * A)) *
         A ^ permLength π * (μ.card : ℝ) ^ (l - permLength π) := by
+  classical
   have hA : 0 < A := lt_of_lt_of_le (by exact_mod_cast hl) hlA
   have : Nonempty (Fin l) := ⟨⟨0, hl⟩⟩
   let S := Finset.univ.filter (fun p : Equiv.Perm (Fin l) × Equiv.Perm (Fin l) => p.1 * p.2 = π)
@@ -2701,7 +2922,8 @@ theorem sum_compatCount_le (μ : YoungDiagram) {l : ℕ} (hl : 1 ≤ l)
     exact ⟨h3, h5⟩
   have hstep2 : ∑ p ∈ S, A⁻¹ ^ excessO p.1 p.2 ≤
       (4 : ℝ) ^ (l - 1) * ∑ σ₁' : Equiv.Perm (Fin l), A⁻¹ ^ permLength σ₁' := by
-    rw [← Finset.sum_fiberwise_of_maps_to (g := φ) (t := Finset.univ) (fun _ _ => Finset.mem_univ _)]
+    rw [← Finset.sum_fiberwise_of_maps_to (g := φ) (t := Finset.univ) (fun _ _ => Finset.mem_univ
+      _)]
     rw [Finset.mul_sum]
     refine Finset.sum_le_sum fun σ₁' _ => ?_
     have hconst : ∑ p ∈ S.filter (fun p => φ p = σ₁'), A⁻¹ ^ excessO p.1 p.2 =

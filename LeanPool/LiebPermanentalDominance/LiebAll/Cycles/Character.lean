@@ -39,8 +39,8 @@ theorem energy_charNorm (p : Nat.Partition n) (hl : l ≤ n) :
 throughout the band. -/
 theorem supportMass_le_endpoints (p : Nat.Partition n)
     (hlo : lo ≤ n) (hhi : n ≤ hi) (hl : l ≤ n) (hl' : 0 < l)
-    {a : ℝ} (h : (n.factorial : ℝ) / (sytCount (YoungDiagram.ofPartition p) : ℝ)^2 ≤
-      exp (a*n)) :
+    {a : ℝ} (h : (n.factorial : ℝ) / (sytCount (YoungDiagram.ofPartition p) : ℝ) ^ 2 ≤
+      exp (a * n)) :
     Tableau.supportMass p hl ≤ max (hookCost a l (max lo l)) (hookCost a l hi) := by
   apply le_trans _ (hookCost_le_endpoints a (le_max_right _ _) (max_le hlo hl) hhi)
   apply (Tableau.supportMass_le p le_rfl hl hl').trans
@@ -55,11 +55,11 @@ theorem supportMass_le_endpoints (p : Nat.Partition n)
 /-- The rounded contribution at one support and cycle count.
 `R` is the matching factor and `V` includes any positive rescaling applied
 to that cycle count. -/
-theorem charCoeff_le_roundedTerm (p : Nat.Partition n) (hl : l ≤ n) (hk : 2*k ≤ l)
+theorem charCoeff_le_roundedTerm (p : Nat.Partition n) (hl : l ≤ n) (hk : 2 * k ≤ l)
     {M R V C : ℝ} (hM : 0 < M) (hR : 0 ≤ R) (hV : 0 ≤ V)
     (hC : Tableau.supportMass p hl ≤ C)
-    {c u v : ℕ} (hc : (8/M^2)^k * (V*R) ≤ c) (hv : 0 < v)
-    (hcost : C * (M^2/8)^l / l.factorial ≤ u / (v : ℝ)) :
+    {c u v : ℕ} (hc : (8 / M^2) ^ k * (V * R) ≤ c) (hv : 0 < v)
+    (hcost : C * (M ^ 2/8) ^ l / l.factorial ≤ u / (v : ℝ)) :
     V * charCoeff p hl k M R ≤ roundedTerm l k c u v := by
   rw [charCoeff, ← mul_assoc, ← mul_assoc, ← mul_assoc]
   exact mass_le_roundedTerm l k (charNorm p hl) hk hM (mul_nonneg hV hR)

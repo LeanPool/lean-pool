@@ -12,8 +12,6 @@ import Mathlib.Tactic.IntervalCases
 
 public section
 namespace LiebAll.PricesData
-set_option Elab.async false
-
 private theorem early11 : early regions 11 = true := by decide +kernel
 private theorem early12 : early regions 12 = true := by decide +kernel
 private theorem early13 : early regions 13 = true := by decide +kernel

@@ -71,11 +71,13 @@ theorem weight_add (T : Finset (Finset α)) (w : α → ℝ) (x : α) (a : ℝ) 
 
 variable {s : Finset α} {T : Finset (Finset α)} {b : ℕ}
 
+omit [DecidableEq α] in
 private theorem optimal (hs : s.Nonempty)
-    (hT : ∀ t ∈ T, t ⊆ s ∧ t.card = b+1) :
+    (hT : ∀ t ∈ T, t ⊆ s ∧ t.card = b + 1) :
     ∃ w : α → ℝ, (∀ i ∈ s, 0 ≤ w i) ∧ ∑ i ∈ s, w i = 1 ∧
       ∀ v : α → ℝ, (∀ i ∈ s, 0 ≤ v i) →
         weight T v ≤ (∑ i ∈ s, v i)^(b+1) * weight T w := by
+  classical
   let D := Set.Icc (0 : α → ℝ) 1 ∩ {v | ∑ i ∈ s, v i = 1}
   have hc : IsCompact D := isCompact_Icc.inter_right
     (isClosed_eq (continuous_finsetSum _ fun i _ => continuous_apply i) continuous_const)
@@ -116,7 +118,8 @@ private theorem optimal (hs : s.Nonempty)
       · exact (div_le_one hp).mpr (single_le_sum hv ‹_›)
       · exact zero_le_one
     · change ∑ i ∈ s, u i = 1
-      rw [sum_congr rfl (g := fun i => v i / S) fun i hi => ite_eq_left hi, ← sum_div, div_self hp.ne']
+      rw [sum_congr rfl (g := fun i => v i / S) fun i hi => ite_eq_left hi,
+        ← sum_div, div_self hp.ne']
   apply le_trans _ (mul_le_mul_of_nonneg_left (hmax hu) (pow_nonneg hp.le (b+1)))
   change weight T v ≤ S ^ (b+1) * weight T u
   unfold weight
@@ -155,9 +158,10 @@ private theorem derivative_at_active {w : α → ℝ}
 
 variable {R : α → α → Prop} [DecidableRel R] {m : ℕ}
 
+omit [DecidableEq α] in
 /-- A vertex of positive mass with a light neighborhood. -/
 private theorem light_vertex (hirr : ∀ i, ¬ R i i) (hsym : ∀ i j, R i j → R j i)
-    (hcl : ∀ a ⊆ s, (a : Set α).Pairwise R → a.card ≤ m+1)
+    (hcl : ∀ a ⊆ s, (a : Set α).Pairwise R → a.card ≤ m + 1)
     {w : α → ℝ} (hw : ∀ i ∈ s, 0 ≤ w i) (hs : ∑ i ∈ s, w i = 1) :
     ∃ x ∈ s, 0 < w x ∧ (∑ i ∈ s.filter (R x), w i) ≤ m / (m+1 : ℝ) := by
   classical
@@ -211,9 +215,11 @@ private theorem light_vertex (hirr : ∀ i, ¬ R i i) (hsym : ∀ i j, R i j →
   have hc : (a.card:ℝ) ≤ m+1 := by exact_mod_cast hcl a has hap
   exact (ht.trans_lt hlt).not_ge ((div_le_one hpos).mpr hc)
 
+omit [DecidableEq α] in
 private theorem link_card (hsym : ∀ i j, R i j → R j i) (hirr : ∀ i, ¬ R i i)
-    (hcl : ∀ a ⊆ s, (a : Set α).Pairwise R → a.card ≤ m+1) {x : α} (hx : x ∈ s) :
+    (hcl : ∀ a ⊆ s, (a : Set α).Pairwise R → a.card ≤ m + 1) {x : α} (hx : x ∈ s) :
     ∀ a ⊆ s.filter (R x), (a : Set α).Pairwise R → a.card ≤ m := by
+  classical
   intro a ha hp
   have hxa : x ∉ a := fun h => hirr x (mem_filter.mp (ha h)).2
   have hu := hcl (insert x a) (insert_subset hx (ha.trans (filter_subset _ _))) (by
@@ -227,12 +233,14 @@ private theorem link_card (hsym : ∀ i j, R i j → R j i) (hirr : ∀ i, ¬ R 
       · exact hp hia hja hne)
   rwa [card_insert_of_notMem hxa, Nat.add_le_add_iff_right] at hu
 
+omit [DecidableEq α] [DecidableRel R] in
 /-- The weighted clique inequality, with a falling factorial counting ordered samples. -/
 theorem clique_bound (hirr : ∀ i, ¬ R i i) (hsym : ∀ i j, R i j → R j i)
     (hcl : ∀ a ⊆ s, (a : Set α).Pairwise R → a.card ≤ m)
     (hb : b ≤ m) (hT : ∀ t ∈ T, t ⊆ s ∧ t.card = b ∧ (t : Set α).Pairwise R)
     (w : α → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i) :
     b.factorial * weight T w ≤ (m.descFactorial b : ℝ) * ((∑ i ∈ s, w i) / m)^b := by
+  classical
   induction b generalizing m s T w with
   | zero =>
     have ht : T ⊆ {∅} := fun t h => mem_singleton.mpr (card_eq_zero.mp (hT t h).2.1)
@@ -356,7 +364,7 @@ theorem matching_size {a : Finset (Fin n × Fin n)} (ha : a ⊆ edges n)
 
 /-- Disjoint directed edges in the signed cycle expansion. No symmetry of the
 weights is needed. For dᵢdⱼ|Aᵢⱼ|², the sum in the bound is the squared Frobenius norm. -/
-theorem matching_bound (hb : b ≤ n/2) (w : Fin n × Fin n → ℝ) (hw : ∀ e, 0 ≤ w e) :
+theorem matching_bound (hb : b ≤ n / 2) (w : Fin n × Fin n → ℝ) (hw : ∀ e, 0 ≤ w e) :
     ∑ f ∈ univ.filter (fun f : Fin b ↪ (Fin n × Fin n) => univ.map f ∈ matchings n b),
       ∏ j, w (f j) ≤
     ((n/2).descFactorial b : ℝ) / ((n/2 : ℕ) : ℝ)^b * (∑ e ∈ edges n, w e)^b := by

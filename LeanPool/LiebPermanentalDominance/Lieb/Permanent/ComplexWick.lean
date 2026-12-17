@@ -10,10 +10,11 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import Mathlib.Analysis.Matrix.Spectrum
 
 import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -313,10 +314,11 @@ theorem prod_mul_conj_eq_prod_pow {ι κ : Type*} [Fintype ι] [Fintype κ] [Dec
   rw [prod_mul_distrib, prod_comp_eq_prod_pow_card f z,
     prod_comp_eq_prod_pow_card g (fun r => (starRingEnd ℂ) (z r)), ← prod_mul_distrib]
 
-theorem integrable_prod_mul_conj {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
+theorem integrable_prod_mul_conj {ι κ : Type*} [Fintype ι] [Fintype κ]
     (f g : ι → κ) :
     Integrable (fun z : κ → ℂ => ∏ i, z (f i) * (starRingEnd ℂ) (z (g i)))
       (stdComplexGaussian κ) := by
+  classical
   simp_rw [prod_mul_conj_eq_prod_pow]
   exact Integrable.fintype_prod (f := fun r (w : ℂ) => w ^ Fintype.card {i // f i = r} *
     (starRingEnd ℂ) w ^ Fintype.card {i // g i = r})
@@ -344,20 +346,22 @@ theorem wick_integrand_expand {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fin
   simp only [Complex.star_def]; ring
 
 /-- Polynomial Wick integrands are integrable against the standard complex Gaussian. -/
-theorem integrable_wick {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+theorem integrable_wick {ι κ : Type*} [Fintype ι] [Fintype κ]
     (x y : ι → κ → ℂ) :
     Integrable (fun z => ∏ i, (∑ r, x i r * z r) * star (∑ r, y i r * z r))
       (stdComplexGaussian κ) := by
+  classical
   simp_rw [wick_integrand_expand]
   exact integrable_finsetSum _ fun f _ => integrable_finsetSum _ fun g _ =>
     (integrable_prod_mul_conj f g).const_mul _
 
 /-- **Wick's formula** (mixed form): for `x y : ι → κ → ℂ`, the standard complex Gaussian moment
 of `∏ i, ⟨x i, z⟩ * conj ⟨y i, z⟩` is the permanent of the cross Gram matrix. -/
-theorem integral_wick {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+theorem integral_wick {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
     (x y : ι → κ → ℂ) :
     ∫ z, ∏ i, (∑ r, x i r * z r) * star (∑ r, y i r * z r) ∂(stdComplexGaussian κ) =
       (Matrix.of fun i j => ∑ r, x i r * star (y j r)).permanent := by
+  classical
   set c : (ι → κ) → (ι → κ) → ℂ := fun f g => ∏ i, x i (f i) * star (y i (g i)) with hc
   have hexp : ∀ z : κ → ℂ, ∏ i, (∑ r, x i r * z r) * star (∑ r, y i r * z r) =
       ∑ f : ι → κ, ∑ g : ι → κ, c f g * ∏ i, z (f i) * (starRingEnd ℂ) (z (g i)) :=
@@ -388,7 +392,7 @@ theorem integral_wick {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
 /-- **Wick's formula for Gram matrices** (complex form): if `A i j = ∑ r, u i r * star (u j r)`
 and `η i z = ∑ r, u i r * z r`, then `∫ ∏ i, ‖η i z‖ ^ 2 = per A`. -/
 theorem integral_prod_norm_sq_eq_permanent {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
-    [DecidableEq κ] {A : Matrix ι ι ℂ} (u : ι → κ → ℂ)
+    {A : Matrix ι ι ℂ} (u : ι → κ → ℂ)
     (hA : ∀ i j, A i j = ∑ r, u i r * star (u j r)) :
     ((∫ z, ∏ i, ‖∑ r, u i r * z r‖ ^ 2 ∂(stdComplexGaussian κ) : ℝ) : ℂ) = A.permanent := by
   have hA' : A = Matrix.of fun i j => ∑ r, u i r * star (u j r) := by ext i j; exact hA i j
@@ -399,7 +403,7 @@ theorem integral_prod_norm_sq_eq_permanent {ι κ : Type*} [Fintype ι] [Decidab
 
 /-- **Wick's formula for Gram matrices** (real form). -/
 theorem integral_prod_norm_sq_eq_permanent_re {ι κ : Type*} [Fintype ι] [DecidableEq ι]
-    [Fintype κ] [DecidableEq κ] {A : Matrix ι ι ℂ} (u : ι → κ → ℂ)
+    [Fintype κ] {A : Matrix ι ι ℂ} (u : ι → κ → ℂ)
     (hA : ∀ i j, A i j = ∑ r, u i r * star (u j r)) :
     ∫ z, ∏ i, ‖∑ r, u i r * z r‖ ^ 2 ∂(stdComplexGaussian κ) = A.permanent.re := by
   rw [← integral_prod_norm_sq_eq_permanent u hA, Complex.ofReal_re]
@@ -570,7 +574,8 @@ theorem hasDerivAt_permanent_pathMat (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ
   set E : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := A - 1 with hE
   have hpq : ∀ (s : ℝ) p q, pathMat A s p q = (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) p q +
       (s : ℂ) * E p q := fun s p q => by
-    simp only [pathMat_apply, hE, Matrix.sub_apply, one_apply]; split_ifs <;> push_cast <;> ring
+    simp only [pathMat_apply, hE, Matrix.sub_apply, Matrix.one_apply]
+    split_ifs <;> push_cast <;> ring
   have hd : ∀ p q, HasDerivAt (fun s : ℝ => pathMat A s p q) (E p q) t := fun p q => by
     simp_rw [hpq]
     simpa using ((hasDerivAt_id t).ofReal_comp.mul_const (E p q)).const_add
@@ -603,10 +608,10 @@ theorem ofReal_mul_deriv_permanent_pathMat (A : Matrix (Fin (n + 1)) (Fin (n + 1
   have hdel : (delMat j (pathMat A t)).permanent = ∑ p,
       (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) p j *
         ((pathMat A t).submatrix p.succAbove j.succAbove).permanent := by
-    simp [one_apply, delMat]
+    simp [Matrix.one_apply, delMat]
   rw [hdel, ← sum_sub_distrib]
   refine sum_congr rfl fun p _ => ?_
-  rw [pathMat_apply, one_apply]
+  rw [pathMat_apply, Matrix.one_apply]
   split_ifs <;> push_cast <;> ring
 
 /-- **Path derivative.** -/
@@ -1054,7 +1059,7 @@ end GradientFloor
 /-- Gaussian representation of `per(c I + Gram(b))`: integrating out the `√c e_p` directions of
 the augmented Gaussian gives `per(c I + B) = E ∏ l, (|η_l|² + c)` with `η_l = ⟨b l, z⟩`. -/
 theorem integrable_and_integral_prod_normSq_add {ι κ : Type*} [Fintype ι] [DecidableEq ι]
-    [Fintype κ] [DecidableEq κ] (b : ι → κ → ℂ) {c : ℝ} (hc : 0 ≤ c) {D : Matrix ι ι ℂ}
+    [Fintype κ] (b : ι → κ → ℂ) {c : ℝ} (hc : 0 ≤ c) {D : Matrix ι ι ℂ}
     (hD : ∀ p q, D p q = (∑ r, b p r * star (b q r)) + if p = q then (c : ℂ) else 0) :
     Integrable (fun z => ((∏ l, (‖∑ r, b l r * z r‖ ^ 2 + c) : ℝ) : ℂ)) (stdComplexGaussian κ) ∧
       D.permanent = ∫ z, ((∏ l, (‖∑ r, b l r * z r‖ ^ 2 + c) : ℝ) : ℂ) ∂stdComplexGaussian κ := by
@@ -1086,7 +1091,7 @@ theorem integrable_and_integral_prod_normSq_add {ι κ : Type*} [Fintype ι] [De
   simp_rw [hpt]
   exact he
 
-/-- **Gaussian gradient floor.** For `D = c I + B` with `c > 0` and `B ⪰ 0`,
+/-- **Gaussian gradient floor.** For `D = c I + B` with `c > 0` and `B ≽ 0`,
 `u^* H_per(D) u / per(D) ≥ c ∑ j, |u j|² (per(D_{∖j}) / per(D))²`. -/
 theorem gaussianGradientFloor {m : ℕ} {c : ℝ} (hc : 0 < c)
     {B D : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ} (hB : B.PosSemidef)
@@ -1150,7 +1155,7 @@ theorem gaussianGradientFloor {m : ℕ} {c : ℝ} (hc : 0 < c)
     hper.1.re.congr (ae_of_all _ fun z => Complex.ofReal_re _)
   have hR_int : ∀ j, Integrable (R j) γ := fun j =>
     (hminor j j).1.re.congr (ae_of_all _ fun z => by
-      show (F j j z).re = R j z
+      change (F j j z).re = R j z
       rw [hFjj, Complex.ofReal_re])
   have hT_meas : ∀ j, AEStronglyMeasurable (T j) γ := fun j => by
     refine Measurable.aestronglyMeasurable ?_
@@ -1211,14 +1216,14 @@ theorem gaussianGradientFloor {m : ℕ} {c : ℝ} (hc : 0 < c)
       (fun z => prod_nonneg fun l _ => by positivity) hWr_int
       ((hR_int j).congr (ae_of_all _ fun z => div_eq_mul_one_div _ _))
       ((hT_int j).congr (ae_of_all _ fun z => by
-        show Wr z / (‖η z j‖ ^ 2 + c) ^ 2 = Wr z * (1 / (‖η z j‖ ^ 2 + c)) ^ 2
+        change Wr z / (‖η z j‖ ^ 2 + c) ^ 2 = Wr z * (1 / (‖η z j‖ ^ 2 + c)) ^ 2
         rw [_root_.one_div_pow, ← div_eq_mul_one_div]))
       hpos
     have e1 : ∫ z, Wr z * (1 / (‖η z j‖ ^ 2 + c)) ∂γ = ∫ z, R j z ∂γ :=
       integral_congr_ae (ae_of_all _ fun z => (div_eq_mul_one_div _ _).symm)
     have e2 : ∫ z, Wr z * (1 / (‖η z j‖ ^ 2 + c)) ^ 2 ∂γ = ∫ z, T j z ∂γ :=
       integral_congr_ae (ae_of_all _ fun z => by
-        show Wr z * (1 / (‖η z j‖ ^ 2 + c)) ^ 2 = Wr z / (‖η z j‖ ^ 2 + c) ^ 2
+        change Wr z * (1 / (‖η z j‖ ^ 2 + c)) ^ 2 = Wr z / (‖η z j‖ ^ 2 + c) ^ 2
         rw [_root_.one_div_pow, ← div_eq_mul_one_div])
     rwa [e1, e2] at h
   rw [le_div_iff₀ (hpD ▸ hpos), hpD]
@@ -2166,7 +2171,7 @@ theorem permanent_submatrix_le_of_corr {n m : ℕ} {A : Matrix (Fin n) (Fin n) �
   rw [hS, hSc] at hblock
   nlinarith
 
-/-- **Prefix diagonal bound.** If `A ⪰ Q = U Uᴴ ⪰ 0` with `A` a PSD
+/-- **Prefix diagonal bound.** If `A ≽ Q = U Uᴴ ≽ 0` with `A` a PSD
 correlation matrix, `rank Q ≤ k`, and `q ≤ Q_ii` for all `i` in a set `S` of size `m ≥ 1`, then
 `q ≤ (e^{1+γ} k / m) exp (P / m)` with `P = log per A`. -/
 theorem le_of_prefix_diag {n k m : ℕ} {A Q : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)

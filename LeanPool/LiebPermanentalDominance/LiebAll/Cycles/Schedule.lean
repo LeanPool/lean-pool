@@ -95,7 +95,7 @@ theorem endpointTest_sound {S : ℕ} {p : List ℕ} {m : ℕ} {l : Line} {t r sl
     endpointTest S p m l u (8*u) slack && endpointTest S p m l v (8*u) slack
 
 theorem blockTest_sound {S : ℕ} {p : List ℕ} {m : ℕ} {l : Line} {u v : ℕ}
-    (h : blockTest S p m l u v = true) {x : ℝ} (hx : (u:ℝ) ≤ x) (hx' : x ≤ v) :
+    (h : blockTest S p m l u v = true) {x : ℝ} (hx : (u : ℝ) ≤ x) (hx' : x ≤ v) :
     egf p x ≤ S * exp (envelope m x) := by
   obtain ⟨h',hr⟩ := Bool.and_eq_true_iff.mp h
   obtain ⟨h₁,hl⟩ := Bool.and_eq_true_iff.mp h'
@@ -114,7 +114,7 @@ theorem blockTest_sound {S : ℕ} {p : List ℕ} {m : ℕ} {l : Line} {u v : ℕ
     endpointTest S p m .high u 1 0
 
 theorem rayTest_sound {S : ℕ} {p : List ℕ} {m u : ℕ}
-    (h : rayTest S p m u = true) {x : ℝ} (hx : (u:ℝ) ≤ x) :
+    (h : rayTest S p m u = true) {x : ℝ} (hx : (u : ℝ) ≤ x) :
     egf p x ≤ S * exp (envelope m x) := by
   obtain ⟨h₁,h₂⟩ := Bool.and_eq_true_iff.mp h
   obtain ⟨hu,hn⟩ := of_decide_eq_true h₁
@@ -136,7 +136,7 @@ theorem rayTest_sound {S : ℕ} {p : List ℕ} {m u : ℕ}
   | (l,v) :: bs => blockTest S p m l u v && scheduleTest S p m v bs
 
 theorem scheduleTest_sound {S : ℕ} {p : List ℕ} {m u : ℕ} {bs : List (Line × ℕ)}
-    (h : scheduleTest S p m u bs = true) {x : ℝ} (hx : (u:ℝ) ≤ x) :
+    (h : scheduleTest S p m u bs = true) {x : ℝ} (hx : (u : ℝ) ≤ x) :
     egf p x ≤ S * exp (envelope m x) := by
   induction bs generalizing u with
   | nil => exact rayTest_sound h hx

@@ -139,9 +139,10 @@ section GramPermanent
 
 /-- Every complex positive semidefinite matrix admits a Gram factorization
 `A i j = ∑ r, u i r * star (u j r)`. -/
-theorem exists_gram_of_posSemidef {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem exists_gram_of_posSemidef {ι : Type*} [Fintype ι]
     {A : Matrix ι ι ℂ} (hA : A.PosSemidef) :
     ∃ u : ι → ι → ℂ, ∀ i j, A i j = ∑ r : ι, u i r * star (u j r) := by
+  classical
   let U : Matrix ι ι ℂ := (hA.isHermitian.eigenvectorUnitary : Matrix ι ι ℂ)
   refine ⟨fun i r => U i r * (Real.sqrt (hA.isHermitian.eigenvalues r) : ℂ), fun i j => ?_⟩
   have hspec := congr_fun (congr_fun hA.isHermitian.spectral_theorem i) j
@@ -239,7 +240,8 @@ theorem permanent_eq_sum_symm_sq {n m : ℕ} {A : Matrix (Fin n) (Fin n) ℂ}
     (hA : ∀ i j, A i j = ∑ r : Fin m, u i r * star (u j r)) :
     A.permanent =
       (n.factorial : ℂ)⁻¹ *
-        ∑ f : Fin n → Fin m, ((‖∑ σ : Equiv.Perm (Fin n), ∏ i : Fin n, u i (f (σ i))‖ ^ 2 : ℝ) : ℂ) := by
+        ∑ f : Fin n → Fin m,
+          ((‖∑ σ : Equiv.Perm (Fin n), ∏ i : Fin n, u i (f (σ i))‖ ^ 2 : ℝ) : ℂ) := by
   simpa only [Fintype.card_fin] using permanent_eq_sum_symm_sq_of_gram u hA
 
 /-- The permanent of a complex positive semidefinite matrix has zero imaginary part. -/
@@ -318,7 +320,8 @@ theorem permanent_add_posSemidef_ge {ι : Type*} [Fintype ι] [DecidableEq ι]
     _ = ∑ f ∈ Finset.univ.image emb, ‖∑ σ : Equiv.Perm ι, ∏ i : ι, w i (f (σ i))‖ ^ 2 := by
           rw [Finset.sum_image fun _ _ _ _ h => hemb h]
     _ ≤ ∑ f : ι → ι ⊕ ι, ‖∑ σ : Equiv.Perm ι, ∏ i : ι, w i (f (σ i))‖ ^ 2 :=
-          Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun _ _ _ => sq_nonneg _
+          Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+            fun _ _ _ => sq_nonneg _
 
 /-- Superadditivity of the permanent on positive semidefinite matrices of positive order. -/
 theorem permanent_add_ge_add_of_posSemidef {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
@@ -358,9 +361,11 @@ theorem permanent_add_ge_add_of_posSemidef {ι : Type*} [Fintype ι] [DecidableE
           ‖∑ σ : Equiv.Perm ι, ∏ i : ι, w i (f (σ i))‖ ^ 2 :=
           (Finset.sum_union hdisj).symm
     _ ≤ ∑ f : ι → ι ⊕ ι, ‖∑ σ : Equiv.Perm ι, ∏ i : ι, w i (f (σ i))‖ ^ 2 :=
-          Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun _ _ _ => sq_nonneg _
+          Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+            fun _ _ _ => sq_nonneg _
 
-/-- Loewner monotonicity of the permanent: if `0 ≼ A ≼ B`, then `A.permanent.re ≤ B.permanent.re`. -/
+/-- Loewner monotonicity of the permanent: if `0 ≼ A ≼ B`, then
+`A.permanent.re ≤ B.permanent.re`. -/
 theorem permanent_mono_of_le {ι : Type*} [Fintype ι] [DecidableEq ι]
     {A B : Matrix ι ι ℂ} (hA : A.PosSemidef) (hBA : (B - A).PosSemidef) :
     A.permanent.re ≤ B.permanent.re := by
@@ -391,6 +396,92 @@ private lemma sum_inr_sumToRight {α β : Type*} :
   | Sum.inl _, h => False.elim (h rfl)
   | Sum.inr _, _ => rfl
 
+private def preimageLeftEquiv {α β : Type*} (σ : Equiv.Perm (α ⊕ β)) :
+    {i : α // (σ.symm (Sum.inl i)).isLeft} ⊕
+      {j : β // (σ.symm (Sum.inr j)).isLeft} ≃ α :=
+  { toFun := fun x =>
+      match x with
+      | Sum.inl ⟨i, hi⟩ => sumToLeft (σ.symm (Sum.inl i)) hi
+      | Sum.inr ⟨j, hj⟩ => sumToLeft (σ.symm (Sum.inr j)) hj
+    invFun := fun a =>
+      match h : σ (Sum.inl a) with
+      | Sum.inl i => Sum.inl ⟨i, by simp [← h]⟩
+      | Sum.inr j => Sum.inr ⟨j, by simp [← h]⟩
+    left_inv := fun x => by
+      cases x with
+      | inl i =>
+        rcases i with ⟨i, hi⟩
+        have hσ : σ (Sum.inl (sumToLeft (σ.symm (Sum.inl i)) hi)) = Sum.inl i := by
+          rw [sum_inl_sumToLeft, Equiv.apply_symm_apply]
+        dsimp only
+        split
+        · rename_i i' hi'
+          have heq : i' = i := Sum.inl.inj (hi'.symm.trans hσ)
+          subst heq; rfl
+        · rename_i j' hj'
+          exact False.elim (Sum.inl_ne_inr (hσ.symm.trans hj'))
+      | inr j =>
+        rcases j with ⟨j, hj⟩
+        have hσ : σ (Sum.inl (sumToLeft (σ.symm (Sum.inr j)) hj)) = Sum.inr j := by
+          rw [sum_inl_sumToLeft, Equiv.apply_symm_apply]
+        dsimp only
+        split
+        · rename_i i' hi'
+          exact False.elim (Sum.inl_ne_inr (hi'.symm.trans hσ))
+        · rename_i j' hj'
+          have heq : j' = j := Sum.inr.inj (hj'.symm.trans hσ)
+          subst heq; rfl
+    right_inv := fun a => by
+      dsimp only
+      split <;> rename_i x hx heq <;> split at heq <;> cases heq
+      · rename_i hσ
+        exact Sum.inl.inj ((sum_inl_sumToLeft _ _).trans (by rw [← hσ, Equiv.symm_apply_apply]))
+      · rename_i hσ
+        exact Sum.inl.inj ((sum_inl_sumToLeft _ _).trans (by rw [← hσ, Equiv.symm_apply_apply])) }
+
+private def preimageRightEquiv {α β : Type*} (σ : Equiv.Perm (α ⊕ β)) :
+    {i : α // ¬ (σ.symm (Sum.inl i)).isLeft} ⊕
+      {j : β // ¬ (σ.symm (Sum.inr j)).isLeft} ≃ β :=
+  { toFun := fun x =>
+      match x with
+      | Sum.inl ⟨i, hi⟩ => sumToRight (σ.symm (Sum.inl i)) hi
+      | Sum.inr ⟨j, hj⟩ => sumToRight (σ.symm (Sum.inr j)) hj
+    invFun := fun b =>
+      match h : σ (Sum.inr b) with
+      | Sum.inl i => Sum.inl ⟨i, by simp [← h]⟩
+      | Sum.inr j => Sum.inr ⟨j, by simp [← h]⟩
+    left_inv := fun x => by
+      cases x with
+      | inl i =>
+        rcases i with ⟨i, hi⟩
+        have hσ : σ (Sum.inr (sumToRight (σ.symm (Sum.inl i)) hi)) = Sum.inl i := by
+          rw [sum_inr_sumToRight, Equiv.apply_symm_apply]
+        dsimp only
+        split
+        · rename_i i' hi'
+          have heq : i' = i := Sum.inl.inj (hi'.symm.trans hσ)
+          subst heq; rfl
+        · rename_i j' hj'
+          exact False.elim (Sum.inl_ne_inr (hσ.symm.trans hj'))
+      | inr j =>
+        rcases j with ⟨j, hj⟩
+        have hσ : σ (Sum.inr (sumToRight (σ.symm (Sum.inr j)) hj)) = Sum.inr j := by
+          rw [sum_inr_sumToRight, Equiv.apply_symm_apply]
+        dsimp only
+        split
+        · rename_i i' hi'
+          exact False.elim (Sum.inl_ne_inr (hi'.symm.trans hσ))
+        · rename_i j' hj'
+          have heq : j' = j := Sum.inr.inj (hj'.symm.trans hσ)
+          subst heq; rfl
+    right_inv := fun b => by
+      dsimp only
+      split <;> rename_i x hx heq <;> split at heq <;> cases heq
+      · rename_i hσ
+        exact Sum.inr.inj ((sum_inr_sumToRight _ _).trans (by rw [← hσ, Equiv.symm_apply_apply]))
+      · rename_i hσ
+        exact Sum.inr.inj ((sum_inr_sumToRight _ _).trans (by rw [← hσ, Equiv.symm_apply_apply])) }
+
 /-- Key positivity lemma of Lieb (1966): for any symmetric complex functions `U` on `α → κ` and `V`
 on `β → κ`, and any permutation `σ` of `α ⊕ β`, the inner product
 `∑ f, U (f ∘ inl) * V (f ∘ inr) * star (U (f ∘ σ ∘ inl) * V (f ∘ σ ∘ inr))` is a sum of squared
@@ -410,103 +501,23 @@ private lemma sum_symm_tensor_perm_nonneg {α β κ : Type*} [Fintype α] [Decid
   let A₂ := { i : α // ¬ Pα i }
   let B₁ := { j : β // Pβ j }
   let B₂ := { j : β // ¬ Pβ j }
-  -- Equivalence `α_from_left : A₁ ⊕ B₁ ≃ α` induced by `σ.symm` on elements mapping to `Sum.inl`.
-  let α_from_left : A₁ ⊕ B₁ ≃ α :=
-    { toFun := fun x =>
-        match x with
-        | Sum.inl ⟨i, hi⟩ => sumToLeft (σ.symm (Sum.inl i)) hi
-        | Sum.inr ⟨j, hj⟩ => sumToLeft (σ.symm (Sum.inr j)) hj
-      invFun := fun a =>
-        match h : σ (Sum.inl a) with
-        | Sum.inl i => Sum.inl ⟨i, by simp [Pα, ← h]⟩
-        | Sum.inr j => Sum.inr ⟨j, by simp [Pβ, ← h]⟩
-      left_inv := fun x => by
-        cases x with
-        | inl i =>
-          rcases i with ⟨i, hi⟩
-          have hσ : σ (Sum.inl (sumToLeft (σ.symm (Sum.inl i)) hi)) = Sum.inl i := by
-            rw [sum_inl_sumToLeft, Equiv.apply_symm_apply]
-          dsimp only
-          split
-          · rename_i i' hi'
-            have heq : i' = i := Sum.inl.inj (hi'.symm.trans hσ)
-            subst heq; rfl
-          · rename_i j' hj'
-            exact False.elim (Sum.inl_ne_inr (hσ.symm.trans hj'))
-        | inr j =>
-          rcases j with ⟨j, hj⟩
-          have hσ : σ (Sum.inl (sumToLeft (σ.symm (Sum.inr j)) hj)) = Sum.inr j := by
-            rw [sum_inl_sumToLeft, Equiv.apply_symm_apply]
-          dsimp only
-          split
-          · rename_i i' hi'
-            exact False.elim (Sum.inl_ne_inr (hi'.symm.trans hσ))
-          · rename_i j' hj'
-            have heq : j' = j := Sum.inr.inj (hj'.symm.trans hσ)
-            subst heq; rfl
-      right_inv := fun a => by
-        dsimp only
-        split <;> rename_i x hx heq <;> split at heq <;> cases heq
-        · rename_i hσ
-          exact Sum.inl.inj ((sum_inl_sumToLeft _ _).trans (by rw [← hσ, Equiv.symm_apply_apply]))
-        · rename_i hσ
-          exact Sum.inl.inj ((sum_inl_sumToLeft _ _).trans (by rw [← hσ, Equiv.symm_apply_apply])) }
-  -- Equivalence `β_from_right : A₂ ⊕ B₂ ≃ β` induced by `σ.symm` on elements mapping to `Sum.inr`.
-  let β_from_right : A₂ ⊕ B₂ ≃ β :=
-    { toFun := fun x =>
-        match x with
-        | Sum.inl ⟨i, hi⟩ => sumToRight (σ.symm (Sum.inl i)) hi
-        | Sum.inr ⟨j, hj⟩ => sumToRight (σ.symm (Sum.inr j)) hj
-      invFun := fun b =>
-        match h : σ (Sum.inr b) with
-        | Sum.inl i => Sum.inl ⟨i, by simp [Pα, ← h]⟩
-        | Sum.inr j => Sum.inr ⟨j, by simp [Pβ, ← h]⟩
-      left_inv := fun x => by
-        cases x with
-        | inl i =>
-          rcases i with ⟨i, hi⟩
-          have hσ : σ (Sum.inr (sumToRight (σ.symm (Sum.inl i)) hi)) = Sum.inl i := by
-            rw [sum_inr_sumToRight, Equiv.apply_symm_apply]
-          dsimp only
-          split
-          · rename_i i' hi'
-            have heq : i' = i := Sum.inl.inj (hi'.symm.trans hσ)
-            subst heq; rfl
-          · rename_i j' hj'
-            exact False.elim (Sum.inl_ne_inr (hσ.symm.trans hj'))
-        | inr j =>
-          rcases j with ⟨j, hj⟩
-          have hσ : σ (Sum.inr (sumToRight (σ.symm (Sum.inr j)) hj)) = Sum.inr j := by
-            rw [sum_inr_sumToRight, Equiv.apply_symm_apply]
-          dsimp only
-          split
-          · rename_i i' hi'
-            exact False.elim (Sum.inl_ne_inr (hi'.symm.trans hσ))
-          · rename_i j' hj'
-            have heq : j' = j := Sum.inr.inj (hj'.symm.trans hσ)
-            subst heq; rfl
-      right_inv := fun b => by
-        dsimp only
-        split <;> rename_i x hx heq <;> split at heq <;> cases heq
-        · rename_i hσ
-          exact Sum.inr.inj ((sum_inr_sumToRight _ _).trans (by rw [← hσ, Equiv.symm_apply_apply]))
-        · rename_i hσ
-          exact Sum.inr.inj ((sum_inr_sumToRight _ _).trans (by rw [← hσ, Equiv.symm_apply_apply])) }
+  let α_from_left : A₁ ⊕ B₁ ≃ α := preimageLeftEquiv σ
+  let β_from_right : A₂ ⊕ B₂ ≃ β := preimageRightEquiv σ
   have hα_inl : ∀ i₁ : A₁, σ (Sum.inl (α_from_left (Sum.inl i₁))) = Sum.inl i₁.1 := by
     rintro ⟨i, hi⟩
-    dsimp only [α_from_left, Equiv.coe_fn_mk]
+    dsimp only [α_from_left, preimageLeftEquiv, Equiv.coe_fn_mk]
     rw [sum_inl_sumToLeft, Equiv.apply_symm_apply]
   have hα_inr : ∀ j₁ : B₁, σ (Sum.inl (α_from_left (Sum.inr j₁))) = Sum.inr j₁.1 := by
     rintro ⟨j, hj⟩
-    dsimp only [α_from_left, Equiv.coe_fn_mk]
+    dsimp only [α_from_left, preimageLeftEquiv, Equiv.coe_fn_mk]
     rw [sum_inl_sumToLeft, Equiv.apply_symm_apply]
   have hβ_inl : ∀ i₂ : A₂, σ (Sum.inr (β_from_right (Sum.inl i₂))) = Sum.inl i₂.1 := by
     rintro ⟨i, hi⟩
-    dsimp only [β_from_right, Equiv.coe_fn_mk]
+    dsimp only [β_from_right, preimageRightEquiv, Equiv.coe_fn_mk]
     rw [sum_inr_sumToRight, Equiv.apply_symm_apply]
   have hβ_inr : ∀ j₂ : B₂, σ (Sum.inr (β_from_right (Sum.inr j₂))) = Sum.inr j₂.1 := by
     rintro ⟨j, hj⟩
-    dsimp only [β_from_right, Equiv.coe_fn_mk]
+    dsimp only [β_from_right, preimageRightEquiv, Equiv.coe_fn_mk]
     rw [sum_inr_sumToRight, Equiv.apply_symm_apply]
   let eα : A₁ ⊕ A₂ ≃ α := Equiv.sumCompl Pα
   let eβ : B₁ ⊕ B₂ ≃ β := Equiv.sumCompl Pβ
@@ -641,6 +652,37 @@ private lemma sum_symm_tensor_perm_nonneg {α β κ : Type*} [Fintype α] [Decid
   rw [hcast, Complex.ofReal_re]
   exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
 
+private lemma sum_perm_block_symmetrized {α β κ : Type*} [Fintype α] [DecidableEq α]
+    [Fintype β] [DecidableEq β] (u : α ⊕ β → κ → ℂ) (f : α ⊕ β → κ) :
+    (∑ σ : Equiv.Perm (α ⊕ β),
+      (∑ π : Equiv.Perm α, ∏ i : α, u (Sum.inl i) (f (σ (Sum.inl (π i))))) *
+        (∑ ρ : Equiv.Perm β, ∏ j : β, u (Sum.inr j) (f (σ (Sum.inr (ρ j)))))) =
+      ((Fintype.card α).factorial : ℂ) * ((Fintype.card β).factorial : ℂ) *
+        (∑ τ : Equiv.Perm (α ⊕ β), ∏ x : α ⊕ β, u x (f (τ x))) := by
+  let S : (α ⊕ β → κ) → ℂ := fun f => ∑ τ : Equiv.Perm (α ⊕ β), ∏ x : α ⊕ β, u x (f (τ x))
+  calc
+    _ = ∑ σ : Equiv.Perm (α ⊕ β), ∑ π : Equiv.Perm α, ∑ ρ : Equiv.Perm β,
+            (∏ i : α, u (Sum.inl i) (f (σ (Sum.inl (π i))))) *
+              (∏ j : β, u (Sum.inr j) (f (σ (Sum.inr (ρ j))))) := by
+          refine Finset.sum_congr rfl fun σ _ => ?_
+          rw [Finset.sum_mul]
+          refine Finset.sum_congr rfl fun π _ => ?_
+          rw [Finset.mul_sum]
+    _ = ∑ π : Equiv.Perm α, ∑ ρ : Equiv.Perm β, ∑ σ : Equiv.Perm (α ⊕ β),
+            ∏ x : α ⊕ β, u x (f ((σ * Equiv.sumCongr π ρ) x)) := by
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun π _ => ?_
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun ρ _ => Finset.sum_congr rfl fun σ _ => ?_
+          rw [Fintype.prod_sum_type]
+          rfl
+    _ = ∑ _π : Equiv.Perm α, ∑ _ρ : Equiv.Perm β, S f := by
+          refine Finset.sum_congr rfl fun π _ => Finset.sum_congr rfl fun ρ _ => ?_
+          exact Fintype.sum_equiv (Equiv.mulRight (Equiv.sumCongr π ρ)) _ _ fun _ => rfl
+    _ = ((Fintype.card α).factorial : ℂ) * ((Fintype.card β).factorial : ℂ) * S f := by
+          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_perm, nsmul_eq_mul,
+            mul_assoc]
+
 /-- **Lieb's block permanent inequality (Lieb 1966, Theorem 1)** for a block matrix indexed by
 `α ⊕ β`: `per(A_{α,α}) * per(A_{β,β}) ≤ per(A)` for complex positive semidefinite `A`. -/
 theorem permanent_sum_block_le {α β : Type*} [Fintype α] [DecidableEq α]
@@ -665,35 +707,10 @@ theorem permanent_sum_block_le {α β : Type*} [Fintype α] [DecidableEq α]
     dsimp only [V]
     exact Fintype.sum_equiv (Equiv.mulLeft ρ₀) _ _ fun ρ => by
       simp [Function.comp_apply, Equiv.Perm.mul_apply]
-  -- Step 1: symmetrizing `W` gives `(card α)! * (card β)! * S`.
   have hsymm_W : ∀ f : α ⊕ β → κ,
       ∑ σ : Equiv.Perm (α ⊕ β), W (f ∘ σ) =
-        ((Fintype.card α).factorial : ℂ) * ((Fintype.card β).factorial : ℂ) * S f := fun f => by
-    calc
-      ∑ σ : Equiv.Perm (α ⊕ β), W (f ∘ σ)
-          = ∑ σ : Equiv.Perm (α ⊕ β), ∑ π : Equiv.Perm α, ∑ ρ : Equiv.Perm β,
-              (∏ i : α, u (Sum.inl i) (f (σ (Sum.inl (π i))))) *
-                (∏ j : β, u (Sum.inr j) (f (σ (Sum.inr (ρ j))))) := by
-            refine Finset.sum_congr rfl fun σ _ => ?_
-            dsimp only [W, U, V]
-            rw [Finset.sum_mul]
-            refine Finset.sum_congr rfl fun π _ => ?_
-            rw [Finset.mul_sum]
-            rfl
-      _ = ∑ π : Equiv.Perm α, ∑ ρ : Equiv.Perm β, ∑ σ : Equiv.Perm (α ⊕ β),
-              ∏ x : α ⊕ β, u x (f ((σ * Equiv.sumCongr π ρ) x)) := by
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun π _ => ?_
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun ρ _ => Finset.sum_congr rfl fun σ _ => ?_
-            rw [Fintype.prod_sum_type]
-            rfl
-      _ = ∑ _π : Equiv.Perm α, ∑ _ρ : Equiv.Perm β, S f := by
-            refine Finset.sum_congr rfl fun π _ => Finset.sum_congr rfl fun ρ _ => ?_
-            exact Fintype.sum_equiv (Equiv.mulRight (Equiv.sumCongr π ρ)) _ _ fun _ => rfl
-      _ = ((Fintype.card α).factorial : ℂ) * ((Fintype.card β).factorial : ℂ) * S f := by
-            simp only [Finset.sum_const, Finset.card_univ, Fintype.card_perm, nsmul_eq_mul,
-              mul_assoc]
+        ((Fintype.card α).factorial : ℂ) * ((Fintype.card β).factorial : ℂ) * S f :=
+    sum_perm_block_symmetrized u
   -- Step 2: expand `∑ f, ‖∑ σ, W (f ∘ σ)‖^2` and cancel `(card (α ⊕ β))!`.
   have hmaster :
       (((Fintype.card α).factorial : ℂ) * ((Fintype.card β).factorial : ℂ)) ^ 2 * A.permanent =
@@ -720,7 +737,8 @@ theorem permanent_sum_block_le {α β : Type*} [Fintype α] [DecidableEq α]
               ∑ f : α ⊕ β → κ, ((‖S f‖ ^ 2 : ℝ) : ℂ) := by rw [hS_norm]
         _ = ∑ f : α ⊕ β → κ,
               (((Fintype.card α).factorial : ℂ) * ((Fintype.card β).factorial : ℂ) * S f) *
-                star (((Fintype.card α).factorial : ℂ) * ((Fintype.card β).factorial : ℂ) * S f) := by
+                star (((Fintype.card α).factorial : ℂ) *
+                  ((Fintype.card β).factorial : ℂ) * S f) := by
               rw [Finset.mul_sum]
               refine Finset.sum_congr rfl fun f _ => ?_
               rw [← complex_mul_star_self]
@@ -771,7 +789,8 @@ theorem permanent_sum_block_le {α β : Type*} [Fintype α] [DecidableEq α]
             A.permanent.re := by
       have hcast :
           (((Fintype.card α).factorial : ℂ) * ((Fintype.card β).factorial : ℂ)) ^ 2 =
-            (((((Fintype.card α).factorial : ℝ) * ((Fintype.card β).factorial : ℝ)) ^ 2 : ℝ) : ℂ) := by
+            (((((Fintype.card α).factorial : ℝ) *
+              ((Fintype.card β).factorial : ℝ)) ^ 2 : ℝ) : ℂ) := by
         push_cast; rfl
       rw [hcast, Complex.re_ofReal_mul]
     rw [hcoeff, Complex.re_sum] at this

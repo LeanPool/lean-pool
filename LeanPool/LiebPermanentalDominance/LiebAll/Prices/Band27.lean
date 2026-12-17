@@ -12,8 +12,6 @@ public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Basic
 public section
 namespace LiebAll.PricesData
 
-set_option Elab.async false
-
 @[expose] def row12 : List Checked := []
 
 @[expose] def row13 : List Checked := []

@@ -13,7 +13,8 @@ public import LeanPool.LiebPermanentalDominance.Lieb.Permanent.BlockPermanent
 # Schur–Weyl projectors on tensor space, Loewner monotonicity, and weighted Gram decoupling
 
 This file develops the `S_n`-action on `(ℂ^d)^{⊗ n}` (basis `Fin n → Fin d`) and the central Young
-projectors `Z_p`, and uses them to prove Loewner monotonicity of normalized immanants and the weighted Gram decoupling inequality.
+projectors `Z_p`, and uses them to prove Loewner monotonicity of normalized
+immanants and the weighted Gram decoupling inequality.
 
 ## Main definitions
 
@@ -25,7 +26,8 @@ projectors `Z_p`, and uses them to prove Loewner monotonicity of normalized imma
 * `Lieb.blockPerm`, `Lieb.lrCoeff`, `Lieb.lrCoeffNat`: the embedding `S_m × S_{n-m} → S_n` and the
   Littlewood–Richardson coefficients as a character inner product and as a dimension.
 * `Lieb.blockDiag`, `Lieb.setEmb`, `Lieb.complEmb`: block compressions and principal submatrices.
-* `Lieb.decoupleQ`, `Lieb.decoupleY`: the rescaled matrices `Q̃` and `Ỹ` in `paper/paper.tex`.
+* `Lieb.decoupleQ`, `Lieb.decoupleY`: the rescaled matrices `tilde(Q)` and `tilde(Y)`
+  in `paper/paper.tex`.
 
 ## Main results
 
@@ -43,7 +45,8 @@ projectors `Z_p`, and uses them to prove Loewner monotonicity of normalized imma
 * `Lieb.rowLen_le_of_lrCoeff_ne_zero`, `Lieb.colLen_le_of_lrCoeff_ne_zero` (and primed versions
   for `β`): `c^p_{αβ} ≠ 0` forces `α₁, β₁ ≤ p₁` and `ℓ(α), ℓ(β) ≤ ℓ(p)`.
 * `Lieb.trace_centralProj_tensorMat_add_rankOne`: the exact block-sum identity.
-* `Lieb.normImmanant_add_le_decouple`, `Lieb.normImmanant_add_le_decouple_of_shape`: the weighted Gram decoupling inequality.
+* `Lieb.normImmanant_add_le_decouple`, `Lieb.normImmanant_add_le_decouple_of_shape`:
+  the weighted Gram decoupling inequality.
 -/
 
 public section
@@ -475,7 +478,7 @@ theorem normImmanant_le_of_posSemidef_sub (p : Nat.Partition n) {A B : Matrix (F
   · intro f hf
     exact Finset.prod_congr rfl fun i _ => fin_append_eq_of_lt _ _ _ (hf i)
 
-/-- **Loewner monotonicity**: if `0 ⪯ A ⪯ B`, then
+/-- **Loewner monotonicity**: if `0 ≼ A ≼ B`, then
 `I_p(A) ≤ I_p(B)`. -/
 theorem normImmanant_mono_of_le (p : Nat.Partition n) {A B : Matrix (Fin n) (Fin n) ℂ}
     (hA : A.PosSemidef) (hBA : (B - A).PosSemidef) :
@@ -1192,12 +1195,14 @@ theorem algHom_centralIdempotent_eq_zero {l : ℕ} {A : Type*} [Ring A] [Algebra
   simp [map_mul, h]
 
 /-- The cell `(i, 0)` of the first column. -/
-theorem firstCol_mem {l : ℕ} (α : Nat.Partition l) (j : Fin ((YoungDiagram.ofPartition α).colLen 0)) :
+theorem firstCol_mem {l : ℕ} (α : Nat.Partition l)
+    (j : Fin ((YoungDiagram.ofPartition α).colLen 0)) :
     (j.1, 0) ∈ YoungDiagram.ofPartition α :=
   YoungDiagram.mem_iff_lt_colLen.2 j.2
 
 /-- The cell `(0, j)` of the first row. -/
-theorem firstRow_mem {l : ℕ} (α : Nat.Partition l) (j : Fin ((YoungDiagram.ofPartition α).rowLen 0)) :
+theorem firstRow_mem {l : ℕ} (α : Nat.Partition l)
+    (j : Fin ((YoungDiagram.ofPartition α).rowLen 0)) :
     (0, j.1) ∈ YoungDiagram.ofPartition α :=
   YoungDiagram.mem_iff_lt_rowLen.2 j.2
 
@@ -1321,7 +1326,8 @@ theorem tensorAction_blockRightAlg_youngSymmetrizer (hm : m ≤ n) (β : Nat.Par
 
 theorem blockLeftAlg_centralIdempotent (hm : m ≤ n) (α : Nat.Partition m) :
     blockLeftAlg hm (centralIdempotent α) = ∑ σ : Perm (Fin m),
-      (spechtChar α 1 / (m.factorial : ℂ) * spechtChar α σ) • single (blockPerm hm σ 1) (1 : ℂ) := by
+      (spechtChar α 1 / (m.factorial : ℂ) * spechtChar α σ) •
+        single (blockPerm hm σ 1) (1 : ℂ) := by
   rw [centralIdempotent, map_smul, map_sum, Finset.smul_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
   rw [map_smul, blockLeftAlg_single, smul_smul]
@@ -1517,13 +1523,13 @@ theorem gram_eq_zero_of_diag_eq_zero {k : ℕ} (q : Fin n → Fin k → ℂ)
     (i : Fin n) : ℝ :=
   if Q i i = 0 then 1 else 1 + (θ i)⁻¹
 
-/-- The rescaled spike part `Q̃ = D_Q^{1/2} Q D_Q^{1/2}`. -/
+/-- The rescaled spike part `tilde(Q) = D_Q^{1/2} Q D_Q^{1/2}`. -/
 @[expose] noncomputable def decoupleQ (Q : Matrix (Fin n) (Fin n) ℂ) (θ : Fin n → ℝ) :
     Matrix (Fin n) (Fin n) ℂ :=
   Matrix.of fun i j =>
     ((√(decoupleWeightQ Q θ i) * √(decoupleWeightQ Q θ j) : ℝ) : ℂ) * Q i j
 
-/-- The rescaled bulk part `Ỹ = D_Y^{1/2} P D_Y^{1/2}`. -/
+/-- The rescaled bulk part `tilde(Y) = D_Y^{1/2} P D_Y^{1/2}`. -/
 @[expose] noncomputable def decoupleY (P Q : Matrix (Fin n) (Fin n) ℂ) (θ : Fin n → ℝ) :
     Matrix (Fin n) (Fin n) ℂ :=
   Matrix.of fun i j =>
@@ -1570,8 +1576,8 @@ theorem trace_centralProj_tensorMat_add_rankOne {d : ℕ} (p : Nat.Partition n)
 
 /-- **Weighted Gram decoupling**, in the form used downstream: if
 `Q = (⟨q_j, q_i⟩)` has rank at most `k`, `θ_i > 0` whenever `Q_{ii} ≠ 0`, and `M` bounds the bulk
-immanants `I_β(Ỹ[Sᶜ, Sᶜ])` for every `|S| ≤ k p₁` and every `β` occurring in the
-Littlewood–Richardson expansion of `p`, then `I_p(P + Q) ≤ M I_p(1 + Q̃)`. -/
+immanants `I_β(tilde(Y)[Sᶜ, Sᶜ])` for every `|S| ≤ k p₁` and every `β` occurring in the
+Littlewood–Richardson expansion of `p`, then `I_p(P + Q) ≤ M I_p(1 + tilde(Q))`. -/
 theorem normImmanant_add_le_decouple (p : Nat.Partition n) {k : ℕ}
     {P Q : Matrix (Fin n) (Fin n) ℂ} (hP : P.PosSemidef) (q : Fin n → Fin k → ℂ)
     (hQ : ∀ i j, Q i j = ∑ r, q i r * star (q j r)) (θ : Fin n → ℝ)
@@ -1613,7 +1619,8 @@ theorem normImmanant_add_le_decouple (p : Nat.Partition n) {k : ℕ}
       have hsi2 : (sθ i : ℂ)⁻¹ * (sθ i : ℂ)⁻¹ = ((θ i)⁻¹ : ℝ) := by
         rw [← mul_inv, hss, Complex.ofReal_inv]
       have ha : (√(wQ i) : ℂ) * (√(wQ i) : ℂ) = 1 + θ i := by
-        rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by simp [hwQ, decoupleWeightQ, hQi]; linarith)]
+        rw [← Complex.ofReal_mul,
+          Real.mul_self_sqrt (by simp [hwQ, decoupleWeightQ, hQi]; linarith)]
         simp [hwQ, decoupleWeightQ, hQi]
       have hb : (√(wY i) : ℂ) * (√(wY i) : ℂ) = 1 + ((θ i)⁻¹ : ℝ) := by
         rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by
@@ -1722,7 +1729,8 @@ theorem normImmanant_add_le_decouple (p : Nat.Partition n) {k : ℕ}
   rwa [Complex.re_ofReal_mul] at this
 
 /-- **Weighted Gram decoupling** with a shape-checkable bulk hypothesis: it suffices that
-`M` bounds `I_β(Ỹ[Sᶜ, Sᶜ])` for `|S| ≤ k p₁` and every `β` with `β₁ ≤ p₁` and `ℓ(β) ≤ ℓ(p)`. -/
+`M` bounds `I_β(tilde(Y)[Sᶜ, Sᶜ])` for `|S| ≤ k p₁` and every `β` with
+`β₁ ≤ p₁` and `ℓ(β) ≤ ℓ(p)`. -/
 theorem normImmanant_add_le_decouple_of_shape (p : Nat.Partition n) {k : ℕ}
     {P Q : Matrix (Fin n) (Fin n) ℂ} (hP : P.PosSemidef) (q : Fin n → Fin k → ℂ)
     (hQ : ∀ i j, Q i j = ∑ r, q i r * star (q j r)) (θ : Fin n → ℝ)

@@ -67,8 +67,10 @@ variable {n : ℕ}
     (hcol : (YoungDiagram.ofPartition p).colLen 0 ≤ d) (B : Matrix (Fin d) (Fin d) ℂ) : ℂ :=
   ∏ j : Fin ((YoungDiagram.ofPartition p).rowLen 0),
     (B.submatrix
-      (Fin.castLE (le_trans ((YoungDiagram.ofPartition p).colLen_anti 0 j.1 (Nat.zero_le j.1)) hcol))
-      (Fin.castLE (le_trans ((YoungDiagram.ofPartition p).colLen_anti 0 j.1 (Nat.zero_le j.1)) hcol))).det
+      (Fin.castLE (le_trans
+        ((YoungDiagram.ofPartition p).colLen_anti 0 j.1 (Nat.zero_le j.1)) hcol))
+      (Fin.castLE (le_trans
+        ((YoungDiagram.ofPartition p).colLen_anti 0 j.1 (Nat.zero_le j.1)) hcol))).det
 
 /-- The sum over tuples of column subsets `S_j` of sizes `λ'_j` covering `{0, …, n - 1}` of
 `∏_j |det W_{[λ'_j], S_j}|²`. -/
@@ -78,7 +80,8 @@ variable {n : ℕ}
       {s : Finset (Fin n) // s.card = (YoungDiagram.ofPartition p).colLen j.1},
     if (Finset.univ.biUnion fun j => (S j).1) = Finset.univ then
       ∏ j, ‖(W.submatrix
-        (Fin.castLE (le_trans ((YoungDiagram.ofPartition p).colLen_anti 0 j.1 (Nat.zero_le j.1)) hcol))
+        (Fin.castLE (le_trans
+        ((YoungDiagram.ofPartition p).colLen_anti 0 j.1 (Nat.zero_le j.1)) hcol))
         (fun k => (S j).1.orderEmbOfFin (S j).2 k)).det‖ ^ 2
     else 0
 
@@ -234,7 +237,8 @@ theorem tensorPoly_eq_zero_of_unitary {d : ℕ} (C : Matrix (Fin n → Fin d) (F
 theorem sum_neg_one_pow_superset (K : Finset (Fin n)) :
     ∑ S : Finset (Fin n), (if K ⊆ S then (-1 : ℂ) ^ (n - S.card) else 0) =
       if K = Finset.univ then 1 else 0 := by
-  rw [← Fintype.sum_equiv (Function.Involutive.toPerm _ (compl_compl : ∀ S : Finset (Fin n), Sᶜᶜ = S))
+  rw [← Fintype.sum_equiv
+    (Function.Involutive.toPerm _ (compl_compl : ∀ S : Finset (Fin n), Sᶜᶜ = S))
     (fun S => if K ⊆ Sᶜ then (-1 : ℂ) ^ (n - Sᶜ.card) else 0) _ (fun _ => rfl)]
   have h : ∀ S : Finset (Fin n), (if K ⊆ Sᶜ then (-1 : ℂ) ^ (n - Sᶜ.card) else 0) =
       if S ⊆ Kᶜ then (((-1 : ℤ) ^ S.card : ℤ) : ℂ) else 0 := fun S => by
@@ -731,7 +735,7 @@ theorem exists_youngWeightMat_mulVec_eq_smul_hwVec (p : Nat.Partition n) (d : �
     ⟨Pi.single (hwFill p d hcol) 1, youngWeightMat_mulVec_single_hwFill p d hcol⟩
   have hrank : Module.finrank ℂ (LinearMap.range A.mulVecLin) = 1 :=
     rank_youngWeightMat_hwFill p d hcol
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (⟨hwVec p d hcol, hmem⟩ :
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' (⟨hwVec p d hcol, hmem⟩ :
     LinearMap.range A.mulVecLin) (fun h => hwVec_ne_zero p d hcol
       (congrArg Subtype.val h))).1 hrank ⟨A *ᵥ x, x, rfl⟩
   exact ⟨c, (congrArg Subtype.val hc).symm⟩
@@ -1141,9 +1145,11 @@ theorem schurPoly_one_mul_integral_flagMinorProd (p : Nat.Partition n)
     (hcol : (YoungDiagram.ofPartition p).colLen 0 ≤ d) (M : Matrix (Fin d) (Fin d) ℂ) :
     ((schurPoly (YoungDiagram.ofPartition p) (fun _ : Fin d => (1 : ℝ)) : ℝ) : ℂ) *
         ∫ U : Matrix.unitaryGroup (Fin d) ℂ,
-          flagMinorProd p d hcol ((U : Matrix (Fin d) (Fin d) ℂ)ᴴ * M * (U : Matrix (Fin d) (Fin d) ℂ))
+          flagMinorProd p d hcol
+            ((U : Matrix (Fin d) (Fin d) ℂ)ᴴ * M * (U : Matrix (Fin d) (Fin d) ℂ))
           ∂(unitaryHaar d) =
-      Matrix.trace (tensorAction (d := d) (youngIdempotent p) * tensorMat (fun _ : Fin n => M)) := by
+      Matrix.trace
+        (tensorAction (d := d) (youngIdempotent p) * tensorMat (fun _ : Fin n => M)) := by
   obtain ⟨hET, μ, hTE⟩ := haarGram_hwVec_spec p hcol
   set E := tensorAction (d := d) (youngIdempotent p)
   set v0 := hwVec p d hcol
@@ -1157,12 +1163,14 @@ theorem schurPoly_one_mul_integral_flagMinorProd (p : Nat.Partition n)
       _ = μ * Matrix.trace (E * Y) := by rw [hTE, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
   have hint : ∀ N : Matrix (Fin d) (Fin d) ℂ,
       ∫ U : Matrix.unitaryGroup (Fin d) ℂ,
-          flagMinorProd p d hcol ((U : Matrix (Fin d) (Fin d) ℂ)ᴴ * N * (U : Matrix (Fin d) (Fin d) ℂ))
+          flagMinorProd p d hcol
+            ((U : Matrix (Fin d) (Fin d) ℂ)ᴴ * N * (U : Matrix (Fin d) (Fin d) ℂ))
           ∂(unitaryHaar d) =
         (hwConst p)⁻¹ * Matrix.trace (tensorMat (fun _ : Fin n => N) * T) := by
     intro N
     have hpt : ∀ U : Matrix.unitaryGroup (Fin d) ℂ,
-        flagMinorProd p d hcol ((U : Matrix (Fin d) (Fin d) ℂ)ᴴ * N * (U : Matrix (Fin d) (Fin d) ℂ)) =
+        flagMinorProd p d hcol
+            ((U : Matrix (Fin d) (Fin d) ℂ)ᴴ * N * (U : Matrix (Fin d) (Fin d) ℂ)) =
           (hwConst p)⁻¹ *
             (star (tensorOrbit v0 U) ⬝ᵥ (tensorMat (fun _ : Fin n => N) *ᵥ tensorOrbit v0 U)) := by
       intro U
@@ -1203,7 +1211,8 @@ theorem continuous_flagMinorProd (p : Nat.Partition n) (d : ℕ)
 theorem integrable_flagMinorProd_conj (p : Nat.Partition n) (d : ℕ)
     (hcol : (YoungDiagram.ofPartition p).colLen 0 ≤ d) (M : Matrix (Fin d) (Fin d) ℂ) :
     Integrable (fun U : Matrix.unitaryGroup (Fin d) ℂ =>
-      flagMinorProd p d hcol ((U : Matrix (Fin d) (Fin d) ℂ)ᴴ * M * (U : Matrix (Fin d) (Fin d) ℂ)))
+      flagMinorProd p d hcol
+            ((U : Matrix (Fin d) (Fin d) ℂ)ᴴ * M * (U : Matrix (Fin d) (Fin d) ℂ)))
       (unitaryHaar d) :=
   integrable_of_continuous_unitary ((continuous_flagMinorProd p d hcol).comp
     ((continuous_subtype_val.matrix_conjTranspose.matrix_mul continuous_const).matrix_mul
@@ -1232,7 +1241,8 @@ theorem schurPoly_eq_unitaryHaar_flagMinorProd (p : Nat.Partition n) (d : ℕ)
     ((schurPoly (YoungDiagram.ofPartition p) hM.eigenvalues : ℝ) : ℂ) =
       ((schurPoly (YoungDiagram.ofPartition p) (fun _ : Fin d => (1 : ℝ)) : ℝ) : ℂ) *
         ∫ U : Matrix.unitaryGroup (Fin d) ℂ,
-          flagMinorProd p d hcol ((U : Matrix (Fin d) (Fin d) ℂ)ᴴ * M * (U : Matrix (Fin d) (Fin d) ℂ))
+          flagMinorProd p d hcol
+            ((U : Matrix (Fin d) (Fin d) ℂ)ᴴ * M * (U : Matrix (Fin d) (Fin d) ℂ))
           ∂(unitaryHaar d) := by
   rw [schurPoly_one_mul_integral_flagMinorProd p hcol M,
     trace_youngIdempotent_mul_tensorMat_eq_schurPoly hM]

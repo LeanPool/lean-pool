@@ -21,7 +21,7 @@ dominance at large orders, and reduces the qualitative large-order theorem to
 the bounded-box reduction.
 
 The argument follows `paper/paper.tex` with two simplifications. The heavy/light split of each spectral band
-uses the pinching inequality `Q ⪯ 2 Q_HH ⊕ 2 Q_LL` instead of the `ε`-weighted split, and the
+uses the pinching inequality `Q ≼ 2 Q_HH ⊕ 2 Q_LL` instead of the `ε`-weighted split, and the
 heavy-row square-root sum is bounded by Cauchy–Schwarz on the heavy set. The scale is
 `τ = n^{1/48}`, with six bands `(τ^{4s+4}, τ^{4s+8}]` covering the spectrum above `τ⁴`.
 
@@ -182,7 +182,7 @@ theorem exists_fin_gram_of_support {X : Type*} [Fintype X] (w : Fin n → X → 
     Finset.sum_eq_zero fun x _ => by rw [hw i x.1 x.2, zero_mul]
   rw [h0, add_zero]
 
-/-- The pinching inequality `Q ⪯ 2 Q_HH ⊕ 2 Q_LL`. -/
+/-- The pinching inequality `Q ≼ 2 Q_HH ⊕ 2 Q_LL`. -/
 theorem posSemidef_pinch {Q : Matrix (Fin n) (Fin n) ℂ} (hQ : Q.PosSemidef) (H : Finset (Fin n)) :
     ((2 : ℂ) • blockRestrict H Q + (2 : ℂ) • blockRestrict Hᶜ Q - Q).PosSemidef := by
   let d : Fin n → ℂ := fun i => if i ∈ H then 1 else -1
@@ -270,7 +270,7 @@ theorem exists_heavy_set {k : ℕ} {A Q : Matrix (Fin n) (Fin n) ℂ} (hA : A.Po
   refine Finset.sum_congr rfl fun m _ => ?_
   simp only [Finset.mem_compl, hmem, not_lt]
 
-/-- **Bulk bound after correlation normalization.** Let `P ⪰ 0`, `w ≥ 1`, and let `Y` be the
+/-- **Bulk bound after correlation normalization.** Let `P ≽ 0`, `w ≥ 1`, and let `Y` be the
 congruence `D_w^{1/2} P D_w^{1/2}`. Fill the diagonal of `P` up to `max(P_ii, 1)`, normalize to a
 correlation matrix, and apply a derangement-type bound `hder` on the principal block indexed by
 the injection `e`. -/
@@ -592,7 +592,7 @@ theorem gram_two (x y : ℂ) :
   linear_combination (x * star y) * h2
 
 /-- **Spectral band decomposition** (`paper/paper.tex`, with the pinching split
-`Q ⪯ 2 Q_HH ⊕ 2 Q_LL` in place of the `ε`-split). Six bands `(τ^{4s+4}, τ^{4s+8}]` cover the
+`Q ≼ 2 Q_HH ⊕ 2 Q_LL` in place of the `ε`-split). Six bands `(τ^{4s+4}, τ^{4s+8}]` cover the
 spectrum above `τ⁴`; the heavy parts form the low-rank spike `Qtot`, and the bulk together with the
 light parts forms `Ptot`. -/
 theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
@@ -1099,7 +1099,7 @@ theorem final_arith {P u₀ τ C_sp c_der C_F Cγ Λ TG F2 Sq Sqd Dp : ℝ} (hP 
   have : C_sp * (36 * (P / u₀)) = 36 * C_sp * (P / u₀) := by ring
   nlinarith
 
-/-- The spike side of the decoupling: the rescaled spike `Q̃` factors through `ℂ^k` and its trace
+/-- The spike side of the decoupling: the rescaled spike `tilde(Q)` factors through `ℂ^k` and its trace
 is `∑ (q_i + √q_i)`. -/
 theorem spike_facts {k : ℕ} {Q : Matrix (Fin n) (Fin n) ℂ} (q : Fin n → Fin k → ℂ)
     (hgram : ∀ i j, Q i j = ∑ r, q i r * star (q j r)) (θ : Fin n → ℝ)

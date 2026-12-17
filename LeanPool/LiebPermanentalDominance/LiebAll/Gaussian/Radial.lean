@@ -49,7 +49,8 @@ theorem Radial.integrable_monom (hg : Radial g) (p : ℂ[X]) (i j : ℕ) :
     Integrable (monom g p i j) stdComplexGaussianOne := by
   apply Integrable.const_mul
   have hm := hg.meas
-  refine (hg.integ (i+j)).mono (by apply Measurable.aestronglyMeasurable; fun_prop) (ae_of_all _ fun z => ?_)
+  refine (hg.integ (i + j)).mono (by apply Measurable.aestronglyMeasurable; fun_prop)
+    (ae_of_all _ fun z => ?_)
   simp only [norm_mul, norm_pow, Complex.norm_conj, Complex.norm_real,
     Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _), pow_add, le_refl]
 

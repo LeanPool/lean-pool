@@ -38,7 +38,7 @@ theorem repeat_prod (f : ℕ → ℝ) (l : ℕ) (hr : 0 < r) :
     rw [Nat.mul_comm l r, Nat.mul_add_div hr, Nat.div_eq_of_lt (mem_range.mp hi), Nat.add_zero]
 
 theorem compare (f g : ℕ → ℝ) (hr : 0 < r) (hf : ∀ i < l, 0 ≤ f i)
-    (h : ∀ i < l, ∀ j < r, i*r < (j+1)*l → f i ≤ g j) :
+    (h : ∀ i < l, ∀ j < r, i * r < (j + 1) * l → f i ≤ g j) :
     (∏ i ∈ range l, f i)^r ≤ (∏ j ∈ range r, g j)^l := by
   rcases Nat.eq_zero_or_pos l with h₀ | hl
   · simp [h₀]
@@ -58,7 +58,7 @@ theorem compare (f g : ℕ → ℝ) (hr : 0 < r) (hf : ∀ i < l, 0 ≤ f i)
 /-- Distances measured from right endpoints also give lower bounds
 for products of decreasing factors. -/
 theorem compare_lower (f g : ℕ → ℝ) (hr : 0 < r) (hg : ∀ j < r, 0 ≤ g j)
-    (h : ∀ i < l, ∀ j < r, i*r < (j+1)*l → g j ≤ f i) :
+    (h : ∀ i < l, ∀ j < r, i * r < (j + 1) * l → g j ≤ f i) :
     (∏ j ∈ range r, g j)^l ≤ (∏ i ∈ range l, f i)^r := by
   rcases Nat.eq_zero_or_pos l with h₀ | hl
   · simp [h₀]

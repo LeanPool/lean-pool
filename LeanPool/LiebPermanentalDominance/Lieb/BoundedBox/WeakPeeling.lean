@@ -5,9 +5,9 @@ Authors: Dmitriy Kunisky
 -/
 module
 
-public import Mathlib
 public import LeanPool.LiebPermanentalDominance.Lieb.Derangement.DerangementAndSpike
 public import LeanPool.LiebPermanentalDominance.Lieb.BoundedBox.PieriWidthDrop
+import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Weak peeling and height descent for normalized immanants
@@ -27,7 +27,8 @@ The proof follows `paper/paper.tex`.
   projections act diagonally, and traces give the irreducible characters.
 * `Cone`: the cone inequality `∑_ν f^ν τ_ν(z) I_ν(A) ≥ 0` and positivity of the refined columns
   `q W q`.
-* `Seminormal.stage`, `Seminormal.blockSwap_fibInd`, `Seminormal.col_trace`: the path recursion in `paper/paper.tex` evaluating the column traces through the kernel `Kh`.
+* `Seminormal.stage`, `Seminormal.blockSwap_fibInd`, `Seminormal.col_trace`: the path
+  recursion in `paper/paper.tex` evaluating the column traces through the kernel `Kh`.
 * `Seminormal.Kh_pos`, `Seminormal.Kh_sign`, `Seminormal.Kh_append`: positivity of the kernel at
   old-row outputs in column-major order, its sign below the old set, and the stage expansion.
 * `Seminormal.PeelData.Y`, `Seminormal.Kν_source`, `Seminormal.Kν_other`: the stage certificate and
@@ -106,7 +107,7 @@ theorem desc_mul_braid {n : ℕ} {k : Fin (n + 1) → G} (h : IsCoxA k) :
       have e1 : desc k (s + 2) = desc k s * k A * k B := by simp [desc, A, B]
       have hb : k B * k A * k B = k A * k B * k A := h.braid B A (by simp [A, B]; omega)
       have hcomm : desc k s * k B = k B * desc k s := desc_mul_comm h s B (by simp [B]; omega)
-      show desc k (s + 2) * k A = k B * desc k (s + 2)
+      change desc k (s + 2) * k A = k B * desc k (s + 2)
       rw [e1]
       calc desc k s * k A * k B * k A
           = desc k s * (k A * k B * k A) := by group
@@ -212,7 +213,8 @@ theorem exists_hom {n : ℕ} (k : Fin n → G) (h : IsCoxA k) :
   let t : Fin n → G × Perm (Fin (n + 1)) := fun i => (k i, swap i.castSucc i.succ)
   have hs := isCoxA_swap n
   have ht : IsCoxA t :=
-    ⟨fun i => Prod.ext (h.sq i) (hs.sq i), fun i j hij => Prod.ext (h.comm i j hij) (hs.comm i j hij),
+    ⟨fun i => Prod.ext (h.sq i) (hs.sq i),
+      fun i j hij => Prod.ext (h.comm i j hij) (hs.comm i j hij),
       fun i j hij => Prod.ext (h.braid i j hij) (hs.braid i j hij)⟩
   obtain ⟨hfin, hcard⟩ := closure_finite_card t ht
   set K := Subgroup.closure (Set.range t)
@@ -243,7 +245,7 @@ theorem exists_hom {n : ℕ} (k : Fin n → G) (h : IsCoxA k) :
   have he : e.symm (swap i.castSucc i.succ) = ⟨t i, hmem⟩ := by
     rw [MulEquiv.symm_apply_eq]
     rfl
-  show ((e.symm (swap i.castSucc i.succ) : K) : G × Perm (Fin (n + 1))).1 = k i
+  change ((e.symm (swap i.castSucc i.succ) : K) : G × Perm (Fin (n + 1))).1 = k i
   rw [he]
 
 end Coxeter
@@ -266,7 +268,8 @@ abbrev Fil (n : ℕ) (μ : YoungDiagram) := Fin n ≃ μ.cells
 /-- The cell holding the entry `i`. -/
 def cellOf (e : Fil n μ) (i : Fin n) : ℕ × ℕ := (e i).1
 
-theorem cellOf_mem (e : Fil n μ) (i : Fin n) : cellOf e i ∈ μ := (YoungDiagram.mem_cells _).1 (e i).2
+theorem cellOf_mem (e : Fil n μ) (i : Fin n) : cellOf e i ∈ μ :=
+  (YoungDiagram.mem_cells _).1 (e i).2
 
 /-- The content `col - row` of a cell. -/
 def cont (x : ℕ × ℕ) : ℚ := (x.2 : ℚ) - x.1
@@ -435,7 +438,8 @@ theorem IsStd.cont_ne {e : Fil n μ} (he : IsStd e) {i j : Fin n} (hij : i < j)
       rw [hl1] at hl2
       have := congrArg Prod.fst hl2
       simp at this
-    simp only [Fin.le_def, Fin.lt_def, ne_eq, Fin.ext_iff] at hl1a hl1b hl2a hl2b n1i n2i n1j n2j n12 hij
+    simp only [Fin.le_def, Fin.lt_def, ne_eq, Fin.ext_iff]
+      at hl1a hl1b hl2a hl2b n1i n2i n1j n2j n12 hij
     omega
   · -- then y < x on the diagonal: y ≤ x, contradicting i < j
     have hyx : y ≤ x := by
@@ -749,7 +753,7 @@ theorem IsStd.braid_constraints {e : Fil n μ} (he : IsStd e) :
       -- `Z = X + (1,1)`; the cell `X + (1,0)` lies strictly between `X` and `Z`
       obtain ⟨l, hl, hl1, hl2⟩ := he.between (i := ⟨k, by omega⟩) (j := ⟨k + 1 + 1, hk1⟩)
         (x := (X.1 + 1, X.2)) ⟨Nat.le_succ _, le_refl _⟩
-        (by show _ ≤ Z; rw [h2, h1]; exact ⟨le_refl _, Nat.le_succ _⟩)
+        (by change _ ≤ Z; rw [h2, h1]; exact ⟨le_refl _, Nat.le_succ _⟩)
       have hl0 : l ≠ ⟨k, by omega⟩ := fun h => by
         rw [h] at hl; have := congrArg Prod.fst hl; simp [X] at this
       have hl2' : l ≠ ⟨k + 1 + 1, hk1⟩ := fun h => by
@@ -762,7 +766,7 @@ theorem IsStd.braid_constraints {e : Fil n μ} (he : IsStd e) :
     · exfalso
       obtain ⟨l, hl, hl1, hl2⟩ := he.between (i := ⟨k, by omega⟩) (j := ⟨k + 1 + 1, hk1⟩)
         (x := (X.1, X.2 + 1)) ⟨le_refl _, Nat.le_succ _⟩
-        (by show _ ≤ Z; rw [h2, h1]; exact ⟨Nat.le_succ _, le_refl _⟩)
+        (by change _ ≤ Z; rw [h2, h1]; exact ⟨Nat.le_succ _, le_refl _⟩)
       have hl0 : l ≠ ⟨k, by omega⟩ := fun h => by
         rw [h] at hl; have := congrArg Prod.snd hl; simp [X] at this
       have hl2' : l ≠ ⟨k + 1 + 1, hk1⟩ := fun h => by
@@ -827,22 +831,26 @@ theorem U_braid {G : Fil n μ → ℚ} (hG : Supp G) :
       exact ⟨fun h' => ⟨this, h'⟩, fun h' => h'.2⟩
     · have hQ : Y ≤ Z := not_not.1 (mt s1.2 h)
       refine ⟨fun hs => absurd hs (not_isStd_of i02 ?_), fun h' => absurd hQ h'.1⟩
-      rw [(cellOf_sw0_2 hk hk1), (cellOf_sw1_2 hk hk1), (cellOf_sw0_0 hk hk1), (cellOf_sw1_1 hk hk1)]
+      rw [(cellOf_sw0_2 hk hk1), (cellOf_sw1_2 hk hk1), (cellOf_sw0_0 hk hk1),
+        (cellOf_sw1_1 hk hk1)]
       exact hQ
   have s010 : IsStd (sw k hk (sw (k + 1) hk1 (sw k hk e))) ↔ ¬ X ≤ Y ∧ ¬ Y ≤ Z ∧ ¬ X ≤ Z := by
     by_cases h : IsStd (sw (k + 1) hk1 (sw k hk e))
-    · rw [isStd_sw_iff h k hk, (cellOf_sw1_0 hk1), (cellOf_sw0_0 hk hk1), (cellOf_sw1_1 hk hk1), (cellOf_sw0_2 hk hk1)]
+    · rw [isStd_sw_iff h k hk, (cellOf_sw1_0 hk1), (cellOf_sw0_0 hk hk1), (cellOf_sw1_1 hk hk1),
+      (cellOf_sw0_2 hk hk1)]
       have := s10.1 h
       exact ⟨fun h' => ⟨this.1, h', this.2⟩, fun h' => h'.2.1⟩
     · rw [s10] at h
       refine ⟨fun hs => ?_, fun h' => absurd ⟨h'.1, h'.2.2⟩ h⟩
       by_cases hP : X ≤ Y
       · refine absurd hs (not_isStd_of i12 ?_)
-        rw [(cellOf_sw0_2 hk hk1), (cellOf_sw1_2 hk hk1), (cellOf_sw0_1 hk hk1), (cellOf_sw0_1 hk hk1), (cellOf_sw1_0 hk1), (cellOf_sw0_0 hk hk1)]
+        rw [(cellOf_sw0_2 hk hk1), (cellOf_sw1_2 hk hk1), (cellOf_sw0_1 hk hk1),
+          (cellOf_sw0_1 hk hk1), (cellOf_sw1_0 hk1), (cellOf_sw0_0 hk hk1)]
         exact hP
       · have hR : X ≤ Z := by by_contra hR; exact h ⟨hP, hR⟩
         refine absurd hs (not_isStd_of i02 ?_)
-        rw [(cellOf_sw0_2 hk hk1), (cellOf_sw1_2 hk hk1), (cellOf_sw0_1 hk hk1), (cellOf_sw0_0 hk hk1), (cellOf_sw1_1 hk hk1), (cellOf_sw0_2 hk hk1)]
+        rw [(cellOf_sw0_2 hk hk1), (cellOf_sw1_2 hk hk1), (cellOf_sw0_1 hk hk1),
+          (cellOf_sw0_0 hk hk1), (cellOf_sw1_1 hk hk1), (cellOf_sw0_2 hk hk1)]
         exact hR
   have hxy := he.cont_ne i01 (by simp)
   have hyz := he.cont_ne i12 (by simp)
@@ -857,7 +865,8 @@ theorem U_braid {G : Fil n μ → ℚ} (hG : Supp G) :
     have z_b : G (sw (k + 1) hk1 e) = 0 := gz _ (by rw [s1]; exact not_not.2 hQ)
     have z_ab : G (sw (k + 1) hk1 (sw k hk e)) = 0 := gz _ (by rw [s10]; exact fun h => h.1 hP)
     have z_ba : G (sw k hk (sw (k + 1) hk1 e)) = 0 := gz _ (by rw [s01]; exact fun h => h.1 hQ)
-    have z_w : G (sw k hk (sw (k + 1) hk1 (sw k hk e))) = 0 := gz _ (by rw [s010]; exact fun h => h.1 hP)
+    have z_w : G (sw k hk (sw (k + 1) hk1 (sw k hk e))) = 0 :=
+      gz _ (by rw [s010]; exact fun h => h.1 hP)
     simp only [s0, s1, s10, s01, hP, hQ, hR, not_true_eq_false,
       and_false, ite_false, z_a, z_b, z_ab, z_ba, z_w,
       mul_zero, sub_zero]
@@ -877,7 +886,8 @@ theorem U_braid {G : Fil n μ → ℚ} (hG : Supp G) :
     have z_a : G (sw k hk e) = 0 := gz _ (by rw [s0]; exact not_not.2 hP)
     have z_ab : G (sw (k + 1) hk1 (sw k hk e)) = 0 := gz _ (by rw [s10]; exact fun h => h.1 hP)
     have z_ba : G (sw k hk (sw (k + 1) hk1 e)) = 0 := gz _ (by rw [s01]; exact fun h => h.2 hR)
-    have z_w : G (sw k hk (sw (k + 1) hk1 (sw k hk e))) = 0 := gz _ (by rw [s010]; exact fun h => h.1 hP)
+    have z_w : G (sw k hk (sw (k + 1) hk1 (sw k hk e))) = 0 :=
+      gz _ (by rw [s010]; exact fun h => h.1 hP)
     simp only [s0, s1, s10, s01, hP, hQ, hR, not_true_eq_false, not_false_eq_true,
       and_false, ite_false, ite_true, z_a, z_ab, z_ba, z_w,
       mul_zero, sub_zero]
@@ -894,7 +904,8 @@ theorem U_braid {G : Fil n μ → ℚ} (hG : Supp G) :
   · -- case 100
     have z_a : G (sw k hk e) = 0 := gz _ (by rw [s0]; exact not_not.2 hP)
     have z_ab : G (sw (k + 1) hk1 (sw k hk e)) = 0 := gz _ (by rw [s10]; exact fun h => h.1 hP)
-    have z_w : G (sw k hk (sw (k + 1) hk1 (sw k hk e))) = 0 := gz _ (by rw [s010]; exact fun h => h.1 hP)
+    have z_w : G (sw k hk (sw (k + 1) hk1 (sw k hk e))) = 0 :=
+      gz _ (by rw [s010]; exact fun h => h.1 hP)
     simp only [s0, s1, s10, s01, hP, hQ, hR, not_true_eq_false, not_false_eq_true,
       and_true, ite_false, ite_true, z_a, z_ab, z_w,
       mul_zero, sub_zero]
@@ -914,7 +925,8 @@ theorem U_braid {G : Fil n μ → ℚ} (hG : Supp G) :
     have z_b : G (sw (k + 1) hk1 e) = 0 := gz _ (by rw [s1]; exact not_not.2 hQ)
     have z_ab : G (sw (k + 1) hk1 (sw k hk e)) = 0 := gz _ (by rw [s10]; exact fun h => h.2 hR)
     have z_ba : G (sw k hk (sw (k + 1) hk1 e)) = 0 := gz _ (by rw [s01]; exact fun h => h.1 hQ)
-    have z_w : G (sw k hk (sw (k + 1) hk1 (sw k hk e))) = 0 := gz _ (by rw [s010]; exact fun h => h.2.1 hQ)
+    have z_w : G (sw k hk (sw (k + 1) hk1 (sw k hk e))) = 0 :=
+      gz _ (by rw [s010]; exact fun h => h.2.1 hQ)
     simp only [s0, s1, s10, s01, hP, hQ, hR, not_true_eq_false, not_false_eq_true,
       and_false, ite_false, ite_true, z_b, z_ab, z_ba, z_w,
       mul_zero, sub_zero]
@@ -931,7 +943,8 @@ theorem U_braid {G : Fil n μ → ℚ} (hG : Supp G) :
   · -- case 010
     have z_b : G (sw (k + 1) hk1 e) = 0 := gz _ (by rw [s1]; exact not_not.2 hQ)
     have z_ba : G (sw k hk (sw (k + 1) hk1 e)) = 0 := gz _ (by rw [s01]; exact fun h => h.1 hQ)
-    have z_w : G (sw k hk (sw (k + 1) hk1 (sw k hk e))) = 0 := gz _ (by rw [s010]; exact fun h => h.2.1 hQ)
+    have z_w : G (sw k hk (sw (k + 1) hk1 (sw k hk e))) = 0 :=
+      gz _ (by rw [s010]; exact fun h => h.2.1 hQ)
     simp only [s0, s1, s10, s01, hP, hQ, hR, not_true_eq_false, not_false_eq_true,
       and_true, ite_false, ite_true, z_b, z_ba, z_w,
       mul_zero, sub_zero]
@@ -950,7 +963,8 @@ theorem U_braid {G : Fil n μ → ℚ} (hG : Supp G) :
   · -- case 001
     have z_ab : G (sw (k + 1) hk1 (sw k hk e)) = 0 := gz _ (by rw [s10]; exact fun h => h.2 hR)
     have z_ba : G (sw k hk (sw (k + 1) hk1 e)) = 0 := gz _ (by rw [s01]; exact fun h => h.2 hR)
-    have z_w : G (sw k hk (sw (k + 1) hk1 (sw k hk e))) = 0 := gz _ (by rw [s010]; exact fun h => h.2.2 hR)
+    have z_w : G (sw k hk (sw (k + 1) hk1 (sw k hk e))) = 0 :=
+      gz _ (by rw [s010]; exact fun h => h.2.2 hR)
     simp only [s0, s1, s10, s01, hP, hQ, hR, not_true_eq_false, not_false_eq_true,
       and_false, ite_false, ite_true, z_ab, z_ba, z_w,
       mul_zero, sub_zero]
@@ -1113,7 +1127,7 @@ noncomputable def rep (n : ℕ) (μ : YoungDiagram) : Perm (Fin n) →* Matrix (
 
 theorem rep_swap (i : ℕ) (hi : i + 1 < n) :
     rep n μ (swap ⟨i, by omega⟩ ⟨i + 1, hi⟩) = M i hi := by
-  show ((Classical.choose (exists_rep n μ) (swap ⟨i, by omega⟩ ⟨i + 1, hi⟩) :
+  change ((Classical.choose (exists_rep n μ) (swap ⟨i, by omega⟩ ⟨i + 1, hi⟩) :
     (Matrix (SYT n μ) (SYT n μ) ℚ)ˣ) : Matrix (SYT n μ) (SYT n μ) ℚ) = M i hi
   rw [Classical.choose_spec (exists_rep n μ) i hi]
   rfl
@@ -1148,7 +1162,8 @@ theorem repA_single (σ : Perm (Fin n)) (r : ℂ) :
 
 theorem IsStd.cellOf_zero {e : Fil n μ} (he : IsStd e) (h0 : 0 < n) :
     cellOf e ⟨0, h0⟩ = (0, 0) := by
-  have hmem : ((0 : ℕ), (0 : ℕ)) ∈ μ := μ.isLowerSet (Prod.mk_le_mk.2 ⟨Nat.zero_le _, Nat.zero_le _⟩)
+  have hmem : ((0 : ℕ), (0 : ℕ)) ∈ μ :=
+    μ.isLowerSet (Prod.mk_le_mk.2 ⟨Nat.zero_le _, Nat.zero_le _⟩)
     (cellOf_mem e ⟨0, h0⟩)
   obtain ⟨l, hl⟩ := exists_cellOf e hmem
   have : l ≤ ⟨0, h0⟩ := he _ _ (by rw [hl]; exact Prod.mk_le_mk.2 ⟨Nat.zero_le _, Nat.zero_le _⟩)
@@ -1207,7 +1222,8 @@ theorem M_contDiag_M (j : ℕ) (hj : j + 1 < n) :
 theorem jucysMurphy_succ (j : ℕ) (hj : j + 1 < n) :
     jucysMurphy n ⟨j + 1, hj⟩ =
       MonoidAlgebra.single (swap ⟨j, by omega⟩ ⟨j + 1, hj⟩) 1 * jucysMurphy n ⟨j, by omega⟩ *
-        MonoidAlgebra.single (swap ⟨j, by omega⟩ ⟨j + 1, hj⟩) 1 + MonoidAlgebra.single (swap ⟨j, by omega⟩ ⟨j + 1, hj⟩) 1 := by
+        MonoidAlgebra.single (swap ⟨j, by omega⟩ ⟨j + 1, hj⟩) 1 +
+      MonoidAlgebra.single (swap ⟨j, by omega⟩ ⟨j + 1, hj⟩) 1 := by
   set s := swap (⟨j, by omega⟩ : Fin n) ⟨j + 1, hj⟩
   have hfilt : Finset.univ.filter (· < (⟨j + 1, hj⟩ : Fin n)) =
       insert ⟨j, by omega⟩ (Finset.univ.filter (· < (⟨j, by omega⟩ : Fin n))) := by
@@ -1296,9 +1312,10 @@ theorem sum_E {k : ℕ} (hk : k ≤ n) : ∑ l : Nat.Partition k, E hk l = 1 := 
   simp only [E, ← map_sum, sum_centralIdempotent, map_one]
 
 /-- A self-adjoint idempotent with zero identity coefficient vanishes. -/
-theorem eq_zero_of_idem_of_coeff_one {G : Type*} [Group G] [Fintype G] (y : MonoidAlgebra ℂ G)
+theorem eq_zero_of_idem_of_coeff_one {G : Type*} [Group G] [Finite G] (y : MonoidAlgebra ℂ G)
     (hidem : y * y = y) (hstar : ∀ g, y.coeff g⁻¹ = star (y.coeff g)) (h1 : y.coeff 1 = 0) :
     y = 0 := by
+  let _ := Fintype.ofFinite G
   have hsum : ∑ g, y.coeff g * star (y.coeff g) = 0 := by
     have := coeff_mul_one y y
     rw [hidem, h1] at this
@@ -1330,8 +1347,9 @@ theorem coeff_mul_fintype' {G : Type*} [Group G] [Fintype G] (x y : MonoidAlgebr
 /-- Self-adjointness of the coefficients: `x(g⁻¹) = conj x(g)`. -/
 def IsSA {G : Type*} [Group G] (x : MonoidAlgebra ℂ G) : Prop := ∀ g, x.coeff g⁻¹ = star (x.coeff g)
 
-theorem IsSA.mul {G : Type*} [Group G] [Fintype G] {x y : MonoidAlgebra ℂ G} (hx : IsSA x)
+theorem IsSA.mul {G : Type*} [Group G] [Finite G] {x y : MonoidAlgebra ℂ G} (hx : IsSA x)
     (hy : IsSA y) (hxy : x * y = y * x) : IsSA (x * y) := by
+  let _ := Fintype.ofFinite G
   intro g
   conv_lhs => rw [hxy, coeff_mul_fintype']
   rw [coeff_mul_fintype, star_sum]
@@ -1383,7 +1401,8 @@ theorem centralIdempotent_mul_eq_zero_of_not_cover {k : ℕ} (m : Nat.Partition 
     rw [resMult_eq] at hres
     have hsum : ∑ σ : Perm (Fin k), spechtChar m (embedPerm (Nat.le_succ k) σ) *
         spechtChar r σ = 0 := by
-      have hk : ((k.factorial : ℂ))⁻¹ ≠ 0 := inv_ne_zero (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k))
+      have hk : ((k.factorial : ℂ))⁻¹ ≠ 0 :=
+        inv_ne_zero (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k))
       simpa [spechtChar_inv, hk] using hres
     rw [hcomm, coeff_mul_fintype]
     simp only [b, blockLeftAlg_centralIdempotent, coeff_sum_single, blockPerm_one_right,
@@ -1494,7 +1513,8 @@ theorem sum_Pr {k : ℕ} (hk : k ≤ n) : ∑ l : Nat.Partition k, Pr (n := n) (
     simp [sh_iff hk hl]
   · simp
 
-theorem Pr_mul_Pr_self (k : ℕ) (l : Nat.Partition k) : Pr (n := n) (μ := μ) k l * Pr k l = Pr k l := by
+theorem Pr_mul_Pr_self (k : ℕ) (l : Nat.Partition k)
+  : Pr (n := n) (μ := μ) k l * Pr k l = Pr k l := by
   simp only [Pr, Matrix.diagonal_mul_diagonal]
   congr 1
   funext c
@@ -1615,7 +1635,8 @@ theorem repA_E_comm {k : ℕ} (hk : k + 1 ≤ n) (m : Nat.Partition (k + 1)) (r 
 theorem E_mul_E_eq_zero {k : ℕ} (hk : k + 1 ≤ n) (m : Nat.Partition (k + 1)) (r : Nat.Partition k)
     (h : YoungDiagram.ofPartition r ∉ removableSubdiagrams (YoungDiagram.ofPartition m)) :
     E hk m * E (by omega : k ≤ n) r = 0 := by
-  rw [E, E, ← blockLeftAlg_comp_apply hk, ← map_mul, centralIdempotent_mul_eq_zero_of_not_cover m r h,
+  rw [E, E, ← blockLeftAlg_comp_apply hk, ← map_mul,
+     centralIdempotent_mul_eq_zero_of_not_cover m r h,
     map_zero]
 
 theorem cont_cast (x : ℕ × ℕ) : ((cont x : ℚ) : ℂ) = (((x.2 : ℤ) - x.1 : ℤ) : ℂ) := by
@@ -1690,7 +1711,8 @@ theorem repA_E : ∀ (k : ℕ) (hk : k ≤ n) (l : Nat.Partition k), repA n μ (
               _ = (((contentSum m' : ℂ) - contentSum r)) • X := by
                   rw [hJE, mul_smul_comm, hEr, ← mul_assoc, mul_assoc (Pr (k + 1) l),
                     Pr_mul_Pr_self]
-          have hne : ((contentSum l : ℂ) - contentSum r) - ((contentSum m' : ℂ) - contentSum r) ≠ 0 := by
+          have hne : ((contentSum l : ℂ) - contentSum r) - ((contentSum m' :
+            ℂ) - contentSum r) ≠ 0 := by
             have h1 : ((contentSum l : ℂ) - contentSum r) =
                 (((cellOf c0.1 ⟨k, hkn⟩).2 : ℤ) - (cellOf c0.1 ⟨k, hkn⟩).1 : ℤ) := by
               rw [← csl]; push_cast; ring
@@ -1698,7 +1720,8 @@ theorem repA_E : ∀ (k : ℕ) (hk : k ≤ n) (l : Nat.Partition k), repA n μ (
               rw [← csm]; push_cast; ring
             rw [h1, h2, ← cont_cast, ← cont_cast, sub_ne_zero]
             exact_mod_cast hcne
-          have : (((contentSum l : ℂ) - contentSum r) - ((contentSum m' : ℂ) - contentSum r)) • X = 0 := by
+          have : (((contentSum l : ℂ) - contentSum r) - ((contentSum m' :
+            ℂ) - contentSum r)) • X = 0 := by
             rw [sub_smul, e1, sub_self]
           exact (smul_eq_zero.1 this).resolve_left hne
         · push Not at hex
@@ -1859,7 +1882,8 @@ namespace Cone
 variable {n : ℕ}
 
 /-- The number of `π` with `π g π⁻¹ = σ`. -/
-def conjCount (g σ : Perm (Fin n)) : ℕ := (Finset.univ.filter fun π : Perm (Fin n) => π * g * π⁻¹ = σ).card
+def conjCount (g σ : Perm (Fin n)) : ℕ :=
+  (Finset.univ.filter fun π : Perm (Fin n) => π * g * π⁻¹ = σ).card
 
 theorem conjCount_conj (g σ τ : Perm (Fin n)) : conjCount g (τ * σ * τ⁻¹) = conjCount g σ := by
   unfold conjCount
@@ -1955,7 +1979,8 @@ open GZ Seminormal
 
 variable {n : ℕ}
 
-theorem blockLeftAlg_trans {k m : ℕ} (h1 : k ≤ m) (h2 : m ≤ n) (x : MonoidAlgebra ℂ (Perm (Fin k))) :
+theorem blockLeftAlg_trans {k m : ℕ} (h1 : k ≤ m) (h2 : m ≤ n)
+  (x : MonoidAlgebra ℂ (Perm (Fin k))) :
     blockLeftAlg h2 (blockLeftAlg h1 x) = blockLeftAlg (h1.trans h2) x := by
   induction x using MonoidAlgebra.induction_on with
   | of σ =>
@@ -1972,7 +1997,8 @@ def blockSwapFun (a t : ℕ) (x : Fin n) : Fin n :=
 theorem blockSwapFun_invol (a t : ℕ) (x : Fin n) :
     blockSwapFun a t (blockSwapFun a t x) = x := by
   by_cases h1 : a ≤ x.val ∧ x.val < a + t ∧ x.val + t < n
-  · have e1 : blockSwapFun a t x = ⟨x.val + t, h1.2.2⟩ := by simp only [blockSwapFun, h1, and_self, dite_true]
+  · have e1 : blockSwapFun a t x = ⟨x.val + t, h1.2.2⟩ := by
+      simp only [blockSwapFun, h1, and_self, dite_true]
     rw [e1]
     have hn1 : ¬ (a ≤ x.val + t ∧ x.val + t < a + t ∧ x.val + t + t < n) := by omega
     have hn2 : a + t ≤ x.val + t ∧ x.val + t < a + t + t := by omega
@@ -2149,10 +2175,11 @@ theorem L_lift {H : Type*} [Group H] [Fintype H] (φ : H →* Perm (Fin n)) (x :
   rw [Finset.sum_comm]
   simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
-theorem isSA_lift {H : Type*} [Group H] [Fintype H] (φ : H →* Perm (Fin n))
+theorem isSA_lift {H : Type*} [Group H] [Finite H] (φ : H →* Perm (Fin n))
     (x : MonoidAlgebra ℂ H) (hx : IsSA x) :
     IsSA (MonoidAlgebra.lift ℂ _ H ((MonoidAlgebra.of ℂ (Perm (Fin n))).comp φ) x) := by
   classical
+  let _ := Fintype.ofFinite H
   intro g
   rw [lift_of_eq_sum, coeff_sum_single, coeff_sum_single, star_sum]
   refine Fintype.sum_equiv (Equiv.inv _) _ _ fun σ => ?_
@@ -2335,11 +2362,12 @@ theorem Phi_nonneg {a t : ℕ} (v : Fin (a + t + t) → Fin d → ℂ)
     rw [← (Fin.appendEquiv a t).sum_comp, Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun fP _ => Finset.sum_congr rfl fun fO _ =>
       Finset.sum_congr rfl fun fN _ => ?_
-    show star (G (Fin.append (Fin.append fP fO) fN)) *
+    change star (G (Fin.append (Fin.append fP fO) fN)) *
       G (Fin.append (Fin.append fP fO) fN ∘ ⇑(blockSwap a t)) = _
     rw [append_comp_blockSwap, hG, hG]
   rw [hsum]
-  exact sum_star_mul_partialSwap_nonneg (fun fP fO => u (Fin.append fP fO)) (fun fO (_ : Unit) => w fO)
+  exact sum_star_mul_partialSwap_nonneg
+    (fun fP fO => u (Fin.append fP fO)) (fun fO (_ : Unit) => w fO)
 
 end Cone
 end Lieb
@@ -2474,7 +2502,8 @@ theorem SignSym.eq_zero_of_row {p L : ℕ} {G : Fil n μ → ℚ} (hG : Supp G) 
   linarith
 
 /-- Agreement of two fillings outside the block `[p, p+L)`. -/
-def AgreeOut (p L : ℕ) (e e' : Fil n μ) : Prop := ∀ i : Fin n, (i.val < p ∨ p + L ≤ i.val) → e i = e' i
+def AgreeOut (p L : ℕ) (e e' : Fil n μ) : Prop :=
+  ∀ i : Fin n, (i.val < p ∨ p + L ≤ i.val) → e i = e' i
 
 theorem AgreeOut.symm {p L : ℕ} {e e' : Fil n μ} (h : AgreeOut p L e e') : AgreeOut p L e' e :=
   fun i hi => (h i hi).symm
@@ -2497,7 +2526,11 @@ theorem AgreeOut.mem_block {p L : ℕ} {e e' : Fil n μ} (h : AgreeOut p L e e')
   push Not at hc
   have hj : (e.symm (e' i)).val < p ∨ p + L ≤ (e.symm (e' i)).val := by
     by_cases hp : p ≤ (e.symm (e' i)).val
-    · exact Or.inr (by have := hc hp; by_contra h'; push Not at h'; exact absurd (this h') (by simp))
+    · exact Or.inr (by
+        have hn := hc hp
+        by_contra h'
+        push Not at h'
+        exact absurd (hn h') (by simp))
     · exact Or.inl (by omega)
   have heq := h _ hj
   rw [Equiv.apply_symm_apply] at heq
@@ -2646,7 +2679,8 @@ theorem sortFun_injective (h : p + L ≤ n) : Function.Injective (sortFun e h) :
 variable {p L} in
 /-- The filling `e` with its block re-sorted lexicographically. -/
 noncomputable def sortFil (h : p + L ≤ n) : Fil n μ :=
-  (Equiv.ofBijective (sortFun e h) (Finite.injective_iff_bijective.1 (sortFun_injective e h))).trans e
+  Equiv.trans
+    (Equiv.ofBijective (sortFun e h) (Finite.injective_iff_bijective.1 (sortFun_injective e h))) e
 
 variable {p L} in
 theorem cellOf_sortFil (h : p + L ≤ n) (i : Fin n) :
@@ -2792,7 +2826,8 @@ theorem segHom_swap (p L : ℕ) (h : p + L ≤ n) (i : ℕ) (hi : i + 1 < L) :
   ext x
   by_cases hx : InSeg p L x
   · obtain ⟨j, hj⟩ : ∃ j : Fin L, x = ⟨p + j.val, by omega⟩ :=
-      ⟨⟨x.val - p, by simp only [InSeg] at hx; omega⟩, Fin.ext (by simp only [InSeg] at hx; simp; omega)⟩
+      ⟨⟨x.val - p, by simp only [InSeg] at hx; omega⟩,
+         Fin.ext (by simp only [InSeg] at hx; simp; omega)⟩
     subst hj
     rw [segHom_apply_seg]
     simp only [swap_apply_def, Fin.ext_iff]
@@ -2873,7 +2908,7 @@ variable {n : ℕ} {μ : YoungDiagram}
 theorem blockCells_sw {p L : ℕ} (e : Fil n μ) {k : ℕ} (hk : k + 1 < n) (h1 : p ≤ k)
     (h2 : k + 1 < p + L) : blockCells p L (sw k hk e) = blockCells p L e := by
   ext x
-  show toLex (ofLex x) ∈ _ ↔ toLex (ofLex x) ∈ _
+  change toLex (ofLex x) ∈ _ ↔ toLex (ofLex x) ∈ _
   rw [mem_blockCells, mem_blockCells]
   constructor
   · rintro ⟨i, hi, hix⟩
@@ -2892,7 +2927,7 @@ theorem sortFil_sw {p L : ℕ} (h : p + L ≤ n) (e : Fil n μ) {k : ℕ} (hk : 
   apply Equiv.ext
   intro i
   apply Subtype.ext
-  show cellOf (sortFil (sw k hk e) h) i = cellOf (sortFil e h) i
+  change cellOf (sortFil (sw k hk e) h) i = cellOf (sortFil e h) i
   by_cases hi : p ≤ i.val ∧ i.val < p + L
   · rw [cellOf_sortFil, cellOf_sortFil, sortFun_block _ h hi, sortFun_block _ h hi]
     have key : ∀ (s s' : Finset (ℕ ×ₗ ℕ)) (hs : s.card = L) (hs' : s'.card = L), s = s' →
@@ -2917,7 +2952,7 @@ variable {n : ℕ} {μ : YoungDiagram}
 theorem blockCells_sw_out {p L : ℕ} (e : Fil n μ) {k : ℕ} (hk : k + 1 < n)
     (hkb : k + 1 < p ∨ p + L ≤ k) : blockCells p L (sw k hk e) = blockCells p L e := by
   ext x
-  show toLex (ofLex x) ∈ _ ↔ toLex (ofLex x) ∈ _
+  change toLex (ofLex x) ∈ _ ↔ toLex (ofLex x) ∈ _
   rw [mem_blockCells, mem_blockCells]
   have hfix : ∀ i : Fin n, (p ≤ i.val ∧ i.val < p + L) →
       cellOf (sw k hk e) i = cellOf e i := fun i hi =>
@@ -2931,7 +2966,7 @@ theorem sortFil_sw_out {p L : ℕ} (h : p + L ≤ n) (e : Fil n μ) {k : ℕ} (h
   apply Equiv.ext
   intro i
   apply Subtype.ext
-  show cellOf (sortFil (sw k hk e) h) i = cellOf (sw k hk (sortFil e h)) i
+  change cellOf (sortFil (sw k hk e) h) i = cellOf (sw k hk (sortFil e h)) i
   rw [cellOf_sw]
   by_cases hi : p ≤ i.val ∧ i.val < p + L
   · have hsi : Equiv.swap (⟨k, by omega⟩ : Fin n) ⟨k + 1, hk⟩ i = i :=
@@ -3070,7 +3105,7 @@ theorem M_comm_far {k l : ℕ} (hk : k + 1 < n) (hl : l + 1 < n) (hkl : k + 2 �
 theorem blockSwap_old {a t : ℕ} (h : a + t + t ≤ n) (i : ℕ) (hi : i < t) :
     (blockSwap a t : Perm (Fin n)) ⟨a + i, by omega⟩ = ⟨a + t + i, by omega⟩ := by
   have c1 : a ≤ a + i ∧ a + i < a + t ∧ a + i + t < n := by omega
-  show blockSwapFun a t _ = _
+  change blockSwapFun a t _ = _
   simp only [blockSwapFun, c1, and_self, dite_true]
   ext; simp; omega
 
@@ -3078,7 +3113,7 @@ theorem blockSwap_new {a t : ℕ} (h : a + t + t ≤ n) (i : ℕ) (hi : i < t) :
     (blockSwap a t : Perm (Fin n)) ⟨a + t + i, by omega⟩ = ⟨a + i, by omega⟩ := by
   have c1 : ¬ (a ≤ a + t + i ∧ a + t + i < a + t ∧ a + t + i + t < n) := by omega
   have c2 : a + t ≤ a + t + i ∧ a + t + i < a + t + t := by omega
-  show blockSwapFun a t _ = _
+  change blockSwapFun a t _ = _
   simp only [blockSwapFun, c1, c2, dite_false]
   ext; simp; omega
 
@@ -3086,7 +3121,7 @@ theorem blockSwap_out {a t : ℕ} (x : Fin n) (hx : x.val < a ∨ a + t + t ≤ 
     (blockSwap a t : Perm (Fin n)) x = x := by
   have c1 : ¬ (a ≤ x.val ∧ x.val < a + t ∧ x.val + t < n) := by omega
   have c2 : ¬ (a + t ≤ x.val ∧ x.val < a + t + t) := by omega
-  show blockSwapFun a t _ = _
+  change blockSwapFun a t _ = _
   simp only [blockSwapFun, c1, c2, dite_false]
 
 theorem blockSwap_conj_segHom {a t : ℕ} (h : a + t + t ≤ n) (σ : Perm (Fin t)) :
@@ -3156,14 +3191,16 @@ theorem Pj_comm_M {d : SYT n μ → ℚ} (hd : PrefInv a d) (k : ℕ) (hk : k + 
   rw [Pj, mul_assoc, PrQ_mul_M_comm (k' := a + t) k hk (by omega), ← mul_assoc,
     diag_mul_M_comm d k hk (fun c c' hcc => hd k hk c c' (by omega) hcc), mul_assoc]
 
-theorem Pj_comm_SO {d : SYT n μ → ℚ} (hd : PrefInv a d) : Pj (μ := μ) d β * SQ a t (le_trans (Nat.le_add_right _ _) h) = SQ a t (le_trans (Nat.le_add_right _ _) h) * Pj d β :=
+theorem Pj_comm_SO {d : SYT n μ → ℚ} (hd : PrefInv a d) :
+    Pj (μ := μ) d β * SQ a t (le_trans (Nat.le_add_right _ _) h) =
+      SQ a t (le_trans (Nat.le_add_right _ _) h) * Pj d β :=
   SQ_comm _ _ fun i hi => Pj_comm_M β hd (a + i) (by omega) (Or.inl ⟨by omega, by omega⟩)
 
 theorem Pj_comm_SN {d : SYT n μ → ℚ} (hd : PrefInv a d) :
     Pj (μ := μ) d β * SQ (a + t) t h = SQ (a + t) t h * Pj d β :=
   SQ_comm _ _ fun i hi => Pj_comm_M β hd (a + t + i) (by omega) (Or.inr (by omega))
 
-theorem trace_insert_abs {ι : Type*} [Fintype ι] [DecidableEq ι] (P SO SN RW : Matrix ι ι ℚ)
+theorem trace_insert_abs {ι : Type*} [Fintype ι] (P SO SN RW : Matrix ι ι ℚ)
     (hSN : SN * SN = SN) (hW : SN * RW = RW * SO) (hPO : P * SO = SO * P) :
     Matrix.trace (P * SN * RW) = Matrix.trace (P * SO * SN * RW) := by
   calc Matrix.trace (P * SN * RW) = Matrix.trace ((P * SN) * (SN * RW)) := by
@@ -3177,13 +3214,16 @@ theorem trace_insert_abs {ι : Type*} [Fintype ι] [DecidableEq ι] (P SO SN RW 
 /-- Inserting the old sign idempotent does not change the column trace. -/
 theorem trace_insert {d : SYT n μ → ℚ} (hd : PrefInv a d) :
     Matrix.trace (Pj (μ := μ) d β * SQ (a + t) t h * rep n μ (blockSwap a t)) =
-      Matrix.trace (Pj d β * SQ a t (le_trans (Nat.le_add_right _ _) h) * SQ (a + t) t h * rep n μ (blockSwap a t)) :=
+      Matrix.trace (Pj d β * SQ a t (le_trans (Nat.le_add_right _ _) h) * SQ (a + t) t h
+        * rep n μ (blockSwap a t)) :=
   trace_insert_abs _ _ _ _ (SQ_mul_SQ _ _ _) (SQ_new_mul_W h) (Pj_comm_SO h β hd)
 
 /-- The column operator `X = P S_O S_N`. -/
-noncomputable def Xop : Matrix (SYT n μ) (SYT n μ) ℚ := Pj d β * SQ a t (le_trans (Nat.le_add_right _ _) h) * SQ (a + t) t h
+noncomputable def Xop : Matrix (SYT n μ) (SYT n μ) ℚ :=
+  Pj d β * SQ a t (le_trans (Nat.le_add_right _ _) h) * SQ (a + t) t h
 
-theorem M_mul_Xop {d : SYT n μ → ℚ} (hd : PrefInv a d) (k : ℕ) (hk : k + 1 < n) (hkk : (a ≤ k ∧ k + 1 < a + t) ∨
+theorem M_mul_Xop {d : SYT n μ → ℚ} (hd : PrefInv a d) (k : ℕ) (hk : k + 1 < n)
+  (hkk : (a ≤ k ∧ k + 1 < a + t) ∨
     (a + t ≤ k ∧ k + 1 < a + t + t)) : M (μ := μ) k hk * Xop h d β = - Xop h d β := by
   rw [Xop, ← mul_assoc, ← mul_assoc, ← Pj_comm_M β hd k hk (by omega), mul_assoc (Pj d β),
     mul_assoc (Pj d β)]
@@ -3621,7 +3661,8 @@ theorem cellsIn_sw_inside (e : Fil n μ) {p L k : ℕ} (hk : k + 1 < n) (h1 : p 
       · rw [show i = ⟨k + 1, hk⟩ from Fin.ext a2, swap_apply_right]; simp; omega
       · rw [swap_apply_of_ne_of_ne (fun h => a1 (by rw [h])) (fun h => a2 (by rw [h]))]; exact hi
   · rintro ⟨i, hi, rfl⟩
-    refine ⟨Equiv.swap (⟨k, by omega⟩ : Fin n) ⟨k + 1, hk⟩ i, ?_, by rw [cellOf_sw, swap_apply_self]⟩
+    refine ⟨Equiv.swap (⟨k, by omega⟩ : Fin n) ⟨k + 1, hk⟩ i, ?_, by
+      rw [cellOf_sw, swap_apply_self]⟩
     by_cases a1 : i.val = k
     · rw [show i = ⟨k, by omega⟩ from Fin.ext a1, swap_apply_left]; simp; omega
     · by_cases a2 : i.val = k + 1
@@ -3713,7 +3754,7 @@ theorem ocm : ∀ (L p : ℕ) (hpL : p + L < n) (H : Fil n μ → ℚ)
         rw [hH e' he' (hag.mono (by omega)), cellsIn_succ e' (p + 1) L (by omega)]
         congr 2
         have := hag ⟨p + 1 + L, by omega⟩ (by simp; omega)
-        show cellOf e' ⟨p + 1 + L, _⟩ = v
+        change cellOf e' ⟨p + 1 + L, _⟩ = v
         rw [show cellOf e' ⟨p + 1 + L, by omega⟩ = cellOf e ⟨p + 1 + L, by omega⟩ by
           simp only [cellOf]; rw [this]]
         exact congrArg (cellOf e) (Fin.ext (show p + 1 + L = p + (L + 1) by omega)))
@@ -3727,7 +3768,6 @@ theorem ocm : ∀ (L p : ℕ) (hpL : p + L < n) (H : Fil n μ → ℚ)
       rfl
     have hsupp := Uword_supp p L (by omega) hHs
     rw [hsU, IH1, hcA]
-    try simp only []
     have hsel : cellOf (sw (p + L) (by omega) e) ⟨p + L, by omega⟩ = v := by
       rw [cellOf_sw, swap_apply_left]; rfl
     have hser : cellOf (sw (p + L) (by omega) e) ⟨p + L + 1, hk⟩ = y := by
@@ -3741,8 +3781,8 @@ theorem ocm : ∀ (L p : ℕ) (hpL : p + L < n) (H : Fil n μ → ℚ)
             intro i hi
             rw [hag i (by omega)]
             simp only [sw, Equiv.trans_apply]
-            rw [swap_apply_of_ne_of_ne (fun h' => by rw [h'] at hi; simp at hi; try omega)
-              (fun h' => by rw [h'] at hi; simp at hi; try omega)]
+            rw [swap_apply_of_ne_of_ne (fun h' => by rw [h'] at hi; simp at hi)
+              (fun h' => by rw [h'] at hi; simp at hi; omega)]
           rw [hH e' he' hag', cellsIn_succ e' (p + 1) L (by omega)]
           congr 2
           have := hag ⟨p + 1 + L, by omega⟩ (by simp; omega)
@@ -3759,7 +3799,7 @@ theorem ocm : ∀ (L p : ℕ) (hpL : p + L < n) (H : Fil n μ → ℚ)
           refine hdist _ _ ?_ ?_ ?_ ?_ ((Equiv.swap _ _).injective.ne hij)
           all_goals
             simp only [swap_apply_def]
-            split_ifs <;> (simp_all [Fin.ext_iff]; try omega))
+            split_ifs <;> simp_all [Fin.ext_iff] <;> omega)
         (fun i hi1 hi2 hvi => by
           intro S
           have hvi' : v = ((cellOf e i).1, (cellOf e i).2 + 1) := by
@@ -3861,7 +3901,7 @@ theorem Qp_apply (a t : ℕ) (h : a + t + t ≤ n) : ∀ (j : ℕ) (hj : j ≤ t
 theorem Qp_top (a t : ℕ) (h : a + t + t ≤ n) : Qp a t h t le_rfl = blockSwap a t := by
   ext x
   rw [Qp_apply]
-  show _ = (blockSwapFun a t x).val
+  change _ = (blockSwapFun a t x).val
   unfold blockSwapFun
   split_ifs <;> simp_all <;> omega
 
@@ -3881,7 +3921,7 @@ theorem swap_mul_wordPerm (p L : ℕ) (h : p + L < n) (k : ℕ) (hk1 : p ≤ k) 
 theorem cellsIn_eq_blockCells {e e' : Fil n μ} {p L : ℕ}
     (h : cellsIn e p L = cellsIn e' p L) : blockCells p L e = blockCells p L e' := by
   ext x
-  show toLex (ofLex x) ∈ _ ↔ toLex (ofLex x) ∈ _
+  change toLex (ofLex x) ∈ _ ↔ toLex (ofLex x) ∈ _
   rw [mem_blockCells, mem_blockCells, ← mem_cellsIn, ← mem_cellsIn, h]
 
 theorem cellsIn_sortFil_self {p L : ℕ} (hpL : p + L ≤ n) (e : Fil n μ) :
@@ -3902,7 +3942,7 @@ theorem sortFil_congr {p L : ℕ} (hpL : p + L ≤ n) {e e' : Fil n μ} (hag : A
   apply Equiv.ext
   intro i
   apply Subtype.ext
-  show cellOf (sortFil e hpL) i = cellOf (sortFil e' hpL) i
+  change cellOf (sortFil e hpL) i = cellOf (sortFil e' hpL) i
   by_cases hi : p ≤ i.val ∧ i.val < p + L
   · rw [cellOf_sortFil, cellOf_sortFil, sortFun_block _ hpL hi, sortFun_block _ hpL hi]
     have key : ∀ (s s' : Finset (ℕ ×ₗ ℕ)) (hs : s.card = L) (hs' : s'.card = L), s = s' →
@@ -4008,7 +4048,7 @@ theorem canon_eq_iff {a t : ℕ} (h : a + t + t ≤ n) {e c : Fil n μ}
       rcases hi with hi | hi
       · by_cases hia : a ≤ i.val
         · apply Subtype.ext
-          show cellOf (sortFil e hO) i = cellOf (sortFil c hO) i
+          change cellOf (sortFil e hO) i = cellOf (sortFil c hO) i
           have hi' : a ≤ i.val ∧ i.val < a + t := ⟨hia, hi⟩
           rw [cellOf_sortFil, cellOf_sortFil, sortFun_block _ hO hi', sortFun_block _ hO hi']
           have key : ∀ (s s' : Finset (ℕ ×ₗ ℕ)) (hs : s.card = t) (hs' : s'.card = t), s = s' →
@@ -4077,12 +4117,14 @@ theorem fibInd_signSym {a t : ℕ} (h : a + t + t ≤ n) (c : SYT n μ)
             ext x
             constructor
             · intro hx
-              have : x ∈ cellsIn c.1 a t ∪ cellsIn c.1 (a + t) t := hwin ▸ Finset.mem_union_right _ hx
+              have : x ∈ cellsIn c.1 a t ∪ cellsIn c.1 (a + t) t :=
+                hwin ▸ Finset.mem_union_right _ hx
               rcases Finset.mem_union.1 this with h3 | h3
               · exact absurd hx (Finset.disjoint_left.1 d1 h3)
               · exact h3
             · intro hx
-              have : x ∈ cellsIn c.1 a t ∪ cellsIn c'.1 (a + t) t := hwin.symm ▸ Finset.mem_union_right _ hx
+              have : x ∈ cellsIn c.1 a t ∪ cellsIn c'.1 (a + t) t :=
+                hwin.symm ▸ Finset.mem_union_right _ hx
               rcases Finset.mem_union.1 this with h3 | h3
               · exact absurd hx (Finset.disjoint_left.1 d2 h3)
               · exact h3
@@ -4122,7 +4164,7 @@ theorem Gs_signSym (hZ : NoHoriz (cellsIn c.1 a t)) (hU : NoHoriz (cellsIn c.1 (
       hrs, this, Matrix.mulVec_neg]
 
 theorem signSym_of_mat {G : SYT n μ → ℚ} {p L : ℕ}
-    (hG : ∀ (k : ℕ) (hk : k + 1 < n), p ≤ k → k + 1 < p + L → M (μ := μ) k hk *ᵥ G = - G) :
+    (hG : ∀ (k : ℕ) (hk : k + 1 < n), p ≤ k → k + 1 < p + L → M (μ := μ) k hk *ᵥ G = -G) :
     SignSym p L (ext G) := by
   intro k hk h1 h2
   funext e
@@ -4374,7 +4416,8 @@ theorem stage (hZ : NoHoriz (cellsIn c.1 a t)) (hU : NoHoriz (cellsIn c.1 (a + t
         split_ifs with hc
         · obtain ⟨c1, c2, c3⟩ := hc
           obtain ⟨k1, k2⟩ := pair_class hZ hU hUZ (c3 h1) (c3 h2)
-          exact Lk_eq_zero_of_adj _ S _ q _ (Finset.mem_sdiff.2 ⟨k1, Finset.disjoint_left.1 c2 h1⟩) h2
+          exact Lk_eq_zero_of_adj _ S _ q _
+            (Finset.mem_sdiff.2 ⟨k1, Finset.disjoint_left.1 c2 h1⟩) h2
             (fun hm => Finset.disjoint_left.1 hZU (Finset.mem_sdiff.1 hm).1 k2) rfl
             (fun w hw hm => Finset.disjoint_left.1 hZU (Finset.mem_sdiff.1 hm).1 (hVU w hw))
         · rfl
@@ -4428,7 +4471,7 @@ theorem stage (hZ : NoHoriz (cellsIn c.1 a t)) (hU : NoHoriz (cellsIn c.1 (a + t
           have c3 : insert v (A.erase x) ⊆ Z ∪ Uc :=
             Finset.insert_subset_iff.2 ⟨Finset.mem_union_right _ hvU,
               (Finset.erase_subset _ _).trans hAZU⟩
-          show Lw x A v * Ξ x (insert v (A.erase x)) = _
+          change Lw x A v * Ξ x (insert v (A.erase x)) = _
           rw [hΞ, Finset.sdiff_insert]
           simp only [c1, c2, c3, and_self, ite_true]
         · intro x hx hxn
@@ -4633,7 +4676,8 @@ theorem Ew_sign : ∀ (V : List (ℕ × ℕ)) (Z S : Finset (ℕ × ℕ)),
         (-hk v z Z) * ((-1) ^ V.length * Ew (Z.erase z) V S) := by ring
     rw [e]
     exact mul_nonneg (neg_nonneg.2 (hk_nonpos_of (hb v List.mem_cons_self z hz)))
-      (Ew_sign V _ S fun w hw y hy => hb w (List.mem_cons_of_mem _ hw) y (Finset.mem_of_mem_erase hy))
+      (Ew_sign V _ S fun w hw y hy => hb w (List.mem_cons_of_mem _ hw)
+        y (Finset.mem_of_mem_erase hy))
 
 /-- Removing an old cell while the one directly above it stays gives weight zero. -/
 theorem Ew_eq_zero_of_illegal : ∀ (V : List (ℕ × ℕ)) (Z S : Finset (ℕ × ℕ)) (z z' : ℕ × ℕ),
@@ -4782,7 +4826,8 @@ theorem PosInv.step {S : Finset (ℕ × ℕ)} {V : List (ℕ × ℕ)} {i : ℕ}
       by_cases hk'i : k' = i'
       · subst hk'i; exact Finset.notMem_erase _ _ hmem
       by_cases hk'le : k' ≤ i
-      · exact H.h4 i hiI List.mem_cons_self (by omega) (fun h => hA ⟨by omega, h⟩) k' hk'1 hk'le hmem'
+      · exact H.h4 i hiI List.mem_cons_self (by omega) (fun h => hA ⟨by omega, h⟩)
+          k' hk'1 hk'le hmem'
       · have hup := F1 (by omega) (by rw [hball _ (by omega) (by omega), hball _ (by omega) le_rfl])
         refine down_chain H.h5 (i' - 1 - k') k' hk'1 (by omega) (fun j h1 h2 => ?_) ?_ hmem'
         · rw [hball j (by omega) (by omega), hball k' (by omega) (by omega)]
@@ -5002,7 +5047,8 @@ theorem gW_const (hZ : NoHoriz (cellsIn c0.1 a t)) (hU : NoHoriz (cellsIn c0.1 (
     have := signSym_of_mat (Gs_signSym h c0 hZ hU t le_rfl)
     rw [Nat.add_sub_cancel] at this
     simpa [Gs, Qp_top] using this
-  have hsN : SignSym (a + t) t (ext g) := signSym_of_mat fun k hk h1 h2 => gW_neg_new h c0 hZ hU k hk h1 h2
+  have hsN : SignSym (a + t) t (ext g) :=
+    signSym_of_mat fun k hk h1 h2 => gW_neg_new h c0 hZ hU k hk h1 h2
   have key : ∀ e : SYT n μ, g e = ext g (canon a t h e.1) := by
     intro e
     have he1 := isStd_sortFil e.2 hO
@@ -5048,7 +5094,8 @@ theorem canon_slice {β : Nat.Partition (a + t)} (h0 : Sh c0 (a + t) β) {c : SY
   have hag := agreeOut_of_canon h hc
   have hpre : ∀ i : Fin n, i.val < a → c.1 i = c0.1 i := fun i hi => hag i (by omega)
   have hcells := (canon_eq_iff h hag).1 hc
-  refine ⟨by simp only [d0]; exact ite_eq_left_iff.2 fun hP => absurd hpre hP, fun i => ⟨fun hi => ?_, fun hi => ?_⟩⟩
+  refine ⟨by simp only [d0]; exact ite_eq_left_iff.2 fun hP => absurd hpre hP,
+     fun i => ⟨fun hi => ?_, fun hi => ?_⟩⟩
   · by_cases hia : i.val < a
     · have : cellOf c.1 i = cellOf c0.1 i := by simp only [cellOf]; rw [hpre i hia]
       rw [this]; exact (h0 i).1 hi
@@ -5144,7 +5191,8 @@ theorem trace_eq_sum {d : SYT n μ → ℚ} (hd : PrefInv a d) :
 /-- A column whose new strip has two cells in a row has zero trace. -/
 theorem col_trace_zero (hn : a + t + t = n) {d : SYT n μ → ℚ} (hd : PrefInv a d)
     (hpair : ∀ c : SYT n μ, d c ≠ 0 → Sh c (a + t) β → ∃ x : ℕ × ℕ, x ∈ μ ∧ (x.1, x.2 + 1) ∈ μ ∧
-      x ∉ (YoungDiagram.ofPartition β).cells ∧ (x.1, x.2 + 1) ∉ (YoungDiagram.ofPartition β).cells) :
+      x ∉ (YoungDiagram.ofPartition β).cells ∧
+        (x.1, x.2 + 1) ∉ (YoungDiagram.ofPartition β).cells) :
     Matrix.trace (Pj (μ := μ) d β * SQ (a + t) t h * rep n μ (blockSwap a t)) = 0 := by
   rw [trace_eq_sum h β hd]
   refine Finset.sum_eq_zero fun c _ => ?_
@@ -5197,7 +5245,8 @@ def lch (k : ℕ) (hk : k ≤ a) : Nat.Partition k :=
   (prefixDiagram R k).toPartition (card_prefixDiagram R hk)
 
 theorem mem_lch {k : ℕ} {hk : k ≤ a} {x : ℕ × ℕ} :
-    x ∈ (YoungDiagram.ofPartition (lch R k hk)).cells ↔ ∃ j : Fin a, j.val < k ∧ cellOf R.1 j = x := by
+    x ∈ (YoungDiagram.ofPartition (lch R k hk)).cells ↔
+      ∃ j : Fin a, j.val < k ∧ cellOf R.1 j = x := by
   rw [lch, YoungDiagram.ofPartition_toPartition, mem_prefixDiagram_iff]
 
 /-- The Gelfand–Tsetlin chain projector of the reference tableau. -/
@@ -5450,7 +5499,8 @@ theorem SuppIn.sum {P : Perm (Fin n) → Prop} {ι : Type*} (s : Finset ι)
   | empty => intro g hg; simp at hg
   | insert i s hi ih =>
     rw [Finset.sum_insert hi]
-    exact (hx i (Finset.mem_insert_self _ _)).add (ih fun j hj => hx j (Finset.mem_insert_of_mem hj))
+    exact (hx i (Finset.mem_insert_self _ _)).add
+      (ih fun j hj => hx j (Finset.mem_insert_of_mem hj))
 
 theorem suppIn_bla {N : ℕ} (hN : N ≤ n) (x : MonoidAlgebra ℂ (Perm (Fin N))) :
     SuppIn (PresN N) (blockLeftAlg hN x) := by
@@ -5549,7 +5599,8 @@ noncomputable def filOfList (L : List (ℕ × ℕ)) (hlen : L.length = n) (hnd :
       (List.getElem_mem _))⟩ : μ.cells))
     ⟨fun i j hij => Fin.ext ((List.Nodup.getElem_inj_iff hnd).1 (congrArg Subtype.val hij)),
       fun x => by
-        obtain ⟨k, hk, hkx⟩ := List.mem_iff_getElem.1 ((hmem x.1).2 ((YoungDiagram.mem_cells _).1 x.2))
+        obtain ⟨k, hk, hkx⟩ :=
+          List.mem_iff_getElem.1 ((hmem x.1).2 ((YoungDiagram.mem_cells _).1 x.2))
         exact ⟨⟨k, by omega⟩, Subtype.ext hkx⟩⟩
 
 section FilOfList
@@ -5589,9 +5640,9 @@ theorem Vr_eq_ofFn {a t : ℕ} (h : a + t + t ≤ n) (c : SYT n μ) : ∀ (j : �
     rw [Vr, Vr_eq_ofFn h c j (by omega), List.ofFn_succ]
     refine List.cons_eq_cons.2 ⟨congrArg _ (Fin.ext ?_), congrArg List.ofFn (funext fun i =>
       congrArg _ (Fin.ext ?_))⟩
-    · show a + t + t - j - 1 = a + t + t - (j + 1) + 0
+    · change a + t + t - j - 1 = a + t + t - (j + 1) + 0
       omega
-    · show a + t + t - j + i.val = a + t + t - (j + 1) + (i.val + 1)
+    · change a + t + t - j + i.val = a + t + t - (j + 1) + (i.val + 1)
       omega
 
 /-! ### Column-major lists -/
@@ -5690,9 +5741,11 @@ theorem colX_value
     (hγβ : (YoungDiagram.ofPartition γ).cells ⊆ (YoungDiagram.ofPartition β).cells)
     (hβν : (YoungDiagram.ofPartition β).cells ⊆ (YoungDiagram.ofPartition ν).cells)
     (LO LN : List (ℕ × ℕ)) (hLOn : LO.Nodup)
-    (hLOm : ∀ x, x ∈ LO ↔ x ∈ (YoungDiagram.ofPartition β).cells \ (YoungDiagram.ofPartition γ).cells)
+    (hLOm : ∀ x, x ∈ LO ↔
+      x ∈ (YoungDiagram.ofPartition β).cells \ (YoungDiagram.ofPartition γ).cells)
     (hLOl : LO.Pairwise fun x y => ¬ y ≤ x) (hLNn : LN.Nodup)
-    (hLNm : ∀ x, x ∈ LN ↔ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition β).cells)
+    (hLNm : ∀ x, x ∈ LN ↔
+      x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition β).cells)
     (hLNl : LN.Pairwise fun x y => ¬ y ≤ x)
     (hZ : NoHoriz ((YoungDiagram.ofPartition β).cells \ (YoungDiagram.ofPartition γ).cells))
     (hU : NoHoriz ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition β).cells)) :
@@ -5756,24 +5809,24 @@ theorem colX_value
     simp only [List.length_append, refList_length, hLOlen]
   have hPA : PA (refT γ) c0 a := by
     intro i j hij hj
-    show cellOf (filOfList L hlen hnd hmem) i = _
+    change cellOf (filOfList L hlen hnd hmem) i = _
     rw [cellOf_filOfList]
     simp only [hL]
-    rw [List.getElem_append_left (by omega), List.getElem_append_left (by rw [refList_length]; omega),
-      refList_getElem]
+    rw [List.getElem_append_left (by omega),
+      List.getElem_append_left (by rw [refList_length]; omega), refList_getElem]
     congr 1; exact Fin.ext (by simp; omega)
   have hO : cellsIn c0.1 a t = B \ Γ := by
     ext x
-    show x ∈ cellsIn (filOfList L hlen hnd hmem) a t ↔ _
+    change x ∈ cellsIn (filOfList L hlen hnd hmem) a t ↔ _
     rw [mem_cellsIn_filOfList, hL, List.append_assoc, List.drop_left' (refList_length γ),
       List.take_left' hLOlen, hLOm]
   have hN : cellsIn c0.1 (a + t) t = Nν \ B := by
     ext x
-    show x ∈ cellsIn (filOfList L hlen hnd hmem) (a + t) t ↔ _
+    change x ∈ cellsIn (filOfList L hlen hnd hmem) (a + t) t ↔ _
     rw [mem_cellsIn_filOfList, hL, List.drop_left' hlen1, List.take_of_length_le (by omega), hLNm]
   have hSh : Sh c0 (a + t) β := by
     intro i
-    show i.val < a + t ↔ cellOf (filOfList L hlen hnd hmem) i ∈ B
+    change i.val < a + t ↔ cellOf (filOfList L hlen hnd hmem) i ∈ B
     rw [cellOf_filOfList]
     simp only [hL]
     by_cases hi : i.val < a + t
@@ -5790,10 +5843,10 @@ theorem colX_value
       rw [List.getElem_ofFn]
       have e1 : cellOf c0.1 ⟨a + t + t - t + k, by simp at h1; omega⟩ = L[a + t + k]'(by
           rw [hlen]; simp at h1; omega) := by
-        show cellOf (filOfList L hlen hnd hmem) _ = _
+        change cellOf (filOfList L hlen hnd hmem) _ = _
         rw [cellOf_filOfList]
         congr 1
-        show a + t + t - t + k = a + t + k
+        change a + t + t - t + k = a + t + k
         omega
       rw [e1]
       simp only [hL]
@@ -5805,8 +5858,8 @@ theorem colX_value
     intro x hx z hz hxz
     exact (Finset.mem_sdiff.1 hx).2
       ((YoungDiagram.ofPartition β).isLowerSet hxz (Finset.mem_sdiff.1 hz).1)
-  rw [dRQ_eq_d0 _ c0 hPA, col_trace hn.le c0 hn (by rw [hO]; exact hZ) (by rw [hN]; exact hU) hUZ hSh,
-    hO, hVr, hOcard]
+  rw [dRQ_eq_d0 _ c0 hPA,
+    col_trace hn.le c0 hn (by rw [hO]; exact hZ) (by rw [hN]; exact hU) hUZ hSh, hO, hVr, hOcard]
   have he : Even ((t - 1) * t) := by rw [mul_comm]; exact Nat.even_mul_pred_self t
   rw [he.neg_one_pow, one_mul]
 
@@ -5947,7 +6000,8 @@ theorem stageD_q : stageD D r q = D := by
 
 include hr hq in
 theorem stageD_succ {j : ℕ} (hj : j < q) :
-    (stageD D r (j + 1)).cells = insert (r, j) (stageD D r j).cells ∧ (r, j) ∉ (stageD D r j).cells := by
+    (stageD D r (j + 1)).cells = insert (r, j) (stageD D r j).cells ∧
+      (r, j) ∉ (stageD D r j).cells := by
   have hrj : (r, j) ∈ D := by rw [mem_D_iff hr hq]; exact Or.inr ⟨rfl, hj⟩
   refine ⟨?_, fun h => by rw [mem_stageD] at h; omega⟩
   ext x
@@ -6246,7 +6300,8 @@ theorem Kν_other {ν : YoungDiagram} (hcard : ν.card = D.card) (hne : ν ≠ D
       exact Finset.insert_subset ((YoungDiagram.mem_cells _).2
         (YoungDiagram.mem_iff_lt_rowLen.2 (by omega))) hv.1
     apply hne
-    have := Finset.eq_of_subset_of_card_le hsub (by rw [← YoungDiagram.card, ← YoungDiagram.card, hcard])
+    have := Finset.eq_of_subset_of_card_le hsub
+      (by rw [← YoungDiagram.card, ← YoungDiagram.card, hcard])
     ext x
     rw [this]
   rcases Nat.lt_or_ge m 1 with hm0 | hm1
@@ -6658,7 +6713,8 @@ theorem spechtChar_one_real {n : ℕ} (ν : Nat.Partition n) :
 
 /-- The real coefficient of `ν` in the certificate. -/
 noncomputable def coefF {n : ℕ} (P : PeelData n) (ν : Nat.Partition n) : ℝ :=
-  (Module.finrank ℂ (spechtSpace ν) : ℝ) ^ 2 / (Fintype.card (SYT n (YoungDiagram.ofPartition ν)) : ℝ) *
+  (Module.finrank ℂ (spechtSpace ν) : ℝ) ^ 2 /
+    (Fintype.card (SYT n (YoungDiagram.ofPartition ν)) : ℝ) *
     ((Kν P.D P.r P.q (YoungDiagram.ofPartition ν) : ℚ) : ℝ)
 
 theorem coefF_eq {n : ℕ} (P : PeelData n) (ν : Nat.Partition n) :
@@ -6702,7 +6758,8 @@ theorem sum_coefF {n : ℕ} (P : PeelData n) : ∑ ν, coefF P ν = 0 := by
 end Seminormal
 
 /-- **Weak peeling**: a partition whose smallest part is below its height is dominated, for
-every positive semidefinite matrix, by a fixed convex combination of partitions of smaller height. -/
+every positive semidefinite matrix, by a fixed convex combination of partitions of
+smaller height. -/
 theorem weak_peeling_immanant_le {n : ℕ} (hn : 1 ≤ n) (p : Nat.Partition n)
     (hh : 2 ≤ p.parts.card) (hsmall : ∃ a ∈ p.parts, a < p.parts.card) :
     ∃ w : Nat.Partition n → ℝ, (∀ ν, 0 ≤ w ν) ∧ (∑ ν, w ν = 1) ∧
@@ -6807,7 +6864,8 @@ theorem height_descent_of_minHeight_maximizer {n : ℕ} (hn : 1 ≤ n) {A : Matr
   rw [p.parts_sum, smul_eq_mul] at this
   exact this
 
-/-- **Bounded height**: some maximizer of least height has height at most `√n` and every row at least
+/-- **Bounded height**: some maximizer of least height has height at most `√n` and every row
+at least
 as long as its height. -/
 theorem exists_boundedHeight_maximizer {n : ℕ} (hn : 1 ≤ n) {A : Matrix (Fin n) (Fin n) ℂ}
     (hA : A.PosSemidef) :

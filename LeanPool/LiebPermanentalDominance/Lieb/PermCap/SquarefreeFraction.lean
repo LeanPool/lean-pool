@@ -35,7 +35,8 @@ over ordered partitions `(S_0, …, S_{m-1})` of `C` of `∏_j wt(r_j, S_j)`. Wh
 * Peeling off `S_0 = T`, induction, AM–GM and `ε → 0` give the recursion for `K`.
 
 The product `K` telescopes to `∏_i λ_i! / λ_i^{λ_i}`, and the flag integral of
-`Lieb.PermCap.FlagIntegral` integrates the one-flag bound to the sharp squarefree fraction inequality.
+`Lieb.PermCap.FlagIntegral` integrates the one-flag bound to the sharp
+squarefree fraction inequality.
 -/
 
 public section
@@ -279,7 +280,7 @@ theorem re_star_dotProduct_comm {n : Type*} [Fintype n] (u v : n → ℂ) :
     Complex.conj_re, Complex.conj_im]
   exact sum_congr rfl fun _ _ => by ring
 
-/-- The variational bound `2 Re x^* b - x^* X x ≤ y^* b` for `X ⪰ 0` and `X y = b`. -/
+/-- The variational bound `2 Re x^* b - x^* X x ≤ y^* b` for `X ≽ 0` and `X y = b`. -/
 theorem variational {n : Type*} [Fintype n] {X : Matrix n n ℂ} (hX : X.PosSemidef)
     {y b : n → ℂ} (hy : X *ᵥ y = b) (x : n → ℂ) :
     2 * (star x ⬝ᵥ b).re - (star x ⬝ᵥ X *ᵥ x).re ≤ (star y ⬝ᵥ b).re := by
@@ -304,7 +305,7 @@ theorem det_sub_vecMulVec {n : Type*} [Fintype n] [DecidableEq n] {X : Matrix n 
     intro y hy
     ext a c
     rw [Matrix.neg_apply, vecMulVec_apply, ← congrFun hy a]
-    simp only [mul_apply, vecMulVec_apply, Pi.neg_apply, mulVec, dotProduct, Finset.sum_mul,
+    simp only [Matrix.mul_apply, vecMulVec_apply, Pi.neg_apply, mulVec, dotProduct, Finset.sum_mul,
       ← Finset.sum_neg_distrib]
     exact sum_congr rfl fun k _ => by ring
   have h0 := h0' _ hXb
@@ -621,7 +622,8 @@ theorem exists_balanced (W : Matrix (Fin d) (Fin N) ℂ) {m : ℕ} (r : Fin m �
   have hκ0 : 0 < κ := hκ ▸ mul_pos (Real.exp_pos _) (by linarith)
   have hκ1 : κ < 1 := by
     have h := Real.add_one_lt_exp (show -ε ≠ 0 by linarith)
-    calc κ < Real.exp ε * Real.exp (-ε) := hκ ▸ mul_lt_mul_of_pos_left (by linarith) (Real.exp_pos _)
+    calc κ < Real.exp ε * Real.exp (-ε) :=
+      hκ ▸ mul_lt_mul_of_pos_left (by linarith) (Real.exp_pos _)
       _ = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
   have hP0 : 0 < pot W r C 0 := hD.trans_le (D_le_pot W r C 0)
   have hiter : ∀ k : ℕ, ∃ t, pot W r C t ≤ κ ^ k * pot W r C 0 := by
@@ -811,7 +813,8 @@ theorem E_comp_rev (W : Matrix (Fin d) (Fin N) ℂ) (m : ℕ) (r : Fin m → ℕ
 /-! ### Back to the Young diagram -/
 
 theorem sum_colLen (p : Nat.Partition n) :
-    ∑ j : Fin ((YoungDiagram.ofPartition p).rowLen 0), (YoungDiagram.ofPartition p).colLen j = n := by
+    ∑ j : Fin ((YoungDiagram.ofPartition p).rowLen 0),
+      (YoungDiagram.ofPartition p).colLen j = n := by
   set μ := YoungDiagram.ofPartition p
   rw [Fin.sum_univ_eq_sum_range (fun j => μ.colLen j)]
   have h := YoungAux.card_eq_sum_rowLen μ.transpose (m := μ.rowLen 0)
@@ -843,7 +846,7 @@ theorem disjointMinorSum_eq_E (p : Nat.Partition n) (d : ℕ)
       ∑ S : {S : Fin (μ.rowLen 0) → Finset (Fin n) // ∀ j, (S j).card = c j}, G S.1 := by
     unfold disjointMinorSum
     refine Fintype.sum_equiv Equiv.subtypePiEquivPi.symm _ (fun S => G S.1) fun S => ?_
-    show _ = G (fun j => (S j).1)
+    change _ = G (fun j => (S j).1)
     simp only [G]
     split_ifs
     · refine prod_congr rfl fun j _ => ?_
@@ -873,7 +876,7 @@ theorem flagMinorProd_re_eq (p : Nat.Partition n) (d : ℕ)
     fun j => ((YoungDiagram.ofPartition p).colLen_anti 0 j (Nat.zero_le _)).trans hcol
   have hWW : W * Wᴴ = colGramSum W univ := by
     ext a b
-    simp [colGramSum, mul_apply, Matrix.sum_apply, vecMulVec_apply]
+    simp [colGramSum, Matrix.mul_apply, Matrix.sum_apply, vecMulVec_apply]
   have h : flagMinorProd p d hcol (W * Wᴴ) =
       ∏ j : Fin ((YoungDiagram.ofPartition p).rowLen 0),
         ((Z W ((YoungDiagram.ofPartition p).colLen j) univ : ℝ) : ℂ) := by
@@ -1003,7 +1006,7 @@ theorem schurPoly_eigenvalues_congr {n : ℕ} (μ : YoungDiagram) {M M' : Matrix
   subst h
   rfl
 
-/-- **The sharp squarefree fraction inequality**: for `A ⪰ 0` with spectrum `α`,
+/-- **The sharp squarefree fraction inequality**: for `A ≽ 0` with spectrum `α`,
 `f^p I_p(A) ≤ s_p(α) ∏_i λ_i! / λ_i^{λ_i}`. -/
 theorem spechtChar_one_mul_normImmanant_le_squarefreeFrac_mul_schurPoly {n : ℕ}
     (p : Nat.Partition n) {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef) :
@@ -1049,7 +1052,8 @@ theorem spechtChar_one_mul_normImmanant_le_squarefreeFrac_mul_schurPoly {n : ℕ
           ∂unitaryHaar n) := mul_le_mul_of_nonneg_left hmono hs1
     _ = _ := by ring
 
-/-- The sharp squarefree fraction inequality divided by `f^p = χ^p(1) > 0`: `I_p(A) ≤ s_p(α) ∏_i (λ_i!/λ_i^{λ_i}) / f^p`. -/
+/-- The sharp squarefree fraction inequality divided by `f^p = χ^p(1) > 0`:
+`I_p(A) ≤ s_p(α) ∏_i (λ_i!/λ_i^{λ_i}) / f^p`. -/
 theorem normImmanant_le_squarefreeFrac_mul_schurPoly_div {n : ℕ} (p : Nat.Partition n)
     {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef) :
     (normImmanant p A).re ≤

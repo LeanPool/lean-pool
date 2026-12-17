@@ -1496,7 +1496,7 @@ section HodgeDual
 
 variable {L : Type*} [Fintype L] [DecidableEq L] {n : ℕ}
 
-/-- The kernel form `Θ(P) = ∑ a(e) ā(e') w̄(g) w(π_M(c, g)) P(e, e', c, g)`. -/
+/-- The kernel form `Θ(P) = ∑ a(e) ā(e') bar(w)(g) w(π_M(c, g)) P(e, e', c, g)`. -/
 @[expose] noncomputable def thetaP (a : (L → Fin (n + 2)) → ℂ) (w : (Fin (n + 2) → Fin (n + 2)) → ℂ)
     (M : L → Option (Fin (n + 2)))
     (P : (L → Fin (n + 2)) → (L → Fin (n + 2)) → (L → Fin (n + 2)) → (Fin (n + 2) → Fin (n + 2)) → ℂ) :

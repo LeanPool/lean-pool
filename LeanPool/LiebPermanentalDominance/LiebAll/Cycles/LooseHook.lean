@@ -38,8 +38,8 @@ theorem extra_tenth (hh : 12 ≤ h) (hw : h ≤ w) (hq : h ≤ q) :
   unfold extra
   linarith only [he,hu]
 
-theorem positive_sum_le (u : Fin h → ℝ) (hu : ∀ i, (h:ℝ) ≤ u i)
-    (hs : h*h ≤ n) (he : ∑ i, u i = (n:ℝ)) :
+theorem positive_sum_le (u : Fin h → ℝ) (hu : ∀ i, (h : ℝ) ≤ u i)
+    (hs : h * h ≤ n) (he : ∑ i, u i = (n : ℝ)) :
     (∑ i, max ((h:ℝ)*u i - ∑ j, u j) 0) ≤ h*((n:ℝ)-h*h) := by
   have ht : (h:ℝ)*h ≤ n := by exact_mod_cast hs
   have hi (i : Fin h) (_ : i ∈ univ) :
@@ -117,8 +117,8 @@ the log hook product. -/
       (rect 0 h ^ h)^2 * n.factorial^h * lower ((4*n+h*h)*h) 5)
 
 private theorem loose_log (hr : r < h)
-    (ht : (rect q h ^ (h-r) * rect (q+1) h ^ r)^2 * scale ≤
-      (rect 0 h ^ h)^2 * n.factorial^h * lower ((4*n+h*h)*h) 5) :
+    (ht : (rect q h ^ (h - r) * rect (q + 1) h ^ r) ^ 2 * scale ≤
+      (rect 0 h ^ h) ^ 2 * n.factorial ^ h * lower ((4 * n + h * h) * h) 5) :
     2 * (((h:ℝ)-r)*log (rect q h : ℝ) + r*log (rect (q+1) h : ℝ) -
         h*log (rect 0 h : ℝ)) ≤
       h * log (n.factorial : ℝ) + (4*(n:ℝ)+h*h)*h/5 := by
@@ -142,7 +142,7 @@ private theorem loose_log (hr : r < h)
   linarith only [hl]
 
 theorem looseCheck_sound (μ : YoungDiagram) (hn : μ.card = n) (hμ : μ.colLen 0 ≤ h)
-    (hh : 12 ≤ h) (hs : h*h ≤ n) (hu : ∀ i : Fin h, h ≤ μ.rowLen i)
+    (hh : 12 ≤ h) (hs : h * h ≤ n) (hu : ∀ i : Fin h, h ≤ μ.rowLen i)
     (hw : μ.rowLen 0 ≤ w) (ht : looseCheck n h w = true) :
     (n.factorial : ℝ) / (sytCount μ : ℝ)^2 ≤ exp n := by
   obtain ⟨hc,hr⟩ := Bool.and_eq_true_iff.mp ht

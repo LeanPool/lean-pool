@@ -15,12 +15,14 @@ public section
 
 namespace Lieb.Phase
 open Finset LiebAll.Cycles
-open scoped ComplexConjugate Classical
+open scoped ComplexConjugate
 
 variable {a b : ℕ} {k : Fin b → ℕ} {ι : Type*}
 
+open scoped Classical in
 abbrev Fixed (a b : ℕ) := (Fin a × Bool) ⊕ Fin b
 
+open scoped Classical in
 @[expose] def arrange (a : ℕ) (k : Fin b → ℕ) : Fixed a b ⊕ Slots k → Circuit a k
   | .inl (.inl x) => .inl x
   | .inl (.inr l) => .inr ⟨l,0⟩
@@ -28,6 +30,7 @@ abbrev Fixed (a b : ℕ) := (Fin a × Bool) ⊕ Fin b
   | .inr (.inl (.inr l)) => .inr ⟨l,Fin.last _⟩
   | .inr (.inr ⟨l,t⟩) => .inr ⟨l,t.succ.succ.castSucc⟩
 
+open scoped Classical in
 theorem arrange_surjective (a : ℕ) (k : Fin b → ℕ) : Function.Surjective (arrange a k) := by
   rintro (x|⟨l,t⟩)
   · exact ⟨.inl (.inl x),rfl⟩
@@ -41,6 +44,7 @@ theorem arrange_surjective (a : ℕ) (k : Fin b → ℕ) : Function.Surjective (
       | zero => exact ⟨.inr (.inl (.inl l)),rfl⟩
       | succ t => exact ⟨.inr (.inr ⟨l,t⟩),rfl⟩
 
+open scoped Classical in
 noncomputable def arrangeEquiv (a : ℕ) (k : Fin b → ℕ) : Fixed a b ⊕ Slots k ≃ Circuit a k :=
   Equiv.ofBijective (arrange a k) <| (Fintype.bijective_iff_surjective_and_card _).mpr
     ⟨arrange_surjective a k, by
@@ -49,6 +53,7 @@ noncomputable def arrangeEquiv (a : ℕ) (k : Fin b → ℕ) : Fixed a b ⊕ Slo
         card_univ, smul_eq_mul]
       omega⟩
 
+open scoped Classical in
 theorem cycle_chain (D : Matrix ι ι ℂ) {m : ℕ} (v : Fin (m+3) → ι) :
     (∏ i, D (v i) (v (i+1))) =
     D (v 0) (v ((0 : Fin (m+1)).succ.castSucc)) *
@@ -65,16 +70,20 @@ theorem cycle_chain (D : Matrix ι ι ℂ) {m : ℕ} (v : Fin (m+3) → ι) :
     | last => rw [Fin.snoc_last]; rfl
     | cast t => rw [Fin.snoc_castSucc]; rfl
 
+open scoped Classical in
 @[expose] noncomputable def shortTerm (D : Matrix ι ι ℂ) (f : Fixed a b ↪ ι) :=
   ∏ i, D (f (.inl (i,false))) (f (.inl (i,true))) *
     D (f (.inl (i,true))) (f (.inl (i,false)))
 
+open scoped Classical in
 @[expose] noncomputable def pivot (D : Matrix ι ι ℂ) (f : Fixed a b ↪ ι)
     (l : Fin b) (j : Rest f) := D (f (.inr l)) j
 
+open scoped Classical in
 @[expose] noncomputable def restrict (D : Matrix ι ι ℂ) (f : Fixed a b ↪ ι) :=
   D.submatrix (fun i : Rest f => i.val) (fun i : Rest f => i.val)
 
+open scoped Classical in
 theorem split_term (D : Matrix ι ι ℂ) (hd : ∀ i j, D i j = conj (D j i))
     (f : Fixed a b ↪ ι) (g : Slots k ↪ Rest f)
     (v : Circuit a k ↪ ι) (hv : ∀ i, v (arrange a k i) = combine f g i) :
@@ -109,6 +118,7 @@ theorem split_term (D : Matrix ι ι ℂ) (hd : ∀ i j, D i j = conj (D j i))
 
 variable [Fintype ι] [DecidableEq ι]
 
+open scoped Classical in
 theorem sum_circuit (D : Matrix ι ι ℂ) (hd : ∀ i j, D i j = conj (D j i))
     (a : ℕ) (k : Fin b → ℕ) :
     (∑ v : Circuit a k ↪ ι, ∏ i, D (v i) (v (circuitPerm a k i))) =

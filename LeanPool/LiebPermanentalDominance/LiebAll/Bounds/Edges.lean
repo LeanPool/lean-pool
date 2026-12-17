@@ -15,9 +15,9 @@ public section
 
 namespace Lieb.Phase
 open Finset Matching
-open scoped Classical
 variable {a b n : ℕ}
 
+open scoped Classical in
 def endsEquiv (a b : ℕ) : (Fin a ⊕ Fin b) × Bool ≃ Fixed a b ⊕ Fin b where
   toFun
     | (.inl i,t) => .inl (.inl (i,t))
@@ -30,18 +30,22 @@ def endsEquiv (a b : ℕ) : (Fin a ⊕ Fin b) × Bool ≃ Fixed a b ⊕ Fin b wh
   left_inv := by rintro ⟨(i|i),(_|_)⟩ <;> rfl
   right_inv := by rintro ((⟨i,t⟩|i)|i) <;> rfl
 
+open scoped Classical in
 def point (v : Fixed a b ⊕ Fin b ↪ Fin n) (j : Fin (a+b)) (t : Bool) :=
   v (endsEquiv a b (finSumFinEquiv.symm j, t))
 
+open scoped Classical in
 theorem point_inj (v : Fixed a b ⊕ Fin b ↪ Fin n) {i j : Fin (a+b)} {s t : Bool}
     (h : point v i s = point v j t) : i = j ∧ s = t := by
   have he := (endsEquiv a b).injective (v.injective h)
   exact ⟨finSumFinEquiv.symm.injective (congrArg Prod.fst he), congrArg Prod.snd he⟩
 
+open scoped Classical in
 def edgeList (v : Fixed a b ⊕ Fin b ↪ Fin n) : Fin (a+b) ↪ Fin n × Fin n :=
   ⟨fun j => (point v j false,point v j true),
     fun _ _ h => (point_inj v (congrArg Prod.fst h)).1⟩
 
+open scoped Classical in
 theorem edgeList_inj : Function.Injective (@edgeList a b n) := by
   intro v w h
   apply DFunLike.ext; intro i
@@ -54,6 +58,7 @@ theorem edgeList_inj : Function.Injective (@edgeList a b n) := by
   · exact congrArg Prod.fst he
   · exact congrArg Prod.snd he
 
+open scoped Classical in
 theorem edgeList_mem (v : Fixed a b ⊕ Fin b ↪ Fin n) :
     univ.map (edgeList v) ∈ matchings n (a+b) := by
   rw [mem_matchings]
@@ -70,13 +75,16 @@ theorem edgeList_mem (v : Fixed a b ⊕ Fin b ↪ Fin n) :
     rcases hx with rfl|rfl <;> rcases hy with hy|hy <;>
       exact h (congrArg (edgeList v) (point_inj v hy).1)
 
+open scoped Classical in
 @[expose] noncomputable def edgeProduct (w : Fin n × Fin n → ℝ) (v : Fixed a b ⊕ Fin b ↪ Fin n) :=
   (∏ i, w (v (.inl (.inl (i,false))), v (.inl (.inl (i,true))))) *
     ∏ i, w (v (.inl (.inr i)), v (.inr i))
 
+open scoped Classical in
 @[expose] noncomputable def saving (n r : ℕ) : ℝ :=
   ((n/2).descFactorial r : ℝ) / ((n/2 : ℕ) : ℝ)^r
 
+open scoped Classical in
 theorem edges_bound (hb : a+b ≤ n/2) (w : Fin n × Fin n → ℝ) (hw : ∀ e, 0 ≤ w e) :
     ∑ v : Fixed a b ⊕ Fin b ↪ Fin n, edgeProduct w v ≤
       saving n (a+b) * (∑ e ∈ edges n, w e)^(a+b) := by

@@ -11,13 +11,14 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # Jucys–Murphy content eigenvalues, column positivity, and the `C_* = 20` estimate
 
-This file proves the representation-theoretic core of the ordinary Pieri eigenvalue formula in `paper/paper.tex`, the sum-of-squares form of the column inequality, and the elementary identities and the numerical estimate of the
-rectangle test at `C_* = 20`.
+This file proves the representation-theoretic core of the ordinary Pieri eigenvalue formula in
+`paper/paper.tex`, the sum-of-squares form of the column inequality, and the elementary identities
+and the numerical estimate of the rectangle test at `C_* = 20`.
 
 It does **not** prove the compressed matching-average identity
 `e_p ∏_j (z + J_j) e_p = z^{\overline p} e_p F_z e_p`, the Pieri branching rule, the rational
-identity in `paper/paper.tex`, the width-drop theorem in `paper/paper.tex` for normalized immanants, or the two-row
-dominance theorem of James and Liebeck.
+identity and width-drop theorem for normalized immanants in `paper/paper.tex`, or the
+two-row dominance theorem of James and Liebeck.
 
 ## Main definitions
 
@@ -65,7 +66,8 @@ open Equiv MonoidAlgebra
 @[expose] noncomputable def transpositionSum (n : ℕ) : MonoidAlgebra ℂ (Perm (Fin n)) :=
   ∑ j, jucysMurphy n j
 
-/-- The sum `∑_{a, b} (a b)` over all ordered pairs, including the `n` diagonal terms `(a a) = 1`. -/
+/-- The sum `∑_{a, b} (a b)` over all ordered pairs, including the `n` diagonal terms
+`(a a) = 1`. -/
 @[expose] noncomputable def swapSum (n : ℕ) : MonoidAlgebra ℂ (Perm (Fin n)) :=
   ∑ a : Fin n, ∑ b : Fin n, MonoidAlgebra.single (Equiv.swap a b) 1
 
@@ -289,10 +291,11 @@ end YoungTab
 
 /-- Double counting: if `(R, C)` is injective and exactly `C b` elements share `R b` with a smaller
 `C`-value, then the number of ordered pairs with equal `R` is `card + 2 ∑ C`. -/
-theorem sum_sum_ite_eq_of_count {α : Type*} [Fintype α] [DecidableEq α] (R C : α → ℕ)
+theorem sum_sum_ite_eq_of_count {α : Type*} [Fintype α] (R C : α → ℕ)
     (hinj : ∀ a b, R a = R b → C a = C b → a = b)
     (hcount : ∀ b, (Finset.univ.filter fun a => R a = R b ∧ C a < C b).card = C b) :
     ∑ a, ∑ b, (if R a = R b then (1 : ℂ) else 0) = Fintype.card α + 2 * ∑ b, (C b : ℂ) := by
+  classical
   have hpt : ∀ a b, (if R a = R b then (1 : ℂ) else 0) = (if a = b then 1 else 0) +
       (if R a = R b ∧ C a < C b then 1 else 0) + (if R b = R a ∧ C b < C a then 1 else 0) := by
     intro a b
@@ -440,7 +443,8 @@ theorem blockEquiv_inl_eq_castLE {m : ℕ} (hm : m ≤ n) (i : Fin m) :
   ext
   simp [blockEquiv]
 
-/-- The standard embedding `ℂ[S_m] → ℂ[S_n]` sends `∑_{i < j < m} (i j)` to the partial transposition
+/-- The standard embedding `ℂ[S_m] → ℂ[S_n]` sends `∑_{i < j < m} (i j)` to the
+partial transposition
 sum. -/
 theorem blockLeftAlg_transpositionSum {m : ℕ} (hm : m ≤ n) :
     blockLeftAlg hm (transpositionSum m) = partialTranspositionSum n m := by
@@ -466,7 +470,8 @@ theorem blockLeftAlg_transpositionSum {m : ℕ} (hm : m ≤ n) :
       refine ⟨Fin.castLE hm i, Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩, Fin.ext rfl⟩
       exact (Finset.mem_filter.1 hi).2
     · intro i _
-      rw [blockLeftAlg_single, blockPerm_swap_one, blockEquiv_inl_eq_castLE, blockEquiv_inl_eq_castLE]
+      rw [blockLeftAlg_single, blockPerm_swap_one,
+        blockEquiv_inl_eq_castLE, blockEquiv_inl_eq_castLE]
       rfl
 
 theorem jucysMurphy_eq_sub (j : Fin n) :
@@ -507,7 +512,8 @@ theorem contentSum_sub_contentSum_of_cells_eq_insert {m : ℕ} (β : Nat.Partiti
     contentSum γ - contentSum β = (x.2 : ℤ) - x.1 := by
   rw [contentSum, contentSum, h, Finset.sum_insert hx, add_sub_cancel_right]
 
-/-- A product of elements each acting on `v` by a scalar acts on `v` by the product of the scalars. -/
+/-- A product of elements each acting on `v` by a scalar acts on `v` by the
+product of the scalars. -/
 theorem ofFn_prod_mul_eq_smul {A : Type*} [Ring A] [Algebra ℂ A] {p : ℕ} (f : Fin p → A)
     (s : Fin p → ℂ) {v : A} (h : ∀ i, f i * v = s i • v) :
     (List.ofFn f).prod * v = (∏ i, s i) • v := by
@@ -613,7 +619,8 @@ section RectangleTest
 (c - l - 1) (y+1)^{\overline l}`. -/
 theorem mul_risingProd_eq (y c : ℝ) (l : ℕ) :
     (y + c) * ∏ i ∈ Finset.range l, (y + 1 + i) =
-      ∏ i ∈ Finset.range (l + 1), (y + 1 + i) + (c - l - 1) * ∏ i ∈ Finset.range l, (y + 1 + i) := by
+      ∏ i ∈ Finset.range (l + 1), (y + 1 + i) +
+        (c - l - 1) * ∏ i ∈ Finset.range l, (y + 1 + i) := by
   rw [Finset.prod_range_succ]
   ring
 
@@ -621,7 +628,8 @@ theorem mul_risingProd_eq (y c : ℝ) (l : ℕ) :
 @[expose] noncomputable def rectF (d l : ℕ) (y : ℝ) : ℝ :=
   (-1) ^ d * (∏ i ∈ Finset.range d, (y - i)) * ∏ i ∈ Finset.range l, (y + 1 + i)
 
-/-- The degree-raising identity in `paper/paper.tex`: `(d + l + 1) F_{d,l} = F_{d+1,l} + F_{d,l+1}`. -/
+/-- The degree-raising identity in `paper/paper.tex`:
+`(d + l + 1) F_{d,l} = F_{d+1,l} + F_{d,l+1}`. -/
 theorem rectF_degree_raise (d l : ℕ) (y : ℝ) :
     ((d : ℝ) + l + 1) * rectF d l y = rectF (d + 1) l y + rectF d (l + 1) y := by
   simp only [rectF, Finset.prod_range_succ, pow_succ]

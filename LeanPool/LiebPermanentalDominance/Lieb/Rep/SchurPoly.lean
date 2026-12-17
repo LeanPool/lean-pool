@@ -39,7 +39,8 @@ elementary estimates used in `paper/paper.tex` for the bounded-box analysis.
 * `hsymm_le_prod_inv`: `h_m(x) ≤ t^{-m} ∏_j (1 - t x_j)⁻¹`.
 * `schurPoly_le_truncate`: SSYT eigenvalue truncation.
 
-The bialternant and hook-content formulas, Sra's normalized-Schur monotonicity theorem, and the normalized Schur bound in `paper/paper.tex` are not formalized here.
+The bialternant and hook-content formulas, Sra's normalized-Schur monotonicity theorem, and
+the normalized Schur bound in `paper/paper.tex` are not formalized here.
 -/
 
 public section

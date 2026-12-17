@@ -80,8 +80,9 @@ theorem kernel_deriv (k j : ℕ) (hu : 0 < u) {x : ℝ} (hx : 0 ≤ x) :
   convert ha.div hb (pow_ne_zero j hu') using 1
   · rfl
   unfold kernel
-  cases j <;> simp only [Pi.mul_apply, Pi.pow_apply, Pi.neg_apply, Nat.cast_add, Nat.cast_one, Nat.cast_zero, Nat.add_sub_cancel,
-    pow_zero, pow_succ, one_mul, zero_mul, mul_one] <;> field_simp <;> ring
+  cases j <;> simp only [Pi.mul_apply, Pi.pow_apply, Pi.neg_apply, Nat.cast_add, Nat.cast_one,
+    Nat.cast_zero, Nat.add_sub_cancel, pow_zero, pow_succ, one_mul, zero_mul, mul_one] <;>
+    field_simp <;> ring
 
 
 theorem kernel_ibp (k j : ℕ) (hu : 0 < u) :

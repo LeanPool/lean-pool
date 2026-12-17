@@ -37,7 +37,7 @@ private theorem log_gap_tangent {h d s : ℝ} (hh : 0 < h) (hd : 0 < d) (hs : 0 
   linarith only [hb,hr]
 
 theorem log_gap_lower {h d s a c : ℝ} (hh : 0 < h) (hd : 0 < d)
-    (ha : 0 ≤ a) (hs : a ≤ s) (hc : s*c ≤ h*log ((h+2*s)/h)) :
+    (ha : 0 ≤ a) (hs : a ≤ s) (hc : s * c ≤ h * log ((h + 2 * s) / h)) :
     a*c/h + 2*a*(h-2*d)/(h*(h+2*s)) ≤ log ((d+a)/d) := by
   rcases (ha.trans hs).eq_or_lt with he | hp
   · have h₀ := ha.antisymm (hs.trans he.ge)
@@ -54,7 +54,6 @@ theorem log_gap_lower {h d s a c : ℝ} (hh : 0 < h) (hd : 0 < d)
   apply le_trans _ ((mul_le_mul_of_nonneg_left hb (div_nonneg ha hp.le)).trans hi)
   rw [mul_add (a/s)]
   apply add_le_add
-
   · generalize log ((h+2*s)/h) = z at hc ⊢
     field_simp
     nlinarith only [mul_le_mul_of_nonneg_left hc ha]
@@ -110,7 +109,7 @@ theorem sum_pos_le_differences (u : Fin h → ℝ) (hu : Antitone u) :
 an extra slope `c` in all rows longer than the mean. -/
 theorem gap_sum_ge (u : Fin h → ℝ) (hu : Antitone u) {s c : ℝ} (hh : 0 < h)
     (hs : ∀ i j, u i - u j ≤ s) (hc : 0 ≤ c)
-    (hslope : s*c ≤ h*log (((h:ℝ)+2*s)/h)) :
+    (hslope : s * c ≤ h * log (((h : ℝ) + 2 * s) / h)) :
     (∑ i, max ((h:ℝ)*u i - ∑ j, u j) 0) * c / h ≤
       ∑ i, ∑ j ∈ Ioi i, log ((((j.val:ℝ)-i.val)+(u i-u j))/((j.val:ℝ)-i.val)) := by
   apply le_trans (div_le_div_of_nonneg_right

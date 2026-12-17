@@ -44,8 +44,12 @@ theorem entry_le_trace {X : Mat n} (hX : X.PosSemidef) (i j : Fin n) :
 
 theorem compact_section {R : ℝ} (hR : 0 ≤ R) : IsCompact (sectionAt n R) := by
   have hc : IsClosed (sectionAt n R) := by
-    apply Matrix.posSemidef_is_closed.inter
-    exact isClosed_le (show Continuous (fun X : Mat n => X.trace.re) by unfold Matrix.trace; fun_prop) (continuous_const (y := R))
+    change IsClosed ({X : Mat n | X.PosSemidef} ∩ {X : Mat n | X.trace.re ≤ R})
+    apply isClosed_setOfPred_posSemidef.inter
+    have htrace : Continuous (fun X : Mat n => X.trace.re) := by
+      unfold Matrix.trace
+      fun_prop
+    exact isClosed_le htrace continuous_const
   apply (isCompact_closedBall (0 : Mat n) R).of_isClosed_subset hc
   intro X hX
   rw [Metric.mem_closedBall, dist_zero_right, Matrix.norm_le_iff hR]

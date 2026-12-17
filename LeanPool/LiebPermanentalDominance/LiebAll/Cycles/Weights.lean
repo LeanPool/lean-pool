@@ -42,14 +42,14 @@ theorem weight_one (k : ℕ) : weight 1 k = 0 := by
 theorem weight_succ_zero (n : ℕ) : weight (n+1) 0 = 0 := by
   cases n <;> rfl
 
-theorem weight_succ (n k : ℕ) (hk : 2*k ≤ n) :
+theorem weight_succ (n k : ℕ) (hk : 2 * k ≤ n) :
     weight (n+2) (k+1) =
       (n+1) * (8 * weight (n+1) (k+1) + (k+1)^2 * weight n k) := by
   change (nextRow n (rows n).1 (rows n).2)[k+1]?.getD 0 = _
   rw [nextRow, List.getElem?_cons_succ, List.getElem?_ofFn, dite_eq_left (by omega)]
   rfl
 
-theorem weight_impossible {n k : ℕ} (hn : n < 2*k) : weight n k = 0 := by
+theorem weight_impossible {n k : ℕ} (hn : n < 2 * k) : weight n k = 0 := by
   match n, k with
   | 0, k => rw [weight_zero, ite_eq_right (by omega)]
   | 1, k => exact weight_one k

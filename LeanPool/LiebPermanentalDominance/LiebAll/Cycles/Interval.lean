@@ -48,7 +48,7 @@ theorem egf_mono (p : List ℕ) {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (k : 
       (div_nonneg (hx.trans hxy) (by positivity))) _
 
 theorem egf_initial (S : ℕ) (p : List ℕ) {u x b : ℝ} (hu : 0 < u)
-    (h : egf (S :: p) u ≤ S * (b*u + 1)) (hx : 0 ≤ x) (hxu : x ≤ u) :
+    (h : egf (S :: p) u ≤ S * (b * u + 1)) (hx : 0 ≤ x) (hxu : x ≤ u) :
     egf (S :: p) x ≤ S * exp (b*x) := by
   simp only [egf, Nat.cast_zero, zero_add, div_one] at h ⊢
   have hp : egf p u 1 ≤ S * b := by
@@ -116,8 +116,8 @@ theorem tangent_error {u r t : ℝ} (hu : 0 < u) (hur : u ≤ r) (hut : u ≤ t)
 
 theorem egf_interval (S : ℕ) (p : List ℕ) {u v x s b d : ℝ} (hu : 0 < u)
     (hb : 0 ≤ b)
-    (hs : b * ((v-u)^2 / (8*u)) ≤ s)
-    (hl : egf p u ≤ S * exp (b*u-d-s)) (hr : egf p v ≤ S * exp (b*v-d-s))
+    (hs : b * ((v - u) ^ 2 / (8 * u)) ≤ s)
+    (hl : egf p u ≤ S * exp (b * u - d - s)) (hr : egf p v ≤ S * exp (b * v - d - s))
     (hlx : u ≤ x) (hxr : x ≤ v) : egf p x ≤ S * exp (b*x-d) := by
   let r := (u+v)/2
   have hur : u ≤ r := by dsimp [r]; linarith only [hlx,hxr]
@@ -131,8 +131,8 @@ theorem egf_interval (S : ℕ) (p : List ℕ) {u v x s b d : ℝ} (hu : 0 < u)
     rw [ht', show (v-u)^2/4/(2*u) = (v-u)^2/(8*u) by ring] at he
     apply le_trans (mul_le_mul_of_nonneg_left h (exp_pos _).le)
     rw [mul_left_comm, ← exp_add]
-    exact mul_le_mul_of_nonneg_left (exp_le_exp.mpr (by linarith only [mul_le_mul_of_nonneg_left he hb,hs]))
-      (Nat.cast_nonneg _)
+    exact mul_le_mul_of_nonneg_left
+      (exp_le_exp.mpr (by linarith only [mul_le_mul_of_nonneg_left he hb, hs])) (Nat.cast_nonneg _)
   have hc := (convexOn_tilt p 0 (b*r)).le_max_of_mem_Icc (Set.mem_univ (log u))
     (Set.mem_univ (log v)) ⟨log_le_log hu hlx, log_le_log hx hxr⟩
   simp only [exp_log hu, exp_log hx, exp_log hv] at hc
@@ -145,7 +145,8 @@ theorem egf_interval (S : ℕ) (p : List ℕ) {u v x s b d : ℝ} (hu : 0 < u)
   rw [log_div hx.ne' hr'.ne'] at hlog
   have hlog' := mul_le_mul_of_nonneg_left hlog hr'.le
   rw [mul_sub r _ 1, mul_div_cancel₀ _ hr'.ne'] at hlog'
-  exact mul_le_mul_of_nonneg_left (exp_le_exp.mpr (by linarith only [mul_le_mul_of_nonneg_left hlog' hb])) (Nat.cast_nonneg _)
+  exact mul_le_mul_of_nonneg_left
+    (exp_le_exp.mpr (by linarith only [mul_le_mul_of_nonneg_left hlog' hb])) (Nat.cast_nonneg _)
 
 theorem egf_dilate (p : List ℕ) (k : ℕ) {u c : ℝ} (hu : 0 ≤ u) (hc : 1 ≤ c) :
     egf p (c * u) k ≤ c ^ p.length * egf p u k := by
@@ -161,7 +162,7 @@ theorem egf_dilate (p : List ℕ) (k : ℕ) {u c : ℝ} (hu : 0 ≤ u) (hc : 1 �
       _ = _ := by rw [pow_succ]; ring
 
 theorem egf_tail (S : ℕ) (p : List ℕ) {u x b d : ℝ} (hu : 0 < u)
-    (hn : p.length ≤ b*u) (h : egf p u ≤ S * exp (b*u-d))
+    (hn : p.length ≤ b * u) (h : egf p u ≤ S * exp (b * u - d))
     (hux : u ≤ x) : egf p x ≤ S * exp (b*x-d) := by
   have hc := (one_le_div hu).mpr hux
   have he : (x / u) ^ p.length ≤ exp (b * (x-u)) := by

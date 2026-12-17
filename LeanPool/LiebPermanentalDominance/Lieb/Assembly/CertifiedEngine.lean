@@ -20,7 +20,7 @@ This file proves that no bounded-box partition violates permanental dominance at
 
 The certificate is a simplification of the explicit-order engine in `paper/paper.tex` that the
 derangement constant `c_eff = 0.201` makes possible. The heavy/light split is replaced by
-the weighted pinching `Q ⪯ (1 + ε) Q_HH ⊕ (1 + ε⁻¹) Q_LL`, which puts no heavy block into the
+the weighted pinching `Q ≼ (1 + ε) Q_HH ⊕ (1 + ε⁻¹) Q_LL`, which puts no heavy block into the
 bulk. Two spectral bands then suffice in place of thirteen: `(τ²⁸, τ⁵⁴]`, whose light block is
 bounded through its top eigenvalue, and `(τ⁵⁴, ∞)`, whose light block is bounded by its trace,
 where `τ = n^{1/240}`.
@@ -52,7 +52,7 @@ section MatrixHelpers
 
 variable {n : ℕ}
 
-/-- Cauchy–Schwarz for a Gram entry: `‖∑_r q_ir q̄_lr‖² ≤ (∑_r ‖q_ir‖²)(∑_r ‖q_lr‖²)`. -/
+/-- Cauchy–Schwarz for a Gram entry: `‖∑_r q_ir bar(q)_lr‖² ≤ (∑_r ‖q_ir‖²)(∑_r ‖q_lr‖²)`. -/
 theorem norm_sq_gram_le {k : ℕ} (q : Fin n → Fin k → ℂ) (i l : Fin n) :
     ‖∑ r, q i r * star (q l r)‖ ^ 2 ≤ (∑ r, ‖q i r‖ ^ 2) * (∑ r, ‖q l r‖ ^ 2) := by
   have h1 : ‖∑ r, q i r * star (q l r)‖ ≤ ∑ r, ‖q i r‖ * ‖q l r‖ := by
@@ -97,7 +97,7 @@ theorem frob_blockRestrict_le_sq {Q : Matrix (Fin n) (Fin n) ℂ} (hQ : Q.PosSem
         Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hentry i j
     _ = (∑ j ∈ L, (Q j j).re) ^ 2 := by rw [hsum, sq, Finset.sum_mul_sum]
 
-/-- Frobenius bound `‖Q_LL‖_F² ≤ b tr Q_LL` for `0 ⪯ Q ⪯ b I`. -/
+/-- Frobenius bound `‖Q_LL‖_F² ≤ b tr Q_LL` for `0 ≼ Q ≼ b I`. -/
 theorem frob_blockRestrict_le_op {Q : Matrix (Fin n) (Fin n) ℂ} (hQ : Q.PosSemidef) {b : ℝ}
     (hb : ((b : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ) - Q).PosSemidef) (L : Finset (Fin n)) :
     ∑ i, ∑ j, ‖blockRestrict L Q i j‖ ^ 2 ≤ b * ∑ j ∈ L, (Q j j).re := by
@@ -117,7 +117,7 @@ theorem frob_blockRestrict_le_op {Q : Matrix (Fin n) (Fin n) ℂ} (hQ : Q.PosSem
     _ ≤ ∑ j, if j ∈ L then b * (Q j j).re else 0 := Finset.sum_le_sum fun j _ => h2 j
     _ = b * ∑ j ∈ L, (Q j j).re := by rw [Finset.sum_ite_mem, Finset.univ_inter, Finset.mul_sum]
 
-/-- The weighted pinching inequality `Q ⪯ (1 + ε) Q_HH ⊕ (1 + ε⁻¹) Q_LL`. -/
+/-- The weighted pinching inequality `Q ≼ (1 + ε) Q_HH ⊕ (1 + ε⁻¹) Q_LL`. -/
 theorem posSemidef_weighted_pinch {Q : Matrix (Fin n) (Fin n) ℂ} (hQ : Q.PosSemidef)
     (H : Finset (Fin n)) {ε : ℝ} (hε : 0 < ε) :
     (((1 + ε : ℝ) : ℂ) • blockRestrict H Q + ((1 + 1 / ε : ℝ) : ℂ) • blockRestrict Hᶜ Q -
@@ -605,7 +605,7 @@ section Decouple
 variable {n : ℕ}
 
 /-- **The decoupling step** (weighted Gram decoupling with `θ_i = q_i^{-1/2}`, the sharp derangement bound on every principal block of the bulk, and a spike bound with constant `C_sp`). If
-`A ⪯ Ptot + Qtot` with `Qtot` a Gram matrix of width `k`, `1000 k λ₁ ≤ n`, and the off-diagonal
+`A ≼ Ptot + Qtot` with `Qtot` a Gram matrix of width `k`, `1000 k λ₁ ≤ n`, and the off-diagonal
 Frobenius mass `F2` of `Ptot` satisfies `√F2 ≤ 0.201 (0.999 n)^{1/3}`, then
 `log I_λ(A) ≤ ∑ (√q_i + (Ptot_ii - 1)₊) + 75 F2 / √(0.999 n) + C_sp (∑ q_i + ∑ √q_i)`. -/
 theorem decouple_step (hn : 10 ^ 20 ≤ n) {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)

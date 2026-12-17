@@ -49,7 +49,7 @@ private theorem fac_tangent (hxy : x ≤ y) {t : ℝ} (ht : 0 < t) :
       _ = _ := by field_simp; ring
 
 theorem fac_upper (hxy : x ≤ y) {t : ℝ} (ht : 0 < t)
-    (hs : (x:ℝ)+y+1 ≤ 2*t) :
+    (hs : (x : ℝ) + y + 1 ≤ 2 * t) :
     fac y - fac x ≤ ((y:ℝ)-x) * log t := by
   apply (fac_tangent hxy ht).trans
   exact add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg
@@ -70,7 +70,7 @@ theorem fac_lower (hxy : x ≤ y) (hx : h ≤ x) :
 longer than the average. -/
 @[expose] noncomputable def avg (w q h : ℕ) : ℝ := ((w:ℝ)+q+2*h)/2
 
-private theorem high_row (hx : q+1 ≤ x) (hxw : x ≤ w) (hb : b < h) (hr : r < h) :
+private theorem high_row (hx : q + 1 ≤ x) (hxw : x ≤ w) (hb : b < h) (hr : r < h) :
     h * fac (x+b) - (((h:ℝ)-r)*fac (q+b) + r*fac (q+1+b)) ≤
       ((h:ℝ)*x-(h*q+r:ℝ)) * log (avg w q h) := by
   have hh : 0 < h := by omega
@@ -122,7 +122,7 @@ theorem row_le (hh : h ≤ x) (hxw : x ≤ w) (hb : b < h) (hr : r < h) :
 
 /-- Total factorial comparison at the mean length `q+r/h`. -/
 theorem sum_fac_le (u b : Fin h → ℕ) (hu : ∀ i, h ≤ u i) (hw : ∀ i, u i ≤ w)
-    (hb : ∀ i, b i < h) (hr : r < h) (he : ∑ i, u i = h*q+r) :
+    (hb : ∀ i, b i < h) (hr : r < h) (he : ∑ i, u i = h * q + r) :
     h * (∑ i, fac (u i+b i)) - (((h:ℝ)-r)*(∑ i, fac (q+b i)) +
       r*(∑ i, fac (q+1+b i))) ≤
       (∑ i, max ((h:ℝ)*u i - ∑ j, (u j:ℝ)) 0) * extra w q h := by

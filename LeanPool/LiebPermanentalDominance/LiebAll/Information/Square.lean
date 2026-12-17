@@ -28,7 +28,7 @@ variable {n : ℕ} {c : ℝ}
 @[expose] noncomputable def correction (c : ℝ) (η u : Fin n → ℂ) :=
   c * ∑ j, ‖u j‖^2 * (weight c η / (‖η j‖^2+c)^2)
 
-@[expose] noncomputable def mixed (c : ℝ) (η : Fin (n+1) → ℂ) (i : Fin (n+1))
+@[expose] noncomputable def mixed (c : ℝ) (η : Fin (n + 1) → ℂ) (i : Fin (n + 1))
     (u : Fin n → ℂ) := ∑ j, star (u j) * cofactor c η (i.succAbove j) i
 
 theorem quad_eq (hc : 0 < c) (η u : Fin n → ℂ) :
@@ -69,7 +69,7 @@ theorem quad_eq (hc : 0 < c) (η u : Fin n → ℂ) :
   rw [Complex.add_re, ← Complex.ofReal_sum, Complex.ofReal_re, Complex.ofReal_re, ← mul_sum]
   rfl
 
-theorem mixed_eq (hc : 0 < c) (η : Fin (n+1) → ℂ) (i : Fin (n+1)) (u : Fin n → ℂ) :
+theorem mixed_eq (hc : 0 < c) (η : Fin (n + 1) → ℂ) (i : Fin (n + 1)) (u : Fin n → ℂ) :
     mixed c η i u = (weight c (η ∘ i.succAbove) : ℂ) *
       score c (η ∘ i.succAbove) u * star (η i) := by
   rw [mixed, score, mul_sum, sum_mul]
@@ -89,7 +89,7 @@ theorem complete (x y : ℂ) (a : ℝ) :
     Complex.conj_re, Complex.conj_im]
   linarith [sq_nonneg (x.re-a*y.re), sq_nonneg (x.im-a*y.im)]
 
-theorem correction_le (hc : 0 < c) (η : Fin (n+1) → ℂ) (i : Fin (n+1)) (u : Fin n → ℂ)
+theorem correction_le (hc : 0 < c) (η : Fin (n + 1) → ℂ) (i : Fin (n + 1)) (u : Fin n → ℂ)
     (a : ℝ) :
     correction c (η ∘ i.succAbove) u ≤ (quad c (η ∘ i.succAbove) u).re -
       2*a*(mixed c η i u).re + a^2*(weight c η - c*weight c (η ∘ i.succAbove)) := by

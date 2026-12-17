@@ -25,7 +25,7 @@ namespace LiebAll.Cycles
 open Real Finset
 
 theorem charge_ratio {a b x d P : ℝ} (ha : 0 < a) (hab : a ≤ b)
-    (hx : 0 ≤ x) (hbase : a*x ≤ P) (hline : b*x-d ≤ P) :
+    (hx : 0 ≤ x) (hbase : a * x ≤ P) (hline : b * x - d ≤ P) :
     exp (-d) * (exp (b*x)-1) ≤ b/a * (exp P-1) := by
   have hb := ha.trans_le hab
   have hb' := mul_nonneg hb.le hx
@@ -48,7 +48,7 @@ theorem charge_ratio {a b x d P : ℝ} (ha : 0 < a) (hab : a ≤ b)
         (sub_nonneg.mpr (exp_le_one_iff.mpr (neg_nonpos.mpr hb'))) (exp_pos _).le
     _ = _ := by rw [exp_neg]; field_simp
 
-private theorem charge_large {b x d P : ℝ} (hline : b*x-d ≤ P)
+private theorem charge_large {b x d P : ℝ} (hline : b * x - d ≤ P)
     (hP : 101 ≤ exp P) :
     exp (-d) * (exp (b*x)-1) ≤ 101/100 * (exp P - 1) := by
   have h := exp_le_exp.mpr hline
@@ -56,8 +56,8 @@ private theorem charge_large {b x d P : ℝ} (hline : b*x-d ≤ P)
   linarith only [h, hP, exp_pos (-d)]
 
 theorem charge_crossover {a b x d P t : ℝ} (ha : 0 < a) (hab : a ≤ b)
-    (hx : 0 ≤ x) (hbase : a*x ≤ P) (hline : b*x-d ≤ P)
-    (ht : b*t-d ≤ a*t) (hbig : 101 ≤ exp (a*t)) :
+    (hx : 0 ≤ x) (hbase : a * x ≤ P) (hline : b * x - d ≤ P)
+    (ht : b * t - d ≤ a * t) (hbig : 101 ≤ exp (a * t)) :
     exp (-d) * (exp (b*x)-1) ≤ 101/100 * (exp P - 1) := by
   rcases le_total t x with htx | hxt
   · exact charge_large hline (hbig.trans
@@ -126,7 +126,7 @@ theorem exp_sum_succ_le (n : ℕ) {y : ℝ} (hy : 0 ≤ y) :
 the budget assigned to that slope times `exp P - 1`. -/
 theorem group_sum_le (n : ℕ) {b d q w x P : ℝ} (hb : 0 ≤ b) (hx : 0 ≤ x)
     (hq : 0 < q) (hw : 0 ≤ w)
-    (h : exp (-d) * (exp (b*x)-1) ≤ q * (exp P-1)) :
+    (h : exp (-d) * (exp (b * x) - 1) ≤ q * (exp P - 1)) :
     (∑ i ∈ range n, (w / q * exp (-d) * b^(i+1)) * x^(i+1) / (i+1).factorial) ≤
       w * (exp P-1) := by
   calc
@@ -147,8 +147,8 @@ theorem sum_le_of_groups {ι : Type*} (s : Finset ι) (n : ℕ) (c : ℕ → ℝ
     (b d q w : ι → ℝ) {x P : ℝ} (hx : 0 ≤ x) (hP : 0 ≤ P)
     (hb : ∀ i ∈ s, 0 ≤ b i) (hq : ∀ i ∈ s, 0 < q i) (hw : ∀ i ∈ s, 0 ≤ w i)
     (hbudget : ∑ i ∈ s, w i ≤ 1)
-    (hcharge : ∀ i ∈ s, exp (-(d i)) * (exp (b i*x)-1) ≤ q i * (exp P-1))
-    (hc : ∀ j < n, ∃ i ∈ s, c (j+1) * exp (d i) * q i ≤ w i * b i^(j+1)) :
+    (hcharge : ∀ i ∈ s, exp (-(d i)) * (exp (b i * x) - 1) ≤ q i * (exp P - 1))
+    (hc : ∀ j < n, ∃ i ∈ s, c (j + 1) * exp (d i) * q i ≤ w i * b i ^ (j + 1)) :
     1 + (∑ j ∈ range n, c (j+1) * x^(j+1) / (j+1).factorial) ≤ exp P := by
   let f (i : ι) (j : ℕ) :=
     (w i / q i * exp (-(d i)) * b i^(j+1)) * x^(j+1) / (j+1).factorial
@@ -187,8 +187,8 @@ theorem sum_le_envelope (n : ℕ) (c : ℕ → ℝ) (w : Line → ℝ)
     {m : ℕ} (hm : 220 ≤ m) {x : ℝ} (hx : 0 ≤ x)
     (hw : ∀ l, 0 ≤ w l) (hbudget : ∑ l ∈ Line.all, w l ≤ 1)
     (hc : ∀ j < n, ∃ l : Line,
-      c (j+1) * exp (l.cost * (m : ℝ) / denominator) * l.penalty ≤
-        w l * (l.slope / (denominator : ℝ))^(j+1)) :
+      c (j + 1) * exp (l.cost * (m : ℝ) / denominator) * l.penalty ≤
+        w l * (l.slope / (denominator : ℝ)) ^ (j + 1)) :
     1 + (∑ j ∈ range n, c (j+1) * x^(j+1) / (j+1).factorial) ≤ exp (envelope m x) := by
   have hP : 0 ≤ envelope m x :=
     le_max_of_le_left (le_max_of_le_left (by positivity))
@@ -204,10 +204,10 @@ theorem sum_le_envelope (n : ℕ) (c : ℕ → ℝ) (w : Line → ℝ)
 /-- With no lower order threshold the ratio of the two slopes suffices
 for the penalty. This form permits the base slope to vary. -/
 theorem sum_le_of_ratios {ι : Type*} (s : Finset ι) (n : ℕ) (c : ℕ → ℝ)
-    (b d w : ι → ℝ) {a x P : ℝ} (ha : 0 < a) (hx : 0 ≤ x) (hbase : a*x ≤ P)
+    (b d w : ι → ℝ) {a x P : ℝ} (ha : 0 < a) (hx : 0 ≤ x) (hbase : a * x ≤ P)
     (hb : ∀ i ∈ s, a ≤ b i) (hw : ∀ i ∈ s, 0 ≤ w i)
-    (hbudget : ∑ i ∈ s, w i ≤ 1) (hline : ∀ i ∈ s, b i*x-d i ≤ P)
-    (hc : ∀ j < n, ∃ i ∈ s, c (j+1) * exp (d i) * (b i / a) ≤ w i * b i^(j+1)) :
+    (hbudget : ∑ i ∈ s, w i ≤ 1) (hline : ∀ i ∈ s, b i * x - d i ≤ P)
+    (hc : ∀ j < n, ∃ i ∈ s, c (j + 1) * exp (d i) * (b i / a) ≤ w i * b i ^ (j + 1)) :
     1 + (∑ j ∈ range n, c (j+1) * x^(j+1) / (j+1).factorial) ≤ exp P :=
   sum_le_of_groups s n c b d (fun i => b i / a) w hx ((mul_nonneg ha.le hx).trans hbase)
     (fun i hi => ha.le.trans (hb i hi)) (fun i hi => div_pos (ha.trans_le (hb i hi)) ha)

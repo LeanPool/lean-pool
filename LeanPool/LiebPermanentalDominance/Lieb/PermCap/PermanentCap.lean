@@ -396,8 +396,8 @@ private theorem stirling_rows_le {n h : ℕ} (lam : ℕ → ℕ) (hh1 : 1 ≤ h)
 Let `A` be an `n × n` correlation matrix with eigenvalues `α`, and `p ⊢ n` a partition of height
 `h` with `h² ≤ n`, all of whose rows have length at least `h`, and width `W`. For `M₁ > 1` and
 `0 < ρ < 1` with `W M₁ / n ≤ ρ`, set `β₂ = ∑_{i<h} λ_i² / n²`,
-`c_φ = (-log (1 - ρ) - ρ) / ρ²` and `α̃_j = min(α_j, M₁)`. Then
-`log I_p(A) ≤ (1/2) √n log n + log (2π) √n + n c_φ β₂ + c_φ β₂ ∑_j (α̃_j - 1)²
+`c_φ = (-log (1 - ρ) - ρ) / ρ²` and `tilde(α)_j = min(α_j, M₁)`. Then
+`log I_p(A) ≤ (1/2) √n log n + log (2π) √n + n c_φ β₂ + c_φ β₂ ∑_j (tilde(α)_j - 1)²
   + ∑_{α_j > M₁} (W log (α_j / M₁) - (α_j - M₁))`. -/
 theorem log_normImmanant_le_genfun_bound {n : ℕ} (hn : 1 ≤ n) {A : Matrix (Fin n) (Fin n) ℂ}
     (hA : A.PosSemidef) (hdiag : ∀ i, A i i = 1) (p : Nat.Partition n)

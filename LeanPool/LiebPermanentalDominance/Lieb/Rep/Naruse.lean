@@ -61,7 +61,8 @@ bound in Naruse's formula.
 * `Lieb.sum_excitedDiagrams_prod_hookLength_le`: the Naruse sum is at most
   `((W + H - 1) e (1 + 2 δ / √k))^k`.
 * `Lieb.naruseFormula_bot`, `Lieb.naruseFormula_self`: Naruse's formula for `μ = ⊥` and `μ = ν`.
-* `Lieb.skewSYTCount_div_le_of_naruse_le`: the skew-dimension bound from the upper bound in Naruse's formula.
+* `Lieb.skewSYTCount_div_le_of_naruse_le`: the skew-dimension bound from the upper
+  bound in Naruse's formula.
 -/
 
 public section
@@ -1051,10 +1052,11 @@ end CountExcited
 section StairsBound
 
 /-- `∏_i y_i^{ℓ_i} / ℓ_i! ≤ (∑_i y_i)^{∑ ℓ_i} / (∑ ℓ_i)!`, one term of the multinomial theorem. -/
-theorem prod_pow_div_factorial_le {ι : Type*} [Fintype ι] [DecidableEq ι] (y : ι → ℝ)
+theorem prod_pow_div_factorial_le {ι : Type*} [Fintype ι] (y : ι → ℝ)
     (hy : ∀ i, 0 ≤ y i) (ℓ : ι → ℕ) :
     ∏ i, y i ^ ℓ i / ((ℓ i).factorial : ℝ) ≤
       (∑ i, y i) ^ (∑ i, ℓ i) / ((∑ i, ℓ i).factorial : ℝ) := by
+  classical
   have hm := congrArg (Nat.cast : ℕ → ℝ) (Nat.multinomial_spec univ ℓ)
   push_cast at hm
   have hterm : (Nat.multinomial univ ℓ : ℝ) * ∏ i, y i ^ ℓ i ≤ (∑ i, y i) ^ (∑ i, ℓ i) := by
