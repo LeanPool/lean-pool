@@ -4,10 +4,10 @@ project:
   name: Polarized vacuum Maxwell waves and their energy and momentum on C19
   description: Constructs freely evolving vacuum plane waves for every nonzero spatial wave vector
     and admissible transverse semiaxes. At nonnegative macroscopic times the electric and magnetic
-    readings converge along positive refinements whose rescaled integer sites and time layers approach
-    the observation point. The limiting fields satisfy the four vacuum Maxwell equations and local
-    energy and momentum conservation. The native energy limit accounts for both quadratures. The original
-    axial launch satisfies exact staggered Maxwell laws.
+    readings converge along positive scales tending to zero when the rescaled integer sites and time
+    layers approach the observation point. The limiting fields satisfy the four vacuum Maxwell equations
+    and local energy and momentum conservation. The native energy limit accounts for both quadratures.
+    The original axial launch satisfies exact staggered Maxwell laws.
   authors:
   - G. D. Partin
   license: MIT
