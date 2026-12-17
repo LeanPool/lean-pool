@@ -6,6 +6,22 @@ Authors: Dmitriy Kunisky
 module
 
 public import LeanPool.LiebPermanentalDominance.LiebAll.Assembly.Width
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band27
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band39
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band49
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band59
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band69
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band79
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band95
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band115
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band135
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band155
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band175
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band195
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band215
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band235
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band255
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band275
 public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band295
 public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band319
 

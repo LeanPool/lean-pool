@@ -5,33 +5,8 @@ Authors: Dmitriy Kunisky
 -/
 module
 
-public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.General
-public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.LargeInputs
-public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.LargeSelection
-import all Mathlib.Data.List.Sort
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck21.Order850
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck21.Order960
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck21.ThroughOrder728
 
-/-! # Signed character tests for intervals 101 through 105 -/
-
-public section
-
-namespace Lieb.Tableau.Machine
-
-open LiebAll.Cycles.Bands
-
--- Release the previous kernel check before starting the next interval.
-theorem test101 : input101.generalTest cell575 targets575 = true := by
-  decide +kernel
-
-theorem test102 : input102.generalTest cell675 targets675 = true := by
-  decide +kernel
-
-theorem test103 : input103.generalTest cell728 targets728 = true := by
-  decide +kernel
-
-theorem test104 : input104.generalTest cell850 targets850 = true := by
-  decide +kernel
-
-theorem test105 : input105.generalTest cell960 targets960 = true := by
-  decide +kernel
-
-end Lieb.Tableau.Machine
+/-! # Signed character certificates for the five large finite intervals -/

@@ -7,6 +7,9 @@ module
 
 public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Orders575
 public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Window
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Verify575.Orders201To380
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Verify575.Orders21To200
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Verify575.Orders381To560
 
 /-! # Verification for the order band ending at 575 -/
 
@@ -29,15 +32,6 @@ theorem front575 (j : ℕ) (hj : j < 70) : frontCheck to575 targets575 j = true 
   · exact List.all_eq_true.mp front575_first j (List.mem_range.mpr h)
   have h' := List.all_eq_true.mp front575_last (j-35) (List.mem_range.mpr (by omega))
   simpa only [Nat.sub_add_cancel (by omega : 35 ≤ j)] using h'
-
-private theorem scan575_21 : cell575.window targets575 21 180 = true := by
-  decide +kernel
-
-private theorem scan575_201 : cell575.window targets575 201 180 = true := by
-  decide +kernel
-
-private theorem scan575_381 : cell575.window targets575 381 180 = true := by
-  decide +kernel
 
 private theorem scan575_561 : cell575.window targets575 561 15 = true := by
   decide +kernel

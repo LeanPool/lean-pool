@@ -8,7 +8,6 @@ module
 public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.MomentCode
 public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.Inputs
 public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Orders400
-public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck15
 import all Mathlib.Data.List.Sort
 
 /-! # Signed character tests for intervals 65 through 69 -/
@@ -19,7 +18,6 @@ namespace Lieb.Tableau.Machine
 
 open LiebAll.Cycles.Bands
 
--- Release the previous kernel check before starting the next interval.
 theorem test65 : input65.test 306820411070 cell360b7 targets400 = true := by
   decide +kernel
 

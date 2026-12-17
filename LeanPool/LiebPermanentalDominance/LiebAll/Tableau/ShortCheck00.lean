@@ -18,7 +18,6 @@ namespace Lieb.Tableau.Machine
 
 open LiebAll.Cycles.Bands
 
--- Release the previous kernel check before starting the next interval.
 theorem test0 : input0.test 148923793491 cell144h12 targets171 = true := by
   decide +kernel
 

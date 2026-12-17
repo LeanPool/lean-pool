@@ -5,7 +5,7 @@ Authors: Dmitriy Kunisky
 -/
 module
 
-public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Band235
+public import LeanPool.LiebPermanentalDominance.LiebAll.Prices.Basic
 
 /-! # Certified payments for widths 256 through 275 -/
 

@@ -9,6 +9,24 @@ public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.Match
 public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.Bridge
 public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck00
 public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck01
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck02
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck03
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck04
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck05
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck06
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck07
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck08
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck09
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck10
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck11
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck12
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck13
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck14
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck15
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck16
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck17
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck18
+public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck19
 public import LeanPool.LiebPermanentalDominance.LiebAll.Tableau.ShortCheck20
 
 /-! # Short-support estimates through order 528 -/

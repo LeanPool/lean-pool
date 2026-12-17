@@ -6,60 +6,16 @@ Authors: Dmitriy Kunisky
 module
 
 public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.LargeTests
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.LargeChecks.Orders529To636
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.LargeChecks.Orders637To744
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.LargeChecks.Orders745To852
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.LargeChecks.Orders853To960
 
 /-! # Checking the relaxed hook estimate through order 960 -/
 
 public section
 
 namespace LiebAll.Cycles.Shape
-
-private theorem checked529 : largeChunk 529 18 = true := by decide +kernel
-
-private theorem checked547 : largeChunk 547 18 = true := by decide +kernel
-
-private theorem checked565 : largeChunk 565 18 = true := by decide +kernel
-
-private theorem checked583 : largeChunk 583 18 = true := by decide +kernel
-
-private theorem checked601 : largeChunk 601 18 = true := by decide +kernel
-
-private theorem checked619 : largeChunk 619 18 = true := by decide +kernel
-
-private theorem checked637 : largeChunk 637 18 = true := by decide +kernel
-
-private theorem checked655 : largeChunk 655 18 = true := by decide +kernel
-
-private theorem checked673 : largeChunk 673 18 = true := by decide +kernel
-
-private theorem checked691 : largeChunk 691 18 = true := by decide +kernel
-
-private theorem checked709 : largeChunk 709 18 = true := by decide +kernel
-
-private theorem checked727 : largeChunk 727 18 = true := by decide +kernel
-
-private theorem checked745 : largeChunk 745 18 = true := by decide +kernel
-
-private theorem checked763 : largeChunk 763 18 = true := by decide +kernel
-
-private theorem checked781 : largeChunk 781 18 = true := by decide +kernel
-
-private theorem checked799 : largeChunk 799 18 = true := by decide +kernel
-
-private theorem checked817 : largeChunk 817 18 = true := by decide +kernel
-
-private theorem checked835 : largeChunk 835 18 = true := by decide +kernel
-
-private theorem checked853 : largeChunk 853 18 = true := by decide +kernel
-
-private theorem checked871 : largeChunk 871 18 = true := by decide +kernel
-
-private theorem checked889 : largeChunk 889 18 = true := by decide +kernel
-
-private theorem checked907 : largeChunk 907 18 = true := by decide +kernel
-
-private theorem checked925 : largeChunk 925 18 = true := by decide +kernel
-
-private theorem checked943 : largeChunk 943 18 = true := by decide +kernel
 
 theorem largeTest_eq_true {n h : ℕ} (hl : 529 ≤ n) (hu : n ≤ 960)
     (hh : 12 ≤ h) (hs : h * h ≤ n) : largeTest n h = true := by
