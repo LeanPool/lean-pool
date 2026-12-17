@@ -1,0 +1,67 @@
+slug: multithreshold-graphs
+title: 'Three open questions on multithreshold graphs'
+summary: >-
+  Shows that the finite simple graph classes with thresholds −1, 1, and t are pairwise distinct for real t > 1 and form an uncountable family. It also proves that threshold number is unbounded among graphs whose complements have threshold dimension two, and constructs representations and covers attaining the two graph invariants.
+branch: combinatorics
+entry_module: LeanPool.MultithresholdGraphs
+authors:
+  - Linh V. H. Le
+source:
+  title: 'Three open questions on multithreshold graphs'
+  url: https://github.com/linh-math-proofs/puleo-multithreshold-graphs/tree/7737283b4bc1845418f39ac0412759fcde3ba7fe
+  arxiv: 1905.00099v1
+  github_repo: linh-math-proofs/puleo-multithreshold-graphs
+  commit: 7737283b4bc1845418f39ac0412759fcde3ba7fe
+  announcement_date: '2026-11-28T00:43:42Z'
+  announcement_url: https://github.com/linh-math-proofs/puleo-multithreshold-graphs/releases/tag/v1.0.0
+  palomar_url: https://data.palomar-registry.org/entries/PALOMAR-2026-12-08-000021-v1.json
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The registered upstream manifest records proof search and Lean formalization with Claude and Gemini under Linh V. H. Le’s direction.
+main_declarations:
+  - MultithresholdGraphs.thresholdNumber_spec
+  - MultithresholdGraphs.thresholdDim_spec
+  - MultithresholdGraphs.classCt_ne_of_ne
+  - MultithresholdGraphs.puleo_open_question_2_true
+  - MultithresholdGraphs.puleo_open_question_3_false
+  - MultithresholdGraphs.puleo_open_question_4_false
+main_results:
+  - declaration: MultithresholdGraphs.thresholdNumber_spec
+    informal: >-
+      Every finite simple graph has a multithreshold representation with its minimum threshold number.
+    source_ref: >-
+      Le’s registered Solution, thresholdNumber_spec. Puleo defines threshold number in Section 1.
+  - declaration: MultithresholdGraphs.thresholdDim_spec
+    informal: >-
+      Every finite simple graph has a threshold cover with its minimum threshold dimension.
+    source_ref: >-
+      Le’s registered Solution, thresholdDim_spec. Puleo uses the threshold-cover dimension in Section 4.
+  - declaration: MultithresholdGraphs.classCt_ne_of_ne
+    informal: >-
+      Distinct real parameters above one define distinct classes of finite simple graphs.
+    source_ref: >-
+      Le’s registered note, Theorem I.1. This resolves Puleo’s Open Question 3 in Section 4.
+  - declaration: MultithresholdGraphs.puleo_open_question_2_true
+    informal: >-
+      The classes with real parameter above one are uncountable.
+    source_ref: >-
+      Le’s registered note, Part I, and the second question in Section 4 of Puleo.
+  - declaration: MultithresholdGraphs.puleo_open_question_3_false
+    informal: >-
+      No two distinct parameters above one give the same class.
+    source_ref: >-
+      Le’s registered Solution, puleo_open_question_3_false, answering Puleo’s Open Question 3.
+  - declaration: MultithresholdGraphs.puleo_open_question_4_false
+    informal: >-
+      The threshold number is unbounded when the threshold dimension of the complement is two.
+    source_ref: >-
+      Le’s registered note, Part II, and Puleo’s Open Question 4 in Section 4.
+tags:
+  - simple-graphs
+  - threshold-graphs
+  - extremal-combinatorics
+msc:
+  - 05C62
+  - 05C75

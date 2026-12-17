@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Three open questions on multithreshold graphs'
+  description: >-
+    Shows that the finite simple graph classes with thresholds −1, 1, and t are pairwise distinct for real t > 1 and form an uncountable family. It also proves that threshold number is unbounded among graphs whose complements have threshold dimension two, and constructs representations and covers attaining the two graph invariants.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C62
+  - 05C75
+sources:
+- title: 'Three open questions on multithreshold graphs'
+  id: https://github.com/linh-math-proofs/puleo-multithreshold-graphs/blob/7737283b4bc1845418f39ac0412759fcde3ba7fe/NOTE.pdf
+  relationship: adapts
+- title: 'Some results on multithreshold graphs'
+  id: https://arxiv.org/abs/1905.00099v1
+  relationship: adapts
+related_formalizations:
+- name: linh-math-proofs/puleo-multithreshold-graphs
+  id: https://github.com/linh-math-proofs/puleo-multithreshold-graphs/tree/7737283b4bc1845418f39ac0412759fcde3ba7fe
+  relationship: adapts
+  note: 'Registered upstream source. https://data.palomar-registry.org/entries/PALOMAR-2026-12-08-000021-v1.json'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MultithresholdGraphs.thresholdNumber_spec
+  - declaration: MultithresholdGraphs.thresholdDim_spec
+  - declaration: MultithresholdGraphs.classCt_ne_of_ne
+  - declaration: MultithresholdGraphs.puleo_open_question_2_true
+  - declaration: MultithresholdGraphs.puleo_open_question_3_false
+  - declaration: MultithresholdGraphs.puleo_open_question_4_false
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude
+    - Gemini
+  notes: >-
+    The registered upstream manifest records proof search and Lean formalization with Claude and Gemini under Linh V. H. Le’s direction.
+review:
+  status: self-assessed
+  reviewers:
+  - Linh V. H. Le
+  notes: The upstream manifest records the author's statement review and the Palomar replay.
