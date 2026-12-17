@@ -50,7 +50,7 @@ theorem moment_prepend (ha : 0 ≤ a) (hab : a ≤ b) (hf : Controlled f) (d : �
       rw [prepend, ite_eq_right (not_le.mpr hx)])
 
 theorem higher_bin (ha : 0 ≤ a) (hab : a ≤ b) (k : ℕ) {r : ℝ}
-    (hr : ∀ x ∈ Ioc a b, r^k*d ≤ x^k*d) :
+    (hr : ∀ x ∈ Ioc a b, r ^ k * d ≤ x ^ k * d) :
     r^k * (d * ((1+a)*exp (-a) - (1+b)*exp (-b))) ≤
       ∫ x in Ioc a b, x^(k+1) * exp (-x) * d := by
   rw [← first_weight ha hab, ← mul_assoc, ← integral_const_mul]
@@ -67,7 +67,7 @@ theorem higher_bin (ha : 0 ≤ a) (hab : a ≤ b) (k : ℕ) {r : ℝ}
 theorem Tail.step (hf : Tail P b M T) (ha : 0 ≤ a) (hab : a ≤ b)
     (hp : ∀ r, a ≤ r → r ≤ b → P r d) (ht : 0 ≤ T) {M' T' : ℝ} (ht' : 0 ≤ T')
     (h₀ : M' ≤ d * (exp (-a) - exp (-b)) + M)
-    (h₁ : T' ≤ d * ((1+a)*exp (-a) - (1+b)*exp (-b)) + T) :
+    (h₁ : T' ≤ d * ((1 + a) * exp (-a) - (1 + b) * exp (-b)) + T) :
     Tail P a M' T' := by
   obtain ⟨f,hf,hp',hm,hk⟩ := hf
   refine ⟨prepend b d f, hf.prepend b d, fun r hr => ?_, ?_, fun k => ?_⟩

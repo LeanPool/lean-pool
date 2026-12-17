@@ -35,11 +35,13 @@ theorem recip_le (a : ℕ) (ha : 0 < a) : (recip a).val ≤ integral 0 1 (a/256)
     2 / (1+hi*hi) * (D*lo/(lo+u*D)) * u * (recip a).down
 
 theorem gainCheck_le {q y : ℝ} (hq : 0 < q) (hy : 0 < y) (lo hi D : Frac)
-    (hl : lo.val ≤ q) (hh : q ≤ hi.val) (hd : 0 < D.val) (hD : D.val ≤ q*y) (a : ℕ) :
+    (hl : lo.val ≤ q) (hh : q ≤ hi.val) (hd : 0 < D.val) (hD : D.val ≤ q * y) (a : ℕ) :
     ∃ p : ℝ, 0 ≤ p ∧ p ≤ 1 ∧
       (gainCheck lo hi D a).val ≤ exp (log (retention q) + gain p y) := by
   have hh' := hq.trans_le hh
-  have hb : 0 < (1+hi*hi).val := by simp; positivity
+  have hb : 0 < (1 + hi * hi).val := by
+    simp only [Frac.val_add, Frac.one, Frac.val_mul]
+    positivity
   unfold gainCheck
   split
   · refine ⟨1, zero_le_one, le_rfl, le_trans ?_ (lower_unthinned hq hy hh hD)⟩

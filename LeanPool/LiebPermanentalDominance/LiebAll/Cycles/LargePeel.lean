@@ -23,7 +23,9 @@ open Lieb Tableau Bands Real YoungDiagram
 
 private theorem choose_band {q : Prop} [Decidable q] {c d : Mid}
     (hc : c.Checked) (hd : d.Checked) : (if q then c else d).Checked := by
-  split <;> assumption
+  by_cases hq : q
+  · rw [ite_eq_left hq]; exact hc
+  · rw [ite_eq_right hq]; exact hd
 
 theorem largeFor_checked (n : ℕ) : (largeFor n).Checked := by
   unfold largeFor
@@ -44,7 +46,7 @@ theorem immanant_le_large {n h : ℕ} (p : Nat.Partition n) (he : (ofPartition p
     (hshort : (largeDatum n).Spec p → Short p (largeFor n).cell (largeFor n).target)
     {A : Matrix (Fin n) (Fin n) ℂ} (hdiag : ∀ i, A i i = 1)
     {H x : ℝ} (hH : 0 ≤ H) (hx : 0 ≤ x)
-    (hsigned : SignedHypothesis A H x (15/4) (matchCap n)) :
+    (hsigned : SignedHypothesis A H x (15 / 4) (matchCap n)) :
     ∃ m : ℕ, n ≤ m ∧ (normImmanant p A).re ≤ exp (H + envelope m x) := by
   have hs := (area_bounds p he hrow hwide).1
   exact immanant_le_large_of_checks p he hl hu hh hrow hwide hshort hdiag hH hx hsigned

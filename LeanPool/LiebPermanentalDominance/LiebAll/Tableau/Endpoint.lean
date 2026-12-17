@@ -93,7 +93,7 @@ theorem slopeAt_endpoint (d : Data) (j : ℕ) :
     div_le_iff₀ (by positivity)] at h
   linarith only [h]
 
-theorem Bounds.endpoint_tail {n j : ℕ} {d : Data} {p : Nat.Partition (n+1)} {z : ℝ}
+theorem Bounds.endpoint_tail {n j : ℕ} {d : Data} {p : Nat.Partition (n + 1)} {z : ℝ}
     (hb : d.Bounds p z) (hj : 2 ≤ j) :
     |starMean p z (fun x => starValue x j)| ≤ 1 + (d.slopeAt j).val * d.second.val :=
   starMean_abs_le_general hj hb.support d.edge_ge_a (d.slopeAt_nonneg j)

@@ -46,7 +46,7 @@ private theorem content_bound (μ : YoungDiagram) (hh : μ.colLen 0 ≤ μ.rowLe
 
 private theorem drift_bound (p : Nat.Partition n) {d : Data} (hd : d.Spec p)
     (hf : 0 < d.last.2) {g : ℕ}
-    (hg : 4*g*d.last.2^2 ≤ d.last.1^2*Cell.scale) :
+    (hg : 4 * g * d.last.2 ^ 2 ≤ d.last.1 ^ 2 * Cell.scale) :
     g / (Cell.scale : ℝ) * (n:ℝ)^3 ≤ (contentSum p : ℝ)^2 := by
   have hl := pow_le_pow_left₀ (by unfold ratio; positivity) hd.linear_lower 2
   rw [mul_pow, mul_pow, mul_pow, sq_sqrt (Nat.cast_nonneg _)] at hl
@@ -76,7 +76,7 @@ theorem bounds_of_tests (p : Nat.Partition n) (he : (ofPartition p).colLen 0 = h
     (hh : 0 < h) (hrow : ∀ i < h, h ≤ (ofPartition p).rowLen i)
     {w : ℕ} (hwide : (ofPartition p).rowLen 0 ≤ w) {d : Data} {z : Cell}
     (hd : datumCheck n h w d = true) (hz : cellCheck d z = true)
-    (hk : (n.factorial : ℝ) / (sytCount (ofPartition p) : ℝ)^2 ≤
+    (hk : (n.factorial : ℝ) / (sytCount (ofPartition p) : ℝ) ^ 2 ≤
       exp (z.Z / (Cell.scale : ℝ) * n)) : Bounds p d z := by
   obtain ⟨hs,hw⟩ := area_bounds p he hrow hwide
   have hspec := datumCheck_sound p he.le hh hs hw ((hrow 0 hh).trans hwide) hrow hwide hd

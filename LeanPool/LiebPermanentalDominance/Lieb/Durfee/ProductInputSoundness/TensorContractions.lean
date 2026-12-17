@@ -98,7 +98,8 @@ private theorem blockPerm_right_of_le {m a N : ℕ} (hma : m ≤ a) (haN : a ≤
   have hmem : ∀ j : Fin (N - m), m ≤ (blockPerm haN 1 τ (e j).1 : ℕ) := by
     intro j
     by_contra hlt
-    have h1 : blockPerm haN 1 τ (e j).1 = Fin.castLE (hma.trans haN) ⟨(blockPerm haN 1 τ (e j).1).1, by omega⟩ :=
+    have h1 : blockPerm haN 1 τ (e j).1 = Fin.castLE (hma.trans haN) ⟨(blockPerm haN 1 τ
+      (e j).1).1, by omega⟩ :=
       Fin.ext rfl
     have h2 := hfix ⟨(blockPerm haN 1 τ (e j).1).1, by omega⟩
     have hinj := (blockPerm haN 1 τ).injective (h1.trans h2.symm)
@@ -162,7 +163,8 @@ private theorem symIdemTail_add_eq_symIdemRight (a b : ℕ) :
   congr 1
   ext x
   by_cases hxa : (x : ℕ) < a
-  · have hx1 : x = blockEquiv (Nat.le_add_right a b) (Sum.inl ⟨x.1, hxa⟩) := by ext; simp [blockEquiv]
+  · have hx1 : x = blockEquiv (Nat.le_add_right a b) (Sum.inl ⟨x.1, hxa⟩) :=
+      by ext; simp [blockEquiv]
     have hx2 : x = Fin.castAdd b ⟨x.1, hxa⟩ := Fin.ext rfl
     have hL : blockPerm (Nat.le_add_right a b) 1 τ x = x := by
       conv_lhs => rw [hx1]
@@ -224,7 +226,8 @@ private theorem avgBlockLeft_comm {a N : ℕ} (ha : a ≤ N) (x : MonoidAlgebra 
     rw [← blockHom_apply ha (σ₁, 1), ← blockHom_apply ha (σ₂, 1), ← map_mul, blockHom_apply]; simp
   refine Fintype.sum_equiv (Equiv.mulLeft ρ) _ _ fun σ => ?_
   change MonoidAlgebra.single (blockPerm ha ρ 1) (1 : ℂ) *
-      (MonoidAlgebra.single (blockPerm ha σ 1) 1 * x * MonoidAlgebra.single (blockPerm ha σ⁻¹ 1) 1) =
+      (MonoidAlgebra.single (blockPerm ha σ 1) 1 * x * MonoidAlgebra.single
+        (blockPerm ha σ⁻¹ 1) 1) =
     MonoidAlgebra.single (blockPerm ha (ρ * σ) 1) 1 * x *
       MonoidAlgebra.single (blockPerm ha (ρ * σ)⁻¹ 1) 1 * MonoidAlgebra.single (blockPerm ha ρ 1) 1
   rw [← mul_assoc (MonoidAlgebra.single (blockPerm ha ρ 1) 1),
@@ -386,7 +389,8 @@ theorem multiplicity_one_avgBlockLeft {a N : ℕ} (ha : a ≤ N)
       smul_mul_assoc]
     simp only [F, mul_assoc]
   have htrF : LinearMap.trace ℂ (spechtSpace α) (spechtAct α F) = spechtChar μ 1 := by
-    have hF_re : F = (blockLeftAlg ha (centralIdempotent μ) * symIdemTail ha) * centralIdempotent α := by
+    have hF_re : F = (blockLeftAlg ha (centralIdempotent μ) * symIdemTail ha) *
+      centralIdempotent α := by
       simp only [F, mul_assoc, ← centralIdempotent_mul_comm]
     rw [hF_re, spechtAct_mul, spechtAct_centralIdempotent, ite_eq_left rfl, one_smul,
       LinearMap.comp_id, trace_blockLeftAlg_centralIdempotent_mul_symIdemTail ha μ α,
@@ -400,8 +404,10 @@ theorem multiplicity_one_avgBlockLeft {a N : ℕ} (ha : a ≤ N)
     have h := finrank_range_eq_trace_of_idempotent (spechtAct α Y) hP_idem
     rw [htrY] at h
     exact Nat.cast_injective (R := ℂ) (by simpa using h)
-  -- `X` commutes with `Y` because `X` commutes with `blockLeftAlg ha yμ`, `e_α`, and `symIdemTail ha`
-  have hX_comm_blk : ∀ z : MonoidAlgebra ℂ (Perm (Fin a)), blockLeftAlg ha z * X = X * blockLeftAlg ha z := by
+  -- `X` commutes with `Y` because `X` commutes with `blockLeftAlg ha yμ`, `e_α`, and
+  -- `symIdemTail ha`
+  have hX_comm_blk : ∀ z : MonoidAlgebra ℂ (Perm (Fin a)), blockLeftAlg ha z * X = X *
+    blockLeftAlg ha z := by
     intro z
     induction z using MonoidAlgebra.induction_linear with
     | zero => simp
@@ -439,7 +445,8 @@ theorem multiplicity_one_avgBlockLeft {a N : ℕ} (ha : a ≤ N)
           rw [← mul_assoc (blockLeftAlg ha yμ * centralIdempotent α),
             mul_assoc (blockLeftAlg ha yμ), ← centralIdempotent_mul_comm α X, ← mul_assoc]
       _ = X * (blockLeftAlg ha yμ * centralIdempotent α * symIdemTail ha) := by
-          rw [← mul_assoc (blockLeftAlg ha yμ), hX_comm_blk yμ, mul_assoc, mul_assoc, ← mul_assoc (blockLeftAlg ha yμ)]
+          rw [← mul_assoc (blockLeftAlg ha yμ), hX_comm_blk yμ, mul_assoc, mul_assoc,
+            ← mul_assoc (blockLeftAlg ha yμ)]
   -- On the 1-dimensional space `range (spechtAct α Y)`, `spechtAct α X` acts by a scalar `c`
   have hY_ne : spechtAct α Y ≠ 0 := by
     intro h0; rw [h0, map_zero] at htrY; exact zero_ne_one htrY
@@ -448,7 +455,7 @@ theorem multiplicity_one_avgBlockLeft {a N : ℕ} (ha : a ≤ N)
   let v0 : LinearMap.range (spechtAct α Y) := ⟨spechtAct α Y w0, ⟨w0, rfl⟩⟩
   have hv0 : v0 ≠ 0 := fun h => hw0 (congrArg Subtype.val h)
   have hv0_span : ∀ w : LinearMap.range (spechtAct α Y), ∃ c : ℂ, c • v0 = w :=
-    (finrank_eq_one_iff_of_nonzero' v0 hv0).1 hdim1
+    (finrank_eq_one_iff_of_ne_zero' v0 hv0).1 hdim1
   have hXv0_mem : spechtAct α X v0.1 ∈ LinearMap.range (spechtAct α Y) := by
     obtain ⟨w, hw⟩ := v0.2
     refine ⟨spechtAct α X w, ?_⟩
@@ -495,15 +502,18 @@ theorem multiplicity_one_avgBlockLeft {a N : ℕ} (ha : a ≤ N)
               centralIdempotent α * symIdemTail ha := by
                 rw [centralIdempotent_mul_comm μ]
           _ = blockLeftAlg ha (centralIdempotent μ) *
-              (blockLeftAlg ha (MonoidAlgebra.single σ 1) * centralIdempotent α) * symIdemTail ha := by
+              (blockLeftAlg ha (MonoidAlgebra.single σ 1) * centralIdempotent α) *
+                symIdemTail ha := by
                 rw [map_mul, mul_assoc (blockLeftAlg ha (centralIdempotent μ))]
           _ = blockLeftAlg ha (centralIdempotent μ) * centralIdempotent α *
               (blockLeftAlg ha (MonoidAlgebra.single σ 1) * symIdemTail ha) := by
-                rw [centralIdempotent_mul_comm α _, ← mul_assoc (blockLeftAlg ha (centralIdempotent μ)),
+                rw [centralIdempotent_mul_comm α _, ← mul_assoc (blockLeftAlg ha
+                  (centralIdempotent μ)),
                   mul_assoc (blockLeftAlg ha (centralIdempotent μ) * centralIdempotent α)]
           _ = blockLeftAlg ha (centralIdempotent μ) * centralIdempotent α * symIdemTail ha *
               MonoidAlgebra.single (blockPerm ha σ 1) (1 : ℂ) := by
-                rw [← symIdemTail_mul_comm_blockLeftAlg ha (MonoidAlgebra.single σ 1), ← mul_assoc, ← hs]
+                rw [← symIdemTail_mul_comm_blockLeftAlg ha (MonoidAlgebra.single σ 1),
+                  ← mul_assoc, ← hs]
       rw [mul_sub, sub_mul, hcomm σ, mul_smul_comm, smul_mul_assoc, hcommF]
     have havg_zero : spechtAct α (avgBlockLeft ha ((X - c • F) * Y)) = 0 := by
       unfold avgBlockLeft
@@ -530,7 +540,8 @@ theorem multiplicity_one_avgBlockLeft {a N : ℕ} (ha : a ≤ N)
     by_cases hν : ν = α
     · subst hν; exact hXcF_α
     · have hFν : spechtAct ν F = 0 := by
-        have hF_re : F = (blockLeftAlg ha (centralIdempotent μ) * symIdemTail ha) * centralIdempotent α := by
+        have hF_re : F = (blockLeftAlg ha (centralIdempotent μ) * symIdemTail ha) *
+          centralIdempotent α := by
           simp only [F, mul_assoc, ← centralIdempotent_mul_comm]
         rw [hF_re, spechtAct_mul, spechtAct_centralIdempotent, ite_eq_right (Ne.symm hν), zero_smul,
           LinearMap.comp_zero]
@@ -618,15 +629,18 @@ private theorem avgBlockLeft_pieriTail_eq {m a N : ℕ} (hma : m ≤ a) (haN : a
           centralIdempotent α * symIdemTail haN := by
             rw [centralIdempotent_mul_comm μ]
       _ = blockLeftAlg haN (centralIdempotent μ) *
-          (blockLeftAlg haN (MonoidAlgebra.single σ 1) * centralIdempotent α) * symIdemTail haN := by
+          (blockLeftAlg haN (MonoidAlgebra.single σ 1) * centralIdempotent α) *
+            symIdemTail haN := by
             rw [map_mul, mul_assoc (blockLeftAlg haN (centralIdempotent μ))]
       _ = blockLeftAlg haN (centralIdempotent μ) * centralIdempotent α *
           (blockLeftAlg haN (MonoidAlgebra.single σ 1) * symIdemTail haN) := by
-            rw [centralIdempotent_mul_comm α _, ← mul_assoc (blockLeftAlg haN (centralIdempotent μ)),
+            rw [centralIdempotent_mul_comm α _, ← mul_assoc (blockLeftAlg haN
+              (centralIdempotent μ)),
               mul_assoc (blockLeftAlg haN (centralIdempotent μ) * centralIdempotent α)]
       _ = blockLeftAlg haN (centralIdempotent μ) * centralIdempotent α * symIdemTail haN *
           MonoidAlgebra.single (blockPerm haN σ 1) (1 : ℂ) := by
-            rw [← symIdemTail_mul_comm_blockLeftAlg haN (MonoidAlgebra.single σ 1), ← mul_assoc, ← hs]
+            rw [← symIdemTail_mul_comm_blockLeftAlg haN (MonoidAlgebra.single σ 1), ← mul_assoc,
+              ← hs]
   have hF_abs_inner_left : F * (blockLeftAlg haN (centralIdempotent μ) * P *
       blockLeftAlg haN (centralIdempotent μ)) =
       blockLeftAlg haN (centralIdempotent μ) * P * blockLeftAlg haN (centralIdempotent μ) := by
@@ -635,7 +649,8 @@ private theorem avgBlockLeft_pieriTail_eq {m a N : ℕ} (hma : m ≤ a) (haN : a
       have hcomm1 : symIdemTail haN * blockLeftAlg (hma.trans haN) (centralIdempotent β) =
           blockLeftAlg (hma.trans haN) (centralIdempotent β) * symIdemTail haN := by
         rw [← blockLeftAlg_comp hma haN, symIdemTail_mul_comm_blockLeftAlg haN]
-      rw [← mul_assoc, ← mul_assoc, hcomm1, mul_assoc (blockLeftAlg (hma.trans haN) (centralIdempotent β)),
+      rw [← mul_assoc, ← mul_assoc, hcomm1, mul_assoc (blockLeftAlg (hma.trans haN)
+        (centralIdempotent β)),
         centralIdempotent_mul_comm α (symIdemTail haN),
         ← mul_assoc (blockLeftAlg (hma.trans haN) (centralIdempotent β)),
         mul_assoc (blockLeftAlg (hma.trans haN) (centralIdempotent β) * centralIdempotent α),
@@ -770,15 +785,18 @@ theorem sum_fin_eq_sum_joinFin {a N D : ℕ} (ha : a ≤ N) (F : (Fin N → Fin 
       ∑ f : Fin a → Fin D, ∑ g : Fin (N - a) → Fin D, F (joinFin ha f g) := by
   rw [← Fintype.sum_prod_type']
   let e : ((Fin a → Fin D) × (Fin (N - a) → Fin D)) ≃ (Fin N → Fin D) :=
-    (Equiv.sumArrowEquivProdArrow _ _ _).symm.trans (Equiv.arrowCongr (blockEquiv ha) (Equiv.refl _))
+    (Equiv.sumArrowEquivProdArrow _ _ _).symm.trans (Equiv.arrowCongr (blockEquiv ha)
+      (Equiv.refl _))
   exact (Fintype.sum_equiv e (fun p => F (joinFin ha p.1 p.2)) F fun _ => rfl).symm
 
-/-- Join `fL : Fin (s - k) → α` and `c : Fin k → α` into `Fin s → α` (with `c` in the last `k` slots). -/
+/-- Join `fL : Fin (s - k) → α` and `c : Fin k → α` into `Fin s → α` (with `c` in the last `k`
+slots). -/
 @[expose] def joinTail {s k : ℕ} (hks : k ≤ s) {α : Type*}
     (fL : Fin (s - k) → α) (c : Fin k → α) : Fin s → α :=
   joinFin (Nat.sub_le s k) fL (c ∘ finCongr (Nat.sub_sub_self hks))
 
-/-- Join `c : Fin k → α` and `gR : Fin (q - k) → α` into `Fin q → α` (with `c` in the first `k` slots). -/
+/-- Join `c : Fin k → α` and `gR : Fin (q - k) → α` into `Fin q → α` (with `c` in the first
+`k` slots). -/
 @[expose] def joinHead {q k : ℕ} (hkq : k ≤ q) {α : Type*}
     (c : Fin k → α) (gR : Fin (q - k) → α) : Fin q → α :=
   joinFin hkq c gR
@@ -840,7 +858,8 @@ theorem sum_fin_eq_sum_joinHead {q k D : ℕ} (hkq : k ≤ q) (F : (Fin q → Fi
       ∑ c : Fin k → Fin D, ∑ gR : Fin (q - k) → Fin D, F (joinHead hkq c gR) :=
   sum_fin_eq_sum_joinFin hkq F
 
-/-- Canonical `k`-matching `Fin s ⇀ Fin q`: matches the last `k` left slots with the first `k` right slots. -/
+/-- Canonical `k`-matching `Fin s ⇀ Fin q`: matches the last `k` left slots with the first `k`
+right slots. -/
 private def canonM {s q : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : k ≤ q) : Fin s → Option (Fin q) :=
   fun i => if h : s - k ≤ i.1 then some ⟨i.1 - (s - k), by omega⟩ else none
 
@@ -865,8 +884,9 @@ private theorem card_msupp_canonM {s q : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : k
       · simp [h] at hi
     · rintro ⟨j, rfl⟩
       simp [show s - k ≤ s - k + j.1 by omega]
-  rw [heq, Finset.card_image_of_injective _ (fun j₁ j₂ h => Fin.ext (by have := congrArg Fin.val h; simp at this; omega)),
-    Finset.card_univ, Fintype.card_fin]
+  rw [heq, Finset.card_image_of_injective _ (fun j₁ j₂ h => by
+    have hv := congrArg Fin.val h
+    exact Fin.ext (by simp at hv; omega)), Finset.card_univ, Fintype.card_fin]
 
 /-- Canonical `k`-contraction `T_k(a, w) : (Fin (s - k) → Fin D) → (Fin (q - k) → Fin D) → ℂ`. -/
 @[expose] noncomputable def contractK {s q D : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : k ≤ q)
@@ -891,15 +911,18 @@ private theorem contractK_normSq {s q D : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : 
         star (a (joinTail hks fL c1)) * star (w (joinHead hkq c2 gR)) *
           (a (joinTail hks fL c2) * w (joinHead hkq c1 gR)) := by
     have hL : ∀ c1 c2 gR,
-        mLeft (canonM k hks hkq) (joinTail hks fL c1) (joinHead hkq c2 gR) = joinTail hks fL c2 := by
+        mLeft (canonM k hks hkq) (joinTail hks fL c1) (joinHead hkq c2 gR) =
+          joinTail hks fL c2 := by
       intro c1 c2 gR; funext i
       by_cases hi : s - k ≤ i.1
-      · rw [mLeft_of_some (show canonM k hks hkq i = some ⟨i.1 - (s - k), by omega⟩ by simp [canonM, hi]),
+      · rw [mLeft_of_some (show canonM k hks hkq i = some ⟨i.1 - (s - k),
+          by omega⟩ by simp [canonM, hi]),
           joinHead_apply_lt hkq c2 gR _ (by simp; omega), joinTail_apply_ge hks fL c2 i hi]
       · rw [mLeft_of_none (show canonM k hks hkq i = none by simp [canonM, hi]),
           joinTail_apply_lt hks fL c1 i (by omega), joinTail_apply_lt hks fL c2 i (by omega)]
     have hR : ∀ c1 c2 gR,
-        mRight (canonM k hks hkq) (joinTail hks fL c1) (joinHead hkq c2 gR) = joinHead hkq c1 gR := by
+        mRight (canonM k hks hkq) (joinTail hks fL c1) (joinHead hkq c2 gR) =
+          joinHead hkq c1 gR := by
       intro c1 c2 gR; funext j
       by_cases hj : j.1 < k
       · have hsome : canonM k hks hkq ⟨s - k + j.1, by omega⟩ = some j := by
@@ -989,7 +1012,8 @@ private theorem contractK_tensorAction_symIdemTail {s q D : ℕ} (k : ℕ) (hks 
 private noncomputable def contractK_gram {s q D : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : k ≤ q)
     (w : (Fin q → Fin D) → ℂ) : Matrix (Fin s → Fin D) (Fin s → Fin D) ℂ :=
   Matrix.of fun f f' =>
-    if ∀ i : Fin (s - k), f (Fin.castLE (Nat.sub_le s k) i) = f' (Fin.castLE (Nat.sub_le s k) i) then
+    if ∀ i : Fin (s - k), f (Fin.castLE (Nat.sub_le s k) i) =
+      f' (Fin.castLE (Nat.sub_le s k) i) then
       ∑ gR : Fin (q - k) → Fin D,
         w (joinHead hkq (fun j : Fin k => f ⟨s - k + j.1, by omega⟩) gR) *
         star (w (joinHead hkq (fun j : Fin k => f' ⟨s - k + j.1, by omega⟩) gR))
@@ -1069,7 +1093,8 @@ private theorem contractK_gram_comm_blockLeft {s q D : ℕ} (k : ℕ) (hks : k �
     rw [← blockHom_apply (Nat.sub_le s k) (σ, 1), ← blockHom_apply (Nat.sub_le s k) (σ⁻¹, 1),
       ← map_inv]; simp
   have htail_L : ∀ j : Fin k,
-      (f ∘ ⇑(blockPerm (Nat.sub_le s k) σ 1)) ⟨s - k + j.1, by omega⟩ = f ⟨s - k + j.1, by omega⟩ := by
+      (f ∘ ⇑(blockPerm (Nat.sub_le s k) σ 1)) ⟨s - k + j.1, by omega⟩ = f ⟨s - k + j.1,
+        by omega⟩ := by
     intro j
     have hidx : (⟨s - k + j.1, by omega⟩ : Fin s) =
         blockEquiv (Nat.sub_le s k) (Sum.inr ⟨j.1, by omega⟩) := by ext; simp [blockEquiv]
@@ -1077,7 +1102,8 @@ private theorem contractK_gram_comm_blockLeft {s q D : ℕ} (k : ℕ) (hks : k �
     conv_lhs => rw [hidx, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
     simp [← hidx]
   have htail_R : ∀ j : Fin k,
-      (f' ∘ ⇑(blockPerm (Nat.sub_le s k) σ 1)⁻¹) ⟨s - k + j.1, by omega⟩ = f' ⟨s - k + j.1, by omega⟩ := by
+      (f' ∘ ⇑(blockPerm (Nat.sub_le s k) σ 1)⁻¹) ⟨s - k + j.1, by omega⟩ = f' ⟨s - k + j.1,
+        by omega⟩ := by
     intro j
     rw [hinv]
     have hidx : (⟨s - k + j.1, by omega⟩ : Fin s) =
@@ -1114,7 +1140,8 @@ private theorem contractK_gram_comm_blockLeft {s q D : ℕ} (k : ℕ) (hks : k �
 private noncomputable def rhoAvg {s D : ℕ} (a : (Fin s → Fin D) → ℂ) :
     Matrix (Fin s → Fin D) (Fin s → Fin D) ℂ :=
   ((s.factorial : ℂ)⁻¹) • ∑ σ : Perm (Fin s),
-    Matrix.of fun f f' => (permTensorMat (d := D) σ *ᵥ a) f * star ((permTensorMat (d := D) σ *ᵥ a) f')
+    Matrix.of fun f f' => (permTensorMat (d := D) σ *ᵥ a) f * star ((permTensorMat (d :=
+      D) σ *ᵥ a) f')
 
 private theorem permTensorMat_mul_rhoAvg_comm {s D : ℕ} (a : (Fin s → Fin D) → ℂ)
     (π : Perm (Fin s)) :
@@ -1189,7 +1216,8 @@ private theorem markedNormSq_nonneg {s q D : ℕ} (k : ℕ) (hks : k ≤ s) (hkq
 private theorem sum_markedNormSq_eq_avg_contractK {s q D : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : k ≤ q)
     (a : (Fin s → Fin D) → ℂ) (w : (Fin q → Fin D) → ℂ) :
     ∑ μ : Nat.Partition (s - k), markedNormSq k hks hkq μ a w =
-      (s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ fL : Fin (s - k) → Fin D, ∑ gR : Fin (q - k) → Fin D,
+      (s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ fL : Fin (s - k) → Fin D, ∑ gR : Fin (q - k) →
+        Fin D,
         star (contractK k hks hkq (permTensorMat (d := D) σ *ᵥ a) w fL gR) *
           contractK k hks hkq (permTensorMat (d := D) σ *ᵥ a) w fL gR := by
   unfold markedNormSq
@@ -1202,7 +1230,8 @@ private theorem sum_markedNormSq_eq_avg_contractK {s q D : ℕ} (k : ℕ) (hks :
           tensorAction (blockLeftAlg (Nat.sub_le s k) (centralIdempotent μ)) * rhoAvg a) := by
     intro μ
     rw [tensorAction_starAlg, starAlg_blockLeftAlg, starAlg_centralIdempotent]
-    have hcomm := (tensorAction_mul_rhoAvg_comm a (blockLeftAlg (Nat.sub_le s k) (centralIdempotent μ))).symm
+    have hcomm := (tensorAction_mul_rhoAvg_comm a (blockLeftAlg (Nat.sub_le s k)
+      (centralIdempotent μ))).symm
     have hmul : contractK_gram k hks hkq w *
           tensorAction (blockLeftAlg (Nat.sub_le s k) (centralIdempotent μ)) * rhoAvg a *
           tensorAction (blockLeftAlg (Nat.sub_le s k) (centralIdempotent μ)) =
@@ -1224,7 +1253,8 @@ private theorem sum_markedNormSq_eq_avg_contractK {s q D : ℕ} (k : ℕ) (hks :
               rw [← map_mul, ← map_mul, centralIdempotent_mul_self, Matrix.mul_assoc]
     rw [hmul]
   simp_rw [h1]
-  rw [← Matrix.trace_sum, ← Matrix.sum_mul, ← Matrix.mul_sum, ← map_sum, ← map_sum, sum_centralIdempotent,
+  rw [← Matrix.trace_sum, ← Matrix.sum_mul, ← Matrix.mul_sum, ← map_sum, ← map_sum,
+    sum_centralIdempotent,
     map_one, map_one, Matrix.mul_one]
   have h1' : (s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s),
       star ((1 : Matrix (Fin s → Fin D) (Fin s → Fin D) ℂ) *ᵥ (permTensorMat (d := D) σ *ᵥ a)) ⬝ᵥ
@@ -1237,7 +1267,8 @@ private theorem sum_markedNormSq_eq_avg_contractK {s q D : ℕ} (k : ℕ) (hks :
 /-- **Exact `S_s`-averaged marked Pieri contraction identity**:
 for `k ≤ q ≤ s`, `β ⊢ s - q`, `μ ⊢ s - k`, `γ ⊢ s` with `IsHorizStripOver β γ`, `β ≤ μ ≤ γ`,
 `centralProj γ *ᵥ a = a`, and `IsSymT w`:
-`(s!)⁻¹ ∑_σ ‖contractK k (e_μ * P * a_σ) w‖² = (w(γ \ μ, γ \ β) / C(q, k)) * (f^β / f^μ) * markedNormSq k μ a w`. -/
+`(s!)⁻¹ ∑_σ ‖contractK k (e_μ * P * a_σ) w‖² = (w(γ \ μ, γ \ β) / C(q, k)) * (f^β / f^μ) *
+markedNormSq k μ a w`. -/
 theorem avg_perm_contractK_pieriTail_eq {s q D : ℕ} {k : ℕ} (hkq : k ≤ q) (hqs : q ≤ s)
     (β : Nat.Partition (s - q)) (μ : Nat.Partition (s - k)) (γ : Nat.Partition s)
     (hhor : IsHorizStripOver (YoungDiagram.ofPartition β) (YoungDiagram.ofPartition γ))
@@ -1248,10 +1279,13 @@ theorem avg_perm_contractK_pieriTail_eq {s q D : ℕ} {k : ℕ} (hkq : k ≤ q) 
     let hks : k ≤ s := hkq.trans hqs
     let P := blockLeftAlg (Nat.sub_le s q) (centralIdempotent β) * centralIdempotent γ *
       symIdemTail (Nat.sub_le s q)
-    (s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ fL : Fin (s - k) → Fin D, ∑ gR : Fin (q - k) → Fin D,
-        star (contractK k hks hkq (tensorAction (blockLeftAlg (Nat.sub_le s k) (centralIdempotent μ) * P) *ᵥ
+    (s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ fL : Fin (s - k) → Fin D, ∑ gR : Fin (q - k) →
+      Fin D,
+        star (contractK k hks hkq (tensorAction (blockLeftAlg (Nat.sub_le s k)
+          (centralIdempotent μ) * P) *ᵥ
             (permTensorMat (d := D) σ *ᵥ a)) w fL gR) *
-          contractK k hks hkq (tensorAction (blockLeftAlg (Nat.sub_le s k) (centralIdempotent μ) * P) *ᵥ
+          contractK k hks hkq (tensorAction (blockLeftAlg (Nat.sub_le s k)
+            (centralIdempotent μ) * P) *ᵥ
             (permTensorMat (d := D) σ *ᵥ a)) w fL gR =
       (((sliceWeight ((YoungDiagram.ofPartition γ).cells \ (YoungDiagram.ofPartition μ).cells)
             ((YoungDiagram.ofPartition γ).cells \ (YoungDiagram.ofPartition β).cells) /
@@ -1272,11 +1306,13 @@ theorem avg_perm_contractK_pieriTail_eq {s q D : ℕ} {k : ℕ} (hkq : k ≤ q) 
     rw [mul_three_mul_three _ _ _ _ _ _ (centralIdempotent_mul_comm γ _).symm
       (symIdemTail_mul_comm_blockLeftAlg (Nat.sub_le s q) _) (centralIdempotent_mul_comm γ _),
       ← map_mul, centralIdempotent_mul_self, centralIdempotent_mul_self, symIdemTail_mul_self]
-  have heμ_star : starAlg eμ = eμ := by simp only [eμ, starAlg_blockLeftAlg, starAlg_centralIdempotent]
+  have heμ_star : starAlg eμ = eμ := by simp only [eμ, starAlg_blockLeftAlg,
+    starAlg_centralIdempotent]
   -- Rewrite LHS as `Tr(G * T(eμ * P * eμ) * rhoAvg a)`
   have hLHS : (s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ fL : Fin (s - k) → Fin D,
         ∑ gR : Fin (q - k) → Fin D,
-          star (contractK k hks hkq (tensorAction (eμ * P) *ᵥ (permTensorMat (d := D) σ *ᵥ a)) w fL gR) *
+          star (contractK k hks hkq (tensorAction (eμ * P) *ᵥ (permTensorMat (d :=
+            D) σ *ᵥ a)) w fL gR) *
             contractK k hks hkq (tensorAction (eμ * P) *ᵥ (permTensorMat (d := D) σ *ᵥ a)) w fL gR =
       Matrix.trace (G * tensorAction (eμ * P * eμ) * rhoAvg a) := by
     simp_rw [← star_dotProduct_contractK_gram, avg_perm_quad_eq_trace]
@@ -1290,7 +1326,8 @@ theorem avg_perm_contractK_pieriTail_eq {s q D : ℕ} {k : ℕ} (hkq : k ≤ q) 
       _ = G * tensorAction (eμ * P * eμ) * rhoAvg a := by
             rw [← map_mul, mul_assoc eμ P (P * eμ), ← mul_assoc P P eμ, hP_idem,
               ← mul_assoc eμ P eμ, Matrix.mul_assoc]
-  -- Average over `S_{s - k}` using `contractK_gram_comm_blockLeft` and `tensorAction_mul_rhoAvg_comm`
+  -- Average over `S_{s - k}` using `contractK_gram_comm_blockLeft` and
+  -- `tensorAction_mul_rhoAvg_comm`
   have havg_tr : ∀ Y : MonoidAlgebra ℂ (Perm (Fin s)),
       Matrix.trace (G * tensorAction (d := D) Y * rhoAvg a) =
         Matrix.trace (G * tensorAction (d := D) (avgBlockLeft (Nat.sub_le s k) Y) * rhoAvg a) := by
@@ -1355,7 +1392,8 @@ theorem avg_perm_contractK_pieriTail_eq {s q D : ℕ} {k : ℕ} (hkq : k ≤ q) 
         permTensorMat (d := D) σ * tensorAction (d := D) (centralIdempotent γ) := by
       rw [show permTensorMat (d := D) σ = tensorAction (d := D) (MonoidAlgebra.single σ 1) by
         rw [tensorAction_single, one_smul], ← map_mul, ← map_mul, centralIdempotent_mul_comm]
-    rw [Matrix.mulVec_mulVec, hcomm, ← Matrix.mulVec_mulVec, show tensorAction (d := D) (centralIdempotent γ) =
+    rw [Matrix.mulVec_mulVec, hcomm, ← Matrix.mulVec_mulVec, show tensorAction (d :=
+      D) (centralIdempotent γ) =
       centralProj (d := D) γ from rfl, ha]
   have hsym_G : G * tensorAction (d := D) (symIdemTail (Nat.sub_le s k)) = G := by
     ext f f'
@@ -1383,9 +1421,12 @@ theorem avg_perm_contractK_pieriTail_eq {s q D : ℕ} {k : ℕ} (hkq : k ≤ q) 
       · refine Finset.sum_congr rfl fun gR _ => ?_
         congr 2
         let τ' : Perm (Fin k) := (finCongr (Nat.sub_sub_self hks)).permCongr τ⁻¹
-        have hcomp : joinHead hkq (fun j : Fin k => (f' ∘ ⇑(blockPerm (Nat.sub_le s k) 1 τ)⁻¹) ⟨s - k + j.1, by omega⟩) gR =
-            joinHead hkq (fun j : Fin k => f' ⟨s - k + j.1, by omega⟩) gR ∘ ⇑(blockPerm hkq τ' 1) := by
-          rw [show joinHead hkq (fun j : Fin k => f' ⟨s - k + j.1, by omega⟩) gR ∘ ⇑(blockPerm hkq τ' 1) =
+        have hcomp : joinHead hkq (fun j : Fin k => (f' ∘ ⇑(blockPerm
+          (Nat.sub_le s k) 1 τ)⁻¹) ⟨s - k + j.1, by omega⟩) gR =
+            joinHead hkq (fun j : Fin k => f' ⟨s - k + j.1,
+              by omega⟩) gR ∘ ⇑(blockPerm hkq τ' 1) := by
+          rw [show joinHead hkq (fun j : Fin k => f' ⟨s - k + j.1,
+            by omega⟩) gR ∘ ⇑(blockPerm hkq τ' 1) =
             joinHead hkq ((fun j : Fin k => f' ⟨s - k + j.1, by omega⟩) ∘ ⇑τ') gR by
             simp only [joinHead, joinFin_comp_blockPerm, Equiv.Perm.coe_one, Function.comp_id]]
           congr 1; funext j
@@ -1402,10 +1443,12 @@ theorem avg_perm_contractK_pieriTail_eq {s q D : ℕ} {k : ℕ} (hkq : k ≤ q) 
       · rfl
     simp_rw [hterm]
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul,
-      smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)), one_mul]
+      smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)),
+        one_mul]
   have hF_re : eμ * centralIdempotent γ * symIdemTail (Nat.sub_le s k) =
       symIdemTail (Nat.sub_le s k) * eμ * centralIdempotent γ := by
-    rw [symIdemTail_mul_comm_blockLeftAlg, mul_assoc eμ, ← centralIdempotent_mul_comm γ, ← mul_assoc]
+    rw [symIdemTail_mul_comm_blockLeftAlg, mul_assoc eμ, ← centralIdempotent_mul_comm γ,
+      ← mul_assoc]
   rw [hF_re, map_mul, map_mul, ← Matrix.mul_assoc G, ← Matrix.mul_assoc G, hsym_G,
     Matrix.mul_assoc (G * tensorAction eμ), hγ_rho]
   unfold markedNormSq
@@ -1443,7 +1486,8 @@ private theorem mVal_permTensorMat {s q D : ℕ} (σ : Perm (Fin s)) (a : (Fin s
     funext j
     by_cases h : ∃ l, M l = some j
     · obtain ⟨l, hl⟩ := h
-      rw [mRight_of_some hM hl, mRight_of_some hM' (show (M ∘ ⇑σ) (σ⁻¹ l) = some j by simpa using hl)]
+      rw [mRight_of_some hM hl, mRight_of_some hM' (show (M ∘ ⇑σ) (σ⁻¹ l) =
+        some j by simpa using hl)]
       simp
     · push Not at h
       rw [mRight_of_not h, mRight_of_not (fun l => show (M ∘ ⇑σ) l ≠ some j from h (σ l))]
@@ -1498,7 +1542,8 @@ private theorem exists_perm_canonM {s q k : ℕ} (hks : k ≤ s) (hkq : k ≤ q)
   -- Build `σ : Perm (Fin s)` mapping `K` to `{s - k, …, s - 1}` with `σ (eK j) = ⟨s - k + j, _⟩`
   let Kc : Finset (Fin s) := Finset.univ \ K
   have hKccard : Kc.card = s - k := by
-    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ, Fintype.card_fin, hKcard]
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ, Fintype.card_fin,
+      hKcard]
   let eKc : Fin (s - k) ≃ Kc := (Fintype.equivFinOfCardEq (by rw [Fintype.card_coe, hKccard])).symm
   let eS : Fin (s - k) ⊕ Fin k ≃ Fin s :=
     (Equiv.sumCongr eKc eK).trans
@@ -1517,9 +1562,11 @@ private theorem exists_perm_canonM {s q k : ℕ} (hks : k ≤ s) (hkq : k ≤ q)
   -- Build `τ : Perm (Fin q)` mapping `R` to `{0, …, k - 1}` with `τ (imgF j) = ⟨j, _⟩`
   let Rc : Finset (Fin q) := Finset.univ \ R
   have hRccard : Rc.card = q - k := by
-    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ, Fintype.card_fin, hRcard]
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ, Fintype.card_fin,
+      hRcard]
   let eRc : Fin (q - k) ≃ Rc := (Fintype.equivFinOfCardEq (by rw [Fintype.card_coe, hRccard])).symm
-  let eR : Fin k ≃ R := Equiv.ofBijective (fun j => ⟨imgF j, Finset.mem_image_of_mem _ (Finset.mem_univ _)⟩)
+  let eR : Fin k ≃ R := Equiv.ofBijective (fun j => ⟨imgF j,
+    Finset.mem_image_of_mem _ (Finset.mem_univ _)⟩)
     ⟨fun j₁ j₂ h => himgF_inj (congrArg Subtype.val h), fun ⟨y, hy⟩ => by
       obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hy; exact ⟨j, rfl⟩⟩
   let eQ : Fin k ⊕ Fin (q - k) ≃ Fin q :=
@@ -1572,7 +1619,8 @@ private theorem card_pinj_eq (s q k : ℕ) :
     ext M; simp only [Finset.mem_biUnion, T, Finset.mem_powersetCard, Finset.subset_univ,
       true_and, Finset.mem_filter, S]
     exact ⟨fun ⟨_, _, hM, _⟩ => hM, fun hM => ⟨msupp M, hM.2.2, hM, rfl⟩⟩
-  have hdisj : (T : Set (Finset (Fin s))).PairwiseDisjoint (fun K => S.filter fun M => msupp M = K) := by
+  have hdisj : (T : Set (Finset (Fin s))).PairwiseDisjoint (fun K => S.filter fun M => msupp M =
+    K) := by
     intro K₁ _ K₂ _ hne
     rw [Function.onFun, Finset.disjoint_left]
     intro M h1 h2; exact hne ((Finset.mem_filter.1 h1).2.symm.trans (Finset.mem_filter.1 h2).2)
@@ -1585,16 +1633,19 @@ private theorem card_pinj_eq (s q k : ℕ) :
       rw [Fintype.card_embedding_eq, Fintype.card_coe, Fintype.card_fin, hKc]
     rw [← hcard_emb]
     symm
-    refine Finset.card_bij (fun (e : K ↪ Fin q) _ => fun i : Fin s => if h : i ∈ K then some (e ⟨i, h⟩) else none)
+    refine Finset.card_bij (fun (e : K ↪ Fin q) _ => fun i : Fin s => if h : i ∈ K then some
+      (e ⟨i, h⟩) else none)
       ?_ ?_ ?_
     · intro e _
-      have hMpinj : IsPInj (fun i : Fin s => if h : i ∈ K then some (e ⟨i, h⟩) else none) := fun l l' j hl hl' => by
+      have hMpinj : IsPInj (fun i : Fin s => if h : i ∈ K then some (e ⟨i, h⟩) else none) :=
+        fun l l' j hl hl' => by
         dsimp only at hl hl'
         split_ifs at hl hl' with h1 h2
         exact congrArg Subtype.val (e.injective (Option.some_injective _ (hl.trans hl'.symm)))
       have hMsupp : msupp (fun i : Fin s => if h : i ∈ K then some (e ⟨i, h⟩) else none) = K := by
         ext i; simp only [mem_msupp]; split_ifs with h <;> simp [h]
-      exact Finset.mem_filter.2 ⟨Finset.mem_filter.2 ⟨Finset.mem_univ _, hMpinj, by rw [hMsupp, hKc]⟩, hMsupp⟩
+      exact Finset.mem_filter.2 ⟨Finset.mem_filter.2 ⟨Finset.mem_univ _, hMpinj, by rw [hMsupp,
+        hKc]⟩, hMsupp⟩
     · intro e₁ _ e₂ _ h
       apply Function.Embedding.ext; rintro ⟨i, hi⟩
       have hi' := congrFun h i
@@ -1618,7 +1669,9 @@ private theorem card_pinj_eq (s q k : ℕ) :
       · simp only [dite_eq_left hi]
         exact (Option.isSome_iff_exists.1 (hSome ⟨i, hi⟩)).choose_spec.symm
       · simp only [dite_eq_right hi]
-        exact (Option.not_isSome_iff_eq_none.1 fun hs => hi (by rw [← hMsupp]; exact mem_msupp.2 hs)).symm
+        exact (Option.not_isSome_iff_eq_none.1 fun hs => hi (by
+          rw [← hMsupp]
+          exact mem_msupp.2 hs)).symm
   rw [Finset.sum_congr rfl hfib, Finset.sum_const, Finset.card_powersetCard, Finset.card_univ,
     Fintype.card_fin, smul_eq_mul]
   have h1 : s.choose k * q.descFactorial k = s.descFactorial k * q.choose k := by
@@ -1672,7 +1725,8 @@ private theorem mSumK_eq_mul_sum_markedNormSq {s q : ℕ} {k : ℕ} (hks : k ≤
   rw [havg]
   unfold mSumK
   rw [Finset.sum_comm]
-  have hconst : ∀ M ∈ Finset.univ.filter (fun M : Fin s → Option (Fin q) => IsPInj M ∧ (msupp M).card = k),
+  have hconst : ∀ M ∈ Finset.univ.filter (fun M : Fin s → Option (Fin q) => IsPInj M ∧
+    (msupp M).card = k),
       ∑ σ : Perm (Fin s), mVal (permTensorMat (d := q) σ *ᵥ a) w M =
         ∑ σ : Perm (Fin s), mVal (permTensorMat (d := q) σ *ᵥ a) w (canonM k hks hkq) := by
     intro M hM
@@ -1681,10 +1735,12 @@ private theorem mSumK_eq_mul_sum_markedNormSq {s q : ℕ} {k : ℕ} (hks : k ≤
     refine Fintype.sum_equiv (Equiv.mulLeft σ0) _ _ fun σ => ?_
     simp only [Equiv.coe_mulLeft]
     rw [mVal_permTensorMat σ a w hMpinj, mVal_permTensorMat (σ0 * σ) a w (isPInj_canonM k hks hkq),
-      ← mVal_comp_perm_right τ0 a w hw (show IsPInj (M ∘ ⇑σ) from fun l l' j hl hl' => σ.injective (hMpinj _ _ _ hl hl'))]
+      ← mVal_comp_perm_right τ0 a w hw (show IsPInj (M ∘ ⇑σ) from fun l l' j hl hl' =>
+        σ.injective (hMpinj _ _ _ hl hl'))]
     congr 1
     funext i
-    simp only [← hστ, Function.comp_apply, Perm.mul_apply, Equiv.Perm.inv_def, Equiv.symm_apply_apply]
+    simp only [← hστ, Function.comp_apply, Perm.mul_apply, Equiv.Perm.inv_def,
+      Equiv.symm_apply_apply]
   rw [Finset.sum_congr rfl hconst, Finset.sum_const, card_pinj_eq s q k, nsmul_eq_mul]
   ring
 
@@ -1718,7 +1774,8 @@ theorem isSymProd_factor_choose {q D : ℕ} {w : (Fin q → Fin D) → ℂ} (hw 
   set T : Finset (Finset (Fin q)) := (Finset.univ : Finset (Fin q)).powersetCard k
   have hTcard : T.card = q.choose k := by
     rw [Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin]
-  let eT : Fin (q.choose k) ≃ T := (Fintype.equivFinOfCardEq (by rw [Fintype.card_coe, hTcard])).symm
+  let eT : Fin (q.choose k) ≃ T := (Fintype.equivFinOfCardEq (by rw [Fintype.card_coe,
+    hTcard])).symm
   let uA : (A : T) → (Fin k → Fin D) → ℂ := fun A c =>
     (q.factorial : ℂ)⁻¹ * ∑ eA : A.1 ≃ Fin k, ∏ j : A.1, y j.1 (c (eA j))
   let vA : (A : T) → (Fin (q - k) → Fin D) → ℂ := fun A gR =>
@@ -1726,7 +1783,8 @@ theorem isSymProd_factor_choose {q D : ℕ} {w : (Fin q → Fin D) → ℂ} (hw 
       ∏ j : (Finset.univ \ A.1 : Finset (Fin q)), y j.1 (gR (eAc j))
   refine ⟨fun t => uA (eT t), fun t => vA (eT t), fun c gR => ?_⟩
   rw [hy (joinHead hkq c gR)]
-  let preimg : Perm (Fin q) → Finset (Fin q) := fun τ => Finset.univ.filter fun j : Fin q => (τ j).1 < k
+  let preimg : Perm (Fin q) → Finset (Fin q) := fun τ => Finset.univ.filter fun j : Fin q =>
+    (τ j).1 < k
   have hpre_mem : ∀ τ : Perm (Fin q), preimg τ ∈ T := fun τ => by
     rw [Finset.mem_powersetCard]
     refine ⟨Finset.subset_univ _, ?_⟩
@@ -1739,7 +1797,8 @@ theorem isSymProd_factor_choose {q D : ℕ} {w : (Fin q → Fin D) → ℂ} (hw 
       Finset.card_univ, Fintype.card_fin]
   rw [← Finset.sum_fiberwise_of_maps_to (g := preimg) (t := T) (fun τ _ => hpre_mem τ)]
   rw [Finset.mul_sum]
-  rw [Fintype.sum_equiv eT (fun t => uA (eT t) c * vA (eT t) gR) (fun A : T => uA A c * vA A gR) (fun _ => rfl)]
+  rw [Fintype.sum_equiv eT (fun t => uA (eT t) c * vA (eT t) gR) (fun A : T => uA A c *
+    vA A gR) (fun _ => rfl)]
   rw [Finset.sum_coe_sort T (fun A => if h : A ∈ T then uA ⟨A, h⟩ c * vA ⟨A, h⟩ gR else 0) |>
     fun _ => (Finset.sum_attach T (fun A => (q.factorial : ℂ)⁻¹ *
       ∑ τ ∈ Finset.univ.filter (fun τ : Perm (Fin q) => preimg τ = A),
@@ -1751,12 +1810,15 @@ theorem isSymProd_factor_choose {q D : ℕ} {w : (Fin q → Fin D) → ℂ} (hw 
   rw [Finset.sum_mul]
   simp_rw [Finset.mul_sum]
   rw [← Fintype.sum_prod_type']
-  -- Biject `{τ : Perm (Fin q) // preimg τ = A.1}` with `(A.1 ≃ Fin k) × ((univ \ A.1) ≃ Fin (q - k))`
-  let buildPerm : ((A.1 ≃ Fin k) × ((Finset.univ \ A.1 : Finset (Fin q)) ≃ Fin (q - k))) → Perm (Fin q) :=
+  -- Biject `{τ : Perm (Fin q) // preimg τ = A.1}` with `(A.1 ≃ Fin k) × ((univ \ A.1) ≃ Fin
+  -- (q - k))`
+  let buildPerm : ((A.1 ≃ Fin k) × ((Finset.univ \ A.1 : Finset (Fin q)) ≃ Fin (q - k))) →
+    Perm (Fin q) :=
     fun p =>
       { toFun := fun j => if h : j ∈ A.1 then blockEquiv hkq (Sum.inl (p.1 ⟨j, h⟩))
           else blockEquiv hkq (Sum.inr (p.2 ⟨j, Finset.mem_sdiff.2 ⟨Finset.mem_univ _, h⟩⟩))
-        invFun := fun i => Sum.elim (fun a => (p.1.symm a).1) (fun b => (p.2.symm b).1) ((blockEquiv hkq).symm i)
+        invFun := fun i => Sum.elim (fun a => (p.1.symm a).1) (fun b => (p.2.symm b).1)
+          ((blockEquiv hkq).symm i)
         left_inv := fun j => by
           by_cases h : j ∈ A.1
           · simp [h]
@@ -1818,7 +1880,8 @@ theorem isSymProd_factor_choose {q D : ℕ} {w : (Fin q → Fin D) → ℂ} (hw 
       simp [h, eAc, blockEquiv]; omega
   · intro p _
     have hdisj : Disjoint A.1 (Finset.univ \ A.1) := Finset.disjoint_sdiff
-    have hunion : A.1 ∪ (Finset.univ \ A.1) = Finset.univ := Finset.union_sdiff_of_subset (Finset.subset_univ _)
+    have hunion : A.1 ∪ (Finset.univ \ A.1) = Finset.univ :=
+      Finset.union_sdiff_of_subset (Finset.subset_univ _)
     conv_rhs => rw [← hunion, Finset.prod_union hdisj]
     rw [← Finset.prod_coe_sort A.1, ← Finset.prod_coe_sort (Finset.univ \ A.1)]
     congr 1
@@ -1839,11 +1902,13 @@ theorem sliceWeight_eq_zero_of_not_isLegalRemoval {γ : YoungDiagram} {J : Finse
     intro x hx
     simp only [Z, fullStrip, Finset.mem_image, Finset.mem_range] at hx
     obtain ⟨c, hc, rfl⟩ := hx
-    have hpos : 0 < γ.colLen c := (YoungDiagram.mem_iff_lt_colLen).1 ((YoungDiagram.mem_iff_lt_rowLen).2 hc)
+    have hpos : 0 < γ.colLen c := (YoungDiagram.mem_iff_lt_colLen).1
+      ((YoungDiagram.mem_iff_lt_rowLen).2 hc)
     dsimp only
     exact ⟨hc, by omega⟩
   -- Since `J ⊆ Z`, `γ.cells \ J` is automatically downward-closed in columns.
-  -- If it were also leftward-closed in rows, it would be a `YoungDiagram` with horizontal strip `J`!
+  -- If it were also leftward-closed in rows, it would be a `YoungDiagram` with horizontal
+  -- strip `J`!
   have hex : ∃ x ∈ J, (x.1, x.2 + 1) ∈ γ.cells \ J := by
     by_contra hall
     push Not at hall
@@ -1877,11 +1942,15 @@ theorem sliceWeight_eq_zero_of_not_isLegalRemoval {γ : YoungDiagram} {J : Finse
               · exact ⟨c₂ + d, by omega, by omega, hm, hnot'⟩
               · obtain ⟨c', h1', h2', h3', h4'⟩ := ih (by omega) hm
                 exact ⟨c', h1', by omega, h3', h4'⟩
-          obtain ⟨c', h1', h2', h3', h4'⟩ := hind (c₁ - c₂) (by omega) (by simpa [show c₂ + (c₁ - c₂) = c₁ by omega] using hmem.2)
+          have heq : c₂ + (c₁ - c₂) = c₁ := by omega
+          obtain ⟨c', h1', h2', h3', h4'⟩ :=
+            hind (c₁ - c₂) (by omega) (by simpa only [heq] using hmem.2)
           exact ⟨c', h1', by omega, h3', h4'⟩
         obtain ⟨c', hc'1, hc'2, hc'J, hc'not⟩ := hex'
-        have hmem_next : (r₂, c' + 1) ∈ γ := γ.isLowerSet (Prod.mk_le_mk.2 ⟨le_rfl, by omega⟩) hmem.1
-        exact hall (r₂, c') hc'J (Finset.mem_sdiff.2 ⟨(YoungDiagram.mem_cells _).2 hmem_next, hc'not⟩)
+        have hmem_next : (r₂, c' + 1) ∈ γ := γ.isLowerSet (Prod.mk_le_mk.2 ⟨le_rfl,
+          by omega⟩) hmem.1
+        exact hall (r₂, c') hc'J (Finset.mem_sdiff.2 ⟨(YoungDiagram.mem_cells _).2 hmem_next,
+          hc'not⟩)
     let η : YoungDiagram :=
       { cells := γ.cells \ J
         isLowerSet := hlower }
@@ -1907,7 +1976,8 @@ theorem sliceWeight_eq_zero_of_not_isLegalRemoval {γ : YoungDiagram} {J : Finse
   obtain ⟨x, hxJ, hy⟩ := hex
   obtain ⟨hyγ, hyJ⟩ := Finset.mem_sdiff.1 hy
   obtain ⟨hxc, hxbot⟩ := hZ_bot x (hJZ hxJ)
-  have hy_lt : x.1 < γ.colLen (x.2 + 1) := (YoungDiagram.mem_iff_lt_colLen).1 ((YoungDiagram.mem_cells _).1 hyγ)
+  have hy_lt : x.1 < γ.colLen (x.2 + 1) := (YoungDiagram.mem_iff_lt_colLen).1
+    ((YoungDiagram.mem_cells _).1 hyγ)
   have hanti : γ.colLen (x.2 + 1) ≤ γ.colLen x.2 := γ.colLen_anti x.2 (x.2 + 1) (Nat.le_succ _)
   have hy_bot : γ.colLen (x.2 + 1) = x.1 + 1 := by omega
   have hy_row : x.2 + 1 < γ.rowLen 0 := by
@@ -1930,7 +2000,8 @@ theorem sliceWeight_mul_spechtChar_ratio {q s k : ℕ} (hkq : k ≤ q) (hqs : q 
     (γ : Nat.Partition s) (α₀ : Nat.Partition (s - q)) (μ : Nat.Partition (s - k))
     (hrow : (YoungDiagram.ofPartition γ).rowLen 0 = q)
     (hcol : (YoungDiagram.ofPartition γ).colLen 0 < q)
-    (hα₀ : YoungDiagram.ofPartition α₀ = removeDiag (YoungDiagram.ofPartition γ) (fullStrip (YoungDiagram.ofPartition γ)))
+    (hα₀ : YoungDiagram.ofPartition α₀ = removeDiag (YoungDiagram.ofPartition γ) (fullStrip
+      (YoungDiagram.ofPartition γ)))
     {J : Finset (ℕ × ℕ)} (hJ : IsLegalRemoval (YoungDiagram.ofPartition γ) J) (hJk : J.card = k)
     (hμ : YoungDiagram.ofPartition μ = removeDiag (YoungDiagram.ofPartition γ) J) :
     ((sliceWeight J (fullStrip (YoungDiagram.ofPartition γ)) : ℚ) : ℂ) *
@@ -1950,7 +2021,8 @@ theorem sliceWeight_mul_spechtChar_ratio {q s k : ℕ} (hkq : k ≤ q) (hqs : q 
   have hswZZ : sliceWeight Z Z = 1 := by simp [sliceWeight]
   rw [hswZZ, one_mul] at hR_Z
   -- Cast `hookDimQ` to `spechtChar _ 1`
-  have hhd_cast : ∀ {N : ℕ} (p : Nat.Partition N), ((hookDimQ (YoungDiagram.ofPartition p) : ℚ) : ℂ) = spechtChar p 1 := by
+  have hhd_cast : ∀ {N : ℕ} (p : Nat.Partition N), ((hookDimQ
+    (YoungDiagram.ofPartition p) : ℚ) : ℂ) = spechtChar p 1 := by
     intro N p
     rw [hookDimQ_eq_finrank, spechtChar_one_eq_natCast]; simp
   have hqZ_ne : ∏ x ∈ Z, ((q : ℚ) - (boxContent x : ℚ)) ≠ 0 := by
@@ -1968,7 +2040,8 @@ theorem sliceWeight_mul_spechtChar_ratio {q s k : ℕ} (hkq : k ≤ q) (hqs : q 
     have : (0 : ℤ) < (q : ℤ) - boxContent (γd.colLen c - 1, c) := by
       simp only [boxContent]; omega
     exact_mod_cast this.ne'
-  have hQ_eq : sliceWeight J Z * (hookDimQ (YoungDiagram.ofPartition α₀) / hookDimQ (YoungDiagram.ofPartition μ)) *
+  have hQ_eq : sliceWeight J Z * (hookDimQ (YoungDiagram.ofPartition α₀) / hookDimQ
+    (YoungDiagram.ofPartition μ)) *
       (∏ x ∈ J, ((q : ℚ) - (boxContent x : ℚ))) =
       (((s.descFactorial k : ℕ) : ℚ) / ((s.descFactorial q : ℕ) : ℚ)) *
         (∏ x ∈ Z, ((q : ℚ) - (boxContent x : ℚ))) := by
@@ -1978,17 +2051,21 @@ theorem sliceWeight_mul_spechtChar_ratio {q s k : ℕ} (hkq : k ≤ q) (hqs : q 
       rw [hookDimQ_eq_finrank]; exact Nat.cast_ne_zero.2 (finrank_spechtSpace_pos α₀).ne'
     have hfμ : hookDimQ (YoungDiagram.ofPartition μ) ≠ 0 := by
       rw [hookDimQ_eq_finrank]; exact Nat.cast_ne_zero.2 (finrank_spechtSpace_pos μ).ne'
-    have hdk : ((s.descFactorial k : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.descFactorial_pos.2 (hkq.trans hqs)).ne'
-    have hdq : ((s.descFactorial q : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.descFactorial_pos.2 hqs).ne'
+    have hdk : ((s.descFactorial k : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.descFactorial_pos.2
+      (hkq.trans hqs)).ne'
+    have hdq : ((s.descFactorial q : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.2
+      (Nat.descFactorial_pos.2 hqs).ne'
     rw [Finset.prod_inv_distrib] at hR_Z hR_J
     have h1 : hookDimQ γd * (∏ x ∈ Z, ((q : ℚ) - (boxContent x : ℚ))) =
         ((s.descFactorial q : ℕ) : ℚ) * hookDimQ (YoungDiagram.ofPartition α₀) := by
-      have := congrArg (· * (((s.descFactorial q : ℕ) : ℚ) * hookDimQ (YoungDiagram.ofPartition α₀)) *
+      have := congrArg (· * (((s.descFactorial q : ℕ) : ℚ) *
+        hookDimQ (YoungDiagram.ofPartition α₀)) *
         (∏ x ∈ Z, ((q : ℚ) - (boxContent x : ℚ)))) hR_Z
       field_simp [hdq, hfα, hqZ_ne] at this ⊢; linarith
     have h2 : sliceWeight J Z * hookDimQ γd * (∏ x ∈ J, ((q : ℚ) - (boxContent x : ℚ))) =
         ((s.descFactorial k : ℕ) : ℚ) * hookDimQ (YoungDiagram.ofPartition μ) := by
-      have := congrArg (· * (((s.descFactorial k : ℕ) : ℚ) * hookDimQ (YoungDiagram.ofPartition μ)) *
+      have := congrArg (· * (((s.descFactorial k : ℕ) : ℚ) *
+        hookDimQ (YoungDiagram.ofPartition μ)) *
         (∏ x ∈ J, ((q : ℚ) - (boxContent x : ℚ)))) hR_J
       field_simp [hdk, hfμ, hqJ_ne] at this ⊢; linarith
     field_simp [hfμ, hdq]
@@ -2002,7 +2079,8 @@ theorem sliceWeight_mul_spechtChar_ratio {q s k : ℕ} (hkq : k ≤ q) (hqs : q 
             (((s.descFactorial q : ℕ) : ℚ) * hookDimQ (YoungDiagram.ofPartition α₀)) := by ring
         _ = (((s.descFactorial k : ℕ) : ℚ) * hookDimQ (YoungDiagram.ofPartition μ)) *
             (hookDimQ γd * (∏ x ∈ Z, ((q : ℚ) - (boxContent x : ℚ)))) := by rw [h1, h2]
-        _ = hookDimQ γd * (((s.descFactorial k : ℕ) : ℚ) * (∏ x ∈ Z, ((q : ℚ) - (boxContent x : ℚ))) *
+        _ = hookDimQ γd * (((s.descFactorial k : ℕ) : ℚ) * (∏ x ∈ Z,
+          ((q : ℚ) - (boxContent x : ℚ))) *
             hookDimQ (YoungDiagram.ofPartition μ)) := by ring
     exact mul_left_cancel₀ hfγ (by linear_combination h3)
   have hC := congrArg (fun r : ℚ => (r : ℂ)) hQ_eq
@@ -2040,12 +2118,14 @@ private theorem trace_contractK_eq_contractK_full {s q D k : ℕ} (hkq : k ≤ q
         Equiv.sumComm_apply, Sum.swap_inr, Equiv.sumCongr_apply, Sum.map_inl,
         joinHead, joinFin_blockEquiv_inl, joinFin_blockEquiv_inr]
   have hjoin3 : ∀ (cM : Fin (q - k) → Fin D) (cR : Fin k → Fin D),
-      joinTail (hkq.trans hqs) (joinFin (show s - q ≤ s - k by omega) f0 (cM ∘ finCongr (by omega))) cR =
+      joinTail (hkq.trans hqs) (joinFin (show s - q ≤ s - k by omega) f0 (cM ∘ finCongr
+        (by omega))) cR =
         joinTail hqs f0 (joinFin (show q - k ≤ q by omega) cM (cR ∘ finCongr (by omega))) := by
     intro cM cR; funext i
     by_cases h1 : i.1 < s - q
     · rw [joinTail_apply_lt (hkq.trans hqs) _ _ i (by omega), joinTail_apply_lt hqs _ _ i h1]
-      have hi : (⟨i.1, by omega⟩ : Fin (s - k)) = blockEquiv (show s - q ≤ s - k by omega) (Sum.inl ⟨i.1, h1⟩) := by
+      have hi : (⟨i.1, by omega⟩ : Fin (s - k)) = blockEquiv (show s - q ≤
+        s - k by omega) (Sum.inl ⟨i.1, h1⟩) := by
         ext; simp [blockEquiv]
       rw [hi, joinFin_blockEquiv_inl]
     · by_cases h2 : i.1 < s - k
@@ -2058,7 +2138,8 @@ private theorem trace_contractK_eq_contractK_full {s q D k : ℕ} (hkq : k ≤ q
           ext; simp [blockEquiv]
         rw [hi, joinFin_blockEquiv_inr, hj, joinFin_blockEquiv_inl]
         rfl
-      · rw [joinTail_apply_ge (hkq.trans hqs) _ _ i (by omega), joinTail_apply_ge hqs _ _ i (by omega)]
+      · rw [joinTail_apply_ge (hkq.trans hqs) _ _ i (by omega),
+          joinTail_apply_ge hqs _ _ i (by omega)]
         have hj : (⟨i.1 - (s - q), by omega⟩ : Fin q) =
             blockEquiv (show q - k ≤ q by omega) (Sum.inr ⟨i.1 - (s - k), by omega⟩) := by
           ext; simp [blockEquiv]; omega
@@ -2069,7 +2150,8 @@ private theorem trace_contractK_eq_contractK_full {s q D k : ℕ} (hkq : k ≤ q
       ∑ cM : Fin (q - k) → Fin D, ∑ cR : Fin k → Fin D,
         a (joinTail hqs f0 (joinFin (show q - k ≤ q by omega) cM (cR ∘ finCongr (by omega)))) *
           star (w (joinFin (show q - k ≤ q by omega) cM (cR ∘ finCongr (by omega)))) := by
-    have h0 : ∀ c : Fin q → Fin D, joinHead le_rfl c (Fin.elim0 ∘ finCongr (Nat.sub_self q)) = c := fun c => by
+    have h0 : ∀ c : Fin q → Fin D, joinHead le_rfl c (Fin.elim0 ∘ finCongr (Nat.sub_self q)) =
+      c := fun c => by
       funext j; rw [joinHead_apply_lt le_rfl c _ j j.2]
     simp_rw [h0]
     rw [sum_fin_eq_sum_joinFin (show q - k ≤ q by omega)]
@@ -2093,7 +2175,8 @@ theorem sharedSchmidt_mSumQ_eq_full {q s : ℕ} (hqs : q ≤ s)
       symIdemTail (Nat.sub_le s q)
     let elim0q : Fin (q - q) → Fin q := Fin.elim0 ∘ finCongr (Nat.sub_self q)
     (s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) → Fin q,
-      star (contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q) *
+      star (contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d :=
+        q) σ *ᵥ a)) w f0 elim0q) *
         contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q =
     mSumK q a w / ((s.descFactorial q : ℕ) : ℂ) := by
   intro P elim0q
@@ -2103,7 +2186,8 @@ theorem sharedSchmidt_mSumQ_eq_full {q s : ℕ} (hqs : q ≤ s)
   have hmQ := mSumK_eq_mul_sum_markedNormSq hqs le_rfl a w hwS
   rw [Nat.choose_self, mul_one] at hmQ
   have haσ_fix : ∀ σ : Perm (Fin s),
-      centralProj (d := q) γ *ᵥ (permTensorMat (d := q) σ *ᵥ a) = permTensorMat (d := q) σ *ᵥ a := by
+      centralProj (d := q) γ *ᵥ (permTensorMat (d := q) σ *ᵥ a) = permTensorMat (d :=
+        q) σ *ᵥ a := by
     intro σ
     have hsingle : permTensorMat (d := q) σ = tensorAction (MonoidAlgebra.single σ 1) := by
       rw [tensorAction_single, one_smul]
@@ -2165,7 +2249,8 @@ theorem sharedSchmidt_mSumQ_eq_full {q s : ℕ} (hqs : q ≤ s)
         rw [h1, Matrix.mulVec_mulVec, ← map_mul]
         conv_lhs => rw [← haσ_fix σ]
         rw [Matrix.mulVec_mulVec, centralProj, ← map_mul]
-        have hre : symIdemTail (Nat.sub_le s q) * blockLeftAlg (Nat.sub_le s q) (centralIdempotent μ) *
+        have hre : symIdemTail (Nat.sub_le s q) * blockLeftAlg (Nat.sub_le s q)
+          (centralIdempotent μ) *
             centralIdempotent γ =
             blockLeftAlg (Nat.sub_le s q) (centralIdempotent μ) * centralIdempotent γ *
             symIdemTail (Nat.sub_le s q) := by
@@ -2177,7 +2262,8 @@ theorem sharedSchmidt_mSumQ_eq_full {q s : ℕ} (hqs : q ≤ s)
       simp
     · simp
   rw [honly] at hmQ
-  have hdq : ((s.descFactorial q : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.descFactorial_pos.2 hqs).ne'
+  have hdq : ((s.descFactorial q : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2
+    (Nat.descFactorial_pos.2 hqs).ne'
   rw [hmQ, mul_div_cancel_left₀ _ hdq]
   unfold markedNormSq
   congr 1
@@ -2186,7 +2272,8 @@ theorem sharedSchmidt_mSumQ_eq_full {q s : ℕ} (hqs : q ≤ s)
     ext g; simp only [Finset.mem_univ, Finset.mem_singleton, true_iff]
     funext i; exact absurd i.2 (by omega)
   rw [hg0, Finset.sum_singleton]
-  have hP_eq : contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q =
+  have hP_eq : contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d :=
+    q) σ *ᵥ a)) w f0 elim0q =
       contractK q hqs le_rfl (tensorAction (blockLeftAlg (Nat.sub_le s q) (centralIdempotent α₀)) *ᵥ
         (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q := by
     have h1 := contractK_tensorAction_symIdemTail q hqs le_rfl
@@ -2224,7 +2311,8 @@ theorem sharedSchmidt_mSumQ_re {n s : ℕ} (γ : Nat.Partition s)
   have hγcard : γd.card = s := YoungDiagram.card_ofPartition γ
   have hZcard : Z.card = q := by rw [card_fullStrip, hrow]
   have hmQ_ev := mSumK_eq_sum_eigenW_newtonCoeff γ hcol hrow.le a ha w hwS q le_rfl
-  have heig_re : ∀ μ ν, eigenW (dualTN a) w μ ν = (((eigenW (dualTN a) w μ ν).re : ℝ) : ℂ) := fun μ ν =>
+  have heig_re : ∀ μ ν, eigenW (dualTN a) w μ ν = (((eigenW (dualTN a) w μ ν).re : ℝ) : ℂ) :=
+    fun μ ν =>
     Complex.ext rfl (by simp [(Complex.nonneg_iff.1 (eigenW_nonneg (dualTN a) w μ ν)).2])
   rw [hmQ_ev]
   simp only [c, Complex.ofReal_mul, Complex.ofReal_inv, Complex.ofReal_pow, Complex.ofReal_natCast,
@@ -2266,7 +2354,8 @@ theorem sharedSchmidt_mSumQ_re {n s : ℕ} (γ : Nat.Partition s)
     have hlt : S.card < q := by
       have hle' := card_le_rowLen_of_isLegalRemoval hSleg
       rw [hrow] at hle'
-      exact lt_of_le_of_ne hle' fun hcard => hSZ (eq_fullStrip_of_card_eq hSleg (by rw [hcard, hrow]))
+      exact lt_of_le_of_ne hle' fun hcard => hSZ (eq_fullStrip_of_card_eq hSleg (by rw [hcard,
+        hrow]))
     have hnc : newtonCoeff q q S = 0 := by
       unfold newtonCoeff; rw [ite_eq_right (by omega : ¬ q ≤ S.card)]
     rw [hnc, Rat.cast_zero, mul_zero]
@@ -2294,7 +2383,8 @@ theorem sharedSchmidt_trace_term {q s k : ℕ} (hkle : k ≤ q) (hqs : q ≤ s)
         contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q := by
   intro hks P eμ elim0q
   rw [trace_contractK_eq_contractK_full hkle hqs _ w hwS f0]
-  have hP_left : contractK q hqs le_rfl (tensorAction (eμ * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w =
+  have hP_left : contractK q hqs le_rfl (tensorAction (eμ * P) *ᵥ (permTensorMat (d :=
+    q) σ *ᵥ a)) w =
       contractK q hqs le_rfl (tensorAction (P * eμ * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w := by
     have h1 := (contractK_tensorAction_symIdemTail q hqs le_rfl
       (tensorAction (eμ * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w hwS).symm
@@ -2317,7 +2407,8 @@ theorem sharedSchmidt_trace_term {q s k : ℕ} (hkle : k ≤ q) (hqs : q ≤ s)
       rw [← mul_assoc, symIdemTail_mul_comm_blockLeftAlg,
         mul_assoc (blockLeftAlg _ _), centralIdempotent_mul_comm γ, ← mul_assoc]
     calc symIdemTail (Nat.sub_le s q) * (eμ * P)
-        = symIdemTail (Nat.sub_le s q) * (eμ * (blockLeftAlg (Nat.sub_le s q) (centralIdempotent α₀) *
+        = symIdemTail (Nat.sub_le s q) * (eμ * (blockLeftAlg (Nat.sub_le s q)
+          (centralIdempotent α₀) *
           (centralIdempotent γ * P))) := by rw [hγ_P, hα₀_P]
       _ = symIdemTail (Nat.sub_le s q) * ((blockLeftAlg (Nat.sub_le s q) (centralIdempotent α₀) *
           centralIdempotent γ) * (eμ * P)) := by
@@ -2332,7 +2423,8 @@ theorem sharedSchmidt_trace_term {q s k : ℕ} (hkle : k ≤ q) (hqs : q ≤ s)
   have hsub1 : s - (s - q) = q := Nat.sub_sub_self hqs
   have hsub2 : s - (s - k) = k := Nat.sub_sub_self hks
   rw [hsub1, hsub2] at hslice
-  change contractK q hqs le_rfl (tensorAction (P * eμ * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q = _
+  change contractK q hqs le_rfl (tensorAction (P * eμ * P) *ᵥ (permTensorMat (d :=
+    q) σ *ᵥ a)) w f0 elim0q = _
   rw [show P * eμ * P = _ • P by simpa only [P, eμ, mul_assoc] using hslice]
   rw [map_smul, Matrix.smul_mulVec]
   simp only [contractK, Pi.smul_apply, smul_eq_mul, mul_assoc]
@@ -2344,8 +2436,10 @@ theorem contractK_blockLeft_orth {q s k : ℕ} (hks : k ≤ s) (hkq : k ≤ q)
     (P : MonoidAlgebra ℂ (Perm (Fin s)))
     (v0 : (Fin s → Fin q) → ℂ) (w : (Fin q → Fin q) → ℂ) (gR : Fin (q - k) → Fin q) :
     ∑ fL : Fin (s - k) → Fin q,
-        star (contractK k hks hkq (tensorAction (blockLeftAlg (Nat.sub_le s k) (centralIdempotent μ₁) * P) *ᵥ v0) w fL gR) *
-          contractK k hks hkq (tensorAction (blockLeftAlg (Nat.sub_le s k) (centralIdempotent μ₂) * P) *ᵥ v0) w fL gR = 0 := by
+        star (contractK k hks hkq (tensorAction (blockLeftAlg (Nat.sub_le s k)
+          (centralIdempotent μ₁) * P) *ᵥ v0) w fL gR) *
+          contractK k hks hkq (tensorAction (blockLeftAlg (Nat.sub_le s k)
+            (centralIdempotent μ₂) * P) *ᵥ v0) w fL gR = 0 := by
   set v : (Fin (s - k) → Fin q) → ℂ := fun fL => contractK k hks hkq (tensorAction P *ᵥ v0) w fL gR
   have h1 : (fun fL => contractK k hks hkq
       (tensorAction (blockLeftAlg (Nat.sub_le s k) (centralIdempotent μ₁) * P) *ᵥ v0) w fL gR) =
@@ -2364,7 +2458,203 @@ theorem contractK_blockLeft_orth {q s k : ℕ} (hks : k ≤ s) (hkq : k ≤ q)
     centralProj_isHermitian _, centralProj, centralProj, ← map_mul,
     centralIdempotent_mul_of_ne hμne, map_zero, Matrix.vecMul_zero, zero_dotProduct]
 
-/-- Core complex inequality for `sharedSchmidt_nonneg` (Steps 1–4): relates `mSumK q a w` to `mSumK k a w`. -/
+open scoped Classical in
+private theorem shared_schmidt_trace {n s : ℕ} (γ : Nat.Partition s)
+    (a : (Fin s → Fin (n + 2)) → ℂ) (w : (Fin (n + 2) → Fin (n + 2)) → ℂ)
+    {k : ℕ} (hkq : k < n + 2) :
+    let q : ℕ := n + 2
+    let Z := fullStrip (YoungDiagram.ofPartition γ)
+    let S_wt : ℝ := ∑ J ∈ Z.powersetCard k,
+      (sliceWeight J Z : ℝ) * Real.sqrt (∏ x ∈ J, ((q : ℝ) - (boxContent x : ℝ)))
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (hrow : γd.rowLen 0 = n + 2),
+    ∀ (_hwS : IsSymT w),
+    ∀ (hZcard : Z.card = q),
+    ∀ (_hZleg : IsLegalRemoval γd Z),
+    ∀ (hqs : q ≤ s),
+    ∀ (hks : k ≤ s),
+    ∀ (hkle : k ≤ q),
+    let α₀d := removeDiag γd Z
+    ∀ (hα₀card : α₀d.card = s - q),
+    let α₀ : Nat.Partition (s - q) := α₀d.toPartition hα₀card
+    ∀ (_hα₀_eq : YoungDiagram.ofPartition α₀ = α₀d),
+    let P := blockLeftAlg (Nat.sub_le s q) (centralIdempotent α₀) * centralIdempotent γ *
+      symIdemTail (Nat.sub_le s q)
+    ∀ (_hhorZ : IsHorizStripOver (YoungDiagram.ofPartition α₀) γd),
+    let L := (Z.powersetCard k).filter (fun J => IsLegalRemoval γd J)
+    ∀ (hμJ_card : ∀ J ∈ L, (removeDiag γd J).card = s - k),
+    let μOf : (J : Finset (ℕ × ℕ)) → J ∈ L → Nat.Partition (s - k) :=
+      fun J hJ => (removeDiag γd J).toPartition (hμJ_card J hJ)
+    ∀ (_hμOf_eq : ∀ J (hJ : J ∈ L), YoungDiagram.ofPartition (μOf J hJ) = removeDiag γd J),
+    let βJ : Finset (ℕ × ℕ) → ℂ := fun J =>
+      ((Real.sqrt (∏ x ∈ J, ((q : ℝ) - (boxContent x : ℝ))) : ℝ) : ℂ)
+    let eOf : (J : Finset (ℕ × ℕ)) → J ∈ L → MonoidAlgebra ℂ (Perm (Fin s)) :=
+      fun J hJ => blockLeftAlg (Nat.sub_le s k) (centralIdempotent (μOf J hJ))
+    let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - k) → Fin q) → (Fin (q - k) →
+      Fin q) → ℂ :=
+      fun σ f0 cM gR =>
+        ∑ J ∈ L.attach, βJ J.1 *
+          contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w
+            (joinFin (show s - q ≤ s - k by omega) f0 (cM ∘ finCongr (by omega))) gR
+    let elim0q : Fin (q - q) → Fin q := Fin.elim0 ∘ finCongr (Nat.sub_self q)
+    ∀ σ f0,
+    ∑ cM, M σ f0 cM cM =
+      (((S_wt / ((q.choose k : ℕ) : ℝ) : ℝ) : ℂ)) *
+        contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q := by
+  classical
+  intro q Z S_wt γd hrow hwS hZcard hZleg hqs hks hkle α₀d hα₀card α₀ hα₀_eq P hhorZ L hμJ_card
+    μOf hμOf_eq βJ eOf M elim0q σ f0
+  simp only [M]
+  rw [Finset.sum_comm]
+  have hJterm : ∀ J : {J // J ∈ L},
+      ∑ cM : Fin (q - k) → Fin q, βJ J.1 *
+        contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w
+          (joinFin (show s - q ≤ s - k by omega) f0 (cM ∘ finCongr (by omega))) cM =
+      βJ J.1 * ((sliceWeight J.1 Z / ((q.choose k : ℕ) : ℚ) : ℚ) : ℂ) *
+        contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q := by
+    intro J
+    have hα₀μ : YoungDiagram.ofPartition α₀ ≤ YoungDiagram.ofPartition (μOf J.1 J.2) := by
+      rw [hα₀_eq, hμOf_eq J.1 J.2, ← YoungDiagram.cells_subset_iff, removeDiag_cells hZleg,
+        removeDiag_cells (Finset.mem_filter.1 J.2).2]
+      exact Finset.sdiff_subset_sdiff (Subset.refl _) (Finset.mem_powersetCard.1
+        (Finset.mem_filter.1 J.2).1).1
+    have hμγ : YoungDiagram.ofPartition (μOf J.1 J.2) ≤ γd := by
+      rw [hμOf_eq J.1 J.2]; exact (isHorizStripOver_removeDiag (Finset.mem_filter.1 J.2).2).1
+    have hsd1 : γd.cells \ (YoungDiagram.ofPartition (μOf J.1 J.2)).cells = J.1 := by
+      rw [hμOf_eq J.1 J.2]; exact sdiff_removeDiag_cells (Finset.mem_filter.1 J.2).2
+    have hsd2 : γd.cells \ (YoungDiagram.ofPartition α₀).cells = Z := by
+      rw [hα₀_eq]; exact sdiff_removeDiag_cells hZleg
+    rw [← Finset.mul_sum, sharedSchmidt_trace_term hkle hqs γ α₀
+      (μOf J.1 J.2) hhorZ hα₀μ hμγ a w hwS σ f0]
+    simp only [γd] at hsd1 hsd2
+    rw [hsd1, hsd2]
+    simp only [P, elim0q, mul_assoc]
+  simp_rw [hJterm, ← Finset.sum_mul]
+  congr 1
+  rw [Finset.sum_attach L (fun J => βJ J * ((sliceWeight J Z / ((q.choose k : ℕ) : ℚ) : ℚ) : ℂ))]
+  have hsum_L : ∑ J ∈ L, βJ J * ((sliceWeight J Z / ((q.choose k : ℕ) : ℚ) : ℚ) : ℂ) =
+      ∑ J ∈ Z.powersetCard k, βJ J * ((sliceWeight J Z / ((q.choose k : ℕ) : ℚ) : ℚ) : ℂ) := by
+    refine Finset.sum_subset (Finset.filter_subset _ _) fun J hJ hJnot => ?_
+    have hnot : ¬ IsLegalRemoval γd J := fun h => hJnot (Finset.mem_filter.2 ⟨hJ, h⟩)
+    rw [sliceWeight_eq_zero_of_not_isLegalRemoval (Finset.mem_powersetCard.1 hJ).1 hnot, zero_div]
+    simp
+  rw [hsum_L]
+  simp only [S_wt, βJ, Complex.ofReal_div, Complex.ofReal_sum, Complex.ofReal_mul,
+    Complex.ofReal_natCast,
+    Finset.sum_div]
+  refine Finset.sum_congr rfl fun J _ => ?_
+  rw [Rat.cast_div, Rat.cast_natCast, Complex.ofReal_ratCast]
+  ring
+
+open scoped Classical in
+private theorem shared_schmidt_hilbert_schmidt_norm {n s : ℕ} (γ : Nat.Partition s)
+    (a : (Fin s → Fin (n + 2)) → ℂ) (w : (Fin (n + 2) → Fin (n + 2)) → ℂ)
+    {k : ℕ} (hkq : k < n + 2) :
+    let q : ℕ := n + 2
+    let Z := fullStrip (YoungDiagram.ofPartition γ)
+    let γd := YoungDiagram.ofPartition γ
+    ∀ (hrow : γd.rowLen 0 = n + 2),
+    ∀ (hZcard : Z.card = q),
+    ∀ (hqs : q ≤ s),
+    ∀ (hks : k ≤ s),
+    ∀ (hkle : k ≤ q),
+    let α₀d := removeDiag γd Z
+    ∀ (hα₀card : α₀d.card = s - q),
+    let α₀ : Nat.Partition (s - q) := α₀d.toPartition hα₀card
+    let P := blockLeftAlg (Nat.sub_le s q) (centralIdempotent α₀) * centralIdempotent γ *
+      symIdemTail (Nat.sub_le s q)
+    let L := (Z.powersetCard k).filter (fun J => IsLegalRemoval γd J)
+    ∀ (hμJ_card : ∀ J ∈ L, (removeDiag γd J).card = s - k),
+    let μOf : (J : Finset (ℕ × ℕ)) → J ∈ L → Nat.Partition (s - k) :=
+      fun J hJ => (removeDiag γd J).toPartition (hμJ_card J hJ)
+    ∀ (_hμOf_inj : ∀ J₁ (h₁ : J₁ ∈ L) J₂ (h₂ : J₂ ∈ L), μOf J₁ h₁ = μOf J₂ h₂ → J₁ = J₂),
+    ∀ (_hqmc_pos : ∀ x ∈ Z, (0 : ℝ) < (q : ℝ) - (boxContent x : ℝ)),
+    let βJ : Finset (ℕ × ℕ) → ℂ := fun J =>
+      ((Real.sqrt (∏ x ∈ J, ((q : ℝ) - (boxContent x : ℝ))) : ℝ) : ℂ)
+    let eOf : (J : Finset (ℕ × ℕ)) → J ∈ L → MonoidAlgebra ℂ (Perm (Fin s)) :=
+      fun J hJ => blockLeftAlg (Nat.sub_le s k) (centralIdempotent (μOf J hJ))
+    let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - k) → Fin q) → (Fin (q - k) →
+      Fin q) → ℂ :=
+      fun σ f0 cM gR =>
+        ∑ J ∈ L.attach, βJ J.1 *
+          contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w
+            (joinFin (show s - q ≤ s - k by omega) f0 (cM ∘ finCongr (by omega))) gR
+    ∀ σ : Perm (Fin s),
+    ∑ f0 : Fin (s - q) → Fin q, ∑ cM : Fin (q - k) → Fin q, ∑ gR : Fin (q - k) → Fin q,
+      star (M σ f0 cM gR) * M σ f0 cM gR =
+    ∑ J ∈ L.attach, ((∏ x ∈ J.1, ((q : ℝ) - (boxContent x : ℝ)) : ℝ) : ℂ) *
+      ∑ fL : Fin (s - k) → Fin q, ∑ gR : Fin (q - k) → Fin q,
+        star (contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+          q) σ *ᵥ a)) w fL gR) *
+          contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+            q) σ *ᵥ a)) w fL gR := by
+  classical
+  intro q Z γd hrow hZcard hqs hks hkle α₀d hα₀card α₀ P L hμJ_card μOf hμOf_inj hqmc_pos βJ
+    eOf M σ
+  have hrecomb : ∀ F : (Fin (s - k) → Fin q) → ℂ,
+      ∑ f0 : Fin (s - q) → Fin q, ∑ cM : Fin (q - k) → Fin q,
+        F (joinFin (show s - q ≤ s - k by omega) f0 (cM ∘ finCongr (by omega))) =
+      ∑ fL : Fin (s - k) → Fin q, F fL := fun F => by
+    rw [sum_fin_eq_sum_joinFin (show s - q ≤ s - k by omega) F]
+    refine Finset.sum_congr rfl fun f0 _ => ?_
+    let eM : (Fin (q - k) → Fin q) ≃ (Fin ((s - k) - (s - q)) → Fin q) :=
+      Equiv.arrowCongr (finCongr (by omega : (s - k) - (s - q) = q - k)).symm (Equiv.refl _)
+    exact Fintype.sum_equiv eM _ _ fun _ => rfl
+  simp_rw [M]
+  rw [hrecomb (fun fL => ∑ gR : Fin (q - k) → Fin q,
+    star (∑ J ∈ L.attach, βJ J.1 * contractK k hks hkle
+        (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
+      (∑ J ∈ L.attach, βJ J.1 * contractK k hks hkle
+        (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR))]
+  rw [Finset.sum_comm]
+  have horth : ∀ gR : Fin (q - k) → Fin q,
+      ∑ fL : Fin (s - k) → Fin q,
+        star (∑ J ∈ L.attach, βJ J.1 * contractK k hks hkle
+            (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
+          (∑ J ∈ L.attach, βJ J.1 * contractK k hks hkle
+            (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) =
+      ∑ J ∈ L.attach, (star (βJ J.1) * βJ J.1) *
+        ∑ fL : Fin (s - k) → Fin q,
+          star (contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+            q) σ *ᵥ a)) w fL gR) *
+            contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+              q) σ *ᵥ a)) w fL gR := by
+    intro gR
+    simp_rw [star_sum, Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun J₁ _ => ?_
+    rw [Finset.sum_comm, Finset.sum_eq_single J₁]
+    · refine Finset.sum_congr rfl fun fL _ => by rw [star_mul']; ring
+    · intro J₂ _ hJne
+      have hμne : μOf J₁.1 J₁.2 ≠ μOf J₂.1 J₂.2 := fun h =>
+        hJne (Subtype.ext (hμOf_inj J₁.1 J₁.2 J₂.1 J₂.2 h).symm)
+      have hdot := contractK_blockLeft_orth hks hkle hμne P (permTensorMat (d := q) σ *ᵥ a) w gR
+      have hfact : ∑ fL : Fin (s - k) → Fin q,
+          star (βJ J₁.1 * contractK k hks hkle (tensorAction (eOf J₁.1 J₁.2 *
+            P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
+            (βJ J₂.1 * contractK k hks hkle (tensorAction (eOf J₂.1 J₂.2 *
+              P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) =
+          (star (βJ J₁.1) * βJ J₂.1) * ∑ fL : Fin (s - k) → Fin q,
+            star (contractK k hks hkle (tensorAction (eOf J₁.1 J₁.2 * P) *ᵥ (permTensorMat (d :=
+              q) σ *ᵥ a)) w fL gR) *
+              contractK k hks hkle (tensorAction (eOf J₂.1 J₂.2 * P) *ᵥ (permTensorMat (d :=
+                q) σ *ᵥ a)) w fL gR := by
+        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun fL _ => by rw [star_mul']; ring
+      rw [hfact, hdot, mul_zero]
+    · simp
+  simp_rw [horth]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun J _ => ?_
+  rw [← Finset.mul_sum, Finset.sum_comm]
+  congr 1
+  have hnn : 0 ≤ ∏ x ∈ J.1, ((q : ℝ) - (boxContent x : ℝ)) :=
+    Finset.prod_nonneg fun x hx => (hqmc_pos x ((Finset.mem_powersetCard.1
+      (Finset.mem_filter.1 J.2).1).1 hx)).le
+  simp only [βJ, Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul,
+    Real.mul_self_sqrt hnn]
+
+/-- Core complex inequality for `sharedSchmidt_nonneg` (Steps 1–4): relates `mSumK q a w` to
+`mSumK k a w`. -/
 private theorem sharedSchmidt_ineq_C {n s : ℕ} (γ : Nat.Partition s)
     (hcol : (YoungDiagram.ofPartition γ).colLen 0 < n + 2)
     (hrow : (YoungDiagram.ofPartition γ).rowLen 0 = n + 2)
@@ -2419,7 +2709,8 @@ private theorem sharedSchmidt_ineq_C {n s : ℕ} (γ : Nat.Partition s)
     simp only [Z, fullStrip, Finset.mem_image, Finset.mem_range] at hx
     obtain ⟨c, hc, rfl⟩ := hx
     have hc' : c < q := by simp only [q, ← hrow]; exact hc
-    have hcp : 0 < γd.colLen c := (YoungDiagram.mem_iff_lt_colLen).1 ((YoungDiagram.mem_iff_lt_rowLen).2 hc)
+    have hcp : 0 < γd.colLen c := (YoungDiagram.mem_iff_lt_colLen).1
+      ((YoungDiagram.mem_iff_lt_rowLen).2 hc)
     have : (0 : ℤ) < (q : ℤ) - boxContent (γd.colLen c - 1, c) := by
       simp only [boxContent]; omega
     exact_mod_cast this
@@ -2428,7 +2719,8 @@ private theorem sharedSchmidt_ineq_C {n s : ℕ} (γ : Nat.Partition s)
     ((Real.sqrt (∏ x ∈ J, ((q : ℝ) - (boxContent x : ℝ))) : ℝ) : ℂ)
   let eOf : (J : Finset (ℕ × ℕ)) → J ∈ L → MonoidAlgebra ℂ (Perm (Fin s)) :=
     fun J hJ => blockLeftAlg (Nat.sub_le s k) (centralIdempotent (μOf J hJ))
-  let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - k) → Fin q) → (Fin (q - k) → Fin q) → ℂ :=
+  let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - k) → Fin q) → (Fin (q - k) → Fin q) →
+    ℂ :=
     fun σ f0 cM gR =>
       ∑ J ∈ L.attach, βJ J.1 *
         contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w
@@ -2457,112 +2749,28 @@ private theorem sharedSchmidt_ineq_C {n s : ℕ} (γ : Nat.Partition s)
   have hM_tr : ∀ σ f0,
       ∑ cM, M σ f0 cM cM =
         (((S_wt / ((q.choose k : ℕ) : ℝ) : ℝ) : ℂ)) *
-          contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q := by
-    intro σ f0
-    simp only [M]
-    rw [Finset.sum_comm]
-    have hJterm : ∀ J : {J // J ∈ L},
-        ∑ cM : Fin (q - k) → Fin q, βJ J.1 *
-          contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w
-            (joinFin (show s - q ≤ s - k by omega) f0 (cM ∘ finCongr (by omega))) cM =
-        βJ J.1 * ((sliceWeight J.1 Z / ((q.choose k : ℕ) : ℚ) : ℚ) : ℂ) *
-          contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q := by
-      intro J
-      have hα₀μ : YoungDiagram.ofPartition α₀ ≤ YoungDiagram.ofPartition (μOf J.1 J.2) := by
-        rw [hα₀_eq, hμOf_eq J.1 J.2, ← YoungDiagram.cells_subset_iff, removeDiag_cells hZleg,
-          removeDiag_cells (Finset.mem_filter.1 J.2).2]
-        exact Finset.sdiff_subset_sdiff (Subset.refl _) (Finset.mem_powersetCard.1 (Finset.mem_filter.1 J.2).1).1
-      have hμγ : YoungDiagram.ofPartition (μOf J.1 J.2) ≤ γd := by
-        rw [hμOf_eq J.1 J.2]; exact (isHorizStripOver_removeDiag (Finset.mem_filter.1 J.2).2).1
-      have hsd1 : γd.cells \ (YoungDiagram.ofPartition (μOf J.1 J.2)).cells = J.1 := by
-        rw [hμOf_eq J.1 J.2]; exact sdiff_removeDiag_cells (Finset.mem_filter.1 J.2).2
-      have hsd2 : γd.cells \ (YoungDiagram.ofPartition α₀).cells = Z := by
-        rw [hα₀_eq]; exact sdiff_removeDiag_cells hZleg
-      rw [← Finset.mul_sum, sharedSchmidt_trace_term hkle hqs γ α₀ (μOf J.1 J.2) hhorZ hα₀μ hμγ a w hwS σ f0]
-      simp only [γd] at hsd1 hsd2
-      rw [hsd1, hsd2]
-      simp only [P, elim0q, mul_assoc]
-    simp_rw [hJterm, ← Finset.sum_mul]
-    congr 1
-    rw [Finset.sum_attach L (fun J => βJ J * ((sliceWeight J Z / ((q.choose k : ℕ) : ℚ) : ℚ) : ℂ))]
-    have hsum_L : ∑ J ∈ L, βJ J * ((sliceWeight J Z / ((q.choose k : ℕ) : ℚ) : ℚ) : ℂ) =
-        ∑ J ∈ Z.powersetCard k, βJ J * ((sliceWeight J Z / ((q.choose k : ℕ) : ℚ) : ℚ) : ℂ) := by
-      refine Finset.sum_subset (Finset.filter_subset _ _) fun J hJ hJnot => ?_
-      have hnot : ¬ IsLegalRemoval γd J := fun h => hJnot (Finset.mem_filter.2 ⟨hJ, h⟩)
-      rw [sliceWeight_eq_zero_of_not_isLegalRemoval (Finset.mem_powersetCard.1 hJ).1 hnot, zero_div]
-      simp
-    rw [hsum_L]
-    simp only [S_wt, βJ, Complex.ofReal_div, Complex.ofReal_sum, Complex.ofReal_mul, Complex.ofReal_natCast,
-      Finset.sum_div]
-    refine Finset.sum_congr rfl fun J _ => ?_
-    rw [Rat.cast_div, Rat.cast_natCast, Complex.ofReal_ratCast]
-    ring
+          contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d :=
+            q) σ *ᵥ a)) w f0 elim0q :=
+    shared_schmidt_trace γ a w hkq hrow hwS hZcard hZleg hqs hks hkle hα₀card hα₀_eq hhorZ
+      hμJ_card hμOf_eq
   -- Step 3: HS norm squared of `M σ f0`
   have hM_hs : ∀ σ : Perm (Fin s),
       ∑ f0 : Fin (s - q) → Fin q, ∑ cM : Fin (q - k) → Fin q, ∑ gR : Fin (q - k) → Fin q,
         star (M σ f0 cM gR) * M σ f0 cM gR =
       ∑ J ∈ L.attach, ((∏ x ∈ J.1, ((q : ℝ) - (boxContent x : ℝ)) : ℝ) : ℂ) *
         ∑ fL : Fin (s - k) → Fin q, ∑ gR : Fin (q - k) → Fin q,
-          star (contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-            contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR := by
-    intro σ
-    have hrecomb : ∀ F : (Fin (s - k) → Fin q) → ℂ,
-        ∑ f0 : Fin (s - q) → Fin q, ∑ cM : Fin (q - k) → Fin q,
-          F (joinFin (show s - q ≤ s - k by omega) f0 (cM ∘ finCongr (by omega))) =
-        ∑ fL : Fin (s - k) → Fin q, F fL := fun F => by
-      rw [sum_fin_eq_sum_joinFin (show s - q ≤ s - k by omega) F]
-      refine Finset.sum_congr rfl fun f0 _ => ?_
-      let eM : (Fin (q - k) → Fin q) ≃ (Fin ((s - k) - (s - q)) → Fin q) :=
-        Equiv.arrowCongr (finCongr (by omega : (s - k) - (s - q) = q - k)).symm (Equiv.refl _)
-      exact Fintype.sum_equiv eM _ _ fun _ => rfl
-    simp_rw [M]
-    rw [hrecomb (fun fL => ∑ gR : Fin (q - k) → Fin q,
-      star (∑ J ∈ L.attach, βJ J.1 * contractK k hks hkle
-          (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-        (∑ J ∈ L.attach, βJ J.1 * contractK k hks hkle
-          (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR))]
-    rw [Finset.sum_comm]
-    have horth : ∀ gR : Fin (q - k) → Fin q,
-        ∑ fL : Fin (s - k) → Fin q,
-          star (∑ J ∈ L.attach, βJ J.1 * contractK k hks hkle
-              (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-            (∑ J ∈ L.attach, βJ J.1 * contractK k hks hkle
-              (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) =
-        ∑ J ∈ L.attach, (star (βJ J.1) * βJ J.1) *
-          ∑ fL : Fin (s - k) → Fin q,
-            star (contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-              contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR := by
-      intro gR
-      simp_rw [star_sum, Finset.sum_mul, Finset.mul_sum]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun J₁ _ => ?_
-      rw [Finset.sum_comm, Finset.sum_eq_single J₁]
-      · refine Finset.sum_congr rfl fun fL _ => by rw [star_mul']; ring
-      · intro J₂ _ hJne
-        have hμne : μOf J₁.1 J₁.2 ≠ μOf J₂.1 J₂.2 := fun h =>
-          hJne (Subtype.ext (hμOf_inj J₁.1 J₁.2 J₂.1 J₂.2 h).symm)
-        have hdot := contractK_blockLeft_orth hks hkle hμne P (permTensorMat (d := q) σ *ᵥ a) w gR
-        have hfact : ∑ fL : Fin (s - k) → Fin q,
-            star (βJ J₁.1 * contractK k hks hkle (tensorAction (eOf J₁.1 J₁.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-              (βJ J₂.1 * contractK k hks hkle (tensorAction (eOf J₂.1 J₂.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) =
-            (star (βJ J₁.1) * βJ J₂.1) * ∑ fL : Fin (s - k) → Fin q,
-              star (contractK k hks hkle (tensorAction (eOf J₁.1 J₁.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-                contractK k hks hkle (tensorAction (eOf J₂.1 J₂.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR := by
-          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun fL _ => by rw [star_mul']; ring
-        rw [hfact, hdot, mul_zero]
-      · simp
-    simp_rw [horth]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun J _ => ?_
-    rw [← Finset.mul_sum, Finset.sum_comm]
-    congr 1
-    have hnn : 0 ≤ ∏ x ∈ J.1, ((q : ℝ) - (boxContent x : ℝ)) :=
-      Finset.prod_nonneg fun x hx => (hqmc_pos x ((Finset.mem_powersetCard.1 (Finset.mem_filter.1 J.2).1).1 hx)).le
-    simp only [βJ, Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul, Real.mul_self_sqrt hnn]
-  -- Step 4: Combine rank bound, `avg_perm_contractK_pieriTail_eq`, and `sliceWeight_mul_spechtChar_ratio`
+          star (contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+            q) σ *ᵥ a)) w fL gR) *
+            contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+              q) σ *ᵥ a)) w fL gR :=
+    shared_schmidt_hilbert_schmidt_norm γ a w hkq hrow hZcard hqs hks hkle hα₀card hμJ_card
+      hμOf_inj hqmc_pos
+  -- Step 4: Combine rank bound, `avg_perm_contractK_pieriTail_eq`, and
+  -- `sliceWeight_mul_spechtChar_ratio`
   have hsum : (s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) → Fin q,
         star (∑ cM, M σ f0 cM cM) * (∑ cM, M σ f0 cM cM) ≤
-      ((q.choose k : ℕ) : ℂ) * ((s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) → Fin q,
+      ((q.choose k : ℕ) : ℂ) * ((s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) →
+        Fin q,
         ∑ cM, ∑ gR, star (M σ f0 cM gR) * M σ f0 cM gR) := by
     have hs0 : (0 : ℂ) ≤ (s.factorial : ℂ)⁻¹ := by
       rw [show ((s.factorial : ℂ)⁻¹) = ((((s.factorial : ℝ)⁻¹) : ℝ) : ℂ) by push_cast; rfl]
@@ -2597,10 +2805,12 @@ private theorem sharedSchmidt_ineq_C {n s : ℕ} (γ : Nat.Partition s)
     have hα₀μ : YoungDiagram.ofPartition α₀ ≤ YoungDiagram.ofPartition (μOf J.1 J.2) := by
       rw [hα₀_eq, hμOf_eq J.1 J.2, ← YoungDiagram.cells_subset_iff, removeDiag_cells hZleg,
         removeDiag_cells (Finset.mem_filter.1 J.2).2]
-      exact Finset.sdiff_subset_sdiff (Subset.refl _) (Finset.mem_powersetCard.1 (Finset.mem_filter.1 J.2).1).1
+      exact Finset.sdiff_subset_sdiff (Subset.refl _) (Finset.mem_powersetCard.1
+        (Finset.mem_filter.1 J.2).1).1
     have hμγ : YoungDiagram.ofPartition (μOf J.1 J.2) ≤ γd := by
       rw [hμOf_eq J.1 J.2]; exact (isHorizStripOver_removeDiag (Finset.mem_filter.1 J.2).2).1
-    have havg := avg_perm_contractK_pieriTail_eq hkle hqs α₀ (μOf J.1 J.2) γ hhorZ hα₀μ hμγ a ha w hwS
+    have havg := avg_perm_contractK_pieriTail_eq hkle hqs α₀
+      (μOf J.1 J.2) γ hhorZ hα₀μ hμγ a ha w hwS
     have hsd1 : γd.cells \ (YoungDiagram.ofPartition (μOf J.1 J.2)).cells = J.1 := by
       rw [hμOf_eq J.1 J.2]; exact sdiff_removeDiag_cells (Finset.mem_filter.1 J.2).2
     have hsd2 : γd.cells \ (YoungDiagram.ofPartition α₀).cells = Z := by
@@ -2608,14 +2818,16 @@ private theorem sharedSchmidt_ineq_C {n s : ℕ} (γ : Nat.Partition s)
     rw [hsd1, hsd2] at havg
     rw [← Finset.mul_sum, mul_left_comm (s.factorial : ℂ)⁻¹, havg]
     have hratio := sliceWeight_mul_spechtChar_ratio hkle hqs γ α₀ (μOf J.1 J.2) hrow hcol hα₀_eq
-      (Finset.mem_filter.1 J.2).2 (Finset.mem_powersetCard.1 (Finset.mem_filter.1 J.2).1).2 (hμOf_eq J.1 J.2)
+      (Finset.mem_filter.1 J.2).2 (Finset.mem_powersetCard.1 (Finset.mem_filter.1 J.2).1).2
+        (hμOf_eq J.1 J.2)
     have hck : ((q.choose k : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.choose_pos hkle).ne'
     have hprodC : ((∏ x ∈ J.1, ((q : ℝ) - (boxContent x : ℝ)) : ℝ) : ℂ) =
         ∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ)) := by simp
     rw [hprodC, Rat.cast_div, Rat.cast_natCast]
     calc ((q.choose k : ℕ) : ℂ) * ((∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ))) *
           ((((sliceWeight J.1 Z : ℚ) : ℂ) / ((q.choose k : ℕ) : ℂ) *
-            (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1)) * markedNormSq k hks hkle (μOf J.1 J.2) a w))
+            (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1)) *
+              markedNormSq k hks hkle (μOf J.1 J.2) a w))
         = (((sliceWeight J.1 Z : ℚ) : ℂ) * (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1) *
             (∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ)))) *
           markedNormSq k hks hkle (μOf J.1 J.2) a w := by field_simp [hck]
@@ -2646,7 +2858,8 @@ private theorem sharedSchmidt_ineq_C {n s : ℕ} (γ : Nat.Partition s)
 
 /-- **Family 2 (`sharedSchmidt`) soundness**:
 for `γ ⊢ s` with `γ.colLen 0 < q`, `γ.rowLen 0 = q` (`q = n + 2`), `centralProj γ *ᵥ a = a`,
-`IsSymProd w`, and `1 ≤ k < q`, the mixed-sector expectation of `productPriceCol q γ (.sharedSchmidt k)`
+`IsSymProd w`, and `1 ≤ k < q`, the mixed-sector expectation of `productPriceCol q γ
+(.sharedSchmidt k)`
 is nonnegative. -/
 theorem sharedSchmidt_nonneg {n s : ℕ} (γ : Nat.Partition s)
     (hcol : (YoungDiagram.ofPartition γ).colLen 0 < n + 2)
@@ -2657,7 +2870,8 @@ theorem sharedSchmidt_nonneg {n s : ℕ} (γ : Nat.Partition s)
     0 ≤ ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
       (eigenW (dualTN a) w μ ν).re *
         productPriceCol (n + 2) (YoungDiagram.ofPartition γ) (.sharedSchmidt k)
-          (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n + 2) (YoungDiagram.ofPartition ν)) := by
+          (stripOfDualDiag (YoungDiagram.ofPartition γ) s (n +
+            2) (YoungDiagram.ofPartition ν)) := by
   classical
   let q : ℕ := n + 2
   set γd := YoungDiagram.ofPartition γ
@@ -2674,7 +2888,8 @@ theorem sharedSchmidt_nonneg {n s : ℕ} (γ : Nat.Partition s)
     simp only [Z, fullStrip, Finset.mem_image, Finset.mem_range] at hx
     obtain ⟨c, hc, rfl⟩ := hx
     have hc' : c < q := by simp only [q, ← hrow]; exact hc
-    have hcp : 0 < γd.colLen c := (YoungDiagram.mem_iff_lt_colLen).1 ((YoungDiagram.mem_iff_lt_rowLen).2 hc)
+    have hcp : 0 < γd.colLen c := (YoungDiagram.mem_iff_lt_colLen).1
+      ((YoungDiagram.mem_iff_lt_rowLen).2 hc)
     have : (0 : ℤ) < (q : ℤ) - boxContent (γd.colLen c - 1, c) := by
       simp only [boxContent]; omega
     exact_mod_cast this
@@ -2684,15 +2899,18 @@ theorem sharedSchmidt_nonneg {n s : ℕ} (γ : Nat.Partition s)
   set c : ℝ := ((n + 1).factorial : ℝ) ^ s
   have hc_pos : 0 < c := pow_pos (Nat.cast_pos.2 (Nat.factorial_pos _)) _
   set sumZ : ℝ := ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
-    if stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) = Z then (eigenW (dualTN a) w μ ν).re else 0
+    if stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) =
+      Z then (eigenW (dualTN a) w μ ν).re else 0
   set sumK : ℝ := ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
     (eigenW (dualTN a) w μ ν).re *
       (newtonCoeff q k (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℝ)
-  have hmQ_re : mSumK q a w = (((c⁻¹ * (∏ x ∈ Z, ((q : ℝ) + (boxContent x : ℝ))) * sumZ : ℝ) : ℂ)) :=
+  have hmQ_re : mSumK q a w = (((c⁻¹ * (∏ x ∈ Z, ((q : ℝ) + (boxContent x : ℝ))) *
+    sumZ : ℝ) : ℂ)) :=
     sharedSchmidt_mSumQ_re γ hcol hrow a ha w hwS
   have hmK_re : mSumK k a w = (((c⁻¹ * sumK : ℝ) : ℂ)) := by
     rw [mSumK_eq_sum_eigenW_newtonCoeff γ hcol hrow.le a ha w hwS k hkle]
-    simp only [c, sumK, Complex.ofReal_mul, Complex.ofReal_inv, Complex.ofReal_pow, Complex.ofReal_natCast,
+    simp only [c, sumK, Complex.ofReal_mul, Complex.ofReal_inv, Complex.ofReal_pow,
+      Complex.ofReal_natCast,
       Complex.ofReal_sum]
     congr 1
     refine Finset.sum_congr rfl fun μ _ => Finset.sum_congr rfl fun ν _ => ?_
@@ -2714,11 +2932,14 @@ theorem sharedSchmidt_nonneg {n s : ℕ} (γ : Nat.Partition s)
     simp only [← Complex.ofReal_natCast, ← Complex.ofReal_div, ← Complex.ofReal_mul,
       ← Complex.ofReal_pow, ← Complex.ofReal_sub, Complex.ofReal_re] at hreal
     linarith
-  have hdk_pos : (0 : ℝ) < ((s.descFactorial k : ℕ) : ℝ) := Nat.cast_pos.2 (Nat.descFactorial_pos.2 hks)
-  have hdq_pos : (0 : ℝ) < ((s.descFactorial q : ℕ) : ℝ) := Nat.cast_pos.2 (Nat.descFactorial_pos.2 hqs)
+  have hdk_pos : (0 : ℝ) < ((s.descFactorial k : ℕ) : ℝ) :=
+    Nat.cast_pos.2 (Nat.descFactorial_pos.2 hks)
+  have hdq_pos : (0 : ℝ) < ((s.descFactorial q : ℕ) : ℝ) :=
+    Nat.cast_pos.2 (Nat.descFactorial_pos.2 hqs)
   have hck_pos : (0 : ℝ) < ((q.choose k : ℕ) : ℝ) := Nat.cast_pos.2 (Nat.choose_pos hkle)
   have hqmc_prod_pos : (0 : ℝ) < ∏ x ∈ Z, ((q : ℝ) - (boxContent x : ℝ)) := Finset.prod_pos hqmc_pos
-  set fac : ℝ := c⁻¹ * (∏ x ∈ Z, ((q : ℝ) - (boxContent x : ℝ))) / (((s.descFactorial q : ℕ) : ℝ) * ((q.choose k : ℕ) : ℝ))
+  set fac : ℝ := c⁻¹ * (∏ x ∈ Z, ((q : ℝ) - (boxContent x : ℝ))) /
+    (((s.descFactorial q : ℕ) : ℝ) * ((q.choose k : ℕ) : ℝ))
   have hfac_pos : 0 < fac := by positivity
   have hgain_eq : sharedSchmidtGain q k Z =
       ((∏ x ∈ Z, ((q : ℝ) + (boxContent x : ℝ))) / (∏ x ∈ Z, ((q : ℝ) - (boxContent x : ℝ)))) *
@@ -2729,7 +2950,8 @@ theorem sharedSchmidt_nonneg {n s : ℕ} (γ : Nat.Partition s)
   have hgoal_mul : fac * (sharedSchmidtGain q k Z * sumZ) ≤ fac * sumK := by
     have hL_eq : fac * (sharedSchmidtGain q k Z * sumZ) =
         (S_wt / ((q.choose k : ℕ) : ℝ)) ^ 2 *
-          (c⁻¹ * (∏ x ∈ Z, ((q : ℝ) + (boxContent x : ℝ))) * sumZ / ((s.descFactorial q : ℕ) : ℝ)) := by
+          (c⁻¹ * (∏ x ∈ Z, ((q : ℝ) + (boxContent x : ℝ))) *
+            sumZ / ((s.descFactorial q : ℕ) : ℝ)) := by
       rw [hgain_eq]
       simp only [fac]
       field_simp [hc_pos.ne', hdq_pos.ne', hck_pos.ne', hqmc_prod_pos.ne']
@@ -2744,13 +2966,17 @@ theorem sharedSchmidt_nonneg {n s : ℕ} (γ : Nat.Partition s)
   have hle := le_of_mul_le_mul_left hgoal_mul hfac_pos
   have hdiff : ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
       (eigenW (dualTN a) w μ ν).re *
-        productPriceCol q γd (.sharedSchmidt k) (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) =
+        productPriceCol q γd (.sharedSchmidt k) (stripOfDualDiag γd s q
+          (YoungDiagram.ofPartition ν)) =
       sumK - sharedSchmidtGain q k Z * sumZ := by
     have hterm : ∀ μ ν, (eigenW (dualTN a) w μ ν).re *
-        productPriceCol q γd (.sharedSchmidt k) (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) =
-        (eigenW (dualTN a) w μ ν).re * (newtonCoeff q k (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℝ) -
+        productPriceCol q γd (.sharedSchmidt k) (stripOfDualDiag γd s q
+          (YoungDiagram.ofPartition ν)) =
+        (eigenW (dualTN a) w μ ν).re * (newtonCoeff q k (stripOfDualDiag γd s q
+          (YoungDiagram.ofPartition ν)) : ℝ) -
         sharedSchmidtGain q k Z *
-          if stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) = Z then (eigenW (dualTN a) w μ ν).re else 0 := by
+          if stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) =
+            Z then (eigenW (dualTN a) w μ ν).re else 0 := by
       intro μ ν
       simp only [productPriceCol]
       split_ifs <;> ring
@@ -2807,7 +3033,8 @@ private theorem card_compDiag (γ : YoungDiagram) {s n : ℕ}
     rw [compDiag_rowLen, compRows, ite_eq_left hi']
     rfl
   rw [Finset.sum_congr rfl hrow]
-  have hadd : (∑ i ∈ range (n + 2), (s - γ.rowLen (n + 1 - i))) + ∑ i ∈ range (n + 2), γ.rowLen (n + 1 - i) =
+  have hadd : (∑ i ∈ range (n + 2), (s - γ.rowLen (n + 1 - i))) + ∑ i ∈ range (n + 2),
+    γ.rowLen (n + 1 - i) =
       ∑ i ∈ range (n + 2), s := by
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun i hi => Nat.sub_add_cancel (hle i hi)
@@ -2816,7 +3043,8 @@ private theorem card_compDiag (γ : YoungDiagram) {s n : ℕ}
   omega
 
 /-- **Schur's lemma on `youngIdempotent p`**: any matrix `Q` on `(ℂ^d)^{⊗ N}` commuting with
-`U^{⊗ N}` for all unitary `U ∈ U(d)` compresses to a scalar on `E_p = tensorAction (youngIdempotent p)`. -/
+`U^{⊗ N}` for all unitary `U ∈ U(d)` compresses to a scalar on `E_p = tensorAction
+(youngIdempotent p)`. -/
 private theorem youngIdempotent_mul_commU_mul_youngIdempotent_eq_smul {N d : ℕ}
     (p : Nat.Partition N) (hcol : (YoungDiagram.ofPartition p).colLen 0 ≤ d)
     (Q : Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ)
@@ -2849,7 +3077,8 @@ private theorem youngIdempotent_mul_commU_mul_youngIdempotent_eq_smul {N d : ℕ
   have hcomm := tensorMat_mul_comm_of_unitary T hcommU
   have hPi := mul_weightProj_comm_of_tensorMat T hcomm (fillContent f0)
   have hPiv : weightProj (fillContent f0) *ᵥ v0 = v0 := by
-    rw [hv0def, ← youngWeightMat_mulVec_single_hwFill p d hcol, youngWeightMat, Matrix.mulVec_mulVec,
+    rw [hv0def, ← youngWeightMat_mulVec_single_hwFill p d hcol, youngWeightMat,
+      Matrix.mulVec_mulVec,
       ← Matrix.mul_assoc, ← tensorAction_mul_weightProj_comm, Matrix.mul_assoc,
       weightProj_mul_self]
   obtain ⟨μ, hμ⟩ : ∃ μ : ℂ, T *ᵥ v0 = μ • v0 := by
@@ -2903,6 +3132,119 @@ private theorem youngIdempotent_mul_commU_mul_youngIdempotent_eq_smul {N d : ℕ
   rw [hRdef, Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul, sub_eq_zero] at hRE
   exact hRE
 
+/-- A filling with too many small entries has a repeated entry in some column. -/
+private theorem column_collision_of_row_count_lt {N d : ℕ}
+    (p₁ : Nat.Partition N) (f : Fin N → Fin d) (k : ℕ)
+    (hlt : ∑ r ∈ range (k + 1), (YoungDiagram.ofPartition p₁).rowLen r <
+      #(univ.filter fun i : Fin N => (f i : ℕ) ≤ k)) :
+    ∃ i j : Fin N, i ≠ j ∧ YoungTab.colOf (tabCell p₁) i =
+      YoungTab.colOf (tabCell p₁) j ∧ f i = f j := by
+  by_contra hno
+  push Not at hno
+  -- For every column `c`, at most `min(colLen c, k + 1)` cells have `(f i : ℕ) ≤ k`
+  have hcol_part : #(univ.filter fun i : Fin N => (f i : ℕ) ≤ k) =
+      ∑ c ∈ range ((YoungDiagram.ofPartition p₁).rowLen 0),
+        #(univ.filter fun i : Fin N => YoungTab.colOf (tabCell p₁) i = c ∧ (f i : ℕ) ≤
+          k) := by
+    have h1 : (univ.filter fun i : Fin N => (f i : ℕ) ≤ k) =
+        (range ((YoungDiagram.ofPartition p₁).rowLen 0)).biUnion fun c =>
+          univ.filter fun i : Fin N => YoungTab.colOf (tabCell p₁) i = c ∧ (f i : ℕ) ≤ k := by
+      ext i
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_biUnion,
+        Finset.mem_range]
+      exact ⟨fun hi => ⟨YoungTab.colOf (tabCell p₁) i, by
+          have := image_colOf_tabCell p₁
+          have hm : YoungTab.colOf (tabCell p₁) i ∈ univ.image (YoungTab.colOf
+            (tabCell p₁)) :=
+            Finset.mem_image_of_mem _ (Finset.mem_univ i)
+          rw [this, Finset.mem_range] at hm; exact hm, rfl, hi⟩,
+        fun ⟨_, _, _, hi⟩ => hi⟩
+    rw [h1, Finset.card_biUnion]
+    intro c₁ _ c₂ _ hne
+    change Disjoint _ _; rw [Finset.disjoint_left]; intro i hi1 hi2
+    exact hne ((Finset.mem_filter.1 hi1).2.1.symm.trans (Finset.mem_filter.1 hi2).2.1)
+  have hcol_le : ∀ c ∈ range ((YoungDiagram.ofPartition p₁).rowLen 0),
+      #(univ.filter fun i : Fin N => YoungTab.colOf (tabCell p₁) i = c ∧ (f i : ℕ) ≤ k) ≤
+        min ((YoungDiagram.ofPartition p₁).colLen c) (k + 1) := by
+    intro c _
+    rw [le_min_iff]
+    constructor
+    · calc #(univ.filter fun i : Fin N => YoungTab.colOf (tabCell p₁) i = c ∧ (f i : ℕ) ≤ k)
+          ≤ #(univ.filter fun i : Fin N => YoungTab.colOf (tabCell p₁) i = c) :=
+            Finset.card_le_card fun i hi => Finset.mem_filter.2 ⟨Finset.mem_univ _,
+              (Finset.mem_filter.1 hi).2.1⟩
+        _ = Fintype.card {a : Fin N // YoungTab.colOf (tabCell p₁) a = c} :=
+          (Fintype.card_subtype _).symm
+        _ = (YoungDiagram.ofPartition p₁).colLen c := by
+            rw [← Fintype.card_congr (colCellEquiv p₁ c), Fintype.card_fin]
+    · let S := univ.filter fun i : Fin N => YoungTab.colOf (tabCell p₁) i = c ∧ (f i : ℕ) ≤ k
+      have hinj : Set.InjOn (fun i : Fin N => (f i : ℕ)) (S : Set (Fin N)) := by
+        intro i₁ hi₁ i₂ hi₂ heq
+        by_contra hne
+        exact hno i₁ i₂ hne ((Finset.mem_filter.1 hi₁).2.1.trans
+          (Finset.mem_filter.1 hi₂).2.1.symm)
+          (Fin.ext heq)
+      have hsub : S.image (fun i : Fin N => (f i : ℕ)) ⊆ range (k + 1) := by
+        intro x hx; obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hx
+        exact Finset.mem_range.2 (Nat.lt_succ_of_le (Finset.mem_filter.1 hi).2.2)
+      calc S.card = (S.image (fun i : Fin N => (f i : ℕ))).card :=
+            (Finset.card_image_of_injOn hinj).symm
+        _ ≤ (range (k + 1)).card := Finset.card_le_card hsub
+        _ = k + 1 := Finset.card_range _
+  have hsum_min : ∑ c ∈ range ((YoungDiagram.ofPartition p₁).rowLen 0),
+        min ((YoungDiagram.ofPartition p₁).colLen c) (k + 1) =
+      ∑ r ∈ range (k + 1), (YoungDiagram.ofPartition p₁).rowLen r := by
+    have hcells1 : #((YoungDiagram.ofPartition p₁).cells.filter fun x : ℕ × ℕ => x.1 ≤ k) =
+        ∑ c ∈ range ((YoungDiagram.ofPartition p₁).rowLen 0),
+          min ((YoungDiagram.ofPartition p₁).colLen c) (k + 1) := by
+      have hu : ((YoungDiagram.ofPartition p₁).cells.filter fun x : ℕ × ℕ => x.1 ≤ k) =
+          (range ((YoungDiagram.ofPartition p₁).rowLen 0)).biUnion fun c =>
+            (range (min ((YoungDiagram.ofPartition p₁).colLen c) (k +
+              1))).image fun r => (r, c) := by
+        ext ⟨r, c⟩
+        simp only [Finset.mem_filter, YoungDiagram.mem_cells, Finset.mem_biUnion,
+          Finset.mem_range, Finset.mem_image, Prod.mk.injEq, lt_min_iff]
+        constructor
+        · rintro ⟨hmem, hr⟩
+          have hc0 : c < (YoungDiagram.ofPartition p₁).rowLen 0 :=
+            lt_of_lt_of_le ((YoungDiagram.mem_iff_lt_rowLen).1 hmem)
+              ((YoungDiagram.ofPartition p₁).rowLen_anti 0 r (Nat.zero_le _))
+          exact ⟨c, hc0, r, ⟨(YoungDiagram.mem_iff_lt_colLen).1 hmem, by omega⟩, rfl, rfl⟩
+        · rintro ⟨c', -, r', ⟨hr1, hr2⟩, rfl, rfl⟩
+          exact ⟨(YoungDiagram.mem_iff_lt_colLen).2 hr1, by omega⟩
+      rw [hu, Finset.card_biUnion]
+      · refine Finset.sum_congr rfl fun c _ => ?_
+        rw [Finset.card_image_of_injective _ (fun _ _ h => (Prod.mk.inj h).1),
+          Finset.card_range]
+      · intro c₁ _ c₂ _ hne
+        change Disjoint _ _; rw [Finset.disjoint_left]; intro x hx1 hx2
+        obtain ⟨_, -, rfl⟩ := Finset.mem_image.1 hx1
+        obtain ⟨_, -, h⟩ := Finset.mem_image.1 hx2
+        exact hne (Prod.mk.inj h).2.symm
+    have hcells2 : #((YoungDiagram.ofPartition p₁).cells.filter fun x : ℕ × ℕ => x.1 ≤ k) =
+        ∑ r ∈ range (k + 1), (YoungDiagram.ofPartition p₁).rowLen r := by
+      have hu : ((YoungDiagram.ofPartition p₁).cells.filter fun x : ℕ × ℕ => x.1 ≤ k) =
+          (range (k + 1)).biUnion fun r =>
+            (range ((YoungDiagram.ofPartition p₁).rowLen r)).image fun c => (r, c) := by
+        ext ⟨r, c⟩
+        simp only [Finset.mem_filter, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen,
+          Finset.mem_biUnion, Finset.mem_range, Finset.mem_image, Prod.mk.injEq]
+        exact ⟨fun ⟨hc, hr⟩ => ⟨r, by omega, c, hc, rfl, rfl⟩,
+          fun ⟨r', hr', c', hc', h1, h2⟩ => by subst h1; subst h2; exact ⟨hc', by omega⟩⟩
+      rw [hu, Finset.card_biUnion]
+      · refine Finset.sum_congr rfl fun r _ => ?_
+        rw [Finset.card_image_of_injective _ (fun _ _ h => (Prod.mk.inj h).2),
+          Finset.card_range]
+      · intro r₁ _ r₂ _ hne
+        change Disjoint _ _; rw [Finset.disjoint_left]; intro x hx1 hx2
+        obtain ⟨_, -, rfl⟩ := Finset.mem_image.1 hx1
+        obtain ⟨_, -, h⟩ := Finset.mem_image.1 hx2
+        exact hne (Prod.mk.inj h).1.symm
+    exact hcells1.symm.trans hcells2
+  have hle := (Finset.sum_le_sum hcol_le).trans hsum_min.le
+  rw [← hcol_part] at hle
+  omega
+
 /-- Dominance vanishing via column-alternator pigeonhole: if
 `∑_{r ≤ k} rowLen(p₁, r) < ∑_{r ≤ k} rowLen(p₂, r)`, then
 `youngWeightMat p₁ (fillContent (hwFill p₂)) = 0`. -/
@@ -2939,13 +3281,15 @@ private theorem youngWeightMat_hwFill_eq_zero_of_sum_rowLen_lt {N d : ℕ}
             rw [hinv]
             exact (Finset.mem_filter.1 hi).2
           · intro i₁ _ i₂ _ h; exact (q₀ * r₀)⁻¹.injective h
-          · intro i hi; exact ⟨(q₀ * r₀) i, Finset.mem_filter.2 ⟨Finset.mem_univ _, (Finset.mem_filter.1 hi).2⟩, by simp⟩
+          · intro i hi; exact ⟨(q₀ * r₀) i, Finset.mem_filter.2 ⟨Finset.mem_univ _,
+              (Finset.mem_filter.1 hi).2⟩, by simp⟩
         have hfill_eq : ∀ h : Fin N → Fin d,
             #(univ.filter fun i : Fin N => (h i : ℕ) ≤ k) =
               ∑ v ∈ univ.filter (fun v : Fin d => (v : ℕ) ≤ k), fillContent h v := by
           intro h
           have h1 : (univ.filter fun i : Fin N => (h i : ℕ) ≤ k) =
-              (univ.filter (fun v : Fin d => (v : ℕ) ≤ k)).biUnion (fun v => univ.filter fun i => h i = v) := by
+              (univ.filter (fun v : Fin d => (v : ℕ) ≤ k)).biUnion
+                (fun v => univ.filter fun i => h i = v) := by
             ext i; simp
           rw [h1, Finset.card_biUnion]
           · refine Finset.sum_congr rfl fun v _ => rfl
@@ -2961,11 +3305,13 @@ private theorem youngWeightMat_hwFill_eq_zero_of_sum_rowLen_lt {N d : ℕ}
           · intro i₁ _ i₂ _ h; exact (tabCell p₂).injective (Subtype.ext h)
           · intro x hx
             exact ⟨(tabCell p₂).symm ⟨x, (Finset.mem_filter.1 hx).1⟩,
-              Finset.mem_filter.2 ⟨Finset.mem_univ _, by rw [rowOf_tabCell_symm]; exact (Finset.mem_filter.1 hx).2⟩,
+              Finset.mem_filter.2 ⟨Finset.mem_univ _, by rw [rowOf_tabCell_symm]; exact
+                (Finset.mem_filter.1 hx).2⟩,
               by simp⟩
         rw [hbij]
         have h3 : ((YoungDiagram.ofPartition p₂).cells.filter fun x : ℕ × ℕ => x.1 ≤ k) =
-            (range (k + 1)).biUnion fun r => (range ((YoungDiagram.ofPartition p₂).rowLen r)).image fun c => (r, c) := by
+            (range (k + 1)).biUnion fun r => (range ((YoungDiagram.ofPartition p₂).rowLen
+              r)).image fun c => (r, c) := by
           ext ⟨r, c⟩
           simp only [Finset.mem_filter, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen,
             Finset.mem_biUnion, Finset.mem_range, Finset.mem_image, Prod.mk.injEq]
@@ -2979,105 +3325,7 @@ private theorem youngWeightMat_hwFill_eq_zero_of_sum_rowLen_lt {N d : ℕ}
           obtain ⟨_, -, rfl⟩ := Finset.mem_image.1 hx1
           obtain ⟨_, -, h⟩ := Finset.mem_image.1 hx2
           exact hne (Prod.mk.inj h).1.symm
-      -- Pigeonhole: two distinct elements `i ≠ j` in the same column of `tabCell p₁` have `f i = f j`
-      have hdup : ∃ i j : Fin N, i ≠ j ∧ YoungTab.colOf (tabCell p₁) i = YoungTab.colOf (tabCell p₁) j ∧
-          f i = f j := by
-        by_contra hno
-        push Not at hno
-        -- For every column `c`, at most `min(colLen c, k + 1)` cells have `(f i : ℕ) ≤ k`
-        have hcol_part : #(univ.filter fun i : Fin N => (f i : ℕ) ≤ k) =
-            ∑ c ∈ range ((YoungDiagram.ofPartition p₁).rowLen 0),
-              #(univ.filter fun i : Fin N => YoungTab.colOf (tabCell p₁) i = c ∧ (f i : ℕ) ≤ k) := by
-          have h1 : (univ.filter fun i : Fin N => (f i : ℕ) ≤ k) =
-              (range ((YoungDiagram.ofPartition p₁).rowLen 0)).biUnion fun c =>
-                univ.filter fun i : Fin N => YoungTab.colOf (tabCell p₁) i = c ∧ (f i : ℕ) ≤ k := by
-            ext i
-            simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_biUnion, Finset.mem_range]
-            exact ⟨fun hi => ⟨YoungTab.colOf (tabCell p₁) i, by
-                have := image_colOf_tabCell p₁
-                have hm : YoungTab.colOf (tabCell p₁) i ∈ univ.image (YoungTab.colOf (tabCell p₁)) :=
-                  Finset.mem_image_of_mem _ (Finset.mem_univ i)
-                rw [this, Finset.mem_range] at hm; exact hm, rfl, hi⟩,
-              fun ⟨_, _, _, hi⟩ => hi⟩
-          rw [h1, Finset.card_biUnion]
-          intro c₁ _ c₂ _ hne
-          change Disjoint _ _; rw [Finset.disjoint_left]; intro i hi1 hi2
-          exact hne ((Finset.mem_filter.1 hi1).2.1.symm.trans (Finset.mem_filter.1 hi2).2.1)
-        have hcol_le : ∀ c ∈ range ((YoungDiagram.ofPartition p₁).rowLen 0),
-            #(univ.filter fun i : Fin N => YoungTab.colOf (tabCell p₁) i = c ∧ (f i : ℕ) ≤ k) ≤
-              min ((YoungDiagram.ofPartition p₁).colLen c) (k + 1) := by
-          intro c _
-          rw [le_min_iff]
-          constructor
-          · calc #(univ.filter fun i : Fin N => YoungTab.colOf (tabCell p₁) i = c ∧ (f i : ℕ) ≤ k)
-                ≤ #(univ.filter fun i : Fin N => YoungTab.colOf (tabCell p₁) i = c) :=
-                  Finset.card_le_card fun i hi => Finset.mem_filter.2 ⟨Finset.mem_univ _, (Finset.mem_filter.1 hi).2.1⟩
-              _ = Fintype.card {a : Fin N // YoungTab.colOf (tabCell p₁) a = c} := (Fintype.card_subtype _).symm
-              _ = (YoungDiagram.ofPartition p₁).colLen c := by
-                  rw [← Fintype.card_congr (colCellEquiv p₁ c), Fintype.card_fin]
-          · let S := univ.filter fun i : Fin N => YoungTab.colOf (tabCell p₁) i = c ∧ (f i : ℕ) ≤ k
-            have hinj : Set.InjOn (fun i : Fin N => (f i : ℕ)) (S : Set (Fin N)) := by
-              intro i₁ hi₁ i₂ hi₂ heq
-              by_contra hne
-              exact hno i₁ i₂ hne ((Finset.mem_filter.1 hi₁).2.1.trans (Finset.mem_filter.1 hi₂).2.1.symm)
-                (Fin.ext heq)
-            have hsub : S.image (fun i : Fin N => (f i : ℕ)) ⊆ range (k + 1) := by
-              intro x hx; obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hx
-              exact Finset.mem_range.2 (Nat.lt_succ_of_le (Finset.mem_filter.1 hi).2.2)
-            calc S.card = (S.image (fun i : Fin N => (f i : ℕ))).card :=
-                  (Finset.card_image_of_injOn hinj).symm
-              _ ≤ (range (k + 1)).card := Finset.card_le_card hsub
-              _ = k + 1 := Finset.card_range _
-        have hsum_min : ∑ c ∈ range ((YoungDiagram.ofPartition p₁).rowLen 0),
-              min ((YoungDiagram.ofPartition p₁).colLen c) (k + 1) =
-            ∑ r ∈ range (k + 1), (YoungDiagram.ofPartition p₁).rowLen r := by
-          have hcells1 : #((YoungDiagram.ofPartition p₁).cells.filter fun x : ℕ × ℕ => x.1 ≤ k) =
-              ∑ c ∈ range ((YoungDiagram.ofPartition p₁).rowLen 0),
-                min ((YoungDiagram.ofPartition p₁).colLen c) (k + 1) := by
-            have hu : ((YoungDiagram.ofPartition p₁).cells.filter fun x : ℕ × ℕ => x.1 ≤ k) =
-                (range ((YoungDiagram.ofPartition p₁).rowLen 0)).biUnion fun c =>
-                  (range (min ((YoungDiagram.ofPartition p₁).colLen c) (k + 1))).image fun r => (r, c) := by
-              ext ⟨r, c⟩
-              simp only [Finset.mem_filter, YoungDiagram.mem_cells, Finset.mem_biUnion,
-                Finset.mem_range, Finset.mem_image, Prod.mk.injEq, lt_min_iff]
-              constructor
-              · rintro ⟨hmem, hr⟩
-                have hc0 : c < (YoungDiagram.ofPartition p₁).rowLen 0 :=
-                  lt_of_lt_of_le ((YoungDiagram.mem_iff_lt_rowLen).1 hmem)
-                    ((YoungDiagram.ofPartition p₁).rowLen_anti 0 r (Nat.zero_le _))
-                exact ⟨c, hc0, r, ⟨(YoungDiagram.mem_iff_lt_colLen).1 hmem, by omega⟩, rfl, rfl⟩
-              · rintro ⟨c', -, r', ⟨hr1, hr2⟩, rfl, rfl⟩
-                exact ⟨(YoungDiagram.mem_iff_lt_colLen).2 hr1, by omega⟩
-            rw [hu, Finset.card_biUnion]
-            · refine Finset.sum_congr rfl fun c _ => ?_
-              rw [Finset.card_image_of_injective _ (fun _ _ h => (Prod.mk.inj h).1), Finset.card_range]
-            · intro c₁ _ c₂ _ hne
-              change Disjoint _ _; rw [Finset.disjoint_left]; intro x hx1 hx2
-              obtain ⟨_, -, rfl⟩ := Finset.mem_image.1 hx1
-              obtain ⟨_, -, h⟩ := Finset.mem_image.1 hx2
-              exact hne (Prod.mk.inj h).2.symm
-          have hcells2 : #((YoungDiagram.ofPartition p₁).cells.filter fun x : ℕ × ℕ => x.1 ≤ k) =
-              ∑ r ∈ range (k + 1), (YoungDiagram.ofPartition p₁).rowLen r := by
-            have hu : ((YoungDiagram.ofPartition p₁).cells.filter fun x : ℕ × ℕ => x.1 ≤ k) =
-                (range (k + 1)).biUnion fun r =>
-                  (range ((YoungDiagram.ofPartition p₁).rowLen r)).image fun c => (r, c) := by
-              ext ⟨r, c⟩
-              simp only [Finset.mem_filter, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen,
-                Finset.mem_biUnion, Finset.mem_range, Finset.mem_image, Prod.mk.injEq]
-              exact ⟨fun ⟨hc, hr⟩ => ⟨r, by omega, c, hc, rfl, rfl⟩,
-                fun ⟨r', hr', c', hc', h1, h2⟩ => by subst h1; subst h2; exact ⟨hc', by omega⟩⟩
-            rw [hu, Finset.card_biUnion]
-            · refine Finset.sum_congr rfl fun r _ => ?_
-              rw [Finset.card_image_of_injective _ (fun _ _ h => (Prod.mk.inj h).2), Finset.card_range]
-            · intro r₁ _ r₂ _ hne
-              change Disjoint _ _; rw [Finset.disjoint_left]; intro x hx1 hx2
-              obtain ⟨_, -, rfl⟩ := Finset.mem_image.1 hx1
-              obtain ⟨_, -, h⟩ := Finset.mem_image.1 hx2
-              exact hne (Prod.mk.inj h).1.symm
-          exact hcells1.symm.trans hcells2
-        have hle := (Finset.sum_le_sum hcol_le).trans hsum_min.le
-        rw [← hcol_part, hcount_f] at hle
-        omega
+      have hdup := column_collision_of_row_count_lt p₁ f k (by rw [hcount_f]; exact hlt)
       obtain ⟨i, j, hij, hcol_ij, hf_ij⟩ := hdup
       set τ : Perm (Fin N) := Equiv.swap i j
       have hτ_mem : τ ∈ YoungTab.colStab (tabCell p₁) := by
@@ -3118,7 +3366,8 @@ private theorem youngWeightMat_hwFill_eq_zero_of_sum_rowLen_lt {N d : ℕ}
       rw [ite_eq_right (hex q r hq hr)]
   · exact mul_zero _
 
-/-- Off-diagonal Schur vanishing on `youngIdempotent` when `p₁` has strictly smaller partial row sum than `p₂`. -/
+/-- Off-diagonal Schur vanishing on `youngIdempotent` when `p₁` has strictly smaller partial
+row sum than `p₂`. -/
 private theorem youngIdempotent_mul_commU_mul_youngIdempotent_eq_zero_of_lt {N d : ℕ}
     (p₁ p₂ : Nat.Partition N)
     (hcol₁ : (YoungDiagram.ofPartition p₁).colLen 0 ≤ d)
@@ -3150,7 +3399,8 @@ private theorem youngIdempotent_mul_commU_mul_youngIdempotent_eq_zero_of_lt {N d
   have hcommU : ∀ U : Matrix.unitaryGroup (Fin d) ℂ,
       tensorMat (fun _ : Fin N => (U : Matrix (Fin d) (Fin d) ℂ)) * T =
         T * tensorMat (fun _ : Fin N => (U : Matrix (Fin d) (Fin d) ℂ)) := fun U => by
-    rw [show T = E₁ * Q from rfl, ← Matrix.mul_assoc, ← hE₁X, Matrix.mul_assoc, hQ U, ← Matrix.mul_assoc]
+    rw [show T = E₁ * Q from rfl, ← Matrix.mul_assoc, ← hE₁X, Matrix.mul_assoc, hQ U,
+      ← Matrix.mul_assoc]
   have hcommQ := tensorMat_mul_comm_of_unitary Q hQ
   have hPiQ := mul_weightProj_comm_of_tensorMat Q hcommQ (fillContent f0)
   have hPiv : weightProj (fillContent f0) *ᵥ v0 = v0 := by
@@ -3230,7 +3480,8 @@ theorem avg_conj_youngIdempotent {N : ℕ} (p : Nat.Partition N) :
   exact havg
 
 /-- **Off-diagonal Schur vanishing on `centralProj`**: for any `Q` commuting with `U^{⊗ N}` and
-distinct `p₁ ≠ p₂ : Nat.Partition N` with `colLen 0 ≤ d`, `centralProj p₁ * Q * centralProj p₂ = 0`. -/
+distinct `p₁ ≠ p₂ : Nat.Partition N` with `colLen 0 ≤ d`, `centralProj p₁ * Q * centralProj p₂
+= 0`. -/
 theorem centralProj_mul_commU_mul_centralProj_eq_zero {N d : ℕ}
     (p₁ p₂ : Nat.Partition N) (hne : p₁ ≠ p₂)
     (hcol₁ : (YoungDiagram.ofPartition p₁).colLen 0 ≤ d)
@@ -3283,29 +3534,39 @@ theorem centralProj_mul_commU_mul_centralProj_eq_zero {N d : ℕ}
         intro U
         have hP : ∀ π : Perm (Fin N),
             tensorMat (fun _ : Fin N => (U : Matrix (Fin d) (Fin d) ℂ)) * permTensorMat (d := d) π =
-              permTensorMat (d := d) π * tensorMat (fun _ : Fin N => (U : Matrix (Fin d) (Fin d) ℂ)) := fun π => by
-          have := (tensorAction_mul_tensorMat (MonoidAlgebra.single π (1 : ℂ)) (U : Matrix (Fin d) (Fin d) ℂ)).symm
+              permTensorMat (d := d) π * tensorMat (fun _ : Fin N => (U : Matrix (Fin d)
+                (Fin d) ℂ)) := fun π => by
+          have := (tensorAction_mul_tensorMat (MonoidAlgebra.single π (1 : ℂ)) (U : Matrix
+            (Fin d) (Fin d) ℂ)).symm
           simpa [tensorAction_single] using this
         simp only [M']
-        calc tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * (permTensorMat σ⁻¹ * M * permTensorMat τ)
-            = (tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * permTensorMat σ⁻¹) * M * permTensorMat τ := by
+        calc tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * (permTensorMat σ⁻¹ * M *
+          permTensorMat τ)
+            = (tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * permTensorMat σ⁻¹) * M *
+              permTensorMat τ := by
               simp only [Matrix.mul_assoc]
-          _ = permTensorMat σ⁻¹ * (tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * M) * permTensorMat τ := by
+          _ = permTensorMat σ⁻¹ * (tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * M) *
+            permTensorMat τ := by
               rw [hP σ⁻¹]; simp only [Matrix.mul_assoc]
-          _ = permTensorMat σ⁻¹ * M * (tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * permTensorMat τ) := by
+          _ = permTensorMat σ⁻¹ * M * (tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) *
+            permTensorMat τ) := by
               rw [hM U]; simp only [Matrix.mul_assoc]
-          _ = permTensorMat σ⁻¹ * M * permTensorMat τ * tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) := by
+          _ = permTensorMat σ⁻¹ * M * permTensorMat τ * tensorMat (fun _ => (U : Matrix (Fin d)
+            (Fin d) ℂ)) := by
               rw [hP τ]; simp only [Matrix.mul_assoc]
-      have h0 := youngIdempotent_mul_commU_mul_youngIdempotent_eq_zero_of_lt a b hca hcb k hlt M' hM'
+      have h0 := youngIdempotent_mul_commU_mul_youngIdempotent_eq_zero_of_lt a b hca hcb k hlt M'
+        hM'
       calc permTensorMat σ * tensorAction (youngIdempotent a) * permTensorMat σ⁻¹ * M *
               (permTensorMat τ * tensorAction (youngIdempotent b) * permTensorMat τ⁻¹)
-          = permTensorMat σ * (tensorAction (youngIdempotent a) * M' * tensorAction (youngIdempotent b)) *
+          = permTensorMat σ * (tensorAction (youngIdempotent a) * M' *
+            tensorAction (youngIdempotent b)) *
               permTensorMat τ⁻¹ := by simp only [M', Matrix.mul_assoc]
         _ = 0 := by rw [h0, Matrix.mul_zero, Matrix.zero_mul]
     simp_rw [Matrix.mul_sum, hzero]
     simp
   -- Pick the first row `k` where `rowLen p₁ k ≠ rowLen p₂ k`
-  have hex : ∃ k : ℕ, (YoungDiagram.ofPartition p₁).rowLen k ≠ (YoungDiagram.ofPartition p₂).rowLen k := by
+  have hex : ∃ k : ℕ, (YoungDiagram.ofPartition p₁).rowLen k ≠
+    (YoungDiagram.ofPartition p₂).rowLen k := by
     by_contra hall; push Not at hall
     apply hne
     exact ofPartition_injective (le_antisymm
@@ -3315,7 +3576,8 @@ theorem centralProj_mul_commU_mul_centralProj_eq_zero {N d : ℕ}
   let k := Nat.find hex
   have hk_ne : (YoungDiagram.ofPartition p₁).rowLen k ≠ (YoungDiagram.ofPartition p₂).rowLen k :=
     Nat.find_spec hex
-  have hk_eq : ∀ r < k, (YoungDiagram.ofPartition p₁).rowLen r = (YoungDiagram.ofPartition p₂).rowLen r :=
+  have hk_eq : ∀ r < k, (YoungDiagram.ofPartition p₁).rowLen r =
+    (YoungDiagram.ofPartition p₂).rowLen r :=
     fun r hr => of_not_not (Nat.find_min hex hr)
   have hsum_eq : ∑ r ∈ range k, (YoungDiagram.ofPartition p₁).rowLen r =
       ∑ r ∈ range k, (YoungDiagram.ofPartition p₂).rowLen r :=
@@ -3369,21 +3631,29 @@ private theorem exists_tensorAction_eq_centralProj_mul_commU_mul_centralProj {N 
     refine youngIdempotent_mul_commU_mul_youngIdempotent_eq_smul p hcol _ fun U => ?_
     have hP : ∀ π : Perm (Fin N),
         tensorMat (fun _ : Fin N => (U : Matrix (Fin d) (Fin d) ℂ)) * permTensorMat (d := d) π =
-          permTensorMat (d := d) π * tensorMat (fun _ : Fin N => (U : Matrix (Fin d) (Fin d) ℂ)) := fun π => by
-      have := (tensorAction_mul_tensorMat (MonoidAlgebra.single π (1 : ℂ)) (U : Matrix (Fin d) (Fin d) ℂ)).symm
+          permTensorMat (d := d) π * tensorMat (fun _ : Fin N => (U : Matrix (Fin d)
+            (Fin d) ℂ)) := fun π => by
+      have := (tensorAction_mul_tensorMat (MonoidAlgebra.single π (1 : ℂ)) (U : Matrix (Fin d)
+        (Fin d) ℂ)).symm
       simpa [tensorAction_single] using this
-    calc tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * (permTensorMat σ⁻¹ * Q * permTensorMat τ)
-        = (tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * permTensorMat σ⁻¹) * Q * permTensorMat τ := by
+    calc tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * (permTensorMat σ⁻¹ * Q *
+      permTensorMat τ)
+        = (tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * permTensorMat σ⁻¹) * Q *
+          permTensorMat τ := by
           simp only [Matrix.mul_assoc]
-      _ = permTensorMat σ⁻¹ * (tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * Q) * permTensorMat τ := by
+      _ = permTensorMat σ⁻¹ * (tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * Q) *
+        permTensorMat τ := by
           rw [hP σ⁻¹]; simp only [Matrix.mul_assoc]
-      _ = permTensorMat σ⁻¹ * Q * (tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) * permTensorMat τ) := by
+      _ = permTensorMat σ⁻¹ * Q * (tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) *
+        permTensorMat τ) := by
           rw [hQ U]; simp only [Matrix.mul_assoc]
-      _ = permTensorMat σ⁻¹ * Q * permTensorMat τ * tensorMat (fun _ => (U : Matrix (Fin d) (Fin d) ℂ)) := by
+      _ = permTensorMat σ⁻¹ * Q * permTensorMat τ * tensorMat (fun _ => (U : Matrix (Fin d)
+        (Fin d) ℂ)) := by
           rw [hP τ]; simp only [Matrix.mul_assoc]
   choose c hc using hsc
   refine ⟨((spechtChar p 1 / (N.factorial : ℂ)) ^ 2) • ∑ σ : Perm (Fin N), ∑ τ : Perm (Fin N),
-      c σ τ • (MonoidAlgebra.single σ (1 : ℂ) * youngIdempotent p * MonoidAlgebra.single τ⁻¹ (1 : ℂ)), ?_⟩
+      c σ τ • (MonoidAlgebra.single σ (1 : ℂ) * youngIdempotent p *
+        MonoidAlgebra.single τ⁻¹ (1 : ℂ)), ?_⟩
   rw [hcp_eq, Matrix.smul_mul, Matrix.mul_smul, Matrix.smul_mul, smul_smul, ← sq,
     Matrix.sum_mul, Matrix.sum_mul]
   simp only [map_smul, map_sum, map_mul, tensorAction_single, one_smul]
@@ -3400,12 +3670,14 @@ private theorem exists_tensorAction_eq_centralProj_mul_commU_mul_centralProj {N 
         rw [hc σ τ, Matrix.mul_smul, Matrix.smul_mul]
 
 /-- Unitary equivariance of the Levi-Civita block matrix:
-`tensorMat (fun _ => U) * PsiM = (U.det ^ s) • (PsiM * tensorMat (fun _ => U.map (starRingEnd ℂ)))`. -/
+`tensorMat (fun _ => U) * PsiM = (U.det ^ s) • (PsiM * tensorMat (fun _ => U.map (starRingEnd
+ℂ)))`. -/
 theorem tensorMat_mul_PsiM_of_unitary {s n : ℕ}
     (U : Matrix.unitaryGroup (Fin (n + 2)) ℂ) :
     let Um : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ := U
     tensorMat (fun _ : Fin (s * (n + 1)) => Um) * PsiM (s := s) (n := n) =
-      (Um.det ^ s) • (PsiM (s := s) (n := n) * tensorMat (fun _ : Fin s => Um.map (starRingEnd ℂ))) := by
+      (Um.det ^ s) • (PsiM (s := s) (n := n) * tensorMat (fun _ : Fin s => Um.map
+        (starRingEnd ℂ))) := by
   intro Um
   have hU_mul : Umᴴ * Um = 1 := by
     have := U.2.1; rwa [Matrix.star_eq_conjTranspose] at this
@@ -3453,7 +3725,8 @@ theorem tensorMat_mul_PsiM_of_unitary {s n : ℕ}
           ∑ f ∈ univ.filter (fun f : Fin (n + 2) → Fin (n + 2) => Function.Bijective f),
             (∏ i : Fin (n + 2), M i (f i)) * sgnC f := by
         refine (Finset.sum_subset (Finset.filter_subset _ univ) fun f _ hnot => ?_).symm
-        have hnb : ¬ Function.Bijective f := fun hb => hnot (Finset.mem_filter.2 ⟨Finset.mem_univ _, hb⟩)
+        have hnb : ¬ Function.Bijective f := fun hb => hnot
+          (Finset.mem_filter.2 ⟨Finset.mem_univ _, hb⟩)
         rw [sgnC, dite_eq_right hnb, mul_zero]
       rw [hsub]
       symm
@@ -3470,10 +3743,12 @@ theorem tensorMat_mul_PsiM_of_unitary {s n : ℕ}
         rfl
     calc ∑ G' : Fin (n + 1) → Fin (n + 2), (∏ y : Fin (n + 1), Um (G y) (G' y)) * epsLC a G'
         = ∑ a' : Fin (n + 2), (if a = a' then (1 : ℂ) else 0) *
-            ∑ G' : Fin (n + 1) → Fin (n + 2), (∏ y : Fin (n + 1), Um (G y) (G' y)) * epsLC a' G' := by
+            ∑ G' : Fin (n + 1) → Fin (n + 2), (∏ y : Fin (n + 1), Um (G y) (G' y)) *
+              epsLC a' G' := by
           simp
       _ = ∑ a' : Fin (n + 2), (∑ b : Fin (n + 2), starRingEnd ℂ (Um b a) * Um b a') *
-            ∑ G' : Fin (n + 1) → Fin (n + 2), (∏ y : Fin (n + 1), Um (G y) (G' y)) * epsLC a' G' := by
+            ∑ G' : Fin (n + 1) → Fin (n + 2), (∏ y : Fin (n + 1), Um (G y) (G' y)) *
+              epsLC a' G' := by
           refine Finset.sum_congr rfl fun a' _ => ?_
           have h1 := congrFun (congrFun hU_mul a) a'
           rw [Matrix.mul_apply, Matrix.one_apply] at h1
@@ -3481,7 +3756,8 @@ theorem tensorMat_mul_PsiM_of_unitary {s n : ℕ}
           rw [h1]
       _ = ∑ b : Fin (n + 2), starRingEnd ℂ (Um b a) *
             ∑ a' : Fin (n + 2), Um b a' *
-              ∑ G' : Fin (n + 1) → Fin (n + 2), (∏ y : Fin (n + 1), Um (G y) (G' y)) * epsLC a' G' := by
+              ∑ G' : Fin (n + 1) → Fin (n + 2), (∏ y : Fin (n + 1), Um (G y) (G' y)) *
+                epsLC a' G' := by
           simp_rw [Finset.sum_mul, Finset.mul_sum]
           rw [Finset.sum_comm]
           refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun a' _ =>
@@ -3512,7 +3788,8 @@ theorem tensorMat_mul_PsiM_of_unitary {s n : ℕ}
       (fun F' => ∏ l : Fin s, ((∏ y : Fin (n + 1), Um (F (eB (l, y))) (F' (l, y))) *
         epsLC (a l) (fun y => F' (l, y))))
     simp only [Function.comp_apply] at h2
-    rw [h2, sum_blocks (fun l G' => (∏ y : Fin (n + 1), Um (F (eB (l, y))) (G' y)) * epsLC (a l) G')]
+    rw [h2, sum_blocks (fun l G' => (∏ y : Fin (n + 1), Um (F (eB (l, y))) (G' y)) *
+      epsLC (a l) G')]
   rw [hL]
   simp_rw [hblk, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   congr 1
@@ -3530,7 +3807,8 @@ private theorem blkAlg_mul_antiS_comm {s n : ℕ} (u : MonoidAlgebra ℂ (Perm (
     rw [map_add, add_mul (blkAlg (n := n) u₁) (blkAlg (n := n) u₂) (antiS (s := s) (n := n)),
       mul_add (antiS (s := s) (n := n)) (blkAlg (n := n) u₁) (blkAlg (n := n) u₂), h₁, h₂]
   | single σ r =>
-    have hblk : blkAlg (n := n) (MonoidAlgebra.single σ r) = r • MonoidAlgebra.single (blkPerm (n := n) σ) (1 : ℂ) := by
+    have hblk : blkAlg (n := n) (MonoidAlgebra.single σ r) = r •
+      MonoidAlgebra.single (blkPerm (n := n) σ) (1 : ℂ) := by
       have hs : MonoidAlgebra.single σ r = r • MonoidAlgebra.single σ (1 : ℂ) := by
         rw [MonoidAlgebra.smul_single, smul_eq_mul, mul_one]
       rw [hs, map_smul]; simp [blkAlg, blkHom]
@@ -3549,7 +3827,8 @@ private theorem blkAlg_mul_antiS_comm {s n : ℕ} (u : MonoidAlgebra ℂ (Perm (
     have hperm : blkPerm (n := n) σ * blkShearN Pm = blkShearN (eP Pm) * blkPerm (n := n) σ := by
       apply Equiv.ext; intro x
       obtain ⟨⟨l, y⟩, rfl⟩ := eB.surjective x
-      change blkPerm (n := n) σ (blkShearN Pm (eB (l, y))) = blkShearN (eP Pm) (blkPerm (n := n) σ (eB (l, y)))
+      change blkPerm (n := n) σ (blkShearN Pm (eB (l, y))) = blkShearN (eP Pm) (blkPerm (n :=
+        n) σ (eB (l, y)))
       rw [blkShearN_eB, blkPerm_eB, blkPerm_eB, blkShearN_eB]
       simp [eP, Equiv.arrowCongr_apply]
     rw [hprod, hperm]
@@ -3619,11 +3898,13 @@ private theorem starAlg_antiS {s n : ℕ} :
     simpa using h2.symm
   rw [hsg, hinv]
 
-/-- Trace of `spechtAct μ (blkAlg u * antiS)` at `μ = compDiag γ s (n + 2)` when `centralIdempotent γ * u = u`. -/
+/-- Trace of `spechtAct μ (blkAlg u * antiS)` at `μ = compDiag γ s (n + 2)` when
+`centralIdempotent γ * u = u`. -/
 private theorem trace_spechtAct_blkAlg_mul_antiS {s n : ℕ} (γ : Nat.Partition s)
     (hγcol : (YoungDiagram.ofPartition γ).colLen 0 ≤ n + 2)
     (u : MonoidAlgebra ℂ (Perm (Fin s))) (hu : centralIdempotent γ * u = u)
-    (μ : Nat.Partition (s * (n + 1))) (hμ : YoungDiagram.ofPartition μ = compDiag (YoungDiagram.ofPartition γ) s (n + 2)) :
+    (μ : Nat.Partition (s * (n + 1))) (hμ : YoungDiagram.ofPartition μ =
+      compDiag (YoungDiagram.ofPartition γ) s (n + 2)) :
     LinearMap.trace ℂ (spechtSpace μ) (spechtAct μ (blkAlg (n := n) u * antiS (s := s) (n := n))) =
       (((n + 1).factorial : ℂ) ^ s) * LinearMap.trace ℂ (spechtSpace γ) (spechtAct γ u) := by
   set y := blkAlg (n := n) u * antiS (s := s) (n := n)
@@ -3633,7 +3914,8 @@ private theorem trace_spechtAct_blkAlg_mul_antiS {s n : ℕ} (γ : Nat.Partition
   have hchar : ∀ x : Fin (n + 2) → ℂ,
       ∑ ν : Nat.Partition (s * (n + 1)), schurPoly (YoungDiagram.ofPartition ν) x *
         LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν y) =
-      c * LinearMap.trace ℂ (spechtSpace γ) (spechtAct γ u) * schurPoly (YoungDiagram.ofPartition γ) (xcomp x) := by
+      c * LinearMap.trace ℂ (spechtSpace γ) (spechtAct γ u) *
+        schurPoly (YoungDiagram.ofPartition γ) (xcomp x) := by
     intro x
     rw [← trace_diag_mul_tensorAction, hy]
     have e1 : tensorMat (fun _ : Fin (s * (n + 1)) => Matrix.diagonal x) *
@@ -3687,7 +3969,8 @@ private theorem trace_spechtAct_blkAlg_mul_antiS {s n : ℕ} (γ : Nat.Partition
         have h := congrArg Complex.im (hreal x)
         rw [Complex.im_sum] at h
         simp only [c, ← Complex.ofReal_natCast, ← Complex.ofReal_pow,
-          Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, mul_zero, zero_mul, add_zero, zero_add] at h
+          Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, mul_zero, zero_mul, add_zero,
+            zero_add] at h
         rw [← h]; exact Finset.sum_congr rfl fun β _ => mul_comm _ _) ν hνcol hνd
     exact Complex.ext hre him
   have h1 := hreal (fun _ => (1 : ℝ))
@@ -3695,7 +3978,8 @@ private theorem trace_spechtAct_blkAlg_mul_antiS {s n : ℕ} (γ : Nat.Partition
       ((schurPoly (YoungDiagram.ofPartition ν) (fun _ : Fin (n + 2) => (1 : ℝ)) : ℝ) : ℂ) = 0 := by
     intro ν hlt
     have htr0 := trace_diag_mul_tensorAction (d := n + 2) (fun _ => (1 : ℂ)) (centralIdempotent ν)
-    rw [tensorMat_diagonal_one, Matrix.one_mul, ← centralProj, centralProj_eq_zero_of_lt_colLen ν hlt,
+    rw [tensorMat_diagonal_one, Matrix.one_mul, ← centralProj,
+      centralProj_eq_zero_of_lt_colLen ν hlt,
       Matrix.trace_zero] at htr0
     simp_rw [trace_spechtAct_centralIdempotent] at htr0
     simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte] at htr0
@@ -3715,7 +3999,8 @@ private theorem trace_spechtAct_blkAlg_mul_antiS {s n : ℕ} (γ : Nat.Partition
       · rw [hzero_ne ν (not_lt.1 hlt) hνne, mul_zero]
     · simp
   rw [hsum_single] at h1
-  have hsμ_ne : ((schurPoly (YoungDiagram.ofPartition μ) (fun _ : Fin (n + 2) => (1 : ℝ)) : ℝ) : ℂ) ≠ 0 := by
+  have hsμ_ne : ((schurPoly (YoungDiagram.ofPartition μ) (fun _ : Fin (n +
+    2) => (1 : ℝ)) : ℝ) : ℂ) ≠ 0 := by
     intro h0
     have htr := trace_diag_mul_tensorAction (d := n + 2) (fun _ => (1 : ℂ)) (centralIdempotent μ)
     rw [tensorMat_diagonal_one, Matrix.one_mul, ← centralProj] at htr
@@ -3741,7 +4026,8 @@ private theorem trace_spechtAct_blkAlg_mul_antiS {s n : ℕ} (γ : Nat.Partition
       ext f g
       have h1' := (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ =>
         Finset.sum_nonneg fun _ _ => sq_nonneg _)).1 hre0 f (Finset.mem_univ f)
-      have h2' := (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => sq_nonneg _)).1 h1' g (Finset.mem_univ g)
+      have h2' := (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => sq_nonneg _)).1 h1' g
+        (Finset.mem_univ g)
       exact norm_eq_zero.1 (sq_eq_zero_iff.1 h2')
     have hfix : centralProj (d := n + 2) μ *ᵥ hwVec μ (n + 2) hμcol = hwVec μ (n + 2) hμcol := by
       have hcy : centralIdempotent μ * youngIdempotent μ = youngIdempotent μ := by
@@ -3750,7 +4036,8 @@ private theorem trace_spechtAct_blkAlg_mul_antiS {s n : ℕ} (γ : Nat.Partition
           simpa using this
         unfold youngIdempotent; rw [mul_smul_comm, h1']
       have hhw : hwVec μ (n + 2) hμcol =
-          tensorAction (d := n + 2) (youngIdempotent μ) *ᵥ Pi.single (hwFill μ (n + 2) hμcol) 1 := by
+          tensorAction (d := n + 2) (youngIdempotent μ) *ᵥ Pi.single (hwFill μ (n +
+            2) hμcol) 1 := by
         funext f; simp [hwVec, Matrix.mulVec, dotProduct, Pi.single_apply]
       rw [hhw, Matrix.mulVec_mulVec, centralProj, ← map_mul, hcy]
     rw [hcp0, Matrix.zero_mulVec] at hfix
@@ -3767,7 +4054,8 @@ private theorem trace_blockLeftAlg_mul_symIdemTail_of_central {a N : ℕ} (ha : 
       LinearMap.trace ℂ (spechtSpace μ) (spechtAct μ z) := by
   set zavg := (a.factorial : ℂ)⁻¹ • ∑ σ : Perm (Fin a),
     MonoidAlgebra.single σ (1 : ℂ) * z * MonoidAlgebra.single σ⁻¹ (1 : ℂ)
-  have htr_eq : LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν (blockLeftAlg ha z * symIdemTail ha)) =
+  have htr_eq : LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν (blockLeftAlg ha z *
+    symIdemTail ha)) =
       LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν (blockLeftAlg ha zavg * symIdemTail ha)) := by
     simp only [zavg, map_smul, map_sum, map_mul, blockLeftAlg_single, smul_mul_assoc,
       Finset.sum_mul, spechtAct_smul, spechtAct_sum, map_smul, map_sum]
@@ -3784,7 +4072,8 @@ private theorem trace_blockLeftAlg_mul_symIdemTail_of_central {a N : ℕ} (ha : 
             MonoidAlgebra.single (blockPerm ha σ⁻¹ 1) 1 * symIdemTail ha =
           MonoidAlgebra.single (blockPerm ha σ 1) (1 : ℂ) * (blockLeftAlg ha z * symIdemTail ha) *
             MonoidAlgebra.single (blockPerm ha σ⁻¹ 1) 1 := by
-        rw [mul_assoc (MonoidAlgebra.single (blockPerm ha σ 1) 1 * blockLeftAlg ha z), hcomm, ← mul_assoc,
+        rw [mul_assoc (MonoidAlgebra.single (blockPerm ha σ 1) 1 * blockLeftAlg ha z), hcomm,
+          ← mul_assoc,
           mul_assoc (MonoidAlgebra.single (blockPerm ha σ 1) 1)]
       rw [h1, spechtAct_mul, spechtAct_mul, LinearMap.trace_comp_comm', ← LinearMap.comp_assoc,
         ← spechtAct_mul, MonoidAlgebra.single_mul_single, mul_one, blockPerm_mul, inv_mul_cancel,
@@ -3792,7 +4081,8 @@ private theorem trace_blockLeftAlg_mul_symIdemTail_of_central {a N : ℕ} (ha : 
         spechtAct_one, LinearMap.id_comp]
     simp_rw [hterm]
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul,
-      smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero a)), one_mul]
+      smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero a)),
+        one_mul]
   have hzavg : zavg = (LinearMap.trace ℂ (spechtSpace μ) (spechtAct μ z) / spechtChar μ 1) •
       centralIdempotent μ := by
     have hhor' : IsHorizStripOver (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition μ) :=
@@ -3802,7 +4092,8 @@ private theorem trace_blockLeftAlg_mul_symIdemTail_of_central {a N : ℕ} (ha : 
       have huniv : (Finset.univ : Finset (Perm (Fin (a - a)))) = {1} := by
         ext τ; simp only [Finset.mem_univ, Finset.mem_singleton, true_iff]
         ext i; exact absurd i.2 (by omega)
-      have hf0 : ((a - a).factorial : ℂ) = 1 := by rw [Nat.sub_self, Nat.factorial_zero, Nat.cast_one]
+      have hf0 : ((a - a).factorial : ℂ) = 1 := by rw [Nat.sub_self, Nat.factorial_zero,
+        Nat.cast_one]
       rw [huniv, Finset.sum_singleton, hf0, inv_one, one_smul, blockPerm_one]; rfl
     have hbp_id : ∀ τ : Perm (Fin a), blockPerm (le_rfl : a ≤ a) τ 1 = τ := fun τ => by
       ext i
@@ -3861,8 +4152,427 @@ private theorem trace_blockLeftAlg_mul_symIdemTail_of_central {a N : ℕ} (ha : 
     div_mul_cancel₀ _ (spechtChar_one_ne_zero' μ)]
 
 /-- Per-sector multiplicity-one diagonalization for `dual_multiplicity_one_diag`:
-for each `ν ⊢ s(n+1) + (n+2)`, `tensorAction (Pγ * centralIdempotent ν) * Q * tensorAction (Pγ * centralIdempotent ν)`
+for each `ν ⊢ s(n+1) + (n+2)`, `tensorAction (Pγ * centralIdempotent ν) * Q * tensorAction (Pγ
+* centralIdempotent ν)`
 is a scalar multiple of `tensorAction (Pγ * centralIdempotent ν)`. -/
+private theorem dual_anti_mul {n s : ℕ} (μc : Nat.Partition (s * (n + 1)))
+    (x y : MonoidAlgebra ℂ (Perm (Fin s))) :
+    let c : ℂ := ((n + 1).factorial : ℂ) ^ s
+    let antiX := centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) x * antiS (s := s) (n := n)))
+    let antiY := centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) y * antiS (s := s) (n := n)))
+    let antiXY := centralIdempotent μc *
+      (c⁻¹ • (blkAlg (n := n) (x * y) * antiS (s := s) (n := n)))
+    antiX * antiY = antiXY := by
+  intro c antiX antiY antiXY
+  have hc_ne : c ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
+  simp only [antiX, antiY, antiXY, mul_smul_comm, smul_mul_assoc, smul_smul]
+  calc (c⁻¹ * c⁻¹) • (centralIdempotent μc * (blkAlg (n := n) x * antiS (s := s) (n := n)) *
+          (centralIdempotent μc * (blkAlg (n := n) y * antiS (s := s) (n := n))))
+      = (c⁻¹ * c⁻¹) • ((centralIdempotent μc * centralIdempotent μc) *
+          ((blkAlg (n := n) x * blkAlg (n := n) y) *
+            (antiS (s := s) (n := n) * antiS (s := s) (n := n)))) := by
+        congr 1
+        calc centralIdempotent μc * (blkAlg x * antiS) *
+                (centralIdempotent μc * (blkAlg y * antiS))
+            = centralIdempotent μc * ((blkAlg x * antiS) * centralIdempotent μc) *
+                (blkAlg y * antiS) := by simp only [mul_assoc]
+          _ = (centralIdempotent μc * centralIdempotent μc) *
+                ((blkAlg x * antiS) * (blkAlg y * antiS)) := by
+              rw [centralIdempotent_mul_comm μc]; simp only [mul_assoc]
+          _ = (centralIdempotent μc * centralIdempotent μc) *
+                ((blkAlg x * blkAlg y) * (antiS * antiS)) := by
+              congr 1
+              calc blkAlg x * antiS * (blkAlg y * antiS)
+                  = blkAlg x * (antiS * blkAlg y) * antiS := by
+                    simp only [mul_assoc]
+                _ = blkAlg x * blkAlg y * (antiS * antiS) := by
+                    rw [← blkAlg_mul_antiS_comm]; simp only [mul_assoc]
+    _ = c⁻¹ • (centralIdempotent μc * (blkAlg (n := n) (x * y) * antiS (s := s) (n := n))) := by
+        rw [centralIdempotent_mul_self, ← map_mul, antiS_mul_antiS,
+          mul_smul_comm, mul_smul_comm, smul_smul, show c⁻¹ * c⁻¹ * c = c⁻¹ by field_simp [hc_ne]]
+
+private theorem dual_anti_commutes_with_blocks {n s : ℕ} (γ : Nat.Partition s)
+    (μc : Nat.Partition (s * (n + 1))) :
+    let ha := Nat.le_add_right (s * (n + 1)) (n + 2)
+    let c : ℂ := ((n + 1).factorial : ℂ) ^ s
+    let e_anti := centralIdempotent μc *
+      (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) * antiS (s := s) (n := n)))
+    let Pγ := blockLeftAlg ha e_anti * symIdemTail ha
+    (∀ σ : Perm (Fin s),
+      MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) =
+        blockLeftAlg ha (blkAlg (n := n) (MonoidAlgebra.single σ (1 : ℂ)))) →
+    ∀ σ : Perm (Fin s),
+      MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * Pγ =
+        Pγ * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) := by
+  intro ha c e_anti Pγ hblk_single σ
+  rw [hblk_single]
+  have he_comm : blkAlg (n := n) (MonoidAlgebra.single σ (1 : ℂ)) * e_anti =
+      e_anti * blkAlg (n := n) (MonoidAlgebra.single σ (1 : ℂ)) := by
+    simp only [e_anti, mul_smul_comm, smul_mul_assoc]
+    congr 1
+    calc blkAlg (MonoidAlgebra.single σ 1) * (centralIdempotent μc *
+      (blkAlg (centralIdempotent γ) * antiS))
+        = (blkAlg (MonoidAlgebra.single σ 1) * centralIdempotent μc) *
+          (blkAlg (centralIdempotent γ) * antiS) := by
+          simp only [mul_assoc]
+      _ = centralIdempotent μc * ((blkAlg (MonoidAlgebra.single σ 1) *
+        blkAlg (centralIdempotent γ)) * antiS) := by
+          rw [centralIdempotent_mul_comm μc]; simp only [mul_assoc]
+      _ = centralIdempotent μc * (blkAlg (centralIdempotent γ) *
+        (blkAlg (MonoidAlgebra.single σ 1) * antiS)) := by
+          rw [← map_mul, centralIdempotent_mul_comm γ, map_mul]; simp only [mul_assoc]
+      _ = centralIdempotent μc * (blkAlg (centralIdempotent γ) * antiS) *
+        blkAlg (MonoidAlgebra.single σ 1) := by
+          rw [blkAlg_mul_antiS_comm]; simp only [mul_assoc]
+  simp only [Pγ]
+  rw [← mul_assoc, ← map_mul, he_comm, map_mul, mul_assoc (blockLeftAlg ha e_anti),
+    ← symIdemTail_mul_comm_blockLeftAlg, ← mul_assoc]
+
+private theorem trace_dual_young_block {n s : ℕ} (γ : Nat.Partition s)
+    (hγcol : (YoungDiagram.ofPartition γ).colLen 0 ≤ n + 2)
+    (μc : Nat.Partition (s * (n + 1)))
+    (hμc_eq : YoungDiagram.ofPartition μc = compDiag (YoungDiagram.ofPartition γ) s (n + 2))
+    (ν : Nat.Partition (s * (n + 1) + (n + 2)))
+    (hhor : IsHorizStripOver (YoungDiagram.ofPartition μc) (YoungDiagram.ofPartition ν))
+    (hcy_mul : centralIdempotent γ * youngIdempotent γ = youngIdempotent γ) :
+    let ha := Nat.le_add_right (s * (n + 1)) (n + 2)
+    let c : ℂ := ((n + 1).factorial : ℂ) ^ s
+    let y_anti := centralIdempotent μc *
+      (c⁻¹ • (blkAlg (n := n) (youngIdempotent γ) * antiS (s := s) (n := n)))
+    let Yν := blockLeftAlg ha y_anti * symIdemTail ha * centralIdempotent ν
+    LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν Yν) = 1 := by
+  intro ha c y_anti Yν
+  have hc_ne : c ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
+  have hY_re : spechtAct ν Yν = spechtAct ν (blockLeftAlg ha y_anti * symIdemTail ha) := by
+    simp only [Yν, spechtAct_mul, spechtAct_centralIdempotent, ↓reduceIte, one_smul,
+      LinearMap.comp_id]
+  rw [hY_re, trace_blockLeftAlg_mul_symIdemTail_of_central ha μc ν hhor y_anti (by
+    simp only [y_anti, ← mul_assoc, centralIdempotent_mul_self])]
+  have hcy_tr : LinearMap.trace ℂ (spechtSpace μc) (spechtAct μc y_anti) =
+      c⁻¹ * LinearMap.trace ℂ (spechtSpace μc)
+        (spechtAct μc (blkAlg (n := n) (youngIdempotent γ) * antiS (s := s) (n := n))) := by
+    simp only [y_anti, spechtAct_mul, spechtAct_centralIdempotent, ↓reduceIte, one_smul,
+      LinearMap.id_comp, spechtAct_smul, map_smul, smul_eq_mul]
+  rw [hcy_tr, trace_spechtAct_blkAlg_mul_antiS γ hγcol (youngIdempotent γ) hcy_mul μc hμc_eq]
+  have htr_yg : LinearMap.trace ℂ (spechtSpace γ) (spechtAct γ (youngIdempotent γ)) = 1 := by
+    have hch := congrArg (fun x => LinearMap.trace ℂ (spechtSpace γ) (spechtAct γ x))
+      (avg_conj_youngIdempotent γ)
+    simp only [spechtAct_smul, spechtAct_sum, map_smul, map_sum,
+      trace_spechtAct_centralIdempotent, ↓reduceIte, smul_eq_mul] at hch
+    have hinv : ∀ σ : Perm (Fin s),
+        LinearMap.trace ℂ (spechtSpace γ) (spechtAct γ
+          (MonoidAlgebra.single σ 1 * youngIdempotent γ * MonoidAlgebra.single σ⁻¹ 1)) =
+        LinearMap.trace ℂ (spechtSpace γ) (spechtAct γ (youngIdempotent γ)) := fun σ => by
+      rw [spechtAct_mul, spechtAct_mul, LinearMap.trace_comp_comm', ← LinearMap.comp_assoc,
+        ← spechtAct_mul, MonoidAlgebra.single_mul_single, mul_one, inv_mul_cancel,
+        show MonoidAlgebra.single (1 : Perm (Fin s)) (1 : ℂ) = 1 from rfl, spechtAct_one,
+        LinearMap.id_comp]
+    simp_rw [hinv] at hch
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
+      nsmul_eq_mul, ← mul_assoc,
+      inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero s)), one_mul,
+      inv_mul_cancel₀ (spechtChar_one_ne_zero' γ)] at hch
+    exact hch
+  rw [htr_yg, mul_one, inv_mul_cancel₀ hc_ne]
+
+private theorem symmetrized_block_mul {a b : ℕ} (ν : Nat.Partition (a + b))
+    (x y : MonoidAlgebra ℂ (Perm (Fin a))) (hxy : x * y = y) :
+    let ha := Nat.le_add_right a b
+    (blockLeftAlg ha x * symIdemTail ha * centralIdempotent ν) *
+      (blockLeftAlg ha y * symIdemTail ha * centralIdempotent ν) =
+      blockLeftAlg ha y * symIdemTail ha * centralIdempotent ν := by
+  intro ha
+  rw [mul_three_mul_three (blockLeftAlg ha x) (blockLeftAlg ha y)
+    (symIdemTail ha) (symIdemTail ha) (centralIdempotent ν) (centralIdempotent ν)
+    (symIdemTail_mul_comm_blockLeftAlg ha y) (centralIdempotent_mul_comm ν _).symm
+    (centralIdempotent_mul_comm ν _).symm,
+    ← map_mul, hxy, centralIdempotent_mul_self, symIdemTail_mul_self]
+
+private theorem tensor_action_block_average {n s : ℕ}
+    (ν : Nat.Partition (s * (n + 1) + (n + 2)))
+    (Fν z : MonoidAlgebra ℂ (Perm (Fin (s * (n + 1) + (n + 2)))))
+    (Q : Matrix (Fin (s * (n + 1) + (n + 2)) → Fin (n + 2))
+      (Fin (s * (n + 1) + (n + 2)) → Fin (n + 2)) ℂ)
+    (hFν_c : Fν * centralIdempotent ν = Fν)
+    (hz : centralProj (d := n + 2) ν * Q * centralProj ν = tensorAction z) :
+    let ha := Nat.le_add_right (s * (n + 1)) (n + 2)
+    (∀ σ : Perm (Fin s),
+      permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ) 1) * Q =
+        Q * permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ) 1)) →
+    (∀ σ : Perm (Fin s), MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * Fν =
+      Fν * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ)) →
+    let avgS : MonoidAlgebra ℂ (Perm (Fin (s * (n + 1) + (n + 2)))) →
+        MonoidAlgebra ℂ (Perm (Fin (s * (n + 1) + (n + 2)))) :=
+      fun X => (s.factorial : ℂ)⁻¹ • ∑ σ : Perm (Fin s),
+        MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * X *
+          MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) (1 : ℂ)
+    let X := avgS (Fν * z * Fν)
+    tensorAction (d := n + 2) X = tensorAction (d := n + 2) Fν * Q * tensorAction Fν := by
+  intro ha hQblk hFν_comm avgS X
+  have hFzF : tensorAction (d := n + 2) (Fν * z * Fν) =
+      tensorAction (d := n + 2) Fν * Q * tensorAction (d := n + 2) Fν := by
+    have hc_Fν : centralIdempotent ν * Fν = Fν := by
+      rw [← centralIdempotent_mul_comm, hFν_c]
+    calc tensorAction (d := n + 2) (Fν * z * Fν)
+        = tensorAction Fν * (tensorAction z * tensorAction Fν) := by
+          simp only [map_mul, Matrix.mul_assoc]
+      _ = tensorAction Fν * (centralProj ν * Q * centralProj ν * tensorAction Fν) := by
+          rw [← hz]
+      _ = (tensorAction Fν * centralProj ν) * Q * (centralProj ν * tensorAction Fν) := by
+          simp only [Matrix.mul_assoc]
+      _ = tensorAction Fν * Q * tensorAction Fν := by
+          rw [centralProj, ← map_mul, ← map_mul, hFν_c, hc_Fν]
+  simp only [X, avgS, map_smul, map_sum, map_mul, tensorAction_single, one_smul, hFzF]
+  have hinv : ∀ σ : Perm (Fin s),
+      permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ) 1) *
+        (tensorAction (d := n + 2) Fν * Q * tensorAction (d := n + 2) Fν) *
+        permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) =
+      tensorAction (d := n + 2) Fν * Q * tensorAction (d := n + 2) Fν := by
+    intro σ
+    have hFc : permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ) 1) *
+        tensorAction (d := n + 2) Fν =
+        tensorAction (d := n + 2) Fν *
+          permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ) 1) := by
+      have := congrArg (tensorAction (d := n + 2)) (hFν_comm σ)
+      simpa only [map_mul, tensorAction_single, one_smul] using this
+    have hmul1 : permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ) 1) *
+        permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) = 1 := by
+      rw [← permTensorMat_mul, blockPerm_mul, mul_one,
+        show blkPerm (n := n) σ * blkPerm (n := n) σ⁻¹ = 1 from by
+          change blkHom σ * blkHom σ⁻¹ = 1; rw [← map_mul, mul_inv_cancel, map_one],
+        blockPerm_one, permTensorMat_one]
+    calc permTensorMat (blockPerm ha (blkPerm σ) 1) * (tensorAction Fν * Q *
+      tensorAction Fν) *
+          permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1)
+        = (permTensorMat (blockPerm ha (blkPerm σ) 1) * tensorAction Fν) * Q *
+          tensorAction Fν *
+          permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) := by simp only [Matrix.mul_assoc]
+      _ = tensorAction Fν * (permTensorMat (blockPerm ha (blkPerm σ) 1) * Q) *
+        tensorAction Fν *
+          permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) :=
+            by rw [hFc]; simp only [Matrix.mul_assoc]
+      _ = tensorAction Fν * Q * (permTensorMat (blockPerm ha (blkPerm σ) 1) *
+        tensorAction Fν) *
+          permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) :=
+            by rw [hQblk σ]; simp only [Matrix.mul_assoc]
+      _ = (tensorAction Fν * Q * tensorAction Fν) *
+          (permTensorMat (blockPerm ha (blkPerm σ) 1) *
+            permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1)) := by
+          rw [hFc]; simp only [Matrix.mul_assoc]
+      _ = tensorAction Fν * Q * tensorAction Fν := by rw [hmul1, Matrix.mul_one]
+  simp_rw [hinv]
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
+    ← Nat.cast_smul_eq_nsmul ℂ, smul_smul,
+    inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero s)), one_smul]
+
+private theorem scalar_eq_from_specht_block {N : ℕ} (ν : Nat.Partition N)
+    (X Fν : MonoidAlgebra ℂ (Perm (Fin N))) (cν : ℂ)
+    (hFX : Fν * X = X) (hFν_c : Fν * centralIdempotent ν = Fν)
+    (hXcF_ν : spechtAct ν (X - cν • Fν) = 0) : X - cν • Fν = 0 := by
+  classical
+  refine eq_zero_of_spechtAct_eq_zero (X - cν • Fν) fun β => ?_
+  by_cases hβ : β = ν
+  · subst hβ; exact hXcF_ν
+  · have hFβ : spechtAct β Fν = 0 := by
+      rw [← hFν_c, spechtAct_mul, spechtAct_centralIdempotent, ite_eq_right (Ne.symm hβ),
+        zero_smul, LinearMap.comp_zero]
+    have hXβ : spechtAct β X = 0 := by rw [← hFX, spechtAct_mul, hFβ, LinearMap.zero_comp]
+    rw [spechtAct_sub, spechtAct_smul β cν Fν, hXβ, hFβ, smul_zero]
+    exact LinearMap.ext fun _ => by simp
+
+private theorem scalar_on_young_block {N : ℕ} (ν : Nat.Partition N)
+    (X Yν Fν : MonoidAlgebra ℂ (Perm (Fin N))) (hY_idem : Yν * Yν = Yν)
+    (htrY : LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν Yν) = 1)
+    (hXY_comm : Yν * X = X * Yν) (hFY_eq : Fν * Yν = Yν) :
+    ∃ cν : ℂ, spechtAct ν ((X - cν • Fν) * Yν) = 0 := by
+  classical
+  have hP_idem : spechtAct ν Yν ∘ₗ spechtAct ν Yν = spechtAct ν Yν := by
+    rw [← spechtAct_mul, hY_idem]
+  have hdim1 : Module.finrank ℂ (LinearMap.range (spechtAct ν Yν)) = 1 := by
+    have h := finrank_range_eq_trace_of_idempotent (spechtAct ν Yν) hP_idem
+    rw [htrY] at h; exact Nat.cast_injective (R := ℂ) (by simpa using h)
+  have hY_ne : spechtAct ν Yν ≠ 0 := by
+    intro h0; rw [h0, map_zero] at htrY; exact zero_ne_one htrY
+  obtain ⟨w0, hw0⟩ : ∃ w0 : spechtSpace ν, spechtAct ν Yν w0 ≠ 0 := by
+    by_contra hall; push Not at hall; exact hY_ne (LinearMap.ext hall)
+  let v0 : LinearMap.range (spechtAct ν Yν) := ⟨spechtAct ν Yν w0, ⟨w0, rfl⟩⟩
+  have hv0 : v0 ≠ 0 := fun h => hw0 (congrArg Subtype.val h)
+  have hv0_span : ∀ w : LinearMap.range (spechtAct ν Yν), ∃ c : ℂ, c • v0 = w :=
+    (finrank_eq_one_iff_of_ne_zero' v0 hv0).1 hdim1
+  have hXv0_mem : spechtAct ν X v0.1 ∈ LinearMap.range (spechtAct ν Yν) := by
+    obtain ⟨w, hw⟩ := v0.2
+    refine ⟨spechtAct ν X w, ?_⟩
+    rw [← hw, ← LinearMap.comp_apply, ← LinearMap.comp_apply, ← spechtAct_mul,
+      ← spechtAct_mul, hXY_comm]
+  obtain ⟨cν, hcν⟩ := hv0_span ⟨spechtAct ν X v0.1, hXv0_mem⟩
+  refine ⟨cν, ?_⟩
+  apply LinearMap.ext; intro w
+  simp only [LinearMap.zero_apply, spechtAct_mul, LinearMap.comp_apply]
+  obtain ⟨a0, ha0⟩ := hv0_span ⟨spechtAct ν Yν w, ⟨w, rfl⟩⟩
+  have hYw : spechtAct ν Yν w = a0 • v0.1 := (congrArg Subtype.val ha0).symm
+  have hF_v0 : spechtAct ν Fν v0.1 = v0.1 := by
+    obtain ⟨w1, hw1⟩ := v0.2
+    rw [← hw1, ← LinearMap.comp_apply, ← spechtAct_mul, hFY_eq]
+  have hXv0 : spechtAct ν X v0.1 = cν • v0.1 := congrArg Subtype.val hcν.symm
+  rw [hYw, spechtAct_sub, spechtAct_smul ν cν Fν, LinearMap.sub_apply, LinearMap.smul_apply,
+    map_smul, map_smul, hXv0, hF_v0, smul_comm, sub_self]
+
+private theorem nonhorizontal_block_vanishes {a b : ℕ}
+    (μc : Nat.Partition a) (ν : Nat.Partition (a + b))
+    (hhor : ¬ IsHorizStripOver (YoungDiagram.ofPartition μc) (YoungDiagram.ofPartition ν)) :
+    let ha := Nat.le_add_right a b
+    blockLeftAlg ha (centralIdempotent μc) * centralIdempotent ν * symIdemTail ha = 0 := by
+  intro ha
+  classical
+  set E := blockLeftAlg ha (centralIdempotent μc) * centralIdempotent ν * symIdemTail ha
+  have hE_idem : E * E = E := by
+    simp only [E]
+    rw [mul_three_mul_three _ _ _ _ _ _ (centralIdempotent_mul_comm ν _).symm
+      (symIdemTail_mul_comm_blockLeftAlg ha _) (centralIdempotent_mul_comm ν _),
+      ← map_mul, centralIdempotent_mul_self, centralIdempotent_mul_self, symIdemTail_mul_self]
+  have hE_star : starAlg E = E := by
+    have hEe : E = (blockLeftAlg ha (centralIdempotent μc) * symIdemTail ha) *
+      centralIdempotent ν := by
+      simp only [E, mul_assoc, ← centralIdempotent_mul_comm]
+    rw [hEe, starAlg_mul, starAlg_mul, starAlg_centralIdempotent, starAlg_symIdemTail,
+      starAlg_blockLeftAlg, starAlg_centralIdempotent, symIdemTail_mul_comm_blockLeftAlg,
+      ← centralIdempotent_mul_comm]
+  refine eq_zero_of_herm_idem_of_trace_zero E hE_idem hE_star fun β => ?_
+  have hEe : E = (blockLeftAlg ha (centralIdempotent μc) * symIdemTail ha) *
+    centralIdempotent ν := by
+    simp only [E, mul_assoc, ← centralIdempotent_mul_comm]
+  rw [hEe, spechtAct_mul, spechtAct_centralIdempotent]
+  by_cases hβ : ν = β
+  · subst hβ; rw [ite_eq_left rfl, one_smul, LinearMap.comp_id,
+      trace_blockLeftAlg_centralIdempotent_mul_symIdemTail, ite_eq_right hhor]
+  · rw [ite_eq_right hβ, zero_smul, LinearMap.comp_zero, map_zero]
+
+private noncomputable def dualBlockAverage {n s : ℕ}
+    (X : MonoidAlgebra ℂ (Perm (Fin (s * (n + 1) + (n + 2))))) :
+    MonoidAlgebra ℂ (Perm (Fin (s * (n + 1) + (n + 2)))) :=
+  let ha := Nat.le_add_right (s * (n + 1)) (n + 2)
+  (s.factorial : ℂ)⁻¹ • ∑ σ : Perm (Fin s),
+    MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * X *
+      MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) (1 : ℂ)
+
+private theorem average_dual_young_block {n s : ℕ} (γ : Nat.Partition s)
+    (Fν Yν : MonoidAlgebra ℂ (Perm (Fin (s * (n + 1) + (n + 2))))) :
+    let ha := Nat.le_add_right (s * (n + 1)) (n + 2)
+    (∀ σ : Perm (Fin s), MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) =
+      blockLeftAlg ha (blkAlg (n := n) (MonoidAlgebra.single σ (1 : ℂ)))) →
+    (∀ σ : Perm (Fin s), MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * Fν =
+      Fν * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ)) →
+    Yν = blockLeftAlg ha (blkAlg (n := n) (youngIdempotent γ)) * Fν →
+    blockLeftAlg ha (blkAlg (n := n) (centralIdempotent γ)) * Fν = Fν →
+    dualBlockAverage (n := n) (s := s) Yν = (spechtChar γ 1)⁻¹ • Fν := by
+  intro ha hblk_single hFν_comm hY_fac hF_fac
+  classical
+  have havg_y : (s.factorial : ℂ)⁻¹ • ∑ σ : Perm (Fin s),
+        MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) *
+          blockLeftAlg ha (blkAlg (n := n) (youngIdempotent γ)) *
+          MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) (1 : ℂ) =
+      (spechtChar γ 1)⁻¹ • blockLeftAlg ha (blkAlg (n := n) (centralIdempotent γ)) := by
+    have h1 := congrArg (fun u => blockLeftAlg ha (blkAlg (n :=
+      n) u)) (avg_conj_youngIdempotent γ)
+    simp only [map_smul, map_sum, map_mul, ← hblk_single] at h1
+    exact h1
+  simp only [dualBlockAverage, hY_fac]
+  have hpull : ∑ σ : Perm (Fin s),
+        MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) *
+          (blockLeftAlg ha (blkAlg (n := n) (youngIdempotent γ)) * Fν) *
+          MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) (1 : ℂ) =
+      (∑ σ : Perm (Fin s),
+        MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) *
+          blockLeftAlg ha (blkAlg (n := n) (youngIdempotent γ)) *
+          MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) (1 : ℂ)) * Fν := by
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    calc MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 *
+            (blockLeftAlg ha (blkAlg (youngIdempotent γ)) * Fν) *
+            MonoidAlgebra.single (blockPerm ha (blkPerm σ⁻¹) 1) 1
+        = MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 *
+            blockLeftAlg ha (blkAlg (youngIdempotent γ)) *
+            (Fν * MonoidAlgebra.single (blockPerm ha (blkPerm σ⁻¹) 1) 1) := by
+          simp only [mul_assoc]
+      _ = MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 *
+            blockLeftAlg ha (blkAlg (youngIdempotent γ)) *
+            MonoidAlgebra.single (blockPerm ha (blkPerm σ⁻¹) 1) 1 * Fν := by
+          rw [← hFν_comm σ⁻¹]; simp only [mul_assoc]
+  rw [hpull, ← smul_mul_assoc, havg_y, smul_mul_assoc, hF_fac]
+
+private theorem dual_average_eq_on_specht_space {n s : ℕ} (γ : Nat.Partition s)
+    (ν : Nat.Partition (s * (n + 1) + (n + 2)))
+    (Fν Yν X : MonoidAlgebra ℂ (Perm (Fin (s * (n + 1) + (n + 2))))) (cν : ℂ)
+    (hFν_idem : Fν * Fν = Fν) (hXF : X * Fν = X)
+    (hXY_eq : spechtAct ν ((X - cν • Fν) * Yν) = 0)
+    (havgY : dualBlockAverage (n := n) (s := s) Yν = (spechtChar γ 1)⁻¹ • Fν) :
+    let ha := Nat.le_add_right (s * (n + 1)) (n + 2)
+    (∀ σ : Perm (Fin s), MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * Fν =
+      Fν * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ)) →
+    (∀ σ : Perm (Fin s), MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * X =
+      X * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ)) →
+    spechtAct ν (X - cν • Fν) = 0 := by
+  intro ha hFν_comm hX_comm
+  classical
+  let avgS := dualBlockAverage (n := n) (s := s)
+  change avgS Yν = _ at havgY
+  have havg0 : spechtAct ν (avgS ((X - cν • Fν) * Yν)) = 0 := by
+    simp only [avgS, dualBlockAverage, spechtAct_smul, spechtAct_sum]
+    have ht : ∀ σ : Perm (Fin s),
+        spechtAct ν (MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) 1 *
+          ((X - cν • Fν) * Yν) *
+          MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) 1) = 0 := fun σ => by
+      rw [spechtAct_mul, spechtAct_mul, hXY_eq, LinearMap.comp_zero, LinearMap.zero_comp]
+    simp [ht]
+  have hcomm_sub : ∀ σ : Perm (Fin s),
+      MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * (X - cν • Fν) =
+        (X - cν • Fν) * MonoidAlgebra.single (blockPerm ha (blkPerm (n :=
+          n) σ) 1) (1 : ℂ) := fun σ => by
+    rw [mul_sub, sub_mul, hX_comm σ, mul_smul_comm, hFν_comm σ, ← smul_mul_assoc]
+  have hpull : avgS ((X - cν • Fν) * Yν) = (X - cν • Fν) * avgS Yν := by
+    simp only [avgS, dualBlockAverage, mul_smul_comm, Finset.mul_sum]
+    congr 1; refine Finset.sum_congr rfl fun σ _ => ?_
+    calc MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 * ((X - cν • Fν) * Yν) *
+            MonoidAlgebra.single (blockPerm ha (blkPerm σ⁻¹) 1) 1
+        = (MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 * (X - cν • Fν)) * Yν *
+            MonoidAlgebra.single (blockPerm ha (blkPerm σ⁻¹) 1) 1 := by simp only [mul_assoc]
+      _ = (X - cν • Fν) * (MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 * Yν *
+            MonoidAlgebra.single (blockPerm ha (blkPerm σ⁻¹) 1) 1) := by
+          rw [hcomm_sub σ]; simp only [mul_assoc]
+  rw [hpull, havgY, mul_smul_comm, sub_mul, hXF, smul_mul_assoc, hFν_idem,
+    spechtAct_smul] at havg0
+  exact (smul_eq_zero.1 havg0).resolve_left (inv_ne_zero (spechtChar_one_ne_zero' γ))
+
+private theorem dualBlockAverage_commutes {n s : ℕ}
+    (z : MonoidAlgebra ℂ (Perm (Fin (s * (n + 1) + (n + 2))))) :
+    let ha := Nat.le_add_right (s * (n + 1)) (n + 2)
+    ∀ σ : Perm (Fin s),
+      MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) *
+        dualBlockAverage (n := n) (s := s) z =
+      dualBlockAverage (n := n) (s := s) z *
+        MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) := by
+  intro ha σ
+  classical
+  simp only [dualBlockAverage, mul_smul_comm, smul_mul_assoc, Finset.mul_sum, Finset.sum_mul]
+  congr 1
+  refine Fintype.sum_equiv (Equiv.mulLeft σ) _ _ fun τ => ?_
+  have h1 : blkPerm (n := n) σ * blkPerm (n := n) τ = blkPerm (n := n) (σ * τ) := by
+    change blkHom σ * blkHom τ = blkHom (σ * τ); exact (map_mul blkHom σ τ).symm
+  have h2 : blkPerm (n := n) (σ * τ)⁻¹ * blkPerm (n := n) σ = blkPerm (n := n) τ⁻¹ := by
+    change blkHom (σ * τ)⁻¹ * blkHom σ = blkHom τ⁻¹
+    rw [← map_mul, _root_.mul_inv_rev, inv_mul_cancel_right]
+  change MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 *
+      (MonoidAlgebra.single (blockPerm ha (blkPerm τ) 1) 1 * z *
+        MonoidAlgebra.single (blockPerm ha (blkPerm τ⁻¹) 1) 1) =
+    MonoidAlgebra.single (blockPerm ha (blkPerm (σ * τ)) 1) 1 * z *
+      MonoidAlgebra.single (blockPerm ha (blkPerm (σ * τ)⁻¹) 1) 1 *
+      MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1
+  rw [← mul_assoc (MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1),
+    ← mul_assoc (MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1),
+    MonoidAlgebra.single_mul_single, mul_one, blockPerm_mul, mul_one, h1,
+    mul_assoc (MonoidAlgebra.single (blockPerm ha (blkPerm (σ * τ)) 1) 1 * z),
+    MonoidAlgebra.single_mul_single, mul_one, blockPerm_mul, mul_one, h2]
+
 private theorem dual_multiplicity_one_block {n s : ℕ} (γ : Nat.Partition s)
     (hγcol : (YoungDiagram.ofPartition γ).colLen 0 ≤ n + 2)
     (μc : Nat.Partition (s * (n + 1)))
@@ -3870,15 +4580,20 @@ private theorem dual_multiplicity_one_block {n s : ℕ} (γ : Nat.Partition s)
     (Q : Matrix (Fin (s * (n + 1) + (n + 2)) → Fin (n + 2))
                 (Fin (s * (n + 1) + (n + 2)) → Fin (n + 2)) ℂ)
     (hQU : ∀ U : Matrix.unitaryGroup (Fin (n + 2)) ℂ,
-      tensorMat (fun _ : Fin (s * (n + 1) + (n + 2)) => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) * Q =
-        Q * tensorMat (fun _ : Fin (s * (n + 1) + (n + 2)) => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)))
+      tensorMat (fun _ : Fin (s * (n + 1) + (n + 2)) => (U : Matrix (Fin (n + 2)) (Fin (n +
+        2)) ℂ)) * Q =
+        Q * tensorMat (fun _ : Fin (s * (n + 1) + (n + 2)) => (U : Matrix (Fin (n + 2)) (Fin (n +
+          2)) ℂ)))
     (hQblk : ∀ σ : Perm (Fin s),
-      permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n + 2)) (blkPerm (n := n) σ) 1) * Q =
-        Q * permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n + 2)) (blkPerm (n := n) σ) 1))
+      permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n +
+        2)) (blkPerm (n := n) σ) 1) * Q =
+        Q * permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n +
+          2)) (blkPerm (n := n) σ) 1))
     (ν : Nat.Partition (s * (n + 1) + (n + 2))) :
     let ha := Nat.le_add_right (s * (n + 1)) (n + 2)
     let c : ℂ := ((n + 1).factorial : ℂ) ^ s
-    let e_anti := centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) * antiS (s := s) (n := n)))
+    let e_anti := centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) *
+      antiS (s := s) (n := n)))
     let Pγ := blockLeftAlg ha e_anti * symIdemTail ha
     ∃ cν : ℂ,
       tensorAction (d := n + 2) (Pγ * centralIdempotent ν) * Q *
@@ -3886,7 +4601,6 @@ private theorem dual_multiplicity_one_block {n s : ℕ} (γ : Nat.Partition s)
       cν • tensorAction (d := n + 2) (Pγ * centralIdempotent ν) := by
   classical
   intro ha c e_anti Pγ
-  have hc_ne : c ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
   set y_anti : MonoidAlgebra ℂ (Perm (Fin (s * (n + 1)))) :=
     centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) (youngIdempotent γ) * antiS (s := s) (n := n)))
   have hcy_mul : centralIdempotent γ * youngIdempotent γ = youngIdempotent γ := by
@@ -3895,281 +4609,55 @@ private theorem dual_multiplicity_one_block {n s : ℕ} (γ : Nat.Partition s)
       simpa using this
     unfold youngIdempotent; rw [mul_smul_comm, h1]
   have he_idem : e_anti * e_anti = e_anti := by
-    simp only [e_anti, mul_smul_comm, smul_mul_assoc, smul_smul]
-    calc (c⁻¹ * c⁻¹) • (centralIdempotent μc * (blkAlg (n := n) (centralIdempotent γ) * antiS (s := s) (n := n)) *
-            (centralIdempotent μc * (blkAlg (n := n) (centralIdempotent γ) * antiS (s := s) (n := n))))
-        = (c⁻¹ * c⁻¹) • ((centralIdempotent μc * centralIdempotent μc) *
-            ((blkAlg (n := n) (centralIdempotent γ) * blkAlg (n := n) (centralIdempotent γ)) *
-              (antiS (s := s) (n := n) * antiS (s := s) (n := n)))) := by
-          congr 1
-          calc centralIdempotent μc * (blkAlg (centralIdempotent γ) * antiS) *
-                  (centralIdempotent μc * (blkAlg (centralIdempotent γ) * antiS))
-              = centralIdempotent μc * ((blkAlg (centralIdempotent γ) * antiS) * centralIdempotent μc) *
-                  (blkAlg (centralIdempotent γ) * antiS) := by simp only [mul_assoc]
-            _ = (centralIdempotent μc * centralIdempotent μc) *
-                  ((blkAlg (centralIdempotent γ) * antiS) * (blkAlg (centralIdempotent γ) * antiS)) := by
-                rw [centralIdempotent_mul_comm μc]; simp only [mul_assoc]
-            _ = (centralIdempotent μc * centralIdempotent μc) *
-                  ((blkAlg (centralIdempotent γ) * blkAlg (centralIdempotent γ)) * (antiS * antiS)) := by
-                congr 1
-                calc blkAlg (centralIdempotent γ) * antiS * (blkAlg (centralIdempotent γ) * antiS)
-                    = blkAlg (centralIdempotent γ) * (antiS * blkAlg (centralIdempotent γ)) * antiS := by
-                      simp only [mul_assoc]
-                  _ = blkAlg (centralIdempotent γ) * blkAlg (centralIdempotent γ) * (antiS * antiS) := by
-                      rw [← blkAlg_mul_antiS_comm]; simp only [mul_assoc]
-      _ = c⁻¹ • (centralIdempotent μc * (blkAlg (n := n) (centralIdempotent γ) * antiS (s := s) (n := n))) := by
-          rw [centralIdempotent_mul_self, ← map_mul, centralIdempotent_mul_self, antiS_mul_antiS,
-            mul_smul_comm, mul_smul_comm, smul_smul, show c⁻¹ * c⁻¹ * c = c⁻¹ by field_simp [hc_ne]]
+    simpa only [centralIdempotent_mul_self] using
+      dual_anti_mul μc (centralIdempotent γ) (centralIdempotent γ)
   have hy_idem : y_anti * y_anti = y_anti := by
-    simp only [y_anti, mul_smul_comm, smul_mul_assoc, smul_smul]
-    calc (c⁻¹ * c⁻¹) • (centralIdempotent μc * (blkAlg (n := n) (youngIdempotent γ) * antiS (s := s) (n := n)) *
-            (centralIdempotent μc * (blkAlg (n := n) (youngIdempotent γ) * antiS (s := s) (n := n))))
-        = (c⁻¹ * c⁻¹) • ((centralIdempotent μc * centralIdempotent μc) *
-            ((blkAlg (n := n) (youngIdempotent γ) * blkAlg (n := n) (youngIdempotent γ)) *
-              (antiS (s := s) (n := n) * antiS (s := s) (n := n)))) := by
-          congr 1
-          calc centralIdempotent μc * (blkAlg (youngIdempotent γ) * antiS) *
-                  (centralIdempotent μc * (blkAlg (youngIdempotent γ) * antiS))
-              = centralIdempotent μc * ((blkAlg (youngIdempotent γ) * antiS) * centralIdempotent μc) *
-                  (blkAlg (youngIdempotent γ) * antiS) := by simp only [mul_assoc]
-            _ = (centralIdempotent μc * centralIdempotent μc) *
-                  ((blkAlg (youngIdempotent γ) * antiS) * (blkAlg (youngIdempotent γ) * antiS)) := by
-                rw [centralIdempotent_mul_comm μc]; simp only [mul_assoc]
-            _ = (centralIdempotent μc * centralIdempotent μc) *
-                  ((blkAlg (youngIdempotent γ) * blkAlg (youngIdempotent γ)) * (antiS * antiS)) := by
-                congr 1
-                calc blkAlg (youngIdempotent γ) * antiS * (blkAlg (youngIdempotent γ) * antiS)
-                    = blkAlg (youngIdempotent γ) * (antiS * blkAlg (youngIdempotent γ)) * antiS := by
-                      simp only [mul_assoc]
-                  _ = blkAlg (youngIdempotent γ) * blkAlg (youngIdempotent γ) * (antiS * antiS) := by
-                      rw [← blkAlg_mul_antiS_comm]; simp only [mul_assoc]
-      _ = c⁻¹ • (centralIdempotent μc * (blkAlg (n := n) (youngIdempotent γ) * antiS (s := s) (n := n))) := by
-          rw [centralIdempotent_mul_self, ← map_mul, youngIdempotent_mul_self, antiS_mul_antiS,
-            mul_smul_comm, mul_smul_comm, smul_smul, show c⁻¹ * c⁻¹ * c = c⁻¹ by field_simp [hc_ne]]
+    simpa only [youngIdempotent_mul_self] using
+      dual_anti_mul μc (youngIdempotent γ) (youngIdempotent γ)
   have he_y : e_anti * y_anti = y_anti := by
-    simp only [e_anti, y_anti, mul_smul_comm, smul_mul_assoc, smul_smul]
-    calc (c⁻¹ * c⁻¹) • (centralIdempotent μc * (blkAlg (n := n) (centralIdempotent γ) * antiS (s := s) (n := n)) *
-            (centralIdempotent μc * (blkAlg (n := n) (youngIdempotent γ) * antiS (s := s) (n := n))))
-        = (c⁻¹ * c⁻¹) • ((centralIdempotent μc * centralIdempotent μc) *
-            ((blkAlg (n := n) (centralIdempotent γ) * blkAlg (n := n) (youngIdempotent γ)) *
-              (antiS (s := s) (n := n) * antiS (s := s) (n := n)))) := by
-          congr 1
-          calc centralIdempotent μc * (blkAlg (centralIdempotent γ) * antiS) *
-                  (centralIdempotent μc * (blkAlg (youngIdempotent γ) * antiS))
-              = centralIdempotent μc * ((blkAlg (centralIdempotent γ) * antiS) * centralIdempotent μc) *
-                  (blkAlg (youngIdempotent γ) * antiS) := by simp only [mul_assoc]
-            _ = (centralIdempotent μc * centralIdempotent μc) *
-                  ((blkAlg (centralIdempotent γ) * antiS) * (blkAlg (youngIdempotent γ) * antiS)) := by
-                rw [centralIdempotent_mul_comm μc]; simp only [mul_assoc]
-            _ = (centralIdempotent μc * centralIdempotent μc) *
-                  ((blkAlg (centralIdempotent γ) * blkAlg (youngIdempotent γ)) * (antiS * antiS)) := by
-                congr 1
-                calc blkAlg (centralIdempotent γ) * antiS * (blkAlg (youngIdempotent γ) * antiS)
-                    = blkAlg (centralIdempotent γ) * (antiS * blkAlg (youngIdempotent γ)) * antiS := by
-                      simp only [mul_assoc]
-                  _ = blkAlg (centralIdempotent γ) * blkAlg (youngIdempotent γ) * (antiS * antiS) := by
-                      rw [← blkAlg_mul_antiS_comm]; simp only [mul_assoc]
-      _ = c⁻¹ • (centralIdempotent μc * (blkAlg (n := n) (youngIdempotent γ) * antiS (s := s) (n := n))) := by
-          rw [centralIdempotent_mul_self, ← map_mul, hcy_mul, antiS_mul_antiS,
-            mul_smul_comm, mul_smul_comm, smul_smul, show c⁻¹ * c⁻¹ * c = c⁻¹ by field_simp [hc_ne]]
-  have hPγ_idem : Pγ * Pγ = Pγ := by
-    simp only [Pγ]
-    calc blockLeftAlg ha e_anti * symIdemTail ha * (blockLeftAlg ha e_anti * symIdemTail ha)
-        = blockLeftAlg ha e_anti * (symIdemTail ha * blockLeftAlg ha e_anti) * symIdemTail ha := by
-          simp only [mul_assoc]
-      _ = (blockLeftAlg ha e_anti * blockLeftAlg ha e_anti) * (symIdemTail ha * symIdemTail ha) := by
-          rw [symIdemTail_mul_comm_blockLeftAlg]; simp only [mul_assoc]
-      _ = blockLeftAlg ha e_anti * symIdemTail ha := by
-          rw [← map_mul, he_idem, symIdemTail_mul_self]
-  let avgS : MonoidAlgebra ℂ (Perm (Fin (s * (n + 1) + (n + 2)))) →
-      MonoidAlgebra ℂ (Perm (Fin (s * (n + 1) + (n + 2)))) :=
-    fun X => (s.factorial : ℂ)⁻¹ • ∑ σ : Perm (Fin s),
-      MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * X *
-        MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) (1 : ℂ)
+    simpa only [hcy_mul] using dual_anti_mul μc (centralIdempotent γ) (youngIdempotent γ)
+  let avgS := dualBlockAverage (n := n) (s := s)
   have hblk_single : ∀ σ : Perm (Fin s),
       MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) =
         blockLeftAlg ha (blkAlg (n := n) (MonoidAlgebra.single σ (1 : ℂ))) := fun σ => by
-    rw [show blkAlg (n := n) (MonoidAlgebra.single σ (1 : ℂ)) = MonoidAlgebra.single (blkPerm (n := n) σ) 1 by
+    rw [show blkAlg (n := n) (MonoidAlgebra.single σ (1 : ℂ)) =
+      MonoidAlgebra.single (blkPerm (n := n) σ) 1 by
       simp [blkAlg, blkHom], blockLeftAlg_single]
   have hPγ_comm : ∀ σ : Perm (Fin s),
       MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * Pγ =
-        Pγ * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) := by
-    intro σ
-    rw [hblk_single]
-    have he_comm : blkAlg (n := n) (MonoidAlgebra.single σ (1 : ℂ)) * e_anti =
-        e_anti * blkAlg (n := n) (MonoidAlgebra.single σ (1 : ℂ)) := by
-      simp only [e_anti, mul_smul_comm, smul_mul_assoc]
-      congr 1
-      calc blkAlg (MonoidAlgebra.single σ 1) * (centralIdempotent μc * (blkAlg (centralIdempotent γ) * antiS))
-          = (blkAlg (MonoidAlgebra.single σ 1) * centralIdempotent μc) * (blkAlg (centralIdempotent γ) * antiS) := by
-            simp only [mul_assoc]
-        _ = centralIdempotent μc * ((blkAlg (MonoidAlgebra.single σ 1) * blkAlg (centralIdempotent γ)) * antiS) := by
-            rw [centralIdempotent_mul_comm μc]; simp only [mul_assoc]
-        _ = centralIdempotent μc * (blkAlg (centralIdempotent γ) * (blkAlg (MonoidAlgebra.single σ 1) * antiS)) := by
-            rw [← map_mul, centralIdempotent_mul_comm γ, map_mul]; simp only [mul_assoc]
-        _ = centralIdempotent μc * (blkAlg (centralIdempotent γ) * antiS) * blkAlg (MonoidAlgebra.single σ 1) := by
-            rw [blkAlg_mul_antiS_comm]; simp only [mul_assoc]
-    simp only [Pγ]
-    rw [← mul_assoc, ← map_mul, he_comm, map_mul, mul_assoc (blockLeftAlg ha e_anti),
-      ← symIdemTail_mul_comm_blockLeftAlg, ← mul_assoc]
+        Pγ * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) :=
+    dual_anti_commutes_with_blocks γ μc hblk_single
   by_cases hcolν : (YoungDiagram.ofPartition ν).colLen 0 ≤ n + 2
   · by_cases hhor : IsHorizStripOver (YoungDiagram.ofPartition μc) (YoungDiagram.ofPartition ν)
     · obtain ⟨z, hz⟩ := exists_tensorAction_eq_centralProj_mul_commU_mul_centralProj ν hcolν Q hQU
       set Fν := Pγ * centralIdempotent ν
       set Yν := blockLeftAlg ha y_anti * symIdemTail ha * centralIdempotent ν
       set X := avgS (Fν * z * Fν)
-      have hFν_idem : Fν * Fν = Fν := by
-        simp only [Fν]
-        calc Pγ * centralIdempotent ν * (Pγ * centralIdempotent ν)
-            = Pγ * (centralIdempotent ν * Pγ) * centralIdempotent ν := by simp only [mul_assoc]
-          _ = (Pγ * Pγ) * (centralIdempotent ν * centralIdempotent ν) := by
-              rw [← centralIdempotent_mul_comm ν Pγ]; simp only [mul_assoc]
-          _ = Pγ * centralIdempotent ν := by rw [hPγ_idem, centralIdempotent_mul_self]
+      have hFν_idem : Fν * Fν = Fν := symmetrized_block_mul ν e_anti e_anti he_idem
       have hFν_comm : ∀ σ : Perm (Fin s),
           MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * Fν =
             Fν * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) := fun σ => by
         simp only [Fν]
         rw [← mul_assoc, hPγ_comm σ, mul_assoc, centralIdempotent_mul_comm ν, ← mul_assoc]
       have hX_tensor : tensorAction (d := n + 2) X =
-          tensorAction (d := n + 2) Fν * Q * tensorAction (d := n + 2) Fν := by
-        have hFzF : tensorAction (d := n + 2) (Fν * z * Fν) =
-            tensorAction (d := n + 2) Fν * Q * tensorAction (d := n + 2) Fν := by
-          have hFν_c : Fν * centralIdempotent ν = Fν := by
-            simp only [Fν, mul_assoc, centralIdempotent_mul_self]
-          have hc_Fν : centralIdempotent ν * Fν = Fν := by
-            rw [← centralIdempotent_mul_comm, hFν_c]
-          calc tensorAction (d := n + 2) (Fν * z * Fν)
-              = tensorAction Fν * (tensorAction z * tensorAction Fν) := by
-                simp only [map_mul, Matrix.mul_assoc]
-            _ = tensorAction Fν * (centralProj ν * Q * centralProj ν * tensorAction Fν) := by
-                rw [← hz]
-            _ = (tensorAction Fν * centralProj ν) * Q * (centralProj ν * tensorAction Fν) := by
-                simp only [Matrix.mul_assoc]
-            _ = tensorAction Fν * Q * tensorAction Fν := by
-                rw [centralProj, ← map_mul, ← map_mul, hFν_c, hc_Fν]
-        simp only [X, avgS, map_smul, map_sum, map_mul, tensorAction_single, one_smul, hFzF]
-        have hinv : ∀ σ : Perm (Fin s),
-            permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ) 1) *
-              (tensorAction (d := n + 2) Fν * Q * tensorAction (d := n + 2) Fν) *
-              permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) =
-            tensorAction (d := n + 2) Fν * Q * tensorAction (d := n + 2) Fν := by
-          intro σ
-          have hFc : permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ) 1) *
-              tensorAction (d := n + 2) Fν =
-              tensorAction (d := n + 2) Fν *
-                permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ) 1) := by
-            have := congrArg (tensorAction (d := n + 2)) (hFν_comm σ)
-            simpa only [map_mul, tensorAction_single, one_smul] using this
-          have hmul1 : permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ) 1) *
-              permTensorMat (d := n + 2) (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) = 1 := by
-            rw [← permTensorMat_mul, blockPerm_mul, mul_one,
-              show blkPerm (n := n) σ * blkPerm (n := n) σ⁻¹ = 1 from by
-                change blkHom σ * blkHom σ⁻¹ = 1; rw [← map_mul, mul_inv_cancel, map_one],
-              blockPerm_one, permTensorMat_one]
-          calc permTensorMat (blockPerm ha (blkPerm σ) 1) * (tensorAction Fν * Q * tensorAction Fν) *
-                permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1)
-              = (permTensorMat (blockPerm ha (blkPerm σ) 1) * tensorAction Fν) * Q * tensorAction Fν *
-                permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) := by simp only [Matrix.mul_assoc]
-            _ = tensorAction Fν * (permTensorMat (blockPerm ha (blkPerm σ) 1) * Q) * tensorAction Fν *
-                permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) := by rw [hFc]; simp only [Matrix.mul_assoc]
-            _ = tensorAction Fν * Q * (permTensorMat (blockPerm ha (blkPerm σ) 1) * tensorAction Fν) *
-                permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1) := by rw [hQblk σ]; simp only [Matrix.mul_assoc]
-            _ = (tensorAction Fν * Q * tensorAction Fν) *
-                (permTensorMat (blockPerm ha (blkPerm σ) 1) * permTensorMat (blockPerm ha (blkPerm σ⁻¹) 1)) := by
-                rw [hFc]; simp only [Matrix.mul_assoc]
-            _ = tensorAction Fν * Q * tensorAction Fν := by rw [hmul1, Matrix.mul_one]
-        simp_rw [hinv]
-        rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
-          ← Nat.cast_smul_eq_nsmul ℂ, smul_smul,
-          inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero s)), one_smul]
-      have hY_idem : Yν * Yν = Yν := by
-        simp only [Yν]
-        calc blockLeftAlg ha y_anti * symIdemTail ha * centralIdempotent ν *
-                (blockLeftAlg ha y_anti * symIdemTail ha * centralIdempotent ν)
-            = (blockLeftAlg ha y_anti * symIdemTail ha * (blockLeftAlg ha y_anti * symIdemTail ha)) *
-                (centralIdempotent ν * centralIdempotent ν) := by
-              rw [mul_assoc (blockLeftAlg ha y_anti * symIdemTail ha),
-                ← mul_assoc (centralIdempotent ν) (blockLeftAlg ha y_anti * symIdemTail ha),
-                ← centralIdempotent_mul_comm ν (blockLeftAlg ha y_anti * symIdemTail ha)]
-              simp only [mul_assoc]
-          _ = (blockLeftAlg ha y_anti * blockLeftAlg ha y_anti) * (symIdemTail ha * symIdemTail ha) *
-                centralIdempotent ν := by
-              rw [centralIdempotent_mul_self]
-              congr 1
-              calc blockLeftAlg ha y_anti * symIdemTail ha * (blockLeftAlg ha y_anti * symIdemTail ha)
-                  = blockLeftAlg ha y_anti * (symIdemTail ha * blockLeftAlg ha y_anti) * symIdemTail ha := by
-                    simp only [mul_assoc]
-                _ = blockLeftAlg ha y_anti * blockLeftAlg ha y_anti * (symIdemTail ha * symIdemTail ha) := by
-                    rw [symIdemTail_mul_comm_blockLeftAlg]; simp only [mul_assoc]
-          _ = blockLeftAlg ha y_anti * symIdemTail ha * centralIdempotent ν := by
-              rw [← map_mul, hy_idem, symIdemTail_mul_self]
-      have htrY : LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν Yν) = 1 := by
-        have hY_re : spechtAct ν Yν = spechtAct ν (blockLeftAlg ha y_anti * symIdemTail ha) := by
-          simp only [Yν, spechtAct_mul, spechtAct_centralIdempotent, ↓reduceIte, one_smul,
-            LinearMap.comp_id]
-        rw [hY_re, trace_blockLeftAlg_mul_symIdemTail_of_central ha μc ν hhor y_anti (by
-          simp only [y_anti, ← mul_assoc, centralIdempotent_mul_self])]
-        have hcy_tr : LinearMap.trace ℂ (spechtSpace μc) (spechtAct μc y_anti) =
-            c⁻¹ * LinearMap.trace ℂ (spechtSpace μc)
-              (spechtAct μc (blkAlg (n := n) (youngIdempotent γ) * antiS (s := s) (n := n))) := by
-          simp only [y_anti, spechtAct_mul, spechtAct_centralIdempotent, ↓reduceIte, one_smul,
-            LinearMap.id_comp, spechtAct_smul, map_smul, smul_eq_mul]
-        rw [hcy_tr, trace_spechtAct_blkAlg_mul_antiS γ hγcol (youngIdempotent γ) hcy_mul μc hμc_eq]
-        have htr_yg : LinearMap.trace ℂ (spechtSpace γ) (spechtAct γ (youngIdempotent γ)) = 1 := by
-          have hch := congrArg (fun x => LinearMap.trace ℂ (spechtSpace γ) (spechtAct γ x))
-            (avg_conj_youngIdempotent γ)
-          simp only [spechtAct_smul, spechtAct_sum, map_smul, map_sum,
-            trace_spechtAct_centralIdempotent, ↓reduceIte, smul_eq_mul] at hch
-          have hinv : ∀ σ : Perm (Fin s),
-              LinearMap.trace ℂ (spechtSpace γ) (spechtAct γ
-                (MonoidAlgebra.single σ 1 * youngIdempotent γ * MonoidAlgebra.single σ⁻¹ 1)) =
-              LinearMap.trace ℂ (spechtSpace γ) (spechtAct γ (youngIdempotent γ)) := fun σ => by
-            rw [spechtAct_mul, spechtAct_mul, LinearMap.trace_comp_comm', ← LinearMap.comp_assoc,
-              ← spechtAct_mul, MonoidAlgebra.single_mul_single, mul_one, inv_mul_cancel,
-              show MonoidAlgebra.single (1 : Perm (Fin s)) (1 : ℂ) = 1 from rfl, spechtAct_one,
-              LinearMap.id_comp]
-          simp_rw [hinv] at hch
-          rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
-            nsmul_eq_mul, ← mul_assoc,
-            inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero s)), one_mul,
-            inv_mul_cancel₀ (spechtChar_one_ne_zero' γ)] at hch
-          exact hch
-        rw [htr_yg, mul_one, inv_mul_cancel₀ hc_ne]
-      have hP_idem : spechtAct ν Yν ∘ₗ spechtAct ν Yν = spechtAct ν Yν := by
-        rw [← spechtAct_mul, hY_idem]
-      have hdim1 : Module.finrank ℂ (LinearMap.range (spechtAct ν Yν)) = 1 := by
-        have h := finrank_range_eq_trace_of_idempotent (spechtAct ν Yν) hP_idem
-        rw [htrY] at h; exact Nat.cast_injective (R := ℂ) (by simpa using h)
+          tensorAction (d := n + 2) Fν * Q * tensorAction (d := n + 2) Fν :=
+        tensor_action_block_average ν Fν z Q
+          (by simp only [Fν, mul_assoc, centralIdempotent_mul_self]) hz hQblk hFν_comm
+      have hY_idem : Yν * Yν = Yν :=
+        symmetrized_block_mul ν y_anti y_anti hy_idem
+      have htrY : LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν Yν) = 1 :=
+        trace_dual_young_block γ hγcol μc hμc_eq ν hhor hcy_mul
       have hX_comm : ∀ σ : Perm (Fin s),
           MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * X =
-            X * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) := by
-        intro σ
-        simp only [X, avgS, mul_smul_comm, smul_mul_assoc, Finset.mul_sum, Finset.sum_mul]
-        congr 1
-        refine Fintype.sum_equiv (Equiv.mulLeft σ) _ _ fun τ => ?_
-        have h1 : blkPerm (n := n) σ * blkPerm (n := n) τ = blkPerm (n := n) (σ * τ) := by
-          change blkHom σ * blkHom τ = blkHom (σ * τ); exact (map_mul blkHom σ τ).symm
-        have h2 : blkPerm (n := n) (σ * τ)⁻¹ * blkPerm (n := n) σ = blkPerm (n := n) τ⁻¹ := by
-          change blkHom (σ * τ)⁻¹ * blkHom σ = blkHom τ⁻¹
-          rw [← map_mul, _root_.mul_inv_rev, inv_mul_cancel_right]
-        change MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 *
-            (MonoidAlgebra.single (blockPerm ha (blkPerm τ) 1) 1 * (Fν * z * Fν) *
-              MonoidAlgebra.single (blockPerm ha (blkPerm τ⁻¹) 1) 1) =
-          MonoidAlgebra.single (blockPerm ha (blkPerm (σ * τ)) 1) 1 * (Fν * z * Fν) *
-            MonoidAlgebra.single (blockPerm ha (blkPerm (σ * τ)⁻¹) 1) 1 *
-            MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1
-        rw [← mul_assoc (MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1),
-          ← mul_assoc (MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1),
-          MonoidAlgebra.single_mul_single, mul_one, blockPerm_mul, mul_one, h1,
-          mul_assoc (MonoidAlgebra.single (blockPerm ha (blkPerm (σ * τ)) 1) 1 * (Fν * z * Fν)),
-          MonoidAlgebra.single_mul_single, mul_one, blockPerm_mul, mul_one, h2]
+            X * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) :=
+        dualBlockAverage_commutes (n := n) (s := s) (Fν * z * Fν)
       have hFX : Fν * X = X := by
-        simp only [X, avgS, mul_smul_comm, Finset.mul_sum]
+        simp only [X, avgS, dualBlockAverage, mul_smul_comm, Finset.mul_sum]
         congr 1; refine Finset.sum_congr rfl fun σ _ => ?_
         rw [← mul_assoc, ← mul_assoc, ← hFν_comm σ, mul_assoc (MonoidAlgebra.single _ 1),
           ← mul_assoc Fν, ← mul_assoc Fν, hFν_idem, ← mul_assoc]
       have hXF : X * Fν = X := by
-        simp only [X, avgS, smul_mul_assoc, Finset.sum_mul]
+        simp only [X, avgS, dualBlockAverage, smul_mul_assoc, Finset.sum_mul]
         congr 1; refine Finset.sum_congr rfl fun σ _ => ?_
         calc MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 * (Fν * z * Fν) *
                 MonoidAlgebra.single (blockPerm ha (blkPerm σ⁻¹) 1) 1 * Fν
@@ -4185,10 +4673,13 @@ private theorem dual_multiplicity_one_block {n s : ℕ} (γ : Nat.Partition s)
             rw [centralIdempotent_mul_comm, hcy_mul]
           simp only [e_anti, y_anti, mul_smul_comm]
           congr 1
-          calc blkAlg (youngIdempotent γ) * (centralIdempotent μc * (blkAlg (centralIdempotent γ) * antiS))
-              = (blkAlg (youngIdempotent γ) * centralIdempotent μc) * (blkAlg (centralIdempotent γ) * antiS) := by
+          calc blkAlg (youngIdempotent γ) * (centralIdempotent μc *
+            (blkAlg (centralIdempotent γ) * antiS))
+              = (blkAlg (youngIdempotent γ) * centralIdempotent μc) *
+                (blkAlg (centralIdempotent γ) * antiS) := by
                 simp only [mul_assoc]
-            _ = centralIdempotent μc * ((blkAlg (youngIdempotent γ) * blkAlg (centralIdempotent γ)) * antiS) := by
+            _ = centralIdempotent μc * ((blkAlg (youngIdempotent γ) *
+              blkAlg (centralIdempotent γ)) * antiS) := by
                 rw [centralIdempotent_mul_comm μc]; simp only [mul_assoc]
             _ = centralIdempotent μc * (blkAlg (youngIdempotent γ) * antiS) := by
                 rw [← map_mul, hcy']
@@ -4198,7 +4689,8 @@ private theorem dual_multiplicity_one_block {n s : ℕ} (γ : Nat.Partition s)
         have hX_comm_y : blockLeftAlg ha (blkAlg (n := n) (youngIdempotent γ)) * X =
             X * blockLeftAlg ha (blkAlg (n := n) (youngIdempotent γ)) := by
           have hlin : ∀ u : MonoidAlgebra ℂ (Perm (Fin s)),
-              blockLeftAlg ha (blkAlg (n := n) u) * X = X * blockLeftAlg ha (blkAlg (n := n) u) := by
+              blockLeftAlg ha (blkAlg (n := n) u) * X = X * blockLeftAlg ha (blkAlg (n :=
+                n) u) := by
             intro u
             induction u using MonoidAlgebra.induction_linear with
             | zero => simp
@@ -4209,16 +4701,20 @@ private theorem dual_multiplicity_one_block {n s : ℕ} (γ : Nat.Partition s)
             | single σ r =>
               have hs : MonoidAlgebra.single σ r = r • MonoidAlgebra.single σ (1 : ℂ) := by
                 rw [MonoidAlgebra.smul_single, smul_eq_mul, mul_one]
-              rw [hs, map_smul, map_smul, ← hblk_single σ, smul_mul_assoc, hX_comm σ, ← mul_smul_comm]
+              rw [hs, map_smul, map_smul, ← hblk_single σ, smul_mul_assoc, hX_comm σ,
+                ← mul_smul_comm]
           exact hlin (youngIdempotent γ)
         have hFY' : Yν = Fν * blockLeftAlg ha (blkAlg (n := n) (youngIdempotent γ)) := by
           have h1 : e_anti * blkAlg (n := n) (youngIdempotent γ) = y_anti := by
             simp only [e_anti, y_anti, mul_smul_comm, smul_mul_assoc]
             congr 1
-            calc centralIdempotent μc * (blkAlg (centralIdempotent γ) * antiS) * blkAlg (youngIdempotent γ)
-                = centralIdempotent μc * (blkAlg (centralIdempotent γ) * (antiS * blkAlg (youngIdempotent γ))) := by
+            calc centralIdempotent μc * (blkAlg (centralIdempotent γ) * antiS) *
+              blkAlg (youngIdempotent γ)
+                = centralIdempotent μc * (blkAlg (centralIdempotent γ) * (antiS *
+                  blkAlg (youngIdempotent γ))) := by
                   simp only [mul_assoc]
-              _ = centralIdempotent μc * ((blkAlg (centralIdempotent γ) * blkAlg (youngIdempotent γ)) * antiS) := by
+              _ = centralIdempotent μc * ((blkAlg (centralIdempotent γ) *
+                blkAlg (youngIdempotent γ)) * antiS) := by
                   rw [← blkAlg_mul_antiS_comm]; simp only [mul_assoc]
               _ = centralIdempotent μc * (blkAlg (youngIdempotent γ) * antiS) := by
                   rw [← map_mul, hcy_mul]
@@ -4228,176 +4724,58 @@ private theorem dual_multiplicity_one_block {n s : ℕ} (γ : Nat.Partition s)
                   symIdemTail ha * centralIdempotent ν := by rw [← map_mul, h1]
             _ = blockLeftAlg ha e_anti * symIdemTail ha *
                   (blockLeftAlg ha (blkAlg (youngIdempotent γ)) * centralIdempotent ν) := by
-                rw [mul_assoc (blockLeftAlg ha e_anti), ← symIdemTail_mul_comm_blockLeftAlg]; simp only [mul_assoc]
+                rw [mul_assoc (blockLeftAlg ha e_anti), ← symIdemTail_mul_comm_blockLeftAlg];
+                  simp only [mul_assoc]
             _ = blockLeftAlg ha e_anti * symIdemTail ha * centralIdempotent ν *
                   blockLeftAlg ha (blkAlg (youngIdempotent γ)) := by
                 rw [centralIdempotent_mul_comm ν]; simp only [mul_assoc]
-        calc Yν * X = blockLeftAlg ha (blkAlg (youngIdempotent γ)) * (Fν * X) := by rw [hY_fac, mul_assoc]
+        calc Yν * X = blockLeftAlg ha (blkAlg (youngIdempotent γ)) * (Fν * X) := by rw [hY_fac,
+          mul_assoc]
           _ = X * blockLeftAlg ha (blkAlg (youngIdempotent γ)) := by rw [hFX, hX_comm_y]
           _ = (X * Fν) * blockLeftAlg ha (blkAlg (youngIdempotent γ)) := by rw [hXF]
           _ = X * Yν := by rw [mul_assoc, ← hFY']
-      have hY_ne : spechtAct ν Yν ≠ 0 := by
-        intro h0; rw [h0, map_zero] at htrY; exact zero_ne_one htrY
-      obtain ⟨w0, hw0⟩ : ∃ w0 : spechtSpace ν, spechtAct ν Yν w0 ≠ 0 := by
-        by_contra hall; push Not at hall; exact hY_ne (LinearMap.ext hall)
-      let v0 : LinearMap.range (spechtAct ν Yν) := ⟨spechtAct ν Yν w0, ⟨w0, rfl⟩⟩
-      have hv0 : v0 ≠ 0 := fun h => hw0 (congrArg Subtype.val h)
-      have hv0_span : ∀ w : LinearMap.range (spechtAct ν Yν), ∃ c : ℂ, c • v0 = w :=
-        (finrank_eq_one_iff_of_nonzero' v0 hv0).1 hdim1
-      have hXv0_mem : spechtAct ν X v0.1 ∈ LinearMap.range (spechtAct ν Yν) := by
-        obtain ⟨w, hw⟩ := v0.2
-        refine ⟨spechtAct ν X w, ?_⟩
-        rw [← hw, ← LinearMap.comp_apply, ← LinearMap.comp_apply, ← spechtAct_mul,
-          ← spechtAct_mul, hXY_comm]
-      obtain ⟨cν, hcν⟩ := hv0_span ⟨spechtAct ν X v0.1, hXv0_mem⟩
-      have hFY_eq : Fν * Yν = Yν := by
-        simp only [Fν, Yν, Pγ]
-        calc blockLeftAlg ha e_anti * symIdemTail ha * centralIdempotent ν *
-                (blockLeftAlg ha y_anti * symIdemTail ha * centralIdempotent ν)
-            = (blockLeftAlg ha e_anti * symIdemTail ha * (blockLeftAlg ha y_anti * symIdemTail ha)) *
-                (centralIdempotent ν * centralIdempotent ν) := by
-              rw [mul_assoc (blockLeftAlg ha e_anti * symIdemTail ha),
-                ← mul_assoc (centralIdempotent ν) (blockLeftAlg ha y_anti * symIdemTail ha),
-                ← centralIdempotent_mul_comm ν (blockLeftAlg ha y_anti * symIdemTail ha)]
-              simp only [mul_assoc]
-          _ = (blockLeftAlg ha e_anti * blockLeftAlg ha y_anti) * (symIdemTail ha * symIdemTail ha) *
-                centralIdempotent ν := by
-              rw [centralIdempotent_mul_self]
-              congr 1
-              calc blockLeftAlg ha e_anti * symIdemTail ha * (blockLeftAlg ha y_anti * symIdemTail ha)
-                  = blockLeftAlg ha e_anti * (symIdemTail ha * blockLeftAlg ha y_anti) * symIdemTail ha := by
-                    simp only [mul_assoc]
-                _ = blockLeftAlg ha e_anti * blockLeftAlg ha y_anti * (symIdemTail ha * symIdemTail ha) := by
-                    rw [symIdemTail_mul_comm_blockLeftAlg]; simp only [mul_assoc]
-          _ = blockLeftAlg ha y_anti * symIdemTail ha * centralIdempotent ν := by
-              rw [← map_mul, he_y, symIdemTail_mul_self]
-      have hXY_eq : spechtAct ν ((X - cν • Fν) * Yν) = 0 := by
-        apply LinearMap.ext; intro w
-        simp only [LinearMap.zero_apply, spechtAct_mul, LinearMap.comp_apply]
-        obtain ⟨a0, ha0⟩ := hv0_span ⟨spechtAct ν Yν w, ⟨w, rfl⟩⟩
-        have hYw : spechtAct ν Yν w = a0 • v0.1 := (congrArg Subtype.val ha0).symm
-        have hF_v0 : spechtAct ν Fν v0.1 = v0.1 := by
-          obtain ⟨w1, hw1⟩ := v0.2
-          rw [← hw1, ← LinearMap.comp_apply, ← spechtAct_mul, hFY_eq]
-        have hXv0 : spechtAct ν X v0.1 = cν • v0.1 := congrArg Subtype.val hcν.symm
-        rw [hYw, spechtAct_sub, spechtAct_smul ν cν Fν, LinearMap.sub_apply, LinearMap.smul_apply,
-          map_smul, map_smul, hXv0, hF_v0, smul_comm, sub_self]
-      have havgY : avgS Yν = (spechtChar γ 1)⁻¹ • Fν := by
-        have havg_y : (s.factorial : ℂ)⁻¹ • ∑ σ : Perm (Fin s),
-              MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) *
-                blockLeftAlg ha (blkAlg (n := n) (youngIdempotent γ)) *
-                MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) (1 : ℂ) =
-            (spechtChar γ 1)⁻¹ • blockLeftAlg ha (blkAlg (n := n) (centralIdempotent γ)) := by
-          have h1 := congrArg (fun u => blockLeftAlg ha (blkAlg (n := n) u)) (avg_conj_youngIdempotent γ)
-          simp only [map_smul, map_sum, map_mul, ← hblk_single] at h1
-          exact h1
-        have hF_fac : blockLeftAlg ha (blkAlg (n := n) (centralIdempotent γ)) * Fν = Fν := by
-          have h1 : blkAlg (n := n) (centralIdempotent γ) * e_anti = e_anti := by
-            simp only [e_anti, mul_smul_comm]
-            congr 1
-            calc blkAlg (centralIdempotent γ) * (centralIdempotent μc * (blkAlg (centralIdempotent γ) * antiS))
-                = (blkAlg (centralIdempotent γ) * centralIdempotent μc) * (blkAlg (centralIdempotent γ) * antiS) := by
-                  simp only [mul_assoc]
-              _ = centralIdempotent μc * ((blkAlg (centralIdempotent γ) * blkAlg (centralIdempotent γ)) * antiS) := by
-                  rw [centralIdempotent_mul_comm μc]; simp only [mul_assoc]
-              _ = centralIdempotent μc * (blkAlg (centralIdempotent γ) * antiS) := by
-                  rw [← map_mul, centralIdempotent_mul_self]
-          simp only [Fν, Pγ]
-          rw [← mul_assoc, ← mul_assoc, ← map_mul, h1]
-        simp only [avgS, hY_fac]
-        have hpull : ∑ σ : Perm (Fin s),
-              MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) *
-                (blockLeftAlg ha (blkAlg (n := n) (youngIdempotent γ)) * Fν) *
-                MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) (1 : ℂ) =
-            (∑ σ : Perm (Fin s),
-              MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) *
-                blockLeftAlg ha (blkAlg (n := n) (youngIdempotent γ)) *
-                MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) (1 : ℂ)) * Fν := by
-          rw [Finset.sum_mul]
-          refine Finset.sum_congr rfl fun σ _ => ?_
-          calc MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 *
-                  (blockLeftAlg ha (blkAlg (youngIdempotent γ)) * Fν) *
-                  MonoidAlgebra.single (blockPerm ha (blkPerm σ⁻¹) 1) 1
-              = MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 *
-                  blockLeftAlg ha (blkAlg (youngIdempotent γ)) *
-                  (Fν * MonoidAlgebra.single (blockPerm ha (blkPerm σ⁻¹) 1) 1) := by
+      have hFY_eq : Fν * Yν = Yν := symmetrized_block_mul ν e_anti y_anti he_y
+      obtain ⟨cν, hXY_eq⟩ := scalar_on_young_block ν X Yν Fν hY_idem htrY hXY_comm hFY_eq
+      have hF_fac : blockLeftAlg ha (blkAlg (n := n) (centralIdempotent γ)) * Fν = Fν := by
+        have h1 : blkAlg (n := n) (centralIdempotent γ) * e_anti = e_anti := by
+          simp only [e_anti, mul_smul_comm]
+          congr 1
+          calc blkAlg (centralIdempotent γ) * (centralIdempotent μc *
+            (blkAlg (centralIdempotent γ) * antiS))
+              = (blkAlg (centralIdempotent γ) * centralIdempotent μc) *
+                (blkAlg (centralIdempotent γ) * antiS) := by
                 simp only [mul_assoc]
-            _ = MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 *
-                  blockLeftAlg ha (blkAlg (youngIdempotent γ)) *
-                  MonoidAlgebra.single (blockPerm ha (blkPerm σ⁻¹) 1) 1 * Fν := by
-                rw [← hFν_comm σ⁻¹]; simp only [mul_assoc]
-        rw [hpull, ← smul_mul_assoc, havg_y, smul_mul_assoc, hF_fac]
-      have hXcF_ν : spechtAct ν (X - cν • Fν) = 0 := by
-        have havg0 : spechtAct ν (avgS ((X - cν • Fν) * Yν)) = 0 := by
-          simp only [avgS, spechtAct_smul, spechtAct_sum]
-          have ht : ∀ σ : Perm (Fin s),
-              spechtAct ν (MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) 1 *
-                ((X - cν • Fν) * Yν) *
-                MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ⁻¹) 1) 1) = 0 := fun σ => by
-            rw [spechtAct_mul, spechtAct_mul, hXY_eq, LinearMap.comp_zero, LinearMap.zero_comp]
-          simp [ht]
-        have hcomm_sub : ∀ σ : Perm (Fin s),
-            MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * (X - cν • Fν) =
-              (X - cν • Fν) * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) := fun σ => by
-          rw [mul_sub, sub_mul, hX_comm σ, mul_smul_comm, hFν_comm σ, ← smul_mul_assoc]
-        have hpull : avgS ((X - cν • Fν) * Yν) = (X - cν • Fν) * avgS Yν := by
-          simp only [avgS, mul_smul_comm, Finset.mul_sum]
-          congr 1; refine Finset.sum_congr rfl fun σ _ => ?_
-          calc MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 * ((X - cν • Fν) * Yν) *
-                  MonoidAlgebra.single (blockPerm ha (blkPerm σ⁻¹) 1) 1
-              = (MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 * (X - cν • Fν)) * Yν *
-                  MonoidAlgebra.single (blockPerm ha (blkPerm σ⁻¹) 1) 1 := by simp only [mul_assoc]
-            _ = (X - cν • Fν) * (MonoidAlgebra.single (blockPerm ha (blkPerm σ) 1) 1 * Yν *
-                  MonoidAlgebra.single (blockPerm ha (blkPerm σ⁻¹) 1) 1) := by
-                rw [hcomm_sub σ]; simp only [mul_assoc]
-        rw [hpull, havgY, mul_smul_comm, sub_mul, hXF, smul_mul_assoc, hFν_idem,
-          spechtAct_smul] at havg0
-        exact (smul_eq_zero.1 havg0).resolve_left (inv_ne_zero (spechtChar_one_ne_zero' γ))
-      have hXcF_all : X - cν • Fν = 0 := by
-        refine eq_zero_of_spechtAct_eq_zero (X - cν • Fν) fun β => ?_
-        by_cases hβ : β = ν
-        · subst hβ; exact hXcF_ν
-        · have hFβ : spechtAct β Fν = 0 := by
-            simp only [Fν, spechtAct_mul, spechtAct_centralIdempotent, ite_eq_right (Ne.symm hβ),
-              zero_smul, LinearMap.comp_zero]
-          have hXβ : spechtAct β X = 0 := by rw [← hFX, spechtAct_mul, hFβ, LinearMap.zero_comp]
-          rw [spechtAct_sub, spechtAct_smul β cν Fν, hXβ, hFβ, smul_zero]
-          exact LinearMap.ext fun _ => by simp
+            _ = centralIdempotent μc * ((blkAlg (centralIdempotent γ) *
+              blkAlg (centralIdempotent γ)) * antiS) := by
+                rw [centralIdempotent_mul_comm μc]; simp only [mul_assoc]
+            _ = centralIdempotent μc * (blkAlg (centralIdempotent γ) * antiS) := by
+                rw [← map_mul, centralIdempotent_mul_self]
+        simp only [Fν, Pγ]
+        rw [← mul_assoc, ← mul_assoc, ← map_mul, h1]
+      have havgY : avgS Yν = (spechtChar γ 1)⁻¹ • Fν :=
+        average_dual_young_block γ Fν Yν hblk_single hFν_comm hY_fac hF_fac
+      have hXcF_ν : spechtAct ν (X - cν • Fν) = 0 :=
+        dual_average_eq_on_specht_space γ ν Fν Yν X cν hFν_idem hXF hXY_eq havgY hFν_comm hX_comm
+      have hXcF_all : X - cν • Fν = 0 := scalar_eq_from_specht_block ν X Fν cν hFX
+        (by simp only [Fν, mul_assoc, centralIdempotent_mul_self]) hXcF_ν
       refine ⟨cν, ?_⟩
       rw [← hX_tensor, sub_eq_zero.1 hXcF_all, map_smul]
     · refine ⟨0, ?_⟩
-      have hzero : blockLeftAlg ha (centralIdempotent μc) * centralIdempotent ν * symIdemTail ha = 0 := by
-        set E := blockLeftAlg ha (centralIdempotent μc) * centralIdempotent ν * symIdemTail ha
-        have hE_idem : E * E = E := by
-          simp only [E]
-          rw [mul_three_mul_three _ _ _ _ _ _ (centralIdempotent_mul_comm ν _).symm
-            (symIdemTail_mul_comm_blockLeftAlg ha _) (centralIdempotent_mul_comm ν _),
-            ← map_mul, centralIdempotent_mul_self, centralIdempotent_mul_self, symIdemTail_mul_self]
-        have hE_star : starAlg E = E := by
-          have hEe : E = (blockLeftAlg ha (centralIdempotent μc) * symIdemTail ha) * centralIdempotent ν := by
-            simp only [E, mul_assoc, ← centralIdempotent_mul_comm]
-          rw [hEe, starAlg_mul, starAlg_mul, starAlg_centralIdempotent, starAlg_symIdemTail,
-            starAlg_blockLeftAlg, starAlg_centralIdempotent, symIdemTail_mul_comm_blockLeftAlg,
-            ← centralIdempotent_mul_comm]
-        refine eq_zero_of_herm_idem_of_trace_zero E hE_idem hE_star fun β => ?_
-        have hEe : E = (blockLeftAlg ha (centralIdempotent μc) * symIdemTail ha) * centralIdempotent ν := by
-          simp only [E, mul_assoc, ← centralIdempotent_mul_comm]
-        rw [hEe, spechtAct_mul, spechtAct_centralIdempotent]
-        by_cases hβ : ν = β
-        · subst hβ; rw [ite_eq_left rfl, one_smul, LinearMap.comp_id,
-            trace_blockLeftAlg_centralIdempotent_mul_symIdemTail, ite_eq_right hhor]
-        · rw [ite_eq_right hβ, zero_smul, LinearMap.comp_zero, map_zero]
+      have hzero := nonhorizontal_block_vanishes μc ν hhor
       have hF0 : Pγ * centralIdempotent ν = 0 := by
-        have he_fac : e_anti = (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) * antiS (s := s) (n := n))) *
+        have he_fac : e_anti = (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) * antiS (s :=
+          s) (n := n))) *
             centralIdempotent μc := by
           simp only [e_anti, mul_smul_comm, centralIdempotent_mul_comm μc]
         simp only [Pγ]
         calc blockLeftAlg ha e_anti * symIdemTail ha * centralIdempotent ν
             = blockLeftAlg ha (c⁻¹ • (blkAlg (centralIdempotent γ) * antiS)) *
-                (blockLeftAlg ha (centralIdempotent μc) * (symIdemTail ha * centralIdempotent ν)) := by
+                (blockLeftAlg ha (centralIdempotent μc) * (symIdemTail ha *
+                  centralIdempotent ν)) := by
               rw [he_fac, map_mul]; simp only [mul_assoc]
           _ = blockLeftAlg ha (c⁻¹ • (blkAlg (centralIdempotent γ) * antiS)) *
-                (blockLeftAlg ha (centralIdempotent μc) * centralIdempotent ν * symIdemTail ha) := by
+                (blockLeftAlg ha (centralIdempotent μc) * centralIdempotent ν *
+                  symIdemTail ha) := by
               rw [centralIdempotent_mul_comm ν (symIdemTail ha)]; simp only [mul_assoc]
           _ = 0 := by rw [hzero, mul_zero]
       rw [hF0, map_zero, Matrix.zero_mul, Matrix.zero_mul, zero_smul]
@@ -4411,11 +4789,13 @@ private theorem dual_eAnti_fix {n s : ℕ} (γ : Nat.Partition s)
     (hμc_eq : YoungDiagram.ofPartition μc = compDiag (YoungDiagram.ofPartition γ) s (n + 2))
     (a : (Fin s → Fin (n + 2)) → ℂ) (ha' : centralProj (d := n + 2) γ *ᵥ a = a) :
     let c : ℂ := ((n + 1).factorial : ℂ) ^ s
-    let e_anti := centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) * antiS (s := s) (n := n)))
+    let e_anti := centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) *
+      antiS (s := s) (n := n)))
     tensorAction (d := n + 2) e_anti *ᵥ dualTN a = dualTN a := by
   intro c e_anti
   have hc_ne : c ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
-  have h1 : tensorAction (d := n + 2) (blkAlg (n := n) (centralIdempotent γ) * antiS (s := s) (n := n)) =
+  have h1 : tensorAction (d := n + 2) (blkAlg (n := n) (centralIdempotent γ) * antiS (s :=
+    s) (n := n)) =
       PsiM * centralProj (d := n + 2) γ * PsiMᴴ := by
     rw [map_mul, ← PsiM_mul_conjTranspose, ← Matrix.mul_assoc, tensorAction_blkAlg_mul_PsiM]; rfl
   have hdual : dualTN a = PsiM *ᵥ star a := by
@@ -4428,7 +4808,8 @@ private theorem dual_eAnti_fix {n s : ℕ} (γ : Nat.Partition s)
       funext i; simp [xcomp]
     rw [tensorMat_diagonal_one, Matrix.mul_one, hx1, tensorMat_diagonal_one] at h
     exact h
-  have h2 : tensorAction (d := n + 2) (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) * antiS (s := s) (n := n))) *ᵥ
+  have h2 : tensorAction (d := n + 2) (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) * antiS (s :=
+    s) (n := n))) *ᵥ
       dualTN a = dualTN a := by
     rw [map_smul, h1, Matrix.smul_mulVec, hdual]
     calc c⁻¹ • ((PsiM * centralProj (d := n + 2) γ * PsiMᴴ) *ᵥ (PsiM *ᵥ star a))
@@ -4437,18 +4818,22 @@ private theorem dual_eAnti_fix {n s : ℕ} (γ : Nat.Partition s)
       _ = (c⁻¹ * c) • ((PsiM * centralProj (d := n + 2) γ) *ᵥ star a) := by
           rw [hPsi_gram, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mulVec, smul_smul]
       _ = PsiM *ᵥ star a := by
-          rw [inv_mul_cancel₀ hc_ne, one_smul, ← Matrix.mulVec_mulVec, ← star_centralProj_mulVec, ha']
+          rw [inv_mul_cancel₀ hc_ne, one_smul, ← Matrix.mulVec_mulVec, ← star_centralProj_mulVec,
+            ha']
   have hμc_fix : centralProj (d := n + 2) μc *ᵥ dualTN a = dualTN a := by
-    have hsum1 : ∑ μ : Nat.Partition (s * (n + 1)), centralProj (d := n + 2) μ *ᵥ dualTN a = dualTN a := by
+    have hsum1 : ∑ μ : Nat.Partition (s * (n + 1)), centralProj (d := n + 2) μ *ᵥ dualTN a =
+      dualTN a := by
       rw [← Matrix.sum_mulVec, sum_centralProj_eq_one, Matrix.one_mulVec]
     conv_rhs => rw [← hsum1]
     symm
     rw [Finset.sum_eq_single μc]
     · intro μ _ hμne
       rw [← ha']
-      exact centralProj_mulVec_dualTN γ μ (fun h => hμne (ofPartition_injective (h.trans hμc_eq.symm))) a
+      exact centralProj_mulVec_dualTN γ μ (fun h => hμne (ofPartition_injective
+        (h.trans hμc_eq.symm))) a
     · simp
-  rw [show e_anti = centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) * antiS)) from rfl,
+  rw [show e_anti = centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) *
+    antiS)) from rfl,
     map_mul, ← Matrix.mulVec_mulVec, h2, ← centralProj, hμc_fix]
 
 /-- Helper: `Pγ` fixes `prodT (dualTN a) w` when `centralProj γ *ᵥ a = a` and `IsSymT w`. -/
@@ -4459,7 +4844,8 @@ private theorem dual_Pγ_fix {n s : ℕ} (γ : Nat.Partition s)
     (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) (hw : IsSymT w) :
     let ha := Nat.le_add_right (s * (n + 1)) (n + 2)
     let c : ℂ := ((n + 1).factorial : ℂ) ^ s
-    let e_anti := centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) * antiS (s := s) (n := n)))
+    let e_anti := centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) *
+      antiS (s := s) (n := n)))
     let Pγ := blockLeftAlg ha e_anti * symIdemTail ha
     tensorAction (d := n + 2) Pγ *ᵥ prodT (dualTN a) w = prodT (dualTN a) w := by
   intro ha c e_anti Pγ
@@ -4481,7 +4867,8 @@ private theorem dual_Pγ_fix {n s : ℕ} (γ : Nat.Partition s)
         simp only [Function.comp_apply]
         conv_lhs => rw [hi, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
         simp [← hi]
-      · let τ' : Perm (Fin (n + 2)) := (finCongr (Nat.add_sub_cancel_left (s * (n + 1)) (n + 2))).permCongr τ
+      · let τ' : Perm (Fin (n + 2)) := (finCongr (Nat.add_sub_cancel_left (s * (n + 1)) (n +
+          2))).permCongr τ
         have hcomp : (f ∘ ⇑(blockPerm ha 1 τ)) ∘ Fin.natAdd (s * (n + 1)) =
             (f ∘ Fin.natAdd (s * (n + 1))) ∘ ⇑τ' := by
           funext j
@@ -4501,7 +4888,8 @@ private theorem dual_Pγ_fix {n s : ℕ} (γ : Nat.Partition s)
       inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)), one_smul]
   have hblk_fix : tensorAction (d := n + 2) (blockLeftAlg ha e_anti) *ᵥ X = X := by
     have hlin : ∀ u : MonoidAlgebra ℂ (Perm (Fin (s * (n + 1)))),
-        tensorAction (d := n + 2) (blockLeftAlg ha u) *ᵥ X = prodT (tensorAction (d := n + 2) u *ᵥ dualTN a) w := by
+        tensorAction (d := n + 2) (blockLeftAlg ha u) *ᵥ X = prodT (tensorAction (d := n +
+          2) u *ᵥ dualTN a) w := by
       intro u
       induction u using MonoidAlgebra.induction_linear with
       | zero => funext f; simp [prodT]
@@ -4535,7 +4923,8 @@ private theorem dual_Pγ_star {n s : ℕ} (γ : Nat.Partition s)
     (μc : Nat.Partition (s * (n + 1))) :
     let ha := Nat.le_add_right (s * (n + 1)) (n + 2)
     let c : ℂ := ((n + 1).factorial : ℂ) ^ s
-    let e_anti := centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) * antiS (s := s) (n := n)))
+    let e_anti := centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) *
+      antiS (s := s) (n := n)))
     let Pγ := blockLeftAlg ha e_anti * symIdemTail ha
     (tensorAction (d := n + 2) Pγ)ᴴ = tensorAction (d := n + 2) Pγ := by
   intro ha c e_anti Pγ
@@ -4555,7 +4944,8 @@ private theorem dual_Pγ_star {n s : ℕ} (γ : Nat.Partition s)
         have h1 : blkAlg (n := n) (MonoidAlgebra.single σ r) =
             r • MonoidAlgebra.single (blkPerm (n := n) σ) (1 : ℂ) := by
           rw [hs, map_smul]; simp [blkAlg, blkHom]
-        have h2 : starAlg (MonoidAlgebra.single σ r) = star r • MonoidAlgebra.single σ⁻¹ (1 : ℂ) := by
+        have h2 : starAlg (MonoidAlgebra.single σ r) = star r •
+          MonoidAlgebra.single σ⁻¹ (1 : ℂ) := by
           rw [hs, starAlg_smul, starAlg_single, star_one]
         have h3 : blkAlg (n := n) (MonoidAlgebra.single σ⁻¹ (1 : ℂ)) =
             MonoidAlgebra.single (blkPerm (n := n) σ)⁻¹ (1 : ℂ) := by
@@ -4582,11 +4972,15 @@ theorem dual_multiplicity_one_diag {n s : ℕ} (γ : Nat.Partition s)
     (Q : Matrix (Fin (s * (n + 1) + (n + 2)) → Fin (n + 2))
                 (Fin (s * (n + 1) + (n + 2)) → Fin (n + 2)) ℂ)
     (hQU : ∀ U : Matrix.unitaryGroup (Fin (n + 2)) ℂ,
-      tensorMat (fun _ : Fin (s * (n + 1) + (n + 2)) => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) * Q =
-        Q * tensorMat (fun _ : Fin (s * (n + 1) + (n + 2)) => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)))
+      tensorMat (fun _ : Fin (s * (n + 1) + (n + 2)) => (U : Matrix (Fin (n + 2)) (Fin (n +
+        2)) ℂ)) * Q =
+        Q * tensorMat (fun _ : Fin (s * (n + 1) + (n + 2)) => (U : Matrix (Fin (n + 2)) (Fin (n +
+          2)) ℂ)))
     (hQblk : ∀ σ : Perm (Fin s),
-      permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n + 2)) (blkPerm (n := n) σ) 1) * Q =
-        Q * permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n + 2)) (blkPerm (n := n) σ) 1)) :
+      permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n +
+        2)) (blkPerm (n := n) σ) 1) * Q =
+        Q * permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n +
+          2)) (blkPerm (n := n) σ) 1)) :
     ∃ cQ : Nat.Partition (s * (n + 1) + (n + 2)) → ℂ,
       ∀ (a : (Fin s → Fin (n + 2)) → ℂ), centralProj (d := n + 2) γ *ᵥ a = a →
       ∀ (w : (Fin (n + 2) → Fin (n + 2)) → ℂ), IsSymT w →
@@ -4598,7 +4992,8 @@ theorem dual_multiplicity_one_diag {n s : ℕ} (γ : Nat.Partition s)
   set c : ℂ := ((n + 1).factorial : ℂ) ^ s
   have hμc_card : (compDiag (YoungDiagram.ofPartition γ) s (n + 2)).card = s * (n + 1) :=
     card_compDiag (YoungDiagram.ofPartition γ) hγcol (YoungDiagram.card_ofPartition γ)
-  set μc : Nat.Partition (s * (n + 1)) := (compDiag (YoungDiagram.ofPartition γ) s (n + 2)).toPartition hμc_card
+  set μc : Nat.Partition (s * (n + 1)) := (compDiag (YoungDiagram.ofPartition γ) s (n +
+    2)).toPartition hμc_card
   have hμc_eq : YoungDiagram.ofPartition μc = compDiag (YoungDiagram.ofPartition γ) s (n + 2) :=
     YoungDiagram.ofPartition_toPartition hμc_card
   set e_anti : MonoidAlgebra ℂ (Perm (Fin (s * (n + 1)))) :=
@@ -4665,21 +5060,25 @@ theorem dual_multiplicity_one_diag {n s : ℕ} (γ : Nat.Partition s)
     · intro μ _ hμne
       refine eigenW_eq_zero_of_proj (dualTN a) w ν ?_
       rw [← ha']
-      exact centralProj_mulVec_dualTN γ μ (fun h => hμne (ofPartition_injective (h.trans hμc_eq.symm))) a
+      exact centralProj_mulVec_dualTN γ μ (fun h => hμne (ofPartition_injective
+        (h.trans hμc_eq.symm))) a
     · simp
   have hμc_fix : centralProj (d := n + 2) μc *ᵥ dualTN a = dualTN a := by
-    have hsum1 : ∑ μ : Nat.Partition (s * (n + 1)), centralProj (d := n + 2) μ *ᵥ dualTN a = dualTN a := by
+    have hsum1 : ∑ μ : Nat.Partition (s * (n + 1)), centralProj (d := n + 2) μ *ᵥ dualTN a =
+      dualTN a := by
       rw [← Matrix.sum_mulVec, sum_centralProj_eq_one, Matrix.one_mulVec]
     conv_rhs => rw [← hsum1]
     symm
     rw [Finset.sum_eq_single μc]
     · intro μ _ hμne
       rw [← ha']
-      exact centralProj_mulVec_dualTN γ μ (fun h => hμne (ofPartition_injective (h.trans hμc_eq.symm))) a
+      exact centralProj_mulVec_dualTN γ μ (fun h => hμne (ofPartition_injective
+        (h.trans hμc_eq.symm))) a
     · simp
   have hblk_μc : tensorAction (d := n + 2) (blockLeftAlg ha (centralIdempotent μc)) *ᵥ X = X := by
     have hlin : ∀ u : MonoidAlgebra ℂ (Perm (Fin (s * (n + 1)))),
-        tensorAction (d := n + 2) (blockLeftAlg ha u) *ᵥ X = prodT (tensorAction (d := n + 2) u *ᵥ dualTN a) w := by
+        tensorAction (d := n + 2) (blockLeftAlg ha u) *ᵥ X = prodT (tensorAction (d := n +
+          2) u *ᵥ dualTN a) w := by
       intro u
       induction u using MonoidAlgebra.induction_linear with
       | zero => funext f; simp [prodT]
@@ -4707,13 +5106,16 @@ theorem dual_multiplicity_one_diag {n s : ℕ} (γ : Nat.Partition s)
           exact congrArg f (Fin.ext (by simp [blockEquiv]))
     rw [hlin (centralIdempotent μc), ← centralProj, hμc_fix]
   rw [hμc_only, eigenW, map_mul, ← centralProj, ← Matrix.mulVec_mulVec]
-  have hcomm : centralProj (d := n + 2) ν * tensorAction (d := n + 2) (blockLeftAlg ha (centralIdempotent μc)) =
-      tensorAction (d := n + 2) (blockLeftAlg ha (centralIdempotent μc)) * centralProj (d := n + 2) ν := by
+  have hcomm : centralProj (d := n + 2) ν * tensorAction (d := n +
+    2) (blockLeftAlg ha (centralIdempotent μc)) =
+      tensorAction (d := n + 2) (blockLeftAlg ha (centralIdempotent μc)) * centralProj (d := n +
+        2) ν := by
     rw [centralProj, ← map_mul, ← map_mul, centralIdempotent_mul_comm]
   rw [Matrix.mulVec_mulVec, ← hcomm, ← Matrix.mulVec_mulVec, hblk_μc]
 
 end DualSchurAndMultiplicityOne
 
-/-! ## Section 3C (Part 2): Partial-Transpose Quadratic Form, Pullback Matrices, and Coherent Formula (1) -/
+/-! ## Section 3C (Part 2): Partial-Transpose Quadratic Form, Pullback Matrices, and Coherent
+Formula (1) -/
 
 end Lieb.Durfee

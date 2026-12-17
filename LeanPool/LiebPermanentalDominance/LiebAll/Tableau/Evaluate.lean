@@ -60,7 +60,8 @@ theorem Admissible.run (hu : Admissible u p z H) (t : ℕ) : Sound p z H t (run 
     intro i xs cs d h hb hd ht
     by_cases h' : xs.length + cs.flatten.length < t
     · simpa only [Encloses, extend, lengths_sum, ite_eq_left h'] using ih i xs cs d h hb hd h'
-    · simpa only [Encloses, extend, lengths_sum, ite_eq_right h'] using hu.step ih i xs cs d h hb hd ht
+    · simpa only [Encloses, extend, lengths_sum, ite_eq_right h'] using hu.step ih i xs cs d h hb
+        hd ht
 
 /-- A rational majorant for the absolute normalized character. -/
 @[expose] def bound (m : ℕ) (v : Table) : List ℕ → ℕ × ℕ

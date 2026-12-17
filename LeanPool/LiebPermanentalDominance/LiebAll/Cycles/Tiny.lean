@@ -19,7 +19,7 @@ open Lieb Tableau Finset Real
 
 variable {n l : ℕ} {t N A U : ℝ}
 
-private theorem rate_tiny (hN : 0 < N) (ht : 220 ≤ t*N) :
+private theorem rate_tiny (hN : 0 < N) (ht : 220 ≤ t * N) :
     linearRate N * (2/3*t) + pairRate (279849/5000000) N t 1 0 ≤ (2/3*t)^2 := by
   rw [linearRate, pairRate]
   apply le_trans (add_le_add_right (div_le_div_of_nonneg_right (min_le_left _ _)
@@ -28,8 +28,8 @@ private theorem rate_tiny (hN : 0 < N) (ht : 220 ≤ t*N) :
   field_simp
   nlinarith only [ht, sq_nonneg (t*N-220)]
 
-private theorem moment_tiny (μ : Nat.Partition n) (hkn : 3*l ≤ n)
-    (hl : 220 ≤ l) (ht : 200*l ≤ n) (hA : 0 ≤ A) (hA' : A ≤ 17)
+private theorem moment_tiny (μ : Nat.Partition n) (hkn : 3 * l ≤ n)
+    (hl : 220 ≤ l) (ht : 200 * l ≤ n) (hA : 0 ≤ A) (hA' : A ≤ 17)
     (hcap : ∀ x ∈ (YoungDiagram.ofPartition μ).cells, ((x.2 : ℝ) - x.1) ^ 2 ≤ A * n)
     (hu : contentSq μ ≤ U * (n : ℝ) ^ 2) :
     moment μ hkn ≤ exp l := by
@@ -48,7 +48,9 @@ private theorem moment_tiny (μ : Nat.Partition n) (hkn : 3*l ≤ n)
   apply hm.trans
   rw [← mul_one (l:ℝ), exp_nat_mul]
   apply pow_le_pow_left₀ (by positivity)
-  linarith only [Real.exp_one_gt_d9]
+  have hexp := Real.sum_le_exp_of_nonneg (show (0 : ℝ) ≤ 1 by norm_num) 3
+  norm_num [Finset.sum_range_succ, Nat.factorial] at hexp
+  exact le_trans (by norm_num) hexp
 
 private theorem exp_tiny : exp (1+1/15) ≤ 3 := by
   have h : upperExp scale 16 15 ≤ 3*scale := by decide +kernel
@@ -61,7 +63,7 @@ private theorem exp_tiny : exp (1+1/15) ≤ 3 := by
   exact hb
 
 theorem paid_tiny (μ : Nat.Partition n) (hl : l ≤ n) (hn : 961 ≤ n) (hl' : 220 ≤ l)
-    (ht : 200*l ≤ n) (hA : 0 ≤ A) (hA' : A ≤ 17)
+    (ht : 200 * l ≤ n) (hA : 0 ≤ A) (hA' : A ≤ 17)
     (hcap : ∀ x ∈ (YoungDiagram.ofPartition μ).cells, ((x.2 : ℝ) - x.1) ^ 2 ≤ A * n)
     (hu : contentSq μ ≤ U * (n : ℝ) ^ 2) :
     Paid μ hl (279849/5000000) 0 := by
@@ -80,7 +82,8 @@ theorem paid_tiny (μ : Nat.Partition n) (hl : l ≤ n) (hn : 961 ≤ n) (hl' : 
     rw [show 3*t-t = 2*t by ring] at h
     rw [one_mul, mul_one, pow_one]
     exact h.trans hm
-  apply paid_of_interval (r := 1) (D := 2*t) (G := 1) μ hl hl₀ hn (Nat.cast_pos.mpr hn₀) le_rfl ht₀ he.le he.ge
+  apply paid_of_interval (r := 1) (D := 2 * t) (G := 1) μ hl hl₀ hn
+    (Nat.cast_pos.mpr hn₀) le_rfl ht₀ he.le he.ge
     (by decide) (by norm_num) le_rfl (fun _ => 2/3*t) (fun _ _ => by positivity)
     _ (by positivity) (by simpa only [Nat.cast_one] using hs)
   · simp only [prod_range_one, mul_zero, zero_div, add_zero, Nat.cast_one, mul_one]

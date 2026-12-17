@@ -38,14 +38,14 @@ theorem budget_eq {q : Frac} (h : q.val ≤ 1) : (budget q).val = w q.val := by
   rw [budget, Frac.val_sub hq, Frac.val_mul, hlo,hhi,w]
   ring
 
-theorem first_contains (i : ℕ) (hl : (shift i).val ≤ x) (hu : x ≤ (shift (i+1)).val) :
+theorem first_contains (i : ℕ) (hl : (shift i).val ≤ x) (hu : x ≤ (shift (i + 1)).val) :
     (first i).Contains x 1 := by
   have hp : 0 < (shift i).val := Frac.pos_iff.mp (by simp [shift])
   unfold first
   exact ⟨hp, hl, hu, Frac.one.symm ▸ one_pos, Frac.one.le, Frac.one.ge, Frac.one.le, by simpa⟩
 
 theorem second_contains {i : ℕ} (hi : i < 512) (hl : (weight i).val ≤ q)
-    (hu : q ≤ (weight (i+1)).val) (he : x*q = w q) :
+    (hu : q ≤ (weight (i + 1)).val) (he : x * q = w q) :
     (second i).Contains x q := by
   have hp : 0 < (weight i).val := Frac.pos_iff.mp (by simp [weight])
   have hq := hp.trans_le hl
@@ -53,7 +53,6 @@ theorem second_contains {i : ℕ} (hi : i < 512) (hl : (weight i).val ≤ q)
   have hv : (weight (i+1)).val ≤ 1 := by
     have h : (weight (i+1)).le 1 = true := by
       apply decide_eq_true
-
       change (512+24*(i+1))*1 ≤ 1*12800
       omega
     exact (Frac.le_iff.mp h).trans_eq Frac.one

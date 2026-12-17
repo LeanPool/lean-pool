@@ -17,7 +17,7 @@ open scoped ComplexOrder
 variable {n : ℕ} {V : Mat n} {w : Fin n → ℂ}
 
 theorem product_thin (hd : ∀ i, (V * Vᴴ) i i = 1)
-    (p : ∀ i, Witness (‖(V *ᵥ w) i‖^2)) :
+    (p : ∀ i, Witness (‖(V *ᵥ w) i‖ ^ 2)) :
     exp (-Phase.energy w) * ((∏ i, (p i).G 1) *
       (thin (V * Vᴴ) (fun i => (p i).prob)).permanent.re) ≤
       (thin (V * Vᴴ) (fun i => (p i).t)).permanent.re := by
@@ -41,14 +41,14 @@ theorem product_thin (hd : ∀ i, (V * Vᴴ) i i = 1)
     (le_add_of_nonneg_right (sum_nonneg fun i _ => error_nonneg p hd i)) (exp_pos _).le
 
 theorem product_lower (hd : ∀ i, (V * Vᴴ) i i = 1)
-    (p : ∀ i, Witness (‖(V *ᵥ w) i‖^2)) :
+    (p : ∀ i, Witness (‖(V *ᵥ w) i‖ ^ 2)) :
     exp (-Phase.energy w) * ((∏ i, (p i).G 1) *
       (thin (V * Vᴴ) (fun i => (p i).prob)).permanent.re) ≤ (V * Vᴴ).permanent.re :=
   (product_thin hd p).trans (thin_le (posSemidef_self_mul_conjTranspose V) hd
     (fun i => (p i).ht) (fun i => (p i).hu))
 
 theorem deterministic (hd : ∀ i, (V * Vᴴ) i i = 1)
-    (p : ∀ i, Witness (‖(V *ᵥ w) i‖^2)) {q : Fin n → ℝ}
+    (p : ∀ i, Witness (‖(V *ᵥ w) i‖ ^ 2)) {q : Fin n → ℝ}
     (hq : ∀ i, 0 ≤ q i) (hu : ∀ i, q i ≤ (p i).prob)
     (f : Fin n → ℝ) (hf : ∀ i, exp (f i) ≤ (p i).G 1) :
     - Phase.energy w + (∑ i, f i) + log (thin (V * Vᴴ) q).permanent.re ≤

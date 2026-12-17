@@ -34,7 +34,7 @@ variable {n : ℕ} {d : Data}
       (lower top (lower (a*B-2*f) (upper ((a*a-2)*e) ((a*a-2)*f))))
   | _ => box (upper (-top) (-(ofInt (j+1)))) top
 
-theorem Bounds.generalMoments {p : Nat.Partition (n+1)} {z : ℝ} (hb : d.Bounds p z) (j : ℕ) :
+theorem Bounds.generalMoments {p : Nat.Partition (n + 1)} {z : ℝ} (hb : d.Bounds p z) (j : ℕ) :
     (d.generalMoments j).Contains ↑(starMean p z (fun x => starValue x j)) := by
   match j with
   | 0 =>

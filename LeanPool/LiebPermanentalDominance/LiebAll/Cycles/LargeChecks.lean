@@ -62,7 +62,7 @@ private theorem checked925 : largeChunk 925 18 = true := by decide +kernel
 private theorem checked943 : largeChunk 943 18 = true := by decide +kernel
 
 theorem largeTest_eq_true {n h : ℕ} (hl : 529 ≤ n) (hu : n ≤ 960)
-    (hh : 12 ≤ h) (hs : h*h ≤ n) : largeTest n h = true := by
+    (hh : 12 ≤ h) (hs : h * h ≤ n) : largeTest n h = true := by
   have h31 : h < 31 := by
     by_contra! h'
     have := (Nat.mul_le_mul h' h').trans hs

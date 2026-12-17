@@ -27,7 +27,9 @@ open Lieb
 
 private theorem choose_mid {q : Prop} [Decidable q] {c d : Mid}
     (hc : c.Checked) (hd : d.Checked) : (if q then c else d).Checked := by
-  split <;> assumption
+  by_cases hq : q
+  · rw [ite_eq_left hq]; exact hc
+  · rw [ite_eq_right hq]; exact hd
 
 theorem midFor_checked (n h : ℕ) : (midFor n h).Checked := by
   unfold midFor
@@ -63,15 +65,15 @@ theorem midFor_checked (n h : ℕ) : (midFor n h).Checked := by
   · exact ⟨check528, cell528b5_check, front528⟩
   · exact ⟨check528, cell528b7_check, front528⟩
 
-theorem immanant_le_mid {n h : ℕ} (hn : 220 ≤ n) (hu : n ≤ 528) (hsq : h*h ≤ n)
+theorem immanant_le_mid {n h : ℕ} (hn : 220 ≤ n) (hu : n ≤ 528) (hsq : h * h ≤ n)
     (p : Nat.Partition n) {A : Matrix (Fin n) (Fin n) ℂ} (hdiag : ∀ i, A i i = 1)
     {H x : ℝ} (hH : 0 ≤ H) (hx : 0 ≤ x)
-    (hsigned : SignedHypothesis A H x (15/4) (matchCap n))
+    (hsigned : SignedHypothesis A H x (15 / 4) (matchCap n))
     (hA : ∀ y ∈ (YoungDiagram.ofPartition p).cells,
-      ((y.2 : ℝ) - y.1)^2 ≤ (midFor n h).cell.A / (Cell.scale : ℝ) * n)
-    (hU : Tableau.contentSq p ≤ (midFor n h).cell.U / (Cell.scale : ℝ) * (n : ℝ)^2)
-    (hG : (midFor n h).cell.G / (Cell.scale : ℝ) * (n : ℝ)^3 ≤ (contentSum p : ℝ)^2)
-    (hZ : (n.factorial : ℝ) / (sytCount (YoungDiagram.ofPartition p) : ℝ)^2 ≤
+      ((y.2 : ℝ) - y.1) ^ 2 ≤ (midFor n h).cell.A / (Cell.scale : ℝ) * n)
+    (hU : Tableau.contentSq p ≤ (midFor n h).cell.U / (Cell.scale : ℝ) * (n : ℝ) ^ 2)
+    (hG : (midFor n h).cell.G / (Cell.scale : ℝ) * (n : ℝ) ^ 3 ≤ (contentSum p : ℝ) ^ 2)
+    (hZ : (n.factorial : ℝ) / (sytCount (YoungDiagram.ofPartition p) : ℝ) ^ 2 ≤
       Real.exp ((midFor n h).cell.Z / (Cell.scale : ℝ) * n))
     (hE : ∀ j ≤ 20, Tableau.mass p j ≤ Tableau.ratio ((midFor n h).cell.initial j))
     (hs : ∀ k, 1 ≤ k → k ≤ 10 → units * shortCoeff p (matchCap n k) k ≤

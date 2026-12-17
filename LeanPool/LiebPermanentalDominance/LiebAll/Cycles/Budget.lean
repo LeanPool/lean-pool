@@ -41,9 +41,9 @@ private theorem geometric (l n : ℕ) (d : ℝ) :
 
 theorem paid_of_product (μ : Nat.Partition n) (hl : l ≤ n) (hn : 2 ≤ n)
     (hβ : 0 < β) (hr : 0 < r) (hD : 0 < D) {M : ℝ} (hM : 0 ≤ M)
-    (hs : (supportMass μ hl * n^l)^r * D^l ≤ exp (G*l*r))
-    (hm : ∀ k, (tilted n l k β)^r ≤ M^l)
-    (he : M * exp ((G+1/15)*r + 2*d*n*r/l) ≤ D)
+    (hs : (supportMass μ hl * n ^ l) ^ r * D ^ l ≤ exp (G * l * r))
+    (hm : ∀ k, (tilted n l k β) ^ r ≤ M ^ l)
+    (he : M * exp ((G + 1 / 15) * r + 2 * d * n * r / l) ≤ D)
     (hl' : 0 < l) : Paid μ hl β d := by
   intro k
   have hp := support_nonneg μ hl
@@ -70,12 +70,12 @@ theorem paid_of_product (μ : Nat.Partition n) (hl : l ≤ n) (hn : 2 ≤ n)
 
 theorem paid_of_interval (μ : Nat.Partition n) (hl : l ≤ n) (hl' : 0 < l)
     (hn : 961 ≤ n) (hN : 0 < N) (hNn : N ≤ n)
-    (hp : 0 < p) (hpl : p*n ≤ l) (hq : (l:ℝ) ≤ q*n)
+    (hp : 0 < p) (hpl : p * n ≤ l) (hq : (l : ℝ) ≤ q * n)
     (hr : 0 < r) (hβ : 0 < β) (hd : 0 ≤ d)
     (F : ℕ → ℝ) (hf : ∀ j < r, 0 ≤ F j)
-    (hstep : ∀ j < r, linearRate N * F j + pairRate β N q r j ≤ (F j)^2)
-    (hD : 0 < D) (hs : (supportMass μ hl * n^l)^r * D^l ≤ exp (G*l*r))
-    (he : (∏ j ∈ range r, F j) * exp ((G+1/15+2*d/p)*r) ≤ D) :
+    (hstep : ∀ j < r, linearRate N * F j + pairRate β N q r j ≤ (F j) ^ 2)
+    (hD : 0 < D) (hs : (supportMass μ hl * n ^ l) ^ r * D ^ l ≤ exp (G * l * r))
+    (he : (∏ j ∈ range r, F j) * exp ((G + 1 / 15 + 2 * d / p) * r) ≤ D) :
     Paid μ hl β d := by
   have hM : 0 ≤ ∏ j ∈ range r, F j := prod_nonneg fun j hj => hf j (mem_range.mp hj)
   apply paid_of_product μ hl (by omega) hβ hr hD hM hs

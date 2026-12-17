@@ -33,13 +33,13 @@ theorem product_eq (f : ℕ → ℕ) (r : ℕ) : (product f r : ℝ) = ∏ i ∈
   (x.2 + x.1, x.2)
 
 @[expose] def stepTest (A U s N r g : ℕ) : Bool :=
-  decide (s*N + 1000 ≤ (N-1)*1000) &&
+  decide (s * N + 1000 ≤ (N - 1) * 1000) &&
   decide (product (fun j => (step A U s N r j).1) r * scale ≤
     product (fun j => (step A U s N r j).2) r * lower (g*r) 1000000)
 
 variable {n l A U s N r g : ℕ} {p q : ℝ}
 
-private theorem index_bounds (hN : 0 < N) (hs : s*N + 1000 ≤ (N-1)*1000) {j : ℕ}
+private theorem index_bounds (hN : 0 < N) (hs : s * N + 1000 ≤ (N - 1) * 1000) {j : ℕ}
     (hj : j < r) :
     (fraction s*N+1)*(j+1) ≤ index s N r j*(r:ℝ) ∧ index s N r j < N := by
   have hr : 0 < r := by omega
@@ -53,11 +53,11 @@ private theorem index_bounds (hN : 0 < N) (hs : s*N + 1000 ≤ (N-1)*1000) {j : 
   unfold index ceilDiv
   rw [Nat.div_lt_iff_lt_mul (by positivity)]
   have h₂ := Nat.mul_le_mul hs (show j+1 ≤ r by omega)
-  have h₃ : (N-1)*1000*r + 1000*r = N*(1000*r) := by
-    rw [← Nat.add_mul, show (N-1)*1000+1000 = N*1000 by omega, Nat.mul_assoc]
+  have h₃ : (N - 1) * 1000*r + 1000*r = N*(1000*r) := by
+    rw [← Nat.add_mul, show (N - 1) * 1000+1000 = N*1000 by omega, Nat.mul_assoc]
   omega
 
-private theorem step_ge (hN : 0 < N) (hs : s*N + 1000 ≤ (N-1)*1000) {j : ℕ}
+private theorem step_ge (hN : 0 < N) (hs : s * N + 1000 ≤ (N - 1) * 1000) {j : ℕ}
     (hj : j < r) (A U : ℕ) :
     0 < (step A U s N r j).2 ∧
     1+intervalRate N N (coeff A) (coeff U) 0 (index s N r j) ≤ ratio (step A U s N r j) := by
@@ -87,9 +87,9 @@ private theorem step_product (hN : 0 < N) (h : stepTest A U s N r g = true) :
 
 theorem growth_checked (μ : Nat.Partition n) (hl : l ≤ n) (hl' : 220 ≤ l)
     (hN : 0 < N) (hNn : N ≤ n)
-    (hp : 0 < p) (hpl : p*n ≤ l) (hq : (l:ℝ) ≤ q*n)
+    (hp : 0 < p) (hpl : p * n ≤ l) (hq : (l : ℝ) ≤ q * n)
     (hq' : 0 ≤ q) (hs : q < fraction s) (hs' : fraction s ≤ 1)
-    (hr : 0 < r) (hU : 1/6 ≤ coeff U)
+    (hr : 0 < r) (hU : 1 / 6 ≤ coeff U)
     (hcap : ∀ x ∈ (YoungDiagram.ofPartition μ).cells, ((x.2 : ℝ) - x.1) ^ 2 ≤ coeff A * n)
     (hu : contentSq μ ≤ coeff U * (n : ℝ) ^ 2)
     (h : stepTest A U s N r g = true) :

@@ -5,54 +5,21 @@ Authors: Dmitriy Kunisky
 -/
 module
 
-public import LeanPool.LiebPermanentalDominance.LiebAll.Shift.Grid
+public import LeanPool.LiebPermanentalDominance.LiebAll.Shift.Checked.Rows00To04
+public import LeanPool.LiebPermanentalDominance.LiebAll.Shift.Checked.Rows05To09
+public import LeanPool.LiebPermanentalDominance.LiebAll.Shift.Checked.Rows10To14
+public import LeanPool.LiebPermanentalDominance.LiebAll.Shift.Checked.Rows15To19
+public import LeanPool.LiebPermanentalDominance.LiebAll.Shift.Checked.Rows20To24
+public import LeanPool.LiebPermanentalDominance.LiebAll.Shift.Checked.Rows25To29
+public import LeanPool.LiebPermanentalDominance.LiebAll.Shift.Checked.Rows30To34
+public import LeanPool.LiebPermanentalDominance.LiebAll.Shift.Checked.Rows35To39
 import Mathlib.Tactic.IntervalCases
 
 /-! # Kernel checks of the radial corrections -/
 
 public section
-namespace Lieb.Shift
 
-theorem pass0 : (row 0).pass = true := by decide +kernel
-theorem pass1 : (row 1).pass = true := by decide +kernel
-theorem pass2 : (row 2).pass = true := by decide +kernel
-theorem pass3 : (row 3).pass = true := by decide +kernel
-theorem pass4 : (row 4).pass = true := by decide +kernel
-theorem pass5 : (row 5).pass = true := by decide +kernel
-theorem pass6 : (row 6).pass = true := by decide +kernel
-theorem pass7 : (row 7).pass = true := by decide +kernel
-theorem pass8 : (row 8).pass = true := by decide +kernel
-theorem pass9 : (row 9).pass = true := by decide +kernel
-theorem pass10 : (row 10).pass = true := by decide +kernel
-theorem pass11 : (row 11).pass = true := by decide +kernel
-theorem pass12 : (row 12).pass = true := by decide +kernel
-theorem pass13 : (row 13).pass = true := by decide +kernel
-theorem pass14 : (row 14).pass = true := by decide +kernel
-theorem pass15 : (row 15).pass = true := by decide +kernel
-theorem pass16 : (row 16).pass = true := by decide +kernel
-theorem pass17 : (row 17).pass = true := by decide +kernel
-theorem pass18 : (row 18).pass = true := by decide +kernel
-theorem pass19 : (row 19).pass = true := by decide +kernel
-theorem pass20 : (row 20).pass = true := by decide +kernel
-theorem pass21 : (row 21).pass = true := by decide +kernel
-theorem pass22 : (row 22).pass = true := by decide +kernel
-theorem pass23 : (row 23).pass = true := by decide +kernel
-theorem pass24 : (row 24).pass = true := by decide +kernel
-theorem pass25 : (row 25).pass = true := by decide +kernel
-theorem pass26 : (row 26).pass = true := by decide +kernel
-theorem pass27 : (row 27).pass = true := by decide +kernel
-theorem pass28 : (row 28).pass = true := by decide +kernel
-theorem pass29 : (row 29).pass = true := by decide +kernel
-theorem pass30 : (row 30).pass = true := by decide +kernel
-theorem pass31 : (row 31).pass = true := by decide +kernel
-theorem pass32 : (row 32).pass = true := by decide +kernel
-theorem pass33 : (row 33).pass = true := by decide +kernel
-theorem pass34 : (row 34).pass = true := by decide +kernel
-theorem pass35 : (row 35).pass = true := by decide +kernel
-theorem pass36 : (row 36).pass = true := by decide +kernel
-theorem pass37 : (row 37).pass = true := by decide +kernel
-theorem pass38 : (row 38).pass = true := by decide +kernel
-theorem pass39 : (row 39).pass = true := by decide +kernel
+namespace Lieb.Shift
 
 theorem pass_all (i : ℕ) (hi : i < 40) : (row i).pass = true := by
   interval_cases i

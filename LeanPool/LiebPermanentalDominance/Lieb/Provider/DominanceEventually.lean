@@ -63,10 +63,12 @@ theorem exists_normImmanant_le_permanent :
     rw [hcol]
     exact hparts _ (rowLen_mem_parts_ofPartition p hi)
   have hnotwide : ¬ ((YoungDiagram.ofPartition p).colLen 0 ≤ 2 ∨
-      20 * ((YoungDiagram.ofPartition p).colLen 0 - 1) ≤ (YoungDiagram.ofPartition p).rowLen 0) := by
+      20 * ((YoungDiagram.ofPartition p).colLen 0 - 1) ≤
+        (YoungDiagram.ofPartition p).rowLen 0) := by
     intro hwide
     exact not_lt.mpr (Lieb.normImmanant_le_permanent_of_wide_twenty n A hA p hwide) hp_gt
-  have hW_lt : (YoungDiagram.ofPartition p).rowLen 0 < 20 * (YoungDiagram.ofPartition p).colLen 0 := by
+  have hW_lt : (YoungDiagram.ofPartition p).rowLen 0 < 20 *
+    (YoungDiagram.ofPartition p).colLen 0 := by
     omega
   have hcol_le_sqrt : ((YoungDiagram.ofPartition p).colLen 0 : ℝ) ≤ Real.sqrt (n : ℝ) := by
     rw [Real.le_sqrt (Nat.cast_nonneg _) (Nat.cast_nonneg _), sq]

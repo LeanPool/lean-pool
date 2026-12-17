@@ -5,45 +5,17 @@ Authors: Dmitriy Kunisky
 -/
 module
 
-public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Orders850
-public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Window
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Verify850.EarlyWindows
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Verify850.Front
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Verify850.LateWindows
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Verify850.Medium
+public import LeanPool.LiebPermanentalDominance.LiebAll.Cycles.Verify850.MiddleWindows
 
 /-! # Verification for the order band ending at 850 -/
 
 public section
 
 namespace LiebAll.Cycles.Bands
-
-theorem check850 : mediumCheck to850 targets850 = true := by decide +kernel
-
-private theorem front850_first :
-    (List.range 35).all (frontCheck to850 targets850) = true := by
-  decide +kernel
-
-private theorem front850_last :
-    (List.range 35).all (fun j => frontCheck to850 targets850 (j+35)) = true := by
-  decide +kernel
-
-theorem front850 (j : ℕ) (hj : j < 70) : frontCheck to850 targets850 j = true := by
-  by_cases h : j < 35
-  · exact List.all_eq_true.mp front850_first j (List.mem_range.mpr h)
-  have h' := List.all_eq_true.mp front850_last (j-35) (List.mem_range.mpr (by omega))
-  simpa only [Nat.sub_add_cancel (by omega : 35 ≤ j)] using h'
-
-private theorem scan850_21 : cell850.window targets850 21 180 = true := by
-  decide +kernel
-
-private theorem scan850_201 : cell850.window targets850 201 180 = true := by
-  decide +kernel
-
-private theorem scan850_381 : cell850.window targets850 381 180 = true := by
-  decide +kernel
-
-private theorem scan850_561 : cell850.window targets850 561 180 = true := by
-  decide +kernel
-
-private theorem scan850_741 : cell850.window targets850 741 110 = true := by
-  decide +kernel
 
 theorem cell850_check : cell850.check targets850 = true := by
   apply Cell.check_of_covers (by decide +kernel) (by decide +kernel)

@@ -38,7 +38,8 @@ variable (u : Input) (v : T)
   | m :: t =>
     let init := (v (m-1) t 0).1
     if d = 0 then add init (divide (neg (times q.sum init)) u.lo u.hi)
-    else add (embed ((u.moments d).product (decode init))) (divide (neg (wideJoins v 0 q d)) u.lo u.hi)
+    else add (embed ((u.moments d).product (decode init))) (divide (neg
+      (wideJoins v 0 q d)) u.lo u.hi)
 
 @[expose] def lead (r : ℕ) (q : List ℕ) (d : ℕ) : Wide :=
   match r with

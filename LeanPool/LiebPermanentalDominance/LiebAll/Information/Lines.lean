@@ -29,7 +29,7 @@ open Gaussian Scalar
 variable {i : ℕ} {t : ℝ}
 
 theorem endpoints (hi : OnGrid i) :
-    0 < (point i).val ∧ (point i).val < (point (i+1)).val ∧ (point (i+1)).val < 1 := by
+    0 < (point i).val ∧ (point i).val < (point (i + 1)).val ∧ (point (i + 1)).val < 1 := by
   have hl := hi.1
   have hr := hi.2
   simp only [point, Frac.val_mk]
@@ -37,10 +37,10 @@ theorem endpoints (hi : OnGrid i) :
   exact ⟨by positivity, div_lt_div_of_pos_right (by norm_cast; omega) hg,
     (div_lt_one hg).mpr (by exact_mod_cast hr)⟩
 
-theorem digit_le (hi : OnGrid i) (hl : (point i).val ≤ t) (hh : t ≤ (point (i+1)).val)
+theorem digit_le (hi : OnGrid i) (hl : (point i).val ≤ t) (hh : t ≤ (point (i + 1)).val)
     (k : ℕ) : k.factorial * (digit i k).val ≤ inverseMass k t := by
   obtain ⟨h₁,h₂,h₃⟩ := endpoints hi
-  let u := (1-(point i).val)/(point (i+1)).val
+  let u := (1-(point i).val)/(point (i + 1)).val
   have hu : 0 < u := div_pos (sub_pos.mpr (h₂.trans h₃)) (h₁.trans h₂)
   have hg : 0 < (grid:ℝ) := by unfold grid; positivity
   have he : ((i+1:ℕ):ℝ) * u = (↑(grid-i : ℕ) : ℝ) := by
@@ -74,7 +74,9 @@ theorem three : (3 : Frac).val = 3 := by simpa using Frac.val_lit 3
 
 theorem tailPoint_spec (l v : Frac) :
     (tailPoint l v).val ≤ 1 ∧ (tailPoint l v).val^2 ≤ v.val := by
-  have h : 0 < (1+3*l).val := by rw [Frac.val_add, Frac.one]; exact add_pos_of_pos_of_nonneg one_pos (Frac.nonneg _)
+  have h : 0 < (1 + 3 * l).val := by
+    rw [Frac.val_add, Frac.one]
+    exact add_pos_of_pos_of_nonneg one_pos (Frac.nonneg _)
   simp only [tailPoint]
   split
   · rename_i ha
@@ -89,7 +91,7 @@ theorem tailPoint_spec (l v : Frac) :
     exact ⟨hu, by nlinarith [min_le_left v.val (1:ℝ)]⟩
 
 theorem makeLine_sound (hi : OnGrid i) (v : Frac) (hl : (point i).val ≤ t)
-    (hh : t ≤ (point (i+1)).val) :
+    (hh : t ≤ (point (i + 1)).val) :
     Radial (test t (makeLine i v).m.val (makeLine i v).v.val) := by
   obtain ⟨h₁,h₂,h₃⟩ := endpoints hi
   have ht := h₁.trans_le hl

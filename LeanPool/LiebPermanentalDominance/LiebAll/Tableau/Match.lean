@@ -111,7 +111,8 @@ private theorem group4 (n h : ℕ)
     (h51 : R 51 cell288b4 targets323)
     (h52 : R 52 cell288b6 targets323)
     (h53 : R 53 cell288b6 targets323) :
-    let z := (if 100*h ≤ 81*n then ⟨cell288b4, to323, targets323⟩ else ⟨cell288b6, to323, targets323⟩ : Mid)
+    let z := (if 100*h ≤ 81*n then ⟨cell288b4, to323, targets323⟩ else ⟨cell288b6, to323,
+      targets323⟩ : Mid)
     R (if 2500*h ≤ 1521*n then 48 else
       if 2500*h ≤ 1681*n then 49 else
       if 2500*h ≤ 1849*n then 50 else
@@ -129,7 +130,8 @@ private theorem group5 (n h : ℕ)
     (h58 : R 58 cell323b7 targets323)
     (h59 : R 59 cell323b7 targets323)
     (h60 : R 60 cell323b7 targets323) :
-    let z := (if 100*h ≤ 81*n then ⟨cell323b4, to323, targets323⟩ else ⟨cell323b7, to323, targets323⟩ : Mid)
+    let z := (if 100*h ≤ 81*n then ⟨cell323b4, to323, targets323⟩ else ⟨cell323b7, to323,
+      targets323⟩ : Mid)
     R (if 2500*h ≤ 1521*n then 54 else
       if 2500*h ≤ 1681*n then 55 else
       if 2500*h ≤ 1849*n then 56 else
@@ -149,7 +151,8 @@ private theorem group8 (n h : ℕ)
     (h82 : R 82 cell440b7 targets440)
     (h83 : R 83 cell440b7 targets440)
     (h84 : R 84 cell440b7 targets440) :
-    let z := (if 100*h ≤ 81*n then ⟨cell440b4, to440, targets440⟩ else ⟨cell440b7, to440, targets440⟩ : Mid)
+    let z := (if 100*h ≤ 81*n then ⟨cell440b4, to440, targets440⟩ else ⟨cell440b7, to440,
+      targets440⟩ : Mid)
     R (if 2500*h ≤ 1369*n then 77 else
       if 2500*h ≤ 1521*n then 78 else
       if 2500*h ≤ 1681*n then 79 else
@@ -170,7 +173,8 @@ private theorem group9 (n h : ℕ)
     (h90 : R 90 cell484b5 targets528)
     (h91 : R 91 cell484b7 targets528)
     (h92 : R 92 cell484b7 targets528) :
-    let z := (if 2500*h ≤ 2209*n then ⟨cell484b5, to528, targets528⟩ else ⟨cell484b7, to528, targets528⟩ : Mid)
+    let z := (if 2500*h ≤ 2209*n then ⟨cell484b5, to528, targets528⟩ else ⟨cell484b7, to528,
+      targets528⟩ : Mid)
     R (if 2500*h ≤ 1369*n then 85 else
       if 2500*h ≤ 1521*n then 86 else
       if 2500*h ≤ 1681*n then 87 else
@@ -191,7 +195,8 @@ private theorem group10 (n h : ℕ)
     (h98 : R 98 cell528b5 targets528)
     (h99 : R 99 cell528b7 targets528)
     (h100 : R 100 cell528b7 targets528) :
-    let z := (if 2500*h ≤ 2209*n then ⟨cell528b5, to528, targets528⟩ else ⟨cell528b7, to528, targets528⟩ : Mid)
+    let z := (if 2500*h ≤ 2209*n then ⟨cell528b5, to528, targets528⟩ else ⟨cell528b7, to528,
+      targets528⟩ : Mid)
     R (if 2500*h ≤ 1369*n then 93 else
       if 2500*h ≤ 1521*n then 94 else
       if 2500*h ≤ 1681*n then 95 else
@@ -301,7 +306,8 @@ theorem mid_match (hn : 220 ≤ n)
   refine liftMid R ?_ ?_
   · exact choose R h24 (choose R h25 (choose R h26 (choose R h27 (choose R h28 (h29)))))
   refine liftMid R ?_ ?_
-  · exact choose R h30 (choose R h31 (choose R h32 (choose R h33 (choose R h34 (choose R h35 (h36))))))
+  · exact choose R h30 (choose R h31 (choose R h32 (choose R h33 (choose R h34 (choose R h35
+      (h36))))))
   refine liftMid R ?_ ?_
   · exact choose R h37 (choose R h38 (choose R h39 (choose R h40 (h41))))
   refine liftMid R ?_ ?_
@@ -311,9 +317,11 @@ theorem mid_match (hn : 220 ≤ n)
   refine liftMid R ?_ ?_
   · exact group5 R n (h*h) h54 h55 h56 h57 h58 h59 h60
   refine liftMid R ?_ ?_
-  · exact choose R h61 (choose R h62 (choose R h63 (choose R h64 (choose R h65 (choose R h66 (choose R h67 (h68)))))))
+  · exact choose R h61 (choose R h62 (choose R h63 (choose R h64 (choose R h65 (choose R h66
+      (choose R h67 (h68)))))))
   refine liftMid R ?_ ?_
-  · exact choose R h69 (choose R h70 (choose R h71 (choose R h72 (choose R h73 (choose R h74 (choose R h75 (h76)))))))
+  · exact choose R h69 (choose R h70 (choose R h71 (choose R h72 (choose R h73 (choose R h74
+      (choose R h75 (h76)))))))
   refine liftMid R ?_ ?_
   · exact group8 R n (h*h) h77 h78 h79 h80 h81 h82 h83 h84
   refine liftMid R ?_ ?_

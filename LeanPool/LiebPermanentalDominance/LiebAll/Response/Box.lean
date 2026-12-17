@@ -108,7 +108,8 @@ theorem Contains.penalty_ge (h : d.Contains x q) :
   have hc : q*(15/4-q) ≤ d.h.val*(15/4-d.h.val) := by
     nlinarith [mul_nonneg (sub_nonneg.mpr h.hh) (show 0 ≤ 15/4-q-d.h.val by
       linarith [h.hh,h.hu])]
-  exact mul_le_mul (mul_le_mul_of_nonneg_left (show Frame.ratio q^2-1 ≤ Frame.ratio d.l.val^2-1 by nlinarith) hα.le) hc
+  have hratio : Frame.ratio q ^ 2 - 1 ≤ Frame.ratio d.l.val ^ 2 - 1 := by nlinarith
+  exact mul_le_mul (mul_le_mul_of_nonneg_left hratio hα.le) hc
     (mul_nonneg hq (by linarith [h.hh,h.hu])) (mul_nonneg hα.le (by nlinarith))
 
 theorem Contains.loss_ge (h : d.Contains x q) :

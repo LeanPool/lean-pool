@@ -45,7 +45,7 @@ theorem immanant_le_of_width (p : Nat.Partition n) (he : (ofPartition p).colLen 
       Short p (midFor n h).cell (midFor n h).target)
     {A : Matrix (Fin n) (Fin n) ℂ} (hdiag : ∀ i, A i i = 1)
     {H x : ℝ} (hH : 0 ≤ H) (hx : 0 ≤ x)
-    (hsigned : SignedHypothesis A H x (15/4) (matchCap n)) :
+    (hsigned : SignedHypothesis A H x (15 / 4) (matchCap n)) :
     ∃ m : ℕ, n ≤ m ∧ (normImmanant p A).re ≤ exp (H + envelope m x) := by
   obtain ⟨hs,hd,hA,hU,hG,hZ⟩ := valid_of_width p he hl hu hh hrow hwide
   by_cases hn : n ≤ 219

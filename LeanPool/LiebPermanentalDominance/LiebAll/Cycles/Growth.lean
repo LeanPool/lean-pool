@@ -20,7 +20,7 @@ open Lieb Tableau Finset Real
 variable {n l k i j r N : ℕ} {A U p q s g Z : ℝ}
 
 theorem intervalRate_mono_zero (hN : 0 < N) (hNn : N ≤ n)
-    (hA : 0 ≤ A) (hU : 1/6 ≤ U) (hi : (i:ℝ)/n ≤ (k:ℝ)/N) (hk : k < N) :
+    (hA : 0 ≤ A) (hU : 1 / 6 ≤ U) (hi : (i : ℝ) / n ≤ (k : ℝ) / N) (hk : k < N) :
     intervalRate n n A U 0 i ≤ intervalRate N N A U 0 k := by
   simp only [intervalRate, mul_zero, zero_div, sub_zero]
   apply growthRate_mono hA (add_nonneg (sub_nonneg.mpr hU) (by positivity))
@@ -35,9 +35,9 @@ private theorem ceil_le (hN : 0 < N) (hNn : N ≤ n) (hs : 0 ≤ s) :
     (by gcongr; exact (one_le_div (Nat.cast_pos.mpr hN)).mpr (by exact_mod_cast hNn))
 
 private theorem rate_le (hN : 0 < N) (hNn : N ≤ n)
-    (hA : 0 ≤ A) (hU : 1/6 ≤ U) (hr : 0 < r) (hs : 0 ≤ s)
-    (hij : i*r < (j+1)*⌈s*n⌉₊)
-    (hjk : (s*N+1)*(j+1) ≤ k*(r:ℝ)) (hk : k < N) :
+    (hA : 0 ≤ A) (hU : 1 / 6 ≤ U) (hr : 0 < r) (hs : 0 ≤ s)
+    (hij : i * r < (j + 1) * ⌈s * n⌉₊)
+    (hjk : (s * N + 1) * (j + 1) ≤ k * (r : ℝ)) (hk : k < N) :
     intervalRate n n A U 0 i ≤ intervalRate N N A U 0 k := by
   have hn := hN.trans_le hNn
   apply intervalRate_mono_zero hN hNn hA hU _ hk
@@ -49,14 +49,14 @@ private theorem rate_le (hN : 0 < N) (hNn : N ≤ n)
 
 theorem growth_interval (μ : Nat.Partition n) (hl : l ≤ n) (hl' : 220 ≤ l)
     (hN : 0 < N) (hNn : N ≤ n)
-    (hp : 0 < p) (hpl : p*n ≤ l) (hq : (l:ℝ) ≤ q*n)
+    (hp : 0 < p) (hpl : p * n ≤ l) (hq : (l : ℝ) ≤ q * n)
     (hq' : 0 ≤ q) (hs : q < s) (hs' : s ≤ 1)
-    (hr : 0 < r) (hA : 0 ≤ A) (hU : 1/6 ≤ U)
+    (hr : 0 < r) (hA : 0 ≤ A) (hU : 1 / 6 ≤ U)
     (hcap : ∀ x ∈ (YoungDiagram.ofPartition μ).cells, ((x.2 : ℝ) - x.1) ^ 2 ≤ A * n)
     (hu : contentSq μ ≤ U * (n : ℝ) ^ 2)
-    (K : ℕ → ℕ) (hk : ∀ j < r, (s*N+1)*(j+1) ≤ K j*(r:ℝ) ∧ K j < N)
-    (G : ℕ → ℝ) (hG : ∀ j < r, 1+intervalRate N N A U 0 (K j) ≤ G j)
-    (hg : 0 ≤ g) (hg' : (∏ j ∈ range r, G j) ≤ exp (g*r)) :
+    (K : ℕ → ℕ) (hk : ∀ j < r, (s * N + 1) * (j + 1) ≤ K j * (r : ℝ) ∧ K j < N)
+    (G : ℕ → ℝ) (hG : ∀ j < r, 1 + intervalRate N N A U 0 (K j) ≤ G j)
+    (hg : 0 ≤ g) (hg' : (∏ j ∈ range r, G j) ≤ exp (g * r)) :
     (supportMass μ hl * n^l)^r * (∏ j ∈ range r, floorRate q s r j)^l ≤
       exp (g*(s/p+1/220)*l*r) := by
   have hn := hN.trans_le hNn
@@ -68,7 +68,8 @@ theorem growth_interval (μ : Nat.Partition n) (hl : l ≤ n) (hl' : 220 ≤ l)
     · field_simp
       linarith only [mul_le_mul_of_nonneg_left hpl hs₀]
     · linarith only [show (220:ℝ) ≤ l by exact_mod_cast hl']
-  have hk₁ : ⌈s*n⌉₊ ≤ n := Nat.ceil_le.mpr (by simpa using mul_le_mul_of_nonneg_right hs' (Nat.cast_nonneg n))
+  have hk₁ : ⌈s * n⌉₊ ≤ n := Nat.ceil_le.mpr (by
+    simpa using mul_le_mul_of_nonneg_right hs' (Nat.cast_nonneg n))
   have hk₂ := Nat.le_ceil (s*n)
   have hk₃ : l ≤ ⌈s*n⌉₊ := Nat.cast_le (α := ℝ) |>.mp
     ((hq.trans (mul_le_mul_of_nonneg_right hs.le (Nat.cast_nonneg n))).trans hk₂)
@@ -91,9 +92,9 @@ theorem growth_interval (μ : Nat.Partition n) (hl : l ≤ n) (hl' : 220 ≤ l)
   linarith only [mul_le_mul_of_nonneg_right hc (by positivity : 0 ≤ g*r)]
 
 theorem hook_interval (μ : Nat.Partition n) (hl : l ≤ n) (hl' : 0 < l)
-    (hp : 0 < p) (hpl : p*n ≤ l) (hq : (l:ℝ) ≤ q*n)
+    (hp : 0 < p) (hpl : p * n ≤ l) (hq : (l : ℝ) ≤ q * n)
     (hq' : 0 ≤ q) (hs : q < 1) (hr : 0 < r)
-    (hZ : 0 ≤ Z) (hz : moment μ le_rfl ≤ exp (Z*n)) :
+    (hZ : 0 ≤ Z) (hz : moment μ le_rfl ≤ exp (Z * n)) :
     (supportMass μ hl * n^l)^r * (∏ j ∈ range r, floorRate q 1 r j)^l ≤
       exp (Z/p*l*r) := by
   apply (normalized_support μ hl hl' le_rfl hl hr hq hq' hs (by simp)).trans
@@ -103,8 +104,8 @@ theorem hook_interval (μ : Nat.Partition n) (hl : l ≤ n) (hl' : 0 < l)
   linarith only [mul_le_mul_of_nonneg_right hpl (by positivity : 0 ≤ Z)]
 
 theorem final_interval (μ : Nat.Partition n) (hl : l ≤ n) (hl' : 0 < l)
-    (hp : 0 < p) (hpl : p*n ≤ l) (r : ℕ)
-    (hZ : 0 ≤ Z) (hz : moment μ le_rfl ≤ exp (Z*n)) :
+    (hp : 0 < p) (hpl : p * n ≤ l) (r : ℕ)
+    (hZ : 0 ≤ Z) (hz : moment μ le_rfl ≤ exp (Z * n)) :
     (supportMass μ hl * n^l)^r * (1:ℝ)^l ≤ exp ((Z+1)/p*l*r) := by
   rw [one_pow, mul_one]
   apply (pow_le_pow_left₀ (mul_nonneg (support_nonneg μ hl) (by positivity))

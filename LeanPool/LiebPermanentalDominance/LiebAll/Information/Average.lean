@@ -18,7 +18,7 @@ variable {n : ℕ} {t l h m v R : ℝ}
 
 @[expose] noncomputable def penalty (h : ℝ) := 1 + 1/(1-2*h/5)
 
-@[expose] def Deletion (A : Mat (n+2)) : Prop :=
+@[expose] def Deletion (A : Mat (n + 2)) : Prop :=
   ∀ {t : ℝ}, 0 < t → t < 1 → ∀ (i : Fin (n+2)) (j : Fin (n+1)),
     1 - penalty t * (1 - (pathDelRatio A i t + pathDelRatio A (i.succAbove j) t)/2) ≤
       pathDelRatio₂ A i j t
@@ -53,13 +53,13 @@ theorem pairSum_eq {A : Mat n} (ha : A.IsHermitian) (f : Fin n → ℝ) (m v h :
     dot_cols ha, hmass]
   ring
 
-theorem deficit_nonneg {A : Mat (n+1)} (ha : A.PosSemidef) (hd : ∀ i, A i i = 1)
-    (ht : 0 < t) (hu : t < 1) (i : Fin (n+1)) :
+theorem deficit_nonneg {A : Mat (n + 1)} (ha : A.PosSemidef) (hd : ∀ i, A i i = 1)
+    (ht : 0 < t) (hu : t < 1) (i : Fin (n + 1)) :
     0 ≤ deficit A t i := sub_nonneg.mpr (pathDelRatio_le_one ha hd ht.le hu.le i)
 
-theorem pair_lower {A : Mat (n+2)} (ha : A.PosSemidef) (hd : ∀ i, A i i = 1)
+theorem pair_lower {A : Mat (n + 2)} (ha : A.PosSemidef) (hd : ∀ i, A i i = 1)
     (ht : 0 < t) (hh : t ≤ h) (hu : h < 1) (hdels : Deletion A)
-    (hm : 0 ≤ m) (hv : 0 ≤ v) (i : Fin (n+2)) :
+    (hm : 0 ≤ m) (hv : 0 ≤ v) (i : Fin (n + 2)) :
     ∑ j, off A i j * price m v h (deficit A t i) (deficit A t j) ≤
     ∑ j, ‖offCol A i j‖^2 * ((m+v)*pathDelRatio₂ A i j t - v * pathDelRatio A i t) := by
   rw [Fin.sum_univ_succAbove _ i]
@@ -67,7 +67,8 @@ theorem pair_lower {A : Mat (n+2)} (ha : A.PosSemidef) (hd : ∀ i, A i i = 1)
     ite_false, offCol]
   refine sum_le_sum fun j _ => ?_
   have he := off_symm ha.isHermitian i (i.succAbove j)
-  simp only [off, ite_eq_right (Fin.succAbove_ne i j).symm, ite_eq_right (Fin.succAbove_ne i j)] at he
+  simp only [off, ite_eq_right (Fin.succAbove_ne i j).symm,
+    ite_eq_right (Fin.succAbove_ne i j)] at he
   rw [he]
   refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
   have hp : penalty t ≤ penalty h := by

@@ -34,14 +34,14 @@ private theorem checked488 : chunk 488 22 = true := by decide +kernel
 private theorem checked510 : chunk 510 19 = true := by decide +kernel
 
 private theorem chunk_sound {lo count n h : ℕ} (ht : chunk lo count = true)
-    (hl : lo ≤ n) (hu : n < lo+count) (hh : 12 ≤ h) (hu' : h < 23) :
+    (hl : lo ≤ n) (hu : n < lo + count) (hh : 12 ≤ h) (hu' : h < 23) :
     shapeCheck n h = true := by
   have hn := List.all_eq_true.mp ht (n-lo) (List.mem_range.mpr (by omega))
   have hr := List.all_eq_true.mp hn (h-12) (List.mem_range.mpr (by omega))
   simpa only [Nat.add_sub_of_le hl, Nat.add_sub_of_le hh] using hr
 
 theorem shapeCheck_eq_true {n h : ℕ} (hl : 144 ≤ n) (hu : n ≤ 528)
-    (hh : 12 ≤ h) (hs : h*h ≤ n) : shapeCheck n h = true := by
+    (hh : 12 ≤ h) (hs : h * h ≤ n) : shapeCheck n h = true := by
   have h23 : h < 23 := by
     by_contra! h'
     have := (Nat.mul_le_mul h' h').trans hs

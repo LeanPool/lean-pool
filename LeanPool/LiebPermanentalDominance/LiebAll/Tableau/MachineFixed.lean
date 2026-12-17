@@ -21,7 +21,7 @@ theorem Admissible.divide (hu : Admissible u p z H) {a : Box} {x : ℂ}
     (ha : a.Contains x) : (Box.divide u.lo u.hi a).Contains (z^2*x) :=
   ha.divide hu.pos hu.lower hu.upper hu.norm
 
-theorem fixed_zero (p : Nat.Partition n) (z : ℂ) (hz : n * z^2 = 1)
+theorem fixed_zero (p : Nat.Partition n) (z : ℂ) (hz : n * z ^ 2 = 1)
     (i : Fin n) (cs : List (List (Fin n))) (h : cs.flatten.Nodup) :
     markedY p z i (starPoly 0) [] cs =
       unmarkedY p z cs + z^2 * (-((lengths cs).sum * unmarkedY p z cs)) := by

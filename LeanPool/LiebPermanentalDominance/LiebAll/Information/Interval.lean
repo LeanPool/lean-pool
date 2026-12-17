@@ -20,7 +20,7 @@ theorem larger_val (x y : Frac) : (larger x y).val = max x.val y.val := by
   split <;> rfl
 
 theorem eval_le (p : Trial) (x : Frac) (_hw : 0 ≤ W) (hs : 0 ≤ S)
-    (he : (p.credit.val-p.offset.val)*W + (p.gain.val-p.loss.val)*(x.val*W) ≤ S) :
+    (he : (p.credit.val - p.offset.val) * W + (p.gain.val - p.loss.val) * (x.val * W) ≤ S) :
     (p.eval x).val * W ≤ S := by
   unfold Trial.eval
   by_cases h : (p.offset + p.loss*x).val ≤ (p.credit + p.gain*x).val
@@ -35,8 +35,8 @@ theorem eval_le (p : Trial) (x : Frac) (_hw : 0 ≤ W) (hs : 0 ≤ S)
     exact hs
 
 theorem endpoints_le (p : Trial) (x y : Frac) (hw : 0 ≤ W) (hs : 0 ≤ S)
-    (hx : x.val*W ≤ Y) (hy : Y ≤ y.val*W)
-    (h : (p.credit.val-p.offset.val)*W + (p.gain.val-p.loss.val)*Y ≤ S) :
+    (hx : x.val * W ≤ Y) (hy : Y ≤ y.val * W)
+    (h : (p.credit.val - p.offset.val) * W + (p.gain.val - p.loss.val) * Y ≤ S) :
     ((p.eval x).min (p.eval y)).val * W ≤ S := by
   rw [Frac.val_min, min_mul_of_nonneg _ _ hw]
   rcases le_total 0 (p.gain.val-p.loss.val) with he|he
@@ -55,8 +55,8 @@ theorem factor_val {h : Frac} (hh : h.val < 1) : (pFactor h).val = penalty h.val
   rfl
 
 theorem candidate_bound (R : Frac) (hi : OnGrid i) (_hR : 0 < R.val)
-    (hr : Rate (point i).val (point (i+1)).val R.val W Y S)
-    (a x y : Frac) (hx : x.val*W ≤ Y) (hy : Y ≤ y.val*W) (j : ℕ) :
+    (hr : Rate (point i).val (point (i + 1)).val R.val W Y S)
+    (a x y : Frac) (hx : x.val * W ≤ Y) (hy : Y ≤ y.val * W) (j : ℕ) :
     let p := affine R (point i) (point (i+1)) a (candidate i j)
     ((p.eval x).min (p.eval y)).val * W ≤ R.val*S := by
   obtain ⟨hl,hlh,hh⟩ := endpoints hi
@@ -76,7 +76,7 @@ theorem candidate_bound (R : Frac) (hi : OnGrid i) (_hR : 0 < R.val)
   linarith only [hb]
 
 theorem scoreAt_bound (R : Frac) (hi : OnGrid i) (hR : 0 < R.val)
-    (hr : Rate (point i).val (point (i+1)).val R.val W Y S) (y : Frac) :
+    (hr : Rate (point i).val (point (i + 1)).val R.val W Y S) (y : Frac) :
     (scoreAt R (point i) (point (i+1)) (candidate i 0) (candidate i 1) y).val * W ≤ S := by
   have hw := hr.nonneg.trans hr.le
   obtain ⟨hl,hlh,_⟩ := endpoints hi
@@ -101,10 +101,11 @@ theorem scoreAt_bound (R : Frac) (hi : OnGrid i) (hR : 0 < R.val)
 theorem units_pos : 0 < units := by decide
 
 theorem ticks_bound (R : Frac) (hi : OnGrid i) (hR : 0 < R.val)
-    (hr : Rate (point i).val (point (i+1)).val R.val W Y S) :
+    (hr : Rate (point i).val (point (i + 1)).val R.val W Y S) :
     (ticks R i : ℝ) / units * W ≤ S := by
   have hl : (ticks R i : ℝ)/units ≤ (slope R i).val := by
-    rw [Frac.val, div_le_div_iff₀ (Nat.cast_pos.mpr units_pos) (Frac.den_pos _), mul_comm _ (units:ℝ)]
+    rw [Frac.val, div_le_div_iff₀ (Nat.cast_pos.mpr units_pos) (Frac.den_pos _),
+      mul_comm _ (units:ℝ)]
     exact_mod_cast (Nat.div_mul_le_self ((slope R i).num * units) (slope R i).den).trans_eq
       (mul_comm _ _)
   exact (mul_le_mul_of_nonneg_right hl (hr.nonneg.trans hr.le)).trans (scoreAt_bound R hi hR hr _)

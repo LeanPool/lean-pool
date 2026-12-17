@@ -73,7 +73,7 @@ theorem ratio_cost (hq : 0 < q) (hr : q ≤ 1) :
   have hα : 0 < α := by norm_num [α,κ,θ,D]
   gcongr <;> nlinarith
 
-theorem small_retention (hq : 0 < q) (hh : q ≤ 4/100) (he : x*q = w q) : Holds x q := by
+theorem small_retention (hq : 0 < q) (hh : q ≤ 4 / 100) (he : x * q = w q) : Holds x q := by
   have hr : q ≤ 1 := by linarith
   have hw := w_pos hr
   have hx : 0 < x := pos_of_mul_pos_left (he.symm ▸ hw : 0 < x*q) hq.le

@@ -39,7 +39,7 @@ theorem immanant_le_large_of_checks (p : Nat.Partition n) (he : (ofPartition p).
     (hshort : (largeDatum n).Spec p → Short p (largeFor n).cell (largeFor n).target)
     {A : Matrix (Fin n) (Fin n) ℂ} (hdiag : ∀ i, A i i = 1)
     {H x : ℝ} (hH : 0 ≤ H) (hx : 0 ≤ x)
-    (hsigned : SignedHypothesis A H x (15/4) (matchCap n))
+    (hsigned : SignedHypothesis A H x (15 / 4) (matchCap n))
     (ht : largeTest n h = true) (hc : (largeFor n).Checked) :
     ∃ m : ℕ, n ≤ m ∧ (normImmanant p A).re ≤ exp (H + envelope m x) := by
   obtain ⟨hd,hA,hU,hG,hZ⟩ := largeTest_sound p he hl hu hh hrow hwide ht

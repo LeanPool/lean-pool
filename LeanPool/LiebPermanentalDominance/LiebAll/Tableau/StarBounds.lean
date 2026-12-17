@@ -66,7 +66,7 @@ theorem starMean_sq_upper
     exact h.trans (mul_le_mul_of_nonneg_left he ha0)
 
 theorem starMean_sq_content_bound (p : Nat.Partition (n + 1))
-    (hz : (n + 1 : ℝ) * z ^ 2 = 1) {lo : ℕ} (hlo : 0 < lo) (hn : lo ≤ n+1) {U : ℝ}
+    (hz : (n + 1 : ℝ) * z ^ 2 = 1) {lo : ℕ} (hlo : 0 < lo) (hn : lo ≤ n + 1) {U : ℝ}
     (hU : contentSq p ≤ U * (n + 1 : ℝ) ^ 2) :
     starMean p z (fun x => x ^ 2) ≤ 3 * U - 1 / 2 + 1 / (2 * lo) := by
   have hn' : (0 : ℝ) < n + 1 := by positivity

@@ -54,8 +54,8 @@ theorem G_pos (hc : c.Regular) (hu : 0 ≤ u) (hu' : u ≤ c.U.val) (hr : 0 ≤ 
 
 theorem lower (hc : c.Regular) (hr : 0 ≤ r) (hu : c.l.val ≤ u)
     (hr' : r ≤ b) (hH : 0 ≤ H) (hT : H ≤ c.t.val)
-    (hcheck : (1-c.t.val+c.t.val*b)*H ≤
-      c.t.val*(1-c.t.val) + c.l.val*H*(c.t.val-H)) :
+    (hcheck : (1 - c.t.val + c.t.val * b) * H ≤
+      c.t.val * (1 - c.t.val) + c.l.val * H * (c.t.val - H)) :
     let F := 1-c.t.val+c.t.val*r + u*H
     0 < F ∧ F + c.t.val^2*r*u/F ≤ 1-c.t.val+c.t.val*(r+u) := by
   have hu₀ := c.l.nonneg.trans hu
@@ -64,7 +64,7 @@ theorem lower (hc : c.Regular) (hr : 0 ≤ r) (hu : c.l.val ≤ u)
   dsimp only
   have hF : 0 < 1-c.t.val+c.t.val*r + u*H := by positivity
   refine ⟨hF, ?_⟩
-  have h : (1-c.t.val+c.t.val*r)*H ≤ c.t.val*(1-c.t.val) + u*H*(c.t.val-H) := by
+  have h : (1-c.t.val+c.t.val*r)*H ≤ c.t.val*(1-c.t.val) + u*H * (c.t.val-H) := by
     refine le_trans ?_ (hcheck.trans ?_)
     · gcongr
     · gcongr
@@ -75,7 +75,10 @@ theorem far (hc : c.Regular) (hr : 8 ≤ r) : c.Allowed r 0 := by
   intro u hl hu
   have hr₀ : 0 ≤ r := by linarith
   obtain ⟨hp,h⟩ := lower hc hr₀ hl (le_refl r) le_rfl c.t.nonneg (by
-    have := c.t.nonneg; have := sub_pos.mpr hc.1; simp; positivity)
+    have := c.t.nonneg
+    have := sub_pos.mpr hc.1
+    simp only [mul_zero, sub_zero, zero_mul, add_zero, ge_iff_le]
+    positivity)
   refine ⟨_,hp,h,?_⟩
   have hG := G_pos hc (c.l.nonneg.trans hl) hu hr₀
   rw [mul_zero] at hp ⊢
@@ -100,12 +103,12 @@ theorem gap (hc : c.Regular) (ha : 0 ≤ a) (ha' : a ≤ r) (hH : 0 ≤ H)
 
 theorem local_lower (hc : c.Regular) (ha : 0 ≤ a) (ha' : a ≤ r) (hb : r ≤ b)
     (hH : 0 ≤ H) (hT : H ≤ c.t.val)
-    (hcheck : (1-c.t.val+c.t.val*b)*H ≤
-      c.t.val*(1-c.t.val) + c.l.val*H*(c.t.val-H))
-    {J : ℝ} (h₁ : -(H+c.s.val*a-(c.B.val+c.s.val)) ≤ J)
-    (h₂ : H+c.s.val*b-(c.B.val+c.s.val) ≤ J)
-    (hd : d ≤ H+c.s.val*a - (c.B.val+c.s.val +
-      c.U.val * J^2 / (1-c.t.val+c.t.val*a+c.U.val*H))) : c.Allowed r d := by
+    (hcheck : (1 - c.t.val + c.t.val * b) * H ≤
+      c.t.val * (1 - c.t.val) + c.l.val * H * (c.t.val - H))
+    {J : ℝ} (h₁ : -(H + c.s.val * a - (c.B.val + c.s.val)) ≤ J)
+    (h₂ : H + c.s.val * b - (c.B.val + c.s.val) ≤ J)
+    (hd : d ≤ H + c.s.val * a - (c.B.val + c.s.val +
+      c.U.val * J ^ 2 / (1 - c.t.val + c.t.val * a + c.U.val * H))) : c.Allowed r d := by
   intro u hl hu
   have hu₀ := c.l.nonneg.trans hl
   obtain ⟨hp,he⟩ := lower hc (ha.trans ha') hl hb hH hT hcheck

@@ -40,7 +40,9 @@ variable {c : Data} {x q m : ℝ}
 
 /-- Trial numerators over 256. Any choice is safe. Zero requests the
 unthinned estimate using Euler's constant. -/
-@[expose] def numerators := ([1920,1920,1280,832,576,416,320,256,208,176,144,128,112,96,80,72,64,56,48,44,40,36,
+@[expose] def numerators :=
+  ([1920, 1920, 1280, 832, 576, 416, 320, 256, 208, 176, 144, 128, 112, 96, 80, 72, 64,
+    56, 48, 44, 40, 36,
       32,28,26,22,20,18,18,16,14,13,12,11,10,9,9,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8] : List ℕ)
 
 @[expose] def trial (lo D : Frac) : ℕ :=
@@ -78,7 +80,7 @@ theorem pick_eq (lo D : Frac) (f : ℕ → Frac) :
   decide (0 < D.num) && B.valid && B.up.le (pick lo D (gainCheck lo hi D) * c.δ.down)
 
 theorem budget_le (hc : c.Valid) (lo hi v f : Frac) (hq : 0 < q)
-    (hl : lo.val ≤ q) (hh : q ≤ hi.val) (hm : q ≤ m) (hv : m ≤ v.val) (hf : x*q ≤ f.val) :
+    (hl : lo.val ≤ q) (hh : q ≤ hi.val) (hm : q ≤ m) (hv : m ≤ v.val) (hf : x * q ≤ f.val) :
     4*x*q/c.M.val + c.t.val*q * (1-averageResolvent (c.t.val*m)) +
       c.β.val * ratio q ^ 2 * (q*(m-q)) ≤ (c.budget lo hi v f).val := by
   have h := logRatio_lower (c.t*v)
@@ -100,8 +102,9 @@ theorem budget_le (hc : c.Valid) (lo hi v f : Frac) (hq : 0 < q)
     Frac.val_sub hL, Frac.val_sub hlv, Frac.four, Frac.two, Frac.one, ratio, sq] using hb
 
 theorem test_sound (hc : c.Valid) (lo hi v f D : Frac) (hx : 0 ≤ x) (hq : 0 < q)
-    (hl : lo.val ≤ q) (hh : q ≤ hi.val) (hm : q ≤ m) (hv : m ≤ v.val) (hf : x*q ≤ f.val)
-    (hD : D.val ≤ q * (1+4*x+c.t.val*m)) (ht : c.test lo hi v f D = true) : c.Pass x q m := by
+    (hl : lo.val ≤ q) (hh : q ≤ hi.val) (hm : q ≤ m) (hv : m ≤ v.val) (hf : x * q ≤ f.val)
+    (hD : D.val ≤ q * (1 + 4 * x + c.t.val * m))
+    (ht : c.test lo hi v f D = true) : c.Pass x q m := by
   simp only [test, pick_eq, Bool.and_eq_true, decide_eq_true_eq, Frac.pos_iff, Frac.le_iff,
     Frac.val_mul] at ht
   have hy : 0 < 1+4*x+c.t.val*m := by

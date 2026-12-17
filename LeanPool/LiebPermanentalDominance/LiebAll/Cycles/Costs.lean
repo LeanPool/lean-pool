@@ -46,7 +46,7 @@ theorem dropCost_eq (hq : q < s) (r : ℕ) :
       D.1 * precision^r * scale)
 
 theorem costTest_sound {b : Line} {X : ℕ} {D : ℕ × ℕ} {G : ℝ}
-    (hp : 0 < p) (hG : G = (X:ℝ)/(220000000*p))
+    (hp : 0 < p) (hG : G = (X : ℝ) / (220000000 * p))
     (h : costTest b N p q r X D = true) :
     (∏ j ∈ range r, (root b N q r j:ℝ)/precision) *
       exp ((G+1/15+2*cost b/fraction p)*r) ≤ ratio D := by
@@ -78,10 +78,10 @@ theorem costTest_sound {b : Line} {X : ℕ} {D : ℕ × ℕ} {G : ℝ}
 theorem paid_checked {n l : ℕ} {b : Line} {X : ℕ} {D : ℕ × ℕ} {G : ℝ}
     (μ : Nat.Partition n) (hl : l ≤ n) (hl' : 220 ≤ l)
     (hn : 961 ≤ n) (hN : 0 < N) (hNn : N ≤ n)
-    (hp : 0 < p) (hpl : fraction p*n ≤ l) (hq : (l:ℝ) ≤ fraction q*n)
+    (hp : 0 < p) (hpl : fraction p * n ≤ l) (hq : (l : ℝ) ≤ fraction q * n)
     (hr : 0 < r) (hD : 0 < ratio D)
-    (hs : (supportMass μ hl * n^l)^r * (ratio D)^l ≤ exp (G*l*r))
-    (hG : G = (X:ℝ)/(220000000*p))
+    (hs : (supportMass μ hl * n ^ l) ^ r * (ratio D) ^ l ≤ exp (G * l * r))
+    (hG : G = (X : ℝ) / (220000000 * p))
     (h : costTest b N p q r X D = true) :
     Paid μ hl (slope b) (cost b) := by
   have hk := precision_pos

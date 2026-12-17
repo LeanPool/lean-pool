@@ -18,7 +18,7 @@ namespace Lieb.Information
 open Matrix Finset Lieb.Frame Gaussian
 open scoped ComplexOrder
 
-variable {n : ℕ} {l t h R m v : ℝ} {A : Mat (n+2)}
+variable {n : ℕ} {l t h R m v : ℝ} {A : Mat (n + 2)}
 
 structure Rate (l h R W Y S : ℝ) : Prop where
   nonneg : 0 ≤ Y
@@ -64,7 +64,8 @@ theorem information_sum (ha : A.PosSemidef) (hd : ∀ i, A i i = 1)
       (row ha hd ht hu' hg hθ hs i b)) a
   dsimp only
   rw [← pairSum_eq ha.isHermitian]
-  simpa only [pairSum, moment, mass, mul_sum, mul_assoc, sum_add_distrib, sum_sub_distrib, mul_add] using
+  simpa only [pairSum, moment, mass, mul_sum, mul_assoc, sum_add_distrib, sum_sub_distrib,
+    mul_add] using
     (sum_le_sum (s := univ) fun i _ => h i)
 
 theorem rate (ha : A.PosSemidef) (hd : ∀ i, A i i = 1)
