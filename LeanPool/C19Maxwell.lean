@@ -9,6 +9,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import LeanPool.C19Maxwell.Maxwell
 public import LeanPool.C19Maxwell.Radiation
 
 /-!
