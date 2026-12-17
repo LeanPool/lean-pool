@@ -15,7 +15,7 @@ open Finset
 
 theorem cubic_full_bound {S : Finset ℕ} {q r D u v : ℕ}
     (hc : cubicFull q r D u v = true) (hr : 0 < r) (hD : 0 < D)
-    (hi : S.card = q) (hb : ∀ x ∈ S, q-r ≤ x ∧ x ≤ 2*q-2) :
+    (hi : S.card = q) (hb : ∀ x ∈ S, q - r ≤ x ∧ x ≤ 2 * q - 2) :
     let H := (∏ x ∈ S, (((r+q : ℕ) : ℚ) + x)) / up r q -
       (∏ x ∈ S, (x : ℚ)) / down q q
     0 ≤ H ∨ ∃ m a b : ℕ, Tips (2*q-2) m a b S ∧

@@ -54,7 +54,7 @@ theorem oddGain_shift (hr : 10 < q) (hc : γ.colLen 0 ≤ 10) (hw : γ.rowLen 0 
   rfl
 
 theorem ownFactor_shift (hr : 10 < q) (hc : γ.colLen 0 ≤ 10) (hw : γ.rowLen 0 ≤ q)
-    (hy : IsLegalRemoval γ Y) (hk : Y.card = q-1) :
+    (hy : IsLegalRemoval γ Y) (hk : Y.card = q - 1) :
     ownFactor (Y.image (shift q)) = markedContractionFactor q Y Y := by
   rw [ownFactor, prod_image (shift_inj hr hc hw hy)]
   simp only [markedContractionFactor, Subset.refl, ite_true, sliceWeight, Finset.sdiff_self,

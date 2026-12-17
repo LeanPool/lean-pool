@@ -22,7 +22,7 @@ namespace Lieb.Durfee
 variable {s d t : ℕ}
 
 private theorem branch_same (β : Nat.Partition t)
-    (u : (Fin t → Fin (d+1)) → ℂ) (hu : branchLift le_rfl (centralProj (d := d) β) *ᵥ u = u) :
+    (u : (Fin t → Fin (d + 1)) → ℂ) (hu : branchLift le_rfl (centralProj (d := d) β) *ᵥ u = u) :
     centralProj β *ᵥ u = u := by
   have hsum : ∑ γ : Nat.Partition t, centralProj γ *ᵥ u = u := by
     rw [← Matrix.sum_mulVec, sum_centralProj_eq_one, Matrix.one_mulVec]
@@ -40,10 +40,10 @@ private theorem branch_same (β : Nat.Partition t)
   rw [← YoungDiagram.card, ← YoungDiagram.card, YoungDiagram.card_ofPartition,
     YoungDiagram.card_ofPartition]
 
-private theorem frozen_branch {k : ℕ} (hk : k ≤ s) (β : Nat.Partition (s-k))
-    (v : (Fin s → Fin (d+1)) → ℂ)
+private theorem frozen_branch {k : ℕ} (hk : k ≤ s) (β : Nat.Partition (s - k))
+    (v : (Fin s → Fin (d + 1)) → ℂ)
     (hv : branchLift (Nat.sub_le s k) (centralProj (d := d) β) *ᵥ v = v)
-    (e : Fin (s-k) ⊕ Fin (s-(s-k)) ≃ Fin s) :
+    (e : Fin (s - k) ⊕ Fin (s - (s - k)) ≃ Fin s) :
     let u := fun f => v (Sum.elim f (fun _ => Fin.last d) ∘ e.symm)
     centralProj β *ᵥ u = u := by
   let π := e.symm.trans (blockEquiv (Nat.sub_le s k))
@@ -63,7 +63,7 @@ private theorem frozen_branch {k : ℕ} (hk : k ≤ s) (β : Nat.Partition (s-k)
     rfl
   rwa [he] at h
 
-theorem hiSet_card (f : Fin s → Fin (d+1)) :
+theorem hiSet_card (f : Fin s → Fin (d + 1)) :
     (hiSet d f).card = fillContent f (Fin.last d) := by
   unfold hiSet fillContent
   congr 1
@@ -72,8 +72,8 @@ theorem hiSet_card (f : Fin s → Fin (d+1)) :
   omega
 
 private theorem pattern_last {k : ℕ} (H : Finset (Fin s)) (hc : H.card = k)
-    (e : Fin (s-k) ⊕ Fin (s-(s-k)) ≃ Fin s) (hl : ∀ i, e (Sum.inl i) ∉ H)
-    (v : (Fin s → Fin (d+1)) → ℂ) (hv : ∀ f, v f ≠ 0 → fillContent f (Fin.last d) = k) :
+    (e : Fin (s - k) ⊕ Fin (s - (s - k)) ≃ Fin s) (hl : ∀ i, e (Sum.inl i) ∉ H)
+    (v : (Fin s → Fin (d + 1)) → ℂ) (hv : ∀ f, v f ≠ 0 → fillContent f (Fin.last d) = k) :
     (fun f => patR d v H (Sum.elim f (fun _ => Fin.last d) ∘ e.symm)) =
       (fun f => v (Sum.elim f (fun _ => Fin.last d) ∘ e.symm)) := by
   funext f
@@ -91,10 +91,11 @@ private theorem pattern_last {k : ℕ} (H : Finset (Fin s)) (hc : H.card = k)
   exact ite_eq_left he.symm
 
 public theorem saturated_matching (γ : Nat.Partition s)
-    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = d+1) (hds : d+1 ≤ s)
-    (β : Nat.Partition (s-(d+1))) (hβ : YoungDiagram.ofPartition β = stripTail (YoungDiagram.ofPartition γ))
-    (v : (Fin s → Fin (d+1)) → ℂ) (hv : centralProj γ *ᵥ v = v)
-    (w : (Fin (d+1) → Fin (d+1)) → ℂ) (hw' : ∀ g, w g ≠ 0 → ∀ j, (g j : ℕ) < d)
+    (hw : (YoungDiagram.ofPartition γ).rowLen 0 = d + 1) (hds : d + 1 ≤ s)
+    (β : Nat.Partition (s - (d + 1))) (hβ : YoungDiagram.ofPartition β =
+      stripTail (YoungDiagram.ofPartition γ))
+    (v : (Fin s → Fin (d + 1)) → ℂ) (hv : centralProj γ *ᵥ v = v)
+    (w : (Fin (d + 1) → Fin (d + 1)) → ℂ) (hw' : ∀ g, w g ≠ 0 → ∀ j, (g j : ℕ) < d)
     (k : ℕ) (C : ℂ) (hcomp : ∀ u : (Fin (s-(d+1)) → Fin (d+1)) → ℂ,
       centralProj β *ᵥ u = u → C * mSumK (d+1) u w ≤ mSumK k u w) :
     C * mSumK (d+1) (lastProj d s (d+1) *ᵥ v) w ≤ mSumK k (lastProj d s (d+1) *ᵥ v) w := by

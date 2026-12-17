@@ -58,9 +58,9 @@ abbrev Schedule := List (List Region)
 
 variable {s : Schedule} {n r q : ℕ}
 
-theorem early_sound (he : early s r = true) (hl : (r+1)^2 ≤ n) (hu : n ≤ 960)
-    (hq : r+1 ≤ q) (ha : q+r*(r+1) ≤ n) (hb : n ≤ (r+1)*q)
-    (hs : 250*q < 1019*r) (hw : lowerWidth n r < q) : covers s n r q = true := by
+theorem early_sound (he : early s r = true) (hl : (r + 1) ^ 2 ≤ n) (hu : n ≤ 960)
+    (hq : r + 1 ≤ q) (ha : q + r * (r + 1) ≤ n) (hb : n ≤ (r + 1) * q)
+    (hs : 250 * q < 1019 * r) (hw : lowerWidth n r < q) : covers s n r q = true := by
   have hi := List.all_eq_true.mp he (n-(r+1)^2) (List.mem_range.mpr (by omega))
   rw [Nat.add_sub_of_le hl] at hi
   have hj := List.all_eq_true.mp hi (q-(lowerWidth n r+1)) (List.mem_range.mpr (by omega))
@@ -68,8 +68,8 @@ theorem early_sound (he : early s r = true) (hl : (r+1)^2 ≤ n) (hu : n ≤ 960
   exact hj.resolve_left (by omega)
 
 theorem last_sound {m c : ℕ} (he : lastCheck s r q m c = true) (hm : n ≤ m)
-    (ha : q+r*(r+1) ≤ n) (hb : n ≤ (r+1)*q)
-    (hs : 250*q < 1019*r) (hw : c*(r+1) < 1000*q) : covers s n r q = true := by
+    (ha : q + r * (r + 1) ≤ n) (hb : n ≤ (r + 1) * q)
+    (hs : 250 * q < 1019 * r) (hw : c * (r + 1) < 1000 * q) : covers s n r q = true := by
   simp only [lastCheck,Bool.or_eq_true,decide_eq_true_eq] at he
   have hn := le_min hm hb
   have ho := he.resolve_left (by omega)
@@ -77,8 +77,8 @@ theorem last_sound {m c : ℕ} (he : lastCheck s r q m c = true) (hm : n ≤ m)
   obtain ⟨b,hm,hq,hR,h₁,h₂⟩ := ho
   exact ⟨b,hm,hq,hR,hn.trans h₁,hn.trans h₂⟩
 
-theorem late_sound (he : late s r = true) (ha : q+r*(r+1) ≤ n) (hb : n ≤ (r+1)*q)
-    (hs : 250*q < 1019*r) (hw : Cycles.Mesh.widthFactor n * (r+1) < 1000*q) :
+theorem late_sound (he : late s r = true) (ha : q + r * (r + 1) ≤ n) (hb : n ≤ (r + 1) * q)
+    (hs : 250 * q < 1019 * r) (hw : Cycles.Mesh.widthFactor n * (r + 1) < 1000 * q) :
     covers s n r q = true := by
   have hi := List.all_eq_true.mp he q (List.mem_range.mpr (by omega))
   simp only [Bool.and_eq_true] at hi

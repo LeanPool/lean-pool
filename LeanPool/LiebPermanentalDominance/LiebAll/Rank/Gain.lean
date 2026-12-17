@@ -26,8 +26,10 @@ theorem weight_nonneg {γ : YoungDiagram} {k : ℕ} {J : Finset (ℕ × ℕ)}
   set Z := fullStrip γ
   obtain ⟨hJZ, _⟩ := Finset.mem_powersetCard.1 hJ
   -- Either `J` has adjacent same-row content `c` with `c + 1 ∈ Z \ J` (so `sliceWeight J Z = 0`),
-  -- or every factor `1 + 1/(c - a)` has `c - a ≠ -1` (since `c, a ∈ ℤ` are distinct, `1 + 1/(c - a) ≥ 0`!)
-  have hfac : ∀ x ∈ J, ∀ y ∈ Z \ J, (0 : ℚ) ≤ 1 + 1 / ((boxContent x : ℚ) - (boxContent y : ℚ)) := by
+  -- or every factor `1 + 1/(c - a)` has `c - a ≠ -1` (since `c, a ∈ ℤ` are distinct, `1 +
+  -- 1/(c - a) ≥ 0`!)
+  have hfac : ∀ x ∈ J, ∀ y ∈ Z \ J, (0 : ℚ) ≤ 1 + 1 / ((boxContent x : ℚ) -
+    (boxContent y : ℚ)) := by
     intro x hx y hy
     have hxZ := hJZ hx
     have hyZ := (Finset.mem_sdiff.1 hy).1
@@ -56,7 +58,7 @@ theorem sum_weight {q k : ℕ} {γ : YoungDiagram} (hrow : γ.rowLen 0 = q) (hk 
 
 theorem gain_of_rootSum {q k : ℕ} {γ : YoungDiagram}
     (hrow : γ.rowLen 0 = q) (hcol : γ.colLen 0 < q) (hk : k ≤ q)
-    {M : ℚ} (h : (M : ℝ) * q.choose k ≤ (rootSum q k (fullStrip γ))^2) :
+    {M : ℚ} (h : (M : ℝ) * q.choose k ≤ (rootSum q k (fullStrip γ)) ^ 2) :
     ((M * ratio q (fullStrip γ) : ℚ) : ℝ) ≤ sharedSchmidtGain q k (fullStrip γ) := by
   have hc : (0 : ℝ) < q.choose k := by exact_mod_cast Nat.choose_pos hk
   have hv : 0 ≤ (ratio q (fullStrip γ) : ℝ) := by
@@ -118,7 +120,7 @@ private theorem tips_three {hi m a b : ℕ} {T J : Finset ℕ}
 
 theorem gain_three {q m a b : ℕ} {γ : YoungDiagram}
     (hrow : γ.rowLen 0 = q) (hcol : γ.colLen 0 < q) (hq : 3 ≤ q)
-    (hg : Tips (2*q-2) m a b ((fullStrip γ).image (shift q))) :
+    (hg : Tips (2 * q - 2) m a b ((fullStrip γ).image (shift q))) :
     ((q.choose 3 * ((m*a*b : ℕ) : ℚ) * ratio q (fullStrip γ) : ℚ) : ℝ) ≤
       sharedSchmidtGain q 3 (fullStrip γ) := by
   apply gain_min hrow hcol hq

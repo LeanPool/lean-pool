@@ -51,11 +51,11 @@ theorem compare_of_checks {n : ℕ} {p : Nat.Partition n}
     (hs : t.Shape p) (hc : check t 5 as = true) (hf : Checked t z u d)
     {A : Matrix (Fin n) (Fin n) ℂ} (hdiag : ∀ i, A i i = 1)
     {H x : ℝ} (hH : 0 ≤ H) (hx : 0 ≤ x)
-    (hsigned : SignedHypothesis A H x (15/4) (matchCap n))
+    (hsigned : SignedHypothesis A H x (15 / 4) (matchCap n))
     (hmin : 220 ≤ z.lo) (hlo : z.lo ≤ n) (hhi : z.hi ≠ 0 → n ≤ z.hi)
     (ht : z.hi ≠ 0 →
       (Machine.Data.generalTest
-        ⟨z.lo,z.hi,(t.w,1000),(t.U,1000000),(t.c,1000),(0,1)⟩ z u = true)) :
+        ⟨z.lo, z.hi, (t.w, 1000), (t.U, 1000000), (t.c, 1000), (0, 1)⟩ z u = true)) :
     (normImmanant p A).re ≤ exp (H + envelope n x) := by
   exact immanant_le_of_front hs.toBounds hc hdiag hH hx hsigned
     (hf.front_le (hs.data hmin hlo hhi ht) hx)

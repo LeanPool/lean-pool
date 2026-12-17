@@ -29,7 +29,7 @@ structure Tier.Valid (t : Tier) : Prop where
   hook : (fraction t.w+2)^3 ≤ 27*fraction t.w*exp (coeff t.Z-1)
 
 theorem hook_check {w Z : ℕ} (hz : 1000000 ≤ Z)
-    (h : (w+2000)^3 * scale ≤ 27000000*w * lower (Z-1000000) 1000000) :
+    (h : (w + 2000) ^ 3 * scale ≤ 27000000 * w * lower (Z - 1000000) 1000000) :
     (fraction w+2)^3 ≤ 27*fraction w*exp (coeff Z-1) := by
   have he := Nat.cast_le (α := ℝ) |>.mpr h
   rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_pow, Nat.cast_add] at he
@@ -102,7 +102,7 @@ theorem Tier.Shape.data (hs : t.Shape p) {z : Cell} {u : Targets}
     (hmin : 220 ≤ z.lo) (hlo : z.lo ≤ n) (hhi : z.hi ≠ 0 → n ≤ z.hi)
     (ht : z.hi ≠ 0 →
       (Machine.Data.generalTest
-        ⟨z.lo,z.hi,(t.w,1000),(t.U,1000000),(t.c,1000),(0,1)⟩ z u = true)) :
+        ⟨z.lo, z.hi, (t.w, 1000), (t.U, 1000000), (t.c, 1000), (0, 1)⟩ z u = true)) :
     FrontData p t z u := by
   refine ⟨hs.toBounds,hmin,hlo,hhi,fun h => ?_⟩
   apply Machine.Data.Spec.generalEstimates _ (ht h) hs.rows
