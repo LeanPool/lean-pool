@@ -328,7 +328,7 @@ theorem thresholdNumber_le_iff {n : ℕ} (G : SimpleGraph (Fin n)) (B : ℕ) :
     thresholdNumber G ≤ B ↔ IsKThreshold G B :=
   ⟨fun h ↦ (thresholdNumber_spec G).mono h, fun h ↦ Nat.sInf_le h⟩
 
-private lemma isThresholdGraph_singleEdge {n : ℕ} {u v : Fin n} (huv : u ≠ v) :
+private lemma isThresholdGraph_singleEdge {n : ℕ} {u v : Fin n} :
     IsThresholdGraph (SimpleGraph.fromEdgeSet {s(u, v)}) := by
   rw [isThresholdGraph_iff]
   refine ⟨2, fun x ↦ if x = u ∨ x = v then 1 else 0, fun x y hxy ↦ ?_⟩
@@ -355,8 +355,8 @@ theorem exists_hasThresholdCover {n : ℕ} (H : SimpleGraph (Fin n)) :
     if H.Adj p.1 p.2 then SimpleGraph.fromEdgeSet {s(p.1, p.2)} else ⊥
   refine ⟨n * n, T, fun i ↦ ?_, ?_⟩
   · dsimp only [T]
-    split_ifs with h
-    · exact isThresholdGraph_singleEdge (H.ne_of_adj h)
+    split_ifs
+    · exact isThresholdGraph_singleEdge
     · exact isThresholdGraph_bot
   · ext x y
     rw [SimpleGraph.iSup_adj]
@@ -464,24 +464,14 @@ theorem openQuestion4_iff_threshold_inter :
     rcases (thresholdDim_compl_eq_two_iff G).mp hG with ⟨_, T₁, T₂, hT₁, hT₂, rfl⟩
     exact hB n T₁ T₂ hT₁ hT₂
 
-private def pullGraph {V W : Type*} (e : W ≃ V) (G : SimpleGraph V) : SimpleGraph W where
-  Adj x y := G.Adj (e x) (e y)
-  symm := ⟨fun _ _ h ↦ h.symm⟩
-  loopless := ⟨fun x ↦ G.loopless.irrefl (e x)⟩
-
-@[simp]
-private lemma pullGraph_adj {V W : Type*} (e : W ≃ V) (G : SimpleGraph V) (x y : W) :
-    (pullGraph e G).Adj x y ↔ G.Adj (e x) (e y) :=
-  Iff.rfl
-
-private lemma isThresholdGraph_pullGraph {V W : Type*} (e : W ≃ V) {G : SimpleGraph V}
-    (hG : IsThresholdGraph G) : IsThresholdGraph (pullGraph e G) := by
+private lemma isThresholdGraph_comap {V W : Type*} (e : W ≃ V) {G : SimpleGraph V}
+    (hG : IsThresholdGraph G) : IsThresholdGraph (G.comap e) := by
   rw [isThresholdGraph_iff] at hG ⊢
   rcases hG with ⟨θ, r, hr⟩
   exact ⟨θ, fun x ↦ r (e x), fun x y hxy ↦ by simpa using hr (e x) (e y) (e.injective.ne hxy)⟩
 
-private lemma isKThreshold_of_pullGraph {V W : Type*} (e : W ≃ V) {G : SimpleGraph V} {k : ℕ}
-    (h : IsKThreshold (pullGraph e G) k) : IsKThreshold G k := by
+private lemma isKThreshold_of_comap {V W : Type*} (e : W ≃ V) {G : SimpleGraph V} {k : ℕ}
+    (h : IsKThreshold (G.comap e) k) : IsKThreshold G k := by
   rcases h with ⟨θ, hmono, r, hr⟩
   refine ⟨θ, hmono, fun v ↦ r (e.symm v), fun v w hvw ↦ ?_⟩
   have hvw' : e.symm v ≠ e.symm w := e.symm.injective.ne hvw
@@ -579,56 +569,42 @@ private lemma path_charging (x : ℕ → ℕ) :
 private def gridMu {m : ℕ} (u : Fin m × Fin m) : ℕ :=
   min (u.1.val + 1) (u.2.val + 1)
 
+private lemma grid_diff_ge_of_embedding {m k : ℕ} {u v : Fin m × Fin m}
+    (embed : Fin k ↪ Fin m × Fin m)
+    (h : ∀ i, domBool (embed i) u ≠ domBool (embed i) v) :
+    k ≤ ∑ a : Fin m × Fin m, if domBool a u = domBool a v then 0 else 1 := by
+  calc
+    k = ∑ a ∈ Finset.univ.map embed, (if domBool a u = domBool a v then 0 else 1) := by
+      rw [Finset.sum_map]
+      simp [h]
+    _ ≤ _ := Finset.sum_le_sum_of_subset (Finset.subset_univ _)
+
 private lemma grid_diff_ge_of_lt {m : ℕ} {u v : Fin m × Fin m}
     (h : u.1 < v.1 ∨ u.2 < v.2) :
     gridMu v ≤ ∑ a : Fin m × Fin m, if domBool a u = domBool a v then 0 else 1 := by
-  rcases h with h1 | h2
-  · let g : Fin (v.2.val + 1) → Fin m × Fin m := fun j ↦ (v.1, ⟨j.val, by omega⟩)
-    have hg : Function.Injective g := fun j₁ j₂ heq ↦
-      Fin.ext (congrArg (fun q ↦ q.2.val) heq)
-    let S : Finset (Fin m × Fin m) := Finset.univ.image g
-    have hsub : ∑ a ∈ S, (if domBool a u = domBool a v then 0 else 1) ≤
-        ∑ a : Fin m × Fin m, (if domBool a u = domBool a v then 0 else 1) :=
-      Finset.sum_le_sum_of_subset (Finset.subset_univ S)
-    have hval : ∀ a ∈ S, (if domBool a u = domBool a v then 0 else 1) = 1 := by
-      intro a ha
-      rcases Finset.mem_image.mp ha with ⟨j, _, rfl⟩
-      have hu : domBool (g j) u = false := by
-        simp only [g, domBool, decide_eq_false_iff_not, not_and]
-        intro hle _
-        exact absurd hle (not_le_of_gt h1)
-      have hv : domBool (g j) v = true := by
-        simp only [g, domBool, decide_eq_true_eq, Fin.le_def]
-        exact ⟨le_rfl, by omega⟩
-      simp [hu, hv]
-    have hsumS : ∑ a ∈ S, (if domBool a u = domBool a v then 0 else 1) = v.2.val + 1 := by
-      rw [Finset.sum_congr rfl hval, Finset.sum_const, smul_eq_mul, mul_one,
-        Finset.card_image_of_injective _ hg, Finset.card_fin]
-    have hmu : gridMu v ≤ v.2.val + 1 := Nat.min_le_right _ _
-    omega
-  · let g : Fin (v.1.val + 1) → Fin m × Fin m := fun i ↦ (⟨i.val, by omega⟩, v.2)
-    have hg : Function.Injective g := fun i₁ i₂ heq ↦
-      Fin.ext (congrArg (fun q ↦ q.1.val) heq)
-    let S : Finset (Fin m × Fin m) := Finset.univ.image g
-    have hsub : ∑ a ∈ S, (if domBool a u = domBool a v then 0 else 1) ≤
-        ∑ a : Fin m × Fin m, (if domBool a u = domBool a v then 0 else 1) :=
-      Finset.sum_le_sum_of_subset (Finset.subset_univ S)
-    have hval : ∀ a ∈ S, (if domBool a u = domBool a v then 0 else 1) = 1 := by
-      intro a ha
-      rcases Finset.mem_image.mp ha with ⟨i, _, rfl⟩
-      have hu : domBool (g i) u = false := by
-        simp only [g, domBool, decide_eq_false_iff_not, not_and]
-        intro _ hle
-        exact absurd hle (not_le_of_gt h2)
-      have hv : domBool (g i) v = true := by
-        simp only [g, domBool, decide_eq_true_eq, Fin.le_def]
-        exact ⟨by omega, le_rfl⟩
-      simp [hu, hv]
-    have hsumS : ∑ a ∈ S, (if domBool a u = domBool a v then 0 else 1) = v.1.val + 1 := by
-      rw [Finset.sum_congr rfl hval, Finset.sum_const, smul_eq_mul, mul_one,
-        Finset.card_image_of_injective _ hg, Finset.card_fin]
-    have hmu : gridMu v ≤ v.1.val + 1 := Nat.min_le_left _ _
-    omega
+  rcases h with h₁ | h₂
+  · let embed : Fin (v.2.val + 1) ↪ Fin m × Fin m :=
+      ⟨fun j ↦ (v.1, ⟨j.val, by omega⟩), fun _ _ h ↦ Fin.ext (congrArg (·.2.val) h)⟩
+    refine (Nat.min_le_right _ _).trans (grid_diff_ge_of_embedding embed fun j ↦ ?_)
+    have hu : domBool (embed j) u = false := by
+      simp only [embed, domBool, decide_eq_false_iff_not, not_and]
+      intro hle _
+      exact (not_le_of_gt h₁) hle
+    have hv : domBool (embed j) v = true := by
+      simp only [embed, domBool, decide_eq_true_eq, Fin.le_def]
+      exact ⟨le_rfl, Nat.le_of_lt_succ j.isLt⟩
+    simp [hu, hv]
+  · let embed : Fin (v.1.val + 1) ↪ Fin m × Fin m :=
+      ⟨fun i ↦ (⟨i.val, by omega⟩, v.2), fun _ _ h ↦ Fin.ext (congrArg (·.1.val) h)⟩
+    refine (Nat.min_le_left _ _).trans (grid_diff_ge_of_embedding embed fun i ↦ ?_)
+    have hu : domBool (embed i) u = false := by
+      simp only [embed, domBool, decide_eq_false_iff_not, not_and]
+      intro _ hle
+      exact (not_le_of_gt h₂) hle
+    have hv : domBool (embed i) v = true := by
+      simp only [embed, domBool, decide_eq_true_eq, Fin.le_def]
+      exact ⟨Nat.le_of_lt_succ i.isLt, le_rfl⟩
+    simp [hu, hv]
 
 private lemma grid_diff_ge_max {m : ℕ} {u v : Fin m × Fin m} (huv : u ≠ v) :
     max (gridMu u) (gridMu v) ≤
@@ -806,17 +782,17 @@ theorem puleo_open_question_4_false : ¬ OpenQuestion4 := by
   let m : ℕ := 2 * (4 * (B + 1))
   let V := (Fin m × Fin m) ⊕ (Fin m × Fin m)
   let e : Fin (Fintype.card V) ≃ V := (Fintype.equivFin V).symm
-  have hT₁ : IsThresholdGraph (pullGraph e (T₁Graph m)) :=
-    isThresholdGraph_pullGraph e (isThresholdGraph_thresholdOfWeight _)
-  have hT₂ : IsThresholdGraph (pullGraph e (T₂Graph m)) :=
-    isThresholdGraph_pullGraph e (isThresholdGraph_thresholdOfWeight _)
-  have hle : thresholdNumber (pullGraph e (T₁Graph m) ⊓ pullGraph e (T₂Graph m)) ≤ B :=
+  have hT₁ : IsThresholdGraph ((T₁Graph m).comap e) :=
+    isThresholdGraph_comap e (isThresholdGraph_thresholdOfWeight _)
+  have hT₂ : IsThresholdGraph ((T₂Graph m).comap e) :=
+    isThresholdGraph_comap e (isThresholdGraph_thresholdOfWeight _)
+  have hle : thresholdNumber ((T₁Graph m).comap e ⊓ (T₂Graph m).comap e) ≤ B :=
     hB (Fintype.card V) _ _ hT₁ hT₂
-  have hinter : pullGraph e (T₁Graph m) ⊓ pullGraph e (T₂Graph m) =
-      pullGraph e (T₁Graph m ⊓ T₂Graph m) := by
+  have hinter : (T₁Graph m).comap e ⊓ (T₂Graph m).comap e =
+      (T₁Graph m ⊓ T₂Graph m).comap e := by
     ext x y
     simp
   rw [hinter, thresholdNumber_le_iff] at hle
-  exact not_isKThreshold_grid B (isKThreshold_of_pullGraph e hle)
+  exact not_isKThreshold_grid B (isKThreshold_of_comap e hle)
 
 end MultithresholdGraphs

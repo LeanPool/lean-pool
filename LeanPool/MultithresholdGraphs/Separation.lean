@@ -6,10 +6,9 @@ Authors: Linh V. H. Le
 module
 
 public import LeanPool.MultithresholdGraphs.Basic
-public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import Mathlib.Data.Finset.Max
-public import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -51,11 +50,6 @@ def IsMinusOneOneTRep {V : Type*} (t : ℝ) (G : SimpleGraph V) (r : V → ℝ) 
 `IsMultithresholdWith ![-1, 1, t] G`). -/
 def IsMinusOneOneTThreshold {V : Type*} (t : ℝ) (G : SimpleGraph V) : Prop :=
   ∃ r : V → ℝ, IsMinusOneOneTRep t G r
-
-/-- For `t : ℝ` (with `t > 1`), `classCt t` (`C_t` in Puleo 2020) is the class of finite simple
-`(-1, 1, t)`-threshold graphs. -/
-def classCt (t : ℝ) : Set FinGraph :=
-  {G : FinGraph | IsMinusOneOneTThreshold t G.2}
 
 private theorem three_thresholds_iff (x t : ℝ) (ht : 1 < t) :
     ((-1 ≤ x ∧ x < 1) ∨ t ≤ x) ↔
@@ -108,15 +102,10 @@ theorem isMinusOneOneTThreshold_iff_multithreshold {V : Type*} {t : ℝ} (ht : 1
   · rintro ⟨_, r, hr⟩
     exact ⟨r, fun v w h ↦ (hr v w h).trans (three_thresholds_iff _ t ht).symm⟩
 
-/-- Puleo (2020), Open Question 3:
-"Are there distinct real numbers `t, t' > 1` such that `C_t = C_{t'}`?" -/
-def OpenQuestion3 : Prop :=
-  ∃ t t' : ℝ, 1 < t ∧ 1 < t' ∧ t ≠ t' ∧ classCt t = classCt t'
-
-/-- Puleo (2020), Open Question 2:
-"Are there uncountably many distinct classes `C_t`?" (for `t > 1`). -/
-def OpenQuestion2 : Prop :=
-  ¬ (classCt '' Set.Ioi (1 : ℝ)).Countable
+/-- For `t > 1`, membership in `C_t` is equivalent to admitting a rank-sum band representation. -/
+theorem mem_classCt_iff_rank_sum {t : ℝ} (ht : 1 < t) (G : FinGraph) :
+    G ∈ classCt t ↔ IsMinusOneOneTThreshold t G.2 :=
+  (isMinusOneOneTThreshold_iff_multithreshold ht G.2).symm
 
 /-! ### 1. Isomorphism Invariance & Strict Perturbation Lemma -/
 
@@ -323,7 +312,7 @@ def ThreeK2 : SimpleGraph (Fin 6) where
 
 private lemma threeK2_gt_three_ordered {t : ℝ} (ht : 1 < t) {r : Fin 6 → ℝ}
     (hr : IsStrictMinusOneOneTRep t ThreeK2 r)
-    (i0 i1 i2 : Fin 3) (h01 : i0 ≠ i1) (_h02 : i0 ≠ i2) (h12 : i1 ≠ i2)
+    (i0 i1 i2 : Fin 3) (h01 : i0 ≠ i1) (h12 : i1 ≠ i2)
     (hb01 : max (r ⟨2 * i0.val, by omega⟩) (r ⟨2 * i0.val + 1, by omega⟩) ≤
             max (r ⟨2 * i1.val, by omega⟩) (r ⟨2 * i1.val + 1, by omega⟩))
     (hb12 : max (r ⟨2 * i1.val, by omega⟩) (r ⟨2 * i1.val + 1, by omega⟩) ≤
@@ -429,14 +418,14 @@ theorem isMinusOneOneTThreshold_threeK2_iff {t : ℝ} (ht : 1 < t) :
     rcases le_total b0 b1 with h01 | h10 <;>
       rcases le_total b1 b2 with h12 | h21 <;>
       rcases le_total b0 b2 with h02 | h20
-    · exact threeK2_gt_three_ordered ht hr 0 1 2 (by decide) (by decide) (by decide) h01 h12
-    · exact threeK2_gt_three_ordered ht hr 0 1 2 (by decide) (by decide) (by decide) h01 h12
-    · exact threeK2_gt_three_ordered ht hr 0 2 1 (by decide) (by decide) (by decide) h02 h21
-    · exact threeK2_gt_three_ordered ht hr 2 0 1 (by decide) (by decide) (by decide) h20 h01
-    · exact threeK2_gt_three_ordered ht hr 1 0 2 (by decide) (by decide) (by decide) h10 h02
-    · exact threeK2_gt_three_ordered ht hr 1 2 0 (by decide) (by decide) (by decide) h12 h20
-    · exact threeK2_gt_three_ordered ht hr 2 1 0 (by decide) (by decide) (by decide) h21 h10
-    · exact threeK2_gt_three_ordered ht hr 2 1 0 (by decide) (by decide) (by decide) h21 h10
+    · exact threeK2_gt_three_ordered ht hr 0 1 2 (by decide) (by decide) h01 h12
+    · exact threeK2_gt_three_ordered ht hr 0 1 2 (by decide) (by decide) h01 h12
+    · exact threeK2_gt_three_ordered ht hr 0 2 1 (by decide) (by decide) h02 h21
+    · exact threeK2_gt_three_ordered ht hr 2 0 1 (by decide) (by decide) h20 h01
+    · exact threeK2_gt_three_ordered ht hr 1 0 2 (by decide) (by decide) h10 h02
+    · exact threeK2_gt_three_ordered ht hr 1 2 0 (by decide) (by decide) h12 h20
+    · exact threeK2_gt_three_ordered ht hr 2 1 0 (by decide) (by decide) h21 h10
+    · exact threeK2_gt_three_ordered ht hr 2 1 0 (by decide) (by decide) h21 h10
   · intro ht3
     let d : ℝ := (t + 3) / 6
     have hd1 : 1 < d := by dsimp [d]; linarith
@@ -477,17 +466,20 @@ theorem classCt_ne_of_lt_of_sep_below_three
     · -- `1 < t < 3 ≤ t'`: separated by `(3 K_2)ᶜ`
       intro heq
       have h_in : (⟨6, ThreeK2ᶜ⟩ : FinGraph) ∈ classCt t :=
-        (isMinusOneOneTThreshold_compl_threeK2_iff ht).mpr ht3
+        (mem_classCt_iff_rank_sum ht _).mpr ((isMinusOneOneTThreshold_compl_threeK2_iff ht).mpr ht3)
       have h_out : (⟨6, ThreeK2ᶜ⟩ : FinGraph) ∉ classCt t' := by
-        simp [classCt, isMinusOneOneTThreshold_compl_threeK2_iff ht', not_lt.mpr h3le]
+        rw [mem_classCt_iff_rank_sum ht', isMinusOneOneTThreshold_compl_threeK2_iff ht']
+        exact not_lt.mpr h3le
       rw [heq] at h_in
       exact h_out h_in
     · -- `3 = t < t'`: separated by `3 K_2`
       intro heq
+      have h13 : (1 : ℝ) < 3 := by norm_num
       have h_out : (⟨6, ThreeK2⟩ : FinGraph) ∉ classCt 3 := by
-        simp [classCt, isMinusOneOneTThreshold_threeK2_iff (by norm_num : (1 : ℝ) < 3)]
+        rw [mem_classCt_iff_rank_sum h13, isMinusOneOneTThreshold_threeK2_iff h13]
+        exact lt_irrefl _
       have h_in : (⟨6, ThreeK2⟩ : FinGraph) ∈ classCt t' :=
-        (isMinusOneOneTThreshold_threeK2_iff ht').mpr htt'
+        (mem_classCt_iff_rank_sum ht' _).mpr ((isMinusOneOneTThreshold_threeK2_iff ht').mpr htt')
       rw [← heq] at h_in
       exact h_out h_in
     · -- `3 < t < t'`: map back into `(1, 3)` via `complementParam`
@@ -495,16 +487,21 @@ theorem classCt_ne_of_lt_of_sep_below_three
       let u' := complementParam t
       have hu : 1 < u := complementParam_gt_one ht'
       have huu' : u < u' := complementParam_strictAnti ht htt'
+      have hu' : 1 < u' := hu.trans huu'
       have hu'3 : u' < 3 := complementParam_lt_three h3t
       obtain ⟨⟨n, G⟩, hGu', hGu⟩ := hsep u u' hu huu' hu'3
+      rw [mem_classCt_iff_rank_sum hu'] at hGu'
+      rw [mem_classCt_iff_rank_sum hu] at hGu
       intro heq
       have hGct : (⟨n, Gᶜ⟩ : FinGraph) ∈ classCt t := by
+        rw [mem_classCt_iff_rank_sum ht]
         have hc : IsMinusOneOneTThreshold ((u' + 3) / (u' - 1)) Gᶜ :=
-          (isMinusOneOneTThreshold_compl_iff (lt_trans hu huu') G).mp hGu'
+          (isMinusOneOneTThreshold_compl_iff hu' G).mp hGu'
         have hinv : (u' + 3) / (u' - 1) = t := complementParam_involutive ht
         rw [hinv] at hc
         exact hc
       have hGct' : (⟨n, Gᶜ⟩ : FinGraph) ∉ classCt t' := by
+        rw [mem_classCt_iff_rank_sum ht']
         intro hmem
         have hc := (isMinusOneOneTThreshold_compl_iff ht' Gᶜ).mp hmem
         rw [compl_compl] at hc
@@ -534,23 +531,11 @@ theorem openQuestion2_of_sep_below_three
     (hsep : ∀ t t' : ℝ, 1 < t → t < t' → t' < 3 → ∃ G : FinGraph, G ∈ classCt t' ∧ G ∉ classCt t) :
     OpenQuestion2 := by
   intro hcnt
-  let f : ℝ → Set FinGraph := fun x ↦ classCt (Real.exp x + 1)
-  have hinj : Function.Injective f := by
-    intro x y hxy
-    have hx : (1 : ℝ) < Real.exp x + 1 := by linarith [Real.exp_pos x]
-    have hy : (1 : ℝ) < Real.exp y + 1 := by linarith [Real.exp_pos y]
-    have hexp : Real.exp x + 1 = Real.exp y + 1 :=
-      injOn_classCt_of_sep_below_three hsep hx hy hxy
-    exact Real.exp_injective (by linarith)
-  have hsub : Set.range f ⊆ classCt '' Set.Ioi (1 : ℝ) := by
-    rintro _ ⟨x, rfl⟩
-    refine ⟨Real.exp x + 1, Set.mem_Ioi.mpr ?_, rfl⟩
-    linarith [Real.exp_pos x]
-  have hrange_cnt : (Set.range f).Countable := hcnt.mono hsub
-  have : Countable (Set.range f) := hrange_cnt.to_subtype
-  have : Countable ℝ := Function.Injective.countable (f := Set.rangeFactorization f)
-    (fun x y hxy ↦ hinj (congrArg Subtype.val hxy))
-  exact Cardinal.not_countable_real Set.countable_univ
+  have intervalCountable := (Set.mapsTo_image classCt (Set.Ioi (1 : ℝ))).countable_of_injOn
+    (injOn_classCt_of_sep_below_three hsep) hcnt
+  have bound := intervalCountable.le_aleph0
+  rw [Cardinal.mk_Ioi_real] at bound
+  exact Cardinal.aleph0_lt_continuum.not_ge bound
 
 /-! ### 5. Lattice Scaling Existence Theorem (`openBandGraph`) -/
 
@@ -810,15 +795,49 @@ private lemma InN.gt_one {s x : ℝ} (h : InN s x) (hge : -1 ≤ x) : 1 < x := b
   · linarith
   · exact h2
 
+/-- Cross edges of the band gadget, with the unused entry in the last row left unconstrained. -/
+private def bandEdge : Fin 5 → Fin 4 → Option Bool :=
+  let edge := some true
+  let nonedge := some false
+  ![![nonedge, edge, nonedge, edge],
+    ![nonedge, nonedge, nonedge, nonedge],
+    ![edge, nonedge, nonedge, nonedge],
+    ![nonedge, nonedge, edge, edge],
+    ![none, edge, edge, nonedge]]
+
+private def BandPattern (s : ℝ) (a : Fin 5 → ℝ) (b : Fin 4 → ℝ) : Prop :=
+  ∀ i j, match bandEdge i j with
+  | some true => InE s (a i + b j)
+  | some false => InN s (a i + b j)
+  | none => True
+
+private lemma bandEdge_swap (i : Fin 5) (j : Fin 4) :
+    bandEdge (Equiv.swap 0 3 i) (Equiv.swap 1 2 j) = bandEdge i j := by
+  -- Swapping these rows and columns preserves the finite table.
+  fin_cases i <;> fin_cases j <;> rfl
+
 private lemma bipartite5x4_ordered {s : ℝ} (hs1 : 1 < s) (hs3 : s < 3)
-    (a0 a1 a2 a3 a4 b0 b1 b2 b3 : ℝ) (hb12 : b1 ≤ b2)
-    (h00 : InN s (a0 + b0)) (h01 : InE s (a0 + b1)) (h02 : InN s (a0 + b2)) (h03 : InE s (a0 + b3))
-    (h10 : InN s (a1 + b0)) (h11 : InN s (a1 + b1)) (h12 : InN s (a1 + b2)) (h13 : InN s (a1 + b3))
-    (h20 : InE s (a2 + b0)) (h21 : InN s (a2 + b1)) (h22 : InN s (a2 + b2)) (h23 : InN s (a2 + b3))
-    (h30 : InN s (a3 + b0)) (h31 : InN s (a3 + b1)) (h32 : InE s (a3 + b2)) (h33 : InE s (a3 + b3))
-    (_h40 : InE s (a4 + b0)) (h41 : InE s (a4 + b1)) (h42 : InE s (a4 + b2))
-    (h43 : InN s (a4 + b3)) :
-    1 < a0 + b0 ∧ 1 < a3 + b0 ∧ a1 + b0 < -1 := by
+    (a : Fin 5 → ℝ) (b : Fin 4 → ℝ) (hb12 : b 1 ≤ b 2) (h : BandPattern s a b) :
+    1 < a 0 + b 0 ∧ 1 < a 3 + b 0 ∧ a 1 + b 0 < -1 := by
+  have h00 : InN s (a 0 + b 0) := h 0 0
+  have h01 : InE s (a 0 + b 1) := h 0 1
+  have h02 : InN s (a 0 + b 2) := h 0 2
+  have h03 : InE s (a 0 + b 3) := h 0 3
+  have h10 : InN s (a 1 + b 0) := h 1 0
+  have h11 : InN s (a 1 + b 1) := h 1 1
+  have h12 : InN s (a 1 + b 2) := h 1 2
+  have h13 : InN s (a 1 + b 3) := h 1 3
+  have h20 : InE s (a 2 + b 0) := h 2 0
+  have h21 : InN s (a 2 + b 1) := h 2 1
+  have h22 : InN s (a 2 + b 2) := h 2 2
+  have h23 : InN s (a 2 + b 3) := h 2 3
+  have h30 : InN s (a 3 + b 0) := h 3 0
+  have h31 : InN s (a 3 + b 1) := h 3 1
+  have h32 : InE s (a 3 + b 2) := h 3 2
+  have h33 : InE s (a 3 + b 3) := h 3 3
+  have h41 : InE s (a 4 + b 1) := h 4 1
+  have h42 : InE s (a 4 + b 2) := h 4 2
+  have h43 : InN s (a 4 + b 3) := h 4 3
   have h01_gt := h01.gt hs1
   have h03_gt := h03.gt hs1
   have h20_gt := h20.gt hs1
@@ -834,73 +853,70 @@ private lemma bipartite5x4_ordered {s : ℝ} (hs1 : 1 < s) (hs3 : s < 3)
   have h30_lt := h30.lt hs1
   have h31_lt := h31.lt hs1
   have h43_lt := h43.lt hs1
-  rcases le_total b2 b3 with hb23 | hb32
-  · -- Subcase 1: `b1 ≤ b2 ≤ b3` (contradiction)
-    have R_0_1 : a0 + b1 < 1 := h01.lt_one (by linarith)
-    have M_0_2 : 1 < a0 + b2 := h02.gt_one (by linarith)
-    have Y_0_3 : s < a0 + b3 := h03.gt_s (by linarith)
-    have M_0_0 : 1 < a0 + b0 := h00.gt_one (by linarith)
-    have R_4_2 : a4 + b2 < 1 := h42.lt_one (by linarith)
-    have R_2_0 : a2 + b0 < 1 := h20.lt_one (by linarith)
-    have L_2_1 : a2 + b1 < -1 := h21.lt_neg_one (by linarith)
-    have L_2_2 : a2 + b2 < -1 := h22.lt_neg_one (by linarith)
-    have M_2_3 : 1 < a2 + b3 := h23.gt_one (by linarith)
-    have R_3_2 : a3 + b2 < 1 := h32.lt_one (by linarith)
-    have L_3_1 : a3 + b1 < -1 := h31.lt_neg_one (by linarith)
-    have R_3_3 : a3 + b3 < 1 := h33.lt_one (by linarith)
+  rcases le_total (b 2) (b 3) with hb23 | hb32
+  · -- Subcase 1: `b 1 ≤ b 2 ≤ b 3` (contradiction)
+    have R_0_1 : a 0 + b 1 < 1 := h01.lt_one (by linarith)
+    have M_0_2 : 1 < a 0 + b 2 := h02.gt_one (by linarith)
+    have Y_0_3 : s < a 0 + b 3 := h03.gt_s (by linarith)
+    have M_0_0 : 1 < a 0 + b 0 := h00.gt_one (by linarith)
+    have R_4_2 : a 4 + b 2 < 1 := h42.lt_one (by linarith)
+    have R_2_0 : a 2 + b 0 < 1 := h20.lt_one (by linarith)
+    have L_2_1 : a 2 + b 1 < -1 := h21.lt_neg_one (by linarith)
+    have L_2_2 : a 2 + b 2 < -1 := h22.lt_neg_one (by linarith)
+    have M_2_3 : 1 < a 2 + b 3 := h23.gt_one (by linarith)
+    have R_3_2 : a 3 + b 2 < 1 := h32.lt_one (by linarith)
+    have L_3_1 : a 3 + b 1 < -1 := h31.lt_neg_one (by linarith)
+    have R_3_3 : a 3 + b 3 < 1 := h33.lt_one (by linarith)
     exfalso
     linarith
-  · rcases le_total b1 b3 with hb13 | hb31
-    · -- Subcase 2: `b1 ≤ b3 ≤ b2`
-      have R_0_3 : a0 + b3 < 1 := h03.lt_one (by linarith)
-      have R_4_1 : a4 + b1 < 1 := h41.lt_one (by linarith)
-      have M_4_3 : 1 < a4 + b3 := h43.gt_one (by linarith)
-      have Y_4_2 : s < a4 + b2 := h42.gt_s (by linarith)
-      have L_1_1 : a1 + b1 < -1 := h11.lt_neg_one (by linarith)
-      have L_1_3 : a1 + b3 < -1 := h13.lt_neg_one (by linarith)
-      have L_2_1 : a2 + b1 < -1 := h21.lt_neg_one (by linarith)
-      have M_0_0 : 1 < a0 + b0 := h00.gt_one (by linarith)
-      have M_3_0 : 1 < a3 + b0 := h30.gt_one (by linarith)
-      have R_3_3 : a3 + b3 < 1 := h33.lt_one (by linarith)
-      have L_3_1 : a3 + b1 < -1 := h31.lt_neg_one (by linarith)
-      have M_0_2 : 1 < a0 + b2 := h02.gt_one (by linarith)
-      have R_3_2 : a3 + b2 < 1 := h32.lt_one (by linarith)
-      have L_1_2 : a1 + b2 < -1 := h12.lt_neg_one (by linarith)
-      have L_1_0 : a1 + b0 < -1 := h10.lt_neg_one (by linarith)
+  · rcases le_total (b 1) (b 3) with hb13 | hb31
+    · -- Subcase 2: `b 1 ≤ b 3 ≤ b 2`
+      have R_0_3 : a 0 + b 3 < 1 := h03.lt_one (by linarith)
+      have R_4_1 : a 4 + b 1 < 1 := h41.lt_one (by linarith)
+      have M_4_3 : 1 < a 4 + b 3 := h43.gt_one (by linarith)
+      have Y_4_2 : s < a 4 + b 2 := h42.gt_s (by linarith)
+      have L_1_1 : a 1 + b 1 < -1 := h11.lt_neg_one (by linarith)
+      have L_1_3 : a 1 + b 3 < -1 := h13.lt_neg_one (by linarith)
+      have L_2_1 : a 2 + b 1 < -1 := h21.lt_neg_one (by linarith)
+      have M_0_0 : 1 < a 0 + b 0 := h00.gt_one (by linarith)
+      have M_3_0 : 1 < a 3 + b 0 := h30.gt_one (by linarith)
+      have R_3_3 : a 3 + b 3 < 1 := h33.lt_one (by linarith)
+      have L_3_1 : a 3 + b 1 < -1 := h31.lt_neg_one (by linarith)
+      have M_0_2 : 1 < a 0 + b 2 := h02.gt_one (by linarith)
+      have R_3_2 : a 3 + b 2 < 1 := h32.lt_one (by linarith)
+      have L_1_2 : a 1 + b 2 < -1 := h12.lt_neg_one (by linarith)
+      have L_1_0 : a 1 + b 0 < -1 := h10.lt_neg_one (by linarith)
       exact ⟨M_0_0, M_3_0, L_1_0⟩
-    · -- Subcase 3: `b3 ≤ b1 ≤ b2`
-      have R_0_1 : a0 + b1 < 1 := h01.lt_one (by linarith)
-      have M_0_2 : 1 < a0 + b2 := h02.gt_one (by linarith)
-      have M_3_1 : 1 < a3 + b1 := h31.gt_one (by linarith)
-      have R_3_3 : a3 + b3 < 1 := h33.lt_one (by linarith)
-      have Y_3_2 : s < a3 + b2 := h32.gt_s (by linarith)
-      have L_1_3 : a1 + b3 < -1 := h13.lt_neg_one (by linarith)
-      have L_1_1 : a1 + b1 < -1 := h11.lt_neg_one (by linarith)
-      have L_2_3 : a2 + b3 < -1 := h23.lt_neg_one (by linarith)
-      have M_0_0 : 1 < a0 + b0 := h00.gt_one (by linarith)
-      have M_3_0 : 1 < a3 + b0 := h30.gt_one (by linarith)
-      have L_1_0 : a1 + b0 < -1 := h10.lt_neg_one (by linarith)
+    · -- Subcase 3: `b 3 ≤ b 1 ≤ b 2`
+      have R_0_1 : a 0 + b 1 < 1 := h01.lt_one (by linarith)
+      have M_0_2 : 1 < a 0 + b 2 := h02.gt_one (by linarith)
+      have M_3_1 : 1 < a 3 + b 1 := h31.gt_one (by linarith)
+      have R_3_3 : a 3 + b 3 < 1 := h33.lt_one (by linarith)
+      have Y_3_2 : s < a 3 + b 2 := h32.gt_s (by linarith)
+      have L_1_3 : a 1 + b 3 < -1 := h13.lt_neg_one (by linarith)
+      have L_1_1 : a 1 + b 1 < -1 := h11.lt_neg_one (by linarith)
+      have L_2_3 : a 2 + b 3 < -1 := h23.lt_neg_one (by linarith)
+      have M_0_0 : 1 < a 0 + b 0 := h00.gt_one (by linarith)
+      have M_3_0 : 1 < a 3 + b 0 := h30.gt_one (by linarith)
+      have L_1_0 : a 1 + b 0 < -1 := h10.lt_neg_one (by linarith)
       exact ⟨M_0_0, M_3_0, L_1_0⟩
 
-/-- **9-Vertex (`5 × 4`) Bipartite Band-Forcing Theorem**: for all `1 < s < 3`, the fixed 20-pair
-cross pattern forces both `1 < a0 + b0` (`Mlo`) and `a1 + b0 < -1` (`Lup`). -/
+/-- The fixed cross pattern forces the first two rows into different bands in column zero. -/
 private theorem bipartite5x4_force {s : ℝ} (hs1 : 1 < s) (hs3 : s < 3)
-    (a0 a1 a2 a3 a4 b0 b1 b2 b3 : ℝ)
-    (h00 : InN s (a0 + b0)) (h01 : InE s (a0 + b1)) (h02 : InN s (a0 + b2)) (h03 : InE s (a0 + b3))
-    (h10 : InN s (a1 + b0)) (h11 : InN s (a1 + b1)) (h12 : InN s (a1 + b2)) (h13 : InN s (a1 + b3))
-    (h20 : InE s (a2 + b0)) (h21 : InN s (a2 + b1)) (h22 : InN s (a2 + b2)) (h23 : InN s (a2 + b3))
-    (h30 : InN s (a3 + b0)) (h31 : InN s (a3 + b1)) (h32 : InE s (a3 + b2)) (h33 : InE s (a3 + b3))
-    (h40 : InE s (a4 + b0)) (h41 : InE s (a4 + b1)) (h42 : InE s (a4 + b2))
-    (h43 : InN s (a4 + b3)) :
-    1 < a0 + b0 ∧ a1 + b0 < -1 := by
-  rcases le_total b1 b2 with hb12 | hb21
-  · obtain ⟨hM0, _, hL1⟩ := bipartite5x4_ordered hs1 hs3 a0 a1 a2 a3 a4 b0 b1 b2 b3 hb12
-      h00 h01 h02 h03 h10 h11 h12 h13 h20 h21 h22 h23 h30 h31 h32 h33 h40 h41 h42 h43
-    exact ⟨hM0, hL1⟩
-  · -- Symmetry swapping `a0 ↔ a3` and `b1 ↔ b2`
-    obtain ⟨_, hM0, hL1⟩ := bipartite5x4_ordered hs1 hs3 a3 a1 a2 a0 a4 b0 b2 b1 b3 hb21
-      h30 h32 h31 h33 h10 h12 h11 h13 h20 h22 h21 h23 h00 h02 h01 h03 h40 h42 h41 h43
-    exact ⟨hM0, hL1⟩
+    (a : Fin 5 → ℝ) (b : Fin 4 → ℝ) (h : BandPattern s a b) :
+    1 < a 0 + b 0 ∧ a 1 + b 0 < -1 := by
+  rcases le_total (b 1) (b 2) with hb12 | hb21
+  · obtain ⟨hlower, _, hupper⟩ := bipartite5x4_ordered hs1 hs3 a b hb12 h
+    exact ⟨hlower, hupper⟩
+  · let a' := a ∘ Equiv.swap (0 : Fin 5) 3
+    let b' := b ∘ Equiv.swap (1 : Fin 4) 2
+    have hsymmetric : BandPattern s a' b' := by
+      intro i j
+      simpa only [a', b', Function.comp_apply, bandEdge_swap] using
+        h (Equiv.swap 0 3 i) (Equiv.swap 1 2 j)
+    have horder : b' 1 ≤ b' 2 := hb21
+    obtain ⟨_, hlower, hupper⟩ := bipartite5x4_ordered hs1 hs3 a' b' horder hsymmetric
+    exact ⟨hlower, hupper⟩
 
 /-! ### 8. Reflection-Walk Open-Band Family `H_{k, Q}` and Dense Separation on `(1, 3)` -/
 
@@ -1039,75 +1055,49 @@ private theorem gadgetGraph_lt_param {k Q : ℕ} (hQ : 4 ≤ Q) (hk1 : 1 ≤ k) 
   have hstep : ∀ j < m, 1 < r (u j) + r (v j) ∧ (j < k → r (v j) + r (u (j + 1)) < -1) := by
     intro j hj
     have hji : (idx j).val = j := Nat.mod_eq_of_lt hj
-    let a0 : GadgetVert m := u j
-    let a1 : GadgetVert m :=
-      Sum.inl (if j < k then Sum.inl (idx (j + 1)) else Sum.inr (idx j, 0))
-    let a2 : GadgetVert m := Sum.inl (Sum.inr (idx j, 1))
-    let a3 : GadgetVert m := Sum.inl (Sum.inr (idx j, 2))
-    let a4 : GadgetVert m := Sum.inl (Sum.inr (idx j, 3))
-    let b0 : GadgetVert m := Sum.inr (idx j, 0)
-    let b1 : GadgetVert m := Sum.inr (idx j, 1)
-    let b2 : GadgetVert m := Sum.inr (idx j, 2)
-    let b3 : GadgetVert m := Sum.inr (idx j, 3)
-    have hza0 : gadgetZ k Q a0 = zWalkNat k Q j := by dsimp [a0, u, gadgetZ]; rw [hji]
-    have hza1 : gadgetZ k Q a1 = zWalkNat k Q j - 2 * (Q : ℤ) := by
-      dsimp [a1]
-      split_ifs with hjk
-      · dsimp [gadgetZ, idx, m]
-        exact zWalkNat_step_D hQ hjk
-      · dsimp [gadgetZ]; rw [hji]
-    have hza2 : gadgetZ k Q a2 = zWalkNat k Q j - 2 * (Q : ℤ) + 1 := by
-      dsimp [a2, gadgetZ]
-      rw [hji]
-    have hza3 : gadgetZ k Q a3 = zWalkNat k Q j + 2 * (k : ℤ) - 1 := by
-      dsimp [a3, gadgetZ]
-      rw [hji]
-    have hza4 : gadgetZ k Q a4 = zWalkNat k Q j + 2 * (Q : ℤ) - 1 := by
-      dsimp [a4, gadgetZ]
-      rw [hji]
-    have hzb0 : gadgetZ k Q b0 = -zWalkNat k Q j := by dsimp [b0, gadgetZ]; rw [hji]
-    have hzb1 : gadgetZ k Q b1 = -zWalkNat k Q j - 1 := by dsimp [b1, gadgetZ]; rw [hji]
-    have hzb2 : gadgetZ k Q b2 = -zWalkNat k Q j - 2 * (Q : ℤ) := by dsimp [b2, gadgetZ]; rw [hji]
-    have hzb3 : gadgetZ k Q b3 = -zWalkNat k Q j - 2 * (Q : ℤ) + 1 := by
-      dsimp [b3, gadgetZ]
-      rw [hji]
-    have mkE : ∀ (x y : GadgetVert m), x ≠ y →
-        ((-2 * (Q : ℤ) < gadgetZ k Q x + gadgetZ k Q y ∧ gadgetZ k Q x + gadgetZ k Q y < 0) ∨
-          2 * (k : ℤ) < gadgetZ k Q x + gadgetZ k Q y) → InE s (r x + r y) := by
-      intro x y hne hsum
-      exact (hr x y hne).1 ((gadgetGraph_adj_iff hQ hne).mpr hsum)
-    have mkN : ∀ (x y : GadgetVert m), x ≠ y →
-        ¬ ((-2 * (Q : ℤ) < gadgetZ k Q x + gadgetZ k Q y ∧ gadgetZ k Q x + gadgetZ k Q y < 0) ∨
-          2 * (k : ℤ) < gadgetZ k Q x + gadgetZ k Q y) → InN s (r x + r y) := by
-      intro x y hne hnsum
-      exact (hr x y hne).2 (fun hadj ↦ hnsum ((gadgetGraph_adj_iff hQ hne).mp hadj))
-    have h00 : InN s (r a0 + r b0) := mkN a0 b0 Sum.inl_ne_inr (by rw [hza0, hzb0]; omega)
-    have h01 : InE s (r a0 + r b1) := mkE a0 b1 Sum.inl_ne_inr (by rw [hza0, hzb1]; omega)
-    have h02 : InN s (r a0 + r b2) := mkN a0 b2 Sum.inl_ne_inr (by rw [hza0, hzb2]; omega)
-    have h03 : InE s (r a0 + r b3) := mkE a0 b3 Sum.inl_ne_inr (by rw [hza0, hzb3]; omega)
-    have h10 : InN s (r a1 + r b0) := mkN a1 b0 Sum.inl_ne_inr (by rw [hza1, hzb0]; omega)
-    have h11 : InN s (r a1 + r b1) := mkN a1 b1 Sum.inl_ne_inr (by rw [hza1, hzb1]; omega)
-    have h12 : InN s (r a1 + r b2) := mkN a1 b2 Sum.inl_ne_inr (by rw [hza1, hzb2]; omega)
-    have h13 : InN s (r a1 + r b3) := mkN a1 b3 Sum.inl_ne_inr (by rw [hza1, hzb3]; omega)
-    have h20 : InE s (r a2 + r b0) := mkE a2 b0 Sum.inl_ne_inr (by rw [hza2, hzb0]; omega)
-    have h21 : InN s (r a2 + r b1) := mkN a2 b1 Sum.inl_ne_inr (by rw [hza2, hzb1]; omega)
-    have h22 : InN s (r a2 + r b2) := mkN a2 b2 Sum.inl_ne_inr (by rw [hza2, hzb2]; omega)
-    have h23 : InN s (r a2 + r b3) := mkN a2 b3 Sum.inl_ne_inr (by rw [hza2, hzb3]; omega)
-    have h30 : InN s (r a3 + r b0) := mkN a3 b0 Sum.inl_ne_inr (by rw [hza3, hzb0]; omega)
-    have h31 : InN s (r a3 + r b1) := mkN a3 b1 Sum.inl_ne_inr (by rw [hza3, hzb1]; omega)
-    have h32 : InE s (r a3 + r b2) := mkE a3 b2 Sum.inl_ne_inr (by rw [hza3, hzb2]; omega)
-    have h33 : InE s (r a3 + r b3) := mkE a3 b3 Sum.inl_ne_inr (by rw [hza3, hzb3]; omega)
-    have h40 : InE s (r a4 + r b0) := mkE a4 b0 Sum.inl_ne_inr (by rw [hza4, hzb0]; omega)
-    have h41 : InE s (r a4 + r b1) := mkE a4 b1 Sum.inl_ne_inr (by rw [hza4, hzb1]; omega)
-    have h42 : InE s (r a4 + r b2) := mkE a4 b2 Sum.inl_ne_inr (by rw [hza4, hzb2]; omega)
-    have h43 : InN s (r a4 + r b3) := mkN a4 b3 Sum.inl_ne_inr (by rw [hza4, hzb3]; omega)
-    obtain ⟨hM, hL⟩ := bipartite5x4_force hs1 hs3
-      (r a0) (r a1) (r a2) (r a3) (r a4) (r b0) (r b1) (r b2) (r b3)
-      h00 h01 h02 h03 h10 h11 h12 h13 h20 h21 h22 h23 h30 h31 h32 h33 h40 h41 h42 h43
+    let left : Fin 5 → Fin m ⊕ (Fin m × Fin 4) :=
+      ![Sum.inl (idx j),
+        if j < k then Sum.inl (idx (j + 1)) else Sum.inr (idx j, 0),
+        Sum.inr (idx j, 1), Sum.inr (idx j, 2), Sum.inr (idx j, 3)]
+    let a : Fin 5 → GadgetVert m := fun i ↦ Sum.inl (left i)
+    let b : Fin 4 → GadgetVert m := fun l ↦ Sum.inr (idx j, l)
+    -- The common walk coordinate cancels in every cross sum.
+    let leftOffset : Fin 5 → ℤ := ![0, -2 * Q, -2 * Q + 1, 2 * k - 1, 2 * Q - 1]
+    let rightOffset : Fin 4 → ℤ := ![0, -1, -2 * Q, -2 * Q + 1]
+    have hza (i : Fin 5) : gadgetZ k Q (a i) = zWalkNat k Q j + leftOffset i := by
+      fin_cases i
+      · simp [a, left, gadgetZ, leftOffset, hji]
+      · simp only [a, left, leftOffset]
+        split_ifs with hjk
+        · exact zWalkNat_step_D hQ hjk
+        · simp [gadgetZ, hji, sub_eq_add_neg]
+      all_goals simp [a, left, gadgetZ, leftOffset, hji, sub_eq_add_neg, add_assoc]
+    have hzb (l : Fin 4) : gadgetZ k Q (b l) = -zWalkNat k Q j + rightOffset l := by
+      fin_cases l <;> simp [b, gadgetZ, rightOffset, hji, sub_eq_add_neg, add_assoc]
+    have hne (i : Fin 5) (l : Fin 4) : a i ≠ b l := Sum.inl_ne_inr
+    have hadj (i : Fin 5) (l : Fin 4) (edge : Bool) (hp : bandEdge i l = some edge) :
+        (gadgetGraph k Q).Adj (a i) (b l) ↔ edge := by
+      rw [gadgetGraph_adj_iff hQ (hne i l), hza, hzb]
+      fin_cases i <;> fin_cases l <;> simp [bandEdge] at hp
+      all_goals
+        subst edge
+        simp [leftOffset, rightOffset]
+      all_goals omega
+    have hpattern : BandPattern s (r ∘ a) (r ∘ b) := by
+      intro i l
+      cases hp : bandEdge i l with
+      | none => trivial
+      | some edge =>
+        obtain ⟨hedge, hnonedge⟩ := hr (a i) (b l) (hne i l)
+        cases edge
+        · exact hnonedge (fun hG ↦ Bool.false_ne_true ((hadj i l false hp).mp hG))
+        · exact hedge ((hadj i l true hp).mpr rfl)
+    obtain ⟨hM, hL⟩ := bipartite5x4_force hs1 hs3 (r ∘ a) (r ∘ b) hpattern
     refine ⟨hM, fun hjk ↦ ?_⟩
-    have ha1_eq : a1 = u (j + 1) := by dsimp [a1, u]; simp [hjk]
-    have hb0_eq : b0 = v j := rfl
-    rw [ha1_eq, hb0_eq] at hL
+    have ha1 : a 1 = u (j + 1) := by simp [a, left, u, hjk]
+    have hb0 : b 0 = v j := rfl
+    change r (a 1) + r (b 0) < -1 at hL
+    rw [ha1, hb0] at hL
     linarith
   have hMlo : ∀ j < m, 1 < r (u j) + r (v j) := fun j hj ↦ (hstep j hj).1
   have hLup : ∀ j < m, isD j = true → r (v j) + r (u (j + 1)) < -1 := by
@@ -1149,24 +1139,13 @@ private theorem gadgetGraph_lt_param {k Q : ℕ} (hQ : 4 ≤ Q) (hk1 : 1 ≤ k) 
 
 /-- Convert any finite graph on a `Fintype` vertex set `V` into an isomorphic `FinGraph`. -/
 private noncomputable def toFinGraph {V : Type*} [Fintype V] (G : SimpleGraph V) : FinGraph :=
-  let e := Fintype.equivFin V
-  ⟨Fintype.card V, {
-    Adj := fun x y ↦ G.Adj (e.symm x) (e.symm y)
-    symm := ⟨fun _ _ h ↦ G.adj_symm h⟩
-    loopless := ⟨fun _ h ↦ G.ne_of_adj h rfl⟩
-  }⟩
+  ⟨Fintype.card V, G.comap (Fintype.equivFin V).symm⟩
 
-private lemma toFinGraph_mem_classCt_iff {V : Type*} [Fintype V] (t : ℝ) (G : SimpleGraph V) :
+private lemma toFinGraph_mem_classCt_iff {V : Type*} [Fintype V] {t : ℝ} (ht : 1 < t)
+    (G : SimpleGraph V) :
     toFinGraph G ∈ classCt t ↔ IsMinusOneOneTThreshold t G := by
-  let e := Fintype.equivFin V
-  let iso : G ≃g (toFinGraph G).2 := {
-    toEquiv := e
-    map_rel_iff' := by
-      intro a b
-      change G.Adj (e.symm (e a)) (e.symm (e b)) ↔ G.Adj a b
-      simp
-  }
-  exact (isMinusOneOneTThreshold_congr iso).symm
+  rw [mem_classCt_iff_rank_sum ht]
+  exact isMinusOneOneTThreshold_congr (SimpleGraph.Iso.comap (Fintype.equivFin V).symm G)
 
 /-- Dense cutoff separation on `(1, 3)`: for all `1 < t < t' < 3`, some `H_{k, Q}` lies in
 `classCt t' \ classCt t`. -/
@@ -1246,9 +1225,9 @@ lemma sep_below_three :
     dsimp [y] at hk_ge
     nlinarith
   refine ⟨toFinGraph (gadgetGraph k Q), ?_, ?_⟩
-  · rw [toFinGraph_mem_classCt_iff]
+  · rw [toFinGraph_mem_classCt_iff (ht.trans htt')]
     exact openBandGraph_isMinusOneOneTThreshold_above hQ2 h2k1 (gadgetZ k Q) hc_lt_t' ht'_lt_hi
-  · rw [toFinGraph_mem_classCt_iff]
+  · rw [toFinGraph_mem_classCt_iff ht]
     intro hmem
     have ht3 : t < 3 := lt_trans htt' ht'3
     have hc_lt_t : c < t := gadgetGraph_lt_param hQ4 hk1 hkQ ht ht3 hmem
