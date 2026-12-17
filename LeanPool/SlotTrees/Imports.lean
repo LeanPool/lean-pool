@@ -33,6 +33,7 @@ public import LeanPool.SlotTrees.Rational
 public import LeanPool.SlotTrees.Requests
 public import LeanPool.SlotTrees.Rescale
 public import LeanPool.SlotTrees.Roles
+public import LeanPool.SlotTrees.Shift
 public import LeanPool.SlotTrees.Skiving
 public import LeanPool.SlotTrees.Submission
 public import LeanPool.SlotTrees.Threshold

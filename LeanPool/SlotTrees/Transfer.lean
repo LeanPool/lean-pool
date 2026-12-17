@@ -6,7 +6,12 @@ Authors: Artem Ripatti
 module
 
 public import LeanPool.SlotTrees.Exact
-public import LeanPool.SlotTrees.Rescale
+public import LeanPool.SlotTrees.Shift
+
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Algebra.Order.Floor.Semiring
+import Mathlib.Order.Filter.AtTopBot.Basic
+import Mathlib.Order.Filter.Finite
 
 /-!
 # Theorem 5 for arbitrary real lists and fractional matchings

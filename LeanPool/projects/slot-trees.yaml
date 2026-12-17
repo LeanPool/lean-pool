@@ -47,8 +47,8 @@ main_results:
     source_ref: Ripatti, arXiv:2612.24601v1, Theorem 5, exact transfer.
   - declaration: SlotTree.half_integral
     informal: >-
-      The unpadded half-integral family has both LP optima attained by columns of weight
-      1/2 and a normalized gap tending to 1/8.
+      Both LP optima of the unpadded family are attained by indexed rows of weight 1/2.
+      Different rows may represent the same configuration. The normalized gap tends to 1/8.
     source_ref: Ripatti, arXiv:2612.24601v1, Proposition 6, half-integral family.
   - declaration: SlotTree.bit_complexity
     informal: >-
@@ -59,7 +59,7 @@ main_results:
     informal: >-
       For every sufficiently large n, the reflected construction gives skiving-stock
       instances with LP value n/3 in both models and a normalized gap tending to 1/8.
-    source_ref: Ripatti, arXiv:2612.24601v1, skiving-stock construction.
+    source_ref: Ripatti, arXiv:2612.24601v1, Section 7, Corollary 10.
   - declaration: SlotTree.exact_volume
     informal: >-
       For every positive δ and every sufficiently large size 3m, the exact-volume
@@ -70,7 +70,9 @@ main_results:
     informal: >-
       The exact-volume packing and reflected skiving instances can be chosen together,
       with their normalized gaps bounded below by 1/8 − δ and 1/16 − δ, respectively.
-    source_ref: Ripatti, arXiv:2612.24601v1, Corollary 10 and the combined Lean statement in section 8.
+    source_ref: >-
+      Ripatti, arXiv:2612.24601v1, Corollary 10 and the joint theorem in
+      “Formal verification in Lean 4” (https://arxiv.org/html/2612.24601v1#Sx2).
 msc:
   - '90C27'
   - '05C65'
