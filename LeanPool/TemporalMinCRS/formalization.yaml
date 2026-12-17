@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Simple optimal solutions for temporal connectivity requirements'
+  description: >-
+    Every finite temporal graph has a simple temporal replacement of no larger edge count that preserves all strict-journey reachabilities between distinct vertices. Hence every instance of Minimum Connectivity Requirement Satisfiability has a simple optimum. The proof simplifies ordered call lists by contracting a repeated pair and lifting a repeat-free list.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C82
+  - 05C40
+  - 68R10
+sources:
+- title: 'Simple optimal solutions for temporal connectivity requirements'
+  id: https://github.com/linh-math-proofs/bellitto-temporal-graphs-mincrs/blob/d09a55447da3cbac1a572bcda7858458934af086/NOTE.pdf
+  relationship: adapts
+- title: 'Designing sparse temporal graphs satisfying connectivity requirements'
+  id: https://arxiv.org/abs/2604.27227v1
+  relationship: adapts
+related_formalizations:
+- name: linh-math-proofs/bellitto-temporal-graphs-mincrs
+  id: https://github.com/linh-math-proofs/bellitto-temporal-graphs-mincrs/tree/d09a55447da3cbac1a572bcda7858458934af086
+  relationship: adapts
+  note: 'Registered upstream source. https://data.palomar-registry.org/entries/PALOMAR-2026-12-05-000003-v1.json'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: TemporalMinCRS.exists_simple_reachability_domination
+  - declaration: TemporalMinCRS.exists_simple_optimal_solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude
+    - Gemini
+  notes: >-
+    The registered upstream manifest records proof search and Lean formalization with Claude and Gemini under Linh V. H. Le’s direction.
+review:
+  status: self-assessed
+  reviewers:
+  - Linh V. H. Le
+  notes: The upstream manifest records the author's statement review and the Palomar replay.

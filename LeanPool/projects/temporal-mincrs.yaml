@@ -1,0 +1,44 @@
+slug: temporal-mincrs
+title: 'Simple optimal solutions for temporal connectivity requirements'
+summary: >-
+  Every finite temporal graph has a simple temporal replacement of no larger edge count that preserves all strict-journey reachabilities between distinct vertices. Hence every instance of Minimum Connectivity Requirement Satisfiability has a simple optimum. The proof simplifies ordered call lists by contracting a repeated pair and lifting a repeat-free list.
+branch: combinatorics
+entry_module: LeanPool.TemporalMinCRS
+authors:
+  - Linh V. H. Le
+source:
+  title: 'Simple optimal solutions for temporal connectivity requirements'
+  url: https://github.com/linh-math-proofs/bellitto-temporal-graphs-mincrs/tree/d09a55447da3cbac1a572bcda7858458934af086
+  arxiv: 2604.27227v1
+  github_repo: linh-math-proofs/bellitto-temporal-graphs-mincrs
+  commit: d09a55447da3cbac1a572bcda7858458934af086
+  announcement_date: '2026-12-04T04:54:16Z'
+  announcement_url: https://github.com/linh-math-proofs/bellitto-temporal-graphs-mincrs/commit/d09a55447da3cbac1a572bcda7858458934af086
+  palomar_url: https://data.palomar-registry.org/entries/PALOMAR-2026-12-05-000003-v1.json
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The registered upstream manifest records proof search and Lean formalization with Claude and Gemini under Linh V. H. Le’s direction.
+main_declarations:
+  - TemporalMinCRS.exists_simple_reachability_domination
+  - TemporalMinCRS.exists_simple_optimal_solution
+main_results:
+  - declaration: TemporalMinCRS.exists_simple_reachability_domination
+    informal: >-
+      Every finite temporal graph can be replaced by a simple temporal graph of at most the same size that preserves all strict-journey reachabilities between distinct vertices.
+    source_ref: >-
+      Le’s registered note, Theorem 1(1). The upstream GraphBridge proof calls this ReachDominationForm.
+  - declaration: TemporalMinCRS.exists_simple_optimal_solution
+    informal: >-
+      Every finite loopless request digraph has a minimum-edge temporal realization in which each unordered vertex pair appears at most once.
+    source_ref: >-
+      Le’s registered note, Theorem 1(2), and the last conjecture in Section 5 of Bellitto, Bouton Popper, Cauvi, Escoffier and Maistre-Matus.
+tags:
+  - temporal-graphs
+  - reachability
+  - combinatorial-optimization
+msc:
+  - 05C82
+  - 05C40
+  - 68R10
