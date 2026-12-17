@@ -20,15 +20,11 @@ open C200.Coding C200.Coding.InnerBits
 open C200.Coding.Resource (shortTicks)
 open C200.P6.Public
 
-theorem bitsOf_eq (h n : ℕ) : Public.Routing.bitsOf h n = word h n := by
-  induction h generalizing n with
-  | zero => rfl
-  | succ h ih => simp only [Public.Routing.bitsOf, word, ih]
+theorem bitsOf_eq (h n : ℕ) : Public.Routing.bitsOf h n = word h n :=
+  Denotation.bitsOf_exact h n
 
-theorem value_eq (bits : List Bool) : Public.Routing.value bits = value bits := by
-  induction bits with
-  | nil => rfl
-  | cons b bits ih => simp only [Public.Routing.value, value, ih]
+theorem value_eq (bits : List Bool) : Public.Routing.value bits = value bits :=
+  Denotation.value_exact bits
 
 theorem add_eq (a b : List Bool) (c : Bool) :
     Public.Routing.add a b c = InnerBits.plus a b c :=

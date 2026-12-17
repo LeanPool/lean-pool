@@ -187,6 +187,7 @@ public import LeanPool.ConservedThermalRegister.C200OuterObservable
 public import LeanPool.ConservedThermalRegister.C200OuterOriginalCost
 public import LeanPool.ConservedThermalRegister.C200OuterScalarMeter
 public import LeanPool.ConservedThermalRegister.C200OuterScalarReadback
+public import LeanPool.ConservedThermalRegister.C200P6BitReadback
 public import LeanPool.ConservedThermalRegister.C200P6CompactDPArithmetic
 public import LeanPool.ConservedThermalRegister.C200P6CompactDPFetch
 public import LeanPool.ConservedThermalRegister.C200P6CompactDPRun

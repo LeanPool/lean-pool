@@ -6,7 +6,7 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 
-public import LeanPool.ConservedThermalRegister.C200P6MergedNativeModel
+public import LeanPool.ConservedThermalRegister.C200P6BitReadback
 public import LeanPool.ConservedThermalRegister.C200WireLookup
 public import LeanPool.ConservedThermalRegister.C200CompactArrayCore
 
@@ -55,11 +55,6 @@ open C200.Coding.InnerBits (word word_spec plus_spec compareWords compareWords_s
   wireRead wireRead_spec lowBit)
 open C200.Protected.ArrayCore (readScan read_ok store_data assemble_data)
 
-private theorem value_native (a : List Bool) : value a = C200.Coding.InnerBits.value a := by
-  induction a with
-  | nil => rfl
-  | cons x xs ih => simp only [value, Public.Routing.value, C200.Coding.InnerBits.value, ih]
-
 private theorem bits_recover (a : List Bool) : bits a.length (value a) = a := by
   induction a with
   | nil => rfl
@@ -78,8 +73,8 @@ theorem add_exact (a b : List Bool) (carry : Bool) :
   by
   obtain ⟨v, len, fee⟩ := plus_spec a b carry
   apply Prod.ext
-  · simp only [add, value_native, ← len, ← v]
-    simp only [← value_native, bits_recover]
+  · simp only [add, value_exact, ← len, ← v]
+    simp only [← value_exact, bits_recover]
   · exact fee.symm
 
 /-- Full exact comparison, including high zero bits and either tie convention. -/
@@ -89,7 +84,7 @@ theorem compare_exact (a b : List Bool) (tie : Bool) :
   obtain ⟨sem, fee⟩ := compareWords_spec a b tie
   apply Prod.ext
   · apply Bool.eq_iff_iff.mpr
-    simpa only [compare, value_native, decide_eq_true_eq] using sem.symm
+    simpa only [compare, value_exact, decide_eq_true_eq] using sem.symm
   · exact fee.symm
 
 private theorem native_rom_take (h : ℕ) (t : Fin (2 ^ h) → Bool) (a : List Bool) :
@@ -117,7 +112,7 @@ theorem rom_exact (h : ℕ) (t : Fin (2 ^ h) → Bool) (a : List Bool) :
   · rw [data]
     apply congrArg t
     apply Fin.ext
-    simp only [romAddress, value_native, mask_value]
+    simp only [romAddress, value_exact, mask_value]
   · change romFee h = (wireRead h t (a.take h)).2
     have pos := Nat.two_pow_pos h
     change 4 * (2 ^ h - 1) = _

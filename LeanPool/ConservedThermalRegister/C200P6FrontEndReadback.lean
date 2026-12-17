@@ -19,16 +19,6 @@ namespace C200.P6.Implementation
 open U3 C200.Coding C200.Coding.InnerBits C200.Coding.InnerBits.Maps
 open C200.Coding.InnerScan C200.Coding.Resource.Binary C200.Protected.Gates
 
-private theorem bitsOf_eq (h n : ℕ) : Public.Routing.bitsOf h n = word h n := by
-  induction h generalizing n with
-  | zero => rfl
-  | succ h ih => simp only [Public.Routing.bitsOf, word, ih]
-
-private theorem value_eq (bits : List Bool) : Public.Routing.value bits = value bits := by
-  induction bits with
-  | nil => rfl
-  | cons b bits ih => simp only [Public.Routing.value, value, ih]
-
 private theorem add_eq (a b : List Bool) (c : Bool) :
     Public.Routing.add a b c = InnerBits.plus a b c :=
   Denotation.variant_add_exact a b c
@@ -68,7 +58,7 @@ private theorem wide_eq (a H : ℕ) (t : Fin (2 ^ a) → List Bool) (bits : List
 private theorem flag_eq {L k : ℕ} (tab : Vector Bool (nativeAlphabet L k).size)
     (v h : Bundle L k) (x : G L) : Public.Routing.flagW tab v h x = flagW tab v h x :=
   by
-  simp only [Public.Routing.flagW, flagW, rom_eq, limbs_eq, bitsOf_eq, minus_eq]
+  simp only [Public.Routing.flagW, flagW, rom_eq, limbs_eq, Denotation.bitsOf_exact, minus_eq]
   rfl
 
 private theorem any_eq (test : A → Bool × ℕ) (rows : List A) :
@@ -135,7 +125,7 @@ private theorem select_eq (h t : ℕ) (flag : A → Bool) (label : A → List Bo
 
 private theorem idBits_eq {w : ℕ} (i : Fin (2 * 2 ^ w)) :
     Public.Routing.idBits i = idBits i := by
-  simp only [Public.Routing.idBits, idBits, bitsOf_eq]
+  simp only [Public.Routing.idBits, idBits, Denotation.bitsOf_exact]
 
 private theorem rawRank_eq {w : ℕ} (a : Word w) :
     Public.Routing.rawRank a = endpoint (rawRank a) :=
@@ -160,7 +150,7 @@ private theorem readMap_eq {w : ℕ} (keep : Vector Bool (2 * 2 ^ w)) (i : Fin (
 private theorem node_eq (w : ℕ) (i : Fin n) : Public.Routing.nodeOut w i = nodeOut w i :=
   by
   simp only [Public.Routing.nodeOut, nodeOut, Public.Routing.nodeMap, nodeMap, alphabet_eq,
-    select_eq, bitsOf_eq]
+    select_eq, Denotation.bitsOf_exact]
   rfl
 
 private theorem hardSymbol_eq {w : ℕ} (hw : 0 < w) (keep : Vector Bool (2 * 2 ^ w))
@@ -182,7 +172,8 @@ private theorem center_eq {k L w : ℕ} (tab : Tables L k (2 ^ w))
     Public.Routing.centerRead (readTable tab) keep a = centerRead tab keep a :=
   by
   simp only [Public.Routing.centerRead, centerRead, writeMap_eq, readTable, wide_eq,
-    Public.Routing.inWord, inWord, bitsOf_eq, residue, value_eq, endpoint]
+    Public.Routing.inWord, inWord, Denotation.bitsOf_exact, residue,
+    Denotation.value_exact, endpoint]
   rfl
 
 /-- Exact all-input words and cost for the original fused native readout. -/
@@ -229,12 +220,6 @@ theorem paid_writer_exact {L k w n m b : ℕ} (hw : 0 < w) (tab : Tables L k (2 
   have zero_def : Public.zeroWord w = zeroWord w := rfl
   simp only [zero_def, nativeHorner, center_eq, place_exact]
   rfl
-
-/-- Exact paid realization of every generated binary field label. -/
-theorem wordLabels_exact (w : ℕ) : Public.Routing.wordLabels w = wordLabels w := by
-  induction w with
-  | zero => rfl
-  | succ w ih => simp only [Public.Routing.wordLabels, wordLabels, ih]
 
 /-- Native physical classification and reader, applied to the exact counter
 reports themselves rather than a supplied precomputed observation. -/

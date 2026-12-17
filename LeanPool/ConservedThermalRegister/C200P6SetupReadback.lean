@@ -12,6 +12,7 @@ public import LeanPool.ConservedThermalRegister.C200P6CompactGeneratedPostReadba
 public import LeanPool.ConservedThermalRegister.C200P6CompactGaussianRowReadback
 public import LeanPool.ConservedThermalRegister.C200P6CompactDPRun
 public import LeanPool.ConservedThermalRegister.C200P6NameGuardReadback
+public import LeanPool.ConservedThermalRegister.C200P6RoutingReadback
 
 /-! # storage and readout Setup Readback -/
 
@@ -27,10 +28,8 @@ theorem carryWeight_exact (L j : ℕ) : carryWeight L j = weightAt L j := by
   | zero => simp [carryWeight]
   | succ j => exact Denotation.dpWeight_native L j
 
-theorem wordLabels_exact (w : ℕ) : Routing.wordLabels w = Maps.wordLabels w := by
-  induction w with
-  | zero => rfl
-  | succ w ih => simp only [Routing.wordLabels, Maps.wordLabels, ih]
+theorem wordLabels_exact (w : ℕ) : Routing.wordLabels w = Maps.wordLabels w :=
+  Implementation.wordLabels_exact w
 
 private theorem row_of_names (U : Name u) (Temp : Name T) (p H : ℕ) :
     Gaussian.row (endpoint U p false) (endpoint U p true) (endpoint Temp p false)

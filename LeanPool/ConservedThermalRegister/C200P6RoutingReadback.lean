@@ -15,20 +15,15 @@ public import LeanPool.ConservedThermalRegister.C200P6CompactPrimitiveReadback
 @[expose] public section
 
 namespace C200.P6.Implementation
-open C200.Coding.InnerBits (word)
 open C200.Protected.Gates
 open C200.P6.Public
 
-private theorem bits_eq (h n : ℕ) : Routing.bitsOf h n = word h n := by
-  induction h generalizing n with
+/-- Exact paid realization of every generated binary field label. -/
+theorem wordLabels_exact (w : ℕ) :
+    Routing.wordLabels w = C200.Coding.InnerBits.Maps.wordLabels w := by
+  induction w with
   | zero => rfl
-  | succ h ih => simp only [Routing.bitsOf, word, ih]
-
-private theorem value_eq (bits : List Bool) :
-    Routing.value bits = C200.Coding.InnerBits.value bits := by
-  induction bits with
-  | nil => rfl
-  | cons b bits ih => simp only [Routing.value, C200.Coding.InnerBits.value, ih]
+  | succ w ih => simp only [Public.Routing.wordLabels, C200.Coding.InnerBits.Maps.wordLabels, ih]
 
 private theorem add_eq (xs ys : List Bool) (c : Bool) :
     Routing.add xs ys c = ripple xs ys c :=
@@ -94,7 +89,7 @@ theorem reportBits_exact {k d : ℕ} (reports : Routing.Reports d k) :
       C200.Physical.Patch.Array.readBits reports :=
   by
   funext j
-  exact bits_eq _ _
+  exact Denotation.bitsOf_exact _ _
 
 /-- The receiver inverts each raw export once, with the exact original bill. -/
 theorem openExports_exact (d : ℕ) {k : ℕ} (raw : Fin (k + 1) → List Bool) :
@@ -108,7 +103,8 @@ window, including the same offsets and sum over all report coordinates. -/
 theorem window_exact {d k : ℕ} (ys : Vector (Vector Bool d) (k + 1)) (a L : ℕ)
     (fit : a + L ≤ d) : Routing.window ys a L fit = pickWindow ys a L fit :=
   by
-  simp only [Routing.window, pickWindow, C200.Coding.InnerBits.residue, pack_eq, value_eq]
+  simp only [Routing.window, pickWindow, C200.Coding.InnerBits.residue, pack_eq,
+    Denotation.value_exact]
   rfl
 
 /-- The writer's physical bit command and charged placement, including the
@@ -116,7 +112,7 @@ literal zero remainder, are exactly those of the native writer. -/
 theorem place_exact (b : ℕ) {n L : ℕ} (centers : Fin n → Routing.Cyclic L) :
     Routing.place b centers = placeExports b centers :=
   by
-  simp only [Routing.place, placeExports, bits_eq, invert_exact]
+  simp only [Routing.place, placeExports, Denotation.bitsOf_exact, invert_exact]
   rfl
 
 end C200.P6.Implementation

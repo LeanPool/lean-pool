@@ -6,7 +6,7 @@ Authors: Mark Gladden and AbPh contributors
 
 module
 
-public import LeanPool.ConservedThermalRegister.C200P6MergedNativeModel
+public import LeanPool.ConservedThermalRegister.C200P6BitReadback
 public import LeanPool.ConservedThermalRegister.C200ColdBitDivision
 
 /-! # storage and readout Compact Division Readback -/
@@ -54,14 +54,7 @@ theorem qr_width_fee (b a : List Bool) :
       ring
 
 private theorem value_append_false (b : List Bool) : value (b ++ [false]) = value b := by
-  induction b with
-  | nil => rfl
-  | cons x xs ih => simp [value, ih]
-
-private theorem value_zeros (n : Nat) : value (List.replicate n false) = 0 := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp [value, List.replicate_succ, ih]
+  simp [value_append, value]
 
 private theorem normalSub_value_zero (b t : List Bool) (hb : value b = 0) :
     value (normalSub b t).1 = value t % 2 ^ b.length :=
@@ -83,7 +76,7 @@ theorem qr_zero_data (b a : List Bool) (hb : value b = 0) :
     (qr b a).q = List.replicate a.length true ∧ value (qr b a).r = value a % 2 ^ b.length :=
   by
   induction a with
-  | nil => simp [qr, value, value_zeros]
+  | nil => simp [qr, value, value_replicate_false]
   | cons x xs ih =>
     let z := qr b xs
     have hz : (compareWords b (x :: z.r) true).1 = true :=
@@ -142,16 +135,6 @@ private theorem word_mod_value (w n : Nat) : value (word w n) = n % 2 ^ w := by
     conv_rhs => rw [split]
     rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt small]
 
-private theorem public_value (a : List Bool) : P6.Public.Routing.value a = value a := by
-  induction a with
-  | nil => rfl
-  | cons x xs ih => simp [P6.Public.Routing.value, value, ih]
-
-private theorem public_bitsOf (w n : Nat) : P6.Public.Routing.bitsOf w n = word w n := by
-  induction w generalizing n with
-  | zero => rfl
-  | succ w ih => simp [P6.Public.Routing.bitsOf, word, ih]
-
 /-- Exact replacement of the original data and work for arbitrary Boolean words.
 The output uses the original fixed widths, including redundant high zeroes. -/
 theorem qr_eq_public_divide (b a : List Bool) :
@@ -161,7 +144,7 @@ theorem qr_eq_public_divide (b a : List Bool) :
   have hf := qr_width_fee b a
   change (z.q, z.r, z.pay) = _
   unfold P6.Public.Routing.divide
-  simp only [public_value, public_bitsOf]
+  simp only [P6.Denotation.value_exact, P6.Denotation.bitsOf_exact]
   have data :
     z.q =
         (if value b = 0 then List.replicate a.length true
