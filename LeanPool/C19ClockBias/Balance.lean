@@ -36,20 +36,18 @@ theorem identity (v : Field) (i : Site) :
   simp [wt, Complex.normSq_apply, Complex.mul_re, Complex.mul_im]
   ring
 
-/-- Second area row and substrate spring portion of the energy. -/
-def remainder (x : Duo) (i : Site) :=
-  ∑ j, c19Weight j * (wt (area (probe x) i-area (probe x) (nb i j))/722 +
-    wt (x.c (nb i j)-x.c i)/2)
-
+/-- Site energy as a kinetic term, an onsite term, and three gradient terms. -/
 theorem partition (x y : Duo) i :
     nativeEnergy (fields x) (fields y) i =
-      (wt (y.p i-x.p i) + wt (y.u i-x.u i) + wt (y.c i-x.c i))/(2*(1/19:ℝ)^2) +
-      ((wt (x.c i)-361)^6/(4*19^8) + wt (x.c i)*(wt (x.p i)+wt (x.u i))/2 +
-        (wt (x.p i)+wt (x.u i))^2/4) +
-      (grad (area (row x)) i/722 + remainder x i) := by
-  rw [transverse, grad, Finset.sum_div, remainder, ← Finset.sum_add_distrib]
+      siteKinetic x y i + onsiteEnergy (wt (x.c i)) (powerAt x i) +
+      (grad (area (row x)) i/722 + grad (area (probe x)) i/722 + grad x.c i/2) := by
+  rw [transverse]
+  simp only [grad, Finset.sum_div, ← Finset.sum_add_distrib]
   congr 1
-  exact Finset.sum_congr rfl fun j _ => by ring
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [show wt (x.c (nb i j)-x.c i) = wt (x.c i-x.c (nb i j)) by
+    simp [wt, Complex.normSq_apply]; ring]
+  ring
 
 theorem weight_pos (d : C19Neighbor) : 0 < c19Weight d := by
   norm_num [c19Weight, LeanDirac.c19Weight]; split <;> norm_num
@@ -58,9 +56,14 @@ theorem weight_pos (d : C19Neighbor) : 0 < c19Weight d := by
 def stored (y z : Duo) (i : Site) :=
   wt (z.c i-y.c i)/(2*h^2) + (wt (y.c i)-361)^6/(4*19^8) +
     grad y.c i/2 + 3*(powerAt y i)^2/4
+
+/-- Weighted difference directed from a site to its neighbor. -/
+def bondDifference (f : Site → ℝ) (i : Site) (j : C19Neighbor) : ℝ :=
+  c19Weight j * (f i - f (nb i j))
+
 /-- Weighted difference of two intensities, summed over the neighbors. -/
 def transfer (f : Field) (i : Site) :=
-  ∑ j, c19Weight j * (wt (f i) - wt (f (nb i j)))
+  ∑ j, bondDifference (fun k => wt (f k)) i j
 /-- Spatial contribution from both material rows. -/
 def edge (y : Duo) (i : Site) :=
   (transfer (area (row y)) i + transfer (area (probe y)) i)/722
@@ -76,19 +79,13 @@ theorem transfer_eq (f : Field) i :
     transfer f i = 2*(star (f i)*lap f i).re - grad f i := by
   rw [identity, transfer, show ∀ a b : ℝ, a-(b+a) = -b from fun a b => by ring,
       ← Finset.sum_neg_distrib]
-  exact Finset.sum_congr rfl fun j _ => by ring
+  exact Finset.sum_congr rfl fun j _ => by unfold bondDifference; ring
 
 theorem space (y z : Duo) i :
     loading y i/2 - nativeEnergy (fields y) (fields z) i =
       edge y i - motion y z i - stored y z i + (powerAt y i)^2/2 := by
-  have r : remainder y i = grad (area (probe y)) i/722 + grad y.c i/2 := by
-    rw [remainder, grad, grad, Finset.sum_div, Finset.sum_div, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [show wt (y.c (nb i j)-y.c i) = wt (y.c i-y.c (nb i j)) by
-      simp [wt, Complex.normSq_apply]; ring]
-    ring
-  rw [partition, r, edge, transfer_eq, transfer_eq]
-  unfold loading motion stored powerAt h
+  rw [partition, edge, transfer_eq, transfer_eq]
+  unfold loading motion stored siteKinetic onsiteEnergy powerAt h
   ring
 
 /-- Exact signed error at one site, with no spatial cancellation assumed. -/

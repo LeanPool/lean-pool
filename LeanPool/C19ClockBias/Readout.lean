@@ -24,15 +24,21 @@ open LeanEinstein LeanEinstein.V37Substrate Stage1Native Stage1Native.SharedActi
 open scoped BigOperators ComplexConjugate
 open LeanEinstein.Stage2 (nativeEnergy)
 
-open LeanEinstein.Stage2
-open scoped LeanEinstein.Stage2
+/-- Total material intensity. -/
+def powerAt (y : Duo) (i : Site) := wt (y.p i) + wt (y.u i)
+
+/-- Onsite energy from the squared substrate amplitude and total material intensity. -/
+def onsiteEnergy (substratePower materialPower : ℝ) : ℝ :=
+  (substratePower-361)^6/(4*19^8) + substratePower*materialPower/2 + materialPower^2/4
+
+/-- Forward kinetic energy of both material components and the substrate. -/
+def siteKinetic (x y : Duo) (i : Site) : ℝ :=
+  (wt (y.p i-x.p i) + wt (y.u i-x.u i) + wt (y.c i-x.c i))/(2*h^2)
 
 /-- Restriction of the existing site energy, retaining both directed area rows. -/
 theorem transverse (x y : Duo) i :
     nativeEnergy (fields x) (fields y) i =
-      (wt (y.p i-x.p i) + wt (y.u i-x.u i) + wt (y.c i-x.c i))/(2*(1/19:ℝ)^2) +
-      ((wt (x.c i)-361)^6/(4*19^8) + wt (x.c i)*(wt (x.p i)+wt (x.u i))/2 +
-        (wt (x.p i)+wt (x.u i))^2/4) +
+      siteKinetic x y i + onsiteEnergy (wt (x.c i)) (powerAt x i) +
       ∑ j, c19Weight j * ((wt (area (row x) i - area (row x) (nb i j)) +
         wt (area (probe x) i - area (probe x) (nb i j)))/722 +
         wt (x.c (nb i j)-x.c i)/2) := by
@@ -45,7 +51,8 @@ theorem transverse (x y : Duo) i :
         wt (a*p-b*q)+wt (a*u-b*v) := by
     simp [density, difference, cz, xy, wedge, wt, Fin.sum_univ_succ, sub_eq_add_neg, add_comm]
   simp only [nativeEnergy, fields, pd, cd, Stage1.onsite, den_c, den_xy,
-    V37Substrate.radialWell, Stage1.bond, wd, V37Substrate.chi0, area, row, probe, nb]
+    V37Substrate.radialWell, Stage1.bond, wd, V37Substrate.chi0, area, row, probe, nb,
+    siteKinetic, onsiteEnergy, powerAt, h]
   congr 1
   · ring
   · apply Finset.sum_congr rfl; intro j _; ring
@@ -81,8 +88,6 @@ theorem live (x y : Duo) (i) :
 def beat (x y : Duo) (i : Site) :=
   wt (x.p i + y.p i) + wt (x.u i + y.u i)
 
-/-- Total material intensity. -/
-def powerAt (y : Duo) (i : Site) := wt (y.p i) + wt (y.u i)
 /-- Real scalar product of the two complex material vectors. -/
 def dot (x y : Duo) (i : Site) :=
   (star (y.p i)*x.p i).re + (star (y.u i)*x.u i).re

@@ -4,8 +4,8 @@ summary: Three material intensities and two coherent sum intensities recover the
   source in a transverse C19 history. A finite-region balance characterizes the integrated
   error relative to forward site energy. Equal readings can give opposite errors even
   after spatial summation. For compact initial data the full error cannot stay uniformly
-  positive forever. In the aligned family the local clock error is compensated by
-  the surrounding shell.
+  positive forever. At release in the aligned family, the inferred central source
+  cancels against the inferred source on the neighboring shell.
 branch: mathematical physics
 entry_module: LeanPool.C19ClockBias
 authors:
@@ -40,7 +40,8 @@ main_results:
     two squared changes recover the magnitude clock.
 - declaration: Dent.Inference.material_window
   informal: Every sufficiently small positive launch in the prepared family admits
-    robust opposite biases in the ratio readout and exact shell compensation.
+    robust opposite biases in the ratio readout and exact cancellation between the
+    inferred central and neighboring-shell sources at release.
 - declaration: Dent.Inference.scalar_witness
   informal: Two finite launches give one locally reconstructed estimate exceeding
     twice one central energy increment and lying below the other.

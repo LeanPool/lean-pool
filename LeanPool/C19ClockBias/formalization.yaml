@@ -5,8 +5,9 @@ project:
     the radial source in a transverse C19 history. A finite-region balance characterizes
     the integrated error relative to forward site energy. Equal readings can give
     opposite errors even after spatial summation. For compact initial data the full
-    error cannot stay uniformly positive forever. In the aligned family the local
-    clock error is compensated by the surrounding shell.
+    error cannot stay uniformly positive forever. At release in the aligned family,
+    the inferred central source cancels against the inferred source on the neighboring
+    shell.
   authors:
   - G. D. Partin
   license: MIT

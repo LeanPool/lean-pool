@@ -71,7 +71,7 @@ theorem blank (t) {i} (a : i ≠ O) :
 
 /-- Signed difference between the measured source and native site energy. -/
 def gap (t : ℝ) (i : Site) :=
-  observed (older t) crest (after t) i - nativeEnergy (fields crest) (fields (after t)) i
+  excess (history (older t) crest) 0 i
 
 theorem at_site (t : ℝ) (i) :
     gap t i - edge crest i =
@@ -79,7 +79,8 @@ theorem at_site (t : ℝ) (i) :
       (powerAt crest i)^2/2 := by
   have a := space crest (after t) i
   have b : observed (older t) crest (after t) i = loading crest i := readout _ _ _
-  unfold gap
+  change observed (older t) crest (after t) i -
+    nativeEnergy (fields crest) (fields (after t)) i - edge crest i = _
   linarith only [a, b]
 
 theorem exact_gap (t : ℝ) :
@@ -100,13 +101,15 @@ theorem all_sites (t : ℝ) (r : ℕ) (hr : 1 ≤ r) :
       409/2 - 361/2*(t-1)^2 - 409^2/(2*361^2) - 1/4 := by
   have o : inside 0 O := fun i => by simp [O]
   have a : ∑ i ∈ enclosure r, edge crest i = 0 := by
+    have material {i} (hi : i ≠ O) : crest.p i = 0 ∧ crest.u i = 0 :=
+      ⟨(only_origin hi).1, (only_origin hi).2.1⟩
     apply zero_edge
     intro i _ j hj
     constructor
-    · apply only_origin
+    · apply material
       rintro rfl
       exact hj ((mem_box _ _).mpr (inc (outer o j) hr))
-    · apply only_origin
+    · apply material
       intro z
       exact hj (z.symm ▸ (mem_box _ _).mpr (inc o (by omega)))
   rw [sumAt, ← sub_zero (∑ i ∈ enclosure r, gap t i), ← a, ← Finset.sum_sub_distrib]

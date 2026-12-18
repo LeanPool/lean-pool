@@ -39,7 +39,7 @@ structure Record where
 
 /-- Spatial interference record of the material field. -/
 def measure (x : Duo) : Record :=
-  ⟨fun i => wt (x.p i) + wt (x.u i),
+  ⟨powerAt x,
    fun i j => wt (x.p i + x.p (nb i j)) + wt (x.u i + x.u (nb i j)),
    fun i j => wt (x.p i - I*x.p (nb i j)) + wt (x.u i - I*x.u (nb i j))⟩
 
@@ -51,7 +51,8 @@ def coherence (r : Record) (i : Site) (j : C19Neighbor) : ℂ :=
 theorem interference (x i j) :
     coherence (measure x) i j = star (x.p i)*x.p (nb i j) + star (x.u i)*x.u (nb i j) := by
   apply Complex.ext <;>
-    simp [coherence, measure, wt, Complex.normSq_apply, Complex.mul_re, Complex.mul_im] <;> ring
+    simp [coherence, measure, powerAt, wt, Complex.normSq_apply, Complex.mul_re,
+      Complex.mul_im] <;> ring
 
 /-- Substrate acceleration reconstructed from intensities and a substrate layer. -/
 def reactionFrom (r : Record) (c : Field) (i : Site) :=
@@ -62,7 +63,7 @@ def reactionFrom (r : Record) (c : Field) (i : Site) :=
 theorem from_power (x i) : reactionFrom (measure x) x.c i = reaction x i := by
   simp only [reactionFrom, reaction, ac, mean_lap, interference, area, probe, row]
   have q (z : ℂ) : (wt z:ℂ) = star z*z := (sq _).symm
-  simp only [measure]; push_cast
+  simp only [measure, powerAt]; push_cast
   simp only [q]
   have t (g : Field) :
       (∑ j, (c19Weight j:ℂ)*(star (g i)*g (nb i j))*x.c (nb i j)) =
@@ -78,7 +79,7 @@ def kineticData (r s : Record) (b : Site → ℝ) (i : Site) :=
 theorem kinetic_ok (x y i) :
     kineticData (measure x) (measure y) (beat x y) i =
       wt (y.p i - x.p i) + wt (y.u i - x.u i) := by
-  simp [kineticData, measure, beat, wt, Complex.normSq_apply]
+  simp [kineticData, measure, powerAt, beat, wt, Complex.normSq_apply]
   ring
 
 /-- Squared difference of oriented areas across one bond. -/
@@ -96,7 +97,7 @@ theorem area_ok (x i j) :
       wt (area (row x) i - area (row x) (nb i j)) +
       wt (area (probe x) i - area (probe x) (nb i j)) := by
   rw [areaData, interference, mul_add, Complex.add_re]
-  simp only [area, row, probe, cross, measure]
+  simp only [area, row, probe, cross, measure, powerAt]
   ring
 
 /-- Signed flow on an oriented bond in one material row. -/
@@ -138,9 +139,8 @@ theorem reconstruct {w} (a : calibrated w) (n : ℕ) : recover (logOf w) n = (w 
 def account (r : ℕ → Record) (t : ℕ → Site → ℝ) (n : ℕ) (i : Site) :=
   let c := recover r n
   let k := kineticData (r n) (r (n+1)) (t n) i
-  let p := (r n).power i
   (k + wt (recover r (n+1) i - c i))/(2*h^2) +
-    ((wt (c i)-361)^6/(4*19^8) + wt (c i)*p/2 + p^2/4) +
+    onsiteEnergy (wt (c i)) ((r n).power i) +
     ∑ j, c19Weight j * (areaData (r n) c i j/722 + wt (c (nb i j)-c i)/2)
 
 /-- Reconstruction agrees with the full forward-interval site energy. -/
@@ -149,7 +149,7 @@ theorem audit {w} (a : calibrated w) (n i) :
       nativeEnergy (fields (w n)) (fields (w (n+1))) i := by
   rw [transverse]
   simp only [account, reconstruct a]
-  simp only [logOf, kinetic_ok, area_ok, h]
+  simp only [logOf, kinetic_ok, area_ok, siteKinetic]
   rfl
 
 /-- Bond current inferred from the calibrated history. -/

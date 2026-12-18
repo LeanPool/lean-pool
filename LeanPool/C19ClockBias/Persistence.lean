@@ -22,7 +22,6 @@ noncomputable section
 namespace Dent.Dynamic
 open LeanEinstein LeanEinstein.V37Substrate Stage1Native Stage1Native.SharedAction
 open scoped BigOperators ComplexConjugate
-open LeanEinstein.Stage2 (nativeEnergy)
 
 /-- Signed endpoint sum including the current support. -/
 def pool (k a b n) := sumAt (k + n + 1) (reserve (whole k a b) n)

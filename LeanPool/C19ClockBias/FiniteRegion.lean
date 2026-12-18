@@ -35,7 +35,7 @@ abbrev Bond := Dent.Site × C19Neighbor
 
 /-- Signed difference across the specified bond. -/
 def flux (d : Deficit) (e : Bond) :=
-  c19Weight e.2 * (d e.1 - d (nb e.1 e.2))
+  bondDifference d e.1 e.2
 
 /-- Same geometric bond with endpoints reversed. -/
 def back (e : Bond) : Bond := (nb e.1 e.2, c19Reverse e.2)
@@ -46,7 +46,7 @@ theorem twice (e : Bond) : back (back e) = e := by
 
 theorem opp (d : Deficit) (e : Bond) : flux d (back e) = -flux d e := by
   have k : ∀ j, c19Weight (c19Reverse j) = c19Weight j := LeanDirac.c19_reverse_weight
-  simp only [flux, back, nb, infiniteGeometry.neighbor_reverse, k]
+  simp only [flux, bondDifference, back, nb, infiniteGeometry.neighbor_reverse, k]
   ring
 
 /-- Oriented bonds with both ends in the region. -/
@@ -120,7 +120,7 @@ theorem mem_box (r : ℕ) (i : Site) : i ∈ enclosure r ↔ inside r i := by
   simp only [enclosure, Fintype.mem_piFinset, Finset.mem_Icc, inside, abs_le]
 
 theorem zero_transfer (A : Finset Site) (f : Field)
-    (a : ∀ i ∈ A, ∀ j, nb i j ∉ A → f i = f (nb i j)) :
+    (a : ∀ i ∈ A, ∀ j, nb i j ∉ A → wt (f i) = wt (f (nb i j))) :
     ∑ i ∈ A, transfer f i = 0 := by
   have k := Region.cancel A (fun i => wt (f i))
   rw [Region.internal, Finset.sum_filter, Finset.sum_product] at k
@@ -129,21 +129,22 @@ theorem zero_transfer (A : Finset Site) (f : Field)
   refine Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j _ => ?_
   by_cases m : nb i j ∈ A
   · simp [m]
-  · simp [m, a i hi j m]
+  · simp [m, bondDifference, a i hi j m]
 
 theorem zero_edge (A : Finset Site) (y : Duo)
-    (a : ∀ i ∈ A, ∀ j, nb i j ∉ A → EqualAt y quiet i ∧ EqualAt y quiet (nb i j)) :
+    (a : ∀ i ∈ A, ∀ j, nb i j ∉ A →
+      (y.p i = 0 ∧ y.u i = 0) ∧ (y.p (nb i j) = 0 ∧ y.u (nb i j) = 0)) :
     ∑ i ∈ A, edge y i = 0 := by
   have r : ∑ i ∈ A, transfer (area (row y)) i = 0 := by
     apply zero_transfer
     intro i hi j hj
     obtain ⟨l, u⟩ := a i hi j hj
-    simp [area, row, l.1, u.1, quiet]
+    simp [area, row, l.1, u.1]
   have p : ∑ i ∈ A, transfer (area (probe y)) i = 0 := by
     apply zero_transfer
     intro i hi j hj
     obtain ⟨l, u⟩ := a i hi j hj
-    simp [area, probe, l.2.1, u.2.1, quiet]
+    simp [area, probe, l.2, u.2]
   simp only [edge, ← Finset.sum_div, Finset.sum_add_distrib, r, p, add_zero, zero_div]
 
 theorem support (k : ℕ) (a b : Duo) (n : ℕ) :
@@ -187,8 +188,9 @@ theorem rim (k a b n r) (hr : k + n + 2 ≤ r) :
   apply zero_edge
   intro i _ j hj
   have t : ¬inside r (nb i j) := fun h => hj ((mem_box _ _).mpr h)
-  exact ⟨support k a b (n+1) (fun v => t (inc (outer v j) (by omega))),
-    support k a b (n+1) (fun v => t (inc v (by omega)))⟩
+  have center := support k a b (n+1) (i := i) (fun v => t (inc (outer v j) (by omega)))
+  have neighbor := support k a b (n+1) (i := nb i j) (fun v => t (inc v (by omega)))
+  exact ⟨⟨center.1, center.2.1⟩, ⟨neighbor.1, neighbor.2.1⟩⟩
 
 /-- Sum over the entire observation cube. -/
 def sumAt (r : ℕ) (f : Site → ℝ) := ∑ i ∈ enclosure r, f i

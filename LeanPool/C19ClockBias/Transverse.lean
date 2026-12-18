@@ -22,7 +22,6 @@ noncomputable section
 namespace Dent.Dynamic
 open LeanEinstein LeanEinstein.V37Substrate Stage1Native Stage1Native.SharedAction
 open scoped BigOperators ComplexConjugate
-open LeanEinstein.Stage2 (nativeEnergy)
 
 /-- Two components of the *same* Ψ. The substrate remains live in component 2. -/
 structure Duo where
