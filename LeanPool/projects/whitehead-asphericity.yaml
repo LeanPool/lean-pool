@@ -1,0 +1,62 @@
+slug: whitehead-asphericity
+title: Whitehead asphericity and local indicability
+summary: >-
+  Formalizes the Whitehead asphericity conjecture for subcomplexes of
+  Hausdorff CW complexes of dimension at most two. It also proves the
+  stronger nullhomotopy and local-indicability results of the authors'
+  preprint, using a formalized identity-matrix case of solvability of
+  equations over groups.
+branch: geometric topology
+entry_module: LeanPool.WhiteheadAsphericity
+authors:
+  - Vasily Ionin
+source:
+  title: On the Whitehead asphericity conjecture
+  arxiv: '2612.22493'
+  url: https://github.com/madoka-wizard/whitehead-conjecture/tree/16729266c77cd8480919bcfce69f2f8c32a479bd
+  github_repo: madoka-wizard/whitehead-conjecture
+  commit: 16729266c77cd8480919bcfce69f2f8c32a479bd
+  announcement_url: https://arxiv.org/abs/2612.22493v1
+  announcement_date: '2026-12-14'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Upstream identifies Astra as the original Lean proof developer and Codex as assisting the module-system port, packaging and checks.
+main_declarations:
+  - WhiteheadDirect.nullhomotopic_of_subcomplex_of_contractible
+  - WhiteheadDirect.corollaryB
+  - WhiteheadDirect.whitehead
+main_results:
+  - declaration: WhiteheadDirect.nullhomotopic_of_subcomplex_of_contractible
+    informal: >-
+      Every map from a finite connected Hausdorff two-dimensional CW complex
+      with trivial rationalized fundamental-group abelianization to a
+      subcomplex of a contractible Hausdorff two-complex is nullhomotopic.
+      The rationalized-abelianization formulation expresses the homology
+      hypothesis used in the preprint.
+    source_ref: Bartholdi, Ionin, Kuzminskiy and Mikhailov, Theorem A.
+  - declaration: WhiteheadDirect.corollaryB
+    informal: >-
+      Every subcomplex of a contractible Hausdorff two-complex is aspherical
+      and has locally indicable fundamental group at every base point.
+    source_ref: >-
+      Bartholdi, Ionin, Kuzminskiy and Mikhailov, Corollary B, extended
+      componentwise to arbitrary subcomplexes.
+  - declaration: WhiteheadDirect.whitehead
+    informal: >-
+      Every subcomplex of an aspherical Hausdorff two-complex is aspherical
+      and the kernel of the induced fundamental-group homomorphism is locally
+      indicable at every base point.
+    source_ref: >-
+      Bartholdi, Ionin, Kuzminskiy and Mikhailov, Corollary C, extended
+      componentwise to arbitrary subcomplexes and ambient complexes.
+msc:
+  - '57K20'
+  - '57M05'
+  - '20F05'
+  - '55P20'
+tags:
+  - CW complexes
+  - asphericity
+  - local indicability
+  - equations over groups
