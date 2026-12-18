@@ -3,6 +3,7 @@ Copyright (c) 2026 Vasily Ionin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ionin
 -/
+-- Modified by Lean Pool for this import.
 module
 
 public import LeanPool.WhiteheadAsphericity.CyclicTowers.Lifting
@@ -243,11 +244,11 @@ theorem realizesCyclicCovers_of_topological {A : Stage} (h : TopologicalCovers A
   let D : Stage := { ambient := E, carrier := Set.univ, dim := hd }
   refine ⟨D,onUniv p,hp.on_univ,?_,⟨e,trivial⟩,he,hker.trans (range_onUniv he).symm⟩
   intro n c
-  let i : LiftedCell (p := p) n := c
+  let i := liftedCellEquiv hc n c
   refine ⟨i.1,?_⟩
   have hcell : D.cell c = {z : (Set.univ : Set E) | z.val ∈ liftedOpenCell hc i} := by
-    change {z : (Set.univ : Set E) | z.val ∈ liftedMap hc i '' ball 0 1} = _
-    rw [liftedMap_image_ball]
+    change {z : (Set.univ : Set E) | z.val ∈ RelCWComplex.map n c '' ball 0 1} = _
+    rw [← liftedMap_cell hc c, liftedMap_image_ball]
   obtain ⟨b,hb⟩ := sheet_homeo hc i
   have hbase : RelCWComplex.openCell (C := Set.univ) n i.1 = A.cell i.1 :=
     Stage.internal_openCell _

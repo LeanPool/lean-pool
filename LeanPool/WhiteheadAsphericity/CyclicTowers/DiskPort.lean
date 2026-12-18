@@ -3,6 +3,7 @@ Copyright (c) 2026 Vasily Ionin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: OpenAI, Vasily Ionin
 -/
+-- Modified by Lean Pool for this import.
 /-
 Adapted from OpenAI's openai-math, commit 0a7d702ba75db81ba09de7600adeefcd637588c1,
 lean/OAI/GroupTheory/FiniteType/DiskHEP.lean.

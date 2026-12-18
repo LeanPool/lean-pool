@@ -3,6 +3,7 @@ Copyright (c) 2026 Vasily Ionin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ionin
 -/
+-- Modified by Lean Pool for this import.
 module
 
 public import LeanPool.WhiteheadAsphericity.CyclicTowers.CWPair
@@ -60,8 +61,6 @@ private theorem BridgeArc.cut (h : BridgeArc C e q) (f : C(Y, Z)) (a b : I) (ne 
 
 private def NullOn (q : C(Y, I)) (a : I) (f : C(Y, Z)) : Prop :=
   ∃ z, ∃ H : C(I × Y,Z), (∀ y, q y = a → H (0,y) = f y) ∧ ∀ y, H (1,y) = z
-
-variable [CWComplex.Finite (univ : Set Y)]
 
 /-- Join the homotopies on the two sides, then extend over the edge.
 The resulting map factors through the interval. -/

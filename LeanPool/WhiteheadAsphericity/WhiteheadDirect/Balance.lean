@@ -3,6 +3,7 @@ Copyright (c) 2026 Vasily Ionin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ionin
 -/
+-- Modified by Lean Pool for this import.
 module
 
 public import LeanPool.WhiteheadAsphericity.CyclicTowers.Counting
@@ -190,8 +191,9 @@ theorem restrict (h : Ambient.{u} r) (F : Finset J) (L : Finset A)
   obtain ⟨I,U,w,hi,hs⟩ := h.restrict_data F L s compat
   exact ⟨_,_,rest r w F L,hi,hs⟩
 
-/-- Algebraic form of (A). The rational surjectivity assumption alone
-suffices because injectivity is inherited from the ambient complex. -/
+/-- Presentation argument from the proof of Lemma 2.1(c) of the Whitehead preprint
+<https://arxiv.org/html/2612.22493v1#S2>. Rational surjectivity suffices because
+injectivity is inherited from the ambient complex. -/
 theorem trivial [Finite J] [Finite A] (h : Ambient.{u} r)
     (ha : Coefficients) (surj : Function.Surjective (boundary ℚ r)) :
     Subsingleton (Old r) ∧ Function.Bijective (boundary ℤ r) := by

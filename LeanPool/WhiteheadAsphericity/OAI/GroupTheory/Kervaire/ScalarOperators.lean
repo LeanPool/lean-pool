@@ -3,6 +3,7 @@ Copyright (c) 2026 OpenAI. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: OpenAI
 -/
+-- Modified by Lean Pool for this import.
 -- The scalar tensor lemmas from FixedSpaces and Traversal are isolated
 -- here to keep the finite-dimensional part independent of spectral theory.
 module

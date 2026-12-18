@@ -3,6 +3,7 @@ Copyright (c) 2026 Vasily Ionin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ionin
 -/
+-- Modified by Lean Pool for this import.
 module
 
 public import LeanPool.WhiteheadAsphericity.CyclicTowers.Indicability
@@ -165,8 +166,9 @@ end Presentations
 
 universe u
 
-/-- The algebraic conclusion of (A) with the rationalized abelianization
-of the old group as its vanishing hypothesis. -/
+/-- Presentation argument from the proof of Lemma 2.1(c) of the Whitehead preprint
+<https://arxiv.org/html/2612.22493v1#S2>, using vanishing of the rationalized
+abelianization of the old group. -/
 theorem Ambient.trivial_of_rational {J A : Type} [Finite J] [Finite A]
     {r : J → FreeGroup A} (h : Ambient.{u} r) (ha : Coefficients)
     (hz : Subsingleton (RationalAbelianization (Old r))) :
