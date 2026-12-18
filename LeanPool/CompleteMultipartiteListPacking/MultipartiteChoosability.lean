@@ -70,6 +70,7 @@ lemma elim_part {V V' P : Type*} (partOf : V → P) (p₀ : P) (c₀ : ℕ)
       rw [hfg u hu, hfg v hv]
       exact huv
 
+/-- Index the left summand first and the right summand after it. -/
 def sumFinEquiv (a b : ℕ) : Fin a ⊕ Fin b ≃ Fin (a + b) where
   toFun
     | .inl i => ⟨i.val, by omega⟩
@@ -94,9 +95,11 @@ def sumFinEquiv (a b : ℕ) : Fin a ⊕ Fin b ≃ Fin (a + b) where
     · ext; rfl
     · ext; dsimp only; omega
 
+/-- Include an index in `Fin (k + 1)` by skipping the position `i`. -/
 def finInsert {k : ℕ} (i : Fin (k + 1)) (y : Fin k) : Fin (k + 1) :=
   if y.val < i.val then ⟨y.val, by omega⟩ else ⟨y.val + 1, by omega⟩
 
+/-- Reindex the complement of `i` in `Fin (k + 1)` as `Fin k`. -/
 def finRemove {k : ℕ} (i : Fin (k + 1)) (x : Fin (k + 1)) (hx : x ≠ i) : Fin k :=
   if h : x.val < i.val then ⟨x.val, by omega⟩
   else ⟨x.val - 1, by

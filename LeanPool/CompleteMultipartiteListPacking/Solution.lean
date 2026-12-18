@@ -78,6 +78,7 @@ theorem existsListPackingGapTwo_true : ExistsListPackingGapTwo := by
   refine ⟨2 * 25 + 3 * 4, by omega, gmdFinGraph 25 4, ?_⟩
   exact gmdFinGraph_gap_ge_two 25 4 (by omega) (by omega)
 
+/-- The affirmative answer to Problem 24. -/
 def answer : Bool := true
 
 theorem main_target :
