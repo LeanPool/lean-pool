@@ -265,7 +265,7 @@ theorem readyAt (K : AbstractElementaryClass.{u}) (σ κ : Cardinal.{u})
     (isLSBound_ls K).1.trans ((le_max_left _ _).trans hle)⟩
 
 /-- Nondecreasing of `numStrongClasses` along `κ ≤ γ` (surjective class projection). -/
-theorem numStrongClasses_mono (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem numStrongClasses_mono (K : AbstractElementaryClass.{u})
     (E : OrderPresentation K) (σ κ γ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) (hκγ : κ ≤ γ)
     (hcatκ : Categorical K κ) (hcatγ : Categorical K γ)

@@ -98,7 +98,7 @@ theorem zkf_card_le {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : �
 /-- On zero axes, finite subsets of the root piece are independent in the root (Definition 11.1:
 the pieces form a basis partition of the top; aec.tex 4012, independence is reflected along the
 inclusion of the root into the top). -/
-theorem zkf_piece_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem zkf_piece_indep (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {L : Set (Finset (Fin 0))} {Z : GeometricSystem K 0 L} (PZ : Z.IsPointed D)
     (hL : (∅ : Finset (Fin 0)) ∈ L) (G : Set (Z.vertex ∅).carrier) (hG : G ⊆ Z.piece ∅ hL)
@@ -111,7 +111,7 @@ theorem zkf_piece_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
   rintro _ ⟨z, hz, rfl⟩
   exact ⟨∅, hL, z, hG hz, rfl⟩
 
-theorem infra_11_10_zk_fresh_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_zk_fresh_indep (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {L : Set (Finset (Fin 0))}
     (X Y : GeometricSystem K 0 L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
     (f : GeometricArrow K X Y) (hf : f.IsPointed PX PY)

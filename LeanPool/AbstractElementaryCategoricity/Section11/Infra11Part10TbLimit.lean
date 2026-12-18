@@ -87,7 +87,7 @@ theorem infra_11_10_tb_limit {K : AbstractElementaryClass.{u}} {S : SystemShape.
     {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i,
       labs i ∈ L} {w : TbWitness Gb hμ X labs hlabs} {β : Type u} {f : β →
       Occurrence K S (W.asSystem hμ X)}
-    {J : Type u} {b : J → Bool} [CategoricalUnbounded K]
+    {J : Type u} {b : J → Bool}
     (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hβ : #β < μ)
     {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I < μ)
     (cf : I → TbStage w f b)

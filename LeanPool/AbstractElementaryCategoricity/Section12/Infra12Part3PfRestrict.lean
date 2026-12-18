@@ -38,7 +38,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_pf_restrict (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_12_3_pf_restrict (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}} (hμ : D.lam0 ≤ μ)
     {C Y : GeometricSystem K m L} (PC : C.IsPointed D) (PY : Y.IsPointed D)

@@ -148,7 +148,7 @@ theorem chPullRealize_mapT (fs : W.template.FiniteSupport)
 /-- Relative order of finite-stage points in the chart colimit depends only on the joint order
 pattern of the finite support lists. -/
 theorem chPointMap_patternT {α : Type v} {I J : Type u} [Finite α] [Nonempty α]
-    [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J] (k : α → ℕ)
+    [LinearOrder I] [LinearOrder J] (k : α → ℕ)
     (p : ∀ a, G Hc kd (k a))
     (q : ∀ a, Fin (k a + 1) → I) (r : ∀ a, Fin (k a + 1) → J)
     (hq : ∀ a, StrictMono (q a)) (hr : ∀ a, StrictMono (r a))
@@ -173,7 +173,7 @@ noncomputable def chPullPointT (fs : W.template.FiniteSupport) (v : S.Vertex)
 
 theorem chPointMap_pair_patternT (fs : W.template.FiniteSupport) (v : S.Vertex)
     {a a' b b' : ChPullLabelT Hc kd fs v} (ha : a = a') (hb : b = b')
-    {I : Type u} [LinearOrder I] [Nonempty I]
+    {I : Type u} [LinearOrder I]
     (q₀ : Fin (a.stage + 1) → I) (r₀ : Fin (a'.stage + 1) → I)
     (q₁ : Fin (b.stage + 1) → I) (r₁ : Fin (b'.stage + 1) → I)
     (hq₀ : StrictMono q₀) (hr₀ : StrictMono r₀)
@@ -432,7 +432,7 @@ theorem chPullPointPatternT {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL} {kd : Fin 3}
     (fs : W.template.FiniteSupport) {I J : Type u} [LinearOrder I] [LinearOrder J]
-    [Nonempty I] [Nonempty J] {α : Type u}
+    {α : Type u}
     (v : α → S.Vertex)
     (t : ∀ i, SupportTerm (ChPullLabelT Hc kd fs (v i))
       (fun a => a.stage + 1) I)

@@ -63,7 +63,7 @@ theorem infra84_split_tags {U A β : Type u} (r : β → U ⊕ A) :
 
 /-- Bounded parameter readings agree with the raw host in both ambients. Strip
 the mark only after comparing the joint lists; no pointwise equality of layout maps is needed. -/
-theorem Infra84Built.tagged_raw_diagrams [CategoricalUnbounded K] (B : Infra84Built F)
+theorem Infra84Built.tagged_raw_diagrams (B : Infra84Built F)
     (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral) (hc : B.Compares)
     {β : Type u} (r : β → B.Tag) (hβ : #β < F.ν) :
     W.DiagramEq (X := F.Tt) (Y := B.base.Y) (B.readT ∘ r) (B.readRaw ∘ r) ∧

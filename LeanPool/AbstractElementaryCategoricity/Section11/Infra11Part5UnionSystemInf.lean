@@ -47,7 +47,7 @@ private theorem pointedCocone_copy_eq {I : Type u} [LinearOrder I]
     rfl
   exact (agree i (le_max_left _ _)).trans (agree j (le_max_right _ _)).symm
 
-theorem infra_11_5_union_system_inf (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_5_union_system_inf (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) (μ : Cardinal.{u}) (hμ : ℵ₀ ≤ μ)
     (I : Type u) [LinearOrder I] [Nonempty I]

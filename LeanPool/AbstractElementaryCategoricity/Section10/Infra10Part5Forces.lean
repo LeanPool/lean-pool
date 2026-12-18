@@ -154,7 +154,7 @@ theorem exists_maximal_independent {K : AbstractElementaryClass.{u}} (D : Minima
     have hy' : y ∈ s := Finset.mem_coe.mp (show y ∈ (s : Set M.carrier) from hs ▸ hy)
     exact hmax y hy'
 
-theorem infra_10_5_forces (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_5_forces (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)

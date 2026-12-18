@@ -74,7 +74,8 @@ theorem infra_12_3_ret_iso {K : AbstractElementaryClass.{u}}
         exact DFunLike.congr_fun (φC.comm hst) _
       pointed := fun t => by
         ext a
-        change φC.onVertex t (g.onVertex t (ψX.onVertex t ((Gb.P Xh).copy t a))) = (Gb.P Ch).copy t a
+        change φC.onVertex t (g.onVertex t (ψX.onVertex t ((Gb.P Xh).copy t a))) =
+          (Gb.P Ch).copy t a
         rw [hψXp, show g.onVertex t (PX.copy t a) = PC.copy t a from DFunLike.congr_fun (hg t) a]
         exact DFunLike.congr_fun (hφCp t) a
       extends_witness := ⟨(Gb.G Xh).piece, (Gb.G Ch).piece, (Gb.P Xh).piece_witnessing,

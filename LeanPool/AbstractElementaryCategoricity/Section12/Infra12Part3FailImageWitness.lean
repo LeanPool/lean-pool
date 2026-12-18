@@ -34,7 +34,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_fail_image_witness (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_12_3_fail_image_witness (K : AbstractElementaryClass.{u})
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (PX : X.IsPointed D)
     (PY : Y.IsPointed D) (e : ∀ t, (X.vertex t).carrier ≃[K.τ] (Y.vertex t).carrier)

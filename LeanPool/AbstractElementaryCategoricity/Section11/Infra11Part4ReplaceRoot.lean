@@ -39,7 +39,7 @@ def GeometricSystem.rootReplaced {K : AbstractElementaryClass.{u}} {n : ℕ}
     ∀ s, s ∈ L → Set (Z.vertex s).carrier :=
   fun s hs => if h : s = ∅ then (by subst h; exact B) else Z.piece s hs
 
-theorem infra_11_4_replace_root (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_4_replace_root (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →

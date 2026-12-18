@@ -29,7 +29,7 @@ universe u
 open FirstOrder Cardinal
 
 /-- A pointed system map carries points of a vertex to points (aec.tex 4456). -/
-theorem infra_11_11_fl_point_map (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_11_fl_point_map (K : AbstractElementaryClass.{u})
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {Y V : GeometricSystem K n L} (PY : Y.IsPointed D)
     (PV : V.IsPointed D) (E : PointedSystemMap PY PV) (t : Finset (Fin n))

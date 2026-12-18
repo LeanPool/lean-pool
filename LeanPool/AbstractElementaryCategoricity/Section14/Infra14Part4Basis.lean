@@ -27,7 +27,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_14_4_basis (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_14_4_basis (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     (M : PointedModel K D) (hcard : D.lam0 ≤ Model.card M.M) :
     ∃ Q : Set M.M.carrier,

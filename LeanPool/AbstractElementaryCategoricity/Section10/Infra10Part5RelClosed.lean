@@ -35,7 +35,7 @@ private theorem closure_mono {K : AbstractElementaryClass.{u}} (D : MinimalData 
     simpa [pointClosure] using hx
   simpa [pointClosure] using And.intro hx'.1 (InClosure.mono hAB hx'.2)
 
-private theorem closure_iff_forces (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+private theorem closure_iff_forces (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
@@ -55,7 +55,7 @@ private theorem realizes_of_point {K : AbstractElementaryClass.{u}} (D : Minimal
   have hright : D.productCopies M (g0.comp f0) [g0 b0] := hiff.mp hleft
   simpa [hcomp0, hb0, D.singleton] using hright
 
-theorem infra_10_5_rel_closed (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_5_rel_closed (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)

@@ -44,7 +44,7 @@ private theorem in_closure_of_finite {K : AbstractElementaryClass.{u}} (D : Mini
     z ∈ pointClosure D M incl A := by
   simpa [pointClosure] using And.intro hz ⟨H, hH, hfin, hInf⟩
 
-private theorem closure_iff_forces (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+private theorem closure_iff_forces (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
@@ -54,7 +54,7 @@ private theorem closure_iff_forces (K : AbstractElementaryClass.{u}) [Categorica
         (z ∈ pointClosure D M incl G ↔ Forces D M incl G z) := by
   simpa using infra_10_5_forces K D hD M incl hM hstrong hcard hls0
 
-theorem infra_10_5_exch_finite (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_5_exch_finite (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)

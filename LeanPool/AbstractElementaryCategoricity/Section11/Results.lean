@@ -70,7 +70,7 @@ partition of its domain extends to one of its codomain."
 size at least λ₀ (4316). The former statement only said that a piece-preserving `GeometricArrow`
 carries pieces into pieces and relative spans into relative spans (now
 `GeometricArrow.image_relativeSpan`). -/
-theorem lemma_11_4 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem lemma_11_4 (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} :
     Lemma114Replace D n L ∧ Lemma114Criterion D n L ∧ Lemma114Extend D n L := by
@@ -100,7 +100,7 @@ levels above a threshold (4316 "All model sizes exceed the threshold of Corollar
 last-axis identification is `Lemma115Split` / `Lemma115Glue` with its action on maps
 `Lemma115Maps` (used by Theorem 11.9, 4480 "This produces the desired isomorphism of the
 two-layer systems by Lemma 11.5"). -/
-theorem lemma_11_5 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem lemma_11_5 (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →

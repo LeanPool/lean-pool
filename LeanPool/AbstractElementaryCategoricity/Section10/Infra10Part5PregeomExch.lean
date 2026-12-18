@@ -47,7 +47,7 @@ private theorem in_closure_of_finite {K : AbstractElementaryClass.{u}} (D : Mini
     z ∈ pointClosure D M incl A := by
   simpa [pointClosure] using And.intro hz ⟨H, hH, hfin, hInf⟩
 
-theorem infra_10_5_pregeom_exch (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_5_pregeom_exch (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)

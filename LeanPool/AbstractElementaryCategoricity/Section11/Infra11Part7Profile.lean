@@ -140,7 +140,7 @@ theorem PointedSystemMap.mapTuple_inverse {f : PointedSystemMap PX PY}
   funext fun j => congrArg (Sigma.mk (xs j).1) (hgf (xs j).1 (xs j).2)
 
 /-- A vertexwise bijective arrow has an inverse arrow, which is again vertexwise bijective. -/
-theorem PointedSystemMap.exists_inverse_iso [CategoricalUnbounded K] (hD : D.ProductAxioms)
+theorem PointedSystemMap.exists_inverse_iso (hD : D.ProductAxioms)
     (hls : ls K ≤ D.lam0) (large : X.LargeVertices D) (f : PointedSystemMap PX PY)
     (bij : ∀ t, Function.Bijective (f.onVertex t)) :
     ∃ g : PointedSystemMap PY PX, (∀ t, Function.Bijective (g.onVertex t)) ∧
@@ -162,7 +162,7 @@ theorem SameSystemOrbitType.refl (PX : X.IsPointed D) (xs : ι → Σ t, (X.vert
     SameSystemOrbitType PX PX xs xs :=
   ⟨PointedSystemMap.refl PX, fun _ => Function.bijective_id, rfl⟩
 
-theorem SameSystemOrbitType.symm [CategoricalUnbounded K] (hD : D.ProductAxioms)
+theorem SameSystemOrbitType.symm (hD : D.ProductAxioms)
     (hls : ls K ≤ D.lam0) (large : X.LargeVertices D)
     {xs : ι → Σ t, (X.vertex t).carrier} {ys : ι → Σ t, (Y.vertex t).carrier}
     (h : SameSystemOrbitType PX PY xs ys) : SameSystemOrbitType PY PX ys xs := by
@@ -434,7 +434,7 @@ theorem exists_tiledFacts (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
 /-- `recordNaming` numbers the orbits of every sufficiently large categorical level. This is
 the uniform orbit bound of `text.md:116` in the form of an injection of the orbits into one
 set of names. -/
-theorem recordNaming_numbersAt [CategoricalUnbounded K] (hD : D.ProductAxioms)
+theorem recordNaming_numbersAt (hD : D.ProductAxioms)
     (hls : ls K ≤ D.lam0) {T : PointedOrderTemplate D} {b : Cardinal.{u}}
     (hT : TiledFacts T n L b) (σ : ActiveLabel L ↪ ℕ) {θ : Cardinal.{u}} (hθ : ℵ₀ ≤ θ)
     (hι : #ι ≤ θ) {μ : Cardinal.{u}} (hb : b ≤ μ) (hθμ : Order.succ θ ≤ μ)

@@ -37,7 +37,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_inactive_points (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_12_2_inactive_points (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     {t a : Finset (Fin n)} (ha : IsLargestActive L t a)

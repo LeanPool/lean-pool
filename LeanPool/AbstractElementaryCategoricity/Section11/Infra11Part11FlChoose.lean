@@ -34,7 +34,7 @@ open FirstOrder Cardinal
 chosen one at a time, each a point outside the relative closure of the earlier ones, rather than
 as one approximating tuple of a jointly fresh `m`-tuple (see HOLES-NOTES "infra_11_11_fl_approx
 split"). -/
-theorem infra_11_11_fl_choose (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_11_fl_choose (K : AbstractElementaryClass.{u})
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (s : Finset (Fin n)) {I : Type u} (r : I → (X.vertex s).carrier) (hI : ℵ₀ < #I)

@@ -35,7 +35,7 @@ universe u
 open FirstOrder Cardinal
 
 /-- Transport of a dependence witness along a vertex-bijective arrow (aec.tex 4656). -/
-theorem infra_11_11_fl_iso_closure (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_11_fl_iso_closure (K : AbstractElementaryClass.{u})
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {Y V : GeometricSystem K n L} (PY : Y.IsPointed D)
     (PV : V.IsPointed D) (E : PointedSystemMap PY PV) (_hbij : ∀ t,

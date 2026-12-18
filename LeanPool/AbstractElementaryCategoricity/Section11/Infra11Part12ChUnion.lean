@@ -153,7 +153,8 @@ theorem infra_11_12_cu_realize [CategoricalUnbounded K] {S : SystemShape.{u}}
     obtain ⟨e1, h1⟩ := hsgA w
     obtain ⟨e2, h2⟩ := hshA w
     obtain ⟨e3, h3⟩ := hfa w
-    change (Gd.F Y).carrier w (sh.onVertex w (sg.onVertex w x)) = (Gd.F Y).carrier w (sf.onVertex w x)
+    change (Gd.F Y).carrier w (sh.onVertex w (sg.onVertex w x)) =
+      (Gd.F Y).carrier w (sf.onVertex w x)
     rw [h2, h1, h3, PointedSystemMap.onVertex_castCarrier, castCarrier_trans]
     congr 1
     exact DFunLike.congr_fun (hhgU _) _

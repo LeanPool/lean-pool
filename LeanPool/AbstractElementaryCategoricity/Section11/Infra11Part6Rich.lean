@@ -39,7 +39,7 @@ open FirstOrder Cardinal
 tiles, the image of the old piece at `s` extends to a basis over the relative span with at least
 `µ` further points: the strict-growth argument of clause (1), begun over the cut keeping the old
 `t`-tile, adjoins the `µ` fresh points of the tile one at a time. -/
-theorem rich_label_gain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem rich_label_gain (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {T : PointedOrderTemplate D} {n : ℕ} {L : Set (Finset (Fin n))} {σ : ActiveLabel L ↪ ℕ}
     {d : TiledOrders T.J₀ σ} {lam μ : Cardinal.{u}} (hlam : lam ≤ μ) (hinf : ℵ₀ ≤ μ)

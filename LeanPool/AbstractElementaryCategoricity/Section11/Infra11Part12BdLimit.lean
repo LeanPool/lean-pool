@@ -44,7 +44,7 @@ theorem PointedSystemMap.onVertex_castCarrier {K : AbstractElementaryClass.{u}}
 independence is the point independence of the vertices (Definition 11.1), preserved and reflected
 by strong pointed maps of models of size at least `λ₀` (Theorem 10.5). -/
 theorem PointedSystemMap.exists_geometricArrow {K : AbstractElementaryClass.{u}}
-    [CategoricalUnbounded K] {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} (g : PointedSystemMap PX PY)
     (hX : X.LargeVertices D)

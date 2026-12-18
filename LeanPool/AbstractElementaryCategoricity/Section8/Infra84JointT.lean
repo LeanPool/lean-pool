@@ -48,7 +48,7 @@ arrow, which is the equality of the `T` reading with the layout. `infra_84_joint
 adjoins `z`. `hTA` is the hypothesis already on `infra_84_built`. One `SameGaloisType`,
 not the `T'` reading. -/
 theorem infra_84_joint_T {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (_hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     {F : Infra84Frame W P} (B : Infra84Built F)
     (_hmarg : Infra84Marg B) {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
@@ -160,7 +160,7 @@ diagram obtained by reading the same entries through the two raw strip arrows.
 The comparison uses tied-free uniqueness for the `(b, u)` part, then appends
 the common `AH` parameters. -/
 theorem infra_84_bounded_raw_layout_transfer {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     {F : Infra84Frame W P} (B : Infra84Built F)

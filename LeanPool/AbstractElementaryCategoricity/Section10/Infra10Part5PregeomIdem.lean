@@ -45,7 +45,7 @@ private theorem forces_mono {K : AbstractElementaryClass.{u}} (D : MinimalData K
     W f Dmod d0 dW hW hDm hf hdW hcardW hcardD hface
     (fun a ha c hc => hhit a (hFG ha) c hc)
 
-private theorem closure_iff_forces (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+private theorem closure_iff_forces (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
@@ -79,7 +79,7 @@ private theorem point_not_closure_empty {K : AbstractElementaryClass.{u}} (D : M
   have hS0 : S = ∅ := Set.subset_empty_iff.mp (hF0 ▸ hmax.1)
   exact hnot (by simpa [hS0] using point_extends_empty D hD M incl hM hx)
 
-theorem infra_10_5_pregeom_idem (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_5_pregeom_idem (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)

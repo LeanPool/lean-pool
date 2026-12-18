@@ -68,7 +68,7 @@ theorem glue_pointed_equiv {K : AbstractElementaryClass.{u}}
 REPAIR OF STUB DECOMPOSITION (Dec 15): stated without a uniform level (the former hypotheses
 `X.UniformAt μ`, `Y.UniformAt μ`, `#C_s = μ` and `Z.UniformAt μ` were not used); Theorem 14.3 glues
 non-uniform layers (`infra_14_3_st_glue`). -/
-theorem infra_11_5_glue_pointed (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_5_glue_pointed (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (Q : Set (Finset (Fin n))) (hQ : Q ⊆ L) (_hQu : UpwardClosed L Q)

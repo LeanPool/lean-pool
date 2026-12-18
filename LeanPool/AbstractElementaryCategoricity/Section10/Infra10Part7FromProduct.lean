@@ -26,7 +26,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_10_7_from_product (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_7_from_product (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) {lam : Cardinal.{u}} (hlam : D.lam0 < lam)
     (hls0 : ls K ≤ D.lam0) :
     ∀ (B : PointedModel K D) (N : Model K.τ)

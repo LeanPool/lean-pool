@@ -62,7 +62,7 @@ private theorem place_candidate {D : Lemma83Data W P} (C : D.StripLanguage)
   · exact (ht a).symm
   · exact he (par b)
 
-private theorem small_test_of_readings [CategoricalUnbounded K]
+private theorem small_test_of_readings
     (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (D : Lemma83Data W P) (C : D.StripLanguage) {g : Cardinal.{u} → Cardinal.{u}}
     (hg : C.rel.DesignatedTester (D.stripParts C.fs) g)

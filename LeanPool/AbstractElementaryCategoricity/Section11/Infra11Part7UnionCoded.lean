@@ -46,7 +46,7 @@ The coherence of the witnessing partitions is explicit: `PointedSystemMap` only 
 some witnessing partition extends for each arrow, and does not provide a globally compatible
 choice by itself. -/
 theorem GLPreScheme.exists_coded_union
-    {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+    {K : AbstractElementaryClass.{u}} {D : MinimalData K}
     {n : ℕ} {L : Set (Finset (Fin n))} (P : GLPreScheme D n L)
     (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hL : Admissible n L)
     {μ : Cardinal.{u}}
@@ -154,7 +154,7 @@ theorem GLPreScheme.exists_coded_union
 /-- The chain-union clause under its total-cardinality hypothesis: a bounded set of representatives
 at every vertex, rather than a bound on the number of chain stages. -/
 theorem GLPreScheme.chain_union_of_cover
-    {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+    {K : AbstractElementaryClass.{u}} {D : MinimalData K}
     {n : ℕ} {L : Set (Finset (Fin n))} (P : GLPreScheme D n L)
     (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hL : Admissible n L)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible) (hμ0 : D.lam0 ≤ μ)
@@ -194,7 +194,7 @@ theorem GLPreScheme.chain_union_of_cover
 /-- The chain-union construction with the system-arrow interface used by Definition 5.2.
 This is stated for well-founded index orders; the package clause itself has no such restriction. -/
 theorem GLPreScheme.chain_union_arrows_of_cover
-    {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+    {K : AbstractElementaryClass.{u}} {D : MinimalData K}
     {n : ℕ} {L : Set (Finset (Fin n))} (P : GLPreScheme D n L)
     (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hL : Admissible n L)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible) (hμ0 : D.lam0 ≤ μ)

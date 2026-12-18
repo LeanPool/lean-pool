@@ -80,7 +80,7 @@ theorem infra_11_10_tb_branch {K : AbstractElementaryClass.{u}} {S : SystemShape
     {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i,
       labs i ∈ L} {w : TbWitness Gb hμ X labs hlabs} {β : Type u} {f : β →
       Occurrence K S (W.asSystem hμ X)}
-    {J : Type u} {b : J → Bool} [CategoricalUnbounded K]
+    {J : Type u} {b : J → Bool}
     (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hβ : #β < μ)
     [LinearOrder J] [WellFoundedLT J] (hJ : #J < μ) :
     ∃ a : TbStage w f b, a.done = Set.univ := by

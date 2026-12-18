@@ -26,7 +26,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_11_5_union_pieces (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_5_union_pieces (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (_hL : Admissible n L) (μ : Cardinal.{u}) (hμ : D.lam0 ≤ μ)
     (I : Type u) [LinearOrder I] [WellFoundedLT I]

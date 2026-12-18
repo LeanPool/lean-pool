@@ -80,7 +80,7 @@ theorem tcopy_trans {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] 
   ext a
   exact map_map T j g (T.copy a)
 
-variable [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+variable (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
 
 /-- The intrinsic point matroid of `E(I)` (Theorem 10.5), pointed through `j`. -/
 noncomputable def tmat {I : Type u} [LinearOrder I] [Nonempty I] (j : T.J₀ ↪o I) :
@@ -99,25 +99,21 @@ theorem tmat_comap {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [
 variable {T} {n : ℕ} {L : Set (Finset (Fin n))} {σ : ActiveLabel L ↪ ℕ}
   (d : TiledOrders T.J₀ σ)
 
-omit [CategoricalUnbounded K] in
 theorem incl_self {s : Finset (Fin n)} (h : s ⊆ s) :
     d.incl h = (OrderIso.refl (d.Vertex s)).toOrderEmbedding := by
   ext p
   rfl
 
-omit [CategoricalUnbounded K] in
 theorem map_incl_self {s : Finset (Fin n)} (h : s ⊆ s) (y : (T.E.obj (d.Vertex s)).carrier) :
     T.E.map (d.incl h) y = y := by
   rw [incl_self d h, T.E.map_id]
   rfl
 
-omit [CategoricalUnbounded K] in
 theorem incl_trans {s t u : Finset (Fin n)} (hst : s ⊆ t) (htu : t ⊆ u) :
     (d.incl hst).trans (d.incl htu) = d.incl (hst.trans htu) := by
   ext p
   rfl
 
-omit [CategoricalUnbounded K] in
 theorem initIncl_incl {s t : Finset (Fin n)} (h : s ⊆ t) :
     (d.initIncl s).trans (d.incl h) = d.initIncl t := by
   ext j
@@ -371,7 +367,7 @@ abbrev Elt : Type u := Σ r : Finset (Fin n), (T.E.obj (d.Vertex r)).carrier
 noncomputable def topE (e : Elt d) : (T.E.obj (d.Vertex Finset.univ)).carrier :=
   T.E.map (d.incl (Finset.subset_univ e.1)) e.2
 
-variable [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+variable (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
 
 /-- **Transfer** (aec.tex 4408 "a finite dependence ... remains a dependence after the finite
 move", 4418). A finite family of points of vertices moves into the vertex `s` along a finite
@@ -645,7 +641,6 @@ theorem span_eq (hL : Admissible n L) (t : Finset (Fin n)) :
 
 /-! ### The tiled system and its presentation -/
 
-omit [CategoricalUnbounded K] in
 /-- Every vertex contains the buffers, so has size at least `μ` (aec.tex 4406). -/
 theorem vertex_card_ge (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ)
     (s : Finset (Fin n)) : μ ≤ #(d.Vertex s) := by
@@ -682,7 +677,8 @@ noncomputable def tsys (hL : Admissible n L) (μ : Cardinal.{u}) : GeometricSyst
 /-- The tiled system is pointed by the copies of `M₀` through the initial order ("coherence gives
 the required strong inclusion of M_0", aec.tex 4406), with disjoint and jointly independent
 pieces (aec.tex 4410). -/
-noncomputable def tsysP (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
+noncomputable def tsysP [CategoricalUnbounded K] (hL : Admissible n L) {μ : Cardinal.{u}}
+    (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
     (hbig : D.diagramBound ≤ μ) :
     (tsys d hD hls0 hL μ).IsPointed D where
   copy t := tcopy T (d.initIncl t)
@@ -700,7 +696,8 @@ noncomputable def tsysP (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt �
     ((hbig.trans (vertex_card_ge d hL hd ∅)).trans T.E.card_lower)
 
 /-- The tiled orders present the tiled system, through the identity of the vertices. -/
-noncomputable def tsysPres (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ)
+noncomputable def tsysPres [CategoricalUnbounded K] (hL : Admissible n L) {μ : Cardinal.{u}}
+    (hd : d.IsAt μ)
     (hμ : ℵ₀ ≤ μ) (hbig : D.diagramBound ≤ μ) : TiledPresentation T d (tsysP d hD hls0 hL hd hμ
       hbig) where
   iso _ := Language.Equiv.refl K.τ _
@@ -713,7 +710,8 @@ theorem tsys_large (hL : Admissible n L) (μ : Cardinal.{u}) :
 
 /-- The piece `H_s` is a relative basis of the tiled system at `s` (aec.tex 4408 "Choose a
 relative basis H_s of P(X_s) over the union of its proper lower P-sets"). -/
-theorem tsys_isRelBasis (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
+theorem tsys_isRelBasis [CategoricalUnbounded K] (hL : Admissible n L) {μ : Cardinal.{u}}
+    (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
     (hbig : D.diagramBound ≤ μ)
     (s : Finset (Fin n)) : (tsys d hD hls0 hL μ).IsRelBasis s (tpiece hD hls0 d s) := by
   have hR : RelativeSpan K (tsys d hD hls0 hL μ) s = lowerCl hD hls0 d s :=
@@ -728,7 +726,6 @@ theorem tsys_isRelBasis (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt �
     exact Set.Subset.antisymm (E_subset_closure hD hls0 d s)
       ((vmat hD hls0 d s).closure_subset_ground _)
 
-omit [CategoricalUnbounded K] in
 /-- The vertex models have size `μ` (aec.tex 4406 "All I_s have size µ, since they contain all
 buffers. The models have size µ"). -/
 theorem tobj_card_eq (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)

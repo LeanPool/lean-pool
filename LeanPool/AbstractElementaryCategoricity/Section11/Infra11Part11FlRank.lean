@@ -34,7 +34,7 @@ universe u
 open FirstOrder Cardinal
 
 /-- The relative-rank contradiction (aec.tex 4656). -/
-theorem infra_11_11_fl_rank (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_11_fl_rank (K : AbstractElementaryClass.{u})
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {V : GeometricSystem K n L} (PV : V.IsPointed D)
     (s : Finset (Fin n)) (j : ℕ) (c : Fin j → (V.vertex s).carrier)

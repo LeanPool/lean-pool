@@ -44,7 +44,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_ret_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_12_3_ret_transport (K : AbstractElementaryClass.{u})
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K)
     {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) {α β : Type u}
     {X C : GeometricSystem K m L} {PX : X.IsPointed D} {PC : C.IsPointed D} (hC : C.UniformAt μ)

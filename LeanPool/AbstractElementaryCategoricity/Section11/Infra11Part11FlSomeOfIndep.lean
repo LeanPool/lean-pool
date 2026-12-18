@@ -37,7 +37,7 @@ universe u
 open FirstOrder Cardinal
 
 /-- Single-label freshness gives Definition 11.8 freshness (aec.tex 4608, Lemma 11.4). -/
-theorem infra_11_11_fl_some_of_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_11_fl_some_of_indep (K : AbstractElementaryClass.{u})
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (PX : X.IsPointed D)
     (PY : Y.IsPointed D) (g : GeometricArrow K X Y) (hg : g.IsPointed PX PY)

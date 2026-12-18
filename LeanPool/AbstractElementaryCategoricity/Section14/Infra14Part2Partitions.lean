@@ -31,7 +31,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_14_2_partitions (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_14_2_partitions (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (γ κ : Cardinal.{u})
     (A : CardinalAssignment n L γ)

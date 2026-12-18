@@ -25,7 +25,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_11_4_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_4_assemble (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} :
     Lemma114Replace D n L := by

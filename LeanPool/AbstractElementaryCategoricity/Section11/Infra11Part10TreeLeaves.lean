@@ -44,7 +44,7 @@ open FirstOrder Cardinal
 /-- The tree of extensions and its leaves read in the common system `U` (aec.tex 4494-4502). For
 each branch `b` (a choice of child at every level) and level `η`, the reserved tuple `c η` with the
 image `fB b` of `f` has the diagram of `(b^{b η}, f)`. -/
-theorem infra_11_10_tree_leaves (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_tree_leaves (K : AbstractElementaryClass.{u})
     {S : SystemShape.{u}} (W : WorkingScheme K S) (hpack : IsWorkingPackage W)
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))}

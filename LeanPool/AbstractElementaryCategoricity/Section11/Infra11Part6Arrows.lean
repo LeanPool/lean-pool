@@ -40,7 +40,7 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
 
 /-- Proposition 11.6(2). -/
-theorem infra_11_6_arrows (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_6_arrows (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (_hL : Admissible n L) :
     ∀ T : PointedOrderTemplate D, ∃ μ0 : Cardinal.{u}, ∀ μ ν, μ0 ≤ μ → ℵ₀ ≤ μ → μ0 ≤ ν → ℵ₀ ≤ ν →

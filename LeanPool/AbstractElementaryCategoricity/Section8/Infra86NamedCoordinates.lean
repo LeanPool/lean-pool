@@ -333,7 +333,7 @@ noncomputable def Infra86Ready.namedCanonicalObject
 /-- The positional scheme itself is a working package with the Section 5 fixed-prefix
 template. Changing the template does not change its named objects, arrows or diagrams. -/
 theorem Infra86Ready.namedCoordinate_package
-    [CategoricalUnbounded K] {Tcoord : Set Cardinal.{u}}
+    {Tcoord : Set Cardinal.{u}}
     (hcoord : EligibleSubclass W.eligible Tcoord) {μ0 : Cardinal.{u}}
     (hμ0 : μ0 ∈ Tcoord) (hsub : Tcoord ⊆ T) :
     let V := ready.namedCoordinateScheme hR hW harr hiso hcoord hμ0 hsub
@@ -361,7 +361,7 @@ theorem Infra86Ready.namedCoordinate_package
 with the prescribed position map. Even with repeated values we can *choose* this map; it
 need not be the map of every raw arrow inducing the same doubled system arrow. -/
 theorem Infra86Ready.namedCanonical_permitted_iff
-    [CategoricalUnbounded K] {Tcoord : Set Cardinal.{u}}
+    {Tcoord : Set Cardinal.{u}}
     (hcoord : EligibleSubclass W.eligible Tcoord) {μ0 : Cardinal.{u}}
     (hμ0 : μ0 ∈ Tcoord) (hsub : Tcoord ⊆ T)
     (hcoords : ∀ {μ ν} (hμ : μ ∈ Tcoord) (hν : ν ∈ Tcoord),
@@ -403,7 +403,7 @@ theorem Infra86Ready.namedCanonical_permitted_iff
 even mixed permitted arrows are precisely the positional marked arrows. The charts are
 chosen before the arrow, so the same chart works for every arrow incident to an object. -/
 theorem Infra86Ready.namedCoordinate_charts
-    [CategoricalUnbounded K] {Tcoord : Set Cardinal.{u}}
+    {Tcoord : Set Cardinal.{u}}
     (hcoord : EligibleSubclass W.eligible Tcoord) {μ0 : Cardinal.{u}}
     (hμ0 : μ0 ∈ Tcoord) (hsub : Tcoord ⊆ T)
     (hcoords : ∀ {μ ν} (hμ : μ ∈ Tcoord) (hν : ν ∈ Tcoord),

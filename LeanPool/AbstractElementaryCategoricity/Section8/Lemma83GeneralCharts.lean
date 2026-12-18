@@ -663,7 +663,7 @@ theorem chPointMap_patternKind {α : Type v} {I J : Type u} [Finite α] [Nonempt
 /-- Relative order of finite-stage points in the chart colimit depends only on the joint order
 pattern of the finite support lists. -/
 theorem chPointMap_pattern {α : Type v} {I J : Type u} [Finite α] [Nonempty α]
-    [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J] (k : α → ℕ)
+    [LinearOrder I] [LinearOrder J] (k : α → ℕ)
     (p : ∀ a, G Hc 0 (k a))
     (q : ∀ a, Fin (k a + 1) → I) (r : ∀ a, Fin (k a + 1) → J)
     (hq : ∀ a, StrictMono (q a)) (hr : ∀ a, StrictMono (r a))
@@ -688,7 +688,7 @@ noncomputable def chPullPoint (fs : W.template.FiniteSupport) (v : S.Vertex)
 
 theorem chPointMap_pair_pattern (fs : W.template.FiniteSupport) (v : S.Vertex)
     {a a' b b' : ChPullLabel Hc fs v} (ha : a = a') (hb : b = b')
-    {I : Type u} [LinearOrder I] [Nonempty I]
+    {I : Type u} [LinearOrder I]
     (q₀ : Fin (a.stage + 1) → I) (r₀ : Fin (a'.stage + 1) → I)
     (q₁ : Fin (b.stage + 1) → I) (r₁ : Fin (b'.stage + 1) → I)
     (hq₀ : StrictMono q₀) (hr₀ : StrictMono r₀)

@@ -93,7 +93,7 @@ variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
 criterion; `AEC/Section11/text.md:130`). A system embedding between two objects which, on every
 finite set of occurrences, is implemented by arrows through subobjects `X' → X`, `X' → Y'`,
 `Y' → Y` is an arrow. -/
-theorem GLPreScheme.permitted_of_local [CategoricalUnbounded K] (P : GLPreScheme D n L)
+theorem GLPreScheme.permitted_of_local (P : GLPreScheme D n L)
     (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hμ0 : D.lam0 ≤ μ) (X Y : P.Object μ hμ)
     (F : SystemArrow K (glShape n) (P.asSystem hμ X) (P.asSystem hμ Y))

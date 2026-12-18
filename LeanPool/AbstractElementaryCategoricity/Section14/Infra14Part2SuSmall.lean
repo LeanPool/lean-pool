@@ -36,7 +36,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_14_2_su_small (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_14_2_su_small (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (γ χ κ : Cardinal.{u})
     (A : CardinalAssignment n L γ)

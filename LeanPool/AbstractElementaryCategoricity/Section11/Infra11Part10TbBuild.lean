@@ -50,7 +50,7 @@ universe u
 open FirstOrder Cardinal
 
 /-- Tree of extensions and its rich leaves (aec.tex 4494-4496). -/
-theorem infra_11_10_tb_build (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_tb_build (K : AbstractElementaryClass.{u})
     {S : SystemShape.{u}} (W : WorkingScheme K S) (_hpack : IsWorkingPackage W)
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
       {L : Set (Finset (Fin n))}

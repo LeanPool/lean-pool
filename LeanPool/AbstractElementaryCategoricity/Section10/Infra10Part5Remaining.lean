@@ -29,7 +29,7 @@ universe u
 open FirstOrder Cardinal
 
 /-- Remaining hole extracted from `infra_10_5_assemble`. -/
-theorem infra_10_5_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_5_remaining (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)

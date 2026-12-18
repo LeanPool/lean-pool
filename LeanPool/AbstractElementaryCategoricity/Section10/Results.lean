@@ -94,7 +94,7 @@ whose models have at most one element). -/
 theorem proposition_10_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
     ∃ D : MinimalData K, aleph0 ≤ D.lam0 ∧ D.LamClosed :=
   infra_10_2_assemble K
-theorem infra_10_4_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_4_assemble (K : AbstractElementaryClass.{u})
     (D : MinimalData K)
     (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
@@ -116,7 +116,7 @@ false for the abstract `productCopies` (`AEC.Audit.lemma_10_4_false`, `noPairs`,
 Proposition 10.2; Definition 10.3: "Two sections lie in a third section of size λ₀, by the
 Löwenheim–Skolem axiom and coherence") supplies the section holding `S` and `x` together; the
 converse uses `ProductAxioms.tower` (Proposition 6.12's construction of `tp(S/M₀) ⊗ p₀`). -/
-theorem lemma_10_4 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (D : MinimalData K)
+theorem lemma_10_4 (K : AbstractElementaryClass.{u}) (D : MinimalData K)
     (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hincl : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
@@ -126,7 +126,7 @@ theorem lemma_10_4 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (D
     ¬ Forces D M incl {y | y ∈ xs} x ↔
       IndependentlyExtends (pointIndep D M incl) x {y | y ∈ xs} :=
   infra_10_4_assemble K D hD M incl hM hincl hcard hls0 xs x hI hx
-theorem infra_10_5_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_5_assemble (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
@@ -169,7 +169,7 @@ infinite `F`.
 is replaced by `#cl_M(F) ≤ λ₀`; the pregeometry axioms (monotone, idempotent, exchange) and
 clauses (1)–(3) are stated, including clause (2)'s preserve/reflect under strong maps over `M₀`
 (`fid_105_clause2`). `LS(K) ≤ λ₀` supplies the sections used for the closure bounds. -/
-theorem theorem_10_5 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem theorem_10_5 (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)

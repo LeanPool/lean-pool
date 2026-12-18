@@ -43,7 +43,7 @@ theorem infra_11_10_tb_transport {K : AbstractElementaryClass.{u}} {S : SystemSh
     {W : WorkingScheme K S}
     {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} {k : ℕ}
-    {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i, labs i ∈ L} [CategoricalUnbounded K]
+    {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i, labs i ∈ L}
     (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     (w : TbWitness Gb hμ X labs hlabs) {β : Type u} (f : β → Occurrence K S (W.asSystem hμ X))
     (hβ : #β < μ) {V : W.Object μ hμ} (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ V))

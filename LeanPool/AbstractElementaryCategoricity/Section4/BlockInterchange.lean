@@ -244,7 +244,7 @@ and moving one branch tuple to another carries the configuration at a divider be
 two branches from the original pattern to the modified one. -/
 theorem sameNaturalDiagram_of_repeatsAlong (K : AbstractElementaryClass.{u})
     [CategoricalUnbounded K] (E : OrderPresentation K) (D : StableDiagram K)
-    {I I' : Type u} [LinearOrder I] [LinearOrder I'] [Nonempty I] [Nonempty I']
+    {I I' : Type u} [LinearOrder I] [LinearOrder I']
     {α β : Type u} (σ : Cardinal.{u}) (hjoint : #(α ⊕ β) ≤ σ) (hσ : aleph0 ≤ σ)
     (t : α → SupportTerm E.lab E.arity I) (s : β → SupportTerm E.lab E.arity I)
     (t' : α → SupportTerm E.lab E.arity I') (s' : β → SupportTerm E.lab E.arity I')
@@ -781,7 +781,7 @@ Proof as in `text.md`: repeat the blocks along the binary-tree order with divide
 Lemma 4.5 (`sameNaturalDiagram_of_repeatsAlong`). -/
 theorem lemma_4_6_blockInterchange (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (E : OrderPresentation K) (D : StableDiagram K)
-    {I I' : Type u} [LinearOrder I] [LinearOrder I'] [Nonempty I] [Nonempty I']
+    {I I' : Type u} [LinearOrder I] [LinearOrder I']
     {α β : Type u} (σ : Cardinal.{u}) (hjoint : #(α ⊕ β) ≤ σ) (hσ : aleph0 ≤ σ)
     (t : α → SupportTerm E.lab E.arity I) (s : β → SupportTerm E.lab E.arity I)
     (R : BlockRegions I) (T : R.Interchange I')
@@ -796,7 +796,7 @@ the configuration obtained by interchanging the two blocks of every region has t
 natural diagram as the original one. -/
 theorem lemma_4_6_blockRegions (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (E : OrderPresentation K) (D : StableDiagram K)
-    {I : Type u} [LinearOrder I] [Nonempty I]
+    {I : Type u} [LinearOrder I]
     {α β : Type u} (σ : Cardinal.{u}) (hjoint : #(α ⊕ β) ≤ σ) (hσ : aleph0 ≤ σ)
     (t : α → SupportTerm E.lab E.arity I) (s : β → SupportTerm E.lab E.arity I)
     (R : BlockRegions I)
@@ -809,7 +809,7 @@ theorem lemma_4_6_blockRegions (K : AbstractElementaryClass.{u}) [CategoricalUnb
 /-- **Lemma 4.6** (canonical Results name): disjoint block interchange along `BlockRegions`. -/
 theorem lemma_4_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (E : OrderPresentation K) (D : StableDiagram K)
-    {I : Type u} [LinearOrder I] [Nonempty I]
+    {I : Type u} [LinearOrder I]
     {α β : Type u} (σ : Cardinal.{u}) (hjoint : #(α ⊕ β) ≤ σ) (hσ : aleph0 ≤ σ)
     (t : α → SupportTerm E.lab E.arity I) (s : β → SupportTerm E.lab E.arity I)
     (R : BlockRegions I)

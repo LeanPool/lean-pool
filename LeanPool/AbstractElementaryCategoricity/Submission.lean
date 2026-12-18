@@ -12,12 +12,10 @@ meta import LeanPoolLinters.Challenge
 
 challenge_pair
 
-universe u
-
-public theorem uniformEventualCategoricity :
+public theorem uniformEventualCategoricity.{u} :
     (∃ threshold : Cardinal.{u} → Cardinal.{u}, AEC.IsUniformThreshold threshold) :=
   AEC.theorem_1_2
 
-public theorem qualitativeEventualCategoricity :
+public theorem qualitativeEventualCategoricity.{u} :
     ∀ K : AEC.AbstractElementaryClass.{u}, AEC.CategoricalUnbounded K → AEC.CategoricalOnTail K :=
   AEC.theorem_1_3

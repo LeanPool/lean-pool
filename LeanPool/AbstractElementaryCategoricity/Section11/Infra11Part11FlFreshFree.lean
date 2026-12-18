@@ -35,7 +35,7 @@ open FirstOrder Cardinal
 
 /-- A coordinate fresh over `X` at the active label `s` (in a complementary piece) is a point of
 `Y_s` outside `cl(g[A] ∪ D_s(Y))` for every set `A` of points of `X_s` (aec.tex 4454, 4608). -/
-theorem infra_11_11_fl_fresh_free (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_11_fl_fresh_free (K : AbstractElementaryClass.{u})
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (PX : X.IsPointed D)
     (PY : Y.IsPointed D) (g : GeometricArrow K X Y) (_hg : g.IsPointed PX PY)

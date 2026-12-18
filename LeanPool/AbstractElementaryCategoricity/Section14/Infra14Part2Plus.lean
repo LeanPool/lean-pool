@@ -152,7 +152,7 @@ theorem plus142_card_le {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n
   exact Cardinal.mk_le_of_injective (PX.copy t).injective
 
 /-- The inclusions of a pointed system preserve and reflect finite independence (aec.tex 4012). -/
-theorem plus142_indep_le (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem plus142_indep_le (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     {X : GeometricSystem K n L} (PX : X.IsPointed D) (hls0 : ls K ≤ D.lam0)
     {s t : Finset (Fin n)} (hst : s ⊆ t) (S : Set (X.vertex s).carrier) :
@@ -163,7 +163,7 @@ theorem plus142_indep_le (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     (PX.copy_strong t) (X.le_strong hst) (PX.copy_comm hst) S
 
 /-- The inclusions of a pointed system preserve and reflect points (aec.tex 4012). -/
-theorem plus142_point_le (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem plus142_point_le (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     {X : GeometricSystem K n L} (PX : X.IsPointed D) (hls0 : ls K ≤ D.lam0)
     {s t : Finset (Fin n)} (hst : s ⊆ t) (x : (X.vertex s).carrier) :
@@ -183,7 +183,7 @@ theorem plus142_pointClosureOf_eq {K : AbstractElementaryClass.{u}} {D : Minimal
 
 /-- A set of points all of whose finite subsets are independent is independent in the point
 matroid. -/
-theorem plus142_matroid_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem plus142_matroid_indep (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
@@ -195,7 +195,7 @@ theorem plus142_matroid_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbo
 
 /-- Reading a closure computed in a vertex in the top: the image of the closure lies in the
 matroid closure of the image (aec.tex 4031). -/
-theorem plus142_mclosure (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem plus142_mclosure (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     {Y : GeometricSystem K n L} (PY : Y.IsPointed D) (hls0 : ls K ≤ D.lam0)
     (t : Finset (Fin n)) {S S' : Set (Y.vertex t).carrier}
@@ -226,7 +226,7 @@ theorem plus142_le_univ {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Fi
   congrArg (fun g => g z) (X.le_trans hrt (Finset.subset_univ t))
 
 open Classical in
-private theorem transportedLowerAssembly (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+private theorem transportedLowerAssembly (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     {X Y : GeometricSystem K n L} (PX : X.IsPointed D) (PY : Y.IsPointed D)
     (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY) (hls0 : ls K ≤ D.lam0)
@@ -407,7 +407,7 @@ at most `|L| · κ_top = κ_top` elements.
 
 `hγ : ℵ₀ ≤ γ` is the standing choice of Section 14 (aec.tex, before Definition 14.1): "Fix a
 common uniform level γ from Theorem 13.5 ... In particular γ > λ₀", as in `theorem_14_3`. -/
-theorem infra_14_2_plus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_14_2_plus (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (γ κ : Cardinal.{u})
     (A : CardinalAssignment n L γ)

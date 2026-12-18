@@ -60,7 +60,7 @@ theorem PointedSystemEmb.PreservesRelIndep.image {K : AbstractElementaryClass.{u
       · intro hy; obtain ⟨x, hx, rfl⟩ := hG hy; exact ⟨x, ⟨hy, hx⟩, rfl⟩
     exact (hf t G' hG'fin (hF.mono hG'F)).2.2 _ subset_rfl (hGfin) J hJ hJfin hJi
 
-theorem infra_11_4_extend_of_preserves (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_4_extend_of_preserves (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (X Y : GeometricSystem K n L) (PX : X.IsPointed D)
     (PY : Y.IsPointed D) (hX : X.LargeVertices D) (hY : Y.LargeVertices D)

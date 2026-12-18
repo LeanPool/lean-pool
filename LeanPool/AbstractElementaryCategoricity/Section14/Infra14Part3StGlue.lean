@@ -38,7 +38,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_glue (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_14_3_st_glue (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) (Q : Set (Finset (Fin n))) (hQ : Q ⊆ L)
     (hQu : UpwardClosed L Q)

@@ -31,7 +31,7 @@ open FirstOrder Cardinal
 
 /-- **Transport of the point matroid** (aec.tex 4012): along a strong embedding over `M₀`, the
 point matroid of the source is the comap of the point matroid of the target. -/
-theorem pointMatroid_comap (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem pointMatroid_comap (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     (M M' : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (incl' : Language.Embedding K.τ D.M0.carrier M'.carrier)
@@ -73,7 +73,7 @@ theorem pointMatroid_comap (K : AbstractElementaryClass.{u}) [CategoricalUnbound
       refine ⟨fun x hx => (hpt x).2 (hIP ⟨x, hx, rfl⟩), fun J hJ hJfin => ?_⟩
       exact (hmap J).2 (hIfin _ (Set.image_mono hJ) (hJfin.image f))
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
   {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- The point matroid of the vertex `t` of a pointed system with large vertices. -/

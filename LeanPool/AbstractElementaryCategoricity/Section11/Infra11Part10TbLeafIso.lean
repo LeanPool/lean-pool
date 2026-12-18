@@ -45,7 +45,7 @@ open FirstOrder Cardinal
 /-- Leaf isomorphism (aec.tex 4500). Two root-rich extensions `V`, `U` of `X` at `μ` with
 jointly fresh lists `mV`, `mU` of fewer than `μ` coordinates with the same labels: some permitted
 scheme arrow `V → U` carries `mV` to `mU`. -/
-theorem infra_11_10_tb_leaf_iso (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_tb_leaf_iso (K : AbstractElementaryClass.{u})
     {S : SystemShape.{u}} (W : WorkingScheme K S) (hpack : IsWorkingPackage W)
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))}

@@ -55,7 +55,7 @@ theorem GeometricSystem.IsWitnessingPartition.label_eq {K : AbstractElementaryCl
 
 /-- In a pointed system, the pieces strictly below `t` are independent at `t` and span `D_t`. -/
 theorem GeometricSystem.IsPointed.strictBelow_indep {K : AbstractElementaryClass.{u}}
-    [CategoricalUnbounded K] {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (hX : X.LargeVertices D) {R : ∀ s, s ∈ L → Set (X.vertex s).carrier}
     (hR : X.IsWitnessingPartition R) (t : Finset (Fin n)) :
@@ -75,7 +75,7 @@ theorem GeometricSystem.strictBelow_subset {K : AbstractElementaryClass.{u}} {n 
   exact ⟨u, hu, le_of_lt hut, z, hz, rfl⟩
 
 theorem GeometricSystem.IsPointed.relativeSpan_eq_closure {K : AbstractElementaryClass.{u}}
-    [CategoricalUnbounded K] {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (hX : X.LargeVertices D) {R : ∀ s, s ∈ L → Set (X.vertex s).carrier}
     (hR : X.IsWitnessingPartition R) (t : Finset (Fin n)) :
@@ -87,7 +87,7 @@ theorem GeometricSystem.IsPointed.relativeSpan_eq_closure {K : AbstractElementar
 
 /-- Relative independence at `t` is independence after contracting the pieces strictly below. -/
 theorem GeometricSystem.IsPointed.indepOver_iff_strict {K : AbstractElementaryClass.{u}}
-    [CategoricalUnbounded K] {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (hX : X.LargeVertices D) {R : ∀ s, s ∈ L → Set (X.vertex s).carrier}
     (hR : X.IsWitnessingPartition R) (t : Finset (Fin n)) (F : Set (X.vertex t).carrier) :
@@ -96,7 +96,7 @@ theorem GeometricSystem.IsPointed.indepOver_iff_strict {K : AbstractElementaryCl
     Matroid.contract_closure_indep_iff _
       ((PX.strictBelow_indep hD hls0 hX hR t).subset (X.strictBelow_subset R t))]
 
-theorem infra_11_4_criterion_fwd (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_4_criterion_fwd (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (X Y : GeometricSystem K n L) (PX : X.IsPointed D)
     (PY : Y.IsPointed D) (hX : X.LargeVertices D) (hY : Y.LargeVertices D)

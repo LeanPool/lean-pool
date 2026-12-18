@@ -60,7 +60,7 @@ theorem infra_11_5_card_vertex {K : AbstractElementaryClass.{u}} {D : MinimalDat
     Cardinal.mk_le_of_injective (Z.le (Finset.empty_subset t)).injective
   exact hμ.trans (h1 ▸ h2 |>.trans h3)
 
-theorem infra_11_5_split (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_5_split (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ → ∀ (Q : Set (Finset (Fin n))) (hQ : Q ⊆ L),

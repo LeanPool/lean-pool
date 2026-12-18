@@ -38,7 +38,7 @@ theorem GeometricSystem.le_le_apply {K : AbstractElementaryClass.{u}} {n : ℕ}
 
 /-- A piece element of a witnessing partition is independent in the top. -/
 theorem GeometricSystem.IsPointed.piece_top_indep {K : AbstractElementaryClass.{u}}
-    [CategoricalUnbounded K] {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (hX : X.LargeVertices D) {R : ∀ s, s ∈ L → Set (X.vertex s).carrier}
     (hR : X.IsWitnessingPartition R) {s : Finset (Fin n)} (hs : s ∈ L)
@@ -48,7 +48,7 @@ theorem GeometricSystem.IsPointed.piece_top_indep {K : AbstractElementaryClass.{
     (by rintro _ rfl; exact ⟨s, hs, z, hz, rfl⟩))).2
 
 theorem GeometricSystem.IsPointed.piece_le_mem_E {K : AbstractElementaryClass.{u}}
-    [CategoricalUnbounded K] {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (hX : X.LargeVertices D) {R : ∀ s, s ∈ L → Set (X.vertex s).carrier}
     (hR : X.IsWitnessingPartition R) {s t : Finset (Fin n)} (hs : s ∈ L) (hst : s ⊆ t)
@@ -60,7 +60,7 @@ theorem GeometricSystem.IsPointed.piece_le_mem_E {K : AbstractElementaryClass.{u
   exact (PX.piece_top_indep hD hls0 hX hR hs hz).subset_ground rfl
 
 theorem GeometricSystem.IsPointed.piecesBelow_subset_E {K : AbstractElementaryClass.{u}}
-    [CategoricalUnbounded K] {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (hX : X.LargeVertices D) {R : ∀ s, s ∈ L → Set (X.vertex s).carrier}
     (hR : X.IsWitnessingPartition R) (t : Finset (Fin n)) :
@@ -70,7 +70,7 @@ theorem GeometricSystem.IsPointed.piecesBelow_subset_E {K : AbstractElementaryCl
 
 /-- Equation (12) in matroid form. -/
 theorem GeometricSystem.IsPointed.inP_eq_closure {K : AbstractElementaryClass.{u}}
-    [CategoricalUnbounded K] {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (hX : X.LargeVertices D) {R : ∀ s, s ∈ L → Set (X.vertex s).carrier}
     (hR : X.IsWitnessingPartition R) (t : Finset (Fin n)) :
@@ -80,7 +80,7 @@ theorem GeometricSystem.IsPointed.inP_eq_closure {K : AbstractElementaryClass.{u
   rw [← PX.mat_E hD hls0 hX t]
   exact PX.piecesBelow_subset_E hD hls0 hX hR t
 
-theorem infra_11_4_lower_span (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_4_lower_span (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (X : GeometricSystem K n L) (PX : X.IsPointed D)
     (hX : X.LargeVertices D) (R : ∀ s, s ∈ L → Set (X.vertex s).carrier)

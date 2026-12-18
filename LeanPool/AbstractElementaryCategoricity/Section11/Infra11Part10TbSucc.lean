@@ -40,7 +40,7 @@ theorem infra_11_10_tb_succ {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i,
       labs i ∈ L} {w : TbWitness Gb hμ X labs hlabs} {β : Type u} {f : β →
       Occurrence K S (W.asSystem hμ X)}
-    {J : Type u} {b : J → Bool} [CategoricalUnbounded K]
+    {J : Type u} {b : J → Bool}
     (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hβ : #β < μ) (a : TbStage w f b) (η : J) :
     ∃ (a' : TbStage w f b) (kg : GeometricArrow K (Gb.G a.V) (Gb.G a'.V)),
       TbLe a a' kg ∧ η ∈ a'.done := by

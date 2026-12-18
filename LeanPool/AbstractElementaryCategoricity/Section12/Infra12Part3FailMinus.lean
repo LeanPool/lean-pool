@@ -36,7 +36,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_fail_minus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_12_3_fail_minus (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {m : ℕ}
     {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
     ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →

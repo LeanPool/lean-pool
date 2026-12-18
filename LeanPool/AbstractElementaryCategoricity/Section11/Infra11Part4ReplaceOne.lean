@@ -41,7 +41,7 @@ theorem GeometricSystem.replacePiece_ne {K : AbstractElementaryClass.{u}} {n : �
     X.replacePiece R s B w hw = R w hw := by
   simp [GeometricSystem.replacePiece, h]
 
-theorem infra_11_4_replace_one (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_4_replace_one (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (X : GeometricSystem K n L) (PX : X.IsPointed D)
     (hX : X.LargeVertices D) (R : ∀ s, s ∈ L → Set (X.vertex s).carrier)

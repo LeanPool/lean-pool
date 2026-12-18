@@ -30,7 +30,7 @@ universe u
 open FirstOrder Cardinal
 
 /-- Independence modulo the lower span moves along an arrow (aec.tex 4454, Definition 11.1). -/
-theorem infra_11_11_fl_push_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_11_fl_push_indep (K : AbstractElementaryClass.{u})
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X V : GeometricSystem K n L} (PX : X.IsPointed D)
     (PV : V.IsPointed D) (g : GeometricArrow K X V) (hg : g.IsPointed PX PV)

@@ -87,7 +87,7 @@ theorem zModel_card (dz : TiledOrders T.J₀ σ) (t : Finset (Fin n)) :
   exact this
 
 /-- The point matroid of `E(I^z_t)`, with the copy of `M₀` through the initial order. -/
-noncomputable def zMat [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+noncomputable def zMat (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     (pY : TiledPresentation T d' PY) {dz : TiledOrders T.J₀ σ} (t : Finset (Fin n))
     (g : dz.Vertex t ↪o d'.Vertex t) : Matroid (T.E.obj (dz.Vertex t)).carrier :=
   pointMatroid K D hD (T.E.obj (dz.Vertex t)) (zCopy dz t) (zModel_mem pY t g)
@@ -95,7 +95,7 @@ noncomputable def zMat [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : l
 
 /-- Along an order embedding fixing the initial order, the point matroid of `E(I^z_t)` is the
 comap of the point matroid of `Y_t`. -/
-theorem zMat_comap [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem zMat_comap (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     (pY : TiledPresentation T d' PY) (hY : Y.LargeVertices D) {dz : TiledOrders T.J₀ σ}
     (t : Finset (Fin n)) (g g' : dz.Vertex t ↪o d'.Vertex t)
     (_hg : (dz.initIncl t).trans g = d'.initIncl t) (hg' : (dz.initIncl t).trans g' =
@@ -149,7 +149,7 @@ finite `Λ ⊆ Y_t` of points coming from proper lower vertices of `Y`, there ar
 embeddings `ε, ε'` of a model `M = E(I^z_t)` into `Y_t` over `M₀` inducing the same independence
 on subsets of `M`, which agree with `f` on `G`, and send `Λ` to points `f(x'')` with `x''` a point
 coming from a proper lower vertex of `X`. -/
-theorem tiled_move [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem tiled_move (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
     (pX : TiledPresentation T d PX) (pY : TiledPresentation T d' PY)
     (e : TiledOrders.Embedding d d') (hX : X.LargeVertices D) (hY : Y.LargeVertices D)
@@ -309,7 +309,7 @@ def GeometricSystem.lowerPts (X : GeometricSystem K n L) (t : Finset (Fin n)) :
 /-- **Transfer of independence over the lower points** (aec.tex 4418). For finite `G ⊆ X_t` and a
 finite set `Λ` of lower points of `Y_t`, independence of `f(S) ∪ Λ` in `Y_t` (`S ⊆ G`) is
 independence of `S ∪ Λ''` in `X_t`, for a finite set `Λ''` of lower points of `X_t`. -/
-theorem tiled_transfer [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem tiled_transfer (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
     (pX : TiledPresentation T d PX) (pY : TiledPresentation T d' PY)
     (e : TiledOrders.Embedding d d') (hX : X.LargeVertices D) (hY : Y.LargeVertices D)
@@ -368,7 +368,7 @@ theorem tiled_transfer [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : l
       exact h3
     exact ⟨y, (hf this).symm⟩
 
-theorem GeometricSystem.lowerPts_subset_inP [CategoricalUnbounded K] (hD : D.ProductAxioms)
+theorem GeometricSystem.lowerPts_subset_inP (hD : D.ProductAxioms)
     (hls0 : ls K ≤ D.lam0) (Z : GeometricSystem K n L) (PZ : Z.IsPointed D)
     (hZ : Z.LargeVertices D) (t : Finset (Fin n)) : Z.lowerPts t ⊆ Z.inP t := by
   rintro _ ⟨r, hr, z, hz, rfl⟩
@@ -376,14 +376,14 @@ theorem GeometricSystem.lowerPts_subset_inP [CategoricalUnbounded K] (hD : D.Pro
   rw [PZ.mat_le hD hls0 hZ (le_of_lt hr), Matroid.comap_ground_eq] at h1
   exact (PZ.mat_E hD hls0 hZ t) ▸ h1
 
-theorem GeometricSystem.relativeSpan_eq_closure [CategoricalUnbounded K] (hD : D.ProductAxioms)
+theorem GeometricSystem.relativeSpan_eq_closure (hD : D.ProductAxioms)
     (hls0 : ls K ≤ D.lam0) (Z : GeometricSystem K n L) (PZ : Z.IsPointed D)
     (hZ : Z.LargeVertices D) (t : Finset (Fin n)) :
     RelativeSpan K Z t = (PZ.mat hD hls0 hZ t).closure (Z.lowerPts t) :=
   PZ.pcl_eq hD hls0 hZ t (Z.lowerPts_subset_inP hD hls0 PZ hZ t)
 
 /-- **Relative independence is preserved by an embedding of tiled orders** (aec.tex 4418). -/
-theorem tiledEmb_preservesRelIndep [CategoricalUnbounded K] (hD : D.ProductAxioms)
+theorem tiledEmb_preservesRelIndep (hD : D.ProductAxioms)
     (hls0 : ls K ≤ D.lam0) {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
     (pX : TiledPresentation T d PX) (pY : TiledPresentation T d' PY)
     (e : TiledOrders.Embedding d d') (hX : X.LargeVertices D) (hY : Y.LargeVertices D) :

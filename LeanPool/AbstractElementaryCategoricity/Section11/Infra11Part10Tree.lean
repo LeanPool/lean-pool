@@ -38,7 +38,7 @@ open FirstOrder Cardinal
 /-- The tree of extensions (aec.tex 4494–4502): from two fresh tuples whose diagrams with a
 bounded `f` differ, a common object `U` of `G_L`, at most `χ` reserved coordinates, and `2^ε`
 images of `f` in `U` with pairwise different diagrams over them. -/
-theorem infra_11_10_tree (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_tree (K : AbstractElementaryClass.{u})
     {S : SystemShape.{u}} (W : WorkingScheme K S) (hpack : IsWorkingPackage W)
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))}

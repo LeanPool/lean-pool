@@ -24,7 +24,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_11_5_comp (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_5_comp (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (_hL : Admissible n L) :
     ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ → Lemma115Comp D n L μ := by

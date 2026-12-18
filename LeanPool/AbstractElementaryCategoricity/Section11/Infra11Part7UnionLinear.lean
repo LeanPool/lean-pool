@@ -64,7 +64,7 @@ The chain is restricted to a cofinal well-founded subchain `J`, where
 subchain, and the inclusion of a stage `i` is the chain map into a chosen stage `up i` of `J`
 followed by the inclusion of that stage. -/
 theorem GLPreScheme.chain_union_arrows_linear
-    {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+    {K : AbstractElementaryClass.{u}} {D : MinimalData K}
     {n : ℕ} {L : Set (Finset (Fin n))} (P : GLPreScheme D n L)
     (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hL : Admissible n L)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible) (hμ0 : D.lam0 ≤ μ)

@@ -64,7 +64,6 @@ theorem GeometricSystem.IndepOver.iUnion {K : AbstractElementaryClass.{u}} {n : 
 
 /-- The arrows of `G_L` preserve relative independence (Lemma 11.4, aec.tex 4356). -/
 theorem PointedSystemMap.preservesRelIndep (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} {PX : X.IsPointed D}
     {PY : Y.IsPointed D} (hX : X.LargeVertices D) (hY : Y.LargeVertices D)
@@ -77,7 +76,6 @@ theorem PointedSystemMap.preservesRelIndep (K : AbstractElementaryClass.{u})
 tuple independent over the lower span of the union is independent over the lower span at any
 stage containing it"). -/
 theorem PointedSystemEmb.indepOver_reflect {K : AbstractElementaryClass.{u}}
-    [CategoricalUnbounded K]
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} {PX : X.IsPointed D}
     {PY : Y.IsPointed D} (hX : X.LargeVertices D) (hY : Y.LargeVertices D)
@@ -122,7 +120,7 @@ theorem PointedSystemMap.chain_self {K : AbstractElementaryClass.{u}} {D : Minim
 
 /-- In a pointed system, a relative basis is a base of the matroid contracted by `D_t`. -/
 theorem GeometricSystem.IsPointed.isRelBasis_isBase {K : AbstractElementaryClass.{u}}
-    [CategoricalUnbounded K] {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (hX : X.LargeVertices D) {t : Finset (Fin n)} {B : Set (X.vertex t).carrier}
     (hB : X.IsRelBasis t B) :
@@ -139,7 +137,7 @@ theorem GeometricSystem.IsPointed.isRelBasis_isBase {K : AbstractElementaryClass
 
 /-- Relative bases at a vertex have the same cardinality (bases of a finitary matroid). -/
 theorem GeometricSystem.IsPointed.isRelBasis_card {K : AbstractElementaryClass.{u}}
-    [CategoricalUnbounded K] {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (hX : X.LargeVertices D) {t : Finset (Fin n)} {B B' : Set (X.vertex t).carrier}
     (hB : X.IsRelBasis t B) (hB' : X.IsRelBasis t B') : #B = #B' :=

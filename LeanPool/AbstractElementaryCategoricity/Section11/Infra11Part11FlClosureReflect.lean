@@ -32,7 +32,7 @@ open FirstOrder Cardinal
 
 /-- A vertexwise bijective pointed system map reflects membership in `cl(A ∪ D_s)`
 (aec.tex 4456: it carries lower vertices onto their counterparts, so `F[D_s(Y)] = D_s(V)`). -/
-theorem infra_11_11_fl_closure_reflect (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_11_fl_closure_reflect (K : AbstractElementaryClass.{u})
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {Y V : GeometricSystem K n L} (PY : Y.IsPointed D)
     (PV : V.IsPointed D) (E : PointedSystemMap PY PV) (hbij : ∀ t,

@@ -134,7 +134,7 @@ theorem infra_11_7_downward_presentation (T : PointedOrderTemplate D)
 presentation of an arbitrary large object gives mixed containment"). At a categorical level
 `μ`, any `ν` elements of a pointed uniform system lie in the image of an arrow of `G_L` from
 a tiled presentation at `ν`, for `b ≤ ν ≤ μ`. -/
-theorem infra_11_7_downward_system [CategoricalUnbounded K] (hD : D.ProductAxioms)
+theorem infra_11_7_downward_system (hD : D.ProductAxioms)
     (hls : ls K ≤ D.lam0) {T : PointedOrderTemplate D} {b : Cardinal.{u}}
     (hT : TiledFacts T n L b) (σ : ActiveLabel L ↪ ℕ) {μ ν : Cardinal.{u}}
     (hbν : b ≤ ν) (hνμ : ν ≤ μ) (cat : GLCategoricalAt D n L μ)

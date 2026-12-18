@@ -27,7 +27,7 @@ theorem chPullPointPattern {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
     (fs : W.template.FiniteSupport) {I J : Type u} [LinearOrder I] [LinearOrder J]
-    [Nonempty I] [Nonempty J] {α : Type u}
+    {α : Type u}
     (v : α → S.Vertex)
     (t : ∀ i, SupportTerm (ChPullLabel Hc fs (v i))
       (fun a => a.stage + 1) I)

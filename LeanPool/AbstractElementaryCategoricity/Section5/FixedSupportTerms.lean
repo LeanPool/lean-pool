@@ -184,7 +184,7 @@ def splitRealize {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {F : Te
     splitPos_strictMono t.label t.increasing⟩
 
 theorem splitRealize_surjective {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {F : TermTemplate K S} (Φ : F.FiniteSupport) (J : Type u) [LinearOrder J] [Nonempty J]
+    {F : TermTemplate K S} (Φ : F.FiniteSupport) (J : Type u) [LinearOrder J]
     {H : Type u} [LinearOrder H] [Nonempty H] (v : S.Vertex) :
     Function.Surjective (splitRealize Φ J (H := H) v) := by
   intro x
@@ -196,7 +196,7 @@ theorem splitRealize_surjective {K : AbstractElementaryClass.{u}} {S : SystemSha
   exact (SupportTerm.ext_of_label_eq hb.symm heq).symm
 
 theorem splitRealize_map {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {F : TermTemplate K S} (Φ : F.FiniteSupport) (J : Type u) [LinearOrder J] [Nonempty J]
+    {F : TermTemplate K S} (Φ : F.FiniteSupport) (J : Type u) [LinearOrder J]
     {H H' : Type u} [LinearOrder H] [LinearOrder H'] [Nonempty H] [Nonempty H']
     (f : H ↪o H') (v : S.Vertex)
     (t : SupportTerm (SplitLabel (Φ.Lab v) (Φ.arity v) J) SplitLabel.arity' H) :
@@ -270,7 +270,7 @@ def SupportTerm.unsplit {Lab : Type u} {arity : Lab → ℕ} {J H : Type u} [Lin
 over `J` make `H ↦ F (J ⊕ₗ H)` a finite-support term template. -/
 def TermTemplate.FiniteSupport.withFixedSupport {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} {F : TermTemplate K S} (Φ : F.FiniteSupport) (J : Type u)
-    [LinearOrder J] [Nonempty J] : (F.withFixedSupport J).FiniteSupport where
+    [LinearOrder J] : (F.withFixedSupport J).FiniteSupport where
   Lab v := SplitLabel (Φ.Lab v) (Φ.arity v) J
   arity _ := SplitLabel.arity'
   realize v t := splitRealize Φ J v t

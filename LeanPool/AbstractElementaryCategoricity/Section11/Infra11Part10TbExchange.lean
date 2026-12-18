@@ -36,7 +36,7 @@ open FirstOrder Cardinal
 /-- Exchange of chosen basis pieces (aec.tex 4494, Lemma 11.4): for a pointed arrow `g : X → Y`
 with complementary pieces `extra` and any witnessing partition `R` of `X`, the pieces
 `g(R_s) ∪ extra_s` form a witnessing partition of `Y`, and `g(R_s)` misses `extra_s`. -/
-theorem infra_11_10_tb_exchange (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_tb_exchange (K : AbstractElementaryClass.{u})
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (PX : X.IsPointed D)
     (PY : Y.IsPointed D) (g : GeometricArrow K X Y) (hg : g.IsPointed PX PY)

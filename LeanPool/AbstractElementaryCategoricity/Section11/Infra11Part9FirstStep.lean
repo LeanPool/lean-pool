@@ -60,7 +60,7 @@ def infra119SetEq {α : Type u} {s t : Set α} (h : s = t) : s ≃ t := h ▸ Eq
     (infra119SetEq h x).1 = x.1 := by
   subst h; rfl
 
-theorem infra_11_9_first_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_9_first_step (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L Q : Set (Finset (Fin n))} (hL : Admissible n L)
     (hQ : Q ⊆ L) (hup : UpwardClosed L Q) (T : Set Cardinal.{u})

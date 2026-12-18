@@ -29,7 +29,7 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_11_12_cu_span {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+theorem infra_11_12_cu_span {K : AbstractElementaryClass.{u}}
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {U : GeometricSystem K n L} (PU : U.IsPointed D)
     (hU : U.LargeVertices D) (P : ∀ s, s ∈ L → Set (U.vertex s).carrier)

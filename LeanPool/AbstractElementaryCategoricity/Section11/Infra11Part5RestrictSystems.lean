@@ -112,7 +112,7 @@ theorem GeometricSystem.restrictAxes_witnessing {D : MinimalData K}
     exact congrArg _ (X.restrictAxes_set_eq ι R t).symm
 
 /-- The restriction of a pointed system is pointed. -/
-def GeometricSystem.IsPointed.restrictAxes [CategoricalUnbounded K] {D : MinimalData K}
+def GeometricSystem.IsPointed.restrictAxes {D : MinimalData K}
     (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (hcard : ∀ t, D.lam0 ≤ Model.card (X.vertex t)) {m : ℕ} (ι : Fin m ↪o Fin n)
     (hA : Admissible m (restrictFamily ι L)) : (X.restrictAxes ι hA).IsPointed D where
@@ -127,7 +127,7 @@ def GeometricSystem.IsPointed.restrictAxes [CategoricalUnbounded K] {D : Minimal
   piece_indep F hF hsub := (PX.indep_eq _ F).mp
     ((X.restrictAxes_witnessing hD hls0 PX hcard ι hA X.piece PX.piece_witnessing).2.1 F hF hsub)
 
-theorem infra_11_5_restrict_systems (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_5_restrict_systems (K : AbstractElementaryClass.{u})
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (_hL : Admissible n L) {m : ℕ} (ι : Fin m ↪o Fin n)
     (hA : Admissible m (restrictFamily ι L)) (μ : Cardinal.{u}) (hμ : D.lam0 ≤ μ) :

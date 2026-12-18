@@ -31,7 +31,7 @@ universe u
 open FirstOrder Cardinal
 
 /-- Exchange step for relative independence (aec.tex 4338, 4456). -/
-theorem infra_11_11_fl_indep_insert (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_11_fl_indep_insert (K : AbstractElementaryClass.{u})
     {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (s : Finset (Fin n)) (A : Set (X.vertex s).carrier) (_hA : A.Finite) (hind : X.IndepOver s A)

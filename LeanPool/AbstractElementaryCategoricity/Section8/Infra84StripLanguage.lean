@@ -417,7 +417,7 @@ theorem infra_84_source_strip_reading
 
 /-- Calibration may be performed after moving the whole joint list along an
 order embedding, without changing its diagram in the actual upper object. -/
-theorem infra_84_source_strip_reading_along [CategoricalUnbounded K]
+theorem infra_84_source_strip_reading_along
     {DD : DistinguishedData W} (source : Infra84TailData W P DD)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
     (fs : (source.toLemma83Data hpack harr hiso).template.FiniteSupport)
@@ -444,7 +444,7 @@ theorem infra_84_source_strip_reading_along [CategoricalUnbounded K]
 
 /-- Assemble the strip language from the source's finite support, natural
 translation into the Y chart, and bounded joint-diagram calibration. -/
-theorem infra_84_source_strip_language [CategoricalUnbounded K]
+theorem infra_84_source_strip_language
     {DD : DistinguishedData W} (source : Infra84TailData W P DD)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
     Nonempty (source.toLemma83Data hpack harr hiso).StripLanguage := by

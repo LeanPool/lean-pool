@@ -42,7 +42,7 @@ open FirstOrder Cardinal
 
 /-- Root isomorphism of two root-rich leaves over `X_∅`, carrying the root marked coordinates
 (aec.tex 4500). -/
-theorem infra_11_10_li_root (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_li_root (K : AbstractElementaryClass.{u})
     {S : SystemShape.{u}} (W : WorkingScheme K S) (_hpack : IsWorkingPackage W)
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))}
