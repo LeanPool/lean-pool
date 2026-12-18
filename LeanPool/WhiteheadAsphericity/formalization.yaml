@@ -1,4 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+# Lean Pool adapted this manifest from the Apache-2.0-licensed source below.
+# https://github.com/madoka-wizard/whitehead-conjecture/blob/16729266c77cd8480919bcfce69f2f8c32a479bd/formalization.yaml
+# Lean Pool pinned citations, updated attribution and fidelity notes, and added the Lean result names.
 version: v0.4
 project:
   name: Whitehead asphericity and local indicability
