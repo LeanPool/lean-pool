@@ -30,17 +30,18 @@ main_results:
 - declaration: CambieBatenburgDaviesKang230301246.existsListPackingGapTwo_true
   informal: There is a nonempty finite graph whose integral list packing number exceeds its list chromatic
     number by at least two.
-  source_ref: Problem 24 and the pinned Solution.lean witness with 62 vertices.
+  source_ref: Problem 24 and the 62-vertex witness in https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/Solution.lean#L69
 - declaration: CambieBatenburgDaviesKang230301246.gmdFinGraph_gap_ge_two
-  informal: The same gap holds for the stated complete multipartite family.
-  source_ref: Pinned Solution.lean, generalized integral list-packing gap.
+  informal: The list packing number of the complete multipartite graph exceeds its list chromatic
+    number by at least two whenever d ≥ 4 and 10d ≤ m + 16.
+  source_ref: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/Solution.lean#L56
 - declaration: CambieBatenburgDaviesKang230301246.gmdFinGraph_isChoosable
   informal: The complete multipartite graph is (m+d)-choosable when m ≥ 1 and 10d ≤ m+16.
-  source_ref: Pinned Solution.lean, Phase 1–3 choosability bound.
+  source_ref: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/MultipartiteChoosability.lean#L1090
 - declaration: CambieBatenburgDaviesKang230301246.gmdFinGraph_not_isListPackable
   informal: For positive m and d, this graph fails list packing with m+⌈4d/3⌉−1 colors per vertex
     list.
-  source_ref: Pinned Solution.lean and MultipartitePacking.lean, palette slot-count argument.
+  source_ref: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/MultipartitePacking.lean#L407
 tags:
 - graph-coloring
 - list-packing

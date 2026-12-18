@@ -278,7 +278,7 @@ lemma gap_of_choosable_and_not_packable {n k r : ℕ} (hn : 1 ≤ n) (hk : 1 ≤
     exact hnp (isListPackable_mono hp1 hle hp_pack)
   omega
 
-/-! ### Theorem 2: Slot-Counting Obstruction to List Packing on `G_{m, d}` -/
+/-! ### The integral slot-counting obstruction on `G_{m, d}` -/
 
 lemma not_isListPackable_of_three_lists {m d r N : ℕ}
     {L₁ L₂ L₃ : Finset ℕ}
@@ -411,8 +411,9 @@ lemma not_isListPackable_of_three_lists {m d r N : ℕ}
       _ ≤ N * r := hcard_le
   omega
 
-/-- Theorem 2 of `PROOF.md`: for all `m ≥ 1` and `d ≥ 1`, `G_{m, d}` is not `r`-list-packable for
-`r = m + ⌈4d / 3⌉ - 1 = m + (4 * d + 2) / 3 - 1`. -/
+/-- For positive `m` and `d`, the graph `G_{m, d}` is not `r`-list-packable for
+`r = m + ⌈4d / 3⌉ - 1 = m + (4 * d + 2) / 3 - 1`. This is the parity-split argument
+in the upstream Lean declaration `not_isListPackable_gmd` linked in `formalization.yaml`. -/
 theorem not_isListPackable_gmd (m d : ℕ) (hm : 1 ≤ m) (hd : 1 ≤ d) :
     ¬ IsListPackable (gmdGraph m d) (m + (4 * d + 2) / 3 - 1) := by
   let r := m + (4 * d + 2) / 3 - 1

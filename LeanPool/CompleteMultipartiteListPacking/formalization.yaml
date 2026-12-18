@@ -17,8 +17,24 @@ classification:
 sources:
 - title: Linear Separation Between the List Packing Number and the List Chromatic Number
   relationship: formalizes
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/000fc9675ec1c0584c3ed3675898b3db3df21cc6/NOTE.tex#L63
+  location: The 62-vertex example in the initial release note.
+- title: Upstream Lean solution
+  relationship: adapts
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/Solution.lean
+  location: gmdEquivFin at line 16, gmdFinGraph_gap_ge_two, and existsListPackingGapTwo_true at line 69.
+- title: Upstream Lean three-phase list-coloring proof
+  relationship: adapts
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/MultipartiteChoosability.lean#L1090
+  location: isChoosable_gmd and the preceding induction.
+- title: Upstream Lean integral packing obstruction
+  relationship: adapts
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/MultipartitePacking.lean#L407
+  location: not_isListPackable_gmd, the parity-split slot count.
+- title: Revised research note
+  relationship: background
   id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/RESEARCH_NOTE.pdf
-  location: Pinned Lean solution and the archived research note accompanying Problem 24.
+  location: Sharper and fractional results discussed in the fidelity note.
 - title: List packing number of bounded degree graphs
   relationship: background
   id: https://arxiv.org/abs/2303.01246

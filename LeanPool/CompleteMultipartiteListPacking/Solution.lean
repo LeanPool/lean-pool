@@ -20,7 +20,8 @@ namespace CambieBatenburgDaviesKang230301246
 
 /-- Explicit bijection between `GmdVert m d = (Fin m × Fin 2) ⊕ (Fin d × Fin 3)` and
 `Fin (2 * m + 3 * d)`, placing the `m` size-`2` parts at `{2i, 2i + 1}` and the `d` size-`3` parts
-at `{2m + 3j, 2m + 3j + 1, 2m + 3j + 2}` (matching Corollary 1 of `PROOF.md`). -/
+at `{2m + 3j, 2m + 3j + 1, 2m + 3j + 2}`. The numbering is from the upstream Lean
+declaration `gmdEquivFin` linked in `formalization.yaml`. -/
 def gmdEquivFin (m d : ℕ) : GmdVert m d ≃ Fin (2 * m + 3 * d) where
   toFun
     | .inl (i, b) => ⟨2 * i.val + b.val, by omega⟩
@@ -71,9 +72,9 @@ theorem gmdFinGraph_gap_ge_two (m d : ℕ) (hd : 4 ≤ d) (h10 : 10 * d ≤ m + 
     (gmdFinGraph_isChoosable m d hm h10)
     (gmdFinGraph_not_isListPackable m d hm (by omega))
 
-/-- Corollary 1 of `PROOF.md`: `G_{25, 4} = K_{2*25, 3*4}` on `62` vertices satisfies
-`χ_ℓ(G_{25, 4}) + 1 < χ^⋆_ℓ(G_{25, 4})` (`χ_ℓ ≤ 29` and `χ^⋆_ℓ ≥ 31`), resolving Problem 24
-affirmatively. -/
+/-- The graph `G_{25, 4}` on 62 vertices satisfies `χ_ℓ ≤ 29` and `χ^⋆_ℓ ≥ 31`,
+resolving Problem 24. This witness appears in the initial release note and the upstream
+Lean declaration `existsListPackingGapTwo_true`, both linked in `formalization.yaml`. -/
 theorem existsListPackingGapTwo_true : ExistsListPackingGapTwo := by
   refine ⟨2 * 25 + 3 * 4, by omega, gmdFinGraph 25 4, ?_⟩
   exact gmdFinGraph_gap_ge_two 25 4 (by omega) (by omega)

@@ -965,7 +965,7 @@ lemma phase3_case2 {M m' d' : ℕ} (_hd' : 1 ≤ d') (_hM : 1 ≤ M) (h10 : 10 *
     rw [hrep_part u, hrep_part v] at hp
     exact huv hp
 
-/-! ### Phase 2 and Phase 1 Inductions -> Theorem 1 (`isChoosable_gmd`) -/
+/-! ### Induction for the three-phase list-coloring proof -/
 
 lemma phase2_and_3 {M d' : ℕ} (hd' : 1 ≤ d') (hM : 1 ≤ M) (h10 : 10 * d' ≤ M + 16) :
     ∀ (m' : ℕ) {L : GmdVert m' d' → Finset ℕ},
@@ -1150,8 +1150,8 @@ lemma choosableFrom_gmd {m : ℕ} (hm : 1 ≤ m) :
         omega
       exact phase2_and_3 (by omega) hm h10 m hL hdisj3 hsum3
 
-/-- Theorem 1 of `PROOF.md`: for all `d ≥ 1` and `m ≥ max(1, 10d - 16)` (i.e., `1 ≤ m` and
-`10 * d ≤ m + 16`), `G_{m, d}` is `(m + d)`-choosable. -/
+/-- The graph `G_{m, d}` is `(m + d)`-choosable when `1 ≤ m` and `10 * d ≤ m + 16`.
+This is `isChoosable_gmd` in the upstream Lean file linked in `formalization.yaml`. -/
 theorem isChoosable_gmd (m d : ℕ) (hm : 1 ≤ m) (h10 : 10 * d ≤ m + 16) :
     IsChoosable (gmdGraph m d) (m + d) := by
   intro L hL
