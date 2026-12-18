@@ -69,22 +69,12 @@ noncomputable def etaTarget (C A : (labelsIn D J).FullSubcategory) :
       (Abelian.Ext.homAddEquiv (X := (rho D).obj C.obj) (Y := (rho D).obj A.obj)
         (n := 1)).toAddMonoidHom)
 
-private lemma transport_addHom_apply {𝒞 M : Type*} [Category 𝒞] [Preadditive 𝒞] [AddMonoid M]
-    {X X' Y Y' : 𝒞} (left : X' ⟶ X) (right : Y ⟶ Y') (f : M →+ (X ⟶ Y)) (a : M) :
-    ((Preadditive.leftComp Y' left).comp ((Preadditive.rightComp X right).comp f)) a =
-      left ≫ f a ≫ right := rfl
-
 lemma etaTarget_apply (C A : (labelsIn D J).FullSubcategory)
     (δ : (dataJ (D := D) (J := J)).Ext C A) :
     R.etaTarget hR C A δ = ((R.shadowRealPIso hR).app C).hom ≫
       (δ : Abelian.Ext.{u + 1} ((rho D).obj C.obj) ((rho D).obj A.obj) 1).hom ≫
       (((R.shadowRealPIso hR).app A).inv)⟦(1 : ℤ)⟧' ≫
-        ((R.shadow.commShiftIso (1 : ℤ)).app _).inv :=
-  transport_addHom_apply ((R.shadowRealPIso hR).app C).hom
-    ((((R.shadowRealPIso hR).app A).inv)⟦(1 : ℤ)⟧' ≫
-      ((R.shadow.commShiftIso (1 : ℤ)).app _).inv)
-    (Abelian.Ext.homAddEquiv (X := (rho D).obj C.obj) (Y := (rho D).obj A.obj)
-      (n := 1)).toAddMonoidHom δ
+        ((R.shadow.commShiftIso (1 : ℤ)).app _).inv := rfl
 
 /-- The map `η : E(C, A) → K(Q)(F C, (F A)⟦1⟧)`. -/
 noncomputable def eta (C A : (labelsIn D J).FullSubcategory) :
