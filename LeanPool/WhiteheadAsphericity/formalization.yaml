@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Whitehead asphericity and local indicability
+  description: A Lean 4 proof that every map from a finite connected Hausdorff CW complex X of dimension
+    at most two with vanishing rationalized fundamental-group abelianization to a subcomplex of a contractible
+    two-complex is nullhomotopic. Consequently every subcomplex of a contractible two-complex is aspherical
+    and has locally indicable fundamental groups. Every subcomplex K of an aspherical two-complex L is
+    aspherical, and the kernel of pi_1(K) -> pi_1(L) is locally indicable. The asphericity assertion in
+    the last sentence is Whitehead's conjecture (1941). Asphericity means higher-homotopy vanishing at
+    every base point; the comparison of the rationalized abelianization with first singular homology is
+    not formalized. The development proves the identity exponent-sum matrix case of the equations-over-groups
+    theorem used in the proof.
+  authors:
+  - Vasily Ionin
+  license: Apache-2.0
+  responsible_maintainers:
+  - Laurent Bartholdi
+classification:
+  arxiv:
+  - math.GT
+  - math.GR
+  - math.AT
+  msc2020:
+  - 57K20
+  - 57M05
+  - 57M07
+  - 20F05
+  - 20F06
+  - 20F70
+  - 55P20
+  - 68V20
+sources:
+- title: On the Whitehead asphericity conjecture
+  authors:
+  - Laurent Bartholdi
+  - Vasily Ionin
+  - Artem Kuzminskiy
+  - Roman Mikhailov
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/2612.22493
+  location: https://github.com/madoka-wizard/whitehead-conjecture/blob/4dadbc93967ce1ac69a28a70d810ed7a2b5090de/paper/whitehead_conjecture.tex
+  note: Authors' preprint, dated 14 December 2026; not yet refereed. Theorem A and Corollaries B and C.
+- title: Nonsingular systems of equations over arbitrary groups
+  authors:
+  - OpenAI
+  type: paper
+  relationship: adapts
+  location: https://github.com/openai/math/blob/main/preprints/Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026/nonsingular-systems-over-arbitrary-groups.pdf
+  note: Preprint of 5 October 2026. The repository proves the identity exponent-sum matrix case used by
+    the topological argument, not the general nonsingular-matrix theorem.
+- title: On adding relations to homotopy groups
+  authors:
+  - J. H. C. Whitehead
+  type: paper
+  relationship: background
+  location: Annals of Mathematics (2) 42 (1941), 409–428.
+- title: On pairs of 2-complexes and systems of equations over groups
+  authors:
+  - J. Howie
+  type: paper
+  relationship: background
+  location: Journal für die reine und angewandte Mathematik 324 (1981), 165–174.
+related_formalizations:
+- id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1
+  relationship: adapts
+  note: OAI/ modules and portions of CyclicTowers are adapted from this revision; source headers and NOTICE
+    identify paths and modifications. Its equations formalization covers one equation in one variable.
+- id: https://github.com/TauCetiProject/TauCeti/tree/22551463964c5558f34eb05c0bf847b3daa36760
+  relationship: adapts
+  note: The integer-character covering construction adapts this revision. The pointed covering now uses
+    the universal-cover implementation supplied by Lean Pool’s pinned Tau Ceti dependency.
+status:
+  scope: Theorem A and Corollaries B and C, with all hypotheses and universe constraints copied from the
+    library. The equations input is formalized for identity exponent-sum matrices. See fidelity.divergences
+    and Challenge.lean for the statement conventions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: WhiteheadDirect.nullhomotopic_of_subcomplex_of_contractible
+  - declaration: WhiteheadDirect.corollaryB
+  - declaration: WhiteheadDirect.whitehead
+automation:
+  methods:
+  - method: other
+    models:
+    - Astra 6.3
+    - Claude Opus 5.2
+    tool_setup: Mathematics and writing, as disclosed by the responsible maintainer. This does not describe
+      the original Lean-development process.
+  - method: other
+    models:
+    - Astra
+    tool_setup: Original Lean proof development, as confirmed by the responsible maintainer.
+  - method: agent
+    models:
+    - GPT-6
+    framework: Codex
+    tool_setup: Module-system port and Palomar packaging; statement copying, documentation, build checks
+      and workflow preparation. The maintainer authorized minimal proof adaptations required by the module
+      port; no theorem statements or hypotheses were changed.
+  notes: The responsible maintainer confirmed that Astra performed the original Lean development. The
+    precise model version and orchestration setup for that development were not specified. Astra 6.3 and
+    Claude Opus 5.2 assisted with mathematics and writing; Codex performed the module-system port and
+    Palomar packaging described above.
+fidelity:
+  divergences: Two-complexes are Hausdorff spaces with Mathlib CWComplex structures on Set.univ and no
+    cells in degrees greater than two. First rational homology vanishing is represented by vanishing of
+    the rationalized fundamental-group abelianization. Its identification with singular homology is not
+    formalized. Aspherical means vanishing of all homotopy groups of degree at least two at every base
+    point. The equivalence with a contractible universal cover for connected CW complexes is not formalized.
+    Subcomplexes and ambient complexes may be infinite and disconnected; conclusions are stated at every
+    base point. The source and ambient complex of Theorem A are in the same universe. Only the identity
+    exponent-sum matrix case of the group-theoretic input is formalized, which is the case used by the
+    proof.
+review:
+  status: Reviewed by the authors before submission.
+  reviewers:
+  - Laurent Bartholdi
+  - Vasily Ionin
+  notes: Laurent Bartholdi and Vasily Ionin reviewed the proof before approving submission to Palomar,
+    as confirmed by the responsible maintainer. This was author review, distinct from the automated build
+    and axiom audits. The confirmation does not specify a line-by-line audit of the Lean source or an
+    independent external peer review.
+alignment:
+  namespace: WhiteheadDirect
+  statements:
+  - source: Theorem A
+    lean: WhiteheadDirect.nullhomotopic_of_subcomplex_of_contractible
+    module: LeanPool.WhiteheadAsphericity.WhiteheadDirect.Whitehead
+    status: proved
+    note: Ported upstream library statement; see fidelity.divergences.
+  - source: Corollary B
+    lean: WhiteheadDirect.corollaryB
+    module: LeanPool.WhiteheadAsphericity.WhiteheadDirect.Whitehead
+    status: proved
+    note: Ported upstream library statement; see fidelity.divergences.
+  - source: Corollary C
+    lean: WhiteheadDirect.whitehead
+    module: LeanPool.WhiteheadAsphericity.WhiteheadDirect.Whitehead
+    status: proved
+    note: Ported upstream library statement; see fidelity.divergences.
+acknowledgements: Mathlib, Lean, OpenAI Math, and Tau Ceti. See the upstream NOTICE and development notes
+  for exact source paths and the Lean file headers for adaptation credits.
