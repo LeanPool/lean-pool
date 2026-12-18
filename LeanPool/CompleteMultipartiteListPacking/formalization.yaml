@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: List packing gaps in complete multipartite graphs
+  description: Formalizes an affirmative answer to Problem 24 of Cambie, Cames van Batenburg, Davies,
+    and Kang. Complete multipartite graphs with m two-vertex parts and d three-vertex parts are (m+d)-choosable
+    when m ≥ 1 and 10d ≤ m+16. For positive m and d they are not (m+⌈4d/3⌉−1)-list-packable. In particular
+    the 62-vertex example with m=25 and d=4 has list packing number at least two above its list chromatic
+    number. The implementation develops list-packing transport and Hall-based coloring constructions.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+  - 05C70
+sources:
+- title: Arbitrarily large gaps between the list packing number and the list chromatic number
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/000fc9675ec1c0584c3ed3675898b3db3df21cc6/NOTE.tex#L63
+  location: The 62-vertex example in the initial release note.
+- title: Upstream Lean solution
+  relationship: adapts
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/Solution.lean
+  location: gmdEquivFin at line 16, gmdFinGraph_gap_ge_two, and existsListPackingGapTwo_true at line 69.
+- title: Upstream Lean three-phase list-coloring proof
+  relationship: adapts
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/MultipartiteChoosability.lean#L1090
+  location: isChoosable_gmd and the preceding induction.
+- title: Upstream Lean integral packing obstruction
+  relationship: adapts
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/MultipartitePacking.lean#L407
+  location: not_isListPackable_gmd, the parity-split slot count.
+- title: Linear Separation Between the List Packing Number and the List Chromatic Number
+  relationship: background
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/RESEARCH_NOTE.pdf
+  location: Sharper and fractional results discussed in the fidelity note.
+- title: Monotonicity in the initial release note
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/000fc9675ec1c0584c3ed3675898b3db3df21cc6/NOTE.tex#L168-L178
+  location: Lemma 3.1, the integral list-packability monotonicity argument.
+- title: Choosability in graphs
+  relationship: background
+  id: https://www.renyi.hu/~p_erdos/1980-07.pdf#page=29
+  location: Printed page 152, the theorem for complete multipartite graphs with two-vertex parts.
+- title: The two-vertex parts lemma in the initial release note
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/000fc9675ec1c0584c3ed3675898b3db3df21cc6/NOTE.tex#L73-L85
+  location: Lemma 2.1, a restatement of the Erdős–Rubin–Taylor result.
+- title: Packing list-colourings
+  relationship: background
+  id: https://arxiv.org/pdf/2110.05230v2#page=15
+  location: Section 3, the vertex-by-vertex Hall extension in the proof of Theorem 9.
+- title: List packing number of bounded degree graphs
+  relationship: background
+  id: https://arxiv.org/abs/2303.01246v1
+  location: Section 6, Problem 24
+related_formalizations:
+- name: linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24
+  relationship: adapts
+  note: 'Imported source revision: a46e0a1102d88a79cae5f1717e2abfce93c6864e.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CambieBatenburgDaviesKang230301246.existsListPackingGapTwo_true
+  - declaration: CambieBatenburgDaviesKang230301246.gmdFinGraph_gap_ge_two
+  - declaration: CambieBatenburgDaviesKang230301246.gmdFinGraph_isChoosable
+  - declaration: CambieBatenburgDaviesKang230301246.gmdFinGraph_not_isListPackable
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini
+    - Claude
+  notes: The upstream metadata credits Gemini and Claude with substantial work on the Lean formalization.
+fidelity:
+  divergences: The Lean scope is the integral list packing bound and the 62-vertex construction.
+    The revised note gives stronger fractional bounds, a sharper threshold and a 28-vertex example.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
