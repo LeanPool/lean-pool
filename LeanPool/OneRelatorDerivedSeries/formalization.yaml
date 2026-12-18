@@ -4,9 +4,9 @@ project:
   name: A counterexample to the one-relator derived-series conjecture
   description: Refutes Conjecture 2.7.3 of Linton and Nyberg-Brodda with a two-generator one-relator
     group. The proof identifies its ω-th derived subgroup and uses a semidirect-product calculation
-    to exclude every proposed witness. Supporting modules develop the Magnus Freiheitssatz, the HNN
-    embedding construction and residual solvability of the free product of a group of order two with
-    an infinite cyclic group.
+    to exclude every proposed witness. Supporting modules develop Magnus’s Freiheitssatz and
+    residual solvability of the free product of a group of order two with an infinite cyclic group.
+    The Freiheitssatz uses a permutation-valued adapter for Mathlib’s HNN embedding.
   authors:
   - Linh V. H. Le
   license: Apache-2.0
@@ -17,12 +17,28 @@ classification:
 sources:
 - title: Counterexamples to a Conjecture on the Derived Series of One-Relator Groups
   relationship: formalizes
-  id: https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273/blob/6f8c152e60fae569780afee9a278aecaa4da254b/RESEARCH_NOTE.pdf
-  location: Pinned Lean solution and the first counterexample in the accompanying research note.
+  id: https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273/blob/6f8c152e60fae569780afee9a278aecaa4da254b/RESEARCH_NOTE.tex#L58-L69
+  location: The concluding refutation in Theorem 1, using the first counterexample.
+- title: Residual solvability of the quotient in the research note
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273/blob/6f8c152e60fae569780afee9a278aecaa4da254b/RESEARCH_NOTE.tex#L157
+  location: The quotient argument in the proof of Theorem 1(ii).
+- title: Pinned Lean formalization of the refutation
+  relationship: adapts
+  id: https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273/blob/6f8c152e60fae569780afee9a278aecaa4da254b/Solution.lean#L552
+  location: not_derivedSeriesConjecture.
 - title: 'The theory of one-relator groups: history and recent progress'
   relationship: background
-  id: https://arxiv.org/abs/2501.18306
-  location: Section 2.7.1, Conjecture 2.7.3
+  id: https://arxiv.org/html/2501.18306v1#S2.SS7.SSS1
+  location: Section 2.7.1, Conjecture 2.7.3.
+- title: Residually rationally solvable one-relator groups, second preprint version
+  relationship: background
+  id: https://arxiv.org/html/2407.09272v2
+  location: Conjecture 4.8, with the explicit stabilization clause.
+- title: Residually rationally solvable one-relator groups, first preprint version
+  relationship: background
+  id: https://arxiv.org/html/2407.09272v1
+  location: Conjecture 4.7, the earlier coset and normal-generation formulation.
 related_formalizations:
 - name: linh-math-proofs/linton-nybergbrodda-2501-18306-c273
   id: https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273
@@ -41,8 +57,10 @@ automation:
     - Claude
   notes: The upstream metadata credits Gemini and Claude with substantial work on the Lean formalization.
 fidelity:
-  divergences: The standalone Baumslag–Gersten argument in the note lies outside the verified Lean
-    scope.
+  divergences: The note proves torsion-freeness of the first example, nontriviality of its ω-th
+    derived subgroup, and a second counterexample using the Baumslag–Gersten group in prose.
+    The Lean refutation uses integer translations in a semidirect product, while the note
+    presents a finite wreath-product calculation.
 review:
   status: 'Lean Pool: verified'
   notes: Status recorded in the Lean Pool project card.

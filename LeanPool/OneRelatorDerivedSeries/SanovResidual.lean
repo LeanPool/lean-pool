@@ -715,7 +715,8 @@ lemma derivedSeries_map_le {G H : Type*} [Group G] [Group H] (f : G →* H) (n :
     rw [map_commutatorElement]
     exact Subgroup.commutator_mem_commutator (ih ⟨x, hx, rfl⟩) (ih ⟨y, hy, rfl⟩)
 
-/-- **Lemma 1.4 (core):** `Q = ⟨a, t | a² = 1⟩ ≅ C₂ * ℤ` is residually solvable. -/
+/-- The quotient `Q = ⟨a, t | a² = 1⟩` is residually solvable. This is the quotient argument
+in the proof of Theorem 1(ii) of the pinned research note linked in `formalization.yaml`. -/
 theorem derivedOmega_c2_free_z : derivedOmega (OneRelatorGroup aSqRelator) = ⊥ := by
   rw [eq_bot_iff]
   intro x hx

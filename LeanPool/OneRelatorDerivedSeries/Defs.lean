@@ -48,10 +48,11 @@ def IsResidualRelator {α : Type*} (w r : FreeGroup α) : Prop :=
       Subgroup.normalClosure {PresentedGroup.mk ({w} : Set (FreeGroup α)) r} ∧
     derivedOmegaSucc (OneRelatorGroup w) = derivedOmega (OneRelatorGroup w)
 
-/-- Conjecture 2.7.3 of `arXiv:2501.18306v1` (PDF p. 133; originally Conjecture 4.8 of
-`arXiv:2407.09272`): for every one-relator group `G = F / ⟨⟨w⟩⟩` there is a word `r ∈ F` with
-`w ∈ r [⟨⟨r⟩⟩, ⟨⟨r⟩⟩]` and `G^(ω+1) = G^(ω) = ⟨⟨r⟩⟩_G`. The generating set `α` ranges over all
-types (free groups of arbitrary rank). -/
+/-- The formulation with explicit stabilization at `ω` is Conjecture 2.7.3 of
+`arXiv:2501.18306v1` (PDF p. 133) and Conjecture 4.8 of `arXiv:2407.09272v2`.
+The earlier Conjecture 4.7 of `arXiv:2407.09272v1` states the coset and normal-generation
+conditions. For every one-relator group this formulation requires a word satisfying those
+conditions together with stabilization at `ω`. The free group may have arbitrary rank. -/
 def DerivedSeriesConjecture : Prop :=
   ∀ (α : Type) (w : FreeGroup α), ∃ r : FreeGroup α, IsResidualRelator w r
 

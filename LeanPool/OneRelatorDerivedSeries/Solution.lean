@@ -30,7 +30,7 @@ def aGen : FreeGroup (Fin 2) := FreeGroup.of 0
 /-- The generator `t` in the counterexample's presentation. -/
 def tGen : FreeGroup (Fin 2) := FreeGroup.of 1
 
-/-- Length-14 torsion-free counterexample relator `w = a t a⁴ t⁻¹ a t a⁻⁴ t⁻¹`. -/
+/-- The length-14 relator `w = a t a⁴ t⁻¹ a t a⁻⁴ t⁻¹` used in the counterexample. -/
 def wRel : FreeGroup (Fin 2) :=
   aGen * tGen * aGen ^ (4 : ℤ) * tGen⁻¹ * aGen * tGen * aGen ^ (-4 : ℤ) * tGen⁻¹
 
@@ -573,7 +573,8 @@ lemma phiTilde_wRel_vec (i : Fin 3) :
   have hi : i = 0 ∨ i = 1 ∨ i = 2 := by omega
   rcases hi with rfl | rfl | rfl <;> decide
 
-/-- **Theorem 1:** Conjecture 2.7.3 is **false**, witnessed by `G = ⟨a, t | wRel = 1⟩`. -/
+/-- Refutation of Conjecture 2.7.3 using `G = ⟨a, t | wRel = 1⟩`, as stated in the
+concluding sentence of Theorem 1 of the pinned research note linked in `formalization.yaml`. -/
 theorem not_derivedSeriesConjecture : ¬ DerivedSeriesConjecture := by
   intro hconj
   obtain ⟨r, hr⟩ := hconj (Fin 2) wRel
