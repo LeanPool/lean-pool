@@ -9,6 +9,7 @@ module
 public import LeanPool.CompleteMultipartiteListPacking.Defs
 public import LeanPool.CompleteMultipartiteListPacking.MultipartitePacking
 import Mathlib.Combinatorics.Hall.Finite
+import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.FinCases
 
 /-! # Choosability of complete multipartite graphs with two- and three-vertex parts -/
@@ -38,13 +39,13 @@ lemma choosableFrom_perm {V P : Type*} {partOf : V → P} (σ : V ≃ V)
     simp only [Equiv.apply_symm_apply] at h1 h2
     exact huv (h1.trans (heq.trans h2.symm))
 
-lemma elim_part {V V' P : Type*} (partOf : V → P) (p₀ : P) (c₀ : ℕ)
-    (f : V' → V) (g : ∀ v : V, partOf v ≠ p₀ → V')
+lemma elim_part {V V' P P' : Type*} (partOf : V → P) (partOf' : V' → P') (partMap : P' → P)
+    (p₀ : P) (c₀ : ℕ) (f : V' → V) (g : ∀ v : V, partOf v ≠ p₀ → V')
     (hfg : ∀ (v : V) (hv : partOf v ≠ p₀), f (g v hv) = v)
+    (hparts : ∀ w, partOf (f w) = partMap (partOf' w))
     {L : V → Finset ℕ}
     (hc₀ : ∀ v : V, partOf v = p₀ → c₀ ∈ L v)
-    (hrem : ChoosableFrom (completeMultipartite (fun w : V' ↦ partOf (f w)))
-      (fun w ↦ (L (f w)).erase c₀)) :
+    (hrem : ChoosableFrom (completeMultipartite partOf') (fun w ↦ (L (f w)).erase c₀)) :
     ChoosableFrom (completeMultipartite partOf) L := by
   classical
   obtain ⟨c', hmem', hadj'⟩ := hrem
@@ -66,83 +67,14 @@ lemma elim_part {V V' P : Type*} (partOf : V → P) (p₀ : P) (c₀ : ℕ)
       exact (Finset.mem_erase.mp (hmem' (g u hu))).1
     · simp only [hu, hv, ↓reduceDIte]
       apply hadj'
-      change partOf (f (g u hu)) ≠ partOf (f (g v hv))
-      rw [hfg u hu, hfg v hv]
-      exact huv
-
-/-- Index the left summand first and the right summand after it. -/
-def sumFinEquiv (a b : ℕ) : Fin a ⊕ Fin b ≃ Fin (a + b) where
-  toFun
-    | .inl i => ⟨i.val, by omega⟩
-    | .inr j => ⟨a + j.val, by omega⟩
-  invFun k := if hk : k.val < a then .inl ⟨k.val, hk⟩ else .inr ⟨k.val - a, by omega⟩
-  left_inv := by
-    rintro (i | j)
-    · dsimp only
-      have hi : i.val < a := i.isLt
-      simp only [hi, ↓reduceDIte]
-    · dsimp only
-      have hj : ¬ (a + j.val < a) := by omega
-      simp only [hj, ↓reduceDIte]
-      congr 1
-      ext
-      dsimp only
-      omega
-  right_inv := by
-    intro k
-    dsimp only
-    split_ifs with hk
-    · ext; rfl
-    · ext; dsimp only; omega
-
-/-- Include an index in `Fin (k + 1)` by skipping the position `i`. -/
-def finInsert {k : ℕ} (i : Fin (k + 1)) (y : Fin k) : Fin (k + 1) :=
-  if y.val < i.val then ⟨y.val, by omega⟩ else ⟨y.val + 1, by omega⟩
-
-/-- Reindex the complement of `i` in `Fin (k + 1)` as `Fin k`. -/
-def finRemove {k : ℕ} (i : Fin (k + 1)) (x : Fin (k + 1)) (hx : x ≠ i) : Fin k :=
-  if h : x.val < i.val then ⟨x.val, by omega⟩
-  else ⟨x.val - 1, by
-    have := x.isLt
-    have : x.val ≠ i.val := fun heq ↦ hx (Fin.ext heq)
-    omega⟩
-
-lemma finInsert_finRemove {k : ℕ} (i x : Fin (k + 1)) (hx : x ≠ i) :
-    finInsert i (finRemove i x hx) = x := by
-  have hne : x.val ≠ i.val := fun heq ↦ hx (Fin.ext heq)
-  have hrem_val : (finRemove i x hx).val = if x.val < i.val then x.val else x.val - 1 := by
-    dsimp only [finRemove]
-    split_ifs <;> rfl
-  ext
-  dsimp only [finInsert]
-  split_ifs with h1 <;> simp only <;> rw [hrem_val] at h1 ⊢ <;> split_ifs at h1 ⊢ <;> omega
-
-lemma finInsert_injective {k : ℕ} (i : Fin (k + 1)) : Function.Injective (finInsert i) := by
-  intro y₁ y₂ heq
-  have hval := congrArg Fin.val heq
-  dsimp only [finInsert] at hval
-  split_ifs at hval <;> simp only at hval <;> ext <;> omega
-
-lemma finRemove_injective {k : ℕ} (i x₁ x₂ : Fin (k + 1)) (hx₁ : x₁ ≠ i) (hx₂ : x₂ ≠ i)
-    (heq : finRemove i x₁ hx₁ = finRemove i x₂ hx₂) : x₁ = x₂ := by
-  rw [← finInsert_finRemove i x₁ hx₁, ← finInsert_finRemove i x₂ hx₂, heq]
-
-lemma card_le_card_erase_add_one (S : Finset ℕ) (c : ℕ) : S.card ≤ (S.erase c).card + 1 := by
-  by_cases hc : c ∈ S
-  · rw [Finset.card_erase_of_mem hc]
-    omega
-  · have hsub : S ⊆ S.erase c := by
-      intro x hx
-      exact Finset.mem_erase.mpr ⟨fun heq ↦ hc (heq ▸ hx), hx⟩
-    have hle := Finset.card_le_card hsub
-    omega
-
-lemma card_erase_eq_of_not_mem {S : Finset ℕ} {c : ℕ} (hc : c ∉ S) :
-    (S.erase c).card = S.card := by
-  apply le_antisymm (Finset.card_le_card (Finset.erase_subset c S))
-  apply Finset.card_le_card
-  intro x hx
-  exact Finset.mem_erase.mpr ⟨fun heq ↦ hc (heq ▸ hx), hx⟩
+      intro samePart
+      apply huv
+      calc
+        partOf u = partOf (f (g u hu)) := congrArg partOf (hfg u hu).symm
+        _ = partMap (partOf' (g u hu)) := hparts _
+        _ = partMap (partOf' (g v hv)) := congrArg partMap samePart
+        _ = partOf (f (g v hv)) := (hparts _).symm
+        _ = partOf v := congrArg partOf (hfg v hv)
 
 lemma card_union3_add_inter {A B C : Finset ℕ} (hdisj3 : ∀ x, ¬ (x ∈ A ∧ x ∈ B ∧ x ∈ C)) :
     (A ∪ B ∪ C).card + (A ∩ B).card + (A ∩ C).card + (B ∩ C).card =
@@ -183,11 +115,11 @@ theorem choosable_k2n :
     by_cases hex : ∃ i : Fin (n + 1), (L (i, 0) ∩ L (i, 1)).Nonempty
     · obtain ⟨i, c₀, hc₀⟩ := hex
       rw [Finset.mem_inter] at hc₀
-      refine elim_part Prod.fst i c₀
-        (fun w : Fin n × Fin 2 ↦ (finInsert i w.1, w.2))
-        (fun v hv ↦ (finRemove i v.1 hv, v.2))
-        (fun v hv ↦ Prod.ext (finInsert_finRemove i v.1 hv) rfl)
-        ?_ ?_
+      refine elim_part Prod.fst Prod.fst i.succAbove i c₀
+        (fun w : Fin n × Fin 2 ↦ (i.succAbove w.1, w.2))
+        (fun v hv ↦ ((finSuccAboveEquiv i).symm ⟨v.1, hv⟩, v.2))
+        (fun v hv ↦ Prod.ext (congrArg Subtype.val ((finSuccAboveEquiv i).apply_symm_apply
+          ⟨v.1, hv⟩)) rfl) (fun _ ↦ rfl) ?_ ?_
       · rintro ⟨x, b⟩ rfl
         have hb := b.isLt
         by_cases hb0 : b.val = 0
@@ -195,16 +127,12 @@ theorem choosable_k2n :
           subst hbe; exact hc₀.1
         · have hbe : b = 1 := Fin.ext (by omega)
           subst hbe; exact hc₀.2
-      · have hL' : ∀ w : Fin n × Fin 2, n ≤ ((L (finInsert i w.1, w.2)).erase c₀).card := by
+      · have hL' : ∀ w : Fin n × Fin 2, n ≤ ((L (i.succAbove w.1, w.2)).erase c₀).card := by
           intro w
-          have h1 := hL (finInsert i w.1, w.2)
-          have h2 := card_le_card_erase_add_one (L (finInsert i w.1, w.2)) c₀
+          have h1 := hL (i.succAbove w.1, w.2)
+          have h2 := Finset.pred_card_le_card_erase (s := L (i.succAbove w.1, w.2)) (a := c₀)
           omega
-        obtain ⟨c', hmem', hadj'⟩ := ih hL'
-        refine ⟨c', hmem', fun u v huv ↦ hadj' ?_⟩
-        change u.1 ≠ v.1
-        intro heq
-        exact huv (congrArg (finInsert i) heq)
+        exact ih hL'
     · classical
       have hdisj : ∀ i : Fin (n + 1), Disjoint (L (i, 0)) (L (i, 1)) := by
         intro i
@@ -302,7 +230,7 @@ lemma phase3_case1 {M m' d' : ℕ} (h10 : 10 * d' ≤ M + 16) (hm' : m' + 2 ≤ 
     rw [Equiv.swap_apply_right]
     exact hmax3 j
   -- Color the K_{2*(m' + d')} subgraph excluding {.inr (j, 2)}
-  let eSum := sumFinEquiv m' d'
+  let eSum : Fin m' ⊕ Fin d' ≃ Fin (m' + d') := finSumFinEquiv
   let emb2 : Fin (m' + d') × Fin 2 → GmdVert m' d' := fun ⟨k, b⟩ ↦
     match eSum.symm k with
     | .inl i => .inl (i, b)
@@ -368,13 +296,7 @@ lemma phase3_case1 {M m' d' : ℕ} (h10 : 10 * d' ≤ M + 16) (hm' : m' + 2 ≤ 
         have h1 : (N₀.image cur).card ≤ N₀.card := Finset.card_image_le
         have h2 := hz_card j₀
         omega
-      have hpos : 0 < (L' (.inr (j₀, 2)) \ N₀.image cur).card := by
-        rw [Finset.card_sdiff]
-        have hcap : (N₀.image cur ∩ L' (.inr (j₀, 2))).card ≤ (N₀.image cur).card :=
-          Finset.card_le_card Finset.inter_subset_left
-        omega
-      obtain ⟨c_new, hc_new⟩ := Finset.card_pos.mp hpos
-      rw [Finset.mem_sdiff] at hc_new
+      obtain ⟨c_new, hc_new⟩ := Finset.exists_mem_notMem_of_card_lt_card hlt_card
       let ψ' : Fin d' → ℕ := fun j ↦ if j = j₀ then c_new else ψ j
       refine ⟨ψ', ?_, ?_, ?_⟩
       · intro j hj
@@ -474,6 +396,39 @@ private def mergedList {m' d' : ℕ} (isMerged : Fin d' → Bool)
       if isMerged j && decide (b = 0) then L' (.inr (j, 0)) ∩ L' (.inr (j, 1))
       else L' (.inr (j, b))
 
+/-- Bound a set that omits one index from each three-vertex part, using an injective encoding
+of its selected two-vertex-part vertices. -/
+private lemma card_le_of_incomplete_three_parts {m d : ℕ} {A : Type*} [Fintype A]
+    (s : Finset (GmdVert m d)) (encodeLeft : Fin m × Fin 2 → A)
+    (leftInj : ∀ {x y}, .inl x ∈ s → .inl y ∈ s → encodeLeft x = encodeLeft y → x = y)
+    (missing : Fin d → Fin 3) (omitted : ∀ part, .inr (part, missing part) ∉ s) :
+    s.card ≤ Fintype.card A + 2 * d := by
+  let encode : s → A ⊕ (Fin d × Fin 2) := fun vertex ↦
+    match selected : vertex.1 with
+    | .inl pair => .inl (encodeLeft pair)
+    | .inr (part, index) =>
+      .inr (part, (finSuccAboveEquiv (missing part)).symm
+        ⟨index, fun equal ↦ omitted part (equal ▸ selected ▸ vertex.2)⟩)
+  have injective : Function.Injective encode := by
+    rintro ⟨first, firstMem⟩ ⟨second, secondMem⟩ equal
+    rcases first with first | ⟨firstPart, firstIndex⟩ <;>
+      rcases second with second | ⟨secondPart, secondIndex⟩
+    · dsimp only [encode] at equal
+      exact Subtype.ext (congrArg Sum.inl (leftInj firstMem secondMem (Sum.inl.inj equal)))
+    · dsimp only [encode] at equal
+      nomatch equal
+    · dsimp only [encode] at equal
+      nomatch equal
+    · dsimp only [encode] at equal
+      obtain ⟨rfl, sameIndex⟩ := Prod.mk.inj (Sum.inr.inj equal)
+      have : firstIndex = secondIndex :=
+        congrArg Subtype.val ((finSuccAboveEquiv (missing firstPart)).symm.injective sameIndex)
+      subst secondIndex
+      rfl
+  have bound := Fintype.card_le_of_injective encode injective
+  simpa only [Fintype.card_coe, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Nat.mul_comm]
+    using bound
+
 private lemma hall_of_sparse_two_parts
     {m' d' : ℕ} {L' : GmdVert m' d' → Finset ℕ} {isMerged : Fin d' → Bool}
     (hL' : ∀ v, m' + d' ≤ (L' v).card)
@@ -508,32 +463,15 @@ private lemma hall_of_sparse_two_parts
       subst e1; subst e2
       exact hsub2 ⟨i, h₂, h₁⟩
   have hs'_le_m2d : s'.card ≤ m' + 2 * d' := by
-    let f34 : s' → Fin m' ⊕ (Fin d' × Fin 2) := fun u ↦
-      match hv : u.1 with
-      | .inl (i, _) => .inl i
-      | .inr (j, b) =>
-          .inr (j, finRemove (miss3 j) b
-            (fun heq ↦ hmiss3 j (heq ▸ hv ▸ u.2)))
-    have hf34_inj : Function.Injective f34 := by
-      rintro ⟨v₁, hv₁⟩ ⟨v₂, hv₂⟩ heq
-      rcases v₁ with ⟨i₁, b₁⟩ | ⟨j₁, b₁⟩ <;> rcases v₂ with ⟨i₂, b₂⟩ | ⟨j₂, b₂⟩
-      · dsimp only [f34] at heq
-        injection heq with hi
-        subst hi
-        have hb := hle1_2 i₁ b₁ b₂ hv₁ hv₂
-        subst hb
-        rfl
-      · dsimp only [f34] at heq; nomatch heq
-      · dsimp only [f34] at heq; nomatch heq
-      · dsimp only [f34] at heq
-        injection heq with hp
-        obtain ⟨rfl, hrem⟩ := Prod.mk.inj hp
-        have hb_eq := finRemove_injective (miss3 j₁) b₁ b₂ _ _ hrem
-        subst hb_eq
-        rfl
-    have hc := Fintype.card_le_of_injective f34 hf34_inj
-    simp only [Fintype.card_coe, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin] at hc
-    omega
+    have bound := card_le_of_incomplete_three_parts s' Prod.fst
+      (fun {x y} hx hy equal ↦ by
+        obtain ⟨i, a⟩ := x
+        obtain ⟨j, b⟩ := y
+        dsimp only at equal
+        subst j
+        exact Prod.ext rfl (hle1_2 i a b hx hy))
+      miss3 hmiss3
+    simpa only [Fintype.card_fin] using bound
   -- Subcases 3 & 4: s' contains 2 distinct elements of some 3-part j
   by_cases hsub34 : ∃ (j : Fin d') (a b : Fin 3),
       a ≠ b ∧ .inr (j, a) ∈ s' ∧ .inr (j, b) ∈ s'
@@ -691,14 +629,8 @@ private lemma hall_for_merged_lists {M : ℕ}
   change s.card ≤ (s.biUnion LStar).card
   let s' : Finset (GmdVert m' d') := s.image Subtype.val
   have hs'_card : s'.card = s.card := Finset.card_image_of_injective s Subtype.val_injective
-  have hs'_biUnion : s.biUnion LStar = s'.biUnion LStarRaw := by
-    ext x
-    simp only [s', LStar, Finset.mem_biUnion, Finset.mem_image]
-    constructor
-    · rintro ⟨w, hw, hx⟩
-      exact ⟨w.1, ⟨w, hw, rfl⟩, hx⟩
-    · rintro ⟨v, ⟨w, hw, rfl⟩, hx⟩
-      exact ⟨w, hw, hx⟩
+  have hs'_biUnion : s.biUnion LStar = s'.biUnion LStarRaw :=
+    Finset.image_biUnion.symm
   have hs'_act : ∀ v ∈ s', active isMerged v = true := by
     intro v hv
     obtain ⟨w, _, rfl⟩ := Finset.mem_image.mp hv
@@ -757,31 +689,8 @@ private lemma hall_for_merged_lists {M : ℕ}
           · exact Finset.mem_biUnion.mpr ⟨.inl (i, 0), hi0, hx0⟩
           · exact Finset.mem_biUnion.mpr ⟨.inl (i, 1), hi1, hx1⟩
         have hs'_le : s'.card ≤ 2 * m' + 2 * d' := by
-          let f2 : s' → (Fin m' × Fin 2) ⊕ (Fin d' × Fin 2) := fun u ↦
-            match hv : u.1 with
-            | .inl p => .inl p
-            | .inr (j, b) =>
-                .inr (j, finRemove (miss3 j) b
-                  (fun heq ↦ hmiss3 j (heq ▸ hv ▸ u.2)))
-          have hf2_inj : Function.Injective f2 := by
-            rintro ⟨v₁, hv₁⟩ ⟨v₂, hv₂⟩ heq
-            rcases v₁ with ⟨i₁, b₁⟩ | ⟨j₁, b₁⟩ <;> rcases v₂ with ⟨i₂, b₂⟩ | ⟨j₂, b₂⟩
-            · dsimp only [f2] at heq
-              injection heq with hp
-              exact Subtype.ext (congrArg Sum.inl hp)
-            · dsimp only [f2] at heq
-              nomatch heq
-            · dsimp only [f2] at heq
-              nomatch heq
-            · dsimp only [f2] at heq
-              injection heq with hp
-              obtain ⟨rfl, hrem⟩ := Prod.mk.inj hp
-              have hb_eq := finRemove_injective (miss3 j₁) b₁ b₂ _ _ hrem
-              subst hb_eq
-              rfl
-          have hc := Fintype.card_le_of_injective f2 hf2_inj
-          simp only [Fintype.card_coe, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin] at hc
-          omega
+          have bound := card_le_of_incomplete_three_parts s' id (fun _ _ equal ↦ equal) miss3 hmiss3
+          simpa only [Fintype.card_prod, Fintype.card_fin, Nat.mul_comm] using bound
         have hu_ge : 2 * m' + 2 * d' ≤ (L' (.inl (i, 0)) ∪ L' (.inl (i, 1))).card := by
           rw [Finset.card_union_of_disjoint (hdisj2' i)]
           have c0 := hL' (.inl (i, 0))
@@ -793,7 +702,7 @@ private lemma hall_for_merged_lists {M : ℕ}
 
 /-! ### Phase 3 Case 2 (`d' ≤ m' + 1`): Pair-Merging and 6-Subcase Hall SDR -/
 
-lemma phase3_case2 {M m' d' : ℕ} (_hd' : 1 ≤ d') (_hM : 1 ≤ M) (h10 : 10 * d' ≤ M + 16)
+lemma phase3_case2 {M m' d' : ℕ} (h10 : 10 * d' ≤ M + 16)
     (hm' : d' ≤ m' + 1)
     {L : GmdVert m' d' → Finset ℕ}
     (hL : ∀ v, m' + d' ≤ (L v).card)
@@ -971,7 +880,7 @@ lemma phase3_case2 {M m' d' : ℕ} (_hd' : 1 ≤ d') (_hM : 1 ≤ M) (h10 : 10 *
 
 /-! ### Induction for the three-phase list-coloring proof -/
 
-lemma phase2_and_3 {M d' : ℕ} (hd' : 1 ≤ d') (hM : 1 ≤ M) (h10 : 10 * d' ≤ M + 16) :
+lemma phase2_and_3 {M d' : ℕ} (h10 : 10 * d' ≤ M + 16) :
     ∀ (m' : ℕ) {L : GmdVert m' d' → Finset ℕ},
       (∀ v, m' + d' ≤ (L v).card) →
       (∀ (j : Fin d') (x : ℕ),
@@ -986,25 +895,27 @@ lemma phase2_and_3 {M d' : ℕ} (hd' : 1 ≤ d') (hM : 1 ≤ M) (h10 : 10 * d' �
     intro L hL hdisj3 hsum3
     by_cases hcase1 : 0 + 2 ≤ d'
     · exact phase3_case1 h10 hcase1 hL hsum3
-    · exact phase3_case2 hd' hM h10 (by omega) hL hdisj3 hsum3 (fun i ↦ Fin.elim0 i)
+    · exact phase3_case2 h10 (by omega) hL hdisj3 hsum3 (fun i ↦ Fin.elim0 i)
   | succ k ih =>
     intro L hL hdisj3 hsum3
     by_cases hex : ∃ i : Fin (k + 1), (L (.inl (i, 0)) ∩ L (.inl (i, 1))).Nonempty
     · obtain ⟨i, c₀, hc₀⟩ := hex
       rw [Finset.mem_inter] at hc₀
       let f : GmdVert k d' → GmdVert (k + 1) d'
-        | .inl (y, b) => .inl (finInsert i y, b)
+        | .inl (y, b) => .inl (i.succAbove y, b)
         | .inr jb => .inr jb
       let g : ∀ v : GmdVert (k + 1) d', gmdPart v ≠ .inl i → GmdVert k d'
         | .inl (x, b), hv =>
-            .inl (finRemove i x (fun heq ↦ hv (congrArg Sum.inl heq)), b)
+            .inl ((finSuccAboveEquiv i).symm ⟨x, fun heq ↦ hv (congrArg Sum.inl heq)⟩, b)
         | .inr jb, _ => .inr jb
       have hfg : ∀ v hv, f (g v hv) = v := by
         rintro (⟨x, b⟩ | ⟨j, b⟩) hv
         · dsimp only [f, g]
-          exact congrArg Sum.inl (Prod.ext (finInsert_finRemove i x _) rfl)
+          exact congrArg Sum.inl (Prod.ext (congrArg Subtype.val
+            ((finSuccAboveEquiv i).apply_symm_apply _)) rfl)
         · rfl
-      refine elim_part gmdPart (.inl i) c₀ f g hfg ?_ ?_
+      refine elim_part gmdPart gmdPart (Sum.map i.succAbove id) (.inl i) c₀ f g hfg
+        (fun w ↦ by cases w <;> rfl) ?_ ?_
       · rintro (⟨x, b⟩ | ⟨j, b⟩) hp
         · injection hp with hxi
           subst hxi
@@ -1019,7 +930,7 @@ lemma phase2_and_3 {M d' : ℕ} (hd' : 1 ≤ d') (hM : 1 ≤ M) (h10 : 10 * d' �
         have hL_next : ∀ w, k + d' ≤ (L_next w).card := by
           intro w
           have h1 := hL (f w)
-          have h2 := card_le_card_erase_add_one (L (f w)) c₀
+          have h2 := Finset.pred_card_le_card_erase (s := L (f w)) (a := c₀)
           dsimp only [L_next]
           omega
         have hdisj3_next : ∀ (j : Fin d') (x : ℕ),
@@ -1033,34 +944,21 @@ lemma phase2_and_3 {M d' : ℕ} (hd' : 1 ≤ d') (hM : 1 ≤ M) (h10 : 10 * d' �
                 (L_next (.inr (j, 2))).card := by
           intro j
           have hs := hsum3 j
-          have hd0 := card_le_card_erase_add_one (L (.inr (j, 0))) c₀
-          have hd1 := card_le_card_erase_add_one (L (.inr (j, 1))) c₀
-          have hd2 := card_le_card_erase_add_one (L (.inr (j, 2))) c₀
+          have hd0 := Finset.pred_card_le_card_erase (s := L (.inr (j, 0))) (a := c₀)
+          have hd1 := Finset.pred_card_le_card_erase (s := L (.inr (j, 1))) (a := c₀)
+          have hd2 := Finset.pred_card_le_card_erase (s := L (.inr (j, 2))) (a := c₀)
           have hnot3 := hdisj3 j c₀
           dsimp only [L_next, f]
           by_cases hc0_0 : c₀ ∈ L (.inr (j, 0))
           · by_cases hc0_1 : c₀ ∈ L (.inr (j, 1))
             · have hc0_2 : c₀ ∉ L (.inr (j, 2)) := fun h2 ↦ hnot3 ⟨hc0_0, hc0_1, h2⟩
-              rw [card_erase_eq_of_not_mem hc0_2]
+              rw [Finset.erase_eq_of_notMem hc0_2]
               omega
-            · rw [card_erase_eq_of_not_mem hc0_1]
+            · rw [Finset.erase_eq_of_notMem hc0_1]
               omega
-          · rw [card_erase_eq_of_not_mem hc0_0]
+          · rw [Finset.erase_eq_of_notMem hc0_0]
             omega
-        obtain ⟨c', hmem', hadj'⟩ := ih hL_next hdisj3_next hsum3_next
-        refine ⟨c', hmem', fun u v huv ↦ hadj' ?_⟩
-        change gmdPart u ≠ gmdPart v
-        intro heq
-        apply huv
-        rcases u with ⟨y₁, b₁⟩ | ⟨j₁, b₁⟩ <;> rcases v with ⟨y₂, b₂⟩ | ⟨j₂, b₂⟩
-        · dsimp only [gmdPart] at heq
-          injection heq with hy
-          subst hy; rfl
-        · nomatch heq
-        · nomatch heq
-        · dsimp only [gmdPart] at heq
-          injection heq with hj
-          subst hj; rfl
+        exact ih hL_next hdisj3_next hsum3_next
     · have hdisj2 : ∀ i : Fin (k + 1), Disjoint (L (.inl (i, 0))) (L (.inl (i, 1))) := by
         intro i
         rw [Finset.disjoint_left]
@@ -1068,9 +966,9 @@ lemma phase2_and_3 {M d' : ℕ} (hd' : 1 ≤ d') (hM : 1 ≤ M) (h10 : 10 * d' �
         exact hex ⟨i, x, Finset.mem_inter.mpr ⟨hx0, hx1⟩⟩
       by_cases hcase1 : (k + 1) + 2 ≤ d'
       · exact phase3_case1 h10 hcase1 hL hsum3
-      · exact phase3_case2 hd' hM h10 (by omega) hL hdisj3 hsum3 hdisj2
+      · exact phase3_case2 h10 (by omega) hL hdisj3 hsum3 hdisj2
 
-lemma choosableFrom_gmd {m : ℕ} (hm : 1 ≤ m) :
+lemma choosableFrom_gmd {m : ℕ} :
     ∀ (d : ℕ), 10 * d ≤ m + 16 → ∀ {L : GmdVert m d → Finset ℕ},
       (∀ v, m + d ≤ (L v).card) →
       ChoosableFrom (gmdGraph m d) L := by
@@ -1100,17 +998,19 @@ lemma choosableFrom_gmd {m : ℕ} (hm : 1 ≤ m) :
       simp only [Finset.mem_inter] at hc₀
       let f : GmdVert m d₀ → GmdVert m (d₀ + 1)
         | .inl ib => .inl ib
-        | .inr (y, b) => .inr (finInsert j y, b)
+        | .inr (y, b) => .inr (j.succAbove y, b)
       let g : ∀ v : GmdVert m (d₀ + 1), gmdPart v ≠ .inr j → GmdVert m d₀
         | .inl ib, _ => .inl ib
         | .inr (x, b), hv =>
-            .inr (finRemove j x (fun heq ↦ hv (congrArg Sum.inr heq)), b)
+            .inr ((finSuccAboveEquiv j).symm ⟨x, fun heq ↦ hv (congrArg Sum.inr heq)⟩, b)
       have hfg : ∀ v hv, f (g v hv) = v := by
         rintro (⟨i, b⟩ | ⟨x, b⟩) hv
         · rfl
         · dsimp only [f, g]
-          exact congrArg Sum.inr (Prod.ext (finInsert_finRemove j x _) rfl)
-      refine elim_part gmdPart (.inr j) c₀ f g hfg ?_ ?_
+          exact congrArg Sum.inr (Prod.ext (congrArg Subtype.val
+            ((finSuccAboveEquiv j).apply_symm_apply _)) rfl)
+      refine elim_part gmdPart gmdPart (Sum.map id j.succAbove) (.inr j) c₀ f g hfg
+        (fun w ↦ by cases w <;> rfl) ?_ ?_
       · rintro (⟨i, b⟩ | ⟨x, b⟩) hp
         · nomatch hp
         · injection hp with hxj
@@ -1123,23 +1023,10 @@ lemma choosableFrom_gmd {m : ℕ} (hm : 1 ≤ m) :
         have hL_next : ∀ w, m + d₀ ≤ (L_next w).card := by
           intro w
           have h1 := hL (f w)
-          have h2 := card_le_card_erase_add_one (L (f w)) c₀
+          have h2 := Finset.pred_card_le_card_erase (s := L (f w)) (a := c₀)
           dsimp only [L_next]
           omega
-        obtain ⟨c', hmem', hadj'⟩ := ih (by omega) hL_next
-        refine ⟨c', hmem', fun u v huv ↦ hadj' ?_⟩
-        change gmdPart u ≠ gmdPart v
-        intro heq
-        apply huv
-        rcases u with ⟨i₁, b₁⟩ | ⟨y₁, b₁⟩ <;> rcases v with ⟨i₂, b₂⟩ | ⟨y₂, b₂⟩
-        · dsimp only [gmdPart] at heq
-          injection heq with hi
-          subst hi; rfl
-        · nomatch heq
-        · nomatch heq
-        · dsimp only [gmdPart] at heq
-          injection heq with hy
-          subst hy; rfl
+        exact ih (by omega) hL_next
     · have hdisj3 : ∀ (j : Fin (d₀ + 1)) (x : ℕ),
           ¬ (x ∈ L (.inr (j, 0)) ∧ x ∈ L (.inr (j, 1)) ∧ x ∈ L (.inr (j, 2))) := by
         intro j x ⟨hx0, hx1, hx2⟩
@@ -1152,13 +1039,13 @@ lemma choosableFrom_gmd {m : ℕ} (hm : 1 ≤ m) :
         have c1 := hL (.inr (j, 1))
         have c2 := hL (.inr (j, 2))
         omega
-      exact phase2_and_3 (by omega) hm h10 m hL hdisj3 hsum3
+      exact phase2_and_3 h10 m hL hdisj3 hsum3
 
 /-- The graph `G_{m, d}` is `(m + d)`-choosable when `1 ≤ m` and `10 * d ≤ m + 16`.
 This is `isChoosable_gmd` in the upstream Lean file linked in `formalization.yaml`. -/
-theorem isChoosable_gmd (m d : ℕ) (hm : 1 ≤ m) (h10 : 10 * d ≤ m + 16) :
+theorem isChoosable_gmd (m d : ℕ) (_hm : 1 ≤ m) (h10 : 10 * d ≤ m + 16) :
     IsChoosable (gmdGraph m d) (m + d) := by
   intro L hL
-  exact choosableFrom_gmd hm d h10 (fun v ↦ le_of_eq (hL v).symm)
+  exact choosableFrom_gmd d h10 (fun v ↦ le_of_eq (hL v).symm)
 
 end CambieBatenburgDaviesKang230301246

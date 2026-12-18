@@ -48,14 +48,6 @@ such that `G` is `k`-list-packable. -/
 noncomputable def listPackingNumber {V : Type*} (G : SimpleGraph V) : ℕ :=
   sInf {k : ℕ | 1 ≤ k ∧ IsListPackable G k}
 
-/-- The four-cycle `C_4` on `Fin 4`. -/
-def cycle4 : SimpleGraph (Fin 4) :=
-  SimpleGraph.fromRel fun u v ↦ (u.val + 1) % 4 = v.val
-
-/-- The `m × m` rooks' graph `K_m □ K_m` from Section 6.1 of `arXiv:2303.01246v1`. -/
-def rookGraph (m : ℕ) : SimpleGraph (Fin m × Fin m) :=
-  SimpleGraph.fromRel fun p q ↦ p.1 = q.1 ∨ p.2 = q.2
-
 /-- Problem 24 of Cambie, Cames van Batenburg, Davies, and Kang (*Combin. Probab. Comput.* 33(6)
 (2024), 807–828; `arXiv:2303.01246v1`, Section 6, PDF p. 17) / Problem 2.1 of `arXiv:2411.10046`:
 whether there exists a finite non-empty simple graph `G` with `χ^⋆_ℓ(G) > χ_ℓ(G) + 1`. -/

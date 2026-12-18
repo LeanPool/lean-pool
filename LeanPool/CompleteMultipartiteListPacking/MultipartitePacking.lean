@@ -130,7 +130,7 @@ lemma isListPackable_mono {V : Type*} {G : SimpleGraph V} {k k' : ℕ} (hk : 1 �
   | zero => simpa using hp
   | succ d ih => exact isListPackable_succ (Nat.le_add_right_of_le hk) ih
 
-lemma partial_list_packing_two_mul {n : ℕ} (hn : 1 ≤ n) (G : SimpleGraph (Fin n))
+lemma partial_list_packing_two_mul {n : ℕ} (G : SimpleGraph (Fin n))
     (L : Fin n → Finset ℕ) (hL : ∀ v, (L v).card = 2 * n) :
     ∀ m ≤ n, ∃ p : Fin (2 * n) → Fin n → ℕ,
       (∀ i v, p i v ∈ L v) ∧
@@ -265,17 +265,17 @@ lemma partial_list_packing_two_mul {n : ℕ} (hn : 1 ≤ n) (G : SimpleGraph (Fi
           omega
         exact hadj i u v hum hvm huv
 
-lemma isListPackable_two_mul {n : ℕ} (hn : 1 ≤ n) (G : SimpleGraph (Fin n)) :
+lemma isListPackable_two_mul {n : ℕ} (G : SimpleGraph (Fin n)) :
     IsListPackable G (2 * n) := by
   intro L hL
-  obtain ⟨p, hmem, hdisj, hadj⟩ := partial_list_packing_two_mul hn G L hL n (le_refl n)
+  obtain ⟨p, hmem, hdisj, hadj⟩ := partial_list_packing_two_mul G L hL n (le_refl n)
   exact ⟨p, fun i ↦ ⟨hmem i, fun u v huv ↦ hadj i u v u.isLt v.isLt huv⟩, hdisj⟩
 
 lemma gap_of_choosable_and_not_packable {n k r : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k) (hkr : k + 1 ≤ r)
     {G : SimpleGraph (Fin n)} (hc : IsChoosable G k) (hnp : ¬ IsListPackable G r) :
     listChromaticNumber G + 1 < listPackingNumber G := by
   have hc_le : listChromaticNumber G ≤ k := Nat.sInf_le ⟨hk, hc⟩
-  have hp2n : IsListPackable G (2 * n) := isListPackable_two_mul hn G
+  have hp2n : IsListPackable G (2 * n) := isListPackable_two_mul G
   have hSp_ne : ({t : ℕ | 1 ≤ t ∧ IsListPackable G t}).Nonempty := ⟨2 * n, by omega, hp2n⟩
   obtain ⟨hp1, hp_pack⟩ := Nat.sInf_mem hSp_ne
   have hr_lt : r < listPackingNumber G := by
@@ -426,115 +426,59 @@ theorem not_isListPackable_gmd (m d : ℕ) (hm : 1 ≤ m) (hd : 1 ≤ d) :
   have hr_def : r = m + (4 * d + 2) / 3 - 1 := rfl
   have hr_ge : 2 ≤ r := by omega
   have h3r : 3 * r + 1 ≤ 3 * m + 4 * d := by omega
-  by_cases heven : r % 2 = 0
-  · let t := r / 2
-    have hr_eq : r = 2 * t := by omega
-    have ht_pos : 1 ≤ t := by omega
-    let N := 3 * t
-    let X₁ := Finset.Ico 0 t
-    let X₂ := Finset.Ico t (2 * t)
-    let X₃ := Finset.Ico (2 * t) (3 * t)
-    have hd13 : Disjoint X₁ X₃ := by
-      rw [Finset.disjoint_left]
-      intro x hx1 hx3
-      rw [Finset.mem_Ico] at hx1 hx3
-      omega
-    have hd23 : Disjoint X₂ X₃ := by
-      rw [Finset.disjoint_left]
-      intro x hx2 hx3
-      rw [Finset.mem_Ico] at hx2 hx3
-      omega
-    have hd12 : Disjoint X₁ X₂ := by
-      rw [Finset.disjoint_left]
-      intro x hx1 hx2
-      rw [Finset.mem_Ico] at hx1 hx2
-      omega
-    refine not_isListPackable_of_three_lists (N := N)
-      (L₁ := X₁ ∪ X₃) (L₂ := X₂ ∪ X₃) (L₃ := X₁ ∪ X₂)
-      ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · intro x hx
-      simp only [X₁, X₃, N, Finset.mem_union, Finset.mem_Ico, Finset.mem_range] at hx ⊢
-      omega
-    · intro x hx
-      simp only [X₂, X₃, N, Finset.mem_union, Finset.mem_Ico, Finset.mem_range] at hx ⊢
-      omega
-    · intro x hx
-      simp only [X₁, X₂, N, Finset.mem_union, Finset.mem_Ico, Finset.mem_range] at hx ⊢
-      omega
-    · rw [Finset.card_union_of_disjoint hd13, Nat.card_Ico, Nat.card_Ico]; omega
-    · rw [Finset.card_union_of_disjoint hd23, Nat.card_Ico, Nat.card_Ico]; omega
-    · rw [Finset.card_union_of_disjoint hd12, Nat.card_Ico, Nat.card_Ico]; omega
-    · intro x hx
-      simp only [X₁, X₂, X₃, N, Finset.mem_union, Finset.mem_Ico, Finset.mem_range] at hx ⊢
-      omega
-    · intro x ⟨hx1, hx2, hx3⟩
-      simp only [X₁, X₂, X₃, Finset.mem_union, Finset.mem_Ico] at hx1 hx2 hx3
-      omega
-    · change N * r < m * N + 2 * d * r
-      have hlt : 6 * t < 3 * m + 4 * d := by omega
-      have hmul : (6 * t) * t < (3 * m + 4 * d) * t := Nat.mul_lt_mul_of_pos_right hlt ht_pos
-      have lhs_eq : N * r = (6 * t) * t := by
-        dsimp only [N]
-        rw [hr_eq]
-        ring
-      have rhs_eq : m * N + 2 * d * r = (3 * m + 4 * d) * t := by
-        dsimp only [N]
-        rw [hr_eq]
-        ring
-      rw [lhs_eq, rhs_eq]
-      exact hmul
-  · let t := (r + 1) / 2
-    have hr_eq : 2 * t = r + 1 := by omega
-    have ht_ge2 : 2 ≤ t := by omega
-    let N := 3 * t - 1
-    have h2N : 2 * N = 3 * r + 1 := by omega
-    let X₁ := Finset.Ico 0 t
-    let X₂ := Finset.Ico t (2 * t)
-    let X₃ := Finset.Ico (2 * t) (3 * t - 1)
-    let L₃ := Finset.Ico 1 (2 * t)
-    have hd13 : Disjoint X₁ X₃ := by
-      rw [Finset.disjoint_left]
-      intro x hx1 hx3
-      rw [Finset.mem_Ico] at hx1 hx3
-      omega
-    have hd23 : Disjoint X₂ X₃ := by
-      rw [Finset.disjoint_left]
-      intro x hx2 hx3
-      rw [Finset.mem_Ico] at hx2 hx3
-      omega
-    refine not_isListPackable_of_three_lists (N := N)
-      (L₁ := X₁ ∪ X₃) (L₂ := X₂ ∪ X₃) (L₃ := L₃)
-      ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · intro x hx
-      simp only [X₁, X₃, N, Finset.mem_union, Finset.mem_Ico, Finset.mem_range] at hx ⊢
-      omega
-    · intro x hx
-      simp only [X₂, X₃, N, Finset.mem_union, Finset.mem_Ico, Finset.mem_range] at hx ⊢
-      omega
-    · intro x hx
-      simp only [L₃, N, Finset.mem_Ico, Finset.mem_range] at hx ⊢
-      omega
-    · rw [Finset.card_union_of_disjoint hd13, Nat.card_Ico, Nat.card_Ico]; omega
-    · rw [Finset.card_union_of_disjoint hd23, Nat.card_Ico, Nat.card_Ico]; omega
-    · dsimp only [L₃]; rw [Nat.card_Ico]; omega
-    · intro x hx
-      simp only [X₁, X₂, X₃, N, Finset.mem_union, Finset.mem_Ico, Finset.mem_range] at hx ⊢
-      omega
-    · intro x ⟨hx1, hx2, hx3⟩
-      simp only [X₁, X₂, X₃, L₃, Finset.mem_union, Finset.mem_Ico] at hx1 hx2 hx3
-      omega
-    · change N * r < m * N + 2 * d * r
-      have hmul : (3 * r + 1) * r ≤ (3 * m + 4 * d) * r := Nat.mul_le_mul_right r h3r
-      have hlhs : 2 * (N * r) = (3 * r + 1) * r := by
-        calc 2 * (N * r) = (2 * N) * r := by rw [Nat.mul_assoc]
-          _ = (3 * r + 1) * r := by rw [h2N]
-      have hrhs : 2 * (m * N + 2 * d * r) = (3 * m + 4 * d) * r + m := by
-        calc 2 * (m * N + 2 * d * r) = m * (2 * N) + 4 * d * r := by ring
-          _ = m * (3 * r + 1) + 4 * d * r := by rw [h2N]
-          _ = (3 * m + 4 * d) * r + m := by ring
-      have h2lt : 2 * (N * r) < 2 * (m * N + 2 * d * r) := by
-        rw [hlhs, hrhs]
-        omega
-      omega
+  let t := (r + 1) / 2
+  let N := r + t
+  let X₁ := Finset.Ico 0 t
+  let X₂ := Finset.Ico t (2 * t)
+  let X₃ := Finset.Ico (2 * t) N
+  -- The lower endpoint keeps the third list at size `r` for either parity.
+  let L₃ := Finset.Ico (2 * t - r) (2 * t)
+  have hd13 : Disjoint X₁ X₃ :=
+    (Finset.Ico_disjoint_Ico_consecutive 0 (2 * t) N).mono_left
+      (Finset.Ico_subset_Ico_right (by omega))
+  have hd23 : Disjoint X₂ X₃ := Finset.Ico_disjoint_Ico_consecutive t (2 * t) N
+  refine not_isListPackable_of_three_lists (N := N)
+    (L₁ := X₁ ∪ X₃) (L₂ := X₂ ∪ X₃) (L₃ := L₃)
+    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · intro x hx
+    simp only [X₁, X₃, Finset.mem_union, Finset.mem_Ico, Finset.mem_range] at hx ⊢
+    omega
+  · intro x hx
+    simp only [X₂, X₃, Finset.mem_union, Finset.mem_Ico, Finset.mem_range] at hx ⊢
+    omega
+  · intro x hx
+    simp only [L₃, Finset.mem_Ico, Finset.mem_range] at hx ⊢
+    omega
+  · rw [Finset.card_union_of_disjoint hd13, Nat.card_Ico, Nat.card_Ico]
+    omega
+  · rw [Finset.card_union_of_disjoint hd23, Nat.card_Ico, Nat.card_Ico]
+    omega
+  · dsimp only [L₃]
+    rw [Nat.card_Ico]
+    omega
+  · intro x hx
+    simp only [X₁, X₂, X₃, Finset.mem_union, Finset.mem_Ico, Finset.mem_range] at hx ⊢
+    omega
+  · intro x ⟨hx1, hx2, hx3⟩
+    simp only [X₁, X₂, X₃, L₃, Finset.mem_union, Finset.mem_Ico] at hx1 hx2 hx3
+    omega
+  · change N * r < m * N + 2 * d * r
+    have hlhs : 2 * (N * r) = (2 * N) * r := by ring
+    have hrhs : 2 * (m * N + 2 * d * r) = m * (2 * N) + 4 * d * r := by ring
+    have hlt : (2 * N) * r < m * (2 * N) + 4 * d * r := by
+      by_cases heven : 2 * N = 3 * r
+      · rw [heven]
+        calc
+          (3 * r) * r < (3 * m + 4 * d) * r :=
+            Nat.mul_lt_mul_of_pos_right (by omega) (by omega)
+          _ = m * (3 * r) + 4 * d * r := by ring
+      · have hodd : 2 * N = 3 * r + 1 := by omega
+        rw [hodd]
+        calc
+          (3 * r + 1) * r ≤ (3 * m + 4 * d) * r := Nat.mul_le_mul_right r h3r
+          _ < (3 * m + 4 * d) * r + m := by omega
+          _ = m * (3 * r + 1) + 4 * d * r := by ring
+    apply Nat.lt_of_mul_lt_mul_left (a := 2)
+    rwa [hlhs, hrhs]
 
 end CambieBatenburgDaviesKang230301246

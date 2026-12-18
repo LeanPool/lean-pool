@@ -9,6 +9,7 @@ module
 public import LeanPool.CompleteMultipartiteListPacking.Defs
 public import LeanPool.CompleteMultipartiteListPacking.MultipartitePacking
 public import LeanPool.CompleteMultipartiteListPacking.MultipartiteChoosability
+public import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! # Complete multipartite graphs separating list packing from list coloring -/
 
@@ -22,31 +23,9 @@ namespace CambieBatenburgDaviesKang230301246
 `Fin (2 * m + 3 * d)`, placing the `m` size-`2` parts at `{2i, 2i + 1}` and the `d` size-`3` parts
 at `{2m + 3j, 2m + 3j + 1, 2m + 3j + 2}`. The numbering is from the upstream Lean
 declaration `gmdEquivFin` linked in `formalization.yaml`. -/
-def gmdEquivFin (m d : ℕ) : GmdVert m d ≃ Fin (2 * m + 3 * d) where
-  toFun
-    | .inl (i, b) => ⟨2 * i.val + b.val, by omega⟩
-    | .inr (j, b) => ⟨2 * m + 3 * j.val + b.val, by omega⟩
-  invFun v :=
-    if hv : v.val < 2 * m then
-      .inl (⟨v.val / 2, by omega⟩, ⟨v.val % 2, by omega⟩)
-    else
-      .inr (⟨(v.val - 2 * m) / 3, by omega⟩, ⟨(v.val - 2 * m) % 3, by omega⟩)
-  left_inv := by
-    rintro (⟨i, b⟩ | ⟨j, b⟩)
-    · dsimp only
-      have hlt : 2 * i.val + b.val < 2 * m := by omega
-      simp only [hlt, ↓reduceDIte]
-      congr 1
-      ext <;> dsimp only <;> omega
-    · dsimp only
-      have hlt : ¬ (2 * m + 3 * j.val + b.val < 2 * m) := by omega
-      simp only [hlt, ↓reduceDIte]
-      congr 1
-      ext <;> dsimp only <;> omega
-  right_inv := by
-    intro v
-    dsimp only
-    split_ifs with hv <;> ext <;> dsimp only <;> omega
+def gmdEquivFin (m d : ℕ) : GmdVert m d ≃ Fin (2 * m + 3 * d) :=
+  ((Equiv.sumCongr finProdFinEquiv finProdFinEquiv).trans finSumFinEquiv).trans
+    (finCongr (by rw [Nat.mul_comm m 2, Nat.mul_comm d 3]))
 
 /-- Complete `(m + d)`-partite graph `G_{m, d} = K_{2*m, 3*d}` on `Fin (2 * m + 3 * d)`. -/
 def gmdFinGraph (m d : ℕ) : SimpleGraph (Fin (2 * m + 3 * d)) :=
@@ -78,13 +57,5 @@ Lean declaration `existsListPackingGapTwo_true`, both linked in `formalization.y
 theorem existsListPackingGapTwo_true : ExistsListPackingGapTwo := by
   refine ⟨2 * 25 + 3 * 4, by omega, gmdFinGraph 25 4, ?_⟩
   exact gmdFinGraph_gap_ge_two 25 4 (by omega) (by omega)
-
-/-- The affirmative answer to Problem 24. -/
-def answer : Bool := true
-
-theorem main_target :
-    if answer then ExistsListPackingGapTwo else ¬ ExistsListPackingGapTwo := by
-  simp only [answer, ↓reduceIte]
-  exact existsListPackingGapTwo_true
 
 end CambieBatenburgDaviesKang230301246
