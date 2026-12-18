@@ -6,6 +6,9 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19ClockBias.Inference
+public import LeanPool.C19ClockBias.Persistence
+public import LeanPool.C19ClockBias.Pulse
+public import LeanPool.C19ClockBias.Reconstruction
 meta import LeanPoolLinters.Challenge
 
 /-! # Material clocks and transient C19 inference -/
@@ -38,3 +41,46 @@ public theorem problem_zero_tail :
         (V37CycleClockLoad.clock (state (path q 0 n)) i -
           V37CycleClockLoad.clock (state (path q s n)) i)) cofinite (𝓝 0) :=
   Dent.Inference.zero_tail
+
+public theorem problem_clocks :
+    ∀ (x y : Dynamic.Duo) (i : Dent.Site),
+      Dynamic.observed x y (Dynamic.tick x y) i =
+        Dynamic.drive x.c y.c (Dynamic.tick x y).c i :=
+  Dent.Dynamic.clocks
+
+public theorem problem_audit :
+    ∀ {w : ℕ → Dynamic.Duo}, Dynamic.calibrated w → ∀ (n : ℕ) (i : Dent.Site),
+      Dynamic.account (Dynamic.logOf w) (fun j => Dynamic.beat (w j) (w (j + 1))) n i =
+        nativeEnergy (Dynamic.fields (w n)) (Dynamic.fields (w (n + 1))) i :=
+  Dent.Dynamic.audit
+
+public theorem problem_local_balance :
+    ∀ (x y : Dynamic.Duo) (i : Dent.Site),
+      Dynamic.observed x y (Dynamic.tick x y) i -
+        nativeEnergy (Dynamic.fields y) (Dynamic.fields (Dynamic.tick x y)) i =
+      Dynamic.endpoint x y i - Dynamic.endpoint y (Dynamic.tick x y) i +
+        Dynamic.edge y i - Dynamic.stored y (Dynamic.tick x y) i :=
+  Dent.Dynamic.local_balance
+
+public theorem problem_criterion :
+    ∀ (k : ℕ) (a b : Dynamic.Duo) (N r : ℕ), k + N + 1 ≤ r →
+      let w := Dynamic.whole k a b
+      0 < (∑ n ∈ Finset.range N, Dynamic.sumAt r (Dynamic.excess w n)) ↔
+        Dynamic.sumAt r (Dynamic.reserve w N) +
+          (∑ n ∈ Finset.range N, Dynamic.sumAt r (Dynamic.chargeOff w n)) <
+          Dynamic.sumAt r (Dynamic.reserve w 0) :=
+  Dent.Dynamic.criterion
+
+public theorem problem_opposite :
+    ∀ (r : ℕ), 1 ≤ r →
+      (∀ t, Stage1.FreelyEvolves h
+        (fun n => Dynamic.fields (Dynamic.history (Dynamic.older t) Dynamic.crest n))) ∧
+      (∀ i, Dynamic.observed (Dynamic.older 0) Dynamic.crest (Dynamic.after 0) i =
+        Dynamic.observed (Dynamic.older (-1)) Dynamic.crest (Dynamic.after (-1)) i) ∧
+      0 < Dynamic.sumAt r (Dynamic.gap 0) ∧ Dynamic.sumAt r (Dynamic.gap (-1)) < 0 :=
+  Dent.Dynamic.opposite
+
+public theorem problem_no_floor :
+    ∀ (k : ℕ) (a b : Dynamic.Duo) (t : ℕ) (c : ℝ), 0 < c →
+      ∃ n ≥ t, Dynamic.residual k a b n < c :=
+  Dent.Dynamic.no_floor

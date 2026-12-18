@@ -1,21 +1,23 @@
 slug: c19-clock-bias
 title: Material clock reconstruction and opposite inference errors on a C19 lattice
-summary: In an aligned, freely evolving two-field lattice, local intensities and squared
-  increments of one field recover the normalized magnitude of the other. Two prepared
-  histories have equal clock estimates but opposite errors relative to local energy.
-  The inferred central source cancels against the surrounding shell. At fixed finite
-  time there is no extra inverse-distance term.
+summary: Three material intensities and two coherent sum intensities recover the radial
+  source in a transverse C19 history. A finite-region balance characterizes the integrated
+  error relative to forward site energy. Equal readings can give opposite errors even
+  after spatial summation. For compact initial data the full error cannot stay uniformly
+  positive forever. At release in the aligned family, the inferred central source
+  cancels against the inferred source on the neighboring shell.
 branch: mathematical physics
 entry_module: LeanPool.C19ClockBias
 authors:
 - G. D. Partin
 source:
-  title: Local clock inference in a freely evolving C19 lattice, V1
+  title: Material reconstruction and finite-region bounds for transient C19 source
+    inference
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanDarkMatterDerivation/blob/ff3e89c54ff99c53441060fed1d428f45a967e46/README.md
+  url: https://github.com/gpartin/LeanDarkMatterDerivation/blob/34b308e4577e994d96ac55c60df7e257d4cfa790/DYNAMIC_INFERENCE.md
   github_repo: gpartin/LeanDarkMatterDerivation
-  commit: ff3e89c54ff99c53441060fed1d428f45a967e46
+  commit: 34b308e4577e994d96ac55c60df7e257d4cfa790
 license: MIT
 status: verified
 provenance: AI
@@ -26,19 +28,47 @@ main_declarations:
 - Dent.Inference.material_window
 - Dent.Inference.scalar_witness
 - Dent.Inference.zero_tail
+- Dent.Dynamic.clocks
+- Dent.Dynamic.audit
+- Dent.Dynamic.local_balance
+- Dent.Dynamic.criterion
+- Dent.Dynamic.opposite
+- Dent.Dynamic.no_floor
 main_results:
 - declaration: Dent.Inference.scalar_read
   informal: On aligned layers with a live middle sample, three local intensities and
     two squared changes recover the magnitude clock.
 - declaration: Dent.Inference.material_window
   informal: Every sufficiently small positive launch in the prepared family admits
-    robust opposite biases in the ratio readout and exact shell compensation.
+    robust opposite biases in the ratio readout and exact cancellation between the
+    inferred central and neighboring-shell sources at release.
 - declaration: Dent.Inference.scalar_witness
   informal: Two finite launches give one locally reconstructed estimate exceeding
     twice one central energy increment and lying below the other.
 - declaration: Dent.Inference.zero_tail
   informal: At each finite step the compact launch has zero extra asymptotic inverse-distance
     clock coefficient.
+- declaration: Dent.Dynamic.clocks
+  informal: Three consecutive samples of material intensity and coherent sums recover
+    the radial substrate response under the transverse step.
+- declaration: Dent.Dynamic.audit
+  informal: In a free history with both initial substrate layers fixed at the
+    uniform reference value 19, material intensities, spatial quadratures and
+    temporal beats reconstruct the full forward site energy.
+- declaration: Dent.Dynamic.local_balance
+  informal: The site error equals a temporal endpoint difference plus directed transfer
+    minus a nonnegative cost.
+- declaration: Dent.Dynamic.criterion
+  informal: For finite initial support and an origin-centered box covering the
+    full influence region and its quiet outer rim, accumulated surplus is
+    positive exactly when the endpoint drop exceeds the total cost.
+- declaration: Dent.Dynamic.opposite
+  informal: Two free pulse histories give the same source readings everywhere
+    at one sample and opposite errors summed over every origin-centered box of
+    radius at least one.
+- declaration: Dent.Dynamic.no_floor
+  informal: For every compact perturbation, time threshold and positive bound, at
+    some later or equal sample the full signed error is below that bound.
 tags:
 - mathematical-physics
 - lattice
