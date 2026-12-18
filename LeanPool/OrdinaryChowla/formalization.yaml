@@ -1,0 +1,174 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Ordinary Chowla correlations of all orders
+  description: >-
+    For every fixed nonempty finite set of distinct nonnegative shifts, the ordinary average
+    of the corresponding product of Liouville values tends to zero through all integer cutoffs.
+    Every sign pattern on k distinct integer shifts has relative density 2^(-k) in each fixed
+    arithmetic progression. The affine theorem allows real cutoffs, periodic weights and
+    mixed Liouville and Möbius products. The proof also gives a local Gowers uniformity criterion
+    and decay at every growing length up to the starting scale. The proof uses Lean Pool’s
+    theorem on Dirichlet L-functions.
+  authors:
+  - Vlado Vojdanovski
+  responsible_maintainers:
+  - Vlado Vojdanovski
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11N37
+  - 11N32
+  - 11B30
+sources:
+- title: Ordinary Chowla correlations of all orders
+  authors:
+  - Vlado Vojdanovski
+  type: paper
+  relationship: formalizes
+  location: >-
+    Theorem 1, its relative sign-pattern density consequence, the all-orders equivalence
+    in Theorem 2, and the first conclusion of Theorem A.1.
+  note: The manuscript uses Dirichlet GRH. Lean Pool supplies its proof.
+  id: https://github.com/Vlado-V/ordinary-chowla/blob/843dda52c32d74b2e6d7ad7901c478af935a7d9c/paper/chowla.pdf
+- title: The Riemann Hypothesis and Hilbert's Tenth Problem
+  authors:
+  - Sarvadaman Chowla
+  type: book
+  relationship: background
+  location: Gordon and Breach, New York, 1965
+  note: Problem 57 is the source of the conjecture for Liouville values at polynomial arguments.
+- title: The Riemann hypothesis and GRH for Dirichlet L-functions
+  authors:
+  - Levent Alpöge
+  - Luke Sernau
+  - Anthropic contributors
+  id: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact
+  relationship: background
+  location: GRH.LFunction_ne_zero_of_half_lt_re in Lean Pool’s GeneralizedRiemannHypothesis
+    project.
+- title: Quasipolynomial Bounds for Arithmetic Progressions
+  authors:
+  - OpenAI
+  id: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026/paper.pdf
+  type: paper
+  relationship: background
+  note: >-
+    Source of the quantitative inverse theorem and rational nilsequence machinery. The dependent
+    Lean proofs are included in the project.
+- title: An inverse theorem for the Gowers U^{s+1}[N]-norm
+  authors:
+  - Ben Green
+  - Terence Tao
+  - Tamar Ziegler
+  id: https://arxiv.org/abs/1009.3998
+  type: paper
+  relationship: background
+  note: Background on the detection of interval uniformity by nilsequences.
+related_formalizations:
+- name: Vlado Vojdanovski’s ordinary Chowla formalization
+  id: https://github.com/Vlado-V/ordinary-chowla/tree/843dda52c32d74b2e6d7ad7901c478af935a7d9c
+  relationship: adapts
+  note: >-
+    The original formalization takes primitive Dirichlet GRH as an argument in four theorems.
+    This port discharges the input with Lean Pool’s nonvanishing theorem.
+- id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Combinatorics/Progressions
+  relationship: adapts
+  note: >-
+    The Progressions directory ports the interval inverse theorem and the rational nilmanifold
+    estimates used in the orbit tests.
+  name: OpenAI arithmetic progressions
+- name: Lean Pool GRH for Dirichlet L-functions
+  id: https://github.com/LeanPool/lean-pool/tree/1da3f88c3b4a400282d2cac172fce4d9d9f5c356/LeanPool/GeneralizedRiemannHypothesis
+  relationship: builds-on
+  note: >-
+    The proof uses GRH.entireL, GRH.analyticAt_entireL, GRH.LSeriesHasSum_mul_vonMangoldt
+    and nonvanishing for all Dirichlet characters, including imprimitive ones.
+- id: https://github.com/anotb/grh-bridge-lean/tree/ab0e8163e21bc233c03754a61094256d8d1bb962
+  relationship: adapts
+  note: >-
+    ErdosGRH adapts the explicit formula and prime estimates. PrimeTwist.Pole and
+    PrimeTwist.TwistedEngine adapt the argument for a translated pole. The entry module
+    records the earlier grh-lean and Mathlib contributions.
+  name: Rahil Banthia’s GRH bridge
+- id: https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  relationship: builds-on
+  note: >-
+    Mathlib supplies the Liouville and Möbius functions, L-functions, harmonic analysis,
+    finite combinatorics and the algebraic framework.
+  name: Mathlib
+status:
+  scope: >-
+    Ordinary averages at every fixed positive order, including real cutoffs in the affine
+    and sign-pattern statements. Shifts, affine forms and the periodic weight are fixed.
+    There is no rate or uniformity in the shifts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: OrdinaryChowla.shifts
+    file: LeanPool/OrdinaryChowla/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OrdinaryChowla.patternsInProgression
+    file: LeanPool/OrdinaryChowla/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OrdinaryChowla.affineRealCutoff
+    file: LeanPool/OrdinaryChowla/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OrdinaryChowla.localCriterionReal
+    file: LeanPool/OrdinaryChowla/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OrdinaryChowla.localUniformityReal
+    file: LeanPool/OrdinaryChowla/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+fidelity:
+  divergences: >-
+    The proof takes limits via ultrafilters, uses finitely many rational models and observable
+    nets, and allows arbitrary polynomial orbits on those models. The affine theorem uses
+    the zero values of Mathlib’s arithmetic functions at zero for nonpositive arguments.
+    The local results use integer window lengths and allow real starting scales.
+    The sharper fixed-order implication in Theorem 2 and the full family of auxiliary
+    nilsequence bounds are outside the listed results.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: >-
+      Codex and parallel Codex agents developed the mathematical argument, prepared the companion
+      manuscript, ported dependencies, wrote and debugged the Lean proofs, and prepared repository
+      documentation. Lean and Lake checked the development.
+  notes: >-
+    Vlado Vojdanovski directed the investigation, supplied source material and chose the
+    mathematical scope. OpenAI Codex also carried out the Lean Pool port.
+review:
+  status: agent-reviewed
+  notes: >-
+    The upstream project records an agent review of the statements. No independent human
+    review or priority claim is asserted. The five listed results have no GRH argument.
+    The challenge exercises are excluded from the verified library.
