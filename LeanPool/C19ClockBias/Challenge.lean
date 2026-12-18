@@ -9,6 +9,7 @@ public import LeanPool.C19ClockBias.Inference
 public import LeanPool.C19ClockBias.Persistence
 public import LeanPool.C19ClockBias.Pulse
 public import LeanPool.C19ClockBias.Reconstruction
+public import LeanPool.C19ClockBias.TransientResult
 meta import LeanPoolLinters.Challenge
 
 /-! # Material clocks and transient C19 inference -/
@@ -83,4 +84,19 @@ public theorem problem_opposite :
 public theorem problem_no_floor :
     ∀ (k : ℕ) (a b : Dynamic.Duo) (t : ℕ) (c : ℝ), 0 < c →
       ∃ n ≥ t, Dynamic.residual k a b n < c :=
+  sorry
+
+open Dent.Transient
+
+public theorem problem_compact_bias :
+    ∀ᶠ t in 𝓝[>] (0 : ℝ),
+      0 < t ∧ Stage1.FreelyEvolves h (fun n => Dent.Dynamic.fields (source t n)) ∧
+      (∀ i, (track t 0).c i = 19 ∧ (track t 1).c i = 19) ∧
+      (∀ i, i ∉ newsupportBox → (track t 0).p i = 0 ∧ (track t 1).p i = 0) ∧
+      measuredEstimate t 35 < 0 ∧ measuredEstimate t 36 < 0 ∧
+      measuredEnergy t 37 = (∑ i ∈ ball,
+        Stage2.nativeEnergy (native (track t 37)) (native (track t 38)) i) ∧
+      0 < measuredEnergy t 37 ∧
+      49034 * measuredEnergy t 37 < measuredEstimate t 37 ∧
+      measuredEstimate t 37 < 49035 * measuredEnergy t 37 :=
   sorry

@@ -6,8 +6,9 @@ Authors: G. D. Partin
 
 /-
 Adapted from gpartin/LeanDarkMatterDerivation at
-ff3e89c54ff99c53441060fed1d428f45a967e46 (aligned results) and
-34b308e4577e994d96ac55c60df7e257d4cfa790 (transverse extension).
+ff3e89c54ff99c53441060fed1d428f45a967e46 (aligned results),
+34b308e4577e994d96ac55c60df7e257d4cfa790 (transverse extension) and
+49269dc11830d26b1fa22b0180ca715ca84a4d72 (compact launch).
 
 MIT License
 
@@ -38,17 +39,18 @@ public import LeanPool.C19ClockBias.Inference
 public import LeanPool.C19ClockBias.Persistence
 public import LeanPool.C19ClockBias.Pulse
 public import LeanPool.C19ClockBias.Reconstruction
+public import LeanPool.C19ClockBias.TransientResult
 
 /-!
 # Material clock reconstruction and opposite inference errors on a C19 lattice
 
-Source: url:https://github.com/gpartin/LeanDarkMatterDerivation/blob/34b308e4577e994d96ac55c60df7e257d4cfa790/DYNAMIC_INFERENCE.md
+Source: url:https://github.com/gpartin/LeanDarkMatterDerivation/blob/49269dc11830d26b1fa22b0180ca715ca84a4d72/V3/SURPLUS.md
 Authors: G. D. Partin
 Status: verified
 Main declarations: `Dent.Inference.scalar_read`, `Dent.Inference.material_window`,
   `Dent.Inference.scalar_witness`, `Dent.Inference.zero_tail`, `Dent.Dynamic.clocks`,
   `Dent.Dynamic.audit`, `Dent.Dynamic.local_balance`, `Dent.Dynamic.criterion`,
-  `Dent.Dynamic.opposite`, `Dent.Dynamic.no_floor`
+  `Dent.Dynamic.opposite`, `Dent.Dynamic.no_floor`, `Dent.Transient.compact_bias`
 Tags: mathematical-physics, lattice, difference-equations
 MSC: 39A12, 65M06
 -/
