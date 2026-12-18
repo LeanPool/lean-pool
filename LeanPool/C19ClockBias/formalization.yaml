@@ -1,11 +1,12 @@
 version: v0.4
 project:
   name: Material clock reconstruction and opposite inference errors on a C19 lattice
-  description: In an aligned, freely evolving two-field lattice, local intensities
-    and squared increments of one field recover the normalized magnitude of the other.
-    Two prepared histories have equal clock estimates but opposite errors relative
-    to local energy. The inferred central source cancels against the surrounding shell.
-    At fixed finite time there is no extra inverse-distance term.
+  description: Three material intensities and two coherent sum intensities recover
+    the radial source in a transverse C19 history. A finite-region balance characterizes
+    the integrated error relative to forward site energy. Equal readings can give
+    opposite errors even after spatial summation. For compact initial data the full
+    error cannot stay uniformly positive forever. In the aligned family the local
+    clock error is compensated by the surrounding shell.
   authors:
   - G. D. Partin
   license: MIT
@@ -14,6 +15,11 @@ classification:
   - 39A12
   - 65M06
 sources:
+- title: Material reconstruction and finite-region bounds for transient C19 source
+    inference
+  id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/34b308e4577e994d96ac55c60df7e257d4cfa790/DYNAMIC_INFERENCE.md
+  relationship: other
+  note: V2 transverse reconstruction, signed balance, pulse and persistence theorems.
 - title: Local clock inference in a freely evolving C19 lattice, V1
   id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/ff3e89c54ff99c53441060fed1d428f45a967e46/README.md
   relationship: other
@@ -33,6 +39,12 @@ status:
   - declaration: Dent.Inference.material_window
   - declaration: Dent.Inference.scalar_witness
   - declaration: Dent.Inference.zero_tail
+  - declaration: Dent.Dynamic.clocks
+  - declaration: Dent.Dynamic.audit
+  - declaration: Dent.Dynamic.local_balance
+  - declaration: Dent.Dynamic.criterion
+  - declaration: Dent.Dynamic.opposite
+  - declaration: Dent.Dynamic.no_floor
 automation:
   methods:
   - method: other
@@ -40,5 +52,6 @@ automation:
     most of the proofs and the port.
 review:
   status: Local review
-  notes: Calibrated local inference at a marked window. No net distant excess or halo
-    claim.
+  notes: The estimates compare a radial readout with native forward energy. The persistence
+    bound covers full spatial support. Gravitational mass and halo formation remain
+    open.
