@@ -8,6 +8,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19ClockBias.FiniteRegion
+public import LeanPool.C19FieldSectors.Stage2.Stencil
 
 /-! # Axis and pair polynomials on a folded C19 patch -/
 
@@ -60,13 +61,14 @@ def B (f : Pair) (j k : K) :=
 
 /-- Integer form of the full C19 difference operator. -/
 def ZL (g : Site → ℤ) (i : Site) :=
-  ∑ d : C19Neighbor, (if d.val < 6 then (2:ℤ) else 1) * (g i - g (nb i d))
+  ∑ d : C19Neighbor, Stage2.Stencil.c19IntegerWeight d * (g i - g (nb i d))
 
 theorem line_lap (f : Axis) (i : Site) : ZL (line f) i = line (A f) i := by
   have h (x : ℤ) : f (fold8 (x-1)) + f (fold8 (x+1)) =
       f (lo (fold8 x)) + f (up (fold8 x)) := by
     rcases folded x with ⟨l, r⟩|⟨l, r⟩ <;> rw [l, r]; ring
-  simp [ZL, line, idx, nb, infiniteGeometry, c19Coord, LeanDirac.c19Coord,
+  unfold ZL Stage2.Stencil.c19IntegerWeight
+  simp [line, idx, nb, infiniteGeometry, c19Coord, LeanDirac.c19Coord,
     Fin.sum_univ_succ, A, ← sub_eq_add_neg]
   linear_combination -6 * h (i 0) -6 * h (i 1) -6 * h (i 2)
 
@@ -86,7 +88,8 @@ theorem raw_eq (f : Pair) (x y : ℤ) : raw f x y = B f (fold8 x) (fold8 y) := b
 theorem pair_lap (f : Pair) (i : Site) : ZL (pairs f) i = pairs (B f) i := by
   unfold pairs idx
   rw [← raw_eq, ← raw_eq, ← raw_eq]
-  simp [ZL, nb, infiniteGeometry, c19Coord, LeanDirac.c19Coord,
+  unfold ZL Stage2.Stencil.c19IntegerWeight
+  simp [nb, infiniteGeometry, c19Coord, LeanDirac.c19Coord,
     Fin.sum_univ_succ, raw, ← sub_eq_add_neg]
   ring
 

@@ -21,7 +21,7 @@ classification:
   - 65M06
 sources:
 - title: A transient regional overestimate at layer 37
-  id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/49269dc11830d26b1fa22b0180ca715ca84a4d72/V3/SURPLUS.md
+  id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/SURPLUS.md
   relationship: other
   note: V3 regional inference theorem. The separate optical probes are outside this port.
 - title: Material reconstruction and finite-region bounds for transient C19 source

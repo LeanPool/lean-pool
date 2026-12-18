@@ -30,16 +30,14 @@ theorem energy_split (x y : Slice) (i : Site) : energy x y i =
     ((wt (x.c i)-361)^6/(4*19^8) + wt (x.c i)*wt (x.p i)/2 + wt (x.p i)^2/4) +
     ∑ d, (c19Weight d/722 * wt (area x i - area x (nb i d)) +
       c19Weight d/2 * wt (x.c (nb i d) - x.c i)) := by
-  have pd (u v : ℂ) : density (difference (px u) (px v)) = wt (v-u) := by
-    simp [density, difference, px, Fin.sum_univ_succ, wt]
-  have cd (u v : ℂ) : density (difference (cz u) (cz v)) = wt (v-u) := by
-    simp [density, difference, cz, Fin.sum_univ_succ, wt]
-  have wd (u v r s : ℂ) :
-      density (difference (wedge (cz u) (px v)) (wedge (cz r) (px s))) = wt (u*v-r*s) := by
-    simp [density, difference, cz, px, wedge, Fin.sum_univ_succ, wt, sub_eq_add_neg, add_comm]
-  norm_num [energy, nativeEnergy, native, Stage1.onsite, Stage1.bond, pd, cd, wd,
-    V37Substrate.chi0, V37Substrate.radialWell, area, nb]
-  simp [density, px, wt, Fin.sum_univ_succ]
+  rw [energy, ← embeddedFields, ← embeddedFields,
+    Dent.Dynamic.transverse (embed x) (embed y)]
+  simp only [sub_self, mul_zero, map_zero, add_zero, add_right_inj,
+    embed, Dent.Dynamic.siteKinetic, Dent.Dynamic.onsiteEnergy,
+    Dent.Dynamic.powerAt, h, Dent.Dynamic.row, Dent.Dynamic.probe, area, wt]
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
 
 /-- Energy divided by the squared launch amplitude, extended continuously
 at zero. The forward kinetic term uses both live fields. -/

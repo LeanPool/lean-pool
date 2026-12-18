@@ -27,7 +27,7 @@ def motion (a : Col) (i : Site) :=
 
 /-- Neighbour material contribution to the leading area energy. -/
 def edges (a : Col) (i : Site) : ℤ :=
-  ∑ d : C19Neighbor, (if d.val < 6 then (2 : ℤ) else 1) *
+  ∑ d : C19Neighbor, Stage2.Stencil.c19IntegerWeight d *
     (line a.u (nb i d) ^ 2 + line a.v (nb i d) ^ 2)
 
 /-- Leading site energy scaled by 722, retaining the forward kinetic cost. -/
@@ -38,19 +38,9 @@ def bill (a : Col) := numerator a Dent.O + ∑ d, numerator a (nb Dent.O d)
 
 /-- Compute the needed forward velocity from the very next free step. -/
 theorem forward {i : Site} (hi : inside 1 i) :
-    361^2 * wt ((series 38 0).p i) = (motion w37 i : ℝ) := by
-  have h37 (j : Site) (e : inside 2 j) := c37 j (inc e (by decide))
-  have pr : (lap (series 37 0).p i).re = line (A w37.u) i := by
-    have t := lift_lap hi (series 37 0).p (line w37.u) 1 Complex.reLm
-      (fun j e => by rw [one_mul]; exact (h37 j e).1)
-    rw [one_mul, line_lap] at t
-    exact t
-  have pi : (lap (series 37 0).p i).im = line (A w37.v) i := by
-    have t := lift_lap hi (series 37 0).p (line w37.v) 1 Complex.imLm
-      (fun j e => by rw [one_mul]; exact (h37 j e).2.1)
-    rw [one_mul, line_lap] at t
-    exact t
-  obtain ⟨_, _, b, c⟩ := quietLayers hi
+    361^2 * wt ((series 38 0).p i) = (motion (dataAt 37) i : ℝ) := by
+  obtain ⟨pr, pi⟩ := materialLaplacian hi (less (certifiedHistory 37 (by decide)) (by decide))
+  obtain ⟨b, c⟩ := quietLayers hi
   have eq : series 38 0 = advance 0 (series 36 0) (series 37 0) := by
     simp only [series, solution]
   obtain ⟨x, y, _⟩ := scalar_step (series 36 0) (series 37 0) i
@@ -62,28 +52,28 @@ theorem forward {i : Site} (hi : inside 1 i) :
   ring
 
 theorem edgeSum {i : Site} (hi : inside 1 i) :
-    (∑ d, c19Weight d * wt ((series 37 0).p (nb i d))) = (edges w37 i : ℝ) := by
+    (∑ d, c19Weight d * wt ((series 37 0).p (nb i d))) = (edges (dataAt 37) i : ℝ) := by
   rw [edges, Int.cast_sum]
   refine Finset.sum_congr rfl fun d _ => ?_
-  obtain ⟨x, y, _⟩ := c37 _ (inc (outer hi d) (by decide))
-  simp [wt, Complex.normSq_apply, x, y, c19Weight, LeanDirac.c19Weight, sq]
+  obtain ⟨x, y, _⟩ := (certifiedHistory 37 (by decide)) _ (inc (outer hi d) (by decide))
+  simp [wt, Complex.normSq_apply, x, y, Stage2.Stencil.c19_weight_is_integer_weight, sq]
 
 theorem costNumerator {i : Site} (hi : inside 1 i) :
-    722 * cost 0 (series 37 0) (series 38 0) i = (numerator w37 i : ℝ) := by
-  rw [cost_zero _ _ _ (quietLayers hi).2.2.2, forward hi, edgeSum hi, numerator]
+    722 * cost 0 (series 37 0) (series 38 0) i = (numerator (dataAt 37) i : ℝ) := by
+  rw [cost_zero _ _ _ (quietLayers hi).2, forward hi, edgeSum hi, numerator]
   push_cast
   rfl
 
-theorem bill_eq : 722 * ledger 37 0 = (bill w37 : ℝ) := by
+theorem bill_eq : 722 * ledger 37 0 = (bill (dataAt 37) : ℝ) := by
   have o : inside 0 Dent.O := by simp [inside, Dent.O]
   rw [ledger, gather, mul_add, costNumerator (inc o (by decide)), Finset.mul_sum, bill,
     Int.cast_add, Int.cast_sum]
   exact congrArg (_ + ·) (Finset.sum_congr rfl fun j _ => costNumerator (outer o j))
 
 theorem comparisonCodes :
-    0 < bill w37 ∧
-    49034 * (361 : ℤ)^37 * bill w37 < 722 * net w37 ∧
-    722 * net w37 < 49035 * (361 : ℤ)^37 * bill w37 := by
+    0 < bill (dataAt 37) ∧
+    49034 * (361 : ℤ)^37 * bill (dataAt 37) < 722 * net (dataAt 37) ∧
+    722 * net (dataAt 37) < 49035 * (361 : ℤ)^37 * bill (dataAt 37) := by
   simp only [bill, net, numerator, edges, C19Neighbor, Fin.sum_univ_succ]
   decide +kernel
 
@@ -94,11 +84,11 @@ theorem strictMargin :
       normalized 37 0 < 49035 * ledger 37 0 := by
   obtain ⟨a, b, c⟩ := comparisonCodes
   have l := bill_eq
-  have n := evaluated c37 (by decide)
+  have n := evaluated (certifiedHistory 37 (by decide)) (by decide)
   have pos : (0 : ℝ) < 722 * 361^37 := by positivity
-  have ee : (722 * 361^37 : ℝ) * ledger 37 0 = 361^37 * (bill w37 : ℝ) := by
+  have ee : (722 * 361^37 : ℝ) * ledger 37 0 = 361^37 * (bill (dataAt 37) : ℝ) := by
     rw [← l]; ring
-  have en : (722 * 361^37 : ℝ) * normalized 37 0 = 722 * (net w37 : ℝ) := by
+  have en : (722 * 361^37 : ℝ) * normalized 37 0 = 722 * (net (dataAt 37) : ℝ) := by
     rw [mul_assoc, n]
   refine ⟨?_, ?_, ?_⟩
   · apply pos_of_mul_pos_right _ (by norm_num : (0 : ℝ) ≤ 722)
@@ -122,12 +112,5 @@ theorem ratioBand : ∀ᶠ t in 𝓝 (0 : ℝ), 0 < t →
   rw [ledger_eq, (observer t 37).1, factor, mul_left_comm 49034, mul_left_comm 49035]
   have z := sq_pos_of_pos ht
   exact ⟨mul_pos z u, mul_lt_mul_of_pos_left v z, mul_lt_mul_of_pos_left w z⟩
-
-theorem regionalSurplus : ∀ᶠ t in 𝓝[>] (0 : ℝ),
-    measuredEnergy t 37 < measuredEstimate t 37 := by
-  have p : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := self_mem_nhdsWithin
-  filter_upwards [p, ratioBand.filter_mono nhdsWithin_le_nhds] with t ht h
-  obtain ⟨a, b, _⟩ := h ht
-  linarith only [a, b]
 
 end Dent.Transient

@@ -8,7 +8,7 @@ Authors: G. D. Partin
 Adapted from gpartin/LeanDarkMatterDerivation at
 ff3e89c54ff99c53441060fed1d428f45a967e46 (aligned results),
 34b308e4577e994d96ac55c60df7e257d4cfa790 (transverse extension) and
-49269dc11830d26b1fa22b0180ca715ca84a4d72 (compact launch).
+6e72565d5a38cbeaca9dd5982748ff7f70b381cc (compact launch).
 
 MIT License
 
@@ -44,7 +44,7 @@ public import LeanPool.C19ClockBias.TransientResult
 /-!
 # Material clock reconstruction and opposite inference errors on a C19 lattice
 
-Source: url:https://github.com/gpartin/LeanDarkMatterDerivation/blob/49269dc11830d26b1fa22b0180ca715ca84a4d72/V3/SURPLUS.md
+Source: url:https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/SURPLUS.md
 Authors: G. D. Partin
 Status: verified
 Main declarations: `Dent.Inference.scalar_read`, `Dent.Inference.material_window`,

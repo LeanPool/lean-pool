@@ -18,9 +18,9 @@ source:
   title: A transient regional overestimate at layer 37
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanDarkMatterDerivation/blob/49269dc11830d26b1fa22b0180ca715ca84a4d72/V3/SURPLUS.md
+  url: https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/SURPLUS.md
   github_repo: gpartin/LeanDarkMatterDerivation
-  commit: 49269dc11830d26b1fa22b0180ca715ca84a4d72
+  commit: 6e72565d5a38cbeaca9dd5982748ff7f70b381cc
 license: MIT
 status: verified
 provenance: AI

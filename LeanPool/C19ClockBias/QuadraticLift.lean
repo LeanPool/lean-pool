@@ -87,9 +87,8 @@ theorem lift_lap {n : ℕ} {i : Site} (hi : inside n i) (F : Field) (g : Site �
   intro d _
   rw [← Complex.real_smul, map_smul, map_sub, smul_eq_mul, mul_left_comm, mul_sub]
   simp only [← show nb i d = infiniteGeometry.neighbor i d from rfl, e i (inc hi (by omega)),
-    e _ (outer hi d), Int.cast_mul, Int.cast_sub, c19Weight, LeanDirac.c19Weight,
-    apply_ite Int.cast]
-  split <;> norm_num
+    e _ (outer hi d), Int.cast_mul, Int.cast_sub,
+    Stage2.Stencil.c19_weight_is_integer_weight]
 
 theorem complex_rows (x y : Slice) (i : Site) :
     let p := y.p i
@@ -122,22 +121,27 @@ theorem scalar_step (x y : Slice) (i : Site) :
   · rw [b]
     norm_num [Complex.mul_re, Complex.mul_im, Complex.div_re, Complex.div_im, Complex.normSq_apply]
 
+/-- Project both material quadratures through one C19 neighbourhood. -/
+theorem materialLaplacian {r n : ℕ} {y : Slice} {v : Col} {i : Site}
+    (hi : inside r i) (hy : holds y n (r + 1) v) :
+    (lap y.p i).re = line (A v.u) i ∧ (lap y.p i).im = line (A v.v) i := by
+  constructor
+  · have t := lift_lap hi y.p (line v.u) 1 Complex.reLm
+      (fun j e => by rw [one_mul]; exact (hy j e).1)
+    rw [one_mul, line_lap] at t
+    exact t
+  · have t := lift_lap hi y.p (line v.v) 1 Complex.imLm
+      (fun j e => by rw [one_mul]; exact (hy j e).2.1)
+    rw [one_mul, line_lap] at t
+    exact t
+
 theorem lift {r n : ℕ} {x y : Slice} {u v w : Col}
     (hx : holds x n r u) (hy : holds y (n + 1) (r + 1) v)
     (cu : ∀ j, goodP u.u v.u w.u j) (cv : ∀ j, goodP u.v v.v w.v j)
     (cd : ∀ j k, goodD n u v w j k) :
     holds (advance 0 x y) (n + 2) r w := by
   intro i hi
-  have pr : (lap y.p i).re = line (A v.u) i := by
-    have t := lift_lap hi y.p (line v.u) 1 Complex.reLm
-      (fun j e => by rw [one_mul]; exact (hy j e).1)
-    rw [one_mul, line_lap] at t
-    exact t
-  have pi : (lap y.p i).im = line (A v.v) i := by
-    have t := lift_lap hi y.p (line v.v) 1 Complex.imLm
-      (fun j e => by rw [one_mul]; exact (hy j e).2.1)
-    rw [one_mul, line_lap] at t
-    exact t
+  obtain ⟨pr, pi⟩ := materialLaplacian hi hy
   have pc : -(38*361^(n + 1))*(lap y.c i).re = pairs (B v.f) i := by
     have t := lift_lap hi y.c (pairs v.f) (-(38*361^(n + 1))) Complex.reLm
       (fun j e => by rw [neg_mul]; exact neg_eq_iff_eq_neg.mpr (hy j e).2.2)

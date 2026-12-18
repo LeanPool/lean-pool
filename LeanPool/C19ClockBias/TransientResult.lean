@@ -36,7 +36,7 @@ theorem compact_bias :
   have p : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := self_mem_nhdsWithin
   filter_upwards [p, windowSigns.filter_mono nhdsWithin_le_nhds,
     ratioBand.filter_mono nhdsWithin_le_nhds] with t ht s v
-  obtain ⟨a, b, _⟩ := s ht
+  obtain ⟨a, b⟩ := s ht
   refine ⟨ht, freeTrack t, newbaseline t, fun _ h => newoutside t h, ?_, ?_,
     (observer t 37).2, v ht⟩
   · rw [(observer t 35).1]

@@ -60,10 +60,6 @@ theorem opens {f : ℝ → ℝ} (hc : Continuous f) (hp : 0 < f 0) :
 /-- The centre and all eighteen C19 neighbours. -/
 def ball : Finset Site := insert O (Finset.univ.image (nb O))
 
-theorem here : O ∈ ball := Finset.mem_insert_self _ _
-theorem member (j) : nb O j ∈ ball :=
-  Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨j, Finset.mem_univ _, rfl⟩)
-
 theorem gather (g : Dent.Site → ℝ) :
     ∑ i ∈ ball, g i = g O + ∑ k, g (nb O k) := by
   have x : O ∉ Finset.univ.image (nb O) := by
