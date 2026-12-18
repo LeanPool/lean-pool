@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A counterexample to the one-relator derived-series conjecture
+  description: Refutes Conjecture 2.7.3 of Linton and Nyberg-Brodda with a two-generator one-relator
+    group. The proof identifies its ω-th derived subgroup and uses a semidirect-product calculation
+    to exclude every proposed witness. Supporting modules develop the Magnus Freiheitssatz, the HNN
+    embedding construction and residual solvability of the free product of a group of order two with
+    an infinite cyclic group.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20F05
+  - 20F16
+sources:
+- title: Counterexamples to a Conjecture on the Derived Series of One-Relator Groups
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273/blob/6f8c152e60fae569780afee9a278aecaa4da254b/RESEARCH_NOTE.pdf
+  location: Pinned Lean solution and the first counterexample in the accompanying research note.
+- title: 'The theory of one-relator groups: history and recent progress'
+  relationship: background
+  id: https://arxiv.org/abs/2501.18306
+  location: Section 2.7.1, Conjecture 2.7.3
+related_formalizations:
+- name: linh-math-proofs/linton-nybergbrodda-2501-18306-c273
+  id: https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273
+  relationship: adapts
+  note: 'Imported source revision: 6f8c152e60fae569780afee9a278aecaa4da254b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LNB2501C273.not_derivedSeriesConjecture
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini
+    - Claude
+  notes: The upstream metadata credits Gemini and Claude with substantial work on the Lean formalization.
+fidelity:
+  divergences: The standalone Baumslag–Gersten argument in the note lies outside the verified Lean
+    scope.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,35 @@
+slug: one-relator-derived-series
+title: A counterexample to the one-relator derived-series conjecture
+summary: Refutes Conjecture 2.7.3 of Linton and Nyberg-Brodda with a two-generator one-relator group.
+  The proof identifies its ω-th derived subgroup and uses a semidirect-product calculation to exclude
+  every proposed witness. Supporting modules develop the Magnus Freiheitssatz, the HNN embedding construction
+  and residual solvability of the free product of a group of order two with an infinite cyclic group.
+branch: combinatorial group theory
+entry_module: LeanPool.OneRelatorDerivedSeries
+authors:
+- Linh V. H. Le
+source:
+  title: Counterexamples to a Conjecture on the Derived Series of One-Relator Groups
+  url: https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273/blob/6f8c152e60fae569780afee9a278aecaa4da254b/RESEARCH_NOTE.pdf
+  github_repo: linh-math-proofs/linton-nybergbrodda-2501-18306-c273
+  commit: 6f8c152e60fae569780afee9a278aecaa4da254b
+  announcement_url: https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273/commit/71a45378a7928cc2b0289c1c608df545ae71a8d1
+  announcement_date: '2026-12-08T08:55:56Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream metadata credits Gemini and Claude with substantial work on the
+  Lean formalization.
+main_declarations:
+- LNB2501C273.not_derivedSeriesConjecture
+main_results:
+- declaration: LNB2501C273.not_derivedSeriesConjecture
+  informal: The universal residual-relator assertion in Conjecture 2.7.3 is false.
+  source_ref: Conjecture 2.7.3 and the verified first counterexample in the pinned Solution.lean.
+tags:
+- one-relator-groups
+- derived-series
+- freiheitssatz
+msc:
+- 20F05
+- 20F16
