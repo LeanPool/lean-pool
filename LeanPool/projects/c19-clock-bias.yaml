@@ -51,18 +51,20 @@ main_results:
   informal: Three consecutive samples of material intensity and coherent sums recover
     the radial substrate response under the transverse step.
 - declaration: Dent.Dynamic.audit
-  informal: With two calibrated substrate layers, spatial quadratures and temporal
-    beats reconstruct the full forward site energy.
+  informal: In a free history with both initial substrate layers fixed at the
+    uniform reference value 19, material intensities, spatial quadratures and
+    temporal beats reconstruct the full forward site energy.
 - declaration: Dent.Dynamic.local_balance
   informal: The site error equals a temporal endpoint difference plus directed transfer
     minus a nonnegative cost.
 - declaration: Dent.Dynamic.criterion
-  informal: For finite initial support and a box covering the entire influence region,
-    accumulated surplus is positive exactly when the endpoint drop exceeds the total
-    cost.
+  informal: For finite initial support and an origin-centered box covering the
+    full influence region and its quiet outer rim, accumulated surplus is
+    positive exactly when the endpoint drop exceeds the total cost.
 - declaration: Dent.Dynamic.opposite
-  informal: Two free pulse histories give the same source readings everywhere at one
-    sample and opposite errors summed over every box of radius at least one.
+  informal: Two free pulse histories give the same source readings everywhere
+    at one sample and opposite errors summed over every origin-centered box of
+    radius at least one.
 - declaration: Dent.Dynamic.no_floor
   informal: For every compact perturbation, time threshold and positive bound, at
     some later or equal sample the full signed error is below that bound.
