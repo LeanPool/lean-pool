@@ -8,6 +8,10 @@ project:
     error cannot stay uniformly positive forever. At release in the aligned family,
     the inferred central source cancels against the inferred source on the neighboring
     shell.
+    For a compact perturbation starting with flat axial data, a static
+    regional estimate changes sign and exceeds positive regional forward
+    energy by a factor between 49034 and 49035 at layer 37 for sufficiently
+    small positive amplitudes.
   authors:
   - G. D. Partin
   license: MIT
@@ -16,6 +20,10 @@ classification:
   - 39A12
   - 65M06
 sources:
+- title: A transient regional overestimate at layer 37
+  id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/SURPLUS.md
+  relationship: other
+  note: V3 regional inference theorem. The separate optical probes are outside this port.
 - title: Material reconstruction and finite-region bounds for transient C19 source
     inference
   id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/34b308e4577e994d96ac55c60df7e257d4cfa790/DYNAMIC_INFERENCE.md
@@ -46,6 +54,7 @@ status:
   - declaration: Dent.Dynamic.criterion
   - declaration: Dent.Dynamic.opposite
   - declaration: Dent.Dynamic.no_floor
+  - declaration: Dent.Transient.compact_bias
 automation:
   methods:
   - method: other

@@ -6,18 +6,21 @@ summary: Three material intensities and two coherent sum intensities recover the
   after spatial summation. For compact initial data the full error cannot stay uniformly
   positive forever. At release in the aligned family, the inferred central source
   cancels against the inferred source on the neighboring shell.
+  For a compact perturbation starting with flat axial data, a static regional
+  estimate changes sign and exceeds positive regional forward energy by a
+  factor between 49034 and 49035 at layer 37 for sufficiently small positive
+  amplitudes.
 branch: mathematical physics
 entry_module: LeanPool.C19ClockBias
 authors:
 - G. D. Partin
 source:
-  title: Material reconstruction and finite-region bounds for transient C19 source
-    inference
+  title: A transient regional overestimate at layer 37
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanDarkMatterDerivation/blob/34b308e4577e994d96ac55c60df7e257d4cfa790/DYNAMIC_INFERENCE.md
+  url: https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/SURPLUS.md
   github_repo: gpartin/LeanDarkMatterDerivation
-  commit: 34b308e4577e994d96ac55c60df7e257d4cfa790
+  commit: 6e72565d5a38cbeaca9dd5982748ff7f70b381cc
 license: MIT
 status: verified
 provenance: AI
@@ -34,6 +37,7 @@ main_declarations:
 - Dent.Dynamic.criterion
 - Dent.Dynamic.opposite
 - Dent.Dynamic.no_floor
+- Dent.Transient.compact_bias
 main_results:
 - declaration: Dent.Inference.scalar_read
   informal: On aligned layers with a live middle sample, three local intensities and
@@ -69,6 +73,11 @@ main_results:
 - declaration: Dent.Dynamic.no_floor
   informal: For every compact perturbation, time threshold and positive bound, at
     some later or equal sample the full signed error is below that bound.
+- declaration: Dent.Transient.compact_bias
+  informal: For a compact perturbation starting with flat axial data, a static
+    regional estimate changes sign and exceeds positive regional forward
+    energy by a factor between 49034 and 49035 at layer 37 for sufficiently
+    small positive amplitudes.
 tags:
 - mathematical-physics
 - lattice
