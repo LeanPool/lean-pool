@@ -1,0 +1,50 @@
+slug: complete-multipartite-list-packing
+title: List packing gaps in complete multipartite graphs
+summary: Formalizes an affirmative answer to Problem 24 of Cambie, Cames van Batenburg, Davies, and
+  Kang. Complete multipartite graphs with m two-vertex parts and d three-vertex parts are (m+d)-choosable
+  when m ≥ 1 and 10d ≤ m+16. For positive m and d they are not (m+⌈4d/3⌉−1)-list-packable. In particular
+  the 62-vertex example with m=25 and d=4 has list packing number at least two above its list chromatic
+  number. The implementation develops list-packing transport and Hall-based coloring constructions.
+branch: graph theory
+entry_module: LeanPool.CompleteMultipartiteListPacking
+authors:
+- Linh V. H. Le
+source:
+  title: Linear Separation Between the List Packing Number and the List Chromatic Number
+  url: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/RESEARCH_NOTE.pdf
+  github_repo: linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24
+  commit: a46e0a1102d88a79cae5f1717e2abfce93c6864e
+  announcement_url: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/commit/000fc9675ec1c0584c3ed3675898b3db3df21cc6
+  announcement_date: '2026-12-07T06:45:49Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream metadata credits Gemini and Claude with substantial work on the
+  Lean formalization.
+main_declarations:
+- CambieBatenburgDaviesKang230301246.existsListPackingGapTwo_true
+- CambieBatenburgDaviesKang230301246.gmdFinGraph_gap_ge_two
+- CambieBatenburgDaviesKang230301246.gmdFinGraph_isChoosable
+- CambieBatenburgDaviesKang230301246.gmdFinGraph_not_isListPackable
+main_results:
+- declaration: CambieBatenburgDaviesKang230301246.existsListPackingGapTwo_true
+  informal: There is a nonempty finite graph whose integral list packing number exceeds its list chromatic
+    number by at least two.
+  source_ref: Problem 24 and the pinned Solution.lean witness with 62 vertices.
+- declaration: CambieBatenburgDaviesKang230301246.gmdFinGraph_gap_ge_two
+  informal: The same gap holds for the stated complete multipartite family.
+  source_ref: Pinned Solution.lean, generalized integral list-packing gap.
+- declaration: CambieBatenburgDaviesKang230301246.gmdFinGraph_isChoosable
+  informal: The complete multipartite graph is (m+d)-choosable when m ≥ 1 and 10d ≤ m+16.
+  source_ref: Pinned Solution.lean, Phase 1–3 choosability bound.
+- declaration: CambieBatenburgDaviesKang230301246.gmdFinGraph_not_isListPackable
+  informal: For positive m and d, this graph fails list packing with m+⌈4d/3⌉−1 colors per vertex
+    list.
+  source_ref: Pinned Solution.lean and MultipartitePacking.lean, palette slot-count argument.
+tags:
+- graph-coloring
+- list-packing
+- hall-marriage-theorem
+msc:
+- 05C15
+- 05C70
