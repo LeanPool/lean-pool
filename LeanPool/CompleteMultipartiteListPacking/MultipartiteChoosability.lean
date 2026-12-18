@@ -163,7 +163,11 @@ lemma card_union3_add_inter {A B C : Finset ℕ} (hdisj3 : ∀ x, ¬ (x ∈ A �
   rw [h0] at h3
   omega
 
-/-! ### Lemma 2 (Erdős–Rubin–Taylor, 1980): `K_{2*n}` is `n`-choosable -/
+/-! ### Choosability of complete multipartite graphs with two-vertex parts
+
+This is the Erdős–Rubin–Taylor choosability result as restated in Lemma 2.1 of the initial
+release note linked in `formalization.yaml`.
+-/
 
 theorem choosable_k2n :
     ∀ (n : ℕ) {L : Fin n × Fin 2 → Finset ℕ},

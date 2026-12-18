@@ -15,7 +15,7 @@ classification:
   - 05C15
   - 05C70
 sources:
-- title: Linear Separation Between the List Packing Number and the List Chromatic Number
+- title: Arbitrarily large gaps between the list packing number and the list chromatic number
   relationship: formalizes
   id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/000fc9675ec1c0584c3ed3675898b3db3df21cc6/NOTE.tex#L63
   location: The 62-vertex example in the initial release note.
@@ -31,13 +31,29 @@ sources:
   relationship: adapts
   id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/MultipartitePacking.lean#L407
   location: not_isListPackable_gmd, the parity-split slot count.
-- title: Revised research note
+- title: Linear Separation Between the List Packing Number and the List Chromatic Number
   relationship: background
   id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/a46e0a1102d88a79cae5f1717e2abfce93c6864e/RESEARCH_NOTE.pdf
   location: Sharper and fractional results discussed in the fidelity note.
+- title: Monotonicity in the initial release note
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/000fc9675ec1c0584c3ed3675898b3db3df21cc6/NOTE.tex#L168-L178
+  location: Lemma 3.1, the integral list-packability monotonicity argument.
+- title: Choosability in graphs
+  relationship: background
+  id: https://www.renyi.hu/~p_erdos/1980-07.pdf#page=27
+  location: Erdős, Rubin and Taylor’s theorem on complete multipartite graphs with two-vertex parts.
+- title: The two-vertex parts lemma in the initial release note
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/000fc9675ec1c0584c3ed3675898b3db3df21cc6/NOTE.tex#L73-L85
+  location: Lemma 2.1, a restatement of the Erdős–Rubin–Taylor result.
+- title: Packing list-colourings
+  relationship: background
+  id: https://arxiv.org/pdf/2110.05230v2#page=15
+  location: Section 3, the vertex-by-vertex Hall extension in the proof of Theorem 9.
 - title: List packing number of bounded degree graphs
   relationship: background
-  id: https://arxiv.org/abs/2303.01246
+  id: https://arxiv.org/abs/2303.01246v1
   location: Section 6, Problem 24
 related_formalizations:
 - name: linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24
@@ -60,8 +76,8 @@ automation:
     - Claude
   notes: The upstream metadata credits Gemini and Claude with substantial work on the Lean formalization.
 fidelity:
-  divergences: The Lean scope is the integral list packing bound and the 62-vertex construction. The
-    note gives stronger fractional bounds, a sharper threshold and a 28-vertex example.
+  divergences: The Lean scope is the integral list packing bound and the 62-vertex construction.
+    The revised note gives stronger fractional bounds, a sharper threshold and a 28-vertex example.
 review:
   status: 'Lean Pool: verified'
   notes: Status recorded in the Lean Pool project card.

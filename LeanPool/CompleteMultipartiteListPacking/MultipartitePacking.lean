@@ -61,7 +61,13 @@ lemma not_isListPackable_transport_equiv {V W P : Type*} (partOf : V → P) (e :
   · exact (hprop α).2 (by simpa [completeMultipartite] using huv)
   · exact hdisj hne (e v)
 
-/-! ### Monotonicity and Finite Upper Bound for List Packability (Lemma 3) -/
+/-! ### Monotonicity and the finite upper bound for list packability
+
+The integral monotonicity argument is Lemma 3.1 of the initial release note. The finite upper
+bound uses the vertex-by-vertex Hall extension from Section 3 of *Packing list-colourings*
+(`arXiv:2110.05230v2`, proof of Theorem 9), specialized to lists. Both sources are linked
+in `formalization.yaml`.
+-/
 
 lemma isChoosable_mono {V : Type*} {G : SimpleGraph V} {k k' : ℕ} (hk : k ≤ k')
     (hc : IsChoosable G k) : IsChoosable G k' := by

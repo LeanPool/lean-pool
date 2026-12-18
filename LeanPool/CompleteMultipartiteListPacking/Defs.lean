@@ -48,11 +48,11 @@ such that `G` is `k`-list-packable. -/
 noncomputable def listPackingNumber {V : Type*} (G : SimpleGraph V) : ℕ :=
   sInf {k : ℕ | 1 ≤ k ∧ IsListPackable G k}
 
-/-- The 4-cycle `C_4` on `Fin 4` (Section 2 & Proposition 10, PDF pp. 2, 6, 16). -/
+/-- The four-cycle `C_4` on `Fin 4`. -/
 def cycle4 : SimpleGraph (Fin 4) :=
   SimpleGraph.fromRel fun u v ↦ (u.val + 1) % 4 = v.val
 
-/-- The `m × m` Rook's graph `K_m □ K_m` on `Fin m × Fin m` (Section 6.1, PDF p. 18). -/
+/-- The `m × m` rooks' graph `K_m □ K_m` from Section 6.1 of `arXiv:2303.01246v1`. -/
 def rookGraph (m : ℕ) : SimpleGraph (Fin m × Fin m) :=
   SimpleGraph.fromRel fun p q ↦ p.1 = q.1 ∨ p.2 = q.2
 
