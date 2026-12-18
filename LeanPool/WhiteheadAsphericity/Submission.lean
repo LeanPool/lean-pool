@@ -14,9 +14,7 @@ challenge_pair
 
 open Topology CyclicTowers.Topology WhiteheadDirect
 
-universe u
-
-public theorem problem_nullhomotopic_of_subcomplex_of_contractible :
+public theorem problem_nullhomotopic_of_subcomplex_of_contractible.{u} :
     ∀ {X E : Type u} [TopologicalSpace X] [T2Space X] [CWComplex (Set.univ : Set X)]
       [TopologicalSpace E] [T2Space E] [CWComplex (Set.univ : Set E)] [ContractibleSpace E]
       (_ : DimLETwo (Set.univ : Set E)) (S : CWComplex.Subcomplex (Set.univ : Set E))
@@ -26,7 +24,7 @@ public theorem problem_nullhomotopic_of_subcomplex_of_contractible :
       (f : C(X, (S : Set E))), f.Nullhomotopic :=
   WhiteheadDirect.nullhomotopic_of_subcomplex_of_contractible
 
-public theorem problem_corollaryB :
+public theorem problem_corollaryB.{u} :
     ∀ {L : Type u} [TopologicalSpace L] [T2Space L]
       [CWComplex (Set.univ : Set L)] [ContractibleSpace L]
       (_ : DimLETwo (Set.univ : Set L)) (K : CWComplex.Subcomplex (Set.univ : Set L)),
@@ -34,7 +32,7 @@ public theorem problem_corollaryB :
         ∀ x : (K : Set L), LocallyIndicable (FundamentalGroup (K : Set L) x) :=
   WhiteheadDirect.corollaryB
 
-public theorem problem_whitehead :
+public theorem problem_whitehead.{u} :
     ∀ {L : Type u} [TopologicalSpace L] [T2Space L] [CWComplex (Set.univ : Set L)]
       (_ : DimLETwo (Set.univ : Set L)) (_ : Aspherical L)
       (K : CWComplex.Subcomplex (Set.univ : Set L)),
