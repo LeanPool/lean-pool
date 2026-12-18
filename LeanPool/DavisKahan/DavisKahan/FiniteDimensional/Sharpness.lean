@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, GPT 5.6 High
 -/
+-- Modified for Lean Pool.
+
 module
 
 import Mathlib.Analysis.Matrix.Hermitian
@@ -115,6 +117,11 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 
 /-- The model two-dimensional space in which the sharpness counterexamples live. -/
 abbrev Plane (𝕜 : Type*) := EuclideanSpace 𝕜 (Fin 2)
+
+private theorem plane_opNorm_eq_singularValues_zero (A : Plane 𝕜 →ₗ[𝕜] Plane 𝕜) :
+    ‖A.toContinuousLinearMap‖ = A.singularValues 0 :=
+  opNorm_eq_singularValues_zero (𝕜 := 𝕜) A (n := 2)
+    finrank_euclideanSpace_fin (Nat.zero_lt_succ 1)
 
 /-- First standard basis vector of the planar model. -/
 noncomputable def e0 : Plane 𝕜 := EuclideanSpace.single 0 1
@@ -340,6 +347,12 @@ position. -/
     modelSubspace_starProjection_e1]
   simp
 
+private theorem plane_sin_sq_add_cos_sq (θ : ℝ) :
+    ((Real.sin θ : 𝕜)) ^ 2 + ((Real.cos θ : 𝕜)) ^ 2 = 1 := by
+  have h := congrArg (fun r : ℝ => (r : 𝕜)) (Real.sin_sq_add_cos_sq θ)
+  push_cast at h
+  exact h
+
 private theorem projection_sub_model_eq_matrix (θ : ℝ) :
     projection (modelSubspace (𝕜 := 𝕜)) -
         projection (rotatedModelSubspace (𝕜 := 𝕜) θ) =
@@ -348,10 +361,7 @@ private theorem projection_sub_model_eq_matrix (θ : ℝ) :
            ((-Real.sin θ * Real.cos θ : ℝ) : 𝕜);
            ((-Real.sin θ * Real.cos θ : ℝ) : 𝕜),
            ((-Real.sin θ ^ 2 : ℝ) : 𝕜)] := by
-  have hpy : ((Real.sin θ : 𝕜)) ^ 2 + ((Real.cos θ : 𝕜)) ^ 2 = 1 := by
-    have h := congrArg (fun r : ℝ => (r : 𝕜)) (Real.sin_sq_add_cos_sq θ)
-    push_cast at h
-    exact h
+  have hpy := plane_sin_sq_add_cos_sq (𝕜 := 𝕜) θ
   apply plane_linearMap_ext
   · -- reduce the projections *before* `e0`/`e1` are unfolded into coordinates
     simp only [LinearMap.sub_apply, projection, ContinuousLinearMap.coe_coe,
@@ -376,10 +386,7 @@ private theorem sinThetaMap_model_eq_matrix (θ : ℝ) :
       Matrix.toEuclideanLin
         !![((Real.sin θ ^ 2 : ℝ) : 𝕜), 0;
            ((-Real.sin θ * Real.cos θ : ℝ) : 𝕜), 0] := by
-  have hpy : ((Real.sin θ : 𝕜)) ^ 2 + ((Real.cos θ : 𝕜)) ^ 2 = 1 := by
-    have h := congrArg (fun r : ℝ => (r : 𝕜)) (Real.sin_sq_add_cos_sq θ)
-    push_cast at h
-    exact h
+  have hpy := plane_sin_sq_add_cos_sq (𝕜 := 𝕜) θ
   apply plane_linearMap_ext
   · -- reduce the projections *before* `e0`/`e1` are unfolded into coordinates
     simp only [sinThetaMap, complementaryProjection, projection,
@@ -405,10 +412,7 @@ private theorem sinTwoAngleOperator_model_eq_matrix (θ : ℝ) :
         (rotatedModelSubspace (𝕜 := 𝕜) θ) =
       Matrix.toEuclideanLin
         !![0, 0; ((Real.sin (2 * θ) : ℝ) : 𝕜), 0] := by
-  have hpy : ((Real.sin θ : 𝕜)) ^ 2 + ((Real.cos θ : 𝕜)) ^ 2 = 1 := by
-    have h := congrArg (fun r : ℝ => (r : 𝕜)) (Real.sin_sq_add_cos_sq θ)
-    push_cast at h
-    exact h
+  have hpy := plane_sin_sq_add_cos_sq (𝕜 := 𝕜) θ
   apply plane_linearMap_ext
   · -- reduce the projections before `e0`/`e1` become coordinates
     simp only [sinTwoAngleOperator, complementaryProjection, projection,
@@ -442,26 +446,31 @@ private theorem projection_sub_model_isSymmetric (θ : ℝ) :
       projection (rotatedModelSubspace (𝕜 := 𝕜) θ)).IsSymmetric :=
   (projection_isSymmetric _).sub (projection_isSymmetric _)
 
+-- The square of a symmetric trace-zero planar matrix is scalar.
+private theorem plane_traceZeroSymmetric_sq (x y : ℝ) :
+    (Matrix.toEuclideanLin !![(x : 𝕜), (y : 𝕜); (y : 𝕜), ((-x : ℝ) : 𝕜)]) ∘ₗ
+      Matrix.toEuclideanLin !![(x : 𝕜), (y : 𝕜); (y : 𝕜), ((-x : ℝ) : 𝕜)] =
+        (((x ^ 2 + y ^ 2 : ℝ) : 𝕜) • LinearMap.id) := by
+  let M : Matrix (Fin 2) (Fin 2) 𝕜 := !![(x : 𝕜), (y : 𝕜); (y : 𝕜), ((-x : ℝ) : 𝕜)]
+  have hmatrix : M * M = ((x ^ 2 + y ^ 2 : ℝ) : 𝕜) • (1 : Matrix (Fin 2) (Fin 2) 𝕜) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [M, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  simpa only [Matrix.toLpLin_mul_same, map_smul, Matrix.toLpLin_one] using
+    congrArg (Matrix.toLpLin 2 2) hmatrix
+
 private theorem projection_sub_model_sq (θ : ℝ) :
     (projection (modelSubspace (𝕜 := 𝕜)) -
         projection (rotatedModelSubspace (𝕜 := 𝕜) θ)) ∘ₗ
       (projection (modelSubspace (𝕜 := 𝕜)) -
         projection (rotatedModelSubspace (𝕜 := 𝕜) θ)) =
       ((((Real.sin θ) ^ 2 : ℝ) : 𝕜) • LinearMap.id) := by
-  have hpy : ((Real.sin θ : 𝕜)) ^ 2 + ((Real.cos θ : 𝕜)) ^ 2 = 1 := by
-    have h := congrArg (fun r : ℝ => (r : 𝕜)) (Real.sin_sq_add_cos_sq θ)
-    push_cast at h
-    exact h
   rw [projection_sub_model_eq_matrix]
-  ext x i
-  fin_cases i <;>
-    simp [Matrix.toLpLin_apply] <;>
-    simp [RCLike.algebraMap_eq_ofReal, Matrix.vecHead,
-      Matrix.vecTail, Function.comp_apply, Fin.succ_zero_eq_one] <;>
-    ring_nf <;>
-    first
-      | linear_combination (((Real.sin θ : 𝕜)) ^ 2 * x.ofLp 0) * hpy
-      | linear_combination (((Real.sin θ : 𝕜)) ^ 2 * x.ofLp 1) * hpy
+  have hscalar : (Real.sin θ ^ 2) ^ 2 + (-Real.sin θ * Real.cos θ) ^ 2 =
+      Real.sin θ ^ 2 := by
+    linear_combination Real.sin θ ^ 2 * Real.sin_sq_add_cos_sq θ
+  have h := plane_traceZeroSymmetric_sq (𝕜 := 𝕜) (Real.sin θ ^ 2) (-Real.sin θ * Real.cos θ)
+  rwa [hscalar] at h
 
 private theorem modelSinThetaPerturbation_isSymmetric (a b θ : ℝ) :
     (modelSinThetaPerturbation (𝕜 := 𝕜) a b θ).IsSymmetric := by
@@ -476,21 +485,14 @@ private theorem modelSinThetaPerturbation_sq (a b θ : ℝ) :
     modelSinThetaPerturbation (𝕜 := 𝕜) a b θ ∘ₗ
       modelSinThetaPerturbation (𝕜 := 𝕜) a b θ =
       (((((b - a) * Real.sin θ) ^ 2 : ℝ) : 𝕜) • LinearMap.id) := by
-  have hpy : ((Real.sin θ : 𝕜)) ^ 2 + ((Real.cos θ : 𝕜)) ^ 2 = 1 := by
-    have h := congrArg (fun r : ℝ => (r : 𝕜)) (Real.sin_sq_add_cos_sq θ)
-    push_cast at h
-    exact h
-  ext x i
-  fin_cases i <;>
-    simp [modelSinThetaPerturbation, Matrix.toLpLin_apply] <;>
-    simp [RCLike.algebraMap_eq_ofReal, Matrix.vecHead,
-      Matrix.vecTail, Function.comp_apply, Fin.succ_zero_eq_one] <;>
-    ring_nf <;>
-    first
-      | linear_combination ((((b : 𝕜) - (a : 𝕜)) ^ 2 *
-          ((Real.sin θ : 𝕜)) ^ 2 * x.ofLp 0) * hpy)
-      | linear_combination ((((b : 𝕜) - (a : 𝕜)) ^ 2 *
-          ((Real.sin θ : 𝕜)) ^ 2 * x.ofLp 1) * hpy)
+  let d := b - a
+  have hscalar : (d * Real.sin θ ^ 2) ^ 2 + (-d * Real.sin θ * Real.cos θ) ^ 2 =
+      (d * Real.sin θ) ^ 2 := by
+    linear_combination (d * Real.sin θ) ^ 2 * Real.sin_sq_add_cos_sq θ
+  have h := plane_traceZeroSymmetric_sq (𝕜 := 𝕜) (d * Real.sin θ ^ 2)
+    (-d * Real.sin θ * Real.cos θ)
+  rw [hscalar] at h
+  simpa only [modelSinThetaPerturbation, neg_mul] using h
 
 private theorem singularValues_sinThetaMap_model
     {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ Real.pi / 2) :
@@ -498,10 +500,7 @@ private theorem singularValues_sinThetaMap_model
       (rotatedModelSubspace (𝕜 := 𝕜) θ)).singularValues =
       pairSingularValues (Real.sin θ) 0 := by
   have hsin : 0 ≤ Real.sin θ := Real.sin_nonneg_of_nonneg_of_le_pi hθ0 (by linarith)
-  have hpy : ((Real.sin θ : 𝕜)) ^ 2 + ((Real.cos θ : 𝕜)) ^ 2 = 1 := by
-    have h := congrArg (fun r : ℝ => (r : 𝕜)) (Real.sin_sq_add_cos_sq θ)
-    push_cast at h
-    exact h
+  have hpy := plane_sin_sq_add_cos_sq (𝕜 := 𝕜) θ
   let A : Matrix (Fin 2) (Fin 2) 𝕜 :=
     !![((Real.sin θ ^ 2 : ℝ) : 𝕜), 0; ((-Real.sin θ * Real.cos θ : ℝ) : 𝕜), 0]
   let B : Matrix (Fin 2) (Fin 2) 𝕜 := !![0, 0; (Real.sin θ : 𝕜), 0]
@@ -531,8 +530,9 @@ private theorem singularValues_projection_sub_model
       projection (rotatedModelSubspace (𝕜 := 𝕜) θ)).singularValues =
       pairSingularValues (Real.sin θ) (Real.sin θ) := by
   have hsin : 0 ≤ Real.sin θ := Real.sin_nonneg_of_nonneg_of_le_pi hθ0 (by linarith)
-  simpa [abs_of_nonneg hsin] using
-    singularValues_eq_abs_pair_of_isSymmetric_sq finrank_euclideanSpace_fin
+  simpa only [abs_of_nonneg hsin] using
+    singularValues_eq_abs_pair_of_isSymmetric_sq (𝕜 := 𝕜) (E := Plane 𝕜)
+      finrank_euclideanSpace_fin
       (EuclideanSpace.basisFun (Fin 2) 𝕜)
       (projection (modelSubspace (𝕜 := 𝕜)) -
         projection (rotatedModelSubspace (𝕜 := 𝕜) θ))
@@ -547,8 +547,9 @@ private theorem singularValues_modelSinThetaPerturbation
   have hsin : 0 ≤ Real.sin θ := Real.sin_nonneg_of_nonneg_of_le_pi hθ0 (by linarith)
   have hprod : 0 ≤ (b - a) * Real.sin θ :=
     mul_nonneg (sub_nonneg.mpr hab.le) hsin
-  simpa [abs_of_nonneg hprod] using
-    singularValues_eq_abs_pair_of_isSymmetric_sq finrank_euclideanSpace_fin
+  simpa only [abs_of_nonneg hprod] using
+    singularValues_eq_abs_pair_of_isSymmetric_sq (𝕜 := 𝕜) (E := Plane 𝕜)
+      finrank_euclideanSpace_fin
       (EuclideanSpace.basisFun (Fin 2) 𝕜)
       (modelSinThetaPerturbation (𝕜 := 𝕜) a b θ)
       ((b - a) * Real.sin θ)
@@ -858,10 +859,9 @@ theorem sinTwoTheta_model_operatorNorm_equality
     (b - a) * ‖(sinTwoAngleOperator (modelSubspace (𝕜 := 𝕜))
         (rotatedModelSubspace (𝕜 := 𝕜) θ)).toContinuousLinearMap‖ =
       2 * ‖(modelSinTwoThetaPerturbation (𝕜 := 𝕜) a b θ).toContinuousLinearMap‖ := by
-  rw [opNorm_eq_singularValues_zero (sinTwoAngleOperator (modelSubspace (𝕜 := 𝕜))
-      (rotatedModelSubspace (𝕜 := 𝕜) θ)) finrank_euclideanSpace_fin (by norm_num),
-    opNorm_eq_singularValues_zero (modelSinTwoThetaPerturbation (𝕜 := 𝕜) a b θ)
-      finrank_euclideanSpace_fin (by norm_num),
+  rw [plane_opNorm_eq_singularValues_zero (sinTwoAngleOperator (modelSubspace (𝕜 := 𝕜))
+      (rotatedModelSubspace (𝕜 := 𝕜) θ)),
+    plane_opNorm_eq_singularValues_zero (modelSinTwoThetaPerturbation (𝕜 := 𝕜) a b θ),
     singularValues_sinTwoAngle_model hθ0 hθ1,
     singularValues_modelSinTwoThetaPerturbation hab hθ0 hθ1]
   simp only [pairSingularValues_zero]
@@ -969,10 +969,10 @@ theorem norm_sinTwoAngle_model_eq_norm_sinAngle_doubled
         (rotatedModelSubspace (𝕜 := 𝕜) θ)).toContinuousLinearMap‖ =
       ‖(sinAngleOperator (modelSubspace (𝕜 := 𝕜))
         (rotatedModelSubspace (𝕜 := 𝕜) (2 * θ))).toContinuousLinearMap‖ := by
-  rw [opNorm_eq_singularValues_zero (sinTwoAngleOperator (modelSubspace (𝕜 := 𝕜))
-      (rotatedModelSubspace (𝕜 := 𝕜) θ)) finrank_euclideanSpace_fin (by norm_num),
-    opNorm_eq_singularValues_zero (sinAngleOperator (modelSubspace (𝕜 := 𝕜))
-      (rotatedModelSubspace (𝕜 := 𝕜) (2 * θ))) finrank_euclideanSpace_fin (by norm_num),
+  rw [plane_opNorm_eq_singularValues_zero (sinTwoAngleOperator (modelSubspace (𝕜 := 𝕜))
+      (rotatedModelSubspace (𝕜 := 𝕜) θ)),
+    plane_opNorm_eq_singularValues_zero (sinAngleOperator (modelSubspace (𝕜 := 𝕜))
+      (rotatedModelSubspace (𝕜 := 𝕜) (2 * θ))),
     singularValues_sinTwoAngle_model hθ0 hθ1,
     singularValues_sinAngle_model (𝕜 := 𝕜) (by linarith) (by linarith)]
   simp only [pairSingularValues_zero]
@@ -1051,8 +1051,7 @@ theorem sinTheta_constant_optimal :
   -- read the norm off the singular values rather than off a component
   have hpos : 0 < ‖(modelSinThetaPerturbation (𝕜 := 𝕜) 0 1
       (Real.pi/6)).toContinuousLinearMap‖ := by
-    rw [opNorm_eq_singularValues_zero _ finrank_euclideanSpace_fin
-        (by norm_num),
+    rw [plane_opNorm_eq_singularValues_zero,
       singularValues_modelSinThetaPerturbation (𝕜 := 𝕜) (by norm_num)
         (by positivity) (by linarith [Real.pi_pos]),
       pairSingularValues_zero, Real.sin_pi_div_six]
@@ -1086,8 +1085,7 @@ theorem sinTwoTheta_constant_optimal :
     (by norm_num) (by positivity) (by linarith [Real.pi_pos])
   have hpos : 0 < ‖(modelSinTwoThetaPerturbation (𝕜 := 𝕜) 0 1
       (Real.pi/8)).toContinuousLinearMap‖ := by
-    rw [opNorm_eq_singularValues_zero _ finrank_euclideanSpace_fin
-        (by norm_num),
+    rw [plane_opNorm_eq_singularValues_zero,
       singularValues_modelSinTwoThetaPerturbation (𝕜 := 𝕜) (by norm_num)
         (by positivity) (by linarith [Real.pi_pos]),
       pairSingularValues_zero]
@@ -1119,7 +1117,7 @@ theorem tanTheta_constant_optimal :
     Real.tan_pos_of_pos_of_lt_pi_div_two (by positivity) (by linarith)
   have hpos : 0 < ‖(modelTanThetaPerturbation (𝕜 := 𝕜) 0 1
       (Real.pi / 6)).toContinuousLinearMap‖ := by
-    rw [opNorm_eq_singularValues_zero _ finrank_euclideanSpace_fin (by norm_num),
+    rw [plane_opNorm_eq_singularValues_zero,
       singularValues_modelTanThetaPerturbation (𝕜 := 𝕜) (by norm_num) htan.le,
       pairSingularValues_zero]
     nlinarith
@@ -1146,7 +1144,7 @@ theorem tanTwoTheta_constant_optimal :
     Real.tan_pos_of_pos_of_lt_pi_div_two (by positivity) (by linarith)
   have hpos : 0 < ‖(modelTanTwoThetaPerturbation (𝕜 := 𝕜) 0 1
       (Real.pi / 8)).toContinuousLinearMap‖ := by
-    rw [opNorm_eq_singularValues_zero _ finrank_euclideanSpace_fin (by norm_num),
+    rw [plane_opNorm_eq_singularValues_zero,
       singularValues_modelTanTwoThetaPerturbation (𝕜 := 𝕜) (by norm_num) htan.le,
       pairSingularValues_zero]
     nlinarith
@@ -1418,12 +1416,6 @@ operator below, so each verification reduces to two eigenvector equations. -/
 /-- The unit vector completing `uθ θ` to the rotated orthonormal frame of the plane. -/
 noncomputable def vθ (θ : ℝ) : Plane 𝕜 :=
   -(Real.sin θ : 𝕜) • e0 + (Real.cos θ : 𝕜) • e1
-
-private theorem plane_sin_sq_add_cos_sq (θ : ℝ) :
-    ((Real.sin θ : 𝕜)) ^ 2 + ((Real.cos θ : 𝕜)) ^ 2 = 1 := by
-  have h := congrArg (fun r : ℝ => (r : 𝕜)) (Real.sin_sq_add_cos_sq θ)
-  push_cast at h
-  exact h
 
 /-- The complementary frame vector is the generator rotated by a further quarter turn.  Stating
 it this way transports every `uθ` lemma to `vθ` instead of repeating the computations. -/
@@ -1858,32 +1850,23 @@ theorem modelRotatedOffDiagonal_apply_vθ (r θ : ℝ) :
 private theorem modelRotatedOffDiagonal_sq (r θ : ℝ) :
     modelRotatedOffDiagonal (𝕜 := 𝕜) r θ ∘ₗ modelRotatedOffDiagonal (𝕜 := 𝕜) r θ =
       ((((r ^ 2 : ℝ)) : 𝕜) • LinearMap.id) := by
-  have hpy := plane_sin_sq_add_cos_sq (𝕜 := 𝕜) (2 * θ)
-  ext x i
-  fin_cases i <;>
-    simp [modelRotatedOffDiagonal, Matrix.toLpLin_apply] <;>
-    simp [RCLike.algebraMap_eq_ofReal, Matrix.vecHead,
-      Matrix.vecTail, Function.comp_apply, Fin.succ_zero_eq_one] <;>
-    ring_nf <;>
-    simp only [mul_comm θ 2] <;>
-    first
-      | linear_combination ((r : 𝕜) ^ 2 * x.ofLp 0) * hpy
-      | linear_combination (-((r : 𝕜) ^ 2 * x.ofLp 0)) * hpy
-      | linear_combination ((r : 𝕜) ^ 2 * x.ofLp 1) * hpy
+  rw [modelRotatedOffDiagonal]
+  have hscalar : (r * Real.sin (2 * θ)) ^ 2 + (-(r * Real.cos (2 * θ))) ^ 2 = r ^ 2 := by
+    linear_combination r ^ 2 * Real.sin_sq_add_cos_sq (2 * θ)
+  have h := plane_traceZeroSymmetric_sq (𝕜 := 𝕜) (r * Real.sin (2 * θ)) (-(r * Real.cos (2 * θ)))
+  rwa [hscalar] at h
+
 private theorem singularValues_modelRotatedOffDiagonal (r θ : ℝ) :
     (modelRotatedOffDiagonal (𝕜 := 𝕜) r θ).singularValues =
       pairSingularValues |r| |r| :=
-  singularValues_eq_abs_pair_of_isSymmetric_sq finrank_euclideanSpace_fin
-    (EuclideanSpace.basisFun (Fin 2) 𝕜)
+  singularValues_eq_abs_pair_of_isSymmetric_sq (𝕜 := 𝕜) (E := Plane 𝕜)
+    finrank_euclideanSpace_fin (EuclideanSpace.basisFun (Fin 2) 𝕜)
     (modelRotatedOffDiagonal (𝕜 := 𝕜) r θ) r
     (modelRotatedOffDiagonal_isSymmetric r θ) (modelRotatedOffDiagonal_sq r θ)
 private theorem norm_eq_of_singularValues_eq {A B : Plane 𝕜 →ₗ[𝕜] Plane 𝕜}
     (h : A.singularValues = B.singularValues) :
     ‖A.toContinuousLinearMap‖ = ‖B.toContinuousLinearMap‖ := by
-  rw [opNorm_eq_singularValues_zero (𝕜 := 𝕜) A (n := 2)
-      finrank_euclideanSpace_fin (by norm_num),
-    opNorm_eq_singularValues_zero (𝕜 := 𝕜) B (n := 2)
-      finrank_euclideanSpace_fin (by norm_num), h]
+  rw [plane_opNorm_eq_singularValues_zero A, plane_opNorm_eq_singularValues_zero B, h]
 
 /-! ### The `tan Θ` model as an admissible perturbation pair -/
 

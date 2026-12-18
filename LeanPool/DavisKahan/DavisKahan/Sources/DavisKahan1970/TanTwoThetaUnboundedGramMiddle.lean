@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, Claude Opus 5
 -/
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DavisKahan.DavisKahan.Sources.DavisKahan1970.TanTwoThetaUnboundedGramBridge
@@ -672,7 +674,7 @@ theorem gap_mul_sum_tangent_le_kyFan_of_approximateDoubleAngleEigenfamily
         have hcc : c * kyFanApproximationGauge n (reflectionResidualCorner U B) ≤
             c ^ 2 * kyFanApproximationGauge n (reflectionResidualCorner U B) :=
           mul_le_mul_of_nonneg_right hcsq hG0
-        nlinarith [hsum1, hsum2, hcc]
+        nlinarith only [hsum1, hsum2, hcc]
 
 /-! ### Checkpoint C3: the passages `ρ → 0` at fixed `τ`, then `θ → 0` -/
 
@@ -944,10 +946,8 @@ theorem gap_mul_sum_tanArcsin_le_two_mul_kyFan_add_of_cutoff
     le_of_lt (approximationNumber_gt_of_lt_leadingCount X k θ j.isLt)
   have hκq : ∀ j : Fin m, κ ^ 2 ≤ 1 - q j ^ 2 := by
     intro j
-    have h := har (j : ℕ)
-    have h0 := ha0 (j : ℕ)
     rw [hκsq]
-    nlinarith
+    exact sub_le_sub_left (pow_le_pow_left₀ (ha0 _) (har _) 2) 1
   have heig : ∀ j : Fin m,
       ‖Ω.toProj (U.offDiagonalPart Z (U.offDiagonalPart Z (y j))) -
         ((q j ^ 2 : ℝ) : ℂ) • y j‖ ≤ ρ * q j / 4 :=
@@ -963,18 +963,16 @@ theorem gap_mul_sum_tanArcsin_le_two_mul_kyFan_add_of_cutoff
   have hA1 : (1 : ℝ) ≤ 1 + 3 * (k : ℝ) * (ρ / 4) / (θ ^ 2 * κ ^ 2) := by
     have hnn : (0 : ℝ) ≤ 3 * (k : ℝ) * (ρ / 4) / (θ ^ 2 * κ ^ 2) := by positivity
     linarith
-  have hc1 : 1 ≤ c := by nlinarith [hcsq, hc0, hA1]
+  have hc1 : 1 ≤ c := (sq_le_sq₀ zero_le_one hc0).mp (by
+    simpa only [one_pow, hcsq] using hA1)
   have hcm : 1 + 3 * (m : ℝ) * (ρ / 4) / (θ ^ 2 * κ ^ 2) ≤ c ^ 2 := by
     rw [hcsq]
     have hmkR : (m : ℝ) ≤ (k : ℝ) := Nat.cast_le.mpr hmk
-    have hden : (0 : ℝ) < θ ^ 2 * κ ^ 2 := by positivity
-    have hnum : 3 * (m : ℝ) * (ρ / 4) ≤ 3 * (k : ℝ) * (ρ / 4) := by
-      nlinarith [hρ.le]
-    have hdiv : 3 * (m : ℝ) * (ρ / 4) / (θ ^ 2 * κ ^ 2) ≤
-        3 * (k : ℝ) * (ρ / 4) / (θ ^ 2 * κ ^ 2) := by
-      rw [div_le_div_iff₀ hden hden]
-      nlinarith [hnum, hden]
-    linarith
+    have hnum : 3 * (m : ℝ) * (ρ / 4) ≤ 3 * (k : ℝ) * (ρ / 4) :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hmkR (by norm_num)) (by positivity)
+    have hden : 0 ≤ θ ^ 2 * κ ^ 2 := mul_nonneg (sq_nonneg θ) (sq_nonneg κ)
+    exact add_le_add_right (div_le_div_of_nonneg_right hnum hden) 1
   have hmain := gap_mul_sum_tangent_le_kyFan_of_approximateDoubleAngleEigenfamily
     hred hB hZsa hZ2 hZdom hZcomm hUa hUb hτ Ω hyon hyΩ hρ.le hθ hθ1.le hκ hκ1
     hqθ hκq heig hc1 hcm

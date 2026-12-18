@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, OpenAI GPT-5.6 Thinking
 -/
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DavisKahan.DavisKahan.BoundedOperator.IsometricRangeProjection
@@ -191,14 +193,9 @@ theorem isometricRangeCrossBlock_mem
   let := rangeHasOrthogonalProjection X hX
   let V : Submodule ℂ H := LinearMap.range X.toLinearMap
   rw [isometricRangeCrossBlock_eq_projectedResidual_comp_adjoint A X M hX]
-  exact N.comp_mem Vᗮ.starProjection X.adjoint hR
+  exact N.comp_mem (E := F) (F := H) (G := H) (H := H) (A := residual A X M)
+    Vᗮ.starProjection X.adjoint hR
 
--- The two-sided contraction estimate has to unify a triple composition against the
--- goal *through* `gaugeReal`, which is a reducible `abbrev` over
--- `(OperatorIdealFamily.gauge _).toReal`, so `isDefEq` unfolds the whole gauge chain on
--- both sides.  The neighbouring `comp_mem` call is cheap because it compares `Prop`s;
--- this one compares two real-valued gauge applications.  Explicit space arguments cut
--- the search but not enough.
 /-- Rectangular ideal gauge of the exact-range cross block is bounded by the
 trial residual gauge. -/
 theorem gauge_isometricRangeCrossBlock_le

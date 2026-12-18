@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, OpenAI GPT-5.6 Thinking
 -/
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DavisKahan.DavisKahan.OperatorIdeal.ApproximationNumbers.ScalarGeneric
@@ -464,9 +466,8 @@ theorem min_le_approximationNumber_continuousOrthogonalBlockSum
         apply pow_le_pow_left₀ (mul_nonneg hμ0 (norm_nonneg _)) hB2
       have hx1n : ‖x.fst‖ = ‖(WithLp.ofLp x).1‖ := rfl
       have hx2n : ‖x.snd‖ = ‖(WithLp.ofLp x).2‖ := rfl
-      rw [hx1n, hx2n]
-      nlinarith [e1, e2, mul_pow μ ‖(WithLp.ofLp x).1‖ 2,
-        mul_pow μ ‖(WithLp.ofLp x).2‖ 2]
+      rw [hx1n, hx2n, mul_add, ← mul_pow, ← mul_pow]
+      exact add_le_add e1 e2
     exact le_of_sq_le_sq hsq (norm_nonneg _)
   have hfinal : m < (T.approximationNumber (i + j + 1) : ℝ) :=
     (lt_approximationNumber_iff_exists_finiteDimensional_lowerBound
