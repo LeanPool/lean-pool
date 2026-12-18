@@ -8,6 +8,7 @@ Authors: OpenAI
 
 module
 
+public import LeanPool.OrdinaryChowla.Progressions.Estimates.DiagonalWrapComparison
 public import LeanPool.OrdinaryChowla.Progressions.Estimates.QuarticRootExchange
 public import LeanPool.OrdinaryChowla.Progressions.Linear.MixedSumKernelCorrelation
 
@@ -220,8 +221,7 @@ variable {s : ℕ} {p : ℝ} (W : NativeMultidegreeNilcharacter (fun _ : MixedRe
 
 /-- Diagonal component times the conjugate of another at the shifted position. -/
 noncomputable def mixedDiagonalDerivative (a : Fin W.outputDim × Fin W.outputDim)
-    (x : Fin 2 → ℤ) : ℂ :=
-  W.eval a.1 (fun _ => x 1) * star (W.eval a.2 (fun _ => x 1 + x 0))
+    (x : Fin 2 → ℤ) : ℂ := W.diagonalDerivative a x
 
 /-- Conjugated tensor product over corners other than the all-zero corner. -/
 noncomputable def mixedNonconstantTensor (a : MixedNonconstantCorner s → Fin W.outputDim)
@@ -229,9 +229,8 @@ noncomputable def mixedNonconstantTensor (a : MixedNonconstantCorner s → Fin W
   star (∏ v, W.eval (a v) (mixedDiagonalCorner v.val x))
 
 theorem mixedDiagonalDerivative_norm (a : Fin W.outputDim × Fin W.outputDim)
-    (x : Fin 2 → ℤ) : ‖W.mixedDiagonalDerivative a x‖ ≤ 1 := by
-  rw [mixedDiagonalDerivative, norm_mul, norm_star]
-  exact (mul_le_of_le_one_left (norm_nonneg _) (W.norm_eval _ _)).trans (W.norm_eval _ _)
+    (x : Fin 2 → ℤ) : ‖W.mixedDiagonalDerivative a x‖ ≤ 1 :=
+  W.diagonalDerivative_norm a x
 
 theorem mixedNonconstantTensor_norm (a : MixedNonconstantCorner s → Fin W.outputDim)
     (x : Fin 2 → ℤ) : ‖W.mixedNonconstantTensor a x‖ ≤ 1 := by
@@ -239,9 +238,8 @@ theorem mixedNonconstantTensor_norm (a : MixedNonconstantCorner s → Fin W.outp
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun _ _ => W.norm_eval _ _)
 
 theorem mixedDiagonalDerivative_unit (x : Fin 2 → ℤ) :
-    ∑ a, ‖W.mixedDiagonalDerivative a x‖ ^ 2 = 1 := by
-  simp only [mixedDiagonalDerivative, Fintype.sum_prod_type, norm_mul, norm_star,
-    mul_pow, ← Finset.mul_sum, W.unit_eval, mul_one]
+    ∑ a, ‖W.mixedDiagonalDerivative a x‖ ^ 2 = 1 :=
+  W.diagonalDerivative_unit x
 
 theorem mixedNonconstantTensor_unit (x : Fin 2 → ℤ) :
     ∑ a : MixedNonconstantCorner s → Fin W.outputDim, ‖W.mixedNonconstantTensor a x‖ ^ 2 = 1 := by
@@ -299,7 +297,8 @@ theorem exists_mixed_diagonal_derivative_equivalence (s : ℕ) :
       (fun x => W.mixedDiagonalDerivative a x * star (W.mixedNonconstantTensor b x)) := by
     funext x
     rw [htensor]
-    simp only [mixedDiagonalDerivative, mixedNonconstantTensor, star_mul, star_star]
+    simp only [mixedDiagonalDerivative, diagonalDerivative, mixedNonconstantTensor,
+      star_mul, star_star]
     ring
   exact ⟨heq ▸ F.conjugate.mono hcost⟩
 
@@ -452,60 +451,41 @@ variable {s : ℕ} {p : ℝ} (W : NativeMultidegreeNilcharacter (fun _ : MixedRe
 /-- Mixed diagonal derivative using cyclic addition at the shifted argument. -/
 noncomputable def mixedCyclicDiagonalDerivative {N : ℕ}
     (a : Fin W.outputDim × Fin W.outputDim) (x : Fin 2 → ZMod N) : ℂ :=
-  W.eval a.1 (fun _ => ((x 1).val : ℤ)) *
-    star (W.eval a.2 (fun _ => ((x 0 + x 1).val : ℤ)))
+  W.cyclicDiagonalDerivative a x
 
 theorem mixedCyclicDiagonalDerivative_norm {N : ℕ}
     (a : Fin W.outputDim × Fin W.outputDim) (x : Fin 2 → ZMod N) :
-    ‖W.mixedCyclicDiagonalDerivative a x‖ ≤ 1 := by
-  rw [mixedCyclicDiagonalDerivative, norm_mul, norm_star]
-  exact (mul_le_of_le_one_left (norm_nonneg _) (W.norm_eval _ _)).trans (W.norm_eval _ _)
+    ‖W.mixedCyclicDiagonalDerivative a x‖ ≤ 1 :=
+  W.cyclicDiagonalDerivative_norm a x
 
 theorem mixedCyclicDiagonalDerivative_unit {N : ℕ}
     (x : Fin 2 → ZMod N) :
-    ∑ a : Fin W.outputDim × Fin W.outputDim, ‖W.mixedCyclicDiagonalDerivative a x‖ ^ 2 = 1 := by
-  simp only [mixedCyclicDiagonalDerivative, Fintype.sum_prod_type, norm_mul, norm_star,
-    mul_pow, ← Finset.mul_sum, W.unit_eval, mul_one]
+    ∑ a : Fin W.outputDim × Fin W.outputDim, ‖W.mixedCyclicDiagonalDerivative a x‖ ^ 2 = 1 :=
+  W.cyclicDiagonalDerivative_unit x
 
 /-- Mixed diagonal derivative with one period subtracted at the shifted argument. -/
 noncomputable def mixedWrappedDiagonalDerivative (N : ℕ)
     (a : Fin W.outputDim × Fin W.outputDim) (x : Fin 2 → ℤ) : ℂ :=
-  W.eval a.1 (fun _ => x 1) * star (W.eval a.2 (fun _ => x 1 + x 0 - N))
+  W.wrappedDiagonalDerivative N a x
 
 /-- Contraction comparing the wrapped and unwrapped values at the common shifted input. -/
 noncomputable def mixedDiagonalWrapCoefficient (N : ℕ) (j k : Fin W.outputDim)
     (x : Fin 2 → ℤ) : ℂ :=
-  W.eval k (fun _ => x 1 + x 0) * star (W.eval j (fun _ => x 1 + x 0 - N))
+  W.diagonalWrapCoefficient N j k x
 
 theorem mixedWrappedDiagonalDerivative_norm (N : ℕ) (a : Fin W.outputDim × Fin W.outputDim)
-    (x : Fin 2 → ℤ) : ‖W.mixedWrappedDiagonalDerivative N a x‖ ≤ 1 := by
-  simp only [mixedWrappedDiagonalDerivative, norm_mul, norm_star]
-  exact (mul_le_of_le_one_left (norm_nonneg _) (W.norm_eval _ _)).trans (W.norm_eval _ _)
+    (x : Fin 2 → ℤ) : ‖W.mixedWrappedDiagonalDerivative N a x‖ ≤ 1 :=
+  W.wrappedDiagonalDerivative_norm N a x
 
 theorem mixedDiagonalWrapCoefficient_norm (N : ℕ) (j k : Fin W.outputDim)
-    (x : Fin 2 → ℤ) : ‖W.mixedDiagonalWrapCoefficient N j k x‖ ≤ 1 := by
-  simp only [mixedDiagonalWrapCoefficient, norm_mul, norm_star]
-  exact (mul_le_of_le_one_left (norm_nonneg _) (W.norm_eval _ _)).trans (W.norm_eval _ _)
+    (x : Fin 2 → ℤ) : ‖W.mixedDiagonalWrapCoefficient N j k x‖ ≤ 1 :=
+  W.diagonalWrapCoefficient_norm N j k x
 
 theorem mixedWrappedDiagonalDerivative_resolution (N : ℕ)
     (a : Fin W.outputDim × Fin W.outputDim) (x : Fin 2 → ℤ) :
     W.mixedWrappedDiagonalDerivative N a x =
-      ∑ k, W.mixedDiagonalWrapCoefficient N a.2 k x * W.mixedDiagonalDerivative (a.1, k) x := by
-  have h := complex_unit_vector_resolution
-    (fun k => W.eval k (fun _ => x 1 + x 0)) (W.unit_eval _)
-    (star (W.eval a.2 (fun _ => x 1 + x 0 - N)))
-  calc
-    _ = W.eval a.1 (fun _ => x 1) *
-        ∑ k, (star (W.eval a.2 (fun _ => x 1 + x 0 - N)) *
-          star (W.eval k (fun _ => x 1 + x 0))) * W.eval k (fun _ => x 1 + x 0) := by
-      rw [← h]
-      rfl
-    _ = _ := by
-      rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro k _
-      simp only [mixedDiagonalWrapCoefficient, mixedDiagonalDerivative]
-      ring
+      ∑ k, W.mixedDiagonalWrapCoefficient N a.2 k x * W.mixedDiagonalDerivative (a.1, k) x :=
+  W.wrappedDiagonalDerivative_eq_sum N a x
 
 theorem mixedCyclicDiagonalDerivative_branches {N : ℕ} [NeZero N]
     (a : Fin W.outputDim × Fin W.outputDim) (x : Fin 2 → ZMod N) :
@@ -513,19 +493,8 @@ theorem mixedCyclicDiagonalDerivative_branches {N : ℕ} [NeZero N]
       (1 - (cyclicCarry (x 0) (x 1) : ℂ)) *
           W.mixedDiagonalDerivative a (fun z => ((x z).val : ℤ)) +
         (cyclicCarry (x 0) (x 1) : ℂ) *
-          W.mixedWrappedDiagonalDerivative N a (fun z => ((x z).val : ℤ)) := by
-  have hval := cyclic_representative_add (x 0) (x 1)
-  have hlt := (x 0).val_lt
-  by_cases hw : N ≤ (x 0).val + (x 1).val
-  · have hcut : N - (x 0).val ≤ (x 1).val := by omega
-    simp only [cyclicCarry, hw, ite_true, Complex.ofReal_one, sub_self, zero_mul, one_mul, zero_add,
-      mixedCyclicDiagonalDerivative, mixedWrappedDiagonalDerivative]
-    rw [hval, ite_eq_left hcut]
-  · have hcut : ¬N - (x 0).val ≤ (x 1).val := by omega
-    simp only [cyclicCarry, hw, ite_false, Complex.ofReal_zero, sub_zero, zero_mul, one_mul,
-      add_zero,
-      mixedCyclicDiagonalDerivative, mixedDiagonalDerivative]
-    rw [hval, ite_eq_right hcut, sub_zero]
+          W.mixedWrappedDiagonalDerivative N a (fun z => ((x z).val : ℤ)) :=
+  W.cyclicDiagonalDerivative_eq_branches a x
 
 theorem exists_mixedDiagonalWrapCoefficient_expansion (s : ℕ) :
     ∃ C : ℕ, 2 ≤ C ∧ ∀ {p : ℝ}
@@ -533,22 +502,9 @@ theorem exists_mixedDiagonalWrapCoefficient_expansion (s : ℕ) :
       (j k : Fin W.outputDim),
       Nonempty (NativeIntegerExpansion (fun _ : Fin 2 => 1) (s + 2) ((p + C) ^ C)
         (W.mixedDiagonalWrapCoefficient N j k)) := by
-  obtain ⟨C, hC, htranslate⟩ := exists_multidegree_integer_translation (s + 2)
-  refine ⟨C, hC, ?_⟩
-  intro p W N j k
-  let A : MixedReplicatedIndex (s + 2) → ((Fin 2 → ℤ) →+ ℤ) := fun _ =>
-    { toFun := fun x => x 1 + x 0, map_zero' := by simp,
-      map_add' := fun x y => by simp only [Pi.add_apply]; ring }
-  obtain ⟨F⟩ := (htranslate (fun _ : MixedReplicatedIndex (s + 2) => 1) (mixedReplicated_totalDegree
-    (s + 1)) W 0 (fun _ => -(N : ℤ))).expansion k j
-  have H := F.linearPullbackHom A
-  have heq : (fun x : Fin 2 → ℤ => W.eval k ((fun l => A l x) + 0) *
-      star (W.eval j ((fun l => A l x) + fun _ => -(N : ℤ)))) =
-      W.mixedDiagonalWrapCoefficient N j k := by
-    funext x
-    simp only [add_zero, mixedDiagonalWrapCoefficient, sub_eq_add_neg]
-    rfl
-  exact ⟨heq ▸ H⟩
+  obtain ⟨C, hC, hexpand⟩ := exists_diagonalWrapCoefficient_expansion_of_totalDegree (s + 2)
+  exact ⟨C, hC, hexpand (fun _ : MixedReplicatedIndex (s + 2) => 1)
+    (mixedReplicated_totalDegree (s + 1))⟩
 
 end Erdos3.NativeMultidegreeNilcharacter
 

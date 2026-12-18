@@ -92,12 +92,6 @@ theorem Fit.recoverMean (hf : Fit u (4 * P) f (t ^ 2)) (ht : 0 < t)
       simp only [not_nonempty_iff_eq_empty.mp h, expect_empty]
       positivity
 
-private theorem I_average_shift_eq {α : Type*} (u : Cut) (b : ℕ) {g : Obs}
-    (hg : Bdd g) (s : Finset α) (hs : s.Nonempty) (v : α → ℕ) :
-    I u b (fun X n => 𝔼 i ∈ s, g X (n + v i)) = I u b g := by
-  rw [I_expect u b s (fun i X n => g X (n + v i)) (fun i _ => hg.comp (· + v i))]
-  simp only [I_shift u b hg, expect_const hs]
-
 /-- Sliding the marked error over a word of length P costs nothing. -/
 theorem Fit.recoverMean_shift (hf : Fit u (4 * P) f (t ^ 2)) (ht : 0 < t)
     (hP : 0 < P) (hC : UnitBound C) :
@@ -105,7 +99,7 @@ theorem Fit.recoverMean_shift (hf : Fit u (4 * P) f (t ^ 2)) (ht : 0 < t)
       markMean P X (n + v) * |C X (n + v) + f X (n + v)|) ≤
       (2 * P : ℝ) * (recoveryCost u P f C + 3 * t) := by
   have h := (reads_markMean P).bdd.mul (hC.bdd.add hf.bound.bdd).abs
-  rw [I_average_shift_eq u _ h (range P) ⟨0, mem_range.mpr hP⟩ (fun i => i)]
+  rw [I_average_shift u _ h (range P) ⟨0, mem_range.mpr hP⟩ (fun i => i)]
   exact hf.recoverMean ht hP hC
 
 /-- The same sliding estimate with finite word coordinates. -/
@@ -115,7 +109,7 @@ theorem Fit.recoverMean_fin (hf : Fit u (4 * P) f (t ^ 2)) (ht : 0 < t)
       markMean P X (n + v.val) * |C X (n + v.val) + f X (n + v.val)|) ≤
       (2 * P : ℝ) * (recoveryCost u P f C + 3 * t) := by
   have h := (reads_markMean P).bdd.mul (hC.bdd.add hf.bound.bdd).abs
-  rw [I_average_shift_eq u _ h (univ : Finset (Fin P)) ⟨⟨0, hP⟩, mem_univ _⟩ Fin.val]
+  rw [I_average_shift u _ h (univ : Finset (Fin P)) ⟨⟨0, hP⟩, mem_univ _⟩ Fin.val]
   exact hf.recoverMean ht hP hC
 
 end Chowla.Law

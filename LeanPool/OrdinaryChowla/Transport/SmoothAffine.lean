@@ -29,7 +29,7 @@ variable {L ι : Type*} [LieRing L] [LieAlgebra ℚ L]
 lemma mono_scale (N : ℝ) (α : Unit →₀ ℕ) :
     monomialScale (fun _ : Unit => N) α = N ^ deg α := by
   conv_lhs => rw [← monoIndex_deg α]
-  simp only [monomialScale, monoIndex, Finsupp.prod_single_index, pow_zero]
+  simp only [monomialScale, monoIndex, unitMonomial, Finsupp.prod_single_index, pow_zero]
 
 lemma slow_iff (hN : 0 < N) :
     Slow F e N D a ↔ ∀ α i, |realCoords e (coefficients a.log α) i| ≤

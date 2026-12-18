@@ -55,7 +55,7 @@ lemma window_radius {h t x Q : ℝ} {q : ℕ} (hh : 0 < h) (hQ : 0 < Q) (hq : Q 
   exact mul_le_mul (le_add_of_nonneg_left zero_le_one)
     (div_le_div_of_nonneg_left hh.le hQ hq) (by positivity) (by positivity)
 
-lemma start_bound {d : ℕ} {A K : ℝ} (_hk : 0 ≤ K) (ha : 1 ≤ A) :
+lemma start_bound {d : ℕ} {A K : ℝ} (ha : 1 ≤ A) :
     windowCost d * K * (((d : ℝ) + 1) * (3 * A)) ^ d ≤ startCost d K * A ^ (d + 1) := by
   rw [← mul_assoc ((d : ℝ) + 1), mul_pow, ← mul_assoc]
   exact mul_le_mul (le_max_right _ _) (pow_le_pow_right₀ ha (Nat.le_succ _))
@@ -115,7 +115,7 @@ lemma compare_input (hK : 0 ≤ K) (hp : p ∈ G.P) (hq : q ∈ G.P)
   have ht := (window_radius (x := G.X x) (t := t) h0 hQ hq'.1).trans
     (mul_le_mul_of_nonneg_right har (by positivity : 0 ≤ G.h / G.Q))
   obtain ⟨e, g, he, hg, hx, hy⟩ := PolynomialEdge.enlarge h hK
-    (by positivity) ht (by linarith) (start_bound hK hr)
+    (by positivity) ht (by linarith) (start_bound hr)
   rw [eval_truncate, Int.cast_zero, add_zero]
   refine ⟨hC, G.weight_ge _ _, G.weight_ge _ _, ?_, ?_, e, g, ⟨hx, hy⟩, ?_, ?_⟩
   · have hi := pow_le_pow_left₀ (zero_le_one.trans hb) hba G.n

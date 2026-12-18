@@ -43,7 +43,8 @@ variable (V) in
 /-- Lie algebra projection onto the `k`th original factor of the mixed pair. -/
 noncomputable def _root_.OAI.Erdos3.NativeSampleCorrelation.mixedOriginalPairProjection (k :
     Fin 2) :
-    V.MixedPairAlgebra →ₗ⁅ℚ⁆ W.L := liePiEval (some k)
+    V.MixedPairAlgebra →ₗ⁅ℚ⁆ W.L :=
+  V.mixedPairProjection (W := W.tensorPower m) (i := i) (j := j) k
 
 theorem mixed_original_pair_top_agreement (x : ℝ ⊗[ℚ] V.MixedPairAlgebra)
     (hx : x ∈ (pi V.mixedPairModels).filtration.realGradedRefiltrationLayer

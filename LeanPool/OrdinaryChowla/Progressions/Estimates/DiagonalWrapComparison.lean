@@ -289,12 +289,47 @@ namespace Erdos3.NativeMultidegreeNilcharacter
 
 open scoped BigOperators
 
+variable {σ : Type*} [Fintype σ] {degree : σ → ℕ} {p : ℝ}
+  (W : NativeMultidegreeNilcharacter degree p)
+
+private theorem norm_eval_mul_star_le_one (i j : Fin W.outputDim) (x y : σ → ℤ) :
+    ‖W.eval i x * star (W.eval j y)‖ ≤ 1 := by
+  rw [norm_mul, norm_star]
+  exact (mul_le_of_le_one_left (norm_nonneg _) (W.norm_eval _ _)).trans (W.norm_eval _ _)
+
+private theorem sum_norm_eval_mul_star_sq (x y : σ → ℤ) :
+    ∑ a : Fin W.outputDim × Fin W.outputDim, ‖W.eval a.1 x * star (W.eval a.2 y)‖ ^ 2 = 1 := by
+  simp only [Fintype.sum_prod_type, norm_mul, norm_star, mul_pow, ← Finset.mul_sum,
+    W.unit_eval, mul_one]
+
+/-- Diagonal component times the conjugate of another at the shifted position. -/
+noncomputable def diagonalDerivative (a : Fin W.outputDim × Fin W.outputDim)
+    (x : Fin 2 → ℤ) : ℂ :=
+  W.eval a.1 (fun _ => x 1) * star (W.eval a.2 (fun _ => x 1 + x 0))
+
+theorem diagonalDerivative_norm (a : Fin W.outputDim × Fin W.outputDim)
+    (x : Fin 2 → ℤ) : ‖W.diagonalDerivative a x‖ ≤ 1 :=
+  W.norm_eval_mul_star_le_one _ _ _ _
+
+theorem diagonalDerivative_unit (x : Fin 2 → ℤ) :
+    ∑ a, ‖W.diagonalDerivative a x‖ ^ 2 = 1 :=
+  W.sum_norm_eval_mul_star_sq _ _
+
+end Erdos3.NativeMultidegreeNilcharacter
+
+end
+
+section
+
+namespace Erdos3.NativeMultidegreeNilcharacter
+
+open scoped BigOperators
+
 variable {p : ℝ} (W : NativeMultidegreeNilcharacter (mixedCorrelationDegree 1) p)
 
 /-- Derivative formed by evaluating the quadratic test along the diagonal. -/
 noncomputable def quadraticDiagonalDerivative (a : Fin W.outputDim × Fin W.outputDim)
-    (x : Fin 2 → ℤ) : ℂ :=
-  W.eval a.1 (fun _ => x 1) * star (W.eval a.2 (fun _ => x 1 + x 0))
+    (x : Fin 2 → ℤ) : ℂ := W.diagonalDerivative a x
 
 /-- Conjugated product at the two exchanged inputs and a diagonal input. -/
 noncomputable def quadraticMixedTriple (a : Fin W.outputDim × Fin W.outputDim × Fin W.outputDim)
@@ -303,9 +338,8 @@ noncomputable def quadraticMixedTriple (a : Fin W.outputDim × Fin W.outputDim �
     W.eval a.2.1 (correlationInput (x 0) (x 1))) * W.eval a.2.2 (fun _ => x 0))
 
 theorem quadraticDiagonalDerivative_norm (a : Fin W.outputDim × Fin W.outputDim)
-    (x : Fin 2 → ℤ) : ‖W.quadraticDiagonalDerivative a x‖ ≤ 1 := by
-  simp only [quadraticDiagonalDerivative, norm_mul, norm_star]
-  exact (mul_le_of_le_one_left (norm_nonneg _) (W.norm_eval _ _)).trans (W.norm_eval _ _)
+    (x : Fin 2 → ℤ) : ‖W.quadraticDiagonalDerivative a x‖ ≤ 1 :=
+  W.diagonalDerivative_norm a x
 
 theorem quadraticMixedTriple_norm (a : Fin W.outputDim × Fin W.outputDim × Fin W.outputDim)
     (x : Fin 2 → ℤ) : ‖W.quadraticMixedTriple a x‖ ≤ 1 := by
@@ -315,9 +349,8 @@ theorem quadraticMixedTriple_norm (a : Fin W.outputDim × Fin W.outputDim × Fin
       (W.norm_eval _ _))).trans (W.norm_eval _ _)
 
 theorem quadraticDiagonalDerivative_unit (x : Fin 2 → ℤ) :
-    ∑ a, ‖W.quadraticDiagonalDerivative a x‖ ^ 2 = 1 := by
-  simp only [quadraticDiagonalDerivative, Fintype.sum_prod_type, norm_mul, norm_star,
-    mul_pow, ← Finset.mul_sum, W.unit_eval, mul_one]
+    ∑ a, ‖W.quadraticDiagonalDerivative a x‖ ^ 2 = 1 :=
+  W.diagonalDerivative_unit x
 
 theorem quadraticMixedTriple_unit (x : Fin 2 → ℤ) :
     ∑ a, ‖W.quadraticMixedTriple a x‖ ^ 2 = 1 := by
@@ -361,7 +394,8 @@ theorem exists_quadratic_diagonal_derivative_equivalence :
         (W.eval b.2.1 (correlationInput (x 0) (x 1)) * W.eval b.2.2 (fun _ => x 0))))) =
       (fun x => W.quadraticDiagonalDerivative a x * star (W.quadraticMixedTriple b x)) := by
     funext x
-    simp only [quadraticDiagonalDerivative, quadraticMixedTriple, star_mul, star_star]
+    simp only [quadraticDiagonalDerivative, diagonalDerivative, quadraticMixedTriple,
+      star_mul, star_star]
     ring
   exact ⟨heq ▸ F.conjugate.mono hcost⟩
 
@@ -373,20 +407,24 @@ section
 
 namespace Erdos3.NativeMultidegreeNilcharacter
 
-open RationalFilteredNilmanifold
-open scoped TensorProduct BigOperators
+open scoped BigOperators
 
-attribute [local instance] NativeMultidegreeNilcharacter.lie NativeMultidegreeNilcharacter.algebra
-  NativeMultidegreeNilcharacter.topology NativeMultidegreeNilcharacter.topologicalAdd
-  NativeMultidegreeNilcharacter.continuousSMul NativeMultidegreeNilcharacter.hausdorff
-
-variable {p : ℝ} (W : NativeMultidegreeNilcharacter (mixedCorrelationDegree 1) p)
+variable {σ : Type*} [Fintype σ] {degree : σ → ℕ} {p : ℝ}
+  (W : NativeMultidegreeNilcharacter degree p)
 
 /-- Diagonal derivative with the sum reduced modulo `N`. -/
 noncomputable def cyclicDiagonalDerivative {N : ℕ}
     (a : Fin W.outputDim × Fin W.outputDim) (x : Fin 2 → ZMod N) : ℂ :=
   W.eval a.1 (fun _ => ((x 1).val : ℤ)) *
     star (W.eval a.2 (fun _ => ((x 0 + x 1).val : ℤ)))
+
+theorem cyclicDiagonalDerivative_norm {N : ℕ} (a : Fin W.outputDim × Fin W.outputDim)
+    (x : Fin 2 → ZMod N) : ‖W.cyclicDiagonalDerivative a x‖ ≤ 1 :=
+  W.norm_eval_mul_star_le_one _ _ _ _
+
+theorem cyclicDiagonalDerivative_unit {N : ℕ} (x : Fin 2 → ZMod N) :
+    ∑ a, ‖W.cyclicDiagonalDerivative a x‖ ^ 2 = 1 :=
+  W.sum_norm_eval_mul_star_sq _ _
 
 /-- Diagonal derivative evaluated with one wrap across the modulus. -/
 noncomputable def wrappedDiagonalDerivative (N : ℕ)
@@ -399,19 +437,17 @@ noncomputable def diagonalWrapCoefficient (N : ℕ) (j k : Fin W.outputDim)
   W.eval k (fun _ => x 1 + x 0) * star (W.eval j (fun _ => x 1 + x 0 - N))
 
 theorem wrappedDiagonalDerivative_norm (N : ℕ) (a : Fin W.outputDim × Fin W.outputDim)
-    (x : Fin 2 → ℤ) : ‖W.wrappedDiagonalDerivative N a x‖ ≤ 1 := by
-  simp only [wrappedDiagonalDerivative, norm_mul, norm_star]
-  exact (mul_le_of_le_one_left (norm_nonneg _) (W.norm_eval _ _)).trans (W.norm_eval _ _)
+    (x : Fin 2 → ℤ) : ‖W.wrappedDiagonalDerivative N a x‖ ≤ 1 :=
+  W.norm_eval_mul_star_le_one _ _ _ _
 
 theorem diagonalWrapCoefficient_norm (N : ℕ) (j k : Fin W.outputDim)
-    (x : Fin 2 → ℤ) : ‖W.diagonalWrapCoefficient N j k x‖ ≤ 1 := by
-  simp only [diagonalWrapCoefficient, norm_mul, norm_star]
-  exact (mul_le_of_le_one_left (norm_nonneg _) (W.norm_eval _ _)).trans (W.norm_eval _ _)
+    (x : Fin 2 → ℤ) : ‖W.diagonalWrapCoefficient N j k x‖ ≤ 1 :=
+  W.norm_eval_mul_star_le_one _ _ _ _
 
-theorem wrappedDiagonalDerivative_resolution (N : ℕ)
+theorem wrappedDiagonalDerivative_eq_sum (N : ℕ)
     (a : Fin W.outputDim × Fin W.outputDim) (x : Fin 2 → ℤ) :
     W.wrappedDiagonalDerivative N a x =
-      ∑ k, W.diagonalWrapCoefficient N a.2 k x * W.quadraticDiagonalDerivative (a.1, k) x := by
+      ∑ k, W.diagonalWrapCoefficient N a.2 k x * W.diagonalDerivative (a.1, k) x := by
   have h := complex_unit_vector_resolution
     (fun k => W.eval k (fun _ => x 1 + x 0)) (W.unit_eval _)
     (star (W.eval a.2 (fun _ => x 1 + x 0 - N)))
@@ -425,14 +461,14 @@ theorem wrappedDiagonalDerivative_resolution (N : ℕ)
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro k _
-      simp only [diagonalWrapCoefficient, quadraticDiagonalDerivative]
+      simp only [diagonalWrapCoefficient, diagonalDerivative]
       ring
 
-theorem cyclicDiagonalDerivative_branches {N : ℕ} [NeZero N]
+theorem cyclicDiagonalDerivative_eq_branches {N : ℕ} [NeZero N]
     (a : Fin W.outputDim × Fin W.outputDim) (x : Fin 2 → ZMod N) :
     W.cyclicDiagonalDerivative a x =
       (1 - (cyclicCarry (x 0) (x 1) : ℂ)) *
-          W.quadraticDiagonalDerivative a (fun z => ((x z).val : ℤ)) +
+          W.diagonalDerivative a (fun z => ((x z).val : ℤ)) +
         (cyclicCarry (x 0) (x 1) : ℂ) *
           W.wrappedDiagonalDerivative N a (fun z => ((x z).val : ℤ)) := by
   have hval := cyclic_representative_add (x 0) (x 1)
@@ -445,8 +481,58 @@ theorem cyclicDiagonalDerivative_branches {N : ℕ} [NeZero N]
   · have hcut : ¬N - (x 0).val ≤ (x 1).val := by omega
     simp only [cyclicCarry, hw, ite_false, Complex.ofReal_zero, sub_zero, zero_mul, one_mul,
       add_zero,
-      cyclicDiagonalDerivative, quadraticDiagonalDerivative]
+      cyclicDiagonalDerivative, diagonalDerivative]
     rw [hval, ite_eq_right hcut, sub_zero]
+
+/-- A uniform expansion bound for translating the diagonal input by one period. -/
+theorem exists_diagonalWrapCoefficient_expansion_of_totalDegree (s : ℕ) :
+    ∃ C : ℕ, 2 ≤ C ∧ ∀ {σ : Type*} [Fintype σ] (degree : σ → ℕ),
+      (∑ i, degree i) = s + 1 → ∀ {p : ℝ} (W : NativeMultidegreeNilcharacter degree p)
+      (N : ℕ) (j k : Fin W.outputDim),
+      Nonempty (NativeIntegerExpansion (fun _ : Fin 2 => 1) s ((p + C) ^ C)
+        (W.diagonalWrapCoefficient N j k)) := by
+  obtain ⟨C, hC, htranslate⟩ := exists_multidegree_integer_translation s
+  refine ⟨C, hC, ?_⟩
+  intro σ _ degree hdegree p W N j k
+  let A : σ → ((Fin 2 → ℤ) →+ ℤ) := fun _ =>
+    { toFun := fun x => x 1 + x 0, map_zero' := by simp,
+      map_add' := fun x y => by simp only [Pi.add_apply]; ring }
+  obtain ⟨F⟩ := (htranslate degree hdegree W 0 (fun _ => -(N : ℤ))).expansion k j
+  have H := F.linearPullbackHom A
+  have heq : (fun x : Fin 2 → ℤ => W.eval k ((fun l => A l x) + 0) *
+      star (W.eval j ((fun l => A l x) + fun _ => -(N : ℤ)))) =
+      W.diagonalWrapCoefficient N j k := by
+    funext x
+    simp only [add_zero, diagonalWrapCoefficient, sub_eq_add_neg]
+    rfl
+  exact ⟨heq ▸ H⟩
+
+end Erdos3.NativeMultidegreeNilcharacter
+
+end
+
+section
+
+namespace Erdos3.NativeMultidegreeNilcharacter
+
+open scoped BigOperators
+
+variable {p : ℝ} (W : NativeMultidegreeNilcharacter (mixedCorrelationDegree 1) p)
+
+theorem wrappedDiagonalDerivative_resolution (N : ℕ)
+    (a : Fin W.outputDim × Fin W.outputDim) (x : Fin 2 → ℤ) :
+    W.wrappedDiagonalDerivative N a x =
+      ∑ k, W.diagonalWrapCoefficient N a.2 k x * W.quadraticDiagonalDerivative (a.1, k) x :=
+  W.wrappedDiagonalDerivative_eq_sum N a x
+
+theorem cyclicDiagonalDerivative_branches {N : ℕ} [NeZero N]
+    (a : Fin W.outputDim × Fin W.outputDim) (x : Fin 2 → ZMod N) :
+    W.cyclicDiagonalDerivative a x =
+      (1 - (cyclicCarry (x 0) (x 1) : ℂ)) *
+          W.quadraticDiagonalDerivative a (fun z => ((x z).val : ℤ)) +
+        (cyclicCarry (x 0) (x 1) : ℂ) *
+          W.wrappedDiagonalDerivative N a (fun z => ((x z).val : ℤ)) :=
+  W.cyclicDiagonalDerivative_eq_branches a x
 
 theorem exists_diagonalWrapCoefficient_expansion :
     ∃ C : ℕ, 2 ≤ C ∧ ∀ {p : ℝ}
@@ -454,47 +540,8 @@ theorem exists_diagonalWrapCoefficient_expansion :
       (j k : Fin W.outputDim),
       Nonempty (NativeIntegerExpansion (fun _ : Fin 2 => 1) 1 ((p + C) ^ C)
         (W.diagonalWrapCoefficient N j k)) := by
-  obtain ⟨C, hC, htranslate⟩ :=
-    RationalFilteredNilmanifold.UnitVerticalObservable.exists_integer_translation_equivalence_budget
-      1
-  refine ⟨C, hC, ?_⟩
-  intro p W N j k
-  have hp : 0 ≤ p := (Nat.cast_nonneg W.dim).trans W.complexity.1.1
-  have htop : W.multi.realSubgroup (mixedCorrelationDegree 1) =
-      W.model.filtration.realification.subgroup 2 := by
-    have hsum : (∑ i, mixedCorrelationDegree 1 i) = 2 := by decide
-    simpa only [hsum] using W.multi.realSubgroup_top
-  let V : W.model.UnitVerticalObservable (W.model.filtration.realification.subgroup 2)
-      (Fin W.outputDim) p :=
-    { W.vertical with
-      vertical := fun i z hz x => W.vertical.vertical i z (htop.symm ▸ hz) x
-      integral := fun z hz hL => W.vertical.integral z (htop.symm ▸ hz) hL }
-  have hdim : (Fintype.card (Fin W.outputDim) : ℝ) ≤ Real.exp p := by
-    simpa only [Fintype.card_fin] using W.output_bound
-  have E := htranslate W.model V (W.multi.orbitToOrdinary W.orbit) hp W.complexity.1 hdim
-    0 (fun _ => -(N : ℤ))
-  let A : Fin 2 → ((Fin 2 → ℤ) →+ ℤ) := fun _ =>
-    { toFun := fun x => x 1 + x 0, map_zero' := by simp,
-      map_add' := fun x y => by simp only [Pi.add_apply]; ring }
-  obtain ⟨F⟩ := E.expansion k j
-  have H := F.linearPullbackHom A
-  have heval (i : Fin W.outputDim) (x : Fin 2 → ℤ) (c : ℤ) :
-      V.observable i (QuotientGroup.mk (W.model.filtration.realification.polynomialOrbitEval
-        (fun _ : Fin 2 => 1) ((fun l => A l x) + fun _ => c) (W.multi.orbitToOrdinary W.orbit))) =
-      W.eval i (fun _ => x 1 + x 0 + c) := by
-    rw [W.multi.orbitToOrdinary_eval]
-    rfl
-  have heq : (W.diagonalWrapCoefficient N j k) =
-      (fun x => V.observable k (QuotientGroup.mk
-        (W.model.filtration.realification.polynomialOrbitEval
-          (fun _ : Fin 2 => 1) ((fun l => A l x) + 0) (W.multi.orbitToOrdinary W.orbit))) *
-        star (V.observable j (QuotientGroup.mk (W.model.filtration.realification.polynomialOrbitEval
-          (fun _ : Fin 2 => 1) ((fun l => A l x) + fun _ => -(N : ℤ))
-          (W.multi.orbitToOrdinary W.orbit))))) := by
-    funext x
-    rw [show (0 : Fin 2 → ℤ) = (fun _ => 0) from rfl, heval, heval]
-    simp only [diagonalWrapCoefficient, add_zero, sub_eq_add_neg]
-  exact ⟨heq.symm ▸ H⟩
+  obtain ⟨C, hC, hexpand⟩ := exists_diagonalWrapCoefficient_expansion_of_totalDegree 1
+  exact ⟨C, hC, hexpand (mixedCorrelationDegree 1) (by decide)⟩
 
 end Erdos3.NativeMultidegreeNilcharacter
 

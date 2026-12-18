@@ -49,10 +49,6 @@ theorem ReflectsPairSums.injOn {φ : A →+ B} {Q : Set A}
   intro a ha b hb he
   exact add_right_cancel (hφ a ha a ha b hb a ha (by rw [he]))
 
-/-- Base point and `j` increments whose cube has every vertex in `Q`. -/
-abbrev SupportedCube (j : ℕ) (Q : Set A) :=
-  {p : (Fin j → A) × A // ∀ ω : Fin j → Bool, p.2 + cubeShift p.1 ω ∈ Q}
-
 theorem SupportedCube.base_mem {j : ℕ} {Q : Set A} (p : SupportedCube j Q) : p.val.2 ∈ Q := by
   simpa using p.property (fun _ ↦ false)
 

@@ -105,6 +105,21 @@ theorem exists_rationalReconstructionLipschitzBound_exp (s : ℕ) :
     5 * q ≤ t * q := mul_le_mul_of_nonneg_right ht (by dsimp [q]; positivity)
     _ = (p + N) ^ N := by dsimp [q, t]; rw [← pow_succ', Nat.sub_add_cancel (by dsimp [N]; omega)]
 
+/-- Uniform exponent in the Lipschitz estimate for rational reconstruction. -/
+noncomputable def rationalReconstructionExponent (s : ℕ) : ℕ :=
+  Classical.choose (exists_rationalReconstructionLipschitzBound_exp s)
+
+theorem rationalReconstructionExponent_ge_two (s : ℕ) : 2 ≤ rationalReconstructionExponent s :=
+  (Classical.choose_spec (exists_rationalReconstructionLipschitzBound_exp s)).1
+
+theorem rationalReconstructionExponent_control (s d n H : ℕ) (A B : ℝ≥0) (p : ℝ)
+    (hp : 0 ≤ p) (hd : (d : ℝ) ≤ p) (hn : (n : ℝ) ≤ p) (hH : (H : ℝ) ≤ Real.exp p)
+    (hA : (A : ℝ) ≤ Real.exp p) (hB : (B : ℝ) ≤ Real.exp p) :
+    (rationalReconstructionLipschitzBound s d n H A B : ℝ) ≤
+      Real.exp ((p + rationalReconstructionExponent s) ^ rationalReconstructionExponent s) :=
+  (Classical.choose_spec (exists_rationalReconstructionLipschitzBound_exp s)).2 d n H A B p
+    hp hd hn hH hA hB
+
 end Erdos3
 
 end

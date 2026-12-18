@@ -800,19 +800,6 @@ theorem unit_row_correlation_bound {H X I J : Type*}
 
 namespace NativeMultidegreeNilcharacter
 
-theorem cyclicDiagonalDerivative_unit {p : ℝ} {N : ℕ}
-    (W : NativeMultidegreeNilcharacter (mixedCorrelationDegree 1) p) (x : Fin 2 → ZMod N) :
-    ∑ a : Fin W.outputDim × Fin W.outputDim, ‖W.cyclicDiagonalDerivative a x‖ ^ 2 = 1 := by
-  simp only [cyclicDiagonalDerivative, Fintype.sum_prod_type, norm_mul, norm_star,
-    mul_pow, ← Finset.mul_sum, W.unit_eval, mul_one]
-
-theorem cyclicDiagonalDerivative_norm {p : ℝ} {N : ℕ}
-    (W : NativeMultidegreeNilcharacter (mixedCorrelationDegree 1) p)
-    (a : Fin W.outputDim × Fin W.outputDim) (x : Fin 2 → ZMod N) :
-    ‖W.cyclicDiagonalDerivative a x‖ ≤ 1 := by
-  rw [cyclicDiagonalDerivative, norm_mul, norm_star]
-  exact (mul_le_of_le_one_left (norm_nonneg _) (W.norm_eval _ _)).trans (W.norm_eval _ _)
-
 theorem original_diagonal_row_correlation_bound {p ε : ℝ} {N : ℕ} [NeZero N]
     (W : NativeMultidegreeNilcharacter (mixedCorrelationDegree 1) p) (i : Fin W.outputDim)
     (f : ZMod N → ℂ) (hf : ∀ x, ‖f x‖ ≤ 1)

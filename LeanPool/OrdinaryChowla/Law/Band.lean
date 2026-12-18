@@ -40,6 +40,13 @@ theorem I_expect (u : Cut) (b : ℕ) {α : Type*} (s : Finset α) (F : α → Ob
   simp only [expect_eq_sum_div_card, div_eq_mul_inv]
   rw [I_mul_const _ _ (bdd_sum s F h), I_sum u b s F h]
 
+/-- Averaging fixed shifts of a bounded observation preserves its integral. -/
+theorem I_average_shift {α : Type*} (u : Cut) (b : ℕ) {g : Obs}
+    (hg : Bdd g) (s : Finset α) (hs : s.Nonempty) (v : α → ℕ) :
+    I u b (fun X n => 𝔼 i ∈ s, g X (n + v i)) = I u b g := by
+  rw [I_expect u b s (fun i X n => g X (n + v i)) (fun i _ => hg.comp (· + v i))]
+  simp only [I_shift u b hg, expect_const hs]
+
 /-- Average divisibility mark over the dyadic prime band. -/
 def markMean (P : ℕ) : Obs :=
   fun _ n => 𝔼 p ∈ primes P, Erase.mark p n

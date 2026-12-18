@@ -48,32 +48,6 @@ theorem finite_double_normalization {X : Type*} (S : Finset X) (f g : X → ℂ)
       ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hcorr (by positivity)
 
-theorem finite_remove_normalization {X : Type*} (S : Finset X) (f g : X → ℂ)
-    {b rho : ℝ} (hb : 0 ≤ b)
-    (hcorr : rho ≤ ‖𝔼 x ∈ S, ((Real.exp (-b) : ℂ) * f x) * g x‖) :
-    rho ≤ ‖𝔼 x ∈ S, f x * g x‖ := by
-  have hmean : (𝔼 x ∈ S, ((Real.exp (-b) : ℂ) * f x) * g x) =
-      (Real.exp (-b) : ℂ) * (𝔼 x ∈ S, f x * g x) := by
-    rw [Finset.mul_expect]
-    apply Finset.expect_congr rfl
-    intro x _
-    ring
-  rw [hmean, norm_mul, Complex.norm_real, Real.norm_eq_abs,
-    abs_of_pos (Real.exp_pos _)] at hcorr
-  exact hcorr.trans (mul_le_of_le_one_left (norm_nonneg _) (Real.exp_le_one_iff.mpr
-    (neg_nonpos.mpr hb)))
-
-end Erdos3
-
-end
-
-section
-
-namespace Erdos3
-
-open CircleFourier
-open scoped TensorProduct BigOperators
-
 private theorem norm_expect_scaled_product {T : Type*} (S : Finset T)
     (c : ℝ) (hc : 0 ≤ c) (f g : T → ℂ) :
     ‖𝔼 t ∈ S, ((c : ℂ) * f t) * g t‖ = c * ‖𝔼 t ∈ S, f t * g t‖ := by
@@ -81,6 +55,14 @@ private theorem norm_expect_scaled_product {T : Type*} (S : Finset T)
       (c : ℂ) * (𝔼 t ∈ S, f t * g t) := by
     simp only [mul_assoc, Finset.mul_expect]
   rw [he, norm_mul, Complex.norm_real, Real.norm_of_nonneg hc]
+
+theorem finite_remove_normalization {X : Type*} (S : Finset X) (f g : X → ℂ)
+    {b rho : ℝ} (hb : 0 ≤ b)
+    (hcorr : rho ≤ ‖𝔼 x ∈ S, ((Real.exp (-b) : ℂ) * f x) * g x‖) :
+    rho ≤ ‖𝔼 x ∈ S, f x * g x‖ := by
+  rw [norm_expect_scaled_product S _ (Real.exp_nonneg _) f g] at hcorr
+  exact hcorr.trans (mul_le_of_le_one_left (norm_nonneg _) (Real.exp_le_one_iff.mpr
+    (neg_nonpos.mpr hb)))
 
 end Erdos3
 

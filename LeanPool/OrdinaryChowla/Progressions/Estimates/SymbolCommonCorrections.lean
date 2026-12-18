@@ -372,97 +372,6 @@ namespace Erdos3.NilpotentLieFiltration
 
 open Module
 
-theorem exists_controlled_symbol_comparison (s a : ℕ) :
-    ∃ C : ℕ, 2 ≤ C ∧
-    ∀ {σ ι κ L : Type*} [Fintype σ] [Fintype ι] [Fintype κ] [LieRing L] [LieAlgebra ℚ L]
-      (F : NilpotentLieFiltration L s) (b : Basis ι ℚ L) (ω : ι → ℕ)
-      (hlayers : ∀ j, F.layer j = Submodule.span ℚ (b '' {i | j ≤ ω i}))
-      (w : σ → ℕ), (∀ i, 0 < w i) →
-      ∀ (U : LieSubalgebra ℚ (F.PolynomialSymbol w)) (v : κ → F.PolynomialSymbol w),
-      Submodule.span ℚ (Set.range v) = U.toSubmodule →
-      ∀ (H l : ℕ) (p : ℝ), 1 ≤ H → 0 < l → 0 ≤ p →
-      (Fintype.card ι : ℝ) ≤ p → (Fintype.card σ : ℝ) ≤ p → (Fintype.card κ : ℝ) ≤ p →
-      (H : ℝ) ≤ Real.exp p → (l : ℝ) ≤ Real.exp p →
-      (∀ i j z, RationalHeightLE (b.repr ⁅b i, b j⁆ z) H) →
-      (∀ i z, RationalHeightLE ((F.polynomialSymbolBasis b ω hlayers w).repr (v i) z) H) →
-      ∀ T : σ → ℝ, (∀ i, Real.exp ((p + C) ^ C) ≤ T i) →
-      ∀ E P R E' P' R' : F.RealPolynomialSymbolGroup w,
-      P.coord ∈ realificationLieSubalgebra U → P'.coord ∈ realificationLieSubalgebra U →
-      E * P * R = E' * P' * R' →
-      F.SymbolSlowBound b ω hlayers w T (Real.exp ((p + 2) ^ a)) E →
-      F.SymbolSlowBound b ω hlayers w T (Real.exp ((p + 2) ^ a)) E' →
-      F.SymbolRationalGrid b ω hlayers w l R → F.SymbolRationalGrid b ω hlayers w l R' →
-      (E⁻¹ * E').coord ∈ realificationLieSubalgebra U ∧
-        (R' * R⁻¹).coord ∈ realificationLieSubalgebra U := by
-  obtain ⟨cs, _, hslow⟩ := exists_symbol_slow_product_bound s a 2
-  obtain ⟨cr, _, hrat⟩ := exists_symbol_rational_product_bound s 2
-  let Q : Polynomial ℕ := (Polynomial.X + Polynomial.C (s + 2)) ^ (s + 2) +
-    (Polynomial.X + Polynomial.C cs) ^ cs + (Polynomial.X + Polynomial.C cr) ^ cr + Polynomial.X + 2
-  let B : Polynomial ℕ := (2 * Q + 2) ^ 48 + (2 * Q + 2) ^ 24 + 2 * Q + 1
-  obtain ⟨C, hC, hbound⟩ := exists_natPolynomial_eval_budget B
-  refine ⟨C, hC, ?_⟩
-  intro σ ι κ L _ _ _ _ _ F b ω hlayers w hw U v hspan H l p hH hl hp hι hσ hκ hHp hlp hb hv
-    T hT E P R E' P' R' hP hP' heq hE hE' hR hR'
-  let : Fintype (SymbolBasisIndex w ω) :=
-    symbolBasisIndexFintype w ω s hw (F.adaptedBasis_weight_le_step b ω hlayers)
-  let q : ℝ := (p + (s + 2)) ^ (s + 2) + (p + cs) ^ cs + (p + cr) ^ cr + p + 2
-  have hd0 : 0 ≤ (p + (s + 2)) ^ (s + 2) := by positivity
-  have hs0 : 0 ≤ (p + cs) ^ cs := by positivity
-  have hr0 : 0 ≤ (p + cr) ^ cr := by positivity
-  have hq : 0 ≤ q := by dsimp [q]; positivity
-  have hpq : p ≤ q := by dsimp [q]; linarith
-  have hsq : (p + cs) ^ cs ≤ q := by dsimp [q]; linarith
-  have hrq : (p + cr) ^ cr ≤ q := by dsimp [q]; linarith
-  have hdim : (Fintype.card (SymbolBasisIndex w ω) : ℝ) ≤ q :=
-    ((Nat.cast_le.mpr (symbolBasisIndex_card_le w ω s hw
-      (F.adaptedBasis_weight_le_step b ω hlayers))).trans
-        (symbol_dimension_bound_le_power s (Fintype.card ι) (Fintype.card σ) hp hι hσ)).trans
-          (by dsimp [q]; linarith)
-  have hcutoff : separationBudget (2 * q) ≤ (p + C) ^ C := by
-    simpa [B, Q, q, separationBudget, Polynomial.eval₂_pow] using hbound p hp
-  have hTpos : ∀ i, 0 < T i := fun i => (Real.exp_pos _).trans_le (hT i)
-  have hAslow : F.SymbolSlowBound b ω hlayers w T (Real.exp ((p + cs) ^ cs)) (E⁻¹ * E') := by
-    have hinputs : ∀ g ∈ [E⁻¹, E'], F.SymbolSlowBound b ω hlayers w T
-      (Real.exp ((p + 2) ^ a)) g := by
-      intro g hg
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
-      rcases hg with rfl | rfl
-      · exact (F.symbolSlowBound_inv_iff b ω hlayers w T _ E).mpr hE
-      · exact hE'
-    simpa only [List.prod_cons, List.prod_nil, mul_one] using
-      hslow F b ω hlayers w hw H p hH hp hι hσ hHp hb T hTpos [E⁻¹, E'] (by simp) hinputs
-  obtain ⟨m, hm, hmp, _, hproducts⟩ := hrat F b ω hlayers w hw H p hH hp hι hσ hHp hb l hl hlp
-  have hDgrid : F.SymbolRationalGrid b ω hlayers w m (R' * R⁻¹) := by
-    have hinputs : ∀ g ∈ [R', R⁻¹], F.SymbolRationalGrid b ω hlayers w l g := by
-      intro g hg
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
-      rcases hg with rfl | rfl
-      · exact hR'
-      · exact F.symbolRationalGrid_inv b ω hlayers w l hR
-    simpa only [List.prod_cons, List.prod_nil, mul_one] using hproducts [R', R⁻¹] (by simp) hinputs
-  have hAnorm : ‖((F.polynomialSymbolBasis b ω hlayers w).baseChange ℝ).equivFun (E⁻¹ * E').coord‖ ≤
-      Real.exp (2 * q) / Real.exp (separationBudget (2 * q)) := by
-    have hnorm := F.symbolSlowBound_log_norm b ω hlayers w T
-      (Real.one_le_exp (separationBudget_nonneg (by positivity : 0 ≤ 2 * q)))
-      (fun i => (Real.exp_le_exp.mpr hcutoff).trans (hT i)) (Real.exp_nonneg _) (E⁻¹ * E') hAslow
-    exact hnorm.trans (div_le_div_of_nonneg_right
-      (Real.exp_le_exp.mpr (hsq.trans (by linarith))) (Real.exp_nonneg _))
-  exact (F.polynomialSymbolFiltration w).controlled_compatible_factors_mem
-    (F.polynomialSymbolBasis b ω hlayers w) (fun z => ω z.val.2)
-    (F.polynomialSymbolFiltration_layer b ω hlayers w) U v hspan hH hm hv hq hdim (hκ.trans hpq)
-    (hHp.trans (Real.exp_le_exp.mpr hpq)) (hmp.trans (Real.exp_le_exp.mpr hrq))
-    E P R E' P' R' hP hP' heq hAnorm hDgrid
-
-end Erdos3.NilpotentLieFiltration
-
-end
-
-section
-
-namespace Erdos3.NilpotentLieFiltration
-
-open Module
-
 theorem realSymbolGradeQuotient_mem_iff {σ L : Type*} [LieRing L] [LieAlgebra ℚ L] {s : ℕ}
     (F : NilpotentLieFiltration L s) (w : σ → ℕ)
     (U : LieSubalgebra ℚ (F.PolynomialSymbol w)) (k : ℕ) (g : F.RealPolynomialSymbolGroup w) :
@@ -475,6 +384,18 @@ theorem realSymbolGradeQuotient_mem_iff {σ L : Type*} [LieRing L] [LieAlgebra �
   NilpotentLieBCHGroup.quotient_mem_map_subgroup_iff
     ((F.polynomialSymbolFiltration w).realification.layerIdeal k)
     (realLieSubalgebraOverRat (realificationLieSubalgebra U)) g
+
+theorem realSymbolGradeQuotient_mem_terminal_iff
+    {σ L : Type*} [LieRing L] [LieAlgebra ℚ L] {s : ℕ}
+    (F : NilpotentLieFiltration L s) (w : σ → ℕ)
+    (U : LieSubalgebra ℚ (F.PolynomialSymbol w)) (g : F.RealPolynomialSymbolGroup w) :
+    F.realSymbolGradeQuotientHom w (s + 1) g ∈
+      (NilpotentLieBCHGroup.realificationSubgroup
+        (hnil := F.polynomialSymbol_lowerCentralSeries_eq_bot w) U).map
+        (F.realSymbolGradeQuotientHom w (s + 1)) ↔ g.coord ∈ realificationLieSubalgebra U := by
+  rw [F.realSymbolGradeQuotient_mem_iff w U (s + 1) g,
+    (F.polynomialSymbolFiltration w).realification.terminal, sup_bot_eq]
+  rfl
 
 theorem exists_controlled_symbol_comparison_mod_layer (s a : ℕ) :
     ∃ C : ℕ, 2 ≤ C ∧
@@ -573,6 +494,40 @@ theorem exists_controlled_symbol_comparison_mod_layer (s a : ℕ) :
       ((F.realSymbolGradeQuotient_mem_iff w U k P').mp hP') heq hAnorm hDgrid
   exact ⟨(F.realSymbolGradeQuotient_mem_iff w U k _).mpr hresult.1,
     (F.realSymbolGradeQuotient_mem_iff w U k _).mpr hresult.2⟩
+
+theorem exists_controlled_symbol_comparison (s a : ℕ) :
+    ∃ C : ℕ, 2 ≤ C ∧
+    ∀ {σ ι κ L : Type*} [Fintype σ] [Fintype ι] [Fintype κ] [LieRing L] [LieAlgebra ℚ L]
+      (F : NilpotentLieFiltration L s) (b : Basis ι ℚ L) (ω : ι → ℕ)
+      (hlayers : ∀ j, F.layer j = Submodule.span ℚ (b '' {i | j ≤ ω i}))
+      (w : σ → ℕ), (∀ i, 0 < w i) →
+      ∀ (U : LieSubalgebra ℚ (F.PolynomialSymbol w)) (v : κ → F.PolynomialSymbol w),
+      Submodule.span ℚ (Set.range v) = U.toSubmodule →
+      ∀ (H l : ℕ) (p : ℝ), 1 ≤ H → 0 < l → 0 ≤ p →
+      (Fintype.card ι : ℝ) ≤ p → (Fintype.card σ : ℝ) ≤ p → (Fintype.card κ : ℝ) ≤ p →
+      (H : ℝ) ≤ Real.exp p → (l : ℝ) ≤ Real.exp p →
+      (∀ i j z, RationalHeightLE (b.repr ⁅b i, b j⁆ z) H) →
+      (∀ i z, RationalHeightLE ((F.polynomialSymbolBasis b ω hlayers w).repr (v i) z) H) →
+      ∀ T : σ → ℝ, (∀ i, Real.exp ((p + C) ^ C) ≤ T i) →
+      ∀ E P R E' P' R' : F.RealPolynomialSymbolGroup w,
+      P.coord ∈ realificationLieSubalgebra U → P'.coord ∈ realificationLieSubalgebra U →
+      E * P * R = E' * P' * R' →
+      F.SymbolSlowBound b ω hlayers w T (Real.exp ((p + 2) ^ a)) E →
+      F.SymbolSlowBound b ω hlayers w T (Real.exp ((p + 2) ^ a)) E' →
+      F.SymbolRationalGrid b ω hlayers w l R → F.SymbolRationalGrid b ω hlayers w l R' →
+      (E⁻¹ * E').coord ∈ realificationLieSubalgebra U ∧
+        (R' * R⁻¹).coord ∈ realificationLieSubalgebra U := by
+  obtain ⟨C, hC, hcompare⟩ := exists_controlled_symbol_comparison_mod_layer s a
+  refine ⟨C, hC, ?_⟩
+  intro σ ι κ L _ _ _ _ _ F b ω hlayers w hw U v hspan H l p hH hl hp
+    hι hσ hκ hHp hlp hb hv T hT E P R E' P' R' hP hP' heq hE hE' hR hR'
+  have hresult := hcompare F b ω hlayers w hw U v hspan H l p hH hl hp
+    hι hσ hκ hHp hlp hb hv T hT (s + 1) le_rfl E P R E' P' R'
+    ((F.realSymbolGradeQuotient_mem_terminal_iff w U P).mpr hP)
+    ((F.realSymbolGradeQuotient_mem_terminal_iff w U P').mpr hP')
+    (congrArg (F.realSymbolGradeQuotientHom w (s + 1)) heq) hE hE' hR hR'
+  exact ⟨(F.realSymbolGradeQuotient_mem_terminal_iff w U (E⁻¹ * E')).mp hresult.1,
+    (F.realSymbolGradeQuotient_mem_terminal_iff w U (R' * R⁻¹)).mp hresult.2⟩
 
 end Erdos3.NilpotentLieFiltration
 

@@ -974,8 +974,8 @@ theorem mixedPrimitiveFactor_cross {N : ℕ} (f : ZMod N → ℂ)
     (a : Fin W.outputDim × Fin W.outputDim) (h n : ZMod N) :
     multiplicativeDerivative f h n * W.mixedCyclicDiagonalDerivative a ![h, n] =
       W.mixedPrimitiveFactor f a.1 n * star (W.mixedPrimitiveFactor f a.2 (n + h)) := by
-  simp only [multiplicativeDerivative, mixedCyclicDiagonalDerivative, mixedPrimitiveFactor,
-    Matrix.cons_val_zero, Matrix.cons_val_one, star_mul]
+  simp only [multiplicativeDerivative, mixedCyclicDiagonalDerivative, cyclicDiagonalDerivative,
+    mixedPrimitiveFactor, Matrix.cons_val_zero, Matrix.cons_val_one, star_mul]
   rw [add_comm h n]
   ring
 

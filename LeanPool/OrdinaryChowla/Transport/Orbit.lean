@@ -6,6 +6,7 @@ Authors: Vlado Vojdanovski
 
 module
 
+public import LeanPool.OrdinaryChowla.Progressions.Polynomial.UnitMonomial
 public import LeanPool.OrdinaryChowla.Transport.Flag
 
 /-! # Graded subgroups of one-variable polynomial trajectories -/
@@ -23,18 +24,15 @@ variable {L : Type*} [LieRing L] [LieAlgebra ℚ L] {s : ℕ}
 /-- One-variable vector polynomial over the rationals. -/
 abbrev Poly (L : Type*) [LieRing L] [LieAlgebra ℚ L] := VectorPolynomial Unit ℚ L
 /-- Exponent vector for the monomial of degree `n`. -/
-def monoIndex (n : ℕ) : Unit →₀ ℕ := Finsupp.single () n
+def monoIndex (n : ℕ) : Unit →₀ ℕ := unitMonomial n
 /-- Ordinary degree of a monomial in the single variable. -/
 def deg (a : Unit →₀ ℕ) : ℕ := Finsupp.weight (fun _ : Unit => (1 : ℕ)) a
 
-@[simp] theorem deg_monoIndex (n : ℕ) : deg (monoIndex n) = n := by
-  simp [deg, monoIndex, Finsupp.weight_single]
+@[simp] theorem deg_monoIndex (n : ℕ) : deg (monoIndex n) = n :=
+  weight_unitMonomial n
 
-@[simp] theorem monoIndex_deg (a : Unit →₀ ℕ) : monoIndex (deg a) = a := by
-  apply Finsupp.ext
-  intro i
-  cases i
-  simp [monoIndex, deg, Finsupp.weight_eq_sum]
+@[simp] theorem monoIndex_deg (a : Unit →₀ ℕ) : monoIndex (deg a) = a :=
+  unitMonomial_weight a
 
 /-- Polynomials whose coefficients lie in the specified submodules for their degrees. -/
 def polySpace (W : ℕ → Submodule ℚ L) : Submodule ℚ (Poly L) where

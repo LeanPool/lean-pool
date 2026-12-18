@@ -41,7 +41,7 @@ theorem transport_outer (A : L →ₗ[ℚ] M) (hA : Filtered D.filtration E.filt
     have h1 : 3 * p ≤ (p + 3) ^ 2 := by nlinarith
     exact h1.trans (pow_le_pow_right₀ (by linarith) (by decide))
   exact E.filtration.polynomialSlowBound_mono E.basis wt _ (fun _ => hH)
-    (Real.exp_le_exp.mpr hcost) _ (transport_slow D E A hA x hp hd h hH hx)
+    (Real.exp_le_exp.mpr hcost) _ (transport_slow D E A hA x hd h hH hx)
 
 theorem split_preimage (ψ : L →ₗ⁅ℚ⁆ M) (hψ : Filtered D.filtration E.filtration ψ.toLinearMap)
     (B : M →ₗ[ℚ] L) (hB : Filtered E.filtration D.filtration B)

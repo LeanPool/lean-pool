@@ -38,11 +38,7 @@ structure Steps (S : Finset ℕ) (F : ℕ → ℕ → ℝ) : Prop where
   center : ∀ p ∈ S, ∀ r, (∀ q ∈ S, q < p → q ∣ r) → r ≡ 1 [MOD p] →
     ∀ n, ∑ j ∈ range p, F p (n + j * r) = 0
 
-theorem I_average_shift {α : Type*} (u : Cut) (b : ℕ) {g : Obs}
-    (hg : Bdd g) (s : Finset α) (hs : s.Nonempty) (v : α → ℕ) :
-    I u b (fun X n => 𝔼 i ∈ s, g X (n + v i)) = I u b g := by
-  rw [I_expect u b s (fun i X n => g X (n + v i)) (fun i _ => hg.comp (· + v i))]
-  simp only [I_shift u b hg, expect_const hs]
+alias I_average_shift := Law.I_average_shift
 
 theorem bdd_exp {f : Obs} (hf : Bdd f) : Bdd fun X n => exp (f X n) := by
   obtain ⟨a, ha⟩ := hf
@@ -85,7 +81,7 @@ theorem Steps.exp_bound (h : Steps S F) (hp : ∀ p ∈ S, Nat.Prime p)
     have hh : (range p).Nonempty := nonempty_range_iff.mpr (hp p hp').ne_zero
     have hb := bdd_expect (range p) (fun j X n => f X (n + j * r)) fun j _ => hf.comp (· + j * r)
     change I u b f ≤ _
-    rw [← I_average_shift u b hf (range p) hh (· * r)]
+    rw [← Law.I_average_shift u b hf (range p) hh (· * r)]
     calc
       _ ≤ I u b (fun X n => exp (9 * t ^ 2) * g X n) := by
         apply I_mono u b hb ((bdd_const _).mul hg)

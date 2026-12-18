@@ -26,10 +26,10 @@ open scoped TensorProduct
 
 /-- Uniform exponent in the Lipschitz estimate for rational reconstruction. -/
 def quotientExponent (s : ℕ) : ℕ :=
-  Classical.choose (exists_rationalReconstructionLipschitzBound_exp s)
+  rationalReconstructionExponent s
 
 theorem quotientExponent_two (s : ℕ) : 2 ≤ quotientExponent s :=
-  (Classical.choose_spec (exists_rationalReconstructionLipschitzBound_exp s)).1
+  rationalReconstructionExponent_ge_two s
 
 section
 
@@ -124,9 +124,8 @@ theorem descend_one {Q Q' : ℕ} (hQ : (Q : ℝ) ≤ exp p)
   refine ⟨g, hgl.weaken ?_, fun y => (hgu y).trans_eq NNReal.coe_one, hg⟩
   rw [Fintype.card_fin, Fintype.card_fin, ← NNReal.coe_le_coe, NNReal.coe_natCast]
   refine le_trans ?_ hQ'
-  exact (Classical.choose_spec (exists_rationalReconstructionLipschitzBound_exp s)).2
-    d e H Q 1 (p + 1) (by linarith) (hD.1.trans (by linarith))
-    (hE.1.trans (by linarith)) (ceil_exp_le_exp_add_one hp)
+  exact rationalReconstructionExponent_control s d e H Q 1 (p + 1)
+    (by linarith) (hD.1.trans (by linarith)) (hE.1.trans (by linarith)) (ceil_exp_le_exp_add_one hp)
     (by simpa using hQ.trans (exp_le_exp.mpr (show p ≤ p + 1 by linarith)))
     (by simpa using Real.one_le_exp (show 0 ≤ p + 1 by linarith))
 

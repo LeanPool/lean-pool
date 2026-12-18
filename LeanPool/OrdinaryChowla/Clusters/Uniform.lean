@@ -59,26 +59,22 @@ theorem propagate_segment {a : ℕ} {m : ℕ → ℝ}
     (hx : Paths.Reaches T S n x) :
     F.reached r (F.radii C (a + n)) (m n) x := by
   classical
-  induction n generalizing x with
-  | zero => exact hstart x hx
-  | succ n ih =>
-    have hn : n < n + 1 := Nat.lt_succ_self n
-    have hprev : ∀ y, Paths.Reaches T S n y → F.reached r (F.radii C (a + n)) (m n) y :=
-      fun _ hy => ih (by omega) (fun i hi => hg i (by omega))
-        (fun i hi => hl i (by omega)) (fun i hi => hm i (by omega)) hy
-    rcases hx with hx | ⟨y, hy, hxy⟩
-    · obtain ⟨A, hA, hz, hsize⟩ := hprev x hx
-      have hm0 := (Real.rpow_nonneg h.pos.le _).trans (hl n hn.le)
-      have hdecr : m (n + 1) ≤ m n := by
-        rw [hm n hn]
-        linarith only [mul_le_mul_of_nonneg_right hξ' hm0, hm0]
-      exact ⟨A, F.cluster_relax hA (F.radii_mono h.nonneg (by omega)), hz, hdecr.trans hsize⟩
-    · obtain ⟨hyV, hxV, ⟨p, q⟩, hE⟩ := ht hxy
-      have hlow := (Real.rpow_le_rpow_of_exponent_le h.hN
-        (by norm_num : (989 : ℝ) / 1000 ≤ 99 / 100)).trans (hl (n + 1) le_rfl)
-      obtain ⟨_, B, _, hB, _, hz, _, hsize, _⟩ := F.matched_at h he (by omega : a + n ≤ 10)
-        (hg n hn) hξ (hl n hn.le) hlow (hm n hn) hyV hxV hE (hprev y hy)
-      exact ⟨B, hB, hz, hsize⟩
+  refine hx.propagate (P := fun i y => F.reached r (F.radii C (a + i)) (m i) y)
+    hstart ?_ ?_
+  · intro i hi y hy
+    obtain ⟨A, hA, hz, hsize⟩ := hy
+    have hm0 := (Real.rpow_nonneg h.pos.le _).trans (hl i hi.le)
+    have hdecr : m (i + 1) ≤ m i := by
+      rw [hm i hi]
+      linarith only [mul_le_mul_of_nonneg_right hξ' hm0, hm0]
+    exact ⟨A, F.cluster_relax hA (F.radii_mono h.nonneg (by omega)), hz, hdecr.trans hsize⟩
+  · intro i hi y z hyz hy
+    obtain ⟨hyV, hzV, ⟨p, q⟩, hE⟩ := ht hyz
+    have hlow := (Real.rpow_le_rpow_of_exponent_le h.hN
+      (by norm_num : (989 : ℝ) / 1000 ≤ 99 / 100)).trans (hl (i + 1) hi)
+    obtain ⟨_, B, _, hB, _, hz, _, hsize, _⟩ := F.matched_at h he (by omega : a + i ≤ 10)
+      (hg i hi) hξ (hl i hi.le) hlow (hm i hi) hyV hzV hE hy
+    exact ⟨B, hB, hz, hsize⟩
 
 omit [DecidableEq α] in
 /-- A four-step strong route followed by a six-step weak route. -/
@@ -91,16 +87,17 @@ theorem propagate (h : F.Ready C σ θ) (he : F.Respects E)
     (hx : ∃ y, Paths.Reaches Ts S 4 y ∧ Paths.Reaches Tw {y} 6 x) :
     F.reached r (F.radii C 10) (F.size σ θ 4 6) x := by
   classical
-  obtain ⟨y, hy, hx⟩ := hx
-  have hfirst : F.reached r (F.radii C 4) (F.size σ θ 4 0) y := by
+  refine Paths.Reaches.propagate_join (P := fun y => F.reached r (F.radii C 4) (F.size σ θ 4 0) y)
+    (Q := fun y => F.reached r (F.radii C 10) (F.size σ θ 4 6) y) hx ?_ ?_
+  · intro y hy
     exact F.propagate_segment (a := 0) (m := fun i => F.size σ θ i 0) h he
       h.theta_pos.le h.upper (by decide) (fun i hi => by simpa using hgs i hi) hs
       (fun _ hi => h.large hi (by decide)) (fun _ _ => F.size_strong _ _ _ _)
       (fun z hz => by simpa using hstart z hz) hy
-  exact F.propagate_segment (a := 4) (m := fun j => F.size σ θ 4 j) h he
-    h.weak_pos.le h.weak_one (by decide) hgw hw
-    (fun j hj => h.large le_rfl (by omega)) (fun _ _ => F.size_weak _ _ _ _)
-    (fun z hz => (mem_singleton.mp hz).symm ▸ hfirst) hx
+  · intro y hfirst hy
+    exact F.propagate_segment (a := 4) (m := fun j => F.size σ θ 4 j) h he
+      h.weak_pos.le h.weak_one (by decide) hgw hw
+      (fun j hj => h.large le_rfl (by omega)) (fun _ _ => F.size_weak _ _ _ _) hfirst hy
 
 open scoped Classical in
 omit [DecidableEq α] in
@@ -110,9 +107,9 @@ theorem matched_last (h : F.Ready C σ θ) (he : F.Respects E)
     (hg : F.Gate E Ew V r F.weak (F.radii C 10))
     (hx : x ∈ V) (hy : y ∈ V) (hxy : (p, q) ∈ Ew x y)
     (hr : F.reached r (F.radii C 10) (F.size σ θ 4 6) x) :
-    F.Matched E r p q x y (F.radii C 11) (F.size σ θ 4 7) :=
-  F.matched_at h he le_rfl hg h.weak_pos.le (h.large le_rfl (by decide))
-    (h.sufficient le_rfl le_rfl) (F.size_weak σ θ 4 6) hx hy hxy hr
+    F.Matched E r p q x y (F.radii C 11) (F.size σ θ 4 7) := by
+  obtain ⟨hsource, htarget, hloss⟩ := F.last_weak_size h.hN h.hbig h.hσ h.hθ
+  exact F.matched_at h he le_rfl hg h.weak_pos.le hsource htarget hloss hx hy hxy hr
 
 omit [DecidableEq α] [Fintype α] in
 /-- Simultaneous root estimate against every terminal cluster. -/

@@ -323,102 +323,6 @@ namespace Erdos3.RationalFilteredNilmanifold
 open NilpotentLieBCHGroup
 open scoped TensorProduct NNReal
 
-theorem exists_uniform_frozen_coset_map (s k : ℕ) :
-    ∃ C : ℕ, 2 ≤ C ∧ ∀ {L M : Type*} [LieRing L] [LieAlgebra ℚ L]
-      [LieRing M] [LieAlgebra ℚ M]
-      [TopologicalSpace (ℝ ⊗[ℚ] L)] [IsTopologicalAddGroup (ℝ ⊗[ℚ] L)]
-      [ContinuousSMul ℝ (ℝ ⊗[ℚ] L)] [T2Space (ℝ ⊗[ℚ] L)]
-      [TopologicalSpace (ℝ ⊗[ℚ] M)] [IsTopologicalAddGroup (ℝ ⊗[ℚ] M)]
-      [ContinuousSMul ℝ (ℝ ⊗[ℚ] M)] [T2Space (ℝ ⊗[ℚ] M)]
-      {d e : ℕ} (D : RationalFilteredNilmanifold L s d) (E : RationalFilteredNilmanifold M s e)
-      (φ : L →ₗ⁅ℚ⁆ M) (p : ℝ), 0 ≤ p → D.GeometryComplexityLE p → E.GeometryComplexityLE p →
-      (∀ i j, rationalLogHeight (E.basis.repr (φ (D.basis j)) i) ≤ p) →
-      ∀ q : ℕ, 0 < q → (q : ℝ) ≤ Real.exp p →
-      ∃ Λ : Subgroup D.filtration.Group, Λ ≤ D.lattice ∧
-        (Λ.subgroupOf D.lattice).Characteristic ∧ (Λ.subgroupOf D.lattice).Normal ∧
-        (Λ.subgroupOf D.lattice).FiniteIndex ∧ (Λ.relIndex D.lattice : ℝ) ≤ Real.exp ((p + C) ^ C) ∧
-        ∃ (N : ℕ) (hN : 0 < N)
-          (hin : scaledIntegerGrid N ⊆ bchSubgroupCoordinates D.basis Λ)
-          (hout : bchSubgroupCoordinates D.basis Λ ⊆ denominatorGrid N),
-          let Q := D.withLattice Λ N hN hin hout
-          Q.GeometryComplexityLE ((p + C) ^ C) ∧
-          ∀ a r : E.RealGroup,
-            (∀ i, |(E.basis.baseChange ℝ).repr a.coord i| ≤ Real.exp ((p + 2) ^ k)) →
-            (E.basis.baseChange ℝ).equivFun r.coord ∈ realDenominatorGrid q →
-            ∃ (f : Q.Space → E.Space) (K : ℝ≥0),
-              (K : ℝ) ≤ Real.exp ((p + C) ^ C) ∧
-              (letI := Q.metricSpace; letI := E.metricSpace; LipschitzWith K f) ∧
-              ∀ x : Q.RealGroup, f (QuotientGroup.mk x) = QuotientGroup.mk
-                (a * realificationMap (hnil := D.filtration.lowerCentralSeries_eq_bot)
-                  (hM := E.filtration.lowerCentralSeries_eq_bot) φ x * r) := by
-  obtain ⟨c₀, _, hcover⟩ := exists_uniform_conjugated_source_cover s
-  obtain ⟨c₁, _, hleft⟩ := exists_uniform_left_lipschitz_exp_bound s k
-  let X : Polynomial ℕ := Polynomial.X
-  let P := (X + Polynomial.C c₀) ^ c₀ + X +
-    (X + 1 + Polynomial.C c₁) ^ c₁ + (X + 1 + 2) ^ 2
-  obtain ⟨C, hC, hbudget⟩ := exists_natPolynomial_eval_budget P
-  refine ⟨C, hC, ?_⟩
-  intro L M _ _ _ _ _ _ _ _ _ _ _ _ d e D E φ p hp hD hE hφ q hq hqp
-  obtain ⟨Λ, htarget, hΛ, hchar, hnormal, hfinite, hindex, N, hN, hin, hout, hQ⟩ :=
-    hcover D E φ p hp hD hE hφ q hq hqp
-  let Q := D.withLattice Λ N hN hin hout
-  let t := p + 1
-  have ht : 0 ≤ t := by dsimp [t]; positivity
-  have hpt : p ≤ t := le_add_of_nonneg_right zero_le_one
-  have hsum : (p + c₀) ^ c₀ + p + (t + c₁) ^ c₁ + (t + 2) ^ 2 ≤ (p + C) ^ C := by
-    simpa [P, X, t, Polynomial.eval₂_pow] using hbudget p hp
-  have hcovC : (p + c₀) ^ c₀ ≤ (p + C) ^ C := by
-    exact (((le_add_of_nonneg_right hp).trans
-      (le_add_of_nonneg_right (pow_nonneg (add_nonneg ht (Nat.cast_nonneg c₁)) _))).trans
-      (le_add_of_nonneg_right (sq_nonneg (t + 2)))).trans hsum
-  have hcostC : p + (t + c₁) ^ c₁ + (t + 2) ^ 2 ≤ (p + C) ^ C := by
-    have hc : 0 ≤ (p + c₀) ^ c₀ := pow_nonneg (add_nonneg hp (Nat.cast_nonneg c₀)) _
-    linarith
-  let H := ⌈Real.exp p⌉₊
-  have hH : (H : ℝ) ≤ Real.exp t := ceil_exp_le_exp_add_one hp
-  have hd : (Fintype.card (Fin d) : ℝ) ≤ t := by simpa only [Fintype.card_fin] using hD.1.trans hpt
-  have he : (Fintype.card (Fin e) : ℝ) ≤ t := by simpa only [Fintype.card_fin] using hE.1.trans hpt
-  let := rightMetricSpace (hnil := D.filtration.realification.lowerCentralSeries_eq_bot)
-    (D.basis.baseChange ℝ)
-  let := rightMetricSpace (hnil := E.filtration.realification.lowerCentralSeries_eq_bot)
-    (E.basis.baseChange ℝ)
-  obtain ⟨A, _, hA, hALip⟩ := hleft (E.basis.baseChange ℝ) (lieStructureConstants E.basis) H t
-    E.filtration.realification.lowerCentralSeries_eq_bot
-    (fun i j k => (realLieBasis_structure E.basis i j k).symm) ht he hH
-    (fun i j k => rationalHeightLE_ceil_exp (hE.2.2.1 i j k))
-  obtain ⟨B, _, hB, hBLip⟩ := exists_realificationMap_lipschitz_exp_bound
-    (hnil := D.filtration.lowerCentralSeries_eq_bot) (hM := E.filtration.lowerCentralSeries_eq_bot)
-    D.basis E.basis φ H ht hd he hH (fun i j => rationalHeightLE_ceil_exp (hφ i j))
-  refine ⟨Λ, hΛ, hchar, hnormal, hfinite, hindex.trans (Real.exp_le_exp.mpr hcovC),
-    N, hN, hin, hout, hQ.mono Q hcovC, ?_⟩
-  intro a r ha hr
-  have hconj := D.real_conjugationPullback_property E φ q hq Λ htarget r hr
-  have ha' : LipschitzWith A (fun x => a * x) := hALip a (fun i =>
-    (ha i).trans (Real.exp_le_exp.mpr (pow_le_pow_left₀ (by linarith) (by dsimp [t]; linarith) _)))
-  let f := frozenCosetMap Q.realLattice E.realLattice
-    (realificationMap (hnil := D.filtration.lowerCentralSeries_eq_bot)
-      (hM := E.filtration.lowerCentralSeries_eq_bot) φ) a r hconj
-  have hf : letI := Q.metricSpace; letI := E.metricSpace; LipschitzWith (A * B) f :=
-    Q.lipschitz_native_frozenCosetMap E φ a r hconj hBLip ha'
-  refine ⟨f, A * B, ?_, hf, fun _ => rfl⟩
-  calc
-    _ = (A : ℝ) * B := by simp only [NNReal.coe_mul]
-    _ ≤ Real.exp ((t + c₁) ^ c₁) * Real.exp ((t + 2) ^ 2) :=
-      mul_le_mul hA hB B.coe_nonneg (Real.exp_pos _).le
-    _ = Real.exp ((t + c₁) ^ c₁ + (t + 2) ^ 2) := (Real.exp_add _ _).symm
-    _ ≤ _ := Real.exp_le_exp.mpr (by linarith)
-
-end Erdos3.RationalFilteredNilmanifold
-
-end
-
-section
-
-namespace Erdos3.RationalFilteredNilmanifold
-
-open NilpotentLieBCHGroup
-open scoped TensorProduct NNReal
-
 theorem exists_uniform_frozen_map (s k : ℕ) :
     ∃ C : ℕ, 2 ≤ C ∧ ∀ {L M : Type*} [LieRing L] [LieAlgebra ℚ L]
       [LieRing M] [LieAlgebra ℚ M]
@@ -501,6 +405,48 @@ theorem exists_uniform_frozen_map (s k : ℕ) :
       mul_le_mul hA hB B.coe_nonneg (Real.exp_pos _).le
     _ = Real.exp ((t + c₁) ^ c₁ + (t + 2) ^ 2) := (Real.exp_add _ _).symm
     _ ≤ _ := Real.exp_le_exp.mpr (by linarith)
+
+theorem exists_uniform_frozen_coset_map (s k : ℕ) :
+    ∃ C : ℕ, 2 ≤ C ∧ ∀ {L M : Type*} [LieRing L] [LieAlgebra ℚ L]
+      [LieRing M] [LieAlgebra ℚ M]
+      [TopologicalSpace (ℝ ⊗[ℚ] L)] [IsTopologicalAddGroup (ℝ ⊗[ℚ] L)]
+      [ContinuousSMul ℝ (ℝ ⊗[ℚ] L)] [T2Space (ℝ ⊗[ℚ] L)]
+      [TopologicalSpace (ℝ ⊗[ℚ] M)] [IsTopologicalAddGroup (ℝ ⊗[ℚ] M)]
+      [ContinuousSMul ℝ (ℝ ⊗[ℚ] M)] [T2Space (ℝ ⊗[ℚ] M)]
+      {d e : ℕ} (D : RationalFilteredNilmanifold L s d) (E : RationalFilteredNilmanifold M s e)
+      (φ : L →ₗ⁅ℚ⁆ M) (p : ℝ), 0 ≤ p → D.GeometryComplexityLE p → E.GeometryComplexityLE p →
+      (∀ i j, rationalLogHeight (E.basis.repr (φ (D.basis j)) i) ≤ p) →
+      ∀ q : ℕ, 0 < q → (q : ℝ) ≤ Real.exp p →
+      ∃ Λ : Subgroup D.filtration.Group, Λ ≤ D.lattice ∧
+        (Λ.subgroupOf D.lattice).Characteristic ∧ (Λ.subgroupOf D.lattice).Normal ∧
+        (Λ.subgroupOf D.lattice).FiniteIndex ∧ (Λ.relIndex D.lattice : ℝ) ≤ Real.exp ((p + C) ^ C) ∧
+        ∃ (N : ℕ) (hN : 0 < N)
+          (hin : scaledIntegerGrid N ⊆ bchSubgroupCoordinates D.basis Λ)
+          (hout : bchSubgroupCoordinates D.basis Λ ⊆ denominatorGrid N),
+          let Q := D.withLattice Λ N hN hin hout
+          Q.GeometryComplexityLE ((p + C) ^ C) ∧
+          ∀ a r : E.RealGroup,
+            (∀ i, |(E.basis.baseChange ℝ).repr a.coord i| ≤ Real.exp ((p + 2) ^ k)) →
+            (E.basis.baseChange ℝ).equivFun r.coord ∈ realDenominatorGrid q →
+            ∃ (f : Q.Space → E.Space) (K : ℝ≥0),
+              (K : ℝ) ≤ Real.exp ((p + C) ^ C) ∧
+              (letI := Q.metricSpace; letI := E.metricSpace; LipschitzWith K f) ∧
+              ∀ x : Q.RealGroup, f (QuotientGroup.mk x) = QuotientGroup.mk
+                (a * realificationMap (hnil := D.filtration.lowerCentralSeries_eq_bot)
+                  (hM := E.filtration.lowerCentralSeries_eq_bot) φ x * r) := by
+  obtain ⟨C, hC, hcover⟩ := exists_uniform_frozen_map s k
+  refine ⟨C, hC, ?_⟩
+  intro L M _ _ _ _ _ _ _ _ _ _ _ _ d e D E φ p hp hD hE hφ q hq hqp
+  obtain ⟨Λ, hΛ, hchar, hnormal, hfinite, hindex, N, hN, hin, hout, hQ, hmaps⟩ :=
+    hcover D E φ p hp hD hE hφ q hq hqp
+  refine ⟨Λ, hΛ, hchar, hnormal, hfinite, hindex, N, hN, hin, hout, hQ, ?_⟩
+  intro a r ha hr
+  obtain ⟨hconj, K, hbound, hLip⟩ := hmaps a r ha hr
+  let Q := D.withLattice Λ N hN hin hout
+  let f := frozenCosetMap Q.realLattice E.realLattice
+    (realificationMap (hnil := D.filtration.lowerCentralSeries_eq_bot)
+      (hM := E.filtration.lowerCentralSeries_eq_bot) φ) a r hconj
+  exact ⟨f, K, hbound, hLip, fun _ => rfl⟩
 
 end Erdos3.RationalFilteredNilmanifold
 

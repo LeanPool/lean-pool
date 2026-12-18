@@ -320,100 +320,6 @@ noncomputable def multilinearFactor {s r N : ℕ} [NeZero N] {p q : ℝ} {f : ZM
 
 end NativeCorrelationStructure
 
-theorem exists_integer_multilinear_quadruples (s : ℕ) :
-    ∃ C : ℕ, 2 ≤ C ∧ ∀ {r N : ℕ} [NeZero N] {p : ℝ} {f : ZMod N → ℂ}
-      (W : NativeCorrelationStructure s r N p f), (∀ x, ‖f x‖ ≤ 1) →
-      ∃ V : NativeMultidegreeNilcharacter
-          (fun _ : ReplicatedIndex (mixedCorrelationDegree s) => 1) ((p + C) ^ C),
-        V.dim ≤ 2 ^ (s + 1) * W.mixed.dim ∧
-        (∀ (e : ReplicatedPermutation (mixedCorrelationDegree s)) k x,
-          V.eval k (fun j => x ((replicatedPermutation (mixedCorrelationDegree s) e).symm j)) =
-            V.eval k x) ∧
-        ∃ (k : Fin V.outputDim) (i : Fin W.family.outputDim) (weight : ZMod N → ℂ)
-          (H : Finset (ZMod N)), (∀ x, ‖weight x‖ ≤ 1) ∧ H ⊆ W.shifts ∧ H.Nonempty ∧
-          CyclicShortShiftSet H ∧
-          Real.exp (-((p + C) ^ C)) * Fintype.card (ZMod N) ≤ (H.card : ℝ) ∧
-          ∃ U : NativeCrossWitnesses (s - 1) N ((p + C) ^ C)
-              (fun x => f x * star (weight x)) f
-              (fun h x => W.multilinearFactor V k i h x.val) H,
-            ∃ Q : Finset (ZMod N × ZMod N × ZMod N), Q.Nonempty ∧
-              Real.exp (-((p + C) ^ C)) * (Fintype.card (ZMod N) : ℝ) ^ 3 ≤ (Q.card : ℝ) ∧
-              ∀ t ∈ Q, ∃ (h₁ : t.2.1 ∈ H) (h₂ : t.2.1 - t.1 ∈ H)
-                (h₃ : t.2.2 ∈ H) (h₄ : t.2.2 - t.1 ∈ H),
-                -(t.2.1.val : ℤ) + (t.2.1 - t.1).val + t.2.2.val - (t.2.2 - t.1).val = 0 ∧
-                Real.exp (-((p + C) ^ C)) ≤
-                  additiveQuadrupleCorrelation U.extension t.1 t.2.1 t.2.2 ∧
-                ∃ (branch : Bool) (c len : ℕ), 0 < len ∧ c + len ≤ N ∧
-                  2 * ((len : ℤ) - 1) < N ∧
-                  Real.exp (-((p + C) ^ C)) ≤ ‖𝔼 n ∈ Finset.Ico (c : ℤ) (c + len),
-                    fourPointProduct
-                      (U.integerProduct (W.multilinearFactor V k i) ⟨t.2.1, h₁⟩)
-                      (U.integerProduct (W.multilinearFactor V k i) ⟨t.2.1 - t.1, h₂⟩)
-                      (U.integerProduct (W.multilinearFactor V k i) ⟨t.2.2, h₃⟩)
-                      (U.integerProduct (W.multilinearFactor V k i) ⟨t.2.2 - t.1, h₄⟩)
-                      (cyclicBranchOffset t.1 branch) n‖ ∧
-                  Real.exp (-((p + C) ^ C)) ≤ (len : ℝ) / N := by
-  obtain ⟨a, _, hmulti⟩ := exists_multilinear_quadruples s
-  let X : Polynomial ℕ := Polynomial.X
-  obtain ⟨C, hC, hbudget⟩ := exists_natPolynomial_eval_budget
-    (17 * (X + Polynomial.C a) ^ a + 20)
-  refine ⟨C, hC, ?_⟩
-  intro r N _ p f W hf
-  have hp : 0 ≤ p := (Nat.cast_nonneg W.mixed.dim).trans W.mixed.complexity.1.1
-  let q := (p + a) ^ a
-  have hq : 0 ≤ q := by dsimp [q]; positivity
-  have hcost : 17 * q + 20 ≤ (p + C) ^ C := by
-    simpa [X, q, Polynomial.eval₂_pow] using hbudget p hp
-  have hqC : q ≤ (p + C) ^ C := by linarith only [hq, hcost]
-  have hHC : q + 1 ≤ (p + C) ^ C := by linarith only [hq, hcost]
-  have hQC : 13 * (q + 1) + 2 ≤ (p + C) ^ C := by linarith only [hq, hcost]
-  have hIC : 13 * (q + 1) + 2 + 4 * q + 5 ≤ (p + C) ^ C := by linarith only [hcost]
-  obtain ⟨V, hdim, hsymm, k, i, weight, H, hweight, hsub, hH, hdense, U, _⟩ := hmulti W hf
-  let M := W.multilinearFactor V k i
-  have hm (h x : ZMod N) : ‖M h x.val‖ ≤ 1 := by
-    dsimp only [M, NativeCorrelationStructure.multilinearFactor]
-    rw [norm_mul]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (V.norm_eval k _)).trans
-      (W.family.norm_eval i h (x.val : ℤ))
-  have hf₀ (x : ZMod N) : ‖f x * star (weight x)‖ ≤ 1 := by
-    rw [norm_mul, norm_star]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (hf x)).trans (hweight x)
-  obtain ⟨S, hSH, hS, hshort, hSsize, Q, hQ, hQsize, hquad⟩ :=
-    U.exists_short_quadruples hH hf₀ hf hm hdense
-  refine ⟨V.mono hqC, hdim, hsymm, k, i, weight, S, hweight,
-    fun x hx => hsub (hSH hx), hS, hshort, ?_, (U.restrict hSH).mono hqC, Q, hQ, ?_, ?_⟩
-  · exact (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (neg_le_neg hHC))
-      (Nat.cast_nonneg _)).trans hSsize
-  · exact (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (neg_le_neg hQC))
-      (by positivity)).trans hQsize
-  · intro t ht
-    obtain ⟨h₁, h₂, h₃, h₄, hrel, hc⟩ := hquad t ht
-    obtain ⟨branch, c, len, hlen, hN, hlenShort, hcor, hvol⟩ :=
-      U.exists_integer_quadruple_interval_budget M (fun _ _ => rfl) hm
-        t.1 t.2.1 t.2.2 (hSH h₁) (hSH h₂) (hSH h₃) (hSH h₄) hc
-    refine ⟨h₁, h₂, h₃, h₄, hrel, ?_, branch, c, len, hlen, hN, hlenShort, ?_, ?_⟩
-    · change Real.exp (-((p + C) ^ C)) ≤
-        additiveQuadrupleCorrelation (U.restrict hSH).extension t.1 t.2.1 t.2.2
-      rw [U.restrict_quadruple hSH t.1 t.2.1 t.2.2 h₁ h₂ h₃ h₄]
-      exact (Real.exp_le_exp.mpr (neg_le_neg hQC)).trans hc
-    · change Real.exp (-((p + C) ^ C)) ≤ ‖𝔼 n ∈ Finset.Ico (c : ℤ) (c + len),
-        fourPointProduct (U.integerProduct M ⟨t.2.1, hSH h₁⟩)
-          (U.integerProduct M ⟨t.2.1 - t.1, hSH h₂⟩)
-          (U.integerProduct M ⟨t.2.2, hSH h₃⟩)
-          (U.integerProduct M ⟨t.2.2 - t.1, hSH h₄⟩) (cyclicBranchOffset t.1 branch) n‖
-      exact (Real.exp_le_exp.mpr (neg_le_neg hIC)).trans hcor
-    · exact (Real.exp_le_exp.mpr (neg_le_neg hIC)).trans hvol
-
-end Erdos3
-
-end
-
-section
-
-namespace Erdos3
-
-open scoped BigOperators
-
 theorem exists_integer_multilinear_quadruples_with_equivalence (s : ℕ) :
     ∃ C : ℕ, 2 ≤ C ∧ ∀ {r N : ℕ} [NeZero N] {p : ℝ} {f : ZMod N → ℂ}
       (W : NativeCorrelationStructure s r N p f), (∀ x, ‖f x‖ ≤ 1) →
@@ -499,6 +405,45 @@ theorem exists_integer_multilinear_quadruples_with_equivalence (s : ℕ) :
           (U.integerProduct M ⟨t.2.2 - t.1, hSH h₄⟩) (cyclicBranchOffset t.1 branch) n‖
       exact (Real.exp_le_exp.mpr (neg_le_neg hIC)).trans hcor
     · exact (Real.exp_le_exp.mpr (neg_le_neg hIC)).trans hvol
+
+theorem exists_integer_multilinear_quadruples (s : ℕ) :
+    ∃ C : ℕ, 2 ≤ C ∧ ∀ {r N : ℕ} [NeZero N] {p : ℝ} {f : ZMod N → ℂ}
+      (W : NativeCorrelationStructure s r N p f), (∀ x, ‖f x‖ ≤ 1) →
+      ∃ V : NativeMultidegreeNilcharacter
+          (fun _ : ReplicatedIndex (mixedCorrelationDegree s) => 1) ((p + C) ^ C),
+        V.dim ≤ 2 ^ (s + 1) * W.mixed.dim ∧
+        (∀ (e : ReplicatedPermutation (mixedCorrelationDegree s)) k x,
+          V.eval k (fun j => x ((replicatedPermutation (mixedCorrelationDegree s) e).symm j)) =
+            V.eval k x) ∧
+        ∃ (k : Fin V.outputDim) (i : Fin W.family.outputDim) (weight : ZMod N → ℂ)
+          (H : Finset (ZMod N)), (∀ x, ‖weight x‖ ≤ 1) ∧ H ⊆ W.shifts ∧ H.Nonempty ∧
+          CyclicShortShiftSet H ∧
+          Real.exp (-((p + C) ^ C)) * Fintype.card (ZMod N) ≤ (H.card : ℝ) ∧
+          ∃ U : NativeCrossWitnesses (s - 1) N ((p + C) ^ C)
+              (fun x => f x * star (weight x)) f
+              (fun h x => W.multilinearFactor V k i h x.val) H,
+            ∃ Q : Finset (ZMod N × ZMod N × ZMod N), Q.Nonempty ∧
+              Real.exp (-((p + C) ^ C)) * (Fintype.card (ZMod N) : ℝ) ^ 3 ≤ (Q.card : ℝ) ∧
+              ∀ t ∈ Q, ∃ (h₁ : t.2.1 ∈ H) (h₂ : t.2.1 - t.1 ∈ H)
+                (h₃ : t.2.2 ∈ H) (h₄ : t.2.2 - t.1 ∈ H),
+                -(t.2.1.val : ℤ) + (t.2.1 - t.1).val + t.2.2.val - (t.2.2 - t.1).val = 0 ∧
+                Real.exp (-((p + C) ^ C)) ≤
+                  additiveQuadrupleCorrelation U.extension t.1 t.2.1 t.2.2 ∧
+                ∃ (branch : Bool) (c len : ℕ), 0 < len ∧ c + len ≤ N ∧
+                  2 * ((len : ℤ) - 1) < N ∧
+                  Real.exp (-((p + C) ^ C)) ≤ ‖𝔼 n ∈ Finset.Ico (c : ℤ) (c + len),
+                    fourPointProduct
+                      (U.integerProduct (W.multilinearFactor V k i) ⟨t.2.1, h₁⟩)
+                      (U.integerProduct (W.multilinearFactor V k i) ⟨t.2.1 - t.1, h₂⟩)
+                      (U.integerProduct (W.multilinearFactor V k i) ⟨t.2.2, h₃⟩)
+                      (U.integerProduct (W.multilinearFactor V k i) ⟨t.2.2 - t.1, h₄⟩)
+                      (cyclicBranchOffset t.1 branch) n‖ ∧
+                  Real.exp (-((p + C) ^ C)) ≤ (len : ℝ) / N := by
+  obtain ⟨C, hC, hfull⟩ := exists_integer_multilinear_quadruples_with_equivalence s
+  refine ⟨C, hC, ?_⟩
+  intro r N _ p f W hf
+  obtain ⟨V, hdim, hsymm, _, htail⟩ := hfull W hf
+  exact ⟨V, hdim, hsymm, htail⟩
 
 end Erdos3
 

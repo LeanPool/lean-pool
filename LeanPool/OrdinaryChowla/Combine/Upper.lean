@@ -133,7 +133,7 @@ theorem Decodes.combined_le [Fintype σ] (h : Decodes P H B W Z A)
     I_scores u b he hP hH hs hK Z ht ht'
   have h₂ : I u b U ≤ b * tailCost P B K := by
     unfold U
-    rw [I_average_shift u b (bdd_tail P B K) univ univ_nonempty (fun i : Fin (P * H) => i.val)]
+    rw [Law.I_average_shift u b (bdd_tail P B K) univ univ_nonempty (fun i : Fin (P * H) => i.val)]
     exact I_tail u b B hK hs
   unfold penalty
   linarith only [h₁, h₂]

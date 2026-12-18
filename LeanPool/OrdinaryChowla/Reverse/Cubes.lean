@@ -16,16 +16,16 @@ open scoped Topology
 namespace Chowla.Reverse
 
 /-- Integer interval from zero to `H` with the upper endpoint excluded. -/
-abbrev window (H : ℕ) : Finset ℤ := Finset.Ico 0 H
+abbrev window (H : ℕ) : Finset ℤ := OrdinaryChowla.intervalWindow H
 
 /-- A cube whose vertices lie in the integer window. -/
-abbrev Cube (j H : ℕ) := SupportedCube j (window H : Set ℤ)
+abbrev Cube (j H : ℕ) := OrdinaryChowla.Cube j H
 
 variable {j H : ℕ}
 
 /-- The shift attached to a vertex. All points of a supported cube are nonnegative. -/
 def vertex (p : Cube j H) (ω : Fin j → Bool) : ℕ :=
-  (p.val.2 + cubeShift p.val.1 ω).toNat
+  (cubeVertex p.val ω).toNat
 
 /-- A small nonnegative box of base points and steps fits inside the interval. -/
 private def smallCube {r : ℕ} (hr : r + j * r < H)
@@ -88,7 +88,7 @@ private theorem witness_exists (p : ↥(diagonals j H)) : ∃ k, Collides p.val 
   refine ⟨(ω, ω', i), hi, ?_⟩
   have h1 := Finset.mem_Ico.mp (p.val.property ω)
   have h2 := Finset.mem_Ico.mp (p.val.property ω')
-  unfold vertex at he
+  unfold vertex cubeVertex at he
   change cubeShift p.val.val.1 ω = cubeShift p.val.val.1 ω'
   omega
 

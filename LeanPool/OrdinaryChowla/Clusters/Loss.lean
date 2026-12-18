@@ -13,6 +13,61 @@ public import LeanPool.OrdinaryChowla.Clusters.Propagate
 @[expose] public section
 noncomputable section
 open Finset
+namespace Chowla.Clusters.Frame
+
+variable {α : Type*} (F : Frame α) {σ θ : ℝ} {i j : ℕ}
+
+/-- The lower scale for one weak move. -/
+lemma weak_half_of_one_le (hN : 1 ≤ F.N) (hbig : 2 ≤ F.N ^ ((3 : ℝ) / 10000)) :
+    F.N ^ ((-4 : ℝ) / 10000) ≤ F.weak / 2 := by
+  apply (le_div_iff₀ (by norm_num : (0 : ℝ) < 2)).mpr
+  refine (mul_le_mul_of_nonneg_left hbig (Real.rpow_nonneg (zero_le_one.trans hN) _)).trans ?_
+  rw [← Real.rpow_add (zero_lt_one.trans_le hN),
+    show (-4 : ℝ) / 10000 + 3 / 10000 = -1 / 10000 by norm_num]
+  exact le_rfl
+
+/-- Uniform size bound for four strong and seven weak moves. -/
+lemma size_lower_bound (hN : 1 ≤ F.N) (hbig : 2 ≤ F.N ^ ((3 : ℝ) / 10000))
+    (hσ : F.weak ≤ σ) (hθ : F.weak ≤ θ) (hi : i ≤ 4) (hj : j ≤ 7) :
+    F.N ^ ((995 : ℝ) / 1000) ≤ F.size σ θ i j := by
+  have hNpos := zero_lt_one.trans_le hN
+  let z := F.N ^ ((-4 : ℝ) / 10000)
+  have hz : 0 ≤ z := Real.rpow_nonneg hNpos.le _
+  have hzWeak : z ≤ F.weak / 2 := F.weak_half_of_one_le hN hbig
+  have hzTheta : z ≤ θ / 2 := hzWeak.trans (div_le_div_of_nonneg_right hθ (by norm_num))
+  have hw := Real.rpow_pos_of_pos hNpos ((-1 : ℝ) / 10000)
+  have hθpos := hw.trans_le hθ
+  have hσpos := hw.trans_le hσ
+  have hi' : (i : ℝ) ≤ 4 := by exact_mod_cast hi
+  have hj' : (j : ℝ) ≤ 7 := by exact_mod_cast hj
+  calc
+    _ ≤ F.weak * F.N * z ^ i * z ^ j := by
+      unfold weak z
+      rw [← Real.rpow_mul_natCast hNpos.le, ← Real.rpow_mul_natCast hNpos.le,
+        show F.N ^ ((-1 : ℝ) / 10000) * F.N = F.N ^ ((-1 : ℝ) / 10000 + 1) by
+          rw [Real.rpow_add hNpos, Real.rpow_one],
+        ← Real.rpow_add hNpos, ← Real.rpow_add hNpos]
+      exact Real.rpow_le_rpow_of_exponent_le hN (by linarith only [hi', hj'])
+    _ ≤ _ := by
+      unfold size
+      apply mul_le_mul _ (pow_le_pow_left₀ hz hzWeak j) (by positivity) (by positivity)
+      apply mul_le_mul _ (pow_le_pow_left₀ hz hzTheta i) (by positivity) (by positivity)
+      exact mul_le_mul_of_nonneg_right hσ hNpos.le
+
+/-- The source and target size estimates for the last weak step, and the exact loss. -/
+lemma last_weak_size (hN : 1 ≤ F.N) (hbig : 2 ≤ F.N ^ ((3 : ℝ) / 10000))
+    (hσ : F.weak ≤ σ) (hθ : F.weak ≤ θ) :
+    F.N ^ ((99 : ℝ) / 100) ≤ F.size σ θ 4 6 ∧
+      F.N ^ ((989 : ℝ) / 1000) ≤ F.size σ θ 4 7 ∧
+      F.size σ θ 4 7 = F.weak * F.size σ θ 4 6 / 2 :=
+  ⟨(Real.rpow_le_rpow_of_exponent_le hN (by norm_num)).trans
+      (F.size_lower_bound hN hbig hσ hθ le_rfl (by decide)),
+    (Real.rpow_le_rpow_of_exponent_le hN (by norm_num)).trans
+      (F.size_lower_bound hN hbig hσ hθ le_rfl le_rfl),
+    F.size_weak σ θ 4 6⟩
+
+end Chowla.Clusters.Frame
+
 namespace Chowla.Clusters.Frame.Ready
 
 variable {α : Type*} {F : Frame α} {C σ θ : ℝ} {i j : ℕ}
@@ -48,36 +103,12 @@ lemma big (h : F.Ready C σ θ) : 8 ≤ F.N ^ ((28 : ℝ) / 1000) := by
     _ ≤ _ := he
     _ ≤ _ := Real.rpow_le_rpow_of_exponent_le h.hN (by norm_num)
 
-lemma weak_half (h : F.Ready C σ θ) : F.N ^ ((-4 : ℝ) / 10000) ≤ F.weak / 2 := by
-  apply (le_div_iff₀ (by norm_num : (0 : ℝ) < 2)).mpr
-  refine (mul_le_mul_of_nonneg_left h.hbig (Real.rpow_nonneg h.pos.le _)).trans ?_
-  rw [← Real.rpow_add h.pos, show (-4 : ℝ) / 10000 + 3 / 10000 = -1 / 10000 by norm_num]
-  exact le_rfl
+lemma weak_half (h : F.Ready C σ θ) : F.N ^ ((-4 : ℝ) / 10000) ≤ F.weak / 2 :=
+  F.weak_half_of_one_le h.hN h.hbig
 
 lemma lower (h : F.Ready C σ θ) (hi : i ≤ 4) (hj : j ≤ 7) :
-    F.N ^ ((995 : ℝ) / 1000) ≤ F.size σ θ i j := by
-  have hN := h.pos
-  let z := F.N ^ ((-4 : ℝ) / 10000)
-  have hz : 0 ≤ z := Real.rpow_nonneg h.pos.le _
-  have hz' : z ≤ θ / 2 := h.weak_half.trans (div_le_div_of_nonneg_right h.hθ (by norm_num))
-  have hθ := h.theta_pos
-  have hσ := h.weak_pos.trans_le h.hσ
-  have hw := h.weak_pos
-  have hi' : (i : ℝ) ≤ 4 := by exact_mod_cast hi
-  have hj' : (j : ℝ) ≤ 7 := by exact_mod_cast hj
-  calc
-    _ ≤ F.weak * F.N * z ^ i * z ^ j := by
-      unfold weak z
-      rw [← Real.rpow_mul_natCast hN.le, ← Real.rpow_mul_natCast hN.le,
-        show F.N ^ ((-1 : ℝ) / 10000) * F.N = F.N ^ ((-1 : ℝ) / 10000 + 1) by
-          rw [Real.rpow_add hN, Real.rpow_one],
-        ← Real.rpow_add hN, ← Real.rpow_add hN]
-      exact Real.rpow_le_rpow_of_exponent_le h.hN (by linarith only [hi', hj'])
-    _ ≤ _ := by
-      unfold size
-      apply mul_le_mul _ (pow_le_pow_left₀ hz h.weak_half j) (by positivity) (by positivity)
-      apply mul_le_mul _ (pow_le_pow_left₀ hz hz' i) (by positivity) (by positivity)
-      exact mul_le_mul_of_nonneg_right h.hσ hN.le
+    F.N ^ ((995 : ℝ) / 1000) ≤ F.size σ θ i j :=
+  F.size_lower_bound h.hN h.hbig h.hσ h.hθ hi hj
 
 lemma large (h : F.Ready C σ θ) (hi : i ≤ 4) (hj : j ≤ 7) :
     F.N ^ ((99 : ℝ) / 100) ≤ F.size σ θ i j :=

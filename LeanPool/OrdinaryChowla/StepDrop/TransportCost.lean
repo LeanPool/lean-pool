@@ -65,7 +65,7 @@ theorem real_slow {p W : ℝ} (hd : (d : ℝ) ≤ p)
 variable (hA : Filtered D.filtration E.filtration A)
   (g : PolyGroup D.filtration.realification)
 
-theorem transport_slow {p H : ℝ} (_hp : 0 ≤ p) (hd : (d : ℝ) ≤ p)
+theorem transport_slow {p H : ℝ} (hd : (d : ℝ) ≤ p)
     (h : MatrixBound D E A p) (hH : 0 < H)
     (hg : D.filtration.PolynomialSlowBound D.basis wt (fun _ => H) (Real.exp p) g) :
     E.filtration.PolynomialSlowBound E.basis wt (fun _ => H) (Real.exp (3 * p))

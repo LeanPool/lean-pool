@@ -131,7 +131,7 @@ theorem scalar_orbit {V : Type*} [AddCommGroup V] [Module ℚ V]
   intro n
   have ha (a : Unit →₀ ℕ) : (a.prod fun _ i => (n : ℚ) ^ i) = (n : ℚ) ^ deg a := by
     conv_lhs => rw [← monoIndex_deg a]
-    simp only [monoIndex, Finsupp.prod_single_index, pow_zero]
+    simp only [monoIndex, unitMonomial, Finsupp.prod_single_index, pow_zero]
   conv_lhs => rw [← sum_monomial_coefficients P]
   simp only [Finsupp.sum, map_sum, eval_monomial, ha, map_smul, Polynomial.eval_finsetSum,
     f, Polynomial.eval_monomial]

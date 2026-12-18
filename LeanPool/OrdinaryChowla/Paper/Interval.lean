@@ -6,6 +6,7 @@ Authors: Vlado Vojdanovski
 
 module
 
+public import LeanPool.OrdinaryChowla.Cubes
 public import Mathlib.NumberTheory.ArithmeticFunction.Liouville
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
@@ -20,15 +21,6 @@ public import Mathlib.SetTheory.Cardinal.Finite
 noncomputable section
 
 namespace OrdinaryChowla
-
-/-- The vertex of an integer cube with steps `p.1` and base point `p.2`. -/
-def vertex {s : ℕ} (p : (Fin s → ℤ) × ℤ) (ω : Fin s → Bool) : ℤ :=
-  p.2 + ∑ i, if ω i then p.1 i else 0
-
-/-- All ordered cubes contained in the integer interval [0,H).
-Steps can be negative or zero, and repeated vertices are retained. -/
-abbrev Cube (s H : ℕ) :=
-  {p : (Fin s → ℤ) × ℤ // ∀ ω, vertex p ω ∈ Finset.Ico 0 (H : ℤ)}
 
 /-- The interval Gowers norm of Liouville on [n,n+H). The sum is over a
 finite type. It is divided by the exact number of supported cubes before

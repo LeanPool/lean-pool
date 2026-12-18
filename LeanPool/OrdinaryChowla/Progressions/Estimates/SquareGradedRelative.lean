@@ -9,6 +9,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.OrdinaryChowla.Progressions.Polynomial.RankPolynomialFactorization
+public import LeanPool.OrdinaryChowla.Progressions.Polynomial.UnitMonomial
 
 /-! # Square Graded Relative -/
 
@@ -20,32 +21,6 @@ section
 namespace Erdos3
 
 open Module VectorPolynomial
-
-/-- Exponent vector of the univariate monomial of degree `n`. -/
-noncomputable def unitMonomial (n : ℕ) : Unit →₀ ℕ := Finsupp.single () n
-
-@[simp] theorem weight_unitMonomial (n : ℕ) :
-    Finsupp.weight (fun _ : Unit => 1) (unitMonomial n) = n := by
-  simp [unitMonomial, Finsupp.weight_single]
-
-@[simp] theorem unitMonomial_weight (α : Unit →₀ ℕ) :
-    unitMonomial (Finsupp.weight (fun _ : Unit => 1) α) = α := by
-  have h : α = Finsupp.single () (α ()) := by
-    apply Finsupp.ext
-    intro i
-    cases i
-    simp
-  rw [h]
-  simp [unitMonomial, Finsupp.weight_single]
-
-theorem unitMonomial_injective : Function.Injective unitMonomial := by
-  intro m n h
-  have hh := congrArg (Finsupp.weight (fun _ : Unit => 1)) h
-  simpa only [weight_unitMonomial] using hh
-
-@[simp] theorem unitMonomial_add (m n : ℕ) :
-    unitMonomial (m + n) = unitMonomial m + unitMonomial n :=
-  Finsupp.single_add _ _ _
 
 namespace NilpotentLieFiltration
 

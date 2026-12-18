@@ -11,6 +11,7 @@ module
 public import LeanPool.OrdinaryChowla.Progressions.Dynamics.ComparisonEquivalenceBudget
 public import LeanPool.OrdinaryChowla.Progressions.Dynamics.DilationBudgets
 public import LeanPool.OrdinaryChowla.Progressions.Dynamics.MultilinearityBudgets
+public import LeanPool.OrdinaryChowla.Progressions.Dynamics.ReconstructionBudget
 
 /-! # Dilation Cost -/
 
@@ -25,18 +26,17 @@ open scoped TensorProduct NNReal
 
 /-- Exponent in the Lipschitz bound for rational reconstruction. -/
 noncomputable def reconstructionExponent (s : ℕ) : ℕ :=
-  Classical.choose (exists_rationalReconstructionLipschitzBound_exp s)
+  rationalReconstructionExponent s
 
 theorem reconstructionExponent_ge_two (s : ℕ) : 2 ≤ reconstructionExponent s :=
-  (Classical.choose_spec (exists_rationalReconstructionLipschitzBound_exp s)).1
+  rationalReconstructionExponent_ge_two s
 
 theorem reconstructionExponent_control (s d n H : ℕ) (A B : ℝ≥0) (p : ℝ)
     (hp : 0 ≤ p) (hd : (d : ℝ) ≤ p) (hn : (n : ℝ) ≤ p) (hH : (H : ℝ) ≤ Real.exp p)
     (hA : (A : ℝ) ≤ Real.exp p) (hB : (B : ℝ) ≤ Real.exp p) :
     (rationalReconstructionLipschitzBound s d n H A B : ℝ) ≤
       Real.exp ((p + reconstructionExponent s) ^ reconstructionExponent s) :=
-  (Classical.choose_spec (exists_rationalReconstructionLipschitzBound_exp s)).2 d n H A B p
-    hp hd hn hH hA hB
+  rationalReconstructionExponent_control s d n H A B p hp hd hn hH hA hB
 
 theorem niltest_complexity {σ L : Type*} [LieRing L] [LieAlgebra ℚ L]
     [TopologicalSpace (ℝ ⊗[ℚ] L)] [IsTopologicalAddGroup (ℝ ⊗[ℚ] L)]

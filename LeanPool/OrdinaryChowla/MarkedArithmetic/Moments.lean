@@ -6,6 +6,7 @@ Authors: Vlado Vojdanovski
 
 module
 
+public import LeanPool.OrdinaryChowla.Erase.CRT
 public import LeanPool.OrdinaryChowla.MarkedArithmetic.CRT
 public import LeanPool.OrdinaryChowla.MarkedArithmetic.Patterns
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -29,20 +30,20 @@ namespace Chowla.MarkedArithmetic
 variable {ι κ : Type} {P U H N : ℝ}
 
 /-- Squarefree product of the primes in `S` when `S` consists of primes. -/
-def rad (S : Finset ℕ) := ∏ p ∈ S, p
+def rad (S : Finset ℕ) := Erase.modulus S
 
 lemma rad_pos {S : Finset ℕ} (hs : ∀ p ∈ S, p.Prime) : 0 < rad S :=
-  prod_pos fun _p hp => (hs _ hp).pos
+  Erase.modulus_pos hs
 
 lemma rad_dvd {S : Finset ℕ} (hs : ∀ p ∈ S, p.Prime) {x : ℤ}
     (h : ∀ p ∈ S, (p : ℤ) ∣ x) : (rad S : ℤ) ∣ x := by
-  rw [rad, Nat.cast_prod]
+  rw [rad, Erase.modulus, Nat.cast_prod]
   exact prod_dvd_of_coprime (s := fun p : ℕ => (p : ℤ))
     (fun p hp q hq hn => ((Nat.coprime_primes (hs p hp) (hs q hq)).mpr hn).isCoprime) h
 
 lemma cost_bound (R S : Finset ℕ) (hs : ∀ p ∈ S, p.Prime) :
     (rad S : ℝ)⁻¹ ≤ cost R S := by
-  rw [rad, Nat.cast_prod, ← prod_inv_distrib]
+  rw [rad, Erase.modulus, Nat.cast_prod, ← prod_inv_distrib]
   apply prod_le_prod₀ (fun _ _ => by positivity)
   intro p hp
   unfold exceptionalCost

@@ -38,7 +38,7 @@ theorem weighted_sign {p : ℕ} (hp : p.Prime) (h : p < H) (n : ℕ) :
   rw [weighted, weighted, he, L_mul_prime hp]
   simp
 
-lemma singleton_mark {p : ℕ} (_hp : p.Prime) (n : ℕ) :
+lemma singleton_mark {p : ℕ} (n : ℕ) :
     mark {p} n = Erase.mark p n := by
   by_cases h : p ∣ n <;> simp [mark, mass, Erase.mark, h, Finset.filter_singleton]
 
@@ -51,7 +51,7 @@ theorem weighted_average (H : ℕ) (ha : Function.HasFiniteSupport a) :
       intro t ht n
       simp [plain, L_mul_prime (hh t ht)]
     rw [← ip_mark hh ha hf]
-    simp only [f, singleton_mark (primes_prime _ hp)]
+    simp only [f, singleton_mark]
   let S := (show (Function.support a).Finite from ha).toFinset
   have eq (g : Word) : (ip g a).re = ∑ n ∈ S, (g n * conj (a n) / (n : ℂ)).re := by
     rw [ip, tsum_eq_sum (s:=S) (fun n hn => ?_), Complex.re_sum]

@@ -8,6 +8,7 @@ Authors: OpenAI
 
 module
 
+public import LeanPool.OrdinaryChowla.Cubes
 public import LeanPool.OrdinaryChowla.Progressions.Estimates.DenseCorrelationPairs
 public import Mathlib.Algebra.Ring.IsFormallyReal
 
@@ -106,10 +107,6 @@ def booleanWeight {j : ℕ} (ω : Fin j → Bool) : ℕ :=
   simp [Nat.add_comm]
 
 variable {H : Type*} [AddCommGroup H]
-
-/-- Sum of the increments selected by the vertex. -/
-def cubeShift {j : ℕ} (hs : Fin j → H) (ω : Fin j → Bool) : H :=
-  ∑ i, if ω i then hs i else 0
 
 @[simp] theorem cubeShift_cons_false {j : ℕ} (h : H) (hs : Fin j → H)
     (ω : Fin j → Bool) : cubeShift (Fin.cons h hs) (Fin.cons false ω) = cubeShift hs ω := by

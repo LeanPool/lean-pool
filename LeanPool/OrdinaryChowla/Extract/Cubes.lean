@@ -68,7 +68,7 @@ private theorem norm_pow (hs : 0 < s) (p j : ℕ) (x : ℤ) (B : ℤ → ℂ) (K
   refine Fintype.sum_congr _ _ fun q => congrArg Complex.re ?_
   unfold mixedCubeProduct cubeTerm
   refine prod_congr rfl fun ω _ => ?_
-  rw [vertex, Int.toNat_of_nonneg (mem_Ico.mp (q.property ω)).1]
+  rw [vertex, cubeVertex, Int.toNat_of_nonneg (mem_Ico.mp (q.property ω)).1]
 
 /-- Expand first, so a single cube can be chosen for every prime and start. -/
 theorem energy_expand (hs : 0 < s) (K N L : ℕ) (S T : Finset ℕ) (B : ℤ → ℂ) :
@@ -108,7 +108,7 @@ private theorem conj_twice (a : ℕ) (z : ℂ) :
 
 private theorem vertex_lt (q : Cube s K) (ω : Fin s → Bool) : vertex q ω < K := by
   have := mem_Ico.mp (q.property ω)
-  unfold vertex
+  unfold vertex cubeVertex
   omega
 
 private theorem enumerate_min (hk : k + 1 = 2 ^ s) (q : Cube s K) :

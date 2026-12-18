@@ -51,16 +51,6 @@ theorem realSymbolGradeQuotientHom_first (g : F.RealPolynomialSymbolGroup w) :
   rw [(F.polynomialSymbolFiltration w).realification.one_eq_top]
   exact Submodule.mem_top
 
-theorem realSymbolGradeQuotient_mem_terminal_iff
-    (U : LieSubalgebra ℚ (F.PolynomialSymbol w)) (g : F.RealPolynomialSymbolGroup w) :
-    F.realSymbolGradeQuotientHom w (s + 1) g ∈
-      (NilpotentLieBCHGroup.realificationSubgroup
-        (hnil := F.polynomialSymbol_lowerCentralSeries_eq_bot w) U).map
-        (F.realSymbolGradeQuotientHom w (s + 1)) ↔ g.coord ∈ realificationLieSubalgebra U := by
-  rw [F.realSymbolGradeQuotient_mem_iff w U (s + 1) g,
-    (F.polynomialSymbolFiltration w).realification.terminal, sup_bot_eq]
-  rfl
-
 end Erdos3.NilpotentLieFiltration
 
 end
@@ -95,18 +85,8 @@ theorem exists_controlled_terminal_symbol_comparison (s a : ℕ) :
       F.SymbolRationalGrid b ω hlayers w l R →
       F.SymbolRationalGrid b ω hlayers w l R' →
       (E⁻¹ * E').coord ∈ realificationLieSubalgebra U ∧
-        (R' * R⁻¹).coord ∈ realificationLieSubalgebra U := by
-  obtain ⟨C, hC, hcompare⟩ := exists_controlled_symbol_comparison_mod_layer s a
-  refine ⟨C, hC, ?_⟩
-  intro σ ι κ L _ _ _ _ _ F b ω hlayers w hw U v hspan H l p hH hl hp
-    hι hσ hκ hHp hlp hb hv T hT E P R E' P' R' hP hP' heq hE hE' hR hR'
-  have hresult := hcompare F b ω hlayers w hw U v hspan H l p hH hl hp
-    hι hσ hκ hHp hlp hb hv T hT (s + 1) le_rfl E P R E' P' R'
-    ((F.realSymbolGradeQuotient_mem_terminal_iff w U P).mpr hP)
-    ((F.realSymbolGradeQuotient_mem_terminal_iff w U P').mpr hP')
-    (congrArg (F.realSymbolGradeQuotientHom w (s + 1)) heq) hE hE' hR hR'
-  exact ⟨(F.realSymbolGradeQuotient_mem_terminal_iff w U (E⁻¹ * E')).mp hresult.1,
-    (F.realSymbolGradeQuotient_mem_terminal_iff w U (R' * R⁻¹)).mp hresult.2⟩
+        (R' * R⁻¹).coord ∈ realificationLieSubalgebra U :=
+  exists_controlled_symbol_comparison s a
 
 end Erdos3.NilpotentLieFiltration
 

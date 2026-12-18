@@ -97,6 +97,7 @@ public import LeanPool.OrdinaryChowla.Combine.Transfer
 public import LeanPool.OrdinaryChowla.Combine.Upper
 public import LeanPool.OrdinaryChowla.Consequences
 public import LeanPool.OrdinaryChowla.Correlations
+public import LeanPool.OrdinaryChowla.Cubes
 public import LeanPool.OrdinaryChowla.Direct.Classes
 public import LeanPool.OrdinaryChowla.Direct.Codes
 public import LeanPool.OrdinaryChowla.Direct.Comparison
@@ -1652,6 +1653,7 @@ public import LeanPool.OrdinaryChowla.Progressions.Polynomial.SubspacePolynomial
 public import LeanPool.OrdinaryChowla.Progressions.Polynomial.TotalDegreeSplitDownsets
 public import LeanPool.OrdinaryChowla.Progressions.Polynomial.TriplePhaseCancellation
 public import LeanPool.OrdinaryChowla.Progressions.Polynomial.UniformPolynomialPeriodBudget
+public import LeanPool.OrdinaryChowla.Progressions.Polynomial.UnitMonomial
 public import LeanPool.OrdinaryChowla.Progressions.Polynomial.VectorPolynomialReconstruction
 public import LeanPool.OrdinaryChowla.Progressions.Polynomial.WeightedLieDegreeLengthSpan
 public import LeanPool.OrdinaryChowla.Progressions.Polynomial.WeightedPolynomialRestriction
