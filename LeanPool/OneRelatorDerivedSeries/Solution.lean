@@ -25,7 +25,9 @@ open LNB2501C273.Freiheitssatz
 
 /-! ### Counterexample relator `w = a t a⁴ t⁻¹ a t a⁻⁴ t⁻¹` in `F(a, t)` -/
 
+/-- The generator `a` in the counterexample's presentation. -/
 def aGen : FreeGroup (Fin 2) := FreeGroup.of 0
+/-- The generator `t` in the counterexample's presentation. -/
 def tGen : FreeGroup (Fin 2) := FreeGroup.of 1
 
 /-- Length-14 torsion-free counterexample relator `w = a t a⁴ t⁻¹ a t a⁻⁴ t⁻¹`. -/
@@ -378,7 +380,9 @@ lemma normalClosure_r_eq_N_and_conj {r : FreeGroup (Fin 2)} (hr : IsResidualRela
 
 /-- The semidirect product `ℤ³ ⋊ S₃` with `S₃` permuting the 3 coordinates. -/
 structure Z3S3 where
+  /-- The translation component of the semidirect product. -/
   vec : Fin 3 → ℤ
+  /-- The permutation of the three coordinate positions. -/
   perm : Equiv.Perm (Fin 3)
 
 namespace Z3S3
@@ -446,8 +450,11 @@ lemma zpow_translation (u : Fin 3 → ℤ) (k : ℤ) :
 
 end Z3S3
 
+/-- The first standard basis vector of the translation subgroup. -/
 def e0Vec : Fin 3 → ℤ := fun i => if i = 0 then 1 else 0
+/-- The transposition of the second and third coordinate positions. -/
 def swap12 : Equiv.Perm (Fin 3) := Equiv.swap (1 : Fin 3) 2
+/-- The cycle sending coordinate positions zero to one, one to two, and two to zero. -/
 def cycle012 : Equiv.Perm (Fin 3) := Equiv.swap (0 : Fin 3) 1 * Equiv.swap (1 : Fin 3) 2
 
 /-- Sends the relator and every conjugate of `a^(±2)` to distinct elements of `ℤ³ ⋊ S₃`. -/

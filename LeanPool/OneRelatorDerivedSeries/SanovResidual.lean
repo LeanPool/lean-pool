@@ -25,9 +25,12 @@ open Matrix
 
 /-! ### Part 1: Sanov's representation `F₂ ↪ SL₂(ℤ)` and residual solvability of `F₂` -/
 
+/-- The group of integer two-by-two matrices of determinant one. -/
 abbrev SL2Z := Matrix.SpecialLinearGroup (Fin 2) ℤ
 
+/-- Sanov's upper unipotent generator, with off-diagonal entry two. -/
 def matA : SL2Z := ⟨!![1, 2; 0, 1], by simp [Matrix.det_fin_two]⟩
+/-- Sanov's lower unipotent generator, with off-diagonal entry two. -/
 def matB : SL2Z := ⟨!![1, 0; 2, 1], by simp [Matrix.det_fin_two]⟩
 
 lemma matA_npow_val (n : ℕ) : (matA ^ n : SL2Z).1 = !![1, 2 * (n : ℤ); 0, 1] := by
@@ -60,6 +63,7 @@ lemma matB_zpow_val (k : ℤ) : (matB ^ k : SL2Z).1 = !![1, 0; 2 * k, 1] := by
     simp [Int.negSucc_eq]
     omega
 
+/-- The free-group homomorphism sending the generators to Sanov's matrices. -/
 def sanovHom : FreeGroup (Fin 2) →* SL2Z :=
   FreeGroup.lift (fun i => if i = 0 then matA else matB)
 
@@ -113,10 +117,12 @@ def toSylls : List (Fin 2 × Bool) → List (Fin 2 × ℤ)
       if j = i then (i, d + k) :: tail else (i, d) :: (j, k) :: tail
     | [] => [(i, d)]
 
+/-- Evaluate a list of generator and exponent pairs in the free group. -/
 def evalSylls : List (Fin 2 × ℤ) → FreeGroup (Fin 2)
   | [] => 1
   | (i, k) :: rest => FreeGroup.of i ^ k * evalSylls rest
 
+/-- The syllables have nonzero exponents and distinct adjacent generators. -/
 def IsValidSylls : List (Fin 2 × ℤ) → Prop
   | [] => True
   | [(_, k)] => k ≠ 0
@@ -328,6 +334,7 @@ lemma sanovHom_injective : Function.Injective sanovHom := by
 
 /-! ### Part 2: Principal congruence subgroups `Γ(m) ≤ SL₂(ℤ)` -/
 
+/-- Every entry of the difference from the identity is divisible by `m`. -/
 def CongMod (m : ℤ) (M : SL2Z) : Prop :=
   m ∣ (M.1 0 0 - 1) ∧ m ∣ M.1 0 1 ∧ m ∣ M.1 1 0 ∧ m ∣ (M.1 1 1 - 1)
 
@@ -335,6 +342,7 @@ lemma sl2z_inv_entries (M : SL2Z) :
     (M⁻¹ : SL2Z).1 = !![M.1 1 1, -M.1 0 1; -M.1 1 0, M.1 0 0] := by
   rw [SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
 
+/-- The principal congruence subgroup of level `m` in `SL₂(ℤ)`. -/
 def congSubgroup (m : ℤ) : Subgroup SL2Z where
   carrier := {M | CongMod m M}
   one_mem' := by
@@ -489,11 +497,14 @@ lemma swapF2_invol (u : FreeGroup (Fin 2)) : swapF2 (swapF2 u) = u := by
 
 /-- The semidirect product `F₂ ⋊ C₂` with `C₂` acting by `swapF2`. -/
 structure F2Semi where
+  /-- The free-group component of the semidirect product. -/
   fst : FreeGroup (Fin 2)
+  /-- The order-two component, with `true` denoting its nonidentity element. -/
   snd : Bool
 
 namespace F2Semi
 
+/-- Act on the free group by interchanging its generators when `b` is true. -/
 def act (b : Bool) (u : FreeGroup (Fin 2)) : FreeGroup (Fin 2) :=
   if b then swapF2 u else u
 
@@ -620,6 +631,7 @@ def toF2Semi : OneRelatorGroup aSqRelator →* F2Semi :=
       change (⟨1 * F2Semi.act true 1, xor true true⟩ : F2Semi) = ⟨1, false⟩
       simp [F2Semi.act_one])
 
+/-- Send the free generators to `t` and its conjugate by the involution `a`. -/
 def etaF2 : FreeGroup (Fin 2) →* OneRelatorGroup aSqRelator :=
   FreeGroup.lift (fun i : Fin 2 =>
     if i = 0 then PresentedGroup.of 1
