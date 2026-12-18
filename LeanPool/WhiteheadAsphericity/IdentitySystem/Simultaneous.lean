@@ -48,8 +48,10 @@ abbrev Copies (K : ι → Type) {A : ι → Type} (row : ∀ j, A j → ι) (j :
   Σ a : A j, K (row j a)
 
 omit [Fintype ι] in
-/-- Section 5. Each row selects any finite list of input blocks, including
-repetitions. There exists one tuple X which works in all rows at once. -/
+/-- The paired-block specialization of the simultaneous fixed-space argument
+in Theorem 2 of *Nonsingular systems of equations over arbitrary groups*.
+Each row selects a finite list of input blocks, with repetitions allowed.
+One tuple of unitaries gives the fixed-space bound in every row. -/
 theorem simultaneous_fixed [Finite ι] [∀ i, Nonempty (K i)]
     {A : ι → Type} [∀ i, Fintype (A i)] [∀ i, DecidableEq (A i)]
     (row : ∀ j, A j → ι)

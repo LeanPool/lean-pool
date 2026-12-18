@@ -72,7 +72,8 @@ def coefficientMap (w : Fin m -> Word G m) :
     G →* (Word G m ⧸ Subgroup.normalClosure (Set.range w)) :=
   (QuotientGroup.mk' (Subgroup.normalClosure (Set.range w))).comp Monoid.Coprod.inl
 
-/-- Section 2. Injectivity is equivalent to triviality of the kernel. -/
+/-- The kernel formulation of coefficient injectivity from the introduction
+of *Nonsingular systems of equations over arbitrary groups*. -/
 theorem injective_iff (w : Fin m -> Word G m) :
     Function.Injective (coefficientMap w) ↔
       ∀ g : G, Monoid.Coprod.inl g ∈ Subgroup.normalClosure (Set.range w) → g = 1 := by
@@ -139,8 +140,8 @@ theorem sum_opposite {D : Type v} [Fintype D]
   simp only [h, Finset.sum_neg_distrib] at he
   omega
 
-/-- Section 4. The sum of the signed occurrences on each disk is the exponent
-    vector of the signed row read around it. The pairing cancels the total. -/
+/-- Pairing opposite signed occurrences makes the sum of the signed rows
+vanish, so each row has the same number of positive and negative disks. -/
 theorem paired_disk_balance {V D : Type v} [Fintype V] [Fintype D] [DecidableEq V]
     (w : Fin m → Word G m) (row : V → Fin m) (sign : V → Int)
     (hs : ∀ v, sign v = 1 ∨ sign v = -1)

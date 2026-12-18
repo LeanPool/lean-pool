@@ -19,9 +19,9 @@ open scoped unitInterval
 # Homotopy extension for finite relative CW structures
 
 Apply disk homotopy extension at every cell and glue the resulting maps
-into the space of paths by the characteristic maps of the relative
-skeleta. The previous assumptions on the fibers in Lemma 3.3 now require
-no extra homotopy extension hypothesis in the finite relative CW case.
+into the space of paths along the relative skeleta. The finite relative CW
+structure supplies the homotopy-extension input for `Restoration`, which
+records the fiber hypotheses of the Lean pullback construction.
 -/
 
 namespace CyclicTowers.CWStage
@@ -122,6 +122,7 @@ variable {Y Z B W : Type*}
   {q : C(Y, B)} {s : C(Z, B)} {b : B} {r : C(W, Y)} {p : C(W, Z)}
   [RelCWComplex (univ : Set W) {w | s (p w) = b}] [RelCWComplex.Finite (univ : Set W)]
 
+/-- The finite relative CW version of `Restoration.homotopy_equiv`. -/
 theorem homotopy_equiv_cw (R : Restoration q s b r p) (ca : ContractibleSpace (Fiber q b)) :
     ∃ e : ContinuousMap.HomotopyEquiv W Z, e.toFun = p := by
   apply R.homotopy_equiv _ ca

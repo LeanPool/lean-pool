@@ -7,9 +7,10 @@ module
 
 public import LeanPool.WhiteheadAsphericity.CyclicTowers.TopologyImports
 /-!
-# Restoring the collapsed subcomplex in Lemma 3.3
+# Pullback restoration after collapsing a subcomplex
 
-Write q : Y → B, s : Z → B, r : W → Y and p : W → Z. The W of this
+The collapse in Lemma 3.3 of the Whitehead preprint motivates this
+restoration construction. Write q : Y → B, s : Z → B, r : W → Y and p : W → Z. The W of this
 module is the *full* restored complex, before restricting to the image.
 The hypotheses describe the fibers of the two projections, which are the
 data one must verify using marked disks. We do not assume any factorization
