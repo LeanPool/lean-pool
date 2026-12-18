@@ -33,7 +33,15 @@ namespace ErdosGRH
 def regularL {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ) : ℂ :=
   entireL χ s / if χ = 1 then s else 1
 
-/-- After removal of the pole, nonvanishing holds throughout the open half-plane. -/
+/-- After removal of the pole, nonvanishing holds throughout the open half-plane.
+
+The case split adapts `New.entireL_ne_zero` from
+`src/Lib/Analytic/EntireLFunction.lean` in `lsernau/grh-lean` at `72fead1`
+(copyright 2026 Anthropic, PBC, Apache-2.0). The upstream bridge notice credits
+the Mathlib authors for the underlying adaptation of
+`DirichletCharacter.continuousOn_neg_logDeriv_LFunctionTrivChar₁` in
+`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`.
+Here the Dirichlet nonvanishing input extends the argument to `1 / 2 < s.re`. -/
 theorem entireL_ne_zero_of_GRH (hGRH : GRH.DirichletLNonvanishingRightOfHalf) {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) {s : ℂ} (hs : 1 / 2 < s.re) : entireL χ s ≠ 0 := by
   rw [entireL]
