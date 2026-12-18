@@ -1,0 +1,43 @@
+slug: abstract-elementary-categoricity
+title: Eventual categoricity for abstract elementary classes
+summary: Develops the model theory of abstract elementary classes and proves uniform eventual
+  categoricity above a cardinal threshold depending only on a Löwenheim–Skolem bound. It
+  also proves that unbounded categoricity implies categoricity on a tail of cardinals.
+branch: model theory
+entry_module: LeanPool.AbstractElementaryCategoricity
+authors:
+- Lars Warren Ericson
+source:
+  title: Eventual categoricity for abstract elementary classes
+  url: https://github.com/catskillsresearch/aec/tree/08d67128459d707043be5746c969c61cee90a3e9
+  doi: 10.5281/zenodo.25311689
+  github_repo: catskillsresearch/aec
+  commit: 08d67128459d707043be5746c969c61cee90a3e9
+  completion_date: '2026-12-16T00:50:34Z'
+  completion_url: https://github.com/catskillsresearch/aec/commit/47bc305ed1a9b62e6fdc52519283dd27d880f0c3
+  paper_url: https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Eventual-Categoricity-for-Abstract-Elementary-Classes-September-24-2026/paper.pdf
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Lars Warren Ericson directed and reviewed the project. Upstream credits
+  multiple AI assistants with writing and repairing the Lean proofs.
+main_declarations:
+- AEC.theorem_1_2
+- AEC.theorem_1_3
+main_results:
+- declaration: AEC.theorem_1_2
+  informal: For every infinite cardinal λ there is a threshold μ(λ) ≥ λ such that every
+    abstract elementary class with Löwenheim–Skolem number at most λ that is categorical
+    in any cardinal at or above μ(λ) is categorical in all such cardinals in the same universe.
+  source_ref: Theorem 1.2.
+- declaration: AEC.theorem_1_3
+  informal: An abstract elementary class categorical in unboundedly many cardinals is
+    categorical on a tail of the cardinals in the same universe.
+  source_ref: Theorem 1.3.
+tags:
+- abstract elementary classes
+- categoricity
+- model theory
+msc:
+- 03C48
+- 03C35
