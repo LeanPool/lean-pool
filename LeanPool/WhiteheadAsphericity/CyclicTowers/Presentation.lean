@@ -8,7 +8,7 @@ module
 public import LeanPool.WhiteheadAsphericity.CyclicTowers.GroupImports
 
 /-!
-# Presentations and the reduction in Proposition 1.3
+# Injectivity and homology for subpresentations
 
 We work with genuine free groups, normal closures and group quotients. The relator
 and generator types may be infinite. Only the identity-matrix hypothesis concerns
@@ -184,8 +184,8 @@ theorem solutionMap_eq_one (w : I → Equation G X) (g : G) :
 def exponent (j : Fin n) : Equation G (Fin n) →* Multiplicative ℤ :=
   (weight fun i => if i = j then 1 else 0).comp Monoid.Coprod.snd
 
-/-- The precise finite hypothesis from Appendix A.1, for a single coefficient
-group. The zero-equation case is not included in the hypothesis. -/
+/-- Coefficient injectivity for nonempty finite systems with identity
+exponent-sum matrix over the given group. -/
 def IdentityInjectivity (G : Type*) [Group G] : Prop :=
   ∀ (m : ℕ), 0 < m → ∀ w : Fin m → Equation G (Fin m),
     (∀ i j, exponent j (w i) = ofAdd (if i = j then 1 else 0)) →
@@ -333,10 +333,9 @@ theorem inclusion_injective (r : A → FreeGroup O) (w : I → FreeGroup (O ⊕ 
   rw [map_one]
   exact kernel_in_solution r w g (MonoidHom.mem_ker.mp hg)
 
-/-- Proposition 1.3, algebraic part. The input data correspond respectively to
-Appendix A.1 for the old group, vanishing of rational first homology of the
-subcomplex, the integral cellular boundary isomorphism for the whole complex,
-and triviality of its fundamental group. -/
+/-- The old presentation has a trivial group given identity-matrix
+coefficient injectivity, vanishing rational first homology of the subcomplex,
+and a full presentation with invertible integral boundary and trivial group. -/
 theorem old_trivial (r : A → FreeGroup O) (w : I → FreeGroup (O ⊕ X))
     (ha : IdentityInjectivity (Old r))
     (hspan : Submodule.span ℚ (Set.range fun a => (chain ℚ (r a)).toAdd) = ⊤)
@@ -410,9 +409,9 @@ theorem boundary_surjective_of_trivial (R : Type*) [CommRing R] (r : A → FreeG
   | add y z hy hz => exact S.add_mem hy hz
   | single o c => simpa [Finsupp.smul_single] using S.smul_mem c (hs o)
 
-/-- Algebraic Proposition 1.3 stated entirely with presentations and their
-boundary operators. Both old integral homology groups in positive degrees
-vanish in the presentation chain complex. -/
+/-- Under the stated presentation hypotheses the old group is trivial
+and its integral cellular boundary is bijective. In particular both
+positive-degree homology groups of the old presentation vanish. -/
 theorem proposition_1_3 (r : A → FreeGroup O) (w : I → FreeGroup (O ⊕ X))
     (ha : IdentityInjectivity (Old r))
     (hD : Function.Surjective (boundary ℚ r))

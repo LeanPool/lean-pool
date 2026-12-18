@@ -88,8 +88,8 @@ theorem extends_character (χ : G →* A) (w : Fin m → Equation G (Fin m))
   change corrected χ w (Monoid.Coprod.inl g) = χ g
   simp [corrected,exponent]
 
-/-- Unconditional Appendix A.1 for arbitrary commutative coefficient groups
-and an arbitrary finite identity matrix. -/
+/-- Coefficient injectivity for finite identity-matrix systems over a
+commutative group, via extension of the identity homomorphism. -/
 theorem abelian_identity (A : Type*) [CommGroup A] : IdentityInjectivity A := by
   intro m _ w h
   obtain ⟨ψ,hψ⟩ := extends_character (MonoidHom.id A) w h

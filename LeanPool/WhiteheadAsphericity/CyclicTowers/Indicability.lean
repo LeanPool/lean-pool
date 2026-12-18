@@ -9,7 +9,7 @@ public import LeanPool.WhiteheadAsphericity.CyclicTowers.Presentation
 public import LeanPool.WhiteheadAsphericity.CyclicTowers.Topology
 
 /-!
-# Finite presentation tests for local indicability (Corollary 1.2)
+# Finite presentation tests for local indicability
 
 The only topological realization assumption at the end of this file concerns
 individual finite presentations and homomorphisms from their presented groups.

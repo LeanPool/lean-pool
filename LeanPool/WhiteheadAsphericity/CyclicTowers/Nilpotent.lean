@@ -122,7 +122,7 @@ theorem solve_nilpotent (w : Fin m → Equation G (Fin m))
   · intro K _ _ ih χ
     exact solve_mod_center w hw χ (ih _)
 
-/-- Theorem A.1 for nilpotent groups, with any number of equations. -/
+/-- Every finite identity-matrix system preserves the nilpotent coefficient group. -/
 theorem nilpotent_identity (G : Type*) [Group G] [Group.IsNilpotent G] :
     IdentityInjectivity G := by
   intro m _ w hw
@@ -164,8 +164,8 @@ theorem obstruction_in_lower_central (w : Fin m → Equation G (Fin m))
     (solve_nilpotent w hw (QuotientGroup.mk' ((⊤ : Subgroup G).lowerCentralSeries n)))
       (MonoidHom.mem_ker.mp hg)
 
-/-- Theorem A.1 for all residually nilpotent groups, expressed by the
-intersection of mathlib's lower central series. -/
+/-- Identity-matrix coefficient injectivity for residually nilpotent groups,
+expressed using the intersection of Mathlib’s lower central series. -/
 theorem residually_nilpotent_identity
     (h : (⨅ n, (⊤ : Subgroup G).lowerCentralSeries n) = ⊥) :
     IdentityInjectivity G := by
@@ -173,8 +173,8 @@ theorem residually_nilpotent_identity
   apply (MonoidHom.ker_eq_bot_iff _).mp
   exact le_bot_iff.mp ((obstruction_in_lower_central w hw).trans h.le)
 
-/-- The residual case of the algebraic Proposition 1.3, with no equation
-hypothesis. -/
+/-- Residual nilpotence supplies coefficient injectivity in the triviality
+and homology criterion for the old presentation. -/
 theorem proposition_1_3_residual {A O I X : Type*}
     (r : A → FreeGroup O) (w : I → FreeGroup (O ⊕ X))
     (hsep : (⨅ n, (⊤ : Subgroup (Old r)).lowerCentralSeries n) = ⊥)

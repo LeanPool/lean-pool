@@ -10,9 +10,9 @@ public import LeanPool.WhiteheadAsphericity.CyclicTowers.TopologyImports
 /-!
 # Cubical homotopy groups and covering spaces
 
-Independent topological arguments for §6. All homotopy groups and all coverings below
-are the actual ones in mathlib. A free homotopy to a point is converted into a homotopy
-relative to the boundary by inserting a collar.
+These lemmas use Mathlib homotopy groups and covering maps. A collar
+converts free nullhomotopies to homotopies relative to the boundary. The
+covering transfer applies the argument in the proof of Corollary C to arbitrary subspaces.
 -/
 
 @[expose] public section
@@ -386,7 +386,8 @@ theorem projection_range_eq_ker [SimplyConnectedSpace E] (a : p ⁻¹' S) :
       (FundamentalGroup.map (incl S) (projection hp S a)).ker :=
   le_antisymm (projection_range_le_ker hp S a) (ker_le_projection_range hp S a)
 
-/-- The last paragraph of Corollary 1.2, on the fundamental group of the inverse image. -/
+/-- Identify the fundamental group of the inverse image with the inclusion
+kernel, as used in the proof of Corollary C of the Whitehead preprint. -/
 def kernelEquiv [SimplyConnectedSpace E] (hp : IsCoveringMap p) (S : Set X) (a : p ⁻¹' S) :
     FundamentalGroup (p ⁻¹' S : Set E) a ≃*
       (FundamentalGroup.map (incl S) (projection hp S a)).ker :=
@@ -508,13 +509,12 @@ def PositiveTop (A : Stage) : Prop :=
   Nat.card (RelCWComplex.cell A.carrier 1) <
     Nat.card (RelCWComplex.cell A.carrier 0) + Nat.card (RelCWComplex.cell A.carrier 2)
 
-/-- The geometric input supplied by Theorem 1.1 at a specified base. -/
+/-- Contractibility of positive-Euler-characteristic finite stages over a specified base. -/
 def PositiveTowerCriterion (B : Stage.{u}) : Prop :=
   ∀ (A : Stage.{u}) (q : C(A.carrier,B.carrier)), Tower A B q → PositiveTop A →
     ContractibleSpace A.carrier
 
-/-- The factorization needed from simplicial approximation and Lemma 2.3.
-This asks for a positive finite top, with no assumption that the top contracts. -/
+/-- Factorization up to homotopy through a finite tower stage of positive Euler characteristic. -/
 def Factors {P : Type*} [TopologicalSpace P] (B : Stage.{u}) (f : C(P, B.carrier)) : Prop :=
   ∃ (A : Stage.{u}) (g : C(P,A.carrier)) (q : C(A.carrier,B.carrier)),
     Tower A B q ∧ PositiveTop A ∧ f.Homotopic (q.comp g)
@@ -530,8 +530,8 @@ theorem Factors.null {P : Type*} [TopologicalSpace P] {B : Stage} {f : C(P, B.ca
 def Aspherical (X : Type*) [TopologicalSpace X] : Prop :=
   ∀ (x : X) (n : ℕ), Subsingleton (π_ (n+2) X x)
 
-/-- Use every finite sphere as the source in Lemma 2.3. The target still has
-dimension at most two. This avoids separate Hurewicz and Whitehead theorems. -/
+/-- A positive finite tower factorization for maps from each cubical sphere.
+The tower stages have dimension at most two. -/
 def SphereFactorizations (B : Stage) : Prop :=
   ∀ (n : ℕ) (f : C(CubeSphere (Fin (n+2)),B.carrier)), Factors B f
 
@@ -550,15 +550,15 @@ theorem piTwo_of_towers (B : Stage) (ht : PositiveTowerCriterion B)
 def MapsOntoZ (G : Type*) [Group G] : Prop :=
   ∃ q : G →* Multiplicative ℤ, Function.Surjective q
 
-/-- Geometric factorization for the other finite sources in §6. -/
+/-- Tower factorization for finite connected sources whose fundamental group has no ℤ quotient. -/
 def FiniteFactorizations (B : Stage.{u}) : Prop :=
   ∀ (P : Stage.{u}) (_ : CWComplex.Finite P.carrier) (_ : ConnectedSpace P.carrier)
     (a : P.carrier), ¬ MapsOntoZ (FundamentalGroup P.carrier a) →
     ∀ f : C(P.carrier,B.carrier), Factors B f
 
-/-- The finite-presentation realization step of §6. The test complex maps onto
-the selected subgroup on fundamental groups. No conclusion about that subgroup
-being trivial is part of this input. -/
+/-- Finite test complexes realizing the subgroups used in the proof of
+Corollary B. The image of the induced map on fundamental groups is exactly
+the selected subgroup. -/
 def FiniteRealizations (B : Stage.{u}) : Prop :=
   ∀ (x : B.carrier) (H : Subgroup (FundamentalGroup B.carrier x)),
     H.FG → ¬ MapsOntoZ H →
@@ -602,8 +602,8 @@ theorem aspherical_of_covering (hp : IsCoveringMap p) (hs : Function.Surjective 
   let := hE e n
   exact (coveringEquiv hp n e).surjective.subsingleton
 
-/-- The topological transfer in Corollary 1.2 for any subspace, without choosing
-a connected component of the preimage. -/
+/-- The covering transfer used in the proof of Corollary C, extended to
+arbitrary subspaces and stated at each base point of the preimage. -/
 theorem transfer [SimplyConnectedSpace E] (hp : IsCoveringMap p) (hs : Function.Surjective p)
     (S : Set X) (ha : Aspherical (p ⁻¹' S : Set E))
     (hi : ∀ a : p ⁻¹' S, LocallyIndicable (FundamentalGroup (p ⁻¹' S : Set E) a)) :
@@ -649,8 +649,8 @@ def SubcomplexOfContractibleInputs : Prop :=
     [ContractibleSpace E] (hE : DimLETwo (Set.univ : Set E))
     (T : CWComplex.Subcomplex (Set.univ : Set E)), GeometricInputs (subspaceStage hE T)
 
-/-- Conditional Corollary 1.2. The CW structure on the cover and a lifted subcomplex
-are supplied as data. The cover contracts. The base need not itself contract. -/
+/-- Transfer the geometric conclusions from a lifted subcomplex of a
+contractible cover to the base subcomplex and its inclusion kernel. -/
 theorem corollary_1_2 {X : Type*} [TopologicalSpace X] [CWComplex (Set.univ : Set X)]
     {E : Type u} [TopologicalSpace E] [T2Space E] [CWComplex (Set.univ : Set E)]
     [ContractibleSpace E] {p : E → X} (hp : IsCoveringMap p) (hs : Function.Surjective p)

@@ -85,8 +85,9 @@ theorem opposite_components (minimal : X.NoReducingPartition M)
     exact minimal i C hi hn d hd (fun x hx _ => H.closed C hC x hx)
       ⟨j,H.closed _ hC _ hi _ hj,hj⟩
 
-/-- The second partition in Lemma 4.1: isolate a closed nonempty
-part of C without the pivot and without its opposite. -/
+/-- The vertex-splitting argument of Lemma 4.2 in the Whitehead preprint
+rules out a cut vertex as in Corollary 4.3(a). Isolate a closed nonempty
+part of the component that omits the pivot and its opposite. -/
 theorem no_cut (minimal : X.NoReducingPartition M)
     (hd : d ∈ Icc 1 M) {blocks : Finset (Finset D)} (H : X.TurnComponents d blocks)
     (C : Finset D) (hC : C ∈ blocks) (i : D) :

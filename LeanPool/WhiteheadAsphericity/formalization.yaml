@@ -39,17 +39,19 @@ sources:
   - Roman Mikhailov
   type: paper
   relationship: formalizes
-  id: https://arxiv.org/abs/2612.22493
+  id: https://arxiv.org/abs/2612.22493v1
   location: https://github.com/madoka-wizard/whitehead-conjecture/blob/4dadbc93967ce1ac69a28a70d810ed7a2b5090de/paper/whitehead_conjecture.tex
-  note: Authors' preprint, dated 14 December 2026; not yet refereed. Theorem A and Corollaries B and C.
+  note: Version 1 of the authors' preprint, dated 14 December 2026. Theorem A and Corollaries B and C.
 - title: Nonsingular systems of equations over arbitrary groups
   authors:
   - OpenAI
   type: paper
   relationship: adapts
-  location: https://github.com/openai/math/blob/main/preprints/Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026/nonsingular-systems-over-arbitrary-groups.pdf
-  note: Preprint of 5 October 2026. The repository proves the identity exponent-sum matrix case used by
-    the topological argument, not the general nonsingular-matrix theorem.
+  location: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026/nonsingular-systems-over-arbitrary-groups.pdf
+  note: >-
+    Theorem 1 of the 5 October 2026 preprint gives the general nonsingular-matrix result.
+    The Lean import proves the identity exponent-sum matrix case used by the topological
+    argument, with separate arguments for commutative, nilpotent and residually nilpotent groups.
 - title: On adding relations to homotopy groups
   authors:
   - J. H. C. Whitehead
@@ -101,9 +103,8 @@ automation:
     models:
     - GPT-6
     framework: Codex
-    tool_setup: Module-system port and Palomar packaging; statement copying, documentation, build checks
-      and workflow preparation. The maintainer authorized minimal proof adaptations required by the module
-      port; no theorem statements or hypotheses were changed.
+    tool_setup: Upstream module-system port and Palomar packaging, including documentation,
+      build checks and workflow preparation.
   notes: The responsible maintainer confirmed that Astra performed the original Lean development. The
     precise model version and orchestration setup for that development were not specified. Astra 6.3 and
     Claude Opus 5.2 assisted with mathematics and writing; Codex performed the module-system port and
@@ -119,14 +120,12 @@ fidelity:
     exponent-sum matrix case of the group-theoretic input is formalized, which is the case used by the
     proof.
 review:
-  status: Reviewed by the authors before submission.
+  status: Upstream author review.
   reviewers:
   - Laurent Bartholdi
   - Vasily Ionin
-  notes: Laurent Bartholdi and Vasily Ionin reviewed the proof before approving submission to Palomar,
-    as confirmed by the responsible maintainer. This was author review, distinct from the automated build
-    and axiom audits. The confirmation does not specify a line-by-line audit of the Lean source or an
-    independent external peer review.
+  notes: The upstream manifest records author review of the original Lean development
+    before its Palomar submission.
 alignment:
   namespace: WhiteheadDirect
   statements:

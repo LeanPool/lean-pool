@@ -288,8 +288,8 @@ theorem FiniteModel.null {P : Type*} [TopologicalSpace P] {B : Stage.{u}}
   obtain ⟨x,hx⟩ := ((hg.factors ht).null (hr.positive D hd hfin)).comp_right r
   exact ⟨x,h.trans hx⟩
 
-/-- Geometric approximation for the two types of sources in §6, with a choice
-of finite model which is allowed to depend on each map. -/
+/-- Finite models for maps from cubical spheres and finite connected test
+complexes, with the choice of model depending on the map. -/
 structure Models (B : Stage.{u}) : Prop where
   spheres : ∀ (n : ℕ) (f : C(CubeSphere (Fin (n+2)),B.carrier)), FiniteModel B f
   tests : ∀ (A : Stage.{u}) (_ : CWComplex.Finite A.carrier) (_ : ConnectedSpace A.carrier)
@@ -312,8 +312,8 @@ theorem Models.conclusion {B : Stage.{u}} (h : Models B) (hr : TowerRules.{u})
   obtain ⟨v, w, hvw⟩ := exists_pair_ne H
   exact hvw (Subtype.ext ((one v).trans (one w).symm))
 
-/-- Corollary 1.2 with approximation via arbitrary finite models. In particular no
-simplicial approximation relative to the original CW structure is postulated. -/
+/-- Transfer asphericity and local indicability through a contractible
+covering, given finite models and tower rules for its lifted subcomplexes. -/
 theorem corollary_via_models {X E : Type u} [TopologicalSpace X] [TopologicalSpace E]
     [CWComplex (Set.univ : Set X)] [T2Space X] {p : E → X} (hp : IsCoveringMap p)
     (hs : Function.Surjective p) [ContractibleSpace E] (hd : DimLETwo (Set.univ : Set X))

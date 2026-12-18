@@ -10,8 +10,8 @@ public import LeanPool.WhiteheadAsphericity.CyclicTowers.Topology
 /-!
 # Finite lifts in a cyclic tower
 
-The cell count and the maximal-image argument in Lemma 2.3 use actual CW cells.
-No Euler characteristic or contractibility assumption is needed for strict growth.
+The cell count and maximal-image argument use the open cells of each CW stage.
+Strict growth requires only the lifting and piecewise-image conditions.
 -/
 
 @[expose] public section
@@ -259,8 +259,9 @@ def Terminal (A : Stage.{u}) (g : C(P, A.carrier)) : Prop :=
   ∀ (D : Stage.{u}) (p : C(D.carrier,A.carrier)), CyclicCover p → RespectsCells D A p →
     ∀ z : C(P,D.carrier), p ∘ z ≠ g
 
-/-- Lemma 2.3 up to (and including) the stopping argument. A largest image exists
-because the number of source pieces bounds the number of open cells of every image. -/
+/-- A piecewise map factors through a terminal stage of a cyclic tower.
+The number of source pieces bounds the number of open cells in each image,
+so one can choose a stage with a maximal cell count. -/
 theorem finite_terminal [CompactSpace P] [ConnectedSpace P] {f : C(P, B.carrier)}
     (h : Piecewise s B f) (hf : Function.Surjective f) :
     ∃ (A : Stage.{u}) (g : C(P,A.carrier)) (q : C(A.carrier,B.carrier)),
@@ -395,7 +396,7 @@ theorem PiecewiseModel.factors {f : C(P, B.carrier)} (hf : PiecewiseModel B f)
   obtain ⟨A,r,q,hq,hpos,hqr⟩ := hg.factors a hz ht
   exact ⟨A,r.comp u,q,hq,hpos,he.trans (hqr.comp (.refl u))⟩
 
-/-- The approximation hypotheses on the two classes of sources in §6. -/
+/-- Approximation by piecewise maps for spheres and finite connected test complexes. -/
 structure Approximations (B : Stage.{u}) : Prop where
   spheres : ∀ (n : ℕ) (f : C(CubeSphere (Fin (n+2)),B.carrier)), PiecewiseModel B f
   tests : ∀ (A : Stage.{u}) (_ : CWComplex.Finite A.carrier) (_ : ConnectedSpace A.carrier)

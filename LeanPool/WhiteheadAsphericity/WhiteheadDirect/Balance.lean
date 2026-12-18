@@ -273,7 +273,8 @@ theorem restrict (F : Finset J) (L : Finset A) (hs : Supported X F L) :
   exact ⟨r,hr,Y.ambient.restrict F L r hr⟩
 
 include Y in
-/-- The first support inequality in §2, independent of the equation theorem. -/
+/-- Injectivity of the rational boundary bounds the number of supported
+faces by the number of letters. -/
 theorem support_le (F : Finset J) (L : Finset A) (hs : Supported X F L) :
     F.card ≤ L.card := by
   obtain ⟨r,_,h⟩ := Y.restrict F L hs

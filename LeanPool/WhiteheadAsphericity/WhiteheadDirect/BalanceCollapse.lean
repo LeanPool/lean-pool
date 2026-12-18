@@ -13,8 +13,8 @@ public import LeanPool.WhiteheadAsphericity.WhiteheadDirect.Balance
 Sending the letters of a trivial subpresentation to the identity and
 removing its relators preserves the presented group. In a presentation with
 trivial group and injective integral boundary, the remaining relators still
-have independent boundaries. This proves the algebraic part of the collapse
-in §2, including the case of an infinite ambient presentation.
+have independent boundaries. The calculation applies to the collapse of
+a balanced subpresentation in an infinite ambient presentation as well.
 -/
 
 @[expose] public section

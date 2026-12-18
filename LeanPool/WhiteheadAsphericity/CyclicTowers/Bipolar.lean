@@ -8,7 +8,7 @@ module
 public import LeanPool.WhiteheadAsphericity.CyclicTowers.CombinatoricsImports
 
 /-!
-# Simultaneous bipolar orders on nested finite graphs (Lemma 5.1)
+# Simultaneous bipolar orders on nested finite graphs (Whitehead preprint, Lemma 5.2)
 
 A proof by successive removal, not using an ear decomposition. Among the
 remaining vertices choose a smallest nonempty subset with at most one
@@ -415,7 +415,8 @@ private theorem orderRem (H : Family M cs E) (pins : Pins cs spec)
 termination_by R.card
 decreasing_by exact card_erase_lt_of_mem hv
 
-/-- Lemma 5.1, with optional prescribed extremes and witnesses in the same component. -/
+/-- Simultaneous ordering as in Lemma 5.2 of the Whitehead preprint,
+with optional prescribed extremes and witnesses in the same component. -/
 theorem simultaneous [Finite D] (H : Family M cs E) (pins : Pins cs spec) :
     ∃ f : D → ℕ, Function.Injective f ∧
     (∀ d ∈ Icc 1 M, ∀ C ∈ cs d, ∀ i ∈ C,

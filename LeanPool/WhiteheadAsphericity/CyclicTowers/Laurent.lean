@@ -8,7 +8,7 @@ module
 public import LeanPool.WhiteheadAsphericity.CyclicTowers.GroupImports
 
 /-!
-# Laurent descent for a cyclic cover (the algebra in Lemma 2.2)
+# Laurent descent for a cyclic cover
 
 A Laurent chain with coefficients in an abelian group M is a finite-support
 sequence of elements of M indexed by ℤ. Translation is multiplication by t,
@@ -239,9 +239,9 @@ theorem injective_of_specialization (hd : Equivariant d)
   intro x y he
   exact sub_eq_zero.mp (kernel_zero hd h0 (x := x - y) (by rw [map_sub, he, sub_self]))
 
-/-- The chain-level cyclic-cover assertion of Lemma 2.2. The cell sets need
-not be finite. For each chosen lift the input relates its boundary to the
-base boundary after summing over the deck group. -/
+/-- Injectivity of the base boundary implies injectivity in the cyclic cover,
+as in the chain argument of Remark 7.1 of the Whitehead preprint. For each
+chosen lift, summing over the deck group recovers the base boundary. -/
 theorem cyclic_cover {Faces Edges : Type*}
     (base : (Faces →₀ ℚ) →+ (Edges →₀ ℚ))
     (cover : (ℤ →₀ (Faces →₀ ℚ)) →+ (ℤ →₀ (Edges →₀ ℚ)))

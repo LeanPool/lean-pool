@@ -13,7 +13,7 @@ Apache License 2.0, see LICENSE distributed with this project.
 Modifications for this project: combined the characteristic disk and CW lifting
 arguments, reduced imports, adapted to Lean 4.31.0-rc2, used the contractible-domain
 lifting lemma in place of local path connectedness for disks, and added the
-inverse image subcomplex and application to Corollary 1.2.
+inverse image subcomplex and application to covering transfer.
 -/
 
 module
@@ -693,9 +693,8 @@ def liftedSubcomplex (hp : IsCoveringMap p) (S : CWComplex.Subcomplex (Set.univ 
     exact Set.mem_iUnion.mpr ⟨n,Set.mem_iUnion.mpr
       ⟨⟨c,hJ⟩, z,hz, (liftedMapFun_disk hp c w).trans hw⟩⟩
 
-/-- Conditional Corollary 1.2 with the lifted CW structure constructed here.
-Only the base has an input CW structure. The supplied surjective covering with
-contractible total space witnesses asphericity of the ambient complex. -/
+/-- Transfer the geometric conclusions from the constructed lifted CW
+subcomplex along a surjective contractible covering of the ambient complex. -/
 theorem corollary_of_contractible_cover (hp : IsCoveringMap p) (hs : Function.Surjective p)
     [ContractibleSpace E] (hd : DimLETwo (Set.univ : Set X))
     (S : CWComplex.Subcomplex (Set.univ : Set X)) (h : SubcomplexOfContractibleInputs.{u}) :
