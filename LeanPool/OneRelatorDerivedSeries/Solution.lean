@@ -449,7 +449,7 @@ def e0Vec : Fin 3 → ℤ := fun i => if i = 0 then 1 else 0
 def swap12 : Equiv.Perm (Fin 3) := Equiv.swap (1 : Fin 3) 2
 def cycle012 : Equiv.Perm (Fin 3) := Equiv.swap (0 : Fin 3) 1 * Equiv.swap (1 : Fin 3) 2
 
-/-- Homomorphism `phiTilde : F(a, t) →* ℤ³ ⋊ S₃` separating `w` from all conjugates `g a^(±2) g⁻¹`. -/
+/-- Sends the relator and every conjugate of `a^(±2)` to distinct elements of `ℤ³ ⋊ S₃`. -/
 def phiTilde : FreeGroup (Fin 2) →* Z3S3 :=
   FreeGroup.lift (fun i => if i = 0 then ⟨e0Vec, swap12⟩ else ⟨fun _ => 0, cycle012⟩)
 
