@@ -610,52 +610,6 @@ private theorem mixedTree_sound :
       · exact h.1.1
       · exact hmem x hx
 
-section
-
-private abbrev mixedJunctionTreeCertificate (j : Fin 42) : Prop :=
-  let decode (k : Nat) : PeriodicSubtileIndex :=
-    ⟨match k % 6 with | 0 => .A | 1 => .B | 2 => .C | 3 => .D | 4 => .E | _ => .F,
-      (k / 6 / 7 : Int) - 3, (k / 6 % 7 : Int) - 3⟩
-  let block (m n : Int) : Finset PeriodicSubtileIndex :=
-    {⟨.A, m, n⟩, ⟨.B, m, n⟩, ⟨.C, m, n⟩, ⟨.D, m, n⟩, ⟨.E, m, n⟩, ⟨.F, m, n⟩}
-  let components := mixedComponentIndices block (j.val / 7)
-  let selection := j.val % 7 + 1
-  let domain := (if selection % 2 = 1 then components.1 else ∅) ∪
-    (if selection / 2 % 2 = 1 then components.2.1 else ∅) ∪
-    (if selection / 4 % 2 = 1 then components.2.2 else ∅)
-  let vertices (tree : List (Nat × Nat)) (initial : Finset PeriodicSubtileIndex) :=
-    tree.foldl (fun found edge => insert (decode edge.1) found) initial
-  let check (inside : Bool) (tree : List (Nat × Nat)) (initial : Finset PeriodicSubtileIndex) :=
-    tree.foldr (fun (a, b) next found =>
-      decide ((if inside then decode a ∈ domain else decode a ∉ domain) ∧
-        decode b ∈ found ∧ decode b ∈ mixedNeighborIndices (decode a)) &&
-        next (insert (decode a) found)) (fun _ => true) initial
-  let incoming := incomingCertificateTrees.getD j.val []
-  let outgoing := outgoingCertificateTrees.getD j.val []
-  let incomingHubs : List Nat :=
-    [144, 186, 144, 193, 144, 186, 144, 144, 150, 144, 105, 144, 150, 144, 144, 96,
-      144, 143, 144, 96, 144, 144, 138, 144, 188, 144, 138, 144, 144, 194, 144, 154,
-      144, 194, 144, 144, 106, 144, 96, 144, 106, 144]
-  let incomingHub := decode (incomingHubs.getD j.val 0)
-  let outgoingHub := decode 102
-  incomingHub ∈ domain ∧ outgoingHub ∉ domain ∧ check true incoming {incomingHub} = true ∧
-    domain ⊆ vertices incoming {incomingHub} ∧ check false outgoing {outgoingHub} = true ∧
-    domain.biUnion mixedNeighborIndices \ domain ⊆ vertices outgoing {outgoingHub}
-
-/-- Check two junction rows at a time. Each row has seven nonempty selections. -/
-private theorem mixedJunctionTreeCertificate_verified (j : Fin 42) :
-    mixedJunctionTreeCertificate j := by
-  refine Fin.addCases (m := 14) (n := 28) ?_ ?_ j
-  · decide +kernel
-  · refine Fin.addCases (m := 14) (n := 14) ?_ ?_
-    · decide +kernel
-    · decide +kernel
-
--- Reuse the range proofs when checking the complete certificate below.
-private local instance (priority := high) mixedJunctionSelectionsDecidable :
-    Decidable (∀ j, mixedJunctionTreeCertificate j) :=
-  .isTrue mixedJunctionTreeCertificate_verified
-
 private theorem mixed_certificates :
     (by
       classical
@@ -707,10 +661,12 @@ private theorem mixed_certificates :
   classical
   intro mixedNeighbors mixedDecode mixedBlock mixedComponents mixedSelection mixedTreeVertices
       mixedTreeCheck mixedInTrees mixedOutTrees mixedInHubs j
-  revert j
-  decide +kernel
-
-end
+  -- Each batch covers two junction rows of seven nonempty selections each.
+  refine Fin.addCases (m := 14) (n := 28) ?_ ?_ j
+  · decide +kernel
+  · refine Fin.addCases (m := 14) (n := 14) ?_ ?_
+    · decide +kernel
+    · decide +kernel
 
 private theorem mixed_patches :
     (by
