@@ -43,17 +43,65 @@ def partsRootDecisionNodes : Array (Array PartsRootNode) := #[
   partsRootDecisionChunk15,
 ]
 
--- Check each of the two root subtrees separately so the kernel can release
--- the reduction cache after each check.
+-- The first two branch vertices both have colors 0 and 3 blocked. Check the
+-- four resulting subtrees separately so their reduction caches are short-lived.
+private theorem partsRootSubtrees_verifies {fuel index left right : Nat}
+    {path : List PartsAssignment}
+    (node : partsRootNodeAt partsRootDecisionNodes index =
+      some (.branch 220 ![0, left + 1, right + 1, 0]))
+    (blockedZero : PartsBlocksB path 220 0 = true)
+    (blockedThree : PartsBlocksB path 220 3 = true)
+    (colorOne : PartsRootVerifiesNodeB partsRootDecisionNodes fuel (⟨220, 1⟩ :: path) left = true)
+    (colorTwo :
+      PartsRootVerifiesNodeB partsRootDecisionNodes fuel (⟨220, 2⟩ :: path) right = true) :
+    PartsRootVerifiesNodeB partsRootDecisionNodes (fuel + 1) path index = true := by
+  rw [PartsRootVerifiesNodeB, node, List.all_eq_true]
+  intro color _
+  fin_cases color
+  · exact Bool.or_eq_true_iff.mpr (.inl blockedZero)
+  · exact Bool.or_eq_true_iff.mpr (.inr colorOne)
+  · exact Bool.or_eq_true_iff.mpr (.inr colorTwo)
+  · exact Bool.or_eq_true_iff.mpr (.inl blockedThree)
+
+private theorem partsRootColorsOneOne_verifies :
+    PartsRootVerifiesNodeB partsRootDecisionNodes 1022
+      (⟨220, 1⟩ :: ⟨210, 1⟩ :: partsNormalizedRootPath) 2 = true := by
+  decide +kernel
+
+private theorem partsRootColorsOneTwo_verifies :
+    PartsRootVerifiesNodeB partsRootDecisionNodes 1022
+      (⟨220, 2⟩ :: ⟨210, 1⟩ :: partsNormalizedRootPath) 239 = true := by
+  decide +kernel
+
+private theorem partsRootColorsTwoOne_verifies :
+    PartsRootVerifiesNodeB partsRootDecisionNodes 1022
+      (⟨220, 1⟩ :: ⟨210, 2⟩ :: partsNormalizedRootPath) 513 = true := by
+  decide +kernel
+
+private theorem partsRootColorsTwoTwo_verifies :
+    PartsRootVerifiesNodeB partsRootDecisionNodes 1022
+      (⟨220, 2⟩ :: ⟨210, 2⟩ :: partsNormalizedRootPath) 786 = true := by
+  decide +kernel
+
 private theorem partsRootColorOne_verifies :
     PartsRootVerifiesNodeB partsRootDecisionNodes 1023
       (⟨210, 1⟩ :: partsNormalizedRootPath) 1 = true := by
-  decide +kernel
+  as_aux_lemma =>
+    refine partsRootSubtrees_verifies (colorOne := partsRootColorsOneOne_verifies)
+      (colorTwo := partsRootColorsOneTwo_verifies) ?_ ?_ ?_
+    · rfl
+    · decide
+    · decide
 
 private theorem partsRootColorTwo_verifies :
     PartsRootVerifiesNodeB partsRootDecisionNodes 1023
       (⟨210, 2⟩ :: partsNormalizedRootPath) 512 = true := by
-  decide +kernel
+  as_aux_lemma =>
+    refine partsRootSubtrees_verifies (colorOne := partsRootColorsTwoOne_verifies)
+      (colorTwo := partsRootColorsTwoTwo_verifies) ?_ ?_ ?_
+    · rfl
+    · decide
+    · decide
 
 theorem partsRootDecision_verifies :
     PartsRootVerifiesNodeB partsRootDecisionNodes 1024
