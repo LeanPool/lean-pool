@@ -1,0 +1,64 @@
+slug: sixth-sombor-extremum
+title: The maximum sixth Sombor index at fixed order
+summary: >-
+  Determines the maximum sixth Sombor index over all finite simple graphs of
+  each order at least three. The unique maximizer up to graph isomorphism is
+  a complete split graph, whose hub count maximizes an explicit function of
+  one integer. The development also proves the connected minimum and resolves
+  the smaller orders.
+branch: extremal graph theory
+entry_module: LeanPool.SixthSombor
+authors:
+  - Vova Osmuk
+source:
+  title: The maximum sixth Sombor index at fixed order
+  url: https://github.com/volodimier/sixth-sombor-proof/tree/f1381ef1ccb1550dfb65054f741402d3fc70e0f7
+  github_repo: volodimier/sixth-sombor-proof
+  commit: f1381ef1ccb1550dfb65054f741402d3fc70e0f7
+  announcement_url: https://github.com/volodimier/sixth-sombor-proof/commit/f1381ef1ccb1550dfb65054f741402d3fc70e0f7
+  announcement_date: '2026-12-18T10:13:49Z'
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: Upstream identifies OpenAI ChatGPT and Codex as its proof and documentation tools.
+main_declarations:
+  - SixthSombor.StatementCheck.connected_problem
+  - SixthSombor.maximum
+  - SixthSombor.unique_maximizer
+  - SixthSombor.minimum
+  - SixthSombor.small_order
+main_results:
+  - declaration: SixthSombor.StatementCheck.connected_problem
+    informal: >-
+      For each finite vertex set of order at least three, there is a unique
+      maximizing hub count for the explicit sixth Sombor value. A connected
+      graph attains the value, and every connected maximizer is a complete
+      split graph with that hub count.
+    source_ref: >-
+      Upstream StatementCheck.lean and Proof.md answer the sixth-index
+      maximum in Tang, Li and Deng's Problem 3 for orders at least three.
+  - declaration: SixthSombor.maximum
+    informal: >-
+      The same sharp bound holds over all simple graphs on the given finite
+      vertex set, with equality exactly for complete split graphs of the
+      maximizing hub count.
+    source_ref: Upstream Sixth.maximum.
+  - declaration: SixthSombor.unique_maximizer
+    informal: Two graphs of the same order at least three whose sixth index dominates that of all connected competitors are isomorphic.
+    source_ref: Upstream Sixth.unique_maximizer.
+  - declaration: SixthSombor.minimum
+    informal: For a finite connected simple graph the sixth index is nonnegative, and it vanishes exactly when all vertex degrees agree.
+    source_ref: >-
+      Upstream Sixth.minimum extends Ali et al., Lemma 2, from connected
+      graphs of order at least three to connected graphs of orders one
+      and two.
+  - declaration: SixthSombor.small_order
+    informal: Every simple graph on at most two vertices has sixth index zero.
+    source_ref: Upstream Sixth.small_order.
+msc:
+  - '05C35'
+  - '05C92'
+tags:
+  - extremal graph theory
+  - graph indices
+  - split graphs

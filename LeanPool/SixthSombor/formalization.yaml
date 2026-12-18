@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The maximum sixth Sombor index at fixed order
+  description: >-
+    Gives the sharp sixth Sombor index bound on finite simple graphs of fixed
+    order and identifies its unique maximizing complete split graph.
+  authors:
+    - Vova Osmuk
+  license: MIT
+classification:
+  msc2020:
+    - '05C35'
+    - '05C92'
+sources:
+  - title: The maximum sixth Sombor index at fixed order
+    id: https://github.com/volodimier/sixth-sombor-proof/tree/f1381ef1ccb1550dfb65054f741402d3fc70e0f7
+    relationship: formalizes
+    location: Proof.md
+  - title: Trees with Extremal Values of the Sombor–Index–Like Graph Invariants
+    id: https://match.pmf.kg.ac.rs/electronic_versions/Match90/n1/match90n1_203-222.pdf
+    relationship: background
+    location: Equation (1) and the sixth-index maximum in Problem 3
+  - title: Solutions to Some Open Problems About Four Sombor-Index-Like Graph Invariants
+    id: https://match.pmf.kg.ac.rs/electronic_versions/Match90/n2/match90n2_505-512.pdf
+    relationship: background
+    location: Lemma 2 (connected minimum for orders at least three)
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: SixthSombor.StatementCheck.connected_problem
+    - declaration: SixthSombor.maximum
+    - declaration: SixthSombor.unique_maximizer
+    - declaration: SixthSombor.minimum
+    - declaration: SixthSombor.small_order
+automation:
+  methods:
+    - method: agent
+  notes: Upstream credits OpenAI ChatGPT and Codex for the proof and documentation.
+review:
+  status: unchecked
