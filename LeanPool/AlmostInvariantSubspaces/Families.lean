@@ -899,38 +899,38 @@ instance : Lattice (CL A) :=
   Subtype.lattice (fun _ _ hx hy => comm_sup hx hy) (fun _ _ hx hy => comm_inf hx hy)
 
 /-- The rank `S ↦ [S : A]`. -/
-noncomputable def rkA (S : CL A) : ℤ := idx S.1 A
+noncomputable def rkA (S : CL A) : ℤ := idx S.val A
 
 theorem rkA_strict : StrictMono (rkA A) := by
   intro S T hST
-  have hle : S.1 ≤ T.1 := hST.le
-  have hne : ¬ T.1 ≤ S.1 := fun h => (ne_of_lt hST) (Subtype.ext (le_antisymm hle h))
-  have e := idx_add (pf_of_comm T.2 S.2) S.2 T.2
-  have h0 : d S.1 T.1 = 0 := d_eq_zero.mpr hle
-  have h1 : d T.1 S.1 ≠ 0 := fun h => hne (d_eq_zero.mp h)
-  have h2 : d T.1 S.1 ≠ ⊤ := (pf_of_comm T.2 S.2).1
-  have h3 : 0 < (d T.1 S.1).toNat := by
-    rcases Nat.eq_zero_or_pos (d T.1 S.1).toNat with h | h
+  have hle : S.val ≤ T.val := hST.le
+  have hne : ¬ T.val ≤ S.val := fun h => (ne_of_lt hST) (Subtype.ext (le_antisymm hle h))
+  have e := idx_add (pf_of_comm T.property S.property) S.property T.property
+  have h0 : d S.val T.val = 0 := d_eq_zero.mpr hle
+  have h1 : d T.val S.val ≠ 0 := fun h => hne (d_eq_zero.mp h)
+  have h2 : d T.val S.val ≠ ⊤ := (pf_of_comm T.property S.property).1
+  have h3 : 0 < (d T.val S.val).toNat := by
+    rcases Nat.eq_zero_or_pos (d T.val S.val).toNat with h | h
     · exact absurd ((ENat.toNat_eq_zero).mp h) (by tauto)
     · exact h
-  have key : idx T.1 S.1 = (d T.1 S.1).toNat := by rw [idx, h0]; simp
-  change idx S.1 A < idx T.1 A
+  have key : idx T.val S.val = (d T.val S.val).toNat := by rw [idx, h0]; simp
+  change idx S.val A < idx T.val A
   rw [e, key]
-  have : (0 : ℤ) < (d T.1 S.1).toNat := by exact_mod_cast h3
+  have : (0 : ℤ) < (d T.val S.val).toNat := by exact_mod_cast h3
   linarith
 
 theorem rkA_mod (S T : CL A) : rkA A (S ⊔ T) + rkA A (S ⊓ T) = rkA A S + rkA A T := by
-  have cs : IsComm A (S.1 ⊔ T.1) := comm_sup S.2 T.2
-  have ci : IsComm A (S.1 ⊓ T.1) := comm_inf S.2 T.2
-  have e1 := idx_add (pf_of_comm cs S.2) S.2 cs
-  have e2 := idx_add (pf_of_comm ci T.2) T.2 ci
-  have k1 : idx (S.1 ⊔ T.1) S.1 = (d T.1 S.1).toNat := by
-    rw [idx, sup_comm, d_sup, d_eq_zero.mpr (le_sup_right : S.1 ≤ T.1 ⊔ S.1)]
+  have cs : IsComm A (S.val ⊔ T.val) := comm_sup S.property T.property
+  have ci : IsComm A (S.val ⊓ T.val) := comm_inf S.property T.property
+  have e1 := idx_add (pf_of_comm cs S.property) S.property cs
+  have e2 := idx_add (pf_of_comm ci T.property) T.property ci
+  have k1 : idx (S.val ⊔ T.val) S.val = (d T.val S.val).toNat := by
+    rw [idx, sup_comm, d_sup, d_eq_zero.mpr (le_sup_right : S.val ≤ T.val ⊔ S.val)]
     simp
-  have k2 : idx (S.1 ⊓ T.1) T.1 = - (d T.1 S.1).toNat := by
-    rw [idx, d_eq_zero.mpr (inf_le_right : S.1 ⊓ T.1 ≤ T.1), inf_comm, d_inf]
+  have k2 : idx (S.val ⊓ T.val) T.val = - (d T.val S.val).toNat := by
+    rw [idx, d_eq_zero.mpr (inf_le_right : S.val ⊓ T.val ≤ T.val), inf_comm, d_inf]
     simp
-  change idx (S.1 ⊔ T.1) A + idx (S.1 ⊓ T.1) A = idx S.1 A + idx T.1 A
+  change idx (S.val ⊔ T.val) A + idx (S.val ⊓ T.val) A = idx S.val A + idx T.val A
   rw [e1, e2, k1, k2]
   ring
 
@@ -964,18 +964,18 @@ theorem comm_act (g : G) {S : Submodule R M} (hS : IsComm A S) : IsComm A (ρ g 
 
 /-- The action on the commensurable lattice. -/
 noncomputable def actCL (g : G) : CL A ≃o CL A where
-  toFun S := ⟨ρ g S.1, comm_act A ρ r hr g S.2⟩
-  invFun S := ⟨ρ g⁻¹ S.1, comm_act A ρ r hr g⁻¹ S.2⟩
-  left_inv S := Subtype.ext (ρinv ρ g S.1)
-  right_inv S := Subtype.ext (ρinv' ρ g S.1)
+  toFun S := ⟨ρ g S.val, comm_act A ρ r hr g S.property⟩
+  invFun S := ⟨ρ g⁻¹ S.val, comm_act A ρ r hr g⁻¹ S.property⟩
+  left_inv S := Subtype.ext (ρinv ρ g S.val)
+  right_inv S := Subtype.ext (ρinv' ρ g S.val)
   map_rel_iff' := by
     intro S T
-    change ρ g S.1 ≤ ρ g T.1 ↔ S.1 ≤ T.1
+    change ρ g S.val ≤ ρ g T.val ↔ S.val ≤ T.val
     exact (ρ g).le_iff_le
 
 theorem actCL_mul (g h : G) (S : CL A) : actCL A ρ r hr (g * h) S = actCL A ρ r hr g (actCL A ρ r
     hr h S) :=
-  Subtype.ext (ρmul ρ g h S.1)
+  Subtype.ext (ρmul ρ g h S.val)
 
 /-- `g ↦ [gA : A]` is a homomorphism with values in `[-r, r]`, so it is zero. -/
 theorem chi_zero (g : G) : idx (ρ g A) A = 0 := by
@@ -1015,8 +1015,8 @@ theorem chi_zero (g : G) : idx (ρ g A) A = 0 := by
 
 theorem rkA_inv (g : G) (S : CL A) : rkA A (actCL A ρ r hr g S) = rkA A S := by
   have cg : IsComm A (ρ g A) := comm_act A ρ r hr g (comm_self A)
-  have cS : IsComm A (ρ g S.1) := comm_act A ρ r hr g S.2
-  change idx (ρ g S.1) A = idx S.1 A
+  have cS : IsComm A (ρ g S.val) := comm_act A ρ r hr g S.property
+  change idx (ρ g S.val) A = idx S.val A
   rw [idx_add (pf_of_comm cS cg) cg cS, chi_zero A ρ r hr g]
   simp only [idx, d_map, add_zero]
 
@@ -1029,13 +1029,13 @@ variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 /-- In the commensurable lattice, a difference of ranks is a length: `[S : A] - [S ∩ T : A] = ℓ(S
 / S ∩ T)`. -/
 theorem rkA_sub_inf (A : Submodule R M) (S T : CL A) : rkA A S - rkA A (S ⊓ T)
-    = ((d S.1 T.1).toNat : ℤ) := by
-  have cST : IsComm A (S.1 ⊓ T.1) := comm_inf S.2 T.2
-  have e := idx_add (pf_of_comm S.2 cST) cST S.2
-  have k : idx S.1 (S.1 ⊓ T.1) = (d S.1 T.1).toNat := by
-    rw [idx, d_inf, d_eq_zero.mpr (inf_le_left : S.1 ⊓ T.1 ≤ S.1)]
+    = ((d S.val T.val).toNat : ℤ) := by
+  have cST : IsComm A (S.val ⊓ T.val) := comm_inf S.property T.property
+  have e := idx_add (pf_of_comm S.property cST) cST S.property
+  have k : idx S.val (S.val ⊓ T.val) = (d S.val T.val).toNat := by
+    rw [idx, d_inf, d_eq_zero.mpr (inf_le_left : S.val ⊓ T.val ≤ S.val)]
     simp
-  change idx S.1 A - idx (S.1 ⊓ T.1) A = _
+  change idx S.val A - idx (S.val ⊓ T.val) A = _
   rw [e, k]
   ring
 
@@ -1074,9 +1074,9 @@ theorem kp_family_export {G X : Type*} [Group G] [Nonempty X] (ρ : G →* (Subm
     have := ENat.toNat_le_toNat (hr x y) (by simp)
     simpa using this
   -- the action on the commensurable lattice, and the translates of `u = A x0`
-  have actval : ∀ g (S : CL (A x0)), (actCL (A x0) ρ r hr0 g S).1 = ρ g S.1 := fun g S => rfl
+  have actval : ∀ g (S : CL (A x0)), (actCL (A x0) ρ r hr0 g S).val = ρ g S.val := fun g S => rfl
   let u : CL (A x0) := ⟨A x0, comm_self (A x0)⟩
-  have uval : u.1 = A x0 := rfl
+  have uval : u.val = A x0 := rfl
   have hr' : ∀ g, rkA (A x0) u - rkA (A x0) (actCL (A x0) ρ r hr0 g u ⊓ u) ≤ (r : ℤ) := by
     intro g
     rw [inf_comm, rkA_sub_inf, actval, uval]
@@ -1087,10 +1087,10 @@ theorem kp_family_export {G X : Type*} [Group G] [Nonempty X] (ρ : G →* (Subm
     KPFamLat.exists_fixed_family_one_sided (actCL (A x0) ρ r hr0) (actCL_mul (A x0) ρ r hr0)
         (rkA (A x0))
       (rkA_strict (A x0)) (rkA_mod (A x0)) (rkA_inv (A x0) ρ r hr0) u (r : ℤ) hr'
-  refine ⟨w.1, fun g => congrArg Subtype.val (hw g), fun x => ?_, ?_⟩
+  refine ⟨w.val, fun g => congrArg Subtype.val (hw g), fun x => ?_, ?_⟩
   · -- the two pointwise bounds
     let B : CL (A x0) := ⟨A x, commx x⟩
-    have Bval : B.1 = A x := rfl
+    have Bval : B.val = A x := rfl
     have hB1 : ∀ g, rkA (A x0) B - rkA (A x0) (B ⊓ actCL (A x0) ρ r hr0 g u) ≤ (r : ℤ) := by
       intro g
       rw [rkA_sub_inf, actval, uval, Bval]
@@ -1106,13 +1106,13 @@ theorem kp_family_export {G X : Type*} [Group G] [Nonempty X] (ρ : G →* (Subm
       exact_mod_cast toNat_le y x
     obtain ⟨h1, h2⟩ := hB B hB1 hB2
     rw [rkA_sub_inf, Bval] at h1 h2
-    have f1 : d w.1 (A x) ≠ ⊤ := (pf_of_comm w.2 (commx x)).1
-    have f2 : d (A x) w.1 ≠ ⊤ := (pf_of_comm (commx x) w.2).1
+    have f1 : d w.val (A x) ≠ ⊤ := (pf_of_comm w.property (commx x)).1
+    have f2 : d (A x) w.val ≠ ⊤ := (pf_of_comm (commx x) w.property).1
     constructor
-    · have : (d w.1 (A x)).toNat ≤ r := by exact_mod_cast h1
+    · have : (d w.val (A x)).toNat ≤ r := by exact_mod_cast h1
       rw [← ENat.natCast_toNat f1]
       exact_mod_cast this
-    · have : (d (A x) w.1).toNat ≤ r * (r + 1) := by exact_mod_cast h2
+    · have : (d (A x) w.val).toNat ≤ r * (r + 1) := by exact_mod_cast h2
       rw [← ENat.natCast_toNat f2]
       exact_mod_cast this
   · -- the measure, pushed to the index set `X`
@@ -1139,39 +1139,39 @@ theorem kp_family_export {G X : Type*} [Group G] [Nonempty X] (ρ : G →* (Subm
     · intro E hWE hfin
       have commE : IsComm (A x0) E := by
         refine ⟨?_, ?_⟩
-        · have h1 : d E (A x0) ≤ d E w.1 + d w.1 (A x0) := d_triangle _ _ _
-          exact ne_top_of_le_ne_top (by simp [hfin, w.2.1]) h1
-        · exact ne_top_of_le_ne_top w.2.2 (d_anti_right hWE)
+        · have h1 : d E (A x0) ≤ d E w.val + d w.val (A x0) := d_triangle _ _ _
+          exact ne_top_of_le_ne_top (by simp [hfin, w.property.1]) h1
+        · exact ne_top_of_le_ne_top w.property.2 (d_anti_right hWE)
       let E' : CL (A x0) := ⟨E, commE⟩
       have hwE : w ≤ E' := hWE
       have h := hE E'
-      have hEw : ((rkA (A x0) E' : ℝ) - rkA (A x0) w) = ((d E w.1).toNat : ℝ) := by
+      have hEw : ((rkA (A x0) E' : ℝ) - rkA (A x0) w) = ((d E w.val).toNat : ℝ) := by
         have e := rkA_sub_inf (A x0) E' w
         rw [inf_eq_right.mpr hwE] at e
         exact_mod_cast e
       rw [hEw] at h
-      have key : ∀ i, ((d ((A (yf i) ⊔ w.1) ⊓ E) w.1).toNat : ℝ) =
+      have key : ∀ i, ((d ((A (yf i) ⊔ w.val) ⊓ E) w.val).toNat : ℝ) =
           (rkA (A x0) (actCL (A x0) ρ r hr0 (σ i) u ⊓ E') : ℝ) -
             rkA (A x0) (actCL (A x0) ρ r hr0 (σ i) u ⊓ w) := by
         intro i
         have e1 : actCL (A x0) ρ r hr0 (σ i) u ⊓ w = (actCL (A x0) ρ r hr0 (σ i) u ⊓ E') ⊓ w := by
           rw [inf_assoc, inf_eq_right.mpr hwE]
-        have e2 : (actCL (A x0) ρ r hr0 (σ i) u ⊓ E').1 = A (yf i) ⊓ E := by
+        have e2 : (actCL (A x0) ρ r hr0 (σ i) u ⊓ E').val = A (yf i) ⊓ E := by
           change ρ (σ i) (A x0) ⊓ E = A (yf i) ⊓ E
           rw [hyf i]
-        have e3 : (A (yf i) ⊔ w.1) ⊓ E = w.1 ⊔ (A (yf i) ⊓ E) := by
+        have e3 : (A (yf i) ⊔ w.val) ⊓ E = w.val ⊔ (A (yf i) ⊓ E) := by
           rw [sup_comm]
           exact sup_inf_assoc_of_le _ hWE
         rw [e1, ← Int.cast_sub, rkA_sub_inf, e2, e3, sup_comm, d_sup]
         norm_cast
-      calc ∑ y ∈ Finset.univ.image yf, wt y * ((d ((A y ⊔ w.1) ⊓ E) w.1).toNat : ℝ)
-          = AlmostInvariant.avg (fun i => ((d ((A (yf i) ⊔ w.1) ⊓ E) w.1).toNat : ℝ)) := hsum _
+      calc ∑ y ∈ Finset.univ.image yf, wt y * ((d ((A y ⊔ w.val) ⊓ E) w.val).toNat : ℝ)
+          = AlmostInvariant.avg (fun i => ((d ((A (yf i) ⊔ w.val) ⊓ E) w.val).toNat : ℝ)) := hsum _
         _ = AlmostInvariant.avg (fun i => (rkA (A x0) (actCL (A x0) ρ r hr0 (σ i) u ⊓ E') : ℝ) -
               rkA (A x0) (actCL (A x0) ρ r hr0 (σ i) u ⊓ w)) := by
             congr 1
             funext i
             exact key i
-        _ ≤ t * ((d E w.1).toNat : ℝ) + τ := h
+        _ ≤ t * ((d E w.val).toNat : ℝ) + τ := h
 
 /-- **One-sided bounds for an invariant approximation over an arbitrary ring.** The group acts by
 automorphisms of the lattice of submodules (for example by linear or semilinear automorphisms of
