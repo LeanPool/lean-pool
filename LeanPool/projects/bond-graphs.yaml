@@ -1,0 +1,105 @@
+slug: bond-graphs
+title: Bond graphs, Dirac structures and energy balance
+summary: On a finite-dimensional real inner product space of flows, with efforts identified with
+  flows by the inner product, a constant Dirac structure is a subspace of flow-effort pairs
+  equal to its orthogonal for the symmetric power pairing. Every Dirac structure conserves
+  power, and a subspace is Dirac exactly when power vanishes on it and its dimension is that
+  of the flow space. The subspace with flows in K and efforts in L is Dirac exactly when L
+  is the orthogonal of K, and the graph of a linear map, in either direction, is Dirac
+  exactly when the map is skew-adjoint. The junctions of a bond graph (0-junctions,
+  1-junctions, transformers, gyrators) and Kirchhoff networks (current law A f = 0, voltage
+  law e in the range of the adjoint of A) are Dirac structures, and Tellegen's theorem
+  holds. For a power-conserving junction structure joining storage, resistive and source
+  elements, the stored energy changes at the rate of minus the dissipated power minus the
+  power absorbed by the sources, which gives passivity, conservation in isolated lossless
+  graphs, and decay without sources. The series RLC circuit and the DC motor are worked out.
+branch: mathematical physics
+entry_module: LeanPool.BondGraphs
+authors:
+- Michel Hua
+source:
+  title: 'Port-Hamiltonian Systems Theory: An Introductory Overview (A. van der Schaft, D. Jeltsema)'
+  doi: 10.1561/2600000002
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.BondGraphs.IsDirac.power_eq_zero
+- LeanPool.BondGraphs.isDirac_iff_power_eq_zero_and_finrank
+- LeanPool.BondGraphs.isDirac_prod_iff
+- LeanPool.BondGraphs.isDirac_flowGraph_iff
+- LeanPool.BondGraphs.isDirac_zeroJunction
+- LeanPool.BondGraphs.isDirac_kirchhoffNetwork
+- LeanPool.BondGraphs.energy_balance
+- LeanPool.BondGraphs.dcMotor_energy_balance
+main_results:
+- declaration: LeanPool.BondGraphs.IsDirac.power_eq_zero
+  informal: 'Every flow-effort pair (f, e) of a Dirac structure carries zero power: the inner
+    product of f and e vanishes.'
+- declaration: LeanPool.BondGraphs.isDirac_iff_power_eq_zero_and_finrank
+  informal: 'In finite dimension, a subspace D of flow-effort pairs is a Dirac structure (equal to
+    its orthogonal for the pairing <(f,e),(f'',e'')> = <f,e''> + <f'',e>) exactly when every
+    element of D carries zero power and the dimension of D equals that of the flow space.'
+- declaration: LeanPool.BondGraphs.isDirac_prod_iff
+  informal: 'For subspaces K and L of a finite-dimensional real inner product space, the subspace of
+    pairs with flow in K and effort in L is a Dirac structure exactly when L is the
+    orthogonal complement of K.'
+- declaration: LeanPool.BondGraphs.isDirac_flowGraph_iff
+  informal: 'For a linear map J of a real inner product space, the subspace of pairs (f, e) with f =
+    J e is a Dirac structure exactly when J is skew-adjoint, <J a, b> = -<a, J b> for all a,
+    b.'
+- declaration: LeanPool.BondGraphs.isDirac_zeroJunction
+  informal: 'A 0-junction with orientation vector s (flows orthogonal to s, efforts multiples of s)
+    is a Dirac structure.'
+- declaration: LeanPool.BondGraphs.isDirac_kirchhoffNetwork
+  informal: 'For a linear map A between finite-dimensional real inner product spaces, the pairs (f,
+    e) with A f = 0 and e in the range of the adjoint of A (Kirchhoff''s current and voltage
+    laws) form a Dirac structure.'
+- declaration: LeanPool.BondGraphs.energy_balance
+  informal: 'For a bond graph whose junction structure conserves power at time t, with every storage
+    element''s energy changing at the rate flow times effort on its bond, the total stored
+    energy has derivative minus the power taken by the resistive bonds minus the power taken
+    by the source bonds.'
+- declaration: LeanPool.BondGraphs.dcMotor_energy_balance
+  informal: 'For a DC motor with armature inductance L, resistance R, gyrator constant k, inertia J,
+    friction b, supply voltage V and load torque tau, satisfying L i'' = V - R i - k omega
+    and J omega'' = k i - b omega - tau, the energy (L i^2 + J omega^2)/2 has derivative V i
+    - R i^2 - b omega^2 - tau omega.'
+- declaration: LeanPool.BondGraphs.isDirac_effortGraph_iff
+  informal: 'For a linear map J, the subspace of pairs (f, e) with e = J f is a Dirac structure
+    exactly when J is skew-adjoint.'
+- declaration: LeanPool.BondGraphs.isDirac_oneJunction
+  informal: 'A 1-junction with orientation vector s (flows multiples of s, efforts orthogonal to s)
+    is a Dirac structure.'
+- declaration: LeanPool.BondGraphs.IsDirac.eq_of_le
+  informal: 'A Dirac structure is maximal among subspaces on which the power pairing vanishes.'
+- declaration: LeanPool.BondGraphs.inner_eq_zero_of_mem_kirchhoffNetwork
+  informal: 'Tellegen''s theorem: the flows of one configuration of a Kirchhoff network are
+    orthogonal to the efforts of any other configuration.'
+- declaration: LeanPool.BondGraphs.transformer_power
+  informal: 'A transformer of modulus m between two bonds (f2 = m f1, e1 + m e2 = 0) conserves
+    power: f1 e1 + f2 e2 = 0.'
+- declaration: LeanPool.BondGraphs.deriv_storedEnergy_le
+  informal: 'Passivity: if the resistive elements dissipate, the stored energy of a power-conserving
+    bond graph grows at most at the rate of the power supplied by the sources.'
+- declaration: LeanPool.BondGraphs.storedEnergy_eq_of_isolated
+  informal: 'A power-conserving bond graph made only of storage elements keeps its stored energy
+    constant in time.'
+- declaration: LeanPool.BondGraphs.antitone_storedEnergy
+  informal: 'A power-conserving bond graph without sources, whose resistive elements dissipate, has
+    nonincreasing stored energy.'
+- declaration: LeanPool.BondGraphs.rlc_energy_balance
+  informal: 'For a series RLC circuit with L i'' = V - R i - v and C v'' = i, the energy (L i^2 + C
+    v^2)/2 has derivative V i - R i^2.'
+- declaration: LeanPool.BondGraphs.antitone_rlcEnergy
+  informal: 'An unforced series RLC circuit with nonnegative resistance has nonincreasing energy.'
+tags:
+- bond-graphs
+- dirac-structures
+- port-hamiltonian-systems
+- energy-balance
+- electrical-networks
+msc:
+- '94C05'
+- '93C05'
+- '53D17'
