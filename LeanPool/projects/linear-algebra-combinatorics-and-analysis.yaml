@@ -28,7 +28,12 @@ summary: A collection of general results centred on linear algebra. For linear m
   in the forms these proofs use, results that also exist elsewhere, namely Cauchy–Binet for minors
   (in the pool and Tau Ceti), perfectness of E(n, A) and the Whitehead lemma (Tau Ceti), the
   finite q-binomial theorem (in the pool) and the class-two power formula (Tau Ceti); they are
-  not headline claims.
+  not headline claims. For a symmetric bilinear form over a commutative ring and finitely many
+  vectors with invertible Gram matrix G, it corrects a vector α to α − Σ (G⁻¹a)ᵢ Dᵢ, which is
+  orthogonal to the Dᵢ. It computes the pairing of two corrected vectors as B α β − (G⁻¹a)ᵀ b
+  and characterises when correction within a span plus a radical is possible. It also proves
+  that a lattice with bottom and a well-founded strict order is distributive exactly when every
+  sup-irreducible element is sup-prime, extending Mathlib's supPrime_iff_supIrred by the converse.
 branch: linear algebra
 entry_module: LeanPool.LinearAlgebraCombinatoricsAndAnalysis
 authors:
@@ -52,6 +57,8 @@ main_declarations:
 - Matrix.linearIndependent_re_im_of_mulVec_eq_smul
 - LinearMap.linearIndependent_pair_of_rotation
 - LinearMap.toMatrix_restrict_span_pair_of_rotation
+- LinearMap.apply_gramCorrection_gramCorrection
+- forall_supPrime_iff_inf_sup_le
 main_results:
 - declaration: LinearMap.sum_powersetCard_two_prod_singularValues_add_le
   informal: Writing σ₂(T) for the second elementary symmetric function of the n largest
@@ -145,6 +152,20 @@ main_results:
   informal: Over a commutative ring, if c x = a x − b y and c y = b x + a y with x and y
     linearly independent, the restriction of c to their span has matrix [[a, b], [−b, a]] in
     the basis (x, y).
+- declaration: LinearMap.apply_gramCorrection_gramCorrection
+  informal: For a symmetric bilinear form B over a commutative ring and vectors D₁, …, D_r
+    with invertible Gram matrix G = (B Dᵢ Dⱼ), put a = (B α Dᵢ)ᵢ and αʰ = α − Σᵢ (G⁻¹a)ᵢ Dᵢ.
+    Define b and βʰ analogously. Then B αʰ βʰ = B α β − (G⁻¹a)ᵀ b.
+- declaration: LinearMap.apply_gramCorrection_eq_zero
+  informal: For a symmetric bilinear form and an invertible Gram matrix of a finite family D,
+    the corrected vector αʰ is orthogonal to each Dᵢ.
+- declaration: LinearMap.exists_add_apply_eq_zero_iff
+  informal: For a symmetric bilinear form B, suppose the submodule R lies in the radical of
+    W = span D ⊔ R and the Gram matrix of D is invertible. A vector α admits a correction by an
+    element of W that makes it orthogonal to W if and only if α is orthogonal to R.
+- declaration: forall_supPrime_iff_inf_sup_le
+  informal: A lattice with bottom and a well-founded strict order is distributive if and only
+    if every sup-irreducible element is sup-prime.
 tags:
 - singular-values
 - ky-fan-inequality
@@ -164,3 +185,4 @@ msc:
 - 54E52
 - 46L10
 - 28A25
+- 06D05
