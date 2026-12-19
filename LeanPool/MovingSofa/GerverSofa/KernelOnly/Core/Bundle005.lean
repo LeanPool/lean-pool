@@ -4087,8 +4087,6 @@ theorem jacobianCache_eq :
       exact_mod_cast checked)
   else decideSparseRow i
 
-attribute [local instance 1200] decideRoundedRow
-
 end GerverSofa.PartALeanCert
 
 end
@@ -4237,7 +4235,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_0_lt :
     intervalMatrixRowBound fullPJ (0 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -4350,7 +4348,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_1_lt :
     intervalMatrixRowBound fullPJ (1 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -4463,7 +4461,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_2_lt :
     intervalMatrixRowBound fullPJ (2 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -4576,7 +4574,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_3_lt :
     intervalMatrixRowBound fullPJ (3 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -4689,7 +4687,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_4_lt :
     intervalMatrixRowBound fullPJ (4 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -4802,7 +4800,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_5_lt :
     intervalMatrixRowBound fullPJ (5 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -4953,7 +4951,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_6_lt :
     intervalMatrixRowBound fullPJ (6 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5066,7 +5064,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_7_lt :
     intervalMatrixRowBound fullPJ (7 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5179,7 +5177,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_8_lt :
     intervalMatrixRowBound fullPJ (8 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5292,7 +5290,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_9_lt :
     intervalMatrixRowBound fullPJ (9 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5405,7 +5403,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_10_lt :
     intervalMatrixRowBound fullPJ (10 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5556,7 +5554,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_11_lt :
     intervalMatrixRowBound fullPJ (11 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5669,7 +5667,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_12_lt :
     intervalMatrixRowBound fullPJ (12 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5782,7 +5780,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_13_lt :
     intervalMatrixRowBound fullPJ (13 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -5895,7 +5893,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_14_lt :
     intervalMatrixRowBound fullPJ (14 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -6008,7 +6006,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_15_lt :
     intervalMatrixRowBound fullPJ (15 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -6159,7 +6157,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_16_lt :
     intervalMatrixRowBound fullPJ (16 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -6272,7 +6270,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_17_lt :
     intervalMatrixRowBound fullPJ (17 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -6385,7 +6383,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_18_lt :
     intervalMatrixRowBound fullPJ (18 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -6498,7 +6496,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_19_lt :
     intervalMatrixRowBound fullPJ (19 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -6611,7 +6609,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_20_lt :
     intervalMatrixRowBound fullPJ (20 : Fin 22) < qTarget := by
   unfold fullPJ
@@ -6724,7 +6722,7 @@ namespace PartALeanCert
 open LeanCert.Core
 open LeanCert.Engine
 
-attribute [local instance 1100] decideSparseRow in
+attribute [local instance 1100] decideRoundedRow in
 theorem full_row_21_lt :
     intervalMatrixRowBound fullPJ (21 : Fin 22) < qTarget := by
   unfold fullPJ
