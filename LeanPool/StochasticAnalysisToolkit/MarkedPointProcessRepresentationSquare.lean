@@ -21,7 +21,10 @@ representation is `M_t = m(c) + ∫_{(c, t] × E} W d(δ_{(T, Z)} - L_G(· ∩ {
 The right-hand side is `E ∫_{(c, t ∧ T] × E} W² dL_G` written with `G` (on `{T > c}`): the
 expected squared martingale increment equals the expected compensator of `W²`.
 
-The proof is a second-order Stieltjes computation, `d(m² S) = (m² - 2 h m) dG`, obtained without
+For the historical representation results, see Jacod (1975, Theorem 5.4) for marked point
+processes and Chou–Meyer (1975, Propositions 2 and 4) for unmarked processes. The square-norm
+identity for compensated integrals is in Boel–Varaiya–Wong (1975, Lemma 3.3, equation (3.4)).
+The proof here derives the one-point identity by a second-order Stieltjes computation, `d(m² S) = (m² - 2 h m) dG`, obtained without
 a chain rule: writing `m² = m φ / S` with `φ(s) = ∫_{(s, ∞] × E} h dG` and the first-order
 identity `∫_{(c, a] × E} (h - m) / S dG = m(c) - m(a)` (from
 `markedTailMean_eq_sub_setIntegral_of_integrable`), one Fubini exchange gives
@@ -54,6 +57,8 @@ The case `S(t) = 0`, the orthogonality of the strata and the isometry
 * C. S. Chou, P.-A. Meyer, *Sur la représentation des martingales comme intégrales stochastiques
   dans les processus ponctuels*, Séminaire de Probabilités IX, Lecture Notes in Math. 465 (1975),
   226–236, doi:10.1007/BFb0102993.
+* R. Boel, P. Varaiya, E. Wong, *Martingales on jump processes. I: Representation results*,
+  SIAM J. Control 13 (1975), 999–1021, doi:10.1137/0313063.
 -/
 
 @[expose] public section
@@ -267,14 +272,15 @@ theorem setIntegral_markedTailMean_sq (hatom : ∀ t ≠ ⊤, G ({t} ×ˢ univ) 
   rw [hstep_a, hb1, hb2, hc1, hc2]
   ring
 
-/-- **The one-point isometry** (Jacod 1975; Chou–Meyer 1975). Let `G` be a finite measure on
+/-- **The one-point isometry**. Let `G` be a finite measure on
 `[0, ∞] × E` without atoms at finite times, `h` measurable with `h` and `h²` `G`-integrable,
 `m` its tail mean, and `M_t = h(T, Z)` if `T ≤ t`, `M_t = m(t)` otherwise. For `c ≤ t < ∞` with
 `G((t, ∞] × E) > 0`,
 `∫_{(c, ∞] × E} (M_t - m(c))² dG = ∫_{(c, t] × E} (h(s, z) - m(s))² G(ds, dz)`: the second
 moment of the increment of the one-point martingale on `(c, t]` (on `{T > c}`) is the integral
 of the squared integrand `W = h - m` against the law of the jump on `(c, t] × E`, that is,
-against the expected compensator. -/
+against the expected compensator. The proof uses the second-order tail-mean identity
+`setIntegral_markedTailMean_sq`. -/
 theorem setIntegral_sq_sub_markedTailMean_eq (hatom : ∀ t ≠ ⊤, G ({t} ×ˢ univ) = 0)
     {h : ℝ≥0∞ × E → ℝ} (hhm : Measurable h) (hh : Integrable h G)
     (hh2 : Integrable (fun q => h q ^ 2) G) {c t : ℝ≥0∞} (hct : c ≤ t) (ht : t ≠ ⊤)
@@ -464,11 +470,11 @@ theorem mppCompensatedIntegral_mppStratumIntegrand_of_lt (n : ℕ)
   rw [mppCompensatedIntegral, setIntegral_congr_fun hS h0, setIntegral_congr_fun hS h0,
     integral_zero, integral_zero, sub_zero]
 
-/-- **Isometry on one stratum** (Jacod 1975; Chou–Meyer 1975). Let `(Tₙ, Zₙ)` be a marked point
-process with increasing points, `Gₙ(Yₙ)` the conditional law of the next point, without atoms at
+/-- **Isometry on one stratum**. Let `(Tₙ, Zₙ)` be a marked point process with increasing points, `Gₙ(Yₙ)` the conditional law of the next point, without atoms at
 finite times, `g` measurable with `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` square integrable, and `Wₙ` the stratum
 integrand of `g`. For `t < ∞` such that, almost surely on `{Tₙ ≤ t}`, `Gₙ(Yₙ; (t, ∞] × E) > 0`,
-`E[(∫_{[0, t] × E} Wₙ d(ξ - ν))²] = E ∫_{[0, t] × E} Wₙ² dν`. -/
+`E[(∫_{[0, t] × E} Wₙ d(ξ - ν))²] = E ∫_{[0, t] × E} Wₙ² dν`. The proof applies the one-point
+isometry conditional on `Yₙ`. -/
 theorem lintegral_sq_mppCompensatedIntegral_mppStratumIntegrand (hT : ∀ n, Measurable (T n))
     (hZ : ∀ n, Measurable (Z n)) (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
     (n : ℕ) {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g)

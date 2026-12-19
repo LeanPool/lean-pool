@@ -8,11 +8,12 @@ module
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessGirsanovPoissonStopping
 
 /-!
-# Kakutani's criterion for the Poisson process with a random predictable factor
+# Uniform bounds for Poisson equivalence with a random predictable factor
 
 Let `P` be the Poisson process with finite mark intensity `ν` on the canonical space and `Pʸ`
 the law with compensator `φ(t, z) dt ν(dz)`, where `φ = mppPredFactor y` is a bounded random
-predictable factor, `ε ≤ yₙ ≤ C`, `0 < ε`, `C < ∞`. The explicit density on `𝓕_t` is
+predictable factor, `ε ≤ yₙ ≤ C`, `0 < ε`, `C < ∞`. The explicit density on `𝓕_t` specializes
+Jacod's likelihood formula (1975, equation (14) and Theorem 5.1).
 `L^y_t = ∏_{k ≥ 1, Tₖ ≤ t} φ(Tₖ, Zₖ) · exp(-∫_{(T₀, t] × E} (φ - 1) ds ν(dz))`.
 
 For a random factor the exponential formula is not available, but the identity is pathwise:
@@ -28,8 +29,8 @@ integrable, so `Pʸ ≪ P` on `𝓕_∞`, and its limit is positive (Fatou), so 
 `(φ - 1)² ≤ (√C + 1)² (√φ - 1)²`, the same holds when the **Hellinger integral**
 `∫_{(T₀, ∞] × E} (√φ - 1)² ds ν(dz)` is bounded by a deterministic constant almost surely.
 
-This is a sufficient condition for the equivalent half of Kakutani's dichotomy with a random
-factor; it is not the sharp condition `∫ (√φ - 1)² < ∞` almost surely (which is not proved here).
+These uniform bounds give sufficient conditions for equivalence in the setting of the
+Hellinger criterion of Kabanov–Liptser–Shiryaev (1980, equation (155) and Theorem 20).
 
 ## Main results
 
@@ -40,16 +41,16 @@ factor; it is not the sharp condition `∫ (√φ - 1)² < ∞` almost surely (w
 * `trim_iSup_mppLaw_girsanovKernel_poissonMPPKernel_equivalent_of_ae_lintegral_sq_le`:
   **`Pʸ ~ P` on `𝓕_∞` under a uniform `L²` bound on the random factor**.
 * `trim_iSup_mppLaw_girsanovKernel_poissonMPPKernel_equivalent_of_ae_hellinger_le`:
-  **`Pʸ ~ P` on `𝓕_∞` under a uniform Hellinger bound on the random factor** (the equivalent
-  half of Kakutani's dichotomy, with a random factor).
+  **`Pʸ ~ P` on `𝓕_∞` under a uniform Hellinger bound on the random factor**.
 
 ## References
 
 * J. Jacod, *Multivariate point processes: predictable projection, Radon–Nikodym derivatives,
   representation of martingales*, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31 (1975),
   235–253, doi:10.1007/BF00536010.
-* S. Kakutani, *On equivalence of infinite product measures*, Ann. of Math. 49 (1948), 214–224,
-  doi:10.2307/1969123.
+* Yu. M. Kabanov, R. Sh. Liptser, A. N. Shiryaev, *Absolute continuity and singularity of
+  locally absolutely continuous probability distributions. II*, Math. USSR-Sb. 36 (1980),
+  31–58, doi:10.1070/SM1980v036n01ABEH001760.
 -/
 
 @[expose] public section
@@ -267,11 +268,13 @@ theorem lintegral_inv_poissonPredGirsanovDensityAt_le (z₀ : E) (hy : ∀ n, Me
             (fun n p => ENNReal.inv_le_inv.2 (hyε n p)) ht, one_mul]
 
 /-- **Equivalence on `𝓕_∞` for the Poisson process with a random predictable factor, under a
-uniform `L²` bound** (Jacod 1975; Kakutani 1948). Let `P` be the Poisson process with
+uniform `L²` bound**. Let `P` be the Poisson process with
 finite mark intensity `ν` and `Pʸ` its Girsanov transform with compensator `φ(t, z) dt ν(dz)`,
 `φ = mppPredFactor y`, `ε ≤ y ≤ C` (`0 < ε`, `C < ∞`). If, `P`-almost surely,
 `∫_{(T₀, ∞] × E} (φ - 1)² ds ν(dz) ≤ K` for a deterministic `K < ∞`, then `Pʸ` and `P` are
-equivalent on `𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t`. -/
+equivalent on `𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t`. The proof bounds the second and inverse moments of the
+finite-time likelihood (Jacod 1975, equation (14) and Theorem 5.1). This gives a sufficient
+condition in the setting of Kabanov–Liptser–Shiryaev (1980, equation (155) and Theorem 20). -/
 theorem trim_iSup_mppLaw_girsanovKernel_poissonMPPKernel_equivalent_of_ae_lintegral_sq_le
     (z₀ : E) (hy : ∀ n, Measurable (y n))
     (hε : ε ≠ 0) (hC : C ≠ ⊤) (hyε : ∀ n p, ε ≤ y n p) (hyC : ∀ n p, y n p ≤ C)
@@ -390,11 +393,13 @@ theorem setLIntegral_sq_le_of_hellinger {φ : ℝ≥0∞ × E → ℝ≥0∞} (h
     _ = _ := mul_comm _ _
 
 /-- **Equivalence on `𝓕_∞` for the Poisson process with a random predictable factor, under a
-uniform Hellinger bound** (Jacod 1975; Kakutani 1948). Let `P` be the Poisson process
+uniform Hellinger bound**. Let `P` be the Poisson process
 with finite mark intensity `ν` and `Pʸ` its Girsanov transform with compensator
 `φ(t, z) dt ν(dz)`, `φ = mppPredFactor y`, `ε ≤ y ≤ C` (`0 < ε`, `C < ∞`). If, `P`-almost
 surely, the Hellinger integral `∫_{(T₀, ∞] × E} (√φ - 1)² ds ν(dz)` is at most a deterministic
-`K < ∞`, then `Pʸ` and `P` are equivalent on `𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t`. -/
+`K < ∞`, then `Pʸ` and `P` are equivalent on `𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t`. The proof reduces the
+bound to the uniform `L²` case. For the general Hellinger criterion, see
+Kabanov–Liptser–Shiryaev (1980, equation (155) and Theorem 20). -/
 theorem trim_iSup_mppLaw_girsanovKernel_poissonMPPKernel_equivalent_of_ae_hellinger_le
     (z₀ : E) (hy : ∀ n, Measurable (y n))
     (hε : ε ≠ 0) (hC : C ≠ ⊤) (hyε : ∀ n p, ε ≤ y n p) (hyC : ∀ n p, y n p ≤ C)

@@ -72,18 +72,19 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   predictable W with E[h | F_t] = E[h | Y_0] + ∫_{[0, t] × E} W d(ξ - ν) on {T_0 ≤ t} and
   E[(∫_{[0, t] × E} W d(ξ - ν))²] = E ∫_{[0, t] × E} W² dν, and if moreover T_0 = 0 every
   martingale of the natural filtration indexed by [0, ∞) is M_0 plus a compensated integral. On
-  the canonical space a non-explosive Girsanov transform P^y is absolutely continuous with respect
-  to P on F_∞ = ⨆_t F_t iff its density process is uniformly integrable. When the reference
-  kernels have atomless hazards and a fixed mark at infinity, a law locally absolutely
-  continuous on the histories is obtained by transforming those kernels and using its own
-  initial law. For the marked Poisson process
-  with finite mark intensity and a predictable factor bounded above and away from zero, the files
-  prove Girsanov's theorem at stopping times and Kakutani's dichotomy on F_∞. For a deterministic
-  factor and a deterministic first time, P^φ and P are equivalent or mutually singular according
-  as ∫ (√φ - 1)² ds ν(dz) is finite or infinite; for a random factor they are equivalent iff
-  this Hellinger integral is finite almost surely under both laws. They also treat changes of
-  marks and their quasi-invariance, the relative entropy of Girsanov transforms on F_∞, a
-  variational formula of Donsker–Varadhan type with random predictable factors, the
+  the canonical space a non-explosive Girsanov transform P^y that shares the law of (T_0, Z_0)
+  with P is absolutely continuous with respect to P on F_∞ = ⨆_t F_t iff its density process is
+  uniformly integrable. When the reference kernels have atomless hazards and a fixed mark at
+  infinity, a law locally absolutely continuous on the histories is obtained by transforming
+  those kernels and using its own initial law. For a marked Poisson law and its Girsanov transform
+  with finite mark intensity, a common initial law of (T_0, Z_0), and a predictable factor bounded
+  above and away from zero, the files prove Girsanov's theorem at stopping times and Kakutani's
+  dichotomy on F_∞. For a deterministic factor φ and a deterministic first time s₀, P^φ and P
+  are equivalent or mutually singular according as ∫_{(s₀, ∞] × E} (√φ - 1)² dt ν(dz) is finite
+  or infinite. For a random factor, they are equivalent iff the Hellinger integral over times
+  strictly after T_0 is finite almost surely under both laws. They also treat changes of marks and
+  their quasi-invariance, the relative entropy of Girsanov transforms on the full canonical path
+  space, a variational formula of Donsker–Varadhan type with random predictable factors, the
   Donsker–Varadhan formula for functions unbounded below, and the convergence of relative
   entropies along increasing observations.
 branch: probability theory
@@ -641,7 +642,10 @@ main_results:
     (1975), 235–253, doi:10.1007/BF00536010, Theorem 5.4; C. S. Chou and P.-A. Meyer, Sur la
     représentation des martingales comme intégrales stochastiques dans les processus ponctuels,
     Séminaire de Probabilités IX, Lecture Notes in Math. 465 (1975), 226–236,
-    doi:10.1007/BFb0102993. The isometry is proved stratum by stratum, with orthogonal strata.'
+    doi:10.1007/BFb0102993, for the unmarked representation. For the isometry, see R. Boel,
+    P. Varaiya and E. Wong, Martingales on jump processes. I, SIAM J. Control 13 (1975),
+    999–1021, doi:10.1137/0313063, Lemma 3.3, equation (3.4). The Lean proof computes the
+    second moment stratum by stratum and uses orthogonality between strata.'
 - declaration: ProbabilityTheory.MarkedPointProcess.exists_mppRepresentation_of_martingale
   informal: Under the same hypotheses and T_0 = 0 almost surely, every martingale (M_t)_{t ≥ 0}
     of the natural filtration indexed by [0, ∞) has a predictable integrand W, integrable on
@@ -655,8 +659,9 @@ main_results:
     doi:10.1007/BFb0102993.'
 - declaration: ProbabilityTheory.MarkedPointProcess.uniformIntegrable_iff_girsanovKernel_absolutelyContinuous
   informal: On the canonical space, let P be the law built from Markov next-point kernels G_n, each
-    G_n(x) carried by later times or ∞, and P^y the law built from the Girsanov kernels with a
-    measurable factor y, assumed Markov. Assume that P^y does not explode before any finite time.
+    G_n(x) carried by later times or ∞, and P^y the law built from the Markov Girsanov kernels
+    with a measurable factor y. Assume both laws share the distribution of (T_0, Z_0) and P^y
+    does not explode before any finite time.
     For any process L adapted to the natural filtration with L_t equal P-almost surely to the
     Girsanov density at t, P^y is absolutely continuous with respect to P on F_∞ = ⨆_t F_t iff
     (L_t)_{t ≥ 0} is uniformly integrable under P.
@@ -667,18 +672,20 @@ main_results:
     proof samples the filtration at integer times and uses the martingale convergence theorem.'
 - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_equivalent_of_hellinger
   informal: Let P be the marked Poisson process on the canonical space with finite mark intensity
-    ν, mark z₀ at ∞ and initial time T_0 = s₀ almost surely, and P^φ its Girsanov transform with
-    compensator φ(t, z) dt ν(dz) for a deterministic measurable φ with 0 < ε ≤ φ ≤ C < ∞. If the
-    Hellinger integral ∫_{(s₀, ∞] × E} (√φ - 1)² dt ν(dz) is finite, P^φ and P are equivalent on
-    F_∞ = ⨆_t F_t.
+    ν and mark z₀ at ∞, and P^φ its Girsanov transform for a deterministic measurable factor φ
+    with 0 < ε ≤ φ ≤ C < ∞. Both laws share the distribution of (T_0, Z_0), with T_0 = s₀ almost
+    surely. The compensator of P^φ is φ(t, z) dt ν(dz) on (s₀, ∞] × E and has zero mass on
+    [0, s₀] × E. If the Hellinger integral ∫_{(s₀, ∞] × E} (√φ - 1)² dt ν(dz) is finite, P^φ and P
+    are equivalent on F_∞ = ⨆_t F_t.
   source_ref: 'S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948),
-    214–224, doi:10.2307/1969123, for the dichotomy; J. Jacod, Multivariate point processes:
+    214–224, doi:10.2307/1969123, for the product-measure precedent; J. Jacod, Multivariate point processes:
     predictable projection, Radon–Nikodym derivatives, representation of martingales, Z.
     Wahrscheinlichkeitstheorie verw. Gebiete 31 (1975), 235–253, doi:10.1007/BF00536010, Section 5,
     for the density. The density martingale is bounded in L².'
 - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_mutuallySingular
-  informal: In the same setting, if the Hellinger integral ∫_{(s₀, ∞] × E} (√φ - 1)² dt ν(dz) is
-    infinite, P^φ and P are mutually singular on F_∞ = ⨆_t F_t.
+  informal: In the same setting, with a common distribution of (T_0, Z_0), if the Hellinger
+    integral ∫_{(s₀, ∞] × E} (√φ - 1)² dt ν(dz) is infinite, P^φ and P are mutually singular on
+    F_∞ = ⨆_t F_t.
   source_ref: 'S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948),
     214–224, doi:10.2307/1969123; J. Jacod, Multivariate point processes: predictable projection,
     Radon–Nikodym derivatives, representation of martingales, Z. Wahrscheinlichkeitstheorie verw.
@@ -687,16 +694,18 @@ main_results:
 - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_equivalent_iff
   informal: Let P be the marked Poisson process on the canonical space with finite mark intensity ν
     and mark z₀ at ∞, and P^y its Girsanov transform for a random predictable factor y, a
-    measurable function of the history and the next point with 0 < ε ≤ y ≤ C < ∞. Then P^y and P
-    are equivalent on F_∞ = ⨆_t F_t iff the Hellinger integral ∫_{(T_0, ∞] × E} (√φ - 1)² dt ν(dz)
-    of the predictable factor process φ is finite almost surely under P and under P^y.
+    measurable function of the history and the next point with 0 < ε ≤ y ≤ C < ∞. Both laws share
+    the distribution of (T_0, Z_0). Then P^y and P are equivalent on F_∞ = ⨆_t F_t iff the
+    Hellinger integral ∫_{(T_0, ∞] × E} (√φ - 1)² dt ν(dz) of the predictable factor process φ is
+    finite almost surely under P and under P^y.
   source_ref: 'Yu. M. Kabanov, R. Sh. Liptser and A. N. Shiryaev, Absolute continuity and
     singularity of locally absolutely continuous probability distributions. II, Math. USSR-Sb.
     36 (1980), 31–58, doi:10.1070/SM1980v036n01ABEH001760, equation (155) and Theorem 20.
     The Lean proof treats atomless compensators and localises at Hellinger crossing times.'
 - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_eq_setLIntegral_of_subset
-  informal: In the setting of the previous result, let τ be a stopping time of the natural
-    filtration indexed by [0, ∞), possibly infinite. For every F ∈ F_τ with F ⊆ {τ < ∞},
+  informal: In the setting of the previous result, with a common distribution of (T_0, Z_0),
+    let τ be a stopping time of the natural filtration indexed by [0, ∞), possibly infinite.
+    For every F ∈ F_τ with F ⊆ {τ < ∞},
     P^y(F) = ∫_F L_τ dP, where L_t = ∏_{T_k ≤ t, k ≥ 1} φ(T_k, Z_k) exp(-∫_{(T_0, t] × E} (φ - 1)
     ds ν(dz)) is the explicit Girsanov density.
   source_ref: 'J. Jacod, Multivariate point processes: predictable projection, Radon–Nikodym
@@ -707,10 +716,10 @@ main_results:
   informal: Let P be a probability measure and f measurable with E_P[e^f] < ∞. Then log E_P[e^f]
     is the least upper bound of E_Q[f] - KL(Q ‖ P) over the probability measures Q with
     KL(Q ‖ P) < ∞ under which f is integrable; f need not be bounded below.
-  source_ref: M. D. Donsker and S. R. S. Varadhan, Asymptotic evaluation of certain Markov process
-    expectations for large time, I, Comm. Pure Appl. Math. 28 (1975), 1–47,
-    doi:10.1002/cpa.3160280102. The supremum is approached by the tilted laws of the truncations
-    min f m.
+  source_ref: S. R. S. Varadhan, Large Deviations and Applications, Section 10,
+    doi:10.1137/1.9781611970241.ch10, for the entropy variational characterization with bounded
+    test functions. This formalization uses Tau Ceti's Gibbs inequality for the upper bound
+    and approaches the supremum by tilting with min f m.
 tags:
 - malliavin-calculus
 - steins-method

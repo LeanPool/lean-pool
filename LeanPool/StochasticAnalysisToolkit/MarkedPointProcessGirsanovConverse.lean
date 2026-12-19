@@ -21,7 +21,8 @@ law `μ₀` and conditional laws of the next point `Gₙ(Yₙ)`, `Yₙ = (Tᵢ, 
 with respect to `P` on the natural filtration `𝓕_t`, but not its `𝓕_t`-measurability: on the
 canonical space the points are increasing only on the event `mppIncreasing`, which is not in `𝓕_t`.
 
-**Adaptedness.** The converse of Jacod's Lemma 3.3 (`measurableSet_inter_mppStratum`) needs the
+**Adaptedness.** The fixed-time trace argument is analogous to the one in the proof of Jacod's
+Lemma 3.2 (1975). The reverse trace inclusion (`measurableSet_inter_mppStratum`) requires the
 points to increase for every outcome. We apply it on the subtype `mppIncreasing` of the canonical
 space, where they do, and note that the natural filtration of the restricted process is the
 pullback of `𝓕_t` (`mppFiltration_comp`). By Doob–Dynkin, `L_t` then agrees on `mppIncreasing`

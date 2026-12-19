@@ -8,7 +8,7 @@ module
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessHellingerRandom
 
 /-!
-# Kakutani's dichotomy for the Poisson process with a random predictable factor
+# Hellinger criteria for the Poisson process with a random predictable factor
 
 Let `P` be the Poisson process with finite mark intensity `ν` on the canonical space and `Pʸ`
 the law with compensator `φ(t, z) dt ν(dz)`, where `φ = mppPredFactor y` is a bounded random
@@ -16,12 +16,18 @@ predictable factor, `ε ≤ yₙ ≤ C`, `0 < ε`, `C < ∞`. Write
 `H_t = ∫_{(T₀, t] × E} (√φ - 1)² ds ν(dz)` for the **Hellinger process** along the path
 (`mppHellingerAt`) and `H_∞ = ∫_{(T₀, ∞] × E} (√φ - 1)² ds ν(dz)` for the **Hellinger integral**
 (`mppHellinger`). The file `MarkedPointProcessHellingerRandom` proves `Pʸ ~ P` on
-`𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t` when `H_∞ ≤ K` almost surely for a deterministic `K`. Here the bound is
-removed, and the full Kakutani-type statement is proved:
+`𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t` when `H_∞ ≤ K` almost surely for a deterministic `K`. The following criteria apply without a
+deterministic bound.
 
 * if `H_∞ < ∞` both `P`-almost surely and `Pʸ`-almost surely, then `Pʸ ~ P` on `𝓕_∞`;
 * if `H_∞ = ∞` `P`-almost surely, or `Pʸ`-almost surely, then `Pʸ ⟂ P` on `𝓕_∞`;
 * `Pʸ ~ P` on `𝓕_∞` iff `H_∞ < ∞` both `P`-almost surely and `Pʸ`-almost surely.
+
+Kabanov–Liptser–Shiryaev (1980, equation (155) and Theorem 20) give the general Hellinger
+criteria for multivariate point processes. Applying their absolute-continuity criterion in both
+directions gives the two-law equivalence criterion. The finite-time likelihood formula is the
+one in Jacod (1975, equation (14) and Theorem 5.1). Kakutani (1948) gives the classical
+equivalence and singularity criteria for infinite products.
 
 **Equivalence.** The factor is stopped when the Hellinger process exceeds `K`: `y^K = y` on the
 times where `H ≤ K`, and `1` afterwards (`hellingerStop`). It is again a bounded predictable
@@ -60,7 +66,7 @@ an event on which `H_∞ = ∞` gives the converse of the characterisation.
 * `IsMPPHellingerFinite`: the class `𝔽¹₂` of random factors with an almost surely finite
   Hellinger integral;
   `girsanovKernel_poissonMPPKernel_equivalent_iff`: **`Pʸ ~ P` on `𝓕_∞` iff the
-  factor is in `𝔽¹₂` under `P` and under `Pʸ`** (Kakutani's dichotomy with a random factor).
+  factor is in `𝔽¹₂` under `P` and under `Pʸ`**.
 
 Not done here: a zero-one law for `{H_∞ < ∞}`, which would turn the two halves into a dichotomy
 (`Pʸ ~ P` or `Pʸ ⟂ P`); factors which are unbounded or not bounded away from `0`; marked point
@@ -71,6 +77,9 @@ processes other than the Poisson process.
 * J. Jacod, *Multivariate point processes: predictable projection, Radon–Nikodym derivatives,
   representation of martingales*, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31 (1975),
   235–253, doi:10.1007/BF00536010.
+* Yu. M. Kabanov, R. Sh. Liptser, A. N. Shiryaev, *Absolute continuity and singularity of
+  locally absolutely continuous probability distributions. II*, Math. USSR-Sb. 36 (1980),
+  31–58, doi:10.1070/SM1980v036n01ABEH001760.
 * S. Kakutani, *On equivalence of infinite product measures*, Ann. of Math. 49 (1948), 214–224,
   doi:10.2307/1969123.
 -/
@@ -536,11 +545,11 @@ theorem mppLaw_girsanovKernel_inter_eq_hellingerStop_of_iSup (z₀ : E)
   exact this
 
 /-- **Equivalence on `𝓕_∞` for the Poisson process with a random predictable factor, under an
-almost surely finite Hellinger integral** (Jacod 1975; Kakutani 1948). Let `P` be the
-Poisson process with finite mark intensity `ν` and `Pʸ` its Girsanov transform with compensator
+almost surely finite Hellinger integral**. Let `P` be the Poisson process with finite mark intensity `ν` and `Pʸ` its Girsanov transform with compensator
 `φ(t, z) dt ν(dz)`, `φ = mppPredFactor y`, `ε ≤ y ≤ C` (`0 < ε`, `C < ∞`). If the Hellinger
 integral `H_∞ = ∫_{(T₀, ∞] × E} (√φ - 1)² ds ν(dz)` is finite `P`-almost surely and
-`Pʸ`-almost surely, then `Pʸ` and `P` are equivalent on `𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t`.
+`Pʸ`-almost surely, then `Pʸ` and `P` are equivalent on `𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t`. See
+Kabanov–Liptser–Shiryaev (1980, equation (155) and Theorem 20) for the general criterion.
 
 The proof localises with the factor `y^K` stopped when the Hellinger process exceeds `K`
 (`hellingerStop`), whose Hellinger integral is at most `K`, so that `P^{y^K} ~ P` on `𝓕_∞` by
@@ -920,12 +929,13 @@ theorem tendsto_lintegral_rpow_half_poissonPredGirsanovDensityAt (z₀ : E)
     _ ≤ δ / 2 + δ / 2 := add_le_add hn hK
     _ = δ := ENNReal.add_halves δ
 
-/-- **Mutual singularity on `𝓕_∞` for the Poisson process with a random predictable factor**
-(Jacod 1975; Kakutani 1948). Let `P` be the Poisson process with finite mark intensity `ν` and
+/-- **Mutual singularity on `𝓕_∞` for the Poisson process with a random predictable factor**.
+Let `P` be the Poisson process with finite mark intensity `ν` and
 `Pʸ` its Girsanov transform with compensator `φ(t, z) dt ν(dz)`, `φ = mppPredFactor y`,
 `ε ≤ y ≤ C` (`0 < ε`, `C < ∞`). If the Hellinger integral
 `H_∞ = ∫_{(T₀, ∞] × E} (√φ - 1)² ds ν(dz)` is infinite `P`-almost surely, or `Pʸ`-almost surely,
-then `Pʸ` and `P` are mutually singular on `𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t`.
+then `Pʸ` and `P` are mutually singular on `𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t`. See
+Kabanov–Liptser–Shiryaev (1980, equation (155) and Theorem 20) for the general criterion.
 
 The Hellinger affinity `E_P[√Lₙ]` tends to `0` (`√Lₙ = L^{√y}ₙ e^{-Hₙ / 2}`), and the events
 `{Lₙ ≤ 1}` along a subsequence give, by Borel–Cantelli, a set of `𝓕_∞` that is `Pʸ`-null and
@@ -1157,12 +1167,13 @@ def IsMPPHellingerFinite (μ : Measure (ℕ → ℝ≥0∞ × E)) : Prop :=
 variable [IsFiniteMeasure ν] [MeasurableSingletonClass E] {μ₀ : Measure (ℝ≥0∞ × E)}
   [IsProbabilityMeasure μ₀]
 
-/-- **Kakutani's dichotomy for the Poisson process with a random predictable factor:
-characterisation of the equivalence** (Jacod 1975; Kakutani 1948). Let `P` be the Poisson process
+/-- **Hellinger characterization of Poisson equivalence for a random predictable factor**.
+Let `P` be the Poisson process
 with finite mark intensity `ν` and `Pʸ` its Girsanov transform with compensator `φ(t, z) dt ν(dz)`,
 `φ = mppPredFactor y`, `ε ≤ y ≤ C` (`0 < ε`, `C < ∞`). Then `Pʸ` and `P` are equivalent on
 `𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t` iff the Hellinger integral `∫_{(T₀, ∞] × E} (√φ - 1)² ds ν(dz)` is finite
-`P`-almost surely and `Pʸ`-almost surely. -/
+`P`-almost surely and `Pʸ`-almost surely. The two-law criterion corresponds to applying
+Kabanov–Liptser–Shiryaev (1980, equation (155) and Theorem 20) in both directions. -/
 theorem girsanovKernel_poissonMPPKernel_equivalent_iff (z₀ : E)
     (hy : ∀ n, Measurable (y n))
     (hε : ε ≠ 0) (hC : C ≠ ⊤) (hyε : ∀ n p, ε ≤ y n p) (hyC : ∀ n p, y n p ≤ C)

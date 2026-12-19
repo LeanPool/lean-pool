@@ -16,10 +16,12 @@ random initial point) for `f` bounded, and for `f` bounded below with
 
 **General measures.** For a probability measure `P` and `f` measurable with `E_P[e^f] < ∞` and no
 other assumption, `log E_P[e^f]` is the least upper bound of `E_Q[f] - H(Q | P)` over the
-probability measures `Q` with `H(Q | P) < ∞` under which `f` is integrable (Donsker–Varadhan).
-The upper bound is the Donsker–Varadhan inequality. The bound is approached by the tilted laws of
-the one-sided truncations `min f m`: `e^{min f m} |f| ≤ e^m e^f + 1`, so `f` is integrable under
-them, and `E_Q[f] - H(Q | P) ≥ E_Q[min f m] - H(Q | P) = log E_P[e^{min f m}] → log E_P[e^f]`.
+probability measures `Q` with `H(Q | P) < ∞` under which `f` is integrable.
+The upper bound is the Gibbs inequality in Tau Ceti,
+`TauCeti.ofReal_integral_sub_log_integral_exp_le_klDiv`. The Lean proof approaches this bound
+using the tilted laws of the one-sided truncations `min f m`. The inequality
+`e^{min f m} |f| ≤ e^m e^f + 1` gives integrability under these laws, and
+`E_Q[f] - H(Q | P) ≥ E_Q[min f m] - H(Q | P) = log E_P[e^{min f m}] → log E_P[e^f]`.
 
 **Marked point processes.** We use the two-sided truncations `fₙ = max (min f n) (-n)`.
 Their tilted laws `Pₙ` have bounded densities and are Girsanov–Poisson laws with bounded factors
@@ -47,7 +49,11 @@ which `f` is integrable. Here `f ∈ L¹(P)` controls the lower truncation error
 
 * M. D. Donsker and S. R. S. Varadhan, *Asymptotic evaluation of certain Markov process
   expectations for large time, I*, Comm. Pure Appl. Math. 28 (1975), 1–47,
-  doi:10.1002/cpa.3160280102.
+  doi:10.1002/cpa.3160280102 (historical background).
+* S. R. S. Varadhan, *Large Deviations and Applications*, Section 10,
+  doi:10.1137/1.9781611970241.ch10, gives the entropy variational characterization with bounded
+  test functions. The unbounded potential formula here follows from the Gibbs inequality and
+  the truncation argument below.
 -/
 
 @[expose] public section
@@ -88,8 +94,8 @@ private theorem abs_exp_min_mul_min_le (a : ℝ) {m : ℝ} (hm : 0 ≤ m) :
 /-- **Donsker–Varadhan formula for a function unbounded below.** Let `P` be a probability measure
 and `f` measurable with `E_P[e^f] < ∞`. Then `log E_P[e^f]` is the least upper bound of
 `E_Q[f] - H(Q | P)` over the probability measures `Q` with `H(Q | P) < ∞` under which `f` is
-integrable. It is approached by the tilted laws of the truncations `min f m`, under which `f` is
-integrable since `e^{min f m} |f| ≤ e^m e^f + 1`. -/
+integrable. The proof uses the Gibbs inequality and approaches equality by tilting with `min f m`,
+under which `f` is integrable since `e^{min f m} |f| ≤ e^m e^f + 1`. -/
 theorem _root_.InformationTheory.isLUB_integral_sub_toReal_klDiv {P : Measure Ω}
     [IsProbabilityMeasure P] {f : Ω → ℝ} (hf : Measurable f)
     (hexp : Integrable (fun ω => Real.exp (f ω)) P) :

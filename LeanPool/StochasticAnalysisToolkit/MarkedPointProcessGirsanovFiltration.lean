@@ -22,9 +22,10 @@ With `Sₙ(h, t) = Gₙ(h)((t, ∞] × E)` and `Sʸₙ(h, t) = Gʸₙ(h)((t, ∞
 survival functions of the next point, the candidate density is
 `L_t = ∑ₙ 1{Tₙ ≤ t < Tₙ₊₁} Lₙ(Yₙ) Sʸₙ(Yₙ, t) / Sₙ(Yₙ, t)` (`mppGirsanovDensityAt`), with the
 strata of `mppStratum`: the stratum `n = 0` is `{t < T₁}` and contains `{t < T₀}`, on which
-`L_t = Sʸ₀(Y₀, t) / S₀(Y₀, t)`; the initial law `μ₀` is common to `P` and `Pʸ`. On a stratum, an
-`𝓕_t`-set is a `σ(Yₙ)`-set (Jacod's Lemma 3.3, `mppFiltration_le_comapOn`), and disintegrating the
-next point given `Yₙ` turns `Pʸ(Yₙ ∈ C, Tₙ ≤ t < Tₙ₊₁)` into
+`L_t = Sʸ₀(Y₀, t) / S₀(Y₀, t)`; the initial law `μ₀` is common to `P` and `Pʸ`. The trace of
+an `𝓕_t`-set on a stratum is the trace of a `σ(Yₙ)`-set (`mppFiltration_le_comapOn`), as in the
+trace argument in the proof of Jacod's Lemma 3.2 (1975). Disintegrating the next point given
+`Yₙ` gives the fixed-time formula on the stratum by writing `Pʸ(Yₙ ∈ C, Tₙ ≤ t < Tₙ₊₁)` as
 `∫_{C ∩ {Tₙ ≤ t}} Lₙ Sʸₙ(·, t) d law_P(Yₙ)`.
 
 The only hypotheses are those of `map_mppHist_mppLaw_girsanovKernel` (Markov kernels `Gₙ`, `Gʸₙ`,

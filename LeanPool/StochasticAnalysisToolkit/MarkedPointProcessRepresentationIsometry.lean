@@ -19,6 +19,12 @@ of the martingale representation `E[h | F_t] = E[h | Y₀] + ∫_{[0, t] × E} W
 `E[(∫_{[0, t] × E} W d(ξ - ν))²] = E ∫_{[0, t] × E} W² dν`, and the same quantity is
 `E[1_{T₀ ≤ t} (E[h | F_t] - E[h | Y₀])²]`.
 
+Jacod (1975, Theorem 5.4) gives the marked point process martingale representation, and
+Chou–Meyer (1975, Propositions 2 and 4) give the unmarked representations. The square-norm
+identity is the compensated-integral isometry of Boel–Varaiya–Wong (1975, Lemma 3.3,
+equation (3.4)), applied to the time-truncated integrand. The proof here derives it on each
+stratum and then sums the orthogonal increments.
+
 The one-point isometry of `MarkedPointProcessRepresentationSquare` is first freed of the
 hypothesis `S(t) > 0` (`S(s) = G((s, ∞] × E)`): with the Cauchy–Schwarz bound
 `S(s) m(s)² ≤ ∫_{(s, ∞] × E} h² dG`, the stopped one-point martingale has mean zero and second
@@ -57,6 +63,8 @@ martingales localised by the `Tₙ`.
 * C. S. Chou, P.-A. Meyer, *Sur la représentation des martingales comme intégrales stochastiques
   dans les processus ponctuels*, Séminaire de Probabilités IX, Lecture Notes in Math. 465 (1975),
   226–236, doi:10.1007/BFb0102993.
+* R. Boel, P. Varaiya, E. Wong, *Martingales on jump processes. I: Representation results*,
+  SIAM J. Control 13 (1975), 999–1021, doi:10.1137/0313063.
 -/
 
 @[expose] public section
@@ -201,8 +209,7 @@ theorem setIntegral_sq_stopped_sub_markedTailMean_le {h : ℝ≥0∞ × E → �
   rw [e, hmc]
   nlinarith [mul_nonneg (sq_nonneg (m c)) hSc]
 
-/-- **The one-point isometry, without positive survival** (Jacod 1975; Chou–Meyer 1975). Let `G`
-be a finite measure on `[0, ∞] × E` without atoms at finite times, `h` measurable with `h` and
+/-- **The one-point isometry, without positive survival**. Let `G` be a finite measure on `[0, ∞] × E` without atoms at finite times, `h` measurable with `h` and
 `h²` `G`-integrable, `m` its tail mean and `M_t = h(T, Z)` if `T ≤ t`, `M_t = m(t)` otherwise.
 For all `c ≤ t < ∞`,
 `∫_{(c, ∞] × E} (M_t - m(c))² dG = ∫_{(c, t] × E} (h(s, z) - m(s))² G(ds, dz)` (lower integrals).
@@ -507,13 +514,13 @@ theorem lintegral_sq_mppCompensatedIntegral_mppStratumIntegrand_le (hT : ∀ n, 
     change ∫⁻ q, ENNReal.ofReal (mppStratumIncrement T Z P n g t (y, q) ^ 2) ∂(κ y) ≤ _
     simp only [e, lintegral_zero, zero_le]
 
-/-- **Isometry on one stratum** (Jacod 1975; Chou–Meyer 1975). Let `(Tₙ, Zₙ)` be a marked point
-process with increasing points, `Gₙ(Yₙ)` the conditional law of the next point, without atoms at
+/-- **Isometry on one stratum**. Let `(Tₙ, Zₙ)` be a marked point process with increasing points, `Gₙ(Yₙ)` the conditional law of the next point, without atoms at
 finite times, `g` measurable with `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` square integrable, and `Wₙ` the stratum
 integrand of `g`. For every `t < ∞`,
 `E[(∫_{[0, t] × E} Wₙ d(ξ - ν))²] = E ∫_{[0, t] × E} Wₙ² dν`. Unlike
 `lintegral_sq_mppCompensatedIntegral_mppStratumIntegrand`, no positivity of the conditional
-survival function at `t` is assumed. -/
+survival function at `t` is assumed. The proof conditions on `Yₙ` and applies the one-point
+isometry without positive survival. -/
 theorem lintegral_sq_mppCompensatedIntegral_mppStratumIntegrand' (hT : ∀ n, Measurable (T n))
     (hZ : ∀ n, Measurable (Z n)) (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
     (n : ℕ) {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g)
@@ -680,7 +687,7 @@ theorem memLp_mppCompensatedIntegral_mppStratumIntegrand (hT : ∀ n, Measurable
   exact (lintegral_sq_mppCompensatedIntegral_mppStratumIntegrand_le hT hZ hinc n hg hgi hgi2
     hatom ht).trans_lt hgi2.lintegral_lt_top
 
-/-- **Orthogonality of the strata** (Jacod 1975; Chou–Meyer 1975). For `j < k`, the stratum
+/-- **Orthogonality of the strata**. For `j < k`, the stratum
 integrals on `[0, t] × E` of square-integrable `gⱼ(Yⱼ, Tⱼ₊₁, Zⱼ₊₁)` and `gₖ(Yₖ, Tₖ₊₁, Zₖ₊₁)` are
 orthogonal in `L²(P)`: the `j`-th one is a function of `Yₖ`, and the `k`-th one has conditional
 mean zero given `Yₖ`. -/
@@ -750,12 +757,13 @@ variable {E Ω : Type*} [MeasurableSpace E] [StandardBorelSpace E] [Nonempty E]
   {mΩ : MeasurableSpace Ω} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} {P : Measure Ω}
   [IsFiniteMeasure P]
 
-/-- **The stopped isometry** (Jacod 1975; Chou–Meyer 1975). Let `gₖ` be measurable with
+/-- **The stopped isometry**. Let `gₖ` be measurable with
 `gₖ(Yₖ, Tₖ₊₁, Zₖ₊₁)` square integrable for every `k`, and `Wₖ` their stratum integrands. For every
 finite set `s` of strata and finite `t`,
 `E[(∑_{k ∈ s} ∫_{[0, t] × E} Wₖ d(ξ - ν))²] = ∑_{k ∈ s} E ∫_{[0, t] × E} Wₖ² dν`.
 For `s = {0, …, N - 1}` the left side is the second moment of the compensated integral of
-`∑_{k < N} Wₖ`, the integrand stopped at `T_N`. -/
+`∑_{k < N} Wₖ`, the integrand stopped at `T_N`. The proof sums the one-stratum identities
+using orthogonality. -/
 theorem lintegral_sq_sum_mppCompensatedIntegral_mppStratumIntegrand (hT : ∀ n, Measurable (T n))
     (hZ : ∀ n, Measurable (Z n)) (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
     (hatom : ∀ k, ∀ᵐ ω ∂P, ∀ s ≠ ⊤,
@@ -910,8 +918,8 @@ theorem abs_sum_mppCompensatedIntegral_mppStratumIntegrand_le {ω : Ω}
       ((not_le.1 h0).trans_le (mppTime_le_of_mem_mppIncreasing hω (Nat.zero_le k)))]
     simp [hC0]
 
-/-- **Martingale representation of a bounded variable, with the isometry** (Jacod 1975,
-Theorem 5.4 and §5; Chou–Meyer 1975). Let `(Tₙ, Zₙ)` be a marked point process whose points are
+/-- **Martingale representation of a bounded variable, with the isometry**. Let `(Tₙ, Zₙ)` be a
+marked point process whose points are
 increasing and do not explode, and whose conditional laws `Gₖ(Yₖ)` of the next point have, almost
 surely, no atoms at finite times. For every measurable `h` with `|h| ≤ C` there is a predictable
 integrand `W` with `|W| ≤ 2C`, integrable on `[0, t] × E` for `ξ` and `ν` (almost surely, for
@@ -919,6 +927,9 @@ every finite `t`), such that for every finite `t`:
 * almost surely on `{T₀ ≤ t}`, `E[h | 𝓕_t] = E[h | Y₀] + ∫_{[0, t] × E} W d(ξ - ν)`;
 * **the isometry** `E[(∫_{[0, t] × E} W d(ξ - ν))²] = E ∫_{[0, t] × E} W² dν`;
 * equivalently, `E[(E[h | 𝓕_t] - E[h | Y₀])²; T₀ ≤ t] = E ∫_{[0, t] × E} W² dν`.
+
+For the representation, see Jacod (1975, Theorem 5.4). For the isometry, see Boel–Varaiya–Wong
+(1975, Lemma 3.3, equation (3.4)).
 
 The integral of `W²` against the compensator is the sum over the strata
 (`lintegral_setLIntegral_ofReal_sq_mppGluedIntegrand`); the partial sums of the stratum integrals
@@ -1080,11 +1091,15 @@ theorem exists_condExp_mppRepresentation_isometry (hT : ∀ n, Measurable (T n))
         ((not_le.1 h0).trans_le (mppTime_le_of_mem_mppIncreasing (hinc ω) (Nat.zero_le k)))]
     simp
 
-/-- **Bounded martingales: representation and isometry** (Jacod 1975, Theorem 5.4 and §5;
-Chou–Meyer 1975). Under the hypotheses of `exists_condExp_mppRepresentation_isometry`, if
+/-- **Bounded martingales: representation and isometry**. Under the hypotheses of
+`exists_condExp_mppRepresentation_isometry`, if
 moreover `T₀ = 0` almost surely, every martingale `M` of the natural filtration indexed by
 `[0, ∞]` with `|M_∞| ≤ C` is `M_t = M_0 + ∫_{[0, t] × E} W d(ξ - ν)` for a predictable `W` with
-`|W| ≤ 2C`, and `E[(M_t - M_0)²] = E ∫_{[0, t] × E} W² dν` for every finite `t`. -/
+`|W| ≤ 2C`, and `E[(M_t - M_0)²] = E ∫_{[0, t] × E} W² dν` for every finite `t`.
+
+The proof applies `exists_condExp_mppRepresentation_isometry` to `M_∞`. For the representation,
+see Jacod (1975, Theorem 5.4). For the isometry, see Boel–Varaiya–Wong
+(1975, Lemma 3.3, equation (3.4)). -/
 theorem exists_martingale_mppRepresentation_isometry (hT : ∀ n, Measurable (T n))
     (hZ : ∀ n, Measurable (Z n)) (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
     (hatom : ∀ k, ∀ᵐ ω ∂P, ∀ s ≠ ⊤,
@@ -1247,8 +1262,8 @@ variable {E Ω : Type*} [MeasurableSpace E] [StandardBorelSpace E] [Nonempty E]
   {mΩ : MeasurableSpace Ω} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} {P : Measure Ω}
   [IsFiniteMeasure P]
 
-/-- **Martingale representation of a square-integrable variable, with the isometry** (Jacod 1975,
-Theorem 5.4 and §5; Chou–Meyer 1975). Let `(Tₙ, Zₙ)` be a marked point process whose points are
+/-- **Martingale representation of a square-integrable variable, with the isometry**. Let
+`(Tₙ, Zₙ)` be a marked point process whose points are
 increasing and do not explode, and whose conditional laws `Gₖ(Yₖ)` of the next point have, almost
 surely, no atoms at finite times. For every `h ∈ L²(P)` there is a predictable integrand `W`,
 integrable on `[0, t] × E` for `ξ` and `ν` (almost surely, for every finite `t`), such that for
@@ -1256,6 +1271,9 @@ every finite `t`:
 * almost surely on `{T₀ ≤ t}`, `E[h | 𝓕_t] = E[h | Y₀] + ∫_{[0, t] × E} W d(ξ - ν)`;
 * **the isometry** `E[(∫_{[0, t] × E} W d(ξ - ν))²] = E ∫_{[0, t] × E} W² dν`;
 * equivalently, `E[(E[h | 𝓕_t] - E[h | Y₀])²; T₀ ≤ t] = E ∫_{[0, t] × E} W² dν`.
+
+For the representation, see Jacod (1975, Theorem 5.4). For the isometry, see Boel–Varaiya–Wong
+(1975, Lemma 3.3, equation (3.4)).
 
 The partial sums `S_N` of the stratum integrals are orthogonal increments
 (`lintegral_sq_sum_mppCompensatedIntegral_mppStratumIntegrand`), bounded in `L²` because `S_N` is

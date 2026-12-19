@@ -424,10 +424,13 @@ theorem integrable_indicator_markedTailMean_compProd {β : Type*} [MeasurableSpa
       rw [e, integral_zero, norm_zero]
       exact hnn
 
-/-- **Conditional expectation on a stratum, integrable case** (Jacod 1975, Lemma 3.3 and
-Proposition 3.1). As `setIntegral_mppStratum_eq_mppTailMean`, for a measurable `g` with
-`g(Yₙ, Tₙ₊₁, Zₙ₊₁)` integrable: for every `F ∈ 𝓕_t`,
-`E[g(Yₙ, Tₙ₊₁, Zₙ₊₁); F ∩ {Tₙ ≤ t < Tₙ₊₁}] = E[mₙ(t); F ∩ {Tₙ ≤ t < Tₙ₊₁}]`. -/
+/-- **Conditional expectation on a stratum, integrable case**. As in
+`setIntegral_mppStratum_eq_mppTailMean`, let `g` be measurable with `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` integrable.
+For every `F ∈ 𝓕_t`,
+`E[g(Yₙ, Tₙ₊₁, Zₙ₊₁); F ∩ {Tₙ ≤ t < Tₙ₊₁}] = E[mₙ(t); F ∩ {Tₙ ≤ t < Tₙ₊₁}]`.
+
+This identity follows by disintegrating the next-point law after reducing to the history trace
+via `mppFiltration_le_comapOn`. For the trace argument, see the proof of Jacod's Lemma 3.2 (1975). -/
 theorem setIntegral_mppStratum_eq_mppTailMean_of_integrable (hT : ∀ n, Measurable (T n))
     (hZ : ∀ n, Measurable (Z n)) (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
     (n : ℕ) {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g)

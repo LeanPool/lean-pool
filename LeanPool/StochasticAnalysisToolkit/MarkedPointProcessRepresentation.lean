@@ -54,7 +54,7 @@ non-explosion), to local martingales, and the uniqueness of the integrand are no
 
 * J. Jacod, *Multivariate point processes: predictable projection, Radon–Nikodym derivatives,
   representation of martingales*, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31 (1975),
-  235–253, doi:10.1007/BF00536010 (Lemma 3.3, Proposition 3.1, Theorem 5.4).
+  235–253, doi:10.1007/BF00536010 (Proposition 3.1, proof of Lemma 3.2, Lemma 3.3, and Theorem 5.4).
 * C. S. Chou, P.-A. Meyer, *Sur la représentation des martingales comme intégrales stochastiques
   dans les processus ponctuels*, Séminaire de Probabilités IX, Lecture Notes in Math. 465 (1975),
   226–236, doi:10.1007/BFb0102993.
@@ -236,10 +236,12 @@ noncomputable def mppTailMean (n : ℕ) (g : (Fin (n + 1) → ℝ≥0∞ × E) �
   markedTailMean (condDistrib (mppNext T Z n) (mppHist T Z n) P (mppHist T Z n ω))
     (fun q => g (mppHist T Z n ω, q)) t
 
-/-- **Conditional expectation on a stratum** (Jacod 1975, Lemma 3.3 and Proposition 3.1). On the
-event `{Tₙ ≤ t < Tₙ₊₁}` (`{t < T₁}` for `n = 0`), the conditional expectation of
+/-- **Conditional expectation on a stratum**. On the event `{Tₙ ≤ t < Tₙ₊₁}` (`{t < T₁}` for `n = 0`), the conditional expectation of
 `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` given `𝓕_t` is the tail mean `E[g(Yₙ, ·) | Yₙ, Tₙ₊₁ > t]`: for every
-`F ∈ 𝓕_t`, `E[g(Yₙ, Tₙ₊₁, Zₙ₊₁); F ∩ {Tₙ ≤ t < Tₙ₊₁}] = E[mₙ(t); F ∩ {Tₙ ≤ t < Tₙ₊₁}]`. -/
+`F ∈ 𝓕_t`, `E[g(Yₙ, Tₙ₊₁, Zₙ₊₁); F ∩ {Tₙ ≤ t < Tₙ₊₁}] = E[mₙ(t); F ∩ {Tₙ ≤ t < Tₙ₊₁}]`.
+
+This identity follows by disintegrating the next-point law after reducing to the history trace
+via `mppFiltration_le_comapOn`. For the trace argument, see the proof of Jacod's Lemma 3.2 (1975). -/
 theorem setIntegral_mppStratum_eq_mppTailMean (hT : ∀ n, Measurable (T n))
     (hZ : ∀ n, Measurable (Z n)) (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
     (n : ℕ) {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g) {C : ℝ}
@@ -534,8 +536,10 @@ theorem ae_mppStratum_representation (hT : ∀ n, Measurable (T n))
 /-! ### Conditional expectations of functions of finitely many points -/
 
 omit [StandardBorelSpace E] [Nonempty E] [IsFiniteMeasure P] in
-/-- **Before `Tₙ₊₁`, the past is the history `Yₙ₊₁`** (a consequence of Jacod 1975, Lemma 3.3):
-for `F ∈ 𝓕_t`, the event `F ∩ {t < Tₙ₊₁}` is `{Yₙ₊₁ ∈ D}` for a measurable `D`. -/
+/-- **Before `Tₙ₊₁`, the past is the history `Yₙ₊₁`**. For `F ∈ 𝓕_t`, the event
+`F ∩ {t < Tₙ₊₁}` is `{Yₙ₊₁ ∈ D}` for a measurable `D`. The proof iterates the fixed-time trace
+reduction in `mppFiltration_le_comapOn`, analogous to the argument in the proof of Jacod's
+Lemma 3.2 (1975). -/
 theorem exists_mppHist_preimage_eq_inter_lt (hT : ∀ n, Measurable (T n))
     (hZ : ∀ n, Measurable (Z n)) (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
     (t : ℝ≥0∞) {F : Set Ω} (hF : MeasurableSet[mppFiltration hT hZ t] F) (n : ℕ) :
@@ -800,9 +804,10 @@ theorem measurable_mppCondExpProcess (hT : ∀ n, Measurable (T n))
       refine Measurable.indicator (hm.comp h1) ⟨Aᶜ, hA.compl, ?_⟩
       rw [preimage_id]
 
-/-- **Explicit conditional expectations of functions of finitely many points** (Jacod 1975,
-Proposition 3.1 and Lemma 3.3). For bounded measurable `g` and `t < ∞`,
-`E[g(Yₙ, Tₙ₊₁, Zₙ₊₁) | 𝓕_t] = mppCondExpProcess n g t` almost surely. -/
+/-- **Explicit conditional expectations of functions of finitely many points**. For bounded
+measurable `g` and `t < ∞`, `E[g(Yₙ, Tₙ₊₁, Zₙ₊₁) | 𝓕_t] = mppCondExpProcess n g t` almost surely.
+The proof iterates conditional expectations at earlier histories and uses
+`setIntegral_mppStratum_eq_mppTailMean` on the stratum of the next point. -/
 theorem condExp_mppCondExpProcess (hT : ∀ n, Measurable (T n))
     (hZ : ∀ n, Measurable (Z n)) (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
     (n : ℕ) {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g) {C : ℝ}
