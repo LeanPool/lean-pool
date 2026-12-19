@@ -52,7 +52,7 @@ variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
 
 /-- **Fibrewise transport.** If for `ρ`-almost every `a` the map `g(a, ·)` sends `φ(a, ·) ν` to
 `ν`, then `(a, b) ↦ (a, g(a, b))` sends `φ · (ρ ⊗ ν)` to `ρ ⊗ ν`. -/
-theorem map_prod_withDensity_eq_prod {ρ : Measure α} [SFinite ρ] {ν : Measure β} [SFinite ν]
+theorem map_prod_withDensity_eq_prod {ρ : Measure α} {ν : Measure β} [SFinite ν]
     {φ : α × β → ℝ≥0∞} (hφ : Measurable φ) {g : α × β → β} (hg : Measurable g)
     (h : ∀ᵐ a ∂ρ, (ν.withDensity fun b => φ (a, b)).map (fun b => g (a, b)) = ν) :
     ((ρ.prod ν).withDensity φ).map (fun p => (p.1, g p)) = ρ.prod ν := by

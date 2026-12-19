@@ -100,7 +100,7 @@ probability measure. It contains every `x` with `κ'(x) ≪ κ(x)`. -/
 def girsanovMarkovSet (κ' κ : Kernel H (ℝ≥0∞ × E)) [IsSFiniteKernel κ] : Set H :=
   {x | girsanovKernel κ (hazardRnDeriv κ' κ) x univ = 1}
 
-theorem measurableSet_girsanovMarkovSet (κ' κ : Kernel H (ℝ≥0∞ × E)) [IsSFiniteKernel κ']
+theorem measurableSet_girsanovMarkovSet (κ' κ : Kernel H (ℝ≥0∞ × E))
     [IsSFiniteKernel κ] : MeasurableSet (girsanovMarkovSet κ' κ) :=
   (Kernel.measurable_coe _ MeasurableSet.univ) (measurableSet_singleton 1)
 

@@ -66,7 +66,7 @@ variable {ν : Measure E}
 
 /-- If the image of `1{s < t} dt ν(dz)` under a map keeping the time coordinate is
 `y(t, z) 1{s < t} dt ν(dz)`, both measures give the same mass to every time set `A × E`. -/
-theorem withDensity_poissonHazard_prod_univ_of_eq_map [SFinite ν] {s : ℝ≥0∞}
+theorem withDensity_poissonHazard_prod_univ_of_eq_map {s : ℝ≥0∞}
     {y : ℝ≥0∞ × E → ℝ≥0∞} {f : ℝ≥0∞ × E → ℝ≥0∞ × E} (hf : Measurable f)
     (hft : ∀ q, (f q).1 = q.1) (h : (poissonHazard ν s).map f = (poissonHazard ν s).withDensity y)
     {A : Set ℝ≥0∞} (hA : MeasurableSet A) :

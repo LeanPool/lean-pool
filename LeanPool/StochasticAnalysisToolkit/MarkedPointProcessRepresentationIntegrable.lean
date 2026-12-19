@@ -100,7 +100,7 @@ theorem abs_markedTailMean_le_of_le [IsFiniteMeasure G] {h : ℝ≥0∞ × E →
 
 /-- An integrable function is integrable for the hazard measure on `(c, t] × E`, `t < ∞`, when
 `G((t, ∞] × E) > 0`: there the hazard measure is `G` divided by at least `G((t, ∞] × E)`. -/
-theorem integrableOn_markedHazard_Ioc_prod [IsFiniteMeasure G]
+theorem integrableOn_markedHazard_Ioc_prod
     (hatom : ∀ t ≠ ⊤, G ({t} ×ˢ univ) = 0) {h : ℝ≥0∞ × E → ℝ} (hhm : Measurable h)
     (hh : Integrable h G) {c t : ℝ≥0∞} (ht : t ≠ ⊤) (hS : G (Ioi t ×ˢ univ) ≠ 0) :
     IntegrableOn h (Ioc c t ×ˢ univ) (markedHazard G) := by

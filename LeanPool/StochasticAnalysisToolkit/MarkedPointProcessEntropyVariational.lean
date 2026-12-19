@@ -160,7 +160,7 @@ variable {E H : Type*} [MeasurableSpace E] [MeasurableSpace H]
 `y(x, t, z) = (dκ'(x)/dκ(x))(t, z) κ(x)([t, ∞] × E) / κ'(x)([t, ∞] × E)` lies in
 `[c⁻², c²]` for `κ(x)`-almost every `(t, z)`. -/
 theorem ae_hazardRnDeriv_mem_Icc [MeasurableSpace.CountableOrCountablyGenerated H (ℝ≥0∞ × E)]
-    (κ' κ : Kernel H (ℝ≥0∞ × E)) [IsFiniteKernel κ'] [IsFiniteKernel κ] {x : H} {c : ℝ≥0∞}
+    (κ' κ : Kernel H (ℝ≥0∞ × E)) [IsFiniteKernel κ'] {x : H} {c : ℝ≥0∞}
     (hc0 : c ≠ 0) (hc : c ≠ ⊤)
     (hρ : ∀ᵐ q ∂κ x, c⁻¹ ≤ κ'.rnDeriv κ x q ∧ κ'.rnDeriv κ x q ≤ c)
     (hS : ∀ s, MeasurableSet s → c⁻¹ * κ x s ≤ κ' x s ∧ κ' x s ≤ c * κ x s) :
