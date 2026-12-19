@@ -1,15 +1,18 @@
 version: v0.4
 project:
-  name: Ordered phase shifts and opposite rate comparisons in a cubic lattice
+  name: Ordered phase shifts and endpoint rate comparisons in a cubic lattice
   description: A freely evolving axial C19 lattice gives two ordered positive pulse phase
     shifts relative to material clocks for every load in a prepared interval.
-    The mean rates of normalized frequency deficit have opposite orderings
-    at the endpoints.
+    At load 1/16 the earlier mean normalized frequency deficit rate is strictly
+    below the recent rate. At load 1/3 the recent rate is at most the earlier rate.
     A separate preparation chosen for a 6/19 target gives a unique fit to the
     specified flat two-interval comparison. The model does not select that target.
-    The action variation gives the centered update. Forward shares coexist with opposite
-    rate orderings. In a separate face-current family, two-layer readings can miss the
-    frequency while a later coherent sample resolves it under the stated preparation.
+    The action variation gives the centered update. Each prepared load gives one-third
+    face and two-thirds edge forward power at the three stations. In a separate
+    face-current family, two-layer readings can miss the frequency. At loading 1/16
+    and optical radius sqrt(722/5), adding a coherent layer-3 transverse matter sample
+    at the origin of the same free history recovers the frequency and a fourth-quadrant
+    multiplier of squared norm 10/9 under any common unit phase.
   authors:
   - G. D. Partin
   license: MIT

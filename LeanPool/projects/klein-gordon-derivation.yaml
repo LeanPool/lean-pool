@@ -76,8 +76,8 @@ main_results:
   informal: >-
     At a fixed 0 < h ≤ 1/19, start with two identical seed layers containing a mode
     patch and a separate constant clock patch sized for the finite horizon. As the
-    positive launch amplitude tends to zero, the spatial bond and temporal clock
-    readings approach the same dispersion symbol for every pair of window starts
+    positive launch amplitude tends to zero, the spatial bond-correlation and clock-calibrated
+    temporal estimates approach the same dispersion symbol for every pair of window starts
     within that horizon.
 tags:
 - mathematical-physics

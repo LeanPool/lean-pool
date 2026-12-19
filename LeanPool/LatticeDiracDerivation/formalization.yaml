@@ -18,8 +18,9 @@ project:
     the optical extension derives a symmetric tensor from a prescribed radius clock and isotropic
     outer cone, with a bracket realization under joint positive refinement.
     For summably dominated positive packets the exact and tangent spectral components
-    converge together at bounded times. The metric extension recovers the spatial
-    coefficient from two-way times under the stated speed and path assumptions.
+    converge together at bounded times. In the Metric extension, the squared ratio of
+    clock-calibrated radar range to the baseline tends to the spatial coefficient under
+    the fast-branch and round-trip timing assumptions.
   authors:
   - G. D. Partin
   license: MIT

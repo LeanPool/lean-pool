@@ -11,9 +11,12 @@ project:
     time-derivative bound, the position and staggered-velocity errors tend to zero sitewise
     as the time step, uniform initial phase error bound, and fourth bond-derivative bound
     vanish.
-    On the real transverse sector, small two-layer launches admit a finite-time
-    comparison with the scalar tangent. Two independent observation windows
-    give matching temporal and spatial estimates in the weak-launch limit.
+    On the real transverse sector, small two-layer matter launches with quadratically
+    small substrate data admit a finite-time comparison with the scalar tangent. At a
+    fixed positive step of at most 1/19, two identical seed layers with a mode patch and
+    a separate constant clock patch give matching spatial bond-correlation and
+    clock-calibrated temporal estimates for any two window starts within the horizon
+    as the launch amplitude tends to zero from above.
     Volume-weighted convergence tolerates an isolated spike. Alternating
     lattice data obstruct convergence to a common sampled reference.
   authors:
