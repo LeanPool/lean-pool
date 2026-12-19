@@ -11,6 +11,7 @@ public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.ContDiffIsMeagreIma
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.CurryR1Space
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.DetPascalMatrix
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.FugledeKadisonDetCommutative
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.GramCorrection
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixDetFinTwoCauchyBinet
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixElementarySubgroup
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixTraceSubPowOdd
@@ -20,6 +21,7 @@ public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.QBinomial
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.QuasiSoberPiCoreCompact
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.RealMatrixComplexEigenvector
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.SingularValuesSigmaTwo
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.SupPrimeDistrib
 
 /-!
 # Singular values, minors and elementary matrices, with lemmas in combinatorics and analysis
@@ -34,9 +36,12 @@ Main declarations: `LinearMap.sum_powersetCard_two_prod_singularValues_add_le`, 
   `MeasureTheory.exists_not_tendsto_fugledeKadisonDet`,
   `Matrix.linearIndependent_re_im_of_mulVec_eq_smul`,
   `LinearMap.linearIndependent_pair_of_rotation`,
-  `LinearMap.toMatrix_restrict_span_pair_of_rotation`
+  `LinearMap.toMatrix_restrict_span_pair_of_rotation`,
+  `LinearMap.apply_gramCorrection_gramCorrection`, `LinearMap.exists_add_apply_eq_zero_iff`,
+  `forall_supPrime_iff_inf_sup_le`
 Tags: singular-values, ky-fan-inequality, cauchy-binet, elementary-matrices, whitehead-lemma
-MSC: 15A18, 15A15, 15A42, 19B10, 05A30, 11B65, 20F12, 20M10, 54C35, 54E52, 46L10, 28A25
+MSC: 15A18, 15A15, 15A42, 19B10, 05A30, 11B65, 20F12, 20M10, 54C35, 54E52, 46L10, 28A25, 15A63,
+  06D05
 -/
 
 /-! ## Supporting maximum-principle bound
