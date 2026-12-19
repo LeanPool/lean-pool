@@ -55,6 +55,7 @@ public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.Unconditional
 public import LeanPool.ToposTheoreticBridges.DeMorgan
 public import LeanPool.ToposTheoreticBridges.EssentialPoints
 public import LeanPool.ToposTheoreticBridges.Morita
+public import LeanPool.ToposTheoreticBridges.SheafRegular
 public import LeanPool.ToposTheoreticBridges.Sites
 public import LeanPool.ToposTheoreticBridges.Submission
 public import LeanPool.ToposTheoreticBridges.Subpresheaf
