@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import TauCeti.LinearAlgebra.BilinearForm.Isometry
+import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 
 /-!
 # Constant Dirac structures
 
-Let `E` be a real inner product space, the space of *flows*. Its dual, the space of *efforts*,
-is identified with `E` through the inner product, so that a pair `x = (f, e) : E × E` carries the
-*power* `⟪f, e⟫` (`power`). The *power pairing* on `E × E` is the symmetric bilinear form
+Let `E` be a real inner product space of flows. An effort vector `e : E` represents the
+functional `f ↦ ⟪f, e⟫`. In finite dimension this identifies the effort space with the full
+algebraic dual of `E`; in arbitrary dimension the results use the inner product pairing between
+two copies of `E`. A pair `x = (f, e) : E × E` carries the power `⟪f, e⟫` (`power`).
+The symmetric bilinear power pairing on `E × E` is
 
   `⟪(f, e), (f', e')⟫₊ = ⟪f, e'⟫ + ⟪f', e⟫` (`pairing`),
 
-whose quadratic form is twice the power. A subspace `D` of `E × E` is a (constant) *Dirac
-structure* when it equals its orthogonal for the power pairing (`IsDirac`). This is the
-linear-algebraic notion of Courant (1990), as used in port-Hamiltonian systems theory
-(van der Schaft–Jeltsema, *Port-Hamiltonian Systems Theory: An Introductory Overview*, 2014,
-§2.1): the interconnection structure of a physical network is a Dirac structure, and every
-Dirac structure is power conserving.
+whose quadratic form is twice the power. A subspace `D` of `E × E` is a constant Dirac
+structure when it equals its orthogonal for the power pairing (`IsDirac`). In finite dimension
+this is the notion on a space and its dual from Courant (1990), Definition 1.1.1, and
+van der Schaft–Jeltsema, *Port-Hamiltonian Systems Theory: An Introductory Overview* (2014),
+§2.2, Definition 2.1.
 
 ## Main results
 
@@ -105,16 +108,13 @@ theorem pairing_separatingLeft : LinearMap.SeparatingLeft (pairing E) := by
   simp only [pairing_apply, inner_zero_left, inner_zero_right, add_zero, zero_add] at h1 h2
   exact Prod.ext (inner_self_eq_zero.mp h1) (inner_self_eq_zero.mp h2)
 
-theorem pairing_separatingRight : LinearMap.SeparatingRight (pairing E) := by
-  intro y hy
-  have h1 := hy (0, y.1)
-  have h2 := hy (y.2, 0)
-  simp only [pairing_apply, inner_zero_left, inner_zero_right, add_zero, zero_add] at h1 h2
-  exact Prod.ext (inner_self_eq_zero.mp h1) (inner_self_eq_zero.mp h2)
-
 /-- The power pairing is nondegenerate. -/
 theorem pairing_nondegenerate : (pairing E).Nondegenerate :=
-  And.intro pairing_separatingLeft pairing_separatingRight
+  (LinearMap.IsRefl.nondegenerate_iff_separatingLeft (B := pairing E)
+    (pairing_isRefl (E := E))).mpr pairing_separatingLeft
+
+theorem pairing_separatingRight : LinearMap.SeparatingRight (pairing E) :=
+  pairing_nondegenerate.2
 
 end Pairing
 
@@ -208,18 +208,24 @@ theorem isDirac_orth {D : Submodule ℝ (E × E)} (hD : IsDirac D) : IsDirac (or
 structure exactly when it is isotropic for the power pairing and has dimension `dim E`. -/
 theorem isDirac_iff_le_orth_and_finrank [FiniteDimensional ℝ E] {D : Submodule ℝ (E × E)} :
     IsDirac D ↔ D ≤ orth D ∧ Module.finrank ℝ D = Module.finrank ℝ E := by
-  have h := finrank_orth D
   constructor
   · intro hD
     refine ⟨hD.le_orth, ?_⟩
+    have h := finrank_orth D
     have hD' : orth D = D := hD
-    have h' : Module.finrank ℝ (orth D) = Module.finrank ℝ D :=
-      congrArg (fun S : Submodule ℝ (E × E) => Module.finrank ℝ S) hD'
-    have hle : Module.finrank ℝ D ≤ Module.finrank ℝ (E × E) := Submodule.finrank_le D
-    rw [finrank_prod_self] at hle
+    rw [hD'] at h
     omega
   · rintro ⟨hle, hfin⟩
-    exact (Submodule.eq_of_le_of_finrank_eq hle (by omega)).symm
+    have hinjective : Function.Injective (pairing E) :=
+      LinearMap.ker_eq_bot.mp (LinearMap.separatingLeft_iff_ker_eq_bot.mp pairing_separatingLeft)
+    have hisotropic : ∀ x ∈ D, ∀ y ∈ D, pairing E x y = 0 :=
+      fun x hx y hy => mem_orth.mp (hle hy) x hx
+    have hdim : 2 * Module.finrank ℝ D = Module.finrank ℝ (E × E) := by
+      rw [hfin, finrank_prod_self]
+    refine le_antisymm (fun x hx => ?_) hle
+    exact LinearMap.mem_of_apply_eq_zero_of_two_mul_finrank_eq hinjective
+      (Module.finrank_self ℝ) hisotropic hdim fun y hy =>
+        pairing_isRefl y x (mem_orth.mp hx y hy)
 
 /-- In finite dimension, a Dirac structure is exactly a power-conserving subspace of dimension
 `dim E`. -/
@@ -231,10 +237,9 @@ theorem isDirac_iff_power_eq_zero_and_finrank [FiniteDimensional ℝ E]
 /-- An isotropic subspace has dimension at most `dim E`. -/
 theorem finrank_le_of_le_orth [FiniteDimensional ℝ E] {D : Submodule ℝ (E × E)}
     (hD : D ≤ orth D) : Module.finrank ℝ D ≤ Module.finrank ℝ E := by
-  have h := finrank_orth D
-  have h' : Module.finrank ℝ D ≤ Module.finrank ℝ (orth D) := Submodule.finrank_mono hD
-  have hle : Module.finrank ℝ D ≤ Module.finrank ℝ (E × E) := Submodule.finrank_le D
-  rw [finrank_prod_self] at hle
+  have h := LinearMap.BilinForm.two_mul_finrank_le_finrank_of_le_orthogonal
+    pairing_nondegenerate hD
+  rw [finrank_prod_self] at h
   omega
 
 end Dirac
@@ -310,33 +315,13 @@ end Kirchhoff
 
 section Graph
 
-/-- The subspace where flows are determined by efforts through `J`: `f = J e`. -/
-def flowGraph (J : E →ₗ[ℝ] E) : Submodule ℝ (E × E) where
-  carrier := {x | x.1 = J x.2}
-  add_mem' := by
-    intro x y hx hy
-    simp only [Set.mem_ofPred_eq] at hx hy ⊢
-    rw [Prod.fst_add, Prod.snd_add, map_add, hx, hy]
-  zero_mem' := by
-    simp
-  smul_mem' := by
-    intro c x hx
-    simp only [Set.mem_ofPred_eq] at hx ⊢
-    rw [Prod.smul_fst, Prod.smul_snd, map_smul, hx]
-
 /-- The subspace where efforts are determined by flows through `J`: `e = J f`. -/
-def effortGraph (J : E →ₗ[ℝ] E) : Submodule ℝ (E × E) where
-  carrier := {x | x.2 = J x.1}
-  add_mem' := by
-    intro x y hx hy
-    simp only [Set.mem_ofPred_eq] at hx hy ⊢
-    rw [Prod.fst_add, Prod.snd_add, map_add, hx, hy]
-  zero_mem' := by
-    simp
-  smul_mem' := by
-    intro c x hx
-    simp only [Set.mem_ofPred_eq] at hx ⊢
-    rw [Prod.smul_fst, Prod.smul_snd, map_smul, hx]
+def effortGraph (J : E →ₗ[ℝ] E) : Submodule ℝ (E × E) :=
+  J.graph
+
+/-- The subspace where flows are determined by efforts through `J`: `f = J e`. -/
+def flowGraph (J : E →ₗ[ℝ] E) : Submodule ℝ (E × E) :=
+  (effortGraph J).comap (LinearEquiv.prodComm ℝ E E).toLinearMap
 
 theorem mem_flowGraph {J : E →ₗ[ℝ] E} {x : E × E} : x ∈ flowGraph J ↔ x.1 = J x.2 :=
   Iff.rfl
@@ -353,29 +338,6 @@ theorem isSkew_of_inner_self {J : E →ₗ[ℝ] E} (h : ∀ a, inner ℝ (J a) a
   have hab := h (a + b)
   simp only [map_add, inner_add_left, inner_add_right, h a, h b] at hab
   linarith [real_inner_comm a (J b)]
-
-/-- **Skew-adjoint maps give Dirac structures.** The subspace `f = J e` is a Dirac structure
-exactly when `J` is skew-adjoint. -/
-theorem isDirac_flowGraph_iff (J : E →ₗ[ℝ] E) : IsDirac (flowGraph J) ↔ IsSkew J := by
-  constructor
-  · intro hD
-    exact isSkew_of_inner_self fun e => hD.power_eq_zero (x := (J e, e)) (mem_flowGraph.2 rfl)
-  · intro hJ
-    ext y
-    rw [mem_orth, mem_flowGraph]
-    constructor
-    · intro h
-      have key : ∀ e, inner ℝ (y.1 - J y.2) e = 0 := by
-        intro e
-        have h0 := h (J e, e) (mem_flowGraph.2 rfl)
-        simp only [pairing_apply] at h0
-        rw [inner_sub_left]
-        linarith [real_inner_comm e (J y.2), hJ e y.2]
-      exact sub_eq_zero.mp (inner_self_eq_zero.mp (key _))
-    · intro h x hx
-      rw [mem_flowGraph] at hx
-      rw [pairing_apply, hx, h]
-      linarith [hJ x.2 y.2, real_inner_comm x.2 (J y.2)]
 
 /-- **Skew-adjoint maps give Dirac structures.** The subspace `e = J f` is a Dirac structure
 exactly when `J` is skew-adjoint. -/
@@ -402,6 +364,29 @@ theorem isDirac_effortGraph_iff (J : E →ₗ[ℝ] E) : IsDirac (effortGraph J) 
       rw [mem_effortGraph] at hx
       rw [pairing_apply, hx, h]
       linarith [real_inner_comm x.1 (J y.1), hJ y.1 x.1]
+
+private theorem orth_comap_prodComm (D : Submodule ℝ (E × E)) :
+    orth (D.comap (LinearEquiv.prodComm ℝ E E).toLinearMap) =
+      (orth D).comap (LinearEquiv.prodComm ℝ E E).toLinearMap := by
+  have hswap : TauCeti.BilinForm.IsIsometry (pairing E)
+      (LinearEquiv.prodComm ℝ E E).toLinearMap := by
+    refine TauCeti.BilinForm.isIsometry_iff.mpr ?_
+    intro x y
+    change pairing E x.swap y.swap = pairing E x y
+    rw [pairing_apply, pairing_apply]
+    change inner ℝ x.2 y.1 + inner ℝ y.2 x.1 = inner ℝ x.1 y.2 + inner ℝ y.1 x.2
+    rw [real_inner_comm x.2 y.1, real_inner_comm y.2 x.1, add_comm]
+  have h := hswap.map_orthogonal (LinearEquiv.prodComm ℝ E E).surjective D
+  change (orth D).map _ = orth (D.map _) at h
+  simpa only [Submodule.map_equiv_eq_comap_symm, LinearEquiv.symm_prodComm] using h.symm
+
+/-- **Skew-adjoint maps give Dirac structures.** The subspace `f = J e` is a Dirac structure
+exactly when `J` is skew-adjoint. -/
+theorem isDirac_flowGraph_iff (J : E →ₗ[ℝ] E) : IsDirac (flowGraph J) ↔ IsSkew J := by
+  unfold IsDirac flowGraph
+  rw [orth_comap_prodComm,
+    (Submodule.comap_injective_of_surjective (LinearEquiv.prodComm ℝ E E).surjective).eq_iff]
+  exact isDirac_effortGraph_iff J
 
 end Graph
 

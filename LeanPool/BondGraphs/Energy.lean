@@ -26,19 +26,25 @@ element of one of three kinds (`ElementKind`):
 * a *resistive* element (`R`), which dissipates when `f i * e i ≥ 0`;
 * a *source* (`Se` or `Sf`), through which power `-(f i * e i)` enters the system.
 
-The stored energy is `∑ H i (q i)` over the storage bonds (`storedEnergy`). We prove:
+The stored energy is `∑ H i (q i)` over the storage bonds (`storedEnergy`). At any time when the
+junction conserves power and each storage element satisfies its power law, we prove:
 
-* `energy_balance`: its time derivative is minus the power dissipated by the resistive elements
+* `energy_balance`: the stored energy derivative is minus the power into the resistive elements
   minus the power absorbed by the sources;
-* `energy_balance_of_isDirac`: the same for a trajectory in a Dirac structure;
-* `deriv_storedEnergy_le`: **passivity**, the stored energy grows at most as fast as the power
-  supplied by the sources when the resistive elements dissipate;
-* `energy_balance_lossless`: with no resistive element, the energy changes exactly by the
-  supplied power;
-* `antitone_storedEnergy`: an unforced dissipative bond graph loses energy.
+* `energy_balance_of_isDirac`: the same when the configuration belongs to a Dirac structure,
+  which supplies power conservation;
+* `deriv_storedEnergy_le`: the differential dissipation inequality bounds the stored energy
+  derivative by the power supplied by the sources when the resistive elements dissipate;
+* `energy_balance_lossless`: with no resistive element, the derivative equals the supplied power.
 
-This is the energy balance of port-Hamiltonian systems (van der Schaft–Jeltsema, *Port-Hamiltonian
-Systems Theory: An Introductory Overview*, 2014, §2.3 and §7.1).
+When junction power conservation and the storage laws hold at every time, a graph made only
+of storage elements has constant energy (`storedEnergy_eq_of_isolated`). With no sources and
+resistive elements that dissipate at every time, the energy is nonincreasing
+(`antitone_storedEnergy`).
+
+For the energy balance and differential dissipation inequality, see van der Schaft–Jeltsema,
+*Port-Hamiltonian Systems Theory: An Introductory Overview* (2014), §2.5, equation (2.27), and
+§7.1, equation (7.5). Their passivity conclusion also requires a nonnegative storage function.
 -/
 
 @[expose] public section
@@ -91,14 +97,16 @@ theorem hasDerivAt_inertial {p H : ℝ → ℝ} {f e t : ℝ} (hp : HasDerivAt p
 def storedEnergy (H q : ι → ℝ → ℝ) (t : ℝ) : ℝ :=
   ∑ i ∈ bondsOf kind .storage, H i (q i t)
 
-/-- The stored energy changes at the rate of the power entering the storage elements. -/
+/-- If each storage element's energy derivative equals the power on its bond, the stored
+energy changes at the rate of the total power entering the storage elements. -/
 theorem hasDerivAt_storedEnergy {f e q H : ι → ℝ → ℝ} {t : ℝ}
     (hS : ∀ i ∈ bondsOf kind .storage, HasDerivAt (fun s => H i (q i s)) (f i t * e i t) t) :
     HasDerivAt (storedEnergy kind H q) (∑ i ∈ bondsOf kind .storage, f i t * e i t) t := by
   exact HasDerivAt.fun_sum hS
 
-/-- **Energy balance.** When the junction structure conserves power, the stored energy changes
-at the rate `-(power dissipated in R) - (power absorbed by the sources)`. -/
+/-- **Energy balance.** At a time when the junction conserves power and each storage
+element's energy derivative equals the power on its bond, the stored energy derivative is
+`-(power into R) - (power absorbed by the sources)`. -/
 theorem energy_balance {f e q H : ι → ℝ → ℝ} {t : ℝ}
     (hpow : ∑ i, f i t * e i t = 0)
     (hS : ∀ i ∈ bondsOf kind .storage, HasDerivAt (fun s => H i (q i s)) (f i t * e i t) t) :
@@ -108,9 +116,9 @@ theorem energy_balance {f e q H : ι → ℝ → ℝ} {t : ℝ}
   refine (hasDerivAt_storedEnergy kind hS).congr_deriv ?_
   linarith [sum_bondsOf kind fun i => f i t * e i t]
 
-/-- **Energy balance in a Dirac structure.** For a trajectory of flows and efforts in a Dirac
-structure on the bonds, the stored energy changes at the rate `-(power dissipated in R) -
-(power absorbed by the sources)`. -/
+/-- **Energy balance in a Dirac structure.** At a time when the flow-effort pair belongs to
+the Dirac structure and each storage element's energy derivative equals the power on its bond,
+the stored energy derivative is `-(power into R) - (power absorbed by the sources)`. -/
 theorem energy_balance_of_isDirac
     {D : Submodule ℝ (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)} (hD : IsDirac D)
     {x : ℝ → EuclideanSpace ℝ ι × EuclideanSpace ℝ ι} {q H : ι → ℝ → ℝ} {t : ℝ}
@@ -123,8 +131,9 @@ theorem energy_balance_of_isDirac
   energy_balance kind (f := fun i s => (x s).1.ofLp i) (e := fun i s => (x s).2.ofLp i)
     (hD.sum_mul_eq_zero hx) hS
 
-/-- **Passivity.** If the resistive elements dissipate, the stored energy grows at most at the
-rate of the power supplied by the sources. -/
+/-- **Differential dissipation inequality.** At a time when the junction conserves power,
+the storage elements satisfy their power laws, and the resistive elements dissipate, the stored
+energy derivative is at most the power supplied by the sources. -/
 theorem deriv_storedEnergy_le {f e q H : ι → ℝ → ℝ} {t : ℝ}
     (hpow : ∑ i, f i t * e i t = 0)
     (hS : ∀ i ∈ bondsOf kind .storage, HasDerivAt (fun s => H i (q i s)) (f i t * e i t) t)
@@ -133,8 +142,9 @@ theorem deriv_storedEnergy_le {f e q H : ι → ℝ → ℝ} {t : ℝ}
   rw [(energy_balance kind hpow hS).deriv]
   linarith [Finset.sum_nonneg hR]
 
-/-- **Lossless bond graphs.** Without resistive elements, the stored energy changes exactly at
-the rate of the power supplied by the sources. -/
+/-- **Lossless bond graphs.** Without resistive elements, at a time when the junction
+conserves power and the storage elements satisfy their power laws, the stored energy derivative
+equals the supplied power. -/
 theorem energy_balance_lossless {f e q H : ι → ℝ → ℝ} {t : ℝ}
     (hpow : ∑ i, f i t * e i t = 0)
     (hS : ∀ i ∈ bondsOf kind .storage, HasDerivAt (fun s => H i (q i s)) (f i t * e i t) t)
@@ -145,8 +155,8 @@ theorem energy_balance_lossless {f e q H : ι → ℝ → ℝ} {t : ℝ}
   refine (energy_balance kind hpow hS).congr_deriv ?_
   linarith
 
-/-- **Conservation of energy.** A bond graph with neither resistive elements nor sources keeps
-its stored energy constant in time. -/
+/-- **Conservation of energy.** A graph of storage bonds has constant stored energy if the
+junction conserves power and the storage elements satisfy their power laws at every time. -/
 theorem storedEnergy_eq_of_isolated {f e q H : ι → ℝ → ℝ}
     (hpow : ∀ t, ∑ i, f i t * e i t = 0)
     (hS : ∀ t, ∀ i ∈ bondsOf kind .storage,
@@ -162,8 +172,9 @@ theorem storedEnergy_eq_of_isolated {f e q H : ι → ℝ → ℝ}
     ring
   exact is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt) (fun t => (hd t).deriv) s t
 
-/-- **Dissipation.** A bond graph without sources whose resistive elements dissipate loses
-stored energy over time. -/
+/-- **Dissipation.** A bond graph without sources has nonincreasing stored energy if the
+junction conserves power, the storage elements satisfy their power laws, and the resistive
+elements dissipate at every time. -/
 theorem antitone_storedEnergy {f e q H : ι → ℝ → ℝ}
     (hpow : ∀ t, ∑ i, f i t * e i t = 0)
     (hS : ∀ t, ∀ i ∈ bondsOf kind .storage,

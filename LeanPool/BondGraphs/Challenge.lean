@@ -42,8 +42,7 @@ public theorem problem_isDirac_flowGraph_iff.{u} :
   sorry
 
 public theorem problem_isDirac_zeroJunction.{u} :
-    ∀ {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-      (σ : E),
+    ∀ {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (σ : E),
       LeanPool.BondGraphs.IsDirac (((ℝ ∙ σ)ᗮ).prod (ℝ ∙ σ)) :=
   sorry
 

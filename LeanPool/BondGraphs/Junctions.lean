@@ -24,15 +24,17 @@ moduli of a transformer):
 * a `1`-junction has a common flow and balancing efforts: `f ∈ ℝ ∙ σ` and `⟪σ, e⟫ = 0`
   (`oneJunction`); a transformer of modulus `m` on two bonds is the `1`-junction along
   `(1, m)` (`transformer`);
-* a gyrator relates efforts to flows by a skew-adjoint map (`gyrator`, using `effortGraph`).
+* the effort-graph model of a gyrator relates efforts to flows by a skew-adjoint map
+  (`isDirac_gyrator`, using `effortGraph`).
 
 We prove that each of these is a Dirac structure, hence conserves power. More generally, for a
 linear map `A : E → F` between finite-dimensional inner product spaces (for an electrical
 network, the incidence map of its graph), the *Kirchhoff network* `A f = 0`, `e ∈ range A†`
 (current law and voltage law) is a Dirac structure (`isDirac_kirchhoffNetwork`), and it
 satisfies Tellegen's theorem across two configurations (`inner_eq_zero_of_mem_kirchhoffNetwork`).
-These are the examples of §2.1–2.2 of van der Schaft–Jeltsema, *Port-Hamiltonian Systems
-Theory: An Introductory Overview* (2014).
+The network proofs use Mathlib's identity between the orthogonal of the kernel and the range
+of the adjoint. The junctions and transformer follow §2.2.1 of van der Schaft and Jeltsema,
+*Port-Hamiltonian Systems Theory: An Introductory Overview* (2014).
 -/
 
 @[expose] public section
@@ -65,7 +67,10 @@ theorem mem_oneJunction {σ : E} {x : E × E} :
   rw [oneJunction, Submodule.mem_prod, Submodule.mem_orthogonal_singleton_iff_inner_right,
     Submodule.mem_span_singleton]
 
-/-- A gyrator: efforts are determined by flows through a skew-adjoint map `J`. -/
+/-- The effort graph used to model a gyrator. Its Dirac condition is skew-adjointness of `J`.
+For a nonzero coupling `β`, the two-port relation in §2.2.1, (2.11), of van der Schaft and
+Jeltsema has this form with `J (f₁, f₂) = (-f₂ / β, f₁ / β)`. At `β = 0` that relation fixes
+both flows at zero and leaves the efforts free. -/
 def gyrator (J : E →ₗ[ℝ] E) : Submodule ℝ (E × E) :=
   effortGraph J
 
@@ -73,23 +78,23 @@ def gyrator (J : E →ₗ[ℝ] E) : Submodule ℝ (E × E) :=
 theorem isDirac_gyrator {J : E →ₗ[ℝ] E} (hJ : IsSkew J) : IsDirac (gyrator J) :=
   (isDirac_effortGraph_iff J).2 hJ
 
-variable [FiniteDimensional ℝ E]
-
 /-- A `0`-junction is a Dirac structure. -/
 theorem isDirac_zeroJunction (σ : E) : IsDirac (zeroJunction σ) := by
-  refine (isDirac_prod_iff _ _).2 ?_
   have : CompleteSpace (ℝ ∙ σ) := FiniteDimensional.completeSpace ℝ _
-  exact (Submodule.orthogonal_orthogonal _).symm
+  unfold IsDirac zeroJunction
+  rw [orth_prod, Submodule.orthogonal_orthogonal]
 
 /-- A `1`-junction is a Dirac structure. -/
-theorem isDirac_oneJunction (σ : E) : IsDirac (oneJunction σ) :=
-  (isDirac_prod_iff _ _).2 rfl
+theorem isDirac_oneJunction (σ : E) : IsDirac (oneJunction σ) := by
+  have : CompleteSpace (ℝ ∙ σ) := FiniteDimensional.completeSpace ℝ _
+  unfold IsDirac oneJunction
+  rw [orth_prod, Submodule.orthogonal_orthogonal]
 
-/-- `0`- and `1`-junctions are dual: the orthogonal of a `0`-junction for the power pairing is
-itself, and so is the orthogonal of a `1`-junction. -/
+/-- The power orthogonal of a `0`-junction is itself. -/
 theorem orth_zeroJunction (σ : E) : orth (zeroJunction σ) = zeroJunction σ :=
   isDirac_zeroJunction σ
 
+/-- The power orthogonal of a `1`-junction is itself. -/
 theorem orth_oneJunction (σ : E) : orth (oneJunction σ) = oneJunction σ :=
   isDirac_oneJunction σ
 
@@ -193,16 +198,7 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 /-- The kernel of a linear map is the orthogonal of the range of its adjoint. -/
 theorem ker_eq_orthogonal_range_adjoint (A : E →ₗ[ℝ] F) :
     LinearMap.ker A = (LinearMap.range (LinearMap.adjoint A))ᗮ := by
-  ext f
-  rw [LinearMap.mem_ker, Submodule.mem_orthogonal]
-  constructor
-  · intro hf u hu
-    obtain ⟨l, rfl⟩ := LinearMap.mem_range.1 hu
-    rw [LinearMap.adjoint_inner_left, hf, inner_zero_right]
-  · intro h
-    have h0 := h (LinearMap.adjoint A (A f)) (LinearMap.mem_range_self _ _)
-    rw [LinearMap.adjoint_inner_left] at h0
-    exact inner_self_eq_zero.mp h0
+  rw [LinearMap.orthogonal_range, LinearMap.adjoint_adjoint]
 
 /-- The Kirchhoff network of a linear map `A : E → F`: flows satisfy the current law `A f = 0`
 and efforts satisfy the voltage law `e = A† p` for some potential `p`. -/
@@ -213,21 +209,21 @@ theorem mem_kirchhoffNetwork {A : E →ₗ[ℝ] F} {x : E × E} :
     x ∈ kirchhoffNetwork A ↔ A x.1 = 0 ∧ ∃ p, LinearMap.adjoint A p = x.2 := by
   rw [kirchhoffNetwork, Submodule.mem_prod, LinearMap.mem_ker, LinearMap.mem_range]
 
+private theorem kirchhoffNetwork_eq_kirchhoff (A : E →ₗ[ℝ] F) :
+    kirchhoffNetwork A = kirchhoff (LinearMap.ker A) := by
+  rw [kirchhoffNetwork, kirchhoff, LinearMap.orthogonal_ker]
+
 /-- **Kirchhoff's laws define a Dirac structure.** -/
 theorem isDirac_kirchhoffNetwork (A : E →ₗ[ℝ] F) : IsDirac (kirchhoffNetwork A) := by
-  refine (isDirac_prod_iff _ _).2 ?_
-  rw [ker_eq_orthogonal_range_adjoint]
-  have : CompleteSpace (LinearMap.range (LinearMap.adjoint A)) :=
-    FiniteDimensional.completeSpace ℝ _
-  exact (Submodule.orthogonal_orthogonal _).symm
+  rw [kirchhoffNetwork_eq_kirchhoff]
+  exact isDirac_kirchhoff _
 
 /-- **Tellegen's theorem.** Flows of one configuration of a Kirchhoff network and efforts of
 another are orthogonal. -/
 theorem inner_eq_zero_of_mem_kirchhoffNetwork {A : E →ₗ[ℝ] F} {x y : E × E}
     (hx : x ∈ kirchhoffNetwork A) (hy : y ∈ kirchhoffNetwork A) : inner ℝ x.1 y.2 = 0 := by
-  obtain ⟨hx1, -⟩ := mem_kirchhoffNetwork.1 hx
-  obtain ⟨-, p, hp⟩ := mem_kirchhoffNetwork.1 hy
-  rw [← hp, LinearMap.adjoint_inner_right, hx1, inner_zero_left]
+  rw [kirchhoffNetwork_eq_kirchhoff] at hx hy
+  exact inner_eq_zero_of_mem_kirchhoff hx hy
 
 end Network
 

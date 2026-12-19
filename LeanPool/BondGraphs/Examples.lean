@@ -20,23 +20,25 @@ current: their four bonds meet at a single `1`-junction. With current `i` and ca
 
 * `rlc_power_balance`: the power entering the four elements sums to zero;
 * `rlc_energy_balance`: the energy changes at the rate `V i - R i²`;
-* `deriv_rlcEnergy_le`: for `R ≥ 0`, it grows at most at the rate `V i` of the supplied power;
-* `antitone_rlcEnergy`: without the source, the energy decreases.
+* `deriv_rlcEnergy_le`: the differential dissipation inequality for `R ≥ 0` bounds the
+  energy derivative by the supplied power `V i`;
+* `antitone_rlcEnergy`: without a source, the energy is nonincreasing if `R ≥ 0` and the
+  circuit evolution satisfies the stated laws at every time.
 
 ## DC motor
 
 An armature circuit (source `V`, resistance `R`, inductance `L`) drives through a gyrator of
 constant `k` a rotor of inertia `J` with viscous friction `b` and load torque `τ`. Two
 `1`-junctions (common current `i`, common angular velocity `ω`) are linked by the gyrator,
-whose efforts are `k ω` on the electrical side and `k i` on the mechanical side. The junction
-laws are `L i' = V - R i - k ω` and `J ω' = k i - b ω - τ`, and the stored energy is
-`(L i² + J ω²) / 2` (`dcMotorEnergy`). We prove:
+whose efforts entering the gyrator are `k ω` on the electrical side and `-(k i)` on the
+mechanical side. The junction laws are `L i' = V - R i - k ω` and
+`J ω' = k i - b ω - τ`. The stored energy is `(L i² + J ω²) / 2` (`dcMotorEnergy`). We prove:
 
 * `gyrator_power`: the gyrator conserves power;
 * `dcMotor_power_balance`: the power entering the six elements sums to zero;
 * `dcMotor_energy_balance`: the energy changes at the rate `V i - R i² - b ω² - τ ω`;
-* `deriv_dcMotorEnergy_le`: for `R, b ≥ 0`, it grows at most at the rate `V i - τ ω` of the
-  net supplied power.
+* `deriv_dcMotorEnergy_le`: the differential dissipation inequality for `R, b ≥ 0` bounds the
+  energy derivative by the net supplied power `V i - τ ω`.
 -/
 
 @[expose] public section
@@ -69,8 +71,9 @@ theorem rlc_energy_balance {L C R : ℝ} {V i v : ℝ → ℝ} {t i' v' : ℝ}
   refine h.congr_deriv ?_
   linear_combination i t * hL + v t * hC
 
-/-- **Passivity of a series RLC circuit.** With a nonnegative resistance, the stored energy
-grows at most at the rate of the supplied power `V i`. -/
+/-- **Differential dissipation inequality for a series RLC circuit.** When the circuit laws
+hold at the given time and the resistance is nonnegative, the stored energy derivative is at
+most the supplied power `V i`. -/
 theorem deriv_rlcEnergy_le {L C R : ℝ} {V i v : ℝ → ℝ} {t i' v' : ℝ} (hR : 0 ≤ R)
     (hi : HasDerivAt i i' t) (hv : HasDerivAt v v' t)
     (hL : L * i' = V t - R * i t - v t) (hC : C * v' = i t) :
@@ -78,8 +81,8 @@ theorem deriv_rlcEnergy_le {L C R : ℝ} {V i v : ℝ → ℝ} {t i' v' : ℝ} (
   rw [(rlc_energy_balance hi hv hL hC).deriv]
   linarith [mul_nonneg hR (mul_self_nonneg (i t))]
 
-/-- **Free decay of a series RLC circuit.** Without the source and with a nonnegative
-resistance, the stored energy decreases. -/
+/-- **Free decay of a series RLC circuit.** Without a source and with nonnegative
+resistance, the stored energy is nonincreasing when the circuit laws hold at every time. -/
 theorem antitone_rlcEnergy {L C R : ℝ} {i v i' v' : ℝ → ℝ} (hR : 0 ≤ R)
     (hi : ∀ t, HasDerivAt i (i' t) t) (hv : ∀ t, HasDerivAt v (v' t) t)
     (hL : ∀ t, L * i' t = -(R * i t) - v t) (hC : ∀ t, C * v' t = i t) :
@@ -124,8 +127,9 @@ theorem dcMotor_energy_balance {L J R b k : ℝ} {V τ i ω : ℝ → ℝ} {t i'
   refine h.congr_deriv ?_
   linear_combination i t * hL + ω t * hJ
 
-/-- **Passivity of a DC motor.** With nonnegative resistance and friction, the stored energy
-grows at most at the rate `V i - τ ω` of the net power supplied by the source and the load. -/
+/-- **Differential dissipation inequality for a DC motor.** When the motor equations hold at
+the given time and resistance and friction are nonnegative, the stored energy derivative is at
+most the net supplied power `V i - τ ω`. -/
 theorem deriv_dcMotorEnergy_le {L J R b k : ℝ} {V τ i ω : ℝ → ℝ} {t i' ω' : ℝ}
     (hR : 0 ≤ R) (hb : 0 ≤ b)
     (hi : HasDerivAt i i' t) (hω : HasDerivAt ω ω' t)

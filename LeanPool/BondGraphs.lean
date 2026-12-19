@@ -31,9 +31,10 @@ MSC: 94C05, 93C05, 53D17
 
 A bond graph describes a physical system as elements (storage, resistive, sources) exchanging
 power through bonds, each carrying a flow and an effort whose product is the power, and joined by
-a junction structure of `0`-junctions, `1`-junctions, transformers and gyrators. Its
-mathematical content is that the junction structure is a Dirac structure, and that a Dirac
-structure conserves power, which yields the energy balance of the system.
+a junction structure of `0`-junctions, `1`-junctions, transformers and gyrators. The junction
+elements below are Dirac structures, with gyrators modeled by skew-adjoint effort-from-flow
+maps. Power conservation for a Dirac structure gives the energy balance at a time when each
+storage element's energy derivative equals the power entering its bond.
 
 * `LeanPool.BondGraphs.Dirac`: Dirac structures on flows and efforts, power conservation, the
   dimension characterisation, Kirchhoff-type structures `K × Kᗮ`, and graphs of skew-adjoint
@@ -41,7 +42,7 @@ structure conserves power, which yields the energy balance of the system.
 * `LeanPool.BondGraphs.Junctions`: `0`- and `1`-junctions, transformers and gyrators, Kirchhoff
   networks of a linear map and Tellegen's theorem;
 * `LeanPool.BondGraphs.Energy`: the energy balance of a bond graph with storage, resistive and
-  source elements, passivity, conservation and dissipation;
+  source elements, a differential dissipation inequality, conservation and monotonicity;
 * `LeanPool.BondGraphs.Examples`: the series RLC circuit and the DC motor.
 
 References: A. van der Schaft, D. Jeltsema, *Port-Hamiltonian Systems Theory: An Introductory

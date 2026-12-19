@@ -2,20 +2,23 @@
 version: v0.4
 project:
   name: Bond graphs, Dirac structures and energy balance
-  description: On a finite-dimensional real inner product space of flows, with efforts identified with
-    flows by the inner product, a constant Dirac structure is a subspace of flow-effort
-    pairs equal to its orthogonal for the symmetric power pairing. Every Dirac structure
-    conserves power, and a subspace is Dirac exactly when power vanishes on it and its
-    dimension is that of the flow space. The subspace with flows in K and efforts in L is
-    Dirac exactly when L is the orthogonal of K, and the graph of a linear map, in either
-    direction, is Dirac exactly when the map is skew-adjoint. The junctions of a bond graph
-    (0-junctions, 1-junctions, transformers, gyrators) and Kirchhoff networks (current law A
-    f = 0, voltage law e in the range of the adjoint of A) are Dirac structures, and
-    Tellegen's theorem holds. For a power-conserving junction structure joining storage,
-    resistive and source elements, the stored energy changes at the rate of minus the
-    dissipated power minus the power absorbed by the sources, which gives passivity,
-    conservation in isolated lossless graphs, and decay without sources. The series RLC
-    circuit and the DC motor are worked out.
+  description: A constant Dirac structure on a real inner product space is a subspace of
+    flow-effort pairs equal to its orthogonal for the symmetric power pairing. In finite
+    dimension the inner product identifies the effort space with the full dual. Every
+    Dirac structure conserves power. In finite dimension a subspace is Dirac exactly when
+    power vanishes on it and its dimension equals that of the flow space, and the product
+    of two subspaces K and L is Dirac exactly when L is the orthogonal of K. The graph of a
+    linear map in either direction is Dirac exactly when the map is skew-adjoint.
+    Zero- and one-junctions, transformers, gyrators with a skew-adjoint effort-from-flow
+    map, and finite-dimensional Kirchhoff networks are Dirac structures. The Kirchhoff
+    specialization of Mathlib's kernel–adjoint orthogonality gives Tellegen's theorem.
+    At any time when the junction conserves power and every storage element's energy
+    derivative equals the power on its bond, the stored energy changes at the rate of minus
+    the power into the resistive and source bonds. If the resistors dissipate at that time,
+    this gives a differential dissipation inequality. When junction power conservation
+    and the storage laws hold at every time, the energy is constant if all bonds are storage
+    bonds, and nonincreasing if there are no sources and the resistors dissipate at every
+    time. The series RLC circuit and the DC motor are worked out.
   authors:
   - Michel Hua
   license: Apache-2.0
