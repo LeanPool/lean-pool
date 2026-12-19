@@ -21,20 +21,14 @@ The upper bound is the Donsker–Varadhan inequality. The bound is approached by
 the one-sided truncations `min f m`: `e^{min f m} |f| ≤ e^m e^f + 1`, so `f` is integrable under
 them, and `E_Q[f] - H(Q | P) ≥ E_Q[min f m] - H(Q | P) = log E_P[e^{min f m}] → log E_P[e^f]`.
 
-**Marked point processes.** The Girsanov–Poisson laws with bounded factors have densities
-`(dμ₀'/dμ₀)(ω₀) · Λ(ω)` with `Λ` bounded above and below, so the tilted law of `min f m`, whose
-density is not bounded below, is in general not of this form. We use instead the two-sided
-truncations `fₙ = max (min f n) (-n)`, which are bounded, so that their tilted laws `Pₙ` are
-Girsanov–Poisson laws with bounded factors
+**Marked point processes.** We use the two-sided truncations `fₙ = max (min f n) (-n)`.
+Their tilted laws `Pₙ` have bounded densities and are Girsanov–Poisson laws with bounded factors
 (`exists_integral_sub_toReal_klDiv_sub_lintegral_klFun_eq_log_integral_exp`). Under the
 hypothesis `f ∈ L¹(P)`, `f` is `Pₙ`-integrable (the density of `Pₙ` is at most `e^{2n}`), and
 since `e^{fₙ} (f - fₙ) ≥ -e^{-n} |f|`,
 `log E_P[e^{fₙ}] - e^{-n} E_P|f| / E_P[e^{fₙ}] ≤ E_{Pₙ}[f] - H(Pₙ | P) ≤ log E_P[e^f]`,
-and both bounds tend to `log E_P[e^f]`. The admissible set is restricted to the laws `P'ʸ` under
-which `f` is integrable. Given `E_P[e^f] < ∞`, `f ∈ L¹(P)` means `E_P[f⁻] < ∞`. For a
-deterministic initial point (not formalised here) the hypothesis cannot be dropped: every `P'ʸ`
-then has a density bounded above and below with respect to `P`, so if `E_P[f⁻] = ∞` no `P'ʸ`
-integrates `f` and the admissible set is empty.
+and both bounds tend to `log E_P[e^f]`. The admissible set is restricted to laws `P'ʸ` under
+which `f` is integrable. Here `f ∈ L¹(P)` controls the lower truncation error.
 
 ## Main results
 
