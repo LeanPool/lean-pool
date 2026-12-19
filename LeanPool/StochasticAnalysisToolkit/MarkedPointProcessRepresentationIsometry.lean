@@ -209,8 +209,9 @@ theorem setIntegral_sq_stopped_sub_markedTailMean_le {h : ℝ≥0∞ × E → �
   rw [e, hmc]
   nlinarith [mul_nonneg (sq_nonneg (m c)) hSc]
 
-/-- **The one-point isometry, without positive survival**. Let `G` be a finite measure on `[0, ∞] × E` without atoms at finite times, `h` measurable with `h` and
-`h²` `G`-integrable, `m` its tail mean and `M_t = h(T, Z)` if `T ≤ t`, `M_t = m(t)` otherwise.
+/-- **The one-point isometry, without positive survival**. Let `G` be a finite measure on
+`[0, ∞] × E` without atoms at finite times, `h` measurable with `h` and `h²` `G`-integrable,
+`m` its tail mean and `M_t = h(T, Z)` if `T ≤ t`, `M_t = m(t)` otherwise.
 For all `c ≤ t < ∞`,
 `∫_{(c, ∞] × E} (M_t - m(c))² dG = ∫_{(c, t] × E} (h(s, z) - m(s))² G(ds, dz)` (lower integrals).
 When `G((t, ∞] × E) = 0`, this follows from the case of positive survival
@@ -514,8 +515,9 @@ theorem lintegral_sq_mppCompensatedIntegral_mppStratumIntegrand_le (hT : ∀ n, 
     change ∫⁻ q, ENNReal.ofReal (mppStratumIncrement T Z P n g t (y, q) ^ 2) ∂(κ y) ≤ _
     simp only [e, lintegral_zero, zero_le]
 
-/-- **Isometry on one stratum**. Let `(Tₙ, Zₙ)` be a marked point process with increasing points, `Gₙ(Yₙ)` the conditional law of the next point, without atoms at
-finite times, `g` measurable with `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` square integrable, and `Wₙ` the stratum
+/-- **Isometry on one stratum**. Let `(Tₙ, Zₙ)` be a marked point process with increasing points,
+`Gₙ(Yₙ)` the conditional law of the next point, without atoms at finite times,
+`g` measurable with `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` square integrable, and `Wₙ` the stratum
 integrand of `g`. For every `t < ∞`,
 `E[(∫_{[0, t] × E} Wₙ d(ξ - ν))²] = E ∫_{[0, t] × E} Wₙ² dν`. Unlike
 `lintegral_sq_mppCompensatedIntegral_mppStratumIntegrand`, no positivity of the conditional
@@ -875,6 +877,33 @@ variable {E Ω : Type*} [MeasurableSpace E] [StandardBorelSpace E] [Nonempty E]
   {mΩ : MeasurableSpace Ω} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} {P : Measure Ω}
   [IsFiniteMeasure P]
 
+private theorem setLIntegral_sq_sub_eq_lintegral_sq_mppGluedIntegrand
+    (hT₀ : Measurable (T 0)) (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
+    (gs : ∀ k, (Fin (k + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ)
+    (hexpl : ∀ᵐ ω ∂P, Tendsto (fun n => T n ω) atTop (𝓝 ⊤))
+    (hint : ∀ᵐ ω ∂P, ∀ k t, t ≠ ⊤ →
+      IntegrableOn (fun q : ℝ≥0∞ × E => mppStratumIntegrand T Z P k (gs k) ((q.1, ω), q.2))
+        (Iic t ×ˢ univ) (mppCounting T Z ω) ∧
+      IntegrableOn (fun q : ℝ≥0∞ × E => mppStratumIntegrand T Z P k (gs k) ((q.1, ω), q.2))
+        (Iic t ×ˢ univ) (mppCompensator T Z P ω))
+    {t : ℝ≥0∞} (ht : t ≠ ⊤) {M initial : Ω → ℝ}
+    (hrep : ∀ᵐ ω ∂P, T 0 ω ≤ t → M ω = initial ω +
+      mppCompensatedIntegral T Z P (mppGluedIntegrand T Z P gs) (Iic t ×ˢ univ) ω) :
+    ∫⁻ ω in {ω | T 0 ω ≤ t}, ENNReal.ofReal ((M ω - initial ω) ^ 2) ∂P =
+      ∫⁻ ω, ENNReal.ofReal
+        (mppCompensatedIntegral T Z P (mppGluedIntegrand T Z P gs) (Iic t ×ˢ univ) ω ^ 2) ∂P := by
+  rw [← lintegral_indicator (measurableSet_le hT₀ measurable_const)]
+  refine lintegral_congr_ae ?_
+  filter_upwards [hrep, hexpl, hint] with ω hr hω hI
+  by_cases h0 : T 0 ω ≤ t
+  · rw [indicator_of_mem (show ω ∈ {ω | T 0 ω ≤ t} from h0), hr h0, add_sub_cancel_left]
+  · rw [indicator_of_notMem (show ω ∉ {ω | T 0 ω ≤ t} from h0)]
+    obtain ⟨n, hn⟩ := exists_lt_mppTime_succ_of_tendsto hω ht
+    rw [mppCompensatedIntegral_mppGluedIntegrand_eq_sum hinc gs hn fun k _ => hI k t ht,
+      Finset.sum_eq_zero fun k _ => mppCompensatedIntegral_mppStratumIntegrand_of_lt k (gs k)
+        ((not_le.1 h0).trans_le (mppTime_le_of_mem_mppIncreasing (hinc ω) (Nat.zero_le k)))]
+    simp
+
 /-- **The partial sums of the stratum integrals are bounded**, pathwise: if on each stratum the
 explicit martingale is its value at `Tₖ` plus the stratum integral, if its value at `Tₖ₊₁` is the
 terminal value of the previous stratum, and if `|gₖ| ≤ C`, then
@@ -979,27 +1008,10 @@ theorem exists_condExp_mppRepresentation_isometry (hT : ∀ n, Measurable (T n))
       HasFiniteIntegral.of_bounded (C := C ^ 2) (ae_of_all _ fun x => by
         rw [Real.norm_eq_abs, abs_pow]
         exact pow_le_pow_left₀ (abs_nonneg _) (hgC' k _) 2)⟩
-  have hexists : ∀ ω, Tendsto (fun n => T n ω) atTop (𝓝 ⊤) → ∀ t, t ≠ ⊤ →
-      ∃ n, t < T (n + 1) ω := fun ω hω t ht => by
-    obtain ⟨N, hN⟩ := (hω.eventually_const_lt (lt_top_iff_ne_top.2 ht)).exists_forall_of_atTop
-    exact ⟨N, hN (N + 1) (Nat.le_succ N)⟩
   have hint := ae_all_iff.2 fun k =>
     ae_integrableOn_mppStratumIntegrand hT hZ hinc k (hgm k) (hgC k) (hatom k)
   have hW := abs_mppGluedIntegrand_le (Z := Z) (P := P) hinc hgC'
-  have hWi : ∀ᵐ ω ∂P, ∀ t, t ≠ ⊤ →
-      IntegrableOn (fun q : ℝ≥0∞ × E => mppGluedIntegrand T Z P gs ((q.1, ω), q.2))
-        (Iic t ×ˢ univ) (mppCounting T Z ω) ∧
-      IntegrableOn (fun q : ℝ≥0∞ × E => mppGluedIntegrand T Z P gs ((q.1, ω), q.2))
-        (Iic t ×ˢ univ) (mppCompensator T Z P ω) := by
-    filter_upwards [hexpl, hint] with ω hω hI t ht
-    obtain ⟨n, hn⟩ := hexists ω hω t ht
-    have hS : MeasurableSet (Iic t ×ˢ (univ : Set E)) := measurableSet_Iic.prod MeasurableSet.univ
-    have hEq : EqOn
-        (fun q => ∑ k ∈ Finset.range (n + 1), mppStratumIntegrand T Z P k (gs k) ((q.1, ω), q.2))
-        (fun q : ℝ≥0∞ × E => mppGluedIntegrand T Z P gs ((q.1, ω), q.2)) (Iic t ×ˢ univ) :=
-      fun q hq => (mppGluedIntegrand_eq_sum hinc gs (lt_of_le_of_lt hq.1 hn)).symm
-    exact ⟨IntegrableOn.congr_fun (integrable_finsetSum _ fun k _ => (hI k t ht).1) hEq hS,
-      IntegrableOn.congr_fun (integrable_finsetSum _ fun k _ => (hI k t ht).2) hEq hS⟩
+  have hWi := ae_integrableOn_mppGluedIntegrand hinc gs hexpl hint
   -- the representation
   have hrep : ∀ t, t ≠ ⊤ → ∀ᵐ ω ∂P, T 0 ω ≤ t →
       (P[h | mppFiltration hT hZ t]) ω =
@@ -1021,7 +1033,7 @@ theorem exists_condExp_mppRepresentation_isometry (hT : ∀ n, Measurable (T n))
         (comap_mppHist_le hT hZ (n + 1)),
       ae_all_iff.2 fun n => ae_mppRepIntegral_eq_sum hT hZ hinc hgm hcons n]
       with ω hω hI hrep hB hF hM0 hσ hσσ hsum h0
-    obtain ⟨n, hn⟩ := hexists ω hω t ht
+    obtain ⟨n, hn⟩ := exists_lt_mppTime_succ_of_tendsto hω ht
     have hT0 : T 0 ω ≠ ⊤ := ne_top_of_le_ne_top ht h0
     rw [hB n hn, ← hF n, hrep n h0, hM0 n hT0, hσ n, hσσ n, hsum n t,
       mppCompensatedIntegral_mppGluedIntegrand_eq_sum hinc gs hn fun k _ => hI k t ht]
@@ -1051,7 +1063,7 @@ theorem exists_condExp_mppRepresentation_isometry (hT : ∀ n, Measurable (T n))
         atTop (𝓝 (ENNReal.ofReal (mppCompensatedIntegral T Z P (mppGluedIntegrand T Z P gs)
           (Iic t ×ˢ univ) ω ^ 2))) := by
       filter_upwards [hexpl, hint] with ω hω hI
-      obtain ⟨n, hn⟩ := hexists ω hω t ht
+      obtain ⟨n, hn⟩ := exists_lt_mppTime_succ_of_tendsto hω ht
       refine tendsto_atTop_of_eventually_const (i₀ := n + 1) fun N hN => ?_
       rw [mppCompensatedIntegral_mppGluedIntegrand_eq_sum hinc gs hn fun k _ => hI k t ht,
         Finset.sum_subset (Finset.range_mono hN) fun k hk hk' => ?_]
@@ -1079,17 +1091,8 @@ theorem exists_condExp_mppRepresentation_isometry (hT : ∀ n, Measurable (T n))
         (Finset.range N) ht) hsum
   refine ⟨mppGluedIntegrand T Z P gs, measurable_mppGluedIntegrand hT hZ hinc hgm, hW, hWi,
     hrep, hiso, fun t ht => ?_⟩
-  rw [← lintegral_indicator (measurableSet_le (hT 0) measurable_const), ← hiso t ht]
-  refine lintegral_congr_ae ?_
-  filter_upwards [hrep t ht, hexpl, hint] with ω hr hω hI
-  by_cases h0 : T 0 ω ≤ t
-  · rw [indicator_of_mem (show ω ∈ {ω | T 0 ω ≤ t} from h0), hr h0, add_sub_cancel_left]
-  · rw [indicator_of_notMem (show ω ∉ {ω | T 0 ω ≤ t} from h0)]
-    obtain ⟨n, hn⟩ := hexists ω hω t ht
-    rw [mppCompensatedIntegral_mppGluedIntegrand_eq_sum hinc gs hn fun k _ => hI k t ht,
-      Finset.sum_eq_zero fun k _ => mppCompensatedIntegral_mppStratumIntegrand_of_lt k (gs k)
-        ((not_le.1 h0).trans_le (mppTime_le_of_mem_mppIncreasing (hinc ω) (Nat.zero_le k)))]
-    simp
+  exact (setLIntegral_sq_sub_eq_lintegral_sq_mppGluedIntegrand
+    (hT 0) hinc gs hexpl hint ht (hrep t ht)).trans (hiso t ht)
 
 /-- **Bounded martingales: representation and isometry**. Under the hypotheses of
 `exists_condExp_mppRepresentation_isometry`, if
@@ -1315,26 +1318,9 @@ theorem exists_condExp_mppRepresentation_isometry_of_memLp (hT : ∀ n, Measurab
     fun k => ((hh.condExp (m := MeasurableSpace.comap (mppHist T Z (k + 1)) inferInstance)
       one_le_two).integrable_sq).congr (by filter_upwards [hgeq k] with ω hω; rw [hω])
   have hcons := ae_mppPrevIntegrand_eq_of_condExp_of_integrable hT hZ hgm hgeq
-  have hexists : ∀ ω, Tendsto (fun n => T n ω) atTop (𝓝 ⊤) → ∀ t, t ≠ ⊤ →
-      ∃ n, t < T (n + 1) ω := fun ω hω t ht => by
-    obtain ⟨N, hN⟩ := (hω.eventually_const_lt (lt_top_iff_ne_top.2 ht)).exists_forall_of_atTop
-    exact ⟨N, hN (N + 1) (Nat.le_succ N)⟩
   have hint := ae_all_iff.2 fun k =>
     ae_integrableOn_mppStratumIntegrand_of_integrable hT hZ hinc k (hgm k) (hgi k) (hatom k)
-  have hWi : ∀ᵐ ω ∂P, ∀ t, t ≠ ⊤ →
-      IntegrableOn (fun q : ℝ≥0∞ × E => mppGluedIntegrand T Z P gs ((q.1, ω), q.2))
-        (Iic t ×ˢ univ) (mppCounting T Z ω) ∧
-      IntegrableOn (fun q : ℝ≥0∞ × E => mppGluedIntegrand T Z P gs ((q.1, ω), q.2))
-        (Iic t ×ˢ univ) (mppCompensator T Z P ω) := by
-    filter_upwards [hexpl, hint] with ω hω hI t ht
-    obtain ⟨n, hn⟩ := hexists ω hω t ht
-    have hS : MeasurableSet (Iic t ×ˢ (univ : Set E)) := measurableSet_Iic.prod MeasurableSet.univ
-    have hEq : EqOn
-        (fun q => ∑ k ∈ Finset.range (n + 1), mppStratumIntegrand T Z P k (gs k) ((q.1, ω), q.2))
-        (fun q : ℝ≥0∞ × E => mppGluedIntegrand T Z P gs ((q.1, ω), q.2)) (Iic t ×ˢ univ) :=
-      fun q hq => (mppGluedIntegrand_eq_sum hinc gs (lt_of_le_of_lt hq.1 hn)).symm
-    exact ⟨IntegrableOn.congr_fun (integrable_finsetSum _ fun k _ => (hI k t ht).1) hEq hS,
-      IntegrableOn.congr_fun (integrable_finsetSum _ fun k _ => (hI k t ht).2) hEq hS⟩
+  have hWi := ae_integrableOn_mppGluedIntegrand hinc gs hexpl hint
   -- the pathwise facts on the strata
   have hRk := ae_all_iff.2 fun k => ae_mppStratum_representation_of_integrable hT hZ hinc k
     (hgm k) (hgi k) (hatom k)
@@ -1356,7 +1342,7 @@ theorem exists_condExp_mppRepresentation_isometry_of_memLp (hT : ∀ n, Measurab
       with ω hω hI hB hF hS hR hM hC h0 hT0le
     have hT0 : T 0 ω ≠ ⊤ := ne_top_of_le_ne_top ht hT0le
     classical
-    have hex : ∃ n, t < T (n + 1) ω := hexists ω hω t ht
+    have hex : ∃ n, t < T (n + 1) ω := exists_lt_mppTime_succ_of_tendsto hω ht
     have hn : t < T (Nat.find hex + 1) ω := Nat.find_spec hex
     have hnle : T (Nat.find hex) ω ≤ t := by
       rcases Nat.eq_zero_or_pos (Nat.find hex) with h0' | hpos
@@ -1481,7 +1467,7 @@ theorem exists_condExp_mppRepresentation_isometry_of_memLp (hT : ∀ n, Measurab
     · simp_rw [← Finset.sum_Ico_eq_sub _ hNM]
       exact hstop _
     · filter_upwards [hexpl, hint] with ω hω hI
-      obtain ⟨n, hn⟩ := hexists ω hω t ht
+      obtain ⟨n, hn⟩ := exists_lt_mppTime_succ_of_tendsto hω ht
       refine tendsto_atTop_of_eventually_const (i₀ := n + 1) fun N hN => ?_
       rw [mppCompensatedIntegral_mppGluedIntegrand_eq_sum hinc gs hn fun k _ => hI k t ht,
         Finset.sum_subset (Finset.range_mono hN) fun k hk hk' => ?_]
@@ -1490,17 +1476,8 @@ theorem exists_condExp_mppRepresentation_isometry_of_memLp (hT : ∀ n, Measurab
         (hn.trans_le (mppTime_le_of_mem_mppIncreasing (hinc ω) hk'))
   refine ⟨mppGluedIntegrand T Z P gs, measurable_mppGluedIntegrand hT hZ hinc hgm, hWi,
     hrep, hiso, fun t ht => ?_⟩
-  rw [← lintegral_indicator (measurableSet_le (hT 0) measurable_const), ← hiso t ht]
-  refine lintegral_congr_ae ?_
-  filter_upwards [hrep t ht, hexpl, hint] with ω hr hω hI
-  by_cases h0 : T 0 ω ≤ t
-  · rw [indicator_of_mem (show ω ∈ {ω | T 0 ω ≤ t} from h0), hr h0, add_sub_cancel_left]
-  · rw [indicator_of_notMem (show ω ∉ {ω | T 0 ω ≤ t} from h0)]
-    obtain ⟨n, hn⟩ := hexists ω hω t ht
-    rw [mppCompensatedIntegral_mppGluedIntegrand_eq_sum hinc gs hn fun k _ => hI k t ht,
-      Finset.sum_eq_zero fun k _ => mppCompensatedIntegral_mppStratumIntegrand_of_lt k (gs k)
-        ((not_le.1 h0).trans_le (mppTime_le_of_mem_mppIncreasing (hinc ω) (Nat.zero_le k)))]
-    simp
+  exact (setLIntegral_sq_sub_eq_lintegral_sq_mppGluedIntegrand
+    (hT 0) hinc gs hexpl hint ht (hrep t ht)).trans (hiso t ht)
 
 end SquareIntegrable
 

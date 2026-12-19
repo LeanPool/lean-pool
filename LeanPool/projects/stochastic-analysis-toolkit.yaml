@@ -78,15 +78,15 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   infinity, a law locally absolutely continuous on the histories is obtained by transforming
   those kernels and using its own initial law. For a marked Poisson law and its Girsanov transform
   with finite mark intensity, a common initial law of (T_0, Z_0), and a predictable factor bounded
-  above and away from zero, the files prove Girsanov's theorem at stopping times and Kakutani's
-  dichotomy on F_∞. For a deterministic factor φ and a deterministic first time s₀, P^φ and P
+  above and away from zero, the files prove Girsanov's theorem at stopping times and Hellinger
+  criteria on F_∞. For a deterministic factor φ and a deterministic first time s₀, P^φ and P
   are equivalent or mutually singular according as ∫_{(s₀, ∞] × E} (√φ - 1)² dt ν(dz) is finite
-  or infinite. For a random factor, they are equivalent iff the Hellinger integral over times
-  strictly after T_0 is finite almost surely under both laws. They also treat changes of marks and
-  their quasi-invariance, the relative entropy of Girsanov transforms on the full canonical path
-  space, a variational formula of Donsker–Varadhan type with random predictable factors, the
-  Donsker–Varadhan formula for functions unbounded below, and the convergence of relative
-  entropies along increasing observations.
+  or infinite. For a random factor, the Kabanov–Liptser–Shiryaev criterion gives equivalence iff the
+  Hellinger integral over times strictly after T_0 is finite almost surely under both laws.
+  The files also treat changes of marks and their quasi-invariance, relative entropy of Girsanov
+  transforms on the full canonical path space, a variational formula of Donsker–Varadhan type
+  with random predictable factors, the Donsker–Varadhan formula for functions unbounded below,
+  and the convergence of relative entropies along increasing observations.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:

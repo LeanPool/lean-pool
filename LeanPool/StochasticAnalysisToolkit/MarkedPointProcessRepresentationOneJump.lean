@@ -415,7 +415,6 @@ theorem abs_markedTailMean_le [IsFiniteMeasure G] {h : ℝ≥0∞ × E → ℝ} 
 theorem markedHazard_Ioc_prod_lt_top [IsFiniteMeasure G] (hatom : ∀ t ≠ ⊤, G ({t} ×ˢ univ) = 0)
     {c t : ℝ≥0∞} (ht : t ≠ ⊤) (hS : G (Ioi t ×ˢ univ) ≠ 0) :
     markedHazard G (Ioc c t ×ˢ univ) < ⊤ := by
-  have hA : MeasurableSet (Ioc c t ×ˢ (univ : Set E)) := measurableSet_Ioc.prod MeasurableSet.univ
   rw [← setLIntegral_one, setLIntegral_markedHazard_Ioc_prod hatom ht measurable_const]
   calc ∫⁻ q in Ioc c t ×ˢ univ, 1 * (G (Ioi q.1 ×ˢ univ))⁻¹ ∂G
       ≤ ∫⁻ _ in Ioc c t ×ˢ univ, (G (Ioi t ×ˢ univ))⁻¹ ∂G := by
@@ -426,6 +425,177 @@ theorem markedHazard_Ioc_prod_lt_top [IsFiniteMeasure G] (hatom : ∀ t ≠ ⊤,
         rw [setLIntegral_const]
         exact ENNReal.mul_lt_top (ENNReal.inv_lt_top.2 (pos_iff_ne_zero.2 hS)) (measure_lt_top _ _)
 
+/-- `|m(s)| ≤ ∫ |h| dG / G((t, ∞] × E)` for `s ≤ t`, when `G((t, ∞] × E) > 0`. -/
+theorem abs_markedTailMean_le_of_le [IsFiniteMeasure G] {h : ℝ≥0∞ × E → ℝ}
+    (hh : Integrable h G) {s t : ℝ≥0∞} (hst : s ≤ t) (hS : G (Ioi t ×ˢ univ) ≠ 0) :
+    |markedTailMean G h s| ≤ (∫ q, |h q| ∂G) / (G (Ioi t ×ˢ univ)).toReal := by
+  have hSt : 0 < (G (Ioi t ×ˢ univ)).toReal := ENNReal.toReal_pos hS (measure_ne_top _ _)
+  have hSs : (G (Ioi t ×ˢ univ)).toReal ≤ (G (Ioi s ×ˢ univ)).toReal :=
+    ENNReal.toReal_mono (measure_ne_top _ _)
+      (measure_mono (prod_mono (Ioi_subset_Ioi hst) subset_rfl))
+  rw [markedTailMean, abs_div, ENNReal.abs_toReal]
+  have hN : |∫ q in Ioi s ×ˢ univ, h q ∂G| ≤ ∫ q, |h q| ∂G :=
+    abs_integral_le_integral_abs.trans
+      (setIntegral_le_integral hh.abs (ae_of_all _ fun q => abs_nonneg _))
+  calc |∫ q in Ioi s ×ˢ univ, h q ∂G| / (G (Ioi s ×ˢ univ)).toReal
+      ≤ (∫ q, |h q| ∂G) / (G (Ioi s ×ˢ univ)).toReal :=
+        div_le_div_of_nonneg_right hN (hSt.le.trans hSs)
+    _ ≤ (∫ q, |h q| ∂G) / (G (Ioi t ×ˢ univ)).toReal :=
+        div_le_div_of_nonneg_left (integral_nonneg fun q => abs_nonneg _) hSt hSs
+
+/-- An integrable function is integrable for the hazard measure on `(c, t] × E`, `t < ∞`, when
+`G((t, ∞] × E) > 0`: there the hazard measure is `G` divided by at least `G((t, ∞] × E)`. -/
+theorem integrableOn_markedHazard_Ioc_prod
+    (hatom : ∀ t ≠ ⊤, G ({t} ×ˢ univ) = 0) {h : ℝ≥0∞ × E → ℝ} (hhm : Measurable h)
+    (hh : Integrable h G) {c t : ℝ≥0∞} (ht : t ≠ ⊤) (hS : G (Ioi t ×ˢ univ) ≠ 0) :
+    IntegrableOn h (Ioc c t ×ˢ univ) (markedHazard G) := by
+  refine ⟨hhm.aestronglyMeasurable, ?_⟩
+  rw [HasFiniteIntegral, setLIntegral_markedHazard_Ioc_prod hatom ht hhm.eNorm]
+  calc ∫⁻ q in Ioc c t ×ˢ univ, ‖h q‖ₑ * (G (Ioi q.1 ×ˢ univ))⁻¹ ∂G
+      ≤ ∫⁻ q in Ioc c t ×ˢ univ, ‖h q‖ₑ * (G (Ioi t ×ˢ univ))⁻¹ ∂G := by
+        refine setLIntegral_mono (hhm.eNorm.mul_const _) fun q hq => ?_
+        gcongr
+        exact hq.1.2
+    _ ≤ (∫⁻ q, ‖h q‖ₑ ∂G) * (G (Ioi t ×ˢ univ))⁻¹ := by
+        rw [lintegral_mul_const _ hhm.eNorm]
+        gcongr
+        exact Measure.restrict_le_self
+    _ < ⊤ := ENNReal.mul_lt_top hh.2 (ENNReal.inv_lt_top.2 (pos_iff_ne_zero.2 hS))
+
+/-- The tail mean of an integrable function is integrable for the hazard measure on
+`(c, t] × E`, `t < ∞`, when `G((t, ∞] × E) > 0`. -/
+theorem integrableOn_markedTailMean_markedHazard [IsFiniteMeasure G]
+    (hatom : ∀ t ≠ ⊤, G ({t} ×ˢ univ) = 0) {h : ℝ≥0∞ × E → ℝ} (hhm : Measurable h)
+    (hh : Integrable h G) {c t : ℝ≥0∞} (ht : t ≠ ⊤) (hS : G (Ioi t ×ˢ univ) ≠ 0) :
+    IntegrableOn (fun q : ℝ≥0∞ × E => markedTailMean G h q.1) (Ioc c t ×ˢ univ)
+      (markedHazard G) :=
+  Measure.integrableOn_of_bounded (markedHazard_Ioc_prod_lt_top hatom ht hS).ne
+    ((measurable_markedTailMean hhm).comp measurable_fst).aestronglyMeasurable
+    (M := (∫ q, |h q| ∂G) / (G (Ioi t ×ˢ univ)).toReal)
+    (ae_restrict_of_forall_mem (measurableSet_Ioc.prod MeasurableSet.univ) fun _q hq =>
+      (Real.norm_eq_abs _).trans_le (abs_markedTailMean_le_of_le hh hq.1.2 hS))
+
+/-- The one-jump identity for a nonnegative integrable function, in the form
+`∫_{(c, t] × E} m dL + m(c) = ∫_{(c, t] × E} h dL + m(t)`. -/
+theorem setIntegral_markedTailMean_add_of_nonneg [IsFiniteMeasure G]
+    (hatom : ∀ t ≠ ⊤, G ({t} ×ˢ univ) = 0) {h : ℝ≥0∞ × E → ℝ} (hhm : Measurable h)
+    (hh : Integrable h G) (h0 : ∀ q, 0 ≤ h q) {c t : ℝ≥0∞} (hct : c ≤ t) (ht : t ≠ ⊤)
+    (hS : G (Ioi t ×ˢ univ) ≠ 0) :
+    ∫ q in Ioc c t ×ˢ univ, markedTailMean G h q.1 ∂(markedHazard G) + markedTailMean G h c =
+      ∫ q in Ioc c t ×ˢ univ, h q ∂(markedHazard G) + markedTailMean G h t := by
+  set A : Set (ℝ≥0∞ × E) := Ioc c t ×ˢ univ with hAdef
+  have hA : MeasurableSet A := measurableSet_Ioc.prod MeasurableSet.univ
+  have hSpos : ∀ s, s ≤ t → 0 < (G (Ioi s ×ˢ univ)).toReal := fun s hs =>
+    ENNReal.toReal_pos (fun h0 => hS (measure_mono_null (prod_mono (Ioi_subset_Ioi hs)
+      subset_rfl) h0)) (measure_ne_top _ _)
+  have hmpos : ∀ s, 0 ≤ markedTailMean G h s := fun s =>
+    div_nonneg (setIntegral_nonneg (measurableSet_Ioi.prod MeasurableSet.univ) fun q _ => h0 q)
+      ENNReal.toReal_nonneg
+  set h' : ℝ≥0∞ × E → ℝ≥0∞ := fun q => ENNReal.ofReal (h q) with hh'def
+  have hh' : Measurable h' := ENNReal.measurable_ofReal.comp hhm
+  have htail : ∀ s, s ≤ t → (∫⁻ u in Ioi s ×ˢ univ, h' u ∂G) * (G (Ioi s ×ˢ univ))⁻¹ =
+      ENNReal.ofReal (markedTailMean G h s) := by
+    intro s hs
+    have e1 : ∫⁻ u in Ioi s ×ˢ univ, h' u ∂G = ENNReal.ofReal (∫ u in Ioi s ×ˢ univ, h u ∂G) :=
+      (ofReal_integral_eq_lintegral_ofReal hh.integrableOn (ae_of_all _ h0)).symm
+    have e2 : (G (Ioi s ×ˢ univ))⁻¹ = ENNReal.ofReal ((G (Ioi s ×ˢ univ)).toReal⁻¹) := by
+      rw [ENNReal.ofReal_inv_of_pos (hSpos s hs), ENNReal.ofReal_toReal (measure_ne_top _ _)]
+    rw [e1, e2, ← ENNReal.ofReal_mul (setIntegral_nonneg (measurableSet_Ioi.prod
+      MeasurableSet.univ) fun q _ => h0 q), markedTailMean, div_eq_mul_inv]
+  have hmi : Integrable (fun q : ℝ≥0∞ × E => markedTailMean G h q.1)
+      ((markedHazard G).restrict A) :=
+    integrableOn_markedTailMean_markedHazard hatom hhm hh ht hS
+  have hhi : Integrable h ((markedHazard G).restrict A) :=
+    integrableOn_markedHazard_Ioc_prod hatom hhm hh ht hS
+  have key := setLIntegral_markedHazard_tailMean_add hatom hh' hct ht hS
+  rw [setLIntegral_congr_fun hA (fun q hq => htail q.1 hq.1.2), htail c hct, htail t le_rfl,
+    ← ofReal_integral_eq_lintegral_ofReal hmi (ae_of_all _ fun q => hmpos q.1),
+    hh'def, ← ofReal_integral_eq_lintegral_ofReal hhi (ae_of_all _ h0),
+    ← ENNReal.ofReal_add (setIntegral_nonneg hA fun q _ => hmpos q.1) (hmpos c),
+    ← ENNReal.ofReal_add (setIntegral_nonneg hA fun q _ => h0 q) (hmpos t),
+    ENNReal.ofReal_eq_ofReal_iff (add_nonneg (setIntegral_nonneg hA fun q _ => hmpos q.1)
+      (hmpos c)) (add_nonneg (setIntegral_nonneg hA fun q _ => h0 q) (hmpos t))] at key
+  exact key
+
+/-- **The tail mean of one point, integrable case** (Chou–Meyer 1975). Let `G` be a finite
+measure on `[0, ∞] × E` without atoms in time, `L_G` its hazard measure, `h` measurable and
+`G`-integrable, and `m(t) = E[h(T, Z) | T > t]` (`markedTailMean`). For `c ≤ t < ∞` with
+`G((t, ∞] × E) > 0`, `m(t) = m(c) - ∫_{(c, t] × E} (h(s, z) - m(s)) L_G(ds, dz)`. -/
+theorem markedTailMean_eq_sub_setIntegral_of_integrable [IsFiniteMeasure G]
+    (hatom : ∀ t ≠ ⊤, G ({t} ×ˢ univ) = 0) {h : ℝ≥0∞ × E → ℝ} (hhm : Measurable h)
+    (hh : Integrable h G) {c t : ℝ≥0∞} (hct : c ≤ t) (ht : t ≠ ⊤)
+    (hS : G (Ioi t ×ˢ univ) ≠ 0) :
+    markedTailMean G h t = markedTailMean G h c -
+      ∫ q in Ioc c t ×ˢ univ, (h q - markedTailMean G h q.1) ∂(markedHazard G) := by
+  set hp : ℝ≥0∞ × E → ℝ := fun q => max (h q) 0 with hpdef
+  set hn : ℝ≥0∞ × E → ℝ := fun q => max (-h q) 0 with hndef
+  have hpm : Measurable hp := hhm.max measurable_const
+  have hnm : Measurable hn := hhm.neg.max measurable_const
+  have hpi : Integrable hp G := hh.pos_part
+  have hni : Integrable hn G := hh.neg_part
+  have hsplit : ∀ q, h q = hp q - hn q := fun q => (max_zero_sub_max_neg_zero_eq_self (h q)).symm
+  have hm : ∀ s, markedTailMean G h s = markedTailMean G hp s - markedTailMean G hn s := by
+    intro s
+    simp only [markedTailMean]
+    rw [← sub_div, ← integral_sub hpi.integrableOn hni.integrableOn]
+    congr 1
+    exact integral_congr_ae (ae_of_all _ fun q => hsplit q)
+  have kp := setIntegral_markedTailMean_add_of_nonneg hatom hpm hpi (fun q => le_max_right _ _)
+    hct ht hS
+  have kn := setIntegral_markedTailMean_add_of_nonneg hatom hnm hni (fun q => le_max_right _ _)
+    hct ht hS
+  have ip := integrableOn_markedHazard_Ioc_prod (c := c) hatom hpm hpi ht hS
+  have i_n := integrableOn_markedHazard_Ioc_prod (c := c) hatom hnm hni ht hS
+  have imp := integrableOn_markedTailMean_markedHazard (c := c) hatom hpm hpi ht hS
+  have imn := integrableOn_markedTailMean_markedHazard (c := c) hatom hnm hni ht hS
+  have e : ∫ q in Ioc c t ×ˢ univ, (h q - markedTailMean G h q.1) ∂(markedHazard G) =
+      (∫ q in Ioc c t ×ˢ univ, hp q ∂(markedHazard G) -
+        ∫ q in Ioc c t ×ˢ univ, markedTailMean G hp q.1 ∂(markedHazard G)) -
+      (∫ q in Ioc c t ×ˢ univ, hn q ∂(markedHazard G) -
+        ∫ q in Ioc c t ×ˢ univ, markedTailMean G hn q.1 ∂(markedHazard G)) := by
+    rw [← integral_sub ip imp, ← integral_sub i_n imn,
+      ← integral_sub (f := fun q => hp q - markedTailMean G hp q.1)
+        (g := fun q => hn q - markedTailMean G hn q.1) (ip.sub imp) (i_n.sub imn)]
+    refine integral_congr_ae (ae_of_all _ fun q => ?_)
+    simp only [hm q.1, hsplit q]
+    ring
+  rw [e, hm t, hm c]
+  linarith
+
+/-- The stratum integrand `h(s, z) - m(s)` of an integrable `h` is integrable for the hazard
+measure on `(c, t] × E`, `t < ∞`, when `G((t, ∞] × E) > 0`. -/
+theorem integrableOn_markedHazard_sub_markedTailMean [IsFiniteMeasure G]
+    (hatom : ∀ t ≠ ⊤, G ({t} ×ˢ univ) = 0) {h : ℝ≥0∞ × E → ℝ} (hhm : Measurable h)
+    (hh : Integrable h G) {c t : ℝ≥0∞} (ht : t ≠ ⊤) (hS : G (Ioi t ×ˢ univ) ≠ 0) :
+    IntegrableOn (fun q : ℝ≥0∞ × E => h q - markedTailMean G h q.1) (Ioc c t ×ˢ univ)
+      (markedHazard G) :=
+  (integrableOn_markedHazard_Ioc_prod hatom hhm hh ht hS).sub
+    (integrableOn_markedTailMean_markedHazard hatom hhm hh ht hS)
+
+/-- **Representation of the one-point martingale, pathwise, integrable case** (Chou–Meyer 1975).
+For a measurable `G`-integrable `h` and every point
+`p = (T, Z)` with `T > c` and `G([T, ∞] × E) > 0` and every finite `t ≥ c`,
+`M_t = m(c) + W(p) 1{c < T ≤ t} - ∫_{(c, t ∧ T] × E} W dL_G`, `W(s, z) = h(s, z) - m(s)`. -/
+theorem markedTailMean_representation_of_integrable [IsFiniteMeasure G]
+    (hatom : ∀ t ≠ ⊤, G ({t} ×ˢ univ) = 0) {h : ℝ≥0∞ × E → ℝ} (hhm : Measurable h)
+    (hh : Integrable h G) {c : ℝ≥0∞} {p : ℝ≥0∞ × E} (hp : G (Ici p.1 ×ˢ univ) ≠ 0)
+    (hcp : c < p.1) {t : ℝ≥0∞} (hct : c ≤ t) (ht : t ≠ ⊤) :
+    (if p.1 ≤ t then h p else markedTailMean G h t) = markedTailMean G h c +
+      (Ioc c t ×ˢ univ).indicator (fun q => h q - markedTailMean G h q.1) p -
+      ∫ q in Ioc c (min t p.1) ×ˢ univ, (h q - markedTailMean G h q.1) ∂(markedHazard G) := by
+  by_cases hpt : p.1 ≤ t
+  · have hp1 : p.1 ≠ ⊤ := ne_top_of_le_ne_top ht hpt
+    have key := markedTailMean_eq_sub_setIntegral_of_integrable hatom hhm hh hcp.le hp1
+      (by rwa [← measure_Ici_prod_eq_Ioi_prod hatom hp1])
+    rw [ite_eq_left hpt, min_eq_right hpt, indicator_of_mem
+      (show p ∈ Ioc c t ×ˢ (univ : Set E) from ⟨⟨hcp, hpt⟩, trivial⟩)]
+    linarith
+  · rw [not_le] at hpt
+    rw [ite_eq_right (not_le.2 hpt), min_eq_left hpt.le,
+      indicator_of_notMem (fun (h' : p ∈ Ioc c t ×ˢ (univ : Set E)) => absurd h'.1.2
+      (not_le.2 hpt)), add_zero, ← markedTailMean_eq_sub_setIntegral_of_integrable hatom hhm hh
+      hct ht (fun h0 => hp (measure_mono_null (prod_mono (Ici_subset_Ioi.2 hpt) subset_rfl) h0))]
+
 /-- **The tail mean of one point** (Chou–Meyer 1975). Let `G` be a finite measure on
 `[0, ∞] × E` without atoms in time, `L_G` its hazard measure, `h` bounded measurable and
 `m(t) = E[h(T, Z) | T > t]` (`markedTailMean`). For `c ≤ t < ∞` with `G((t, ∞] × E) > 0`,
@@ -435,72 +605,10 @@ theorem markedTailMean_eq_sub_setIntegral [IsFiniteMeasure G]
     (hC : ∀ q, |h q| ≤ C) {c t : ℝ≥0∞} (hct : c ≤ t) (ht : t ≠ ⊤)
     (hS : G (Ioi t ×ˢ univ) ≠ 0) :
     markedTailMean G h t = markedTailMean G h c -
-      ∫ q in Ioc c t ×ˢ univ, (h q - markedTailMean G h q.1) ∂(markedHazard G) := by
-  obtain ⟨q₀, -⟩ := nonempty_of_measure_ne_zero hS
-  have hC0 : 0 ≤ C := (abs_nonneg _).trans (hC q₀)
-  set A : Set (ℝ≥0∞ × E) := Ioc c t ×ˢ univ with hAdef
-  have hA : MeasurableSet A := measurableSet_Ioc.prod MeasurableSet.univ
-  set L := markedHazard G with hLdef
-  have hLA : L A < ⊤ := markedHazard_Ioc_prod_lt_top hatom ht hS
-  have : IsFiniteMeasure (L.restrict A) := isFiniteMeasure_restrict.2 hLA.ne
-  have hm := measurable_markedTailMean (G := G) hh
-  set h' : ℝ≥0∞ × E → ℝ≥0∞ := fun q => ENNReal.ofReal (h q + C) with hh'def
-  have hh' : Measurable h' := ENNReal.measurable_ofReal.comp (hh.add_const C)
-  have hpos : ∀ q, 0 ≤ h q + C := fun q => by linarith [neg_abs_le (h q), hC q]
-  have hSpos : ∀ s, s ≤ t → 0 < (G (Ioi s ×ˢ univ)).toReal := fun s hs =>
-    ENNReal.toReal_pos (fun h0 => hS (measure_mono_null (prod_mono (Ioi_subset_Ioi hs)
-      subset_rfl) h0)) (measure_ne_top _ _)
-  have hint : ∀ {μ : Measure (ℝ≥0∞ × E)} [IsFiniteMeasure μ] {f : ℝ≥0∞ × E → ℝ},
-      Measurable f → (∀ q, |f q| ≤ 2 * C) → Integrable f μ := fun hf hfC =>
-    ⟨hf.aestronglyMeasurable, HasFiniteIntegral.of_bounded (C := 2 * C)
-      (ae_of_all _ fun q => (Real.norm_eq_abs _).trans_le (hfC q))⟩
-  have hbound : ∀ q, |h q + C| ≤ 2 * C := fun q => by
-    rw [abs_of_nonneg (hpos q)]
-    linarith [le_abs_self (h q), hC q]
-  -- the tail terms
-  have htail : ∀ s, s ≤ t → (∫⁻ u in Ioi s ×ˢ univ, h' u ∂G) * (G (Ioi s ×ˢ univ))⁻¹ =
-      ENNReal.ofReal (markedTailMean G h s + C) := by
-    intro s hs
-    have hI : Integrable (fun q => h q + C) (G.restrict (Ioi s ×ˢ univ)) :=
-      hint (hh.add_const C) hbound
-    have e0 : ∫ u in Ioi s ×ˢ univ, (h u + C) ∂G =
-        (∫ u in Ioi s ×ˢ univ, h u ∂G) + C * (G (Ioi s ×ˢ univ)).toReal := by
-      rw [integral_add (hint hh fun q => (hC q).trans (by linarith)) (integrable_const C),
-        setIntegral_const, smul_eq_mul, measureReal_def, mul_comm]
-    have e1 : ∫⁻ u in Ioi s ×ˢ univ, h' u ∂G =
-        ENNReal.ofReal ((∫ u in Ioi s ×ˢ univ, h u ∂G) + C * (G (Ioi s ×ˢ univ)).toReal) := by
-      rw [hh'def, ← ofReal_integral_eq_lintegral_ofReal hI (ae_of_all _ hpos), e0]
-    have e2 : (G (Ioi s ×ˢ univ))⁻¹ = ENNReal.ofReal ((G (Ioi s ×ˢ univ)).toReal⁻¹) := by
-      rw [ENNReal.ofReal_inv_of_pos (hSpos s hs), ENNReal.ofReal_toReal (measure_ne_top _ _)]
-    have hnn : 0 ≤ (∫ u in Ioi s ×ˢ univ, h u ∂G) + C * (G (Ioi s ×ˢ univ)).toReal := by
-      rw [← e0]
-      exact setIntegral_nonneg (measurableSet_Ioi.prod MeasurableSet.univ) fun q _ => hpos q
-    rw [e1, e2, ← ENNReal.ofReal_mul hnn, markedTailMean]
-    congr 1
-    field_simp [(hSpos s hs).ne']
-  have hmC : ∀ q : ℝ≥0∞ × E, |markedTailMean G h q.1 + C| ≤ 2 * C := fun q => by
-    have := abs_markedTailMean_le (G := G) hC hC0 q.1
-    calc |markedTailMean G h q.1 + C| ≤ |markedTailMean G h q.1| + |C| := abs_add_le _ _
-      _ ≤ 2 * C := by rw [abs_of_nonneg hC0]; linarith
-  have hmpos : ∀ s, 0 ≤ markedTailMean G h s + C := fun s => by
-    linarith [neg_abs_le (markedTailMean G h s), abs_markedTailMean_le (G := G) hC hC0 s]
-  have hm1 : Integrable (fun q => markedTailMean G h q.1 + C) (L.restrict A) :=
-    hint ((hm.comp measurable_fst).add_const C) hmC
-  have hh1 : Integrable (fun q => h q + C) (L.restrict A) := hint (hh.add_const C) hbound
-  have key := setLIntegral_markedHazard_tailMean_add hatom hh' hct ht hS
-  rw [setLIntegral_congr_fun hA (fun q hq => htail q.1 hq.1.2), htail c hct, htail t le_rfl,
-    ← ofReal_integral_eq_lintegral_ofReal hm1 (ae_of_all _ fun q => hmpos q.1),
-    hh'def, ← ofReal_integral_eq_lintegral_ofReal hh1 (ae_of_all _ hpos),
-    ← ENNReal.ofReal_add (setIntegral_nonneg hA fun q _ => hmpos q.1) (hmpos c),
-    ← ENNReal.ofReal_add (setIntegral_nonneg hA fun q _ => hpos q) (hmpos t),
-    ENNReal.ofReal_eq_ofReal_iff (add_nonneg (setIntegral_nonneg hA fun q _ => hmpos q.1) (hmpos c))
-      (add_nonneg (setIntegral_nonneg hA fun q _ => hpos q) (hmpos t))] at key
-  have hmi : Integrable (fun q => markedTailMean G h q.1) (L.restrict A) :=
-    hint (hm.comp measurable_fst) fun q => (abs_markedTailMean_le hC hC0 q.1).trans (by linarith)
-  have hhi : Integrable h (L.restrict A) := hint hh fun q => (hC q).trans (by linarith)
-  rw [integral_add hmi (integrable_const C), integral_add hhi (integrable_const C)] at key
-  rw [integral_sub hhi hmi]
-  linarith
+      ∫ q in Ioc c t ×ˢ univ, (h q - markedTailMean G h q.1) ∂(markedHazard G) :=
+  markedTailMean_eq_sub_setIntegral_of_integrable hatom hh
+    ⟨hh.aestronglyMeasurable, HasFiniteIntegral.of_bounded (C := C)
+      (ae_of_all _ fun q => (Real.norm_eq_abs _).trans_le (hC q))⟩ hct ht hS
 
 /-- **Representation of the one-point martingale, pathwise** (Chou–Meyer 1975). Let `G` be a
 finite measure on `[0, ∞] × E` without atoms in time, `h` bounded measurable,
@@ -516,19 +624,10 @@ theorem markedTailMean_representation [IsFiniteMeasure G]
     (hcp : c < p.1) {t : ℝ≥0∞} (hct : c ≤ t) (ht : t ≠ ⊤) :
     (if p.1 ≤ t then h p else markedTailMean G h t) = markedTailMean G h c +
       (Ioc c t ×ˢ univ).indicator (fun q => h q - markedTailMean G h q.1) p -
-      ∫ q in Ioc c (min t p.1) ×ˢ univ, (h q - markedTailMean G h q.1) ∂(markedHazard G) := by
-  by_cases hpt : p.1 ≤ t
-  · have hp1 : p.1 ≠ ⊤ := ne_top_of_le_ne_top ht hpt
-    have key := markedTailMean_eq_sub_setIntegral hatom hh hC hcp.le hp1
-      (by rwa [← measure_Ici_prod_eq_Ioi_prod hatom hp1])
-    rw [ite_eq_left hpt, min_eq_right hpt, indicator_of_mem
-      (show p ∈ Ioc c t ×ˢ (univ : Set E) from ⟨⟨hcp, hpt⟩, trivial⟩)]
-    linarith
-  · rw [not_le] at hpt
-    rw [ite_eq_right (not_le.2 hpt), min_eq_left hpt.le,
-      indicator_of_notMem (fun (h' : p ∈ Ioc c t ×ˢ (univ : Set E)) => absurd h'.1.2
-      (not_le.2 hpt)), add_zero, ← markedTailMean_eq_sub_setIntegral hatom hh hC hct ht
-      (fun h0 => hp (measure_mono_null (prod_mono (Ici_subset_Ioi.2 hpt) subset_rfl) h0))]
+      ∫ q in Ioc c (min t p.1) ×ˢ univ, (h q - markedTailMean G h q.1) ∂(markedHazard G) :=
+  markedTailMean_representation_of_integrable hatom hh
+    ⟨hh.aestronglyMeasurable, HasFiniteIntegral.of_bounded (C := C)
+      (ae_of_all _ fun q => (Real.norm_eq_abs _).trans_le (hC q))⟩ hp hcp hct ht
 
 /-- **Representation of the one-point martingale**, almost sure form of
 `markedTailMean_representation`. -/

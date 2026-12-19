@@ -16,15 +16,16 @@ Let `ν` be a finite atomless measure and `φ(a, ·) ≥ 0` a measurable family 
 mass condition `∫ φ(a, z) ν(dz) = ν(E)`. Then `φ(a, ·) ν` and `ν` have the same mass, and for
 real marks the monotone rearrangement
 
-`g(a, z) = Q_ν̄(F_a(z))`,  `F_a(z) = ν(E)⁻¹ ∫_{(-∞, z]} φ(a, x) ν(dx)`,
+`g(a, z) = Q_{ν'}(F_a(z))`,  `F_a(z) = ν(E)⁻¹ ∫_{(-∞, z]} φ(a, x) ν(dx)`,
 
-where `Q_ν̄` is the quantile function of the normalised law `ν̄ = ν / ν(E)`, sends `φ(a, ·) ν` to
+where `Q_{ν'}` is the quantile function of the normalised law `ν' = ν / ν(E)`, sends `φ(a, ·) ν` to
 `ν` (`map_withDensity_quantileTransport`). This is the probability integral transform followed by
 inverse transform sampling (both in Tau Ceti, `TauCeti.Probability.Quantile`). The map is jointly
 measurable in `(a, z)` (`measurable_quantileTransport`). If moreover `φ > 0`, `φ < ∞` and the
 cumulative distribution function of `ν` is strictly increasing, then `g(a, ·)` has the explicit
-inverse `g*(a, w) = Q_{μ̄_a}(F_ν̄(w))` (`quantileTransportInv_quantileTransport`), measurable in
-`(a, w)` (`measurable_quantileTransportInv`).
+inverse `g*(a, w) = Q_{μ'_a}(F_{ν'}(w))`, where `μ'_a = ν(E)⁻¹ φ(a, ·) ν`
+(`quantileTransportInv_quantileTransport`), measurable in `(a, w)`
+(`measurable_quantileTransportInv`).
 
 On a standard Borel mark space the same construction is carried out through a measurable
 embedding into `ℝ` (`markTransport`, `map_withDensity_markTransport`).
@@ -81,7 +82,7 @@ noncomputable def reweightedCdf (p : α × ℝ) : ℝ :=
   ((ν univ)⁻¹ * ∫⁻ x in Iic p.2, φ (p.1, x) ∂ν).toReal
 
 variable (ν φ) in
-/-- **The quantile transport** `g(a, z) = Q_ν̄(F_a(z))`, with `ν̄ = ν / ν(ℝ)`. -/
+/-- **The quantile transport** `g(a, z) = Q_{ν'}(F_a(z))`, with `ν' = ν / ν(ℝ)`. -/
 noncomputable def quantileTransport (p : α × ℝ) : ℝ :=
   ((ν univ)⁻¹ • ν).quantile (reweightedCdf ν φ p)
 
@@ -165,8 +166,8 @@ theorem map_withDensity_quantileTransport [IsFiniteMeasure ν] [NullSingletonCla
       exact ((Measure.measurable_quantile _).comp (cdf _).mono.measurable).aemeasurable
 
 variable (ν φ) in
-/-- **The inverse quantile transport** `g*(a, w) = Q_{μ̄_a}(F_ν̄(w))`, with
-`μ̄_a = ν(ℝ)⁻¹ φ(a, ·) ν` and `ν̄ = ν / ν(ℝ)`. -/
+/-- **The inverse quantile transport** `g*(a, w) = Q_{μ'_a}(F_{ν'}(w))`, with
+`μ'_a = ν(ℝ)⁻¹ φ(a, ·) ν` and `ν' = ν / ν(ℝ)`. -/
 noncomputable def quantileTransportInv (p : α × ℝ) : ℝ :=
   ((ν univ)⁻¹ • ν.withDensity fun x => φ (p.1, x)).quantile (cdf ((ν univ)⁻¹ • ν) p.2)
 

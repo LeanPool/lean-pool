@@ -82,18 +82,9 @@ theorem girsanovAdmissible_poissonNextKernel_of_eq_map [IsFiniteMeasure ν]
     [MeasurableSingletonClass E] (z₀ : E) {s : ℝ≥0∞} {y : ℝ≥0∞ × E → ℝ≥0∞}
     {f : ℝ≥0∞ × E → ℝ≥0∞ × E} (hf : Measurable f) (hft : ∀ q, (f q).1 = q.1)
     (h : (poissonHazard ν s).map f = (poissonHazard ν s).withDensity y) :
-    GirsanovAdmissible (poissonNextKernel ν z₀ s) y z₀ := by
-  have hA := fun {A : Set ℝ≥0∞} (hA : MeasurableSet A) =>
-    withDensity_poissonHazard_prod_univ_of_eq_map hf hft h hA
-  refine ⟨fun t => ?_, fun t ht _ => ⟨t + 1, ENNReal.lt_add_right ht.ne one_ne_zero, ?_⟩,
-    fun h0 => ?_, ae_poissonNextKernel_mark z₀ s⟩
-  · rw [markedHazard_poissonNextKernel]
-    exact poissonHazard_singleton_prod s t
-  · rw [markedHazard_poissonNextKernel, hA measurableSet_Iio]
-    exact poissonHazard_Iio_prod_lt_top s (ENNReal.add_lt_top.2 ⟨ht, ENNReal.one_lt_top⟩)
-  · rw [← Ici_top, poissonNextKernel_Ici_prod, ENNReal.coe_eq_zero,
-      ENNReal.expNeg_eq_zero_iff] at h0
-    rw [markedHazard_poissonNextKernel, hA measurableSet_Iio, poissonHazard_Iio_prod, h0]
+    GirsanovAdmissible (poissonNextKernel ν z₀ s) y z₀ :=
+  girsanovAdmissible_poissonNextKernel_of_time_cylinder_eq z₀
+    (fun _ hA => withDensity_poissonHazard_prod_univ_of_eq_map hf hft h hA)
 
 end Admissible
 

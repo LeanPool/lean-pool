@@ -291,7 +291,6 @@ theorem trim_iSup_mppLaw_girsanovKernel_poissonMPPKernel_equivalent_of_ae_linteg
         (iSup_le (mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark).le) := by
   set P := mppLaw (poissonMPPKernel ν z₀) μ₀ with hP
   set 𝒢 := mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark with h𝒢
-  have hle := iSup_le 𝒢.le
   have hG : ∀ n x, ∀ᵐ q ∂(poissonMPPKernel ν z₀ n x), (x (Fin.last n)).1 < q.1 ∨ q.1 = ⊤ :=
     ae_poissonMPPKernel_lt_or_eq_top z₀
   have hexpl : ∀ t : ℝ≥0, ∀ᵐ ω ∂(mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n)
@@ -321,76 +320,19 @@ theorem trim_iSup_mppLaw_girsanovKernel_poissonMPPKernel_equivalent_of_ae_linteg
   refine ⟨hiff.1 hUI, ?_⟩
   have heq := trim_mppLaw_girsanovKernel_iSup_eq_withDensity_limitProcess hy hG hexpl
     (fun t => hmart.1 t) hL hUI
-  set M : ℕ → (ℕ → ℝ≥0∞ × E) → ℝ := fun n ω => (L n ω).toReal with hM
-  set M' := (natFiltration 𝒢).limitProcess M P with hM'
-  have hmartN : Martingale M (natFiltration 𝒢) P :=
-    ⟨fun n => hmart.1 n, fun i j hij => hmart.2 i j (Nat.cast_le.2 hij)⟩
-  have hbdd : ⨆ n, eLpNorm (M n) 1 P < ⊤ :=
-    (iSup_comp_le (fun t => eLpNorm ((fun t ω => (L t ω).toReal) t) 1 P) _).trans_lt
-      hUI.iSup_eLpNorm_lt
-  have hconv : ∀ᵐ ω ∂P, Tendsto (fun n => M n ω) atTop (𝓝 (M' ω)) :=
-    hmartN.submartingale.ae_tendsto_limitProcess hbdd
-  have hinv : ∀ n : ℕ, ∫⁻ ω, (ENNReal.ofReal (M n ω))⁻¹ ∂P ≤
+  have hinv : ∀ n : ℕ, ∫⁻ ω, (ENNReal.ofReal (L n ω).toReal)⁻¹ ∂P ≤
       ENNReal.ofReal (Real.exp (K.toReal * ε.toReal⁻¹)) := fun n => by
-    calc ∫⁻ ω, (ENNReal.ofReal (M n ω))⁻¹ ∂P
+    calc ∫⁻ ω, (ENNReal.ofReal (L n ω).toReal)⁻¹ ∂P
         = ∫⁻ ω, (poissonPredGirsanovDensityAt ν y (n : ℝ≥0) ω)⁻¹ ∂P := by
           refine lintegral_congr_ae ?_
           filter_upwards [hL' n] with ω h
-          change (ENNReal.ofReal (L n ω).toReal)⁻¹ = _
           rw [h, ENNReal.ofReal_toReal (poissonPredGirsanovDensityAt_ne_top_of_le hC hyC _ _)]
       _ ≤ _ := lintegral_inv_poissonPredGirsanovDensityAt_le z₀ hy hε hC hyε hyC hK hKω
           ENNReal.coe_lt_top
-  have hmeas : ∀ n, Measurable fun ω => (ENNReal.ofReal (M n ω))⁻¹ := fun n =>
-    ((hmart.1 n).mono (𝒢.le n)).measurable.ennreal_ofReal.inv
-  have hliminf : ∫⁻ ω, liminf (fun n => (ENNReal.ofReal (M n ω))⁻¹) atTop ∂P ≠ ⊤ :=
-    ((lintegral_liminf_le hmeas).trans (liminf_le_of_frequently_le'
-      (Frequently.of_forall hinv))).trans_lt ENNReal.ofReal_lt_top |>.ne
-  have hpos : ∀ᵐ ω ∂P, 0 < M' ω := by
-    filter_upwards [hconv, ae_lt_top (Measurable.liminf hmeas) hliminf] with ω h1 h2
-    have h0 : 0 ≤ M' ω := ge_of_tendsto' h1 fun n => ENNReal.toReal_nonneg
-    refine lt_of_le_of_ne h0 fun h => ?_
-    rw [← h] at h1
-    have h3 : Tendsto (fun n => (ENNReal.ofReal (M n ω))⁻¹) atTop (𝓝 ⊤) := by
-      have := (tendsto_inv_iff (G := ℝ≥0∞)).2 (ENNReal.tendsto_ofReal h1)
-      simpa using this
-    rw [h3.liminf_eq] at h2
-    exact lt_irrefl _ h2
   rw [heq]
-  refine Measure.AbsolutelyContinuous.mk fun s hs h0 => ?_
-  rw [trim_measurableSet_eq _ hs, withDensity_apply _ (hle s hs)] at h0
-  rw [trim_measurableSet_eq _ hs]
-  have h1 : ∀ᵐ ω ∂(P.restrict s), ENNReal.ofReal (M' ω) = 0 :=
-    (lintegral_eq_zero_iff Filtration.stronglyMeasurable_limit_process'.measurable.ennreal_ofReal).1
-      h0
-  have h2 : ∀ᵐ ω ∂(P.restrict s), False := by
-    filter_upwards [h1, ae_restrict_of_ae hpos] with ω h h'
-    exact (ENNReal.ofReal_eq_zero.1 h).not_gt h'
-  have h3 := ae_iff.1 h2
-  simp only [not_false_eq_true, ofPred_true, Measure.restrict_apply_univ] at h3
-  exact h3
-
-omit [IsFiniteMeasure ν] [MeasurableSingletonClass E] in
-/-- For `φ ≤ C`, `∫_S (φ - 1)² ≤ (√C + 1)² ∫_S (√φ - 1)²`. -/
-theorem setLIntegral_sq_le_of_hellinger {φ : ℝ≥0∞ × E → ℝ≥0∞} (hφ : Measurable φ)
-    (hφC : ∀ q, φ q ≤ C) (hC : C ≠ ⊤) (S : Set (ℝ≥0∞ × E)) :
-    ∫⁻ q in S, ENNReal.ofReal (((φ q).toReal - 1) ^ 2) ∂(ennvolume.prod ν) ≤
-      ENNReal.ofReal ((√C.toReal + 1) ^ 2) *
-        ∫⁻ q in S, ENNReal.ofReal ((√(φ q).toReal - 1) ^ 2) ∂(ennvolume.prod ν) := by
-  have hm : Measurable fun q => ENNReal.ofReal ((√(φ q).toReal - 1) ^ 2) :=
-    ((hφ.ennreal_toReal.sqrt.sub_const 1).pow_const 2).ennreal_ofReal
-  rw [← lintegral_const_mul _ hm]
-  refine lintegral_mono fun q => ?_
-  rw [← ENNReal.ofReal_mul (sq_nonneg _)]
-  refine ENNReal.ofReal_le_ofReal ?_
-  have hx := Real.sq_sqrt (ENNReal.toReal_nonneg (a := φ q))
-  have hle : √(φ q).toReal ≤ √C.toReal := Real.sqrt_le_sqrt (ENNReal.toReal_mono hC (hφC q))
-  have hx0 := Real.sqrt_nonneg (φ q).toReal
-  calc ((φ q).toReal - 1) ^ 2 = (√(φ q).toReal - 1) ^ 2 * (√(φ q).toReal + 1) ^ 2 := by
-        linear_combination (-((φ q).toReal + √(φ q).toReal ^ 2 - 2)) * hx
-    _ ≤ (√(φ q).toReal - 1) ^ 2 * (√C.toReal + 1) ^ 2 :=
-        mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) (by linarith) 2)
-          (sq_nonneg _)
-    _ = _ := mul_comm _ _
+  exact trim_absolutelyContinuous_withDensity_limitProcess_of_lintegral_inv_le (P := P) (𝒢 := 𝒢)
+    (f := fun t ω => (L t ω).toReal) hmart hUI (fun _ _ => ENNReal.toReal_nonneg)
+    (K := ENNReal.ofReal (Real.exp (K.toReal * ε.toReal⁻¹))) ENNReal.ofReal_ne_top hinv
 
 /-- **Equivalence on `𝓕_∞` for the Poisson process with a random predictable factor, under a
 uniform Hellinger bound**. Let `P` be the Poisson process

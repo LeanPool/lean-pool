@@ -24,8 +24,9 @@ expected squared martingale increment equals the expected compensator of `W²`.
 For the historical representation results, see Jacod (1975, Theorem 5.4) for marked point
 processes and Chou–Meyer (1975, Propositions 2 and 4) for unmarked processes. The square-norm
 identity for compensated integrals is in Boel–Varaiya–Wong (1975, Lemma 3.3, equation (3.4)).
-The proof here derives the one-point identity by a second-order Stieltjes computation, `d(m² S) = (m² - 2 h m) dG`, obtained without
-a chain rule: writing `m² = m φ / S` with `φ(s) = ∫_{(s, ∞] × E} h dG` and the first-order
+The proof here derives the one-point identity by a second-order Stieltjes computation,
+`d(m² S) = (m² - 2 h m) dG`, obtained without a chain rule: writing `m² = m φ / S` with
+`φ(s) = ∫_{(s, ∞] × E} h dG` and the first-order
 identity `∫_{(c, a] × E} (h - m) / S dG = m(c) - m(a)` (from
 `markedTailMean_eq_sub_setIntegral_of_integrable`), one Fubini exchange gives
 `∫_{(c, t] × E} m² dG = 2 ∫_{(c, t] × E} h m dG + m(t) φ(t) - m(c) φ(c)`.
@@ -470,8 +471,9 @@ theorem mppCompensatedIntegral_mppStratumIntegrand_of_lt (n : ℕ)
   rw [mppCompensatedIntegral, setIntegral_congr_fun hS h0, setIntegral_congr_fun hS h0,
     integral_zero, integral_zero, sub_zero]
 
-/-- **Isometry on one stratum**. Let `(Tₙ, Zₙ)` be a marked point process with increasing points, `Gₙ(Yₙ)` the conditional law of the next point, without atoms at
-finite times, `g` measurable with `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` square integrable, and `Wₙ` the stratum
+/-- **Isometry on one stratum**. Let `(Tₙ, Zₙ)` be a marked point process with increasing points,
+`Gₙ(Yₙ)` the conditional law of the next point, without atoms at finite times,
+`g` measurable with `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` square integrable, and `Wₙ` the stratum
 integrand of `g`. For `t < ∞` such that, almost surely on `{Tₙ ≤ t}`, `Gₙ(Yₙ; (t, ∞] × E) > 0`,
 `E[(∫_{[0, t] × E} Wₙ d(ξ - ν))²] = E ∫_{[0, t] × E} Wₙ² dν`. The proof applies the one-point
 isometry conditional on `Yₙ`. -/
@@ -496,7 +498,6 @@ theorem lintegral_sq_mppCompensatedIntegral_mppStratumIntegrand (hT : ∀ n, Mea
   set mY : (Fin (n + 1) → ℝ≥0∞ × E) × ℝ≥0∞ → ℝ :=
     fun x => markedTailMean (κ x.1) (fun q => g (x.1, q)) x.2 with hmYdef
   have hmY : Measurable mY := measurable_markedTailMean_kernel_uncurry κ hg
-  have hcY : ∀ ω, c (mppHist T Z n ω) = T n ω := fun ω => rfl
   -- the integrand of the left-hand side, as a function of the history and the next point
   set Λ : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0∞ :=
     {x | c x.1 ≤ t ∧ c x.1 < x.2.1}.indicator fun x => ENNReal.ofReal

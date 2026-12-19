@@ -16,8 +16,8 @@ predictable factor, `ε ≤ yₙ ≤ C`, `0 < ε`, `C < ∞`. Write
 `H_t = ∫_{(T₀, t] × E} (√φ - 1)² ds ν(dz)` for the **Hellinger process** along the path
 (`mppHellingerAt`) and `H_∞ = ∫_{(T₀, ∞] × E} (√φ - 1)² ds ν(dz)` for the **Hellinger integral**
 (`mppHellinger`). The file `MarkedPointProcessHellingerRandom` proves `Pʸ ~ P` on
-`𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t` when `H_∞ ≤ K` almost surely for a deterministic `K`. The following criteria apply without a
-deterministic bound.
+`𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t` when `H_∞ ≤ K` almost surely for a deterministic `K`. The following
+criteria apply without a deterministic bound.
 
 * if `H_∞ < ∞` both `P`-almost surely and `Pʸ`-almost surely, then `Pʸ ~ P` on `𝓕_∞`;
 * if `H_∞ = ∞` `P`-almost surely, or `Pʸ`-almost surely, then `Pʸ ⟂ P` on `𝓕_∞`;
@@ -518,8 +518,6 @@ theorem mppLaw_girsanovKernel_inter_eq_hellingerStop_of_iSup (z₀ : E)
     μ₀ with hQK
   set D := ⋂ n, {ω | g n ω ≤ K} with hD
   have hle := iSup_le 𝒢.le
-  have hDm : MeasurableSet D := MeasurableSet.iInter fun n =>
-    (𝒢.le _) _ (measurableSet_le (hg n) measurable_const)
   set S : Set (Set (ℕ → ℝ≥0∞ × E)) :=
     ⋃ N : ℕ, {s | MeasurableSet[natFiltration 𝒢 N] s} with hS
   have hgen : (⨆ t, 𝒢 t) = MeasurableSpace.generateFrom S := by
@@ -545,7 +543,8 @@ theorem mppLaw_girsanovKernel_inter_eq_hellingerStop_of_iSup (z₀ : E)
   exact this
 
 /-- **Equivalence on `𝓕_∞` for the Poisson process with a random predictable factor, under an
-almost surely finite Hellinger integral**. Let `P` be the Poisson process with finite mark intensity `ν` and `Pʸ` its Girsanov transform with compensator
+almost surely finite Hellinger integral**. Let `P` be the Poisson process with finite mark
+intensity `ν` and `Pʸ` its Girsanov transform with compensator
 `φ(t, z) dt ν(dz)`, `φ = mppPredFactor y`, `ε ≤ y ≤ C` (`0 < ε`, `C < ∞`). If the Hellinger
 integral `H_∞ = ∫_{(T₀, ∞] × E} (√φ - 1)² ds ν(dz)` is finite `P`-almost surely and
 `Pʸ`-almost surely, then `Pʸ` and `P` are equivalent on `𝓕_∞ = ⨆_{t ≥ 0} 𝓕_t`. See
@@ -733,7 +732,7 @@ variable [IsFiniteMeasure ν] [MeasurableSingletonClass E] {μ₀ : Measure (ℝ
   [IsProbabilityMeasure μ₀]
 
 /-- **The Hellinger affinity where the Hellinger process is large.** For `t < ∞` and a measurable
-`T` on which `H_t ≥ K` almost surely, `E_P[√L_t ; T] ≤ e^{-K/2}`, by
+`T` on which `H_t ≥ K` almost surely, `E_P[√L_t 1_T] ≤ e^{-K/2}`, by
 `√L_t = L^{√y}_t e^{-H_t / 2}` and `E_P[L^{√y}_t] = 1`. -/
 theorem setLIntegral_rpow_half_poissonPredGirsanovDensityAt_le (z₀ : E)
     (hy : ∀ n, Measurable (y n))
@@ -929,6 +928,50 @@ theorem tendsto_lintegral_rpow_half_poissonPredGirsanovDensityAt (z₀ : E)
     _ ≤ δ / 2 + δ / 2 := add_le_add hn hK
     _ = δ := ENNReal.add_halves δ
 
+/-- On a finite-time test set, the Hellinger affinity bounds the tilted probability where
+the density is at most one and the original probability on its complement. -/
+private theorem measure_density_threshold_inter_le (z₀ : E) (hy : ∀ n, Measurable (y n))
+    (hε : ε ≠ 0) (hC : C ≠ ⊤) (hyε : ∀ n p, ε ≤ y n p) (hyC : ∀ n p, y n p ≤ C)
+    [∀ n, IsMarkovKernel (girsanovKernel (poissonMPPKernel ν z₀ n) (y n))]
+    {t : ℝ≥0} {f : (ℕ → ℝ≥0∞ × E) → ℝ}
+    (hf : Measurable[mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark t] f)
+    (hL : f =ᵐ[mppLaw (poissonMPPKernel ν z₀) μ₀]
+      fun ω => (poissonPredGirsanovDensityAt ν y t ω).toReal)
+    {S : Set (ℕ → ℝ≥0∞ × E)}
+    (hS : MeasurableSet[mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark t] S) :
+    let P := mppLaw (poissonMPPKernel ν z₀) μ₀
+    let Q := mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀
+    let L := poissonPredGirsanovDensityAt ν y t
+    let B := {ω | f ω ≤ 1}
+    Q (B ∩ S) ≤ ∫⁻ ω in S, L ω ^ (1 / 2 : ℝ) ∂P ∧
+      P (Bᶜ ∩ S) ≤ ∫⁻ ω in S, L ω ^ (1 / 2 : ℝ) ∂P := by
+  let 𝒢 := mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark
+  let L := poissonPredGirsanovDensityAt ν y t
+  let B := {ω | f ω ≤ 1}
+  have hB : MeasurableSet[𝒢 t] B := measurableSet_le hf measurable_const
+  have hfin (ω) : L ω ≠ ⊤ := poissonPredGirsanovDensityAt_ne_top_of_le hC hyC _ ω
+  constructor
+  · rw [mppLaw_girsanovKernel_poissonMPPKernel_eq_setLIntegral z₀ hy hε hC hyε hyC
+      (ENNReal.coe_lt_top (r := t)) (hB.inter hS)]
+    refine le_trans ?_ (lintegral_mono_set (inter_subset_right (s := B)))
+    refine lintegral_mono_ae ((ae_restrict_iff' (𝒢.le t _ (hB.inter hS))).2 ?_)
+    filter_upwards [hL] with ω h hω
+    have h1 : L ω ≤ 1 := by
+      have h2 : (L ω).toReal ≤ 1 := h ▸ hω.1
+      rw [← ENNReal.ofReal_toReal (hfin ω)]
+      exact ENNReal.ofReal_le_one.2 h2
+    calc L ω = L ω ^ (1 : ℝ) := (ENNReal.rpow_one _).symm
+      _ ≤ L ω ^ (1 / 2 : ℝ) := ENNReal.rpow_le_rpow_of_exponent_ge h1 (by norm_num)
+  · rw [← setLIntegral_one]
+    refine le_trans ?_ (lintegral_mono_set (inter_subset_right (s := Bᶜ)))
+    refine lintegral_mono_ae ((ae_restrict_iff' (𝒢.le t _ (hB.compl.inter hS))).2 ?_)
+    filter_upwards [hL] with ω h hω
+    have h2 : 1 < (L ω).toReal := h ▸ not_le.1 hω.1
+    have h3 : 1 ≤ L ω := by
+      rw [← ENNReal.ofReal_toReal (hfin ω), ← ENNReal.ofReal_one]
+      exact ENNReal.ofReal_le_ofReal h2.le
+    exact ENNReal.one_le_rpow h3 (by norm_num)
+
 /-- **Mutual singularity on `𝓕_∞` for the Poisson process with a random predictable factor**.
 Let `P` be the Poisson process with finite mark intensity `ν` and
 `Pʸ` its Girsanov transform with compensator `φ(t, z) dt ν(dz)`, `φ = mppPredFactor y`,
@@ -956,7 +999,6 @@ theorem trim_iSup_mppLaw_girsanovKernel_poissonMPPKernel_mutuallySingular_of_ae_
   set 𝒢 := mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark with h𝒢
   set L : ℕ → (ℕ → ℝ≥0∞ × E) → ℝ≥0∞ :=
     fun n => poissonPredGirsanovDensityAt ν y ((n : ℝ≥0) : ℝ≥0∞) with hLdef
-  have hle := iSup_le 𝒢.le
   obtain ⟨L', hL', hmart⟩ := exists_martingale_mppGirsanovDensityAt (G := poissonMPPKernel ν z₀)
     (y := y) (μ₀ := μ₀) hy (ae_poissonMPPKernel_lt_or_eq_top z₀) fun t =>
       ae_exists_lt_seqTime_mppLaw_girsanovKernel_poissonMPPKernel_pred z₀ hy hε hC hyε hyC
@@ -980,30 +1022,14 @@ theorem trim_iSup_mppLaw_girsanovKernel_poissonMPPKernel_mutuallySingular_of_ae_
   set B : ℕ → Set (ℕ → ℝ≥0∞ × E) := fun k => {ω | (L' (nk k) ω).toReal ≤ 1} with hB
   have hBm : ∀ k, MeasurableSet[𝒢 (nk k : ℝ≥0)] (B k) := fun k =>
     measurableSet_le (hmL' (nk k)) measurable_const
-  have hBm' : ∀ k, MeasurableSet (B k) := fun k => (𝒢.le _) _ (hBm k)
-  have hQB : ∀ k, Q (B k) ≤ 2⁻¹ ^ k := fun k => by
-    rw [hQ, mppLaw_girsanovKernel_poissonMPPKernel_eq_setLIntegral z₀ hy hε hC hyε hyC
-      ENNReal.coe_lt_top (hBm k)]
-    refine le_trans ?_ ((setLIntegral_le_lintegral (B k) _).trans (hnk k))
-    refine lintegral_mono_ae ((ae_restrict_iff' (hBm' k)).2 ?_)
-    filter_upwards [hLL' (nk k)] with ω h hω
-    have h1 : L (nk k) ω ≤ 1 := by
-      have h2 : (L (nk k) ω).toReal ≤ 1 := h ▸ hω
-      rw [← ENNReal.ofReal_toReal (hfin _ ω)]
-      exact ENNReal.ofReal_le_one.2 h2
-    calc poissonPredGirsanovDensityAt ν y ((nk k : ℝ≥0) : ℝ≥0∞) ω = L (nk k) ω ^ (1 : ℝ) :=
-          (ENNReal.rpow_one _).symm
-      _ ≤ L (nk k) ω ^ (1 / 2 : ℝ) := ENNReal.rpow_le_rpow_of_exponent_ge h1 (by norm_num)
-  have hPB : ∀ k, P (B k)ᶜ ≤ 2⁻¹ ^ k := fun k => by
-    rw [← setLIntegral_one]
-    refine le_trans ?_ ((setLIntegral_le_lintegral (B k)ᶜ _).trans (hnk k))
-    refine lintegral_mono_ae ((ae_restrict_iff' (hBm' k).compl).2 ?_)
-    filter_upwards [hLL' (nk k)] with ω h hω
-    have h2 : 1 < (L (nk k) ω).toReal := h ▸ not_le.1 hω
-    have h3 : 1 ≤ L (nk k) ω := by
-      rw [← ENNReal.ofReal_toReal (hfin _ ω), ← ENNReal.ofReal_one]
-      exact ENNReal.ofReal_le_ofReal h2.le
-    exact ENNReal.one_le_rpow h3 (by norm_num)
+  have hbounds (k : ℕ) :
+      Q (B k) ≤ ∫⁻ ω, L (nk k) ω ^ (1 / 2 : ℝ) ∂P ∧
+        P (B k)ᶜ ≤ ∫⁻ ω, L (nk k) ω ^ (1 / 2 : ℝ) ∂P := by
+    simpa only [inter_univ, setLIntegral_univ] using
+      measure_density_threshold_inter_le z₀ hy hε hC hyε hyC (hmL' (nk k))
+        ((hLL' (nk k)).mono fun _ h => congrArg ENNReal.toReal h) (S := univ) MeasurableSet.univ
+  have hQB : ∀ k, Q (B k) ≤ 2⁻¹ ^ k := fun k => (hbounds k).1.trans (hnk k)
+  have hPB : ∀ k, P (B k)ᶜ ≤ 2⁻¹ ^ k := fun k => (hbounds k).2.trans (hnk k)
   have hsum : ∑' k : ℕ, (2⁻¹ : ℝ≥0∞) ^ k ≠ ⊤ := by
     rw [ENNReal.tsum_geometric]
     exact ENNReal.inv_ne_top.2 (tsub_pos_of_lt (ENNReal.inv_lt_one.2 ENNReal.one_lt_two)).ne'
@@ -1060,7 +1086,6 @@ theorem exists_measurableSet_iSup_mppLaw_girsanovKernel_inter_eq_zero (z₀ : E)
     change L' n =ᵐ[P] poissonPredGirsanovDensityAt ν y ((n : ℝ≥0) : ℝ≥0∞)
     rw [← mppGirsanovDensityAt_poissonMPPKernel z₀ hy hε hC hyε hyC ENNReal.coe_lt_top]
     exact hL' n
-  have hfin : ∀ n ω, L n ω ≠ ⊤ := fun n ω => poissonPredGirsanovDensityAt_ne_top_of_le hC hyC _ ω
   have hmL' : ∀ n : ℕ, Measurable[𝒢 (n : ℝ≥0)] fun ω => (L' n ω).toReal := fun n =>
     (hmart.1 n).measurable
   have hexp : Tendsto (fun K : ℕ => ENNReal.ofReal (Real.exp (-(1 / 2) * (K : ℝ≥0∞).toReal)))
@@ -1084,7 +1109,6 @@ theorem exists_measurableSet_iSup_mppLaw_girsanovKernel_inter_eq_zero (z₀ : E)
     measurableSet_le (hmL' (nk k)) measurable_const
   have hGm : ∀ k, MeasurableSet[𝒢 (nk k : ℝ≥0)] (G k) := fun k =>
     measurableSet_le measurable_const (hg (nk k))
-  have hBm' : ∀ k, MeasurableSet (B k) := fun k => (𝒢.le _) _ (hBm k)
   have hGm' : ∀ k, MeasurableSet (G k) := fun k => (𝒢.le _) _ (hGm k)
   have htail : ∀ k, ∫⁻ ω in G k, L (nk k) ω ^ (1 / 2 : ℝ) ∂P ≤ 2⁻¹ ^ k := fun k =>
     (setLIntegral_rpow_half_poissonPredGirsanovDensityAt_le z₀ hy hε hC hyε hyC
@@ -1093,30 +1117,11 @@ theorem exists_measurableSet_iSup_mppLaw_girsanovKernel_inter_eq_zero (z₀ : E)
         obtain ⟨m, hm⟩ := mem_iUnion.1 (h (nk k))
         rw [← hgeq (nk k) m ω hm]
         exact hω)).trans (hK k)
-  have hQ1 : ∀ k, Q (B k ∩ G k) ≤ 2⁻¹ ^ k := fun k => by
-    rw [hQ, mppLaw_girsanovKernel_poissonMPPKernel_eq_setLIntegral z₀ hy hε hC hyε hyC
-      ENNReal.coe_lt_top ((hBm k).inter (hGm k))]
-    refine le_trans ?_ ((lintegral_mono_set (inter_subset_right (s := B k))).trans (htail k))
-    refine lintegral_mono_ae ((ae_restrict_iff' ((hBm' k).inter (hGm' k))).2 ?_)
-    filter_upwards [hLL' (nk k)] with ω h hω
-    have h1 : L (nk k) ω ≤ 1 := by
-      have h2 : (L (nk k) ω).toReal ≤ 1 := h ▸ hω.1
-      rw [← ENNReal.ofReal_toReal (hfin _ ω)]
-      exact ENNReal.ofReal_le_one.2 h2
-    calc poissonPredGirsanovDensityAt ν y ((nk k : ℝ≥0) : ℝ≥0∞) ω = L (nk k) ω ^ (1 : ℝ) :=
-          (ENNReal.rpow_one _).symm
-      _ ≤ L (nk k) ω ^ (1 / 2 : ℝ) := ENNReal.rpow_le_rpow_of_exponent_ge h1 (by norm_num)
-  have hP1 : ∀ k, P ((B k)ᶜ ∩ G k) ≤ 2⁻¹ ^ k := fun k => by
-    rw [← setLIntegral_one]
-    refine le_trans ?_
-      ((lintegral_mono_set (inter_subset_right (s := (B k)ᶜ))).trans (htail k))
-    refine lintegral_mono_ae ((ae_restrict_iff' ((hBm' k).compl.inter (hGm' k))).2 ?_)
-    filter_upwards [hLL' (nk k)] with ω h hω
-    have h2 : 1 < (L (nk k) ω).toReal := h ▸ not_le.1 hω.1
-    have h3 : 1 ≤ L (nk k) ω := by
-      rw [← ENNReal.ofReal_toReal (hfin _ ω), ← ENNReal.ofReal_one]
-      exact ENNReal.ofReal_le_ofReal h2.le
-    exact ENNReal.one_le_rpow h3 (by norm_num)
+  have hbounds (k : ℕ) :=
+    measure_density_threshold_inter_le z₀ hy hε hC hyε hyC (hmL' (nk k))
+      ((hLL' (nk k)).mono fun _ h => congrArg ENNReal.toReal h) (hGm k)
+  have hQ1 : ∀ k, Q (B k ∩ G k) ≤ 2⁻¹ ^ k := fun k => (hbounds k).1.trans (htail k)
+  have hP1 : ∀ k, P ((B k)ᶜ ∩ G k) ≤ 2⁻¹ ^ k := fun k => (hbounds k).2.trans (htail k)
   have hsum : ∑' k : ℕ, ((2⁻¹ : ℝ≥0∞) ^ k + 2⁻¹ ^ k) ≠ ⊤ := by
     have h : ∑' k : ℕ, (2⁻¹ : ℝ≥0∞) ^ k ≠ ⊤ := by
       rw [ENNReal.tsum_geometric]

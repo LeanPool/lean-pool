@@ -29,10 +29,10 @@ and the chain rule for composition products applies. Hence, for bounded `f`,
 the maximum being attained at the tilted law, whose initial law is the law `μ₀'` of `(T₀, Z₀)`
 under `e^f P / E_P[e^f]`, and which is comparable to `mppLaw (poissonMPPKernel ν z₀) μ₀'`.
 
-**Unbounded `f`.** For `f` bounded below with `E_P[e^f] < ∞`, every `f` is integrable under
-every law of finite entropy (by truncation), the Donsker–Varadhan bound holds, and the optimal
-laws of the truncations `min f n` give values at least `log E_P[e^{min f n}] → log E_P[e^f]`, so
-`log E_P[e^f]` is the supremum (not necessarily attained).
+**Unbounded `f`.** If `f ∈ L¹(P)` and `E_P[e^f] < ∞`, the tilted laws of the two-sided
+truncations `max (min f n) (-n)` approach the supremum `log E_P[e^f]` and integrate `f`. If
+`f` is bounded below, the finite-entropy condition already implies integrability under each
+admissible law, including `P` itself, so the same approximation proves the formula.
 
 **Unbounded densities.** For `Q` with `H(Q | P) < ∞` and `L = dQ/dP`, the tilted laws of the
 truncations `log (max (min L (k + 1)) (k + 1)⁻¹)` have densities bounded above and below, so they
@@ -54,17 +54,17 @@ entropy, by dominated convergence (`|Lₖ log Lₖ| ≤ |L log L| + 1`).
   `H(P'ʸ | P) = H(μ₀' | μ₀) + E'ʸ[∫ (φ log φ - φ + 1)]`.
 * `isGreatest_integral_sub_toReal_klDiv_sub_lintegral_klFun`: **the variational formula for a
   random initial point**, bounded `f`, maximum over `(μ₀', y)`.
-* `isLUB_integral_sub_toReal_klDiv_sub_lintegral_klFun`: **the variational formula for `f`
-  bounded below with `E_P[e^f] < ∞`**, as a supremum.
+* `isLUB_integral_sub_toReal_klDiv_sub_lintegral_klFun_of_integrable`: **the variational
+  formula for `f ∈ L¹(P)` with `E_P[e^f] < ∞`**, as a supremum over Girsanov laws that
+  integrate `f`.
+* `isLUB_integral_sub_toReal_klDiv_sub_lintegral_klFun`: the bounded-below specialization.
 * `exists_tendsto_mppLaw_dirac_girsanovKernel_of_klDiv_ne_top`: **approximation of unbounded
   densities**: for `H(Q | P) < ∞` and a deterministic initial point, Girsanov laws `Pʸᵏ` with
   bounded factors converge to `Q` in total variation, with `H(Pʸᵏ | P) → H(Q | P)`.
 * `exists_tendsto_mppLaw_girsanovKernel_of_klDiv_ne_top`: the same for a random initial point,
   with a change of initial law.
 
-Not done here: `f` unbounded below (see `MarkedPointProcessEntropyVariationalUnbounded`); the form
-of the formula with changes of points `Γ_φ`,
-which is false for finite `ν`.
+The form of the formula with changes of points `Γ_φ` is false for finite `ν`.
 
 ## References
 
@@ -310,6 +310,127 @@ theorem tendsto_klDiv_tilted_log_max_min {Q P : Measure Ω} [IsProbabilityMeasur
     · have := (((hctend ω).div hZ one_ne_zero).sub (tendsto_const_nhds (x := L ω))).abs
       simpa using this
 
+/-- `e^{g} (a - g) ≥ -e^{-n} |a|` for the two-sided truncation `g = max (min a n) (-n)`, `n ≥ 0`. -/
+private theorem neg_exp_neg_mul_abs_le (a : ℝ) {n : ℝ} (hn : 0 ≤ n) :
+    -(Real.exp (-n) * |a|) ≤ Real.exp (max (min a n) (-n)) * (a - max (min a n) (-n)) := by
+  rcases lt_or_ge a (-n) with h | h
+  · rw [min_eq_left (by linarith), max_eq_right (by linarith), abs_of_neg (by linarith)]
+    nlinarith [Real.exp_pos (-n)]
+  · have hg : max (min a n) (-n) ≤ a := max_le (min_le_left _ _) h
+    nlinarith [Real.exp_pos (max (min a n) (-n)), Real.exp_pos (-n), abs_nonneg a]
+
+/-- **Approximation of the Donsker–Varadhan value by bounded tilts.** Let `P` be a probability
+measure and `f` measurable and `P`-integrable with `E_P[e^f] < ∞`, and `fₙ = max (min f n) (-n)`.
+Then `f` is integrable under the tilted law `Pₙ = e^{fₙ} P / E_P[e^{fₙ}]`, whose density is bounded
+above and below, and `E_{Pₙ}[f] - H(Pₙ | P) → log E_P[e^f]`. Indeed
+`log E_P[e^{fₙ}] - e^{-n} E_P|f| / E_P[e^{fₙ}] ≤ E_{Pₙ}[f] - H(Pₙ | P) ≤ log E_P[e^f]`. -/
+theorem integrable_and_tendsto_integral_sub_toReal_klDiv_tilted_max_min {P : Measure Ω}
+    [IsProbabilityMeasure P] {f : Ω → ℝ} (hf : Measurable f) (hfi : Integrable f P)
+    (hexp : Integrable (fun ω => Real.exp (f ω)) P) :
+    (∀ n : ℕ, Integrable f (P.tilted fun ω => max (min (f ω) n) (-n))) ∧
+      Tendsto (fun n : ℕ => ∫ ω, f ω ∂(P.tilted fun ω => max (min (f ω) n) (-n)) -
+          (InformationTheory.klDiv (P.tilted fun ω => max (min (f ω) n) (-n)) P).toReal) atTop
+        (𝓝 (Real.log (∫ ω, Real.exp (f ω) ∂P))) := by
+  set g : ℕ → Ω → ℝ := fun n ω => max (min (f ω) n) (-n) with hgdef
+  have hmeas : ∀ n, Measurable (g n) := fun n => (hf.min measurable_const).max measurable_const
+  have hgB : ∀ n ω, |g n ω| ≤ n := fun n ω => abs_le.2
+    ⟨le_max_right _ _, max_le (min_le_right _ _) (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)])⟩
+  have hexpg : ∀ n, Integrable (fun ω => Real.exp (g n ω)) P := fun n =>
+    integrable_of_abs_le (hmeas n).exp.aestronglyMeasurable fun ω => by
+      rw [abs_of_pos (Real.exp_pos _)]
+      exact Real.exp_le_exp.2 ((le_abs_self _).trans (hgB n ω))
+  have hmulg : ∀ n, Integrable (fun ω => Real.exp (g n ω) * g n ω) P := fun n =>
+    integrable_of_abs_le ((hmeas n).exp.mul (hmeas n)).aestronglyMeasurable
+      (D := Real.exp n * n) fun ω => by
+        rw [abs_mul, abs_of_pos (Real.exp_pos _)]
+        exact mul_le_mul (Real.exp_le_exp.2 ((le_abs_self _).trans (hgB n ω))) (hgB n ω)
+          (abs_nonneg _) (Real.exp_pos _).le
+  have hfT : ∀ n, Integrable f (P.tilted (g n)) := fun n =>
+    (integrable_tilted_iff (hexpg n) f).2 ((hfi.abs.const_mul (Real.exp n)).mono'
+      ((hmeas n).exp.mul hf).aestronglyMeasurable (ae_of_all _ fun ω => by
+        rw [Real.norm_eq_abs, smul_eq_mul, abs_mul, abs_of_pos (Real.exp_pos _)]
+        exact mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 ((le_abs_self _).trans (hgB n ω)))
+          (abs_nonneg _)))
+  refine ⟨hfT, ?_⟩
+  set Z : ℕ → ℝ := fun n => ∫ ω, Real.exp (g n ω) ∂P with hZdef
+  have hZpos : ∀ n, 0 < Z n := fun n => integral_exp_pos (hexpg n)
+  set A := ∫ ω, |f ω| ∂P
+  have hbounds : ∀ n : ℕ, Real.log (Z n) - Real.exp (-n) * A / Z n ≤
+      ∫ ω, f ω ∂(P.tilted (g n)) - (InformationTheory.klDiv (P.tilted (g n)) P).toReal ∧
+      ∫ ω, f ω ∂(P.tilted (g n)) - (InformationTheory.klDiv (P.tilted (g n)) P).toReal ≤
+        Real.log (∫ ω, Real.exp (f ω) ∂P) := by
+    intro n
+    have hT := isProbabilityMeasure_tilted (hexpg n)
+    have hgT : Integrable (g n) (P.tilted (g n)) :=
+      integrable_of_abs_le (hmeas n).aestronglyMeasurable (hgB n)
+    have hfin : InformationTheory.klDiv (P.tilted (g n)) P ≠ ⊤ := by
+      refine InformationTheory.klDiv_ne_top (tilted_absolutelyContinuous P (g n)) ?_
+      unfold llr
+      rw [integrable_congr ((tilted_absolutelyContinuous P (g n)).ae_eq
+        (log_rnDeriv_tilted_left_self (hexpg n)))]
+      exact hgT.sub (integrable_const _)
+    have hDV := InformationTheory.integral_sub_toReal_klDiv_tilted (hexpg n) (hmulg n)
+    refine ⟨?_, ?_⟩
+    · have hdiff : ∫ ω, f ω ∂(P.tilted (g n)) - ∫ ω, g n ω ∂(P.tilted (g n)) =
+          ∫ ω, (Real.exp (g n ω) / Z n) • (f ω - g n ω) ∂P := by
+        rw [← integral_sub (hfT n) hgT, integral_tilted]
+      have hint : Integrable (fun ω => (Real.exp (g n ω) / Z n) • (f ω - g n ω)) P :=
+        (((integrable_tilted_iff (hexpg n) _).1 ((hfT n).sub hgT)).div_const (Z n)).congr
+          (ae_of_all _ fun ω => by simp only [smul_eq_mul, Pi.sub_apply]; ring)
+      have hlow : ∫ ω, -(Real.exp (-n) * |f ω|) / Z n ∂P ≤
+          ∫ ω, (Real.exp (g n ω) / Z n) • (f ω - g n ω) ∂P := by
+        refine integral_mono ((hfi.abs.const_mul _).neg.div_const _) hint fun ω => ?_
+        simp only [smul_eq_mul]
+        rw [div_mul_eq_mul_div]
+        exact div_le_div_of_nonneg_right (neg_exp_neg_mul_abs_le (f ω) (Nat.cast_nonneg n))
+          (hZpos n).le
+      rw [integral_div, integral_neg, integral_const_mul] at hlow
+      have : -(Real.exp (-n) * A) / Z n = -(Real.exp (-n) * A / Z n) := neg_div _ _
+      linarith
+    · have h1 := TauCeti.ofReal_integral_sub_log_integral_exp_le_klDiv (hfT n) hexp
+      have h2 := (ENNReal.ofReal_le_iff_le_toReal hfin).1 h1
+      linarith
+  have hZlim : Tendsto Z atTop (𝓝 (∫ ω, Real.exp (f ω) ∂P)) := by
+    refine tendsto_integral_of_dominated_convergence (fun ω => Real.exp (f ω) + 1)
+      (fun n => (hmeas n).exp.aestronglyMeasurable) (hexp.add (integrable_const 1))
+      (fun n => ae_of_all _ fun ω => ?_) (ae_of_all _ fun ω => ?_)
+    · rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+      change Real.exp (max (min (f ω) n) (-n)) ≤ _
+      rcases le_total (min (f ω) n) (-n) with h | h
+      · rw [max_eq_right h]
+        have : Real.exp (-(n : ℝ)) ≤ 1 :=
+          Real.exp_le_one_iff.2 (neg_nonpos.2 (Nat.cast_nonneg n))
+        linarith [Real.exp_pos (f ω)]
+      · rw [max_eq_left h]
+        linarith [Real.exp_le_exp.2 (min_le_left (f ω) n)]
+    · refine tendsto_atTop_of_eventually_const (i₀ := ⌈|f ω|⌉₊) fun n hn => ?_
+      have hn' : |f ω| ≤ n := (Nat.le_ceil _).trans (Nat.cast_le.2 hn)
+      simp only [hgdef]
+      rw [min_eq_left ((le_abs_self _).trans hn'),
+        max_eq_left (neg_le.1 ((neg_le_abs _).trans hn'))]
+  have hexp0 : Tendsto (fun n : ℕ => Real.exp (-(n : ℝ))) atTop (𝓝 0) :=
+    Real.tendsto_exp_neg_atTop_nhds_zero.comp tendsto_natCast_atTop_atTop
+  have hZ0 := (integral_exp_pos hexp).ne'
+  have hlow : Tendsto (fun n : ℕ => Real.log (Z n) - Real.exp (-n) * A / Z n) atTop
+      (𝓝 (Real.log (∫ ω, Real.exp (f ω) ∂P))) := by
+    have := ((Real.continuousAt_log hZ0).tendsto.comp hZlim).sub
+      ((hexp0.mul_const A).div hZlim hZ0)
+    simpa using this
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le hlow tendsto_const_nhds
+    (fun n => (hbounds n).1) fun n => (hbounds n).2
+
+/-- Gibbs' inequality when the relative entropy splits into two finite summands. -/
+private theorem integral_sub_toReal_add_le_log_integral_exp {Q P : Measure Ω}
+    [IsProbabilityMeasure Q] [IsProbabilityMeasure P] {f : Ω → ℝ} {a b : ℝ≥0∞}
+    (hf : Integrable f Q) (hexp : Integrable (fun ω => Real.exp (f ω)) P)
+    (hkl : InformationTheory.klDiv Q P = a + b) (ha : a ≠ ⊤) (hb : b ≠ ⊤) :
+    ∫ ω, f ω ∂Q - a.toReal - b.toReal ≤ Real.log (∫ ω, Real.exp (f ω) ∂P) := by
+  have hle := TauCeti.ofReal_integral_sub_log_integral_exp_le_klDiv hf hexp
+  rw [hkl] at hle
+  have hle' := (ENNReal.ofReal_le_iff_le_toReal (ENNReal.add_ne_top.2 ⟨ha, hb⟩)).1 hle
+  rw [ENNReal.toReal_add ha hb] at hle'
+  linarith
+
 end DonskerVaradhan
 
 section Initial
@@ -412,9 +533,7 @@ Girsanov–Poisson law with factor `y` and initial law `μ₀'`. -/
 theorem klDiv_mppLaw_girsanovKernel_poissonMPPKernel_eq_add (z₀ : E) (hy : ∀ n, Measurable (y n))
     {ε C : ℝ≥0} (hε : ε ≠ 0) (hyε : ∀ n p, (ε : ℝ≥0∞) ≤ y n p) (hyC : ∀ n p, y n p ≤ C)
     (μ₀ μ₀' : Measure (ℝ≥0∞ × E)) [IsProbabilityMeasure μ₀] [IsProbabilityMeasure μ₀'] :
-    letI := fun n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy n)
-      fun x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 hε)
-        ENNReal.coe_ne_top (fun q => hyε n (x, q)) (fun q => hyC n (x, q)) (x (Fin.last n)).1
+    letI := isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀ hy hε hyε hyC
     InformationTheory.klDiv (mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀')
         (mppLaw (poissonMPPKernel ν z₀) μ₀) =
       InformationTheory.klDiv μ₀' μ₀ +
@@ -422,10 +541,7 @@ theorem klDiv_mppLaw_girsanovKernel_poissonMPPKernel_eq_add (z₀ : E) (hy : ∀
             ENNReal.ofReal (InformationTheory.klFun (mppPredFactor y ω p).toReal)
               ∂(ennvolume.prod ν))
           ∂mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀' := by
-  have hadm : ∀ n x, GirsanovAdmissible (poissonMPPKernel ν z₀ n x) (fun q => y n (x, q)) z₀ :=
-    fun n x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 hε)
-      ENNReal.coe_ne_top (fun q => hyε n (x, q)) (fun q => hyC n (x, q)) (x (Fin.last n)).1
-  have _ := fun n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy n) (hadm n)
+  have _ := isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀ hy hε hyε hyC
   rw [klDiv_mppLaw_eq_add, klDiv_mppLaw_girsanovKernel_poissonMPPKernel z₀ hy hε hyε hyC]
 
 /-- **Variational upper bound with a change of the initial law.** For `f` bounded and measurable,
@@ -436,9 +552,7 @@ theorem integral_sub_toReal_klDiv_sub_toReal_lintegral_klFun_le_log_integral_exp
     (hyC : ∀ n p, y n p ≤ C) {μ₀ μ₀' : Measure (ℝ≥0∞ × E)} [IsProbabilityMeasure μ₀]
     [IsProbabilityMeasure μ₀'] {f : (ℕ → ℝ≥0∞ × E) → ℝ} (hf : Measurable f) {B : ℝ}
     (hfB : ∀ ω, |f ω| ≤ B) (h0 : InformationTheory.klDiv μ₀' μ₀ ≠ ⊤) :
-    letI := fun n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy n)
-      fun x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 hε)
-        ENNReal.coe_ne_top (fun q => hyε n (x, q)) (fun q => hyC n (x, q)) (x (Fin.last n)).1
+    letI := isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀ hy hε hyε hyC
     (∫⁻ ω, (∫⁻ p in Ioi (seqTime 0 ω) ×ˢ univ,
           ENNReal.ofReal (InformationTheory.klFun (mppPredFactor y ω p).toReal)
             ∂(ennvolume.prod ν))
@@ -451,22 +565,14 @@ theorem integral_sub_toReal_klDiv_sub_toReal_lintegral_klFun_le_log_integral_exp
         ∂mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀').toReal ≤
       Real.log (∫ ω, Real.exp (f ω) ∂mppLaw (poissonMPPKernel ν z₀) μ₀) := by
   intro hH
-  have hadm : ∀ n x, GirsanovAdmissible (poissonMPPKernel ν z₀ n x) (fun q => y n (x, q)) z₀ :=
-    fun n x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 hε)
-      ENNReal.coe_ne_top (fun q => hyε n (x, q)) (fun q => hyC n (x, q)) (x (Fin.last n)).1
-  have _ := fun n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy n) (hadm n)
-  have h1 := TauCeti.ofReal_integral_sub_log_integral_exp_le_klDiv
-    (μ := mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀')
-    (ν := mppLaw (poissonMPPKernel ν z₀) μ₀)
-    (integrable_of_abs_le hf.aestronglyMeasurable hfB)
-    (integrable_of_abs_le (Real.continuous_exp.measurable.comp hf).aestronglyMeasurable
-      fun ω => by
-        rw [abs_of_pos (Real.exp_pos _)]
-        exact Real.exp_le_exp.2 ((le_abs_self _).trans (hfB ω)))
-  rw [klDiv_mppLaw_girsanovKernel_poissonMPPKernel_eq_add z₀ hy hε hyε hyC] at h1
-  have h2 := (ENNReal.ofReal_le_iff_le_toReal (ENNReal.add_ne_top.2 ⟨h0, hH⟩)).1 h1
-  rw [ENNReal.toReal_add h0 hH] at h2
-  linarith
+  have _ := isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀ hy hε hyε hyC
+  refine integral_sub_toReal_add_le_log_integral_exp
+    (integrable_of_abs_le hf.aestronglyMeasurable hfB) ?_
+    (klDiv_mppLaw_girsanovKernel_poissonMPPKernel_eq_add z₀ hy hε hyε hyC μ₀ μ₀') h0 hH
+  exact integrable_of_abs_le (Real.continuous_exp.measurable.comp hf).aestronglyMeasurable
+    fun ω => by
+      rw [abs_of_pos (Real.exp_pos _)]
+      exact Real.exp_le_exp.2 ((le_abs_self _).trans (hfB ω))
 
 /-- **The optimal law of the Donsker–Varadhan formula, for a random initial point.** Let `P` be
 the Poisson process with finite mark intensity `ν` and initial law `μ₀`, and `f` bounded and
@@ -482,9 +588,7 @@ theorem exists_integral_sub_toReal_klDiv_sub_lintegral_klFun_eq_log_integral_exp
     ∃ (μ₀' : Measure (ℝ≥0∞ × E)) (_ : IsProbabilityMeasure μ₀')
       (y : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0∞) (hy : ∀ n, Measurable (y n))
       (ε C : ℝ≥0) (hε : ε ≠ 0) (hyε : ∀ n p, (ε : ℝ≥0∞) ≤ y n p) (hyC : ∀ n p, y n p ≤ C),
-      letI := fun n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy n)
-        fun x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 hε)
-          ENNReal.coe_ne_top (fun q => hyε n (x, q)) (fun q => hyC n (x, q)) (x (Fin.last n)).1
+      letI := isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀ hy hε hyε hyC
       mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀' =
           (mppLaw (poissonMPPKernel ν z₀) μ₀).tilted f ∧
         InformationTheory.klDiv μ₀' μ₀ ≠ ⊤ ∧
@@ -586,9 +690,7 @@ theorem isGreatest_integral_sub_toReal_klDiv_sub_lintegral_klFun [StandardBorelS
     IsGreatest {v : ℝ | ∃ (μ₀' : Measure (ℝ≥0∞ × E)) (_ : IsProbabilityMeasure μ₀')
       (y : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0∞) (hy : ∀ n, Measurable (y n))
       (ε C : ℝ≥0) (hε : ε ≠ 0) (hyε : ∀ n p, (ε : ℝ≥0∞) ≤ y n p) (hyC : ∀ n p, y n p ≤ C),
-      letI := fun n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy n)
-        fun x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 hε)
-          ENNReal.coe_ne_top (fun q => hyε n (x, q)) (fun q => hyC n (x, q)) (x (Fin.last n)).1
+      letI := isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀ hy hε hyε hyC
       InformationTheory.klDiv μ₀' μ₀ ≠ ⊤ ∧
         (∫⁻ ω, (∫⁻ p in Ioi (seqTime 0 ω) ×ˢ univ,
             ENNReal.ofReal (InformationTheory.klFun (mppPredFactor y ω p).toReal)
@@ -610,14 +712,76 @@ theorem isGreatest_integral_sub_toReal_klDiv_sub_lintegral_klFun [StandardBorelS
     exact integral_sub_toReal_klDiv_sub_toReal_lintegral_klFun_le_log_integral_exp z₀ hy hε hyε
       hyC hf hfB h0 hH
 
+end Poisson
+
+section IntegrablePotential
+
+variable {E : Type*} [MeasurableSpace E] [MeasurableSingletonClass E] [StandardBorelSpace E]
+  [Nonempty E] {ν : Measure E} [IsFiniteMeasure ν]
+
+/-- **The variational formula for `f` unbounded below.** Let `P` be the Poisson process with
+finite mark intensity `ν` and initial law `μ₀`, and `f` measurable and `P`-integrable with
+`E_P[e^f] < ∞`. Then `log E_P[e^f]` is the least upper bound of
+`E_{P'ʸ}[f] - H(μ₀' | μ₀) - E'ʸ[∫_{(T₀, ∞] × E} (φ log φ - φ + 1) ds ν(dz)]`,
+`φ = mppPredFactor y`, over the initial laws `μ₀'` with `H(μ₀' | μ₀) < ∞` and the measurable
+predictable factors `ε ≤ y ≤ C` (`0 < ε`, `C < ∞`) of finite entropy under whose
+Girsanov–Poisson law `P'ʸ` the function `f` is integrable. The supremum is approached by the
+optimal laws of the two-sided truncations `max (min f n) (-n)`. -/
+theorem isLUB_integral_sub_toReal_klDiv_sub_lintegral_klFun_of_integrable (z₀ : E)
+    (μ₀ : Measure (ℝ≥0∞ × E)) [IsProbabilityMeasure μ₀] {f : (ℕ → ℝ≥0∞ × E) → ℝ}
+    (hf : Measurable f) (hfi : Integrable f (mppLaw (poissonMPPKernel ν z₀) μ₀))
+    (hexp : Integrable (fun ω => Real.exp (f ω)) (mppLaw (poissonMPPKernel ν z₀) μ₀)) :
+    IsLUB {v : ℝ | ∃ (μ₀' : Measure (ℝ≥0∞ × E)) (_ : IsProbabilityMeasure μ₀')
+      (y : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0∞) (hy : ∀ n, Measurable (y n))
+      (ε C : ℝ≥0) (hε : ε ≠ 0) (hyε : ∀ n p, (ε : ℝ≥0∞) ≤ y n p) (hyC : ∀ n p, y n p ≤ C),
+      letI := isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀ hy hε hyε hyC
+      InformationTheory.klDiv μ₀' μ₀ ≠ ⊤ ∧
+        (∫⁻ ω, (∫⁻ p in Ioi (seqTime 0 ω) ×ˢ univ,
+            ENNReal.ofReal (InformationTheory.klFun (mppPredFactor y ω p).toReal)
+              ∂(ennvolume.prod ν))
+          ∂mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀') ≠ ⊤ ∧
+        Integrable f (mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀') ∧
+        v = ∫ ω, f ω ∂mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀' -
+          (InformationTheory.klDiv μ₀' μ₀).toReal -
+          (∫⁻ ω, (∫⁻ p in Ioi (seqTime 0 ω) ×ˢ univ,
+            ENNReal.ofReal (InformationTheory.klFun (mppPredFactor y ω p).toReal)
+              ∂(ennvolume.prod ν))
+          ∂mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀').toReal}
+      (Real.log (∫ ω, Real.exp (f ω) ∂mppLaw (poissonMPPKernel ν z₀) μ₀)) := by
+  refine ⟨?_, fun b hb => ?_⟩
+  · rintro v ⟨μ₀', hμ₀', y, hy, ε, C, hε, hyε, hyC, h0, hH, hfint, rfl⟩
+    have _ := isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀ hy hε hyε hyC
+    have hkl := klDiv_mppLaw_girsanovKernel_poissonMPPKernel_eq_add (ν := ν) z₀ hy hε hyε hyC μ₀
+      μ₀'
+    exact integral_sub_toReal_add_le_log_integral_exp hfint hexp hkl h0 hH
+  obtain ⟨hfT, hlim⟩ := integrable_and_tendsto_integral_sub_toReal_klDiv_tilted_max_min hf hfi hexp
+  refine le_of_tendsto' hlim fun n => ?_
+  have hgB : ∀ ω, |max (min (f ω) n) (-n)| ≤ n := fun ω => abs_le.2
+    ⟨le_max_right _ _, max_le (min_le_right _ _) (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)])⟩
+  obtain ⟨μ₀', hμ₀', y, hy, ε, C, hε, hyε, hyC, hQ, h0, hH, -⟩ :=
+    exists_integral_sub_toReal_klDiv_sub_lintegral_klFun_eq_log_integral_exp (ν := ν) z₀ μ₀
+      ((hf.min measurable_const).max measurable_const) hgB
+  have _ := isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀ hy hε hyε hyC
+  have hkl := klDiv_mppLaw_girsanovKernel_poissonMPPKernel_eq_add (ν := ν) z₀ hy hε hyε hyC μ₀
+    μ₀'
+  have hv := hb ⟨μ₀', hμ₀', y, hy, ε, C, hε, hyε, hyC, h0, hH, by rw [hQ]; exact hfT n, rfl⟩
+  rw [← hQ, hkl, ENNReal.toReal_add h0 hH]
+  linarith
+
+end IntegrablePotential
+
+section Poisson
+
+variable {E : Type*} [MeasurableSpace E] [MeasurableSingletonClass E] {ν : Measure E}
+  [IsFiniteMeasure ν]
+
 /-- **The variational formula for `f` bounded below with `E_P[e^f] < ∞`.** Let `P` be the
 Poisson process with finite mark intensity `ν` and initial law `μ₀`, and `f` measurable, bounded
 below, with `E_P[e^f] < ∞`. Then `log E_P[e^f]` is the least upper bound of
 `E_{P'ʸ}[f] - H(μ₀' | μ₀) - E'ʸ[∫_{(T₀, ∞] × E} (φ log φ - φ + 1) ds ν(dz)]`,
 `φ = mppPredFactor y`, over the initial laws `μ₀'` with `H(μ₀' | μ₀) < ∞` and the measurable
 predictable factors `ε ≤ y ≤ C` (`0 < ε`, `C < ∞`) of finite entropy; for each of them `f` is
-`P'ʸ`-integrable (`integrable_and_integral_sub_toReal_klDiv_le_log_integral_exp`). The supremum is
-approached by the optimal laws of the truncations `min f n`. -/
+`P'ʸ`-integrable (`integrable_and_integral_sub_toReal_klDiv_le_log_integral_exp`). -/
 theorem isLUB_integral_sub_toReal_klDiv_sub_lintegral_klFun [StandardBorelSpace E]
     [Nonempty E] (z₀ : E) (μ₀ : Measure (ℝ≥0∞ × E)) [IsProbabilityMeasure μ₀]
     {f : (ℕ → ℝ≥0∞ × E) → ℝ} (hf : Measurable f) {B : ℝ} (hfB : ∀ ω, -B ≤ f ω)
@@ -625,9 +789,7 @@ theorem isLUB_integral_sub_toReal_klDiv_sub_lintegral_klFun [StandardBorelSpace 
     IsLUB {v : ℝ | ∃ (μ₀' : Measure (ℝ≥0∞ × E)) (_ : IsProbabilityMeasure μ₀')
       (y : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0∞) (hy : ∀ n, Measurable (y n))
       (ε C : ℝ≥0) (hε : ε ≠ 0) (hyε : ∀ n p, (ε : ℝ≥0∞) ≤ y n p) (hyC : ∀ n p, y n p ≤ C),
-      letI := fun n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy n)
-        fun x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 hε)
-          ENNReal.coe_ne_top (fun q => hyε n (x, q)) (fun q => hyC n (x, q)) (x (Fin.last n)).1
+      letI := isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀ hy hε hyε hyC
       InformationTheory.klDiv μ₀' μ₀ ≠ ⊤ ∧
         (∫⁻ ω, (∫⁻ p in Ioi (seqTime 0 ω) ×ˢ univ,
             ENNReal.ofReal (InformationTheory.klFun (mppPredFactor y ω p).toReal)
@@ -640,49 +802,21 @@ theorem isLUB_integral_sub_toReal_klDiv_sub_lintegral_klFun [StandardBorelSpace 
               ∂(ennvolume.prod ν))
           ∂mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀').toReal}
       (Real.log (∫ ω, Real.exp (f ω) ∂mppLaw (poissonMPPKernel ν z₀) μ₀)) := by
-  set P := mppLaw (poissonMPPKernel ν z₀) μ₀ with hPdef
-  refine ⟨?_, fun b hb => ?_⟩
-  · rintro v ⟨μ₀', hμ₀', y, hy, ε, C, hε, hyε, hyC, h0, hH, rfl⟩
-    have hadm : ∀ n x, GirsanovAdmissible (poissonMPPKernel ν z₀ n x) (fun q => y n (x, q)) z₀ :=
-      fun n x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 hε)
-        ENNReal.coe_ne_top (fun q => hyε n (x, q)) (fun q => hyC n (x, q)) (x (Fin.last n)).1
-    have _ := fun n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy n) (hadm n)
+  have hfi :=
+    (integrable_and_integral_sub_toReal_klDiv_le_log_integral_exp
+      (Q := mppLaw (poissonMPPKernel ν z₀) μ₀) hf hfB hexp
+      (by rw [InformationTheory.klDiv_self]; exact ENNReal.zero_ne_top)).1
+  have hlub := isLUB_integral_sub_toReal_klDiv_sub_lintegral_klFun_of_integrable z₀ μ₀ hf hfi hexp
+  refine ⟨?_, fun b hb => hlub.2 ?_⟩
+  · rintro v ⟨μ₀', hμ₀', y, hy, ε, C, hε, hyε, hyC, h0, hH, hv⟩
+    have _ := isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀ hy hε hyε hyC
     have hkl := klDiv_mppLaw_girsanovKernel_poissonMPPKernel_eq_add (ν := ν) z₀ hy hε hyε hyC μ₀
       μ₀'
-    obtain ⟨-, hle⟩ := integrable_and_integral_sub_toReal_klDiv_le_log_integral_exp hf hfB hexp
-      (by rw [hkl]; exact ENNReal.add_ne_top.2 ⟨h0, hH⟩)
-    rw [hkl, ENNReal.toReal_add h0 hH] at hle
-    change _ ≤ Real.log (∫ ω, Real.exp (f ω) ∂P)
-    linarith
-  have hmeas : ∀ n : ℕ, Measurable fun ω => min (f ω) n := fun n => hf.min measurable_const
-  have hn : ∀ n : ℕ, Real.log (∫ ω, Real.exp (min (f ω) n) ∂P) ≤ b := by
-    intro n
-    obtain ⟨μ₀', hμ₀', y, hy, ε, C, hε, hyε, hyC, -, h0, hH, heq⟩ :=
-      exists_integral_sub_toReal_klDiv_sub_lintegral_klFun_eq_log_integral_exp (ν := ν) z₀ μ₀
-        (hmeas n) (B := max B n) fun ω => abs_min_le_max (Nat.cast_nonneg n) (hfB ω)
-    have hadm : ∀ n x, GirsanovAdmissible (poissonMPPKernel ν z₀ n x) (fun q => y n (x, q)) z₀ :=
-      fun n x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 hε)
-        ENNReal.coe_ne_top (fun q => hyε n (x, q)) (fun q => hyC n (x, q)) (x (Fin.last n)).1
-    have _ := fun n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy n) (hadm n)
-    have hkl := klDiv_mppLaw_girsanovKernel_poissonMPPKernel_eq_add (ν := ν) z₀ hy hε hyε hyC μ₀
-      μ₀'
-    obtain ⟨hint, -⟩ := integrable_and_integral_sub_toReal_klDiv_le_log_integral_exp hf hfB hexp
-      (by rw [hkl]; exact ENNReal.add_ne_top.2 ⟨h0, hH⟩)
-    have hv := hb ⟨μ₀', hμ₀', y, hy, ε, C, hε, hyε, hyC, h0, hH, rfl⟩
-    have hmono := integral_mono (integrable_of_abs_le (hmeas n).aestronglyMeasurable
-      fun ω => abs_min_le_max (Nat.cast_nonneg n) (hfB ω)) hint fun ω => min_le_left _ _
-    linarith
-  have hlim : Tendsto (fun n : ℕ => Real.log (∫ ω, Real.exp (min (f ω) n) ∂P)) atTop
-      (𝓝 (Real.log (∫ ω, Real.exp (f ω) ∂P))) := by
-    refine (Real.continuousAt_log (integral_exp_pos hexp).ne').tendsto.comp
-      (tendsto_integral_of_dominated_convergence (fun ω => Real.exp (f ω))
-        (fun n => (Real.continuous_exp.measurable.comp (hmeas n)).aestronglyMeasurable) hexp
-        (fun n => ae_of_all _ fun ω => ?_) (ae_of_all _ fun ω => ?_))
-    · rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
-      exact Real.exp_le_exp.2 (min_le_left _ _)
-    · exact tendsto_atTop_of_eventually_const (i₀ := ⌈f ω⌉₊) fun n hn => by
-        rw [min_eq_left ((Nat.le_ceil _).trans (Nat.cast_le.2 hn))]
-  exact le_of_tendsto' hlim hn
+    have hfint := (integrable_and_integral_sub_toReal_klDiv_le_log_integral_exp hf hfB hexp
+      (by rw [hkl]; exact ENNReal.add_ne_top.2 ⟨h0, hH⟩)).1
+    exact hlub.1 ⟨μ₀', hμ₀', y, hy, ε, C, hε, hyε, hyC, h0, hH, hfint, hv⟩
+  · rintro v ⟨μ₀', hμ₀', y, hy, ε, C, hε, hyε, hyC, h0, hH, -, hv⟩
+    exact hb ⟨μ₀', hμ₀', y, hy, ε, C, hε, hyε, hyC, h0, hH, hv⟩
 
 /-- **Unbounded densities: approximation by Girsanov laws with bounded factors.** Let `P` be the
 Poisson process with finite mark intensity `ν` started at `x₀`, and `Q` a probability on the
@@ -697,10 +831,9 @@ theorem exists_tendsto_mppLaw_dirac_girsanovKernel_of_klDiv_ne_top [StandardBore
     ∃ (y : ℕ → ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0∞)
       (hy : ∀ k n, Measurable (y k n)) (ε C : ℕ → ℝ≥0) (hε : ∀ k, ε k ≠ 0)
       (hyε : ∀ k n p, (ε k : ℝ≥0∞) ≤ y k n p) (hyC : ∀ k n p, y k n p ≤ C k),
-      letI := fun k n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy k n)
-        fun x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 (hε k))
-          ENNReal.coe_ne_top (fun q => hyε k n (x, q)) (fun q => hyC k n (x, q))
-          (x (Fin.last n)).1
+      letI := fun k =>
+        isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀
+          (hy k) (hε k) (hyε k) (hyC k)
       Tendsto (fun k => ∫⁻ ω, (∫⁻ p in Ioi (seqTime 0 ω) ×ˢ univ,
             ENNReal.ofReal (InformationTheory.klFun (mppPredFactor (y k) ω p).toReal)
               ∂(ennvolume.prod ν))
@@ -721,9 +854,9 @@ theorem exists_tendsto_mppLaw_dirac_girsanovKernel_of_klDiv_ne_top [StandardBore
     exists_integral_sub_lintegral_klFun_eq_log_integral_exp (ν := ν) z₀ x₀ (hfmeas k)
       (fun ω => abs_log_max_min_le _ k)
   refine ⟨y, hy, ε, C, hε, hyε, hyC, ?_⟩
-  have _ := fun k n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy k n)
-    fun x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 (hε k))
-      ENNReal.coe_ne_top (fun q => hyε k n (x, q)) (fun q => hyC k n (x, q)) (x (Fin.last n)).1
+  have _ := fun k =>
+    isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀
+      (hy k) (hε k) (hyε k) (hyC k)
   obtain ⟨h1, h2⟩ := tendsto_klDiv_tilted_log_max_min (Q := Q) (P := P) hKL
   refine ⟨?_, ?_⟩
   · refine h1.congr fun k => ?_
@@ -746,10 +879,9 @@ theorem exists_tendsto_mppLaw_girsanovKernel_of_klDiv_ne_top [StandardBorelSpace
       (y : ℕ → ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0∞)
       (hy : ∀ k n, Measurable (y k n)) (ε C : ℕ → ℝ≥0) (hε : ∀ k, ε k ≠ 0)
       (hyε : ∀ k n p, (ε k : ℝ≥0∞) ≤ y k n p) (hyC : ∀ k n p, y k n p ≤ C k),
-      letI := fun k n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy k n)
-        fun x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 (hε k))
-          ENNReal.coe_ne_top (fun q => hyε k n (x, q)) (fun q => hyC k n (x, q))
-          (x (Fin.last n)).1
+      letI := fun k =>
+        isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀
+          (hy k) (hε k) (hyε k) (hyC k)
       Tendsto (fun k => InformationTheory.klDiv (μ k) μ₀ +
           ∫⁻ ω, (∫⁻ p in Ioi (seqTime 0 ω) ×ˢ univ,
             ENNReal.ofReal (InformationTheory.klFun (mppPredFactor (y k) ω p).toReal)
@@ -769,9 +901,9 @@ theorem exists_tendsto_mppLaw_girsanovKernel_of_klDiv_ne_top [StandardBorelSpace
     exists_integral_sub_toReal_klDiv_sub_lintegral_klFun_eq_log_integral_exp (ν := ν) z₀ μ₀
       (hfmeas k) (fun ω => abs_log_max_min_le _ k)
   refine ⟨μ, hμ, y, hy, ε, C, hε, hyε, hyC, ?_⟩
-  have _ := fun k n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy k n)
-    fun x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 (hε k))
-      ENNReal.coe_ne_top (fun q => hyε k n (x, q)) (fun q => hyC k n (x, q)) (x (Fin.last n)).1
+  have _ := fun k =>
+    isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀
+      (hy k) (hε k) (hyε k) (hyC k)
   obtain ⟨h1, h2⟩ := tendsto_klDiv_tilted_log_max_min (Q := Q) (P := P) hKL
   refine ⟨?_, ?_⟩
   · refine h1.congr fun k => ?_

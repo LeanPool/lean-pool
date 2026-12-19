@@ -395,6 +395,18 @@ end Tilted
 
 /-! ### The variational formula with random predictable factors -/
 
+/-- A measurable predictable factor bounded above and away from zero gives a Markov
+kernel after the Poisson Girsanov transform at every history length. -/
+theorem isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds
+    {E : Type*} [MeasurableSpace E] [MeasurableSingletonClass E] {ν : Measure E}
+    [IsFiniteMeasure ν] {y : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0∞}
+    (z₀ : E) (hy : ∀ n, Measurable (y n)) {ε C : ℝ≥0} (hε : ε ≠ 0)
+    (hyε : ∀ n p, (ε : ℝ≥0∞) ≤ y n p) (hyC : ∀ n p, y n p ≤ C) :
+    ∀ n, IsMarkovKernel (girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) :=
+  fun n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy n)
+    fun x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 hε)
+      ENNReal.coe_ne_top (fun q => hyε n (x, q)) (fun q => hyC n (x, q)) (x (Fin.last n)).1
+
 section Poisson
 
 variable {E : Type*} [MeasurableSpace E] [StandardBorelSpace E] [Nonempty E] {ν : Measure E}
@@ -411,9 +423,7 @@ theorem exists_integral_sub_lintegral_klFun_eq_log_integral_exp (z₀ : E) (x₀
     {f : (ℕ → ℝ≥0∞ × E) → ℝ} (hf : Measurable f) {B : ℝ} (hfB : ∀ ω, |f ω| ≤ B) :
     ∃ (y : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0∞) (hy : ∀ n, Measurable (y n))
       (ε C : ℝ≥0) (hε : ε ≠ 0) (hyε : ∀ n p, (ε : ℝ≥0∞) ≤ y n p) (hyC : ∀ n p, y n p ≤ C),
-      letI := fun n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy n)
-        fun x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 hε)
-          ENNReal.coe_ne_top (fun q => hyε n (x, q)) (fun q => hyC n (x, q)) (x (Fin.last n)).1
+      letI := isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀ hy hε hyε hyC
       mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) (Measure.dirac x₀) =
           (mppLaw (poissonMPPKernel ν z₀) (Measure.dirac x₀)).tilted f ∧
         (∫⁻ ω, (∫⁻ p in Ioi (seqTime 0 ω) ×ˢ univ,
@@ -491,9 +501,7 @@ theorem isGreatest_integral_sub_lintegral_klFun (z₀ : E) (x₀ : ℝ≥0∞ ×
     IsGreatest {v : ℝ | ∃ (y : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0∞)
       (hy : ∀ n, Measurable (y n)) (ε C : ℝ≥0) (hε : ε ≠ 0) (hyε : ∀ n p, (ε : ℝ≥0∞) ≤ y n p)
       (hyC : ∀ n p, y n p ≤ C),
-      letI := fun n => isMarkovKernel_girsanovKernel (poissonMPPKernel ν z₀ n) (hy n)
-        fun x => girsanovAdmissible_poissonNextKernel z₀ (ENNReal.coe_ne_zero.2 hε)
-          ENNReal.coe_ne_top (fun q => hyε n (x, q)) (fun q => hyC n (x, q)) (x (Fin.last n)).1
+      letI := isMarkovKernel_girsanovKernel_poissonMPPKernel_of_bounds (ν := ν) z₀ hy hε hyε hyC
       (∫⁻ ω, (∫⁻ p in Ioi (seqTime 0 ω) ×ˢ univ,
             ENNReal.ofReal (InformationTheory.klFun (mppPredFactor y ω p).toReal)
               ∂(ennvolume.prod ν))

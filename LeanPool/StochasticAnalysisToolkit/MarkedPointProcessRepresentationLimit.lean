@@ -322,7 +322,7 @@ theorem comap_mppHist_le (hT : ∀ n, Measurable (T n)) (hZ : ∀ n, Measurable 
     MeasurableSpace.comap (mppHist T Z n) inferInstance ≤ mΩ :=
   (measurable_mppHist hT hZ n).comap_le
 
-/-- `ḡ(Yₙ) = E[g(Yₙ, Tₙ₊₁, Zₙ₊₁) | Yₙ]`, with `ḡ = mppMean n g`. -/
+/-- `g'(Yₙ) = E[g(Yₙ, Tₙ₊₁, Zₙ₊₁) | Yₙ]`, with `g' = mppMean n g`. -/
 theorem mppMean_mppHist_ae_eq_condExp (hT : ∀ n, Measurable (T n))
     (hZ : ∀ n, Measurable (Z n)) (n : ℕ)
     {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g) {C : ℝ}
@@ -519,6 +519,13 @@ end Congr
 
 /-! ### The glued integrand -/
 
+/-- A horizon strictly below infinity is exceeded by some successor time on a non-explosive path. -/
+theorem exists_lt_mppTime_succ_of_tendsto {times : ℕ → ℝ≥0∞}
+    (h : Tendsto times atTop (𝓝 ⊤)) {t : ℝ≥0∞} (ht : t ≠ ⊤) :
+    ∃ n, t < times (n + 1) := by
+  obtain ⟨N, hN⟩ := (h.eventually_const_lt (lt_top_iff_ne_top.2 ht)).exists_forall_of_atTop
+  exact ⟨N, hN (N + 1) (Nat.le_succ N)⟩
+
 section Glued
 
 variable {E Ω : Type*} [MeasurableSpace E] [StandardBorelSpace E] [Nonempty E]
@@ -600,6 +607,32 @@ theorem mppCompensatedIntegral_mppGluedIntegrand_eq_sum
     integral_finsetSum _ fun k hk => (hint k hk).1, integral_finsetSum _ fun k hk => (hint k hk).2,
     ← Finset.sum_sub_distrib]
 
+/-- On a finite horizon, the glued integrand is integrable whenever its strata are integrable:
+non-explosion makes it equal there to a finite sum of stratum integrands. -/
+theorem ae_integrableOn_mppGluedIntegrand
+    (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
+    (gs : ∀ k, (Fin (k + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ)
+    (hexpl : ∀ᵐ ω ∂P, Tendsto (fun n => T n ω) atTop (𝓝 ⊤))
+    (hint : ∀ᵐ ω ∂P, ∀ k t, t ≠ ⊤ →
+      IntegrableOn (fun q : ℝ≥0∞ × E => mppStratumIntegrand T Z P k (gs k) ((q.1, ω), q.2))
+        (Iic t ×ˢ univ) (mppCounting T Z ω) ∧
+      IntegrableOn (fun q : ℝ≥0∞ × E => mppStratumIntegrand T Z P k (gs k) ((q.1, ω), q.2))
+        (Iic t ×ˢ univ) (mppCompensator T Z P ω)) :
+    ∀ᵐ ω ∂P, ∀ t, t ≠ ⊤ →
+      IntegrableOn (fun q : ℝ≥0∞ × E => mppGluedIntegrand T Z P gs ((q.1, ω), q.2))
+        (Iic t ×ˢ univ) (mppCounting T Z ω) ∧
+      IntegrableOn (fun q : ℝ≥0∞ × E => mppGluedIntegrand T Z P gs ((q.1, ω), q.2))
+        (Iic t ×ˢ univ) (mppCompensator T Z P ω) := by
+  filter_upwards [hexpl, hint] with ω hω hI t ht
+  obtain ⟨n, hn⟩ := exists_lt_mppTime_succ_of_tendsto hω ht
+  have hS : MeasurableSet (Iic t ×ˢ (univ : Set E)) := measurableSet_Iic.prod MeasurableSet.univ
+  have hEq : EqOn
+      (fun q => ∑ k ∈ Finset.range (n + 1), mppStratumIntegrand T Z P k (gs k) ((q.1, ω), q.2))
+      (fun q : ℝ≥0∞ × E => mppGluedIntegrand T Z P gs ((q.1, ω), q.2)) (Iic t ×ˢ univ) :=
+    fun q hq => (mppGluedIntegrand_eq_sum hinc gs (lt_of_le_of_lt hq.1 hn)).symm
+  exact ⟨IntegrableOn.congr_fun (integrable_finsetSum _ fun k _ => (hI k t ht).1) hEq hS,
+    IntegrableOn.congr_fun (integrable_finsetSum _ fun k _ => (hI k t ht).2) hEq hS⟩
+
 end Glued
 
 /-! ### All bounded variables, non-explosive case -/
@@ -672,22 +705,10 @@ theorem exists_condExp_mppRepresentation (hT : ∀ n, Measurable (T n))
   have hcons := ae_mppPrevIntegrand_eq_of_condExp hT hZ hgm hgC hgeq
   have hhi : Integrable h P := ⟨hh.aestronglyMeasurable, HasFiniteIntegral.of_bounded (C := C)
     (ae_of_all _ fun x => (Real.norm_eq_abs _).trans_le (hC x))⟩
-  have hexists : ∀ ω, Tendsto (fun n => T n ω) atTop (𝓝 ⊤) → ∀ t, t ≠ ⊤ →
-      ∃ n, t < T (n + 1) ω := fun ω hω t ht => by
-    obtain ⟨N, hN⟩ := (hω.eventually_const_lt (lt_top_iff_ne_top.2 ht)).exists_forall_of_atTop
-    exact ⟨N, hN (N + 1) (Nat.le_succ N)⟩
   have hint := ae_all_iff.2 fun k =>
     ae_integrableOn_mppStratumIntegrand hT hZ hinc k (hgm k) (hgC k) (hatom k)
   refine ⟨mppGluedIntegrand T Z P gs, measurable_mppGluedIntegrand hT hZ hinc hgm, ?_, ?_⟩
-  · filter_upwards [hexpl, hint] with ω hω hI t ht
-    obtain ⟨n, hn⟩ := hexists ω hω t ht
-    have hS : MeasurableSet (Iic t ×ˢ (univ : Set E)) := measurableSet_Iic.prod MeasurableSet.univ
-    have hEq : EqOn
-        (fun q => ∑ k ∈ Finset.range (n + 1), mppStratumIntegrand T Z P k (gs k) ((q.1, ω), q.2))
-        (fun q : ℝ≥0∞ × E => mppGluedIntegrand T Z P gs ((q.1, ω), q.2)) (Iic t ×ˢ univ) :=
-      fun q hq => (mppGluedIntegrand_eq_sum hinc gs (lt_of_le_of_lt hq.1 hn)).symm
-    exact ⟨IntegrableOn.congr_fun (integrable_finsetSum _ fun k _ => (hI k t ht).1) hEq hS,
-      IntegrableOn.congr_fun (integrable_finsetSum _ fun k _ => (hI k t ht).2) hEq hS⟩
+  · exact ae_integrableOn_mppGluedIntegrand hinc gs hexpl hint
   · intro t ht
     have hσ0 : ∀ n, MeasurableSpace.comap (mppHist T Z 0) inferInstance ≤
         MeasurableSpace.comap (mppHist T Z (n + 1)) inferInstance := fun n =>
@@ -704,7 +725,7 @@ theorem exists_condExp_mppRepresentation (hT : ∀ n, Measurable (T n))
         (comap_mppHist_le hT hZ (n + 1)),
       ae_all_iff.2 fun n => ae_mppRepIntegral_eq_sum hT hZ hinc hgm hcons n]
       with ω hω hI hrep hB hF hM0 hσ hσσ hsum h0
-    obtain ⟨n, hn⟩ := hexists ω hω t ht
+    obtain ⟨n, hn⟩ := exists_lt_mppTime_succ_of_tendsto hω ht
     have hT0 : T 0 ω ≠ ⊤ := ne_top_of_le_ne_top ht h0
     rw [hB n hn, ← hF n, hrep n h0, hM0 n hT0, hσ n, hσσ n, hsum n t,
       mppCompensatedIntegral_mppGluedIntegrand_eq_sum hinc gs hn fun k _ => hI k t ht]

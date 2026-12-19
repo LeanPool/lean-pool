@@ -24,13 +24,14 @@ and for a finite atomless `ν`:
 * on a standard Borel mark space, by the quantile transport of the image of `ν` in `ℝ`
   (`mppGirsanovMarkMap`, `isMPPGirsanovMarkChange_mppGirsanovMarkMap`);
 * on real marks, by the formula `r⁻¹ ∘ γ^ρ_φ` with generalised inverses,
-  `gₙ(y, t, z) = Q_ν̄(F_{y,t}(z))`, where `F_{y,t}` is the normalised cumulative distribution
-  function of `φₙ(y, t, ·) ν` and `Q_ν̄` the quantile function of `ν̄ = ν / ν(ℝ)`
+  `gₙ(y, t, z) = Q_{ν'}(F_{y,t}(z))`, where `F_{y,t}` is the normalised cumulative distribution
+  function of `φₙ(y, t, ·) ν` and `Q_{ν'}` the quantile function of `ν' = ν / ν(ℝ)`
   (`mppQuantileMarkMap`, `isMPPGirsanovMarkChange_mppQuantileMarkMap`).
 
 Positivity gives a left inverse on real marks: if the cumulative
 distribution function of `ν` is strictly increasing and `φ > 0`, then
-`g*ₙ(y, t, w) = Q_{μ̄_{y,t}}(F_ν̄(w))` is a measurable left inverse
+`g*ₙ(y, t, w) = Q_{μ'_{y,t}}(F_{ν'}(w))` is a measurable left inverse, where `μ'_{y,t}`
+is the normalised law with cumulative distribution function `F_{y,t}`
 (`mppQuantileMarkMapInv_mppQuantileMarkMap`). With it the quasi-invariance theorem applies to the
 constructed change of marks (`map_markChangePath_mppLaw_poissonMPPKernel_quantile`, with a
 random predictable factor). At `t = ∞` (no further point) the marks are left
@@ -169,13 +170,13 @@ variable {ν : Measure ℝ} {φ : ∀ n, (Fin (n + 1) → ℝ≥0∞ × ℝ) × 
 
 variable (ν φ) in
 /-- **The Girsanov change of marks on real marks** (`γ_φ = r⁻¹ ∘ γ^ρ_φ`):
-`gₙ(y, t, z) = Q_ν̄(F_{y,t}(z))`, with `F_{y,t}` the normalised cumulative distribution function of
-`φₙ(y, t, ·) ν` and `Q_ν̄` the quantile function of `ν / ν(ℝ)`. -/
+`gₙ(y, t, z) = Q_{ν'}(F_{y,t}(z))`, with `F_{y,t}` the normalised cumulative distribution
+function of `φₙ(y, t, ·) ν` and `Q_{ν'}` the quantile function of `ν' = ν / ν(ℝ)`. -/
 noncomputable def mppQuantileMarkMap : ∀ n, (Fin (n + 1) → ℝ≥0∞ × ℝ) × (ℝ≥0∞ × ℝ) → ℝ :=
   mppMarkMapOf fun n => quantileTransport ν (mppFactorParam φ n)
 
 variable (ν φ) in
-/-- The inverse of `mppQuantileMarkMap`: `g*ₙ(y, t, w) = Q_{μ̄_{y,t}}(F_ν̄(w))`. -/
+/-- The inverse of `mppQuantileMarkMap`, given by `g*ₙ(y, t, w) = Q_{μ'_{y,t}}(F_{ν'}(w))`. -/
 noncomputable def mppQuantileMarkMapInv : ∀ n, (Fin (n + 1) → ℝ≥0∞ × ℝ) × (ℝ≥0∞ × ℝ) → ℝ :=
   mppMarkMapOf fun n => quantileTransportInv ν (mppFactorParam φ n)
 

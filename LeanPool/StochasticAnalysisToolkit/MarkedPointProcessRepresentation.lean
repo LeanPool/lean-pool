@@ -236,16 +236,102 @@ noncomputable def mppTailMean (n : ℕ) (g : (Fin (n + 1) → ℝ≥0∞ × E) �
   markedTailMean (condDistrib (mppNext T Z n) (mppHist T Z n) P (mppHist T Z n ω))
     (fun q => g (mppHist T Z n ω, q)) t
 
-/-- **Conditional expectation on a stratum**. On the event `{Tₙ ≤ t < Tₙ₊₁}` (`{t < T₁}` for `n = 0`), the conditional expectation of
-`g(Yₙ, Tₙ₊₁, Zₙ₊₁)` given `𝓕_t` is the tail mean `E[g(Yₙ, ·) | Yₙ, Tₙ₊₁ > t]`: for every
-`F ∈ 𝓕_t`, `E[g(Yₙ, Tₙ₊₁, Zₙ₊₁); F ∩ {Tₙ ≤ t < Tₙ₊₁}] = E[mₙ(t); F ∩ {Tₙ ≤ t < Tₙ₊₁}]`.
+/-- If `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` is integrable, `g` is integrable for the joint law `P_{Yₙ} ⊗ Gₙ` of
+the history and the next point. -/
+theorem integrable_compProd_condDistrib_mppNext (hT : ∀ n, Measurable (T n))
+    (hZ : ∀ n, Measurable (Z n)) (n : ℕ) {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ}
+    (hg : Measurable g) (hgi : Integrable (fun ω => g (mppHist T Z n ω, mppNext T Z n ω)) P) :
+    Integrable g (P.map (mppHist T Z n) ⊗ₘ condDistrib (mppNext T Z n) (mppHist T Z n) P) := by
+  have hY := measurable_mppHist hT hZ n
+  have hX := measurable_mppNext hT hZ n
+  rw [compProd_map_condDistrib hY.aemeasurable hX.aemeasurable]
+  exact (integrable_map_measure hg.aestronglyMeasurable (hY.prodMk hX).aemeasurable).2 hgi
+
+/-- If `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` is integrable then, almost surely, `g(Yₙ, ·)` is integrable for the
+conditional law `Gₙ(Yₙ)` of the next point. -/
+theorem ae_integrable_condDistrib_mppNext (hT : ∀ n, Measurable (T n))
+    (hZ : ∀ n, Measurable (Z n)) (n : ℕ) {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ}
+    (hg : Measurable g) (hgi : Integrable (fun ω => g (mppHist T Z n ω, mppNext T Z n ω)) P) :
+    ∀ᵐ ω ∂P, Integrable (fun q => g (mppHist T Z n ω, q))
+      (condDistrib (mppNext T Z n) (mppHist T Z n) P (mppHist T Z n ω)) :=
+  ae_of_ae_map (measurable_mppHist hT hZ n).aemeasurable
+    ((Measure.integrable_compProd_iff hg.aestronglyMeasurable).1
+      (integrable_compProd_condDistrib_mppNext hT hZ n hg hgi)).1
+
+omit [StandardBorelSpace E] [Nonempty E] in
+/-- A bounded function of the history and next point is integrable under the finite path law. -/
+private theorem integrable_mppNext_of_bound (hT : ∀ n, Measurable (T n))
+    (hZ : ∀ n, Measurable (Z n)) (n : ℕ)
+    {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g)
+    {C : ℝ} (hC : ∀ x, |g x| ≤ C) :
+    Integrable (fun ω => g (mppHist T Z n ω, mppNext T Z n ω)) P :=
+  ⟨(hg.comp ((measurable_mppHist hT hZ n).prodMk
+    (measurable_mppNext hT hZ n))).aestronglyMeasurable,
+    HasFiniteIntegral.of_bounded (C := C)
+      (ae_of_all _ fun ω => (Real.norm_eq_abs _).trans_le
+        (hC (mppHist T Z n ω, mppNext T Z n ω)))⟩
+
+omit [StandardBorelSpace E] [Nonempty E] [IsFiniteMeasure P] in
+/-- Under a joint law `μ ⊗ κ`, the tail mean at time `t` of an integrable `g`, restricted to
+`D × ((t, ∞] × E)`, is integrable: its section at `y ∈ D` has integral
+`|m(y)| κ(y)((t, ∞] × E) = |∫_{(t, ∞] × E} g(y, ·) dκ(y)|`. -/
+theorem integrable_indicator_markedTailMean_compProd {β : Type*} [MeasurableSpace β]
+    {μ : Measure β} [IsFiniteMeasure μ] {κ : Kernel β (ℝ≥0∞ × E)} [IsMarkovKernel κ]
+    {g : β × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g) (hgi : Integrable g (μ ⊗ₘ κ))
+    {D : Set β} (hD : MeasurableSet D) (t : ℝ≥0∞) :
+    Integrable ((D ×ˢ (Ioi t ×ˢ univ)).indicator
+      fun x => markedTailMean (κ x.1) (fun q => g (x.1, q)) t) (μ ⊗ₘ κ) := by
+  set B : Set (ℝ≥0∞ × E) := Ioi t ×ˢ univ with hBdef
+  have hB : MeasurableSet B := measurableSet_Ioi.prod MeasurableSet.univ
+  set m : β → ℝ := fun y => markedTailMean (κ y) (fun q => g (y, q)) t with hmdef
+  have hm : Measurable m := measurable_markedTailMean_kernel κ hg t
+  set F : β × (ℝ≥0∞ × E) → ℝ := (D ×ˢ B).indicator fun x => m x.1 with hFdef
+  have hFm : Measurable F := (hm.comp measurable_fst).indicator (hD.prod hB)
+  have hgi' := (Measure.integrable_compProd_iff hg.aestronglyMeasurable).1 hgi
+  refine (Measure.integrable_compProd_iff hFm.aestronglyMeasurable).2
+    ⟨ae_of_all _ fun y => ?_, ?_⟩
+  · exact Integrable.mono' (integrable_const |m y|)
+      (hFm.comp measurable_prodMk_left).aestronglyMeasurable
+      (ae_of_all _ fun q => (norm_indicator_le_norm_self _ _).trans_eq (Real.norm_eq_abs _))
+  · refine Integrable.mono' hgi'.2 (hFm.norm.stronglyMeasurable.integral_kernel_prod_right'
+      (κ := κ)).aestronglyMeasurable ?_
+    filter_upwards [hgi'.1] with y hy
+    have hnn : 0 ≤ ∫ q, ‖g (y, q)‖ ∂κ y := integral_nonneg fun q => norm_nonneg _
+    by_cases hyD : y ∈ D
+    · have e : (fun q => ‖F (y, q)‖) = B.indicator fun _ => |m y| := by
+        funext q
+        by_cases hq : q ∈ B
+        · rw [indicator_of_mem hq, hFdef, indicator_of_mem (show (y, q) ∈ D ×ˢ B from ⟨hyD, hq⟩),
+            Real.norm_eq_abs]
+        · rw [indicator_of_notMem hq, hFdef,
+            indicator_of_notMem (show (y, q) ∉ D ×ˢ B from fun h => hq h.2), norm_zero]
+      rw [e, integral_indicator_const _ hB, smul_eq_mul, Real.norm_eq_abs,
+        abs_of_nonneg (mul_nonneg measureReal_nonneg (abs_nonneg _)), measureReal_def,
+        mul_comm, ← abs_of_nonneg (ENNReal.toReal_nonneg (a := κ y B)), ← abs_mul,
+        hmdef, markedTailMean_mul_toReal]
+      calc |∫ q in B, g (y, q) ∂κ y| ≤ ∫ q in B, |g (y, q)| ∂κ y := abs_integral_le_integral_abs
+        _ ≤ ∫ q, |g (y, q)| ∂κ y :=
+          setIntegral_le_integral hy.abs (ae_of_all _ fun q => abs_nonneg _)
+        _ = ∫ q, ‖g (y, q)‖ ∂κ y := by simp only [Real.norm_eq_abs]
+    · have e : (fun q => ‖F (y, q)‖) = fun _ => 0 := by
+        funext q
+        rw [hFdef, indicator_of_notMem (show (y, q) ∉ D ×ˢ B from fun h => hyD h.1), norm_zero]
+      rw [e, integral_zero, norm_zero]
+      exact hnn
+
+/-- **Conditional expectation on a stratum, integrable case**. Let `g` be measurable with
+`g(Yₙ, Tₙ₊₁, Zₙ₊₁)` integrable.
+For every `F ∈ 𝓕_t`,
+`E[g(Yₙ, Tₙ₊₁, Zₙ₊₁); F ∩ {Tₙ ≤ t < Tₙ₊₁}] = E[mₙ(t); F ∩ {Tₙ ≤ t < Tₙ₊₁}]`.
 
 This identity follows by disintegrating the next-point law after reducing to the history trace
-via `mppFiltration_le_comapOn`. For the trace argument, see the proof of Jacod's Lemma 3.2 (1975). -/
-theorem setIntegral_mppStratum_eq_mppTailMean (hT : ∀ n, Measurable (T n))
+via `mppFiltration_le_comapOn`. For the trace argument, see the proof of
+Jacod's Lemma 3.2 (1975). -/
+theorem setIntegral_mppStratum_eq_mppTailMean_of_integrable (hT : ∀ n, Measurable (T n))
     (hZ : ∀ n, Measurable (Z n)) (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
-    (n : ℕ) {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g) {C : ℝ}
-    (hC : ∀ x, |g x| ≤ C) (t : ℝ≥0∞) {F : Set Ω} (hF : MeasurableSet[mppFiltration hT hZ t] F) :
+    (n : ℕ) {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g)
+    (hgi : Integrable (fun ω => g (mppHist T Z n ω, mppNext T Z n ω)) P)
+    (t : ℝ≥0∞) {F : Set Ω} (hF : MeasurableSet[mppFiltration hT hZ t] F) :
     ∫ ω in F ∩ mppStratum T n t, g (mppHist T Z n ω, mppNext T Z n ω) ∂P =
       ∫ ω in F ∩ mppStratum T n t, mppTailMean T Z P n g ω t ∂P := by
   obtain ⟨D, hD, hFD⟩ := mppFiltration_le_comapOn hT hZ n t F hF
@@ -272,27 +358,16 @@ theorem setIntegral_mppStratum_eq_mppTailMean (hT : ∀ n, Measurable (T n))
   have hlaw : P.map (fun ω => (mppHist T Z n ω, mppNext T Z n ω)) = μ ⊗ₘ κ :=
     (compProd_map_condDistrib hY.aemeasurable hX.aemeasurable).symm
   have hYX : Measurable fun ω => (mppHist T Z n ω, mppNext T Z n ω) := hY.prodMk hX
-  have hC0 : 0 ≤ C := (abs_nonneg _).trans (hC (fun _ => (0, Classical.arbitrary E),
-    (0, Classical.arbitrary E)))
-  have hint : ∀ f : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ, Measurable f →
-      (∀ x, |f x| ≤ C) → Integrable f (μ ⊗ₘ κ) := fun f hf hfC =>
-    ⟨hf.aestronglyMeasurable, HasFiniteIntegral.of_bounded (C := C)
-      (ae_of_all _ fun x => (Real.norm_eq_abs _).trans_le (hfC x))⟩
-  have hmC : ∀ y, |m y| ≤ C := fun y => abs_markedTailMean_le (fun q => hC (y, q)) hC0 t
-  have hindC : ∀ f : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ, (∀ x, |f x| ≤ C) →
-      ∀ x, |(D' ×ˢ B).indicator f x| ≤ C := fun f hf x => by
-    by_cases hx : x ∈ D' ×ˢ B
-    · rw [indicator_of_mem hx]; exact hf x
-    · rw [indicator_of_notMem hx, abs_zero]; exact hC0
+  have hgint := integrable_compProd_condDistrib_mppNext hT hZ n hg hgi
   rw [hset, ← integral_indicator (hYX (hD'm.prod hBm)), ← integral_indicator (hYX (hD'm.prod hBm))]
   change ∫ ω, (D' ×ˢ B).indicator g (mppHist T Z n ω, mppNext T Z n ω) ∂P =
     ∫ ω, (D' ×ˢ B).indicator (fun x => m x.1) (mppHist T Z n ω, mppNext T Z n ω) ∂P
   rw [← integral_map hYX.aemeasurable (hg.indicator (hD'm.prod hBm)).aestronglyMeasurable,
     ← integral_map (f := (D' ×ˢ B).indicator (fun x => m x.1)) hYX.aemeasurable
       ((hm.comp measurable_fst).indicator (hD'm.prod hBm)).aestronglyMeasurable, hlaw,
-    Measure.integral_compProd (hint _ (hg.indicator (hD'm.prod hBm)) (hindC _ hC)),
+    Measure.integral_compProd (hgint.indicator (hD'm.prod hBm)),
     Measure.integral_compProd (f := (D' ×ˢ B).indicator (fun x => m x.1))
-      (hint _ ((hm.comp measurable_fst).indicator (hD'm.prod hBm)) (hindC _ fun x => hmC x.1))]
+      (integrable_indicator_markedTailMean_compProd hg hgint hD'm t)]
   refine integral_congr_ae (ae_of_all _ fun y => ?_)
   simp only
   by_cases hy : y ∈ D'
@@ -315,6 +390,23 @@ theorem setIntegral_mppStratum_eq_mppTailMean (hT : ∀ n, Measurable (T n))
       funext q
       exact indicator_of_notMem (fun (h' : (y, q) ∈ D' ×ˢ B) => hy h'.1) _
     rw [h1 g, h1 (fun x => m x.1)]
+
+/-- **Conditional expectation on a stratum**. On the event `{Tₙ ≤ t < Tₙ₊₁}` (`{t < T₁}` for
+`n = 0`), the conditional expectation of `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` given `𝓕_t` is the tail mean
+`E[g(Yₙ, ·) | Yₙ, Tₙ₊₁ > t]`: for every
+`F ∈ 𝓕_t`, `E[g(Yₙ, Tₙ₊₁, Zₙ₊₁); F ∩ {Tₙ ≤ t < Tₙ₊₁}] = E[mₙ(t); F ∩ {Tₙ ≤ t < Tₙ₊₁}]`.
+
+This identity follows by disintegrating the next-point law after reducing to the history trace
+via `mppFiltration_le_comapOn`. For the trace argument, see the proof of
+Jacod's Lemma 3.2 (1975). -/
+theorem setIntegral_mppStratum_eq_mppTailMean (hT : ∀ n, Measurable (T n))
+    (hZ : ∀ n, Measurable (Z n)) (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
+    (n : ℕ) {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g) {C : ℝ}
+    (hC : ∀ x, |g x| ≤ C) (t : ℝ≥0∞) {F : Set Ω} (hF : MeasurableSet[mppFiltration hT hZ t] F) :
+    ∫ ω in F ∩ mppStratum T n t, g (mppHist T Z n ω, mppNext T Z n ω) ∂P =
+      ∫ ω in F ∩ mppStratum T n t, mppTailMean T Z P n g ω t ∂P :=
+  setIntegral_mppStratum_eq_mppTailMean_of_integrable hT hZ hinc n hg
+    (integrable_mppNext_of_bound hT hZ n hg hC) t hF
 
 theorem measurable_indicator_of_comapOn_id_real {m : MeasurableSpace Ω} {D : Set Ω}
     (hD : MeasurableSet[m] D) {f : Ω → ℝ} (hf : Measurable[@comapOn Ω Ω m id D] f) :
@@ -430,11 +522,11 @@ theorem measurable_mppStratumIntegrand (hT : ∀ n, Measurable (T n))
     g (x.1, x.2) - markedTailMean (κ x.1) (fun q => g (x.1, q)) x.2.1 with hΦ
   have hΦm : Measurable Φ := hg.sub ((measurable_markedTailMean_kernel_uncurry κ hg).comp
     (measurable_fst.prodMk (measurable_fst.comp measurable_snd)))
-  have hŶ := measurable_predictable_mppHist hT hZ hinc n y₀
+  have hHistory := measurable_predictable_mppHist hT hZ hinc n y₀
   have hfst := measurable_predictable_fst (E := E) hT hZ
   have hmap : Measurable[mP.prod inferInstance] fun x : (ℝ≥0∞ × Ω) × E =>
       ((if T n x.1.2 < x.1.1 then mppHist T Z n x.1.2 else y₀), (x.1.1, x.2)) :=
-    (hŶ.comp (@measurable_fst _ _ mP _)).prodMk
+    (hHistory.comp (@measurable_fst _ _ mP _)).prodMk
       ((hfst.comp (@measurable_fst _ _ mP _)).prodMk (@measurable_snd _ _ mP _))
   have hset : MeasurableSet[mP.prod inferInstance]
       {x : (ℝ≥0∞ × Ω) × E | T n x.1.2 < x.1.1 ∧ x.1.1 ≤ T (n + 1) x.1.2} := by
@@ -482,6 +574,53 @@ theorem ae_condDistrib_markedSurvival_ne_zero {β : Type*} [MeasurableSpace β]
   rw [compProd_map_condDistrib hY.aemeasurable hX.aemeasurable] at h
   exact ae_of_ae_map (hY.prodMk hX).aemeasurable h
 
+/-- **Representation on a stratum, pathwise, integrable case** (Chou–Meyer 1975; Jacod 1975, §4).
+This identity applies to measurable `g` with `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` integrable. -/
+theorem ae_mppStratum_representation_of_integrable (hT : ∀ n, Measurable (T n))
+    (hZ : ∀ n, Measurable (Z n)) (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
+    (n : ℕ) {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g)
+    (hgi : Integrable (fun ω => g (mppHist T Z n ω, mppNext T Z n ω)) P)
+    (hatom : ∀ᵐ ω ∂P, ∀ s ≠ ⊤,
+      condDistrib (mppNext T Z n) (mppHist T Z n) P (mppHist T Z n ω) ({s} ×ˢ univ) = 0) :
+    ∀ᵐ ω ∂P, ∀ t, T n ω ≤ t → t ≠ ⊤ →
+      (if T (n + 1) ω ≤ t then g (mppHist T Z n ω, mppNext T Z n ω)
+        else mppTailMean T Z P n g ω t) =
+      mppTailMean T Z P n g ω (T n ω) +
+        mppCompensatedIntegral T Z P (mppStratumIntegrand T Z P n g) (Iic t ×ˢ univ) ω := by
+  have hY := measurable_mppHist hT hZ n
+  have hX := measurable_mppNext hT hZ n
+  filter_upwards [hatom, ae_condDistrib_markedSurvival_ne_zero (P := P) hY hX,
+    ae_integrable_condDistrib_mppNext hT hZ n hg hgi] with ω hω hgood hint t hnt ht
+  set κ := condDistrib (mppNext T Z n) (mppHist T Z n) P with hκ
+  set V : ℝ≥0∞ × E → ℝ := fun q => g (mppHist T Z n ω, q) -
+    markedTailMean (κ (mppHist T Z n ω)) (fun q => g (mppHist T Z n ω, q)) q.1 with hV
+  have hVm : Measurable V := (hg.comp measurable_prodMk_left).sub
+    ((measurable_markedTailMean (hg.comp measurable_prodMk_left)).comp measurable_fst)
+  have hw : (fun q : ℝ≥0∞ × E => mppStratumIntegrand T Z P n g ((q.1, ω), q.2)) =
+      (Ioc (T n ω) (T (n + 1) ω) ×ˢ univ).indicator V := by
+    funext q
+    simp only [mppStratumIntegrand, indicator_apply, mem_prod, mem_Ioc, mem_univ, and_true,
+      hV, mppTailMean, hκ]
+  have hlt : T n ω < T (n + 1) ω := (hinc ω n).elim id fun h => h ▸
+    lt_top_iff_ne_top.2 (ne_top_of_le_ne_top ht hnt)
+  have key := markedTailMean_representation_of_integrable (G := κ (mppHist T Z n ω))
+    (h := fun q => g (mppHist T Z n ω, q)) hω (hg.comp measurable_prodMk_left) hint
+    (p := mppNext T Z n ω) hgood hlt hnt ht
+  rw [mppCompensatedIntegral, hw, setIntegral_mppCounting_stratum (hinc ω) n t hVm,
+    setIntegral_mppCompensator_stratum (hinc ω) n t V]
+  simp only [mppTailMean, ← hκ]
+  have hind : (if T (n + 1) ω ≤ t ∧ T (n + 1) ω ≠ ⊤ then V (mppNext T Z n ω) else 0) =
+      (Ioc (T n ω) t ×ˢ univ).indicator V (mppNext T Z n ω) := by
+    by_cases h1 : T (n + 1) ω ≤ t
+    · rw [ite_eq_left ⟨h1, ne_top_of_le_ne_top ht h1⟩, indicator_of_mem]
+      exact ⟨⟨hlt, h1⟩, trivial⟩
+    · rw [ite_eq_right (fun h => h1 h.1), indicator_of_notMem]
+      exact fun h => h1 h.1.2
+  rw [hind]
+  refine key.trans ?_
+  simp only [hV, mppNext]
+  ring
+
 /-- **Representation on a stratum, pathwise** (Chou–Meyer 1975; Jacod 1975, §4). Assume the
 conditional law `Gₙ(Yₙ)` of the next point has no atoms in time, almost surely. Then almost surely,
 for every finite `t ≥ Tₙ`, the conditional expectation of `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` given `𝓕_t` on
@@ -498,40 +637,9 @@ theorem ae_mppStratum_representation (hT : ∀ n, Measurable (T n))
       (if T (n + 1) ω ≤ t then g (mppHist T Z n ω, mppNext T Z n ω)
         else mppTailMean T Z P n g ω t) =
       mppTailMean T Z P n g ω (T n ω) +
-        mppCompensatedIntegral T Z P (mppStratumIntegrand T Z P n g) (Iic t ×ˢ univ) ω := by
-  have hY := measurable_mppHist hT hZ n
-  have hX := measurable_mppNext hT hZ n
-  filter_upwards [hatom, ae_condDistrib_markedSurvival_ne_zero (P := P) hY hX] with ω hω hgood
-    t hnt ht
-  set κ := condDistrib (mppNext T Z n) (mppHist T Z n) P with hκ
-  set V : ℝ≥0∞ × E → ℝ := fun q => g (mppHist T Z n ω, q) -
-    markedTailMean (κ (mppHist T Z n ω)) (fun q => g (mppHist T Z n ω, q)) q.1 with hV
-  have hVm : Measurable V := (hg.comp measurable_prodMk_left).sub
-    ((measurable_markedTailMean (hg.comp measurable_prodMk_left)).comp measurable_fst)
-  have hw : (fun q : ℝ≥0∞ × E => mppStratumIntegrand T Z P n g ((q.1, ω), q.2)) =
-      (Ioc (T n ω) (T (n + 1) ω) ×ˢ univ).indicator V := by
-    funext q
-    simp only [mppStratumIntegrand, indicator_apply, mem_prod, mem_Ioc, mem_univ, and_true,
-      hV, mppTailMean, hκ]
-  have hlt : T n ω < T (n + 1) ω := (hinc ω n).elim id fun h => h ▸
-    lt_top_iff_ne_top.2 (ne_top_of_le_ne_top ht hnt)
-  have key := markedTailMean_representation (G := κ (mppHist T Z n ω))
-    (h := fun q => g (mppHist T Z n ω, q)) hω (hg.comp measurable_prodMk_left)
-    (fun q => hC (mppHist T Z n ω, q)) (p := mppNext T Z n ω) hgood hlt hnt ht
-  rw [mppCompensatedIntegral, hw, setIntegral_mppCounting_stratum (hinc ω) n t hVm,
-    setIntegral_mppCompensator_stratum (hinc ω) n t V]
-  simp only [mppTailMean, ← hκ]
-  have hind : (if T (n + 1) ω ≤ t ∧ T (n + 1) ω ≠ ⊤ then V (mppNext T Z n ω) else 0) =
-      (Ioc (T n ω) t ×ˢ univ).indicator V (mppNext T Z n ω) := by
-    by_cases h1 : T (n + 1) ω ≤ t
-    · rw [ite_eq_left ⟨h1, ne_top_of_le_ne_top ht h1⟩, indicator_of_mem]
-      exact ⟨⟨hlt, h1⟩, trivial⟩
-    · rw [ite_eq_right (fun h => h1 h.1), indicator_of_notMem]
-      exact fun h => h1 h.1.2
-  rw [hind]
-  refine key.trans ?_
-  simp only [hV, mppNext]
-  ring
+        mppCompensatedIntegral T Z P (mppStratumIntegrand T Z P n g) (Iic t ×ˢ univ) ω :=
+  ae_mppStratum_representation_of_integrable hT hZ hinc n hg
+    (integrable_mppNext_of_bound hT hZ n hg hC) hatom
 
 /-! ### Conditional expectations of functions of finitely many points -/
 
@@ -613,19 +721,19 @@ theorem measurable_mppMean (n : ℕ) {g : (Fin (n + 1) → ℝ≥0∞ × E) × (
 
 theorem abs_mppMean_le (n : ℕ) {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} {C : ℝ}
     (hC : ∀ x, |g x| ≤ C) (y : Fin (n + 1) → ℝ≥0∞ × E) : |mppMean T Z P n g y| ≤ C := by
-  have hC0 : 0 ≤ C := (abs_nonneg _).trans (hC (y, (0, Classical.arbitrary E)))
   have := norm_integral_le_of_norm_le_const (μ := condDistrib (mppNext T Z n) (mppHist T Z n) P y)
     (f := fun q => g (y, q)) (C := C) (ae_of_all _ fun q => (Real.norm_eq_abs _).trans_le (hC _))
   rw [Real.norm_eq_abs] at this
   refine this.trans (le_of_eq ?_)
   rw [probReal_univ, mul_one]
 
-/-- **Integrating out the next point**: `E[g(Yₙ, Tₙ₊₁, Zₙ₊₁); Yₙ ∈ D] = E[ḡ(Yₙ); Yₙ ∈ D]`, with
-`ḡ(y) = E[g(y, Tₙ₊₁, Zₙ₊₁) | Yₙ = y]`. -/
-theorem setIntegral_preimage_mppHist_eq_mppMean (hT : ∀ n, Measurable (T n))
+/-- **Integrating out the next point, integrable case**: the conditional mean `mppMean` agrees
+with `g(Yₙ, Tₙ₊₁, Zₙ₊₁)` when integrated over events determined by `Yₙ`. -/
+theorem setIntegral_preimage_mppHist_eq_mppMean_of_integrable (hT : ∀ n, Measurable (T n))
     (hZ : ∀ n, Measurable (Z n)) (n : ℕ)
-    {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g) {C : ℝ}
-    (hC : ∀ x, |g x| ≤ C) {D : Set (Fin (n + 1) → ℝ≥0∞ × E)} (hD : MeasurableSet D) :
+    {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g)
+    (hgi : Integrable (fun ω => g (mppHist T Z n ω, mppNext T Z n ω)) P)
+    {D : Set (Fin (n + 1) → ℝ≥0∞ × E)} (hD : MeasurableSet D) :
     ∫ ω in mppHist T Z n ⁻¹' D, g (mppHist T Z n ω, mppNext T Z n ω) ∂P =
       ∫ ω in mppHist T Z n ⁻¹' D, mppMean T Z P n g (mppHist T Z n ω) ∂P := by
   have hY := measurable_mppHist hT hZ n
@@ -638,11 +746,8 @@ theorem setIntegral_preimage_mppHist_eq_mppMean (hT : ∀ n, Measurable (T n))
     hg.indicator (hD.prod MeasurableSet.univ)
   have hint : Integrable ((D ×ˢ (univ : Set (ℝ≥0∞ × E))).indicator g)
       (P.map (mppHist T Z n) ⊗ₘ κ) :=
-    ⟨hgD.aestronglyMeasurable, HasFiniteIntegral.of_bounded (C := max C 0) (ae_of_all _ fun x => by
-      rw [Real.norm_eq_abs]
-      by_cases hx : x ∈ D ×ˢ (univ : Set (ℝ≥0∞ × E))
-      · rw [indicator_of_mem hx]; exact (hC x).trans (le_max_left _ _)
-      · rw [indicator_of_notMem hx, abs_zero]; exact le_max_right _ _)⟩
+    (integrable_compProd_condDistrib_mppNext hT hZ n hg hgi).indicator
+      (hD.prod MeasurableSet.univ)
   rw [← integral_indicator (hY hD), ← integral_indicator (hY hD)]
   have e1 : (fun ω => (mppHist T Z n ⁻¹' D).indicator
       (fun ω => g (mppHist T Z n ω, mppNext T Z n ω)) ω) =
@@ -675,9 +780,20 @@ theorem setIntegral_preimage_mppHist_eq_mppMean (hT : ∀ n, Measurable (T n))
     refine (integral_eq_zero_of_ae (ae_of_all _ fun q => ?_))
     exact indicator_of_notMem (fun (h : (y, q) ∈ D ×ˢ (univ : Set (ℝ≥0∞ × E))) => hy h.1) _
 
+/-- **Integrating out the next point**: `E[g(Yₙ, Tₙ₊₁, Zₙ₊₁); Yₙ ∈ D] = E[g'(Yₙ); Yₙ ∈ D]`, with
+`g'(y) = E[g(y, Tₙ₊₁, Zₙ₊₁) | Yₙ = y]`. -/
+theorem setIntegral_preimage_mppHist_eq_mppMean (hT : ∀ n, Measurable (T n))
+    (hZ : ∀ n, Measurable (Z n)) (n : ℕ)
+    {g : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ} (hg : Measurable g) {C : ℝ}
+    (hC : ∀ x, |g x| ≤ C) {D : Set (Fin (n + 1) → ℝ≥0∞ × E)} (hD : MeasurableSet D) :
+    ∫ ω in mppHist T Z n ⁻¹' D, g (mppHist T Z n ω, mppNext T Z n ω) ∂P =
+      ∫ ω in mppHist T Z n ⁻¹' D, mppMean T Z P n g (mppHist T Z n ω) ∂P :=
+  setIntegral_preimage_mppHist_eq_mppMean_of_integrable hT hZ n hg
+    (integrable_mppNext_of_bound hT hZ n hg hC) hD
+
 variable (T Z P) in
 /-- The integrand obtained by integrating out the last point:
-`ḡ(Yₘ, Tₘ₊₁, Zₘ₊₁) = E[g(Yₘ₊₁, Tₘ₊₂, Zₘ₊₂) | Yₘ₊₁]`. -/
+`g'(Yₘ, Tₘ₊₁, Zₘ₊₁) = E[g(Yₘ₊₁, Tₘ₊₂, Zₘ₊₂) | Yₘ₊₁]`. -/
 noncomputable def mppPrevIntegrand (m : ℕ) (g : (Fin (m + 2) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ)
     (x : (Fin (m + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E)) : ℝ :=
   mppMean T Z P (m + 1) g (Fin.snoc (α := fun _ => ℝ≥0∞ × E) x.1 x.2)

@@ -239,10 +239,6 @@ theorem exists_condExp_mppRepresentation_of_abs_le (hT : ∀ n, Measurable (T n)
   have hcons := ae_mppPrevIntegrand_eq_of_condExp hT hZ hgm hgC hgeq
   have hhi : Integrable h P := ⟨hh.aestronglyMeasurable, HasFiniteIntegral.of_bounded (C := C)
     (ae_of_all _ fun x => (Real.norm_eq_abs _).trans_le (hC x))⟩
-  have hexists : ∀ ω, Tendsto (fun n => T n ω) atTop (𝓝 ⊤) → ∀ t, t ≠ ⊤ →
-      ∃ n, t < T (n + 1) ω := fun ω hω t ht => by
-    obtain ⟨N, hN⟩ := (hω.eventually_const_lt (lt_top_iff_ne_top.2 ht)).exists_forall_of_atTop
-    exact ⟨N, hN (N + 1) (Nat.le_succ N)⟩
   have hint := ae_all_iff.2 fun k =>
     ae_integrableOn_mppStratumIntegrand hT hZ hinc k (hgm k) (hgC k) (hatom k)
   have hW := abs_mppGluedIntegrand_le (Z := Z) (P := P) hinc
@@ -257,15 +253,7 @@ theorem exists_condExp_mppRepresentation_of_abs_le (hT : ∀ n, Measurable (T n)
           lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
       _ = ENNReal.ofReal (2 * C) * ∫⁻ ω, mppCounting T Z ω (Iic t ×ˢ univ) ∂P := by
           rw [lintegral_mppCounting_Iic_eq hT hZ (ae_of_all _ hinc) t MeasurableSet.univ]
-  · filter_upwards [hexpl, hint] with ω hω hI t ht
-    obtain ⟨n, hn⟩ := hexists ω hω t ht
-    have hS : MeasurableSet (Iic t ×ˢ (univ : Set E)) := measurableSet_Iic.prod MeasurableSet.univ
-    have hEq : EqOn
-        (fun q => ∑ k ∈ Finset.range (n + 1), mppStratumIntegrand T Z P k (gs k) ((q.1, ω), q.2))
-        (fun q : ℝ≥0∞ × E => mppGluedIntegrand T Z P gs ((q.1, ω), q.2)) (Iic t ×ˢ univ) :=
-      fun q hq => (mppGluedIntegrand_eq_sum hinc gs (lt_of_le_of_lt hq.1 hn)).symm
-    exact ⟨IntegrableOn.congr_fun (integrable_finsetSum _ fun k _ => (hI k t ht).1) hEq hS,
-      IntegrableOn.congr_fun (integrable_finsetSum _ fun k _ => (hI k t ht).2) hEq hS⟩
+  · exact ae_integrableOn_mppGluedIntegrand hinc gs hexpl hint
   · intro t ht
     have hσ0 : ∀ n, MeasurableSpace.comap (mppHist T Z 0) inferInstance ≤
         MeasurableSpace.comap (mppHist T Z (n + 1)) inferInstance := fun n =>
@@ -282,7 +270,7 @@ theorem exists_condExp_mppRepresentation_of_abs_le (hT : ∀ n, Measurable (T n)
         (comap_mppHist_le hT hZ (n + 1)),
       ae_all_iff.2 fun n => ae_mppRepIntegral_eq_sum hT hZ hinc hgm hcons n]
       with ω hω hI hrep hB hF hM0 hσ hσσ hsum h0
-    obtain ⟨n, hn⟩ := hexists ω hω t ht
+    obtain ⟨n, hn⟩ := exists_lt_mppTime_succ_of_tendsto hω ht
     have hT0 : T 0 ω ≠ ⊤ := ne_top_of_le_ne_top ht h0
     rw [hB n hn, ← hF n, hrep n h0, hM0 n hT0, hσ n, hσσ n, hsum n t,
       mppCompensatedIntegral_mppGluedIntegrand_eq_sum hinc gs hn fun k _ => hI k t ht]

@@ -265,6 +265,22 @@ section Poisson
 
 variable {ν : Measure E}
 
+/-- A factor that preserves the Poisson hazard's mass on time cylinders is admissible. -/
+theorem girsanovAdmissible_poissonNextKernel_of_time_cylinder_eq [IsFiniteMeasure ν]
+    [MeasurableSingletonClass E] (z₀ : E) {s : ℝ≥0∞} {y : ℝ≥0∞ × E → ℝ≥0∞}
+    (hMass : ∀ A : Set ℝ≥0∞, MeasurableSet A →
+      (poissonHazard ν s).withDensity y (A ×ˢ univ) = poissonHazard ν s (A ×ˢ univ)) :
+    GirsanovAdmissible (poissonNextKernel ν z₀ s) y z₀ := by
+  refine ⟨fun t => ?_, fun t ht _ => ⟨t + 1, ENNReal.lt_add_right ht.ne one_ne_zero, ?_⟩,
+    fun h0 => ?_, ae_poissonNextKernel_mark z₀ s⟩
+  · rw [markedHazard_poissonNextKernel]
+    exact poissonHazard_singleton_prod s t
+  · rw [markedHazard_poissonNextKernel, hMass _ measurableSet_Iio]
+    exact poissonHazard_Iio_prod_lt_top s (ENNReal.add_lt_top.2 ⟨ht, ENNReal.one_lt_top⟩)
+  · rw [← Ici_top, poissonNextKernel_Ici_prod, ENNReal.coe_eq_zero,
+      ENNReal.expNeg_eq_zero_iff] at h0
+    rw [markedHazard_poissonNextKernel, hMass _ measurableSet_Iio, poissonHazard_Iio_prod, h0]
+
 /-- If the image of `y(t, z) 1{s < t} dt ν(dz)` under a map keeping the time coordinate is
 `1{s < t} dt ν(dz)`, both measures give the same mass to every time set `A × E`. -/
 theorem withDensity_poissonHazard_prod_univ_of_map_eq {s : ℝ≥0∞}
@@ -285,18 +301,9 @@ theorem girsanovAdmissible_poissonNextKernel_of_map_eq [IsFiniteMeasure ν]
     [MeasurableSingletonClass E] (z₀ : E) {s : ℝ≥0∞} {y : ℝ≥0∞ × E → ℝ≥0∞}
     {f : ℝ≥0∞ × E → ℝ≥0∞ × E} (hf : Measurable f) (hft : ∀ q, (f q).1 = q.1)
     (h : ((poissonHazard ν s).withDensity y).map f = poissonHazard ν s) :
-    GirsanovAdmissible (poissonNextKernel ν z₀ s) y z₀ := by
-  have hA := fun {A : Set ℝ≥0∞} (hA : MeasurableSet A) =>
-    withDensity_poissonHazard_prod_univ_of_map_eq hf hft h hA
-  refine ⟨fun t => ?_, fun t ht _ => ⟨t + 1, ENNReal.lt_add_right ht.ne one_ne_zero, ?_⟩,
-    fun h0 => ?_, ae_poissonNextKernel_mark z₀ s⟩
-  · rw [markedHazard_poissonNextKernel]
-    exact poissonHazard_singleton_prod s t
-  · rw [markedHazard_poissonNextKernel, hA measurableSet_Iio]
-    exact poissonHazard_Iio_prod_lt_top s (ENNReal.add_lt_top.2 ⟨ht, ENNReal.one_lt_top⟩)
-  · rw [← Ici_top, poissonNextKernel_Ici_prod, ENNReal.coe_eq_zero,
-      ENNReal.expNeg_eq_zero_iff] at h0
-    rw [markedHazard_poissonNextKernel, hA measurableSet_Iio, poissonHazard_Iio_prod, h0]
+    GirsanovAdmissible (poissonNextKernel ν z₀ s) y z₀ :=
+  girsanovAdmissible_poissonNextKernel_of_time_cylinder_eq z₀
+    (fun _ hA => withDensity_poissonHazard_prod_univ_of_map_eq hf hft h hA)
 
 variable (ν) in
 /-- **Change of marks after a change of measure: the Poisson case.** Let `ν` be a finite measure
