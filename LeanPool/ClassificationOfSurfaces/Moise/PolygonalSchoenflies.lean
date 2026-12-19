@@ -3044,6 +3044,29 @@ theorem polygonal_schoenflies (J' : PolygonalCircle) :
 
 end PolygonalCircle
 
+/-- Removing a one-frontier-edge Figure 3.3 ear from a disk mesh with more than one triangle
+leaves another polygonal disk: the residual-disk part of
+`PolygonalCircle.TriangleMesh.exists_supported_polygonalDisk_move_of_oneEdgeFree`, without the
+ambient homeomorphism. Companion of
+`TriangleMesh.exists_polygonalDisk_eraseTriangle_of_twoEdgeFree`.
+
+Adapted from the [downstream helper][one-edge-deletion] using the named subtype projection
+`T.val` in place of `T.1`.
+
+[one-edge-deletion]: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Auxiliary/LeanPool/PolygonalDiskDeletion.lean#L22-L34
+-/
+theorem TriangleMesh.exists_polygonalDisk_eraseTriangle_of_oneEdgeFree
+    (M : TriangleMesh) (J : PolygonalCircle)
+    (hsupport : M.toPlaneComplex.support = J.closedRegion)
+    (T : M.Triangle) (k : Fin 3) (hfree : M.IsOneEdgeFreeTriangle T k)
+    (hmore : 1 < M.triangles.card) :
+    ∃ J' : PolygonalCircle,
+      (M.eraseTriangle T.val).toPlaneComplex.support = J'.closedRegion := by
+  obtain ⟨_, J', _, _, _, hremaining⟩ :=
+    PolygonalCircle.TriangleMesh.exists_supported_polygonalDisk_move_of_oneEdgeFree
+      M J hsupport T k hfree hmore Set.univ isOpen_univ (Set.subset_univ _)
+  exact ⟨J', hremaining⟩
+
 end Moise
 end ClassificationOfSurfaces
 end Topology
