@@ -80,6 +80,7 @@ def IsPartition {ι : Type*} (S : Set ℝ) (P : ι → Set ℝ) : Prop :=
 /-- An allocation of the cake to n agents: agent `i` receives `piece i`;
 the pieces are measurable, pairwise disjoint and together form exactly the cake. -/
 structure Allocation (n : ℕ) where
+  /-- The measurable piece assigned to each agent. -/
   piece : Fin n → Set ℝ
   isPartition : IsPartition cake piece
 
