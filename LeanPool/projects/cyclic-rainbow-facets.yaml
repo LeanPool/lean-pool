@@ -1,0 +1,41 @@
+slug: cyclic-rainbow-facets
+title: Unique rainbow facets of cyclic polytopes with a prescribed boundary coloring
+summary: For any two distinct facets of a cyclic polytope of dimension at least two given by
+  strictly ordered points on the moment curve, constructs a vertex coloring that extends a
+  prescribed bijective coloring of the first facet and makes precisely the two designated facets
+  rainbow. The proof derives Gale's evenness condition from the supporting hyperplane and constructs
+  the coloring for arbitrary pairs of Gale facets.
+branch: combinatorics
+entry_module: LeanPool.CyclicRainbowFacets
+authors:
+- Linh V. H. Le
+source:
+  title: Unique rainbow facets in cyclic-polytope triangulations of the simplex
+  url: https://github.com/linh-math-proofs/kaiser-stehlik-skrekovski-2301-03420-c52/blob/36a0237796e550c818c5b4d6418bcdf2a9c0af3c/RESEARCH_NOTE.pdf
+  github_repo: linh-math-proofs/kaiser-stehlik-skrekovski-2301-03420-c52
+  commit: 36a0237796e550c818c5b4d6418bcdf2a9c0af3c
+  announcement_url: https://github.com/linh-math-proofs/kaiser-stehlik-skrekovski-2301-03420-c52/commit/9febce1831920d34a1397bd15fe3e177455f0e60
+  announcement_date: '2026-12-08T03:53:16Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Linh V. H. Le credits Claude Opus 5.5 with most of the proof and prose. The
+  upstream manifest identifies Gemini and Claude as proof search and formalization tools.
+main_declarations:
+- KSS2301.cyclicSperner
+main_results:
+- declaration: KSS2301.cyclicSperner
+  informal: In a strictly ordered moment-curve model of dimension at least two, a prescribed
+    bijective coloring of one facet extends so that this facet and a designated distinct facet are
+    the only rainbow facets.
+  source_ref: Le, Research Note, Section 2, Lemma 2 and Theorem 3 and the ensuing proof of Theorem 1
+    for the supporting-hyperplane condition, Gale-facet coloring, and prescribed boundary colors.
+    The note's Schlegel interpretation gives Conjecture 5.2 of Kaiser, Stehlík and Škrekovski.
+tags:
+- cyclic-polytopes
+- vertex-colorings
+- gale-evenness
+msc:
+- 05C15
+- 52B05
+- 52B12

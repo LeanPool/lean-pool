@@ -1,0 +1,53 @@
+version: v0.4
+project:
+  name: Unique rainbow facets of cyclic polytopes with a prescribed boundary coloring
+  description: For any two distinct facets of a cyclic polytope of dimension at least two given by
+    strictly ordered points on the moment curve, constructs a vertex coloring that extends a
+    prescribed bijective coloring of the first facet and makes precisely the two designated facets
+    rainbow. The proof derives Gale's evenness condition from the supporting hyperplane and
+    constructs the coloring for arbitrary pairs of Gale facets.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+  - 52B05
+  - 52B12
+sources:
+- title: Unique rainbow facets in cyclic-polytope triangulations of the simplex
+  id: https://github.com/linh-math-proofs/kaiser-stehlik-skrekovski-2301-03420-c52/blob/36a0237796e550c818c5b4d6418bcdf2a9c0af3c/RESEARCH_NOTE.pdf
+  authors:
+  - Linh V. H. Le
+  relationship: formalizes
+  note: Le, Research Note, Section 2, Lemma 2 and Theorem 3 and the ensuing proof of Theorem 1
+    for the supporting-hyperplane condition, Gale-facet coloring, and prescribed boundary colors.
+    The note's Schlegel interpretation gives Conjecture 5.2 of Kaiser, Stehlík and Škrekovski.
+- title: Criticality in Sperner's Lemma
+  id: https://arxiv.org/abs/2301.03420v3
+  relationship: background
+related_formalizations:
+- name: linh-math-proofs/kaiser-stehlik-skrekovski-2301-03420-c52
+  id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000090&version=1
+  relationship: adapts
+  note: Port of the Apache-2.0 upstream source at 36a0237796e550c818c5b4d6418bcdf2a9c0af3c.
+status:
+  scope: The Lean statement formalizes supporting-hyperplane facets and their vertex coloring. The
+    identification of this coloring with a Sperner labeling on a Schlegel triangulation appears
+    in the research note.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KSS2301.cyclicSperner
+  axioms:
+  - Classical.choice
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+  notes: Linh V. H. Le credits Claude Opus 5.5 with most of the proof and prose. The upstream manifest
+    identifies Gemini and Claude as proof search and formalization tools.
+review:
+  status: self-assessed
+  notes: The linked upstream revision was checked by Palomar.
