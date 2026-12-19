@@ -33,8 +33,8 @@ The branch-and-bound search `search` below is upstream's general exhaustion; its
 lemmas are kept, while the Lean Pool port checks the `k = 6, 7, 8` gauge minima with the cheaper
 table search of `TableSearch.lean`.
 
-The gauge minimum is checked by exhausting every gauge with `β(0) = 1`; `gauge_lower` proves that
-this loses nothing, because right multiplication by a constant conjugates every edge term.
+For `k = 4`, `gauge_lower` reduces the gauge minimum to an exhaustion with `β(0) = 1`.
+For `k = 5`, two triangles and a quadrilateral force the lower bound on disjoint edges.
 -/
 
 @[expose] public section
@@ -313,10 +313,69 @@ theorem witness_k4 :
     defect w4 = 8 ∧ (∀ β, 6 ≤ cost w4 β) ∧ cost w4 (fun _ => 1) = 6 ∧ 8 * 3 = 4 * 6 :=
   ⟨by decide +kernel, gauge_lower w4 6 (by decide +kernel), by decide +kernel, by norm_num⟩
 
+private theorem moved_inverse_eq (σ : S3) : moved σ⁻¹ = moved σ :=
+  (show ∀ σ : S3, moved σ⁻¹ = moved σ by decide) σ
+
+private theorem two_le_moved_of_ne_one (σ : S3) (h : σ ≠ 1) : 2 ≤ moved σ :=
+  (show ∀ σ : S3, σ ≠ 1 → 2 ≤ moved σ by decide) σ h
+
+private theorem two_le_moved_sum_of_prod_ne_one (residuals : List S3)
+    (h : residuals.prod ≠ 1) : 2 ≤ (residuals.map moved).sum := by
+  induction residuals with
+  | nil => exact (h rfl).elim
+  | cons residual rest ih =>
+    simp only [List.map_cons, List.sum_cons]
+    by_cases hResidual : residual = 1
+    · apply (ih ?_).trans (Nat.le_add_left _ _)
+      simpa only [List.prod_cons, hResidual, one_mul] using h
+    · exact (two_le_moved_of_ne_one residual hResidual).trans (Nat.le_add_right _ _)
+
+private theorem w5_gauge_lower (β : Fin 5 → S3) : 6 ≤ cost w5 β := by
+  let residual (u v : Fin 5) := (β u)⁻¹ * w5 u v * β v
+  have conjugate_ne_one (σ : S3) : σ⁻¹ * t01 * σ ≠ 1 := by
+    intro h
+    have hMoved := congrArg moved h
+    rw [moved_conj] at hMoved
+    exact (show moved t01 ≠ moved (1 : S3) by decide) hMoved
+  -- The two triangles and the quadrilateral partition the ten edges of K₅.
+  have triangle013 := two_le_moved_sum_of_prod_ne_one
+    [residual 0 1, residual 1 3, (residual 0 3)⁻¹] (by
+      simp only [residual, List.prod_cons, List.prod_nil, mul_one,
+        show w5 0 1 = t01 from rfl, show w5 1 3 = 1 from rfl, show w5 0 3 = 1 from rfl]
+      convert conjugate_ne_one (β 0) using 1
+      group)
+  have triangle124 := two_le_moved_sum_of_prod_ne_one
+    [residual 1 2, residual 2 4, (residual 1 4)⁻¹] (by
+      simp only [residual, List.prod_cons, List.prod_nil, mul_one,
+        show w5 1 2 = t01 from rfl, show w5 2 4 = 1 from rfl, show w5 1 4 = 1 from rfl]
+      convert conjugate_ne_one (β 1) using 1
+      group)
+  have quadrilateral0234 := two_le_moved_sum_of_prod_ne_one
+    [residual 0 2, residual 2 3, residual 3 4, (residual 0 4)⁻¹] (by
+      simp only [residual, List.prod_cons, List.prod_nil, mul_one,
+        show w5 0 2 = 1 from rfl, show w5 2 3 = t01 from rfl,
+        show w5 3 4 = 1 from rfl, show w5 0 4 = 1 from rfl]
+      convert conjugate_ne_one (β 0) using 1
+      group)
+  let cycleEdges : List (Fin 5 × Fin 5) :=
+    [(0, 1), (1, 3), (0, 3)] ++ [(1, 2), (2, 4), (1, 4)] ++
+      [(0, 2), (2, 3), (3, 4), (0, 4)]
+  have edgePermutation : cycleEdges.Perm (edges 5) := by decide
+  change 6 ≤ ((edges 5).map fun e => moved (residual e.1 e.2)).sum
+  rw [← (edgePermutation.map (fun e => moved (residual e.1 e.2))).sum_nat]
+  simp only [cycleEdges, List.map_append, List.sum_append,
+    List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+    moved_inverse_eq] at triangle013 triangle124 quadrilateral0234 ⊢
+  omega
+
 /-- **Theorem 4, k = 5.** `N = 10`, `D = 6`: `N/D = 5/3`. -/
 theorem witness_k5 :
     defect w5 = 10 ∧ (∀ β, 6 ≤ cost w5 β) ∧ cost w5 (fun _ => 1) = 6 ∧ 10 * 3 = 5 * 6 :=
-  ⟨by decide +kernel, gauge_lower w5 6 (by decide +kernel), by decide +kernel, by norm_num⟩
+  ⟨by decide +kernel, gauge_lower w5 6 (by
+    -- Keep the auxiliary Boolean certificate used by this witness.
+    as_aux_lemma =>
+      exact List.all_eq_true.mpr fun gauge _ => decide_eq_true (w5_gauge_lower (Fin.cons 1 gauge))),
+    by decide +kernel, by norm_num⟩
 
 /-! ## Proposition 5: the non-abelian mechanism at k = 4 -/
 
