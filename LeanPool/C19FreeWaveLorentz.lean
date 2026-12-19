@@ -59,11 +59,14 @@ public import LeanPool.C19FreeWaveLorentz.FixedBoostRefinement
 public import LeanPool.C19FreeWaveLorentz.CommonClock
 public import LeanPool.C19FreeWaveLorentz.VacuumFourierBasis
 public import LeanPool.C19FreeWaveLorentz.MovingClock
+public import LeanPool.C19FreeWaveLorentz.MaterialPickup
+public import LeanPool.C19FreeWaveLorentz.Aperture
+public import LeanPool.C19FreeWaveLorentz.MovingFringe
 
 /-!
 # Quantitative Lorentz bounds for free waves on the C19 cubic lattice
 
-Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/30e72d0c6faf72ab2dbebbf6e42c11bc5113acc3
+Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/94c3efda9308da76dadab1518737b65802139dff
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanLorentz.free_wave_frame_refinement`,
@@ -77,7 +80,7 @@ Main declarations: `LeanLorentz.free_wave_frame_refinement`,
   `LeanLorentz.dirac_packet_window_bound`, `LeanLorentz.fixed_boost_rest_dispersion_floor`,
   `LeanLorentz.fixed_calibrated_cell_cannot_shrink`, `LeanLorentz.rotation_pair_exists`,
   `LeanLorentz.rotation_pair_calibration`, `LeanLorentz.rotation_pair_fixed_wavelength`,
-  `LeanLorentz.rotation_pair_joint_limit`
+  `LeanLorentz.rotation_pair_joint_limit`, `LeanLorentz.MovingFringe.signed_record`
 Tags: mathematical-physics, cubic-lattice, lorentz-invariance, wave-equations, dispersion
 MSC: 81T25, 35L05, 65M06
 -/

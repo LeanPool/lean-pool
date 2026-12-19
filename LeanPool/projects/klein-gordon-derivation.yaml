@@ -1,5 +1,5 @@
 slug: klein-gordon-derivation
-title: General smooth-reference convergence for a C19 Klein-Gordon lattice
+title: C19 Klein-Gordon convergence, nonlinear error bounds and local calibration
 summary: >-
   Derives a scalar tangent and finite-mode Klein-Gordon and Schrodinger readouts
   from a reciprocal two-field C19 lattice action. For standard Klein-Gordon
@@ -9,6 +9,12 @@ summary: >-
   uniform fourth-derivative bounds. With a common time-derivative bound, the
   position and staggered-velocity errors tend to zero sitewise as the time step,
   uniform initial phase error bound, and fourth bond-derivative bound vanish.
+  On the real transverse sector, small two-layer launches with quadratically small
+  substrate data admit a finite-time comparison with the scalar tangent. For the
+  prepared mode and clock patches, separate temporal and spatial readings agree in
+  the weak-amplitude limit. Volume-weighted convergence tolerates
+  an isolated spike. Alternating lattice data obstruct convergence to a common sampled
+  reference.
 branch: mathematical physics
 entry_module: LeanPool.KleinGordonDerivation
 authors:
@@ -17,9 +23,9 @@ source:
   title: Lean Klein-Gordon and Schrodinger Derivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanKleinGordonDerivation/tree/f9d90a57d891ddec4bdc9008cab667f95ed7ff86
+  url: https://github.com/gpartin/LeanKleinGordonDerivation/tree/9b1b2a559751765e9b89bbc8450436ecde3aa734
   github_repo: gpartin/LeanKleinGordonDerivation
-  commit: f9d90a57d891ddec4bdc9008cab667f95ed7ff86
+  commit: 9b1b2a559751765e9b89bbc8450436ecde3aa734
 license: MIT
 status: verified
 provenance: AI
@@ -31,6 +37,9 @@ main_declarations:
 - KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger
 - KleinGordonFormal.smooth_standard_KG_native_evolution_bound
 - KleinGordonFormal.smooth_standard_KG_family_converges
+- KleinGordonFormal.Shadow.launch_shadow
+- KleinGordonFormal.Integrated.box_obstruction
+- KleinGordonFormal.Calibration.agreement
 main_results:
 - declaration: KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger
   informal: >-
@@ -52,6 +61,24 @@ main_results:
     time-derivative bound is common to the family. On a fixed finite horizon, the position and staggered-velocity
     errors vanish at every site as the time step, the uniform initial phase
     error bound, and the fourth bond-derivative bound all tend to zero.
+- declaration: KleinGordonFormal.Shadow.launch_shadow
+  informal: >-
+    In the real orthogonal sector, the second-layer matter position and backward
+    velocity are uniformly bounded by a and 24 a, and the substrate displacement
+    from 19 and backward velocity by a² and 24 a². For 0 < h ≤ 1/19 and
+    A = a exp(72 T) ≤ 1, the coupled matter position and backward velocity differ
+    from the scalar tangent by at most 24 A³ at steps n with n h ≤ T.
+- declaration: KleinGordonFormal.Integrated.box_obstruction
+  informal: >-
+    Alternating bounded lattice data obstruct volume-weighted absolute convergence on the
+    declared boxes to any one sampled spatial reference.
+- declaration: KleinGordonFormal.Calibration.agreement
+  informal: >-
+    At a fixed 0 < h ≤ 1/19, start with two identical seed layers containing a mode
+    patch and a separate constant clock patch sized for the finite horizon. As the
+    positive launch amplitude tends to zero, the spatial bond-correlation and clock-calibrated
+    temporal estimates approach the same dispersion symbol for every pair of window starts
+    within that horizon.
 tags:
 - mathematical-physics
 - klein-gordon-equation
