@@ -4,7 +4,7 @@ project:
   name: The Atiyah–Singer index theorem
   description: Proves that the analytic index of an elliptic pseudodifferential operator of real
     order on a compact smooth manifold equals the topological index of its intrinsic full symbol.
-    The formalization gives tangent-bundle and oriented-base characteristic-number formulas in atlas
+    The formalization gives signed tangent-bundle and oriented-base characteristic-number formulas in atlas
     and fixed-rank bundle presentations. It proves the twisted positive spin Dirac formula in every
     even dimension and computes the compactly supported Thom–Chern character of the original normal
     pullback.

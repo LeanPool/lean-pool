@@ -2,7 +2,7 @@ slug: supported-thom-character
 title: The Atiyah–Singer index theorem
 summary: Proves that the analytic index of an elliptic pseudodifferential operator of real order
   on a compact smooth manifold equals the topological index of its intrinsic full symbol. The formalization
-  gives tangent-bundle and oriented-base characteristic-number formulas in atlas and fixed-rank bundle
+  gives signed tangent-bundle and oriented-base characteristic-number formulas in atlas and fixed-rank bundle
   presentations. It proves the twisted positive spin Dirac formula in every even dimension and computes
   the compactly supported Thom–Chern character of the original normal pullback.
 branch: algebraic topology and differential geometry
@@ -75,28 +75,35 @@ main_results:
     its specified positive smooth density.
   source_ref: Spin Geometry, III.13.2, p. 244, with the upstream native full-symbol evaluation.
 - declaration: AtiyahSinger.DifferentialOperator.index_eq_cotangentTopologicalIndex
-  informal: The analytic index of an elliptic differential operator equals the topological
-    index of its principal-symbol class.
+  informal: For an elliptic differential operator, the analytic index equals the topological
+    index of its principal-symbol class, with a supplied positive smooth density and quantization
+    presentation. The symbol class is independent of those choices.
   source_ref: Spin Geometry, III.13.2, p. 244, applied to the differential principal symbol.
 - declaration: AtiyahSinger.AtlasPseudodifferentialOperator.index_eq_tangent_characteristic_number_fullSymbol
-  informal: The rational analytic index of the atlas operator is the characteristic pairing of its
-    tangent-transported full symbol with the locally finite fundamental class of the tangent bundle.
+  informal: For a compact base of dimension n, the rational analytic index of an elliptic atlas operator is
+    (-1)^n times the characteristic pairing of its tangent-transported full symbol with the
+    locally finite fundamental class of the tangent bundle.
   source_ref: Spin Geometry, III.13.8, (13.18), pp. 254–255.
 - declaration: AtiyahSinger.PseudodifferentialOperator.index_eq_tangent_characteristic_number_fullSymbol
-  informal: The tangent-bundle characteristic formula holds for fixed-rank smooth bundles and the
-    operator's given positive smooth density.
+  informal: For an elliptic operator on fixed-rank smooth bundles on a compact base of dimension n,
+    the rational analytic index is (-1)^n times the characteristic pairing of its tangent-transported full symbol with
+    the locally finite fundamental class of the tangent bundle, with the operator's given positive
+    smooth density.
   source_ref: Spin Geometry, III.13.8, (13.18), pp. 254–255.
 - declaration: AtiyahSinger.AtlasPseudodifferentialOperator.index_eq_base_characteristic_number_fullSymbol
-  informal: For an integral orientation of the compact base, the atlas operator's index is the characteristic
-    number obtained by the compactly supported inverse Thom map.
+  informal: For an integral orientation of a compact base of dimension n, an elliptic atlas operator's
+    rational analytic index is (-1)^(n*(n+1)/2) times the characteristic number obtained by
+    the compactly supported inverse Thom map.
   source_ref: Spin Geometry, III.13.8, (13.24), pp. 255–256.
 - declaration: AtiyahSinger.PseudodifferentialOperator.index_eq_base_characteristic_number_fullSymbol
-  informal: The oriented-base cohomological formula also holds for the fixed-rank operator with its
-    supplied smooth positive density.
+  informal: For an integrally oriented compact base of dimension n, the elliptic fixed-rank operator's
+    rational analytic index is (-1)^(n*(n+1)/2) times the characteristic number obtained by the
+    compactly supported inverse Thom map, with its supplied positive smooth density.
   source_ref: Spin Geometry, III.13.8, (13.24), pp. 255–256.
 - declaration: AtiyahSinger.EvenDimensionalSpinInput.twistedDiracPlus_index
-  informal: The twisted positive spin Dirac index is the integral of the Chern character of the coefficient
-    bundle times the A-hat class, with a positive empty-frame orientation in dimension zero.
+  informal: For the supplied spin input, smooth tangent metric, and coefficient connection, the twisted
+    positive spin Dirac index is the integral of the Chern character of the coefficient bundle times
+    the A-hat class, with a positive empty-frame orientation in dimension zero.
   source_ref: Spin Geometry, III.13.10, (13.26), pp. 256–257, and the upstream native zero-dimensional
     continuation.
 tags:
