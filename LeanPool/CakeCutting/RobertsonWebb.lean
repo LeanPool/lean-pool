@@ -5,10 +5,7 @@ Authors: Lorenzo Coacci
 -/
 module
 
-public import LeanPool.CakeCutting.Tools
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Lift
-import Mathlib.Tactic.Linarith
+public import LeanPool.CakeCutting.CutAndChoose
 
 /-
 Upstream: https://github.com/lollococce/lean-envy-free-cake-cutting
@@ -72,15 +69,48 @@ inductive Protocol (n : ℕ) : Type
   /-- Ask agent i for a point y ∈ [a,1] with value α on [a,y], then continue depending on y. -/
   | cut : Fin n → ℝ → ℝ≥0∞ → (ℝ → Protocol n) → Protocol n
 
-/-- `Exec v P A q`: when the agents answer truthfully according to v, running P can end with
-pieces A after exactly q queries. Cut answers may be any valid point. -/
-inductive Exec {n : ℕ} (v : Fin n → Valuation) : Protocol n → (Fin n → Set ℝ) → ℕ → Prop
-  | done (A : Fin n → Set ℝ) : Exec v (.done A) A 0
-  | eval (i : Fin n) (a b : ℝ) (k : ℝ≥0∞ → Protocol n) (A : Fin n → Set ℝ) (q : ℕ) :
-      Exec v (k ((v i).μ (Icc a b))) A q → Exec v (.eval i a b k) A (q + 1)
+/-- The legal executions of a protocol, recording the agent and endpoints of each query:
+[a,b] for Eval(i,a,b), or [a,y] for Cut(i,a,α) answered with y. -/
+inductive ExecT {n : ℕ} (v : Fin n → Valuation) :
+    Protocol n → (Fin n → Set ℝ) → List (Fin n × ℝ × ℝ) → Prop
+  | done (A : Fin n → Set ℝ) : ExecT v (.done A) A []
+  | eval (i : Fin n) (a b : ℝ) (k : ℝ≥0∞ → Protocol n) (A : Fin n → Set ℝ)
+      (tr : List (Fin n × ℝ × ℝ)) :
+      ExecT v (k ((v i).μ (Icc a b))) A tr → ExecT v (.eval i a b k) A ((i, a, b) :: tr)
   | cut (i : Fin n) (a : ℝ) (α : ℝ≥0∞) (k : ℝ → Protocol n) (y : ℝ) (A : Fin n → Set ℝ)
-      (q : ℕ) : y ∈ cake → a ≤ y → (v i).μ (Icc a y) = α → Exec v (k y) A q →
-      Exec v (.cut i a α k) A (q + 1)
+      (tr : List (Fin n × ℝ × ℝ)) : y ∈ cake → a ≤ y → (v i).μ (Icc a y) = α →
+      ExecT v (k y) A tr → ExecT v (.cut i a α k) A ((i, a, y) :: tr)
+
+/-- `Exec v P A q`: running P against v can return the pieces A after exactly q queries.
+Cut answers may be any valid point. -/
+def Exec {n : ℕ} (v : Fin n → Valuation) (P : Protocol n) (A : Fin n → Set ℝ) (q : ℕ) : Prop :=
+  ∃ tr, ExecT v P A tr ∧ tr.length = q
+
+variable {n : ℕ}
+
+lemma Exec.exists_trace {v : Fin n → Valuation} {P : Protocol n} {A : Fin n → Set ℝ} {q : ℕ}
+    (h : Exec v P A q) : ∃ tr, ExecT v P A tr ∧ tr.length = q :=
+  h
+
+lemma ExecT.toExec {v : Fin n → Valuation} {P : Protocol n} {A : Fin n → Set ℝ}
+    {tr : List (Fin n × ℝ × ℝ)} (h : ExecT v P A tr) : Exec v P A tr.length :=
+  ⟨tr, h, rfl⟩
+
+lemma Exec.done {v : Fin n → Valuation} (A : Fin n → Set ℝ) : Exec v (.done A) A 0 :=
+  (ExecT.done A).toExec
+
+lemma Exec.eval {v : Fin n → Valuation} (i : Fin n) (a b : ℝ) (k : ℝ≥0∞ → Protocol n)
+    (A : Fin n → Set ℝ) (q : ℕ) (h : Exec v (k ((v i).μ (Icc a b))) A q) :
+    Exec v (.eval i a b k) A (q + 1) := by
+  obtain ⟨tr, ht, rfl⟩ := h.exists_trace
+  exact (ExecT.eval i a b k A tr ht).toExec
+
+lemma Exec.cut {v : Fin n → Valuation} (i : Fin n) (a : ℝ) (α : ℝ≥0∞) (k : ℝ → Protocol n)
+    (y : ℝ) (A : Fin n → Set ℝ) (q : ℕ) (hy : y ∈ cake) (hay : a ≤ y)
+    (hvalue : (v i).μ (Icc a y) = α) (h : Exec v (k y) A q) :
+    Exec v (.cut i a α k) A (q + 1) := by
+  obtain ⟨tr, ht, rfl⟩ := h.exists_trace
+  exact (ExecT.cut i a α k y A tr hy hay hvalue ht).toExec
 
 /-- Cut-and-choose in the RW model: Cut(0, 0, 1/2) returns y; Eval(1, 0, y) returns e.
 Agent 1 takes [0,y] if e ≥ 1/2, otherwise (y,1]. -/
@@ -94,57 +124,26 @@ lemma Icc_zero_eq (y : ℝ) (hy : y ∈ cake) : Icc 0 y = cake ∩ Iic y := by
   · rintro ⟨h0, h1⟩; exact ⟨⟨h0, h1.trans hy.2⟩, h1⟩
   · rintro ⟨⟨h0, -⟩, h1⟩; exact ⟨h0, h1⟩
 
-lemma half_split {L R : ℝ≥0∞} (h : L + R = 1) : (1 / 2 ≤ L → R ≤ L) ∧ (¬ 1 / 2 ≤ L → L ≤ R) := by
-  have hh : (1 : ℝ≥0∞) / 2 + 1 / 2 = 1 := ENNReal.add_halves 1
-  have hLT : L ≠ ⊤ := fun hL => by simp [hL] at h
-  have hRT : R ≠ ⊤ := fun hR => by simp [hR] at h
-  lift L to NNReal using hLT
-  lift R to NNReal using hRT
-  have h' : (L : ℝ) + R = 1 := by exact_mod_cast h
-  constructor
-  · intro hL
-    have : (1 / 2 : ℝ) ≤ L := by
-      have : ((1 / 2 : NNReal) : ℝ≥0∞) ≤ L := by simpa using hL
-      exact_mod_cast this
-    have : (R : ℝ) ≤ L := by linarith
-    exact_mod_cast this
-  · intro hL
-    have : (L : ℝ) < 1 / 2 := by
-      have : (L : ℝ≥0∞) < ((1 / 2 : NNReal) : ℝ≥0∞) := by simpa using not_le.1 hL
-      exact_mod_cast this
-    have : (L : ℝ) ≤ R := by linarith
-    exact_mod_cast this
-
 /-- **Cut-and-choose is a 2-query RW protocol.** Every execution uses exactly 2 queries and
 yields an envy-free allocation of the cake. -/
 theorem cutAndChooseRW_correct (v : Fin 2 → Valuation) (A : Fin 2 → Set ℝ) (q : ℕ)
     (h : Exec v cutAndChooseRW A q) :
     q = 2 ∧ ∃ alloc : Allocation 2, alloc.piece = A ∧ EnvyFree v alloc := by
-  cases h with
-  | cut _ _ _ _ y _ q hy _ hyv h =>
-  cases h with
-  | eval _ _ _ _ _ q h =>
-  cases h
+  obtain ⟨tr, htr, hlength⟩ := h.exists_trace
+  subst q
+  clear h
+  cases htr with
+  | cut _ _ _ _ y _ _ hy _ hyv hrec =>
+  cases hrec with
+  | eval _ _ _ _ _ _ hdone =>
+  cases hdone
   refine ⟨rfl, ?_⟩
   rw [Icc_zero_eq y hy] at hyv ⊢
-  have hP := isPartition_split cake measurableSet_cake y
-  have hsum : ∀ i, (v i).μ (cake ∩ Iic y) + (v i).μ (cake \ Iic y) = 1 := fun i => by
-    rw [measure_split, (v i).cake_eq_one]
-  have hR0 : (v 0).μ (cake \ Iic y) = 1 / 2 := by
-    have h2 := hsum 0
-    rw [hyv] at h2
-    exact (ENNReal.add_right_inj (a := 1 / 2) (by simp)).1 (h2.trans (ENNReal.add_halves 1).symm)
-  have h1 := half_split (hsum 1)
-  split_ifs with he
-  · refine ⟨⟨_, hP.swap⟩, rfl, ?_⟩
-    intro i j; fin_cases i <;> fin_cases j <;> simp [hyv, hR0, h1.1 he]
-  · refine ⟨⟨_, hP⟩, rfl, ?_⟩
-    intro i j; fin_cases i <;> fin_cases j <;> simp [hyv, hR0, h1.2 he]
+  exact cut_and_choose_at v y hyv
 
 /-- Cut-and-choose can always be run: truthful agents can always answer its queries. -/
 theorem cutAndChooseRW_runs (v : Fin 2 → Valuation) : ∃ A q, Exec v cutAndChooseRW A q := by
-  obtain ⟨y, hy, hyv⟩ := exists_cut (v 0).μ (S := cake) subset_rfl (c := 1 / 2)
-    (by rw [(v 0).cake_eq_one]; exact ENNReal.half_le_self)
+  obtain ⟨y, hy, hyv⟩ := exists_halving_cut (v 0)
   refine ⟨_, _, Exec.cut 0 0 (1 / 2) _ y _ _ hy hy.1 (by rw [Icc_zero_eq y hy]; exact hyv)
     (Exec.eval 1 0 y _ _ _ (Exec.done _))⟩
 

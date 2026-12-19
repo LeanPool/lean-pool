@@ -56,9 +56,11 @@ So for n ≥ 3 every agent needs at least 2 queries. For n = 3 this raises the l
 3·⌊3/2⌋ = 3 to 6 queries.
 
 The argument uses interval Eval queries as in Robertson–Webb (and Procaccia 2009). It only uses
-that each query concerns a single interval, so it also applies to prefix queries v([0,x]); in that
-prefix count, 6 queries for n = 3 already follows from Lemma 4.2 of Aziz et al. (Dec 2026), while in
-the interval model their boundary counting gives only 3. This file formalizes the interval model.
+that each query concerns a single interval, so it also applies to prefix queries v([0,x]).
+For three agents, the equal lengths of Aziz et al. (2026, Lemma 4.2) and the query-point constraint
+(Lemma 4.3) already force six prefix queries, one per agent at each of two boundaries. With two
+possible endpoints per query, the count of Proposition 4.4 gives three interval queries. This file
+proves six in the interval model.
 -/
 
 @[expose] public section
@@ -69,64 +71,6 @@ open scoped ENNReal
 namespace Cake
 
 variable {n : ℕ}
-
-/-- Move all of the length of a region J ⊆ cake onto E ⊆ J; keep length elsewhere. -/
-noncomputable def moveMass (J E : Set ℝ) : Measure ℝ :=
-  volume.restrict (cake \ J) + (volume J / volume E) • volume.restrict E
-
-lemma moveMass_apply (J E : Set ℝ) (hJ : MeasurableSet J) (hE : MeasurableSet E) (s : Set ℝ) :
-    moveMass J E s = volume (s ∩ (cake \ J)) + volume J / volume E * volume (s ∩ E) := by
-  simp only [moveMass, add_apply, smul_apply, smul_eq_mul,
-    Measure.restrict_apply' (measurableSet_cake.diff hJ), Measure.restrict_apply' hE]
-
-lemma volume_cake : volume cake = 1 := by simp [cake]
-
-lemma volume_ne_top_of_subset_cake {s : Set ℝ} (hs : s ⊆ cake) : volume s ≠ ⊤ :=
-  ne_top_of_le_ne_top (by simp [cake]) (measure_mono hs)
-
-lemma sdiff_add_of_subset_cake {J : Set ℝ} (hJ : MeasurableSet J) (hJc : J ⊆ cake) :
-    volume (cake \ J) + volume J = 1 := by
-  rw [← measure_union disjoint_sdiff_left hJ, sdiff_union_of_subset hJc, volume_cake]
-
-/-- The adversary valuation: all value of the region J is moved onto E ⊆ J. -/
-noncomputable def massMover (J E : Set ℝ) (hJ : MeasurableSet J) (hJc : J ⊆ cake)
-    (hE : MeasurableSet E) (hEJ : E ⊆ J) (hE0 : volume E ≠ 0) : Valuation where
-  μ := moveMass J E
-  isProb := by
-    constructor
-    rw [moveMass_apply _ _ hJ hE, univ_inter, univ_inter,
-      ENNReal.div_mul_cancel hE0 (volume_ne_top_of_subset_cake (hEJ.trans hJc)),
-      sdiff_add_of_subset_cake hJ hJc]
-  noAtoms := ⟨fun x => by
-    rw [moveMass_apply _ _ hJ hE,
-      measure_mono_null inter_subset_left (Real.volume_singleton),
-      measure_mono_null inter_subset_left (Real.volume_singleton), mul_zero, add_zero]⟩
-  cake_eq_one := by
-    rw [moveMass_apply _ _ hJ hE, inter_eq_right.2 sdiff_subset,
-      inter_eq_right.2 (hEJ.trans hJc),
-      ENNReal.div_mul_cancel hE0 (volume_ne_top_of_subset_cake (hEJ.trans hJc)),
-      sdiff_add_of_subset_cake hJ hJc]
-
-/-- The mass mover agrees with the uniform valuation on every measurable set that contains J
-or misses J. -/
-lemma massMover_agree (J E : Set ℝ) (hJ : MeasurableSet J) (hJc : J ⊆ cake)
-    (hE : MeasurableSet E) (hEJ : E ⊆ J) (hE0 : volume E ≠ 0) (S : Set ℝ)
-    (hS : J ⊆ S ∨ Disjoint J S) :
-    (massMover J E hJ hJc hE hEJ hE0).μ S = uniform.μ S := by
-  change moveMass J E S = _
-  rw [moveMass_apply _ _ hJ hE, uniform_apply]
-  have hET := volume_ne_top_of_subset_cake (hEJ.trans hJc)
-  rcases hS with hS | hS
-  · rw [inter_eq_right.2 (hEJ.trans hS), ENNReal.div_mul_cancel hE0 hET]
-    have hJS : J ⊆ S ∩ cake := subset_inter hS hJc
-    rw [← inter_sdiff_assoc, ← measure_union disjoint_sdiff_left hJ, sdiff_union_of_subset hJS]
-  · have h1 : S ∩ E = ∅ := eq_empty_of_forall_notMem fun x hx =>
-      Set.disjoint_left.1 hS (hEJ hx.2) hx.1
-    have h2 : S ∩ (cake \ J) = S ∩ cake := by
-      ext x; constructor
-      · rintro ⟨h, hc, -⟩; exact ⟨h, hc⟩
-      · rintro ⟨h, hc⟩; exact ⟨h, hc, fun hxJ => Set.disjoint_left.1 hS hxJ h⟩
-    rw [h1, h2, measure_empty, mul_zero, add_zero]
 
 /-- If agent i is asked exactly one query, the transcript entries addressed to her all carry
 the same interval. -/
@@ -207,64 +151,11 @@ theorem each_agent_twice (hn : 3 ≤ n) (P : Protocol n) (hP : CorrectEF P) {A :
       · rw [Set.disjoint_left]
         intro y hy hyI
         exact hy.2 ⟨hyI, hy.1⟩
-  have hxJ : x < volume J := by
-    by_contra hle
-    push Not at hle
-    have : 2 * volume J ≤ 2 * x := by gcongr
-    exact absurd (hJ2.trans this) (not_le.2 h2x)
-  -- a positive part of J outside agent i's piece belongs to some j ≠ i
-  have hH : 0 < volume (J \ A i) := by
-    by_contra h0
-    push Not at h0
-    have hle : volume J ≤ volume (J \ A i) + volume (A i) :=
-      (measure_mono fun y hy => by
-        by_cases hyi : y ∈ A i
-        · exact Or.inr hyi
-        · exact Or.inl ⟨hy, hyi⟩).trans (measure_union_le _ _)
-    rw [le_antisymm h0 bot_le, zero_add] at hle
-    exact absurd hle (not_le.2 hxJ)
-  obtain ⟨j, hj⟩ : ∃ j, 0 < volume ((J \ A i) ∩ A j) := by
-    by_contra hnone
-    push Not at hnone
-    have h0 : volume (⋃ j, (J \ A i) ∩ A j) = 0 :=
-      measure_iUnion_null fun j => le_antisymm (hnone j) bot_le
-    have hsub : J \ A i ⊆ ⋃ j, (J \ A i) ∩ A j := by
-      intro y hy
-      have hyc := hJc hy.1
-      rw [← hA.2.2] at hyc
-      obtain ⟨j, hj⟩ := mem_iUnion.1 hyc
-      exact mem_iUnion.2 ⟨j, hy, hj⟩
-    exact absurd (measure_mono_null hsub h0) hH.ne'
-  set E := (J \ A i) ∩ A j with hEdef
-  have hEm : MeasurableSet E := (hJm.diff (hA.1 i)).inter (hA.1 j)
-  have hEJ : E ⊆ J := fun y hy => hy.1.1
-  have hE0 : volume E ≠ 0 := hj.ne'
-  have hET : volume E ≠ ⊤ := volume_ne_top_of_subset_cake (hEJ.trans hJc)
-  have hEi : A i ∩ E = ∅ := eq_empty_of_forall_notMem fun y hy => hy.2.1.2 hy.1
-  let w := massMover J E hJm hJc hEm hEJ hE0
-  let v' : Fin n → Valuation := Function.update (fun _ => uniform) i w
-  have hrun : ExecT v' P A tr := by
-    refine h.transfer fun e he => ?_
-    by_cases hei : e.1 = i
-    · have : v' e.1 = w := by rw [hei]; simp [v']
-      rw [this, hab e he hei]
-      exact massMover_agree J E hJm hJc hEm hEJ hE0 _ hJS
-    · have : v' e.1 = uniform := by simp [v', hei]
-      rw [this]
-  obtain ⟨alloc', halloc', hEF⟩ := hP v' A _ hrun.toExec
-  have henvy := hEF i j
-  rw [halloc'] at henvy
-  have henvy' : w.μ (A j) ≤ w.μ (A i) := by simpa [v'] using henvy
-  have hwj : volume J ≤ w.μ (A j) := by
-    change _ ≤ moveMass _ _ _
-    rw [moveMass_apply _ _ hJm hEm, inter_eq_right.2 inter_subset_right,
-      ENNReal.div_mul_cancel hE0 hET]
-    exact le_add_self
-  have hwi : w.μ (A i) ≤ x := by
-    change moveMass _ _ _ ≤ _
-    rw [moveMass_apply _ _ hJm hEm, hEi, measure_empty, mul_zero, add_zero]
-    exact measure_mono inter_subset_left
-  exact absurd (hwj.trans (henvy'.trans hwi)) (not_le.2 hxJ)
+  have hbound := volume_region_le_piece hP h hA i hJm hJc (fun e he hei => by
+    rw [hab e he hei]
+    exact hJS)
+  have hdouble : 2 * volume J ≤ 2 * x := by gcongr
+  exact (not_le.2 h2x) (hJ2.trans hdouble)
 
 /-- For n ≥ 3, every run of a correct envy-free RW protocol against uniform agents uses at least
 2n queries. -/

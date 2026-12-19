@@ -23,7 +23,10 @@ related_formalizations:
 - name: lollococce/lean-envy-free-cake-cutting
   id: https://github.com/lollococce/lean-envy-free-cake-cutting
   relationship: adapts
-  note: 'Source revision recorded on import: fa71822dfe0b6d3df6096e31ae36388138dd1975.'
+  note: >-
+    Source revision recorded on import: fa71822dfe0b6d3df6096e31ae36388138dd1975.
+    Coacci's Theorem 6 gives Selfridge–Conway existence. The construction and the
+    trimmings comparison use Cake.stage_one and Cake.stage_two in the pinned revision.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

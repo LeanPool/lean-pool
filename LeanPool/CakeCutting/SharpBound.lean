@@ -42,9 +42,10 @@ SOFTWARE.
 /-!
 # A sharper quadratic lower bound: every agent must be queried at least ⌊n/2⌋ times
 
-Against uniform answers, envy-freeness forces the following (this is the "boundary" form of
-Procaccia's argument; cf. the overview of Aziz et al., *Tight Deterministic Bounds for Exact
-Envy-Free Cake Cutting*, 2026, §1 and Lemma 4.2):
+Against uniform answers, envy-freeness forces the following. Equal lengths use the observation in
+Aziz et al., *Tight Deterministic Bounds for Exact Envy-Free Cake Cutting* (2026), Lemma 4.2.
+The gap argument adapts their boundary certification (Lemma 4.3) and ensuing count
+(Proposition 4.4) to general measurable pieces.
 
 1. All pieces have the same length, since the uniform profile is itself a legal input.
 2. If an open interval J contains none of agent i's query points, then at most one piece meets J
@@ -89,38 +90,16 @@ lemma gap_owned (P : Protocol n) (hP : CorrectEF P) {A : Fin n → Set ℝ}
     (hpg : p + g ≤ 1) (hgap : ∀ x ∈ pts i tr, x ∉ Ioo p (p + g))
     (hpos : 0 < volume (Ioo p (p + g) ∩ A k)) :
     ENNReal.ofReal g + volume (Ioo p (p + g) ∩ A i) ≤ volume (Ioo p (p + g) ∩ A k) := by
-  set J := Ioo p (p + g) with hJdef
-  set E := J ∩ A k with hEdef
+  set J := Ioo p (p + g)
+  set E := J ∩ A k
   have hEm : MeasurableSet E := measurableSet_Ioo.inter (hA.1 k)
-  have hEJ : E ⊆ J := inter_subset_left
-  have hE0 : volume E ≠ 0 := hpos.ne'
-  have hET : volume E ≠ ⊤ := ne_top_of_le_ne_top
-    (by rw [hJdef, Real.volume_Ioo]; exact ENNReal.ofReal_ne_top) (measure_mono hEJ)
-  have hEi : A i ∩ E = ∅ := eq_empty_of_forall_notMem fun x hx =>
-    Set.disjoint_left.1 (hA.2.1 hki) hx.2.2 hx.1
-  let w := adversaryVal p g E hp hpg hEm hEJ hE0
-  let v' : Fin n → Valuation := Function.update (fun _ => uniform) i w
-  have hrun : ExecT v' P A tr := by
-    refine h.transfer fun e he => ?_
-    by_cases hei : e.1 = i
-    · obtain ⟨h1, h2⟩ := mem_pts he hei
-      have : v' e.1 = w := by rw [hei]; simp [v']
-      rw [this]
-      exact adversaryVal_agree p g E hp hpg hEm hEJ hE0 _ _ (hgap _ h1) (hgap _ h2)
-    · have : v' e.1 = uniform := by simp [v', hei]
-      rw [this]
-  obtain ⟨alloc, halloc, hEF⟩ := hP v' A _ hrun.toExec
-  have henvy := hEF i k
-  rw [halloc] at henvy
-  have henvy' : w.μ (A k) ≤ w.μ (A i) := by simpa [v'] using henvy
-  have hwk : w.μ (A k) = volume (A k ∩ (cake \ J)) + ENNReal.ofReal g := by
-    change moveValue _ _ _ _ = _
-    rw [moveValue_apply _ _ _ measurableSet_Ioo hEm, inter_eq_right.2 inter_subset_right,
-      ENNReal.div_mul_cancel hE0 hET]
-  have hwi : w.μ (A i) = volume (A i ∩ (cake \ J)) := by
-    change moveValue _ _ _ _ = _
-    rw [moveValue_apply _ _ _ measurableSet_Ioo hEm, hEi, measure_empty, mul_zero, add_zero]
-  rw [hwk, hwi] at henvy'
+  have hEi : Disjoint (A i) E := Set.disjoint_left.2 fun _ hx hy =>
+    Set.disjoint_left.1 (hA.2.1 hki) hy.2 hx
+  have henvy' := massMover_noEnvy hP h i k measurableSet_Ioo (open_gap_subset_cake hp hpg)
+    hEm inter_subset_left hpos.ne' inter_subset_right hEi (fun e he hei => by
+      obtain ⟨ha, hb⟩ := mem_pts he hei
+      exact open_gap_query_region (hgap _ ha) (hgap _ hb))
+  rw [volume_open_gap] at henvy'
   -- split each piece into its parts outside and inside J
   have hsplit : ∀ l, volume (A l ∩ (cake \ J)) + volume (J ∩ A l) = volume (A l) := by
     intro l

@@ -33,10 +33,14 @@ main_results:
     source_ref: Section 7 and Lean artifact declaration Cake.three_agents_six
   - declaration: Cake.combined_lower_bound
     informal: For n at least three, every such uniform-profile run uses at least n times the maximum of two and the floor of n divided by two.
-    source_ref: Sections 6–7 combine the boundary-counting argument and the per-agent two-query bound.
+    source_ref: >-
+      Coacci, Sections 6–7. The boundary count uses Aziz et al., Lemmas 4.2–4.3 and Proposition 4.4.
   - declaration: Cake.selfridge_conway
     informal: Every three-agent valuation profile admits an envy-free allocation by the Selfridge–Conway construction.
-    source_ref: Section 3, Selfridge–Conway theorem and its two-stage proof.
+    source_ref: >-
+      Coacci, Theorem 6 for existence. The pinned Lean artifact's Cake.stage_one and Cake.stage_two
+      give the construction. Stage one compares both pieces in agent 0's valuation, including all
+      the trimmings in the trimmed recipient's piece.
   - declaration: Cake.dubins_spanier
     informal: Every positive finite number of agents admits a proportional allocation for any profile of atomless valuations.
     source_ref: Section 3 and Dubins and Spanier, How to cut a cake fairly (1961).

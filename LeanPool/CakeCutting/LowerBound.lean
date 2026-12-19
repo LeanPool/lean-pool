@@ -108,38 +108,7 @@ lemma sq_le_sum_of_sum_inv_le_one {n : ℕ} (a : Fin n → ℝ) (ha : ∀ i, 0 <
 
 /-! ### Executions with transcripts -/
 
-/-- Like `Exec`, but records the transcript: for each query, the agent asked and the two
-endpoints of the interval involved: [a,b] for Eval(i,a,b), or [a,y] for Cut(i,a,α) answered
-with y. -/
-inductive ExecT {n : ℕ} (v : Fin n → Valuation) :
-    Protocol n → (Fin n → Set ℝ) → List (Fin n × ℝ × ℝ) → Prop
-  | done (A : Fin n → Set ℝ) : ExecT v (.done A) A []
-  | eval (i : Fin n) (a b : ℝ) (k : ℝ≥0∞ → Protocol n) (A : Fin n → Set ℝ)
-      (tr : List (Fin n × ℝ × ℝ)) :
-      ExecT v (k ((v i).μ (Icc a b))) A tr → ExecT v (.eval i a b k) A ((i, a, b) :: tr)
-  | cut (i : Fin n) (a : ℝ) (α : ℝ≥0∞) (k : ℝ → Protocol n) (y : ℝ) (A : Fin n → Set ℝ)
-      (tr : List (Fin n × ℝ × ℝ)) : y ∈ cake → a ≤ y → (v i).μ (Icc a y) = α →
-      ExecT v (k y) A tr → ExecT v (.cut i a α k) A ((i, a, y) :: tr)
-
 variable {n : ℕ}
-
-lemma Exec.exists_trace {v : Fin n → Valuation} {P : Protocol n} {A : Fin n → Set ℝ} {q : ℕ}
-    (h : Exec v P A q) : ∃ tr, ExecT v P A tr ∧ tr.length = q := by
-  induction h with
-  | done A => exact ⟨[], .done A, rfl⟩
-  | eval i a b k A q _ ih =>
-    obtain ⟨tr, h, hl⟩ := ih
-    exact ⟨_, .eval i a b k A tr h, by simp [hl]⟩
-  | cut i a α k y A q hy hay hv _ ih =>
-    obtain ⟨tr, h, hl⟩ := ih
-    exact ⟨_, .cut i a α k y A tr hy hay hv h, by simp [hl]⟩
-
-lemma ExecT.toExec {v : Fin n → Valuation} {P : Protocol n} {A : Fin n → Set ℝ}
-    {tr : List (Fin n × ℝ × ℝ)} (h : ExecT v P A tr) : Exec v P A tr.length := by
-  induction h with
-  | done A => exact .done A
-  | eval i a b k A tr _ ih => exact .eval i a b k A _ ih
-  | cut i a α k y A tr hy hay hv _ ih => exact .cut i a α k y A _ hy hay hv ih
 
 /-- **Indistinguishability.** If the profile w gives the same values as v on every interval
 in the transcript, then the very same run is also a legal run against w, with the same output.
@@ -197,84 +166,117 @@ lemma mem_pts {i : Fin n} {tr : List (Fin n × ℝ × ℝ)} {e : Fin n × ℝ ×
 
 /-! ### The adversary's alternative valuation -/
 
-/-- The adversary's valuation: length outside J, and on J the whole value length(J) = g is
-moved onto the set E ⊆ J. -/
+/-- Keep length outside the region `J` and distribute `amount` uniformly over `E`. -/
+noncomputable def redistributeMass (J E : Set ℝ) (amount : ℝ≥0∞) : Measure ℝ :=
+  volume.restrict (cake \ J) + (amount / volume E) • volume.restrict E
+
+private lemma redistributeMass_apply (J E : Set ℝ) (amount : ℝ≥0∞) (hJ : MeasurableSet J)
+    (hE : MeasurableSet E) (s : Set ℝ) : redistributeMass J E amount s =
+      volume (s ∩ (cake \ J)) + amount / volume E * volume (s ∩ E) := by
+  simp only [redistributeMass, add_apply, smul_apply, smul_eq_mul,
+    Measure.restrict_apply' (measurableSet_cake.diff hJ), Measure.restrict_apply' hE]
+
+/-- Move the amount `g` onto `E ⊆ J`, keeping length outside `J`. -/
 noncomputable def moveValue (J E : Set ℝ) (g : ℝ) : Measure ℝ :=
-  volume.restrict (cake \ J) + (ENNReal.ofReal g / volume E) • volume.restrict E
+  redistributeMass J E (ENNReal.ofReal g)
 
 lemma moveValue_apply (J E : Set ℝ) (g : ℝ) (hJ : MeasurableSet J) (hE : MeasurableSet E)
     (s : Set ℝ) : moveValue J E g s =
-      volume (s ∩ (cake \ J)) + ENNReal.ofReal g / volume E * volume (s ∩ E) := by
-  simp only [moveValue, add_apply, smul_apply, smul_eq_mul,
-    Measure.restrict_apply' (measurableSet_cake.diff hJ), Measure.restrict_apply' hE]
+      volume (s ∩ (cake \ J)) + ENNReal.ofReal g / volume E * volume (s ∩ E) :=
+  redistributeMass_apply J E _ hJ hE s
 
-/-- The adversary's valuation is a legitimate valuation, provided J = (p, p+g) ⊆ [0,1] and
-E ⊆ J has positive length. -/
-noncomputable def adversaryVal (p g : ℝ) (E : Set ℝ) (hp : 0 ≤ p) (hpg : p + g ≤ 1)
-    (hE : MeasurableSet E) (hEJ : E ⊆ Ioo p (p + g)) (hE0 : volume E ≠ 0) : Valuation where
-  μ := moveValue (Ioo p (p + g)) E g
-  isProb := by
-    have hJc : Ioo p (p + g) ⊆ cake := fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩
-    have hET : volume E ≠ ⊤ := ne_top_of_le_ne_top (by simp) (measure_mono hEJ)
-    constructor
-    rw [moveValue_apply _ _ _ measurableSet_Ioo hE, univ_inter, univ_inter,
-      ENNReal.div_mul_cancel hE0 hET]
-    have h1 : volume (cake \ Ioo p (p + g)) + volume (Ioo p (p + g)) = volume cake := by
-      rw [← measure_union disjoint_sdiff_left measurableSet_Ioo, sdiff_union_of_subset hJc]
-    rw [Real.volume_Ioo, add_sub_cancel_left] at h1
-    rw [h1]; simp [cake]
-  noAtoms := ⟨fun x => by
-    rw [moveValue_apply _ _ _ measurableSet_Ioo hE,
-      measure_mono_null inter_subset_left (Real.volume_singleton),
-      measure_mono_null inter_subset_left (Real.volume_singleton), mul_zero, add_zero]⟩
-  cake_eq_one := by
-    have hJc : Ioo p (p + g) ⊆ cake := fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩
-    have hET : volume E ≠ ⊤ := ne_top_of_le_ne_top (by simp) (measure_mono hEJ)
-    rw [moveValue_apply _ _ _ measurableSet_Ioo hE, inter_eq_right.2 sdiff_subset,
-      inter_eq_right.2 (hEJ.trans hJc), ENNReal.div_mul_cancel hE0 hET]
-    have h1 : volume (cake \ Ioo p (p + g)) + volume (Ioo p (p + g)) = volume cake := by
-      rw [← measure_union disjoint_sdiff_left measurableSet_Ioo, sdiff_union_of_subset hJc]
-    rw [Real.volume_Ioo, add_sub_cancel_left] at h1
-    rw [h1]; simp [cake]
+/-- Move all the length of a region `J ⊆ cake` onto `E ⊆ J`, keeping length elsewhere. -/
+noncomputable def moveMass (J E : Set ℝ) : Measure ℝ :=
+  redistributeMass J E (volume J)
+
+lemma moveMass_apply (J E : Set ℝ) (hJ : MeasurableSet J) (hE : MeasurableSet E) (s : Set ℝ) :
+    moveMass J E s = volume (s ∩ (cake \ J)) + volume J / volume E * volume (s ∩ E) :=
+  redistributeMass_apply J E _ hJ hE s
 
 lemma uniform_apply (s : Set ℝ) : uniform.μ s = volume (s ∩ cake) := by
   simp only [uniform, Measure.restrict_apply' measurableSet_cake]
 
-/-- **Consistency.** On every interval [a,b] whose endpoints avoid the open gap J, the
-adversary's valuation agrees with the uniform one. So it is consistent with every answer
-given to agent i. -/
+lemma volume_cake : volume cake = 1 := by simp [cake]
+
+lemma volume_ne_top_of_subset_cake {s : Set ℝ} (hs : s ⊆ cake) : volume s ≠ ⊤ :=
+  ne_top_of_le_ne_top (by simp [cake]) (measure_mono hs)
+
+lemma sdiff_add_of_subset_cake {J : Set ℝ} (hJ : MeasurableSet J) (hJc : J ⊆ cake) :
+    volume (cake \ J) + volume J = 1 := by
+  rw [← measure_union disjoint_sdiff_left hJ, sdiff_union_of_subset hJc, volume_cake]
+
+/-- The adversary valuation: all value of the region J is moved onto E ⊆ J. -/
+noncomputable def massMover (J E : Set ℝ) (hJ : MeasurableSet J) (hJc : J ⊆ cake)
+    (hE : MeasurableSet E) (hEJ : E ⊆ J) (hE0 : volume E ≠ 0) : Valuation where
+  μ := moveMass J E
+  isProb := by
+    constructor
+    rw [moveMass_apply _ _ hJ hE, univ_inter, univ_inter,
+      ENNReal.div_mul_cancel hE0 (volume_ne_top_of_subset_cake (hEJ.trans hJc)),
+      sdiff_add_of_subset_cake hJ hJc]
+  noAtoms := ⟨fun x => by
+    rw [moveMass_apply _ _ hJ hE,
+      measure_mono_null inter_subset_left (Real.volume_singleton),
+      measure_mono_null inter_subset_left (Real.volume_singleton), mul_zero, add_zero]⟩
+  cake_eq_one := by
+    rw [moveMass_apply _ _ hJ hE, inter_eq_right.2 sdiff_subset,
+      inter_eq_right.2 (hEJ.trans hJc),
+      ENNReal.div_mul_cancel hE0 (volume_ne_top_of_subset_cake (hEJ.trans hJc)),
+      sdiff_add_of_subset_cake hJ hJc]
+
+/-- The mass mover agrees with the uniform valuation on every measurable set that contains J
+or misses J. -/
+lemma massMover_agree (J E : Set ℝ) (hJ : MeasurableSet J) (hJc : J ⊆ cake)
+    (hE : MeasurableSet E) (hEJ : E ⊆ J) (hE0 : volume E ≠ 0) (S : Set ℝ)
+    (hS : J ⊆ S ∨ Disjoint J S) :
+    (massMover J E hJ hJc hE hEJ hE0).μ S = uniform.μ S := by
+  change moveMass J E S = _
+  rw [moveMass_apply _ _ hJ hE, uniform_apply]
+  have hET := volume_ne_top_of_subset_cake (hEJ.trans hJc)
+  rcases hS with hS | hS
+  · rw [inter_eq_right.2 (hEJ.trans hS), ENNReal.div_mul_cancel hE0 hET]
+    have hJS : J ⊆ S ∩ cake := subset_inter hS hJc
+    rw [← inter_sdiff_assoc, ← measure_union disjoint_sdiff_left hJ, sdiff_union_of_subset hJS]
+  · have h1 : S ∩ E = ∅ := eq_empty_of_forall_notMem fun x hx =>
+      Set.disjoint_left.1 hS (hEJ hx.2) hx.1
+    have h2 : S ∩ (cake \ J) = S ∩ cake := by
+      ext x; constructor
+      · rintro ⟨h, hc, -⟩; exact ⟨h, hc⟩
+      · rintro ⟨h, hc⟩; exact ⟨h, hc, fun hxJ => Set.disjoint_left.1 hS hxJ h⟩
+    rw [h1, h2, measure_empty, mul_zero, add_zero]
+
+lemma open_gap_subset_cake {p g : ℝ} (hp : 0 ≤ p) (hpg : p + g ≤ 1) :
+    Ioo p (p + g) ⊆ cake :=
+  fun _ hx => ⟨hp.trans hx.1.le, hx.2.le.trans hpg⟩
+
+lemma volume_open_gap (p g : ℝ) : volume (Ioo p (p + g)) = ENNReal.ofReal g := by
+  rw [Real.volume_Ioo, add_sub_cancel_left]
+
+/-- The open gap lies inside a query interval or misses it if neither endpoint is in the gap. -/
+lemma open_gap_query_region {p g a b : ℝ} (ha : a ∉ Ioo p (p + g)) (hb : b ∉ Ioo p (p + g)) :
+    Ioo p (p + g) ⊆ Icc a b ∨ Disjoint (Ioo p (p + g)) (Icc a b) := by
+  simp only [mem_Ioo, not_and_or, not_lt] at ha hb
+  by_cases hin : a ≤ p ∧ p + g ≤ b
+  · exact Or.inl fun _ hx => ⟨hin.1.trans hx.1.le, hx.2.le.trans hin.2⟩
+  · refine Or.inr (Set.disjoint_left.2 fun x hxJ hx => ?_)
+    rcases ha with ha | ha <;> rcases hb with hb | hb
+    · linarith [hx.2, hxJ.1]
+    · exact hin ⟨ha, hb⟩
+    · linarith [hx.1, hxJ.2]
+    · linarith [hx.1, hxJ.2]
+
+/-- The adversary valuation for an open interval is the restricted-volume mass mover. -/
+noncomputable def adversaryVal (p g : ℝ) (E : Set ℝ) (hp : 0 ≤ p) (hpg : p + g ≤ 1)
+    (hE : MeasurableSet E) (hEJ : E ⊆ Ioo p (p + g)) (hE0 : volume E ≠ 0) : Valuation :=
+  massMover _ _ measurableSet_Ioo (open_gap_subset_cake hp hpg) hE hEJ hE0
+
+/-- If neither query endpoint lies in the gap, the adversary gives the uniform answer. -/
 lemma adversaryVal_agree (p g : ℝ) (E : Set ℝ) (hp : 0 ≤ p) (hpg : p + g ≤ 1)
     (hE : MeasurableSet E) (hEJ : E ⊆ Ioo p (p + g)) (hE0 : volume E ≠ 0) (a b : ℝ)
     (ha : a ∉ Ioo p (p + g)) (hb : b ∉ Ioo p (p + g)) :
-    (adversaryVal p g E hp hpg hE hEJ hE0).μ (Icc a b) = uniform.μ (Icc a b) := by
-  have hJc : Ioo p (p + g) ⊆ cake := fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩
-  have hET : volume E ≠ ⊤ := ne_top_of_le_ne_top (by simp) (measure_mono hEJ)
-  change moveValue _ _ _ _ = _
-  rw [moveValue_apply _ _ _ measurableSet_Ioo hE, uniform_apply]
-  simp only [mem_Ioo, not_and_or, not_lt] at ha hb
-  by_cases hin : a ≤ p ∧ p + g ≤ b
-  · -- the gap lies inside [a,b]
-    have hJab : Ioo p (p + g) ⊆ Icc a b ∩ cake :=
-      fun x hx => ⟨⟨by linarith [hx.1], by linarith [hx.2]⟩, hJc hx⟩
-    rw [inter_eq_right.2 (hEJ.trans fun x hx => (hJab hx).1), ENNReal.div_mul_cancel hE0 hET,
-      ← inter_sdiff_assoc]
-    have hv : volume (Ioo p (p + g)) = ENNReal.ofReal g := by
-      rw [Real.volume_Ioo, add_sub_cancel_left]
-    rw [← hv, ← measure_union disjoint_sdiff_left measurableSet_Ioo, sdiff_union_of_subset hJab]
-  · -- the gap is disjoint from [a,b]
-    have hdisj : ∀ x ∈ Icc a b, x ∉ Ioo p (p + g) := by
-      intro x hx hxJ
-      rcases ha with ha | ha <;> rcases hb with hb | hb
-      · linarith [hx.2, hxJ.1]
-      · exact hin ⟨ha, hb⟩
-      · linarith [hx.1, hxJ.2]
-      · linarith [hx.1, hxJ.2]
-    have h1 : Icc a b ∩ E = ∅ := eq_empty_of_forall_notMem fun x hx => hdisj x hx.1 (hEJ hx.2)
-    have h2 : Icc a b ∩ (cake \ Ioo p (p + g)) = Icc a b ∩ cake := by
-      ext x; constructor
-      · rintro ⟨h, hc, -⟩; exact ⟨h, hc⟩
-      · rintro ⟨h, hc⟩; exact ⟨h, hc, hdisj x h⟩
-    rw [h1, h2, measure_empty, mul_zero, add_zero]
+    (adversaryVal p g E hp hpg hE hEJ hE0).μ (Icc a b) = uniform.μ (Icc a b) :=
+  massMover_agree _ _ measurableSet_Ioo (open_gap_subset_cake hp hpg) hE hEJ hE0 _
+    (open_gap_query_region ha hb)
 
 /-! ### The lower bound -/
 
@@ -289,80 +291,94 @@ vacuous. -/
 theorem cutAndChooseRW_correctEF : CorrectEF cutAndChooseRW :=
   fun v A q h => (cutAndChooseRW_correct v A q h).2
 
-/-- **Per-agent bound (Lemma 3.4 in Procaccia's paper, specialised to the uniform adversary).**
-In a correct protocol's run against uniform answers, agent i's piece has length at least
-1/(m+1), where m is the number of distinct points in the queries addressed to i. -/
+/-- Replacing one valuation while keeping its transcript answers preserves that agent's
+envy inequalities for the output. -/
+lemma CorrectEF.noEnvy_of_agrees {P : Protocol n} (hP : CorrectEF P)
+    {v : Fin n → Valuation} {A : Fin n → Set ℝ} {tr : List (Fin n × ℝ × ℝ)}
+    (h : ExecT v P A tr) (i j : Fin n) (w : Valuation)
+    (hw : ∀ e ∈ tr, e.1 = i → w.μ (Icc e.2.1 e.2.2) = (v i).μ (Icc e.2.1 e.2.2)) :
+    w.μ (A j) ≤ w.μ (A i) := by
+  let updated := Function.update v i w
+  have hrun : ExecT updated P A tr := by
+    refine h.transfer fun e he => ?_
+    by_cases hi : e.1 = i
+    · simpa [updated, hi] using hw e he hi
+    · simp [updated, hi]
+  obtain ⟨alloc, halloc, hEF⟩ := hP updated A _ hrun.toExec
+  simpa [updated, halloc] using hEF i j
+
+/-- Moving the mass of a region into a different piece forces the indicated comparison between
+the remaining masses. -/
+lemma massMover_noEnvy {P : Protocol n} (hP : CorrectEF P) {A : Fin n → Set ℝ}
+    {tr : List (Fin n × ℝ × ℝ)} (h : ExecT (fun _ => uniform) P A tr) (i j : Fin n)
+    {J E : Set ℝ} (hJ : MeasurableSet J) (hJc : J ⊆ cake) (hE : MeasurableSet E)
+    (hEJ : E ⊆ J) (hE0 : volume E ≠ 0) (hEj : E ⊆ A j) (hEi : Disjoint (A i) E)
+    (hquery : ∀ e ∈ tr, e.1 = i → J ⊆ Icc e.2.1 e.2.2 ∨ Disjoint J (Icc e.2.1 e.2.2)) :
+    volume (A j ∩ (cake \ J)) + volume J ≤ volume (A i ∩ (cake \ J)) := by
+  have hen := hP.noEnvy_of_agrees h i j (massMover J E hJ hJc hE hEJ hE0)
+    (fun e he hi => massMover_agree _ _ hJ hJc hE hEJ hE0 _ (hquery e he hi))
+  change moveMass J E (A j) ≤ moveMass J E (A i) at hen
+  rw [moveMass_apply _ _ hJ hE, moveMass_apply _ _ hJ hE,
+    inter_eq_right.2 hEj, ENNReal.div_mul_cancel hE0 (volume_ne_top_of_subset_cake (hEJ.trans hJc)),
+    Set.disjoint_iff_inter_eq_empty.1 hEi, measure_empty, mul_zero, add_zero] at hen
+  exact hen
+
+/-- A region larger than agent `i`'s piece has a positive part in some piece outside that
+of `i`. -/
+private lemma exists_pos_volume_outside {A : Fin n → Set ℝ} (hA : IsPartition cake A) (i : Fin n)
+    {J : Set ℝ} (hJc : J ⊆ cake) (hlarge : volume (A i) < volume J) :
+    ∃ j, 0 < volume ((J \ A i) ∩ A j) := by
+  have hD : 0 < volume (J \ A i) := by
+    by_contra hzero
+    have hle : volume J ≤ volume (J \ A i) + volume (A i) :=
+      (measure_mono fun x hx => by
+        by_cases hxi : x ∈ A i
+        · exact Or.inr hxi
+        · exact Or.inl ⟨hx, hxi⟩).trans (measure_union_le _ _)
+    rw [nonpos_iff_eq_zero.1 (not_lt.1 hzero), zero_add] at hle
+    exact hlarge.not_ge hle
+  by_contra hnone
+  push Not at hnone
+  have hzero : volume (⋃ j, (J \ A i) ∩ A j) = 0 :=
+    measure_iUnion_null fun j => nonpos_iff_eq_zero.1 (hnone j)
+  have hsub : J \ A i ⊆ ⋃ j, (J \ A i) ∩ A j := by
+    intro y hy
+    have hyc := hJc hy.1
+    rw [← hA.2.2] at hyc
+    obtain ⟨j, hj⟩ := mem_iUnion.1 hyc
+    exact mem_iUnion.2 ⟨j, hy, hj⟩
+  exact hD.ne' (measure_mono_null hsub hzero)
+
+/-- Any region whose mass can be moved without disturbing agent `i`'s answers cannot be
+larger than her allocated piece. -/
+lemma volume_region_le_piece {P : Protocol n} (hP : CorrectEF P) {A : Fin n → Set ℝ}
+    {tr : List (Fin n × ℝ × ℝ)} (h : ExecT (fun _ => uniform) P A tr)
+    (hA : IsPartition cake A) (i : Fin n) {J : Set ℝ} (hJ : MeasurableSet J) (hJc : J ⊆ cake)
+    (hquery : ∀ e ∈ tr, e.1 = i → J ⊆ Icc e.2.1 e.2.2 ∨ Disjoint J (Icc e.2.1 e.2.2)) :
+    volume J ≤ volume (A i) := by
+  by_contra hlarge
+  obtain ⟨j, hj⟩ := exists_pos_volume_outside hA i hJc (lt_of_not_ge hlarge)
+  let E := (J \ A i) ∩ A j
+  have hEm : MeasurableSet E := (hJ.diff (hA.1 i)).inter (hA.1 j)
+  have hEi : Disjoint (A i) E := Set.disjoint_left.2 fun _ hx hy => hy.1.2 hx
+  have hen := massMover_noEnvy hP h i j hJ hJc hEm
+    (fun _ hx => hx.1.1) hj.ne' inter_subset_right hEi hquery
+  exact hlarge (le_add_self.trans (hen.trans (measure_mono inter_subset_left)))
+
+/-- **Per-agent bound (Coacci, Lemma 13).** In a correct protocol's run against uniform answers,
+agent i's piece has length at least `1/(m+1)`, where `m` is the number of distinct points in the
+queries addressed to i. The redistribution argument uses the critical-piece idea of
+Procaccia (2009), Lemma 3.4. -/
 lemma agent_bound (P : Protocol n) (hP : CorrectEF P) {A : Fin n → Set ℝ}
     {tr : List (Fin n × ℝ × ℝ)} (h : ExecT (fun _ => uniform) P A tr)
     (hA : IsPartition cake A) (i : Fin n) :
     ENNReal.ofReal (1 / (((pts i tr).toFinset.card : ℝ) + 1)) ≤ uniform.μ (A i) := by
   obtain ⟨p, hp, hpg, hgap⟩ := exists_gap (pts i tr).toFinset _ le_rfl
-  set g : ℝ := 1 / (((pts i tr).toFinset.card : ℝ) + 1)
-  by_contra hlt
-  push Not at hlt
-  have hJc : Ioo p (p + g) ⊆ cake := fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩
-  have hvJ : volume (Ioo p (p + g)) = ENNReal.ofReal g := by
-    rw [Real.volume_Ioo, add_sub_cancel_left]
-  have hAi : uniform.μ (A i) = volume (A i) := by
-    rw [uniform_apply, inter_eq_left.2 (hA.subset i)]
-  rw [hAi] at hlt
-  -- the part of the gap not owned by i has positive length
-  have hD : 0 < volume (Ioo p (p + g) \ A i) := by
-    by_contra h0
-    push Not at h0
-    have hle : volume (Ioo p (p + g)) ≤ volume (Ioo p (p + g) \ A i) + volume (A i) :=
-      (measure_mono fun x hx => by
-        by_cases hxi : x ∈ A i
-        · exact Or.inr hxi
-        · exact Or.inl ⟨hx, hxi⟩).trans (measure_union_le _ _)
-    rw [hvJ, le_antisymm h0 bot_le, zero_add] at hle
-    exact absurd hle (not_le.2 hlt)
-  -- some other agent j owns a positive-length part E of it
-  obtain ⟨j, hj⟩ : ∃ j, 0 < volume ((Ioo p (p + g) \ A i) ∩ A j) := by
-    by_contra hall
-    push Not at hall
-    have h0 : volume (⋃ j, (Ioo p (p + g) \ A i) ∩ A j) = 0 :=
-      measure_iUnion_null fun j => le_antisymm (hall j) bot_le
-    have hsub : Ioo p (p + g) \ A i ⊆ ⋃ j, (Ioo p (p + g) \ A i) ∩ A j := by
-      intro x hx
-      have hxc := hJc hx.1
-      rw [← hA.2.2] at hxc
-      obtain ⟨j, hj⟩ := mem_iUnion.1 hxc
-      exact mem_iUnion.2 ⟨j, hx, hj⟩
-    exact absurd (measure_mono_null hsub h0) hD.ne'
-  set E := (Ioo p (p + g) \ A i) ∩ A j with hEdef
-  have hEm : MeasurableSet E := (measurableSet_Ioo.diff (hA.1 i)).inter (hA.1 j)
-  have hEJ : E ⊆ Ioo p (p + g) := fun x hx => hx.1.1
-  have hE0 : volume E ≠ 0 := hj.ne'
-  have hET : volume E ≠ ⊤ := ne_top_of_le_ne_top (by simp) (measure_mono hEJ)
-  have hEi : A i ∩ E = ∅ := eq_empty_of_forall_notMem fun x hx => hx.2.1.2 hx.1
-  -- the adversary's alternative valuation for agent i
-  let w := adversaryVal p g E hp hpg hEm hEJ hE0
-  let v' : Fin n → Valuation := Function.update (fun _ => uniform) i w
-  have hrun : ExecT v' P A tr := by
-    refine h.transfer fun e he => ?_
-    by_cases hei : e.1 = i
-    · obtain ⟨h1, h2⟩ := mem_pts he hei
-      have : v' e.1 = w := by rw [hei]; simp [v']
-      rw [this]
-      exact adversaryVal_agree p g E hp hpg hEm hEJ hE0 _ _
-        (hgap _ (List.mem_toFinset.2 h1)) (hgap _ (List.mem_toFinset.2 h2))
-    · have : v' e.1 = uniform := by simp [v', hei]
-      rw [this]
-  obtain ⟨alloc, halloc, hEF⟩ := hP v' A _ hrun.toExec
-  have henvy := hEF i j
-  rw [halloc] at henvy
-  have henvy' : w.μ (A j) ≤ w.μ (A i) := by simpa [v'] using henvy
-  have hwj : ENNReal.ofReal g ≤ w.μ (A j) := by
-    change _ ≤ moveValue _ _ _ _
-    rw [moveValue_apply _ _ _ measurableSet_Ioo hEm, inter_eq_right.2 inter_subset_right,
-      ENNReal.div_mul_cancel hE0 hET]
-    exact le_add_self
-  have hwi : w.μ (A i) ≤ volume (A i) := by
-    change moveValue _ _ _ _ ≤ _
-    rw [moveValue_apply _ _ _ measurableSet_Ioo hEm, hEi, measure_empty, mul_zero, add_zero]
-    exact measure_mono inter_subset_left
-  exact absurd (hwj.trans (henvy'.trans hwi)) (not_le.2 hlt)
+  rw [uniform_apply, inter_eq_left.2 (hA.subset i), ← volume_open_gap p]
+  refine volume_region_le_piece hP h hA i measurableSet_Ioo (open_gap_subset_cake hp hpg) ?_
+  intro e he hei
+  obtain ⟨ha, hb⟩ := mem_pts he hei
+  exact open_gap_query_region (hgap _ (List.mem_toFinset.2 ha)) (hgap _ (List.mem_toFinset.2 hb))
 
 /-- **Theorem (Procaccia 2009, Ω(n²) lower bound for envy-free cake cutting).**
 If P is a correct envy-free Robertson–Webb protocol for n agents, then every run of P against

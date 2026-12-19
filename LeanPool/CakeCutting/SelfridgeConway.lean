@@ -39,7 +39,8 @@ SOFTWARE.
 /-!
 # Theorem 2: Selfridge–Conway (three agents, envy-free)
 
-The proof follows the Selfridge–Conway protocol:
+Coacci, *Three Agents Need Six Queries*, Theorem 6 states existence. The construction below
+follows [the pinned Lean stages](https://github.com/lollococce/lean-envy-free-cake-cutting/blob/fa71822dfe0b6d3df6096e31ae36388138dd1975/LeanCake/SelfridgeConway.lean#L33-L65).
 
 **Stage 1.**
 * Agent 0 cuts the cake into three pieces she values equally.
@@ -54,8 +55,8 @@ The proof follows the Selfridge–Conway protocol:
 * The agent N ∉ {0, T} cuts L into three pieces she values equally.
 * T picks first, then agent 0, then N gets the last piece.
 
-Agent 0 never envies T, even though T picked before her in stage 2: T's whole share is
-contained in the piece of stage 1 that agent 0 valued at exactly 1/3 ("irrevocable advantage").
+Agent 0 never envies T, even though T picked before her in stage 2. Agent 0 values T's
+stage-one piece together with all the trimmings at most as much as her own stage-one piece.
 -/
 
 @[expose] public section
