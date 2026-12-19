@@ -7,6 +7,8 @@ module
 
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon010Certificate
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon014EvolutionConvergence
+public import LeanPool.KleinGordonDerivation.Core.KleinGordon022Integrated
+public import LeanPool.KleinGordonDerivation.Core.KleinGordon023Calibration
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -79,4 +81,29 @@ public theorem problem_smooth_standard_KG_family_converges :
           (steps a)).velocity x -
         (nativePhaseEvolution (dt a) (initial a) (steps a)).velocity x)
         l (𝓝 0)) :=
+  sorry
+
+open KleinGordonFormal.Shadow KleinGordonFormal.Integrated
+open KleinGordonFormal.Calibration KleinGordonFormal.Window
+
+public theorem problem_launch_shadow :
+    ∀ {h a T : ℝ} {u v : Pair}, 0 < h → h ≤ 1 / 19 →
+      small h u v a → envelope a T ≤ 1 → ∀ n : ℕ, n * h ≤ T →
+      PhaseErrorBound (phaseFromLayers h (fun j => (run h u v j).p) n)
+        (phaseFromLayers h (tangent h u v) n) (24 * (envelope a T) ^ 3) :=
+  sorry
+
+public theorem problem_box_obstruction :
+    ∀ f : Location → ℝ,
+      ¬ Tendsto (fun n : ℕ => discrepancy f (1 / n) (box n)) atTop (𝓝 0) :=
+  sorry
+
+public theorem problem_agreement :
+    ∀ {h : ℝ}, 0 < h → h ≤ 1 / 19 → ∀ (k : WaveVector) (N : ℕ) {ε : ℝ}, 0 < ε →
+      ∀ᶠ b in 𝓝[>] (0 : ℝ), ∀ n ≤ N, ∀ m ≤ N,
+        0 < power (probe h N k b) n ∧ 0 < power (clock h N k b) m ∧
+        0 < reading (clock h N k b) m ∧
+        |spatial h N k n b - spaceSymbol k| < ε ∧
+        |temporal h N k n m b - spaceSymbol k| < ε ∧
+        |temporal h N k n m b - spatial h N k n b| < ε :=
   sorry

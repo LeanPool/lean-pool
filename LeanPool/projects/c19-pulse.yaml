@@ -6,6 +6,9 @@ summary: A freely evolving axial C19 lattice gives two ordered positive pulse ph
   at the endpoints.
   A separate preparation chosen for a 6/19 target gives a unique fit to the
   specified flat two-interval comparison. The model does not select that target.
+  The action variation gives the centered update. Forward shares coexist with opposite
+  rate orderings. In a separate face-current family, two-layer readings can miss the
+  frequency while a later coherent sample resolves it under the stated preparation.
 branch: mathematical physics
 entry_module: LeanPool.C19Pulse
 authors:
@@ -14,9 +17,9 @@ source:
   title: C19Fields v1.0.0 — Finite phase shifts and apparent acceleration in a prepared v40.5 lattice
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanDarkEnergyDerivation/blob/a17b8326a6982231586fd0cad19fa6befad17b45/README.md
+  url: https://github.com/gpartin/LeanDarkEnergyDerivation/blob/5784648612342c54cf701dff215f066fd07ae6b1/README.md
   github_repo: gpartin/LeanDarkEnergyDerivation
-  commit: a17b8326a6982231586fd0cad19fa6befad17b45
+  commit: 5784648612342c54cf701dff215f066fd07ae6b1
 license: MIT
 status: verified
 provenance: AI
@@ -27,6 +30,9 @@ main_declarations:
 - C19Pulse.Station.CircularSector.Pulse.VersionOne.fixedExample
 - C19Pulse.Station.CircularSector.Pulse.VersionOne.control
 - C19Pulse.Station.CircularSector.Pulse.VersionOne.selectedFit
+- C19Pulse.Station.CircularSector.Pulse.Forward.sameSharesOppositeRates
+- C19Pulse.Station.FacePickup.noDecoder
+- C19Pulse.Station.FacePickup.Receiver.material_measurement
 main_results:
 - declaration: C19Pulse.Station.CircularSector.Pulse.VersionOne.observedFamily
   informal: All admitted loads give ordered positive helix shifts relative to material
@@ -39,6 +45,14 @@ main_results:
 - declaration: C19Pulse.Station.CircularSector.Pulse.VersionOne.selectedFit
   informal: A preparation selected for a 6/19 target has this unique fitting matter
     fraction under the specified flat comparison.
+- declaration: C19Pulse.Station.CircularSector.Pulse.Forward.sameSharesOppositeRates
+  informal: The same forward split at three stations admits opposite rate comparisons.
+- declaration: C19Pulse.Station.FacePickup.noDecoder
+  informal: The specified simultaneous two-layer readings cannot determine the frequency on
+    all illuminated counted pairs.
+- declaration: C19Pulse.Station.FacePickup.Receiver.material_measurement
+  informal: On the admitted family an additional coherent sample recovers the parameter and
+    frequency despite a common unit phase.
 tags:
 - mathematical-physics
 - lattice

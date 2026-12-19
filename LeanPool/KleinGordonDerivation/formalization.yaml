@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: General smooth-reference convergence for a C19 Klein-Gordon lattice
+  name: C19 Klein-Gordon convergence, nonlinear error bounds and local calibration
   description: >-
     Derives a scalar tangent and finite-mode Klein-Gordon and Schrodinger readouts from a
     reciprocal two-field C19 lattice action. For standard Klein-Gordon references
@@ -11,6 +11,11 @@ project:
     time-derivative bound, the position and staggered-velocity errors tend to zero sitewise
     as the time step, uniform initial phase error bound, and fourth bond-derivative bound
     vanish.
+    On the real transverse sector, small two-layer launches admit a finite-time
+    comparison with the scalar tangent. Two independent observation windows
+    give matching temporal and spatial estimates in the weak-launch limit.
+    Volume-weighted convergence tolerates an isolated spike. Alternating
+    lattice data obstruct convergence to a common sampled reference.
   authors:
   - G. D. Partin
   license: MIT
@@ -21,10 +26,14 @@ classification:
   - 65M12
   - 81T25
 sources:
+- title: C19 Klein-Gordon convergence, nonlinear error bounds and local calibration
+  id: https://github.com/gpartin/LeanKleinGordonDerivation/tree/9b1b2a559751765e9b89bbc8450436ecde3aa734
+  relationship: other
+  note: Source snapshot for this extension. Earlier ports retain their own provenance.
 - title: Lean Klein-Gordon and Schrodinger Derivation
   id: https://github.com/gpartin/LeanKleinGordonDerivation/tree/f9d90a57d891ddec4bdc9008cab667f95ed7ff86
   relationship: other
-  note: The Lean Pool card cites the upstream formalization revision.
+  note: Earlier smooth-reference convergence revision.
 related_formalizations:
 - name: gpartin/LeanKleinGordonDerivation
   id: https://github.com/gpartin/LeanKleinGordonDerivation
@@ -39,10 +48,13 @@ status:
   - declaration: KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger
   - declaration: KleinGordonFormal.smooth_standard_KG_native_evolution_bound
   - declaration: KleinGordonFormal.smooth_standard_KG_family_converges
+  - declaration: KleinGordonFormal.Shadow.launch_shadow
+  - declaration: KleinGordonFormal.Integrated.box_obstruction
+  - declaration: KleinGordonFormal.Calibration.agreement
 automation:
   methods:
   - method: other
   notes: The Lean proofs were predominantly produced by AI under human direction.
 review:
-  status: 'Lean Pool: verified'
-  notes: Status recorded in the Lean Pool project card.
+  status: Local verification
+  notes: The extension awaits Lean Pool review. Previously accepted results are retained.

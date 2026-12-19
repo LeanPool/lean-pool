@@ -17,6 +17,9 @@ project:
     obstruct a universal identification with the effective face source. For aligned nonzero backgrounds
     the optical extension derives a symmetric tensor from a prescribed radius clock and isotropic
     outer cone, with a bracket realization under joint positive refinement.
+    For summably dominated positive packets the exact and tangent spectral components
+    converge together at bounded times. The metric extension recovers the spatial
+    coefficient from two-way times under the stated speed and path assumptions.
   authors:
   - G. D. Partin
   license: MIT
@@ -27,6 +30,12 @@ classification:
   - 65M06
   - 81R20
 sources:
+- title: LeanDiracDerivation (extension)
+  id: https://github.com/gpartin/LeanDiracDerivation/tree/3dea633b9ffa47e35a7635211b951ea493977ada
+  relationship: other
+- title: LeanMetricDerivation (extension)
+  id: https://github.com/gpartin/LeanMetricDerivation/tree/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6
+  relationship: other
 - title: LeanDiracDerivation
   id: https://github.com/gpartin/LeanDiracDerivation/tree/ea8060a4994a36c8b0f7c457f859759a680bc1de
   relationship: other
@@ -127,6 +136,8 @@ status:
   - declaration: LeanMetric.LocalTensor.realized
   - declaration: LeanMetric.LocalTensor.speedLimit
   - declaration: LeanMetric.LocalTensor.vacuumLimit
+  - declaration: LeanDirac.positive_packet_convergence
+  - declaration: LeanMetric.Timing.c19_radar
 automation:
   methods:
   - method: other
