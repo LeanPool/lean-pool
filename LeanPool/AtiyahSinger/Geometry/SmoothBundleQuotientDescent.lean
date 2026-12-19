@@ -166,14 +166,17 @@ theorem contMDiff_bundleMap_of_comp_surjective
   {F : Type*} {G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   {V₀ : M → Type*} {W : M → Type*}
-  [∀ x, AddCommGroup (V₀ x)] [∀ x, Module ℝ (V₀ x)] [∀ x, TopologicalSpace (V₀ x)]
-  [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)] [∀ x, TopologicalSpace (W x)]
-  [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul ℝ (W x)]
+  [∀ x, AddCommGroup (V₀ x)] [intermediateModule : ∀ x, Module ℝ (V₀ x)]
+  [∀ x, TopologicalSpace (V₀ x)]
+  [∀ x, AddCommGroup (W x)] [sourceModule : ∀ x, Module ℝ (W x)] [∀ x, TopologicalSpace (W x)]
+  [∀ x, IsTopologicalAddGroup (W x)] [sourceContinuousSMul : ∀ x, ContinuousSMul ℝ (W x)]
   [TopologicalSpace (TotalSpace G V₀)] [TopologicalSpace (TotalSpace F W)]
-  [FiberBundle G V₀] [VectorBundle ℝ G V₀] [ContMDiffVectorBundle ∞ G V₀ 𝓘(ℝ, E)]
-  [FiberBundle F W] [VectorBundle ℝ F W] [ContMDiffVectorBundle ∞ F W 𝓘(ℝ, E)]
+  [FiberBundle G V₀] [intermediateVectorBundle : VectorBundle ℝ G V₀]
+  [intermediateSmoothBundle : ContMDiffVectorBundle ∞ G V₀ 𝓘(ℝ, E)]
+  [FiberBundle F W] [sourceVectorBundle : VectorBundle ℝ F W]
+  [sourceSmoothBundle : ContMDiffVectorBundle ∞ F W 𝓘(ℝ, E)]
     {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-    {Z : M → Type*} [∀ x, AddCommGroup (Z x)] [∀ x, Module ℝ (Z x)]
+    {Z : M → Type*} [∀ x, AddCommGroup (Z x)] [targetModule : ∀ x, Module ℝ (Z x)]
     [∀ x, TopologicalSpace (Z x)]
  [TopologicalSpace (TotalSpace H Z)]
     [FiberBundle H Z]
@@ -199,6 +202,87 @@ theorem contMDiff_bundleMap_of_comp_surjective
     ⟨w.proj, D w.proj (Q w.proj (s w.proj w.snd))⟩
   rw [hright w.proj hw]
 
+/-- Smooth maps into the same bundle add smoothly on the fiberwise product. -/
+theorem contMDiff_totalSpace_sumMap
+    {E F G H X : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [TopologicalSpace X] [ChartedSpace E X]
+    {A B C : X → Type*}
+    [TopologicalSpace (TotalSpace F A)] [TopologicalSpace (TotalSpace G B)]
+    [TopologicalSpace (TotalSpace H C)]
+    [∀ x, TopologicalSpace (A x)] [∀ x, TopologicalSpace (B x)] [∀ x, TopologicalSpace (C x)]
+    [FiberBundle F A] [FiberBundle G B] [FiberBundle H C]
+    [∀ x, Zero (A x)] [∀ x, Zero (B x)]
+    [∀ x, AddCommMonoid (C x)] [∀ x, Module ℝ (C x)] [VectorBundle ℝ H C]
+    (f : ∀ x, A x → C x) (g : ∀ x, B x → C x)
+    (hf : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, F)) (𝓘(ℝ, E).prod 𝓘(ℝ, H)) ∞
+      (fun z : TotalSpace F A ↦ (⟨z.proj, f z.proj z.snd⟩ : TotalSpace H C)))
+    (hg : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, G)) (𝓘(ℝ, E).prod 𝓘(ℝ, H)) ∞
+      (fun z : TotalSpace G B ↦ (⟨z.proj, g z.proj z.snd⟩ : TotalSpace H C))) :
+    ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, F × G)) (𝓘(ℝ, E).prod 𝓘(ℝ, H)) ∞
+      (fun z : TotalSpace (F × G) (A ×ᵇ B) ↦
+        (⟨z.proj, f z.proj z.snd.1 + g z.proj z.snd.2⟩ : TotalSpace H C)) := by
+  have hfst : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, F × G))
+      (𝓘(ℝ, E).prod 𝓘(ℝ, F)) ∞
+      (fun z : TotalSpace (F × G) (A ×ᵇ B) ↦
+        (⟨z.proj, z.snd.1⟩ : TotalSpace F A)) := by
+    intro z
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
+    refine ⟨Bundle.contMDiffAt_proj (A ×ᵇ B), ?_⟩
+    have hc := (Bundle.contMDiffAt_totalSpace_iff.mp
+      (show ContMDiffAt (𝓘(ℝ, E).prod 𝓘(ℝ, F × G))
+        (𝓘(ℝ, E).prod 𝓘(ℝ, F × G)) ∞ id z from contMDiffAt_id)).2
+    exact (contDiff_fst : ContDiff ℝ ∞ (Prod.fst : F × G → F)).contDiffAt.comp_contMDiffAt hc
+  have hsnd : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, F × G))
+      (𝓘(ℝ, E).prod 𝓘(ℝ, G)) ∞
+      (fun z : TotalSpace (F × G) (A ×ᵇ B) ↦
+        (⟨z.proj, z.snd.2⟩ : TotalSpace G B)) := by
+    intro z
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
+    refine ⟨Bundle.contMDiffAt_proj (A ×ᵇ B), ?_⟩
+    have hc := (Bundle.contMDiffAt_totalSpace_iff.mp
+      (show ContMDiffAt (𝓘(ℝ, E).prod 𝓘(ℝ, F × G))
+        (𝓘(ℝ, E).prod 𝓘(ℝ, F × G)) ∞ id z from contMDiffAt_id)).2
+    exact (contDiff_snd : ContDiff ℝ ∞ (Prod.snd : F × G → G)).contDiffAt.comp_contMDiffAt hc
+  intro z
+  have h₁ := ((hf.comp hfst) z)
+  have h₂ := ((hg.comp hsnd) z)
+  apply Bundle.contMDiffAt_totalSpace_iff.mpr
+  refine ⟨Bundle.contMDiffAt_proj (A ×ᵇ B), ?_⟩
+  have hc₁ := (Bundle.contMDiffAt_totalSpace_iff.mp h₁).2
+  have hc₂ := (Bundle.contMDiffAt_totalSpace_iff.mp h₂).2
+  apply (hc₁.add hc₂).congr_of_eventuallyEq
+  let t := trivializationAt H C z.proj
+  filter_upwards [(FiberBundle.continuous_proj (F × G)
+    (A ×ᵇ B)).continuousAt.preimage_mem_nhds
+    (t.open_baseSet.mem_nhds (mem_baseSet_trivializationAt _ _ _))] with w hw
+  change (t ⟨w.proj, f w.proj w.snd.1 + g w.proj w.snd.2⟩).2 =
+    (t ⟨w.proj, f w.proj w.snd.1⟩).2 + (t ⟨w.proj, g w.proj w.snd.2⟩).2
+  rw [← t.continuousLinearMapAt_apply_of_mem ℝ hw,
+    ← t.continuousLinearMapAt_apply_of_mem ℝ hw,
+    ← t.continuousLinearMapAt_apply_of_mem ℝ hw, map_add]
+
+open scoped AtiyahSinger.PullbackFiber in
+/-- The canonical map from a pulled-back total space to the original total space is smooth. -/
+theorem contMDiff_totalSpace_pullback
+    {D E F : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {M N : Type*} [TopologicalSpace M] [ChartedSpace E M]
+    [TopologicalSpace N] [ChartedSpace D N] {W : M → Type*} [∀ x, TopologicalSpace (W x)]
+    [TopologicalSpace (TotalSpace F W)] [FiberBundle F W] [∀ x, Zero (W x)]
+    (f : ContMDiffMap 𝓘(ℝ, D) 𝓘(ℝ, E) N M ∞) :
+    ContMDiff (𝓘(ℝ, D).prod 𝓘(ℝ, F)) (𝓘(ℝ, E).prod 𝓘(ℝ, F)) ∞
+      (fun z : TotalSpace F ((f : N → M) *ᵖ W) ↦
+        (⟨f z.proj, z.snd⟩ : TotalSpace F W)) := by
+  intro z
+  apply Bundle.contMDiffAt_totalSpace_iff.mpr
+  constructor
+  · exact f.contMDiff.contMDiffAt.comp z (Bundle.contMDiffAt_proj ((f : N → M) *ᵖ W))
+  · exact (Bundle.contMDiffAt_totalSpace_iff.mp
+      (show ContMDiffAt (𝓘(ℝ, D).prod 𝓘(ℝ, F)) (𝓘(ℝ, D).prod 𝓘(ℝ, F)) ∞
+        id z from contMDiffAt_id)).2
+
 open scoped AtiyahSinger.PullbackFiber in
 /-- A smooth map of real vector bundles remains smooth after pullback. -/
 theorem contMDiff_realBundleMap_pullback
@@ -207,8 +291,10 @@ theorem contMDiff_realBundleMap_pullback
   {F G : Type _} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
   {V₀ W : M → Type _}
-  [∀ x, AddCommGroup (V₀ x)] [∀ x, Module ℝ (V₀ x)] [∀ x, TopologicalSpace (V₀ x)]
-  [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)] [∀ x, TopologicalSpace (W x)]
+    [∀ x, AddCommGroup (V₀ x)] [pullbackTargetModule : ∀ x, Module ℝ (V₀ x)]
+    [∀ x, TopologicalSpace (V₀ x)]
+    [∀ x, AddCommGroup (W x)] [pullbackSourceModule : ∀ x, Module ℝ (W x)]
+    [∀ x, TopologicalSpace (W x)]
   [TopologicalSpace (TotalSpace G V₀)] [TopologicalSpace (TotalSpace F W)]
   [FiberBundle G V₀]
   [FiberBundle F W]
@@ -221,20 +307,11 @@ theorem contMDiff_realBundleMap_pullback
     ContMDiff (𝓘(ℝ, D).prod 𝓘(ℝ, F)) (𝓘(ℝ, D).prod 𝓘(ℝ, G)) ∞
       (fun z : TotalSpace F ((f : N → M) *ᵖ W) ↦
         (⟨z.proj, Q (f z.proj) z.snd⟩ : TotalSpace G ((f : N → M) *ᵖ V₀))) := by
-  have hLift : ContMDiff (𝓘(ℝ, D).prod 𝓘(ℝ, F)) (𝓘(ℝ, E).prod 𝓘(ℝ, F)) ∞
-      (fun z : TotalSpace F ((f : N → M) *ᵖ W) ↦
-        (⟨f z.proj, z.snd⟩ : TotalSpace F W)) := by
-    intro z
-    apply Bundle.contMDiffAt_totalSpace_iff.mpr
-    constructor
-    · exact f.contMDiff.contMDiffAt.comp z (Bundle.contMDiffAt_proj ((f : N → M) *ᵖ W))
-    · exact (Bundle.contMDiffAt_totalSpace_iff.mp
-        (show ContMDiffAt (𝓘(ℝ, D).prod 𝓘(ℝ, F)) (𝓘(ℝ, D).prod 𝓘(ℝ, F)) ∞
-          id z from contMDiffAt_id)).2
   intro z
   apply Bundle.contMDiffAt_totalSpace_iff.mpr
   constructor
   · exact Bundle.contMDiffAt_proj ((f : N → M) *ᵖ W)
-  · exact (Bundle.contMDiffAt_totalSpace_iff.mp ((hQ.comp hLift).contMDiffAt)).2
+  · exact (Bundle.contMDiffAt_totalSpace_iff.mp
+      (hQ.comp (contMDiff_totalSpace_pullback (F := F) (W := W) f)).contMDiffAt).2
 
 end AtiyahSinger
