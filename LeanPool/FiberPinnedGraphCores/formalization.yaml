@@ -1,0 +1,54 @@
+version: v0.4
+project:
+  name: Fiber-pinned counterexamples to closure of graph cores under direct product
+  description: Disproves Conjecture 3 of Okrasa and Rzążewski. The direct product of two finite,
+    connected, directly indecomposable, homomorphically incomparable graph cores can fail to be
+    a core. The fiber-pinning construction works from any finite connected triangle-free simple graph with
+    no proper three-coloring. Starting from the Grötzsch graph gives factors with 3 and at most
+    34 vertices.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+  - 05C60
+  - 05C76
+sources:
+- title: Disproof of Conjecture 3 of Okrasa and Rzążewski via Fiber-Pinned Direct Products
+  id: https://github.com/linh-math-proofs/okrasa-rzazewski-product-cores/blob/a847b1e9dcbe3a70571a31174a8ac39929babb91/RESEARCH_NOTE.pdf
+  authors:
+  - Linh V. H. Le
+  relationship: formalizes
+  note: The Lean endpoint is an existential consequence of Theorem 1. Corollary 2 and Lemma 3
+    supply the Grötzsch specialization and the direct indecomposability criterion.
+- title: Fine-grained complexity of the graph homomorphism problem for bounded-treewidth graphs
+  id: https://arxiv.org/abs/1906.08371v3
+  relationship: background
+related_formalizations:
+- name: linh-math-proofs/okrasa-rzazewski-product-cores
+  id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000056&version=1
+  relationship: adapts
+  note: Port of the Apache-2.0 upstream source at a847b1e9dcbe3a70571a31174a8ac39929babb91.
+status:
+  scope: The factorization predicate permits symmetric relations with loops, and the core and incomparability
+    predicates use Mathlib graph homomorphisms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OkrasaRzazewski1906.productCoreConjecture_false
+  - declaration: OkrasaRzazewski1906.theorem_fiberPinned_counterexample
+  - declaration: OkrasaRzazewski1906.corollary_grotzsch_counterexample
+  - declaration: OkrasaRzazewski1906.indecomposable_of_core_deg_le_three
+  axioms:
+  - Classical.choice
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+  notes: Linh V. H. Le's upstream manifest credits Gemini with most of the proof and prose and names
+    Gemini and Claude for AI-assisted proof search and Lean formalization.
+review:
+  status: self-assessed
+  notes: The linked upstream revision was checked by Palomar.
