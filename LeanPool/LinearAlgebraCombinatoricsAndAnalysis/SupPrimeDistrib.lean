@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Michel Hua. All rights reserved.
+Copyright (c) 2026 GrothendieckArchivesProofs contributors, Michel Hua. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Michel Hua
+Authors: GrothendieckArchivesProofs contributors, Michel Hua
 -/
 module
 
@@ -20,6 +20,11 @@ is proved here through the embedding.
 
 The diamond `M₃` shows that the hypothesis is needed: its atoms are sup-irreducible, the set of
 irreducibles below `a ⊔ b` is `{a, b, c}`, and `{a} ∪ {b}` is smaller.
+
+This file adapts the [prime strata formalization][prime-strata] by using `supIrredBelow` for the
+strata and extracting the lattice results without the formalized diamond or archive registration.
+
+[prime-strata]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/7e4b2d897e24c38e13004bdc0416999147b7d779/Literature/Order/Alderliefste2612_02941PrimeStrata.lean
 
 ## Main statements
 

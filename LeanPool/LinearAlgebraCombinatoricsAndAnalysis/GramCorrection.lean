@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Michel Hua. All rights reserved.
+Copyright (c) 2026 GrothendieckArchivesProofs contributors, Michel Hua. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Michel Hua
+Authors: GrothendieckArchivesProofs contributors, Michel Hua
 -/
 module
 
@@ -22,6 +22,12 @@ element of `W` so as to be orthogonal to `W` iff `α` is orthogonal to `R`.
 
 In intersection theory this is the local correction of heights at singular fibres: `D` are the
 vertical cycles of a fibre modulo the radical of the intersection form.
+
+This file adapts the [vertical correction formalization][vertical-correction] by placing the
+general algebraic results in the `Matrix` and `LinearMap` namespaces and omitting the examples
+and archive registration.
+
+[vertical-correction]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/132f464daae6d019d5388a9afd6a0912a51d4ae9/Literature/AlgebraicGeometry/Alderliefste2612_02987VerticalCorrection.lean
 
 ## Main statements
 
