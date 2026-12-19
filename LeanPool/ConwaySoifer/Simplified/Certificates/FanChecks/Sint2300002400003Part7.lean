@@ -57,7 +57,7 @@ theorem checkedWitnessForExcluded30_2 :
       0
       1
       100 = true := by
-  decide +kernel
+  as_aux_lemma => rfl
 
 theorem checkedWitnessForExcluded30_3 :
     ExclusionHint.check
@@ -70,7 +70,7 @@ theorem checkedWitnessForExcluded30_3 :
       0
       1
       100 = true := by
-  decide +kernel
+  as_aux_lemma => rfl
 
 theorem checkedWitnessForExcluded30_4 :
     ExclusionHint.check
@@ -128,7 +128,7 @@ theorem checkedWitnessForExcluded30_7 :
       0
       1
       100 = true := by
-  decide +kernel
+  as_aux_lemma => rfl
 
 theorem checkedWitnessForExcluded30_8 :
     ExclusionHint.check
@@ -141,7 +141,7 @@ theorem checkedWitnessForExcluded30_8 :
       0
       1
       100 = true := by
-  decide +kernel
+  as_aux_lemma => rfl
 
 theorem checkedWitnessForExcluded30_9 :
     ExclusionHint.check
@@ -154,7 +154,7 @@ theorem checkedWitnessForExcluded30_9 :
       0
       1
       100 = true := by
-  decide +kernel
+  as_aux_lemma => rfl
 
 theorem checkedWitnessForExcluded31_1 :
     ExclusionHint.check
