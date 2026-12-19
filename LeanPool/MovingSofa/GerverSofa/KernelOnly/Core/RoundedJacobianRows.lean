@@ -58,12 +58,23 @@ private theorem le_upper (scale : ℤ) (q : ℚ) (interval : IntervalRat) :
   unfold upper IntervalRat.scale
   split_ifs <;> rw [ceilProduct_eq, mul_assoc] <;> exact Int.le_ceil _
 
-/-- Bound the scaled norm contribution of one preconditioned matrix entry. -/
+private theorem bounds_of_excluded (scale : ℤ) (q : ℚ) (interval : IntervalRat)
+    (excluded : ¬ SparseRowReplay.contributes q interval) :
+    lower scale q interval = 0 ∧ upper scale q interval = 0 := by
+  by_cases coefficient : q = 0
+  · simp [coefficient, lower, upper, floorProduct, ceilProduct]
+  have endpoints : interval.lo = 0 ∧ interval.hi = 0 := by
+    simpa [SparseRowReplay.contributes, coefficient] using excluded
+  simp [lower, upper, floorProduct, ceilProduct, endpoints.1, endpoints.2]
+
+/-- Bound the scaled norm contribution of one preconditioned matrix entry,
+omitting products that are identically zero. -/
 def column {n : ℕ} (scale : ℤ) (Y : Matrix (Fin n) (Fin n) ℚ)
     (J : Matrix (Fin n) (Fin n) IntervalRat) (i j : Fin n) : ℤ :=
   let diagonal := if i = j then scale else 0
-  let lowerSum := ∑ k, lower scale (Y i k) (J k j)
-  let upperSum := ∑ k, upper scale (Y i k) (J k j)
+  let contributing := Finset.univ.filter (fun k => SparseRowReplay.contributes (Y i k) (J k j))
+  let lowerSum := ∑ k ∈ contributing, lower scale (Y i k) (J k j)
+  let upperSum := ∑ k ∈ contributing, upper scale (Y i k) (J k j)
   max (upperSum - diagonal) (diagonal - lowerSum)
 
 private theorem scaled_column_le {n : ℕ} (scale : ℤ) (nonnegative : 0 ≤ (scale : ℚ))
@@ -98,8 +109,20 @@ private theorem scaled_column_le {n : ℕ} (scale : ℤ) (nonnegative : 0 ≤ (s
   have abs_scaled (value : ℚ) : (scale : ℚ) * |value| = |(scale : ℚ) * value| := by
     rw [abs_mul, abs_of_nonneg nonnegative]
   rw [mul_max_of_nonneg _ _ nonnegative, abs_scaled, abs_scaled]
-  unfold column
-  change _ ≤ ((max _ _ : ℤ) : ℚ)
+  let contributing := Finset.univ.filter (fun k => SparseRowReplay.contributes (Y i k) (J k j))
+  have excluded (k : Fin n) (missing : k ∉ contributing) :
+      lower scale (Y i k) (J k j) = 0 ∧ upper scale (Y i k) (J k j) = 0 :=
+    bounds_of_excluded scale (Y i k) (J k j) fun present =>
+      missing (Finset.mem_filter.mpr ⟨Finset.mem_univ k, present⟩)
+  have lowerFiltered : (∑ k ∈ contributing, lower scale (Y i k) (J k j)) =
+      ∑ k, lower scale (Y i k) (J k j) :=
+    Finset.sum_subset (Finset.filter_subset _ _) fun k _ missing => (excluded k missing).1
+  have upperFiltered : (∑ k ∈ contributing, upper scale (Y i k) (J k j)) =
+      ∑ k, upper scale (Y i k) (J k j) :=
+    Finset.sum_subset (Finset.filter_subset _ _) fun k _ missing => (excluded k missing).2
+  change _ ≤ ((max ((∑ k ∈ contributing, upper scale (Y i k) (J k j)) - diagonal)
+    (diagonal - ∑ k ∈ contributing, lower scale (Y i k) (J k j)) : ℤ) : ℚ)
+  rw [lowerFiltered, upperFiltered]
   rw [Int.cast_max]
   apply max_le
   · apply abs_le.mpr
