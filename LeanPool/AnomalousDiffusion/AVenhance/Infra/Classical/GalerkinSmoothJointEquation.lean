@@ -85,7 +85,7 @@ noncomputable def classicalGalerkinForcingJointPath
     C(Icc (0 : ℝ) 1 × UnitAddTorus (Fin 2), ℂ) := by
   let f : Icc (0 : ℝ) 1 → Vec 2 → ℂ := fun t x => (F t x : ℂ)
   have hmap : Continuous (fun p : Icc (0 : ℝ) 1 × Vec 2 => ((p.1 : ℝ), p.2)) :=
-    continuous_subtype_val.prodMap continuous_id
+    continuous_subtypeVal.prodMap continuous_id
   have hmem (p : Icc (0 : ℝ) 1 × Vec 2) :
       ((p.1 : ℝ), p.2) ∈ Ici (0 : ℝ) ×ˢ Set.univ :=
     ⟨p.1.property.1, trivial⟩
@@ -105,7 +105,7 @@ noncomputable def classicalGalerkinDriftCoordinateJointPath
   let b := AVenhance.streamVel φ
   let f : Icc (0 : ℝ) 1 → Vec 2 → ℂ := fun t x => (b (t : ℝ) x j : ℂ)
   have hmap : Continuous (fun p : Icc (0 : ℝ) 1 × Vec 2 => ((p.1 : ℝ), p.2)) :=
-    continuous_subtype_val.prodMap continuous_id
+    continuous_subtypeVal.prodMap continuous_id
   have hb : Continuous (Function.uncurry b) :=
     (streamVel_smoothPeriodic φ hφ).smooth.continuous
   have hcoord : Continuous (fun p : ℝ × Vec 2 => ((b p.1 p.2 j : ℝ) : ℂ)) := by

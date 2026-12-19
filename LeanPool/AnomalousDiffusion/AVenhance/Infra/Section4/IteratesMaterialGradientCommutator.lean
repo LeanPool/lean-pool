@@ -33,7 +33,7 @@ theorem iterate_material_gradient_commutator
   have he := iterate_material_spatial_word_expansion hb hu ht [j] x
   have herr := iterate_material_error_gradient_formula hb hu ht [] x j
   simp only [iterateWordMaterialError, iterateSpatialWord, spaceGrad, fderiv_fun_const,
-    Pi.zero_apply, zero_apply] at herr
+    zero_apply] at herr
   change (0 : ℝ) = iterateWordMaterialError (fun z : AmnrSpace => b z.1 z.2) [j]
     (fun z => u z.1 z.2) (t, x) -
     ∑ k : Fin 2, spaceGrad (fun y => b t y k) x j * spaceGrad (u t) x k at herr

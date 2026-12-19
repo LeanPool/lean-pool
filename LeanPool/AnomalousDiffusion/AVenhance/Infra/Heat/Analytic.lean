@@ -173,7 +173,7 @@ noncomputable def heatDerivativeSequence {s : ℝ} (hs : 0 < s)
   let M : ℝ := (Nat.factorial (multiIndexDegree α) : ℝ) *
     (1 / Real.sqrt s) ^ multiIndexDegree α
   have hM : 0 ≤ M := by positivity
-  have hnorm : Memℓp (fun k : Frequency => ‖a k‖) 2 := a.2.norm
+  have hnorm : Memℓp (fun k : Frequency => ‖a k‖) 2 := a.memℓp'.norm
   have hscaled : Memℓp (fun k : Frequency => M * ‖a k‖) 2 := by
     exact hnorm.const_mul M
   have hmem : Memℓp
@@ -201,10 +201,9 @@ theorem mFourierCoeff_heatDerivativeTorusL2 {s : ℝ} (hs : 0 < s)
     (f : TorusL2 2) (α : Fin 2 → ℕ) (k : Frequency) :
     UnitAddTorus.mFourierCoeff (heatDerivativeTorusL2 hs f α) k =
       heatDerivativeMultiplier s α k * UnitAddTorus.mFourierCoeff f k := by
-  rw [← UnitAddTorus.mFourierBasis_repr (heatDerivativeTorusL2 hs f α) k]
-  simp only [heatDerivativeTorusL2, LinearIsometryEquiv.apply_symm_apply,
-    heatDerivativeSequence]
-  rw [← UnitAddTorus.mFourierBasis_repr f k]
+  rw [← UnitAddTorus.mFourierBasis_repr (heatDerivativeTorusL2 hs f α) k,
+    heatDerivativeTorusL2, LinearIsometryEquiv.apply_symm_apply]
+  exact congrArg (heatDerivativeMultiplier s α k * ·) (UnitAddTorus.mFourierBasis_repr f k)
 
 /-- The `L²` norm of every spectral derivative obeys the factorial
 analyticity estimate with explicit constant `C = 1`. -/

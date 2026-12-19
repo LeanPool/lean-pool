@@ -40,8 +40,8 @@ with `κm = κ_m` the diffusivity of the correctors.  For each `t` only finitely
 nonzero (`xiMK_odd_support_finite`). -/
 def leadingMatrix (hΦ : IsStreamSeq I Φ) (m : ℕ) (κm : ℝ) (t : ℝ) (x : Vec 2) :
     Matrix (Fin 2) (Fin 2) ℝ :=
-  ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t •
-    (1 + gradMatrix (I.chiMK κm m k.1 t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x))
+  ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t •
+    (1 + gradMatrix (I.chiMK κm m k.val t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x))
 
 /-- The leading-order gradient `F ∇T_{m-1}` of `e.leadingord` / `e.left.to.show`. -/
 def leadingGrad (hΦ : IsStreamSeq I Φ) (m : ℕ) (κm : ℝ) (T : ℝ → Vec 2 → ℝ) (t : ℝ)

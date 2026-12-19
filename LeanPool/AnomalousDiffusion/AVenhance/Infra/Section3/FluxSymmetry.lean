@@ -45,7 +45,7 @@ theorem flux_add_twoCellCount_swap {β : ℝ} (I : Ingredients β)
       I.flux κ m t (if i = 0 then 1 else 0) (if j = 0 then 1 else 0) := by
   classical
   let p := Infra.Ingredients.tauCellCount β I.Λ m
-  by_cases hex : ∃ k : {k : ℤ // Odd k}, I.zetaMK m k.1 t ≠ 0
+  by_cases hex : ∃ k : {k : ℤ // Odd k}, I.zetaMK m k.val t ≠ 0
   · rcases hex with ⟨⟨k, hodd⟩, hzk⟩
     have hmod : k % 4 = 1 ∨ k % 4 = 3 := by
       rcases hodd with ⟨n, hn⟩

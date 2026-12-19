@@ -115,7 +115,7 @@ theorem exists_subseq_inner_tendsto_of_norm_bounded {E : Type*}
   refine ⟨φ, hφ, x, ?_, hnorm ▸ hball⟩
   intro v
   have heval : Tendsto (fun n => toWeak (xSeq (φ n)) v) atTop (𝓝 (w v)) := by
-    have h := (WeakDual.eval_continuous (𝕜 := ℝ) (E := E) v).continuousAt.tendsto.comp hconv
+    have h := (WeakDual.continuous_eval (𝕜 := ℝ) continuous_id v).continuousAt.tendsto.comp hconv
     simpa [Function.comp_def] using h
   have hseq : (fun n => inner ℝ (xSeq (φ n)) v) =
       fun n => toWeak (xSeq (φ n)) v := by

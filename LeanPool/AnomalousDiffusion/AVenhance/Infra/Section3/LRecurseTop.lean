@@ -75,14 +75,10 @@ theorem l_recurse_top {β : ℝ} {Λ M : ℕ}
   let θ := 2 - β + gamma β
   let s := 2 - β + 4 * delta β
   let A := 1 + Infra.Ingredients.supergeoConstant β / 128
-  have he : 0 < e := by dsimp [e]; exact Infra.Cutoff.epsilon_pos hβ hβ' hΛ
-  have heOne : e ≤ 1 := by
-    dsimp [e]
-    exact Infra.Construction.epsilon_le_one hβ hβ' hΛ
-  have hep : 0 < ep := by dsimp [ep]; exact Infra.Cutoff.epsilon_pos hβ hβ' hΛ
-  have hepOne : ep ≤ 1 := by
-    dsimp [ep]
-    exact Infra.Construction.epsilon_le_one hβ hβ' hΛ
+  have he : 0 < e := Infra.Cutoff.epsilon_pos hβ hβ' hΛ
+  have heOne : e ≤ 1 := Infra.Construction.epsilon_le_one hβ hβ' hΛ
+  have hep : 0 < ep := Infra.Cutoff.epsilon_pos hβ hβ' hΛ
+  have hepOne : ep ≤ 1 := Infra.Construction.epsilon_le_one hβ hβ' hΛ
   have hγ : 0 < gamma β := Infra.Ingredients.gamma_pos hβ hβ'
   have hq : 1 < q β := Infra.Ingredients.one_lt_q hβ hβ'
   have hp : 0 < p := by

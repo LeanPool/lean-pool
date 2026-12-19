@@ -60,7 +60,7 @@ theorem sd_flux_bound :
     unfold twistie4Flux
     refine (sa_tsum_abs_le I (by omega) t _ (16 * (e * P * gT)) ?_ i).trans_eq rfl
     intro k hk j
-    have hD := abs_mulVec_le (M := sdDefect4 I hΦ m κm k.1 t x) (μ := 2 * e * P)
+    have hD := abs_mulVec_le (M := sdDefect4 I hΦ m κm k.val t x) (μ := 2 * e * P)
       (fun u v => scf_sdDefect4_entry_le I hΦ hm hκm hk x u v)
       (fun p => scf_G_abs_le I hΦ hm hTt hk x hg p) j
     exact hD.trans_eq (by ring)
@@ -69,7 +69,7 @@ theorem sd_flux_bound :
     unfold twistie5Flux
     refine (sa_tsum_abs_le I (by omega) t _ (32 * (e * P * gT)) ?_ i).trans_eq rfl
     intro k hk j
-    have hD := abs_mulVec_le (M := sdDefect5 I hΦ m κm k.1 t x) (μ := 2 * e * (2 * P))
+    have hD := abs_mulVec_le (M := sdDefect5 I hΦ m κm k.val t x) (μ := 2 * e * (2 * P))
       (fun u v => scf_sdDefect5_entry_le I hΦ hm hκm hk x u v)
       (fun p => scf_G_abs_le I hΦ hm hTt hk x hg p) j
     exact hD.trans_eq (by ring)

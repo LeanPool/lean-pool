@@ -622,7 +622,7 @@ theorem flowFaaRemainder_coordinate_bound
       (ftaylorSeries ℝ G y) c
   let c₁ : OrderedFinpartition n := Remainder.flowSingleBlock (by omega)
   let Q : ContinuousMultilinearMap ℝ (fun _ : Fin n => VecOne 2) (Vec 2) :=
-    ∑ z : {c : OrderedFinpartition n // c.length ≠ 1}, W z.1
+    ∑ z : {c : OrderedFinpartition n // c.length ≠ 1}, W z.val
   let Rflow : ℝ := 8 * 2 * R_f * (1 + (8 * 2 * C_f * R_f) * |t|)
   let common : ℝ := C_f * Rflow ^ n / (n + 1 : ℝ) ^ 2
   have hRflow : 0 < Rflow := by dsimp [Rflow]; positivity
@@ -653,19 +653,19 @@ theorem flowFaaRemainder_coordinate_bound
     refine ⟨fun a b => ?_⟩
     apply Subtype.ext
     calc
-      a.1 = c₁ := Remainder.flowSingleBlock_unique (by omega) a.1 a.2
-      _ = b.1 := (Remainder.flowSingleBlock_unique (by omega) b.1 b.2).symm
+      a.val = c₁ := Remainder.flowSingleBlock_unique (by omega) a.val a.property
+      _ = b.val := (Remainder.flowSingleBlock_unique (by omega) b.val b.property).symm
   have hOneBlockSum :
-      (∑ z : {c : OrderedFinpartition n // c.length = 1}, W z.1) = W c₁ := by
+      (∑ z : {c : OrderedFinpartition n // c.length = 1}, W z.val) = W c₁ := by
     exact @Fintype.sum_subsingleton _ _ _ _ hOneBlockSubsingleton
-      (fun z => W z.1)
+      (fun z => W z.val)
       (⟨c₁, rfl⟩ : {c : OrderedFinpartition n // c.length = 1})
   have hsplitRaw := Fintype.sum_subtype_add_sum_subtype
     (fun c : OrderedFinpartition n => c.length = 1) W
   rw [hOneBlockSum] at hsplitRaw
   have hsplit :
       (∑ c : OrderedFinpartition n, W c) =
-        W c₁ + ∑ z : {c : OrderedFinpartition n // c.length ≠ 1}, W z.1 :=
+        W c₁ + ∑ z : {c : OrderedFinpartition n // c.length ≠ 1}, W z.val :=
     hsplitRaw.symm
   let E : VecOne 2 →L[ℝ] Vec 2 :=
     (vecOneEquiv 2).toContinuousLinearMap
@@ -711,7 +711,7 @@ theorem flowFaaRemainder_coordinate_bound
     exact hformula.trans hTopValue
   have hsumEval :
       (∑ c : OrderedFinpartition n, W c) v =
-        W c₁ v + (∑ z : {c : OrderedFinpartition n // c.length ≠ 1}, W z.1) v := by
+        W c₁ v + (∑ z : {c : OrderedFinpartition n // c.length ≠ 1}, W z.val) v := by
     have h := congrArg (fun M => M v) hsplit
     simpa [map_sum] using h
   have hFaaEval' :
@@ -725,27 +725,27 @@ theorem flowFaaRemainder_coordinate_bound
         fderiv ℝ (b t) (F x) (orderedPartial n F x I) + Q v := by
     calc
       _ = (∑ c : OrderedFinpartition n, W c) v := hFaaEval'
-      _ = W c₁ v + (∑ z : {c : OrderedFinpartition n // c.length ≠ 1}, W z.1) v := hsumEval
+      _ = W c₁ v + (∑ z : {c : OrderedFinpartition n // c.length ≠ 1}, W z.val) v := hsumEval
       _ = fderiv ℝ (b t) (F x) (orderedPartial n F x I) + Q v := by
         rw [hTopTerm]
   have hQweight :
       ‖Q‖ ≤ common *
         (2 * ((n + 1).factorial : ℝ) * flowHalfBinomialCoeff n) := by
     have hterm (z : {c : OrderedFinpartition n // c.length ≠ 1}) :
-        ‖W z.1‖ ≤ common * flowPositivePartitionWeight z.1 := by
-      have hlenPos : 0 < z.1.length :=
-        z.1.length_pos (by omega)
-      have hlen : 2 ≤ z.1.length := by
-        have hne : z.1.length ≠ 1 := z.2
+        ‖W z.val‖ ≤ common * flowPositivePartitionWeight z.val := by
+      have hlenPos : 0 < z.val.length :=
+        z.val.length_pos (by omega)
+      have hlen : 2 ≤ z.val.length := by
+        have hne : z.val.length ≠ 1 := z.property
         omega
       simpa [W, H, G, y, F, common, Rflow] using Remainder.flowFaaTerm_bound hn hnN hb hXsmooth
-        hCf hRf hB t x hDn z.1 hlen
+        hCf hRf hB t x hDn z.val hlen
     have hweightSplit := Fintype.sum_subtype_add_sum_subtype
       (fun c : OrderedFinpartition n => c.length = 1)
       (fun c => flowPositivePartitionWeight c)
     have hfirstWeightNonneg :
         0 ≤ ∑ z : {c : OrderedFinpartition n // c.length = 1},
-          flowPositivePartitionWeight z.1 := by
+          flowPositivePartitionWeight z.val := by
       apply Finset.sum_nonneg
       intro z hz
       dsimp [flowPositivePartitionWeight]
@@ -754,21 +754,21 @@ theorem flowFaaRemainder_coordinate_bound
       intro i hi
       exact mul_nonneg (by positivity)
         (flowHalfCoeff_nonneg_of_posSize
-          (Nat.succ_le_iff.mpr (z.1.partSize_pos i)))
+          (Nat.succ_le_iff.mpr (z.val.partSize_pos i)))
     have hcomplement :
         (∑ z : {c : OrderedFinpartition n // c.length ≠ 1},
-          flowPositivePartitionWeight z.1) ≤
+          flowPositivePartitionWeight z.val) ≤
           ∑ c : OrderedFinpartition n, flowPositivePartitionWeight c := by
       linarith [hweightSplit]
     calc
-      ‖Q‖ ≤ ∑ z : {c : OrderedFinpartition n // c.length ≠ 1}, ‖W z.1‖ :=
+      ‖Q‖ ≤ ∑ z : {c : OrderedFinpartition n // c.length ≠ 1}, ‖W z.val‖ :=
         norm_sum_le _ _
       _ ≤ ∑ z : {c : OrderedFinpartition n // c.length ≠ 1},
-          common * flowPositivePartitionWeight z.1 :=
+          common * flowPositivePartitionWeight z.val :=
         Finset.sum_le_sum fun z hz => hterm z
       _ = common *
           ∑ z : {c : OrderedFinpartition n // c.length ≠ 1},
-            flowPositivePartitionWeight z.1 := by rw [Finset.mul_sum]
+            flowPositivePartitionWeight z.val := by rw [Finset.mul_sum]
       _ ≤ common *
           ∑ c : OrderedFinpartition n, flowPositivePartitionWeight c :=
         mul_le_mul_of_nonneg_left hcomplement (by positivity)

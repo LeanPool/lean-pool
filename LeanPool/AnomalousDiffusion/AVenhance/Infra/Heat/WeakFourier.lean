@@ -30,8 +30,8 @@ def WeakFourier.heatWeakImagCharacter (k : Frequency) (x : Vec 2) : ℝ :=
 theorem WeakFourier.heatWeak_torusCharacter_line_eq {n : ℕ} (i : Fin (n + 1))
     (k : Fin (n + 1) → ℤ) (z : Vec n) (t : ℝ) :
     torusCharacter k (i.insertNth t z) =
-      fourier (-(k i)) (t : UnitAddCircle) *
-        ∏ j : Fin n, fourier (-(k (i.succAbove j))) (z j : UnitAddCircle) := by
+      AddCircle.fourier (-(k i)) (t : UnitAddCircle) *
+        ∏ j : Fin n, AddCircle.fourier (-(k (i.succAbove j))) (z j : UnitAddCircle) := by
   simp [torusCharacter, UnitAddTorus.mFourier, ContinuousMap.coe_mk,
     toUnitTorus, i.prod_univ_succAbove]
 
@@ -41,12 +41,12 @@ theorem WeakFourier.heatWeak_torusCharacter_line_hasDerivAt {n : ℕ}
       ((-2 * Real.pi * Complex.I * (k i : ℂ)) *
         torusCharacter k (i.insertNth t z)) t := by
   let c : ℂ := ∏ j : Fin n,
-    fourier (-(k (i.succAbove j))) (z j : UnitAddCircle)
+    AddCircle.fourier (-(k (i.succAbove j))) (z j : UnitAddCircle)
   have hline : ∀ s, torusCharacter k (i.insertNth s z) =
-      fourier (-(k i)) (s : UnitAddCircle) * c := by
+      AddCircle.fourier (-(k i)) (s : UnitAddCircle) * c := by
     intro s
     simpa [c] using WeakFourier.heatWeak_torusCharacter_line_eq i k z s
-  have h := (hasDerivAt_fourier_neg (T := 1) (k i) t).mul_const c
+  have h := (AddCircle.hasDerivAt_fourier_neg (T := 1) (k i) t).mul_const c
   convert h using 1
   · exact funext hline
   · rw [hline t]

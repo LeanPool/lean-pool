@@ -98,7 +98,7 @@ theorem ProductCompactness.coefficientComponent_bound (P : FrozenDriftProblem) (
     |coefficientComponent P N i t| ≤ P.scalarBound := by
   let t' : Icc (0 : ℝ) 1 := ⟨t, ⟨le_of_lt ht.1, ht.2⟩⟩
   have hext : productExtendedCoefficients P N t = P.coefficientPath N t' :=
-    AVenhance.Infra.ODE.extendCurve_eq_of_mem (by norm_num) _ t'.2
+    AVenhance.Infra.ODE.extendCurve_eq_of_mem (by norm_num) _ t'.property
   change |(productExtendedCoefficients P N t) i| ≤ P.scalarBound
   rw [hext]
   have hpath := P.scalarPath_norm_le N t'

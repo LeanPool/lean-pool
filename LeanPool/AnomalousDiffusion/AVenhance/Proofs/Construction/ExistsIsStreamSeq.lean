@@ -31,17 +31,17 @@ theorem exists_isStreamSeq {β : ℝ} (I : Ingredients β) :
   let seq : ℕ → {ψ : ℝ → Vec 2 → ℝ // IsAdmissibleStream ψ} :=
     Nat.rec ⟨zeroStream, hzero⟩
       (fun m prev =>
-        ⟨I.nextStream (m + 1) prev.1 prev.2,
+        ⟨I.nextStream (m + 1) prev.val prev.property,
           IsAdmissibleStream.nextStream_isAdmissible I (m + 1) (by omega)
-            prev.1 prev.2⟩)
-  let Φ : ℕ → ℝ → Vec 2 → ℝ := fun m => (seq m).1
+            prev.val prev.property⟩)
+  let Φ : ℕ → ℝ → Vec 2 → ℝ := fun m => (seq m).val
   refine ⟨Φ, ?_⟩
   constructor
   · rfl
   · intro m hm
-    refine ⟨(seq (m - 1)).2, ?_⟩
+    refine ⟨(seq (m - 1)).property, ?_⟩
     have hmEq : m - 1 + 1 = m := Nat.sub_add_cancel hm
-    change (seq m).1 = I.nextStream m (seq (m - 1)).1 (seq (m - 1)).2
+    change (seq m).val = I.nextStream m (seq (m - 1)).val (seq (m - 1)).property
     rw [← hmEq]
     rfl
 

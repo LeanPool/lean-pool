@@ -194,7 +194,7 @@ theorem GalerkinResidualTail.mFourierCoeff_complexFourierPartialSumLp_tail
           (UnitAddTorus.mFourierBasis_repr _ k).symm
     _ = (UnitAddTorus.mFourierBasis.repr (complexFourierPartialSumLp N f)) k -
         (UnitAddTorus.mFourierBasis.repr (complexFourierPartialSumLp M f)) k := by
-          simp only [map_sub, lp.coeFn_sub, Pi.sub_apply]
+          simp only [map_sub, FunLike.coe_sub, Pi.sub_apply]
     _ = _ := by
           rw [mFourierBasis_repr_complexFourierPartialSumLp N f k,
             mFourierBasis_repr_complexFourierPartialSumLp M f k]

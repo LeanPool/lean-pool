@@ -76,11 +76,11 @@ theorem sc_continuousOn_cubeIntegral {h : ℝ → Vec 2 → ℝ}
   simp_rw [hcongr]
   rw [continuousOn_iff_continuous_domRestrict]
   have : LocallyCompactSpace (Set.Ioo (0 : ℝ) 1) := isOpen_Ioo.locallyCompactSpace
-  have hcont : Continuous (fun q : Set.Ioo (0 : ℝ) 1 × Vec 2 => h q.1.1 q.2) := by
-    have hmap : Continuous (fun q : Set.Ioo (0 : ℝ) 1 × Vec 2 => (q.1.1, q.2)) := by fun_prop
-    exact hh.comp_continuous hmap (fun q => ⟨q.1.2, Set.mem_univ _⟩)
+  have hcont : Continuous (fun q : Set.Ioo (0 : ℝ) 1 × Vec 2 => h q.1.val q.2) := by
+    have hmap : Continuous (fun q : Set.Ioo (0 : ℝ) 1 × Vec 2 => (q.1.val, q.2)) := by fun_prop
+    exact hh.comp_continuous hmap (fun q => ⟨q.1.property, Set.mem_univ _⟩)
   exact continuous_parametric_integral_of_continuous
-    (f := fun (s : Set.Ioo (0 : ℝ) 1) (y : Vec 2) => h s.1 y) hcont
+    (f := fun (s : Set.Ioo (0 : ℝ) 1) (y : Vec 2) => h s.val y) hcont
     (isCompact_univ_pi fun _ => isCompact_Icc)
 
 theorem sc_aemeasurable_cubeIntegral {h : ℝ → Vec 2 → ℝ}

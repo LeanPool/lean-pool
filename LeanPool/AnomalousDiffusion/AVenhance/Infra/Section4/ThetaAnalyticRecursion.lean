@@ -225,18 +225,12 @@ theorem ThetaAnalyticRecursion.theta_word_energy_step_of_A3
     have hS : 0 ≤ thetaWordSpatialEnergy θ w 1 := by
       exact integral_nonneg fun _ => sq_nonneg _
     linarith
-  have hQnonneg : 0 ≤ Q := by
-    dsimp [Q]
-    positivity
   have hSroot : Real.sqrt (thetaWordSpatialEnergySup θ w) ≤ Real.sqrt Q :=
     Real.sqrt_le_sqrt hSsup
   have hGroot : Real.sqrt κ *
       Real.sqrt (thetaWordSpaceTimeGradientEnergy θ w) ≤ Real.sqrt Q := by
-    calc
-      Real.sqrt κ * Real.sqrt (thetaWordSpaceTimeGradientEnergy θ w) =
-          Real.sqrt (κ * thetaWordSpaceTimeGradientEnergy θ w) := by
-            rw [← Real.sqrt_mul hκ.le]
-      _ ≤ Real.sqrt Q := Real.sqrt_le_sqrt hGfull
+    rw [← Real.sqrt_mul hκ.le]
+    exact Real.sqrt_le_sqrt hGfull
   have hS₀root : Real.sqrt S₀ ≤
       B * ((w.length.factorial : ℝ) / R₀ ^ w.length) := by
     simpa [S₀] using hTrace w hn
@@ -268,9 +262,6 @@ theorem ThetaAnalyticRecursion.theta_word_energy_step_of_A3
       (2 * H / Real.sqrt κ) ^ 2 = (2 * H) ^ 2 / (Real.sqrt κ) ^ 2 := by
         rw [div_pow]
       _ = 4 * H ^ 2 / κ := by rw [Real.sq_sqrt hκ.le]; ring
-  have hHroot : Real.sqrt (4 * H ^ 2 / κ) ≤ 2 * H / Real.sqrt κ := by
-    apply Real.sqrt_le_iff.mpr
-    exact ⟨by positivity, hHsq.symm.le⟩
   have hsumSq : S₀ + Q₁ + 4 * H ^ 2 / κ ≤
       (Real.sqrt S₀ + Real.sqrt Q₁ + 2 * H / Real.sqrt κ) ^ 2 := by
     have hs₀ : (Real.sqrt S₀) ^ 2 = S₀ := Real.sq_sqrt hS₀nonneg

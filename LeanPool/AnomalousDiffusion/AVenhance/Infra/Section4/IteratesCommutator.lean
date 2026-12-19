@@ -31,7 +31,7 @@ theorem iterate_directional_commutator
   rw [fderiv_clm_apply hdf hd,
     fderiv_clm_apply hdf (differentiableAt_const e)]
   simp only [add_apply, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.flip_apply, fderiv_fun_const, Pi.zero_apply, zero_apply,
+    ContinuousLinearMap.flip_apply, fderiv_fun_const, zero_apply,
     map_zero, zero_add]
   rw [hs e (d z)]
   ring

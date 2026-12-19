@@ -43,11 +43,11 @@ def BasicL1.pairingLinearMap {d : ℕ} (g : UnitTorus d → ℂ) (hg : Integrabl
     C(UnitTorus d, ℂ) →ₗ[ℂ] ℂ where
   toFun f := ∫ x, g x * f x
   map_add' f h := by
-    simp only [ContinuousMap.add_apply, mul_add]
+    simp only [add_apply, mul_add]
     rw [integral_add (BasicL1.integrable_mul_continuousMap hg f)
       (BasicL1.integrable_mul_continuousMap hg h)]
   map_smul' c f := by
-    simp only [ContinuousMap.smul_apply, smul_eq_mul]
+    simp only [smul_apply, smul_eq_mul]
     calc
       ∫ x, g x * (c * f x) = ∫ x, c * (g x * f x) := by
         congr 1
@@ -136,14 +136,15 @@ theorem mFourierCoeff_eq_zero_of_translation_invariant {d : ℕ}
   have hchar_add (x : UnitTorus d) :
       UnitAddTorus.mFourier (-k) (x + a) =
         UnitAddTorus.mFourier (-k) x * UnitAddTorus.mFourier (-k) a := by
-    change (∏ j : Fin d, fourier (-k j) ((x + a) j)) =
-      (∏ j : Fin d, fourier (-k j) (x j)) *
-        (∏ j : Fin d, fourier (-k j) (a j))
+    change (∏ j : Fin d, AddCircle.fourier (-k j) ((x + a) j)) =
+      (∏ j : Fin d, AddCircle.fourier (-k j) (x j)) *
+        (∏ j : Fin d, AddCircle.fourier (-k j) (a j))
     rw [← Finset.prod_mul_distrib]
     apply Finset.prod_congr rfl
     intro j hj
-    change fourier (-k j) (x j + a j) = _
-    rw [fourier_apply, fourier_apply, fourier_apply, zsmul_add, AddCircle.toCircle_add]
+    change AddCircle.fourier (-k j) (x j + a j) = _
+    rw [AddCircle.fourier_apply, AddCircle.fourier_apply, AddCircle.fourier_apply,
+      zsmul_add, AddCircle.toCircle_add]
     exact Circle.coe_mul _ _
   have hfactor :
       (∫ x : UnitTorus d, UnitAddTorus.mFourier (-k) (x + a) * g (x + a)) =
@@ -189,17 +190,17 @@ theorem BasicL1.mFourier_fastTorusShift_formula {d N : ℕ} (hN : 0 < N)
     (k : Fin d → ℤ) (i : Fin d) :
     UnitAddTorus.mFourier (-k) (fastTorusShift N i) =
       Complex.exp (2 * Real.pi * Complex.I * (-(k i : ℤ) : ℂ) / (N : ℂ)) := by
-  change (∏ j : Fin d, fourier (-k j) (fastTorusShift N i j)) = _
+  change (∏ j : Fin d, AddCircle.fourier (-k j) (fastTorusShift N i j)) = _
   rw [Finset.prod_eq_single i]
   · have hi : fastTorusShift N i i = ((1 : ℝ) / (N : ℝ) : UnitAddCircle) := by
       simp [fastTorusShift]
-    rw [hi, fourier_coe_apply]
+    rw [hi, AddCircle.fourier_coe_apply]
     congr 1
     push_cast
     field_simp [Nat.cast_ne_zero.mpr hN.ne']
   · intro j hj hji
     have hzero : fastTorusShift N i j = 0 := by simp [fastTorusShift, hji]
-    rw [hzero, fourier_eval_zero]
+    rw [hzero, AddCircle.fourier_eval_zero]
   · simp
 
 theorem BasicL1.exp_two_pi_I_mul_int_div_eq_one_iff {n : ℤ} {N : ℕ} (hN : N ≠ 0) :

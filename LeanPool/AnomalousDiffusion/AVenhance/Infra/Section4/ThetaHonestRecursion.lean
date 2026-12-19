@@ -485,21 +485,12 @@ theorem ThetaHonestRecursion.theta_residual_pairing_abs_le_of_A3
         (L.map fun split =>
           thetaHonestDriftCoefficient (m := m) I split.1.length *
             thetaEnergyLevel θ κ split.2.length / Real.sqrt κ).sum := by
-    calc
-      _ = (L.map fun split =>
-          (thetaHonestDriftCoefficient (m := m) I split.1.length *
-            thetaEnergyLevel θ κ split.2.length / Real.sqrt κ) *
-              Real.sqrt (thetaWordSpatialEnergySup θ w)).sum := by
-        apply congrArg List.sum
-        apply List.map_congr_left
-        intro split hs
-        ring
-      _ = Real.sqrt (thetaWordSpatialEnergySup θ w) *
-          (L.map fun split =>
-            thetaHonestDriftCoefficient (m := m) I split.1.length *
-              thetaEnergyLevel θ κ split.2.length / Real.sqrt κ).sum := by
-        rw [ThetaHonestRecursion.theta_list_sum_right_factor]
-        ring
+    rw [mul_comm (Real.sqrt (thetaWordSpatialEnergySup θ w)),
+      ← ThetaHonestRecursion.theta_list_sum_right_factor]
+    apply congrArg List.sum
+    apply List.map_congr_left
+    intro split _
+    ring
   have hweight :
       (L.map fun split =>
         thetaHonestDriftCoefficient (m := m) I split.1.length *
@@ -880,26 +871,9 @@ theorem ThetaHonestRecursion.theta_word_energy_bound_of_A3
       exact Real.sq_sqrt hSnonneg
     nlinarith
   have hSbound : S ≤ 2 * S₀ + 16 * B ^ 2 := by
-    have hSup' : S ≤ S₀ + S / 2 + 8 * B ^ 2 := by
-      calc
-        S ≤ S₀ + 4 * X * B := hSup
-        _ ≤ S₀ + (S / 2 + 8 * B ^ 2) := by linarith [hYoungS]
-        _ = S₀ + S / 2 + 8 * B ^ 2 := by ring
-    nlinarith
-  have hYoungG : 2 * X * B ≤ S / 4 + 4 * B ^ 2 := by
-    have hsq := sq_nonneg (X - 4 * B)
-    have hXsq : X ^ 2 = S := by
-      dsimp [X]
-      exact Real.sq_sqrt hSnonneg
-    nlinarith
+    linarith only [hSup, hYoungS]
   have hGbound : κ * G ≤ S₀ + 8 * B ^ 2 := by
-    have hbound := calc
-        κ * G ≤ S₀ / 2 + 2 * X * B := hgradBound
-        _ ≤ S₀ / 2 + (S / 4 + 4 * B ^ 2) := by linarith [hYoungG]
-        _ ≤ S₀ / 2 + ((2 * S₀ + 16 * B ^ 2) / 4 + 4 * B ^ 2) := by
-          gcongr
-        _ = S₀ + 8 * B ^ 2 := by ring
-    exact hbound
+    linarith only [hgradBound, hYoungS, hSbound]
   have hXbound : X ≤ 4 * A + 4 * B := by
     by_contra hnot
     have hlt : 4 * A + 4 * B < X := lt_of_not_ge hnot

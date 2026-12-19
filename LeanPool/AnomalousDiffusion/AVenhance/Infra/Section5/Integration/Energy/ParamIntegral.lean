@@ -38,9 +38,9 @@ theorem continuousOn_integral_unitCell_Ioi {H : ℝ → Vec 2 → ℝ}
   have hKc : IsCompact (Set.pi Set.univ fun _ : Fin 2 => Set.Icc (0 : ℝ) 1) :=
     isCompact_univ_pi fun _ => isCompact_Icc
   have hcont : Continuous (Function.uncurry fun (u : Set.Ioi (0 : ℝ)) (x : Vec 2) => H u x) := by
-    have h1 : Continuous fun p : Set.Ioi (0 : ℝ) × Vec 2 => Function.uncurry H (p.1.1, p.2) :=
-      hH.comp_continuous ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
-        fun p => ⟨p.1.2, Set.mem_univ _⟩
+    have h1 : Continuous fun p : Set.Ioi (0 : ℝ) × Vec 2 => Function.uncurry H (p.1.val, p.2) :=
+      hH.comp_continuous ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
+        fun p => ⟨p.1.property, Set.mem_univ _⟩
     exact h1
   have : LocallyCompactSpace (Set.Ioi (0 : ℝ)) := isOpen_Ioi.locallyCompactSpace
   have hc := continuous_parametric_integral_of_continuous (μ := volume) hcont hKc

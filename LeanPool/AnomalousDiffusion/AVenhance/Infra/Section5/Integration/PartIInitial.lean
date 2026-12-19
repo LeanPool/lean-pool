@@ -566,16 +566,11 @@ theorem partI_initial_right_limit_of_A5_and_Hm_of_positive_data
   obtain ⟨F, hTsol⟩ := PartIInitial.tNstar_classical_solution I hθprev hT
   have hpair := PartIInitial.continuous_pair_difference_l2_at_initial hθm hTsol
     (2 * e ^ delta β * N) (by positivity)
-  have hθ0smooth : ContDiff ℝ (⊤ : ℕ∞) θ₀ := by
-    have hsmooth := classicalSol_space_contDiff_of_nonneg hθprev (show 0 ≤ (0 : ℝ) by norm_num)
-    have hinit : θprev 0 = θ₀ := by funext x; exact hθprev.2.2.1 x
-    rw [← hinit]
-    exact hsmooth
-  have hθ0per : IsZ2Periodic θ₀ := by
-    have hper := hθprev.2.1 0 (show 0 ≤ (0 : ℝ) by norm_num)
-    have hinit : θprev 0 = θ₀ := by funext x; exact hθprev.2.2.1 x
-    rw [← hinit]
-    exact hper
+  have hinit : θprev 0 = θ₀ := funext (hθprev.2.2.1)
+  have hθ0smooth : ContDiff ℝ (⊤ : ℕ∞) θ₀ :=
+    hinit ▸ classicalSol_space_contDiff_of_nonneg hθprev (show 0 ≤ (0 : ℝ) by norm_num)
+  have hθ0per : IsZ2Periodic θ₀ :=
+    hinit ▸ hθprev.2.1 0 (show 0 ≤ (0 : ℝ) by norm_num)
   have hgrad0sq : gradNormSq (spaceGrad θ₀) ≤ 2 * l2NormSq θ₀ / R ^ 2 :=
     analytic_gradient_bound (hθ0smooth.of_le (by norm_num)) hanalytic
   have hRbound := analytic_radius_bound (hθ0smooth.of_le (by norm_num)) hθ0per hmean

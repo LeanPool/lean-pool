@@ -24,31 +24,31 @@ theorem xiMK_odd_support_sum_reindex
     (F : {k : ℤ // Odd k} → α) :
     (let S := (I.xiMK_support_finite m t).toFinset.filter Odd
      ∑ q ∈ S.attach,
-       F ⟨q.1, (Finset.mem_filter.mp q.2).2⟩) =
+       F ⟨q.val, (Finset.mem_filter.mp q.property).2⟩) =
       ∑ k ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset, F k := by
   classical
   let S₀ := (I.xiMK_support_finite m t).toFinset
   let S := S₀.filter Odd
   let U := (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset
   change (∑ q ∈ S.attach,
-      F ⟨q.1, (Finset.mem_filter.mp q.2).2⟩) = ∑ k ∈ U, F k
+      F ⟨q.val, (Finset.mem_filter.mp q.property).2⟩) = ∑ k ∈ U, F k
   refine Finset.sum_bij
-    (fun q _ => (⟨q.1, (Finset.mem_filter.mp q.2).2⟩ : {k : ℤ // Odd k}))
+    (fun q _ => (⟨q.val, (Finset.mem_filter.mp q.property).2⟩ : {k : ℤ // Odd k}))
     ?_ ?_ ?_ ?_
   · intro q hq
-    have hxi : I.xiMK m q.1 t ≠ 0 := by
-      have hqS₀ : q.1 ∈ S₀ := (Finset.mem_filter.mp q.2).1
+    have hxi : I.xiMK m q.val t ≠ 0 := by
+      have hqS₀ : q.val ∈ S₀ := (Finset.mem_filter.mp q.property).1
       exact (I.xiMK_support_finite m t).mem_toFinset.mp hqS₀
     exact (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).mem_toFinset.mpr hxi
   · intro q₁ hq₁ q₂ hq₂ heq
-    have hval : q₁.1 = q₂.1 :=
-      congrArg (fun k : {k : ℤ // Odd k} => k.1) heq
+    have hval : q₁.val = q₂.val :=
+      congrArg (fun k : {k : ℤ // Odd k} => k.val) heq
     exact Subtype.ext hval
   · intro k hk
-    have hxi : I.xiMK m k.1 t ≠ 0 :=
+    have hxi : I.xiMK m k.val t ≠ 0 :=
       (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).mem_toFinset.mp hk
-    have hkS₀ : k.1 ∈ S₀ := (I.xiMK_support_finite m t).mem_toFinset.mpr hxi
-    let q : {z : ℤ // z ∈ S} := ⟨k.1, Finset.mem_filter.mpr ⟨hkS₀, k.2⟩⟩
+    have hkS₀ : k.val ∈ S₀ := (I.xiMK_support_finite m t).mem_toFinset.mpr hxi
+    let q : {z : ℤ // z ∈ S} := ⟨k.val, Finset.mem_filter.mpr ⟨hkS₀, k.property⟩⟩
     refine ⟨q, Finset.mem_attach S q, ?_⟩
     exact Subtype.ext rfl
   · intro q hq
@@ -59,28 +59,28 @@ theorem xiMK_odd_tsum_eq_support_sum
     {β : ℝ} (I : Ingredients β) (m : ℕ) (hm : 1 ≤ m) (t : ℝ)
     {α : Type*} [AddCommMonoid α] [TopologicalSpace α] [Module ℝ α]
     (F : {k : ℤ // Odd k} → α) :
-    ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t • F k =
+    ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t • F k =
       (let S := (I.xiMK_support_finite m t).toFinset.filter Odd
        ∑ q ∈ S.attach,
-         I.xiMK m q.1 t • F ⟨q.1, (Finset.mem_filter.mp q.2).2⟩) := by
+         I.xiMK m q.val t • F ⟨q.val, (Finset.mem_filter.mp q.property).2⟩) := by
   classical
   let U := (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset
   let S := (I.xiMK_support_finite m t).toFinset.filter Odd
   have hfinite :
-      (∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t • F k) =
-        ∑ k ∈ U, I.xiMK m k.1 t • F k := by
+      (∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t • F k) =
+        ∑ k ∈ U, I.xiMK m k.val t • F k := by
     apply tsum_eq_sum (s := U)
     intro k hk
-    have hzero : I.xiMK m k.1 t = 0 := by
+    have hzero : I.xiMK m k.val t = 0 := by
       by_contra hne
       exact hk ((AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).mem_toFinset.mpr hne)
     simp [hzero]
   calc
-    _ = ∑ k ∈ U, I.xiMK m k.1 t • F k := hfinite
+    _ = ∑ k ∈ U, I.xiMK m k.val t • F k := hfinite
     _ = ∑ q ∈ S.attach,
-        I.xiMK m q.1 t • F ⟨q.1, (Finset.mem_filter.mp q.2).2⟩ := by
+        I.xiMK m q.val t • F ⟨q.val, (Finset.mem_filter.mp q.property).2⟩ := by
       symm
       exact xiMK_odd_support_sum_reindex I m hm t
-        (F := fun k => I.xiMK m k.1 t • F k)
+        (F := fun k => I.xiMK m k.val t • F k)
 
 end AVenhance.Infra.Section5

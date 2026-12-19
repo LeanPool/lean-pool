@@ -48,7 +48,7 @@ theorem sb_l2_timeL2_le {F T : ℝ → Vec 2 → ℝ}
           (ENNReal.ofReal (Real.sqrt (gradNormSq (fun x => spaceGrad (T t) x))) ^ 2) := by
     intro t ht
     rw [← mul_pow, ← ENNReal.ofReal_mul hk0]
-    refine ENNReal.pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_)
+    refine pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) 2
     calc (2 * Real.pi)⁻¹ * Real.sqrt (l2NormSq (F t))
         ≤ (2 * Real.pi)⁻¹ * Real.sqrt (c ^ 2 * gradNormSq (fun x => spaceGrad (T t) x)) := by
           gcongr

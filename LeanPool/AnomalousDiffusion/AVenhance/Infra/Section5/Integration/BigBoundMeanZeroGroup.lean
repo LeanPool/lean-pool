@@ -101,8 +101,8 @@ def BigBoundMeanZeroGroup.meanZeroGroupNormie3Old {β : ℝ} (I : Ingredients β
     → ℝ}
     (hΦ : IsStreamSeq I Φ) (m : ℕ) (κm : ℝ) (T : ℝ → Vec 2 → ℝ) (t : ℝ) (x : Vec 2) : ℝ :=
   ∑' k : {k : ℤ // Odd k},
-    I.xiMK m k.1 t * frob (I.flux κm m t - correctorFlux I hΦ m κm k.1 t x)
-      (gradG I hΦ m T (lIdx β I.Λ m k.1) t x)
+    I.xiMK m k.val t * frob (I.flux κm m t - correctorFlux I hΦ m κm k.val t x)
+      (gradG I hΦ m T (lIdx β I.Λ m k.val) t x)
 
 private theorem group_meanZero_of_slice_groupOld1 :
   ∀ {β : ℝ} (I : Ingredients β) {Φ : ℕ → ℝ → Vec (2 : ℕ) → ℝ} (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm
@@ -128,41 +128,41 @@ private theorem group_meanZero_of_slice_groupOld1 :
     := by
   intro β I Φ hΦ m hm κ T t hTsm U J F0 hxi h4rep h5rep h3rep hCsm hGsm hPsm x
   rw [h4rep, h5rep, h3rep]
-  change -(∑ k ∈ U, I.xiMK m k.1 t *
-      vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-        (matDiv (correctorDefectMatrix I hΦ m k.1 t κ) x)) -
-    (∑ k ∈ U, I.xiMK m k.1 t *
-      vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-        (matDiv (correctorPushforwardMatrix I hΦ m k.1 t κ) x)) +
-    (∑ k ∈ U, I.xiMK m k.1 t *
-      frob (J - correctorFlux I hΦ m κ k.1 t x)
-        (gradG I hΦ m T (lIdx β I.Λ m k.1) t x)) = _
+  change -(∑ k ∈ U, I.xiMK m k.val t *
+      vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+        (matDiv (correctorDefectMatrix I hΦ m k.val t κ) x)) -
+    (∑ k ∈ U, I.xiMK m k.val t *
+      vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+        (matDiv (correctorPushforwardMatrix I hΦ m k.val t κ) x)) +
+    (∑ k ∈ U, I.xiMK m k.val t *
+      frob (J - correctorFlux I hΦ m κ k.val t x)
+        (gradG I hΦ m T (lIdx β I.Λ m k.val) t x)) = _
   have hsum :
-      -(∑ k ∈ U, I.xiMK m k.1 t *
-        vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-          (matDiv (correctorDefectMatrix I hΦ m k.1 t κ) x)) -
-      (∑ k ∈ U, I.xiMK m k.1 t *
-        vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-          (matDiv (correctorPushforwardMatrix I hΦ m k.1 t κ) x)) +
-      (∑ k ∈ U, I.xiMK m k.1 t *
-        frob (J - correctorFlux I hΦ m κ k.1 t x)
-          (gradG I hΦ m T (lIdx β I.Λ m k.1) t x)) =
-      ∑ k ∈ U, I.xiMK m k.1 t *
-        (-vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-            (matDiv (correctorDefectMatrix I hΦ m k.1 t κ) x) -
-          vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-            (matDiv (correctorPushforwardMatrix I hΦ m k.1 t κ) x) +
-          frob (J - correctorFlux I hΦ m κ k.1 t x)
-            (gradG I hΦ m T (lIdx β I.Λ m k.1) t x)) := by
-    let f : {k : ℤ // Odd k} → ℝ := fun k => I.xiMK m k.1 t *
-      vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-        (matDiv (correctorDefectMatrix I hΦ m k.1 t κ) x)
-    let g : {k : ℤ // Odd k} → ℝ := fun k => I.xiMK m k.1 t *
-      vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-        (matDiv (correctorPushforwardMatrix I hΦ m k.1 t κ) x)
-    let h : {k : ℤ // Odd k} → ℝ := fun k => I.xiMK m k.1 t *
-      frob (J - correctorFlux I hΦ m κ k.1 t x)
-        (gradG I hΦ m T (lIdx β I.Λ m k.1) t x)
+      -(∑ k ∈ U, I.xiMK m k.val t *
+        vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+          (matDiv (correctorDefectMatrix I hΦ m k.val t κ) x)) -
+      (∑ k ∈ U, I.xiMK m k.val t *
+        vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+          (matDiv (correctorPushforwardMatrix I hΦ m k.val t κ) x)) +
+      (∑ k ∈ U, I.xiMK m k.val t *
+        frob (J - correctorFlux I hΦ m κ k.val t x)
+          (gradG I hΦ m T (lIdx β I.Λ m k.val) t x)) =
+      ∑ k ∈ U, I.xiMK m k.val t *
+        (-vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+            (matDiv (correctorDefectMatrix I hΦ m k.val t κ) x) -
+          vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+            (matDiv (correctorPushforwardMatrix I hΦ m k.val t κ) x) +
+          frob (J - correctorFlux I hΦ m κ k.val t x)
+            (gradG I hΦ m T (lIdx β I.Λ m k.val) t x)) := by
+    let f : {k : ℤ // Odd k} → ℝ := fun k => I.xiMK m k.val t *
+      vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+        (matDiv (correctorDefectMatrix I hΦ m k.val t κ) x)
+    let g : {k : ℤ // Odd k} → ℝ := fun k => I.xiMK m k.val t *
+      vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+        (matDiv (correctorPushforwardMatrix I hΦ m k.val t κ) x)
+    let h : {k : ℤ // Odd k} → ℝ := fun k => I.xiMK m k.val t *
+      frob (J - correctorFlux I hΦ m κ k.val t x)
+        (gradG I hΦ m T (lIdx β I.Λ m k.val) t x)
     change -(∑ k ∈ U, f k) - (∑ k ∈ U, g k) + (∑ k ∈ U, h k) = _
     have hf : -(∑ k ∈ U, f k) = ∑ k ∈ U, -f k := by simp
     have hg : -(∑ k ∈ U, g k) = ∑ k ∈ U, -g k := by simp
@@ -182,20 +182,20 @@ private theorem group_meanZero_of_slice_groupOld1 :
   have hG := hGsm k
   have hP := hPsm k
   have hCder (i j : Fin 2) : HasFDerivAt
-      (fun y => correctorFlux I hΦ m κ k.1 t y i j)
-      (fderiv ℝ (fun y => correctorFlux I hΦ m κ k.1 t y i j) x) x :=
+      (fun y => correctorFlux I hΦ m κ k.val t y i j)
+      (fderiv ℝ (fun y => correctorFlux I hΦ m κ k.val t y i j) x) x :=
     ((contDiff_pi.mp (contDiff_pi.mp hC i) j).differentiable
       (by simp) x).hasFDerivAt
-  have hGder : HasFDerivAt (G I hΦ m T (lIdx β I.Λ m k.1) t)
-      (fderiv ℝ (G I hΦ m T (lIdx β I.Λ m k.1) t) x) x :=
+  have hGder : HasFDerivAt (G I hΦ m T (lIdx β I.Λ m k.val) t)
+      (fderiv ℝ (G I hΦ m T (lIdx β I.Λ m k.val) t) x) x :=
     (hG.differentiable (by simp) x).hasFDerivAt
   let A : Vec 2 → Matrix (Fin 2) (Fin 2) ℝ := fun y =>
-    J - correctorFlux I hΦ m κ k.1 t y
+    J - correctorFlux I hΦ m κ k.val t y
   have hAder (i j : Fin 2) : HasFDerivAt (fun y => A y i j)
-      (0 - fderiv ℝ (fun y => correctorFlux I hΦ m κ k.1 t y i j) x) x := by
+      (0 - fderiv ℝ (fun y => correctorFlux I hΦ m κ k.val t y i j) x) x := by
     dsimp [A]
     exact (hasFDerivAt_const (J i j) x).sub (hCder i j)
-  have hmatA : matDiv A x = -matDiv (correctorFlux I hΦ m κ k.1 t) x := by
+  have hmatA : matDiv A x = -matDiv (correctorFlux I hΦ m κ k.val t) x := by
     ext j
     simp only [matDiv, Pi.neg_apply]
     rw [← Finset.sum_neg_distrib]
@@ -206,98 +206,98 @@ private theorem group_meanZero_of_slice_groupOld1 :
   have hprodA := vecDiv_matrixMulVec_frob hAder hGder
   rw [hmatA] at hprodA
   have hCG := vecDiv_matrixMulVec_frob hCder hGder
-  have hgradG : gradG I hΦ m T (lIdx β I.Λ m k.1) t x =
-      gradMatrix (G I hΦ m T (lIdx β I.Λ m k.1) t) x := rfl
+  have hgradG : gradG I hΦ m T (lIdx β I.Λ m k.val) t x =
+      gradMatrix (G I hΦ m T (lIdx β I.Λ m k.val) t) x := rfl
   rw [← hgradG] at hprodA
-  have hexp := correctorFlux_mulVec_G_divergence_expansion I hΦ m hm κ T k.1 t x
-    k.2 (hxi k hk) hCder hGder
-  have hdivC : vecDot (matDiv (correctorFlux I hΦ m κ k.1 t) x)
-      (G I hΦ m T (lIdx β I.Λ m k.1) t x) =
-      vecDot (fun j => deriv (fun s => I.chiMK κ m k.1 s
-        (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x) j) t)
-        (G I hΦ m T (lIdx β I.Λ m k.1) t x) +
-      vecDot (matDiv (correctorDefectMatrix I hΦ m k.1 t κ) x)
-        (G I hΦ m T (lIdx β I.Λ m k.1) t x) +
-      vecDot (matDiv (correctorPushforwardMatrix I hΦ m k.1 t κ) x)
-        (G I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+  have hexp := correctorFlux_mulVec_G_divergence_expansion I hΦ m hm κ T k.val t x
+    k.property (hxi k hk) hCder hGder
+  have hdivC : vecDot (matDiv (correctorFlux I hΦ m κ k.val t) x)
+      (G I hΦ m T (lIdx β I.Λ m k.val) t x) =
+      vecDot (fun j => deriv (fun s => I.chiMK κ m k.val s
+        (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x) j) t)
+        (G I hΦ m T (lIdx β I.Λ m k.val) t x) +
+      vecDot (matDiv (correctorDefectMatrix I hΦ m k.val t κ) x)
+        (G I hΦ m T (lIdx β I.Λ m k.val) t x) +
+      vecDot (matDiv (correctorPushforwardMatrix I hΦ m k.val t κ) x)
+        (G I hΦ m T (lIdx β I.Λ m k.val) t x) := by
     rw [hCG] at hexp
     linarith [hexp]
   have hpair := BigBoundMeanZeroGroup.meanZeroGroup_timeDerivative_pairing_pushforward I hΦ m κ
-      T k.1 t x
+      T k.val t x
     (hTsm.of_le (by norm_num))
   have hPdiv (y : Vec 2) :
-      vecDiv (chiTimePushforwardFlux I hΦ m κ k.1 t) y = 0 :=
-    (chiTimePushforwardFlux_regular I hΦ hm κ k.1 t).2.2 y
+      vecDiv (chiTimePushforwardFlux I hΦ m κ k.val t) y = 0 :=
+    (chiTimePushforwardFlux_regular I hΦ hm κ k.val t).2.2 y
   have hTdiv := vecDiv_scalar_mul (x := x) hTsm hP
   rw [hPdiv x, mul_zero, add_zero] at hTdiv
   have hTpair : vecDiv (fun y => (T t y) •
-      chiTimePushforwardFlux I hΦ m κ k.1 t y) x =
-      vecDot (chiMKTimeDerivative I m κ k.1 t
-        (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x))
-        (G I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+      chiTimePushforwardFlux I hΦ m κ k.val t y) x =
+      vecDot (chiMKTimeDerivative I m κ k.val t
+        (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x))
+        (G I hΦ m T (lIdx β I.Λ m k.val) t x) := by
     rw [hTdiv, BigBoundMeanZeroGroup.meanZeroGroup_vecDot_comm, hpair]
   have hsumDiv : vecDiv (fun y => (A y).mulVec
-      (G I hΦ m T (lIdx β I.Λ m k.1) t y) + (T t y) •
-        chiTimePushforwardFlux I hΦ m κ k.1 t y) x =
+      (G I hΦ m T (lIdx β I.Λ m k.val) t y) + (T t y) •
+        chiTimePushforwardFlux I hΦ m κ k.val t y) x =
       vecDiv (fun y => (A y).mulVec
-        (G I hΦ m T (lIdx β I.Λ m k.1) t y)) x +
-      vecDiv (fun y => (T t y) • chiTimePushforwardFlux I hΦ m κ k.1 t y) x := by
+        (G I hΦ m T (lIdx β I.Λ m k.val) t y)) x +
+      vecDiv (fun y => (T t y) • chiTimePushforwardFlux I hΦ m κ k.val t y) x := by
     have hAmul : ContDiff ℝ (⊤ : ℕ∞) (fun y => (A y).mulVec
-        (G I hΦ m T (lIdx β I.Λ m k.1) t y)) :=
+        (G I hΦ m T (lIdx β I.Λ m k.val) t y)) :=
       BigBoundMeanZeroGroup.matrixMulVec_contDiff_infty
         ((contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : Vec 2 => J)).sub hC) hG
     have hAprod : HasFDerivAt (fun y => A y |>.mulVec
-        (G I hΦ m T (lIdx β I.Λ m k.1) t y))
+        (G I hΦ m T (lIdx β I.Λ m k.val) t y))
         (fderiv ℝ (fun y => A y |>.mulVec
-          (G I hΦ m T (lIdx β I.Λ m k.1) t y)) x) x :=
+          (G I hΦ m T (lIdx β I.Λ m k.val) t y)) x) x :=
       (hAmul.differentiable (by norm_num) x).hasFDerivAt
     have hTp : HasFDerivAt (fun y => (T t y) •
-        chiTimePushforwardFlux I hΦ m κ k.1 t y)
+        chiTimePushforwardFlux I hΦ m κ k.val t y)
         (fderiv ℝ (fun y => (T t y) •
-          chiTimePushforwardFlux I hΦ m κ k.1 t y) x) x :=
+          chiTimePushforwardFlux I hΦ m κ k.val t y) x) x :=
       ((hTsm.smul hP).differentiable (by simp) x).hasFDerivAt
     exact vecDiv_add_of_hasFDerivAt hAprod hTp
   have hcore :
-      -vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-          (matDiv (correctorDefectMatrix I hΦ m k.1 t κ) x) -
-        vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-          (matDiv (correctorPushforwardMatrix I hΦ m k.1 t κ) x) +
-        frob (J - correctorFlux I hΦ m κ k.1 t x)
-          (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) =
+      -vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+          (matDiv (correctorDefectMatrix I hΦ m k.val t κ) x) -
+        vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+          (matDiv (correctorPushforwardMatrix I hΦ m k.val t κ) x) +
+        frob (J - correctorFlux I hΦ m κ k.val t x)
+          (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) =
         vecDiv (F0 k) x := by
     dsimp [F0, A] at hsumDiv ⊢
     rw [hsumDiv, hprodA, hTpair]
-    have hnegdot : vecDot (-matDiv (correctorFlux I hΦ m κ k.1 t) x)
-        (G I hΦ m T (lIdx β I.Λ m k.1) t x) =
-        -vecDot (matDiv (correctorFlux I hΦ m κ k.1 t) x)
-          (G I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+    have hnegdot : vecDot (-matDiv (correctorFlux I hΦ m κ k.val t) x)
+        (G I hΦ m T (lIdx β I.Λ m k.val) t x) =
+        -vecDot (matDiv (correctorFlux I hΦ m κ k.val t) x)
+          (G I hΦ m T (lIdx β I.Λ m k.val) t x) := by
       simp [vecDot, Finset.sum_neg_distrib]
     rw [hnegdot]
     have hDcomm := BigBoundMeanZeroGroup.meanZeroGroup_vecDot_comm
-      (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-      (matDiv (correctorDefectMatrix I hΦ m k.1 t κ) x)
+      (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+      (matDiv (correctorDefectMatrix I hΦ m k.val t κ) x)
     have hEcomm := BigBoundMeanZeroGroup.meanZeroGroup_vecDot_comm
-      (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-      (matDiv (correctorPushforwardMatrix I hΦ m k.1 t κ) x)
+      (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+      (matDiv (correctorPushforwardMatrix I hΦ m k.val t κ) x)
     rw [hDcomm, hEcomm]
-    have htimeEq : vecDot (fun j => deriv (fun s => I.chiMK κ m k.1 s
-        (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x) j) t)
-        (G I hΦ m T (lIdx β I.Λ m k.1) t x) =
-        vecDot (chiMKTimeDerivative I m κ k.1 t
-          (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x))
-          (G I hΦ m T (lIdx β I.Λ m k.1) t x) := rfl
+    have htimeEq : vecDot (fun j => deriv (fun s => I.chiMK κ m k.val s
+        (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x) j) t)
+        (G I hΦ m T (lIdx β I.Λ m k.val) t x) =
+        vecDot (chiMKTimeDerivative I m κ k.val t
+          (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x))
+          (G I hΦ m T (lIdx β I.Λ m k.val) t x) := rfl
     rw [htimeEq] at hdivC
     dsimp [A]
     linarith [hdivC]
   calc
-    _ = I.xiMK m k.1 t *
-        (-vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-            (matDiv (correctorDefectMatrix I hΦ m k.1 t κ) x) -
-          vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-            (matDiv (correctorPushforwardMatrix I hΦ m k.1 t κ) x) +
-          frob (J - correctorFlux I hΦ m κ k.1 t x)
-            (gradG I hΦ m T (lIdx β I.Λ m k.1) t x)) := by ring
-    _ = I.xiMK m k.1 t * vecDiv (F0 k) x := by rw [hcore]
+    _ = I.xiMK m k.val t *
+        (-vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+            (matDiv (correctorDefectMatrix I hΦ m k.val t κ) x) -
+          vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+            (matDiv (correctorPushforwardMatrix I hΦ m k.val t κ) x) +
+          frob (J - correctorFlux I hΦ m κ k.val t x)
+            (gradG I hΦ m T (lIdx β I.Λ m k.val) t x)) := by ring
+    _ = I.xiMK m k.val t * vecDiv (F0 k) x := by rw [hcore]
 
 private theorem group_meanZero_of_slice_newPoint2 :
   ∀ {β : ℝ} (I : Ingredients β) {Φ : ℕ → ℝ → Vec (2 : ℕ) → ℝ} (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm
@@ -315,29 +315,29 @@ private theorem group_meanZero_of_slice_newPoint2 :
     := by
   intro β I Φ hΦ m hm κ T t hTsm U J P R x
   have h4 : twistie4 I hΦ m κ T t x = twistie4ND I hΦ m κ T t x -
-      ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t *
-        frob (correctorDefectMatrix I hΦ m k.1 t κ x)
-          (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) :=
+      ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t *
+        frob (correctorDefectMatrix I hΦ m k.val t κ x)
+          (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) :=
     LeftJacobian.twistie4Plus_eq I hΦ m hm κ T t x hTsm
   have h5 : twistie5 I hΦ m κ T t x = twistie5ND I hΦ m κ T t x -
-      ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t *
-        frob (correctorPushforwardMatrix I hΦ m k.1 t κ x)
-          (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) :=
+      ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t *
+        frob (correctorPushforwardMatrix I hΦ m k.val t κ x)
+          (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) :=
     LeftJacobian.twistie5Plus_eq I hΦ m hm κ T t x hTsm
   rw [LeftJacobian.tsum_xi_mul_eq_sum I m hm t] at h4 h5
   have hmat (k : {k : ℤ // Odd k}) :
-      (flowGradK I hΦ m k.1 t x).transpose * (J - cellFlux I hΦ m κ k.1 t x) =
-        (J - correctorFlux I hΦ m κ k.1 t x) + R k x +
-          correctorDefectMatrix I hΦ m k.1 t κ x +
-          correctorPushforwardMatrix I hΦ m k.1 t κ x := by
-    have h := LeftJacobian.normie3_matrix_split I hΦ m κ k.1 t x
-    have hB : (flowGradK I hΦ m k.1 t x).transpose * (I.flux κ m t - cellFlux I hΦ m κ k.1 t x) =
+      (flowGradK I hΦ m k.val t x).transpose * (J - cellFlux I hΦ m κ k.val t x) =
+        (J - correctorFlux I hΦ m κ k.val t x) + R k x +
+          correctorDefectMatrix I hΦ m k.val t κ x +
+          correctorPushforwardMatrix I hΦ m k.val t κ x := by
+    have h := LeftJacobian.normie3_matrix_split I hΦ m κ k.val t x
+    have hB : (flowGradK I hΦ m ↑k t x).transpose * (I.flux κ m t - cellFlux I hΦ m κ ↑k t x) =
         (κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-          (flowGradK I hΦ m k.1 t x).transpose *
+          (flowGradK I hΦ m k.val t x).transpose *
             (I.flux κ m t - κ • (1 : Matrix (Fin 2) (Fin 2) ℝ)) -
-          correctorFlux I hΦ m κ k.1 t x) +
-        correctorDefectMatrix I hΦ m k.1 t κ x +
-        correctorPushforwardMatrix I hΦ m k.1 t κ x := by
+          correctorFlux I hΦ m κ k.val t x) +
+        correctorDefectMatrix I hΦ m k.val t κ x +
+        correctorPushforwardMatrix I hΦ m k.val t κ x := by
       rw [h]
       abel
     rw [hB]
@@ -345,11 +345,11 @@ private theorem group_meanZero_of_slice_newPoint2 :
     abel
   have h3 : normie3 I hΦ m κ T t x =
       BigBoundMeanZeroGroup.meanZeroGroupNormie3Old I hΦ m κ T t x +
-        ∑ k ∈ U, I.xiMK m k.1 t * (frob (R k x) (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) +
-          frob (correctorDefectMatrix I hΦ m k.1 t κ x)
-            (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) +
-          frob (correctorPushforwardMatrix I hΦ m k.1 t κ x)
-            (gradG I hΦ m T (lIdx β I.Λ m k.1) t x)) := by
+        ∑ k ∈ U, I.xiMK m k.val t * (frob (R k x) (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) +
+          frob (correctorDefectMatrix I hΦ m k.val t κ x)
+            (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) +
+          frob (correctorPushforwardMatrix I hΦ m k.val t κ x)
+            (gradG I hΦ m T (lIdx β I.Λ m k.val) t x)) := by
     unfold normie3 BigBoundMeanZeroGroup.meanZeroGroupNormie3Old
     rw [LeftJacobian.tsum_xi_mul_eq_sum I m hm t, LeftJacobian.tsum_xi_mul_eq_sum I m hm t,
       ← Finset.sum_add_distrib]
@@ -382,13 +382,13 @@ private theorem group_meanZero_of_slice_perk3 :
     := by
   intro β I Φ hΦ m hm κ T t U J F0 hGsm hF0der P R F hRsm k hk x
   have hG := hGsm k
-  have hGder : HasFDerivAt (G I hΦ m T (lIdx β I.Λ m k.1) t)
-      (fderiv ℝ (G I hΦ m T (lIdx β I.Λ m k.1) t) x) x :=
+  have hGder : HasFDerivAt (G I hΦ m T (lIdx β I.Λ m k.val) t)
+      (fderiv ℝ (G I hΦ m T (lIdx β I.Λ m k.val) t) x) x :=
     (hG.differentiable (by simp) x).hasFDerivAt
-  obtain ⟨LA, hA, hdiv⟩ := LeftJacobian.piola_column_hasFDerivAt I hΦ m k.1 t P 0 x
+  obtain ⟨LA, hA, hdiv⟩ := LeftJacobian.piola_column_hasFDerivAt I hΦ m k.val t P 0 x
   have hRder (i j : Fin 2) : HasFDerivAt (fun y => R k y i j) (LA i j - 0) x := by
     have hfun : (fun y => R k y i j) = fun y => ((0 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-        (flowGradK I hΦ m k.1 t y).transpose * P) i j - P i j := by
+        (flowGradK I hΦ m k.val t y).transpose * P) i j - P i j := by
       funext y
       simp [R]
     rw [hfun]
@@ -403,15 +403,15 @@ private theorem group_meanZero_of_slice_perk3 :
     exact hdiv j
   have hprod := vecDiv_matrixMulVec_frob hRder hGder
   rw [hmatR] at hprod
-  have hRG : HasFDerivAt (fun y => (R k y).mulVec (G I hΦ m T (lIdx β I.Λ m k.1) t y))
-      (fderiv ℝ (fun y => (R k y).mulVec (G I hΦ m T (lIdx β I.Λ m k.1) t y)) x) x :=
+  have hRG : HasFDerivAt (fun y => (R k y).mulVec (G I hΦ m T (lIdx β I.Λ m k.val) t y))
+      (fderiv ℝ (fun y => (R k y).mulVec (G I hΦ m T (lIdx β I.Λ m k.val) t y)) x) x :=
     ((BigBoundMeanZeroGroup.matrixMulVec_contDiff_infty (hRsm k) hG).differentiable (by simp)
         x).hasFDerivAt
   have hadd := vecDiv_add_of_hasFDerivAt (hF0der k hk x) hRG
-  change vecDiv (fun y => F0 k y + (R k y).mulVec (G I hΦ m T (lIdx β I.Λ m k.1) t y)) x = _
+  change vecDiv (fun y => F0 k y + (R k y).mulVec (G I hΦ m T (lIdx β I.Λ m k.val) t y)) x = _
   rw [hadd, hprod]
-  have hgradG : gradG I hΦ m T (lIdx β I.Λ m k.1) t x =
-      gradMatrix (G I hΦ m T (lIdx β I.Λ m k.1) t) x := rfl
+  have hgradG : gradG I hΦ m T (lIdx β I.Λ m k.val) t x =
+      gradMatrix (G I hΦ m T (lIdx β I.Λ m k.val) t) x := rfl
   rw [hgradG]
   simp [vecDot]
 
@@ -428,75 +428,75 @@ theorem group_meanZero_of_slice {β : ℝ} (I : Ingredients β)
   let U := (Infra.Section3.xiMK_odd_support_finite I hm t).toFinset
   let J := I.flux κ m t
   let F0 : {k : ℤ // Odd k} → Vec 2 → Vec 2 := fun k x =>
-    (J - correctorFlux I hΦ m κ k.1 t x).mulVec
-        (G I hΦ m T (lIdx β I.Λ m k.1) t x) +
-      (T t x) • chiTimePushforwardFlux I hΦ m κ k.1 t x
+    (J - correctorFlux I hΦ m κ k.val t x).mulVec
+        (G I hΦ m T (lIdx β I.Λ m k.val) t x) +
+      (T t x) • chiTimePushforwardFlux I hΦ m κ k.val t x
   have hxi (k : {k : ℤ // Odd k}) (hk : k ∈ U) :
-      I.xiMK m k.1 t ≠ 0 := by
+      I.xiMK m k.val t ≠ 0 := by
     exact (Infra.Section3.xiMK_odd_support_finite I hm t).mem_toFinset.mp hk
   have h4rep : twistie4ND I hΦ m κ T t = fun x =>
-      -∑ k ∈ U, I.xiMK m k.1 t *
-        vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-          (matDiv (correctorDefectMatrix I hΦ m k.1 t κ) x) := by
+      -∑ k ∈ U, I.xiMK m k.val t *
+        vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+          (matDiv (correctorDefectMatrix I hΦ m k.val t κ) x) := by
     funext x
     simp only [twistie4ND]
-    change -(∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t *
-      vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-        (matDiv (correctorDefectMatrix I hΦ m k.1 t κ) x)) = _
+    change -(∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t *
+      vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+        (matDiv (correctorDefectMatrix I hΦ m k.val t κ) x)) = _
     have hs := xiMK_odd_tsum_eq_subtype_support_sum I m hm t
-      (fun k => vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-        (matDiv (correctorDefectMatrix I hΦ m k.1 t κ) x))
-    rw [show (∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t *
-        vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-          (matDiv (correctorDefectMatrix I hΦ m k.1 t κ) x)) =
-        ∑ k ∈ U, I.xiMK m k.1 t *
-          vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-            (matDiv (correctorDefectMatrix I hΦ m k.1 t κ) x) from by
+      (fun k => vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+        (matDiv (correctorDefectMatrix I hΦ m k.val t κ) x))
+    rw [show (∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t *
+        vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+          (matDiv (correctorDefectMatrix I hΦ m k.val t κ) x)) =
+        ∑ k ∈ U, I.xiMK m k.val t *
+          vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+            (matDiv (correctorDefectMatrix I hΦ m k.val t κ) x) from by
           simpa only [smul_eq_mul] using hs]
   have h5rep : twistie5ND I hΦ m κ T t = fun x =>
-      -∑ k ∈ U, I.xiMK m k.1 t *
-        vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-          (matDiv (correctorPushforwardMatrix I hΦ m k.1 t κ) x) := by
+      -∑ k ∈ U, I.xiMK m k.val t *
+        vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+          (matDiv (correctorPushforwardMatrix I hΦ m k.val t κ) x) := by
     funext x
     simp only [twistie5ND]
-    change -(∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t *
-      vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-        (matDiv (correctorPushforwardMatrix I hΦ m k.1 t κ) x)) = _
+    change -(∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t *
+      vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+        (matDiv (correctorPushforwardMatrix I hΦ m k.val t κ) x)) = _
     have hs := xiMK_odd_tsum_eq_subtype_support_sum I m hm t
-      (fun k => vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-        (matDiv (correctorPushforwardMatrix I hΦ m k.1 t κ) x))
-    rw [show (∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t *
-        vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-          (matDiv (correctorPushforwardMatrix I hΦ m k.1 t κ) x)) =
-        ∑ k ∈ U, I.xiMK m k.1 t *
-          vecDot (G I hΦ m T (lIdx β I.Λ m k.1) t x)
-            (matDiv (correctorPushforwardMatrix I hΦ m k.1 t κ) x) from by
+      (fun k => vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+        (matDiv (correctorPushforwardMatrix I hΦ m k.val t κ) x))
+    rw [show (∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t *
+        vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+          (matDiv (correctorPushforwardMatrix I hΦ m k.val t κ) x)) =
+        ∑ k ∈ U, I.xiMK m k.val t *
+          vecDot (G I hΦ m T (lIdx β I.Λ m k.val) t x)
+            (matDiv (correctorPushforwardMatrix I hΦ m k.val t κ) x) from by
           simpa only [smul_eq_mul] using hs]
   have h3rep : BigBoundMeanZeroGroup.meanZeroGroupNormie3Old I hΦ m κ T t = fun x =>
-      ∑ k ∈ U, I.xiMK m k.1 t *
-        frob (J - correctorFlux I hΦ m κ k.1 t x)
-          (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+      ∑ k ∈ U, I.xiMK m k.val t *
+        frob (J - correctorFlux I hΦ m κ k.val t x)
+          (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) := by
     funext x
     unfold BigBoundMeanZeroGroup.meanZeroGroupNormie3Old
     have hs := xiMK_odd_tsum_eq_subtype_support_sum I m hm t
-      (fun k => frob (J - correctorFlux I hΦ m κ k.1 t x)
-        (gradG I hΦ m T (lIdx β I.Λ m k.1) t x))
-    rw [show (∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t *
-        frob (J - correctorFlux I hΦ m κ k.1 t x)
-          (gradG I hΦ m T (lIdx β I.Λ m k.1) t x)) =
-        ∑ k ∈ U, I.xiMK m k.1 t *
-          frob (J - correctorFlux I hΦ m κ k.1 t x)
-            (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) from by
+      (fun k => frob (J - correctorFlux I hΦ m κ k.val t x)
+        (gradG I hΦ m T (lIdx β I.Λ m k.val) t x))
+    rw [show (∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t *
+        frob (J - correctorFlux I hΦ m κ k.val t x)
+          (gradG I hΦ m T (lIdx β I.Λ m k.val) t x)) =
+        ∑ k ∈ U, I.xiMK m k.val t *
+          frob (J - correctorFlux I hΦ m κ k.val t x)
+            (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) from by
           simpa only [smul_eq_mul] using hs]
   have hCsm (k : {k : ℤ // Odd k}) (hk : k ∈ U) :
-      ContDiff ℝ (⊤ : ℕ∞) (correctorFlux I hΦ m κ k.1 t) :=
-    (correctorFlux_regular_of_mode I hΦ m hm κ k.1 t k.2 (hxi k hk)).1
+      ContDiff ℝ (⊤ : ℕ∞) (correctorFlux I hΦ m κ k.val t) :=
+    (correctorFlux_regular_of_mode I hΦ m hm κ k.val t k.property (hxi k hk)).1
   have hGsm (k : {k : ℤ // Odd k}) :
-      ContDiff ℝ (⊤ : ℕ∞) (G I hΦ m T (lIdx β I.Λ m k.1) t) :=
-    G_contDiff_infty I hΦ m T t (lIdx β I.Λ m k.1) hTsm
+      ContDiff ℝ (⊤ : ℕ∞) (G I hΦ m T (lIdx β I.Λ m k.val) t) :=
+    G_contDiff_infty I hΦ m T t (lIdx β I.Λ m k.val) hTsm
   have hPsm (k : {k : ℤ // Odd k}) :
-      ContDiff ℝ (⊤ : ℕ∞) (chiTimePushforwardFlux I hΦ m κ k.1 t) :=
-    (chiTimePushforwardFlux_regular I hΦ hm κ k.1 t).1
+      ContDiff ℝ (⊤ : ℕ∞) (chiTimePushforwardFlux I hΦ m κ k.val t) :=
+    (chiTimePushforwardFlux_regular I hΦ hm κ k.val t).1
   have hF0sm (k : {k : ℤ // Odd k}) (hk : k ∈ U) :
       ContDiff ℝ (⊤ : ℕ∞) (F0 k) := by
     dsimp [F0]
@@ -507,11 +507,11 @@ theorem group_meanZero_of_slice {β : ℝ} (I : Ingredients β)
   have hF0per (k : {k : ℤ // Odd k}) (hk : k ∈ U) : IsZ2Periodic (F0 k) := by
     intro z x
     dsimp [F0]
-    have hCper := (correctorFlux_regular_of_mode I hΦ m hm κ k.1 t k.2
+    have hCper := (correctorFlux_regular_of_mode I hΦ m hm κ k.val t k.property
       (hxi k hk)).2
-    have hGper := G_isZ2Periodic I hΦ m T t (lIdx β I.Λ m k.1)
+    have hGper := G_isZ2Periodic I hΦ m T t (lIdx β I.Λ m k.val)
       hTper (hTsm.of_le (by norm_num))
-    have hPper := (chiTimePushforwardFlux_regular I hΦ hm κ k.1 t).2.1
+    have hPper := (chiTimePushforwardFlux_regular I hΦ hm κ k.val t).2.1
     rw [hCper z x, hGper z x, hTper z x, hPper z x]
   have hF0der (k : {k : ℤ // Odd k}) (hk : k ∈ U) (x : Vec 2) :
       HasFDerivAt (F0 k) (fderiv ℝ (F0 k) x) x :=
@@ -519,26 +519,26 @@ theorem group_meanZero_of_slice {β : ℝ} (I : Ingredients β)
   have hgroupOld (x : Vec 2) :
       twistie4ND I hΦ m κ T t x + twistie5ND I hΦ m κ T t x +
         BigBoundMeanZeroGroup.meanZeroGroupNormie3Old I hΦ m κ T t x =
-      ∑ k ∈ U, I.xiMK m k.1 t * vecDiv (F0 k) x := by
+      ∑ k ∈ U, I.xiMK m k.val t * vecDiv (F0 k) x := by
     exact @group_meanZero_of_slice_groupOld1 β I Φ hΦ m hm κ T t hTsm hxi h4rep h5rep h3rep hCsm
         hGsm hPsm x
   -- LeftJacobian: the extra Piola term `Σ_k ξ_k (F_kᵀ - 1) P : ∇G_k`, `P = 𝒥 - κ I`
   let P : Matrix (Fin 2) (Fin 2) ℝ := J - κ • (1 : Matrix (Fin 2) (Fin 2) ℝ)
   let R : {k : ℤ // Odd k} → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ := fun k y =>
-    (flowGradK I hΦ m k.1 t y).transpose * P - P
+    (flowGradK I hΦ m k.val t y).transpose * P - P
   let F : {k : ℤ // Odd k} → Vec 2 → Vec 2 := fun k y =>
-    F0 k y + (R k y).mulVec (G I hΦ m T (lIdx β I.Λ m k.1) t y)
+    F0 k y + (R k y).mulVec (G I hΦ m T (lIdx β I.Λ m k.val) t y)
   have hRsm (k : {k : ℤ // Odd k}) : ContDiff ℝ (⊤ : ℕ∞) (R k) := by
     refine contDiff_pi.2 fun i => contDiff_pi.2 fun j => ?_
     simp only [R, Matrix.sub_apply, Matrix.mul_apply, Matrix.transpose_apply]
     exact (ContDiff.sum fun a _ =>
-      (LeftJacobian.contDiff_flowGradK_entry I hΦ m k.1 t a i).mul contDiff_const).sub
+      (LeftJacobian.contDiff_flowGradK_entry I hΦ m k.val t a i).mul contDiff_const).sub
           contDiff_const
   have hRper (k : {k : ℤ // Odd k}) : IsZ2Periodic (R k) := by
     intro z x
-    have h' : flowGradK I hΦ m k.1 t (x + latticeShift z) = flowGradK I hΦ m k.1 t x := by
+    have h' : flowGradK I hΦ m k.val t (x + latticeShift z) = flowGradK I hΦ m k.val t x := by
       ext i j
-      exact Infra.Section4.amnr_flowGrad_spatial_periodic I hΦ m (lIdx β I.Λ m k.1) t i j z x
+      exact Infra.Section4.amnr_flowGrad_spatial_periodic I hΦ m (lIdx β I.Λ m k.val) t i j z x
     simp only [R]
     rw [h']
   have hFsm (k : {k : ℤ // Odd k}) (hk : k ∈ U) : ContDiff ℝ (⊤ : ℕ∞) (F k) :=
@@ -547,7 +547,7 @@ theorem group_meanZero_of_slice {β : ℝ} (I : Ingredients β)
     intro z x
     have h0 := hF0per k hk z x
     have h1 := hRper k z x
-    have h2 := G_isZ2Periodic I hΦ m T t (lIdx β I.Λ m k.1)
+    have h2 := G_isZ2Periodic I hΦ m T t (lIdx β I.Λ m k.val)
       hTper (hTsm.of_le (by norm_num)) z x
     simp only [F]
     rw [h0, h1, h2]
@@ -557,40 +557,40 @@ theorem group_meanZero_of_slice {β : ℝ} (I : Ingredients β)
   -- divergence of the extra term
   have hperk (k : {k : ℤ // Odd k}) (hk : k ∈ U) (x : Vec 2) :
       vecDiv (F k) x = vecDiv (F0 k) x +
-        frob (R k x) (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+        frob (R k x) (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) := by
     exact @group_meanZero_of_slice_perk3 β I Φ hΦ m hm κ T t hGsm hF0der hRsm k hk x
   -- the new slot bodies against the old ones
   have hnewPoint (x : Vec 2) :
       twistie4 I hΦ m κ T t x + twistie5 I hΦ m κ T t x + normie3 I hΦ m κ T t x =
         twistie4ND I hΦ m κ T t x + twistie5ND I hΦ m κ T t x +
           BigBoundMeanZeroGroup.meanZeroGroupNormie3Old I hΦ m κ T t x +
-        ∑ k ∈ U, I.xiMK m k.1 t * frob (R k x) (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+        ∑ k ∈ U, I.xiMK m k.val t * frob (R k x) (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) := by
     exact @group_meanZero_of_slice_newPoint2 β I Φ hΦ m hm κ T t hTsm x
   have hpointFlux (x : Vec 2) :
       twistie4 I hΦ m κ T t x + twistie5 I hΦ m κ T t x +
         normie3 I hΦ m κ T t x =
-      vecDiv (fun y => ∑ k ∈ U, I.xiMK m k.1 t • F k y) x := by
+      vecDiv (fun y => ∑ k ∈ U, I.xiMK m k.val t • F k y) x := by
     rw [hnewPoint, hgroupOld]
     symm
-    rw [vecDiv_finite_weighted_sum U (fun k => I.xiMK m k.1 t) F x
+    rw [vecDiv_finite_weighted_sum U (fun k => I.xiMK m k.val t) F x
       (fun k hk => hFder k hk x)]
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun k hk => ?_
     rw [hperk k hk x]
     ring
   have hWsm : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y => ∑ k ∈ U, I.xiMK m k.1 t • F k y) := by
+      (fun y => ∑ k ∈ U, I.xiMK m k.val t • F k y) := by
     apply ContDiff.sum
     intro k hk
     exact (contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-      (fun _ : Vec 2 => I.xiMK m k.1 t)).smul (hFsm k hk)
-  have hWper : IsZ2Periodic (fun y => ∑ k ∈ U, I.xiMK m k.1 t • F k y) := by
+      (fun _ : Vec 2 => I.xiMK m k.val t)).smul (hFsm k hk)
+  have hWper : IsZ2Periodic (fun y => ∑ k ∈ U, I.xiMK m k.val t • F k y) := by
     intro z x
     funext i
     simp only [Finset.sum_apply, Pi.smul_apply]
     apply Finset.sum_congr rfl
     intro k hk
-    exact congrArg (fun v : Vec 2 => I.xiMK m k.1 t • v i)
+    exact congrArg (fun v : Vec 2 => I.xiMK m k.val t • v i)
       (hFper k hk z x)
   unfold MeanZeroOn
   have hmean := meanZeroOn_vecDiv_of_contDiff_periodic hWsm hWper
@@ -599,7 +599,7 @@ theorem group_meanZero_of_slice {β : ℝ} (I : Ingredients β)
         twistie4 I hΦ m κ T t x + twistie5 I hΦ m κ T t x +
           normie3 I hΦ m κ T t x) =
         ∫ x in unitCube, vecDiv
-          (fun y => ∑ k ∈ U, I.xiMK m k.1 t • F k y) x := by
+          (fun y => ∑ k ∈ U, I.xiMK m k.val t • F k y) x := by
             congr 1
             funext x
             exact hpointFlux x

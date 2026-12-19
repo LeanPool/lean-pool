@@ -87,7 +87,7 @@ theorem tf_psiTilde_periodic (hΦ : IsStreamSeq I Φ) (m : ℕ) (t : ℝ) :
   intro n x
   unfold psiTilde
   refine tsum_congr fun k => ?_
-  rw [Infra.Section4.amnr_xFlowInv_lattice_equivariant I hΦ m _ t n x, tf_psi_periodic I m k.1 n]
+  rw [Infra.Section4.amnr_xFlowInv_lattice_equivariant I hΦ m _ t n x, tf_psi_periodic I m k.val n]
 
 theorem tf_diffusion_periodic (hΦ : IsStreamSeq I Φ) (m : ℕ) (κm t : ℝ) :
     IsZ2Periodic (diffusionMatrix I hΦ m κm t) := by
@@ -174,34 +174,34 @@ theorem tf_twistie3Flux_slice (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ m) 
     (T : ℝ → Vec 2 → ℝ) (t : ℝ) (hs : ContDiff ℝ (⊤ : ℕ∞) (T t)) (hp : IsZ2Periodic (T t)) :
     ContDiff ℝ (⊤ : ℕ∞) (twistie3Flux I hΦ m κm T t) ∧
       IsZ2Periodic (twistie3Flux I hΦ m κm T t) := by
-  refine ⟨tfFlux_slice_contDiff (fun k t => I.xiMK m k.1 t)
+  refine ⟨tfFlux_slice_contDiff (fun k t => I.xiMK m k.val t)
     (fun t x => diffusionMatrix I hΦ m κm t x)
-    (fun k t x => spaceGrad (T t) x - G I hΦ m T (lIdx β I.Λ m k.1) t x) t
+    (fun k t x => spaceGrad (T t) x - G I hΦ m T (lIdx β I.Λ m k.val) t x) t
     (Infra.Section3.xiMK_odd_support_finite I hm t) (tf_diffusion_slice_contDiff I hΦ m κm t)
-    (fun k j => ?_), tfFlux_periodic (fun k t => I.xiMK m k.1 t)
+    (fun k j => ?_), tfFlux_periodic (fun k t => I.xiMK m k.val t)
     (fun t x => diffusionMatrix I hΦ m κm t x)
-    (fun k t x => spaceGrad (T t) x - G I hΦ m T (lIdx β I.Λ m k.1) t x) t
+    (fun k t x => spaceGrad (T t) x - G I hΦ m T (lIdx β I.Λ m k.val) t x) t
     (tf_diffusion_periodic I hΦ m κm t) (fun k => ?_)⟩
   · exact (contDiff_pi.1 ((Infra.Section4.iterate_gradient_smooth hs).sub
       (tf_G_slice_contDiff I hΦ m T t _ hs)) j)
   · intro n x
-    change spaceGrad (T t) (x + latticeShift n) - G I hΦ m T (lIdx β I.Λ m k.1) t (x + latticeShift
+    change spaceGrad (T t) (x + latticeShift n) - G I hΦ m T (lIdx β I.Λ m ↑k) t (x + latticeShift
         n) =
-      spaceGrad (T t) x - G I hΦ m T (lIdx β I.Λ m k.1) t x
+      spaceGrad (T t) x - G I hΦ m T (lIdx β I.Λ m k.val) t x
     rw [spaceGrad_isZ2Periodic hp n x, tf_G_slice_periodic I hΦ m T t _ hp n x]
 
 theorem tf_normie1Flux_slice (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ m) (κm : ℝ)
     (T : ℝ → Vec 2 → ℝ) (t : ℝ) (hs : ContDiff ℝ (⊤ : ℕ∞) (T t)) (hp : IsZ2Periodic (T t)) :
     ContDiff ℝ (⊤ : ℕ∞) (normie1Flux I hΦ m κm T t) ∧
       IsZ2Periodic (normie1Flux I hΦ m κm T t) := by
-  have heq : normie1Flux I hΦ m κm T t = tfFlux (fun k t => I.xiMK m k.1 t * I.corrTime κm m k.1 t)
-      (fun t x => diffusionMatrix I hΦ m κm t x) (fun k t x => tfChiW I hΦ m T k.1 t x) t :=
+  have heq : normie1Flux I hΦ m κm T t = tfFlux (fun k t => I.xiMK m ↑k t * I.corrTime κm m ↑k t)
+      (fun t x => diffusionMatrix I hΦ m κm t x) (fun k t x => tfChiW I hΦ m T k.val t x) t :=
     funext fun x => tf_normie1Flux_eq I hΦ m κm T t x
   rw [heq]
   refine ⟨tfFlux_slice_contDiff _ _ _ t ?_ (tf_diffusion_slice_contDiff I hΦ m κm t)
-    (fun k j => tf_chiW_slice_contDiff I hΦ m T t k.1 hs j),
+    (fun k j => tf_chiW_slice_contDiff I hΦ m T t k.val hs j),
     tfFlux_periodic _ _ _ t (tf_diffusion_periodic I hΦ m κm t)
-    (fun k => tf_chiW_slice_periodic I hΦ m T t k.1 hp)⟩
+    (fun k => tf_chiW_slice_periodic I hΦ m T t k.val hp)⟩
   refine (Infra.Section3.xiMK_odd_support_finite I hm t).subset fun k hk => ?_
   intro h
   exact hk (by simp [h])

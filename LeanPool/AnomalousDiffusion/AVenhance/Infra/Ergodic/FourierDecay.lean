@@ -188,7 +188,7 @@ theorem FourierDecay.factorial_fourier_decay_optimization {x : ℝ} (hx : 1 ≤ 
       _ = Real.exp (-(n : ℝ)) := by
         calc
           (1 / e) ^ n = (Real.exp (-1)) ^ n := by simp [e, Real.exp_neg]
-          _ = Real.exp ((n : ℝ) * (-1)) := by rw [← Real.exp_nat_mul (-1) n]
+          _ = Real.exp ((n : ℝ) * (-1)) := (Real.exp_natCast_mul n (-1)).symm
           _ = Real.exp (-(n : ℝ)) := by
             congr 1
             ring

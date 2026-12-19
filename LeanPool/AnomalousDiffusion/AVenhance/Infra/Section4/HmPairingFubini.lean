@@ -103,7 +103,9 @@ theorem hm_time_slice_l2_data_of_spacetime_eLpNorm
       (fun z : ℝ × Vec 2 => G z.1 z.2 ^ 2)
       (volume.restrict AVenhance.timeCube) := by
     have hmem : MemLp (fun z : ℝ × Vec 2 => G z.1 z.2) 2
-        (volume.restrict AVenhance.timeCube) := hGbound.trans_lt (by finiteness)
+        (volume.restrict AVenhance.timeCube) :=
+      (memLp_iff_eLpNorm_of_pos (by norm_num : 0 < (2 : ENNReal))).mpr
+        (hGbound.trans_lt (by finiteness))
     exact hmem.integrable_sq
   have hGsqBound := amnr_scalar_square_le_of_eLpNorm_two
     hGmeas hQ hGbound

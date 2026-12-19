@@ -81,27 +81,13 @@ theorem flowThirdVariation_bound_all_times_of_le
       _ ≤ ‖A q‖ * ‖u - v‖ := (A q).le_opNorm _
       _ ≤ M * ‖u - v‖ := mul_le_mul_of_nonneg_right
         (hM q (X q x s)) (norm_nonneg _)
-  have hVzero (q : ℝ) : V q 0 s = 0 := linearSystemFlow_zero A M hAL hV s q
   have hVbound (v : Vec 2) (q : ℝ) (hq : q ∈ Ico s t) :
-      ‖V q v s‖ ≤ E * ‖v‖ := by
-    have hgr := flow_spatial_gronwall (fun r z => A r z) hAL hV v 0 s q
-    have hexp : Real.exp (M * |q - s|) ≤ E := by
-      apply Real.exp_le_exp.mpr
-      calc
-        M * |q - s| = M * (q - s) := by
-          rw [abs_of_nonneg (sub_nonneg.mpr hq.1)]
-        _ ≤ M * d := mul_le_mul_of_nonneg_left (by dsimp [d]; linarith [hq.2]) hM₀
-    calc
-      ‖V q v s‖ = ‖V q v s - V q 0 s‖ := by rw [hVzero q, sub_zero]
-      _ ≤ Real.exp (M * |q - s|) * ‖v - 0‖ := hgr
-      _ = Real.exp (M * |q - s|) * ‖v‖ := by simp
-      _ ≤ E * ‖v‖ := mul_le_mul_of_nonneg_right hexp (norm_nonneg _)
+      ‖V q v s‖ ≤ E * ‖v‖ :=
+    SecondSpatial.linearFlow_norm_bound_on_Ico A M hM₀
+      (fun r => hM r (X r x s)) hV s t hst v q hq
   let W₂hk := flowSecondVariation hb hX x s hV h k
   let W₂hl := flowSecondVariation hb hX x s hV h l
   let W₂kl := flowSecondVariation hb hX x s hV k l
-  have hW₂bound (u v : Vec 2) (q : ℝ) (hq : q ∈ Icc s t) :
-      ‖flowSecondVariation hb hX x s hV u v q 0 s‖ ≤ K₂ * ‖u‖ * ‖v‖ :=
-    hW₂ q hq u v
   let F : ℝ → Vec 2 := fun q =>
     spatialThirdDerivativeEval b q (X q x s) (V q h s) (V q k s) (V q l s) +
       spatialSecondDerivativeEval b q (X q x s) (W₂hk q 0 s) (V q l s) +
@@ -142,7 +128,7 @@ theorem flowThirdVariation_bound_all_times_of_le
           hC₂ q (X q x s) (W₂hk q 0 s) (V q l s)
         _ ≤ C₂ * (K₂ * ‖h‖ * ‖k‖) * (E * ‖l‖) := by
           have hWscaled := mul_le_mul_of_nonneg_left
-            (hW₂bound h k q ⟨hq.1, le_of_lt hq.2⟩) hC₂₀
+            (hW₂ q ⟨hq.1, hq.2.le⟩ h k) hC₂₀
           calc
             _ ≤ C₂ * (K₂ * ‖h‖ * ‖k‖) * ‖V q l s‖ :=
               mul_le_mul_of_nonneg_right hWscaled (norm_nonneg _)
@@ -157,7 +143,7 @@ theorem flowThirdVariation_bound_all_times_of_le
           hC₂ q (X q x s) (W₂hl q 0 s) (V q k s)
         _ ≤ C₂ * (K₂ * ‖h‖ * ‖l‖) * (E * ‖k‖) := by
           have hWscaled := mul_le_mul_of_nonneg_left
-            (hW₂bound h l q ⟨hq.1, le_of_lt hq.2⟩) hC₂₀
+            (hW₂ q ⟨hq.1, hq.2.le⟩ h l) hC₂₀
           calc
             _ ≤ C₂ * (K₂ * ‖h‖ * ‖l‖) * ‖V q k s‖ :=
               mul_le_mul_of_nonneg_right hWscaled (norm_nonneg _)
@@ -172,7 +158,7 @@ theorem flowThirdVariation_bound_all_times_of_le
           hC₂ q (X q x s) (W₂kl q 0 s) (V q h s)
         _ ≤ C₂ * (K₂ * ‖k‖ * ‖l‖) * (E * ‖h‖) := by
           have hWscaled := mul_le_mul_of_nonneg_left
-            (hW₂bound k l q ⟨hq.1, le_of_lt hq.2⟩) hC₂₀
+            (hW₂ q ⟨hq.1, hq.2.le⟩ k l) hC₂₀
           calc
             _ ≤ C₂ * (K₂ * ‖k‖ * ‖l‖) * ‖V q h s‖ :=
               mul_le_mul_of_nonneg_right hWscaled (norm_nonneg _)

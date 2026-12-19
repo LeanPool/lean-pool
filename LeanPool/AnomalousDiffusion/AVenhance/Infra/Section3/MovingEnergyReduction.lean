@@ -180,25 +180,25 @@ source's `E_m` formula; it uses support overlap before discarding cross terms. -
 theorem movingEnergy_gram_double_sum_reduces {β : ℝ}
     (I : Ingredients β) {m : ℕ} (κ : ℝ) (t : ℝ)
     (S : Finset {k : ℤ // Odd k}) (x : Vec 2)
-    (hS : ∀ k ∈ S, I.xiMK m k.1 t ≠ 0) :
+    (hS : ∀ k ∈ S, I.xiMK m k.val t ≠ 0) :
     (∑ k ∈ S, ∑ l ∈ S,
-      (I.xiMK m k.1 t * I.xiMK m l.1 t) •
-        (Matrix.transpose (gradMatrix (I.chiMK κ m k.1 t) x) *
-          gradMatrix (I.chiMK κ m l.1 t) x)) =
-      ∑ k ∈ S, I.xiMK m k.1 t ^ 2 •
-        (Matrix.transpose (gradMatrix (I.chiMK κ m k.1 t) x) *
-          gradMatrix (I.chiMK κ m k.1 t) x) := by
+      (I.xiMK m k.val t * I.xiMK m l.val t) •
+        (Matrix.transpose (gradMatrix (I.chiMK κ m k.val t) x) *
+          gradMatrix (I.chiMK κ m l.val t) x)) =
+      ∑ k ∈ S, I.xiMK m k.val t ^ 2 •
+        (Matrix.transpose (gradMatrix (I.chiMK κ m k.val t) x) *
+          gradMatrix (I.chiMK κ m k.val t) x) := by
   classical
   apply Finset.sum_congr rfl
   intro k hk
   rw [Finset.sum_eq_single k]
   · simp [pow_two]
   · intro l hl hkl
-    have hneval : k.1 ≠ l.1 := by
+    have hneval : k.val ≠ l.val := by
       intro heq
       apply hkl
       exact Subtype.ext heq.symm
-    have hcross := chiMK_grad_cross_eq_zero_of_odd_overlap I κ k.2 l.2
+    have hcross := chiMK_grad_cross_eq_zero_of_odd_overlap I κ k.property l.property
       hneval
       t (hS k hk) (hS l hl) x x
     simp [hcross]
@@ -212,23 +212,23 @@ baseline used in the source. -/
 theorem movingEnergy_double_sum_reduces {β : ℝ}
     (I : Ingredients β) {m : ℕ} (κ : ℝ) (t : ℝ)
     (S : Finset {k : ℤ // Odd k}) (x : Vec 2)
-    (hS : ∀ k ∈ S, I.xiMK m k.1 t ≠ 0)
-    (hpartition : (∑ k ∈ S, I.xiMK m k.1 t) = 1) :
+    (hS : ∀ k ∈ S, I.xiMK m k.val t ≠ 0)
+    (hpartition : (∑ k ∈ S, I.xiMK m k.val t) = 1) :
     (∑ k ∈ S, ∑ l ∈ S,
-      (I.xiMK m k.1 t * I.xiMK m l.1 t) •
+      (I.xiMK m k.val t * I.xiMK m l.val t) •
         (κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-          Matrix.transpose (gradMatrix (I.chiMK κ m k.1 t) x) *
-            gradMatrix (I.chiMK κ m l.1 t) x)) =
+          Matrix.transpose (gradMatrix (I.chiMK κ m k.val t) x) *
+            gradMatrix (I.chiMK κ m l.val t) x)) =
       κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-        ∑ k ∈ S, I.xiMK m k.1 t ^ 2 •
-          (Matrix.transpose (gradMatrix (I.chiMK κ m k.1 t) x) *
-            gradMatrix (I.chiMK κ m k.1 t) x) := by
+        ∑ k ∈ S, I.xiMK m k.val t ^ 2 •
+          (Matrix.transpose (gradMatrix (I.chiMK κ m k.val t) x) *
+            gradMatrix (I.chiMK κ m k.val t) x) := by
   classical
-  let ξ : {k : ℤ // Odd k} → ℝ := fun k => I.xiMK m k.1 t
+  let ξ : {k : ℤ // Odd k} → ℝ := fun k => I.xiMK m k.val t
   let G : {k : ℤ // Odd k} → {k : ℤ // Odd k} →
       Matrix (Fin 2) (Fin 2) ℝ := fun k l =>
-        Matrix.transpose (gradMatrix (I.chiMK κ m k.1 t) x) *
-          gradMatrix (I.chiMK κ m l.1 t) x
+        Matrix.transpose (gradMatrix (I.chiMK κ m k.val t) x) *
+          gradMatrix (I.chiMK κ m l.val t) x
   have hcoeff : (∑ k ∈ S, ∑ l ∈ S, ξ k * ξ l) = 1 := by
     calc
       (∑ k ∈ S, ∑ l ∈ S, ξ k * ξ l) =
@@ -268,14 +268,14 @@ reduction at a fixed time. -/
 theorem xiMK_odd_partition_finset {β : ℝ} (I : Ingredients β)
     {m : ℕ} (hm : 1 ≤ m) (t : ℝ) :
     let S := (xiMK_odd_support_finite I hm t).toFinset
-    ∑ k ∈ S, I.xiMK m k.1 t = 1 := by
+    ∑ k ∈ S, I.xiMK m k.val t = 1 := by
   let S := (xiMK_odd_support_finite I hm t).toFinset
   have hzero (k : {k : ℤ // Odd k}) (hk : k ∉ S) :
-      I.xiMK m k.1 t = 0 := by
+      I.xiMK m k.val t = 0 := by
     by_contra hne
     apply hk
     simpa [S] using hne
-  change (∑ k ∈ S, I.xiMK m k.1 t) = 1
+  change (∑ k ∈ S, I.xiMK m k.val t) = 1
   rw [← tsum_eq_sum
     (L := SummationFilter.unconditional {k : ℤ // Odd k}) (s := S) hzero]
   exact xiMK_odd_partition I hm t
@@ -288,31 +288,31 @@ theorem movingEnergy_odd_cutoff_double_sum_reduces {β : ℝ}
     (x : Vec 2) :
     let S := (xiMK_odd_support_finite I hm t).toFinset
     (∑ k ∈ S, ∑ l ∈ S,
-      (I.xiMK m k.1 t * I.xiMK m l.1 t) •
+      (I.xiMK m k.val t * I.xiMK m l.val t) •
         (κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-          Matrix.transpose (gradMatrix (I.chiMK κ m k.1 t) x) *
-            gradMatrix (I.chiMK κ m l.1 t) x)) =
+          Matrix.transpose (gradMatrix (I.chiMK κ m k.val t) x) *
+            gradMatrix (I.chiMK κ m l.val t) x)) =
       κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-        ∑ k ∈ S, I.xiMK m k.1 t ^ 2 •
-          (Matrix.transpose (gradMatrix (I.chiMK κ m k.1 t) x) *
-            gradMatrix (I.chiMK κ m k.1 t) x) := by
+        ∑ k ∈ S, I.xiMK m k.val t ^ 2 •
+          (Matrix.transpose (gradMatrix (I.chiMK κ m k.val t) x) *
+            gradMatrix (I.chiMK κ m k.val t) x) := by
   let S := (xiMK_odd_support_finite I hm t).toFinset
-  have hS : ∀ k ∈ S, I.xiMK m k.1 t ≠ 0 := by
+  have hS : ∀ k ∈ S, I.xiMK m k.val t ≠ 0 := by
     intro k hk
-    have hk' : k ∈ {l : {k : ℤ // Odd k} | I.xiMK m l.1 t ≠ 0} := by
+    have hk' : k ∈ {l : {k : ℤ // Odd k} | I.xiMK m l.val t ≠ 0} := by
       simpa [S] using hk
     exact Set.mem_ofPred_eq.mp hk'
-  have hpartition : (∑ k ∈ S, I.xiMK m k.1 t) = 1 := by
+  have hpartition : (∑ k ∈ S, I.xiMK m k.val t) = 1 := by
     simpa [S] using xiMK_odd_partition_finset I hm t
   change (∑ k ∈ S, ∑ l ∈ S,
-      (I.xiMK m k.1 t * I.xiMK m l.1 t) •
+      (I.xiMK m k.val t * I.xiMK m l.val t) •
         (κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-          Matrix.transpose (gradMatrix (I.chiMK κ m k.1 t) x) *
-            gradMatrix (I.chiMK κ m l.1 t) x)) =
+          Matrix.transpose (gradMatrix (I.chiMK κ m k.val t) x) *
+            gradMatrix (I.chiMK κ m l.val t) x)) =
       κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-        ∑ k ∈ S, I.xiMK m k.1 t ^ 2 •
-          (Matrix.transpose (gradMatrix (I.chiMK κ m k.1 t) x) *
-            gradMatrix (I.chiMK κ m k.1 t) x)
+        ∑ k ∈ S, I.xiMK m k.val t ^ 2 •
+          (Matrix.transpose (gradMatrix (I.chiMK κ m k.val t) x) *
+            gradMatrix (I.chiMK κ m k.val t) x)
   exact movingEnergy_double_sum_reduces I κ t S x hS hpartition
 
 end AVenhance.Infra.Section3

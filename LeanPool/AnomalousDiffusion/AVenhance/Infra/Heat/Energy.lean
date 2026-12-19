@@ -98,17 +98,21 @@ theorem Energy.mFourierCoeff_sub_heat {s : ℝ} (hs : 0 ≤ s)
       rw [mFourierCoeff_heatTorusL2 hs]
       ring
 
+private theorem summable_sq_norm_mFourierCoeff (f : TorusL2 2) :
+    Summable fun k : Frequency => ‖UnitAddTorus.mFourierCoeff f k‖ ^ 2 := by
+  have hpow : (2 : ENNReal).toReal = 2 := by norm_num
+  have hcoeff (k : Frequency) :
+      (UnitAddTorus.mFourierBasis.repr f).toFun k = UnitAddTorus.mFourierCoeff f k :=
+    UnitAddTorus.mFourierBasis_repr f k
+  simpa only [hpow, Real.rpow_two, hcoeff] using
+    (UnitAddTorus.mFourierBasis.repr f).memℓp'.summable (by norm_num : 0 < (2 : ENNReal).toReal)
+
 /-- The `L²` error between a function and its heat regularization is bounded
 by `s` times the spectral Dirichlet energy. -/
 theorem normSq_sub_heatTorusL2_le {s : ℝ} (hs : 0 ≤ s)
     (f : TorusL2 2) (hE : HasFiniteFourierEnergy f) :
     ‖f - heatTorusL2 s hs f‖ ^ 2 ≤ s * fourierEnergy f := by
-  have hdiffSummable : Summable fun k : Frequency =>
-      ‖UnitAddTorus.mFourierCoeff (f - heatTorusL2 s hs f) k‖ ^ 2 := by
-    have hpow : (2 : ENNReal).toReal = 2 := by norm_num
-    simpa only [hpow, Real.rpow_two, UnitAddTorus.mFourierBasis_repr] using
-      ((UnitAddTorus.mFourierBasis.repr (f - heatTorusL2 s hs f)).2).summable
-        (by norm_num : 0 < (2 : ENNReal).toReal)
+  have hdiffSummable := summable_sq_norm_mFourierCoeff (f - heatTorusL2 s hs f)
   have hscaledEnergy : Summable fun k : Frequency => s * fourierEnergyTerm f k :=
     hE.mul_left s
   rw [norm_sq_eq_tsum_fourierCoeff (f - heatTorusL2 s hs f), fourierEnergy,
@@ -183,12 +187,7 @@ theorem meanZero_fourierPoincare {f : TorusL2 2}
     ‖f‖ ^ 2 ≤ (4 * Real.pi ^ 2)⁻¹ * fourierEnergy f := by
   have hzero : UnitAddTorus.mFourierCoeff f (0 : Frequency) = 0 := by
     simpa [UnitAddTorus.mFourierCoeff, UnitAddTorus.mFourier_zero] using hmean
-  have hcoeffSummable : Summable fun k : Frequency =>
-      ‖UnitAddTorus.mFourierCoeff f k‖ ^ 2 := by
-    have hpow : (2 : ENNReal).toReal = 2 := by norm_num
-    simpa only [hpow, Real.rpow_two, UnitAddTorus.mFourierBasis_repr] using
-      ((UnitAddTorus.mFourierBasis.repr f).2).summable
-        (by norm_num : 0 < (2 : ENNReal).toReal)
+  have hcoeffSummable := summable_sq_norm_mFourierCoeff f
   have hscaledEnergy : Summable fun k : Frequency =>
       (4 * Real.pi ^ 2)⁻¹ * fourierEnergyTerm f k :=
     hE.mul_left ((4 * Real.pi ^ 2)⁻¹)

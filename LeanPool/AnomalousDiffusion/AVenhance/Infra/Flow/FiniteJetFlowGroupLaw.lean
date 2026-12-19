@@ -35,9 +35,9 @@ theorem FiniteJetFlowGroupLaw.spatialJetSolutions_unique_on_window
   let fcurve : Icc a d → SpatialJetState n := fun q => f q
   let gcurve : Icc a d → SpatialJetState n := fun q => g q
   have hfc : Continuous fcurve :=
-    hf.comp_continuous continuous_subtype_val (fun q => q.2)
+    hf.comp_continuous continuous_subtypeVal (fun q => q.property)
   have hgc : Continuous gcurve :=
-    hg.comp_continuous continuous_subtype_val (fun q => q.2)
+    hg.comp_continuous continuous_subtypeVal (fun q => q.property)
   have hfp : IsCompact (Set.range fcurve) := isCompact_range hfc
   have hgp : IsCompact (Set.range gcurve) := isCompact_range hgc
   obtain ⟨R, hR⟩ := hfp.isBounded.union hgp.isBounded |>.subset_closedBall (0 : SpatialJetState n)

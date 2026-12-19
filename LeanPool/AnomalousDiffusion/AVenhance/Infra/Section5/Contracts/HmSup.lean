@@ -359,10 +359,6 @@ theorem hmSup_contract_of_rates
   have hQreg_nonneg : 0 ≤ Qreg := by
     dsimp [Qreg]
     positivity
-  have hGradRoot : Real.sqrt (spaceTimeGradNormSq
-      (fun t x => spaceGrad (I.Hm hΦ m κm Tlast t) x)) ≤ Qgrad := by
-    exact @hmSup_contract_of_rates_GradRoot1 β Cgrad I Φ hΦ κ M m θ₀ T hGradient hE hκprevpos
-        hκprevpos'
   have hGradBound : eLpNorm
       (fun z : ℝ × Vec 2 => spaceGrad (I.Hm hΦ m κm Tlast z.1) z.2) 2
       (volume.restrict AVenhance.timeCube) ≤ ENNReal.ofReal Qgrad := by
@@ -450,24 +446,13 @@ theorem hmSup_contract_of_rates
     intro t ht
     exact hNormCont l
       (by intro s hs; exact (hIndex s hs).1) t ht
-  let X : ℝ → PeriodicVolumePreservingDiffeomorphism 2 :=
-    fun t => AVenhance.Infra.Section5.LeftToShow.xFlowDiffeo I hΦ m 0 t
   have hScaleTotal :
       2 * (Creg * hmSupScalesK β C₀ *
           Real.sqrt (hmSupKappaUpper β C₀ * (2 : ℝ) ^ (-25 : ℤ)) *
           E ^ delta β * B) + Real.sqrt (2 * Qflux) ≤
         hmSupRateConstant β C₀ Cgrad Cd Creg * E ^ delta β * B := by
     rw [hmSupRateConstant]
-    calc
-      _ ≤ 2 * (Creg * hmSupScalesK β C₀ *
-            Real.sqrt (hmSupKappaUpper β C₀ * (2 : ℝ) ^ (-25 : ℤ)) *
-          E ^ delta β * B) +
-          Real.sqrt (2 * (2 * Cgrad) * Cd) * E ^ delta β * B :=
-        add_le_add_right hFluxRoot
-          (2 * (Creg * hmSupScalesK β C₀ *
-            Real.sqrt (hmSupKappaUpper β C₀ * (2 : ℝ) ^ (-25 : ℤ)) *
-            E ^ delta β * B))
-      _ = _ := by ring
+    linarith only [hFluxRoot]
   have hBound : ∀ t, t ∈ Set.Ioc (0 : ℝ) 1 →
       Real.sqrt (l2NormSq (I.Hm hΦ m κm Tlast t)) ≤
         hmSupRateConstant β C₀ Cgrad Cd Creg * E ^ delta β * B := by

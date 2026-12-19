@@ -134,7 +134,7 @@ theorem normie3Sel_eq (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1 ≤ m) (κm : �
             frob (correctorPushforwardMatrix I hΦ m k t κm x)
               (gradG I hΦ m T (lIdx β I.Λ m k) t x)) := by
   have hfin := AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t
-  have hsum : ∀ f : {k : ℤ // Odd k} → ℝ, (∀ q, I.xiMK m q.1 t = 0 → f q = 0) →
+  have hsum : ∀ f : {k : ℤ // Odd k} → ℝ, (∀ q, I.xiMK m q.val t = 0 → f q = 0) →
       Summable f := by
     intro f hf
     refine summable_of_hasFiniteSupport (show (Function.support f).Finite from hfin.subset ?_)

@@ -49,7 +49,7 @@ theorem se_time_assembly {H : ℝ → ENNReal} {G : ℝ → ℝ} (V : List (Fin 
       have := Real.sqrt_nonneg (G t); positivity
     have h1 : H t ^ 2 ≤ ENNReal.ofReal ((72 * (P₁ * Real.sqrt (G t) + P₂)) ^ 2) := by
       rw [ENNReal.ofReal_pow hY0]
-      exact pow_le_pow_left' (hH t ht) 2
+      exact pow_le_pow_left (hH t ht) 2
     refine h1.trans ?_
     rw [← ENNReal.ofReal_add (Finset.sum_nonneg fun w hw =>
       mul_nonneg (hc'0 w hw) (sc_gradNormSq_nonneg _)) hQ0]

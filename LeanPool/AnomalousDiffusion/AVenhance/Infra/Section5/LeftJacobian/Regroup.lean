@@ -70,9 +70,9 @@ theorem vecDot_comm' (u v : Vec 2) : vecDot u v = vecDot v u := by
 
 /-- `∑'` over odd modes with a cutoff factor is the finite sum over the odd support. -/
 theorem tsum_xi_mul_eq_sum (m : ℕ) (hm : 1 ≤ m) (t : ℝ) (f : {k : ℤ // Odd k} → ℝ) :
-    ∑' q : {k : ℤ // Odd k}, I.xiMK m q.1 t * f q =
+    ∑' q : {k : ℤ // Odd k}, I.xiMK m q.val t * f q =
       ∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m q.1 t * f q := by
+        I.xiMK m q.val t * f q := by
   simpa [smul_eq_mul] using xiMK_odd_tsum_eq_subtype_support_sum I m hm t f
 
 /-- Product rule for the divergence of `Σ_k ξ_k A_k G_k` over the odd cutoff support. -/
@@ -81,32 +81,32 @@ theorem vecDiv_selected_matrix_vec (m : ℕ) (hm : 1 ≤ m) (t : ℝ)
     (hA : ∀ k i j, DifferentiableAt ℝ (fun y => A k y i j) x)
     (hG : ∀ k, DifferentiableAt ℝ (Gf k) x) :
     vecDiv (fun y => ∑' k : {k : ℤ // Odd k},
-        I.xiMK m k t • (A k.1 y).mulVec (Gf k.1 y)) x =
-      ∑' k : {k : ℤ // Odd k}, I.xiMK m k t * vecDot (matDiv (A k.1) x) (Gf k.1 x) +
-      ∑' k : {k : ℤ // Odd k}, I.xiMK m k t * frob (A k.1 x) (gradMatrix (Gf k.1) x) := by
+        I.xiMK m k t • (A k.val y).mulVec (Gf k.val y)) x =
+      ∑' k : {k : ℤ // Odd k}, I.xiMK m k t * vecDot (matDiv (A k.val) x) (Gf k.val x) +
+      ∑' k : {k : ℤ // Odd k}, I.xiMK m k t * frob (A k.val x) (gradMatrix (Gf k.val) x) := by
   classical
   have hfun : (fun y => ∑' k : {k : ℤ // Odd k},
-        I.xiMK m k t • (A k.1 y).mulVec (Gf k.1 y)) =
+        I.xiMK m k t • (A k.val y).mulVec (Gf k.val y)) =
       fun y => ∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m q.1 t • (A q.1 y).mulVec (Gf q.1 y) := by
+        I.xiMK m q.val t • (A q.val y).mulVec (Gf q.val y) := by
     funext y
     exact xiMK_odd_tsum_eq_subtype_support_sum I m hm t
-      (fun q => (A q.1 y).mulVec (Gf q.1 y))
+      (fun q => (A q.val y).mulVec (Gf q.val y))
   have hdiff : ∀ k, DifferentiableAt ℝ (fun y => (A k y).mulVec (Gf k y)) x :=
     fun k => differentiableAt_mulVec_of_entries (hA k) (hG k)
   rw [hfun, vecDiv_finite_weighted_sum
     (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset
-    (fun q => I.xiMK m q.1 t) (fun q y => (A q.1 y).mulVec (Gf q.1 y)) x
-    (LF := fun q => fderiv ℝ (fun y => (A q.1 y).mulVec (Gf q.1 y)) x)
-    (fun q _ => (hdiff q.1).hasFDerivAt)]
-  rw [tsum_xi_mul_eq_sum I m hm t (fun k => vecDot (matDiv (A k.1) x) (Gf k.1 x)),
-    tsum_xi_mul_eq_sum I m hm t (fun k => frob (A k.1 x) (gradMatrix (Gf k.1) x)),
+    (fun q => I.xiMK m q.val t) (fun q y => (A q.val y).mulVec (Gf q.val y)) x
+    (LF := fun q => fderiv ℝ (fun y => (A q.val y).mulVec (Gf q.val y)) x)
+    (fun q _ => (hdiff q.val).hasFDerivAt)]
+  rw [tsum_xi_mul_eq_sum I m hm t (fun k => vecDot (matDiv (A k.val) x) (Gf k.val x)),
+    tsum_xi_mul_eq_sum I m hm t (fun k => frob (A k.val x) (gradMatrix (Gf k.val) x)),
     ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro q _
-  have hprod := vecDiv_matrixMulVec_frob (A := A q.1) (V := Gf q.1) (x := x)
-    (LA := fun i j => fderiv ℝ (fun y => A q.1 y i j) x)
-    (fun i j => (hA q.1 i j).hasFDerivAt) (hG q.1).hasFDerivAt
+  have hprod := vecDiv_matrixMulVec_frob (A := A q.val) (V := Gf q.val) (x := x)
+    (LA := fun i j => fderiv ℝ (fun y => A q.val y i j) x)
+    (fun i j => (hA q.val i j).hasFDerivAt) (hG q.val).hasFDerivAt
   rw [hprod]
   ring
 
@@ -117,8 +117,8 @@ theorem twistie4Plus_eq (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1 ≤ m) (κm :
     twistie4Plus I hΦ m κm T t x =
       twistie4ND I hΦ m κm T t x -
         ∑' k : {k : ℤ // Odd k}, I.xiMK m k t *
-          frob (correctorDefectMatrix I hΦ m k.1 t κm x)
-            (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+          frob (correctorDefectMatrix I hΦ m k.val t κm x)
+            (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) := by
   change -vecDiv (fun y => ∑' k : {k : ℤ // Odd k},
     I.xiMK m k t • (correctorDefectMatrix I hΦ m k t κm y).mulVec
       (G I hΦ m T (lIdx β I.Λ m k) t y)) x = _
@@ -129,16 +129,16 @@ theorem twistie4Plus_eq (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1 ≤ m) (κm :
     (fun k => ((RelativeError.contDiff_G I hΦ m T (lIdx β I.Λ m k) hT).differentiable (by simp)) x)]
   have h4 : twistie4ND I hΦ m κm T t x =
       -∑' k : {k : ℤ // Odd k}, I.xiMK m k t *
-        vecDot (matDiv (fun y => correctorDefectMatrix I hΦ m k.1 t κm y) x)
-          (G I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+        vecDot (matDiv (fun y => correctorDefectMatrix I hΦ m k.val t κm y) x)
+          (G I hΦ m T (lIdx β I.Λ m k.val) t x) := by
     unfold twistie4ND
     congr 1
     apply tsum_congr
     intro k
     rw [vecDot_comm']
     rfl
-  have hg : ∀ k : {k : ℤ // Odd k}, gradG I hΦ m T (lIdx β I.Λ m k.1) t x =
-      gradMatrix (fun y => G I hΦ m T (lIdx β I.Λ m k.1) t y) x := fun k => rfl
+  have hg : ∀ k : {k : ℤ // Odd k}, gradG I hΦ m T (lIdx β I.Λ m k.val) t x =
+      gradMatrix (fun y => G I hΦ m T (lIdx β I.Λ m k.val) t y) x := fun k => rfl
   simp only [hg]
   rw [h4]
   ring
@@ -148,8 +148,8 @@ theorem twistie5Plus_eq (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1 ≤ m) (κm :
     twistie5Plus I hΦ m κm T t x =
       twistie5ND I hΦ m κm T t x -
         ∑' k : {k : ℤ // Odd k}, I.xiMK m k t *
-          frob (correctorPushforwardMatrix I hΦ m k.1 t κm x)
-            (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+          frob (correctorPushforwardMatrix I hΦ m k.val t κm x)
+            (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) := by
   change -vecDiv (fun y => ∑' k : {k : ℤ // Odd k},
     I.xiMK m k t • (correctorPushforwardMatrix I hΦ m k t κm y).mulVec
       (G I hΦ m T (lIdx β I.Λ m k) t y)) x = _
@@ -161,16 +161,16 @@ theorem twistie5Plus_eq (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1 ≤ m) (κm :
     (fun k => ((RelativeError.contDiff_G I hΦ m T (lIdx β I.Λ m k) hT).differentiable (by simp)) x)]
   have h5 : twistie5ND I hΦ m κm T t x =
       -∑' k : {k : ℤ // Odd k}, I.xiMK m k t *
-        vecDot (matDiv (fun y => correctorPushforwardMatrix I hΦ m k.1 t κm y) x)
-          (G I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+        vecDot (matDiv (fun y => correctorPushforwardMatrix I hΦ m k.val t κm y) x)
+          (G I hΦ m T (lIdx β I.Λ m k.val) t x) := by
     unfold twistie5ND
     congr 1
     apply tsum_congr
     intro k
     rw [vecDot_comm']
     rfl
-  have hg : ∀ k : {k : ℤ // Odd k}, gradG I hΦ m T (lIdx β I.Λ m k.1) t x =
-      gradMatrix (fun y => G I hΦ m T (lIdx β I.Λ m k.1) t y) x := fun k => rfl
+  have hg : ∀ k : {k : ℤ // Odd k}, gradG I hΦ m T (lIdx β I.Λ m k.val) t x =
+      gradMatrix (fun y => G I hΦ m T (lIdx β I.Λ m k.val) t y) x := fun k => rfl
   simp only [hg]
   rw [h5]
   ring
@@ -185,12 +185,12 @@ theorem twistie3_eq (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1 ≤ m) (κm : ℝ
   set U := (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset with hU
   let g : Vec 2 → Vec 2 := fun y => spaceGrad (T t) y
   let pf : {k : ℤ // Odd k} → Vec 2 → Vec 2 := fun q y =>
-    (selCoeff I hΦ m q.1 t y • sigmaMat).mulVec
-      (g y - G I hΦ m T (lIdx β I.Λ m q.1) t y)
+    (selCoeff I hΦ m q.val t y • sigmaMat).mulVec
+      (g y - G I hΦ m T (lIdx β I.Λ m q.val) t y)
   let mf : {k : ℤ // Odd k} → Vec 2 → Vec 2 := fun q y =>
-    (flowGradK I hΦ m q.1 t y - 1).mulVec (g y)
-  let S2 : Vec 2 → Vec 2 := fun y => ∑ q ∈ U, I.xiMK m q.1 t • pf q y
-  let S1 : Vec 2 → Vec 2 := fun y => ∑ q ∈ U, I.xiMK m q.1 t • mf q y
+    (flowGradK I hΦ m q.val t y - 1).mulVec (g y)
+  let S2 : Vec 2 → Vec 2 := fun y => ∑ q ∈ U, I.xiMK m q.val t • pf q y
+  let S1 : Vec 2 → Vec 2 := fun y => ∑ q ∈ U, I.xiMK m q.val t • mf q y
   -- the chain rule `G_k = F_k ∇T`
   have hGq : ∀ (k : ℤ) (y : Vec 2), G I hΦ m T (lIdx β I.Λ m k) t y =
       (flowGradK I hΦ m k t y).mulVec (g y) := by
@@ -201,27 +201,27 @@ theorem twistie3_eq (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1 ≤ m) (κm : ℝ
         (I.xFlowInv hΦ m (lIdx β I.Λ m k) t y)).hasFDerivAt)
       (RelativeError.xFlow_xFlowInv I hΦ m (lIdx β I.Λ m k) t y)
   -- pointwise decomposition of the twisted diffusion sum
-  have hfield : ∀ y, ∑' q : {k : ℤ // Odd k}, I.xiMK m q.1 t •
+  have hfield : ∀ y, ∑' q : {k : ℤ // Odd k}, I.xiMK m q.val t •
       (diffusionMatrix I hΦ m κm t y).mulVec
-        (spaceGrad (T t) y - G I hΦ m T (lIdx β I.Λ m q.1) t y) =
+        (spaceGrad (T t) y - G I hΦ m T (lIdx β I.Λ m q.val) t y) =
       S2 y - κm • S1 y := by
     intro y
     rw [xiMK_odd_tsum_eq_subtype_support_sum I m hm t
       (fun q => (diffusionMatrix I hΦ m κm t y).mulVec
-        (spaceGrad (T t) y - G I hΦ m T (lIdx β I.Λ m q.1) t y))]
+        (spaceGrad (T t) y - G I hΦ m T (lIdx β I.Λ m q.val) t y))]
     simp only [S2, S1, Finset.smul_sum, ← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro q hq
-    have hxi : I.xiMK m q.1 t ≠ 0 :=
+    have hxi : I.xiMK m q.val t ≠ 0 :=
       (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).mem_toFinset.mp hq
     have hM : diffusionMatrix I hΦ m κm t y =
-        κm • (1 : Matrix (Fin 2) (Fin 2) ℝ) + selCoeff I hΦ m q.1 t y • sigmaMat := by
+        κm • (1 : Matrix (Fin 2) (Fin 2) ℝ) + selCoeff I hΦ m q.val t y • sigmaMat := by
       change κm • (1 : Matrix (Fin 2) (Fin 2) ℝ) + psiTilde I hΦ m t y • sigmaMat = _
-      rw [psiTilde_eq_selected_mode I hΦ m hm q.1 t y q.2 hxi]
+      rw [psiTilde_eq_selected_mode I hΦ m hm q.val t y q.property hxi]
       rfl
-    have hv : g y - G I hΦ m T (lIdx β I.Λ m q.1) t y =
-        -((flowGradK I hΦ m q.1 t y - 1).mulVec (g y)) := by
-      rw [hGq q.1 y, Matrix.sub_mulVec, Matrix.one_mulVec]
+    have hv : g y - G I hΦ m T (lIdx β I.Λ m q.val) t y =
+        -((flowGradK I hΦ m q.val t y - 1).mulVec (g y)) := by
+      rw [hGq q.val y, Matrix.sub_mulVec, Matrix.one_mulVec]
       abel
     simp only [pf, mf]
     rw [hM, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, hv]
@@ -244,15 +244,15 @@ theorem twistie3_eq (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1 ≤ m) (κm : ℝ
   have hS2 : DifferentiableAt ℝ S2 x := by
     refine DifferentiableAt.fun_sum fun q _ => ?_
     refine DifferentiableAt.fun_const_smul ?_ _
-    refine differentiableAt_mulVec_of_entries (fun i j => ?_) (hgT.sub (hGd q.1))
+    refine differentiableAt_mulVec_of_entries (fun i j => ?_) (hgT.sub (hGd q.val))
     simp only [Matrix.smul_apply, smul_eq_mul]
-    exact ((contDiff_selCoeff I hΦ m q.1 t).differentiable (by simp) x).mul_const _
+    exact ((contDiff_selCoeff I hΦ m q.val t).differentiable (by simp) x).mul_const _
   have hS1 : DifferentiableAt ℝ (fun y => κm • S1 y) x := by
     refine DifferentiableAt.fun_const_smul (DifferentiableAt.fun_sum fun q _ => ?_) _
     refine DifferentiableAt.fun_const_smul ?_ _
     refine differentiableAt_mulVec_of_entries (fun i j => ?_) hgT
     simp only [Matrix.sub_apply]
-    exact ((contDiff_flowGradK_entry I hΦ m q.1 t i j).differentiable (by simp) x).sub_const _
+    exact ((contDiff_flowGradK_entry I hΦ m q.val t i j).differentiable (by simp) x).sub_const _
   have hmain : (fun y => ∑' k : {k : ℤ // Odd k}, I.xiMK m k t •
       (diffusionMatrix I hΦ m κm t y).mulVec
         (spaceGrad (T t) y - G I hΦ m T (lIdx β I.Λ m k) t y)) =
@@ -275,16 +275,16 @@ theorem nineTermsSel_eq_nineTermsPlus (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1
   have h5 := twistie5Plus_eq I hΦ m hm κm T t x hT
   have hn := normie3Sel_eq I hΦ m hm κm T t x
   have hsplit : ∑' k : {k : ℤ // Odd k}, I.xiMK m k t *
-      (frob (correctorDefectMatrix I hΦ m k.1 t κm x)
-          (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) +
-        frob (correctorPushforwardMatrix I hΦ m k.1 t κm x)
-          (gradG I hΦ m T (lIdx β I.Λ m k.1) t x)) =
+      (frob (correctorDefectMatrix I hΦ m k.val t κm x)
+          (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) +
+        frob (correctorPushforwardMatrix I hΦ m k.val t κm x)
+          (gradG I hΦ m T (lIdx β I.Λ m k.val) t x)) =
       ∑' k : {k : ℤ // Odd k}, I.xiMK m k t *
-        frob (correctorDefectMatrix I hΦ m k.1 t κm x)
-          (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) +
+        frob (correctorDefectMatrix I hΦ m k.val t κm x)
+          (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) +
       ∑' k : {k : ℤ // Odd k}, I.xiMK m k t *
-        frob (correctorPushforwardMatrix I hΦ m k.1 t κm x)
-          (gradG I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+        frob (correctorPushforwardMatrix I hΦ m k.val t κm x)
+          (gradG I hΦ m T (lIdx β I.Λ m k.val) t x) := by
     rw [tsum_xi_mul_eq_sum I m hm t, tsum_xi_mul_eq_sum I m hm t,
       tsum_xi_mul_eq_sum I m hm t, ← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl

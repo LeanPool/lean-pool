@@ -105,7 +105,7 @@ theorem sb_xiMK_ne_zero_abs_le {β : ℝ} (I : Ingredients β) (m : ℕ) {k : �
 /-- At most three odd indices have `ξ_{m,k}(t) ≠ 0`: they lie in a finite set of card `≤ 3`. -/
 theorem sb_odd_support_card {β : ℝ} (I : Ingredients β) (m : ℕ) (t : ℝ) :
     ∃ s : Finset {k : ℤ // Odd k}, s.card ≤ 3 ∧
-      ∀ q : {k : ℤ // Odd k}, I.xiMK m q.1 t ≠ 0 → q ∈ s := by
+      ∀ q : {k : ℤ // Odd k}, I.xiMK m q.val t ≠ 0 → q ∈ s := by
   classical
   have hτ := I.tau_pos' m
   set u : ℝ := t / tau β I.Λ m with hu
@@ -124,9 +124,9 @@ theorem sb_odd_support_card {β : ℝ} (I : Ingredients β) (m : ℕ) (t : ℝ) 
     have h := sb_xiMK_ne_zero_abs_le I m hq
     rw [abs_le] at h
     rw [Finset.mem_subtype, Finset.mem_Icc]
-    have h1 : u - 5 / 4 ≤ (q.1 : ℝ) := by
+    have h1 : u - 5 / 4 ≤ (q.val : ℝ) := by
       rw [hu, div_sub' hτ.ne', div_le_iff₀ hτ]; nlinarith [h.2]
-    have h2 : (q.1 : ℝ) ≤ u + 5 / 4 := by
+    have h2 : (q.val : ℝ) ≤ u + 5 / 4 := by
       rw [hu, div_add' _ _ _ hτ.ne', le_div_iff₀ hτ]; nlinarith [h.1]
     exact ⟨Int.ceil_le.2 h1, Int.le_floor.2 h2⟩
 
@@ -155,15 +155,15 @@ theorem sb_cutoff1_abs_le {β : ℝ} (I : Ingredients β) {Φ : ℕ → ℝ → 
   have hB10 : 0 ≤ B1 := by rw [hB1]; positivity
   obtain ⟨s, hcard, hs⟩ := sb_odd_support_card I m t
   have hterm : ∀ q : {k : ℤ // Odd k},
-      |deriv (I.xiMK m q.1) t * vecDot (I.chiTilde hΦ m κ q.1 t x)
-        (G I hΦ m T (lIdx β I.Λ m q.1) t x)| ≤ B1 := by
+      |deriv (I.xiMK m q.val) t * vecDot (I.chiTilde hΦ m κ q.val t x)
+        (G I hΦ m T (lIdx β I.Λ m q.val) t x)| ≤ B1 := by
     intro q
-    by_cases h0 : deriv (I.xiMK m q.1) t = 0
+    by_cases h0 : deriv (I.xiMK m q.val) t = 0
     · rw [h0, zero_mul, abs_zero]; exact hB10
-    obtain ⟨hξ, hsupp, hder⟩ := sb_deriv_xiMK_facts I q.1 h0
-    have hχ := fun j => sb_chiTilde_abs_le I hΦ (by omega) hκ q.1 hsupp x j
-    have hG := fun j => sb_G_abs_le I hΦ hm q.1 hξ hTt x j
-    have hdot : |vecDot (I.chiTilde hΦ m κ q.1 t x) (G I hΦ m T (lIdx β I.Λ m q.1) t x)| ≤
+    obtain ⟨hξ, hsupp, hder⟩ := sb_deriv_xiMK_facts I q.val h0
+    have hχ := fun j => sb_chiTilde_abs_le I hΦ (by omega) hκ q.val hsupp x j
+    have hG := fun j => sb_G_abs_le I hΦ hm q.val hξ hTt x j
+    have hdot : |vecDot (I.chiTilde hΦ m κ q.val t x) (G I hΦ m T (lIdx β I.Λ m q.val) t x)| ≤
         2 * (Dχ * (4 * g)) := by
       simp only [vecDot, Fin.sum_univ_two]
       have h0' := RelativeError.abs_mul_le_of_le (hχ 0) (hG 0)
@@ -175,18 +175,18 @@ theorem sb_cutoff1_abs_le {β : ℝ} (I : Ingredients β) {Φ : ℕ → ℝ → 
     calc _ ≤ (I.Cxi / tau β I.Λ m) * (2 * (Dχ * (4 * g))) :=
           mul_le_mul hder hdot (abs_nonneg _) (by positivity)
       _ = B1 := rfl
-  have hzero : ∀ q ∉ s, deriv (I.xiMK m q.1) t * vecDot (I.chiTilde hΦ m κ q.1 t x)
-        (G I hΦ m T (lIdx β I.Λ m q.1) t x) = 0 := by
+  have hzero : ∀ q ∉ s, deriv (I.xiMK m q.val) t * vecDot (I.chiTilde hΦ m κ q.val t x)
+        (G I hΦ m T (lIdx β I.Λ m q.val) t x) = 0 := by
     intro q hq
-    by_cases h0 : deriv (I.xiMK m q.1) t = 0
+    by_cases h0 : deriv (I.xiMK m q.val) t = 0
     · rw [h0, zero_mul]
-    · exact absurd (hs q (sb_deriv_xiMK_facts I q.1 h0).1) hq
+    · exact absurd (hs q (sb_deriv_xiMK_facts I q.val h0).1) hq
   unfold cutoff1
   rw [tsum_eq_sum hzero]
-  calc |∑ q ∈ s, deriv (I.xiMK m q.1) t * vecDot (I.chiTilde hΦ m κ q.1 t x)
-        (G I hΦ m T (lIdx β I.Λ m q.1) t x)|
-      ≤ ∑ q ∈ s, |deriv (I.xiMK m q.1) t * vecDot (I.chiTilde hΦ m κ q.1 t x)
-        (G I hΦ m T (lIdx β I.Λ m q.1) t x)| := Finset.abs_sum_le_sum_abs _ _
+  calc |∑ q ∈ s, deriv (I.xiMK m q.val) t * vecDot (I.chiTilde hΦ m κ q.val t x)
+        (G I hΦ m T (lIdx β I.Λ m q.val) t x)|
+      ≤ ∑ q ∈ s, |deriv (I.xiMK m q.val) t * vecDot (I.chiTilde hΦ m κ q.val t x)
+        (G I hΦ m T (lIdx β I.Λ m q.val) t x)| := Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _q ∈ s, B1 := Finset.sum_le_sum fun q _ => hterm q
     _ = s.card * B1 := by simp
     _ ≤ 3 * B1 := mul_le_mul_of_nonneg_right (by exact_mod_cast hcard) hB10

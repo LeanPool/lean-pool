@@ -29,9 +29,9 @@ open AVenhance
 /-- One shear-mode matrix term in the residual cutoff moment. -/
 def ResidualDataRegularity.residualJMNMode {β : ℝ} (I : Ingredients β) (m n : ℕ)
     (k : {k : ℤ // Odd k}) (t : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
-  (I.zetaMK m k.1 t * iteratedDeriv n (I.zetaMK m k.1) t) •
-    ((if k.1 % 4 = 1 then !![0, 0; 0, 1] else 0) +
-      (if k.1 % 4 = 3 then !![1, 0; 0, 0] else 0) : Matrix (Fin 2) (Fin 2) ℝ)
+  (I.zetaMK m k.val t * iteratedDeriv n (I.zetaMK m k.val) t) •
+    ((if k.val % 4 = 1 then !![0, 0; 0, 1] else 0) +
+      (if k.val % 4 = 3 then !![1, 0; 0, 0] else 0) : Matrix (Fin 2) (Fin 2) ℝ)
 
 /-- Finite set of odd indices in a symmetric interval for the residual moment sum. -/
 noncomputable def ResidualDataRegularity.residualOddIndicesIcc (N : ℕ) : Finset {k : ℤ // Odd k} :=
@@ -90,17 +90,17 @@ theorem ResidualDataRegularity.residualJMNMode_eq_sum {β : ℝ} (I : Ingredient
   apply tsum_eq_sum
   intro k hk
   have hnot : k ∉ ResidualDataRegularity.residualOddIndicesIcc N := hk
-  have hnotval : (k.1 : ℤ) ∉ Finset.Icc (-(N : ℤ)) N := by
+  have hnotval : (k.val : ℤ) ∉ Finset.Icc (-(N : ℤ)) N := by
     intro hmem
     apply hnot
     apply (Set.Finite.mem_toFinset _).2
     exact Set.mem_Icc.mpr (Finset.mem_Icc.mp hmem)
-  have hzero : I.zetaMK m k.1 t = 0 := by
+  have hzero : I.zetaMK m k.val t = 0 := by
     by_contra hne
-    have hb := ResidualDataRegularity.residual_zeta_index_abs_bound I t₀ t k.1 ht hne
-    have hb' : |(k.1 : ℝ)| < (N : ℝ) := by linarith
-    have hcast' : -(N : ℤ) < k.1 ∧ k.1 < N := by exact_mod_cast (abs_lt.mp hb')
-    have hcast : -(N : ℤ) ≤ k.1 ∧ k.1 ≤ N := by omega
+    have hb := ResidualDataRegularity.residual_zeta_index_abs_bound I t₀ t k.val ht hne
+    have hb' : |(k.val : ℝ)| < (N : ℝ) := by linarith
+    have hcast' : -(N : ℤ) < k.val ∧ k.val < N := by exact_mod_cast (abs_lt.mp hb')
+    have hcast : -(N : ℤ) ≤ k.val ∧ k.val ≤ N := by omega
     exact hnotval (Finset.mem_Icc.mpr hcast)
   simp [ResidualDataRegularity.residualJMNMode, hzero]
 
@@ -127,14 +127,14 @@ theorem residual_jMN_contDiff {β : ℝ} (I : Ingredients β)
     simpa [Ingredients.jMN, ResidualDataRegularity.residualJMNMode, c, S] using hmul
   have hmode (k : {k : ℤ // Odd k}) :
       ContDiff ℝ ∞ (ResidualDataRegularity.residualJMNMode I m n k) := by
-    have hz : ContDiff ℝ ∞ (I.zetaMK m k.1) := by
+    have hz : ContDiff ℝ ∞ (I.zetaMK m k.val) := by
       unfold Ingredients.zetaMK scaledCutoff
       exact I.zeta_smooth.comp (by fun_prop)
-    have hd : ContDiff ℝ ∞ (iteratedDeriv n (I.zetaMK m k.1)) := by
+    have hd : ContDiff ℝ ∞ (iteratedDeriv n (I.zetaMK m k.val)) := by
       rw [iteratedDeriv_eq_iterate]
       exact hz.iterate_deriv n
     change ContDiff ℝ ∞ (fun t =>
-      (I.zetaMK m k.1 t * iteratedDeriv n (I.zetaMK m k.1) t) • _)
+      (I.zetaMK m k.val t * iteratedDeriv n (I.zetaMK m k.val) t) • _)
     exact (hz.mul hd).smul contDiff_const
   have hsum : ContDiff ℝ ∞ (fun t => c • ∑ k ∈ S, ResidualDataRegularity.residualJMNMode I m n k
       t) := by

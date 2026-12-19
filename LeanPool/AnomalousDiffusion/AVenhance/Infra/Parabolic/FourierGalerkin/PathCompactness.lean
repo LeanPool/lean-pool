@@ -358,13 +358,13 @@ theorem exists_subseq_weakContinuousPath
   let paths : Set C(PathCompactness.TimeInterval, WeakDual ℝ E) := Set.range pathSeq
   have hpaths_eqcont : ∀ K ∈ {K : Set PathCompactness.TimeInterval | IsCompact K},
       EquicontinuousOn
-        (fun p : paths => (p.1 : PathCompactness.TimeInterval → WeakDual ℝ E)) K := by
+        (fun p : paths => (p.val : PathCompactness.TimeInterval → WeakDual ℝ E)) K := by
     intro K hK
-    let index : paths → ℕ := fun p => Classical.choose p.2
-    have hindex (p : paths) : pathSeq (index p) = p.1 :=
-      Classical.choose_spec p.2
+    let index : paths → ℕ := fun p => Classical.choose p.property
+    have hindex (p : paths) : pathSeq (index p) = p.val :=
+      Classical.choose_spec p.property
     have hcomp := (hequicont.equicontinuousOn K).comp index
-    have heq : (fun p : paths => (p.1 : PathCompactness.TimeInterval → WeakDual ℝ E)) =
+    have heq : (fun p : paths => (p.val : PathCompactness.TimeInterval → WeakDual ℝ E)) =
         fun p => (pathSeq (index p) : PathCompactness.TimeInterval → WeakDual ℝ E) := by
       funext p
       exact congrArg (fun f : C(PathCompactness.TimeInterval, WeakDual ℝ E) =>
@@ -373,7 +373,7 @@ theorem exists_subseq_weakContinuousPath
     exact hcomp
   have hpaths_pointwise : ∀ K ∈ {K : Set PathCompactness.TimeInterval | IsCompact K},
       ∀ t ∈ K, ∃ Q : Set (WeakDual ℝ E), IsCompact Q ∧
-        ∀ p ∈ paths, (p.1 : PathCompactness.TimeInterval → WeakDual ℝ E) t ∈ Q := by
+        ∀ p ∈ paths, (p.toFun : PathCompactness.TimeInterval → WeakDual ℝ E) t ∈ Q := by
     intro K hK t ht
     refine ⟨ball, hball_compact, ?_⟩
     rintro p ⟨n, hpn⟩
@@ -423,41 +423,39 @@ theorem exists_subseq_weakContinuousPath
       ℕ (↥pathLimitSet) (fun _ => ℝ) inferInstance inferInstance inferInstance
       hcompactSpace ?_ ?_ ?_
     · exact fun i p =>
-        p.1 (denseSeq PathCompactness.TimeInterval (Nat.unpair i).1)
+        p.val (denseSeq PathCompactness.TimeInterval (Nat.unpair i).1)
           (denseSeq E (Nat.unpair i).2)
     · intro i
-      exact ((WeakDual.eval_continuous
-        (denseSeq E (Nat.unpair i).2)).comp
-          (continuous_eval_const
-            (denseSeq PathCompactness.TimeInterval (Nat.unpair i).1))).comp
-          continuous_subtype_val
+      exact WeakDual.continuous_eval
+        ((continuous_eval_const (denseSeq PathCompactness.TimeInterval (Nat.unpair i).1)).comp
+          continuous_subtypeVal) (denseSeq E (Nat.unpair i).2)
     · classical
       intro p q hpq
       by_contra hsep
       push Not at hsep
-      have htimes (i : ℕ) : p.1 (denseSeq PathCompactness.TimeInterval i) =
-          q.1 (denseSeq PathCompactness.TimeInterval i) := by
+      have htimes (i : ℕ) : p.val (denseSeq PathCompactness.TimeInterval i) =
+          q.val (denseSeq PathCompactness.TimeInterval i) := by
         apply DFunLike.ext
         intro v
         have hall (j : ℕ) :
-            p.1 (denseSeq PathCompactness.TimeInterval i) (denseSeq E j) =
-              q.1 (denseSeq PathCompactness.TimeInterval i) (denseSeq E j) := by
+            p.val (denseSeq PathCompactness.TimeInterval i) (denseSeq E j) =
+              q.val (denseSeq PathCompactness.TimeInterval i) (denseSeq E j) := by
           have hn := hsep (Nat.pair i j)
           simpa [Nat.unpair_pair] using hn
         have heq :
-            (p.1 (denseSeq PathCompactness.TimeInterval i) :
+            (p.val (denseSeq PathCompactness.TimeInterval i) :
               E →L[ℝ] ℝ) =
-            (q.1 (denseSeq PathCompactness.TimeInterval i) :
+            (q.val (denseSeq PathCompactness.TimeInterval i) :
               E →L[ℝ] ℝ) := by
           apply DFunLike.ext'_iff.mpr
           exact (map_continuous _).ext_on
             (denseRange_denseSeq E)
             (map_continuous _) (Set.eqOn_range.mpr (funext hall))
         exact congrFun (DFunLike.ext'_iff.mp heq) v
-      have hpathsFun : (p.1 : PathCompactness.TimeInterval → WeakDual ℝ E) = q.1 := by
+      have hpathsFun : (p.val : PathCompactness.TimeInterval → WeakDual ℝ E) = q.val := by
         apply Continuous.ext_on
           (denseRange_denseSeq PathCompactness.TimeInterval)
-          p.1.continuous q.1.continuous
+          p.val.continuous q.val.continuous
         exact Set.eqOn_range.mpr (funext htimes)
       apply hpq
       exact Subtype.ext (DFunLike.ext'_iff.mpr hpathsFun)
@@ -467,15 +465,14 @@ theorem exists_subseq_weakContinuousPath
     exact @TopologicalSpace.PseudoMetrizableSpace.firstCountableTopology
       (↥pathLimitSet) _ hmetrizable.toPseudoMetrizableSpace
   let xSeq : ℕ → ↥pathLimitSet := fun n => ⟨pathSeq n, hseq_mem n⟩
-  let xSeq : ℕ → ↥pathLimitSet := fun n => ⟨pathSeq n, hseq_mem n⟩
   have hsubCompact : IsCompact (Set.univ : Set (↥pathLimitSet)) := isCompact_univ
   obtain ⟨p, hp, φ, hφ, hconv⟩ :=
     @IsCompact.tendsto_subseq (↥pathLimitSet) inferInstance hfirst Set.univ
       xSeq hsubCompact (fun _ => Set.mem_univ _)
-  let weakPath : C(PathCompactness.TimeInterval, WeakDual ℝ E) := p.1
+  let weakPath : C(PathCompactness.TimeInterval, WeakDual ℝ E) := p.val
   have hconv' : Tendsto (fun n => (xSeq (φ n) : C(PathCompactness.TimeInterval, WeakDual ℝ E)))
       atTop (𝓝 (p : C(PathCompactness.TimeInterval, WeakDual ℝ E))) :=
-    continuous_subtype_val.continuousAt.tendsto.comp hconv
+    continuous_subtypeVal.continuousAt.tendsto.comp hconv
   let u : PathCompactness.TimeInterval → E := fun t =>
     (InnerProductSpace.toDual ℝ E).symm
       (WeakDual.toStrongDual (weakPath t))
@@ -486,7 +483,7 @@ theorem exists_subseq_weakContinuousPath
       Tendsto (fun n => inner ℝ (uSeq (φ n) t) v) atTop
         (𝓝 (inner ℝ (u t) v)) := by
     have heval : Continuous (fun q : C(PathCompactness.TimeInterval, WeakDual ℝ E) => q t v) :=
-      (WeakDual.eval_continuous v).comp (continuous_eval_const t)
+      WeakDual.continuous_eval (continuous_eval_const t) v
     have h := heval.continuousAt.tendsto.comp hconv'
     have h' : Tendsto (fun n => pathSeq (φ n) t v) atTop (𝓝 (weakPath t v)) := by
       simpa [xSeq, weakPath, Function.comp_def] using h
@@ -509,19 +506,18 @@ theorem exists_subseq_weakContinuousPath
         change toWeak (uSeq n t) ∈ ball
         change dist (WeakDual.toStrongDual (toWeak (uSeq n t))) 0 ≤ M
         simpa [toWeak, dist_eq_norm] using hbound n t
-      have hpcl : p.1 ∈ closure paths := p.2
+      have hpcl : p.val ∈ closure paths := p.property
       exact closure_minimal hpathsEval hclosedEval hpcl
     have hnormDual : ‖WeakDual.toStrongDual (weakPath t)‖ ≤ M := by
-      have := hmem
-      change dist (WeakDual.toStrongDual (weakPath t)) 0 ≤ M at this
-      simpa [dist_eq_norm] using this
+      change dist (WeakDual.toStrongDual (weakPath t)) 0 ≤ M at hmem
+      simpa [dist_eq_norm] using hmem
     have hnorm : ‖u t‖ = ‖WeakDual.toStrongDual (weakPath t)‖ := by
       dsimp [u]
       exact (InnerProductSpace.toDual ℝ E).symm.norm_map _
     exact hnorm ▸ hnormDual
   have hcont : ∀ v, Continuous (fun t => inner ℝ (u t) v) := by
     intro v
-    have h := (WeakDual.eval_continuous v).comp weakPath.continuous
+    have h := WeakDual.continuous_eval weakPath.continuous v
     apply h.congr
     intro t
     exact (hpair t v).symm

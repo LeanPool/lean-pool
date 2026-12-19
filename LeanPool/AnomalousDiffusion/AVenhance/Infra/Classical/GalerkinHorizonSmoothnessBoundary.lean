@@ -428,7 +428,7 @@ theorem classicalSpatialWordFamily_hasFDerivWithinAt
       (fun s => ⟨le_max_left _ _, (max_le_iff).2 ⟨by norm_num, min_le_left _ _⟩⟩)
   have hclMap : Continuous (fun z : ℝ × Vec 2 =>
       ((classicalGalerkinUnitSlabClamp z.1 : ℝ), z.2)) :=
-    ((continuous_subtype_val.comp (hc.comp continuous_fst)).prodMk continuous_snd)
+    ((continuous_subtypeVal.comp (hc.comp continuous_fst)).prodMk continuous_snd)
   have hDt : Continuous Dt := by
     exact (ContinuousLinearMap.toSpanSingletonCLE (𝕜 := ℝ) (E := ℝ)).continuous.comp
       ((hcontinuousQ w).comp hclMap)

@@ -127,21 +127,21 @@ theorem leadingMatrix_continuous (hΦ : IsStreamSeq I Φ) {m : ℕ} (_hm : 1 ≤
   have hτ := I.tau_pos' m
   -- the finitely many modes active near `t₀`
   have hfin : {k : {k : ℤ // Odd k} |
-      |t₀ - (k.1 : ℝ) * tau β I.Λ m| ≤ 5 / 4 * tau β I.Λ m + 1}.Finite :=
+      |t₀ - (k.val : ℝ) * tau β I.Λ m| ≤ 5 / 4 * tau β I.Λ m + 1}.Finite :=
     (finite_lattice_near hτ t₀ (5 / 4 * tau β I.Λ m + 1)).preimage
       (fun a _ b _ h => Subtype.ext h)
   set S := hfin.toFinset with hS
   have hnear : ∀ᶠ q : ℝ × Vec 2 in 𝓝 (t₀, x₀), q.1 ∈ Set.Ioo (t₀ - 1) (t₀ + 1) :=
     (continuous_fst.continuousAt (x := (t₀, x₀))).eventually_mem
       (Ioo_mem_nhds (by linarith) (by linarith))
-  have hsum : ContinuousAt (fun q : ℝ × Vec 2 => ∑ k ∈ S, leadingSummand I hΦ m κm k.1 q)
+  have hsum : ContinuousAt (fun q : ℝ × Vec 2 => ∑ k ∈ S, leadingSummand I hΦ m κm k.val q)
       (t₀, x₀) :=
-    (continuous_finsetSum _ fun k _ => continuous_leadingSummand I hΦ m κm k.2).continuousAt
+    (continuous_finsetSum _ fun k _ => continuous_leadingSummand I hΦ m κm k.property).continuousAt
   refine hsum.congr ?_
   filter_upwards [hnear] with q hq
-  have hzero : ∀ k ∉ S, leadingSummand I hΦ m κm k.1 q = 0 := by
+  have hzero : ∀ k ∉ S, leadingSummand I hΦ m κm k.val q = 0 := by
     intro k hk
-    have hξ : I.xiMK m k.1 q.1 = 0 := by
+    have hξ : I.xiMK m k.val q.1 = 0 := by
       by_contra hne
       apply hk
       rw [hS, Set.Finite.mem_toFinset]
@@ -149,11 +149,11 @@ theorem leadingMatrix_continuous (hΦ : IsStreamSeq I Φ) {m : ℕ} (_hm : 1 ≤
       have h2 : |t₀ - q.1| ≤ 1 := by
         rw [abs_le]
         constructor <;> linarith [hq.1, hq.2]
-      have h3 : |t₀ - (k.1 : ℝ) * tau β I.Λ m| ≤
-          |t₀ - q.1| + |q.1 - (k.1 : ℝ) * tau β I.Λ m| := by
-        have := abs_add_le (t₀ - q.1) (q.1 - (k.1 : ℝ) * tau β I.Λ m)
+      have h3 : |t₀ - (k.val : ℝ) * tau β I.Λ m| ≤
+          |t₀ - q.1| + |q.1 - (k.val : ℝ) * tau β I.Λ m| := by
+        have := abs_add_le (t₀ - q.1) (q.1 - (k.val : ℝ) * tau β I.Λ m)
         simpa using this
-      change |t₀ - (k.1 : ℝ) * tau β I.Λ m| ≤ 5 / 4 * tau β I.Λ m + 1
+      change |t₀ - (k.val : ℝ) * tau β I.Λ m| ≤ 5 / 4 * tau β I.Λ m + 1
       linarith
     simp [leadingSummand, hξ]
   unfold leadingMatrix

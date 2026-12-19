@@ -58,8 +58,8 @@ private theorem FrozenDriftProblem.torusDrift_aestronglyMeasurable
     change MeasurePreserving Subtype.val
       ((volume : Measure (Vec 2)).comap (Subtype.val : cellSubtype → Vec 2))
       ((volume : Measure (Vec 2)).restrict cell)
-    exact ⟨measurable_subtype_coe,
-      map_comap_subtype_coe (AVenhance.Infra.Torus.measurableSet_unitCell 2) volume⟩
+    exact ⟨measurable_subtypeVal,
+      map_comap_subtypeVal (AVenhance.Infra.Torus.measurableSet_unitCell 2) volume⟩
   have hmeasureTorus : MeasurePreserving equiv (volume : Measure Torus) cellMeasure := by
     change MeasurePreserving equiv (volume : Measure Torus)
       ((volume : Measure (Vec 2)).comap (Subtype.val : cellSubtype → Vec 2))
@@ -95,7 +95,7 @@ private theorem FrozenDriftProblem.torusDrift_aestronglyMeasurable
     rw [Measure.prod_restrict, ← Measure.volume_eq_prod ℝ (Vec 2)]
     exact hdriftCell
   have hcomp := hdriftProd.comp_measurePreserving hmeasureToEuclidean
-  have heq : (fun p : ℝ × Torus => P.b p.1 (equiv p.2).1) =
+  have heq : (fun p : ℝ × Torus => P.b p.1 (equiv p.2).val) =
       (fun p => AVenhance.Infra.Torus.periodicToTorus (P.b p.1) p.2) := by
     funext p
     rfl

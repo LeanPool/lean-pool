@@ -46,16 +46,16 @@ theorem tf_psiTilde_contDiff (hΦ : IsStreamSeq I Φ) (m : ℕ) :
   rw [← contDiffOn_univ]
   have h := tf_contDiffOn_tsum (n := ∞) (U := Set.univ)
     (f := fun (k : {k : ℤ // Odd k}) (p : ℝ × Vec 2) =>
-      I.hatZetaML m (lIdx β I.Λ m k.1) p.1 * I.zetaMK m k.1 p.1 *
-        psi β I.Λ m k.1 (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) p.1 p.2))
-    (P := fun k t => I.zetaMK m k.1 t = 0)
+      I.hatZetaML m (lIdx β I.Λ m k.val) p.1 * I.zetaMK m k.val p.1 *
+        psi β I.Λ m k.val (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) p.1 p.2))
+    (P := fun k t => I.zetaMK m k.val t = 0)
     (tf_active_odd (tf_zetaMK_active I m))
     (by intro k q h; simp [h])
     (fun k => by
       refine ContDiff.contDiffOn ?_
       exact (((Section5.RelativeError.hatZetaML_contDiff I m _).comp contDiff_fst).mul
-        ((tf_contDiff_zetaMK I m k.1).comp contDiff_fst)).mul
-        ((Infra.Section4.amnr_psi_contDiff I m k.1).comp
+        ((tf_contDiff_zetaMK I m k.val).comp contDiff_fst)).mul
+        ((Infra.Section4.amnr_psi_contDiff I m k.val).comp
           (xFlowInv_joint_contDiff_infty I hΦ m _)))
   exact h
 
@@ -118,10 +118,10 @@ theorem tf_twistie3Flux_contDiffOn (hΦ : IsStreamSeq I Φ) (m : ℕ) (κm : ℝ
     (hT : ContDiffOn ℝ ∞ (fun p : ℝ × Vec 2 => T p.1 p.2) (Set.Ici (0 : ℝ) ×ˢ Set.univ))
     (i : Fin 2) :
     ContDiffOn ℝ 2 (fun p : ℝ × Vec 2 => twistie3Flux I hΦ m κm T p.1 p.2 i) tfU := by
-  have h := tfFlux_contDiffOn (n := 2) (fun k t => I.xiMK m k.1 t)
+  have h := tfFlux_contDiffOn (n := 2) (fun k t => I.xiMK m k.val t)
     (fun t x => diffusionMatrix I hΦ m κm t x)
-    (fun k t x => spaceGrad (T t) x - G I hΦ m T (lIdx β I.Λ m k.1) t x)
-    (fun k => (contDiff_xiMK I m k.1).of_le (by norm_num))
+    (fun k t x => spaceGrad (T t) x - G I hΦ m T (lIdx β I.Λ m k.val) t x)
+    (fun k => (contDiff_xiMK I m k.val).of_le (by norm_num))
     (fun i j => ((tf_diffusion_contDiff I hΦ m κm i j).of_le (by norm_num)).contDiffOn)
     (fun k j => (tf_gradT_contDiffOn hT j).sub
       ((tf_G_contDiffOn I hΦ m _ hT j).of_le (by norm_num)))
@@ -161,9 +161,9 @@ theorem tf_chiGradG_eq (hΦ : IsStreamSeq I Φ) (m : ℕ) (κm : ℝ) (T : ℝ �
 theorem tf_normie1Flux_eq (hΦ : IsStreamSeq I Φ) (m : ℕ) (κm : ℝ) (T : ℝ → Vec 2 → ℝ)
     (t : ℝ) (x : Vec 2) :
     normie1Flux I hΦ m κm T t x =
-      tfFlux (fun k t => I.xiMK m k.1 t * I.corrTime κm m k.1 t)
+      tfFlux (fun k t => I.xiMK m k.val t * I.corrTime κm m k.val t)
         (fun t x => diffusionMatrix I hΦ m κm t x)
-        (fun k t x => tfChiW I hΦ m T k.1 t x) t x := by
+        (fun k t x => tfChiW I hΦ m T k.val t x) t x := by
   unfold normie1Flux tfFlux
   refine tsum_congr fun k => ?_
   rw [tf_chiGradG_eq, Matrix.mulVec_smul, smul_smul]
@@ -185,13 +185,13 @@ theorem tf_normie1Flux_contDiffOn (hΦ : IsStreamSeq I Φ) (m : ℕ) (κm : ℝ)
     (hT : ContDiffOn ℝ ∞ (fun p : ℝ × Vec 2 => T p.1 p.2) (Set.Ici (0 : ℝ) ×ˢ Set.univ))
     (i : Fin 2) :
     ContDiffOn ℝ 2 (fun p : ℝ × Vec 2 => normie1Flux I hΦ m κm T p.1 p.2 i) tfU := by
-  have h := tfFlux_contDiffOn (n := 2) (fun k t => I.xiMK m k.1 t * I.corrTime κm m k.1 t)
+  have h := tfFlux_contDiffOn (n := 2) (fun k t => I.xiMK m k.val t * I.corrTime κm m k.val t)
     (fun t x => diffusionMatrix I hΦ m κm t x)
-    (fun k t x => tfChiW I hΦ m T k.1 t x)
-    (fun k => ((contDiff_xiMK I m k.1).of_le (by norm_num)).mul
-      (Infra.Section3.corrTime_contDiff_two I κm k.1))
+    (fun k t x => tfChiW I hΦ m T k.val t x)
+    (fun k => ((contDiff_xiMK I m k.val).of_le (by norm_num)).mul
+      (Infra.Section3.corrTime_contDiff_two I κm k.val))
     (fun i j => ((tf_diffusion_contDiff I hΦ m κm i j).of_le (by norm_num)).contDiffOn)
-    (fun k j => tf_chiW_contDiffOn I hΦ m hT k.1 j)
+    (fun k j => tf_chiW_contDiffOn I hΦ m hT k.val j)
     (fun t₀ => by
       obtain ⟨S, hS⟩ := tf_active_odd (exists_active_finset I m) t₀
       exact ⟨S, fun k hk t ht => by simp [hS k hk t ht]⟩) i
@@ -204,8 +204,8 @@ theorem tf_normie1Flux_contDiffOn (hΦ : IsStreamSeq I Φ) (m : ℕ) (κm : ℝ)
 /-- The vector inside the (time-only) flux matrix in `R46`. -/
 def tfR46Inner (hΦ : IsStreamSeq I Φ) (m : ℕ) (T : ℝ → Vec 2 → ℝ) (t : ℝ) (x : Vec 2) :
     Vec 2 :=
-  ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t •
-    (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.1) t x)
+  ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t •
+    (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.val) t x)
 
 theorem tf_Gbar_contDiffOn (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ m) {T : ℝ → Vec 2 → ℝ}
     (hT : ContDiffOn ℝ ∞ (fun p : ℝ × Vec 2 => T p.1 p.2) (Set.Ici (0 : ℝ) ×ˢ Set.univ)) :
@@ -225,12 +225,12 @@ theorem tf_R46Inner_contDiffOn (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ m)
   have hvec : ContDiffOn ℝ ∞ (fun p : ℝ × Vec 2 => tfR46Inner I hΦ m T p.1 p.2) tfU :=
     tf_contDiffOn_tsum
       (f := fun (k : {k : ℤ // Odd k}) (p : ℝ × Vec 2) =>
-        I.xiMK m k.1 p.1 • (Gbar I hΦ m T p.1 p.2 - G I hΦ m T (lIdx β I.Λ m k.1) p.1 p.2))
+        I.xiMK m k.val p.1 • (Gbar I hΦ m T p.1 p.2 - G I hΦ m T (lIdx β I.Λ m k.val) p.1 p.2))
       (P := fun k t => I.xiMK m k t = 0) (tf_active_odd (exists_active_finset I m))
       (by intro k q h; simp [h])
       (fun k => contDiffOn_pi.2 fun j => by
         simp only [Pi.smul_apply, smul_eq_mul, Pi.sub_apply]
-        exact ((contDiff_xiMK I m k.1).comp contDiff_fst).contDiffOn.mul
+        exact ((contDiff_xiMK I m k.val).comp contDiff_fst).contDiffOn.mul
           ((contDiffOn_pi.1 (tf_Gbar_contDiffOn I hΦ hm hT) j).sub
             (tf_G_contDiffOn I hΦ m _ hT j)))
   exact contDiffOn_pi.1 hvec j

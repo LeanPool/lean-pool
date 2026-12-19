@@ -47,11 +47,11 @@ theorem se_memL2On_of_continuous {f : Vec 2 → ℝ} (hf : Continuous f) : MemL2
 
 /-- `ξ_{m,k}(t) ≠ 0` for `k` in a finite set. -/
 theorem se_xi_support {β : ℝ} (I : Ingredients β) (m : ℕ) (t : ℝ) :
-    ∃ s : Finset {k : ℤ // Odd k}, s.card ≤ 3 ∧ (∀ q ∈ s, I.xiMK m q.1 t ≠ 0) ∧
-      ∀ q : {k : ℤ // Odd k}, q ∉ s → I.xiMK m q.1 t = 0 := by
+    ∃ s : Finset {k : ℤ // Odd k}, s.card ≤ 3 ∧ (∀ q ∈ s, I.xiMK m q.val t ≠ 0) ∧
+      ∀ q : {k : ℤ // Odd k}, q ∉ s → I.xiMK m q.val t = 0 := by
   classical
   obtain ⟨s, hcard, hs⟩ := sb_odd_support_card I m t
-  refine ⟨s.filter (fun q => I.xiMK m q.1 t ≠ 0), (Finset.card_filter_le _ _).trans hcard,
+  refine ⟨s.filter (fun q => I.xiMK m q.val t ≠ 0), (Finset.card_filter_le _ _).trans hcard,
     fun q hq => (Finset.mem_filter.1 hq).2, fun q hq => ?_⟩
   by_contra hne
   exact hq (Finset.mem_filter.2 ⟨hs q hne, hne⟩)
@@ -59,17 +59,17 @@ theorem se_xi_support {β : ℝ} (I : Ingredients β) (m : ℕ) (t : ℝ) :
 /-- The finite decomposition of `twistie1(t)`. -/
 theorem se_twistie1_eq_sum {β : ℝ} (I : Ingredients β) {Φ : ℕ → ℝ → Vec 2 → ℝ}
     (hΦ : IsStreamSeq I Φ) (m : ℕ) (κ : ℝ) (T : ℝ → Vec 2 → ℝ) (t : ℝ)
-    (s : Finset {k : ℤ // Odd k}) (hs : ∀ q : {k : ℤ // Odd k}, q ∉ s → I.xiMK m q.1 t = 0) :
+    (s : Finset {k : ℤ // Odd k}) (hs : ∀ q : {k : ℤ // Odd k}, q ∉ s → I.xiMK m q.val t = 0) :
     twistie1 I hΦ m κ T t = fun x => ∑ q ∈ s, ∑ j : Fin 2,
-      section5SlowChoice1 I hΦ m κ T q.1 t j x * I.chiTilde hΦ m κ q.1 t x j := by
+      section5SlowChoice1 I hΦ m κ T q.val t j x * I.chiTilde hΦ m κ q.val t x j := by
   funext x
   unfold twistie1
   have hterm : ∀ q : {k : ℤ // Odd k},
-      I.xiMK m q.1 t * vecDot (I.chiTilde hΦ m κ q.1 t x)
-        ((flowGradK I hΦ m q.1 t x).mulVec
+      I.xiMK m q.val t * vecDot (I.chiTilde hΦ m κ q.val t x)
+        ((flowGradK I hΦ m q.val t x).mulVec
           (gradDiv (fun s y =>
             (I.Kmat κ m s + I.sMat hΦ m κ s y).mulVec (spaceGrad (T s) y)) t x)) =
-      ∑ j : Fin 2, section5SlowChoice1 I hΦ m κ T q.1 t j x * I.chiTilde hΦ m κ q.1 t x j := by
+      ∑ j : Fin 2, section5SlowChoice1 I hΦ m κ T q.val t j x * I.chiTilde hΦ m κ q.val t x j := by
     intro q
     unfold vecDot section5SlowChoice1
     rw [Finset.mul_sum]

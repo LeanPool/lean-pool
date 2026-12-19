@@ -27,22 +27,22 @@ theorem relative_initial_norm_continuous {F : ℝ → Vec 2 → ℝ}
   let Q : Set (Vec 2) := pi univ fun _ : Fin 2 => Icc (0 : ℝ) 1
   have hKclosed : IsClosed K := isClosed_Icc
   let : LocallyCompactSpace K := hKclosed.locallyCompactSpace
-  have hjoint : Continuous (fun p : K × Vec 2 => F p.1.1 p.2) := by
-    have hmap : Continuous (fun p : K × Vec 2 => (p.1.1, p.2)) := by fun_prop
-    exact hF.comp_continuous hmap (fun p => ⟨p.1.2.1, mem_univ _⟩)
+  have hjoint : Continuous (fun p : K × Vec 2 => F p.1.val p.2) := by
+    have hmap : Continuous (fun p : K × Vec 2 => (p.1.val, p.2)) := by fun_prop
+    exact hF.comp_continuous hmap (fun p => ⟨p.1.property.1, mem_univ _⟩)
   have hQcompact : IsCompact Q := isCompact_univ_pi fun _ => isCompact_Icc
-  have hparam : Continuous (fun t : K => ∫ x in Q, F t.1 x ^ 2) :=
+  have hparam : Continuous (fun t : K => ∫ x in Q, F t.val x ^ 2) :=
     continuous_parametric_integral_of_continuous
-      (f := fun (t : K) (x : Vec 2) => F t.1 x ^ 2)
+      (f := fun (t : K) (x : Vec 2) => F t.val x ^ 2)
       (by
-        change Continuous (fun p : K × Vec 2 => F p.1.1 p.2 ^ 2)
+        change Continuous (fun p : K × Vec 2 => F p.1.val p.2 ^ 2)
         exact hjoint.pow 2) hQcompact
   have hcube : unitCube =ᵐ[(volume : Measure (Vec 2))] Q := by
     simpa [volume_pi, unitCube, Q] using
       (Measure.univ_pi_Ioo_ae_eq_Icc
         (f := fun _ : Fin 2 => (0 : ℝ)) (g := fun _ : Fin 2 => (1 : ℝ)))
-  have heq : (fun t : K => ∫ x in Q, F t.1 x ^ 2) =
-      fun t => l2NormSq (F t.1) := by
+  have heq : (fun t : K => ∫ x in Q, F t.val x ^ 2) =
+      fun t => l2NormSq (F t.val) := by
     funext t
     exact setIntegral_congr_set hcube.symm
   rw [heq] at hparam

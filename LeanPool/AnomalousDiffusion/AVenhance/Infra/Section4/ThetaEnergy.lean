@@ -496,8 +496,6 @@ theorem theta_forced_classical_energy_pairing
   have hdrift := theta_stream_drift_pairing_zero hφslice hφper hu huper
   have hlap := theta_laplacian_pairing hu huper
   have hgrad := ThetaEnergy.theta_spaceGrad_contDiff hu
-  have hgrad0 := contDiff_pi.mp hgrad 0
-  have hgrad1 := contDiff_pi.mp hgrad 1
   have hF0 := contDiff_pi.mp hF 0
   have hF1 := contDiff_pi.mp hF 1
   have hdotFormula :
@@ -565,56 +563,6 @@ theorem theta_forced_classical_energy_pairing
       (ThetaEnergy.theta_continuous_spaceGrad_coord hF1 1)
   have hsourceCont : Continuous (fun x =>
       u t x * AVenhance.vecDiv (F t) x) := hu.continuous.mul hdivCont
-  have hleft0 : IntegrableOn
-      (fun x => u t x * deriv (fun s => u s x) t) AVenhance.unitCube := by
-    have hsumCont : Continuous (fun x =>
-        κ * (u t x * AVenhance.spaceLap (u t) x) -
-          u t x * vecDot (AVenhance.streamVel φ t x) (AVenhance.spaceGrad (u t) x) +
-          u t x * AVenhance.vecDiv (F t) x) := by
-      exact ((continuous_const.mul (hu.continuous.mul
-        (by
-          have hlapCont : Continuous (AVenhance.spaceLap (u t)) := by
-            unfold AVenhance.spaceLap
-            apply continuous_finsetSum
-            intro i hi
-            exact ThetaEnergy.theta_continuous_spaceGrad_coord
-              (contDiff_pi.mp hgrad i) i
-          exact hlapCont))).sub (hu.continuous.mul hdotCont)).add hsourceCont
-    have heq : (fun x => u t x * deriv (fun s => u s x) t) = fun x =>
-        κ * (u t x * AVenhance.spaceLap (u t) x) -
-          u t x * vecDot (AVenhance.streamVel φ t x) (AVenhance.spaceGrad (u t) x) +
-          u t x * AVenhance.vecDiv (F t) x := by
-      funext x
-      have h := hpde x
-      linear_combination (u t x) * h
-    rw [heq]
-    exact ThetaEnergy.theta_integrableOn_unitCube hsumCont
-  have hgradSqInt : IntegrableOn
-      (fun x => vecNormSq (AVenhance.spaceGrad (u t) x)) AVenhance.unitCube := by
-    have hnorm : (fun x => vecNormSq (AVenhance.spaceGrad (u t) x)) = fun x =>
-        (AVenhance.spaceGrad (u t) x 0) ^ 2 +
-          (AVenhance.spaceGrad (u t) x 1) ^ 2 := by
-      funext x
-      simp [vecNormSq, vecDot, Fin.sum_univ_two, pow_two]
-    rw [hnorm]
-    exact (ThetaEnergy.theta_integrableOn_unitCube (hgrad0.continuous.pow 2)).add
-      (ThetaEnergy.theta_integrableOn_unitCube (hgrad1.continuous.pow 2))
-  have hfluxInt : IntegrableOn
-      (fun x => vecDot (AVenhance.spaceGrad (u t) x) (F t x)) AVenhance.unitCube := by
-    have hdot : Continuous (fun x =>
-        AVenhance.spaceGrad (u t) x 0 * F t x 0 +
-          AVenhance.spaceGrad (u t) x 1 * F t x 1) := by
-      exact ((continuous_apply (0 : Fin 2)).comp hgrad.continuous).mul
-          ((continuous_apply (0 : Fin 2)).comp hF.continuous) |>.add
-        (((continuous_apply (1 : Fin 2)).comp hgrad.continuous).mul
-          ((continuous_apply (1 : Fin 2)).comp hF.continuous))
-    have heq : (fun x => vecDot (AVenhance.spaceGrad (u t) x) (F t x)) =
-        fun x => AVenhance.spaceGrad (u t) x 0 * F t x 0 +
-          AVenhance.spaceGrad (u t) x 1 * F t x 1 := by
-      funext x
-      simp [vecDot, Fin.sum_univ_two]
-    rw [heq]
-    exact ThetaEnergy.theta_integrableOn_unitCube hdot
   have hsourceInt : IntegrableOn
       (fun x => u t x * AVenhance.vecDiv (F t) x) AVenhance.unitCube :=
     ThetaEnergy.theta_integrableOn_unitCube hsourceCont

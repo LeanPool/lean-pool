@@ -87,12 +87,12 @@ theorem sd_tw4ND_time_bound (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 2 ≤ m) {�
       k₀ ^ 2 * vecNormSq (V₀ x) + k₁ ^ 2 * (vecNormSq (V₁ x) + vecNormSq (V₂ x)))
     (hflux : ∀ x, vecNormSq (twistie4Flux I hΦ m κm T t x) ≤ cf ^ 2 * vecNormSq (V₀ x))
     (hCf : 0 ≤ Cf) (hr : 0 < r)
-    (hder : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.1 t ≠ 0 → ∀ a j : Fin 2,
+    (hder : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.val t ≠ 0 → ∀ a j : Fin 2,
       HasCoordinateAnalyticL2Bounds (fun x =>
-        ((section5SlowChoice2 I hΦ m κm T k.1 t a j (I.xFlow hΦ m (lIdx β I.Λ m k.1) t x) : ℝ) : ℂ))
+        ((section5SlowChoice2 I hΦ m κm T ↑k t a j (I.xFlow hΦ m (lIdx β I.Λ m ↑k) t x) : ℝ) : ℂ))
         Cf r)
-    (hnear : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.1 t ≠ 0 →
-      FlowDerivativeNearIdentity (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m k.1) t))
+    (hnear : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.val t ≠ 0 →
+      FlowDerivativeNearIdentity (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m k.val) t))
     (hNr : 2 ≤ r * (ergodicFrequency β I.Λ m : ℝ)) :
     hMinusOneNorm (Integration.centerCell (twistie4ND I hΦ m κm T t)) ≤
       ENNReal.ofReal
@@ -146,12 +146,12 @@ theorem sd_tw5ND_time_bound (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 2 ≤ m) {�
       k₀ ^ 2 * vecNormSq (V₀ x) + k₁ ^ 2 * (vecNormSq (V₁ x) + vecNormSq (V₂ x)))
     (hflux : ∀ x, vecNormSq (twistie5Flux I hΦ m κm T t x) ≤ cf ^ 2 * vecNormSq (V₀ x))
     (hCf : 0 ≤ Cf) (hr : 0 < r)
-    (hder : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.1 t ≠ 0 → ∀ a j : Fin 2,
+    (hder : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.val t ≠ 0 → ∀ a j : Fin 2,
       HasCoordinateAnalyticL2Bounds (fun x =>
-        ((section5SlowChoice3 I hΦ m T k.1 t a j (I.xFlow hΦ m (lIdx β I.Λ m k.1) t x) : ℝ) : ℂ))
+        ((section5SlowChoice3 I hΦ m T ↑k t a j (I.xFlow hΦ m (lIdx β I.Λ m ↑k) t x) : ℝ) : ℂ))
         Cf r)
-    (hnear : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.1 t ≠ 0 →
-      FlowDerivativeNearIdentity (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m k.1) t))
+    (hnear : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.val t ≠ 0 →
+      FlowDerivativeNearIdentity (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m k.val) t))
     (hNr : 2 ≤ r * (ergodicFrequency β I.Λ m : ℝ)) :
     hMinusOneNorm (Integration.centerCell (twistie5ND I hΦ m κm T t)) ≤
       ENNReal.ofReal
