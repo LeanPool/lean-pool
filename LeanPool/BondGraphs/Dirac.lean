@@ -36,8 +36,8 @@ van der Schaft–Jeltsema, *Port-Hamiltonian Systems Theory: An Introductory Ove
 * `isDirac_iff_le_orth_and_finrank`: in finite dimension, `D` is Dirac exactly when it is
   isotropic and `dim D = dim E`;
 * `IsDirac.eq_of_le`: a Dirac structure is maximal among isotropic subspaces;
-* `orth_prod`, `isDirac_prod_iff`: `K × L` (flows in `K`, efforts in `L`) is Dirac exactly
-  when `L = Kᗮ` (*Kirchhoff-type* Dirac structures);
+* `orth_prod` computes the power orthogonal of `K × L`. In finite dimension,
+  `isDirac_prod_iff` says that `K × L` is Dirac exactly when `L = Kᗮ`.
 * `isDirac_flowGraph_iff`, `isDirac_effortGraph_iff`: the graph of a linear map `J`, in either
   direction, is Dirac exactly when `J` is skew-adjoint.
 -/
@@ -280,8 +280,8 @@ theorem prod_eq_prod_iff {K L K' L' : Submodule ℝ E} :
   · rintro ⟨rfl, rfl⟩
     rfl
 
-/-- **Kirchhoff-type Dirac structures.** The subspace with flows in `K` and efforts in `L` is a
-Dirac structure exactly when `L` is the orthogonal of `K`. -/
+/-- **Kirchhoff-type Dirac structures.** In finite dimension, the subspace with flows in `K`
+and efforts in `L` is a Dirac structure exactly when `L` is the orthogonal of `K`. -/
 theorem isDirac_prod_iff [FiniteDimensional ℝ E] (K L : Submodule ℝ E) :
     IsDirac (K.prod L) ↔ L = Kᗮ := by
   unfold IsDirac

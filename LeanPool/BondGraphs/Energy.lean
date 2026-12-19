@@ -44,7 +44,8 @@ resistive elements that dissipate at every time, the energy is nonincreasing
 
 For the energy balance and differential dissipation inequality, see van der Schaft–Jeltsema,
 *Port-Hamiltonian Systems Theory: An Introductory Overview* (2014), §2.5, equation (2.27), and
-§7.1, equation (7.5). Their passivity conclusion also requires a nonnegative storage function.
+Chapter 7, equation (7.5). Their passivity conclusion also requires a nonnegative storage
+function.
 -/
 
 @[expose] public section
