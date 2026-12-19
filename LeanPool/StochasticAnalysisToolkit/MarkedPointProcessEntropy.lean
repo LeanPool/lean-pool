@@ -12,15 +12,12 @@ public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
 /-!
 # Relative entropy of a Girsanov change of measure for marked point processes
 
-# Relative entropy of a Girsanov change of measure for marked point processes
-
-Let `G` be a probability law on `[0, ∞] × E` (the law of the next point `(T, Z)`) whose hazard
-measure `L = L_G` (`markedHazard`) has no atoms, and let `Gʸ` be the law with hazard measure `y L`
-(`hazardLaw`), which is `G` with Jacod's density (`hazardLaw_withDensity_eq_withDensity`). With
-`Sʸ(t) = Gʸ(T > t) = e^{-(y L)([0, t) × E)}`, this file computes the relative entropy
-(Kullback–Leibler divergence, Mathlib's `InformationTheory.klDiv`, valued in `[0, ∞]`) of `Gʸ`
-with respect to `G` when `ε ≤ y ≤ C` for constants `0 < ε ≤ C < ∞`, and sums these one-point
-entropies along the strata of a marked point process by the chain rule for `klDiv`.
+Let `G` be the law of the next point `(T, Z)` on `[0, ∞] × E`, with atomless time hazard
+`L = L_G` and a fixed mark at infinity. For a measurable density `ε ≤ y ≤ C` with
+`0 < ε ≤ C < ∞`, let `Gʸ` be the law tilted by `y`. Its survival function is
+`Sʸ(t) = Gʸ(T ≥ t) = e^{-(y L)([0, t) × E)}`. This file computes the relative entropy
+`InformationTheory.klDiv` of `Gʸ` with respect to `G` and sums these one-point entropies
+along the strata of a marked point process using the chain rule.
 
 With `φ(u) = u log u - u + 1` (Mathlib's `klFun`), the result is
 `H(Gʸ | G) = ∫ φ(y) Sʸ dL = E_{Gʸ}[∫_{[0, T) × E} φ(y) dL]` for one point, and on `σ(Yₙ)`,
@@ -490,7 +487,7 @@ theorem klDiv_map_mppHist_mppLaw_girsanovKernel [∀ n, IsMarkovKernel (G n)]
       klDiv_compProd_eq_add, ih, Finset.sum_range_succ]
     exact congrArg _ hlast
 
-/-- **Relative entropy of `Pʸ` with respect to `P` on `σ(Yₙ)`** (Jacod 1975, §5): if every
+/-- **Relative entropy of `Pʸ` with respect to `P` on `σ(Yₙ)`.** If every
 `Gₖ(x)` satisfies the hypotheses of Girsanov's theorem for one point and `ε ≤ yₖ ≤ C` with
 `0 < ε`, `C < ∞`, then `H(Pʸ|σ(Yₙ) | P|σ(Yₙ))` equals
 `Eʸ[∑_{k < n} ∫_{[0, Tₖ₊₁) × E} (yₖ log yₖ - yₖ + 1)(Yₖ, ·) dL_{Gₖ(Yₖ)}]`. -/

@@ -12,7 +12,7 @@ public import TauCeti.Probability.Kernel.Composition.MeasureCompProd
 public import TauCeti.Probability.Process.PathLaw.FiniteMarginals
 
 /-!
-# Existence of a marked point process with given compensator (Jacod 1975)
+# Marked point process laws from conditional kernels
 
 Let `E` be a standard Borel space of marks. A *law of a marked point process* is here a
 probability measure `Q` on the sequence space `ℕ → [0, ∞] × E`, read through the coordinates
@@ -36,19 +36,14 @@ gives the law `mppLaw μ₀ G`.
   with given initial law and conditional laws `Gₙ` of the next point.
 * `eq_mppLaw_iff_markedHazard`: with the convention `Zₙ₊₁ = z₀` when `Tₙ₊₁ = ∞`, a law `Q` equals
   `mppLaw μ₀ G` iff its initial law is `μ₀` and the hazard measures of its conditional laws are
-  those of the `Gₙ`: the compensator, written as a functional of the history, determines the law.
-* `existsUnique_mpp_markedHazard`: existence and uniqueness (Jacod 1975, Theorem 3.4): for every
-  initial law and every family of hazard kernels `L_{Gₙ}` coming from kernels `Gₙ` as above, there
-  is exactly one law of a marked point process with this initial law, these hazard kernels, and
-  marks `z₀` at `T = ∞`.
+  those of the `Gₙ`.
+* `existsUnique_mpp_markedHazard`: given an initial law and hazards `L_{Gₙ}` of next-point kernels
+  `Gₙ` as above, there is exactly one marked point process law with these data and with
+  `Zₙ₊₁ = z₀` when `Tₙ₊₁ = ∞`. The uniqueness statement is a form of Jacod's Theorem 3.4.
 * `markedHazard_singleton_prod_le_one`: a hazard measure gives mass at most `1` to every time.
 
-What is not done here is the intrinsic description of the hazard measures: a measure `L` on
-`[0, ∞) × E` is the hazard measure of a probability law on `[0, ∞] × E` iff
-`L({t} × E) ≤ 1` for all `t` and `L([0, t] × E) < ∞` before the first `t` with `L({t} × E) = 1`,
-and the law is then given by the product-integral `G([t, ∞] × E) = ∏_{[0, t)} (1 - L(ds × E))`.
-Here the hazard kernels are parametrised by the laws `Gₙ`, which they determine
-(`restrict_eq_of_markedHazard_eq`).
+The existence statement takes the hazards from the kernels `Gₙ`. Jacod's Theorem 3.6 treats
+existence from conditions on a predictable random measure.
 
 ## References
 
@@ -236,7 +231,7 @@ theorem ae_mppCompensator_eq_mppKernelCompensator [StandardBorelSpace E] [Nonemp
 
 end Compensator
 
-/-- **Existence of a marked point process with given compensator** (Jacod 1975, Theorem 3.4).
+/-- **Compensator identity for the law constructed from next-point kernels.**
 If every `Gₙ(y)` is carried by `{T > Tₙ(y)} ∪ {T = ∞}`, then under `mppLaw G μ₀` the counting
 measure `ξ = ∑ₙ δ_{(Tₙ₊₁, Zₙ₊₁)} 1{Tₙ₊₁ < ∞}` has compensator
 `ν(dt, dz) = ∑ₙ 1{Tₙ < t ≤ Tₙ₊₁} L_{Gₙ(Yₙ)}(dt, dz)`: `E ∫ H dξ = E ∫ H dν` for every
@@ -298,11 +293,10 @@ theorem eq_mppLaw_iff [StandardBorelSpace E] [Nonempty E] [IsProbabilityMeasure 
   rw [hc, ← Measure.map_map (by fun_prop) (hY n), ← Measure.map_map (by fun_prop) (hY n),
     hpre n]
 
-/-- **Existence and uniqueness of a marked point process with given conditional laws** (Jacod
-1975, Theorem 3.4, in terms of the laws of the next point). If every `Gₙ(y)` is carried by
-`{T > Tₙ(y)} ∪ {T = ∞}`, there is exactly one probability law on sequences `(Tₙ, Zₙ)ₙ` whose times
-increase strictly while finite, whose first point has law `μ₀`, and under which the conditional law
-of the next point given the history `Yₙ` is `Gₙ(Yₙ)`. -/
+/-- **Existence and uniqueness of a marked point process with given conditional laws.**
+If every `Gₙ(y)` is carried by `{T > Tₙ(y)} ∪ {T = ∞}`, there is exactly one probability law on
+sequences `(Tₙ, Zₙ)ₙ` whose times increase strictly while finite, whose first point has law `μ₀`,
+and whose conditional law of the next point given `Yₙ` is `Gₙ(Yₙ)` almost surely. -/
 theorem existsUnique_mpp_condDistrib [StandardBorelSpace E] [Nonempty E]
     [IsProbabilityMeasure μ₀] (hG : ∀ n y, ∀ᵐ q ∂(G n y), (y (Fin.last n)).1 < q.1 ∨ q.1 = ⊤) :
     ∃! Q : ProbabilityMeasure (ℕ → ℝ≥0∞ × E),
@@ -357,14 +351,12 @@ theorem eq_mppLaw_iff_markedHazard [StandardBorelSpace E] [Nonempty E] [IsProbab
   exact eq_of_restrict_eq_of_ae_top z₀ (by simp) (restrict_eq_of_markedHazard_eq (by simp) hy)
     hzy (hGz n y)
 
-/-- **Existence and uniqueness of a marked point process with given compensator** (Jacod 1975,
-Theorem 3.4). Let `μ₀` be a probability law on
-`[0, ∞] × E` and `Gₙ` Markov kernels from histories to `[0, ∞] × E`, each `Gₙ(y)` carried by
-`{T > Tₙ(y)} ∪ {T = ∞}` and putting the mark `z₀` at `T = ∞`. There is exactly one probability
-law `Q` on sequences `(Tₙ, Zₙ)ₙ` such that the times increase strictly while finite, the mark is
-`z₀` at `T = ∞`, `(T₀, Z₀)` has law `μ₀`, and the compensator is
-`∑ₙ 1{Tₙ < t ≤ Tₙ₊₁} L_{Gₙ(Yₙ)}(dt, dz)`, that is, the hazard measures of the conditional laws of
-the next point are the `L_{Gₙ}`. -/
+/-- **Existence and uniqueness from the hazards of given next-point kernels.**
+Let `μ₀` be a probability law and `Gₙ` Markov kernels from histories to `[0, ∞] × E`.
+Assume each `Gₙ(y)` is carried by `{T > Tₙ(y)} ∪ {T = ∞}` and puts mark `z₀` at `T = ∞`.
+There is exactly one probability law `Q` with initial law `μ₀` whose times increase strictly
+while finite, with `Zₙ₊₁ = z₀` whenever `Tₙ₊₁ = ∞`, almost surely, and whose conditional law of
+the next point has hazard `L_{Gₙ}` for almost every history. -/
 theorem existsUnique_mpp_markedHazard [StandardBorelSpace E] [Nonempty E]
     [IsProbabilityMeasure μ₀] (z₀ : E)
     (hG : ∀ n y, ∀ᵐ q ∂(G n y), (y (Fin.last n)).1 < q.1 ∨ q.1 = ⊤)

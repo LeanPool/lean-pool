@@ -26,9 +26,10 @@ likelihood ratio on `σ(Yₙ)`, `Yₙ = (Tᵢ, Zᵢ)_{i ≤ n}`, is
 
 `Lₙ = ∏_{k = 1}^{n} φ(Tₖ, Zₖ) · exp(-∫_{(T₀, Tₙ] × E} (φ(s, z) - 1) ds ν(dz))`.
 
-The last part proves the pathwise Doléans-Dade equation `dL = L₋ d(ξ - Λ)` satisfied by this
-product: for a counting measure with finitely many marked jumps and a locally integrable drift,
-`L(T) = 1 + ∑_{tₖ ≤ T} L(tₖ-) (jₖ - 1) - ∫_0^T L(s) a(s) ds`.
+The last part proves the pathwise Doléans-Dade identity for the likelihood product along
+a finite sequence of strictly increasing positive jump times. In the marked case the identity
+corresponds to `dL = L₋ (φ - 1) d(ξ - Λ)` with `Λ = dt ⊗ ν`. The proof evaluates the jump
+coefficients by the product up to each jump and writes the drift as a Lebesgue integral.
 
 ## Main results
 
@@ -48,15 +49,16 @@ product: for a counting measure with finitely many marked jumps and a locally in
   process**: the law of `Yₙ` under the process with compensator `φ(t, z) dt ν(dz)` has density
   `poissonGirsanovDensity ν φ n` with respect to its law under the Poisson process.
 * `mppKernelCompensator_girsanovKernel_poissonMPPKernel`: the compensator of that process is
-  `∑ₙ 1{Tₙ < t ≤ Tₙ₊₁} φ(t, z) dt ν(dz)`; `eq_mppLaw_girsanovKernel_poissonMPPKernel_iff`: it is the
-  only law with this compensator and initial law.
+  `∑ₙ 1{Tₙ < t ≤ Tₙ₊₁} φ(t, z) dt ν(dz)`.
+* `eq_mppLaw_girsanovKernel_poissonMPPKernel_iff`: the initial law and the tilted next-point
+  hazards determine the law when subsequent points at infinity use the fixed mark.
 * `exp_neg_intervalIntegral_eq`: `e^{-∫_u^v a} = 1 - ∫_u^v e^{-∫_u^s a} a(s) ds` for an
   integrable `a`.
 * `doleansDadeExp_eq`, `doleansDadeExp_marked_eq`: the pathwise Doléans-Dade equation for
   `L(T) = ∏_{tₖ ≤ T} jₖ · e^{-∫_0^T a}`, and its marked form with `jₖ = φ(tₖ, zₖ)` and
   `a(s) = ∫_E (φ(s, z) - 1) ν(dz)`.
 
-The density `poissonGirsanovDensity` is the likelihood ratio of a marked Poisson process with
+The density `poissonGirsanovDensity` is the likelihood ratio of the tilted marked process with
 respect to the marked Poisson process of intensity `dt ⊗ ν` (Jacod 1975, §5), taken on `σ(Yₙ)`
 rather than on a fixed time interval.
 
@@ -680,9 +682,9 @@ theorem intervalIntegrable_doleansDadeExp_mul {a : ℝ → ℝ}
 `0 < t₀ < t₁ < ⋯` be jump times with jump factors `jₖ`, and let
 `L(s) = ∏_{k < m, tₖ ≤ s} jₖ · exp(-∫_0^s a)` (`doleansDadeExp`). Then for `T ≥ 0`
 `L(T) = 1 + ∑_{k < m, tₖ ≤ T} L(tₖ-) (jₖ - 1) - ∫_0^T L(s) a(s) ds`, where
-`L(tₖ-) := ∏_{i < k} jᵢ · exp(-∫_0^{tₖ} a)` (the left limit of `L` at `tₖ`; this identification
-is not formalised). This is the pathwise form of `dL = L₋ d(ξ - Λ)` for the counting measure
-`ξ = ∑ₖ δ_{tₖ}` weighted by `jₖ - 1` and the drift `Λ(ds) = a(s) ds`. -/
+`L(tₖ-) := ∏_{i < k} jᵢ · exp(-∫_0^{tₖ} a)` gives the explicit coefficient at each jump.
+The jump sum uses weights `jₖ - 1` on the counting measure `ξ = ∑ₖ δ_{tₖ}`, and the drift
+integral uses `a(s) ds`. -/
 theorem doleansDadeExp_eq {a : ℝ → ℝ} (ha : ∀ u v, IntervalIntegrable a volume u v)
     {t : ℕ → ℝ} (ht : StrictMono t) (ht0 : 0 < t 0) (j : ℕ → ℝ) (m : ℕ) {T : ℝ} (hT : 0 ≤ T) :
     doleansDadeExp t j a m T = 1 +

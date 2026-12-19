@@ -187,7 +187,7 @@ theorem markedSurvival_eq_add (G : Measure (ℝ≥0∞ × E)) {a b : ℝ≥0∞}
     not_le.2 ht.2 ht').set_prod_left _ _)
     (measurableSet_Ici.prod MeasurableSet.univ), ← union_prod, Ico_union_Ici_eq_Ici hab]
 
-/-- **The hazard measure determines the law.** Two finite measures on `[0, ∞] × E` with the
+/-- **Uniqueness of the law on finite times.** Two finite measures on `[0, ∞] × E` with the
 same total mass and the same hazard measure agree on `[0, ∞) × E`. -/
 theorem restrict_eq_of_markedHazard_eq {G G' : Measure (ℝ≥0∞ × E)} [IsFiniteMeasure G]
     [IsFiniteMeasure G'] (hmass : G univ = G' univ) (hL : markedHazard G = markedHazard G') :
@@ -673,13 +673,10 @@ theorem measurable_snoc_prod (n : ℕ) :
     simp only [Fin.snoc_castSucc]
     exact (measurable_pi_apply j).comp measurable_fst
 
-/-- **The compensator determines the law** (Jacod 1975, Theorem 3.4).
-Let `P`, `P'` be two probability measures under which
-`(Tₙ, Zₙ)` is a marked point process with the same initial law of `(T₀, Z₀)`, with the
-convention `Zₙ₊₁ = z₀` when `Tₙ₊₁ = ∞`. If the hazard measures of the conditional laws of the
-next point agree, `L_{Gₙ(y)} = L_{G'ₙ(y)}` for almost every history `y` (that is, the
-compensators agree as functionals of the history), then the histories `(Tᵢ, Zᵢ)_{i ≤ n}` have
-the same law under `P` and `P'` for every `n`. -/
+/-- **Next-point hazards determine the finite-dimensional laws** (cf. Jacod 1975, Theorem 3.4).
+Suppose `P` and `P'` give `(T₀, Z₀)` the same law, and under both measures `Zₙ₊₁ = z₀` whenever
+`Tₙ₊₁ = ∞` almost surely. If the conditional laws of the next point have the same hazard measures
+for almost every history under `P`, then each finite history has the same law under `P` and `P'`. -/
 theorem map_mppHist_eq_of_markedHazard_eq [StandardBorelSpace E] [Nonempty E]
     {P P' : Measure Ω} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
     (hT : ∀ n, Measurable (T n)) (hZ : ∀ n, Measurable (Z n)) (z₀ : E)
@@ -737,7 +734,7 @@ theorem map_mppHist_eq_of_markedHazard_eq [StandardBorelSpace E] [Nonempty E]
       exact mppHist_succ n ω
     rw [hsucc P, hsucc P', ← hcomp P, ← hcomp P', Measure.compProd_congr hGG, ih]
 
-/-- **The compensator determines the law of the whole process.** Under the hypotheses of
+/-- **Next-point hazards determine the law of the whole process.** Under the hypotheses of
 `map_mppHist_eq_of_markedHazard_eq`, the sequence `(Tₙ, Zₙ)ₙ` has the same law under `P` and
 `P'`. -/
 theorem map_mpp_eq_of_markedHazard_eq [StandardBorelSpace E] [Nonempty E]

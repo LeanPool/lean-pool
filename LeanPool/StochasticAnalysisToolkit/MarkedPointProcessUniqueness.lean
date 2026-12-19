@@ -16,13 +16,9 @@ Let `T₀ ≤ T₁ ≤ ⋯` be points in `[0, ∞]`, strictly increasing while f
 standard Borel space, histories `Yₙ = (Tᵢ, Zᵢ)_{i ≤ n}`, counting measure
 `ξ = ∑ₙ δ_{(Tₙ₊₁, Zₙ₊₁)} 1{Tₙ₊₁ < ∞}` and Jacod's compensator `ν` (`mppCompensator`).
 `lintegral_mppCounting_eq_lintegral_mppCompensator_of_predictable` shows that `ν` satisfies
-`E ∫ H dξ = E ∫ H dν` for every predictable `H ≥ 0`. This file proves the uniqueness half of
-Jacod's Theorem 2.1: `ν` is the only predictable random measure with this property, up to a null
-set.
-
-A predictable random measure is described here by its strata: `ν'` puts no mass outside
-`⋃ₙ (Tₙ, Tₙ₊₁] × E`, and on `(Tₙ, Tₙ₊₁] × E` it agrees with `κ'ₙ(Yₙ)` for an s-finite kernel
-`κ'ₙ` of the history. No finiteness assumption on `ν'` is needed.
+`E ∫ H dξ = E ∫ H dν` for every predictable `H ≥ 0`. This file proves a form of uniqueness from
+Jacod's Theorem 2.1. The competing measure `ν'` is carried by `⋃ₙ (Tₙ, Tₙ₊₁] × E` and agrees on
+each stratum `(Tₙ, Tₙ₊₁] × E` with `κ'ₙ(Yₙ)` for an s-finite kernel `κ'ₙ` of the history.
 
 The proof tests the compensator property with the predictable integrands
 `1{Tₙ < t ≤ Tₙ₊₁} h(Yₙ, t, z)`. Conditioning on `Yₙ = y`, with `G_y` the conditional law of the
@@ -38,7 +34,7 @@ surely.
   the converse of `lintegral_dirac_eq_lintegral_markedHazard`.
 * `measurable_predictable_indicator_mppHist`: the integrands `1{Tₙ < t ≤ Tₙ₊₁} h(Yₙ, t, z)` are
   predictable.
-* `ae_eq_mppCompensator_of_isCompensator`: a predictable random measure `ν'` with
+* `ae_eq_mppCompensator_of_isCompensator`: a random measure `ν'` of the form above with
   `E ∫ H dξ = E ∫ H dν'` for every predictable `H ≥ 0` equals `ν` almost surely.
 
 ## References
@@ -453,9 +449,9 @@ theorem pairwise_disjoint_Ioc_mppTime {ω : Ω} (hω : ω ∈ mppIncreasing T) :
 variable [StandardBorelSpace E] [Nonempty E]
 
 /-- **Uniqueness of the compensator of a marked point process** (Jacod 1975, Theorem 2.1).
-Let `T₀ ≤ T₁ ≤ ⋯` be increasing for every outcome, marks `Zₙ` in a standard Borel space,
-`ξ` the counting measure and `ν` Jacod's compensator. Let `ν'` be a predictable random measure
-in the following sense: almost surely, `ν'` puts no mass outside `⋃ₙ (Tₙ, Tₙ₊₁] × E`, and on each
+Let `T₀ ≤ T₁ ≤ ⋯` be strictly increasing while finite for every outcome, with marks `Zₙ` in a
+standard Borel space, counting measure `ξ` and compensator `ν`. Suppose that almost surely,
+`ν'` puts no mass outside `⋃ₙ (Tₙ, Tₙ₊₁] × E` and on each
 `(Tₙ, Tₙ₊₁] × E` it agrees with `κ'ₙ(Yₙ)` for an s-finite kernel `κ'ₙ` of the history. If
 `E ∫ H dξ = E ∫ H dν'` for every predictable `H ≥ 0`, then `ν' = ν` almost surely. -/
 theorem ae_eq_mppCompensator_of_isCompensator {P : Measure Ω} [IsFiniteMeasure P]

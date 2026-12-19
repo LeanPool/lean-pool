@@ -51,19 +51,19 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   polynomials in centred independent Bernoulli variables, and the Harris inequality for product
   Bernoulli measures as a corollary of Mathlib's FKG inequality. The toolkit also proves Stein's
   characterization of the standard Gaussian law by the operator f' - x f on bounded smooth tests.
-  Marked point process files construct, with the Ionescu-Tulcea theorem, the law of a marked point
-  process on [0, ∞] × E with given conditional laws of the next point, and show that the hazard
-  measures of these laws, which give the compensator, determine the law (Jacod's existence and
-  uniqueness theorem). They prove the compensator identity for predictable integrands, that the
-  compensated counting process is a local martingale and every compensated integral of an integrable
-  predictable integrand a martingale, and that the compensator is the only such random measure among
-  those given by kernels on the strata. For a hazard measure L_G without atoms, G([t, ∞] × E) =
-  exp(-L_G([0, t) × E)). Girsanov's theorem multiplies the hazard measures by a predictable density;
-  for the marked Poisson process the density solves the pathwise Doléans-Dade equation, and changes
-  of marks are covered. The relative entropy of two such laws on σ(Y_n) is the sum of the expected
-  relative entropies of the conditional laws of the next point. Supporting files give the
-  compensator of a Poisson random measure for predictable integrands and one direction of Campbell's
-  finiteness criterion.
+  Marked point process files use the Ionescu-Tulcea theorem to construct the law from an initial
+  law and Markov kernels for the next point. With a fixed mark for subsequent points at infinity,
+  the initial law and history-indexed hazards determine the process law, a form of Jacod's
+  uniqueness theorem. The files prove the predictable compensator identity, uniqueness among random
+  measures given by s-finite history kernels on the strata, the local martingale property of the
+  compensated counting process under nonexplosion, and the martingale property of integrable
+  predictable compensated integrals. An atomless time hazard L_G gives survival G([t, ∞] × E) =
+  exp(-L_G([0, t) × E)). For atomless time hazards the files construct admissible Girsanov changes
+  and compute densities on finite histories. They prove the relative entropy formula for these
+  histories when the predictable density is bounded above and away from zero. For finite mark
+  intensity they give the pathwise Doléans-Dade identity for the marked Poisson likelihood product
+  on finite jump sequences. They also treat changes of marks, predictable integration against
+  Poisson random measures, and one direction of Campbell's finiteness criterion.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -543,12 +543,14 @@ main_results:
   informal: Let μ₀ be a probability law on [0, ∞] × E, E standard Borel, and G_n Markov kernels from
     histories (T_i, Z_i)_{i ≤ n} to [0, ∞] × E, each G_n(y) carried by {T > T_n(y)} ∪ {T = ∞} and
     putting the mark z₀ at T = ∞. There is exactly one probability law on sequences (T_n, Z_n) whose
-    times increase strictly while finite, with mark z₀ at T = ∞, initial law μ₀, and conditional
-    laws of the next point given the history having the hazard measures L_{G_n}.
+    times increase strictly while finite, with initial law μ₀ and with Z_{n+1} = z₀ whenever
+    T_{n+1} = ∞, almost surely. For each n, the conditional law of the next point has hazard measure
+    L_{G_n} for almost every history.
   source_ref: 'J. Jacod, Multivariate point processes: predictable projection, Radon–Nikodym
     derivatives, representation of martingales, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31
-    (1975), 235–253, doi:10.1007/BF00536010, Theorem 3.4. Existence uses Mathlib''s Ionescu-Tulcea
-    measure; uniqueness is stated for the hazard measures, which the compensator determines.'
+    (1975), 235–253, doi:10.1007/BF00536010, Theorem 3.4 for uniqueness. The Lean existence
+    statement starts with Markov kernels for the next point and uses the Ionescu-Tulcea theorem.
+    Jacod treats existence from a predictable projection in Theorem 3.6.'
 - declaration: ProbabilityTheory.MarkedPointProcess.martingale_mppCompensatedIntegral
   informal: Let (T_n, Z_n) be a marked point process with strictly increasing finite times, marks in
     a standard Borel space, counting measure ξ and compensator ν = ∑_n 1{T_n < t ≤ T_{n+1}}
@@ -569,24 +571,30 @@ main_results:
     (1975), 235–253, doi:10.1007/BF00536010, Theorem 2.1 (uniqueness of the dual predictable
     projection), for random measures given by kernels on the strata.'
 - declaration: ProbabilityTheory.MarkedPointProcess.eq_mppLaw_girsanovKernel_iff
-  informal: Let P be the law of the marked point process with conditional laws G_n and initial law
-    μ₀, and y_n ≥ 0 a measurable density such that each G_n^y, the law with hazard measure y_n
-    L_{G_n}, is a probability measure carried by later times. A probability law Q with mark z₀ at T
-    = ∞ is the law built from the G_n^y iff its initial law is μ₀ and the hazard measures of its
-    conditional laws of the next point are y_n L_{G_n}, i.e. its compensator is y ν.
+  informal: Let E be a nonempty standard Borel mark space, G_n Markov kernels for the next point,
+    μ₀ an initial probability law, and y_n ≥ 0 measurable. For each history x, suppose L_{G_n(x)}
+    has no time atoms, G_n(x) puts mark z₀ at infinity, and the tilted hazard y_n(x, ·) L_{G_n(x)}
+    has finite cumulative mass before every finite time. Its total mass is infinite whenever
+    G_n(x) gives no mass to infinity. Among probability laws Q with Z_{n+1} = z₀ whenever
+    T_{n+1} = ∞ almost surely, the law constructed from the tilted kernels is characterized by
+    initial law μ₀ and these tilted hazards for the conditional next-point laws, for almost
+    every history under Q.
   source_ref: 'J. Jacod, Multivariate point processes: predictable projection, Radon–Nikodym
     derivatives, representation of martingales, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31
     (1975), 235–253, doi:10.1007/BF00536010, Sections 4 and 5 (Girsanov''s theorem for multivariate
     point processes), stated with the explicit conditional laws of the next point.'
 - declaration: ProbabilityTheory.MarkedPointProcess.klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum
-  informal: With P = mppLaw G μ₀ and P^y = mppLaw G^y μ₀, and a density y with ε ≤ y ≤ C for some 0
-    < ε ≤ C < ∞, the relative entropy of the laws of the history Y_n = (T_i, Z_i)_{i ≤ n} is
+  informal: Let P and P^y have common initial law μ₀ and next-point Markov kernels G_k and their
+    Girsanov tilts G_k^y. Assume E has measurable singletons and each tilt satisfies
+    GirsanovAdmissible at every history, including atomless time hazards and a fixed mark at
+    infinity. If the measurable density y satisfies 0 < ε ≤ y ≤ C < ∞, the relative entropy
+    of the laws of Y_n = (T_i, Z_i)_{i ≤ n} is
     KL(P^y|σ(Y_n) ‖ P|σ(Y_n)) = ∑_{k < n} E^y ∫_{[0, T_{k+1}) × E} (y log y - y + 1) dL_{G_k(Y_k)}.
   source_ref: 'J. Jacod, Multivariate point processes: predictable projection, Radon–Nikodym
     derivatives, representation of martingales, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31
     (1975), 235–253, doi:10.1007/BF00536010, Section 5, for the density; S. Kullback and R. A.
     Leibler, On information and sufficiency, Ann. Math. Statist. 22 (1951), 79–86,
-    doi:10.1214/aoms/1177729694, for the relative entropy and the chain rule.'
+    doi:10.1214/aoms/1177729694, for relative entropy.'
 - declaration: ProbabilityTheory.MarkedPointProcess.exp_neg_intervalIntegral_eq
   informal: For a function a integrable on [u, v] and A(s) = ∫_u^s a, e^{-A(v)} = 1 - ∫_u^v
     e^{-A(s)} a(s) ds; a need not be continuous or of constant sign.

@@ -14,20 +14,22 @@ public import TauCeti.MeasureTheory.Measure.WithDensity
 /-!
 # Girsanov's theorem for marked point processes (Jacod 1975)
 
-Let `G` be a probability law on `[0, ∞] × E` (the law of the next point `(T, Z)`), with hazard
-measure `L = L_G` (`markedHazard`), and let `y ≥ 0` be measurable on `[0, ∞] × E`. This file
-builds the law `Gʸ` whose hazard measure is `y L`, computes its density with respect to `G`
-(Jacod's formula), and assembles these one-point densities into the likelihood ratio of two marked
-point processes on `σ(Yₙ)`, `Yₙ = (Tᵢ, Zᵢ)_{i ≤ n}`, for a predictable factor `y` given on the
-`n`-th stratum by `yₙ(Yₙ, t, z)`.
+Let `G` be the law of the next point `(T, Z)` on `[0, ∞] × E` and `L = L_G` its hazard measure.
+For an admissible measurable factor `y ≥ 0`, this file constructs a tilted law, computes its
+density with respect to `G`, and assembles those densities into the likelihood ratio on `σ(Yₙ)`.
+Here `Yₙ = (Tᵢ, Zᵢ)_{i ≤ n}` and the factor on the `n`-th stratum is `yₙ(Yₙ, t, z)`.
 
-The construction assumes that the hazard measures have no atoms in time. With
-`Λ(t) = μ([0, t) × E)` and `S(t) = e^{-Λ(t)}` (`hazardSurvival`, with `e^{-∞} = 0`), the law with
-hazard measure `μ` is `S(t) μ(dt, dz)` plus the mass `S(∞)` at `(∞, z₀)` (`hazardLaw`). The key
+Admissibility requires that the hazard have no time atoms, that `G` use a fixed mark at infinity,
+and that the tilted hazard have infinite total mass whenever `G` has no mass at infinity.
+Each finite time with finite cumulative tilted hazard must have a right neighbourhood of
+finite cumulative tilted hazard.
+
+With `Λ(t) = μ([0, t) × E)` and `S(t) = e^{-Λ(t)}` (`hazardSurvival`, with `e^{-∞} = 0`), the law
+with hazard measure `μ` is `S(t) μ(dt, dz)` plus the mass `S(∞)` at `(∞, z₀)` (`hazardLaw`). The key
 fact is the exponential formula `∫_{[0, t)} e^{-Λ} dΛ + e^{-Λ(t)} = 1` for an atomless time
 measure, proved by pushing the measure forward by its distribution function onto Lebesgue measure.
-It needs that every time of finite cumulative hazard has a right neighbourhood of finite cumulative
-hazard; this holds when `y` is bounded or when `y L` is finite on bounded time intervals.
+The right-neighbourhood condition holds when `y` is bounded or when `y L` is finite on bounded
+time intervals.
 
 ## Main results
 
@@ -37,9 +39,9 @@ hazard; this holds when `y` is bounded or when `y L` is finite on bounded time i
   is a probability law with survival function `e^{-Λ}` and hazard measure `μ` where `Λ < ∞`
   (everywhere if `μ` is finite on bounded intervals, `markedHazard_hazardLaw_of_lt_top`).
 * `markedSurvival_eq_expNeg`, `hazardLaw_markedHazard`: if `L_G` has no atoms,
-  `G([t, ∞] × E) = e^{-L_G([0, t) × E)}` and `G` is the law with hazard measure `L_G`.
+  `G([t, ∞] × E) = e^{-L_G([0, t) × E)}`. With a fixed mark at infinity, `hazardLaw` recovers `G`.
 * `hazardLaw_withDensity_eq_withDensity`, `lintegral_hazardLaw_withDensity`: **Girsanov's theorem
-  for one point**: the law `Gʸ` with hazard measure `y L_G` is `G` with density
+  for one point**: the admissible tilted law `Gʸ` is `G` with density
   `markedGirsanovDensity G y`, equal to `y(t, z) Sʸ(t) / S(t)` for `t < ∞` and `Sʸ(∞) / S(∞)` at
   `t = ∞`.
 * `markedGirsanovDensity_eq_mul_exp`: Jacod's formula
@@ -48,8 +50,11 @@ hazard; this holds when `y` is bounded or when `y L` is finite on bounded time i
   marked point processes**: on `σ(Yₙ)`, the law `Pʸ` built from the kernels `Gʸₙ` has density
   `Lₙ(Yₙ) = ∏_{k < n} dGʸₖ(Yₖ)/dGₖ(Yₖ) (Tₖ₊₁, Zₖ₊₁)` with respect to `P` (`mppGirsanovDensity`).
 * `map_mppHist_mppLaw_girsanovKernel_absolutelyContinuous`: `Pʸ ≪ P` on `σ(Yₙ)`.
-* `lintegral_mppCounting_eq_lintegral_girsanov`: the compensator of `Pʸ` is `y ν`.
-* `eq_mppLaw_girsanovKernel_iff`: `Pʸ` is the only law with initial law `μ₀` and compensator `y ν`.
+* `lintegral_mppCounting_eq_lintegral_girsanov`: for later-time kernels with tilted cumulative
+  hazards finite at every finite time, the stratum integrands satisfy the compensator identity
+  for `y ν`.
+* `eq_mppLaw_girsanovKernel_iff`: with this finiteness hypothesis, the initial law and the
+  tilted next-point hazards characterize `Pʸ` among laws with the fixed mark at infinity.
 
 ## References
 
@@ -1050,8 +1055,10 @@ theorem mppKernelCompensator_girsanovKernel [∀ n, IsMarkovKernel (G n)]
   funext n
   rw [markedHazard_girsanovKernel_apply (G n) (hy n) (hadm n _) (hfin n _)]
 
-/-- **Girsanov's theorem: compensator of `Pʸ`** (Jacod 1975, §5). Under `Pʸ = mppLaw Gʸ μ₀`,
-`Eʸ ∫ H dξ = Eʸ ∫ H y dν` for every `H(ω, t, z) = ∑ₙ 1{Tₙ < t ≤ Tₙ₊₁} hₙ(Yₙ(ω), t, z)`, where
+/-- **Compensator identity under the Girsanov change.** Suppose the next-point kernels are
+carried by later times or infinity and the admissible tilted hazards have finite cumulative
+mass at every finite time. Then `Eʸ ∫ H dξ = Eʸ ∫ H y dν` for the stratum integrands
+`H(ω, t, z) = ∑ₙ 1{Tₙ < t ≤ Tₙ₊₁} hₙ(Yₙ(ω), t, z)`, where
 `y dν = ∑ₙ 1{Tₙ < t ≤ Tₙ₊₁} yₙ(Yₙ, t, z) L_{Gₙ(Yₙ)}(dt, dz)`. -/
 theorem lintegral_mppCounting_eq_lintegral_girsanov [StandardBorelSpace E] [Nonempty E]
     [∀ n, IsMarkovKernel (G n)] {μ₀ : Measure (ℝ≥0∞ × E)} [IsProbabilityMeasure μ₀]
@@ -1079,10 +1086,11 @@ theorem lintegral_mppCounting_eq_lintegral_girsanov [StandardBorelSpace E] [None
   rw [lintegral_mppCounting_eq_lintegral_mppKernelCompensator_mppLaw hGy hh]
   simp_rw [mppKernelCompensator_girsanovKernel hy hadm hfin]
 
-/-- **Uniqueness in Girsanov's theorem**: with the convention that the mark is `z₀` at `t = ∞`,
-`Pʸ = mppLaw Gʸ μ₀` is the only law whose first point has law `μ₀` and whose conditional laws of
-the next point have the hazard measures `yₙ(y, ·) L_{Gₙ(y)}`, that is, whose compensator is
-`y ν`. -/
+/-- **Characterization by tilted next-point hazards.** Assume the tilted hazards are admissible
+and have finite cumulative mass at every finite time. Among laws with `Zₙ₊₁ = z₀` whenever
+`Tₙ₊₁ = ∞` almost surely, `mppLaw Gʸ μ₀` is uniquely characterized by its initial law `μ₀`
+and by the tilted hazards `yₙ(x, ·) L_{Gₙ(x)}` of the conditional next-point laws for almost
+every history `x`. -/
 theorem eq_mppLaw_girsanovKernel_iff [StandardBorelSpace E] [Nonempty E]
     [∀ n, IsMarkovKernel (G n)] {μ₀ : Measure (ℝ≥0∞ × E)} [IsProbabilityMeasure μ₀]
     (hy : ∀ n, Measurable (y n)) {z₀ : E}

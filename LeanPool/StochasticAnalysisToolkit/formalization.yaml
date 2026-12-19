@@ -63,19 +63,20 @@ project:
     for product Bernoulli measures as a corollary of Mathlib's FKG inequality.
     They also prove Stein's characterization of the standard Gaussian law
     by the operator f' - x f on bounded smooth test functions.
-    Marked point process files construct, with the Ionescu-Tulcea theorem, the law of a marked point
-    process on [0, ∞] × E with given conditional laws of the next point, and show that the hazard
-    measures of these laws, which give the compensator, determine the law (Jacod's existence and
-    uniqueness theorem). They prove the compensator identity for predictable integrands, that the
-    compensated counting process is a local martingale and every compensated integral of an
-    integrable predictable integrand a martingale, and that the compensator is the only such random
-    measure among those given by kernels on the strata. For a hazard measure L_G without atoms,
-    G([t, ∞] × E) = exp(-L_G([0, t) × E)). Girsanov's theorem multiplies the hazard measures by a
-    predictable density; for the marked Poisson process the density solves the pathwise Doléans-Dade
-    equation, and changes of marks are covered. The relative entropy of two such laws on σ(Y_n) is
-    the sum of the expected relative entropies of the conditional laws of the next point. Supporting
-    files give the compensator of a Poisson random measure for predictable integrands and one
-    direction of Campbell's finiteness criterion.
+    Marked point process files use the Ionescu-Tulcea theorem to construct the law from an initial
+    law and Markov kernels for the next point. With a fixed mark for subsequent points at infinity,
+    the initial law and history-indexed hazards determine the process law, a form of Jacod's
+    uniqueness theorem. The files prove the predictable compensator identity, uniqueness among
+    random measures given by s-finite history kernels on the strata, the local martingale property
+    of the compensated counting process under nonexplosion, and the martingale property of
+    integrable predictable compensated integrals. An atomless time hazard L_G gives survival G([t,
+    ∞] × E) = exp(-L_G([0, t) × E)). For atomless time hazards the files construct admissible
+    Girsanov changes and compute densities on finite histories. They prove the relative entropy
+    formula for these histories when the predictable density is bounded above and away from zero.
+    For finite mark intensity they give the pathwise Doléans-Dade identity for the marked Poisson
+    likelihood product on finite jump sequences. They also treat changes of marks, predictable
+    integration against Poisson random measures, and one direction of Campbell's finiteness
+    criterion.
   authors:
   - Michel Hua
   license: Apache-2.0
