@@ -12,7 +12,6 @@ public import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
 
 /-! # The supporting-hyperplane condition implies Gale evenness -/
 

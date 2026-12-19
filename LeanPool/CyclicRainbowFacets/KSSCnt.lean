@@ -8,7 +8,6 @@ module
 
 public import LeanPool.CyclicRainbowFacets.Defs
 public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Data.Finset.Sort
 
 /-! # Finset prefix counts and Gale parity -/
 
