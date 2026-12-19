@@ -39,7 +39,7 @@ public import LeanPool.C19Pulse.PulseForward
 public import LeanPool.C19Pulse.Receiver
 
 /-!
-# Ordered phase shifts and opposite rate comparisons in a cubic lattice
+# Ordered phase shifts and endpoint rate comparisons in a cubic lattice
 
 Source: url:https://github.com/gpartin/LeanDarkEnergyDerivation/blob/5784648612342c54cf701dff215f066fd07ae6b1/README.md
 Authors: G. D. Partin
