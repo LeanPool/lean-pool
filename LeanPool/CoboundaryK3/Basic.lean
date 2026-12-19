@@ -357,9 +357,14 @@ private theorem w5_gauge_lower (β : Fin 5 → S3) : 6 ≤ cost w5 β := by
         show w5 3 4 = 1 from rfl, show w5 0 4 = 1 from rfl]
       convert conjugate_ne_one (β 0) using 1
       group)
-  change 6 ≤ ([residual 0 1, residual 0 2, residual 0 3, residual 0 4, residual 1 2,
-    residual 1 3, residual 1 4, residual 2 3, residual 2 4, residual 3 4].map moved).sum
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+  let cycleEdges : List (Fin 5 × Fin 5) :=
+    [(0, 1), (1, 3), (0, 3)] ++ [(1, 2), (2, 4), (1, 4)] ++
+      [(0, 2), (2, 3), (3, 4), (0, 4)]
+  have edgePermutation : cycleEdges.Perm (edges 5) := by decide
+  change 6 ≤ ((edges 5).map fun e => moved (residual e.1 e.2)).sum
+  rw [← (edgePermutation.map (fun e => moved (residual e.1 e.2))).sum_nat]
+  simp only [cycleEdges, List.map_append, List.sum_append,
+    List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
     moved_inverse_eq] at triangle013 triangle124 quadrilateral0234 ⊢
   omega
 
