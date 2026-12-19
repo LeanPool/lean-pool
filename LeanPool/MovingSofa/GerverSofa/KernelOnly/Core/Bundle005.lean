@@ -9,6 +9,7 @@ public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle004
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle003
 
 import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.NewtonImageCertificates
+import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.RoundedJacobianRows
 import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.CachedTrigonometry
 import LeanPool.MovingSofa.KernelCertificate -- shake: keep
 /-!
@@ -4074,6 +4075,19 @@ theorem jacobianCache_eq :
   decidable_of_iff (intervalMatrixRowBound (SparseRowReplay.preconditioned fullY jacobianCache) i <
       qTarget) (Iff.of_eq (congrArg (fun matrix => intervalMatrixRowBound matrix i < qTarget)
         (SparseRowReplay.preconditioned_eq fullY jacobianCache)))
+
+-- Round before summing the products, so the row checks avoid large rational sums.
+@[instance_reducible] private def decideRoundedRow (i : Fin 22) :
+    Decidable (intervalMatrixRowBound (preconditionedJacobian fullY jacobianCache) i < qTarget) :=
+  if checked : GridRow.row 1000000 fullY jacobianCache i < 10000 then
+    isTrue (by
+      apply GridRow.row_sound 1000000 (by decide)
+      have threshold : (1000000 : ℚ) * qTarget = 10000 := by norm_num [qTarget]
+      rw [Int.cast_ofNat, threshold]
+      exact_mod_cast checked)
+  else decideSparseRow i
+
+attribute [local instance 1200] decideRoundedRow
 
 end GerverSofa.PartALeanCert
 
