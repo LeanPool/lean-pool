@@ -85,9 +85,9 @@ theorem Bound.pow (h : Bound v T a) (n : ℕ) :
     calc
       _ ≤ ∏ _ : Fin n, exp a :=
         Finset.prod_le_prod₀ (fun _ _ => v.abv.nonneg _) (fun _ _ => h _)
-      _ = _ := by simp [exp_nat_mul]
+      _ = _ := by simp [exp_natCast_mul]
   | inf w =>
-    simp only [Bound, archEu_tpow, exp_nat_mul]
+    simp only [Bound, archEu_tpow, exp_natCast_mul]
     exact pow_le_pow_left₀ (archEu_nonneg ..) h _
 
 omit [Finite X] in

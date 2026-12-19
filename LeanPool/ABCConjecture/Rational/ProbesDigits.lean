@@ -68,7 +68,7 @@ lemma write (b : σ) (d : Fin n → σ) {h : ℝ} {m : ℕ}
   have hm' : m < base h ^ n := by
     apply (Nat.cast_lt (α := ℝ)).mp
     refine hm.trans_le ?_
-    rw [exp_nat_mul, Nat.cast_pow]
+    rw [exp_natCast_mul, Nat.cast_pow]
     exact pow_le_pow_left₀ (exp_pos h).le (Nat.le_ceil _) _
   obtain ⟨c, hc⟩ := finFunctionFinEquiv.surjective (⟨m, hm'⟩ : Fin (base h ^ n))
   have hc' := congr_arg Fin.val hc

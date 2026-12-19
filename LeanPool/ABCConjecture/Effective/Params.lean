@@ -76,8 +76,13 @@ def σ : ABC.Scale :=
 /-! ## Auxiliary primes -/
 
 /-- All primes in the closed interval. -/
-irreducible_def primes : Finset ℕ :=
+@[no_expose] def primes : Finset ℕ :=
   (Finset.Icc ⌈P.H ^ 50⌉₊ ⌊P.H ^ 100⌋₊).filter Nat.Prime
+
+theorem primes_def :
+    P.primes = (Finset.Icc ⌈P.H ^ 50⌉₊ ⌊P.H ^ 100⌋₊).filter Nat.Prime := by
+  unfold primes
+  rfl
 
 lemma mem_primes {p : ℕ} :
     p ∈ P.primes ↔ (P.H ^ 50 ≤ p ∧ (p : ℝ) ≤ P.H ^ 100) ∧ p.Prime := by

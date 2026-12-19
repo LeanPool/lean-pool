@@ -208,7 +208,7 @@ lemma local_estimate
       (Real.exp_pos _).le))
   unfold R
   rw [Real.exp_add]
-  simpa [diag, Real.exp_sum, Real.exp_nat_mul] using h
+  simpa [diag, Real.exp_sum, Real.exp_natCast_mul] using h
 
 public theorem slopeInequality (git : InvariantTheory.TensorPrinciple) : SlopeInequality := by
   intro K _ _ V _ G ι _ E _ _ _ m hm r hr t ht g hg h

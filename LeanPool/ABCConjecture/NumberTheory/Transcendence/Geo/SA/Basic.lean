@@ -111,14 +111,14 @@ lemma extend_pred {q : Subtype p → Prop} (hq : SA k q) :
   exact ⟨q',h.sa,fun _ => e _ _ rfl⟩
 
 @[sadef] lemma exists_proof {q : ∀ x, p x → Prop} (hp : SA k p)
-    (hq : SA k (fun x : Subtype p => q x.1 x.2)) :
+    (hq : SA k (fun x : Subtype p => q x.val x.property)) :
     SA k (fun x => ∃ h : p x, q x h) := by
   obtain ⟨q',hq',e⟩ := hq.extend_pred
   refine (hp.and hq').congr' fun x => ?_
   exact ⟨fun ⟨h,h'⟩ => ⟨h,(e ⟨x,h⟩).mpr h'⟩, fun ⟨h,h'⟩ => ⟨h,(e ⟨x,h⟩).mp h'⟩⟩
 
 @[sadef 950] lemma forall_proof {q : ∀ x, p x → Prop} (hp : SA k p)
-    (hq : SA k (fun x : Subtype p => q x.1 x.2)) :
+    (hq : SA k (fun x : Subtype p => q x.val x.property)) :
     SA k (fun x => ∀ h : p x, q x h) :=
   (hp.exists_proof (q := fun x h => ¬ q x h) hq.not).not.congr' fun _ =>
     not_exists.trans (forall_congr' fun _ => not_not)
@@ -180,9 +180,9 @@ lemma glue {ι : Type*} [Finite ι] {f : X → Y} (s : ι → Set X)
     apply exists_finite
     intro i
     apply exists_proof (by sadef)
-    change SA k (fun p : {p : X × ℝ // p.1 ∈ s i} => c (f p.1.1) = p.1.2)
+    change SA k (fun p : {p : X × ℝ // p.1 ∈ s i} => c (f p.val.1) = p.val.2)
     apply real_eq _ (by sadef)
-    exact (hc' i).comp (f := fun p : {p : X × ℝ // p.1 ∈ s i} => ⟨p.1.1,p.2⟩) (by sadef)
+    exact (hc' i).comp (f := fun p : {p : X × ℝ // p.1 ∈ s i} => ⟨p.val.1,p.property⟩) (by sadef)
   exact (h.congr' fun p => by
     constructor
     · rintro ⟨_,_,h⟩; exact h
@@ -206,8 +206,8 @@ lemma split {f : X → Y} (hp : SA k p)
 
 @[sadef] lemma dite {f : ∀ x, p x → Y} {g : ∀ x, ¬ p x → Y} [DecidablePred p]
     (hp : SA k p)
-    (hf : SA k (fun x : Subtype p => f x.1 x.2))
-    (hg : SA k (fun x : {x // ¬ p x} => g x.1 x.2)) :
+    (hf : SA k (fun x : Subtype p => f x.val x.property))
+    (hg : SA k (fun x : {x // ¬ p x} => g x.val x.property)) :
     SA k (fun x => dite (p x) (f x) (g x)) :=
   hp.split
     (hf.congr fun x => (dite_eq_left x.property).symm)
@@ -255,7 +255,7 @@ variable [SAObject k Y]
     apply tuple_exists
     sadef
   refine h.congr' fun x => ⟨fun ⟨_,_,h⟩ => ⟨_,h⟩, fun ⟨y,hy⟩ => ?_⟩
-  exact ⟨(e y).1, (e y).2, (e.symm_apply_apply y).symm ▸ hy⟩
+  exact ⟨(e y).val, (e y).property, (e.symm_apply_apply y).symm ▸ hy⟩
 
 @[sadef 800] lemma all {p : X → Y → Prop} (hp : SA k (fun t : X × Y => p t.1 t.2)) :
     SA k (fun x => ∀ y, p x y) :=
@@ -264,7 +264,7 @@ variable [SAObject k Y]
 @[sadef 800] lemma eq {f g : X → Y} (hf : SA k f) (hg : SA k g) :
     SA k (fun x => f x = g x) := by
   obtain ⟨n,s,e,_,he,_⟩ := SAObject.exists_equiv (k := k) (X := Y)
-  have h : SA k (fun x => ∀ i, (e (f x)).1 i = (e (g x)).1 i) := by sadef
+  have h : SA k (fun x => ∀ i, (e (f x)).val i = (e (g x)).val i) := by sadef
   exact h.congr' fun _ => ⟨fun h => e.injective (Subtype.ext (funext h)), fun h _ => by rw [h]⟩
 
 /-- Prove a function definable by giving a predicate satisfied exactly by
@@ -312,19 +312,19 @@ lemma of_subtype [SAObject k Y] (p : Y → Prop) (hp : SA k p)
   obtain ⟨n,s,f,hs,hf,hf'⟩ := exists_equiv (k := k) (X := Y)
   let t : Set (Fin n → ℝ) := {x | ∃ h : x ∈ s, p (f.symm ⟨x,h⟩)}
   let et : Subtype p ≃ t := {
-    toFun y := ⟨(f y.1).1, (f y.1).2, by simpa using y.2⟩
-    invFun x := ⟨f.symm ⟨x.1,x.2.choose⟩, x.2.choose_spec⟩
+    toFun y := ⟨(f y.val).val, (f y.val).property, by simpa using y.property⟩
+    invFun x := ⟨f.symm ⟨x.val,x.property.choose⟩, x.property.choose_spec⟩
     left_inv y := Subtype.ext (f.symm_apply_apply _)
-    right_inv x := Subtype.ext (congrArg (fun x : s => x.1) (f.apply_symm_apply _)) }
+    right_inv x := Subtype.ext (congrArg (fun x : s => x.val) (f.apply_symm_apply _)) }
   refine ⟨n,t,e.trans et,?_,?_,?_⟩
   · change SA k (fun x => ∃ h : x ∈ s, p (f.symm ⟨x,h⟩))
     sadef
   · apply SA.subtype_iff.mpr
-    change SA k (fun x => (f (e x).1).1)
+    change SA k (fun x => (f (e x).val).val)
     sadef
   · apply he'.comp
     apply SA.subtype_iff.mpr
-    change SA k (fun x : t => f.symm ⟨x.1,x.2.choose⟩)
+    change SA k (fun x : t => f.symm ⟨x.val,x.property.choose⟩)
     sadef
 
 lemma subtype [SAObject k X] {p : X → Prop} (hp : SA k p) :
@@ -353,21 +353,21 @@ instance pi [Finite ι] {X : ι → Type*} [∀ i, SACoord (X i)] [∀ i, SAObje
   choose n s e hs he he' using fun i => exists_equiv (k := k) (X := X i)
   let p := fun t : (Σ i, Fin (n i)) → ℝ => ∀ i, (fun j => t ⟨i,j⟩) ∈ s i
   let f : (∀ i, X i) ≃ Subtype p := {
-    toFun x := ⟨fun u => ((e u.1) (x u.1)).1 u.2, fun i => ((e i) (x i)).2⟩
-    invFun t i := (e i).symm ⟨fun j => t.1 ⟨i,j⟩, t.2 i⟩
+    toFun x := ⟨fun u => ((e u.1) (x u.1)).val u.2, fun i => ((e i) (x i)).property⟩
+    invFun t i := (e i).symm ⟨fun j => t.val ⟨i,j⟩, t.property i⟩
     left_inv x := funext fun i => (e i).symm_apply_apply (x i)
     right_inv t := by
       apply Subtype.ext
       funext u
-      exact congrArg (fun x : s u.1 => x.1 u.2)
-        ((e u.1).apply_symm_apply ⟨_, t.2 u.1⟩)
+      exact congrArg (fun x : s u.1 => x.val u.2)
+        ((e u.1).apply_symm_apply ⟨_, t.property u.1⟩)
   }
   refine of_subtype p ?_ f ?_ ?_
   · unfold p; sadef
   · apply SA.subtype_iff.mpr
-    change SA k (fun (x : ∀ i, X i) (u : Σ i, Fin (n i)) => ((e u.1) (x u.1)).1 u.2)
+    change SA k (fun (x : ∀ i, X i) (u : Σ i, Fin (n i)) => ((e u.1) (x u.1)).val u.2)
     sadef
-  · change SA k (fun t : Subtype p => fun i => (e i).symm ⟨fun j => t.1 ⟨i,j⟩, t.2 i⟩)
+  · change SA k (fun t : Subtype p => fun i => (e i).symm ⟨fun j => t.val ⟨i,j⟩, t.property i⟩)
     sadef
 
 instance prod [SAObject k X] [SAObject k Y] : SAObject k (X × Y) := by
@@ -376,9 +376,10 @@ instance prod [SAObject k X] [SAObject k Y] : SAObject k (X × Y) := by
   let p := fun z : (Fin m ⊕ Fin n) → ℝ =>
     (fun i => z (.inl i)) ∈ s ∧ (fun i => z (.inr i)) ∈ t
   let f : X × Y ≃ Subtype p := {
-    toFun x := ⟨Sum.elim (e x.1).1 (d x.2).1, (e x.1).2, (d x.2).2⟩
+    toFun x := ⟨Sum.elim (e x.1).val (d x.2).val, (e x.1).property, (d x.2).property⟩
     invFun z :=
-      (e.symm ⟨fun i => z.1 (.inl i), z.2.1⟩, d.symm ⟨fun i => z.1 (.inr i), z.2.2⟩)
+      (e.symm ⟨fun i => z.val (.inl i), z.property.1⟩,
+        d.symm ⟨fun i => z.val (.inr i), z.property.2⟩)
     left_inv x := Prod.ext (e.symm_apply_apply x.1) (d.symm_apply_apply x.2)
     right_inv z := by
       apply Subtype.ext
@@ -392,14 +393,15 @@ instance prod [SAObject k X] [SAObject k Y] : SAObject k (X × Y) := by
     · exact (he.comp SA.self.fst).val.app i
     · exact (hd.comp SA.self.snd).val.app i
   · change SA k (fun z : Subtype p =>
-      (e.symm ⟨fun i => z.1 (.inl i), z.2.1⟩, d.symm ⟨fun i => z.1 (.inr i), z.2.2⟩))
+      (e.symm ⟨fun i => z.val (.inl i), z.property.1⟩,
+        d.symm ⟨fun i => z.val (.inr i), z.property.2⟩))
     sadef
 
 instance prop : SAObject k Prop := by
   classical
   let e : Prop ≃ {x : ℝ // x = 1 ∨ x = 0} := {
     toFun p := ⟨if p then 1 else 0, by split <;> simp⟩
-    invFun x := x.1 = 1
+    invFun x := x.val = 1
     left_inv p := by simp
     right_inv x := by
       rcases x with ⟨_, rfl|rfl⟩ <;> simp

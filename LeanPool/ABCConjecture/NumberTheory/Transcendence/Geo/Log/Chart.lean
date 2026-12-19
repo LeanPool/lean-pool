@@ -556,7 +556,7 @@ lemma PLRingSh.Chart.IsAffine.isLocalization {B : PLRing.{0, 0}}
   have e : Function.Bijective (c.geom.mapOs x) :=
     ConcreteCategory.bijective_of_isIso (c.geom.stalkMap x)
   refine IsLocalization.isLocalization_of_algEquiv _ (P := S.X.Os x)
-      { RingEquiv.ofBijective (c.geom.mapOs x) e with commutes' := ?_ }
+      (AlgEquiv.ofCommutes (RingEquiv.ofBijective (c.geom.mapOs x) e) ?_)
   intro a
   change c.geom.spCoord a x = c.ring a x
   rw [c.spCoord_geom]

@@ -157,11 +157,13 @@ theorem piKronecker_telescoping [CommRing K]
 
 section rank
 
-variable [Field K] [DecidableEq ι] [∀ i, Finite (m i)] [∀ i, Fintype (n i)]
+variable [Field K] [∀ i, Finite (m i)]
 
-theorem rank_piKronecker (A : ∀ i, Matrix (m i) (n i) K) :
+theorem rank_piKronecker [∀ i, Finite (n i)] (A : ∀ i, Matrix (m i) (n i) K) :
     (piKronecker A).rank = ∏ i, (A i).rank := by
+  classical
   let : ∀ i, Fintype (m i) := fun i => Fintype.ofFinite (m i)
+  let : ∀ i, Fintype (n i) := fun i => Fintype.ofFinite (n i)
   calc
     _ = Fintype.card (∀ i, Fin (A i).rank) := ?_
     _ = _ := by simp only [Fintype.card_pi, Fintype.card_fin]
@@ -173,6 +175,8 @@ theorem rank_piKronecker (A : ∀ i, Matrix (m i) (n i) K) :
     refine (le_rank_iff_op _).mpr ⟨piKronecker L, piKronecker R, ?_⟩
     rw [← piKronecker_mul, ← piKronecker_mul, ← piKronecker_one]
     exact congrArg _ (funext e)
+
+variable [DecidableEq ι] [∀ i, Fintype (n i)]
 
 theorem LowRank.piKronecker (h : ∀ i, LowRank (r i) (A i)) :
     LowRank (∏ i, r i) (piKronecker A) := by

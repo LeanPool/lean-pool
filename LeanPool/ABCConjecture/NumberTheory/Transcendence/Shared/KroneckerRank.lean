@@ -32,12 +32,14 @@ open scoped Kronecker
 
 /-- Matrix rank is multiplicative for Kronecker products over every field. -/
 theorem rank_kronecker {K m n p q : Type*} [Field K]
-    [Finite m] [Fintype n] [Finite p] [Fintype q]
+    [Finite m] [Finite n] [Finite p] [Finite q]
     (A : Matrix m n K) (B : Matrix p q K) :
     (A ⊗ₖ B).rank = A.rank * B.rank := by
   classical
   let := Fintype.ofFinite m
+  let := Fintype.ofFinite n
   let := Fintype.ofFinite p
+  let := Fintype.ofFinite q
   let bm := Pi.basisFun K m
   let bn := Pi.basisFun K n
   let bp := Pi.basisFun K p

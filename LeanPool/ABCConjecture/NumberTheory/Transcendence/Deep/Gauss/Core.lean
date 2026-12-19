@@ -386,10 +386,10 @@ theorem norm_component_rat_le
   obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors k[X]) g
   choose f hf using hb
   have hmul (j : Fin n) :
-      b.1.eval₂ ι (x ^ n) * (hx.pow hn).evalRat (g j) = (f j).eval₂ ι (x ^ n) := by
+      b.val.eval₂ ι (x ^ n) * (hx.pow hn).evalRat (g j) = (f j).eval₂ ι (x ^ n) := by
     rw [← (hx.pow hn).evalRat_polynomial, ← (hx.pow hn).evalRat_polynomial,
       hf, Algebra.smul_def, map_mul]
-  have hpos : 0 < ‖b.1.eval₂ ι (x ^ n)‖ :=
+  have hpos : 0 < ‖b.val.eval₂ ι (x ^ n)‖ :=
     norm_pos_iff.mpr ((map_ne_zero_iff _ (hx.pow hn).eval_injective).mpr
       (nonZeroDivisors.ne_zero b.property))
   apply le_of_mul_le_mul_left _ hpos

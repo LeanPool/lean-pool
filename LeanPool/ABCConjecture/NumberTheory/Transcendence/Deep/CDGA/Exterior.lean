@@ -525,7 +525,7 @@ lemma map_bijective {g : M →ₛₗ[f] N} (hf : Function.Bijective f)
   let f' := e.symm.toRingHom
   have h : RingHomInvPair f f' :=
     ⟨RingHom.ext e.symm_apply_apply, RingHom.ext e.apply_symm_apply⟩
-  have : RingHomInvPair f' f := ⟨h.2, h.1⟩
+  have : RingHomInvPair f' f := ⟨h.comp_eq₂, h.comp_eq⟩
   let ψ := LinearEquiv.ofBijective g hg
   let g' : N →ₛₗ[f'] M := ψ.symm.toLinearMap
   have E : (map g').comp (map g) = .id _ :=

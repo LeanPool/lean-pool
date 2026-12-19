@@ -46,9 +46,9 @@ theorem mem_space_sub_single (hx : x ≠ 0) (hxD : x ∈ space D) :
   rw [mem_space hx]
   refine ⟨fun h => ?_, fun h Q => ?_⟩
   · specialize h P
-    rw [Finsupp.sub_apply, Finsupp.single_eq_same] at h
+    rw [sub_apply, Finsupp.single_eq_same] at h
     omega
-  · rw [Finsupp.sub_apply]
+  · rw [sub_apply]
     by_cases e : Q = P
     · subst Q
       rw [Finsupp.single_eq_same]
@@ -61,7 +61,7 @@ variable [IsCurve F]
 
 theorem mem_space_divs (hx : x ≠ 0) : x ∈ space D ↔ 0 ≤ divs x + D := by
   rw [mem_space hx, ← neg_le_iff_add_nonneg, Finsupp.le_def]
-  simp only [Finsupp.neg_apply, divs_apply]
+  simp only [neg_apply, divs_apply]
 
 theorem mem_space_poles (h : 0 ≤ D) : x ∈ space D ↔ poles x ≤ D := by
   by_cases hx : x = 0
@@ -168,7 +168,7 @@ theorem ell_jump_iff :
   · intro lt
     have ne : space (D - Finsupp.single P 1) ≠ space D := fun eq =>
       lt.ne (congrArg (fun s : Submodule K F => finrank K s) eq)
-    obtain ⟨x, hxD, hx⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne le ne)
+    obtain ⟨x, hxD, hx⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne le ne)
     have hne : x ≠ 0 := by rintro rfl; exact hx (zero_mem _)
     rw [mem_space_sub_single hne hxD, not_lt] at hx
     exact ⟨x, hxD, hne, hx.antisymm ((mem_space hne).mp hxD P)⟩

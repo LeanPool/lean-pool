@@ -79,6 +79,6 @@ theorem option_tri [DecidableEq σ]
   have hf : Deg w (Finsupp.weight w n) (monomial n (1 : R)) := Deg.monomial le_rfl
   have he := option_leading (hf.aeval hz) h 1 0
   simpa only [map_one, map_zero, ← AlgHom.comp_apply, comp_aeval, h1, h0,
-    aeval_X_left_apply, coeff_monomial] using he
+    aeval_X_left_apply, coeff_monomial, eq_comm (a := m) (b := n)] using he
 
 end OAI.NumberTheory.ABC.Decoder

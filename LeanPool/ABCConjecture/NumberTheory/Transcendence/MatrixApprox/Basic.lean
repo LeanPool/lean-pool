@@ -29,15 +29,18 @@ variable {m n p q ι K : Type*} {r s a b : ℝ} {A A' B B' : Matrix m n K}
 
 section rank
 
-variable [Field K] [Fintype n]
+variable [Field K]
 
-theorem rank_add_le (A B : Matrix m n K) : (A + B).rank ≤ A.rank + B.rank := by
-  unfold rank
+theorem rank_add_le [Finite n] (A B : Matrix m n K) : (A + B).rank ≤ A.rank + B.rank := by
+  let := Fintype.ofFinite n
+  rw [← (A + B).finrank_range_mulVecLin, ← A.finrank_range_mulVecLin, ← B.finrank_range_mulVecLin]
   rw [mulVecLin_add]
   exact (Submodule.finrank_mono (LinearMap.range_add_le _ _)).trans
     (Submodule.finrank_add_le_finrank_add_finrank _ _)
 
 namespace LowRank
+
+variable [Fintype n]
 
 theorem mono (h : LowRank r A) (hrs : r ≤ s) : LowRank s A := le_trans h hrs
 
@@ -49,7 +52,7 @@ theorem eq_zero (h : LowRank 0 A) : A = 0 := by
   classical
   have he : A.rank = 0 := by simpa [LowRank] using h
   have hf : A.mulVecLin = 0 :=
-    LinearMap.range_eq_bot.mp (Submodule.finrank_eq_zero.mp he)
+    LinearMap.range_eq_bot.mp (Submodule.finrank_eq_zero.mp (A.finrank_range_mulVecLin.trans he))
   apply Matrix.ext_of_mulVec_single
   intro i
   rw [zero_mulVec]
@@ -139,7 +142,7 @@ theorem of_cols (P : n → Prop) [DecidablePred P]
     · simp
   · rw [h i k hk, Finset.sum_eq_zero]
     intro j _
-    rw [ite_eq_right (fun he : j.val = k => hk (he ▸ j.2)), mul_zero]
+    rw [ite_eq_right (fun he : j.val = k => hk (he ▸ j.property)), mul_zero]
 
 theorem of_rows [Fintype m] (P : m → Prop) [DecidablePred P]
     (h : ∀ i j, ¬P i → A i j = 0) :

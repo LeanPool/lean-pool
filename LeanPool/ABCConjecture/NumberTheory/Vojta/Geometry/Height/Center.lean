@@ -87,7 +87,7 @@ def centerRing : ValuationSubring (Ultrafield u F) where
     rintro _ _ ⟨a, rfl, C, ha⟩ ⟨b, rfl, D, hb⟩
     refine ⟨a*b, map_mul .., C+D, ?_⟩
     filter_upwards [ha, hb] with i ha hb
-    rw [Finsupp.add_apply, Real.exp_add, Pi.mul_apply, map_mul]
+    rw [add_apply, Real.exp_add, Pi.mul_apply, map_mul]
     exact mul_le_mul ha hb ((v i).abv.nonneg _) (Real.exp_pos _).le
   mem_or_inv_mem' x := by
     obtain ⟨a, rfl⟩ := Ultrafield.mk_surjective x

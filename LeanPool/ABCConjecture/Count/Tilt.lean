@@ -38,7 +38,7 @@ lemma exists_slice (s : Finset σ) (f v : σ → ℝ) (hv : ∀ x ∈ s, 0 ≤ v
     (hs : 0 < ∑ x ∈ s, v x * f x) :
     ∃ a ∈ s, 0 < ∑ x ∈ s with v a ≤ v x, f x := by
   induction s using Finset.strongInductionOn generalizing v with | _ s ih =>
-  obtain ⟨b, hb, hmin⟩ := exists_min_image s v <| nonempty_iff_ne_empty.mpr <| by
+  obtain ⟨b, hb, hmin⟩ := exists_min_image s v <| Finset.ne_empty_iff_nonempty.mp <| by
     rintro rfl; simp at hs
   by_cases h : 0 < ∑ x ∈ s, f x
   · exact ⟨b, hb, by rwa [filter_true_of_mem hmin]⟩
@@ -173,7 +173,7 @@ lemma stein_at {i : σ} (hR : 0 < R) (he : 0 < energy i)
     positivity
   refine le_of_eq_of_le (sum_congr rfl fun x _ => ?_) hg
   dsimp only [g, m]
-  rw [hadd, mass_step x hR he, Finsupp.add_apply, Finsupp.single_eq_same,
+  rw [hadd, mass_step x hR he, add_apply, Finsupp.single_eq_same,
     Nat.cast_add, Nat.cast_one]
   ring
 

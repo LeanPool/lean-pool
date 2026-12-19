@@ -39,13 +39,13 @@ theorem mono (h : Jet z d f g) (he : e ≤ d) : Jet z e f g :=
 theorem coeff (h : Jet z d f g) {m : σ × Fin s →₀ ℕ}
     (hm : Finsupp.weight (wt p) m ≤ d) :
     (shift z f).coeff m = (shift z g).coeff m := by
-  simpa only [map_sub, coeff_sub, sub_eq_zero] using h.high.coeff_eq_zero hm
+  simpa only [map_sub, AddMonoidAlgebra.coeff_sub_apply, sub_eq_zero] using h.high.coeff_eq_zero hm
 
 theorem iff_coeff :
     Jet z d f g ↔ ∀ m : σ × Fin s →₀ ℕ, Finsupp.weight (wt p) m ≤ d →
       (shift z f).coeff m = (shift z g).coeff m := by
   refine ⟨fun h _ => h.coeff, fun h m hm => lt_of_not_ge fun hw => ?_⟩
-  exact mem_support_iff.mp hm (by rw [map_sub, coeff_sub, h m hw, sub_self])
+  exact mem_support_iff.mp hm (by rw [map_sub, AddMonoidAlgebra.coeff_sub_apply, h m hw, sub_self])
 
 theorem waeval (h : Jet z d f g) (hd : 0 ≤ d) :
     waeval z f = waeval z g := by

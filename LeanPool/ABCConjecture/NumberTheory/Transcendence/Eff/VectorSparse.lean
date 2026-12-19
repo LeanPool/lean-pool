@@ -88,19 +88,19 @@ theorem sparse_lift :
 
 @[effect] theorem sparse_apply :
     Can (SPARSE ι M, addOps M ⟶ₑ decEqE ι ⟶ₑ
-      INPUT i : ι, getE (Finsupp.applyAddHom (M := M) i)) := by
+      INPUT i : ι, getE (FunLike.evalAddMonoidHom (ι →₀ M) i)) := by
   classical
   eff_intro' ι M i
   eff_apply sparse_lift
   · eff
   · eff_intro j x
-    simp only [Finsupp.applyAddHom_apply, Finsupp.single_apply]
+    simp only [FunLike.evalAddMonoidHom_apply, Finsupp.single_apply]
     eff
 
 @[effect] theorem sparse_coe :
     Can (SPARSE ι M, addOps M ⟶ₑ decEqE ι ⟶ₑ INPUT x : ι →₀ M, getE ⇑x) := by
   eff_intro' ι M x i
-  eff_change getE (Finsupp.applyAddHom i x)
+  eff_change getE (FunLike.evalAddMonoidHom (ι →₀ M) i x)
   eff
 
 @[effect] theorem sparse_mapDomain :
@@ -150,7 +150,7 @@ theorem sparse_of_coe :
   · eff
   · simp only [sparseSum, List.map_map, comp_def, ← List.sum_toFinset _ h.2]
     ext i
-    simp [Finsupp.finsetSum_apply, Finsupp.single_apply, h.1]
+    simp [sum_apply, Finsupp.single_apply, h.1]
 
 @[effect] theorem sparse_equivFunOnFinite :
     Can (SPARSE ι M, ALL [Finite ι], addOps M ⟶ₑ finData ι ⟶ₑ

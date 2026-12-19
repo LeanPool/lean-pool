@@ -84,7 +84,7 @@ variable [IsCurve F]
 theorem poles_aeval (x : F) (p : K[X]) :
     poles (aeval x p) = p.natDegree • poles x := by
   ext P
-  rw [Finsupp.smul_apply]
+  rw [smul_apply]
   rcases lt_or_ge (P.ord x) 0 with h | h
   · rw [poles_apply, P.ord_aeval_of_neg h, poles_apply_of_neg h, nsmul_eq_mul, ← mul_neg]
     exact max_eq_left (mul_nonneg (Int.natCast_nonneg _) (neg_nonneg.mpr h.le))

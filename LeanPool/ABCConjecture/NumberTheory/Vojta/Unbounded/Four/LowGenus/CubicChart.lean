@@ -171,11 +171,12 @@ private lemma zeros (p : P ≠ O) :
   symm
   apply eq_of_le_of_deg_eq
   · intro R
-    rw [Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply, poles_apply,
+    rw [add_apply, Finsupp.single_apply, Finsupp.single_apply, poles_apply,
       Place.ord_inv, neg_neg]
     split_ifs with h1 h2 h2
     · subst R
-      exact (s.ram_lower p (s.y_zero (by rw [h2]))).trans (le_max_left _ _)
+      have hy := congrArg (fun Q : Place F => Q.res s.y) h2.symm
+      exact (s.ram_lower p (s.y_zero hy)).trans (le_max_left _ _)
     · subst R
       have := s.leading_x.pos_of_res (by decide) p rfl
       omega
@@ -198,7 +199,7 @@ public lemma res_injective (p : P ≠ O) (q : Q ≠ O)
   have val : 0 < poles (s.x - C (Q.res s.x))⁻¹ P := by
     rw [poles_apply_pos, Place.ord_inv, neg_neg_iff_pos]
     exact s.leading_x.pos_of_res (by decide) p x
-  rw [s.zeros q, Finsupp.add_apply, Finsupp.single_eq_of_ne ne,
+  rw [s.zeros q, add_apply, Finsupp.single_eq_of_ne ne,
     Finsupp.single_eq_of_ne e, add_zero] at val
   exact absurd val (lt_irrefl _)
 

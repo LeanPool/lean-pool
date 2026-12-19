@@ -49,7 +49,7 @@ def dil (L : ℝ) : G s ℤ →* RM s where
 
 theorem dil_root (g : G s ℤ) (r : Root s) (L : ℝ) :
     dil L g r.i r.j = exp (-(r.step * L)) * ((Decoder.entry g r : ℤ) : ℝ) := by
-  rw [← mul_neg, exp_nat_mul]
+  rw [← mul_neg, exp_natCast_mul]
   rfl
 
 private theorem dil_tri (g : G s ℤ) (L : ℝ) :

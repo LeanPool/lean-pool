@@ -120,7 +120,7 @@ lemma allocate (ha : ∀ j, a j ≠ 0) (hE : 0 < E) (v : Place K) :
       rw [hn, ← hm, Nat.cast_sum, Finset.sum_mul]
       simp [mul_assoc]
     · intro _ e
-      rw [Real.exp_neg, Real.exp_nat_mul, Real.exp_log v.step_pos,
+      rw [Real.exp_neg, Real.exp_natCast_mul, Real.exp_log v.step_pos,
         ← zpow_natCast, ← zpow_neg]
       exact v.exists_abv_eq_step_zpow _
 

@@ -44,7 +44,7 @@ private lemma factor {A B : Type} [AddCommGroup A] [AddCommGroup B]
     ∃ e : B →+ κ, ∀ a, e (f a) = g a := by
   let p := f.toIntLinearMap
   let q := p.ker.liftQ g.toIntLinearMap (fun a ha => h a ha)
-  have : Module.Injective ℤ κ := (Module.Baer.of_divisible κ).injective
+  have : Module.Injective ℤ κ := (Module.Baer.of_isDivisibleBy κ).injective
   obtain ⟨e, he⟩ := Module.Injective.out
     (p.range.subtype ∘ₗ p.quotKerEquivRange.toLinearMap)
     (p.range.subtype_injective.comp p.quotKerEquivRange.injective) q

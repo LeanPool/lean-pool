@@ -156,7 +156,7 @@ lemma degree_L {x y : σ} (h : x ≠ y) (a : K) :
     have hne : Finsupp.single x 1 ≠ Finsupp.single y (1 : ℕ) := by
       intro he
       simpa [h.symm] using DFunLike.congr_fun he x
-    simp [mem_support_iff, coeff_C_mul, coeff_X, Ne.symm hne]
+    simp [mem_support_iff, coeff_C_mul, coeff_X, hne]
   rw [degreeOf_X_of_ne h]
   apply Nat.succ_le_iff.mp
   simpa using monomial_le_degreeOf x hmem

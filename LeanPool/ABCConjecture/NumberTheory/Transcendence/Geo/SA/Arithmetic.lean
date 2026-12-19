@@ -350,8 +350,8 @@ expressions specifically (e.g., on unfolding `Set.indicator`). -/
   @ite k X Y _ _ p f g (fun _ => Classical.propDecidable _) hp hf hg
 
 @[sadef 800] lemma dite_classical {p : X → Prop} {f : ∀ x, p x → Y} {g : ∀ x, ¬ p x → Y}
-    (hp : SA k p) (hf : SA k (fun x : Subtype p => f x.1 x.2))
-    (hg : SA k (fun x : {x // ¬ p x} => g x.1 x.2)) :
+    (hp : SA k p) (hf : SA k (fun x : Subtype p => f x.val x.property))
+    (hg : SA k (fun x : {x // ¬ p x} => g x.val x.property)) :
     SA k (fun x => @_root_.dite Y (p x) (Classical.propDecidable _) (f x) (g x)) :=
   @dite k X Y _ _ p f g (fun _ => Classical.propDecidable _) hp hf hg
 

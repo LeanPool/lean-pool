@@ -41,14 +41,9 @@ private theorem ord_eq_e {A : Subalgebra K F} [IsDedekindDomain A] [IsFractionRi
     {R : Type} [CommRing R] [Algebra R A] (m : HeightOneSpectrum A)
     (r : R) (hr : algebraMap R A r ≠ 0) :
     (atPrime m).ord (algebraMap A F (algebraMap R A r)) =
-    (Ideal.span {r}).ramificationIdx' m.asIdeal := by
-  have h : (Ideal.span {r}).map (algebraMap R A) ≠ ⊥ := by
-    rw [Ideal.map_span, Set.image_singleton, Ne, Ideal.span_singleton_eq_bot]
-    exact hr
+    multiplicity m.asIdeal (Ideal.span {algebraMap R A r}) := by
   rw [ord_at, m.valuation_of_algebraMap, m.intValuation_eq_exp_neg_multiplicity hr,
-    WithZero.log_exp, neg_neg,
-    Ideal.IsDedekindDomain.ramificationIdx'_eq_multiplicity h m.isPrime,
-    Ideal.map_span, Set.image_singleton]
+    WithZero.log_exp, neg_neg]
 
 public theorem zeros [IsCurve F] {x : F} (hx : Nonconstant x) :
     ∃ s : Finset (Place F), (∀ P, P ∈ s ↔ 0 < P.ord x) ∧
@@ -86,10 +81,12 @@ public theorem zeros [IsCurve F] {x : F} (hx : Nonconstant x) :
     change (atPrime m).ord x = (↑(m.asIdeal.ramificationIdx K[X] * m.asIdeal.inertiaDeg K[X]) : ℤ)
     have : m.asIdeal.LiesOver p := ((iff_mem _).mp q.property).2
     have := HeightOneSpectrum.isMaximal m
+    have hX : algebraMap K[X] A X ≠ 0 := fun e => hx.ne_zero (by rw [← hxA, e]; rfl)
+    have hpA : p.map (algebraMap K[X] A) ≠ ⊥ := by
+      simp [p, Ideal.map_span]
     rw [inertia_one p m.asIdeal, mul_one,
-      ← Ideal.ramificationIdx'_eq_ramificationIdx p m.asIdeal hp,
-      ← hxA]
-    exact ord_eq_e m X (fun e => hx.ne_zero (by rw [← hxA, e]; rfl))
+      Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity p m.asIdeal hpA, ← hxA]
+    simpa [p, Ideal.map_span] using ord_eq_e m X hX
 
 public instance support : FinitenessOfSupport where
   toPlaceTheory := placeTheory
