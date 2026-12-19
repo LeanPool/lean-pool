@@ -29,7 +29,12 @@ main_results:
     informal: In the common-lifetime model with an explosive self-transitioning type, there is no stationary wealth distribution and the almost-sure log growth rate is strictly positive.
     source_ref: Theorem 1 and equation (8)
   - declaration: BBL.Economy.Assumptions.theorem_2
-    informal: With heterogeneous returns and positive self-transition probabilities, aggregate wealth grows faster than individual wealth almost surely and any top fraction strictly between zero and one asymptotically holds all relative wealth.
+    informal: >-
+      Under Theorem 1's hypotheses, with strictly positive integrable initial wealth,
+      heterogeneous returns, and positive self-transition probabilities, mean wealth
+      has a strictly higher asymptotic log growth rate than individual wealth almost
+      surely. For every fraction p strictly between zero and one, the supremum of
+      wealth shares held by measurable groups of population share at most p tends to one.
     source_ref: Theorem 2 and the top-share conclusion of its proof
 tags:
   - wealth-distribution
