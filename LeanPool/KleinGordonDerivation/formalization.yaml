@@ -19,6 +19,8 @@ project:
     as the launch amplitude tends to zero from above.
     Volume-weighted convergence tolerates an isolated spike. Alternating
     lattice data obstruct convergence to a common sampled reference.
+    The rotating extension derives exact nonlinear orthogonal-phase dynamics
+    and conditional matter-tail bounds without assuming the substrate is flat.
   authors:
   - G. D. Partin
   license: MIT
@@ -32,11 +34,15 @@ sources:
 - title: C19 Klein-Gordon convergence, nonlinear error bounds and local calibration
   id: https://github.com/gpartin/LeanKleinGordonDerivation/tree/9b1b2a559751765e9b89bbc8450436ecde3aa734
   relationship: other
-  note: Source snapshot for this extension. Earlier ports retain their own provenance.
+  note: Source snapshot for the earlier convergence, shadowing, and calibration port.
 - title: Lean Klein-Gordon and Schrodinger Derivation
   id: https://github.com/gpartin/LeanKleinGordonDerivation/tree/f9d90a57d891ddec4bdc9008cab667f95ed7ff86
   relationship: other
   note: Earlier smooth-reference convergence revision.
+- title: A discrete Combes-Thomas estimate (Michel Hua, Lean formalization)
+  id: https://github.com/LeanPool/lean-pool/blob/bb5157f0f70bf326aa913a00310efc2ad77979ad/LeanPool/DiscreteCombesThomas.lean
+  relationship: other
+  note: The linear finite-exterior theorem imports this result without vendoring it.
 related_formalizations:
 - name: gpartin/LeanKleinGordonDerivation
   id: https://github.com/gpartin/LeanKleinGordonDerivation
@@ -54,6 +60,9 @@ status:
   - declaration: KleinGordonFormal.Shadow.launch_shadow
   - declaration: KleinGordonFormal.Integrated.box_obstruction
   - declaration: KleinGordonFormal.Calibration.agreement
+  - declaration: KleinGordonFormal.Localization.native_exterior_decay_in_cells
+  - declaration: KleinGordonFormal.Localization.Rotating.harmonic_native_update
+  - declaration: KleinGordonFormal.Localization.Rotating.native_rotating_nonlinear_tail
 automation:
   methods:
   - method: other

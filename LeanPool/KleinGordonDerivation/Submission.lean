@@ -9,12 +9,15 @@ public import LeanPool.KleinGordonDerivation.Core.KleinGordon010Certificate
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon014EvolutionConvergence
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon022Integrated
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon023Calibration
+public import LeanPool.KleinGordonDerivation.Localization.C19CombesThomas
+public import LeanPool.KleinGordonDerivation.Localization.C19RotatingSector
+public import LeanPool.KleinGordonDerivation.Localization.C19NonlinearTail
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
 
 open KleinGordonFormal Filter
-open scoped Topology
+open scoped Topology BigOperators
 
 challenge_pair
 
@@ -107,3 +110,45 @@ public theorem problem_agreement :
         |temporal h N k n m b - spaceSymbol k| < ε ∧
         |temporal h N k n m b - spatial h N k n b| < ε :=
   _root_.KleinGordonFormal.Calibration.agreement
+
+public theorem problem_native_exterior_decay_in_cells :
+    ∀ (P S : Finset KleinGordonFormal.Site) (hS : S.Nonempty)
+      (u : KleinGordonFormal.Site → ℝ) {gain : ℝ}, (1 / 2 < gain) →
+      (∀ y ∈ P, KleinGordonFormal.Localization.boundarySource P u y ≠ 0 → y ∈ S) →
+      (∀ x ∈ P, KleinGordonFormal.scalarNext KleinGordonFormal.chi0 (1 / 19)
+        (fun y => gain * u y) u x = gain * u x) →
+      ∀ {x : KleinGordonFormal.Site}, x ∈ P →
+        |u x| ≤ 2 / KleinGordonFormal.Localization.detuning (1 / 19) gain *
+          Real.exp (-(KleinGordonFormal.Localization.nativeDecayRate gain *
+            KleinGordonFormal.Localization.distanceTo S hS x)) *
+          Real.sqrt (∑ y ∈ P, (KleinGordonFormal.Localization.boundarySource P u y) ^ 2) :=
+  _root_.KleinGordonFormal.Localization.native_exterior_decay_in_cells
+
+public theorem problem_harmonic_native_update :
+    ∀ (p r : KleinGordonFormal.Localization.Rotating.Profile) (dt θ Ω : ℝ),
+      (∀ x, dt ^ 2 * KleinGordonFormal.Localization.Rotating.matterLoad p r x =
+        2 * (1 - Real.cos Ω) * p x) →
+      (∀ x, KleinGordonFormal.Localization.Rotating.substrateLoad p r x = 0) →
+      KleinGordonFormal.nativeUpdate dt
+        (KleinGordonFormal.Localization.Rotating.phaseField p r
+          (Real.cos (θ - Ω), Real.sin (θ - Ω)))
+        (KleinGordonFormal.Localization.Rotating.phaseField p r (Real.cos θ, Real.sin θ))
+        (KleinGordonFormal.Localization.Rotating.phaseField p r
+          (Real.cos (θ + Ω), Real.sin (θ + Ω))) :=
+  _root_.KleinGordonFormal.Localization.Rotating.harmonic_native_update
+
+public theorem problem_native_rotating_nonlinear_tail :
+    ∀ (p r : KleinGordonFormal.Localization.Rotating.Profile) (S : Finset KleinGordonFormal.Site)
+      (hS : S.Nonempty) {θ Ω M : ℝ}, 722 * (1 - Real.cos Ω) ≤ 317 →
+      (∀ y, 9 ≤ r y) → (∀ y, 0 ≤ p y) → (∀ y, r y * p y ≤ M) →
+      (∀ y ∉ S, 336 ≤ (r y) ^ 2) →
+      KleinGordonFormal.nativeUpdate (1 / 19)
+        (KleinGordonFormal.Localization.Rotating.phaseField p r
+          (Real.cos (θ - Ω), Real.sin (θ - Ω)))
+        (KleinGordonFormal.Localization.Rotating.phaseField p r (Real.cos θ, Real.sin θ))
+        (KleinGordonFormal.Localization.Rotating.phaseField p r
+          (Real.cos (θ + Ω), Real.sin (θ + Ω))) →
+      ∀ (n : ℕ) (x : KleinGordonFormal.Site),
+        (n : ℝ) ≤ KleinGordonFormal.Localization.distanceTo S hS x →
+        p x ≤ M / 9 * (12 / 17 : ℝ)^n :=
+  _root_.KleinGordonFormal.Localization.Rotating.native_rotating_nonlinear_tail

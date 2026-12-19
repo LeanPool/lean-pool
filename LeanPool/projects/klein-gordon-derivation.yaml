@@ -15,6 +15,8 @@ summary: >-
   the weak-amplitude limit. Volume-weighted convergence tolerates
   an isolated spike. Alternating lattice data obstruct convergence to a common sampled
   reference.
+  Adds exact rotating orthogonal nonlinear evolution and conditional exponential
+  matter-tail bounds for finite linear exteriors and for spatially varying chi.
 branch: mathematical physics
 entry_module: LeanPool.KleinGordonDerivation
 authors:
@@ -40,6 +42,9 @@ main_declarations:
 - KleinGordonFormal.Shadow.launch_shadow
 - KleinGordonFormal.Integrated.box_obstruction
 - KleinGordonFormal.Calibration.agreement
+- KleinGordonFormal.Localization.native_exterior_decay_in_cells
+- KleinGordonFormal.Localization.Rotating.harmonic_native_update
+- KleinGordonFormal.Localization.Rotating.native_rotating_nonlinear_tail
 main_results:
 - declaration: KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger
   informal: >-
@@ -79,6 +84,35 @@ main_results:
     positive launch amplitude tends to zero, the spatial bond-correlation and clock-calibrated
     temporal estimates approach the same dispersion symbol for every pair of window starts
     within that horizon.
+- declaration: KleinGordonFormal.Localization.native_exterior_decay_in_cells
+  informal: >-
+    For a finite exterior patch of the linear transverse C19 update at step 1/19, a harmonic
+    gain above 1/2 gives an explicit pointwise exponential bound from the prescribed
+    boundary-source norm. The distance is the Chebyshev distance to a finite set covering
+    that source.
+  source_ref: >-
+    Applies the discrete Combes-Thomas estimate formalized in Lean Pool by Michel Hua; the
+    weighted estimate originates with Jean-Michel Combes and Lawrence Thomas
+    (doi:10.1007/BF01646473).
+- declaration: KleinGordonFormal.Localization.Rotating.harmonic_native_update
+  informal: >-
+    For an orthogonal rotating matter field and a static substrate, the nonlinear matter and
+    substrate amplitude equations imply the exact full centered C19 update on three
+    consecutive harmonic layers. The underlying variation is checked for arbitrary full-cell
+    tests.
+  source_ref: >-
+    Uses the existing reciprocal C19 action and coefficient definitions in this project.
+- declaration: KleinGordonFormal.Localization.Rotating.native_rotating_nonlinear_tail
+  informal: >-
+    For three consecutive harmonic layers satisfying the full native step at h = 1/19, a
+    phase multiplier at most 317, nonnegative bounded weighted matter, chi at least 9, and
+    chi squared at least 336 outside a specified finite set imply an exponential matter bound
+    with factor 12/17 per Chebyshev distance step. The substrate is not assumed flat; the
+    theorem does not assert existence or stability of a core.
+  source_ref: >-
+    Direct weighted neighbor contraction from the nonlinear C19 update. Only distance lemmas
+    are reused from the finite exterior module; this result is not an application of Hua's
+    resolvent estimate.
 tags:
 - mathematical-physics
 - klein-gordon-equation
