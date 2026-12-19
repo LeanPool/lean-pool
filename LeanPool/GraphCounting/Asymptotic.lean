@@ -10,13 +10,13 @@ public import LeanPool.GraphCounting.Rankin
 public import LeanPool.GraphCounting.Runtime
 
 /-!
-# Tier 3, stage R2: the running time is `2^{O(√n / log n)}`
+# Tier 3, stage R2: the modeled step count is bounded by `2^{O(√n / log n)}`
 
 We choose the parameters as explicit functions of `n`: with `ℓ = ⌊log₂ n⌋` and `s = ⌊√n⌋`,
 
   `A = ⌊s / ℓ²⌋`,  `Y = ℓ⁴`,  `U = A · Y`,
 
-and prove (`opCount_r2`) that for all large `n` the step count of stage R1 satisfies
+and prove (`opCount_r2`) that for all large `n` the modeled step count satisfies
 
   `log opCount ≤ 23 √n / log n`,
 
@@ -95,7 +95,7 @@ theorem card_boundedMS_le_split (S : Finset ℕ) (hS : 0 ∉ S) (N L : ℕ) :
             omega
 
 /-- `|{μ ⊆ [1,T], Σμ ≤ T}| ≤ (T+1)^{2⌊√T⌋}`: the elementary estimate
-`∑_{t ≤ T} p(t) ≤ e^{O(√T log T)}`, enough for the running time. -/
+`∑_{t ≤ T} p(t) ≤ e^{O(√T log T)}`, enough to bound `opCount`. -/
 theorem card_boundedMS_Icc_le_pow (T : ℕ) :
     (boundedMS (Icc 1 T) T).card ≤ (T + 1) ^ (2 * Nat.sqrt T) := by
   refine (card_boundedMS_le_split _ (by simp) T (Nat.sqrt T)).trans ?_
@@ -355,9 +355,9 @@ def r2Params (n : ℕ) (hA : 2 ≤ Nat.sqrt n / Nat.log 2 n ^ 2) (hℓ : 1 ≤ N
   hUn := hU
   hAY := le_refl _
 
-/-- **Stage R2, main theorem.**  For all large `n`, the algorithm with the R2 parameters
-(`A = ⌊⌊√n⌋/ℓ²⌋`, `Y = ℓ⁴`, `U = A·Y`, `ℓ = ⌊log₂ n⌋`) makes `opCount ≤ e^{23√n / log n}`
-steps.  Uses the smooth-number bound `psi_polylog_upper` (Rankin) once. -/
+/-- **Stage R2, main theorem.** For all large `n`, the R2 parameters
+(`A = ⌊⌊√n⌋/ℓ²⌋`, `Y = ℓ⁴`, `U = A·Y`, `ℓ = ⌊log₂ n⌋`) give
+`log opCount ≤ 23 √n / log n`. Uses the smooth-number bound `psi_polylog_upper` (Rankin) once. -/
 theorem opCount_r2 :
     ∀ᶠ n : ℕ in atTop, ∃ P : AlgParams, P.n = n ∧ P.A = Nat.sqrt n / Nat.log 2 n ^ 2 ∧
       P.Y = Nat.log 2 n ^ 4 ∧ P.U = P.A * P.Y ∧
@@ -480,11 +480,10 @@ theorem opCount_subexp (ε : ℝ) (hε : 0 < ε) :
           (Real.exp_log (by exact_mod_cast hpos)).symm
       _ ≤ Real.exp (ε * Real.sqrt n) := Real.exp_le_exp.mpr hlogle
 
-/-! ## Log-cost RAM bit complexity and peak space (R3)
+/-! ## Modeled bit cost and peak storage (R3)
 
-The bit-cost model `totalBitCost` and the space model `spaceBits` are defined in `Runtime.lean`;
-their polynomial bridges to `opCount` / `(n+1)^(A+8)` feed the same
-`log_le_of_pow_bound` machinery. -/
+The formulas `totalBitCost` and `spaceBits` are defined in `Runtime.lean`. The polynomial bounds
+in terms of `opCount` and `(n+1)^(A+8)` yield the logarithmic bounds below. -/
 
 /-- `log_le_of_pow_bound` with a general constant `K`. -/
 theorem log_le_of_pow_bound_gen {n E C K : ℕ} (hℓ3 : 3 ≤ Nat.log 2 n)
@@ -659,7 +658,7 @@ theorem r2_good :
     exact (Nat.pow_le_pow_iff_left (by norm_num)).mp h
   exact ⟨hℓ, h16, hΨs⟩
 
-/-- **R3 bit-complexity theorem.** With the R2 parameters, eventually
+/-- **R3 modeled bit-cost bound.** With the R2 parameters, eventually
 `ln(totalBitCost) ≤ 25 √n / ln n`. -/
 theorem totalBitCost_r2 :
     ∀ᶠ n : ℕ in atTop, ∃ P : AlgParams, P.n = n ∧ P.A = Nat.sqrt n / Nat.log 2 n ^ 2 ∧
@@ -679,7 +678,7 @@ theorem totalBitCost_r2 :
   rw [h1] at hC hE'
   exact log_le_of_pow_bound_gen (K := 25) (by omega) hC hE'
 
-/-- **Bit complexity is `2^{o(√n)}`.** -/
+/-- **Subexponential bound on `totalBitCost`.** -/
 theorem totalBitCost_subexp (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop, ∃ P : AlgParams, P.n = n ∧ P.A = Nat.sqrt n / Nat.log 2 n ^ 2 ∧
       P.Y = Nat.log 2 n ^ 4 ∧ P.U = P.A * P.Y ∧
@@ -705,7 +704,7 @@ theorem totalBitCost_subexp (ε : ℝ) (hε : 0 < ε) :
           (Real.exp_log (by exact_mod_cast hpos)).symm
       _ ≤ Real.exp (ε * Real.sqrt n) := Real.exp_le_exp.mpr hlogle
 
-/-- **R3 peak-space theorem.** With the R2 parameters, eventually
+/-- **R3 modeled peak-storage bound.** With the R2 parameters, eventually
 `ln(spaceBits) ≤ 3 √n / ln n`. -/
 theorem spaceBits_r2 :
     ∀ᶠ n : ℕ in atTop, ∃ P : AlgParams, P.n = n ∧ P.A = Nat.sqrt n / Nat.log 2 n ^ 2 ∧
@@ -719,7 +718,7 @@ theorem spaceBits_r2 :
   rw [h1] at hn
   exact log_le_of_pow_bound_gen (K := 3) (by omega) hn (by nlinarith)
 
-/-- **Peak space is `2^{o(√n)}` bits.** -/
+/-- **Subexponential bound on `spaceBits`.** -/
 theorem spaceBits_subexp (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop, ∃ P : AlgParams, P.n = n ∧ P.A = Nat.sqrt n / Nat.log 2 n ^ 2 ∧
       P.Y = Nat.log 2 n ^ 4 ∧ P.U = P.A * P.Y ∧

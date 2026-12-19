@@ -37,7 +37,8 @@ MSC: 05C30, 05A15, 68W40, 11N25
 
 The number `g_n` of simple graphs on `n` unlabeled vertices (OEIS A000088) is classically
 computed from the Redfield–Pólya formula `g_n = ∑_{λ ⊢ n} 2^{c(λ)} / z_λ`, a sum over all
-`p(n)` partitions of `n`. This development proves an exact algorithm that avoids that sum.
+`p(n)` partitions of `n`. This development formalizes a dynamic program that groups partial
+configurations by their boundary state.
 
 - `Spectral`: the edge-orbit exponent is a sum of squares of divisor counts,
   `2 c(λ) = ∑_d φ(d) D_d² − D_1 + D_2`.
@@ -45,10 +46,11 @@ computed from the Redfield–Pólya formula `g_n = ∑_{λ ⊢ n} 2^{c(λ)} / z_
   decouples the squares for divisors above `A`, and the decoupled nested sum equals `n! · g_n`.
 - `Bridge`, `GraphCount`, `CycleType`: the Redfield–Pólya formula, derived from Mathlib's
   `SimpleGraph` isomorphism classes.
-- `DP`, `Primes`, `Modular`: the dynamic program over the boundary state, run modulo the
-  explicitly constructed primes in `(n, 2n³+3]`, and Chinese-remainder reconstruction.
-- `Runtime`, `Rankin`, `Asymptotic`: an explicitly stated logarithmic-cost RAM cost model and
-  the bounds `log(bit cost) ≤ 25 √n / log n` and `log(memory) ≤ 3 √n / log n` for large `n`,
+- `DP`, `Primes`, `Modular`: for every prime `q > n`, the modular DP value equals `n! · g_n`
+  modulo `q`. The residues at the primes in `(n, 2n³+3]` uniquely determine `n! · g_n` below
+  their product.
+- `Runtime`, `Rankin`, `Asymptotic`: the modeled bit cost `totalBitCost` and storage `spaceBits`
+  satisfy `log(totalBitCost) ≤ 25 √n / log n` and `log(spaceBits) ≤ 3 √n / log n` for large `n`,
   using Rankin's smooth-number estimate.
 
 Imported from <https://github.com/danil179/GraphCounting> (commit

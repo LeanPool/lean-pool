@@ -12,15 +12,16 @@ public import LeanPool.GraphCounting.DP
 public import LeanPool.GraphCounting.Primes
 
 /-!
-# Tier 2: correctness of the Section 4 algorithm (stage 3: arithmetic mod `q` and CRT)
+# Tier 2: modular DP correctness and CRT uniqueness
 
-The Python prototype runs the dynamic program modulo primes `q > n` (all weights `2^e · z⁻¹`
-taken mod `q`) and reconstructs `n! · g_n` by the Chinese remainder theorem.
+The modular DP uses weights `2^e · z⁻¹` in `ZMod q` for primes `q > n`. The proofs identify
+the DP value with `n! · g_n` modulo each prime and show that the residues uniquely determine
+`n! · g_n` below the product of the primes in `crtPrimes n`.
 
 * `factorial_mul_numGraphs`: `n! · g_n = ∑_{λ ⊢ n} (n!/z_λ) · 2^{c(λ)}` in `ℕ`, with `z_λ ∣ n!`.
 * `dpValueK_eq_algValueK`, `algValueK_eq_sum`: the dynamic program over any field `K`, with
   weights `2^e · (z : K)⁻¹`, computes `∑_λ n! · 2^{c(λ)} · (z_λ : K)⁻¹`.
-* `dpValueK_zmod`: for a prime `q > n`, the DP over `ZMod q` returns `(n! · g_n) mod q`.
+* `dpValueK_zmod`: for every prime `q > n`, the DP value in `ZMod q` equals the cast of `n! · g_n`.
 * `crt_correct`: a number `x < ∏ q` with these residues for distinct primes `q > n`, where
   `n! · g_n < ∏ q`, equals `n! · g_n`.
 -/
@@ -217,15 +218,15 @@ theorem algValueK_zmod (q : ℕ) [Fact q.Prime] (hq : P.n < q) :
   change _ = _ / _ * 2 ^ cClassical P.n (cnt p.parts)
   ring
 
-/-- **The modular dynamic program is correct**: for every prime `q > n`, the DP over `ZMod q`
-returns `(n! · g_n) mod q`. -/
+/-- For every prime `q > n`, the abstract DP value in `ZMod q` equals the cast of
+`n! · g_n`. -/
 theorem dpValueK_zmod (q : ℕ) [Fact q.Prime] (hq : P.n < q) :
     P.dpValueK (ZMod q) = ((P.n ! * numGraphs (Fin P.n) : ℕ) : ZMod q) := by
   rw [dpValueK_eq_algValueK, algValueK_zmod P q hq]
 
 end AlgParams
 
-/-! ### Chinese remainder reconstruction -/
+/-! ### Chinese remainder uniqueness -/
 
 /-- Congruence modulo each of finitely many distinct primes gives congruence modulo their
 product. -/
@@ -246,7 +247,7 @@ namespace AlgParams
 
 variable (P : AlgParams)
 
-/-- **Correctness of the CRT reconstruction.** Let `qs` be distinct primes `> n` with
+/-- **CRT uniqueness.** Let `qs` be distinct primes `> n` with
 `n! · g_n < ∏ q`.  If `x < ∏ q` agrees modulo every `q ∈ qs` with the output of the modular
 dynamic program, then `x = n! · g_n`. -/
 theorem crt_correct (qs : Finset ℕ) (hqs : ∀ q ∈ qs, q.Prime ∧ P.n < q) (x : ℕ)
@@ -311,7 +312,7 @@ namespace AlgParams
 
 variable (P : AlgParams)
 
-/-- **CRT reconstruction with a plain bound on the primes.** Let `qs` be distinct primes `> n`
+/-- **CRT uniqueness with a product bound.** Let `qs` be distinct primes `> n`
 whose product exceeds `2^{n²}`.  If `x < ∏ q` agrees modulo every `q ∈ qs` with the output of the
 modular dynamic program, then `x = n! · g_n`. -/
 theorem crt_correct_of_bound (qs : Finset ℕ) (hqs : ∀ q ∈ qs, q.Prime ∧ P.n < q) (x : ℕ)
@@ -321,9 +322,9 @@ theorem crt_correct_of_bound (qs : Finset ℕ) (hqs : ∀ q ∈ qs, q.Prime ∧ 
     x = P.n ! * numGraphs (Fin P.n) :=
   P.crt_correct qs hqs x hx ((factorial_mul_numGraphs_le P.n).trans_lt hbound) hres
 
-/-- End-to-end CRT correctness instantiated with the explicit prime set `crtPrimes n`
-(primes in `(n, 2n³+3]`, whose product exceeds `2^(n²)` by `prod_crtPrimes_gt`).
-No prime set is assumed: the moduli are constructed. -/
+/-- CRT uniqueness for the explicit set `crtPrimes n` of primes in `(n, 2n³+3]`.
+Its product exceeds `2^(n²)` by `prod_crtPrimes_gt`, so the modular DP residues determine
+`n! · g_n` uniquely below that product. -/
 theorem crt_correct_of_crtPrimes (x : ℕ) (hx : x < ∏ q ∈ crtPrimes P.n, q)
     (hres : ∀ q (hq : q ∈ crtPrimes P.n), haveI := Fact.mk (mem_crtPrimes.mp hq).2.2;
       (x : ZMod q) = P.dpValueK (ZMod q)) :

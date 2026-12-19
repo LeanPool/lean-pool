@@ -10,10 +10,10 @@ public import LeanPool.GraphCounting.Modular
 /-!
 # Tier 3, stage R1: cost model of the Section 4 algorithm and exact size bounds
 
-Lean has no built-in notion of running time, so we count elementary steps.  `opCount P` follows
-the loop structure of the Python prototype: for every huge configuration `λ_h`, enumerate the
-smooth block `C_1`, build and convolve every other block table `T_r`, update the DP table with
-every small part, and close it.  We prove:
+The abstract step count `opCount P` follows the loop structure of the Python prototype.
+For each huge configuration `λ_h`, the model charges for enumerating the smooth block `C_1`,
+building and convolving the other block tables `T_r`, updating the DP table with each small
+part, and closing it. The following results bound the table sizes and the modeled count.
 
 * `card_support_truncT_prod_tab_le`, `card_support_dpTable_le`: every DP table (after any set of
   blocks has been processed) has at most `(n+1)^{A+1}` nonzero entries;
@@ -21,19 +21,15 @@ every small part, and close it.  We prove:
 * `card_boundedMS_block_le`: every rough block table (`r ≠ 1`) has at most
   `∑_{t ≤ n/(Y+1)} p(t)` entries, `p` the partition function;
 * `card_boundedMS_le_prod`: the smooth block table has at most `(n+1)^{|C_1|}` entries;
-* `opCount_le`: the resulting bound on the total number of steps.
+* `opCount_le`: the resulting bound on `opCount`.
 
-`opCount_le_of_block` is the same bound for any per-block bound `B`; stage R2
-(`GraphProof/Asymptotic.lean`) uses it with an elementary block bound, so it needs no bound on
-`p(t)`, and derives the `2^{O(√n / log n)}` running time.
+`opCount_le_of_block` gives the same bound for any per-block bound `B`. Stage R2 in
+`Asymptotic.lean` uses an elementary block bound to derive `opCount ≤ 2^{O(√n / log n)}`.
 
-Stage R3 (last section) refines `opCount` to a logarithmic-cost RAM bit-cost model (Cook–Reckhow
-1973; Aho–Hopcroft–Ullman 1974) with balanced-BST tables (no hashing), an executable
-branch-pruned DFS `enumMS` whose step count `enumSteps` is bounded by `enumSteps_le`, all primes
-of `crtPrimes n`, sieving and CRT/division costs, and a peak-memory model `spaceBits`.  Honest
-caveat: only `enumMS` is executable code whose steps are actually counted; the per-operation bit
-charges (`cTab`, `cMS`, `cConv`, `cRead`, `sieveCost`, `crtDivCost`, ...) are a cost model, not
-a formalised machine.
+Stage R3 defines formulas for a logarithmic-cost RAM model (Cook–Reckhow 1973,
+Aho–Hopcroft–Ullman 1974) with balanced-BST tables, prime generation, CRT, and exact division.
+The count `enumSteps` describes calls and branches of the executable list enumerator `enumMS`.
+The formal resource results bound the charge `totalBitCost` and storage formula `spaceBits`.
 -/
 
 @[expose] public section
@@ -457,13 +453,12 @@ namespace AlgParams
 
 variable (P : AlgParams)
 
-/-- **Cost model** (number of elementary steps), following the Python loop.  For every huge
-configuration `λ_h` (remaining budget `B = n − |λ_h|`):
-* enumerate the smooth block `C_1`: `|T_1|` steps;
-* for every other block `C_r`: build `T_r` and convolve, `≤ (S + 1) · |T_r|` steps, where
-  `S = (n+1)^{A+1}` bounds the size of the DP table (`card_support_truncT_prod_tab_le`);
-* for every small part `k ≤ A`: `≤ S · (B/k + 1)` steps;
-* close the table: `≤ S` steps. -/
+/-- **Modeled step count** following the Python loop. For a huge configuration `λ_h`, let
+`B = n − |λ_h|` and let `M_r` be the number of multisets drawn from block `C_r` of sum at most
+`B`. The model charges `M_1` for the smooth block and `(S + 1) · M_r` to build and convolve
+each other block. Here `S = (n+1)^{A+1}` bounds the size of the DP table by
+`card_support_truncT_prod_tab_le`. Each small part `k ≤ A` costs `S · (B/k + 1)` in the model,
+and the final readout costs `S`. -/
 def opCount : ℕ :=
   ∑ μh ∈ boundedMS P.huge P.n,
     ((boundedMS (P.block 1) (P.n - μh.sum)).card +
@@ -482,8 +477,8 @@ theorem card_roughs_erase_le : (P.roughs.erase 1).card ≤ P.U := by
   rw [Nat.card_Ioc]
   omega
 
-/-- **Bound on the number of steps, for any per-block bound `B`**: if every rough block table
-(`r ≠ 1`, budget `N ≤ n`) has at most `B` entries, then
+/-- **Bound on the modeled step count** for a per-block bound `B`. If each rough block
+(`r ≠ 1`, budget `N ≤ n`) contributes at most `B` multisets, then
 
   `opCount ≤ (n+1)^{⌊n/(U+1)⌋} · ((n+1)^{|C_1|} + U·(S+1)·B + S·(A(n+1)+1))`,
 
@@ -529,7 +524,7 @@ theorem opCount_le_of_block {B : ℕ}
   · rw [smul_eq_mul]
     exact Nat.mul_le_mul_right _ hhuge
 
-/-- **Bound on the number of steps of the algorithm.**  With `p(t)` the partition function and
+/-- **Bound on the modeled step count.** With `p(t)` the partition function and
 `|C_1|` the number of `Y`-smooth integers in `(A, U]`:
 
   `opCount ≤ (n+1)^{⌊n/(U+1)⌋} · ((n+1)^{|C_1|} + U·(S+1)·∑_{t ≤ n/(Y+1)} p(t) + S·(A(n+1)+1))`,
@@ -558,7 +553,7 @@ def enumMS : List ℕ → ℕ → List (Multiset ℕ)
         (List.range (N / k + 1)).flatMap fun m =>
           (enumMS ks (N - m * k)).map fun μ => Multiset.replicate m k + μ
 
-/-- Exact recursive step count of `enumMS` (1 step per call + 1 step per loop iteration). -/
+/-- Counts recursive calls and loop iterations in `enumMS`, charging one step for each. -/
 def enumSteps : List ℕ → ℕ → ℕ
   | [], _ => 1
   | k :: ks, N =>
@@ -706,7 +701,7 @@ theorem enumSteps_le (B : Finset ℕ) (h0 : 0 ∉ B) (N : ℕ) :
       ≤ (2 * B.toList.length + 1) * (enumMS B.toList N).length := enumSteps_le_length _ _
     _ = (2 * B.card + 1) * (boundedMS B N).card := by rw [Finset.length_toList, hlen]
 
-/-! ### Deterministic Logarithmic-Cost RAM Bit Complexity & Space Model -/
+/-! ### Bit-cost and storage formulas for the logarithmic-cost RAM model -/
 
 namespace AlgParams
 
@@ -721,28 +716,28 @@ def bKey : ℕ := (P.A + 1) * P.bN
 /-- Upper bound on bit-length of any CRT prime modulus `q ≤ 2 * n^3 + 3`. -/
 def bQ : ℕ := 3 * P.bN + 2
 
-/-- Deterministic balanced-BST lookup/insert bit cost on a table of size `≤ S = (n+1)^{A+1}`:
-height `O(log S) = O(bKey)`, each step fetching an `O(bKey)`-bit address and comparing
-`bKey`-bit keys
-plus `F_q` value addition. -/
+/-- Modeled bit charge for balanced-BST lookup or insertion. With at most
+`S = (n+1)^{A+1}` entries, the tree height is `O(bKey)`. Each hop fetches an `O(bKey)`-bit address
+and compares `bKey`-bit keys. An update also adds a value in `F_q`. -/
 def cTab : ℕ := (P.bKey + P.bQ) ^ 2
 
-/-- Outer setup bit cost per `λ_huge`: computing `D_d(λ_huge)` (`d ≤ n`), `E_huge`,
-`n!/z(λ_huge) mod q`. -/
+/-- Modeled bit charge per `λ_huge` for computing `D_d(λ_huge)` for `d ≤ n`, `E_huge`,
+and the prefactor `n! · z(λ_huge)⁻¹` modulo `q`. -/
 def cOuter : ℕ := (P.n + 1) ^ 2 * P.bN ^ 2
 
-/-- Per-multiset weight & BST insertion bit cost
+/-- Modeled bit charge for a multiset weight and BST insertion
 (computing `D_d`, `E_r`, `2^{E_r} mod q`, `z^{-1} mod q`). -/
 def cMS : ℕ := (P.n + 1) ^ 2 * P.bN ^ 2 + P.cTab
 
-/-- Per-pair convolution / small-part transition bit cost
+/-- Modeled bit charge per convolution pair or small-part transition
 (key add + `F_q` mul + BST lookup/insert). -/
 def cConv : ℕ := P.bKey + P.bQ ^ 2 + P.cTab
 
-/-- Per-state boundary readout bit cost (`E_small` + `2^{E_small} mod q` + `F_q` mul/add). -/
+/-- Modeled bit charge per state for the boundary readout, including `E_small`,
+`2^{E_small} mod q`, and multiplication and addition in `F_q`. -/
 def cRead : ℕ := (P.A + P.bN) * P.bQ ^ 2
 
-/-- Per-prime Log-Cost RAM bit operations for Step 2 of Algorithm 1. -/
+/-- Total modeled bit charge for one prime in Step 2 of Algorithm 1. -/
 noncomputable def primeBitCost : ℕ :=
   ∑ μh ∈ boundedMS P.huge P.n,
     (P.cOuter +
@@ -755,19 +750,24 @@ noncomputable def primeBitCost : ℕ :=
       (P.n + 1) ^ (P.A + 1) *
         (P.cConv * (∑ k ∈ P.small, ((P.n - μh.sum) / k + 1)) + P.cRead))
 
-/-- Prime-sieve bit cost up to `2 * n^3 + 3`
-(conservative quadratic trial-division / sieve upper bound). -/
+/-- Modeled bit charge for prime generation up to `2 * n^3 + 3`, using a quadratic
+allowance for trial division or sieving. -/
 def sieveCost (n : ℕ) : ℕ := (2 * n ^ 3 + 4) ^ 2 * (Nat.log 2 (n + 1) + 1) ^ 2
 
-/-- CRT reconstruction + exact division by `n!` bit cost on `O(n^2)`-bit integers. -/
+/-- Modeled bit charge for CRT reconstruction and exact division by `n!`.
+The reconstructed numerator has `O(n²)` bits by `factorial_mul_numGraphs_le`.
+The product of all `K` primes in `crtPrimes n` can grow to `O(K log n)` bits because each
+prime is at most `2 * n^3 + 3`. This also bounds the width of the running CRT modulus. -/
 def crtDivCost (n : ℕ) : ℕ := (2 * n ^ 3 + 4) ^ 2 * (n ^ 2 + 1) * (Nat.log 2 (n + 1) + 1) ^ 2
 
-/-- **Total Deterministic Log-Cost RAM Bit Complexity** of Algorithm 1
-(all primes + sieve + CRT + `/n!`). -/
+/-- Total modeled bit charge for prime generation, one DP charge per prime, CRT reconstruction,
+and exact division by `n!`. -/
 noncomputable def totalBitCost : ℕ :=
   sieveCost P.n + (crtPrimes P.n).card * P.primeBitCost + crtDivCost P.n
 
-/-- **Peak Memory in Bits** (2 DP tables + 1 block table of size `≤ S` + prime/CRT buffers). -/
+/-- Modeled peak storage in bits. The formula assumes a schedule that streams configurations
+one at a time and reuses discarded tables. It charges for two DP tables and one block table
+with at most `(n+1)^{A+1}` entries each, plus prime and CRT buffers. -/
 def spaceBits : ℕ :=
   (3 * (P.n + 1) ^ (P.A + 1) + 2 * P.n ^ 3 + 3) * (P.bKey + P.bQ) +
     (2 * P.n ^ 3 + 3) * (P.n ^ 2 + 1) * P.bN
