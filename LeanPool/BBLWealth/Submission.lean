@@ -15,13 +15,10 @@ challenge_pair
 open BBL MeasureTheory Filter Topology Finset Real Matrix
 open scoped ENNReal
 
-universe u v
-
-public theorem problem_wealth_nonstationarity :
-    ∀ {Z : Type u} [Fintype Z] [Nonempty Z]
-      [MeasurableSpace Z] [DiscreteMeasurableSpace Z]
-      {Ω : Type v} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filtration ℕ mΩ}
-      {E : Economy Z} {z : ℕ → Ω → Z} {a₀ : Ω → ℝ}, E.Assumptions →
+public theorem problem_wealth_nonstationarity.{u, v} :
+    ∀ {Z : Type u} [Fintype Z] [MeasurableSpace Z] [DiscreteMeasurableSpace Z] [Nonempty Z]
+      {E : Economy Z} {Ω : Type v} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filtration ℕ mΩ}
+      {z : ℕ → Ω → Z} {a₀ : Ω → ℝ}, E.Assumptions →
       ∀ [IsProbabilityMeasure μ] {T : ℕ}, (∀ i, (E.L i).T = T) →
         IsMarkovChain μ ℱ E.P z → Measurable[ℱ 0] a₀ → (∀ ω, 0 < a₀ ω) →
         ∀ {zs : Z}, 0 < E.P zs zs → (E.L zs).Lc < (E.L zs).Y →
@@ -33,11 +30,11 @@ public theorem problem_wealth_nonstationarity :
               0 < T * ∑ j, ϖ j * log (E.L j).R :=
   BBL.Economy.Assumptions.theorem_1
 
-public theorem problem_relative_wealth :
-    ∀ {Z : Type u} [Fintype Z] [Nonempty Z]
-      [MeasurableSpace Z] [DiscreteMeasurableSpace Z]
-      {Ω : Type v} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filtration ℕ mΩ}
-      {E : Economy Z} {z : ℕ → Ω → Z} {a₀ : Ω → ℝ}, E.Assumptions →
+public theorem problem_relative_wealth.{u, v} :
+    ∀ {Ω : Type v} {mΩ : MeasurableSpace Ω}
+      {Z : Type u} [Fintype Z] [MeasurableSpace Z] [DiscreteMeasurableSpace Z] [Nonempty Z]
+      {E : Economy Z} {μ : Measure Ω} {ℱ : Filtration ℕ mΩ} {z : ℕ → Ω → Z} {a₀ : Ω → ℝ},
+      E.Assumptions →
       ∀ [DecidableEq Z] [IsProbabilityMeasure μ] {T : ℕ}, (∀ i, (E.L i).T = T) →
         IsMarkovChain μ ℱ E.P z → Measurable[ℱ 0] a₀ → (∀ ω, 0 < a₀ ω) → Integrable a₀ μ →
         ∀ {zs : Z}, (E.L zs).Lc < (E.L zs).Y → (∀ i, 0 < E.P i i) →
