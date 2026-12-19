@@ -120,6 +120,54 @@ private theorem pullback_zero_of_detectingRoots {X Y Q : Type u}
       (TopCat.ofHom sectionMap).op (TopCat.ofHom s).op)
   exact hcomp.trans hs0
 
+-- Cancel the new root before pulling the surviving product back along the section.
+private theorem pullback_zero_of_detectingRoots_succ {X Y Q : Type u}
+    [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Q]
+    (r k : ℕ) (s : C(X, Y)) (sectionMap : C(Y, Q))
+    (roots : Fin (r + 1) → singularCohomology ℚ Q 2)
+    (previousRoots : Fin r → singularCohomology ℚ Y 2)
+    (hcancel : Function.Injective ((singularCohomologyEvenCup ℚ Q (r + k) 1).flip (roots 0)))
+    (hroot : ∀ i : Fin r, singularEvenCohomologyPullback ℚ sectionMap
+      (singularEvenCohomologyOf ℚ Q 1 (roots i.succ)) =
+        singularEvenCohomologyOf ℚ Y 1 (previousRoots i))
+    (hdet : ∀ b : singularCohomology ℚ Y (2 * k),
+      (∏ i, singularEvenCohomologyOf ℚ Y 1 (previousRoots i)) *
+          singularEvenCohomologyOf ℚ Y k b = 0 →
+        singularCohomologyPullback ℚ s (2 * k) b = 0)
+    (a : singularCohomology ℚ Q (2 * k))
+    (ha : (∏ i, singularEvenCohomologyOf ℚ Q 1 (roots i)) *
+      singularEvenCohomologyOf ℚ Q k a = 0) :
+    singularCohomologyPullback ℚ (sectionMap.comp s) (2 * k) a = 0 := by
+  rw [Fin.prod_univ_succ] at ha
+  exact pullback_zero_of_detectingRoots r k s sectionMap (fun i ↦ roots i.succ)
+    previousRoots hroot hdet a
+    (product_roots_eq_zero_of_last_root r k (fun i ↦ roots i.succ) (roots 0) hcancel a ha)
+
+private theorem rationalChernRoot_pullback_eq_of_iso {Q Y : Type u}
+    [TopologicalSpace Q] [TopologicalSpace Y]
+    (P : Q → Type u) [∀ z, NormedAddCommGroup (P z)] [∀ z, NormedSpace ℂ (P z)]
+    [TopologicalSpace (TotalSpace Unit P)] [IsFiniteRank P]
+    (hP : ∀ z, Module.finrank ℂ (P z) = 1) (f : C(Y, Q))
+    {M : Y → Type u} [∀ y, NormedAddCommGroup (M y)] [∀ y, NormedSpace ℂ (M y)]
+    [TopologicalSpace (TotalSpace Unit M)] [IsFiniteRank M]
+    (hM : ∀ y, Module.finrank ℂ (M y) = 1) (e : Iso ((f : Y → Q) *ᵖ P) M) :
+    singularEvenCohomologyPullback ℚ f
+      (singularEvenCohomologyOf ℚ Q 1
+        (singularCohomologyRationalization Q 2 (firstChernClass P hP))) =
+      singularEvenCohomologyOf ℚ Y 1
+        (singularCohomologyRationalization Y 2 (firstChernClass M hM)) := by
+  let : ∀ y, NormedAddCommGroup (((f : Y → Q) *ᵖ P) y) :=
+    fun y ↦ inferInstanceAs (NormedAddCommGroup (P (f y)))
+  let : ∀ y, NormedSpace ℂ (((f : Y → Q) *ᵖ P) y) :=
+    fun y ↦ inferInstanceAs (NormedSpace ℂ (P (f y)))
+  have hchern := (firstChernClass_pullback P hP f).symm.trans
+    (firstChernClass_eq_of_iso ((f : Y → Q) *ᵖ P) (fun y ↦ hP (f y)) hM e)
+  let c := firstChernClass P hP
+  have hcoeff := singularCohomologyRationalization_naturality f 2 c
+  exact (singularEvenCohomologyPullback_of ℚ f 1 (singularCohomologyRationalization Q 2 c)).trans
+    (congrArg (singularEvenCohomologyOf ℚ Y 1)
+      (hcoeff.symm.trans (congrArg (singularCohomologyRationalization Y 2) hchern)))
+
 /-- A finite actual line family admits a common section detecting classes after its root product. -/
 theorem exists_projectiveSplitDetection (r k : ℕ)
     {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X]
@@ -263,41 +311,27 @@ theorem exists_projectiveSplitDetection (r k : ℕ)
       · exact iteratedPullback_lineIso (P j) (M j) (L j.succ)
           qsection s (eP j) (hiso j).some
     · intro a ha
-      let roots (i : Fin r) : singularCohomology ℚ Q 2 :=
+      let roots (i : Fin (r + 1)) : singularCohomology ℚ Q 2 :=
         singularCohomologyRationalization Q 2
-          (@firstChernClass Q _ (P i) (nP i) (sP i) (τP i) (fP i) (hPline i))
-      let t : singularCohomology ℚ Q 2 :=
-        singularCohomologyRationalization Q 2 (firstChernClass T hTline)
+          (@firstChernClass Q _ (B i) (nB i) (sB i) (τB i) (fB i) (hBline i))
       have ht : singularCohomologyChangeCoefficients ℚ Q 2
-          (hermitianProjectiveChernRoot (1 + N) D hD) = t := by
+          (hermitianProjectiveChernRoot (1 + N) D hD) = roots 0 := by
         rw [singularCohomologyChangeCoefficients_rat]
         rfl
       have hcancel := hermitianProjectiveChernRoot_evenCup_injective ℚ (1 + N) D hD
         (r + k) (by dsimp only [N]; omega)
       rw [ht] at hcancel
-      have hring := product_roots_eq_zero_of_last_root r k roots t hcancel a (by
-        rw [Fin.prod_univ_succ] at ha
-        exact ha)
-      -- Pull back only after cancellation, restoring the exact preceding line family.
       have hroot (i : Fin r) : singularEvenCohomologyPullback ℚ qsection
-          (singularEvenCohomologyOf ℚ Q 1 (roots i)) =
+          (singularEvenCohomologyOf ℚ Q 1 (roots i.succ)) =
           singularEvenCohomologyOf ℚ Y 1
-            (singularCohomologyRationalization Y 2 (firstChernClass (M i) (hm i))) := by
-        erw [singularEvenCohomologyPullback_of, ← singularCohomologyRationalization_naturality]
-        apply congrArg (fun c ↦ singularEvenCohomologyOf ℚ Y 1
-          (singularCohomologyRationalization Y 2 c))
-        let : ∀ y, NormedAddCommGroup (((qsection : Y → Q) *ᵖ (P i)) y) :=
-          fun y ↦ nP i (qsection y)
-        let : ∀ y, NormedSpace ℂ (((qsection : Y → Q) *ᵖ (P i)) y) :=
-          fun y ↦ sP i (qsection y)
-        let pulledRank := @isFiniteRank_pullback Y Q _ _ (P i) _ _ (τP i) qsection (fP i)
-        exact (@firstChernClass_pullback Q _ (P i) (nP i) (sP i) (τP i) (fP i)
-          (hPline i) Y _ qsection).symm.trans
-          (@firstChernClass_eq_of_iso Y _ ((qsection : Y → Q) *ᵖ (P i)) _ _
-            (pulledTopology i) pulledRank (fun y ↦ hPline i (qsection y)) (M i) _ _
-            (τM i) (fM i) (hm i) (eP i))
-      exact pullback_zero_of_detectingRoots r k s qsection roots
+            (singularCohomologyRationalization Y 2 (firstChernClass (M i) (hm i))) :=
+        @rationalChernRoot_pullback_eq_of_iso Q Y _ _ (P i) (nP i) (sP i) (τP i) (fP i)
+          (hPline i) qsection (M i) (nM i) (sM i) (τM i) (fM i) (hm i) (eP i)
+      change (∏ i, singularEvenCohomologyOf ℚ Q 1 (roots i)) *
+        singularEvenCohomologyOf ℚ Q k a = 0 at ha
+      have hdetect := @pullback_zero_of_detectingRoots_succ X Y Q _ _ _ r k s qsection roots
         (fun i ↦ singularCohomologyRationalization Y 2 (firstChernClass (M i) (hm i)))
-        hroot hdet a hring
+        hcancel hroot hdet a
+      exact hdetect ha
 
 end AtiyahSinger.ComplexBundle
