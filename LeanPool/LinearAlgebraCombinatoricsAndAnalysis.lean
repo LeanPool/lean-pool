@@ -37,11 +37,9 @@ Main declarations: `LinearMap.sum_powersetCard_two_prod_singularValues_add_le`, 
   `Matrix.linearIndependent_re_im_of_mulVec_eq_smul`,
   `LinearMap.linearIndependent_pair_of_rotation`,
   `LinearMap.toMatrix_restrict_span_pair_of_rotation`,
-  `LinearMap.apply_gramCorrection_gramCorrection`, `LinearMap.exists_add_apply_eq_zero_iff`,
-  `forall_supPrime_iff_inf_sup_le`
+  `LinearMap.apply_gramCorrection_gramCorrection`, `forall_supPrime_iff_inf_sup_le`
 Tags: singular-values, ky-fan-inequality, cauchy-binet, elementary-matrices, whitehead-lemma
-MSC: 15A18, 15A15, 15A42, 19B10, 05A30, 11B65, 20F12, 20M10, 54C35, 54E52, 46L10, 28A25, 15A63,
-  06D05
+MSC: 15A18, 15A15, 15A42, 19B10, 05A30, 11B65, 20F12, 20M10, 54C35, 54E52, 46L10, 28A25, 06D05
 -/
 
 /-! ## Supporting maximum-principle bound
