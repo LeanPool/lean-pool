@@ -232,31 +232,31 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have p0001 := @gElcompl (synCsn (.cv m)) syntaxClass0015 p0000
   have freshnessCertificate0000 : t ∉ ((synCssetk)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
       exact (show t ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0001 : t ∉ ((synCsik (synCssetk))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0000)
   have freshnessCertificate0002 : t ∉ ((synCins2k (synCsik (synCssetk)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0001)
   have freshnessCertificate0003 : t ∉ ((synCnnc)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
       exact (show t ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0004 : t ∉ ((synCpw1 (synCnnc))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0003)
   have freshnessCertificate0005 : t ∉ ((synCpw1 (synCpw1 (synCnnc)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0004)
   have freshnessCertificate0006 : t ∉ ((synCvv)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cvv];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cvv];
       exact (show t ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0007 :
     t ∉ (((synCpw1 (synCpw1 (synCnnc)))).fv) ∪ (((synCvv)).fv) :=
@@ -267,15 +267,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0008 :
     t ∉ ((synCxpk (synCpw1 (synCpw1 (synCnnc))) (synCvv))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
       exact freshnessCertificate0007)
   have freshnessCertificate0009 : t ∉ ((synC1c)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c];
       exact (show t ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0010 : t ∉ ((synCpw (synC1c))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw];
       exact freshnessCertificate0009)
   have freshnessCertificate0011 : t ∉ (((synCpw (synC1c))).fv) ∪ (((synCvv)).fv) :=
     (by
@@ -284,11 +284,11 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0010 freshnessCertificate0006))
   have freshnessCertificate0012 : t ∉ ((synCxpk (synCpw (synC1c)) (synCvv))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
       exact freshnessCertificate0011)
   have freshnessCertificate0013 : t ∉ ((synCins3k (synCssetk))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0000)
   have freshnessCertificate0014 :
     t ∉ (((synCins3k (synCssetk))).fv) ∪ (((synCins2k (synCsik (synCssetk)))).fv) :=
@@ -300,19 +300,19 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     t ∉
       ((synCsymdif (synCins3k (synCssetk)) (synCins2k (synCsik (synCssetk))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csymdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csymdif];
       exact freshnessCertificate0014)
   have freshnessCertificate0016 : t ∉ ((synCpw1 (synC1c))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0009)
   have freshnessCertificate0017 : t ∉ ((synCpw1 (synCpw1 (synC1c)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0016)
   have freshnessCertificate0018 : t ∉ ((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0017)
   have freshnessCertificate0019 :
     t ∉
@@ -324,7 +324,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0015 freshnessCertificate0018))
   have freshnessCertificate0020 : t ∉ (syntaxClass0000).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0019)
   have freshnessCertificate0021 :
     t ∉ (((synCxpk (synCpw (synC1c)) (synCvv))).fv) ∪ ((syntaxClass0000).fv) :=
@@ -334,15 +334,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0012 freshnessCertificate0020))
   have freshnessCertificate0022 : t ∉ (syntaxClass0001).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
       exact freshnessCertificate0021)
   have freshnessCertificate0023 : t ∉ (syntaxClass0002).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0022)
   have freshnessCertificate0024 : t ∉ (syntaxClass0003).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0023)
   have freshnessCertificate0025 :
     t ∉ ((syntaxClass0003).fv) ∪ (((synCins3k (synCssetk))).fv) :=
@@ -352,7 +352,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0024 freshnessCertificate0013))
   have freshnessCertificate0026 : t ∉ (syntaxClass0004).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0025)
   have freshnessCertificate0027 :
     t ∉ ((syntaxClass0004).fv) ∪ (((synCpw1 (synCpw1 (synC1c)))).fv) :=
@@ -362,15 +362,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0026 freshnessCertificate0017))
   have freshnessCertificate0028 : t ∉ (syntaxClass0005).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0027)
   have freshnessCertificate0029 : t ∉ (syntaxClass0006).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0028)
   have freshnessCertificate0030 : t ∉ (syntaxClass0007).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0028)
   have freshnessCertificate0031 : t ∉ ((syntaxClass0006).fv) ∪ ((syntaxClass0007).fv) :=
     (by
@@ -379,7 +379,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0029 freshnessCertificate0030))
   have freshnessCertificate0032 : t ∉ (syntaxClass0008).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0031)
   have freshnessCertificate0033 :
     t ∉
@@ -391,7 +391,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0008 freshnessCertificate0032))
   have freshnessCertificate0034 : t ∉ (syntaxClass0009).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0033)
   have freshnessCertificate0035 :
     t ∉ ((syntaxClass0009).fv) ∪ (((synCpw1 (synC1c))).fv) :=
@@ -401,11 +401,11 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0034 freshnessCertificate0016))
   have freshnessCertificate0036 : t ∉ (syntaxClass0010).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0035)
   have freshnessCertificate0037 : t ∉ (syntaxClass0011).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0036)
   have freshnessCertificate0038 :
     t ∉ (((synCins2k (synCsik (synCssetk)))).fv) ∪ ((syntaxClass0011).fv) :=
@@ -415,7 +415,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0002 freshnessCertificate0037))
   have freshnessCertificate0039 : t ∉ (syntaxClass0012).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
       exact freshnessCertificate0038)
   have freshnessCertificate0040 :
     t ∉ ((syntaxClass0012).fv) ∪ (((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv) :=
@@ -425,7 +425,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0039 freshnessCertificate0018))
   have freshnessCertificate0041 : t ∉ (syntaxClass0013).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0040)
   have freshnessCertificate0042 :
     t ∉ (((synCsik (synCssetk))).fv) ∪ ((syntaxClass0013).fv) :=
@@ -435,7 +435,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0001 freshnessCertificate0041))
   have freshnessCertificate0043 : t ∉ (syntaxClass0014).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0042)
   have freshnessCertificate0044 : t ∉ ((Class.cv m)).fv :=
     (by
@@ -444,15 +444,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
         (show t ∉ ({ m } : Finset Var) from
           (by
             simpa only [Finset.mem_singleton] using
-              (show t ≠ m from (by exact fresh_t_ne_m)))))
+              (show t ≠ m from fresh_t_ne_m))))
   have freshnessCertificate0045 : t ∉ ((synCsn (.cv m))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0044)
   have p0002 :=
     @gElimak t syntaxClass0014 (synCpw1 (synC1c)) (synCsn (.cv m))
-      (by exact freshnessCertificate0043) (by exact freshnessCertificate0016)
-      (by exact freshnessCertificate0045) p0000
+      freshnessCertificate0043 freshnessCertificate0016
+      freshnessCertificate0045 p0000
   have freshnessCertificate0046 : a ∉ ((Class.cv t)).fv :=
     (by
       rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -460,8 +460,8 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
         (show a ∉ ({ t } : Finset Var) from
           (by
             simpa only [Finset.mem_singleton] using
-              (show a ≠ t from (by exact fresh_a_ne_t)))))
-  have p0003 := @gElpw11c a (.cv t) (by exact freshnessCertificate0046)
+              (show a ≠ t from fresh_a_ne_t))))
+  have p0003 := @gElpw11c a (.cv t) freshnessCertificate0046
   have p0004 :=
     @gAnbi1i (.classMem (.cv t) (synCpw1 (synC1c)))
       (synWex a (.classEq (.cv t) (synCsn (synCsn (.cv a))))) syntaxFormula0016 p0003
@@ -471,47 +471,62 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
       exact
         (show a ∉ ({ m } : Finset Var) from
           (by
-            simpa only [Finset.mem_singleton] using (show a ≠ m from (by exact dv_a_m)))))
+            simpa only [Finset.mem_singleton] using (show a ≠ m from dv_a_m))))
   have freshnessCertificate0048 : a ∉ ((synCsn (.cv m))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0047)
   have freshnessCertificate0049 : a ∉ (((Class.cv t)).fv) ∪ (((synCsn (.cv m))).fv) :=
     (by
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0046 freshnessCertificate0048))
+  -- Release earlier certificates once their final replay step has used them.
+  clear freshnessCertificate0000 freshnessCertificate0001 freshnessCertificate0002
+    freshnessCertificate0003 freshnessCertificate0004 freshnessCertificate0005
+    freshnessCertificate0006 freshnessCertificate0007 freshnessCertificate0008
+    freshnessCertificate0009 freshnessCertificate0010 freshnessCertificate0011
+    freshnessCertificate0012 freshnessCertificate0013 freshnessCertificate0014
+    freshnessCertificate0015 freshnessCertificate0019 freshnessCertificate0020
+    freshnessCertificate0021 freshnessCertificate0022 freshnessCertificate0023
+    freshnessCertificate0024 freshnessCertificate0025 freshnessCertificate0027
+    freshnessCertificate0028 freshnessCertificate0029 freshnessCertificate0030
+    freshnessCertificate0031 freshnessCertificate0032 freshnessCertificate0033
+    freshnessCertificate0035 freshnessCertificate0036 freshnessCertificate0037
+    freshnessCertificate0038 freshnessCertificate0040 freshnessCertificate0041
+    freshnessCertificate0042 freshnessCertificate0044 freshnessCertificate0046 p0003
+    freshnessCertificate0047 freshnessCertificate0048
   have freshnessCertificate0050 : a ∉ ((synCopk (.cv t) (synCsn (.cv m)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0049)
   have freshnessCertificate0051 : a ∉ ((synCssetk)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
       exact (show a ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0052 : a ∉ ((synCsik (synCssetk))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0051)
   have freshnessCertificate0053 : a ∉ ((synCins2k (synCsik (synCssetk)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0052)
   have freshnessCertificate0054 : a ∉ ((synCnnc)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
       exact (show a ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0055 : a ∉ ((synCpw1 (synCnnc))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0054)
   have freshnessCertificate0056 : a ∉ ((synCpw1 (synCpw1 (synCnnc)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0055)
   have freshnessCertificate0057 : a ∉ ((synCvv)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cvv];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cvv];
       exact (show a ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0058 :
     a ∉ (((synCpw1 (synCpw1 (synCnnc)))).fv) ∪ (((synCvv)).fv) :=
@@ -522,15 +537,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0059 :
     a ∉ ((synCxpk (synCpw1 (synCpw1 (synCnnc))) (synCvv))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
       exact freshnessCertificate0058)
   have freshnessCertificate0060 : a ∉ ((synC1c)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c];
       exact (show a ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0061 : a ∉ ((synCpw (synC1c))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw];
       exact freshnessCertificate0060)
   have freshnessCertificate0062 : a ∉ (((synCpw (synC1c))).fv) ∪ (((synCvv)).fv) :=
     (by
@@ -539,11 +554,11 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0061 freshnessCertificate0057))
   have freshnessCertificate0063 : a ∉ ((synCxpk (synCpw (synC1c)) (synCvv))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
       exact freshnessCertificate0062)
   have freshnessCertificate0064 : a ∉ ((synCins3k (synCssetk))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0051)
   have freshnessCertificate0065 :
     a ∉ (((synCins3k (synCssetk))).fv) ∪ (((synCins2k (synCsik (synCssetk)))).fv) :=
@@ -555,19 +570,19 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     a ∉
       ((synCsymdif (synCins3k (synCssetk)) (synCins2k (synCsik (synCssetk))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csymdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csymdif];
       exact freshnessCertificate0065)
   have freshnessCertificate0067 : a ∉ ((synCpw1 (synC1c))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0060)
   have freshnessCertificate0068 : a ∉ ((synCpw1 (synCpw1 (synC1c)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0067)
   have freshnessCertificate0069 : a ∉ ((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0068)
   have freshnessCertificate0070 :
     a ∉
@@ -579,7 +594,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0066 freshnessCertificate0069))
   have freshnessCertificate0071 : a ∉ (syntaxClass0000).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0070)
   have freshnessCertificate0072 :
     a ∉ (((synCxpk (synCpw (synC1c)) (synCvv))).fv) ∪ ((syntaxClass0000).fv) :=
@@ -589,15 +604,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0063 freshnessCertificate0071))
   have freshnessCertificate0073 : a ∉ (syntaxClass0001).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
       exact freshnessCertificate0072)
   have freshnessCertificate0074 : a ∉ (syntaxClass0002).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0073)
   have freshnessCertificate0075 : a ∉ (syntaxClass0003).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0074)
   have freshnessCertificate0076 :
     a ∉ ((syntaxClass0003).fv) ∪ (((synCins3k (synCssetk))).fv) :=
@@ -607,7 +622,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0075 freshnessCertificate0064))
   have freshnessCertificate0077 : a ∉ (syntaxClass0004).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0076)
   have freshnessCertificate0078 :
     a ∉ ((syntaxClass0004).fv) ∪ (((synCpw1 (synCpw1 (synC1c)))).fv) :=
@@ -617,15 +632,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0077 freshnessCertificate0068))
   have freshnessCertificate0079 : a ∉ (syntaxClass0005).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0078)
   have freshnessCertificate0080 : a ∉ (syntaxClass0006).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0079)
   have freshnessCertificate0081 : a ∉ (syntaxClass0007).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0079)
   have freshnessCertificate0082 : a ∉ ((syntaxClass0006).fv) ∪ ((syntaxClass0007).fv) :=
     (by
@@ -634,7 +649,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0080 freshnessCertificate0081))
   have freshnessCertificate0083 : a ∉ (syntaxClass0008).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0082)
   have freshnessCertificate0084 :
     a ∉
@@ -646,7 +661,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0059 freshnessCertificate0083))
   have freshnessCertificate0085 : a ∉ (syntaxClass0009).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0084)
   have freshnessCertificate0086 :
     a ∉ ((syntaxClass0009).fv) ∪ (((synCpw1 (synC1c))).fv) :=
@@ -656,11 +671,11 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0085 freshnessCertificate0067))
   have freshnessCertificate0087 : a ∉ (syntaxClass0010).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0086)
   have freshnessCertificate0088 : a ∉ (syntaxClass0011).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0087)
   have freshnessCertificate0089 :
     a ∉ (((synCins2k (synCsik (synCssetk)))).fv) ∪ ((syntaxClass0011).fv) :=
@@ -670,7 +685,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0053 freshnessCertificate0088))
   have freshnessCertificate0090 : a ∉ (syntaxClass0012).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
       exact freshnessCertificate0089)
   have freshnessCertificate0091 :
     a ∉ ((syntaxClass0012).fv) ∪ (((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv) :=
@@ -680,7 +695,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0090 freshnessCertificate0069))
   have freshnessCertificate0092 : a ∉ (syntaxClass0013).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0091)
   have freshnessCertificate0093 :
     a ∉ (((synCsik (synCssetk))).fv) ∪ ((syntaxClass0013).fv) :=
@@ -688,9 +703,24 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0052 freshnessCertificate0092))
+  clear freshnessCertificate0049 freshnessCertificate0051 freshnessCertificate0052
+    freshnessCertificate0053 freshnessCertificate0054 freshnessCertificate0055
+    freshnessCertificate0056 freshnessCertificate0057 freshnessCertificate0058
+    freshnessCertificate0059 freshnessCertificate0060 freshnessCertificate0061
+    freshnessCertificate0062 freshnessCertificate0063 freshnessCertificate0064
+    freshnessCertificate0065 freshnessCertificate0066 freshnessCertificate0067
+    freshnessCertificate0068 freshnessCertificate0069 freshnessCertificate0070
+    freshnessCertificate0071 freshnessCertificate0072 freshnessCertificate0073
+    freshnessCertificate0074 freshnessCertificate0075 freshnessCertificate0076
+    freshnessCertificate0077 freshnessCertificate0078 freshnessCertificate0079
+    freshnessCertificate0080 freshnessCertificate0081 freshnessCertificate0082
+    freshnessCertificate0083 freshnessCertificate0084 freshnessCertificate0085
+    freshnessCertificate0086 freshnessCertificate0087 freshnessCertificate0088
+    freshnessCertificate0089 freshnessCertificate0090 freshnessCertificate0091
+    freshnessCertificate0092
   have freshnessCertificate0094 : a ∉ (syntaxClass0014).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0093)
   have freshnessCertificate0095 :
     a ∉ (((synCopk (.cv t) (synCsn (.cv m)))).fv) ∪ ((syntaxClass0014).fv) :=
@@ -703,7 +733,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0095)
   have p0005 :=
     @gN1941v (.classEq (.cv t) (synCsn (synCsn (.cv a)))) syntaxFormula0016 a
-      (by exact freshnessCertificate0096)
+      freshnessCertificate0096
   have p0006 :=
     @gBitr4i syntaxFormula0017
       (synWa (synWex a (.classEq (.cv t) (synCsn (synCsn (.cv a))))) syntaxFormula0016)
@@ -727,14 +757,14 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
         (show t ∉ ({ a } : Finset Var) from
           (by
             simpa only [Finset.mem_singleton] using
-              (show t ≠ a from (by exact fresh_t_ne_a)))))
+              (show t ≠ a from fresh_t_ne_a))))
   have freshnessCertificate0098 : t ∉ ((synCsn (.cv a))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0097)
   have freshnessCertificate0099 : t ∉ ((synCsn (synCsn (.cv a)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0098)
   have freshnessCertificate0100 :
     t ∉ (((synCsn (synCsn (.cv a)))).fv) ∪ (((synCsn (.cv m))).fv) :=
@@ -745,7 +775,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0101 :
     t ∉ ((synCopk (synCsn (synCsn (.cv a))) (synCsn (.cv m)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0100)
   have freshnessCertificate0102 :
     t ∉
@@ -762,7 +792,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0102)
   have p0014 :=
     @gCeqsexv syntaxFormula0016 syntaxFormula0023 t (synCsn (synCsn (.cv a)))
-      (by exact freshnessCertificate0099) (by exact freshnessCertificate0103) p0011 p0013
+      freshnessCertificate0099 freshnessCertificate0103 p0011 p0013
   have p0015 :=
     @gElin (synCopk (synCsn (synCsn (.cv a))) (synCsn (.cv m)))
       (synCsik (synCssetk)) syntaxClass0013
@@ -800,8 +830,8 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have p0023 :=
     @gElimak t syntaxClass0012 (synCpw1 (synCpw1 (synCpw1 (synC1c))))
       (synCopk (synCsn (synCsn (.cv a))) (synCsn (.cv m)))
-      (by exact freshnessCertificate0039) (by exact freshnessCertificate0018)
-      (by exact freshnessCertificate0101) p0022
+      freshnessCertificate0039 freshnessCertificate0018
+      freshnessCertificate0101 p0022
   have p0024 := (Nominal.biimpRefl syntaxFormula0025)
   have freshnessCertificate0104 : b ∉ ((Class.cv t)).fv :=
     (by
@@ -810,8 +840,8 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
         (show b ∉ ({ t } : Finset Var) from
           (by
             simpa only [Finset.mem_singleton] using
-              (show b ≠ t from (by exact fresh_b_ne_t)))))
-  have p0025 := @gElpw131c b (.cv t) (by exact freshnessCertificate0104)
+              (show b ≠ t from fresh_b_ne_t))))
+  have p0025 := @gElpw131c b (.cv t) freshnessCertificate0104
   have p0026 :=
     @gAnbi1i (.classMem (.cv t) (synCpw1 (synCpw1 (synCpw1 (synC1c)))))
       (synWex b (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (.cv b)))))))
@@ -826,11 +856,11 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
               (show b ≠ a from (by exact Ne.symm dv_a_b)))))
   have freshnessCertificate0106 : b ∉ ((synCsn (.cv a))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0105)
   have freshnessCertificate0107 : b ∉ ((synCsn (synCsn (.cv a)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0106)
   have freshnessCertificate0108 : b ∉ ((Class.cv m)).fv :=
     (by
@@ -838,10 +868,10 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
       exact
         (show b ∉ ({ m } : Finset Var) from
           (by
-            simpa only [Finset.mem_singleton] using (show b ≠ m from (by exact dv_b_m)))))
+            simpa only [Finset.mem_singleton] using (show b ≠ m from dv_b_m))))
   have freshnessCertificate0109 : b ∉ ((synCsn (.cv m))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0108)
   have freshnessCertificate0110 :
     b ∉ (((synCsn (synCsn (.cv a)))).fv) ∪ (((synCsn (.cv m))).fv) :=
@@ -852,7 +882,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0111 :
     b ∉ ((synCopk (synCsn (synCsn (.cv a))) (synCsn (.cv m)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0110)
   have freshnessCertificate0112 :
     b ∉
@@ -866,35 +896,35 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     b ∉
       ((synCopk (.cv t) (synCopk (synCsn (synCsn (.cv a))) (synCsn (.cv m))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0112)
   have freshnessCertificate0114 : b ∉ ((synCssetk)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
       exact (show b ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0115 : b ∉ ((synCsik (synCssetk))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0114)
   have freshnessCertificate0116 : b ∉ ((synCins2k (synCsik (synCssetk)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0115)
   have freshnessCertificate0117 : b ∉ ((synCnnc)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
       exact (show b ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0118 : b ∉ ((synCpw1 (synCnnc))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0117)
   have freshnessCertificate0119 : b ∉ ((synCpw1 (synCpw1 (synCnnc)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0118)
   have freshnessCertificate0120 : b ∉ ((synCvv)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cvv];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cvv];
       exact (show b ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0121 :
     b ∉ (((synCpw1 (synCpw1 (synCnnc)))).fv) ∪ (((synCvv)).fv) :=
@@ -905,15 +935,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0122 :
     b ∉ ((synCxpk (synCpw1 (synCpw1 (synCnnc))) (synCvv))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
       exact freshnessCertificate0121)
   have freshnessCertificate0123 : b ∉ ((synC1c)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c];
       exact (show b ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0124 : b ∉ ((synCpw (synC1c))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw];
       exact freshnessCertificate0123)
   have freshnessCertificate0125 : b ∉ (((synCpw (synC1c))).fv) ∪ (((synCvv)).fv) :=
     (by
@@ -922,11 +952,22 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0124 freshnessCertificate0120))
   have freshnessCertificate0126 : b ∉ ((synCxpk (synCpw (synC1c)) (synCvv))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
       exact freshnessCertificate0125)
+  clear freshnessCertificate0018 freshnessCertificate0043 freshnessCertificate0045 p0004
+    freshnessCertificate0050 freshnessCertificate0093 freshnessCertificate0094
+    freshnessCertificate0095 freshnessCertificate0096 p0005 p0006 p0007 p0008 p0009 p0012 p0013
+    freshnessCertificate0097 freshnessCertificate0098 freshnessCertificate0100
+    freshnessCertificate0102 freshnessCertificate0103 p0018 p0020 p0022 freshnessCertificate0104
+    p0025 freshnessCertificate0105 freshnessCertificate0106 freshnessCertificate0107
+    freshnessCertificate0108 freshnessCertificate0109 freshnessCertificate0110
+    freshnessCertificate0111 freshnessCertificate0112 freshnessCertificate0115
+    freshnessCertificate0117 freshnessCertificate0118 freshnessCertificate0119
+    freshnessCertificate0120 freshnessCertificate0121 freshnessCertificate0124
+    freshnessCertificate0125
   have freshnessCertificate0127 : b ∉ ((synCins3k (synCssetk))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0114)
   have freshnessCertificate0128 :
     b ∉ (((synCins3k (synCssetk))).fv) ∪ (((synCins2k (synCsik (synCssetk)))).fv) :=
@@ -938,19 +979,19 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     b ∉
       ((synCsymdif (synCins3k (synCssetk)) (synCins2k (synCsik (synCssetk))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csymdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csymdif];
       exact freshnessCertificate0128)
   have freshnessCertificate0130 : b ∉ ((synCpw1 (synC1c))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0123)
   have freshnessCertificate0131 : b ∉ ((synCpw1 (synCpw1 (synC1c)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0130)
   have freshnessCertificate0132 : b ∉ ((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0131)
   have freshnessCertificate0133 :
     b ∉
@@ -962,7 +1003,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0129 freshnessCertificate0132))
   have freshnessCertificate0134 : b ∉ (syntaxClass0000).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0133)
   have freshnessCertificate0135 :
     b ∉ (((synCxpk (synCpw (synC1c)) (synCvv))).fv) ∪ ((syntaxClass0000).fv) :=
@@ -972,15 +1013,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0126 freshnessCertificate0134))
   have freshnessCertificate0136 : b ∉ (syntaxClass0001).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
       exact freshnessCertificate0135)
   have freshnessCertificate0137 : b ∉ (syntaxClass0002).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0136)
   have freshnessCertificate0138 : b ∉ (syntaxClass0003).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0137)
   have freshnessCertificate0139 :
     b ∉ ((syntaxClass0003).fv) ∪ (((synCins3k (synCssetk))).fv) :=
@@ -990,7 +1031,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0138 freshnessCertificate0127))
   have freshnessCertificate0140 : b ∉ (syntaxClass0004).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0139)
   have freshnessCertificate0141 :
     b ∉ ((syntaxClass0004).fv) ∪ (((synCpw1 (synCpw1 (synC1c)))).fv) :=
@@ -1000,15 +1041,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0140 freshnessCertificate0131))
   have freshnessCertificate0142 : b ∉ (syntaxClass0005).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0141)
   have freshnessCertificate0143 : b ∉ (syntaxClass0006).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0142)
   have freshnessCertificate0144 : b ∉ (syntaxClass0007).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0142)
   have freshnessCertificate0145 : b ∉ ((syntaxClass0006).fv) ∪ ((syntaxClass0007).fv) :=
     (by
@@ -1017,7 +1058,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0143 freshnessCertificate0144))
   have freshnessCertificate0146 : b ∉ (syntaxClass0008).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0145)
   have freshnessCertificate0147 :
     b ∉
@@ -1029,7 +1070,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0122 freshnessCertificate0146))
   have freshnessCertificate0148 : b ∉ (syntaxClass0009).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0147)
   have freshnessCertificate0149 :
     b ∉ ((syntaxClass0009).fv) ∪ (((synCpw1 (synC1c))).fv) :=
@@ -1039,11 +1080,11 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0148 freshnessCertificate0130))
   have freshnessCertificate0150 : b ∉ (syntaxClass0010).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0149)
   have freshnessCertificate0151 : b ∉ (syntaxClass0011).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0150)
   have freshnessCertificate0152 :
     b ∉ (((synCins2k (synCsik (synCssetk)))).fv) ∪ ((syntaxClass0011).fv) :=
@@ -1053,7 +1094,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0116 freshnessCertificate0151))
   have freshnessCertificate0153 : b ∉ (syntaxClass0012).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
       exact freshnessCertificate0152)
   have freshnessCertificate0154 :
     b ∉
@@ -1070,7 +1111,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0154)
   have p0027 :=
     @gN1941v (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (.cv b))))))
-      syntaxFormula0024 b (by exact freshnessCertificate0155)
+      syntaxFormula0024 b freshnessCertificate0155
   have p0028 :=
     @gBitr4i syntaxFormula0026
       (synWa (synWex b (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (.cv b)))))))
@@ -1084,6 +1125,19 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have p0032 :=
     @gN3bitri syntaxFormula0032 syntaxFormula0025 syntaxFormula0029 syntaxFormula0031
       p0023 p0024 p0031
+  clear p0023 p0024 p0026 freshnessCertificate0113 freshnessCertificate0114
+    freshnessCertificate0116 freshnessCertificate0122 freshnessCertificate0123
+    freshnessCertificate0126 freshnessCertificate0127 freshnessCertificate0128
+    freshnessCertificate0129 freshnessCertificate0130 freshnessCertificate0131
+    freshnessCertificate0132 freshnessCertificate0133 freshnessCertificate0134
+    freshnessCertificate0135 freshnessCertificate0136 freshnessCertificate0137
+    freshnessCertificate0138 freshnessCertificate0139 freshnessCertificate0140
+    freshnessCertificate0141 freshnessCertificate0142 freshnessCertificate0143
+    freshnessCertificate0144 freshnessCertificate0145 freshnessCertificate0146
+    freshnessCertificate0147 freshnessCertificate0148 freshnessCertificate0149
+    freshnessCertificate0150 freshnessCertificate0151 freshnessCertificate0152
+    freshnessCertificate0153 freshnessCertificate0154 freshnessCertificate0155 p0027 p0028 p0029
+    p0030 p0031
   have p0033 := @gSnex (synCsn (synCsn (synCsn (.cv b))))
   have p0034 :=
     @gOpkeq1 (.cv t) (synCsn (synCsn (synCsn (synCsn (.cv b)))))
@@ -1099,23 +1153,23 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
         (show t ∉ ({ b } : Finset Var) from
           (by
             simpa only [Finset.mem_singleton] using
-              (show t ≠ b from (by exact fresh_t_ne_b)))))
+              (show t ≠ b from fresh_t_ne_b))))
   have freshnessCertificate0157 : t ∉ ((synCsn (.cv b))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0156)
   have freshnessCertificate0158 : t ∉ ((synCsn (synCsn (.cv b)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0157)
   have freshnessCertificate0159 : t ∉ ((synCsn (synCsn (synCsn (.cv b))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0158)
   have freshnessCertificate0160 :
     t ∉ ((synCsn (synCsn (synCsn (synCsn (.cv b)))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0159)
   have freshnessCertificate0161 :
     t ∉
@@ -1127,7 +1181,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0160 freshnessCertificate0101))
   have freshnessCertificate0162 : t ∉ (syntaxClass0033).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0161)
   have freshnessCertificate0163 : t ∉ ((syntaxClass0033).fv) ∪ ((syntaxClass0012).fv) :=
     (by
@@ -1139,8 +1193,8 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0163)
   have p0036 :=
     @gCeqsexv syntaxFormula0024 syntaxFormula0034 t
-      (synCsn (synCsn (synCsn (synCsn (.cv b))))) (by exact freshnessCertificate0160)
-      (by exact freshnessCertificate0164) p0033 p0035
+      (synCsn (synCsn (synCsn (synCsn (.cv b))))) freshnessCertificate0160
+      freshnessCertificate0164 p0033 p0035
   have p0037 :=
     @gEldif syntaxClass0033 (synCins2k (synCsik (synCssetk))) syntaxClass0011
   have p0038 := @gSnex (synCsn (.cv b))
@@ -1187,8 +1241,8 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
         (show n ∉ ({ t } : Finset Var) from
           (by
             simpa only [Finset.mem_singleton] using
-              (show n ≠ t from (by exact fresh_n_ne_t)))))
-  have p0047 := @gElpw11c n (.cv t) (by exact freshnessCertificate0165)
+              (show n ≠ t from fresh_n_ne_t))))
+  have p0047 := @gElpw11c n (.cv t) freshnessCertificate0165
   have p0048 :=
     @gAnbi1i (.classMem (.cv t) (synCpw1 (synC1c)))
       (synWex n (.classEq (.cv t) (synCsn (synCsn (.cv n))))) syntaxFormula0037 p0047
@@ -1202,11 +1256,11 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
               (show n ≠ b from (by exact Ne.symm dv_b_n)))))
   have freshnessCertificate0167 : n ∉ ((synCsn (.cv b))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0166)
   have freshnessCertificate0168 : n ∉ ((synCsn (synCsn (.cv b)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0167)
   have freshnessCertificate0169 : n ∉ ((Class.cv a)).fv :=
     (by
@@ -1218,11 +1272,11 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
               (show n ≠ a from (by exact Ne.symm dv_a_n)))))
   have freshnessCertificate0170 : n ∉ ((synCsn (.cv a))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0169)
   have freshnessCertificate0171 : n ∉ ((synCsn (synCsn (.cv a)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0170)
   have freshnessCertificate0172 :
     n ∉ (((synCsn (synCsn (.cv b)))).fv) ∪ (((synCsn (synCsn (.cv a)))).fv) :=
@@ -1233,7 +1287,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0173 :
     n ∉ ((synCopk (synCsn (synCsn (.cv b))) (synCsn (synCsn (.cv a))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0172)
   have freshnessCertificate0174 :
     n ∉
@@ -1245,23 +1299,23 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0165 freshnessCertificate0173))
   have freshnessCertificate0175 : n ∉ (syntaxClass0036).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0174)
   have freshnessCertificate0176 : n ∉ ((synCnnc)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
       exact (show n ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0177 : n ∉ ((synCpw1 (synCnnc))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0176)
   have freshnessCertificate0178 : n ∉ ((synCpw1 (synCpw1 (synCnnc)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0177)
   have freshnessCertificate0179 : n ∉ ((synCvv)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cvv];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cvv];
       exact (show n ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0180 :
     n ∉ (((synCpw1 (synCpw1 (synCnnc)))).fv) ∪ (((synCvv)).fv) :=
@@ -1272,15 +1326,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0181 :
     n ∉ ((synCxpk (synCpw1 (synCpw1 (synCnnc))) (synCvv))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
       exact freshnessCertificate0180)
   have freshnessCertificate0182 : n ∉ ((synC1c)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c];
       exact (show n ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0183 : n ∉ ((synCpw (synC1c))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw];
       exact freshnessCertificate0182)
   have freshnessCertificate0184 : n ∉ (((synCpw (synC1c))).fv) ∪ (((synCvv)).fv) :=
     (by
@@ -1289,23 +1343,23 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0183 freshnessCertificate0179))
   have freshnessCertificate0185 : n ∉ ((synCxpk (synCpw (synC1c)) (synCvv))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
       exact freshnessCertificate0184)
   have freshnessCertificate0186 : n ∉ ((synCssetk)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
       exact (show n ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0187 : n ∉ ((synCins3k (synCssetk))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0186)
   have freshnessCertificate0188 : n ∉ ((synCsik (synCssetk))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0186)
   have freshnessCertificate0189 : n ∉ ((synCins2k (synCsik (synCssetk)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0188)
   have freshnessCertificate0190 :
     n ∉ (((synCins3k (synCssetk))).fv) ∪ (((synCins2k (synCsik (synCssetk)))).fv) :=
@@ -1317,19 +1371,19 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     n ∉
       ((synCsymdif (synCins3k (synCssetk)) (synCins2k (synCsik (synCssetk))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csymdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csymdif];
       exact freshnessCertificate0190)
   have freshnessCertificate0192 : n ∉ ((synCpw1 (synC1c))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0182)
   have freshnessCertificate0193 : n ∉ ((synCpw1 (synCpw1 (synC1c)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0192)
   have freshnessCertificate0194 : n ∉ ((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0193)
   have freshnessCertificate0195 :
     n ∉
@@ -1339,9 +1393,21 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0191 freshnessCertificate0194))
+  clear p0000 freshnessCertificate0039 freshnessCertificate0101 p0033 p0034 p0035
+    freshnessCertificate0156 freshnessCertificate0157 freshnessCertificate0159
+    freshnessCertificate0160 freshnessCertificate0161 freshnessCertificate0162
+    freshnessCertificate0163 freshnessCertificate0164 p0039 p0041 p0043 freshnessCertificate0165
+    p0047 freshnessCertificate0166 freshnessCertificate0167 freshnessCertificate0168
+    freshnessCertificate0169 freshnessCertificate0170 freshnessCertificate0171
+    freshnessCertificate0172 freshnessCertificate0173 freshnessCertificate0174
+    freshnessCertificate0176 freshnessCertificate0177 freshnessCertificate0178
+    freshnessCertificate0179 freshnessCertificate0180 freshnessCertificate0182
+    freshnessCertificate0183 freshnessCertificate0184 freshnessCertificate0186
+    freshnessCertificate0188 freshnessCertificate0189 freshnessCertificate0190
+    freshnessCertificate0191 freshnessCertificate0192 freshnessCertificate0194
   have freshnessCertificate0196 : n ∉ (syntaxClass0000).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0195)
   have freshnessCertificate0197 :
     n ∉ (((synCxpk (synCpw (synC1c)) (synCvv))).fv) ∪ ((syntaxClass0000).fv) :=
@@ -1351,15 +1417,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0185 freshnessCertificate0196))
   have freshnessCertificate0198 : n ∉ (syntaxClass0001).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
       exact freshnessCertificate0197)
   have freshnessCertificate0199 : n ∉ (syntaxClass0002).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0198)
   have freshnessCertificate0200 : n ∉ (syntaxClass0003).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0199)
   have freshnessCertificate0201 :
     n ∉ ((syntaxClass0003).fv) ∪ (((synCins3k (synCssetk))).fv) :=
@@ -1369,7 +1435,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0200 freshnessCertificate0187))
   have freshnessCertificate0202 : n ∉ (syntaxClass0004).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0201)
   have freshnessCertificate0203 :
     n ∉ ((syntaxClass0004).fv) ∪ (((synCpw1 (synCpw1 (synC1c)))).fv) :=
@@ -1379,15 +1445,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0202 freshnessCertificate0193))
   have freshnessCertificate0204 : n ∉ (syntaxClass0005).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0203)
   have freshnessCertificate0205 : n ∉ (syntaxClass0006).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0204)
   have freshnessCertificate0206 : n ∉ (syntaxClass0007).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0204)
   have freshnessCertificate0207 : n ∉ ((syntaxClass0006).fv) ∪ ((syntaxClass0007).fv) :=
     (by
@@ -1396,7 +1462,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0205 freshnessCertificate0206))
   have freshnessCertificate0208 : n ∉ (syntaxClass0008).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0207)
   have freshnessCertificate0209 :
     n ∉
@@ -1408,7 +1474,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0181 freshnessCertificate0208))
   have freshnessCertificate0210 : n ∉ (syntaxClass0009).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0209)
   have freshnessCertificate0211 : n ∉ ((syntaxClass0036).fv) ∪ ((syntaxClass0009).fv) :=
     (by
@@ -1420,7 +1486,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0211)
   have p0049 :=
     @gN1941v (.classEq (.cv t) (synCsn (synCsn (.cv n)))) syntaxFormula0037 n
-      (by exact freshnessCertificate0212)
+      freshnessCertificate0212
   have p0050 :=
     @gBitr4i syntaxFormula0039
       (synWa (synWex n (.classEq (.cv t) (synCsn (synCsn (.cv n))))) syntaxFormula0037)
@@ -1438,13 +1504,13 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0214 :
     t ∉ ((synCopk (synCsn (synCsn (.cv b))) (synCsn (synCsn (.cv a))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0213)
   have p0054 :=
     @gElimak t syntaxClass0009 (synCpw1 (synC1c))
       (synCopk (synCsn (synCsn (.cv b))) (synCsn (synCsn (.cv a))))
-      (by exact freshnessCertificate0034) (by exact freshnessCertificate0016)
-      (by exact freshnessCertificate0214) p0053
+      freshnessCertificate0034 freshnessCertificate0016
+      freshnessCertificate0214 p0053
   have p0055 := @gExcom syntaxFormula0040 n t
   have p0056 :=
     @gN3bitr4i syntaxFormula0038 syntaxFormula0042 syntaxFormula0043 syntaxFormula0045
@@ -1463,14 +1529,14 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
         (show t ∉ ({ n } : Finset Var) from
           (by
             simpa only [Finset.mem_singleton] using
-              (show t ≠ n from (by exact fresh_t_ne_n)))))
+              (show t ≠ n from fresh_t_ne_n))))
   have freshnessCertificate0216 : t ∉ ((synCsn (.cv n))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0215)
   have freshnessCertificate0217 : t ∉ ((synCsn (synCsn (.cv n)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0216)
   have freshnessCertificate0218 :
     t ∉
@@ -1482,7 +1548,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0217 freshnessCertificate0214))
   have freshnessCertificate0219 : t ∉ (syntaxClass0046).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0218)
   have freshnessCertificate0220 : t ∉ ((syntaxClass0046).fv) ∪ ((syntaxClass0009).fv) :=
     (by
@@ -1494,7 +1560,19 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0220)
   have p0060 :=
     @gCeqsexv syntaxFormula0037 syntaxFormula0047 t (synCsn (synCsn (.cv n)))
-      (by exact freshnessCertificate0217) (by exact freshnessCertificate0221) p0057 p0059
+      freshnessCertificate0217 freshnessCertificate0221 p0057 p0059
+  clear freshnessCertificate0016 freshnessCertificate0034 p0046 p0048 freshnessCertificate0175
+    freshnessCertificate0181 freshnessCertificate0185 freshnessCertificate0187
+    freshnessCertificate0193 freshnessCertificate0195 freshnessCertificate0196
+    freshnessCertificate0197 freshnessCertificate0198 freshnessCertificate0199
+    freshnessCertificate0200 freshnessCertificate0201 freshnessCertificate0202
+    freshnessCertificate0203 freshnessCertificate0204 freshnessCertificate0205
+    freshnessCertificate0206 freshnessCertificate0207 freshnessCertificate0208
+    freshnessCertificate0209 freshnessCertificate0210 freshnessCertificate0211
+    freshnessCertificate0212 p0049 p0050 p0051 p0052 freshnessCertificate0213
+    freshnessCertificate0214 p0054 p0055 p0058 p0059 freshnessCertificate0216
+    freshnessCertificate0217 freshnessCertificate0218 freshnessCertificate0219
+    freshnessCertificate0220 freshnessCertificate0221
   have p0061 :=
     @gElin syntaxClass0046 (synCxpk (synCpw1 (synCpw1 (synCnnc))) (synCvv))
       syntaxClass0008
@@ -1529,12 +1607,12 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0223 :
     t ∉ ((synCopk (.cv n) (synCsn (synCsn (.cv a))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0222)
   have p0071 :=
     @gElimak t syntaxClass0004 (synCpw1 (synCpw1 (synC1c)))
-      (synCopk (.cv n) (synCsn (synCsn (.cv a)))) (by exact freshnessCertificate0026)
-      (by exact freshnessCertificate0017) (by exact freshnessCertificate0223) p0070
+      (synCopk (.cv n) (synCsn (synCsn (.cv a)))) freshnessCertificate0026
+      freshnessCertificate0017 freshnessCertificate0223 p0070
   have p0072 := (Nominal.biimpRefl syntaxFormula0050)
   have freshnessCertificate0224 : x ∉ ((Class.cv t)).fv :=
     (by
@@ -1543,8 +1621,8 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
         (show x ∉ ({ t } : Finset Var) from
           (by
             simpa only [Finset.mem_singleton] using
-              (show x ≠ t from (by exact fresh_x_ne_t)))))
-  have p0073 := @gElpw121c x (.cv t) (by exact freshnessCertificate0224)
+              (show x ≠ t from fresh_x_ne_t))))
+  have p0073 := @gElpw121c x (.cv t) freshnessCertificate0224
   have p0074 :=
     @gAnbi1i (.classMem (.cv t) (synCpw1 (synCpw1 (synC1c))))
       (synWex x (.classEq (.cv t) (synCsn (synCsn (synCsn (.cv x))))))
@@ -1556,7 +1634,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
         (show x ∉ ({ n } : Finset Var) from
           (by
             simpa only [Finset.mem_singleton] using
-              (show x ≠ n from (by exact fresh_x_ne_n)))))
+              (show x ≠ n from fresh_x_ne_n))))
   have freshnessCertificate0226 : x ∉ ((Class.cv a)).fv :=
     (by
       rw [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -1564,14 +1642,14 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
         (show x ∉ ({ a } : Finset Var) from
           (by
             simpa only [Finset.mem_singleton] using
-              (show x ≠ a from (by exact fresh_x_ne_a)))))
+              (show x ≠ a from fresh_x_ne_a))))
   have freshnessCertificate0227 : x ∉ ((synCsn (.cv a))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0226)
   have freshnessCertificate0228 : x ∉ ((synCsn (synCsn (.cv a)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0227)
   have freshnessCertificate0229 :
     x ∉ (((Class.cv n)).fv) ∪ (((synCsn (synCsn (.cv a)))).fv) :=
@@ -1582,7 +1660,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0230 :
     x ∉ ((synCopk (.cv n) (synCsn (synCsn (.cv a))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0229)
   have freshnessCertificate0231 :
     x ∉ (((Class.cv t)).fv) ∪ (((synCopk (.cv n) (synCsn (synCsn (.cv a))))).fv) :=
@@ -1593,19 +1671,19 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0232 :
     x ∉ ((synCopk (.cv t) (synCopk (.cv n) (synCsn (synCsn (.cv a)))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0231)
   have freshnessCertificate0233 : x ∉ ((synC1c)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c];
       exact (show x ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0234 : x ∉ ((synCpw (synC1c))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw];
       exact freshnessCertificate0233)
   have freshnessCertificate0235 : x ∉ ((synCvv)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cvv];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cvv];
       exact (show x ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0236 : x ∉ (((synCpw (synC1c))).fv) ∪ (((synCvv)).fv) :=
     (by
@@ -1614,23 +1692,23 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0234 freshnessCertificate0235))
   have freshnessCertificate0237 : x ∉ ((synCxpk (synCpw (synC1c)) (synCvv))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
       exact freshnessCertificate0236)
   have freshnessCertificate0238 : x ∉ ((synCssetk)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
       exact (show x ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0239 : x ∉ ((synCins3k (synCssetk))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0238)
   have freshnessCertificate0240 : x ∉ ((synCsik (synCssetk))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0238)
   have freshnessCertificate0241 : x ∉ ((synCins2k (synCsik (synCssetk)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0240)
   have freshnessCertificate0242 :
     x ∉ (((synCins3k (synCssetk))).fv) ∪ (((synCins2k (synCsik (synCssetk)))).fv) :=
@@ -1642,19 +1720,19 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     x ∉
       ((synCsymdif (synCins3k (synCssetk)) (synCins2k (synCsik (synCssetk))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csymdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csymdif];
       exact freshnessCertificate0242)
   have freshnessCertificate0244 : x ∉ ((synCpw1 (synC1c))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0233)
   have freshnessCertificate0245 : x ∉ ((synCpw1 (synCpw1 (synC1c)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0244)
   have freshnessCertificate0246 : x ∉ ((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0245)
   have freshnessCertificate0247 :
     x ∉
@@ -1666,7 +1744,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0243 freshnessCertificate0246))
   have freshnessCertificate0248 : x ∉ (syntaxClass0000).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0247)
   have freshnessCertificate0249 :
     x ∉ (((synCxpk (synCpw (synC1c)) (synCvv))).fv) ∪ ((syntaxClass0000).fv) :=
@@ -1676,15 +1754,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0237 freshnessCertificate0248))
   have freshnessCertificate0250 : x ∉ (syntaxClass0001).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
       exact freshnessCertificate0249)
   have freshnessCertificate0251 : x ∉ (syntaxClass0002).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0250)
   have freshnessCertificate0252 : x ∉ (syntaxClass0003).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0251)
   have freshnessCertificate0253 :
     x ∉ ((syntaxClass0003).fv) ∪ (((synCins3k (synCssetk))).fv) :=
@@ -1694,7 +1772,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0252 freshnessCertificate0239))
   have freshnessCertificate0254 : x ∉ (syntaxClass0004).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0253)
   have freshnessCertificate0255 :
     x ∉
@@ -1711,7 +1789,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0255)
   have p0075 :=
     @gN1941v (.classEq (.cv t) (synCsn (synCsn (synCsn (.cv x))))) syntaxFormula0049
-      x (by exact freshnessCertificate0256)
+      x freshnessCertificate0256
   have p0076 :=
     @gBitr4i syntaxFormula0051
       (synWa (synWex x (.classEq (.cv t) (synCsn (synCsn (synCsn (.cv x))))))
@@ -1722,6 +1800,17 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have p0079 :=
     @gBitr4i syntaxFormula0054 (synWex t syntaxFormula0053) syntaxFormula0056 p0077
       p0078
+  clear freshnessCertificate0099 p0053 p0057 p0062 p0063 p0064 p0065 p0070 freshnessCertificate0222
+    p0074 freshnessCertificate0227 freshnessCertificate0228 freshnessCertificate0229
+    freshnessCertificate0230 freshnessCertificate0231 freshnessCertificate0232
+    freshnessCertificate0233 freshnessCertificate0234 freshnessCertificate0235
+    freshnessCertificate0236 freshnessCertificate0237 freshnessCertificate0238
+    freshnessCertificate0239 freshnessCertificate0240 freshnessCertificate0241
+    freshnessCertificate0242 freshnessCertificate0243 freshnessCertificate0244
+    freshnessCertificate0245 freshnessCertificate0246 freshnessCertificate0247
+    freshnessCertificate0248 freshnessCertificate0249 freshnessCertificate0250
+    freshnessCertificate0251 freshnessCertificate0252 freshnessCertificate0253
+    freshnessCertificate0255 freshnessCertificate0256 p0075 p0076 p0077 p0078
   have p0080 :=
     @gN3bitri syntaxFormula0057 syntaxFormula0050 syntaxFormula0054 syntaxFormula0056
       p0071 p0072 p0079
@@ -1740,18 +1829,18 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
         (show t ∉ ({ x } : Finset Var) from
           (by
             simpa only [Finset.mem_singleton] using
-              (show t ≠ x from (by exact fresh_t_ne_x)))))
+              (show t ≠ x from fresh_t_ne_x))))
   have freshnessCertificate0258 : t ∉ ((synCsn (.cv x))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0257)
   have freshnessCertificate0259 : t ∉ ((synCsn (synCsn (.cv x)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0258)
   have freshnessCertificate0260 : t ∉ ((synCsn (synCsn (synCsn (.cv x))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0259)
   have freshnessCertificate0261 :
     t ∉
@@ -1763,7 +1852,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0260 freshnessCertificate0223))
   have freshnessCertificate0262 : t ∉ (syntaxClass0058).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0261)
   have freshnessCertificate0263 : t ∉ ((syntaxClass0058).fv) ∪ ((syntaxClass0004).fv) :=
     (by
@@ -1775,7 +1864,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0263)
   have p0084 :=
     @gCeqsexv syntaxFormula0049 syntaxFormula0059 t (synCsn (synCsn (synCsn (.cv x))))
-      (by exact freshnessCertificate0260) (by exact freshnessCertificate0264) p0081 p0083
+      freshnessCertificate0260 freshnessCertificate0264 p0081 p0083
   have p0085 := @gElin syntaxClass0058 syntaxClass0003 (synCins3k (synCssetk))
   have p0086 := @gSnex (.cv x)
   have p0087 :=
@@ -1828,12 +1917,12 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
       (synWa (.classEq (.cv x) (synCpw1 (.cv a))) (.objMem x n)) x p0096
   have freshnessCertificate0265 : x ∉ ((synCpw1 (.cv a))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0226)
   have p0098 :=
     (NFChoice.DirectNominalPrf.Nominal.DefinitionLeafHandlersCanonical001.dfClelOfDV x
-      (synCpw1 (.cv a)) (.cv n) (by exact freshnessCertificate0265)
-      (by exact freshnessCertificate0225))
+      (synCpw1 (.cv a)) (.cv n) freshnessCertificate0265
+      freshnessCertificate0225)
   have p0099_e01_recanon :
     Nominal.NPrf
       (synWb (.classMem (synCpw1 (.cv a)) (.cv n))
@@ -1885,12 +1974,12 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0267 :
     t ∉ ((synCopk (.cv n) (synCsn (synCsn (.cv b))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0266)
   have p0102 :=
     @gElimak t syntaxClass0004 (synCpw1 (synCpw1 (synC1c)))
-      (synCopk (.cv n) (synCsn (synCsn (.cv b)))) (by exact freshnessCertificate0026)
-      (by exact freshnessCertificate0017) (by exact freshnessCertificate0267) p0101
+      (synCopk (.cv n) (synCsn (synCsn (.cv b)))) freshnessCertificate0026
+      freshnessCertificate0017 freshnessCertificate0267 p0101
   have p0103 :=
     @gAnbi1i (.classMem (.cv t) (synCpw1 (synCpw1 (synC1c))))
       (synWex x (.classEq (.cv t) (synCsn (synCsn (synCsn (.cv x))))))
@@ -1902,14 +1991,14 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
         (show x ∉ ({ b } : Finset Var) from
           (by
             simpa only [Finset.mem_singleton] using
-              (show x ≠ b from (by exact fresh_x_ne_b)))))
+              (show x ≠ b from fresh_x_ne_b))))
   have freshnessCertificate0269 : x ∉ ((synCsn (.cv b))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0268)
   have freshnessCertificate0270 : x ∉ ((synCsn (synCsn (.cv b)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0269)
   have freshnessCertificate0271 :
     x ∉ (((Class.cv n)).fv) ∪ (((synCsn (synCsn (.cv b)))).fv) :=
@@ -1920,7 +2009,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0272 :
     x ∉ ((synCopk (.cv n) (synCsn (synCsn (.cv b))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0271)
   have freshnessCertificate0273 :
     x ∉ (((Class.cv t)).fv) ∪ (((synCopk (.cv n) (synCsn (synCsn (.cv b))))).fv) :=
@@ -1928,10 +2017,18 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0224 freshnessCertificate0272))
+  clear freshnessCertificate0017 p0016 p0019 freshnessCertificate0158 freshnessCertificate0215
+    p0069 freshnessCertificate0223 p0071 p0072 freshnessCertificate0224 p0073
+    freshnessCertificate0226 p0079 p0080 p0082 p0083 freshnessCertificate0257
+    freshnessCertificate0258 freshnessCertificate0259 freshnessCertificate0261
+    freshnessCertificate0262 freshnessCertificate0263 freshnessCertificate0264 p0084 p0085 p0087
+    p0089 p0090 p0091 p0092 p0094 p0095 p0096 p0097 freshnessCertificate0265 p0098 p0099 p0101
+    freshnessCertificate0266 freshnessCertificate0269 freshnessCertificate0270
+    freshnessCertificate0271 freshnessCertificate0272
   have freshnessCertificate0274 :
     x ∉ ((synCopk (.cv t) (synCopk (.cv n) (synCsn (synCsn (.cv b)))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0273)
   have freshnessCertificate0275 :
     x ∉
@@ -1948,7 +2045,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0275)
   have p0104 :=
     @gN1941v (.classEq (.cv t) (synCsn (synCsn (synCsn (.cv x))))) syntaxFormula0063
-      x (by exact freshnessCertificate0276)
+      x freshnessCertificate0276
   have p0105 :=
     @gBitr4i syntaxFormula0064
       (synWa (synWex x (.classEq (.cv t) (synCsn (synCsn (synCsn (.cv x))))))
@@ -1977,7 +2074,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0260 freshnessCertificate0267))
   have freshnessCertificate0278 : t ∉ (syntaxClass0070).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0277)
   have freshnessCertificate0279 : t ∉ ((syntaxClass0070).fv) ∪ ((syntaxClass0004).fv) :=
     (by
@@ -1989,7 +2086,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0279)
   have p0112 :=
     @gCeqsexv syntaxFormula0063 syntaxFormula0071 t (synCsn (synCsn (synCsn (.cv x))))
-      (by exact freshnessCertificate0260) (by exact freshnessCertificate0280) p0081 p0111
+      freshnessCertificate0260 freshnessCertificate0280 p0081 p0111
   have p0113 := @gElin syntaxClass0070 syntaxClass0003 (synCins3k (synCssetk))
   have p0114 :=
     @gOtkelins2k (synCsn (.cv x)) (.cv n) (synCsn (synCsn (.cv b))) syntaxClass0002
@@ -2044,14 +2141,20 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have p0124 :=
     @gOtkelins3k (.cv n) (synCsn (synCsn (.cv b))) (synCsn (synCsn (.cv a)))
       syntaxClass0005 p0068 p0038 p0011
+  clear freshnessCertificate0026 p0011 p0038 p0040 p0042 p0068 freshnessCertificate0254 p0081
+    freshnessCertificate0260 p0086 p0088 p0093 freshnessCertificate0267 p0102 p0103
+    freshnessCertificate0273 freshnessCertificate0274 freshnessCertificate0275
+    freshnessCertificate0276 p0104 p0105 p0106 p0107 p0108 p0109 p0110 p0111
+    freshnessCertificate0277 freshnessCertificate0278 freshnessCertificate0279
+    freshnessCertificate0280 p0112 p0113 p0114 p0115 p0116 p0117 p0118 p0119 p0120 p0121 p0122
   have freshnessCertificate0281 : x ∉ ((synCpw1 (.cv b))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0268)
   have p0125 :=
     (NFChoice.DirectNominalPrf.Nominal.DefinitionLeafHandlersCanonical001.dfClelOfDV x
-      (synCpw1 (.cv b)) (.cv n) (by exact freshnessCertificate0281)
-      (by exact freshnessCertificate0225))
+      (synCpw1 (.cv b)) (.cv n) freshnessCertificate0281
+      freshnessCertificate0225)
   have p0126_e02_recanon :
     Nominal.NPrf
       (synWb (.classMem (synCpw1 (.cv b)) (.cv n))
@@ -2204,6 +2307,10 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have p0148 :=
     @gN3bitri syntaxFormula0087 syntaxFormula0020 syntaxFormula0022 syntaxFormula0086
       p0002 p0010 p0147
+  clear p0002 p0010 p0014 p0015 p0021 p0032 p0036 p0037 p0044 p0045 p0056 p0060 p0061 p0066 p0067
+    freshnessCertificate0225 p0100 freshnessCertificate0268 p0123 p0124 freshnessCertificate0281
+    p0125 p0126 p0127 p0128 p0129 p0130 p0131 p0132 p0133 p0134 p0135 p0136 p0137 p0138 p0139 p0140
+    p0141 p0142 p0143 p0144 p0145 p0146 p0147
   have p0149 :=
     @gXchbinx syntaxFormula0089 syntaxFormula0087 syntaxFormula0086 p0001 p0148
   have p0150 := @gEluni1 (.cv m) syntaxClass0088 p0017
@@ -2213,31 +2320,31 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
       (.classMem (.cv m) syntaxClass0090) syntaxFormula0091 p0149 p0150 p0151
   have freshnessCertificate0282 : m ∉ ((synCssetk)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
       exact (show m ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0283 : m ∉ ((synCsik (synCssetk))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0282)
   have freshnessCertificate0284 : m ∉ ((synCins2k (synCsik (synCssetk)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0283)
   have freshnessCertificate0285 : m ∉ ((synCnnc)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
       exact (show m ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0286 : m ∉ ((synCpw1 (synCnnc))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0285)
   have freshnessCertificate0287 : m ∉ ((synCpw1 (synCpw1 (synCnnc)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0286)
   have freshnessCertificate0288 : m ∉ ((synCvv)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cvv];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cvv];
       exact (show m ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0289 :
     m ∉ (((synCpw1 (synCpw1 (synCnnc)))).fv) ∪ (((synCvv)).fv) :=
@@ -2248,15 +2355,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have freshnessCertificate0290 :
     m ∉ ((synCxpk (synCpw1 (synCpw1 (synCnnc))) (synCvv))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
       exact freshnessCertificate0289)
   have freshnessCertificate0291 : m ∉ ((synC1c)).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c];
       exact (show m ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
   have freshnessCertificate0292 : m ∉ ((synCpw (synC1c))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw];
       exact freshnessCertificate0291)
   have freshnessCertificate0293 : m ∉ (((synCpw (synC1c))).fv) ∪ (((synCvv)).fv) :=
     (by
@@ -2265,11 +2372,11 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0292 freshnessCertificate0288))
   have freshnessCertificate0294 : m ∉ ((synCxpk (synCpw (synC1c)) (synCvv))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk];
       exact freshnessCertificate0293)
   have freshnessCertificate0295 : m ∉ ((synCins3k (synCssetk))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0282)
   have freshnessCertificate0296 :
     m ∉ (((synCins3k (synCssetk))).fv) ∪ (((synCins2k (synCsik (synCssetk)))).fv) :=
@@ -2281,19 +2388,19 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
     m ∉
       ((synCsymdif (synCins3k (synCssetk)) (synCins2k (synCsik (synCssetk))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csymdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csymdif];
       exact freshnessCertificate0296)
   have freshnessCertificate0298 : m ∉ ((synCpw1 (synC1c))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0291)
   have freshnessCertificate0299 : m ∉ ((synCpw1 (synCpw1 (synC1c)))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0298)
   have freshnessCertificate0300 : m ∉ ((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0299)
   have freshnessCertificate0301 :
     m ∉
@@ -2305,7 +2412,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0297 freshnessCertificate0300))
   have freshnessCertificate0302 : m ∉ (syntaxClass0000).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0301)
   have freshnessCertificate0303 :
     m ∉ (((synCxpk (synCpw (synC1c)) (synCvv))).fv) ∪ ((syntaxClass0000).fv) :=
@@ -2315,15 +2422,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0294 freshnessCertificate0302))
   have freshnessCertificate0304 : m ∉ (syntaxClass0001).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
       exact freshnessCertificate0303)
   have freshnessCertificate0305 : m ∉ (syntaxClass0002).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0304)
   have freshnessCertificate0306 : m ∉ (syntaxClass0003).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0305)
   have freshnessCertificate0307 :
     m ∉ ((syntaxClass0003).fv) ∪ (((synCins3k (synCssetk))).fv) :=
@@ -2333,7 +2440,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0306 freshnessCertificate0295))
   have freshnessCertificate0308 : m ∉ (syntaxClass0004).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0307)
   have freshnessCertificate0309 :
     m ∉ ((syntaxClass0004).fv) ∪ (((synCpw1 (synCpw1 (synC1c)))).fv) :=
@@ -2343,15 +2450,15 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0308 freshnessCertificate0299))
   have freshnessCertificate0310 : m ∉ (syntaxClass0005).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0309)
   have freshnessCertificate0311 : m ∉ (syntaxClass0006).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0310)
   have freshnessCertificate0312 : m ∉ (syntaxClass0007).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0310)
   have freshnessCertificate0313 : m ∉ ((syntaxClass0006).fv) ∪ ((syntaxClass0007).fv) :=
     (by
@@ -2360,7 +2467,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0311 freshnessCertificate0312))
   have freshnessCertificate0314 : m ∉ (syntaxClass0008).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0313)
   have freshnessCertificate0315 :
     m ∉
@@ -2372,7 +2479,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0290 freshnessCertificate0314))
   have freshnessCertificate0316 : m ∉ (syntaxClass0009).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0315)
   have freshnessCertificate0317 :
     m ∉ ((syntaxClass0009).fv) ∪ (((synCpw1 (synC1c))).fv) :=
@@ -2382,11 +2489,11 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0316 freshnessCertificate0298))
   have freshnessCertificate0318 : m ∉ (syntaxClass0010).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0317)
   have freshnessCertificate0319 : m ∉ (syntaxClass0011).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0318)
   have freshnessCertificate0320 :
     m ∉ (((synCins2k (synCsik (synCssetk)))).fv) ∪ ((syntaxClass0011).fv) :=
@@ -2396,8 +2503,21 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0284 freshnessCertificate0319))
   have freshnessCertificate0321 : m ∉ (syntaxClass0012).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif];
       exact freshnessCertificate0320)
+  clear p0001 p0017 p0148 p0149 p0150 p0151 freshnessCertificate0282 freshnessCertificate0284
+    freshnessCertificate0285 freshnessCertificate0286 freshnessCertificate0287
+    freshnessCertificate0288 freshnessCertificate0289 freshnessCertificate0290
+    freshnessCertificate0291 freshnessCertificate0292 freshnessCertificate0293
+    freshnessCertificate0294 freshnessCertificate0295 freshnessCertificate0296
+    freshnessCertificate0297 freshnessCertificate0299 freshnessCertificate0301
+    freshnessCertificate0302 freshnessCertificate0303 freshnessCertificate0304
+    freshnessCertificate0305 freshnessCertificate0306 freshnessCertificate0307
+    freshnessCertificate0308 freshnessCertificate0309 freshnessCertificate0310
+    freshnessCertificate0311 freshnessCertificate0312 freshnessCertificate0313
+    freshnessCertificate0314 freshnessCertificate0315 freshnessCertificate0316
+    freshnessCertificate0317 freshnessCertificate0318 freshnessCertificate0319
+    freshnessCertificate0320
   have freshnessCertificate0322 :
     m ∉ ((syntaxClass0012).fv) ∪ (((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv) :=
     (by
@@ -2406,7 +2526,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0321 freshnessCertificate0300))
   have freshnessCertificate0323 : m ∉ (syntaxClass0013).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0322)
   have freshnessCertificate0324 :
     m ∉ (((synCsik (synCssetk))).fv) ∪ ((syntaxClass0013).fv) :=
@@ -2416,7 +2536,7 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0283 freshnessCertificate0323))
   have freshnessCertificate0325 : m ∉ (syntaxClass0014).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0324)
   have freshnessCertificate0326 :
     m ∉ ((syntaxClass0014).fv) ∪ (((synCpw1 (synC1c))).fv) :=
@@ -2426,18 +2546,18 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
           (not_mem_support_union _ _ _ freshnessCertificate0325 freshnessCertificate0298))
   have freshnessCertificate0327 : m ∉ (syntaxClass0015).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0326)
   have freshnessCertificate0328 : m ∉ (syntaxClass0088).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_ccompl];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_ccompl];
       exact freshnessCertificate0327)
   have freshnessCertificate0329 : m ∉ (syntaxClass0090).fv :=
     (by
-      rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cuni1];
+      with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cuni1];
       exact freshnessCertificate0328)
   have p0153 :=
-    @gEqabi syntaxFormula0091 m syntaxClass0090 (by exact freshnessCertificate0329) p0152
+    @gEqabi syntaxFormula0091 m syntaxClass0090 freshnessCertificate0329 p0152
   have p0154 := @gSsetkex
   have p0155 := @gSikex (synCssetk) p0154
   have p0156 := @gIns2kex (synCsik (synCssetk)) p0155
@@ -2476,6 +2596,12 @@ noncomputable def gNcfinraiselem2 (m : Var) (n : Var) (a : Var) (b : Var)
   have p0186 :=
     @gImakex syntaxClass0012 (synCpw1 (synCpw1 (synCpw1 (synC1c)))) p0185 p0172
   have p0187 := @gInex (synCsik (synCssetk)) syntaxClass0013 p0155 p0186
+  clear p0152 freshnessCertificate0283 freshnessCertificate0298 freshnessCertificate0300
+    freshnessCertificate0321 freshnessCertificate0322 freshnessCertificate0323
+    freshnessCertificate0324 freshnessCertificate0325 freshnessCertificate0326
+    freshnessCertificate0327 freshnessCertificate0328 freshnessCertificate0329 p0154 p0155 p0156
+    p0157 p0158 p0159 p0160 p0161 p0162 p0163 p0165 p0167 p0168 p0171 p0172 p0173 p0174 p0175 p0176
+    p0177 p0178 p0179 p0180 p0181 p0182 p0183 p0184 p0185 p0186
   have p0188 := @gImakex syntaxClass0014 (synCpw1 (synC1c)) p0187 p0170
   have p0189 := @gComplex syntaxClass0015 p0188
   have p0190 := @gUni1ex syntaxClass0088 p0189
@@ -2760,9 +2886,9 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
     exact freshVar_injective proofSupport (i := 6) (j := 7) (by decide)
   have fresh_y_ne_d : y ≠ d := Ne.symm fresh_d_ne_y
   have p0000 :=
-    @gNcfinraiselem2 m n a b (show a ≠ b from (by exact fresh_a_ne_b))
-      (show a ≠ m from (by exact fresh_a_ne_m)) (show a ≠ n from (by exact fresh_a_ne_n))
-      (show b ≠ m from (by exact fresh_b_ne_m)) (show b ≠ n from (by exact fresh_b_ne_n))
+    @gNcfinraiselem2 m n a b (show a ≠ b from fresh_a_ne_b)
+      (show a ≠ m from fresh_a_ne_m) (show a ≠ n from fresh_a_ne_n)
+      (show b ≠ m from fresh_b_ne_m) (show b ≠ n from fresh_b_ne_n)
   have freeVariableCertificate0 : b ∉ ((Class.cv m)).fv := by
     simp only [NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_singleton,
       fresh_b_ne_m, not_false_eq_true]
@@ -2775,7 +2901,7 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
         exact
           (show b ∉ ((synC0c)).fv from
             (by
-              rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c0c];
+              with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c0c];
               exact (show b ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))))
   have freeVariableCertificate1 : a ∉ ((Class.cv m)).fv := by
     simp only [NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_singleton,
@@ -2792,7 +2918,7 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
         exact
           (show a ∉ ((synC0c)).fv from
             (by
-              rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c0c];
+              with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c0c];
               exact (show a ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))))
       p0001
   have freeVariableCertificate2 : b ∉ ((Class.cv k)).fv := by
@@ -2845,7 +2971,7 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
       (synWrex n (synCnnc) (synWa (.classMem (synCpw1 (.cv a)) (.cv n))
           (.classMem (synCpw1 (.cv b)) (.cv n))))
       b (.cv m) M freeVariableCertificate0
-      (by exact (show b ∉ (M).fv from (by exact fresh_b_not_M)))
+      (by exact (show b ∉ (M).fv from fresh_b_not_M))
   have p0008 :=
     @gRaleqbi1dv
       (synWral b (.cv m) (synWrex n (synCnnc) (synWa (.classMem (synCpw1 (.cv a)) (.cv n))
@@ -2853,7 +2979,7 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
       (synWral b M (synWrex n (synCnnc) (synWa (.classMem (synCpw1 (.cv a)) (.cv n))
             (.classMem (synCpw1 (.cv b)) (.cv n)))))
       a (.cv m) M freeVariableCertificate1
-      (by exact (show a ∉ (M).fv from (by exact fresh_a_not_M))) p0007
+      (by exact (show a ∉ (M).fv from fresh_a_not_M)) p0007
   have p0009 := @gEl0c (.cv a)
   have p0010 := @gEl0c (.cv b)
   have p0011 := @gPeano1
@@ -2880,13 +3006,13 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
         exact
           (show n ∉ ((synC0c)).fv from
             (by
-              rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c0c];
+              with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c0c];
               exact (show n ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))))
       (by
         exact
           (show n ∉ ((synCnnc)).fv from
             (by
-              rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
+              with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
               exact (show n ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))))
       freeVariableCertificate6 p0016
   have p0018 :=
@@ -2945,7 +3071,7 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
         exact
           (show b ∉ ((synC0c)).fv from
             (by
-              rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c0c];
+              with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c0c];
               exact (show b ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))))
       p0030
   have freeVariableCertificate8 : a ∉ ((Wff.classMem (.cv k) (synCnnc))).fv := by
@@ -3032,7 +3158,7 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
       (synWrex y (synCcompl (.cv d)) (.classEq (.cv b) (synCun (.cv d) (synCsn (.cv y)))))
       c d (.cv k) (.cv k) freeVariableCertificate11 freeVariableCertificate12
       freeVariableCertificate13 freeVariableCertificate14
-      (show c ≠ d from (by exact fresh_c_ne_d))
+      (show c ≠ d from fresh_c_ne_d)
   have freeVariableCertificate15 : y ∉ ((synCcompl (.cv c))).fv := by
     simp only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_ccompl,
       NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_singleton, fresh_y_ne_c,
@@ -3062,7 +3188,7 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
       (.classEq (.cv b) (synCun (.cv d) (synCsn (.cv y)))) x y (synCcompl (.cv c))
       (synCcompl (.cv d)) freeVariableCertificate15 freeVariableCertificate16
       freeVariableCertificate17 freeVariableCertificate18
-      (show x ≠ y from (by exact fresh_x_ne_y))
+      (show x ≠ y from fresh_x_ne_y)
   have p0041 :=
     @gN2rexbii
       (synWrex x (synCcompl (.cv c)) (synWrex y (synCcompl (.cv d))
@@ -3081,7 +3207,7 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
       fresh_x_ne_a, not_false_eq_true]
   have p0042 :=
     @gElsuc x (.cv a) (.cv k) c freeVariableCertificate19 freeVariableCertificate20
-      freeVariableCertificate12 (show c ≠ x from (by exact fresh_c_ne_x))
+      freeVariableCertificate12 (show c ≠ x from fresh_c_ne_x)
   have freeVariableCertificate21 : d ∉ ((Class.cv b)).fv := by
     simp only [NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_singleton,
       fresh_d_ne_b, not_false_eq_true]
@@ -3090,7 +3216,7 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
       fresh_y_ne_b, not_false_eq_true]
   have p0043 :=
     @gElsuc y (.cv b) (.cv k) d freeVariableCertificate21 freeVariableCertificate22
-      freeVariableCertificate11 (show d ≠ y from (by exact fresh_d_ne_y))
+      freeVariableCertificate11 (show d ≠ y from fresh_d_ne_y)
   have p0044 :=
     @gAnbi12i (.classMem (.cv a) (synCplc (.cv k) (synC1c)))
       (synWrex c (.cv k) (synWrex x (synCcompl (.cv c))
@@ -3231,6 +3357,9 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
       NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_union, Finset.mem_erase,
       Finset.mem_singleton, Finset.notMem_empty, fresh_b_ne_c, fresh_b_ne_n, fresh_b_ne_d,
       or_false, and_false, not_false_eq_true]
+  clear p0001 p0003 p0005 p0007 p0009 p0010 p0011 p0012 p0014 p0015 p0016 p0017 p0018 p0019 p0020
+    p0021 p0022 p0023 p0025 p0026 p0027 p0028 p0029 p0030 p0032 p0033 p0035 p0036 p0039 p0040 p0041
+    p0042 p0043 p0044 p0046 p0047 p0048 p0049 p0050 p0051 p0052 p0053
   have p0054 :=
     @gRspc2v
       (synWrex n (synCnnc) (synWa (.classMem (synCpw1 (.cv a)) (.cv n))
@@ -3242,7 +3371,7 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
       a b (.cv c) (.cv d) (.cv k) (.cv k) freeVariableCertificate25
       freeVariableCertificate26 freeVariableCertificate27 freeVariableCertificate3
       freeVariableCertificate3 freeVariableCertificate2 freeVariableCertificate28
-      freeVariableCertificate29 (show a ≠ b from (by exact fresh_a_ne_b))
+      freeVariableCertificate29 (show a ≠ b from fresh_a_ne_b)
       p0054_e00_recanon p0054_e01_recanon
   have p0055_e00_recanon :
     Nominal.NPrf
@@ -3504,7 +3633,7 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
         exact
           (show m ∉ ((synCnnc)).fv from
             (by
-              rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
+              with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
               exact (show m ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))))
       freeVariableCertificate31 p0082
   have p0084 :=
@@ -3652,13 +3781,13 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
         exact
           (show m ∉ ((synCnnc)).fv from
             (by
-              rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
+              with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
               exact (show m ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))))
       (by
         exact
           (show n ∉ ((synCnnc)).fv from
             (by
-              rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
+              with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
               exact (show n ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))))
       freeVariableCertificate33 freeVariableCertificate34 p0090
   have p0092 :=
@@ -3709,6 +3838,9 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
     @gSyl6eq (.classEq (.cv a) (synCun (.cv c) (synCsn (.cv x)))) (synCpw1 (.cv a))
       (synCpw1 (synCun (.cv c) (synCsn (.cv x))))
       (synCun (synCpw1 (.cv c)) (synCsn (synCsn (.cv x)))) p0095 p0099
+  clear p0054 p0056 p0057 p0059 p0060 p0062 p0063 p0064 p0065 p0066 p0067 p0068 p0069 p0070 p0071
+    p0072 p0073 p0074 p0075 p0076 p0077 p0078 p0079 p0080 p0081 p0082 p0083 p0084 p0085 p0086 p0087
+    p0088 p0089 p0090 p0091 p0092 p0093 p0095 p0096 p0097 p0098 p0099
   have p0101 :=
     @gEleq1d (.classEq (.cv a) (synCun (.cv c) (synCsn (.cv x)))) (synCpw1 (.cv a))
       (synCun (synCpw1 (.cv c)) (synCsn (synCsn (.cv x)))) (.cv n) p0100
@@ -3880,7 +4012,7 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
           (.classMem (synCpw1 (.cv b)) (.cv n))))
       x y (synCcompl (.cv c)) (synCcompl (.cv d)) freeVariableCertificate15
       freeVariableCertificate36 freeVariableCertificate37 freeVariableCertificate38
-      freeVariableCertificate39 (show x ≠ y from (by exact fresh_x_ne_y)) p0114
+      freeVariableCertificate39 (show x ≠ y from fresh_x_ne_y) p0114
   have p0116 :=
     @gExp32 (.classMem (.cv k) (synCnnc))
       (synWrex n (synCnnc) (synWa (.classMem (synCpw1 (.cv c)) (.cv n))
@@ -4015,7 +4147,7 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
           (.classMem (synCpw1 (.cv b)) (.cv n))))
       c d (.cv k) (.cv k) freeVariableCertificate11 freeVariableCertificate40
       freeVariableCertificate41 freeVariableCertificate42 freeVariableCertificate43
-      (show c ≠ d from (by exact fresh_c_ne_d)) p0119_e00_recanon
+      (show c ≠ d from fresh_c_ne_d) p0119_e00_recanon
   have p0120 :=
     @gSyl5bi
       (synWa (.classMem (.cv a) (synCplc (.cv k) (synC1c)))
@@ -4177,10 +4309,10 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
       (synWral a M (synWral b M (synWrex n (synCnnc)
             (synWa (.classMem (synCpw1 (.cv a)) (.cv n))
               (.classMem (synCpw1 (.cv b)) (.cv n))))))
-      m k M (by exact (show m ∉ (M).fv from (by exact fresh_m_not_M)))
+      m k M (by exact (show m ∉ (M).fv from fresh_m_not_M))
       freeVariableCertificate44 freeVariableCertificate45 freeVariableCertificate46
       freeVariableCertificate47 freeVariableCertificate48
-      (show m ≠ k from (by exact fresh_m_ne_k)) p0000 p0002 p0125_e02_recanon p0006 p0008
+      (show m ≠ k from fresh_m_ne_k) p0000 p0002 p0125_e02_recanon p0006 p0008
       p0031 p0124
   have p0126 := @gPw1eq (.cv a) A
   have p0127 :=
@@ -4197,6 +4329,9 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
       (synWa (.classMem (synCpw1 (.cv a)) (.cv n)) (.classMem (synCpw1 (.cv b)) (.cv n)))
       (synWa (.classMem (synCpw1 A) (.cv n)) (.classMem (synCpw1 (.cv b)) (.cv n))) n
       (synCnnc) freeVariableCertificate49 p0128
+  clear p0000 p0002 p0004 p0006 p0008 p0031 p0034 p0037 p0038 p0045 p0055 p0058 p0061 p0094 p0100
+    p0101 p0102 p0103 p0104 p0105 p0106 p0107 p0108 p0109 p0110 p0111 p0112 p0113 p0114 p0115 p0116
+    p0117 p0118 p0119 p0120 p0121 p0122 p0123 p0124 p0126 p0127 p0128
   have p0130 := @gPw1eq (.cv b) B
   have p0131 :=
     @gEleq1d (.classEq (.cv b) B) (synCpw1 (.cv b)) (synCpw1 B) (.cv n) p0130
@@ -4246,13 +4381,13 @@ noncomputable def gNcfinraise (A : Class) (B : Class) (n : Var) (M : Class)
         (synWa (.classMem (synCpw1 A) (.cv n)) (.classMem (synCpw1 B) (.cv n))))
       (synWrex n (synCnnc)
         (synWa (.classMem (synCpw1 A) (.cv n)) (.classMem (synCpw1 (.cv b)) (.cv n))))
-      a b A B M M (by exact (show a ∉ (A).fv from (by exact fresh_a_not_A)))
-      (by exact (show b ∉ (A).fv from (by exact fresh_b_not_A)))
-      (by exact (show b ∉ (B).fv from (by exact fresh_b_not_B)))
-      (by exact (show a ∉ (M).fv from (by exact fresh_a_not_M)))
-      (by exact (show a ∉ (M).fv from (by exact fresh_a_not_M)))
-      (by exact (show b ∉ (M).fv from (by exact fresh_b_not_M))) freeVariableCertificate51
-      freeVariableCertificate52 (show a ≠ b from (by exact fresh_a_ne_b)) p0129 p0133
+      a b A B M M (by exact (show a ∉ (A).fv from fresh_a_not_A))
+      (by exact (show b ∉ (A).fv from fresh_b_not_A))
+      (by exact (show b ∉ (B).fv from fresh_b_not_B))
+      (by exact (show a ∉ (M).fv from fresh_a_not_M))
+      (by exact (show a ∉ (M).fv from fresh_a_not_M))
+      (by exact (show b ∉ (M).fv from fresh_b_not_M)) freeVariableCertificate51
+      freeVariableCertificate52 (show a ≠ b from fresh_a_ne_b) p0129 p0133
   have p0135 :=
     @gSyl5com (.classMem M (synCnnc))
       (synWral a M (synWral b M (synWrex n (synCnnc)
@@ -4909,6 +5044,9 @@ noncomputable def gNcfinlowerlem1 (m : Var) (n : Var) (a : Var) (b : Var)
   have freeVariableCertificate21 : x ∉ ((Class.cv m)).fv := by
     simp only [NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_singleton,
       fresh_x_ne_m, not_false_eq_true]
+  clear p0002 p0003 p0004 p0005 p0006 p0007 p0008 p0011 p0012 p0014 p0016 p0017 p0018 p0019 p0020
+    p0021 p0022 p0024 p0025 p0026 p0030 p0032 p0033 p0034 p0035 p0036 p0037 p0038 p0040 p0041 p0042
+    p0043 p0045 p0048 p0050 p0051 p0052 p0054 p0055 p0056 p0057 p0059
   have p0061 :=
     (NFChoice.DirectNominalPrf.Nominal.DefinitionLeafHandlersCanonical001.dfClelOfDV x
       (synCpw1 (.cv a)) (.cv m) freeVariableCertificate20 freeVariableCertificate21)
@@ -5182,7 +5320,7 @@ noncomputable def gNcfinlowerlem1 (m : Var) (n : Var) (a : Var) (b : Var)
         exact
           (show n ∉ ((synCnnc)).fv from
             (by
-              rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
+              with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
               exact (show n ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))))
   have p0099 :=
     @gAnbi1i (.classMem (.cv t) (synCpw1 (synCpw1 (synCnnc))))
@@ -5212,6 +5350,9 @@ noncomputable def gNcfinlowerlem1 (m : Var) (n : Var) (a : Var) (b : Var)
       (synWa (synWrex n (synCnnc) (.classEq (.cv t) (synCsn (synCsn (.cv n)))))
         syntaxFormula0060)
       syntaxFormula0063 p0099 p0100
+  clear p0010 p0029 p0031 p0039 p0044 p0046 p0053 p0058 p0060 p0061 p0062 p0063 p0064 p0065 p0066
+    p0067 p0068 p0069 p0070 p0071 p0072 p0073 p0074 p0075 p0076 p0077 p0079 p0081 p0082 p0083 p0084
+    p0085 p0086 p0087 p0088 p0089 p0090 p0091 p0092 p0096 p0098 p0099 p0100
   have p0102 := @gExbii syntaxFormula0061 syntaxFormula0063 t p0101
   have p0103 := (Nominal.biimpRefl syntaxFormula0064)
   have p0104 :=
@@ -5220,9 +5361,9 @@ noncomputable def gNcfinlowerlem1 (m : Var) (n : Var) (a : Var) (b : Var)
         exact
           (show t ∉ ((synCnnc)).fv from
             (by
-              rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
+              with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
               exact (show t ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))))
-      (show n ≠ t from (by exact fresh_n_ne_t))
+      (show n ≠ t from fresh_n_ne_t)
   have p0105 :=
     @gN3bitr4i (synWex t syntaxFormula0061) (synWex t syntaxFormula0063)
       syntaxFormula0064 syntaxFormula0066 p0102 p0103 p0104
@@ -5353,6 +5494,9 @@ noncomputable def gNcfinlowerlem1 (m : Var) (n : Var) (a : Var) (b : Var)
   have p0131 :=
     @gN3bitri syntaxFormula0020 syntaxFormula0022 syntaxFormula0075 syntaxFormula0078
       p0013 p0129 p0130
+  clear p0013 p0015 p0023 p0027 p0028 p0047 p0049 p0078 p0080 p0093 p0094 p0095 p0097 p0101 p0102
+    p0103 p0104 p0105 p0106 p0107 p0108 p0109 p0110 p0111 p0112 p0113 p0114 p0115 p0116 p0117 p0118
+    p0119 p0120 p0121 p0122 p0123 p0124 p0125 p0126 p0127 p0128 p0129 p0130
   have p0132 := @gExbii syntaxFormula0020 syntaxFormula0078 a p0131
   have p0133 :=
     @gN3bitri syntaxFormula0080 syntaxFormula0019 syntaxFormula0021 syntaxFormula0081
@@ -5428,6 +5572,9 @@ noncomputable def gNcfinlowerlem1 (m : Var) (n : Var) (a : Var) (b : Var)
   have p0176 := @gDifex syntaxClass0008 syntaxClass0012 p0164 p0175
   have p0177 :=
     @gImakex syntaxClass0013 (synCpw1 (synCpw1 (synCpw1 (synC1c)))) p0176 p0153
+  clear p0000 p0001 p0009 p0131 p0132 p0133 p0134 p0135 p0136 p0137 p0139 p0140 p0141 p0143 p0144
+    p0145 p0147 p0148 p0149 p0152 p0153 p0154 p0155 p0156 p0157 p0159 p0160 p0161 p0162 p0163 p0164
+    p0166 p0167 p0168 p0169 p0170 p0171 p0172 p0173 p0174 p0175 p0176
   have p0178 := @gImakex syntaxClass0014 (synCpw1 (synC1c)) p0177 p0151
   have p0179 := @gComplex syntaxClass0079 p0178
   have p0180 :=
