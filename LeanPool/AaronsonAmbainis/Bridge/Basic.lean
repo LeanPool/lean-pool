@@ -112,7 +112,7 @@ theorem hasDegreeLE_zero_iff {f : Cube ι → ℝ} : HasDegreeLE f 0 ↔ ∃ a :
     rw [hf x, Finset.sum_eq_single (∅ : Finset ι)]
     · simp [chi]
     · intro S _ hS
-      rw [hc S (Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hS)), zero_mul]
+      rw [hc S (Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hS)), zero_mul]
     · intro h
       exact absurd (Finset.mem_univ _) h
   · rintro ⟨a, ha⟩

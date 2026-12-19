@@ -41,13 +41,13 @@ theorem exists_isLowest (q : MvPolynomial ι ℤ) (hq : q ≠ 0) : ∃ m, IsLowe
 
 /-- `det P * det M = det U * det Q'`. -/
 theorem det_Pmat_mul_det_agMatrix (g : Cube ι → Bool) (A : Cube ι → Finset ι)
-    (hA : ∀ x : Ones g, IsWing g x.1 (A x.1)) :
+    (hA : ∀ x : Ones g, IsWing g x.val (A x.val)) :
     (Pmat g A).det * (agMatrix g).det = (Umat g A).det * (Qmat g A).det := by
   rw [← Matrix.det_mul, ← Matrix.det_mul, Pmat_mul_agMatrix g A hA]
 
 /-- `det Q'` has a monomial `m` with `m j ≤ bdry g j` for all `j`. -/
 theorem exists_lowest_Qmat (hU : LowestUnit) (hB : LowestBound) (g : Cube ι → Bool)
-    (A : Cube ι → Finset ι) (hA : ∀ x : Ones g, IsWing g x.1 (A x.1)) :
+    (A : Cube ι → Finset ι) (hA : ∀ x : Ones g, IsWing g x.val (A x.val)) :
     ∃ m : ι →₀ ℕ, m ∈ (Qmat g A).det.support ∧ ∀ j, m j ≤ bdry g j := by
   obtain ⟨hp, hbound⟩ := hB ι g
   have hdet := det_Pmat_mul_det_agMatrix g A hA
@@ -70,13 +70,13 @@ theorem exists_lowest_Qmat (hU : LowestUnit) (hB : LowestBound) (g : Cube ι →
 /-- A product of entries of `Q'` along a permutation is `0` or a single monomial. -/
 theorem Qmat_prod_eq (g : Cube ι → Bool) (A : Cube ι → Finset ι) (σ : Equiv.Perm (Ones g)) :
     ∏ x : Ones g, Qmat g A (σ x) x
-      = if ∀ x : Ones g, Disjoint (agSet (σ x).1 x.1) (A (σ x).1)
-        then monomial (∑ x : Ones g, agExp (σ x).1 x.1) (1 : ℤ) else 0 := by
+      = if ∀ x : Ones g, Disjoint (agSet (σ x).val x.val) (A (σ x).val)
+        then monomial (∑ x : Ones g, agExp (σ x).val x.val) (1 : ℤ) else 0 := by
   split_ifs with h
   · rw [monomial_sum_one]
     refine Finset.prod_congr rfl fun x _ => ?_
     rw [Qmat_apply, ite_eq_left (h x), agMon_eq_monomial]
-  · have h' : ∃ x : Ones g, ¬ Disjoint (agSet (σ x).1 x.1) (A (σ x).1) := not_forall.mp h
+  · have h' : ∃ x : Ones g, ¬ Disjoint (agSet (σ x).val x.val) (A (σ x).val) := not_forall.mp h
     obtain ⟨x, hx⟩ := h'
     refine Finset.prod_eq_zero (Finset.mem_univ x) ?_
     rw [Qmat_apply, ite_eq_right hx]
@@ -93,35 +93,35 @@ theorem coeff_units_smul_ne_zero (m : ι →₀ ℕ) (u : ℤˣ) (p : MvPolynomi
 nonzero. -/
 theorem exists_perm_of_mem_support (g : Cube ι → Bool) (A : Cube ι → Finset ι) (m : ι →₀ ℕ)
     (hm : m ∈ (Qmat g A).det.support) :
-    ∃ σ : Equiv.Perm (Ones g), (∀ x : Ones g, Disjoint (agSet (σ x).1 x.1) (A (σ x).1)) ∧
-      m = ∑ x : Ones g, agExp (σ x).1 x.1 := by
+    ∃ σ : Equiv.Perm (Ones g), (∀ x : Ones g, Disjoint (agSet (σ x).val x.val) (A (σ x).val)) ∧
+      m = ∑ x : Ones g, agExp (σ x).val x.val := by
   rw [MvPolynomial.mem_support_iff, Matrix.det_apply, MvPolynomial.coeff_sum] at hm
   obtain ⟨σ, -, hσ⟩ := Finset.exists_ne_zero_of_sum_ne_zero hm
   have hσ' := coeff_units_smul_ne_zero m _ _ hσ
   rw [Qmat_prod_eq] at hσ'
   refine ⟨σ, ?_⟩
-  by_cases h : ∀ x : Ones g, Disjoint (agSet (σ x).1 x.1) (A (σ x).1)
+  by_cases h : ∀ x : Ones g, Disjoint (agSet (σ x).val x.val) (A (σ x).val)
   · refine ⟨h, ?_⟩
     rw [ite_eq_left h, MvPolynomial.coeff_monomial] at hσ'
     by_contra hne
-    rw [ite_eq_right (fun h' => hne h'.symm)] at hσ'
+    rw [ite_eq_right hne] at hσ'
     exact hσ' rfl
   · rw [ite_eq_right h, AddMonoidAlgebra.coeff_zero] at hσ'
     exact absurd rfl hσ'
 
 theorem sum_agExp_apply (g : Cube ι → Bool) (σ : Equiv.Perm (Ones g)) (j : ι) :
-    (∑ x : Ones g, agExp (σ x).1 x.1) j
-      = (univ.filter fun x : Ones g => (σ x).1 j = x.1 j).card := by
-  rw [Finsupp.finsetSum_apply, Finset.card_filter]
+    (∑ x : Ones g, agExp (σ x).val x.val) j
+      = (univ.filter fun x : Ones g => (σ x).val j = x.val j).card := by
+  rw [sum_apply, Finset.card_filter]
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [agExp_apply]
 
 /-- The bijection theorem (Theorem 3.1 of the paper, for the inverse `σ` of the bijection `τ` of
 the paper), from `LowestUnit` and `LowestBound`. -/
 theorem exists_perm (hU : LowestUnit) (hB : LowestBound) (g : Cube ι → Bool)
-    (A : Cube ι → Finset ι) (hA : ∀ x : Ones g, IsWing g x.1 (A x.1)) :
-    ∃ σ : Equiv.Perm (Ones g), (∀ x : Ones g, Disjoint (agSet (σ x).1 x.1) (A (σ x).1)) ∧
-      ∀ j, (univ.filter fun x : Ones g => (σ x).1 j = x.1 j).card ≤ bdry g j := by
+    (A : Cube ι → Finset ι) (hA : ∀ x : Ones g, IsWing g x.val (A x.val)) :
+    ∃ σ : Equiv.Perm (Ones g), (∀ x : Ones g, Disjoint (agSet (σ x).val x.val) (A (σ x).val)) ∧
+      ∀ j, (univ.filter fun x : Ones g => (σ x).val j = x.val j).card ≤ bdry g j := by
   obtain ⟨m, hm, hmb⟩ := exists_lowest_Qmat hU hB g A hA
   obtain ⟨σ, hσ, rfl⟩ := exists_perm_of_mem_support g A m hm
   refine ⟨σ, hσ, fun j => ?_⟩
