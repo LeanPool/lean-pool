@@ -444,8 +444,8 @@ theorem answers_mk_inj {B : ℕ} {a b : BitStr} (ha : a.length ≤ B) (hb : b.le
 
 /-- The datum a parsed answer is represented by. -/
 def ansData {B : ℕ} : OAns (Verifier.Answers B) → Data
-  | .pair a b => .cons (encode a.1) (encode b.1)
-  | .single a => encode a.1
+  | .pair a b => .cons (encode a.val) (encode b.val)
+  | .single a => encode a.val
 
 /-- Two answers of the same shape are equal exactly when their data are. -/
 theorem ansData_inj {B : ℕ} {r : Role} {U W : OAns (Verifier.Answers B)}
@@ -788,7 +788,7 @@ theorem gameArg_seed (n B : ℕ) (z : V.Questions n) (a₁ a₂ : BitStr) :
 /-- **One game check is the game check of `fig:oracle-decider`.** -/
 theorem gameProg_accepts_iff_gameCheck (n B : ℕ) (z : V.Questions n)
     (a₁ a₂ : Verifier.Answers B) :
-    (∃ t, (gameProg (ℓ + 1)).Runs (gInput V.sampler.prog V.decider.prog n (toBits z) a₁.1 a₂.1)
+    (∃ t, (gameProg (ℓ + 1)).Runs (gInput V.sampler.prog V.decider.prog n (toBits z) a₁.val a₂.val)
       (encode true) t) ↔ (V.seeded n B).gameCheck (.oracle, z) (.pair a₁ a₂) = true := by
   rw [gameProg_accepts_iff V.sampler V.decider.prog n (ℓ + 1) (by omega) le_rfl _ _ _
     (length_toBits z), gameArg_seed V n B]
@@ -800,7 +800,7 @@ theorem gameStage_sound (n B : ℕ) (cond : PolyTimeFun Data Bool) (arg view : P
     (s : Data) (role : Role) (z : V.Questions n) (U : OAns (Verifier.Answers B))
     (hU : SeededGame.shapeOk role U = true) (hcond : cond (view s) = decide (role = .oracle))
     (harg : ∀ a₁ a₂, U = .pair a₁ a₂ →
-      arg (view s) = gInput V.sampler.prog V.decider.prog n (toBits z) a₁.1 a₂.1)
+      arg (view s) = gInput V.sampler.prog V.decider.prog n (toBits z) a₁.val a₂.val)
     {r : Data} {t : ℕ} (h : (gameStage (ℓ + 1) cond arg view).Runs s r t) :
     ∃ v, r = .cons s v ∧ (v = encode true → (V.seeded n B).gameCheck (role, z) U = true) := by
   rcases gameStage_inv _ cond arg view h with ⟨hc, rfl⟩ | ⟨hc, v, tv, hv, rfl⟩
@@ -826,7 +826,7 @@ theorem gameStage_complete (n B : ℕ) (cond : PolyTimeFun Data Bool)
     (s : Data) (role : Role) (z : V.Questions n) (U : OAns (Verifier.Answers B))
     (hU : SeededGame.shapeOk role U = true) (hcond : cond (view s) = decide (role = .oracle))
     (harg : ∀ a₁ a₂, U = .pair a₁ a₂ →
-      arg (view s) = gInput V.sampler.prog V.decider.prog n (toBits z) a₁.1 a₂.1)
+      arg (view s) = gInput V.sampler.prog V.decider.prog n (toBits z) a₁.val a₂.val)
     (hg : (V.seeded n B).gameCheck (role, z) U = true) :
     ∃ t, (gameStage (ℓ + 1) cond arg view).Runs s (.cons s (encode true)) t := by
   cases role with
@@ -890,14 +890,14 @@ theorem core_accepts_iff (B n : ℕ) (t u : Role) (x y : V.Questions n) (a b : B
       hB.1.mpr (by simp [hW]), Bool.and_true, encode_injective.eq_iff]
   have harg₁ : ∀ U, parseAns B t a = some U → ∀ a₁ a₂, U = .pair a₁ a₂ →
       arg₁ (PolyTimeFun.id Data c) =
-        gInput V.sampler.prog V.decider.prog n (toBits x) a₁.1 a₂.1 := fun U hU a₁ a₂ he => by
+        gInput V.sampler.prog V.decider.prog n (toBits x) a₁.val a₂.val := fun U hU a₁ a₂ he => by
     have hr := hA.2 U hU
     rw [he] at hr
     simp only [id_apply, arg₁, gArg, ap₂_apply, treePair_apply, hSp, hDp, hN, hX, repA, hr,
       ansData, gInput, encode_prod]
   have harg₂ : ∀ W, parseAns B u b = some W → ∀ b₁ b₂, W = .pair b₁ b₂ → ∀ v : Data,
       arg₂ (treeHead (.cons c v)) =
-        gInput V.sampler.prog V.decider.prog n (toBits y) b₁.1 b₂.1 := fun W hW b₁ b₂ he v => by
+        gInput V.sampler.prog V.decider.prog n (toBits y) b₁.val b₂.val := fun W hW b₁ b₂ he v => by
     have hr := hB.2 W hW
     rw [he] at hr
     simp only [treeHead_cons, arg₂, gArg, ap₂_apply, treePair_apply, hSp, hDp, hN, hY, repB, hr,
@@ -1100,10 +1100,10 @@ theorem typedPredicate_sound (n : ℕ) (p q : CL.Detyping.Question Role (Fin (V.
     (a b : Verifier.Answers (C.outer n))
     (h : typedPredicate (oracleSampler V.sampler) (oracleDecider (ℓ + 1) V.sampler.prog
       V.decider.prog I) C n p q a b = true) :
-    (V.seeded n (I.cut n)).oaccepts p q ((parseAns (I.cut n) p.1 a.1).getD default)
-      ((parseAns (I.cut n) q.1 b.1).getD default) = true := by
+    (V.seeded n (I.cut n)).oaccepts p q ((parseAns (I.cut n) p.1 a.val).getD default)
+      ((parseAns (I.cut n) q.1 b.val).getD default) = true := by
   simp only [typedPredicate, decide_eq_true_eq] at h
-  exact oaccepts_of_oraclePred (accepts_sound V I n p.1 q.1 p.2 q.2 a.1 b.1 h.2.2)
+  exact oaccepts_of_oraclePred (accepts_sound V I n p.1 q.1 p.2 q.2 a.val b.val h.2.2)
 
 /-- The compiler's typed predicate of the oracularized decider accepts the honest encodings of
 every answer pair `oaccepts` accepts, when the inner cut holds them and the core's accepting runs
@@ -1132,7 +1132,7 @@ theorem valStar_ge_of_typedPredicate (n : ℕ) {ε : ℝ} (hε : 0 < ε)
       (fun _ => roleFamily (V.sampler.cl n)) (typedPredicate (oracleSampler V.sampler)
         (oracleDecider (ℓ + 1) V.sampler.prog V.decider.prog I) C n))) :
     1 - 24 * √ε ≤ V.valStar n (I.cut n) :=
-  V.valStar_ge_of_typed n (I.cut n) _ (fun p a => (parseAns (I.cut n) p.1 a.1).getD default)
+  V.valStar_ge_of_typed n (I.cut n) _ (fun p a => (parseAns (I.cut n) p.1 a.val).getD default)
     (fun p q a b h => typedPredicate_sound V I C n p q a b h) hε h
 
 /-- **Completeness of the compiled typed game**: a value-`1` PCC strategy of `𝒱_n` at the parse

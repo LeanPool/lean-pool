@@ -389,7 +389,7 @@ def zeroPoint {params : Parameters} [FieldModel params.q] : Point params :=
 
 /-- The inclusion of the first `m` coordinates into `m + 1` coordinates. -/
 def embedCoord (params : Parameters) : Fin params.m → Fin params.next.m :=
-  fun i => ⟨i.1, Nat.lt_trans i.2 (Nat.lt_succ_self params.m)⟩
+  fun i => ⟨i.val, Nat.lt_trans i.isLt (Nat.lt_succ_self params.m)⟩
 
 /-- The old-coordinate inclusion into the appended coordinate space is injective. -/
 theorem embedCoord_injective (params : Parameters) :
@@ -412,11 +412,11 @@ theorem embedCoord_ne_lastCoord (params : Parameters) (i : Fin params.m) :
 
 /-- Append a final coordinate to a point in `F_q^m`. -/
 def appendPoint (params : Parameters) (u : Point params) (x : Fq params) : Point params.next :=
-  fun i => if h : i.1 < params.m then u ⟨i.1, h⟩ else x
+  fun i => if h : i.val < params.m then u ⟨i.val, h⟩ else x
 
 /-- Truncate the last coordinate of a point in `F_q^{m+1}`. -/
 def truncatePoint (params : Parameters) (u : Point params.next) : Point params :=
-  fun i => u ⟨i.1, Nat.lt_trans i.2 (Nat.lt_succ_self params.m)⟩
+  fun i => u ⟨i.val, Nat.lt_trans i.isLt (Nat.lt_succ_self params.m)⟩
 
 /-- Extract the final coordinate of a point in `F_q^{m+1}`. -/
 def pointHeight (params : Parameters) (u : Point params.next) : Fq params :=
@@ -426,7 +426,7 @@ def pointHeight (params : Parameters) (u : Point params.next) : Fq params :=
     (u : Point params) (x : Fq params) :
     truncatePoint params (appendPoint params u x) = u := by
   funext i
-  simp [truncatePoint, appendPoint, i.2]
+  simp [truncatePoint, appendPoint, i.isLt]
 
 @[simp] theorem pointHeight_appendPoint (params : Parameters)
     (u : Point params) (x : Fq params) :

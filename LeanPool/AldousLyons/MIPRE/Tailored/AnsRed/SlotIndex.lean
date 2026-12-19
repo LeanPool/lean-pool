@@ -144,7 +144,7 @@ theorem Slot.exists_emb_iff (s : Slot L) (w : ℕ) :
   constructor
   · rintro ⟨x, rfl⟩
     rw [s.val_emb x]
-    exact ⟨Nat.le_add_right _ _, Nat.add_lt_add_left x.2 _⟩
+    exact ⟨Nat.le_add_right _ _, Nat.add_lt_add_left x.isLt _⟩
   · rintro ⟨h₁, h₂⟩
     exact ⟨⟨w - s.lo, by omega⟩, by rw [s.val_emb]; simp only; omega⟩
 

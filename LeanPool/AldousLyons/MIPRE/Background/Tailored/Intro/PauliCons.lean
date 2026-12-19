@@ -217,7 +217,7 @@ theorem Reads.vec {n : ℕ} {g : Fin n → (shoupBinField k hk).carrier}
   intro l hl
   have hlen : i * k + l < ((shoupBinField k hk).vecBits g).flatten.length := by
     rw [Introspection.FieldAnswerParser.length_flatten_of_width _ k hw, BinField.length_vecBits]
-    have := i.2
+    have := i.isLt
     nlinarith
   rw [Nat.add_assoc, h _ hlen, getD_flatten _ k hw i l hl, fieldRow]
 

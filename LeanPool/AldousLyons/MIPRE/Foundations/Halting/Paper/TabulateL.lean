@@ -188,7 +188,7 @@ theorem eXofL_apply (x : BitStr) (n : ℕ) (i : Fin ((tabL G U x n).nX + 1)) :
   simp
 
 theorem eAofL_apply (x : BitStr) (n : ℕ) (k : Fin ((tabL G U x n).nA + 1)) :
-    (Data.bitStrsLE (ansBound G x n)).idxOf (eAofL G U x n k).1 = (k : ℕ) := by
+    (Data.bitStrsLE (ansBound G x n)).idxOf (eAofL G U x n k).val = (k : ℕ) := by
   rw [← Verifier.answerEquiv_symm_val, eAofL]
   simp
 
@@ -304,7 +304,7 @@ theorem accL_mem_iff (x : BitStr) (n : ℕ) (hb : (Vof G U x).IsBounded (descLam
     ((i : ℕ), (j : ℕ), (k : ℕ), (l : ℕ)) ∈ (tabL G U x n).acc
       ↔ ((eXofL G U x n i).1 = false ∧ (eXofL G U x n j).1 = true ∧
           (Vof G U x).decider.Accepts n (CL.toBits (eXofL G U x n i).2)
-            (CL.toBits (eXofL G U x n j).2) (eAofL G U x n k).1 (eAofL G U x n l).1) := by
+            (CL.toBits (eXofL G U x n j).2) (eAofL G U x n k).val (eAofL G U x n l).val) := by
   have hdim : dimOf (sampData G x) (ansBound G x n) G.deg n = (Vof G U x).sampler.dim n :=
     dimOf_eq G U x n
   have hqmem : ∀ (m : Fin ((tabL G U x n).nX + 1)),
@@ -313,8 +313,8 @@ theorem accL_mem_iff (x : BitStr) (n : ℕ) (hb : (Vof G U x).IsBounded (descLam
     intro m
     rw [Data.mem_bitStrsOfLen, CL.length_toBits, hdim]
   have hamem : ∀ (m : Fin ((tabL G U x n).nA + 1)),
-      (eAofL G U x n m).1 ∈ Data.bitStrsLE (ansBound G x n) :=
-    fun m => (Data.mem_bitStrsLE _ _).2 (eAofL G U x n m).2
+      (eAofL G U x n m).val ∈ Data.bitStrsLE (ansBound G x n) :=
+    fun m => (Data.mem_bitStrsLE _ _).2 (eAofL G U x n m).property
   rw [show (tabL G U x n).acc = Verifier.accListW (dimOf (sampData G x) (ansBound G x n) G.deg n)
       (ansBound G x n)
       (fun u => Verifier.bitsToIdx (false :: u)) (fun v => Verifier.bitsToIdx (true :: v))
@@ -331,8 +331,8 @@ theorem accL_mem_iff (x : BitStr) (n : ℕ) (hb : (Vof G U x).IsBounded (descLam
         (s := (Vof G U x).sampler.dim n + 1) (by simp)
         (by rw [List.length_cons, (Data.mem_bitStrsOfLen _ _).1 hv, hdim])
         (by rw [eXofL_apply G U x n j, hj]))
-    have ha' : a = (eAofL G U x n k).1 := (List.idxOf_inj ha).1 (by rw [← hk, eAofL_apply])
-    have hb'' : b = (eAofL G U x n l).1 := (List.idxOf_inj hb').1 (by rw [← hl, eAofL_apply])
+    have ha' : a = (eAofL G U x n k).val := (List.idxOf_inj ha).1 (by rw [← hk, eAofL_apply])
+    have hb'' : b = (eAofL G U x n l).val := (List.idxOf_inj hb').1 (by rw [← hl, eAofL_apply])
     refine ⟨hu'.1, hv'.1, ?_⟩
     rw [hu'.2, hv'.2, ← ha', ← hb'']
     exact (accOfL_iff G U x n hb hn _ _ _ _).1 hacc

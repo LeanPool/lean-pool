@@ -142,8 +142,8 @@ theorem quantumValue_doubled_eq_valStar : quantumValue G.doubled.toGame = G.valS
   have htag : p.1 = false ∧ q.1 = true := by
     by_contra h
     exact hpq (by simp [TailoredGame.toGame, TailoredGame.doubled, h])
-  change decide (G.doubled.Accepts p q a.1 b.1) =
-    (if p.1 = false ∧ q.1 = true then decide (G.Accepts p.2 q.2 a.1 b.1) else false)
+  change decide (G.doubled.Accepts p q a.val b.val) =
+    (if p.1 = false ∧ q.1 = true then decide (G.Accepts p.2 q.2 a.val b.val) else false)
   rw [ite_eq_left htag]
   rfl
 
@@ -235,7 +235,7 @@ def toStr (i : Fin (g.nV + 1)) (a : Fin g.ansLen → Bool) : Verifier.Answers G.
 
 omit hP in
 /-- A bit string, as an answer vector: padded with zeros, truncated at the largest length. -/
-def toVec (s : Verifier.Answers G.maxLen) : Fin g.ansLen → Bool := fun k => s.1.getD k false
+def toVec (s : Verifier.Answers G.maxLen) : Fin g.ansLen → Bool := fun k => s.val.getD k false
 
 omit hP in
 theorem full_toVec (i : Fin (g.nV + 1)) (s : BitStr) (hs : s.length = g.lenAt i) :
@@ -346,16 +346,16 @@ theorem midGame_le_quantumValue :
   rw [Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true', decide_eq_false_iff_not,
     decide_eq_true_iff] at h'
   obtain ⟨hD, hst⟩ := h'
-  have hG : G.Accepts (e i) (e j) s.1 t.1 := of_decide_eq_true hD
-  have hs : s.1.length = g.lenAt i := by rw [hP.lenAt_eq]; exact hG.1
-  have ht : t.1.length = g.lenAt j := by rw [hP.lenAt_eq]; exact hG.2.1
-  have ha := wellFormatted_toVec i s.1 hs
-  have hb := wellFormatted_toVec j t.1 ht
+  have hG : G.Accepts (e i) (e j) s.val t.val := of_decide_eq_true hD
+  have hs : s.val.length = g.lenAt i := by rw [hP.lenAt_eq]; exact hG.1
+  have ht : t.val.length = g.lenAt j := by rw [hP.lenAt_eq]; exact hG.2.1
+  have ha := wellFormatted_toVec i s.val hs
+  have hb := wellFormatted_toVec j t.val ht
   refine decide_eq_true ((hP.accepts_iff i j _ _ ha hb).2 ⟨fun hij => ?_, ?_⟩)
   · rcases hst with hne | heq
     · exact absurd hij hne
     · rw [heq]
-  · rw [full_toVec i s.1 hs, full_toVec j t.1 ht]
+  · rw [full_toVec i s.val hs, full_toVec j t.val ht]
     exact hG
 
 /-- **A presentation of a game with no weight on its loops has the game's quantum value.** -/

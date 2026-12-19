@@ -53,7 +53,7 @@ theorem sum_comp_injective {κ ι F M : Type*} [Fintype κ] [DecidableEq κ]
       = Fintype.card ({c : ι // c ∉ Set.range e} → F) := by
     rw [← Fintype.card_subtype]
     refine Fintype.card_congr
-      { toFun := fun x c => x.1 c.1
+      { toFun := fun x c => x.val c.val
         invFun := fun z => ⟨fun c => if h : ∃ k, e k = c then y h.choose
           else z ⟨c, fun ⟨k, hk⟩ => h ⟨k, hk⟩⟩, ?_⟩
         left_inv := ?_
@@ -72,7 +72,7 @@ theorem sum_comp_injective {κ ι F M : Type*} [Fintype κ] [DecidableEq κ]
     · intro z
       funext c
       simp only
-      rw [dite_eq_right fun ⟨k, hk⟩ => c.2 ⟨k, hk⟩]
+      rw [dite_eq_right fun ⟨k, hk⟩ => c.property ⟨k, hk⟩]
   rw [hc, Fintype.card_fun, Fintype.card_subtype_compl, Set.card_range_of_injective he]
 
 end MIPRE.CL

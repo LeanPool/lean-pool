@@ -203,7 +203,7 @@ theorem finW_map_toN (s : ℕ) (L : List (Fin s × Bool)) : finW s (L.map (toN s
   induction L with
   | nil => rfl
   | cons x L ih =>
-    simp only [List.map_cons, finW, List.filterMap_cons, toN, x.1.2, dite_true,
+    simp only [List.map_cons, finW, List.filterMap_cons, toN, x.1.isLt, dite_true,
       Bool.not_not] at ih ⊢
     rw [ih]
 
@@ -220,10 +220,10 @@ theorem map_toN_invRev (s : ℕ) (L : List (Fin s × Bool)) :
 /-! ## Subgroups as sets of words -/
 
 /-- The words whose element of the free group lies in `H`. -/
-def wordEval (s : ℕ) (H : SubgroupSpace s) : WordSpace := fun u => H.1 (wordFG s u)
+def wordEval (s : ℕ) (H : SubgroupSpace s) : WordSpace := fun u => H.val (wordFG s u)
 
 theorem continuous_wordEval (s : ℕ) : Continuous (wordEval s) :=
-  continuous_pi fun u => (continuous_apply (wordFG s u)).comp continuous_subtype_val
+  continuous_pi fun u => (continuous_apply (wordFG s u)).comp continuous_subtypeVal
 
 theorem measurable_wordEval (s : ℕ) : Measurable (wordEval s) :=
   (continuous_wordEval s).measurable
@@ -235,7 +235,7 @@ def Good (s : ℕ) : Set WordSpace :=
     (∀ u₁ u₂ i c, s ≤ i → A (u₁ ++ (i, c) :: u₂) = A (u₁ ++ u₂))}
 
 theorem wordEval_mem_good {s : ℕ} (H : SubgroupSpace s) : wordEval s H ∈ Good s := by
-  obtain ⟨h1, h2⟩ := H.2
+  obtain ⟨h1, h2⟩ := H.property
   refine ⟨h1, fun u₁ u₂ i c => ?_, fun u v hu hv => ?_, fun u₁ u₂ i c hi => ?_⟩
   · simp only [wordEval, wordFG_append, wordFG_cons]
     have := letterFG_flip s (i, c)
@@ -302,7 +302,7 @@ theorem isSubgroupIndicator_evW (hA : A ∈ Good s) : IsSubgroupIndicator (evW s
     rw [e, toWordN, evW_mk hA, List.map_append, map_toN_invRev]
     exact hA.2.2.1 _ _ hv hw
 
-theorem evW_wordEval (H : SubgroupSpace s) : evW s (wordEval s H) = H.1 := by
+theorem evW_wordEval (H : SubgroupSpace s) : evW s (wordEval s H) = H.val := by
   funext g
   simp [evW, wordEval, wordFG_toWordN]
 
@@ -389,17 +389,17 @@ instance (s : ℕ) : Countable (FreeGroup (Fin s)) :=
 /-- The measurable structure of `Sub(F)` is the one induced from the indicators. -/
 theorem measurableSpace_subgroupSpace (s : ℕ) :
     instMeasurableSpaceSubgroupSpace s =
-      MeasurableSpace.comap (fun H : SubgroupSpace s => H.1)
+      MeasurableSpace.comap (fun H : SubgroupSpace s => H.val)
         (inferInstance : MeasurableSpace (FreeGroup (Fin s) → Bool)) := by
   change borel _ = _
   rw [BorelSpace.measurable_eq (α := FreeGroup (Fin s) → Bool)]
   exact borel_comap
 
 theorem measurable_to_subgroupSpace {X : Type*} [MeasurableSpace X] {s : ℕ}
-    {f : X → SubgroupSpace s} (hf : Measurable fun x => (f x).1) : Measurable f := by
+    {f : X → SubgroupSpace s} (hf : Measurable fun x => (f x).val) : Measurable f := by
   intro E hE
   have h := measurableSpace_subgroupSpace s
-  obtain ⟨E', hE', rfl⟩ : MeasurableSet[MeasurableSpace.comap (fun H : SubgroupSpace s => H.1)
+  obtain ⟨E', hE', rfl⟩ : MeasurableSet[MeasurableSpace.comap (fun H : SubgroupSpace s => H.val)
       (inferInstance : MeasurableSpace (FreeGroup (Fin s) → Bool))] E := h ▸ hE
   exact hf hE'
 
@@ -411,7 +411,7 @@ noncomputable def toSub (s : ℕ) (A : WordSpace) : SubgroupSpace s := by
     · exact isSubgroupIndicator_evW h
     · exact ⟨rfl, fun _ _ _ _ => rfl⟩⟩
 
-theorem toSub_of_good {s : ℕ} {A : WordSpace} (hA : A ∈ Good s) : (toSub s A).1 = evW s A := by
+theorem toSub_of_good {s : ℕ} {A : WordSpace} (hA : A ∈ Good s) : (toSub s A).val = evW s A := by
   simp [toSub, hA]
 
 theorem measurable_toSub (s : ℕ) : Measurable (toSub s) := by
@@ -464,13 +464,13 @@ theorem irs_of_good (T : SubgroupTestData) (ν : ProbabilityMeasure WordSpace)
         funext conj_one
       rw [this, Measure.map_id]
     | of x =>
-      have := hletter (x.val, false) x.2
+      have := hletter (x.val, false) x.isLt
       rwa [show letterFG s (x.val, false) = FreeGroup.of x by simp [letterFG,
-        show (x : ℕ) < s from x.2]] at this
+        show (x : ℕ) < s from x.isLt]] at this
     | inv_of x _ =>
-      have := hletter (x.val, true) x.2
+      have := hletter (x.val, true) x.isLt
       rwa [show letterFG s (x.val, true) = (FreeGroup.of x)⁻¹ by simp [letterFG,
-        show (x : ℕ) < s from x.2]] at this
+        show (x : ℕ) < s from x.isLt]] at this
     | mul x y hx hy =>
       have : (conj (x * y) : SubgroupSpace s → SubgroupSpace s) = conj x ∘ conj y :=
         funext (conj_mul x y)
@@ -482,7 +482,7 @@ theorem irs_of_good (T : SubgroupTestData) (ν : ProbabilityMeasure WordSpace)
       funext u
       simp only [Function.comp_apply, SubgroupTestData.subVal, toSub_of_good hA, id]
       exact evW_wordFG hA u
-    · exact continuous_pi fun u => (continuous_apply (wordFG s u)).comp continuous_subtype_val
+    · exact continuous_pi fun u => (continuous_apply (wordFG s u)).comp continuous_subtypeVal
 
 /-- The image of an IRS on sets of words is invariant under conjugation by the letters. -/
 theorem map_wordEval_conjW {s : ℕ} {μ : ProbabilityMeasure (SubgroupSpace s)} (hμ : μ ∈ IRS s)

@@ -41,7 +41,7 @@ noncomputable section
 namespace MIPRE.LIDT.Simul
 
 open Finset MIPRE.LIDT.CL
-open scoped MatrixOrder
+open scoped ComplexOrder MatrixOrder
 
 variable {𝒞 𝒜 ℬ : Type*} [Ring 𝒞] [StarRing 𝒞] [Algebra ℂ 𝒞] [Ring 𝒜] [StarRing 𝒜]
   [Algebra ℂ 𝒜] [Ring ℬ] [StarRing ℬ] [Algebra ℂ ℬ] [PartialOrder 𝒜] [StarOrderedRing 𝒜]

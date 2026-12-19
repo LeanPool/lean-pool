@@ -48,7 +48,7 @@ structure ObservableStrategy
   bob_isObservable : ∀ j, IsObservable (bobObs j)
   /-- Alice's observables commute within each equation. -/
   sameEquation_comm :
-    ∀ i, Pairwise (fun j k : G.V i ↦ Commute (aliceObs j.1) (aliceObs k.1))
+    ∀ i, Pairwise (fun j k : G.V i ↦ Commute (aliceObs j.val) (aliceObs k.val))
   /-- Every observable of Alice commutes with every observable of Bob. -/
   alice_bob_commute :
     ∀ j k, Commute (aliceObs j) (bobObs k)
@@ -115,7 +115,7 @@ structure BipartiteObservableStrategy
   isObservable : ∀ j, IsObservable (obs j)
   /-- Grid observables commute within each equation. -/
   sameEquation_comm :
-    ∀ i, Pairwise (fun j k : G.V i ↦ Commute (obs j.1) (obs k.1))
+    ∀ i, Pairwise (fun j k : G.V i ↦ Commute (obs j.val) (obs k.val))
 
 namespace BipartiteObservableStrategy
 

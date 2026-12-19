@@ -517,23 +517,7 @@ lemma fromHToG_SUS_context_avg_le_one
             dsimp [branchRhs]
             rw [← ev_add]
             apply congrArg (ev ψbi)
-            calc
-              leftTensor (ι₂ := ι)
-                (averagedSandwichByTypeSubMeas params family n τ).total *
-                  rightTensor (ι₁ := ι) family.averagedSubMeas.total +
-                leftTensor (ι₂ := ι)
-                  (averagedSandwichByTypeSubMeas params family n τ).total *
-                  rightTensor (ι₁ := ι) (1 - family.averagedSubMeas.total)
-                = leftTensor (ι₂ := ι)
-                    (averagedSandwichByTypeSubMeas params family n τ).total *
-                    (rightTensor (ι₁ := ι) family.averagedSubMeas.total +
-                      rightTensor (ι₁ := ι) (1 - family.averagedSubMeas.total)) := by
-                        rw [← mul_add]
-              _ = leftTensor (ι₂ := ι)
-                    (averagedSandwichByTypeSubMeas params family n τ).total *
-                    rightTensor (ι₁ := ι)
-                      (family.averagedSubMeas.total + (1 - family.averagedSubMeas.total)) := by
-                        rw [fromHToG_rightTensor_add]
+            rw [← mul_add, ← fromHToG_rightTensor_add]
     _ = ∑ τ : GHatType n,
           ev ψbi (leftTensor (ι₂ := ι)
             (averagedSandwichByTypeSubMeas params family n τ).total) := by

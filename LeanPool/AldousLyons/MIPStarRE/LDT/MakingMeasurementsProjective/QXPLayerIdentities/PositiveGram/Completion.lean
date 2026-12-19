@@ -57,7 +57,7 @@ private theorem exists_orthonormalBasis_extension_of_embedding
     change rowFull x = row (invRange x)
     change (if hj : (x : μ) ∈ Set.range e then row (invRange ⟨x, hj⟩) else 0) =
       row (invRange x)
-    rw [dite_eq_left x.2]
+    rw [dite_eq_left x.property]
   obtain ⟨b, hb⟩ :=
     Orthonormal.exists_orthonormalBasis_extension_of_card_eq
       (𝕜 := ℂ) (E := EuclideanSpace ℂ μ) (ι := μ)
@@ -110,8 +110,8 @@ theorem exists_unitaryGroup_with_positive_gram_spectrum_rows
           positiveGramSpectrumImageRows X Q hQ i r := by
   classical
   let row : {i : ι // 0 < hQ.eigenvalues i} → EuclideanSpace ℂ μ := fun i =>
-    ((1 / Real.sqrt (hQ.eigenvalues i.1) : ℝ) : ℂ) •
-      Matrix.toEuclideanLin X (hQ.eigenvectorBasis i.1)
+    ((1 / Real.sqrt (hQ.eigenvalues i.val) : ℝ) : ℂ) •
+      Matrix.toEuclideanLin X (hQ.eigenvectorBasis i.val)
   obtain ⟨U, hrows⟩ :=
     exists_unitaryGroup_rows_extending_orthonormal row
       (orthonormal_normalized_matrix_image_of_positive_gram_spectrum X Q hQ hgram) e
@@ -353,22 +353,22 @@ theorem positive_gram_polar_extension_mixed_eq_positive_rows
     Subtype.fintype (fun a : μ => ¬ a ∈ Set.range e)
   have hsplit :=
     Fintype.sum_subtype_add_sum_subtype (p := fun a : μ => a ∈ Set.range e) term
-  have hcomp : ∀ a : {a : μ // ¬ a ∈ Set.range e}, term a.1 = 0 := by
+  have hcomp : ∀ a : {a : μ // ¬ a ∈ Set.range e}, term a.val = 0 := by
     intro a
     simp [term, positive_gram_completion_left_unitary_mixed_column_eq_zero X Q
-      hQ hQ_pos hgram e U hU_left hU_rows a.1 a.2 r]
+      hQ hQ_pos hgram e U hU_left hU_rows a.val a.property r]
   let er :
       {i : ι // 0 < hQ.eigenvalues i} ≃ {a : μ // a ∈ Set.range e} :=
     Equiv.ofInjective e e.injective
   have hrange :
-      (∑ a : {a : μ // a ∈ Set.range e}, term a.1) =
+      (∑ a : {a : μ // a ∈ Set.range e}, term a.val) =
         ∑ i : {i : ι // 0 < hQ.eigenvalues i},
           (Xᴴ * (positiveGramSpectrumImageRows X Q hQ)ᵀ) r i *
             positiveGramSpectrumRightRows Q hQ i c := by
     have hreindex :
         (∑ i : {i : ι // 0 < hQ.eigenvalues i}, term (e i)) =
-          ∑ a : {a : μ // a ∈ Set.range e}, term a.1 := by
-      exact Fintype.sum_equiv er (fun i => term (e i)) (fun a => term a.1)
+          ∑ a : {a : μ // a ∈ Set.range e}, term a.val := by
+      exact Fintype.sum_equiv er (fun i => term (e i)) (fun a => term a.val)
         (fun _ => rfl)
     rw [← hreindex]
     refine Finset.sum_congr rfl ?_
@@ -382,9 +382,9 @@ theorem positive_gram_polar_extension_mixed_eq_positive_rows
             positiveGramSpectrumRightRows Q hQ i c := by
     calc
       (∑ a : μ, term a) =
-          (∑ a : {a : μ // a ∈ Set.range e}, term a.1) +
-            ∑ a : {a : μ // ¬ a ∈ Set.range e}, term a.1 := hsplit.symm
-      _ = ∑ a : {a : μ // a ∈ Set.range e}, term a.1 := by
+          (∑ a : {a : μ // a ∈ Set.range e}, term a.val) +
+            ∑ a : {a : μ // ¬ a ∈ Set.range e}, term a.val := hsplit.symm
+      _ = ∑ a : {a : μ // a ∈ Set.range e}, term a.val := by
             simp only [hcomp, Finset.sum_const_zero, add_zero]
       _ = ∑ i : {i : ι // 0 < hQ.eigenvalues i},
             (Xᴴ * (positiveGramSpectrumImageRows X Q hQ)ᵀ) r i *

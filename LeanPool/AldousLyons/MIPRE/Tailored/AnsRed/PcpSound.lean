@@ -125,19 +125,19 @@ theorem div_two_pow_div_two_pow (u a b : ℕ) : u / 2 ^ a / 2 ^ b = u / 2 ^ (a +
 theorem bitPt_comp_oA (u : ℕ) :
     (bitPt L.oW u : Fin L.oW → F) ∘ L.oA = bitPt L.ℓ (idxA (2 ^ L.ℓ) u) := by
   funext j
-  simp [bitPt, pt, PcpDims.oA, idxA, Nat.testBit_mod_two_pow, j.2]
+  simp [bitPt, pt, PcpDims.oA, idxA, Nat.testBit_mod_two_pow, j.isLt]
 
 theorem bitPt_comp_oB (u : ℕ) :
     (bitPt L.oW u : Fin L.oW → F) ∘ L.oB = bitPt L.ℓ (idxB (2 ^ L.ℓ) u) := by
   funext j
-  simp only [Function.comp_apply, bitPt, pt, PcpDims.oB, idxB, Nat.testBit_mod_two_pow, j.2,
+  simp only [Function.comp_apply, bitPt, pt, PcpDims.oB, idxB, Nat.testBit_mod_two_pow, j.isLt,
     decide_true, Bool.true_and, Nat.testBit_div_two_pow]
   rw [Nat.add_comm]
 
 theorem bitPt_comp_oL₀ (u : ℕ) :
     (bitPt L.oW u : Fin L.oW → F) ∘ L.oL 0 = bitPt L.dm (idx₁ (2 ^ L.ℓ) (2 ^ L.dm) u) := by
   funext j
-  simp only [Function.comp_apply, bitPt, pt, PcpDims.oL, idx₁, Nat.testBit_mod_two_pow, j.2,
+  simp only [Function.comp_apply, bitPt, pt, PcpDims.oL, idx₁, Nat.testBit_mod_two_pow, j.isLt,
     decide_true, Bool.true_and, div_two_pow_div_two_pow, Nat.testBit_div_two_pow]
   congr 2
   simp; omega
@@ -145,7 +145,7 @@ theorem bitPt_comp_oL₀ (u : ℕ) :
 theorem bitPt_comp_oL₁ (u : ℕ) :
     (bitPt L.oW u : Fin L.oW → F) ∘ L.oL 1 = bitPt L.dm (idx₂ (2 ^ L.ℓ) (2 ^ L.dm) u) := by
   funext j
-  simp only [Function.comp_apply, bitPt, pt, PcpDims.oL, idx₂, Nat.testBit_mod_two_pow, j.2,
+  simp only [Function.comp_apply, bitPt, pt, PcpDims.oL, idx₂, Nat.testBit_mod_two_pow, j.isLt,
     decide_true, Bool.true_and, div_two_pow_div_two_pow, Nat.testBit_div_two_pow]
   congr 2
   simp; omega
@@ -153,7 +153,7 @@ theorem bitPt_comp_oL₁ (u : ℕ) :
 theorem bitPt_comp_oL₂ (u : ℕ) :
     (bitPt L.oW u : Fin L.oW → F) ∘ L.oL 2 = bitPt L.dm (idx₃ (2 ^ L.ℓ) (2 ^ L.dm) u) := by
   funext j
-  simp only [Function.comp_apply, bitPt, pt, PcpDims.oL, idx₃, Nat.testBit_mod_two_pow, j.2,
+  simp only [Function.comp_apply, bitPt, pt, PcpDims.oL, idx₃, Nat.testBit_mod_two_pow, j.isLt,
     decide_true, Bool.true_and, div_two_pow_div_two_pow, Nat.testBit_div_two_pow]
   congr 2
   simp; omega
@@ -309,7 +309,7 @@ theorem pt_πA (hy : InputsAt y c) : (pt y L.πA : F) = ofBool ((c.l₁.var : �
 theorem pt_comp_vA (hy : InputsAt y c) :
     (pt y : Fin L.m → F) ∘ L.vA = bitPt L.ℓ ((c.l₁.var : ℕ) / 2) := by
   funext t
-  have ht := t.2
+  have ht := t.isLt
   simp only [Function.comp_apply, pt, bitPt, Nat.testBit_div_two]
   rw [hy _ (by rw [PcpDims.val_vA, nIn_eq]; omega), PcpDims.val_vA,
     getD_clauseInput6_one c (by omega), Nat.add_comm 1 (t : ℕ)]
@@ -321,7 +321,7 @@ theorem pt_πB (hy : InputsAt y c) : (pt y L.πB : F) = ofBool ((c.l₂.var : �
 theorem pt_comp_vB (hy : InputsAt y c) :
     (pt y : Fin L.m → F) ∘ L.vB = bitPt L.ℓ ((c.l₂.var : ℕ) / 2) := by
   funext t
-  have ht := t.2
+  have ht := t.isLt
   simp only [Function.comp_apply, pt, bitPt, Nat.testBit_div_two]
   rw [hy _ (by rw [PcpDims.val_vB, nIn_eq]; omega), PcpDims.val_vB,
     getD_clauseInput6_two c (t := t + 1) (by omega) (by omega)]
@@ -333,7 +333,7 @@ theorem pt_πC (hy : InputsAt y c) : (pt y L.πC : F) = ofBool ((c.l₃.var : �
 theorem pt_comp_vO (hy : InputsAt y c) :
     (pt y : Fin L.m → F) ∘ L.vO = bitPt L.oW ((c.l₃.var : ℕ) / 2) := by
   funext t
-  have ht := t.2
+  have ht := t.isLt
   simp only [Function.comp_apply, pt, bitPt, Nat.testBit_div_two]
   rw [hy _ (by rw [PcpDims.val_vO, nIn_eq]; omega), PcpDims.val_vO,
     getD_clauseInput6_three c (t := t + 1) (by omega) (by omega)]
@@ -347,8 +347,8 @@ def wPos (c : PcpClause L) (k : Fin 3) : Bool := ![c.l₄.pos, c.l₅.pos, c.l�
 theorem pt_comp_vW (hy : InputsAt y c) (k : Fin 3) :
     (pt y : Fin L.m → F) ∘ L.vW k = bitPt L.r (wVar c k) := by
   funext t
-  have ht := t.2
-  have hk := k.2
+  have ht := t.isLt
+  have hk := k.isLt
   have hkr : k * L.r + t < 3 * L.r := by nlinarith
   simp only [Function.comp_apply, pt, bitPt]
   rw [hy _ (by rw [PcpDims.val_vW, nIn_eq]; omega), PcpDims.val_vW]
@@ -360,7 +360,7 @@ theorem pt_comp_vW (hy : InputsAt y c) (k : Fin 3) :
 
 theorem pt_sgn (hy : InputsAt y c) (k : Fin 6) :
     (pt y (L.sgn k) : F) = ofBool ((sgns6 c).getD k false) := by
-  have hk := k.2
+  have hk := k.isLt
   rw [pt, hy _ (by rw [PcpDims.val_sgn, nIn_eq]; omega), PcpDims.val_sgn]
   exact congrArg ofBool (getD_clauseInput6_sgn c (by omega))
 

@@ -67,7 +67,7 @@ noncomputable section
 namespace MIPRE.QLD
 
 open Finset Matrix MIPRE MIPRE.LIDT MIPRE.LIDT.CL
-open scoped Kronecker ComplexOrder MatrixOrder
+open scoped Kronecker ComplexOrder
 
 /-! ## Affine maps of the line parameter -/
 

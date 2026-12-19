@@ -98,8 +98,8 @@ lemma IsProj.eigenvalues_zero_or_one (P : Op ι) (hP : IsProj P) (i : ι) :
 nonzero eigenvalue. For a projector these are exactly the `1`-eigenvectors. -/
 lemma IsProj.eq_sum_nonzero_eigenvector_projectors (P : Op ι) (hP : IsProj P) :
     P = ∑ i : {i // hP.isSelfAdjoint.isHermitian.eigenvalues i ≠ 0},
-      Matrix.vecMulVec ((hP.isSelfAdjoint.isHermitian.eigenvectorBasis i.1).ofLp)
-        (star ((hP.isSelfAdjoint.isHermitian.eigenvectorBasis i.1).ofLp)) := by
+      Matrix.vecMulVec ((hP.isSelfAdjoint.isHermitian.eigenvectorBasis i.val).ofLp)
+        (star ((hP.isSelfAdjoint.isHermitian.eigenvectorBasis i.val).ofLp)) := by
   classical
   let p : ι → Prop := fun i => hP.isSelfAdjoint.isHermitian.eigenvalues i ≠ 0
   let E : ι → Op ι := fun i =>
@@ -114,7 +114,7 @@ lemma IsProj.eq_sum_nonzero_eigenvector_projectors (P : Op ι) (hP : IsProj P) :
           rcases hP.eigenvalues_zero_or_one P i with hzero | hone
           · simp [p, E, hzero]
           · simp [p, E, hone]
-    _ = ∑ i : {i // p i}, E i.1 := by
+    _ = ∑ i : {i // p i}, E i.val := by
           rw [← Finset.sum_filter]
           rw [← Finset.sum_subtype_eq_sum_filter]
           simp [p]
@@ -345,20 +345,20 @@ noncomputable def IsProj.rangeONB (P : Op ι) (hP : IsProj P) :
   classical
   let e := hP.nonzeroEigenEquivFinRank P
   let vec : Fin P.rank → ι → ℂ := fun i =>
-    (hP.isSelfAdjoint.isHermitian.eigenvectorBasis (e.symm i).1).ofLp
+    (hP.isSelfAdjoint.isHermitian.eigenvectorBasis (e.symm i).val).ofLp
   refine
     { vec := vec
       orthonormal := ?_
       decomposition := ?_ }
   · intro i j
-    have hindex : ((e.symm i).1 = (e.symm j).1) ↔ i = j := by
+    have hindex : ((e.symm i).val = (e.symm j).val) ↔ i = j := by
       constructor
       · intro h
         exact (EquivLike.injective e.symm) (Subtype.ext h)
       · intro h
         simp [h]
     have horth := orthonormal_iff_ite.mp hP.isSelfAdjoint.isHermitian.eigenvectorBasis.orthonormal
-      (e.symm i).1 (e.symm j).1
+      (e.symm i).val (e.symm j).val
     simpa [vec, EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm, hindex] using
       horth
   · have hdecomp := hP.eq_sum_nonzero_eigenvector_projectors P
@@ -366,8 +366,8 @@ noncomputable def IsProj.rangeONB (P : Op ι) (hP : IsProj P) :
       (hdecomp.trans
         ((e.symm.sum_comp
           fun i : {i : ι // hP.isSelfAdjoint.isHermitian.eigenvalues i ≠ 0} =>
-            Matrix.vecMulVec ((hP.isSelfAdjoint.isHermitian.eigenvectorBasis i.1).ofLp)
-              (star ((hP.isSelfAdjoint.isHermitian.eigenvectorBasis i.1).ofLp))).symm))
+            Matrix.vecMulVec ((hP.isSelfAdjoint.isHermitian.eigenvectorBasis i.val).ofLp)
+              (star ((hP.isSelfAdjoint.isHermitian.eigenvectorBasis i.val).ofLp))).symm))
 
 end
 

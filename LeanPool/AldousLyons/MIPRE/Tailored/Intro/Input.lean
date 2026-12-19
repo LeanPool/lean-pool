@@ -38,7 +38,7 @@ theorem encObs_ansProj (x : X) (hT : G.len x ≤ T) (enc : Verifier.Answers T �
     encObs (S.ansProj T x) enc i = pvmObs (S.proj x) fun v => bitSign (enc (ofVec hT v) i) := by
   rw [encObs, pvmObs, pvmObs]
   have h : ∀ a : Verifier.Answers T, bitSign (enc a i) • S.ansProj T x a =
-      if a.1.length = G.len x then
+      if a.val.length = G.len x then
         bitSign (enc (ofVec hT (bitVec (G.len x) a)) i) • S.proj x (bitVec (G.len x) a) else 0 := by
     intro a
     unfold ansProj

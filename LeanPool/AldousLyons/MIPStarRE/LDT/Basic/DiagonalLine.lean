@@ -184,7 +184,7 @@ def appendAtHeight (params : Parameters) [FieldModel params.q]
            direction := appendPoint params direction zeroCoord } : DiagonalLine params.next)
       congr
       funext i
-      by_cases hi : i.1 < params.m
+      by_cases hi : i.val < params.m
       · simp only [appendPoint, addPoint, smulPoint, addCoord, mulCoord, hi, ↓reduceDIte]
         rfl
       · simp only [appendPoint, hi, ↓reduceDIte, addPoint, addCoord, smulPoint, mulCoord,

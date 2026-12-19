@@ -139,13 +139,13 @@ lemma ldSandwichLineOnePointPrefixOriginalFamily_outcome_some
         if Option.map (fun g : Polynomial params => g q.1)
             (gs ⟨i, Nat.lt_succ_self i⟩) = some a then
           let half := gHatHalfProductOutcomeOperator params family (i + 1)
-            (fun j => q.2 ⟨j.1, by omega⟩) gs
+            (fun j => q.2 ⟨j.val, by omega⟩) gs
           half * halfᴴ
         else
           0 := by
   simpa [ldSandwichLineOnePointPrefixOriginalFamily] using
     gHatSandwichFamily_restrict_eval_outcome_some
-      params family (fun j => q.2 ⟨j.1, by omega⟩)
+      params family (fun j => q.2 ⟨j.val, by omega⟩)
       ⟨i, Nat.lt_succ_self i⟩ q.1 a
 
 /-- Outcome expansion for the selected-first prefix family at a concrete field value. -/
@@ -159,7 +159,7 @@ lemma ldSandwichLineOnePointPrefixMovedFamily_outcome_some
     (ldSandwichLineOnePointPrefixMovedFamily params family hi q).outcome (some a) =
       ∑ gs : GHatTupleOutcome params (i + 1),
         if Option.map (fun g : Polynomial params => g q.1) (gs 0) = some a then
-          let xsTail : PointTuple params i := fun j => q.2 ⟨j.1, by omega⟩
+          let xsTail : PointTuple params i := fun j => q.2 ⟨j.val, by omega⟩
           let xs : PointTuple params (i + 1) := Fin.cons (q.2 ⟨i, hi⟩) xsTail
           let half := gHatHalfProductOutcomeOperator params family (i + 1) xs gs
           half * halfᴴ
@@ -167,7 +167,7 @@ lemma ldSandwichLineOnePointPrefixMovedFamily_outcome_some
           0 := by
   simpa [ldSandwichLineOnePointPrefixMovedFamily] using
     gHatSandwichFamily_restrict_eval_outcome_some
-      params family (Fin.cons (q.2 ⟨i, hi⟩) (fun j => q.2 ⟨j.1, by omega⟩))
+      params family (Fin.cons (q.2 ⟨i, hi⟩) (fun j => q.2 ⟨j.val, by omega⟩))
       0 q.1 a
 
 /-- The full one-point left family has no `none` outcome: the selected coordinate is
@@ -226,8 +226,8 @@ lemma ldSandwichLineOnePointLeftFamily_drop_last_outcome_some
     ((ldSandwichLineOnePointLeftFamily params strategy family (n + 1) i) q).outcome
         (some a) =
       ((ldSandwichLineOnePointLeftFamily params strategy family n i)
-        (q.1, fun j => q.2 ⟨j.1, by omega⟩)).outcome (some a) := by
-  let qPrefix : SandwichedLineQuestion params n := (q.1, fun j => q.2 ⟨j.1, by omega⟩)
+        (q.1, fun j => q.2 ⟨j.val, by omega⟩)).outcome (some a) := by
+  let qPrefix : SandwichedLineQuestion params n := (q.1, fun j => q.2 ⟨j.val, by omega⟩)
   have hiFull : i < n + 1 := by omega
   rw [ldSandwichLineOnePointLeftFamily_outcome_some params strategy family hiFull q a]
   rw [ldSandwichLineOnePointLeftFamily_outcome_some params strategy family hi qPrefix a]
@@ -347,7 +347,7 @@ lemma ldSandwichLineOnePointLeftFamily_eq_prefixOriginal
           (params := params) (strategy := strategy) (family := family) hiPrefix
         funext q
         let qPrefix : SandwichedLineQuestion params n :=
-          (q.1, fun j => q.2 ⟨j.1, by omega⟩)
+          (q.1, fun j => q.2 ⟨j.val, by omega⟩)
         have hpref :
             ldSandwichLineOnePointPrefixOriginalFamily params family hiPrefix qPrefix =
               ldSandwichLineOnePointPrefixOriginalFamily params family hi q := by

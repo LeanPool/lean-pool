@@ -54,7 +54,7 @@ noncomputable def commuteGHalfSandwichMoveBackChainFamily
   | i =>
       commuteGHalfSandwichSecondSliceLiftFamily params family r
         ((commuteGHalfSandwichMoveChainFamily params family r)
-          ⟨r - i.1, by omega⟩)
+          ⟨r - i.val, by omega⟩)
 
 lemma commuteGHalfSandwich_secondSliceLift_moveFamily_eq_swappedFrontMoveStepMid
     (params : Parameters) [FieldModel params.q]
@@ -173,7 +173,7 @@ lemma commuteGHalfSandwich_commute_to_moveBackChainFamily_zero
             (commuteGHalfSandwichSecondSliceLiftFamily params family r
               (commuteGHalfSandwichMoveFamily params family r) q).outcome ogs := by
         let G := (gHatIdxMeas params family q.2.1).outcome ogs.2.1
-        have hidx : (⟨r - (0 : Fin (r + 1)).1, by omega⟩ : Fin (r + 1)) =
+        have hidx : (⟨r - (0 : Fin (r + 1)).val, by omega⟩ : Fin (r + 1)) =
             Fin.last r := by
           ext
           simp
@@ -181,7 +181,7 @@ lemma commuteGHalfSandwich_commute_to_moveBackChainFamily_zero
           (commuteGHalfSandwichMoveBackChainFamily params family r 0 q).outcome ogs
             = leftTensor (ι₂ := ι) G *
                 (commuteGHalfSandwichMoveChainFamily params family r
-                  (⟨r - (0 : Fin (r + 1)).1, by omega⟩ : Fin (r + 1)) q').outcome
+                  (⟨r - (0 : Fin (r + 1)).val, by omega⟩ : Fin (r + 1)) q').outcome
                   ogs' := by
                   simp [commuteGHalfSandwichMoveBackChainFamily,
                     commuteGHalfSandwichSecondSliceLiftFamily, q', ogs', G]
@@ -222,7 +222,7 @@ lemma commuteGHalfSandwich_moveBackChainFamily_zero_eq_secondSliceLift_moveFamil
   let ogs' : MoveO params r :=
     (ogs.1, ogs.2.2 0, gHatTupleOutcomeTail ogs.2.2)
   let G := (gHatIdxMeas params family q.2.1).outcome ogs.2.1
-  have hidx : (⟨r - (0 : Fin (r + 1)).1, by omega⟩ : Fin (r + 1)) =
+  have hidx : (⟨r - (0 : Fin (r + 1)).val, by omega⟩ : Fin (r + 1)) =
       Fin.last r := by
     ext
     simp
@@ -230,7 +230,7 @@ lemma commuteGHalfSandwich_moveBackChainFamily_zero_eq_secondSliceLift_moveFamil
     (commuteGHalfSandwichMoveBackChainFamily params family r 0 q).outcome ogs
       = leftTensor (ι₂ := ι) G *
           (commuteGHalfSandwichMoveChainFamily params family r
-            (⟨r - (0 : Fin (r + 1)).1, by omega⟩ : Fin (r + 1)) q').outcome ogs' := by
+            (⟨r - (0 : Fin (r + 1)).val, by omega⟩ : Fin (r + 1)) q').outcome ogs' := by
             simp [commuteGHalfSandwichMoveBackChainFamily,
               commuteGHalfSandwichSecondSliceLiftFamily, q', ogs', G]
     _ = leftTensor (ι₂ := ι) G *

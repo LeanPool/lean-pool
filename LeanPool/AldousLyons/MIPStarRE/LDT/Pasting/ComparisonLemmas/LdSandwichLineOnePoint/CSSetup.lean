@@ -216,9 +216,9 @@ noncomputable def ldSandwichLineOnePointPrefixAfterFirstCSOutcomeSum
       | none => 0
       | some a =>
           let orderedHalf := gHatHalfProductOutcomeOperator params family (i + 1)
-            (fun j => q.2 ⟨j.1, by omega⟩) gs
+            (fun j => q.2 ⟨j.val, by omega⟩) gs
           let rotatedHalf := gHatHalfProductOutcomeOperator params family (i + 1)
-            ((pointTupleLastFrontEquiv params i) (fun j => q.2 ⟨j.1, by omega⟩))
+            ((pointTupleLastFrontEquiv params i) (fun j => q.2 ⟨j.val, by omega⟩))
             ((gHatTupleOutcomeLastFrontEquiv params i) gs)
           ev strategy.state
             (opTensor (rotatedHalf * orderedHalfᴴ)
@@ -309,7 +309,7 @@ noncomputable def ldSandwichLineOnePointCSOrderedHalf
     (q : SandwichedLineQuestion params k)
     (gs : GHatTupleOutcome params (i + 1)) : MIPStarRE.Quantum.Op ι :=
   gHatHalfProductOutcomeOperator params family (i + 1)
-    (fun j => q.2 ⟨j.1, by omega⟩) gs
+    (fun j => q.2 ⟨j.val, by omega⟩) gs
 
 /-- Rotated half-product appearing after moving the selected slice to the front. -/
 noncomputable def ldSandwichLineOnePointCSRotatedHalf
@@ -319,7 +319,7 @@ noncomputable def ldSandwichLineOnePointCSRotatedHalf
     (q : SandwichedLineQuestion params k)
     (gs : GHatTupleOutcome params (i + 1)) : MIPStarRE.Quantum.Op ι :=
   gHatHalfProductOutcomeOperator params family (i + 1)
-    ((pointTupleLastFrontEquiv params i) (fun j => q.2 ⟨j.1, by omega⟩))
+    ((pointTupleLastFrontEquiv params i) (fun j => q.2 ⟨j.val, by omega⟩))
     ((gHatTupleOutcomeLastFrontEquiv params i) gs)
 
 /-- Right-hand complement selected by the completed polynomial outcome. -/
@@ -387,10 +387,10 @@ noncomputable def ldSandwichLineOnePointAdjointRawLeftFamily
   fun q =>
     { outcome := fun gs =>
         (gHatHalfSandwichLeft params family (i + 1)
-          ((pointTupleLastReverseEquiv params i) (fun j => q.2 ⟨j.1, by omega⟩))).outcome
+          ((pointTupleLastReverseEquiv params i) (fun j => q.2 ⟨j.val, by omega⟩))).outcome
           ((gHatTupleOutcomeLastReverseEquiv params i) gs)
       total := (gHatHalfSandwichLeft params family (i + 1)
-        ((pointTupleLastReverseEquiv params i) (fun j => q.2 ⟨j.1, by omega⟩))).total }
+        ((pointTupleLastReverseEquiv params i) (fun j => q.2 ⟨j.val, by omega⟩))).total }
 
 /-- Raw right family for the adjoint-oriented CS input, indexed by original outcomes. -/
 noncomputable def ldSandwichLineOnePointAdjointRawRightFamily
@@ -401,10 +401,10 @@ noncomputable def ldSandwichLineOnePointAdjointRawRightFamily
   fun q =>
     { outcome := fun gs =>
         (gHatHalfSandwichRight params family (i + 1)
-          ((pointTupleLastReverseEquiv params i) (fun j => q.2 ⟨j.1, by omega⟩))).outcome
+          ((pointTupleLastReverseEquiv params i) (fun j => q.2 ⟨j.val, by omega⟩))).outcome
           ((gHatTupleOutcomeLastReverseEquiv params i) gs)
       total := (gHatHalfSandwichRight params family (i + 1)
-        ((pointTupleLastReverseEquiv params i) (fun j => q.2 ⟨j.1, by omega⟩))).total }
+        ((pointTupleLastReverseEquiv params i) (fun j => q.2 ⟨j.val, by omega⟩))).total }
 
 /-- Raw commutation after last-reverse reindexing, lifted to sandwiched-line questions. -/
 lemma ldSandwichLineOnePoint_adjointRawCommutation_originalOutcome
@@ -421,7 +421,7 @@ lemma ldSandwichLineOnePoint_adjointRawCommutation_originalOutcome
       (ldSandwichLineOnePointAdjointRawLeftFamily params family hi)
       (ldSandwichLineOnePointAdjointRawRightFamily params family hi)
       (commuteGHalfSandwichError params gamma zeta (i + 1)) := by
-  let Rest := Point params × ({j : Fin k // i < j.1} → Fq params)
+  let Rest := Point params × ({j : Fin k // i < j.val} → Fq params)
   let A : IdxOpFamily (PointTuple params (i + 1))
       (GHatTupleOutcome params (i + 1)) (ι × ι) :=
     fun xs =>
@@ -476,7 +476,7 @@ lemma ldSandwichLineOnePoint_adjointRawCommutation_originalOutcome
       intro q gs
       have hprefix :
           ((sandwichedLineQuestionPrefixFstEquiv params hi q).1) =
-            (fun j : Fin (i + 1) => q.2 ⟨j.1, by omega⟩) := by
+            (fun j : Fin (i + 1) => q.2 ⟨j.val, by omega⟩) := by
         funext j
         simp [sandwichedLineQuestionPrefixFstEquiv,
           sandwichedLineQuestionPrefixEquiv, prodPrefixReassocEquiv]
@@ -486,7 +486,7 @@ lemma ldSandwichLineOnePoint_adjointRawCommutation_originalOutcome
       intro q gs
       have hprefix :
           ((sandwichedLineQuestionPrefixFstEquiv params hi q).1) =
-            (fun j : Fin (i + 1) => q.2 ⟨j.1, by omega⟩) := by
+            (fun j : Fin (i + 1) => q.2 ⟨j.val, by omega⟩) := by
         funext j
         simp [sandwichedLineQuestionPrefixFstEquiv,
           sandwichedLineQuestionPrefixEquiv, prodPrefixReassocEquiv]

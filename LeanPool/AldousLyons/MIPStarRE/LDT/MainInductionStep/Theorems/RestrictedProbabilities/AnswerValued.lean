@@ -362,14 +362,14 @@ private lemma answerSuccessorRestrictedDiagonalSampleError_eq
       appendPoint params (extendRestrictedDirection j s.2) zeroCoord =
         extendRestrictedDirection (params := params.next) (embedCoord params j) s.2 := by
     funext k
-    by_cases hkm : k.1 < params.m
-    · by_cases hk : k.1 ≤ j.1
+    by_cases hkm : k.val < params.m
+    · by_cases hk : k.val ≤ j.val
       · simp [appendPoint, extendRestrictedDirection, embedCoord, hkm, hk]
       · simp [appendPoint, extendRestrictedDirection, embedCoord, hkm, hk]
         rfl
-    · have hnotle : ¬ k.1 ≤ j.1 := by
+    · have hnotle : ¬ k.val ≤ j.val := by
           intro hk
-          exact hkm (lt_of_le_of_lt hk j.2)
+          exact hkm (lt_of_le_of_lt hk j.isLt)
       simp [appendPoint, extendRestrictedDirection, embedCoord, hkm, hnotle]
       rfl
   have hline :

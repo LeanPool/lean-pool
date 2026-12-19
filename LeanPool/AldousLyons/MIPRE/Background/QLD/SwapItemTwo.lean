@@ -124,7 +124,7 @@ theorem toMv_coeffTable (p : MvPolynomial (Fin m) F)
       intro h
       apply hs
       intro i
-      rw [← h, expFinsupp_apply]
+      rw [h, expFinsupp_apply]
       exact Nat.lt_succ_iff.mp (e i).isLt
     rw [h0]
     by_contra h

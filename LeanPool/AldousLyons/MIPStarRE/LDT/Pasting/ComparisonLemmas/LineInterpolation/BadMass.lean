@@ -332,7 +332,9 @@ lemma qBipartiteConsDefect_eq_sum_singleOutcome
           (singleOutcomeRightSubMeas B.toSubMeas a0) := by
     exact Finset.sum_nonneg fun a0 _ =>
       qBipartiteConsDefect_nonneg ψ _ _
-  rw [qBipartiteConsDefect, hdecomp, max_eq_right hnonneg]
+  rw [qBipartiteConsDefect]
+  dsimp only
+  rw [hdecomp, max_eq_right hnonneg]
 
 /-- The mass of the inconsistent outcomes in the comparison with Bob. -/
 noncomputable def hBConsistencyBadMass
@@ -359,7 +361,7 @@ noncomputable def ldSandwichLineOnePointRightMeasurement
     (family : IdxPolyFamily params ι)
     {k : ℕ} (i : Fin k) (q : SandwichedLineQuestion params k) :
     Measurement (Option (Fq params)) ι where
-  toSubMeas := ((ldSandwichLineOnePointRightFamily params strategy family k i.1) q)
+  toSubMeas := ((ldSandwichLineOnePointRightFamily params strategy family k i.val) q)
   total_eq_one :=
     (strategy.axisParallelMeasurement
       { base := appendPoint params q.1 zeroCoord
@@ -376,7 +378,7 @@ lemma ldSandwichLineOnePointRightMeasurement_outcome_some_eq_sum
           (verticalLineMeasurementFamily params strategy q.1).outcome f
         else 0 := by
   simp [ldSandwichLineOnePointRightMeasurement, ldSandwichLineOnePointRightFamily,
-    postprocess, i.2, Finset.sum_filter]
+    postprocess, i.isLt, Finset.sum_filter]
 
 lemma grouped_coordinate_mismatch_le_left_falseOutcome
     (params : Parameters) [FieldModel params.q]
@@ -390,11 +392,11 @@ lemma grouped_coordinate_mismatch_le_left_falseOutcome
       else 0)
     ≤
     (postprocess
-      ((ldSandwichLineOnePointLeftFamily params strategy family k i.1) (u, xs))
+      ((ldSandwichLineOnePointLeftFamily params strategy family k i.val) (u, xs))
       (fun o => decide (o = some a))).outcome false := by
   have hrewrite :
       (postprocess
-        ((ldSandwichLineOnePointLeftFamily params strategy family k i.1) (u, xs))
+        ((ldSandwichLineOnePointLeftFamily params strategy family k i.val) (u, xs))
         (fun o => decide (o = some a))).outcome false =
         ∑ gs : GHatTupleOutcome params k,
           if Option.map (fun g : Polynomial params => g u) (gs i) ≠ some a then
@@ -402,7 +404,7 @@ lemma grouped_coordinate_mismatch_le_left_falseOutcome
               (fun gs => (gs i).isSome = true)).outcome gs
           else 0 := by
     rw [ldSandwichLineOnePointLeftFamily, postprocess_postprocess]
-    simp [postprocess, Function.comp, i.2, Finset.sum_filter]
+    simp [postprocess, Function.comp, i.isLt, Finset.sum_filter]
   rw [hrewrite]
   refine Finset.sum_le_sum ?_
   intro gs _
@@ -446,10 +448,10 @@ lemma hBConsistencyCoordMass_le_linePointDefect
             else 0)
           ((verticalLineMeasurementFamily params strategy u).outcome f)))
       ≤ qBipartiteConsDefect strategy.state
-          ((ldSandwichLineOnePointLeftFamily params strategy family k i.1) (u, xs))
-          ((ldSandwichLineOnePointRightFamily params strategy family k i.1) (u, xs)) := by
+          ((ldSandwichLineOnePointLeftFamily params strategy family k i.val) (u, xs))
+          ((ldSandwichLineOnePointRightFamily params strategy family k i.val) (u, xs)) := by
   let q : SandwichedLineQuestion params k := (u, xs)
-  let A := ((ldSandwichLineOnePointLeftFamily params strategy family k i.1) q)
+  let A := ((ldSandwichLineOnePointLeftFamily params strategy family k i.val) q)
   let Bm := ldSandwichLineOnePointRightMeasurement params strategy family i q
   let leftFalse : Fq params → MIPStarRE.Quantum.Op ι := fun a =>
     (postprocess A (fun o => decide (o = some a))).outcome false
@@ -557,8 +559,8 @@ lemma hBConsistencyCoordMass_le_linePointDefect
   have hdefect_expand :
       qBipartiteConsDefect strategy.state A Bm.toSubMeas =
         qBipartiteConsDefect strategy.state
-          ((ldSandwichLineOnePointLeftFamily params strategy family k i.1) q)
-          ((ldSandwichLineOnePointRightFamily params strategy family k i.1) q) := by
+          ((ldSandwichLineOnePointLeftFamily params strategy family k i.val) q)
+          ((ldSandwichLineOnePointRightFamily params strategy family k i.val) q) := by
     rfl
   calc
     (∑ f : AxisLinePolynomial params.next,
@@ -595,8 +597,8 @@ lemma hBConsistencyCoordMass_le_linePointDefect
               qBipartiteConsDefect_nonneg strategy.state _ _
             linarith
     _ = qBipartiteConsDefect strategy.state
-          ((ldSandwichLineOnePointLeftFamily params strategy family k i.1) q)
-          ((ldSandwichLineOnePointRightFamily params strategy family k i.1) q) := hdefect_expand
+          ((ldSandwichLineOnePointLeftFamily params strategy family k i.val) q)
+          ((ldSandwichLineOnePointRightFamily params strategy family k i.val) q) := hdefect_expand
 
 lemma hBConsistencyBadMass_le_linePointDefectSum
     (params : Parameters) [FieldModel params.q]
@@ -606,8 +608,8 @@ lemma hBConsistencyBadMass_le_linePointDefectSum
     hBConsistencyBadMass params strategy family u xs
       ≤ ∑ i : Fin k,
           qBipartiteConsDefect strategy.state
-            ((ldSandwichLineOnePointLeftFamily params strategy family k i.1) (u, xs))
-            ((ldSandwichLineOnePointRightFamily params strategy family k i.1) (u, xs)) := by
+            ((ldSandwichLineOnePointLeftFamily params strategy family k i.val) (u, xs))
+            ((ldSandwichLineOnePointRightFamily params strategy family k i.val) (u, xs)) := by
   calc
     hBConsistencyBadMass params strategy family u xs
       ≤ ∑ f : AxisLinePolynomial params.next,
@@ -641,8 +643,8 @@ lemma hBConsistencyBadMass_le_linePointDefectSum
             rw [opTensor_sum_left_finset, ev_finset_sum]
     _ ≤ ∑ i : Fin k,
           qBipartiteConsDefect strategy.state
-            ((ldSandwichLineOnePointLeftFamily params strategy family k i.1) (u, xs))
-            ((ldSandwichLineOnePointRightFamily params strategy family k i.1) (u, xs)) := by
+            ((ldSandwichLineOnePointLeftFamily params strategy family k i.val) (u, xs))
+            ((ldSandwichLineOnePointRightFamily params strategy family k i.val) (u, xs)) := by
             refine Finset.sum_le_sum ?_
             intro i _
             exact hBConsistencyCoordMass_le_linePointDefect params strategy family u xs i

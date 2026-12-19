@@ -46,7 +46,7 @@ open Classical in
 /-- **The decoder**: the answer of length at most `B'` whose answer vector a polynomial's Boolean
 values are, where there is one. -/
 def decAns (g : MvPolynomial (Fin P.m) (Fq P hk)) : Verifier.Answers B' :=
-  if h : ∃ a : Verifier.Answers B', coded g = answerVec (Fq P hk) P.m a.1 then h.choose
+  if h : ∃ a : Verifier.Answers B', coded g = answerVec (Fq P hk) P.m a.val then h.choose
   else default
 
 /-- **The decoder returns the answer a polynomial encodes**, when answers of length `B'` fit in
@@ -54,12 +54,12 @@ the first half of the `2^m` positions. -/
 theorem decAns_eq (h2 : 2 * B' ≤ 2 ^ P.m) {g : MvPolynomial (Fin P.m) (Fq P hk)} {a : BitStr}
     (ha : a.length ≤ B') (hg : coded g = answerVec (Fq P hk) P.m a) :
     decAns P hk B' g = ⟨a, ha⟩ := by
-  have hex : ∃ a' : Verifier.Answers B', coded g = answerVec (Fq P hk) P.m a'.1 :=
+  have hex : ∃ a' : Verifier.Answers B', coded g = answerVec (Fq P hk) P.m a'.val :=
     ⟨⟨a, ha⟩, hg⟩
   rw [decAns, dite_eq_left hex]
-  have h' := hex.choose.2
+  have h' := hex.choose.property
   apply Subtype.ext
-  change hex.choose.1 = a
+  change hex.choose.val = a
   exact answerVec_injective P.m (by omega) (by omega) (hex.choose_spec.symm.trans hg)
 
 end Decode

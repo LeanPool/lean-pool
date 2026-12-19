@@ -43,7 +43,7 @@ def subspaceTrace (S : Submodule F (Fin n → F)) (c : Fin n → F) :
 
 omit [DecidableEq F] [Fintype F] in
 @[simp] theorem subspaceTrace_apply (S : Submodule F (Fin n → F)) (c : Fin n → F) (v : S) :
-    subspaceTrace S c v = trDot v.1 c := rfl
+    subspaceTrace S c v = trDot v.val c := rfl
 
 omit [DecidableEq F] [Fintype F] in
 /-- The trace annihilator of an `F`-subspace is its ordinary dot-product perpendicular. -/
@@ -61,19 +61,19 @@ theorem subspaceTrace_eq_zero_iff [Finite F] (S : Submodule F (Fin n → F)) (c 
     simpa only [subspaceTrace_apply, LinearMap.zero_apply, trDot_smul] using he
   · intro h
     ext v
-    change Algebra.trace (ZMod 2) F (∑ i, v.1 i * c i) = 0
-    rw [h v.1 v.2, map_zero]
+    change Algebra.trace (ZMod 2) F (∑ i, v.val i * c i) = 0
+    rw [h v.val v.property, map_zero]
 
 omit [DecidableEq F] in
 /-- Character cancellation on a subspace. -/
 theorem sum_subspace_sign (S : Submodule F (Fin n → F)) (c : Fin n → F) :
     (open scoped Classical in
-      (∑ v : S, sgn (trDot v.1 c)) = if c ∈ CL.perp S then (Fintype.card S : ℂ) else 0) := by
+      (∑ v : S, sgn (trDot v.val c)) = if c ∈ CL.perp S then (Fintype.card S : ℂ) else 0) := by
   classical
   by_cases hc : c ∈ CL.perp S
   · rw [ite_eq_left hc]
     have hzero := (subspaceTrace_eq_zero_iff S c).mpr hc
-    have he (v : S) : trDot v.1 c = 0 := LinearMap.congr_fun hzero v
+    have he (v : S) : trDot v.val c = 0 := LinearMap.congr_fun hzero v
     simp only [he, sgn_zero, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one]
   · rw [ite_eq_right hc]
     exact sum_sgn_linear (subspaceTrace S c) (mt (subspaceTrace_eq_zero_iff S c).mp hc)
@@ -129,7 +129,7 @@ theorem linear_measurement_fourier_inverse
     (w : (Fin n → F) → Matrix (Fin n → F) (Fin n → F) ℂ)
     (L : (Fin n → F) →ₗ[F] (Fin n → F)) (x : Fin n → F) :
     (open scoped Classical in (Fintype.card (CL.perp L.ker) : ℂ)⁻¹ •
-      ∑ v : CL.perp L.ker, sgn (trDot v.1 x) • w v.1 = synOf w L (L x)) := by
+      ∑ v : CL.perp L.ker, sgn (trDot v.val x) • w v.val = synOf w L (L x)) := by
   classical
   have hcard : (Fintype.card (CL.perp L.ker) : ℂ) ≠ 0 := by
     exact_mod_cast (Fintype.card_pos (α := CL.perp L.ker)).ne'
@@ -137,7 +137,7 @@ theorem linear_measurement_fourier_inverse
     rw [CL.perp_perp, LinearMap.mem_ker, map_add]
     exact (Weyl.add_eq_zero_iff_vec _ _).trans eq_comm
   rw [Finset.sum_congr rfl fun v (_ : v ∈ univ) => by
-    rw [eq_sum_proj (w := w) v.1, Finset.smul_sum]]
+    rw [eq_sum_proj (w := w) v.val, Finset.smul_sum]]
   rw [Finset.sum_comm]
   simp_rw [smul_smul, ← sgn_add, ← trDot_add_right]
   rw [Finset.sum_congr rfl fun z (_ : z ∈ univ) => by

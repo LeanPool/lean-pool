@@ -87,14 +87,15 @@ theorem coeff_mul_self' (hF : CharP F 2) (hG : Odd (Fintype.card G))
   | zero => simp
   | add x y hx hy =>
       rw [add_mul_self_char_two (two_eq_zero' (G := G) hF), MonoidAlgebra.coeff_add,
-        Finsupp.add_apply, hx, hy, MonoidAlgebra.coeff_add, Finsupp.add_apply]
+        add_apply, hx, hy, MonoidAlgebra.coeff_add, add_apply]
       rw [add_mul_self_char_two h2]
   | single m r =>
       rw [MonoidAlgebra.single_mul_single, MonoidAlgebra.coeff_single,
         MonoidAlgebra.coeff_single, Finsupp.single_apply, Finsupp.single_apply]
       by_cases h : m = g
       · simp [h]
-      · rw [ite_eq_right h, ite_eq_right (fun he => h (mul_self_injective hG he)), mul_zero]
+      · rw [ite_eq_right (Ne.symm h),
+          ite_eq_right (fun he => h (mul_self_injective hG he).symm), mul_zero]
 
 omit [DecidableEq G] in
 omit [Fintype F] in

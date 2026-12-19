@@ -304,7 +304,7 @@ theorem sum_bornProb_epr_synOfPOVM {C : Type*} [Fintype C] [DecidableEq C] (W : 
       (((synOfPOVM W φ).mats o).val) = 1 := by
   classical
   have hsa : ∀ o : C, ((((synOfPOVM W φ).mats o).val))ᴴ = (((synOfPOVM W φ).mats o).val) :=
-    fun o => by rw [← Matrix.star_eq_conjTranspose, ((synOfPOVM W φ).mats o).2]
+    fun o => by rw [← Matrix.star_eq_conjTranspose, ((synOfPOVM W φ).mats o).property]
   have hterm : ∀ o : C, bornProb (epr (F := F) (n := Fin m → Bool))
       (((synOfPOVM W φ).mats o).val) (((synOfPOVM W φ).mats o).val)
       = qform (epr (F := F) (n := Fin m → Bool))
@@ -359,9 +359,12 @@ def kronIn (P : POVMIn ι R) (Q : POVM κ α) (hQ : IsPVM fun k => ((Q.mats k).v
     POVMIn (ι × κ) (Matrix α α R) where
   mats p := ⟨smulKron (P.op p.1) ((Q.mats p.2).val), by
     rw [selfAdjoint.mem_iff, star_smulKron, P.star_op, ← Matrix.star_eq_conjTranspose,
-      (Q.mats p.2).2]⟩
-  nonneg p := Subtype.coe_le_coe.mp (smulKron_nonneg_of_proj (P.op_nonneg p.1)
-    (by rw [← Matrix.star_eq_conjTranspose, (Q.mats p.2).2]; exact hQ.idem p.2))
+      (Q.mats p.2).property]⟩
+  nonneg p := by
+    let : LE (Matrix α α R) := MatrixStar.instPartialOrderStar.toPreorder.toLE
+    apply Subtype.coe_le_coe.mp
+    exact smulKron_nonneg_of_proj (P.op_nonneg p.1)
+      (by rw [← Matrix.star_eq_conjTranspose, (Q.mats p.2).property]; exact hQ.idem p.2)
   normalized := by
     apply Subtype.ext
     rw [AddSubmonoidClass.coe_finsetSum]

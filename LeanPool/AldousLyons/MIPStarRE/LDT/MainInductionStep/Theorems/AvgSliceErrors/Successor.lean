@@ -23,7 +23,7 @@ self-improvement-to-main-induction error comparisons.
 namespace MIPStarRE.LDT.MainInductionStep
 
 open MIPStarRE.LDT
-open scoped MatrixOrder
+open scoped ComplexOrder MatrixOrder
 
 universe uι uF
 
@@ -200,16 +200,8 @@ theorem answerSuccessorSelfImprovementOutputs_ofMainInductionHypothesis
   rcases answerSuccessorRecursiveSliceMeasurements_ofMainInductionHypothesis
       params strategy eps delta gamma k hgood hinduction hk_next hsmall with
     ⟨profile, sliceError, sliceMeasurement, haxis, hself, hdiag, hpoint, herror, havgSigma⟩
-  have havgZeta :
-      avgOver (uniformDistribution (Fq params))
-          (fun x =>
-            selfImprovementInInductionError params
-              (profile.axisParallel x)
-              (profile.selfConsistency x)
-              (profile.diagonal x)) ≤
-        selfImprovementInInductionError params.next eps delta gamma :=
-    average_answerSuccessorSliceSelfImprovementError_le
-      params strategy eps delta gamma hgood profile haxis hself
+  have havgZeta := average_answerSuccessorSliceSelfImprovementError_le
+    params strategy eps delta gamma hgood profile haxis hself
   have hslice :
       ∀ x,
         ∃ H : ProjSubMeas (Polynomial params) ι, ∃ Z : MIPStarRE.Quantum.Op ι,
@@ -307,50 +299,7 @@ theorem answerSuccessorSelfImprovementOutputs_ofMainInductionHypothesis
               (answerSelfImprovementCarrier params.next strategy) x h := by
         simpa [ambientCarrier, sliceStrategy, carrier, answerSlice] using havg_all x h
       simpa [havg] using hH.dominatesAveragePointOperator h
-  let sliceProj : Fq params → ProjSubMeas (Polynomial params) ι :=
-    fun x => Classical.choose (hslice x)
-  let sliceWitness : Fq params → MIPStarRE.Quantum.Op ι :=
-    fun x => Classical.choose (Classical.choose_spec (hslice x))
-  have hslice_props :
-      ∀ x,
-        CompletenessAtLeast strategy.state (sliceProj x).toSubMeas.liftLeft
-          ((1 - sliceError x) -
-            selfImprovementInInductionError params
-              (profile.axisParallel x)
-              (profile.selfConsistency x)
-              (profile.diagonal x)) ∧
-        ConsRel strategy.state (uniformDistribution (Point params))
-          (IdxProjMeas.toIdxSubMeas
-            (xRestrictedAnswerSymStratOfAnswer params strategy x).pointMeasurement)
-          (polynomialEvaluationFamily params (sliceProj x).toSubMeas)
-          (selfImprovementInInductionError params
-            (profile.axisParallel x)
-            (profile.selfConsistency x)
-            (profile.diagonal x)) ∧
-        BipartiteSSCRel strategy.state (uniformDistribution Unit)
-          (constSubMeasFamily (sliceProj x).toSubMeas)
-          (selfImprovementInInductionError params
-            (profile.axisParallel x)
-            (profile.selfConsistency x)
-            (profile.diagonal x)) ∧
-        SDDRel strategy.state (uniformDistribution Unit)
-          (constSubMeasFamily (leftPlacedSubMeas (ιB := ι) (sliceProj x).toSubMeas))
-          (constSubMeasFamily (rightPlacedSubMeas (ιA := ι) (sliceProj x).toSubMeas))
-          (selfImprovementInInductionError params
-            (profile.axisParallel x)
-            (profile.selfConsistency x)
-            (profile.diagonal x)) ∧
-        (tensorFailureExpectation strategy.state (sliceWitness x) (sliceProj x).toSubMeas ≤
-          selfImprovementInInductionError params
-            (profile.axisParallel x)
-            (profile.selfConsistency x)
-            (profile.diagonal x)) ∧
-        (∀ h : Polynomial params,
-          IdxPolyFamily.averagedSlicePointEvaluationOperator
-            (answerSelfImprovementCarrier params.next strategy) x h ≤ sliceWitness x) := by
-    intro x
-    simpa [sliceProj, sliceWitness] using
-      (Classical.choose_spec (Classical.choose_spec (hslice x)))
+  choose sliceProj sliceWitness hslice_props using hslice
   exact
     ⟨profile, sliceError, sliceMeasurement, sliceProj, sliceWitness,
       haxis, hself, hdiag, hpoint, herror, havgSigma, havgZeta,

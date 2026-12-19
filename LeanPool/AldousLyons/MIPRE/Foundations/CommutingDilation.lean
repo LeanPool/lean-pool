@@ -349,12 +349,12 @@ end CommutingOperatorStrategy
 the values of the projective commuting-operator strategies. -/
 theorem commutingOperatorValue_eq_iSup_isProjective (G : Game X Y A B) :
     commutingOperatorValue G =
-      ⨆ T : {T : CommutingOperatorStrategy X Y A B // T.IsProjective}, T.1.value G := by
+      ⨆ T : {T : CommutingOperatorStrategy X Y A B // T.IsProjective}, T.val.value G := by
   have hbdd : BddAbove (Set.range fun T : {T : CommutingOperatorStrategy X Y A B //
-      T.IsProjective} => T.1.value G) :=
-    ⟨1, by rintro _ ⟨T, rfl⟩; exact T.1.value_le_one G⟩
-  refine le_antisymm (Real.iSup_le (fun S => ?_) (Real.iSup_nonneg fun T => T.1.value_nonneg G))
-    (Real.iSup_le (fun T => T.1.value_le_commutingOperatorValue G)
+      T.IsProjective} => T.val.value G) :=
+    ⟨1, by rintro _ ⟨T, rfl⟩; exact T.val.value_le_one G⟩
+  refine le_antisymm (Real.iSup_le (fun S => ?_) (Real.iSup_nonneg fun T => T.val.value_nonneg G))
+    (Real.iSup_le (fun T => T.val.value_le_commutingOperatorValue G)
       (commutingOperatorValue_nonneg G))
   obtain ⟨T, hT, hv⟩ := S.exists_isProjective_value_eq G
   rw [← hv]

@@ -115,34 +115,34 @@ variable {N : ℕ} {J : Equiv.Perm (Fin N)}
 
 /-- The permutation of the representatives induced by `τ`. -/
 def indPerm (hJ : FFInvol J) (τ : Equiv.Perm (Fin N)) (hτ : CommJ J τ) : Equiv.Perm (Reps J) where
-  toFun r := ⟨rep J (τ r.1), hJ.rep_lt _⟩
-  invFun r := ⟨rep J (τ⁻¹ r.1), hJ.rep_lt _⟩
+  toFun r := ⟨rep J (τ r.val), hJ.rep_lt _⟩
+  invFun r := ⟨rep J (τ⁻¹ r.val), hJ.rep_lt _⟩
   left_inv r := Subtype.ext (by
     simp only
     rw [hJ.rep_rep_comm hτ.inv]
-    simpa using FFInvol.rep_of_lt r.2)
+    simpa using FFInvol.rep_of_lt r.property)
   right_inv r := Subtype.ext (by
     simp only
     rw [hJ.rep_rep_comm hτ]
-    simpa using FFInvol.rep_of_lt r.2)
+    simpa using FFInvol.rep_of_lt r.property)
 
 open Classical in
 /-- **The signed permutation of the representatives induced by `τ`**: `r ↦ ± rep(τ r)`, with
 sign `-` when `τ r` is not a representative (the identity when `J` is not a fixed-point-free
 involution or `τ` does not commute with it). -/
 noncomputable def ind (J : Equiv.Perm (Fin N)) (τ : Equiv.Perm (Fin N)) : SignedPerm (Reps J) :=
-  if h : FFInvol J ∧ CommJ J τ then ⟨indPerm h.1 τ h.2, fun r => decide ¬(τ r.1 < J (τ r.1))⟩
+  if h : FFInvol J ∧ CommJ J τ then ⟨indPerm h.1 τ h.2, fun r => decide ¬(τ r.val < J (τ r.val))⟩
   else 1
 
 variable (hJ : FFInvol J)
 include hJ
 
 theorem ind_perm_apply {τ : Equiv.Perm (Fin N)} (hτ : CommJ J τ) (r : Reps J) :
-    ((ind J τ).perm r).1 = rep J (τ r.1) := by
+    ((ind J τ).perm r).val = rep J (τ r.val) := by
   simp [ind, hJ, hτ, indPerm]
 
 theorem ind_sign {τ : Equiv.Perm (Fin N)} (hτ : CommJ J τ) (r : Reps J) :
-    (ind J τ).sign r = decide ¬(τ r.1 < J (τ r.1)) := by
+    (ind J τ).sign r = decide ¬(τ r.val < J (τ r.val)) := by
   simp [ind, hJ, hτ]
 
 theorem ind_mul {τ₁ τ₂ : Equiv.Perm (Fin N)} (h₁ : CommJ J τ₁) (h₂ : CommJ J τ₂) :
@@ -154,56 +154,56 @@ theorem ind_mul {τ₁ τ₂ : Equiv.Perm (Fin N)} (h₁ : CommJ J τ₁) (h₂ 
   · simp only [SignedPerm.mul_sign]
     rw [ind_sign hJ (h₁.mul h₂), ind_sign hJ h₁, ind_sign hJ h₂, ind_perm_apply hJ h₂]
     simp only [Equiv.Perm.mul_apply]
-    by_cases h : τ₂ r.1 < J (τ₂ r.1)
+    by_cases h : τ₂ r.val < J (τ₂ r.val)
     · rw [FFInvol.rep_of_lt h]; simp [h]
-    · have hr : rep J (τ₂ r.1) = J (τ₂ r.1) := by simp [rep, h]
+    · have hr : rep J (τ₂ r.val) = J (τ₂ r.val) := by simp [rep, h]
       rw [hr, h₁]
-      have h3 := hJ.lt_J_J_iff (τ₁ (τ₂ r.1))
-      by_cases h4 : τ₁ (τ₂ r.1) < J (τ₁ (τ₂ r.1))
-      · have h5 : ¬J (τ₁ (τ₂ r.1)) < J (J (τ₁ (τ₂ r.1))) := fun h' => h3.mp h' h4
+      have h3 := hJ.lt_J_J_iff (τ₁ (τ₂ r.val))
+      by_cases h4 : τ₁ (τ₂ r.val) < J (τ₁ (τ₂ r.val))
+      · have h5 : ¬J (τ₁ (τ₂ r.val)) < J (J (τ₁ (τ₂ r.val))) := fun h' => h3.mp h' h4
         simp [h, h4, h5]
       · simp [h, h4, h3.mpr h4]
 
 theorem ind_one : ind J 1 = 1 := by
   ext r
   · rw [ind_perm_apply hJ CommJ.one, SignedPerm.one_perm, Equiv.Perm.coe_one, id,
-      Equiv.Perm.coe_one, id, FFInvol.rep_of_lt r.2]
-  · rw [ind_sign hJ CommJ.one]; simp [r.2]
+      Equiv.Perm.coe_one, id, FFInvol.rep_of_lt r.property]
+  · rw [ind_sign hJ CommJ.one]; simp [r.property]
 
 theorem ind_J : ind J J = SignedPerm.negOne := by
   ext r
-  · rw [ind_perm_apply hJ CommJ.self, hJ.rep_J, FFInvol.rep_of_lt r.2]; rfl
+  · rw [ind_perm_apply hJ CommJ.self, hJ.rep_J, FFInvol.rep_of_lt r.property]; rfl
   · rw [ind_sign hJ CommJ.self]
     simp only [decide_not, hJ.decide_lt_J_J]
-    simp [r.2, SignedPerm.negOne]
+    simp [r.property, SignedPerm.negOne]
 
 /-- **`ind J τ` fixes `r` with sign `+` exactly when `τ` fixes `r`.** -/
 theorem ind_fix_iff {τ : Equiv.Perm (Fin N)} (hτ : CommJ J τ) (r : Reps J) :
-    ((ind J τ).perm r = r ∧ (ind J τ).sign r = false) ↔ τ r.1 = r.1 := by
+    ((ind J τ).perm r = r ∧ (ind J τ).sign r = false) ↔ τ r.val = r.val := by
   rw [ind_sign hJ hτ, Subtype.ext_iff, ind_perm_apply hJ hτ, decide_eq_false_iff_not, not_not]
   constructor
   · rintro ⟨h1, h2⟩
     rwa [FFInvol.rep_of_lt h2] at h1
   · intro h
     rw [h]
-    exact ⟨FFInvol.rep_of_lt r.2, r.2⟩
+    exact ⟨FFInvol.rep_of_lt r.property, r.property⟩
 
 /-- A readable variable induces a diagonal signed permutation. -/
 theorem ind_perm_eq_one {τ : Equiv.Perm (Fin N)} (hτ : CommJ J τ)
     (hr : ∀ p, τ p = p ∨ τ p = J p) : (ind J τ).perm = 1 := by
   ext r
   rw [ind_perm_apply hJ hτ, Equiv.Perm.coe_one, id]
-  rcases hr r.1 with h | h <;> rw [h]
-  · rw [FFInvol.rep_of_lt r.2]
-  · rw [hJ.rep_J, FFInvol.rep_of_lt r.2]
+  rcases hr r.val with h | h <;> rw [h]
+  · rw [FFInvol.rep_of_lt r.property]
+  · rw [hJ.rep_J, FFInvol.rep_of_lt r.property]
 
 theorem ind_sign_eq {τ : Equiv.Perm (Fin N)} (hτ : CommJ J τ)
-    (hr : ∀ p, τ p = p ∨ τ p = J p) (r : Reps J) : (ind J τ).sign r = decide (τ r.1 ≠ r.1) := by
+    (hr : ∀ p, τ p = p ∨ τ p = J p) (r : Reps J) : (ind J τ).sign r = decide (τ r.val ≠ r.val) := by
   rw [ind_sign hJ hτ]
-  rcases hr r.1 with h | h <;> rw [h]
-  · simp [r.2]
+  rcases hr r.val with h | h <;> rw [h]
+  · simp [r.property]
   · simp only [decide_not, hJ.decide_lt_J_J]
-    simp [r.2, hJ.2 r.1]
+    simp [r.property, hJ.2 r.val]
 
 /-- **There are `N / 2` orbits**: `N ≤ 2 |Reps J|`. -/
 theorem card_le_two_mul_card_reps : N ≤ 2 * Fintype.card (Reps J) := by
@@ -283,7 +283,7 @@ theorem toMatrix_indF_J (hσ : Checks g σ) : (indF σ (genPerm σ genJ)).toMatr
 noncomputable def repPt (σ : FiniteAction (nGen g)) (j : Fin (Fintype.card (Reps (genPerm σ
   genJ)))) :
     Fin σ.N :=
-  ((repEquiv σ).symm j).1
+  ((repEquiv σ).symm j).val
 
 theorem indF_fix_iff (hσ : Checks g σ) {τ : Equiv.Perm (Fin σ.N)} (hτ : CommJ (genPerm σ genJ) τ)
     (j : Fin (Fintype.card (Reps (genPerm σ genJ)))) :

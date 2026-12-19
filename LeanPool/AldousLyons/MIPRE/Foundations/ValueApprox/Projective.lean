@@ -85,7 +85,7 @@ theorem conj (hM : IsPVM M) (U : Matrix.unitaryGroup n ℂ) :
         rw [h, Matrix.mul_one, Matrix.mul_assoc _ (M a) (M a), hM.mul_self]
   sum_eq_one := by
     rw [← Finset.sum_mul, ← Finset.mul_sum, hM.sum_eq_one, Matrix.mul_one]
-    exact Matrix.mem_unitaryGroup_iff.mp U.2
+    exact Matrix.mem_unitaryGroup_iff.mp U.property
 
 omit [DecidableEq A] in
 /-- Distinct outcomes are orthogonal: `M b * M a = 0` for `a ≠ b`. -/
@@ -245,7 +245,7 @@ theorem exists_unitary_pattern (hM : IsPVM M) :
     rw [this, hMu j]
     split_ifs <;> simp [hcol.symm]
   calc M a = M a * (U : Matrix n n ℂ) * star (U : Matrix n n ℂ) := by
-        rw [Matrix.mul_assoc, Matrix.mem_unitaryGroup_iff.mp U.2, Matrix.mul_one]
+        rw [Matrix.mul_assoc, Matrix.mem_unitaryGroup_iff.mp U.property, Matrix.mul_one]
     _ = (U : Matrix n n ℂ) * patternProj r a * star (U : Matrix n n ℂ) := by rw [hMU]
 
 end IsPVM

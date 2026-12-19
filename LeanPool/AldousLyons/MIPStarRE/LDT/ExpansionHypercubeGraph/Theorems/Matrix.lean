@@ -287,7 +287,7 @@ private lemma update_eq_fixed_count (params : Parameters)
   classical
   by_cases hx : x = v i
   · let toFun : {u : Point params // Function.update u i x = v} → Fq params :=
-      fun u => u.1 i
+      fun u => u.val i
     let invFun : Fq params → {u : Point params // Function.update u i x = v} := fun a =>
       ⟨Function.update v i a, by
         ext j
@@ -302,8 +302,8 @@ private lemma update_eq_fixed_count (params : Parameters)
       by_cases hji : j = i
       · subst hji
         simp [toFun, invFun]
-      · have huj : (u.1 j).1 = (v j).1 := by
-          simpa [Function.update, hji] using congrArg (fun f => (f j).1) u.property
+      · have huj : (u.val j).val = (v j).val := by
+          simpa [Function.update, hji] using congrArg (fun f => (f j).val) u.property
         simpa [toFun, invFun, Function.update, hji] using huj.symm
     have hright : Function.RightInverse invFun toFun := by
       intro a

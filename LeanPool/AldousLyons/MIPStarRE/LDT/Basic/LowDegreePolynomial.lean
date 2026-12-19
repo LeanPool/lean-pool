@@ -173,8 +173,8 @@ noncomputable def restrictAtHeightCoordinateMap (params : Parameters) [FieldMode
     (x : Fq params) :
     Fin params.next.m → PolynomialModel params :=
   fun i =>
-    if h : i.1 < params.m then
-      MvPolynomial.X ⟨i.1, h⟩
+    if h : i.val < params.m then
+      MvPolynomial.X ⟨i.val, h⟩
     else
       MvPolynomial.C (decodeScalar x)
 
@@ -192,18 +192,18 @@ private theorem degreeOf_restrictAtHeightCoordinateMap_le
       simp [restrictAtHeightCoordinateMap, embedCoord, hX]
     · let := hnontriv
       simp [restrictAtHeightCoordinateMap, embedCoord]
-  · by_cases hj : j.1 < params.m
-    · have hne : (⟨j.1, hj⟩ : Fin params.m) ≠ i := by
+  · by_cases hj : j.val < params.m
+    · have hne : (⟨j.val, hj⟩ : Fin params.m) ≠ i := by
         intro h
         apply hji
         ext
         simpa [embedCoord] using congrArg Fin.val h
       rcases subsingleton_or_nontrivial (Scalar params) with hsub | hnontriv
       · let := hsub
-        have hX : (MvPolynomial.X ⟨j.1, hj⟩ : PolynomialModel params) = 0 := Subsingleton.elim _ _
+        have hX : (MvPolynomial.X ⟨j.val, hj⟩ : PolynomialModel params) = 0 := Subsingleton.elim _ _
         simp [restrictAtHeightCoordinateMap, hj, hji, hX]
       · let := hnontriv
-        have hne' : i ≠ ⟨j.1, hj⟩ := by
+        have hne' : i ≠ ⟨j.val, hj⟩ := by
           simpa [eq_comm] using hne
         rw [restrictAtHeightCoordinateMap, dite_eq_left hj, MvPolynomial.degreeOf_X]
         simp [hne', hji]

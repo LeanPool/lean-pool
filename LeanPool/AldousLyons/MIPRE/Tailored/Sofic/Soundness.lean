@@ -171,7 +171,7 @@ theorem weighted_dist_le (S : SwapData τ) :
   have hsum : ∑ k : Fin (nGen g), sig (assocTest g) k * dH (τ.σ k) (ρPert τ S k) =
       ∑ k : Fin (nGen g), F k := by
     apply sum_congr rfl; intro k _
-    simp only [hF, dite_eq_left k.2]
+    simp only [hF, dite_eq_left k.isLt]
   rw [hsum, sum_gens F]
   have hdH : ∀ (a b : Equiv.Perm (Fin τ.N)), dH a b = (diffCard b a : ℝ) / τ.N := by
     intro a b; simp [dH, diffCard_comm]

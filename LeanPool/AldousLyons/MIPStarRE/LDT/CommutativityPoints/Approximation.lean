@@ -41,11 +41,11 @@ def pointNextEquiv (params : Parameters) :
   invFun := fun ux => appendPoint params ux.1 ux.2
   left_inv := fun u => by
     funext i
-    by_cases h : i.1 < params.m
+    by_cases h : i.val < params.m
     · simp [appendPoint, truncatePoint, h]
-    · have hi : i.1 = params.m := by
-        have hi_lt : i.1 < params.m + 1 := by
-          simpa [Parameters.next] using i.2
+    · have hi : i.val = params.m := by
+        have hi_lt : i.val < params.m + 1 := by
+          simpa [Parameters.next] using i.isLt
         omega
       have hlast : i = lastCoord params := by
         apply Fin.ext

@@ -56,7 +56,7 @@ noncomputable section
 namespace MIPRE.QLD
 
 open Finset Matrix MIPRE MIPRE.LIDT MIPRE.LowDegree MIPRE.Weyl
-open scoped Kronecker ComplexOrder MatrixOrder
+open scoped Kronecker ComplexOrder
 
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F] [Algebra (ZMod 2) F] {m d : ℕ}
   [NeZero m]

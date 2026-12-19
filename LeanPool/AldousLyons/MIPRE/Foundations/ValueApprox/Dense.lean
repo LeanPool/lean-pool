@@ -72,7 +72,7 @@ theorem IsPVM.exists_entriesIn_norm_sub_le {M : A → Matrix n n ℂ} (hM : IsPV
   classical
   obtain ⟨U, r, hUr⟩ := hM.exists_unitary_pattern
   obtain ⟨z, hz, V, hV, hVK, hVη⟩ :=
-    exists_unitary_entriesIn_norm_smul_sub_le U.2 (half_pos hη)
+    exists_unitary_entriesIn_norm_smul_sub_le U.property (half_pos hη)
   refine ⟨fun a => V * patternProj r a * Vᴴ, (isPVM_patternProj r).conj ⟨V, hV⟩, fun a =>
     (hVK.mul (EntriesIn.patternProj r a)).mul (hVK.conjTranspose fun _ => GaussianRat.star_mem),
     fun a => ?_⟩
@@ -82,7 +82,7 @@ theorem IsPVM.exists_entriesIn_norm_sub_le {M : A → Matrix n n ℂ} (hM : IsPV
         V * patternProj r a * Vᴴ‖
       ≤ 2 * ‖z • (U : Matrix n n ℂ) - V‖ :=
         norm_mul_mul_conjTranspose_sub_le
-          (norm_le_one_of_mem_unitaryGroup (smul_mem_unitaryGroup U.2 hz))
+          (norm_le_one_of_mem_unitaryGroup (smul_mem_unitaryGroup U.property hz))
           (norm_le_one_of_mem_unitaryGroup hV) ((isPVM_patternProj r).norm_le_one a)
     _ ≤ 2 * (η / 2) := by gcongr
     _ = η := by ring

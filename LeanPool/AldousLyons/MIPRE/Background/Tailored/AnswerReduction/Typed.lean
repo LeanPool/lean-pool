@@ -80,23 +80,23 @@ abbrev D : ℕ := 2 * 2 ^ j + 1
 /-- The registers of the low-degree test on `F_q^{D}`: the point, then the direction, then the
 seed. -/
 def regs : LIDT.CL.Regs (Fin (D j)) (2 ^ j) where
-  pt i := ⟨i, by have := i.2; simp only [D]; omega⟩
-  dir i := ⟨2 ^ j + i, by have := i.2; simp only [D]; omega⟩
+  pt i := ⟨i, by have := i.isLt; simp only [D]; omega⟩
+  dir i := ⟨2 ^ j + i, by have := i.isLt; simp only [D]; omega⟩
   coord := ⟨2 * 2 ^ j, by simp only [D]; omega⟩
   pt_injective a b h := Fin.ext (by have h' := congrArg Fin.val h; dsimp only at h'; omega)
   dir_injective a b h := Fin.ext (by have h' := congrArg Fin.val h; dsimp only at h'; omega)
   pt_ne_dir a b h := by
-    have := a.2
+    have := a.isLt
     have h' := congrArg Fin.val h
     dsimp only at h'
     omega
   pt_ne_coord a h := by
-    have := a.2
+    have := a.isLt
     have h' := congrArg Fin.val h
     dsimp only at h'
     omega
   dir_ne_coord a h := by
-    have := a.2
+    have := a.isLt
     have h' := congrArg Fin.val h
     dsimp only at h'
     omega
@@ -119,7 +119,7 @@ variable {t ht}
 
 theorem fldAt_bitVec {N : ℕ} (z : BitStr) (hz : z.length ≤ N) (o : ℕ) :
     fldAt t ht N o (Intro.bitVec N z) = elt t ht z o := by
-  simp only [fldAt, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, elt]
+  simp only [fldAt, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, elt]
   congr 1
   funext i
   simp [LinearMap.pi_apply, getv_bitVec z hz]
@@ -594,7 +594,7 @@ theorem ldCons_iff (r : Role) (S1 S2 : LIDT.CL.Ty) (x y : Fin (D j) → Fq t ht)
     constructor
     · intro h
       funext c
-      exact h c c.2 0 Nat.one_pos
+      exact h c c.isLt 0 Nat.one_pos
     · intro h c hc e he
       obtain rfl : e = 0 := by omega
       exact congrFun h ⟨c, hc⟩
@@ -602,14 +602,14 @@ theorem ldCons_iff (r : Role) (S1 S2 : LIDT.CL.Ty) (x y : Fin (D j) → Fq t ht)
     rw [List.forall_mem_append, guardCons_iff, decide_eq_true_eq, eqsCons_iff _ _ hz,
       ldLine_iff_ba _ ha hN (by rw [hNa]; rfl)]
     refine and_congr_right fun _ => ⟨fun h c => ?_, fun h c hc => ?_⟩
-    · rw [eval_cw (t := t) (ht := ht) (j := j) (d := d) .aline b c d rfl, h c c.2, cw_point]
+    · rw [eval_cw (t := t) (ht := ht) (j := j) (d := d) .aline b c d rfl, h c c.isLt, cw_point]
     · have := h ⟨c, hc⟩
       rwa [eval_cw (t := t) (ht := ht) (j := j) (d := d) .aline b c d rfl, cw_point] at this
   · -- a point, then a diagonal line
     rw [List.forall_mem_append, guardCons_iff, decide_eq_true_eq, eqsCons_iff _ _ hz,
       ldLine_iff_ba _ ha hN (by rw [hNa]; rfl)]
     refine and_congr_right fun _ => ⟨fun h c => ?_, fun h c hc => ?_⟩
-    · rw [eval_cw (t := t) (ht := ht) (j := j) (d := d) .dline b c (2 ^ j * d) rfl, h c c.2,
+    · rw [eval_cw (t := t) (ht := ht) (j := j) (d := d) .dline b c (2 ^ j * d) rfl, h c c.isLt,
         cw_point]
     · have := h ⟨c, hc⟩
       rwa [eval_cw (t := t) (ht := ht) (j := j) (d := d) .dline b c (2 ^ j * d) rfl,
@@ -618,7 +618,7 @@ theorem ldCons_iff (r : Role) (S1 S2 : LIDT.CL.Ty) (x y : Fin (D j) → Fq t ht)
     rw [List.forall_mem_append, guardCons_iff, decide_eq_true_eq, eqsCons_iff _ _ hz,
       ldLine_iff_ab _ ha hN (by rw [hNa]; rfl)]
     refine and_congr_right fun _ => ⟨fun h c => ?_, fun h c hc => ?_⟩
-    · rw [eval_cw (t := t) (ht := ht) (j := j) (d := d) .aline a c d rfl, h c c.2, cw_point]
+    · rw [eval_cw (t := t) (ht := ht) (j := j) (d := d) .aline a c d rfl, h c c.isLt, cw_point]
     · have := h ⟨c, hc⟩
       rwa [eval_cw (t := t) (ht := ht) (j := j) (d := d) .aline a c d rfl, cw_point] at this
   · -- two axis-parallel lines
@@ -626,7 +626,7 @@ theorem ldCons_iff (r : Role) (S1 S2 : LIDT.CL.Ty) (x y : Fin (D j) → Fq t ht)
     constructor
     · intro h
       funext c e
-      exact h c c.2 e e.2
+      exact h c c.isLt e e.isLt
     · intro h c hc e he
       exact congrFun (congrFun h ⟨c, hc⟩) ⟨e, he⟩
   · -- an axis-parallel line, then a diagonal one
@@ -635,7 +635,7 @@ theorem ldCons_iff (r : Role) (S1 S2 : LIDT.CL.Ty) (x y : Fin (D j) → Fq t ht)
     rw [List.forall_mem_append, guardCons_iff, decide_eq_true_eq, eqsCons_iff _ _ hz,
       ldLine_iff_ab _ ha hN (by rw [hNa]; rfl)]
     refine and_congr_right fun _ => ⟨fun h c => ?_, fun h c hc => ?_⟩
-    · rw [eval_cw (t := t) (ht := ht) (j := j) (d := d) .dline a c (2 ^ j * d) rfl, h c c.2,
+    · rw [eval_cw (t := t) (ht := ht) (j := j) (d := d) .dline a c (2 ^ j * d) rfl, h c c.isLt,
         cw_point]
     · have := h ⟨c, hc⟩
       rwa [eval_cw (t := t) (ht := ht) (j := j) (d := d) .dline a c (2 ^ j * d) rfl,
@@ -647,7 +647,7 @@ theorem ldCons_iff (r : Role) (S1 S2 : LIDT.CL.Ty) (x y : Fin (D j) → Fq t ht)
     constructor
     · intro h
       funext c e
-      exact h c c.2 e e.2
+      exact h c c.isLt e e.isLt
     · intro h c hc e he
       exact congrFun (congrFun h ⟨c, hc⟩) ⟨e, he⟩
 
@@ -673,12 +673,12 @@ theorem consEqs_iff_io (r : Role) {a b : BitStr} {N Na nc : ℕ} (ha : a.length 
     have := h _ ⟨c, e, he, rfl⟩
     dsimp only at this
     rw [LinearMap.sub_apply, zero_add,
-      fldAt_left (by omega) (by rw [ha, hk]; exact off_add_le c.2 he), fldAt_right ha hN] at this
+      fldAt_left (by omega) (by rw [ha, hk]; exact off_add_le c.isLt he), fldAt_right ha hN] at this
     exact sub_eq_zero.1 this
   · rintro h _ ⟨c, e, he, rfl⟩
     dsimp only
     rw [LinearMap.sub_apply, zero_add,
-      fldAt_left (by omega) (by rw [ha, hk]; exact off_add_le c.2 he), fldAt_right ha hN,
+      fldAt_left (by omega) (by rw [ha, hk]; exact off_add_le c.isLt he), fldAt_right ha hN,
       h c e he, sub_self]
 
 /-- The consistency equations, the oracle's answer first, read. -/
@@ -766,7 +766,7 @@ theorem indCons_iff_a (r : Role) (S : LIDT.CL.Ty) (x : Fin (D j) → Fq t ht) {a
     refine indEqs_iff hLM r _ _ a fun c e he => ?_
     rw [zero_add, fldAt_left hN (by
       rw [ha, hNa]
-      exact off_add_le (nc := ncoef j d .aline) c.2 (show e + 1 < d + 1 by omega))]
+      exact off_add_le (nc := ncoef j d .aline) c.isLt (show e + 1 < d + 1 by omega))]
   · simp
 
 /-- **The indifference checks of the second answer**, read. -/

@@ -48,7 +48,7 @@ variable {t : ℕ} {ht : 1 ≤ t} {j d : ℕ} {L : PcpDims}
 
 variable (t ht j d) in
 /-- The value of the `c`-th codeword of a point answer. -/
-def pv {B : ℕ} (c : ℕ) (a : Verifier.Answers B) : Fq t ht := cw t ht j d .point a.1 c 0
+def pv {B : ℕ} (c : ℕ) (a : Verifier.Answers B) : Fq t ht := cw t ht j d .point a.val c 0
 
 variable (t ht j d L) in
 /-- The values of a role's codewords in a point answer. -/
@@ -103,8 +103,8 @@ open Classical in
 theorem arPred_of_arDt
     {u v : CL.Detyping.Question (Role × LIDT.CL.Ty) (Fin (V.sampler.dim n + D j * t))}
     {a b : Verifier.Answers B} (h : arDt d hM sel L hLM V n Cc hm B u v a b = true) :
-    ArPred t ht j d L (V.sampler.dim n) sel hLM (circOf L V n Cc hm) u v a.1 b.1 :=
-  ((accepts_iff t ht j d L _ sel hLM _ u v a.1 b.1).1 (of_decide_eq_true h)).2.2
+    ArPred t ht j d L (V.sampler.dim n) sel hLM (circOf L V n Cc hm) u v a.val b.val :=
+  ((accepts_iff t ht j d L _ sel hLM _ u v a.val b.val).1 (of_decide_eq_true h)).2.2
 
 /-- **The consistency check**, an isolated role's point against the oracle's: the role's point
 values are the oracle's in the role's slots. -/

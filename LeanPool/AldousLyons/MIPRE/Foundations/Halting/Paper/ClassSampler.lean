@@ -556,7 +556,7 @@ noncomputable def qEmb (hdim : ∀ m, F.dimB n₀ Λ₀ R m ≤ V.bound.eval m) 
     rw [← ofBits_toBits v, ← ofBits_toBits w, this]
 
 @[simp] theorem qEmb_apply (hdim : ∀ m, F.dimB n₀ Λ₀ R m ≤ V.bound.eval m) (z : BitStr)
-    (v : F.Qz n₀ Λ₀ R z) : (F.qEmb n₀ Λ₀ R hdim z v).1 = toBits v := rfl
+    (v : F.Qz n₀ Λ₀ R z) : (F.qEmb n₀ Λ₀ R hdim z v).val = toBits v := rfl
 
 /-- The number of seeds producing a given question pair: a count over `𝔽₂^{s}` times
 `2 ^ (B - s)`. -/

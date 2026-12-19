@@ -108,7 +108,7 @@ theorem kernel_generators_span {m n : ℕ} (A : Matrix (Fin m) (Fin n) (ZMod 2))
       A.mulVecLin.ker := by
   let K := LinearMap.toMatrix' (kernelMap A)
   have hK : K.mulVecLin = kernelMap A := by
-    exact Matrix.toLin'_toMatrix' (kernelMap A)
+    exact LinearMap.mulVecLin_toMatrix' (kernelMap A)
   have hcols : K.col = fun j : Fin n => kernelMap A (Pi.single j 1) := by
     funext j i
     exact LinearMap.toMatrix'_apply (kernelMap A) i j

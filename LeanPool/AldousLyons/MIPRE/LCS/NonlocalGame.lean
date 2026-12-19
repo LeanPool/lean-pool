@@ -438,7 +438,7 @@ theorem sum_extendAssignment (i : Fin G.r) (α : Layout.Assignment G i) :
     ∑ k ∈ G.V i, extendAssignment i α k = ∑ k : G.V i, α k := by
   rw [← Finset.sum_coe_sort (G.V i)]
   refine Finset.sum_congr rfl fun k _ => ?_
-  simp [extendAssignment, k.2]
+  simp [extendAssignment, k.property]
 
 theorem extendAssignment_of_mem (i : Fin G.r) (α : Layout.Assignment G i) {j : Fin G.s}
     (hj : j ∈ G.V i) : extendAssignment i α j = α ⟨j, hj⟩ := by

@@ -114,15 +114,15 @@ def tq (u : ArTy) (x : Fin (V.sampler.dim n) → 𝔽₂) (w : Coord P → Fq P 
 
 /-- The value a point answer of copy `i ≤ 5` carries, after parsing. -/
 def rd1 (i : Fin 5) (a : Verifier.Answers B) : Fq P hk :=
-  val1 (P := P) ((parse (fld P hk) (i.castSucc, .point) a.1).getD (.inl (.values 0)))
+  val1 (P := P) ((parse (fld P hk) (i.castSucc, .point) a.val).getD (.inl (.values 0)))
 
 /-- The `j`-th value a `Point_6` answer carries, after parsing. -/
 def rd6 (j : Fin (P.m' + 6)) (a : Verifier.Answers B) : Fq P hk :=
-  val6 (P := P) j ((parse (fld P hk) ((5 : Fin 6), .point) a.1).getD (.inr (.values 0)))
+  val6 (P := P) j ((parse (fld P hk) ((5 : Fin 6), .point) a.val).getD (.inr (.values 0)))
 
 /-- All the values a `Point_6` answer carries, after parsing. -/
 def rd6all (a : Verifier.Answers B) : Fin (P.m' + 6) → Fq P hk :=
-  vals6 (P := P) ((parse (fld P hk) ((5 : Fin 6), .point) a.1).getD (.inr (.values 0)))
+  vals6 (P := P) ((parse (fld P hk) ((5 : Fin 6), .point) a.val).getD (.inr (.values 0)))
 
 omit [NeZero P.m] in
 theorem valsOf_ans1 (u : Ans P (Fq P hk)) : Simul.valsOf (ans1 u) 0 = val1 u := by
@@ -162,8 +162,8 @@ theorem rd_eq_of_typedPred (i : Fin 5) (x : Fin (V.sampler.dim n) → 𝔽₂) (
       (tq V n P hk S S' (.oracle, ((5 : Fin 6), .point)) x w) a b = true) :
     rd1 P hk B i a = rd6 P hk B (blk P i) b := by
   obtain ⟨u, v, hu, hv, hacc⟩ := accepts_of_typedPred V n P hk S S' check h
-  have hu' : parse (fld P hk) (i.castSucc, .point) a.1 = some u := hu
-  have hv' : parse (fld P hk) ((5 : Fin 6), .point) b.1 = some v := hv
+  have hu' : parse (fld P hk) (i.castSucc, .point) a.val = some u := hu
+  have hv' : parse (fld P hk) ((5 : Fin 6), .point) b.val = some v := hv
   simp only [rd1, rd6, hu', hv', Option.getD_some]
   simp only [accepts, Bool.and_eq_true] at hacc
   obtain ⟨⟨-, hs⟩, hs'⟩ := hacc
@@ -188,8 +188,8 @@ theorem rd_eq_of_typedPred' (i : Fin 5) (x : Fin (V.sampler.dim n) → 𝔽₂) 
       (tq V n P hk S S' (roleOf i, (i.castSucc, .point)) x w) a b = true) :
     rd6 P hk B (blk P i) a = rd1 P hk B i b := by
   obtain ⟨u, v, hu, hv, hacc⟩ := accepts_of_typedPred V n P hk S S' check h
-  have hu' : parse (fld P hk) ((5 : Fin 6), .point) a.1 = some u := hu
-  have hv' : parse (fld P hk) (i.castSucc, .point) b.1 = some v := hv
+  have hu' : parse (fld P hk) ((5 : Fin 6), .point) a.val = some u := hu
+  have hv' : parse (fld P hk) (i.castSucc, .point) b.val = some v := hv
   simp only [rd1, rd6, hu', hv', Option.getD_some]
   simp only [accepts, Bool.and_eq_true] at hacc
   obtain ⟨⟨-, hs⟩, hs'⟩ := hacc

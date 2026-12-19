@@ -65,7 +65,7 @@ theorem lift_wordFG {s : ℕ} (σ : FiniteAction s) (w : Word) :
 
 /-- Membership of a word in a stabilizer, through the free group. -/
 theorem stab_wordFG {s : ℕ} (σ : FiniteAction s) (x : Fin σ.N) (w : Word) :
-    (stab σ x).1 (wordFG s w) = decide (σ.InStab x w) := by
+    (stab σ x).val (wordFG s w) = decide (σ.InStab x w) := by
   simp only [stab, FiniteAction.InStab, lift_wordFG]
 
 /-! ## Passing a challenge -/
@@ -83,7 +83,7 @@ def passB (s : ℕ) (K : List Word) (cl : List (List (ℕ × Bool))) (A : FreeGr
   cl.any fun c => c.all fun lit => litB s K A lit
 
 theorem litB_stab {s : ℕ} (σ : FiniteAction s) (x : Fin σ.N) (K : List Word) (lit : ℕ × Bool) :
-    litB s K (stab σ x).1 lit = decide (σ.LitHolds K x lit) := by
+    litB s K (stab σ x).val lit = decide (σ.LitHolds K x lit) := by
   obtain ⟨i, b⟩ := lit
   unfold litB FiniteAction.LitHolds
   by_cases h : i < K.length
@@ -95,7 +95,7 @@ theorem litB_stab {s : ℕ} (σ : FiniteAction s) (x : Fin σ.N) (K : List Word)
 
 theorem passB_stab {s : ℕ} (σ : FiniteAction s) (x : Fin σ.N) (K : List Word)
     (cl : List (List (ℕ × Bool))) :
-    passB s K cl (stab σ x).1 = decide (σ.Passes K cl x) := by
+    passB s K cl (stab σ x).val = decide (σ.Passes K cl x) := by
   unfold passB FiniteAction.Passes
   simp only [litB_stab]
   rw [Bool.eq_iff_iff]
@@ -161,7 +161,7 @@ variable [MeasurableSpace X] [OpensMeasurableSpace X]
 /-- The measure of a clopen set is weak-* continuous. -/
 theorem continuous_measureReal_of_isClopen {E : Set X} (hE : IsClopen E) :
     Continuous fun μ : ProbabilityMeasure X => (μ : Measure X).real E := by
-  have h := ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+  have h := ProbabilityMeasure.continuous_integral
     (BoundedContinuousFunction.indicator E hE)
   refine h.congr fun μ => ?_
   simp only [BoundedContinuousFunction.indicator_apply]
@@ -263,9 +263,9 @@ namespace SubgroupTestData
 variable (T : SubgroupTestData)
 
 /-- The indicator of a subgroup. -/
-def subVal (s : ℕ) (H : SubgroupSpace s) : FreeGroup (Fin s) → Bool := H.1
+def subVal (s : ℕ) (H : SubgroupSpace s) : FreeGroup (Fin s) → Bool := H.val
 
-theorem continuous_subVal (s : ℕ) : Continuous (subVal s) := continuous_subtype_val
+theorem continuous_subVal (s : ℕ) : Continuous (subVal s) := continuous_subtypeVal
 
 /-- **The value of a probability measure on `Sub(F)`** (I:455): the weighted measure of the set
 of subgroups passing each challenge, normalized as in `value`. -/

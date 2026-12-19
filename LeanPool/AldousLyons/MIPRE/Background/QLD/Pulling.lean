@@ -48,7 +48,7 @@ noncomputable section
 namespace MIPRE
 
 open Finset Matrix
-open scoped Kronecker ComplexOrder MatrixOrder
+open scoped Kronecker ComplexOrder
 
 /-! ## The agreement operator, and inserting it as a near-identity
 
@@ -477,7 +477,7 @@ end MIPRE
 namespace MIPRE.QLD
 
 open Finset Matrix MIPRE MIPRE.LIDT MIPRE.LowDegree MIPRE.Weyl
-open scoped Kronecker ComplexOrder MatrixOrder
+open scoped Kronecker ComplexOrder
 
 section Helper
 

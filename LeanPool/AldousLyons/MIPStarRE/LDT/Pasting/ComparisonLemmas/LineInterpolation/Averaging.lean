@@ -197,6 +197,7 @@ lemma qBipartiteConsDefect_averageIdxSubMeas_left_le
   have htotal := ev_opTensor_total_averageIdxSubMeas_left ψ 𝒟 A B h𝒟
   have hmatch := qBipartiteMatchMass_averageIdxSubMeas_left ψ 𝒟 A B h𝒟
   rw [qBipartiteConsDefect, htotal, hmatch]
+  dsimp only
   rw [← avgOver_sub]
   exact le_trans
     (max_zero_avgOver_le_avgOver_max_zero 𝒟

@@ -98,7 +98,7 @@ theorem sat_honestW {Cc : Circuit} {A B C : ℕ → Bool}
       ![h.choose, h.choose_spec.choose, h.choose_spec.choose_spec.choose] k := by
     intro k
     funext j
-    simp only [honestW, dite_eq_left h, dite_eq_left j.2]
+    simp only [honestW, dite_eq_left h, dite_eq_left j.isLt]
   rw [e 0, e 1, e 2]
   exact h.choose_spec.choose_spec.choose_spec
 
@@ -217,11 +217,11 @@ theorem identities_honest [CharP F 2] (xq yq : V.Questions n) {aR aL bR bL : Bit
         w₁ w₂ w₃ := by
     refine (hdesc _ _ _).2 ⟨_, _, by omega, by omega, fun j => ?_, fun j => ?_, fun j => ?_,
       hwithin⟩
-    · have := j.2
+    · have := j.isLt
       exact winOf_getD_zero _ (by omega)
-    · have := j.2
+    · have := j.isLt
       exact winOf_getD_zero _ (by omega)
-    · have := j.2
+    · have := j.isLt
       rw [winOf_getD _ _ (by omega), hpow]
   have hsat := sat_honestW hex
   -- and the linear tables satisfy the system the table holds

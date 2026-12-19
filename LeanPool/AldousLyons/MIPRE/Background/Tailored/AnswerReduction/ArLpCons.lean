@@ -379,7 +379,7 @@ theorem ptsF_getD {j d : ℕ} {L : PcpDims} {e : Data} {rV : ℕ} {p : ArParams}
     (hq : q inp = toBits (DeciderProgram.vectorEquiv _ z)) (hLM : L.m ≤ 2 ^ j) (X : Fin L.m) :
     (ptsF q inp).getD X [] = (shoupBinField t ht).toBits
       (ptm L hLM ((regs j).ptOf (ldPart t ht j rV (pull Function.Embedding.inr z))) X) := by
-  have hX : (X : ℕ) < 2 ^ j := lt_of_lt_of_le X.2 hLM
+  have hX : (X : ℕ) < 2 ^ j := lt_of_lt_of_le X.isLt hLM
   simp only [ptsF, comp_apply, pair_apply, fst_apply, hpi, hp, pT_arParams, pM_arParams,
     ldbF_toBits hp q z inp hpi hq, blkF_apply, blocks1_ldPart (ht := ht), BinField.vecBits]
   rw [List.getD_eq_getElem _ _ (by simpa using hX)]

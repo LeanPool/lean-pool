@@ -164,14 +164,14 @@ variable (c : ℕ) (hc : 1 ≤ c) (hc2 : 2 ≤ c) (he : Even c) (lam : ℕ)
 noncomputable def encT (hs : V.sampler.dim (2 ^ n) ≤ registerBits c lam n)
     (q : CL.Detyping.Question DecisionKernel.Label (Fin (PauliSampler.dimension c lam n)))
     (a : Verifier.Answers (outerBound c lam n)) : BitStr :=
-  encL (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) T V hs q.1 a.1
+  encL (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) T V hs q.1 a.val
 
 /-- The encodable byte answers at a typed question: well formed, with the readable conditions
 at their encoding. -/
 def okT (hs : V.sampler.dim (2 ^ n) ≤ registerBits c lam n)
     (q : CL.Detyping.Question DecisionKernel.Label (Fin (PauliSampler.dimension c lam n)))
     (a : Verifier.Answers (outerBound c lam n)) : Prop :=
-  OkL (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) T V hs q.1 a.1 ∧
+  OkL (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) T V hs q.1 a.val ∧
     readOK (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) T V hs q.1
       (encT T V c lam hs q a)
 variable {T V c hc he lam kg} in
@@ -195,7 +195,7 @@ theorem tdata_complete {hs : V.sampler.dim (2 ^ n) ≤ registerBits c lam n}
     (fieldBits_pos c lam n)
     (fieldBits_odd he lam n) (selectorBits c lam n) (selectorBits_le_fieldBits hc lam n)
     (CanonicalGame.divides c hc lam n) hs (four_le_registerBits hc2 lam n) hR u.1 v.1
-    (toBits u.2) (toBits v.2) a.1 b.1
+    (toBits u.2) (toBits v.2) a.val b.val
   generalize (DecisionKernel.program U).toFun = decideAtInput at h soundness
   have hchk := soundness h
   rw [← parsedT_enc ha.1, ← parsedT_enc hb.1] at hchk

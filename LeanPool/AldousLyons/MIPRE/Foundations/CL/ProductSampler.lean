@@ -178,7 +178,7 @@ theorem mapOfPrefix_prodCL (k : ℕ) (u y : Fin (a + b) → 𝔽₂) :
     rw [← split_symm, LinearEquiv.apply_symm_apply]
   rw [prodCL]
   conv_lhs => rw [hu, mapOfPrefix_reindex]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [mapOfPrefix_prod _ _ (hP.liftTo L ha) (hQ.liftTo L hb), split_symm, ← sumElim_reindex]
   simp only [Sum.elim_inl, Sum.elim_inr, mapOfPrefix_liftTo]
 

@@ -71,8 +71,8 @@ because the underlying observables commute. -/
 lemma ObservableStrategy.projector_commute_in_equation
   (S : ObservableStrategy R G)
   (i : Fin G.r) (j k : G.V i) (a b : ZMod 2) :
-    Commute (observableToProjector (S.aliceObs j.1) a)
-      (observableToProjector (S.aliceObs k.1) b) := by
+    Commute (observableToProjector (S.aliceObs j.val) a)
+      (observableToProjector (S.aliceObs k.val) b) := by
   by_cases hjk : j = k
   · subst hjk
     exact commute_observableToProjector (Commute.refl _) a b
@@ -85,7 +85,7 @@ noncomputable def ObservableStrategy.aliceMeasurement
   ∀ i, Layout.Assignment G i → R :=
   fun i assignment ↦
     (Finset.univ : Finset (G.V i)).noncommProd
-      (fun j_idx ↦ observableToProjector (S.aliceObs j_idx.1) (assignment j_idx))
+      (fun j_idx ↦ observableToProjector (S.aliceObs j_idx.val) (assignment j_idx))
       (by
         intro j hj j' hj' hne
         exact ObservableStrategy.projector_commute_in_equation S i j j'
@@ -99,7 +99,7 @@ noncomputable def ObservableStrategy.jointOn
   s.noncommProd
     (fun j ↦
       if hj : j ∈ s then
-        observableToProjector (S.aliceObs j.1) (assignment j hj)
+        observableToProjector (S.aliceObs j.val) (assignment j hj)
       else 1)
     (by
       intro j hj j' hj' hne
@@ -143,7 +143,7 @@ lemma ObservableStrategy.jointOn_sum_one
                     simp [congrArg (fun y ↦ ObservableStrategy.jointOn S i (insert a s) y)
                       (assignEquiv.left_inv assignment).symm]
           _ = ∑ p : ZMod 2 × (∀ j ∈ s, ZMod 2),
-                observableToProjector (S.aliceObs a.1) p.1 *
+                observableToProjector (S.aliceObs a.val) p.1 *
                   ObservableStrategy.jointOn S i s p.2 := by
                 refine Finset.sum_congr rfl ?_
                 intro p
@@ -156,7 +156,7 @@ lemma ObservableStrategy.jointOn_sum_one
                     (Finset.mem_insert_self a s) = b
                   simp [Finset.prodPiInsert]
                 simp only [ha_eval, Finset.mem_insert, true_or, ↓reduceDIte]
-                apply congrArg (fun z ↦ observableToProjector (S.aliceObs a.1) b * z)
+                apply congrArg (fun z ↦ observableToProjector (S.aliceObs a.val) b * z)
                 refine Finset.noncommProd_congr rfl ?_ ?_
                 · intro x hx
                   have hxa : x ≠ a := by
@@ -170,14 +170,14 @@ lemma ObservableStrategy.jointOn_sum_one
                     simp [Finset.prodPiInsert, hxa]
                   simp [hx, hx_eval]
           _ = ∑ β : ∀ j ∈ s, ZMod 2,
-                (∑ b : ZMod 2, observableToProjector (S.aliceObs a.1) b) *
+                (∑ b : ZMod 2, observableToProjector (S.aliceObs a.val) b) *
                   ObservableStrategy.jointOn S i s β := by
                 rw [Fintype.sum_prod_type]
                 simp [sum_univ_zmod_two, add_mul, Finset.sum_add_distrib]
           _ = ∑ β : ∀ j ∈ s, ZMod 2, ObservableStrategy.jointOn S i s β := by
-                have hsum : (∑ b : ZMod 2, observableToProjector (S.aliceObs a.1) b) = 1 := by
+                have hsum : (∑ b : ZMod 2, observableToProjector (S.aliceObs a.val) b) = 1 := by
                   rw [sum_univ_zmod_two]
-                  exact sum_one_observableToProjector (S.aliceObs a.1)
+                  exact sum_one_observableToProjector (S.aliceObs a.val)
                 simp [hsum]
           _ = 1 := ih
   simpa using sumJointOn (Finset.univ : Finset (G.V i))
@@ -236,7 +236,7 @@ omit [StarModule ℂ R] in
 lemma alice_partial_idempotent
   (S : ObservableStrategy R G) (i : Fin G.r)
   (s : Finset (G.V i)) (assignment : Layout.Assignment G i) :
-  let f : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.1) (assignment j)
+  let f : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.val) (assignment j)
   (s.noncommProd f (by
     intro j _ j' _ _
     exact ObservableStrategy.projector_commute_in_equation S i j j'
@@ -251,7 +251,7 @@ lemma alice_partial_idempotent
       (assignment j) (assignment j'))) := by
   classical
   dsimp
-  let f : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.1) (assignment j)
+  let f : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.val) (assignment j)
   let comm : (s : Set (G.V i)).Pairwise (fun x y ↦ Commute (f x) (f y)) := by
     intro j hj j' hj' hne
     simpa [f] using
@@ -270,7 +270,7 @@ lemma alice_partial_idempotent
 lemma alice_partial_selfAdjoint
   (S : ObservableStrategy R G) (i : Fin G.r)
   (s : Finset (G.V i)) (assignment : Layout.Assignment G i) :
-  let f : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.1) (assignment j)
+  let f : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.val) (assignment j)
   star (s.noncommProd f (by
     intro j _ j' _ _
     exact ObservableStrategy.projector_commute_in_equation S i j j'
@@ -281,7 +281,7 @@ lemma alice_partial_selfAdjoint
       (assignment j) (assignment j')) := by
   classical
   dsimp
-  let f : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.1) (assignment j)
+  let f : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.val) (assignment j)
   let comm : (s : Set (G.V i)).Pairwise (fun x y ↦ Commute (f x) (f y)) := by
     intro j hj j' hj' hne
     simpa [f] using
@@ -310,8 +310,8 @@ lemma alice_partial_orthogonal
   (S : ObservableStrategy R G) (i : Fin G.r)
   (s : Finset (G.V i)) (α β : Layout.Assignment G i) (j0 : G.V i) (hj0 : j0 ∈ s)
   (hneq : α j0 ≠ β j0) :
-  let fα : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.1) (α j)
-  let fβ : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.1) (β j)
+  let fα : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.val) (α j)
+  let fβ : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.val) (β j)
   (s.noncommProd fα (by
     intro j _ j' _ _
     exact ObservableStrategy.projector_commute_in_equation S i j j' (α j) (α j'))) *
@@ -320,8 +320,8 @@ lemma alice_partial_orthogonal
     exact ObservableStrategy.projector_commute_in_equation S i j j' (β j) (β j'))) = 0 := by
   classical
   dsimp
-  let fα : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.1) (α j)
-  let fβ : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.1) (β j)
+  let fα : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.val) (α j)
+  let fβ : G.V i → R := fun j ↦ observableToProjector (S.aliceObs j.val) (β j)
   let commα : (s : Set (G.V i)).Pairwise (fun x y ↦ Commute (fα x) (fα y)) := by
     intro j hj j' hj' hne
     simpa [fα] using ObservableStrategy.projector_commute_in_equation S i j j' (α j) (α j')
@@ -348,8 +348,8 @@ lemma alice_partial_orthogonal
             exact Finset.noncommProd_erase_mul s hj0 (fun j ↦ fα j * fβ j) hcomm_prod
     _ = 0 := by
           have hj0zero : fα j0 * fβ j0 = 0 := by
-            exact projector_orthogonal_of_ne (S.aliceObs j0.1) (S.alice_isObservable j0.1) (α j0)
-              (β j0) hneq
+            exact projector_orthogonal_of_ne (S.aliceObs j0.val) (S.alice_isObservable j0.val)
+              (α j0) (β j0) hneq
           simp [hj0zero]
 
 /-- For each equation $i$, the assignment-indexed family of Alice projectors
@@ -385,7 +385,7 @@ lemma ObservableStrategy.aliceMeasurement_commute_bobMeasurement
   ObservableStrategy.aliceMeasurement S i α * ObservableStrategy.bobMeasurement S j β =
     ObservableStrategy.bobMeasurement S j β * ObservableStrategy.aliceMeasurement S i α := by
   classical
-  let f : G.V i → R := fun k ↦ observableToProjector (S.aliceObs k.1) (α k)
+  let f : G.V i → R := fun k ↦ observableToProjector (S.aliceObs k.val) (α k)
   let comm : ((Finset.univ : Finset (G.V i)) : Set (G.V i)).Pairwise
       (fun x y ↦ Commute (f x) (f y)) := by
     intro x hx y hy hxy
@@ -394,7 +394,7 @@ lemma ObservableStrategy.aliceMeasurement_commute_bobMeasurement
       Commute (ObservableStrategy.bobMeasurement S j β) (f x) := by
     intro x hx
     simpa [ObservableStrategy.bobMeasurement, f] using
-      commute_observableToProjector (S.alice_bob_commute x.1 j).symm β (α x)
+      commute_observableToProjector (S.alice_bob_commute x.val j).symm β (α x)
   have hcomm_prod :
       Commute (ObservableStrategy.bobMeasurement S j β)
         ((Finset.univ : Finset (G.V i)).noncommProd f comm) :=
@@ -406,12 +406,12 @@ omit [StarModule ℂ R] in
 lemma ObservableStrategy.aliceObs_mul_aliceMeasurement
     (S : ObservableStrategy R G)
     (i : Fin G.r) (j : G.V i) (assignment : Layout.Assignment G i) :
-    S.aliceObs j.1 * ObservableStrategy.aliceMeasurement S i assignment =
+    S.aliceObs j.val * ObservableStrategy.aliceMeasurement S i assignment =
       ((-1 : ℂ) ^ (assignment j).val) •
         ObservableStrategy.aliceMeasurement S i assignment := by
   classical
   let f : G.V i → R :=
-    fun k ↦ observableToProjector (S.aliceObs k.1) (assignment k)
+    fun k ↦ observableToProjector (S.aliceObs k.val) (assignment k)
   let comm : ((Finset.univ : Finset (G.V i)) : Set (G.V i)).Pairwise
       (fun x y ↦ Commute (f x) (f y)) := by
     intro x hx y hy hxy
@@ -429,36 +429,36 @@ lemma ObservableStrategy.aliceObs_mul_aliceMeasurement
     exact Finset.noncommProd_erase_mul
       (Finset.univ : Finset (G.V i)) (by simp) f comm
   have hcomm_rest :
-      Commute (S.aliceObs j.1)
+      Commute (S.aliceObs j.val)
         (((Finset.univ : Finset (G.V i)).erase j).noncommProd f restComm) := by
     refine Finset.noncommProd_commute _ _ _ _ ?_
     intro k hk
     have hkj : k ≠ j := by
       intro h
       exact (Finset.mem_erase.mp hk).1 h
-    have hobs : Commute (S.aliceObs j.1) (S.aliceObs k.1) := by
+    have hobs : Commute (S.aliceObs j.val) (S.aliceObs k.val) := by
       simpa [Function.onFun] using (S.sameEquation_comm i) hkj.symm
-    change Commute (S.aliceObs j.1)
-      (observableToProjector (S.aliceObs k.1) (assignment k))
+    change Commute (S.aliceObs j.val)
+      (observableToProjector (S.aliceObs k.val) (assignment k))
     rw [observableToProjector]
     apply Commute.smul_right
     apply Commute.add_right (.one_right _)
     exact hobs.smul_right _
   calc
-    S.aliceObs j.1 * ObservableStrategy.aliceMeasurement S i assignment
-        = S.aliceObs j.1 *
+    S.aliceObs j.val * ObservableStrategy.aliceMeasurement S i assignment
+        = S.aliceObs j.val *
             ((Finset.univ : Finset (G.V i)).noncommProd f comm) := by
               simp [ObservableStrategy.aliceMeasurement, f]
-    _ = S.aliceObs j.1 *
+    _ = S.aliceObs j.val *
             ((((Finset.univ : Finset (G.V i)).erase j).noncommProd f restComm) *
               f j) := by rw [hsplit]
     _ = ((Finset.univ : Finset (G.V i)).erase j).noncommProd f restComm *
-            (S.aliceObs j.1 * f j) := by
+            (S.aliceObs j.val * f j) := by
               rw [← mul_assoc, hcomm_rest.eq, mul_assoc]
     _ = ((Finset.univ : Finset (G.V i)).erase j).noncommProd f restComm *
             (((-1 : ℂ) ^ (assignment j).val) • f j) := by
               rw [observable_mul_observableToProjector]
-              exact S.alice_isObservable j.1
+              exact S.alice_isObservable j.val
     _ = ((-1 : ℂ) ^ (assignment j).val) •
             (((Finset.univ : Finset (G.V i)).erase j).noncommProd f restComm * f j) := by
               rw [mul_smul_comm]
@@ -487,7 +487,8 @@ noncomputable def ObservableStrategy.toProjectorStrategy
 lemma ObservableStrategy.toProjectorStrategy_aliceObs
     (S : ObservableStrategy R G)
     (i : Fin G.r) (j : G.V i) :
-    ProjectorStrategy.aliceObs (ObservableStrategy.toProjectorStrategy S) i j = S.aliceObs j.1 := by
+    ProjectorStrategy.aliceObs (ObservableStrategy.toProjectorStrategy S) i j =
+      S.aliceObs j.val := by
   classical
   refine IsMeasurementSystem.eq_of_forall_mul_eq
     ((ObservableStrategy.toProjectorStrategy S).alice_ms i) ?_
@@ -524,7 +525,7 @@ noncomputable def toProjectorStrategy
     {n : Type*} [Fintype n] [DecidableEq n] {G : Layout}
     (strat : BipartiteObservableStrategy n G) (i : Fin G.r) (j : G.V i) :
     ProjectorStrategy.aliceObs strat.toProjectorStrategy i j =
-      bipartiteAliceLift (strat.obs j.1) := by
+      bipartiteAliceLift (strat.obs j.val) := by
   simpa [toProjectorStrategy] using
     ObservableStrategy.toProjectorStrategy_aliceObs strat.toObservableStrategy i j
 

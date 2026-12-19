@@ -208,11 +208,11 @@ theorem isXBit_diag (SV : PermStrategy (V.tgame n).doubled) (p : Bool × V.Quest
     (r : Role) (S : LIDT.CL.Ty) (Tc : MvPolynomial (Fin L.m) (Fq t ht)) (Cc₀ : Circuit)
     (q : LIDT.CL.Question (Fq t ht) (2 ^ j)) (i : ℕ) :
     IsXBit (SV.toSync.P.M p) fun a => (honestBits d hM S (ldPolys L hLM
-      (pairPcp L V n Tc Cc₀ p.2 p.2 a.1 a.1) r) q).getD i false := by
+      (pairPcp L V n Tc Cc₀ p.2 p.2 a.val a.val) r) q).getD i false := by
   set lR := (V.tgame n).lenR p.2
   set lL := (V.tgame n).lenL p.2
-  refine isXBit_of_controlledAffine (SV.toSync.isPVMIn p) (fun a => rdBits lR a.1)
-    (fun m => (SV.toSync_bit p m).2 m.2) (fun a => lnBits lR lL a.1)
+  refine isXBit_of_controlledAffine (SV.toSync.isPVMIn p) (fun a => rdBits lR a.val)
+    (fun m => (SV.toSync_bit p m).2 m.isLt) (fun a => lnBits lR lL a.val)
     (fun m => (SV.toSync_bit p (lR + m)).1)
     (fun k u => ofBool ((honestBits d hM S (ldPolys L hLM (pairPcp L V n Tc Cc₀ p.2 p.2
       (List.ofFn k ++ toBits u) (List.ofFn k ++ toBits u)) r) q).getD i false))
@@ -231,14 +231,14 @@ theorem isZBit_diag (SV : PermStrategy (V.tgame n).doubled) (p : Bool × V.Quest
     (r : Role) (S : LIDT.CL.Ty) (Tc : MvPolynomial (Fin L.m) (Fq t ht)) (Cc₀ : Circuit)
     (q : LIDT.CL.Question (Fq t ht) (2 ^ j)) {i : ℕ} (hi : i < lenR t j d L (r, S)) :
     IsZBit (SV.toSync.P.M p) fun a => (honestBits d hM S (ldPolys L hLM
-      (pairPcp L V n Tc Cc₀ p.2 p.2 a.1 a.1) r) q).getD i false := by
+      (pairPcp L V n Tc Cc₀ p.2 p.2 a.val a.val) r) q).getD i false := by
   set lR := (V.tgame n).lenR p.2
-  refine isZBit_of_readable (SV.toSync.isPVMIn p) (fun a => rdBits lR a.1)
-    (fun m => (SV.toSync_bit p m).2 m.2)
+  refine isZBit_of_readable (SV.toSync.isPVMIn p) (fun a => rdBits lR a.val)
+    (fun m => (SV.toSync_bit p m).2 m.isLt)
     (fun k => (honestBits d hM S (ldPolys L hLM (pairPcp L V n Tc Cc₀ p.2 p.2
       (List.ofFn k) (List.ofFn k)) r) q).getD i false) _ fun a ha => ?_
   have hlen := SV.toSync_len p a ha
-  have ht := take_eq_ofFn (a := a.1) (R := lR) (by rw [hlen]; exact Nat.le_add_right _ _)
+  have ht := take_eq_ofFn (a := a.val) (R := lR) (by rw [hlen]; exact Nat.le_add_right _ _)
   exact getD_pairPcp_readable d hM hLM V n r S Tc Cc₀ p.2 p.2 ht ht q hi
 
 /-! ## The bits at the oracle -/
@@ -325,14 +325,14 @@ theorem isXBit_pair (SV : PermStrategy (V.tgame n).doubled) (z : V.Questions n)
     (S : LIDT.CL.Ty) (Tc : MvPolynomial (Fin L.m) (Fq t ht)) (Cc₀ : Circuit)
     (q : LIDT.CL.Question (Fq t ht) (2 ^ j)) (i : ℕ) :
     IsXBit (jointM V n SV z) fun ab => (honestBits d hM S (ldPolys L hLM
-      (pairPcp L V n Tc Cc₀ (qA V n z) (qB V n z) ab.1.1 ab.2.1) .oracle) q).getD i false := by
+      (pairPcp L V n Tc Cc₀ (qA V n z) (qB V n z) ab.1.val ab.2.val) .oracle) q).getD i false := by
   set lRA := (V.tgame n).lenR (qA V n z)
   set lLA := (V.tgame n).lenL (qA V n z)
   set lRB := (V.tgame n).lenR (qB V n z)
   set lLB := (V.tgame n).lenL (qB V n z)
   refine isXBit_of_controlledAffine (isPVMIn_jointM V n SV z)
-    (fun ab => Fin.append (rdBits lRA ab.1.1) (rdBits lRB ab.2.1)) (fun m => ?_)
-    (fun ab => Sum.elim (lnBits lRA lLA ab.1.1) (lnBits lRB lLB ab.2.1)) (fun m => ?_)
+    (fun ab => Fin.append (rdBits lRA ab.1.val) (rdBits lRB ab.2.val)) (fun m => ?_)
+    (fun ab => Sum.elim (lnBits lRA lLA ab.1.val) (lnBits lRB lLB ab.2.val)) (fun m => ?_)
     (fun k v => ofBool ((honestBits d hM S (ldPolys L hLM (pairPcp L V n Tc Cc₀ (qA V n z)
       (qB V n z) (List.ofFn (fun m => k (Fin.castAdd lRB m)) ++ toBits (fun m => v (.inl m)))
       (List.ofFn (fun m => k (Fin.natAdd lRA m)) ++ toBits (fun m => v (.inr m)))) .oracle)
@@ -340,9 +340,9 @@ theorem isXBit_pair (SV : PermStrategy (V.tgame n).doubled) (z : V.Questions n)
     (fun k v w => ?_) _ fun ab hab => ?_
   · refine Fin.addCases (fun m => ?_) (fun m => ?_) m
     · simp only [Fin.append_left]
-      exact isZBit_jointM_fst V n SV z ((SV.toSync_bit _ m).2 m.2)
+      exact isZBit_jointM_fst V n SV z ((SV.toSync_bit _ m).2 m.isLt)
     · simp only [Fin.append_right]
-      exact isZBit_jointM_snd V n SV z ((SV.toSync_bit _ m).2 m.2)
+      exact isZBit_jointM_snd V n SV z ((SV.toSync_bit _ m).2 m.isLt)
   · rcases m with m | m
     · exact isXBit_jointM_fst V n SV z (SV.toSync_bit _ (lRA + m)).1
     · exact isXBit_jointM_snd V n SV z (SV.toSync_bit _ (lRB + m)).1
@@ -363,25 +363,25 @@ theorem isZBit_pair (SV : PermStrategy (V.tgame n).doubled) (z : V.Questions n)
     (S : LIDT.CL.Ty) (Tc : MvPolynomial (Fin L.m) (Fq t ht)) (Cc₀ : Circuit)
     (q : LIDT.CL.Question (Fq t ht) (2 ^ j)) {i : ℕ} (hi : i < lenR t j d L (.oracle, S)) :
     IsZBit (jointM V n SV z) fun ab => (honestBits d hM S (ldPolys L hLM
-      (pairPcp L V n Tc Cc₀ (qA V n z) (qB V n z) ab.1.1 ab.2.1) .oracle) q).getD i false := by
+      (pairPcp L V n Tc Cc₀ (qA V n z) (qB V n z) ab.1.val ab.2.val) .oracle) q).getD i false := by
   set lRA := (V.tgame n).lenR (qA V n z)
   set lRB := (V.tgame n).lenR (qB V n z)
   refine isZBit_of_readable (isPVMIn_jointM V n SV z)
-    (fun ab => Fin.append (rdBits lRA ab.1.1) (rdBits lRB ab.2.1)) (fun m => ?_)
+    (fun ab => Fin.append (rdBits lRA ab.1.val) (rdBits lRB ab.2.val)) (fun m => ?_)
     (fun k => (honestBits d hM S (ldPolys L hLM (pairPcp L V n Tc Cc₀ (qA V n z) (qB V n z)
       (List.ofFn (fun m => k (Fin.castAdd lRB m))) (List.ofFn (fun m => k (Fin.natAdd lRA m))))
       .oracle) q).getD i false) _ fun ab hab => ?_
   · refine Fin.addCases (fun m => ?_) (fun m => ?_) m
     · simp only [Fin.append_left]
-      exact isZBit_jointM_fst V n SV z ((SV.toSync_bit _ m).2 m.2)
+      exact isZBit_jointM_fst V n SV z ((SV.toSync_bit _ m).2 m.isLt)
     · simp only [Fin.append_right]
-      exact isZBit_jointM_snd V n SV z ((SV.toSync_bit _ m).2 m.2)
+      exact isZBit_jointM_snd V n SV z ((SV.toSync_bit _ m).2 m.isLt)
   · obtain ⟨ha, hb⟩ := jointM_ne_zero V n hab
     have hlA := SV.toSync_len _ _ ha
     have hlB := SV.toSync_len _ _ hb
     have e := getD_pairPcp_readable d hM hLM V n .oracle S Tc Cc₀ _ _
-      (take_eq_ofFn (a := ab.1.1) (R := lRA) (by rw [hlA]; exact Nat.le_add_right _ _))
-      (take_eq_ofFn (a := ab.2.1) (R := lRB) (by rw [hlB]; exact Nat.le_add_right _ _)) q hi
+      (take_eq_ofFn (a := ab.1.val) (R := lRA) (by rw [hlA]; exact Nat.le_add_right _ _))
+      (take_eq_ofFn (a := ab.2.val) (R := lRB) (by rw [hlB]; exact Nat.le_add_right _ _)) q hi
     simpa only [Fin.append_left, Fin.append_right, rdBits] using e
 
 end MIPRE.Tailored.AnsRed.Typed

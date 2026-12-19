@@ -320,11 +320,13 @@ def decB (B : ℕ) (u : QuestionType P ℓ) (tb : BitStr) : Verifier.Answers B :
 
 variable {Q R plen splitR splitL} in
 theorem decB_enc_of_ok {B : ℕ} {u : QuestionType P ℓ} (a : Verifier.Answers B)
-    (h : OkLayout Q R plen splitR splitL u a.1) :
-    decB Q R splitR splitL B u (enc Q R splitR u a.1) = a := by
+    (h : OkLayout Q R plen splitR splitL u a.val) :
+    decB Q R splitR splitL B u (enc Q R splitR u a.val) = a := by
   have e := dec_enc_of_ok h
   unfold decB
-  have hb : (dec Q R splitR splitL u (enc Q R splitR u a.1)).length ≤ B := by rw [e]; exact a.2
+  have hb : (dec Q R splitR splitL u (enc Q R splitR u a.val)).length ≤ B := by
+    rw [e]
+    exact a.property
   simp only [hb, ↓reduceDIte]
   exact Subtype.ext e
 

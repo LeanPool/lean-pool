@@ -245,7 +245,7 @@ theorem clSoundness_ldc_one
     (rA := fun (σc : Seed F m) (x' : Question F m) => amap (σc.2 : F) x')
     (rB := fun (σc : Seed F m) (y' : Question F m) => amap (σc.2 : F) y')
     (C := 3 * m)
-    (fun σc x' y' a b hμ0 hacc => hD_qmap hm σc.1 σc.2.2 x' y' hμ0 a b hacc)
+    (fun σc x' y' a b hμ0 hacc => hD_qmap hm σc.1 σc.2.property x' y' hμ0 a b hacc)
     (fun x y => pushforward_le (d := d) (ldc := 1) hm x y)
   -- the adapted strategy is good
   have hval' : 1 - (adapted σc S).value ≤ 3 * (m : ℝ) * (1 - S.value) := hval

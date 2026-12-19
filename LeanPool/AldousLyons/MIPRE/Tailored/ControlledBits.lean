@@ -377,7 +377,7 @@ variable {X : Type*} [Fintype X] {G : TailoredGame X} (S : PermStrategy G.double
 
 /-- **The synchronous strategy charges only answers of the game's lengths.** -/
 theorem toSync_len (p : Bool × X) (a : Verifier.Answers G.maxLen) (ha : S.toSync.P.M p a ≠ 0) :
-    a.1.length = G.len p.2 := by
+    a.val.length = G.len p.2 := by
   change S.ansProj G.maxLen p a ≠ 0 at ha
   unfold ansProj at ha
   split_ifs at ha with hl
@@ -387,11 +387,11 @@ theorem toSync_len (p : Bool × X) (a : Verifier.Answers G.maxLen) (ha : S.toSyn
 /-- **The answer bits of the synchronous strategy are X-bits, and Z-bits below the readable
 length.** -/
 theorem toSync_bit (p : Bool × X) (j : ℕ) :
-    IsXBit (S.toSync.P.M p) (fun a => a.1.getD j false) ∧
-      (j < G.lenR p.2 → IsZBit (S.toSync.P.M p) (fun a => a.1.getD j false)) := by
+    IsXBit (S.toSync.P.M p) (fun a => a.val.getD j false) ∧
+      (j < G.lenR p.2 → IsZBit (S.toSync.P.M p) (fun a => a.val.getD j false)) := by
   have hle := G.len_le_maxLen p.2
-  have e : bitObs (S.toSync.P.M p) (fun a => a.1.getD j false) =
-      encObs (S.ansProj G.maxLen p) (fun a (_ : Fin 1) => a.1.getD j false) 0 := rfl
+  have e : bitObs (S.toSync.P.M p) (fun a => a.val.getD j false) =
+      encObs (S.ansProj G.maxLen p) (fun a (_ : Fin 1) => a.val.getD j false) 0 := rfl
   unfold IsXBit IsZBit
   rw [e]
   by_cases hj : j < G.doubled.len p
