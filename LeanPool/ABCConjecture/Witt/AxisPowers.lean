@@ -58,14 +58,15 @@ theorem prod_mul_divAxes {f : MvPolynomial σ R} {v : ι → σ} {b : ι → ℕ
   let e : σ →₀ ℕ := ∑ i, Finsupp.single (v i) (b i)
   have he (m : σ →₀ ℕ) (hm : m ∈ f.support) : e ≤ m := by
     intro j
-    simp only [e, Finsupp.finsetSum_apply, Finsupp.single_apply]
+    simp only [e, sum_apply, Finsupp.single_apply]
     by_cases h : ∃ i, v i = j
     · obtain ⟨i, rfl⟩ := h
       simpa [hv.eq_iff] using hb _ hm i
-    · simp [not_exists.mp h]
+    · have hne : ∀ i, j ≠ v i := fun i => Ne.symm (not_exists.mp h i)
+      simp [hne]
   have hz : modMonomial f e = 0 := by
     ext m
-    rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    rw [AddMonoidAlgebra.coeff_zero, zero_apply]
     by_cases h : e ≤ m
     · exact coeff_modMonomial_of_le f h
     · rw [coeff_modMonomial_of_not_le f h]

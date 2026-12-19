@@ -34,28 +34,28 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 /-- `P[x,w] = ∏_{i ∈ Δ(x,w)} (-s_i)` if `Δ(x,w) ⊆ A x`, and `0` otherwise. -/
 noncomputable def Pmat (g : Cube ι → Bool) (A : Cube ι → Finset ι) :
     Matrix (Ones g) (Ones g) (MvPolynomial ι ℤ) :=
-  fun x w => if diffSet x.1 w.1 ⊆ A x.1 then ∏ i ∈ diffSet x.1 w.1, -(X i) else 0
+  fun x w => if diffSet x.val w.val ⊆ A x.val then ∏ i ∈ diffSet x.val w.val, -(X i) else 0
 
 /-- `U` is diagonal with entry `∏_{i ∈ A x} (1 - s_i^2)` at `x`. -/
 noncomputable def Umat (g : Cube ι → Bool) (A : Cube ι → Finset ι) :
     Matrix (Ones g) (Ones g) (MvPolynomial ι ℤ) :=
-  Matrix.diagonal fun x => ∏ i ∈ A x.1, (1 - X i ^ 2)
+  Matrix.diagonal fun x => ∏ i ∈ A x.val, (1 - X i ^ 2)
 
 /-- `Q'[x,z] = M[x,z]` if the agreement set of `x` and `z` is disjoint from `A x`, else `0`. -/
 noncomputable def Qmat (g : Cube ι → Bool) (A : Cube ι → Finset ι) :
     Matrix (Ones g) (Ones g) (MvPolynomial ι ℤ) :=
-  fun x z => if Disjoint (agSet x.1 z.1) (A x.1) then agMon x.1 z.1 else 0
+  fun x z => if Disjoint (agSet x.val z.val) (A x.val) then agMon x.val z.val else 0
 
 theorem Pmat_apply (g : Cube ι → Bool) (A : Cube ι → Finset ι) (x w : Ones g) :
     Pmat g A x w
-      = if diffSet x.1 w.1 ⊆ A x.1 then ∏ i ∈ diffSet x.1 w.1, -(X i) else 0 := rfl
+      = if diffSet x.val w.val ⊆ A x.val then ∏ i ∈ diffSet x.val w.val, -(X i) else 0 := rfl
 
 theorem Qmat_apply (g : Cube ι → Bool) (A : Cube ι → Finset ι) (x z : Ones g) :
-    Qmat g A x z = if Disjoint (agSet x.1 z.1) (A x.1) then agMon x.1 z.1 else 0 := rfl
+    Qmat g A x z = if Disjoint (agSet x.val z.val) (A x.val) then agMon x.val z.val else 0 := rfl
 
 omit [DecidableEq ι] in
 theorem agMatrix_apply (g : Cube ι → Bool) (x z : Ones g) :
-    agMatrix g x z = agMon x.1 z.1 := rfl
+    agMatrix g x z = agMon x.val z.val := rfl
 
 /-! ### The wing identity, coordinate by coordinate -/
 
@@ -144,33 +144,33 @@ theorem wing_sum (x z : Cube ι) (A : Finset ι) :
 
 /-- `P * M = U * Q'` (Lemma 3.8 (i) of the paper), using the wing property. -/
 theorem Pmat_mul_agMatrix (g : Cube ι → Bool) (A : Cube ι → Finset ι)
-    (hA : ∀ x : Ones g, IsWing g x.1 (A x.1)) :
+    (hA : ∀ x : Ones g, IsWing g x.val (A x.val)) :
     Pmat g A * agMatrix g = Umat g A * Qmat g A := by
   refine Matrix.ext fun x z => ?_
   have hR : (Umat g A * Qmat g A) x z
-      = (∏ i ∈ A x.1, (1 - (X i : MvPolynomial ι ℤ) ^ 2))
-          * (if Disjoint (agSet x.1 z.1) (A x.1) then agMon x.1 z.1 else 0) := by
+      = (∏ i ∈ A x.val, (1 - (X i : MvPolynomial ι ℤ) ^ 2))
+          * (if Disjoint (agSet x.val z.val) (A x.val) then agMon x.val z.val else 0) := by
     unfold Umat
     rw [Matrix.diagonal_mul, Qmat_apply]
   have hL : (Pmat g A * agMatrix g) x z
-      = ∑ w ∈ univ.filter (fun w : Ones g => diffSet x.1 w.1 ⊆ A x.1),
-          (∏ i ∈ diffSet x.1 w.1, -(X i : MvPolynomial ι ℤ)) * agMon w.1 z.1 := by
+      = ∑ w ∈ univ.filter (fun w : Ones g => diffSet x.val w.val ⊆ A x.val),
+          (∏ i ∈ diffSet x.val w.val, -(X i : MvPolynomial ι ℤ)) * agMon w.val z.val := by
     rw [Matrix.mul_apply, Finset.sum_filter]
     refine Finset.sum_congr rfl fun w _ => ?_
     rw [Pmat_apply, agMatrix_apply, ite_mul, zero_mul]
   rw [hL, hR, ← wing_sum]
-  refine Finset.sum_bij (fun (w : Ones g) _ => diffSet x.1 w.1) ?_ ?_ ?_ ?_
+  refine Finset.sum_bij (fun (w : Ones g) _ => diffSet x.val w.val) ?_ ?_ ?_ ?_
   · intro w hw
     exact Finset.mem_powerset.mpr (Finset.mem_filter.mp hw).2
   · intro w₁ _ w₂ _ h
-    have h' : diffSet x.1 w₁.1 = diffSet x.1 w₂.1 := h
+    have h' : diffSet x.val w₁.val = diffSet x.val w₂.val := h
     apply Subtype.ext
-    calc w₁.1 = flipSet x.1 (diffSet x.1 w₁.1) := (flipSet_diffSet x.1 w₁.1).symm
-      _ = flipSet x.1 (diffSet x.1 w₂.1) := by rw [h']
-      _ = w₂.1 := flipSet_diffSet x.1 w₂.1
+    calc w₁.val = flipSet x.val (diffSet x.val w₁.val) := (flipSet_diffSet x.val w₁.val).symm
+      _ = flipSet x.val (diffSet x.val w₂.val) := by rw [h']
+      _ = w₂.val := flipSet_diffSet x.val w₂.val
   · intro S hS
-    have hS' : S ⊆ A x.1 := Finset.mem_powerset.mp hS
-    refine ⟨⟨flipSet x.1 S, hA x S hS'⟩, ?_, diffSet_flipSet x.1 S⟩
+    have hS' : S ⊆ A x.val := Finset.mem_powerset.mp hS
+    refine ⟨⟨flipSet x.val S, hA x S hS'⟩, ?_, diffSet_flipSet x.val S⟩
     rw [Finset.mem_filter]
     refine ⟨Finset.mem_univ _, ?_⟩
     rw [diffSet_flipSet]
@@ -189,8 +189,8 @@ theorem constantCoeff_Pmat (g : Cube ι → Bool) (A : Cube ι → Finset ι) (x
       Finset.prod_empty, map_one]
   · rw [ite_eq_right hxw, Pmat_apply]
     split_ifs with h
-    · have hne : (diffSet x.1 w.1).Nonempty := by
-        rw [Finset.nonempty_iff_ne_empty]
+    · have hne : (diffSet x.val w.val).Nonempty := by
+        rw [← Finset.ne_empty_iff_nonempty]
         exact fun h0 => hxw (Subtype.ext (diffSet_eq_empty_iff.mp h0))
       obtain ⟨i, hi⟩ := hne
       rw [map_prod]

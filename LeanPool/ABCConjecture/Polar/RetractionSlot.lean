@@ -107,7 +107,7 @@ lemma slotOp_nonempty {ι : I → Ω} (hι : Function.Injective ι)
     apply supported_of_high_vars hw (he j)
     · rintro _ ⟨i, rfl⟩; exact (hwι i).ge
     · rintro _ ⟨i, rfl⟩ _
-      exact (coeff_sub _ _ _ _).trans (sub_eq_zero.mpr ((hA i j).trans
+      exact (AddMonoidAlgebra.coeff_sub_apply _ _ _).trans (sub_eq_zero.mpr ((hA i j).trans
         (coeff_insert hι A i j).symm))
   let y (j) := M j - e j
   have hy (j) : IsWeightedHomogeneous w (y j) s := Homogeneous.sub (hM j) (he j)

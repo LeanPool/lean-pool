@@ -94,11 +94,11 @@ end
 /-! ### Exception -/
 
 private def chart (P : MvPolynomial (Option ι) ℚ) : MvPolynomial ι ℚ :=
-  bind₁ (fun i => i.elim 1 X) P
+  aeval (fun i => i.elim 1 X) P
 
 private lemma aeval_chart [Algebra ℚ K] (P : MvPolynomial (Option ι) ℚ) (z : ι → K) :
     aeval z (chart P) = aeval (a z ∘ idx base) P := by
-  rw [chart, aeval_bind₁]
+  rw [chart, comp_aeval_apply]
   have : (fun i : Option ι => aeval z (i.elim 1 X : MvPolynomial ι ℚ)) = a z ∘ idx base := by
     funext i
     cases i <;> simp [idx, base, a]

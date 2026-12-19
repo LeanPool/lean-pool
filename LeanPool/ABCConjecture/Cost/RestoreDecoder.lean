@@ -83,7 +83,7 @@ lemma decode_minus [DecidableEq B]
   · intro J hJ hne
     rw [rob _ J (Finset.mem_filter.1 hJ).2
       (fun _ hj => Finset.piecewise_eq_of_notMem _ _ _ hj)]
-    obtain ⟨j, hj⟩ := Finset.nonempty_iff_ne_empty.mpr hne
+    obtain ⟨j, hj⟩ := Finset.ne_empty_iff_nonempty.mp hne
     rw [piKronecker_eq_zero _ (i := j), zero_kronecker]
     rw [Finset.piecewise_eq_of_mem _ _ _ hj, Pi.sub_apply, Matrix.mul_sub, hm, hp, sub_self]
   · rw [Finset.piecewise_empty, rob _ ∅ he (fun _ _ => rfl), funext hp, piKronecker_one]

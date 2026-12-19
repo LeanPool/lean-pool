@@ -135,7 +135,7 @@ lemma DetBound.lat_coord [Finite ι] (h : G.DetBound k τ)
   rw [b.det.map_smul_univ, OAI.NumberTheory.Transcendence.Arith.Gauge.det_update,
     smul_eq_mul, map_mul,
     map_prod] at hh
-  rw [Real.exp_sub, le_div_iff₀' (Real.exp_pos _), Real.exp_nat_mul]
+  rw [Real.exp_sub, le_div_iff₀' (Real.exp_pos _), Real.exp_natCast_mul]
   refine le_trans (mul_le_mul_of_nonneg_right ?_ ((G.abs v).nonneg _)) hh
   rw [← Finset.card_univ, ← Finset.prod_const]
   exact Finset.prod_le_prod₀ (fun _ _ => Real.exp_nonneg _) (fun j _ => hlo j)

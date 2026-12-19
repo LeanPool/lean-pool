@@ -524,7 +524,7 @@ private theorem relation_of_count {X Y I J : Type*}
     intro d
     by_cases hmem : d ∈ p.support
     · obtain ⟨j, rfl⟩ := hcovers d ((le_totalDegree hmem).trans hp)
-      simpa [p, vectors, coeff_sum, coeff_smul, Finset.sum_apply] using congrFun ha j
+      simpa [p, vectors, coeff_sum, Finset.sum_apply] using congrFun ha j
     · simpa using not_ne_iff.mp (mt mem_support_iff.mpr hmem)
 
 private noncomputable def sourceDegree {m b : ℕ} (u : Fin (b + 1) × Simplex m b) :

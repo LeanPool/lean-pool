@@ -349,7 +349,7 @@ instance [Module R A] : (single n A).Scalar R where
 /-- Coordinate, valid any degree. -/
 def val : (single n A).E i →+ A := (supported (i = n) A).subtype
 
-lemma val_zero_of_ne (x : (single n A).E i) (h : i ≠ n) : val x = 0 := x.2 h
+lemma val_zero_of_ne (x : (single n A).E i) (h : i ≠ n) : val x = 0 := x.property h
 
 @[ext]
 lemma ext {x y : (single n A).E i} (h : val x = val y) : x = y := Subtype.ext h

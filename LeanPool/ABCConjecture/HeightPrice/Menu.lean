@@ -45,7 +45,7 @@ private theorem bound_entries {v : Place K} {T : X → K} {a e : ℝ}
   | inf w =>
     rw [ga_inf]
     have hN : (Nat.card X : ℝ) ≤ (exp e) ^ 2 := by
-      rw [← exp_nat_mul]
+      rw [← exp_natCast_mul]
       exact le_trans (le_exp_log _) (exp_le_exp.mpr (by push_cast; linarith))
     let := Fintype.ofFinite X
     rw [Bound, archEu, finsum_eq_sum_of_fintype]

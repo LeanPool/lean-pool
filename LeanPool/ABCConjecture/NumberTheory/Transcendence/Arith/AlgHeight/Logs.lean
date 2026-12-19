@@ -40,7 +40,7 @@ lemma abv_mul_le (hx : v.abv x ≤ exp a) (hy : v.abv y ≤ exp b) :
 
 lemma abv_pow_le (hx : v.abv x ≤ exp a) (n : ℕ) :
     v.abv (x ^ n) ≤ exp (n * a) := by
-  rw [map_pow, exp_nat_mul]
+  rw [map_pow, exp_natCast_mul]
   exact pow_le_pow_left₀ (v.abv.nonneg _) hx _
 
 lemma abv_prod_le {s : Finset ι} {f : ι → K} {g : ι → ℝ}

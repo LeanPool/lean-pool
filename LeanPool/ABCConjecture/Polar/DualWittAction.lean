@@ -182,10 +182,10 @@ lemma wlower_kernel [Finite I] {d : ℝ} (hd : d < (p : ℝ) ^ s)
     ext m
     by_cases hm : m = 0
     · simp [hm, ← constantCoeff_eq]
-    rw [coeff_C, ite_eq_right (Ne.symm hm)]
+    rw [coeff_C, ite_eq_right hm]
     by_contra h0
     have hm' : m ∈ (g - C (constantCoeff g)).support := by
-      simpa [mem_support_iff, coeff_C, Ne.symm hm] using h0
+      simpa [mem_support_iff, coeff_C, hm] using h0
     obtain ⟨i, n, rfl⟩ := additive_monomials (p := p) _ (additive_of_invDeriv_constant g hi) hm'
     have hn : n < s := (pow_lt_pow_iff_right₀ (show 1 < (p : ℝ) from by
       exact_mod_cast (Fact.out (p := p.Prime)).one_lt)).mp (by

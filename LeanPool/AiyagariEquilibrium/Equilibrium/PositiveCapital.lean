@@ -193,7 +193,7 @@ theorem markovOp_incomeIndicator (z₁ : Z) (s : P.State) :
 theorem le_integral_incomeIndicator {μ : ProbabilityMeasure P.State} (hμ : P.IsStationary μ)
     {z₁ : Z} {p₀ : ℝ} (hp : ∀ z, p₀ ≤ P.transitionMatrix z z₁) :
     p₀ ≤ ∫ s, P.incomeIndicator z₁ s ∂(μ : Measure P.State) := by
-  have hprob : IsProbabilityMeasure (μ : Measure P.State) := μ.2
+  have hprob : IsProbabilityMeasure (μ : Measure P.State) := μ.prop
   calc p₀ = ∫ _s, p₀ ∂(μ : Measure P.State) := by simp
     _ ≤ ∫ s, P.markovOp (P.incomeIndicator z₁) s ∂(μ : Measure P.State) := by
         refine integral_mono (integrable_const _) ((P.markovOp _).integrable _) fun s => ?_
@@ -290,7 +290,7 @@ theorem aggregateCapital_pos_of_cost (hfl : assetFloor = 0) {μ : ProbabilityMea
   have hbound : ∀ s : P.State, ε * P.incomeIndicator z₁ s ≤ P.policyCoord s := by
     intro s
     by_cases hz : s.2 = z₁
-    · have hmem : ((s.1 : ℝ)) ∈ Icc (0 : ℝ) assetCap := s.1.2
+    · have hmem : ((s.1 : ℝ)) ∈ Icc (0 : ℝ) assetCap := s.1.property
       have hge := hεle _ hmem
       have hind : P.incomeIndicator z₁ s = 1 := by simp [hz]
       have hpc : P.policyCoord s = P.policy ((s.1 : ℝ), s.2) := rfl

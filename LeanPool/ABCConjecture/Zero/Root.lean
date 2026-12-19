@@ -40,7 +40,7 @@ theorem root_of_pderiv (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectRing K p]
     · rw [rz]; exact dvd_zero p
     have t := congrArg (fun q => AddMonoidAlgebra.coeff q (m - Finsupp.single i 1)) (h i)
     rw [coeff_pderiv, Finsupp.sub_add_single_one_cancel rz,
-      AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ← Nat.cast_add_one]
+      AddMonoidAlgebra.coeff_zero, zero_apply, ← Nat.cast_add_one]
       at t
     have val : (m - Finsupp.single i 1 : σ →₀ ℕ) i + 1 = m i := by
       rw [Finsupp.tsub_apply, Finsupp.single_eq_same]

@@ -366,7 +366,7 @@ theorem flatten_mem {V : Submodule R (ι → R)} {x}
   intro v hv
   choose w hw ew using hv
   obtain rfl := funext ew
-  rw [Submodule.mem_comap, LinearEquiv.coe_coe, flatten_piKVec]
+  rw [Submodule.mem_comap, LinearEquiv.coe_toLinearMap, flatten_piKVec]
   exact piKVec_mem fun ⟨b,k⟩ => hw b k
 
 variable [DecidableEq d] [DecidableEq β]

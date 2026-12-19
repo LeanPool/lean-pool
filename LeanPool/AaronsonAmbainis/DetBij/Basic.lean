@@ -83,7 +83,7 @@ noncomputable def agExp (x z : Cube ι) : ι →₀ ℕ :=
 
 omit [DecidableEq ι] in
 theorem agExp_apply (x z : Cube ι) (j : ι) : agExp x z j = if x j = z j then 1 else 0 := by
-  rw [agExp, Finsupp.finsetSum_apply, Finset.sum_eq_single j]
+  rw [agExp, sum_apply, Finset.sum_eq_single j]
   · split_ifs <;> simp
   · intro i _ hij
     split_ifs

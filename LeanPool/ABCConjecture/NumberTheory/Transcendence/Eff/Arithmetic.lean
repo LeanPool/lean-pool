@@ -440,7 +440,8 @@ theorem can_algebraMap_rat_enum :
   · eff
 
 @[effect] theorem eff_rat_ofScientific : Eff Rat.ofScientific := by
-  unfold Rat.ofScientific
+  eff_intro m s e
+  rw [Rat.ofScientific_def]
   eff
 
 @[effect] theorem eff_scientific_rat :

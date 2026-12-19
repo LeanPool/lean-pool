@@ -75,7 +75,7 @@ public lemma markedTensor_abv {v : AbsoluteValue K ℝ} (m : ℕ) {U C : X → K
   calc
     _ ≤ ∏ _j ∈ univ.erase k, exp e :=
       prod_le_prod₀ (fun _ _ => v.nonneg _) (fun _ _ => hU _)
-    _ = exp ((univ.erase k).card * e) := by rw [prod_const, Real.exp_nat_mul]
+    _ = exp ((univ.erase k).card * e) := by rw [prod_const, Real.exp_natCast_mul]
     _ ≤ _ := by
       gcongr
       exact (card_erase_le ..).trans_eq (by simp)

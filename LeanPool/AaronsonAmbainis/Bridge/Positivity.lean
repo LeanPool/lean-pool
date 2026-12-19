@@ -69,7 +69,7 @@ omit [Fintype ι] in
 theorem isRow_one (g : Cube ι → Bool) (x : Cube ι) : IsRow g x (fun _ => 1) := by
   refine ⟨fun _ => zero_le_one, fun S hS => ?_⟩
   have hne : S.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro h
     rw [h, AaronsonAmbainis.Bridge.flipSet_empty] at hS
     exact hS rfl

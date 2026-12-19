@@ -112,7 +112,7 @@ private lemma val_fixed (v : Valuation K Γ) (hv : ∀ q : ℚ, v q ≤ 1)
   · use e
     rw [add_sub_cancel_left, show B * (u - e) / L = B / L ^ 2 * ((u - e) * L) by field_simp,
       map_mul, map_mul]
-    refine ⟨mul_le_of_le_one_right' (mul_le_one' (sub e) h₁), fun _ h₂ ↦ ?_⟩
+    refine ⟨mul_le_of_le_one_right' (mul_le_one (sub e) h₁), fun _ h₂ ↦ ?_⟩
     apply mul_lt_of_lt_one_right
     · exact pos_iff_ne_zero.mpr (v.ne_zero_iff.mpr (div_ne_zero hB (pow_ne_zero _ hL)))
     · exact (mul_le_of_le_one_left' (sub e)).trans_lt (h₁.lt_of_ne h₂)

@@ -159,7 +159,7 @@ theorem map_mem_upper {g : AGL ι R} (f : R →+* S) (hg : g ∈ upper b R) :
 /-- Apply a coefficient homomorphism componentwise to an element of the patterned upper
 subgroup. -/
 def mapUpper (b : ι → α) (f : R →+* S) : upper b R →* upper b S :=
-  ((map f).comp (upper b R).subtype).codRestrict _ fun g => map_mem_upper f g.2
+  ((map f).comp (upper b R).subtype).codRestrict _ fun g => map_mem_upper f g.property
 
 @[simp] theorem coe_mapUpper (f : R →+* S) (g : upper b R) :
     (mapUpper b f g : AGL ι S) = map f g := rfl
@@ -178,7 +178,7 @@ theorem bijective_slots :
     refine Subtype.ext (ext_entry fun i j => ?_)
     by_cases h : isSlot b i j
     · exact congrFun e ⟨i, j, h⟩
-    · rw [entry_of_not_isSlot f.2 h, entry_of_not_isSlot g.2 h]
+    · rw [entry_of_not_isSlot f.property h, entry_of_not_isSlot g.property h]
   · intro v
     let M := Matrix.of fun i j : ι =>
       if h : b i < b j then v ⟨i, some j, h⟩ else (1 : Matrix ι ι R) i j
@@ -308,9 +308,9 @@ theorem combine_inj_slot (p p' : T.Fine × T.Coarse)
       · by_cases hk : b i < b k
         · by_cases hkj : isSlot b k j
           · rw [coarse_entry _ _ hkj, coarse_entry _ _ hkj, (ih k hk hkj).2]
-          · rw [entry_of_not_isSlot (T.coarse p.2).2 hkj,
-              entry_of_not_isSlot (T.coarse p'.2).2 hkj]
-        · rw [(mem_upper.mp (T.combine p').2).sub_one hk, zero_mul, zero_mul]
+          · rw [entry_of_not_isSlot (T.coarse p.2).property hkj,
+              entry_of_not_isSlot (T.coarse p'.2).property hkj]
+        · rw [(mem_upper.mp (T.combine p').property).sub_one hk, zero_mul, zero_mul]
       · split_ifs with hj
         · rw [ho hj]
         · rfl
@@ -362,7 +362,7 @@ def tile (a : AGL ι (ZMod V)) : AGL ι ℤ :=
   T.fine (T.parts a).2.1
 
 theorem tile_mem_upper (a : AGL ι (ZMod V)) : T.tile a ∈ upper b ℤ :=
-  (T.fine _).2
+  (T.fine _).property
 
 theorem tile_box (a : AGL ι (ZMod V)) : T.Box 0 (T.tile a) :=
   T.fine_box _
@@ -476,7 +476,8 @@ protected theorem equiv (h : Rare A p) (e : Y ≃ X) : Rare A (fun y => p (e y))
 
 theorem fst (h : Rare A p) (Y : Type*) : Rare A (fun z : X × Y => p z.1) := by
   let e : {z : X × Y // p z.1} ≃ Subtype p × Y :=
-    ⟨fun z => (⟨z.1.1, z.2⟩, z.1.2), fun z => ⟨(z.1.1, z.2), z.1.2⟩, fun _ => rfl, fun _ => rfl⟩
+    ⟨fun z => (⟨z.val.1, z.property⟩, z.val.2),
+      fun z => ⟨(z.1.val, z.2), z.1.property⟩, fun _ => rfl, fun _ => rfl⟩
   rw [Rare, Nat.card_congr e, Nat.card_prod, Nat.card_prod, ← mul_assoc]
   exact Nat.mul_le_mul_right _ h
 
@@ -491,7 +492,7 @@ theorem eval {Z : Y → Type*} {y : Y} {r : Z y → Prop} (h : Rare A r) :
 protected theorem «exists» [Finite X] [Fintype Y] {r : Y → X → Prop}
     (h : ∀ y, Rare (A * Fintype.card Y) (r y)) :
     Rare A (fun x => ∃ y, r y x) := by
-  let f : (Σ y, Subtype (r y)) → {x // ∃ y, r y x} := fun z => ⟨z.2.1, z.1, z.2.2⟩
+  let f : (Σ y, Subtype (r y)) → {x // ∃ y, r y x} := fun z => ⟨z.2.val, z.1, z.2.property⟩
   have hf : Surjective f := by rintro ⟨x, y, hy⟩; exact ⟨⟨y, x, hy⟩, rfl⟩
   refine (Nat.mul_le_mul_left A (Nat.card_le_card_of_surjective f hf)).trans ?_
   rw [Nat.card_sigma]
@@ -507,7 +508,7 @@ protected theorem or [Finite X] (hp : Rare (A * 2) p) (hq : Rare (A * 2) q) :
     rintro (_ | _) <;> simpa)
 
 theorem fin_lt {n t : ℕ} (h : A * t ≤ n) : Rare A (fun x : Fin n => x.val < t) := by
-  let f : {x : Fin n // x.val < t} → Fin t := fun x => ⟨x.1.1, x.2⟩
+  let f : {x : Fin n // x.val < t} → Fin t := fun x => ⟨x.val.val, x.property⟩
   have hf : Injective f := fun _ _ e => Subtype.ext (Fin.ext (congrArg (@Fin.val t) e))
   refine (Nat.mul_le_mul_left A (Nat.card_le_card_of_injective f hf)).trans ?_
   simpa

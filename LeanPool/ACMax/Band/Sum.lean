@@ -136,8 +136,8 @@ theorem nb_ball_injectivity
       have h0 : s.2.getVert 0 = x := s.2.getVert_zero
       have hLv : s.2.getVert s.2.length = s.1 := s.2.getVert_length
       have hcontra : (0 : ℕ) = s.2.length :=
-        hpath.getVert_injOn (by simp only [Set.mem_ofPred_eq]; omega)
-          (by simp only [Set.mem_ofPred_eq]; omega) (by rw [h0, hLv, hvx])
+        hpath.getVert_injOn (Set.mem_Iic.mpr (Nat.zero_le _)) (Set.mem_Iic.mpr le_rfl)
+          (by rw [h0, hLv, hvx])
       omega
     have hinj : Set.InjOn (fun s : Σ v : V, G.Walk x v => s.1)
         ↑((Finset.Icc 1 ℓ).biUnion (fun k => nbWalksFrom G x k)) := by

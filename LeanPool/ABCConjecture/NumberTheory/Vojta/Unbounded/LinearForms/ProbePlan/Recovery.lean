@@ -37,7 +37,7 @@ lemma translate_bound {R : Type*} [CommRing R] (v : RingSeminorm R) (hv : v 1 = 
     rw [exp_add]
     linear_combination exp w * add_one_le_exp 1 + one_le_exp hw
   have B_ge : 1 ≤ (B : ℝ) := by linarith [exp_pos w]
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   refine (l1_bind₁_le (x := fun i => C (x i) + X i) (r := fun _ => B) ?_ p).trans
     ((l1_const_le _ (NNReal.coe_le_coe.mp B_ge) p).trans
       (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ B_ge hd) (apply_nonneg _ _)))
@@ -154,7 +154,7 @@ lemma finite_saving (v : FinPlace K) (y : τ → 𝓞 K)
   refine (mul_le_of_le_one_right (v.abv.nonneg _) (v.abv_le_one b)).trans ?_
   rw [map_prod, ← Finset.sum_neg_distrib, exp_sum]
   refine Finset.prod_le_prod₀ (fun e _ => v.abv.nonneg _) (fun e _ => ?_)
-  rw [map_pow, ← mul_neg, exp_nat_mul]
+  rw [map_pow, ← mul_neg, exp_natCast_mul]
   exact pow_le_pow_left₀ (v.abv.nonneg _) (hy e) _
 
 variable [Fintype α] [Nonempty α] [DecidableEq β] [Fintype γ] {a : γ → K}

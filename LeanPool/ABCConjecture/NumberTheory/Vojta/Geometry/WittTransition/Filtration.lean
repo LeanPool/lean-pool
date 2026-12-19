@@ -74,9 +74,9 @@ lemma eval₂_of_degree (φ : A →+* R) (hc : ∀ a, F.has 0 (φ a)) {x : σ �
 /-- Polynomial extension by a weight. No signs required. -/
 def poly (w : σ → ℝ) : EnergyFiltration (MvPolynomial σ R) where
   has d f := ∀ m, F.has (d - Finsupp.weight w m) (f.coeff m)
-  zero _ := by rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]; exact F.zero
+  zero _ := by rw [AddMonoidAlgebra.coeff_zero, zero_apply]; exact F.zero
   weaken h le m := F.weaken (h m) (by gcongr)
-  add h g m := by rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; exact F.add (h m) (g m)
+  add h g m := by rw [AddMonoidAlgebra.coeff_add, add_apply]; exact F.add (h m) (g m)
   neg h m := by rw [coeff_neg]; exact F.neg (h m)
   one m := by
     classical

@@ -188,34 +188,34 @@ parties into a configuration on all $n$ parties.
 def combineFirst {n d : ℕ} (m : ℕ) (_hm : m ≤ n)
     (x : Config m d) (y : Config (n - m) d) : Config n d :=
   fun i =>
-    if hi : i.1 < m then
-      x ⟨i.1, hi⟩
+    if hi : i.val < m then
+      x ⟨i.val, hi⟩
     else
-      y ⟨i.1 - m, by
-        have him : m ≤ i.1 := Nat.le_of_not_gt hi
-        exact Nat.sub_lt_sub_right him i.2⟩
+      y ⟨i.val - m, by
+        have him : m ≤ i.val := Nat.le_of_not_gt hi
+        exact Nat.sub_lt_sub_right him i.isLt⟩
 
 /-- The embedding of the first $m$ indices into $\mathrm{Fin}\, n$. -/
 def leftIndex {m n : ℕ} (hm : m ≤ n) (i : Fin m) : Fin n :=
-  ⟨i.1, lt_of_lt_of_le i.2 hm⟩
+  ⟨i.val, lt_of_lt_of_le i.isLt hm⟩
 
 /-- The embedding of the last $n-m$ indices into $\mathrm{Fin}\, n$. -/
 def rightIndex {m n : ℕ} (hm : m ≤ n) (i : Fin (n - m)) : Fin n :=
-  ⟨m + i.1, by omega⟩
+  ⟨m + i.val, by omega⟩
 
 /-- Combining and then restricting to the left block recovers the left input. -/
 @[simp]
 lemma combineFirst_leftIndex {n d m : ℕ} (hm : m ≤ n)
     (x : Config m d) (y : Config (n - m) d) (i : Fin m) :
     combineFirst (n := n) (d := d) m hm x y (leftIndex hm i) = x i := by
-  simp [combineFirst, leftIndex, i.2]
+  simp [combineFirst, leftIndex, i.isLt]
 
 /-- Combining and then restricting to the right block recovers the right input. -/
 @[simp]
 lemma combineFirst_rightIndex {n d m : ℕ} (hm : m ≤ n)
     (x : Config m d) (y : Config (n - m) d) (i : Fin (n - m)) :
     combineFirst (n := n) (d := d) m hm x y (rightIndex hm i) = y i := by
-  have hnot : ¬ m + i.1 < m := by omega
+  have hnot : ¬ m + i.val < m := by omega
   simp [combineFirst, rightIndex, hnot]
 
 /- ## Reduced density matrices and AME -/

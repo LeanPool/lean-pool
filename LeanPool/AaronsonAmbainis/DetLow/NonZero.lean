@@ -67,8 +67,8 @@ theorem agCount_lt (x z : Cube ι) (h : x ≠ z) : agCount x z < Fintype.card ι
   exact ⟨i, mem_univ i, hi⟩
 
 theorem evalMat_apply (c : ℝ) (g : Cube ι → Bool) (x z : Ones g) :
-    (evalAt c).mapMatrix (agMatrix g) x z = c ^ agCount x.1 z.1 :=
-  evalAt_agMon c x.1 z.1
+    (evalAt c).mapMatrix (agMatrix g) x z = c ^ agCount x.val z.val :=
+  evalAt_agMon c x.val z.val
 
 /-- A row of the ones of `g` has fewer than `2 ^ n` off-diagonal entries. -/
 theorem card_erase_succ_le (g : Cube ι → Bool) (x : Ones g) :
@@ -103,9 +103,9 @@ theorem evalMat_dominant (g : Cube ι → Bool) (c : ℝ) (hc : c = 2 ^ Fintype.
         ≤ ∑ _z ∈ univ.erase x, c ^ Fintype.card ι := by
           apply Finset.sum_le_sum
           intro z hz
-          have hzx : x.1 ≠ z.1 := fun h => (Finset.ne_of_mem_erase hz) (Subtype.ext h.symm)
+          have hzx : x.val ≠ z.val := fun h => (Finset.ne_of_mem_erase hz) (Subtype.ext h.symm)
           rw [evalMat_apply, Real.norm_of_nonneg (pow_nonneg hcpos.le _), ← pow_succ]
-          exact pow_le_pow_right₀ hc1 (agCount_lt x.1 z.1 hzx)
+          exact pow_le_pow_right₀ hc1 (agCount_lt x.val z.val hzx)
       _ = ((univ.erase x).card : ℝ) * c ^ Fintype.card ι := by
           rw [Finset.sum_const, nsmul_eq_mul]
   rw [hdiag]

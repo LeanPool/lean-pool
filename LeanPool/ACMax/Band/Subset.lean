@@ -193,7 +193,7 @@ theorem ahl_ball_girth_subset {n : ℕ} (G : SimpleGraph (Fin n)) (S : Finset (F
     intro w
     have hh : H.degree w = degWithin G S' w.val := induce_degree_eq_degWithin G S' w
     rw [hh]
-    exact hS'min w.val (Finset.mem_coe.mp w.2)
+    exact hS'min w.val (Finset.mem_coe.mp w.property)
   -- The SUM Moore bound is violated on `H`, forcing a short `H`-cycle.
   have hbig : Fintype.card (↥(↑S' : Set (Fin n))) ^ ℓ * (Fintype.card (↥(↑S' : Set (Fin n))) - 1)
       < (∑ w, H.degree w) * ∑ k ∈ Finset.range ℓ,
@@ -226,7 +226,7 @@ theorem ahl_ball_girth_subset {n : ℕ} (G : SimpleGraph (Fin n)) (S : Finset (F
     intro x hx
     rw [SimpleGraph.Walk.support_map, List.mem_map] at hx
     obtain ⟨y, -, rfl⟩ := hx
-    exact hS'sub (Finset.mem_coe.mp y.2)
+    exact hS'sub (Finset.mem_coe.mp y.property)
   obtain ⟨hk3, hex⟩ := cycle_walk_to_zmod hwc2 hsupp
   refine ⟨(wc.map emb.toHom).length, hk3, ?_, hex⟩
   rw [SimpleGraph.Walk.length_map]

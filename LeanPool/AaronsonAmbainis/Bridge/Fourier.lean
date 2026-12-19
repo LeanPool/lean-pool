@@ -99,7 +99,7 @@ theorem sum_chi (U : Finset ι) :
   · subst h
     simp only [chi_empty, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one]
     exact card_cube
-  · obtain ⟨j, hj⟩ := Finset.nonempty_iff_ne_empty.mpr h
+  · obtain ⟨j, hj⟩ := Finset.ne_empty_iff_nonempty.mp h
     have h1 : ∑ x : Cube ι, chi U (flipSet x {j}) = ∑ x : Cube ι, chi U x :=
       Equiv.sum_comp
         (Function.Involutive.toPerm (fun x : Cube ι => flipSet x {j})

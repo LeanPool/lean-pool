@@ -129,7 +129,8 @@ theorem onSupp_sub_keep (P : (σ →₀ ℕ) → Prop) (f : MvPolynomial σ K) :
     OnSupp (fun m => ¬P m) (f - keep P f) := by
   classical
   intro m h hm
-  exact mem_support_iff.mp h (by rw [coeff_sub, coeff_keep, ite_eq_left hm, sub_self])
+  exact mem_support_iff.mp h
+    (by rw [AddMonoidAlgebra.coeff_sub_apply, coeff_keep, ite_eq_left hm, sub_self])
 
 theorem OnSupp.iff_mem :
     OnSupp P f ↔ f ∈ restrictSupport R {m | P m} := Iff.rfl

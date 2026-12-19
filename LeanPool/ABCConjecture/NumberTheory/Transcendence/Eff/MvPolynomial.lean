@@ -330,9 +330,8 @@ theorem can_liftAdd :
 
 @[effect] theorem can_bind₁ :
     Can (MV R σ, ALL (τ : Type*) [ERep τ],
-      getE (fun x y : R => x * y) ⟶ₑ getE (@MvPolynomial.bind₁ σ τ R _)) := by
+      getE (fun x y : R => x * y) ⟶ₑ getE (@MvPolynomial.aeval R (MvPolynomial τ R) σ _ _ _)) := by
   eff_intro' R σ
-  unfold MvPolynomial.bind₁
   eff
 
 @[effect] theorem can_pderiv :

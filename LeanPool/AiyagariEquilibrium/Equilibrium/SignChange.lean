@@ -134,7 +134,7 @@ theorem le_aggregateCapital {μ : ProbabilityMeasure P.State} (hμ : P.IsStation
   have hbound : ∀ s : P.State, ε * P.incomeIndicator z₁ s ≤ P.policyCoord s := by
     intro s
     by_cases hz : s.2 = z₁
-    · have hge := hpol _ (s.1.2 : ((s.1 : ℝ)) ∈ Icc (0 : ℝ) assetCap)
+    · have hge := hpol _ (s.1.property : ((s.1 : ℝ)) ∈ Icc (0 : ℝ) assetCap)
       have hind : P.incomeIndicator z₁ s = 1 := by simp [hz]
       have hpc : P.policyCoord s = P.policy ((s.1 : ℝ), s.2) := rfl
       rw [hind, mul_one, hpc, hz]
@@ -329,7 +329,7 @@ theorem aggregateCapital_le_of_consumption_bound {μ : ProbabilityMeasure P.Stat
   have hbound : ∀ s : P.State, P.policyCoord s
       ≤ (1 - ε) * P.maxIncome + (1 - ε) * (1 + P.interest) * P.assetCoord s := by
     intro s
-    have hmem : ((s.1 : ℝ)) ∈ Icc (0 : ℝ) assetCap := s.1.2
+    have hmem : ((s.1 : ℝ)) ∈ Icc (0 : ℝ) assetCap := s.1.property
     have hlbs := hlb s.2 _ hmem
     have hres : P.resources ((s.1 : ℝ), s.2) = P.income s.2 + (1 + P.interest) * (s.1 : ℝ) := by
       simp only [resources, max_eq_right hmem.1]
@@ -344,7 +344,7 @@ theorem aggregateCapital_le_of_consumption_bound {μ : ProbabilityMeasure P.Stat
   have hsplit : ∫ s, ((1 - ε) * P.maxIncome + (1 - ε) * (1 + P.interest) * P.assetCoord s)
         ∂(μ : Measure P.State)
       = (1 - ε) * P.maxIncome + (1 - ε) * (1 + P.interest) * K := by
-    have hprob : IsProbabilityMeasure (μ : Measure P.State) := μ.2
+    have hprob : IsProbabilityMeasure (μ : Measure P.State) := μ.prop
     rw [integral_add (integrable_const _) ((P.assetCoord.integrable _).const_mul _)]
     have h1 : ∫ _s : P.State, (1 - ε) * P.maxIncome ∂(μ : Measure P.State)
         = (1 - ε) * P.maxIncome := by simp
