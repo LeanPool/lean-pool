@@ -10,10 +10,10 @@ public import LeanPool.FiberPinnedGraphCores.Defs
 public import LeanPool.FiberPinnedGraphCores.LowDegreeIndecomposable
 
 /-!
-# Fiber-Pinned Direct Products (Theorem 1)
+# Fiber-pinned direct products
 
-This module formalizes the general fiber-pinning construction of Section 3 (Theorem 1):
-given any finite, connected, triangle-free simple graph `M` with `χ(M) ≥ 4` and any vertex
+This module implements the fiber-pinning construction used in Theorem 1 of Le's research note.
+Given any finite, connected, triangle-free simple graph `M` with `χ(M) ≥ 4` and any vertex
 `w ∈ V(M)`, let `B₀(M, w)` be obtained from `K₃ × M` by adjoining a single vertex `z` adjacent
 precisely to the fiber `K₃ × {w}`, and let `B` be a core of `B₀(M, w)`.
 
@@ -26,8 +26,8 @@ precisely to the fiber `K₃ × {w}`, and let `B` be a core of `B₀(M, w)`.
   indecomposable by Lemma 3 (`indecomposable_of_core_deg_le_three`).
 * `prod_K3_core_not_isCore`: the fiber-collapse endomorphism `F(i, b) = (i, e(c_i(b)))` on
   `K₃ × B` identifies `(0, (0, w))` with `(0, (1, w))`, so `K₃ × B` is not a core.
-* `theorem_fiberPinned_counterexample` (Theorem 1): packages the resulting counterexample pair
-  `(K₃, B)` with `|V(B)| ≤ 3 |V(M)| + 1`.
+* `theorem_fiberPinned_counterexample`: the existential consequence of Theorem 1. The proof
+  extracts a core to construct a counterexample pair with orders `3` and at most `3 |V(M)| + 1`.
 -/
 
 @[expose] public section
@@ -381,12 +381,13 @@ theorem prod_K3_core_not_isCore {V : Type*} {M : SimpleGraph V} {w : V}
     congrArg Prod.fst (Option.some.inj (congrArg Subtype.val (congrArg Prod.snd hEq)))
   exact (by decide : (0 : Fin 3) ≠ 1) h01
 
-/-! ## Theorem 1 (General Fiber-Pinning Counterexample) -/
+/-! ## Existence of counterexamples -/
 
-/-- **Theorem 1.** Starting from any finite, connected, triangle-free simple graph `M` with
-`χ(M) ≥ 4` and any vertex `w ∈ V(M)`, taking `B` to be a core of the fiber-pinned extension
-`B₀(M, w)` yields a pair `(K₃, B)` of finite, connected, directly indecomposable, homomorphically
-incomparable cores with `|V(B)| ≤ 3 |V(M)| + 1` whose direct product `K₃ × B` is not a core. -/
+/-- Existential consequence of Le's Theorem 1. From a finite connected triangle-free simple
+graph `M` with `χ(M) ≥ 4` and a chosen vertex `w`, there exist finite connected directly
+indecomposable, homomorphically incomparable cores of orders `3` and at most `3 |V(M)| + 1`
+whose direct product fails to be a core. The proof obtains the second factor by extracting
+a core of `fiberPinnedGraph M w`. -/
 theorem theorem_fiberPinned_counterexample {V : Type} [Finite V]
     (M : SimpleGraph V) (w : V)
     (hConn : M.Connected)

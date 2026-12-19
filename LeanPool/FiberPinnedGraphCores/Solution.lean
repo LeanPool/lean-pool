@@ -14,7 +14,7 @@ public import LeanPool.FiberPinnedGraphCores.Grotzsch
 
 This top-level module assembles the complete disproof of Conjecture 3 of Okrasa and Rzazewski
 (*Fine-grained complexity of the graph homomorphism problem for bounded-treewidth graphs*,
-`arXiv:1906.08371v3`, Section 5, PDF p. 19; *SIAM J. Comput.* 50(2):487–508, 2021):
+`arXiv:1906.08371v3`, Section 5; *SIAM J. Comput.* 50(2):487–508, 2021):
 
 > **Conjecture 3 (`ProductCoreConjecture`).** If `H₁` and `H₂` are finite, connected, directly
 > indecomposable, homomorphically incomparable cores, then their direct product `H₁ × H₂` is a
@@ -23,15 +23,16 @@ This top-level module assembles the complete disproof of Conjecture 3 of Okrasa 
 ## Proof architecture
 
 1. `LowDegreeIndecomposable`: proves Lemma 3 (`indecomposable_of_core_deg_le_three`) — every
-   finite, connected, non-2-colourable core with a vertex of degree at most `3` is directly
-   indecomposable — together with core extraction (`exists_core`) and the admissibility of `K₃`.
-2. `FiberPinning`: proves Theorem 1 (`theorem_fiberPinned_counterexample`) — starting from any
-   finite, connected, triangle-free graph `M` with `χ(M) ≥ 4` and any vertex `w ∈ V(M)`, a core
-   `B` of the fiber-pinned extension `B₀(M, w) = (K₃ × M) ∪ {z}` satisfies all hypotheses of
-   Conjecture 3 together with `K₃`, has `|V(B)| ≤ 3 |V(M)| + 1`, and fails corehood in `K₃ × B`.
+   finite, connected, non-2-colourable simple graph that is a core and has a vertex of degree
+   at most `3` is directly indecomposable. The module also proves finite core extraction
+   (`exists_core`) and the properties needed for the factor `K₃`.
+2. `FiberPinning` proves an existential consequence of Le's Theorem 1
+   (`theorem_fiberPinned_counterexample`). For each finite connected triangle-free simple graph
+   `M` with `χ(M) ≥ 4` and each vertex `w`, it obtains a counterexample pair using `K₃` and
+   a core of the fiber-pinned extension. The second factor has order at most `3 |V(M)| + 1`.
 3. `Grotzsch`: constructs the 11-vertex Grötzsch graph `μ(C₅)` and proves it is connected,
    triangle-free, and not 3-colourable.
-4. This file: instantiates Theorem 1 with `M = μ(C₅)` to obtain Corollary 2
+4. This file specializes the existence result to `M = μ(C₅)` to obtain Corollary 2
    (`corollary_grotzsch_counterexample`, giving `|V(H₁)| = 3` and `|V(H₂)| ≤ 34`) and closes
    `main_target` with `answer = false`.
 -/
@@ -40,7 +41,7 @@ This top-level module assembles the complete disproof of Conjecture 3 of Okrasa 
 
 namespace OkrasaRzazewski1906
 
-/-- **Corollary 2 (Explicit counterexample to Conjecture 3).** Instantiating Theorem 1 with the
+/-- **Corollary 2 (Explicit counterexample to Conjecture 3).** The choice of the
 11-vertex Grötzsch graph `M = μ(C₅)` and its apex `w` yields a pair `(H₁, H₂) = (K₃, B)` of
 finite, connected, directly indecomposable, incomparable cores with `|V(H₁)| = 3` and
 `|V(H₂)| ≤ 34` whose direct product `H₁ × H₂` is not a core. -/
@@ -64,7 +65,7 @@ theorem corollary_grotzsch_counterexample :
 Grötzsch counterexample `(K₃, B)`. -/
 def answer : Bool := false
 
-/-- Main target: Conjecture 3 of Okrasa and Rzazewski (`arXiv:1906.08371v3`, Section 5, PDF p. 19)
+/-- Main target: Conjecture 3 of Okrasa and Rzazewski (`arXiv:1906.08371v3`, Section 5)
 is false. -/
 theorem productCoreConjecture_false : ¬ ProductCoreConjecture := by
   intro hConj

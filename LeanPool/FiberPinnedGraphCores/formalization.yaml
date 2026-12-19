@@ -3,7 +3,7 @@ project:
   name: Fiber-pinned counterexamples to closure of graph cores under direct product
   description: Disproves Conjecture 3 of Okrasa and Rzążewski. The direct product of two finite,
     connected, directly indecomposable, homomorphically incomparable graph cores can fail to be
-    a core. The fiber-pinning construction works from any finite connected triangle-free graph with
+    a core. The fiber-pinning construction works from any finite connected triangle-free simple graph with
     no proper three-coloring. Starting from the Grötzsch graph gives factors with 3 and at most
     34 vertices.
   authors:
@@ -15,13 +15,13 @@ classification:
   - 05C60
   - 05C76
 sources:
-- title: Fiber-pinned counterexamples to closure of graph cores under direct product
+- title: Disproof of Conjecture 3 of Okrasa and Rzążewski via Fiber-Pinned Direct Products
   id: https://github.com/linh-math-proofs/okrasa-rzazewski-product-cores/blob/a847b1e9dcbe3a70571a31174a8ac39929babb91/RESEARCH_NOTE.pdf
   authors:
   - Linh V. H. Le
   relationship: formalizes
-  note: Le, Research Note, Theorem 1, Corollary 2, and Lemma 3. Okrasa and Rzążewski, arXiv:1906.08371v3,
-    §5, Conjecture 3.
+  note: The Lean endpoint is an existential consequence of Theorem 1. Corollary 2 and Lemma 3
+    supply the Grötzsch specialization and the direct indecomposability criterion.
 - title: Fine-grained complexity of the graph homomorphism problem for bounded-treewidth graphs
   id: https://arxiv.org/abs/1906.08371v3
   relationship: background
