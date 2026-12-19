@@ -9,6 +9,7 @@ module
 public import LeanPool.CyclicRainbowFacets.Defs
 public import LeanPool.CyclicRainbowFacets.KSSCnt
 public import LeanPool.CyclicRainbowFacets.KSSRot
+public import Mathlib.Data.Finset.Max
 
 /-! # The coloring construction for complementary even-dimensional Gale facets -/
 
