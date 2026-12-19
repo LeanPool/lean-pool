@@ -73,8 +73,10 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   E[(∫_{[0, t] × E} W d(ξ - ν))²] = E ∫_{[0, t] × E} W² dν, and if moreover T_0 = 0 every
   martingale of the natural filtration indexed by [0, ∞) is M_0 plus a compensated integral. On
   the canonical space a non-explosive Girsanov transform P^y is absolutely continuous with respect
-  to P on F_∞ = ⨆_t F_t iff its density process is uniformly integrable, and a law locally
-  absolutely continuous on the histories is a Girsanov transform. For the marked Poisson process
+  to P on F_∞ = ⨆_t F_t iff its density process is uniformly integrable. When the reference
+  kernels have atomless hazards and a fixed mark at infinity, a law locally absolutely
+  continuous on the histories is obtained by transforming those kernels and using its own
+  initial law. For the marked Poisson process
   with finite mark intensity and a predictable factor bounded above and away from zero, the files
   prove Girsanov's theorem at stopping times and Kakutani's dichotomy on F_∞. For a deterministic
   factor and a deterministic first time, P^φ and P are equivalent or mutually singular according
@@ -688,11 +690,10 @@ main_results:
     measurable function of the history and the next point with 0 < ε ≤ y ≤ C < ∞. Then P^y and P
     are equivalent on F_∞ = ⨆_t F_t iff the Hellinger integral ∫_{(T_0, ∞] × E} (√φ - 1)² dt ν(dz)
     of the predictable factor process φ is finite almost surely under P and under P^y.
-  source_ref: 'S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948),
-    214–224, doi:10.2307/1969123; J. Jacod, Multivariate point processes: predictable projection,
-    Radon–Nikodym derivatives, representation of martingales, Z. Wahrscheinlichkeitstheorie verw.
-    Gebiete 31 (1975), 235–253, doi:10.1007/BF00536010, Section 5. The Lean proof localises at the
-    times where the Hellinger process crosses a level.'
+  source_ref: 'Yu. M. Kabanov, R. Sh. Liptser and A. N. Shiryaev, Absolute continuity and
+    singularity of locally absolutely continuous probability distributions. II, Math. USSR-Sb.
+    36 (1980), 31–58, doi:10.1070/SM1980v036n01ABEH001760, equation (155) and Theorem 20.
+    The Lean proof treats atomless compensators and localises at Hellinger crossing times.'
 - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_eq_setLIntegral_of_subset
   informal: In the setting of the previous result, let τ be a stopping time of the natural
     filtration indexed by [0, ∞), possibly infinite. For every F ∈ F_τ with F ⊆ {τ < ∞},
