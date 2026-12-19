@@ -65,6 +65,14 @@ theorem mem_oneJunction {σ : E} {x : E × E} :
   rw [oneJunction, Submodule.mem_prod, Submodule.mem_orthogonal_singleton_iff_inner_right,
     Submodule.mem_span_singleton]
 
+/-- A gyrator: efforts are determined by flows through a skew-adjoint map `J`. -/
+def gyrator (J : E →ₗ[ℝ] E) : Submodule ℝ (E × E) :=
+  effortGraph J
+
+/-- A gyrator with a skew-adjoint map is a Dirac structure. -/
+theorem isDirac_gyrator {J : E →ₗ[ℝ] E} (hJ : IsSkew J) : IsDirac (gyrator J) :=
+  (isDirac_effortGraph_iff J).2 hJ
+
 variable [FiniteDimensional ℝ E]
 
 /-- A `0`-junction is a Dirac structure. -/
@@ -84,14 +92,6 @@ theorem orth_zeroJunction (σ : E) : orth (zeroJunction σ) = zeroJunction σ :=
 
 theorem orth_oneJunction (σ : E) : orth (oneJunction σ) = oneJunction σ :=
   isDirac_oneJunction σ
-
-/-- A gyrator: efforts are determined by flows through a skew-adjoint map `J`. -/
-def gyrator (J : E →ₗ[ℝ] E) : Submodule ℝ (E × E) :=
-  effortGraph J
-
-/-- A gyrator with a skew-adjoint map is a Dirac structure. -/
-theorem isDirac_gyrator {J : E →ₗ[ℝ] E} (hJ : IsSkew J) : IsDirac (gyrator J) :=
-  (isDirac_effortGraph_iff J).2 hJ
 
 end Junctions
 
