@@ -683,8 +683,11 @@ lemma diskPt_mem (t s : I) : diskPt t s ∈ closedBall (0 : Plane) 1 := by
   exact convex_closedBall 0 1 hv hw (by unit_interval) (by unit_interval) (by ring)
 
 lemma continuous_diskPt : Continuous (fun p : I × I => diskPt p.1 p.2) := by
-  unfold diskPt
-  fun_prop
+  have parameter : Continuous (fun p : I × I => (p.1 : ℝ)) :=
+    continuous_subtype_val.comp continuous_fst
+  have loop : Continuous (fun p : I × I => (sLoop p.2 : Plane)) :=
+    continuous_subtype_val.comp (sLoop.continuous.comp continuous_snd)
+  exact ((continuous_const.sub parameter).smul loop).add (parameter.smul continuous_const)
 
 /-- The contraction as a continuous map into the disk. -/
 noncomputable def diskMap : C(I × I, closedBall (0 : Plane) 1) :=
@@ -1239,8 +1242,8 @@ theorem crossing (hbr : BrouwerFPT) {a b c d : ℝ} (_hab : a ≤ b) (_hcd : c �
       · exact eA
       · exact eB
   -- Continuity ingredients.
-  have hc0 : Continuous (fun p : Plane => p 0) := by fun_prop
-  have hc1 : Continuous (fun p : Plane => p 1) := by fun_prop
+  have hc0 : Continuous (fun p : Plane => p 0) := PiLp.continuous_apply 2 _ 0
+  have hc1 : Continuous (fun p : Plane => p 1) := PiLp.continuous_apply 2 _ 1
   have mt0 : MapsTo (fun p : Plane => p 0) Q (Icc (-1 : ℝ) 1) := fun p hp => hQ0 p hp
   have mt1 : MapsTo (fun p : Plane => p 1) Q (Icc (-1 : ℝ) 1) := fun p hp => hQ1 p hp
   have hHx0 : ContinuousOn (fun p : Plane => h (p 0) 0) Q :=
@@ -2075,7 +2078,7 @@ theorem exists_ymax_on_axis (hbr : BrouwerFPT)
   have hne : Jax.Nonempty := by
     obtain ⟨p, hpr, hp0, _⟩ := segment_meets_curve hbr hcont hinj hm hp hfar
     exact ⟨p, hpr, hp0⟩
-  have hcy : Continuous (fun p : Plane => p 1) := by fun_prop
+  have hcy : Continuous (fun p : Plane => p 1) := PiLp.continuous_apply 2 _ 1
   obtain ⟨l, hlJax, hlmax⟩ :=
     hJaxcpt.exists_isMaxOn hne (f := fun p : Plane => p 1) hcy.continuousOn
   refine ⟨l, hlJax.1, hlJax.2, ?_⟩
@@ -2329,10 +2332,21 @@ theorem exists_ymin_Jn_axis {J_n : Set Plane} (hJncl : IsClosed J_n)
     hJncl.inter (isClosed_eq (by fun_prop) continuous_const)
   have hJmcpt : IsCompact Jm := hcpt.of_isClosed_subset hcl hsub
   have hne : Jm.Nonempty := ⟨l, hlJn, hl0⟩
-  have hcy : Continuous (fun p : Plane => p 1) := by fun_prop
+  have hcy : Continuous (fun p : Plane => p 1) := PiLp.continuous_apply 2 _ 1
   obtain ⟨m, hmJm, hmmin⟩ :=
     hJmcpt.exists_isMinOn hne (f := fun p : Plane => p 1) hcy.continuousOn
   exact ⟨m, hmJm.1, hmJm.2, fun p hpJn hp0 => hmmin (show p ∈ Jm from ⟨hpJn, hp0⟩)⟩
+
+private theorem continuous_affine_segment (left right : Plane) :
+    Continuous (fun t : ℝ => left + ((t + 1) / 2) • (right - left)) :=
+  continuous_const.add (((continuous_id.add continuous_const).div_const 2).smul continuous_const)
+
+private theorem affine_coordinate_mem_Icc {x y lo hi t : ℝ}
+    (hx : x ∈ Icc lo hi) (hy : y ∈ Icc lo hi) (ht : t ∈ Icc (-1 : ℝ) 1) :
+    x + ((t + 1) / 2) * (y - x) ∈ Icc lo hi := by
+  have parameter : (t + 1) / 2 ∈ Icc (0 : ℝ) 1 :=
+    ⟨by linarith only [ht.1], by linarith only [ht.2]⟩
+  exact (convex_Icc lo hi).add_smul_sub_mem hx hy parameter
 
 /-- **The vertical segment `m → s` meets `J_s`.** With `s = !₂[0,-2]` (below the
 rectangle's bottom edge), the axis segment from the interior point `m ∈ J_n` down to
@@ -2402,8 +2416,8 @@ theorem ms_meets_Js (hbr : BrouwerFPT)
   set f3 : ℝ → Plane := fun t => l + ((t + 1) / 2) • (nn - l) with hf3def
   obtain ⟨f2, hf2cont, hf2m, hf2l, hf2mem⟩ :=
     arc_path (hpcJn.joinedIn m ⟨hmJn, hmab⟩ l ⟨hlJn, hlab⟩)
-  have hf1cont : ContinuousOn f1 (Icc (-1 : ℝ) 1) := (by fun_prop : Continuous f1).continuousOn
-  have hf3cont : ContinuousOn f3 (Icc (-1 : ℝ) 1) := (by fun_prop : Continuous f3).continuousOn
+  have hf1cont : ContinuousOn f1 (Icc (-1 : ℝ) 1) := (continuous_affine_segment s m).continuousOn
+  have hf3cont : ContinuousOn f3 (Icc (-1 : ℝ) 1) := (continuous_affine_segment l nn).continuousOn
   have hf1_1 : f1 1 = m := by simp [hf1def]
   have hf1_m1 : f1 (-1) = s := by simp [hf1def]
   have hf3_1 : f3 1 = nn := by simp [hf3def]
@@ -2417,30 +2431,22 @@ theorem ms_meets_Js (hbr : BrouwerFPT)
   -- the three pieces stay in the rectangle
   have hf1x : ∀ t, f1 t 0 = 0 := fun t => by simp [hf1def, hs0, hm0]
   have hf3x : ∀ t, f3 t 0 = 0 := fun t => by simp [hf3def, hl0, hn0]
-  have hf1y_le : ∀ t ∈ Icc (-1 : ℝ) 1, f1 t 1 ≤ m 1 := by
-    intro t ht; rw [mem_Icc] at ht
+  have hf1y : ∀ t ∈ Icc (-1 : ℝ) 1, f1 t 1 ∈ Icc (-2 : ℝ) (m 1) := by
+    intro t ht
     simp only [hf1def, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul, hs1]
-    nlinarith [ht.1, ht.2, hm1lb]
-  have hf1y_ge : ∀ t ∈ Icc (-1 : ℝ) 1, (-2 : ℝ) ≤ f1 t 1 := by
-    intro t ht; rw [mem_Icc] at ht
-    simp only [hf1def, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul, hs1]
-    nlinarith [ht.1, ht.2, hm1lb]
-  have hf3y_ge : ∀ t ∈ Icc (-1 : ℝ) 1, l 1 ≤ f3 t 1 := by
-    intro t ht; rw [mem_Icc] at ht
+    exact affine_coordinate_mem_Icc ⟨le_rfl, hm1lb⟩ ⟨hm1lb, le_rfl⟩ ht
+  have hf3y : ∀ t ∈ Icc (-1 : ℝ) 1, f3 t 1 ∈ Icc (l 1) (2 : ℝ) := by
+    intro t ht
     simp only [hf3def, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul, hn1]
-    nlinarith [ht.1, ht.2, hl1ub]
-  have hf3y_le : ∀ t ∈ Icc (-1 : ℝ) 1, f3 t 1 ≤ 2 := by
-    intro t ht; rw [mem_Icc] at ht
-    simp only [hf3def, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul, hn1]
-    nlinarith [ht.1, ht.2, hl1lb, hl1ub]
+    exact affine_coordinate_mem_Icc ⟨le_rfl, hl1ub⟩ ⟨hl1ub, le_rfl⟩ ht
   have hbound : ∀ z ∈ (f1 '' Icc (-1 : ℝ) 1 ∪ f2 '' Icc (-1 : ℝ) 1) ∪ f3 '' Icc (-1 : ℝ) 1,
       z 0 ∈ Icc (-1 : ℝ) 1 ∧ z 1 ∈ Icc (-2 : ℝ) 2 := by
     rintro z ((⟨t1, ht1, rfl⟩ | ⟨t2, ht2, rfl⟩) | ⟨t3, ht3, rfl⟩)
     · exact ⟨by rw [hf1x]; norm_num,
-        mem_Icc.2 ⟨hf1y_ge t1 ht1, le_trans (hf1y_le t1 ht1) hm1ub⟩⟩
+        mem_Icc.2 ⟨(hf1y t1 ht1).1, le_trans ((hf1y t1 ht1).2) hm1ub⟩⟩
     · exact hrect (hJnr (hf2mem t2 ht2).1)
     · exact ⟨by rw [hf3x]; norm_num,
-        mem_Icc.2 ⟨le_trans hl1lb (hf3y_ge t3 ht3), hf3y_le t3 ht3⟩⟩
+        mem_Icc.2 ⟨le_trans hl1lb ((hf3y t3 ht3).1), (hf3y t3 ht3).2⟩⟩
   have hcE : ∀ t ∈ Icc (-1 : ℝ) 1, c t 0 ∈ Icc (-1 : ℝ) 1 ∧ c t 1 ∈ Icc (-2 : ℝ) 2 :=
     fun t ht => hbound (c t) (hcmem t ht)
   -- the concatenation is a bottom-to-top path, so it must meet `J_s`
@@ -2449,7 +2455,7 @@ theorem ms_meets_Js (hbr : BrouwerFPT)
   rcases hcmem t ht with (⟨t1, ht1, ht1e⟩ | ⟨t2, ht2, ht2e⟩) | ⟨t3, ht3, ht3e⟩
   · -- on the lower axis segment: contradicts `hcon` (height `≤ m 1`)
     have hct0 : c t 0 = 0 := by rw [← ht1e]; exact hf1x t1
-    have hcty : c t 1 ≤ m 1 := by rw [← ht1e]; exact hf1y_le t1 ht1
+    have hcty : c t 1 ≤ m 1 := by rw [← ht1e]; exact (hf1y t1 ht1).2
     exact absurd (hcon (c t) hctJs hct0) (not_lt.2 hcty)
   · -- on the middle piece: lands in `J_n \ {a,b}`, disjoint from `J_s`
     have hctJn : c t ∈ J_n := ht2e ▸ (hf2mem t2 ht2).1
@@ -2459,7 +2465,7 @@ theorem ms_meets_Js (hbr : BrouwerFPT)
     exact hctnab this
   · -- on the upper axis segment: forced to equal `l`, but `l ∉ J_s`
     have hct0 : c t 0 = 0 := by rw [← ht3e]; exact hf3x t3
-    have hcty_ge : l 1 ≤ c t 1 := by rw [← ht3e]; exact hf3y_ge t3 ht3
+    have hcty_ge : l 1 ≤ c t 1 := by rw [← ht3e]; exact (hf3y t3 ht3).1
     have hcty_le : c t 1 ≤ l 1 := hlmax (c t) (hJsr hctJs) hct0
     have hcty : c t 1 = l 1 := le_antisymm hcty_le hcty_ge
     have hctl : c t = l := by ext i; fin_cases i <;> simp [hct0, hl0, hcty]
@@ -3304,7 +3310,8 @@ private lemma isPreconnected_rect_compl :
 /-- Straight segment from `P` to `Q`, reparametrized on `[-1,1]`. -/
 private noncomputable def segP (P Q : Plane) : ℝ → Plane := fun t => P + ((t + 1) / 2) • (Q - P)
 
-private lemma segP_cont (P Q : Plane) : Continuous (segP P Q) := by unfold segP; fun_prop
+private lemma segP_cont (P Q : Plane) : Continuous (segP P Q) :=
+  continuous_affine_segment P Q
 
 private lemma segP_neg1 (P Q : Plane) : segP P Q (-1) = P := by simp [segP]
 
@@ -3343,19 +3350,8 @@ corresponding coordinates. -/
 private lemma segP_coord_mem_Icc {P Q : Plane} (i : Fin 2) {lo hi : ℝ}
     (hP : P i ∈ Icc lo hi) (hQ : Q i ∈ Icc lo hi) {t : ℝ} (ht : t ∈ Icc (-1 : ℝ) 1) :
     segP P Q t i ∈ Icc lo hi := by
-  rw [mem_Icc] at hP hQ ht
-  rw [segP_coord, mem_Icc]
-  have hs0 : (0 : ℝ) ≤ (t + 1) / 2 := by linarith [ht.1]
-  have hs1 : (t + 1) / 2 ≤ 1 := by linarith [ht.2]
-  constructor
-  · nlinarith [mul_nonneg hs0 (by linarith [hQ.1] : (0 : ℝ) ≤ Q i - lo),
-      mul_nonneg (by linarith [hs1] : (0 : ℝ) ≤ 1 - (t + 1) / 2) (by linarith [hP.1] : (0 : ℝ) ≤ P
-        i -
-        lo)]
-  · nlinarith [mul_nonneg hs0 (by linarith [hQ.2] : (0 : ℝ) ≤ hi - Q i),
-      mul_nonneg (by linarith [hs1] : (0 : ℝ) ≤ 1 - (t + 1) / 2) (by linarith [hP.2] : (0 : ℝ) ≤
-        hi -
-        P i)]
+  rw [segP_coord]
+  exact affine_coordinate_mem_Icc hP hQ ht
 
 /-- **Maehara Step B (normalized).** Uniqueness of the bounded component in
 normalized coordinates (farthest pair at `!₂[-1,0]`, `!₂[1,0]`). Any bounded
@@ -3706,20 +3702,22 @@ theorem step_B_normalized (hbr : BrouwerFPT)
       · obtain ⟨u, hu, hue⟩ := h; rw [← hue]
         refine avoid_up _ ?_ ?_
         · rw [segP_coord, hn0, hl0]; ring
-        · rw [segP_coord, hn1]; rw [mem_Icc] at hu; nlinarith [hu.1, hu.2, hlE1.2]
+        · exact (segP_coord_mem_Icc 1 (by rw [hn1]; exact ⟨hlE1.2, le_rfl⟩)
+            ⟨le_rfl, hlE1.2⟩ hu).1
       · obtain ⟨u, hu, hue⟩ := h; rw [← hue]
         exact fun hW => hWsub hW (hJnr (hlm_mem u hu).1)
       · obtain ⟨u, hu, hue⟩ := h; rw [← hue]
         refine avoid_mid _ ?_ ?_ ?_
         · rw [segP_coord, hm0, hp0]; ring
-        · rw [segP_coord]; rw [mem_Icc] at hu; nlinarith [hu.1, hu.2, hpm_lt.le]
-        · rw [segP_coord]; rw [mem_Icc] at hu; nlinarith [hu.1, hu.2, hpm_lt.le]
+        · exact (segP_coord_mem_Icc 1 ⟨hpm_lt.le, le_rfl⟩ ⟨le_rfl, hpm_lt.le⟩ hu).1
+        · exact (segP_coord_mem_Icc 1 ⟨hpm_lt.le, le_rfl⟩ ⟨le_rfl, hpm_lt.le⟩ hu).2
       · obtain ⟨u, hu, hue⟩ := h; rw [← hue]
         exact fun hW => hWsub hW (hJsr (hpq_mem u hu).1)
       · obtain ⟨u, hu, hue⟩ := h; rw [← hue]
         refine avoid_down _ ?_ ?_
         · rw [segP_coord, hq0, hs0]; ring
-        · rw [segP_coord, hs1]; rw [mem_Icc] at hu; nlinarith [hu.1, hu.2, hqE1.1]
+        · exact (segP_coord_mem_Icc 1 ⟨hqE1.1, le_rfl⟩
+            (by rw [hs1]; exact ⟨le_rfl, hqE1.1⟩) hu).2
     -- `a, b ∈ closure W` (frontier of a component is the whole curve)
     have hfrW : frontier W = range r := by
       have hexists : ∃ y ∈ (range r)ᶜ,
@@ -8877,8 +8875,8 @@ private lemma jordanInterior_range_positiveGraphLoop_of_components (hab : a < b)
       · rw [h, hb] at h4
         linarith
       · exact h
-  have hcoord0 : Continuous fun q : Point ↦ q 0 := by fun_prop
-  have hcoord1 : Continuous fun q : Point ↦ q 1 := by fun_prop
+  have hcoord0 : Continuous fun q : Point ↦ q 0 := PiLp.continuous_apply 2 _ 0
+  have hcoord1 : Continuous fun q : Point ↦ q 1 := PiLp.continuous_apply 2 _ 1
   have hUopen : IsOpen U := by
     rw [isOpen_iff_mem_nhds]
     rintro p ⟨h1, h2, h3, h4⟩
