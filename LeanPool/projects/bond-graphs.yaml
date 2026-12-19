@@ -20,6 +20,7 @@ authors:
 source:
   title: 'Port-Hamiltonian Systems Theory: An Introductory Overview (A. van der Schaft, D. Jeltsema)'
   doi: 10.1561/2600000002
+  github_repo: mycaule/lean-pool
 license: Apache-2.0
 status: verified
 provenance: AI
