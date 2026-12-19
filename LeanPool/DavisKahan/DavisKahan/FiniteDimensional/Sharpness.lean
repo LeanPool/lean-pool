@@ -412,7 +412,6 @@ private theorem sinTwoAngleOperator_model_eq_matrix (θ : ℝ) :
         (rotatedModelSubspace (𝕜 := 𝕜) θ) =
       Matrix.toEuclideanLin
         !![0, 0; ((Real.sin (2 * θ) : ℝ) : 𝕜), 0] := by
-  have hpy := plane_sin_sq_add_cos_sq (𝕜 := 𝕜) θ
   apply plane_linearMap_ext
   · -- reduce the projections before `e0`/`e1` become coordinates
     simp only [sinTwoAngleOperator, complementaryProjection, projection,
