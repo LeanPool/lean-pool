@@ -85,7 +85,7 @@ agent k ≠ i owns a positive-length part of J, then k owns at least length(J) +
 of J. In particular she owns J entirely, up to a null set. -/
 lemma gap_owned (P : Protocol n) (hP : CorrectEF P) {A : Fin n → Set ℝ}
     {tr : List (Fin n × ℝ × ℝ)} (h : ExecT (fun _ => uniform) P A tr)
-    (hA : IsPartition cake A) (i k : Fin n) (hki : k ≠ i) (p g : ℝ) (hp : 0 ≤ p) (hg : 0 ≤ g)
+    (hA : IsPartition cake A) (i k : Fin n) (hki : k ≠ i) (p g : ℝ) (hp : 0 ≤ p)
     (hpg : p + g ≤ 1) (hgap : ∀ x ∈ pts i tr, x ∉ Ioo p (p + g))
     (hpos : 0 < volume (Ioo p (p + g) ∩ A k)) :
     ENNReal.ofReal g + volume (Ioo p (p + g) ∩ A i) ≤ volume (Ioo p (p + g) ∩ A k) := by
@@ -98,7 +98,7 @@ lemma gap_owned (P : Protocol n) (hP : CorrectEF P) {A : Fin n → Set ℝ}
     (by rw [hJdef, Real.volume_Ioo]; exact ENNReal.ofReal_ne_top) (measure_mono hEJ)
   have hEi : A i ∩ E = ∅ := eq_empty_of_forall_notMem fun x hx =>
     Set.disjoint_left.1 (hA.2.1 hki) hx.2.2 hx.1
-  let w := adversaryVal p g E hp hg hpg hEm hEJ hE0
+  let w := adversaryVal p g E hp hpg hEm hEJ hE0
   let v' : Fin n → Valuation := Function.update (fun _ => uniform) i w
   have hrun : ExecT v' P A tr := by
     refine h.transfer fun e he => ?_
@@ -106,7 +106,7 @@ lemma gap_owned (P : Protocol n) (hP : CorrectEF P) {A : Fin n → Set ℝ}
     · obtain ⟨h1, h2⟩ := mem_pts he hei
       have : v' e.1 = w := by rw [hei]; simp [v']
       rw [this]
-      exact adversaryVal_agree p g E hp hg hpg hEm hEJ hE0 _ _ (hgap _ h1) (hgap _ h2)
+      exact adversaryVal_agree p g E hp hpg hEm hEJ hE0 _ _ (hgap _ h1) (hgap _ h2)
     · have : v' e.1 = uniform := by simp [v', hei]
       rw [this]
   obtain ⟨alloc, halloc, hEF⟩ := hP v' A _ hrun.toExec
@@ -145,7 +145,7 @@ lemma gap_owned (P : Protocol n) (hP : CorrectEF P) {A : Fin n → Set ℝ}
 piece in positive length. -/
 lemma gap_one_owner (P : Protocol n) (hP : CorrectEF P) {A : Fin n → Set ℝ}
     {tr : List (Fin n × ℝ × ℝ)} (h : ExecT (fun _ => uniform) P A tr)
-    (hA : IsPartition cake A) (i : Fin n) (p g : ℝ) (hp : 0 ≤ p) (hg : 0 ≤ g)
+    (hA : IsPartition cake A) (i : Fin n) (p g : ℝ) (hp : 0 ≤ p)
     (hpg : p + g ≤ 1) (hgap : ∀ x ∈ pts i tr, x ∉ Ioo p (p + g)) (j k : Fin n) (hjk : j ≠ k)
     (hj : 0 < volume (Ioo p (p + g) ∩ A j)) (hk : 0 < volume (Ioo p (p + g) ∩ A k)) : False := by
   -- one of j, k differs from i; call it k' and the other one j'
@@ -154,7 +154,7 @@ lemma gap_one_owner (P : Protocol n) (hP : CorrectEF P) {A : Fin n → Set ℝ}
     by_cases hki : k = i
     · exact ⟨k, j, hk, hj, hjk.symm, fun h => hjk (h.trans hki.symm)⟩
     · exact ⟨j, k, hj, hk, hjk, hki⟩
-  have hown := gap_owned P hP h hA i k' hki p g hp hg hpg hgap hk'
+  have hown := gap_owned P hP h hA i k' hki p g hp hpg hgap hk'
   have hvJ : volume (Ioo p (p + g)) = ENNReal.ofReal g := by
     rw [Real.volume_Ioo, add_sub_cancel_left]
   have hdisj : volume (Ioo p (p + g) ∩ A j') + volume (Ioo p (p + g) ∩ A k') ≤
@@ -282,8 +282,8 @@ theorem each_agent_queried (P : Protocol n) (hP : CorrectEF P) {A : Fin n → Se
     simp only [hu, equal_lengths P hP h _ j, h0', Finset.sum_const_zero] at hsum
     exact zero_ne_one hsum
   have hcells := cells_count (pts i tr).toFinset A hA hpos
-    (fun p g hp hg hpg hgap j k hjk hj hk =>
-      gap_one_owner P hP h hA i p g hp hg hpg
+    (fun p g hp _ hpg hgap j k hjk hj hk =>
+      gap_one_owner P hP h hA i p g hp hpg
         (fun x hx => hgap x (List.mem_toFinset.2 hx)) j k hjk hj hk)
   have := List.toFinset_card_le (pts i tr)
   rw [length_pts] at this

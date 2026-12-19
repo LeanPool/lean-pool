@@ -69,7 +69,7 @@ namespace Cake
 the first chooser a and the cutter c envy nobody, and the second chooser b envies nobody
 except possibly a. -/
 lemma stage_two (v : Fin 3 → Valuation) {L : Set ℝ} (hL : MeasurableSet L) (hLc : L ⊆ cake)
-    {a b c : Fin 3} (hab : a ≠ b) (_hac : a ≠ c) (_hbc : b ≠ c) :
+    {a b c : Fin 3} (hab : a ≠ b) :
     ∃ C : Fin 3 → Set ℝ, IsPartition L C ∧
       (∀ j, (v a).μ (C j) ≤ (v a).μ (C a)) ∧
       (∀ j, j ≠ a → (v b).μ (C j) ≤ (v b).μ (C b)) ∧
@@ -190,7 +190,7 @@ theorem selfridge_conway (v : Fin 3 → Valuation) : ∃ A : Allocation 3, EnvyF
   obtain ⟨B, S, L, T, hT0, hB, hLm, hLc, hSL, hcover, hBef, hTL⟩ := stage_one v
   obtain ⟨N, hNT, hN0⟩ := exists_third_agent T hT0
   obtain ⟨C, hC, hCa, hCb, hCc⟩ :=
-    stage_two v hLm hLc (a := T) (b := 0) (c := N) hT0 hNT.symm (Ne.symm hN0)
+    stage_two v hLm hLc (a := T) (b := 0) (c := N) hT0
   have hP := hB.union hC hSL
   rw [hcover] at hP
   refine ⟨⟨fun i => B i ∪ C i, hP⟩, ?_⟩

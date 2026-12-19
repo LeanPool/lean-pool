@@ -210,7 +210,7 @@ lemma moveValue_apply (J E : Set ℝ) (g : ℝ) (hJ : MeasurableSet J) (hE : Mea
 
 /-- The adversary's valuation is a legitimate valuation, provided J = (p, p+g) ⊆ [0,1] and
 E ⊆ J has positive length. -/
-noncomputable def adversaryVal (p g : ℝ) (E : Set ℝ) (hp : 0 ≤ p) (_hg : 0 ≤ g) (hpg : p + g ≤ 1)
+noncomputable def adversaryVal (p g : ℝ) (E : Set ℝ) (hp : 0 ≤ p) (hpg : p + g ≤ 1)
     (hE : MeasurableSet E) (hEJ : E ⊆ Ioo p (p + g)) (hE0 : volume E ≠ 0) : Valuation where
   μ := moveValue (Ioo p (p + g)) E g
   isProb := by
@@ -243,10 +243,10 @@ lemma uniform_apply (s : Set ℝ) : uniform.μ s = volume (s ∩ cake) := by
 /-- **Consistency.** On every interval [a,b] whose endpoints avoid the open gap J, the
 adversary's valuation agrees with the uniform one. So it is consistent with every answer
 given to agent i. -/
-lemma adversaryVal_agree (p g : ℝ) (E : Set ℝ) (hp : 0 ≤ p) (hg : 0 ≤ g) (hpg : p + g ≤ 1)
+lemma adversaryVal_agree (p g : ℝ) (E : Set ℝ) (hp : 0 ≤ p) (hpg : p + g ≤ 1)
     (hE : MeasurableSet E) (hEJ : E ⊆ Ioo p (p + g)) (hE0 : volume E ≠ 0) (a b : ℝ)
     (ha : a ∉ Ioo p (p + g)) (hb : b ∉ Ioo p (p + g)) :
-    (adversaryVal p g E hp hg hpg hE hEJ hE0).μ (Icc a b) = uniform.μ (Icc a b) := by
+    (adversaryVal p g E hp hpg hE hEJ hE0).μ (Icc a b) = uniform.μ (Icc a b) := by
   have hJc : Ioo p (p + g) ⊆ cake := fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩
   have hET : volume E ≠ ⊤ := ne_top_of_le_ne_top (by simp) (measure_mono hEJ)
   change moveValue _ _ _ _ = _
@@ -297,8 +297,7 @@ lemma agent_bound (P : Protocol n) (hP : CorrectEF P) {A : Fin n → Set ℝ}
     (hA : IsPartition cake A) (i : Fin n) :
     ENNReal.ofReal (1 / (((pts i tr).toFinset.card : ℝ) + 1)) ≤ uniform.μ (A i) := by
   obtain ⟨p, hp, hpg, hgap⟩ := exists_gap (pts i tr).toFinset _ le_rfl
-  set g : ℝ := 1 / (((pts i tr).toFinset.card : ℝ) + 1) with hgdef
-  have hg : 0 ≤ g := by positivity
+  set g : ℝ := 1 / (((pts i tr).toFinset.card : ℝ) + 1)
   by_contra hlt
   push Not at hlt
   have hJc : Ioo p (p + g) ⊆ cake := fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩
@@ -338,7 +337,7 @@ lemma agent_bound (P : Protocol n) (hP : CorrectEF P) {A : Fin n → Set ℝ}
   have hET : volume E ≠ ⊤ := ne_top_of_le_ne_top (by simp) (measure_mono hEJ)
   have hEi : A i ∩ E = ∅ := eq_empty_of_forall_notMem fun x hx => hx.2.1.2 hx.1
   -- the adversary's alternative valuation for agent i
-  let w := adversaryVal p g E hp hg hpg hEm hEJ hE0
+  let w := adversaryVal p g E hp hpg hEm hEJ hE0
   let v' : Fin n → Valuation := Function.update (fun _ => uniform) i w
   have hrun : ExecT v' P A tr := by
     refine h.transfer fun e he => ?_
@@ -346,7 +345,7 @@ lemma agent_bound (P : Protocol n) (hP : CorrectEF P) {A : Fin n → Set ℝ}
     · obtain ⟨h1, h2⟩ := mem_pts he hei
       have : v' e.1 = w := by rw [hei]; simp [v']
       rw [this]
-      exact adversaryVal_agree p g E hp hg hpg hEm hEJ hE0 _ _
+      exact adversaryVal_agree p g E hp hpg hEm hEJ hE0 _ _
         (hgap _ (List.mem_toFinset.2 h1)) (hgap _ (List.mem_toFinset.2 h2))
     · have : v' e.1 = uniform := by simp [v', hei]
       rw [this]
