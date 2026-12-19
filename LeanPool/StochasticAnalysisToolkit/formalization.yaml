@@ -79,6 +79,24 @@ project:
     likelihood product on finite jump sequences. They also treat changes of marks, predictable
     integration against Poisson random measures, and one direction of Campbell's finiteness
     criterion.
+    Further marked point process files prove the martingale representation theorem. Assume
+    T_n < T_{n+1} or T_{n+1} = ∞ for every outcome and index, conditional next-point laws without
+    atoms at finite times, and no explosion. Then for every square-integrable h there is a
+    predictable W with E[h | F_t] = E[h | Y_0] + ∫_{[0, t] × E} W d(ξ - ν) on {T_0 ≤ t} and
+    E[(∫_{[0, t] × E} W d(ξ - ν))²] = E ∫_{[0, t] × E} W² dν, and if moreover T_0 = 0 every
+    martingale of the natural filtration indexed by [0, ∞) is M_0 plus a compensated integral. On
+    the canonical space a non-explosive Girsanov transform P^y is absolutely continuous with respect
+    to P on F_∞ = ⨆_t F_t iff its density process is uniformly integrable, and a law locally
+    absolutely continuous on the histories is a Girsanov transform. For the marked Poisson process
+    with finite mark intensity and a predictable factor bounded above and away from zero, the files
+    prove Girsanov's theorem at stopping times and Kakutani's dichotomy on F_∞. For a deterministic
+    factor and a deterministic first time, P^φ and P are equivalent or mutually singular according
+    as ∫ (√φ - 1)² ds ν(dz) is finite or infinite; for a random factor they are equivalent iff
+    this Hellinger integral is finite almost surely under both laws. They also treat changes of
+    marks and their quasi-invariance, the relative entropy of Girsanov transforms on F_∞, a
+    variational formula of Donsker–Varadhan type with random predictable factors, the
+    Donsker–Varadhan formula for functions unbounded below, and the convergence of relative
+    entropies along increasing observations.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -330,6 +348,38 @@ sources:
     projection, and Theorem 3.6 constructs a law from a suitable predictable random measure.
     The Lean existence proof instead starts with next-point kernels and uses Ionescu-Tulcea.
     The Lean change of measure is a next-point-kernel variant of Theorems 4.5 and 5.1.
+- title: Sur la représentation des martingales comme intégrales stochastiques dans les processus
+    ponctuels
+  id: https://doi.org/10.1007/BFb0102993
+  relationship: formalizes
+  authors:
+  - C. S. Chou
+  - P.-A. Meyer
+  note: The martingale representation theorem for marked point processes, with the isometry for
+    square-integrable variables.
+- title: 'Martingales on jump processes. I: Representation results'
+  id: https://doi.org/10.1137/0313063
+  relationship: background
+  authors:
+  - R. Boel
+  - P. Varaiya
+  - E. Wong
+  note: The representation of martingales of jump processes as stochastic integrals.
+- title: Calcul stochastique et problèmes de martingales
+  id: https://doi.org/10.1007/BFb0064907
+  relationship: background
+  authors:
+  - Jean Jacod
+  note: Absolute continuity of laws of point processes on the terminal σ-algebra through uniform
+    integrability of the density process.
+- title: Asymptotic evaluation of certain Markov process expectations for large time, I
+  id: https://doi.org/10.1002/cpa.3160280102
+  relationship: formalizes
+  authors:
+  - M. D. Donsker
+  - S. R. S. Varadhan
+  note: The variational formula for log E_P[e^f], for functions unbounded below and with random
+    predictable factors for marked Poisson processes.
 - title: Quelques applications de la formule de changement de variables pour les semimartingales
   id: https://doi.org/10.1007/BF00534595
   relationship: background
@@ -415,6 +465,14 @@ status:
   - declaration: ProbabilityTheory.MarkedPointProcess.ae_eq_mppCompensator_of_isCompensator
   - declaration: ProbabilityTheory.MarkedPointProcess.eq_mppLaw_girsanovKernel_iff
   - declaration: ProbabilityTheory.MarkedPointProcess.klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum
+  - declaration: ProbabilityTheory.MarkedPointProcess.exists_condExp_mppRepresentation_isometry_of_memLp
+  - declaration: ProbabilityTheory.MarkedPointProcess.exists_mppRepresentation_of_martingale
+  - declaration: ProbabilityTheory.MarkedPointProcess.uniformIntegrable_iff_girsanovKernel_absolutelyContinuous
+  - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_equivalent_of_hellinger
+  - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_mutuallySingular
+  - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_equivalent_iff
+  - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_eq_setLIntegral_of_subset
+  - declaration: InformationTheory.isLUB_integral_sub_toReal_klDiv
 automation:
   methods:
   - method: other
