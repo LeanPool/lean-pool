@@ -26,7 +26,8 @@ project:
     as many idempotents, where ω(N) counts the distinct prime factors. Supporting conic and
     prime-power square-root counts specialize results in Tau Ceti.
     It also proves Chebotarev's theorem that every square minor of the Fourier matrix of
-    prime order is nonzero, by Frenkel's argument in ℤ[X]/(Φ_p) reduced modulo X − 1.
+    prime order is nonzero. The proof uses Frenkel's reduction and descent in ℤ[X]/(Φ_p)
+    and the upstream formalization's Vandermonde argument over 𝔽_p.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -80,8 +81,8 @@ related_formalizations:
 - name: GrothendieckArchivesProofs Chebotarev proof
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/c7f0f48b85c87136f4d6f754b9061e1da4a380f3/Literature/RepresentationTheory/Alderliefste2612_01515Chebotarev.lean
   relationship: adapts
-  note: Source of the proof, written for the prime case of Kostant's question in type A
-    (hexagon:2612.01515, Proposition 2.2).
+  note: Source of the proof, written for the prime case of Grothendieck's question to Kostant
+    in type A (hexagon:2612.01515, Proposition 2.2).
 status:
   sorry_count: 0
   sorry_in_definitions: 0
