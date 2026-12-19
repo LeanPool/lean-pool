@@ -210,19 +210,19 @@ lemma CutInj.submatrix {n : ℕ} {S : Matrix (Coord n k) (Coord n k) (ZMod q)}
   simpa using congrFun hz ((coordPerm π).symm p)
 
 /-- The first `m` parties. -/
-def firstHalf (n m : ℕ) : Finset (Fin n) := Finset.univ.filter fun i ↦ i.1 < m
+def firstHalf (n m : ℕ) : Finset (Fin n) := Finset.univ.filter fun i ↦ i.val < m
 
 lemma card_firstHalf {n m : ℕ} (hm : m ≤ n) : (firstHalf n m).card = m := by
   simp [firstHalf, Fin.card_filter_val_lt, hm]
 
 /-- A vector on the coordinates of the first `m` parties, extended by zero. -/
 def lift {n m : ℕ} (v : Coord m k → ZMod q) : Coord n k → ZMod q :=
-  fun p ↦ if hi : p.1.1 < m then v (⟨p.1.1, hi⟩, p.2) else 0
+  fun p ↦ if hi : p.1.val < m then v (⟨p.1.val, hi⟩, p.2) else 0
 
 omit [NeZero q] in
 lemma lift_left {n m : ℕ} (hm : m ≤ n) (v : Coord m k → ZMod q) (p : Coord m k) :
     lift (n := n) v (leftIndex hm p.1, p.2) = v p := by
-  simp [lift, leftIndex, p.1.2]
+  simp [lift, leftIndex, p.1.isLt]
 
 omit [NeZero q] in
 lemma lift_right {n m : ℕ} (hm : m ≤ n) (v : Coord m k → ZMod q) (p : Coord (n - m) k) :
@@ -324,11 +324,11 @@ theorem graphState_firstHalf {n : ℕ} (U : Matrix (Coord n k) (Coord n k) (ZMod
           simp only [firstHalf, Finset.mem_filter, Finset.mem_univ, true_and] at hp
           simp [lift, hp]) (fun c hc' ↦ by
           simp only [firstHalf, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hc'
-          have hjk : rightIndex hm ⟨c.1.1 - n / 2, by omega⟩ = c.1 := by
+          have hjk : rightIndex hm ⟨c.1.val - n / 2, by omega⟩ = c.1 := by
             ext
             simp [rightIndex]
             omega
-          have := congrFun hc (⟨c.1.1 - n / 2, by omega⟩, c.2)
+          have := congrFun hc (⟨c.1.val - n / 2, by omega⟩, c.2)
           simpa [coeff, hjk] using this)
       apply toVec_injective
       funext p

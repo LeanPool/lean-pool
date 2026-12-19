@@ -47,7 +47,7 @@ def place (π : Equiv.Perm (Fin n)) (hm : m ≤ n) (u : Config m d) (z : Config 
 def keptSet (π : Equiv.Perm (Fin n)) (m : ℕ) : Finset (Fin n) :=
   (firstHalf n m).map π.symm.toEmbedding
 
-lemma mem_keptSet (π : Equiv.Perm (Fin n)) (i : Fin n) : i ∈ keptSet π m ↔ (π i).1 < m := by
+lemma mem_keptSet (π : Equiv.Perm (Fin n)) (i : Fin n) : i ∈ keptSet π m ↔ (π i).val < m := by
   simp [keptSet, firstHalf]
 
 /-- The first-block levels of a configuration, read through `π`. -/
@@ -67,10 +67,10 @@ def placeEquiv (π : Equiv.Perm (Fin n)) (hm : m ≤ n) : Config m d × Config (
     ext k <;> simp [place, firstOf, restOf, permuteConfig]
   right_inv x := by
     funext i
-    by_cases h : (π i).1 < m
-    · have : leftIndex hm ⟨(π i).1, h⟩ = π i := Fin.ext rfl
+    by_cases h : (π i).val < m
+    · have : leftIndex hm ⟨(π i).val, h⟩ = π i := Fin.ext rfl
       simp [place, permuteConfig, combineFirst, firstOf, h, this]
-    · have : rightIndex hm ⟨(π i).1 - m, by omega⟩ = π i := Fin.ext (by simp [rightIndex]; omega)
+    · have : rightIndex hm ⟨(π i).val - m, by omega⟩ = π i := Fin.ext (by simp [rightIndex]; omega)
       simp [place, permuteConfig, combineFirst, restOf, h, this]
 
 /-- Off the kept parties, the placed levels come from `z` alone. -/
@@ -122,7 +122,7 @@ end Place
 def wordMask (w : Config 7 2) : ℕ := (finFunctionFinEquiv w : ℕ)
 
 lemma testBit_wordMask (w : Config 7 2) (i : Fin 7) :
-    (wordMask w).testBit i.1 = decide (w i = 1) := by
+    (wordMask w).testBit i.val = decide (w i = 1) := by
   have h := finFunctionFinEquiv_symm_apply_val (finFunctionFinEquiv w) i
   rw [Equiv.symm_apply_apply] at h
   rw [Nat.testBit_eq_decide_div_mod_eq, wordMask, ← h]
@@ -130,7 +130,7 @@ lemma testBit_wordMask (w : Config 7 2) (i : Fin 7) :
   fin_cases b <;> simp
 
 lemma testBit_wordMask_ge (w : Config 7 2) {i : ℕ} (hi : 7 ≤ i) : (wordMask w).testBit i = false :=
-  Nat.testBit_lt_two_pow (lt_of_lt_of_le (finFunctionFinEquiv w).2
+  Nat.testBit_lt_two_pow (lt_of_lt_of_le (finFunctionFinEquiv w).isLt
     (Nat.pow_le_pow_right (by norm_num) hi))
 
 lemma eq_iff_decide (a b : Fin 2) : a = b ↔ decide (a = 1) = decide (b = 1) := by
@@ -138,10 +138,10 @@ lemma eq_iff_decide (a b : Fin 2) : a = b ↔ decide (a = 1) = decide (b = 1) :=
 
 /-- Two words agree on the bits of `M` exactly when their masks agree there. -/
 lemma agree_iff (w w' : Config 7 2) (M : ℕ) :
-    (wordMask w ^^^ wordMask w') &&& M = 0 ↔ ∀ i : Fin 7, M.testBit i.1 = true → w i = w' i := by
+    (wordMask w ^^^ wordMask w') &&& M = 0 ↔ ∀ i : Fin 7, M.testBit i.val = true → w i = w' i := by
   constructor
   · intro h i hi
-    have := congrArg (fun x ↦ x.testBit i.1) h
+    have := congrArg (fun x ↦ x.testBit i.val) h
     simp only [Nat.testBit_and, Nat.testBit_xor, testBit_wordMask, hi, Bool.and_true,
       Nat.zero_testBit] at this
     rw [eq_iff_decide]
@@ -164,13 +164,13 @@ lemma agree_iff (w w' : Config 7 2) (M : ℕ) :
 
 /-- The parties outside a set, as bits of `127 ^^^ mask`. -/
 lemma testBit_compl_maskOf (A : Finset (Fin 7)) (i : Fin 7) :
-    (127 ^^^ maskOf A).testBit i.1 = true ↔ i ∉ A := by
+    (127 ^^^ maskOf A).testBit i.val = true ↔ i ∉ A := by
   rw [Nat.testBit_xor, ← testBit_maskOf A i]
-  have : (127 : ℕ).testBit i.1 = true := by
-    have hi := i.2
+  have : (127 : ℕ).testBit i.val = true := by
+    have hi := i.isLt
     interval_cases (i : ℕ) <;> decide
   rw [this]
-  cases (maskOf A).testBit i.1 <;> simp
+  cases (maskOf A).testBit i.val <;> simp
 
 /- ### The code data -/
 
@@ -331,7 +331,7 @@ theorem codeRed_diag (π : Equiv.Perm (Fin 7)) :
     rw [hsum, Fin.sum_univ_eq_sum_range (fun y ↦ if (y ^^^ P) &&& M = 0 ∧
       (y ∈ codeMasks 0 ∨ y ∈ codeMasks 1) then (8 : ℂ)⁻¹ else 0), ← Finset.sum_filter,
       Finset.sum_const, nsmul_eq_mul]
-    have hcount := code_count M hcut P (finFunctionFinEquiv (place π (by norm_num) u z₀)).2
+    have hcount := code_count M hcut P (finFunctionFinEquiv (place π (by norm_num) u z₀)).isLt
     have hcard : (Finset.filter (fun y ↦ (y ^^^ P) &&& M = 0 ∧
         (y ∈ codeMasks 0 ∨ y ∈ codeMasks 1)) (Finset.range 128)).card = 2 := by
       refine Eq.trans ?_ hcount

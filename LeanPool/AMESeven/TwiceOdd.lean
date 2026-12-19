@@ -72,9 +72,9 @@ noncomputable def coupled72q : StateVector 7 (2 * q ^ 1) :=
   coupledState codeState (twisted (q := q))
 
 omit [NeZero q] in
-lemma idx_one (p : Coord 7 1) : idx p = p.1.1 := by
+lemma idx_one (p : Coord 7 1) : idx p = p.1.val := by
   rw [idx_eq]
-  have := p.2.2
+  have := p.2.isLt
   omega
 
 omit [NeZero q] in
