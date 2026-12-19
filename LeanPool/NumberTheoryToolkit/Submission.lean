@@ -5,6 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
+public import LeanPool.NumberTheoryToolkit.ChebotarevFourierMinors
 public import LeanPool.NumberTheoryToolkit.LegendreSymbolThree
 public import LeanPool.NumberTheoryToolkit.MinpolyTwoCos
 public import LeanPool.NumberTheoryToolkit.OddReciprocalPowers
@@ -127,3 +128,10 @@ public theorem problem_natCard_isIdempotentElem_of_odd :
         Nat.card {e : ZMod N // IsIdempotentElem e} =
           2 ^ ArithmeticFunction.cardDistinctFactors N :=
   _root_.ZMod.natCard_isIdempotentElem_of_odd
+
+public theorem problem_det_pow_mul_ne_zero.{u_1} :
+    ∀ {p : ℕ} [Fact p.Prime] {K : Type u_1} [Field K] [CharZero K] {ζ : K},
+      IsPrimitiveRoot ζ p → ∀ {n : ℕ} {a b : Fin n → Fin p},
+        Function.Injective a → Function.Injective b →
+          (Matrix.of fun i j => ζ ^ ((a i : ℕ) * (b j : ℕ))).det ≠ 0 :=
+  _root_.IsPrimitiveRoot.det_pow_mul_ne_zero
