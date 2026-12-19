@@ -115,8 +115,7 @@ theorem checkedWitnessForExcluded30_6 :
       0
       1
       100 = true := by
-  as_aux_lemma =>
-    exact split_check_of_checks (by decide) rfl rfl rfl rfl
+  decide +kernel
 
 theorem checkedWitnessForExcluded30_7 :
     ExclusionHint.check

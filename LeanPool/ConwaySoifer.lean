@@ -102,9 +102,10 @@ exclude_checkpoint to apply the closed-interval statement directly. Pair checks 
 hotspots use Boolean reflexivity with as_aux_lemma. Measured groups with memory headroom use
 decide +kernel to reduce elaboration work. Both forms preserve the auxiliary proof boundaries.
 Large witness definitions are compiled in re-exported FanData modules.
-For split intervals, check the two subintervals separately and combine them with the endpoint
-conditions. Rebuild the complete aggregate, regenerate
-indexes with lake exe mk_all --module, and run Mathlib linters, style and repository
+For split intervals, use decide +kernel on the whole check when it is cheaper. The other
+proofs check the two subintervals separately and combine them with the endpoint conditions.
+Rebuild the complete aggregate, regenerate indexes with lake exe mk_all --module, and run
+Mathlib linters, style and repository
 quality/trust checks. No option override, extra axiom or native proof result is permitted. The
 acceptance proofs, not the producer, establish correctness.
 
