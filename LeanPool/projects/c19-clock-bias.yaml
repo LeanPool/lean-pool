@@ -78,13 +78,18 @@ main_results:
   informal: For every compact perturbation, time threshold and positive bound, at
     some later or equal sample the full signed error is below that bound.
 - declaration: Dent.Transient.compact_bias
-  informal: For a compact perturbation starting with flat axial data, a static
+  informal: >-
+    For a compact perturbation starting with flat axial data, a static
     regional estimate changes sign and exceeds positive regional forward
     energy by a factor between 49034 and 49035 at layer 37 for sufficiently
     small positive amplitudes.
+    Source: [pinned regional overestimate](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/V3/SURPLUS.md).
 - declaration: Dent.Inference.Timing.opposite
-  informal: Paired opposite errors survive uniformly bounded fractional timing perturbations
-    at small positive scales.
+  informal: >-
+    Paired opposite errors survive at sufficiently small positive launch scales
+    when each of the four fractional period errors is bounded by a fixed positive
+    multiple of the launch scale.
+    Source: [pinned timing theorem](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/LeanDarkMatterDerivation/ClockTolerance.lean#L156).
 tags:
 - mathematical-physics
 - lattice

@@ -16,8 +16,9 @@ summary: Machine-checks a single proof chain from a declared reciprocal two-fiel
   symmetric tensor from a prescribed radius clock and isotropic outer cone, with a bracket realization
   under joint positive refinement.
   For summably dominated positive packets the exact and tangent spectral components
-  converge together at bounded times. The metric extension recovers the spatial
-  coefficient from two-way times under the stated speed and path assumptions.
+  converge together at bounded times. In the separate optical Metric extension,
+  the squared ratio of clock-calibrated radar range to the baseline tends to the
+  spatial coefficient under the stated fast-branch and round-trip timing assumptions.
 branch: mathematical physics
 entry_module: LeanPool.LatticeDiracDerivation
 authors:
@@ -237,8 +238,13 @@ main_results:
   informal: The exact positive packet component approaches the tangent sum under a summable
     bound and modewise shrinking bands.
 - declaration: LeanMetric.Timing.c19_radar
-  informal: Under the branch and two-leg hypotheses the normalized radar range tends to the
-    spatial coefficient.
+  informal: >-
+    For positive clock and load parameters and positive baseline, with a fixed unit
+    direction, vanishing spatial step and eventually nonzero mesh parameters, assume
+    the fast branch limit and the stated eventual round-trip timing law. Then the
+    squared ratio of the clock-calibrated radar range to the baseline tends to the
+    spatial coefficient; the unsquared nonnegative ratio tends to its square root.
+    Source: [pinned optical Metric radar theorem](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/LeanMetric/Synchronization.lean#L96).
 tags:
 - mathematical-physics
 - dirac-operator

@@ -57,4 +57,4 @@ automation:
   notes: The Lean proofs were predominantly produced by AI under human direction.
 review:
   status: Local verification
-  notes: The extension awaits Lean Pool review. Previously accepted results are retained.
+  notes: The extension awaits review.

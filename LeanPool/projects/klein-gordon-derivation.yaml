@@ -9,9 +9,10 @@ summary: >-
   uniform fourth-derivative bounds. With a common time-derivative bound, the
   position and staggered-velocity errors tend to zero sitewise as the time step,
   uniform initial phase error bound, and fourth bond-derivative bound vanish.
-  On the real transverse sector, small two-layer launches admit a finite-time comparison
-  with the scalar tangent. Two independent observation windows give matching temporal
-  and spatial estimates in the weak-launch limit. Volume-weighted convergence tolerates
+  On the real transverse sector, small two-layer launches with quadratically small
+  substrate data admit a finite-time comparison with the scalar tangent. For the
+  prepared mode and clock patches, separate temporal and spatial readings agree in
+  the weak-amplitude limit. Volume-weighted convergence tolerates
   an isolated spike. Alternating lattice data obstruct convergence to a common sampled
   reference.
 branch: mathematical physics
@@ -62,17 +63,22 @@ main_results:
     error bound, and the fourth bond-derivative bound all tend to zero.
 - declaration: KleinGordonFormal.Shadow.launch_shadow
   informal: >-
-    On the small real orthogonal launch family with positive step h at most 1/19 and A = a
-    exp(72 T) at most one, the scalar tangent bounds the coupled position and backward-
-    velocity errors by 24 A³ through time T.
+    In the real orthogonal sector, the second-layer matter position and backward
+    velocity are uniformly bounded by a and 24 a, and the substrate displacement
+    from 19 and backward velocity by a² and 24 a². For 0 < h ≤ 1/19 and
+    A = a exp(72 T) ≤ 1, the coupled matter position and backward velocity differ
+    from the scalar tangent by at most 24 A³ at steps n with n h ≤ T.
 - declaration: KleinGordonFormal.Integrated.box_obstruction
   informal: >-
     Alternating bounded lattice data obstruct volume-weighted absolute convergence on the
     declared boxes to any one sampled spatial reference.
 - declaration: KleinGordonFormal.Calibration.agreement
   informal: >-
-    On one weak launch, spatial bond correlations and temporal readings approach the same
-    dispersion symbol for all pairs of window starts in a fixed finite horizon.
+    At a fixed 0 < h ≤ 1/19, start with two identical seed layers containing a mode
+    patch and a separate constant clock patch sized for the finite horizon. As the
+    positive launch amplitude tends to zero, the spatial bond and temporal clock
+    readings approach the same dispersion symbol for every pair of window starts
+    within that horizon.
 tags:
 - mathematical-physics
 - klein-gordon-equation

@@ -57,4 +57,4 @@ automation:
     The packet and balance extensions are proposed for review.
 review:
   status: Local verification
-  notes: The extension awaits Lean Pool review. Previously accepted results are retained.
+  notes: The extension awaits review.
