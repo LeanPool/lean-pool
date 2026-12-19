@@ -102,7 +102,7 @@ theorem monoAsset_markovOp {h : P.State →ᵇ ℝ} (hh : MonoAsset h) :
   simp only [markovOp_apply]
   refine Finset.sum_le_sum fun z' _ => ?_
   refine mul_le_mul_of_nonneg_left ?_ (P.prob_nonneg _ _)
-  exact hh z' _ _ (P.policy_mono a.2 b.2 hab)
+  exact hh z' _ _ (P.policy_mono a.property b.property hab)
 
 omit [MeasurableSpace Z] [BorelSpace Z] in
 /-- **A uniformly larger policy gives a larger operator**, on the test class. -/

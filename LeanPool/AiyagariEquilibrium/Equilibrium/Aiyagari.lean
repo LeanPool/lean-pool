@@ -45,11 +45,11 @@ variable (P : IncomeFluctuation Z assetFloor assetCap)
 /-! ### Aggregation -/
 
 theorem continuous_assetCoord : Continuous fun s : P.State => (s.1 : ℝ) :=
-  continuous_subtype_val.comp continuous_fst
+  continuous_subtypeVal.comp continuous_fst
 
 theorem norm_assetCoord_le (s : P.State) : ‖(s.1 : ℝ)‖ ≤ |assetFloor| + |assetCap| :=
-  abs_le.mpr ⟨by linarith [s.1.2.1, neg_abs_le assetFloor, abs_nonneg assetCap],
-    by linarith [s.1.2.2, le_abs_self assetCap, abs_nonneg assetFloor]⟩
+  abs_le.mpr ⟨by linarith [s.1.property.1, neg_abs_le assetFloor, abs_nonneg assetCap],
+    by linarith [s.1.property.2, le_abs_self assetCap, abs_nonneg assetFloor]⟩
 
 /-- The asset coordinate, as a bounded continuous function. Boundedness is exactly the asset
 cap, and continuity is immediate; together they are what make aggregate capital behave well

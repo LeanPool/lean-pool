@@ -467,7 +467,7 @@ theorem exists_markovFn_modulus (hrlo : 0 < 1 + rlo) (hle : rlo ≤ rhi) (h : P.
   refine abs_markovFn_sub_le (A := P.withRate r hrr) (B := P.withRate r' hrr') rfl h
     (fun s z' => ?_) s
   -- the successor states differ only in the asset coordinate
-  have hmem : ((s.1 : ℝ)) ∈ Icc (0 : ℝ) assetCap := s.1.2
+  have hmem : ((s.1 : ℝ)) ∈ Icc (0 : ℝ) assetCap := s.1.property
   have hgap := hpol s.2 (s.1 : ℝ) hmem r hr hrr r' hr' hrr' hd
   exact hh z' _ _ hgap
 

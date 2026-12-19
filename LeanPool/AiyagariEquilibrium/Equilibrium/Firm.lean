@@ -176,7 +176,7 @@ variable {assetFloor assetCap : ℝ} (P : IncomeFluctuation Z assetFloor assetCa
 capped. This is what makes the low end of the sign change a theorem. -/
 theorem aggregateCapital_le (μ : ProbabilityMeasure P.State) :
     P.aggregateCapital μ ≤ assetCap := by
-  have hle : ∀ s : P.State, P.assetCoord s ≤ assetCap := fun s => s.1.2.2
+  have hle : ∀ s : P.State, P.assetCoord s ≤ assetCap := fun s => s.1.property.2
   calc P.aggregateCapital μ ≤ ∫ _s, assetCap ∂(μ : Measure P.State) :=
         integral_mono (P.assetCoord.integrable _) (integrable_const _) hle
     _ = assetCap := by simp
@@ -184,7 +184,7 @@ theorem aggregateCapital_le (μ : ProbabilityMeasure P.State) :
 /-- Capital supply never falls below the borrowing limit. -/
 theorem assetFloor_le_aggregateCapital (μ : ProbabilityMeasure P.State) :
     assetFloor ≤ P.aggregateCapital μ := by
-  have hle : ∀ s : P.State, assetFloor ≤ P.assetCoord s := fun s => s.1.2.1
+  have hle : ∀ s : P.State, assetFloor ≤ P.assetCoord s := fun s => s.1.property.1
   calc assetFloor = ∫ _s, assetFloor ∂(μ : Measure P.State) := by simp
     _ ≤ P.aggregateCapital μ :=
         integral_mono (integrable_const _) (P.assetCoord.integrable _) hle
