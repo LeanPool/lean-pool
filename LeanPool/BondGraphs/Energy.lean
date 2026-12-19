@@ -8,6 +8,7 @@ module
 public import LeanPool.BondGraphs.Junctions
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
 # Energy balance of a bond graph
