@@ -2751,16 +2751,13 @@ private theorem star_case_fifteen : ∀ {n : ℕ} [Nonempty (Fin n)] (_ : (10 : 
   have hd2D : d₂ ∈ D := by rw [hDeq]; simp
   have hAadj : ∀ x ∈ A, G.Adj h x := by
     intro x hx
-    have hx' : x ∈ G.neighborFinset h \ S₁ := by simpa [hAdef] using hx
-    exact (G.mem_neighborFinset h x).mp (Finset.mem_sdiff.mp hx').1
+    exact (G.mem_neighborFinset h x).mp (Finset.mem_sdiff.mp hx).1
   have hCadj : ∀ x ∈ C, G.Adj t₁ x := by
     intro x hx
-    have hx' : x ∈ G.neighborFinset t₁ \ S₁ := by simpa [hCdef] using hx
-    exact (G.mem_neighborFinset t₁ x).mp (Finset.mem_sdiff.mp hx').1
+    exact (G.mem_neighborFinset t₁ x).mp (Finset.mem_sdiff.mp hx).1
   have hDadj : ∀ x ∈ D, G.Adj t₂ x := by
     intro x hx
-    have hx' : x ∈ G.neighborFinset t₂ \ S₁ := by simpa [hDdef] using hx
-    exact (G.mem_neighborFinset t₂ x).mp (Finset.mem_sdiff.mp hx').1
+    exact (G.mem_neighborFinset t₂ x).mp (Finset.mem_sdiff.mp hx).1
   have hCdeg : ∀ x ∈ C, 4 ≤ G.degree x := by
     intro x hx
     by_contra hnot

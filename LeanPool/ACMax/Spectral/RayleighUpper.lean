@@ -43,7 +43,7 @@ theorem algConn_mul_sq_le {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph 
   rw [hsum]
   -- unitary facts
   have hU1 : (U : Matrix V V ℝ) * star (U : Matrix V V ℝ) = 1 :=
-    Matrix.mem_unitaryGroup_iff.mp U.2
+    Matrix.mem_unitaryGroup_iff.mp U.property
   have hU2 : star (U : Matrix V V ℝ) * (U : Matrix V V ℝ) = 1 :=
     Matrix.UnitaryGroup.star_mul_self U
   have hst : star (U : Matrix V V ℝ) = (U : Matrix V V ℝ)ᵀ := by
