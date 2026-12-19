@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Michel Hua. All rights reserved.
+Copyright (c) 2026 GrothendieckArchivesProofs contributors, Michel Hua. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Michel Hua
+Authors: GrothendieckArchivesProofs contributors, Michel Hua
 -/
 module
 
@@ -34,6 +34,11 @@ distinct points `X^{a_i}`, so `Π_i (T − X^{a_i})` divides `f`; reducing by `�
 `Σ_j ψ(c_j) b_j^k = 0`, a Vandermonde system with distinct nodes `b_j` in `𝔽_p`, so every
 `ψ(c_j)` is `0` (`eq_zero_of_X_sub_one_pow_dvd`). Then `c = (X − 1) c'` with `M c' = 0`, and by
 induction every `c_j` lies in every power of `𝔭`; Krull's intersection theorem gives `c = 0`.
+
+This file adapts the [Chebotarev formalization][chebotarev] by placing the result in the
+`IsPrimitiveRoot` namespace and omitting the application to Kostant's question.
+
+[chebotarev]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/c7f0f48b85c87136f4d6f754b9061e1da4a380f3/Literature/RepresentationTheory/Alderliefste2612_01515Chebotarev.lean
 
 ## Main statements
 

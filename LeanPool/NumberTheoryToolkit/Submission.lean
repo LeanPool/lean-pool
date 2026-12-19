@@ -134,4 +134,4 @@ public theorem problem_det_pow_mul_ne_zero.{u_1} :
       IsPrimitiveRoot ζ p → ∀ {n : ℕ} {a b : Fin n → Fin p},
         Function.Injective a → Function.Injective b →
           (Matrix.of fun i j => ζ ^ ((a i : ℕ) * (b j : ℕ))).det ≠ 0 :=
-  @_root_.IsPrimitiveRoot.det_pow_mul_ne_zero
+  _root_.IsPrimitiveRoot.det_pow_mul_ne_zero
