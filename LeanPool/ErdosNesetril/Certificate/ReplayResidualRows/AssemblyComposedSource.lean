@@ -57,7 +57,8 @@ theorem eqMerge04Part0000 : EN.Certificate.ReplayResidualRows.Merge04Part0000.so
       EN.Certificate.ReplayResidualRows.DegreeSource00464.source,
       EN.Certificate.ReplayResidualRows.DegreeSource00480.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0000.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0000.source,
@@ -129,7 +130,8 @@ theorem eqMerge04Part0001 : EN.Certificate.ReplayResidualRows.Merge04Part0001.so
       EN.Certificate.ReplayResidualRows.DegreeSource00976.source,
       EN.Certificate.ReplayResidualRows.DegreeSource00992.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0001.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0002.source,
@@ -201,7 +203,8 @@ theorem eqMerge04Part0002 : EN.Certificate.ReplayResidualRows.Merge04Part0002.so
       EN.Certificate.ReplayResidualRows.DegreeSource01488.source,
       EN.Certificate.ReplayResidualRows.DegreeSource01504.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0002.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0004.source,
@@ -273,7 +276,8 @@ theorem eqMerge04Part0003 : EN.Certificate.ReplayResidualRows.Merge04Part0003.so
       EN.Certificate.ReplayResidualRows.DegreeSource02000.source,
       EN.Certificate.ReplayResidualRows.DegreeSource02016.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0003.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0006.source,
@@ -345,7 +349,8 @@ theorem eqMerge04Part0004 : EN.Certificate.ReplayResidualRows.Merge04Part0004.so
       EN.Certificate.ReplayResidualRows.DegreeSource02512.source,
       EN.Certificate.ReplayResidualRows.DegreeSource02528.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0004.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0008.source,
@@ -417,7 +422,8 @@ theorem eqMerge04Part0005 : EN.Certificate.ReplayResidualRows.Merge04Part0005.so
       EN.Certificate.ReplayResidualRows.DegreeSource03024.source,
       EN.Certificate.ReplayResidualRows.DegreeSource03040.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0005.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0010.source,
@@ -489,7 +495,8 @@ theorem eqMerge04Part0006 : EN.Certificate.ReplayResidualRows.Merge04Part0006.so
       EN.Certificate.ReplayResidualRows.DegreeSource03536.source,
       EN.Certificate.ReplayResidualRows.DegreeSource03552.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0006.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0012.source,
@@ -561,7 +568,8 @@ theorem eqMerge04Part0007 : EN.Certificate.ReplayResidualRows.Merge04Part0007.so
       EN.Certificate.ReplayResidualRows.DegreeSource04048.source,
       EN.Certificate.ReplayResidualRows.DegreeSource04064.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0007.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0014.source,
@@ -633,7 +641,8 @@ theorem eqMerge04Part0008 : EN.Certificate.ReplayResidualRows.Merge04Part0008.so
       EN.Certificate.ReplayResidualRows.DegreeSource04560.source,
       EN.Certificate.ReplayResidualRows.DegreeSource04576.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0008.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0016.source,
@@ -705,7 +714,8 @@ theorem eqMerge04Part0009 : EN.Certificate.ReplayResidualRows.Merge04Part0009.so
       EN.Certificate.ReplayResidualRows.DegreeSource05072.source,
       EN.Certificate.ReplayResidualRows.DegreeSource05088.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0009.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0018.source,
@@ -777,7 +787,8 @@ theorem eqMerge04Part0010 : EN.Certificate.ReplayResidualRows.Merge04Part0010.so
       EN.Certificate.ReplayResidualRows.DegreeSource05584.source,
       EN.Certificate.ReplayResidualRows.DegreeSource05600.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0010.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0020.source,
@@ -849,7 +860,8 @@ theorem eqMerge04Part0011 : EN.Certificate.ReplayResidualRows.Merge04Part0011.so
       EN.Certificate.ReplayResidualRows.DegreeSource06096.source,
       EN.Certificate.ReplayResidualRows.DegreeSource06112.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0011.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0022.source,
@@ -921,7 +933,8 @@ theorem eqMerge04Part0012 : EN.Certificate.ReplayResidualRows.Merge04Part0012.so
       EN.Certificate.ReplayResidualRows.DegreeSource06608.source,
       EN.Certificate.ReplayResidualRows.DegreeSource06624.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0012.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0024.source,
@@ -993,7 +1006,8 @@ theorem eqMerge04Part0013 : EN.Certificate.ReplayResidualRows.Merge04Part0013.so
       EN.Certificate.ReplayResidualRows.DegreeSource07120.source,
       EN.Certificate.ReplayResidualRows.DegreeSource07136.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0013.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0026.source,
@@ -1065,7 +1079,8 @@ theorem eqMerge04Part0014 : EN.Certificate.ReplayResidualRows.Merge04Part0014.so
       EN.Certificate.ReplayResidualRows.DegreeSource07632.source,
       EN.Certificate.ReplayResidualRows.DegreeSource07648.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0014.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0028.source,
@@ -1137,7 +1152,8 @@ theorem eqMerge04Part0015 : EN.Certificate.ReplayResidualRows.Merge04Part0015.so
       EN.Certificate.ReplayResidualRows.DegreeSource08144.source,
       EN.Certificate.ReplayResidualRows.DegreeSource08160.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0015.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0030.source,
@@ -1209,7 +1225,8 @@ theorem eqMerge04Part0016 : EN.Certificate.ReplayResidualRows.Merge04Part0016.so
       EN.Certificate.ReplayResidualRows.DegreeSource08656.source,
       EN.Certificate.ReplayResidualRows.DegreeSource08672.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0016.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0032.source,
@@ -1281,7 +1298,8 @@ theorem eqMerge04Part0017 : EN.Certificate.ReplayResidualRows.Merge04Part0017.so
       EN.Certificate.ReplayResidualRows.DegreeSource09168.source,
       EN.Certificate.ReplayResidualRows.DegreeSource09184.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0017.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0034.source,
@@ -1353,7 +1371,8 @@ theorem eqMerge04Part0018 : EN.Certificate.ReplayResidualRows.Merge04Part0018.so
       EN.Certificate.ReplayResidualRows.DegreeSource09680.source,
       EN.Certificate.ReplayResidualRows.DegreeSource09696.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0018.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0036.source,
@@ -1425,7 +1444,8 @@ theorem eqMerge04Part0019 : EN.Certificate.ReplayResidualRows.Merge04Part0019.so
       EN.Certificate.ReplayResidualRows.DegreeSource10192.source,
       EN.Certificate.ReplayResidualRows.DegreeSource10208.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0019.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0038.source,
@@ -1497,7 +1517,8 @@ theorem eqMerge04Part0020 : EN.Certificate.ReplayResidualRows.Merge04Part0020.so
       EN.Certificate.ReplayResidualRows.DegreeSource10704.source,
       EN.Certificate.ReplayResidualRows.DegreeSource10720.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0020.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0040.source,
@@ -1569,7 +1590,8 @@ theorem eqMerge04Part0021 : EN.Certificate.ReplayResidualRows.Merge04Part0021.so
       EN.Certificate.ReplayResidualRows.DegreeSource11216.source,
       EN.Certificate.ReplayResidualRows.DegreeSource11232.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0021.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0042.source,
@@ -1641,7 +1663,8 @@ theorem eqMerge04Part0022 : EN.Certificate.ReplayResidualRows.Merge04Part0022.so
       EN.Certificate.ReplayResidualRows.DegreeSource11728.source,
       EN.Certificate.ReplayResidualRows.DegreeSource11744.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0022.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0044.source,
@@ -1713,7 +1736,8 @@ theorem eqMerge04Part0023 : EN.Certificate.ReplayResidualRows.Merge04Part0023.so
       EN.Certificate.ReplayResidualRows.DegreeSource12240.source,
       EN.Certificate.ReplayResidualRows.DegreeSource12256.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0023.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0046.source,
@@ -1785,7 +1809,8 @@ theorem eqMerge04Part0024 : EN.Certificate.ReplayResidualRows.Merge04Part0024.so
       EN.Certificate.ReplayResidualRows.DegreeSource12752.source,
       EN.Certificate.ReplayResidualRows.DegreeSource12768.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0024.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0048.source,
@@ -1857,7 +1882,8 @@ theorem eqMerge04Part0025 : EN.Certificate.ReplayResidualRows.Merge04Part0025.so
       EN.Certificate.ReplayResidualRows.DegreeSource13264.source,
       EN.Certificate.ReplayResidualRows.DegreeSource13280.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0025.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0050.source,
@@ -1929,7 +1955,8 @@ theorem eqMerge04Part0026 : EN.Certificate.ReplayResidualRows.Merge04Part0026.so
       EN.Certificate.ReplayResidualRows.DegreeSource13776.source,
       EN.Certificate.ReplayResidualRows.DegreeSource13792.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0026.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0052.source,
@@ -2001,7 +2028,8 @@ theorem eqMerge04Part0027 : EN.Certificate.ReplayResidualRows.Merge04Part0027.so
       EN.Certificate.ReplayResidualRows.DegreeSource14288.source,
       EN.Certificate.ReplayResidualRows.DegreeSource14304.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0027.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0054.source,
@@ -2073,7 +2101,8 @@ theorem eqMerge04Part0028 : EN.Certificate.ReplayResidualRows.Merge04Part0028.so
       EN.Certificate.ReplayResidualRows.DegreeSource14800.source,
       EN.Certificate.ReplayResidualRows.DegreeSource14816.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0028.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0056.source,
@@ -2145,7 +2174,8 @@ theorem eqMerge04Part0029 : EN.Certificate.ReplayResidualRows.Merge04Part0029.so
       EN.Certificate.ReplayResidualRows.DegreeSource15312.source,
       EN.Certificate.ReplayResidualRows.DegreeSource15328.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0029.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0058.source,
@@ -2217,7 +2247,8 @@ theorem eqMerge04Part0030 : EN.Certificate.ReplayResidualRows.Merge04Part0030.so
       EN.Certificate.ReplayResidualRows.DegreeSource15824.source,
       EN.Certificate.ReplayResidualRows.DegreeSource15840.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0030.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0060.source,
@@ -2289,7 +2320,8 @@ theorem eqMerge04Part0031 : EN.Certificate.ReplayResidualRows.Merge04Part0031.so
       EN.Certificate.ReplayResidualRows.DegreeSource16336.source,
       EN.Certificate.ReplayResidualRows.DegreeSource16352.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0031.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0062.source,
@@ -2361,7 +2393,8 @@ theorem eqMerge04Part0032 : EN.Certificate.ReplayResidualRows.Merge04Part0032.so
       EN.Certificate.ReplayResidualRows.DegreeSource16848.source,
       EN.Certificate.ReplayResidualRows.DegreeSource16864.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0032.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0064.source,
@@ -2433,7 +2466,8 @@ theorem eqMerge04Part0033 : EN.Certificate.ReplayResidualRows.Merge04Part0033.so
       EN.Certificate.ReplayResidualRows.DegreeSource17360.source,
       EN.Certificate.ReplayResidualRows.DegreeSource17376.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0033.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0066.source,
@@ -2505,7 +2539,8 @@ theorem eqMerge04Part0034 : EN.Certificate.ReplayResidualRows.Merge04Part0034.so
       EN.Certificate.ReplayResidualRows.DegreeSource17872.source,
       EN.Certificate.ReplayResidualRows.DegreeSource17888.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0034.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0068.source,
@@ -2577,7 +2612,8 @@ theorem eqMerge04Part0035 : EN.Certificate.ReplayResidualRows.Merge04Part0035.so
       EN.Certificate.ReplayResidualRows.BlockSource004Rows032Count002.source,
       EN.Certificate.ReplayResidualRows.BlockSource005Rows000Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0035.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0070.source,
@@ -2649,7 +2685,8 @@ theorem eqMerge04Part0036 : EN.Certificate.ReplayResidualRows.Merge04Part0036.so
       EN.Certificate.ReplayResidualRows.BlockSource015Rows016Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource015Rows024Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0036.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0072.source,
@@ -2721,7 +2758,8 @@ theorem eqMerge04Part0037 : EN.Certificate.ReplayResidualRows.Merge04Part0037.so
       EN.Certificate.ReplayResidualRows.BlockSource019Rows040Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource019Rows048Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0037.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0074.source,
@@ -2793,7 +2831,8 @@ theorem eqMerge04Part0038 : EN.Certificate.ReplayResidualRows.Merge04Part0038.so
       EN.Certificate.ReplayResidualRows.BlockSource023Rows040Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource023Rows048Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0038.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0076.source,
@@ -2865,7 +2904,8 @@ theorem eqMerge04Part0039 : EN.Certificate.ReplayResidualRows.Merge04Part0039.so
       EN.Certificate.ReplayResidualRows.BlockSource028Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource028Rows008Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0039.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0078.source,
@@ -2937,7 +2977,8 @@ theorem eqMerge04Part0040 : EN.Certificate.ReplayResidualRows.Merge04Part0040.so
       EN.Certificate.ReplayResidualRows.BlockSource031Rows040Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource031Rows048Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0040.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0080.source,
@@ -3009,7 +3050,8 @@ theorem eqMerge04Part0041 : EN.Certificate.ReplayResidualRows.Merge04Part0041.so
       EN.Certificate.ReplayResidualRows.BlockSource039Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource039Rows008Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0041.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0082.source,
@@ -3081,7 +3123,8 @@ theorem eqMerge04Part0042 : EN.Certificate.ReplayResidualRows.Merge04Part0042.so
       EN.Certificate.ReplayResidualRows.BlockSource054Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource054Rows008Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0042.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0084.source,
@@ -3153,7 +3196,8 @@ theorem eqMerge04Part0043 : EN.Certificate.ReplayResidualRows.Merge04Part0043.so
       EN.Certificate.ReplayResidualRows.BlockSource063Rows016Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource063Rows024Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0043.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0086.source,
@@ -3225,7 +3269,8 @@ theorem eqMerge04Part0044 : EN.Certificate.ReplayResidualRows.Merge04Part0044.so
       EN.Certificate.ReplayResidualRows.BlockSource074Rows032Count002.source,
       EN.Certificate.ReplayResidualRows.BlockSource075Rows000Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0044.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0088.source,
@@ -3297,7 +3342,8 @@ theorem eqMerge04Part0045 : EN.Certificate.ReplayResidualRows.Merge04Part0045.so
       EN.Certificate.ReplayResidualRows.BlockSource089Rows008Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource089Rows016Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0045.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0090.source,
@@ -3369,7 +3415,8 @@ theorem eqMerge04Part0046 : EN.Certificate.ReplayResidualRows.Merge04Part0046.so
       EN.Certificate.ReplayResidualRows.BlockSource097.source,
       EN.Certificate.ReplayResidualRows.BlockSource098Rows000Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0046.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0092.source,
@@ -3441,7 +3488,8 @@ theorem eqMerge04Part0047 : EN.Certificate.ReplayResidualRows.Merge04Part0047.so
       EN.Certificate.ReplayResidualRows.BlockSource113.source,
       EN.Certificate.ReplayResidualRows.BlockSource114.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0047.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0094.source,
@@ -3513,7 +3561,8 @@ theorem eqMerge04Part0048 : EN.Certificate.ReplayResidualRows.Merge04Part0048.so
       EN.Certificate.ReplayResidualRows.BlockSource140Rows016Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource140Rows024Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0048.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0096.source,
@@ -3585,7 +3634,8 @@ theorem eqMerge04Part0049 : EN.Certificate.ReplayResidualRows.Merge04Part0049.so
       EN.Certificate.ReplayResidualRows.BlockSource164Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource164Rows008Count002.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0049.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0098.source,
@@ -3657,7 +3707,8 @@ theorem eqMerge04Part0050 : EN.Certificate.ReplayResidualRows.Merge04Part0050.so
       EN.Certificate.ReplayResidualRows.BlockSource185.source,
       EN.Certificate.ReplayResidualRows.BlockSource186.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0050.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0100.source,
@@ -3729,7 +3780,8 @@ theorem eqMerge04Part0051 : EN.Certificate.ReplayResidualRows.Merge04Part0051.so
       EN.Certificate.ReplayResidualRows.BlockSource202.source,
       EN.Certificate.ReplayResidualRows.BlockSource203.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0051.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0102.source,
@@ -3801,7 +3853,8 @@ theorem eqMerge04Part0052 : EN.Certificate.ReplayResidualRows.Merge04Part0052.so
       EN.Certificate.ReplayResidualRows.BlockSource222.source,
       EN.Certificate.ReplayResidualRows.BlockSource223.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0052.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0104.source,
@@ -3873,7 +3926,8 @@ theorem eqMerge04Part0053 : EN.Certificate.ReplayResidualRows.Merge04Part0053.so
       EN.Certificate.ReplayResidualRows.BlockSource241Rows024Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource241Rows032Count001.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0053.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0106.source,
@@ -3945,7 +3999,8 @@ theorem eqMerge04Part0054 : EN.Certificate.ReplayResidualRows.Merge04Part0054.so
       EN.Certificate.ReplayResidualRows.BlockSource263Rows008Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource263Rows016Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0054.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0108.source,
@@ -4017,7 +4072,8 @@ theorem eqMerge04Part0055 : EN.Certificate.ReplayResidualRows.Merge04Part0055.so
       EN.Certificate.ReplayResidualRows.BlockSource282.source,
       EN.Certificate.ReplayResidualRows.BlockSource283Rows000Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0055.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0110.source,
@@ -4089,7 +4145,8 @@ theorem eqMerge04Part0056 : EN.Certificate.ReplayResidualRows.Merge04Part0056.so
       EN.Certificate.ReplayResidualRows.BlockSource298Rows016Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource298Rows024Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0056.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0112.source,
@@ -4161,7 +4218,8 @@ theorem eqMerge04Part0057 : EN.Certificate.ReplayResidualRows.Merge04Part0057.so
       EN.Certificate.ReplayResidualRows.BlockSource310Rows056Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource310Rows064Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0057.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0114.source,
@@ -4233,7 +4291,8 @@ theorem eqMerge04Part0058 : EN.Certificate.ReplayResidualRows.Merge04Part0058.so
       EN.Certificate.ReplayResidualRows.BlockSource322Rows008Count005.source,
       EN.Certificate.ReplayResidualRows.BlockSource323Rows000Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0058.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0116.source,
@@ -4305,7 +4364,8 @@ theorem eqMerge04Part0059 : EN.Certificate.ReplayResidualRows.Merge04Part0059.so
       EN.Certificate.ReplayResidualRows.BlockSource327Rows048Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource327Rows056Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0059.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0118.source,
@@ -4377,7 +4437,8 @@ theorem eqMerge04Part0060 : EN.Certificate.ReplayResidualRows.Merge04Part0060.so
       EN.Certificate.ReplayResidualRows.BlockSource345.source,
       EN.Certificate.ReplayResidualRows.BlockSource346Upper.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge04Part0060.source,
     EN.Certificate.ReplayResidualRows.Merge03Part0120.source,
@@ -4421,7 +4482,8 @@ theorem eqMerge01Part0488 : EN.Certificate.ReplayResidualRows.Merge01Part0488.so
       EN.Certificate.ReplayResidualRows.BlockSource349.source,
       EN.Certificate.ReplayResidualRows.BlockSource350.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [List.flatten_cons, List.flatten_nil,
+  rw [hEntries]
+  simp only [List.flatten_cons, List.flatten_nil,
     List.append_nil, List.append_assoc,
     EN.Certificate.ReplayResidualRows.Merge01Part0488.source,
     EN.Certificate.ReplayResidualRows.Merge00Part0976.source,

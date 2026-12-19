@@ -111,7 +111,8 @@ theorem page000_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource006Rows016Count007.source,
       EN.Certificate.ReplayResidualRows.BlockSource007.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page000, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page000, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page000partition3, page000partition4, page000partition5, page000partition6,
@@ -264,7 +265,8 @@ theorem page001_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource015Rows024Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource015Rows032Count003.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page001, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page001, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page001partition1, page001partition3, page001partition4, page001partition5,
@@ -555,7 +557,8 @@ theorem page002_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource023Rows048Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource023Rows056Count002.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page002, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries]
+  simp only [page002, List.flatten_cons, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page002partition0, page002partition1, page002partition2, page002partition3,
       page002partition4, page002partition5, page002partition6, page002partition7,
@@ -891,7 +894,8 @@ theorem page003_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource031Rows056Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource031Rows064Count005.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page003, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries]
+  simp only [page003, List.flatten_cons, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page003partition0, page003partition1, page003partition2, page003partition3,
       page003partition4, page003partition5, page003partition6, page003partition7,
@@ -1111,7 +1115,8 @@ theorem page004_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource039Rows016Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource039Rows024Count003.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page004, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page004, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page004partition0, page004partition1, page004partition5, page004partition6,
@@ -1207,9 +1212,9 @@ theorem page005_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource046.source,
       EN.Certificate.ReplayResidualRows.BlockSource047.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page005, List.flatten_cons, List.nil_append, List.flatten_nil,
-    List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page005partition0,
+  rw [hEntries]
+  simp only [page005, List.flatten_cons, List.flatten_nil, List.append_nil, List.append_assoc,
+    List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page005partition0,
     EN.Certificate.ReplayResidualRows.BlockSource040Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource040Rows008Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource040Rows016Count008.source,
@@ -1345,7 +1350,8 @@ theorem page006_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource055Rows024Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource055Rows032Count002.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page006, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page006, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page006partition3, page006partition4, page006partition5, page006partition6,
@@ -1498,7 +1504,8 @@ theorem page007_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource063Rows016Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource063Rows024Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page007, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page007, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page007partition0, page007partition1, page007partition2, page007partition3,
@@ -1606,7 +1613,8 @@ theorem page008_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource071Rows024Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource071Rows032Count002.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page008, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page008, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page008partition6, page008partition7,
@@ -1762,12 +1770,11 @@ theorem page009_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource078.source,
       EN.Certificate.ReplayResidualRows.BlockSource079.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page009, List.flatten_cons, List.nil_append, List.flatten_nil,
-    List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
-      page009partition0, page009partition1, page009partition2, page009partition3,
-      page009partition4, page009partition5,
-    EN.Certificate.ReplayResidualRows.BlockSource072Rows000Count008.source,
+  rw [hEntries]
+  simp only [page009, List.flatten_cons, List.flatten_nil, List.append_nil, List.append_assoc,
+    List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page009partition0,
+    page009partition1, page009partition2, page009partition3, page009partition4,
+    page009partition5, EN.Certificate.ReplayResidualRows.BlockSource072Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource072Rows008Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource072Rows016Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource072Rows024Count008.source,
@@ -1856,9 +1863,9 @@ theorem page010_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource086.source,
       EN.Certificate.ReplayResidualRows.BlockSource087.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page010, List.flatten_cons, List.nil_append, List.flatten_nil,
-    List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page010partition1,
+  rw [hEntries]
+  simp only [page010, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
+    List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page010partition1,
     EN.Certificate.ReplayResidualRows.BlockSource080.source,
     EN.Certificate.ReplayResidualRows.BlockSource081Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource081Rows008Count008.source,
@@ -2040,7 +2047,8 @@ theorem page011_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource095Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource095Rows008Count008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page011, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries]
+  simp only [page011, List.flatten_cons, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page011partition0, page011partition1, page011partition2, page011partition3,
       page011partition4, page011partition5, page011partition6, page011partition7,
@@ -2171,7 +2179,8 @@ theorem page012_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource102Rows008Count004.source,
       EN.Certificate.ReplayResidualRows.BlockSource103.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page012, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries]
+  simp only [page012, List.flatten_cons, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page012partition2, page012partition3, page012partition6,
     EN.Certificate.ReplayResidualRows.BlockSource096.source,
@@ -2290,7 +2299,8 @@ theorem page013_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource110.source,
       EN.Certificate.ReplayResidualRows.BlockSource111Upper.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page013, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries]
+  simp only [page013, List.flatten_cons, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page013partition0, page013partition1, page013partition3,
     EN.Certificate.ReplayResidualRows.BlockSource104Rows000Count008.source,
@@ -2362,9 +2372,9 @@ theorem page014_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource118.source,
       EN.Certificate.ReplayResidualRows.BlockSource119.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page014, List.flatten_cons, List.nil_append, List.flatten_nil,
-    List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
+  rw [hEntries]
+  simp only [page014, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
+    List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
     EN.Certificate.ReplayResidualRows.BlockSource112.source,
     EN.Certificate.ReplayResidualRows.BlockSource113.source,
     EN.Certificate.ReplayResidualRows.BlockSource114.source,
@@ -2418,9 +2428,9 @@ theorem page015_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource126.source,
       EN.Certificate.ReplayResidualRows.BlockSource127.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page015, List.flatten_cons, List.nil_append, List.flatten_nil,
-    List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page015partition3,
+  rw [hEntries]
+  simp only [page015, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
+    List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page015partition3,
     EN.Certificate.ReplayResidualRows.BlockSource120.source,
     EN.Certificate.ReplayResidualRows.BlockSource121.source,
     EN.Certificate.ReplayResidualRows.BlockSource122.source,
@@ -2477,9 +2487,9 @@ theorem page016_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource134.source,
       EN.Certificate.ReplayResidualRows.BlockSource135.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page016, List.flatten_cons, List.nil_append, List.flatten_nil,
-    List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page016partition3,
+  rw [hEntries]
+  simp only [page016, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
+    List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page016partition3,
     EN.Certificate.ReplayResidualRows.BlockSource128.source,
     EN.Certificate.ReplayResidualRows.BlockSource129.source,
     EN.Certificate.ReplayResidualRows.BlockSource130.source,
@@ -2555,7 +2565,8 @@ theorem page017_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource142.source,
       EN.Certificate.ReplayResidualRows.BlockSource143.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page017, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page017, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page017partition3, page017partition4,
@@ -2623,9 +2634,9 @@ theorem page018_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource150.source,
       EN.Certificate.ReplayResidualRows.BlockSource151.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page018, List.flatten_cons, List.nil_append, List.flatten_nil,
-    List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page018partition4,
+  rw [hEntries]
+  simp only [page018, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
+    List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page018partition4,
     EN.Certificate.ReplayResidualRows.BlockSource144.source,
     EN.Certificate.ReplayResidualRows.BlockSource145.source,
     EN.Certificate.ReplayResidualRows.BlockSource146.source,
@@ -2701,7 +2712,8 @@ theorem page019_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource158.source,
       EN.Certificate.ReplayResidualRows.BlockSource159.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page019, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page019, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page019partition3, page019partition5,
@@ -2788,7 +2800,8 @@ theorem page020_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource166Rows032Count001.source,
       EN.Certificate.ReplayResidualRows.BlockSource167.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page020, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page020, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page020partition4, page020partition6,
@@ -2856,9 +2869,9 @@ theorem page021_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource174Rows008Count005.source,
       EN.Certificate.ReplayResidualRows.BlockSource175.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page021, List.flatten_cons, List.nil_append, List.flatten_nil,
-    List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page021partition6,
+  rw [hEntries]
+  simp only [page021, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
+    List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page021partition6,
     EN.Certificate.ReplayResidualRows.BlockSource168.source,
     EN.Certificate.ReplayResidualRows.BlockSource169.source,
     EN.Certificate.ReplayResidualRows.BlockSource170.source,
@@ -2934,7 +2947,8 @@ theorem page022_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource183Rows024Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource183Rows032Count001.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page022, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page022, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page022partition6, page022partition7,
@@ -3003,9 +3017,9 @@ theorem page023_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource191Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource191Rows008Count002.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page023, List.flatten_cons, List.nil_append, List.flatten_nil,
-    List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page023partition7,
+  rw [hEntries]
+  simp only [page023, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
+    List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page023partition7,
     EN.Certificate.ReplayResidualRows.BlockSource184.source,
     EN.Certificate.ReplayResidualRows.BlockSource185.source,
     EN.Certificate.ReplayResidualRows.BlockSource186.source,
@@ -3121,7 +3135,8 @@ theorem page024_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource199Rows032Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource199Rows040Count002.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page024, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page024, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page024partition0, page024partition2, page024partition6, page024partition7,
@@ -3200,9 +3215,9 @@ theorem page025_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource207Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource207Rows008Count005.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page025, List.flatten_cons, List.nil_append, List.flatten_nil,
-    List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page025partition7,
+  rw [hEntries]
+  simp only [page025, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
+    List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page025partition7,
     EN.Certificate.ReplayResidualRows.BlockSource200.source,
     EN.Certificate.ReplayResidualRows.BlockSource201.source,
     EN.Certificate.ReplayResidualRows.BlockSource202.source,
@@ -3260,9 +3275,9 @@ theorem page026_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource214Rows008Count002.source,
       EN.Certificate.ReplayResidualRows.BlockSource215.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page026, List.flatten_cons, List.nil_append, List.flatten_nil,
-    List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page026partition6,
+  rw [hEntries]
+  simp only [page026, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
+    List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page026partition6,
     EN.Certificate.ReplayResidualRows.BlockSource208.source,
     EN.Certificate.ReplayResidualRows.BlockSource209.source,
     EN.Certificate.ReplayResidualRows.BlockSource210.source,
@@ -3360,7 +3375,8 @@ theorem page027_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource222.source,
       EN.Certificate.ReplayResidualRows.BlockSource223.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page027, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page027, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page027partition0, page027partition4, page027partition5,
@@ -3452,7 +3468,8 @@ theorem page028_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource230Rows032Count001.source,
       EN.Certificate.ReplayResidualRows.BlockSource231.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page028, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page028, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page028partition5, page028partition6,
@@ -3539,7 +3556,8 @@ theorem page029_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource239Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource239Rows008Count002.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page029, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page029, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page029partition0, page029partition7,
@@ -3616,7 +3634,8 @@ theorem page030_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource246.source,
       EN.Certificate.ReplayResidualRows.BlockSource247.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page030, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page030, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page030partition1,
     EN.Certificate.ReplayResidualRows.BlockSource240.source,
@@ -3708,7 +3727,8 @@ theorem page031_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource254Rows040Count002.source,
       EN.Certificate.ReplayResidualRows.BlockSource255.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page031, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page031, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page031partition1, page031partition5, page031partition6,
@@ -3797,7 +3817,8 @@ theorem page032_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource263Rows024Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource263Rows032Count001.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page032, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page032, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page032partition5, page032partition7,
@@ -3866,9 +3887,9 @@ theorem page033_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource270Rows008Count002.source,
       EN.Certificate.ReplayResidualRows.BlockSource271.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page033, List.flatten_cons, List.nil_append, List.flatten_nil,
-    List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page033partition6,
+  rw [hEntries]
+  simp only [page033, List.flatten_cons, List.nil_append, List.flatten_nil, List.append_nil,
+    List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page033partition6,
     EN.Certificate.ReplayResidualRows.BlockSource264.source,
     EN.Certificate.ReplayResidualRows.BlockSource265.source,
     EN.Certificate.ReplayResidualRows.BlockSource266.source,
@@ -3955,7 +3976,8 @@ theorem page034_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource278.source,
       EN.Certificate.ReplayResidualRows.BlockSource279.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page034, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page034, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page034partition0, page034partition2,
@@ -4044,7 +4066,8 @@ theorem page035_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource286.source,
       EN.Certificate.ReplayResidualRows.BlockSource287.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page035, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page035, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page035partition1, page035partition3,
@@ -4147,7 +4170,8 @@ theorem page036_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource294Rows032Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource295.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page036, List.flatten_cons, List.nil_append, List.flatten_nil,
+  rw [hEntries]
+  simp only [page036, List.flatten_cons, List.nil_append, List.flatten_nil,
     List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page036partition2, page036partition4, page036partition6,
@@ -4252,7 +4276,8 @@ theorem page037_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource303Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource303Rows008Count005.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page037, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries]
+  simp only [page037, List.flatten_cons, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page037partition1, page037partition2, page037partition7,
     EN.Certificate.ReplayResidualRows.BlockSource296.source,
@@ -4431,7 +4456,8 @@ theorem page038_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource311Rows024Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource311Rows032Count006.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page038, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries]
+  simp only [page038, List.flatten_cons, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page038partition1, page038partition2, page038partition4, page038partition5,
       page038partition6, page038partition7,
@@ -4556,7 +4582,8 @@ theorem page039_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource319Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource319Rows008Count005.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page039, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries]
+  simp only [page039, List.flatten_cons, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page039partition2, page039partition7,
     EN.Certificate.ReplayResidualRows.BlockSource312.source,
@@ -4781,7 +4808,8 @@ theorem page040_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource327Rows104Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource327Rows112Count004.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page040, List.flatten_cons, List.flatten_nil, List.append_nil,
+  rw [hEntries]
+  simp only [page040, List.flatten_cons, List.flatten_nil, List.append_nil,
     List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
       page040partition0, page040partition2, page040partition3, page040partition4,
       page040partition6, page040partition7,
@@ -4913,8 +4941,9 @@ theorem page041_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource335Rows040Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource335Rows048Count003.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page041, List.flatten_cons, List.flatten_nil, List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one, page041partition7,
+  rw [hEntries]
+  simp only [page041, List.flatten_cons, List.flatten_nil, List.append_nil, List.flatMap_cons,
+    List.flatMap_nil, scaleReplayTerms_one, page041partition7,
     EN.Certificate.ReplayResidualRows.BlockSource328.source,
     EN.Certificate.ReplayResidualRows.BlockSource329.source,
     EN.Certificate.ReplayResidualRows.BlockSource330.source,
@@ -4987,8 +5016,9 @@ theorem page042_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource342.source,
       EN.Certificate.ReplayResidualRows.BlockSource343.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page042, List.flatten_cons, List.flatten_nil, List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
+  rw [hEntries]
+  simp only [page042, List.flatten_cons, List.flatten_nil, List.append_nil, List.flatMap_cons,
+    List.flatMap_nil, scaleReplayTerms_one,
     EN.Certificate.ReplayResidualRows.BlockSource336.source,
     EN.Certificate.ReplayResidualRows.BlockSource337.source,
     EN.Certificate.ReplayResidualRows.BlockSource338.source,
@@ -5053,8 +5083,9 @@ theorem page043_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource349.source,
       EN.Certificate.ReplayResidualRows.BlockSource350.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [page043, List.flatten_cons, List.flatten_nil, List.append_nil,
-    List.append_assoc, List.flatMap_cons, List.flatMap_nil, scaleReplayTerms_one,
+  rw [hEntries]
+  simp only [page043, List.flatten_cons, List.flatten_nil, List.append_nil, List.flatMap_cons,
+    List.flatMap_nil, scaleReplayTerms_one,
     EN.Certificate.ReplayResidualRows.BlockSource344.source,
     EN.Certificate.ReplayResidualRows.BlockSource345.source,
     EN.Certificate.ReplayResidualRows.BlockSource346Upper.source,
@@ -6365,7 +6396,8 @@ theorem source_eq : EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000.sou
     combinedReplayTerms ReplayLoss.allTerms degree blocks := by
   have hObjective : EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
     EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 0 1 = ReplayLoss.allTerms := by
-    rw [EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow_one] <;> rfl
+    rw [EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow_one]
+    rfl
   rw [EN.Certificate.ReplayResidualRows.AssemblyComposedSource.root_eq, show
     EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
     EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 0 1956 =
@@ -6384,7 +6416,8 @@ theorem source_eq : EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000.sou
     EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow_append
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 0 1 1140, hObjective,
       EN.Certificate.ReplayResidualRows.AssemblyComposedDegree.group06Part000_source,
-      EN.Certificate.ReplayResidualRows.AssemblyComposedBlocks.group05Part000_source] <;> rfl
+      EN.Certificate.ReplayResidualRows.AssemblyComposedBlocks.group05Part000_source]
+  rfl
 
 theorem source_canonical : ReplayCanonicalSupport
     EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000.source := by

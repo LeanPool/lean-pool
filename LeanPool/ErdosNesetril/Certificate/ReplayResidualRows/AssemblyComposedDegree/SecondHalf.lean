@@ -69,7 +69,8 @@ theorem page000_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource00224.source,
       EN.Certificate.ReplayResidualRows.DegreeSource00240.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page000,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page000,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource00000.source,
     EN.Certificate.ReplayResidualRows.DegreeSource00016.source,
@@ -112,7 +113,8 @@ theorem page001_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource00480.source,
       EN.Certificate.ReplayResidualRows.DegreeSource00496.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page001,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page001,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource00256.source,
     EN.Certificate.ReplayResidualRows.DegreeSource00272.source,
@@ -155,7 +157,8 @@ theorem page002_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource00736.source,
       EN.Certificate.ReplayResidualRows.DegreeSource00752.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page002,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page002,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource00512.source,
     EN.Certificate.ReplayResidualRows.DegreeSource00528.source,
@@ -198,7 +201,8 @@ theorem page003_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource00992.source,
       EN.Certificate.ReplayResidualRows.DegreeSource01008.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page003,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page003,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource00768.source,
     EN.Certificate.ReplayResidualRows.DegreeSource00784.source,
@@ -241,7 +245,8 @@ theorem page004_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource01248.source,
       EN.Certificate.ReplayResidualRows.DegreeSource01264.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page004,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page004,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource01024.source,
     EN.Certificate.ReplayResidualRows.DegreeSource01040.source,
@@ -284,7 +289,8 @@ theorem page005_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource01504.source,
       EN.Certificate.ReplayResidualRows.DegreeSource01520.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page005,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page005,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource01280.source,
     EN.Certificate.ReplayResidualRows.DegreeSource01296.source,
@@ -327,7 +333,8 @@ theorem page006_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource01760.source,
       EN.Certificate.ReplayResidualRows.DegreeSource01776.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page006,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page006,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource01536.source,
     EN.Certificate.ReplayResidualRows.DegreeSource01552.source,
@@ -370,7 +377,8 @@ theorem page007_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource02016.source,
       EN.Certificate.ReplayResidualRows.DegreeSource02032.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page007,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page007,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource01792.source,
     EN.Certificate.ReplayResidualRows.DegreeSource01808.source,
@@ -413,7 +421,8 @@ theorem page008_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource02272.source,
       EN.Certificate.ReplayResidualRows.DegreeSource02288.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page008,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page008,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource02048.source,
     EN.Certificate.ReplayResidualRows.DegreeSource02064.source,
@@ -456,7 +465,8 @@ theorem page009_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource02528.source,
       EN.Certificate.ReplayResidualRows.DegreeSource02544.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page009,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page009,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource02304.source,
     EN.Certificate.ReplayResidualRows.DegreeSource02320.source,
@@ -499,7 +509,8 @@ theorem page010_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource02784.source,
       EN.Certificate.ReplayResidualRows.DegreeSource02800.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page010,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page010,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource02560.source,
     EN.Certificate.ReplayResidualRows.DegreeSource02576.source,
@@ -542,7 +553,8 @@ theorem page011_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource03040.source,
       EN.Certificate.ReplayResidualRows.DegreeSource03056.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page011,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page011,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource02816.source,
     EN.Certificate.ReplayResidualRows.DegreeSource02832.source,
@@ -585,7 +597,8 @@ theorem page012_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource03296.source,
       EN.Certificate.ReplayResidualRows.DegreeSource03312.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page012,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page012,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource03072.source,
     EN.Certificate.ReplayResidualRows.DegreeSource03088.source,
@@ -628,7 +641,8 @@ theorem page013_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource03552.source,
       EN.Certificate.ReplayResidualRows.DegreeSource03568.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page013,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page013,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource03328.source,
     EN.Certificate.ReplayResidualRows.DegreeSource03344.source,
@@ -671,7 +685,8 @@ theorem page014_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource03808.source,
       EN.Certificate.ReplayResidualRows.DegreeSource03824.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page014,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page014,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource03584.source,
     EN.Certificate.ReplayResidualRows.DegreeSource03600.source,
@@ -714,7 +729,8 @@ theorem page015_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource04064.source,
       EN.Certificate.ReplayResidualRows.DegreeSource04080.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page015,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page015,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource03840.source,
     EN.Certificate.ReplayResidualRows.DegreeSource03856.source,
@@ -757,7 +773,8 @@ theorem page016_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource04320.source,
       EN.Certificate.ReplayResidualRows.DegreeSource04336.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page016,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page016,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource04096.source,
     EN.Certificate.ReplayResidualRows.DegreeSource04112.source,
@@ -800,7 +817,8 @@ theorem page017_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource04576.source,
       EN.Certificate.ReplayResidualRows.DegreeSource04592.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page017,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page017,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource04352.source,
     EN.Certificate.ReplayResidualRows.DegreeSource04368.source,
@@ -843,7 +861,8 @@ theorem page018_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource04832.source,
       EN.Certificate.ReplayResidualRows.DegreeSource04848.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page018,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page018,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource04608.source,
     EN.Certificate.ReplayResidualRows.DegreeSource04624.source,
@@ -886,7 +905,8 @@ theorem page019_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource05088.source,
       EN.Certificate.ReplayResidualRows.DegreeSource05104.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page019,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page019,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource04864.source,
     EN.Certificate.ReplayResidualRows.DegreeSource04880.source,
@@ -929,7 +949,8 @@ theorem page020_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource05344.source,
       EN.Certificate.ReplayResidualRows.DegreeSource05360.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page020,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page020,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource05120.source,
     EN.Certificate.ReplayResidualRows.DegreeSource05136.source,
@@ -972,7 +993,8 @@ theorem page021_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource05600.source,
       EN.Certificate.ReplayResidualRows.DegreeSource05616.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page021,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page021,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource05376.source,
     EN.Certificate.ReplayResidualRows.DegreeSource05392.source,
@@ -1015,7 +1037,8 @@ theorem page022_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource05856.source,
       EN.Certificate.ReplayResidualRows.DegreeSource05872.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page022,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page022,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource05632.source,
     EN.Certificate.ReplayResidualRows.DegreeSource05648.source,
@@ -1058,7 +1081,8 @@ theorem page023_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource06112.source,
       EN.Certificate.ReplayResidualRows.DegreeSource06128.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page023,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page023,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource05888.source,
     EN.Certificate.ReplayResidualRows.DegreeSource05904.source,
@@ -1101,7 +1125,8 @@ theorem page024_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource06368.source,
       EN.Certificate.ReplayResidualRows.DegreeSource06384.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page024,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page024,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource06144.source,
     EN.Certificate.ReplayResidualRows.DegreeSource06160.source,
@@ -1144,7 +1169,8 @@ theorem page025_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource06624.source,
       EN.Certificate.ReplayResidualRows.DegreeSource06640.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page025,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page025,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource06400.source,
     EN.Certificate.ReplayResidualRows.DegreeSource06416.source,
@@ -1187,7 +1213,8 @@ theorem page026_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource06880.source,
       EN.Certificate.ReplayResidualRows.DegreeSource06896.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page026,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page026,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource06656.source,
     EN.Certificate.ReplayResidualRows.DegreeSource06672.source,
@@ -1230,7 +1257,8 @@ theorem page027_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource07136.source,
       EN.Certificate.ReplayResidualRows.DegreeSource07152.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page027,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page027,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource06912.source,
     EN.Certificate.ReplayResidualRows.DegreeSource06928.source,
@@ -1273,7 +1301,8 @@ theorem page028_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource07392.source,
       EN.Certificate.ReplayResidualRows.DegreeSource07408.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page028,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page028,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource07168.source,
     EN.Certificate.ReplayResidualRows.DegreeSource07184.source,
@@ -1316,7 +1345,8 @@ theorem page029_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource07648.source,
       EN.Certificate.ReplayResidualRows.DegreeSource07664.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page029,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page029,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource07424.source,
     EN.Certificate.ReplayResidualRows.DegreeSource07440.source,
@@ -1359,7 +1389,8 @@ theorem page030_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource07904.source,
       EN.Certificate.ReplayResidualRows.DegreeSource07920.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page030,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page030,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource07680.source,
     EN.Certificate.ReplayResidualRows.DegreeSource07696.source,
@@ -1402,7 +1433,8 @@ theorem page031_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource08160.source,
       EN.Certificate.ReplayResidualRows.DegreeSource08176.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page031,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page031,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource07936.source,
     EN.Certificate.ReplayResidualRows.DegreeSource07952.source,
@@ -1445,7 +1477,8 @@ theorem page032_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource08416.source,
       EN.Certificate.ReplayResidualRows.DegreeSource08432.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page032,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page032,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource08192.source,
     EN.Certificate.ReplayResidualRows.DegreeSource08208.source,
@@ -1488,7 +1521,8 @@ theorem page033_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource08672.source,
       EN.Certificate.ReplayResidualRows.DegreeSource08688.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page033,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page033,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource08448.source,
     EN.Certificate.ReplayResidualRows.DegreeSource08464.source,
@@ -1531,7 +1565,8 @@ theorem page034_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource08928.source,
       EN.Certificate.ReplayResidualRows.DegreeSource08944.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page034,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page034,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource08704.source,
     EN.Certificate.ReplayResidualRows.DegreeSource08720.source,
@@ -1574,7 +1609,8 @@ theorem page035_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource09184.source,
       EN.Certificate.ReplayResidualRows.DegreeSource09200.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page035,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page035,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource08960.source,
     EN.Certificate.ReplayResidualRows.DegreeSource08976.source,
@@ -1617,7 +1653,8 @@ theorem page036_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource09440.source,
       EN.Certificate.ReplayResidualRows.DegreeSource09456.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page036,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page036,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource09216.source,
     EN.Certificate.ReplayResidualRows.DegreeSource09232.source,
@@ -1660,7 +1697,8 @@ theorem page037_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource09696.source,
       EN.Certificate.ReplayResidualRows.DegreeSource09712.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page037,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page037,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource09472.source,
     EN.Certificate.ReplayResidualRows.DegreeSource09488.source,
@@ -1703,7 +1741,8 @@ theorem page038_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource09952.source,
       EN.Certificate.ReplayResidualRows.DegreeSource09968.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page038,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page038,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource09728.source,
     EN.Certificate.ReplayResidualRows.DegreeSource09744.source,
@@ -1746,7 +1785,8 @@ theorem page039_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource10208.source,
       EN.Certificate.ReplayResidualRows.DegreeSource10224.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page039,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page039,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource09984.source,
     EN.Certificate.ReplayResidualRows.DegreeSource10000.source,
@@ -1789,7 +1829,8 @@ theorem page040_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource10464.source,
       EN.Certificate.ReplayResidualRows.DegreeSource10480.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page040,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page040,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource10240.source,
     EN.Certificate.ReplayResidualRows.DegreeSource10256.source,
@@ -1832,7 +1873,8 @@ theorem page041_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource10720.source,
       EN.Certificate.ReplayResidualRows.DegreeSource10736.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page041,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page041,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource10496.source,
     EN.Certificate.ReplayResidualRows.DegreeSource10512.source,
@@ -1875,7 +1917,8 @@ theorem page042_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource10976.source,
       EN.Certificate.ReplayResidualRows.DegreeSource10992.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page042,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page042,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource10752.source,
     EN.Certificate.ReplayResidualRows.DegreeSource10768.source,
@@ -1918,7 +1961,8 @@ theorem page043_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource11232.source,
       EN.Certificate.ReplayResidualRows.DegreeSource11248.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page043,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page043,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource11008.source,
     EN.Certificate.ReplayResidualRows.DegreeSource11024.source,
@@ -1961,7 +2005,8 @@ theorem page044_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource11488.source,
       EN.Certificate.ReplayResidualRows.DegreeSource11504.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page044,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page044,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource11264.source,
     EN.Certificate.ReplayResidualRows.DegreeSource11280.source,
@@ -2004,7 +2049,8 @@ theorem page045_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource11744.source,
       EN.Certificate.ReplayResidualRows.DegreeSource11760.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page045,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page045,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource11520.source,
     EN.Certificate.ReplayResidualRows.DegreeSource11536.source,
@@ -2047,7 +2093,8 @@ theorem page046_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource12000.source,
       EN.Certificate.ReplayResidualRows.DegreeSource12016.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page046,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page046,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource11776.source,
     EN.Certificate.ReplayResidualRows.DegreeSource11792.source,
@@ -2090,7 +2137,8 @@ theorem page047_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource12256.source,
       EN.Certificate.ReplayResidualRows.DegreeSource12272.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page047,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page047,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource12032.source,
     EN.Certificate.ReplayResidualRows.DegreeSource12048.source,
@@ -2133,7 +2181,8 @@ theorem page048_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource12512.source,
       EN.Certificate.ReplayResidualRows.DegreeSource12528.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page048,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page048,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource12288.source,
     EN.Certificate.ReplayResidualRows.DegreeSource12304.source,
@@ -2176,7 +2225,8 @@ theorem page049_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource12768.source,
       EN.Certificate.ReplayResidualRows.DegreeSource12784.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page049,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page049,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource12544.source,
     EN.Certificate.ReplayResidualRows.DegreeSource12560.source,
@@ -2219,7 +2269,8 @@ theorem page050_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource13024.source,
       EN.Certificate.ReplayResidualRows.DegreeSource13040.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page050,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page050,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource12800.source,
     EN.Certificate.ReplayResidualRows.DegreeSource12816.source,
@@ -2262,7 +2313,8 @@ theorem page051_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource13280.source,
       EN.Certificate.ReplayResidualRows.DegreeSource13296.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page051,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page051,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource13056.source,
     EN.Certificate.ReplayResidualRows.DegreeSource13072.source,
@@ -2305,7 +2357,8 @@ theorem page052_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource13536.source,
       EN.Certificate.ReplayResidualRows.DegreeSource13552.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page052,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page052,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource13312.source,
     EN.Certificate.ReplayResidualRows.DegreeSource13328.source,
@@ -2348,7 +2401,8 @@ theorem page053_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource13792.source,
       EN.Certificate.ReplayResidualRows.DegreeSource13808.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page053,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page053,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource13568.source,
     EN.Certificate.ReplayResidualRows.DegreeSource13584.source,
@@ -2391,7 +2445,8 @@ theorem page054_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource14048.source,
       EN.Certificate.ReplayResidualRows.DegreeSource14064.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page054,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page054,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource13824.source,
     EN.Certificate.ReplayResidualRows.DegreeSource13840.source,
@@ -2434,7 +2489,8 @@ theorem page055_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource14304.source,
       EN.Certificate.ReplayResidualRows.DegreeSource14320.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page055,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page055,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource14080.source,
     EN.Certificate.ReplayResidualRows.DegreeSource14096.source,
@@ -2477,7 +2533,8 @@ theorem page056_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource14560.source,
       EN.Certificate.ReplayResidualRows.DegreeSource14576.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page056,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page056,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource14336.source,
     EN.Certificate.ReplayResidualRows.DegreeSource14352.source,
@@ -2520,7 +2577,8 @@ theorem page057_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource14816.source,
       EN.Certificate.ReplayResidualRows.DegreeSource14832.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page057,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page057,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource14592.source,
     EN.Certificate.ReplayResidualRows.DegreeSource14608.source,
@@ -2563,7 +2621,8 @@ theorem page058_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource15072.source,
       EN.Certificate.ReplayResidualRows.DegreeSource15088.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page058,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page058,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource14848.source,
     EN.Certificate.ReplayResidualRows.DegreeSource14864.source,
@@ -2606,7 +2665,8 @@ theorem page059_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource15328.source,
       EN.Certificate.ReplayResidualRows.DegreeSource15344.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page059,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page059,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource15104.source,
     EN.Certificate.ReplayResidualRows.DegreeSource15120.source,
@@ -2649,7 +2709,8 @@ theorem page060_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource15584.source,
       EN.Certificate.ReplayResidualRows.DegreeSource15600.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page060,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page060,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource15360.source,
     EN.Certificate.ReplayResidualRows.DegreeSource15376.source,
@@ -2692,7 +2753,8 @@ theorem page061_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource15840.source,
       EN.Certificate.ReplayResidualRows.DegreeSource15856.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page061,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page061,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource15616.source,
     EN.Certificate.ReplayResidualRows.DegreeSource15632.source,
@@ -2735,7 +2797,8 @@ theorem page062_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource16096.source,
       EN.Certificate.ReplayResidualRows.DegreeSource16112.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page062,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page062,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource15872.source,
     EN.Certificate.ReplayResidualRows.DegreeSource15888.source,
@@ -2778,7 +2841,8 @@ theorem page063_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource16352.source,
       EN.Certificate.ReplayResidualRows.DegreeSource16368.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page063,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page063,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource16128.source,
     EN.Certificate.ReplayResidualRows.DegreeSource16144.source,
@@ -2821,7 +2885,8 @@ theorem page064_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource16608.source,
       EN.Certificate.ReplayResidualRows.DegreeSource16624.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page064,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page064,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource16384.source,
     EN.Certificate.ReplayResidualRows.DegreeSource16400.source,
@@ -2864,7 +2929,8 @@ theorem page065_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource16864.source,
       EN.Certificate.ReplayResidualRows.DegreeSource16880.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page065,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page065,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource16640.source,
     EN.Certificate.ReplayResidualRows.DegreeSource16656.source,
@@ -2907,7 +2973,8 @@ theorem page066_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource17120.source,
       EN.Certificate.ReplayResidualRows.DegreeSource17136.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page066,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page066,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource16896.source,
     EN.Certificate.ReplayResidualRows.DegreeSource16912.source,
@@ -2950,7 +3017,8 @@ theorem page067_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource17376.source,
       EN.Certificate.ReplayResidualRows.DegreeSource17392.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page067,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page067,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource17152.source,
     EN.Certificate.ReplayResidualRows.DegreeSource17168.source,
@@ -2993,7 +3061,8 @@ theorem page068_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource17632.source,
       EN.Certificate.ReplayResidualRows.DegreeSource17648.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page068,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page068,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource17408.source,
     EN.Certificate.ReplayResidualRows.DegreeSource17424.source,
@@ -3036,7 +3105,8 @@ theorem page069_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource17888.source,
       EN.Certificate.ReplayResidualRows.DegreeSource17904.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page069,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page069,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource17664.source,
     EN.Certificate.ReplayResidualRows.DegreeSource17680.source,
@@ -3079,7 +3149,8 @@ theorem page070_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource18144.source,
       EN.Certificate.ReplayResidualRows.DegreeSource18160.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page070,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page070,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource17920.source,
     EN.Certificate.ReplayResidualRows.DegreeSource17936.source,
@@ -3110,7 +3181,8 @@ theorem page071_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.DegreeSource18208.source,
       EN.Certificate.ReplayResidualRows.DegreeSource18224.source] := rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
-  rw [hEntries] <;> simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page071,
+  rw [hEntries]
+  simp only [EN.Certificate.ReplayResidualRows.AssemblyComposedDegreeCore.page071,
     List.flatten_cons, List.flatten_nil, List.append_nil, List.flatten_cons, List.flatten_nil,
     List.flatMap_append, EN.Certificate.ReplayResidualRows.DegreeSource18176.source,
     EN.Certificate.ReplayResidualRows.DegreeSource18192.source,

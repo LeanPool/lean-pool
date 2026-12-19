@@ -8877,8 +8877,7 @@ theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice074.prefixPageLength)
     EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001Slice075.prefixPageLength))
   simp only [schedule, ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
-    Nat.reduceAdd,
-    EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000Slice000.checked,
+    Nat.reduceAdd, EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000Slice000.checked,
     EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000Slice001.checked,
     EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000Slice002.checked,
     EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000Slice003.checked,
@@ -8969,8 +8968,8 @@ theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000Slice088.checked,
     EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000Slice089.checked,
     EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000Slice090.checked,
-    EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000Slice091.checked, leftEnd, rightEnd,
-      List.nil_append, List.append_nil, List.append_assoc, rows]
+    EN.Certificate.ReplayResidualRows.DegreeWindow09Part0000Slice091.checked, leftEnd,
+    rightEnd, List.append_nil, List.append_assoc, rows]
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Merge08Part0000.checked.append

@@ -9189,8 +9189,7 @@ theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.Merge05Part0029Slice065.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge05Part0029Slice066.prefixPageLength))
   simp only [schedule, ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
-    Nat.reduceAdd,
-    EN.Certificate.ReplayResidualRows.Merge06Part0014Slice000.checked,
+    Nat.reduceAdd, EN.Certificate.ReplayResidualRows.Merge06Part0014Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge06Part0014Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge06Part0014Slice002.checked,
     EN.Certificate.ReplayResidualRows.Merge06Part0014Slice003.checked,
@@ -9259,7 +9258,7 @@ theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.Merge06Part0014Slice066.checked,
     EN.Certificate.ReplayResidualRows.Merge06Part0014Slice067.checked,
     EN.Certificate.ReplayResidualRows.Merge06Part0014Slice068.checked, leftEnd, rightEnd,
-      List.nil_append, List.append_nil, List.append_assoc, rows]
+    List.append_nil, List.append_assoc, rows]
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Merge05Part0028.checked.append
