@@ -148,7 +148,7 @@ noncomputable def natFreeCat : (ℕᵒᵖ ⥤ C) ≃ ((O : ℕ → C) × (∀ n,
 variable {C : Type u2} [Category.{u1, u2} C]
 lemma isIso_map_nat (F : ℕᵒᵖ ⥤ C) {m}
   (hF : ∀ n ≥ m, IsIso (F.map (homOfLE (Nat.le_succ n)).op)) :
-  ∀ {c d : ℕᵒᵖ} (f : c ⟶ d), d.1 ≥ m → IsIso (F.map f) := by
+  ∀ {c d : ℕᵒᵖ} (f : c ⟶ d), d.unop ≥ m → IsIso (F.map f) := by
   rintro ⟨c⟩ ⟨d⟩ ⟨f⟩ h; obtain ⟨k, rfl⟩ := le_iff_exists_add.mp (leOfHom f)
   erw [← recComp.functor]; have hf : ∃ h, f = homOfLE h := ⟨_, eq_homOfLE f⟩
   obtain ⟨hf, rfl⟩ := hf; apply recComp_iso; intro _; apply hF; omega
