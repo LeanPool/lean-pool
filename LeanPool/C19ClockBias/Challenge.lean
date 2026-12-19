@@ -10,6 +10,7 @@ public import LeanPool.C19ClockBias.Persistence
 public import LeanPool.C19ClockBias.Pulse
 public import LeanPool.C19ClockBias.Reconstruction
 public import LeanPool.C19ClockBias.TransientResult
+public import LeanPool.C19ClockBias.ClockTolerance
 meta import LeanPoolLinters.Challenge
 
 /-! # Material clocks and transient C19 inference -/
@@ -99,4 +100,13 @@ public theorem problem_compact_bias :
       0 < measuredEnergy t 37 ∧
       49034 * measuredEnergy t 37 < measuredEstimate t 37 ∧
       measuredEstimate t 37 < 49035 * measuredEnergy t 37 :=
+  sorry
+
+open Dent.Inference.Timing
+
+public theorem problem_timing_opposite :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ s in 𝓝[>] (0 : ℝ), MaterialReadout s ∧
+      ∀ u v w z : ℝ, |u| ≤ c * s → |v| ≤ c * s → |w| ≤ c * s → |z| ≤ c * s →
+        excess 5 s < timed (samples 5 s) u v ∧
+        timed (samples (-5) s) w z < excess (-5) s :=
   sorry

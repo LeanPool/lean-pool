@@ -11,6 +11,9 @@ summary: >-
   difference in squared optical frequency measured against a common matter rest clock.
   On a shared clock it separates temporal and spatial errors for matched light
   and matter modes and determines the exact least error of a common calibration.
+  In a two-tone vacuum tangent, the measured turn of a moving fringe identifies the
+  signed quarter-turn wave number under an explicit error margin. Other bounds
+  separate aperture and pickup errors.
 branch: mathematical physics
 entry_module: LeanPool.C19FreeWaveLorentz
 authors:
@@ -19,9 +22,9 @@ source:
   title: LeanLorentzInvariance
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanLorentzInvariance/tree/30e72d0c6faf72ab2dbebbf6e42c11bc5113acc3
+  url: https://github.com/gpartin/LeanLorentzInvariance/tree/94c3efda9308da76dadab1518737b65802139dff
   github_repo: gpartin/LeanLorentzInvariance
-  commit: 30e72d0c6faf72ab2dbebbf6e42c11bc5113acc3
+  commit: 94c3efda9308da76dadab1518737b65802139dff
 license: MIT
 status: verified
 provenance: AI
@@ -52,6 +55,7 @@ main_declarations:
 - LeanLorentz.rotation_pair_calibration
 - LeanLorentz.rotation_pair_fixed_wavelength
 - LeanLorentz.rotation_pair_joint_limit
+- LeanLorentz.MovingFringe.signed_record
 main_results:
 - declaration: LeanLorentz.free_wave_frame_refinement
   informal: >-
@@ -185,6 +189,9 @@ main_results:
     every joint limit v → 0 and dt → 0 the light and matter gaps divided by
     s³ each tend to 1/(60·19²). The matter gap minus the light gap divided by
     dt² s³ tends to 1/360. No ratio between the refinement rates is prescribed.
+- declaration: LeanLorentz.MovingFringe.signed_record
+  informal: Two adjacent fringe readings with bounded error recover the signed quarter-turn
+    wave number.
 tags:
 - mathematical-physics
 - cubic-lattice

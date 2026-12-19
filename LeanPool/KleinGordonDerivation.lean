@@ -15,18 +15,32 @@ module
 
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon010Certificate
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon014EvolutionConvergence
+public import LeanPool.KleinGordonDerivation.Core.KleinGordon017Spring
+public import LeanPool.KleinGordonDerivation.Core.KleinGordon022Integrated
+public import LeanPool.KleinGordonDerivation.Core.KleinGordon023Calibration
+public import LeanPool.KleinGordonDerivation.KGBridge
 
 /-!
-# General smooth-reference convergence for a C19 Klein-Gordon lattice
+# C19 Klein-Gordon convergence, nonlinear error bounds and local calibration
 
-Source: url:https://github.com/gpartin/LeanKleinGordonDerivation/tree/f9d90a57d891ddec4bdc9008cab667f95ed7ff86
+Source: url:https://github.com/gpartin/LeanKleinGordonDerivation/tree/9b1b2a559751765e9b89bbc8450436ecde3aa734
 Authors: G. D. Partin
 Status: verified
 Main declarations: `KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger`,
   `KleinGordonFormal.smooth_standard_KG_native_evolution_bound`,
-  `KleinGordonFormal.smooth_standard_KG_family_converges`
+  `KleinGordonFormal.smooth_standard_KG_family_converges`, `KleinGordonFormal.Shadow.launch_shadow`,
+  `KleinGordonFormal.Integrated.box_obstruction`, `KleinGordonFormal.Calibration.agreement`
 Tags: mathematical-physics, klein-gordon-equation, schrodinger-equation, finite-differences, lattice
 MSC: 35L05, 35Q40, 65M12, 81T25
+-/
+
+/-! ## Extension
+
+On the real transverse sector, small two-layer launches admit a finite-time
+comparison with the scalar tangent. Two independent observation windows
+give matching temporal and spatial estimates in the weak-launch limit.
+Volume-weighted convergence tolerates an isolated spike. Alternating
+lattice data obstruct convergence to a common sampled reference.
 -/
 
 /-! ## Evolution estimates
@@ -50,3 +64,27 @@ The position and staggered-velocity errors then tend to zero at every site.
 -/
 
 @[expose] public section
+
+/-
+MIT License
+
+Copyright (c) 2026 G. D. Partin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-/

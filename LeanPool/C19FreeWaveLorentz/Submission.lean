@@ -25,6 +25,7 @@ public import LeanPool.C19FreeWaveLorentz.RotationReadout
 public import LeanPool.C19FreeWaveLorentz.DiracPacketWindow
 public import LeanPool.C19FreeWaveLorentz.FixedBoostRefinement
 public import LeanPool.C19FreeWaveLorentz.CommonClock
+public import LeanPool.C19FreeWaveLorentz.MovingFringe
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -310,3 +311,14 @@ public theorem problem_rotation_pair_joint_limit :
     Tendsto (fun i => ((p i).matterGap - (p i).lightGap) /
       (dt i ^ 2 * (2 * v i ^ 2) ^ 3)) l (𝓝 (1 / 360)) :=
   _root_.LeanLorentz.rotation_pair_joint_limit
+
+open LeanLorentz.MovingFringe LeanDirac Real
+
+public theorem problem_signed_record :
+    ∀ (k : ℝ) (_hk : k = π / 2 ∨ k = -(π / 2)) (n : ℤ)
+    (p : ℤ → ℤ → ℝ) (offset : ℤ → ℝ) (ε : ℝ)
+    (_noise : ∀ m ∈ [n, n + 1], ∀ j ∈ [(-1 : ℤ), 0, 1, 2],
+      |p m j - offset m - power k m j| ≤ 2 * ε)
+    (_margin : 4 * ε + 2 * ε ^ 2 < sin slip),
+    (0 < observedTurn p n ↔ k = π / 2) ∧ (observedTurn p n < 0 ↔ k = -(π / 2)) :=
+  _root_.LeanLorentz.MovingFringe.signed_record

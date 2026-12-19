@@ -40,17 +40,19 @@ public import LeanPool.C19ClockBias.Persistence
 public import LeanPool.C19ClockBias.Pulse
 public import LeanPool.C19ClockBias.Reconstruction
 public import LeanPool.C19ClockBias.TransientResult
+public import LeanPool.C19ClockBias.ClockTolerance
 
 /-!
 # Material clock reconstruction and opposite inference errors on a C19 lattice
 
-Source: url:https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/SURPLUS.md
+Source: url:https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/V3/SURPLUS.md
 Authors: G. D. Partin
 Status: verified
 Main declarations: `Dent.Inference.scalar_read`, `Dent.Inference.material_window`,
   `Dent.Inference.scalar_witness`, `Dent.Inference.zero_tail`, `Dent.Dynamic.clocks`,
   `Dent.Dynamic.audit`, `Dent.Dynamic.local_balance`, `Dent.Dynamic.criterion`,
-  `Dent.Dynamic.opposite`, `Dent.Dynamic.no_floor`, `Dent.Transient.compact_bias`
+  `Dent.Dynamic.opposite`, `Dent.Dynamic.no_floor`, `Dent.Transient.compact_bias`,
+  `Dent.Inference.Timing.opposite`
 Tags: mathematical-physics, lattice, difference-equations
 MSC: 39A12, 65M06
 -/

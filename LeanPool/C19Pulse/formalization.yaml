@@ -7,6 +7,9 @@ project:
     at the endpoints.
     A separate preparation chosen for a 6/19 target gives a unique fit to the
     specified flat two-interval comparison. The model does not select that target.
+    The action variation gives the centered update. Forward shares coexist with opposite
+    rate orderings. In a separate face-current family, two-layer readings can miss the
+    frequency while a later coherent sample resolves it under the stated preparation.
   authors:
   - G. D. Partin
   license: MIT
@@ -15,6 +18,9 @@ classification:
   - 39A12
   - 65M06
 sources:
+- title: LeanDarkEnergyDerivation (extension)
+  id: https://github.com/gpartin/LeanDarkEnergyDerivation/tree/5784648612342c54cf701dff215f066fd07ae6b1
+  relationship: other
 - title: C19Fields v1.0.0 — Finite phase shifts and apparent acceleration in a prepared v40.5 lattice
   id: https://github.com/gpartin/LeanDarkEnergyDerivation/blob/a17b8326a6982231586fd0cad19fa6befad17b45/README.md
   relationship: other
@@ -31,6 +37,9 @@ status:
   - declaration: C19Pulse.Station.CircularSector.Pulse.VersionOne.fixedExample
   - declaration: C19Pulse.Station.CircularSector.Pulse.VersionOne.control
   - declaration: C19Pulse.Station.CircularSector.Pulse.VersionOne.selectedFit
+  - declaration: C19Pulse.Station.CircularSector.Pulse.Forward.sameSharesOppositeRates
+  - declaration: C19Pulse.Station.FacePickup.noDecoder
+  - declaration: C19Pulse.Station.FacePickup.Receiver.material_measurement
 automation:
   methods:
   - method: other

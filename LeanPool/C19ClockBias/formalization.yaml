@@ -12,6 +12,9 @@ project:
     regional estimate changes sign and exceeds positive regional forward
     energy by a factor between 49034 and 49035 at layer 37 for sufficiently
     small positive amplitudes.
+    Opposite errors persist at sufficiently small positive launch scales for both signs
+    of the preparation, uniformly for fractional period errors bounded by a fixed
+    multiple of the scale.
   authors:
   - G. D. Partin
   license: MIT
@@ -20,6 +23,9 @@ classification:
   - 39A12
   - 65M06
 sources:
+- title: LeanDarkMatterDerivation (extension)
+  id: https://github.com/gpartin/LeanDarkMatterDerivation/tree/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce
+  relationship: other
 - title: A transient regional overestimate at layer 37
   id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/SURPLUS.md
   relationship: other
@@ -55,6 +61,7 @@ status:
   - declaration: Dent.Dynamic.opposite
   - declaration: Dent.Dynamic.no_floor
   - declaration: Dent.Transient.compact_bias
+  - declaration: Dent.Inference.Timing.opposite
 automation:
   methods:
   - method: other
