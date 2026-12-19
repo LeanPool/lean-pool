@@ -45,6 +45,7 @@ main_declarations:
 - KleinGordonFormal.Localization.native_exterior_decay_in_cells
 - KleinGordonFormal.Localization.Rotating.harmonic_native_update
 - KleinGordonFormal.Localization.Rotating.native_rotating_nonlinear_tail
+- KleinGordonFormal.Localization.Rotating.native_rotating_integrated_tail
 main_results:
 - declaration: KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger
   informal: >-
@@ -113,6 +114,17 @@ main_results:
     Direct weighted neighbor contraction from the nonlinear C19 update. Only distance lemmas
     are reused from the finite exterior module; this result is not an application of Hua's
     resolvent estimate.
+- declaration: KleinGordonFormal.Localization.Rotating.native_rotating_integrated_tail
+  informal: >-
+    Under the same rotating-update hypotheses the matter amplitude p is absolutely and
+    square summable on the infinite lattice. Retaining all sites within n Chebyshev steps
+    of the finite core S omits at most 6859 times the cardinality of S times (M/9)^2
+    times (12/17)^(n+1) in the sum of p squared, where M bounds the weighted amplitude.
+    The retained sums converge to the full sum. This concerns truncating a given profile,
+    without estimating boundary effects in a separate finite-domain simulation.
+  source_ref: >-
+    Derived here from the pointwise nonlinear tail by comparison with translated products
+    of three summable geometric series.
 tags:
 - mathematical-physics
 - klein-gordon-equation

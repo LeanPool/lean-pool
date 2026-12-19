@@ -19,6 +19,7 @@ public import LeanPool.KleinGordonDerivation.Core.KleinGordon017Spring
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon022Integrated
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon023Calibration
 public import LeanPool.KleinGordonDerivation.KGBridge
+public import LeanPool.KleinGordonDerivation.Localization.C19IntegratedTail
 
 /-!
 # C19 Klein-Gordon convergence, nonlinear error bounds and local calibration
@@ -29,7 +30,11 @@ Status: verified
 Main declarations: `KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger`,
   `KleinGordonFormal.smooth_standard_KG_native_evolution_bound`,
   `KleinGordonFormal.smooth_standard_KG_family_converges`, `KleinGordonFormal.Shadow.launch_shadow`,
-  `KleinGordonFormal.Integrated.box_obstruction`, `KleinGordonFormal.Calibration.agreement`
+  `KleinGordonFormal.Integrated.box_obstruction`, `KleinGordonFormal.Calibration.agreement`,
+  `KleinGordonFormal.Localization.native_exterior_decay_in_cells`,
+  `KleinGordonFormal.Localization.Rotating.harmonic_native_update`,
+  `KleinGordonFormal.Localization.Rotating.native_rotating_nonlinear_tail`,
+  `KleinGordonFormal.Localization.Rotating.native_rotating_integrated_tail`
 Tags: mathematical-physics, klein-gordon-equation, schrodinger-equation, finite-differences, lattice
 MSC: 35L05, 35Q40, 65M12, 81T25
 -/

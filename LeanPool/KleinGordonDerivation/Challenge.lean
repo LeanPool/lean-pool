@@ -11,12 +11,13 @@ public import LeanPool.KleinGordonDerivation.Core.KleinGordon022Integrated
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon023Calibration
 public import LeanPool.KleinGordonDerivation.Localization.C19CombesThomas
 public import LeanPool.KleinGordonDerivation.Localization.C19RotatingSector
+public import LeanPool.KleinGordonDerivation.Localization.C19IntegratedTail
 public import LeanPool.KleinGordonDerivation.Localization.C19NonlinearTail
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
 
-open KleinGordonFormal Filter
+open KleinGordonFormal Filter KleinGordonFormal.Localization.Rotating
 open scoped Topology BigOperators
 
 challenge_pair
@@ -151,4 +152,22 @@ public theorem problem_native_rotating_nonlinear_tail :
       ∀ (n : ℕ) (x : KleinGordonFormal.Site),
         (n : ℝ) ≤ KleinGordonFormal.Localization.distanceTo S hS x →
         p x ≤ M / 9 * (12 / 17 : ℝ)^n :=
+  sorry
+
+public theorem problem_native_rotating_integrated_tail :
+    ∀ (p r : KleinGordonFormal.Localization.Rotating.Profile) (S : Finset KleinGordonFormal.Site)
+      (_ : S.Nonempty) {θ Ω M : ℝ}, 722 * (1 - Real.cos Ω) ≤ 317 →
+      (∀ y, 9 ≤ r y) → (∀ y, 0 ≤ p y) → (∀ y, r y * p y ≤ M) →
+      (∀ y ∉ S, 336 ≤ (r y) ^ 2) →
+      KleinGordonFormal.nativeUpdate (1 / 19)
+        (KleinGordonFormal.Localization.Rotating.phaseField p r
+          (Real.cos (θ - Ω), Real.sin (θ - Ω)))
+        (KleinGordonFormal.Localization.Rotating.phaseField p r (Real.cos θ, Real.sin θ))
+        (KleinGordonFormal.Localization.Rotating.phaseField p r
+          (Real.cos (θ + Ω), Real.sin (θ + Ω))) →
+      Summable p ∧ Summable (fun x => p x ^ 2) ∧
+      (∀ n : ℕ, 0 ≤ (∑' x, p x ^ 2) - ∑ x ∈ coreWindow S n, p x ^ 2 ∧
+        (∑' x, p x ^ 2) - ∑ x ∈ coreWindow S n, p x ^ 2 ≤
+          6859 * S.card * (M / 9) ^ 2 * (12 / 17 : ℝ) ^ (n + 1)) ∧
+      Tendsto (fun n => ∑ x ∈ coreWindow S n, p x ^ 2) atTop (𝓝 (∑' x, p x ^ 2)) :=
   sorry

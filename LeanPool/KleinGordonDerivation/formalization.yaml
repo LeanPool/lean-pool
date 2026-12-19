@@ -21,6 +21,8 @@ project:
     lattice data obstruct convergence to a common sampled reference.
     The rotating extension derives exact nonlinear orthogonal-phase dynamics
     and conditional matter-tail bounds without assuming the substrate is flat.
+    Under the same hypotheses the profile is absolutely and square summable.
+    The squared amplitude omitted by finite windows has an explicit geometric bound.
   authors:
   - G. D. Partin
   license: MIT
@@ -63,6 +65,7 @@ status:
   - declaration: KleinGordonFormal.Localization.native_exterior_decay_in_cells
   - declaration: KleinGordonFormal.Localization.Rotating.harmonic_native_update
   - declaration: KleinGordonFormal.Localization.Rotating.native_rotating_nonlinear_tail
+  - declaration: KleinGordonFormal.Localization.Rotating.native_rotating_integrated_tail
 automation:
   methods:
   - method: other
