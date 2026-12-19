@@ -29,13 +29,13 @@ project:
     x and y are linearly independent and span a plane stable under the matrix, on which
     it acts in the basis (x, y) by [[a, b], [−b, a]]. A supporting result computes the
     order of Tau Ceti's rotation through 2π/h via Mathlib's primitive-root theorem.
-    For a symmetric bilinear form and finitely many vectors with invertible Gram matrix G,
-    it corrects a vector α to α − Σ (G⁻¹a)ᵢ Dᵢ, orthogonal to the Dᵢ, computes
-    the pairing of two corrected vectors as B α β − aᵀ G⁻¹ b, shows the scalar is
-    invariant under change of basis, and characterises the vectors that can be corrected
-    within a span plus a radical. It also proves that a finite lattice is distributive
-    exactly when every sup-irreducible element is sup-prime, the converse of Mathlib's
-    supPrime_iff_supIrred, through the sets of irreducibles below each element.
+    For a symmetric bilinear form over a commutative ring and finitely many vectors with
+    invertible Gram matrix G, it corrects a vector α to α − Σ (G⁻¹a)ᵢ Dᵢ, which is orthogonal
+    to the Dᵢ. It computes the pairing of two corrected vectors as B α β − (G⁻¹a)ᵀ b and
+    characterises when correction within a span plus a radical is possible. It also proves
+    that a lattice with bottom and a well-founded strict order is distributive exactly when
+    every sup-irreducible element is sup-prime, extending Mathlib's supPrime_iff_supIrred by
+    the converse through the sets of irreducibles below each element.
     Supporting files restate,
     in the forms these proofs use, results that also exist elsewhere, namely Cauchy–Binet
     for minors (in the pool and Tau Ceti), perfectness of E(n, A) and the Whitehead
@@ -132,8 +132,8 @@ status:
   - declaration: LinearMap.linearIndependent_pair_of_rotation
   - declaration: LinearMap.mapsTo_span_pair_of_rotation
   - declaration: LinearMap.apply_gramCorrection_gramCorrection
+  - declaration: LinearMap.apply_gramCorrection_eq_zero
   - declaration: LinearMap.exists_add_apply_eq_zero_iff
-  - declaration: Matrix.mulVec_dotProduct_conj_inv_mulVec
   - declaration: forall_supPrime_iff_inf_sup_le
 automation:
   methods:

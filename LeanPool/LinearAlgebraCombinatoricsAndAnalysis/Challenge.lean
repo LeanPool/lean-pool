@@ -117,7 +117,7 @@ public theorem problem_toMatrix_restrict_span_pair_of_rotation.{u_1, u_2} :
   sorry
 
 public theorem problem_apply_gramCorrection_gramCorrection.{u_1, u_2, u_3} :
-    ∀ {K : Type u_1} {V : Type u_2} [Field K] [AddCommGroup V] [Module K V] {r : Type u_3}
+    ∀ {K : Type u_1} {V : Type u_2} [CommRing K] [AddCommGroup V] [Module K V] {r : Type u_3}
       [Fintype r] [DecidableEq r] (B : V →ₗ[K] V →ₗ[K] K) (D : r → V),
       (∀ x y, B x y = B y x) → IsUnit (LinearMap.bilinGram B D).det → ∀ (α β : V),
         B (LinearMap.gramCorrection B D α) (LinearMap.gramCorrection B D β) =
@@ -126,6 +126,6 @@ public theorem problem_apply_gramCorrection_gramCorrection.{u_1, u_2, u_3} :
   sorry
 
 public theorem problem_forall_supPrime_iff_inf_sup_le.{u_1} :
-    ∀ {α : Type u_1} [Lattice α] [OrderBot α] [Finite α],
+    ∀ {α : Type u_1} [Lattice α] [OrderBot α] [WellFoundedLT α],
       (∀ x : α, SupIrred x → SupPrime x) ↔ ∀ x y z : α, x ⊓ (y ⊔ z) ≤ x ⊓ y ⊔ x ⊓ z :=
   sorry

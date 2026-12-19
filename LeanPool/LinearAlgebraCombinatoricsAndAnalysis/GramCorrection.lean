@@ -11,21 +11,21 @@ public import Mathlib.LinearAlgebra.Span.Defs
 /-!
 # Correcting a vector to be orthogonal to finitely many vectors
 
-Let `B` be a symmetric bilinear form on a vector space `V` and `D₁, …, D_r` vectors whose Gram
-matrix `G = (B Dᵢ Dⱼ)` is invertible. For `α : V` put `a = (B α Dᵢ)ᵢ` and
+Let `B` be a symmetric bilinear form on a module `V` over a commutative ring, and let `D₁, …, D_r`
+be vectors whose Gram matrix `G = (B Dᵢ Dⱼ)` is invertible. For `α : V` put `a = (B α Dᵢ)ᵢ` and
 `αʰ = α − Σᵢ (G⁻¹ a)ᵢ Dᵢ`. Then `αʰ` is orthogonal to every `Dᵢ`, and
 `B αʰ βʰ = B α β − aᵀ G⁻¹ b`. The scalar `aᵀ G⁻¹ b` does not depend on the basis: replacing `D`
-by `T D` with `T` invertible replaces `G` by `T G Tᵀ` and `a` by `T a`.
+by `T D` with `T` invertible replaces `G` by `T G Tᵀ` and `a` by `T a`. The scalar identity follows
+from Mathlib's `Matrix.mul_inv_rev` and cancellation of `T` and `Tᵀ` with their inverses.
 
-If `R` is a subspace in the radical of `W = span D ⊔ R`, a vector `α` can be corrected by an
+If `R` is a submodule in the radical of `W = span D ⊔ R`, a vector `α` can be corrected by an
 element of `W` so as to be orthogonal to `W` iff `α` is orthogonal to `R`.
 
 In intersection theory this is the local correction of heights at singular fibres: `D` are the
 vertical cycles of a fibre modulo the radical of the intersection form.
 
-This file adapts the [vertical correction formalization][vertical-correction] by placing the
-general algebraic results in the `Matrix` and `LinearMap` namespaces and omitting the examples
-and archive registration.
+This file adapts the [vertical correction formalization][vertical-correction] by generalizing
+the bilinear correction results to commutative rings and placing them in the `LinearMap` namespace.
 
 [vertical-correction]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/132f464daae6d019d5388a9afd6a0912a51d4ae9/Literature/AlgebraicGeometry/Alderliefste2612_02987VerticalCorrection.lean
 
@@ -34,7 +34,6 @@ and archive registration.
 * `LinearMap.apply_gramCorrection_eq_zero`: `B αʰ Dⱼ = 0`.
 * `LinearMap.apply_gramCorrection_gramCorrection`: `B αʰ βʰ = B α β − (G⁻¹ a) ⬝ᵥ b`.
 * `LinearMap.exists_add_apply_eq_zero_iff`: the radical obstruction.
-* `Matrix.mulVec_dotProduct_conj_inv_mulVec`: `(T a)ᵀ (T G Tᵀ)⁻¹ (T b) = aᵀ G⁻¹ b`.
 -/
 
 public section
@@ -43,33 +42,23 @@ open Matrix
 
 namespace Matrix
 
-variable {K : Type*} [Field K] {r : Type*} [Fintype r] [DecidableEq r]
+variable {K : Type*} [CommRing K] {r : Type*} [Fintype r] [DecidableEq r]
 
-/-- The scalar `aᵀ G⁻¹ b` is invariant under the congruence `G ↦ T G Tᵀ`, `a ↦ T a`,
-`b ↦ T b`, for `T` invertible. -/
-theorem mulVec_dotProduct_conj_inv_mulVec (G T : Matrix r r K) (hG : IsUnit G.det)
+/-- Mathlib's inverse formula gives the scalar congruence identity for any matrix `G`. -/
+example (G T : Matrix r r K)
     (hT : IsUnit T.det) (a b : r → K) :
     (T *ᵥ a) ⬝ᵥ ((T * G * Tᵀ)⁻¹ *ᵥ (T *ᵥ b)) = a ⬝ᵥ (G⁻¹ *ᵥ b) := by
   have hTt : IsUnit Tᵀ.det := by rwa [det_transpose]
-  have hM : IsUnit (T * G * Tᵀ).det := by
-    rw [det_mul, det_mul]
-    exact (hT.mul hG).mul hTt
-  have e1 : T * G * Tᵀ * Tᵀ⁻¹ = T * G := by
-    rw [Matrix.mul_assoc (T * G), mul_nonsing_inv _ hTt, Matrix.mul_one]
-  have key : Tᵀ * (T * G * Tᵀ)⁻¹ * T * G = 1 := by
-    calc Tᵀ * (T * G * Tᵀ)⁻¹ * T * G = Tᵀ * (T * G * Tᵀ)⁻¹ * (T * G) := by
-          simp only [Matrix.mul_assoc]
-      _ = Tᵀ * (T * G * Tᵀ)⁻¹ * (T * G * Tᵀ * Tᵀ⁻¹) := by rw [e1]
-      _ = Tᵀ * ((T * G * Tᵀ)⁻¹ * (T * G * Tᵀ)) * Tᵀ⁻¹ := by simp only [Matrix.mul_assoc]
-      _ = 1 := by rw [nonsing_inv_mul _ hM, Matrix.mul_one, mul_nonsing_inv _ hTt]
-  rw [← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec,
-    ← inv_eq_left_inv key]
+  have cancel : Tᵀ * (T * G * Tᵀ)⁻¹ * T = G⁻¹ := by
+    rw [mul_inv_rev, mul_inv_rev, ← Matrix.mul_assoc Tᵀ, mul_nonsing_inv _ hTt,
+      Matrix.one_mul, Matrix.mul_assoc, nonsing_inv_mul _ hT, Matrix.mul_one]
+  rw [← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, cancel]
 
 end Matrix
 
 namespace LinearMap
 
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {r : Type*} [Fintype r]
+variable {K V : Type*} [CommRing K] [AddCommGroup V] [Module K V] {r : Type*} [Fintype r]
   [DecidableEq r]
 
 /-- The Gram matrix `(B Dᵢ Dⱼ)ᵢⱼ` of a family `D` for a bilinear form `B`. -/
@@ -95,10 +84,11 @@ theorem apply_sum_smul_left (c : r → K) (y : V) :
     B (∑ i, c i • D i) y = ∑ i, c i * B (D i) y := by
   simp [map_sum, LinearMap.sum_apply, map_smul, LinearMap.smul_apply, smul_eq_mul]
 
-omit [DecidableEq r] in
-theorem apply_sum_smul_right (c : r → K) (y : V) :
-    B y (∑ i, c i • D i) = ∑ i, c i * B y (D i) := by
-  simp [map_sum, map_smul, smul_eq_mul]
+private theorem gramCorrection_sub_mem_span (α : V) :
+    gramCorrection B D α - α ∈ Submodule.span K (Set.range D) := by
+  rw [gramCorrection, sub_right_comm, sub_self, zero_sub]
+  exact Submodule.neg_mem _ <|
+    Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
 
 /-- The corrected vector is orthogonal to every `Dⱼ`. -/
 theorem apply_gramCorrection_eq_zero (hB : ∀ x y, B x y = B y x) (hG : IsUnit (bilinGram B D).det)
@@ -130,11 +120,10 @@ theorem apply_gramCorrection_gramCorrection (hB : ∀ x y, B x y = B y x)
     (hG : IsUnit (bilinGram B D).det) (α β : V) :
     B (gramCorrection B D α) (gramCorrection B D β) =
       B α β - ((bilinGram B D)⁻¹ *ᵥ bilinCol B D α) ⬝ᵥ bilinCol B D β := by
-  have h1 : B (gramCorrection B D α) (gramCorrection B D β) = B (gramCorrection B D α) β := by
-    rw [show gramCorrection B D β = β - ∑ i, ((bilinGram B D)⁻¹ *ᵥ bilinCol B D β) i • D i
-      from rfl, map_sub, apply_sum_smul_right, sub_eq_self]
-    exact Finset.sum_eq_zero fun i _ => by rw [apply_gramCorrection_eq_zero B D hB hG, mul_zero]
-  rw [h1, gramCorrection, map_sub, LinearMap.sub_apply, apply_sum_smul_left]
+  have hβ := apply_gramCorrection_eq_zero_of_mem_span B D hB hG α
+    (gramCorrection_sub_mem_span B D β)
+  rw [map_sub, sub_eq_zero] at hβ
+  rw [hβ, gramCorrection, map_sub, LinearMap.sub_apply, apply_sum_smul_left]
   congr 1
   simp only [dotProduct, bilinCol]
   exact Finset.sum_congr rfl fun i _ => by rw [hB (D i) β]
@@ -159,17 +148,13 @@ theorem exists_add_apply_eq_zero_iff (hB : ∀ x y, B x y = B y x)
     have := h y (Submodule.mem_sup_right hy)
     rwa [map_add, LinearMap.add_apply, hR v hv y hy, add_zero] at this
   · intro hα
-    have hsum : ∑ i, ((bilinGram B D)⁻¹ *ᵥ bilinCol B D α) i • D i ∈
-        Submodule.span K (Set.range D) :=
-      Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
-    refine ⟨-(∑ i, ((bilinGram B D)⁻¹ *ᵥ bilinCol B D α) i • D i),
-      Submodule.neg_mem _ (Submodule.mem_sup_left hsum), fun w hw => ?_⟩
-    rw [← sub_eq_add_neg, ← gramCorrection]
+    have hv : gramCorrection B D α - α ∈ Submodule.span K (Set.range D) ⊔ R :=
+      Submodule.mem_sup_left (gramCorrection_sub_mem_span B D α)
+    refine ⟨_, hv, fun w hw => ?_⟩
+    rw [add_sub_cancel]
     obtain ⟨d, hd, y, hy, rfl⟩ := Submodule.mem_sup.1 hw
-    rw [map_add, apply_gramCorrection_eq_zero_of_mem_span B D hB hG α hd, zero_add,
-      gramCorrection, map_sub, LinearMap.sub_apply, hα y hy, zero_sub, neg_eq_zero,
-      apply_sum_smul_left]
-    exact Finset.sum_eq_zero fun i _ => by
-      rw [hR (D i) (Submodule.mem_sup_left (Submodule.subset_span ⟨i, rfl⟩)) y hy, mul_zero]
+    have hy' := hR _ hv y hy
+    rw [map_sub, LinearMap.sub_apply, hα y hy, sub_zero] at hy'
+    rw [map_add, apply_gramCorrection_eq_zero_of_mem_span B D hB hG α hd, hy', add_zero]
 
 end LinearMap
