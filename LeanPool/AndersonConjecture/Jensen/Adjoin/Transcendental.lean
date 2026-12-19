@@ -142,7 +142,7 @@ lemma adjoin_height_case_bot
   have hJ_prime : J.IsPrime := hq_prime.comap _
   have hJ'_prime : J'.IsPrime := (hP_prime.comap S_sub.subtype).comap _
   have hJJ' : J ≤ J' := fun f hf => hq_lt.le hf
-  obtain ⟨ps, qs, hqs, heqs⟩ : (s : T) ∈ adjoinLocSet R x := hS_eq ▸ s.2
+  obtain ⟨ps, qs, hqs, heqs⟩ : (s : T) ∈ adjoinLocSet R x := hS_eq ▸ s.property
   have hps_J : ps ∈ J := show φ ps ∈ q from by
     have : s * ⟨aeval x qs, eval_mem' qs⟩ = φ ps := Subtype.ext heqs
     rw [← this]
@@ -157,7 +157,7 @@ lemma adjoin_height_case_bot
     intro heq
     apply hx_nq
     obtain ⟨px', qx', hqx', heqx'⟩ : (x' : T) ∈ adjoinLocSet R x :=
-      hS_eq ▸ x'.2
+      hS_eq ▸ x'.property
     have hpx'_J' : px' ∈ J' := by
       change (φ px' : T) ∈ P
       rw [hφ_val, ← heqx']
@@ -260,7 +260,7 @@ lemma adjoin_height_case_ne_bot
   have hdiv_p₀ : ∀ (a : S_sub), (a : T) ∈ P →
       ∃ (b : S_sub), (a : T) = (p₀ : T) * (b : T) := by
     intro a ha_P
-    obtain ⟨pa, qa, hqa, heqa⟩ : (a : T) ∈ adjoinLocSet R x := hS_eq ▸ a.2
+    obtain ⟨pa, qa, hqa, heqa⟩ : (a : T) ∈ adjoinLocSet R x := hS_eq ▸ a.property
     have hpa_P : (aeval x pa : T) ∈ P := by
       rw [← heqa]
       exact P.mul_mem_right _ ha_P
@@ -286,7 +286,7 @@ lemma adjoin_height_case_ne_bot
     ring
   have hp₀_not_unit_T : ¬IsUnit (p₀ : T) :=
     fun hu => hP_prime.ne_top (P.eq_top_of_isUnit_mem hp₀_P hu)
-  set p₀_S : S_sub := ⟨(p₀ : T), hRS_le p₀.2⟩
+  set p₀_S : S_sub := ⟨(p₀ : T), hRS_le p₀.property⟩
   -- Step 2: Show height(P∩S) ≤ 1 via well-founded descent on divisibility by p₀
   rw [Ideal.height_le_iff]
   intro q hq_prime hq_lt
@@ -376,8 +376,8 @@ private lemma adjoinLoc_uniqueFactorizationMonoid
   apply UniqueFactorizationMonoid.mk (fun {a} => ⟨fun ha_irr => ?_, Prime.irreducible⟩)
   have ha_M : (a : T) ∈ IsLocalRing.maximalIdeal T := by
     by_contra h
-    exact ha_irr.1 (hinv a h)
-  obtain ⟨pa, qa, hqa, heqa⟩ : (a : T) ∈ adjoinLocSet R x := hS_eq ▸ a.2
+    exact ha_irr.not_isUnit (hinv a h)
+  obtain ⟨pa, qa, hqa, heqa⟩ : (a : T) ∈ adjoinLocSet R x := hS_eq ▸ a.property
   have hpa_M : (aeval x pa : T) ∈ IsLocalRing.maximalIdeal T := by
     rw [← heqa]
     exact (IsLocalRing.maximalIdeal T).mul_mem_right _ ha_M
@@ -423,11 +423,11 @@ private lemma adjoinLoc_uniqueFactorizationMonoid
       ⟨⟨_, hg_div_qa_mem⟩, Subtype.ext ha_eq⟩
     exact (ha_irr.isUnit_or_isUnit (Subtype.ext ha_eq)).resolve_left hf_not_unit
   -- a is associated to f(x); prove a is prime using primality of f in R[X]
-  refine ⟨ha_irr.ne_zero, ha_irr.1, ?_⟩
+  refine ⟨ha_irr.ne_zero, ha_irr.not_isUnit, ?_⟩
   intro b c ⟨d, hd⟩
-  obtain ⟨pb, qb, hqb, heqb⟩ : (b : T) ∈ adjoinLocSet R x := hS_eq ▸ b.2
-  obtain ⟨pc, qc, hqc, heqc⟩ : (c : T) ∈ adjoinLocSet R x := hS_eq ▸ c.2
-  obtain ⟨pd, qd, hqd, heqd⟩ : (d : T) ∈ adjoinLocSet R x := hS_eq ▸ d.2
+  obtain ⟨pb, qb, hqb, heqb⟩ : (b : T) ∈ adjoinLocSet R x := hS_eq ▸ b.property
+  obtain ⟨pc, qc, hqc, heqc⟩ : (c : T) ∈ adjoinLocSet R x := hS_eq ▸ c.property
+  obtain ⟨pd, qd, hqd, heqd⟩ : (d : T) ∈ adjoinLocSet R x := hS_eq ▸ d.property
   have heq_T : (b : T) * (c : T) = (a : T) * (d : T) := by
     have h := Subtype.ext_iff.mp hd
     simpa using h
@@ -500,40 +500,40 @@ private lemma adjoinLoc_prime_of_prime
     (R : NSubring T) (x : T) (hx_trans : Transcendental R.carrier x)
     (S_sub : Subring T) (hS_eq : (S_sub : Set T) = adjoinLocSet R x)
     (hRS : R.carrier ≤ S_sub) :
-    ∀ (r : R.carrier), Prime r → Prime (⟨r.1, hRS r.2⟩ : S_sub) := by
+    ∀ (r : R.carrier), Prime r → Prime (⟨r.val, hRS r.property⟩ : S_sub) := by
   intro r hr
   refine ⟨?_, ?_, ?_⟩
   · intro h
-    exact hr.ne_zero (Subtype.ext (show r.1 = 0 from congrArg Subtype.val h))
+    exact hr.ne_zero (Subtype.ext (show r.val = 0 from congrArg Subtype.val h))
   · intro hr_unit
     have hr_not_unit_R : ¬ IsUnit r := hr.not_isUnit
     have hr_mem_maxR : r ∈ IsLocalRing.maximalIdeal R.carrier :=
       (IsLocalRing.mem_maximalIdeal _).mpr hr_not_unit_R
-    have hr_mem_M : r.1 ∈ IsLocalRing.maximalIdeal T := by
+    have hr_mem_M : r.val ∈ IsLocalRing.maximalIdeal T := by
       rw [R.maximal_ideal_eq, Ideal.mem_comap] at hr_mem_maxR
       exact hr_mem_maxR
-    have hr_not_unit_T : ¬ IsUnit r.1 :=
+    have hr_not_unit_T : ¬ IsUnit r.val :=
       (IsLocalRing.mem_maximalIdeal _).mp hr_mem_M
     exact hr_not_unit_T (hr_unit.map S_sub.subtype)
   · intro a b ⟨c, hc⟩
-    have ha_mem : (a : T) ∈ adjoinLocSet R x := hS_eq ▸ a.2
-    have hb_mem : (b : T) ∈ adjoinLocSet R x := hS_eq ▸ b.2
-    have hc_mem : (c : T) ∈ adjoinLocSet R x := hS_eq ▸ c.2
+    have ha_mem : (a : T) ∈ adjoinLocSet R x := hS_eq ▸ a.property
+    have hb_mem : (b : T) ∈ adjoinLocSet R x := hS_eq ▸ b.property
+    have hc_mem : (c : T) ∈ adjoinLocSet R x := hS_eq ▸ c.property
     obtain ⟨pa, qa, hqa, heqa⟩ := ha_mem
     obtain ⟨pb, qb, hqb, heqb⟩ := hb_mem
     obtain ⟨pc, qc, hqc, heqc⟩ := hc_mem
     have heq_T : aeval x pa * aeval x pb * aeval x qc =
-        r.1 * aeval x pc * aeval x qa * aeval x qb := by
-      have hab : (a : T) * (b : T) = r.1 * (c : T) := by
+        r.val * aeval x pc * aeval x qa * aeval x qb := by
+      have hab : (a : T) * (b : T) = r.val * (c : T) := by
         have h := Subtype.ext_iff.mp hc
         simpa using h
       calc aeval x pa * aeval x pb * aeval x qc
           = ((a : T) * aeval x qa) * ((b : T) * aeval x qb) * aeval x qc := by
             rw [heqa, heqb]
         _ = (a : T) * (b : T) * (aeval x qa * aeval x qb * aeval x qc) := by ring
-        _ = r.1 * (c : T) * (aeval x qa * aeval x qb * aeval x qc) := by rw [hab]
-        _ = r.1 * ((c : T) * aeval x qc) * aeval x qa * aeval x qb := by ring
-        _ = r.1 * aeval x pc * aeval x qa * aeval x qb := by rw [heqc]
+        _ = r.val * (c : T) * (aeval x qa * aeval x qb * aeval x qc) := by rw [hab]
+        _ = r.val * ((c : T) * aeval x qc) * aeval x qa * aeval x qb := by ring
+        _ = r.val * aeval x pc * aeval x qa * aeval x qb := by rw [heqc]
     have hinj := transcendental_iff_injective.mp hx_trans
     have poly_eq : pa * pb * qc = C r * pc * qa * qb := by
       apply hinj
@@ -542,7 +542,7 @@ private lemma adjoinLoc_prime_of_prime
     have hCr_prime : Prime (C r : (R.carrier)[X]) := Polynomial.prime_C_iff.mpr hr
     have hCr_dvd : C r ∣ pa * pb * qc := ⟨pc * qa * qb, by rw [poly_eq]
                                                            ring⟩
-    have hr_mem_M : r.1 ∈ IsLocalRing.maximalIdeal T := by
+    have hr_mem_M : r.val ∈ IsLocalRing.maximalIdeal T := by
       have hmem : r ∈ IsLocalRing.maximalIdeal R.carrier :=
         (IsLocalRing.mem_maximalIdeal _).mpr hr.not_isUnit
       rw [R.maximal_ideal_eq, Ideal.mem_comap] at hmem
@@ -552,11 +552,11 @@ private lemma adjoinLoc_prime_of_prime
     · rcases hCr_prime.dvd_or_dvd hCr_dvd_papb with hCr_dvd_pa | hCr_dvd_pb
       · left
         obtain ⟨d, hd⟩ := hCr_dvd_pa
-        have heq_pa : (aeval x pa : T) = r.1 * aeval x d := by
+        have heq_pa : (aeval x pa : T) = r.val * aeval x d := by
           have : aeval x (C r * d) = aeval x pa := by rw [← hd]
           rw [map_mul, aeval_C] at this
           exact this.symm
-        have heq_a : (a : T) * aeval x qa = r.1 * aeval x d := by
+        have heq_a : (a : T) * aeval x qa = r.val * aeval x d := by
           rw [heqa, heq_pa]
         have hqa_unit : IsUnit (aeval x qa : T) :=
           IsLocalRing.notMem_maximalIdeal.mp hqa
@@ -569,20 +569,20 @@ private lemma adjoinLoc_prime_of_prime
           · rw [← hu, mul_assoc, u.inv_mul, mul_one]
         obtain ⟨c', hc'_mem, hc'_eq⟩ := hc'_mem_set
         have hc'_S : c' ∈ (S_sub : Set T) := hS_eq ▸ hc'_mem
-        have ha_eq : (a : T) = r.1 * c' := by
+        have ha_eq : (a : T) = r.val * c' := by
           have hqa_ne : (aeval x qa : T) ≠ 0 := IsUnit.ne_zero hqa_unit
-          have h : (a : T) * aeval x qa = r.1 * c' * aeval x qa := by
+          have h : (a : T) * aeval x qa = r.val * c' * aeval x qa := by
             rw [mul_assoc, hc'_eq]
             exact heq_a
           exact mul_right_cancel₀ hqa_ne h
         exact ⟨⟨c', hc'_S⟩, Subtype.ext ha_eq⟩
       · right
         obtain ⟨d, hd⟩ := hCr_dvd_pb
-        have heq_pb : (aeval x pb : T) = r.1 * aeval x d := by
+        have heq_pb : (aeval x pb : T) = r.val * aeval x d := by
           have : aeval x (C r * d) = aeval x pb := by rw [← hd]
           rw [map_mul, aeval_C] at this
           exact this.symm
-        have heq_b : (b : T) * aeval x qb = r.1 * aeval x d := by
+        have heq_b : (b : T) * aeval x qb = r.val * aeval x d := by
           rw [heqb, heq_pb]
         have hqb_unit : IsUnit (aeval x qb : T) :=
           IsLocalRing.notMem_maximalIdeal.mp hqb
@@ -595,17 +595,17 @@ private lemma adjoinLoc_prime_of_prime
           · rw [← hu, mul_assoc, Units.inv_mul, mul_one]
         obtain ⟨c', hc'_mem, hc'_eq⟩ := hc'_mem_set
         have hc'_S : c' ∈ (S_sub : Set T) := hS_eq ▸ hc'_mem
-        have hb_eq : (b : T) = r.1 * c' := by
+        have hb_eq : (b : T) = r.val * c' := by
           have hqb_ne : (aeval x qb : T) ≠ 0 :=
             IsUnit.ne_zero (IsLocalRing.notMem_maximalIdeal.mp hqb)
-          have h : (b : T) * aeval x qb = r.1 * c' * aeval x qb := by
+          have h : (b : T) * aeval x qb = r.val * c' * aeval x qb := by
             rw [mul_assoc, hc'_eq]
             exact heq_b
           exact mul_right_cancel₀ hqb_ne h
         exact ⟨⟨c', hc'_S⟩, Subtype.ext hb_eq⟩
     · exfalso
       obtain ⟨d, hd⟩ := hCr_dvd_qc
-      have : (aeval x qc : T) = r.1 * aeval x d := by
+      have : (aeval x qc : T) = r.val * aeval x d := by
         have : aeval x (C r * d) = aeval x qc := by rw [← hd]
         simp [map_mul, aeval_C] at this
         exact this.symm
@@ -645,7 +645,7 @@ theorem adjoin_transcendental_isNSubring
       (fun ha => hinv (1 - a) (IsLocalRing.notMem_maximalIdeal.mpr ha))
   -- Step 3: Cardinality bound via injection S ↪ R[X] × R[X]
   have hCard_S : Cardinal.mk S_sub ≤ max Cardinal.aleph0 (Cardinal.mk R.carrier) := by
-    have h_mem : ∀ s : S_sub, (s : T) ∈ adjoinLocSet R x := fun s => hS_eq ▸ s.2
+    have h_mem : ∀ s : S_sub, (s : T) ∈ adjoinLocSet R x := fun s => hS_eq ▸ s.property
     let f : S_sub → (R.carrier)[X] × (R.carrier)[X] :=
       fun s => ((h_mem s).choose, (h_mem s).choose_spec.choose)
     have hf : Function.Injective f := by
@@ -712,7 +712,7 @@ theorem adjoin_transcendental_isNSubring
     have : r ∈ adjoinLocSet R x := adjoinLocSet_le R x r hr
     rwa [← hS_eq] at this
   have hprimes : ∀ (r : R.carrier), Prime r →
-      Prime (⟨r.1, hRS r.2⟩ : S_nsub.carrier) :=
+      Prime (⟨r.val, hRS r.property⟩ : S_nsub.carrier) :=
     adjoinLoc_prime_of_prime R x hx_trans S_sub hS_eq hRS
   refine ⟨S_nsub, ⟨hRS, hprimes, hCard_S⟩, ?_⟩
   change x ∈ (S_sub : Set T)

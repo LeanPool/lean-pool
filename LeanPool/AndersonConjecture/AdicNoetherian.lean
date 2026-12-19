@@ -83,16 +83,16 @@ lemma factorPow_comp_evalₐ_noeth {m n : ℕ} (hmn : m ≤ n) (x : AdicCompleti
     (p := fun x => Ideal.Quotient.factorPow I hmn (evalₐ I n x) = evalₐ I m x) x
   intro a
   simp only [evalₐ_mk]
-  have hfactor : Ideal.Quotient.factorPow I hmn (Ideal.Quotient.mk (I ^ n) (a.1 n)) =
-      Ideal.Quotient.mk (I ^ m) (a.1 n) := by
+  have hfactor : Ideal.Quotient.factorPow I hmn (Ideal.Quotient.mk (I ^ n) (a.val n)) =
+      Ideal.Quotient.mk (I ^ m) (a.val n) := by
     simp only [Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk]
   rw [hfactor]
-  have hcauchy := a.2 hmn
+  have hcauchy := a.property hmn
   rw [SModEq.sub_mem] at hcauchy
-  have hmem : a.1 m - a.1 n ∈ (I ^ m : Ideal R) := by
+  have hmem : a.val m - a.val n ∈ (I ^ m : Ideal R) := by
     simpa only [Ideal.smul_eq_mul, Ideal.mul_top] using hcauchy
   rw [Ideal.Quotient.eq]
-  rwa [show a.1 n - a.1 m = -(a.1 m - a.1 n) from by ring, neg_mem_iff]
+  rwa [show a.val n - a.val m = -(a.val m - a.val n) from by ring, neg_mem_iff]
 
 end KernelEvalₐ
 
@@ -168,6 +168,7 @@ lemma filtration_smul_le
     apply (Ideal.mem_map_iff_of_surjective _
       (surjective_evalₐ Mi (n + 1 + 1))).mpr
     refine ⟨of Mi R m * y, hmyJ, ?_⟩
+    rw [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] at hyr ⊢
     have hlhs : evalₐ Mi (n + 1 + 1) (of Mi R m * y) =
         Ideal.Quotient.mk (Mi ^ (n + 1 + 1)) m * evalₐ Mi (n + 1 + 1) y := by
       simp [map_mul, evalₐ_of]
@@ -449,17 +450,17 @@ private theorem exists_coefficients_of_successive_approximation (Mi : Ideal R)
         by rw [hrw]
            exact J.sub_mem hJK (hsum_J d)⟩⟩
   let csdAll := buildAdicSeq csd0 csdS
-  let pc : ℕ → AdicCompletion Mi R → AdicCompletion Mi R := fun K => (csdAll K).1
+  let pc : ℕ → AdicCompletion Mi R → AdicCompletion Mi R := fun K => (csdAll K).val
   -- Per-step bound: pc(K+1)(g) - pc(K)(g) ∈ Mhat^K
   have hpc_diff : ∀ K g, g ∈ genS →
       pc (K + 1) g - pc K g ∈ Mhat ^ K := by
     intro K g hg
-    have hcs := hstep_coeff K _ (csdAll K).2.1 (csdAll K).2.2
+    have hcs := hstep_coeff K _ (csdAll K).property.1 (csdAll K).property.2
     have hcsBound : ∀ g, g ∈ genS → hcs.choose g ∈ Mhat ^ K := hcs.choose_spec.1
     change (csdS K (csdAll K)).val g - (csdAll K).val g ∈ Mhat ^ K
     have key : ∀ (dat : { c // CSDPred K c }),
         (csdS K dat).val g - dat.val g =
-        (hstep_coeff K _ dat.2.1 dat.2.2).choose g := by
+        (hstep_coeff K _ dat.property.1 dat.property.2).choose g := by
       intro ⟨c_K, _, _⟩
       simp only [csdS, add_sub_cancel_left]
     rw [key]
@@ -489,7 +490,7 @@ private theorem exists_coefficients_of_successive_approximation (Mi : Ideal R)
     abel
   rw [hsplit]
   apply (Mhat ^ n).add_mem
-  · exact Ideal.pow_le_pow_right (Nat.le_add_left n n0) (csdAll n).2.1
+  · exact Ideal.pow_le_pow_right (Nat.le_add_left n n0) (csdAll n).property.1
   · exact Ideal.sum_mem _ (fun g hg => Ideal.mul_mem_right _ _
       (by
          rw [mem_map_pow_iff_mem_pow_smul_top R Mi]
@@ -518,6 +519,7 @@ private theorem adicCompletion_ideal_fg :
       (surjective_evalₐ Mi (n + 1 + 1))).mp hr2
     refine (Ideal.mem_map_iff_of_surjective _
       (surjective_evalₐ Mi (n + 1))).mpr ⟨y, hyJ, ?_⟩
+    rw [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] at hyr ⊢
     rw [← factorPow_comp_evalₐ_noeth Mi (Nat.le_succ (n + 1)) y]
     simp only [hyr, Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk]
   have hFN_smul_sub : forall n, Mi * FN n ≤ FN (n + 1) :=
@@ -618,7 +620,8 @@ private theorem adicCompletion_ideal_fg :
       have ha_fin : a ∈ S_J := ha
       exact (Ideal.mem_map_iff_of_surjective _ (surjective_evalₐ Mi n0)).mpr
         ⟨if h : a ∈ S_J then lJ a h else 0, hgenJ_sub a ha_fin, by
-          simpa only [dite_eq_left ha_fin] using hlJ_eq a ha_fin⟩
+          simpa only [dite_eq_left ha_fin, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
+            using hlJ_eq a ha_fin⟩
   have hzero : ∀ x ∈ J, x ∈ I₀ ⊔ Mhat ^ n0 :=
     mem_sup_pow_of_map_evalₐ_le R Mi J I₀ n0 (hker_eq n0) (hI0_surj.trans hS_J).ge
   -- Correction step: errors in J ∩ Mhat^(n0+K) are fixed by generator combinations.

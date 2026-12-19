@@ -42,7 +42,7 @@ private theorem close_up_aux_factor_divides_a
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     (m : ℕ)
     {R : NSubring T} (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
@@ -54,7 +54,7 @@ private theorem close_up_aux_factor_divides_a
       s.card = n'' + 1 + 1 + 1 → y ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {s : Finset R.carrier}
     (hs_gcd : gcdComplexity s ≤ m)
@@ -64,7 +64,7 @@ private theorem close_up_aux_factor_divides_a
     (s' : Finset R.carrier) (hs_insert : s = insert a s')
     {q : R.carrier} (hq : Prime q) (hq_dvd_s' : ∀ x ∈ s', q ∣ x) (hqa : q ∣ a) :
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+      (⟨(c : T), hle c.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)) := by
   have hq_dvd_all : ∀ x ∈ s, q ∣ x := by
     intro x hx
@@ -106,14 +106,14 @@ private theorem close_up_aux_factor_divides_a
   -- Reduce: find S with c' ∈ span(t_set) in S, then convert back
   suffices hsuff : ∃ S : NSubring T, IsAExtension R S ∧
       ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c' : T), hle c'.2⟩ : S.carrier) ∈
+        (⟨(c' : T), hle c'.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle)
             (span (↑t_set : Set R.carrier)) by
     obtain ⟨S, hAext, hle, hc'_S⟩ := hsuff
     refine ⟨S, hAext, hle, ?_⟩
     rw [h_ideal_eq, Ideal.map_mul]
-    have hc_eq : (⟨(c : T), hle c.2⟩ : S.carrier) =
-        ⟨(q : T), hle q.2⟩ * ⟨(c' : T), hle c'.2⟩ := by
+    have hc_eq : (⟨(c : T), hle c.property⟩ : S.carrier) =
+        ⟨(q : T), hle q.property⟩ * ⟨(c' : T), hle c'.property⟩ := by
       ext
       simpa only [Subring.coe_mul] using hqc_val.symm
     rw [hc_eq]
@@ -155,7 +155,7 @@ private theorem close_up_aux_factor_divides_a
       have h_id : Subring.inclusion (le_refl R.carrier) =
           RingHom.id R.carrier :=
         RingHom.ext fun x => Subtype.ext rfl
-      change (⟨(c' : T), le_refl R.carrier c'.2⟩ : R.carrier) ∈
+      change (⟨(c' : T), le_refl R.carrier c'.property⟩ : R.carrier) ∈
         Ideal.map (Subring.inclusion (le_refl R.carrier))
           (span (↑t_set : Set R.carrier))
       rw [h_id, Ideal.map_id,
@@ -240,7 +240,7 @@ theorem close_up_aux_factor
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     (m : ℕ)
     (ih_m : ∀ m_1, m_1 < m →
@@ -252,7 +252,7 @@ theorem close_up_aux_factor
       s.card = n'' + 1 + 1 + 1 → a ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {R : NSubring T} (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
     [DecidableEq R.carrier]
@@ -263,7 +263,7 @@ theorem close_up_aux_factor
       s.card = n'' + 1 + 1 + 1 → y ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {s : Finset R.carrier}
     (hs_gcd : gcdComplexity s ≤ m)
@@ -278,7 +278,7 @@ theorem close_up_aux_factor
     (_hpa : ¬p ∣ a)
     (hgcd_factor : ∃ q : R.carrier, Prime q ∧ (∀ x ∈ s', q ∣ x) ∧ (q ∣ a ∨ q ∣ c)) :
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+      (⟨(c : T), hle c.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)) := by
   obtain ⟨q, hq, hq_dvd_s', hq_ac⟩ := hgcd_factor
   by_cases hqa : q ∣ a
@@ -314,12 +314,12 @@ theorem close_up_aux_factor
       hs_insert ▸ prime_mul_span_insert_le q a s' div_q' hdiv_spec'
     -- Suffices to show c' ∈ span(insert a t_set') in some extension S
     suffices h_red : ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c' : T), hle c'.2⟩ : S.carrier) ∈
+        (⟨(c' : T), hle c'.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑(insert a t_set') : Set R.carrier)) by
       obtain ⟨S, hAext, hle, hc'S⟩ := h_red
       refine ⟨S, hAext, hle, ?_⟩
-      have hc_eq : (⟨(c : T), hle c.2⟩ : S.carrier) =
-          ⟨(q : T), hle q.2⟩ * ⟨(c' : T), hle c'.2⟩ := by
+      have hc_eq : (⟨(c : T), hle c.property⟩ : S.carrier) =
+          ⟨(q : T), hle q.property⟩ * ⟨(c' : T), hle c'.property⟩ := by
         ext
         simpa only [Subring.coe_mul] using hqc_val
       rw [hc_eq]
@@ -397,7 +397,7 @@ theorem close_up_aux_factor
           (c_n : T) ∈ Ideal.map R.carrier.subtype
             (span (↑(insert a rest) : Set R.carrier)) →
           ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-            (⟨(c_n : T), hle c_n.2⟩ : S.carrier) ∈
+            (⟨(c_n : T), hle c_n.property⟩ : S.carrier) ∈
               Ideal.map (Subring.inclusion hle) (span (↑(insert a rest) : Set R.carrier)) from
         h_nested b₀ t_set' (Finset.card_image_le.trans hs'_card) ha_t hb₀
           (gcdComplexity_insert_image_div_le hq hs'_def hs_insert div_q' hdiv_spec' ha_t)

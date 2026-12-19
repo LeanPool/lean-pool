@@ -47,13 +47,13 @@ private theorem close_up_b2_recombine
     (h_ml : span {p} * span (↑(insert a s'_div) : Set R.carrier) ≤
       span (↑(insert a s') : Set R.carrier))
     (x₁ w : S₁.carrier)
-    (hw_eq : (⟨(c : T), hle₁ c.2⟩ : S₁.carrier) - x₁ * ⟨(a : T), hle₁ a.2⟩ =
-      ⟨(p : T), hle₁ p.2⟩ * w)
-    (hw_S₂ : (⟨(↑w : T), hle₂ w.2⟩ : S₂.carrier) ∈
+    (hw_eq : (⟨(c : T), hle₁ c.property⟩ : S₁.carrier) - x₁ * ⟨(a : T), hle₁ a.property⟩ =
+      ⟨(p : T), hle₁ p.property⟩ * w)
+    (hw_S₂ : (⟨(↑w : T), hle₂ w.property⟩ : S₂.carrier) ∈
       Ideal.map (Subring.inclusion hle₂)
         (Ideal.map (Subring.inclusion hle₁) (span (↑(insert a s'_div) : Set R.carrier)))) :
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+      (⟨(c : T), hle c.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)) := by
   have hle_comp : R.carrier ≤ S₂.carrier := le_trans hle₁ hle₂
   refine ⟨S₂, isAExtension_trans' hAext₁ hAext₂, hle_comp, ?_⟩
@@ -61,13 +61,13 @@ private theorem close_up_b2_recombine
     have := congr_arg Subtype.val hw_eq
     simp only [Subring.coe_mul, AddSubgroupClass.coe_sub] at this
     linear_combination this
-  change (⟨(c : T), hle_comp c.2⟩ : S₂.carrier) ∈
+  change (⟨(c : T), hle_comp c.property⟩ : S₂.carrier) ∈
     Ideal.map (Subring.inclusion hle_comp)
       (span (↑s : Set R.carrier))
   rw [hs_insert]
-  have hc_eq : (⟨(c : T), hle_comp c.2⟩ : S₂.carrier) =
-      ⟨(↑x₁ : T), hle₂ x₁.2⟩ * ⟨(a : T), hle_comp a.2⟩ +
-      ⟨(p : T), hle_comp p.2⟩ * ⟨(↑w : T), hle₂ w.2⟩ := by
+  have hc_eq : (⟨(c : T), hle_comp c.property⟩ : S₂.carrier) =
+      ⟨(↑x₁ : T), hle₂ x₁.property⟩ * ⟨(a : T), hle_comp a.property⟩ +
+      ⟨(p : T), hle_comp p.property⟩ * ⟨(↑w : T), hle₂ w.property⟩ := by
     ext
     simpa only [Subring.coe_mul, Subring.coe_add] using hc_val
   rw [hc_eq]
@@ -77,7 +77,7 @@ private theorem close_up_b2_recombine
       (Ideal.span_mono
         (Set.singleton_subset_iff.mpr (Finset.mem_coe.mpr (Finset.mem_insert_self a s'))))
       (Ideal.mem_map_of_mem _ (Ideal.subset_span rfl))
-  · have hw_comp : (⟨(↑w : T), hle₂ w.2⟩ : S₂.carrier) ∈
+  · have hw_comp : (⟨(↑w : T), hle₂ w.property⟩ : S₂.carrier) ∈
         Ideal.map (Subring.inclusion hle_comp)
           (span (↑(insert a s'_div) : Set R.carrier)) := by
       rw [show Subring.inclusion hle_comp =
@@ -85,7 +85,7 @@ private theorem close_up_b2_recombine
         RingHom.ext fun _ => rfl, ← Ideal.map_map]
       exact hw_S₂
     have hmul := Ideal.mul_mem_mul
-      (show (⟨(p : T), hle_comp p.2⟩ : S₂.carrier) ∈
+      (show (⟨(p : T), hle_comp p.property⟩ : S₂.carrier) ∈
         Ideal.map (Subring.inclusion hle_comp)
           (span {p}) from
         Ideal.mem_map_of_mem _
@@ -103,7 +103,7 @@ private theorem close_up_b2_divided_step
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     (m : ℕ)
     (ih_m : ∀ m_1, m_1 < m →
@@ -115,7 +115,7 @@ private theorem close_up_b2_divided_step
       s.card = n'' + 1 + 1 + 1 → a ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {R S₁ : NSubring T} [DecidableEq R.carrier]
     (hAext₁ : IsAExtension R S₁) (hle₁ : R.carrier ≤ S₁.carrier)
@@ -132,7 +132,7 @@ private theorem close_up_b2_divided_step
     (hw_mem_T : (↑w : T) ∈
       Ideal.map R.carrier.subtype (span (↑(insert a (s'.image div_p)) : Set R.carrier))) :
     ∃ S₂ : NSubring T, IsAExtension S₁ S₂ ∧
-      ∃ (hle₂ : S₁.carrier ≤ S₂.carrier), (⟨(↑w : T), hle₂ w.2⟩ : S₂.carrier) ∈
+      ∃ (hle₂ : S₁.carrier ≤ S₂.carrier), (⟨(↑w : T), hle₂ w.property⟩ : S₂.carrier) ∈
         Ideal.map (Subring.inclusion hle₂)
           (Ideal.map (Subring.inclusion hle₁)
             (span (↑(insert a (s'.image div_p)) : Set R.carrier))) := by
@@ -246,7 +246,7 @@ theorem close_up_aux_b2_nonzero
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     (m : ℕ)
     (ih_m : ∀ m_1, m_1 < m →
@@ -258,7 +258,7 @@ theorem close_up_aux_b2_nonzero
       s.card = n'' + 1 + 1 + 1 → a ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {R : NSubring T} (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
     [DecidableEq R.carrier]
@@ -279,7 +279,7 @@ theorem close_up_aux_b2_nonzero
     (ha_zero : (a : T) ≠ 0)
     (_hI_s'_bot : Ideal.map R.carrier.subtype (span (↑s' : Set R.carrier)) ≠ ⊥) :
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+      (⟨(c : T), hle c.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)) := by
   by_cases hM_bot : IsLocalRing.maximalIdeal T = ⊥
   · -- M = ⊥: T is a field, a is a unit, trivial
@@ -287,7 +287,7 @@ theorem close_up_aux_b2_nonzero
         le_refl _, ?_⟩
     have h_id : Subring.inclusion (le_refl R.carrier) =
         RingHom.id R.carrier := RingHom.ext fun x => Subtype.ext rfl
-    change (⟨(c : T), le_refl R.carrier c.2⟩ : R.carrier) ∈
+    change (⟨(c : T), le_refl R.carrier c.property⟩ : R.carrier) ∈
       Ideal.map (Subring.inclusion (le_refl R.carrier))
         (span (↑s : Set R.carrier))
     rw [h_id, Ideal.map_id]
@@ -418,7 +418,7 @@ theorem close_up_aux_b2
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     (m : ℕ)
     (ih_m : ∀ m_1, m_1 < m →
@@ -430,7 +430,7 @@ theorem close_up_aux_b2
       s.card = n'' + 1 + 1 + 1 → a ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {R : NSubring T} (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
     [DecidableEq R.carrier]
@@ -446,7 +446,7 @@ theorem close_up_aux_b2
     (hpa : ¬p ∣ a)
     (hgcd_factor : ¬∃ q : R.carrier, Prime q ∧ (∀ x ∈ s', q ∣ x) ∧ (q ∣ a ∨ q ∣ c)) :
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+      (⟨(c : T), hle c.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)) := by
   push Not at hgcd_factor
   -- Decompose hc via span_insert
@@ -481,7 +481,7 @@ theorem close_up_aux_b2
       have h_id : Subring.inclusion (le_refl R.carrier) =
           RingHom.id R.carrier := RingHom.ext fun x => Subtype.ext rfl
       have hcR := close_up_dvd R a c hc_aT
-      change (⟨(c : T), le_refl R.carrier c.2⟩ : R.carrier) ∈
+      change (⟨(c : T), le_refl R.carrier c.property⟩ : R.carrier) ∈
         Ideal.map (Subring.inclusion (le_refl R.carrier))
           (span (↑s : Set R.carrier))
       rw [h_id, Ideal.map_id, hs_insert, Finset.coe_insert]

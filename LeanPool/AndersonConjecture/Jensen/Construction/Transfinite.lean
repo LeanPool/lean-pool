@@ -90,11 +90,11 @@ private noncomputable def mk_union_nsub_aux
     { ring := fun ⟨β, hβ⟩ => rings β hβ
       mono := fun ⟨_, hβ₁⟩ ⟨_, hβ₂⟩ hle => hmono hβ₁ hβ₂ hle
       primes_preserved := fun ⟨_, hβ₁⟩ ⟨_, hβ₂⟩ hle r hr =>
-        hprimes hβ₁ hβ₂ hle r ((hmono hβ₁ hβ₂ hle) r.2) hr }
+        hprimes hβ₁ hβ₂ hle r ((hmono hβ₁ hβ₂ hle) r.property) hr }
   set U := lc.unionSubring with hU_def
   have hU_le := lc.le_union
   have hU_mem : ∀ x : ↥U, ∃ β : {β : ι // β < α},
-      (x : T) ∈ (lc.ring β).carrier := fun x => lc.mem_union_iff.mp x.2
+      (x : T) ∈ (lc.ring β).carrier := fun x => lc.mem_union_iff.mp x.property
   have h_tight : Cardinal.mk ↥U ≤
       max Cardinal.aleph0 (Cardinal.mk {γ : ι // γ < α}) := by
     set n := Cardinal.mk {γ : ι // γ < α}
@@ -225,7 +225,7 @@ private lemma chain_le_prev_and_primes {ι : Type u} [LinearOrder ι] [WellFound
   · convert hr using 1
   · rcases eq_or_lt_of_le hle_α with heq_α | hlt_α
     · have hβ₁_lt_α : β₁ < α := heq_α ▸ hlt
-      have hmem_prev : (r : T) ∈ (prev α).carrier := hprev.1 β₁ hβ₁_lt_α r.2
+      have hmem_prev : (r : T) ∈ (prev α).carrier := hprev.1 β₁ hβ₁_lt_α r.property
       have hprime_ring := (hext α).primes_preserved ⟨(r : T), hmem_prev⟩
         (hprev.2 β₁ hβ₁_lt_α r hr hmem_prev)
       cases heq_α
@@ -356,24 +356,24 @@ private lemma transfinite_result_of_family {ι : Type u} [LinearOrder ι] [Nonem
     · exact ((hcombined β₂).1 β₁ hlt).trans (hext β₂).le
   have hprimes_pres : ∀ ⦃β₁ β₂ : ι⦄ (h : β₁ ≤ β₂)
       (r : (ring β₁).carrier), Prime r →
-      Prime (⟨r.1, hmono h r.2⟩ : (ring β₂).carrier) := by
+      Prime (⟨r.val, hmono h r.property⟩ : (ring β₂).carrier) := by
     intro β₁ β₂ hle r hr
     rcases eq_or_lt_of_le hle with rfl | hlt
     · convert hr using 1
-    · exact (hcombined β₂).2 hle (le_refl β₂) r (hmono hle r.2) hr
+    · exact (hcombined β₂).2 hle (le_refl β₂) r (hmono hle r.property) hr
   let chain : NSubringChain T ι :=
     { ring := ring
       mono := hmono
       primes_preserved := hprimes_pres }
   let A : NSubring T := chain.unionNSubring (chain_union_card_le chain hι_card)
   refine ⟨A, ?_, chain_union_closed chain A chain.le_union
-    (fun x => chain.mem_union_iff.mp x.2) hclosed, ?_⟩
+    (fun x => chain.mem_union_iff.mp x.property) hclosed, ?_⟩
   · intro ℓ
     obtain ⟨α, c, hc⟩ := hsurj ℓ
-    exact ⟨⟨(c : T), chain.le_union α c.2⟩, hc⟩
+    exact ⟨⟨(c : T), chain.le_union α c.property⟩, hc⟩
   · intro q hq hq_ne
     obtain ⟨α, t, ht_q, ht_ne⟩ := hcatch q hq hq_ne
-    exact ⟨⟨(t : T), chain.le_union α t.2⟩, ht_q, ht_ne⟩
+    exact ⟨⟨(t : T), chain.le_union α t.property⟩, ht_q, ht_ne⟩
 
 include T in
 /-- The transfinite construction via ordinal recursion: iterate `combined_step`
@@ -428,7 +428,7 @@ theorem transfinite_construction
       ∀ c : R.carrier, (c : T) ∈ Ideal.map R.carrier.subtype I → c ∈ I) ∧
     (∃ c : R.carrier,
       Ideal.Quotient.mk (IsLocalRing.maximalIdeal T ^ 2) (c : T) = (enum α).2) ∧
-    (∃ t : R.carrier, (t : T) ∈ (enum α).1.1 ∧ (t : T) ≠ 0) ∧
+    (∃ t : R.carrier, (t : T) ∈ (enum α).1.val ∧ (t : T) ≠ 0) ∧
     (Cardinal.mk R.carrier ≤ max Cardinal.aleph0
       (Cardinal.mk {γ : κ.ToType // γ ≤ α}))
   -- IH_good: monotonicity + prime preservation for predecessors
@@ -507,8 +507,8 @@ theorem transfinite_construction
   let hbuildF : ∀ (α : κ.ToType), (∀ β, β < α → RD β) → RD α :=
     fun α IH =>
     let prev := prevF α IH
-    let h := combined_step_card prev (enum α).2 (enum α).1.1
-      (enum α).1.2.1 (enum α).1.2.2
+    let h := combined_step_card prev (enum α).2 (enum α).1.val
+      (enum α).1.property.1 (enum α).1.property.2
       hM_not_assoc hAss_ht (hprevF_card α IH) hT_aleph0 hcard
     ⟨h.choose, prev, h.choose_spec.1, h.choose_spec.2.2.2.2,
       h.choose_spec.2.2.2.1, h.choose_spec.2.1, h.choose_spec.2.2.1,
@@ -575,7 +575,7 @@ theorem transfinite_construction
     let v : V := (⟨q, hq, hq_ne⟩, 0)
     let α := enum.symm v
     obtain ⟨t, ht_q, ht_ne⟩ := (data α).2.2.2.2.2.2.1
-    have : (enum α).1.1 = q := by simp [α, v]
+    have : (enum α).1.val = q := by simp [α, v]
     exact ⟨α, t, this ▸ ht_q, ht_ne⟩
   · rw [Cardinal.mk_ord_toType]
     calc Cardinal.mk V ≤ Cardinal.mk T := hV_card

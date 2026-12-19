@@ -134,7 +134,7 @@ theorem chain_union_card_lt
   set U := chain.unionSubring with hU_def
   have hU_le : ∀ α, (chain.ring α).carrier ≤ U := chain.le_union
   have hU_mem : ∀ x : ↥U, ∃ α, (x : T) ∈ (chain.ring α).carrier :=
-    fun x => chain.mem_union_iff.mp x.2
+    fun x => chain.mem_union_iff.mp x.property
   -- U is local: each element lives in some R_α which is local, so unit-or-complement lifts
   have hU_local : IsLocalRing U := by
     apply IsLocalRing.of_isUnit_or_isUnit_one_sub_self

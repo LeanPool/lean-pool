@@ -72,8 +72,8 @@ theorem close_up_two_gen_coprime
     (hT_card : Cardinal.mk T = Cardinal.mk (IsLocalRing.ResidueField T)) :
     ∃ S : NSubring T, IsAExtension R S ∧
       ∃ (hle : R.carrier ≤ S.carrier) (x₁ : S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) - x₁ * ⟨(y₁ : T), hle y₁.2⟩ ∈
-          Ideal.span {⟨(y₂ : T), hle y₂.2⟩} := by
+        (⟨(c : T), hle c.property⟩ : S.carrier) - x₁ * ⟨(y₁ : T), hle y₁.property⟩ ∈
+          Ideal.span {⟨(y₂ : T), hle y₂.property⟩} := by
   have : IsDomain R.carrier := NSubring.isDomain R
   have : UniqueFactorizationMonoid R.carrier := R.isUFD
   /- Strategy (Heitmann Lemma 4, coprime case — Krull domain intersection):
@@ -134,8 +134,8 @@ theorem close_up_two_gen_key
     (hT_card : Cardinal.mk T = Cardinal.mk (IsLocalRing.ResidueField T)) :
     ∃ S : NSubring T, IsAExtension R S ∧
       ∃ (hle : R.carrier ≤ S.carrier) (x₁ : S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) - x₁ * ⟨(y₁ : T), hle y₁.2⟩ ∈
-          Ideal.span {⟨(y₂ : T), hle y₂.2⟩} := by
+        (⟨(c : T), hle c.property⟩ : S.carrier) - x₁ * ⟨(y₁ : T), hle y₁.property⟩ ∈
+          Ideal.span {⟨(y₂ : T), hle y₂.property⟩} := by
   have : IsDomain R.carrier := NSubring.isDomain R
   have : UniqueFactorizationMonoid R.carrier := R.isUFD
   revert y₂ c hc
@@ -182,25 +182,25 @@ theorem close_up_two_gen_key
       simp only [zero_mul, sub_zero]
       rw [Ideal.mem_span_singleton] at hc'R ⊢
       obtain ⟨q, hq⟩ := hc'R
-      refine ⟨⟨(q : T), q.2⟩, Subtype.ext ?_⟩
+      refine ⟨⟨(q : T), q.property⟩, Subtype.ext ?_⟩
       have hc'_val : (c' : T) = (b : T) * (q : T) := congrArg Subtype.val hq
       simp only [Subring.coe_mul]
       rw [hpc, hc'_val, mul_assoc]
     · have hdvd : DvdNotUnit a (p * a) := ⟨ha, ⟨p, hp.not_isUnit, mul_comm p a⟩⟩
       obtain ⟨S, hAext, hle, x₁, hrem⟩ := ih a hdvd b c' hc'_ab
       refine ⟨S, hAext, hle, x₁, ?_⟩
-      have hpa_S : (⟨((p * a : R.carrier) : T), hle (p * a).2⟩ : S.carrier) =
-          ⟨(p : T), hle p.2⟩ * ⟨(a : T), hle a.2⟩ :=
+      have hpa_S : (⟨((p * a : R.carrier) : T), hle (p * a).property⟩ : S.carrier) =
+          ⟨(p : T), hle p.property⟩ * ⟨(a : T), hle a.property⟩ :=
         Subtype.ext (map_mul R.carrier.subtype p a)
-      have hpb_S : (⟨((p * b : R.carrier) : T), hle (p * b).2⟩ : S.carrier) =
-          ⟨(p : T), hle p.2⟩ * ⟨(b : T), hle b.2⟩ :=
+      have hpb_S : (⟨((p * b : R.carrier) : T), hle (p * b).property⟩ : S.carrier) =
+          ⟨(p : T), hle p.property⟩ * ⟨(b : T), hle b.property⟩ :=
         Subtype.ext (map_mul R.carrier.subtype p b)
-      have hc_S : (⟨(c : T), hle c.2⟩ : S.carrier) =
-          ⟨(p : T), hle p.2⟩ * ⟨(c' : T), hle c'.2⟩ :=
+      have hc_S : (⟨(c : T), hle c.property⟩ : S.carrier) =
+          ⟨(p : T), hle p.property⟩ * ⟨(c' : T), hle c'.property⟩ :=
         Subtype.ext hpc
       rw [hc_S, hpa_S, hpb_S]
-      have hrearr : x₁ * (⟨(p : T), hle p.2⟩ * ⟨(a : T), hle a.2⟩) =
-          ⟨(p : T), hle p.2⟩ * (x₁ * ⟨(a : T), hle a.2⟩) := by
+      have hrearr : x₁ * (⟨(p : T), hle p.property⟩ * ⟨(a : T), hle a.property⟩) =
+          ⟨(p : T), hle p.property⟩ * (x₁ * ⟨(a : T), hle a.property⟩) := by
         rw [← mul_assoc, mul_comm x₁, mul_assoc]
       rw [hrearr, ← mul_sub]
       rw [Ideal.mem_span_singleton] at hrem ⊢
@@ -224,16 +224,16 @@ theorem close_up_two_gen
     ∃ S : NSubring T,
       IsAExtension R S ∧
       ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
-          Ideal.span {⟨(y₁ : T), hle y₁.2⟩, ⟨(y₂ : T), hle y₂.2⟩} := by
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
+          Ideal.span {⟨(y₁ : T), hle y₁.property⟩, ⟨(y₂ : T), hle y₂.property⟩} := by
   obtain ⟨S, hAext, hle, x₁, hrem⟩ := close_up_two_gen_key R y₁ y₂ c hc
     hM_not_assoc hAss_ht hR_card hT_card
   refine ⟨S, hAext, hle, ?_⟩
   rw [Ideal.mem_span_singleton] at hrem
   obtain ⟨x₂, hx₂⟩ := hrem
-  set y₁_S := (⟨(y₁ : T), hle y₁.2⟩ : S.carrier)
-  set y₂_S := (⟨(y₂ : T), hle y₂.2⟩ : S.carrier)
-  have hc_eq : (⟨(c : T), hle c.2⟩ : S.carrier) = x₁ * y₁_S + x₂ * y₂_S := by
+  set y₁_S := (⟨(y₁ : T), hle y₁.property⟩ : S.carrier)
+  set y₂_S := (⟨(y₂ : T), hle y₂.property⟩ : S.carrier)
+  have hc_eq : (⟨(c : T), hle c.property⟩ : S.carrier) = x₁ * y₁_S + x₂ * y₂_S := by
     linear_combination hx₂
   rw [hc_eq]
   exact Ideal.add_mem _
@@ -252,7 +252,7 @@ theorem isAExtension_trans' {R S U : NSubring T}
     (h₁ : IsAExtension R S) (h₂ : IsAExtension S U) : IsAExtension R U where
   le := le_trans h₁.le h₂.le
   primes_preserved r hr :=
-    h₂.primes_preserved ⟨r.1, h₁.le r.2⟩ (h₁.primes_preserved r hr)
+    h₂.primes_preserved ⟨r.val, h₁.le r.property⟩ (h₁.primes_preserved r hr)
   card_le := by
     calc Cardinal.mk U.carrier
         ≤ max Cardinal.aleph0 (Cardinal.mk S.carrier) := h₂.card_le

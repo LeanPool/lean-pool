@@ -100,7 +100,7 @@ lemma coeff_gen_zero_of_le_single (s : Fin 3) (b : Fin 3 →₀ ℕ)
       intro hd
       have : b 0 = 2 := by
         have := congr_arg (· 0) hcd
-        simp [hc, hd, Finsupp.add_apply] at this
+        simp [hc, hd, add_apply] at this
         omega
       have : b 0 ≤ 1 := by
         calc b 0 ≤ (Finsupp.single s 1) 0 := hb 0
@@ -119,11 +119,11 @@ lemma coeff_gen_zero_of_le_single (s : Fin 3) (b : Fin 3 →₀ ℕ)
       intro hd
       have hb1 : b 1 = 1 := by
         have := congr_arg (· 1) hcd
-        simp [hc, hd, Finsupp.add_apply] at this
+        simp [hc, hd, add_apply] at this
         omega
       have hb2 : b 2 = 1 := by
         have := congr_arg (· 2) hcd
-        simp [hc, hd, Finsupp.add_apply] at this
+        simp [hc, hd, add_apply] at this
         omega
       fin_cases s
       · have := hb 1
@@ -153,7 +153,7 @@ lemma mk_X1_ne_zero' : (Ideal.Quotient.mk conjI (X 1) : T) ≠ 0 := by
     have hble : ∀ i, b i ≤ (Finsupp.single (1 : Fin 3) 1) i := by
       intro i
       have := congr_arg (· i) hab
-      simp [Finsupp.add_apply] at this
+      simp [add_apply] at this
       omega
     simp [coeff_gen_zero_of_le_single 1 b hble]
   rw [mul_comm] at hh
@@ -175,7 +175,7 @@ lemma mk_X2_ne_zero' : (Ideal.Quotient.mk conjI (X 2) : T) ≠ 0 := by
     have hble : ∀ i, b i ≤ (Finsupp.single (2 : Fin 3) 1) i := by
       intro i
       have := congr_arg (· i) hab
-      simp [Finsupp.add_apply] at this
+      simp [add_apply] at this
       omega
     simp [coeff_gen_zero_of_le_single 2 b hble]
   rw [mul_comm] at hh
@@ -239,7 +239,7 @@ lemma coeff_rhs' (f : MvPowerSeries (Fin 3) ℂ) (d : Fin 3 →₀ ℕ) :
         simp only [Finsupp.update_apply, ↓reduceIte, Finsupp.tsub_apply,
           Finsupp.single_eq_same, Nat.sub_add_cancel hd0]
       · simp only [Finsupp.update_apply, ite_eq_right hi, Finsupp.tsub_apply,
-          Finsupp.single_apply, ite_eq_right (Ne.symm hi), tsub_zero]
+          Finsupp.single_eq_of_ne hi, tsub_zero]
     · rw [ite_eq_right hd1, ite_eq_right (not_and_of_not_right _ hd1)]
   · rw [ite_eq_right hd0, ite_eq_right (not_and_of_not_left _ hd0)]
 
@@ -275,11 +275,11 @@ lemma coeff_gen_mul_zero' (k : MvPowerSeries (Fin 3) ℂ)
   simp only [Finset.mem_antidiagonal] at hab
   have ha0 : a 0 < 2 := by
     have := congr_arg (· 0) hab
-    simp [Finsupp.add_apply] at this
+    simp [add_apply] at this
     omega
   have ha1 : a 1 = 0 := by
     have := congr_arg (· 1) hab
-    simp [Finsupp.add_apply] at this
+    simp [add_apply] at this
     omega
   simp [coeff_gen_zero' a ha0 ha1]
 
@@ -290,11 +290,11 @@ lemma coeff_f_vanish' (f g : MvPowerSeries (Fin 3) ℂ)
   rw [conjI, Ideal.mem_span_singleton] at hmem
   obtain ⟨k, hk⟩ := hmem
   set e := d + Finsupp.single 2 1 with he_def
-  have he0 : e 0 = d 0 := by simp [he_def, Finsupp.add_apply]
-  have he1 : e 1 = 0 := by simp [he_def, Finsupp.add_apply, hd1]
+  have he0 : e 0 = d 0 := by simp [he_def, add_apply]
+  have he1 : e 1 = 0 := by simp [he_def, add_apply, hd1]
   have hle2 : Finsupp.single (2 : Fin 3) 1 ≤ e := by
     intro i
-    simp only [he_def, Finsupp.add_apply, Finsupp.single_apply]
+    simp only [he_def, add_apply, Finsupp.single_apply]
     split_ifs <;> omega
   have hnle1 : ¬ Finsupp.single (1 : Fin 3) 1 ≤ e := by
     intro h

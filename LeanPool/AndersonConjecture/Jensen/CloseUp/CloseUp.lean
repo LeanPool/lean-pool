@@ -49,7 +49,7 @@ theorem close_up_aux_wf
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier))) :
     ∀ (m : ℕ) (R : NSubring T)
       (_ : Cardinal.mk R.carrier < Cardinal.mk T),
@@ -60,7 +60,7 @@ theorem close_up_aux_wf
       s.card = n'' + 1 + 1 + 1 → a ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)) := by
   intro m
   induction m using Nat.strongRecOn with
@@ -119,14 +119,14 @@ theorem close_up_aux_wf
           (span (↑t_set : Set R.carrier)) := hz_eq ▸ hz
       suffices hsuff : ∃ S : NSubring T, IsAExtension R S ∧
           ∃ (hle : R.carrier ≤ S.carrier),
-            (⟨(c' : T), hle c'.2⟩ : S.carrier) ∈
+            (⟨(c' : T), hle c'.property⟩ : S.carrier) ∈
               Ideal.map (Subring.inclusion hle)
                 (span (↑t_set : Set R.carrier)) by
         obtain ⟨S, hAext, hle, hc'_S⟩ := hsuff
         refine ⟨S, hAext, hle, ?_⟩
         rw [h_ideal_eq, Ideal.map_mul]
-        have hc_eq : (⟨(c : T), hle c.2⟩ : S.carrier) =
-            ⟨(p : T), hle p.2⟩ * ⟨(c' : T), hle c'.2⟩ := by
+        have hc_eq : (⟨(c : T), hle c.property⟩ : S.carrier) =
+            ⟨(p : T), hle p.property⟩ * ⟨(c' : T), hle c'.property⟩ := by
           ext
           simpa only [Subring.coe_mul] using hpc.symm
         rw [hc_eq]
@@ -167,7 +167,7 @@ theorem close_up_aux_wf
           have h_id : Subring.inclusion (le_refl R.carrier) =
               RingHom.id R.carrier :=
             RingHom.ext fun x => Subtype.ext rfl
-          change (⟨(c' : T), le_refl R.carrier c'.2⟩ : R.carrier) ∈
+          change (⟨(c' : T), le_refl R.carrier c'.property⟩ : R.carrier) ∈
             Ideal.map (Subring.inclusion (le_refl R.carrier))
               (span (↑t_set : Set R.carrier))
           rw [h_id, Ideal.map_id,
@@ -221,7 +221,7 @@ theorem close_up_aux
       (s : Finset R.carrier) (_ : s.card ≤ n) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (Ideal.span (↑s : Set R.carrier))),
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+      (⟨(c : T), hle c.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle) (Ideal.span (↑s : Set R.carrier)) := by
   intro n
   induction n with
@@ -268,7 +268,7 @@ theorem close_up_aux
             s.card = n'' + 1 + 1 + 1 → a ∈ s → ∀ (c : R.carrier),
             (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
             ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-              (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+              (⟨(c : T), hle c.property⟩ : S.carrier) ∈
                 Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)) from
           h_wf (gcdComplexity s) R hR_card a₀ s le_rfl hs_eq ha₀_mem c hc
         exact close_up_aux_wf hM_not_assoc hAss_ht hT_card hT_aleph0 n'' ih
@@ -297,7 +297,7 @@ theorem close_up
     ∃ S : NSubring T,
       IsAExtension R S ∧
       ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) I := by
   obtain ⟨s, hs⟩ := hI_fg
   subst hs

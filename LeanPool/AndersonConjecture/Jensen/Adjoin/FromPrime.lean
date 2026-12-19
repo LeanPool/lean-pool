@@ -219,8 +219,8 @@ private theorem adjoin_from_prime_avoidance_bound (R : NSubring T)
           Cardinal.mk R.carrier := by
         apply (Cardinal.mk_biUnion_le _ _).trans
         have h_inner : ∀ (x : ↑C), Cardinal.mk ↑(⋃ (f : Polynomial R.carrier),
-            ⋃ (_ : Polynomial.map (φ x.1) f ≠ 0),
-              liftQ x.1 '' {α | (Polynomial.map (φ x.1) f).IsRoot α}) ≤
+            ⋃ (_ : Polynomial.map (φ x.val) f ≠ 0),
+              liftQ x.val '' {α | (Polynomial.map (φ x.val) f).IsRoot α}) ≤
             Cardinal.mk R.carrier := by
           intro ⟨P, hP⟩
           calc Cardinal.mk ↑(⋃ (f : Polynomial R.carrier),
