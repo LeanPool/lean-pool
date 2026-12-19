@@ -38,8 +38,23 @@ public import LeanPool.StochasticAnalysisToolkit.LocalDensityMartingale
 public import LeanPool.StochasticAnalysisToolkit.MalliavinClarkInfinite
 public import LeanPool.StochasticAnalysisToolkit.MalliavinInfinitePi
 public import LeanPool.StochasticAnalysisToolkit.MalliavinL2
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessCompensator
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessEntropy
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessExistence
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessGirsanov
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessGirsanovPoisson
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessIntegral
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessLocalMartingale
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessMarkChange
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessMarkChangeLaw
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessMartingale
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessPredictable
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessUniqueness
 public import LeanPool.StochasticAnalysisToolkit.PoissonBennett
+public import LeanPool.StochasticAnalysisToolkit.PoissonCampbellFiniteness
 public import LeanPool.StochasticAnalysisToolkit.PoissonChangeOfIntensity
+public import LeanPool.StochasticAnalysisToolkit.PoissonCompensator
+public import LeanPool.StochasticAnalysisToolkit.PoissonCompensatorSigned
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
 public import LeanPool.StochasticAnalysisToolkit.PoissonGirsanovMapping
 public import LeanPool.StochasticAnalysisToolkit.PoissonInfiniteProduct
@@ -111,7 +126,14 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `MeasureTheory.Measure.poissonLaw_withDensity_absolutelyContinuous_iff`,
   `MeasureTheory.Measure.poissonLaw_withDensity_equivalent_or_mutuallySingular`,
   `MeasureTheory.Measure.lintegral_comp_map_mul_rnDeriv_poissonLaw`,
-  `ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_clark_condExp`
+  `ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_clark_condExp`,
+  `ProbabilityTheory.MarkedPointProcess.markedSurvival_eq_expNeg`,
+  `ProbabilityTheory.MarkedPointProcess.existsUnique_mpp_markedHazard`,
+  `ProbabilityTheory.MarkedPointProcess.martingale_mppCompensatedIntegral`,
+  `ProbabilityTheory.MarkedPointProcess.ae_eq_mppCompensator_of_isCompensator`,
+  `ProbabilityTheory.MarkedPointProcess.eq_mppLaw_girsanovKernel_iff`,
+  `ProbabilityTheory.MarkedPointProcess.klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum`,
+  `ProbabilityTheory.MarkedPointProcess.exp_neg_intervalIntegral_eq`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
-MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15
+MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15, 60G44, 60G57
 -/

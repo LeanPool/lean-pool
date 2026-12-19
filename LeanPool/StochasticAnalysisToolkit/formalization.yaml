@@ -63,6 +63,19 @@ project:
     for product Bernoulli measures as a corollary of Mathlib's FKG inequality.
     They also prove Stein's characterization of the standard Gaussian law
     by the operator f' - x f on bounded smooth test functions.
+    Marked point process files construct, with the Ionescu-Tulcea theorem, the law of a marked point
+    process on [0, ∞] × E with given conditional laws of the next point, and show that the hazard
+    measures of these laws, which give the compensator, determine the law (Jacod's existence and
+    uniqueness theorem). They prove the compensator identity for predictable integrands, that the
+    compensated counting process is a local martingale and every compensated integral of an
+    integrable predictable integrand a martingale, and that the compensator is the only such random
+    measure among those given by kernels on the strata. For a hazard measure L_G without atoms,
+    G([t, ∞] × E) = exp(-L_G([0, t) × E)). Girsanov's theorem multiplies the hazard measures by a
+    predictable density; for the marked Poisson process the density solves the pathwise Doléans-Dade
+    equation, and changes of marks are covered. The relative entropy of two such laws on σ(Y_n) is
+    the sum of the expected relative entropies of the conditional laws of the next point. Supporting
+    files give the compensator of a Poisson random measure for predictable integrands and one
+    direction of Campbell's finiteness criterion.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -74,6 +87,8 @@ classification:
   - 94A17
   - 60F05
   - 60E15
+  - 60G44
+  - 60G57
 sources:
 - title: Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung
   id: https://doi.org/10.1007/BF01218878
@@ -300,6 +315,30 @@ sources:
   authors:
   - Nicolas Privault
   note: The discrete gradient and the Clark formula for Bernoulli sequences.
+- title: 'Multivariate point processes: predictable projection, Radon-Nikodym derivatives,
+    representation of martingales'
+  id: https://doi.org/10.1007/BF00536010
+  relationship: formalizes
+  authors:
+  - Jean Jacod
+  note: Proposition 3.1 (explicit compensator), Theorem 3.4 (existence and uniqueness of the law
+    with a given compensator), Theorem 2.1 (compensator identity, martingale property and
+    uniqueness of the compensator), Lemma 3.3 (structure of the natural filtration), and the
+    change of measure of Sections 4 and 5 with explicit conditional laws of the next point.
+- title: Quelques applications de la formule de changement de variables pour les semimartingales
+  id: https://doi.org/10.1007/BF00534595
+  relationship: background
+  authors:
+  - Catherine Doléans-Dade
+  note: The exponential equation, solved pathwise for the Girsanov density of a marked Poisson
+    process.
+- title: Poisson Processes
+  id: https://doi.org/10.1093/oso/9780198536932.001.0001
+  relationship: formalizes
+  authors:
+  - J. F. C. Kingman
+  note: One direction of Campbell's finiteness criterion (Section 3.2), proved from the Laplace
+    functional.
 related_formalizations:
 - name: Contributed Lean sources
   id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
@@ -365,6 +404,13 @@ status:
   - declaration: MeasureTheory.Measure.poissonLaw_withDensity_equivalent_or_mutuallySingular
   - declaration: MeasureTheory.Measure.lintegral_comp_map_mul_rnDeriv_poissonLaw
   - declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_clark_condExp
+  - declaration: ProbabilityTheory.MarkedPointProcess.markedSurvival_eq_expNeg
+  - declaration: ProbabilityTheory.MarkedPointProcess.existsUnique_mpp_markedHazard
+  - declaration: ProbabilityTheory.MarkedPointProcess.martingale_mppCompensatedIntegral
+  - declaration: ProbabilityTheory.MarkedPointProcess.ae_eq_mppCompensator_of_isCompensator
+  - declaration: ProbabilityTheory.MarkedPointProcess.eq_mppLaw_girsanovKernel_iff
+  - declaration: ProbabilityTheory.MarkedPointProcess.klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum
+  - declaration: ProbabilityTheory.MarkedPointProcess.exp_neg_intervalIntegral_eq
 automation:
   methods:
   - method: other
