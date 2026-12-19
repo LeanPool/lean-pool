@@ -873,7 +873,7 @@ private noncomputable def diamondFanLeftSpokeRealization (a : ℝ)
 private theorem diamondFanLeftSpokeRealization_baryEval (a : ℝ)
     (ha0 : -2 < a) (ha1 : a < 2) (c : ℝ) (hc : c ∈ Set.Icc (0 : ℝ) 1) :
     (diamondFanMesh a ha0 ha1).toPlaneComplex.baryEval
-        (diamondFanLeftSpokeRealization a ha0 ha1 c hc).1 =
+        (diamondFanLeftSpokeRealization a ha0 ha1 c hc).val =
       AffineMap.lineMap (planePoint (-1) 0) (planePoint 0 a) c := by
   change (∑ v : Fin 5, diamondFanSpokeWeights 0 c v • diamondFanPosition a v) = _
   ext i
@@ -941,7 +941,7 @@ private noncomputable def diamondFanRightSpokeRealization (a : ℝ)
 private theorem diamondFanRightSpokeRealization_baryEval (a : ℝ)
     (ha0 : -2 < a) (ha1 : a < 2) (c : ℝ) (hc : c ∈ Set.Icc (0 : ℝ) 1) :
     (diamondFanMesh a ha0 ha1).toPlaneComplex.baryEval
-        (diamondFanRightSpokeRealization a ha0 ha1 c hc).1 =
+        (diamondFanRightSpokeRealization a ha0 ha1 c hc).val =
       AffineMap.lineMap (planePoint 1 0) (planePoint 0 a) c := by
   change (∑ v : Fin 5, diamondFanSpokeWeights 1 c v • diamondFanPosition a v) = _
   ext i
