@@ -2329,7 +2329,7 @@ theorem partition : EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock2
 
 theorem upperSourceEq : EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock299.terms =
     EN.Certificate.ReplayResidualRows.Block299UpperMerge06Part0000.source := by
-  simp (config := { maxSteps := 1000000 }) only
+  simp only
     [partition, List.append_assoc,
     EN.Certificate.ReplayResidualRows.BlockSource299UpperRows000Count001.source,
     EN.Certificate.ReplayResidualRows.BlockSource299UpperRows001Count001.source,

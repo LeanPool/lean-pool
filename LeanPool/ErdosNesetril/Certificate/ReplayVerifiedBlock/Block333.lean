@@ -22,6 +22,7 @@ public import LeanPool.ErdosNesetril.Certificate.ReplayOrbitPairRows
 public import LeanPool.ErdosNesetril.Certificate.ReplayBlockSlices
 public import LeanPool.ErdosNesetril.Certificate.ReplaySquareRows.Block333Matrix
 public import LeanPool.ErdosNesetril.Certificate.ReplayEitherBlock
+public import LeanPool.ErdosNesetril.Certificate.ReplaySizedFlagActions
 
 /-! Check gluing witnesses and assemble the verified table for block 333. -/
 
@@ -2597,13 +2598,13 @@ def representativePages : Array (RepresentativePage block root flagsPresent) :=
     page4032, page4064, page4096, page4128, page4160, page4192, page4224, page4256, page4288,
     page4320, page4352, page4384]
 
-theorem fallbackCoordinates_eq : fallbackCoordinates = fallbackRepresentative.coordinates := rfl
+theorem fallbackCoordinates_eq : fallbackCoordinates = fallbackRepresentative.coordinates := by
+  checked_rfl
 
 
 theorem numericPages_eq : numericPages = representativePages.map (fun page => page.coordinates)
     := by
-  simp only [numericPages, representativePages, List.map_toArray, List.map_cons, List.map_nil]
-  rfl
+  checked_rfl
 
 end EN.Certificate.ReplayFlagActions.Block333
 end
@@ -4615,10 +4616,15 @@ namespace EN.Certificate.ReplayFlagActions.Block333
 
 open EN.Certificate.ReplayGluingRows.Block333 VerifiedFlagAction
 
+private theorem blockIndex_value (index : ℕ) (bound : index < 302) :
+    (blockIndex index).val = index := by
+  change index % block.flags.size = index
+  rw [flagsSize, Nat.mod_eq_of_lt bound]
+
 theorem RouteRow000Valid (j : Fin 302) (h : 0 ≤ j.val) :
     let route := (RouteRow000[j.val - 0]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 0, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 0, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 0 < 302 := @Nat.sub_lt_sub_right j.val 302 0 h j.isLt
   let k : Fin 302 := ⟨j.val - 0, hj⟩
   have he : 0 + (j.val - 0) = j.val := Nat.add_sub_of_le h
@@ -4627,12 +4633,17 @@ theorem RouteRow000Valid (j : Fin 302) (h : 0 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 0, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow000[j.val - 0]?.getD default)
+    (packedImage 1 RouteRow000Reversals (j.val - 0) == 1)
+    (blockIndex 0, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 0 (by decide)] using hk)
 theorem RouteRow006Valid (j : Fin 302) (h : 6 ≤ j.val) :
     let route := (RouteRow006[j.val - 6]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 6, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 6, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 6 < 296 := @Nat.sub_lt_sub_right j.val 302 6 h j.isLt
   let k : Fin 296 := ⟨j.val - 6, hj⟩
   have he : 6 + (j.val - 6) = j.val := Nat.add_sub_of_le h
@@ -4641,12 +4652,17 @@ theorem RouteRow006Valid (j : Fin 302) (h : 6 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 6, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow006[j.val - 6]?.getD default)
+    (packedImage 1 RouteRow006Reversals (j.val - 6) == 1)
+    (blockIndex 6, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 6 (by decide)] using hk)
 theorem RouteRow007Valid (j : Fin 302) (h : 7 ≤ j.val) :
     let route := (RouteRow007[j.val - 7]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 7, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 7, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 7 < 295 := @Nat.sub_lt_sub_right j.val 302 7 h j.isLt
   let k : Fin 295 := ⟨j.val - 7, hj⟩
   have he : 7 + (j.val - 7) = j.val := Nat.add_sub_of_le h
@@ -4655,12 +4671,17 @@ theorem RouteRow007Valid (j : Fin 302) (h : 7 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 7, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow007[j.val - 7]?.getD default)
+    (packedImage 1 RouteRow007Reversals (j.val - 7) == 1)
+    (blockIndex 7, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 7 (by decide)] using hk)
 theorem RouteRow012Valid (j : Fin 302) (h : 12 ≤ j.val) :
     let route := (RouteRow012[j.val - 12]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 12, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 12, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 12 < 290 := @Nat.sub_lt_sub_right j.val 302 12 h j.isLt
   let k : Fin 290 := ⟨j.val - 12, hj⟩
   have he : 12 + (j.val - 12) = j.val := Nat.add_sub_of_le h
@@ -4669,12 +4690,17 @@ theorem RouteRow012Valid (j : Fin 302) (h : 12 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 12, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow012[j.val - 12]?.getD default)
+    (packedImage 1 RouteRow012Reversals (j.val - 12) == 1)
+    (blockIndex 12, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 12 (by decide)] using hk)
 theorem RouteRow013Valid (j : Fin 302) (h : 13 ≤ j.val) :
     let route := (RouteRow013[j.val - 13]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 13, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 13, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 13 < 289 := @Nat.sub_lt_sub_right j.val 302 13 h j.isLt
   let k : Fin 289 := ⟨j.val - 13, hj⟩
   have he : 13 + (j.val - 13) = j.val := Nat.add_sub_of_le h
@@ -4683,12 +4709,17 @@ theorem RouteRow013Valid (j : Fin 302) (h : 13 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 13, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow013[j.val - 13]?.getD default)
+    (packedImage 1 RouteRow013Reversals (j.val - 13) == 1)
+    (blockIndex 13, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 13 (by decide)] using hk)
 theorem RouteRow014Valid (j : Fin 302) (h : 14 ≤ j.val) :
     let route := (RouteRow014[j.val - 14]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 14, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 14, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 14 < 288 := @Nat.sub_lt_sub_right j.val 302 14 h j.isLt
   let k : Fin 288 := ⟨j.val - 14, hj⟩
   have he : 14 + (j.val - 14) = j.val := Nat.add_sub_of_le h
@@ -4697,12 +4728,17 @@ theorem RouteRow014Valid (j : Fin 302) (h : 14 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 14, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow014[j.val - 14]?.getD default)
+    (packedImage 1 RouteRow014Reversals (j.val - 14) == 1)
+    (blockIndex 14, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 14 (by decide)] using hk)
 theorem RouteRow032Valid (j : Fin 302) (h : 32 ≤ j.val) :
     let route := (RouteRow032[j.val - 32]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 32, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 32, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 32 < 270 := @Nat.sub_lt_sub_right j.val 302 32 h j.isLt
   let k : Fin 270 := ⟨j.val - 32, hj⟩
   have he : 32 + (j.val - 32) = j.val := Nat.add_sub_of_le h
@@ -4711,12 +4747,17 @@ theorem RouteRow032Valid (j : Fin 302) (h : 32 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 32, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow032[j.val - 32]?.getD default)
+    (packedImage 1 RouteRow032Reversals (j.val - 32) == 1)
+    (blockIndex 32, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 32 (by decide)] using hk)
 theorem RouteRow035Valid (j : Fin 302) (h : 35 ≤ j.val) :
     let route := (RouteRow035[j.val - 35]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 35, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 35, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 35 < 267 := @Nat.sub_lt_sub_right j.val 302 35 h j.isLt
   let k : Fin 267 := ⟨j.val - 35, hj⟩
   have he : 35 + (j.val - 35) = j.val := Nat.add_sub_of_le h
@@ -4725,12 +4766,17 @@ theorem RouteRow035Valid (j : Fin 302) (h : 35 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 35, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow035[j.val - 35]?.getD default)
+    (packedImage 1 RouteRow035Reversals (j.val - 35) == 1)
+    (blockIndex 35, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 35 (by decide)] using hk)
 theorem RouteRow040Valid (j : Fin 302) (h : 40 ≤ j.val) :
     let route := (RouteRow040[j.val - 40]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 40, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 40, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 40 < 262 := @Nat.sub_lt_sub_right j.val 302 40 h j.isLt
   let k : Fin 262 := ⟨j.val - 40, hj⟩
   have he : 40 + (j.val - 40) = j.val := Nat.add_sub_of_le h
@@ -4739,12 +4785,17 @@ theorem RouteRow040Valid (j : Fin 302) (h : 40 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 40, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow040[j.val - 40]?.getD default)
+    (packedImage 1 RouteRow040Reversals (j.val - 40) == 1)
+    (blockIndex 40, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 40 (by decide)] using hk)
 theorem RouteRow041Valid (j : Fin 302) (h : 41 ≤ j.val) :
     let route := (RouteRow041[j.val - 41]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 41, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 41, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 41 < 261 := @Nat.sub_lt_sub_right j.val 302 41 h j.isLt
   let k : Fin 261 := ⟨j.val - 41, hj⟩
   have he : 41 + (j.val - 41) = j.val := Nat.add_sub_of_le h
@@ -4753,12 +4804,17 @@ theorem RouteRow041Valid (j : Fin 302) (h : 41 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 41, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow041[j.val - 41]?.getD default)
+    (packedImage 1 RouteRow041Reversals (j.val - 41) == 1)
+    (blockIndex 41, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 41 (by decide)] using hk)
 theorem RouteRow042Valid (j : Fin 302) (h : 42 ≤ j.val) :
     let route := (RouteRow042[j.val - 42]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 42, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 42, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 42 < 260 := @Nat.sub_lt_sub_right j.val 302 42 h j.isLt
   let k : Fin 260 := ⟨j.val - 42, hj⟩
   have he : 42 + (j.val - 42) = j.val := Nat.add_sub_of_le h
@@ -4767,12 +4823,17 @@ theorem RouteRow042Valid (j : Fin 302) (h : 42 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 42, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow042[j.val - 42]?.getD default)
+    (packedImage 1 RouteRow042Reversals (j.val - 42) == 1)
+    (blockIndex 42, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 42 (by decide)] using hk)
 theorem RouteRow043Valid (j : Fin 302) (h : 43 ≤ j.val) :
     let route := (RouteRow043[j.val - 43]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 43, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 43, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 43 < 259 := @Nat.sub_lt_sub_right j.val 302 43 h j.isLt
   let k : Fin 259 := ⟨j.val - 43, hj⟩
   have he : 43 + (j.val - 43) = j.val := Nat.add_sub_of_le h
@@ -4781,12 +4842,17 @@ theorem RouteRow043Valid (j : Fin 302) (h : 43 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 43, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow043[j.val - 43]?.getD default)
+    (packedImage 1 RouteRow043Reversals (j.val - 43) == 1)
+    (blockIndex 43, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 43 (by decide)] using hk)
 theorem RouteRow052Valid (j : Fin 302) (h : 52 ≤ j.val) :
     let route := (RouteRow052[j.val - 52]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 52, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 52, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 52 < 250 := @Nat.sub_lt_sub_right j.val 302 52 h j.isLt
   let k : Fin 250 := ⟨j.val - 52, hj⟩
   have he : 52 + (j.val - 52) = j.val := Nat.add_sub_of_le h
@@ -4795,12 +4861,17 @@ theorem RouteRow052Valid (j : Fin 302) (h : 52 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 52, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow052[j.val - 52]?.getD default)
+    (packedImage 1 RouteRow052Reversals (j.val - 52) == 1)
+    (blockIndex 52, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 52 (by decide)] using hk)
 theorem RouteRow053Valid (j : Fin 302) (h : 53 ≤ j.val) :
     let route := (RouteRow053[j.val - 53]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 53, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 53, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 53 < 249 := @Nat.sub_lt_sub_right j.val 302 53 h j.isLt
   let k : Fin 249 := ⟨j.val - 53, hj⟩
   have he : 53 + (j.val - 53) = j.val := Nat.add_sub_of_le h
@@ -4809,12 +4880,17 @@ theorem RouteRow053Valid (j : Fin 302) (h : 53 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 53, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow053[j.val - 53]?.getD default)
+    (packedImage 1 RouteRow053Reversals (j.val - 53) == 1)
+    (blockIndex 53, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 53 (by decide)] using hk)
 theorem RouteRow054Valid (j : Fin 302) (h : 54 ≤ j.val) :
     let route := (RouteRow054[j.val - 54]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 54, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 54, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 54 < 248 := @Nat.sub_lt_sub_right j.val 302 54 h j.isLt
   let k : Fin 248 := ⟨j.val - 54, hj⟩
   have he : 54 + (j.val - 54) = j.val := Nat.add_sub_of_le h
@@ -4823,12 +4899,17 @@ theorem RouteRow054Valid (j : Fin 302) (h : 54 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 54, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow054[j.val - 54]?.getD default)
+    (packedImage 1 RouteRow054Reversals (j.val - 54) == 1)
+    (blockIndex 54, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 54 (by decide)] using hk)
 theorem RouteRow056Valid (j : Fin 302) (h : 56 ≤ j.val) :
     let route := (RouteRow056[j.val - 56]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 56, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 56, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 56 < 246 := @Nat.sub_lt_sub_right j.val 302 56 h j.isLt
   let k : Fin 246 := ⟨j.val - 56, hj⟩
   have he : 56 + (j.val - 56) = j.val := Nat.add_sub_of_le h
@@ -4837,12 +4918,17 @@ theorem RouteRow056Valid (j : Fin 302) (h : 56 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 56, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow056[j.val - 56]?.getD default)
+    (packedImage 1 RouteRow056Reversals (j.val - 56) == 1)
+    (blockIndex 56, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 56 (by decide)] using hk)
 theorem RouteRow057Valid (j : Fin 302) (h : 57 ≤ j.val) :
     let route := (RouteRow057[j.val - 57]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 57, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 57, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 57 < 245 := @Nat.sub_lt_sub_right j.val 302 57 h j.isLt
   let k : Fin 245 := ⟨j.val - 57, hj⟩
   have he : 57 + (j.val - 57) = j.val := Nat.add_sub_of_le h
@@ -4851,12 +4937,17 @@ theorem RouteRow057Valid (j : Fin 302) (h : 57 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 57, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow057[j.val - 57]?.getD default)
+    (packedImage 1 RouteRow057Reversals (j.val - 57) == 1)
+    (blockIndex 57, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 57 (by decide)] using hk)
 theorem RouteRow058Valid (j : Fin 302) (h : 58 ≤ j.val) :
     let route := (RouteRow058[j.val - 58]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 58, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 58, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 58 < 244 := @Nat.sub_lt_sub_right j.val 302 58 h j.isLt
   let k : Fin 244 := ⟨j.val - 58, hj⟩
   have he : 58 + (j.val - 58) = j.val := Nat.add_sub_of_le h
@@ -4865,12 +4956,17 @@ theorem RouteRow058Valid (j : Fin 302) (h : 58 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 58, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow058[j.val - 58]?.getD default)
+    (packedImage 1 RouteRow058Reversals (j.val - 58) == 1)
+    (blockIndex 58, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 58 (by decide)] using hk)
 theorem RouteRow060Valid (j : Fin 302) (h : 60 ≤ j.val) :
     let route := (RouteRow060[j.val - 60]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 60, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 60, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 60 < 242 := @Nat.sub_lt_sub_right j.val 302 60 h j.isLt
   let k : Fin 242 := ⟨j.val - 60, hj⟩
   have he : 60 + (j.val - 60) = j.val := Nat.add_sub_of_le h
@@ -4879,12 +4975,17 @@ theorem RouteRow060Valid (j : Fin 302) (h : 60 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 60, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow060[j.val - 60]?.getD default)
+    (packedImage 1 RouteRow060Reversals (j.val - 60) == 1)
+    (blockIndex 60, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 60 (by decide)] using hk)
 theorem RouteRow069Valid (j : Fin 302) (h : 69 ≤ j.val) :
     let route := (RouteRow069[j.val - 69]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 69, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 69, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 69 < 233 := @Nat.sub_lt_sub_right j.val 302 69 h j.isLt
   let k : Fin 233 := ⟨j.val - 69, hj⟩
   have he : 69 + (j.val - 69) = j.val := Nat.add_sub_of_le h
@@ -4893,12 +4994,17 @@ theorem RouteRow069Valid (j : Fin 302) (h : 69 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 69, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow069[j.val - 69]?.getD default)
+    (packedImage 1 RouteRow069Reversals (j.val - 69) == 1)
+    (blockIndex 69, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 69 (by decide)] using hk)
 theorem RouteRow070Valid (j : Fin 302) (h : 70 ≤ j.val) :
     let route := (RouteRow070[j.val - 70]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 70, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 70, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 70 < 232 := @Nat.sub_lt_sub_right j.val 302 70 h j.isLt
   let k : Fin 232 := ⟨j.val - 70, hj⟩
   have he : 70 + (j.val - 70) = j.val := Nat.add_sub_of_le h
@@ -4907,12 +5013,17 @@ theorem RouteRow070Valid (j : Fin 302) (h : 70 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 70, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow070[j.val - 70]?.getD default)
+    (packedImage 1 RouteRow070Reversals (j.val - 70) == 1)
+    (blockIndex 70, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 70 (by decide)] using hk)
 theorem RouteRow072Valid (j : Fin 302) (h : 72 ≤ j.val) :
     let route := (RouteRow072[j.val - 72]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 72, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 72, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 72 < 230 := @Nat.sub_lt_sub_right j.val 302 72 h j.isLt
   let k : Fin 230 := ⟨j.val - 72, hj⟩
   have he : 72 + (j.val - 72) = j.val := Nat.add_sub_of_le h
@@ -4921,12 +5032,17 @@ theorem RouteRow072Valid (j : Fin 302) (h : 72 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 72, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow072[j.val - 72]?.getD default)
+    (packedImage 1 RouteRow072Reversals (j.val - 72) == 1)
+    (blockIndex 72, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 72 (by decide)] using hk)
 theorem RouteRow077Valid (j : Fin 302) (h : 77 ≤ j.val) :
     let route := (RouteRow077[j.val - 77]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 77, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 77, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 77 < 225 := @Nat.sub_lt_sub_right j.val 302 77 h j.isLt
   let k : Fin 225 := ⟨j.val - 77, hj⟩
   have he : 77 + (j.val - 77) = j.val := Nat.add_sub_of_le h
@@ -4935,12 +5051,17 @@ theorem RouteRow077Valid (j : Fin 302) (h : 77 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 77, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow077[j.val - 77]?.getD default)
+    (packedImage 1 RouteRow077Reversals (j.val - 77) == 1)
+    (blockIndex 77, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 77 (by decide)] using hk)
 theorem RouteRow116Valid (j : Fin 302) (h : 116 ≤ j.val) :
     let route := (RouteRow116[j.val - 116]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 116, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 116, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 116 < 186 := @Nat.sub_lt_sub_right j.val 302 116 h j.isLt
   let k : Fin 186 := ⟨j.val - 116, hj⟩
   have he : 116 + (j.val - 116) = j.val := Nat.add_sub_of_le h
@@ -4949,12 +5070,17 @@ theorem RouteRow116Valid (j : Fin 302) (h : 116 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 116, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow116[j.val - 116]?.getD default)
+    (packedImage 1 RouteRow116Reversals (j.val - 116) == 1)
+    (blockIndex 116, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 116 (by decide)] using hk)
 theorem RouteRow118Valid (j : Fin 302) (h : 118 ≤ j.val) :
     let route := (RouteRow118[j.val - 118]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 118, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 118, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 118 < 184 := @Nat.sub_lt_sub_right j.val 302 118 h j.isLt
   let k : Fin 184 := ⟨j.val - 118, hj⟩
   have he : 118 + (j.val - 118) = j.val := Nat.add_sub_of_le h
@@ -4963,12 +5089,17 @@ theorem RouteRow118Valid (j : Fin 302) (h : 118 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 118, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow118[j.val - 118]?.getD default)
+    (packedImage 1 RouteRow118Reversals (j.val - 118) == 1)
+    (blockIndex 118, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 118 (by decide)] using hk)
 theorem RouteRow122Valid (j : Fin 302) (h : 122 ≤ j.val) :
     let route := (RouteRow122[j.val - 122]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 122, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 122, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 122 < 180 := @Nat.sub_lt_sub_right j.val 302 122 h j.isLt
   let k : Fin 180 := ⟨j.val - 122, hj⟩
   have he : 122 + (j.val - 122) = j.val := Nat.add_sub_of_le h
@@ -4977,12 +5108,17 @@ theorem RouteRow122Valid (j : Fin 302) (h : 122 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 122, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow122[j.val - 122]?.getD default)
+    (packedImage 1 RouteRow122Reversals (j.val - 122) == 1)
+    (blockIndex 122, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 122 (by decide)] using hk)
 theorem RouteRow124Valid (j : Fin 302) (h : 124 ≤ j.val) :
     let route := (RouteRow124[j.val - 124]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 124, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 124, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 124 < 178 := @Nat.sub_lt_sub_right j.val 302 124 h j.isLt
   let k : Fin 178 := ⟨j.val - 124, hj⟩
   have he : 124 + (j.val - 124) = j.val := Nat.add_sub_of_le h
@@ -4991,12 +5127,17 @@ theorem RouteRow124Valid (j : Fin 302) (h : 124 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 124, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow124[j.val - 124]?.getD default)
+    (packedImage 1 RouteRow124Reversals (j.val - 124) == 1)
+    (blockIndex 124, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 124 (by decide)] using hk)
 theorem RouteRow126Valid (j : Fin 302) (h : 126 ≤ j.val) :
     let route := (RouteRow126[j.val - 126]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 126, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 126, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 126 < 176 := @Nat.sub_lt_sub_right j.val 302 126 h j.isLt
   let k : Fin 176 := ⟨j.val - 126, hj⟩
   have he : 126 + (j.val - 126) = j.val := Nat.add_sub_of_le h
@@ -5005,12 +5146,17 @@ theorem RouteRow126Valid (j : Fin 302) (h : 126 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 126, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow126[j.val - 126]?.getD default)
+    (packedImage 1 RouteRow126Reversals (j.val - 126) == 1)
+    (blockIndex 126, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 126 (by decide)] using hk)
 theorem RouteRow127Valid (j : Fin 302) (h : 127 ≤ j.val) :
     let route := (RouteRow127[j.val - 127]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 127, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 127, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 127 < 175 := @Nat.sub_lt_sub_right j.val 302 127 h j.isLt
   let k : Fin 175 := ⟨j.val - 127, hj⟩
   have he : 127 + (j.val - 127) = j.val := Nat.add_sub_of_le h
@@ -5019,12 +5165,17 @@ theorem RouteRow127Valid (j : Fin 302) (h : 127 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 127, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow127[j.val - 127]?.getD default)
+    (packedImage 1 RouteRow127Reversals (j.val - 127) == 1)
+    (blockIndex 127, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 127 (by decide)] using hk)
 theorem RouteRow128Valid (j : Fin 302) (h : 128 ≤ j.val) :
     let route := (RouteRow128[j.val - 128]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 128, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 128, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 128 < 174 := @Nat.sub_lt_sub_right j.val 302 128 h j.isLt
   let k : Fin 174 := ⟨j.val - 128, hj⟩
   have he : 128 + (j.val - 128) = j.val := Nat.add_sub_of_le h
@@ -5033,12 +5184,17 @@ theorem RouteRow128Valid (j : Fin 302) (h : 128 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 128, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow128[j.val - 128]?.getD default)
+    (packedImage 1 RouteRow128Reversals (j.val - 128) == 1)
+    (blockIndex 128, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 128 (by decide)] using hk)
 theorem RouteRow130Valid (j : Fin 302) (h : 130 ≤ j.val) :
     let route := (RouteRow130[j.val - 130]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 130, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 130, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 130 < 172 := @Nat.sub_lt_sub_right j.val 302 130 h j.isLt
   let k : Fin 172 := ⟨j.val - 130, hj⟩
   have he : 130 + (j.val - 130) = j.val := Nat.add_sub_of_le h
@@ -5047,12 +5203,17 @@ theorem RouteRow130Valid (j : Fin 302) (h : 130 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 130, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow130[j.val - 130]?.getD default)
+    (packedImage 1 RouteRow130Reversals (j.val - 130) == 1)
+    (blockIndex 130, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 130 (by decide)] using hk)
 theorem RouteRow131Valid (j : Fin 302) (h : 131 ≤ j.val) :
     let route := (RouteRow131[j.val - 131]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 131, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 131, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 131 < 171 := @Nat.sub_lt_sub_right j.val 302 131 h j.isLt
   let k : Fin 171 := ⟨j.val - 131, hj⟩
   have he : 131 + (j.val - 131) = j.val := Nat.add_sub_of_le h
@@ -5061,12 +5222,17 @@ theorem RouteRow131Valid (j : Fin 302) (h : 131 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 131, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow131[j.val - 131]?.getD default)
+    (packedImage 1 RouteRow131Reversals (j.val - 131) == 1)
+    (blockIndex 131, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 131 (by decide)] using hk)
 theorem RouteRow142Valid (j : Fin 302) (h : 142 ≤ j.val) :
     let route := (RouteRow142[j.val - 142]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 142, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 142, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 142 < 160 := @Nat.sub_lt_sub_right j.val 302 142 h j.isLt
   let k : Fin 160 := ⟨j.val - 142, hj⟩
   have he : 142 + (j.val - 142) = j.val := Nat.add_sub_of_le h
@@ -5075,12 +5241,17 @@ theorem RouteRow142Valid (j : Fin 302) (h : 142 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 142, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow142[j.val - 142]?.getD default)
+    (packedImage 1 RouteRow142Reversals (j.val - 142) == 1)
+    (blockIndex 142, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 142 (by decide)] using hk)
 theorem RouteRow144Valid (j : Fin 302) (h : 144 ≤ j.val) :
     let route := (RouteRow144[j.val - 144]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 144, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 144, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 144 < 158 := @Nat.sub_lt_sub_right j.val 302 144 h j.isLt
   let k : Fin 158 := ⟨j.val - 144, hj⟩
   have he : 144 + (j.val - 144) = j.val := Nat.add_sub_of_le h
@@ -5089,12 +5260,17 @@ theorem RouteRow144Valid (j : Fin 302) (h : 144 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 144, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow144[j.val - 144]?.getD default)
+    (packedImage 1 RouteRow144Reversals (j.val - 144) == 1)
+    (blockIndex 144, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 144 (by decide)] using hk)
 theorem RouteRow145Valid (j : Fin 302) (h : 145 ≤ j.val) :
     let route := (RouteRow145[j.val - 145]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 145, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 145, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 145 < 157 := @Nat.sub_lt_sub_right j.val 302 145 h j.isLt
   let k : Fin 157 := ⟨j.val - 145, hj⟩
   have he : 145 + (j.val - 145) = j.val := Nat.add_sub_of_le h
@@ -5103,12 +5279,17 @@ theorem RouteRow145Valid (j : Fin 302) (h : 145 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 145, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow145[j.val - 145]?.getD default)
+    (packedImage 1 RouteRow145Reversals (j.val - 145) == 1)
+    (blockIndex 145, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 145 (by decide)] using hk)
 theorem RouteRow150Valid (j : Fin 302) (h : 150 ≤ j.val) :
     let route := (RouteRow150[j.val - 150]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 150, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 150, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 150 < 152 := @Nat.sub_lt_sub_right j.val 302 150 h j.isLt
   let k : Fin 152 := ⟨j.val - 150, hj⟩
   have he : 150 + (j.val - 150) = j.val := Nat.add_sub_of_le h
@@ -5117,12 +5298,17 @@ theorem RouteRow150Valid (j : Fin 302) (h : 150 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 150, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow150[j.val - 150]?.getD default)
+    (packedImage 1 RouteRow150Reversals (j.val - 150) == 1)
+    (blockIndex 150, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 150 (by decide)] using hk)
 theorem RouteRow262Valid (j : Fin 302) (h : 262 ≤ j.val) :
     let route := (RouteRow262[j.val - 262]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 262, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 262, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 262 < 40 := @Nat.sub_lt_sub_right j.val 302 262 h j.isLt
   let k : Fin 40 := ⟨j.val - 262, hj⟩
   have he : 262 + (j.val - 262) = j.val := Nat.add_sub_of_le h
@@ -5131,12 +5317,17 @@ theorem RouteRow262Valid (j : Fin 302) (h : 262 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 262, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow262[j.val - 262]?.getD default)
+    (packedImage 1 RouteRow262Reversals (j.val - 262) == 1)
+    (blockIndex 262, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 262 (by decide)] using hk)
 theorem RouteRow268Valid (j : Fin 302) (h : 268 ≤ j.val) :
     let route := (RouteRow268[j.val - 268]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 268, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 268, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 268 < 34 := @Nat.sub_lt_sub_right j.val 302 268 h j.isLt
   let k : Fin 34 := ⟨j.val - 268, hj⟩
   have he : 268 + (j.val - 268) = j.val := Nat.add_sub_of_le h
@@ -5145,12 +5336,17 @@ theorem RouteRow268Valid (j : Fin 302) (h : 268 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 268, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow268[j.val - 268]?.getD default)
+    (packedImage 1 RouteRow268Reversals (j.val - 268) == 1)
+    (blockIndex 268, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 268 (by decide)] using hk)
 theorem RouteRow271Valid (j : Fin 302) (h : 271 ≤ j.val) :
     let route := (RouteRow271[j.val - 271]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 271, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 271, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 271 < 31 := @Nat.sub_lt_sub_right j.val 302 271 h j.isLt
   let k : Fin 31 := ⟨j.val - 271, hj⟩
   have he : 271 + (j.val - 271) = j.val := Nat.add_sub_of_le h
@@ -5159,12 +5355,17 @@ theorem RouteRow271Valid (j : Fin 302) (h : 271 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 271, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow271[j.val - 271]?.getD default)
+    (packedImage 1 RouteRow271Reversals (j.val - 271) == 1)
+    (blockIndex 271, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 271 (by decide)] using hk)
 theorem RouteRow274Valid (j : Fin 302) (h : 274 ≤ j.val) :
     let route := (RouteRow274[j.val - 274]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 274, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 274, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 274 < 28 := @Nat.sub_lt_sub_right j.val 302 274 h j.isLt
   let k : Fin 28 := ⟨j.val - 274, hj⟩
   have he : 274 + (j.val - 274) = j.val := Nat.add_sub_of_le h
@@ -5173,12 +5374,17 @@ theorem RouteRow274Valid (j : Fin 302) (h : 274 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 274, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow274[j.val - 274]?.getD default)
+    (packedImage 1 RouteRow274Reversals (j.val - 274) == 1)
+    (blockIndex 274, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 274 (by decide)] using hk)
 theorem RouteRow275Valid (j : Fin 302) (h : 275 ≤ j.val) :
     let route := (RouteRow275[j.val - 275]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 275, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 275, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 275 < 27 := @Nat.sub_lt_sub_right j.val 302 275 h j.isLt
   let k : Fin 27 := ⟨j.val - 275, hj⟩
   have he : 275 + (j.val - 275) = j.val := Nat.add_sub_of_le h
@@ -5187,12 +5393,17 @@ theorem RouteRow275Valid (j : Fin 302) (h : 275 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 275, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow275[j.val - 275]?.getD default)
+    (packedImage 1 RouteRow275Reversals (j.val - 275) == 1)
+    (blockIndex 275, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 275 (by decide)] using hk)
 theorem RouteRow278Valid (j : Fin 302) (h : 278 ≤ j.val) :
     let route := (RouteRow278[j.val - 278]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 278, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 278, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 278 < 24 := @Nat.sub_lt_sub_right j.val 302 278 h j.isLt
   let k : Fin 24 := ⟨j.val - 278, hj⟩
   have he : 278 + (j.val - 278) = j.val := Nat.add_sub_of_le h
@@ -5201,12 +5412,17 @@ theorem RouteRow278Valid (j : Fin 302) (h : 278 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 278, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow278[j.val - 278]?.getD default)
+    (packedImage 1 RouteRow278Reversals (j.val - 278) == 1)
+    (blockIndex 278, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 278 (by decide)] using hk)
 theorem RouteRow291Valid (j : Fin 302) (h : 291 ≤ j.val) :
     let route := (RouteRow291[j.val - 291]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 291, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 291, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 291 < 11 := @Nat.sub_lt_sub_right j.val 302 291 h j.isLt
   let k : Fin 11 := ⟨j.val - 291, hj⟩
   have he : 291 + (j.val - 291) = j.val := Nat.add_sub_of_le h
@@ -5215,12 +5431,17 @@ theorem RouteRow291Valid (j : Fin 302) (h : 291 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 291, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow291[j.val - 291]?.getD default)
+    (packedImage 1 RouteRow291Reversals (j.val - 291) == 1)
+    (blockIndex 291, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 291 (by decide)] using hk)
 theorem RouteRow294Valid (j : Fin 302) (h : 294 ≤ j.val) :
     let route := (RouteRow294[j.val - 294]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 294, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 294, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 294 < 8 := @Nat.sub_lt_sub_right j.val 302 294 h j.isLt
   let k : Fin 8 := ⟨j.val - 294, hj⟩
   have he : 294 + (j.val - 294) = j.val := Nat.add_sub_of_le h
@@ -5229,12 +5450,17 @@ theorem RouteRow294Valid (j : Fin 302) (h : 294 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 294, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow294[j.val - 294]?.getD default)
+    (packedImage 1 RouteRow294Reversals (j.val - 294) == 1)
+    (blockIndex 294, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 294 (by decide)] using hk)
 theorem RouteRow299Valid (j : Fin 302) (h : 299 ≤ j.val) :
     let route := (RouteRow299[j.val - 299]?).getD default
-    gluingEither (present := flagsPresent) (blockIndex 299, j) (pagedRepresentative 32
-      representativePages fallbackRepresentative route).keys := by
+    gluingEither (present := flagsPresent) (blockIndex 299, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 299 < 3 := @Nat.sub_lt_sub_right j.val 302 299 h j.isLt
   let k : Fin 3 := ⟨j.val - 299, hj⟩
   have he : 299 + (j.val - 299) = j.val := Nat.add_sub_of_le h
@@ -5243,8 +5469,13 @@ theorem RouteRow299Valid (j : Fin 302) (h : 299 ≤ j.val) :
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
   exact numericPackedEitherRoute_sound actions imageTable imageTable_eq 9 packedImages
-    packedImages_eq 32 representativePages numericPages numericPages_eq
-    fallbackRepresentative _ _ (blockIndex 299, j) hk
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages numericPages numericPages_eq
+    fallbackRepresentative
+    (RouteRow299[j.val - 299]?.getD default)
+    (packedImage 1 RouteRow299Reversals (j.val - 299) == 1)
+    (blockIndex 299, j.cast flagsSize.symm) (by
+      simpa only [Fin.val_cast, flagsSize, blockIndex_value 299 (by decide)] using hk)
 
 /-- The base row and action digits for the route of the selected flag. -/
 def firstRoute (i : Fin 302) : Fin 45 × List (Fin 2) :=
@@ -5380,36 +5611,38 @@ def firstRoute (i : Fin 302) : Fin 45 × List (Fin 2) :=
     (43, [0])) else (if i.val < 300 then (44, []) else (if i.val < 301 then (44, [0, 0]) else
     (44, [0]))))))))))
 
+local notation "baseIndex" => Fin.ofNat _
+
 /-- The base flag positions from which row routes begin. -/
 def bases (i : Fin 45) : Fin 302 :=
   (if i.val < 22 then (if i.val < 11 then (if i.val < 5 then (if i.val < 2 then (if i.val < 1
-    then blockIndex 0 else blockIndex 6) else (if i.val < 3 then blockIndex 7 else (if i.val < 4
-    then blockIndex 12 else blockIndex 13))) else (if i.val < 8 then (if i.val < 6 then
-    blockIndex 14 else (if i.val < 7 then blockIndex 32 else blockIndex 35)) else (if i.val < 9
-    then blockIndex 40 else (if i.val < 10 then blockIndex 41 else blockIndex 42)))) else (if
-    i.val < 16 then (if i.val < 13 then (if i.val < 12 then blockIndex 43 else blockIndex 52)
-    else (if i.val < 14 then blockIndex 53 else (if i.val < 15 then blockIndex 54 else
-    blockIndex 56))) else (if i.val < 19 then (if i.val < 17 then blockIndex 57 else (if i.val <
-    18 then blockIndex 58 else blockIndex 60)) else (if i.val < 20 then blockIndex 69 else (if
-    i.val < 21 then blockIndex 70 else blockIndex 72))))) else (if i.val < 33 then (if i.val <
-    27 then (if i.val < 24 then (if i.val < 23 then blockIndex 77 else blockIndex 116) else (if
-    i.val < 25 then blockIndex 118 else (if i.val < 26 then blockIndex 122 else blockIndex
-    124))) else (if i.val < 30 then (if i.val < 28 then blockIndex 126 else (if i.val < 29 then
-    blockIndex 127 else blockIndex 128)) else (if i.val < 31 then blockIndex 130 else (if i.val
-    < 32 then blockIndex 131 else blockIndex 142)))) else (if i.val < 39 then (if i.val < 36
-    then (if i.val < 34 then blockIndex 144 else (if i.val < 35 then blockIndex 145 else
-    blockIndex 150)) else (if i.val < 37 then blockIndex 262 else (if i.val < 38 then blockIndex
-    268 else blockIndex 271))) else (if i.val < 42 then (if i.val < 40 then blockIndex 274 else
-    (if i.val < 41 then blockIndex 275 else blockIndex 278)) else (if i.val < 43 then blockIndex
-    291 else (if i.val < 44 then blockIndex 294 else blockIndex 299))))))
+    then baseIndex 0 else baseIndex 6) else (if i.val < 3 then baseIndex 7 else (if i.val < 4
+    then baseIndex 12 else baseIndex 13))) else (if i.val < 8 then (if i.val < 6 then
+    baseIndex 14 else (if i.val < 7 then baseIndex 32 else baseIndex 35)) else (if i.val < 9
+    then baseIndex 40 else (if i.val < 10 then baseIndex 41 else baseIndex 42)))) else (if
+    i.val < 16 then (if i.val < 13 then (if i.val < 12 then baseIndex 43 else baseIndex 52)
+    else (if i.val < 14 then baseIndex 53 else (if i.val < 15 then baseIndex 54 else
+    baseIndex 56))) else (if i.val < 19 then (if i.val < 17 then baseIndex 57 else (if i.val <
+    18 then baseIndex 58 else baseIndex 60)) else (if i.val < 20 then baseIndex 69 else (if
+    i.val < 21 then baseIndex 70 else baseIndex 72))))) else (if i.val < 33 then (if i.val <
+    27 then (if i.val < 24 then (if i.val < 23 then baseIndex 77 else baseIndex 116) else (if
+    i.val < 25 then baseIndex 118 else (if i.val < 26 then baseIndex 122 else baseIndex
+    124))) else (if i.val < 30 then (if i.val < 28 then baseIndex 126 else (if i.val < 29 then
+    baseIndex 127 else baseIndex 128)) else (if i.val < 31 then baseIndex 130 else (if i.val
+    < 32 then baseIndex 131 else baseIndex 142)))) else (if i.val < 39 then (if i.val < 36
+    then (if i.val < 34 then baseIndex 144 else (if i.val < 35 then baseIndex 145 else
+    baseIndex 150)) else (if i.val < 37 then baseIndex 262 else (if i.val < 38 then baseIndex
+    268 else baseIndex 271))) else (if i.val < 42 then (if i.val < 40 then baseIndex 274 else
+    (if i.val < 41 then baseIndex 275 else baseIndex 278)) else (if i.val < 43 then baseIndex
+    291 else (if i.val < 44 then baseIndex 294 else baseIndex 299))))))
 
 /-- The base flag position of the selected flag's row route. -/
 def firstBase (i : Fin 302) : Fin 302 := bases (firstRoute i).1
 
 /-- The validity condition for the selected row route's first flag. -/
 abbrev firstClassCheck (i : Fin 302) : Prop :=
-  (run actions (firstRoute i).2 (i, i)).1.val = (firstBase i).val ∧ firstBase i ≤ i ∧
-    ∀ g, firstBase (replayFinImage (actions g).images i) = firstBase i
+  (sizedRun flagsSize actions (firstRoute i).2 i i).1.val = (firstBase i).val ∧ firstBase i ≤ i ∧
+    ∀ g, firstBase (sizedImage flagsSize actions g i) = firstBase i
 
 theorem firstClassPart0 : ∀ i : Fin (indexSliceWidth 302 (0 : Fin ((302 + 15) / 16))),
     firstClassCheck (indexFromSlice (0 : Fin ((302 + 15) / 16)) i) := by
@@ -5538,58 +5771,76 @@ def routeRows (i : Fin 45) : Array (Route 2) :=
 def rowRoute (a : Fin 45) (j : Fin 302) : Route 2 :=
   ((routeRows a)[j.val - (bases a).val]?).getD default
 
+private theorem rowAt (a : Fin 45) (j : Fin 302)
+    (index : ℕ) (row : Array (Route 2)) (h : bases a ≤ j)
+    (valid : index ≤ j.val →
+      gluingEither (present := flagsPresent) (blockIndex index, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative
+        (row[j.val - index]?.getD default)).keys) (bound : index < 302)
+    (hb : (bases a).cast flagsSize.symm = blockIndex index) (hr : routeRows a = row) :
+    gluingEither (present := flagsPresent) ((bases a).cast flagsSize.symm, j.cast flagsSize.symm)
+      (pagedRepresentative 32 representativePages fallbackRepresentative (rowRoute a j)).keys := by
+  have baseValue : (bases a).val = (blockIndex index).val :=
+    (Fin.val_cast flagsSize.symm (bases a)).symm.trans (congrArg Fin.val hb)
+  rw [blockIndex_value index bound] at baseValue
+  change (bases a).val ≤ j.val at h
+  unfold rowRoute
+  rw [hb, hr, baseValue]
+  exact valid (baseValue ▸ h)
+
 theorem rowKeys_eq (a : Fin 45) (j : Fin 302) (h : bases a ≤ j) :
-    gluingEither (present := flagsPresent) (bases a, j)
+    gluingEither (present := flagsPresent) ((bases a).cast flagsSize.symm, j.cast flagsSize.symm)
       (pagedRepresentative 32 representativePages fallbackRepresentative (rowRoute a j)).keys := by
   fin_cases a
-  · exact RouteRow000Valid j h
-  · exact RouteRow006Valid j h
-  · exact RouteRow007Valid j h
-  · exact RouteRow012Valid j h
-  · exact RouteRow013Valid j h
-  · exact RouteRow014Valid j h
-  · exact RouteRow032Valid j h
-  · exact RouteRow035Valid j h
-  · exact RouteRow040Valid j h
-  · exact RouteRow041Valid j h
-  · exact RouteRow042Valid j h
-  · exact RouteRow043Valid j h
-  · exact RouteRow052Valid j h
-  · exact RouteRow053Valid j h
-  · exact RouteRow054Valid j h
-  · exact RouteRow056Valid j h
-  · exact RouteRow057Valid j h
-  · exact RouteRow058Valid j h
-  · exact RouteRow060Valid j h
-  · exact RouteRow069Valid j h
-  · exact RouteRow070Valid j h
-  · exact RouteRow072Valid j h
-  · exact RouteRow077Valid j h
-  · exact RouteRow116Valid j h
-  · exact RouteRow118Valid j h
-  · exact RouteRow122Valid j h
-  · exact RouteRow124Valid j h
-  · exact RouteRow126Valid j h
-  · exact RouteRow127Valid j h
-  · exact RouteRow128Valid j h
-  · exact RouteRow130Valid j h
-  · exact RouteRow131Valid j h
-  · exact RouteRow142Valid j h
-  · exact RouteRow144Valid j h
-  · exact RouteRow145Valid j h
-  · exact RouteRow150Valid j h
-  · exact RouteRow262Valid j h
-  · exact RouteRow268Valid j h
-  · exact RouteRow271Valid j h
-  · exact RouteRow274Valid j h
-  · exact RouteRow275Valid j h
-  · exact RouteRow278Valid j h
-  · exact RouteRow291Valid j h
-  · exact RouteRow294Valid j h
-  · exact RouteRow299Valid j h
+  · exact rowAt _ _ 0 _ h (RouteRow000Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 6 _ h (RouteRow006Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 7 _ h (RouteRow007Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 12 _ h (RouteRow012Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 13 _ h (RouteRow013Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 14 _ h (RouteRow014Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 32 _ h (RouteRow032Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 35 _ h (RouteRow035Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 40 _ h (RouteRow040Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 41 _ h (RouteRow041Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 42 _ h (RouteRow042Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 43 _ h (RouteRow043Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 52 _ h (RouteRow052Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 53 _ h (RouteRow053Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 54 _ h (RouteRow054Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 56 _ h (RouteRow056Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 57 _ h (RouteRow057Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 58 _ h (RouteRow058Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 60 _ h (RouteRow060Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 69 _ h (RouteRow069Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 70 _ h (RouteRow070Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 72 _ h (RouteRow072Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 77 _ h (RouteRow077Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 116 _ h (RouteRow116Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 118 _ h (RouteRow118Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 122 _ h (RouteRow122Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 124 _ h (RouteRow124Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 126 _ h (RouteRow126Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 127 _ h (RouteRow127Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 128 _ h (RouteRow128Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 130 _ h (RouteRow130Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 131 _ h (RouteRow131Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 142 _ h (RouteRow142Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 144 _ h (RouteRow144Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 145 _ h (RouteRow145Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 150 _ h (RouteRow150Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 262 _ h (RouteRow262Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 268 _ h (RouteRow268Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 271 _ h (RouteRow271Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 274 _ h (RouteRow274Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 275 _ h (RouteRow275Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 278 _ h (RouteRow278Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 291 _ h (RouteRow291Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 294 _ h (RouteRow294Valid j) (by decide) (by checked_rfl) (by checked_rfl)
+  · exact rowAt _ _ 299 _ h (RouteRow299Valid j) (by decide) (by checked_rfl) (by checked_rfl)
 
 /-- Apply the first row route's actions to the specified column position. -/
-def firstColumn (i j : Fin 302) : Fin 302 := (run actions (firstRoute i).2 (j, j)).2
+def firstColumn (i j : Fin 302) : Fin 302 :=
+  (sizedRun flagsSize actions (firstRoute i).2 j j).2
 
 
 /-- Evaluate the same action on a column using its already verified packed images. -/
@@ -5598,12 +5849,11 @@ def fastColumn (i j : Fin 302) : Fin 302 :=
     Nat.mod_lt _ (by decide)⟩
 
 theorem fastColumn_eq (i j : Fin 302) : fastColumn i j = firstColumn i j := by
-  have h := (runPacked_eq packedImages imageTable packedImages_eq (firstRoute i).2 j j).trans
-    (runNat_eq actions imageTable imageTable_eq (firstRoute i).2 (j, j))
   apply Fin.ext
-  change (runPacked 302 9 packedImages (firstRoute i).2 (j.val, j.val)).2 % 302 = _
-  rw [h]
-  exact Nat.mod_eq_of_lt (firstColumn i j).isLt
+  change (runPacked 302 9 packedImages (firstRoute i).2 (j.val, j.val)).2 % 302 =
+    (sizedRun flagsSize actions (firstRoute i).2 j j).2.val
+  exact runPacked_column_eq_sized flagsSize actions packedImages imageTable imageTable_eq
+    packedImages_eq (firstRoute i).2 j j
 
 /-- Read the stored action route for the selected flag-pair cell. -/
 def routeAt (i j : Fin 302) : Route 2 :=
@@ -5615,18 +5865,21 @@ def keys (i j : Fin 302) : List PatternKey :=
   (pagedRepresentative 32 representativePages fallbackRepresentative (routeAt i j)).keys
 
 theorem firstCell_keys (i j : Fin 302) (h : firstBase i ≤ firstBase j) :
-    gluingEither (present := flagsPresent) (i, j)
+    gluingEither (present := flagsPresent) (i.cast flagsSize.symm, j.cast flagsSize.symm)
       (pagedRepresentative 32 representativePages fallbackRepresentative
         (rowRoute (firstRoute i).1 (firstColumn i j))).keys := by
-  have hs := run_preserves_class actions firstBase (fun g i => (firstClassAll i).2.2 g)
+  have hs := sizedRun_preserves_class flagsSize actions firstBase
+    (fun g i => (firstClassAll i).2.2 g)
     (firstRoute i).2 j
   have hleader : firstBase i ≤ firstBase (firstColumn i j) := hs ▸ h
   have heligible := hleader.trans (firstClassAll (firstColumn i j)).2.1
-  exact gluingEither_of_cell actions (firstRoute i).2 i j _ (Fin.ext (firstClassAll i).1) _
+  exact gluingEither_of_sized_cell flagsSize actions (firstRoute i).2 i j _
+    (Fin.ext (firstClassAll i).1) _
     (rowKeys_eq _ _ heligible)
 
 theorem keys_eq (i j : Fin 302) (_h : i ≤ j) :
-    gluingEither (present := flagsPresent) (i, j) (keys i j) := by
+    gluingEither (present := flagsPresent) (i.cast flagsSize.symm, j.cast flagsSize.symm)
+      (keys i j) := by
   by_cases h : firstBase i ≤ firstBase j
   · simpa only [keys, routeAt, fastColumn_eq, ite_eq_left h] using firstCell_keys i j h
   · have hs := firstCell_keys j i (le_of_not_ge h)
@@ -5643,6 +5896,8 @@ noncomputable section
 
 namespace EN.Certificate.ReplayVerifiedBlock.Block333
 
+open EN.Certificate.ReplayGluingRows.Block333 (flagsSize)
+
 
 
 /-- The root size and ordered flag specifications of this certificate block. -/
@@ -5655,7 +5910,8 @@ instance : Nonempty (Fin root.size) := ⟨⟨0, by decide +kernel⟩⟩
 
 /-- The canonical serialization keys for the specified pair of flags. -/
 def keys (i j : Fin block.flags.size) : List PatternKey :=
-    EN.Certificate.ReplayFlagActions.Block333.keys i j
+  EN.Certificate.ReplayFlagActions.Block333.keys (i.cast flagsSize)
+    (j.cast flagsSize)
 
 /-- The flags used to form the block’s rooted graph products. -/
 def flags (i : Fin block.flags.size) :
@@ -5664,8 +5920,11 @@ def flags (i : Fin block.flags.size) :
 
 theorem keys_eq (i j : Fin block.flags.size) (h : i ≤ j) :
     (flags i).replayGluing (flags j) = some (keys i j) ∨ (flags j).replayGluing (flags i) = some
-      (keys i j) :=
-  EN.Certificate.ReplayFlagActions.Block333.keys_eq i j h
+      (keys i j) := by
+  have checked := EN.Certificate.ReplayFlagActions.Block333.keys_eq
+    (i.cast flagsSize) (j.cast flagsSize) ((Fin.cast_le_cast flagsSize).2 h)
+  rw [Fin.leftInverse_cast flagsSize i, Fin.leftInverse_cast flagsSize j] at checked
+  exact checked
 
 
 theorem weightsOK : ∀ s ∈ block.squares.toList, 0 ≤ s.weight := by
@@ -5673,26 +5932,51 @@ theorem weightsOK : ∀ s ∈ block.squares.toList, 0 ≤ s.weight := by
     decide +kernel
   exact fun s hs => of_decide_eq_true (List.all_eq_true.mp h s hs)
 
+/-- Read the checked rational entry at indices of the block's flag list. -/
+noncomputable def matrixAtFlags (i j : Fin block.flags.size) : ℚ :=
+  EN.Certificate.ReplaySquareRows.Block333.matrixQ (i.cast flagsSize) (j.cast flagsSize)
+
+theorem matrixAtFlags_eq (i j : Fin block.flags.size) :
+    matrixAtFlags i j = replaySquareCoefficient block i.val j.val :=
+  VerifiedFlagAction.matrixAtFlags_eq_of_size flagsSize
+    EN.Certificate.ReplaySquareRows.Block333.matrixQ
+    (replaySquareCoefficient block) EN.Certificate.ReplaySquareRows.Block333.matrixQ_eq i j
+
 /-- The lookup table for canonical coefficients in this certificate block. -/
 def table : CoefficientTable := replayBlockTable
-    EN.Certificate.ReplaySquareRows.Block333.matrixQ (reflectUpperKeys keys)
+    matrixAtFlags (reflectUpperKeys keys)
 
 theorem table_nonneg {V : Type*} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (hD : 0 < D) (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) :
     0 ≤ evaluate table (fun K => tK K H w D) :=
-  replayBlock_nonneg_either H w D block root flags _ keys
-    EN.Certificate.ReplaySquareRows.Block333.matrixQ_eq
+  replayBlock_nonneg_either H w D block root flags matrixAtFlags keys
+    matrixAtFlags_eq
     (fun i j hij _ => keys_eq i j hij) weightsOK hD hmax hw
 
 /-- The weighted canonical terms contributed by this block or block slice. -/
-def terms : ReplayTerms := replayBlockTerms EN.Certificate.ReplaySquareRows.Block333.matrixQ
+def terms : ReplayTerms := replayBlockTerms matrixAtFlags
     (reflectUpperKeys keys)
 
 /-- Read an in-bounds slice of the coefficient terms before accumulation. -/
 def termSlice (start count : ℕ) (h : start + count ≤ block.flags.size) : ReplayTerms :=
-  replayBlockTermsSlice EN.Certificate.ReplaySquareRows.Block333.matrixQ (reflectUpperKeys keys)
+  replayBlockTermsSlice matrixAtFlags (reflectUpperKeys keys)
     start count h
+
+theorem terms_numeric : terms =
+    replayBlockTerms ReplaySquareRows.Block333.matrixQ
+      (reflectUpperKeys ReplayFlagActions.Block333.keys) :=
+  VerifiedFlagAction.replayBlockTerms_cast flagsSize
+    ReplaySquareRows.Block333.matrixQ
+    ReplayFlagActions.Block333.keys
+
+theorem termSlice_numeric (start count : ℕ) (h : start + count ≤ 302) :
+    termSlice start count (flagsSize.symm ▸ h) =
+      replayBlockTermsSlice ReplaySquareRows.Block333.matrixQ (reflectUpperKeys
+        ReplayFlagActions.Block333.keys) start count h :=
+  VerifiedFlagAction.replayBlockTermsSlice_cast flagsSize
+    ReplaySquareRows.Block333.matrixQ
+    ReplayFlagActions.Block333.keys start count h
 
 theorem termSlice_full : termSlice 0 block.flags.size (by omega) = terms :=
   replayBlockTermsSlice_full _ _

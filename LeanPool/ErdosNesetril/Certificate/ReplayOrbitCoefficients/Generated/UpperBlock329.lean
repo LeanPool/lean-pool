@@ -1317,7 +1317,10 @@ theorem keys_eq (i j : Fin 116) :
   rw [orbitKeys_eq]
   change (if i ≤ j then ReplayVerifiedBlock.Block329.keys i j else
     ReplayVerifiedBlock.Block329.keys j i) = _
-  by_cases h : i ≤ j <;> simp only [orbit, h, ↓reduceIte, readOrbit_eq] <;> rfl
+  by_cases h : i ≤ j <;>
+    simp only [orbit, h, ↓reduceIte, readOrbit_eq,
+      ReplayVerifiedBlock.Block329.keys, ReplayFlagActions.Block329.keys,
+      ReplayFlagActions.Block329.representativeAt, upperRoute, pagedRepresentative]
 
 /-- Extract an in-bounds range of coefficient rows using the flag routes. -/
 def routedSlice (start count : ℕ) (h : start + count ≤ 116) : List (ℕ × ℚ) :=

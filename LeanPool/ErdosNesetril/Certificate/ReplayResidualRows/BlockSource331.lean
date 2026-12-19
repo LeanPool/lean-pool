@@ -8055,6 +8055,203 @@ noncomputable def source : ReplayTerms := EN.Certificate.ReplayVerifiedBlock.Blo
 noncomputable def rows : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.Block331UpperMerge07Part0000.rows
 
+open EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331
+
+/- Expand the ordered rows in consecutive ranges before assembling the merge tree. -/
+private theorem partitionFrom112 :
+    termSlice 112 25 (by decide) =
+    termSlice 112 1 (by decide) ++
+    (termSlice 113 1 (by decide) ++
+    (termSlice 114 1 (by decide) ++
+    (termSlice 115 1 (by decide) ++
+    (termSlice 116 1 (by decide) ++
+    (termSlice 117 1 (by decide) ++
+    (termSlice 118 1 (by decide) ++
+    (termSlice 119 1 (by decide) ++
+    (termSlice 120 1 (by decide) ++
+    (termSlice 121 1 (by decide) ++
+    (termSlice 122 1 (by decide) ++
+    (termSlice 123 1 (by decide) ++
+    (termSlice 124 1 (by decide) ++
+    (termSlice 125 1 (by decide) ++
+    (termSlice 126 1 (by decide) ++
+    (termSlice 127 1 (by decide) ++
+    (termSlice 128 1 (by decide) ++
+    (termSlice 129 1 (by decide) ++
+    (termSlice 130 1 (by decide) ++
+    (termSlice 131 1 (by decide) ++
+    (termSlice 132 1 (by decide) ++
+    (termSlice 133 1 (by decide) ++
+    (termSlice 134 1 (by decide) ++
+    (termSlice 135 1 (by decide) ++
+    (termSlice 136 1 (by decide))))))))))))))))))))))))) := by
+  rw [termSlice_append 112 1 24 (by decide),
+    termSlice_append 113 1 23 (by decide),
+    termSlice_append 114 1 22 (by decide),
+    termSlice_append 115 1 21 (by decide),
+    termSlice_append 116 1 20 (by decide),
+    termSlice_append 117 1 19 (by decide),
+    termSlice_append 118 1 18 (by decide),
+    termSlice_append 119 1 17 (by decide),
+    termSlice_append 120 1 16 (by decide),
+    termSlice_append 121 1 15 (by decide),
+    termSlice_append 122 1 14 (by decide),
+    termSlice_append 123 1 13 (by decide),
+    termSlice_append 124 1 12 (by decide),
+    termSlice_append 125 1 11 (by decide),
+    termSlice_append 126 1 10 (by decide),
+    termSlice_append 127 1 9 (by decide),
+    termSlice_append 128 1 8 (by decide),
+    termSlice_append 129 1 7 (by decide),
+    termSlice_append 130 1 6 (by decide),
+    termSlice_append 131 1 5 (by decide),
+    termSlice_append 132 1 4 (by decide),
+    termSlice_append 133 1 3 (by decide),
+    termSlice_append 134 1 2 (by decide),
+    termSlice_append 135 1 1 (by decide)]
+
+private theorem partitionFrom056 :
+    termSlice 56 81 (by decide) =
+    termSlice 56 1 (by decide) ++
+    (termSlice 57 1 (by decide) ++
+    (termSlice 58 1 (by decide) ++
+    (termSlice 59 1 (by decide) ++
+    (termSlice 60 1 (by decide) ++
+    (termSlice 61 1 (by decide) ++
+    (termSlice 62 1 (by decide) ++
+    (termSlice 63 1 (by decide) ++
+    (termSlice 64 1 (by decide) ++
+    (termSlice 65 1 (by decide) ++
+    (termSlice 66 1 (by decide) ++
+    (termSlice 67 1 (by decide) ++
+    (termSlice 68 1 (by decide) ++
+    (termSlice 69 1 (by decide) ++
+    (termSlice 70 1 (by decide) ++
+    (termSlice 71 1 (by decide) ++
+    (termSlice 72 1 (by decide) ++
+    (termSlice 73 1 (by decide) ++
+    (termSlice 74 1 (by decide) ++
+    (termSlice 75 1 (by decide) ++
+    (termSlice 76 1 (by decide) ++
+    (termSlice 77 1 (by decide) ++
+    (termSlice 78 1 (by decide) ++
+    (termSlice 79 1 (by decide) ++
+    (termSlice 80 1 (by decide) ++
+    (termSlice 81 1 (by decide) ++
+    (termSlice 82 1 (by decide) ++
+    (termSlice 83 1 (by decide) ++
+    (termSlice 84 1 (by decide) ++
+    (termSlice 85 1 (by decide) ++
+    (termSlice 86 1 (by decide) ++
+    (termSlice 87 1 (by decide) ++
+    (termSlice 88 1 (by decide) ++
+    (termSlice 89 1 (by decide) ++
+    (termSlice 90 1 (by decide) ++
+    (termSlice 91 1 (by decide) ++
+    (termSlice 92 1 (by decide) ++
+    (termSlice 93 1 (by decide) ++
+    (termSlice 94 1 (by decide) ++
+    (termSlice 95 1 (by decide) ++
+    (termSlice 96 1 (by decide) ++
+    (termSlice 97 1 (by decide) ++
+    (termSlice 98 1 (by decide) ++
+    (termSlice 99 1 (by decide) ++
+    (termSlice 100 1 (by decide) ++
+    (termSlice 101 1 (by decide) ++
+    (termSlice 102 1 (by decide) ++
+    (termSlice 103 1 (by decide) ++
+    (termSlice 104 1 (by decide) ++
+    (termSlice 105 1 (by decide) ++
+    (termSlice 106 1 (by decide) ++
+    (termSlice 107 1 (by decide) ++
+    (termSlice 108 1 (by decide) ++
+    (termSlice 109 1 (by decide) ++
+    (termSlice 110 1 (by decide) ++
+    (termSlice 111 1 (by decide) ++
+    (termSlice 112 1 (by decide) ++
+    (termSlice 113 1 (by decide) ++
+    (termSlice 114 1 (by decide) ++
+    (termSlice 115 1 (by decide) ++
+    (termSlice 116 1 (by decide) ++
+    (termSlice 117 1 (by decide) ++
+    (termSlice 118 1 (by decide) ++
+    (termSlice 119 1 (by decide) ++
+    (termSlice 120 1 (by decide) ++
+    (termSlice 121 1 (by decide) ++
+    (termSlice 122 1 (by decide) ++
+    (termSlice 123 1 (by decide) ++
+    (termSlice 124 1 (by decide) ++
+    (termSlice 125 1 (by decide) ++
+    (termSlice 126 1 (by decide) ++
+    (termSlice 127 1 (by decide) ++
+    (termSlice 128 1 (by decide) ++
+    (termSlice 129 1 (by decide) ++
+    (termSlice 130 1 (by decide) ++
+    (termSlice 131 1 (by decide) ++
+    (termSlice 132 1 (by decide) ++
+    (termSlice 133 1 (by decide) ++
+    (termSlice 134 1 (by decide) ++
+    (termSlice 135 1 (by decide) ++
+    (termSlice 136 1 (by decide)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+      )))))))))))))))) := by
+  rw [termSlice_append 56 1 80 (by decide),
+    termSlice_append 57 1 79 (by decide),
+    termSlice_append 58 1 78 (by decide),
+    termSlice_append 59 1 77 (by decide),
+    termSlice_append 60 1 76 (by decide),
+    termSlice_append 61 1 75 (by decide),
+    termSlice_append 62 1 74 (by decide),
+    termSlice_append 63 1 73 (by decide),
+    termSlice_append 64 1 72 (by decide),
+    termSlice_append 65 1 71 (by decide),
+    termSlice_append 66 1 70 (by decide),
+    termSlice_append 67 1 69 (by decide),
+    termSlice_append 68 1 68 (by decide),
+    termSlice_append 69 1 67 (by decide),
+    termSlice_append 70 1 66 (by decide),
+    termSlice_append 71 1 65 (by decide),
+    termSlice_append 72 1 64 (by decide),
+    termSlice_append 73 1 63 (by decide),
+    termSlice_append 74 1 62 (by decide),
+    termSlice_append 75 1 61 (by decide),
+    termSlice_append 76 1 60 (by decide),
+    termSlice_append 77 1 59 (by decide),
+    termSlice_append 78 1 58 (by decide),
+    termSlice_append 79 1 57 (by decide),
+    termSlice_append 80 1 56 (by decide),
+    termSlice_append 81 1 55 (by decide),
+    termSlice_append 82 1 54 (by decide),
+    termSlice_append 83 1 53 (by decide),
+    termSlice_append 84 1 52 (by decide),
+    termSlice_append 85 1 51 (by decide),
+    termSlice_append 86 1 50 (by decide),
+    termSlice_append 87 1 49 (by decide),
+    termSlice_append 88 1 48 (by decide),
+    termSlice_append 89 1 47 (by decide),
+    termSlice_append 90 1 46 (by decide),
+    termSlice_append 91 1 45 (by decide),
+    termSlice_append 92 1 44 (by decide),
+    termSlice_append 93 1 43 (by decide),
+    termSlice_append 94 1 42 (by decide),
+    termSlice_append 95 1 41 (by decide),
+    termSlice_append 96 1 40 (by decide),
+    termSlice_append 97 1 39 (by decide),
+    termSlice_append 98 1 38 (by decide),
+    termSlice_append 99 1 37 (by decide),
+    termSlice_append 100 1 36 (by decide),
+    termSlice_append 101 1 35 (by decide),
+    termSlice_append 102 1 34 (by decide),
+    termSlice_append 103 1 33 (by decide),
+    termSlice_append 104 1 32 (by decide),
+    termSlice_append 105 1 31 (by decide),
+    termSlice_append 106 1 30 (by decide),
+    termSlice_append 107 1 29 (by decide),
+    termSlice_append 108 1 28 (by decide),
+    termSlice_append 109 1 27 (by decide),
+    termSlice_append 110 1 26 (by decide),
+    termSlice_append 111 1 25 (by decide),
+    partitionFrom112]
+
 theorem partition : EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.terms =
     EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice 0 1 (by decide) ++
     (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice 1 1 (by decide) ++
@@ -8194,561 +8391,547 @@ theorem partition : EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock3
     (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice 135 1 (by decide) ++
     (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice 136 1 (by
       decide))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-        )))))))))))))))))))))))))))))))))))))))))))))))))))))
-      := by
-  rw [← EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_full]
-  change EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice 0 137 (by
-    decide) = _
-  rw [EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 0 1 136
-    (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 1 1 135 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 2 1 134 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 3 1 133 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 4 1 132 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 5 1 131 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 6 1 130 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 7 1 129 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 8 1 128 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 9 1 127 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 10 1 126 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 11 1 125 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 12 1 124 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 13 1 123 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 14 1 122 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 15 1 121 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 16 1 120 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 17 1 119 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 18 1 118 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 19 1 117 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 20 1 116 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 21 1 115 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 22 1 114 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 23 1 113 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 24 1 112 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 25 1 111 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 26 1 110 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 27 1 109 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 28 1 108 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 29 1 107 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 30 1 106 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 31 1 105 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 32 1 104 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 33 1 103 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 34 1 102 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 35 1 101 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 36 1 100 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 37 1 99 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 38 1 98 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 39 1 97 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 40 1 96 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 41 1 95 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 42 1 94 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 43 1 93 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 44 1 92 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 45 1 91 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 46 1 90 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 47 1 89 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 48 1 88 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 49 1 87 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 50 1 86 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 51 1 85 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 52 1 84 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 53 1 83 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 54 1 82 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 55 1 81 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 56 1 80 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 57 1 79 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 58 1 78 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 59 1 77 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 60 1 76 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 61 1 75 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 62 1 74 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 63 1 73 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 64 1 72 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 65 1 71 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 66 1 70 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 67 1 69 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 68 1 68 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 69 1 67 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 70 1 66 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 71 1 65 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 72 1 64 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 73 1 63 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 74 1 62 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 75 1 61 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 76 1 60 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 77 1 59 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 78 1 58 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 79 1 57 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 80 1 56 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 81 1 55 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 82 1 54 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 83 1 53 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 84 1 52 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 85 1 51 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 86 1 50 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 87 1 49 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 88 1 48 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 89 1 47 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 90 1 46 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 91 1 45 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 92 1 44 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 93 1 43 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 94 1 42 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 95 1 41 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 96 1 40 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 97 1 39 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 98 1 38 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 99 1 37 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 100 1 36 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 101 1 35 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 102 1 34 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 103 1 33 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 104 1 32 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 105 1 31 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 106 1 30 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 107 1 29 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 108 1 28 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 109 1 27 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 110 1 26 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 111 1 25 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 112 1 24 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 113 1 23 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 114 1 22 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 115 1 21 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 116 1 20 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 117 1 19 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 118 1 18 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 119 1 17 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 120 1 16 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 121 1 15 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 122 1 14 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 123 1 13 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 124 1 12 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 125 1 11 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 126 1 10 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 127 1 9 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 128 1 8 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 129 1 7 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 130 1 6 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 131 1 5 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 132 1 4 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 133 1 3 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 134 1 2 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.termSlice_append 135 1 1 (by
-      decide)]
+        ))))))))))))))))))))))))))))))))))))))))))))))))))))) := by
+  rw [← termSlice_full]
+  rw [termSlice_append 0 1 136 (by decide),
+    termSlice_append 1 1 135 (by decide),
+    termSlice_append 2 1 134 (by decide),
+    termSlice_append 3 1 133 (by decide),
+    termSlice_append 4 1 132 (by decide),
+    termSlice_append 5 1 131 (by decide),
+    termSlice_append 6 1 130 (by decide),
+    termSlice_append 7 1 129 (by decide),
+    termSlice_append 8 1 128 (by decide),
+    termSlice_append 9 1 127 (by decide),
+    termSlice_append 10 1 126 (by decide),
+    termSlice_append 11 1 125 (by decide),
+    termSlice_append 12 1 124 (by decide),
+    termSlice_append 13 1 123 (by decide),
+    termSlice_append 14 1 122 (by decide),
+    termSlice_append 15 1 121 (by decide),
+    termSlice_append 16 1 120 (by decide),
+    termSlice_append 17 1 119 (by decide),
+    termSlice_append 18 1 118 (by decide),
+    termSlice_append 19 1 117 (by decide),
+    termSlice_append 20 1 116 (by decide),
+    termSlice_append 21 1 115 (by decide),
+    termSlice_append 22 1 114 (by decide),
+    termSlice_append 23 1 113 (by decide),
+    termSlice_append 24 1 112 (by decide),
+    termSlice_append 25 1 111 (by decide),
+    termSlice_append 26 1 110 (by decide),
+    termSlice_append 27 1 109 (by decide),
+    termSlice_append 28 1 108 (by decide),
+    termSlice_append 29 1 107 (by decide),
+    termSlice_append 30 1 106 (by decide),
+    termSlice_append 31 1 105 (by decide),
+    termSlice_append 32 1 104 (by decide),
+    termSlice_append 33 1 103 (by decide),
+    termSlice_append 34 1 102 (by decide),
+    termSlice_append 35 1 101 (by decide),
+    termSlice_append 36 1 100 (by decide),
+    termSlice_append 37 1 99 (by decide),
+    termSlice_append 38 1 98 (by decide),
+    termSlice_append 39 1 97 (by decide),
+    termSlice_append 40 1 96 (by decide),
+    termSlice_append 41 1 95 (by decide),
+    termSlice_append 42 1 94 (by decide),
+    termSlice_append 43 1 93 (by decide),
+    termSlice_append 44 1 92 (by decide),
+    termSlice_append 45 1 91 (by decide),
+    termSlice_append 46 1 90 (by decide),
+    termSlice_append 47 1 89 (by decide),
+    termSlice_append 48 1 88 (by decide),
+    termSlice_append 49 1 87 (by decide),
+    termSlice_append 50 1 86 (by decide),
+    termSlice_append 51 1 85 (by decide),
+    termSlice_append 52 1 84 (by decide),
+    termSlice_append 53 1 83 (by decide),
+    termSlice_append 54 1 82 (by decide),
+    termSlice_append 55 1 81 (by decide),
+    partitionFrom056]
+
+private theorem sourceBlock331UpperMerge03Part0000 :
+    termSlice 0 16 (by decide) = Block331UpperMerge03Part0000.source := by
+  rw [termSlice_append 0 1 15 (by decide),
+    termSlice_append 1 1 14 (by decide),
+    termSlice_append 2 1 13 (by decide),
+    termSlice_append 3 1 12 (by decide),
+    termSlice_append 4 1 11 (by decide),
+    termSlice_append 5 1 10 (by decide),
+    termSlice_append 6 1 9 (by decide),
+    termSlice_append 7 1 8 (by decide),
+    termSlice_append 8 1 7 (by decide),
+    termSlice_append 9 1 6 (by decide),
+    termSlice_append 10 1 5 (by decide),
+    termSlice_append 11 1 4 (by decide),
+    termSlice_append 12 1 3 (by decide),
+    termSlice_append 13 1 2 (by decide),
+    termSlice_append 14 1 1 (by decide)]
+  simp only [List.append_assoc,
+    Block331UpperMerge03Part0000.source,
+    Block331UpperMerge02Part0000.source,
+    Block331UpperMerge01Part0000.source,
+    Block331UpperMerge00Part0000.source,
+    BlockSource331UpperRows000Count001.source,
+    BlockSource331UpperRows001Count001.source,
+    Block331UpperMerge00Part0001.source,
+    BlockSource331UpperRows002Count001.source,
+    BlockSource331UpperRows003Count001.source,
+    Block331UpperMerge01Part0001.source,
+    Block331UpperMerge00Part0002.source,
+    BlockSource331UpperRows004Count001.source,
+    BlockSource331UpperRows005Count001.source,
+    Block331UpperMerge00Part0003.source,
+    BlockSource331UpperRows006Count001.source,
+    BlockSource331UpperRows007Count001.source,
+    Block331UpperMerge02Part0001.source,
+    Block331UpperMerge01Part0002.source,
+    Block331UpperMerge00Part0004.source,
+    BlockSource331UpperRows008Count001.source,
+    BlockSource331UpperRows009Count001.source,
+    Block331UpperMerge00Part0005.source,
+    BlockSource331UpperRows010Count001.source,
+    BlockSource331UpperRows011Count001.source,
+    Block331UpperMerge01Part0003.source,
+    Block331UpperMerge00Part0006.source,
+    BlockSource331UpperRows012Count001.source,
+    BlockSource331UpperRows013Count001.source,
+    Block331UpperMerge00Part0007.source,
+    BlockSource331UpperRows014Count001.source,
+    BlockSource331UpperRows015Count001.source]
+
+private theorem sourceBlock331UpperMerge03Part0001 :
+    termSlice 16 16 (by decide) = Block331UpperMerge03Part0001.source := by
+  rw [termSlice_append 16 1 15 (by decide),
+    termSlice_append 17 1 14 (by decide),
+    termSlice_append 18 1 13 (by decide),
+    termSlice_append 19 1 12 (by decide),
+    termSlice_append 20 1 11 (by decide),
+    termSlice_append 21 1 10 (by decide),
+    termSlice_append 22 1 9 (by decide),
+    termSlice_append 23 1 8 (by decide),
+    termSlice_append 24 1 7 (by decide),
+    termSlice_append 25 1 6 (by decide),
+    termSlice_append 26 1 5 (by decide),
+    termSlice_append 27 1 4 (by decide),
+    termSlice_append 28 1 3 (by decide),
+    termSlice_append 29 1 2 (by decide),
+    termSlice_append 30 1 1 (by decide)]
+  simp only [List.append_assoc,
+    Block331UpperMerge03Part0001.source,
+    Block331UpperMerge02Part0002.source,
+    Block331UpperMerge01Part0004.source,
+    Block331UpperMerge00Part0008.source,
+    BlockSource331UpperRows016Count001.source,
+    BlockSource331UpperRows017Count001.source,
+    Block331UpperMerge00Part0009.source,
+    BlockSource331UpperRows018Count001.source,
+    BlockSource331UpperRows019Count001.source,
+    Block331UpperMerge01Part0005.source,
+    Block331UpperMerge00Part0010.source,
+    BlockSource331UpperRows020Count001.source,
+    BlockSource331UpperRows021Count001.source,
+    Block331UpperMerge00Part0011.source,
+    BlockSource331UpperRows022Count001.source,
+    BlockSource331UpperRows023Count001.source,
+    Block331UpperMerge02Part0003.source,
+    Block331UpperMerge01Part0006.source,
+    Block331UpperMerge00Part0012.source,
+    BlockSource331UpperRows024Count001.source,
+    BlockSource331UpperRows025Count001.source,
+    Block331UpperMerge00Part0013.source,
+    BlockSource331UpperRows026Count001.source,
+    BlockSource331UpperRows027Count001.source,
+    Block331UpperMerge01Part0007.source,
+    Block331UpperMerge00Part0014.source,
+    BlockSource331UpperRows028Count001.source,
+    BlockSource331UpperRows029Count001.source,
+    Block331UpperMerge00Part0015.source,
+    BlockSource331UpperRows030Count001.source,
+    BlockSource331UpperRows031Count001.source]
+
+private theorem sourceBlock331UpperMerge04Part0000 :
+    termSlice 0 32 (by decide) = Block331UpperMerge04Part0000.source := by
+  rw [Block331UpperMerge04Part0000.source,
+    termSlice_append 0 16 16 (by decide),
+    sourceBlock331UpperMerge03Part0000, sourceBlock331UpperMerge03Part0001]
+
+private theorem sourceBlock331UpperMerge03Part0002 :
+    termSlice 32 16 (by decide) = Block331UpperMerge03Part0002.source := by
+  rw [termSlice_append 32 1 15 (by decide),
+    termSlice_append 33 1 14 (by decide),
+    termSlice_append 34 1 13 (by decide),
+    termSlice_append 35 1 12 (by decide),
+    termSlice_append 36 1 11 (by decide),
+    termSlice_append 37 1 10 (by decide),
+    termSlice_append 38 1 9 (by decide),
+    termSlice_append 39 1 8 (by decide),
+    termSlice_append 40 1 7 (by decide),
+    termSlice_append 41 1 6 (by decide),
+    termSlice_append 42 1 5 (by decide),
+    termSlice_append 43 1 4 (by decide),
+    termSlice_append 44 1 3 (by decide),
+    termSlice_append 45 1 2 (by decide),
+    termSlice_append 46 1 1 (by decide)]
+  simp only [List.append_assoc,
+    Block331UpperMerge03Part0002.source,
+    Block331UpperMerge02Part0004.source,
+    Block331UpperMerge01Part0008.source,
+    Block331UpperMerge00Part0016.source,
+    BlockSource331UpperRows032Count001.source,
+    BlockSource331UpperRows033Count001.source,
+    Block331UpperMerge00Part0017.source,
+    BlockSource331UpperRows034Count001.source,
+    BlockSource331UpperRows035Count001.source,
+    Block331UpperMerge01Part0009.source,
+    Block331UpperMerge00Part0018.source,
+    BlockSource331UpperRows036Count001.source,
+    BlockSource331UpperRows037Count001.source,
+    Block331UpperMerge00Part0019.source,
+    BlockSource331UpperRows038Count001.source,
+    BlockSource331UpperRows039Count001.source,
+    Block331UpperMerge02Part0005.source,
+    Block331UpperMerge01Part0010.source,
+    Block331UpperMerge00Part0020.source,
+    BlockSource331UpperRows040Count001.source,
+    BlockSource331UpperRows041Count001.source,
+    Block331UpperMerge00Part0021.source,
+    BlockSource331UpperRows042Count001.source,
+    BlockSource331UpperRows043Count001.source,
+    Block331UpperMerge01Part0011.source,
+    Block331UpperMerge00Part0022.source,
+    BlockSource331UpperRows044Count001.source,
+    BlockSource331UpperRows045Count001.source,
+    Block331UpperMerge00Part0023.source,
+    BlockSource331UpperRows046Count001.source,
+    BlockSource331UpperRows047Count001.source]
+
+private theorem sourceBlock331UpperMerge03Part0003 :
+    termSlice 48 16 (by decide) = Block331UpperMerge03Part0003.source := by
+  rw [termSlice_append 48 1 15 (by decide),
+    termSlice_append 49 1 14 (by decide),
+    termSlice_append 50 1 13 (by decide),
+    termSlice_append 51 1 12 (by decide),
+    termSlice_append 52 1 11 (by decide),
+    termSlice_append 53 1 10 (by decide),
+    termSlice_append 54 1 9 (by decide),
+    termSlice_append 55 1 8 (by decide),
+    termSlice_append 56 1 7 (by decide),
+    termSlice_append 57 1 6 (by decide),
+    termSlice_append 58 1 5 (by decide),
+    termSlice_append 59 1 4 (by decide),
+    termSlice_append 60 1 3 (by decide),
+    termSlice_append 61 1 2 (by decide),
+    termSlice_append 62 1 1 (by decide)]
+  simp only [List.append_assoc,
+    Block331UpperMerge03Part0003.source,
+    Block331UpperMerge02Part0006.source,
+    Block331UpperMerge01Part0012.source,
+    Block331UpperMerge00Part0024.source,
+    BlockSource331UpperRows048Count001.source,
+    BlockSource331UpperRows049Count001.source,
+    Block331UpperMerge00Part0025.source,
+    BlockSource331UpperRows050Count001.source,
+    BlockSource331UpperRows051Count001.source,
+    Block331UpperMerge01Part0013.source,
+    Block331UpperMerge00Part0026.source,
+    BlockSource331UpperRows052Count001.source,
+    BlockSource331UpperRows053Count001.source,
+    Block331UpperMerge00Part0027.source,
+    BlockSource331UpperRows054Count001.source,
+    BlockSource331UpperRows055Count001.source,
+    Block331UpperMerge02Part0007.source,
+    Block331UpperMerge01Part0014.source,
+    Block331UpperMerge00Part0028.source,
+    BlockSource331UpperRows056Count001.source,
+    BlockSource331UpperRows057Count001.source,
+    Block331UpperMerge00Part0029.source,
+    BlockSource331UpperRows058Count001.source,
+    BlockSource331UpperRows059Count001.source,
+    Block331UpperMerge01Part0015.source,
+    Block331UpperMerge00Part0030.source,
+    BlockSource331UpperRows060Count001.source,
+    BlockSource331UpperRows061Count001.source,
+    Block331UpperMerge00Part0031.source,
+    BlockSource331UpperRows062Count001.source,
+    BlockSource331UpperRows063Count001.source]
+
+private theorem sourceBlock331UpperMerge04Part0001 :
+    termSlice 32 32 (by decide) = Block331UpperMerge04Part0001.source := by
+  rw [Block331UpperMerge04Part0001.source,
+    termSlice_append 32 16 16 (by decide),
+    sourceBlock331UpperMerge03Part0002, sourceBlock331UpperMerge03Part0003]
+
+private theorem sourceBlock331UpperMerge05Part0000 :
+    termSlice 0 64 (by decide) = Block331UpperMerge05Part0000.source := by
+  rw [Block331UpperMerge05Part0000.source,
+    termSlice_append 0 32 32 (by decide),
+    sourceBlock331UpperMerge04Part0000, sourceBlock331UpperMerge04Part0001]
+
+private theorem sourceBlock331UpperMerge03Part0004 :
+    termSlice 64 16 (by decide) = Block331UpperMerge03Part0004.source := by
+  rw [termSlice_append 64 1 15 (by decide),
+    termSlice_append 65 1 14 (by decide),
+    termSlice_append 66 1 13 (by decide),
+    termSlice_append 67 1 12 (by decide),
+    termSlice_append 68 1 11 (by decide),
+    termSlice_append 69 1 10 (by decide),
+    termSlice_append 70 1 9 (by decide),
+    termSlice_append 71 1 8 (by decide),
+    termSlice_append 72 1 7 (by decide),
+    termSlice_append 73 1 6 (by decide),
+    termSlice_append 74 1 5 (by decide),
+    termSlice_append 75 1 4 (by decide),
+    termSlice_append 76 1 3 (by decide),
+    termSlice_append 77 1 2 (by decide),
+    termSlice_append 78 1 1 (by decide)]
+  simp only [List.append_assoc,
+    Block331UpperMerge03Part0004.source,
+    Block331UpperMerge02Part0008.source,
+    Block331UpperMerge01Part0016.source,
+    Block331UpperMerge00Part0032.source,
+    BlockSource331UpperRows064Count001.source,
+    BlockSource331UpperRows065Count001.source,
+    Block331UpperMerge00Part0033.source,
+    BlockSource331UpperRows066Count001.source,
+    BlockSource331UpperRows067Count001.source,
+    Block331UpperMerge01Part0017.source,
+    Block331UpperMerge00Part0034.source,
+    BlockSource331UpperRows068Count001.source,
+    BlockSource331UpperRows069Count001.source,
+    Block331UpperMerge00Part0035.source,
+    BlockSource331UpperRows070Count001.source,
+    BlockSource331UpperRows071Count001.source,
+    Block331UpperMerge02Part0009.source,
+    Block331UpperMerge01Part0018.source,
+    Block331UpperMerge00Part0036.source,
+    BlockSource331UpperRows072Count001.source,
+    BlockSource331UpperRows073Count001.source,
+    Block331UpperMerge00Part0037.source,
+    BlockSource331UpperRows074Count001.source,
+    BlockSource331UpperRows075Count001.source,
+    Block331UpperMerge01Part0019.source,
+    Block331UpperMerge00Part0038.source,
+    BlockSource331UpperRows076Count001.source,
+    BlockSource331UpperRows077Count001.source,
+    Block331UpperMerge00Part0039.source,
+    BlockSource331UpperRows078Count001.source,
+    BlockSource331UpperRows079Count001.source]
+
+private theorem sourceBlock331UpperMerge03Part0005 :
+    termSlice 80 16 (by decide) = Block331UpperMerge03Part0005.source := by
+  rw [termSlice_append 80 1 15 (by decide),
+    termSlice_append 81 1 14 (by decide),
+    termSlice_append 82 1 13 (by decide),
+    termSlice_append 83 1 12 (by decide),
+    termSlice_append 84 1 11 (by decide),
+    termSlice_append 85 1 10 (by decide),
+    termSlice_append 86 1 9 (by decide),
+    termSlice_append 87 1 8 (by decide),
+    termSlice_append 88 1 7 (by decide),
+    termSlice_append 89 1 6 (by decide),
+    termSlice_append 90 1 5 (by decide),
+    termSlice_append 91 1 4 (by decide),
+    termSlice_append 92 1 3 (by decide),
+    termSlice_append 93 1 2 (by decide),
+    termSlice_append 94 1 1 (by decide)]
+  simp only [List.append_assoc,
+    Block331UpperMerge03Part0005.source,
+    Block331UpperMerge02Part0010.source,
+    Block331UpperMerge01Part0020.source,
+    Block331UpperMerge00Part0040.source,
+    BlockSource331UpperRows080Count001.source,
+    BlockSource331UpperRows081Count001.source,
+    Block331UpperMerge00Part0041.source,
+    BlockSource331UpperRows082Count001.source,
+    BlockSource331UpperRows083Count001.source,
+    Block331UpperMerge01Part0021.source,
+    Block331UpperMerge00Part0042.source,
+    BlockSource331UpperRows084Count001.source,
+    BlockSource331UpperRows085Count001.source,
+    Block331UpperMerge00Part0043.source,
+    BlockSource331UpperRows086Count001.source,
+    BlockSource331UpperRows087Count001.source,
+    Block331UpperMerge02Part0011.source,
+    Block331UpperMerge01Part0022.source,
+    Block331UpperMerge00Part0044.source,
+    BlockSource331UpperRows088Count001.source,
+    BlockSource331UpperRows089Count001.source,
+    Block331UpperMerge00Part0045.source,
+    BlockSource331UpperRows090Count001.source,
+    BlockSource331UpperRows091Count001.source,
+    Block331UpperMerge01Part0023.source,
+    Block331UpperMerge00Part0046.source,
+    BlockSource331UpperRows092Count001.source,
+    BlockSource331UpperRows093Count001.source,
+    Block331UpperMerge00Part0047.source,
+    BlockSource331UpperRows094Count001.source,
+    BlockSource331UpperRows095Count001.source]
+
+private theorem sourceBlock331UpperMerge04Part0002 :
+    termSlice 64 32 (by decide) = Block331UpperMerge04Part0002.source := by
+  rw [Block331UpperMerge04Part0002.source,
+    termSlice_append 64 16 16 (by decide),
+    sourceBlock331UpperMerge03Part0004, sourceBlock331UpperMerge03Part0005]
+
+private theorem sourceBlock331UpperMerge03Part0006 :
+    termSlice 96 16 (by decide) = Block331UpperMerge03Part0006.source := by
+  rw [termSlice_append 96 1 15 (by decide),
+    termSlice_append 97 1 14 (by decide),
+    termSlice_append 98 1 13 (by decide),
+    termSlice_append 99 1 12 (by decide),
+    termSlice_append 100 1 11 (by decide),
+    termSlice_append 101 1 10 (by decide),
+    termSlice_append 102 1 9 (by decide),
+    termSlice_append 103 1 8 (by decide),
+    termSlice_append 104 1 7 (by decide),
+    termSlice_append 105 1 6 (by decide),
+    termSlice_append 106 1 5 (by decide),
+    termSlice_append 107 1 4 (by decide),
+    termSlice_append 108 1 3 (by decide),
+    termSlice_append 109 1 2 (by decide),
+    termSlice_append 110 1 1 (by decide)]
+  simp only [List.append_assoc,
+    Block331UpperMerge03Part0006.source,
+    Block331UpperMerge02Part0012.source,
+    Block331UpperMerge01Part0024.source,
+    Block331UpperMerge00Part0048.source,
+    BlockSource331UpperRows096Count001.source,
+    BlockSource331UpperRows097Count001.source,
+    Block331UpperMerge00Part0049.source,
+    BlockSource331UpperRows098Count001.source,
+    BlockSource331UpperRows099Count001.source,
+    Block331UpperMerge01Part0025.source,
+    Block331UpperMerge00Part0050.source,
+    BlockSource331UpperRows100Count001.source,
+    BlockSource331UpperRows101Count001.source,
+    Block331UpperMerge00Part0051.source,
+    BlockSource331UpperRows102Count001.source,
+    BlockSource331UpperRows103Count001.source,
+    Block331UpperMerge02Part0013.source,
+    Block331UpperMerge01Part0026.source,
+    Block331UpperMerge00Part0052.source,
+    BlockSource331UpperRows104Count001.source,
+    BlockSource331UpperRows105Count001.source,
+    Block331UpperMerge00Part0053.source,
+    BlockSource331UpperRows106Count001.source,
+    BlockSource331UpperRows107Count001.source,
+    Block331UpperMerge01Part0027.source,
+    Block331UpperMerge00Part0054.source,
+    BlockSource331UpperRows108Count001.source,
+    BlockSource331UpperRows109Count001.source,
+    Block331UpperMerge00Part0055.source,
+    BlockSource331UpperRows110Count001.source,
+    BlockSource331UpperRows111Count001.source]
+
+private theorem sourceBlock331UpperMerge03Part0007 :
+    termSlice 112 16 (by decide) = Block331UpperMerge03Part0007.source := by
+  rw [termSlice_append 112 1 15 (by decide),
+    termSlice_append 113 1 14 (by decide),
+    termSlice_append 114 1 13 (by decide),
+    termSlice_append 115 1 12 (by decide),
+    termSlice_append 116 1 11 (by decide),
+    termSlice_append 117 1 10 (by decide),
+    termSlice_append 118 1 9 (by decide),
+    termSlice_append 119 1 8 (by decide),
+    termSlice_append 120 1 7 (by decide),
+    termSlice_append 121 1 6 (by decide),
+    termSlice_append 122 1 5 (by decide),
+    termSlice_append 123 1 4 (by decide),
+    termSlice_append 124 1 3 (by decide),
+    termSlice_append 125 1 2 (by decide),
+    termSlice_append 126 1 1 (by decide)]
+  simp only [List.append_assoc,
+    Block331UpperMerge03Part0007.source,
+    Block331UpperMerge02Part0014.source,
+    Block331UpperMerge01Part0028.source,
+    Block331UpperMerge00Part0056.source,
+    BlockSource331UpperRows112Count001.source,
+    BlockSource331UpperRows113Count001.source,
+    Block331UpperMerge00Part0057.source,
+    BlockSource331UpperRows114Count001.source,
+    BlockSource331UpperRows115Count001.source,
+    Block331UpperMerge01Part0029.source,
+    Block331UpperMerge00Part0058.source,
+    BlockSource331UpperRows116Count001.source,
+    BlockSource331UpperRows117Count001.source,
+    Block331UpperMerge00Part0059.source,
+    BlockSource331UpperRows118Count001.source,
+    BlockSource331UpperRows119Count001.source,
+    Block331UpperMerge02Part0015.source,
+    Block331UpperMerge01Part0030.source,
+    Block331UpperMerge00Part0060.source,
+    BlockSource331UpperRows120Count001.source,
+    BlockSource331UpperRows121Count001.source,
+    Block331UpperMerge00Part0061.source,
+    BlockSource331UpperRows122Count001.source,
+    BlockSource331UpperRows123Count001.source,
+    Block331UpperMerge01Part0031.source,
+    Block331UpperMerge00Part0062.source,
+    BlockSource331UpperRows124Count001.source,
+    BlockSource331UpperRows125Count001.source,
+    Block331UpperMerge00Part0063.source,
+    BlockSource331UpperRows126Count001.source,
+    BlockSource331UpperRows127Count001.source]
+
+private theorem sourceBlock331UpperMerge04Part0003 :
+    termSlice 96 32 (by decide) = Block331UpperMerge04Part0003.source := by
+  rw [Block331UpperMerge04Part0003.source,
+    termSlice_append 96 16 16 (by decide),
+    sourceBlock331UpperMerge03Part0006, sourceBlock331UpperMerge03Part0007]
+
+private theorem sourceBlock331UpperMerge05Part0001 :
+    termSlice 64 64 (by decide) = Block331UpperMerge05Part0001.source := by
+  rw [Block331UpperMerge05Part0001.source,
+    termSlice_append 64 32 32 (by decide),
+    sourceBlock331UpperMerge04Part0002, sourceBlock331UpperMerge04Part0003]
+
+private theorem sourceBlock331UpperMerge06Part0000 :
+    termSlice 0 128 (by decide) = Block331UpperMerge06Part0000.source := by
+  rw [Block331UpperMerge06Part0000.source,
+    termSlice_append 0 64 64 (by decide),
+    sourceBlock331UpperMerge05Part0000, sourceBlock331UpperMerge05Part0001]
+
+private theorem sourceBlock331UpperMerge03Part0008 :
+    termSlice 128 9 (by decide) = Block331UpperMerge03Part0008.source := by
+  rw [termSlice_append 128 1 8 (by decide),
+    termSlice_append 129 1 7 (by decide),
+    termSlice_append 130 1 6 (by decide),
+    termSlice_append 131 1 5 (by decide),
+    termSlice_append 132 1 4 (by decide),
+    termSlice_append 133 1 3 (by decide),
+    termSlice_append 134 1 2 (by decide),
+    termSlice_append 135 1 1 (by decide)]
+  simp only [List.append_assoc,
+    Block331UpperMerge03Part0008.source,
+    Block331UpperMerge02Part0016.source,
+    Block331UpperMerge01Part0032.source,
+    Block331UpperMerge00Part0064.source,
+    BlockSource331UpperRows128Count001.source,
+    BlockSource331UpperRows129Count001.source,
+    Block331UpperMerge00Part0065.source,
+    BlockSource331UpperRows130Count001.source,
+    BlockSource331UpperRows131Count001.source,
+    Block331UpperMerge01Part0033.source,
+    Block331UpperMerge00Part0066.source,
+    BlockSource331UpperRows132Count001.source,
+    BlockSource331UpperRows133Count001.source,
+    Block331UpperMerge00Part0067.source,
+    BlockSource331UpperRows134Count001.source,
+    BlockSource331UpperRows135Count001.source,
+    BlockSource331UpperRows136Count001.source]
+
+private theorem sourceBlock331UpperMerge07Part0000 :
+    termSlice 0 137 (by decide) = Block331UpperMerge07Part0000.source := by
+  rw [Block331UpperMerge07Part0000.source,
+    termSlice_append 0 128 9 (by decide),
+    sourceBlock331UpperMerge06Part0000, sourceBlock331UpperMerge03Part0008]
 
 theorem upperSourceEq : EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock331.terms =
     EN.Certificate.ReplayResidualRows.Block331UpperMerge07Part0000.source := by
-  simp (config := { maxSteps := 1000000 }) only
-    [partition, List.append_assoc,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows000Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows001Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows002Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows003Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows004Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows005Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows006Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows007Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows008Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows009Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows010Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows011Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows012Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows013Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows014Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows015Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows016Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows017Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows018Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows019Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows020Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows021Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows022Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows023Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows024Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows025Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows026Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows027Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows028Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows029Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows030Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows031Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows032Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows033Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows034Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows035Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows036Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows037Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows038Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows039Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows040Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows041Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows042Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows043Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows044Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows045Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows046Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows047Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows048Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows049Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows050Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows051Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows052Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows053Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows054Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows055Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows056Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows057Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows058Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows059Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows060Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows061Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows062Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows063Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows064Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows065Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows066Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows067Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows068Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows069Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows070Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows071Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows072Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows073Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows074Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows075Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows076Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows077Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows078Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows079Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows080Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows081Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows082Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows083Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows084Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows085Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows086Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows087Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows088Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows089Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows090Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows091Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows092Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows093Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows094Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows095Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows096Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows097Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows098Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows099Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows100Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows101Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows102Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows103Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows104Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows105Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows106Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows107Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows108Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows109Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows110Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows111Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows112Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows113Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows114Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows115Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows116Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows117Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows118Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows119Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows120Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows121Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows122Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows123Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows124Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows125Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows126Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows127Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows128Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows129Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows130Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows131Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows132Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows133Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows134Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows135Count001.source,
-    EN.Certificate.ReplayResidualRows.BlockSource331UpperRows136Count001.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0000.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0001.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0002.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0003.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0004.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0005.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0006.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0007.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0008.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0009.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0010.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0011.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0012.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0013.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0014.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0015.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0016.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0017.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0018.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0019.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0020.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0021.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0022.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0023.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0024.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0025.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0026.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0027.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0028.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0029.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0030.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0031.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0032.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0033.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0034.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0035.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0036.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0037.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0038.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0039.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0040.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0041.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0042.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0043.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0044.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0045.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0046.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0047.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0048.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0049.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0050.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0051.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0052.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0053.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0054.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0055.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0056.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0057.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0058.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0059.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0060.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0061.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0062.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0063.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0064.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0065.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0066.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge00Part0067.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0000.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0001.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0002.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0003.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0004.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0005.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0006.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0007.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0008.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0009.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0010.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0011.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0012.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0013.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0014.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0015.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0016.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0017.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0018.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0019.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0020.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0021.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0022.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0023.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0024.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0025.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0026.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0027.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0028.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0029.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0030.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0031.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0032.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge01Part0033.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0000.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0001.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0002.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0003.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0004.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0005.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0006.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0007.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0008.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0009.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0010.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0011.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0012.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0013.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0014.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0015.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge02Part0016.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge03Part0000.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge03Part0001.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge03Part0002.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge03Part0003.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge03Part0004.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge03Part0005.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge03Part0006.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge03Part0007.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge03Part0008.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge04Part0000.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge04Part0001.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge04Part0002.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge04Part0003.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge05Part0000.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge05Part0001.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge06Part0000.source,
-    EN.Certificate.ReplayResidualRows.Block331UpperMerge07Part0000.source]
+  rw [← termSlice_full]
+  exact sourceBlock331UpperMerge07Part0000
 
 theorem checked : ReplayCoefficientsEq source rows := by
   refine

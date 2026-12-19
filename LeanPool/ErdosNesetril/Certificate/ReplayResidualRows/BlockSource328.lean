@@ -8527,7 +8527,7 @@ theorem partition : EN.Certificate.ReplayVerifiedBlock.Block328.terms =
     EN.Certificate.ReplayVerifiedBlock.Block328.termSlice_append 263 1 1 (by decide)]
 
 theorem source_eq : source = EN.Certificate.ReplayResidualRows.Block328Merge08Part0000.source := by
-  simp (config := { maxSteps := 1000000 }) only
+  simp only
     [source, partition, List.append_assoc,
     EN.Certificate.ReplayResidualRows.BlockSource328Rows000Count001.source,
     EN.Certificate.ReplayResidualRows.BlockSource328Rows001Count001.source,

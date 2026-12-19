@@ -12,6 +12,7 @@ meta import LeanPool.ErdosNesetril.Replay.KernelRfl
 public import LeanPool.ErdosNesetril.Certificate.ReplayOrbitCoefficients
 public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block337
 public import LeanPool.ErdosNesetril.Certificate.ReplayOrbitCoefficients.Upper
+public import LeanPool.ErdosNesetril.Certificate.ReplayGluingRows.Block337.FlagData
 
 /-! Check coefficients aggregated over the orbits of flag representatives for block 337. -/
 
@@ -5627,11 +5628,14 @@ def orbit (i j : Fin 265) : ℕ :=
   if i ≤ j then readUpper i j else readUpper j i
 
 theorem keys_eq (i j : Fin 265) :
-    reflectUpperKeys ReplayVerifiedBlock.Block337.keys i j = orbitKeys (orbit i j) := by
+    reflectUpperKeys ReplayFlagActions.Block337.keys i j = orbitKeys (orbit i j) := by
   rw [orbitKeys_eq]
-  change (if i ≤ j then ReplayVerifiedBlock.Block337.keys i j else
-    ReplayVerifiedBlock.Block337.keys j i) = _
-  by_cases h : i ≤ j <;> simp only [orbit, h, ↓reduceIte, readUpper_eq] <;> rfl
+  change (if i ≤ j then ReplayFlagActions.Block337.keys i j else
+    ReplayFlagActions.Block337.keys j i) = _
+  by_cases h : i ≤ j <;>
+    simp only [orbit, h, ↓reduceIte, readUpper_eq,
+      ReplayFlagActions.Block337.keys,
+      upperRoute, pagedRepresentative]
 
 /-- Extract an in-bounds range of coefficient rows using the flag routes. -/
 def routedSlice (start count : ℕ) (h : start + count ≤ 265) : List (ℕ × ℚ) :=
@@ -5639,11 +5643,10 @@ def routedSlice (start count : ℕ) (h : start + count ≤ 265) : List (ℕ × �
 
 theorem expand_routedSlice (start count : ℕ) (h : start + count ≤ 265) :
     expandOrbitTerms orbitKeys (routedSlice start count h) =
-      ReplayVerifiedBlock.Block337.termSlice start count h := by
-  change expandOrbitTerms orbitKeys (routedSlice start count h) =
-    replayBlockTermsSlice ReplaySquareRows.Block337.matrixQ (reflectUpperKeys
-      ReplayVerifiedBlock.Block337.keys) start count h
-  rw [routedSlice, expandOrbitTerms_slice]
+      ReplayVerifiedBlock.Block337.termSlice start count
+        (ReplayGluingRows.Block337.flagsSize.symm ▸ h) := by
+  rw [ReplayVerifiedBlock.Block337.termSlice_numeric start count h, routedSlice,
+    expandOrbitTerms_slice]
   congr 1
   funext i j
   exact (keys_eq i j).symm
@@ -5688,24 +5691,24 @@ theorem termSlice_append (start count rest : ℕ) (h : start + (count + rest) �
     count rest h
 
 theorem terms_eq : terms = UpperOrbit.upperTerms ReplaySquareRows.Block337.matrixQ
-    ReplayVerifiedBlock.Block337.keys := by
+    ReplayFlagActions.Block337.keys := by
   apply UpperOrbit.expandUpperSlice_full
   intro i j h
   have hroute := EN.Certificate.ReplayOrbitCoefficients.Generated.Block337.keys_eq i j
-  change (if i ≤ j then ReplayVerifiedBlock.Block337.keys i j else
-    ReplayVerifiedBlock.Block337.keys j i) =
+  change (if i ≤ j then ReplayFlagActions.Block337.keys i j else
+    ReplayFlagActions.Block337.keys j i) =
     orbitKeys (orbit i j) at hroute
   rw [ite_eq_left h] at hroute
   exact hroute
 
 theorem originalCoefficients : ReplayCoefficientsEq ReplayVerifiedBlock.Block337.terms terms := by
-  rw [terms_eq]
+  rw [ReplayVerifiedBlock.Block337.terms_numeric, terms_eq]
   exact UpperOrbit.coefficientsEq _ _ (fun i j => by
     rw [ReplaySquareRows.Block337.matrixQ_eq, ReplaySquareRows.Block337.matrixQ_eq,
       replaySquareCoefficient_comm])
 
 theorem originalKeys : ReplaySameKeys ReplayVerifiedBlock.Block337.terms terms := by
-  rw [terms_eq]
+  rw [ReplayVerifiedBlock.Block337.terms_numeric, terms_eq]
   exact UpperOrbit.sameKeys _ _
 
 end EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock337

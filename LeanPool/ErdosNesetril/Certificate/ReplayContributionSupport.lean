@@ -116,7 +116,7 @@ private theorem replayWitnessKeys_mem (targets : Array PatternKey)
       | some key =>
         by_cases hm : replayRelabelMatches n raw key p = true
         · cases ht : replayGluingWithWitnesses targets inputs ws with
-          | none => simp [he, hm, ht] at h
+          | none => simp [he, ht] at h
           | some tail =>
             have hkeys : key :: tail = keys := by simpa [he, hm, ht] using h
             rw [← hkeys]

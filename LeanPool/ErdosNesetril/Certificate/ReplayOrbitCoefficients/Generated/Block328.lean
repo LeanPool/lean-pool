@@ -12,6 +12,7 @@ meta import LeanPool.ErdosNesetril.Replay.KernelRfl
 
 public import LeanPool.ErdosNesetril.Certificate.ReplayOrbitCoefficients
 public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block328
+public import LeanPool.ErdosNesetril.Certificate.ReplayGluingRows.Block328.FlagData
 
 /-! Check coefficients aggregated over the orbits of flag representatives for block 328. -/
 
@@ -5100,11 +5101,14 @@ def orbit (i j : Fin 265) : ℕ :=
   if i ≤ j then readUpper i j else readUpper j i
 
 theorem keys_eq (i j : Fin 265) :
-    reflectUpperKeys ReplayVerifiedBlock.Block328.keys i j = orbitKeys (orbit i j) := by
+    reflectUpperKeys ReplayFlagActions.Block328.keys i j = orbitKeys (orbit i j) := by
   rw [orbitKeys_eq]
-  change (if i ≤ j then ReplayVerifiedBlock.Block328.keys i j else
-    ReplayVerifiedBlock.Block328.keys j i) = _
-  by_cases h : i ≤ j <;> simp only [orbit, h, ↓reduceIte, readUpper_eq] <;> rfl
+  change (if i ≤ j then ReplayFlagActions.Block328.keys i j else
+    ReplayFlagActions.Block328.keys j i) = _
+  by_cases h : i ≤ j <;>
+    simp only [orbit, h, ↓reduceIte, readUpper_eq,
+      ReplayFlagActions.Block328.keys,
+      upperRoute, pagedRepresentative]
 
 /-- Extract an in-bounds range of coefficient rows using the flag routes. -/
 def routedSlice (start count : ℕ) (h : start + count ≤ 265) : List (ℕ × ℚ) :=
@@ -5112,11 +5116,10 @@ def routedSlice (start count : ℕ) (h : start + count ≤ 265) : List (ℕ × �
 
 theorem expand_routedSlice (start count : ℕ) (h : start + count ≤ 265) :
     expandOrbitTerms orbitKeys (routedSlice start count h) =
-      ReplayVerifiedBlock.Block328.termSlice start count h := by
-  change expandOrbitTerms orbitKeys (routedSlice start count h) =
-    replayBlockTermsSlice ReplaySquareRows.Block328.matrixQ (reflectUpperKeys
-      ReplayVerifiedBlock.Block328.keys) start count h
-  rw [routedSlice, expandOrbitTerms_slice]
+      ReplayVerifiedBlock.Block328.termSlice start count
+        (ReplayGluingRows.Block328.flagsSize.symm ▸ h) := by
+  rw [ReplayVerifiedBlock.Block328.termSlice_numeric start count h, routedSlice,
+    expandOrbitTerms_slice]
   congr 1
   funext i j
   exact (keys_eq i j).symm

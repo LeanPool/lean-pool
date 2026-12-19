@@ -19,7 +19,6 @@ public import LeanPool.ErdosNesetril.Certificate.ReplayCertifiedSupport.Block320
 public import LeanPool.ErdosNesetril.Certificate.ReplayCertifiedSupport.Block326
 public import LeanPool.ErdosNesetril.Certificate.ReplayCertifiedSupport.Block338
 public import LeanPool.ErdosNesetril.Certificate.ReplayCertifiedSupport.Block346
-public import LeanPool.ErdosNesetril.Main
 public import LeanPool.ErdosNesetril.Certificate.ReplayResidualRows.AssemblyComposedSource
 public import LeanPool.ErdosNesetril.Certificate.ReplayResidualRows.AssemblyComposedDegree
 public import LeanPool.ErdosNesetril.Certificate.ReplayCertifiedSupport.Objective

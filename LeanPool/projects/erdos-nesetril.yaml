@@ -50,8 +50,10 @@ main_results:
   source_ref: Theorem 1.3
 - declaration: EN.mainInequality
   informal: >-
-    The weighted loss bound with explicit positive slack holds for all
-    nonzero nonnegative edge weightings and positive integral degree bounds.
+    The weighted loss bound holds for all nonzero nonnegative edge weightings
+    and positive integral degree bounds. Its saving is a positive coefficient
+    times the total density of patterns outside P5 and vanishes when that
+    density is zero.
   source_ref: Proposition 3.6 in the released paper
 msc:
 - 05C15

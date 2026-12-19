@@ -428,8 +428,8 @@ namespace EN.Certificate.ReplayCertifiedSupport.Block316
 open EN.Certificate.ReplayVerifiedBlock.Block316
 
 theorem canonical : ReplayCanonicalSupport terms :=
-  replayBlockTerms_canonical_either block root flags _ keys
-    EN.Certificate.ReplaySquareRows.Block316.matrixQ_eq
+  replayBlockTerms_canonical_either block root flags matrixAtFlags keys
+    matrixAtFlags_eq
     (fun i j h _ => keys_eq i j h)
 
 end EN.Certificate.ReplayCertifiedSupport.Block316

@@ -40,8 +40,8 @@ namespace EN.Certificate.ReplayCertifiedSupport.Block339
 open EN.Certificate.ReplayVerifiedBlock.Block339
 
 theorem canonical : ReplayCanonicalSupport terms :=
-  replayBlockTerms_canonical_either block root flags _ keys
-    EN.Certificate.ReplaySquareRows.Block339.matrixQ_eq
+  replayBlockTerms_canonical_either block root flags matrixAtFlags keys
+    matrixAtFlags_eq
     (fun i j h _ => keys_eq i j h)
 
 end EN.Certificate.ReplayCertifiedSupport.Block339
@@ -66,8 +66,8 @@ namespace EN.Certificate.ReplayCertifiedSupport.Block341
 open EN.Certificate.ReplayVerifiedBlock.Block341
 
 theorem canonical : ReplayCanonicalSupport terms :=
-  replayBlockTerms_canonical_either block root flags _ keys
-    EN.Certificate.ReplaySquareRows.Block341.matrixQ_eq
+  replayBlockTerms_canonical_either block root flags matrixAtFlags keys
+    matrixAtFlags_eq
     (fun i j h _ => keys_eq i j h)
 
 end EN.Certificate.ReplayCertifiedSupport.Block341
@@ -79,8 +79,8 @@ namespace EN.Certificate.ReplayCertifiedSupport.Block342
 open EN.Certificate.ReplayVerifiedBlock.Block342
 
 theorem canonical : ReplayCanonicalSupport terms :=
-  replayBlockTerms_canonical_either block root flags _ keys
-    EN.Certificate.ReplaySquareRows.Block342.matrixQ_eq
+  replayBlockTerms_canonical_either block root flags matrixAtFlags keys
+    matrixAtFlags_eq
     (fun i j h _ => keys_eq i j h)
 
 end EN.Certificate.ReplayCertifiedSupport.Block342
@@ -92,8 +92,8 @@ namespace EN.Certificate.ReplayCertifiedSupport.Block343
 open EN.Certificate.ReplayVerifiedBlock.Block343
 
 theorem canonical : ReplayCanonicalSupport terms :=
-  replayBlockTerms_canonical_either block root flags _ keys
-    EN.Certificate.ReplaySquareRows.Block343.matrixQ_eq
+  replayBlockTerms_canonical_either block root flags matrixAtFlags keys
+    matrixAtFlags_eq
     (fun i j h _ => keys_eq i j h)
 
 end EN.Certificate.ReplayCertifiedSupport.Block343
@@ -105,8 +105,8 @@ namespace EN.Certificate.ReplayCertifiedSupport.Block344
 open EN.Certificate.ReplayVerifiedBlock.Block344
 
 theorem canonical : ReplayCanonicalSupport terms :=
-  replayBlockTerms_canonical_upper block root flags _ keys
-    EN.Certificate.ReplaySquareRows.Block344.matrixQ_eq
+  replayBlockTerms_canonical_upper block root flags matrixAtFlags keys
+    matrixAtFlags_eq
     (fun i j h _ => keys_eq i j h)
 
 end EN.Certificate.ReplayCertifiedSupport.Block344
@@ -118,8 +118,8 @@ namespace EN.Certificate.ReplayCertifiedSupport.Block345
 open EN.Certificate.ReplayVerifiedBlock.Block345
 
 theorem canonical : ReplayCanonicalSupport terms :=
-  replayBlockTerms_canonical_upper block root flags _ keys
-    EN.Certificate.ReplaySquareRows.Block345.matrixQ_eq
+  replayBlockTerms_canonical_upper block root flags matrixAtFlags keys
+    matrixAtFlags_eq
     (fun i j h _ => keys_eq i j h)
 
 end EN.Certificate.ReplayCertifiedSupport.Block345
