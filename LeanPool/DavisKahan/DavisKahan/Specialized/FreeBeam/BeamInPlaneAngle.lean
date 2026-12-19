@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, Claude Opus 5
 -/
+-- Modified for Lean Pool.
+
 module
 
 
@@ -501,10 +503,18 @@ theorem schur_gap_bound_of_sum_nonpos {βp γ ε d₁ d₂ C S : ℝ} (hC : 0 < 
     γ ^ 2 * (d₁ + d₂) ≤ 10 * βp * (d₁ * d₂) := by
   have h5 : 30 * βp * (d₁ * d₂ * C) = (d₁ + d₂) * (30 * βp * S) := by rw [hprod]; ring
   have h6 : (d₁ + d₂) * (C * ε ^ 2) ≤ (d₁ + d₂) * (30 * βp * S) := by
-    nlinarith [mul_nonneg (neg_nonneg.2 hsum) (sub_nonneg.2 hSb)]
+    exact mul_le_mul_of_nonpos_left hSb hsum
   have h7 : (d₁ + d₂) * (C * ε ^ 2) = 3 * ((d₁ + d₂) * (C * γ ^ 2)) := by rw [hεγ]; ring
   have hkey : (γ ^ 2 * (d₁ + d₂)) * C ≤ (10 * βp * (d₁ * d₂)) * C := by linarith
   exact le_of_mul_le_mul_right hkey hC
+private theorem norm_centeredAffineLp_trialOne : ‖centeredAffineLp trialOne‖ = 1 :=
+  (sq_eq_sq₀ (norm_nonneg _) zero_le_one).mp (by
+    simpa only [one_pow] using beamTrial_orthonormal.1)
+
+private theorem norm_centeredAffineLp_trialTwo : ‖centeredAffineLp trialTwo‖ = 1 :=
+  (sq_eq_sq₀ (norm_nonneg _) zero_le_one).mp (by
+    simpa only [one_pow] using beamTrial_orthonormal.2.1)
+
 /-- **The individual eigenvector angle bound for the genuine perturbed beam.**
 
 Which Ritz vector the eigenvector is near is decided by the position of the
@@ -553,12 +563,8 @@ theorem beam_individual_angle_le (ε : ℝ) (hε : 0 < ε) {f : BeamL2} {lam : �
       unfold orthogonalResidualSingularValue tanEtaCoefficient
       rw [abs_of_nonneg hε0]; ring
     rwa [hσ] at h
-  have hone : ‖centeredAffineLp trialOne‖ = 1 := by
-    obtain ⟨n1, -, -⟩ := beamTrial_orthonormal
-    nlinarith [norm_nonneg (centeredAffineLp trialOne)]
-  have htwo : ‖centeredAffineLp trialTwo‖ = 1 := by
-    obtain ⟨-, n2, -⟩ := beamTrial_orthonormal
-    nlinarith [norm_nonneg (centeredAffineLp trialTwo)]
+  have hone := norm_centeredAffineLp_trialOne
+  have htwo := norm_centeredAffineLp_trialTwo
   by_cases hd1 : 0 ≤ ritzLow ε - lam
   · -- the eigenvalue is at or below the lower Ritz value: pair with the first Ritz vector
     have hd2 : 0 < ritzHigh ε - lam := by linarith
@@ -775,12 +781,8 @@ theorem beamLowEigenvector_ritz_pairing (ε : ℝ) (hε : 0 < ε) (hε100 : ε <
         ≤ Real.sqrt 7 / 10 * ε / (500 - beamLowEigenvalue ε hε.le hε100 j)
       ∧ Real.arccos ‖⟪centeredAffineLp trialTwo, beamLowEigenvector ε hε.le hε100 k⟫_ℂ‖
         ≤ Real.sqrt 7 / 10 * ε / (500 - beamLowEigenvalue ε hε.le hε100 k) := by
-  have hone : ‖centeredAffineLp trialOne‖ = 1 := by
-    obtain ⟨n1, -, -⟩ := beamTrial_orthonormal
-    nlinarith [norm_nonneg (centeredAffineLp trialOne)]
-  have htwo : ‖centeredAffineLp trialTwo‖ = 1 := by
-    obtain ⟨-, n2, -⟩ := beamTrial_orthonormal
-    nlinarith [norm_nonneg (centeredAffineLp trialTwo)]
+  have hone := norm_centeredAffineLp_trialOne
+  have htwo := norm_centeredAffineLp_trialTwo
   have hb : ∀ i : Fin 2, Real.sqrt 7 / 10 * ε / (500 - beamLowEigenvalue ε hε.le hε100 i)
       < Real.pi / 4 := by
     intro i
