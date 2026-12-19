@@ -74,9 +74,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.BlockSource227.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.BlockSource226.rows.length +
@@ -1711,9 +1709,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.BlockSource234.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.BlockSource233.rows.length +

@@ -69,9 +69,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.BlockSource118.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.BlockSource117.rows.length +
@@ -148,9 +146,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.BlockSource120.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.BlockSource119.rows.length +
@@ -379,9 +375,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.BlockSource125.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.BlockSource124.rows.length +
@@ -491,9 +485,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.BlockSource127.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.BlockSource126.rows.length +
@@ -530,9 +522,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.BlockSource129.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.BlockSource128.rows.length +
@@ -569,9 +559,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.Merge00Part0775.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.Merge00Part0774.rows.length +
@@ -938,9 +926,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.BlockSource134.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.BlockSource133.rows.length +
@@ -977,9 +963,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.BlockSource136.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.BlockSource135.rows.length +
@@ -1016,9 +1000,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.Merge00Part0779.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.Merge00Part0778.rows.length +

@@ -70,9 +70,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.BlockSource080.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.BlockSource079.rows.length +
@@ -2639,9 +2637,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.BlockSource083.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.BlockSource082.rows.length +
@@ -2678,9 +2674,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.BlockSource085.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.BlockSource084.rows.length +
@@ -2717,9 +2711,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.BlockSource087.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.BlockSource086.rows.length +
@@ -2756,9 +2748,7 @@ noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.Merge00Part0731.source
 
 /-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := [
-
-]
+noncomputable def rows : ReplayTerms := []
 
 theorem rowsMatch : mergeCollected replayPatternDescending
     (EN.Certificate.ReplayResidualRows.Merge00Part0730.rows.length +
