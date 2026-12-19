@@ -330,13 +330,13 @@ theorem baseCoordCLM_testFunction_apply_ae
     (φ : TestFunctionOn n Ω) :
     (baseCoordCLM (n := n) (Ω := Ω)
         (testFunctionToH10 (n := n) (Ω := Ω) φ) : ℝ^n → ℝ) =ᵐ[
-      domainMeasure n Ω] φ.1.toFun := by
+      domainMeasure n Ω] φ.val.toFun := by
   rw [baseCoordCLM_apply, testFunctionToH10_coe]
   simpa [testFunctionToH1,
     GraphSpace.baseIndex_toList, iteratedPartialDeriv] using
     (mkWkpSpaceOnOfContDiff_apply_ae
       (n := n) (k := 1) (p := (2 : ℝ≥0∞)) (Ω := Ω)
-      φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport
+      φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport
       (baseIndex n 1))
 
 /-- A derivative coordinate of a canonical smooth test function is represented by the
@@ -346,13 +346,13 @@ theorem derivCoordCLM_testFunction_apply_ae
     (derivCoordCLM (n := n) (Ω := Ω) i
         (testFunctionToH10 (n := n) (Ω := Ω) φ) : ℝ^n → ℝ) =ᵐ[
       domainMeasure n Ω]
-      fun x ↦ (∂[i] φ.1.toFun) x := by
+      fun x ↦ (∂[i] φ.val.toFun) x := by
   rw [derivCoordCLM_apply, testFunctionToH10_coe]
   simpa [testFunctionToH1,
     GraphSpace.singleDerivIndex_toList, iteratedPartialDeriv] using
     (mkWkpSpaceOnOfContDiff_apply_ae
       (n := n) (k := 1) (p := (2 : ℝ≥0∞)) (Ω := Ω)
-      φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport
+      φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport
       (singleDerivIndex (n := n) i))
 
 /-- A derivative-coordinate inner product against a smooth test function is the integral of
@@ -363,7 +363,7 @@ theorem inner_deriv_testFunction_eq_integral
       derivCoordCLM (n := n) (Ω := Ω) i
         (testFunctionToH10 (n := n) (Ω := Ω) φ)⟫_ℝ =
       ∫ x, (derivCoordCLM (n := n) (Ω := Ω) i u :
-          ℝ^n → ℝ) x * (∂[i] φ.1.toFun) x
+          ℝ^n → ℝ) x * (∂[i] φ.val.toFun) x
         ∂domainMeasure n Ω := by
   rw [MeasureTheory.L2.inner_def]
   apply integral_congr_ae
@@ -378,7 +378,7 @@ theorem inner_base_testFunction_eq_integral
     (f : DerivLp n 2 Ω) (φ : TestFunctionOn n Ω) :
     ⟪f, baseCoordCLM (n := n) (Ω := Ω)
       (testFunctionToH10 (n := n) (Ω := Ω) φ)⟫_ℝ =
-      ∫ x, (f : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n Ω := by
+      ∫ x, (f : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n Ω := by
   rw [MeasureTheory.L2.inner_def]
   apply integral_congr_ae
   filter_upwards [baseCoordCLM_testFunction_apply_ae

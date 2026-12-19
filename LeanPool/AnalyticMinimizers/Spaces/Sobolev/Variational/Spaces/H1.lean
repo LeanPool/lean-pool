@@ -85,7 +85,7 @@ scoped[Sobolev] notation "H¹(" "ℝ^" n ")" =>
 /-- A test function with support in `Ω` gives an element of `H¹(Ω)`. -/
 noncomputable def testFunctionToH1 (φΩ : TestFunctionOn n Ω) : H¹(Ω) :=
   mkWkpSpaceOnOfContDiff (n := n) (k := 1) (p := 2) (Ω := Ω)
-    φΩ.1.toFun φΩ.1.contDiff φΩ.1.hasCompactSupport
+    φΩ.val.toFun φΩ.val.contDiff φΩ.val.hasCompactSupport
 
 /-- The linear map sending `C_c^∞(Ω)` test functions to `H¹(Ω)` by choosing classical derivatives
 as weak derivatives. -/
@@ -110,7 +110,7 @@ theorem norm_testFunctionToH1_coordinate_eq_eLpNorm_toReal
     ‖((testFunctionToH1 (n := n) (Ω := Ω) φΩ :
         WkpAmbientOn n 1 2 Ω) a)‖ =
       ENNReal.toReal (MeasureTheory.eLpNorm
-        (fun x ↦ iteratedPartialDeriv (n := n) a.toList φΩ.1.toFun x)
+        (fun x ↦ iteratedPartialDeriv (n := n) a.toList φΩ.val.toFun x)
         2 (domainMeasure n Ω)) := by
   simpa [testFunctionToH1, testFunctionToWkp] using
     (norm_testFunctionToWkp_coordinate_eq_eLpNorm_toReal

@@ -81,12 +81,12 @@ theorem hasWeakDerivativeOn_single_of_open_cover
       (TestFunction.lineDerivCLM ℝ (EuclideanSpace.single i (1 : ℝ)) :
         𝓓((⊤ : Opens (ℝ^n)), ℝ) →L[ℝ] 𝓓((⊤ : Opens (ℝ^n)), ℝ)) hsum
     have hfun := congrArg
-      (FunLike.coeAddMonoidHom 𝓓((⊤ : Opens (ℝ^n)), ℝ) (ℝ^n) ℝ) heq
+      (FunLike.coeAddMonoidHom 𝓓((⊤ : Opens (ℝ^n)), ℝ) (ℝ^n) (fun _ ↦ ℝ)) heq
     simpa [FunLike.coeAddMonoidHom_apply, Finset.sum_apply,
       testFunction_lineDerivCLM_apply, partialDeriv, hD] using congrFun hfun x
   have hsumV (x : ℝ^n) : φ x = ∑ j ∈ s, ψ j x := by
     have hfun := congrArg
-      (FunLike.coeAddMonoidHom 𝓓((⊤ : Opens (ℝ^n)), ℝ) (ℝ^n) ℝ) hsum
+      (FunLike.coeAddMonoidHom 𝓓((⊤ : Opens (ℝ^n)), ℝ) (ℝ^n) (fun _ ↦ ℝ)) hsum
     simpa only [map_sum, FunLike.coeAddMonoidHom_apply, Finset.sum_apply] using
       congrFun hfun x
   have hleft : (∫ x in Ω, f x * (∂[i] (φ : ℝ^n → ℝ)) x) =

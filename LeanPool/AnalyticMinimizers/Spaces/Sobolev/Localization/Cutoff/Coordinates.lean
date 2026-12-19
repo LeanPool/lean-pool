@@ -60,7 +60,7 @@ theorem cutoffH10_testFunction (hΩ : IsOpen Ω)
     (η : 𝓓((⊤ : Opens (ℝ^n)), ℝ)) (φ : TestFunctionOn n Ω) :
     cutoffH10 hΩ η (testFunctionToH10 φ) =
       testFunctionToH10
-        ⟨TestFunction.mul η φ.1, tsupport_mul_subset_right.trans φ.2⟩ := by
+        ⟨TestFunction.mul η φ.val, tsupport_mul_subset_right.trans φ.property⟩ := by
   apply baseCoordCLM_injective hΩ
   apply MeasureTheory.Lp.ext
   filter_upwards
@@ -68,7 +68,7 @@ theorem cutoffH10_testFunction (hΩ : IsOpen Ω)
         (testFunctionToH1 φ),
       baseCoordCLM_testFunction_apply_ae φ,
       baseCoordCLM_testFunction_apply_ae
-        (⟨TestFunction.mul η φ.1, tsupport_mul_subset_right.trans φ.2⟩ :
+        (⟨TestFunction.mul η φ.val, tsupport_mul_subset_right.trans φ.property⟩ :
           TestFunctionOn n Ω)] with x hcut hφ hproduct
   change baseCoordCLM (cutoffH10 hΩ η (testFunctionToH10 φ)) x =
     η.toFun x * baseCoordCLM (testFunctionToH10 φ) x at hcut

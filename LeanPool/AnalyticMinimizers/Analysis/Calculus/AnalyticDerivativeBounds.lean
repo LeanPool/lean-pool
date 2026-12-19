@@ -267,7 +267,7 @@ theorem AnalyticWithinAt.exists_norm_iteratedFDerivWithin_le_family {ι : Type*}
   choose r hr C K hC hK hbound using fun i ↦ (hf i).exists_norm_iteratedFDerivWithin_le hs
   obtain ⟨ρ, hρ⟩ := Finite.exists_ge fun i ↦ (⟨r i, hr i⟩ : Ioi (0 : ℝ))
   have hC0 : 0 ≤ ∑ j, C j := Finset.sum_nonneg fun j _ ↦ hC j
-  refine ⟨ρ, ρ.2, ∑ j, C j, 1 + ∑ j, K j, hC0,
+  refine ⟨ρ, ρ.property, ∑ j, C j, 1 + ∑ j, K j, hC0,
     add_pos_of_pos_of_nonneg one_pos (Finset.sum_nonneg fun j _ ↦ (hK j).le),
     fun i k y hy ↦ (hbound i k y ⟨hy.1, ball_subset_ball (Subtype.coe_le_coe.2 (hρ i)) hy.2⟩).trans
       ?_⟩

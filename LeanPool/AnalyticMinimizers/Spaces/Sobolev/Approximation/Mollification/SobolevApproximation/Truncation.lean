@@ -44,11 +44,11 @@ theorem exists_uniform_eLpNorm_iteratedPartialDeriv_mollify_le
       eLpNorm (iteratedPartialDeriv α (mollify μ ε u.toFun)) p volume ≤ B := by
   have hu : MemLp u.toFun p volume := by simpa [domainMeasure] using u.memLp
   by_cases hα : α = []
-  · refine ⟨eLpNorm u.toFun p volume, ne_of_lt hu, fun ε hε ↦ ?_⟩
+  · refine ⟨eLpNorm u.toFun p volume, hu.eLpNorm_ne_top, fun ε hε ↦ ?_⟩
     simpa [hα, iteratedPartialDeriv] using MollifyLp.eLpNorm_mollify_le μ hε hp hu
   · obtain ⟨g, hg, hw⟩ := u.weak_derivs_inLp α hαk
     have hg' : MemLp g p volume := by simpa [domainMeasure] using hg
-    refine ⟨eLpNorm g p volume, ne_of_lt hg', fun ε hε ↦ ?_⟩
+    refine ⟨eLpNorm g p volume, hg'.eLpNorm_ne_top, fun ε hε ↦ ?_⟩
     have hcomm : iteratedPartialDeriv α (mollify μ ε u.toFun) = mollify μ ε g :=
       iteratedPartialDeriv_mollify_eq_mollify_of_hasWeakDerivative_univ μ hε hα
         (hu.locallyIntegrable Fact.out) hw

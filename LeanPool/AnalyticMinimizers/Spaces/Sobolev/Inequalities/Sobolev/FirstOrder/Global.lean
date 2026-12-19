@@ -106,7 +106,7 @@ theorem pStar_coe (hn : 0 < n) {p : NNReal} (hp : (p : ℝ) < (n : ℝ)) :
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
   have hden : 0 < (n : ℝ) - p := sub_pos.2 hp
   have hnonneg : 0 ≤ (p : ℝ) * (n : ℝ) / ((n : ℝ) - p) := by
-    have hnum : 0 ≤ (p : ℝ) * (n : ℝ) := mul_nonneg p.2 hn0.le
+    have hnum : 0 ≤ (p : ℝ) * (n : ℝ) := mul_nonneg p.val_nonneg hn0.le
     exact div_nonneg hnum hden.le
   simpa [pStar] using
     (Real.coe_toNNReal ((p : ℝ) * (n : ℝ) / ((n : ℝ) - p)) hnonneg)
@@ -122,9 +122,9 @@ theorem inv_pStar_eq (hn : 0 < n) {p : NNReal} (hp0 : (0 : ℝ) < p) (hp : (p : 
 theorem le_pStar (hn : 0 < n) {p : NNReal} (hp : (p : ℝ) < (n : ℝ)) :
     p ≤ pStar n p := by
   have hden : 0 < (n : ℝ) - p := sub_pos.2 hp
-  have hnp : (n : ℝ) - p ≤ (n : ℝ) := sub_le_self _ (show 0 ≤ (p : ℝ) from p.2)
+  have hnp : (n : ℝ) - p ≤ (n : ℝ) := sub_le_self _ (show 0 ≤ (p : ℝ) from p.val_nonneg)
   have hmul : (p : ℝ) * ((n : ℝ) - p) ≤ (p : ℝ) * (n : ℝ) :=
-    mul_le_mul_of_nonneg_left hnp (show 0 ≤ (p : ℝ) from p.2)
+    mul_le_mul_of_nonneg_left hnp (show 0 ≤ (p : ℝ) from p.val_nonneg)
   have hreal : (p : ℝ) ≤ (p : ℝ) * (n : ℝ) / ((n : ℝ) - p) :=
     (le_div_iff₀ hden).2 (by simpa [mul_assoc] using hmul)
   have hpStarR :
@@ -598,7 +598,7 @@ theorem memLp_pStar_of_sobolevSpace
   let B : ℝ≥0∞ := SNormLESNormFDerivOfEqConst ℝ (volume : Measure (ℝ^n)) p *
     ∑ i : Fin n, (1 + eLpNorm (g i) p volume)
   have hB : B < ∞ := ENNReal.mul_lt_top (by simp)
-    (ENNReal.sum_lt_top.mpr fun i _ ↦ ENNReal.add_lt_top.mpr ⟨by simp, hg i⟩)
+    (ENNReal.sum_lt_top.mpr fun i _ ↦ ENNReal.add_lt_top.mpr ⟨by simp, (hg i).eLpNorm_lt_top⟩)
   have hbound : ∀ᶠ m in Filter.atTop, eLpNorm (f m) (p' : ℝ≥0∞) volume ≤ B := by
     filter_upwards [hsmall] with m hm
     refine (eLpNorm_le_sum_eLpNorm_partialDeriv_of_eq

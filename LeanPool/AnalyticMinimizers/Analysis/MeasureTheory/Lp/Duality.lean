@@ -283,7 +283,7 @@ theorem exists_dualDensity [Fact (1 ≤ q)] [ENNReal.HolderConjugate p q]
   obtain ⟨g, hgm, hg, hset⟩ := exists_integrable_dualDensity hp Λ
   have hbound := eLpNorm_le_opNorm_of_indicator_eq (q := q) hp hq Λ hgm hg hset
   have hgq : MemLp g q μ :=
-    hbound.trans_lt ENNReal.ofReal_lt_top
+    memLp_iff_eLpNorm_of_isFiniteMeasure.2 (hbound.trans_lt ENNReal.ofReal_lt_top)
   refine ⟨hgq.toLp g, ?_, ?_⟩
   · rw [Lp.norm_toLp]
     exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hbound).trans_eq

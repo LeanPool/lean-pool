@@ -101,7 +101,7 @@ theorem one_add_inv_pow_le_two (N : ℕ) : (1 + 1 / (2 * (N : ℝ) + 1)) ^ N ≤
   have h2 : (1 + 1 / (2 * (N : ℝ) + 1)) ^ N ≤ Real.exp (1 / (2 * (N : ℝ) + 1)) ^ N :=
     pow_le_pow_left₀ (by positivity) h1 N
   have h3 : Real.exp (1 / (2 * (N : ℝ) + 1)) ^ N = Real.exp (N * (1 / (2 * (N : ℝ) + 1))) :=
-    (Real.exp_nat_mul _ N).symm
+    (Real.exp_natCast_mul N _).symm
   have h4 : (N : ℝ) * (1 / (2 * (N : ℝ) + 1)) ≤ 1 / 2 := by
     rw [mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]
     linarith

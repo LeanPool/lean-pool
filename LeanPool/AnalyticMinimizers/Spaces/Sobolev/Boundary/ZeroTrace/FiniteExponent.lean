@@ -68,7 +68,7 @@ noncomputable def testFunctionToWkp
     (φ : TestFunctionOn n Ω) : W^{k,p}(Ω) :=
   mkWkpSpaceOnOfContDiff
     (n := n) (k := k) (p := p) (Ω := Ω)
-    φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport
+    φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport
 
 /-- Each coordinate of `testFunctionToWkp` is represented almost everywhere
 by the corresponding classical iterated partial derivative. -/
@@ -76,11 +76,11 @@ theorem testFunctionToWkp_coordinate_ae
     (φ : TestFunctionOn n Ω) (a : DerivIndex n k) :
     (((testFunctionToWkp (n := n) (k := k) (p := p) (Ω := Ω) φ :
         WkpAmbientOn n k p Ω) a : ℝ^n → ℝ)) =ᵐ[domainMeasure n Ω]
-      fun x ↦ iteratedPartialDeriv (n := n) a.toList φ.1.toFun x := by
+      fun x ↦ iteratedPartialDeriv (n := n) a.toList φ.val.toFun x := by
   simpa [testFunctionToWkp] using
     (mkWkpSpaceOnOfContDiff_apply_ae
       (n := n) (k := k) (p := p) (Ω := Ω)
-      φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport a)
+      φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport a)
 
 /-- The norm of a smooth Sobolev coordinate is the `Lᵖ` seminorm of its
 classical representative. -/
@@ -89,7 +89,7 @@ theorem norm_testFunctionToWkp_coordinate_eq_eLpNorm_toReal
     ‖((testFunctionToWkp (n := n) (k := k) (p := p) (Ω := Ω) φ :
         WkpAmbientOn n k p Ω) a)‖ =
       ENNReal.toReal (MeasureTheory.eLpNorm
-        (fun x ↦ iteratedPartialDeriv (n := n) a.toList φ.1.toFun x)
+        (fun x ↦ iteratedPartialDeriv (n := n) a.toList φ.val.toFun x)
         p (domainMeasure n Ω)) := by
   rw [MeasureTheory.Lp.norm_def]
   congr 1
@@ -105,11 +105,11 @@ noncomputable def testFunctionToWkpLinear :
   map_add' := by
     intro φ ψ
     exact (globalTestFunctionToWkpOnLinear
-      (n := n) (k := k) (p := p) (Ω := Ω)).map_add φ.1 ψ.1
+      (n := n) (k := k) (p := p) (Ω := Ω)).map_add φ.val ψ.val
   map_smul' := by
     intro c φ
     exact (globalTestFunctionToWkpOnLinear
-      (n := n) (k := k) (p := p) (Ω := Ω)).map_smul c φ.1
+      (n := n) (k := k) (p := p) (Ω := Ω)).map_smul c φ.val
 
 /-- Applying the linear test-function embedding recovers the classical
 Sobolev constructor. -/
@@ -185,7 +185,7 @@ theorem wkpSpace_mem_Wkp0_univ
   apply mem_Wkp0_of_tendsto_testFunctionToWkp
     (n := n) (k := k) (p := p) (Ω := (Set.univ : Set (ℝ^n))) U φ
   rw [tendsto_iff_norm_sub_tendsto_zero]
-  have hφ_toFun (m : ℕ) : (φ m).1.toFun = f m := by
+  have hφ_toFun (m : ℕ) : (φ m).val.toFun = f m := by
     funext x
     rfl
   simp_rw [testFunctionToWkp, hφ_toFun]
