@@ -5,6 +5,7 @@ Authors: Michel Hua
 -/
 module
 
+public import LeanPool.NumberTheoryToolkit.ChebotarevFourierMinors
 public import LeanPool.NumberTheoryToolkit.ChineseRemainderSolvable
 public import LeanPool.NumberTheoryToolkit.LegendreSymbolThree
 public import LeanPool.NumberTheoryToolkit.MinpolyTwoCos
@@ -32,7 +33,7 @@ Main declarations: `ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul`,
   `Squarefree.zmod_pow_mul_carmichael_add_one`, `Polynomial.compAddInv_minpoly_two_mul_cos`,
   `Polynomial.map_minpoly_two_mul_cos_prime`,
   `Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt`, `ZMod.natCard_sq_eq_one_of_odd`,
-  `ZMod.natCard_isIdempotentElem_of_odd`
+  `ZMod.natCard_isIdempotentElem_of_odd`, `IsPrimitiveRoot.det_pow_mul_ne_zero`
 Tags: divisor-sums, legendre-symbol, chinese-remainder-theorem, perfect-powers, euler-products
 MSC: 11A25, 11A15, 11A07, 11N25, 11M06, 40A05, 11A63, 11A51, 11R18, 11T24
 -/

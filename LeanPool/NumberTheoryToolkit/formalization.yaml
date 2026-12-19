@@ -25,6 +25,8 @@ project:
     m = 2 (then α = −2). For odd N, the ring ℤ/N has 2^ω(N) square roots of one and
     as many idempotents, where ω(N) counts the distinct prime factors. Supporting conic and
     prime-power square-root counts specialize results in Tau Ceti.
+    It also proves Chebotarev's theorem that every square minor of the Fourier matrix of
+    prime order is nonzero, by Frenkel's argument in ℤ[X]/(Φ_p) reduced modulo X − 1.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -75,6 +77,11 @@ related_formalizations:
   id: https://github.com/LeanPool/lean-pool/blob/f7d893b6a338f1d874a8dcda83e142b17358a69f/LeanPool/MarkoffModP/BGS/Markoff/Core/RotationTorus.lean#L120
   relationship: builds-on
   note: The split trace order is transported from the pooled Markoff rotation by swapping coordinates.
+- name: GrothendieckArchivesProofs Chebotarev proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/c7f0f48b85c87136f4d6f754b9061e1da4a380f3/Literature/RepresentationTheory/Alderliefste2612_01515Chebotarev.lean
+  relationship: adapts
+  note: Source of the proof, written for the prime case of Kostant's question in type A
+    (hexagon:2612.01515, Proposition 2.2).
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -120,6 +127,7 @@ status:
   - declaration: ZMod.sq_eq_one_iff_of_prime_pow
   - declaration: ZMod.natCard_sq_eq_one_mul
   - declaration: IsIdempotentElem.equivSqEqOne
+  - declaration: IsPrimitiveRoot.det_pow_mul_ne_zero
 automation:
   methods:
   - method: other
