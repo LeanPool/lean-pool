@@ -123,9 +123,9 @@ public theorem problem_apply_gramCorrection_gramCorrection.{u_1, u_2, u_3} :
         B (LinearMap.gramCorrection B D α) (LinearMap.gramCorrection B D β) =
           B α β - (Matrix.mulVec (LinearMap.bilinGram B D)⁻¹ (LinearMap.bilinCol B D α)) ⬝ᵥ
             LinearMap.bilinCol B D β :=
-  @_root_.LinearMap.apply_gramCorrection_gramCorrection
+  _root_.LinearMap.apply_gramCorrection_gramCorrection
 
 public theorem problem_forall_supPrime_iff_inf_sup_le.{u_1} :
     ∀ {α : Type u_1} [Lattice α] [OrderBot α] [Finite α],
       (∀ x : α, SupIrred x → SupPrime x) ↔ ∀ x y z : α, x ⊓ (y ⊔ z) ≤ x ⊓ y ⊔ x ⊓ z :=
-  @_root_.forall_supPrime_iff_inf_sup_le
+  _root_.forall_supPrime_iff_inf_sup_le
