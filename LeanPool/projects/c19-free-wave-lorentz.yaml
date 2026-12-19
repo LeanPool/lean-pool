@@ -190,8 +190,10 @@ main_results:
     s³ each tend to 1/(60·19²). The matter gap minus the light gap divided by
     dt² s³ tends to 1/360. No ratio between the refinement rates is prescribed.
 - declaration: LeanLorentz.MovingFringe.signed_record
-  informal: Two adjacent fringe readings with bounded error recover the signed quarter-turn
-    wave number.
+  informal: >-
+    Four spatial power samples at each of two adjacent layers determine the signed
+    quarter-turn wave number. The result allows a common offset within each layer
+    and a sample error at most 2ε when 4ε + 2ε² < sin slip.
 tags:
 - mathematical-physics
 - cubic-lattice

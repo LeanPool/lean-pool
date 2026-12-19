@@ -23,8 +23,8 @@ classification:
   - 39A12
   - 65M06
 sources:
-- title: LeanDarkMatterDerivation (extension)
-  id: https://github.com/gpartin/LeanDarkMatterDerivation/tree/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce
+- title: Opposite inference errors under timing perturbations
+  id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/LeanDarkMatterDerivation/ClockTolerance.lean#L156
   relationship: other
 - title: A transient regional overestimate at layer 37
   id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/SURPLUS.md
