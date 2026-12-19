@@ -6,8 +6,7 @@ Authors: Michel Hua
 module
 
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessGirsanov
-public import Mathlib.Analysis.Calculus.ContDiff.RCLike
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 
 /-!
@@ -601,30 +600,20 @@ section DoleansDade
 
 /-- **Volterra equation of `e^{-A}`** for `A(s) = ∫_u^s a`, `a` integrable on `[u, v]` (not
 necessarily continuous or of constant sign):
-`e^{-A(v)} = 1 - ∫_u^v e^{-A(s)} a(s) ds`. -/
+`e^{-A(v)} = 1 - ∫_u^v e^{-A(s)} a(s) ds`. This specializes Tau Ceti's
+`AbsolutelyContinuousOnInterval.integral_fderiv_apply_eq_sub` to the exponential. -/
 theorem exp_neg_intervalIntegral_eq {a : ℝ → ℝ} {u v : ℝ} (ha : IntervalIntegrable a volume u v) :
     Real.exp (-∫ r in u..v, a r) =
       1 - ∫ s in u..v, Real.exp (-∫ r in u..s, a r) * a s := by
-  set F : ℝ → ℝ := fun x => ∫ r in u..x, a r with hFdef
-  have hF : AbsolutelyContinuousOnInterval F u v :=
-    ha.absolutelyContinuousOnInterval_intervalIntegral left_mem_uIcc
-  have hK : IsCompact ((fun x => -F x) '' uIcc u v) :=
-    isCompact_uIcc.image_of_continuousOn hF.continuousOn.neg
-  obtain ⟨K, hLip⟩ := ((Real.contDiff_exp (n := 1)).locallyLipschitz.locallyLipschitzOn
-    (s := (fun x => -F x) '' uIcc u v)).exists_lipschitzOnWith_of_compact hK
-  have hG : AbsolutelyContinuousOnInterval (Real.exp ∘ fun x => -F x) u v :=
-    hLip.comp_absolutelyContinuousOnInterval (mapsTo_image _ _) hF.neg
-  have hFTC := hG.integral_deriv_eq_sub
-  have hderiv : ∀ᵐ x, x ∈ uIoc u v →
-      deriv (Real.exp ∘ fun x => -F x) x = -(Real.exp (-F x) * a x) := by
+  let γ : ℝ → ℝ := fun x => -∫ r in u..x, a r
+  have hγ : AbsolutelyContinuousOnInterval γ u v :=
+    (ha.absolutelyContinuousOnInterval_intervalIntegral left_mem_uIcc).neg
+  have hderiv : ∀ᵐ x, x ∈ uIoc u v → HasDerivAt γ (-a x) x := by
     filter_upwards [ha.ae_hasDerivAt_integral] with x hx hxI
-    have h : HasDerivAt (Real.exp ∘ fun x => -F x) (Real.exp (-F x) * -a x) x :=
-      (hx (uIoc_subset_uIcc hxI) u left_mem_uIcc).neg.exp
-    rw [h.deriv]
-    ring
-  rw [intervalIntegral.integral_congr_ae hderiv, intervalIntegral.integral_neg] at hFTC
-  simp only [Function.comp_apply, hFdef, intervalIntegral.integral_same, neg_zero,
-    Real.exp_zero] at hFTC
+    exact (hx (uIoc_subset_uIcc hxI) u left_mem_uIcc).neg
+  have hFTC := hγ.integral_fderiv_apply_eq_sub hderiv (Real.contDiff_exp (n := 1))
+  simp only [fderiv_eq_deriv_mul, Real.deriv_exp, mul_neg, intervalIntegral.integral_neg,
+    γ, intervalIntegral.integral_same, neg_zero, Real.exp_zero] at hFTC
   linarith
 
 /-- `∫_u^v e^{-∫_c^s a} a(s) ds = e^{-∫_c^u a} - e^{-∫_c^v a}` for `a` locally integrable. -/

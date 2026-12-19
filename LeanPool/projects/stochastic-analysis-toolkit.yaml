@@ -56,8 +56,10 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   the initial law and history-indexed hazards determine the process law, a form of Jacod's
   uniqueness theorem. The files prove the predictable compensator identity, uniqueness among random
   measures given by s-finite history kernels on the strata, the local martingale property of the
-  compensated counting process under nonexplosion, and the martingale property of integrable
-  predictable compensated integrals. An atomless time hazard L_G gives survival G([t, ∞] × E) =
+  compensated counting process under nonexplosion, and the finite-time martingale property of
+  integrable predictable compensated integrals. The uniqueness and martingale theorems assume
+  T_n < T_{n+1} or T_{n+1} = ∞ for every outcome and index. An atomless time hazard L_G gives
+  survival G([t, ∞] × E) =
   exp(-L_G([0, t) × E)). For atomless time hazards the files construct admissible Girsanov changes
   and compute densities on finite histories. They prove the relative entropy formula for these
   histories when the predictable density is bounded above and away from zero. For finite mark
@@ -142,7 +144,6 @@ main_declarations:
 - ProbabilityTheory.MarkedPointProcess.ae_eq_mppCompensator_of_isCompensator
 - ProbabilityTheory.MarkedPointProcess.eq_mppLaw_girsanovKernel_iff
 - ProbabilityTheory.MarkedPointProcess.klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum
-- ProbabilityTheory.MarkedPointProcess.exp_neg_intervalIntegral_eq
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -552,20 +553,22 @@ main_results:
     statement starts with Markov kernels for the next point and uses the Ionescu-Tulcea theorem.
     Jacod treats existence from a predictable projection in Theorem 3.6.'
 - declaration: ProbabilityTheory.MarkedPointProcess.martingale_mppCompensatedIntegral
-  informal: Let (T_n, Z_n) be a marked point process with strictly increasing finite times, marks in
-    a standard Borel space, counting measure ξ and compensator ν = ∑_n 1{T_n < t ≤ T_{n+1}}
-    L_{G_n(Y_n)}(dt, dz), where G_n is the conditional law of the next point given the history Y_n.
-    For a real predictable f with E ∫_{[0, t] × E} |f| dν < ∞ for every t, the process t ↦ ∫_{[0, t]
-    × E} f dξ - ∫_{[0, t] × E} f dν is a martingale for the natural filtration.
+  informal: Let (T_n, Z_n) be a marked point process with marks in a standard Borel space and
+    T_n < T_{n+1} or T_{n+1} = ∞ for every outcome and index. Let ξ be its counting measure
+    and ν = ∑_n 1{T_n < t ≤ T_{n+1}} L_{G_n(Y_n)}(dt, dz) its compensator, where G_n is the
+    conditional law of the next point given the history Y_n. For a real predictable f with
+    E ∫_{[0, t] × E} |f| dν < ∞ at every finite t, the process t ↦ ∫_{[0, t] × E} f dξ -
+    ∫_{[0, t] × E} f dν is a martingale at finite times for the natural filtration.
   source_ref: 'J. Jacod, Multivariate point processes: predictable projection, Radon–Nikodym
     derivatives, representation of martingales, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31
-    (1975), 235–253, doi:10.1007/BF00536010, Theorem 2.1 and Proposition 3.1, with Lemma 3.3 for the
-    structure of the natural filtration.'
+    (1975), 235–253, doi:10.1007/BF00536010, Theorem 2.1 for the predictable-projection identity,
+    Proposition 3.1 for the compensator, and Lemma 3.3 for predictable factorization. The unstopped
+    signed-integral martingale is a finite-expectation corollary.'
 - declaration: ProbabilityTheory.MarkedPointProcess.ae_eq_mppCompensator_of_isCompensator
-  informal: Under the same hypotheses, let ν' be a random measure that coincides on each stratum
-    (T_n, T_{n+1}] × E with an s-finite kernel applied to the history Y_n and is carried by the
-    union of the strata. If E ∫ H dξ = E ∫ H dν' for every predictable H ≥ 0, then ν' = ν almost
-    surely.
+  informal: Assume T_n < T_{n+1} or T_{n+1} = ∞ for every outcome and index. Let ν' be a random
+    measure that coincides on each stratum (T_n, T_{n+1}] × E with an s-finite kernel applied to
+    the history Y_n and is carried by the union of the strata. If E ∫ H dξ = E ∫ H dν' for every
+    predictable H ≥ 0, then ν' equals the compensator ν almost surely.
   source_ref: 'J. Jacod, Multivariate point processes: predictable projection, Radon–Nikodym
     derivatives, representation of martingales, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31
     (1975), 235–253, doi:10.1007/BF00536010, Theorem 2.1 (uniqueness of the dual predictable
@@ -581,8 +584,9 @@ main_results:
     every history under Q.
   source_ref: 'J. Jacod, Multivariate point processes: predictable projection, Radon–Nikodym
     derivatives, representation of martingales, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31
-    (1975), 235–253, doi:10.1007/BF00536010, Sections 4 and 5 (Girsanov''s theorem for multivariate
-    point processes), stated with the explicit conditional laws of the next point.'
+    (1975), 235–253, doi:10.1007/BF00536010, Theorems 4.5 and 5.1 for the change of predictable
+    projection and likelihood ratio. The Lean characterization is a kernel-based variant
+    in terms of conditional next-point hazards.'
 - declaration: ProbabilityTheory.MarkedPointProcess.klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum
   informal: Let P and P^y have common initial law μ₀ and next-point Markov kernels G_k and their
     Girsanov tilts G_k^y. Assume E has measurable singletons and each tilt satisfies
@@ -595,13 +599,6 @@ main_results:
     (1975), 235–253, doi:10.1007/BF00536010, Section 5, for the density; S. Kullback and R. A.
     Leibler, On information and sufficiency, Ann. Math. Statist. 22 (1951), 79–86,
     doi:10.1214/aoms/1177729694, for relative entropy.'
-- declaration: ProbabilityTheory.MarkedPointProcess.exp_neg_intervalIntegral_eq
-  informal: For a function a integrable on [u, v] and A(s) = ∫_u^s a, e^{-A(v)} = 1 - ∫_u^v
-    e^{-A(s)} a(s) ds; a need not be continuous or of constant sign.
-  source_ref: C. Doléans-Dade, Quelques applications de la formule de changement de variables pour
-    les semimartingales, Z. Wahrscheinlichkeitstheorie verw. Gebiete 16 (1970), 181–194,
-    doi:10.1007/BF00534595, the continuous part of the exponential equation; the Lean proof uses
-    absolute continuity of the indefinite integral.
 tags:
 - malliavin-calculus
 - steins-method

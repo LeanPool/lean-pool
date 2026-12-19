@@ -142,37 +142,6 @@ theorem mppHist_markChangePath (n : ℕ) (ω : ℕ → ℝ≥0∞ × E) :
 
 variable {G G' : ∀ n, Kernel (Fin (n + 1) → ℝ≥0∞ × E) (ℝ≥0∞ × E)} {μ₀ : Measure (ℝ≥0∞ × E)}
 
-/-- A probability measure `Q` on the sequence space is `mppLaw G μ₀` as soon as its first point
-has law `μ₀` and the joint law of the history `Yₙ` and of the next point is `law(Yₙ) ⊗ Gₙ`. -/
-theorem eq_mppLaw_of_map_eq_compProd [∀ n, IsMarkovKernel (G n)] [IsProbabilityMeasure μ₀]
-    {Q : Measure (ℕ → ℝ≥0∞ × E)} [IsProbabilityMeasure Q] (h0 : Q.map (fun ω => ω 0) = μ₀)
-    (hG : ∀ n, Q.map (fun ω => (mppHist seqTime seqMark n ω, mppNext seqTime seqMark n ω)) =
-      Q.map (mppHist seqTime seqMark n) ⊗ₘ G n) :
-    Q = mppLaw G μ₀ := by
-  have hY := measurable_mppHist (measurable_seqTime (E := E)) measurable_seqMark
-  have hW := measurable_mppNext (measurable_seqTime (E := E)) measurable_seqMark
-  have hpre : ∀ n, Q.map (mppHist seqTime seqMark n) =
-      (mppLaw G μ₀).map (mppHist seqTime seqMark n) := by
-    intro n
-    induction n with
-    | zero => rw [map_mppHist_zero_seq, map_mppHist_zero_seq, h0, map_apply_zero_mppLaw]
-    | succ n ih =>
-      have hsucc : ∀ M : Measure (ℕ → ℝ≥0∞ × E), M.map (mppHist seqTime seqMark (n + 1)) =
-          (M.map fun ω => (mppHist seqTime seqMark n ω, mppNext seqTime seqMark n ω)).map
-            fun x => Fin.snoc (α := fun _ => ℝ≥0∞ × E) x.1 x.2 := by
-        intro M
-        rw [Measure.map_map (measurable_snoc_prod n) ((hY n).prodMk (hW n))]
-        congr 1
-        funext ω
-        exact mppHist_succ n ω
-      rw [hsucc, hsucc, map_mppHist_mppNext_mppLaw, ← ih, hG n]
-  refine TauCeti.Probability.measure_eq_of_prefixProj_map_eq fun n => ?_
-  have hc : TauCeti.Probability.prefixProj (ℝ≥0∞ × E) n =
-      (fun (w : Fin (n + 1) → ℝ≥0∞ × E) (i : Fin n) => w i.castSucc) ∘
-        mppHist seqTime seqMark n := rfl
-  rw [hc, ← Measure.map_map (by fun_prop) (hY n), ← Measure.map_map (by fun_prop) (hY n),
-    hpre n]
-
 /-- **Law of the process after a predictable change of marks.** Let `G'ₙ` be kernels of the new
 history such that `G'ₙ(Y'ₙ)` is the image of `Gₙ(Yₙ)` under the mark map
 `(t, z) ↦ (t, gₙ(Yₙ, t, z))`. Then under `mppLaw G μ₀` the changed process `(Tₙ, Z'ₙ)ₙ` has law
@@ -236,27 +205,7 @@ theorem mppKernelCompensator_markChangePath (hg : ∀ n, Measurable (g n))
 
 /-! ### Changes of marks with a measurable left inverse -/
 
-/-- The old history as a function of the new one, for a left inverse `g*` of the change of
-marks: `Z₀ = Z'₀` and `Zₖ₊₁ = g*ₖ(Yₖ, Tₖ₊₁, Z'ₖ₊₁)`. -/
-def markChangeHistInv (ginv : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → E) :
-    (n : ℕ) → (Fin (n + 1) → ℝ≥0∞ × E) → Fin (n + 1) → ℝ≥0∞ × E
-  | 0 => id
-  | n + 1 => fun y => Fin.snoc (α := fun _ => ℝ≥0∞ × E) (markChangeHistInv ginv n (Fin.init y))
-      ((y (Fin.last (n + 1))).1,
-        ginv n (markChangeHistInv ginv n (Fin.init y), y (Fin.last (n + 1))))
-
 variable {ginv : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → E}
-
-theorem measurable_markChangeHistInv (hginv : ∀ n, Measurable (ginv n)) (n : ℕ) :
-    Measurable (markChangeHistInv ginv n) := by
-  induction n with
-  | zero => exact measurable_id
-  | succ n ih =>
-    have hinit : Measurable fun w : Fin (n + 1 + 1) → ℝ≥0∞ × E => Fin.init w :=
-      Measurable.of_eval fun i => measurable_pi_apply _
-    exact (measurable_snoc_prod n).comp ((ih.comp hinit).prodMk
-      ((measurable_pi_apply _).fst.prodMk
-        ((hginv n).comp ((ih.comp hinit).prodMk (measurable_pi_apply _)))))
 
 omit [MeasurableSpace E] in
 /-- The old history is recovered from the new one. -/

@@ -71,20 +71,6 @@ theorem restrict_eq_of_withDensity_eq {α : Type*} [MeasurableSpace α] {μ μ' 
 
 variable {E : Type*} [MeasurableSpace E]
 
-/-- The survival function `(y, t) ↦ κ(y)([t, ∞] × E)` of an s-finite kernel is measurable. -/
-theorem measurable_kernel_markedSurvival {H : Type*} [MeasurableSpace H]
-    (κ : Kernel H (ℝ≥0∞ × E)) [IsSFiniteKernel κ] :
-    Measurable fun x : H × ℝ≥0∞ => κ x.1 (Ici x.2 ×ˢ univ) := by
-  have hm := Kernel.measurable_kernel_prodMk_left (κ := κ.comap Prod.fst measurable_fst)
-    (t := {w : (H × ℝ≥0∞) × (ℝ≥0∞ × E) | w.1.2 ≤ w.2.1})
-    (measurableSet_le (by fun_prop) (by fun_prop))
-  convert hm using 1
-  funext x
-  simp only [Kernel.comap_apply]
-  congr 1
-  ext p
-  simp [mem_prod]
-
 /-- **Integrating out the next point.** For a finite measure `G` and an s-finite measure `κ` on
 `[0, ∞] × E`, `∫ G(dp) ∫_{(a, p₁] × E} f dκ = ∫_{(a, ∞] × E} G([t, ∞] × E) f(t, z) κ(dt, dz)`. -/
 theorem lintegral_lintegral_Ioc_eq (G : Measure (ℝ≥0∞ × E)) [IsFiniteMeasure G]
@@ -449,8 +435,8 @@ theorem pairwise_disjoint_Ioc_mppTime {ω : Ω} (hω : ω ∈ mppIncreasing T) :
 variable [StandardBorelSpace E] [Nonempty E]
 
 /-- **Uniqueness of the compensator of a marked point process** (Jacod 1975, Theorem 2.1).
-Let `T₀ ≤ T₁ ≤ ⋯` be strictly increasing while finite for every outcome, with marks `Zₙ` in a
-standard Borel space, counting measure `ξ` and compensator `ν`. Suppose that almost surely,
+For every outcome and index, assume that `Tₙ < Tₙ₊₁` or `Tₙ₊₁ = ∞`. Let the marks `Zₙ` lie in a
+standard Borel space, with counting measure `ξ` and compensator `ν`. Suppose that almost surely,
 `ν'` puts no mass outside `⋃ₙ (Tₙ, Tₙ₊₁] × E` and on each
 `(Tₙ, Tₙ₊₁] × E` it agrees with `κ'ₙ(Yₙ)` for an s-finite kernel `κ'ₙ` of the history. If
 `E ∫ H dξ = E ∫ H dν'` for every predictable `H ≥ 0`, then `ν' = ν` almost surely. -/

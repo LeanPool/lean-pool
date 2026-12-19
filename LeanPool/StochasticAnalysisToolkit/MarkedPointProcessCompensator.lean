@@ -411,48 +411,72 @@ section Kernel
 
 variable {H : Type*} [MeasurableSpace H]
 
+/-- The survival function `(y, t) ↦ κ(y)([t, ∞] × E)` of an s-finite kernel is measurable. -/
+theorem measurable_kernel_markedSurvival
+    (κ : Kernel H (ℝ≥0∞ × E)) [IsSFiniteKernel κ] :
+    Measurable fun x : H × ℝ≥0∞ => κ x.1 (Ici x.2 ×ˢ univ) := by
+  have hm := Kernel.measurable_kernel_prodMk_left (κ := κ.comap Prod.fst measurable_fst)
+    (t := {w : (H × ℝ≥0∞) × (ℝ≥0∞ × E) | w.1.2 ≤ w.2.1})
+    (measurableSet_le (by fun_prop) (by fun_prop))
+  convert hm using 1
+  funext x
+  simp only [Kernel.comap_apply]
+  congr 1
+  ext p
+  simp [mem_prod]
+
+/-- A jointly measurable integrand gives a measurable integral against the hazard of the
+history-indexed kernel. The parameter includes the time used to truncate interval integrands. -/
+theorem measurable_lintegral_markedHazard_prod (κ : Kernel H (ℝ≥0∞ × E)) [IsSFiniteKernel κ]
+    {f : (H × ℝ≥0∞) × (ℝ≥0∞ × E) → ℝ≥0∞} (hf : Measurable f) :
+    Measurable fun x : H × ℝ≥0∞ => ∫⁻ q, f (x, q) ∂markedHazard (κ x.1) := by
+  have htime : Measurable fun z : (H × ℝ≥0∞) × (ℝ≥0∞ × E) => z.2.1 :=
+    measurable_fst.comp measurable_snd
+  have hsurvival := (measurable_kernel_markedSurvival κ).comp
+    ((measurable_fst.comp measurable_fst).prodMk htime)
+  have hdensity : Measurable fun z : (H × ℝ≥0∞) × (ℝ≥0∞ × E) =>
+      markedHazardDensity (κ z.1.1) z.2 := by
+    have hfinite := measurableSet_lt htime (measurable_const (a := (⊤ : ℝ≥0∞)))
+    convert hsurvival.inv.indicator hfinite using 1
+    funext z
+    simp only [markedHazardDensity, indicator_apply, mem_prod, mem_Iio, mem_univ,
+      and_true, mem_ofPred_eq, Function.comp_apply, Pi.inv_apply]
+  convert (hdensity.mul hf).lintegral_kernel_prod_right'
+    (κ := κ.comap Prod.fst measurable_fst) using 1
+  funext x
+  rw [Kernel.comap_apply, markedHazard]
+  have hsection : Measurable (fun q => f (x, q)) := hf.comp measurable_prodMk_left
+  exact lintegral_withDensity_eq_lintegral_mul _ (measurable_markedHazardDensity _) hsection
+
 /-- For an s-finite kernel `κ`, the compensator integral
-`(y, p) ↦ ∫_{(τ(y), p₁] × E} h(y, ·) dL_{κ(y)}` is measurable. -/
+`(y, t) ↦ ∫_{(τ(y), t] × E} h(y, ·) dL_{κ(y)}` is measurable. -/
 theorem measurable_lintegral_markedHazard (κ : Kernel H (ℝ≥0∞ × E)) [IsSFiniteKernel κ]
+    {τ : H → ℝ≥0∞} (hτ : Measurable τ) {h : H × (ℝ≥0∞ × E) → ℝ≥0∞} (hh : Measurable h) :
+    Measurable fun x : H × ℝ≥0∞ => ∫⁻ q, (Ioc (τ x.1) x.2 ×ˢ univ).indicator
+      (fun q => h (x.1, q)) q ∂(markedHazard (κ x.1)) := by
+  have htime : Measurable fun z : (H × ℝ≥0∞) × (ℝ≥0∞ × E) => z.2.1 :=
+    measurable_fst.comp measurable_snd
+  have hhistory : Measurable fun z : (H × ℝ≥0∞) × (ℝ≥0∞ × E) => z.1.1 :=
+    measurable_fst.comp measurable_fst
+  have hinterval := (measurableSet_lt (hτ.comp hhistory) htime).inter
+    (measurableSet_le htime (measurable_snd.comp measurable_fst))
+  have hf := (hh.comp (hhistory.prodMk measurable_snd)).indicator hinterval
+  convert measurable_lintegral_markedHazard_prod κ hf using 1
+  funext x
+  refine lintegral_congr fun q => ?_
+  simp only [indicator_apply, mem_prod, mem_Ioc, mem_univ, and_true, mem_inter_iff,
+    mem_ofPred_eq, Function.comp_apply]
+
+private theorem measurable_lintegral_markedHazard_nextPoint
+    (κ : Kernel H (ℝ≥0∞ × E)) [IsSFiniteKernel κ]
     {τ : H → ℝ≥0∞} (hτ : Measurable τ) {h : H × (ℝ≥0∞ × E) → ℝ≥0∞} (hh : Measurable h) :
     Measurable fun x : H × (ℝ≥0∞ × E) => ∫⁻ q, (Ioc (τ x.1) x.2.1 ×ˢ univ).indicator
       (fun q => h (x.1, q)) q ∂(markedHazard (κ x.1)) := by
-  set κ' : Kernel ((H × (ℝ≥0∞ × E)) × (ℝ≥0∞ × E)) (ℝ≥0∞ × E) :=
-    κ.comap (fun z => z.1.1) (by fun_prop)
-  have hS : Measurable fun z : (H × (ℝ≥0∞ × E)) × (ℝ≥0∞ × E) => κ z.1.1 (Ici z.2.1 ×ˢ univ) := by
-    have hm := Kernel.measurable_kernel_prodMk_left (κ := κ')
-      (t := {w : ((H × (ℝ≥0∞ × E)) × (ℝ≥0∞ × E)) × (ℝ≥0∞ × E) | w.1.2.1 ≤ w.2.1})
-      (measurableSet_le (by fun_prop) (by fun_prop))
-    convert hm using 1
-    funext z
-    simp only [κ', Kernel.comap_apply]
-    congr 1
-    ext p
-    simp [mem_prod]
-  set f : (H × (ℝ≥0∞ × E)) × (ℝ≥0∞ × E) → ℝ≥0∞ := fun z =>
-    {z : (H × (ℝ≥0∞ × E)) × (ℝ≥0∞ × E) | z.2.1 < ⊤}.indicator
-      (fun z => (κ z.1.1 (Ici z.2.1 ×ˢ univ))⁻¹) z *
-    {z : (H × (ℝ≥0∞ × E)) × (ℝ≥0∞ × E) | τ z.1.1 < z.2.1 ∧ z.2.1 ≤ z.1.2.1}.indicator
-      (fun z => h (z.1.1, z.2)) z with hfdef
-  have h21 : Measurable fun z : (H × (ℝ≥0∞ × E)) × (ℝ≥0∞ × E) => z.2.1 :=
-    measurable_fst.comp measurable_snd
-  have h11 : Measurable fun z : (H × (ℝ≥0∞ × E)) × (ℝ≥0∞ × E) => z.1.1 :=
-    measurable_fst.comp measurable_fst
-  have h121 : Measurable fun z : (H × (ℝ≥0∞ × E)) × (ℝ≥0∞ × E) => z.1.2.1 :=
-    measurable_fst.comp (measurable_snd.comp measurable_fst)
-  have hf : Measurable f :=
-    (hS.inv.indicator (measurableSet_lt h21 measurable_const)).mul
-      ((hh.comp (h11.prodMk measurable_snd)).indicator ((measurableSet_lt (hτ.comp h11)
-        h21).inter (measurableSet_le h21 h121)))
-  convert hf.lintegral_kernel_prod_right' (κ := κ.comap Prod.fst measurable_fst) using 1
-  funext x
-  simp only [Kernel.comap_apply]
-  rw [markedHazard, lintegral_withDensity_eq_lintegral_mul _
-    (measurable_markedHazardDensity _) ((show Measurable fun q => h (x.1, q) from
-      hh.comp measurable_prodMk_left).indicator (measurableSet_Ioc.prod MeasurableSet.univ))]
-  refine lintegral_congr fun q => ?_
-  simp only [hfdef, Pi.mul_apply, markedHazardDensity, indicator_apply, mem_prod, mem_Ioc,
-    mem_univ, and_true, mem_ofPred_eq, mem_Iio]
+  have htime : Measurable fun x : H × (ℝ≥0∞ × E) => (x.1, x.2.1) :=
+    measurable_fst.prodMk (measurable_fst.comp measurable_snd)
+  have hmeasurable := (measurable_lintegral_markedHazard κ hτ hh).comp htime
+  convert hmeasurable using 1
+  rfl
 
 end Kernel
 
@@ -487,7 +511,7 @@ theorem lintegral_dirac_eq_lintegral_markedHazard [IsFiniteMeasure P] {Y : Ω �
     exact hh.indicator (measurableSet_lt (by fun_prop) measurable_const)
   set g : H × (ℝ≥0∞ × E) → ℝ≥0∞ := fun x => ∫⁻ q, (Ioc (τ x.1) x.2.1 ×ˢ univ).indicator
       (fun q => h (x.1, q)) q ∂(markedHazard (G x.1))
-  have hg : Measurable g := measurable_lintegral_markedHazard G hτ hh
+  have hg : Measurable g := measurable_lintegral_markedHazard_nextPoint G hτ hh
   have hL : ∫⁻ ω, f (Y ω, W ω) ∂P = ∫⁻ y, ∫⁻ p, f (y, p) ∂G y ∂(P.map Y) := by
     rw [← lintegral_map hf hYW, ← hcomp, Measure.lintegral_compProd hf]
   have hR : ∫⁻ ω, g (Y ω, W ω) ∂P = ∫⁻ y, ∫⁻ p, g (y, p) ∂G y ∂(P.map Y) := by
@@ -639,7 +663,7 @@ theorem lintegral_mppCounting_eq_lintegral_mppCompensator [StandardBorelSpace E]
     exact ((measurable_lintegral_markedHazard (condDistrib (mppNext T Z n) (mppHist T Z n) P)
       (τ := fun y => (y (Fin.last n)).1)
       (measurable_fst.comp (measurable_pi_apply _)) (hh n)).comp
-      ((hY n).prodMk (hW n))).aemeasurable
+      ((hY n).prodMk (measurable_fst.comp (hW n)))).aemeasurable
   · intro n
     have hf : Measurable fun x : (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) =>
         (Iio ⊤ ×ˢ univ).indicator (fun q => h n (x.1, q)) x.2 := by
@@ -672,6 +696,18 @@ theorem measurable_snoc_prod (n : ℕ) :
   | cast j =>
     simp only [Fin.snoc_castSucc]
     exact (measurable_pi_apply j).comp measurable_fst
+
+/-- The law of the next history is the pushforward of the joint law of the current history
+and the next point under concatenation. -/
+theorem map_mppHist_succ {P : Measure Ω} {n : ℕ}
+    (h : Measurable fun ω => (mppHist T Z n ω, mppNext T Z n ω)) :
+    P.map (mppHist T Z (n + 1)) =
+      (P.map fun ω => (mppHist T Z n ω, mppNext T Z n ω)).map
+        fun x => Fin.snoc (α := fun _ => ℝ≥0∞ × E) x.1 x.2 := by
+  rw [Measure.map_map (measurable_snoc_prod n) h]
+  congr 1
+  funext ω
+  exact mppHist_succ n ω
 
 /-- **Next-point hazards determine the finite-dimensional laws** (cf. Jacod 1975, Theorem 3.4).
 Suppose `P` and `P'` give `(T₀, Z₀)` the same law, and under both measures `Zₙ₊₁ = z₀` whenever
@@ -724,15 +760,8 @@ theorem map_mppHist_eq_of_markedHazard_eq [StandardBorelSpace E] [Nonempty E]
       filter_upwards [hL n, hzG P (hz n), h2] with y hy hzy hzy'
       exact eq_of_restrict_eq_of_ae_top z₀ (by simp) (restrict_eq_of_markedHazard_eq (by simp) hy)
         hzy hzy'
-    have hsucc : ∀ M : Measure Ω, M.map (mppHist T Z (n + 1)) =
-        (M.map fun ω => (mppHist T Z n ω, mppNext T Z n ω)).map
-          fun x => Fin.snoc (α := fun _ => ℝ≥0∞ × E) x.1 x.2 := by
-      intro M
-      rw [Measure.map_map (measurable_snoc_prod n) hYW]
-      congr 1
-      funext ω
-      exact mppHist_succ n ω
-    rw [hsucc P, hsucc P', ← hcomp P, ← hcomp P', Measure.compProd_congr hGG, ih]
+    rw [map_mppHist_succ (P := P) hYW, map_mppHist_succ (P := P') hYW,
+      ← hcomp P, ← hcomp P', Measure.compProd_congr hGG, ih]
 
 /-- **Next-point hazards determine the law of the whole process.** Under the hypotheses of
 `map_mppHist_eq_of_markedHazard_eq`, the sequence `(Tₙ, Zₙ)ₙ` has the same law under `P` and

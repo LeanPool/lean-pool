@@ -66,6 +66,7 @@ public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureGirsanov
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
 public import LeanPool.StochasticAnalysisToolkit.ProductFourthMoment
+public import LeanPool.StochasticAnalysisToolkit.RandomMeasureIntegral
 public import LeanPool.StochasticAnalysisToolkit.SlutskyL2
 public import LeanPool.StochasticAnalysisToolkit.SubgaussianTransport
 public import LeanPool.StochasticAnalysisToolkit.Submission

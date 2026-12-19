@@ -17,13 +17,14 @@ standard Borel space, counting measure `ξ = ∑ₙ δ_{(Tₙ₊₁, Zₙ₊₁)
 `M_t = ξ([0, t] × A) - ν([0, t] × A)`.
 
 `martingale_mppCounting_sub_mppCompensator` needs `E ξ([0, t] × A) < ∞`. This file removes that
-hypothesis by localisation (Jacod 1975, Theorem 2.1): each `Tₙ` is a stopping time, and the
-process stopped at `Tₙ`, `ξ([0, t ∧ Tₙ] × A) - ν([0, t ∧ Tₙ] × A)`, is a martingale with no
-integrability hypothesis, because `ξ([0, Tₙ] × E) < n + 1` and `E ν([0, t ∧ Tₙ] × A)` equals
-`E ξ([0, t ∧ Tₙ] × A)` by the predictable compensator identity applied to the predictable
-integrand `1{s < r ≤ u, r ≤ Tₙ} 1_F 1_A`. The compensator may take the value `∞` on a null set
-only, so no finiteness hypothesis on `ν` is needed. If moreover `Tₙ → ∞` almost surely (no
-explosion), `M` is a local martingale in the sense of Mathlib's `Locally`.
+hypothesis by localisation as in Jacod 1975, formulation (2.6) of Theorem 2.1. Each `Tₙ` is a
+stopping time, and the process stopped at `Tₙ`, `ξ([0, t ∧ Tₙ] × A) - ν([0, t ∧ Tₙ] × A)`, is
+a martingale with no integrability hypothesis, because `ξ([0, Tₙ] × E) < n + 1` and
+`E ν([0, t ∧ Tₙ] × A)` equals `E ξ([0, t ∧ Tₙ] × A)` by the compensator identity applied to the
+predictable integrand `1{s < r ≤ u, r ≤ Tₙ} 1_F 1_A`. The stopped compensator is finite almost
+surely. If moreover `Tₙ → ∞` almost surely, `M` is a local martingale in the sense of
+Mathlib's `Locally`. For every outcome and index, the next time must be strictly later or equal
+to infinity.
 
 ## Main results
 
@@ -43,7 +44,7 @@ explosion), `M` is a local martingale in the sense of Mathlib's `Locally`.
 
 * J. Jacod, *Multivariate point processes: predictable projection, Radon–Nikodym derivatives,
   representation of martingales*, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31 (1975),
-  235–253, doi:10.1007/BF00536010 (Theorem 2.1).
+  235–253, doi:10.1007/BF00536010 (Theorem 2.1, formulation (2.6)).
 -/
 
 @[expose] public section
@@ -207,38 +208,6 @@ variable (hT : ∀ n, Measurable (T n)) (hZ : ∀ n, Measurable (Z n))
   (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤)
 include hT hZ hinc
 
-/-- The hazard mass `L_{Gₖ(Yₖ)}((Tₖ, Tₖ₊₁ ∧ t] × A)` is `𝓕_t`-measurable. -/
-theorem measurable_markedHazard_mppHist_Ioc_min (P : Measure Ω) [IsFiniteMeasure P] (k : ℕ)
-    (t : ℝ≥0∞) {A : Set E} (hA : MeasurableSet A) :
-    Measurable[mppFiltration hT hZ t] fun ω =>
-      markedHazard (condDistrib (mppNext T Z k) (mppHist T Z k) P (mppHist T Z k ω))
-        (Ioc (T k ω) (min (T (k + 1) ω) t) ×ˢ A) := by
-  set D : Set Ω := {ω | T k ω ≤ t ∧ T k ω ≠ ⊤} with hD
-  have hDm : MeasurableSet[mppFiltration hT hZ t] D :=
-    measurableSet_mppFiltration_le_ne_top hT hZ hinc k le_rfl
-  have hind : (fun ω => markedHazard (condDistrib (mppNext T Z k) (mppHist T Z k) P
-      (mppHist T Z k ω)) (Ioc (T k ω) (min (T (k + 1) ω) t) ×ˢ A)) =
-      D.indicator fun ω => markedHazard (condDistrib (mppNext T Z k) (mppHist T Z k) P
-        (mppHist T Z k ω)) (Ioc (T k ω) (min (T (k + 1) ω) t) ×ˢ A) := by
-    funext ω
-    by_cases hω : ω ∈ D
-    · rw [indicator_of_mem hω]
-    · rw [indicator_of_notMem hω, Ioc_eq_empty, empty_prod, measure_empty]
-      intro hlt
-      exact hω ⟨hlt.le.trans (min_le_right _ _),
-        (hlt.trans_le ((min_le_right _ _).trans le_top)).ne⟩
-  rw [hind]
-  refine measurable_indicator_of_comapOn_id hDm ?_
-  have hY := measurable_comapOn_mppFiltration_mppHist hT hZ hinc k t
-  have hTk : Measurable[@comapOn Ω Ω (mppFiltration hT hZ t) id D] (T k) := by
-    have h := (measurable_fst.comp (measurable_pi_apply (Fin.last k))).comp hY
-    exact h
-  have hmin := (measurable_min_mppFiltration hT hZ hinc (k + 1) t).mono
-    (le_comapOn_id (mppFiltration hT hZ t) D) le_rfl
-  have hG := measurable_markedHazard_Ioc_prod (condDistrib (mppNext T Z k) (mppHist T Z k) P) hA
-  have hcomp := hG.comp ((hY.prodMk hTk).prodMk hmin)
-  exact hcomp
-
 /-- The stopped compensator `ν([0, t ∧ Tₙ] × A)` is `𝓕_t`-measurable. -/
 theorem measurable_mppCompensator_Iic_min (P : Measure Ω) [IsFiniteMeasure P] (n : ℕ)
     (t : ℝ≥0∞) {A : Set E} (hA : MeasurableSet A) :
@@ -314,31 +283,30 @@ theorem setLIntegral_mppCounting_Ioc_min_eq {P : Measure Ω} [IsFiniteMeasure P]
     ← hind fun ω => mppCompensator T Z P ω (Ioc (min s (T n ω)) (min u (T n ω)) ×ˢ A)]
   exact key
 
-/-- **The stopped compensated counting process is a martingale** (Jacod 1975, Theorem 2.1).
-Let the points be increasing for every outcome, marks in a standard Borel space and `A` a
-measurable set of marks. For every `n`, `t ↦ ξ([0, t ∧ Tₙ] × A) - ν([0, t ∧ Tₙ] × A)`,
-`t ∈ [0, ∞)`, is a martingale with respect to the natural filtration. No integrability
-hypothesis is needed: `ξ([0, Tₙ] × E) < n + 1`. -/
+/-- The stopped compensated counting process is a martingale, as in Jacod 1975,
+formulation (2.6). Assume, for every outcome and index, that the next time is strictly later
+or is infinity. Let `A` be a measurable set of marks. For every `n`,
+`t ↦ ξ([0, t ∧ Tₙ] × A) - ν([0, t ∧ Tₙ] × A)`, `t ∈ [0, ∞)`, is a martingale with respect to
+the natural filtration. Its integrability follows from the bound `ξ([0, Tₙ] × E) < n + 1`
+and equality of the expected stopped masses. -/
 theorem martingale_mppCounting_sub_mppCompensator_min {P : Measure Ω} [IsFiniteMeasure P]
     (n : ℕ) {A : Set E} (hA : MeasurableSet A) :
     Martingale (fun (t : ℝ≥0) ω =>
       (mppCounting T Z ω (Iic (min (t : ℝ≥0∞) (T n ω)) ×ˢ A)).toReal -
         (mppCompensator T Z P ω (Iic (min (t : ℝ≥0∞) (T n ω)) ×ˢ A)).toReal)
       (mppFiltrationNNReal hT hZ) P := by
-  set 𝓕 := mppFiltrationNNReal hT hZ with h𝓕
+  set 𝓕 := mppFiltrationNNReal hT hZ
   set X : ℝ≥0∞ → Ω → ℝ≥0∞ := fun u ω => mppCounting T Z ω (Iic (min u (T n ω)) ×ˢ A) with hX
   set V : ℝ≥0∞ → Ω → ℝ≥0∞ := fun u ω =>
     mppCompensator T Z P ω (Iic (min u (T n ω)) ×ˢ A) with hV
   set dX : ℝ≥0∞ → ℝ≥0∞ → Ω → ℝ≥0∞ := fun s u ω =>
-    mppCounting T Z ω (Ioc (min s (T n ω)) (min u (T n ω)) ×ˢ A) with hdX
+    mppCounting T Z ω (Ioc (min s (T n ω)) (min u (T n ω)) ×ˢ A)
   set dV : ℝ≥0∞ → ℝ≥0∞ → Ω → ℝ≥0∞ := fun s u ω =>
-    mppCompensator T Z P ω (Ioc (min s (T n ω)) (min u (T n ω)) ×ˢ A) with hdV
+    mppCompensator T Z P ω (Ioc (min s (T n ω)) (min u (T n ω)) ×ˢ A)
   have hXm : ∀ u : ℝ≥0, Measurable[𝓕 u] (X u) :=
     fun u => measurable_mppCounting_Iic_min hT hZ hinc n u hA
   have hVm : ∀ u : ℝ≥0, Measurable[𝓕 u] (V u) :=
     fun u => measurable_mppCompensator_Iic_min hT hZ hinc P n u hA
-  have hXm' : ∀ u : ℝ≥0, Measurable (X u) := fun u => (hXm u).mono (𝓕.le u) le_rfl
-  have hVm' : ∀ u : ℝ≥0, Measurable (V u) := fun u => (hVm u).mono (𝓕.le u) le_rfl
   have hadd : ∀ (M : Ω → Measure (ℝ≥0∞ × E)) (s u : ℝ≥0∞) (ω : Ω), s ≤ u →
       M ω (Iic (min u (T n ω)) ×ˢ A) = M ω (Iic (min s (T n ω)) ×ˢ A) +
         M ω (Ioc (min s (T n ω)) (min u (T n ω)) ×ˢ A) :=
@@ -373,43 +341,11 @@ theorem martingale_mppCounting_sub_mppCompensator_min {P : Measure Ω} [IsFinite
       exact h1
     rw [hVe, ← h, ← hXe]
     exact hXint u
-  have hMint : ∀ u : ℝ≥0, Integrable (fun ω => (X u ω).toReal - (V u ω).toReal) P := fun u =>
-    (integrable_toReal_of_lintegral_ne_top (hXm' u).aemeasurable (hXint u)).sub
-      (integrable_toReal_of_lintegral_ne_top (hVm' u).aemeasurable (hVint u))
-  have hXI : ∀ u : ℝ≥0, Integrable (fun ω => (X u ω).toReal) P := fun u =>
-    integrable_toReal_of_lintegral_ne_top (hXm' u).aemeasurable (hXint u)
-  have hVI : ∀ u : ℝ≥0, Integrable (fun ω => (V u ω).toReal) P := fun u =>
-    integrable_toReal_of_lintegral_ne_top (hVm' u).aemeasurable (hVint u)
-  have hMm : ∀ u : ℝ≥0, StronglyMeasurable[𝓕 u] fun ω => (X u ω).toReal - (V u ω).toReal :=
-    fun u => ((hXm u).ennreal_toReal.sub (hVm u).ennreal_toReal).stronglyMeasurable
-  have hset : ∀ (s : Set Ω) (f : Ω → ℝ≥0∞), Measurable f → ∫⁻ ω, f ω ∂P ≠ ∞ →
-      ∫ ω in s, (f ω).toReal ∂P = (∫⁻ ω in s, f ω ∂P).toReal := by
-    intro s f hf hfint
-    exact integral_toReal hf.aemeasurable.restrict
-      (ae_restrict_of_ae (ae_lt_top hf hfint))
-  refine ⟨hMm, fun i j hij => ?_⟩
-  refine (ae_eq_condExp_of_forall_setIntegral_eq (𝓕.le i) (hMint j)
-    (fun s _ _ => (hMint i).integrableOn) (fun s hs _ => ?_) (hMm i).aestronglyMeasurable).symm
-  have hij' : (i : ℝ≥0∞) ≤ j := ENNReal.coe_le_coe.2 hij
-  rw [integral_sub (hXI i).integrableOn (hVI i).integrableOn,
-    integral_sub (hXI j).integrableOn (hVI j).integrableOn, hset s _ (hXm' i) (hXint i),
-    hset s _ (hVm' i) (hVint i), hset s _ (hXm' j) (hXint j), hset s _ (hVm' j) (hVint j)]
-  have hXadd : ∫⁻ ω in s, X j ω ∂P = ∫⁻ ω in s, X i ω ∂P + ∫⁻ ω in s, dX i j ω ∂P := by
-    rw [← lintegral_add_left (hXm' i)]
-    exact lintegral_congr fun ω => hadd _ i j ω hij'
-  have hVadd : ∫⁻ ω in s, V j ω ∂P = ∫⁻ ω in s, V i ω ∂P + ∫⁻ ω in s, dV i j ω ∂P := by
-    rw [← lintegral_add_left (hVm' i)]
-    exact lintegral_congr fun ω => hadd _ i j ω hij'
-  have hfinX := ne_top_of_le_ne_top (hXint j) (setLIntegral_le_lintegral s (X j))
-  have hfinV := ne_top_of_le_ne_top (hVint j) (setLIntegral_le_lintegral s (V j))
-  rw [hXadd] at hfinX ⊢
-  rw [hVadd] at hfinV ⊢
-  have hinc' : ∫⁻ ω in s, dX i j ω ∂P = ∫⁻ ω in s, dV i j ω ∂P :=
-    setLIntegral_mppCounting_Ioc_min_eq hT hZ hinc n hs hA
-  rw [hinc'] at hfinX ⊢
-  rw [ENNReal.toReal_add (ENNReal.add_ne_top.1 hfinX).1 (ENNReal.add_ne_top.1 hfinX).2,
-    ENNReal.toReal_add (ENNReal.add_ne_top.1 hfinV).1 (ENNReal.add_ne_top.1 hfinV).2]
-  ring
+  exact martingale_toReal_sub_of_setLIntegral_Ioc_eq
+    (time := fun t ω => min (t : ℝ≥0∞) (T n ω))
+    (fun ω _ _ h => min_le_min_right (T n ω) (ENNReal.coe_le_coe.2 h)) hA
+    hXm hVm hXint hVint (fun _ _ _ _ hs =>
+      setLIntegral_mppCounting_Ioc_min_eq hT hZ hinc n hs hA)
 
 /-- **The compensated counting process stopped at `Tₙ` is a martingale**, in the form of
 Mathlib's `stoppedProcess`, with no integrability hypothesis. -/
@@ -422,9 +358,10 @@ theorem martingale_stoppedProcess_mppCounting_sub_mppCompensator {P : Measure Ω
   rw [stoppedProcess_mppCounting_sub_mppCompensator P n A]
   exact martingale_mppCounting_sub_mppCompensator_min hT hZ hinc n hA
 
-/-- **The compensated counting process is a local martingale** (Jacod 1975, Theorem 2.1).
-Let the points be increasing for every outcome, marks in a standard Borel space, `A` a
-measurable set of marks, and assume no explosion: `supₙ Tₙ = ∞` almost surely. Then
+/-- The compensated counting process is a local martingale as in Jacod 1975, following
+formulation (2.6). Assume, for every outcome and index, that the next time is strictly later or
+is infinity. Let `A` be a measurable set of marks, and assume no explosion:
+`supₙ Tₙ = ∞` almost surely. Then
 `M_t = ξ([0, t] × A) - ν([0, t] × A)`, `t ∈ [0, ∞)`, is a local martingale of the natural
 filtration, with localising sequence `(Tₙ)`. No integrability hypothesis is needed. -/
 theorem locally_martingale_mppCounting_sub_mppCompensator {P : Measure Ω} [IsFiniteMeasure P]

@@ -308,6 +308,16 @@ theorem measure_Iic_prod_eq (M : Measure (ℝ≥0 × E)) (hM : M ({0} ×ˢ univ)
     _ ≤ M ({0} ×ˢ univ) + M (Ioc 0 b ×ˢ A) := measure_union_le _ _
     _ = M (Ioc 0 b ×ˢ A) := by rw [hM, zero_add]
 
+/-- The σ-algebra `𝓟 ⊗ 𝓔` is coarser than the product σ-algebra. -/
+theorem predictable_prod_le (𝓕 : MeasureTheory.Filtration ℝ≥0 mΩ) :
+    𝓕.predictable.prod (inferInstance : MeasurableSpace E) ≤
+      (inferInstance : MeasurableSpace ((ℝ≥0 × Ω) × E)) := by
+  rw [predictable_prod_eq_generateFrom]
+  refine MeasurableSpace.generateFrom_le ?_
+  rintro _ ⟨a, b, F, B, hF, hB, rfl | ⟨rfl, rfl⟩⟩
+  · exact (measurableSet_Ioc.prod (𝓕.le a _ hF)).prod hB
+  · exact (measurableSet_Iic.prod (𝓕.le 0 _ hF)).prod hB
+
 /-- **Compensator of a Poisson random measure.** If `N` is a Poisson random measure on
 `ℝ≥0 × E` with σ-finite intensity `Λ`, `Λ({0} × E) = 0` and `Λ([0, n] × A_n) < ∞` for measurable
 `A_n ↑ E`, then for every function `H ≥ 0` on `(ℝ≥0 × Ω) × E` measurable for the predictable
@@ -323,14 +333,7 @@ theorem IsPoissonRandomMeasure.lintegral_lintegral_predictable [SigmaFinite Λ]
   obtain ⟨κ, hκ, hae⟩ := IsPoissonRandomMeasure.exists_isSFiniteKernel_ae_eq h
   set e : Ω × (ℝ≥0 × E) → (ℝ≥0 × Ω) × E := fun p => ((p.2.1, p.1), p.2.2)
   have he : Measurable e := by fun_prop
-  -- the predictable σ-algebra is coarser than the product σ-algebra
-  have hle : 𝓕.predictable.prod (inferInstance : MeasurableSpace E) ≤
-      (inferInstance : MeasurableSpace ((ℝ≥0 × Ω) × E)) := by
-    rw [predictable_prod_eq_generateFrom]
-    refine MeasurableSpace.generateFrom_le ?_
-    rintro _ ⟨a, b, F, B, hF, hB, rfl | ⟨rfl, rfl⟩⟩
-    · exact (measurableSet_Ioc.prod (𝓕.le a _ hF)).prod hB
-    · exact (measurableSet_Iic.prod (𝓕.le 0 _ hF)).prod hB
+  have hle := predictable_prod_le (E := E) 𝓕
   set μ₁ := (P ⊗ₘ κ).map e
   set μ₂ := (P.prod Λ).map e
   have key₁ : ∀ G : (ℝ≥0 × Ω) × E → ℝ≥0∞, Measurable G →
@@ -394,6 +397,18 @@ theorem IsPoissonRandomMeasure.lintegral_lintegral_predictable [SigmaFinite Λ]
   have hHm : Measurable H := hH.mono hle le_rfl
   rw [← key₁ H hHm, ← key₂ H hHm, ← lintegral_trim hle hH, ← lintegral_trim hle hH, htrim]
 
+/-- The product intensity has no mass at time zero and is finite on each rectangle
+`[0, n] × spanningSets ν n`. -/
+theorem poissonCompensator_prod_hypotheses {μ : Measure ℝ≥0} {ν : Measure E}
+    [IsFiniteMeasureOnCompacts μ] [SigmaFinite ν] (hμ0 : μ {0} = 0) :
+    (μ.prod ν) ({0} ×ˢ univ) = 0 ∧
+      ∀ n : ℕ, (μ.prod ν) (Iic (n : ℝ≥0) ×ˢ spanningSets ν n) < ∞ := by
+  refine ⟨by rw [Measure.prod_prod, hμ0, zero_mul], fun n => ?_⟩
+  rw [Measure.prod_prod]
+  refine ENNReal.mul_lt_top ?_ (measure_spanningSets_lt_top ν n)
+  rw [← Icc_bot]
+  exact isCompact_Icc.measure_lt_top
+
 /-- **Compensator of a Poisson random measure with intensity `μ ⊗ ν`**, e.g. `ds ⊗ ν(dz)`:
 for `μ` finite on compact sets with `μ {0} = 0` and `ν` σ-finite, every function `H ≥ 0`
 measurable for the predictable σ-algebra of the natural filtration times the marks satisfies
@@ -405,25 +420,13 @@ theorem IsPoissonRandomMeasure.lintegral_lintegral_predictable_prod {μ : Measur
     (hH : Measurable[(poissonFiltration N h.measurable).predictable.prod inferInstance] H) :
     ∫⁻ ω, ∫⁻ x, H ((x.1, ω), x.2) ∂(N ω) ∂P =
       ∫⁻ ω, ∫⁻ s, ∫⁻ z, H ((s, ω), z) ∂ν ∂μ ∂P := by
-  have hle : (poissonFiltration N h.measurable).predictable.prod
-      (inferInstance : MeasurableSpace E) ≤
-        (inferInstance : MeasurableSpace ((ℝ≥0 × Ω) × E)) := by
-    rw [predictable_prod_eq_generateFrom]
-    refine MeasurableSpace.generateFrom_le ?_
-    rintro _ ⟨a, b, F, B, hF, hB, rfl | ⟨rfl, rfl⟩⟩
-    · exact (measurableSet_Ioc.prod ((poissonFiltration N h.measurable).le a _ hF)).prod hB
-    · exact (measurableSet_Iic.prod ((poissonFiltration N h.measurable).le 0 _ hF)).prod hB
-  have hHm : Measurable H := hH.mono hle le_rfl
-  rw [IsPoissonRandomMeasure.lintegral_lintegral_predictable h
-    (by rw [Measure.prod_prod, hμ0, zero_mul]) (monotone_spanningSets ν)
-    (measurableSet_spanningSets ν) (iUnion_spanningSets ν) (fun n => ?_) hH]
-  · refine lintegral_congr fun ω => ?_
-    exact lintegral_prod (fun x : ℝ≥0 × E => H ((x.1, ω), x.2))
-      (hHm.comp (by fun_prop)).aemeasurable
-  · rw [Measure.prod_prod]
-    refine ENNReal.mul_lt_top ?_ (measure_spanningSets_lt_top ν n)
-    rw [← Icc_bot]
-    exact isCompact_Icc.measure_lt_top
+  have hHm : Measurable H := hH.mono (predictable_prod_le _) le_rfl
+  have hprod := poissonCompensator_prod_hypotheses (ν := ν) hμ0
+  rw [IsPoissonRandomMeasure.lintegral_lintegral_predictable h hprod.1
+    (monotone_spanningSets ν) (measurableSet_spanningSets ν) (iUnion_spanningSets ν) hprod.2 hH]
+  refine lintegral_congr fun ω => ?_
+  exact lintegral_prod (fun x : ℝ≥0 × E => H ((x.1, ω), x.2))
+    (hHm.comp (by fun_prop)).aemeasurable
 
 end Compensator
 

@@ -832,44 +832,19 @@ theorem measurable_withDensity_markedHazard_Iio (κ : Kernel H (ℝ≥0∞ × E)
     {h : H × (ℝ≥0∞ × E) → ℝ≥0∞} (hh : Measurable h) :
     Measurable fun x : H × ℝ≥0∞ =>
       (markedHazard (κ x.1)).withDensity (fun q => h (x.1, q)) (Iio x.2 ×ˢ univ) := by
-  set κ' : Kernel ((H × ℝ≥0∞) × (ℝ≥0∞ × E)) (ℝ≥0∞ × E) :=
-    κ.comap (fun z => z.1.1) (by fun_prop)
-  have hS : Measurable fun z : (H × ℝ≥0∞) × (ℝ≥0∞ × E) => κ z.1.1 (Ici z.2.1 ×ˢ univ) := by
-    have hm := Kernel.measurable_kernel_prodMk_left (κ := κ')
-      (t := {w : ((H × ℝ≥0∞) × (ℝ≥0∞ × E)) × (ℝ≥0∞ × E) | w.1.2.1 ≤ w.2.1})
-      (measurableSet_le (by fun_prop) (by fun_prop))
-    convert hm using 1
-    funext z
-    simp only [κ', Kernel.comap_apply]
-    congr 1
-    ext p
-    simp [mem_prod]
-  set f : (H × ℝ≥0∞) × (ℝ≥0∞ × E) → ℝ≥0∞ := fun z =>
-    {z : (H × ℝ≥0∞) × (ℝ≥0∞ × E) | z.2.1 < ⊤}.indicator
-      (fun z => (κ z.1.1 (Ici z.2.1 ×ˢ univ))⁻¹) z *
-    {z : (H × ℝ≥0∞) × (ℝ≥0∞ × E) | z.2.1 < z.1.2}.indicator (fun z => h (z.1.1, z.2)) z
-    with hfdef
-  have h21 : Measurable fun z : (H × ℝ≥0∞) × (ℝ≥0∞ × E) => z.2.1 :=
+  have htime : Measurable fun z : (H × ℝ≥0∞) × (ℝ≥0∞ × E) => z.2.1 :=
     measurable_fst.comp measurable_snd
-  have h11 : Measurable fun z : (H × ℝ≥0∞) × (ℝ≥0∞ × E) => z.1.1 :=
+  have hhistory : Measurable fun z : (H × ℝ≥0∞) × (ℝ≥0∞ × E) => z.1.1 :=
     measurable_fst.comp measurable_fst
-  have h12 : Measurable fun z : (H × ℝ≥0∞) × (ℝ≥0∞ × E) => z.1.2 :=
-    measurable_snd.comp measurable_fst
-  have hf : Measurable f :=
-    (hS.inv.indicator (measurableSet_lt h21 measurable_const)).mul
-      ((hh.comp (h11.prodMk measurable_snd)).indicator (measurableSet_lt h21 h12))
-  have hm : ∀ t : ℝ≥0∞, MeasurableSet (Iio t ×ˢ (univ : Set E)) := fun t =>
-    measurableSet_Iio.prod MeasurableSet.univ
-  convert hf.lintegral_kernel_prod_right' (κ := κ.comap Prod.fst measurable_fst) using 1
+  have hf := (hh.comp (hhistory.prodMk measurable_snd)).indicator
+    (measurableSet_lt htime (measurable_snd.comp measurable_fst))
+  convert measurable_lintegral_markedHazard_prod κ hf using 1
   funext x
-  simp only [Kernel.comap_apply]
-  rw [withDensity_apply _ (hm x.2), ← lintegral_indicator (hm x.2), markedHazard,
-    lintegral_withDensity_eq_lintegral_mul _ (measurable_markedHazardDensity _)
-      ((show Measurable fun q => h (x.1, q) from hh.comp measurable_prodMk_left).indicator
-        (hm x.2))]
+  rw [withDensity_apply _ (measurableSet_Iio.prod MeasurableSet.univ),
+    ← lintegral_indicator (measurableSet_Iio.prod MeasurableSet.univ)]
   refine lintegral_congr fun q => ?_
-  simp only [hfdef, Pi.mul_apply, markedHazardDensity, indicator_apply, mem_prod, mem_Iio,
-    mem_univ, and_true, mem_ofPred_eq]
+  simp only [indicator_apply, mem_prod, mem_Iio, mem_univ, and_true, mem_ofPred_eq,
+    Function.comp_apply]
 
 /-- The kernel `x ↦ G^{y(x, ·)}_{κ(x)}`: `κ(x)` with Jacod's density `markedGirsanovDensity`. -/
 noncomputable def girsanovKernel (κ : Kernel H (ℝ≥0∞ × E)) [IsSFiniteKernel κ]
@@ -976,7 +951,8 @@ theorem measurable_mppGirsanovDensity [∀ n, IsSFiniteKernel (G n)] (hy : ∀ n
     exact (ih.comp hinit).mul ((measurable_markedGirsanovDensity_uncurry (G n) (hy n)).comp
       (hinit.prodMk (measurable_pi_apply _)))
 
-/-- **Girsanov's theorem for marked point processes** (Jacod 1975, §5). Let `P = mppLaw G μ₀`
+/-- **Finite-history likelihood ratio for a change of next-point kernels.**
+This is a kernel-based version of Jacod (1975), Theorem 5.1. Let `P = mppLaw G μ₀`
 and `Pʸ = mppLaw Gʸ μ₀`, where `Gʸₙ = girsanovKernel (Gₙ) (yₙ)` has density
 `markedGirsanovDensity (Gₙ(y)) (yₙ(y, ·))` with respect to `Gₙ(y)`. Then, on `σ(Yₙ)`,
 `dPʸ/dP = Lₙ(Yₙ)` with `Lₙ = mppGirsanovDensity G y n` the product of the one-point densities. -/
@@ -992,18 +968,11 @@ theorem map_mppHist_mppLaw_girsanovKernel [∀ n, IsMarkovKernel (G n)]
     rw [map_mppHist_zero_seq, map_mppHist_zero_seq, map_apply_zero_mppLaw, map_apply_zero_mppLaw]
     exact withDensity_one.symm
   | succ n ih =>
-    have hsucc : ∀ M : Measure (ℕ → ℝ≥0∞ × E), M.map (mppHist seqTime seqMark (n + 1)) =
-        (M.map fun ω => (mppHist seqTime seqMark n ω, mppNext seqTime seqMark n ω)).map
-          fun x => Fin.snoc (α := fun _ => ℝ≥0∞ × E) x.1 x.2 := by
-      intro M
-      rw [Measure.map_map (measurable_snoc_prod n) ((hY n).prodMk (hW n))]
-      congr 1
-      funext ω
-      exact mppHist_succ n ω
     have : IsSFiniteKernel ((G n).withDensity fun x q =>
         markedGirsanovDensity (G n x) (fun q => y n (x, q)) q) :=
       inferInstanceAs (IsSFiniteKernel (girsanovKernel (G n) (y n)))
-    rw [hsucc, hsucc, map_mppHist_mppNext_mppLaw, map_mppHist_mppNext_mppLaw, ih, girsanovKernel,
+    rw [map_mppHist_succ ((hY n).prodMk (hW n)), map_mppHist_succ ((hY n).prodMk (hW n)),
+      map_mppHist_mppNext_mppLaw, map_mppHist_mppNext_mppLaw, ih, girsanovKernel,
       Measure.withDensity_compProd_withDensity (measurable_mppGirsanovDensity hy n)
         (measurable_markedGirsanovDensity_uncurry (G n) (hy n)),
       ← Measure.map_withDensity_comp (measurable_snoc_prod n)

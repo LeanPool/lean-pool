@@ -6,7 +6,7 @@ Authors: Michel Hua
 module
 
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessMartingale
-public import LeanPool.StochasticAnalysisToolkit.PoissonCompensatorSigned
+public import LeanPool.StochasticAnalysisToolkit.RandomMeasureIntegral
 
 /-!
 # Integrals against a marked point process and its compensator
@@ -29,9 +29,9 @@ predictable σ-algebra times the marks, with `E ∫ |f| dν < ∞`: `E ∫ |f| d
 **Compensated integrals.** `mppCompensatedIntegral` is `∫_s f dξ - ∫_s f dν`, the integral
 against the compensated measure `ξ - ν` written as a difference. It has mean zero on `[0, t] × E`,
 and if `E ∫_{[0, t] × E} |f| dν < ∞` for every finite `t`, then `t ↦ ∫_{[0, t] × E} f d(ξ - ν)`
-is a martingale for the natural filtration. Its adaptedness rests on the converse of Jacod's
-Lemma 3.3 (`measurableSet_inter_mppStratum`): on `{Tₙ ≤ t, Tₙ < ∞}` the history `Yₙ` is
-`𝓕_t`-measurable, and a predictable integrand is a function of `Yₙ` on `(Tₙ, Tₙ₊₁]`.
+is a martingale for the natural filtration. On `{Tₙ ≤ t, Tₙ < ∞}`, the history `Yₙ` is observable
+in `𝓕_t` (`measurableSet_mppHist_mem`). The predictable factorization related to Jacod's
+Lemma 3.3 expresses the integrand through `Yₙ` on `(Tₙ, Tₙ₊₁]`.
 
 The difference form needs `f` integrable against both `ξ` and `ν`. Jacod's stochastic integral
 against `ξ - ν` for integrands with only a square-integrability condition, which is not a
@@ -260,16 +260,9 @@ theorem measurable_lintegral_mppCompensator (hT : ∀ n, Measurable (T n))
   refine Measurable.tsum fun n => ?_
   have h := measurable_lintegral_markedHazard ((condDistrib (mppNext T Z n) (mppHist T Z n)
     P).comap (mppHist T Z n) (measurable_mppHist hT hZ n)) (τ := T n) (hT n) hg
-  have heq : (fun ω => ∫⁻ q, (Ioc (T n ω) (T (n + 1) ω) ×ˢ univ).indicator (fun q => g (ω, q)) q
-      ∂(markedHazard (condDistrib (mppNext T Z n) (mppHist T Z n) P (mppHist T Z n ω)))) =
-      (fun x : Ω × (ℝ≥0∞ × E) => ∫⁻ q, (Ioc (T n x.1) x.2.1 ×ˢ univ).indicator
-        (fun q => g (x.1, q)) q ∂(markedHazard (((condDistrib (mppNext T Z n) (mppHist T Z n)
-          P).comap (mppHist T Z n) (measurable_mppHist hT hZ n)) x.1))) ∘
-        (fun ω => (ω, (T (n + 1) ω, Classical.arbitrary E))) := by
-    funext ω
-    simp only [Function.comp_apply, Kernel.comap_apply]
-  rw [heq]
-  exact h.comp (measurable_id.prodMk ((hT (n + 1)).prodMk measurable_const))
+  convert h.comp (measurable_id.prodMk (hT (n + 1))) using 1
+  funext ω
+  simp only [Function.comp_apply, Kernel.comap_apply, id_eq]
 
 end Lintegral
 
@@ -757,7 +750,7 @@ theorem measurable_setLIntegral_mppCompensator_Iic (P : Measure Ω) [IsFiniteMea
     (le_comapOn_id (mppFiltration hT hZ t) {ω | T n ω ≤ t ∧ T n ω ≠ ⊤}) le_rfl
   have hG := measurable_lintegral_markedHazard (condDistrib (mppNext T Z n) (mppHist T Z n) P)
     (τ := fun y => (y (Fin.last n)).1) (measurable_fst.comp (measurable_pi_apply _)) (hh n)
-  have hc := hG.comp (hY.prodMk (hmin.prodMk (measurable_const (a := Classical.arbitrary E))))
+  have hc := hG.comp (hY.prodMk hmin)
   convert hc using 1
   funext ω
   simp only [Function.comp_apply, hL]
@@ -809,10 +802,10 @@ variable {E Ω : Type*} [MeasurableSpace E] [StandardBorelSpace E] [Nonempty E]
   {mΩ : MeasurableSpace Ω} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} {P : Measure Ω}
   [IsFiniteMeasure P]
 
-/-- **The compensated integral process is a martingale** (Jacod 1975, Theorem 2.1). Let the
-points be increasing for every outcome, marks in a standard Borel space, and `f` a real-valued
-integrand, measurable for the predictable σ-algebra of the natural filtration times the marks,
-with `E ∫_{[0, t] × E} |f| dν < ∞` for every finite `t`. Then
+/-- The unstopped signed-integral martingale is a finite-expectation corollary of the
+predictable-projection identity in Jacod 1975, Theorem 2.1. Assume, for every outcome and index,
+that the next time is strictly later or is infinity. For a real-valued predictable integrand
+`f` with `E ∫_{[0, t] × E} |f| dν < ∞` for every finite `t`,
 `t ↦ ∫_{[0, t] × E} f d(ξ - ν) = ∫_{[0, t] × E} f dξ - ∫_{[0, t] × E} f dν`, `t ∈ [0, ∞)`, is a
 martingale with respect to the natural filtration. -/
 theorem martingale_mppCompensatedIntegral (hT : ∀ n, Measurable (T n))

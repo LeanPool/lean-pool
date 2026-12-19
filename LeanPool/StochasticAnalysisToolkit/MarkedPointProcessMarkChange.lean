@@ -20,9 +20,10 @@ has marks `Z'₀ = Z₀`, `Z'ₙ₊₁ = gₙ(Yₙ, Tₙ₊₁, Zₙ₊₁)` (`m
 The general comparison result is `mppFiltration_le_iff`: for two mark sequences `Z`, `Z'` with
 the same points and the same initial mark, `𝓕^Z_t ≤ 𝓕^{Z'}_t` for every `t` if and only if every
 mark `Zₙ₊₁` with `Tₙ₊₁ < ∞` is a measurable function of the history `(Y'ₙ, Tₙ₊₁, Z'ₙ₊₁)` of `Z'`.
-The "if" direction uses the converse of Jacod's Lemma 3.3 (`measurableSet_mppHist_mem`); the
-"only if" direction uses Jacod's Lemma 3.3 (`mppFiltration_le_comapOn`) at rational times and
-the Doob–Dynkin lemma (`exists_measurable_eq_of_measurable_comapOn`).
+The "if" direction uses measurability of finite histories on their active intervals
+(`measurableSet_mppHist_mem`). The "only if" direction uses a fixed-time filtration trace
+inclusion related to Jacod's Lemma 3.3 (`mppFiltration_le_comapOn`) at rational times and the
+Doob–Dynkin lemma (`exists_measurable_eq_of_measurable_comapOn`).
 
 ## Main results
 
@@ -242,6 +243,27 @@ theorem mppFiltration_markChange_eq_of_eq_comp (hT : ∀ n, Measurable (T n))
   le_antisymm (mppFiltration_markChange_le hT hZ hinc hg t)
     (mppFiltration_le_of_eq_comp (Z := markChange T Z g) hT _ hZ hinc (fun _ => rfl) hf t)
 
+/-- The old history as a function of the new one, for a left inverse `g*` of the change of
+marks: `Z₀ = Z'₀` and `Zₖ₊₁ = g*ₖ(Yₖ, Tₖ₊₁, Z'ₖ₊₁)`. -/
+def markChangeHistInv (ginv : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → E) :
+    (n : ℕ) → (Fin (n + 1) → ℝ≥0∞ × E) → Fin (n + 1) → ℝ≥0∞ × E
+  | 0 => id
+  | n + 1 => fun y => Fin.snoc (α := fun _ => ℝ≥0∞ × E) (markChangeHistInv ginv n (Fin.init y))
+      ((y (Fin.last (n + 1))).1,
+        ginv n (markChangeHistInv ginv n (Fin.init y), y (Fin.last (n + 1))))
+
+theorem measurable_markChangeHistInv {ginv : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → E}
+    (hginv : ∀ n, Measurable (ginv n)) (n : ℕ) :
+    Measurable (markChangeHistInv ginv n) := by
+  induction n with
+  | zero => exact measurable_id
+  | succ n ih =>
+    have hinit : Measurable fun w : Fin (n + 1 + 1) → ℝ≥0∞ × E => Fin.init w :=
+      Measurable.of_eval fun i => measurable_pi_apply _
+    exact (measurable_snoc_prod n).comp ((ih.comp hinit).prodMk
+      ((measurable_pi_apply _).fst.prodMk
+        ((hginv n).comp ((ih.comp hinit).prodMk (measurable_pi_apply _)))))
+
 /-- **Equality of filtrations from a left inverse in the mark variable.** Suppose that the change
 of marks can be undone along the points with `Tₙ₊₁ < ∞` by a jointly measurable map
 `g*ₙ(Yₙ, Tₙ₊₁, ·)` evaluated at the new mark: `Zₙ₊₁ = g*ₙ(Yₙ, Tₙ₊₁, Z'ₙ₊₁)`. Then the history
@@ -254,47 +276,32 @@ theorem mppFiltration_markChange_eq_of_comp_eq (hT : ∀ n, Measurable (T n))
       ginv n (mppHist T Z n ω, mppNext T (markChange T Z g) n ω) = Z (n + 1) ω)
     (t : ℝ≥0∞) :
     mppFiltration hT (measurable_markChange hT hZ hg) t = mppFiltration hT hZ t := by
-  have hΦ : ∀ n, ∃ Φ : (Fin (n + 1) → ℝ≥0∞ × E) → (Fin (n + 1) → ℝ≥0∞ × E), Measurable Φ ∧
-      ∀ ω, T n ω ≠ ⊤ → mppHist T Z n ω = Φ (mppHist T (markChange T Z g) n ω) := by
+  have recover : ∀ n ω, T n ω ≠ ⊤ →
+      markChangeHistInv ginv n (mppHist T (markChange T Z g) n ω) = mppHist T Z n ω := by
     intro n
     induction n with
     | zero =>
-      refine ⟨id, measurable_id, fun ω _ => ?_⟩
+      intro ω _
       funext i
       have hi : (i : ℕ) = 0 := Nat.lt_one_iff.1 i.isLt
-      simp only [mppHist, hi, id, markChange_zero]
+      simp only [markChangeHistInv, mppHist, hi, id, markChange_zero]
     | succ n ih =>
-      obtain ⟨Φ, hΦm, hΦ⟩ := ih
-      set init : (Fin (n + 2) → ℝ≥0∞ × E) → (Fin (n + 1) → ℝ≥0∞ × E) :=
-        fun y i => y i.castSucc with hinit
-      have hinitm : Measurable init := Measurable.of_eval fun i => measurable_pi_apply _
-      refine ⟨fun y => Fin.snoc (α := fun _ => ℝ≥0∞ × E) (Φ (init y))
-          ((y (Fin.last (n + 1))).1, ginv n (Φ (init y), y (Fin.last (n + 1)))),
-        (measurable_snoc_prod n).comp ((hΦm.comp hinitm).prodMk
-          (((measurable_pi_apply _).fst).prodMk
-            ((hginv n).comp ((hΦm.comp hinitm).prodMk (measurable_pi_apply _))))),
-        fun ω hω => ?_⟩
+      intro ω hω
       have hωn : T n ω ≠ ⊤ :=
         ne_top_of_le_ne_top hω ((hinc ω n).elim le_of_lt fun h => h ▸ le_top)
-      have hinitY : init (mppHist T (markChange T Z g) (n + 1) ω) =
-          mppHist T (markChange T Z g) n ω := by
-        funext i
-        simp [hinit, mppHist]
-      have hlastY : mppHist T (markChange T Z g) (n + 1) ω (Fin.last (n + 1)) =
-          mppNext T (markChange T Z g) n ω := by
-        simp [mppHist, mppNext]
-      simp only [hinitY, hlastY]
-      rw [mppHist_succ, ← hΦ ω hωn, hleft n ω hω]
+      simp only [mppHist_succ (Z := markChange T Z g), markChangeHistInv, Fin.init_snoc,
+        Fin.snoc_last, ih ω hωn, hleft n ω hω, mppHist_succ (Z := Z)]
       rfl
   refine mppFiltration_markChange_eq_of_eq_comp hT hZ hinc hg (fun n => ?_) t
-  obtain ⟨Φ, hΦm, hΦ⟩ := hΦ n
-  refine ⟨fun x => ginv n (Φ x.1, x.2), (hginv n).comp ((hΦm.comp measurable_fst).prodMk
-    measurable_snd), fun ω hω => ?_⟩
+  refine ⟨fun x => ginv n (markChangeHistInv ginv n x.1, x.2),
+    (hginv n).comp (((measurable_markChangeHistInv hginv n).comp measurable_fst).prodMk
+      measurable_snd), fun ω hω => ?_⟩
   have hωn : T n ω ≠ ⊤ :=
     ne_top_of_le_ne_top hω ((hinc ω n).elim le_of_lt fun h => h ▸ le_top)
   change Z (n + 1) ω =
-    ginv n (Φ (mppHist T (markChange T Z g) n ω), mppNext T (markChange T Z g) n ω)
-  rw [← hΦ ω hωn, hleft n ω hω]
+    ginv n (markChangeHistInv ginv n (mppHist T (markChange T Z g) n ω),
+      mppNext T (markChange T Z g) n ω)
+  rw [recover n ω hωn, hleft n ω hω]
 
 /-- **Equality of filtrations for an invertible change of marks.** If each map `gₙ(y, s, ·)` has
 a left inverse `g*ₙ(y, s, ·)`, jointly measurable in `(y, s, z)`, then the change of marks does

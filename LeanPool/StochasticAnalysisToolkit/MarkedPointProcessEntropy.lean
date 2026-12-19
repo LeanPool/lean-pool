@@ -34,7 +34,7 @@ equal to `yₖ(Yₖ, ·)` on `(Tₖ, Tₖ₊₁]`.
   `E_{Gʸ}[∫_{[0, T) × E} g dL] = ∫ g Sʸ dL` for measurable `g ≥ 0`.
 * `klDiv_hazardLaw_withDensity_eq_lintegral_hazardSurvival`, `klDiv_hazardLaw_withDensity`:
   **relative entropy for one point**, `H(Gʸ | G) = ∫ φ(y) Sʸ dL = E_{Gʸ}[∫_{[0, T) × E} φ(y) dL]`.
-* `klDiv_compProd_withDensity`: `H(μ ⊗ κ_f | μ ⊗ κ) = ∫ H(κ_f(x) | κ(x)) μ(dx)` for a Markov
+* `klDiv_compProd_withDensity`: `H(μ ⊗ κ_f | μ ⊗ κ) = ∫ H(κ_f(x) | κ(x)) μ(dx)` for a finite
   kernel `κ_f = κ.withDensity f`.
 * `klDiv_map_mppHist_mppLaw_girsanovKernel`: **chain rule along the strata**,
   `H(Pʸ|σ(Yₙ) | P|σ(Yₙ)) = ∑_{k < n} Eʸ[H(Gʸₖ(Yₖ) | Gₖ(Yₖ))]`, with no integrability hypothesis.
@@ -392,7 +392,8 @@ theorem klDiv_hazardLaw_withDensity_eq_lintegral_hazardSurvival
       (hy.mul hSm).aemeasurable (ae_of_all _ fun p => ENNReal.mul_lt_top (hyne p).lt_top
         (hazardSurvival_ne_top _ _).lt_top)]
 
-/-- **Relative entropy of `Gʸ` with respect to `G`** (the one-point case of Jacod 1975, §5):
+/-- **Relative entropy of `Gʸ` with respect to `G`**, derived from the one-point likelihood ratio
+corresponding to Jacod (1975), Section 5:
 under the hypotheses of `klDiv_hazardLaw_withDensity_eq_lintegral_hazardSurvival`,
 `H(Gʸ | G) = E_{Gʸ}[∫_{[0, T) × E} (y log y - y + 1) dL_G]`, where `(T, Z)` has law `Gʸ`. -/
 theorem klDiv_hazardLaw_withDensity (hadm : GirsanovAdmissible G y z₀) (hy : Measurable y)
@@ -411,11 +412,11 @@ section CompProd
 
 variable {α β : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
 
-/-- **Conditional relative entropy**: for a Markov kernel `κ` and a measurable density `f` such
-that `κ_f = κ.withDensity f` is Markov, `H(μ ⊗ κ_f | μ ⊗ κ) = ∫ H(κ_f(x) | κ(x)) μ(dx)`. -/
+/-- **Conditional relative entropy**: for a finite kernel `κ` and a measurable density `f` such
+that `κ_f = κ.withDensity f` is finite, `H(μ ⊗ κ_f | μ ⊗ κ) = ∫ H(κ_f(x) | κ(x)) μ(dx)`. -/
 theorem klDiv_compProd_withDensity (μ : Measure α) [IsFiniteMeasure μ] (κ : Kernel α β)
-    [IsMarkovKernel κ] {f : α → β → ℝ≥0∞} (hf : Measurable (Function.uncurry f))
-    [IsMarkovKernel (κ.withDensity f)] :
+    [IsFiniteKernel κ] {f : α → β → ℝ≥0∞} (hf : Measurable (Function.uncurry f))
+    [IsFiniteKernel (κ.withDensity f)] :
     klDiv (μ ⊗ₘ κ.withDensity f) (μ ⊗ₘ κ) = ∫⁻ x, klDiv (κ.withDensity f x) (κ x) ∂μ := by
   have hf' : Measurable fun p : α × β => f p.1 p.2 := hf
   have hac : μ ⊗ₘ κ.withDensity f ≪ μ ⊗ₘ κ := by
@@ -463,14 +464,6 @@ theorem klDiv_map_mppHist_mppLaw_girsanovKernel [∀ n, IsMarkovKernel (G n)]
     rw [map_mppHist_zero_seq, map_mppHist_zero_seq, map_apply_zero_mppLaw, map_apply_zero_mppLaw,
       klDiv_self, Finset.sum_range_zero]
   | succ n ih =>
-    have hsucc : ∀ M : Measure (ℕ → ℝ≥0∞ × E), M.map (mppHist seqTime seqMark (n + 1)) =
-        (M.map fun ω => (mppHist seqTime seqMark n ω, mppNext seqTime seqMark n ω)).map
-          fun x => Fin.snoc (α := fun _ => ℝ≥0∞ × E) x.1 x.2 := by
-      intro M
-      rw [Measure.map_map (measurable_snoc_prod n) ((hY n).prodMk (hW n))]
-      congr 1
-      funext ω
-      exact mppHist_succ n ω
     have hinv : Measurable fun w : Fin (n + 1 + 1) → ℝ≥0∞ × E =>
         (Fin.init w, w (Fin.last (n + 1))) :=
       (Measurable.of_eval fun _ => measurable_pi_apply _).prodMk (measurable_pi_apply _)
@@ -480,7 +473,8 @@ theorem klDiv_map_mppHist_mppLaw_girsanovKernel [∀ n, IsMarkovKernel (G n)]
     have hlast := klDiv_compProd_withDensity
       ((mppLaw (fun n => girsanovKernel (G n) (y n)) μ₀).map (mppHist seqTime seqMark n)) (G n)
       (measurable_markedGirsanovDensity_uncurry (G n) (hy n))
-    rw [hsucc, hsucc, map_mppHist_mppNext_mppLaw, map_mppHist_mppNext_mppLaw,
+    rw [map_mppHist_succ ((hY n).prodMk (hW n)), map_mppHist_succ ((hY n).prodMk (hW n)),
+      map_mppHist_mppNext_mppLaw, map_mppHist_mppNext_mppLaw,
       klDiv_map_eq_of_ae_leftInverse (measurable_snoc_prod n) hinv
         (ae_of_all _ fun x => by simp [Fin.init_snoc, Fin.snoc_last])
         (ae_of_all _ fun x => by simp [Fin.init_snoc, Fin.snoc_last]),
@@ -492,16 +486,19 @@ theorem klDiv_map_mppHist_mppLaw_girsanovKernel [∀ n, IsMarkovKernel (G n)]
 `0 < ε`, `C < ∞`, then `H(Pʸ|σ(Yₙ) | P|σ(Yₙ))` equals
 `Eʸ[∑_{k < n} ∫_{[0, Tₖ₊₁) × E} (yₖ log yₖ - yₖ + 1)(Yₖ, ·) dL_{Gₖ(Yₖ)}]`. -/
 theorem klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum [MeasurableSingletonClass E]
-    [∀ n, IsMarkovKernel (G n)] [∀ n, IsMarkovKernel (girsanovKernel (G n) (y n))]
+    [∀ n, IsMarkovKernel (G n)]
     {μ₀ : Measure (ℝ≥0∞ × E)} [IsProbabilityMeasure μ₀] (hy : ∀ n, Measurable (y n)) {z₀ : E}
     (hadm : ∀ n x, GirsanovAdmissible (G n x) (fun q => y n (x, q)) z₀) {ε C : ℝ≥0}
     (hε : ε ≠ 0) (hyε : ∀ n p, (ε : ℝ≥0∞) ≤ y n p) (hyC : ∀ n p, y n p ≤ C) (n : ℕ) :
+    letI := fun n => isMarkovKernel_girsanovKernel (G n) (hy n) (hadm n)
     klDiv ((mppLaw (fun n => girsanovKernel (G n) (y n)) μ₀).map (mppHist seqTime seqMark n))
         ((mppLaw G μ₀).map (mppHist seqTime seqMark n)) =
       ∑ k ∈ Finset.range n, ∫⁻ ω, (∫⁻ p in Iio (seqTime (k + 1) ω) ×ˢ univ,
           ENNReal.ofReal (klFun (y k (mppHist seqTime seqMark k ω, p)).toReal)
             ∂markedHazard (G k (mppHist seqTime seqMark k ω)))
         ∂mppLaw (fun n => girsanovKernel (G n) (y n)) μ₀ := by
+  have _ : ∀ n, IsMarkovKernel (girsanovKernel (G n) (y n)) :=
+    fun n => isMarkovKernel_girsanovKernel (G n) (hy n) (hadm n)
   have hY := measurable_mppHist (measurable_seqTime (E := E)) measurable_seqMark
   have hW := measurable_mppNext (measurable_seqTime (E := E)) measurable_seqMark
   rw [klDiv_map_mppHist_mppLaw_girsanovKernel hy n]
@@ -536,23 +533,27 @@ theorem klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum [MeasurableSingletonClass
     _ = _ := lintegral_map hF ((hY k).prodMk (hW k))
 
 /-- **Relative entropy of `Pʸ` with respect to `P` on `σ(Yₙ)`, written with the compensator**
-(Jacod 1975, §5): if moreover every `Gₙ(x)` is carried by `{T > Tₙ(x)} ∪ {T = ∞}`, then
+as a corollary of the likelihood-ratio formula corresponding to Jacod (1975), Section 5.
+If every `Gₙ(x)` is also carried by `{T > Tₙ(x)} ∪ {T = ∞}`, then
 `H(Pʸ|σ(Yₙ) | P|σ(Yₙ))` equals
 `Eʸ[∑_{k < n} ∫_{(Tₖ, Tₖ₊₁] × E} (yₖ log yₖ - yₖ + 1)(Yₖ, ·) dL_{Gₖ(Yₖ)}]`, i.e.
 `Eʸ[∫_{(T₀, Tₙ] × E} (y log y - y + 1) dν]` with `ν` the compensator of `P` and
 `y = yₖ(Yₖ, ·)` on `(Tₖ, Tₖ₊₁]`. -/
 theorem klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum_Ioc [MeasurableSingletonClass E]
-    [∀ n, IsMarkovKernel (G n)] [∀ n, IsMarkovKernel (girsanovKernel (G n) (y n))]
+    [∀ n, IsMarkovKernel (G n)]
     {μ₀ : Measure (ℝ≥0∞ × E)} [IsProbabilityMeasure μ₀] (hy : ∀ n, Measurable (y n)) {z₀ : E}
     (hadm : ∀ n x, GirsanovAdmissible (G n x) (fun q => y n (x, q)) z₀)
     (hG : ∀ n x, ∀ᵐ q ∂(G n x), (x (Fin.last n)).1 < q.1 ∨ q.1 = ⊤) {ε C : ℝ≥0}
     (hε : ε ≠ 0) (hyε : ∀ n p, (ε : ℝ≥0∞) ≤ y n p) (hyC : ∀ n p, y n p ≤ C) (n : ℕ) :
+    letI := fun n => isMarkovKernel_girsanovKernel (G n) (hy n) (hadm n)
     klDiv ((mppLaw (fun n => girsanovKernel (G n) (y n)) μ₀).map (mppHist seqTime seqMark n))
         ((mppLaw G μ₀).map (mppHist seqTime seqMark n)) =
       ∑ k ∈ Finset.range n, ∫⁻ ω, (∫⁻ p in Ioc (seqTime k ω) (seqTime (k + 1) ω) ×ˢ univ,
           ENNReal.ofReal (klFun (y k (mppHist seqTime seqMark k ω, p)).toReal)
             ∂markedHazard (G k (mppHist seqTime seqMark k ω)))
         ∂mppLaw (fun n => girsanovKernel (G n) (y n)) μ₀ := by
+  have _ : ∀ n, IsMarkovKernel (girsanovKernel (G n) (y n)) :=
+    fun n => isMarkovKernel_girsanovKernel (G n) (hy n) (hadm n)
   rw [klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum hy hadm hε hyε hyC n]
   refine Finset.sum_congr rfl fun k _ => lintegral_congr fun ω => ?_
   exact setLIntegral_markedHazard_Iio_prod_eq_Ioc (hadm k _).noAtom (hG k _) _ _

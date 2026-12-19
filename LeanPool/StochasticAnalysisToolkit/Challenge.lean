@@ -37,7 +37,6 @@ public import LeanPool.StochasticAnalysisToolkit.PoissonKakutani
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessEntropy
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessIntegral
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessUniqueness
-public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessGirsanovPoisson
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -600,11 +599,11 @@ public theorem problem_klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum :
     ∀ {E : Type*} [MeasurableSpace E] {G : ∀ n, Kernel (Fin (n + 1) → ℝ≥0∞ × E) (ℝ≥0∞ × E)}
       {y : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0∞} [MeasurableSingletonClass E]
       [∀ n, IsMarkovKernel (G n)]
-      [∀ n, IsMarkovKernel (MarkedPointProcess.girsanovKernel (G n) (y n))]
       {μ₀ : Measure (ℝ≥0∞ × E)} [IsProbabilityMeasure μ₀] (_hy : ∀ n, Measurable (y n)) {z₀ : E}
       (_hadm : ∀ n x, MarkedPointProcess.GirsanovAdmissible (G n x) (fun q => y n (x, q)) z₀)
       {ε C : ℝ≥0} (_hε : ε ≠ 0) (_hyε : ∀ n p, (ε : ℝ≥0∞) ≤ y n p) (_hyC : ∀ n p, y n p ≤ C)
       (n : ℕ),
+      letI := fun k => MarkedPointProcess.isMarkovKernel_girsanovKernel (G k) (_hy k) (_hadm k)
       InformationTheory.klDiv
           ((MarkedPointProcess.mppLaw (fun n => MarkedPointProcess.girsanovKernel (G n) (y n))
             μ₀).map (MarkedPointProcess.mppHist MarkedPointProcess.seqTime
@@ -617,9 +616,4 @@ public theorem problem_klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum :
             ∂MarkedPointProcess.markedHazard (G k (MarkedPointProcess.mppHist
               MarkedPointProcess.seqTime MarkedPointProcess.seqMark k ω)))
           ∂MarkedPointProcess.mppLaw (fun n => MarkedPointProcess.girsanovKernel (G n) (y n)) μ₀ :=
-  sorry
-
-public theorem problem_exp_neg_intervalIntegral_eq :
-    ∀ {a : ℝ → ℝ} {u v : ℝ} (_ha : IntervalIntegrable a volume u v),
-      Real.exp (-∫ r in u..v, a r) = 1 - ∫ s in u..v, Real.exp (-∫ r in u..s, a r) * a s :=
   sorry

@@ -68,8 +68,10 @@ project:
     the initial law and history-indexed hazards determine the process law, a form of Jacod's
     uniqueness theorem. The files prove the predictable compensator identity, uniqueness among
     random measures given by s-finite history kernels on the strata, the local martingale property
-    of the compensated counting process under nonexplosion, and the martingale property of
-    integrable predictable compensated integrals. An atomless time hazard L_G gives survival G([t,
+    of the compensated counting process under nonexplosion, and the martingale property at finite
+    times of integrable predictable compensated integrals. The uniqueness and martingale theorems
+    assume T_n < T_{n+1} or T_{n+1} = ∞ for every outcome and index. An atomless time hazard L_G
+    gives survival G([t,
     ∞] × E) = exp(-L_G([0, t) × E)). For atomless time hazards the files construct admissible
     Girsanov changes and compute densities on finite histories. They prove the relative entropy
     formula for these histories when the predictable density is bounded above and away from zero.
@@ -322,10 +324,12 @@ sources:
   relationship: formalizes
   authors:
   - Jean Jacod
-  note: Proposition 3.1 (explicit compensator), Theorem 3.4 (existence and uniqueness of the law
-    with a given compensator), Theorem 2.1 (compensator identity, martingale property and
-    uniqueness of the compensator), Lemma 3.3 (structure of the natural filtration), and the
-    change of measure of Sections 4 and 5 with explicit conditional laws of the next point.
+  note: Proposition 3.1 gives the compensator, and Theorem 2.1 gives its defining identity
+    and uniqueness, with a stopped counting martingale formulation. Lemma 3.3 gives predictable
+    factorization. Theorem 3.4 gives uniqueness for a common initial law and predictable
+    projection, and Theorem 3.6 constructs a law from a suitable predictable random measure.
+    The Lean existence proof instead starts with next-point kernels and uses Ionescu-Tulcea.
+    The Lean change of measure is a next-point-kernel variant of Theorems 4.5 and 5.1.
 - title: Quelques applications de la formule de changement de variables pour les semimartingales
   id: https://doi.org/10.1007/BF00534595
   relationship: background
@@ -411,7 +415,6 @@ status:
   - declaration: ProbabilityTheory.MarkedPointProcess.ae_eq_mppCompensator_of_isCompensator
   - declaration: ProbabilityTheory.MarkedPointProcess.eq_mppLaw_girsanovKernel_iff
   - declaration: ProbabilityTheory.MarkedPointProcess.klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum
-  - declaration: ProbabilityTheory.MarkedPointProcess.exp_neg_intervalIntegral_eq
 automation:
   methods:
   - method: other

@@ -132,8 +132,7 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.MarkedPointProcess.martingale_mppCompensatedIntegral`,
   `ProbabilityTheory.MarkedPointProcess.ae_eq_mppCompensator_of_isCompensator`,
   `ProbabilityTheory.MarkedPointProcess.eq_mppLaw_girsanovKernel_iff`,
-  `ProbabilityTheory.MarkedPointProcess.klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum`,
-  `ProbabilityTheory.MarkedPointProcess.exp_neg_intervalIntegral_eq`
+  `ProbabilityTheory.MarkedPointProcess.klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15, 60G44, 60G57
 -/

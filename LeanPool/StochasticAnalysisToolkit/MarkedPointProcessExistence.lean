@@ -255,6 +255,31 @@ theorem lintegral_mppCounting_eq_lintegral_mppKernelCompensator_mppLaw [Standard
 
 /-! ### Characterisation of `mppLaw G μ₀` -/
 
+/-- A probability measure `Q` on the sequence space is `mppLaw G μ₀` as soon as its first point
+has law `μ₀` and the joint law of the history `Yₙ` and of the next point is `law(Yₙ) ⊗ Gₙ`. -/
+theorem eq_mppLaw_of_map_eq_compProd [IsProbabilityMeasure μ₀]
+    {Q : Measure (ℕ → ℝ≥0∞ × E)} [IsProbabilityMeasure Q] (h0 : Q.map (fun ω => ω 0) = μ₀)
+    (hG : ∀ n, Q.map (fun ω => (mppHist seqTime seqMark n ω, mppNext seqTime seqMark n ω)) =
+      Q.map (mppHist seqTime seqMark n) ⊗ₘ G n) :
+    Q = mppLaw G μ₀ := by
+  have hY := measurable_mppHist (measurable_seqTime (E := E)) measurable_seqMark
+  have hW := measurable_mppNext (measurable_seqTime (E := E)) measurable_seqMark
+  have hpre : ∀ n, Q.map (mppHist seqTime seqMark n) =
+      (mppLaw G μ₀).map (mppHist seqTime seqMark n) := by
+    intro n
+    induction n with
+    | zero => rw [map_mppHist_zero_seq, map_mppHist_zero_seq, h0, map_apply_zero_mppLaw]
+    | succ n ih =>
+      have hYW := (hY n).prodMk (hW n)
+      rw [map_mppHist_succ (P := Q) hYW, map_mppHist_succ (P := mppLaw G μ₀) hYW,
+        map_mppHist_mppNext_mppLaw, ← ih, hG n]
+  refine TauCeti.Probability.measure_eq_of_prefixProj_map_eq fun n => ?_
+  have hc : TauCeti.Probability.prefixProj (ℝ≥0∞ × E) n =
+      (fun (w : Fin (n + 1) → ℝ≥0∞ × E) (i : Fin n) => w i.castSucc) ∘
+        mppHist seqTime seqMark n := rfl
+  rw [hc, ← Measure.map_map (by fun_prop) (hY n), ← Measure.map_map (by fun_prop) (hY n),
+    hpre n]
+
 /-- **The conditional laws determine the law.** A probability measure `Q` on the sequence space
 is `mppLaw G μ₀` iff its first point has law `μ₀` and the conditional law of the next point given
 the history `Yₙ` is `Gₙ(Yₙ)` for every `n`. -/
@@ -269,29 +294,9 @@ theorem eq_mppLaw_iff [StandardBorelSpace E] [Nonempty E] [IsProbabilityMeasure 
   rintro ⟨h0, hG⟩
   have hY := measurable_mppHist (measurable_seqTime (E := E)) measurable_seqMark
   have hW := measurable_mppNext (measurable_seqTime (E := E)) measurable_seqMark
-  have hpre : ∀ n, Q.map (mppHist seqTime seqMark n) =
-      (mppLaw G μ₀).map (mppHist seqTime seqMark n) := by
-    intro n
-    induction n with
-    | zero => rw [map_mppHist_zero_seq, map_mppHist_zero_seq, h0, map_apply_zero_mppLaw]
-    | succ n ih =>
-      have hsucc : ∀ M : Measure (ℕ → ℝ≥0∞ × E), M.map (mppHist seqTime seqMark (n + 1)) =
-          (M.map fun ω => (mppHist seqTime seqMark n ω, mppNext seqTime seqMark n ω)).map
-            fun x => Fin.snoc (α := fun _ => ℝ≥0∞ × E) x.1 x.2 := by
-        intro M
-        rw [Measure.map_map (measurable_snoc_prod n) ((hY n).prodMk (hW n))]
-        congr 1
-        funext ω
-        exact mppHist_succ n ω
-      rw [hsucc, hsucc, map_mppHist_mppNext_mppLaw, ← ih,
-        ← (condDistrib_ae_eq_iff_measure_eq_compProd (hY n).aemeasurable
-          (hW n).aemeasurable (G n)).1 (hG n)]
-  refine TauCeti.Probability.measure_eq_of_prefixProj_map_eq fun n => ?_
-  have hc : TauCeti.Probability.prefixProj (ℝ≥0∞ × E) n =
-      (fun (w : Fin (n + 1) → ℝ≥0∞ × E) (i : Fin n) => w i.castSucc) ∘
-        mppHist seqTime seqMark n := rfl
-  rw [hc, ← Measure.map_map (by fun_prop) (hY n), ← Measure.map_map (by fun_prop) (hY n),
-    hpre n]
+  exact eq_mppLaw_of_map_eq_compProd h0 fun n =>
+    (condDistrib_ae_eq_iff_measure_eq_compProd (hY n).aemeasurable (hW n).aemeasurable (G n)).1
+      (hG n)
 
 /-- **Existence and uniqueness of a marked point process with given conditional laws.**
 If every `Gₙ(y)` is carried by `{T > Tₙ(y)} ∪ {T = ∞}`, there is exactly one probability law on
@@ -356,7 +361,12 @@ Let `μ₀` be a probability law and `Gₙ` Markov kernels from histories to `[0
 Assume each `Gₙ(y)` is carried by `{T > Tₙ(y)} ∪ {T = ∞}` and puts mark `z₀` at `T = ∞`.
 There is exactly one probability law `Q` with initial law `μ₀` whose times increase strictly
 while finite, with `Zₙ₊₁ = z₀` whenever `Tₙ₊₁ = ∞`, almost surely, and whose conditional law of
-the next point has hazard `L_{Gₙ}` for almost every history. -/
+the next point has hazard `L_{Gₙ}` for almost every history.
+
+Existence uses the Ionescu–Tulcea law built from the `Gₙ`. The uniqueness result is a kernel-based
+version of Jacod's Theorem 3.4, which identifies a law from its initial law and predictable
+projection. Jacod's Theorem 3.6 constructs a law directly from a predictable random measure
+under its own hypotheses. -/
 theorem existsUnique_mpp_markedHazard [StandardBorelSpace E] [Nonempty E]
     [IsProbabilityMeasure μ₀] (z₀ : E)
     (hG : ∀ n y, ∀ᵐ q ∂(G n y), (y (Fin.last n)).1 < q.1 ∨ q.1 = ⊤)
