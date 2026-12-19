@@ -42,6 +42,8 @@ Systems Theory: An Introductory Overview*, 2014, §2.3 and §7.1).
 
 @[expose] public section
 
+noncomputable section
+
 namespace LeanPool.BondGraphs
 
 /-- The kind of element at the end of a bond. -/

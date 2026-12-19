@@ -41,6 +41,8 @@ laws are `L i' = V - R i - k ω` and `J ω' = k i - b ω - τ`, and the stored e
 
 @[expose] public section
 
+noncomputable section
+
 namespace LeanPool.BondGraphs
 
 section RLC

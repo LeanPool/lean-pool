@@ -37,6 +37,8 @@ Theory: An Introductory Overview* (2014).
 
 @[expose] public section
 
+noncomputable section
+
 namespace LeanPool.BondGraphs
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -68,7 +70,7 @@ variable [FiniteDimensional ℝ E]
 /-- A `0`-junction is a Dirac structure. -/
 theorem isDirac_zeroJunction (σ : E) : IsDirac (zeroJunction σ) := by
   refine (isDirac_prod_iff _ _).2 ?_
-  haveI : CompleteSpace (ℝ ∙ σ) := FiniteDimensional.complete ℝ _
+  have : CompleteSpace (ℝ ∙ σ) := FiniteDimensional.completeSpace ℝ _
   exact (Submodule.orthogonal_orthogonal _).symm
 
 /-- A `1`-junction is a Dirac structure. -/
@@ -215,7 +217,8 @@ theorem mem_kirchhoffNetwork {A : E →ₗ[ℝ] F} {x : E × E} :
 theorem isDirac_kirchhoffNetwork (A : E →ₗ[ℝ] F) : IsDirac (kirchhoffNetwork A) := by
   refine (isDirac_prod_iff _ _).2 ?_
   rw [ker_eq_orthogonal_range_adjoint]
-  haveI : CompleteSpace (LinearMap.range (LinearMap.adjoint A)) := FiniteDimensional.complete ℝ _
+  have : CompleteSpace (LinearMap.range (LinearMap.adjoint A)) :=
+    FiniteDimensional.completeSpace ℝ _
   exact (Submodule.orthogonal_orthogonal _).symm
 
 /-- **Tellegen's theorem.** Flows of one configuration of a Kirchhoff network and efforts of

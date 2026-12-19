@@ -41,6 +41,8 @@ Dirac structure is power conserving.
 
 @[expose] public section
 
+noncomputable section
+
 namespace LeanPool.BondGraphs
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -283,7 +285,7 @@ theorem isDirac_prod_iff [FiniteDimensional ℝ E] (K L : Submodule ℝ E) :
   · rintro ⟨-, h⟩
     exact h.symm
   · rintro rfl
-    haveI : CompleteSpace K := FiniteDimensional.complete ℝ K
+    have : CompleteSpace K := FiniteDimensional.completeSpace ℝ K
     exact ⟨K.orthogonal_orthogonal, rfl⟩
 
 /-- The Kirchhoff-type Dirac structure of a subspace `K` of flows: flows in `K`, efforts in
@@ -313,13 +315,13 @@ def flowGraph (J : E →ₗ[ℝ] E) : Submodule ℝ (E × E) where
   carrier := {x | x.1 = J x.2}
   add_mem' := by
     intro x y hx hy
-    simp only [Set.mem_setOf_eq] at hx hy ⊢
+    simp only [Set.mem_ofPred_eq] at hx hy ⊢
     rw [Prod.fst_add, Prod.snd_add, map_add, hx, hy]
   zero_mem' := by
     simp
   smul_mem' := by
     intro c x hx
-    simp only [Set.mem_setOf_eq] at hx ⊢
+    simp only [Set.mem_ofPred_eq] at hx ⊢
     rw [Prod.smul_fst, Prod.smul_snd, map_smul, hx]
 
 /-- The subspace where efforts are determined by flows through `J`: `e = J f`. -/
@@ -327,13 +329,13 @@ def effortGraph (J : E →ₗ[ℝ] E) : Submodule ℝ (E × E) where
   carrier := {x | x.2 = J x.1}
   add_mem' := by
     intro x y hx hy
-    simp only [Set.mem_setOf_eq] at hx hy ⊢
+    simp only [Set.mem_ofPred_eq] at hx hy ⊢
     rw [Prod.fst_add, Prod.snd_add, map_add, hx, hy]
   zero_mem' := by
     simp
   smul_mem' := by
     intro c x hx
-    simp only [Set.mem_setOf_eq] at hx ⊢
+    simp only [Set.mem_ofPred_eq] at hx ⊢
     rw [Prod.smul_fst, Prod.smul_snd, map_smul, hx]
 
 theorem mem_flowGraph {J : E →ₗ[ℝ] E} {x : E × E} : x ∈ flowGraph J ↔ x.1 = J x.2 :=
