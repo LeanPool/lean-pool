@@ -6,6 +6,7 @@ Authors: Michael Stoll
 module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
+-- Lean Pool also streamlined proof elaboration in this file.
 
 public import LeanPool.HyperellipticCurves.Log.Fold.FoldClass
 public import LeanPool.HyperellipticCurves.Log.Fold.FtauFold
@@ -13,7 +14,6 @@ public import LeanPool.HyperellipticCurves.Log.Ftau.FtauAssoc
 public import LeanPool.HyperellipticCurves.Log.Ftau.FtauBasic
 
 import LeanPool.HyperellipticCurves.ForMathlib.Units
-import LeanPool.HyperellipticCurves.Series.Interpolation
 
 /-!
 # Basic identities of the fold form of the translated law
@@ -868,125 +868,16 @@ theorem eval_FtauFold_eq_of_mk0_eq (hsplit : u = ∏ m : Fin n, (X - C (a m)))
     (i : Fin n) :
     MvPSeries.eval x (FtauFold A a b hu hne hv hw hbez d i)
       = MvPSeries.eval y (FtauFold A a b hu hne hv hw hbez d i) := by
-  classical
-  set K := FractionRing O
-  set ψx : MvPowerSeries (Fin n ⊕ Fin n) O →+* K :=
-    (algebraMap O K).comp (MvPSeries.evalRingHom (MvPSeries.hasEval_of_mem hx)) with hψx
-  set ψy : MvPowerSeries (Fin n ⊕ Fin n) O →+* K :=
-    (algebraMap O K).comp (MvPSeries.evalRingHom (MvPSeries.hasEval_of_mem hy)) with hψy
-  have hψxC : ψx.comp (MvPowerSeries.C : O →+* MvPowerSeries (Fin n ⊕ Fin n) O)
-      = algebraMap O K :=
-    hψx ▸ MvPSeries.comp_evalRingHom_comp_C _ _
-  have hψyC : ψy.comp (MvPowerSeries.C : O →+* MvPowerSeries (Fin n ⊕ Fin n) O)
-      = algebraMap O K :=
-    hψy ▸ MvPSeries.comp_evalRingHom_comp_C _ _
-  have hψxl : ψx.comp (MvPowerSeries.rename (Sum.inl : Fin n → Fin n ⊕ Fin n)).toRingHom
-      = (algebraMap O K).comp (MvPSeries.evalRingHom
-          (MvPSeries.hasEval_of_mem fun s ↦ hx (Sum.inl s))) := by
-    rw [hψx]
-    exact comp_evalRingHom_comp_rename (MvPSeries.hasEval_of_mem hx)
-      Sum.inl (MvPSeries.hasEval_of_mem fun s ↦ hx (Sum.inl s)) _
-  have hψyl : ψy.comp (MvPowerSeries.rename (Sum.inl : Fin n → Fin n ⊕ Fin n)).toRingHom
-      = (algebraMap O K).comp (MvPSeries.evalRingHom
-          (MvPSeries.hasEval_of_mem fun s ↦ hy (Sum.inl s))) := by
-    rw [hψy]
-    exact comp_evalRingHom_comp_rename (MvPSeries.hasEval_of_mem hy)
-      Sum.inl (MvPSeries.hasEval_of_mem fun s ↦ hy (Sum.inl s)) _
-  -- the pipeline data over `K`, for both points
-  have hfC : (f.map (MvPowerSeries.C :
-      O →+* MvPowerSeries (Fin n ⊕ Fin n) O)).Monic := hf.map _
-  have hfCdeg : (f.map (MvPowerSeries.C :
-      O →+* MvPowerSeries (Fin n ⊕ Fin n) O)).natDegree = 2 * n + 1 :=
-    (hf.natDegree_map _).trans hfdeg
-  have h₀ := isFoldState_ftauUX hu hne hv hw hbez
-  have hcv := fun j hj ↦ ftauFoldYs_sq hu hne hv hw hbez hroot ha hb (j := j) hj
-  have hFx : (f.map (MvPowerSeries.C :
-      O →+* MvPowerSeries (Fin n ⊕ Fin n) O)).map ψx = f.map (algebraMap O K) := by
-    rw [Polynomial.map_map, hψxC]
-  have hFy : (f.map (MvPowerSeries.C :
-      O →+* MvPowerSeries (Fin n ⊕ Fin n) O)).map ψy = f.map (algebraMap O K) := by
-    rw [Polynomial.map_map, hψyC]
-  have hpipex := map_foldPipe (m := 2 * n) ψx hfC hfCdeg h₀ (fun j hj ↦ hd.bezout hj) hcv
-  have hpipey := map_foldPipe (m := 2 * n) ψy hfC hfCdeg h₀ (fun j hj ↦ hd.bezout hj) hcv
-  have hdKx := hd.map ψx hfC hfCdeg h₀ hcv
-  have hdKy := hd.map ψy hfC hfCdeg h₀ hcv
-  rw [← FoldCertData.seq_map, ← ftauFoldPipe_def] at hpipex hpipey
-  rw [hFx] at hpipex hdKx
-  rw [hFy] at hpipey hdKy
-  have h₀Kx := h₀.map ψx
-  have h₀Ky := h₀.map ψy
-  rw [hFx] at h₀Kx
-  rw [hFy] at h₀Ky
-  have hcvKx : ∀ j < 2 * n, ψx (ftauFoldYs (ftauVY hu hne hv hw hbez) A b j) ^ 2
-      = (f.map (algebraMap O K)).eval (ψx (ftauFoldXs A a j)) := by
-    intro j hj
-    have h := sq_eq_map_of_sq_eq ψx (hcv j hj)
-    rwa [hFx] at h
-  have hcvKy : ∀ j < 2 * n, ψy (ftauFoldYs (ftauVY hu hne hv hw hbez) A b j) ^ 2
-      = (f.map (algebraMap O K)).eval (ψy (ftauFoldXs A a j)) := by
-    intro j hj
-    have h := sq_eq_map_of_sq_eq ψy (hcv j hj)
-    rwa [hFy] at h
-  -- the start classes are the left chart classes
-  have hstartx : ClassGroup.mk0 ⟨mumfordIdeal (f.map (algebraMap O K))
-      ((ftauUX u n).map ψx) ((ftauVX hu hne hv hw hbez).map ψx),
-      mumfordIdeal_mem_nonZeroDivisors _ h₀Kx.monicU.ne_zero _⟩
-      = chartClass hu hne hv hw hbez (z := x ∘ Sum.inl) (fun s ↦ hx (Sum.inl s)) := by
-    rw [chartClass]
-    refine congrArg ClassGroup.mk0 (Subtype.ext ?_)
-    change mumfordIdeal _ _ _ = mumfordIdeal _ _ _
-    rw [ftauUX, ftauVX, Polynomial.map_map, Polynomial.map_map, hψxl]
-  have hstarty : ClassGroup.mk0 ⟨mumfordIdeal (f.map (algebraMap O K))
-      ((ftauUX u n).map ψy) ((ftauVX hu hne hv hw hbez).map ψy),
-      mumfordIdeal_mem_nonZeroDivisors _ h₀Ky.monicU.ne_zero _⟩
-      = chartClass hu hne hv hw hbez (z := y ∘ Sum.inl) (fun s ↦ hy (Sum.inl s)) := by
-    rw [chartClass]
-    refine congrArg ClassGroup.mk0 (Subtype.ext ?_)
-    change mumfordIdeal _ _ _ = mumfordIdeal _ _ _
-    rw [ftauUX, ftauVX, Polynomial.map_map, Polynomial.map_map, hψyl]
-  -- the point-class products
-  have hCx := prod_mk0_eval_points hu hne hv hw hbez hroot hcc hb hsplit hunit hx
-  have hCy := prod_mk0_eval_points hu hne hv hw hbez hroot hcc hb hsplit hunit hy
-  rw [← hψx] at hCx
-  rw [← hψy] at hCy
-  -- the two pipelines agree: their inputs represent the same class
-  have hmk' : ClassGroup.mk0 ⟨mumfordIdeal (f.map (algebraMap O K))
-        ((ftauUX u n).map ψx) ((ftauVX hu hne hv hw hbez).map ψx),
-        mumfordIdeal_mem_nonZeroDivisors _ h₀Kx.monicU.ne_zero _⟩
-      * ∏ j ∈ Finset.range (2 * n),
-          ClassGroup.mk0 ⟨mumfordIdeal (f.map (algebraMap O K))
-              (X - C (ψx (ftauFoldXs A a j)))
-              (C (ψx (ftauFoldYs (ftauVY hu hne hv hw hbez) A b j))),
-            mumfordIdeal_mem_nonZeroDivisors _ (monic_X_sub_C _).ne_zero _⟩
-      = ClassGroup.mk0 ⟨mumfordIdeal (f.map (algebraMap O K))
-          ((ftauUX u n).map ψy) ((ftauVX hu hne hv hw hbez).map ψy),
-          mumfordIdeal_mem_nonZeroDivisors _ h₀Ky.monicU.ne_zero _⟩
-        * ∏ j ∈ Finset.range (2 * n),
-            ClassGroup.mk0 ⟨mumfordIdeal (f.map (algebraMap O K))
-                (X - C (ψy (ftauFoldXs A a j)))
-                (C (ψy (ftauFoldYs (ftauVY hu hne hv hw hbez) A b j))),
-              mumfordIdeal_mem_nonZeroDivisors _ (monic_X_sub_C _).ne_zero _⟩ := by
-    rw [hstartx, hstarty, hCx, hCy, ← mul_assoc, ← mul_assoc, hmk]
-  have heq := fold_pipeline_eq_of_mk0_eq (hf.map (algebraMap O K))
-    ((hf.natDegree_map _).trans hfdeg) h₀Kx h₀Ky
-    (fun j hj ↦ hdKx.bezout hj) hcvKx (fun j hj ↦ hdKy.bezout hj) hcvKy hmk'
-  -- compare the `i`-th coefficients of the two `u`-parts
-  obtain ⟨hp1x, -⟩ := Prod.ext_iff.mp hpipex
-  obtain ⟨hp1y, -⟩ := Prod.ext_iff.mp hpipey
-  dsimp only at hp1x hp1y
-  have hcoeff := congrArg (fun q : Polynomial K ↦ q.coeff (i : ℕ))
-    (hp1x.trans ((congrArg Prod.fst heq).trans hp1y.symm))
-  rw [coeff_map_ftauFoldPipe_fst hu hne hv hw hbez hf hfdeg hroot ha hb hd ψx hψxC,
-    coeff_map_ftauFoldPipe_fst hu hne hv hw hbez hf hfdeg hroot ha hb hd ψy hψyC]
-    at hcoeff
-  have hψxval : ψx (FtauFold A a b hu hne hv hw hbez d i)
-      = algebraMap O K (MvPSeries.eval x (FtauFold A a b hu hne hv hw hbez d i)) := by
-    rw [hψx, RingHom.comp_apply, MvPSeries.evalRingHom_apply]
-  have hψyval : ψy (FtauFold A a b hu hne hv hw hbez d i)
-      = algebraMap O K (MvPSeries.eval y (FtauFold A a b hu hne hv hw hbez d i)) := by
-    rw [hψy, RingHom.comp_apply, MvPSeries.evalRingHom_apply]
-  rw [hψxval, hψyval] at hcoeff
-  exact IsFractionRing.injective O K (add_left_cancel hcoeff)
+  have hxValue := eval_FtauFold_mem hu hne hv hw hbez hf hfdeg hroot hcc ha hb hd hx
+  have hyValue := eval_FtauFold_mem hu hne hv hw hbez hf hfdeg hroot hcc ha hb hd hy
+  have hxClass := mk0_chart_eval_fold hu hne hv hw hbez hf hfdeg hroot hcc ha hb hd
+    hsplit hunit hx rfl hxValue
+  have hyClass := mk0_chart_eval_fold hu hne hv hw hbez hf hfdeg hroot hcc ha hb hd
+    hsplit hunit hy rfl hyValue
+  have equal := hxClass.trans ((congrArg (· * tauClassNeg (f := f) (v := v) hu) hmk).trans
+    hyClass.symm)
+  exact congrFun (chartClass_injective_of_natDegree hu hne hv hw hbez
+    ((hf.natDegree_map _).trans hfdeg) hxValue hyValue equal) i
 
 include hf hfdeg hroot hcc ha hb hd in
 /-- **Commutativity**: `F_τ(X, Y) = F_τ(Y, X)` — swapping the two variable blocks presents the same

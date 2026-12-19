@@ -6,8 +6,11 @@ Authors: Michael Stoll
 module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
+-- Lean Pool also streamlined proof elaboration in this file.
 
 public import LeanPool.HyperellipticCurves.Log.Ftau.FtauBasic
+
+import LeanPool.HyperellipticCurves.ForMathlib.Polynomial
 
 /-!
 # The chart-class layer of the translated law (blueprint `thm:Ftau-assoc`)
@@ -113,6 +116,68 @@ theorem chartClass_congr {z z' : Fin n → O} (hzz : z = z')
     chartClass hu hne hv hw hbez hz = chartClass hu hne hv hw hbez hz' := by
   subst hzz
   rfl
+
+omit [IsDomain O] [NeZero (2 : FractionRing O)] in
+/-- Evaluating the chart adds the coordinate polynomial to the centre datum. -/
+theorem chartU_map_evalRingHom_eq (z : Fin n → O) (hz : ∀ j, z j ∈ maximalIdeal O) :
+    (chartU u n).map (MvPSeries.evalRingHom (MvPSeries.hasEval_of_mem hz))
+      = u + ∑ j : Fin n, Polynomial.C (z j) * Polynomial.X ^ (j : ℕ) := by
+  rw [chartU, Polynomial.map_add, Polynomial.map_map, MvPSeries.evalRingHom_comp_C,
+    Polynomial.map_id, Polynomial.map_sum]
+  refine congrArg _ (Finset.sum_congr rfl fun j _ ↦ ?_)
+  rw [Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_C, Polynomial.map_X,
+    MvPSeries.evalRingHom_apply, MvPSeries.eval_X]
+
+/-- Reduced Mumford representatives determine their chart coordinates over any
+local domain on which the chart can be evaluated. -/
+theorem chartClass_injective_of_natDegree
+    (hfdeg : (f.map (algebraMap O (FractionRing O))).natDegree = 2 * n + 1)
+    {z z' : Fin n → O} (hz : ∀ j, z j ∈ maximalIdeal O)
+    (hz' : ∀ j, z' j ∈ maximalIdeal O)
+    (h : chartClass hu hne hv hw hbez hz = chartClass hu hne hv hw hbez hz') :
+    z = z' := by
+  let K := FractionRing O
+  let coefficientMap : O →+* K := algebraMap O K
+  let evaluation (p : Fin n → O) (hp : ∀ j, p j ∈ maximalIdeal O) :=
+    MvPSeries.evalRingHom (MvPSeries.hasEval_of_mem hp)
+  let U (p : Fin n → O) (hp : ∀ j, p j ∈ maximalIdeal O) :=
+    ((chartU u n).map (evaluation p hp)).map coefficientMap
+  let V (p : Fin n → O) (hp : ∀ j, p j ∈ maximalIdeal O) :=
+    ((chartV hu hne.ge hv hw hbez).map (evaluation p hp)).map coefficientMap
+  have monicU (p) (hp) : (U p hp).Monic := ((chartU_monic hu hne.ge).map _).map coefficientMap
+  have reduced (p) (hp) :
+      (V p hp).degree < (U p hp).degree ∧
+      2 * (U p hp).natDegree < (f.map coefficientMap).natDegree ∧
+      U p hp ∣ (V p hp) ^ 2 - f.map coefficientMap := by
+    have degreeU : (U p hp).degree = u.degree := by
+      dsimp only [U]
+      rw [Polynomial.map_map, (chartU_monic hu hne.ge).degree_map, chartU_degree hu hne.ge]
+    have natDegreeU : (U p hp).natDegree = n :=
+      (natDegree_eq_of_degree_eq degreeU).trans hne
+    refine ⟨?_, ?_, ?_⟩
+    · rw [degreeU]
+      exact Polynomial.degree_map_le.trans_lt
+        (Polynomial.degree_map_le.trans_lt (chartV_degree_lt hu hne.ge hv hw hbez))
+    · rw [natDegreeU, hfdeg]
+      exact Nat.lt_succ_self _
+    · have divisibility := Polynomial.map_dvd (coefficientMap.comp (evaluation p hp))
+        (chartU_dvd_chartV_sq_sub hu hne.ge hv hw hbez)
+      rw [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_map,
+        RingHom.comp_assoc, MvPSeries.evalRingHom_comp_C, RingHom.comp_id] at divisibility
+      simpa only [U, V, Polynomial.map_map] using divisibility
+  have classes (p) (hp) := chartClass_eq hu hne hv hw hbez hp
+    (U := U p hp) (V := V p hp) rfl rfl (monicU p hp).ne_zero
+  obtain ⟨hv₁, hg₁, hd₁⟩ := reduced z hz
+  obtain ⟨hv₂, hg₂, hd₂⟩ := reduced z' hz'
+  have mappedEqual := (mumfordIdeal_reduced_unique (f.map coefficientMap)
+    (monicU z hz) (monicU z' hz') hv₁ hv₂ hg₁ hg₂ hd₁ hd₂
+    ((classes z hz).symm.trans (h.trans (classes z' hz')))).1
+  have equal := Polynomial.map_injective coefficientMap (IsFractionRing.injective O K) mappedEqual
+  change (chartU u n).map (evaluation z hz) = (chartU u n).map (evaluation z' hz') at equal
+  rw [chartU_map_evalRingHom_eq z hz, chartU_map_evalRingHom_eq z' hz'] at equal
+  funext j
+  rw [← Polynomial.coeff_sum_C_mul_X_pow z j, ← Polynomial.coeff_sum_C_mul_X_pow z' j,
+    add_left_cancel equal]
 
 end EvalChart
 

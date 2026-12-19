@@ -350,21 +350,6 @@ theorem ftauFoldPipe_fst_eq (hf : f.Monic) (hfdeg : f.natDegree = 2 * n + 1)
   exact Monic.eq_add_sum_coeff_sub hstate.monicU (hu.map _) hstate.natDegree_U
     ((hu.natDegree_map _).trans hne)
 
-/-- The `i`-th coefficient of the mapped `u`-part of the fold pipeline: the
-`u`-coefficient plus the image of the `i`-th coordinate of the fold form of `F_τ`. -/
-theorem coeff_map_ftauFoldPipe_fst {T : Type*} [CommRing T] (hf : f.Monic)
-    (hfdeg : f.natDegree = 2 * n + 1) (hroot : ∀ i, (ftauUY u n).eval (A i) = 0)
-    (ha : ∀ i, u.eval (a i) = 0) (hb : ∀ i, v.eval (a i) = b i)
-    {d : FoldCertData (MvPowerSeries (Fin n ⊕ Fin n) O) n}
-    (hd : IsFtauFoldCerts A a b hu hne hv hw hbez d)
-    (φ : MvPowerSeries (Fin n ⊕ Fin n) O →+* T) {χ : O →+* T}
-    (hχ : φ.comp (MvPowerSeries.C : O →+* MvPowerSeries (Fin n ⊕ Fin n) O) = χ)
-    (i : Fin n) :
-    ((ftauFoldPipe A a b hu hne hv hw hbez d).1.map φ).coeff (i : ℕ)
-      = (u.map χ).coeff (i : ℕ) + φ (FtauFold A a b hu hne hv hw hbez d i) := by
-  rw [ftauFoldPipe_fst_eq hu hne hv hw hbez hf hfdeg hroot ha hb hd,
-    Polynomial.coeff_map_add_sum_C_mul_X_pow, Polynomial.map_map, hχ]
-
 end Config
 
 /-! ### Existence of valid packs at the fold configuration -/
