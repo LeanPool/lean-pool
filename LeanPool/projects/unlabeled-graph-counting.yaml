@@ -48,7 +48,10 @@ main_results:
       the primes in (n, 2n³+3] that agrees modulo each of those primes with the
       output of the modular dynamic program equals n! times the number of
       unlabeled graphs on n vertices.
-    source_ref: Theorem 4.3 and Lemma 4.2 of the paper.
+    source_ref: >-
+      The CRT uniqueness argument in Theorem 4.3 and the prime-product bound in
+      Lemma 4.2 of the paper. Equation (8) assumes Y ≥ 2. The Lean theorem also
+      covers Y = 1, where the parameter inequalities force U = A.
   - declaration: GraphProof.totalBitCost_r2
     informal: >-
       With A = ⌊⌊√n⌋ / ℓ²⌋, Y = ℓ⁴, U = A·Y and ℓ = ⌊log₂ n⌋, for all sufficiently
@@ -62,9 +65,12 @@ main_results:
     source_ref: Theorem 1.1 and Proposition 5.2 of the paper.
   - declaration: GraphProof.psi_polylog_upper
     informal: >-
-      For fixed a > 1 and ε > 0, for all sufficiently large x and every y ≤ (log x)^a,
-      the number of y-smooth integers up to x is at most x^{1 − 1/a + ε}.
-    source_ref: Lemma 5.3 of the paper (Rankin's method).
+      For fixed a > 1 and ε > 0, for all sufficiently large natural numbers x and
+      every natural number y ≤ (log x)^a, the number of y-smooth integers up to x
+      is at most x^{1 − 1/a + ε}.
+    source_ref: >-
+      Natural-number formulation of Lemma 5.3 of the paper (Rankin's method),
+      extended to y = 0. The paper assumes y ≥ 1.
 tags:
   - graph-enumeration
   - polya-enumeration
