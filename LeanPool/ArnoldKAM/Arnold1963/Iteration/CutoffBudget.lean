@@ -62,7 +62,7 @@ theorem delta_cutoffConstant_small (s : ℕ) :
   change (delta δ₁ s : ℝ) < Real.exp (2 * n) /
     (32 * (n : ℝ) ^ 2 + 100 * n) ^ (2 * n) at hd
   have he : Real.exp (2 * (n : ℝ)) = Real.exp 1 ^ (2 * n) := by
-    simpa only [Nat.cast_mul, Nat.cast_ofNat, mul_one] using Real.exp_nat_mul 1 (2 * n)
+    simpa only [Nat.cast_mul, Nat.cast_ofNat, mul_one] using Real.exp_natCast_mul (2 * n) 1
   rw [he] at hd
   have hh := (lt_div_iff₀ hden).mp hd
   have hc : cutoffConstant n = (32 * (n : ℝ) ^ 2 + 100 * n) / Real.exp 1 := by

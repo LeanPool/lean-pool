@@ -29,7 +29,7 @@ local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
 
 /-- Representatives of unit torus coordinates in the interval `(0, 1]`. -/
 def unitTorusRepr {n : ℕ} (t : UnitAddTorus (Fin n)) : RealSpace n :=
-  fun j => (AddCircle.equivIoc 1 0 (t j)).1
+  fun j => (AddCircle.equivIoc 1 0 (t j)).val
 
 /-- Real unit-period coordinates embedded as complex angles with period `2π`. -/
 def scaledAngle {n : ℕ} (t : RealSpace n) : ComplexSpace n :=
@@ -45,7 +45,7 @@ theorem scaledAngle_mem_strip {n : ℕ} (t : RealSpace n) (ρ : ℝ≥0) :
 theorem mFourier_eq_fourierMonomial {n : ℕ} (k : FourierIndex n) (t : RealSpace n) :
     UnitAddTorus.mFourier k (fun j => (t j : UnitAddCircle)) =
       fourierMonomial k (scaledAngle t) := by
-  simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, fourier_coe_apply,
+  simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, AddCircle.fourier_coe_apply,
     Complex.ofReal_one, div_one]
   rw [← Complex.exp_sum]
   unfold fourierMonomial indexPairing
