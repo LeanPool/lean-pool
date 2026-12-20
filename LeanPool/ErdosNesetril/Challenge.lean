@@ -24,7 +24,8 @@ public theorem problem_erdosNesetrilLarge :
 
 public theorem problem_fractionalStrongColouring :
     ∀ {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
-      1 ≤ G.maxDegree → Paper.HasFractionalStrongColouring G ((5 / 4 : ℝ) * (G.maxDegree : ℝ) ^ 2) :=
+      1 ≤ G.maxDegree →
+        Paper.HasFractionalStrongColouring G ((5 / 4 : ℝ) * (G.maxDegree : ℝ) ^ 2) :=
   sorry
 
 public theorem problem_strongCliqueBound :
