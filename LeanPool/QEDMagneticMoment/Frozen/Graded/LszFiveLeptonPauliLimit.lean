@@ -26,7 +26,7 @@ open QED.WickModel (Params)
 namespace QED.Graded
 
 /-- (X₂) **Exit test, magnetic moment: the two-loop LSZ lift of (HV₃) and (HM₂)** (ruling S8;
-decision D-44.1; Passera (13)). (HM₂)'s binders, quantifier order and target, with the 1PI
+decision D-44.1; Passera v2 (13)). (HM₂)'s binders, quantifier order and target, with the 1PI
 vertex replaced by the order-`e⁵` LSZ amplitude (G-L₁) of the graded model, and the conditions
 (Z₅), (K₀), (F₁₁) replaced by "renormalized through order `e⁴`" (G₁₂) in the per-lepton scheme
 `leptonRep`: for every `η > 0` there is `R_M` such that for all regulator fermions of the electron

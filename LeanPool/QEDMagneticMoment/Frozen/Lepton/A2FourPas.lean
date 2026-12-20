@@ -17,7 +17,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 namespace QED.Lepton
 
-/-- (U₃-alt) **Alternative candidate**: Passera (10) with its term structure kept, at `x = 1/y`.
+/-- (U₃-alt) **Alternative candidate**: Passera v2 (10) with its term structure kept, at `x = 1/y`.
 Mathlib's `Real.log` is `log |·|`, which is the real part of the complex logarithm, so the
 logarithms are Passera's literally. Only the three dilogarithms whose argument lies outside
 `[-1, 1]` (where the series diverges and `tsum` is `0`) are replaced by the inversion formulas

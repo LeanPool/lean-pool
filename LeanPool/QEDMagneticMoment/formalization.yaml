@@ -34,10 +34,11 @@ sources:
     and alpha^3
   authors:
   - Massimo Passera
-  id: https://arxiv.org/abs/hep-ph/0606174
+  id: https://arxiv.org/abs/hep-ph/0606174v2
   relationship: formalizes
-  note: Equations (3)–(6) of arXiv v4 give the order-alpha² coefficient and heavy-lepton
-    contributions. The Lean enclosures use explicit mass-ratio intervals.
+  note: Equations (9)–(13) of arXiv v2 give the order-alpha² coefficient and heavy-lepton
+    contributions and match the equation numbering in the Lean docstrings. The Lean
+    enclosures use explicit mass-ratio intervals.
 related_formalizations:
 - name: QED-dev
   id: https://github.com/scottnarmstrong/QED-dev/tree/9a2ed7bcba779a9e8e3167b6f3a1da47db9c31e7

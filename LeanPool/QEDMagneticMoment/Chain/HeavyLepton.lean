@@ -30,9 +30,10 @@ of a lepton of mass `1`, with `Π̂_M(s) = Π̂(s/M²) = QED.Chain.piHat (y² s)
 
 `A(y) = ∫₀¹ (1-x) Π̂_{1/y}(x²/(1-x)) dx = ∫₀¹ (1-x) Π̂(y² x²/(1-x)) dx`.
 
-## The closed form (Passera (10))
+## The closed form (Passera v2 (10))
 
-Passera (2007), eq. (10), with `x = m_j/m_l` (here `x = M = 1/y > 1`, real parts understood):
+[Passera arXiv v2](https://arxiv.org/abs/hep-ph/0606174v2), eq. (10),
+with `x = m_j/m_l` (here `x = M = 1/y > 1`, real parts understood):
 
 `A₂⁽⁴⁾(1/x) = -25/36 - (ln x)/3 + x²(4 + 3 ln x) + (x/2)(1 - 5x²)[π²/2 - ln x ln((1-x)/(1+x))
   - Li₂(x) + Li₂(-x)] + x⁴[π²/3 - 2 ln x ln(1/x - x) - Li₂(x²)]`.
@@ -45,9 +46,9 @@ With `x = 1/y`, `Re Li₂(1/y) = π²/3 - ln²y/2 - Li₂(y)` and `Li₂(-1/y) =
   - Li₂(-y)] + [2 ln y ln(1-y²) + Li₂(y²)]/y⁴`.
 
 Every function here is real on `0 < y < 1`, and `Li₂ = QED.Polylog.Li₂` (the power series) is
-evaluated only at `y, -y, y² ∈ (-1, 1)`. The agreement of this form with Passera (10) at `x = 1/y`
-is checked numerically in `scripts/numerics/phase5_chains.py`, section B (to `10⁻²⁹`), and
-`scripts/numerics/chain/heavy_lepton.py`, step 5 (to `10⁻³⁵`); the
+evaluated only at `y, -y, y² ∈ (-1, 1)`. The agreement of this form with Passera v2 (10)
+at `x = 1/y` is checked numerically in `scripts/numerics/phase5_chains.py`, section B (to `10⁻²⁹`),
+and in `scripts/numerics/chain/heavy_lepton.py`, step 5 (to `10⁻³⁵`); the
 inversion step itself is not formalized (Passera's `Li₂` at `x > 1` is outside the domain of
 `QED.Polylog.Li₂`).
 
@@ -79,7 +80,7 @@ namespace QED.Chain.HeavyLepton
 noncomputable def heavyIntegral (y : ℝ) : ℝ :=
   ∫ x in (0 : ℝ)..1, (1 - x) * piHat (y ^ 2 * (x ^ 2 / (1 - x)))
 
-/-- **The closed form of Passera (10)** at `x = 1/y`, written with `log` and `Li₂` at `y`, `-y`,
+/-- **The closed form of Passera v2 (10)** at `x = 1/y`, written with `log` and `Li₂` at `y`, `-y`,
 `y²` (not frozen). -/
 noncomputable def a2Heavy (y : ℝ) : ℝ :=
   -25 / 36 + log y / 3 + (4 - 3 * log y) / y ^ 2 +
@@ -168,7 +169,7 @@ theorem intervalIntegrable_heavy {y : ℝ} (hy : y ∈ Ioo (0 : ℝ) 1) :
   (intervalIntegrable_and_integral_heavy hy).1
 
 /-- **O3-M3 (helper level).** For `0 < y < 1`,
-`∫₀¹ (1-x) Π̂(y² x²/(1-x)) dx = a2Heavy y`, the closed form of Passera (10) at `x = 1/y`. -/
+`∫₀¹ (1-x) Π̂(y² x²/(1-x)) dx = a2Heavy y`, the closed form of Passera v2 (10) at `x = 1/y`. -/
 theorem integral_heavy {y : ℝ} (hy : y ∈ Ioo (0 : ℝ) 1) :
     ∫ x in (0 : ℝ)..1, (1 - x) * piHat (y ^ 2 * (x ^ 2 / (1 - x))) = a2Heavy y := by
   rw [(intervalIntegrable_and_integral_heavy hy).2, hlPrimOne_sub_hlPrimZero hy]

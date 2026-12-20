@@ -21,7 +21,7 @@ namespace QED.TwoLoop
 
 /-- (U₂) **A₁⁽⁴⁾ to four decimal places** (packet T2 theorem goal): the constant (U₁) lies
 strictly between `-0.3285` and `-0.3284`, consistent with the published value
-`-0.328 478 965 579 …` (Passera (2007) eq. (9)). A check of the transcription of (U₁): every
+`-0.328 478 965 579 …` (Passera (arXiv v2), eq. (9)). A check of the transcription of (U₁): every
 slip in a coefficient of (U₁) moves the value by at least `10⁻³`. -/
 theorem a1Four_bounds : -0.3285 < a1Four ∧ a1Four < -0.3284 :=
   -- FROZEN_ANCHOR_PROOF_BEGIN

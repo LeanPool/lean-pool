@@ -23,7 +23,7 @@ source:
   one_loop_source_url: https://doi.org/10.1103/PhysRev.73.416
   petermann_source_url: https://doi.org/10.5169/seals-112823
   two_loop_source_url: https://doi.org/10.1016/0003-4916(58)90003-4
-  heavy_lepton_source_url: https://arxiv.org/abs/hep-ph/0606174
+  heavy_lepton_source_url: https://arxiv.org/abs/hep-ph/0606174v2
 license: Apache-2.0
 status: verified
 provenance: AI

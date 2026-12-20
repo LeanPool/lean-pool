@@ -19,8 +19,8 @@ namespace QED.TwoLoop
 
 /-- (U₂′) **`A₁⁽⁴⁾` to sixteen significant digits** (decision D-54.4; a sharpening of (U₂)): the
 constant (U₁) lies strictly between `-0.32847896557919380` and `-0.32847896557919376`, consistent
-with the published value `-0.328 478 965 579 193 78 …` (Passera 2007, eq. (9)) and with a 40-digit
-evaluation `-0.328 478 965 579 193 784 5 …`. -/
+with the published value `-0.328 478 965 579 193 78 …` (Passera arXiv v2, eq. (9)) and with
+a 40-digit evaluation `-0.328 478 965 579 193 784 5 …`. -/
 theorem a1Four_bounds_fine :
     -0.32847896557919380 < a1Four ∧ a1Four < -0.32847896557919376 :=
   -- FROZEN_ANCHOR_PROOF_BEGIN

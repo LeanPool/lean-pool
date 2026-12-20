@@ -20,7 +20,7 @@ open Filter Topology
 
 namespace QED.Lepton
 
-/-- (U₃′) **The equal-mass limit** (Passera p. 2, after eq. (10): "for `x = 1`, eq. (10) gives
+/-- (U₃′) **The equal-mass limit** (Passera v2, p. 2, after eq. (10): "for `x = 1`, eq. (10) gives
 `A₂⁽⁴⁾(1) = 119/36 - π²/3`"): as `y → 1⁻`, `A₂⁽⁴⁾(y)` tends to the vacuum-polarization part of
 `A₁⁽⁴⁾` (BMR-II (1.10); `QED.TwoLoop.VPUnit.integral_vpUnit`). A check of the transcription
 that does not depend on the mass ratios. -/

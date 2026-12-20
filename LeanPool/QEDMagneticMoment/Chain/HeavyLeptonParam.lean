@@ -19,7 +19,7 @@ import Mathlib.Tactic.Ring
 # The heavy-lepton bubble: `Π̂` in the threshold variable, and the rationalizing map
 
 Helper analysis for obligation O3-M3 of `docs/HIGHER-LOOP-PLAN.md` (heavy-lepton VP insertion,
-Passera (10)). It is **not** frozen.
+Passera v2 (10)). It is **not** frozen.
 
 For a loop lepton of mass `M = 1/y` (`0 < y < 1`, open-line mass `1`), the insertion integrand is
 `(1-x) Π̂(y² x²/(1-x))`, with `Π̂ = QED.Chain.piHat`. Its closed form in `x` involves

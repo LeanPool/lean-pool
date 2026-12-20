@@ -52,7 +52,7 @@ there is `q₀ > 0` such that at every on-shell positive-energy pair `(p', p)` w
 * the order-`e⁵` vertex (F₉) has an `ε → 0⁺` limit (F₁₀);
 * every such limit has a form-factor pair (G₀), and every such pair has
   `|16 π⁴ F₂ / e⁴ - (A₁⁽⁴⁾ + ∑_ℓ A₂⁽⁴⁾(m/m_ℓ))| < η`, with `A₁⁽⁴⁾` the constant (U₁) and `A₂⁽⁴⁾`
-  the function (U₃). With the muon and the tau this is Passera (13),
+  the function (U₃). With the muon and the tau this is Passera v2 (13),
   `C_e⁽⁴⁾ = A₁⁽⁴⁾ + A₂⁽⁴⁾(m_e/m_μ) + A₂⁽⁴⁾(m_e/m_τ)`.
 With `n = 0` the statement is (HV₃), by (E₃′), (E₄) and `∑_∅ = 0`. As in (HV₃), the counterterms
 are single real numbers (D-37.3) and `F₂ / e⁴` is the coefficient `[e⁴] F₂` by homogeneity

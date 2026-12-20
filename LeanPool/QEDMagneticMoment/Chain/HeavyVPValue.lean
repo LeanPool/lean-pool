@@ -21,7 +21,7 @@ import Mathlib.Tactic.Ring
 # The limit value of the heavy-flavour VP unit is `A₂⁽⁴⁾(1/M_L)` (O3-M2 with O3-M3)
 
 Helper-level link between the heavy-flavour VP unit of `QED/Chain/HeavyVPUnit.lean` and the
-closed form `QED.Chain.HeavyLepton.a2Heavy` (Passera (10)) of `QED/Chain/HeavyLepton.lean`. It is
+closed form `QED.Chain.HeavyLepton.a2Heavy` (Passera v2 (10)) of `QED/Chain/HeavyLepton.lean`. It is
 **not** frozen and does not depend on any multi-lepton model.
 
 ## Main statements
@@ -152,7 +152,7 @@ theorem vpLim_eq_heavyIntegral {M : ℝ} (hM : M ≠ 0) : vpLim M = heavyIntegra
   rw [heavy_integrand_eq_spectral hM hx', intervalIntegral.integral_of_le zero_le_one]
   rfl
 
-/-- **The heavy limit value is Passera (10).** For `M_L > 1`, `vpLim M_L = a2Heavy (1/M_L)`. -/
+/-- **The heavy limit value is Passera v2 (10).** For `M_L > 1`, `vpLim M_L = a2Heavy (1/M_L)`. -/
 theorem vpLim_eq_a2Heavy {ML : ℝ} (hML : 1 < ML) : vpLim ML = a2Heavy (1 / ML) := by
   have hML0 : 0 < ML := by linarith
   rw [vpLim_eq_heavyIntegral hML0.ne']
