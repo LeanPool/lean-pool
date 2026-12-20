@@ -39,7 +39,8 @@ MSC: 68P15, 03B70
 * `LeanPool.RelationalDependencies.Armstrong`: relations as sets of tuples, Armstrong's rules,
   their soundness and completeness;
 * `LeanPool.RelationalDependencies.Closure`: the attribute closure algorithm decides implication;
-* `LeanPool.RelationalDependencies.BoyceCodd`: Boyce–Codd normal form and the lossless decomposition;
+* `LeanPool.RelationalDependencies.BoyceCodd`: Boyce–Codd normal form and the lossless
+  decomposition;
 * `LeanPool.RelationalDependencies.Multivalued`: the theorems of Heath and Fagin, and the soundness
   and completeness of the rules of Beeri, Fagin and Howard;
 * `LeanPool.RelationalDependencies.Basic`: dependencies between two columns of a table, and the

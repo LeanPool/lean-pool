@@ -18,8 +18,8 @@ A table is a type of rows `R` with attributes, functions out of `R`. The functio
 `Function.FactorsThrough Y X` (`holds_iff_factorsThrough`).
 
 * `exists_normalization_iff_holds`: the values of `Y` come from a separate table keyed injectively
-  by `X`, with every entry used, exactly when `X → Y` holds. The separate table is unique up to a
-  unique bijection (`exists_equiv_range`).
+  by `X`, with every entry used, exactly when `X → Y` holds. The separate table is determined up
+  to a unique key-preserving bijection (`exists_equiv_range`).
 * `check_iff`: `check` decides the dependency on a finite list of rows.
 -/
 
