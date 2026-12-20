@@ -32,7 +32,13 @@ project:
     a commutative algebra of characteristic p, it gives (D + D')^p = D^p + D'^p + Σ s_i(D, D')
     as derivations. Over a local ring, a complex P₁ → P₂ → P₃ with P₂ finite and P₃ finite
     free that is exact at the special fibre stays exact after tensoring with any module,
-    and splits at P₂ when P₂ is also free.
+    and splits at P₂ when P₂ is also free. For a connection on a module over a commutative
+    ring of characteristic p, the p-curvature ψ(D) = (∇_D)^p − ∇_(D^p) is linear over the
+    ring, satisfies ψ(f D) = f^p ψ(D) by Hochschild's formula (f D)^p = f^p D^p +
+    (f D)^(p−1)(f) D, and is additive in D when the connection is integrable; and Cartier's
+    descent theorem holds in several variables for any module; if D_i x_j = δ_ij and D_i^p = 0,
+    an integrable connection has vanishing p-curvatures if and only if its horizontal sections
+    span the module.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -48,6 +54,8 @@ classification:
   - 13C10
   - 17B50
   - 13H99
+  - 12H05
+  - 14F10
 sources:
 - title: Commutative algebra toolkit
   id: https://stacks.math.columbia.edu
@@ -105,6 +113,19 @@ related_formalizations:
   relationship: adapts
   note: Source of the split exactness over a local ring, written with AI assistance; the
     restatement for cochain complexes is left out.
+- name: GrothendieckArchivesProofs p-curvature and Hochschild formula proofs
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/04ecf6d330320a4209fff67a7b16aeac2c27f4aa/Grothendieck/AlgebraicGeometry/Folder93Hochschild.lean
+  relationship: adapts
+  note: Source of Hochschild's formula and of the p-linearity of the p-curvature (Katz, 5.2),
+    written with AI assistance while formalising Grothendieck's folder 93; additivity follows
+    the companion file Folder93Jacobson.lean. Folder-specific examples are left out.
+- name: GrothendieckArchivesProofs Cartier descent proofs
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/04ecf6d330320a4209fff67a7b16aeac2c27f4aa/Grothendieck/AlgebraicGeometry/Folder93Connections.lean
+  relationship: adapts
+  note: Source of the connections along a derivation, the linearity of the p-curvature and
+    Cartier descent in several variables, written with AI assistance; Cartier's projector and
+    Taylor formula come from Folder93.lean, lines 1429-1616. The version on an algebra with
+    Frobenius coordinates, which uses the Stacks project, is left out.
 - name: Tau Ceti same-range stabilization
   id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/Module/Projective/Schanuel.lean#L66-L90
   relationship: builds-on
@@ -138,6 +159,13 @@ status:
   - declaration: Derivation.powChar_add
   - declaration: IsLocalRing.exact_lTensor_of_exact_lTensor_residueField
   - declaration: IsLocalRing.exists_isCompl_of_exact_lTensor_residueField
+  - declaration: HochschildFormula.mul_pow_char
+  - declaration: Derivation.powChar_smul
+  - declaration: Connection.pCurvature_apply_smul
+  - declaration: Connection.pCurvature_smul
+  - declaration: Connection.pCurvature_add
+  - declaration: Connection.span_horizontal_eq_top_iff
+  - declaration: Connection.pCurvature_eq_zero_iff_span_horizontal_eq_top
 automation:
   methods:
   - method: other

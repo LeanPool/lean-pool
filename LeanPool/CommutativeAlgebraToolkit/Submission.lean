@@ -5,6 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
+public import LeanPool.CommutativeAlgebraToolkit.CartierDescent
 public import LeanPool.CommutativeAlgebraToolkit.FinitePresentationPiRightHomBijective
 public import LeanPool.CommutativeAlgebraToolkit.FlatAssociatedPrimes
 public import LeanPool.CommutativeAlgebraToolkit.HasseDerivXPowMul
@@ -13,6 +14,7 @@ public import LeanPool.CommutativeAlgebraToolkit.IsNoetherianRingIffFinitePresen
 public import LeanPool.CommutativeAlgebraToolkit.IsSimpleModuleTrace
 public import LeanPool.CommutativeAlgebraToolkit.JacobsonFormula
 public import LeanPool.CommutativeAlgebraToolkit.LocalSplitExact
+public import LeanPool.CommutativeAlgebraToolkit.PCurvature
 public import LeanPool.CommutativeAlgebraToolkit.PolynomialIntegerValued
 public import LeanPool.CommutativeAlgebraToolkit.ProjectiveSameRange
 public import LeanPool.CommutativeAlgebraToolkit.UnimodularPresentation
@@ -208,3 +210,65 @@ public theorem problem_exists_isCompl_of_exact_lTensor_residueField.{u_1, u_2, u
             (∃ s : LinearMap.range f →ₗ[R] P₁, f.rangeRestrict ∘ₗ s = LinearMap.id) ∧
             ∃ r : P₃ →ₗ[R] J, r ∘ₗ g.domRestrict J = LinearMap.id :=
   _root_.IsLocalRing.exists_isCompl_of_exact_lTensor_residueField
+
+public theorem problem_mul_pow_char.{u_1, u_2} :
+    ∀ {A : Type u_1} [CommRing A] (f : A) (D : Derivation ℤ A A) (p : ℕ) [Fact p.Prime]
+      [CharP A p] {R : Type u_2} [Ring R] (S : A →+* R) (N : R),
+      (∀ c, N * S c = S c * N + S (D c)) →
+        (S f * N) ^ p = S (f ^ p) * N ^ p + S ((fun c => f * D c)^[p - 1] f) * N :=
+  _root_.HochschildFormula.mul_pow_char
+
+public theorem problem_powChar_smul.{u_1} :
+    ∀ {A : Type u_1} [CommRing A] (p : ℕ) [Fact p.Prime] [CharP A p] (f : A)
+      (D : Derivation ℤ A A),
+      (f • D).powChar p = f ^ p • D.powChar p + ((fun x => f * D x)^[p - 1] f) • D :=
+  _root_.Derivation.powChar_smul
+
+public theorem problem_pCurvature_apply_smul.{u_1, u_2} :
+    ∀ {A : Type u_1} [CommRing A] {M : Type u_2} [AddCommGroup M] [Module A M]
+      (nabla : Connection A M) (p : ℕ) [Fact p.Prime] [CharP A p] (D : Derivation ℤ A A)
+      (c : A) (m : M),
+      nabla.pCurvature p D (c • m) = c • nabla.pCurvature p D m :=
+  _root_.Connection.pCurvature_apply_smul
+
+public theorem problem_pCurvature_smul.{u_1, u_2} :
+    ∀ {A : Type u_1} [CommRing A] {M : Type u_2} [AddCommGroup M] [Module A M]
+      (nabla : Connection A M) (p : ℕ) [Fact p.Prime] [CharP A p] (f : A)
+      (D : Derivation ℤ A A),
+      nabla.pCurvature p (f • D) =
+        Module.toModuleEnd ℤ (S := A) M (f ^ p) * nabla.pCurvature p D :=
+  _root_.Connection.pCurvature_smul
+
+public theorem problem_pCurvature_add.{u_1, u_2} :
+    ∀ {A : Type u_1} [CommRing A] {M : Type u_2} [AddCommGroup M] [Module A M]
+      (nabla : Connection A M) (p : ℕ) [Fact p.Prime] [CharP A p],
+      nabla.IsIntegrable →
+        ∀ (D D' : Derivation ℤ A A),
+          nabla.pCurvature p (D + D') = nabla.pCurvature p D + nabla.pCurvature p D' :=
+  _root_.Connection.pCurvature_add
+
+public theorem problem_span_horizontal_eq_top_iff.{u_1, u_2, u_3} :
+    ∀ {A : Type u_1} [CommRing A] {M : Type u_2} [AddCommGroup M] [Module A M] (p : ℕ)
+      [Fact p.Prime] [CharP A p] {ι : Type u_3} [DecidableEq ι] (D : ι → Derivation ℤ A A)
+      (x : ι → A),
+      (∀ i j, D i (x j) = if j = i then 1 else 0) →
+        ∀ (N : ι → Module.End ℤ M),
+          (∀ i, Connection.IsAlong (D i) (N i)) →
+            (∀ i j, Commute (N i) (N j)) →
+              ∀ [Finite ι],
+                (∀ i y, (D i)^[p] y = 0) →
+                  ((∀ i, N i ^ p = 0) ↔ Submodule.span A {m : M | ∀ i, N i m = 0} = ⊤) :=
+  _root_.Connection.span_horizontal_eq_top_iff
+
+public theorem problem_pCurvature_eq_zero_iff_span_horizontal_eq_top.{u_1, u_2, u_3} :
+    ∀ {A : Type u_1} [CommRing A] {M : Type u_2} [AddCommGroup M] [Module A M] (p : ℕ)
+      [Fact p.Prime] [CharP A p] {ι : Type u_3} [DecidableEq ι] [Finite ι]
+      (nabla : Connection A M),
+      nabla.IsIntegrable →
+        ∀ (D : ι → Derivation ℤ A A) (x : ι → A),
+          (∀ i j, D i (x j) = if j = i then 1 else 0) →
+            (∀ i y, (D i)^[p] y = 0) →
+              (∀ i j, ⁅D i, D j⁆ = 0) →
+                ((∀ i, nabla.pCurvature p (D i) = 0) ↔
+                  Submodule.span A {m : M | ∀ i, nabla (D i) m = 0} = ⊤) :=
+  _root_.Connection.pCurvature_eq_zero_iff_span_horizontal_eq_top

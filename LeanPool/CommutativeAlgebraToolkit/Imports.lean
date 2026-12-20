@@ -7,6 +7,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.CommutativeAlgebraToolkit
+public import LeanPool.CommutativeAlgebraToolkit.CartierDescent
 public import LeanPool.CommutativeAlgebraToolkit.DerivationLeibnizProd
 public import LeanPool.CommutativeAlgebraToolkit.DerivationLieMulLeft
 public import LeanPool.CommutativeAlgebraToolkit.FinitePresentationPiRightHomBijective
@@ -25,6 +26,7 @@ public import LeanPool.CommutativeAlgebraToolkit.JacobsonFormula
 public import LeanPool.CommutativeAlgebraToolkit.LocalSplitExact
 public import LeanPool.CommutativeAlgebraToolkit.MonoidGroupCompletion
 public import LeanPool.CommutativeAlgebraToolkit.NoetherianIsOpenOfStableUnderGeneralization
+public import LeanPool.CommutativeAlgebraToolkit.PCurvature
 public import LeanPool.CommutativeAlgebraToolkit.PolynomialIntegerValued
 public import LeanPool.CommutativeAlgebraToolkit.PolynomialIsCoprimeX
 public import LeanPool.CommutativeAlgebraToolkit.PrimaryComponentInjective

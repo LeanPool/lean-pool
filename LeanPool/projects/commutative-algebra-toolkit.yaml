@@ -29,7 +29,10 @@ summary: A collection of general results in commutative algebra and neighbouring
   commutative algebra of characteristic p, it gives (D + D')^p = D^p + D'^p + Σ s_i(D, D')
   as derivations. Over a local ring, a complex P₁ → P₂ → P₃ with P₂ finite and P₃ finite
   free that is exact at the special fibre stays exact after tensoring with any module, and
-  splits at P₂ when P₂ is also free.
+  splits at P₂ when P₂ is also free. For a connection ∇ on a module over a commutative ring of
+  characteristic p, the p-curvature ψ(D) = (∇_D)^p − ∇_(D^p) is linear over the ring,
+  satisfies ψ(f D) = f^p ψ(D) by Hochschild's formula, and is additive in D when ∇ is
+  integrable; Cartier's descent theorem holds in several variables for any module.
 branch: commutative algebra
 entry_module: LeanPool.CommutativeAlgebraToolkit
 authors:
@@ -62,6 +65,13 @@ main_declarations:
 - Derivation.powChar_add
 - IsLocalRing.exact_lTensor_of_exact_lTensor_residueField
 - IsLocalRing.exists_isCompl_of_exact_lTensor_residueField
+- HochschildFormula.mul_pow_char
+- Derivation.powChar_smul
+- Connection.pCurvature_apply_smul
+- Connection.pCurvature_smul
+- Connection.pCurvature_add
+- Connection.span_horizontal_eq_top_iff
+- Connection.pCurvature_eq_zero_iff_span_horizontal_eq_top
 main_results:
 - declaration: Polynomial.intValuedBasis
   informal: The binomial polynomials X choose n, for n ≥ 0, form a basis over ℤ of the
@@ -169,6 +179,39 @@ main_results:
 - declaration: IsLocalRing.exists_isCompl_of_exact_lTensor_residueField
   informal: Under the same hypotheses with P₂ also finite free, P₂ = I ⊕ J with I = f(P₁),
     I and J free, f a split surjection onto I and g restricted to J a split injection.
+- declaration: HochschildFormula.mul_pow_char
+  informal: Let A be a commutative ring of prime characteristic p with a derivation D, and let
+    S be a ring map from A to a ring R and N an element of R with N S(c) = S(c) N + S(D c)
+    for all c. Then (S(f) N)^p = S(f^p) N^p + S((f D)^(p-1)(f)) N for every f in A.
+  source_ref: G. Hochschild, "Simple algebras with purely inseparable splitting fields of
+    exponent 1", Trans. Amer. Math. Soc. 79 (1955), 477–489, Lemma 1; N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), (5.2).
+- declaration: Derivation.powChar_smul
+  informal: For a derivation D and an element f of a commutative ring of prime characteristic
+    p, (f D)^p = f^p D^p + ((f D)^(p-1)(f)) D as derivations.
+  source_ref: G. Hochschild, Trans. Amer. Math. Soc. 79 (1955), Lemma 1.
+- declaration: Connection.pCurvature_apply_smul
+  informal: For a connection ∇ on a module M over a commutative ring A of prime characteristic
+    p and a derivation D of A, the p-curvature ψ(D) = (∇_D)^p − ∇_(D^p) is A-linear.
+  source_ref: N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Proposition 5.2.
+- declaration: Connection.pCurvature_smul
+  informal: For a connection ∇ on a module over a commutative ring A of prime characteristic
+    p, ψ(f D) = f^p ψ(D) for every f in A and every derivation D.
+  source_ref: N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Proposition 5.2.
+- declaration: Connection.pCurvature_add
+  informal: For an integrable connection ∇ (∇_[D, D'] = [∇_D, ∇_D']) on a module over a
+    commutative ring of prime characteristic p, ψ(D + D') = ψ(D) + ψ(D').
+  source_ref: N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Proposition 5.2.
+- declaration: Connection.span_horizontal_eq_top_iff
+  informal: Let A be a commutative ring of prime characteristic p, D_i (i in a finite type)
+    derivations of A with D_i^p = 0 and elements x_j with D_i x_j = δ_ij, and N_i pairwise
+    commuting connections along D_i on an A-module M. Then N_i^p = 0 for all i if and only if
+    the elements m with N_i m = 0 for all i span M over A.
+  source_ref: N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Theorem 5.1 (Cartier).
+- declaration: Connection.pCurvature_eq_zero_iff_span_horizontal_eq_top
+  informal: Under the same hypotheses on the D_i and x_j, with the D_i pairwise commuting, an
+    integrable connection ∇ on M has ψ(D_i) = 0 for all i if and only if the sections killed
+    by every ∇_(D_i) span M over A.
+  source_ref: N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Theorem 5.1 (Cartier).
 tags:
 - commutative-algebra
 - integer-valued-polynomials
@@ -185,3 +228,5 @@ msc:
 - 13C10
 - 17B50
 - 13H99
+- 12H05
+- 14F10
