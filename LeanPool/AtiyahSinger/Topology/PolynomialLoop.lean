@@ -215,8 +215,8 @@ private theorem exists_reduced_endpoint
           (if (1 : ℤ) = j then bottomLeft else 0) +
             (if (0 : ℤ) = j then bottomRight else 0) := by
     simp only [raw, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_sub,
-      AddMonoidAlgebra.coeff_single, Finsupp.add_apply, Finsupp.sub_apply,
-      Finsupp.mapRange_apply, Finsupp.single_apply]
+      AddMonoidAlgebra.coeff_single, add_apply, sub_apply,
+      Finsupp.mapRange_apply, Finsupp.single_apply, eq_comm]
   -- The actual endpoint has no negative coefficients and a strictly smaller degree bound.
   have hrawNeg (j : ℤ) (hj : j < 0) : raw.coeff j = 0 := by
     have hdj : (d : ℤ) ≠ j := by omega

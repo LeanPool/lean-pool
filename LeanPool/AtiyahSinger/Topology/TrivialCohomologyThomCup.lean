@@ -68,7 +68,7 @@ theorem relativeSingularCohomologyProdSuspensionIso_action (p q : ℕ)
   -- Excision identifies the two original transverse pairs in both relevant degrees.
   have hexc (k : ℕ) : IsIso (exc k) := by
     have hB : IsOpen B := ((isOpen_euclideanPuncturedHalfSpace E (-1)).preimage
-      continuous_snd).preimage continuous_subtype_val
+      continuous_snd).preimage continuous_subtypeVal
     have hi : IsOpenEmbedding inc := by
       apply IsOpenEmbedding.of_comp inc
         (isOpen_ne_fun continuous_snd continuous_const).isOpenEmbedding_subtypeVal
@@ -103,7 +103,7 @@ theorem relativeSingularCohomologyProdSuspensionIso_action (p q : ℕ)
   let := hexc (p + q)
   let π₀ : C(X × E, X) := ⟨Prod.fst, continuous_fst⟩
   let π₁ : C(X × (ℝ × E), X) := ⟨Prod.fst, continuous_fst⟩
-  let i : C(P, X × (ℝ × E)) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(P, X × (ℝ × E)) := ⟨Subtype.val, continuous_subtypeVal⟩
   let a₀ := singularCohomologyPullback R π₀ p a
   let a₁ := singularCohomologyPullback R π₁ p a
   let aP := singularCohomologyPullback R i p a₁

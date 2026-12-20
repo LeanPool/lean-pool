@@ -179,16 +179,16 @@ theorem exists_section_value [CompactSpace X] [T2Space X] (x : X) (v : E x) :
   let eLin (y : X) (hy : y ∈ e.baseSet) : E y ≃ₗ[ℂ] (Fin r → ℂ) :=
     { toFun := fun u ↦ (e ⟨y, u⟩).2
       invFun := fun w ↦ cast (congrArg E (e.proj_symm_apply' hy))
-        (e.toOpenPartialHomeomorph.symm (y, w)).2
+        (e.toOpenPartialHomeomorph.symm (y, w)).snd
       left_inv := by
         intro u
         rw [cast_eq_iff_heq]
-        exact congr_arg_heq (fun z : TotalSpace Unit E ↦ z.2)
+        exact congr_arg_heq (fun z : TotalSpace Unit E ↦ z.snd)
           (e.symm_apply_mk_proj (x := ⟨y, u⟩) (e.mem_source.mpr hy))
       right_inv := by
         intro w
         have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
-          (e.proj_symm_apply' (x := w) hy) (e.toOpenPartialHomeomorph.symm (y, w)).2
+          (e.proj_symm_apply' (x := w) hy) (e.toOpenPartialHomeomorph.symm (y, w)).snd
         exact (congrArg (fun z : TotalSpace Unit E ↦ (e z).2) hpoint).trans
           (congrArg Prod.snd (e.apply_symm_apply' hy))
       map_add' := (hlinear y hy).map_add

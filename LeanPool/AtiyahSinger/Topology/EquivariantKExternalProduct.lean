@@ -188,8 +188,8 @@ private def blendCutoffMap {a : EquivariantSupportBundleTriple G X}
   ⟨fun x ↦ blendCutoffTime t (c₀.val.1 x) (c₁.val.1 x), by
     apply Continuous.subtype_mk
     exact (continuous_const.mul
-      (continuous_subtype_val.comp c₀.val.1.continuous)).add
-        (continuous_const.mul (continuous_subtype_val.comp c₁.val.1.continuous))⟩
+      (continuous_subtypeVal.comp c₀.val.1.continuous)).add
+        (continuous_const.mul (continuous_subtypeVal.comp c₁.val.1.continuous))⟩
 
 private def blendAdmissibleCutoffs {a : EquivariantSupportBundleTriple G X}
     (c₀ c₁ : AdmissibleCutoff a) (t : I) : AdmissibleCutoff a := by
@@ -235,10 +235,10 @@ theorem exists_interpolatedCutoffIso {Z : Type*} [TopologicalSpace Z]
   let r : C(I × (Kᶜ : Set Z), ℂ) :=
     ⟨fun x ↦ ((1 - (x.1 : ℝ) : ℝ) : ℂ),
       Complex.continuous_ofReal.comp
-        (continuous_const.sub (continuous_subtype_val.comp continuous_fst))⟩
+        (continuous_const.sub (continuous_subtypeVal.comp continuous_fst))⟩
   let s : C(I × (Kᶜ : Set Z), ℂ) :=
     ⟨fun x ↦ ((x.1 : ℝ) : ℂ),
-      Complex.continuous_ofReal.comp (continuous_subtype_val.comp continuous_fst)⟩
+      Complex.continuous_ofReal.comp (continuous_subtypeVal.comp continuous_fst)⟩
   obtain ⟨q, hq⟩ := exists_bundleHom_linearCombination
     ((E.pullback i).pullback p) ((F.pullback i).pullback p)
     ((q₀.pullback i).pullback p) ((q₁.pullback i).pullback p) r s
@@ -1193,7 +1193,7 @@ private theorem equivariantSupportProduct_hom_ext
     f = g := by
   classical
   apply QuotientAddGroup.addMonoidHom_ext
-  apply FreeAbelianGroup.lift_ext
+  apply FreeAddCommGroup.lift_ext
   exact h
 
 include hG hX hY in

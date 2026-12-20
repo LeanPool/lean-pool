@@ -74,15 +74,15 @@ variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
 /-- The generator map kills the defining relations needed for functoriality of K₀. -/
 theorem kZeroRelations_le_ker_map (φ : R →+* S) :
     kZeroRelations R ≤
-      (FreeAbelianGroup.lift (fun p : IdempotentMatrix R ↦
+      (FreeAddCommGroup.lift (fun p : IdempotentMatrix R ↦
         kZeroClass S (p.map φ))).ker := by
   /- First handle the generators: rectangular equivalence survives entrywise φ,
   and entrywise φ commutes with the reindexed block sum. Their differences vanish
   in K₀(S). The kernel is a subgroup, so it contains the generated relation subgroup. -/
   apply (AddSubgroup.closure_le _).mpr
   rintro x (⟨p, q, hpq, rfl⟩ | ⟨p, q, rfl⟩)
-  · change (FreeAbelianGroup.lift _) (_ - _) = 0
-    simp only [map_sub, FreeAbelianGroup.lift_apply_of]
+  · change (FreeAddCommGroup.lift _) (_ - _) = 0
+    simp only [map_sub, FreeAddCommGroup.lift_apply_of]
     exact sub_eq_zero.mpr (kZeroClass_eq_of_isEquivalent _ _
       (IdempotentMatrix.isEquivalent_map φ p q hpq))
   · have hblock : (p.blockSum q).map φ = (p.map φ).blockSum (q.map φ) := by
@@ -92,14 +92,14 @@ theorem kZeroRelations_le_ker_map (φ : R →+* S) :
       simp only [IdempotentMatrix.blockMatrix, Matrix.reindex_apply,
         RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.submatrix_apply]
       cases finSumFinEquiv.symm i <;> cases finSumFinEquiv.symm j <;> simp
-    change (FreeAbelianGroup.lift _) (_ - _ - _) = 0
-    simp only [map_sub, FreeAbelianGroup.lift_apply_of, hblock, kZeroClass_blockSum]
+    change (FreeAddCommGroup.lift _) (_ - _ - _) = 0
+    simp only [map_sub, FreeAddCommGroup.lift_apply_of, hblock, kZeroClass_blockSum]
     abel
 
 /-- The usual covariant map of algebraic K₀ induced by a unital ring homomorphism. -/
 def kZeroMap (φ : R →+* S) : KZero R →+ KZero S :=
   QuotientAddGroup.lift (kZeroRelations R)
-    (FreeAbelianGroup.lift (fun p : IdempotentMatrix R ↦ kZeroClass S (p.map φ)))
+    (FreeAddCommGroup.lift (fun p : IdempotentMatrix R ↦ kZeroClass S (p.map φ)))
     (fun _ hx ↦ kZeroRelations_le_ker_map φ hx)
 
 /-- The induced map sends a projective presentation to its extension of scalars. -/
@@ -107,14 +107,14 @@ theorem kZeroMap_class (φ : R →+* S) (p : IdempotentMatrix R) :
     kZeroMap φ (kZeroClass R p) = kZeroClass S (p.map φ) := by
   /- Evaluate the quotient lift on the free generator. This is its defining formula,
   so there is no choice of a projective representative hidden in the induced map. -/
-  exact FreeAbelianGroup.lift_apply_of _ p
+  exact FreeAddCommGroup.lift_apply_of (fun q : IdempotentMatrix R ↦ kZeroClass S (q.map φ)) p
 
 /-- Identity ring maps induce identity maps on K₀. -/
 theorem kZeroMap_id : kZeroMap (RingHom.id R) = AddMonoidHom.id (KZero R) := by
   /- The two homomorphisms agree on every idempotent generator because entrywise
   application of the identity ring map preserves its matrix. Generators span K₀. -/
   apply QuotientAddGroup.addMonoidHom_ext
-  apply FreeAbelianGroup.lift_ext
+  apply FreeAddCommGroup.lift_ext
   intro p
   change kZeroMap (RingHom.id R) (kZeroClass R p) = kZeroClass R p
   rw [kZeroMap_class]
@@ -126,7 +126,7 @@ theorem kZeroMap_comp (φ : R →+* S) (ψ : S →+* T) :
   /- On an idempotent generator both sides apply ψ(φ(-)) to each entry. Extend this
   equality from the generators through the additive presentation of K₀. -/
   apply QuotientAddGroup.addMonoidHom_ext
-  apply FreeAbelianGroup.lift_ext
+  apply FreeAddCommGroup.lift_ext
   intro p
   change kZeroMap (ψ.comp φ) (kZeroClass R p) =
     kZeroMap ψ (kZeroMap φ (kZeroClass R p))
@@ -205,7 +205,7 @@ variable (K : Type*) [Field K]
 /-- Dimension is additive and isomorphism invariant on finite projective presentations. -/
 theorem kZeroRelations_le_ker_rank :
     kZeroRelations K ≤
-      (FreeAbelianGroup.lift (fun p : IdempotentMatrix K ↦
+      (FreeAddCommGroup.lift (fun p : IdempotentMatrix K ↦
         (Module.finrank K p.image : ℤ))).ker := by
   /- Every image is a subspace of a finite-dimensional free space. Rectangular
   equivalence identifies the image spaces, while block sum identifies their direct
@@ -215,20 +215,20 @@ theorem kZeroRelations_le_ker_rank :
   apply (AddSubgroup.closure_le _).mpr
   rintro x (⟨p, q, hpq, rfl⟩ | ⟨p, q, rfl⟩)
   · obtain ⟨e⟩ := (IdempotentMatrix.isEquivalent_iff_nonempty_linearEquiv p q).mp hpq
-    change (FreeAbelianGroup.lift _) (_ - _) = 0
+    change (FreeAddCommGroup.lift _) (_ - _) = 0
     simp [e.finrank_eq]
   · let e := p.blockSumImageEquiv q
     have hdim : Module.finrank K (p.blockSum q).image =
         Module.finrank K p.image + Module.finrank K q.image := by
       rw [e.finrank_eq, Module.finrank_prod]
-    change (FreeAbelianGroup.lift _) (_ - _ - _) = 0
+    change (FreeAddCommGroup.lift _) (_ - _ - _) = 0
     simp [hdim, Nat.cast_add]
 
 
 /-- The rank homomorphism over a field, defined by actual finite-dimensional images. -/
 def kZeroRank : KZero K →+ ℤ :=
   QuotientAddGroup.lift (kZeroRelations K)
-    (FreeAbelianGroup.lift (fun p : IdempotentMatrix K ↦ (Module.finrank K p.image : ℤ)))
+    (FreeAddCommGroup.lift (fun p : IdempotentMatrix K ↦ (Module.finrank K p.image : ℤ)))
     (fun _ hx ↦ kZeroRelations_le_ker_rank K hx)
 
 /-- Rank on a generator is its image dimension, not its ambient matrix size. -/
@@ -236,7 +236,8 @@ theorem kZeroRank_class (p : IdempotentMatrix K) :
     kZeroRank K (kZeroClass K p) = (Module.finrank K p.image : ℤ) := by
   /- Evaluate the free-group and quotient lifts on the generator p. The image is
   finite-dimensional because it is a submodule of K raised to a finite power. -/
-  exact FreeAbelianGroup.lift_apply_of _ p
+  exact FreeAddCommGroup.lift_apply_of
+    (fun q : IdempotentMatrix K ↦ (Module.finrank K q.image : ℤ)) p
 
 /-- Over a field, rank identifies K₀ with the integers. -/
 theorem kZeroRank_bijective : Function.Bijective (kZeroRank K) := by
@@ -289,7 +290,7 @@ theorem kZeroRank_bijective : Function.Bijective (kZeroRank K) := by
     map_add' := fun x y ↦ add_zsmul c x y }
   have hleft : s.comp (kZeroRank K) = AddMonoidHom.id _ := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro p
     change (kZeroRank K (kZeroClass K p)) • c = kZeroClass K p
     rw [kZeroRank_class]
@@ -344,7 +345,7 @@ theorem complexKZeroPullback_eq_of_homotopy (f g : C(X, Y))
   of the interval identifies the endpoint classes. Thus the two pullbacks agree
   on every generator, and consequently on the entire Grothendieck group. -/
   apply QuotientAddGroup.addMonoidHom_ext
-  apply FreeAbelianGroup.lift_ext
+  apply FreeAddCommGroup.lift_ext
   intro p
   change complexKZeroPullback f (kZeroClass C(Y, ℂ) p) =
     complexKZeroPullback g (kZeroClass C(Y, ℂ) p)

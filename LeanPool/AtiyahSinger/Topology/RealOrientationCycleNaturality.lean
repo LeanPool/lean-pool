@@ -83,7 +83,7 @@ theorem realOrientationCycle_basis_independent {r : ℕ} {V : Type u}
           ext i j
           refine Fin.cases ?_ (fun j ↦ ?_) j
           · simp [LinearMap.toMatrix_apply, he0]
-          · simp [LinearMap.toMatrix_apply, hes, Matrix.one_apply, Finsupp.single_apply, eq_comm]
+          · simp [LinearMap.toMatrix_apply, hes, Matrix.one_apply, Finsupp.single_apply]
         have hd : LinearMap.det e.toLinearMap = -1 := by
           rw [← LinearMap.det_toMatrix b, hm]
           have hsum := Matrix.det_updateCol_sum

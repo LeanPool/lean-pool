@@ -56,12 +56,12 @@ private theorem radial_cover_acyclic
         ((Subtype.val : singularCechIntersection U a → Y) ⁻¹' A) q) := by
     let W := singularCechIntersection U a
     let B : Set W := (Subtype.val : W → Y) ⁻¹' A
-    let i : C(B, W) := ⟨Subtype.val, continuous_subtype_val⟩
+    let i : C(B, W) := ⟨Subtype.val, continuous_subtypeVal⟩
     let g : C(W, B) :=
       ⟨fun y ↦ ⟨⟨s (c (a 0)) y.val,
           fun j ↦ hstable (a j) (c (a 0)) (hc (a 0)) y.val (y.property j)⟩,
             hpush (a 0) y.val (y.property 0)⟩,
-        ((hs.comp (continuous_const.prodMk continuous_subtype_val)).subtype_mk _).subtype_mk _⟩
+        ((hs.comp (continuous_const.prodMk continuous_subtypeVal)).subtype_mk _).subtype_mk _⟩
     let tscale (t : unitInterval) : ℝ := 1 + (1 - (t : ℝ)) * (c (a 0) - 1)
     have ht (t : unitInterval) : 1 ≤ tscale t :=
       le_add_of_nonneg_right (mul_nonneg (sub_nonneg.mpr t.property.2)
@@ -75,7 +75,7 @@ private theorem radial_cover_acyclic
                 map_zero_left := ?_
                 map_one_left := ?_ }⟩
       · exact ((hs.comp ((htcont.comp continuous_fst).prodMk
-          (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))))
+          (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd))))
           |>.subtype_mk _).subtype_mk _
       · intro y
         apply Subtype.ext
@@ -92,7 +92,7 @@ private theorem radial_cover_acyclic
                 map_zero_left := ?_
                 map_one_left := ?_ }⟩
       · exact (hs.comp ((htcont.comp continuous_fst).prodMk
-          (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+          (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
       · intro y
         apply Subtype.ext
         simp [tscale, g, i]
@@ -128,11 +128,11 @@ private theorem radial_restriction_isIso
     ⟨s (max 1 c) y.val, hZ _ (le_max_left _ _) _ y.property⟩
   have hdilate : Continuous (fun p : ℝ × C ↦ dilate p.1 p.2) :=
     (hs.comp ((continuous_const.max continuous_fst).prodMk
-      (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+      (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
   let U (n : ULift.{u} ℕ) : Set C := {y | s ((n.down : ℝ) + 1) y.val ∉ D}
   have hU (n : ULift.{u} ℕ) : IsOpen (U n) :=
     hD.isOpen_compl.preimage
-      (hs.comp (continuous_const.prodMk continuous_subtype_val))
+      (hs.comp (continuous_const.prodMk continuous_subtypeVal))
   have hcover : ⋃ n, U n = Set.univ := by
     apply Set.eq_univ_of_forall
     intro y

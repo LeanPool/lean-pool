@@ -105,11 +105,11 @@ theorem exists_orthonormalFrameCoordinates (A : SmoothComplexBundleAtlas (n := n
         T (A.chart i).baseSet := by
     have hs : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, V →L[ℂ] V) ∞
         (fun x ↦ ∑ k : Fin (A.rank i),
-          ContinuousLinearMap.smulRightL ℂ V V (b.toBasis.coord k).toContinuousLinearMap
+          ContinuousLinearMap.smulRightL ℂ ℂ ℂ V V (b.toBasis.coord k).toContinuousLinearMap
             (T x (b k))) (A.chart i).baseSet := by
       apply contMDiffOn_finsetSum
       intro k _
-      have hc := ((ContinuousLinearMap.smulRightL ℂ V V
+      have hc := ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ V V
         (b.toBasis.coord k).toContinuousLinearMap).restrictScalars ℝ).contDiff (n := ∞)
       exact hc.contMDiff.comp_contMDiffOn (hT k)
     apply hs.congr

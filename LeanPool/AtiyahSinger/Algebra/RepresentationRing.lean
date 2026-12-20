@@ -227,7 +227,7 @@ theorem existsUnique_representationMul :
       (f g : RepresentationGrothendieckGroup G →+ RepresentationGrothendieckGroup G)
       (h : ∀ ρ, f (finiteRepresentationClass ρ) = g (finiteRepresentationClass ρ)) : f = g := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact h
   -- Descend in the second argument, then descend the resulting homomorphisms in the first.
   let v (ρ : FiniteContinuousRepresentation G) :
@@ -379,7 +379,7 @@ theorem representationMul_laws :
       RepresentationGrothendieckGroup G)
       (h : ∀ ρ, f (finiteRepresentationClass ρ) = g (finiteRepresentationClass ρ)) : f = g := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact h
   -- Extend the generator identities by additivity, one argument at a time.
   refine ⟨?_, ?_, ?_⟩
@@ -465,7 +465,7 @@ theorem representationDimension_multiplicative :
   have hext (f g : RepresentationGrothendieckGroup G →+ ℤ)
       (h : ∀ ρ, f (finiteRepresentationClass ρ) = g (finiteRepresentationClass ρ)) : f = g := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact h
   -- First fix a genuine representation, then extend the other argument to virtual classes.
   have hρ (ρ : FiniteContinuousRepresentation G) :

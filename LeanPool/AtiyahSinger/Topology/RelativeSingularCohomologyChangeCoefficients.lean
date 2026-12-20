@@ -70,12 +70,12 @@ theorem existsUnique_relativeSingularCochainsChangeCoefficients
         (((singularCochainDualFunctor R).map (singularSubspaceChains R A).op).f n χ) σ =
           singularCochainEquiv R X n χ
             ((TopCat.toSSet.map (TopCat.ofHom
-              (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)))).app (op ⦋n⦌) σ) := by
+              (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)))).app (op ⦋n⦌) σ) := by
     change (show ((TopCat.toSSet.obj (TopCat.of X)).chainComplex
       (singularCoefficient R)).X n ⟶ singularCoefficient R from χ)
       (((TopCat.toSSet.obj (TopCat.of A)).ιChainComplex σ ≫
         (SSet.chainComplexMap (TopCat.toSSet.map (TopCat.ofHom
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X))))
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X))))
             (singularCoefficient R)).f n) (ULift.up 1)) = _
     rw [SSet.ι_chainComplexMap_f]
     rfl
@@ -86,7 +86,7 @@ theorem existsUnique_relativeSingularCochainsChangeCoefficients
     apply (singularCochainEquiv R A n).injective
     funext σ
     let τ := (TopCat.toSSet.map (TopCat.ofHom
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)))).app (op ⦋n⦌) σ
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)))).app (op ⦋n⦌) σ
     have hz := (relativeSingularCochainEquiv ℤ A n φ).property
     have hvalue := congrArg (fun χ ↦ singularCochainEquiv ℤ A n χ σ) hz
     have hzero : singularCochainEquiv ℤ X n (JZ.f n φ) τ = 0 :=

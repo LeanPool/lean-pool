@@ -81,6 +81,33 @@ theorem compactSupportKZeroExternalProduct_homeomorph (e : X ≃ₜ X') (f : Y �
   exact (hunique _ hpull).trans
     (hunique _ (compactSupportKZeroExternalProduct_pullback _ _)).symm
 
+private theorem onePointTripleProduct_finite_range {X Y Z : Type*} :
+    Set.range (fun z : X × (Y × Z) ↦
+      ((z.1 : OnePoint X), (z.2.1 : OnePoint Y), (z.2.2 : OnePoint Z))) =
+    {z : OnePoint X × (OnePoint Y × OnePoint Z) |
+      z.1 = OnePoint.infty ∨ z.2.1 = OnePoint.infty ∨ z.2.2 = OnePoint.infty}ᶜ := by
+  ext z
+  change (∃ xyz : X × (Y × Z),
+      ((xyz.1 : OnePoint X), (xyz.2.1 : OnePoint Y), (xyz.2.2 : OnePoint Z)) = z) ↔
+    ¬(z.1 = OnePoint.infty ∨ z.2.1 = OnePoint.infty ∨ z.2.2 = OnePoint.infty)
+  constructor
+  · rintro ⟨xyz, rfl⟩ hz
+    rcases hz with hx | hy | hz
+    · exact OnePoint.coe_ne_infty xyz.1 hx
+    · exact OnePoint.coe_ne_infty xyz.2.1 hy
+    · exact OnePoint.coe_ne_infty xyz.2.2 hz
+  · intro h
+    rcases z with ⟨x, y, z⟩
+    cases x using OnePoint.rec with
+    | infty => exact (h (Or.inl rfl)).elim
+    | coe x =>
+      cases y using OnePoint.rec with
+      | infty => exact (h (Or.inr (Or.inl rfl))).elim
+      | coe y =>
+        cases z using OnePoint.rec with
+        | infty => exact (h (Or.inr (Or.inr rfl))).elim
+        | coe z => exact ⟨(x, y, z), rfl⟩
+
 private theorem onePointTripleProductCollapse_injective :
     let T := OnePoint X × (OnePoint Y × OnePoint Z)
     let q : C(T, OnePoint (X × (Y × Z))) :=
@@ -109,27 +136,7 @@ private theorem onePointTripleProductCollapse_injective :
     fun z ↦ ((z.1 : OnePoint X), (z.2.1 : OnePoint Y), (z.2.2 : OnePoint Z))
   have hi : Topology.IsOpenEmbedding i := OnePoint.isOpenEmbedding_coe.prodMap
     (OnePoint.isOpenEmbedding_coe.prodMap OnePoint.isOpenEmbedding_coe)
-  have hrange : Set.range i = Wᶜ := by
-    ext z
-    change (∃ xyz : X × (Y × Z), i xyz = z) ↔
-      ¬(z.1 = OnePoint.infty ∨ z.2.1 = OnePoint.infty ∨ z.2.2 = OnePoint.infty)
-    constructor
-    · rintro ⟨xyz, rfl⟩ hz
-      rcases hz with hx | hy | hz
-      · exact OnePoint.coe_ne_infty xyz.1 hx
-      · exact OnePoint.coe_ne_infty xyz.2.1 hy
-      · exact OnePoint.coe_ne_infty xyz.2.2 hz
-    · intro h
-      rcases z with ⟨x, y, z⟩
-      cases x using OnePoint.rec with
-      | infty => exact (h (Or.inl rfl)).elim
-      | coe x =>
-        cases y using OnePoint.rec with
-        | infty => exact (h (Or.inr (Or.inl rfl))).elim
-        | coe y =>
-          cases z using OnePoint.rec with
-          | infty => exact (h (Or.inr (Or.inr rfl))).elim
-          | coe z => exact ⟨(x, y, z), rfl⟩
+  have hrange : Set.range i = Wᶜ := onePointTripleProduct_finite_range
   let e : X × (Y × Z) ≃ₜ (Wᶜ : Set T) :=
     hi.isEmbedding.toHomeomorph.trans (Homeomorph.setCongr hrange)
   let d := PointedQuotient.onePointHomeomorph.{_, 0} W hW
@@ -258,7 +265,7 @@ private theorem onePointTripleProductCollapse_injective :
           LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
     let Γ : ComplexBundle.BundleAutomorphism T :=
       ⟨ComplexBundle.FiniteBundle.trivial T n, γ⟩
-    let j : C(W, T) := ⟨Subtype.val, continuous_subtype_val⟩
+    let j : C(W, T) := ⟨Subtype.val, continuous_subtypeVal⟩
     have hIso : (Γ.pullback j).IsIsomorphic ⟨ComplexBundle.FiniteBundle.trivial W n, β⟩ := by
       refine ⟨ComplexBundle.pullbackTrivialIso j n, ?_⟩
       intro w v

@@ -60,7 +60,7 @@ def subspaceRetraction (K : Submodule ℂ V) :
         HermitianProjectiveSpace V InnerProductSpace.toCore // z.1.comp z.2.val ≠ 0} :=
       fun P ↦ ⟨(K.orthogonalProjectionOnto, P.val), P.property⟩
     have hg : Continuous g :=
-      (continuous_const.prodMk continuous_subtype_val).subtype_mk (fun P ↦ P.property)
+      (continuous_const.prodMk continuous_subtypeVal).subtype_mk (fun P ↦ P.property)
     have hc := (continuous_linearImage (V := V) (W := K)).comp hg
     exact hc
 
@@ -120,8 +120,8 @@ def subspaceDeformation (K : Submodule ℂ V) :
     ((t : ℝ) : ℂ) • ContinuousLinearMap.id ℂ V +
       (1 - ((t : ℝ) : ℂ)) • K.starProjection
   have hA : Continuous A := by
-    exact (Complex.continuous_ofReal.comp continuous_subtype_val).smul continuous_const |>.add
-      ((continuous_const.sub (Complex.continuous_ofReal.comp continuous_subtype_val)).smul
+    exact (Complex.continuous_ofReal.comp continuous_subtypeVal).smul continuous_const |>.add
+      ((continuous_const.sub (Complex.continuous_ofReal.comp continuous_subtypeVal)).smul
         continuous_const)
   have hproj (t : unitInterval) (v : V) :
       K.orthogonalProjectionOnto (A t v) = K.orthogonalProjectionOnto v := by
@@ -204,7 +204,7 @@ def subspaceDeformation (K : Submodule ℂ V) :
     fun z ↦ ⟨(A z.1, z.2.val), hnonzero z.1 z.2⟩
   have hg : Continuous g :=
     ((hA.comp continuous_fst).prodMk
-      (continuous_subtype_val.comp continuous_snd)).subtype_mk (fun z ↦ hnonzero z.1 z.2)
+      (continuous_subtypeVal.comp continuous_snd)).subtype_mk (fun z ↦ hnonzero z.1 z.2)
   have hc := (continuous_linearImage (V := V) (W := V)).comp hg
   exact
     { toFun := fun z ↦ ⟨H z.1 z.2, hdomain z.1 z.2⟩

@@ -157,6 +157,56 @@ private theorem tensorRepresentation_enlarge_tmul (ρ : FiniteContinuousRepresen
   have hr := a.1.datum.enlarge_apply K hK ha x v
   exact hl.trans (hp.trans (congrArg (fun v : a.1.target.Fiber x ↦ u ⊗ₜ[ℂ] v) hr).symm)
 
+-- Equivalent representations give a genuine equivariant boundary square.
+private theorem tensorRepresentation_kZeroClass_eq_of_isEquivalent
+    (ρ σ : FiniteContinuousRepresentation G) (h : ρ.IsEquivalent σ)
+    (a : EquivariantSupportBundleTriple G X) :
+    (a.tensorRepresentation ρ).kZeroClass = (a.tensorRepresentation σ).kZeroClass := by
+  classical
+  obtain ⟨e⟩ := h
+  -- The actual representation intertwiner acts on the original product bundle coordinates.
+  let c : Iso (FiniteBundle.trivial X ρ.dimension).Fiber
+      (FiniteBundle.trivial X σ.dimension).Fiber :=
+    { linearEquiv _ := e.toContinuousLinearEquiv.toLinearEquiv
+      continuous_total := by
+        have hc : Continuous (fun z : TotalSpace Unit
+            (FiniteBundle.trivial X ρ.dimension).Fiber ↦ (z.proj, z.snd)) :=
+          continuous_induced_dom
+        exact continuous_induced_rng.mpr
+          (hc.fst.prodMk (e.toContinuousLinearEquiv.continuous.comp hc.snd))
+      continuous_symm := by
+        have hc : Continuous (fun z : TotalSpace Unit
+            (FiniteBundle.trivial X σ.dimension).Fiber ↦ (z.proj, z.snd)) :=
+          continuous_induced_dom
+        exact continuous_induced_rng.mpr
+          (hc.fst.prodMk (e.toContinuousLinearEquiv.symm.continuous.comp hc.snd)) }
+  have hc : c.IsEquivariant (EquivariantStructure.ofFiniteRepresentation ρ)
+      (EquivariantStructure.ofFiniteRepresentation σ) := by
+    intro g x v
+    exact DFunLike.congr_fun (e.isIntertwining g) v
+  apply equivariantSupportTripleKZero_generator_relations.1
+  refine ⟨a.1.datum.control, a.1.datum.isCompact_control,
+    a.2.isEquivariant.invariant_control, Set.Subset.refl _, Set.Subset.refl _,
+    c.tensor (Iso.refl a.1.source.Fiber), c.tensor (Iso.refl a.1.target.Fiber),
+    (EquivariantStructure.tensor_maps _ _ _ _).2 c (Iso.refl a.1.source.Fiber)
+      hc (fun _ _ _ ↦ rfl),
+    (EquivariantStructure.tensor_maps _ _ _ _).2 c (Iso.refl a.1.target.Fiber)
+      hc (fun _ _ _ ↦ rfl), ?_⟩
+  intro x w
+  have hm : ((c.tensor (Iso.refl a.1.target.Fiber)).linearEquiv x).toLinearMap.comp
+        (((a.tensorRepresentation ρ).1.datum.enlarge a.1.datum.control
+          a.1.datum.isCompact_control (Set.Subset.refl _)).boundary.linearEquiv x).toLinearMap =
+      (((a.tensorRepresentation σ).1.datum.enlarge a.1.datum.control
+        a.1.datum.isCompact_control (Set.Subset.refl _)).boundary.linearEquiv x).toLinearMap.comp
+        ((c.tensor (Iso.refl a.1.source.Fiber)).linearEquiv x).toLinearMap := by
+    apply TensorProduct.ext'
+    intro u v
+    exact (congrArg ((c.tensor (Iso.refl a.1.target.Fiber)).linearEquiv x)
+      (tensorRepresentation_enlarge_tmul ρ a _ _ (Set.Subset.refl _) x u v)).trans
+        (tensorRepresentation_enlarge_tmul σ a a.1.datum.control a.1.datum.isCompact_control
+          (Set.Subset.refl _) x (e.toContinuousLinearEquiv u) v).symm
+  exact DFunLike.congr_fun hm w
+
 /-- The actual representation tensor construction descends uniquely through both presentations. -/
 theorem existsUnique_equivariantSupportRepresentationAction :
     ∃! μ : RepresentationGrothendieckGroup G →+
@@ -178,53 +228,6 @@ theorem existsUnique_equivariantSupportRepresentationAction :
   uniqueness on virtual classes. No dimension reduction, semisimplicity or
   assertion that stable classes already form a group is used. -/
   classical
-  -- Equivalent representations give a genuine equivariant boundary square.
-  have hiso (ρ σ : FiniteContinuousRepresentation G) (h : ρ.IsEquivalent σ)
-      (a : EquivariantSupportBundleTriple G X) :
-      (a.tensorRepresentation ρ).kZeroClass = (a.tensorRepresentation σ).kZeroClass := by
-    obtain ⟨e⟩ := h
-    -- The actual representation intertwiner acts on the original product bundle coordinates.
-    let c : Iso (FiniteBundle.trivial X ρ.dimension).Fiber
-        (FiniteBundle.trivial X σ.dimension).Fiber :=
-      { linearEquiv _ := e.toContinuousLinearEquiv.toLinearEquiv
-        continuous_total := by
-          have hc : Continuous (fun z : TotalSpace Unit
-              (FiniteBundle.trivial X ρ.dimension).Fiber ↦ (z.proj, z.snd)) :=
-            continuous_induced_dom
-          exact continuous_induced_rng.mpr
-            (hc.fst.prodMk (e.toContinuousLinearEquiv.continuous.comp hc.snd))
-        continuous_symm := by
-          have hc : Continuous (fun z : TotalSpace Unit
-              (FiniteBundle.trivial X σ.dimension).Fiber ↦ (z.proj, z.snd)) :=
-            continuous_induced_dom
-          exact continuous_induced_rng.mpr
-            (hc.fst.prodMk (e.toContinuousLinearEquiv.symm.continuous.comp hc.snd)) }
-    have hc : c.IsEquivariant (EquivariantStructure.ofFiniteRepresentation ρ)
-        (EquivariantStructure.ofFiniteRepresentation σ) := by
-      intro g x v
-      exact DFunLike.congr_fun (e.isIntertwining g) v
-    apply equivariantSupportTripleKZero_generator_relations.1
-    refine ⟨a.1.datum.control, a.1.datum.isCompact_control,
-      a.2.isEquivariant.invariant_control, Set.Subset.refl _, Set.Subset.refl _,
-      c.tensor (Iso.refl a.1.source.Fiber), c.tensor (Iso.refl a.1.target.Fiber),
-      (EquivariantStructure.tensor_maps _ _ _ _).2 c (Iso.refl a.1.source.Fiber)
-        hc (fun _ _ _ ↦ rfl),
-      (EquivariantStructure.tensor_maps _ _ _ _).2 c (Iso.refl a.1.target.Fiber)
-        hc (fun _ _ _ ↦ rfl), ?_⟩
-    intro x w
-    have hm : ((c.tensor (Iso.refl a.1.target.Fiber)).linearEquiv x).toLinearMap.comp
-          (((a.tensorRepresentation ρ).1.datum.enlarge a.1.datum.control
-            a.1.datum.isCompact_control (Set.Subset.refl _)).boundary.linearEquiv x).toLinearMap =
-        (((a.tensorRepresentation σ).1.datum.enlarge a.1.datum.control
-          a.1.datum.isCompact_control (Set.Subset.refl _)).boundary.linearEquiv x).toLinearMap.comp
-          ((c.tensor (Iso.refl a.1.source.Fiber)).linearEquiv x).toLinearMap := by
-      apply TensorProduct.ext'
-      intro u v
-      exact (congrArg ((c.tensor (Iso.refl a.1.target.Fiber)).linearEquiv x)
-        (tensorRepresentation_enlarge_tmul ρ a _ _ (Set.Subset.refl _) x u v)).trans
-          (tensorRepresentation_enlarge_tmul σ a a.1.datum.control a.1.datum.isCompact_control
-            (Set.Subset.refl _) x (e.toContinuousLinearEquiv u) v).symm
-    exact DFunLike.congr_fun hm w
   -- Keep the exact ordered direct-sum coordinate equivalence used by the representation ring.
   let d (ρ σ : FiniteContinuousRepresentation G) :
       (Fin (ρ.dimension + σ.dimension) → ℂ) ≃ₗ[ℂ]
@@ -329,7 +332,7 @@ theorem existsUnique_equivariantSupportRepresentationAction :
       (f g : EquivariantSupportTripleKZero G X →+ EquivariantSupportTripleKZero G X)
       (h : ∀ a : EquivariantSupportBundleTriple G X, f a.kZeroClass = g a.kZeroClass) : f = g := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact h
   -- First descend the actual tensor triple in its support argument.
   have hrelations (ρ : FiniteContinuousRepresentation G) :=
@@ -363,7 +366,8 @@ theorem existsUnique_equivariantSupportRepresentationAction :
   have hviso (ρ σ : FiniteContinuousRepresentation G) (h : ρ.IsEquivalent σ) : v ρ = v σ := by
     apply hext
     intro a
-    exact (hv ρ a).trans ((hiso ρ σ h a).trans (hv σ a).symm)
+    exact (hv ρ a).trans
+      ((tensorRepresentation_kZeroClass_eq_of_isEquivalent ρ σ h a).trans (hv σ a).symm)
   have hvadd (ρ σ : FiniteContinuousRepresentation G) : v (ρ.directSum σ) = v ρ + v σ := by
     apply hext
     intro a
@@ -656,12 +660,12 @@ theorem equivariantSupportRepresentationAction_laws :
   have hext (f g : EquivariantSupportTripleKZero G X →+ EquivariantSupportTripleKZero G X)
       (h : ∀ a : EquivariantSupportBundleTriple G X, f a.kZeroClass = g a.kZeroClass) : f = g := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact h
   have hrext (f g : RepresentationGrothendieckGroup G →+ EquivariantSupportTripleKZero G X)
       (h : ∀ ρ, f (finiteRepresentationClass ρ) = g (finiteRepresentationClass ρ)) : f = g := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact h
   let μ := equivariantSupportRepresentationAction (G := G) (X := X)
   -- Extend the geometric equations through the existing presentations, one argument at a time.

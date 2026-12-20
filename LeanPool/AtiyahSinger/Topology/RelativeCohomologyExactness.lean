@@ -69,7 +69,7 @@ theorem shortExact_singularSubspaceCochains (A : Set X) :
   have hepi : Epi S.g := by
     apply (ModuleCat.epi_iff_surjective _).mpr
     intro φ
-    let i : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+    let i : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
     let g := TopCat.toSSet.map (TopCat.ofHom i)
     let j := g.app (op ⦋n⦌)
     have hj : Function.Injective j := by
@@ -104,7 +104,7 @@ theorem isIso_relativeSingularCohomologyRestriction_singleton
       (Set.singleton_subset_iff.mpr hx) n) := by
   let A : Set X := {x}
   let hAB : A ⊆ B := Set.singleton_subset_iff.mpr hx
-  let i : C(A, B) := ⟨fun a ↦ ⟨a.val, hAB a.property⟩, continuous_subtype_val.subtype_mk _⟩
+  let i : C(A, B) := ⟨fun a ↦ ⟨a.val, hAB a.property⟩, continuous_subtypeVal.subtype_mk _⟩
   let r : C(B, A) := ContinuousMap.const _ ⟨x, Set.mem_singleton x⟩
   have hri : r.comp i = ContinuousMap.id A := by
     ext a

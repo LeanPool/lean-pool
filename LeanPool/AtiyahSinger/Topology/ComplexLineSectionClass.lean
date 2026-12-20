@@ -64,7 +64,7 @@ theorem complexLineSectionClass_toOrdinary (s : ∀ x, E x)
     have hσ := (t.toOpenPartialHomeomorph.continuousAt (t.mem_source.mpr hp)).comp
       (hs.continuousAt.comp continuousAt_snd)
     have hscalar : Continuous (fun a : unitInterval × X ↦ ((a.1 : ℝ) : ℂ)) :=
-      Complex.continuous_ofReal.comp (continuous_subtype_val.comp continuous_fst)
+      Complex.continuous_ofReal.comp (continuous_subtypeVal.comp continuous_fst)
     apply t.continuousAt_of_comp_left
       (f := fun a : unitInterval × X ↦
         (⟨a.2, ((a.1 : ℝ) : ℂ) • s a.2⟩ : TotalSpace Unit E)) continuousAt_snd hp

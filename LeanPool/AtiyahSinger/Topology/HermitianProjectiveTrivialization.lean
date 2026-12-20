@@ -255,6 +255,26 @@ private theorem continuousOn_hermitianPairing (U : Set X) (v w : ∀ y : X, E y)
       ((continuous_unitTotalEquiv_symm V E).comp_continuousOn hw)
   exact h.continuous_pairing.comp_continuousOn hdouble
 
+private theorem conjugate_symmetric_iff {V W : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    [NormedAddCommGroup W] [NormedSpace ℂ W]
+    (s : V ≃L[ℂ] W) (pairing : W → W → ℂ)
+    (hpairing : ∀ u v, pairing (s u) (s v) = inner ℂ u v) (P : W →L[ℂ] W) :
+    (∀ u v, pairing (P u) v = pairing u (P v)) ↔
+      ∀ u v, inner ℂ (s.symm.conjContinuousAlgEquiv P u) v =
+        inner ℂ u (s.symm.conjContinuousAlgEquiv P v) := by
+  constructor
+  · intro hP u v
+    change inner ℂ (s.symm (P (s u))) v = inner ℂ u (s.symm (P (s v)))
+    rw [← hpairing, ← hpairing]
+    simpa only [ContinuousLinearEquiv.apply_symm_apply] using hP (s u) (s v)
+  · intro hP u v
+    have hp := hP (s.symm u) (s.symm v)
+    change inner ℂ (s.symm (P (s (s.symm u)))) (s.symm v) =
+      inner ℂ (s.symm u) (s.symm (P (s (s.symm v)))) at hp
+    rw [← hpairing, ← hpairing] at hp
+    simpa only [ContinuousLinearEquiv.apply_symm_apply] using hp
+
 /-- A projective local product retains the same continuous orthonormal frame and conjugation. -/
 theorem exists_hermitianProjectiveTrivialization (x : X) :
     letI := modelTopology (EuclideanSpace ℂ (Fin r)) E
@@ -289,21 +309,7 @@ theorem exists_hermitianProjectiveTrivialization (x : X) :
       ((s y).symm.toLinearEquiv.toLinearMap.comp
         (P.toLinearMap.comp (s y).toLinearEquiv.toLinearMap))) = _
     rw [LinearMap.range_comp, LinearEquiv.range_comp, LinearEquiv.finrank_map_eq]
-  have hC_symmetric (y : X) (P : E y →L[ℂ] E y) :
-      (∀ u v, (H y).inner (P u) v = (H y).inner u (P v)) ↔
-        ∀ u v, inner ℂ (C y P u) v = inner ℂ u (C y P v) := by
-    constructor
-    · intro hP u v
-      change inner ℂ ((s y).symm (P (s y u))) v =
-        inner ℂ u ((s y).symm (P (s y v)))
-      rw [← hs_inner y, ← hs_inner y]
-      simpa only [ContinuousLinearEquiv.apply_symm_apply] using hP (s y u) (s y v)
-    · intro hP u v
-      have hp := hP ((s y).symm u) ((s y).symm v)
-      change inner ℂ ((s y).symm (P (s y ((s y).symm u)))) ((s y).symm v) =
-        inner ℂ ((s y).symm u) ((s y).symm (P (s y ((s y).symm v)))) at hp
-      rw [← hs_inner y, ← hs_inner y] at hp
-      simpa only [ContinuousLinearEquiv.apply_symm_apply] using hp
+  have hC_symmetric (y : X) := conjugate_symmetric_iff (s y) (H y).inner (hs_inner y)
   have hC_projective (y : X) (P : E y →L[ℂ] E y) :
       (P.comp P = P ∧ Module.finrank ℂ (LinearMap.range P.toLinearMap) = 1 ∧
         ∀ u v, (H y).inner (P u) v = (H y).inner u (P v)) ↔
@@ -428,7 +434,7 @@ theorem exists_hermitianProjectiveTrivialization (x : X) :
     have hB' : ContinuousOn (fun q : X × F ↦ B q.1) (U ×ˢ Set.univ) :=
       hB.comp continuous_fst.continuousOn (fun q hq ↦ hq.1)
     have hQ : Continuous (fun q : X × F ↦ q.2.val) :=
-      continuous_subtype_val.comp continuous_snd
+      continuous_subtypeVal.comp continuous_snd
     have hmatrix : ContinuousOn
         (fun q : X × F ↦ (A q.1).comp (q.2.val.comp (B q.1)))
         (U ×ˢ Set.univ) := hA'.clm_comp (hQ.continuousOn.clm_comp hB')

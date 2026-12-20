@@ -52,9 +52,9 @@ theorem positiveWienerToeplitz_memℓp (g : WienerLoop (Matrix (Fin n) (Fin n) A
     Memℓp (fun k : ℕ ↦ ∑' j : ℕ, (g ((k : ℤ) - j)).mulVec (x j)) 1 := by
   -- Embed the two nonnegative indices in the full bilateral-by-positive product.
   have hg : Summable (fun i : ℤ ↦ ‖g i‖) := by
-    simpa only [ENNReal.toReal_one, Real.rpow_one] using g.2.summable (by simp)
+    simpa only [ENNReal.toReal_one, Real.rpow_one] using g.memℓp.summable (by simp)
   have hx : Summable (fun j : ℕ ↦ ‖x j‖) := by
-    simpa only [ENNReal.toReal_one, Real.rpow_one] using x.2.summable (by simp)
+    simpa only [ENNReal.toReal_one, Real.rpow_one] using x.memℓp.summable (by simp)
   have hfull : Summable (fun p : ℤ × ℕ ↦ ‖g p.1‖ * ‖x p.2‖) :=
     Summable.mul_of_nonneg (f := fun i : ℤ ↦ ‖g i‖) (g := fun j : ℕ ↦ ‖x j‖)
       hg hx (fun i ↦ norm_nonneg (g i)) (fun j ↦ norm_nonneg (x j))
@@ -92,7 +92,7 @@ theorem positiveWienerToeplitz_linear (g : WienerLoop (Matrix (Fin n) (Fin n) A)
   have hsum (x : PositiveWienerModule A n) (k : ℕ) :
       Summable (fun j : ℕ ↦ (g ((k : ℤ) - j)).mulVec (x j)) := by
     have hx : Summable (fun j : ℕ ↦ ‖x j‖) := by
-      simpa only [ENNReal.toReal_one, Real.rpow_one] using x.2.summable (by simp)
+      simpa only [ENNReal.toReal_one, Real.rpow_one] using x.memℓp.summable (by simp)
     apply (hx.mul_left ‖g‖).of_norm_bounded
     intro j
     exact (Matrix.linfty_opNorm_mulVec _ _).trans
@@ -130,9 +130,9 @@ theorem positiveWienerToeplitz_norm_le (g : WienerLoop (Matrix (Fin n) (Fin n) A
     ‖positiveWienerToeplitz g x‖ ≤ ‖g‖ * ‖x‖ := by
   -- Embed the two nonnegative indices in the full bilateral-by-positive product.
   have hg : Summable (fun i : ℤ ↦ ‖g i‖) := by
-    simpa only [ENNReal.toReal_one, Real.rpow_one] using g.2.summable (by simp)
+    simpa only [ENNReal.toReal_one, Real.rpow_one] using g.memℓp.summable (by simp)
   have hx : Summable (fun j : ℕ ↦ ‖x j‖) := by
-    simpa only [ENNReal.toReal_one, Real.rpow_one] using x.2.summable (by simp)
+    simpa only [ENNReal.toReal_one, Real.rpow_one] using x.memℓp.summable (by simp)
   have hfull : Summable (fun p : ℤ × ℕ ↦ ‖g p.1‖ * ‖x p.2‖) :=
     Summable.mul_of_nonneg (f := fun i : ℤ ↦ ‖g i‖) (g := fun j : ℕ ↦ ‖x j‖)
       hg hx (fun i ↦ norm_nonneg (g i)) (fun j ↦ norm_nonneg (x j))
@@ -154,7 +154,7 @@ theorem positiveWienerToeplitz_norm_le (g : WienerLoop (Matrix (Fin n) (Fin n) A
       (hnorm.tsum_le_tsum (fun j ↦ Matrix.linfty_opNorm_mulVec (g ((k : ℤ) - j)) (x j))
         (hmajor.prod_factor k))
   have hy : Summable (fun k : ℕ ↦ ‖(positiveWienerToeplitz g x) k‖) := by
-    simpa using (positiveWienerToeplitz g x).2.summable
+    simpa using (positiveWienerToeplitz g x).memℓp.summable
   -- Positive outputs form a subset of all bilateral outputs, so restriction only reduces the bound.
   calc
     ‖positiveWienerToeplitz g x‖ = ∑' k : ℕ, ‖(positiveWienerToeplitz g x) k‖ := by

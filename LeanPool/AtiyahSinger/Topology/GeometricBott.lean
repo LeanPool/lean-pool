@@ -153,9 +153,9 @@ theorem bottLineExternalProduct_bijective (X : Type*) [TopologicalSpace X]
       left_inv _ := rfl
       right_inv _ := rfl
       continuous_toFun :=
-        (continuous_subtype_val.fst.subtype_mk hbase).prodMk continuous_subtype_val.snd
+        (continuous_subtypeVal.fst.subtype_mk hbase).prodMk continuous_subtypeVal.snd
       continuous_invFun :=
-        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).subtype_mk
+        ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd).subtype_mk
           (fun z ↦ hnot z.1 z.2) }
   let r : C(B, A) := ContinuousMap.const B a₀
   have hr : ∀ a : A, r a.val = a := by
@@ -176,7 +176,7 @@ theorem bottLineExternalProduct_bijective (X : Type*) [TopologicalSpace X]
     · rfl
   have hproper₂ : IsProperMap r₂ :=
     isProperMap_of_comp_of_t2 r₂.continuous
-      (continuous_subtype_val.snd : Continuous (fun a : N ↦ a.val.2))
+      (continuous_subtypeVal.snd : Continuous (fun a : N ↦ a.val.2))
       (show IsProperMap ((fun a : N ↦ a.val.2) ∘ r₂) from
         isProperMap_snd_of_compactSpace)
   let J := compactSupportKZeroOpenPushforward i hi
@@ -203,8 +203,8 @@ theorem bottLineExternalProduct_bijective (X : Type*) [TopologicalSpace X]
     rw [← hsquare, ← hsquare, hab]
   · intro u
     obtain ⟨v, hv⟩ := hB.surjective (J₂ u)
-    let incA : C(A, B) := ⟨Subtype.val, continuous_subtype_val⟩
-    let incN : C(N, B × ℂ) := ⟨Subtype.val, continuous_subtype_val⟩
+    let incA : C(A, B) := ⟨Subtype.val, continuous_subtypeVal⟩
+    let incN : C(N, B × ℂ) := ⟨Subtype.val, continuous_subtypeVal⟩
     have hincA : IsProperMap incA := hA.isClosedEmbedding_subtypeVal.isProperMap
     have hincN : IsProperMap incN := hN.isClosedEmbedding_subtypeVal.isProperMap
     let k : C(A × ℂ, N) := ⟨e.symm, e.symm.continuous⟩

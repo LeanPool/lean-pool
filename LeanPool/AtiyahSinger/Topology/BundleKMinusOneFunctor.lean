@@ -148,7 +148,7 @@ theorem bundleKMinusOnePullback_comp (f : C(X, Y)) (g : C(Y, Z)) :
 
 /-- Restriction is pullback along the actual subtype inclusion. -/
 def bundleKMinusOneRestriction (A : Set X) : BundleKMinusOne X →+ BundleKMinusOne A :=
-  bundleKMinusOnePullback ⟨Subtype.val, continuous_subtype_val⟩
+  bundleKMinusOnePullback ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- KA II.3.17: homotopic maps of compact Hausdorff spaces induce equal K^{-1} maps. -/
 theorem bundleKMinusOnePullback_eq_of_homotopic [CompactSpace Y] [T2Space Y]

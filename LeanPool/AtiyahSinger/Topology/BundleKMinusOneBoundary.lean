@@ -49,7 +49,7 @@ variable {X : Type*} [TopologicalSpace X]
 def BundleAutomorphism.boundaryTripleOfComplement (A : Set X) (a : BundleAutomorphism A)
     (F : FiniteBundle A) (n : ℕ)
     (e : Iso (a.bundle.sum F).Fiber (FiniteBundle.trivial A n).Fiber) : BundleTriple A :=
-  let t := pullbackTrivialIso (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)) n
+  let t := pullbackTrivialIso (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)) n
   let α := (e.symm.trans (a.automorphism.sum (Iso.refl F.Fiber))).trans e
   BundleTriple.ofBoundary (FiniteBundle.trivial X n) (FiniteBundle.trivial X n)
     ((t.trans α).trans t.symm)
@@ -164,7 +164,7 @@ theorem BundleAutomorphism.boundaryClass_eq_of_complement (A : Set X) (hA : IsCl
     (nonempty_presentation_complement_iso (E := a.bundle.Fiber)).some
   let T₀ := FiniteBundle.trivial X p.size
   let T₁ := FiniteBundle.trivial X n
-  let i : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let t₀ := pullbackTrivialIso i p.size
   let t₁ := pullbackTrivialIso i n
   -- Both trivializations keep the original coordinate vectors, including in reverse.
@@ -279,7 +279,7 @@ theorem BundleAutomorphism.boundaryClass_eq_of_isIsomorphic (A : Set X) (hA : Is
   let T := FiniteBundle.trivial X p.size
   refine ⟨Iso.refl T.Fiber, Iso.refl T.Fiber, ?_⟩
   intro x v
-  let t := pullbackTrivialIso (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)) p.size
+  let t := pullbackTrivialIso (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)) p.size
   let w := (d.linearEquiv x).symm (t.linearEquiv x v)
   have hw : (g.sum (Iso.refl F.Fiber)).linearEquiv x w =
       (e.linearEquiv x).symm (t.linearEquiv x v) := by
@@ -384,7 +384,7 @@ theorem BundleAutomorphism.boundaryClass_sum (A : Set X) (hA : IsClosed A)
       (u.boundaryTripleOfComplement A J k v).boundary.linearEquiv x w =
         v.linearEquiv x ((u.automorphism.sum (Iso.refl J.Fiber)).linearEquiv x
           ((v.linearEquiv x).symm w)) := by
-    let i : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+    let i : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
     have ht (w : Fin k → ℂ) :
         ((pullbackTrivialIso i k).linearEquiv x).symm w = w := by
       apply ((pullbackTrivialIso i k).linearEquiv x).injective
@@ -436,7 +436,7 @@ theorem BundleAutomorphism.boundaryClass_eq_zero_of_isElementary
   let e : Iso (a.bundle.sum F).Fiber (FiniteBundle.trivial A p.size).Fiber :=
     (nonempty_presentation_complement_iso (E := a.bundle.Fiber)).some
   let T := FiniteBundle.trivial X p.size
-  let t := pullbackTrivialIso (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)) p.size
+  let t := pullbackTrivialIso (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)) p.size
   let S : Iso (T.restrict A).Fiber (a.bundle.sum F).Fiber := t.trans e.symm
   -- Add the same complementary identity throughout the given elementary homotopy.
   obtain ⟨H⟩ := h
@@ -490,7 +490,7 @@ theorem bundleKMinusOneBoundary_restricted (A : Set X) (hA : IsClosed A)
   let e : Iso (E.sum F).Fiber (FiniteBundle.trivial X p.size).Fiber :=
     (nonempty_presentation_complement_iso (E := E.Fiber)).some
   let T := FiniteBundle.trivial X p.size
-  let t := pullbackTrivialIso (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)) p.size
+  let t := pullbackTrivialIso (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)) p.size
   let a : BundleAutomorphism A := ⟨E.restrict A, α⟩
   let d : Iso (a.bundle.sum (F.restrict A)).Fiber
       (FiniteBundle.trivial A p.size).Fiber :=

@@ -51,7 +51,7 @@ local notation "S" => SphereCompactification r V
 /-- Projection of the original sphere to the unchanged bundle base. -/
 def sphereCompactificationProjection : C(S, B) :=
   ⟨fun z ↦ z.val.1.proj, (FiberBundle.continuous_proj Rr V).comp
-    (continuous_fst.comp continuous_subtype_val)⟩
+    (continuous_fst.comp continuous_subtypeVal)⟩
 
 /-- The infinity section consists of the original zero vector and north pole. -/
 def sphereCompactificationInfinity : C(B, S) := by

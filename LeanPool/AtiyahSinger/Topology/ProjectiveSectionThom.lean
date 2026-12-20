@@ -91,7 +91,7 @@ theorem complexLineSectionClass_projectedSection_pullback [FiniteDimensional ℂ
           (projectedSection V w.val) (continuous_projectedSection V w.val)) =
       relativeSingularCohomologyPullback ℤ
         (⟨fun v : (innerSL ℂ e).ker ↦ ULift.up (inner ℂ v.val w.val),
-          continuous_uliftUp.comp (continuous_subtype_val.inner continuous_const)⟩ :
+          continuous_uliftUp.comp (continuous_subtypeVal.inner continuous_const)⟩ :
           C((innerSL ℂ e).ker, ULift.{u} ℂ))
         (A := {v | inner ℂ v.val w.val ≠ 0}) (B := {z | z ≠ 0})
         (fun _ hv hz ↦ hv (congrArg ULift.down hz)) 2 complexOrientationClass.{u} := by
@@ -108,10 +108,10 @@ theorem complexLineSectionClass_projectedSection_pullback [FiniteDimensional ℂ
   let F := tautologicalChartTotalMap V e he
   let g : C(W, ULift.{u} ℂ) :=
     ⟨fun v ↦ ULift.up (inner ℂ v.val w.val),
-      continuous_uliftUp.comp (continuous_subtype_val.inner continuous_const)⟩
+      continuous_uliftUp.comp (continuous_subtypeVal.inner continuous_const)⟩
   let d : C(W, ℂ) :=
     ⟨fun v ↦ inner ℂ e ((p v).val e),
-      continuous_const.inner ((continuous_subtype_val.comp p.continuous).clm_apply
+      continuous_const.inner ((continuous_subtypeVal.comp p.continuous).clm_apply
         continuous_const)⟩
   -- The scalar is the squared norm of P(e), which is nonzero throughout this affine chart.
   have hd (v : W) : d v ≠ 0 := by

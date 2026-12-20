@@ -104,7 +104,7 @@ theorem complexSpinorGenerator_sq (m : ℕ)
     intro j _
     simp only [contraction, smul_sub, smul_add, add_smul, neg_smul, smul_smul]
     simp only [EuclideanSpace.projₗ, PiLp.projₗ, LinearMap.comp_apply,
-      LinearMap.proj_apply, LinearEquiv.coe_coe, WithLp.coe_linearEquiv]
+      LinearMap.proj_apply, LinearEquiv.coe_toLinearMap, WithLp.coe_linearEquiv]
     module
   have hpair : φ u = complexSpinorQuadraticForm m v := by
     simp [φ, u, EuclideanSpace.inner_single_left, complexSpinorQuadraticForm,

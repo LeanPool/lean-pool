@@ -59,7 +59,7 @@ def hermitianProjectiveChartFiber :
     (LinearIsometryEquiv.ulift ℂ (EuclideanSpace ℂ (Fin r))).symm (t q.val).2
   continuous_toFun := by
     have hc : Continuous (fun q : (hermitianProjectiveProjection r E h) ⁻¹' t.baseSet ↦
-        t q.val) := t.toOpenPartialHomeomorph.continuousOn.comp_continuous continuous_subtype_val
+        t q.val) := t.toOpenPartialHomeomorph.continuousOn.comp_continuous continuous_subtypeVal
           (fun q ↦ t.mem_source.mpr q.property)
     exact (mapLinearIsometryEquiv
       (LinearIsometryEquiv.ulift ℂ (EuclideanSpace ℂ (Fin r))).symm).continuous.comp hc.snd

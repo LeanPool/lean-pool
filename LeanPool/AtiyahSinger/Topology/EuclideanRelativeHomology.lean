@@ -101,13 +101,13 @@ theorem subsingleton_singularHomology_punctured_prod
         invFun z := ⟨z.val.val, z.property⟩
         left_inv _ := rfl
         right_inv _ := rfl
-        continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-        continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
+        continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+        continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _ }
     exact e.symm.contractibleSpace
   have hOpen (s : ℝ) : IsOpen (U s) := by
     exact (isOpen_lt continuous_const
-      (continuous_const.mul (continuous_fst.comp continuous_subtype_val))).union
-        (isOpen_ne_fun (continuous_snd.comp continuous_subtype_val) continuous_const)
+      (continuous_const.mul (continuous_fst.comp continuous_subtypeVal))).union
+        (isOpen_ne_fun (continuous_snd.comp continuous_subtypeVal) continuous_const)
   have hcover : U 1 ∪ U (-1) = Set.univ := by
     apply Set.eq_univ_of_forall
     intro z
@@ -195,8 +195,8 @@ theorem subsingleton_singularHomology_punctured_pi_ulift (R : Type) [CommRing R]
             _ = 0 := by rw [h, hzero])⟩
         left_inv x := Subtype.ext (e.symm_apply_apply x)
         right_inv z := Subtype.ext (e.apply_symm_apply z)
-        continuous_toFun := (e.continuous.comp continuous_subtype_val).subtype_mk _
-        continuous_invFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _ }
+        continuous_toFun := (e.continuous.comp continuous_subtypeVal).subtype_mk _
+        continuous_invFun := (e.symm.continuous.comp continuous_subtypeVal).subtype_mk _ }
     exact subsingleton_singularHomology_of_homotopy_retract R
       ep.toHomotopyEquiv.toFun ep.toHomotopyEquiv.invFun ep.toHomotopyEquiv.left_inv (j + 1)
 

@@ -37,7 +37,7 @@ theorem positiveStepBoundaryClass_natural (R : Type) [CommRing R]
   let A : Set X := {x | f x ≠ 0}
   let B : Set Y := {y | (f.comp g) y ≠ 0}
   let gB : C(B, A) := ⟨fun y ↦ ⟨g y.val, y.property⟩,
-    (g.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (g.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let hg : Set.MapsTo g B A := fun _ h ↦ h
   let D := singularCochainDualFunctor R
   let G := (singularChainsFunctor R).map (TopCat.ofHom g)
@@ -65,9 +65,9 @@ theorem positiveStepBoundaryClass_natural (R : Type) [CommRing R]
         apply congrArg Quiver.Hom.op
         simp only [G, GB, singularSubspaceChains, ← Functor.map_comp]
         rfl }
-  let tx : C(A, ℝ) := ⟨fun x ↦ f x.val, f.continuous.comp continuous_subtype_val⟩
+  let tx : C(A, ℝ) := ⟨fun x ↦ f x.val, f.continuous.comp continuous_subtypeVal⟩
   let ty : C(B, ℝ) := ⟨fun y ↦ (f.comp g) y.val,
-    (f.comp g).continuous.comp continuous_subtype_val⟩
+    (f.comp g).continuous.comp continuous_subtypeVal⟩
   let sx := positiveStepLocallyConstant R tx (fun x ↦ x.property)
   let sy := positiveStepLocallyConstant R ty (fun y ↦ y.property)
   have hstep : singularCohomologyPullback R gB 0

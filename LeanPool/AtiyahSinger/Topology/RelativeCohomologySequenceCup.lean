@@ -101,7 +101,7 @@ theorem relativeSingularCohomologyTripleBoundary_action
         (p + q) (p + q + 1) rfl
       (relativeSingularCohomologyAction R ((Subtype.val : B → X) ⁻¹' A) p q
         (singularCohomologyPullback R
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X)) p a) b) =
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(B, X)) p a) b) =
       (-1 : R) ^ p •
         (eqToIso (congrArg (fun k ↦ relativeSingularCohomology R B k)
           (Nat.add_assoc p q 1).symm)).hom
@@ -112,7 +112,7 @@ theorem relativeSingularCohomologyTripleBoundary_action
   have hS : S.ShortExact := shortExact_relativeSingularCochainTripleSequence R A B hAB
   let C := singularCochains R X
   let A' : Set B := (Subtype.val : B → X) ⁻¹' A
-  let i : C(B, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(B, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let G := (singularCochainsFunctor R).map (TopCat.ofHom i).op
   let cc (D : CochainComplex (ModuleCat.{u} R) ℕ) (k : ℕ)
       (z : (D.sc k).moduleCatLeftHomologyData.K) : D.homology k :=

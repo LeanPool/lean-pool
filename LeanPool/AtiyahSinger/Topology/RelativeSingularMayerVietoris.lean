@@ -42,7 +42,7 @@ theorem shortExact_singularSubspaceChains (A : Set X) :
   have hmono (n : ℕ) : Mono ((singularSubspaceChains R A).f n) := by
     let : IsSplitMono ((singularSubspaceChains R A).f n) :=
       isSplitMono_singularChainsMap_of_injective R
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)) Subtype.val_injective n
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)) Subtype.val_injective n
     exact inferInstance
   have : Mono (singularSubspaceChains R A) :=
     HomologicalComplex.mono_of_mono_f _ hmono
@@ -80,16 +80,16 @@ theorem singularHomology_subsingleton_of_openCover
     [Subsingleton (singularHomology R V (j + 1))]
     [Subsingleton (singularHomology R (U ∩ V : Set X) j)] :
     Subsingleton (singularHomology R X (j + 1)) := by
-  let f : C(V, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let f : C(V, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let A : Set V := f ⁻¹' U
   -- The subspace inside V is canonically the original intersection U ∩ V.
   let e : TopCat.of A ≅ TopCat.of (U ∩ V : Set X) :=
     { hom := TopCat.ofHom
         ⟨fun x ↦ ⟨x.val.val, x.property, x.val.property⟩,
-          (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
+          (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _⟩
       inv := TopCat.ofHom
         ⟨fun x ↦ ⟨⟨x.val, x.property.2⟩, x.property.1⟩,
-          (continuous_subtype_val.subtype_mk _).subtype_mk _⟩
+          (continuous_subtypeVal.subtype_mk _).subtype_mk _⟩
       hom_inv_id := by ext x; rfl
       inv_hom_id := by ext x; rfl }
   let eH : singularHomology R A j ≅ singularHomology R (U ∩ V : Set X) j :=
@@ -126,11 +126,11 @@ theorem range_singularSubspaceChains_inter (A B : Set X) (n : ℕ) :
   classical
   let S := TopCat.toSSet.obj (TopCat.of X)
   let inc (U : Set X) := TopCat.toSSet.map
-    (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)))
+    (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, X)))
   let incl (U V : Set X) (h : U ⊆ V) :=
     (singularChainsFunctor R).map
       (TopCat.ofHom (⟨fun x ↦ ⟨x.val, h x.property⟩,
-        continuous_subtype_val.subtype_mk _⟩ : C(U, V)))
+        continuous_subtypeVal.subtype_mk _⟩ : C(U, V)))
   have hinc (U V : Set X) (h : U ⊆ V) :
       incl U V h ≫ singularSubspaceChains R V = singularSubspaceChains R U := by
     simp only [incl, singularSubspaceChains, ← Functor.map_comp]
@@ -168,7 +168,7 @@ theorem range_singularSubspaceChains_inter (A B : Set X) (n : ℕ) :
       ((TopCat.of ↥(A ∩ B)).toSSetObjEquiv (op ⦋n⦌)).symm
         ⟨fun t ↦ ⟨((TopCat.of B).toSSetObjEquiv (op ⦋n⦌) σ t).val,
           hσ ⟨t, rfl⟩, ((TopCat.of B).toSSetObjEquiv (op ⦋n⦌) σ t).property⟩,
-          (continuous_subtype_val.comp
+          (continuous_subtypeVal.comp
             ((TopCat.of B).toSSetObjEquiv (op ⦋n⦌) σ).continuous).subtype_mk _⟩
     let g : (singularChains R B).X n ⟶ (singularChains R ↥(A ∩ B)).X n :=
       Sigma.desc fun σ ↦
@@ -363,9 +363,9 @@ theorem homotopyEquivalences_relativeUnionSingularChainsToRelative
     have hc : U = UA ∨ U = UB := by simpa using hU
     rcases hc with hU | hU
     · rw [hU]
-      exact hA.preimage continuous_subtype_val
+      exact hA.preimage continuous_subtypeVal
     · rw [hU]
-      exact hB.preimage continuous_subtype_val
+      exact hB.preimage continuous_subtypeVal
   have hCover : ⋃₀ ({UA, UB} : Set (Set Z)) = Set.univ := by
     rw [Set.sUnion_pair]
     ext x
@@ -376,15 +376,15 @@ theorem homotopyEquivalences_relativeUnionSingularChainsToRelative
       invFun := fun x ↦ ⟨x.val.val, x.property⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl
-      continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-      continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
+      continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+      continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _ }
   let eB : B ≃ₜ UB :=
     { toFun := fun x ↦ ⟨⟨x.val, Or.inr x.property⟩, x.property⟩
       invFun := fun x ↦ ⟨x.val.val, x.property⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl
-      continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-      continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
+      continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+      continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _ }
   let EA := (singularChainsFunctor R).mapIso
     (TopCat.isoOfHomeo (X := TopCat.of A) (Y := TopCat.of UA) eA)
   let EB := (singularChainsFunctor R).mapIso
@@ -413,13 +413,13 @@ theorem homotopyEquivalences_relativeUnionSingularChainsToRelative
   have h₀ : Homotopy (𝟙 (cokernel i₀)) 0 := by
     have H := (hSmall.compLeft e₀.inv).compRight e₀.hom
     simpa only [Category.comp_id, e₀.inv_hom_id, comp_zero, zero_comp] using H
-  let e₁ := cokernelEpiComp E.hom i₀
+  let e₁ := cokernelEpiComp i₀ E.hom
   have h₁ : Homotopy (𝟙 (cokernel i)) 0 := by
     have H := (h₀.compLeft e₁.hom).compRight e₁.inv
     simpa only [Category.comp_id, e₁.hom_inv_id, comp_zero, zero_comp] using H
   have hj (n : ℕ) : IsSplitMono (j.f n) :=
     isSplitMono_singularChainsMap_of_injective R
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(↥(A ∪ B), X)) Subtype.val_injective n
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(↥(A ∪ B), X)) Subtype.val_injective n
   obtain ⟨T, hT⟩ := homotopyEquivalences_cokernel_desc_of_contractible i j hj h₁
   let Q := cokernelIsoOfEq hfactor
   have hforward : Q.hom ≫ relativeUnionSingularChainsToRelative R A B = T.hom := by

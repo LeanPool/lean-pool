@@ -72,11 +72,11 @@ theorem exists_embeddedAtlas {E F : Type*}
   have hsmooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ (Subtype.val : s → F) := by
     intro x
     apply contMDiffAt_iff.mpr
-    refine ⟨continuous_subtype_val.continuousAt, ?_⟩
+    refine ⟨continuous_subtypeVal.continuousAt, ?_⟩
     exact (hparam x).contDiffWithinAt
   have hd (x : s) : HasMFDerivAt 𝓘(ℝ, E) 𝓘(ℝ, F) (Subtype.val : s → F) x
       (fderiv ℝ (fun z ↦ ((c x).symm z).val) (c x x)) := by
-    refine ⟨continuous_subtype_val.continuousAt, ?_⟩
+    refine ⟨continuous_subtypeVal.continuousAt, ?_⟩
     exact ((hparam x).differentiableAt (by simp)).hasFDerivAt.hasFDerivWithinAt
   have hinj (x : s) : Function.Injective
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) (Subtype.val : s → F) x) := by

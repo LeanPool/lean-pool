@@ -128,8 +128,8 @@ theorem exists_positiveStep_suspension_lift (E : Type u) [NormedAddCommGroup E]
     let P : Set X := {z | z ≠ 0}
     let L := euclideanPuncturedHalfSpace E (-1)
     let i : C(B, P) := ⟨fun z ↦ ⟨z.val, fun h ↦ z.property (congrArg Prod.fst h)⟩,
-      continuous_subtype_val.subtype_mk _⟩
-    let t : C(B, ℝ) := ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtype_val⟩
+      continuous_subtypeVal.subtype_mk _⟩
+    let t : C(B, ℝ) := ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtypeVal⟩
     let s := positiveStepLocallyConstant R t (fun z ↦ z.property)
     ∃ b : relativeSingularCohomology R ((Subtype.val : P → X) ⁻¹' L) k,
       relativeSingularCohomologyPullback R i
@@ -140,7 +140,7 @@ theorem exists_positiveStep_suspension_lift (E : Type u) [NormedAddCommGroup E]
           (relativeSingularCohomologyAction R ((Subtype.val : B → X) ⁻¹' A) 0 k
             (locallyConstantSingularCohomologyClass R B s)
             (relativeSingularCohomologyPullback R
-              (⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtype_val⟩ : C(B, E))
+              (⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtypeVal⟩ : C(B, E))
               (A := (Subtype.val : B → X) ⁻¹' A) (B := {y : E | y ≠ 0})
               (fun _ hz ↦ hz) k a)) ∧
       relativeSingularCohomologyPullback R (euclideanLocalSuspensionInclusion E)
@@ -162,10 +162,10 @@ theorem exists_positiveStep_suspension_lift (E : Type u) [NormedAddCommGroup E]
   let LH : Set H := (Subtype.val : H → X) ⁻¹' L
   let N : Set B := {z | 0 < (-1 : ℝ) * z.val.1}
   let i : C(B, P) := ⟨fun z ↦ ⟨z.val, fun h ↦ z.property (congrArg Prod.fst h)⟩,
-    continuous_subtype_val.subtype_mk _⟩
-  let t : C(B, ℝ) := ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtype_val⟩
+    continuous_subtypeVal.subtype_mk _⟩
+  let t : C(B, ℝ) := ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtypeVal⟩
   let s := positiveStepLocallyConstant R t (fun z ↦ z.property)
-  let π : C(B, E) := ⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtype_val⟩
+  let π : C(B, E) := ⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtypeVal⟩
   have hs : ∀ z ∈ N, s z = 0 := by
     intro z hz
     change 0 < (-1 : ℝ) * z.val.1 at hz
@@ -174,9 +174,9 @@ theorem exists_positiveStep_suspension_lift (E : Type u) [NormedAddCommGroup E]
     exact ite_eq_right (not_lt_of_ge (le_of_lt hz'))
   let sN := relativeLocallyConstantSingularCohomologyClass R B N s hs
   have hN : IsOpen N := isOpen_lt continuous_const
-    (continuous_const.mul (continuous_fst.comp continuous_subtype_val))
+    (continuous_const.mul (continuous_fst.comp continuous_subtypeVal))
   have hAB : IsOpen AB := (isOpen_ne_fun continuous_snd continuous_const).preimage
-    continuous_subtype_val
+    continuous_subtypeVal
   let aB := relativeSingularCohomologyPullback R π (A := AB) (B := {y : E | y ≠ 0})
     (fun _ hz ↦ hz) k a
   let v : relativeSingularCohomology R LB (0 + k) :=
@@ -190,7 +190,7 @@ theorem exists_positiveStep_suspension_lift (E : Type u) [NormedAddCommGroup E]
     exact (isOpen_ne_fun continuous_fst continuous_const).isOpenEmbedding_subtypeVal
   let F := relativeSingularCohomologyPullback R i (A := LB) (B := LP) (fun _ hz ↦ hz) k
   have hLP : IsOpen LP := (isOpen_euclideanPuncturedHalfSpace E (-1)).preimage
-    continuous_subtype_val
+    continuous_subtypeVal
   have hcover : LPᶜ ⊆ Set.range i := by
     intro z hz
     have hy : z.val.2 = 0 := by
@@ -235,11 +235,11 @@ theorem exists_positiveStep_suspension_lift (E : Type u) [NormedAddCommGroup E]
   let C : Set X := {z | 0 < z.1}
   let AC : Set C := (Subtype.val : C → X) ⁻¹' A
   let j : C(C, B) := ⟨fun z ↦ ⟨z.val, ne_of_gt z.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   let l : C(C, H) := ⟨fun z ↦ ⟨z.val, Or.inl (by
     rw [one_mul]
     exact z.property)⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   have hl : IsOpenEmbedding l := by
     apply IsOpenEmbedding.of_comp l
       (isOpen_euclideanPuncturedHalfSpace E 1).isOpenEmbedding_subtypeVal
@@ -266,7 +266,7 @@ theorem exists_positiveStep_suspension_lift (E : Type u) [NormedAddCommGroup E]
   let J := relativeSingularCohomologyPullback R l (A := AC) (B := LH)
     (fun _ hz ↦ Or.inr hz) k
   let : IsIso J := isIso_relativePullback_openEmbedding R l hl LH
-    ((isOpen_euclideanPuncturedHalfSpace E (-1)).preimage continuous_subtype_val)
+    ((isOpen_euclideanPuncturedHalfSpace E (-1)).preimage continuous_subtypeVal)
     hHC hpre (fun _ hz ↦ Or.inr hz) k
   apply (ConcreteCategory.isIso_iff_bijective J).mp inferInstance |>.injective
   have hleft : relativeSingularCohomologyPullback R (euclideanLocalSuspensionInclusion E)

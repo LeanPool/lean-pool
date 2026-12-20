@@ -155,7 +155,7 @@ attribute [local instance] rankFlagTopology
 /-- Each original rank flag reconstructs the inverse Todd class from its actual line roots. -/
 theorem inverseToddClassComponent_rankFlag_pullback (r k : ℕ) :
     singularCohomologyPullback ℚ
-        ((⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum V r, X)).comp
+        ((⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum V r, X)).comp
           (rankFlagProjection V hV r)) (2 * k) (inverseToddClassComponent V hV k) =
       singularCohomologyWeightedPolynomial (RankFlagBundle V hV r)
         (fun _ : Fin r ↦ 1)

@@ -110,19 +110,19 @@ theorem CompactSupportTriple.continuous_cutoffLinearMap (a : CompactSupportTripl
   let R : Set (TotalSpace Unit E) := {z | z.proj ∉ a.control}
   let base (z : R) : (a.controlᶜ : Set X) := ⟨z.val.proj, z.property⟩
   have hbase : Continuous base :=
-    ((continuous_proj (E := E)).comp continuous_subtype_val).subtype_mk _
+    ((continuous_proj (E := E)).comp continuous_subtypeVal).subtype_mk _
   let restricted (z : R) : TotalSpace Unit (Restrict E a.controlᶜ) :=
     ⟨base z, z.val.snd⟩
   have hrestricted : Continuous restricted := by
     rw [(inducing_pullbackTotalSpaceEmbedding Unit E
       (Subtype.val : (a.controlᶜ : Set X) → X)).continuous_iff]
-    exact hbase.prodMk continuous_subtype_val
+    exact hbase.prodMk continuous_subtypeVal
   have hout := (Pullback.continuous_lift Unit F
     (Subtype.val : (a.controlᶜ : Set X) → X)).comp
       (a.boundary.continuous_total.comp hrestricted)
   have hscalar : Continuous (fun z : R ↦ ((ρ z.val.proj : ℝ) : ℂ)) :=
-    Complex.continuous_ofReal.comp (continuous_subtype_val.comp
-      (ρ.continuous.comp ((continuous_proj (E := E)).comp continuous_subtype_val)))
+    Complex.continuous_ofReal.comp (continuous_subtypeVal.comp
+      (ρ.continuous.comp ((continuous_proj (E := E)).comp continuous_subtypeVal)))
   have hexterior : ContinuousOn (fun z : TotalSpace Unit E ↦
       (⟨z.proj, a.cutoffLinearMap ρ z.proj z.snd⟩ : TotalSpace Unit F)) R := by
     rw [continuousOn_iff_continuous_domRestrict]
@@ -271,10 +271,10 @@ theorem IsoHomotopy.nonempty_of_convexCombination {Y : Type*} [TopologicalSpace 
     Nonempty (IsoHomotopy e₀ e₁) := by
   let q : C(I × Y, Y) := ContinuousMap.snd
   let r : C(I × Y, ℂ) := ⟨fun z ↦ ((1 - (z.1 : ℝ) : ℝ) : ℂ),
-    Complex.continuous_ofReal.comp (continuous_const.sub (continuous_subtype_val.comp
+    Complex.continuous_ofReal.comp (continuous_const.sub (continuous_subtypeVal.comp
       continuous_fst))⟩
   let s : C(I × Y, ℂ) := ⟨fun z ↦ ((z.1 : ℝ) : ℂ),
-    Complex.continuous_ofReal.comp (continuous_subtype_val.comp continuous_fst)⟩
+    Complex.continuous_ofReal.comp (continuous_subtypeVal.comp continuous_fst)⟩
   let : IsFiniteRank (q *ᵖ A) := isFiniteRank_pullback q
   let : IsFiniteRank (q *ᵖ B) := isFiniteRank_pullback q
   let f := Hom.linearCombination (e₀.toHom.pullback q) (e₁.toHom.pullback q) r s

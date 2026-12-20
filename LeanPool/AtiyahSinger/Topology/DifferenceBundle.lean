@@ -115,10 +115,10 @@ theorem BundleTriple.doubleDifference_restriction_zero (hA : IsClosed A) (a : Bu
   have hR : IsClosed R := DoubleSpace.isClosed_rightRange A hA
   let := hR.isClosedEmbedding_subtypeVal.compactSpace
   let p : C(R, X) := (DoubleSpace.projMap A).comp
-    ⟨Subtype.val, continuous_subtype_val⟩
+    ⟨Subtype.val, continuous_subtypeVal⟩
   -- The right inclusion composed with projection on its literal range is the subtype map.
   have hcomp : (DoubleSpace.rightMap A).comp p =
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(R, DoubleSpace A)) := by
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(R, DoubleSpace A)) := by
     ext z
     obtain ⟨x, hx⟩ := z.property
     change DoubleSpace.right A (DoubleSpace.proj A z.val) = z.val

@@ -57,11 +57,11 @@ def relativeProductComplementHomeomorph (A : Set X) (B : Set Y) :
   left_inv _ := Subtype.ext rfl
   right_inv _ := Prod.ext (Subtype.ext rfl) (Subtype.ext rfl)
   continuous_toFun :=
-    (continuous_subtype_val.fst.subtype_mk _).prodMk
-      (continuous_subtype_val.snd.subtype_mk _)
+    (continuous_subtypeVal.fst.subtype_mk _).prodMk
+      (continuous_subtypeVal.snd.subtype_mk _)
   continuous_invFun :=
-    ((continuous_subtype_val.comp continuous_fst).prodMk
-      (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+    ((continuous_subtypeVal.comp continuous_fst).prodMk
+      (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
 
 variable [CompactSpace X] [T2Space X] [CompactSpace Y] [T2Space Y]
 

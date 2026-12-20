@@ -53,7 +53,7 @@ omit [IsTopologicalGroup G] [IsTopologicalGroup H] in
 /-- Restriction sends the original representation relations to zero in the target group. -/
 theorem representationRelations_le_ker_restrict (φ : H →ₜ* G) :
     representationRelations G ≤
-      (FreeAbelianGroup.lift (fun ρ : FiniteContinuousRepresentation G ↦
+      (FreeAddCommGroup.lift (fun ρ : FiniteContinuousRepresentation G ↦
         finiteRepresentationClass (ρ.restrict φ))).ker := by
   /- Stage 1: an actual continuous linear intertwiner for G also intertwines
   the restricted H actions: substitute φ(h) into its original intertwining
@@ -80,16 +80,16 @@ theorem representationRelations_le_ker_restrict (φ : H →ₜ* G) :
       (ρ.directSum σ).restrict φ = (ρ.restrict φ).directSum (σ.restrict φ) := rfl
   apply (AddSubgroup.closure_le _).mpr
   rintro x (⟨ρ, σ, hρσ, rfl⟩ | ⟨ρ, σ, rfl⟩)
-  · change (FreeAbelianGroup.lift _) (_ - _) = 0
+  · change (FreeAddCommGroup.lift _) (_ - _) = 0
     simp [hiso ρ σ hρσ]
-  · change (FreeAbelianGroup.lift _) (_ - _ - _) = 0
+  · change (FreeAddCommGroup.lift _) (_ - _ - _) = 0
     simp [hsum, finiteRepresentationClass_directSum]
 
 /-- Restriction on the existing additive representation Grothendieck groups. -/
 def representationRestriction (φ : H →ₜ* G) :
     RepresentationGrothendieckGroup G →+ RepresentationGrothendieckGroup H :=
   QuotientAddGroup.lift (representationRelations G)
-    (FreeAbelianGroup.lift (fun ρ : FiniteContinuousRepresentation G ↦
+    (FreeAddCommGroup.lift (fun ρ : FiniteContinuousRepresentation G ↦
       finiteRepresentationClass (ρ.restrict φ)))
     (fun _ hx ↦ representationRelations_le_ker_restrict φ hx)
 
@@ -102,7 +102,7 @@ theorem representationRestriction_finiteClass (φ : H →ₜ* G)
   /- Evaluate the defining quotient lift on the same original free generator
   ρ. The free abelian group lift returns exactly its prescribed restricted
   representation class, including its unchanged dimension and coordinate carrier. -/
-  exact FreeAbelianGroup.lift_apply_of
+  exact FreeAddCommGroup.lift_apply_of
     (fun σ : FiniteContinuousRepresentation G ↦ finiteRepresentationClass (σ.restrict φ)) ρ
 
 omit [IsTopologicalGroup G] [IsTopologicalGroup H] in
@@ -135,7 +135,7 @@ theorem representationRestriction_id :
   additively, the two displayed additive homomorphisms are equal. -/
   -- Check the identity on original finite generators before extending through the quotient.
   apply QuotientAddGroup.addMonoidHom_ext
-  apply FreeAbelianGroup.lift_ext
+  apply FreeAddCommGroup.lift_ext
   intro ρ
   change representationRestriction (ContinuousMonoidHom.id G) (finiteRepresentationClass ρ) =
     finiteRepresentationClass ρ
@@ -155,7 +155,7 @@ theorem representationRestriction_comp (φ : H →ₜ* G) (ψ : K →ₜ* H) :
   restriction; no injectivity or surjectivity of either homomorphism is needed. -/
   -- Both restrictions evaluate the same original operator at φ (ψ k).
   apply QuotientAddGroup.addMonoidHom_ext
-  apply FreeAbelianGroup.lift_ext
+  apply FreeAddCommGroup.lift_ext
   intro ρ
   change representationRestriction (φ.comp ψ) (finiteRepresentationClass ρ) =
     representationRestriction ψ (representationRestriction φ (finiteRepresentationClass ρ))
@@ -174,7 +174,7 @@ theorem representationDimension_restriction (φ : H →ₜ* G) :
   including virtual differences. This statement forgets the group action
   only through the explicit dimension maps. -/
   apply QuotientAddGroup.addMonoidHom_ext
-  apply FreeAbelianGroup.lift_ext
+  apply FreeAddCommGroup.lift_ext
   intro ρ
   change representationDimension H (representationRestriction φ (finiteRepresentationClass ρ)) =
     representationDimension G (finiteRepresentationClass ρ)

@@ -45,18 +45,18 @@ variable (G X : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- Actual equivariant isomorphism, direct-sum and identity relations on the original triples. -/
 def equivariantSupportTripleKZeroRelations :
-    AddSubgroup (FreeAbelianGroup (EquivariantSupportBundleTriple G X)) :=
+    AddSubgroup (FreeAddCommGroup (EquivariantSupportBundleTriple G X)) :=
   AddSubgroup.closure
     ({z | ∃ a b : EquivariantSupportBundleTriple G X, a.IsIsomorphic b ∧
-      z = FreeAbelianGroup.of a - FreeAbelianGroup.of b} ∪
+      z = FreeAddCommGroup.of a - FreeAddCommGroup.of b} ∪
     {z | ∃ a b : EquivariantSupportBundleTriple G X,
-      z = FreeAbelianGroup.of (a.sum b) - FreeAbelianGroup.of a - FreeAbelianGroup.of b} ∪
+      z = FreeAddCommGroup.of (a.sum b) - FreeAddCommGroup.of a - FreeAddCommGroup.of b} ∪
     {z | ∃ E : FiniteBundle X, ∃ ρE : EquivariantStructure G E.Fiber,
-      z = FreeAbelianGroup.of (EquivariantSupportBundleTriple.identity E ρE)})
+      z = FreeAddCommGroup.of (EquivariantSupportBundleTriple.identity E ρE)})
 
 /-- The actual abelian group presented by the three equivariant geometric relations. -/
 abbrev EquivariantSupportTripleKZero : Type _ :=
-  FreeAbelianGroup (EquivariantSupportBundleTriple G X) ⧸
+  FreeAddCommGroup (EquivariantSupportBundleTriple G X) ⧸
     equivariantSupportTripleKZeroRelations G X
 
 variable {G X}
@@ -64,7 +64,7 @@ variable {G X}
 /-- The quotient image of the same triple with its original specified equivariant structure. -/
 def EquivariantSupportBundleTriple.kZeroClass (a : EquivariantSupportBundleTriple G X) :
     EquivariantSupportTripleKZero G X :=
-  QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations G X) (FreeAbelianGroup.of a)
+  QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations G X) (FreeAddCommGroup.of a)
 
 /-- The quotient generators satisfy exactly the three stated geometric relations. -/
 theorem equivariantSupportTripleKZero_generator_relations :
@@ -118,8 +118,8 @@ theorem equivariantSupportTripleKZero_universal_property
   generators and therefore on their integer linear combinations and quotient.
   No compactness, stabilization theorem or choice of invariant metric is used. -/
   -- Extend the given values and annihilate exactly the original three relation families.
-  let f : FreeAbelianGroup (EquivariantSupportBundleTriple G X) →+ A :=
-    FreeAbelianGroup.lift v
+  let f : FreeAddCommGroup (EquivariantSupportBundleTriple G X) →+ A :=
+    FreeAddCommGroup.lift v
   have hrelations : equivariantSupportTripleKZeroRelations G X ≤ f.ker := by
     apply (AddSubgroup.closure_le _).mpr
     rintro x ((⟨a, b, hab, rfl⟩ | ⟨a, b, rfl⟩) | ⟨E, ρE, rfl⟩)
@@ -127,18 +127,18 @@ theorem equivariantSupportTripleKZero_universal_property
       simp [f, hi a b hab]
     · change f (_ - _ - _) = 0
       simp [f, hs a b]
-    · change f (FreeAbelianGroup.of (EquivariantSupportBundleTriple.identity E ρE)) = 0
-      exact (FreeAbelianGroup.lift_apply_of v _).trans (hz E ρE)
+    · change f (FreeAddCommGroup.of (EquivariantSupportBundleTriple.identity E ρE)) = 0
+      exact (FreeAddCommGroup.lift_apply_of v _).trans (hz E ρE)
   let φ : EquivariantSupportTripleKZero G X →+ A :=
     QuotientAddGroup.lift (equivariantSupportTripleKZeroRelations G X) f hrelations
   have hφ (a : EquivariantSupportBundleTriple G X) : φ a.kZeroClass = v a :=
-    FreeAbelianGroup.lift_apply_of v a
+    FreeAddCommGroup.lift_apply_of v a
   refine ⟨φ, hφ, ?_⟩
   intro ψ hψ
   -- Equality on these same generators determines the quotient homomorphism.
   have hcomp : ψ.comp (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations G X)) =
       φ.comp (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations G X)) := by
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro a
     exact (hψ a).trans (hφ a).symm
   apply AddMonoidHom.ext
@@ -256,7 +256,7 @@ theorem equivariantSupportBundleTriple_kZeroClass_surjective :
   intro z
   obtain ⟨w, rfl⟩ := QuotientAddGroup.mk'_surjective
     (equivariantSupportTripleKZeroRelations G X) z
-  induction w using FreeAbelianGroup.induction_on with
+  induction w using FreeAddCommGroup.induction_on with
   | zero =>
       refine ⟨EquivariantSupportBundleTriple.identity Z ρZ, ?_⟩
       exact (hz Z ρZ).trans (map_zero _).symm

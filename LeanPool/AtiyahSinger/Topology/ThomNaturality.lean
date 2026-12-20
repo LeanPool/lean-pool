@@ -585,7 +585,7 @@ private theorem thomTensorSymbol_intertwine
     simp only [LinearMap.comp_apply, thomTensorSymbol, LinearMap.prod_apply,
       Function.prod_apply, LinearMap.coprod_apply, LinearMap.neg_apply,
       LinearMap.inl_apply, LinearMap.inr_apply, TensorProduct.map_tmul,
-      LinearMap.id_apply, LinearEquiv.coe_coe, LinearEquiv.prodCongr_apply,
+      LinearMap.id_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.prodCongr_apply,
       TensorProduct.congr_tmul, LinearEquiv.refl_apply, map_zero, map_neg,
       add_zero, zero_add, h₀, h₁]
 

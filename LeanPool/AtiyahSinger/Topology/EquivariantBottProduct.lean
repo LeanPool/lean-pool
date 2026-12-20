@@ -65,6 +65,23 @@ def exteriorTensorToSum :
     (ExteriorAlgebra.map (e.toLinearMap.comp (LinearMap.inl ℂ V W))).toLinearMap
     (ExteriorAlgebra.map (e.toLinearMap.comp (LinearMap.inr ℂ V W))).toLinearMap)
 
+private theorem exteriorMap_mem_evenOdd {M N : Type} [AddCommGroup M] [Module ℂ M]
+    [AddCommGroup N] [Module ℂ N] (l : M →ₗ[ℂ] N)
+    (s : ZMod 2) (x : ExteriorAlgebra ℂ M)
+    (hx : x ∈ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ M) s) :
+    ExteriorAlgebra.map l x ∈ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ N) s := by
+  have hrange : (LinearMap.range (CliffordAlgebra.ι (0 : QuadraticForm ℂ M))).map
+      (ExteriorAlgebra.map l).toLinearMap ≤
+        LinearMap.range (CliffordAlgebra.ι (0 : QuadraticForm ℂ N)) := by
+    rintro _ ⟨y, ⟨v, rfl⟩, rfl⟩
+    exact ⟨l v, (ExteriorAlgebra.map_apply_ι l v).symm⟩
+  have hparity : (CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ M) s).map
+      (ExteriorAlgebra.map l).toLinearMap ≤
+        CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ N) s := by
+    simp only [CliffordAlgebra.evenOdd, Submodule.map_iSup, Submodule.map_pow]
+    exact iSup_mono (fun n ↦ pow_le_pow_left hrange n.val)
+  exact (Submodule.map_le_iff_le_comap.mp hparity) hx
+
 -- Keep the original section hypotheses although this algebraic proof needs fewer.
 omit [TopologicalSpace G] [IsTopologicalGroup G] [FiniteDimensional ℂ V]
   [FiniteDimensional ℂ W] [ContinuousSMul G V] [ContinuousSMul G W] in
@@ -151,8 +168,7 @@ theorem exteriorTensorToSum_properties :
     simp only [CliffordAlgebra.toProd, GradedTensorProduct.lift_tmul, map_mul]
     exact congrArg₂ (· * ·) (AlgHom.congr_fun hF a) (AlgHom.congr_fun hK b)
   refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [← hB]
-    exact B.bijective
+  · exact hB ▸ B.bijective
   · intro g a
     have hFcomm : (ExteriorAlgebra.map (DistribSMul.toLinearMap ℂ S g)).comp F =
         F.comp (ExteriorAlgebra.map (DistribSMul.toLinearMap ℂ V g)) := by
@@ -183,24 +199,9 @@ theorem exteriorTensorToSum_properties :
         (AlgHom.congr_fun hKcomm b).symm
   · intro i j a b ha hb
     -- Each inclusion preserves degree, and multiplication adds the original parities.
-    have hgraded {M N : Type} [AddCommGroup M] [Module ℂ M]
-        [AddCommGroup N] [Module ℂ N] (l : M →ₗ[ℂ] N)
-        (s : ZMod 2) (x : ExteriorAlgebra ℂ M)
-        (hx : x ∈ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ M) s) :
-        ExteriorAlgebra.map l x ∈ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ N) s := by
-      have hrange : (LinearMap.range (CliffordAlgebra.ι (0 : QuadraticForm ℂ M))).map
-          (ExteriorAlgebra.map l).toLinearMap ≤
-            LinearMap.range (CliffordAlgebra.ι (0 : QuadraticForm ℂ N)) := by
-        rintro _ ⟨y, ⟨v, rfl⟩, rfl⟩
-        exact ⟨l v, (ExteriorAlgebra.map_apply_ι l v).symm⟩
-      have hparity : (CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ M) s).map
-          (ExteriorAlgebra.map l).toLinearMap ≤
-            CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ N) s := by
-        simp only [CliffordAlgebra.evenOdd, Submodule.map_iSup, Submodule.map_pow]
-        exact iSup_mono (fun n ↦ pow_le_pow_left' hrange n.val)
-      exact (Submodule.map_le_iff_le_comap.mp hparity) hx
     rw [happly]
-    exact SetLike.mul_mem_graded (hgraded f i a ha) (hgraded k j b hb)
+    exact SetLike.mul_mem_graded
+      (exteriorMap_mem_evenOdd f i a ha) (exteriorMap_mem_evenOdd k j b hb)
   · intro v w a b
     -- Contraction is natural for the pulled covector, before identifying the two metrics.
     have hcontractMap {M N : Type} [AddCommGroup M] [Module ℂ M]
@@ -883,12 +884,12 @@ private theorem exteriorBott_isIsomorphic_reciprocal :
     change (1 : ℂ) • L₀ (w.1, 0) + (-1 : ℂ) • L₀ (0, w.2) = L₀ (w.1, -w.2)
     have h := map_weightedCoordinates L₀.toLinearMap w 1 (-1)
     change _ = L₀ ((1 : ℂ) • w.1, (-1 : ℂ) • w.2) at h
-    simpa only [LinearEquiv.coe_coe, one_smul, neg_one_smul] using h
+    simpa only [LinearEquiv.coe_toLinearMap, one_smul, neg_one_smul] using h
   have hfv (z : V × W) (w : E₁.Fiber z) : fv.linearMap z w = L₁ w := by
     change (1 : ℂ) • L₁ (w.1, 0) + (1 : ℂ) • L₁ (0, w.2) = L₁ (w.1, w.2)
     have h := map_weightedCoordinates L₁.toLinearMap w 1 1
     change _ = L₁ ((1 : ℂ) • w.1, (1 : ℂ) • w.2) at h
-    simpa only [LinearEquiv.coe_coe, one_smul] using h
+    simpa only [LinearEquiv.coe_toLinearMap, one_smul] using h
   have hfubij (z : V × W) : Function.Bijective (fu.linearMap z) := by
     have hsign : Function.Involutive
         (fun w : (PV 0 ⊗[ℂ] PW 0) × (PV 1 ⊗[ℂ] PW 1) ↦ (w.1, -w.2)) := by
@@ -928,7 +929,7 @@ private theorem exteriorBott_isIsomorphic_reciprocal :
     have hz0 : z = 0 := e.injective (by simpa only [p, ContinuousMap.coe_mk,
       Set.mem_singleton_iff, map_zero] using hz)
     exact hz0.symm ▸ hzero
-  refine ⟨datum.control, datum.isCompact_control, hdatum.1,
+  refine ⟨datum.control, datum.isCompact_control, hdatum.invariant_control,
     Set.Subset.refl _, hcK, u, v, hueqv, hveqv, ?_⟩
   intro z w
   let zc : (c.1.datum.controlᶜ : Set (V × W)) :=

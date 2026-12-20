@@ -161,10 +161,10 @@ theorem CompactSupportTriple.compactSupportClass_eq_openPushforward
     exact (hmem x).mpr (hsL hx)
   let := isCompact_iff_compactSpace.mp hL
   let := isCompact_iff_compactSpace.mp hM
-  let iL : C(L, X) := ⟨Subtype.val, continuous_subtype_val⟩
-  let iM : C(M, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let iL : C(L, X) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let iM : C(M, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   let g : C(L, M) := ⟨fun x ↦ ⟨f x, ⟨x, x.property, rfl⟩⟩,
-    (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   have hpre : g ⁻¹' supportWindowBoundary M = supportWindowBoundary L := by
     ext x
     change (f x ∉ interior M) ↔ (x : X) ∉ interior L

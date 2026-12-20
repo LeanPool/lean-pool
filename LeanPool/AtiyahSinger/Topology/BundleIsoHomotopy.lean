@@ -218,7 +218,7 @@ theorem IsoHomotopy.nonempty_trans {e₀ e₁ e₂ : Iso E F}
     { linearEquiv := fun x ↦ if (x.1 : ℝ) ≤ 1 / 2 then A.linearEquiv x else B.linearEquiv x
       continuous_total := by
         have hc := continuous_if_le
-          (continuous_subtype_val.comp (Pullback.continuous_proj Unit E f).fst) continuous_const
+          (continuous_subtypeVal.comp (Pullback.continuous_proj Unit E f).fst) continuous_const
           A.continuous_total.continuousOn B.continuous_total.continuousOn
           (fun z hz ↦ congrArg (fun l : E z.proj.2 ≃ₗ[ℂ] F z.proj.2 ↦
             (⟨z.proj, l z.snd⟩ : TotalSpace Unit (f *ᵖ F))) (hseam z.proj.1 hz z.proj.2))
@@ -228,7 +228,7 @@ theorem IsoHomotopy.nonempty_trans {e₀ e₁ e₂ : Iso E F}
         split_ifs <;> rfl
       continuous_symm := by
         have hc := continuous_if_le
-          (continuous_subtype_val.comp (Pullback.continuous_proj Unit F f).fst) continuous_const
+          (continuous_subtypeVal.comp (Pullback.continuous_proj Unit F f).fst) continuous_const
           A.continuous_symm.continuousOn B.continuous_symm.continuousOn
           (fun z hz ↦ congrArg (fun l : E z.proj.2 ≃ₗ[ℂ] F z.proj.2 ↦
             (⟨z.proj, l.symm z.snd⟩ : TotalSpace Unit (f *ᵖ E)))
@@ -306,13 +306,13 @@ theorem IsoHomotopy.nonempty_restrict {e₀ e₁ : Iso E F}
       (⟨(z.proj.1, z.proj.2.val), z.snd⟩ : TotalSpace Unit (f *ᵖ E))) := by
     rw [(inducing_pullbackTotalSpaceEmbedding Unit E f).continuous_iff]
     exact ((Pullback.continuous_proj Unit (a *ᵖ E) fA).fst.prodMk
-      (continuous_subtype_val.comp (Pullback.continuous_proj Unit (a *ᵖ E) fA).snd)).prodMk
+      (continuous_subtypeVal.comp (Pullback.continuous_proj Unit (a *ᵖ E) fA).snd)).prodMk
       ((Pullback.continuous_lift Unit E a).comp (Pullback.continuous_lift Unit (a *ᵖ E) fA))
   have hF : Continuous (fun z : TotalSpace Unit (fA *ᵖ (a *ᵖ F)) ↦
       (⟨(z.proj.1, z.proj.2.val), z.snd⟩ : TotalSpace Unit (f *ᵖ F))) := by
     rw [(inducing_pullbackTotalSpaceEmbedding Unit F f).continuous_iff]
     exact ((Pullback.continuous_proj Unit (a *ᵖ F) fA).fst.prodMk
-      (continuous_subtype_val.comp (Pullback.continuous_proj Unit (a *ᵖ F) fA).snd)).prodMk
+      (continuous_subtypeVal.comp (Pullback.continuous_proj Unit (a *ᵖ F) fA).snd)).prodMk
       ((Pullback.continuous_lift Unit F a).comp (Pullback.continuous_lift Unit (a *ᵖ F) fA))
   let e : Iso (fA *ᵖ (a *ᵖ E)) (fA *ᵖ (a *ᵖ F)) :=
     { linearEquiv := fun x ↦ H.iso.linearEquiv (x.1, x.2.val)

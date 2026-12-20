@@ -77,8 +77,8 @@ private theorem exists_boundaryMatrixExtension (hA : IsClosed A) (p q : Idempote
     refine continuous_id.prodMk ?_
     apply continuous_induced_rng.mpr
     change Continuous (fun x : A ↦ (x.val, P x.val *ᵥ Pi.single j (1 : ℂ)))
-    exact continuous_subtype_val.prodMk
-      ((hP.comp continuous_subtype_val).matrix_mulVec continuous_const)
+    exact continuous_subtypeVal.prodMk
+      ((hP.comp continuous_subtypeVal).matrix_mulVec continuous_const)
   -- Apply the same supplied boundary Hom, then read its original ambient coordinates.
   have hL₀ (i : Fin q.size) (j : Fin p.size) :
       Continuous (fun x : A ↦ (L₀ x (Pi.single j 1)) i) := by
@@ -314,7 +314,7 @@ private theorem exists_clutchingProjector {m n : ℕ}
   intro i j
   apply ContinuousMap.ext
   intro z
-  simp only [HMul.hMul, dotProduct, ContinuousMap.sum_apply]
+  simp only [HMul.hMul, dotProduct, sum_apply]
   exact congrFun (congrFun (hRR z) i) j
 
 omit hX hT in

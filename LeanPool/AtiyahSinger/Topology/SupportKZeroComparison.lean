@@ -56,7 +56,7 @@ private theorem exists_windowRelativeLift (a : SupportBundleTriple X)
     let hBL := isClosed_supportWindowBoundary L
     let S : Set (OnePoint X) := ((fun x : X ↦ (x : OnePoint X)) '' interior L)ᶜ
     let fL : C(L, OnePoint X) := ⟨fun x ↦ (x.val : OnePoint X),
-      OnePoint.continuous_coe.comp continuous_subtype_val⟩
+      OnePoint.continuous_coe.comp continuous_subtypeVal⟩
     let hLS : Set.MapsTo fL BL S := by
       intro x hx
       simpa [BL, S, fL, supportWindowBoundary] using hx
@@ -73,7 +73,7 @@ private theorem exists_windowRelativeLift (a : SupportBundleTriple X)
   have hS : IsClosed S := (OnePoint.isOpen_image_coe.mpr isOpen_interior).isClosed_compl
   have hSN := windowExterior_mem_nhds L hL
   let fL : C(L, OnePoint X) :=
-    ⟨fun x ↦ (x.val : OnePoint X), OnePoint.continuous_coe.comp continuous_subtype_val⟩
+    ⟨fun x ↦ (x.val : OnePoint X), OnePoint.continuous_coe.comp continuous_subtypeVal⟩
   have hLS (x : L) : fL x ∈ S ↔ x ∈ BL := by
     simp [fL, S, BL, supportWindowBoundary]
   let k := PointedQuotient.mapContinuous BL S fL (fun x hx ↦ (hLS x).mpr hx)
@@ -251,7 +251,7 @@ theorem SupportBundleTriple.exists_window_relativeClass_eq_zero (a : SupportBund
   have hS : IsClosed S := (OnePoint.isOpen_image_coe.mpr isOpen_interior).isClosed_compl
   have hSN := windowExterior_mem_nhds L hL
   let fL : C(L, OnePoint X) :=
-    ⟨fun x ↦ (x.val : OnePoint X), OnePoint.continuous_coe.comp continuous_subtype_val⟩
+    ⟨fun x ↦ (x.val : OnePoint X), OnePoint.continuous_coe.comp continuous_subtypeVal⟩
   have hLS (x : L) : fL x ∈ S ↔ x ∈ BL := by
     simp [fL, S, BL, supportWindowBoundary]
   obtain ⟨c, hLc, hc0⟩ := exists_windowRelativeLift a ha L hL haL
@@ -269,8 +269,8 @@ theorem SupportBundleTriple.exists_window_relativeClass_eq_zero (a : SupportBund
   let := isCompact_iff_compactSpace.mp hM
   -- The larger relative subspace remembers the exact original exterior action.
   let C : Set M := {x | (x : X) ∉ interior L}
-  have hC : IsClosed C := isOpen_interior.isClosed_compl.preimage continuous_subtype_val
-  let p : C(M, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  have hC : IsClosed C := isOpen_interior.isClosed_compl.preimage continuous_subtypeVal
+  let p : C(M, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hcontrol : C ⊆ p ⁻¹' a.datum.controlᶜ := by
     intro x hx hxK
     exact hx (haL hxK)
@@ -322,7 +322,7 @@ theorem SupportBundleTriple.exists_window_relativeClass_eq_zero (a : SupportBund
       (isClosed_supportWindowBoundary M) _ _ hMi).symm.trans
         (BundleTriple.relativeClass_restrict hC (isClosed_supportWindowBoundary M) hMC b)
   let pM : C(M, OnePoint X) :=
-    ⟨fun x ↦ (x.val : OnePoint X), OnePoint.continuous_coe.comp continuous_subtype_val⟩
+    ⟨fun x ↦ (x.val : OnePoint X), OnePoint.continuous_coe.comp continuous_subtypeVal⟩
   have hCS : Set.MapsTo pM C S := by
     intro x hx
     simpa [pM, S, C] using hx
@@ -481,7 +481,7 @@ theorem SupportBundleTriple.compactSupportClass_eq_zero_iff_trivial (a : Support
         q.linearEquiv x.val ((e₀.linearEquiv x.val (v.1, w.1)).2, w.2)) = _
       rw [hvalue]
       exact Prod.ext rfl ((q.linearEquiv x.val).apply_symm_apply v.2)
-    let j : C(L, X) := ⟨Subtype.val, continuous_subtype_val⟩
+    let j : C(L, X) := ⟨Subtype.val, continuous_subtypeVal⟩
     let compare (J : FiniteBundle X) :
         Iso (Restrict (J.sum Z).Fiber L) ((J.restrict L).sum ZL).Fiber :=
       (restrictSumIso (E := J.Fiber) (F := Z.Fiber) L).trans
@@ -546,13 +546,13 @@ theorem SupportBundleTriple.compactSupportClass_eq_zero_iff_trivial (a : Support
             (⟨z.proj, v z.proj z.snd⟩ : TotalSpace Unit N.Fiber))
             ((π Unit P.Fiber) ⁻¹' W) := by
         rw [continuousOn_iff_continuous_domRestrict]
-        let i : C(W, X) := ⟨Subtype.val, continuous_subtype_val⟩
+        let i : C(W, X) := ⟨Subtype.val, continuous_subtypeVal⟩
         have hlift : Continuous (fun z : ((π Unit P.Fiber) ⁻¹' W) ↦
             (⟨⟨z.val.proj, z.property⟩, z.val.snd⟩ :
               TotalSpace Unit (Restrict P.Fiber W))) := by
           rw [(inducing_pullbackTotalSpaceEmbedding Unit P.Fiber i).continuous_iff]
-          exact (((continuous_proj (E := P.Fiber)).comp continuous_subtype_val).subtype_mk
-            (fun z ↦ z.property)).prodMk continuous_subtype_val
+          exact (((continuous_proj (E := P.Fiber)).comp continuous_subtypeVal).subtype_mk
+            (fun z ↦ z.property)).prodMk continuous_subtypeVal
         have hmap := (Pullback.continuous_lift Unit N.Fiber i).comp
           (w.continuous_total.comp hlift)
         exact hmap.congr (fun z ↦
@@ -698,7 +698,7 @@ theorem supportTripleKZeroToCompactSupport_surjective :
   have hL : IsCompact L := isCompact_supportNeighborhood _ _
   have haL : a.datum.control ⊆ interior L := subset_interior_supportNeighborhood _ _
   let := isCompact_iff_compactSpace.mp hL
-  let jL : C(L, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let jL : C(L, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let fL : C(L, OnePoint X) := jX.comp jL
   let C : Set L := fL ⁻¹' S
   have hC : IsClosed C := hS.preimage fL.continuous

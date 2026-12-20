@@ -65,8 +65,8 @@ def complexDiskBoundaryHomeomorph : complexDiskBoundary ≃ₜ Circle where
   left_inv _ := Subtype.ext (Subtype.ext rfl)
   right_inv _ := Subtype.ext rfl
   continuous_toFun :=
-    (Complex.UnitClosedDisc.continuous_coe.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+    (Complex.UnitClosedDisc.continuous_coe.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 variable (X : Type*) [TopologicalSpace X]
 
@@ -95,11 +95,11 @@ def complexDiskComplementHomeomorph :
           (mem_ball_zero_iff.mp z.2.property).ne⟩
       left_inv := fun _ ↦ Subtype.ext (Prod.ext rfl (Subtype.ext rfl))
       right_inv := fun _ ↦ Prod.ext rfl (Subtype.ext rfl)
-      continuous_toFun := continuous_subtype_val.fst.prodMk
-        ((Complex.UnitClosedDisc.continuous_coe.comp continuous_subtype_val.snd).subtype_mk _)
+      continuous_toFun := continuous_subtypeVal.fst.prodMk
+        ((Complex.UnitClosedDisc.continuous_coe.comp continuous_subtypeVal.snd).subtype_mk _)
       continuous_invFun :=
         (continuous_fst.prodMk
-          ((continuous_subtype_val.comp continuous_snd).subtype_mk _)).subtype_mk _ }
+          ((continuous_subtypeVal.comp continuous_snd).subtype_mk _)).subtype_mk _ }
   e.trans ((Homeomorph.refl X).prodCongr (Homeomorph.unitBall (E := ℂ)).symm)
 
 /-- The disk pair gives the existing compact-support K-group of the plane product. -/

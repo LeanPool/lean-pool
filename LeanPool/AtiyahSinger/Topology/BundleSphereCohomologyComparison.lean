@@ -133,7 +133,7 @@ theorem cofinal_isIso_sphereCompactificationComplementInclusion
     · exact ht.symm
   let i : C(A, N) := compactificationComplementInclusion j L
   let ret : C(N, A) := ⟨fun z ↦ ⟨north (πS z.val), (hA _).mpr rfl⟩,
-    (north.continuous.comp (πS.continuous.comp continuous_subtype_val)).subtype_mk _⟩
+    (north.continuous.comp (πS.continuous.comp continuous_subtypeVal)).subtype_mk _⟩
   have hret : ret.comp i = ContinuousMap.id A := by
     apply ContinuousMap.ext
     intro z
@@ -171,10 +171,10 @@ theorem cofinal_isIso_sphereCompactificationComplementInclusion
           (hN _).mpr (((hN p.2.val).mp p.2.property).trans_le (hheight p))⟩
       continuous_toFun := by
         have hvector : Continuous (fun p : I × N ↦ p.2.val.val.1) :=
-          continuous_fst.comp (continuous_subtype_val.comp
-            (continuous_subtype_val.comp continuous_snd))
+          continuous_fst.comp (continuous_subtypeVal.comp
+            (continuous_subtypeVal.comp continuous_snd))
         have hscale : Continuous (fun p : I × N ↦ α p.1) :=
-          continuous_const.sub (continuous_subtype_val.comp continuous_fst)
+          continuous_const.sub (continuous_subtypeVal.comp continuous_fst)
         have hqcont : Continuous (fun p : I × N ↦ q p.2) :=
           (hnorm.comp hvector).pow 2
         exact (((continuous_bundleFiberScale Rr V).comp (hscale.prodMk hvector)).prodMk

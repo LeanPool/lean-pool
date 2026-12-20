@@ -522,7 +522,7 @@ theorem exists_hermitianFlagTrivialization (x : X) :
     have hB' : ContinuousOn (fun q : X × F ↦ B q.1) (U ×ˢ Set.univ) :=
       hB.comp continuous_fst.continuousOn (fun q hq ↦ hq.1)
     have hQ : Continuous (fun q : X × F ↦ q.2.val i) :=
-      (continuous_apply i).comp (continuous_subtype_val.comp continuous_snd)
+      (continuous_apply i).comp (continuous_subtypeVal.comp continuous_snd)
     have hmatrix : ContinuousOn
         (fun q : X × F ↦ (A q.1).comp ((q.2.val i).comp (B q.1)))
         (U ×ˢ Set.univ) := hA'.clm_comp (hQ.continuousOn.clm_comp hB')

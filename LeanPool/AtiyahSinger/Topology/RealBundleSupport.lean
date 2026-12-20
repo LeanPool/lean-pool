@@ -135,7 +135,7 @@ def scalingHomotopy :
       (ContinuousMap.id (TotalSpace G V)) where
   toFun := fun p ↦ ⟨p.2.proj, (p.1 : ℝ) • p.2.snd⟩
   continuous_toFun := (continuous_scaling G V).comp
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
   map_zero_left := by
     intro z
     change (⟨z.proj, (0 : ℝ) • z.snd⟩ : TotalSpace G V) = ⟨z.proj, 0⟩
