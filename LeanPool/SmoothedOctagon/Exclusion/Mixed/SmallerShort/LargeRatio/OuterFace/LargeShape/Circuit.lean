@@ -187,9 +187,8 @@ noncomputable def lgrFLT (x a : ℝ) : List (List ℝ) :=
 theorem lgrFLT_link (x a b : ℝ) :
     lgrNoT (x + 1) a (a + b) (x + 74) 100 (ssDg x b a) = lgrH2 (lgrFLT x a) b 0 := by
   unfold lgrFLT
-  rw [lgrNoT.eq_1, lgr_H2_NoL, lgr_H2_cD, lgr_H2_add2]
+  rw [lgr_H2_NoTL, lgr_H2_cD, lgr_H2_add2]
   simp only [lgrH2, List.map, polyHorner, mul_zero, add_zero, zero_add, mul_one]
-  ring
 
 /-- The large-shape numerator of the `T` test is a cubic in `β`. -/
 theorem lgrFLT_len (x a : ℝ) : (lgrFLT x a).length ≤ 4 :=
@@ -205,9 +204,8 @@ noncomputable def lgrFL8 (x a : ℝ) : List (List ℝ) :=
 theorem lgrFL8_link (x a b : ℝ) :
     lgrNo8 (x + 1) a (a + b) (x + 74) 100 (ssDg x b a) = lgrH2 (lgrFL8 x a) b 0 := by
   unfold lgrFL8
-  rw [lgrNo8.eq_1, lgr_H2_NoL, lgr_H2_cD, lgr_H2_add2]
+  rw [lgr_H2_No8L, lgr_H2_cD, lgr_H2_add2]
   simp only [lgrH2, List.map, polyHorner, mul_zero, add_zero, zero_add, mul_one]
-  ring
 
 /-- The large-shape numerator of the `8` test is a cubic in `β`. -/
 theorem lgrFL8_len (x a : ℝ) : (lgrFL8 x a).length ≤ 4 :=
@@ -223,9 +221,8 @@ noncomputable def lgrFL2 (x a : ℝ) : List (List ℝ) :=
 theorem lgrFL2_link (x a b : ℝ) :
     lgrNo2 (x + 1) a (a + b) (x + 74) 100 (ssDg x b a) = lgrH2 (lgrFL2 x a) b 0 := by
   unfold lgrFL2
-  rw [lgrNo2.eq_1, lgr_H2_NoL, lgr_H2_cD, lgr_H2_add2]
+  rw [lgr_H2_No2L, lgr_H2_cD, lgr_H2_add2]
   simp only [lgrH2, List.map, polyHorner, mul_zero, add_zero, zero_add, mul_one]
-  ring
 
 /-- The large-shape numerator of the `2` test is a cubic in `β`. -/
 theorem lgrFL2_len (x a : ℝ) : (lgrFL2 x a).length ≤ 4 :=
