@@ -33,7 +33,7 @@ induction on the length of the complex.
 This file adapts the [GrothendieckArchivesProofs formalization][source], dropping its
 archive-specific commentary and the restatement for cochain complexes.
 
-[source]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/6f857710f1ada87f8c06175c5d2233c6af99f15c/Grothendieck/RingTheory/LocalSplitExact.lean
+[source]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/0aaefab206e8362a95496e815842476e24ba5d04/Grothendieck/RingTheory/LocalSplitExact.lean
 
 ## Main statements
 

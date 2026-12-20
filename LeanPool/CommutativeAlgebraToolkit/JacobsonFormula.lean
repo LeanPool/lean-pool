@@ -36,7 +36,7 @@ derivations (`Derivation.powChar_add`).
 This file adapts the [GrothendieckArchivesProofs formalization][source], keeping the general
 algebra and leaving out its application to the `p`-curvature of connections.
 
-[source]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/3812d3079d7fbb76129310d9c0c97f706199ba34/Grothendieck/AlgebraicGeometry/Folder93Jacobson.lean
+[source]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d8e27f9833054b5b0081982e9064b2d3ba01b553/Grothendieck/AlgebraicGeometry/Folder93Jacobson.lean
 
 ## Main statements
 

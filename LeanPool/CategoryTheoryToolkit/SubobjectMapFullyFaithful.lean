@@ -34,7 +34,7 @@ is a bijection from the subobjects of `X` onto those of `u(X)`.
 This file adapts the [GrothendieckArchivesProofs formalization][source], dropping its
 archive-specific commentary.
 
-[source]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/4ccc60bddbf7dd97ea5642ba6e6033add197cd7b/Grothendieck/CategoryTheory/SubobjectFullyFaithful.lean
+[source]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/cb28e183b061430a27282ddb48bf91109ff164c1/Grothendieck/CategoryTheory/SubobjectFullyFaithful.lean
 
 ## Main statements
 

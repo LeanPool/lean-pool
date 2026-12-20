@@ -47,7 +47,7 @@ related_formalizations:
   relationship: adapts
   note: 'Source revision recorded on import: 210cb3fdc18bac5b3d1741a5c7f8435f29388ab6.'
 - name: GrothendieckArchivesProofs subobject criterion proof
-  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/4ccc60bddbf7dd97ea5642ba6e6033add197cd7b/Grothendieck/CategoryTheory/SubobjectFullyFaithful.lean
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/cb28e183b061430a27282ddb48bf91109ff164c1/Grothendieck/CategoryTheory/SubobjectFullyFaithful.lean
   relationship: adapts
   note: Source of the subobject criterion for faithfulness, conservativity and fullness,
     written with AI assistance from Grothendieck's statement in cote 29, p. 216.
