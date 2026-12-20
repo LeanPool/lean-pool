@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Exact Fon-Der-Flaass bounds at every order
+  description: An oriented graph with no induced directed four-cycle determines a
+    family of triples with no isolated vertex and no vertex of outdegree two within
+    the triple. This project proves exact finite upper bounds, with attainment, for
+    this family at every order. It also proves the complementary Turán bound, local
+    stability and structural results for extremizers, including balanced representation
+    by at most two vertex transfers for complete multipartite shadows.
+  authors:
+  - Haozun Huang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C35
+  - 05C65
+sources:
+- title: Exact Fon-Der-Flaass Bounds at Every Order
+  relationship: formalizes
+  id: https://doi.org/10.5281/zenodo.25372749
+  authors:
+  - Haozun Huang
+related_formalizations:
+- name: u5n/fon-der-flaass-conjecture
+  id: https://github.com/u5n/fon-der-flaass-conjecture
+  relationship: adapts
+  note: 'Source revision recorded on import: 3c2df05819d45a7952403be15322b87024e4fe89.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FonDerFlaassV2.fdf_exact_all_N
+  - declaration: FonDerFlaassV2.balanced_complement_card
+  - declaration: FonDerFlaassV2.balanced_representation_of_multipartite_extremizer
+automation:
+  methods:
+  - method: agent
+    models: [GPT-6.3 Astra, Gemini 4 Neon]
+  notes: >-
+    Haozun Huang directed the work.
+    Upstream CREDITS.md identifies AI assistance with Lean formalization and auditing.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
