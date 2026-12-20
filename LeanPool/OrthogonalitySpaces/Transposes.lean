@@ -13,18 +13,19 @@ public import LeanPool.OrthogonalitySpaces.ClosedSets
 
 Two parts `A`, `B` of an orthogonality space are orthogonal (`OrthSets A B`) when every element
 of `A` is orthogonal to every element of `B`. A correspondence `f : E → Set E'` extends to parts
-by `f̄ A = ⋃_{x ∈ A} f x` (`relImage`). Two correspondences `f : E → Set E'` and
+by `relImage f A = ⋃_{x ∈ A} f x`. Two correspondences `f : E → Set E'` and
 `g : E' → Set E` are *transposes* of each other when `{x} ⊥ g x' ↔ f x ⊥ {x'}` for all
 `x, x'` (`Transposes`), the analogue of an adjoint operator.
 
-* `transposes_tfae`: being transposes is equivalent to `A ⊥ ḡ A' ↔ f̄ A ⊥ A'` for all parts,
-  and to the same relation for closed sets together with the compatibility of
-  `A ↦ (f̄ A)^⊥⊥` and `A' ↦ (ḡ A')^⊥⊥` with closures.
+* `transposes_tfae`: being transposes is equivalent to `A ⊥ relImage g A' ↔ relImage f A ⊥ A'`
+  for all parts and to the same relation for closed sets together with the compatibility of
+  `A ↦ (relImage f A)^⊥⊥` and `A' ↦ (relImage g A')^⊥⊥` with closures.
 * `Transposes.closure_eq`: a transpose is unique up to closure.
-* `closedMap f`, `A ↦ (f̄ A)^⊥⊥`, is the induced map on closed sets, and is the supremum of the
-  closed sets `(f x)^⊥⊥`, `x ∈ A` (`closedMap_eq_iSup`).
-* `exists_transposes_tfae`: `f` has a transpose if and only if `(f̄ A^⊥⊥)^⊥⊥ = (f̄ A)^⊥⊥` for
-  every part `A`, if and only if `{x | f x ⊆ S'}` is closed for every closed `S'`, if and only
+* `closedMap f`, `A ↦ (relImage f A)^⊥⊥`, is the induced map on closed sets and is the supremum
+  of the closed sets `(f x)^⊥⊥`, `x ∈ A` (`closedMap_eq_iSup`).
+* `exists_transposes_tfae`: `f` has a transpose if and only if
+  `(relImage f (A^⊥⊥))^⊥⊥ = (relImage f A)^⊥⊥` for every part `A`, if and only if
+  `{x | f x ⊆ S'}` is closed for every closed `S'`, if and only
   if `{x | f x ⊥ {x'}}` is closed for every `x'`, if and only if `closedMap f` preserves
   arbitrary suprema and sends `{x}^⊥⊥` to `(f x)^⊥⊥`.
 -/
@@ -65,7 +66,7 @@ lemma orthSets_singleton_right {x : E} {B : Set E} :
     S.OrthSets B {x} ↔ ∀ y ∈ B, S.Orth y x := by
   simp [OrthSets]
 
-/-- `f̄ A = ⋃_{x ∈ A} f x`, the extension of a correspondence to parts. -/
+/-- The union of the values of a correspondence over a part of its domain. -/
 def relImage (f : E → Set E') (A : Set E) : Set E' := ⋃ x ∈ A, f x
 
 lemma relImage_singleton (f : E → Set E') (x : E) : relImage f {x} = f x := by
@@ -118,9 +119,10 @@ lemma orthSets_relImage_of_transposes {f : E → Set E'} {g : E' → Set E}
       H x hx y hy x' hx')) z hz
 
 /-- **Transposes.** For `f : E → Set E'` and `g : E' → Set E`, the following are equivalent:
-`{x} ⊥ g x' ↔ f x ⊥ {x'}` for all points; `A ⊥ ḡ A' ↔ f̄ A ⊥ A'` for all parts; the same
-relation `A ⊥ (ḡ A')^⊥⊥ ↔ (f̄ A)^⊥⊥ ⊥ A'` for closed `A`, `A'`, together with
-`(f̄ A^⊥⊥)^⊥⊥ = (f̄ A)^⊥⊥` and `(ḡ A'^⊥⊥)^⊥⊥ = (ḡ A')^⊥⊥` for all parts. -/
+`{x} ⊥ g x' ↔ f x ⊥ {x'}` for all points, `A ⊥ relImage g A' ↔ relImage f A ⊥ A'` for all
+parts, and `A ⊥ (relImage g A')^⊥⊥ ↔ (relImage f A)^⊥⊥ ⊥ A'` for closed `A` and `A'` together
+with `(relImage f (A^⊥⊥))^⊥⊥ = (relImage f A)^⊥⊥` and
+`(relImage g (A'^⊥⊥))^⊥⊥ = (relImage g A')^⊥⊥` for all parts. -/
 theorem transposes_tfae (f : E → Set E') (g : E' → Set E) :
     List.TFAE [Transposes S S' f g,
       ∀ A A', S.OrthSets A (relImage g A') ↔ S'.OrthSets (relImage f A) A',
@@ -147,8 +149,8 @@ theorem transposes_tfae (f : E → Set E') (g : E' → Set E) :
       orthSets_closure_right]
   tfae_finish
 
-/-- If `f` and `g` are transposes, `(f̄ A^⊥⊥)^⊥⊥ = (f̄ A)^⊥⊥` and
-`(ḡ A'^⊥⊥)^⊥⊥ = (ḡ A')^⊥⊥` for all parts. -/
+/-- If `f` and `g` are transposes, `(relImage f (A^⊥⊥))^⊥⊥ = (relImage f A)^⊥⊥` and
+`(relImage g (A'^⊥⊥))^⊥⊥ = (relImage g A')^⊥⊥` for all parts. -/
 theorem Transposes.closure_relImage_closure {f : E → Set E'} {g : E' → Set E}
     (h : Transposes S S' f g) :
     (∀ A, S'.closure (relImage f (S.closure A)) = S'.closure (relImage f A)) ∧
@@ -167,7 +169,7 @@ theorem Transposes.closure_eq {f : E → Set E'} {g₁ g₂ : E' → Set E}
   rw [mem_perp_iff_orthSets, mem_perp_iff_orthSets, orthSets_comm, h₁, ← h₂, orthSets_comm]
 
 variable (S') in
-/-- The map induced on closed sets by a correspondence: `A ↦ (f̄ A)^⊥⊥`. -/
+/-- A correspondence induces the map `A ↦ (relImage f A)^⊥⊥` on closed sets. -/
 def closedMap (f : E → Set E') (A : S.ClosedSet) : S'.ClosedSet :=
   ⟨S'.closure (relImage f A.val), closure_closure _⟩
 
@@ -192,10 +194,11 @@ lemma closedMap_sSup_val (f : E → Set E') (F : Set S.ClosedSet) :
   ext y
   simp [relImage]
 
-/-- **Existence of a transpose.** For `f : E → Set E'`, the following are equivalent: `f` has a
-transpose; `(f̄ A^⊥⊥)^⊥⊥ = (f̄ A)^⊥⊥` for every part `A`; `{x | f x ⊆ C}` is closed for every
-closed `C`; `{x | f x ⊥ {x'}}` is closed for every `x'`; `closedMap f` preserves arbitrary
-suprema and sends `{x}^⊥⊥` to `(f x)^⊥⊥`. -/
+/-- A correspondence `f : E → Set E'` has a transpose if and only if
+`(relImage f (A^⊥⊥))^⊥⊥ = (relImage f A)^⊥⊥` for every part `A`, if and only if
+`{x | f x ⊆ C}` is closed for every closed `C`, if and only if `{x | f x ⊥ {x'}}` is closed
+for every `x'`, if and only if `closedMap f` preserves arbitrary suprema and sends
+`{x}^⊥⊥` to `(f x)^⊥⊥`. -/
 theorem exists_transposes_tfae (f : E → Set E') :
     List.TFAE [∃ g, Transposes S S' f g,
       ∀ A, S'.closure (relImage f (S.closure A)) = S'.closure (relImage f A),
