@@ -16,7 +16,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 /-!
 # Specification: planar separators and nested dissection
 
-This file states the eight results from planar separators, nested dissection, and the
+This file states the results from planar separators, nested dissection, and the
 separator program using the rotation-system and word RAM models.
 
 ## Conventions
@@ -212,7 +212,7 @@ def sepInput {n m : ℕ} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
 
 /-- **The planar separator theorem on the machine in linear time.** The program
 `prog`, run on the input `sepInput R w di` of a plane rotation system `R` of a graph on
-`Fin n` with `m` darts, vertex weights `w` and a numbering `di` of the darts in which the darts
+`Fin n` with `m` darts, natural-number vertex weights `w` and a numbering `di` in which darts
 leaving lower vertices come first, with words of at least `16 m + 12 n + 3 Σ w + 22`, halts
 within `320 m + 191 n + 403` steps and prints a list of words; reading word `v` of the list for
 each vertex `v` (`0` if the list is shorter), the vertices read as `0` form a set `S` of at most

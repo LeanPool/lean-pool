@@ -172,8 +172,9 @@ theorem wordSeparatorMachine_holds : WordSeparatorMachine :=
     separatorProgram_correct⟩
 
 /-- The separator program satisfies the original machine specification. -/
-theorem separatorMachine_holds : SeparatorMachine :=
-  ⟨compile sepProg 0 ++ [Instr.halt], separatorProgram_correct⟩
+theorem separatorMachine_holds : SeparatorMachine := by
+  obtain ⟨program, _, correctness⟩ := wordSeparatorMachine_holds
+  exact ⟨program, correctness⟩
 
 end SepProg
 

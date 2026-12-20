@@ -103,7 +103,9 @@ compares two real registers. -/
 def Instr.isReal : Instr → Bool
   | .constR .. | .copyR .. | .addR .. | .subR .. | .mulR .. | .divR .. | .loadR .. | .storeR ..
   | .brLtR .. => true
-  | _ => false
+  | .halt | .inputSize .. | .constN .. | .copyN .. | .addN .. | .subN .. | .mulN ..
+  | .divN .. | .modN .. | .loadN .. | .storeN .. | .readIn .. | .rand .. | .jump ..
+  | .brLtN .. | .outN .. => false
 
 /-- A word program: it contains no real instruction, so its runs touch only the natural
 registers and natural memory. -/

@@ -27,8 +27,10 @@ private theorem endpoint_arithmetic (k : Nat) (hk : 3 ≤ k) :
   dsimp only
   obtain ⟨m, hm⟩ : ∃ m, m = LB (cstar k) k + 1 := ⟨_, rfl⟩
   rw [← hm]
-  have hp := even_mul_succ k
-  have hj : j0 k 2 = k + 1 := by unfold j0; split <;> omega
+  have hj : j0 k 2 = k + 1 := by
+    rcases (j0_facts (k := k) (b := 2) (fun _ => rfl)).1 with h | h
+    · exact h.1
+    · omega
   unfold N2
   rw [hj, Nat.mul_add k k 1, Nat.mul_one]
   have hstep := Nat.mul_add k m 1
@@ -67,16 +69,9 @@ theorem boundary_value (k : Nat) (hk : 3 ≤ k) :
   change N2 k 2 ≤ n at hsize
   constructor
   · intro col
-    let reflCol := fun x => col (n + 1 - x)
-    have hng : ¬ Good k 2 n reflCol :=
-      fun good => thm2 hk (by decide) (by omega) (fun _ => rfl) reflCol (good.mono hsize)
-    obtain ⟨x, y, z, hx, hy, hz, heq, hxy, hyz⟩ := exists_mono hng
-    change HasMono (cstar k) k n col
-    refine ⟨n + 1 - x, n + 1 - y, n + 1 - z, by omega, by omega, by omega,
-      ?_, hxy, hyz⟩
-    have hs := congrArg (k * ·) (Nat.sub_add_cancel (by omega : z ≤ n + 1))
-    rw [Nat.mul_add] at hs
-    omega
+    apply hasMono_of_not_good_reflection hoff
+    intro good
+    exact thm2 hk (by decide) (by omega) (fun _ => rfl) _ (good.mono hsize)
   · intro m hm hf
     exact not_forced_cstar hk (hf.mono (by omega))
 

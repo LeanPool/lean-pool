@@ -32,6 +32,8 @@ The targets are stated in `PlanarSeparator/Spec.lean`; this file proves them fro
 * `PlanarSeparator.separator_machine` (`SeparatorMachine`): the program
   `compile SepProg.sepProg 0 ++ [halt]` and `PlanarSeparator.SepProg.sepProg_sepOut`, through
   `PlanarSeparator.SepProg.separatorMachine_holds`.
+* `PlanarSeparator.word_separator_machine` (`WordSeparatorMachine`): the same correctness
+  specification, with a proof that the program uses only natural word instructions.
 -/
 
 @[expose] public section
