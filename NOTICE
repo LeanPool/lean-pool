@@ -53,6 +53,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/AtiyahSinger              https://github.com/alpha-squared-labs/Lean-Atiyah-Singer
   LeanPool/AutoconvolutionSharpness  https://github.com/VjekoKovac/lean-autoconvolutions
   LeanPool/AxQM                      https://github.com/Axiomatic-AI/AxQMLib
+  LeanPool/BBLWealth                 https://github.com/alexisakira/BBL-lean
   LeanPool/BKARForestFormula         https://github.com/scottnarmstrong/bkarforestformula
   LeanPool/BakerLinearForms          https://github.com/carlok/baker-linear-forms-lean
   LeanPool/BalancedEdgeColourings    https://github.com/jtraverso/balanced-edge-colourings
@@ -69,6 +70,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/BlockSpectralSensitivity  https://github.com/Timeroot/BS_Lam
   LeanPool/BolMoufangDistance        https://github.com/TaifengYi/Bol-loops-are-not-quadratic
   LeanPool/BollobasNikiforov         https://github.com/ShengtongZhang-alt/BN
+  LeanPool/BondGraphs                https://github.com/mycaule/lean-pool
   LeanPool/BooleanIsoperimetry       https://github.com/AlexeyMilovanov/BooleanIsoperimetry
   LeanPool/BornVolume                https://github.com/zblore/born-volume-lean
   LeanPool/BoseHubbardRootIdentification
@@ -138,6 +140,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Cutfast                   https://github.com/djalilchafai/cutoff-fastdiff
   LeanPool/CutoffRigidity            https://github.com/djalilchafai/cutoff-rigidity-diffusions
   LeanPool/CyclicCompressionKMS      https://github.com/VanGogh7777/c126-lean
+  LeanPool/CyclicRainbowFacets       https://github.com/linh-math-proofs/kaiser-stehlik-skrekovski-2301-03420-c52
   LeanPool/DFT                       https://github.com/hyllios/lean_dft
   LeanPool/Dart                      https://github.com/vlad902/dart-lean
   LeanPool/DavisKahan                https://github.com/aiq-kitware/aiq-davis-kahan-1970-rotation-eigenvectgors-perturbation-formalization
@@ -214,6 +217,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Feige                     https://github.com/pengzhang91/Feige
   LeanPool/Fekete                    https://github.com/Egly443/lean-fekete
   LeanPool/FermiWindowDepletion      https://github.com/VanGogh7777/c181-lean
+  LeanPool/FiberPinnedGraphCores     https://github.com/linh-math-proofs/okrasa-rzazewski-product-cores
   LeanPool/FigureEight               https://github.com/ldct/choreography
   LeanPool/Fineqs                    https://github.com/nasqret/fineqs
   LeanPool/FiniteGraphFundamentalGroup
@@ -253,6 +257,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/GoodmanSupersaturation    https://github.com/Egly443/lean-goodman-supersaturation
   LeanPool/GranvilleMoore            https://github.com/AxiomMath/GranvilleMoore
   LeanPool/GraphColouringMatching    https://github.com/jtraverso/lean-pool
+  LeanPool/GraphCounting             https://github.com/danil179/GraphCounting
   LeanPool/GraphExtremal             https://github.com/Egly443/lean-graph-extremal
   LeanPool/GraphIso                  https://github.com/troyjlee/graph-iso-lean
   LeanPool/GraphMinor                https://github.com/mahdi-jfri/GraphMinor
@@ -574,6 +579,7 @@ MIT permission notice that follows them.
   LeanPool/C19LightDeflection        https://github.com/gpartin/LeanLensingDerivation
   LeanPool/C19Maxwell                https://github.com/gpartin/LeanMaxwellDerivation
   LeanPool/C19Pulse                  https://github.com/gpartin/LeanDarkEnergyDerivation
+  LeanPool/CakeCutting               https://github.com/lollococce/lean-envy-free-cake-cutting
   LeanPool/Chvatal                   https://github.com/boonsuan/chvatal
   LeanPool/CoboundaryK3              https://github.com/dicipler-pixel/coboundary-k3-lean
   LeanPool/Collatz                   https://github.com/visvirial/collatz-conjecture-lean
