@@ -1289,6 +1289,81 @@ private theorem tripartite_count_identity {G : Fin N → Fin N → Prop} {A B C 
   linarith only [hred]
 
 open scoped Classical in
+private theorem excluded_11m2_B_penalty (h : ℕ) (hh : 3 ≤ h) (u : Fin (h - 2) → ℕ) :
+    let r : Fin (h + 1) → ℕ := fun i =>
+      if i.val = 0 then h else if i.val = 1 then h - 1 else if i.val < h then 1 else 0
+    let s : Fin (h + 1) → ℕ := fun j => if j.val = 0 then h - 2 else 0
+    (∑ j : Fin (h + 1),
+        ((h : ℤ) - deg (ferrersTri r s u) univ (.inr (.inl j))) *
+        ((h : ℤ) - deg (ferrersTri r s u) univ (.inr (.inl j)) - 1)) = 2 := by
+  intro r s
+  have hs_le : ∀ j, s j ≤ h - 2 := fun j => by dsimp [s]; split_ifs <;> omega
+  let jlast : Fin (h + 1) := ⟨h, by omega⟩
+  rw [← add_sum_erase _ _ (mem_univ jlast)]
+  have hlast : deg (ferrersTri r s u) univ (.inr (.inl jlast)) = (h : ℤ) - 2 := by
+    rw [ferrersTri_deg_B hs_le jlast]
+    have hsj : h - 2 - s jlast = h - 2 := by dsimp [s, jlast]; split_ifs <;> omega
+    have hfilt : ((univ : Finset (Fin (h + 1))).filter fun i => jlast.val < r i) = ∅ := by
+      ext i; simp only [mem_filter, mem_univ, true_and, notMem_empty, iff_false, not_lt,
+        r, jlast]
+      split_ifs <;> omega
+    rw [hsj, hfilt, card_empty]; omega
+  have hrest : ∑ j ∈ univ.erase jlast,
+      ((h : ℤ) - deg (ferrersTri r s u) univ (.inr (.inl j))) *
+      ((h : ℤ) - deg (ferrersTri r s u) univ (.inr (.inl j)) - 1) = 0 := by
+    refine sum_eq_zero fun j hj => ?_
+    have hlt : j.val < h := by
+      have := (mem_erase.mp hj).1
+      have : j.val ≠ h := fun he => this (Fin.ext he)
+      omega
+    rw [ferrersTri_deg_B hs_le j]
+    by_cases h0 : j.val = 0
+    · have hsj : h - 2 - s j = 0 := by dsimp [s]; rw [ite_eq_left h0]; omega
+      have hfilt : ((univ : Finset (Fin (h + 1))).filter fun i => j.val < r i) =
+          univ.erase ⟨h, by omega⟩ := by
+        ext i
+        simp only [mem_filter, mem_univ, true_and, mem_erase, and_true, r, h0]
+        constructor
+        · intro hpos he; subst he; simp at hpos; split_ifs at hpos <;> omega
+        · intro hne; have hi : i.val < h := by
+            have : i.val ≠ h := fun he => hne (Fin.ext he); omega
+          split_ifs <;> omega
+      rw [hsj, hfilt, card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin]
+      push_cast; ring
+    · by_cases hm : j.val = h - 1
+      · have hsj : h - 2 - s j = h - 2 := by dsimp [s]; rw [ite_eq_right h0]; omega
+        have hfilt : ((univ : Finset (Fin (h + 1))).filter fun i => j.val < r i) =
+            {⟨0, by omega⟩} := by
+          ext i
+          simp only [mem_filter, mem_univ, true_and, mem_singleton, r, hm]
+          constructor
+          · intro hpos; split_ifs at hpos with hi0
+            · exact Fin.ext hi0
+            · omega
+            · omega
+            · omega
+          · intro he; subst he; simp; omega
+        rw [hsj, hfilt, card_singleton]
+        have : ((h - 2 : ℕ) : ℤ) = (h : ℤ) - 2 := by omega
+        rw [this]; push_cast; ring
+      · have hsj : h - 2 - s j = h - 2 := by dsimp [s]; rw [ite_eq_right h0]; omega
+        have hfilt : ((univ : Finset (Fin (h + 1))).filter fun i => j.val < r i) =
+            {⟨0, by omega⟩, ⟨1, by omega⟩} := by
+          ext i
+          simp only [mem_filter, mem_univ, true_and, mem_insert, mem_singleton, r]
+          constructor
+          · intro hpos; split_ifs at hpos with hi0 hi1
+            · exact Or.inl (Fin.ext hi0)
+            · exact Or.inr (Fin.ext hi1)
+            · omega
+            · omega
+          · rintro (rfl | rfl) <;> simp <;> omega
+        rw [hsj, hfilt, card_pair (by intro he; have := congrArg Fin.val he; simp at this)]
+        have : ((h - 2 : ℕ) : ℤ) = (h : ℤ) - 2 := by omega
+        rw [this]; push_cast; ring
+  rw [hlast, hrest]; ring
+
+open scoped Classical in
 /-- Exact loss and sharp attainment for excluded row `(1, 1, -2)`: on `K_{h+1,h+1,h-2}`
 (`h ≥ 3`, `N = 3h`), every clean orientation loses at least one FDF triple from
 `fdfExactBound (3h)`, and Construction III attains `deficit = 4` (loss exactly one triple). -/
@@ -1322,7 +1397,6 @@ theorem excluded_row_11m2_sharp (h : ℕ) (hh : 3 ≤ h) :
     have hr_anti : Antitone r := by intro i j hij; dsimp [r]; split_ifs <;> omega
     have hs_anti : Antitone s := by intro i j hij; dsimp [s]; split_ifs <;> omega
     have hr_le : ∀ i, r i ≤ h + 1 := fun i => by dsimp [r]; split_ifs <;> omega
-    have hs_le : ∀ j, s j ≤ h - 2 := fun j => by dsimp [s]; split_ifs <;> omega
     have hu_le : ∀ l, u l ≤ h + 1 := fun _ => by dsimp [u]; omega
     have hu_anti : Antitone u := fun _ _ _ => le_rfl
     obtain ⟨ho, hcl, htri, hca, hcb, hcc, hdef⟩ :=
@@ -1377,74 +1451,7 @@ theorem excluded_row_11m2_sharp (h : ℕ) (hh : 3 ≤ h) :
                   not_lt, u]; omega
               rw [hri, hfilt, card_empty]; push_cast; ring
         rw [hlast, hrest]; ring
-      -- Sum over B: only `j = h` has cost 2 (degree `h-2`), all others have degree `h-1` or `h`
-      have hB_sum : (∑ j : Fin (h + 1),
-          ((h : ℤ) - deg (ferrersTri r s u) univ (.inr (.inl j))) *
-          ((h : ℤ) - deg (ferrersTri r s u) univ (.inr (.inl j)) - 1)) = 2 := by
-        let jlast : Fin (h + 1) := ⟨h, by omega⟩
-        rw [← add_sum_erase _ _ (mem_univ jlast)]
-        have hlast : deg (ferrersTri r s u) univ (.inr (.inl jlast)) = (h : ℤ) - 2 := by
-          rw [ferrersTri_deg_B hs_le jlast]
-          have hsj : h - 2 - s jlast = h - 2 := by dsimp [s, jlast]; split_ifs <;> omega
-          have hfilt : ((univ : Finset (Fin (h + 1))).filter fun i => jlast.val < r i) = ∅ := by
-            ext i; simp only [mem_filter, mem_univ, true_and, notMem_empty, iff_false, not_lt,
-              r, jlast]
-            split_ifs <;> omega
-          rw [hsj, hfilt, card_empty]; omega
-        have hrest : ∑ j ∈ univ.erase jlast,
-            ((h : ℤ) - deg (ferrersTri r s u) univ (.inr (.inl j))) *
-            ((h : ℤ) - deg (ferrersTri r s u) univ (.inr (.inl j)) - 1) = 0 := by
-          refine sum_eq_zero fun j hj => ?_
-          have hlt : j.val < h := by
-            have := (mem_erase.mp hj).1
-            have : j.val ≠ h := fun he => this (Fin.ext he)
-            omega
-          rw [ferrersTri_deg_B hs_le j]
-          by_cases h0 : j.val = 0
-          · have hsj : h - 2 - s j = 0 := by dsimp [s]; rw [ite_eq_left h0]; omega
-            have hfilt : ((univ : Finset (Fin (h + 1))).filter fun i => j.val < r i) =
-                univ.erase ⟨h, by omega⟩ := by
-              ext i
-              simp only [mem_filter, mem_univ, true_and, mem_erase, and_true, r, h0]
-              constructor
-              · intro hpos he; subst he; simp at hpos; split_ifs at hpos <;> omega
-              · intro hne; have hi : i.val < h := by
-                  have : i.val ≠ h := fun he => hne (Fin.ext he); omega
-                split_ifs <;> omega
-            rw [hsj, hfilt, card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin]
-            push_cast; ring
-          · by_cases hm : j.val = h - 1
-            · have hsj : h - 2 - s j = h - 2 := by dsimp [s]; rw [ite_eq_right h0]; omega
-              have hfilt : ((univ : Finset (Fin (h + 1))).filter fun i => j.val < r i) =
-                  {⟨0, by omega⟩} := by
-                ext i
-                simp only [mem_filter, mem_univ, true_and, mem_singleton, r, hm]
-                constructor
-                · intro hpos; split_ifs at hpos with hi0
-                  · exact Fin.ext hi0
-                  · omega
-                  · omega
-                  · omega
-                · intro he; subst he; simp; omega
-              rw [hsj, hfilt, card_singleton]
-              have : ((h - 2 : ℕ) : ℤ) = (h : ℤ) - 2 := by omega
-              rw [this]; push_cast; ring
-            · have hsj : h - 2 - s j = h - 2 := by dsimp [s]; rw [ite_eq_right h0]; omega
-              have hfilt : ((univ : Finset (Fin (h + 1))).filter fun i => j.val < r i) =
-                  {⟨0, by omega⟩, ⟨1, by omega⟩} := by
-                ext i
-                simp only [mem_filter, mem_univ, true_and, mem_insert, mem_singleton, r]
-                constructor
-                · intro hpos; split_ifs at hpos with hi0 hi1
-                  · exact Or.inl (Fin.ext hi0)
-                  · exact Or.inr (Fin.ext hi1)
-                  · omega
-                  · omega
-                · rintro (rfl | rfl) <;> simp <;> omega
-              rw [hsj, hfilt, card_pair (by intro he; have := congrArg Fin.val he; simp at this)]
-              have : ((h - 2 : ℕ) : ℤ) = (h : ℤ) - 2 := by omega
-              rw [this]; push_cast; ring
-        rw [hlast, hrest]; ring
+      have hB_sum := excluded_11m2_B_penalty h hh u
       -- Sum over C: every `l` has degree `h` (cost 0)
       have hC_sum : (∑ l : Fin (h - 2),
           ((h : ℤ) - deg (ferrersTri r s u) univ (.inr (.inr l))) *

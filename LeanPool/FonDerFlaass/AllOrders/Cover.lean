@@ -94,7 +94,7 @@ theorem not_four_good {V : Type} {G : V → V → Prop}
     intro edges
     exact hc ⟨a, d, c, b, had, hac, hab, (Ne.symm hcd), (Ne.symm hbd), (Ne.symm hbc), edges⟩
   clear ho hc hab hac had hbc hbd hcd h1 h2 h3 h4
-  grind (splits := 100) only
+  rcases p1 with (edge | edge) | (edge | edge) <;> grind (splits := 40) only
 
 open scoped Classical in
 private theorem triple_in_complement {N : ℕ} (G : Fin N → Fin N → Prop)
