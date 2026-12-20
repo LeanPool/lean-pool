@@ -14,11 +14,11 @@ status: verified
 provenance: AI
 provenance_note: >-
   Mark Gladden directed the research and selected the claims. Phaedrus assisted with
-  research development. OpenAI Codex agents developed and checked the Lean proofs,
-  and a separate Codex agent reviewed the formal statements and model against the manuscript.
+  research development. OpenAI Codex agents developed and checked the Lean proofs.
+  The contributors report that a separate Codex agent compared the formal statements
+  and model with the manuscript.
 main_declarations:
 - C201.AppendixB.torusDurationClockCorrelation_eq_forward
-- C201.AppendixB.GeneratorLaw.torus
 - C201.AppendixB.GeneratorLaw.weighted
 - C201.AppendixB.GeneratorLaw.entropy
 - C201.AppendixB.GeneratorLaw.epigraph
@@ -48,15 +48,6 @@ main_results:
   source_ref: >-
     [Paid calibration v1.1, Appendix B, p. 13, averaging over the independent clock](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/A62U4-002_Paid_calibration_v1_1.pdf#page=13)
     · [Lean statement](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/src/NativeTorusWindowFrontier.lean#L57)
-    · [Scope](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/APPENDIX_B_COVERAGE_20261219.md)
-- declaration: C201.AppendixB.GeneratorLaw.torus
-  informal: >-
-    The state space of every signed-generator law in the formal model is compact and
-    connected. It is a finite product of circles with positive periods, and the visible
-    coordinate has period 2π.
-  source_ref: >-
-    [Paid calibration v1.1, Section 2, p. 2, compact connected torus model](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/A62U4-002_Paid_calibration_v1_1.pdf#page=2)
-    · [Lean statement](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/src/NativePriceAppendixB.lean#L17)
     · [Scope](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/APPENDIX_B_COVERAGE_20261219.md)
 - declaration: C201.AppendixB.GeneratorLaw.weighted
   informal: >-

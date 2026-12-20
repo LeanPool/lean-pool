@@ -86,14 +86,13 @@ status:
     of arbitrary finite dimension. The sharp limit concerns 0 < r < 4, with m
     eventually positive and tending to zero, the eventual first correlation
     C₁ = 1/(1+m), and (1−C₂)/m tending to r.
+    The model's state space is a compact connected torus.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
   - declaration: C201.AppendixB.torusDurationClockCorrelation_eq_forward
     file: LeanPool/TwoHarmonicPrice/NativeTorusWindowFrontier.lean
-  - declaration: C201.AppendixB.GeneratorLaw.torus
-    file: LeanPool/TwoHarmonicPrice/NativePriceAppendixB.lean
   - declaration: C201.AppendixB.GeneratorLaw.weighted
     file: LeanPool/TwoHarmonicPrice/NativePriceLower.lean
   - declaration: C201.AppendixB.GeneratorLaw.entropy
@@ -130,8 +129,8 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    A Codex reviewer independent of the proof author compared the complete selected
-    scope against the exact v1.1 manuscript and passed the source-fidelity review.
+    The contributors report that a Codex reviewer independent of the proof author
+    compared the selected formal statements and model with the v1.1 manuscript.
 alignment:
   namespace: C201.AppendixB
   statements:

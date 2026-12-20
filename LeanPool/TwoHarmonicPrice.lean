@@ -15,9 +15,9 @@ Source: url:https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd
 Authors: Mark Gladden, AbPh contributors
 Status: verified
 Main declarations: `C201.AppendixB.torusDurationClockCorrelation_eq_forward`,
-  `C201.AppendixB.GeneratorLaw.torus`, `C201.AppendixB.GeneratorLaw.weighted`,
-  `C201.AppendixB.GeneratorLaw.entropy`, `C201.AppendixB.GeneratorLaw.epigraph`,
-  `C201.AppendixB.compatible_liminf`, `C201.AppendixB.appendixB_sharp_price`
+  `C201.AppendixB.GeneratorLaw.weighted`, `C201.AppendixB.GeneratorLaw.entropy`,
+  `C201.AppendixB.GeneratorLaw.epigraph`, `C201.AppendixB.compatible_liminf`,
+  `C201.AppendixB.appendixB_sharp_price`
 Tags: stochastic-analysis, stationary-diffusions, entropy-production, mathematical-physics
 MSC: 60J60, 60H10, 82C31
 -/

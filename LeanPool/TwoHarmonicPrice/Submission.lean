@@ -27,13 +27,6 @@ public theorem problem_torusDurationClockCorrelation_eq_forward :
           n (fun tp => torusVisibleDisplacement period vis tp.2) :=
   _root_.C201.AppendixB.torusDurationClockCorrelation_eq_forward
 
-/-- The state space is the compact connected product of the actual circles. -/
-public theorem problem_torus :
-    ∀ {Ω : Type*} [MeasurableSpace Ω] {d : ℕ} {p : State d}
-      {vis : Fin d} (_A : GeneratorLaw Ω p vis),
-      CompactSpace (LiftedPathTorus p) ∧ ConnectedSpace (LiftedPathTorus p) :=
-  _root_.C201.AppendixB.GeneratorLaw.torus
-
 /-- Equation (11), the signed full-path weighted displacement estimate in clock units. -/
 public theorem problem_weighted :
     ∀ {Ω : Type*} [_mΩ : MeasurableSpace Ω] {d : ℕ}
