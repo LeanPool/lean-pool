@@ -21,6 +21,7 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- Sum over the exterior of the smaller missing degree into the two core parts. -/
 def coreMinMissSum (R : V → V → Prop) (A B C : Finset V) : ℤ :=
   ∑ z ∈ C, min (deg (fun u v => ¬R u v) A z) (deg (fun u v => ¬R u v) B z)
 

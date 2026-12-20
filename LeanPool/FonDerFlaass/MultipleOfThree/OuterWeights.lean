@@ -65,6 +65,7 @@ private theorem affineEndpoint {V : Type} (S : Finset V) (D : ℤ) (hD : 0 < D)
     exact (not_lt_of_ge hprod) (mul_neg_of_pos_of_neg hD h)
 
 open scoped Classical in
+/-- The sum of weighted exterior point contributions and products of weights along pairs. -/
 def outerWeighted {V : Type} (S : Finset V) (D : ℤ) (c : V → ℤ)
     (B : V → V → ℤ) (w : V → ℤ) : ℤ :=
   D * (∑ i ∈ S, w i * c i) + ∑ i ∈ S, ∑ j ∈ S, w i * w j * B i j

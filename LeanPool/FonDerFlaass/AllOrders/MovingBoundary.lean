@@ -83,6 +83,7 @@ theorem moving_excess (S A : Finset V) (ha : A ⊆ S) (x y : V) (hk : k ≤ d) (
   ring
 
 open scoped Classical in
+/-- Data at the first rational crossing where a copied bipartite core has positive score. -/
 structure FirstCopy (G : V → V → Prop) (S : Finset V) (x y : V) (t : ℤ)
     (A B : Finset V) (k d : ℕ) : Prop where
   subA : A ⊆ S

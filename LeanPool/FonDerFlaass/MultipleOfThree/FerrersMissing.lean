@@ -20,6 +20,7 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- The earlier non-neighbours of `v` before the additional cutoff `c`. -/
 def fPrior (G : V → V → Prop) (A : Finset V) (idx : V → ℕ) (c : ℕ) (v : V) :
     Finset V := (fPrefix A idx (min c (idx v))).filter fun u => ¬adj G u v
 

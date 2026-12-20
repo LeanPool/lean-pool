@@ -20,11 +20,14 @@ variable {V : Type}
 
 
 open scoped Classical in
+/-- Existence of two disjoint parts inside `S` of sizes greater than `n` with positive core
+score. -/
 def hasCore (G : V → V → Prop) (S : Finset V) (n : ℤ) : Prop :=
   ∃ A B : Finset V, A ⊆ S ∧ B ⊆ S ∧ Disjoint A B ∧
     n < (A.card : ℤ) ∧ n < (B.card : ℤ) ∧ 0 < score G A B n
 
 open scoped Classical in
+/-- The pair `A, B` maximizes the core potential among disjoint admissible pairs in `S`. -/
 def bestCore (G : V → V → Prop) (S A B : Finset V) (n : ℤ) : Prop :=
   ∀ X Y : Finset V, X ⊆ S → Y ⊆ S → Disjoint X Y →
       n ≤ (X.card : ℤ) → n ≤ (Y.card : ℤ) → pot G X Y n ≤ pot G A B n

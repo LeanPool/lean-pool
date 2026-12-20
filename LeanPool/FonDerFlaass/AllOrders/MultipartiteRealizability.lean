@@ -736,6 +736,7 @@ def ferrersTri {a b c : ℕ} (r : Fin a → ℕ) (s : Fin b → ℕ) (u : Fin c 
   | _, _ => False
 
 open scoped Classical in
+/-- The numerical tag of a vertex in the disjoint sum of the three parts. -/
 def triTag {a b c : ℕ} : Fin a ⊕ (Fin b ⊕ Fin c) → Fin 3
   | .inl _ => 0
   | .inr (.inl _) => 1
@@ -926,6 +927,7 @@ private theorem ferrersTri_deg_C {a b c : ℕ} {r : Fin a → ℕ} {s : Fin b �
   rw [sum_bit_fin_ge a (u l) (hu l), sum_bit_filter]
 
 open scoped Classical in
+/-- The equivalence splitting `Fin N` at the boundaries specified by three part sizes. -/
 def equivSum3 {a b c N : ℕ} (h : a + b + c = N) :
     Fin N ≃ Fin a ⊕ (Fin b ⊕ Fin c) :=
   (finCongr h.symm).trans

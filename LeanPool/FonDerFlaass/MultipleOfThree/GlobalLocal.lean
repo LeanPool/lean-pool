@@ -20,11 +20,14 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- The induced relation has no isolated vertex and no vertex with two distinct out-neighbours.
+-/
 def globalGood (G : V → V → Prop) (e : Finset V) : Prop :=
   (∀ u ∈ e, ∃ v ∈ e, G u v ∨ G v u) ∧
   (∀ u ∈ e, ∀ v ∈ e, ∀ w ∈ e, G u v → G u w → v = w)
 
 open scoped Classical in
+/-- The three vertices are distinct and their set satisfies the Fon-Der-Flaass rule. -/
 def globalGoodOrd (G : V → V → Prop) (u v w : V) : Prop :=
   u ≠ v ∧ u ≠ w ∧ v ≠ w ∧ globalGood G {u, v, w}
 

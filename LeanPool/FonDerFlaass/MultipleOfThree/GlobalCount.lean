@@ -20,13 +20,16 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- The three-element subsets of `S` satisfying the Fon-Der-Flaass rule. -/
 def globalFDF (G : V → V → Prop) (S : Finset V) : Finset (Finset V) :=
   (S.powersetCard 3).filter (globalGood G)
 
 open scoped Classical in
+/-- Forget the order and repetitions in an ordered triple of vertices. -/
 def globalTripSet (x : V × V × V) : Finset V := {x.1, x.2.1, x.2.2}
 
 open scoped Classical in
+/-- The ordered triples from `S` that satisfy the Fon-Der-Flaass rule on distinct vertices. -/
 def globalOrd (G : V → V → Prop) (S : Finset V) : Finset (V × V × V) :=
   (S ×ˢ (S ×ˢ S)).filter (fun x => globalGoodOrd G x.1 x.2.1 x.2.2)
 

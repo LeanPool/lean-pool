@@ -20,14 +20,17 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- Count the missing edges of relation `R` across the two parts. -/
 def coreMiss (R : V → V → Prop) (A B : Finset V) : ℤ :=
   ∑ u ∈ A, ∑ v ∈ B, bit (¬ R u v)
 
 open scoped Classical in
+/-- The two endpoints lie on opposite sides of the core cut. -/
 def coreCut (A B : Finset V) (u v : V) : Prop :=
   (u ∈ A ∧ v ∈ B) ∨ (u ∈ B ∧ v ∈ A)
 
 open scoped Classical in
+/-- The relation of pairs that disagree with the desired complete bipartite core. -/
 def coreJ (R : V → V → Prop) (A B : Finset V) (u v : V) : Prop :=
   ((u ∈ A ∧ v ∈ A ∨ u ∈ B ∧ v ∈ B) ∧ R u v) ∨
     (coreCut A B u v ∧ ¬ R u v)

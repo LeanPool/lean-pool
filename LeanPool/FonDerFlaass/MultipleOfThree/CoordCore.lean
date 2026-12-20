@@ -35,6 +35,7 @@ theorem coord_conditional (V : Type) : coordConditional V := by
   exact coord_pot_bound A B C n r α β ha hb hC hr hα hβ htot
 
 open scoped Classical in
+/-- The directed finite-core inequality used in the divisible-order proof. -/
 def coordDirected (V : Type) : Prop :=
   ∀ (G : V → V → Prop) (A B : Finset V) (r : ℤ),
     oriented G → clean G → Disjoint A B → 2 ≤ r → r ≤ (A.card : ℤ) → r ≤ (B.card : ℤ) →

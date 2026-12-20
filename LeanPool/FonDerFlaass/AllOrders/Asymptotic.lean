@@ -71,6 +71,7 @@ theorem complement_density_of_exact_bound (N : ℕ) (G : Fin N → Fin N → Pro
   nlinarith only [hp, hc, hd, Nat.cast_nonneg (α := ℝ) N]
 
 open scoped Classical in
+/-- A sufficient order threshold for the complementary density estimate with error `ε`. -/
 def asymptoticThreshold (ε : ℝ) : ℕ := 2 + ⌈2 / (3 * ε)⌉₊
 
 open scoped Classical in

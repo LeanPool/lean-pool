@@ -158,6 +158,7 @@ private theorem budget_row (R : V → V → Prop) (C : Finset V) (P : V → Prop
     linarith only [h, h2, mul_lt_mul_of_pos_left he' (mul_pos hq hn)]
 
 open scoped Classical in
+/-- The equality condition for the shifted discharging bound on one exterior pair. -/
 def ShortEdgeTight (R : V → V → Prop) (A B C : Finset V)
     (t α β q : ℤ) (i j : V) : Prop :=
   let P := outerType R A B

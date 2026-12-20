@@ -24,8 +24,10 @@ on the shadow and the degree dispersion is proved separately.
 
 namespace FonDerFlaassV2.ShiftedFinite
 
+/-- The uncorrected cubic lower bound for the shifted directed penalty. -/
 def base (r : ℤ) : ℤ := r * (r - 1) * (2 * r - 1) / 3
 
+/-- The minimum of the three local corrections for a side of size `x` and error count `f`. -/
 def phi (x f : ℤ) : ℤ := min (f * (f + 1)) (min (2 * x * f) (x * f + f * f / x))
 
 /-- Check consecutive integers without building an intermediate list. -/
@@ -33,6 +35,7 @@ def allCount (lo : ℤ) (test : ℤ → Bool) : ℕ → Bool
   | 0 => true
   | n + 1 => test (lo + n) && allCount lo test n
 
+/-- Check a Boolean predicate on the closed integer interval from `lo` to `hi`. -/
 def allFrom (lo hi : ℤ) (test : ℤ → Bool) : Bool :=
   allCount lo test (hi + 1 - lo).toNat
 
@@ -61,6 +64,8 @@ def tangent (n δ2 : ℤ) : ℤ :=
   let l := max 0 (δ2 / (2 * n))
   l * (δ2 - n * (l + 1))
 
+/-- Check the final comparison of the shifted shadow upper bound with the directed lower bound.
+-/
 def endPoint (s r α β c t e m X Y a b cap z d0 L : ℤ) : Bool :=
   let PA := phi X a
   let PB := phi Y b
@@ -70,6 +75,7 @@ def endPoint (s r α β c t e m X Y a b cap z d0 L : ℤ) : Bool :=
   decide (U < D + 2 ∨ (s = 2 ∧ r = 5 ∧ α = 3 ∧ a = 5 ∧ b = 1 ∧ m = 0 ∧ c ≤ 2) ∨
       (s = 2 ∧ r = 8 ∧ α = 5 ∧ a = 6 ∧ b = 6 ∧ m = 0 ∧ c = 0))
 
+/-- Check all remaining exterior error counts for a fixed core error parameter `k`. -/
 def checkK (s r α β c t e k X Y cap z d0 δ2 n : ℤ) : Bool :=
   let blo := d0 - (3 * r - s - 2) * k
   let dlo := max blo (2 * c * k + tangent n δ2)
@@ -80,6 +86,7 @@ def checkK (s r α β c t e k X Y cap z d0 δ2 n : ℤ) : Bool :=
       (endPoint s r α β c t e m X Y k (e - k - m) cap z d0 L &&
        endPoint s r α β c t e m X Y (e - k - m) k cap z d0 L)
 
+/-- Check the permitted core error parameters for one exterior size `c`. -/
 def checkC (s r α β c e k0 cap z d0 δ cap2 X Y : ℤ) : Bool :=
   let n := 3 * r - s + 3 * c
   let δ2 := 2 * δ + c * (2 * s + 1 - c)
@@ -93,6 +100,7 @@ def uniformLower (s r δ k0 cmax : ℤ) : ℤ :=
   let l := max 0 (δ / (3 * r - s))
   l * (2 * δ - (3 * r - s) * (l + 1)) + min 0 (cmax * (2 * k0 + l * (2 * s - 2 - 3 * l - cmax)))
 
+/-- Check the shifted finite-core comparison for fixed part excesses and error count. -/
 def checkE (s r α β e : ℤ) : Bool :=
   let G := (r - s) * α * β + s * (s - 1)
   let cap := G - (r - s) * e
@@ -111,6 +119,7 @@ def checkE (s r α β e : ℤ) : Bool :=
         let cmin := if s = 2 ∧ α = 1 then (1 : ℤ) else 0
         allFrom cmin cmax fun c => checkC s r α β c e k0 cap z d0 δ cap2 X (α + d)
 
+/-- Check the shifted finite-core comparison across the part splits and errors at scale `r`. -/
 def checkR (s r : ℤ) : Bool :=
   allFrom 1 ((r + s) / 2) fun α =>
     let β := r + s - α

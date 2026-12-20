@@ -20,6 +20,7 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- Sum a function over all ordered triples from `S`. -/
 def globalSum3 (S : Finset V) (f : V → V → V → ℤ) : ℤ :=
   ∑ u ∈ S, ∑ v ∈ S, ∑ w ∈ S, f u v w
 

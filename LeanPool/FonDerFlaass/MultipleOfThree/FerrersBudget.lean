@@ -59,10 +59,12 @@ theorem ferrers_slack_budget (r u : ℕ) (x : ℤ) :
 
 
 open scoped Classical in
+/-- The out-neighbours of `a` that belong to `B`. -/
 def fTrueOut (G : V → V → Prop) (B : Finset V) (a : V) : Finset V :=
   B.filter (G a)
 
 open scoped Classical in
+/-- The vertices of `A` not adjacent to `u`. -/
 def fNonAdj (G : V → V → Prop) (A : Finset V) (u : V) : Finset V :=
   A.filter fun v => ¬adj G u v
 

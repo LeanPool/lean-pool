@@ -23,6 +23,8 @@ variable {V : Type}
 variable {W : Type}
 
 open scoped Classical in
+/-- Lift a graph to a product of its vertices with copy indices by using only the base vertices.
+-/
 def coordLift (G : V → V → Prop) (x y : V × W) : Prop := G x.1 y.1
 
 open scoped Classical in

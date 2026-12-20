@@ -22,6 +22,7 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- The index of a member of `A` under its given enumeration, with default zero outside `A`. -/
 def globalIdx (A : Finset V) (e : Fin A.card ≃ ↥A) (a : V) : ℕ :=
   if ha : a ∈ A then (e.symm ⟨a, ha⟩).val else 0
 

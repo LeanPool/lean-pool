@@ -19,6 +19,7 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- The directed penalty and shadow correction terms compared in the cloning argument. -/
 def clonePotential (G : V → V → Prop) (A B : Finset V) (r : ℤ) : ℤ :=
   2 * qsum G (A ∪ B) r + 4 * (r - 1) * err G A B +
     2 * ((A.card : ℤ) - 2) * arcs G B + phi2 (adj G) B

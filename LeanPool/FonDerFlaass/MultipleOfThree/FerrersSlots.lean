@@ -20,6 +20,7 @@ noncomputable section
 namespace Fdf
 
 open scoped Classical in
+/-- Clip the available capacity above `x` to the interval from zero to `k`. -/
 def fslot (k c x : ℤ) : ℤ := max 0 (min k (c - x))
 
 open scoped Classical in

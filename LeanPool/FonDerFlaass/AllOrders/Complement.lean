@@ -18,6 +18,7 @@ noncomputable section
 namespace FonDerFlaassV2
 
 open scoped Classical in
+/-- The triples on `Fin N` that fail the Fon-Der-Flaass selection rule. -/
 def complement (N : ℕ) (G : Fin N → Fin N → Prop) : Finset (Finset (Fin N)) :=
   (univ.powersetCard 3).filter (fun e => ¬ Fdf.globalGood G e)
 

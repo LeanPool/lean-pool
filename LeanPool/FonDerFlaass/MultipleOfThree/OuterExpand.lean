@@ -20,27 +20,35 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- The number of vertices in `A` missing an edge from the exterior vertex `z`. -/
 def outerMiss (R : V → V → Prop) (A : Finset V) (z : V) : ℤ :=
   (A.card : ℤ) - deg R A z
 
 open scoped Classical in
+/-- Count the vertices where two exterior vertices have different adjacency into `U`. -/
 def outerDiff (R : V → V → Prop) (U : Finset V) (z w : V) : ℤ :=
   ∑ v ∈ U, bit (¬ (R z v ↔ R w v))
 
 open scoped Classical in
+/-- The exterior pair contribution obtained from the adjacency difference and the pair relation.
+-/
 def outerPair (R : V → V → Prop) (U : Finset V) (n r : ℤ) (z w : V) : ℤ :=
   if R z w then n + r - outerDiff R U z w else outerDiff R U z w
 
 open scoped Classical in
+/-- The exterior point contribution from weighted missing degrees and their squared difference.
+-/
 def outerPoint (R : V → V → Prop) (A B : Finset V) (n α β : ℤ) (z : V) : ℤ :=
   (n + α - β) * outerMiss R A z + (n - α + β) * outerMiss R B z-
     (outerMiss R A z - outerMiss R B z) ^ 2
 
 open scoped Classical in
+/-- The shadow functional written for the exterior bound. -/
 def outerU3 (R : V → V → Prop) (S : Finset V) (n : ℤ) : ℤ :=
   3 * squares R S - 3 * n * arcs R S - 2 * tri6 R S - 6 * n ^ 3
 
 open scoped Classical in
+/-- The relation on the two designated parts has every cross edge and no internal edges. -/
 def outerPerfectAB (R : V → V → Prop) (A B : Finset V) : Prop :=
   (∀ u ∈ A, ∀ v ∈ A, ¬R u v) ∧
     (∀ u ∈ B, ∀ v ∈ B, ¬R u v) ∧

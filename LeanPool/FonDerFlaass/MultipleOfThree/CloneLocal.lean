@@ -19,10 +19,13 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- Replace the labels of the two selected subsets by their respective representative vertices.
+-/
 def clonePatch (f : V → V) (U W : Finset V) (a b : V) (x : V) : V :=
   if x ∈ U then a else if x ∈ W then b else f x
 
 open scoped Classical in
+/-- Pull back the relation through a map sending each copy to its label. -/
 def cloneLift (G : V → V → Prop) (f : V → V) (x y : V) : Prop := G (f x) (f y)
 
 open scoped Classical in
@@ -53,11 +56,14 @@ theorem clone_sum_patch (f : V → V) (S U W : Finset V) (a b : V)
   ring
 
 open scoped Classical in
+/-- The out-degree at `z` with the outside labels and with multiplicities `u` and `v`. -/
 def cloneD (G : V → V → Prop) (f : V → V) (O : Finset V)
     (a b : V) (u v : ℤ) (z : V) : ℤ :=
   (∑ y ∈ O, bit (G z (f y))) + u * bit (G z a) + v * bit (G z b)
 
 open scoped Classical in
+/-- The total directed penalty computed from the out-degrees after assigning the two
+multiplicities. -/
 def cloneQ (G : V → V → Prop) (f : V → V) (O : Finset V)
     (r : ℤ) (a b : V) (u v : ℤ) : ℤ :=
   (∑ x ∈ O, cost r (cloneD G f O a b u v (f x))) +
@@ -80,6 +86,7 @@ theorem clone_qsum_eq (G : V → V → Prop) (f : V → V) (S U W : Finset V)
       (fun z => cost r (cloneD G f (S \ (U ∪ W)) a b U.card W.card z))
 
 open scoped Classical in
+/-- Count outside vertices that send an arc to exactly one of the two representatives. -/
 def cloneSplit (G : V → V → Prop) (f : V → V) (O : Finset V) (a b : V) : ℤ :=
   ∑ x ∈ O, bit ((G (f x) a ∧ ¬ G (f x) b) ∨ (G (f x) b ∧ ¬ G (f x) a))
 

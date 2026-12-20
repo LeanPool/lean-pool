@@ -26,10 +26,13 @@ namespace FonDerFlaassV2
 variable {ι V : Type}
 
 open scoped Classical in
+/-- The base vertex of a fibre point after copying `x` in place of the first `k` copies of `y`.
+-/
 def movingLabel (x y : V) (k : ℕ) (z : V × ℕ) : V :=
   if z.2 < k then coordCopy x y z.1 else z.1
 
 open scoped Classical in
+/-- The pullback orientation on fibres during the transfer of copies from `y` to `x`. -/
 def movingGraph (G : V → V → Prop) (x y : V) (k : ℕ) (u v : V × ℕ) : Prop :=
   G (movingLabel x y k u) (movingLabel x y k v)
 

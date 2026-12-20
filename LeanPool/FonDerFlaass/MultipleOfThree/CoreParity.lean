@@ -20,6 +20,7 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- The indicator that an odd number of the three edge predicates holds. -/
 def coreOddBit (p q r : Prop) : ℤ := bit ((p ↔ ¬ q) ↔ ¬ r)
 
 open scoped Classical in
@@ -31,6 +32,7 @@ theorem coreOddBit_eq (p q r : Prop) :
     norm_num [coreOddBit, bit, hp, hq, hr]
 
 open scoped Classical in
+/-- The ordered sum of the odd-edge indicator on triples from the vertex set. -/
 def coreOdd6 (R : V → V → Prop) (S : Finset V) : ℤ :=
   ∑ u ∈ S, ∑ v ∈ S, ∑ w ∈ S, coreOddBit (R u v) (R u w) (R v w)
 

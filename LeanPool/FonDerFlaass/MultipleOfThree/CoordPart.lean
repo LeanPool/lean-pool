@@ -20,10 +20,13 @@ variable {V : Type}
 
 
 open scoped Classical in
+/-- The vertices of `S` not adjacent to `v`, which form its class in a complete multipartite
+shadow. -/
 def coordClass (G : V → V → Prop) (S : Finset V) (v : V) : Finset V :=
   S.filter fun u => ¬adj G v u
 
 open scoped Classical in
+/-- Quadratic cost of a part of size `t` in the multipartite calculation. -/
 def coordPartCost (n t : ℤ) : ℤ := (t - n) * (t - 2 * n)
 
 open scoped Classical in

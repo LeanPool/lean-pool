@@ -21,6 +21,7 @@ variable {V : Type}
 
 
 open scoped Classical in
+/-- Pull back an orientation along a vertex map used in a coordinate change. -/
 def coordRemap (G : V → V → Prop) (f : V → V) (x y : V) : Prop := G (f x) (f y)
 
 open scoped Classical in
@@ -28,14 +29,17 @@ theorem coord_remap_oriented {G : V → V → Prop} (ho : oriented G) (f : V →
     oriented (coordRemap G f) := ⟨fun x => ho.1 (f x), fun x y => ho.2 (f x) (f y)⟩
 
 open scoped Classical in
+/-- The product of the three edge indicators for one ordered triple. -/
 def coordTri (R : V → V → Prop) (x y z : V) : ℤ :=
   bit (R x y) * bit (R x z) * bit (R y z)
 
 open scoped Classical in
+/-- The ordered triangle sum through vertex `z` with the other two vertices in `O`. -/
 def coordTriAt (R : V → V → Prop) (O : Finset V) (z : V) : ℤ :=
   ∑ x ∈ O, ∑ y ∈ O, coordTri R x y z
 
 open scoped Classical in
+/-- Contribution of one additional vertex to the shadow estimate over `O`. -/
 def coordContribution (G : V → V → Prop) (O : Finset V) (n : ℤ) (z : V) : ℤ :=
   3 * (deg (adj G) O z) ^ 2 - 6 * n * deg (adj G) O z - 6 * coordTriAt (adj G) O z
 

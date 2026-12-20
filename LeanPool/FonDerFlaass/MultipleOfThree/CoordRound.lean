@@ -22,6 +22,7 @@ variable {V : Type}
 variable {W : Type}
 
 open scoped Classical in
+/-- Membership in `A` is constant along every fibre indexed by `R` over `T`. -/
 def coordFixed (R : Finset V) (T : Finset W) (A : Finset (V × W)) : Prop :=
   ∀ v ∈ R, ∀ t ∈ T, ∀ t' ∈ T, (v, t) ∈ A ↔ (v, t') ∈ A
 

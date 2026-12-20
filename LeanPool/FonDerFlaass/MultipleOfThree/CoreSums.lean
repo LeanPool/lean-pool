@@ -20,10 +20,12 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- Sum an integer kernel over ordered pairs from `A` and `B`. -/
 def corePairSum (F : V → V → ℤ) (A B : Finset V) : ℤ :=
   ∑ x ∈ A, ∑ y ∈ B, F x y
 
 open scoped Classical in
+/-- Sum an integer kernel over ordered triples from `A`, `B` and `C`. -/
 def coreTripleSum (F : V → V → V → ℤ) (A B C : Finset V) : ℤ :=
   ∑ x ∈ A, ∑ y ∈ B, ∑ z ∈ C, F x y z
 

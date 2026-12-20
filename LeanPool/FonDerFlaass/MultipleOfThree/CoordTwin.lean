@@ -21,13 +21,17 @@ variable {V : Type}
 
 
 open scoped Classical in
+/-- Every pair of nonadjacent vertices of `S` has the same neighbours in `S`. -/
 def coordFlat (G : V → V → Prop) (S : Finset V) : Prop :=
   ∀ x ∈ S, ∀ y ∈ S, ¬adj G x y → (∀ z ∈ S, (adj G x z ↔ adj G y z))
 
 open scoped Classical in
+/-- Send `y` to the vertex `x` whose incident edges it copies and fix all other labels. -/
 def coordCopy (x y v : V) : V := if v = y then x else v
 
 open scoped Classical in
+/-- The shadow functional for two additional labels, including their individual contributions.
+-/
 def coordTwo (G : V → V → Prop) (O : Finset V) (n : ℤ) (a b : V) : ℤ :=
   3 * (∑ z ∈ O, (deg (adj G) O z + (bit (adj G z a) + bit (adj G z b))) ^ 2)
     - 6 * n * arcs G O - 2 * tri6 (adj G) O - 6 * n ^ 3 +

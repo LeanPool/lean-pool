@@ -19,11 +19,15 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- Evaluate an integer vertex function on the outside labels with two additional weighted
+labels. -/
 def cloneLin (O : Finset V) (f : V → V)
     (a b : V) (u v : ℤ) (p : V → ℤ) : ℤ :=
   (∑ x ∈ O, p (f x)) + u * p a + v * p b
 
 open scoped Classical in
+/-- Sum a three-vertex kernel against the outside labels and two weighted labels in each
+coordinate. -/
 def cloneTri (O : Finset V) (f : V → V) (a b : V) (u v : ℤ)
     (K : V → V → V → ℤ) : ℤ :=
   cloneLin O f a b u v fun x =>
@@ -66,6 +70,7 @@ theorem clone_tri_diff (O : Finset V) (f : V → V) (a b : V) (u v : ℤ)
   ring
 
 open scoped Classical in
+/-- The degree-square and triangle kernel for the shadow contribution under cloning. -/
 def cloneK (R : V → V → Prop) (x y z : V) : ℤ :=
   2 * (bit (R x y) * bit (R x z) + bit (R y x) * bit (R y z) + bit (R z x) * bit (R z y)) -
     3 * (bit (R x y) * bit (R x z) * bit (R y z))

@@ -19,21 +19,26 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- The nonnegative shortfall of out-degree `h` from threshold `j`. -/
 def fdef (j h : ℤ) : ℤ := max 0 (j - h)
 
 open scoped Classical in
+/-- The total out-degree shortfall at threshold `j` over the induced graph on `S`. -/
 def fT (G : V → V → Prop) (S : Finset V) (j : ℤ) : ℤ :=
   ∑ x ∈ S, fdef j (deg G S x)
 
 open scoped Classical in
+/-- The number of vertices in `B` not adjacent to `a`. -/
 def fMiss (G : V → V → Prop) (B : Finset V) (a : V) : ℤ :=
   ∑ b ∈ B, bit (¬ adj G a b)
 
 open scoped Classical in
+/-- Count incoming arcs to `b` and nonadjacent vertices among the vertices of `X`. -/
 def fIn (G : V → V → Prop) (X : Finset V) (b : V) : ℤ :=
   ∑ a ∈ X, (bit (G a b) + bit (¬ adj G a b))
 
 open scoped Classical in
+/-- Count the first `k` increments of a starting degree that remain below the threshold. -/
 def fInternalLoss (j x : ℤ) (k : ℕ) : ℤ :=
   ∑ l ∈ range k, bit (x + (l : ℤ) < j)
 

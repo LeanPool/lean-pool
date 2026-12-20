@@ -75,6 +75,7 @@ theorem coord_score_move {G R : V → V → Prop} (hg : oriented G) (hr : orient
   omega
 
 open scoped Classical in
+/-- The conditional core estimate for an oriented graph that has a positive bipartite core. -/
 def coordConditional (V : Type) : Prop :=
   ∀ (G : V → V → Prop) (S : Finset V) (n : ℤ), oriented G → (S.card : ℤ) = 3 * n →
     hasCore G S n → ∃ A B : Finset V, A ⊆ S ∧ B ⊆ S ∧ Disjoint A B ∧

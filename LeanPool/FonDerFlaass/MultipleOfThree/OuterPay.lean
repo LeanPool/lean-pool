@@ -20,6 +20,7 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- Sum an exterior three-vertex contribution over all ordered triples in `S`. -/
 def outerTriple (S : Finset V) (f : V → V → V → ℤ) : ℤ :=
   ∑ u ∈ S, ∑ v ∈ S, ∑ w ∈ S, f u v w
 
@@ -51,10 +52,13 @@ private theorem outerTriple_le (S : Finset V) (f g : V → V → V → ℤ)
     Finset.sum_le_sum fun v hv => Finset.sum_le_sum fun w hw => h u hu v hv w hw
 
 open scoped Classical in
+/-- The pair has opposite types and does not contribute an edge of the exterior relation. -/
 def outerCrossFree (R : V → V → Prop) (P : V → Prop) (u w : V) : Prop :=
   ¬(P u ↔ P w) ∧ ¬ R u w
 
 open scoped Classical in
+/-- The first two vertices form an edge of the same selected type opposite to the third vertex's
+type. -/
 def outerDemand (R : V → V → Prop) (P Sel : V → Prop) (u v w : V) : Prop :=
   Sel u ∧ Sel v ∧ (P u ↔ P v) ∧ ¬(P u ↔ P w) ∧ R u v
 

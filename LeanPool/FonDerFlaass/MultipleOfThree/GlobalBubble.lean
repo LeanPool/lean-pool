@@ -19,14 +19,17 @@ noncomputable section
 namespace Fdf
 
 open scoped Classical in
+/-- Count true entries strictly before position `j` in the indexed sequence. -/
 def globalX {n : ℕ} (one : Fin n → Prop) (j : ℕ) : ℕ :=
   ∑ i : Fin n, if i.val < j ∧ one i then 1 else 0
 
 open scoped Classical in
+/-- Count false entries at or after position `j` in the indexed sequence. -/
 def globalP {n : ℕ} (one : Fin n → Prop) (j : ℕ) : ℕ :=
   ∑ i : Fin n, if j ≤ i.val ∧ ¬ one i then 1 else 0
 
 open scoped Classical in
+/-- Count false entries strictly after position `i` in the indexed sequence. -/
 def globalL {n : ℕ} (one : Fin n → Prop) (i : Fin n) : ℕ :=
   globalP one (i.val + 1)
 

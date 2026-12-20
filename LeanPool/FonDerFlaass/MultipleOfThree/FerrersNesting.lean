@@ -19,14 +19,17 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- The completed out-neighbourhood obtained by including the missing shadow edges to `B`. -/
 def fFill (G : V → V → Prop) (B : Finset V) (u : V) : Finset V :=
   B.filter fun b => G u b ∨ ¬ adj G u b
 
 open scoped Classical in
+/-- The missing shadow edges from `u` to vertices of `B`. -/
 def fGap (G : V → V → Prop) (B : Finset V) (u : V) : Finset V :=
   B.filter fun b => ¬ adj G u b
 
 open scoped Classical in
+/-- The intermediate vertices of `B` on two-arc paths from `u` to `v`. -/
 def fInv (G : V → V → Prop) (B : Finset V) (u v : V) : Finset V :=
   B.filter fun b => G u b ∧ G b v
 

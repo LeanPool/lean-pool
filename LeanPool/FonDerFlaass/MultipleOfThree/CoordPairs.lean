@@ -20,6 +20,7 @@ variable {V : Type}
 
 
 open scoped Classical in
+/-- Count the undirected adjacencies from vertices of `A` to vertices of `B`. -/
 def links (G : V → V → Prop) (A B : Finset V) : ℤ :=
   ∑ u ∈ A, deg (adj G) B u
 

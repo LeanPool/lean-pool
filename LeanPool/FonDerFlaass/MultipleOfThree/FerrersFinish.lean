@@ -42,6 +42,7 @@ theorem ferrers_finish (G : V → V → Prop) (A B : Finset V) (r : ℕ)
 
 
 open scoped Classical in
+/-- The vertices whose index is below the prefix boundary. -/
 def fPrefix (A : Finset V) (idx : V → ℕ) (j : ℕ) : Finset V :=
   A.filter fun a => idx a < j
 

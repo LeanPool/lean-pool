@@ -21,26 +21,33 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- Count the vertices of `C` whose type differs from the type of `u`. -/
 def outerOpp (C : Finset V) (P : V → Prop) (u : V) : ℤ :=
   ∑ v ∈ C, bit (¬ (P u ↔ P v))
 
 open scoped Classical in
+/-- Select an exterior vertex if its opposite-type count exceeds its local penalty. -/
 def outerChosen (C : Finset V) (P : V → Prop) (c : V → ℤ) (u : V) : Prop :=
   c u < outerOpp C P u
 
 open scoped Classical in
+/-- The discharging weight of a selected vertex, with zero weight on the other vertices. -/
 def outerLamb (n r : ℤ) (S : V → Prop) (s : V → ℤ) (u : V) : ℤ :=
   if S u then outerWeight n r (s u) else 0
 
 open scoped Classical in
+/-- The additional pair contribution from an unselected vertex paired with the opposite type. -/
 def outerExtra (P S : V → Prop) (s : V → ℤ) (u v : V) : ℤ :=
   if S u then 0 else bit (¬ (P u ↔ P v)) * s u
 
 open scoped Classical in
+/-- The signed indicator of an edge, positive on equal types and negative on opposite types. -/
 def outerBias (R : V → V → Prop) (P : V → Prop) (u v : V) : ℤ :=
   (if (P u ↔ P v) then 1 else - 1) * bit (R u v)
 
 open scoped Classical in
+/-- The opposite-type count charged to an edge between two selected vertices of the same type.
+-/
 def outerSameBill (R : V → V → Prop) (C : Finset V) (P S : V → Prop)
     (u v : V) : ℤ :=
   if S u ∧ S v ∧ (P u ↔ P v) ∧ R u v then outerOpp C P u else 0

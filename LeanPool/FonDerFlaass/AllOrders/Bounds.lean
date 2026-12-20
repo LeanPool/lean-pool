@@ -19,10 +19,13 @@ noncomputable section
 namespace FonDerFlaassV2
 
 open scoped Classical in
+/-- The Finset of Fon-Der-Flaass triples of the oriented graph on `Fin N`. -/
 def FDF (N : ℕ) (G : Fin N → Fin N → Prop) : Finset (Finset (Fin N)) :=
   Fdf.globalFDF G univ
 
 open scoped Classical in
+/-- Twice the optimum number of Fon-Der-Flaass triples, written by residue class modulo three.
+-/
 def fdfExactBound2 (N : ℕ) : ℕ :=
   let n := N / 3
   match N % 3 with
@@ -31,9 +34,11 @@ def fdfExactBound2 (N : ℕ) : ℕ :=
   | _ => n * (n + 1) * (5 * n + 2)
 
 open scoped Classical in
+/-- The optimum number of Fon-Der-Flaass triples at order `N`. -/
 def fdfExactBound (N : ℕ) : ℕ := fdfExactBound2 N / 2
 
 open scoped Classical in
+/-- The number of triples in the complement of an extremal Fon-Der-Flaass family. -/
 def turan34ExactLowerBound (N : ℕ) : ℕ := N.choose 3 - fdfExactBound N
 
 @[simp] theorem fdfExactBound2_mul3 (n : ℕ) :

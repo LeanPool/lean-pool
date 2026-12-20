@@ -13,15 +13,21 @@ public import LeanPool.FonDerFlaass.MultipleOfThree.SmallCheck
 
 namespace Fdf
 
+/-- The polynomial comparison for a negative shadow contribution on the whole cell. -/
 def smallF0 (r α e k : ℤ) : ℤ := smallHPoly r α e k
+/-- The cap-minus-lower-bound comparison on a small-core cell. -/
 def smallF1 (r α e k : ℤ) : ℤ := smallHCap r α e - smallQMin r α e k
+/-- The polynomial-upper-minus-lower-bound comparison on a small-core cell. -/
 def smallF2 (r α e k : ℤ) : ℤ := smallHPoly r α e k - smallQMin r α e k
 
+/-- Test whether one of the three comparisons is nonpositive at both endpoints of a cell. -/
 def smallPiece (r α e lo hi : ℤ) : Bool := decide (
   smallF0 r α e lo ≤ 0 ∧ smallF0 r α e hi ≤ 0 ∨
   smallF1 r α e lo ≤ 0 ∧ smallF1 r α e hi ≤ 0 ∨
   smallF2 r α e lo ≤ 0 ∧ smallF2 r α e hi ≤ 0)
 
+/-- Check the side allowance and endpoint inequalities for a fixed part split and error count.
+-/
 def smallCellFast (r α e : ℕ) : Bool :=
   let lo := smallLo r α e
   let hi := e / 2
@@ -30,6 +36,7 @@ def smallCellFast (r α e : ℕ) : Bool :=
       smallPiece r α e lo hi
   else true
 
+/-- Check the finite small-core inequalities across every admissible part split at scale `r`. -/
 def smallRFast (r : ℕ) : Bool :=
   (List.range (r / 2)).all fun i =>
     let α := i + 1

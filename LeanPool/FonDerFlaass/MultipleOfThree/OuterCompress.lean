@@ -19,6 +19,7 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- The vertices of the core part `A` missing an edge from the exterior vertex `z`. -/
 def outerMissingSet (R : V → V → Prop) (A : Finset V) (z : V) : Finset V :=
   A.filter fun u => ¬ R z u
 
@@ -51,18 +52,23 @@ theorem outerMiss_le (R : V → V → Prop) (A : Finset V) (z : V) :
   exact_mod_cast Finset.card_le_card (outerMissingSet_sub R A z)
 
 open scoped Classical in
+/-- Classify an exterior vertex by whether it has at most as many missing edges into `B` as into
+`A`. -/
 def outerType (R : V → V → Prop) (A B : Finset V) (z : V) : Prop :=
   outerMiss R B z ≤ outerMiss R A z
 
 open scoped Classical in
+/-- The absolute difference of the two missing degrees of an exterior vertex. -/
 def outerSize (R : V → V → Prop) (A B : Finset V) (z : V) : ℤ :=
   |outerMiss R A z - outerMiss R B z|
 
 open scoped Classical in
+/-- The smaller of the missing degrees into the two core parts. -/
 def outerSmall (R : V → V → Prop) (A B : Finset V) (z : V) : ℤ :=
   min (outerMiss R A z) (outerMiss R B z)
 
 open scoped Classical in
+/-- The size of the symmetric difference of two vertex sets. -/
 def outerDist (A B : Finset V) : ℤ :=
   ((A\B).card : ℤ) + ((B\A).card : ℤ)
 

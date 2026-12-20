@@ -33,6 +33,7 @@ inductive TripartiteClass where
   | third
 
 open scoped Classical in
+/-- The next part in the cyclic orientation of the three classes. -/
 @[simp] def successor : TripartiteClass → TripartiteClass
   | .first => .second
   | .second => .third
@@ -41,6 +42,7 @@ open scoped Classical in
 variable {N a b c : ℕ}
 
 open scoped Classical in
+/-- The class containing a vertex in the disjoint sum of the three parts. -/
 @[simp] def part : Fin a ⊕ (Fin b ⊕ Fin c) → TripartiteClass
   | .inl _ => .first
   | .inr (.inl _) => .second
@@ -143,6 +145,8 @@ theorem cyclic_card (e : Fin N ≃ Fin a ⊕ (Fin b ⊕ Fin c)) :
   ring
 
 open scoped Classical in
+/-- The canonical equivalence between `Fin N` and three parts whose sizes differ by at most one.
+-/
 def balancedSplit (N : ℕ) :
     Fin N ≃ Fin ((N + 2) / 3) ⊕ (Fin ((N + 1) / 3) ⊕ Fin (N / 3)) :=
   let a := (N + 2) / 3

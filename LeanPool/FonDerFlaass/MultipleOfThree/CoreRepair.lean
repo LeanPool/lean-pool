@@ -21,10 +21,13 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- Repair the relation on the core to a complete bipartite one and preserve the exterior edges.
+-/
 def coreFix (R : V → V → Prop) (A B : Finset V) (u v : V) : Prop :=
   if u ∈ A ∪ B ∧ v ∈ A ∪ B then coreCut A B u v else R u v
 
 open scoped Classical in
+/-- The shadow functional for comparing the original and repaired cores. -/
 def coreH6 (R : V → V → Prop) (S : Finset V) (n : ℤ) : ℤ :=
   6 * squares R S - 6 * n * arcs R S - 4 * tri6 R S - 12 * n ^ 3
 
@@ -224,6 +227,8 @@ theorem coreFix_arcs_sub {R : V → V → Prop} (hs : symm0 R)
   linarith only [he]
 
 open scoped Classical in
+/-- The signed change in the odd-edge indicator involving a repaired pair and an exterior
+vertex. -/
 def coreMixBit (R : V → V → Prop) (A B : Finset V) (u v z : V) : ℤ :=
   bit (coreJ R A B u v) *
     (if coreCut A B u v then (2 * bit (R u z ↔ ¬R v z) - 1)

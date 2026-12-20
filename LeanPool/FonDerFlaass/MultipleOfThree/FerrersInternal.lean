@@ -20,22 +20,27 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- The vertices strictly later than `a` in the given indexing. -/
 def fAhead (A : Finset V) (idx : V → ℕ) (a : V) : Finset V :=
   A.filter fun b => idx a < idx b
 
 open scoped Classical in
+/-- The vertices strictly earlier than `a` in the given indexing. -/
 def fBehind (A : Finset V) (idx : V → ℕ) (a : V) : Finset V :=
   A.filter fun b => idx b < idx a
 
 open scoped Classical in
+/-- Count the undirected neighbours of `a` that appear later in the given indexing. -/
 def fLate (G : V → V → Prop) (A : Finset V) (idx : V → ℕ) (a : V) : ℤ :=
   deg (adj G) (fAhead A idx a) a
 
 open scoped Classical in
+/-- Count the out-neighbours of `a` that appear later in the given indexing. -/
 def fLateOut (G : V → V → Prop) (A : Finset V) (idx : V → ℕ) (a : V) : ℤ :=
   deg G (fAhead A idx a) a
 
 open scoped Classical in
+/-- Count the out-neighbours of `a` that appear earlier in the given indexing. -/
 def fEarlyOut (G : V → V → Prop) (A : Finset V) (idx : V → ℕ) (a : V) : ℤ :=
   deg G (fBehind A idx a) a
 

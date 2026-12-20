@@ -13,6 +13,7 @@ public import LeanPool.FonDerFlaass.MultipleOfThree.Basic
 
 namespace Fdf
 
+/-- The smaller of twice the imbalance and the vertex weight cap. -/
 def outerWeight (n r s : ℤ) : ℤ := min (2 * s) (2 * n + r)
 
 theorem outerWeight_nonneg (n r s : ℤ) (hn : 0 ≤ n) (hr : 0 ≤ r)

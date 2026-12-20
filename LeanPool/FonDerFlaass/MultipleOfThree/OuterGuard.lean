@@ -20,6 +20,7 @@ namespace Fdf
 variable {V : Type}
 
 open scoped Classical in
+/-- The threshold `n` plus the degree difference ordered by the exterior type. -/
 def outerDelta (R : V → V → Prop) (A B : Finset V) (n : ℤ) (z : V) : ℤ :=
   if outerType R A B z then deg R A z - deg R B z + n
   else deg R B z - deg R A z + n

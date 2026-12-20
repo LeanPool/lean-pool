@@ -18,6 +18,8 @@ term on an opposite - sign edge pays for the larger exterior set.
 
 namespace FonDerFlaassV2
 
+/-- The ordinary small-exterior case and the three exceptional shapes in the shifted pair
+estimate. -/
 def shiftedShape (t α β q : ℤ) : Prop :=
   (q ≤ t) ∨ (α + β = 1 ∧ 4 ≤ t ∧ q = t + 2) ∨
     (α + β = 2 ∧ q = t + 1) ∨ (α = 1 ∧ β = 4 ∧ 2 ≤ t ∧ q = t + 2)

@@ -34,16 +34,16 @@ main_results:
   informal: >-
     At every order, an oriented graph without an induced directed four-cycle satisfies
     the exact doubled upper bound on the number of selected triples.
-  source_ref: Exact All-Order Theorem
+  source_ref: Exact bound at every order
 - declaration: FonDerFlaassV2.turan34_exact_sharp_all_N
   informal: A balanced cyclic tripartite orientation attains the complementary bound at every order.
-  source_ref: Exact Bounds and Attainment
+  source_ref: Attainment and blow-up optimality
 - declaration: FonDerFlaassV2.balanced_representation_of_multipartite_extremizer
   informal: >-
     Starting from a complete multipartite extremizer on at least seven vertices, at
     most two uniform single-vertex transfers produce a clean balanced tripartite
     orientation with the same family of labelled triples.
-  source_ref: Labelled-triple-preserving balanced representation
+  source_ref: Balanced representation
 tags:
 - extremal-combinatorics
 - oriented-graphs
