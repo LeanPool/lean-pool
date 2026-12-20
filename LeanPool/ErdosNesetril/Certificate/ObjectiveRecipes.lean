@@ -220,8 +220,8 @@ private theorem constant_value (hw : w ≠ 0) :
   rw [hh]
   exact density_singleEdge H w D hw
 
-/-- Evaluating the recipe gives exactly the objective in the normalized loss inequality. -/
 omit [DecidableEq V] in
+/-- Evaluating the recipe gives exactly the objective in the normalized loss inequality. -/
 theorem objectivePatternTerms_value (hw : w ≠ 0) :
     (objectivePatternTerms.map fun (p, c) => (c : ℝ) * tK p H w D).sum =
       objectiveExpansion H w D := by
@@ -236,9 +236,9 @@ theorem objectivePatternTerms_value (hw : w ≠ 0) :
   push_cast
   ring
 
+omit [DecidableEq V] in
 /-- The executable objective table is the sparse collection of the
 proved normalized loss expansion. -/
-omit [DecidableEq V] in
 theorem checkedObjective_value (table : Std.HashMap PatternKey ℚ) (h : checkedObjective = some
     table)
     (hw : w ≠ 0) :

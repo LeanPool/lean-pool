@@ -199,9 +199,9 @@ private theorem blockEntry_value (block : CertificateBlock) (root : TypeKey) [No
       rw [← hq]
       simp [naturalEntry, h]
 
+omit [DecidableEq V] in
 /-- Contracting the computed coefficients of a valid block is nonnegative
 on the host graph's density vector. -/
-omit [DecidableEq V] in
 theorem checkedBlock_nonneg (block : CertificateBlock) (table : CoefficientTable)
     (hb : checkedBlock allMaskCaches block = some table)
     (hD : 0 < D) (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) :

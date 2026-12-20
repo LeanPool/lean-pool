@@ -33,10 +33,10 @@ private theorem sum_signatures (i : Fin 4) (f : (Fin 4 → Bool) → ℝ) :
   exact Fintype.sum_equiv
     (Equiv.ofBijective pathSignature (by decide)) _ _ (fun _ => rfl)
 
+omit [DecidableEq V] in
 /-- Section 6, closing paths. Coordinates are b,c,a,d. Extensions adjacent
 to both a and c cancel from the two degree sums. Of the four signatures
 adjacent to a but not c, only {a,d} closes the induced five-cycle. -/
-omit [DecidableEq V] in
 theorem close_paths (hD : 0 < D) (hmax : H.maxDegree ≤ D)
     (hw : ∀ e, 0 ≤ w e) :
     pathExtensionDensity H w D (pathSignature 2) +
@@ -98,9 +98,9 @@ namespace EN.Stability
 variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
 
+omit [DecidableEq V] in
 /-- Section 6. The squared density of the marked path is bounded by the
 density of the marked five-cycle plus four times the exceptional mass. -/
-omit [DecidableEq V] in
 theorem pathDensity_sq_le_cycle (hD : 0 < D) (hmax : H.maxDegree ≤ D)
     (hw : ∀ e, 0 ≤ w e) (hne : w ≠ 0) :
     tK pathPattern H w D ^ 2 ≤ tK cyclePattern H w D + 4 * badPatternMass H w D := by
