@@ -217,7 +217,7 @@ private lemma card_triangles_pos_of_potential_le [Nonempty ι] (hsum : ∀ i, x 
       potential x y z (Fintype.card ι / (2 * #(triangles X Y Z) ^ η)) η (X, Y, Z)) :
     0 < #(triangles X' Y' Z') := by
   have hD := card_triangles_pos hxX hyY hzZ hsum
-  rw [card_pos, nonempty_iff_ne_empty]
+  rw [card_pos, ← ne_empty_iff_nonempty]
   intro hT
   rw [potential_eq_card_of_triangles_eq_empty hsum hη hT, potential_eq_mul_rpow hxX hyY hzZ] at h
   field_simp at h
