@@ -409,7 +409,7 @@ def FrontierAt (FF : Preservation.Frontier.Frame D hr Dm b j₀) (grade : Bool) 
 `F.G'.retained m H J` (the frame carries it indexed by `F.Gr`, which is that stage). -/
 def AYret (F : Frame D hr Dm b j₀) (hGr : F.Gr = F.G'.retained F.m F.H F.J) :
     ℝ → Vec 2 → ∀ v : CompIn (F.G'.retained F.m F.H F.J).comps, hr v.val.root :=
-  fun t x u => F.aY t x ⟨u.1, by rw [hGr]; exact u.2⟩
+  fun t x u => F.aY t x ⟨u.val, by rw [hGr]; exact u.property⟩
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
@@ -420,7 +420,7 @@ theorem readout_transport (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (
     (y : Vec 2) :
     frontierReadout P seedK freshK φ₀ G G' Gr m H J E η₀ aY v t y =
       frontierReadout P seedK freshK φ₀ G G' Gr' m H J E η₀
-        (fun t x u => aY t x ⟨u.1, by rw [h]; exact u.2⟩) v t y := by
+        (fun t x u => aY t x ⟨u.val, by rw [h]; exact u.property⟩) v t y := by
   subst h
   rfl
 
@@ -443,10 +443,10 @@ theorem frontierInner_bound (F : Frame D hr Dm b j₀) (law : BirthLaw)
     (hYcl : ∀ u, ∀ t ∈ Set.Icc F.tp F.tf,
       IsClassicalRep (Yw u t) (fun x => AYret F hGr t x u) (kc + 2 * F.p + 1))
     (hv : ∀ t ∈ Set.Icc F.tp F.tf, ∀ v u (γ : F.G'.fam.Γ v u)
-      (hu : u.1 ∈ (F.G'.retained F.m F.H F.J).comps),
+      (hu : u.val ∈ (F.G'.retained F.m F.H F.J).comps),
       (yom v u γ t).val (valueIndex2 (kc + 2 * F.p + Dm - 1)) =
         (F.G'.kernelOf F.P F.seedK F.freshK v u γ).op F.φ₀ hφ t
-          ((Yw ⟨u.1, hu⟩ t).val (valueIndex2 (kc + 2 * F.p + 1)))) :
+          ((Yw ⟨u.val, hu⟩ t).val (valueIndex2 (kc + 2 * F.p + 1)))) :
     HasFluxBound (ι := CompIn F.G.comps) (h := fun v => hr v.val.root) (kc + 2 * F.p)
       (Set.Icc F.tp F.tf) (D.κ (F.m - 1)) (rhoEnh D cr F.m) (F.G.mass law)
       (fun v t y => toFluxL
@@ -457,10 +457,10 @@ theorem frontierInner_bound (F : Frame D hr Dm b j₀) (law : BirthLaw)
   set FF := FrontierFrame F law kc cr θ₁ θ₂ Y0 Yw yom with hFF
   set aY' := AYret F hGr with haY
   have hret : ∀ u : CompIn F.G'.comps,
-      IsRetained F.m F.H F.J u.1 ↔ u.1 ∈ (F.G'.retained F.m F.H F.J).comps := by
+      IsRetained F.m F.H F.J u.val ↔ u.val ∈ (F.G'.retained F.m F.H F.J).comps := by
     intro u
     simp only [GenStage.retained, GenStage.restrict, Finset.mem_filter]
-    exact ⟨fun h => ⟨u.2, h⟩, fun h => h.2⟩
+    exact ⟨fun h => ⟨u.property, h⟩, fun h => h.2⟩
   have hid : ∀ v : CompIn FF.G'.comps, ∀ t ∈ Set.Icc FF.tp FF.tf,
       ∀ᵐ y ∂(volume.restrict AVenhance.unitCube),
         omittedFlux FF.G' FF.k (IsRetained FF.m FF.H FF.J) FF.yom v t y =

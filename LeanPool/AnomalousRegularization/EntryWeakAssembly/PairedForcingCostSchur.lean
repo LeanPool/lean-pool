@@ -309,7 +309,7 @@ theorem weakPaired_schur {plan : WeakEntryGluePlan} (hok : WeakEntryPairedPlanOK
         R.Kw x.Dm a b (weakPairedRegConstants R) (fun _ _ _ => r)
         (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
         (fun v u γ d => g.Gw.physCoeff v u γ d.val) (g.relabel v) (g.relabel u) ≤
-        Cp * Real.sqrt (weakMass x.D A.Nw A.Jw A.η₀ u.1 / weakMass x.D A.Nw A.Jw A.η₀ v.1) *
+        Cp * Real.sqrt (weakMass x.D A.Nw A.Jw A.η₀ u.val / weakMass x.D A.Nw A.Jw A.η₀ v.val) *
           ∑ γ : G.fam.Γ v u, (G.fam.identity v u γ).record.size := by
     unfold kernelSchurMatrix
     rw [weakEncoding_mass A.Nw A.Jw A.η₀ _ _ G g.Gw g.relabel g.encoding law hm u,
@@ -604,7 +604,7 @@ theorem pfc_schur {plan : WeakEntryGluePlan} (hok : WeakEntryPairedPlanOK plan)
         R.Kw x.Dm a b (cc) (fun _ _ _ => r)
         (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
         (fun v u γ d => g.Gw.physCoeff v u γ d.val) (g.relabel v) (g.relabel u) ≤
-        Cp * Real.sqrt (weakMass x.D A.Nw A.Jw A.η₀ u.1 / weakMass x.D A.Nw A.Jw A.η₀ v.1) *
+        Cp * Real.sqrt (weakMass x.D A.Nw A.Jw A.η₀ u.val / weakMass x.D A.Nw A.Jw A.η₀ v.val) *
           ∑ γ : G.fam.Γ v u, (G.fam.identity v u γ).record.size := by
     unfold kernelSchurMatrix
     rw [weakEncoding_mass A.Nw A.Jw A.η₀ _ _ G g.Gw g.relabel g.encoding law hm u,

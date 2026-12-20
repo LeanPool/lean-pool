@@ -345,7 +345,7 @@ theorem terminal_positive_combined : TerminalUniformProfileStatement
     let slotLifts := Classical.choice hpack.2.2.2.2.2
     have hπ (v : CompIn Gw.comps) : 0 < Gw.mass lawW v :=
       Construction.Preservation.Buffer.birth_compMass_pos (hDq.symm ▸ hq.1)
-        (hDΛ.symm ▸ hΛ128) lawW v.1
+        (hDΛ.symm ▸ hΛ128) lawW v.val
     have he (m : ℕ) : 0 < D.eps m := by
       change 0 < ocEpsilon D.q D.Λ m
       rw [hDq, hDΛ]
@@ -400,7 +400,7 @@ theorem terminal_positive_combined : TerminalUniformProfileStatement
     let V : TerminalPositiveChartCase (R := R) (C := C) P := {
       A := A, radius_pos := hpack.1, geometry := hpack.2.2.2.2.1, slotLift := slotLifts,
       sX := sXT, sZ := sZT, coeff := CcT,
-      sequence := fun slot => hlift.1 slot.1 slot.2,
+      sequence := fun slot => hlift.1 slot.val slot.property,
       t := t, f := aRep t, regular := hf.1, periodic := hf.2 }
     have hδbound : ocDStar D.q D.Λ M (D.κ M) (D.κ (M - 1)) ≤ Aδ * D.eps M := by
       simpa only [OCData.eps, hDq, hDΛ] using hδ Λ hδΛ M hM2 D.κ hband'
@@ -440,7 +440,7 @@ theorem terminal_positive_combined : TerminalUniformProfileStatement
       rw [hDq, hDΛ]
       exact (Scales.epsilon_basic hq.1 hΛ128).1
     have hz := terminal_zero_order_lift_eq Gw M dW sXT sZT cr CcT
-      (fun slot => hlift.1 slot.1 slot.2) (by rw [hDΛ]; omega)
+      (fun slot => hlift.1 slot.val slot.property) (by rw [hDΛ]; omega)
       (hDζ.symm ▸ hζ) hbandD hρ aRep t
     have hosc : compField (Gw.mass lawW) (termLiftedRep Gw M 0 dW cr CcT aRep t) -
         compField (Gw.mass lawW) (aRep t) = 0 := by rw [hz]; exact sub_self _

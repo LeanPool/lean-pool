@@ -157,22 +157,22 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
   (hr r)] in
 /-- **The finite readout preserves continuity in time.** -/
 theorem continuousOn_succReadout {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η : ℝ) {s : Set ℝ}
-    (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.1.root))
+    (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.val.root))
     (hu : ∀ c, ContinuousOn (u c) s) (v : CompIn S) :
     ContinuousOn (fun t => succReadout m E η K (fun c => u c t) v) s := by
   classical
   let f : CompIn S' → ℝ → TorusHk K (hr v.val.root) := fun c t =>
-    if heq : compParent m c.1 = v.val then
-      E ^ (η * (compWord m c.1).length) •
+    if heq : compParent m c.val = v.val then
+      E ^ (η * (compWord m c.val).length) •
         cast (congrArg (fun r => TorusHk K (hr r))
-          ((compParent_root m c.1).symm.trans (congrArg Comp.root heq))) (u c t)
+          ((compParent_root m c.val).symm.trans (congrArg Comp.root heq))) (u c t)
     else 0
   change ContinuousOn (fun t => ∑ c, f c t) s
   refine continuousOn_finsetSum _ fun c _ => ?_
-  by_cases h : compParent m c.1 = v.val
+  by_cases h : compParent m c.val = v.val
   · simp only [f, h, ↓reduceDIte]
-    exact (continuousOn_rootCast ((compParent_root m c.1).symm.trans (congrArg Comp.root h))
-      (u c) (hu c)).const_smul (E ^ (η * (compWord m c.1).length) : ℝ)
+    exact (continuousOn_rootCast ((compParent_root m c.val).symm.trans (congrArg Comp.root h))
+      (u c) (hu c)).const_smul (E ^ (η * (compWord m c.val).length) : ℝ)
   · simp only [f, h, ↓reduceDIte]
     exact continuousOn_const
 
@@ -720,7 +720,7 @@ def FineLiftOrderCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec
         IsClassicalRep (c.Y v' t) (fun x => aY t x v') Naux),
       (∀ v : CompIn c.G.comps, Measurable
         (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc c.tp c.tf} =>
-          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.1.1 z.1.2 v)) →
+          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.val.1 z.val.2 v)) →
       FrameFineLiftAt (c.frame CcT PZ aRep û hlift aZ aY hZ hY) c.law kI.c₀ K c.Ain C
 
 /-- **The lift step of the fine tail at the order `kf` in the common prefix form**; the constants
@@ -838,7 +838,7 @@ def FineLiftCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 �
         IsClassicalRep (c.Y v' t) (fun x => aY t x v') Naux),
       (∀ v : CompIn c.G.comps, Measurable
         (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc c.tp c.tf} =>
-          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.1.1 z.1.2 v)) →
+          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.val.1 z.val.2 v)) →
       FrameFineLiftAt (c.frame CcT PZ aRep û hlift aZ aY hZ hY) c.law kI.c₀
         (succDstar D₀ N p H + Lf) c.Ain C
 

@@ -511,13 +511,13 @@ local instance actualTaylorPriceEndpointFluxNativeModule (i : ι) (k : ℕ) :
 
 /-- All-moment Sobolev paths on a closed time window, centered at the spatial origin. -/
 abbrev PlaneWindowMomentCarrier (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [CompleteSpace E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
     (K : ℕ) (ϖ rstar ta tb : ℝ) :=
   PlaneTimeAllMomentCarrier (E := E) K ϖ rstar 0 (volume.restrict (Set.Icc ta tb))
 
 /-- The two-coordinate flux space for all-moment paths on a closed time window. -/
 abbrev PlaneWindowMomentFluxCarrier (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [CompleteSpace E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
     (K : ℕ) (ϖ rstar ta tb : ℝ) :=
   PlaneWindowMomentCarrier (PiLp 2 (fun _ : Fin 2 => E)) K ϖ rstar ta tb
 

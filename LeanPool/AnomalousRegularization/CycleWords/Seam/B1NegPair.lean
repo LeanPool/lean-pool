@@ -470,7 +470,7 @@ def SeamFutureFastStatement : Prop :=
   ∀ (κF : Fin (σ.Np + 1) → ι → ℕ) (Kout : ι → ℕ), (∀ x, Kout x ≤ σ.Kmax) →
   (∀ x, Kout x ≤ κF (Fin.last σ.Np) x) →
   (∀ (j : Fin σ.Np) x y (o : Finset.Icc 2 σ.D), (lettersF j).edge x y o ≠ [] →
-    κF j.succ x + o.1 ≤ κF j.castSucc y + 2) →
+    κF j.succ x + o.val ≤ κF j.castSucc y + 2) →
   (∀ (fF : ∀ x, PlaneHk Set.univ (κF 0 x) (h x))
     (uF : ∀ (j : Fin (σ.Np + 1)) (x : ι), ℝ → PlaneHk Set.univ (κF j x) (h x))
     (wF : ∀ (j : Fin (σ.Np + 1)) (x : ι), ℝ → PlaneHk Set.univ (κF j x + 1) (h x)),

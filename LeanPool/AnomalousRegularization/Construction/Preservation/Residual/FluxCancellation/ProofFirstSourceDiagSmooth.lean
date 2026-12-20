@@ -116,7 +116,7 @@ theorem fsDiagSmooth : FSDiagSmooth := by
   obtain ⟨h1, hj0, hL'⟩ := fsAlg_level_pos hin
   have hL : G.level = G'.level + 1 := by have := hi.level; omega
   have hnat : G'.IsNatural Mn.M := hin.successor.2.2.2.1
-  have hcp : ocCutoff D.α D.q D.Λ G'.level p.1 t ≠ 0 := by rw [← hnat.2.1 p t]; exact hp
+  have hcp : ocCutoff D.α D.q D.Λ G'.level p.val t ≠ 0 := by rw [← hnat.2.1 p t]; exact hp
   have hcc := EntryWeakProofs.weakData_cellScaleSq_pos D hi.base hi.profile hi.band G.level
   have hκ : 0 < D.κ (G.level - 1) := by
     have hh := EntryWeakProofs.weakData_kap_pos D hi.base hi.profile hi.band (G.level - 1)
@@ -127,13 +127,14 @@ theorem fsDiagSmooth : FSDiagSmooth := by
       (Construction.Stream.ocTauPP_pos hi.base)))).ne'
   have hctx := fsAlg_ctx_native hin p t x
   have hsymm : ((G'.fam.piece p).material t).symm x =
-      D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.1) x t :=
+      D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.val) x t :=
     congrFun (tc_material_symm hnat p t) x
   have hxY : D.flowOf (G'.level - 1) t
-      (D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.1) x t) (D.slotAnchor G'.level p.1) = x :=
+      (D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.val) x t)
+      (D.slotAnchor G'.level p.val) = x :=
     flowOf_inv D _ t _ x
   have key := fsd_child_push hi.base hi.profile hin.stream hi.bandwidth hin.start hL h1 hj0 hcc
-    W.diag hρ p.2 hk hcp hc (D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.1) x t) n
+    W.diag hρ p.property hk hcp hc (D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.val) x t) n
     (fun y => ℓ (T y v)) x'
   rw [hxY] at key
   unfold fsDiagLhs

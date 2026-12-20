@@ -143,7 +143,7 @@ theorem covTruncMeanBound_of_operator (diagonal : Bool)
   have hq : 1 < c.D.q := c.data.2.1 ▸ X.hq.1
   have hΛD : 128 ≤ c.D.Λ := c.data.2.2.1 ▸ hΛ
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq hΛD c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq hΛD c.lawW v.val
   have hf := P.hasFluxBound measurableSet_Icc hν hπ (mul_nonneg hC₁ hν.le) hgrad
   have hcost : (C₁ * c.D.κ (M - 1)) * (C₁ * c.normF / c.D.κ (M - 1)) =
       C₁ ^ 2 * c.normF := by field_simp [hν.ne']
@@ -490,7 +490,7 @@ theorem covTruncComm_of_stmts (hStream : StreamArrayContStatement) (hCont : Comm
     rw [hkey]
     exact Real.sqrt_pos.2 (mul_pos hν hh)
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD' c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD' c.lawW v.val
   have hε := Scales.epsilon_basic (m := M - 1) hq1 hΛD'
   have hδ : 0 < ocDelta c.D.α c.D.q := by
     rw [hDα, hDq]
@@ -803,17 +803,17 @@ theorem rootFluxDefect_eq_add (P : ProvParams) (κw κf : KernelSpec) (φ₀ : V
     (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (v' : CompIn G'.comps) (t : ℝ) (x : Vec 2) :
     rootFluxDefect P (fun _ => κw) (fun _ => κf) φ₀ G G' aZ v' t x =
-      filtFlux G' φ₀ κw (fun v u γ => u.1 ∈ G.comps ∧ IsSeedKernel P G' v u γ) (extAZ G G' aZ)
+      filtFlux G' φ₀ κw (fun v u γ => u.val ∈ G.comps ∧ IsSeedKernel P G' v u γ) (extAZ G G' aZ)
         v' t x +
-      filtFlux G' φ₀ κf (fun v u γ => u.1 ∈ G.comps ∧ ¬ IsSeedKernel P G' v u γ)
+      filtFlux G' φ₀ κf (fun v u γ => u.val ∈ G.comps ∧ ¬ IsSeedKernel P G' v u γ)
         (extAZ G G' aZ) v' t x := by
   unfold rootFluxDefect filtFlux
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun u _ => ?_
-  by_cases hu : u.1 ∈ G.comps
+  by_cases hu : u.val ∈ G.comps
   · simp only [hu, ↓reduceDIte]
     rw [← Finset.sum_add_distrib]
-    have he : extAZ G G' aZ u t = fun y => aZ t y ⟨u.1, hu⟩ :=
+    have he : extAZ G G' aZ u t = fun y => aZ t y ⟨u.val, hu⟩ :=
       funext fun y => by simp only [extAZ, hu, ↓reduceDIte]
     refine Finset.sum_congr rfl fun γ _ => ?_
     by_cases hs : IsSeedKernel P G' v' u γ
@@ -895,7 +895,7 @@ def fdConst (G' : GenStage D hr Dm b j₀) (φ₀ : Vec 2 → ℝ) (hφ : Integr
   q := κ.width / ρ
   hq0 := div_nonneg hwpos.le hρ.le
   hq1 := (div_le_one hρ).2 hwle
-  B := fun i j α d => G'.physCoeff i j α d.1
+  B := fun i j α d => G'.physCoeff i j α d.val
   hB_meas := fun i j α d => (hreg i j α d).1
   hB_smooth := fun i j α d => (hreg i j α d).2.1
   hB_per := fun i j α d => (hreg i j α d).2.2.1
@@ -946,10 +946,10 @@ theorem rootFlux_hasFluxBound [∀ r, Nontrivial (hr r)] (P : ProvParams) (φ₀
     (hreg : CoeffReg G' t₀ t₁ ρ k) (θw θf : ℝ) (hθw : 0 ≤ θw) (hθf : 0 ≤ θf)
     (hSw : SchurBound θw (kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm t₀ t₁
       (fun _ => 1) (fun _ _ _ => κw.width) (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
-      (filtCoeff G' (fun v u γ => u.1 ∈ G.comps ∧ IsSeedKernel P G' v u γ))))
+      (filtCoeff G' (fun v u γ => u.val ∈ G.comps ∧ IsSeedKernel P G' v u γ))))
     (hSf : SchurBound θf (kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm t₀ t₁
       (fun _ => 1) (fun _ _ _ => κf.width) (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
-      (filtCoeff G' (fun v u γ => u.1 ∈ G.comps ∧ ¬ IsSeedKernel P G' v u γ))))
+      (filtCoeff G' (fun v u γ => u.val ∈ G.comps ∧ ¬ IsSeedKernel P G' v u γ))))
     {K : ℕ} (hKw : k + (Dm - 2) + Lw ≤ K) (hKf : k + (Dm - 2) + Lf ≤ K)
     (V : ∀ j : CompIn G'.comps, ℝ → TorusHk (K + 1) (hr j.val.root))
     (hcl : ∀ j, ∀ t ∈ Set.Icc t₀ t₁, IsClassicalRep (V j t) (extAZ G G' aZ j t) (K + 1))
@@ -964,10 +964,10 @@ theorem rootFlux_hasFluxBound [∀ r, Nontrivial (hr r)] (P : ProvParams) (φ₀
       ((κw.width / ρ) ^ Lw * Mc φ₀ Lw k Dm * θw * E +
         (κf.width / ρ) ^ Lf * Mc φ₀ Lf k Dm * θf * E) := by
   have h1 := fdFilt_hasFluxBound (fdConst G' φ₀ hφ hd hnn hm hs t₀ t₁ ρ hρ k hD Lw κw haw hwposw
-    hwlew hreg) (fun v u γ => u.1 ∈ G.comps ∧ IsSeedKernel P G' v u γ) ht01 π hπ ν hν (fun _ => 1)
+    hwlew hreg) (fun v u γ => u.val ∈ G.comps ∧ IsSeedKernel P G' v u γ) ht01 π hπ ν hν (fun _ => 1)
     (fun _ _ => one_pos) θw hθw hSw hKw V (extAZ G G' aZ) hcl hmeas hint hE
   have h2 := fdFilt_hasFluxBound (fdConst G' φ₀ hφ hd hnn hm hs t₀ t₁ ρ hρ k hD Lf κf haf hwposf
-    hwlef hreg) (fun v u γ => u.1 ∈ G.comps ∧ ¬ IsSeedKernel P G' v u γ) ht01 π hπ ν hν
+    hwlef hreg) (fun v u γ => u.val ∈ G.comps ∧ ¬ IsSeedKernel P G' v u γ) ht01 π hπ ν hν
     (fun _ => 1) (fun _ _ => one_pos) θf hθf hSf hKf V (extAZ G G' aZ) hcl hmeas hint hE
   rw [fdConst_Mconst] at h1 h2
   exact hasFluxBound_congr (fun v t x => (rootFluxDefect_eq_add P κw κf φ₀ G G' aZ v t x).symm)

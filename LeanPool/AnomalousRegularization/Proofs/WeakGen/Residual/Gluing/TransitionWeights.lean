@@ -542,7 +542,7 @@ def WeakSlotLiftQuiet {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     (c : WeakPassageInstance plan R) (i : ℕ) {U : ℕ}
     {P : WeakPositiveParameters A.Nw (A.Jw * A.Rw) U}
     (slotLifts : ∀ slot : OddSlot, WeakPositiveSlot P i (c.stage i)
-      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) slot) : Prop :=
+      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) slot) : Prop :=
   ∀ (slot : OddSlot) (g d : ℝ), 0 < d →
     c.D.cellScaleSq i * weakSlotLeft c.D i slot.val ≤ g →
     g + d ≤ c.D.cellScaleSq i * weakSlotRight c.D i slot.val →
@@ -564,7 +564,7 @@ def WeakSlotLiftQuietStatement (plan : WeakPassagePlan) : Prop :=
         ∀ i, c.M < i → i ≤ c.M + A.Jw →
           WeakPositiveGeometry P i (c.stage i) ∧
           ∃ slotLifts : ∀ slot : OddSlot, WeakPositiveSlot P i (c.stage i)
-            (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) slot,
+            (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) slot,
             WeakSlotLiftQuiet c i slotLifts
 
 /-- The energy order and the coefficient multiplying the coarse energy after summing transition
@@ -913,7 +913,7 @@ theorem weak_gluing_slot_lift_quiet_of_native {plan : WeakPassagePlan}
     (c : WeakPassageInstance plan R) {i : ℕ} (hi : c.M < i) (hiJ : i ≤ c.M + A.Jw)
     {U : ℕ} {P : WeakPositiveParameters A.Nw (A.Jw * A.Rw) U}
     (slotLifts : ∀ slot : OddSlot, WeakPositiveSlot P i (c.stage i)
-      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) slot) :
+      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) slot) :
     WeakSlotLiftQuiet c i slotLifts := by
   intro slot g d hd hg hgd htrim
   let cs := c.D.cellScaleSq i

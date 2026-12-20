@@ -157,8 +157,8 @@ theorem kernelWeakSolutionTorus_restrict_cap {ν t₀ t₁ : ℝ} {v : ℝ → V
     {f : ∀ i, TorusHk k (h i)} {F : ∀ i, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => h i))}
     {g u : ∀ i, ℝ → TorusHk k (h i)} {w : ∀ i, ℝ → TorusHk (k + 1) (h i)}
     {y : ∀ i j (α : Γ i j), ℝ → TorusHk (k + D - 1) (G i j α)}
-    (hs : IsKernelWeakSolutionTorus ν t₀ t₁ v k D (fun i j α d => P i j α d.1) C S f F g u w y) :
-    IsKernelWeakSolutionTorus ν t₀ t₁ v k D' (fun i j α d => P i j α d.1) C S f F g u w
+    (hs : IsKernelWeakSolutionTorus ν t₀ t₁ v k D (fun i j α d => P i j α d.val) C S f F g u w y) :
+    IsKernelWeakSolutionTorus ν t₀ t₁ v k D' (fun i j α d => P i j α d.val) C S f F g u w
       (fun i j α s => truncateTorusHk (by omega : k + D' - 1 ≤ k + D - 1) (y i j α s)) := by
   have hcut : k + D' - 1 ≤ k + D - 1 := by omega
   rcases hs with ⟨hu, hw, htrace, hinit, hyMem, hyValue, hweak⟩
@@ -638,7 +638,7 @@ def RegSolutionCombineStatement : Prop :=
     (g₁ g₂ g u₁ u₂ u : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
     (w₁ w₂ w : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
     (Y₁ Y₂ Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
-      u.1.root)),
+      u.val.root)),
     WeakErrSol c r i f₁ F₁ g₁ u₁ w₁ Y₁ → WeakErrSol c r i f₂ F₂ g₂ u₂ w₂ Y₂ →
     (∀ v, f v = f₁ v - f₂ v) → (∀ v t, F v t = F₁ v t - F₂ v t) →
     (∀ v t, g v t = g₁ v t - g₂ v t) →
@@ -661,7 +661,7 @@ def WeakIncomingRegStatement (plan : WeakPassagePlan) : Prop :=
     c.M < i → i ≤ c.M + A.Jw →
     ∃ (w : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
       (Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
-        u.1.root)),
+        u.val.root)),
       WeakErrSol c r i (weakIncomingInit r i) (fun _ _ => 0) (fun _ _ => 0)
         (weakIncomingVal r i) w Y
 end
@@ -739,7 +739,7 @@ theorem WeakErrSol.truncate_ae {plan : WeakPassagePlan} {B : WeakCoefficientBase
     {g u : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root)}
     {w : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root)}
     {Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
-      u.1.root)}
+      u.val.root)}
     (h : WeakErrSol c r i f F g u w Y) (v : CompIn (c.stage i).comps) :
     ∀ᵐ s ∂(volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀))),
       truncateTorusHk (Nat.le_succ 0) (w v s) = u v s := by
@@ -756,7 +756,7 @@ theorem ew_eq_of_sol {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {g uU : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root)}
     {wU : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root)}
     {Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
-      u.1.root)}
+      u.val.root)}
     (hU : WeakErrSol c r i f F g uU wU Y)
     (e uL : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
     (ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
@@ -811,7 +811,7 @@ theorem weakErrSol_error {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     (uU uL e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
     (wU wL ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
     (YU YL : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
-      u.1.root))
+      u.val.root))
     (hU : WeakErrSol c r i fU (fun _ _ => 0) (fun _ _ => 0) uU wU YU)
     (hL : WeakErrSol c r i fU (weakNegTruncF c i F) (weakNegTruncG c i g) uL wL YL)
     (hu : ∀ v, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀), e v t = uU v t - uL v t)
@@ -840,7 +840,7 @@ theorem weakErrSol_of_parts {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     (uU uL e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
     (wU wL ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
     (YU YL : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
-      u.1.root))
+      u.val.root))
     (Lam : ∀ v : CompIn (c.stage i).comps, ℝ → Vec 2 → ScalarH v.val.root)
     (hU : WeakErrSol c r i fU (fun _ _ => 0) (fun _ _ => 0) uU wU YU)
     (hL : WeakErrSol c r i fU (weakNegTruncF c i F) (weakNegTruncG c i g) uL wL YL)
@@ -875,7 +875,7 @@ theorem weakErrSol_to_body {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     (e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
     (ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
     (Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
-      u.1.root))
+      u.val.root))
     (key : WeakErrSol c r i (fun _ => 0) (weakTruncF c i F) (weakTruncG c i g) e ew Y) :
     WeakErrSol c r i (fun _ => 0) (fun v t => truncateTorusHk (Nat.zero_le _) (F v t))
       (fun v t => truncateTorusHk (Nat.zero_le _) (g v t)) e ew Y := key
@@ -1035,7 +1035,7 @@ theorem weakIncoming_passage {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} (c : WeakPassageInstance plan R)
     (r : WeakPassageRun c) {i : ℕ} (hi : c.M < i) (hit : i < c.M + A.Jw) :
     ∃ Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
-      u.1.root),
+      u.val.root),
       WeakErrSol c r i (weakIncomingInit r i) (fun _ _ => 0) (fun _ _ => 0)
         (weakIncomingVal r i) (weakIncomingLift r i) Y := by
   obtain ⟨Ub₀, hreg⟩ := weakIncoming_reg_at_order c r hi hit

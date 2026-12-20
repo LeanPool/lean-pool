@@ -256,7 +256,7 @@ private theorem geometry_before_deadline :
     a := a, B₀ := B₀, lam := lam
     window := hdl.le, rho_pos := hrpos, B_pos := hB, D_ge := hDm
     mass_pos := fun v => Construction.Preservation.Buffer.birth_compMass_pos
-      (hq ▸ X.hq.1) (hΛD' ▸ h128) c.lawW v.1
+      (hq ▸ X.hq.1) (hΛD' ▸ h128) c.lawW v.val
     drift_bdd := hbdd c.tp (c.tp + rTobs c)
     drift_meas := hmeas c.tp (c.tp + rTobs c)
     drift_smooth := fun t _ => hsmooth t
@@ -597,6 +597,8 @@ theorem reconPulseModel_of_input
     simp only [rNc]
     omega
   obtain ⟨C₂, hC₂, hletters⟩ := exists_pulseLetters A.NT p.K p.L p.L A.Dt A.dW p.CG p.Cw p.Cj
+  have : Nonempty (ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.val.root)) :=
+    ⟨fun _ _ _ _ _ _ _ _ _ => 0⟩
   choose! Lb hLb using fun k (hk : k ∈ ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c)) =>
     hletters (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
       (rLiftData c k) (c.Gw.mass c.lawW) (rSeqStart c k) (rSeqEnd c k)
@@ -1159,10 +1161,10 @@ private theorem pulseInput_before_entrance :
         Nat.min_eq_left hprev, OCData.eps, hDα, hDq, hDΛ, hDζ] using hscl.2
     rw [← hlev] at key
     obtain ⟨hρ, hcell, hlam⟩ := key
-    have hres : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.1 :=
-      fun v => (qe_compReserve_bounds kW hG0 v.1 (hroot v)).1
-    have hres2 : ∀ v : CompIn Gw.comps, compReserve kW v.1 ≤ 2 :=
-      fun v => (qe_compReserve_bounds kW hG0 v.1 (hroot v)).2
+    have hres : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.val :=
+      fun v => (qe_compReserve_bounds kW hG0 v.val (hroot v)).1
+    have hres2 : ∀ v : CompIn Gw.comps, compReserve kW v.val ≤ 2 :=
+      fun v => (qe_compReserve_bounds kW hG0 v.val (hroot v)).2
     have hlen : ∀ v u γ, 1 ≤ (Gw.fam.identity v u γ).record.birthExcess →
         (Gw.fam.identity v u γ).record.length ≤ D.eps Gw.level := by
       intro v u γ _
@@ -1179,7 +1181,7 @@ private theorem pulseInput_before_entrance :
     have hinv0 := hinv
     obtain ⟨hnat, -, -, -, hpar, hcert, -, -⟩ := hinv
     have hπ : ∀ v : CompIn Gw.comps, 0 < Gw.mass lawW v :=
-      fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD lawW v.1
+      fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD lawW v.val
     have hεpos : 0 ≤ D.eps (Gw.level - 1) :=
       le_of_lt (Construction.Stream.ocEpsilon_pos (q := D.q) (Λ := D.Λ) (by omega))
     have hsrc' := hsrc ScalarH D A.Dt j₀ Gw lawW PW _ _ A.φ₀ A.hφ₀ (M + A.Jw) kW aM (a + A.T₀) _ _

@@ -149,14 +149,14 @@ theorem weakSlotNativeQuiet {plan : WeakPassagePlan} (hplan : WeakPassageCommonO
   have hcs : 0 < c.D.cellScaleSq i := EntryWeakProofs.weakData_cellScaleSq_pos c.D hΛ hζ hκb i
   refine ⟨fun t ht z => ?_, fun v u d γ hγ α t ht X z z' => ?_⟩
   · change Real.sqrt (c.D.kap i / c.D.kap (i - 1)) •
-      ocPulseCellDrift c.D.α c.D.q c.D.Λ c.D.ζ i (c.D.kap i) slot.1 t z = 0
-    rw [weakNativeQuietDrift hΛ hζ hkap slot.2
+      ocPulseCellDrift c.D.α c.D.q c.D.Λ c.D.ζ i (c.D.kap i) slot.val t z = 0
+    rw [weakNativeQuietDrift hΛ hζ hkap slot.property
       (QuietAtlas.ocTrimmedQuietTimes_subset hΛ c.D.ζ i (htrim t ht)) z, smul_zero]
   · have hγ' : γ ∈ liftEdges (c.D.cellScaleSq i) (c.D.eps (i - 1) / c.D.eps (i - 1))
         ((c.stage i).fam.fiber slot ((c.stage i).actual slot)) v u d := hγ
     obtain ⟨γ₀, -, -, hc⟩ := CycleComparison.LiftSetting.mem_liftEdges_fiber hγ'
     rw [hc]
-    exact weakNativeQuietFastIndependent hplan c hMi.le hiJ slot _ v u γ₀ d.1 α
+    exact weakNativeQuietFastIndependent hplan c hMi.le hiJ slot _ v u γ₀ d.val α
       (c.D.cellScaleSq i * t) ⟨htrim t ht, weakNativeQuietMemWindow hcs (hSub ht)⟩ _ z z'
 
 end AVRegularity.Providers.WeakGen.Residual
@@ -208,7 +208,7 @@ theorem weakSlotLiftEx {B : WeakCoefficientBase} (A : WeakCoefficientPhysical B)
         ∀ i, M < i → i ≤ M + A.Jw →
           WeakPositiveGeometry P i (stage i) ∧
           Nonempty (∀ slot : OddSlot, WeakPositiveSlot P i (stage i)
-            (fun v => weakMass D A.Nw A.Jw A.η₀ v.1) slot) := by
+            (fun v => weakMass D A.Nw A.Jw A.η₀ v.val) slot) := by
   obtain ⟨_, hfac⟩ := Classical.choose_spec
     (weak_plateau_parent_setting_at B.α B.s B.hα₀ B.hα₁ B.hs₀ B.hs₁ B.q B.hq B.ζ B.hζ)
   exact hfac (max (weakSlotLiftAtFloor B) A.Λ) (le_max_left _ _)
@@ -267,7 +267,7 @@ theorem weakSlotLiftAt_planOK {plan : WeakPassagePlan}
     ∀ c : WeakPassageInstance plan R, ∀ i, c.M < i → i ≤ c.M + A.Jw →
       WeakPositiveGeometry (weakSlotLiftParams A (Lr R) R.sX R.sZ) i (c.stage i) ∧
       Nonempty (∀ slot : OddSlot, WeakPositiveSlot (weakSlotLiftParams A (Lr R) R.sX R.sZ) i
-        (c.stage i) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) slot) := by
+        (c.stage i) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) slot) := by
   have hP : weakSlotLiftParams A (Lr R) R.sX R.sZ =
       Classical.choose (weakSlotLiftEx A (Lr R) R.sX R.sZ hLr) := by
     unfold weakSlotLiftParams; rw [dite_eq_left_of_eq_true (eq_true hLr)]

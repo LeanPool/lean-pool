@@ -86,9 +86,9 @@ def RightPulseReadStatement : Prop :=
         (fun s' y => D.flowOf (G.level - 1) s' y (D.slotAnchor G.level k))
         (fun s' y => D.flowOf (G.level - 1) (D.slotAnchor G.level k) y s')
         (menuCovPRep Mn D G.level Mn.p (fun _ => g)) t y v j) =
-      ∑ᶠ π : StagePath G r, if hπ : π.tgt = v.1 ∧ π.src ∈ G.comps then
+      ∑ᶠ π : StagePath G r, if hπ : π.tgt = v.val ∧ π.src ∈ G.comps then
         pathJ Mn G π (W.Cc (SuccSource.copyQuad [] r π)) n k t
-          (fun z => ℓ (rootPathMap hr π.src.root π.mapList v.1.root
+          (fun z => ℓ (rootPathMap hr π.src.root π.mapList v.val.root
             (menuCovPRep Mn D G.level Mn.p (fun _ => g) t z ⟨π.src, hπ.2⟩))) y j
       else 0
 
@@ -148,9 +148,9 @@ theorem rsb_oldSrc_mem {G : GenStage D hr Dm b j₀} {A : Finset WordLetter} {J 
     (s : SuccSource G) (hs : s.Valid A J) : s.oldSrc ∈ G.comps := by
   have h3 := hs.2.2
   cases s with
-  | copyDir t v u γ => exact u.2
+  | copyDir t v u γ => exact u.property
   | copyQuad t h π => exact Providers.CascadeInvariants.stagePath_src_mem π h3
-  | letterDiag t u => exact u.2
+  | letterDiag t u => exact u.property
   | letterMean t n h π => exact Providers.CascadeInvariants.stagePath_src_mem π h3
   | letterCov t n h a a' π => exact Providers.CascadeInvariants.stagePath_src_mem π h3
 
@@ -159,9 +159,9 @@ theorem rsb_oldTgt_mem {G : GenStage D hr Dm b j₀} {A : Finset WordLetter} {J 
     (s : SuccSource G) (hs : s.Valid A J) : s.oldTgt ∈ G.comps := by
   have h3 := hs.2.2
   cases s with
-  | copyDir t v u γ => exact v.2
+  | copyDir t v u γ => exact v.property
   | copyQuad t h π => exact Providers.CascadeInvariants.stagePath_tgt_mem π h3
-  | letterDiag t u => exact u.2
+  | letterDiag t u => exact u.property
   | letterMean t n h π => exact Providers.CascadeInvariants.stagePath_tgt_mem π h3
   | letterCov t n h a a' π => exact Providers.CascadeInvariants.stagePath_tgt_mem π h3
 
@@ -206,16 +206,17 @@ theorem rootSourceBookkeeping : RootSourceBookkeepingStatement := by
     have h := InitialValue.compParent_eq_self hm (hold c hc)
     exact ⟨by rw [hcomps]; exact Finset.mem_union_left _ hc, h.1, h.2⟩
   · intro v' u' γ' hu
-    obtain ⟨hval, hsrc, htgt⟩ := (W.e v' u' γ').2
-    have hw : (W.e v' u' γ').1.word = [] := rsb_word_nil hm _ (hold _ hu) hsrc
-    have hsrc' : (W.e v' u' γ').1.oldSrc = u'.1 := by
-      have h : succComp G.level (W.e v' u' γ').1.oldSrc (W.e v' u' γ').1.word = u'.1 := hsrc
+    obtain ⟨hval, hsrc, htgt⟩ := (W.e v' u' γ').property
+    have hw : (W.e v' u' γ').val.word = [] := rsb_word_nil hm _ (hold _ hu) hsrc
+    have hsrc' : (W.e v' u' γ').val.oldSrc = u'.val := by
+      have h : succComp G.level (W.e v' u' γ').val.oldSrc (W.e v' u' γ').val.word = u'.val := hsrc
       rw [hw] at h
       simpa [succComp] using h
     have hT := rsb_oldTgt_mem _ hval
-    have hpw := Preservation.FullLift.parent_word_succComp hm (W.e v' u' γ').1.oldTgt
-      (hold _ hT) (W.e v' u' γ').1.newWord
-    have ht' : succComp G.level (W.e v' u' γ').1.oldTgt (W.e v' u' γ').1.newWord = v'.1 := htgt
+    have hpw := Preservation.FullLift.parent_word_succComp hm (W.e v' u' γ').val.oldTgt
+      (hold _ hT) (W.e v' u' γ').val.newWord
+    have ht' :
+        succComp G.level (W.e v' u' γ').val.oldTgt (W.e v' u' γ').val.newWord = v'.val := htgt
     rw [ht'] at hpw
     refine ⟨hw, hsrc', hT, hpw.1, hpw.2, ?_, ?_⟩
     · rw [hpw.2]
@@ -457,7 +458,7 @@ theorem fiber_edge_boxSmooth (G : GenStage D hr Dm b j₀) (hE : ActualFluxJoint
     obtain ⟨γ₁, _, hγ₁⟩ := hγ
     split_ifs at hγ₁ with hd
     cases hγ₁
-    exact hE ⟨k, hk⟩ v u γ₁ d.1 α t' ht _
+    exact hE ⟨k, hk⟩ v u γ₁ d.val α t' ht _
 
 omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), FiniteDimensional ℝ (hr
   r)] in
@@ -848,7 +849,7 @@ theorem reindex_flux_withWord (P : ProvParams) (Mn : SuccMenu) {G' : GenStage D 
     (hΦ : ∀ (A : RealChain) (t : ℝ), ContinuousAt (A.famMapInv D t) 0 ∧ A.famMapInv D t 0 = 0)
     (W : SplitWitness P Mn G G') (v' u' v'' u'' : CompIn G'.comps) (γ : G'.fam.Γ v' u')
     (γ'' : G'.fam.Γ v'' u'') (w : List WordLetter)
-    (hs : (W.e v' u' γ).1 = reindexWithWord w (W.e v'' u'' γ'').1) (p : OddSlot)
+    (hs : (W.e v' u' γ).val = reindexWithWord w (W.e v'' u'' γ'').val) (p : OddSlot)
     (c : StageCtx D b j₀ G'.level p) (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2) :
     G'.fam.flux p c v' u' γ d I t X z = G'.fam.flux p c v'' u'' γ'' d I t X z := by
   by_cases hd : 2 ≤ d
@@ -858,9 +859,9 @@ theorem reindex_flux_withWord (P : ProvParams) (Mn : SuccMenu) {G' : GenStage D 
     rw [h1, h2]
   obtain ⟨hp1, hmap1, hf1, hf1'⟩ := W.spec v' u' γ
   obtain ⟨hp2, hmap2, hf2, hf2'⟩ := W.spec v'' u'' γ''
-  have hdg : (W.e v' u' γ).1.IsDiag ↔ (W.e v'' u'' γ'').1.IsDiag := by
+  have hdg : (W.e v' u' γ).val.IsDiag ↔ (W.e v'' u'' γ'').val.IsDiag := by
     rw [hs, reindexWithWord_isDiag]
-  by_cases hD : (W.e v'' u'' γ'').1.IsDiag
+  by_cases hD : (W.e v'' u'' γ'').val.IsDiag
   · rw [hf1' (hdg.2 hD) p c d I t X z hd, hf2' hD p c d I t X z hd, hs, reindexWithWord_lam]
   · rw [hf1 (fun h => hD (hdg.1 h)) p c d I t X z hd, hf2 hD p c d I t X z hd, hs,
       reindexWithWord_lam, reindexWithWord_prov]
@@ -1074,7 +1075,7 @@ theorem covMeanJet_of_steps (hP : CovPolyPJetStatement) (hQ : CovPolyQJetStateme
         (covPolyP (menuCovPrimitive D Mn G.level t) Mn.p (fun y => g₁ t y w))
         (covPolyP (menuCovPrimitive D Mn G.level t) Mn.p (fun y => g₂ t y w)) := by
     intro w
-    have := @hP (hr w.1.root) _ _ (menuCovPrimitive D Mn G.level t) Mn.p (K - 2 * Mn.p) x
+    have := @hP (hr w.val.root) _ _ (menuCovPrimitive D Mn G.level t) Mn.p (K - 2 * Mn.p) x
       (fun y => g₁ t y w) (fun y => g₂ t y w)
     rw [← hKe] at this
     exact this (h₁ w) (h₂ w) (fun r I hr' => hj w r I hr')

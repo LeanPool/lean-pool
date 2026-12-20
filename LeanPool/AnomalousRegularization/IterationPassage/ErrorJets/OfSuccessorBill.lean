@@ -405,7 +405,7 @@ theorem scalarFacts (K Kres : ℕ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3) (hs�
   have heps : ∀ i, 0 ≤ c.D.eps i := fun i => by
     rw [OCData.eps]
     exact (Construction.Stream.ocEpsilon_pos (by omega)).le
-  refine ⟨fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD c.law v.1,
+  refine ⟨fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD c.law v.val,
     mul_nonneg hc₀ (le_min (heps _) (Real.sqrt_nonneg _)), heps _, fun f A hf =>
     Construction.Preservation.FullLift.ordinary_input_from_marked c.G hqD hΛD c.law hiota 1 f hf⟩
 

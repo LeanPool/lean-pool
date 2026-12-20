@@ -72,7 +72,7 @@ theorem native_copy_envelopes_of_inner (G : GenStage D hr Dm bw j₀) (law : Bir
     (k : InvConsts) {W W' : Set ℝ} (hW : W ⊆ W') (ρ : ℝ) (H : ℕ)
     (K : CompIn G.comps × Fin (H + 1) → ℕ)
     (hπ : ∀ v, 0 < G.mass law v)
-    (hact : ∀ p, (G.actual p).1 = nativeChain G.level p.1)
+    (hact : ∀ p, (G.actual p).val = nativeChain G.level p.val)
     (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
     (ha : IsAnalyticEnvelope G.fam (G.mass law) (G.innerDomain W' k.mEnv)
       (D.eps (G.level - 1)) k.Ca k.Kan k.Lan (recordMajorant (G.mass law) G.fam))
@@ -124,7 +124,7 @@ theorem native_copy_envelopes_of_context (p : ContextEnvelopeParameters)
   have hslots (l : Fin (H + 1)) (v : CompIn G.comps) : K (v, l) ≤ k'.Ks := hK (v, l)
   obtain ⟨M, hnat⟩ := hinput.natural
   exact native_copy_envelopes_of_inner G law k' hW ρ H K
-    (fun v => Buffer.birth_compMass_pos hinput.q_pos hinput.large law v.1)
+    (fun v => Buffer.birth_compMass_pos hinput.q_pos hinput.large law v.val)
     hnat.2.2.1 hinput.level_pos hinput.carrier_start
     (hs _ (hslots l₀)).1 (fun l => (hs _ (hslots l)).2.1)
     (fun l => (hs _ (hslots l)).2.2.2)
@@ -145,7 +145,7 @@ theorem native_copy_envelopes_of_supplied
   let l₀ : Fin (H + 1) := ⟨0, Nat.zero_lt_succ H⟩
   have he := hinv.2.2.2.2.2.2.1
   exact native_copy_envelopes_of_inner G law k hW _ H K
-    (fun v => Buffer.birth_compMass_pos hq hΛ law v.1) hinv.1.2.2.1 hi hj
+    (fun v => Buffer.birth_compMass_pos hq hΛ law v.val) hinv.1.2.2.1 hi hj
     (he _ (fun v => hK (v, l₀))).1.analytic
     (fun l => (he _ (fun v => hK (v, l))).1.molecular)
     (fun l => hpw _ (fun v => hK (v, l)))
@@ -201,11 +201,11 @@ theorem native_copied_weighted_envelope : NativeCopiedWeightedEnvelopeStatement 
   intro hr _ _ _ _ _ _ D Dm bw j₀ law P seedK freshK φ₀ hφ₀ Mnat k kenv
     tA tf S θK G hinv hq hΛ W ρ H K hcopy w hchoice
   have hmass (v : CompIn G.comps) : 0 < G.mass law v :=
-    Buffer.birth_compMass_pos hq hΛ law v.1
+    Buffer.birth_compMass_pos hq hΛ law v.val
   have hw (v : CompIn G.comps) : 0 < w v := by
     rcases hchoice with rfl | rfl
     · exact zero_lt_one
-    · exact Buffer.birth_compMarker_pos hq hΛ law v.1
+    · exact Buffer.birth_compMarker_pos hq hΛ law v.val
   let π := fun v : CompIn G.comps => G.mass law v / w v ^ 2
   let πc := fun v : CompIn G.comps × Fin (H + 1) => π v.1
   have hπ (v : CompIn G.comps) : 0 < π v := div_pos (hmass v) (pow_pos (hw v) 2)
@@ -677,7 +677,7 @@ theorem neutral_chain_model_of_readout (F : Request hr D Dm bw j₀) (H : ℕ)
         exact congrArg₂ (fun a b => truncateTorusHk (Nat.zero_le F.Nout) a - b) (hmap f i) e2
       have h1 : F.inputNorm w ((fun v => truncateTorusHk (Nat.zero_le F.Nout) (M.map f v)) -
           R.plainTrace M.tp f) = Real.sqrt (massNormSq (E := fun i : CompIn F.G.comps => hr
-            i.1.root)
+            i.val.root)
             (K := fun _ => 0) 1 (fun v => F.G.mass F.law v / w v ^ 2) (fun i =>
             (truncateTorusHk (Nat.zero_le F.Nout)
               (readout (h := fun i : CompIn F.G.comps => hr i.val.root) I.K F.Nout I.Pd I.Pg

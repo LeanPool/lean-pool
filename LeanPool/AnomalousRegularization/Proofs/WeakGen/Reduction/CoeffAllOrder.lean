@@ -504,7 +504,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **A coupled solution at large reserves is a width-zero kernel solution at order `k`**, after
 truncation; the input lifts are the truncations of `w`. -/
 theorem kernel_of_coupled (hD : D' ≤ D) (hkK : ∀ i, k ≤ K i) (hlift : ∀ j, k + D - 1 ≤ K j + 1)
-    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.1 s x)
+    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.val s x)
     (hP : ∀ i j α n, n ∈ Finset.Icc 2 D → n ∉ admissibleOrders K D' i j →
       ∀ s x, P i j α n s x = 0)
     (hS : ∀ i j α s, S i j α s = ContinuousLinearMap.id ℝ _)
@@ -512,7 +512,7 @@ theorem kernel_of_coupled (hD : D' ≤ D) (hkK : ∀ i, k ≤ K i) (hlift : ∀ 
     {w : ∀ i, ℝ → TorusHk (K i + 1) (h i)}
     (hc : IsCoupledWeakSolutionTorus ν a b v D' K A f (fun _ _ => 0) (fun _ _ => 0) u w) :
     IsKernelWeakSolutionTorus (Γ := Γ) (G := fun _ j _ => h j) ν a b v k D
-      (fun i j α d => P i j α d.1) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S
+      (fun i j α d => P i j α d.val) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S
       (fun i => truncateTorusHk (hkK i) (f i)) (fun _ _ => 0) (fun _ _ => 0)
       (fun i t => truncateTorusHk (hkK i) (u i t))
       (fun i t => truncateTorusHk (Nat.succ_le_succ (hkK i)) (w i t))
@@ -599,7 +599,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 after truncation, with the truncated forcing; the input lifts are the truncations of `w`. -/
 theorem kernel_of_coupled_forced (hD : D' ≤ D) (hkK : ∀ i, k ≤ K i)
     (hlift : ∀ j, k + D - 1 ≤ K j + 1)
-    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.1 s x)
+    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.val s x)
     (hP : ∀ i j α n, n ∈ Finset.Icc 2 D → n ∉ admissibleOrders K D' i j →
       ∀ s x, P i j α n s x = 0)
     (hS : ∀ i j α s, S i j α s = ContinuousLinearMap.id ℝ _)
@@ -609,7 +609,7 @@ theorem kernel_of_coupled_forced (hD : D' ≤ D) (hkK : ∀ i, k ≤ K i)
     {w : ∀ i, ℝ → TorusHk (K i + 1) (h i)}
     (hc : IsCoupledWeakSolutionTorus ν a b v D' K A f R q u w) :
     IsKernelWeakSolutionTorus (Γ := Γ) (G := fun _ j _ => h j) ν a b v k D
-      (fun i j α d => P i j α d.1) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S
+      (fun i j α d => P i j α d.val) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S
       (fun i => truncateTorusHk (hkK i) (f i))
       (fun i t => truncateTorusHk (hkK i) (R i t))
       (fun i t => truncateTorusHk (hkK i) (q i t))
@@ -654,7 +654,7 @@ truncations of those of the coupled solution. Stated here, for abstract componen
 substitution is made before the system is specialized. -/
 theorem kernel_of_coupled_forced_eq (hD : D' ≤ D) (hkK : ∀ i, k ≤ K i)
     (hlift : ∀ j, k + D - 1 ≤ K j + 1)
-    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.1 s x)
+    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.val s x)
     (hP : ∀ i j α n, n ∈ Finset.Icc 2 D → n ∉ admissibleOrders K D' i j →
       ∀ s x, P i j α n s x = 0)
     (hS : ∀ i j α s, S i j α s = ContinuousLinearMap.id ℝ _)
@@ -669,7 +669,7 @@ theorem kernel_of_coupled_forced_eq (hD : D' ≤ D) (hkK : ∀ i, k ≤ K i)
     (hF : ∀ i t, truncateTorusHk (hkK i) (R i t) = F₀ i t)
     (hg : ∀ i t, truncateTorusHk (hkK i) (q i t) = g₀ i t) :
     IsKernelWeakSolutionTorus (Γ := Γ) (G := fun _ j _ => h j) ν a b v k D
-      (fun i j α d => P i j α d.1) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀
+      (fun i j α d => P i j α d.val) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀
       (fun i t => truncateTorusHk (hkK i) (u i t))
       (fun i t => truncateTorusHk (Nat.succ_le_succ (hkK i)) (w i t))
       (fun _ j _ t => truncateTorusHk (hlift j) (w j t)) := by
@@ -971,7 +971,7 @@ theorem scaled_contextCertified_of_weakCertified {G : GenStage D ScalarH Dm b j�
   · obtain ⟨f, F, hf, hco, hsz⟩ := hW v u γ d α c
     refine ⟨f, F, fun p => ⟨isGeneratedCtxFrom_of_noExports (hf p).1, (hf p).2, hco p⟩, ?_⟩
     exact (ctxSize_mono_reserve hb hε
-      ((compReserve_weakReductionConsts_le_one L H v.1).trans hm) L).trans hsz
+      ((compReserve_weakReductionConsts_le_one L H v.val).trans hm) L).trans hsz
 
 variable {plan : WeakEntryGluePlan} {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B}
   {R : WeakPassageRequest A} {C : WeakEntryAllocation R (plan.radius R)}
@@ -1031,8 +1031,8 @@ theorem weakData_physCoeff_allOrder {B : WeakCoefficientBase} {A : WeakCoefficie
     fun v u γ => EntryWeakProofs.weakConstruction_output_maxOrder_bound P _ M A.Jw _ 0
       stage hcons i hMi hi v u γ
   set H := ∑ c' ∈ (stage i).comps, compGrade c' with hH
-  have hgrade : ∀ v : CompIn (stage i).comps, compGrade v.1 ≤ H := fun v =>
-    Finset.single_le_sum (f := compGrade) (fun _ _ => Nat.zero_le _) v.2
+  have hgrade : ∀ v : CompIn (stage i).comps, compGrade v.val ≤ H := fun v =>
+    Finset.single_le_sum (f := compGrade) (fun _ _ => Nat.zero_le _) v.property
   have hb : 0 < A.bw := A.bw_pos
   have hcert := scaled_contextCertified_of_weakCertified (N := 1 + A.Jw * A.Nw) hC0 hW hb.le
     (fun k => (hepos k).le) hres (by rw [hlevel]; exact hepos i) hlen hord H
@@ -1050,10 +1050,10 @@ theorem weakData_physCoeff_allOrder {B : WeakCoefficientBase} {A : WeakCoefficie
   have hj : j₀ ≤ G'.level := by change j₀ ≤ (stage i).level; rw [hlevel]; omega
   have hε : 0 < D.eps (G'.level - 1) := hepos _
   have hm0 : ∀ v : CompIn G'.comps, 0 ≤ compReserve (weakReductionConsts (weakWeight c.inst i) H)
-    v.1 :=
+    v.val :=
     fun v => compReserve_weakReductionConsts_nonneg _ _ _ (hgrade v)
-  have hm2 : ∀ v : CompIn G'.comps, compReserve (weakReductionConsts (weakWeight c.inst i) H) v.1 ≤
-    2 :=
+  have hm2 : ∀ v : CompIn G'.comps,
+      compReserve (weakReductionConsts (weakWeight c.inst i) H) v.val ≤ 2 :=
     fun v => (compReserve_weakReductionConsts_le_one _ _ _).trans (by norm_num)
   have hΛ1 : 1 ≤ D.Λ := le_trans (by norm_num) hΛ
   have hζ : IsFastProfile D.ζ := by rw [hDζ]; exact B.hζ

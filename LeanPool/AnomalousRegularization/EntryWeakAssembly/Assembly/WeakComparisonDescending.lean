@@ -103,7 +103,7 @@ structure WeakComparisonDescendingSolution {plan : WeakPassagePlan} {B}
     (ScalarH v.val.root)
   /-- The higher state furnishing the spatial derivative of the descending solution. -/
   ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (weakComparisonReserve R v.val + 1) (ScalarH
-    v.1.root)
+    v.val.root)
   values : ∀ v t, t ∈ Set.Icc (r.tq i) (r.a + A.T₀) →
     truncateTorusHk (Nat.zero_le _) (e v t) = h.e v t
   gradients : ∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)),
@@ -112,9 +112,9 @@ structure WeakComparisonDescendingSolution {plan : WeakPassagePlan} {B}
     (streamVel (c.D.Φ i)) (1 + A.Jw * A.Nw)
     (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val)
     (weakComparisonDescendingCoeff c i) (fun _ => 0)
-    (fun v t => truncateTorusHk ((weak_comparison_reserve_le R v.1).trans
+    (fun v t => truncateTorusHk ((weak_comparison_reserve_le R v.val).trans
       ((Nat.le_succ _).trans (hplan R))) (h.F v t))
-    (fun v t => truncateTorusHk ((weak_comparison_reserve_le R v.1).trans
+    (fun v t => truncateTorusHk ((weak_comparison_reserve_le R v.val).trans
       ((Nat.le_succ _).trans (hplan R))) (h.g v t)) e ew
 
 /-- The level threshold of the weak flux production and of the record-size coefficient
@@ -215,12 +215,12 @@ theorem weak_comparison_energy_of_descending_ingredients (plan : WeakPassagePlan
     have hΛ : 1 ≤ c.D.Λ := by
       rw [c.base_eq]
       exact (by norm_num : 1 ≤ 128).trans ((plan.base_ge B).trans c.base_ge)
-    have hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.1 :=
+    have hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.val :=
       fun v => weakMass_pos c.D _ _ _ A.Nw_pos A.Jw_pos
-        (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.1
+        (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.val
     have hinv : ∀ v : CompIn (c.stage i).comps,
-        ENNReal.ofReal ((weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹) =
-          (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.1))⁻¹ :=
+        ENNReal.ofReal ((weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹) =
+          (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.val))⁻¹ :=
       fun v => ENNReal.ofReal_inv_of_pos (hπ v)
     simpa only [strongEnergy, hinv, weakComparisonRowEnergy, weakComparisonForcingCost,
       weakComparisonRowForcing, h] using hroot

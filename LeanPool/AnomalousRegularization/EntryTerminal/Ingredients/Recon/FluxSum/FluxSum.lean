@@ -95,7 +95,7 @@ theorem reconFluxSum_at
     have hch : IsOCBandChain X.α X.q A.Λ X.ζ M c.D.κ := hchain
     exact CycleReference.bandChain_pos (by omega) X.hζ hch (Nat.sub_le _ _)
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hqq hΛ c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hqq hΛ c.lawW v.val
   have hwin : c.tp + rTobs c = c.a + A.T₀ := by simp [rTobs]
   have hone := x.one
   have hRho : c.D.termRho cr M = rRho c := by

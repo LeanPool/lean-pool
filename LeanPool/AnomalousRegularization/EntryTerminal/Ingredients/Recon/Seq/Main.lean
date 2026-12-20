@@ -67,7 +67,7 @@ theorem seq_sourceFlux_actual_eq (G : GenStage D hr Dm b j₀) (p : OddSlot) (c0
   refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun d _ => ?_
   simp only [liftEdges, ChartedFamily.fiber, List.map_map]
   refine seq_listSum_filterMap_congr _ _ _ _ _ fun γ _ => ?_
-  by_cases hd : d.1 ≤ (G.fam.identity v u γ).maxOrder
+  by_cases hd : d.val ≤ (G.fam.identity v u γ).maxOrder
   · simp [GenStage.actualFamily, hd, ht]
   · simp [GenStage.actualFamily, hd]
 
@@ -382,7 +382,7 @@ theorem seq_zero_at_tp (x : TermResAux c) (hΛ : 1 ≤ A.Λ) {k : ℤ} (hk : Odd
     have hout : c.D.cellScaleSq M * t ∈ (c.Gw.fam.piece ⟨k, hk⟩).output := by
       rw [seq_output_eq c]; exact hmem.2.1
     rw [hc]
-    exact hfastM ⟨k, hk⟩ (c.Gw.actual ⟨k, hk⟩) v' u' γ₀ d.1 w (c.D.cellScaleSq M * t)
+    exact hfastM ⟨k, hk⟩ (c.Gw.actual ⟨k, hk⟩) v' u' γ₀ d.val w (c.D.cellScaleSq M * t)
       ⟨hmem.1, hout⟩ _ z z'
 
 end AVRegularity.EntryTerminal.Ingredients.Recon.Seq

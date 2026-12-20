@@ -586,7 +586,7 @@ def FilterInputsCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 
       (fun v u γ => (c.G'.kernelOf (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p)
         c.seedK c.freshK v u γ).width)
       (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
-      (filtCoeff c.G' (fun _ u _ => u.1 ∈ c.G.comps))) ∧
+      (filtCoeff c.G' (fun _ u _ => u.val ∈ c.G.comps))) ∧
     (∀ (v u : CompIn c.G'.comps) (γ : c.G'.fam.Γ v u) (d : ℕ) (t : ℝ),
       ContDiff ℝ (n : ℕ) (c.G'.physCoeff v u γ d t) ∧ IsZ2Periodic (c.G'.physCoeff v u γ d t)) ∧
     (∀ v u (γ : c.G'.fam.Γ v u),
@@ -637,7 +637,7 @@ theorem filterInputs_at_ctx (hq : IsAdmissibleQ α s q) (hζ : IsFastProfile ζ)
       (fun v u γ => (c.G'.kernelOf (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p)
         c.seedK c.freshK v u γ).width)
       (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
-      (filtCoeff c.G' (fun _ u _ => u.1 ∈ c.G.comps))) ∧
+      (filtCoeff c.G' (fun _ u _ => u.val ∈ c.G.comps))) ∧
     (∀ (v u : CompIn c.G'.comps) (γ : c.G'.fam.Γ v u) (d : ℕ) (t : ℝ),
       ContDiff ℝ (n : ℕ) (c.G'.physCoeff v u γ d t) ∧ IsZ2Periodic (c.G'.physCoeff v u γ d t)) ∧
     (∀ v u (γ : c.G'.fam.Γ v u),
@@ -920,7 +920,7 @@ def ResidualBoundCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec
       (c.frame CcT PZ aRep û hlift aZ aY hZ hY).macroWeak →
       (∀ v : CompIn c.G.comps, Measurable
         (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc c.tp c.tf} =>
-          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.1.1 z.1.2 v)) →
+          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.val.1 z.val.2 v)) →
       FrameResidualBoundAt (c.frame CcT PZ aRep û hlift aZ aY hZ hY) c.law kI.c₀ kI.cr cg σ₀ Lc
         Lf Acl
         (succTheta1 α q s σ₀ (succDstar D₀ N p H)) (succTheta2 α q s σ₀ (succDstar D₀ N p H))

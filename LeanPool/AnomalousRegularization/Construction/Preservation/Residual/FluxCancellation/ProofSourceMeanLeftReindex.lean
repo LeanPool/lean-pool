@@ -100,24 +100,25 @@ linear map `B`, are the weighted sum over the columns of the same expression for
 theorem reindex_kernel_readout_term {φ₀ : Vec 2 → ℝ} (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
     (S : KernelSpec) (t : ℝ) (m : ℕ) (E η : ℝ) {S₁ : Finset Comp}
-    (aY : Vec 2 → ∀ c : CompIn S₁, hr c.1.root) (hcont : ∀ c, Continuous fun x => aY x c)
+    (aY : Vec 2 → ∀ c : CompIn S₁, hr c.val.root) (hcont : ∀ c, Continuous fun x => aY x c)
     (hper : ∀ c, IsZ2Periodic fun x => aY x c) {j : ℕ}
     (hdiff : ∀ c, ContDiff ℝ (j : ℕ∞) (S.applyClassical φ₀ t fun x => aY x c))
     (u : Comp) (aZu : Vec 2 → hr u.root)
-    (hZ : aZu = fun x => ∑ c : CompIn S₁, if h : compParent m c.1 = u then
-      (E ^ (η * ((compWord m c.1).length : ℝ))) •
-        cast (congrArg hr ((compParent_root m c.1).symm.trans (congrArg Comp.root h))) (aY x c)
+    (hZ : aZu = fun x => ∑ c : CompIn S₁, if h : compParent m c.val = u then
+      (E ^ (η * ((compWord m c.val).length : ℝ))) •
+        cast (congrArg hr ((compParent_root m c.val).symm.trans (congrArg Comp.root h))) (aY x c)
       else 0) {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (B : PiLp 2 (fun _ : DerivativeWord2 j => hr u.root) →L[ℝ] F) (x : Vec 2) :
     B (WithLp.toLp 2 fun word : DerivativeWord2 j =>
         orderedDerivative word (S.applyClassical φ₀ t aZu) x) =
-      ∑ c : CompIn S₁, if h : compParent m c.1 = u then
-        (E ^ (η * ((compWord m c.1).length : ℝ))) • B (WithLp.toLp 2 fun word : DerivativeWord2 j =>
-          cast (congrArg hr ((compParent_root m c.1).symm.trans (congrArg Comp.root h)))
-            (orderedDerivative word (S.applyClassical φ₀ t fun x' => aY x' c) x))
+      ∑ c : CompIn S₁, if h : compParent m c.val = u then
+        (E ^ (η * ((compWord m c.val).length : ℝ))) •
+          B (WithLp.toLp 2 fun word : DerivativeWord2 j =>
+            cast (congrArg hr ((compParent_root m c.val).symm.trans (congrArg Comp.root h)))
+              (orderedDerivative word (S.applyClassical φ₀ t fun x' => aY x' c) x))
       else 0 := by
   let T := reindexReadoutCLM (hr := hr) m E η (S₁ := S₁) u
-  let Yh : Vec 2 → ∀ c : CompIn S₁, hr c.1.root := aY
+  let Yh : Vec 2 → ∀ c : CompIn S₁, hr c.val.root := aY
   have hYc : Continuous Yh := continuous_pi fun c => hcont c
   have hYp : IsZ2Periodic Yh := fun x i => funext fun c => hper c x i
   have hZT : aZu = fun x => T (Yh x) := by
@@ -148,17 +149,17 @@ theorem reindex_kernel_readout_term {φ₀ : Vec 2 → ℝ} (hφs : ContDiff ℝ
         orderedDerivative word (S.applyClassical φ₀ t fun x' => aY x' c) x := by
     intro word c
     have h1 := orderedDerivative_clm_comp (ContinuousLinearMap.proj (R := ℝ) (φ := fun c : CompIn
-      S₁ => hr c.1.root) c) word hdY
-    have h2 : (fun y => (ContinuousLinearMap.proj (R := ℝ) (φ := fun c : CompIn S₁ => hr c.1.root)
+      S₁ => hr c.val.root) c) word hdY
+    have h2 : (fun y => (ContinuousLinearMap.proj (R := ℝ) (φ := fun c : CompIn S₁ => hr c.val.root)
       c)
         (S.applyClassical φ₀ t Yh y)) = S.applyClassical φ₀ t fun x' => aY x' c := funext (hc c)
     rw [h2] at h1
     exact (congrFun h1 x).symm
   have hsplit : (WithLp.toLp 2 fun word : DerivativeWord2 j =>
         orderedDerivative word (S.applyClassical φ₀ t aZu) x) =
-      ∑ c : CompIn S₁, if h : compParent m c.1 = u then
-        (E ^ (η * ((compWord m c.1).length : ℝ))) • (WithLp.toLp 2 fun word : DerivativeWord2 j =>
-          cast (congrArg hr ((compParent_root m c.1).symm.trans (congrArg Comp.root h)))
+      ∑ c : CompIn S₁, if h : compParent m c.val = u then
+        (E ^ (η * ((compWord m c.val).length : ℝ))) • (WithLp.toLp 2 fun word : DerivativeWord2 j =>
+          cast (congrArg hr ((compParent_root m c.val).symm.trans (congrArg Comp.root h)))
             (orderedDerivative word (S.applyClassical φ₀ t fun x' => aY x' c) x))
       else 0 := by
     ext word
@@ -168,13 +169,13 @@ theorem reindex_kernel_readout_term {φ₀ : Vec 2 → ℝ} (hφs : ContDiff ℝ
       x)) = _
     rw [reindexReadoutCLM_apply]
     refine Finset.sum_congr rfl fun c _ => ?_
-    by_cases h : compParent m c.1 = u
+    by_cases h : compParent m c.val = u
     · simp only [h, ↓reduceDIte, hcomp]
       rfl
     · simp [h]
   rw [hsplit, map_sum]
   refine Finset.sum_congr rfl fun c _ => ?_
-  by_cases h : compParent m c.1 = u <;> simp [h]
+  by_cases h : compParent m c.val = u <;> simp [h]
 
 end AVRegularity.Construction.Preservation.Residual.FluxCancellation
 end
@@ -355,9 +356,9 @@ def HLArrayIdentities {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     ∀ X ∈ ladderOmega D b j₀ G.level k (nativeChain G.level k) ρ, ∀ (z : Vec 2)
       (v u : CompIn G.comps),
       CcT (g + 1) n m α τ X z v u =
-        ∑ᶠ π : StagePath G (g + 1), if π.tgt = v.1 ∧ π.src = u.val then
+        ∑ᶠ π : StagePath G (g + 1), if π.tgt = v.val ∧ π.src = u.val then
           (Cπ (g + 1) π (g + 1) n m α τ X z (Fin.last (g + 1)) 0 1) •
-            rootPathMap hr u.val.root π.mapList v.1.root
+            rootPathMap hr u.val.root π.mapList v.val.root
         else 0) ∧
   (∀ (s : Σ (v u : CompIn G.comps), G.fam.Γ v u) (n m : ℕ) (α : DerivativeWord2 m) (τ : ℝ),
     τ ∈ Set.Icc (D.slotStart G.level k / D.cellScaleSq G.level)
@@ -367,7 +368,7 @@ def HLArrayIdentities {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
       CcT g n m α τ X z s.2.1 u =
         ∑ᶠ π : StagePath G (g + 1), if π.step (Fin.last g) = s ∧ π.src = u.val then
           (Cπ (g + 1) π g n m α τ X z (Fin.castSucc (Fin.last g)) 0 1) •
-            rootPathMap hr u.val.root (π.mapList.take g) s.2.1.1.root
+            rootPathMap hr u.val.root (π.mapList.take g) s.2.1.val.root
         else 0)
 
 /-- **Step 1 of the path-sum step (grade zero).** The second conjunct of
@@ -767,8 +768,8 @@ def SmlTermStep (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀
     (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (j : Fin 2) (t : ℝ) (x : Vec 2) : Prop :=
   ∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'),
     smlCell Mn G G' g v ℓ j t x v' u' γ' =
-      if compParent G.level v'.val = v.val ∧ u'.val ∈ G.comps ∧ ¬ (W.e v' u' γ').1.IsDiag then
-        smlSrc W g v ℓ j t x (W.e v' u' γ').1
+      if compParent G.level v'.val = v.val ∧ u'.val ∈ G.comps ∧ ¬ (W.e v' u' γ').val.IsDiag then
+        smlSrc W g v ℓ j t x (W.e v' u' γ').val
       else 0
 
 open scoped Classical in
@@ -778,8 +779,8 @@ def SmlReindexStep (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j
   {s : SuccSource G | SmlSrcSet (Mn := Mn) v s}.Finite ∧
   ∀ F : SuccSource G → ℝ,
     ∑ v' : CompIn G'.comps, ∑ u' : CompIn G'.comps, ∑ γ' : G'.fam.Γ v' u',
-      (if compParent G.level v'.val = v.val ∧ u'.val ∈ G.comps ∧ ¬ (W.e v' u' γ').1.IsDiag then
-        F (W.e v' u' γ').1 else 0) =
+      (if compParent G.level v'.val = v.val ∧ u'.val ∈ G.comps ∧ ¬ (W.e v' u' γ').val.IsDiag then
+        F (W.e v' u' γ').val else 0) =
     ∑ᶠ s : SuccSource G, if SmlSrcSet (Mn := Mn) v s then F s else 0
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r,
@@ -1008,21 +1009,21 @@ theorem sml_readoutStep (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ
   rw [← Finset.sum_sub_distrib]
   simp only [WithLp.ofLp_sum, Finset.sum_apply, map_sum]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent G.level v'.1 = v.val
-  · have hc : compParent G.level v'.1 = v.val ∧ True := ⟨h, trivial⟩
+  by_cases h : compParent G.level v'.val = v.val
+  · have hc : compParent G.level v'.val = v.val ∧ True := ⟨h, trivial⟩
     rw [dite_eq_left hc, dite_eq_left hc]
     have hh := smlRoot_eq G'.comps G.level v' v.val h
     rw [WithLp.ofLp_sub, Pi.sub_apply, map_sub, sml_weight_read hh, sml_weight_read hh,
       ← map_sub, sml_flux_diff, map_sum]
     refine Finset.sum_congr rfl fun u' _ => ?_
-    by_cases hu : u'.1 ∈ G.comps
+    by_cases hu : u'.val ∈ G.comps
     · rw [dite_eq_left hu, map_sum]
       refine Finset.sum_congr rfl fun γ' _ => ?_
       by_cases hp : G'.prov v' u' γ' = Prov.letter G.level WordLetter.diag []
       · simp [smlCell, h, hu, hp]
       · simp only [smlCell, h, hu, hp, dite_true, ite_false, smlRead_apply]
     · simp [smlCell, h, hu]
-  · have hc : ¬ (compParent G.level v'.1 = v.val ∧ True) := fun hh => h hh.1
+  · have hc : ¬ (compParent G.level v'.val = v.val ∧ True) := fun hh => h hh.1
     rw [dite_eq_right hc, dite_eq_right hc]
     simp [smlCell, h]
 
@@ -1055,12 +1056,12 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 theorem sml_source_injective {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
     (W : SplitWitness P Mn G G') :
     Function.Injective (fun x : (Σ v' u' : CompIn G'.comps, G'.fam.Γ v' u') =>
-      (W.e x.1 x.2.1 x.2.2).1) := by
+      (W.e x.1 x.2.1 x.2.2).val) := by
   rintro ⟨v₁, u₁, γ₁⟩ ⟨v₂, u₂, γ₂⟩ h
-  have h1 := (W.e v₁ u₁ γ₁).2.2.1
-  have h2 := (W.e v₁ u₁ γ₁).2.2.2
-  have h3 := (W.e v₂ u₂ γ₂).2.2.1
-  have h4 := (W.e v₂ u₂ γ₂).2.2.2
+  have h1 := (W.e v₁ u₁ γ₁).property.2.1
+  have h2 := (W.e v₁ u₁ γ₁).property.2.2
+  have h3 := (W.e v₂ u₂ γ₂).property.2.1
+  have h4 := (W.e v₂ u₂ γ₂).property.2.2
   simp only at h
   rw [h] at h1 h2
   have hu : u₁ = u₂ := Subtype.ext (h1.symm.trans h3)
@@ -1079,23 +1080,23 @@ theorem sml_reindexStep (hbk : RootSourceBookkeepingStatement) (P : ProvParams) 
     SmlReindexStep P Mn G G' W v := by
   obtain ⟨-, hii, hiii⟩ := hbk P Mn G G' hs hsucc W
   let Φ : (Σ v' u' : CompIn G'.comps, G'.fam.Γ v' u') → SuccSource G :=
-    fun x => (W.e x.1 x.2.1 x.2.2).1
+    fun x => (W.e x.1 x.2.1 x.2.2).val
   let C : (Σ v' u' : CompIn G'.comps, G'.fam.Γ v' u') → Prop := fun x =>
-    compParent G.level x.1.1 = v.1 ∧ x.2.1.1 ∈ G.comps ∧ ¬ (Φ x).IsDiag
+    compParent G.level x.1.val = v.val ∧ x.2.1.val ∈ G.comps ∧ ¬ (Φ x).IsDiag
   have hinj : Function.Injective Φ := sml_source_injective W
   have hCS : ∀ x, C x → SmlSrcSet (Mn := Mn) v (Φ x) := by
     rintro ⟨v', u', γ'⟩ ⟨h1, h2, h3⟩
     obtain ⟨hw, hsrc, htg, hpar, -, -, -⟩ := hii v' u' γ' h2
-    exact ⟨⟨(W.e v' u' γ').2.1, hw, h3⟩, hpar.symm.trans h1 ▸ rfl, hsrc ▸ h2⟩
+    exact ⟨⟨(W.e v' u' γ').property.1, hw, h3⟩, hpar.symm.trans h1 ▸ rfl, hsrc ▸ h2⟩
   have hSC : ∀ s, SmlSrcSet (Mn := Mn) v s → ∃ x, C x ∧ Φ x = s := by
     intro s hS
     obtain ⟨v', u', γ', he, hu⟩ := hiii s hS.1.1 hS.1.2.1
     refine ⟨⟨v', u', γ'⟩, ⟨?_, hu, ?_⟩, he⟩
     · obtain ⟨-, hsrc, -, hpar, -⟩ := hii v' u' γ' hu
-      have : (W.e v' u' γ').1 = s := he
+      have : (W.e v' u' γ').val = s := he
       rw [hpar, this]
       exact hS.2.1
-    · change ¬ (W.e v' u' γ').1.IsDiag
+    · change ¬ (W.e v' u' γ').val.IsDiag
       rw [he]
       exact hS.1.2.2
   have hnest : ∀ f : (Σ v' u' : CompIn G'.comps, G'.fam.Γ v' u') → ℝ,
@@ -1107,8 +1108,8 @@ theorem sml_reindexStep (hbk : RootSourceBookkeepingStatement) (P : ProvParams) 
     obtain ⟨x, -, hx⟩ := hSC s hS
     exact Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨x, Finset.mem_univ _, hx⟩)
   refine ⟨hfin, fun F => ?_⟩
-  rw [hnest (fun x => if compParent G.level x.1.1 = v.1 ∧ x.2.1.1 ∈ G.comps ∧
-      ¬ (W.e x.1 x.2.1 x.2.2).1.IsDiag then F (W.e x.1 x.2.1 x.2.2).1 else 0)]
+  rw [hnest (fun x => if compParent G.level x.1.val = v.val ∧ x.2.1.val ∈ G.comps ∧
+      ¬ (W.e x.1 x.2.1 x.2.2).val.IsDiag then F (W.e x.1 x.2.1 x.2.2).val else 0)]
   have hsub : (Function.support fun s => if SmlSrcSet (Mn := Mn) v s then F s else 0) ⊆
       ↑((Finset.univ.filter C).image Φ) := by
     intro s hs'
@@ -1123,11 +1124,11 @@ theorem sml_reindexStep (hbk : RootSourceBookkeepingStatement) (P : ProvParams) 
   refine Finset.sum_congr rfl fun x _ => ?_
   by_cases hx : C x
   · have hx1 := hCS x hx
-    have hx2 : compParent G.level x.1.1 = v.1 ∧ x.2.1.1 ∈ G.comps ∧
-      ¬ (W.e x.1 x.2.1 x.2.2).1.IsDiag := hx
+    have hx2 : compParent G.level x.1.val = v.val ∧ x.2.1.val ∈ G.comps ∧
+      ¬ (W.e x.1 x.2.1 x.2.2).val.IsDiag := hx
     rw [ite_eq_left hx1, ite_eq_left hx2]
-  · have hx2 : ¬ (compParent G.level x.1.1 = v.1 ∧ x.2.1.1 ∈ G.comps ∧
-      ¬ (W.e x.1 x.2.1 x.2.2).1.IsDiag) := hx
+  · have hx2 : ¬ (compParent G.level x.1.val = v.val ∧ x.2.1.val ∈ G.comps ∧
+      ¬ (W.e x.1 x.2.1 x.2.2).val.IsDiag) := hx
     rw [ite_eq_right hx2, ite_eq_right hx2]
 
 end AVRegularity.Construction.Preservation.Residual.FluxCancellation

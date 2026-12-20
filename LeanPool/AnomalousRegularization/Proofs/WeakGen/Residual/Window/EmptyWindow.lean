@@ -63,7 +63,7 @@ theorem weakLifted_core
     (hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i) (k₀ : ℕ)
     (hk₀J : A.Jw * A.Nw ≤ k₀ + 1) (hk₀f : plan.forcingOrder R ≤ k₀)
     (hΛ : 1 ≤ c.D.Λ)
-    (hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.1)
+    (hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.val)
     (hw : ∀ (p : OddSlot) (s : ℝ),
       (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.val s)
     {T : (weakWindowFamily c i hi hit).Atlas} {qs qf : ℕ}
@@ -93,14 +93,14 @@ theorem weakLifted_core
       (streamVel (c.D.Φ (i - 1))) (A.Nw + weakDw A) (weakH A) 1 0 kc
       ((A.Nw + weakDw A) + 8 * 1 + 4)
       (kc + (0 + weakH A + 3) * ((A.Nw + weakDw A) + 8 * 1 + 4)) (wJm c) AD CE
-      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) Aedge Cstar Θc)
+      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) Aedge Cstar Θc)
     (hcd₀ : IsCoarseDefect (r.tq i) (r.a + A.T₀) (c.D.κ c.M)
       (streamVel (c.D.Φ (i - 1))) (A.Nw + weakDw A) (weakH A) kc
       (kc + (0 + weakH A + 3) * ((A.Nw + weakDw A) + 8 * 1 + 4)) AD CE (wJm c) f0 W Fc₀)
     {Y : ℝ}
     (hF : FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root)
       (K := fun _ => kc) (c.D.κ c.M) (ocEpsilon c.D.q c.D.Λ (i - 1))
-      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (Set.Icc (r.tq i) (r.a + A.T₀)) Fc₀ Y)
+      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (Set.Icc (r.tq i) (r.a + A.T₀)) Fc₀ Y)
     (hrep : ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀), ∀ v,
       IsClassicalRep (W v t)
         (fun x => weakReadoutStep i A.η₀ (c.stage i) (c.stage (i - 1)) (h.aU t) v x)
@@ -122,10 +122,10 @@ theorem weakLifted_core
     (hCs : 0 ≤ Cs) (hCy : 0 ≤ Cy) (hCpx : 0 ≤ Cpx)
     {ord : ℕ} (hordE : ord + 1 ≤ kc + 1 + (A.Nw + weakDw A))
     (hEn₀ : strongEnergyUpTo (ocEpsilon c.D.q c.D.Λ (i - 1)) (c.D.κ c.M)
-        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (r.tq i) (r.a + A.T₀) ord W ≤ ENNReal.ofReal X)
     (hX₀ : strongEnergyUpTo (ocEpsilon c.D.q c.D.Λ (i - 1)) (c.D.κ c.M)
-        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (r.tq i) (r.a + A.T₀) (weakMprime A k₀) W ≤ ENNReal.ofReal X)
     {rs : ℝ} (hrs : 0 < rs) (hrse : rs ≤ ocEpsilon c.D.q c.D.Λ i)
     (hrsρ : rs ≤ ocEpsilon c.D.q c.D.Λ (i - 1)) {Xp : ℝ} (hXp : 0 ≤ Xp)

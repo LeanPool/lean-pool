@@ -669,7 +669,7 @@ projections converge, both sides are bounded in the test: the argument of
 def ReconDensityAt (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     Prop :=
   ReconTimeRegAt c kc hW F1 F2 F3 →
   ∀ (aC B₀C lamC : ℝ)

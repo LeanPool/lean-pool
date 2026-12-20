@@ -71,20 +71,20 @@ theorem realized_rows_readout (F : Frame D hr Dm bw j₀) (grade : Bool) (OF : F
   unfold succReadout readoutFlux
   apply KernelEnergy.torusJet_sum_ae_of_eq
   intro c
-  by_cases hp : compParent F.m c.1 = v.1
+  by_cases hp : compParent F.m c.val = v.val
   · simp only [hp, ↓reduceDIte]
-    let hroot := (compParent_root F.m c.1).symm.trans (congrArg Comp.root hp)
+    let hroot := (compParent_root F.m c.val).symm.trans (congrArg Comp.root hp)
     have hc := root_cast_value_ae hroot (OF c t)
-      (fun x => if F.select grade c.1 then
+      (fun x => if F.select grade c.val then
         omittedFlux F.G' F.k (IsRetained F.m F.H F.J) F.yom c t x else 0) (hOF c t ht)
     have hs := (KernelEnergy.torusJet_smul_ae
-      ((D.eps (F.m - 1)) ^ (F.η * (compWord F.m c.1).length))
+      ((D.eps (F.m - 1)) ^ (F.η * (compWord F.m c.val).length))
       (cast (congrArg (fun n => TorusHk F.k (PiLp 2 (fun _ : Fin 2 => hr n))) hroot) (OF c t))
       (valueIndex2 F.k)).trans (hc.mono fun _ h => congrArg _ h)
-    by_cases hsel : F.select grade c.1
+    by_cases hsel : F.select grade c.val
     · simpa only [hsel, and_self, ↓reduceDIte, ite_true] using hs
     · have hz : cast (congrArg (fun n => PiLp 2 (fun _ : Fin 2 => hr n)) hroot)
-          (0 : PiLp 2 (fun _ : Fin 2 => hr c.1.root)) = 0 := by
+          (0 : PiLp 2 (fun _ : Fin 2 => hr c.val.root)) = 0 := by
         have hzcast {r r' : ℕ} (h : r = r') :
             cast (congrArg (fun n => PiLp 2 (fun _ : Fin 2 => hr n)) h)
               (0 : PiLp 2 (fun _ : Fin 2 => hr r)) = 0 := by
@@ -322,41 +322,41 @@ theorem selected_readout_mass_square {q η : ℝ} {Λ m : ℕ}
     (hold : ∀ v ∈ S, ∀ e ∈ v.births, m ≤ e.scale)
     (hsub : S' ⊆ succExtComps m A J S) (sel : CompIn S' → Prop)
     (g : ℝ) (hg : 0 ≤ g)
-    (hmarker : ∀ c : CompIn S', sel c → (compMarker q Λ law c.1)⁻¹ ≤ g)
-    {K : ℕ} (ρ : ℝ) (X : ∀ c : CompIn S', TorusHk K (hr c.1.root))
+    (hmarker : ∀ c : CompIn S', sel c → (compMarker q Λ law c.val)⁻¹ ≤ g)
+    {K : ℕ} (ρ : ℝ) (X : ∀ c : CompIn S', TorusHk K (hr c.val.root))
     (hzero : ∀ c, ¬sel c → X c = 0) :
-    massNormSq ρ (fun v : CompIn S => compMass q Λ law v.1)
+    massNormSq ρ (fun v : CompIn S => compMass q Λ law v.val)
       (fun v => (succReadout m (ocEpsilon q Λ (m - 1)) η K X v).val) ≤
       (((wordsUpTo A (J + 1)).card + 1 : ℝ) * g) ^ 2 *
         massNormSq ρ
-          (fun c : CompIn S' => compMass q Λ law c.1 / compMarker q Λ law c.1 ^ 2)
+          (fun c : CompIn S' => compMass q Λ law c.val / compMarker q Λ law c.val ^ 2)
           (fun c => (X c).val) := by
   classical
   let B : ℝ := (wordsUpTo A (J + 1)).card + 1
   have hB : 1 ≤ B := le_add_of_nonneg_left (Nat.cast_nonneg _)
-  let π : CompIn S → ℝ := fun v => compMass q Λ law v.1
-  let σ : CompIn S' → ℝ := fun c => compMass q Λ law c.1 / compMarker q Λ law c.1 ^ 2
-  have hπ : ∀ v, 0 < π v := fun v => Buffer.birth_compMass_pos hq hΛ law v.1
-  have hσ : ∀ c, 0 < σ c := fun c => div_pos (Buffer.birth_compMass_pos hq hΛ law c.1)
-    (sq_pos_of_pos (Buffer.birth_compMarker_pos hq hΛ law c.1))
+  let π : CompIn S → ℝ := fun v => compMass q Λ law v.val
+  let σ : CompIn S' → ℝ := fun c => compMass q Λ law c.val / compMarker q Λ law c.val ^ 2
+  have hπ : ∀ v, 0 < π v := fun v => Buffer.birth_compMass_pos hq hΛ law v.val
+  have hσ : ∀ c, 0 < σ c := fun c => div_pos (Buffer.birth_compMass_pos hq hΛ law c.val)
+    (sq_pos_of_pos (Buffer.birth_compMarker_pos hq hΛ law c.val))
   have hrow (v : CompIn S) : ∑ c : CompIn S',
-      (if compParent m c.1 = v.1 ∧ sel c then
+      (if compParent m c.val = v.val ∧ sel c then
         (Real.sqrt (π v))⁻¹ / (Real.sqrt (σ c))⁻¹ *
-          ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.1).length) else 0) ^ 2 ≤ (B * g) ^ 2 := by
-    have he (c : CompIn S') (hp : compParent m c.1 = v.1) (hs : sel c) :
+          ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.val).length) else 0) ^ 2 ≤ (B * g) ^ 2 := by
+    have he (c : CompIn S') (hp : compParent m c.val = v.val) (hs : sel c) :
         (Real.sqrt (π v))⁻¹ / (Real.sqrt (σ c))⁻¹ *
-          ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.1).length) ≤ g := by
+          ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.val).length) ≤ g := by
       dsimp only [π, σ]
-      rw [marker_normalized_entry (Buffer.birth_compMass_pos hq hΛ law c.1).le
-        (Buffer.birth_compMarker_pos hq hΛ law c.1).le, ← hp]
+      rw [marker_normalized_entry (Buffer.birth_compMass_pos hq hΛ law c.val).le
+        (Buffer.birth_compMarker_pos hq hΛ law c.val).le, ← hp]
       simpa only [one_mul] using mul_le_mul
-        (readout_ordinary_entry_le_one hq hΛ law hcH hηB hη m c.1) (hmarker c hs)
-        (inv_nonneg.mpr (Buffer.birth_compMarker_pos hq hΛ law c.1).le) zero_le_one
+        (readout_ordinary_entry_le_one hq hΛ law hcH hηB hη m c.val) (hmarker c hs)
+        (inv_nonneg.mpr (Buffer.birth_compMarker_pos hq hΛ law c.val).le) zero_le_one
     calc
-      _ ≤ ∑ c : CompIn S', if compParent m c.1 = v.1 then g ^ 2 else 0 := by
+      _ ≤ ∑ c : CompIn S', if compParent m c.val = v.val then g ^ 2 else 0 := by
         apply Finset.sum_le_sum
         intro c _
-        by_cases hp : compParent m c.1 = v.1
+        by_cases hp : compParent m c.val = v.val
         · by_cases hs : sel c
           · simp only [hp, hs, and_self, ite_true]
             exact (sq_le_sq₀ (mul_nonneg (div_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _))
@@ -366,17 +366,17 @@ theorem selected_readout_mass_square {q η : ℝ} {Λ m : ℕ}
             exact sq_nonneg g
         · simp only [hp, false_and, ite_false, zero_pow (by decide : 2 ≠ 0), le_refl]
       _ = (((Finset.univ : Finset (CompIn S')).filter
-          (fun c => compParent m c.1 = v.1)).card : ℝ) * g ^ 2 := by
+          (fun c => compParent m c.val = v.val)).card : ℝ) * g ^ 2 := by
         rw [← Finset.sum_filter]
         simp only [Finset.sum_const, nsmul_eq_mul]
       _ ≤ B * g ^ 2 := mul_le_mul_of_nonneg_right
-        (by dsimp only [B]; exact_mod_cast readout_indexed_fiber_card_le hm hold hsub v.1)
+        (by dsimp only [B]; exact_mod_cast readout_indexed_fiber_card_le hm hold hsub v.val)
           (sq_nonneg g)
       _ ≤ _ := row_multiplicity_square hB
   have hn := readout_norm_of_supported_square_rows m (ocEpsilon q Λ (m - 1)) η ρ (B * g)
     (Scales.epsilon_basic (m := m - 1) hq hΛ).1.le
     (mul_nonneg (zero_le_one.trans hB) hg) π σ hπ hσ
-    (fun c => readout_parent_mem hm hold (hsub c.2)) sel hrow X hzero
+    (fun c => readout_parent_mem hm hold (hsub c.property)) sel hrow X hzero
   have hs := (sq_le_sq₀ (Real.sqrt_nonneg _)
     (mul_nonneg (mul_nonneg (zero_le_one.trans hB) hg) (Real.sqrt_nonneg _))).mpr hn
   simp only [one_pow, div_one] at hs
@@ -412,8 +412,8 @@ theorem marker_readout_of_profile (F : Frame D hr Dm bw j₀)
     (hold : ∀ v ∈ F.G.comps, ∀ e ∈ v.births, F.m ≤ e.scale)
     (hsub : F.G'.comps ⊆ succExtComps F.m A F.J F.G.comps)
     (grade : Bool)
-    (hmarker : ∀ c : CompIn F.G'.comps, F.select grade c.1 →
-      (compMarker D.q D.Λ F.law c.1)⁻¹ ≤ F.markerGain grade) :
+    (hmarker : ∀ c : CompIn F.G'.comps, F.select grade c.val →
+      (compMarker D.q D.Λ F.law c.val)⁻¹ ≤ F.markerGain grade) :
     MarkerReadoutStatement F grade ((wordsUpTo A (F.J + 1)).card + 1) := by
   classical
   intro OF hOF hOFlp
@@ -431,7 +431,7 @@ theorem marker_readout_of_profile (F : Frame D hr Dm bw j₀)
       · exact Real.rpow_nonneg (Scales.epsilon_basic (m := F.m - 1) hq hΛ).1.le _
     exact selected_readout_mass_square
       (hr := fun r => PiLp 2 (fun _ : Fin 2 => hr r)) hq hΛ hm F.law hcH hηB hη
-      hold hsub (fun c => F.select grade c.1) (F.markerGain grade) hg hmarker
+      hold hsub (fun c => F.select grade c.val) (F.markerGain grade) hg hmarker
       (rhoEnh D F.cr F.m) (fun c => OF c t)
       (fun c hc => realized_row_zero F grade OF hOF t ht c hc)
 
@@ -497,15 +497,15 @@ theorem marker_readout_production {α s q : ℝ}
   intro c hsel
   cases grade with
   | false =>
-    change (compMarker D.q D.Λ law c.1)⁻¹ ≤ 1
-    exact (inv_le_one₀ (Buffer.birth_compMarker_pos hqD hΛD law c.1)).mpr
-      (compMarker_one_le hqD hΛD law hι c.1)
+    change (compMarker D.q D.Λ law c.val)⁻¹ ≤ 1
+    exact (inv_le_one₀ (Buffer.birth_compMarker_pos hqD hΛD law c.val)).mpr
+      (compMarker_one_le hqD hΛD law hι c.val)
   | true =>
-    have hgrade : compGrade c.1 = H + 1 := hsel
-    have hall : ∀ e ∈ c.1.births, m - 1 ≤ e.scale := by
-      rcases InitialValue.mem_succExtComps (hsub c.2) with hc | ⟨v, hv, t, heq⟩
+    have hgrade : compGrade c.val = H + 1 := hsel
+    have hall : ∀ e ∈ c.val.births, m - 1 ≤ e.scale := by
+      rcases InitialValue.mem_succExtComps (hsub c.property) with hc | ⟨v, hv, t, heq⟩
       · intro e he
-        exact (Nat.sub_le _ _).trans (hold c.1 hc e he)
+        exact (Nat.sub_le _ _).trans (hold c.val hc e he)
       · rw [heq]
         unfold succComp
         split_ifs
@@ -519,7 +519,7 @@ theorem marker_readout_production {α s q : ℝ}
         ocEpsilon D.q D.Λ k ^ ((1 + D.q) / 2) := by
       simpa only [hDq, hDΛ] using hsep
     have hg := inverse_marker_grade_bound hqD hΛD law hι hsD (by omega : ns ≤ m - 1)
-      c.1 (hpairs c.1 c.2) hall
+      c.val (hpairs c.val c.property) hall
     simpa only [F, Frame.markerGain, Frame.exponent, ite_true, hgrade, hlaw.2.2.1,
       OCData.eps, succSigmaH, hDq] using hg
 

@@ -322,9 +322,9 @@ theorem setting_of_native' (F : Frame D hr Dm b j₀) (law : BirthLaw)
     unfold OCData.cellScaleSq OCData.eps
     rw [hkap]
     exact div_pos (pow_pos (Construction.Stream.ocEpsilon_pos hΛ) 2) hκM
-  have hout : ∀ p, (F.G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ F.m p.1 := by
+  have hout : ∀ p, (F.G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ F.m p.val := by
     intro p
-    exact (hnat.1 p).2.1.trans (congrArg (ocPulseWindow D.α D.q D.Λ · p.1) hlev)
+    exact (hnat.1 p).2.1.trans (congrArg (ocPulseWindow D.α D.q D.Λ · p.val) hlev)
   have hmeasF : F.G.actualFamily.IsTimeMeasurable :=
     F.G.isTimeMeasurable_actualFamily_of_certified hcert fun p => by rw [hout p, hlev]
   have e2 : (fLiftData F k).edge = liftEdges (D.cellScaleSq F.m)

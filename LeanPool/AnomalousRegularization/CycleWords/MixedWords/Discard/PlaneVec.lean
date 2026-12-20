@@ -207,11 +207,11 @@ theorem stageDatumSq_le {K : ScalarConstants} {g₁ : ℝ}
   rw [Finset.sum_eq_zero fun j _ => hz j, add_zero]
   calc _ ≤ ∑ x : ι, ∑ β : {β : ℕ × ℕ // β ∈ momentIndices (b1wLevelMoments m Ks 0)},
         ENNReal.ofReal ((F.π x)⁻¹) *
-          ENNReal.ofReal ((F.ϖ ^ (β.1.1 + β.1.2) /
-            ((β.1.1.factorial * β.1.2.factorial : ℕ) : ℝ)) ^ 2) *
-          datumCellSq (stdOrthonormalBasis ℝ (h x)) (F.φ x) β.1 θ :=
+          ENNReal.ofReal ((F.ϖ ^ (β.val.1 + β.val.2) /
+            ((β.val.1.factorial * β.val.2.factorial : ℕ) : ℝ)) ^ 2) *
+          datumCellSq (stdOrthonormalBasis ℝ (h x)) (F.φ x) β.val θ :=
         Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun β _ =>
-          stageScaled_level_zero_le F θ x β.1 β.2
+          stageScaled_level_zero_le F θ x β.val β.property
     _ = ∑ β ∈ momentIndices (b1wLevelMoments m Ks 0), ∑ x : ι, ENNReal.ofReal ((F.π x)⁻¹) *
           ENNReal.ofReal ((F.ϖ ^ (β.1 + β.2) /
             ((β.1.factorial * β.2.factorial : ℕ) : ℝ)) ^ 2) *
@@ -649,13 +649,13 @@ theorem b1w_stage_curves_mem {K : ScalarConstants} {g₁ : ℝ}
             (cellScalarCLM (c i) (cellSourceSlice (src i) t))
             (fun k => cellScalarCLM (c i) (cellSourceSlice (fun r z => Fl i r z k) t)))) ∧
       (∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-        planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+        planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
           inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y))) ∧
       (∀ i, ∀ᵐ r ∂volume.restrict (Icc F.a F.b),
         src i r =ᵐ[volume.restrict AVenhance.unitCube] amplitudeIdLiteralSource F θ i.1 i.2.1
-          (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.1 r ∧
+          (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.val r ∧
         Fl i r =ᵐ[volume.restrict AVenhance.unitCube] amplitudeIdLiteralFlux F θ i.1 i.2.1
-          (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.1 r) ∧
+          (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.val r) ∧
       (∀ i, ∀ t ∈ Icc F.a F.b, MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube)) ∧
       (∀ i, ∀ᵐ r ∂volume.restrict (Icc F.a F.b),
         MemLp (src i r) 2 (volume.restrict AVenhance.unitCube) ∧
@@ -665,7 +665,7 @@ theorem b1w_stage_curves_mem {K : ScalarConstants} {g₁ : ℝ}
       (∀ i, ∀ k : Fin 2, MemLp (fun p : ℝ × Vec 2 => Fl i p.1 p.2 k) 2
         ((volume.restrict (Icc F.a F.b)).prod (volume.restrict AVenhance.unitCube))) := by
   have hstage := fun i : B1WIndex ι h Nw m Ks =>
-    hM i.1 i.2.1 (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.1
+    hM i.1 i.2.1 (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.val
   choose Dθ src Fl hsrc hFl hlit hsol hval using hstage
   refine ⟨Dθ, src, Fl, fun i => ?_, hval, hlit, fun i t ht => ((hsol i).2.2.1 t ht).1,
     fun i => ?_, hsrc, fun i k => hFl i k⟩

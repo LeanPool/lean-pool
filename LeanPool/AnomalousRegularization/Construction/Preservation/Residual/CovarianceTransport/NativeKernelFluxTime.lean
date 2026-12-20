@@ -206,14 +206,14 @@ theorem native_local_reserve_sample_measurable
       ∀ t ∈ Icc a b, ∀ Z ∈ U, ∀ z, g t z Z = f t z Z)
     (Γ : ℝ → Vec 2 → Vec 2 × Vec 2) (hΓ : Measurable (Function.uncurry Γ)) :
     Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} =>
-      f p.1.1 (Γ p.1.1 p.1.2).1 (Γ p.1.1 p.1.2).2) := by
+      f p.val.1 (Γ p.val.1 p.val.2).1 (Γ p.val.1 p.val.2).2) := by
   have hm : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} =>
-      if p.1.1 ∈ Icc a b then f p.1.1 (Γ p.1.1 p.1.2).1 (Γ p.1.1 p.1.2).2 else 0) :=
+      if p.val.1 ∈ Icc a b then f p.val.1 (Γ p.val.1 p.val.2).1 (Γ p.val.1 p.val.2).2 else 0) :=
     (native_local_reserve_joint_zero_extension_measurable f hmodel).comp
     ((measurable_fst.comp measurable_subtypeVal).prodMk (hΓ.comp measurable_subtypeVal))
   convert hm using 1
   funext p
-  exact (ite_eq_left p.2).symm
+  exact (ite_eq_left p.property).symm
 
 /-- Sampling a native coefficient in a smooth moving chart has one literal time
 RHS with uniform compact spatial budgets at every finite order. -/
@@ -227,7 +227,7 @@ theorem NativeLocalTimeData.sample_time_rhs
       (∀ᵐ t ∂volume.restrict (Icc a b), ∀ x,
         HasDerivAt (fun s => f s (Γ s x).1 (Γ s x).2) (D t x) t) ∧
       (∀ R X, IsCompact X → NativeCompactSpatialBudget a b R X D) ∧
-      Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} => D p.1.1 p.1.2) := by
+      Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} => D p.val.1 p.val.2) := by
   classical
   let dotΓ := fun t x => deriv (fun s => Γ s x) t
   let Cf := fun (i : Fin 2) t z Y => orderedDerivative (fun _ : Fin 1 => i) (fun w => f t w Y) z
@@ -294,11 +294,11 @@ theorem NativeLocalTimeData.sample_time_rhs
   · have hBase := native_local_reserve_sample_measurable
       (fun Y => Q.rhs 0 Y (mem_univ _)) Γ hΓ.continuous.measurable
     have hfMeas (i : Fin 2) : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} =>
-        Cf i p.1.1 (Γ p.1.1 p.1.2).1 (Γ p.1.1 p.1.2).2) := by
+        Cf i p.val.1 (Γ p.val.1 p.val.2).1 (Γ p.val.1 p.val.2).2) := by
       simpa only [Cf, orderedDerivative_zero] using native_local_reserve_sample_measurable
         (fun Y => (hFast i).coefficient 0 Y (mem_univ _)) Γ hΓ.continuous.measurable
     have hsMeas (i : Fin 2) : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} =>
-        Cs i p.1.1 (Γ p.1.1 p.1.2).1 (Γ p.1.1 p.1.2).2) := by
+        Cs i p.val.1 (Γ p.val.1 p.val.2).1 (Γ p.val.1 p.val.2).2) := by
       simpa only [Cs, orderedDerivative_zero] using native_local_reserve_sample_measurable
         (fun Y => (hSlow i).coefficient 0 Y (mem_univ _)) Γ hΓ.continuous.measurable
     exact (hBase.add (Finset.measurable_sum _ (fun i _ =>
@@ -312,8 +312,8 @@ structure NativeUniformTimeData {V : Type*} [NormedAddCommGroup V] [NormedSpace 
     [MeasurableSpace V] (a b : ℝ) (f df : ℝ → Vec 2 → V) : Prop where
   spatial : ∀ R X, IsCompact X → NativeCompactSpatialBudget a b R X f
   derivativeSpatial : ∀ R X, IsCompact X → NativeCompactSpatialBudget a b R X df
-  measurable : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} => f p.1.1 p.1.2)
-  derivativeMeasurable : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} => df p.1.1 p.1.2)
+  measurable : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} => f p.val.1 p.val.2)
+  derivativeMeasurable : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} => df p.val.1 p.val.2)
   derivative : ∀ᵐ t ∂volume.restrict (Icc a b), ∀ x,
     HasDerivAt (fun s => f s x) (df t x) t
 
@@ -417,8 +417,8 @@ theorem native_integrable_bilinear_jet_bound
     ∃ B : ℝ → ℝ, IntegrableOn B (Icc a b) ∧ ∀ t ∈ Icc a b, ∀ x ∈ X,
       ‖iteratedFDeriv ℝ R (fun y => L (f t y) (g t y)) x‖ ≤ B t := by
   classical
-  choose C hC hc using fun k : Fin (R + 1) => hfb k.1 (by omega)
-  choose D hD hd using fun k : Fin (R + 1) => hgb k.1 (by omega)
+  choose C hC hc using fun k : Fin (R + 1) => hfb k.val (by omega)
+  choose D hD hd using fun k : Fin (R + 1) => hgb k.val (by omega)
   let Csum := ∑ k : Fin (R + 1), C k
   let Dsum := fun t => ∑ k : Fin (R + 1), |D k t|
   have hCsum : 0 ≤ Csum := Finset.sum_nonneg (fun k _ => hC k)
@@ -449,7 +449,7 @@ theorem native_periodic_derivative_with_window_budgets
     (hd : ∀ᵐ t ∂volume.restrict (Icc a b), ∀ x,
       HasDerivAt (fun s => f s x) (df t x) t)
     (hs : ∀ t ∈ Icc a b, ContDiff ℝ (K : ℕ) (df t))
-    (hm : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => df z.1.1 z.1.2))
+    (hm : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => df z.val.1 z.val.2))
     (hb : ∀ n ≤ K, ∀ w : DerivativeWord2 n, ∃ B : ℝ → ℝ,
       IntegrableOn B (Icc a b) ∧ ∀ t ∈ Icc a b, ∀ x ∈ AVenhance.unitCube,
         ‖orderedDerivative w (df t) x‖ ≤ B t) :
@@ -519,7 +519,7 @@ structure NativeTimeDerivativeBudget {V : Type*} [NormedAddCommGroup V] [NormedS
   derivative : ∀ᵐ t ∂volume.restrict (Icc a b), ∀ x,
     HasDerivAt (fun s => f s x) (df t x) t
   smooth : ∀ t ∈ Icc a b, ContDiff ℝ (K : ℕ∞) (df t)
-  measurable : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} => df p.1.1 p.1.2)
+  measurable : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} => df p.val.1 p.val.2)
   bound : ∀ r ≤ K, ∃ B : ℝ → ℝ, IntegrableOn B (Icc a b) ∧
     ∀ t ∈ Icc a b, ∀ x ∈ AVenhance.unitCube, ‖iteratedFDeriv ℝ r (df t) x‖ ≤ B t
 
@@ -738,7 +738,7 @@ theorem native_uniform_coeff_of_spatial_data
     [NormedAddCommGroup W] [NormedSpace ℝ W] [MeasurableSpace V] [MeasurableSpace W]
     {a b : ℝ} {A : ℝ → Vec 2 → V →L[ℝ] W}
     (Q : ∀ R X, IsCompact X → NativeCompactSpatialBudget a b R X A)
-    (hA : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} => A p.1.1 p.1.2))
+    (hA : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc a b} => A p.val.1 p.val.2))
     (hp : ∀ t ∈ Icc a b, AVenhance.IsZ2Periodic (A t)) (K : ℕ) :
     NativeUniformCoeff a b K A := by
   refine ⟨fun t ht => (Q K ∅ isCompact_empty).smooth t ht,
@@ -785,7 +785,7 @@ theorem native_input_coefficients_eq_paths (hi : NativeInput F) (p : OddSlot) :
         D.cellScaleSq F.G.level) g n := by
   have hc := F.lift.1 p.val p.property
   rw [← hi.level, ← hi.menuN] at hc
-  have hA : (F.G.actual p).1 = nativeChain F.G.level p.val := hi.stage.natural.2.2.1 p
+  have hA : (F.G.actual p).val = nativeChain F.G.level p.val := hi.stage.natural.2.2.1 p
   rw [← hA] at hc
   have hX : F.Mn.N + 2 + Dm ≤ F.sX := by
     rw [hi.menuN]
@@ -959,7 +959,7 @@ theorem native_stage_path_family_eq_inverse {P : ProvParams} {Mn : SuccMenu}
     {G : GenStage D hr Dm bw j₀} (hi : StageSuccessor.Input P Mn G)
     {h : ℕ} (π : StagePath G h) (p : OddSlot) :
     let ρ := Mn.lenFactor * liftLength D G.level
-    let A := (G.actual p).1
+    let A := (G.actual p).val
     let edge := pathEdges G π p (G.actual p)
     let a := D.slotStart G.level p.val / D.cellScaleSq G.level
     let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
@@ -973,8 +973,8 @@ theorem native_stage_path_family_eq_inverse {P : ProvParams} {Mn : SuccMenu}
       WeakEntryProofs.weakLiftInverseCoefficients Q inv Mn.N := by
   classical
   dsimp only
-  have hA : IsAdmissibleChain D bw j₀ G.level p.val (G.actual p).1 ∧ Odd p.val :=
-    ⟨(G.actual p).2, p.property⟩
+  have hA : IsAdmissibleChain D bw j₀ G.level p.val (G.actual p).val ∧ Odd p.val :=
+    ⟨(G.actual p).property, p.property⟩
   simp only [StageSuccessor.pathLiftFamily, dite_eq_left hA,
     native_actual_ladderOmega_eq_univ hi p]
   funext hh n m α t Y z v u
@@ -992,7 +992,7 @@ theorem native_stage_path_family_time_data {P : ProvParams} {Mn : SuccMenu}
     let a := D.slotStart G.level p.val / D.cellScaleSq G.level
     let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
     let c := fun t z Y => StageSuccessor.pathLiftFamily hi.base hi.profile hi.band
-      (Mn.lenFactor * liftLength D G.level) Mn.N π p.val (G.actual p).1 hh n m α t Y z v u 1
+      (Mn.lenFactor * liftLength D G.level) Mn.N π p.val (G.actual p).val hh n m α t Y z v u 1
     ∃ df : ℝ → Vec 2 → Vec 2 → ℝ, NativeLocalTimeData a b univ c df := by
   classical
   dsimp only
@@ -1016,9 +1016,9 @@ theorem native_stage_path_family_time_data {P : ProvParams} {Mn : SuccMenu}
     · intro t _ht Y _hY z
       simp only [sub_self, integral_zero]
   · have hn' : 1 ≤ n := Nat.one_le_iff_ne_zero.mpr hn
-    have hA : IsAdmissibleChain D bw j₀ G.level p.val (G.actual p).1 ∧ Odd p.val :=
-      ⟨(G.actual p).2, p.property⟩
-    have hd := native_path_coefficient_time_data hi π p.val (G.actual p).1 hA
+    have hA : IsAdmissibleChain D bw j₀ G.level p.val (G.actual p).val ∧ Odd p.val :=
+      ⟨(G.actual p).property, p.property⟩
+    have hd := native_path_coefficient_time_data hi π p.val (G.actual p).val hA
       hh n m hhh hn' hnN hm α v u
     dsimp only at hd
     rw [native_actual_ladderOmega_eq_univ hi p] at hd
@@ -1042,7 +1042,7 @@ theorem native_stage_path_candidate_time_data {P : ProvParams} {Mn : SuccMenu}
   let lam := ρ / D.eps (G.level - 1)
   let F := Providers.PathDecomp.stageFam G (D.cellScaleSq G.level) lam p (G.actual p)
   let Cp := fun h (π : StagePath G h) => StageSuccessor.pathLiftFamily
-    hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual p).1
+    hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual p).val
   let Lift := Providers.PathDecomp.stLift G (D.cellScaleSq G.level) lam p (G.actual p) H Cp
   let Arise := Providers.PathDecomp.stArise G (D.cellScaleSq G.level) lam p (G.actual p) H
   let a := D.slotStart G.level p.val / D.cellScaleSq G.level
@@ -1073,10 +1073,10 @@ calculus. Only its values on its own cell window are compared with the paths. -/
 theorem native_input_coefficient_time_data (hi : NativeInput F) (p : OddSlot)
     (g n m : ℕ) (hg : g ≤ F.depth) (hn : n ≤ F.N) (hm : m ≤ n)
     (α : DerivativeWord2 m) (v u : CompIn F.G.comps) :
-    let a := D.slotStart F.m p.1 / D.cellScaleSq F.m
-    let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m
+    let a := D.slotStart F.m p.val / D.cellScaleSq F.m
+    let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m
     ∃ df : ℝ → Vec 2 → Vec 2 → (hr u.val.root →L[ℝ] hr v.val.root),
-      NativeLocalTimeData a b univ (fun t z Y => F.CcT p.1 g n m α t Y z v u) df := by
+      NativeLocalTimeData a b univ (fun t z Y => F.CcT p.val g n m α t Y z v u) df := by
   obtain ⟨df, hdf⟩ := native_stage_path_candidate_time_data hi.stage F.depth p g hg
     n (by rw [hi.menuN]; exact hn) m hm α v u
   have he := native_input_coefficients_eq_paths hi p g hg n
@@ -1090,11 +1090,11 @@ factor is part of the chosen derivative, at the menu's actual cell scale. -/
 theorem native_input_coefficient_physical_time_data (hi : NativeInput F) (p : OddSlot)
     (g n m : ℕ) (hg : g ≤ F.depth) (hn : n ≤ F.N) (hm : m ≤ n)
     (α : DerivativeWord2 m) (v u : CompIn F.G.comps) :
-    let a := D.slotStart F.m p.1
-    let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
+    let a := D.slotStart F.m p.val
+    let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
     ∃ df : ℝ → Vec 2 → Vec 2 → (hr u.val.root →L[ℝ] hr v.val.root),
       NativeLocalTimeData a b univ
-        (fun t z Y => F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t) Y z v u) df := by
+        (fun t z Y => F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t) Y z v u) df := by
   obtain ⟨df, hdf⟩ := native_input_coefficient_time_data hi p g n m hg hn hm α v u
   have hc : 0 < D.cellScaleSq F.m := EntryWeakProofs.weakData_cellScaleSq_pos
     D hi.stage.base hi.stage.profile hi.stage.band F.m
@@ -1107,9 +1107,9 @@ rule and are jointly continuous on the closed physical pulse window. -/
 theorem native_input_coefficient_mixed_time (hi : NativeInput F) (p : OddSlot)
     (g n m : ℕ) (hg : g ≤ F.depth) (hn : n ≤ F.N) (hm : m ≤ n)
     (α : DerivativeWord2 m) (v u : CompIn F.G.comps) :
-    let a := D.slotStart F.m p.1
-    let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
-    let c := fun t z Y => F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t) Y z v u
+    let a := D.slotStart F.m p.val
+    let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
+    let c := fun t z Y => F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t) Y z v u
     ∃ df : ℝ → Vec 2 → Vec 2 → (hr u.val.root →L[ℝ] hr v.val.root),
       NativeLocalTimeData a b univ c df ∧
       (∀ q (β : DerivativeWord2 q) r (σ : DerivativeWord2 r),
@@ -1127,10 +1127,10 @@ theorem native_input_coefficient_mixed_time (hi : NativeInput F) (p : OddSlot)
   classical
   dsimp only
   obtain ⟨df, hdf⟩ := native_input_coefficient_physical_time_data hi p g n m hg hn hm α v u
-  have hab : D.slotStart F.m p.1 ≤
-      (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) := by
+  have hab : D.slotStart F.m p.val ≤
+      (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) := by
     have hw := EntryWeakProofs.weakData_lift_window_strict
-      D hi.stage.base hi.stage.profile hi.stage.band F.m p.1
+      D hi.stage.base hi.stage.profile hi.stage.band F.m p.val
     have hc := EntryWeakProofs.weakData_cellScaleSq_pos
       D hi.stage.base hi.stage.profile hi.stage.band F.m
     exact (div_le_div_iff_of_pos_right hc).mp hw.le
@@ -1161,19 +1161,19 @@ theorem native_input_pulse_word_operator_time (hi : NativeInput F) (p : OddSlot)
           →L[ℝ] hr v.val.root,
       NativeUniformTimeData F.tp F.tf L dL ∧
       ∀ t ∈ Icc F.tp F.tf, ∀ x A,
-        L t x A = ocCutoff D.α D.q D.Λ F.m p.1 t •
-          F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t)
+        L t x A = ocCutoff D.α D.q D.Λ F.m p.val t •
+          F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t)
             (ρ⁻¹ • label t x) ((D.eps F.m)⁻¹ • label t x) v u
             ((c.compAlongOrderedFinpartition A
               (fun i => iteratedFDeriv ℝ (c.partSize i) (fun Y => chart t (ρ • Y))
                 (ρ⁻¹ • label t x))) (fun i => basisVec (α (Fin.rev i)))) := by
   classical
   let ρ := F.Mn.lenFactor * liftLength D F.m
-  let a := D.slotStart F.m p.1
-  let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
+  let a := D.slotStart F.m p.val
+  let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
   have hab : a ≤ b := by
     have hw := EntryWeakProofs.weakData_lift_window_strict
-      D hi.stage.base hi.stage.profile hi.stage.band F.m p.1
+      D hi.stage.base hi.stage.profile hi.stage.band F.m p.val
     have hc := EntryWeakProofs.weakData_cellScaleSq_pos
       D hi.stage.base hi.stage.profile hi.stage.band F.m
     exact (div_le_div_iff_of_pos_right hc).mp hw.le
@@ -1183,7 +1183,7 @@ theorem native_input_pulse_word_operator_time (hi : NativeInput F) (p : OddSlot)
     ((contDiff_const (c := (D.eps F.m)⁻¹)).smul hlabel).prodMk
       ((contDiff_const (c := ρ⁻¹)).smul hlabel)
   obtain ⟨dC, hC⟩ := (hc.time_clamp hab F.tp F.tf).sample_uniform_time hi.window Γ hΓ
-  let C := fun t x => F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * projIcc a b hab t)
+  let C := fun t x => F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * projIcc a b hab t)
     (Γ t x).2 (Γ t x).1 v u
   have hC' : NativeUniformTimeData F.tp F.tf C dC := hC
   let Φ := fun t Y => chart t (ρ • Y)
@@ -1195,13 +1195,13 @@ theorem native_input_pulse_word_operator_time (hi : NativeInput F) (p : OddSlot)
   have hJt := native_smooth_uniform_time_data J hJ (a := F.tp) (b := F.tf)
   have hComp := hC'.bilinear hJt
     (Z := ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root) →L[ℝ] hr
-      v.1.root)
+      v.val.root)
     (ContinuousLinearMap.compL ℝ
     (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root))
     (hr u.val.root) (hr v.val.root))
-  let cut := fun t (_x : Vec 2) => ocCutoff D.α D.q D.Λ F.m p.1 t
+  let cut := fun t (_x : Vec 2) => ocCutoff D.α D.q D.Λ F.m p.val t
   have hcut : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry cut) :=
-    (CycleReference.ocCutoff_contDiff hi.stage.base p.1).comp contDiff_fst
+    (CycleReference.ocCutoff_contDiff hi.stage.base p.val).comp contDiff_fst
   let nativePulseOperatorNormedSpace : NormedSpace ℝ
       (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root)
         →L[ℝ] hr v.val.root)
@@ -1212,19 +1212,19 @@ theorem native_input_pulse_word_operator_time (hi : NativeInput F) (p : OddSlot)
         :=
     IsBoundedSMul.of_norm_smul_le (α := ℝ)
       (β := ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root) →L[ℝ] hr
-        v.1.root)
+        v.val.root)
       (fun r x => NormedSpace.norm_smul_le r x)
   have hw := (native_smooth_uniform_time_data cut hcut (a := F.tp) (b := F.tf)).bilinear hComp
     (Z := ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root) →L[ℝ] hr
-      v.1.root)
+      v.val.root)
     (ContinuousLinearMap.lsmul (E := ContinuousMultilinearMap ℝ
       (fun _ : Fin c.length => Vec 2) (hr u.val.root) →L[ℝ] hr v.val.root) ℝ ℝ)
   refine ⟨_, _, hw, ?_⟩
   intro t ht x A
   simp only [ContinuousLinearMap.lsmul_apply, ContinuousLinearMap.compL_apply,
     ContinuousLinearMap.comp_apply, smul_apply]
-  change ocCutoff D.α D.q D.Λ F.m p.1 t • C t x (J t x A) = _
-  by_cases hz : ocCutoff D.α D.q D.Λ F.m p.1 t = 0
+  change ocCutoff D.α D.q D.Λ F.m p.val t • C t x (J t x A) = _
+  by_cases hz : ocCutoff D.α D.q D.Λ F.m p.val t = 0
   · simp only [hz, zero_smul]
   · have htw : t ∈ Icc a b := Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero
       (Construction.Stream.ocTau_pos hi.stage.base) hz
@@ -1248,8 +1248,8 @@ theorem native_input_pulse_word_operator_coeff (hi : NativeInput F) (p : OddSlot
           →L[ℝ] hr v.val.root,
       (∀ K, NativeUniformCoeff F.tp F.tf K L) ∧
       ∀ t ∈ Icc F.tp F.tf, ∀ x A,
-        L t x A = ocCutoff D.α D.q D.Λ F.m p.1 t •
-          F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t)
+        L t x A = ocCutoff D.α D.q D.Λ F.m p.val t •
+          F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t)
             (ρ⁻¹ • label t x) ((D.eps F.m)⁻¹ • label t x) v u
             ((c.compAlongOrderedFinpartition A
               (fun i => iteratedFDeriv ℝ (c.partSize i) (fun Y => chart t (ρ • Y))
@@ -1267,15 +1267,15 @@ theorem native_input_pulse_word_operator_coeff (hi : NativeInput F) (p : OddSlot
     intro t ht l x
     ext A
     rw [heL t ht, heL t ht]
-    by_cases hz : ocCutoff D.α D.q D.Λ F.m p.1 t = 0
+    by_cases hz : ocCutoff D.α D.q D.Λ F.m p.val t = 0
     · simp only [hz, zero_smul]
     have htw := Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero
       (Construction.Stream.ocTau_pos hi.stage.base : 0 < ocTau D.α D.q D.Λ F.m) hz
     have hclock := EntryWeakProofs.weakData_cellScaleSq_pos
       D hi.stage.base hi.stage.profile hi.stage.band F.m
     have htcell : (D.cellScaleSq F.m)⁻¹ * t ∈
-        Icc (D.slotStart F.m p.1 / D.cellScaleSq F.m)
-          ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m) := by
+        Icc (D.slotStart F.m p.val / D.cellScaleSq F.m)
+          ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m) := by
       rw [inv_mul_eq_div]
       exact ⟨div_le_div_of_nonneg_right htw.1 hclock.le,
         div_le_div_of_nonneg_right htw.2 hclock.le⟩
@@ -1294,7 +1294,7 @@ theorem native_input_pulse_word_operator_coeff (hi : NativeInput F) (p : OddSlot
     rw [native_input_coefficient_slow_shift hi p hρ l g hg n m α _ htcell]
     change (D.eps F.m)⁻¹ = (J : ℝ) at hJ
     rw [hJ, TorusCompatible.natCast_smul_latticeShift]
-    have hfast := ((F.lift.1 p.1 p.2).2.2.2.2.2.1 g hg n m α v u _ htcell).2
+    have hfast := ((F.lift.1 p.val p.property).2.2.2.2.2.1 g hg n m α v u _ htcell).2
       (ρ⁻¹ • label t x) (fun i => (J : ℤ) * l i) ((J : ℝ) • label t x)
     dsimp only [ρ] at hfast
     rw [hfast]

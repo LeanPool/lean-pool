@@ -994,7 +994,7 @@ theorem weakContFlux : WeakContFluxStatement.{u, v} := by
         ∀ z, ‖((ChartedFamily.ofFiber (letters j).edge).identity x u α'.1).map‖ *
           ‖iteratedFDeriv ℝ j' (fun y => taylorSlow (if (letters j).positive then 1 else 0)
             (letters j).slow (fun Y => (ChartedFamily.ofFiber (letters j).edge).flux () () x u
-              α'.1 α'.2.1.1 α'.2.2.1 t Y (y + φ) k) X ((ζ * ϖ) • y)) z‖ ≤
+              α'.1 α'.2.1.val α'.2.2.1 t Y (y + φ) k) X ((ζ * ϖ) • y)) z‖ ≤
         originalFlaggedTaylorFastJetPriceConstant (letters j).positive (letters j).slow J *
           analyticOriginalSourcePrice (ChartedFamily.ofFiber (letters j).edge)
             (fun _ _ => Set.Icc a b ×ˢ Set.univ) (letters j).slow J x u α' *

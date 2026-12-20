@@ -66,13 +66,13 @@ theorem weakPassage_core_energy (S : WeakRawSetting R)
       (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.val) Ac f
       (fun _ _ => 0) (fun _ _ => 0) u w)
     (t : ℝ) (ht : t ∈ Set.Icc a b) :
-    ∑ v, (weakMass S.D A.Nw A.Jw A.η₀ v.1)⁻¹ * factorialNormSq (rad * S.D.eps L) (u v t).val +
-      S.D.κ S.M / 2 * ∫ s in Set.Icc a b, ∑ v, (weakMass S.D A.Nw A.Jw A.η₀ v.1)⁻¹ *
+    ∑ v, (weakMass S.D A.Nw A.Jw A.η₀ v.val)⁻¹ * factorialNormSq (rad * S.D.eps L) (u v t).val +
+      S.D.κ S.M / 2 * ∫ s in Set.Icc a b, ∑ v, (weakMass S.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
         gradFactorialNormSq (rad * S.D.eps L) (w v s).val ≤
-      weakRawPassageConst rad R * ∑ v, (weakMass S.D A.Nw A.Jw A.η₀ v.1)⁻¹ *
+      weakRawPassageConst rad R * ∑ v, (weakMass S.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
         factorialNormSq (rad * S.D.eps L) (f v).val := by
   classical
-  have hπ := fun v : CompIn (S.stage L).comps => S.mass_pos v.1
+  have hπ := fun v : CompIn (S.stage L).comps => S.mass_pos v.val
   have hX0 : ∀ v : CompIn (S.stage L).comps, 0 ≤ rowDataBound (S.D.κ S.M) (rad * S.D.eps L) a b f
       (rowForcingFlux Rd (fun _ _ => 0) w) (fun _ _ => 0) v :=
     fun v => rowDataBound_nonneg _ _ _ _ S.kappa_pos _ _ _ v
@@ -80,7 +80,7 @@ theorem weakPassage_core_energy (S : WeakRawSetting R)
     hsmooth hA Rd hd hA_meas hs
   have hsum := sum_unrolled_le (S.stage L) A.Nw A.Jw A.η₀
     (weakRaw_storedTotal_le S hstored L hL hLJ.le)
-    (fun v : CompIn (S.stage L).comps => weakMass S.D A.Nw A.Jw A.η₀ v.1)
+    (fun v : CompIn (S.stage L).comps => weakMass S.D A.Nw A.Jw A.η₀ v.val)
     (fun v => rowDataBound (S.D.κ S.M) (rad * S.D.eps L) a b f
       (rowForcingFlux Rd (fun _ _ => 0) w) (fun _ _ => 0) v)
     (fun v => 2 * factorialNormSq (rad * S.D.eps L) (f v).val) hπ hX0
@@ -94,29 +94,30 @@ theorem weakPassage_core_energy (S : WeakRawSetting R)
         (volume.restrict (Set.Icc a b)) := fun v =>
     CycleComparison.Coarse.integrable_gradFactorialNormSq_torus (hs.2.1 v)
   have hint : ∫ s in Set.Icc a b, ∑ v : CompIn (S.stage L).comps,
-        (weakMass S.D A.Nw A.Jw A.η₀ v.1)⁻¹ * gradFactorialNormSq (rad * S.D.eps L) (w v s).val =
-      ∑ v : CompIn (S.stage L).comps, (weakMass S.D A.Nw A.Jw A.η₀ v.1)⁻¹ *
+        (weakMass S.D A.Nw A.Jw A.η₀ v.val)⁻¹ * gradFactorialNormSq (rad * S.D.eps L) (w v s).val =
+      ∑ v : CompIn (S.stage L).comps, (weakMass S.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
         ∫ s in Set.Icc a b, gradFactorialNormSq (rad * S.D.eps L) (w v s).val := by
     rw [integral_finsetSum _ fun v _ => (hgi v).const_mul _]
     exact Finset.sum_congr rfl fun v _ => integral_const_mul _ _
-  have hlhs : ∑ v, (weakMass S.D A.Nw A.Jw A.η₀ v.1)⁻¹ *
+  have hlhs : ∑ v, (weakMass S.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
         factorialNormSq (rad * S.D.eps L) (u v t).val +
-      S.D.κ S.M / 2 * ∫ s in Set.Icc a b, ∑ v, (weakMass S.D A.Nw A.Jw A.η₀ v.1)⁻¹ *
+      S.D.κ S.M / 2 * ∫ s in Set.Icc a b, ∑ v, (weakMass S.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
         gradFactorialNormSq (rad * S.D.eps L) (w v s).val ≤
       ∑ v : CompIn (S.stage L).comps, rowDataBound (S.D.κ S.M) (rad * S.D.eps L) a b f
         (rowForcingFlux Rd (fun _ _ => 0) w) (fun _ _ => 0) v /
-          weakMass S.D A.Nw A.Jw A.η₀ v.1 := by
+          weakMass S.D A.Nw A.Jw A.η₀ v.val := by
     rw [hint, Finset.mul_sum, ← Finset.sum_add_distrib]
     refine Finset.sum_le_sum fun v _ => ?_
     have := weakPassage_core_row_energy S L a b rad m hm Rd hd hA_meas hs v t ht
-    calc _ = (weakMass S.D A.Nw A.Jw A.η₀ v.1)⁻¹ * (factorialNormSq (rad * S.D.eps L) (u v t).val +
+    calc _ = (weakMass S.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
+          (factorialNormSq (rad * S.D.eps L) (u v t).val +
           S.D.κ S.M / 2 * ∫ s in Set.Icc a b,
             gradFactorialNormSq (rad * S.D.eps L) (w v s).val) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left this (inv_nonneg.2 (hπ v).le)
       _ = _ := (div_eq_inv_mul _ _).symm
   have hq : ∑ v : CompIn (S.stage L).comps, 2 * factorialNormSq (rad * S.D.eps L) (f v).val /
-      weakMass S.D A.Nw A.Jw A.η₀ v.1 = 2 * ∑ v : CompIn (S.stage L).comps,
-        (weakMass S.D A.Nw A.Jw A.η₀ v.1)⁻¹ * factorialNormSq (rad * S.D.eps L) (f v).val := by
+      weakMass S.D A.Nw A.Jw A.η₀ v.val = 2 * ∑ v : CompIn (S.stage L).comps,
+        (weakMass S.D A.Nw A.Jw A.η₀ v.val)⁻¹ * factorialNormSq (rad * S.D.eps L) (f v).val := by
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun v _ => by ring
   refine hlhs.trans (hsum.trans (le_of_eq ?_))
@@ -480,7 +481,7 @@ theorem weakEntryPassageEnergy (hcommon : WeakEntryCommonOK plan)
       Integrable (fun τ => gradFactorialNormSq (plan.radius R * x.D.eps (i - 1))
         (Whi (i - 1) v τ).val) (volume.restrict (Set.Icc (s.tq i) (x.a + A.T₀))) := fun v =>
     CycleComparison.Coarse.integrable_gradFactorialNormSq_torus (hs.2.1 v)
-  have hπ := fun v : CompIn (g.stage (i - 1)).comps => S.mass_pos v.1
+  have hπ := fun v : CompIn (g.stage (i - 1)).comps => S.mass_pos v.val
   rw [hkap]
   simp only [massNormSq, massGradNormSq]
   exact ofReal_energy_le (by have := S.kappa_pos; positivity)

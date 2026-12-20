@@ -84,7 +84,7 @@ def ResidualAtM {X : TermConstruction} (A : TermArgs X) (Kout : ℕ) (sXT : ℕ)
         (A.NT + 2 * A.pT + A.k₀ + 2))) + 1) (ScalarH v.val.root))
       (Zk : ∀ v u (_ : (Gt'.retained M 1 A.RT).fam.Γ v u), ℝ → TorusHk ((max Kout (max (2 * A.k₀ +
         2) (A.NT + 2 * A.pT + A.k₀ + 2))) + (termD0bar A.NT A.pT A.DW A.dW) - 1) (ScalarH
-        u.1.root)),
+        u.val.root)),
       IsTerminalTrace Gw (Gt'.retained M 1 A.RT) (Pterm fun v => V v aM) Z₀ →
       (Gt'.retained M 1 A.RT).IsRegSolution (termProvParams D Cw cr A.tT A.η₀ A.NT A.pT M)
         (fun _ => isoPairedKernel (D.termRW A.σw M) nW) (fun _ => isoPairedKernel (D.termRNew cr
@@ -209,7 +209,7 @@ def ResidualStatement : Prop :=
         (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
         (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar NT pT DW dW) - 1) (ScalarH
-          u.1.root)),
+          u.val.root)),
         IsWeakPaired PW φ₀ hφ₀ lawW M Kw Lt nW a T₀ σw χw cK CK f Gw aM U₀ U V Uw Vw Uk Vk →
         IsWeakReadout lawW M Jw Lw Kw (D.κ M) a τ T₀ s Pw cK Cread Cid f θ Gw Ww V →
         IsTerminalPrepBounds lawW M Kw (max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ + 2))) k₀ hk₀w
@@ -295,7 +295,7 @@ def E8Tail (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (_c₀max : ℝ) (φ₀ 
         (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
         (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar NT pT DW dW) - 1) (ScalarH
-          u.1.root)),
+          u.val.root)),
         IsWeakPaired PW φ₀ hφ₀ lawW M Kw Lt nW a T₀ σw χw cK CK f Gw aM U₀ U V Uw Vw Uk Vk →
         IsWeakReadout lawW M Jw Lw Kw (D.κ M) a τ T₀ s Pw cK Cread Cid f θ Gw Ww V →
         IsTerminalPrepBounds lawW M Kw (max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ + 2))) k₀ hk₀w
@@ -807,9 +807,9 @@ theorem energyAtM_of_parts (hq : 1 < X.q) (hΛ : 128 ≤ A.Λ) (hQ : A.QT / 2 �
   refine hfa.trans (ENNReal.ofReal_le_ofReal ?_)
   -- the initial discrepancy
   have hπ : ∀ v, 0 < Gw.mass lawW v := fun v => by
-    change 0 < compMass D.q D.Λ lawW v.1
+    change 0 < compMass D.q D.Λ lawW v.val
     rw [hq', hΛ']
-    exact Construction.Preservation.Buffer.birth_compMass_pos hq hΛ lawW v.1
+    exact Construction.Preservation.Buffer.birth_compMass_pos hq hΛ lawW v.val
   have hent' : aM + ocTauP D.α D.q D.Λ M ≤ tp := by
     have h1 : aM + cP * ocTauPP X.α X.q A.Λ M ≤ tp := by
       rw [← hα, ← hq', ← hΛ']
@@ -980,7 +980,7 @@ theorem termCtx_mass_pos
       cker j₀ M) (h128 : 128 ≤ A.Λ) : ∀ v, 0 < c.Gw.mass c.lawW v := by
   obtain ⟨-, hq, hΛD, -, -, -, -⟩ := c.data
   exact fun v => Construction.Preservation.Buffer.birth_compMass_pos (hq ▸ X.hq.1) (hΛD ▸ h128)
-    c.lawW v.1
+    c.lawW v.val
 
 private theorem max3_l {a b c n : ℕ} (h : max a (max b c) ≤ n) : a ≤ n := le_trans (le_max_left _
   _) h

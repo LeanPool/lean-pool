@@ -260,7 +260,7 @@ theorem weakCertified_coefficient_forms {G : GenStage D ScalarH Dm bw j₀}
     (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2) :
     ∃ (f : OddSlot → GenSort.Sem .ctx)
       (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-      (∀ p, IsHolExtension D bw j₀ G.level p.1 (f p) (F p)) ∧
+      (∀ p, IsHolExtension D bw j₀ G.level p.val (f p) (F p)) ∧
       CoeffIs G v u γ d I c f ∧
       ctxSize D bw j₀ G.level F mres L ≤
         ENNReal.ofReal (cost * (G.fam.identity v u γ).record.size) := by
@@ -311,7 +311,7 @@ theorem uniform_weak_native_coefficient_jet_bounds (bw : ℝ) (hb : 0 < bw) (n :
       0 < D.eps G.level → G.IsSlotTransverse →
     ∀ (cost mres : ℝ) (L : ℕ), 0 ≤ cost → 0 ≤ mres → mres ≤ 2 →
       WeakCertified cost mres L G →
-    ∀ (p : OddSlot), (G.actual p).1 = nativeChain G.level p.val →
+    ∀ (p : OddSlot), (G.actual p).val = nativeChain G.level p.val →
     ∀ (v u : CompIn G.comps) (γ : G.fam.Γ v u),
       (G.fam.identity v u γ).record.length ≤ D.eps G.level →
     ∀ (d : ℕ) (I : DerivativeWord2 (d - 1)) (lam : ℝ), 0 ≤ lam →
@@ -341,7 +341,7 @@ theorem weakCertified_native_flux_joint_contDiff {G : GenStage D ScalarH Dm bw j
     (hcost : 0 ≤ cost) (hm : 0 ≤ mres) (hm2 : mres ≤ 2)
     (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level) (hb : 0 < bw)
     (hε : 0 < D.eps (G.level - 1)) (hεi : 0 < D.eps G.level) (hpar : G.IsSlotTransverse)
-    (p : OddSlot) (ha : (G.actual p).1 = nativeChain G.level p.val)
+    (p : OddSlot) (ha : (G.actual p).val = nativeChain G.level p.val)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u)
     (hlen : (G.fam.identity v u γ).record.length ≤ D.eps G.level)
     (d : ℕ) (I : DerivativeWord2 (d - 1)) (n : ℕ)
@@ -622,12 +622,12 @@ theorem weak_parent_geometry : WeakParentGeometryStatement := by
   · simpa only [C.hα, C.hq, C.hΛ, C.hζ] using C.stream
   · intro t slot ht
     exact (hflow C.D C.hα C.hq C.hΛ C.hζ C.stream C.i
-      (by have := C.hi; omega) slot.1 slot.2 (C.D.eps (C.i - 1))
-      (heps _) le_rfl t (weakParent_active_in_window hΛ slot.1 t ht)).1
+      (by have := C.hi; omega) slot.val slot.property (C.D.eps (C.i - 1))
+      (heps _) le_rfl t (weakParent_active_in_window hΛ slot.val t ht)).1
   · intro t slot ht
     exact (hflow C.D C.hα C.hq C.hΛ C.hζ C.stream C.i
-      (by have := C.hi; omega) slot.1 slot.2 (C.D.eps (C.i - 1))
-      (heps _) le_rfl t (weakParent_active_in_window hΛ slot.1 t ht)).2
+      (by have := C.hi; omega) slot.val slot.property (C.D.eps (C.i - 1))
+      (heps _) le_rfl t (weakParent_active_in_window hΛ slot.val t ht)).2
 
 end AVRegularity.Finite.WeakLift
 end
@@ -672,7 +672,7 @@ theorem weak_parent_setting_selector : WeakParentSettingAssemblyStatement := by
   by_cases hzero : R.R = 0
   · let emptyEdge : ConstituentEdges 2 (fun v : CompIn C.G.comps => ScalarH v.val.root) :=
       fun _ _ _ => []
-    let Q := familyLiftData C.D C.i slot.1 (nativeChain C.i slot.1) ρ emptyEdge
+    let Q := familyLiftData C.D C.i slot.val (nativeChain C.i slot.val) ρ emptyEdge
     have hz (v u : CompIn C.G.comps) (d : Finset.Icc 2 2) : Q.edge v u d = [] := by
       simp only [Q, familyLiftData, liftEdges, emptyEdge, List.map_nil]
     have hzNative (v u : CompIn C.G.comps) (d : Finset.Icc 2 C.Dm) :
@@ -681,32 +681,32 @@ theorem weak_parent_setting_selector : WeakParentSettingAssemblyStatement := by
       simp [weakPositiveNativeData, familyLiftData, liftEdges, ChartedFamily.fiber]
     have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.val.root) 2 C.D
       C.hα C.hq C.hΛ C.hζ C.stream hgeom.band C.i (by have := C.hi; omega)
-      slot.1 slot.2 ρ hρ.le emptyEdge
-    let a := weakSlotLeft C.D C.i slot.1
-    let b := weakSlotRight C.D C.i slot.1
+      slot.val slot.property ρ hρ.le emptyEdge
+    let a := weakSlotLeft C.D C.i slot.val
+    let b := weakSlotRight C.D C.i slot.val
     let qsEmpty := K + 4 * (H + 1) * (R.N + 2) ^ 2
     have hres := effective_lift_reserves_le K k k H R.N (weakParentCap R) 2
       (le_max_left _ _)
     let qf := max k (k + 2) + H * 2 + 2 * R.N + 2 * 2
-    have hw := native_lift_balanced_drift_sup_of_bound C.D C.i slot.1
-      (nativeChain C.i slot.1) ρ emptyEdge a b qf Cw
+    have hw := native_lift_balanced_drift_sup_of_bound C.D C.i slot.val
+      (nativeChain C.i slot.val) ρ emptyEdge a b qf Cw
       (fun n _hn t _ht z => terminal_plateau_balanced_drift_bound
         B.hα₀ B.hα₁ B.hs₀ B.hs₁ B.hq R.Λ R.hΛ B.ζ B.hζ C.D
-        C.hα C.hq C.hΛ C.hζ hgeom.band C.i hterm.le hi slot.1 slot.2 n t z)
+        C.hα C.hq C.hΛ C.hζ hgeom.band C.i hterm.le hi slot.val slot.property n t z)
     have hdepth : HasDepthAtMost Q.edge H := by
       intro path
       refine ⟨0, ?_⟩
       intro d
       rw [hz]
     have hsource : IsScaledJetEnvelope (weakParentMass C) Q.edge (Set.Icc a b)
-        (ρ / C.D.eps (C.i - 1)) Cj qsEmpty qf (weakParentPrice C) S.1 := by
+        (ρ / C.D.eps (C.i - 1)) Cj qsEmpty qf (weakParentPrice C) S.val := by
       refine ⟨hS.nonneg, hS.row_sum, hS.col_sum, ?_⟩
       intro v u r _ q _
       simp only [hz, List.map_nil, List.sum_nil, Finset.sum_const_zero, mul_zero]
       exact zero_le
     have hsetting := native_lift_setting_of_fiber_facts C.D C.i hi hΛ hζ hgeom.band
       slot ρ hρ hcell hlam Q rfl rfl rfl (weakParentMass C) hn.mass_pos
-      H R.N K k k R.hN (le_refl 2) CG Cw Cj (weakParentPrice C) S.1
+      H R.N K k k R.hN (le_refl 2) CG Cw Cj (weakParentPrice C) S.val
       hg.2 (fun r hr => hg.1 r (hr.trans hres.1)) hw hdepth
       (fun v u d γ hγ => by rw [hz] at hγ; contradiction)
       (fun v u d γ hγ => by rw [hz] at hγ; contradiction)
@@ -716,9 +716,9 @@ theorem weak_parent_setting_selector : WeakParentSettingAssemblyStatement := by
       ρ (C.D.eps (C.i - 1)) (C.D.eps C.i / Real.sqrt (C.D.kap C.i))
       (ocDStar C.D.q C.D.Λ C.i (C.D.kap C.i) (C.D.kap (C.i - 1)))
       (ocDStar C.D.q C.D.Λ C.i (C.D.kap C.i) (C.D.kap (C.i - 1)) / ρ)
-      (ρ / C.D.eps (C.i - 1)) (pulseParallel slot.1)
-      (pulseShearProfile C.D.α C.D.q C.D.Λ C.i C.D.ζ (C.D.kap C.i) slot.1)
-      qsEmpty qf (weakParentPrice C) S.1 hsetting
+      (ρ / C.D.eps (C.i - 1)) (pulseParallel slot.val)
+      (pulseShearProfile C.D.α C.D.q C.D.Λ C.i C.D.ζ (C.D.kap C.i) slot.val)
+      qsEmpty qf (weakParentPrice C) S.val hsetting
     let Cc := Classical.choose hex
     have hc := Classical.choose_spec hex
     refine {
@@ -757,8 +757,8 @@ theorem weak_parent_setting_selector : WeakParentSettingAssemblyStatement := by
         simpa only [one_mul] using Nat.mul_le_mul_right R.N R.hJ
       exact hp.trans ((Nat.le_add_left _ _).trans (le_max_right _ _))
     let raw := weakPositiveNativeData C.i C.G slot
-    let a := weakSlotLeft C.D C.i slot.1
-    let b := weakSlotRight C.D C.i slot.1
+    let a := weakSlotLeft C.D C.i slot.val
+    let b := weakSlotRight C.D C.i slot.val
     let Q := restrictLiftData (weakParentCap R) hKD {raw with edge := windowEdges a b raw.edge}
     let qf := max k (k + 2) + H * weakParentCap R + 2 * R.N + 2 * weakParentCap R
     have hz (v u : CompIn C.G.comps) (d : Finset.Icc 2 C.Dm)
@@ -768,24 +768,24 @@ theorem weak_parent_setting_selector : WeakParentSettingAssemblyStatement := by
       simp only [windowEdges, hz v u d hd, List.map_nil]
     have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.val.root) C.Dm C.D
       C.hα C.hq C.hΛ C.hζ C.stream hgeom.band C.i (by have := C.hi; omega)
-      slot.1 slot.2 ρ hρ.le (C.G.fam.fiber slot (C.G.actual slot))
-    have hw := native_lift_balanced_drift_sup_of_bound C.D C.i slot.1
-      (nativeChain C.i slot.1) ρ (C.G.fam.fiber slot (C.G.actual slot)) a b qf Cw
+      slot.val slot.property ρ hρ.le (C.G.fam.fiber slot (C.G.actual slot))
+    have hw := native_lift_balanced_drift_sup_of_bound C.D C.i slot.val
+      (nativeChain C.i slot.val) ρ (C.G.fam.fiber slot (C.G.actual slot)) a b qf Cw
       (fun n _hn t _ht z => terminal_plateau_balanced_drift_bound
         B.hα₀ B.hα₁ B.hs₀ B.hs₁ B.hq R.Λ R.hΛ B.ζ B.hζ C.D
-        C.hα C.hq C.hΛ C.hζ hgeom.band C.i hterm.le hi slot.1 slot.2 n t z)
+        C.hα C.hq C.hΛ C.hζ hgeom.band C.i hterm.le hi slot.val slot.property n t z)
     have hdepth : HasDepthAtMost Q.edge H :=
       restrictSource_depth _ hKD _ (windowEdges_depth a b raw.edge
         (liftEdges_depth _ _ _ (chartedFiber_depth C.G.fam slot (C.G.actual slot) hn.depth)))
     have hsource : IsScaledJetEnvelope (weakParentMass C) Q.edge (Set.Icc a b)
-        (ρ / C.D.eps (C.i - 1)) Cj qs qf (weakParentPrice C) S.1 := by
+        (ρ / C.D.eps (C.i - 1)) Cj qs qf (weakParentPrice C) S.val := by
       have he := restrictSource_scaled_envelope (weakParentCap R) hKD
         (windowEdges a b raw.edge) hzClip (weakParentMass C) (Set.Icc a b) 1 Cj
-        qs qf (weakParentPrice C) S.1 (hn.source S.1 hS slot)
+        qs qf (weakParentPrice C) S.val (hn.source S.val hS slot)
       simpa only [Q, restrictLiftData, ρ, div_self hρ.ne'] using he
     have hsetting := native_lift_setting_of_fiber_facts C.D C.i hi hΛ hζ hgeom.band
       slot ρ hρ hcell hlam Q rfl rfl rfl (weakParentMass C) hn.mass_pos
-      H R.N K k k R.hN (le_max_left _ _) CG Cw Cj (weakParentPrice C) S.1
+      H R.N K k k R.hN (le_max_left _ _) CG Cw Cj (weakParentPrice C) S.val
       hg.2 hg.1 hw hdepth
       (fun v u d γ hγ => hn.transverse slot v u (degreeRangeInclusion _ _ hKD d) γ hγ)
       (fun v u d γ hγ => hn.measurable slot v u (degreeRangeInclusion _ _ hKD d) γ hγ)

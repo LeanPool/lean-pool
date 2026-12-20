@@ -527,11 +527,12 @@ theorem outMeanSq_eq_terminal {K : ScalarConstants} {g₁ : ℝ}
           ENNReal.ofReal (‖cellFourierCoeff (stageScaled F θ
             (⟨Fin.last Nw, x, βs, e⟩ : B1WIndex ι h Nw m Ks) F.b) 0‖ ^ 2) =
           ENNReal.ofReal ((F.π x)⁻¹ *
-            (F.ϖ ^ (βs.1.1 + βs.1.2) / ((βs.1.1.factorial * βs.1.2.factorial : ℕ) : ℝ)) ^ 2 *
-            ‖cellFourierCoeff (planeBlochC θ (fun y => momentWeight βs.1 y *
+            (F.ϖ ^ (βs.val.1 + βs.val.2) /
+              ((βs.val.1.factorial * βs.val.2.factorial : ℕ) : ℝ)) ^ 2 *
+            ‖cellFourierCoeff (planeBlochC θ (fun y => momentWeight βs.val y *
               inner ℝ (stdOrthonormalBasis ℝ (h x) e)
                 (planeValue (F.u (Fin.last Nw) x F.b) y))) 0‖ ^ 2) :=
-      fun βs e => outMeanSq_term_eq F m Ks θ hπ hΘ x βs.1 βs.2 e
+      fun βs e => outMeanSq_term_eq F m Ks θ hπ hΘ x βs.val βs.property e
     rw [Finset.sum_congr rfl fun βs _ => Finset.sum_congr rfl fun e _ => key βs e]
     rw [Finset.sum_coe_sort (momentIndices (b1wLevelMoments m Ks (Fin.last Nw)))
       (fun β => ∑ e : Fin (Module.finrank ℝ (h x)), ENNReal.ofReal ((F.π x)⁻¹ *
@@ -659,7 +660,7 @@ theorem stageSourceHs (hS : FwdSameStatement.{u, v}) (hL : FwdLetterStatement.{u
     rw [F.piece.hϖ]
     exact Real.sqrt_pos.2 (div_pos F.piece.hη (by linarith [F.piece.hS]))
   have hLetAE := ae_all_iff.2 fun n : Fin (top + 1) =>
-    hCL n.val g₁ F θ hlet (hJtop n.val (by have := n.2; omega)) hρ
+    hCL n.val g₁ F θ hlet (hJtop n.val (by have := n.isLt; omega)) hρ
   have hExpAE := stageExpansion K g₁ F θ m Ks hslow hord letterBloch (amplitudeIdMoments K g₁ F)
   filter_upwards [hExpAE, hLetAE, ae_restrict_mem measurableSet_Icc] with r hExp hLet hrmem
   intro k X hX S Fl hS' hFl'

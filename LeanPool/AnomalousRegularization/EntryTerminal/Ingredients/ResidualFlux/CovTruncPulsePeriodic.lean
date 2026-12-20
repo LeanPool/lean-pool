@@ -147,14 +147,14 @@ theorem term_aestronglyMeasurable (hρ : 0 < ρ) (v u : ι) (r : Fin (R + 1))
         (Nat.le_of_lt_succ r.isLt) K)).continuous.comp_stronglyMeasurable
         (hW.comp_measurable measurable_subtypeVal))
   have hb : StronglyMeasurable (fun t : Set.Icc a b =>
-      P.termCLM hρ v u r t t.2 (W t)) := by
+      P.termCLM hρ v u r t t.property (W t)) := by
     have hmul := torusMultiplier_time_stronglyMeasurable ρ hρ
       (fun t : Set.Icc a b => P.coeff v u r t) (P.measurable v u r)
-      (fun t => P.smooth v u r t t.2) (fun t => P.periodic v u r t t.2)
-      (P.jetBound v u r) (fun t => P.jetBound_bounds hρ v u r t t.2) T hT
-    have he : (fun t : Set.Icc a b => P.termCLM hρ v u r t t.2 (W t)) =
-        fun t => (T t).mulCoefficient (P.coeff v u r t) (P.smooth v u r t t.2)
-          (P.periodic v u r t t.2) (P.jetBound_bounds hρ v u r t t.2) := by
+      (fun t => P.smooth v u r t t.property) (fun t => P.periodic v u r t t.property)
+      (P.jetBound v u r) (fun t => P.jetBound_bounds hρ v u r t t.property) T hT
+    have he : (fun t : Set.Icc a b => P.termCLM hρ v u r t t.property (W t)) =
+        fun t => (T t).mulCoefficient (P.coeff v u r t) (P.smooth v u r t t.property)
+          (P.periodic v u r t t.property) (P.jetBound_bounds hρ v u r t t.property) := by
       funext t
       rw [P.termCLM_apply]
       simp only [T, torusKernelDerivativeTensorCLM_apply]
@@ -165,17 +165,17 @@ theorem term_aestronglyMeasurable (hρ : 0 < ρ) (v u : ι) (r : Fin (R + 1))
     apply stronglyMeasurable_of_restrict_of_restrict_compl (s := Set.Icc a b) measurableSet_Icc
     · have he : (Set.Icc a b).domRestrict (fun t => if ht : t ∈ Set.Icc a b then
           P.termCLM hρ v u r t ht (W t) else 0) =
-          fun t : Set.Icc a b => P.termCLM hρ v u r t t.2 (W t) := by
+          fun t : Set.Icc a b => P.termCLM hρ v u r t t.property (W t) := by
         funext t
         change (if ht : (t : ℝ) ∈ Set.Icc a b then
           P.termCLM hρ v u r t ht (W t) else 0) = _
-        rw [dite_eq_left t.2]
+        rw [dite_eq_left t.property]
       rw [he]
       exact hb
     · have he : (Set.Icc a b)ᶜ.domRestrict (fun t => if ht : t ∈ Set.Icc a b then
           P.termCLM hρ v u r t ht (W t) else 0) = fun _ => 0 := by
         funext t
-        simp only [Set.domRestrict, dite_eq_right t.2]
+        simp only [Set.domRestrict, dite_eq_right t.property]
       rw [he]
       exact stronglyMeasurable_const
   refine hext.aestronglyMeasurable.congr ?_
@@ -559,7 +559,7 @@ variable only). -/
 def CovTruncGluedPeriodic (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m : ℕ)
     (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) (t : ℝ)
     (v : CompIn G.comps) : Prop :=
-  ∀ (rs ns : Finset ℕ) (a : ℝ → Vec 2 → ∀ w : CompIn G.comps, hr w.1.root),
+  ∀ (rs ns : Finset ℕ) (a : ℝ → Vec 2 → ∀ w : CompIn G.comps, hr w.val.root),
     (∀ w, IsZ2Periodic (fun x => a t x w)) →
       IsZ2Periodic (fun x => menuGluedMeanFlux Mn G m rs ns CcT a t x v)
 
@@ -889,7 +889,7 @@ theorem covTruncReg_actualFluxJointSmooth (_x : TermResAux c) (hΛ : 1 ≤ A.Λ)
   intro p v u γ d I t ht n
   refine AVRegularity.Construction.Preservation.FullLift.native_actual_flux_joint_contDiff hcert
     hslot hnat (by omega) (by omega) hb (by rw [hlev]; exact hε) p v u γ d I ?_ ?_ n t ht
-  · have hbv : compGrade v.1 = 0 := by simp [compGrade, hbirths v]
+  · have hbv : compGrade v.val = 0 := by simp [compGrade, hbirths v]
     have := _x.reserve
     unfold compReserve
     rw [hbv]
@@ -898,7 +898,7 @@ theorem covTruncReg_actualFluxJointSmooth (_x : TermResAux c) (hΛ : 1 ≤ A.Λ)
     rw [sub_nonneg, div_le_one h2]
     exact h3
   · unfold compReserve
-    have : (0 : ℝ) ≤ ((kW.G0 + compGrade v.1 : ℕ) : ℝ) / ((kW.Hprod : ℝ) + 1) := by positivity
+    have : (0 : ℝ) ≤ ((kW.G0 + compGrade v.val : ℕ) : ℝ) / ((kW.Hprod : ℝ) + 1) := by positivity
     linarith
 
 /-- The smoothness of `G` at the order `k_c + 4p_T`, and its periodicity once the glued mean flux
@@ -984,7 +984,7 @@ remain unrestricted; IsLiftSequence makes coefficients above its degree cap vani
 def CovTruncGluedPeriodicBounded (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m depth : ℕ)
     (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) (t : ℝ)
     (v : CompIn G.comps) : Prop :=
-  ∀ (rs ns : Finset ℕ) (a : ℝ → Vec 2 → ∀ w : CompIn G.comps, hr w.1.root),
+  ∀ (rs ns : Finset ℕ) (a : ℝ → Vec 2 → ∀ w : CompIn G.comps, hr w.val.root),
     (∀ r ∈ rs, r ≤ depth) → (∀ w, IsZ2Periodic (fun x => a t x w)) →
       IsZ2Periodic (fun x => menuGluedMeanFlux Mn G m rs ns CcT a t x v)
 

@@ -228,9 +228,9 @@ theorem JointPremisesGen.oldChains_slotZero (hU : WordChainUniqueStatement.{u, v
       Measurable fun t => γ.coeff β t X z)
     (hMK : ∀ x y (o : Finset.Icc 2 D),
       (twoMpre hp (CL * g) (fun v u => if v = u then CL * g else 0)).edge x y o ≠ [] →
-      K x + o.1 ≤ K y + 2)
+      K x + o.val ≤ K y + 2)
     (hSK : ∀ x y (o : Finset.Icc 2 D), (twoSpre hp (CL * (Cth * Θ))
-      (fun v u => CL * (Real.sqrt (π u / π v) * A v u))).edge x y o ≠ [] → K x + o.1 ≤ K y + 2)
+      (fun v u => CL * (Real.sqrt (π u / π v) * A v u))).edge x y o ≠ [] → K x + o.val ≤ K y + 2)
     {Jpre Jpost Npatch : ℕ} {hNpatch : 0 < Npatch} {patch : Fin 2 → ℤ}
     {uO wO uF wF} (hch : SeamWordChains hp hΛ hchart hζ CL Jpre Jpost Npatch hNpatch patch uO wO
       uF wF)

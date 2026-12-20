@@ -153,7 +153,7 @@ open scoped ENNReal
 namespace AVRegularity.GenStage
 
 theorem stageCtx_cast_val {D : OCData} {b : ℝ} {j₀ l l' : ℕ} {p : OddSlot} (h : l = l')
-    (c : StageCtx D b j₀ l p) : (h ▸ c : StageCtx D b j₀ l' p).1 = c.val := by
+    (c : StageCtx D b j₀ l p) : (h ▸ c : StageCtx D b j₀ l' p).val = c.val := by
   subst h; rfl
 
 theorem isContextCertified_seed_of_encoding {D : OCData} {b : ℝ} {j₀ Dt Ds : ℕ}
@@ -164,7 +164,7 @@ theorem isContextCertified_seed_of_encoding {D : OCData} {b : ℝ} {j₀ Dt Ds :
     (henc : IsSeedEncoding Pt lawT rootM rootR seedKt freshKt seedKc Gt seed ι)
     (hexp : ∀ (i : ℕ) (p : ℤ) (e : Gen .ctx i p), seed.exports e ↔ Gt.exports e)
     {kW kS : InvConsts} (hcert : Gt.IsContextCertified kW)
-    (hres : ∀ v : CompIn Gt.comps, compReserve kS (ι v).1 ≤ compReserve kW v.1)
+    (hres : ∀ v : CompIn Gt.comps, compReserve kS (ι v).val ≤ compReserve kW v.val)
     (hL : kS.Lstar ≤ kW.Lstar) (hε : ∀ k, 0 ≤ D.eps k) (hb : 0 ≤ b) :
     seed.IsContextCertified kS := by
   obtain ⟨hlev, -, -, -, -, -, e, idx, -, hdata⟩ := henc
@@ -189,7 +189,7 @@ theorem isContextCertified_seed_of_encoding {D : OCData} {b : ℝ} {j₀ Dt Ds :
       refine ⟨?_, ?_, fun ctx t ht X z => ?_⟩
       · rw [hlev, hE]; exact hg
       · rw [hlev]; exact hh
-      · obtain ⟨c', hc'⟩ : ∃ c' : StageCtx D b j₀ Gt.level p, ctx.1 = c'.1 :=
+      · obtain ⟨c', hc'⟩ : ∃ c' : StageCtx D b j₀ Gt.level p, ctx.val = c'.val :=
           ⟨hlev ▸ ctx, (stageCtx_cast_val hlev ctx).symm⟩
         have hc := hflux p ctx c' hc' d α t X z
         rw [hc, hc']
@@ -237,19 +237,19 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   [∀ r, CompleteSpace (hr r)] in
 theorem seedCert_isNatural_restrict {G : GenStage D hr Dm b j₀} {N : ℕ} (hG : G.IsNatural N)
     (S : Finset Comp) (hS : S ⊆ G.comps) : (G.restrict S hS).IsNatural N :=
-  ⟨hG.1, hG.2.1, hG.2.2.1, fun v u => hG.2.2.2 ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩⟩
+  ⟨hG.1, hG.2.1, hG.2.2.1, fun v u => hG.2.2.2 ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩⟩
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
 theorem seedCert_hasTags_restrict {G : GenStage D hr Dm b j₀} {P : ProvParams} (hG : G.HasTags P)
     (S : Finset Comp) (hS : S ⊆ G.comps) : (G.restrict S hS).HasTags P :=
-  fun v u γ => hG ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩ γ
+  fun v u γ => hG ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩ γ
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
 theorem seedCert_isGenerated_restrict {G : GenStage D hr Dm b j₀} (hG : G.IsGenerated)
     (S : Finset Comp) (hS : S ⊆ G.comps) : (G.restrict S hS).IsGenerated :=
-  fun p v u γ d I k => hG p ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩ γ d I k
+  fun p v u γ d I k => hG p ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩ γ d I k
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
@@ -321,13 +321,13 @@ theorem seed_isGenerated_of_encoding
     rw [hflux p ⟨ch, hch⟩ ⟨ch, hlev ▸ hch⟩ rfl d I t X z,
       hf ⟨ch, hlev ▸ hch⟩ t (hlev ▸ ht) X z]
     dsimp only
-    by_cases h1 : IsAdmissibleChain D b j₀ Gt.level p.1
+    by_cases h1 : IsAdmissibleChain D b j₀ Gt.level p.val
         (RealChain.recenter D ch (D.eps (Gt.level - 1) • X))
-    · have h2 : IsAdmissibleChain D b j₀ seed.level p.1
+    · have h2 : IsAdmissibleChain D b j₀ seed.level p.val
           (RealChain.recenter D ch (D.eps (seed.level - 1) • X)) := by rw [hlev]; exact h1
       simp only [h1, h2, ite_true]
       rw [hlev]
-    · have h2 : ¬ IsAdmissibleChain D b j₀ seed.level p.1
+    · have h2 : ¬ IsAdmissibleChain D b j₀ seed.level p.val
           (RealChain.recenter D ch (D.eps (seed.level - 1) • X)) := by rw [hlev]; exact h1
       simp only [h1, h2, ite_false]
 

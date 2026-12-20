@@ -244,11 +244,11 @@ theorem successor_frontier_bounds (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 
         (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk →
     ∀ yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + succSchedD D₀ N p (H + 1) - 1)
       (hr u.val.root),
-      (∀ v u (γ : G'.fam.Γ v u) (hu : IsRetained m H J u.1),
+      (∀ v u (γ : G'.fam.Γ v u) (hu : IsRetained m H J u.val),
         ∀ᵐ s ∂(volume.restrict (Set.Icc tp tf)),
           (yom v u γ s).val (valueIndex2 (k + succSchedD D₀ N p (H + 1) - 1)) =
             G'.sysS (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀ hφ₀ v u γ s
-              ((Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ s).val (valueIndex2 (k + 1)))) →
+              ((Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ s).val (valueIndex2 (k + 1)))) →
     ∀ (sel : Comp → Prop) (expo : ℝ),
       ((sel = fun c => compGrade c = H + 1) ∧ expo = (succEta0 α q s) / 8 * succSigmaH q H) ∨
         ((sel = fun c => compGrade c ≤ H ∧ (compWord m c).length = J + 1) ∧
@@ -350,7 +350,7 @@ theorem successor_residual_identities (α s : ℝ) (hα₀ : 0 < α) (hα₁ : �
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
     ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root))
       (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
       (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +

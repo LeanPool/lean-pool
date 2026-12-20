@@ -461,7 +461,7 @@ theorem weak_gluing_labelSrc_slice_aemeasurable {D H N K kl L qs qf : ℕ}
   have hf : ∀ t, ContDiff ℝ (J : ℕ∞) (labelSrc N hh ℓ ρ e εc Cc A (θ t)) := fun t =>
     weak_gluing_labelSrc_contDiff hseq hhh hJX hJZ ℓ ρ e εc A hA (by
       rw [hθc t]
-      exact (Set.projIcc (M₁ / ℓ ^ 2) (M₂ / ℓ ^ 2) P.window _).2)
+      exact (Set.projIcc (M₁ / ℓ ^ 2) (M₂ / ℓ ^ 2) P.window _).property)
   -- the slice norm at the clamped time is measurable
   have hM : Measurable fun t => scalInt π' (fun y => rs ^ i • orderedDerivative β
       (labelSrc N hh ℓ ρ e εc Cc A (θ t)) y) :=
@@ -567,13 +567,13 @@ theorem weak_gluing_cutoff_transition_bound {N H J Lr Acl r : ℕ}
       D.kap (i - 1) = D.kap i → (∃ M : ℕ, (D.eps i)⁻¹ = (M : ℝ)) →
     ∀ χ χi : ℝ → Vec 2 → Vec 2, (∀ t, IsChart (χ t) (χi t)) →
       (∀ t, ContDiff ℝ (⊤ : ℕ∞) (χ t)) → (∀ t, ContDiff ℝ (⊤ : ℕ∞) (χi t)) →
-      (∀ t ∈ ocPulseWindow D.α D.q D.Λ i slot.1,
+      (∀ t ∈ ocPulseWindow D.α D.q D.Λ i slot.val,
         JetBound (χ t) (4 * (N + P.capMax) + 2 * Acl + 16 + r + 2) Dχ (D.eps (i - 1)) ∧
         JetBound (χi t) (4 * (N + P.capMax) + 2 * Acl + 16 + r + 2) Dχ (D.eps (i - 1))) →
       (∀ σ : Bool, IsQuietOn W.Q.edge (fun t z => Real.sqrt W.Q.η • W.Q.v t z)
-        (Set.Icc (weakGluingGapLeft (ocTau D.α D.q D.Λ i) slot.1 σ /
+        (Set.Icc (weakGluingGapLeft (ocTau D.α D.q D.Λ i) slot.val σ /
           (D.eps i / Real.sqrt (D.kap i)) ^ 2)
-          (weakGluingGapRight (ocTau D.α D.q D.Λ i) slot.1 σ /
+          (weakGluingGapRight (ocTau D.α D.q D.Λ i) slot.val σ /
             (D.eps i / Real.sqrt (D.kap i)) ^ 2))) →
     ∀ a b : ℝ, ∀ σ : Bool, ∀ hh, hh ≤ H → ∀ f : ℝ → Vec 2 → CompIn G.comps → ℝ,
       (∀ t ∈ Set.Icc a b, ContDiff ℝ
@@ -582,7 +582,7 @@ theorem weak_gluing_cutoff_transition_bound {N H J Lr Acl r : ℕ}
       ∫⁻ t, scalInt π (fun y => rs ^ j • orderedDerivative w
           (transitionSourceField N hh (D.eps i / Real.sqrt (D.kap i))
             (D.eps (i - 1)) (D.eps i) (D.eps i / D.eps (i - 1))
-            (trWeight (ocCutoff D.α D.q D.Λ i) (ocTau D.α D.q D.Λ i) a b slot.1 σ)
+            (trWeight (ocCutoff D.α D.q D.Λ i) (ocTau D.α D.q D.Λ i) a b slot.val σ)
             W.coeff (fun t' y' => f t' (χ t' y')) t) y) ^ (1 / 2 : ℝ) ≤
         ENNReal.ofReal (C * (D.eps i / Real.sqrt (D.kap i)) *
           Real.sqrt (1 / ocTau D.α D.q D.Λ i) *
@@ -602,28 +602,28 @@ theorem weak_gluing_cutoff_transition_bound {N H J Lr Acl r : ℕ}
     a b σ hh hhh f hf hfp j hj w
   let τ := ocTau D.α D.q D.Λ i
   let ℓ := D.eps i / Real.sqrt (D.kap i)
-  let g := weakGluingGapLeft τ slot.1 σ
-  let z := weakGluingGapRight τ slot.1 σ
+  let g := weakGluingGapLeft τ slot.val σ
+  let z := weakGluingGapRight τ slot.val σ
   have hτ : 0 < τ := Construction.Stream.ocTau_pos hΛ
-  obtain ⟨hd, hdτ, hδd, hleft, hright⟩ := weak_gluing_original_gap_geometry hτ slot.1 σ
+  obtain ⟨hd, hdτ, hδd, hleft, hright⟩ := weak_gluing_original_gap_geometry hτ slot.val σ
   have hℓ : 0 < ℓ := div_pos W.setting.e_pos (Real.sqrt_pos.mpr W.setting.ν_pos)
   have hcs : D.cellScaleSq i = ℓ ^ 2 := by
     dsimp only [OCData.cellScaleSq, ℓ]
     rw [div_pow, Real.sq_sqrt W.setting.ν_pos.le]
   have hcspos : 0 < D.cellScaleSq i := by rw [hcs]; exact sq_pos_of_pos hℓ
-  have hwindowLeft : ℓ ^ 2 * weakSlotLeft D i slot.1 =
-      (((slot.1 : ℝ) - 61 / 48) * τ) := by
+  have hwindowLeft : ℓ ^ 2 * weakSlotLeft D i slot.val =
+      (((slot.val : ℝ) - 61 / 48) * τ) := by
     rw [← hcs]
     dsimp only [weakSlotLeft]
     rw [mul_div_cancel₀ _ hcspos.ne']
     rfl
-  have hwindowRight : ℓ ^ 2 * weakSlotRight D i slot.1 =
-      (((slot.1 : ℝ) + 61 / 48) * τ) := by
+  have hwindowRight : ℓ ^ 2 * weakSlotRight D i slot.val =
+      (((slot.val : ℝ) + 61 / 48) * τ) := by
     rw [← hcs]
     dsimp only [weakSlotRight]
     rw [mul_div_cancel₀ _ hcspos.ne']
   have hgdz : g + (z - g) = z := by ring
-  have hsupp := weak_gluing_transition_weight_support hΛ i a b slot.1 σ
+  have hsupp := weak_gluing_transition_weight_support hΛ i a b slot.val σ
   have hb := hgate i G π slot W rs hrs hrse heE hplateau he χ χi hchart hχ hχi
     g (z - g) hd (by rw [hwindowLeft]; exact hleft)
     (by rw [hgdz, hwindowRight]; exact hright)
@@ -633,9 +633,9 @@ theorem weak_gluing_cutoff_transition_bound {N H J Lr Acl r : ℕ}
       apply hJ t
       exact ⟨hleft.trans ht.1, ht.2.trans hright⟩)
     (by rw [hgdz]; exact hquiet σ)
-    (trWeight (ocCutoff D.α D.q D.Λ i) τ a b slot.1 σ) (Kcut / τ) (τ / 48)
+    (trWeight (ocCutoff D.α D.q D.Λ i) τ a b slot.val σ) (Kcut / τ) (τ / 48)
     (div_nonneg hτ.le (by norm_num)) hδd
-    (fun t => (abs_trWeight_le _ _ _ _ _ _ t).trans (hcut _ _ _ _ hΛ slot.1 t))
+    (fun t => (abs_trWeight_le _ _ _ _ _ _ t).trans (hcut _ _ _ _ hΛ slot.val t))
     (by rw [hgdz]; exact hsupp.1) (Set.Icc a b) measurableSet_Icc hsupp.2 hh hhh f hf hfp j hj w
   have hJhh : (∑ b ∈ Finset.range (hh + 1), P.S ^ (hh - b) * (CI * P.S ^ b)) ≤ JT :=
     Finset.single_le_sum

@@ -103,7 +103,7 @@ def Frame.sourceDissipation (F : Frame D hr Dm bw j₀) (grade : Bool) : ℝ :=
   D.κ (F.m - 1) * ∫ t in Set.Icc F.tp F.tf,
     massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.val.root) (K := fun _ => F.k)
       (rhoEnh D F.cr F.m) (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
-      (fun v => if grade || (compWord F.m v.1).length = F.J then (F.Yw v t).val else 0)
+      (fun v => if grade || (compWord F.m v.val).length = F.J then (F.Yw v t).val else 0)
 
 /-- The time-integrated flux energy in the extended components with their marker weights. -/
 def Frame.rowEnergy (F : Frame D hr Dm bw j₀) (OF : F.RowFlux) : ℝ :=
@@ -123,7 +123,7 @@ open scoped Classical in
 def Frame.RealizesRows (F : Frame D hr Dm bw j₀) (grade : Bool) (OF : F.RowFlux) : Prop :=
   ∀ v, ∀ t ∈ Set.Icc F.tp F.tf,
     (OF v t).toFunction.jet (valueIndex2 F.k) =ᵐ[volume.restrict AVenhance.unitCube]
-      fun x => if F.select grade v.1 then
+      fun x => if F.select grade v.val then
         omittedFlux F.G' F.k (IsRetained F.m F.H F.J) F.yom v t x else 0
 
 /-- The physical values of the readout flux agree almost everywhere with the selected omitted flux.
@@ -156,7 +156,7 @@ def WordLengthRowStatement (F : Frame D hr Dm bw j₀) (l : ℕ) (C : ℝ) : Pro
   ∃ OF : F.RowFlux,
     (∀ v, ∀ t ∈ Set.Icc F.tp F.tf,
       (OF v t).toFunction.jet (valueIndex2 F.k) =ᵐ[volume.restrict AVenhance.unitCube]
-        fun x => if compGrade v.1 ≤ F.H ∧ (compWord F.m v.1).length = l then
+        fun x => if compGrade v.val ≤ F.H ∧ (compWord F.m v.val).length = l then
           omittedFlux F.G' F.k (IsRetained F.m F.H (l - 1)) F.yom v t x else 0) ∧
     (∀ v, MemLp (OF v) 2 (volume.restrict (Set.Icc F.tp F.tf))) ∧
     F.rowEnergy OF ≤
@@ -164,7 +164,7 @@ def WordLengthRowStatement (F : Frame D hr Dm bw j₀) (l : ℕ) (C : ℝ) : Pro
         (D.κ (F.m - 1) * ∫ t in Set.Icc F.tp F.tf,
           massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.val.root) (K := fun _ => F.k)
             (rhoEnh D F.cr F.m) (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
-            (fun v => if (compWord F.m v.1).length = l - 1 then (F.Yw v t).val else 0))
+            (fun v => if (compWord F.m v.val).length = l - 1 then (F.Yw v t).val else 0))
 
 /-- The same row producer is used at every prefix, including the final omitted row.
 The degenerate cases are included: the range is 1..J+1, never empty; J=0 has no interior forced
@@ -222,7 +222,7 @@ theorem frontier_retained_trace_unique (G Gr : GenStage D hr Dm bw j₀)
     (h0 : IsRetainedTrace G Gr m p tp f Y0) (h1 : IsRetainedTrace G Gr m p tp f Y1) : Y0 = Y1 := by
   classical
   funext v
-  by_cases hv : v.1 ∈ G.comps
+  by_cases hv : v.val ∈ G.comps
   · exact covImage_unique _ _ _ _ (h0.1 v hv) (h1.1 v hv)
   · rw [h0.2 v hv, h1.2 v hv]
 
@@ -245,8 +245,8 @@ theorem grade_source_energy_of_retained_solution (F : Frame D hr Dm bw j₀)
       (rhoEnh D F.cr F.m) (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
       (fun v => (F.Yw v t).val)
   have hI : 0 ≤ I := integral_nonneg fun t => massGradNormSq_nonneg _ _
-    (fun (v : CompIn F.Gr.comps) => div_pos (Buffer.birth_compMass_pos hq hΛ F.law v.1)
-      (sq_pos_of_pos (Buffer.birth_compMarker_pos hq hΛ F.law v.1))) _
+    (fun (v : CompIn F.Gr.comps) => div_pos (Buffer.birth_compMass_pos hq hΛ F.law v.val)
+      (sq_pos_of_pos (Buffer.birth_compMarker_pos hq hΛ F.law v.val))) _
   have he := (hc.2 Y Y F.Yw F.Yw Yk Yk hsol hsol).2 (F.Gr.marker F.law) (Or.inr rfl)
     F.tf ⟨ht, le_rfl⟩
   have he' : weightedNorm (rhoEnh D F.cr F.m) (F.Gr.mass F.law) (F.Gr.marker F.law)
@@ -407,11 +407,11 @@ def FrontierAnalyticProductionDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (�
         (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk →
     ∀ yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + succSchedD D₀ N p (H + 1) - 1)
       (hr u.val.root),
-      (∀ v u (γ : G'.fam.Γ v u) (hu : IsRetained m H J u.1),
+      (∀ v u (γ : G'.fam.Γ v u) (hu : IsRetained m H J u.val),
         ∀ᵐ t ∂(volume.restrict (Set.Icc tp tf)),
           (yom v u γ t).val (valueIndex2 (k + succSchedD D₀ N p (H + 1) - 1)) =
             G'.sysS (succProvParams D Cw kI.cr σ₀ (succEta0 α q t) N p) seedK freshK φ₀ hφ₀ v u γ t
-              ((Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ t).val (valueIndex2 (k + 1)))) →
+              ((Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ t).val (valueIndex2 (k + 1)))) →
     let F : Frame D hr (succSchedD D₀ N p (H + 1)) bw j₀ :=
       { G := G, G' := G', law := law, m := m, H := H, J := J, k := k,
         cr := kI.cr, η := succEta0 α q s,
@@ -528,14 +528,14 @@ theorem sq_budget_of_abs_le {a C x : ℝ} (h : |a| ≤ C) : (a * x) ^ 2 ≤ (C *
 
 theorem Frame.mass_ratio_pos (F : Frame D hr Dm bw j₀) (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) :
     ∀ v, 0 < F.G'.mass F.law v / F.G'.marker F.law v ^ 2 := fun v =>
-  div_pos (Buffer.birth_compMass_pos hq hΛ F.law v.1)
-    (pow_pos (Buffer.birth_compMarker_pos hq hΛ F.law v.1) 2)
+  div_pos (Buffer.birth_compMass_pos hq hΛ F.law v.val)
+    (pow_pos (Buffer.birth_compMarker_pos hq hΛ F.law v.val) 2)
 
 theorem Frame.mass_ratio_pos_retained (F : Frame D hr Dm bw j₀) (hq : 1 < D.q)
     (hΛ : 128 ≤ D.Λ) :
     ∀ v, 0 < F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2 := fun v =>
-  div_pos (Buffer.birth_compMass_pos hq hΛ F.law v.1)
-    (pow_pos (Buffer.birth_compMarker_pos hq hΛ F.law v.1) 2)
+  div_pos (Buffer.birth_compMass_pos hq hΛ F.law v.val)
+    (pow_pos (Buffer.birth_compMarker_pos hq hΛ F.law v.val) 2)
 
 theorem Frame.sourceDissipation_nonneg (F : Frame D hr Dm bw j₀) (grade : Bool)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hν : 0 ≤ D.κ (F.m - 1)) :

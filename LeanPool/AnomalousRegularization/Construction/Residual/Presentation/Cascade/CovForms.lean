@@ -58,14 +58,14 @@ theorem iSup_covBound_le {H : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {tp tf L : ℝ
   rcases isEmpty_or_nonempty (Set.Icc tp tf) with hE | hN
   · rw [Real.iSup_of_isEmpty]
     exact hL
-  · exact ciSup_le fun t => hb t.1 t.2
+  · exact ciSup_le fun t => hb t.val t.property
 
 /-- Each matrix is bounded by the supremum over the window. -/
 theorem le_iSup_covBound {H : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {tp tf L : ℝ}
     (hb : ∀ t ∈ Set.Icc tp tf, covBound (H t) ≤ L) {t : ℝ} (ht : t ∈ Set.Icc tp tf) :
     covBound (H t) ≤ ⨆ t : Set.Icc tp tf, ∑ a : Fin 2, ∑ a' : Fin 2, |H t a a'| := by
   have hbdd : BddAbove (Set.range fun t : Set.Icc tp tf => ∑ a : Fin 2, ∑ a' : Fin 2, |H t a a'|) :=
-    ⟨L, by rintro _ ⟨s, rfl⟩; exact hb s.1 s.2⟩
+    ⟨L, by rintro _ ⟨s, rfl⟩; exact hb s.val s.property⟩
   exact le_ciSup hbdd (⟨t, ht⟩ : Set.Icc tp tf)
 
 /-- The supremum is nonnegative. -/
@@ -415,7 +415,7 @@ def FineLiftAt' (F : Frame D hr Dm b j₀) (law : BirthLaw) (c₀ cr Ck Ain : �
     F.Mn.lenFactor = 1 → F.Mn.anchor = 0 → F.G.level = F.m →
     0 ≤ Ain → (∀ v, 0 < F.G.mass law v) → 0 < rhoStar D c₀ F.m → 0 < D.κ F.m →
     (∀ v : CompIn F.G.comps, Measurable
-      (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc F.tp F.tf} => F.uh z.1.1 z.1.2 v)) →
+      (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc F.tp F.tf} => F.uh z.val.1 z.val.2 v)) →
     AVRegularity.Construction.Preservation.Assembly.RetainedHigherValuesStatement
       F.Gr F.Naux F.tp F.tf F.Y →
     LiftSource F law K →

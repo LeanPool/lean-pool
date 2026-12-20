@@ -141,10 +141,10 @@ theorem fsDiag_mean_of_term {minimumDegree : ℕ} {P : ProvParams} {Mn : SuccMen
   simp only [Finset.sum_apply, Pi.smul_apply, map_sum, map_smul, smul_eq_mul] at e3 ⊢
   rw [e3]
   refine Finset.sum_congr rfl fun k hk => ?_
-  by_cases hc : ocCutoff D.α D.q D.Λ G.level k.1 t = 0
+  by_cases hc : ocCutoff D.α D.q D.Λ G.level k.val t = 0
   · simp [hc]
   · congr 1
-    exact hterm k.1 k.2 hc
+    exact hterm k.val k.property hc
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
@@ -287,7 +287,7 @@ theorem rightPathReg : RightPathRegStatement := by
   have hwin := mem_ocPulseWindow_of_ocCutoff_ne_zero hτ hcut
   have ht' := clock_mem_window D G.level k t hτ hcc hcut
   have hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k) := by
-    have := (G.actual ⟨k, hk⟩).2
+    have := (G.actual ⟨k, hk⟩).property
     rwa [hin.stage.natural.2.2.1 ⟨k, hk⟩] at this
   have hA : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k) ∧ Odd k := ⟨hadm, hk⟩
   have hE : ActualFluxJointSmooth G := actualFluxJointSmooth P Mn G G' depth CcT hin
@@ -554,7 +554,7 @@ def FSDiagJetR : Prop :=
 theorem fsDiagTerm_of_steps (S : FSDiagSmooth) (JL : FSDiagJetL) (JR : FSDiagJetR) :
     FSDiagTerm := by
   intro hr _ _ _ _ _ _ D Dm b j₀ P Mn G G' depth CcT hin W p t hp x a ha v ℓ x' j n h2 hn k hk hc
-  have hex : ∀ w : CompIn G.comps, ∃ Tw : Vec 2 → hr w.1.root, ContDiff ℝ (⊤ : ℕ∞) Tw ∧
+  have hex : ∀ w : CompIn G.comps, ∃ Tw : Vec 2 → hr w.val.root, ContDiff ℝ (⊤ : ℕ∞) Tw ∧
       ∀ (r : ℕ) (I : DerivativeWord2 r), r ≤ Mn.N + Dm →
         orderedDerivative I Tw (x + x') = orderedDerivative I (fun y => a t y w) (x + x') :=
     fun w => smoothJetRealization (Mn.N + Dm) (fun y => a t y w) (by exact_mod_cast ha w) (x + x')
@@ -633,7 +633,7 @@ theorem rightPulseRead : RightPulseReadStatement := by
   have hτ : 0 < ocTau D.α D.q D.Λ G.level := Construction.Stream.ocTau_pos hΛ
   have ht' := clock_mem_window D G.level k t hτ hcc hcut
   have hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k) := by
-    have := (G.actual ⟨k, hk⟩).2
+    have := (G.actual ⟨k, hk⟩).property
     rwa [hin.stage.natural.2.2.1 ⟨k, hk⟩] at this
   have hA : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k) ∧ Odd k := ⟨hadm, hk⟩
   have hE : ActualFluxJointSmooth G := actualFluxJointSmooth P Mn G G' depth CcT hin
@@ -656,12 +656,12 @@ theorem rightPulseRead : RightPulseReadStatement := by
       (fun s' y' => menuCovPRep Mn D G.level Mn.p (fun _ => g) (c * s')
         (D.flowOf (G.level - 1) (c * s') (ρ • y') (D.slotAnchor G.level k))) r n (c⁻¹ * t)
       (ρ⁻¹ • (fun s' y => D.flowOf (G.level - 1) (D.slotAnchor G.level k) y s') t y) z k') v) =
-      ∑ π : StagePath G r, if hπ : π.tgt = v.1 ∧ π.src ∈ G.comps then
+      ∑ π : StagePath G r, if hπ : π.tgt = v.val ∧ π.src ∈ G.comps then
         fieldCellMean (fun z => liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
           (pathEdges G π ⟨k, hk⟩ ⟨nativeChain G.level k, hadm⟩))
           (W.Cc (SuccSource.copyQuad [] r π) k (nativeChain G.level k))
           (fun s' X' => Pi.single (0 : Fin (r + 1))
-            (ℓ (rootPathMap hr π.src.root π.mapList v.1.root
+            (ℓ (rootPathMap hr π.src.root π.mapList v.val.root
               (menuCovPRep Mn D G.level Mn.p (fun _ => g) (c * s')
                 (D.flowOf (G.level - 1) (c * s') (ρ • X') (D.slotAnchor G.level k))
                 ⟨π.src, hπ.2⟩))))
@@ -677,9 +677,9 @@ theorem rightPulseRead : RightPulseReadStatement := by
       (fun h' π' => W.Cc (SuccSource.copyQuad [] h' π') k (nativeChain G.level k))
       (fun h' _ _ π' => (W.lifts (SuccSource.copyQuad [] h' π')) k (nativeChain G.level k) hA)
     rw [key, finsum_eq_sum_of_fintype]
-  have hpj : ∀ (π : StagePath G r) (hπ : π.tgt = v.1 ∧ π.src ∈ G.comps),
+  have hpj : ∀ (π : StagePath G r) (hπ : π.tgt = v.val ∧ π.src ∈ G.comps),
       pathJ Mn G π (W.Cc (SuccSource.copyQuad [] r π)) n k t
-        (fun z => ℓ (rootPathMap hr π.src.root π.mapList v.1.root
+        (fun z => ℓ (rootPathMap hr π.src.root π.mapList v.val.root
           (menuCovPRep Mn D G.level Mn.p (fun _ => g) t z ⟨π.src, hπ.2⟩))) y j =
       ∑ k' : Fin 2, jacMatrix (fun y => D.flowOf (G.level - 1) t y (D.slotAnchor G.level k))
           ((fun s' y => D.flowOf (G.level - 1) (D.slotAnchor G.level k) y s') t y) j k' *
@@ -688,7 +688,7 @@ theorem rightPulseRead : RightPulseReadStatement := by
             (pathEdges G π ⟨k, hk⟩ ⟨nativeChain G.level k, hadm⟩))
             (W.Cc (SuccSource.copyQuad [] r π) k (nativeChain G.level k))
             (fun s' X' => Pi.single (0 : Fin (r + 1))
-              (ℓ (rootPathMap hr π.src.root π.mapList v.1.root
+              (ℓ (rootPathMap hr π.src.root π.mapList v.val.root
                 (menuCovPRep Mn D G.level Mn.p (fun _ => g) (c * s')
                   (D.flowOf (G.level - 1) (c * s') (ρ • X') (D.slotAnchor G.level k))
                   ⟨π.src, hπ.2⟩))))
@@ -706,11 +706,11 @@ theorem rightPulseRead : RightPulseReadStatement := by
         (pathEdges G π ⟨k, hk⟩ ⟨nativeChain G.level k, hadm⟩))
       (W.Cc (SuccSource.copyQuad [] r π) k (nativeChain G.level k))
       (fun s' X' => (fun _ z => (Pi.single (0 : Fin (r + 1))
-        (ℓ (rootPathMap hr π.src.root π.mapList v.1.root
+        (ℓ (rootPathMap hr π.src.root π.mapList v.val.root
           (menuCovPRep Mn D G.level Mn.p (fun _ => g) t z ⟨π.src, hπ.2⟩))) : Fin (r + 1) → ℝ))
         (c * s') (D.flowOf (G.level - 1) (c * s') (ρ • X') (D.slotAnchor G.level k)))
       (fun s' X' => Pi.single (0 : Fin (r + 1))
-        (ℓ (rootPathMap hr π.src.root π.mapList v.1.root
+        (ℓ (rootPathMap hr π.src.root π.mapList v.val.root
           (menuCovPRep Mn D G.level Mn.p (fun _ => g) (c * s')
             (D.flowOf (G.level - 1) (c * s') (ρ • X') (D.slotAnchor G.level k))
             ⟨π.src, hπ.2⟩))))
@@ -737,7 +737,7 @@ theorem rightPulseRead : RightPulseReadStatement := by
   simp only [hpath, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun π _ => ?_
-  by_cases hπ : π.tgt = v.1 ∧ π.src ∈ G.comps
+  by_cases hπ : π.tgt = v.val ∧ π.src ∈ G.comps
   · simp only [hπ, and_self, dite_true]
     rw [hpj π hπ]
   · simp [hπ]

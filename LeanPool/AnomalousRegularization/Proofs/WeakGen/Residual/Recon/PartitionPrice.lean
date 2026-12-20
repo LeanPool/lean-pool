@@ -198,7 +198,8 @@ theorem weakReconPartition (plan : WeakPassagePlan)
     (hkapP.trans hkap.symm)
     (fun slot t ht => by
       rw [hK]
-      exact hflow slot.1 slot.2 (c.D.eps (i - 1)) (slotLifts slot).setting.E_pos le_rfl t ht)
+      exact hflow slot.val slot.property (c.D.eps (i - 1))
+        (slotLifts slot).setting.E_pos le_rfl t ht)
     hquiet (r.tq i) (r.a + A.T₀) f₀ (by rw [hK]; exact hf₀) hp₀ hm₀
   generalize hd₀ : gate.choose_spec.choose = d₀ at hb
   generalize hC₀ : gate.choose = C₀ at hb

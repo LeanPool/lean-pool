@@ -1059,16 +1059,16 @@ theorem form {Acl Kres : ℕ} [∀ r, Nontrivial (hr r)] {Creg : ℕ → ℝ} {C
       (c.m - 1) t).1)
     (fun t _ => (streamVel_facts α s hα₀ hα₁ hs₀ hs₁ q hq ζ hζ Λ hΛ c.D.Φ c.hseq
       (c.m - 1) t).2) hD2 Creg hS (rhoEnh c.D kI.cr c.m) (Cpr * c.Ain) c.trace_norm
-  have hyom : ∀ v u (γ : c.G'.fam.Γ v u) (hu : IsRetained c.m H J u.1),
+  have hyom : ∀ v u (γ : c.G'.fam.Γ v u) (hu : IsRetained c.m H J u.val),
       ∀ᵐ t ∂(volume.restrict (Set.Icc c.tp c.tf)),
         (yom v u γ t).val (valueIndex2 (succKc r₀ D₀ H J N p Acl + 2 * p +
             succSchedD D₀ N p (H + 1) - 1)) =
           c.G'.sysS (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p) c.seedK c.freshK φ₀
-            hφ₀ v u γ t ((Ywk ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ t).val
+            hφ₀ v u γ t ((Ywk ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ t).val
               (valueIndex2 (succKc r₀ D₀ H J N p Acl + 2 * p + 1))) := by
     intro v u γ hu
     exact ae_restrict_of_forall_mem measurableSet_Icc fun t ht =>
-      hv t ht v u γ (Finset.mem_filter.2 ⟨u.2, hu⟩)
+      hv t ht v u γ (Finset.mem_filter.2 ⟨u.property, hu⟩)
   have hgrade := c.frontierAt hT hm _ hk Y0k Yk Ywk Ykk htr' hsol' yom hyom
   have hlength := c.frontierAt hF hm _ hk Y0k Yk Ywk Ykk htr' hsol' yom hyom
   have hAin : 0 ≤ c.Ain := le_trans (by unfold weightedNorm; exact Real.sqrt_nonneg _) c.hf

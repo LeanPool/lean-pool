@@ -184,7 +184,7 @@ def cdCE (c : WeakPassageInstance plan R) (Dc i : ℕ) (hi : c.M < i) (hit : i �
       PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root) :=
   if h : v.val ∈ (c.stage (i - 1)).comps ∧ u.val ∈ (c.stage (i - 1)).comps then
     ∑ γ : (c.stage (i - 1)).fam.Γ ⟨v.val, h.1⟩ ⟨u.val, h.2⟩,
-      if cdIsGrade r (cdEdgeSource c i hi hit ⟨v.val, h.1⟩ ⟨u.val, h.2⟩ γ).1 then
+      if cdIsGrade r (cdEdgeSource c i hi hit ⟨v.val, h.1⟩ ⟨u.val, h.2⟩ γ).val then
         (c.stage (i - 1)).physCoeff ⟨v.val, h.1⟩ ⟨u.val, h.2⟩ γ d.val s x
       else 0
   else 0
@@ -253,9 +253,9 @@ theorem cdW_continuousOn (c : WeakPassageInstance plan R) (r : WeakPassageRun c)
   classical
   unfold cdW cdReadout
   refine continuousOn_finsetSum _ fun v' _ => ?_
-  by_cases hc : compParent i v'.1 = v.val ∧ True
+  by_cases hc : compParent i v'.val = v.val ∧ True
   · simp only [hc, and_self, ↓reduceIte]
-    exact continuousOn_smul_truncate (hK v'.1) (cdWeight c i v'.1) (Uhi (i - 1) v') (hpass.1 v')
+    exact continuousOn_smul_truncate (hK v'.val) (cdWeight c i v'.val) (Uhi (i - 1) v') (hpass.1 v')
   · simp only [hc, ↓reduceIte]
     exact continuousOn_const
 
@@ -328,25 +328,26 @@ selected children. -/
 theorem cdReadout_jet_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
     (hK : ∀ w, K' ≤ weakReductionReserve R m w) (i : ℕ) (p : Comp → Prop)
     (U : ∀ v' : CompIn (c.stage (i - 1)).comps,
-      TorusHk (weakReductionReserve R m v'.1) (ScalarH v'.1.root))
+      TorusHk (weakReductionReserve R m v'.val) (ScalarH v'.val.root))
     (v : CompIn (c.stage i).comps) {m' : ℕ} (hm' : m' ≤ K') (w : DerivativeWord2 m') :
     torusJetOrder (cdReadout c m K' hK i p U v) m' w =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => ∑ v' : CompIn (c.stage (i - 1)).comps,
-        if compParent i v'.1 = v.val ∧ p v'.1 then cdWeight c i v'.1 • torusJetOrder (U v') m' w x
+        if compParent i v'.val = v.val ∧ p v'.val then
+          cdWeight c i v'.val • torusJetOrder (U v') m' w x
         else 0 := by
   unfold cdReadout
   refine (cdJet_sum_ae Finset.univ _ hm' w).trans ?_
   have hall : ∀ v' ∈ (Finset.univ : Finset (CompIn (c.stage (i - 1)).comps)),
-      torusJetOrder (if compParent i v'.1 = v.val ∧ p v'.1 then
-        cdWeight c i v'.1 • truncateTorusHk (hK v'.1) (U v') else 0) m' w =ᵐ[volume.restrict
-        AVenhance.unitCube] fun x => if compParent i v'.1 = v.val ∧ p v'.1 then
-          cdWeight c i v'.1 • torusJetOrder (U v') m' w x else 0 := by
+      torusJetOrder (if compParent i v'.val = v.val ∧ p v'.val then
+        cdWeight c i v'.val • truncateTorusHk (hK v'.val) (U v') else 0) m' w =ᵐ[volume.restrict
+        AVenhance.unitCube] fun x => if compParent i v'.val = v.val ∧ p v'.val then
+          cdWeight c i v'.val • torusJetOrder (U v') m' w x else 0 := by
     intro v' _
-    by_cases hv : compParent i v'.1 = v.val ∧ p v'.1
+    by_cases hv : compParent i v'.val = v.val ∧ p v'.val
     · simp only [hv, and_self, ↓reduceIte]
       refine (cdJet_smul_ae _ _ hm' w).trans ?_
-      filter_upwards [Construction.Preservation.FullLift.torusJetOrder_truncate_ae (hK v'.1) (U v')
-        hm' w] with x hx
+      filter_upwards [Construction.Preservation.FullLift.torusJetOrder_truncate_ae
+        (hK v'.val) (U v') hm' w] with x hx
       rw [hx]
     · simp only [hv, ↓reduceIte]
       exact cdJet_zero_ae hm' w
@@ -739,7 +740,7 @@ theorem cdW_value_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
   refine Filter.EventuallyEq.trans (Filter.Eventually.of_forall fun x => ?_) h.symm
   simp only [Finset.sum_apply, Pi.smul_apply, cdLam]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent i v'.1 = v.val <;> simp [h]
+  by_cases h : compParent i v'.val = v.val <;> simp [h]
 
 /-- `hf`: the same for the readout of the trace at the order `N`. -/
 theorem cdF_value_ae (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (m N : ℕ)
@@ -756,7 +757,7 @@ theorem cdF_value_ae (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (m 
   refine Filter.EventuallyEq.trans (Filter.Eventually.of_forall fun x => ?_) h.symm
   simp only [Finset.sum_apply, Pi.smul_apply, cdLam]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent i v'.1 = v.val <;> simp [h]
+  by_cases h : compParent i v'.val = v.val <;> simp [h]
 
 end AVRegularity.Providers.WeakGen.Residual.CoarseDefect
 end
@@ -808,11 +809,11 @@ theorem cdW_grad_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
     (m' := 1) hK1 (fun _ => k)
   refine Filter.EventuallyEq.trans ?_ h1.symm
   have h2 := ae_all_iff.2 fun j : CompIn (c.stage (i - 1)).comps =>
-    cdLift_grad_ae (le_trans hK1 (hK j.1)) (Whi (i - 1) j s) (Uhi (i - 1) j s) (hs j) k
+    cdLift_grad_ae (le_trans hK1 (hK j.val)) (Whi (i - 1) j s) (Uhi (i - 1) j s) (hs j) k
   filter_upwards [h2] with x hx
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [← hx j]
-  by_cases h : compParent i j.1 = v.val <;> simp [cdLam, h]
+  by_cases h : compParent i j.val = v.val <;> simp [cdLam, h]
 
 end AVRegularity.Providers.WeakGen.Residual.CoarseDefect
 end

@@ -267,13 +267,13 @@ theorem native_mean_pullback_expansion_of_finite_action
   dsimp only
   let clock := D.cellScaleSq F.m
   let ρ := F.Mn.lenFactor * liftLength D F.m
-  let Q := familyLiftData D F.m p.1 (nativeChain F.m p.1) ρ
+  let Q := familyLiftData D F.m p.val (nativeChain F.m p.val) ρ
     (F.G.fam.fiber p (F.G.actual p))
-  let chart := fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m p.1)
-  let label := fun s y => D.flowOf (F.m - 1) (D.slotAnchor F.m p.1) y s
+  let chart := fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m p.val)
+  let label := fun s y => D.flowOf (F.m - 1) (D.slotAnchor F.m p.val) y s
   let Φ := fun Y => chart t (ρ • Y)
   let f := fun Y => a t (Φ Y)
-  by_cases hz : ocCutoff D.α D.q D.Λ F.m p.1 t = 0
+  by_cases hz : ocCutoff D.α D.q D.Λ F.m p.val t = 0
   · simp only [hz, zero_smul, Finset.sum_const_zero]
   have htw := Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero
     (Construction.Stream.ocTau_pos hi.stage.base : 0 < ocTau D.α D.q D.Λ F.m) hz
@@ -282,8 +282,8 @@ theorem native_mean_pullback_expansion_of_finite_action
   have hclock : clock * (clock⁻¹ * t) = t := by
     rw [← mul_assoc, mul_inv_cancel₀ hc.ne', one_mul]
   have htcell : clock⁻¹ * t ∈
-      Icc (D.slotStart F.m p.1 / clock)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / clock) := by
+      Icc (D.slotStart F.m p.val / clock)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / clock) := by
     rw [inv_mul_eq_div]
     exact ⟨div_le_div_of_nonneg_right htw.1 hc.le, div_le_div_of_nonneg_right htw.2 hc.le⟩
   have htop : F.m - 1 ≤ D.term := by have := hi.stage.top; rw [hi.level] at this; omega
@@ -292,13 +292,13 @@ theorem native_mean_pullback_expansion_of_finite_action
       (mul_pos (CycleReference.bandChain_pos hi.stage.base hi.stage.profile hi.stage.band htop)
         (Construction.Stream.ocTauPP_pos hi.stage.base)))).ne'
   have hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ :=
-    (CycleReference.streamFlow_spatial_smooth (D.hΦ (F.m - 1)) t (D.slotAnchor F.m p.1)).comp
+    (CycleReference.streamFlow_spatial_smooth (D.hΦ (F.m - 1)) t (D.slotAnchor F.m p.val)).comp
       (contDiff_const_smul ρ)
   have hf : ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) f :=
     (contDiff_pi.mpr ha).comp (hΦ.of_le (by simp))
-  have hfreeze : liftFluxX Q (F.CcT p.1)
+  have hfreeze : liftFluxX Q (F.CcT p.val)
       (fun s Y => a (clock * s) (chart (clock * s) (ρ • Y))) g n (clock⁻¹ * t) =
-      liftFluxX Q (F.CcT p.1) (fun _ => f) g n (clock⁻¹ * t) := by
+      liftFluxX Q (F.CcT p.val) (fun _ => f) g n (clock⁻¹ * t) := by
     apply right_liftFluxX_time_congr
     funext Y
     rw [hclock]
@@ -307,7 +307,7 @@ theorem native_mean_pullback_expansion_of_finite_action
     dsimp only [Φ]
     rw [smul_inv_smul₀ hρ]
     exact (CycleReference.streamFlowHomeomorph (D.hΦ (F.m - 1)) t
-      (D.slotAnchor F.m p.1)).right_inv x
+      (D.slotAnchor F.m p.val)).right_inv x
   simp only [liftApply, show n - 1 + 1 = n by omega, Finset.smul_sum]
   refine Finset.sum_congr rfl fun m hm => ?_
   refine Finset.sum_congr rfl fun α _ => ?_
@@ -345,41 +345,41 @@ theorem native_finite_mean_action : NativeFiniteMeanActionStatement := by
   dsimp only
   intro f hf τ ht X k v
   let ρ := F.Mn.lenFactor * liftLength D F.m
-  let Q := familyLiftData D F.m p.1 (nativeChain F.m p.1) ρ
+  let Q := familyLiftData D F.m p.val (nativeChain F.m p.val) ρ
     (F.G.fam.fiber p (F.G.actual p))
   have hX : Dm ≤ F.sX := by have := hi.slow; omega
   have hZ : Dm ≤ F.sZ := by have := hi.fast; omega
   have hb : ∀ q ≤ F.depth, ∀ n' m α v u,
-      IsBoxSmooth Dm Dm (fun Y z => F.CcT p.1 q n' m α τ Y z v u) := by
+      IsBoxSmooth Dm Dm (fun Y z => F.CcT p.val q n' m α τ Y z v u) := by
     intro q hq n' m α v' u
-    exact ((F.lift.1 p.1 p.2).2.2.2.2.2.1 q hq n' m α v' u τ ht).1.mono hX hZ
+    exact ((F.lift.1 p.val p.property).2.2.2.2.2.1 q hq n' m α v' u τ ht).1.mono hX hZ
   have hmetric : ∀ j, ContDiff ℝ (0 : ℕ∞) (fun Y => Q.G τ Y k j) := by
     intro j
-    exact (EntryWeakProofs.familyLiftData_metric_entry_smooth D F.m p.1
-      (nativeChain F.m p.1) (by simp [nativeChain]) ρ _ τ k j).of_le (by simp)
+    exact (EntryWeakProofs.familyLiftData_metric_entry_smooth D F.m p.val
+      (nativeChain F.m p.val) (by simp [nativeChain]) ρ _ τ k j).of_le (by simp)
   have hdrift : ContDiff ℝ (0 : ℕ∞) (fun z => Q.v τ z k) :=
     (CovFluxReg.ocPulseCellDrift_contDiff D.α D.q D.Λ D.ζ F.m (D.kap F.m)
-      p.2 τ k).of_le (by simp)
+      p.property τ k).of_le (by simp)
   obtain ⟨ki, hctx, hres⟩ := hi.incoming_context
   have hedge := native_lift_fiber_boxSmooth hctx
     (native_context_slot_transverse hi.stage.base hi.stage.bandwidth hctx) hi.stage.natural
     (by have := hi.stage.level; omega) (by have := hi.stage.level; omega) hi.stage.bandwidth
     (Construction.Stream.ocEpsilon_pos hi.stage.base) hi.stage.base hi.stage.profile hi.stage.band
-    hres (fun u => GenStage.compReserve_le_two ki u.1) p ρ 0 0
+    hres (fun u => GenStage.compReserve_le_two ki u.val) p ρ 0 0
   simp only [hi.level] at hedge
-  refine finite_mean_action_of_smooth Q (F.CcT p.1)
+  refine finite_mean_action_of_smooth Q (F.CcT p.val)
     (nativeStagePathMeanCoefficient hi.stage p g n k) F.N F.depth g n τ X k v
-    hi.stage.order hg hnN ((F.lift.1 p.1 p.2).2.2.1) hb hmetric hdrift
+    hi.stage.order hg hnN ((F.lift.1 p.val p.property).2.2.1) hb hmetric hdrift
     (fun v' u d γ hγ α => hedge v' u d γ hγ α τ ht) ?_ f hf
   intro f' hf'
   have hnM : n ≤ F.Mn.N + Dm := by rw [hi.menuN]; exact hnN
-  have hA : (F.G.actual p).1 = nativeChain F.G.level p.1 := hi.stage.natural.2.2.1 p
-  have htG : τ ∈ Icc (D.slotStart F.G.level p.1 / D.cellScaleSq F.G.level)
-      ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.G.level) / D.cellScaleSq F.G.level) := by
+  have hA : (F.G.actual p).val = nativeChain F.G.level p.val := hi.stage.natural.2.2.1 p
+  have htG : τ ∈ Icc (D.slotStart F.G.level p.val / D.cellScaleSq F.G.level)
+      ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.G.level) / D.cellScaleSq F.G.level) := by
     simpa only [hi.level] using ht
   have hm := nativeStagePathMeanAction hr D Dm bw j₀ F.P F.Mn F.G hi.stage
     F.depth p g n hg hn hnM f' hf' τ htG X k v
-  have he : liftFluxX Q (F.CcT p.1) (fun _ => f') g n τ =
+  have he : liftFluxX Q (F.CcT p.val) (fun _ => f') g n τ =
       liftFluxX Q (nativeStagePathCandidate hi.stage F.depth p) (fun _ => f') g n τ := by
     apply Uniqueness.liftFluxX_congr
     intro q hq n' m α

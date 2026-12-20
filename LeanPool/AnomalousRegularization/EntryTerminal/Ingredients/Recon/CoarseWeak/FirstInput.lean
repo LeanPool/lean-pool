@@ -326,16 +326,16 @@ theorem truncate_cast_root' {K L : ℕ} (hKL : K ≤ L) {r r' : ℕ} (e : r = r'
 
 /-- The readout commutes with truncation (any two orders). -/
 theorem truncate_succReadout' {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K L : ℕ} (hKL : K ≤ L)
-    (Y : ∀ v' : CompIn S', TorusHk L (ScalarH v'.1.root)) (v : CompIn S) :
+    (Y : ∀ v' : CompIn S', TorusHk L (ScalarH v'.val.root)) (v : CompIn S) :
     truncateTorusHk hKL (succReadout m E η L Y v) =
       succReadout m E η K (fun v' => truncateTorusHk hKL (Y v')) v := by
   unfold succReadout
   rw [map_sum]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent m v'.1 = v.val
+  by_cases h : compParent m v'.val = v.val
   · simp only [h, dite_true]
     rw [map_smul,
-      truncate_cast_root' hKL ((compParent_root m v'.1).symm.trans (congrArg Comp.root h))]
+      truncate_cast_root' hKL ((compParent_root m v'.val).symm.trans (congrArg Comp.root h))]
   · simp only [h, dite_false, map_zero]
 
 variable (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw

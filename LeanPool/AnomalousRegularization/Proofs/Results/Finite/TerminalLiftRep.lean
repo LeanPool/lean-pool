@@ -78,7 +78,7 @@ theorem weak_lift_rep (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
       IsRepresentationAt (D.eps M) (Lr + 3) rT → rT.value = compField (Gw.mass lawW) g →
     ∃ rW : Representation (CompSpace (stage (M + Jw)).comps),
       IsRepresentationAt (D.eps (M + Jw)) 3 rW ∧
-      (∀ y, compReadoutCLM (fun v => weakMass D Nw Jw η₀ v.1) (fun _ => 1) (rW.value y) =
+      (∀ y, compReadoutCLM (fun v => weakMass D Nw Jw η₀ v.val) (fun _ => 1) (rW.value y) =
         W M t (fun v y' => g y' (ιw v)) y) ∧
       representedSize s 3 (D.eps (M + Jw)) rW ≤
         ENNReal.ofReal Cw * representedSize s (Lr + 3) (D.eps M) rT :=

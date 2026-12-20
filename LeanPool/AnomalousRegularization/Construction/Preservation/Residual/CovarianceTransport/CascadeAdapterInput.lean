@@ -137,7 +137,7 @@ theorem nativeGluedPulseJet_of_parts (hexp : NativeMeanPullbackExpansionStatemen
       ∃ T : ℝ → Vec 2 → Jet →L[ℝ] hr v.val.root,
         r ≤ F.depth → 2 ≤ n → n ≤ F.N + Dm → m ≤ n - 1 →
         (∀ K, NativeUniformCoeff F.tp F.tf K T) ∧
-        ∀ (f : Vec 2 → ∀ w : CompIn F.G.comps, hr w.1.root),
+        ∀ (f : Vec 2 → ∀ w : CompIn F.G.comps, hr w.val.root),
           ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) (fun y => f y u) →
           ∀ t ∈ Icc F.tp F.tf, ∀ x,
             T t x (fun _q w u => orderedDerivative w (fun y => f y u) x) =
@@ -348,13 +348,13 @@ theorem native_input_pulse_physical_jet_operator (hi : NativeInput F) (p : OddSl
       l) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
     ∃ T : ℝ → Vec 2 → NativePhysicalJet F.N (CompIn F.G.comps) (fun u => hr u.val.root) →L[ℝ] hr
-      v.1.root,
+      v.val.root,
       NativeUniformCoeff F.tp F.tf 0 T ∧
       ∀ (a : F.Field), ∀ t ∈ Icc F.tp F.tf,
         (∀ w, ContDiff ℝ (F.N : ℕ∞) (fun y => a t y w)) → ∀ x,
         T t x (fun _q w u => orderedDerivative w (fun y => a t y u) x) =
-          ocCutoff D.α D.q D.Λ F.m p.1 t •
-          F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t)
+          ocCutoff D.α D.q D.Λ F.m p.val t •
+          F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t)
             (ρ⁻¹ • label t x) ((D.eps F.m)⁻¹ • label t x) v u
             ((c.compAlongOrderedFinpartition (iteratedFDeriv ℝ c.length (fun y => a t y u) x)
               (fun i => iteratedFDeriv ℝ (c.partSize i) (fun Y => chart t (ρ • Y))
@@ -364,7 +364,7 @@ theorem native_input_pulse_physical_jet_operator (hi : NativeInput F) (p : OddSl
   obtain ⟨L, hL, heL⟩ := native_input_pulse_word_operator_coeff hi p g n m hg hn hm α c v u
     chart label hchart hlabel hcper hlper
   obtain ⟨R, hR⟩ := native_physical_jet_word_projection (h := fun u : CompIn F.G.comps => hr
-    u.1.root) F.N c.length
+    u.val.root) F.N c.length
     (by have := c.length_le; omega) u
   let B := (ContinuousLinearMap.compL ℝ Jet
     (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root))
@@ -384,8 +384,8 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
   let ρ := F.Mn.lenFactor * liftLength D F.m
   let ε := ocDStar D.q D.Λ F.m (D.κ F.m) (D.κ (F.m - 1)) / ρ
   let ps := ocObsPulses D.α D.q D.Λ F.m F.tp F.tf
-  let chart := fun (j : ps) s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m j.1)
-  let label := fun (j : ps) s y => D.flowOf (F.m - 1) (D.slotAnchor F.m j.1) y s
+  let chart := fun (j : ps) s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m j.val)
+  let label := fun (j : ps) s y => D.flowOf (F.m - 1) (D.slotAnchor F.m j.val) y s
   have hterm (j : ps) (g : Fin (F.depth + 1)) (n : Fin (F.N + 1))
       (m : Fin (n.val + 1)) (α : DerivativeWord2 m.val) (c : OrderedFinpartition m.val)
       (u : CompIn F.G.comps) :
@@ -394,19 +394,19 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
         ∀ (a : F.Field), ∀ t ∈ Icc F.tp F.tf,
           (∀ w, ContDiff ℝ (F.N : ℕ∞) (fun y => a t y w)) → ∀ x,
           T t x (fun _q w u => orderedDerivative w (fun y => a t y u) x) =
-            ocCutoff D.α D.q D.Λ F.m j.1 t •
-              F.CcT j.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t)
+            ocCutoff D.α D.q D.Λ F.m j.val t •
+              F.CcT j.val g n m α ((D.cellScaleSq F.m)⁻¹ * t)
                 (ρ⁻¹ • label j t x) ((D.eps F.m)⁻¹ • label j t x) v u
                 ((c.compAlongOrderedFinpartition (iteratedFDeriv ℝ c.length (fun y => a t y u) x)
                   (fun i => iteratedFDeriv ℝ (c.partSize i) (fun Y => chart j t (ρ • Y))
                     (ρ⁻¹ • label j t x))) (fun i => basisVec (α (Fin.rev i)))) := by
     exact native_input_pulse_physical_jet_operator hi
-      ⟨j.1, (Finset.mem_filter.mp j.2).2.1⟩ g n m (by omega) (by omega) (by omega) α c v u
+      ⟨j.val, (Finset.mem_filter.mp j.property).2.1⟩ g n m (by omega) (by omega) (by omega) α c v u
       (chart j) (label j)
       ((CycleReference.streamFlow_joint_smooth (D.hΦ (F.m - 1))).comp
-        (contDiff_fst.prodMk (contDiff_snd.prodMk (contDiff_const (c := D.slotAnchor F.m j.1)))))
+        (contDiff_fst.prodMk (contDiff_snd.prodMk (contDiff_const (c := D.slotAnchor F.m j.val)))))
       ((CycleReference.streamFlow_joint_smooth (D.hΦ (F.m - 1))).comp
-        ((contDiff_const (c := D.slotAnchor F.m j.1)).prodMk (contDiff_snd.prodMk contDiff_fst)))
+        ((contDiff_const (c := D.slotAnchor F.m j.val)).prodMk (contDiff_snd.prodMk contDiff_fst)))
       (fun t l y => FullLift.native_flow_latticeShift D _ _ _ l y)
       (fun t l y => FullLift.native_flow_latticeShift D _ _ _ l y)
   choose T hT heT using hterm
@@ -430,7 +430,7 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
       (fun q : Fin (F.N + 1) => DerivativeWord2 q.val →
         ∀ u : CompIn F.G.comps, hr u.val.root) q).comp
       ((ContinuousLinearMap.single ℝ (fun _ : DerivativeWord2 q.val => ∀ u : CompIn F.G.comps, hr
-        u.1.root) w).comp
+        u.val.root) w).comp
         (ContinuousLinearMap.single ℝ (fun u : CompIn F.G.comps => hr u.val.root) u))
   let C := fun q w u t x => (A t x).comp (E q w u)
   refine ⟨C, fun q w u => hA.map
@@ -450,7 +450,7 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
       (fun q : Fin (F.N + 1) => DerivativeWord2 q.val →
         ∀ u : CompIn F.G.comps, hr u.val.root) q).comp
       (ContinuousLinearMap.single ℝ (fun _ : DerivativeWord2 q.val => ∀ u : CompIn F.G.comps, hr
-        u.1.root) w)))
+        u.val.root) w)))
         (fun u => orderedDerivative w (fun y => a t y u) x) = _
     rw [clm_pi_sum]
     rfl
@@ -464,9 +464,9 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
         (Construction.Stream.ocTauPP_pos hi.stage.base)))).ne'
   have hτ : 0 < ocTau D.α D.q D.Λ F.m := Construction.Stream.ocTau_pos hi.stage.base
   have hpulse (j : ps) :
-      ocCutoff D.α D.q D.Λ F.m j.1 t •
+      ocCutoff D.α D.q D.Λ F.m j.val t •
         pulsePhysicalLift (D.cellScaleSq F.m) ρ (D.eps F.m) ε F.N F.depth
-          (F.CcT j.1) (chart j) (label j) a t x v =
+          (F.CcT j.val) (chart j) (label j) a t x v =
       (∑ g : Fin (F.depth + 1), ∑ n : Fin (F.N + 1),
         ε ^ n.val • ∑ m : Fin (n.val + 1), ∑ α : DerivativeWord2 m.val,
           ∑ c : OrderedFinpartition m.val, ∑ u : CompIn F.G.comps, T j g n m α c u t x)
@@ -483,7 +483,7 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
     refine Finset.sum_congr rfl fun g _ => ?_
     rw [Finset.smul_sum]
     refine Finset.sum_congr rfl fun n _ => ?_
-    rw [smul_comm (ocCutoff D.α D.q D.Λ F.m j.1 t) (ε ^ n.val)]
+    rw [smul_comm (ocCutoff D.α D.q D.Λ F.m j.val t) (ε ^ n.val)]
     apply congrArg (fun z : hr v.val.root => ε ^ n.val • z)
     simp only [Finset.smul_sum]
     refine Finset.sum_congr rfl fun m _ => ?_
@@ -498,7 +498,7 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
       exact ((CycleReference.streamFlow_joint_smooth (D.hΦ (F.m - 1))).comp
         ((contDiff_const (c := t)).prodMk
           (((contDiff_const (c := ρ)).smul contDiff_id).prodMk
-            (contDiff_const (c := D.slotAnchor F.m j.1))))).of_le (by simp)
+            (contDiff_const (c := D.slotAnchor F.m j.val))))).of_le (by simp)
     have hfullpull : ContDiff ℝ (m.val : ℕ∞) (fun Y => a t (chart j t (ρ • Y))) :=
       hfull.comp hchart
     rw [ChartTransport.orderedDerivative_apply α hfullpull u]
@@ -507,13 +507,13 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
     simp only [Function.comp_def] at hfa
     rw [hfa, smul_inv_smul₀ hρ]
     have hinv : chart j t (label j t x) = x :=
-      (CycleReference.streamFlowHomeomorph (D.hΦ (F.m - 1)) t (D.slotAnchor F.m j.1)).right_inv x
+      (CycleReference.streamFlowHomeomorph (D.hΦ (F.m - 1)) t (D.slotAnchor F.m j.val)).right_inv x
     rw [hinv]
     simp only [map_sum, Finset.smul_sum]
   have hsum : menuLiftedRep F.Mn F.G F.m F.N F.depth F.CcT a t x v =
-      ∑ j : ps, ocCutoff D.α D.q D.Λ F.m j.1 t •
+      ∑ j : ps, ocCutoff D.α D.q D.Λ F.m j.val t •
         pulsePhysicalLift (D.cellScaleSq F.m) ρ (D.eps F.m) ε F.N F.depth
-          (F.CcT j.1) (chart j) (label j) a t x v := by
+          (F.CcT j.val) (chart j) (label j) a t x v := by
     unfold menuLiftedRep gluedLift
     simp only [Finset.sum_apply, Pi.smul_apply]
     let P : ℤ → hr v.val.root := fun j => ocCutoff D.α D.q D.Λ F.m j t •
@@ -541,14 +541,14 @@ theorem nativeMeanPhysicalWordOperator : NativeMeanPhysicalWordOperatorStatement
   classical
   dsimp only
   let ρ := F.Mn.lenFactor * liftLength D F.m
-  let chart := fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m p.1)
-  let label := fun s y => D.flowOf (F.m - 1) (D.slotAnchor F.m p.1) y s
+  let chart := fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m p.val)
+  let label := fun s y => D.flowOf (F.m - 1) (D.slotAnchor F.m p.val) y s
   have hchart : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry chart) :=
     (CycleReference.streamFlow_joint_smooth (D.hΦ (F.m - 1))).comp
-      (contDiff_fst.prodMk (contDiff_snd.prodMk (contDiff_const (c := D.slotAnchor F.m p.1))))
+      (contDiff_fst.prodMk (contDiff_snd.prodMk (contDiff_const (c := D.slotAnchor F.m p.val))))
   have hlabel : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry label) :=
     (CycleReference.streamFlow_joint_smooth (D.hΦ (F.m - 1))).comp
-      ((contDiff_const (c := D.slotAnchor F.m p.1)).prodMk (contDiff_snd.prodMk contDiff_fst))
+      ((contDiff_const (c := D.slotAnchor F.m p.val)).prodMk (contDiff_snd.prodMk contDiff_fst))
   obtain ⟨L, hL, heL⟩ := native_input_mean_word_operator_coeff_of_path_action
     nativeStagePathMeanAction hi p
     g n m hg hn hnN hm k α c v u chart label hchart hlabel
@@ -556,7 +556,7 @@ theorem nativeMeanPhysicalWordOperator : NativeMeanPhysicalWordOperatorStatement
     (fun t l y => native_flow_latticeShift D _ _ _ l y)
   let Jet := NativePhysicalJet (F.N + Dm) (CompIn F.G.comps) (fun u => hr u.val.root)
   obtain ⟨R, hR⟩ := native_physical_jet_word_projection (h := fun u : CompIn F.G.comps => hr
-    u.1.root) (F.N + Dm) c.length
+    u.val.root) (F.N + Dm) c.length
     (by have := c.length_le; omega) u
   let B := (ContinuousLinearMap.compL ℝ Jet
     (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root))
@@ -574,11 +574,11 @@ theorem nativeMeanPhysicalWordOperator : NativeMeanPhysicalWordOperatorStatement
     change jacMatrix (chart t) (label t (x + AVenhance.latticeShift l)) j k * scale = _
     have hshift : label t (x + AVenhance.latticeShift l) =
         label t x + AVenhance.latticeShift l :=
-      native_flow_latticeShift D (F.m - 1) (D.slotAnchor F.m p.1) t l x
+      native_flow_latticeShift D (F.m - 1) (D.slotAnchor F.m p.val) t l x
     rw [hshift]
     exact congrArg (fun M : Matrix (Fin 2) (Fin 2) ℝ => M j k * scale)
       (CycleReference.streamFlow_jacMatrix_spatial_periodic (D.hΦ (F.m - 1))
-        t (D.slotAnchor F.m p.1) (label t x) l)
+        t (D.slotAnchor F.m p.val) (label t x) l)
   let O := Jet →L[ℝ] hr v.val.root
   let nativeMeanPhysicalOperatorNormedSpace : NormedSpace ℝ O := inferInstance
   let nativeMeanPhysicalOperatorBoundedSMul : IsBoundedSMul ℝ O :=
@@ -590,7 +590,7 @@ theorem nativeMeanPhysicalWordOperator : NativeMeanPhysicalWordOperatorStatement
     change NativeCompactSpatialBudget F.tp F.tf R X (fun t x => S (w t x) (U t x))
     exact native_uniform_bilinear_spatial_budget (Z := O) S hW.spatial
       (fun R X _ => NativeUniformCoeff.compact_spatial_budget hU R X) R X hX
-  have hTm : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc F.tp F.tf} => T p.1.1 p.1.2) :=
+  have hTm : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc F.tp F.tf} => T p.val.1 p.val.2) :=
     (((S.continuous.comp continuous_fst).clm_apply continuous_snd).measurable).comp
       (hW.measurable.prodMk (hU 0).measurable)
   have hTp : ∀ t ∈ Icc F.tp F.tf, AVenhance.IsZ2Periodic (T t) := by
@@ -832,7 +832,7 @@ theorem cascadeAdapter_context (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 /
   have hj0 : j₀ ≤ G'.level := by omega
   have h1 : 1 ≤ G'.level := by omega
   have hgrade := Providers.CascadeInvariants.grade_le_of_cascade hseed.2.1 hcas
-  have hres : ∀ v : CompIn G'.comps, 0 ≤ compReserve kI v.1 := fun v =>
+  have hres : ∀ v : CompIn G'.comps, 0 ≤ compReserve kI v.val := fun v =>
     Providers.CascadeInvariants.compReserve_nonneg_of_succ kI (H := H) hHprod
       (Providers.CascadeInvariants.grade_le_of_succ hgrade hSucc v)
   have hcert := GenStage.isContextCertified_of_gates G' kI κ

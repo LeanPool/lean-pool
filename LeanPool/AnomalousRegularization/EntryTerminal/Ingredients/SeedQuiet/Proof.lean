@@ -132,7 +132,7 @@ theorem encoded_flux_eq (G₁ : GenStage D hr D₁ b j₀) (G₂ : GenStage D hr
 /-- **Step 3**: the quiet-matching clause of `G₁` holds for an encoding `G₂` of it. -/
 theorem quietMatchingOn_encoded (G₁ : GenStage D hr D₁ b j₀) (G₂ : GenStage D hr D₂ b j₀)
     (hlev : G₂.level = G₁.level) (hpiece : ∀ p, G₂.fam.piece p = G₁.fam.piece p)
-    (hact : ∀ p, (G₂.actual p).1 = (G₁.actual p).1)
+    (hact : ∀ p, (G₂.actual p).val = (G₁.actual p).val)
     (ι : CompIn G₁.comps ≃ CompIn G₂.comps) (e : ∀ v u, G₁.fam.Γ v u ≃ G₂.fam.Γ (ι v) (ι u))
     (hmax : ∀ v u (γ : G₁.fam.Γ v u),
       (G₂.fam.identity (ι v) (ι u) (e v u γ)).maxOrder = (G₁.fam.identity v u γ).maxOrder)

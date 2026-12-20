@@ -78,10 +78,10 @@ theorem weak_quiet_native_flow_jets {B : WeakCoefficientBase}
     ∀ (v u : CompIn (c.stage i).comps) (γ : (c.stage i).fam.Γ v u)
       (d : ℕ) (I : DerivativeWord2 (d - 1)) (p : OddSlot) (t : ℝ),
     t ∈ weakMiddleHalf c r i →
-    t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ (c.stage i).level p.1 →
+    t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ (c.stage i).level p.val →
     let f := fun Y => (c.stage i).fam.slowFlux
       (c.D.eps (i - 1)) p ((c.stage i).actual p) v u γ d I t Y ((c.D.eps i)⁻¹ • Y)
-    let φ := fun Y => c.D.flowOf (i - 1) (c.D.slotAnchor i p.1) Y t
+    let φ := fun Y => c.D.flowOf (i - 1) (c.D.slotAnchor i p.val) Y t
     ContDiff ℝ (N : ℕ∞) (f ∘ φ) ∧
     ∀ n ≤ N, ∀ Y : Vec 2, c.D.eps (i - 1) ^ n *
       ‖iteratedFDeriv ℝ n (f ∘ φ) Y‖ ≤
@@ -101,14 +101,14 @@ theorem weak_quiet_native_flow_jets {B : WeakCoefficientBase}
     dsimp only
     obtain ⟨hs, hj⟩ := hjets plan hcommon R c r i hi.le hit hquiet v u γ d I p t ht htp
     have hlev := EntryWeakProofs.weakConstruction_level _ _ _ _ _ _ _ c.construction i hi.le hit
-    have htp' : t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ i p.1 := by simpa only [hlev] using htp
+    have htp' : t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ i p.val := by simpa only [hlev] using htp
     have hE : 0 < c.D.eps (i - 1) := Construction.Stream.ocEpsilon_pos (by
       rw [c.base_eq]; exact (by norm_num : 1 ≤ 128).trans hΛ)
     have hf := (hflow c.D c.alpha c.q_eq c.base_eq c.profile_eq c.streams i (by omega)
-      p.1 p.2 (c.D.eps (i - 1)) hE (le_refl _) t htp').2
+      p.val p.property (c.D.eps (i - 1)) hE (le_refl _) t htp').2
     have hφ : ContDiff ℝ (N : ℕ∞)
-        (fun Y => c.D.flowOf (i - 1) (c.D.slotAnchor i p.1) Y t) :=
-      (CycleReference.streamFlow_spatial_smooth (c.D.hΦ (i - 1)) (c.D.slotAnchor i p.1) t).of_le
+        (fun Y => c.D.flowOf (i - 1) (c.D.slotAnchor i p.val) Y t) :=
+      (CycleReference.streamFlow_spatial_smooth (c.D.hΦ (i - 1)) (c.D.slotAnchor i p.val) t).of_le
         (by simp)
     refine ⟨hs.comp hφ, ?_⟩
     intro n hn Y
@@ -132,11 +132,11 @@ theorem weak_quiet_native_dimensional_flow_jets {B : WeakCoefficientBase}
     ∀ (v u : CompIn (c.stage i).comps) (γ : (c.stage i).fam.Γ v u)
       (d : ℕ) (I : DerivativeWord2 (d - 1)) (p : OddSlot) (t : ℝ),
     t ∈ weakMiddleHalf c r i →
-    t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ (c.stage i).level p.1 →
+    t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ (c.stage i).level p.val →
     let f := fun Y => (c.stage i).fam.dimFlux (c.D.κ c.M) (c.D.eps i)
       (c.D.eps (i - 1)) p ((c.stage i).actual p) v u γ d I t
-      (c.D.flowOf (i - 1) (c.D.slotAnchor i p.1) Y t)
-      ((c.D.eps i)⁻¹ • c.D.flowOf (i - 1) (c.D.slotAnchor i p.1) Y t)
+      (c.D.flowOf (i - 1) (c.D.slotAnchor i p.val) Y t)
+      ((c.D.eps i)⁻¹ • c.D.flowOf (i - 1) (c.D.slotAnchor i p.val) Y t)
     ContDiff ℝ (N : ℕ∞) f ∧
     ∀ n ≤ N, ∀ Y : Vec 2, c.D.eps (i - 1) ^ n * ‖iteratedFDeriv ℝ n f Y‖ ≤
       C * (c.D.κ c.M * c.D.eps i ^ (d - 2)) *
@@ -158,7 +158,7 @@ theorem weak_quiet_native_dimensional_flow_jets {B : WeakCoefficientBase}
   have ha : 0 ≤ a := mul_nonneg hν.le (pow_nonneg (Construction.Stream.ocEpsilon_pos hΛ).le _)
   let f := (fun Y => (c.stage i).fam.slowFlux (c.D.eps (i - 1)) p ((c.stage i).actual p)
     v u γ d I t Y ((c.D.eps i)⁻¹ • Y)) ∘
-    (fun Y => c.D.flowOf (i - 1) (c.D.slotAnchor i p.1) Y t)
+    (fun Y => c.D.flowOf (i - 1) (c.D.slotAnchor i p.val) Y t)
   change ContDiff ℝ (N : ℕ∞) (fun Y => a • f Y) ∧ _
   refine ⟨hs.const_smul a, ?_⟩
   intro n hn Y
@@ -958,11 +958,11 @@ theorem weak_quiet_constituent_seminorm_budget
         (PiLp 2 (fun _ : Fin 2 => hr v.val.root))))
     (hg : ∀ t p y, g t p y = nativeArrayAssembly (d - 1) (G.fam.identity v u γ).map
       (fun a A => transportedCoeff
-        (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) t)
+        (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) t)
         (G.fam.identity v u γ).maxOrder
         (fun d' I => G.fam.dimFlux ν e E p (G.actual p) v u γ d' I t
-          (D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) y t)
-          (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) y t)) (d - 1) A y a))
+          (D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) y t)
+          (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) y t)) (d - 1) A y a))
     (hs : ∀ t ∈ Set.Icc a b, ∀ p, t ∈ (G.fam.piece p).output →
       ContDiff ℝ (n : ℕ) (g t p))
     (hj : ∀ t ∈ Set.Icc a b, ∀ p, t ∈ (G.fam.piece p).output →

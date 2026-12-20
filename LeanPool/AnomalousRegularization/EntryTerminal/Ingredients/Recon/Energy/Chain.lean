@@ -473,7 +473,7 @@ theorem energyLarge : EnergyLargeStatement := by
             gcongr
             exact div_le_self hcpos.le hwc1
         _ ≤ 1 := hp
-    exact energyEntry_le_one hq1 hΛD c.lawT c.lawW hroot M hprice v.val w.1 (hroots v) hw
+    exact energyEntry_le_one hq1 hΛD c.lawT c.lawW hroot M hprice v.val w.val (hroots v) hw
       (le_of_lt hη)
 
 end AVRegularity.EntryTerminal.Ingredients.Recon.Energy
@@ -532,10 +532,10 @@ theorem energySolution : EnergySolutionStatement := by
   have hεM : 0 < c.D.eps M := (Scales.epsilon_basic hq1 hΛD').1
   have hεM1 : 0 < c.D.eps (M - 1) := (Scales.epsilon_basic hq1 hΛD').1
   have hπT : ∀ v, 0 < (c.Gt'.retained M 1 A.RT).mass c.lawT v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD' c.lawT v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD' c.lawT v.val
   have hπW : ∀ v, 0 ≤ c.Gw.mass c.lawW v := fun v =>
-    (Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD' c.lawW v.1).le
-  have hroots : ∀ v : CompIn c.Gw.comps, v.1.births = [] := c.weak.2.2.2.2.1
+    (Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD' c.lawW v.val).le
+  have hroots : ∀ v : CompIn c.Gw.comps, v.val.births = [] := c.weak.2.2.2.2.1
   have hwidth := kernelOf_width_pos (A.Pt c.D Cw cr M) (c.D.termRW A.σw M)
     (c.D.termRNew cr A.tT M) nW A.nT (Real.rpow_pos_of_pos hεM _)
     (mul_pos hρ (Real.rpow_pos_of_pos hεM1 _)) (c.Gt'.retained M 1 A.RT)
@@ -566,7 +566,7 @@ theorem energySolution : EnergySolutionStatement := by
     fun t _ l hl _ x => hjets l hl t x
   have hg : c.Z₀ = terminalTrace c.Gw (c.Gt'.retained M 1 A.RT) (c.Pterm fun v => c.V v c.aM) := by
     funext v'
-    by_cases hv : v'.1 ∈ c.Gw.comps
+    by_cases hv : v'.val ∈ c.Gw.comps
     · rw [c.trace.1 v' hv]
       simp only [terminalTrace, hv, ↓reduceDIte]
     · rw [c.trace.2 v' hv]
@@ -630,16 +630,16 @@ theorem truncate_cast_root {K : ℕ} {r r' : ℕ} (e : r = r') (x : TorusHk (K +
 
 /-- The readout commutes with truncation. -/
 theorem truncate_succReadout {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K : ℕ}
-    (X : ∀ v' : CompIn S', TorusHk (K + 1) (ScalarH v'.1.root)) (v : CompIn S) :
+    (X : ∀ v' : CompIn S', TorusHk (K + 1) (ScalarH v'.val.root)) (v : CompIn S) :
     truncateTorusHk (Nat.le_succ K) (succReadout m E η (K + 1) X v) =
       succReadout m E η K (fun v' => truncateTorusHk (Nat.le_succ K) (X v')) v := by
   unfold succReadout
   rw [map_sum]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent m v'.1 = v.val
+  by_cases h : compParent m v'.val = v.val
   · simp only [h, dite_true]
     rw [ContinuousLinearMap.map_smul,
-      truncate_cast_root ((compParent_root m v'.1).symm.trans (congrArg Comp.root h))]
+      truncate_cast_root ((compParent_root m v'.val).symm.trans (congrArg Comp.root h))]
   · simp only [h, dite_false, ContinuousLinearMap.map_zero]
 
 /-- A cast along an equality of roots preserves square integrability. -/
@@ -671,18 +671,18 @@ theorem succReadout_eq_sum {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K : ℕ}
 
 /-- The readout preserves square integrability in time. -/
 theorem memLp_succReadout {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K : ℕ} {ν : Measure ℝ}
-    (X : ∀ v' : CompIn S', ℝ → TorusHk K (ScalarH v'.1.root)) (hX : ∀ v', MemLp (X v') 2 ν)
+    (X : ∀ v' : CompIn S', ℝ → TorusHk K (ScalarH v'.val.root)) (hX : ∀ v', MemLp (X v') 2 ν)
     (v : CompIn S) : MemLp (fun t => succReadout m E η K (fun v' => X v' t) v) 2 ν := by
   have key : ∀ v' ∈ (Finset.univ : Finset (CompIn S')),
       MemLp (fun t => readoutTerm m E η v v' (X v' t)) 2 ν := by
     intro v' _
     unfold readoutTerm
-    by_cases h : compParent m v'.1 = v.val
+    by_cases h : compParent m v'.val = v.val
     · simp only [h, dite_true]
-      exact (memLp_cast_root ((compParent_root m v'.1).symm.trans (congrArg Comp.root h))
-        (hX v')).const_smul (E ^ (η * ((compWord m v'.1).length : ℝ)))
+      exact (memLp_cast_root ((compParent_root m v'.val).symm.trans (congrArg Comp.root h))
+        (hX v')).const_smul (E ^ (η * ((compWord m v'.val).length : ℝ)))
     · simp only [h, dite_false]
-      have := ((0 : TorusHk K (ScalarH v'.1.root) →L[ℝ] TorusHk K (ScalarH
+      have := ((0 : TorusHk K (ScalarH v'.val.root) →L[ℝ] TorusHk K (ScalarH
         v.val.root)).lipschitzWith).comp_memLp
         (ContinuousLinearMap.map_zero _) (hX v')
       convert this using 1
@@ -693,16 +693,16 @@ theorem memLp_succReadout {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K : ℕ} 
 
 /-- The readout preserves continuity in time. -/
 theorem continuousOn_succReadout {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K : ℕ} {s : Set ℝ}
-    (X : ∀ v' : CompIn S', ℝ → TorusHk K (ScalarH v'.1.root)) (hX : ∀ v', ContinuousOn (X v') s)
+    (X : ∀ v' : CompIn S', ℝ → TorusHk K (ScalarH v'.val.root)) (hX : ∀ v', ContinuousOn (X v') s)
     (v : CompIn S) : ContinuousOn (fun t => succReadout m E η K (fun v' => X v' t) v) s := by
   have key : ∀ v' ∈ (Finset.univ : Finset (CompIn S')),
       ContinuousOn (fun t => readoutTerm m E η v v' (X v' t)) s := by
     intro v' _
     unfold readoutTerm
-    by_cases h : compParent m v'.1 = v.val
+    by_cases h : compParent m v'.val = v.val
     · simp only [h, dite_true]
-      exact (continuousOn_cast_root ((compParent_root m v'.1).symm.trans (congrArg Comp.root h))
-        (hX v')).const_smul (E ^ (η * ((compWord m v'.1).length : ℝ)))
+      exact (continuousOn_cast_root ((compParent_root m v'.val).symm.trans (congrArg Comp.root h))
+        (hX v')).const_smul (E ^ (η * ((compWord m v'.val).length : ℝ)))
     · simp only [h, dite_false]
       exact continuousOn_const
   have := continuousOn_finsetSum (f := fun v' t => readoutTerm m E η v v' (X v' t))
@@ -789,13 +789,13 @@ theorem energyChain : EnergyChainStatement := by
   have hh : 0 < c.D.termH M := Construction.Stream.ocTauPP_pos (le_trans (by norm_num) hΛD)
   have hρ : 0 < rRho c := Real.sqrt_pos.2 (mul_pos hν hh)
   have hπW : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.val
   have hπT : ∀ w, 0 < (c.Gt'.retained M 1 A.RT).mass c.lawT w := fun w =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawT w.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawT w.val
   have hsol := c.sol
   unfold GenStage.IsRegSolution at hsol
   obtain ⟨hcont, hmem, hae, -⟩ := hsol
-  have hroots : ∀ v : CompIn c.Gw.comps, v.1.births = [] := c.weak.2.2.2.2.1
+  have hroots : ∀ v : CompIn c.Gw.comps, v.val.births = [] := c.weak.2.2.2.2.1
   have hlevel : c.Gw.level = M := c.weak.2.2.1
   have hold : ∀ v ∈ c.Gw.comps, ∀ e ∈ v.births, M ≤ e.scale := by
     intro v hv e he
@@ -813,8 +813,8 @@ theorem energyChain : EnergyChainStatement := by
       (S' := (c.Gt'.retained M 1 A.RT).comps) M (c.D.eps (M - 1)) A.η₀ (rRho c)
       (c.D.κ (M - 1)) c.tp (c.a + A.T₀) (((wordsUpTo A.alph (A.RT + 1)).card : ℝ) + 1) hE0
       (by positivity) (c.Gw.mass c.lawW) ((c.Gt'.retained M 1 A.RT).mass c.lawT) hπW hπT
-      (fun w => readout_parent_mem hM1 hold (hsub w.2)) hent
-      (fun v => by exact_mod_cast readout_indexed_fiber_card_le hM1 hold hsub v.1)
+      (fun w => readout_parent_mem hM1 hold (hsub w.property)) hent
+      (fun v => by exact_mod_cast readout_indexed_fiber_card_le hM1 hold hsub v.val)
       c.Z c.Zw hmem
   have hval : ∀ v, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀),
       IsCovImage (AVRegularity.covPolyP (termCovPrimitive c.D M c.tp t) A.pT) (eZr c v t)

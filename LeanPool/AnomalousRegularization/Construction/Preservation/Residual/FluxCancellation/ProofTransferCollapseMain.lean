@@ -128,7 +128,7 @@ theorem sml_expansion_one (L : (Vec 2 → ℝ) → Vec 2 → Vec 2) (y : Vec 2) 
     unfold fluxCoeff
     have hp : (fun Y : Vec 2 => ∏ j, (Y - y) (J j)) = fun _ => 1 := by
       funext Y
-      have : IsEmpty (Fin (1 - 1)) := ⟨fun j => by have := j.2; omega⟩
+      have : IsEmpty (Fin (1 - 1)) := ⟨fun j => by have := j.isLt; omega⟩
       simp
     rw [hp, hz, smul_zero]
   rw [this, smul_zero]
@@ -138,17 +138,17 @@ arrays.** -/
 theorem sml_glued_expansion_one (D : OCData) (hΛ : 1 ≤ D.Λ) (m : ℕ) (t : ℝ) (x : Vec 2) (K : ℕ)
     (L : ℤ → (Vec 2 → ℝ) → Vec 2 → Vec 2)
     (hfo : ∀ k ∈ activeSlots D hΛ m t, ∀ g : Vec 2 → ℝ, ContDiff ℝ (⊤ : ℕ∞) g →
-      L k.1 g (D.flowOf m (D.slotAnchor (m + 1) k.1) x t) =
+      L k.val g (D.flowOf m (D.slotAnchor (m + 1) k.val) x t) =
         ∑ d ∈ Finset.Icc 1 K, ∑ J : DerivativeWord2 (d - 1),
-          orderedDerivative J g (D.flowOf m (D.slotAnchor (m + 1) k.1) x t) •
-            fluxCoeff (L k.1) d J (D.flowOf m (D.slotAnchor (m + 1) k.1) x t))
+          orderedDerivative J g (D.flowOf m (D.slotAnchor (m + 1) k.val) x t) •
+            fluxCoeff (L k.val) d J (D.flowOf m (D.slotAnchor (m + 1) k.val) x t))
     {ψ : Vec 2 → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (a₀ : Fin 2) :
     gluedFluxOp D (m + 1) L t ψ x a₀ =
       ∑ d ∈ Finset.Icc 1 K, ∑ A : DerivativeWord2 (d - 1),
-        (∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.1 t •
+        (∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.val t •
           transportedCoeff
-            (chartInvJacobian fun x' => D.flowOf m (D.slotAnchor (m + 1) k.1) x' t) K
-            (fun d' J => fluxCoeff (L k.1) d' J (D.flowOf m (D.slotAnchor (m + 1) k.1) x t))
+            (chartInvJacobian fun x' => D.flowOf m (D.slotAnchor (m + 1) k.val) x' t) K
+            (fun d' J => fluxCoeff (L k.val) d' J (D.flowOf m (D.slotAnchor (m + 1) k.val) x t))
             (d - 1) A x) a₀ * orderedDerivative A ψ x := by
   unfold gluedFluxOp
   simp only [Nat.add_sub_cancel]
@@ -157,15 +157,15 @@ theorem sml_glued_expansion_one (D : OCData) (hΛ : 1 ≤ D.Λ) (m : ℕ) (t : �
       (fun x' => D.flowOf m (D.slotAnchor (m + 1) k) x' t) (L k) ψ x)]
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   have hk : ∀ k ∈ activeSlots D hΛ m t,
-      pushFlux (fun y => D.flowOf m t y (D.slotAnchor (m + 1) k.1))
-        (fun x' => D.flowOf m (D.slotAnchor (m + 1) k.1) x' t) (L k.1) ψ x a₀ =
+      pushFlux (fun y => D.flowOf m t y (D.slotAnchor (m + 1) k.val))
+        (fun x' => D.flowOf m (D.slotAnchor (m + 1) k.val) x' t) (L k.val) ψ x a₀ =
       ∑ d ∈ Finset.Icc 1 K, ∑ A : DerivativeWord2 (d - 1),
         transportedCoeff
-          (chartInvJacobian fun x' => D.flowOf m (D.slotAnchor (m + 1) k.1) x' t) K
-          (fun d' J => fluxCoeff (L k.1) d' J (D.flowOf m (D.slotAnchor (m + 1) k.1) x t))
+          (chartInvJacobian fun x' => D.flowOf m (D.slotAnchor (m + 1) k.val) x' t) K
+          (fun d' J => fluxCoeff (L k.val) d' J (D.flowOf m (D.slotAnchor (m + 1) k.val) x t))
           (d - 1) A x a₀ * orderedDerivative A ψ x := fun k hk =>
     sml_push_expansion (flowOf_contDiff D m _ _) (flowOf_contDiff D m _ _)
-      (fun y => flowOf_inv D m _ _ y) (fun x' => flowOf_inv D m _ _ x') (L k.1) K x
+      (fun y => flowOf_inv D m _ _ y) (fun x' => flowOf_inv D m _ _ x') (L k.val) K x
       (hfo k hk) hψ a₀
   rw [Finset.sum_congr rfl fun k hk' => by rw [hk k hk']]
   simp only [Finset.sum_mul, Finset.mul_sum]
@@ -179,20 +179,20 @@ differential operator of its symmetric coefficients.** -/
 theorem sml_glued_expansion (D : OCData) (hΛ : 1 ≤ D.Λ) (m : ℕ) (t : ℝ) (x : Vec 2)
     (K Dm : ℕ) (hK : K ≤ Dm) (L : ℤ → (Vec 2 → ℝ) → Vec 2 → Vec 2)
     (hfo : ∀ k ∈ activeSlots D hΛ m t, ∀ g : Vec 2 → ℝ, ContDiff ℝ (⊤ : ℕ∞) g →
-      L k.1 g (D.flowOf m (D.slotAnchor (m + 1) k.1) x t) =
+      L k.val g (D.flowOf m (D.slotAnchor (m + 1) k.val) x t) =
         ∑ d ∈ Finset.Icc 2 K, ∑ J : DerivativeWord2 (d - 1),
-          orderedDerivative J g (D.flowOf m (D.slotAnchor (m + 1) k.1) x t) •
-            fluxCoeff (L k.1) d J (D.flowOf m (D.slotAnchor (m + 1) k.1) x t))
+          orderedDerivative J g (D.flowOf m (D.slotAnchor (m + 1) k.val) x t) •
+            fluxCoeff (L k.val) d J (D.flowOf m (D.slotAnchor (m + 1) k.val) x t))
     {ψ : Vec 2 → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (a₀ : Fin 2) :
     gluedFluxOp D (m + 1) L t ψ x a₀ =
       ∑ d ∈ Finset.Icc 2 Dm, ∑ I : DerivativeWord2 (d - 1),
         fluxCoeff (gluedFluxOp D (m + 1) L t) d I x a₀ * orderedDerivative I ψ x := by
-  have hfo1 := fun k hk => sml_expansion_one (L k.1) _ K (hfo k hk)
+  have hfo1 := fun k hk => sml_expansion_one (L k.val) _ K (hfo k hk)
   set Tg : (d : ℕ) → DerivativeWord2 (d - 1) → ℝ := fun d A =>
-    (∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.1 t •
+    (∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.val t •
       transportedCoeff
-        (chartInvJacobian fun x' => D.flowOf m (D.slotAnchor (m + 1) k.1) x' t) K
-        (fun d' J => fluxCoeff (L k.1) d' J (D.flowOf m (D.slotAnchor (m + 1) k.1) x t))
+        (chartInvJacobian fun x' => D.flowOf m (D.slotAnchor (m + 1) k.val) x' t) K
+        (fun d' J => fluxCoeff (L k.val) d' J (D.flowOf m (D.slotAnchor (m + 1) k.val) x t))
         (d - 1) A x) a₀ with hTg
   have E1 := sml_glued_expansion_one D hΛ m t x K L hfo1 hψ a₀
   -- the glue annihilates constants
@@ -204,10 +204,10 @@ theorem sml_glued_expansion (D : OCData) (hΛ : 1 ≤ D.Λ) (m : ℕ) (t : ℝ) 
         (fun x' => D.flowOf m (D.slotAnchor (m + 1) k) x' t) (L k) (fun _ => 1) x)]
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     refine Finset.sum_eq_zero fun k hk => ?_
-    have h0 : L k.1 ((fun _ : Vec 2 => (1 : ℝ)) ∘ fun y => D.flowOf m t y (D.slotAnchor (m + 1)
-      k.1))
-        (D.flowOf m (D.slotAnchor (m + 1) k.1) x t) = 0 :=
-      sml_coeff_one (L k.1) _ K (hfo k hk)
+    have h0 : L k.val ((fun _ : Vec 2 => (1 : ℝ)) ∘ fun y => D.flowOf m t y (D.slotAnchor (m + 1)
+      k.val))
+        (D.flowOf m (D.slotAnchor (m + 1) k.val) x t) = 0 :=
+      sml_coeff_one (L k.val) _ K (hfo k hk)
     simp only [pushFlux, h0, Matrix.mulVec_zero, Pi.zero_apply, mul_zero]
   -- the zeroth-order coefficient of the glue
   have hconst : ∀ (d : ℕ), 2 ≤ d → ∀ A : DerivativeWord2 (d - 1),
@@ -474,11 +474,12 @@ theorem tc_dimFlux_native
     G'.fam.dimFlux (D.kap G'.level) (D.eps G'.level) (D.eps (G'.level - 1)) p (G'.actual p)
         v' u' γ' d I t y ((D.eps G'.level)⁻¹ • y) =
       s.lam G.level Mn.η0 • ∑ k ∈ activeSlots D hin.base G'.level t,
-        ocCutoff D.α D.q D.Λ (G'.level + 1) k.1 t •
-          transportedCoeff (fun h => chartInvJacobian (labelChange D G'.level p.val k.1 t) (y + h))
+        ocCutoff D.α D.q D.Λ (G'.level + 1) k.val t •
+          transportedCoeff
+            (fun h => chartInvJacobian (labelChange D G'.level p.val k.val t) (y + h))
             ((s.prov G.level).tags P).order
             (fun d J => fluxCoeff (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc
-              k.1 t (nativeChain G.level k.1)) d J (labelChange D G'.level p.val k.1 t y))
+              k.val t (nativeChain G.level k.val)) d J (labelChange D G'.level p.val k.val t y))
             (d - 1) I 0 := by
   have hL : G.level = G'.level + 1 := by
     have h1 := hsucc.1
@@ -506,22 +507,22 @@ theorem tc_dimFlux_native
   rw [hspec p (G'.actual p) d I t _ _ hd, smul_inv_smul₀ hεc, hnat.2.2.1 p,
     ite_eq_left (isAdmissibleChain_nativeChain_recenter hm1 hjm p y), nativeChain_recenter, hlv, e]
   refine congrArg (fun v => s.lam G.level Mn.η0 • v) (Finset.sum_congr rfl fun k hk => ?_)
-  have hck : ocCutoff D.α D.q D.Λ (G'.level + 1) k.1 t ≠ 0 := by simpa [activeSlots] using hk
+  have hck : ocCutoff D.α D.q D.Λ (G'.level + 1) k.val t ≠ 0 := by simpa [activeSlots] using hk
   have hsp := tc_single_pulse_avail hT.stream hζ hΛ hT.start Mtop hm1 hjm p.property hcp hck
-  have htav : t ∈ availInterval D Mtop (G'.level + 1) k.1 :=
+  have htav : t ∈ availInterval D Mtop (G'.level + 1) k.val :=
     mem_availInterval_of_ocCutoff D hΛ hck
-  have hsav : D.slotAnchor (G'.level + 1) k.1 ∈ availInterval D Mtop (G'.level + 1) k.1 :=
-    slotAnchor_mem_availInterval D Mtop (G'.level + 1) k.1
+  have hsav : D.slotAnchor (G'.level + 1) k.val ∈ availInterval D Mtop (G'.level + 1) k.val :=
+    slotAnchor_mem_availInterval D Mtop (G'.level + 1) k.val
   have hco : (fun (d : ℕ) (J : DerivativeWord2 (d - 1)) =>
-      fluxCoeff (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc k.1 t
-        ((⟨G'.level - 1, [p.val], y, []⟩ : RealChain).appendChild D k.1 t
+      fluxCoeff (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc k.val t
+        ((⟨G'.level - 1, [p.val], y, []⟩ : RealChain).appendChild D k.val t
           ((D.eps G'.level)⁻¹ • y))) d J 0) =
-      fun d J => fluxCoeff (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc k.1 t
-        (nativeChain G.level k.1)) d J (labelChange D G'.level p.val k.1 t y) :=
+      fun d J => fluxCoeff (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc k.val t
+        (nativeChain G.level k.val)) d J (labelChange D G'.level p.val k.val t y) :=
     funext fun d => funext fun J =>
-      tc_slot_coeff P Mn G hin hT hL s hv hnd Cc hLF p.property k.2 hcp hck y d J
-  rw [tc_slot_jacobian hζ hm1 hε p.val k.1 t y
-    (fun v hv' => hsp v (uIcc_subset_availInterval D Mtop (G'.level + 1) k.1 htav hsav hv')),
+      tc_slot_coeff P Mn G hin hT hL s hv hnd Cc hLF p.property k.property hcp hck y d J
+  rw [tc_slot_jacobian hζ hm1 hε p.val k.val t y
+    (fun v hv' => hsp v (uIcc_subset_availInterval D Mtop (G'.level + 1) k.val htav hsav hv')),
     hco]
 
 open scoped Classical in
@@ -574,22 +575,23 @@ theorem tc_piece_of_source
     rw [hL]
   -- the finer outputs have finite order at the finer labels of the point
   have hfo : ∀ k ∈ activeSlots D hΛ G'.level t, ∀ g : Vec 2 → ℝ, ContDiff ℝ (⊤ : ℕ∞) g →
-      s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc k.1 t (nativeChain G.level k.1)
-          g (D.flowOf G'.level (D.slotAnchor (G'.level + 1) k.1) x t) =
+      s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc k.val t
+          (nativeChain G.level k.val)
+          g (D.flowOf G'.level (D.slotAnchor (G'.level + 1) k.val) x t) =
         ∑ d ∈ Finset.Icc 1 ((s.prov G.level).tags P).order, ∑ J : DerivativeWord2 (d - 1),
-          orderedDerivative J g (D.flowOf G'.level (D.slotAnchor (G'.level + 1) k.1) x t) •
-            fluxCoeff (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc k.1 t
-              (nativeChain G.level k.1)) d J
-              (D.flowOf G'.level (D.slotAnchor (G'.level + 1) k.1) x t) := by
+          orderedDerivative J g (D.flowOf G'.level (D.slotAnchor (G'.level + 1) k.val) x t) •
+            fluxCoeff (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc k.val t
+              (nativeChain G.level k.val)) d J
+              (D.flowOf G'.level (D.slotAnchor (G'.level + 1) k.val) x t) := by
     intro k hk g hg
-    have hck : ocCutoff D.α D.q D.Λ (G'.level + 1) k.1 t ≠ 0 := by simpa [activeSlots] using hk
-    have htk : t ∈ ocPulseWindow D.α D.q D.Λ (G'.level + 1) k.1 :=
+    have hck : ocCutoff D.α D.q D.Λ (G'.level + 1) k.val t ≠ 0 := by simpa [activeSlots] using hk
+    have htk : t ∈ ocPulseWindow D.α D.q D.Λ (G'.level + 1) k.val :=
       mem_ocPulseWindow_of_ocCutoff_ne_zero hτk hck
-    have hN : IsAdmissibleChain D b j₀ (G'.level + 1) k.1 (nativeChain (G'.level + 1) k.1) :=
-      nativeChain_isCarrier D b j₀ (G'.level + 1) k.1 2 (by omega) (by omega) k.2 0
+    have hN : IsAdmissibleChain D b j₀ (G'.level + 1) k.val (nativeChain (G'.level + 1) k.val) :=
+      nativeChain_isCarrier D b j₀ (G'.level + 1) k.val 2 (by omega) (by omega) k.property 0
     rw [← hL] at htk hN
-    exact (centeredCoefficient_expansion P Mn G hin s hv hnd Cc hLF k.1 k.2 t htk
-      (nativeChain G.level k.1) hN _
+    exact (centeredCoefficient_expansion P Mn G hin s hv hnd Cc hLF k.val k.property t htk
+      (nativeChain G.level k.val) hN _
       (isAdmissibleChain_nativeChain_recenter (by omega) (by omega) k _)).2
       (hT.reserve s hv) g hg
   have key := tc_piece_eulerian D hΛ G'.level p.val t x (s.lam G.level Mn.η0)
@@ -610,8 +612,8 @@ operator of the
 source. -/
 theorem transferPieceEulerian : TransferPieceEulerianStatement := by
   intro hr _ _ _ _ _ _ D Dm b j₀ P Mn G G' hin hsucc hT W v' u' γ' hnd p t hcp f hf x κ
-  exact tc_piece_of_source P Mn G G' hin hsucc hT (W.e v' u' γ').1 (W.e v' u' γ').2.1 hnd
-    (W.Cc (W.e v' u' γ').1) (W.lifts (W.e v' u' γ').1) v' u' γ' (W.spec v' u' γ').1
+  exact tc_piece_of_source P Mn G G' hin hsucc hT (W.e v' u' γ').val (W.e v' u' γ').property.1 hnd
+    (W.Cc (W.e v' u' γ').val) (W.lifts (W.e v' u' γ').val) v' u' γ' (W.spec v' u' γ').1
     ((W.spec v' u' γ').2.2.1 hnd) p t hcp f hf x κ
 
 /-- **Transfer collapse (the transfer to the coarser chart collapses to the finer natural chart).**

@@ -195,7 +195,7 @@ theorem fieldReadout_eq_full (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
   funext v
   rw [regularReadoutFull_apply]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent m v'.val = v.1 <;> simp [h]
+  by_cases h : compParent m v'.val = v.val <;> simp [h]
 
 theorem fieldReadout_eq_full_slice (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
     (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.val.root) (t : ℝ) :
@@ -230,7 +230,7 @@ theorem regularReadout_cov_comm (D : OCData) (m p : ℕ) (E η₀ : ℝ) {S S' :
 /-- The normalized readout is the matrix `readoutCLM`. -/
 theorem regularReadout_normalized (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
     (π : CompIn S → ℝ) (π' : CompIn S' → ℝ) (hπ' : ∀ v', 0 < π' v')
-    (z : ∀ v' : CompIn S', ScalarH v'.1.root) :
+    (z : ∀ v' : CompIn S', ScalarH v'.val.root) :
     readoutCLM m E η₀ π π' (toCompSpace π' z) =
       toCompSpace π (regularReadoutFull (S := S) m E η₀ z) := by
   classical
@@ -240,7 +240,7 @@ theorem regularReadout_normalized (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
   rw [regularReadoutFull_apply, Finset.mul_sum]
   refine Finset.sum_congr rfl fun c _ => ?_
   dsimp only [readoutMatrix]
-  by_cases h : compParent m c.val = v.1
+  by_cases h : compParent m c.val = v.val
   · simp only [h, ite_true]
     have hn : Real.sqrt (π' c) ≠ 0 := (Real.sqrt_pos.mpr (hπ' c)).ne'
     calc _ = ((Real.sqrt (π v))⁻¹ * E ^ (η₀ * ((compWord m c.val).length : ℝ)) * z c) *
@@ -339,7 +339,7 @@ theorem discCoarse_weightedNorm_energy {S : Finset Comp} (π : CompIn S → ℝ)
 /-- The classical representative of the readout carrier. -/
 theorem discCoarse_succReadout_rep {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ) {k : ℕ}
     (w : ∀ v : CompIn S', TorusHk k (ScalarH v.val.root)) (f : Vec 2 → ∀ v : CompIn S', ScalarH
-      v.1.root)
+      v.val.root)
     (hrep : ∀ v, IsClassicalRep (w v) (fun x => f x v) k) (v : CompIn S) :
     IsClassicalRep (succReadout m E η₀ k w v)
       (fun x => regularReadoutFull (S := S) m E η₀ (f x) v) k := by
@@ -347,7 +347,7 @@ theorem discCoarse_succReadout_rep {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ
   convert h using 2
   rw [regularReadoutFull_apply]
   refine Finset.sum_congr rfl fun c _ => ?_
-  by_cases hc : compParent m c.1 = v.1 <;> simp [hc]
+  by_cases hc : compParent m c.val = v.val <;> simp [hc]
 
 theorem discCoarse_readout_weightedNorm_le {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ)
     (π : CompIn S → ℝ) (π' : CompIn S' → ℝ) (hπ : ∀ v, 0 < π v) (hπ' : ∀ v, 0 < π' v)

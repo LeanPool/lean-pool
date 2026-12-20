@@ -425,22 +425,22 @@ theorem srcCoeff_sameJetX : SrcCoeffStatement := by
     simp only [CovFluxReg.SrcCoeff]
     refine triple_sum _ fun u _ => triple_sum _ fun d _ =>
       list_sum_triple _ fun γ hγ => triple_sum _ fun α _ => ?_
-    have hd := Finset.mem_Icc.mp d.2
-    have hm : d.1 - 1 ≤ D := by omega
+    have hd := Finset.mem_Icc.mp d.property
+    have hm : d.val - 1 ≤ D := by omega
     have hc : ContDiff ℝ (↑r : ℕ∞) (fun X => γ.coeff α t X z k) :=
       contDiff_pi.1 (boxSmooth_slice (hΓ v u d γ hγ α) z) k
     have hw : ∀ {Φ : Vec 2 → Vec 2 → ∀ i, h i}, IsBoxSmooth (r + D) (r + D) Φ →
         ContDiff ℝ (↑r : ℕ∞) (fun X => γ.map (QuietDecay.srcW η u α Φ ℓ X z)) := by
       intro Φ hΦ
-      have := QuietDecay.isBoxSmooth_srcW η u α hΦ (by omega : d.1 - 1 ≤ r + D) ℓ
+      have := QuietDecay.isBoxSmooth_srcW η u α hΦ (by omega : d.val - 1 ≤ r + D) ℓ
       exact γ.map.contDiff.comp (boxSmooth_slice (this.mono (by omega) (by omega)) z)
     refine ⟨hc.smul (hw h₁), hc.smul (hw h₂), ?_⟩
     have hjw := srcW_sameJetX η X₀ h₁ h₂ u α (r := r) (by omega)
       (sameJetX_mono (by omega) hj) ℓ z
     have hjw' := sameJet_clm γ.map
-      (boxSmooth_slice ((QuietDecay.isBoxSmooth_srcW η u α h₁ (by omega : d.1 - 1 ≤ r + D)
+      (boxSmooth_slice ((QuietDecay.isBoxSmooth_srcW η u α h₁ (by omega : d.val - 1 ≤ r + D)
         ℓ).mono (by omega) (by omega)) z)
-      (boxSmooth_slice ((QuietDecay.isBoxSmooth_srcW η u α h₂ (by omega : d.1 - 1 ≤ r + D)
+      (boxSmooth_slice ((QuietDecay.isBoxSmooth_srcW η u α h₂ (by omega : d.val - 1 ≤ r + D)
         ℓ).mono (by omega) (by omega)) z) hjw
     exact sameJet_bilin (ContinuousLinearMap.lsmul ℝ ℝ : ℝ →L[ℝ] h v →L[ℝ] h v) X₀ r _ _ _ hc
       (hw h₁) (hw h₂) hjw'
@@ -659,7 +659,7 @@ theorem fluxRecenterCovariantOnPulses_of_shift (hΛ : 1 ≤ D.Λ) {G : GenStage 
     (h : FluxRecenterShift G) : FluxRecenterCovariantOnPulses G := by
   intro p c v u γ d I t ht Y z hadm
   have hε : D.eps (G.level - 1) ≠ 0 := (Construction.Stream.ocEpsilon_pos hΛ).ne'
-  have h1 := h p c.1 c.2 (D.eps (G.level - 1) • Y) hadm t ht v u γ d I 0 z
+  have h1 := h p c.val c.property (D.eps (G.level - 1) • Y) hadm t ht v u γ d I 0 z
   rw [inv_smul_smul₀ hε, zero_add] at h1
   exact h1.symm
 
@@ -803,7 +803,7 @@ def TransferPieceEulerianStatement : Prop :=
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀),
     StageSuccessor.Input P Mn G → IsActualSuccessor D P Mn G G' → TransferInput Mn G →
     ∀ (W : SplitWitness P Mn G G') (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'),
-    ¬ (W.e v' u' γ').1.IsDiag →
+    ¬ (W.e v' u' γ').val.IsDiag →
     ∀ (p : OddSlot) (t : ℝ), ocCutoff D.α D.q D.Λ G'.level p.val t ≠ 0 →
     ∀ (f : Vec 2 → hr u'.val.root), ContDiff ℝ (Dm - 1 : ℕ) f → ∀ (x : Vec 2) (κ : Fin 2),
       ∑ d ∈ Finset.Icc 2 Dm, ∑ A : DerivativeWord2 (d - 1),
@@ -813,10 +813,10 @@ def TransferPieceEulerianStatement : Prop :=
             (G'.actual p) v' u' γ' d' I t (((G'.fam.piece p).material t).symm x)
             ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x))
           (d - 1) A x κ • (G'.fam.identity v' u' γ').map (orderedDerivative A f x) =
-      (W.e v' u' γ').1.lam G.level Mn.η0 •
+      (W.e v' u' γ').val.lam G.level Mn.η0 •
         ∑ d ∈ Finset.Icc 2 Dm, ∑ I : DerivativeWord2 (d - 1),
           fluxCoeff (sourceEulerOp (Mn.lenFactor * liftLength D G.level) Mn.anchor
-            (W.e v' u' γ').1 (W.Cc (W.e v' u' γ').1) t) d I x κ •
+            (W.e v' u' γ').val (W.Cc (W.e v' u' γ').val) t) d I x κ •
             (G'.fam.identity v' u' γ').map (orderedDerivative I f x)
 
 /-- **Step B of the transfer collapse (the sum over the coarser pieces collapses).** From step A.
@@ -1058,10 +1058,10 @@ theorem transferPieceCollapse : TransferPieceCollapseStatement := by
               (G'.actual p) v' u' γ' d' I t (((G'.fam.piece p).material t).symm x)
               ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x))
             (d - 1) A x κ • (G'.fam.identity v' u' γ').map (orderedDerivative A f x)) =
-        G'.fam.weight p t • ((W.e v' u' γ').1.lam G.level Mn.η0 •
+        G'.fam.weight p t • ((W.e v' u' γ').val.lam G.level Mn.η0 •
           fluxOpApply Dm
-            (sourceEulerOp (Mn.lenFactor * liftLength D G.level) Mn.anchor (W.e v' u' γ').1
-              (W.Cc (W.e v' u' γ').1) t)
+            (sourceEulerOp (Mn.lenFactor * liftLength D G.level) Mn.anchor (W.e v' u' γ').val
+              (W.Cc (W.e v' u' γ').val) t)
             (G'.fam.identity v' u' γ').map f x) κ := by
     intro p _
     rw [← Finset.smul_sum]

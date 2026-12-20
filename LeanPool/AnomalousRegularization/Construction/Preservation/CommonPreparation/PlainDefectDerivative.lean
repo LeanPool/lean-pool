@@ -132,10 +132,10 @@ theorem preparation_top_operators (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 
       omega
     exact (hlens v u γ hb).trans
       (EntryScales.epsilon_antitone hqD (by omega) (Nat.sub_le _ _))
-  have hmreserve (v : CompIn F.G.comps) : 0 ≤ compReserve k v.1 :=
+  have hmreserve (v : CompIn F.G.comps) : 0 ≤ compReserve k v.val :=
     (Buffer.cascade_component_reserve_pos src.seed_empty src.cascade k src.product v).le
-  have hmreserve2 (v : CompIn F.G.comps) : compReserve k v.1 ≤ 2 :=
-    (Buffer.compReserve_le_one k v.1).trans (by norm_num)
+  have hmreserve2 (v : CompIn F.G.comps) : compReserve k v.val ≤ 2 :=
+    (Buffer.compReserve_le_one k v.val).trans (by norm_num)
   obtain ⟨hnat, _htags, _hgen, hshift, hpar, hcert, _henv, hledger, hkernel, _hrest⟩ :=
     src.invariant
   have hwidth : ∀ v u γ, (F.G.kernelOf F.P F.seedK F.freshK v u γ).width =
@@ -160,8 +160,8 @@ theorem preparation_top_operators (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 
     F.P F.seedK F.freshK hwidth F.φ₀ F.hφ₀ F.s F.tf (rhoStar D F.c₀ F.G.level)
     (CI * D.eps F.G.level ^ τ) (F.G.mass F.law) (F.G.marker F.law)
     htf hρ hρE hρe hlen
-    (fun v => Buffer.birth_compMass_pos hqD hΛD F.law v.1)
-    (fun v => Buffer.birth_compMarker_pos hqD hΛD F.law v.1) hledger hsmall hSzero
+    (fun v => Buffer.birth_compMass_pos hqD hΛD F.law v.val)
+    (fun v => Buffer.birth_compMarker_pos hqD hΛD F.law v.val) hledger hsmall hSzero
   rw [hkap] at hop'
   let R := fun w hw => Classical.choose (hop' w hw)
   have hR := fun w hw => Classical.choose_spec (hop' w hw)

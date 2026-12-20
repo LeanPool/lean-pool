@@ -207,7 +207,7 @@ theorem successor_kernel_prices (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 
   have hcrle : kI.cr ≤ 1 := hcrI.symm ▸ hcrupper
   let Dm := succSchedD D₀ N p (H + 1)
   have hprices (i : Fin (kI.Ks + 1)) := uniform_native_identity_kernel_price α s q
-    hα₀ hα₁ hs₀ hs₁ hq Λ h128 ζ hζ bw hbw i.1 (i.1 + Dm) Dm (le_refl _)
+    hα₀ hα₁ hs₀ hs₁ hq Λ h128 ζ hζ bw hbw i.val (i.val + Dm) Dm (le_refl _)
     kI.cker (fun j _ => hcker j)
   choose A hA mo hmo hidentity using hprices
   let C : ℝ := 1 + ∑ i : Fin (kI.Ks + 1), A i
@@ -263,10 +263,10 @@ theorem successor_kernel_prices (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 
   have hcGr : IsCascadeStage D P Mn seed Gr := by
     simpa only [hlevel, succMenu, P, Mn, Gr] using IsCascadeStage.step hcascade hactual
   have hprod' : kI.Hprod = kI.G0 + Mn.H + 1 := hprod
-  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).1 :=
+  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcGr kI hprod' v).le
-  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hseedI := hseed.2.2.2.2.2.2.2.1
   have hlens : ∀ v u (γ : seed.fam.Γ v u), 1 ≤ (seed.fam.identity v u γ).record.birthExcess →
       (seed.fam.identity v u γ).record.length ≤ D.eps seed.level := by
@@ -315,8 +315,8 @@ theorem successor_kernel_prices (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 
     rw [hlevel] at hh
     simpa only [S, At, Bt, Tw, Mn, succMenu, Gr] using hh
   have hpriced := priced_record_ledger_schur Gr.fam (Gr.mass law) (Gr.marker law)
-    (fun v => Buffer.birth_compMass_pos hqD hΛD law v.1)
-    (fun v => Buffer.birth_compMarker_pos hqD hΛD law v.1) S hledgerGr
+    (fun v => Buffer.birth_compMass_pos hqD hΛD law v.val)
+    (fun v => Buffer.birth_compMarker_pos hqD hΛD law v.val) S hledgerGr
   intro kk hkk w hw
   let i : Fin (kI.Ks + 1) := ⟨kk, by omega⟩
   have hid (v u : CompIn Gr.comps) (γ : Gr.fam.Γ v u) :=

@@ -313,7 +313,7 @@ theorem filterSchur_at_ctx (hq : IsAdmissibleQ α s q) (hζ : IsFastProfile ζ)
       (fun v u γ => (c.G'.kernelOf (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p)
         c.seedK c.freshK v u γ).width)
       (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
-      (filtCoeff c.G' (fun _ u _ => u.1 ∈ c.G.comps))) := by
+      (filtCoeff c.G' (fun _ u _ => u.val ∈ c.G.comps))) := by
   classical
   have hmc : mc ≤ c.m := by omega
   have hmr' : mr ≤ c.m := by omega
@@ -333,13 +333,13 @@ theorem filterSchur_at_ctx (hq : IsAdmissibleQ α s q) (hζ : IsFastProfile ζ)
     c.hlaw c.seedK c.freshK c.hfresh c.seed c.n c.tS c.tf c.hseed c.m hmc c.hmn c.hnM c.tA
     c.htA c.G c.G' c.hcascade c.hlevel c.hinv c.hactual
   obtain ⟨hnat, hshift, hslot, hctx, hled, hker⟩ := hGrI
-  have hmGr v : 0 ≤ compReserve kI (v : CompIn c.G'.comps).1 :=
+  have hmGr v : 0 ≤ compReserve kI (v : CompIn c.G'.comps).val :=
     AVRegularity.Providers.CascadeInvariants.compReserve_nonneg_of_succ kI (H := H) hprod
       (AVRegularity.Providers.CascadeInvariants.grade_le_of_succ
         (AVRegularity.Providers.CascadeInvariants.grade_le_of_cascade c.hseed.2.1 c.hcascade)
           c.hactual v)
-  have hm2Gr v : compReserve kI (v : CompIn c.G'.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2Gr v : compReserve kI (v : CompIn c.G'.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hseedI := c.hseed.2.2.2.2.2.2.2.1
   have hlens : ∀ v u (γ : c.seed.fam.Γ v u), 1 ≤ (c.seed.fam.identity v u γ).record.birthExcess →
       (c.seed.fam.identity v u γ).record.length ≤ c.D.eps c.seed.level := by
@@ -414,8 +414,8 @@ theorem filterSchur_at_ctx (hq : IsAdmissibleQ α s q) (hζ : IsFastProfile ζ)
     (fun v u γ => (hker v u γ).1) φ₀ hφ₀ c.tp c.tf
     (rhoEnh c.D kI.cr c.m) (CI * c.D.eps (c.m - 1) ^ min (ocDelta α q / 4) τe)
     (c.G'.mass c.law) (c.G'.marker c.law) htptf hρpos hρE hρe hlengthop
-    (fun v => Buffer.birth_compMass_pos hqD hΛD c.law v.1)
-    (fun v => Buffer.birth_compMarker_pos hqD hΛD c.law v.1) hled hsmall.le hSzero
+    (fun v => Buffer.birth_compMass_pos hqD hΛD c.law v.val)
+    (fun v => Buffer.birth_compMarker_pos hqD hΛD c.law v.val) hled hsmall.le hSzero
   obtain ⟨R, hB, hC, -, hπ, hRr, hRc, hθ⟩ := hop' (fun _ => 1) (Or.inl rfl)
   refine ⟨coeffReg_of_operator c.G' R hB, ?_⟩
   have hs := R.hschur
@@ -424,7 +424,7 @@ theorem filterSchur_at_ctx (hq : IsAdmissibleQ α s q) (hζ : IsFastProfile ζ)
     funext v
     simp only [one_pow, div_one]
   rw [hB, hC, hπ', hRr, hRc, hθ, hkap] at hs
-  have hf := kernelSchur_filt_le c.G' (fun _ u _ => u.1 ∈ c.G.comps) (c.D.κ (c.m - 1))
+  have hf := kernelSchur_filt_le c.G' (fun _ u _ => u.val ∈ c.G.comps) (c.D.κ (c.m - 1))
     (rhoEnh c.D kI.cr c.m) (c.G'.mass c.law) n c.tp c.tf (fun _ => 1)
     (fun j => max 1 (kI.cker j))
     (fun v u γ => (c.G'.kernelOf (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p)
@@ -768,7 +768,7 @@ theorem frame_actualFluxJointSmooth (F : Frame D hr Dm b j₀) (hi : NativeInput
   intro p v u γ d I t ht n
   exact Construction.Preservation.FullLift.native_actual_flux_joint_contDiff hcertG hslotG
     hi.stage.natural (by omega) (by omega) hb hε p v u γ d I (hresG v)
-    (GenStage.compReserve_le_two kG v.1) n t ht
+    (GenStage.compReserve_le_two kG v.val) n t ht
 
 /-- **The reconstruction defect at a frame from a native input**, for every order and every
 constant. -/
@@ -890,7 +890,7 @@ def FineTailCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 �
         IsClassicalRep (c.Y v' t) (fun x => aY t x v') Naux),
       (∀ v : CompIn c.G.comps, Measurable
         (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc c.tp c.tf} =>
-          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.1.1 z.1.2 v)) →
+          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.val.1 z.val.2 v)) →
       FrameFineTailAt (c.frame CcT PZ aRep û hlift aZ aY hZ hY) c.law kI.c₀ Lf c.Ain C
 
 /-- **The fine tail bound in the common prefix form**; the constants are `(C, m_*)`. -/

@@ -235,7 +235,7 @@ theorem covTruncPositiveOrder_sum {F : Type*} [AddCommMonoid F] (R : ℕ)
     change r.val + 2 = r'.val + 2 at hv
     omega
   · intro d _
-    have hd := Finset.mem_Icc.mp d.2
+    have hd := Finset.mem_Icc.mp d.property
     let r : Fin (R + 1) := ⟨d.val - 2, by omega⟩
     have hr : r ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, by dsimp [r]; omega⟩
     exact ⟨r, hr, Subtype.ext (by dsimp [r]; omega)⟩
@@ -413,7 +413,7 @@ theorem pulsePhysicalLift_measurable {T : Type*} [MeasurableSpace T] (τ : T →
     (chart label : ℝ → Vec 2 → Vec 2) (a : ℝ → Vec 2 → ∀ i, h i) {t₀ t₁ : ℝ}
     (hwin : ∀ t : T, c⁻¹ * τ t ∈ Set.Icc t₀ t₁)
     (hcoef : ∀ hh ≤ H, ∀ n m (α : DerivativeWord2 m) (v u : ι),
-      Measurable (fun p : Set.Icc t₀ t₁ × (Vec 2 × Vec 2) => Cc hh n m α p.1.1 p.2.1 p.2.2 v u))
+      Measurable (fun p : Set.Icc t₀ t₁ × (Vec 2 × Vec 2) => Cc hh n m α p.1.val p.2.1 p.2.2 v u))
     (hlab : Measurable (fun p : T × Vec 2 => label (τ p.1) p.2))
     (hG : Measurable (fun p : T × Vec 2 => a (τ p.1) (chart (τ p.1) (ρ • p.2))))
     (hGs : ∀ t : T, ContDiff ℝ ((N : ℕ) : ℕ∞) (fun X => a (τ t) (chart (τ t) (ρ • X))))
@@ -439,7 +439,7 @@ theorem pulsePhysicalLift_measurable {T : Type*} [MeasurableSpace T] (τ : T →
   refine Finset.measurable_sum _ fun q _ => ?_
   have hhH : hh ≤ H := Nat.lt_succ_iff.mp (Finset.mem_range.mp hhm)
   have hnN : n ≤ N := Nat.lt_succ_iff.mp (Finset.mem_range.mp hnm)
-  have hqn : q.1.val ≤ n := Nat.lt_succ_iff.mp q.1.2
+  have hqn : q.1.val ≤ n := Nat.lt_succ_iff.mp q.1.isLt
   have hclock : Measurable (fun p : T × Vec 2 => (⟨c⁻¹ * τ p.1, hwin p.1⟩ : Set.Icc t₀ t₁)) :=
     Measurable.subtype_mk ((hτ.comp measurable_fst).const_mul c⁻¹)
   have hC : Measurable (fun p : T × Vec 2 =>
@@ -550,41 +550,41 @@ theorem menuPulse_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (N de
         (CcT k))
     (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (tp tf : ℝ)
     (ha : ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((N : ℕ) : ℕ∞) (a t))
-    (ham : Measurable (fun p : Set.Icc tp tf × Vec 2 => a p.1.1 p.2))
+    (ham : Measurable (fun p : Set.Icc tp tf × Vec 2 => a p.1.val p.2))
     (E : Set ℝ) (hE1 : E ⊆ Set.Icc tp tf) (hE2 : E ⊆ ocPulseWindow D.α D.q D.Λ G.level k)
     (v : CompIn G.comps) :
-    Measurable (fun p : E × Vec 2 => PulseTerm Mn G N depth CcT a v k p.1.1 p.2) := by
+    Measurable (fun p : E × Vec 2 => PulseTerm Mn G N depth CcT a v k p.1.val p.2) := by
   have hflow : Continuous (fun p : ℝ × Vec 2 × ℝ => D.flowOf (G.level - 1) p.1 p.2.1 p.2.2) :=
     (CycleReference.streamFlow_joint_smooth (D.hΦ (G.level - 1))).continuous
   have hlab : Measurable (fun p : E × Vec 2 =>
-      D.flowOf (G.level - 1) (D.slotAnchor G.level k) p.2 p.1.1) :=
+      D.flowOf (G.level - 1) (D.slotAnchor G.level k) p.2 p.1.val) :=
     (hflow.comp (continuous_const.prodMk
       (continuous_snd.prodMk (continuous_subtypeVal.comp continuous_fst)))).measurable
   have hchart : Measurable (fun p : E × Vec 2 =>
-      D.flowOf (G.level - 1) p.1.1 ((Mn.lenFactor * liftLength D G.level) • p.2)
+      D.flowOf (G.level - 1) p.1.val ((Mn.lenFactor * liftLength D G.level) • p.2)
         (D.slotAnchor G.level k)) :=
     (hflow.comp ((continuous_subtypeVal.comp continuous_fst).prodMk
       ((continuous_snd.const_smul (Mn.lenFactor * liftLength D G.level)).prodMk
         continuous_const))).measurable
-  have hwindow : Measurable (fun p : E × Vec 2 => (⟨p.1.1, hE1 p.1.2⟩ : Set.Icc tp tf)) :=
+  have hwindow : Measurable (fun p : E × Vec 2 => (⟨p.1.val, hE1 p.1.property⟩ : Set.Icc tp tf)) :=
     Measurable.subtype_mk (measurable_subtypeVal.comp measurable_fst)
   have hG : Measurable (fun p : E × Vec 2 =>
-      a p.1.1 (D.flowOf (G.level - 1) p.1.1 ((Mn.lenFactor * liftLength D G.level) • p.2)
+      a p.1.val (D.flowOf (G.level - 1) p.1.val ((Mn.lenFactor * liftLength D G.level) • p.2)
         (D.slotAnchor G.level k))) :=
     ham.comp (hwindow.prodMk hchart)
   have hGs : ∀ t : E, ContDiff ℝ ((N : ℕ) : ℕ∞) (fun X : Vec 2 =>
-      a t.1 (D.flowOf (G.level - 1) t.1 ((Mn.lenFactor * liftLength D G.level) • X)
+      a t.val (D.flowOf (G.level - 1) t.val ((Mn.lenFactor * liftLength D G.level) • X)
         (D.slotAnchor G.level k))) := by
     intro t
     have h1 : ContDiff ℝ ((N : ℕ) : ℕ∞)
-        (fun y : Vec 2 => D.flowOf (G.level - 1) t.1 y (D.slotAnchor G.level k)) :=
-      (CycleReference.streamFlow_spatial_smooth (D.hΦ (G.level - 1)) t.1
+        (fun y : Vec 2 => D.flowOf (G.level - 1) t.val y (D.slotAnchor G.level k)) :=
+      (CycleReference.streamFlow_spatial_smooth (D.hΦ (G.level - 1)) t.val
         (D.slotAnchor G.level k)).of_le (by exact_mod_cast le_top)
     have h2 : ContDiff ℝ ((N : ℕ) : ℕ∞)
         (fun X : Vec 2 => (Mn.lenFactor * liftLength D G.level) • X) :=
       contDiff_const_smul _
-    exact (ha t.1 (hE1 t.2)).comp (h1.comp h2)
-  have hpulse := pulsePhysicalLift_measurable (T := E) (fun t => t.1)
+    exact (ha t.val (hE1 t.property)).comp (h1.comp h2)
+  have hpulse := pulsePhysicalLift_measurable (T := E) (fun t => t.val)
     measurable_subtypeVal (D.cellScaleSq G.level) (Mn.lenFactor * liftLength D G.level)
     (D.eps G.level)
     (ocDStar D.q D.Λ G.level (D.κ G.level) (D.κ (G.level - 1)) /
@@ -594,12 +594,12 @@ theorem menuPulse_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (N de
     (t₀ := D.slotStart G.level k / D.cellScaleSq G.level)
     (t₁ := (((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
     (fun t => by
-      obtain ⟨h1, h2⟩ := hE2 t.2
+      obtain ⟨h1, h2⟩ := hE2 t.property
       rw [inv_mul_eq_div]
       exact ⟨div_le_div_of_nonneg_right h1 hcc.le, div_le_div_of_nonneg_right h2 hcc.le⟩)
     (fun hh hhH n m' α v' u' => coeff_measurable hlift hhH n m' α v' u')
     hlab hG hGs v
-  have hcut : Measurable (fun p : E × Vec 2 => ocCutoff D.α D.q D.Λ G.level k p.1.1) :=
+  have hcut : Measurable (fun p : E × Vec 2 => ocCutoff D.α D.q D.Λ G.level k p.1.val) :=
     (CycleReference.ocCutoff_contDiff hbase k).continuous.measurable.comp
       (measurable_subtypeVal.comp measurable_fst)
   unfold PulseTerm
@@ -619,7 +619,7 @@ theorem pulseIndicator_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
         (CcT k))
     (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (tp tf : ℝ)
     (ha : ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((N : ℕ) : ℕ∞) (a t))
-    (ham : Measurable (fun p : Set.Icc tp tf × Vec 2 => a p.1.1 p.2))
+    (ham : Measurable (fun p : Set.Icc tp tf × Vec 2 => a p.1.val p.2))
     (v : CompIn G.comps) (k : ℤ) :
     Measurable ((Prod.fst ⁻¹' ObsTimes D G.level tp tf k : Set (ℝ × Vec 2)).indicator
       (fun p => PulseTerm Mn G N depth CcT a v k p.1 p.2)) := by
@@ -628,21 +628,21 @@ theorem pulseIndicator_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
   refine measurable_indicator hS _ ?_
   by_cases hne : Nonempty (ObsTimes D G.level tp tf k)
   · obtain ⟨t0⟩ := hne
-    have hk : Odd k := ObsTimes_odd t0.2
+    have hk : Odd k := ObsTimes_odd t0.property
     have hpulse := menuPulse_measurable Mn G N depth CcT hbase hcc sX sZ k hk
       (hlift k hk) a tp tf ha ham (ObsTimes D G.level tp tf k) Set.inter_subset_left
       (ObsTimes_subset_pulse D G.level tp tf k) v
     have hmap : Measurable
         (fun z : ↥(Prod.fst ⁻¹' ObsTimes D G.level tp tf k : Set (ℝ × Vec 2)) =>
-          ((⟨z.1.1, z.2⟩ : ObsTimes D G.level tp tf k), z.1.2)) :=
+          ((⟨z.val.1, z.property⟩ : ObsTimes D G.level tp tf k), z.val.2)) :=
       (Measurable.subtype_mk (measurable_fst.comp measurable_subtypeVal)).prodMk
         (measurable_snd.comp measurable_subtypeVal)
     have hcomp := measurable_comp
       (g := fun p : ObsTimes D G.level tp tf k × Vec 2 =>
-        PulseTerm Mn G N depth CcT a v k p.1.1 p.2) hpulse hmap
+        PulseTerm Mn G N depth CcT a v k p.1.val p.2) hpulse hmap
     exact hcomp
   · have hem : IsEmpty ↥(Prod.fst ⁻¹' ObsTimes D G.level tp tf k : Set (ℝ × Vec 2)) :=
-      ⟨fun z => hne ⟨⟨z.1.1, z.2⟩⟩⟩
+      ⟨fun z => hne ⟨⟨z.val.1, z.property⟩⟩⟩
     exact measurable_of_empty _
 
 /-- **The lifted field of the menu is jointly measurable** on the window. -/
@@ -660,10 +660,10 @@ theorem menuLiftedRep_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
         (CcT k))
     (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (tp tf : ℝ)
     (ha : ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((N : ℕ) : ℕ∞) (a t))
-    (ham : Measurable (fun p : Set.Icc tp tf × Vec 2 => a p.1.1 p.2))
+    (ham : Measurable (fun p : Set.Icc tp tf × Vec 2 => a p.1.val p.2))
     (v : CompIn G.comps) :
     Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc tp tf} =>
-      menuLiftedRep Mn G m N depth CcT a z.1.1 z.1.2 v) := by
+      menuLiftedRep Mn G m N depth CcT a z.val.1 z.val.2 v) := by
   subst hm
   classical
   have hcc := EntryWeakProofs.weakData_cellScaleSq_pos D hbase hprof hband G.level
@@ -676,11 +676,11 @@ theorem menuLiftedRep_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
     Finset.measurable_sum _ fun k _ =>
       pulseIndicator_measurable Mn G N depth CcT hbase hcc sX sZ hlift a tp tf ha ham v k
   have hfun : (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc tp tf} =>
-      menuLiftedRep Mn G G.level N depth CcT a z.1.1 z.1.2 v) =
+      menuLiftedRep Mn G G.level N depth CcT a z.val.1 z.val.2 v) =
       fun z => ∑ k ∈ Finset.Icc (⌊tp / ocTau D.α D.q D.Λ G.level⌋ - 1)
         (⌈tf / ocTau D.α D.q D.Λ G.level⌉ + 1),
         (Prod.fst ⁻¹' ObsTimes D G.level tp tf k : Set (ℝ × Vec 2)).indicator
-          (fun p => PulseTerm Mn G N depth CcT a v k p.1 p.2) z.1 := by
+          (fun p => PulseTerm Mn G N depth CcT a v k p.1 p.2) z.val := by
     funext z
     obtain ⟨⟨t, y⟩, ht⟩ := z
     have ht' : t ∈ Set.Icc tp tf := ht
@@ -982,42 +982,41 @@ theorem native_slot_lifts {Dt : ℕ} {bw : ℝ} {j₀ : ℕ} (D : OCData) (m : �
       Nonempty (NativeSlotLift Gw slot (Gw.mass law) H N K kk L CG Cw Cj Θmax) := by
   intro slot
   subst hlev
-  obtain ⟨Θ, hΘ, hs⟩ := hset slot.1 slot.2
+  obtain ⟨Θ, hΘ, hs⟩ := hset slot.val slot.property
   have hs' : IsLiftSetting
       (restrictLiftData Dt le_rfl
-        {familyLiftData D Gw.level slot.1 (nativeChain Gw.level slot.1) (liftLength D Gw.level)
+        {familyLiftData D Gw.level slot.val (nativeChain Gw.level slot.val) (liftLength D Gw.level)
             (Gw.fam.fiber slot (Gw.actual slot)) with
-          edge := windowEdges (D.slotStart Gw.level slot.1 / D.cellScaleSq Gw.level)
-            ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ Gw.level) / D.cellScaleSq Gw.level)
-            (familyLiftData D Gw.level slot.1 (nativeChain Gw.level slot.1)
+          edge := windowEdges (D.slotStart Gw.level slot.val / D.cellScaleSq Gw.level)
+            ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ Gw.level) / D.cellScaleSq Gw.level)
+            (familyLiftData D Gw.level slot.val (nativeChain Gw.level slot.val)
               (liftLength D Gw.level) (Gw.fam.fiber slot (Gw.actual slot))).edge})
-      (Gw.mass law) (D.slotStart Gw.level slot.1 / D.cellScaleSq Gw.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ Gw.level) / D.cellScaleSq Gw.level)
+      (Gw.mass law) (D.slotStart Gw.level slot.val / D.cellScaleSq Gw.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ Gw.level) / D.cellScaleSq Gw.level)
       (D.eps Gw.level) (D.kap Gw.level) (D.kap (Gw.level - 1)) (liftLength D Gw.level)
       (D.eps (Gw.level - 1)) (D.eps Gw.level / Real.sqrt (D.kap Gw.level))
       (ocDStar D.q D.Λ Gw.level (D.kap Gw.level) (D.kap (Gw.level - 1)))
       (ocDStar D.q D.Λ Gw.level (D.kap Gw.level) (D.kap (Gw.level - 1)) / liftLength D Gw.level)
-      (liftLength D Gw.level / D.eps (Gw.level - 1)) (pulseParallel slot.1)
-      (pulseShearProfile D.α D.q D.Λ Gw.level D.ζ (D.kap Gw.level) slot.1)
+      (liftLength D Gw.level / D.eps (Gw.level - 1)) (pulseParallel slot.val)
+      (pulseShearProfile D.α D.q D.Λ Gw.level D.ζ (D.kap Gw.level) slot.val)
       H N K kk L (K + 4 * (H + 1) * (N + Dt) ^ 2)
       (max kk (L + 2) + H * Dt + 2 * N + 2 * Dt) CG Cw Cj
       (recordMajorant (Gw.mass law) Gw.fam) Θ := by
     simpa only [one_mul] using hs
-  have hz : ∀ v u d, Dt < d.1 →
-      (familyLiftData D Gw.level slot.1 (nativeChain Gw.level slot.1) (liftLength D Gw.level)
+  have hz : ∀ v u d, Dt < d.val →
+      (familyLiftData D Gw.level slot.val (nativeChain Gw.level slot.val) (liftLength D Gw.level)
         (Gw.fam.fiber slot (Gw.actual slot))).edge v u d = [] := by
     intro v u d hd
-    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.2).2 hd)
-  have hamb := CycleComparison.Reconstruction.isLiftSequence_mono (hseq slot.1 slot.2) (sX' := K +
-    Dt + 2)
-    (sZ' := max (kk + 1) (L + 2)) hsX hsZ
+    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.property).2 hd)
+  have hamb := CycleComparison.Reconstruction.isLiftSequence_mono (hseq slot.val slot.property)
+    (sX' := K + Dt + 2) (sZ' := max (kk + 1) (L + 2)) hsX hsZ
   exact ⟨
     { cap := Dt
       cap_le := le_rfl
       cap_ge := hDt
       empty := hz
       setting := isLiftSetting_mono_const hs' (fun _ _ _ _ => le_rfl) hΘ
-      coeff := CcT slot.1
+      coeff := CcT slot.val
       restricted := seq_restricted _ _ _ Dt le_rfl hz _ _ N H _ hNK hamb
       ambient := hamb }⟩
 
@@ -1133,7 +1132,7 @@ theorem covTruncLiftSlow : CovTruncLiftSlowStatement := by
   refine ⟨M₀, fun M hM c x => ?_⟩
   obtain ⟨⟨⟨hs, ht⟩, hf⟩, hset⟩ := hu M hM c x
   exact covTruncLiftSlow_of_setting c x hΛ128 hcP ht.2 (hs hf.1 hf.2 ht.1)
-    k.2.1.1 k.2.1.2.1 k.2.1.2.2.1 k.2.1.2.2.2.1 k.2.1.2.2.2.2 hset
+    k.2.val.1 k.2.val.2.1 k.2.val.2.2.1 k.2.val.2.2.2.1 k.2.val.2.2.2.2 hset
 
 end AVRegularity.Construction.Residual.Presentation
 end

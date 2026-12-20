@@ -272,7 +272,7 @@ theorem weakStage_coupled_exists (S : WeakRawSetting R) (hM2 : 2 ≤ S.M)
   exact triangular_coupled_exists_from (hdrift _ hρ (min_le_left _ _)) ht hρ hν
     (by omega : 2 ≤ 1 + A.Jw * A.Nw)
     (fun v : CompIn (S.stage (i - 1)).comps => weakReductionReserve R m v.val)
-    (fun v => weakReductionReserve_le R m v.1) (weakStageCoeff S m (i - 1))
+    (fun v => weakReductionReserve_le R m v.val) (weakStageCoeff S m (i - 1))
     (fun v u d => (hgate v u d).1) (fun v u d => (hgate v u d).2.1)
     (fun v u d => (hgate v u d).2.2.1) (fun v u d => (hgate v u d).2.2.2)
     (fun v => weakComponentRank v.val) (weakStageCoeff_triangular S m (i - 1) hM1 hit.le) f
@@ -358,12 +358,12 @@ theorem weakReduction_regSolution_of_coupled {x : WeakEntryData plan C} (g : Wea
     (g.stage (i - 1)).IsRegSolution x.P (fun _ => isoPairedKernel 0 R.nW)
       (fun _ => isoPairedKernel 0 R.nW) A.φ₀ A.hφ₀ (x.D.kap (g.stage (i - 1)).level)
       (streamVel (x.D.Φ (g.stage (i - 1)).level)) (R.Kw + m) t₀ t₁
-      (fun v => truncateTorusHk (weakReductionReserve_order x m v.1) (f v)) (fun _ _ => 0)
-      (fun _ _ => 0) (fun v t => truncateTorusHk (weakReductionReserve_order x m v.1) (u v t))
-      (fun v t => truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_order x m v.1)) (w v t))
-      (fun _ u' _ t => truncateTorusHk (weakReductionReserve_lift x m u'.1) (w u' t)) :=
+      (fun v => truncateTorusHk (weakReductionReserve_order x m v.val) (f v)) (fun _ _ => 0)
+      (fun _ _ => 0) (fun v t => truncateTorusHk (weakReductionReserve_order x m v.val) (u v t))
+      (fun v t => truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_order x m v.val)) (w v t))
+      (fun _ u' _ t => truncateTorusHk (weakReductionReserve_lift x m u'.val) (w u' t)) :=
   regSolution_of_coupled x.P _ _ A.φ₀ A.hφ₀ (g.stage (i - 1)) (by have := x.order_ge; omega)
-    (fun v => weakReductionReserve_order x m v.1) (fun v => weakReductionReserve_lift x m v.1)
+    (fun v => weakReductionReserve_order x m v.val) (fun v => weakReductionReserve_lift x m v.val)
     (fun _ _ _ _ _ => rfl)
     (weakStage_physCoeff_nonadmissible (weakEntryRawSetting g) (m + x.Dm - 2) (i - 1)
       (show x.M ≤ i - 1 by omega) (show i - 1 < x.M + A.Jw by omega))
@@ -408,7 +408,7 @@ on the old components, zero on the new ones. -/
 def weakStageTrace (S : WeakRawSetting R) (m i : ℕ) (U : WeakStageFamily S m i) (t : ℝ) :
     ∀ v : CompIn (S.stage (i - 1)).comps,
       TorusHk (weakReductionReserve R m v.val) (ScalarH v.val.root) :=
-  fun v => if hv : v.1 ∈ (S.stage i).comps then U ⟨v.1, hv⟩ t else 0
+  fun v => if hv : v.val ∈ (S.stage i).comps then U ⟨v.val, hv⟩ t else 0
 
 theorem weakStageTrace_old (S : WeakRawSetting R) (m i : ℕ) (U : WeakStageFamily S m i) (t : ℝ)
     (v : CompIn (S.stage (i - 1)).comps) (hv : v.val ∈ (S.stage i).comps) :
@@ -427,10 +427,10 @@ the reserves. -/
 theorem weakStage_terminalTrace (S : WeakRawSetting R) (m i : ℕ) (U : WeakStageFamily S m i)
     (t : ℝ) {k : ℕ} (hk : ∀ c, k ≤ weakReductionReserve R m c) :
     IsTerminalTrace (S.stage i) (S.stage (i - 1))
-      (fun v => truncateTorusHk (hk v.1) (U v t))
-      (fun v => truncateTorusHk (hk v.1) (weakStageTrace S m i U t v)) :=
-  ⟨fun v hv => congrArg (truncateTorusHk (hk v.1)) (weakStageTrace_old S m i U t v hv),
-    fun v hv => (congrArg (truncateTorusHk (hk v.1))
+      (fun v => truncateTorusHk (hk v.val) (U v t))
+      (fun v => truncateTorusHk (hk v.val) (weakStageTrace S m i U t v)) :=
+  ⟨fun v hv => congrArg (truncateTorusHk (hk v.val)) (weakStageTrace_old S m i U t v hv),
+    fun v hv => (congrArg (truncateTorusHk (hk v.val))
       (weakStageTrace_new S m i U t v hv)).trans (map_zero _)⟩
 
 /-- **The clock of a reduction over raw data**: the start `a`, the passage times `t_i`, and a
@@ -628,11 +628,11 @@ theorem weakReduction_passageSolution {x : WeakEntryData plan C} {g : WeakEntryS
     (Whi : ∀ i, WeakReductionLift g (m + x.Dm - 2) i) (i : ℕ) (hi : x.M < i)
     (hi' : i ≤ x.M + A.Jw) (hp : WeakReductionPassage s (m + x.Dm - 2) Uhi Whi i) :
     IsWeakPassageSolution x.P A.φ₀ A.hφ₀ R.nW (R.Kw + m) (g.stage i) (g.stage (i - 1)) (s.tq i)
-      (x.a + A.T₀) (fun v t => truncateTorusHk (weakReductionReserve_order x m v.1) (Uhi i v t))
-      (fun v t => truncateTorusHk (weakReductionReserve_order x m v.1) (Uhi (i - 1) v t))
-      (fun v t => truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_order x m v.1))
+      (x.a + A.T₀) (fun v t => truncateTorusHk (weakReductionReserve_order x m v.val) (Uhi i v t))
+      (fun v t => truncateTorusHk (weakReductionReserve_order x m v.val) (Uhi (i - 1) v t))
+      (fun v t => truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_order x m v.val))
         (Whi (i - 1) v t))
-      (fun _ u _ t => truncateTorusHk (weakReductionReserve_lift x m u.1) (Whi (i - 1) u t)) := by
+      (fun _ u _ t => truncateTorusHk (weakReductionReserve_lift x m u.val) (Whi (i - 1) u t)) := by
   have htr := weakStage_terminalTrace (weakEntryRawSetting g) (m + x.Dm - 2) i (Uhi i) (s.tq i)
     (weakReductionReserve_order x m)
   have hreg := weakReduction_regSolution_of_coupled g m i hi hi' hp
@@ -651,10 +651,10 @@ theorem weakReduction_of_coupled {x : WeakEntryData plan C} {g : WeakEntryStages
             =ᵐ[volume.restrict AVenhance.unitCube] θ t)
     (hpass : ∀ i, x.M < i → i ≤ x.M + A.Jw → WeakReductionPassage s (m + x.Dm - 2) Uhi Whi i) :
     IsWeakReduction x.P A.φ₀ A.hφ₀ R.nW x.M A.Jw (R.Kw + m) 0 x.a (x.a + A.T₀) θ g.stage s.tq
-      (fun i v t => truncateTorusHk (weakReductionReserve_order x m v.1) (Uhi i v t))
-      (fun i v t => truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_order x m v.1))
+      (fun i v t => truncateTorusHk (weakReductionReserve_order x m v.val) (Uhi i v t))
+      (fun i v t => truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_order x m v.val))
         (Whi i v t))
-      (fun i _ u _ t => truncateTorusHk (weakReductionReserve_lift x m u.1) (Whi i u t)) := by
+      (fun i _ u _ t => truncateTorusHk (weakReductionReserve_lift x m u.val) (Whi i u t)) := by
   refine ⟨s.start.le, (s.finish.trans (by linarith [A.τ_small])), fun hr t ht => ?_,
     fun i hi hi' => ?_⟩
   · exact (KernelEnergy.truncateTorusHk_toFunction_jet_ae (weakReductionReserve_order x m _)

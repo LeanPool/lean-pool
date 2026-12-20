@@ -176,6 +176,8 @@ theorem pulseModel_of_input
     simp only [fNc]
     omega
   obtain ⟨C₂, hC₂, hletters⟩ := exists_pulseLetters F.N p.K p.L p.L Dm F.depth p.CG p.Cw p.Cj
+  have : Nonempty (ℕ → ℕ → MeanCoeff (CompIn F.G.comps) (fun v => hr v.val.root)) :=
+    ⟨fun _ _ _ _ _ _ _ _ _ => 0⟩
   choose! Lb hLb using fun k (hk : k ∈ ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F)) =>
     hletters (ι := CompIn F.G.comps) (h := fun v => hr v.val.root)
       (fLiftData F k) (F.G.mass law) (fSeqStart F k) (fSeqEnd F k)
@@ -596,7 +598,7 @@ def FilterFD (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (G' : GenStage
   q := q
   hq0 := hq0
   hq1 := hq1
-  B := fun i j α d => G'.physCoeff i j α d.1
+  B := fun i j α d => G'.physCoeff i j α d.val
   hB_meas := fun i j α d => (hreg i j α d).1
   hB_smooth := fun i j α d => (hreg i j α d).2.1
   hB_per := fun i j α d => (hreg i j α d).2.2.1
@@ -649,8 +651,8 @@ theorem rootFluxDefect_eq (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (
       else 0 := by
   unfold rootFluxDefect
   refine Finset.sum_congr rfl fun u _ => ?_
-  by_cases hu : u.1 ∈ G.comps
-  · have he : extAZ G G' aZ u t = fun y => aZ t y ⟨u.1, hu⟩ :=
+  by_cases hu : u.val ∈ G.comps
+  · have he : extAZ G G' aZ u t = fun y => aZ t y ⟨u.val, hu⟩ :=
       funext fun y => by simp only [extAZ, hu, ↓reduceDIte]
     simp only [hu, ↓reduceDIte, ↓reduceIte, he]
   · simp only [hu, ↓reduceDIte, ↓reduceIte, Finset.sum_const_zero]
@@ -672,7 +674,7 @@ theorem rootFlux_hasFluxBound' [∀ r, Nontrivial (hr r)] (P : ProvParams)
     (hS : SchurBound θ (kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm t₀ t₁
       (fun _ => 1) (fun v u γ => (G'.kernelOf P seedK freshK v u γ).width)
       (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
-      (filtCoeff G' (fun _ u _ => u.1 ∈ G.comps))))
+      (filtCoeff G' (fun _ u _ => u.val ∈ G.comps))))
     {K : ℕ} (hK : k + (Dm - 2) + L ≤ K)
     (V : ∀ j : CompIn G'.comps, ℝ → TorusHk (K + 1) (hr j.val.root))
     (hcl : ∀ j, ∀ t ∈ Set.Icc t₀ t₁, IsClassicalRep (V j t) (extAZ G G' aZ j t) (K + 1))
@@ -686,13 +688,13 @@ theorem rootFlux_hasFluxBound' [∀ r, Nontrivial (hr r)] (P : ProvParams)
       (fun v t x => rootFluxDefect P seedK freshK φ₀ G G' aZ v t x)
       (q ^ L * FilterMc φ₀ L k Dm Γk * θ * E) := by
   have h1 := fdFilt_hasFluxBound (FilterFD P seedK freshK G' φ₀ hφ hd hnn hm hs t₀ t₁ ρ hρ k
-    hD L Γk hΓk q hq0 hq1 hreg hadm hwpos hwq) (fun _ u _ => u.1 ∈ G.comps) ht01 π hπ ν hν
+    hD L Γk hΓk q hq0 hq1 hreg hadm hwpos hwq) (fun _ u _ => u.val ∈ G.comps) ht01 π hπ ν hν
     (fun _ => 1) (fun _ _ => one_pos) θ hθ hS hK V (extAZ G G' aZ) hcl hmeas hint hE
   rw [FilterFD_Mconst] at h1
   refine hasFluxBound_congr (fun v t x => ?_) h1
   rw [rootFluxDefect_eq P seedK freshK φ₀ G G' aZ v t x]
   refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun α _ => ?_
-  by_cases hj : j.1 ∈ G.comps
+  by_cases hj : j.val ∈ G.comps
   · simp only [hj, ↓reduceIte]
     rfl
   · simp only [hj, ↓reduceIte]

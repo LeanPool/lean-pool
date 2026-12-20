@@ -470,7 +470,7 @@ def ReconFamilyStep (ℓ : ℕ) : Prop :=
 `TermFrontierAt`, `TermFilterAt`). -/
 def ReconFluxRealizations (x : TermResAux c) (kc : ℕ)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     Prop :=
   IsFluxRealization (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) kc
       (Set.Icc c.tp (c.a + A.T₀))
@@ -493,7 +493,7 @@ them from the first clauses of the three `FluxMassLe` premises of `TermReconAt` 
 step. -/
 def ReconTimeRegAt (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     Prop :=
   (∀ v, MemLp (F1 v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀)))) ∧
     (∀ v, MemLp (F2 v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀)))) ∧
@@ -659,7 +659,7 @@ the Borel measurability of its Galerkin coefficients is not asked, the assembly 
 a strongly measurable version). The order `hle` is kept for the callers. -/
 def ReconFluxSumBody (kc : ℕ) (Cfl : ℝ) (_hle : c.tp ≤ c.tp + rTobs c)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     Prop :=
   (∀ v, AEStronglyMeasurable (reconFc c F1 F2 F3 v)
     (volume.restrict (Set.Icc c.tp (c.tp + rTobs c)))) ∧
@@ -676,7 +676,7 @@ window, and `B^{-1/2}‖F_c‖_{L²(I;H_{ρ,k_c;π})} ≤ C_fl ‖f‖₂ 𝔱` 
 def ReconFluxSumAt (_x : TermResAux c) (kc : ℕ) (Cfl : ℝ)
     (hle : c.tp ≤ c.tp + rTobs c)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     Prop :=
   FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (K := fun _ => kc)
       (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW) (Set.Icc c.tp (c.a + A.T₀)) F1

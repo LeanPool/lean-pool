@@ -49,8 +49,8 @@ abbrev weakQuietConstituentContext (hok : WeakQuietRowsPlanOK plan prices)
   c := plan.radius x.R
   a := x.left
   b := x.right
-  β := weakQuietCoefficientWeight x v u k.1 k.2.1
-  r := k.2.1 - 1
+  β := weakQuietCoefficientWeight x v u k.1 k.2.val
+  r := k.2.val - 1
   m := x.order
   cap := x.cap
   J := plan.jetOrder x.R
@@ -58,9 +58,9 @@ abbrev weakQuietConstituentContext (hok : WeakQuietRowsPlanOK plan prices)
   ε_pos := x.bounds.1
   c_pos := plan.radius_pos x.R
   c_small := by have h := hok.small x.R; linarith only [h]
-  β_nonneg := weak_quiet_coefficient_weight_nonneg x v u k.1 k.2.1
-  r_pos := by have := (Finset.mem_Icc.mp k.2.2).1; omega
-  order_le := by have := Finset.mem_Icc.mp k.2.2; omega
+  β_nonneg := weak_quiet_coefficient_weight_nonneg x v u k.1 k.2.val
+  r_pos := by have := (Finset.mem_Icc.mp k.2.property).1; omega
+  order_le := by have := Finset.mem_Icc.mp k.2.property; omega
   cap_ge := by
     have hd := (hok.depth x.R).1
     have hd1 : 1 ≤ prices.depth x.R := by omega
@@ -68,26 +68,27 @@ abbrev weakQuietConstituentContext (hok : WeakQuietRowsPlanOK plan prices)
       simpa only [one_mul] using Nat.mul_le_mul_right x.order hd1
     exact hm.trans (Nat.le_add_left _ _)
   jets := (hok.depth x.R).2
-  coeff := (x.c.stage x.i).physCoeff v u k.1 k.2.1
-  finite := x.coefficient_finite v u k.1 k.2.1 (Finset.mem_Icc.mpr
-    ⟨(Finset.mem_Icc.mp k.2.2).1, (Finset.mem_Icc.mp k.2.2).2.trans x.c.order_ge⟩)
+  coeff := (x.c.stage x.i).physCoeff v u k.1 k.2.val
+  finite := x.coefficient_finite v u k.1 k.2.val (Finset.mem_Icc.mpr
+    ⟨(Finset.mem_Icc.mp k.2.property).1, (Finset.mem_Icc.mp k.2.property).2.trans x.c.order_ge⟩)
   budget := by
     simpa only [Nat.sub_sub] using
-      (weak_quiet_coefficient_weight_identity x v u k.1 k.2.1).symm.le
+      (weak_quiet_coefficient_weight_identity x v u k.1 k.2.val).symm.le
   measurable := (weakPassage_physCoeff_regular x.c ((hok.coeff x.R x.c.j₀).trans x.c.level_ge)
-    x.i x.level_lt x.level_le x.left x.right v u k.1 k.2.1 (Finset.mem_Icc.mp k.2.2).1).1
-  smooth := x.bounds.2.2.2.2.2.2.2.1 v u k.1 k.2.1
-    (Finset.mem_Icc.mp k.2.2).1 ((Finset.mem_Icc.mp k.2.2).2.trans x.c.order_ge)
+    x.i x.level_lt x.level_le x.left x.right v u k.1 k.2.val (Finset.mem_Icc.mp k.2.property).1).1
+  smooth := x.bounds.2.2.2.2.2.2.2.1 v u k.1 k.2.val
+    (Finset.mem_Icc.mp k.2.property).1 ((Finset.mem_Icc.mp k.2.property).2.trans x.c.order_ge)
   periodic := fun t _ => (weakPassage_physCoeff_regular x.c ((hok.coeff x.R x.c.j₀).trans
     x.c.level_ge)
-    x.i x.level_lt x.level_le x.left x.right v u k.1 k.2.1 (Finset.mem_Icc.mp k.2.2).1).2.2.1 t
+    x.i x.level_lt x.level_le x.left x.right v u k.1 k.2.val
+    (Finset.mem_Icc.mp k.2.property).1).2.2.1 t
 
 /-- Sum the genuine constituents to recover the complete physical source. -/
 theorem weak_quiet_source_index_sum (x : WeakQuietExpansionCase plan prices)
     (v u : x.Vertex) (t : ℝ) (ψ : Vec 2 → ℝ) (y : Vec 2) :
     Real.sqrt (x.mass u / x.mass v) *
       (∑ k : WeakQuietSourceIndex x v u,
-        weakQuietPrimalSource (k.2.1 - 1) ((x.c.stage x.i).physCoeff v u k.1 k.2.1 t) ψ y) =
+        weakQuietPrimalSource (k.2.val - 1) ((x.c.stage x.i).physCoeff v u k.1 k.2.val t) ψ y) =
       x.source v u t ψ y := by
   rw [x.source_orders]
   congr 1
@@ -149,7 +150,7 @@ theorem weak_quiet_source_extend_measurable {a b : ℝ} {E F : Type*}
     by_cases ht : t ∈ Set.Icc a b
     · have h1 := weak_quiet_source_extend_apply L ⟨t, ht⟩
       rw [h1, Subtype.val_injective.extend_apply (fun t => L t f) (fun _ => 0) ⟨t, ht⟩]
-    · have hn : ¬∃ s : Set.Icc a b, s.val = t := by rintro ⟨s, rfl⟩; exact ht s.2
+    · have hn : ¬∃ s : Set.Icc a b, s.val = t := by rintro ⟨s, rfl⟩; exact ht s.property
       rw [weakQuietSourceExtend, Function.extend_apply' L (fun _ => 0) t hn,
         Function.extend_apply' (fun t => L t f) (fun _ => 0) t hn, zero_apply]
   rw [he]
@@ -251,7 +252,7 @@ private def weakQuietAggregateC (v u : x.Vertex) (t : Set.Icc x.left x.right) : 
 
 private def weakQuietAggregateParts (v u : x.Vertex) (t : Set.Icc x.left x.right)
     (k : WeakQuietSourceIndex x v u) :
-    TorusAdj (weakQuietPrimalSource (k.2.1 - 1) ((x.c.stage x.i).physCoeff v u k.1 k.2.1 t))
+    TorusAdj (weakQuietPrimalSource (k.2.val - 1) ((x.c.stage x.i).physCoeff v u k.1 k.2.val t))
       x.order (x.cap - x.order) x.cap ((D v u k).C t) :=
   (D v u k).adj t
 

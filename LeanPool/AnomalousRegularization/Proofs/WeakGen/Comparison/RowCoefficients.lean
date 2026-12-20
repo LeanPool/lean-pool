@@ -444,11 +444,11 @@ theorem weakProduction_weighted_source_array_measurable
     convert hQ.comp hm using 1
     funext z
     simp only [Function.comp_apply, weakStagePhysicalSourceArray, ite_eq_left ha]
-    rw [native_inverse_material_eq_flow hG p z.val]
+    rw [native_inverse_material_eq_flow hG p z.1]
     exact congrFun (dimensionalSourcePhysicalChartSample_eq
       (fun t Y X => G'.fam.dimFlux (D.kap G'.level) (D.eps G'.level) (D.eps (G'.level - 1))
         p (G'.actual p) v u γ a I t Y X) (D.eps (G'.level - 1)) (D.eps G'.level) hE he
-      (fun x => D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.val) x z.val) z.val) z.property
+      (fun x => D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.val) x z.1) z.1) z.2
   · have he : (fun z : Set.Icc tS tZ × Vec 2 =>
         weakStagePhysicalSourceArray G' v u γ z.1 p a I z.2) = fun _ => 0 := by
       funext z
@@ -829,7 +829,7 @@ theorem weakComparison_edge_le (c : WeakPassageInstance plan R)
       (coefficientSeminorm (plan.radius R * c.D.eps i) (weakComparisonReserve R v.val) a b
         (weakComparisonDescendingCoeff c i v u d)).toReal *
         derivativeReserveFactor (plan.radius R * c.D.eps i) (weakComparisonReserve R v.val)
-          (d.1 - 2) ≤
+          (d.val - 2) ≤
       c.D.κ c.M * weakComparisonEdgeConst plan R *
         ∑ γ : (c.stage i).fam.Γ v u, ((c.stage i).fam.identity v u γ).record.size := by
   classical
@@ -850,22 +850,22 @@ theorem weakComparison_edge_le (c : WeakPassageInstance plan R)
       (coefficientSeminorm (plan.radius R * c.D.eps i) (weakComparisonReserve R v.val) a b
         (weakComparisonDescendingCoeff c i v u d)).toReal *
         derivativeReserveFactor (plan.radius R * c.D.eps i) (weakComparisonReserve R v.val)
-          (d.1 - 2) ≤
-      weakComparisonCK R * S * c.D.κ c.M * ((plan.radius R)⁻¹ ^ (d.1 - 2) *
-        ((A.Jw * A.Rw * (A.Jw * A.Nw - 1) + (d.1 - 2)).factorial : ℝ)) := by
+          (d.val - 2) ≤
+      weakComparisonCK R * S * c.D.κ c.M * ((plan.radius R)⁻¹ ^ (d.val - 2) *
+        ((A.Jw * A.Rw * (A.Jw * A.Nw - 1) + (d.val - 2)).factorial : ℝ)) := by
     intro d
-    have hd : 2 ≤ d.1 := (Finset.mem_Icc.1 (Finset.mem_filter.1 d.2).1).1
-    have hreg := fun γ => weakPassage_physCoeff_regular c hfloor i hi hit a b v u γ d.1 hd
+    have hd : 2 ≤ d.val := (Finset.mem_Icc.1 (Finset.mem_filter.1 d.property).1).1
+    have hreg := fun γ => weakPassage_physCoeff_regular c hfloor i hi hit a b v u γ d.val hd
     have hsem : coefficientSeminorm (plan.radius R * c.D.eps i) (weakComparisonReserve R v.val) a b
         (weakComparisonDescendingCoeff c i v u d) ≤
-        ENNReal.ofReal (weakComparisonCK R * S * c.D.κ c.M * c.D.eps i ^ (d.1 - 2)) := by
+        ENNReal.ofReal (weakComparisonCK R * S * c.D.κ c.M * c.D.eps i ^ (d.val - 2)) := by
       refine (coefficientSeminorm_radius_mono _ (c.D.eps i) (mul_pos hr hε).le
         (by nlinarith) _ a b _).trans ?_
       refine (CycleComparison.Error.coefficientSeminorm_finset_sum_le Finset.univ (c.D.eps i)
-        hε.le (weakComparisonReserve R v.val) a b (fun γ => (c.stage i).physCoeff v u γ d.1)
+        hε.le (weakComparisonReserve R v.val) a b (fun γ => (c.stage i).physCoeff v u γ d.val)
         (fun γ _ t _ => (hreg γ).2.1 _ hK t)).trans ?_
       refine (Finset.sum_le_sum fun γ _ => weakPassage_physCoeff_seminorm_le c hfloor i hi hit
-        a b v u γ d.1 hd _ hK).trans ?_
+        a b v u γ d.val hd _ hK).trans ?_
       rw [← ENNReal.ofReal_sum_of_nonneg fun γ _ => mul_nonneg (mul_nonneg (mul_nonneg
         (weakComparisonCK_nonneg R) ((c.stage i).fam.identity v u γ).record.size_nonneg) hκ)
         (pow_nonneg hε.le _)]
@@ -875,37 +875,37 @@ theorem weakComparison_edge_le (c : WeakPassageInstance plan R)
       mul_nonneg (mul_nonneg (weakComparisonCK_nonneg R) hS0) hκ
     have hreal := ENNReal.toReal_le_of_le_ofReal (mul_nonneg hx (pow_nonneg hε.le _)) hsem
     have hdrf : 0 ≤ derivativeReserveFactor (plan.radius R * c.D.eps i)
-        (weakComparisonReserve R v.val) (d.1 - 2) := by
+        (weakComparisonReserve R v.val) (d.val - 2) := by
       unfold derivativeReserveFactor
       positivity
     exact (mul_le_mul_of_nonneg_right hreal hdrf).trans
-      (edge_order_term_le _ _ _ hx hε hr (d.1 - 2) _ _ hK)
+      (edge_order_term_le _ _ _ hx hε hr (d.val - 2) _ _ hK)
   refine (Finset.sum_le_sum fun d _ => hterm d).trans ?_
   rw [← Finset.mul_sum]
   have hsum : ∑ d : admissibleOrders (fun v : CompIn (c.stage i).comps =>
       weakComparisonReserve R v.val) (1 + A.Jw * A.Nw) v u,
-      ((plan.radius R)⁻¹ ^ (d.1 - 2) *
-        ((A.Jw * A.Rw * (A.Jw * A.Nw - 1) + (d.1 - 2)).factorial : ℝ)) ≤
+      ((plan.radius R)⁻¹ ^ (d.val - 2) *
+        ((A.Jw * A.Rw * (A.Jw * A.Nw - 1) + (d.val - 2)).factorial : ℝ)) ≤
       ∑ n ∈ Finset.range (A.Jw * A.Nw),
         (plan.radius R)⁻¹ ^ n * ((A.Jw * A.Rw * (A.Jw * A.Nw - 1) + n).factorial : ℝ) := by
     have himg := Finset.sum_image (s := Finset.univ) (f := fun n : ℕ =>
       (plan.radius R)⁻¹ ^ n * ((A.Jw * A.Rw * (A.Jw * A.Nw - 1) + n).factorial : ℝ))
       (g := fun d : admissibleOrders (fun v : CompIn (c.stage i).comps =>
-        weakComparisonReserve R v.val) (1 + A.Jw * A.Nw) v u => d.1 - 2) (fun d _ d' _ hdd => by
-      have h1 := (Finset.mem_Icc.1 (Finset.mem_filter.1 d.2).1).1
-      have h2 := (Finset.mem_Icc.1 (Finset.mem_filter.1 d'.2).1).1
+        weakComparisonReserve R v.val) (1 + A.Jw * A.Nw) v u => d.val - 2) (fun d _ d' _ hdd => by
+      have h1 := (Finset.mem_Icc.1 (Finset.mem_filter.1 d.property).1).1
+      have h2 := (Finset.mem_Icc.1 (Finset.mem_filter.1 d'.property).1).1
       exact Subtype.ext (by simp only at hdd; omega))
     rw [← himg]
     refine Finset.sum_le_sum_of_subset_of_nonneg ?_ fun n _ _ =>
       mul_nonneg (pow_nonneg (inv_nonneg.2 hr.le) _) (Nat.cast_nonneg _)
     intro n hn
     obtain ⟨d, -, rfl⟩ := Finset.mem_image.1 hn
-    have h := Finset.mem_Icc.1 (Finset.mem_filter.1 d.2).1
+    have h := Finset.mem_Icc.1 (Finset.mem_filter.1 d.property).1
     exact Finset.mem_range.2 (by omega)
   calc weakComparisonCK R * S * c.D.κ c.M * ∑ d : admissibleOrders (fun v : CompIn
         (c.stage i).comps => weakComparisonReserve R v.val) (1 + A.Jw * A.Nw) v u,
-        ((plan.radius R)⁻¹ ^ (d.1 - 2) *
-          ((A.Jw * A.Rw * (A.Jw * A.Nw - 1) + (d.1 - 2)).factorial : ℝ))
+        ((plan.radius R)⁻¹ ^ (d.val - 2) *
+          ((A.Jw * A.Rw * (A.Jw * A.Nw - 1) + (d.val - 2)).factorial : ℝ))
       ≤ weakComparisonCK R * S * c.D.κ c.M * ∑ n ∈ Finset.range (A.Jw * A.Nw),
         (plan.radius R)⁻¹ ^ n * ((A.Jw * A.Rw * (A.Jw * A.Nw - 1) + n).factorial : ℝ) :=
         mul_le_mul_of_nonneg_left hsum (mul_nonneg (mul_nonneg (weakComparisonCK_nonneg R) hS0) hκ)

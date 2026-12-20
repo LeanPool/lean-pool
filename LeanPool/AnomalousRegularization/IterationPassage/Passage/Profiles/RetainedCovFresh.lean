@@ -370,7 +370,7 @@ theorem passageErrorProfile (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
     intro v
     unfold GenStage.mass
     exact Construction.Preservation.Buffer.birth_compMass_pos (by rw [hDq]; exact hq1)
-      (by rw [hDΛ]; exact hΛ128) law v.1
+      (by rw [hDΛ]; exact hΛ128) law v.val
   have hprof := hSob (G.mass law) hmass (rhoStar D kI.c₀ m) (D.eps m) s hρ0 hρ1 he0 En g hFC hFP
     hjet
   have hT := errorProfile_scale_sum_le (e := D.eps m) (E := D.eps (m - 1))
@@ -680,11 +680,11 @@ theorem regularFields_TPRX (D : OCData) (m p K N depth : ℕ) (E η₀ : ℝ) {S
         IsZ2Periodic (passageLift D m N depth CcT a t)) :
     ContDiff ℝ (K : ℕ∞) (((passageLift D m N depth CcT
         (fieldCov D m p (fieldReadout (S := S) m E η₀ X)) : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH
-          v.1.root) -
+          v.val.root) -
         fieldCov D m p (fieldReadout (S := S) m E η₀ X)) t) ∧
       IsZ2Periodic (((passageLift D m N depth CcT
         (fieldCov D m p (fieldReadout (S := S) m E η₀ X)) : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH
-          v.1.root) -
+          v.val.root) -
         fieldCov D m p (fieldReadout (S := S) m E η₀ X)) t) := by
   obtain ⟨hP, hPp⟩ := regularFields_PRX D m p K N E η₀ X t hX hp
   obtain ⟨h1, h2⟩ := hT _ hP hPp
@@ -1091,7 +1091,7 @@ theorem retCov_compField_kernel {φ₀ : Vec 2 → ℝ} (hφs : ContDiff ℝ (�
 /-- **(c)** The readout in normalized coordinates is the matrix `readoutCLM`. -/
 theorem retCov_compField_readout (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
     (π : CompIn S → ℝ) (π' : CompIn S' → ℝ) (hπ' : ∀ v', 0 < π' v')
-    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.1.root) (t : ℝ) (x : Vec 2) :
+    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.val.root) (t : ℝ) (x : Vec 2) :
     compField π (fieldReadout (S := S) m E η₀ a t) x =
       readoutCLM m E η₀ π π' (compField π' (a t) x) := by
   rw [fieldReadout_eq_full_slice]

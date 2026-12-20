@@ -449,8 +449,8 @@ theorem uniform_full_lift_clauses_of_inputs {α s q : ℝ}
       (M : ℕ) (kI : InvConsts) (tA tB S θK : ℝ),
     IsStageInvariant law P seedK freshK φ₀ hφ₀ M kI tA tB S θK G →
     S ≤ Sbar → m₀ ≤ G.level → G.level < D.term → j₀ ≤ G.level → G.fam.HasDepthAtMost H →
-    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (G.fam.identity v u γ).record.birthExcess →
       (G.fam.identity v u γ).record.length ≤ D.eps G.level) →
     ∀ (Gr : GenStage D hr Dm bw j₀) (Naux : ℕ) (hk : r + N + 2 * p ≤ Naux),

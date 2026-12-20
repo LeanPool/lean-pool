@@ -90,8 +90,8 @@ theorem native_uniform_bilinear_jet_bound
     ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ Icc a b, ∀ x ∈ K,
       ‖iteratedFDeriv ℝ R (fun y => L (f t y) (g t y)) x‖ ≤ B := by
   classical
-  choose C hC hc using fun k : Fin (R + 1) => hfb k.1 (by omega)
-  choose D hD hd using fun k : Fin (R + 1) => hgb k.1 (by omega)
+  choose C hC hc using fun k : Fin (R + 1) => hfb k.val (by omega)
+  choose D hD hd using fun k : Fin (R + 1) => hgb k.val (by omega)
   let Csum := ∑ k : Fin (R + 1), C k
   let Dsum := ∑ k : Fin (R + 1), D k
   have hCsum : 0 ≤ Csum := Finset.sum_nonneg (fun k _ => hC k)
@@ -123,7 +123,7 @@ theorem native_uniform_finset_jet_bound
     ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ Icc a b, ∀ x ∈ K,
       ‖iteratedFDeriv ℝ R (fun y => ∑ i ∈ s, f i t y) x‖ ≤ B := by
   classical
-  choose C hC hc using fun i : s => hb i.1 i.2
+  choose C hC hc using fun i : s => hb i.val i.property
   let B := ∑ i ∈ s, if hi : i ∈ s then C ⟨i, hi⟩ else 0
   have hB : 0 ≤ B := Finset.sum_nonneg (fun i hi => by
     simp only [dite_eq_left hi]
@@ -209,9 +209,9 @@ theorem native_classical_window_bound_of_uniform_jets
   · have hm (x : Vec 2) : Measurable (fun t : Icc a b => f t x) :=
       (continuousOn_iff_continuous_domRestrict.mp (htime x)).measurable
     have hj := (measurable_uncurry_of_continuous_of_measurable
-      (fun t : Icc a b => ((Q K le_rfl).smooth t t.2).continuous) hm).comp measurable_swap
+      (fun t : Icc a b => ((Q K le_rfl).smooth t t.property).continuous) hm).comp measurable_swap
     exact hj.comp (((measurable_fst.comp measurable_subtypeVal).subtype_mk
-      (h := fun z => z.2)).prodMk (measurable_snd.comp measurable_subtypeVal))
+      (h := fun z => z.property)).prodMk (measurable_snd.comp measurable_subtypeVal))
   · intro n hn w
     obtain ⟨B, _hB, hb⟩ := (Q n hn).bound
     refine ⟨fun _ => B, integrableOn_const isCompact_Icc.measure_ne_top, fun t ht x hx => ?_⟩
@@ -457,14 +457,14 @@ theorem native_classical_window_bound {K : ℕ} {a b : ℝ}
   · have hm := (native_classical_evaluation_stronglyMeasurable (E := E)
       (K := K + 2) (by omega) (fun t : Icc a b => U t) hU).measurable
     have hz : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} =>
-        ((⟨z.1.1, z.2⟩ : Icc a b), z.1.2)) :=
+        ((⟨z.val.1, z.property⟩ : Icc a b), z.val.2)) :=
       (measurable_fst.comp measurable_subtypeVal).subtype_mk.prodMk
         (measurable_snd.comp measurable_subtypeVal)
     have hj := hm.comp hz
     convert hj using 1
     funext z
-    exact (nativeClassicalEvaluationCLM_rep (by omega) (U z.1.1) (f z.1.1)
-      (hf z.1.1 z.2) z.1.2).symm
+    exact (nativeClassicalEvaluationCLM_rep (by omega) (U z.val.1) (f z.val.1)
+      (hf z.val.1 z.property) z.val.2).symm
   · intro n hn w
     obtain ⟨C, _hC, hb⟩ := native_classical_word_reserved_bound (E := E) hn w
     exact ⟨fun t => C * ‖U t‖, hUn.const_mul C, fun t ht x _ => hb (U t) (f t) (hf t ht) x⟩
@@ -839,7 +839,7 @@ theorem native_classical_curve_pullback_word_compact_jet_bound (F : Frame D hr D
         (fun y => orderedDerivative w ((fun z => f t z v) ∘ Φ t) (label t y)) x‖ ≤ B := by
   classical
   choose C hC hb using fun j : Fin (n + m + 1) =>
-    native_classical_curve_spatial_jet_uniform F Q (n := j.1) (by omega) v
+    native_classical_curve_spatial_jet_uniform F Q (n := j.val) (by omega) v
   let Csum := ∑ j : Fin (n + m + 1), C j
   have hCsum : 0 ≤ Csum := Finset.sum_nonneg (fun j _ => hC j)
   obtain ⟨D, hD, hd⟩ := native_smooth_chart_compact_jet_bounds Φ hΦ label hlabel

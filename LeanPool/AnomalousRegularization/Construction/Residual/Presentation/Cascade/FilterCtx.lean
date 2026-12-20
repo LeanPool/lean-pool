@@ -374,7 +374,7 @@ theorem stageFineDefect [∀ r, Nontrivial (hr r)]
     (hm : ∫ z, φ₀ z = 1) (hs : Function.support φ₀ ⊆ closedEuclideanUnitBall)
     (M : ℕ) (kS : InvConsts) (tA tB S θK : ℝ) (G : GenStage D hr Dm b j₀)
     (hI : IsStageInvariant law P seedK freshK φ₀ hφ₀ M kS tA tB S θK G)
-    (hres0 : ∀ v : CompIn G.comps, 0 ≤ compReserve kS v.1)
+    (hres0 : ∀ v : CompIn G.comps, 0 ≤ compReserve kS v.val)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level) (hb : 0 < b)
     (hε1 : 0 < D.eps (G.level - 1)) (hκ : 0 < D.kap G.level) (hD2 : 2 ≤ Dm)
     (hθ : θK ≤ 1 / 8) (m k K Lf : ℕ) (c₀ tp tf : ℝ)
@@ -410,7 +410,7 @@ theorem stageFineDefect [∀ r, Nontrivial (hr r)]
       change G.mass law v / (fun _ => (1 : ℝ)) v ^ 2 = _
       simp
     have hmassPos : ∀ v : CompIn G.comps, 0 < G.mass law v := fun v =>
-      birth_compMass_pos hq hΛ law v.1
+      birth_compMass_pos hq hΛ law v.val
     set q := ⨆ (v : CompIn G.comps) (u : CompIn G.comps) (γ : G.fam.Γ v u),
       (G.fam.identity v u γ).record.width / rhoStar D kS.c₀ G.level with hqdef
     have hwle : ∀ v u (γ : G.fam.Γ v u),
@@ -759,33 +759,33 @@ theorem zeroExt_energy (G G' : GenStage D hr Dm bw j₀) (hsub : G.comps ⊆ G'.
           (G'.mass law) (fun j => (V j s).val)) ≤ E := by
   classical
   let V := ZeroExt G G' hKL X
-  have hreindex : ∀ f : CompIn G'.comps → ℝ, (∀ j : CompIn G'.comps, j.1 ∉ G.comps → f j = 0) →
-      ∑ j, f j = ∑ v : CompIn G.comps, f ⟨v.1, hsub v.2⟩ := by
+  have hreindex : ∀ f : CompIn G'.comps → ℝ, (∀ j : CompIn G'.comps, j.val ∉ G.comps → f j = 0) →
+      ∑ j, f j = ∑ v : CompIn G.comps, f ⟨v.val, hsub v.property⟩ := by
     intro f hf
     symm
-    refine Fintype.sum_of_injective (fun v : CompIn G.comps => (⟨v.1, hsub v.2⟩ :
+    refine Fintype.sum_of_injective (fun v : CompIn G.comps => (⟨v.val, hsub v.property⟩ :
       CompIn G'.comps)) (fun x y hxy => Subtype.ext (Subtype.mk.inj hxy)) _ _
-      (fun j hj => hf j fun hjw => hj ⟨⟨j.1, hjw⟩, rfl⟩) fun v => rfl
-  have hzero : ∀ (j : CompIn G'.comps) (s : ℝ), j.1 ∉ G.comps →
+      (fun j hj => hf j fun hjw => hj ⟨⟨j.val, hjw⟩, rfl⟩) fun v => rfl
+  have hzero : ∀ (j : CompIn G'.comps) (s : ℝ), j.val ∉ G.comps →
       (G'.mass law j)⁻¹ * gradFactorialNormSq ρ (V j s).val = 0 := by
     intro j s hj
     simp [V, ZeroExt, hj, gradFactorialNormSq]
   have hpt : ∀ s, massGradNormSq (E := fun j : CompIn G'.comps => hr j.val.root)
       (K := fun _ => K) ρ (G'.mass law) (fun j => (V j s).val) =
       ∑ v : CompIn G.comps, (G.mass law v)⁻¹ *
-        gradFactorialNormSq ρ (V ⟨v.1, hsub v.2⟩ s).val := by
+        gradFactorialNormSq ρ (V ⟨v.val, hsub v.property⟩ s).val := by
     intro s
     unfold massGradNormSq
     rw [hreindex _ (fun j hj => hzero j s hj)]
     rfl
   have hVae : ∀ v : CompIn G.comps, ∀ᵐ t ∂(volume.restrict (Set.Icc a b)),
-      V ⟨v.1, hsub v.2⟩ t = w v t := by
+      V ⟨v.val, hsub v.property⟩ t = w v t := by
     intro v
     filter_upwards [hXw v] with t ht
-    simp only [V, ZeroExt, v.2, dite_true]
+    simp only [V, ZeroExt, v.property, dite_true]
     exact ht
   have hall : ∀ᵐ s ∂(volume.restrict (Set.Icc a b)),
-      ∀ v : CompIn G.comps, V ⟨v.1, hsub v.2⟩ s = w v s :=
+      ∀ v : CompIn G.comps, V ⟨v.val, hsub v.property⟩ s = w v s :=
     Filter.eventually_all.2 hVae
   have hM : (fun s => massGradNormSq (E := fun j : CompIn G'.comps => hr j.val.root)
       (K := fun _ => K) ρ (G'.mass law) (fun j => (V j s).val)) =ᵐ[volume.restrict
@@ -802,9 +802,9 @@ theorem zeroExt_energy (G G' : GenStage D hr Dm bw j₀) (hsub : G.comps ⊆ G'.
   refine ⟨V, fun j t ht => zeroExt_rep G G' hKL X aZ t (fun v => hrep v t ht) j, ?_,
     hintW.congr hM.symm, ?_⟩
   · intro j
-    by_cases hj : j.1 ∈ G.comps
-    · refine (hw ⟨j.1, hj⟩).aestronglyMeasurable.congr ?_
-      filter_upwards [hVae ⟨j.1, hj⟩] with t ht
+    by_cases hj : j.val ∈ G.comps
+    · refine (hw ⟨j.val, hj⟩).aestronglyMeasurable.congr ?_
+      filter_upwards [hVae ⟨j.val, hj⟩] with t ht
       exact ht.symm
     · have : V j = fun _ => 0 := by
         funext t
@@ -820,7 +820,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
   (hr r)] in
 /-- The truncated readout of a square integrable family is square integrable. -/
 theorem readout_trunc_memLp {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K K' L : ℕ}
-    (h₁ : K ≤ K') (h₂ : K' ≤ L) {μ : Measure ℝ} (Yw : ∀ c : CompIn S', ℝ → TorusHk L (hr c.1.root))
+    (h₁ : K ≤ K') (h₂ : K' ≤ L) {μ : Measure ℝ}
+    (Yw : ∀ c : CompIn S', ℝ → TorusHk L (hr c.val.root))
     (hYw : ∀ c, MemLp (Yw c) 2 μ) (v : CompIn S) :
     MemLp (fun t => truncateTorusHk h₁ (truncateTorusHk h₂
       (succReadout (hr := hr) m E η L (fun c => Yw c t) v))) 2 μ :=
@@ -832,8 +833,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
 /-- The readout of `Y` truncates almost everywhere to the truncated readout of `Y_w`. -/
 theorem readout_trunc_ae {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K K' L : ℕ}
     (hKL : K + 1 ≤ L) (h₁ : K ≤ K') (h₂ : K' ≤ L) {μ : Measure ℝ}
-    (Y : ∀ c : CompIn S', ℝ → TorusHk L (hr c.1.root))
-    (Yw : ∀ c : CompIn S', ℝ → TorusHk (L + 1) (hr c.1.root))
+    (Y : ∀ c : CompIn S', ℝ → TorusHk L (hr c.val.root))
+    (Yw : ∀ c : CompIn S', ℝ → TorusHk (L + 1) (hr c.val.root))
     (hT : ∀ c, ∀ᵐ t ∂μ, truncateTorusHk (Nat.le_succ L) (Yw c t) = Y c t) (v : CompIn S) :
     ∀ᵐ t ∂μ, truncateTorusHk hKL (succReadout (hr := hr) m E η L (fun c => Y c t) v) =
       truncateTorusHk (Nat.succ_le_succ h₁) (truncateTorusHk (Nat.succ_le_succ h₂)
@@ -1044,13 +1045,13 @@ theorem filterCoeffSmooth_at_ctx [∀ r, Nontrivial (hr r)]
 theorem filterReadoutFacts (hη : 0 < succEta0 α q s) (hq1 : 1 < q) (h128 : 128 ≤ Λ)
     (c : BillCtx α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk Naux Nout npad sX sZ σ₀ kI CI Cw
       j₀ CQ Cpr Q T₀ hr) (hm1 : 1 ≤ c.m) :
-    (∀ x : CompIn c.G'.comps, compParent c.m x.1 ∈ c.G.comps) ∧
-    (∀ (v : CompIn c.G.comps) (x : CompIn c.G'.comps), compParent c.m x.1 = v.1 →
+    (∀ x : CompIn c.G'.comps, compParent c.m x.val ∈ c.G.comps) ∧
+    (∀ (v : CompIn c.G.comps) (x : CompIn c.G'.comps), compParent c.m x.val = v.val →
       (Real.sqrt (c.G.mass c.law v))⁻¹ / (Real.sqrt (c.G'.mass c.law x))⁻¹ *
-        c.D.eps (c.m - 1) ^ (succEta0 α q s * (compWord c.m x.1).length) ≤ 1) ∧
+        c.D.eps (c.m - 1) ^ (succEta0 α q s * (compWord c.m x.val).length) ≤ 1) ∧
     (∀ v : CompIn c.G.comps,
       (((Finset.univ : Finset (CompIn c.G'.comps)).filter
-        fun x => compParent c.m x.1 = v.1).card : ℝ) ≤
+        fun x => compParent c.m x.val = v.val).card : ℝ) ≤
         ((wordsUpTo (succAlphabetOf r₀ D₀ H J N p npad) (J + 1)).card : ℝ) + 1) := by
   have hold : ∀ v ∈ c.G.comps, ∀ e ∈ v.births, c.m ≤ e.scale := fun v hv => by
     have h := (InitialValue.cascade_invariant c.hseed.2.1 c.hcascade v hv).1
@@ -1065,21 +1066,21 @@ theorem filterReadoutFacts (hη : 0 < succEta0 α q s) (hq1 : 1 < q) (h128 : 128
   have hqD : 1 < c.D.q := c.q_gt hq1
   have hΛD : 128 ≤ c.D.Λ := c.lambda_ge h128
   have hE := Scales.epsilon_basic (m := c.m - 1) hqD hΛD
-  refine ⟨fun x => readout_parent_mem hm1 hold (hsubExt x.2), ?_, fun v => ?_⟩
+  refine ⟨fun x => readout_parent_mem hm1 hold (hsubExt x.property), ?_, fun v => ?_⟩
   · intro v x hvx
     have hmass : c.G'.mass c.law x ≤ c.G.mass c.law v := by
       unfold GenStage.mass
       rw [← hvx]
-      exact readout_parent_mass_le hqD hΛD c.law hlaw.1 hlaw.2.1 c.m x.1
-    have hπv : 0 < c.G.mass c.law v := Buffer.birth_compMass_pos hqD hΛD c.law v.1
+      exact readout_parent_mass_le hqD hΛD c.law hlaw.1 hlaw.2.1 c.m x.val
+    have hπv : 0 < c.G.mass c.law v := Buffer.birth_compMass_pos hqD hΛD c.law v.val
     have h1 : (Real.sqrt (c.G.mass c.law v))⁻¹ / (Real.sqrt (c.G'.mass c.law x))⁻¹ ≤ 1 := by
       rw [inv_div_inv]
       exact (div_le_one (Real.sqrt_pos.mpr hπv)).mpr (Real.sqrt_le_sqrt hmass)
-    have h2 : c.D.eps (c.m - 1) ^ (succEta0 α q s * (compWord c.m x.1).length) ≤ 1 :=
+    have h2 : c.D.eps (c.m - 1) ^ (succEta0 α q s * (compWord c.m x.val).length) ≤ 1 :=
       Real.rpow_le_one hE.1.le hE.2.1 (mul_nonneg hη.le (Nat.cast_nonneg _))
     calc _ ≤ 1 * 1 := mul_le_mul h1 h2 (Real.rpow_nonneg hE.1.le _) zero_le_one
       _ = 1 := one_mul 1
-  · exact_mod_cast readout_indexed_fiber_card_le hm1 hold hsubExt v.1
+  · exact_mod_cast readout_indexed_fiber_card_le hm1 hold hsubExt v.val
 
 end Ctx
 

@@ -73,9 +73,9 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
   MeasurableSpace (hr r)] in
 /-- **The readout of a realization realizes the readout** (general fibres). -/
 theorem readout_isFluxRealization {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η : ℝ)
-    (I : Set ℝ) (F : ∀ c : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr c.1.root))
-    (Fk : ∀ c : CompIn S', ℝ → TorusHk K (PiLp 2 (fun _ : Fin 2 => hr c.1.root)))
-    (hF : IsFluxRealization (ι := CompIn S') (h := fun c => hr c.1.root) K I F Fk) :
+    (I : Set ℝ) (F : ∀ c : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr c.val.root))
+    (Fk : ∀ c : CompIn S', ℝ → TorusHk K (PiLp 2 (fun _ : Fin 2 => hr c.val.root)))
+    (hF : IsFluxRealization (ι := CompIn S') (h := fun c => hr c.val.root) K I F Fk) :
     IsFluxRealization (ι := CompIn S) (h := fun v => hr v.val.root) K I
       (readoutFlux (hr := hr) m E η (fun _ => True) F)
       (fun v t => succReadout (hr := fun r => PiLp 2 (fun _ : Fin 2 => hr r)) m E η K
@@ -85,13 +85,13 @@ theorem readout_isFluxRealization {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η
   unfold succReadout readoutFlux
   apply KernelEnergy.torusJet_sum_ae_of_eq
   intro c
-  by_cases hp : compParent m c.1 = v.1
+  by_cases hp : compParent m c.val = v.val
   · simp only [hp, and_true, ↓reduceDIte]
     have hc := root_cast_value_ae'
-      ((compParent_root m c.1).symm.trans (congrArg Comp.root hp)) (Fk c t) (F c t) (hF c t ht)
-    exact (KernelEnergy.torusJet_smul_ae (E ^ (η * (compWord m c.1).length))
+      ((compParent_root m c.val).symm.trans (congrArg Comp.root hp)) (Fk c t) (F c t) (hF c t ht)
+    exact (KernelEnergy.torusJet_smul_ae (E ^ (η * (compWord m c.val).length))
       (cast (congrArg (fun n => TorusHk K (PiLp 2 (fun _ : Fin 2 => hr n)))
-        ((compParent_root m c.1).symm.trans (congrArg Comp.root hp))) (Fk c t))
+        ((compParent_root m c.val).symm.trans (congrArg Comp.root hp))) (Fk c t))
       (valueIndex2 K)).trans (hc.mono fun _ h => congrArg _ h)
   · simp only [hp, false_and, ↓reduceDIte]
     exact zero_carrier_jet_ae' K
@@ -104,11 +104,11 @@ theorem filterDefectForm_of_rows (P : ProvParams) (seedK freshK : ℕ → Kernel
     (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
     (σ : CompIn G'.comps → ℝ) (tp tf ρ Y Cf : ℝ) (hν : 0 < D.κ (m - 1)) (hE : 0 ≤ E)
     (hCf : 0 ≤ Cf) (hπ : ∀ v, 0 < π v) (hσ : ∀ c, 0 < σ c)
-    (hparent : ∀ c : CompIn G'.comps, compParent m c.1 ∈ G.comps)
-    (hentry : ∀ (v : CompIn G.comps) (c : CompIn G'.comps), compParent m c.1 = v.1 →
-      (Real.sqrt (π v))⁻¹ / (Real.sqrt (σ c))⁻¹ * E ^ (η₀ * (compWord m c.1).length) ≤ 1)
+    (hparent : ∀ c : CompIn G'.comps, compParent m c.val ∈ G.comps)
+    (hentry : ∀ (v : CompIn G.comps) (c : CompIn G'.comps), compParent m c.val = v.val →
+      (Real.sqrt (π v))⁻¹ / (Real.sqrt (σ c))⁻¹ * E ^ (η₀ * (compWord m c.val).length) ≤ 1)
     (hfiber : ∀ v : CompIn G.comps,
-      ((Finset.univ : Finset (CompIn G'.comps)).filter fun c => compParent m c.1 = v.1).card ≤
+      ((Finset.univ : Finset (CompIn G'.comps)).filter fun c => compParent m c.val = v.val).card ≤
         Cf)
     (hsm : ∀ v' : CompIn G'.comps, ∀ t ∈ Set.Icc tp tf,
       ContDiff ℝ ((kc + 2 * p : ℕ) : ℕ∞)
@@ -391,7 +391,7 @@ def ReconDegCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 �
         IsClassicalRep (c.Y v' t) (fun x => aY t x v') Naux),
       (∀ v : CompIn c.G.comps, Measurable
         (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc c.tp c.tf} =>
-          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.1.1 z.1.2 v)) →
+          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.val.1 z.val.2 v)) →
     ∀ (kc : ℕ) (cg Cfl C : ℝ), 0 ≤ C →
       FrameReconAt (c.frame CcT PZ aRep û hlift aZ aY hZ hY) c.law kc kI.c₀ kI.cr cg σ₀ Lc Acl
         (succTheta1 α q s σ₀ (succDstar D₀ N p H)) (succTheta2 α q s σ₀ (succDstar D₀ N p H))
@@ -703,7 +703,7 @@ theorem error_final (hsc : StageScale c)
   have hkap := kap_level c
   have hπ : ∀ v, 0 < c.G.mass c.law v := fun v => by
     unfold GenStage.mass
-    exact Construction.Preservation.Buffer.birth_compMass_pos hsc.hq hsc.hΛ c.law v.1
+    exact Construction.Preservation.Buffer.birth_compMass_pos hsc.hq hsc.hΛ c.law v.val
   have hν : 0 < c.D.κ c.m := by rw [← hkap]; exact hsc.hν
   have hwm : ∀ i, AEMeasurable (fun t => ENNReal.ofReal
       (gradFactorialNormSq (min (rhoStar c.D kI.c₀ c.G.level) (1 / 2048)) (Δw i t).val))
@@ -834,7 +834,8 @@ theorem step_higher_length {P : ProvParams} {Mn : SuccMenu}
       ((G₁'.retained G₁.level Mn.H Mn.J).fam.identity v u γ).record.length ≤ ρ := by
   have hout := actual_successor_higher_lengths hG hact hold hfresh
   intro v u γ h3
-  exact hout ⟨v.1, Finset.filter_subset _ _ v.2⟩ ⟨u.1, Finset.filter_subset _ _ u.2⟩ γ h3
+  exact hout ⟨v.val, Finset.filter_subset _ _ v.property⟩
+    ⟨u.val, Finset.filter_subset _ _ u.property⟩ γ h3
 
 theorem markerConj_one' {ι : Type*} {h : ι → Type*}
     [∀ v, NormedAddCommGroup (h v)] [∀ v, NormedSpace ℝ (h v)]

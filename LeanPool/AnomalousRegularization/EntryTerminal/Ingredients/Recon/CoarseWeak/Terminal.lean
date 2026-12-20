@@ -309,7 +309,7 @@ theorem terminalSplitInput
       have hh := Providers.CascadeInvariants.stagePath_length_le c.weak.2.2.2.1 π
       exact ⟨hh, hh⟩
   · refine ⟨kW, hinv.2.2.2.2.2.1, hinv.2.2.2.2.1, fun v => ?_⟩
-    exact QuietEntrance.qe_compReserve_bounds kW (Nat.le_succ_of_le x.reserve1) v.1
+    exact QuietEntrance.qe_compReserve_bounds kW (Nat.le_succ_of_le x.reserve1) v.val
       (c.weak.2.2.2.2.1 v)
   · rw [hDα, hDq, hDΛ, hDζ]
     exact hseq
@@ -430,7 +430,7 @@ theorem terminal_order_one_positive_grade
     (reindex_succ_window_data hin.profile (A.Mt M sXT sZT c.tp cr) c.Gw)
   have hadm : IsAdmissibleChain c.D A.bw j₀ c.Gw.level k (nativeChain c.Gw.level k) := by
     rw [← hin.natural.2.2.1 ⟨k, hk⟩]
-    exact (c.Gw.actual ⟨k, hk⟩).2
+    exact (c.Gw.actual ⟨k, hk⟩).property
   have hwin := hw 0 π0 k (nativeChain c.Gw.level k) ⟨hadm, hk⟩
   dsimp only [familyLiftData] at hwin
   simp only [hlev, TermArgs.Mt, termMenu] at hwin
@@ -497,7 +497,7 @@ theorem terminalFirstInput
       have hh := Providers.CascadeInvariants.stagePath_length_le c.weak.2.2.2.1 π
       exact ⟨hh, hh⟩
   · refine ⟨kW, hinv.2.2.2.2.2.1, hinv.2.2.2.2.1, fun v => ?_⟩
-    exact QuietEntrance.qe_compReserve_bounds kW (Nat.le_succ_of_le x.reserve1) v.1
+    exact QuietEntrance.qe_compReserve_bounds kW (Nat.le_succ_of_le x.reserve1) v.val
       (c.weak.2.2.2.2.1 v)
   · rw [hDα, hDq, hDΛ, hDζ]
     exact hseq
@@ -534,7 +534,7 @@ theorem terminal_order_one_plain_diagonal
   have hprov (v' u' : CompIn c.Gt'.comps) (γ : c.Gt'.fam.Γ v' u') :
       c.Gt'.prov v' u' γ = Prov.letter c.Gw.level WordLetter.diag [] := by
     rw [(W.spec v' u' γ).1]
-    exact (rsb_isDiag_iff _ _).1 (hdiag _ (W.e v' u' γ).2.1)
+    exact (rsb_isDiag_iff _ _).1 (hdiag _ (W.e v' u' γ).property.1)
   funext v' t y
   unfold rootFluxOn rootDiagFlux
   refine Finset.sum_congr rfl fun u' _ => ?_

@@ -86,7 +86,9 @@ variable {ι : Type*} {h : ι → Type*}
 /-- The edges at the cap `D₂`: those of the cap `D₁` for degrees `≤ D₁`, empty above. -/
 def extendEdges (_hD : D₁ ≤ D₂) (edge : ConstituentEdges D₁ h) : ConstituentEdges D₂ h :=
   fun v u d =>
-    if hd : d.1 ≤ D₁ then edge v u ⟨d.1, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1, hd⟩⟩ else []
+    if hd : d.val ≤ D₁ then
+      edge v u ⟨d.val, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1, hd⟩⟩
+    else []
 
 /-- The data at the cap `D₂`: the same `η, G, v`, the extended edges. -/
 def extendData (hD : D₁ ≤ D₂) (Q : LiftOperatorData ι h D₁) : LiftOperatorData ι h D₂ :=
@@ -809,14 +811,14 @@ abbrev WeakWindow (h : WeakComparisonInput r i) (k₀ : ℕ)
     (f0 : ∀ v : CompIn (c.stage i).comps,
       TorusHk (kc + (Jc + weakH A + 3) * ((A.Nw + weakDw A) + 8 * pc + 4)) (ScalarH v.val.root))
     (W : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (kc + 1 + (A.Nw + weakDw A)) (ScalarH
-      v.1.root))
+      v.val.root))
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
       TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (aRep : ℝ → Vec 2 → ∀ v : CompIn (c.stage i).comps, ScalarH v.val.root) (r₀ : ℕ) : Prop :=
   ReconWindowAt c.D.α B.s c.D.q c.D.Λ c.D.ζ c.D.Φ i (c.D.hΦ (i - 1)) (c.D.κ c.M) (c.D.κ c.M)
     (r.tq i) (wTobs c r i) (ocEpsilon c.D.q c.D.Λ i) (ocEpsilon c.D.q c.D.Λ (i - 1))
     (wRhoC c i) (wJm c) (weakWindowFamily c i hi hit) (fun _ => ()) (weakWindowSlots c i k₀) T
-    oddSlotOf (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) Cpart (weakH A) A.Nw (weakKlift A k₀)
+    oddSlotOf (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) Cpart (weakH A) A.Nw (weakKlift A k₀)
     (weakLlift A k₀) qs qf (h.CcR i) pulseParallel
     (fun k => pulseShearProfile c.D.α c.D.q c.D.Λ i c.D.ζ (c.D.κ c.M) k) CGl Cw Ca bM Sb aC B₀C
     lamC pc Jc kc AD CE Aedge Cstar Θc f0 W Fc aRep r₀

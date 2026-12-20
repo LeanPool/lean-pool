@@ -369,7 +369,7 @@ theorem weakSeqAgree_of (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i
     refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun d _ => ?_
     simp only [restrictEdges, capOrder, liftEdges, ChartedFamily.fiber, List.map_map]
     refine EntryTerminal.Ingredients.Recon.Seq.seq_listSum_filterMap_congr _ _ _ _ _ fun γ _ => ?_
-    by_cases hd : d.1 ≤ ((c.stage i).fam.identity v u γ).maxOrder
+    by_cases hd : d.val ≤ ((c.stage i).fam.identity v u γ).maxOrder
     · simp [weakWindowFamily, weakWindowStage, GenStage.recap, GenStage.actualFamily,
         CoefficientIdentity.recap, OCData.eps, hd, hout]
     · simp [weakWindowFamily, weakWindowStage, GenStage.recap, GenStage.actualFamily,
@@ -570,7 +570,7 @@ theorem weakLifted_value (c : WeakPassageInstance plan R) (r : WeakPassageRun c)
 radius. -/
 theorem weakLifted_cost (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i k₀ : ℕ)
     (hk₀f : plan.forcingOrder R ≤ k₀) (hΛ : 1 ≤ c.D.Λ) (hκ : 0 < c.D.κ c.M)
-    (hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.1)
+    (hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.val)
     {rs L Xb : ℝ} (hL : 1 ≤ L) (hrad : plan.radius R * c.D.eps i ≤ L * rs) (hXb : 0 ≤ Xb)
     {Kmax : ℕ} (hKmax : ∀ v, weakWindowSlots c i k₀ v ≤ Kmax)
     (Rres : ∀ v : CompIn (c.stage i).comps, ℝ →
@@ -582,11 +582,11 @@ theorem weakLifted_cost (c : WeakPassageInstance plan R) (r : WeakPassageRun c) 
     (hRb : (c.D.κ c.M)⁻¹ * ∫ s in Set.Icc (r.tq i) (r.a + A.T₀),
         massNormSq (E := fun v : CompIn (c.stage i).comps =>
             PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))
-          (K := weakWindowSlots c i k₀) rs (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+          (K := weakWindowSlots c i k₀) rs (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun v => (Rres v s).val) ≤ Xb ^ 2)
     (hqb : ∫ s in Set.Icc (r.tq i) (r.a + A.T₀),
         Real.sqrt (massNormSq (E := fun v : CompIn (c.stage i).comps => ScalarH v.val.root)
-          (K := weakWindowSlots c i k₀) rs (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+          (K := weakWindowSlots c i k₀) rs (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun v => (qres v s).val)) ≤ Xb) :
     (∀ v, AEStronglyMeasurable (weakLiftedF c i k₀ hk₀f Rres v)
       (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) ∧
@@ -600,12 +600,12 @@ theorem weakLifted_cost (c : WeakPassageInstance plan R) (r : WeakPassageRun c) 
     (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root) (c.D.κ c.M)
     (plan.radius R * c.D.eps i) rs L hκ hε hL hrad (weakWindowSlots c i k₀)
     (plan.forcingOrder R) Kmax (weakWindow_forcing_le c i k₀ hk₀f) hKmax
-    (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) hπ (r.tq i) (r.a + A.T₀) Rres Xb hXb hRm hRb)
+    (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) hπ (r.tq i) (r.a + A.T₀) Rres Xb hXb hRm hRb)
   have hg := scalarMassLe_neg (EntryTerminal.Ingredients.Recon.convMass_scalar
     (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root)
     (plan.radius R * c.D.eps i) rs L hε hL hrad (weakWindowSlots c i k₀)
     (plan.forcingOrder R) Kmax (weakWindow_forcing_le c i k₀ hk₀f) hKmax
-    (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) hπ (r.tq i) (r.a + A.T₀) qres Xb hqi hqb)
+    (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) hπ (r.tq i) (r.a + A.T₀) qres Xb hqi hqb)
   have hF1 := hF.1
   have hg1 := hg.1
   beta_reduce at hF1 hg1

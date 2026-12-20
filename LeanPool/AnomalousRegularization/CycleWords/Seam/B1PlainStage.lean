@@ -92,7 +92,7 @@ theorem quietMarginDatum : QuietMarginDatumStatement.{u, v} := by
   intro K Nw D m k Ks μ₂ hs hc hev h1
   set n : ℕ := wordReserveN m Ks with hn
   have hneg := fun β : {β : ℕ × ℕ // β ∈ momentIndices n} =>
-    neg_total.{u, v} n k β.1 (Finset.mem_filter.1 β.2).2
+    neg_total.{u, v} n k β.val (Finset.mem_filter.1 β.property).2
   choose Cb hCb0 hCb using hneg
   set Cn : ℝ := ∑ β : {β : ℕ × ℕ // β ∈ momentIndices n}, Cb β ^ 2 with hCn
   have hCn0 : 0 ≤ Cn := Finset.sum_nonneg fun β _ => sq_nonneg _
@@ -172,7 +172,7 @@ theorem quietMarginDatum : QuietMarginDatumStatement.{u, v} := by
     calc ∑ β ∈ momentIndices n, ∑ x, ENNReal.ofReal ((F.π x)⁻¹) * ∑ e,
           ∫⁻ ξ, negBandIntegrand k (gsc F.ϖ β (F.φ x) (stdOrthonormalBasis ℝ (h x) e)) ξ
         = ∑ β : {β : ℕ × ℕ // β ∈ momentIndices n}, ∑ x, ENNReal.ofReal ((F.π x)⁻¹) * ∑ e,
-          ∫⁻ ξ, negBandIntegrand k (gsc F.ϖ β.1 (F.φ x) (stdOrthonormalBasis ℝ (h x) e)) ξ :=
+          ∫⁻ ξ, negBandIntegrand k (gsc F.ϖ β.val (F.φ x) (stdOrthonormalBasis ℝ (h x) e)) ξ :=
           (Finset.sum_coe_sort (momentIndices n) (fun β => ∑ x, ENNReal.ofReal ((F.π x)⁻¹) *
             ∑ e, ∫⁻ ξ, negBandIntegrand k (gsc F.ϖ β (F.φ x)
               (stdOrthonormalBasis ℝ (h x) e)) ξ)).symm

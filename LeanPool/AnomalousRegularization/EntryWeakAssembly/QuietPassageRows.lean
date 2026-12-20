@@ -172,20 +172,20 @@ theorem weak_quiet_native_flux_measurable {K J r : ℕ} (hKJ : K ≤ J) {ε a b 
     (hC : ∀ t ∈ Set.Icc a b, ContDiff ℝ (K : ℕ) (A t))
     (hp : ∀ t ∈ Set.Icc a b, AVenhance.IsZ2Periodic (A t)) (u : TorusHk (K + r) ℝ) :
     StronglyMeasurable (fun t : Set.Icc a b =>
-      weakQuietNativeFlux hKJ hε A hA t t.2 (hC t t.2) (hp t t.2) u) := by
+      weakQuietNativeFlux hKJ hε A hA t t.property (hC t t.property) (hp t t.property) u) := by
   let BK := fun l : Fin (K + 1) => (coefficientOrderSup a b A l.val).toReal
   have hb (t : Set.Icc a b) (l : Fin (K + 1)) (y : Vec 2) :
       ‖coefficientDerivativeArray (A t) l.val y‖ ≤ BK l :=
     coefficientOrderSup_derivative_bound ε hε K a b A
       (ne_top_of_le_ne_top hA (Construction.Preservation.FullLift.coefficientSeminorm_order_mono
-        ε hKJ a b A)) l.val (Nat.le_of_lt_succ l.isLt) t t.2 y
+        ε hKJ a b A)) l.val (Nat.le_of_lt_succ l.isLt) t t.property y
   have h := KernelEnergy.torusMultiplier_fixed_stronglyMeasurable
-    (fun t : Set.Icc a b => A t) hm (fun t => hC t t.2) (fun t => hp t t.2) BK hb
+    (fun t : Set.Icc a b => A t) hm (fun t => hC t t.property) (fun t => hp t t.property) BK hb
     (torusDerivativeTensor u)
   have he : (fun t : Set.Icc a b =>
-      weakQuietNativeFlux hKJ hε A hA t t.2 (hC t t.2) (hp t t.2) u) =
+      weakQuietNativeFlux hKJ hε A hA t t.property (hC t t.property) (hp t t.property) u) =
       (fun t : Set.Icc a b => (torusDerivativeTensor u).mulCoefficient
-        (A t) (hC t t.2) (hp t t.2) (hb t)) := by
+        (A t) (hC t t.property) (hp t t.property) (hb t)) := by
     funext t
     rw [weak_quiet_native_flux_apply]
     rfl
@@ -202,7 +202,7 @@ theorem weak_quiet_native_source_measurable {K J r : ℕ} (hKJ : K + 1 ≤ J)
     (hp : ∀ t ∈ Set.Icc a b, AVenhance.IsZ2Periodic (A t))
     (u : TorusHk ((K + 1) + r) ℝ) :
     StronglyMeasurable (fun t : Set.Icc a b =>
-      weakQuietNativeSource hKJ hε A hA t t.2 (hC t t.2) (hp t t.2) u) :=
+      weakQuietNativeSource hKJ hε A hA t t.property (hC t t.property) (hp t t.property) u) :=
   (weakQuietNativeDivergence (F := ℝ) K).continuous.comp_stronglyMeasurable
     (weak_quiet_native_flux_measurable hKJ hε A hA hm hC hp u)
 
@@ -222,15 +222,15 @@ theorem weak_quiet_native_adjoint_measurable {Q J r R Kc : ℕ} {ε a b : ℝ}
     (hQ : Q + (r + 1) ≤ Kc) (φ : TorusHk (Q + (r + 1)) ℝ) :
     StronglyMeasurable (fun t : Set.Icc a b => (Adj t).adj Q hQ φ) := by
   let O (t : Set.Icc a b) : TorusHk (1 + r) ℝ →L[ℝ] TorusHk 0 ℝ :=
-    weakQuietNativeSource (K := 0) hJ hε A hA t t.2 (hC t t.2) (hp t t.2)
+    weakQuietNativeSource (K := 0) hJ hε A hA t t.property (hC t t.property) (hp t t.property)
   apply Assembly.weak_quiet_positive_representatives_measurable Q (1 + r)
     (fun t : Set.Icc a b => (Adj t).adj Q hQ φ)
     (truncateTorusHk (Nat.zero_le _) φ) O
   · intro χ
     exact weak_quiet_native_source_measurable (K := 0) hJ hε A hA hm hC hp χ
   · intro t χ
-    have he := weak_quiet_native_source_pair (P := 0) hJ hε A hA t t.2
-      (hC t t.2) (hp t t.2) (Adj t) hQ χ φ
+    have he := weak_quiet_native_source_pair (P := 0) hJ hε A hA t t.property
+      (hC t t.property) (hp t t.property) (Adj t) hQ χ φ
     calc
       _ = inner ℝ (truncateTorusHk (Nat.zero_le (1 + r)) χ)
           (truncateTorusHk (Nat.zero_le Q) ((Adj t).adj Q hQ φ)) := real_inner_comm _ _
@@ -342,7 +342,7 @@ theorem weak_quiet_single_source (p : WeakQuietSourceContext) :
         (p.cap - p.m) p.cap C, Adj.FBound (p.c * p.ε) p.rate := by
     obtain ⟨C, Adj, hAdj⟩ := weak_quiet_source_adjoint_normalized p.ε_pos p.c_pos p.c_small
       p.r (p.cap - p.m) p.cap p.J p.r_pos hRJ p.jets p.coeff p.smooth p.periodic
-      p.finite p.budget t t.2
+      p.finite p.budget t t.property
     refine ⟨C, Adj, hAdj.mono_const ?_⟩
     have hh := weak_quiet_adjoint_order_price p.c_pos hc1 p.cap (p.r + 1) p.m p.order_le
     calc
@@ -356,10 +356,10 @@ theorem weak_quiet_single_source (p : WeakQuietSourceContext) :
   let Pmap (P : ℕ) (hP : P + p.m ≤ p.cap) (t : Set.Icc p.a p.b) :
       TorusHk (P + p.m) ℝ →L[ℝ] TorusHk P ℝ :=
     (weakQuietNativeSource (show P + 1 ≤ p.J by have := p.order_le; have := p.jets; omega)
-      p.ε_pos p.coeff p.finite t t.2
-      ((p.smooth t t.2).of_le (by exact_mod_cast
+      p.ε_pos p.coeff p.finite t t.property
+      ((p.smooth t t.property).of_le (by exact_mod_cast
         (show P + 1 ≤ p.J by have := p.order_le; have := p.jets; omega)))
-      (p.periodic t t.2)).comp
+      (p.periodic t t.property)).comp
         (truncateTorusHk (by have := p.order_le; omega : (P + 1) + p.r ≤ P + p.m))
   refine ⟨⟨C, fun t => (Adj t).liftOrder p.order_le,
     fun t => (hAdj t).liftOrder p.rate_nonneg p.order_le, Pmap, ?_, ?_, ?_⟩⟩
@@ -367,16 +367,16 @@ theorem weak_quiet_single_source (p : WeakQuietSourceContext) :
     have hj : P + 1 ≤ p.J := by have := p.order_le; have := p.jets; omega
     have hcap : P + 1 + p.r ≤ p.cap := by have := p.order_le; omega
     have hh := weak_quiet_native_source_normalized hj hcap p.r_pos p.order_le
-      p.ν_pos p.ε_pos p.c_pos hc1 p.β_nonneg p.coeff p.finite p.budget t t.2
-      ((p.smooth t t.2).of_le (by exact_mod_cast hj)) (p.periodic t t.2)
+      p.ν_pos p.ε_pos p.c_pos hc1 p.β_nonneg p.coeff p.finite p.budget t t.property
+      ((p.smooth t t.property).of_le (by exact_mod_cast hj)) (p.periodic t t.property)
       (truncateTorusHk (by have := p.order_le; omega : (P + 1) + p.r ≤ P + p.m) f)
     exact hh.trans (mul_le_mul_of_nonneg_left
       (sqrt_fNSq_torus_truncate_le (p.c * p.ε) _ f) p.rate_nonneg)
   · intro P Q hP hQ t f φ
     have hj : P + 1 ≤ p.J := by have := p.order_le; have := p.jets; omega
     have hq : Q + (p.r + 1) ≤ p.cap := by have := p.order_le; omega
-    exact weak_quiet_native_source_pair hj p.ε_pos p.coeff p.finite t t.2
-      ((p.smooth t t.2).of_le (by exact_mod_cast hj)) (p.periodic t t.2) (Adj t) hq
+    exact weak_quiet_native_source_pair hj p.ε_pos p.coeff p.finite t t.property
+      ((p.smooth t t.property).of_le (by exact_mod_cast hj)) (p.periodic t t.property) (Adj t) hq
       (truncateTorusHk (by have := p.order_le; omega : (P + 1) + p.r ≤ P + p.m) f)
       (truncateTorusHk (Nat.add_le_add_left p.order_le Q) φ)
   · intro Q hQ φ

@@ -166,11 +166,11 @@ def LengthFreshProductionDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : �
         (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk →
     ∀ yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + succSchedD D₀ N p (H + 1) - 1)
       (hr u.val.root),
-      (∀ v u (γ : G'.fam.Γ v u) (hu : IsRetained m H J u.1),
+      (∀ v u (γ : G'.fam.Γ v u) (hu : IsRetained m H J u.val),
         ∀ᵐ s ∂(volume.restrict (Set.Icc tp tf)),
           (yom v u γ s).val (valueIndex2 (k + succSchedD D₀ N p (H + 1) - 1)) =
             G'.sysS (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀ hφ₀ v u γ s
-              ((Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ s).val (valueIndex2 (k + 1)))) →
+              ((Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ s).val (valueIndex2 (k + 1)))) →
     let F : Frame D hr (succSchedD D₀ N p (H + 1)) bw j₀ :=
       { G := G, G' := G', law := law, m := m, H := H, J := J, k := k,
         cr := kI.cr, η := succEta0 α q s,
@@ -303,9 +303,9 @@ theorem length_unknown_memLp (F : Frame D hr Dm bw j₀) (l : ℕ)
     ∀ u, MemLp (F.lengthUnknown l u) 2 (volume.restrict (Set.Icc F.tp F.tf)) := by
   intro u
   change MemLp (fun t => F.lengthUnknown l u t) 2 _
-  by_cases hu : IsRetained F.m F.H F.J u.1 ∧ (compWord F.m u.1).length = l - 1
+  by_cases hu : IsRetained F.m F.H F.J u.val ∧ (compWord F.m u.val).length = l - 1
   · simpa only [Frame.lengthUnknown, dite_eq_left hu] using
-      hw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu.1⟩⟩
+      hw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu.1⟩⟩
   · simp only [Frame.lengthUnknown, dite_eq_right hu]
     exact AVRegularity.Providers.WeakGen.Comparison.torusHk_memLp_zero (F.k + 1) _
 
@@ -350,25 +350,25 @@ theorem length_extended_gradient_mass (F : Frame D hr Dm bw j₀) (l : ℕ) (t :
     massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.val.root) (K := fun _ => F.k)
       (rhoEnh D F.cr F.m)
       (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
-      (fun v => if (compWord F.m v.1).length = l - 1 then (F.Yw v t).val else 0) := by
+      (fun v => if (compWord F.m v.val).length = l - 1 then (F.Yw v t).val else 0) := by
   unfold massGradNormSq
   rw [finite_own_component_sum (show F.Gr.comps ⊆ F.G'.comps from Finset.filter_subset _ _) _ ?_]
   · apply Finset.sum_congr rfl
     intro v _
-    have hv := (Finset.mem_filter.1 v.2).2
-    by_cases hl : (compWord F.m v.1).length = l - 1
-    · have hh : IsRetained F.m F.H F.J v.1 ∧ (compWord F.m v.1).length = l - 1 := ⟨hv, hl⟩
+    have hv := (Finset.mem_filter.1 v.property).2
+    by_cases hl : (compWord F.m v.val).length = l - 1
+    · have hh : IsRetained F.m F.H F.J v.val ∧ (compWord F.m v.val).length = l - 1 := ⟨hv, hl⟩
       simp only [Frame.lengthUnknown]
       rw [dite_eq_left hh, ite_eq_left hl]
       rfl
-    · have hh : ¬ (IsRetained F.m F.H F.J v.1 ∧ (compWord F.m v.1).length = l - 1) :=
+    · have hh : ¬ (IsRetained F.m F.H F.J v.val ∧ (compWord F.m v.val).length = l - 1) :=
         fun h => hl h.2
       simp only [Frame.lengthUnknown]
       rw [dite_eq_right hh, ite_eq_right hl]
       rfl
   · intro v hv
-    have hn : ¬ (IsRetained F.m F.H F.J v.1 ∧ (compWord F.m v.1).length = l - 1) := fun hh =>
-      hv (Finset.mem_filter.2 ⟨v.2, hh.1⟩)
+    have hn : ¬ (IsRetained F.m F.H F.J v.val ∧ (compWord F.m v.val).length = l - 1) := fun hh =>
+      hv (Finset.mem_filter.2 ⟨v.property, hh.1⟩)
     simp only [Frame.lengthUnknown, dite_eq_right hn, Submodule.coe_zero, gradFactorialNormSq,
       WithLp.ofLp_zero, Pi.zero_apply, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
       zero_pow, Finset.sum_const_zero, mul_zero]
@@ -380,12 +380,12 @@ theorem length_selected_mass_le (F : Frame D hr Dm bw j₀) (sel : Comp → Prop
     (V : ∀ v : CompIn F.G'.comps, TorusHk F.k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) :
     massNormSq (rhoEnh D F.cr F.m)
       (fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2)
-      (fun v => (if sel v.1 then V v else 0).val) ≤
+      (fun v => (if sel v.val then V v else 0).val) ≤
     massNormSq (rhoEnh D F.cr F.m)
       (fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2) (fun v => (V v).val) := by
   apply Finset.sum_le_sum
   intro v _
-  by_cases hv : sel v.1
+  by_cases hv : sel v.val
   · simp only [ite_eq_left hv, le_refl]
   · simp only [ite_eq_right hv, Submodule.coe_zero, CycleComparison.Coarse.factorialNormSq_zero_jet,
       mul_zero]
@@ -423,7 +423,7 @@ theorem length_flux_raw (F : Frame D hr Dm bw j₀) (l : ℕ) (hlJ : l ≤ F.J +
   intro u _
   by_cases he : F.IsFreshEdge l v u
   · have hret := he.2.1
-    have hc : IsRetained F.m F.H F.J u.1 ∧ (compWord F.m u.1).length = l - 1 :=
+    have hc : IsRetained F.m F.H F.J u.val ∧ (compWord F.m u.val).length = l - 1 :=
       ⟨⟨hret.1, hret.2.trans (by omega)⟩, he.2.2⟩
     rw [ite_eq_left hret]
     apply Finset.sum_congr rfl
@@ -436,11 +436,11 @@ theorem length_flux_raw (F : Frame D hr Dm bw j₀) (l : ℕ) (hlJ : l ≤ F.J +
             simp only [hB, Frame.freshCoeff, ite_eq_right he, zero_apply,
               Pi.zero_apply]
       _ = _ := by
-          by_cases hret : IsRetained F.m F.H (l - 1) u.1
+          by_cases hret : IsRetained F.m F.H (l - 1) u.val
           · rw [ite_eq_left hret]
-            have hlen : (compWord F.m u.1).length ≠ l - 1 := fun h => he ⟨hv, hret, h⟩
+            have hlen : (compWord F.m u.val).length ≠ l - 1 := fun h => he ⟨hv, hret, h⟩
             exact (Finset.sum_eq_zero fun γ _ => Finset.sum_eq_zero fun d _ => by
-              simp only [hprov v u γ hv hret hlen d.1 d.2, Pi.zero_apply,
+              simp only [hprov v u γ hv hret hlen d.val d.property, Pi.zero_apply,
                 zero_apply]).symm
           · rw [ite_eq_right hret]
 
@@ -453,11 +453,11 @@ theorem word_length_row_of_price (F : Frame D hr Dm bw j₀) (l : ℕ) (C : ℝ)
   intro hl1 hlJ hpp hw
   obtain ⟨hprov, P, hB, hC, hπ, hθ0, hθC, hy⟩ := hpp
   have hvalues := length_kernel_values F l P hC hy
-  let OF : F.RowFlux := fun v t => if F.IsLengthRow l v.1 then
+  let OF : F.RowFlux := fun v t => if F.IsLengthRow l v.val then
     gradeRowSuppliedFlux P (F.lengthHigher l) v t else 0
   have hLp : ∀ v, MemLp (OF v) 2 (volume.restrict (Set.Icc F.tp F.tf)) := by
     intro v
-    by_cases hv : F.IsLengthRow l v.1
+    by_cases hv : F.IsLengthRow l v.val
     · simp only [OF, ite_eq_left hv]
       exact grade_row_supplied_flux_memLp P (F.lengthHigher l) (F.lengthUnknown l)
         (length_unknown_memLp F l hw) hvalues v
@@ -465,11 +465,11 @@ theorem word_length_row_of_price (F : Frame D hr Dm bw j₀) (l : ℕ) (C : ℝ)
       exact AVRegularity.Providers.WeakGen.Comparison.torusHk_memLp_zero F.k _
   refine ⟨OF, ?_, hLp, ?_⟩
   · intro v t ht
-    by_cases hv : F.IsLengthRow l v.1
-    · have hv' : compGrade v.1 ≤ F.H ∧ (compWord F.m v.1).length = l := hv
+    by_cases hv : F.IsLengthRow l v.val
+    · have hv' : compGrade v.val ≤ F.H ∧ (compWord F.m v.val).length = l := hv
       simp only [OF, ite_eq_left hv, ite_eq_left hv']
       exact length_flux_raw F l hlJ hprov P hB v hv t ht
-    · have hv' : ¬ (compGrade v.1 ≤ F.H ∧ (compWord F.m v.1).length = l) := hv
+    · have hv' : ¬ (compGrade v.val ≤ F.H ∧ (compWord F.m v.val).length = l) := hv
       simp only [OF, ite_eq_right hv, ite_eq_right hv']
       filter_upwards [torusHk_toFunction_jet_ae
           (0 : TorusHk F.k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) (valueIndex2 F.k),
@@ -489,7 +489,7 @@ theorem word_length_row_of_price (F : Frame D hr Dm bw j₀) (l : ℕ) (C : ℝ)
         (D.κ (F.m - 1) * (C * D.eps (F.m - 1) ^ F.lengthExponent l)) ^ 2 *
           massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.val.root) (K := fun _ => F.k)
             (rhoEnh D F.cr F.m) (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
-            (fun v => if (compWord F.m v.1).length = l - 1 then (F.Yw v t).val else 0) := by
+            (fun v => if (compWord F.m v.val).length = l - 1 then (F.Yw v t).val else 0) := by
       filter_upwards [hvalues, ae_restrict_mem measurableSet_Icc] with t hvt ht
       have he : ∀ v, gradeRowSuppliedFlux P (F.lengthHigher l) v t =
           P.flux t ht (fun u => F.lengthUnknown l u t) v := fun v =>
@@ -503,32 +503,32 @@ theorem word_length_row_of_price (F : Frame D hr Dm bw j₀) (l : ℕ) (C : ℝ)
       have hgrad0 := massGradNormSq_nonneg
         (E := fun v : CompIn F.Gr.comps => hr v.val.root) (K := fun _ => F.k)
         (rhoEnh D F.cr F.m) (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
-        (fun v => hmass ⟨v.1, (Finset.mem_filter.1 v.2).1⟩)
-        (fun v => if (compWord F.m v.1).length = l - 1 then (F.Yw v t).val else 0)
+        (fun v => hmass ⟨v.val, (Finset.mem_filter.1 v.property).1⟩)
+        (fun v => if (compWord F.m v.val).length = l - 1 then (F.Yw v t).val else 0)
       simp only [OF]
       simp_rw [he] at hselect ⊢
       exact hselect.trans (hflux.trans (mul_le_mul_of_nonneg_right hs hgrad0))
     have hOi := CycleComparison.Error.integrable_massNormSq
       (rhoEnh D F.cr F.m) (fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2) OF hLp
     let wsel : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.k + 1) (hr v.val.root) :=
-      fun v t => if (compWord F.m v.1).length = l - 1 then F.Yw v t else 0
+      fun v t => if (compWord F.m v.val).length = l - 1 then F.Yw v t else 0
     have hwsel : ∀ v, MemLp (wsel v) 2 (volume.restrict (Set.Icc F.tp F.tf)) := by
       intro v
-      by_cases hl : (compWord F.m v.1).length = l - 1
+      by_cases hl : (compWord F.m v.val).length = l - 1
       · simpa only [wsel, ite_eq_left hl] using hw v
       · simp only [wsel, ite_eq_right hl]
         exact AVRegularity.Providers.WeakGen.Comparison.torusHk_memLp_zero (F.k + 1) _
     have hWi : Integrable (fun s => massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.val.root)
         (K := fun _ => F.k) (rhoEnh D F.cr F.m)
         (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
-        (fun v => if (compWord F.m v.1).length = l - 1 then (F.Yw v s).val else 0))
+        (fun v => if (compWord F.m v.val).length = l - 1 then (F.Yw v s).val else 0))
         (volume.restrict (Set.Icc F.tp F.tf)) := (CycleComparison.Error.integrable_massGradNormSq
       (rhoEnh D F.cr F.m) (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2) wsel hwsel).congr
       (Filter.Eventually.of_forall fun s => by
         exact congrArg (massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.val.root)
           (K := fun _ => F.k) (rhoEnh D F.cr F.m)
           (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)) (funext fun v => by
-            by_cases hl : (compWord F.m v.1).length = l - 1
+            by_cases hl : (compWord F.m v.val).length = l - 1
             · simp only [wsel, ite_eq_left hl]
             · simp only [wsel, ite_eq_right hl, Submodule.coe_zero]))
     have hi := integral_mono_ae hOi

@@ -409,9 +409,9 @@ theorem fluxContR_production {α s q : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1 /
     hterm Mnat hMnat law hlaw seedK freshK hfresh seed n tS tf hseed m (by omega) hn hnM
     tA htA G G' hcascade hlevel hG hactual
   obtain ⟨_hc0I, _hcrI, hprod⟩ := Buffer.invariantAdmissible_molecular_parameters hkI
-  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).1 :=
+  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcGr kI hprod v).le
-  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).1 ≤ 2 :=
+  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).val ≤ 2 :=
     (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hi : 1 ≤ Gr.level := by rw [hlev]; omega
   have hj : j₀ ≤ Gr.level := by rw [hlev]; omega
@@ -463,9 +463,9 @@ theorem fluxContE_production {α s q : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1 /
   have hnat : G'.IsNatural Mnat := hactual.2.2.2.1
   have hgr := Providers.CascadeInvariants.grade_le_of_succ
     (Providers.CascadeInvariants.grade_le_of_cascade hseed.2.1 hcascade) hactual
-  have hmG v : 0 ≤ compReserve kI (v : CompIn G'.comps).1 :=
+  have hmG v : 0 ≤ compReserve kI (v : CompIn G'.comps).val :=
     Providers.CascadeInvariants.compReserve_nonneg_of_succ kI (H := H) hprod (hgr v)
-  have hm2G v : compReserve kI (v : CompIn G'.comps).1 ≤ 2 :=
+  have hm2G v : compReserve kI (v : CompIn G'.comps).val ≤ 2 :=
     (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hi : 1 ≤ G'.level := by rw [hlev]; omega
   have hj : j₀ ≤ G'.level := by rw [hlev]; omega

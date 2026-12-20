@@ -82,7 +82,8 @@ theorem kernel_readout_op_contDiff {K : V → ℝ} (hK : IsKer K) (M : V →L[�
   obtain ⟨BK, hBK⟩ := hK.smooth.continuous.bounded_above_of_compact_support hK.cpt
   have hb : ∀ j : Fin (n + 1), ∃ B : ℝ, ∀ x, ‖iteratedFDeriv ℝ j f x‖ ≤ B := by
     intro j
-    apply bdd_of_periodic (hf.continuous_iteratedFDeriv (by exact_mod_cast Nat.lt_succ_iff.mp j.2))
+    apply bdd_of_periodic
+      (hf.continuous_iteratedFDeriv (by exact_mod_cast Nat.lt_succ_iff.mp j.isLt))
     intro z x
     have he : (fun y => f (y + latticeShift z)) = f := funext (hp z)
     exact (iteratedFDeriv_comp_add_right (𝕜 := ℝ) (f := f) j (latticeShift z) x).symm.trans
@@ -401,10 +402,10 @@ theorem kernel_readout_flux_continuous (G : GenStage D hr Dm bw j₀)
   intro γ _
   apply continuous_finsetSum
   intro d _
-  have hd : d.1 - 1 ≤ k := (Nat.sub_le _ _).trans ((Finset.mem_Icc.mp d.2).2.trans hDm)
+  have hd : d.val - 1 ≤ k := (Nat.sub_le _ _).trans ((Finset.mem_Icc.mp d.property).2.trans hDm)
   have hrep := kernel_readout_kernel_classical_rep hφ₀ hφs hφc
     (G.kernelOf P seedK freshK v u γ) t (Y u t) (fun x => aY t x u) (hY u)
-  apply (hA v u γ d.1).clm_apply
+  apply (hA v u γ d.val).clm_apply
   exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun word =>
     ChartTransport.continuous_orderedDerivative word (hrep.2.1.of_le (by exact_mod_cast hd)))
 
@@ -502,16 +503,16 @@ have length zero. -/
 def FiniteParentReadoutWeakStatement : Prop :=
   ∀ {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
     {S S' : Finset Comp} (m : ℕ) (E η ν a b : ℝ) (drift : ℝ → Vec 2 → Vec 2), a ≤ b →
-    ∀ (aY : ℝ → Vec 2 → ∀ c : CompIn S', hr c.1.root)
+    ∀ (aY : ℝ → Vec 2 → ∀ c : CompIn S', hr c.val.root)
       (aZ : ℝ → Vec 2 → ∀ v : CompIn S, hr v.val.root)
-      (Q : ∀ c : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr c.1.root)),
+      (Q : ∀ c : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr c.val.root)),
       (∀ c, ∀ t ∈ Set.Icc a b, ContDiff ℝ (1 : ℕ∞) (fun x => aY t x c)) →
       (∀ v, ∀ t ∈ Set.Icc a b, (fun x => aZ t x v) = fun x =>
-        ∑ c : CompIn S', if h : compParent m c.1 = v.1 then
-          E ^ (η * (compWord m c.1).length) •
-            cast (congrArg hr ((compParent_root m c.1).symm.trans (congrArg Comp.root h)))
+        ∑ c : CompIn S', if h : compParent m c.val = v.val then
+          E ^ (η * (compWord m c.val).length) •
+            cast (congrArg hr ((compParent_root m c.val).symm.trans (congrArg Comp.root h)))
               (aY t x c) else 0) →
-      (∀ c : CompIn S', ∀ t ∈ Set.Icc a b, ∀ φ : Vec 2 → hr c.1.root,
+      (∀ c : CompIn S', ∀ t ∈ Set.Icc a b, ∀ φ : Vec 2 → hr c.val.root,
         ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
         CoupledWeakIdentity (volume.restrict unitCube) ν a t drift
           (fun x => aY t x c) (fun x => aY a x c) φ (fun j x => gradE φ x j)
@@ -569,10 +570,10 @@ theorem retained_readout_kernel_equation_of_ingredients {α s q : ℝ}
     hterm Mnat hMnat law hlaw seedK freshK hfresh seed n tS tf hseed m (by omega) hn hnM
     tA htA G G' hcascade hlevel hG hactual
   obtain ⟨_hc0I, _hcrI, hprod⟩ := Buffer.invariantAdmissible_molecular_parameters hkI
-  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).1 :=
+  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcGr kI hprod v).le
-  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hi : 1 ≤ Gr.level := by rw [hlev]; omega
   have hj : j₀ ≤ Gr.level := by rw [hlev]; omega
   have hε : 0 < D.eps (Gr.level - 1) :=
@@ -794,30 +795,30 @@ theorem finite_parent_readout_weak : FiniteParentReadoutWeakStatement := by
   classical
   intro hr _ _ S S' m E η ν a b drift hab aY aZ Q hY hZ hcomp v t ht φ hφ hper
   let U (c : CompIn S') (s : ℝ) (x : Vec 2) : hr v.val.root :=
-    if h : compParent m c.1 = v.1 then E ^ (η * (compWord m c.1).length) •
-      cast (congrArg hr ((compParent_root m c.1).symm.trans (congrArg Comp.root h)))
+    if h : compParent m c.val = v.val then E ^ (η * (compWord m c.val).length) •
+      cast (congrArg hr ((compParent_root m c.val).symm.trans (congrArg Comp.root h)))
         (aY s x c) else 0
   let F (c : CompIn S') (s : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
-    if h : compParent m c.1 = v.1 then E ^ (η * (compWord m c.1).length) •
+    if h : compParent m c.val = v.val then E ^ (η * (compWord m c.val).length) •
       cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r))
-        ((compParent_root m c.1).symm.trans (congrArg Comp.root h))) (Q c s x) else 0
+        ((compParent_root m c.val).symm.trans (congrArg Comp.root h))) (Q c s x) else 0
   have hd (c : CompIn S') (s : ℝ) (hs : s ∈ Set.Icc a b) :
       Differentiable ℝ (U c s) := by
     dsimp only [U]
     split_ifs with hp
-    · have he := (compParent_root m c.1).symm.trans (congrArg Comp.root hp)
+    · have he := (compParent_root m c.val).symm.trans (congrArg Comp.root hp)
       have hc := kernel_readout_contDiff_root_cast he (fun x => aY s x c) (hY c s hs)
       exact (hc.const_smul _).differentiable (by norm_num)
     · exact differentiable_const _
   have hrow (c : CompIn S') : CoupledWeakIdentity (volume.restrict unitCube) ν a t drift
       (U c t) (U c a) φ (fun j x => gradE φ x j)
       (fun s j x => gradE (U c s) x j) (fun _ _ => 0) (F c) (fun _ _ => 0) := by
-    by_cases hp : compParent m c.1 = v.1
-    · let e := (compParent_root m c.1).symm.trans (congrArg Comp.root hp)
+    by_cases hp : compParent m c.val = v.val
+    · let e := (compParent_root m c.val).symm.trans (congrArg Comp.root hp)
       have hc := kernel_readout_classical_weak_root_cast e (volume.restrict unitCube) ν a t drift
         (fun s x => aY s x c) (Q c) (hcomp c t ht) φ hφ hper
       have hh := kernel_readout_classical_weak_smul (volume.restrict unitCube)
-        (E ^ (η * (compWord m c.1).length)) ν a t drift
+        (E ^ (η * (compWord m c.val).length)) ν a t drift
         (fun s x => cast (congrArg hr e) (aY s x c))
         (fun s x => cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r)) e) (Q c s x))
         φ (fun j x => gradE φ x j) hc

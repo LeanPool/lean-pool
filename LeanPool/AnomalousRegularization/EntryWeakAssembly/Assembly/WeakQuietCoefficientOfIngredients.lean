@@ -220,7 +220,7 @@ def WeakEntryRawEnergyStatement (plan : WeakEntryGluePlan) : Prop :=
     IsWeakSolutionOn (streamVel (x.D.Φ (x.M + A.Jw))) (x.D.κ x.M) x.a (x.a + A.T₀) f θ →
   ∀ r : WeakEntryReduced s θ,
     strongEnergy (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M)
-        (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.1) (s.tq (x.M + 1)) (x.a + A.T₀)
+        (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.val) (s.tq (x.M + 1)) (x.a + A.T₀)
         (r.Ur x.M) (r.Urw x.M) ≤
       ENNReal.ofReal (plan.CK R C / 3 * Real.sqrt (l2NormSq f))
 
@@ -343,14 +343,14 @@ theorem weak_entry_pair_of_ingredients (plan : WeakEntryGluePlan)
   -- the energies
   have hΛ : 1 ≤ x.D.Λ := by
     rw [x.base_eq]; exact le_trans (by norm_num) x.base128
-  have hmass : ∀ v, g.Gw.mass law (g.relabel v) = weakMass x.D A.Nw A.Jw A.η₀ v.1 :=
+  have hmass : ∀ v, g.Gw.mass law (g.relabel v) = weakMass x.D A.Nw A.Jw A.η₀ v.val :=
     weakEncoding_mass A.Nw A.Jw A.η₀ g.rootM g.rootR _ _ g.relabel g.encoding law hm
   have hπ : ∀ v', 0 ≤ g.Gw.mass law v' := by
     intro v'
     obtain ⟨v, rfl⟩ := g.relabel.surjective v'
     rw [hmass v]
     exact (weakMass_pos x.D A.Nw A.Jw A.η₀ A.Nw_pos A.Jw_pos
-      (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.1).le
+      (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.val).le
   have haT : aM ≤ x.a + A.T₀ := s.finish.trans (by linarith [A.τ_small])
   have hEU : strongEnergy (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M) (g.Gw.mass law) aM
       (x.a + A.T₀) (rerootFamily g.relabel (r.Ur x.M)) (rerootFamily g.relabel (r.Urw x.M)) ≤
@@ -680,8 +680,8 @@ def WeakMiddleHalfJets {plan : WeakPassagePlan} {B} {A : WeakCoefficientPhysical
       ∀ t ∈ Set.Icc (r.tq i - ocTauP c.D.α c.D.q c.D.Λ i / 2) (r.tq i),
         ContDiff ℝ (plan.jetOrder R) ((c.stage i).physCoeff v u γ d t)) ∧
     ∀ v u,
-      ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.1 /
-        weakMass c.D A.Nw A.Jw A.η₀ v.1)) *
+      ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.val /
+        weakMass c.D A.Nw A.Jw A.η₀ v.val)) *
       ∑ γ : (c.stage i).fam.Γ v u, ∑ d ∈ Finset.Icc 2 c.Dm,
         coefficientSeminorm (c.D.eps (i - 1)) (plan.jetOrder R)
           (r.tq i - ocTauP c.D.α c.D.q c.D.Λ i / 2) (r.tq i)

@@ -347,7 +347,7 @@ Special cases: empty `S'` (the readout is `0`, `0 ≤ B`); `B = 0`. -/
 def PassageReadoutNormStatement : Prop :=
   ∀ {S S' : Finset Comp} (m : ℕ) (E η₀ ρ B : ℝ) (π : CompIn S → ℝ) (π' : CompIn S' → ℝ),
     (∀ v, 0 < π v) → (∀ v', 0 < π' v') → 0 ≤ B →
-    (∀ X : ∀ v' : CompIn S', TorusHk 0 (ScalarH v'.1.root),
+    (∀ X : ∀ v' : CompIn S', TorusHk 0 (ScalarH v'.val.root),
       weightedNorm ρ π (fun _ => 1) (succReadout m E η₀ 0 X) ≤
         B * weightedNorm ρ π' (fun _ => 1) X) →
     ‖readoutCLM m E η₀ π π'‖ ≤ B
@@ -861,7 +861,7 @@ theorem passageStrongEnergy_at_stage
     (hprep : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G cr Q CQ Cpr p Nout Naux s tf tp Preg)
     (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ)
     (hf : weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain)
-    (Y0 : ∀ c : CompIn Gr.comps, TorusHk Naux (hr c.1.root))
+    (Y0 : ∀ c : CompIn Gr.comps, TorusHk Naux (hr c.val.root))
     (htrace : IsRetainedTrace G Gr m p tp (Preg f) Y0)
     (hop : NativeEnergyOperatorAt P seedK freshK φ₀ hφ₀ Gr tp tf (rhoEnh D cr m)
       (D.κ (m - 1)) Naux (fun v => Gr.mass law v / Gr.marker law v ^ 2))
@@ -962,10 +962,10 @@ theorem passageReadoutNorm : PassageReadoutNormStatement := by
   have hsp := Real.sqrt_pos.2 (hπ v)
   simp only [Matrix.toLpLin_apply, WithLp.ofLp_toLp, Matrix.mulVec, dotProduct,
     Real.norm_eq_abs, sq_abs, readoutMatrix]
-  have e : (∑ v', (if compParent m v'.1 = v.1 then
-      (Real.sqrt (π v))⁻¹ * E ^ (η₀ * ((compWord m v'.1).length : ℝ)) * Real.sqrt (π' v') else 0)
-        * z v') = (Real.sqrt (π v))⁻¹ * ∑ v', (if compParent m v'.1 = v.1 then
-        E ^ (η₀ * ((compWord m v'.1).length : ℝ)) * (Real.sqrt (π' v') * z v') else 0) := by
+  have e : (∑ v', (if compParent m v'.val = v.val then
+      (Real.sqrt (π v))⁻¹ * E ^ (η₀ * ((compWord m v'.val).length : ℝ)) * Real.sqrt (π' v') else 0)
+        * z v') = (Real.sqrt (π v))⁻¹ * ∑ v', (if compParent m v'.val = v.val then
+        E ^ (η₀ * ((compWord m v'.val).length : ℝ)) * (Real.sqrt (π' v') * z v') else 0) := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun v' _ => ?_
     split_ifs <;> ring
@@ -1047,10 +1047,10 @@ theorem passage_strongEnergy_at_data {α s q : ℝ}
   have hcGr : IsCascadeStage D P Mn seed Gr := by
     simpa only [hlevel, succMenu, Mn, Gr, P] using IsCascadeStage.step hcascade hactual
   have hprod' : kI.Hprod = kI.G0 + Mn.H + 1 := hprod
-  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).1 :=
+  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcGr kI hprod' v).le
-  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hseedI := hseed.2.2.2.2.2.2.2.1
   have hlens : ∀ v u (γ : seed.fam.Γ v u), 1 ≤ (seed.fam.identity v u γ).record.birthExcess →
       (seed.fam.identity v u γ).record.length ≤ D.eps seed.level := by
@@ -1107,8 +1107,8 @@ theorem passage_strongEnergy_at_data {α s q : ℝ}
     hslot hmGr hm2Gr P seedK freshK (fun v u γ => (hker v u γ).1) φ₀ hφ₀ tp tf
     (rhoEnh D kI.cr m) (CI * D.eps (m - 1) ^ min (ocDelta α q / 4) τe)
     (Gr.mass law) (Gr.marker law) htptf hρpos hρE hρe hlengthop
-    (fun v => Buffer.birth_compMass_pos hqD hΛD law v.1)
-    (fun v => Buffer.birth_compMarker_pos hqD hΛD law v.1) hled hsmall.le hSzero
+    (fun v => Buffer.birth_compMass_pos hqD hΛD law v.val)
+    (fun v => Buffer.birth_compMarker_pos hqD hΛD law v.val) hled hsmall.le hSzero
   rw [hkap] at hop'
   have hφ : IsAdmissibleStream (D.Φ (m - 1)) := (hseq.2 m hm1).choose
   let αv := Buffer.actualDriftJetConstant * ocA α q Λ (m - 1)

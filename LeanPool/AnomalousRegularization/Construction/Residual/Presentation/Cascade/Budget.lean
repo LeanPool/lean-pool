@@ -352,8 +352,8 @@ theorem frameReconSeqAt {α s q : ℝ}
     IsStageInvariant law F.P F.seedK F.freshK F.φ₀ hφ₀ Mnat kI tA tB S θK F.G →
     F.depth = H → F.N = N → F.G.level = F.m → m₁ ≤ F.m → F.m < D.term → j₀ ≤ F.m →
     F.G.fam.HasDepthAtMost H →
-    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn F.G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn F.G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (F.G.fam.identity v u γ).record.birthExcess →
       (F.G.fam.identity v u γ).record.length ≤ D.eps F.G.level) →
     F.Mn.lenFactor = 1 →
@@ -742,7 +742,7 @@ theorem windowGeometry {α s q : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
     window := by change F.tp ≤ F.tp + (F.tf - F.tp); linarith only [htp]
     rho_pos := hrpos, B_pos := hB, D_ge := hDm
     mass_pos := fun v => Construction.Preservation.Buffer.birth_compMass_pos
-      (hqD ▸ hq.1) (hΛD' ▸ h128) law v.1
+      (hqD ▸ hq.1) (hΛD' ▸ h128) law v.val
     drift_bdd := hbdd F.tp (F.tp + fTobs F)
     drift_meas := hmeas F.tp (F.tp + fTobs F)
     drift_smooth := fun t _ => hsmooth t

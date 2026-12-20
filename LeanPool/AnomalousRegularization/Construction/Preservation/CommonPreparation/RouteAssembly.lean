@@ -129,7 +129,7 @@ theorem copyCoeffAt_of_context
   have raw (w : CompIn c.G.comps → ℝ)
       (hw : (w = fun _ => 1) ∨ w = c.G.marker c.law) :=
     hlocal (ι := CompIn c.G.comps × Fin (Hpr + 1))
-      (h := fun v => hr v.1.1.root) α q Λ c.m (c.D.Φ (c.m - 1)) (c.D.hΦ (c.m - 1))
+      (h := fun v => hr v.1.val.root) α q Λ c.m (c.D.Φ (c.m - 1)) (c.D.hΦ (c.m - 1))
       c.request.bufferEnd c.tf Cpad Cage Npad (c.D.κ c.G.level)
       (c.D.eps c.G.level) (rhoStar c.D kI.c₀ c.G.level) hτ
       (hκ.symm ▸ sc.diffusivity_pos) sc.radius_pos hρe heE C

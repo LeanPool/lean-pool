@@ -37,9 +37,9 @@ def fsPieceArray' (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
     (x : Vec 2) : ∀ d : ℕ, DerivativeWord2 (d - 1) → Vec 2 :=
   fun d I =>
     if IsAdmissibleChain D b j₀ G'.level p.val
-        ((G'.actual p).1.recenter D (((G'.fam.piece p).material t).symm x))
+        ((G'.actual p).val.recenter D (((G'.fam.piece p).material t).symm x))
     then fluxCoeff (firstSourceFlux D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level)
-        Mn.N Mn.p Mn.anchor Cc0 t ((G'.actual p).1.recenter D (((G'.fam.piece p).material t).symm
+        Mn.N Mn.p Mn.anchor Cc0 t ((G'.actual p).val.recenter D (((G'.fam.piece p).material t).symm
           x))
         ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)) d I 0
     else 0
@@ -147,7 +147,7 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   [∀ r, CompleteSpace (hr r)] in
 theorem fs_rootDiag_collapse' {G G' : GenStage D hr Dm b j₀}
     (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
-    (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hu : u1.1 ∈ G.comps)
+    (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hu : u1.val ∈ G.comps)
     (hprov0 : G'.prov v1 u1 γ0 = Prov.letter G.level WordLetter.diag [])
     (huniq : ∀ (u' : CompIn G'.comps) (γ' : G'.fam.Γ v1 u'), u'.val ∈ G.comps →
         G'.prov v1 u' γ' = Prov.letter G.level WordLetter.diag [] →
@@ -193,12 +193,12 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, Complete
 theorem fs_dimFlux_eq' {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
     {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
     (hin : FirstSourceInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G')
-    (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hdiag : (W.e v1 u1 γ0).1.IsDiag)
+    (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hdiag : (W.e v1 u1 γ0).val.IsDiag)
     (p : OddSlot) (t : ℝ) (x : Vec 2) {d : ℕ} (hd : 2 ≤ d) (I : DerivativeWord2 (d - 1)) :
     G'.fam.dimFlux (D.kap G'.level) (D.eps G'.level) (D.eps (G'.level - 1)) p (G'.actual p)
         v1 u1 γ0 d I t (((G'.fam.piece p).material t).symm x)
         ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) =
-      (W.e v1 u1 γ0).1.lam G.level Mn.η0 • fsPieceArray' Mn G G' W.Cc0 p t x d I := by
+      (W.e v1 u1 γ0).val.lam G.level Mn.η0 • fsPieceArray' Mn G G' W.Cc0 p t x d I := by
   have hsucc := hin.successor
   have hΛ := hin.stage.base
   have hε : D.eps G'.level ≠ 0 := (Construction.Stream.ocEpsilon_pos hΛ).ne'
@@ -215,7 +215,7 @@ theorem fs_dimFlux_eq' {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm
   rw [(W.spec v1 u1 γ0).2.2.2 hdiag p (G'.actual p) d I t _ _ hd, smul_inv_smul₀ hεc]
   unfold fsPieceArray'
   by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.val
-      ((G'.actual p).1.recenter D (((G'.fam.piece p).material t).symm x))
+      ((G'.actual p).val.recenter D (((G'.fam.piece p).material t).symm x))
   · simp only [hadm, ↓reduceIte, smul_smul, hkk]
     rw [← hkk]
     congr 1
@@ -235,15 +235,15 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem fs_diag_data' {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀} {depth : ℕ}
     {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
     (hin : FirstSourceInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G') (v : CompIn G.comps) :
-    ∃ (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1), u1.1 = v.1 ∧
-      compParent G.level v1.1 = v.1 ∧
+    ∃ (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1), u1.val = v.val ∧
+      compParent G.level v1.val = v.val ∧
       G'.prov v1 u1 γ0 = Prov.letter G.level WordLetter.diag [] ∧
-      D.eps (G.level - 1) ^ (Mn.η0 * ((compWord G.level v1.1).length : ℝ)) *
-        (W.e v1 u1 γ0).1.lam G.level Mn.η0 = 1 ∧
+      D.eps (G.level - 1) ^ (Mn.η0 * ((compWord G.level v1.val).length : ℝ)) *
+        (W.e v1 u1 γ0).val.lam G.level Mn.η0 = 1 ∧
       ∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'), u'.val ∈ G.comps →
-        compParent G.level v'.val = v.1 →
+        compParent G.level v'.val = v.val →
         G'.prov v' u' γ' = Prov.letter G.level WordLetter.diag [] →
-        v' = v1 ∧ u' = u1 ∧ (W.e v' u' γ').1 = (W.e v1 u1 γ0).1 := by
+        v' = v1 ∧ u' = u1 ∧ (W.e v' u' γ').val = (W.e v1 u1 γ0).val := by
   have bk := rootSourceBookkeeping P Mn G G' hin.stage hin.successor W
   have hdiagA : WordLetter.diag ∈ Mn.A := by
     obtain ⟨Dord, nMax, hMax, npad, hA, -⟩ := hin.range
@@ -256,7 +256,7 @@ theorem fs_diag_data' {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm 
     exact ⟨by simp [SuccSource.word], hdiagA⟩
   obtain ⟨v1, u1, γ0, he0, hu1⟩ := bk.2.2 _ hval rfl
   obtain ⟨hw0, hos0, hot0, hpar0, hcw0, hwt0, hdiag0⟩ := bk.2.1 v1 u1 γ0 hu1
-  have hsrc0 : (W.e v1 u1 γ0).1.oldSrc = v.1 := by rw [he0]; rfl
+  have hsrc0 : (W.e v1 u1 γ0).val.oldSrc = v.val := by rw [he0]; rfl
   have hprov0 : G'.prov v1 u1 γ0 = Prov.letter G.level WordLetter.diag [] :=
     hdiag0.1 (by rw [he0]; trivial)
   refine ⟨v1, u1, γ0, ?_, ?_, hprov0, hwt0, ?_⟩
@@ -264,21 +264,21 @@ theorem fs_diag_data' {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm 
   · rw [hpar0, he0]; rfl
   · intro v' u' γ' hu' hpar hprov
     obtain ⟨hw, hos, hot, hpar', hcw, hwt, hdiag⟩ := bk.2.1 v' u' γ' hu'
-    have hD : (W.e v' u' γ').1.IsDiag := hdiag.2 hprov
+    have hD : (W.e v' u' γ').val.IsDiag := hdiag.2 hprov
     have hprovS := (rsb_isDiag_iff G.level _).1 hD
     obtain ⟨t, w, hs⟩ := fs_isDiag_cases G.level _ hprovS
-    have hold : (W.e v' u' γ').1.oldTgt = v.1 := by rw [← hpar', hpar]
+    have hold : (W.e v' u' γ').val.oldTgt = v.val := by rw [← hpar', hpar]
     have hwv : w = v := by
       apply Subtype.ext
-      have : (W.e v' u' γ').1.oldTgt = w.1 := by rw [hs]; rfl
+      have : (W.e v' u' γ').val.oldTgt = w.val := by rw [hs]; rfl
       rw [← this, hold]
     have ht : t = [] := by rw [← hw, hs]; rfl
-    have hs' : (W.e v' u' γ').1 = (W.e v1 u1 γ0).1 := by rw [hs, he0, ht, hwv]
+    have hs' : (W.e v' u' γ').val = (W.e v1 u1 γ0).val := by rw [hs, he0, ht, hwv]
     refine ⟨?_, ?_, hs'⟩
     · apply Subtype.ext
-      rw [← (W.e v' u' γ').2.2.2, ← (W.e v1 u1 γ0).2.2.2, hs']
+      rw [← (W.e v' u' γ').property.2.2, ← (W.e v1 u1 γ0).property.2.2, hs']
     · apply Subtype.ext
-      rw [← (W.e v' u' γ').2.2.1, ← (W.e v1 u1 γ0).2.2.1, hs']
+      rw [← (W.e v' u' γ').property.2.1, ← (W.e v1 u1 γ0).property.2.1, hs']
 
 end AVRegularity.Construction.Preservation.Residual.FluxCancellation
 
@@ -296,17 +296,17 @@ theorem fs_readout_collapse' {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D
     (W : SplitWitness P Mn G G')
     (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps)
     (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hu : u1.val ∈ G.comps)
-    (hpar : compParent G.level v1.1 = v.val)
+    (hpar : compParent G.level v1.val = v.val)
     (hprov0 : G'.prov v1 u1 γ0 = Prov.letter G.level WordLetter.diag [])
     (huniq : ∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'), u'.val ∈ G.comps →
         compParent G.level v'.val = v.val →
         G'.prov v' u' γ' = Prov.letter G.level WordLetter.diag [] →
-        v' = v1 ∧ u' = u1 ∧ (W.e v' u' γ').1 = (W.e v1 u1 γ0).1)
+        v' = v1 ∧ u' = u1 ∧ (W.e v' u' γ').val = (W.e v1 u1 γ0).val)
     (t : ℝ) (x : Vec 2) :
     diagReadout G G' G.level (D.eps (G.level - 1)) Mn.η0 g v t x =
-      (D.eps (G.level - 1)) ^ (Mn.η0 * ((compWord G.level v1.1).length : ℝ)) •
+      (D.eps (G.level - 1)) ^ (Mn.η0 * ((compWord G.level v1.val).length : ℝ)) •
         cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r))
-          ((compParent_root G.level v1.1).symm.trans (congrArg Comp.root hpar)))
+          ((compParent_root G.level v1.val).symm.trans (congrArg Comp.root hpar)))
           (fsDiagInner' G G' g v1 u1 γ0 hu t x) := by
   classical
   unfold diagReadout readoutFlux
@@ -338,13 +338,13 @@ theorem fs_inner_apply' {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr D
     (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hu : u1.val ∈ G.comps)
     (hprov0 : G'.prov v1 u1 γ0 = Prov.letter G.level WordLetter.diag [])
-    (hdiag : (W.e v1 u1 γ0).1.IsDiag)
-    (h0 : u1.val.root = v1.val.root) (hmaps : (W.e v1 u1 γ0).1.maps = [])
+    (hdiag : (W.e v1 u1 γ0).val.IsDiag)
+    (h0 : u1.val.root = v1.val.root) (hmaps : (W.e v1 u1 γ0).val.maps = [])
     (t : ℝ) (x : Vec 2) (κ : Fin 2) :
     fsDiagInner' G G' g v1 u1 γ0 hu t x κ =
       h0 ▸ ∑ d ∈ Finset.Icc 2 Dm, ∑ p ∈ (G'.fam.locally_finite t t).toFinset,
         G'.fam.weight p t • ∑ A : DerivativeWord2 (d - 1),
-          ((W.e v1 u1 γ0).1.lam G.level Mn.η0 *
+          ((W.e v1 u1 γ0).val.lam G.level Mn.η0 *
             transportedCoeff (chartInvJacobian ⇑((G'.fam.piece p).material t).symm)
               (Mn.N + 1 + 4 * Mn.p) (fsPieceArray' Mn G G' W.Cc0 p t x) (d - 1) A x κ) •
             orderedDerivative A (fun y => g t y ⟨u1.val, hu⟩) x := by
@@ -379,7 +379,7 @@ theorem fs_inner_apply' {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr D
   refine Finset.sum_congr rfl fun A _ => ?_
   rw [hmax]
   congr 1
-  rw [Providers.QuietAtlas.transportedCoeff_congr _ _ (B' := fun d' I => (W.e v1 u1 γ0).1.lam
+  rw [Providers.QuietAtlas.transportedCoeff_congr _ _ (B' := fun d' I => (W.e v1 u1 γ0).val.lam
     G.level Mn.η0 •
       fsPieceArray' Mn G G' W.Cc0 p t x d' I) (fun d' hd' _ I =>
     fs_dimFlux_eq' hin W v1 u1 γ0 hdiag p t x (by omega) I) A x,
@@ -392,12 +392,12 @@ theorem firstSourceReadout' : FirstSourceReadoutStatement' := by
   classical
   intro hr _ _ _ _ _ _ D Dm b j₀ P Mn G G' depth CcT hin W g v t x
   obtain ⟨v1, u1, γ0, hu1v, hpar, hprov0, hwt, huniq⟩ := fs_diag_data' hin W v
-  have hu : u1.1 ∈ G.comps := hu1v ▸ v.2
+  have hu : u1.val ∈ G.comps := hu1v ▸ v.property
   have hprovS := ((W.spec v1 u1 γ0).1).symm.trans hprov0
-  have hdiag : (W.e v1 u1 γ0).1.IsDiag := (rsb_isDiag_iff _ _).2 hprovS
+  have hdiag : (W.e v1 u1 γ0).val.IsDiag := (rsb_isDiag_iff _ _).2 hprovS
   obtain ⟨t', w', hs⟩ := fs_isDiag_cases G.level _ hprovS
-  have hmaps : (W.e v1 u1 γ0).1.maps = [] := by rw [hs]; rfl
-  have h0 : u1.1.root = v1.1.root := by rw [hu1v, ← hpar, compParent_root]
+  have hmaps : (W.e v1 u1 γ0).val.maps = [] := by rw [hs]; rfl
+  have h0 : u1.val.root = v1.val.root := by rw [hu1v, ← hpar, compParent_root]
   rw [fs_readout_collapse' W g v v1 u1 γ0 hu hpar hprov0 huniq t x]
   have hinner := fs_inner_apply' hin W g v1 u1 γ0 hu hprov0 hdiag h0 hmaps t x
   rcases v with ⟨c, hc⟩
@@ -414,10 +414,10 @@ theorem firstSourceReadout' : FirstSourceReadoutStatement' := by
     by_contra hnot
     exact hp (by rw [G'.fam.weight_zero p t hnot, zero_smul])
   rw [finsum_eq_sum_of_support_subset _ hsupp]
-  rw [fs_cast_of_eqrec h0 ((compParent_root G.level v1.1).symm.trans (congrArg Comp.root hpar)) _
+  rw [fs_cast_of_eqrec h0 ((compParent_root G.level v1.val).symm.trans (congrArg Comp.root hpar)) _
     (fun κ => ∑ d ∈ Finset.Icc 2 Dm,
       ∑ p ∈ (G'.fam.locally_finite t t).toFinset, G'.fam.weight p t • ∑ A : DerivativeWord2 (d - 1),
-        ((W.e v1 ⟨c', hc'⟩ γ0).1.lam G.level Mn.η0 *
+        ((W.e v1 ⟨c', hc'⟩ γ0).val.lam G.level Mn.η0 *
           transportedCoeff (chartInvJacobian ⇑((G'.fam.piece p).material t).symm)
             (Mn.N + 1 + 4 * Mn.p) (fsPieceArray' Mn G G' W.Cc0 p t x) (d - 1) A x κ) •
           orderedDerivative A (fun y => g t y ⟨c', hc⟩) x) hinner]
@@ -469,10 +469,10 @@ def FSStepStrain' : Prop :=
     (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     FirstSourceInput P Mn G G' depth CcT →
     ∀ (p : OddSlot) (t : ℝ), G'.fam.weight p t ≠ 0 → ∀ Y : Vec 2,
-      contextStrain D (G.level - 1) p.val t ((G'.actual p).1.recenter D Y)
+      contextStrain D (G.level - 1) p.val t ((G'.actual p).val.recenter D Y)
           ((D.eps (G.level - 1))⁻¹ • Y) =
         jacMatrix (streamVel (D.Φ (G.level - 1)) t)
-          (((((G'.actual p).1.recenter D Y).geom D).1 t Y
-            (((G'.actual p).1.recenter D Y).geom D).2.2))
+          (((((G'.actual p).val.recenter D Y).geom D).1 t Y
+            (((G'.actual p).val.recenter D Y).geom D).2.2))
 
 end AVRegularity.Construction.Preservation.Residual.FluxCancellation

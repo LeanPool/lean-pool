@@ -77,7 +77,7 @@ theorem entry_weak (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
           (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.val.root))
           (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
           (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ → TorusHk (Kw + Dm - 1) (ScalarH
-            u.1.root))
+            u.val.root))
           (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
           (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
           (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
@@ -134,14 +134,14 @@ theorem weak_passage_comparison (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 
       (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.val.root))
       (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
       (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ → TorusHk (Kw + Dm - 1) (ScalarH
-        u.1.root)),
+        u.val.root)),
       IsWeakReduction P φ₀ hφ₀ nW M Jw Kw 0 a (a + T₀) θ stage tq Ur Urw Urk →
       a < tq (M + Jw + 1) →
     ∀ i : ℕ, M < i → i ≤ M + Jw → ∀ (Φ : ℝ) (aU : ℝ → CompIn (stage (i - 1)).comps → Vec 2 → ℝ)
       (ê : ∀ v : CompIn (stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
       (êw : ∀ v : CompIn (stage i).comps, ℝ → TorusHk 1 (ScalarH v.val.root)),
       (∀ t ∈ Set.Icc (tq (i + 1)) (a + T₀),
-        weightedNorm 1 (fun v => weakMass D Nw Jw η₀ v.1) (fun _ => 1)
+        weightedNorm 1 (fun v => weakMass D Nw Jw η₀ v.val) (fun _ => 1)
           (fun v => truncateTorusHk (Nat.zero_le Kw) (Ur i v t)) ≤ Φ) →
       (∀ v, ∀ t ∈ Set.Icc (tq i) (a + T₀), IsClassicalRep (Ur (i - 1) v t) (aU t v) Lw) →
       (∀ v, ∀ t ∈ Set.Icc (tq i) (a + T₀),
@@ -151,7 +151,7 @@ theorem weak_passage_comparison (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 
               (weakReadoutStep i η₀ (stage i) (stage (i - 1)) (aU t)) v x) →
       (∀ v, ∀ᵐ t ∂(volume.restrict (Set.Icc (tq i) (a + T₀))),
         truncateTorusHk (Nat.le_succ 0) (êw v t) = ê v t) →
-      strongEnergy 1 (D.κ M) (fun v => weakMass D Nw Jw η₀ v.1) (tq i) (a + T₀) ê êw ≤
+      strongEnergy 1 (D.κ M) (fun v => weakMass D Nw Jw η₀ v.val) (tq i) (a + T₀) ê êw ≤
         ENNReal.ofReal (CK * D.eps M ^ (Pw + 2 * q ^ Jw + 1) * Φ) :=
   weak_passage_comparison_of_storedFlux weakStoredMeanFlux_on_seedPlan α s hα₀ hα₁ hs₀ hs₁ q hq ζ hζ
 

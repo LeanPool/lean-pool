@@ -320,10 +320,10 @@ theorem passageProfilesRegular (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 /
   have hprod : kI.Hprod = kI.G0 + H + 1 := (Buffer.invariantAdmissible_molecular_parameters hkI).2.2
   have hprod' : kI.Hprod =
       kI.G0 + (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)).H + 1 := hprod
-  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).1 :=
+  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcascade kI hprod' v).le
-  have hm2G v : compReserve kI (v : CompIn G.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2G v : compReserve kI (v : CompIn G.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hseedI := hseed.2.2.2.2.2.2.2.1
   have hlens : ∀ v u (γ : seed.fam.Γ v u), 1 ≤ (seed.fam.identity v u γ).record.birthExcess →
       (seed.fam.identity v u γ).record.length ≤ D.eps seed.level := by
@@ -353,7 +353,7 @@ theorem passageProfilesRegular (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 /
   have hc : D.cellScaleSq G.level ≠ 0 :=
     (EntryWeakProofs.weakData_cellScaleSq_pos D hΛD hζD hbandD G.level).ne'
   have hπ' : ∀ v, 0 < (G'.retained G.level H J).mass law v := fun v =>
-    Buffer.birth_compMass_pos hqD hΛD128 law v.1
+    Buffer.birth_compMass_pos hqD hΛD128 law v.val
   have hS : ContDiff ℝ ((K + N + 2 * p + 2 : ℕ) : ℕ∞) (fieldKernel φ₀ (freshK (G.level - 1)) aY t) ∧
       IsZ2Periodic (fieldKernel φ₀ (freshK (G.level - 1)) aY t) :=
     regularKernel_contDiff_periodic hφsmooth hφsupport _ t haY haYp
@@ -908,7 +908,7 @@ theorem passageRetainedCovariance (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 
   obtain ⟨hxle, hrle, hcovb⟩ := hsc Λ ((le_max_right _ _).trans hΛ) D hDα hDq hDΛ hDζ M hband
     hterm kI.cr σ₀ hcr0 hcr1 hσ₀pos.le hσδ m hm2 (by omega)
   have hπ' : ∀ v, 0 < (G'.retained m H J).mass law v := fun v =>
-    Buffer.birth_compMass_pos hqD hΛD128 law v.1
+    Buffer.birth_compMass_pos hqD hΛD128 law v.val
   have hEpos : 0 < D.eps (m - 1) := by
     have hΛ1 : 1 ≤ D.Λ := by omega
     exact Construction.Stream.ocEpsilon_pos hΛ1

@@ -96,7 +96,7 @@ theorem step_pointwise {α s q : ℝ} {Λ : ℕ} {ζ : ℝ → ℝ}
            inner_le := ?_
            reserve_le := ?_
            reserve_upper := fun v =>
-             (AVRegularity.Construction.Preservation.Buffer.compReserve_le_one kI v.1).trans
+             (AVRegularity.Construction.Preservation.Buffer.compReserve_le_one kI v.val).trans
                (by norm_num)
            slot_order := hKs
            slow_order := hKan
@@ -108,9 +108,9 @@ theorem step_pointwise {α s q : ℝ} {Λ : ℕ} {ζ : ℝ → ℝ}
     rw [← hHprod]
     exact henvlt.le
   · intro v
-    change 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kI v.1
+    change 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kI v.val
     rw [← hHprod]
-    exact retained_compReserve_ge hprod (Finset.mem_filter.mp v.2).2.1
+    exact retained_compReserve_ge hprod (Finset.mem_filter.mp v.property).2.1
 
 end AVRegularity.Construction.Residual.Presentation.Cascade
 end
@@ -876,7 +876,7 @@ theorem frameReconDefectConvAt_of_native_glued_mean (Acl kc ℓ : ℕ)
     (hcert : F.G'.IsContextCertified kI) (hST : F.G'.IsSlotTransverse)
     (hnat : F.G'.IsNatural M) (hSH : F.G'.IsShiftInvariant)
     (hlev : 1 ≤ F.G'.level) (hj : j₀ ≤ F.G'.level) (hb : 0 < b)
-    (hε : 0 < D.eps (F.G'.level - 1)) (hres : ∀ v : CompIn F.G'.comps, 0 ≤ compReserve kI v.1)
+    (hε : 0 < D.eps (F.G'.level - 1)) (hres : ∀ v : CompIn F.G'.comps, 0 ≤ compReserve kI v.val)
     (hφs : ContDiff ℝ (⊤ : ℕ∞) F.φ₀)
     (hφsupp : Function.support F.φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
     (hK : 2 * F.p + Dm ≤ F.Naux)
@@ -905,7 +905,7 @@ theorem frameReconDefectConvAt (Acl kc ℓ : ℕ)
     (hcert : F.G'.IsContextCertified kI) (hST : F.G'.IsSlotTransverse)
     (hnat : F.G'.IsNatural M) (hSH : F.G'.IsShiftInvariant)
     (hlev : 1 ≤ F.G'.level) (hj : j₀ ≤ F.G'.level) (hb : 0 < b)
-    (hε : 0 < D.eps (F.G'.level - 1)) (hres : ∀ v : CompIn F.G'.comps, 0 ≤ compReserve kI v.1)
+    (hε : 0 < D.eps (F.G'.level - 1)) (hres : ∀ v : CompIn F.G'.comps, 0 ≤ compReserve kI v.val)
     (hφs : ContDiff ℝ (⊤ : ℕ∞) F.φ₀)
     (hφsupp : Function.support F.φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
     (hK : 2 * F.p + Dm ≤ F.Naux)

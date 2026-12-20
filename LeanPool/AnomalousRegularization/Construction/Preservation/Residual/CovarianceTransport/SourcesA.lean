@@ -39,7 +39,7 @@ theorem small_diagonal_flux_zero (hD : Dm < 2)
     liftFluxX Q (HLZero.hlDiagCoeff (fun v : CompIn G.comps => hr v.val.root) c)
       a (g + 1) n t = 0 := by
   have : IsEmpty (Finset.Icc 2 Dm) := ⟨fun d => by
-    have hd := Finset.mem_Icc.mp d.2
+    have hd := Finset.mem_Icc.mp d.property
     omega⟩
   have hsource (ε : ℝ) (Φ : Vec 2 → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
       sourceFlux Q.edge Q.η ε t Φ = 0 := by
@@ -69,14 +69,14 @@ theorem small_walk_mean (hi : StageSuccessor.Input P Mn G)
     (X : Vec 2) (k : Fin 2) (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) :
     let ρ := Mn.lenFactor * liftLength D G.level
     let F := stageFam G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p)
-    let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
+    let Q := familyLiftData D G.level p.val (G.actual p).val ρ (G.fam.fiber p (G.actual p))
     ℓ (fieldCellMean (fun z => liftFluxX Q (nativeStagePathCandidate hi H p)
       (fun _ => f) g n t X z k v)) =
       ∑ u : CompIn G.comps, ∑ q : F.Walk g u v,
         let π := Classical.choose (stage_walk_path q)
-        let Qp := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π p (G.actual p))
+        let Qp := familyLiftData D G.level p.val (G.actual p).val ρ (pathEdges G π p (G.actual p))
         let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual
-          p).1
+          p).val
         fieldCellMean (fun z => liftFluxX Qp C
           (fun _ Y => Pi.single (0 : Fin (g + 1)) (ℓ (F.compMap q (f Y u))))
           g n t X z k) (Fin.last g) := by
@@ -84,10 +84,10 @@ theorem small_walk_mean (hi : StageSuccessor.Input P Mn G)
   dsimp only
   let ρ := Mn.lenFactor * liftLength D G.level
   let F := stageFam G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p)
-  let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
+  let Q := familyLiftData D G.level p.val (G.actual p).val ρ (G.fam.fiber p (G.actual p))
   let π₀ : StagePath G 0 := ⟨Fin.elim0, fun j hj => by omega⟩
-  let c := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π₀ p.val (G.actual p).1
-  let Q0 := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π₀ p (G.actual p))
+  let c := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π₀ p.val (G.actual p).val
+  let Q0 := familyLiftData D G.level p.val (G.actual p).val ρ (pathEdges G π₀ p (G.actual p))
   rw [small_candidate_diagonal hi hD H p π₀]
   cases g with
   | succ g =>
@@ -103,7 +103,7 @@ theorem small_walk_mean (hi : StageSuccessor.Input P Mn G)
     exact Finset.sum_eq_zero (fun q _ => isEmptyElim q)
   | zero =>
     have hseq := StageSuccessor.path_lift_family hi π₀ (n + Dm + 3) (n + Dm + 3)
-      p.val (G.actual p).1 ⟨(G.actual p).2, p.property⟩
+      p.val (G.actual p).val ⟨(G.actual p).property, p.property⟩
     rw [native_actual_ladderOmega_eq_univ hi p ρ] at hseq
     have hs : IsLiftSequence Q0 (n + Dm + 3) (n + Dm + 3)
         (D.slotStart G.level p.val / D.cellScaleSq G.level)
@@ -119,7 +119,7 @@ theorem small_walk_mean (hi : StageSuccessor.Input P Mn G)
         (hs.2.2.2.2.2.1 0 le_rfl n' m α 0 0 t ht).2).1
     have hG (i j : Fin 2) : ContDiff ℝ (0 : ℕ∞) (fun X => Q.G t X i j) :=
       (((WeakEntryProofs.familyLiftData_metric_spacetime_smooth D hi.profile G.level p.val
-        (G.actual p).1 (G.actual p).2.2.2.1 ρ (G.fam.fiber p (G.actual p)) i j).comp
+        (G.actual p).val (G.actual p).property.2.2.1 ρ (G.fam.fiber p (G.actual p)) i j).comp
         (contDiff_const.prodMk contDiff_id)).of_le (by exact_mod_cast le_top))
     have hv (k' : Fin 2) : ContDiff ℝ (0 : ℕ∞) (fun z => Q.v t z k') := by
       have hν := EntryWeakProofs.weakData_kap_pos D hi.base hi.profile hi.band G.level
@@ -449,9 +449,9 @@ theorem ClassicalWindowBound.congr_on {E : Type*} [NormedAddCommGroup E] [Normed
   have hfun : ∀ t ∈ Icc a b, g t = f t := fun t ht => (h t ht).symm
   refine ⟨fun t ht => by rw [hfun t ht]; exact hf.smooth t ht,
     fun t ht => by rw [hfun t ht]; exact hf.periodic t ht, ?_, fun n hn w => ?_⟩
-  · have e : (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => g z.1.1 z.1.2) =
-        fun z => f z.1.1 z.1.2 := by
-      funext z; rw [hfun z.1.1 z.2]
+  · have e : (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => g z.val.1 z.val.2) =
+        fun z => f z.val.1 z.val.2 := by
+      funext z; rw [hfun z.val.1 z.property]
     rw [e]; exact hf.measurable
   · obtain ⟨B, hB, hbd⟩ := hf.bound n hn w
     exact ⟨B, hB, fun t ht x hx => by rw [hfun t ht]; exact hbd t ht x hx⟩
@@ -683,13 +683,13 @@ theorem nativeUpsilon_rootFluxDefect {F : Frame D hr Dm bw j₀} (hi : NativeInp
   classical
   unfold rootFluxDefect
   refine ClassicalWindowBound.sum_fintype fun u' => ?_
-  by_cases hu : u'.1 ∈ F.G.comps
+  by_cases hu : u'.val ∈ F.G.comps
   · simp only [hu, dite_true]
     refine ClassicalWindowBound.sum_fintype fun γ => ?_
     refine ClassicalWindowBound.sum_fintype fun d => ?_
-    have hd := Finset.mem_Icc.1 d.2
-    exact nativeUpsilon_coeffTerm hi v u' γ d.1 (by omega)
-      ((haZ ⟨u'.1, hu⟩).sub (nativeUpsilon_kernelField hi v u' γ (haZ ⟨u'.1, hu⟩)))
+    have hd := Finset.mem_Icc.1 d.property
+    exact nativeUpsilon_coeffTerm hi v u' γ d.val (by omega)
+      ((haZ ⟨u'.val, hu⟩).sub (nativeUpsilon_kernelField hi v u' γ (haZ ⟨u'.val, hu⟩)))
   · simp only [hu, dite_false]
     exact ClassicalWindowBound.zero _ _ _
 
@@ -702,13 +702,13 @@ theorem nativeUpsilon_omittedFlux {F : Frame D hr Dm bw j₀} (hi : NativeInput 
   classical
   unfold omittedFluxClassical
   refine ClassicalWindowBound.sum_fintype fun u => ?_
-  by_cases hu : u.1 ∈ F.Gr.comps
+  by_cases hu : u.val ∈ F.Gr.comps
   · simp only [hu, dite_true]
     refine ClassicalWindowBound.sum_fintype fun γ => ?_
     refine ClassicalWindowBound.sum_fintype fun d => ?_
-    have hd := Finset.mem_Icc.1 d.2
-    exact nativeUpsilon_coeffTerm hi v u γ d.1 (by omega)
-      (nativeUpsilon_kernelField hi v u γ (haY ⟨u.1, hu⟩))
+    have hd := Finset.mem_Icc.1 d.property
+    exact nativeUpsilon_coeffTerm hi v u γ d.val (by omega)
+      (nativeUpsilon_kernelField hi v u γ (haY ⟨u.val, hu⟩))
   · simp only [hu, dite_false]
     exact ClassicalWindowBound.zero _ _ _
 
@@ -722,17 +722,17 @@ theorem ClassicalWindowBound.cast_root {r r' : ℕ} (e : r = r') {a b : ℝ} {K 
 
 /-- The readout of a family of window-bounded fluxes. -/
 theorem nativeUpsilon_readoutFlux {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ) (sel : Comp → Prop)
-    (Fn : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.1.root)) {a b : ℝ} {K : ℕ}
+    (Fn : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.val.root)) {a b : ℝ} {K : ℕ}
     (h : ∀ v', ClassicalWindowBound a b K (Fn v')) (v : CompIn S) :
     ClassicalWindowBound a b K (fun t x => readoutFlux m E η₀ sel Fn v t x) := by
   classical
   unfold readoutFlux
   refine ClassicalWindowBound.sum_fintype fun v' => ?_
-  by_cases hc : compParent m v'.1 = v.val ∧ sel v'.1
+  by_cases hc : compParent m v'.val = v.val ∧ sel v'.val
   · simp only [hc, and_self, dite_true]
     have hcast := ClassicalWindowBound.cast_root (hr := hr)
-      ((compParent_root m v'.1).symm.trans (congrArg Comp.root hc.1)) (h v')
-    exact hcast.map (E ^ (η₀ * ((compWord m v'.1).length : ℝ)) • ContinuousLinearMap.id ℝ _)
+      ((compParent_root m v'.val).symm.trans (congrArg Comp.root hc.1)) (h v')
+    exact hcast.map (E ^ (η₀ * ((compWord m v'.val).length : ℝ)) • ContinuousLinearMap.id ℝ _)
   · simp only [hc, dite_false]
     exact ClassicalWindowBound.zero _ _ _
 
@@ -833,12 +833,12 @@ theorem nativeGlued_pulseBudget_of_jet {F : Frame D hr Dm bw j₀} (h : NativeGl
   intro hi rs ns hrs hns a K ha k v
   obtain ⟨C, hC, hrep⟩ := h hi rs ns hrs hns k v
   have hterm : ClassicalWindowBound F.tp F.tf K (fun t x =>
-      ∑ m : Fin (F.N + Dm + 1), ∑ α : DerivativeWord2 m.1, ∑ u : CompIn F.G.comps,
+      ∑ m : Fin (F.N + Dm + 1), ∑ α : DerivativeWord2 m.val, ∑ u : CompIn F.G.comps,
         C m α u t x (orderedDerivative α (fun y => a t y u) x)) := by
     refine ClassicalWindowBound.sum_fintype fun m => ?_
     refine ClassicalWindowBound.sum_fintype fun α => ?_
     refine ClassicalWindowBound.sum_fintype fun u => ?_
-    have hm := m.2
+    have hm := m.isLt
     have hw := (ha u).word α (L := K) (by unfold nativeGluedLoss; omega)
     exact ClassicalWindowBound.clm_apply (hC K m α u) hw
   refine ClassicalWindowBound.congr_on (fun t ht => ?_) hterm
@@ -869,12 +869,12 @@ theorem nativeGlued_tight_of_jet {F : Frame D hr Dm bw j₀} (h : NativeGluedPul
     (fun k _ => by
       obtain ⟨C, hC, hrep⟩ := h hi rs ns hrs hns k v
       have hterm : ClassicalWindowBound F.tp F.tf K (fun t x =>
-          ∑ m : Fin (F.N + Dm + 1), ∑ α : DerivativeWord2 m.1, ∑ u : CompIn F.G.comps,
+          ∑ m : Fin (F.N + Dm + 1), ∑ α : DerivativeWord2 m.val, ∑ u : CompIn F.G.comps,
             C m α u t x (orderedDerivative α (fun y => a t y u) x)) := by
         refine ClassicalWindowBound.sum_fintype fun m => ?_
         refine ClassicalWindowBound.sum_fintype fun α => ?_
         refine ClassicalWindowBound.sum_fintype fun u => ?_
-        have hm := m.2
+        have hm := m.isLt
         exact ClassicalWindowBound.clm_apply (hC K m α u)
           ((ha u).word α (L := K) (by omega))
       refine ClassicalWindowBound.congr_on (fun t ht => ?_) hterm
@@ -1072,12 +1072,12 @@ theorem liftBudget_of_jet {F : Frame D hr Dm bw j₀} (h : NativeGluedLiftJet F)
       menuLiftedRep F.Mn F.G F.m F.N F.depth F.CcT g t x v) := by
   obtain ⟨C, hC, hrep⟩ := h hi v
   have hterm : ClassicalWindowBound F.tp F.tf 0 (fun t x =>
-      ∑ m : Fin (F.N + 1), ∑ α : DerivativeWord2 m.1, ∑ u : CompIn F.G.comps,
+      ∑ m : Fin (F.N + 1), ∑ α : DerivativeWord2 m.val, ∑ u : CompIn F.G.comps,
         C m α u t x (orderedDerivative α (fun y => g t y u) x)) := by
     refine ClassicalWindowBound.sum_fintype fun m => ?_
     refine ClassicalWindowBound.sum_fintype fun α => ?_
     refine ClassicalWindowBound.sum_fintype fun u => ?_
-    have hw := (hg u).word α (L := 0) (by have := m.2; omega)
+    have hw := (hg u).word α (L := 0) (by have := m.isLt; omega)
     exact ClassicalWindowBound.clm_apply (hC m α u) hw
   refine ClassicalWindowBound.congr_on (fun t ht => ?_) hterm
   funext x

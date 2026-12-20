@@ -302,7 +302,7 @@ theorem identityA1_root_le
     rw [hcomp] at hc
     exact Finset.mem_singleton.1 hc
   have : Subsingleton (CompIn (g.stage (x.M + A.Jw)).comps) :=
-    ⟨fun v w => Subtype.ext ((key _ v.2).trans (key _ w.2).symm)⟩
+    ⟨fun v w => Subtype.ext ((key _ v.property).trans (key _ w.property).symm)⟩
   have hT := weakEntrySchedule_tq_le s (x.M + A.Jw) (by have := A.Jw_pos; omega) le_rfl
   have hval := factorialNormSq_orderZero_value (Uhi (x.M + A.Jw) ⟨_, hr⟩ t) (θ t)
     (hfam.1 hr t ht)
@@ -347,7 +347,7 @@ theorem identityA1_orderZero_le (hCp : 0 ≤ Cp) (hCq : 0 ≤ Cq)
         ENNReal.ofReal ((Cp * Cq) ^ (n + 1) * (2 * l2NormSq f)) := by
       calc ENNReal.ofReal (weakOrderZeroNormSq i (Uhi i) t)
           ≤ ENNReal.ofReal (massNormSq (plan.radius R * x.D.eps i)
-              (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1)
+              (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val)
               (fun v => (Uhi i v t).val)) := ENNReal.ofReal_le_ofReal h2
         _ ≤ _ := le_self_add.trans h1
         _ ≤ ENNReal.ofReal Cp * (ENNReal.ofReal Cq * ((ENNReal.ofReal Cp * ENNReal.ofReal Cq) ^ n *
@@ -406,7 +406,7 @@ theorem identityA4_mass_bound (hcommon : WeakEntryCommonOK plan)
     (hθ : IsWeakSolutionOn (streamVel (x.D.Φ (x.M + A.Jw))) (x.D.κ x.M) x.a (x.a + A.T₀) f θ)
     (red : WeakEntryReduced s θ) (i : ℕ) (hMi : x.M < i) (hi : i ≤ x.M + A.Jw)
     (t : ℝ) (ht : t ∈ Set.Icc (s.tq (i + 1)) (x.a + A.T₀)) :
-    weightedNorm 1 (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1)
+    weightedNorm 1 (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val)
       (fun _ => 1) (fun v => truncateTorusHk (Nat.zero_le R.Kw) (red.Ur i v t)) ≤
       identityMassConst plan R C f := by
   obtain ⟨Uhi, Whi, hfam⟩ := weakReduction_higher_families hcommon s f θ hθ red 0
@@ -420,7 +420,7 @@ theorem identityA4_mass_bound (hcommon : WeakEntryCommonOK plan)
   unfold weightedNorm identityMassConst
   refine Real.sqrt_le_sqrt ?_
   have e1 : massNormSq (E := fun v : CompIn (g.stage i).comps => ScalarH v.val.root)
-      (K := fun _ => 0) 1 (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.1 / 1 ^ 2)
+      (K := fun _ => 0) 1 (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.val / 1 ^ 2)
       (fun v => (truncateTorusHk (Nat.zero_le R.Kw) (red.Ur i v t)).val) =
       weakOrderZeroNormSq i (Uhi i) t := by
     unfold weakOrderZeroNormSq massNormSq
@@ -558,7 +558,7 @@ def identityInput (pp : WeakPassagePlan)
     (red : WeakEntryReduced s θ) (hLw : A.Nw ≤ A.Lw) (i : ℕ)
     (hok : IdentityLiftOK red i)
     (hmass : ∀ t ∈ Set.Icc (s.tq (i + 1)) (x.a + A.T₀),
-      weightedNorm 1 (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1)
+      weightedNorm 1 (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val)
         (fun _ => 1) (fun v => truncateTorusHk (Nat.zero_le R.Kw) (red.Ur i v t)) ≤
         identityMassConst plan R C f) :
     WeakComparisonInput (identityRun pp hb hm hl s hθ red) i where
@@ -636,7 +636,7 @@ theorem identityA7_errors (pp : WeakPassagePlan)
     (red : WeakEntryReduced s θ) (hLw : A.Nw ≤ A.Lw) (i : ℕ) (hMi : x.M < i)
     (hi : i ≤ x.M + A.Jw) (hok : IdentityLiftOK red i)
     (hmass : ∀ t ∈ Set.Icc (s.tq (i + 1)) (x.a + A.T₀),
-      weightedNorm 1 (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1)
+      weightedNorm 1 (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val)
         (fun _ => 1) (fun v => truncateTorusHk (Nat.zero_le R.Kw) (red.Ur i v t)) ≤
         identityMassConst plan R C f) :
     ∃ ehi : ∀ v : CompIn (g.stage i).comps, ℝ →
@@ -646,7 +646,7 @@ theorem identityA7_errors (pp : WeakPassagePlan)
           (fun y => identityAU red i t v y - identityLift red i t v y)
           ((x.M + A.Jw - i) * A.Nw + 3)) ∧
       ∀ t ∈ Set.Icc (s.tq i) (x.a + A.T₀),
-        ∑ v : CompIn (g.stage i).comps, (weakMass x.D A.Nw A.Jw A.η₀ v.1)⁻¹ *
+        ∑ v : CompIn (g.stage i).comps, (weakMass x.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
             factorialNormSq (pp.radius R * x.D.eps i) (ehi v t).val ≤
           (pp.energyC R * (pp.forceC R * x.D.eps x.M ^ (A.Pw + 2 * B.q ^ A.Jw + 1) *
             identityMassConst plan R C f)) ^ 2 := by
@@ -682,7 +682,7 @@ theorem identityA7_errors (pp : WeakPassagePlan)
   · refine le_trans (Finset.sum_le_sum fun v _ => ?_) (hbound t ht)
     exact mul_le_mul_of_nonneg_left
       (CycleComparison.Error.factorialNormSq_truncateTorusHk_le _ _ _)
-      (inv_nonneg.2 (weakEntry_mass_pos g v.1).le)
+      (inv_nonneg.2 (weakEntry_mass_pos g v.val).le)
 end
 
 /-! **Identity C1: the telescoping sum, the root value and the window.**
@@ -956,10 +956,10 @@ def IdentityLevelLift (s : WeakEntrySchedule g) (Cst : ℝ) : Prop :=
   ∀ (t : ℝ) (a : CompIn (g.stage m).comps → Vec 2 → ℝ)
     (rT : Representation (CompSpace (g.stage m).comps)),
     IsRepresentationAt (x.D.eps m) (3 + (x.M + A.Jw - m) * A.Nw) rT →
-    rT.value = compField (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.1) (fun y v => a v y) →
+    rT.value = compField (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.val) (fun y v => a v y) →
     ∃ rW : Representation (CompSpace (g.stage (x.M + A.Jw)).comps),
       IsRepresentationAt (x.D.eps (x.M + A.Jw)) 3 rW ∧
-      (∀ y, compReadoutCLM (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1)
+      (∀ y, compReadoutCLM (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1)
         (rW.value y) = s.W m t a y) ∧
       representedSize B.s 3 (x.D.eps (x.M + A.Jw)) rW ≤
         ENNReal.ofReal (Cst ^ (x.M + A.Jw - m)) *
@@ -974,10 +974,11 @@ def IdentityLevelProfile (x : WeakEntryData plan C) (g : WeakEntryStages x) (i :
       (az : CompIn (g.stage i).comps → Vec 2 → ℝ),
       (∀ v, IsClassicalRep (z v) (az v) ((x.M + A.Jw - i) * A.Nw + 3)) →
       profileNorm e ((x.M + A.Jw - i) * A.Nw + 3) B.s (compField
-          (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1)
+          (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val)
           (fun y v => az v y)) ≤
         ENNReal.ofReal (CB * e ^ (-(1 + B.s)) *
-          weightedNorm (c * e) (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1)
+          weightedNorm (c * e)
+            (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val)
             (fun _ => 1) z)
 
 /-- **The readout of a classical field of the level `i`** (one level, B1 to B3). -/
@@ -991,7 +992,7 @@ theorem identityB1_level_bound (s : WeakEntrySchedule g) {Cst CB c : ℝ} (hCst 
     CsNormLe B.s (s.W i t az)
       (3 * (Cst ^ (x.M + A.Jw - i) * CB) * x.D.eps (x.M + A.Jw) ^ (-(1 + B.s)) *
         weightedNorm (c * x.D.eps i)
-          (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1) z) :=
+          (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1) z) :=
             by
   have hΛ : 128 ≤ x.D.Λ := by rw [x.base_eq]; exact x.base128
   have hΛ1 : 1 ≤ x.D.Λ := (by norm_num : 1 ≤ 128).trans hΛ
@@ -1002,19 +1003,19 @@ theorem identityB1_level_bound (s : WeakEntrySchedule g) {Cst CB c : ℝ} (hCst 
   have hanti : x.D.eps (x.M + A.Jw) ≤ x.D.eps i := Applications.eps_antitone hq hΛ hi
   have hs1 : B.s < 1 := by have h1 := B.hs₁; have h2 := B.hα₀; linarith
   have hFc := EntryTerminal.Ingredients.compField_contDiff_periodic
-    (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1)
+    (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val)
     ((x.M + A.Jw - i) * A.Nw + 3) az (fun v => (haz v).2.1) (fun v => (haz v).2.2.1)
   have hrT : IsRepresentationAt (x.D.eps i) (3 + (x.M + A.Jw - i) * A.Nw)
-      (⟨0, [(compField (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1)
+      (⟨0, [(compField (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val)
         (fun y v => az v y), x.D.eps i)]⟩ : Representation (CompSpace (g.stage i).comps)) := by
     refine ⟨heM, heM1, contDiff_const, fun _ _ => rfl, fun p hp => ?_⟩
     obtain rfl := List.mem_singleton.mp hp
     rw [Nat.add_comm]
     exact ⟨hFc.1, hFc.2, le_rfl, heM1⟩
   have hval : (⟨0, [(compField (fun v : CompIn (g.stage i).comps =>
-      weakMass x.D A.Nw A.Jw A.η₀ v.1) (fun y v => az v y), x.D.eps i)]⟩ :
+      weakMass x.D A.Nw A.Jw A.η₀ v.val) (fun y v => az v y), x.D.eps i)]⟩ :
       Representation (CompSpace (g.stage i).comps)).value =
-      compField (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1)
+      compField (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val)
         (fun y v => az v y) := by
     funext y
     simp only [Representation.value, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
@@ -1023,18 +1024,18 @@ theorem identityB1_level_bound (s : WeakEntrySchedule g) {Cst CB c : ℝ} (hCst 
   rw [Nat.add_comm 3, representedSize_single_profile] at hsize
   have hW := hbase (x.D.eps i) heM heM1 z az haz
   have hWn0 : 0 ≤ weightedNorm (c * x.D.eps i)
-      (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1) z :=
+      (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1) z :=
     Real.sqrt_nonneg _
   have hpowM : 0 ≤ x.D.eps i ^ (-(1 + B.s)) := Real.rpow_nonneg heM.le _
   have hCs : 0 ≤ Cst ^ (x.M + A.Jw - i) := pow_nonneg hCst _
   have hA0 : 0 ≤ Cst ^ (x.M + A.Jw - i) * (CB * x.D.eps i ^ (-(1 + B.s)) *
       weightedNorm (c * x.D.eps i)
-        (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1) z) :=
+        (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1) z) :=
     mul_nonneg hCs (mul_nonneg (mul_nonneg hCB hpowM) hWn0)
   have hsizeA : representedSize B.s 3 (x.D.eps (x.M + A.Jw)) rW ≤
       ENNReal.ofReal (Cst ^ (x.M + A.Jw - i) * (CB * x.D.eps i ^ (-(1 + B.s)) *
         weightedNorm (c * x.D.eps i)
-          (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1)
+          (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val)
           (fun _ => 1) z)) := by
     refine hsize.trans ?_
     rw [ENNReal.ofReal_mul hCs]
@@ -1042,10 +1043,10 @@ theorem identityB1_level_bound (s : WeakEntrySchedule g) {Cst CB c : ℝ} (hCst 
   have hroot : (g.stage (x.M + A.Jw)).comps = {⟨0, []⟩} := g.construction.2.1.2.1
   have hcs := Finite.Assembly.scalar_rep_readout B.s B.hs₀ hs1 (x.D.eps (x.M + A.Jw)) _ hA0 rW hrW
     (compReadoutCLM (fun v : CompIn (g.stage (x.M + A.Jw)).comps =>
-      weakMass x.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1))
+      weakMass x.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1))
     (Finite.Assembly.weak_root_readout_norm x.D A.Nw A.Jw A.η₀ _ hroot) hsizeA
   have hfun : (fun y => compReadoutCLM (fun v : CompIn (g.stage (x.M + A.Jw)).comps =>
-      weakMass x.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1) (rW.value y)) = s.W i t az := by
+      weakMass x.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1) (rW.value y)) = s.W i t az := by
     funext y
     exact hread y
   rw [hfun] at hcs
@@ -1055,10 +1056,10 @@ theorem identityB1_level_bound (s : WeakEntrySchedule g) {Cst CB c : ℝ} (hCst 
   have hCC : 0 ≤ Cst ^ (x.M + A.Jw - i) * CB := mul_nonneg hCs hCB
   have hstep : Cst ^ (x.M + A.Jw - i) * CB * x.D.eps i ^ (-(1 + B.s)) *
         weightedNorm (c * x.D.eps i)
-          (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1) z ≤
+          (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1) z ≤
       Cst ^ (x.M + A.Jw - i) * CB * x.D.eps (x.M + A.Jw) ^ (-(1 + B.s)) *
         weightedNorm (c * x.D.eps i)
-          (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1) z :=
+          (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1) z :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hpow hCC) hWn0
   linarith
 

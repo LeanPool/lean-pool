@@ -65,18 +65,18 @@ theorem edgeBound_of_sampled_uniform (F : ChartedFamily ι h D P Ctx) (π : ι �
   rw [hsum]
   refine ⟨Finset.sum_nonneg fun v _ => Finset.sum_nonneg fun u _ => Finset.sum_nonneg fun d _ =>
       hT0 v u d, fun t ht v u d x => ?_⟩
-  have hd : d.1 ∈ Finset.Icc 2 D := (Finset.mem_filter.1 d.2).1
+  have hd : d.val ∈ Finset.Icc 2 D := (Finset.mem_filter.1 d.property).1
   have hb := CycleJointProofs.sampledEnvelope_physicalCoefficient_normalized_bound (P := P) F π K
-    actual t₀ t₁ ν e E ρ C b hν hρ hfwd v u (hCb v u) d.1 hd t ht x
+    actual t₀ t₁ ν e E ρ C b hν hρ hfwd v u (hCb v u) d.val hd t ht x
   have hpos1 : 0 < Real.sqrt (π u / π v) := Real.sqrt_pos.2 (div_pos (hπ u) (hπ v))
-  have hpos2 : 0 < ν * ρ ^ (d.1 - 2) := mul_pos hν (pow_pos hρ _)
-  have hpos3 : 0 < ((K v + d.1 - 2).factorial : ℝ) / ((K v).factorial : ℝ) := by positivity
+  have hpos2 : 0 < ν * ρ ^ (d.val - 2) := mul_pos hν (pow_pos hρ _)
+  have hpos3 : 0 < ((K v + d.val - 2).factorial : ℝ) / ((K v).factorial : ℝ) := by positivity
   have h1 := CycleComparison.Reconstruction.le_of_mul_div_mul_le hpos1 hpos2 hpos3 hb
-  have h2 : ‖edgeCoefficient F ν e E actual K v u d t x‖ ≤ T v u d.1 := by
+  have h2 : ‖edgeCoefficient F ν e E actual K v u d t x‖ ≤ T v u d.val := by
     rw [hT]
     exact h1
   refine h2.trans ?_
-  refine (Finset.single_le_sum (f := fun d => T v u d) (fun d _ => hT0 v u d) d.2).trans ?_
+  refine (Finset.single_le_sum (f := fun d => T v u d) (fun d _ => hT0 v u d) d.property).trans ?_
   refine (Finset.single_le_sum (f := fun u => ∑ d ∈ admissibleOrders K D v u, T v u d)
     (fun u _ => Finset.sum_nonneg fun d _ => hT0 v u d) (Finset.mem_univ u)).trans ?_
   exact Finset.single_le_sum (f := fun v => ∑ u, ∑ d ∈ admissibleOrders K D v u, T v u d)
@@ -112,7 +112,7 @@ theorem reconEdge_chart (X : TermConstruction) {Λ : ℕ} (hΛ : 128 ≤ Λ) (Jc
       ∀ (D : OCData), IsTermData X Λ M D → ∀ {ι : Type} {h : ι → Type}
         [∀ i, NormedAddCommGroup (h i)] [∀ i, NormedSpace ℝ (h i)] {Dm : ℕ}
         {Ctx : OddSlot → Type} (F : ChartedFamily ι h Dm OddSlot Ctx) (Jw : ℕ)
-        (_hnat : ∀ p, IsNaturalPiece D (M + Jw) M p.1 (F.piece p))
+        (_hnat : ∀ p, IsNaturalPiece D (M + Jw) M p.val (F.piece p))
         (hφ : IsAdmissibleStream (D.Φ (M - 1))) (tS : ℝ),
         IsPreparationChartCertificate X.α X.q Λ M (D.Φ (M - 1)) hφ tS
           (tS + 2 * ocTauPP X.α X.q Λ M) Cpad Cage Npad Jchart Cchart
@@ -196,12 +196,12 @@ theorem reconEdge_block
     have hch : IsOCBandChain X.α X.q A.Λ X.ζ M c.D.κ := hchain
     exact CycleReference.bandChain_pos (by omega) X.hζ hch le_rfl
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hqq hΛ c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hqq hΛ c.lawW v.val
   have hW := c.weak
   have hlev : c.Gw.level = M := hW.2.2.1
   have hpw : IsSeedPointwiseMolecular c.lawW kW c.Gw c.aM (c.a + A.T₀) := hW.2.2.2.2.2.1.2.2
   have hnat := hW.2.2.2.2.2.2.2.2.2.1
-  have hact : ∀ p, (c.Gw.actual p).1 = nativeChain c.Gw.level p.1 := hnat.2.2.1
+  have hact : ∀ p, (c.Gw.actual p).val = nativeChain c.Gw.level p.val := hnat.2.2.1
   have hi : 1 ≤ c.Gw.level := by omega
   have hjl : j₀ ≤ c.Gw.level := by omega
   have hkap : c.D.kap c.Gw.level = c.D.κ M := by
@@ -393,8 +393,8 @@ theorem termReconCoeff : TermReconCoeffStatement := by
   have hlv := hM₁ M hMM₁ c.D c.data
   have hW := c.weak
   have hlevM : c.Gw.level = M := hW.2.2.1
-  have hnat : ∀ p, IsNaturalPiece c.D (M + A.Jw) M p.1 (c.Gw.actualFamily.piece p) := fun p =>
-    (congrArg (fun i => IsNaturalPiece c.D (M + A.Jw) i p.1 (c.Gw.fam.piece p)) hlevM).mp
+  have hnat : ∀ p, IsNaturalPiece c.D (M + A.Jw) M p.val (c.Gw.actualFamily.piece p) := fun p =>
+    (congrArg (fun i => IsNaturalPiece c.D (M + A.Jw) i p.val (c.Gw.fam.piece p)) hlevM).mp
       (hW.2.2.2.2.2.2.2.2.2.1.1 p)
   have hKmax : ∀ v, rK c ℓ v ≤ rKmax A ℓ := fun v => by
     have := descSlots_le c.Gw.actualFamily A.dW A.Dt v

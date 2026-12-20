@@ -165,7 +165,7 @@ theorem termFineLiftAt_of_energy
     have hch : IsOCBandChain X.α X.q A.Λ X.ζ M c.D.κ := hchain
     exact AVRegularity.CycleReference.bandChain_pos (by omega) X.hζ hch le_rfl
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    AVRegularity.Construction.Preservation.Buffer.birth_compMass_pos hqq hΛ c.lawW v.1
+    AVRegularity.Construction.Preservation.Buffer.birth_compMass_pos hqq hΛ c.lawW v.val
   have heps : 0 < c.D.eps M := by
     change 0 < ocEpsilon c.D.q c.D.Λ M
     rw [hq, hΛD]

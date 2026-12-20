@@ -126,7 +126,7 @@ theorem weakFrontier_row_recursion (S : WeakRawSetting R)
           rowDataBound (S.D.κ S.M) (rad * S.D.eps L) a b f (rowForcingFlux Rd (fun _ _ => 0) w)
             (fun _ _ => 0) j := by
   have hK : ∀ v : CompIn (S.stage L).comps, weakReductionReserve R m v.val ≤ weakEntryKmax R :=
-    fun v => weakReductionReserve_le_kmax R hm v.1
+    fun v => weakReductionReserve_le_kmax R hm v.val
   have hJN : 1 ≤ A.Jw * A.Nw := Nat.one_le_iff_ne_zero.mpr
     (Nat.mul_ne_zero (by have := A.Jw_pos; omega) (by have := A.Nw_pos; omega))
   have hF : ∀ v : CompIn (S.stage L).comps, MemLp (fun _ : ℝ => (0 : TorusHk
@@ -328,16 +328,16 @@ theorem weakCoarse_raw_energy (S : WeakRawSetting R) (hreg : S.CoeffRegular)
       (fun _ _ => 0) (fun _ _ => 0) (Uhi (i - 1)) (Whi (i - 1)))
     (t : ℝ) (ht : t ∈ Set.Icc a b) :
     ENNReal.ofReal (massNormSq (ρ * S.D.eps (i - 1))
-        (fun v : CompIn (S.stage (i - 1)).comps => weakMass S.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (S.stage (i - 1)).comps => weakMass S.D A.Nw A.Jw A.η₀ v.val)
         (fun v => (Uhi (i - 1) v t).val)) +
       ENNReal.ofReal (S.D.κ S.M / 2) *
         ∫⁻ τ in Set.Icc a b,
           ENNReal.ofReal (massGradNormSq (ρ * S.D.eps (i - 1))
-            (fun v : CompIn (S.stage (i - 1)).comps => weakMass S.D A.Nw A.Jw A.η₀ v.1)
+            (fun v : CompIn (S.stage (i - 1)).comps => weakMass S.D A.Nw A.Jw A.η₀ v.val)
             (fun v => (Whi (i - 1) v τ).val)) ≤
     ENNReal.ofReal (weakRawPassageConst ρ R *
       massNormSq (ρ * S.D.eps (i - 1))
-        (fun v : CompIn (S.stage (i - 1)).comps => weakMass S.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (S.stage (i - 1)).comps => weakMass S.D A.Nw A.Jw A.η₀ v.val)
         (fun v => (weakStageTrace S m i (Uhi i) a v).val)) := by
   classical
   have hL : S.M ≤ i - 1 := by omega
@@ -364,7 +364,7 @@ theorem weakCoarse_raw_energy (S : WeakRawSetting R) (hreg : S.CoeffRegular)
       Integrable (fun τ => gradFactorialNormSq (ρ * S.D.eps (i - 1))
         (Whi (i - 1) v τ).val) (volume.restrict (Set.Icc a b)) := fun v =>
     CycleComparison.Coarse.integrable_gradFactorialNormSq_torus (hs.2.1 v)
-  have hπ := fun v : CompIn (S.stage (i - 1)).comps => S.mass_pos v.1
+  have hπ := fun v : CompIn (S.stage (i - 1)).comps => S.mass_pos v.val
   simp only [massNormSq, massGradNormSq]
   exact ofReal_energy_le (by have := S.kappa_pos; positivity)
     (integrable_finsetSum _ fun v _ => (hgi v).const_mul _)
@@ -383,16 +383,16 @@ theorem weakCoarse_passage_energy (hcommon : WeakPassageCommonOK plan)
     (hpass : WeakStagePassage (weakPassageRawSetting c) K m Uhi Whi i)
     (t : ℝ) (ht : t ∈ Set.Icc (K.tq i) (K.a + A.T₀)) :
     ENNReal.ofReal (massNormSq (plan.radius R * c.D.eps (i - 1))
-        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (fun v => (Uhi (i - 1) v t).val)) +
       ENNReal.ofReal (c.D.κ c.M / 2) *
         ∫⁻ τ in Set.Icc (K.tq i) (K.a + A.T₀),
           ENNReal.ofReal (massGradNormSq (plan.radius R * c.D.eps (i - 1))
-            (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+            (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
             (fun v => (Whi (i - 1) v τ).val)) ≤
     ENNReal.ofReal (weakRawPassageConst (plan.radius R) R *
       massNormSq (plan.radius R * c.D.eps (i - 1))
-        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (fun v => (weakStageTrace (weakPassageRawSetting c) m i (Uhi i) (K.tq i) v).val)) := by
   have hok' := hok
   obtain ⟨hrad2048, hfl⟩ := hok
@@ -555,11 +555,11 @@ theorem weakCoarse_sup_bound {plan : WeakPassagePlan}
         truncateTorusHk (Nat.zero_le R.Kw) (r.Ur i v t'))
     (hwin : r.tq (i + 1) ≤ r.tq i) (hit : r.tq i ≤ r.a + A.T₀) (Φ : ℝ)
     (hΦ : ∀ t ∈ Set.Icc (r.tq (i + 1)) (r.a + A.T₀),
-          weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1)
+          weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1)
             (fun v => truncateTorusHk (Nat.zero_le R.Kw) (r.Ur i v t)) ≤ Φ) :
     (⨆ t' ∈ Set.Icc (r.tq (i + 1)) (r.tq i),
       ENNReal.ofReal (massNormSq 1
-        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (fun v => (truncateTorusHk (Nat.zero_le _) (Uhi i v t')).val))) ≤
       ENNReal.ofReal (Φ ^ 2) := by
   have hΦ0 : 0 ≤ Φ := by
@@ -569,10 +569,10 @@ theorem weakCoarse_sup_bound {plan : WeakPassagePlan}
   have htime : t' ∈ Set.Icc (r.tq (i + 1)) (r.a + A.T₀) := ⟨ht'.1, ht'.2.trans hit⟩
   have h1 := hΦ t' htime
   have h2 : weightedNorm (hr := ScalarH) 1
-        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1)
+        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1)
         (fun v => truncateTorusHk (Nat.zero_le R.Kw) (r.Ur i v t')) =
       Real.sqrt (massNormSq 1
-        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (fun v => (truncateTorusHk (Nat.zero_le _) (Uhi i v t')).val)) := by
     simp only [weightedNorm, one_pow, div_one]
     apply congrArg Real.sqrt
@@ -598,13 +598,13 @@ theorem weakCoarse_quiet_apply {plan : WeakPassagePlan} (hcommon : WeakPassageCo
       truncateTorusHk (Nat.zero_le (weakReductionReserve R m v.val)) (Uhi i v t') =
         truncateTorusHk (Nat.zero_le R.Kw) (r.Ur i v t')) :
     ENNReal.ofReal (massNormSq (plan.radius R * c.D.eps (i - 1))
-        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (fun v => (weakStageTrace (weakPassageRawSetting c) m i (Uhi i) (r.tq i) v).val)) ≤
       ENNReal.ofReal ((max 1 ((weakQuietCoefficientPlan weakCoarseQuietSeed).traceC
         (weakEntryLiftRequest R m))) ^ 2) *
       ⨆ t' ∈ Set.Icc (r.tq (i + 1)) (r.tq i),
         ENNReal.ofReal (massNormSq 1
-          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun v => (truncateTorusHk (Nat.zero_le _) (Uhi i v t')).val)) := by
   obtain ⟨hb, hmo, hl, hradius⟩ := hfit
   have hspec := weak_quiet_joint_spec weakQuietBasePlan weakQuietBasePrices (fun _ => le_rfl)
@@ -651,18 +651,18 @@ theorem weakCoarse_trace_bound {plan : WeakPassagePlan} (hcommon : WeakPassageCo
     (Uhi : ∀ i, WeakStageFamily (weakPassageRawSetting c) m i)
     (hvr : ∀ v : CompIn (c.stage (c.M + A.Jw)).comps,
         ∀ t ∈ Set.Icc (r.tq (c.M + A.Jw + 1)) (r.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (c.M + A.Jw) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (c.M + A.Jw) v t) =
           r.Ur (c.M + A.Jw) v t)
     (hval : ∀ i, c.M < i → i ≤ c.M + A.Jw → ∀ v : CompIn (c.stage (i - 1)).comps,
         ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) =
           r.Ur (i - 1) v t)
     (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (Φ : ℝ)
     (hΦ : ∀ t ∈ Set.Icc (r.tq (i + 1)) (r.a + A.T₀),
-          weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1)
+          weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1)
             (fun v => truncateTorusHk (Nat.zero_le R.Kw) (r.Ur i v t)) ≤ Φ) :
     ENNReal.ofReal (massNormSq (plan.radius R * c.D.eps (i - 1))
-        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (fun v => (weakStageTrace (weakPassageRawSetting c) m i (Uhi i) (r.tq i) v).val)) ≤
       ENNReal.ofReal ((max 1 ((weakQuietCoefficientPlan weakCoarseQuietSeed).traceC
         (weakEntryLiftRequest R m))) ^ 2 * Φ ^ 2) := by
@@ -740,28 +740,28 @@ def WeakCoarseRawFrontierAt (plan : WeakPassagePlan) {B : WeakCoefficientBase}
         WeakStagePassage (weakPassageRawSetting c) (weakPassageRawClock r) m Uhi Whi i) →
       (∀ v : CompIn (c.stage (c.M + A.Jw)).comps,
         ∀ t ∈ Set.Icc (r.tq (c.M + A.Jw + 1)) (r.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (c.M + A.Jw) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (c.M + A.Jw) v t) =
           r.Ur (c.M + A.Jw) v t) →
       (∀ i, c.M < i → i ≤ c.M + A.Jw → ∀ v : CompIn (c.stage (i - 1)).comps,
         ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
-          truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
+          truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) =
             r.Ur (i - 1) v t) →
       ∀ i, c.M < i → i ≤ c.M + A.Jw → ∀ Φ : ℝ,
         (∀ t ∈ Set.Icc (r.tq (i + 1)) (r.a + A.T₀),
-          weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1)
+          weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1)
             (fun v => truncateTorusHk (Nat.zero_le R.Kw) (r.Ur i v t)) ≤ Φ) →
         ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
           ENNReal.ofReal (∑ v : CompIn (c.stage (i - 1)).comps,
-              if (compWord i v.1).length = A.Rw then
-                (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.1))⁻¹ *
+              if (compWord i v.val).length = A.Rw then
+                (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.val))⁻¹ *
                   ((c.D.eps (i - 1) ^ A.η₀) ^ A.Rw) ^ 2 *
                   factorialNormSq (plan.radius R * c.D.eps (i - 1)) (Uhi (i - 1) v t).val
               else 0) +
             ENNReal.ofReal (c.D.κ c.M / 2) *
               ∫⁻ τ in Set.Icc (r.tq i) (r.a + A.T₀),
                 ENNReal.ofReal (∑ v : CompIn (c.stage (i - 1)).comps,
-                  if (compWord i v.1).length = A.Rw then
-                    (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.1))⁻¹ *
+                  if (compWord i v.val).length = A.Rw then
+                    (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.val))⁻¹ *
                       ((c.D.eps (i - 1) ^ A.η₀) ^ A.Rw) ^ 2 *
                       gradFactorialNormSq (plan.radius R * c.D.eps (i - 1)) (Whi (i - 1) v τ).val
                   else 0) ≤
@@ -782,12 +782,12 @@ def WeakCoarseReadoutEnergyBody (plan : WeakPassagePlan)
       ContinuousOn (fun p : ℝ × Vec 2 => orderedDerivative w (h.aU p.1 v') p.2)
         (Set.Icc (r.tq i) (r.a + A.T₀) ×ˢ Set.univ)) ∧
     classicalStrongEnergy (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M)
-        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (Set.Icc (r.tq i) (r.a + A.T₀)) (kOf R)
         (weakResidualReadout i A.η₀ (c.stage i) (c.stage (i - 1)) h.aU) ≤
       ENNReal.ofReal (C * h.Φ) ∧
     classicalStrongEnergy (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M)
-        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (Set.Icc (r.tq i) (r.a + A.T₀)) (kOf R)
         (fun t x v => weakFrontierField i A.Rw A.η₀ (c.stage i) (c.stage (i - 1)) (h.aU t) v x) ≤
       ENNReal.ofReal (C * c.D.eps c.M ^ (2 * weakAStar B.α B.q * A.Rw) * h.Φ)

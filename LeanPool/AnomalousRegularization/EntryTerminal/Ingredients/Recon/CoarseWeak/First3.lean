@@ -116,7 +116,7 @@ theorem fs_algebra_of_steps' (SS : FSStepStrain') (SD : FSStepDiagShift') : FSSt
   have hT := CovFluxReg.menuTemporalFlux_contDiff P Mn G G' depth CcT hin K hK g t hgt v
   -- the diagonal field and its regularity
   set Hc := menuCovPrimitive D Mn G.level t with hHc
-  set a' : ℝ → Vec 2 → ∀ w : CompIn G.comps, hr w.1.root := fun s y w =>
+  set a' : ℝ → Vec 2 → ∀ w : CompIn G.comps, hr w.val.root := fun s y w =>
     covPolyP (menuCovPrimitive D Mn G.level s) Mn.p (fun y' => g s y' w) y with ha'
   have hreg : ∀ w, ContDiff ℝ ((Mn.N + Dm : ℕ) : ℕ∞) (fun y => a' t y w) := fun w =>
     CovFluxReg.covPolyP_contDiff Hc Mn.p (Mn.N + Dm)
@@ -329,7 +329,7 @@ def FSDiagJetR' : Prop :=
 theorem fsDiagTerm_of_steps' (S : FSDiagSmooth') (JL : FSDiagJetL') (JR : FSDiagJetR') :
     FSDiagTerm' := by
   intro hr _ _ _ _ _ _ D Dm b j₀ P Mn G G' depth CcT hin W p t hp x a ha v ℓ x' j n h2 hn k hk hc
-  have hex : ∀ w : CompIn G.comps, ∃ Tw : Vec 2 → hr w.1.root, ContDiff ℝ (⊤ : ℕ∞) Tw ∧
+  have hex : ∀ w : CompIn G.comps, ∃ Tw : Vec 2 → hr w.val.root, ContDiff ℝ (⊤ : ℕ∞) Tw ∧
       ∀ (r : ℕ) (I : DerivativeWord2 r), r ≤ Mn.N + Dm →
         orderedDerivative I Tw (x + x') = orderedDerivative I (fun y => a t y w) (x + x') :=
     fun w => smoothJetRealization (Mn.N + Dm) (fun y => a t y w) (by exact_mod_cast ha w) (x + x')
@@ -605,9 +605,9 @@ theorem fsStepPiola_of_lemmas' (PA : FSPiolaOperator') (PB : FSPiolaConstant') :
       transportedCoeff (chartInvJacobian ψ) Dγ B (d - 1) A x κ * orderedDerivative A f x) Dγ Dm
     hdeg ?_ ?_]
   · have hmat : ⇑((G'.fam.piece p).material t) =
-        fun y => D.flowOf (G'.level - 1) t y (D.slotAnchor G'.level p.1) :=
+        fun y => D.flowOf (G'.level - 1) t y (D.slotAnchor G'.level p.val) :=
       (hnat.1 p).2.2.2.2 t
-    have hsymm : ψ = fun x' => D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.1) x' t :=
+    have hsymm : ψ = fun x' => D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.val) x' t :=
       tc_material_symm hnat p t
     have hχ : ContDiff ℝ (⊤ : ℕ∞) ⇑((G'.fam.piece p).material t) := by
       rw [hmat]; exact Providers.QuietAtlas.flowOf_contDiff D _ _ _
@@ -636,8 +636,8 @@ theorem fsStepPiola_of_lemmas' (PA : FSPiolaOperator') (PB : FSPiolaConstant') :
     refine Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun I _ =>
       Finset.sum_congr rfl fun i _ => ?_
     have hB' : B d I = fluxCoeff (fsLabelOp Mn G G' W.Cc0 p t x) d I 0 := by
-      have hadm' : IsAdmissibleChain D b j₀ G'.level p.1
-          (RealChain.recenter D (G'.actual p).1 (((G'.fam.piece p).material t).symm x)) := hadm
+      have hadm' : IsAdmissibleChain D b j₀ G'.level p.val
+          (RealChain.recenter D (G'.actual p).val (((G'.fam.piece p).material t).symm x)) := hadm
       simp only [hB, fsPieceArray', hadm', ↓reduceIte]
       rfl
     have hod : orderedDerivative I (fun y => f (((G'.fam.piece p).material t) (ψ x + y))) 0 =
@@ -715,11 +715,11 @@ theorem fs_strain_of_pos' {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr
     {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
     (hin : FirstSourceInput P Mn G G' depth CcT) (hα : 0 < D.α) (hq : 1 < D.q)
     (p : OddSlot) (t : ℝ) (hp : G'.fam.weight p t ≠ 0) (Y : Vec 2) :
-    contextStrain D (G.level - 1) p.val t ((G'.actual p).1.recenter D Y)
+    contextStrain D (G.level - 1) p.val t ((G'.actual p).val.recenter D Y)
           ((D.eps (G.level - 1))⁻¹ • Y) =
         jacMatrix (streamVel (D.Φ (G.level - 1)) t)
-          (((((G'.actual p).1.recenter D Y).geom D).1 t Y
-            (((G'.actual p).1.recenter D Y).geom D).2.2)) := by
+          (((((G'.actual p).val.recenter D Y).geom D).1 t Y
+            (((G'.actual p).val.recenter D Y).geom D).2.2)) := by
   have hsucc := hin.successor
   have hnat : G'.IsNatural Mn.M := hsucc.2.2.2.1
   have hL : G'.level = G.level - 1 := hsucc.2.1
@@ -904,7 +904,7 @@ theorem fsDiagSmooth' : FSDiagSmooth' := by
   obtain ⟨h1, hj0, hL'⟩ := fsAlg_level_pos hin
   have hL : G.level = G'.level + 1 := by have := hi.level; omega
   have hnat : G'.IsNatural Mn.M := hin.successor.2.2.2.1
-  have hcp : ocCutoff D.α D.q D.Λ G'.level p.1 t ≠ 0 := by rw [← hnat.2.1 p t]; exact hp
+  have hcp : ocCutoff D.α D.q D.Λ G'.level p.val t ≠ 0 := by rw [← hnat.2.1 p t]; exact hp
   have hcc := EntryWeakProofs.weakData_cellScaleSq_pos D hi.base hi.profile hi.band G.level
   have hκ : 0 < D.κ (G.level - 1) := by
     have hh := EntryWeakProofs.weakData_kap_pos D hi.base hi.profile hi.band (G.level - 1)
@@ -915,13 +915,14 @@ theorem fsDiagSmooth' : FSDiagSmooth' := by
       (Construction.Stream.ocTauPP_pos hi.base)))).ne'
   have hctx := fsAlg_ctx_native hin p t x
   have hsymm : ((G'.fam.piece p).material t).symm x =
-      D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.1) x t :=
+      D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.val) x t :=
     congrFun (tc_material_symm hnat p t) x
   have hxY : D.flowOf (G'.level - 1) t
-      (D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.1) x t) (D.slotAnchor G'.level p.1) = x :=
+      (D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.val) x t)
+      (D.slotAnchor G'.level p.val) = x :=
     flowOf_inv D _ t _ x
   have key := fsd_child_push hi.base hi.profile hin.stream hi.bandwidth hin.start hL h1 hj0 hcc
-    W.diag hρ p.2 hk hcp hc (D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.1) x t) n
+    W.diag hρ p.property hk hcp hc (D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.val) x t) n
     (fun y => ℓ (T y v)) x'
   rw [hxY] at key
   unfold fsDiagLhs'

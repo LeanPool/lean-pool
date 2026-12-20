@@ -293,8 +293,8 @@ theorem Case.setting (x : Case plan R) {k : ℤ} (hk : Odd k)
     {Lr : ℕ} (Pw : WeakPositiveParameters A.Nw (weakH A) (Lr + 3))
     (hfl : WeakOrderFloors A 0 Pw)
     (S : WeakPositiveSlot Pw x.i (x.c.stage x.i)
-      (fun v => weakMass x.c.D A.Nw A.Jw A.η₀ v.1) ⟨k, hk⟩) :
-    IsLiftSetting (x.data k) (fun v => weakMass x.c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v => weakMass x.c.D A.Nw A.Jw A.η₀ v.val) ⟨k, hk⟩) :
+    IsLiftSetting (x.data k) (fun v => weakMass x.c.D A.Nw A.Jw A.η₀ v.val)
       (x.left k) (x.right k) (x.c.D.eps x.i) (x.c.D.kap x.i) (x.c.D.kap (x.i - 1))
       x.length (x.c.D.eps (x.i - 1)) (x.c.D.eps x.i / Real.sqrt (x.c.D.kap x.i))
       (ocDStar x.c.D.q x.c.D.Λ x.i (x.c.D.kap x.i) (x.c.D.kap (x.i - 1)))
@@ -305,7 +305,7 @@ theorem Case.setting (x : Case plan R) {k : ℤ} (hk : Odd k)
       (weakSettingQs A 0) (weakSettingQf A 0) Pw.CG Pw.Cw Pw.Cj S.price Pw.S := by
   classical
   have hset := weakSlot_cappedSetting A 0 Pw hfl x.i (x.c.stage x.i)
-    (fun v => weakMass x.c.D A.Nw A.Jw A.η₀ v.1) ⟨k, hk⟩ S
+    (fun v => weakMass x.c.D A.Nw A.Jw A.η₀ v.val) ⟨k, hk⟩ S
   have hD : S.cap ≤ weakDw A := S.cap_le.trans hfl.2.2.ge
   have hcell : x.clock = x.c.D.cellScaleSq x.i :=
     weakWindow_cellTime x.c x.i x.lower hκ
@@ -396,7 +396,7 @@ theorem Case.coefficients_of_slotLift (x : Case plan R) {k : ℤ} (hk : Odd k)
     {Lr : ℕ} (Pw : WeakPositiveParameters A.Nw (weakH A) (Lr + 3))
     (hfl : WeakOrderFloors A 0 Pw)
     (S : WeakPositiveSlot Pw x.i (x.c.stage x.i)
-      (fun v => weakMass x.c.D A.Nw A.Jw A.η₀ v.1) ⟨k, hk⟩) :
+      (fun v => weakMass x.c.D A.Nw A.Jw A.η₀ v.val) ⟨k, hk⟩) :
     (∀ n, 2 ≤ n → n ≤ A.Nw + x.cap →
       ∀ a₀ : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root,
         ContDiff ℝ (⊤ : ℕ∞) a₀ → ∀ s ∈ Set.Icc (x.left k) (x.right k), ∀ X,
@@ -481,7 +481,7 @@ theorem Case.pulseFlux_eq_of_slotLift (x : Case plan R) {k : ℤ} (hk : k ∈ x.
     {Lr : ℕ} (Pw : WeakPositiveParameters A.Nw (weakH A) (Lr + 3))
     (hfl : WeakOrderFloors A 0 Pw)
     (S : WeakPositiveSlot Pw x.i (x.c.stage x.i)
-      (fun v => weakMass x.c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v => weakMass x.c.D A.Nw A.Jw A.η₀ v.val)
       ⟨k, CycleComparison.LiftSetting.obsPulse_odd hk⟩)
     (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) (t : ℝ) (ht : t ∈ x.interval)
@@ -889,7 +889,7 @@ theorem Case.pathSetting (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     · exact GoodField.zero.congr fun X z => by simp only [stageDat, hd, ite_false, Pi.zero_apply]
   · intro h _hh π
     have hl := x.pathSequenceOn π k hk ctx
-    have hctxval : ctx.1 = nativeChain (x.c.stage x.i).level k := rfl
+    have hctxval : ctx.val = nativeChain (x.c.stage x.i).level k := rfl
     rw [heps, hctxval, x.nativeLadder_univ k hk hj] at hl
     simpa only [Case.pathData, Case.nativePaths, Case.native, ctx, heps, hlevel, Case.left,
       Case.right, weakSlotLeft, weakSlotRight] using liftSequence_of_on_univ _ _ _ _ _ _ _ _ hl
@@ -942,7 +942,7 @@ theorem Case.eddyRecenter (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
   let Cc := x.witness.Cc0 k ch
   let Cc' := x.witness.Cc0 k (ch.recenter x.c.D y)
   have hch : IsAdmissibleChain x.c.D A.bw x.c.j₀ G.level k ch :=
-    (x.native k hk hj).2
+    (x.native k hk hj).property
   have hchy := native_shift_admissible x k hk hj y
   obtain ⟨hΛ0, _, hζ, hband⟩ := Comparison.weakPassageInstance_base x.c
   have hΛ : 1 ≤ x.c.D.Λ := by omega
@@ -1000,7 +1000,7 @@ theorem Case.sourceRecenter (hcommon : WeakPassageCommonOK plan) (x : Case plan 
       s.fluxOp x.length (x.witness.Cc s) x.witness.Cc0 k t
         (nativeChain (x.c.stage x.i).level k) f y := by
   have hch : IsAdmissibleChain x.c.D A.bw x.c.j₀ (x.c.stage x.i).level k
-      (nativeChain (x.c.stage x.i).level k) := (x.native k hk hj).2
+      (nativeChain (x.c.stage x.i).level k) := (x.native k hk hj).property
   have hchy := native_shift_admissible x k hk hj y
   have heps : x.c.D.eps ((x.c.stage x.i).level - 1) = x.length := by
     rw [(cd_stage_inv x.c x.i x.lower x.upper).1]
@@ -1156,7 +1156,7 @@ theorem Case.nativePositiveMean (hcommon : WeakPassageCommonOK plan) (x : Case p
   have heps : x.c.D.eps ((x.c.stage x.i).level - 1) = x.length := by
     rw [(cd_stage_inv x.c x.i x.lower x.upper).1]
   have hp := hl_cellMean_core (hr := ScalarH) (G := G) x.length (x.input.CcR x.i) k hk
-    (x.native k hk hj).2 g (x.nativePaths k hk hj) τ a n X j v ℓ
+    (x.native k hk hj).property g (x.nativePaths k hk hj) τ a n X j v ℓ
     (fun v' ℓ' z => by
       have hp := x.nativePointFlux hcommon k hk hj hX hZ g hg τ hτ a ha n X z j v' ℓ'
       simp only [Case.pathData, Case.native, G, weakMean_window_level,

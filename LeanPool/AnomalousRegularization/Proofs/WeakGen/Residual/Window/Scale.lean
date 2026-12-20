@@ -40,9 +40,9 @@ open scoped Classical in
 def WeakParentSettingAssemblyUniformAtStatement : Prop :=
   WeakParentUniformFactAtStatement (fun {_B} _R => (ℕ → ℝ) × (ℕ → ℝ))
     (fun {_B} R g {_sX _sZ} C => ∀ (c : {c : ℝ // 1 ≤ c}) (Cj : ℕ → ℕ → ℝ) (S : {S : ℝ // 0 ≤ S}),
-      let P := weakParentParameters R g.1 g.2 Cj S.1 c.1 S.2 c.2
+      let P := weakParentParameters R g.1 g.2 Cj S.val c.val S.property c.property
       WeakPositiveGeometry P C.i C.G → WeakParentNativeFacts C Cj →
-      HasRealSchurBudget (weakParentPrice C) S.1 →
+      HasRealSchurBudget (weakParentPrice C) S.val →
       ∃ pk : ∀ slot, WeakPositiveSlot P C.i C.G (weakParentMass C) slot,
         ∀ slot, (pk slot).price = weakParentPrice C)
 
@@ -104,14 +104,14 @@ theorem weak_parent_setting_selector_uniform_at :
       intro d
       rw [hz]
     have hsource : IsScaledJetEnvelope (weakParentMass C) Q.edge (Set.Icc a b)
-        (ρ / C.D.eps (C.i - 1)) Cj qsEmpty qf (weakParentPrice C) S.1 := by
+        (ρ / C.D.eps (C.i - 1)) Cj qsEmpty qf (weakParentPrice C) S.val := by
       refine ⟨hS.nonneg, hS.row_sum, hS.col_sum, ?_⟩
       intro v u r _ q _
       simp only [hz, List.map_nil, List.sum_nil, Finset.sum_const_zero, mul_zero]
       exact zero_le
     have hsetting := native_lift_setting_of_fiber_facts C.D C.i hi hΛ hζ hgeom.band
       slot ρ hρ hcell hlam Q rfl rfl rfl (weakParentMass C) hn.mass_pos
-      H R.N K k k R.hN (le_refl 2) CG Cw Cj (weakParentPrice C) S.1
+      H R.N K k k R.hN (le_refl 2) CG Cw Cj (weakParentPrice C) S.val
       hg.2 (fun r hr => hg.1 r (hr.trans hres.1)) hw hdepth
       (fun v u d γ hγ => by rw [hz] at hγ; contradiction)
       (fun v u d γ hγ => by rw [hz] at hγ; contradiction)
@@ -123,7 +123,7 @@ theorem weak_parent_setting_selector_uniform_at :
       (ocDStar C.D.q C.D.Λ C.i (C.D.kap C.i) (C.D.kap (C.i - 1)) / ρ)
       (ρ / C.D.eps (C.i - 1)) (pulseParallel slot.val)
       (pulseShearProfile C.D.α C.D.q C.D.Λ C.i C.D.ζ (C.D.kap C.i) slot.val)
-      qsEmpty qf (weakParentPrice C) S.1 hsetting
+      qsEmpty qf (weakParentPrice C) S.val hsetting
     let Cc := Classical.choose hex
     have hc := Classical.choose_spec hex
     refine ⟨{
@@ -183,14 +183,14 @@ theorem weak_parent_setting_selector_uniform_at :
       restrictSource_depth _ hKD _ (windowEdges_depth a b raw.edge
         (liftEdges_depth _ _ _ (chartedFiber_depth C.G.fam slot (C.G.actual slot) hn.depth)))
     have hsource : IsScaledJetEnvelope (weakParentMass C) Q.edge (Set.Icc a b)
-        (ρ / C.D.eps (C.i - 1)) Cj qs qf (weakParentPrice C) S.1 := by
+        (ρ / C.D.eps (C.i - 1)) Cj qs qf (weakParentPrice C) S.val := by
       have he := restrictSource_scaled_envelope (weakParentCap R) hKD
         (windowEdges a b raw.edge) hzClip (weakParentMass C) (Set.Icc a b) 1 Cj
-        qs qf (weakParentPrice C) S.1 (hn.source S.1 hS slot)
+        qs qf (weakParentPrice C) S.val (hn.source S.val hS slot)
       simpa only [Q, restrictLiftData, ρ, div_self hρ.ne'] using he
     have hsetting := native_lift_setting_of_fiber_facts C.D C.i hi hΛ hζ hgeom.band
       slot ρ hρ hcell hlam Q rfl rfl rfl (weakParentMass C) hn.mass_pos
-      H R.N K k k R.hN (le_max_left _ _) CG Cw Cj (weakParentPrice C) S.1
+      H R.N K k k R.hN (le_max_left _ _) CG Cw Cj (weakParentPrice C) S.val
       hg.2 hg.1 hw hdepth
       (fun v u d γ hγ => hn.transverse slot v u (degreeRangeInclusion _ _ hKD d) γ hγ)
       (fun v u d γ hγ => hn.measurable slot v u (degreeRangeInclusion _ _ hKD d) γ hγ)
@@ -255,8 +255,8 @@ def WeakPlateauParentSettingUniformAt : Prop :=
     ∀ i, M < i → i ≤ M + Jw →
       WeakPositiveGeometry P i (stage i) ∧
       ∃ pk : ∀ slot : OddSlot, WeakPositiveSlot P i (stage i)
-        (fun v => weakMass D Nw Jw η₀ v.1) slot,
-        ∀ slot, (pk slot).price = recordMajorant (fun v => weakMass D Nw Jw η₀ v.1) (stage i).fam
+        (fun v => weakMass D Nw Jw η₀ v.val) slot,
+        ∀ slot, (pk slot).price = recordMajorant (fun v => weakMass D Nw Jw η₀ v.val) (stage i).fam
 
 
 open scoped Classical in
@@ -276,7 +276,7 @@ theorem weak_plateau_parent_setting_uniform_at : WeakPlateauParentSettingUniform
   obtain ⟨Cj, hn⟩ := hn R (by change Λn ≤ Λ; omega) sX sZ
   obtain ⟨S, hm⟩ := hm R (by change Λm ≤ Λ; omega) sX sZ
   obtain ⟨g, ha⟩ := ha R (by change Λa ≤ Λ; omega) sX sZ
-  let P := weakParentParameters R g.1 g.2 Cj S.1 c.1 S.2 c.2
+  let P := weakParentParameters R g.1 g.2 Cj S.val c.val S.property c.property
   refine ⟨P, rfl, rfl, rfl, ?_⟩
   intro j₀ hcarrier
   obtain ⟨Mg, hg⟩ := hg j₀
@@ -599,7 +599,7 @@ def WeakSettingBody (h : WeakComparisonInput r i) (k₀ : ℕ) (qs qf : ℕ) (CG
     (Ca Sb Cg : ℝ)
     (bM : CompIn (c.stage i).comps → CompIn (c.stage i).comps → ℝ) : Prop :=
   (∀ k ∈ ocObsPulses c.D.α c.D.q c.D.Λ i (r.tq i) (r.tq i + wTobs c r i),
-    IsLiftSetting (wLiftData c i hi hit k) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+    IsLiftSetting (wLiftData c i hi hit k) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (wSeqStart c r i k) (wSeqEnd c r i k) (ocEpsilon c.D.q c.D.Λ i) (c.D.κ c.M) (c.D.κ c.M)
       (ocEpsilon c.D.q c.D.Λ (i - 1)) (ocEpsilon c.D.q c.D.Λ (i - 1))
       (ocEll c.D.q c.D.Λ i (c.D.κ c.M)) (ocDStar c.D.q c.D.Λ i (c.D.κ c.M) (c.D.κ c.M))
@@ -611,7 +611,7 @@ def WeakSettingBody (h : WeakComparisonInput r i) (k₀ : ℕ) (qs qf : ℕ) (CG
   ∀ k ∈ ocObsPulses c.D.α c.D.q c.D.Λ i (r.tq i) (r.tq i + wTobs c r i), ∀ hh, hh ≤ weakH A →
     ∀ n, 1 ≤ n → n ≤ A.Nw → ∀ m'', 1 ≤ m'' → m'' ≤ n →
       ∀ j, j ≤ weakAcl + 2 + weakKmax A k₀ →
-      schurEnergyJet (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      schurEnergyJet (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (Set.Icc (wSeqStart c r i k) (wSeqEnd c r i k)) (weakLlift A k₀) j (h.CcR i k hh n m'') ≤
         ENNReal.ofReal (Cg * Sb ^ hh *
           (ocEpsilon c.D.q c.D.Λ (i - 1) / ocEpsilon c.D.q c.D.Λ (i - 1)) ^ (n - m'' + j))
@@ -655,14 +655,14 @@ def WeakCoarseBody (h : WeakComparisonInput r i)
     (f0 : ∀ v : CompIn (c.stage i).comps,
       TorusHk (kc + (Jc + weakH A + 3) * ((A.Nw + weakDw A) + 8 * pc + 4)) (ScalarH v.val.root))
     (W : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (kc + 1 + (A.Nw + weakDw A)) (ScalarH
-      v.1.root))
+      v.val.root))
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
       TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (aRep : ℝ → Vec 2 → ∀ v : CompIn (c.stage i).comps, ScalarH v.val.root) : Prop :=
   IsCoarseSetting (r.tq i) (r.tq i + wTobs c r i) (wRhoC c i) (c.D.κ c.M) aC B₀C lamC
     (streamVel (c.D.Φ (i - 1))) (A.Nw + weakDw A) (weakH A) pc Jc kc
     ((A.Nw + weakDw A) + 8 * pc + 4) (kc + (Jc + weakH A + 3) * ((A.Nw + weakDw A) + 8 * pc + 4))
-    (wJm c) AD CE (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) Aedge Cstar Θc ∧
+    (wJm c) AD CE (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) Aedge Cstar Θc ∧
   IsCoarseDefect (r.tq i) (r.tq i + wTobs c r i) (c.D.κ c.M) (streamVel (c.D.Φ (i - 1)))
     (A.Nw + weakDw A) (weakH A) kc (kc + (Jc + weakH A + 3) * ((A.Nw + weakDw A) + 8 * pc + 4))
     AD CE (wJm c) f0 W Fc ∧

@@ -240,27 +240,27 @@ theorem rootFluxDefect_smooth (P : ProvParams) (seedK freshK : ℕ → KernelSpe
     ContDiff ℝ (n : ℕ) (fun x => rootFluxDefect P seedK freshK φ₀ G G' aZ v t x) ∧
       IsZ2Periodic (fun x => rootFluxDefect P seedK freshK φ₀ G G' aZ v t x) := by
   classical
-  have term : ∀ (u : CompIn G'.comps) (hu : u.1 ∈ G.comps) (γ : G'.fam.Γ v u) (d : ℕ), d ≤ Dm →
+  have term : ∀ (u : CompIn G'.comps) (hu : u.val ∈ G.comps) (γ : G'.fam.Γ v u) (d : ℕ), d ≤ Dm →
       ContDiff ℝ (n : ℕ) (fun x => G'.physCoeff v u γ d t x (WithLp.toLp 2
         fun word : DerivativeWord2 (d - 1) =>
-          orderedDerivative word (fun y => aZ t y ⟨u.1, hu⟩ -
+          orderedDerivative word (fun y => aZ t y ⟨u.val, hu⟩ -
             (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-              (fun y' => aZ t y' ⟨u.1, hu⟩) y) x)) ∧
+              (fun y' => aZ t y' ⟨u.val, hu⟩) y) x)) ∧
       IsZ2Periodic (fun x => G'.physCoeff v u γ d t x (WithLp.toLp 2
         fun word : DerivativeWord2 (d - 1) =>
-          orderedDerivative word (fun y => aZ t y ⟨u.1, hu⟩ -
+          orderedDerivative word (fun y => aZ t y ⟨u.val, hu⟩ -
             (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-              (fun y' => aZ t y' ⟨u.1, hu⟩) y) x)) := by
+              (fun y' => aZ t y' ⟨u.val, hu⟩) y) x)) := by
     intro u hu γ d hd
-    obtain ⟨h1, h2⟩ := haZ ⟨u.1, hu⟩
+    obtain ⟨h1, h2⟩ := haZ ⟨u.val, hu⟩
     have hK := AVRegularity.IterationPassage.Passage.regularKernel_contDiff_periodic hφs hφsupp
       (G'.kernelOf P seedK freshK v u γ) t h1 h2
-    have hDf : ContDiff ℝ ((n + Dm : ℕ) : ℕ∞) (fun y => aZ t y ⟨u.1, hu⟩ -
+    have hDf : ContDiff ℝ ((n + Dm : ℕ) : ℕ∞) (fun y => aZ t y ⟨u.val, hu⟩ -
         (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-          (fun y' => aZ t y' ⟨u.1, hu⟩) y) := h1.sub hK.1
-    have hDp : IsZ2Periodic (fun y => aZ t y ⟨u.1, hu⟩ -
+          (fun y' => aZ t y' ⟨u.val, hu⟩) y) := h1.sub hK.1
+    have hDp : IsZ2Periodic (fun y => aZ t y ⟨u.val, hu⟩ -
         (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-          (fun y' => aZ t y' ⟨u.1, hu⟩) y) := fun m x => by
+          (fun y' => aZ t y' ⟨u.val, hu⟩) y) := fun m x => by
       simp only [h2 m x, hK.2 m x]
     refine ⟨?_, ?_⟩
     · refine (hcoef v u γ d).1.clm_apply ?_
@@ -270,29 +270,29 @@ theorem rootFluxDefect_smooth (P : ProvParams) (seedK freshK : ℕ → KernelSpe
     · intro m x
       have e1 := (hcoef v u γ d).2 m x
       have e2 : ∀ word : DerivativeWord2 (d - 1), orderedDerivative word
-          (fun y => aZ t y ⟨u.1, hu⟩ - (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-            (fun y' => aZ t y' ⟨u.1, hu⟩) y) (x + latticeShift m) = orderedDerivative word
-          (fun y => aZ t y ⟨u.1, hu⟩ - (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-            (fun y' => aZ t y' ⟨u.1, hu⟩) y) x :=
+          (fun y => aZ t y ⟨u.val, hu⟩ - (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
+            (fun y' => aZ t y' ⟨u.val, hu⟩) y) (x + latticeShift m) = orderedDerivative word
+          (fun y => aZ t y ⟨u.val, hu⟩ - (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
+            (fun y' => aZ t y' ⟨u.val, hu⟩) y) x :=
         fun word => ChartTransport.isZ2Periodic_orderedDerivative word hDp m x
       simp only [e1, e2]
   constructor
   · unfold rootFluxDefect
     refine ContDiff.sum fun u _ => ?_
-    by_cases hu : u.1 ∈ G.comps
+    by_cases hu : u.val ∈ G.comps
     · simp only [hu, dite_true]
       refine ContDiff.sum fun γ _ => ?_
       refine ContDiff.sum fun d _ => ?_
-      exact (term u hu γ d.1 (Finset.mem_Icc.1 d.2).2).1
+      exact (term u hu γ d.val (Finset.mem_Icc.1 d.property).2).1
     · simp only [hu, dite_false]; exact contDiff_const
   · intro m x
     unfold rootFluxDefect
     refine Finset.sum_congr rfl fun u _ => ?_
-    by_cases hu : u.1 ∈ G.comps
+    by_cases hu : u.val ∈ G.comps
     · simp only [hu, dite_true]
       refine Finset.sum_congr rfl fun γ _ => ?_
       refine Finset.sum_congr rfl fun d _ => ?_
-      exact (term u hu γ d.1 (Finset.mem_Icc.1 d.2).2).2 m x
+      exact (term u hu γ d.val (Finset.mem_Icc.1 d.property).2).2 m x
     · simp only [hu, dite_false]
 
 end Generic
@@ -919,7 +919,7 @@ theorem reconFc_norm_integrable (kc : ℕ)
 theorem reconDensityAt_proof (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     ReconDensityAt c kc hW hf F1 F2 F3 := by
   intro hTR aC B₀C lamC AD CE Aedge Cstar Θc hlet hsm
   obtain ⟨P, -⟩ := hlet
@@ -995,7 +995,7 @@ variable (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread
 theorem reconTransferAt_proof (x : TermResAux c) (kc : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     ReconTransferAt c x kc hW hf F1 F2 F3 := by
   intro aC B₀C lamC AD CE Aedge Cstar Θc hlet hweak hjets hswap hmean v t ht ψ hψ hp
   obtain ⟨P, -⟩ := hlet

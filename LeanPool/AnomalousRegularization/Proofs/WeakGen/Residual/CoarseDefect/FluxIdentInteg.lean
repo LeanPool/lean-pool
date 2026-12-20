@@ -188,7 +188,7 @@ def cdInh (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i) (hit : i ≤
     (v' u' : CompIn (c.stage (i - 1)).comps) (d : ℕ) (s : ℝ) (x : Vec 2) :
     PiLp 2 (fun _ : DerivativeWord2 (d - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ) :=
   ∑ γ : (c.stage (i - 1)).fam.Γ v' u',
-    if cdIsInh (cdEdgeSource c i hi hit v' u' γ).1 then
+    if cdIsInh (cdEdgeSource c i hi hit v' u' γ).val then
       (c.stage (i - 1)).physCoeff v' u' γ d s x
     else 0
 
@@ -198,7 +198,7 @@ def cdEddy (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i) (hit : i �
     (v' u' : CompIn (c.stage (i - 1)).comps) (d : ℕ) (s : ℝ) (x : Vec 2) :
     PiLp 2 (fun _ : DerivativeWord2 (d - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ) :=
   ∑ γ : (c.stage (i - 1)).fam.Γ v' u',
-    if cdIsInh (cdEdgeSource c i hi hit v' u' γ).1 then 0
+    if cdIsInh (cdEdgeSource c i hi hit v' u' γ).val then 0
     else (c.stage (i - 1)).physCoeff v' u' γ d s x
 
 /-- **(P) parents**: the parent of a component of the stage `i - 1` is a component of the stage `i`
@@ -297,7 +297,7 @@ theorem cdCE_cp (hcommon : WeakPassageCommonOK plan) (c : WeakPassageInstance pl
   classical
   unfold cdCE
   refine cdCP_dite _ _ fun hh => cdCP_sum _ _ fun γ _ => ?_
-  by_cases hg : cdIsGrade r (cdEdgeSource c i hi hit ⟨v.val, hh.1⟩ ⟨u.val, hh.2⟩ γ).1
+  by_cases hg : cdIsGrade r (cdEdgeSource c i hi hit ⟨v.val, hh.1⟩ ⟨u.val, hh.2⟩ γ).val
   · simp only [hg, ite_true]; exact cd_physCoeff_cp hcommon c i hi hit _ _ γ d.val s
   · simp only [hg, ite_false]; exact ⟨continuous_const, fun _ _ => rfl⟩
 
@@ -541,8 +541,8 @@ theorem cdCoef_ce (hP : CdParentMem plan) (Dc : ℕ) (c : WeakPassageInstance pl
     (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (v : CompIn (c.stage i).comps) (s : ℝ)
     (x : Vec 2) (Z : ∀ _ : CompIn (c.stage (i - 1)).comps, ∀ d : ℕ, DerivativeWord2 (d - 1) → ℝ) :
     ∑ u' : CompIn (c.stage (i - 1)).comps, ∑ d : Finset.Icc 2 Dc,
-      (cdWeight c i u'.1 • ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw),
-        cdCE c Dc i hi hit r v ⟨compParent i u'.1, hP R c i hi hit u'⟩ d s x)
+      (cdWeight c i u'.val • ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw),
+        cdCE c Dc i hi hit r v ⟨compParent i u'.val, hP R c i hi hit u'⟩ d s x)
         (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) =
     ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw), ∑ u : CompIn (c.stage i).comps, ∑ d : Finset.Icc 2 Dc,
       cdCE c Dc i hi hit r v u d s x
@@ -564,13 +564,13 @@ theorem cdCoef_ce (hP : CdParentMem plan) (Dc : ℕ) (c : WeakPassageInstance pl
       ∑ u : CompIn (c.stage i).comps, cdLam c i u u' •
         cdCE c Dc i hi hit r v u d s x
           (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) =
-      cdWeight c i u'.1 • cdCE c Dc i hi hit r v ⟨compParent i u'.1, hP R c i hi hit u'⟩ d s x
+      cdWeight c i u'.val • cdCE c Dc i hi hit r v ⟨compParent i u'.val, hP R c i hi hit u'⟩ d s x
           (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) := by
     intro r u' d
-    rw [Finset.sum_eq_single (⟨compParent i u'.1, hP R c i hi hit u'⟩ : CompIn (c.stage i).comps)]
+    rw [Finset.sum_eq_single (⟨compParent i u'.val, hP R c i hi hit u'⟩ : CompIn (c.stage i).comps)]
     · simp [cdLam]
     · intro u _ hne
-      have : compParent i u'.1 ≠ u.val := fun h => hne (Subtype.ext h.symm)
+      have : compParent i u'.val ≠ u.val := fun h => hne (Subtype.ext h.symm)
       simp [cdLam, this]
     · intro h; exact absurd (Finset.mem_univ _) h
   calc _ = ∑ u' : CompIn (c.stage (i - 1)).comps, ∑ d : Finset.Icc 2 Dc,
@@ -692,7 +692,8 @@ theorem cd_weakTag_maxOrder {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 theorem cd_maxOrder_eq_degree (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (v u : CompIn (c.stage (i - 1)).comps)
     (γ : (c.stage (i - 1)).fam.Γ v u) :
-    ((c.stage (i - 1)).fam.identity v u γ).maxOrder = (cdEdgeSource c i hi hit v u γ).1.degree := by
+    ((c.stage (i - 1)).fam.identity v u γ).maxOrder =
+      (cdEdgeSource c i hi hit v u γ).val.degree := by
   have hex := (c.construction.2.2 i hi hit).1.2.2.2.2.2
   obtain ⟨idx, Cc, Cc0, -, -, -, hall⟩ := Classical.choose_spec hex
   have h1 := ((c.construction.2.2 i hi hit).2 v u γ).2
@@ -729,8 +730,8 @@ theorem cd_eddy_coeff_indep (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M
     (hit : i ≤ c.M + A.Jw) {v₁ u₁ v₂ u₂ : CompIn (c.stage (i - 1)).comps}
     (γ₁ : (c.stage (i - 1)).fam.Γ v₁ u₁) (γ₂ : (c.stage (i - 1)).fam.Γ v₂ u₂)
     (a b : CompIn (c.stage i).comps) (w₁ w₂ : List WordLetter) (n : ℕ)
-    (h₁ : (cdEdgeSource c i hi hit v₁ u₁ γ₁).1 = WeakSource.eddy a w₁ n)
-    (h₂ : (cdEdgeSource c i hi hit v₂ u₂ γ₂).1 = WeakSource.eddy b w₂ n) (d : ℕ) :
+    (h₁ : (cdEdgeSource c i hi hit v₁ u₁ γ₁).val = WeakSource.eddy a w₁ n)
+    (h₂ : (cdEdgeSource c i hi hit v₂ u₂ γ₂).val = WeakSource.eddy b w₂ n) (d : ℕ) :
     (c.stage (i - 1)).physCoeff v₁ u₁ γ₁ d = (c.stage (i - 1)).physCoeff v₂ u₂ γ₂ d := by
   have hex := (c.construction.2.2 i hi hit).1.2.2.2.2.2
   obtain ⟨idx, Cc, Cc0, -, -, -, hall⟩ := Classical.choose_spec hex
@@ -738,12 +739,12 @@ theorem cd_eddy_coeff_indep (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M
   have hm₂ := cd_maxOrder_eq_degree c i hi hit v₂ u₂ γ₂
   rw [h₁] at hm₁
   rw [h₂] at hm₂
-  have h₁' : (Classical.choose hex v₁ u₁ γ₁).1 = WeakSource.eddy a w₁ n := h₁
-  have h₂' : (Classical.choose hex v₂ u₂ γ₂).1 = WeakSource.eddy b w₂ n := h₂
+  have h₁' : (Classical.choose hex v₁ u₁ γ₁).val = WeakSource.eddy a w₁ n := h₁
+  have h₂' : (Classical.choose hex v₂ u₂ γ₂).val = WeakSource.eddy b w₂ n := h₂
   refine cd_physCoeff_congr (c.stage (i - 1)) γ₁ γ₂ (hm₁.trans hm₂.symm) ?_ ?_ d
   · rw [cd_edge_map c i hi hit, cd_edge_map c i hi hit]
-    have p₁ := (Classical.choose hex v₁ u₁ γ₁).2
-    have p₂ := (Classical.choose hex v₂ u₂ γ₂).2
+    have p₁ := (Classical.choose hex v₁ u₁ γ₁).property
+    have p₂ := (Classical.choose hex v₂ u₂ γ₂).property
     rw [h₁'] at p₁
     rw [h₂'] at p₂
     have ru₁ : u₁.val.root = a.val.root := by
@@ -792,7 +793,7 @@ theorem cdW_jet_lam_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
   filter_upwards [cdReadout_jet_ae c m K' hK i (fun _ => True) (fun v' => Uhi (i - 1) v' t) v
     hm' w] with x hx
   refine hx.trans (Finset.sum_congr rfl fun v' _ => ?_)
-  by_cases h : compParent i v'.1 = v.val <;> simp [cdLam, h]
+  by_cases h : compParent i v'.val = v.val <;> simp [cdLam, h]
 
 /-- The jets of `cdFrontier` are the weighted sums over the children of word length `R_w`. -/
 theorem cdFrontier_jet_lam_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
@@ -801,13 +802,13 @@ theorem cdFrontier_jet_lam_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
     (v : CompIn (c.stage i).comps) (t : ℝ) {m' : ℕ} (hm' : m' ≤ K') (w : DerivativeWord2 m') :
     torusJetOrder (cdFrontier c m K' hK i Uhi v t) m' w =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => ∑ v' : CompIn (c.stage (i - 1)).comps,
-        cdLam c i v v' * (if (compWord i v'.1).length = A.Rw then
+        cdLam c i v v' * (if (compWord i v'.val).length = A.Rw then
           torusJetOrder (Uhi (i - 1) v' t) m' w x else 0) := by
   classical
   filter_upwards [cdReadout_jet_ae c m K' hK i (fun w => (compWord i w).length = A.Rw)
     (fun v' => Uhi (i - 1) v' t) v hm' w] with x hx
   refine hx.trans (Finset.sum_congr rfl fun v' _ => ?_)
-  by_cases h : compParent i v'.1 = v.val <;> by_cases h2 : (compWord i v'.1).length = A.Rw <;>
+  by_cases h : compParent i v'.val = v.val <;> by_cases h2 : (compWord i v'.val).length = A.Rw <;>
     simp [cdLam, h, h2]
 end
 

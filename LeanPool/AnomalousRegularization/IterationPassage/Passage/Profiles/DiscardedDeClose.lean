@@ -173,8 +173,8 @@ theorem passageDiscardedProfiles_of (α s q : ℝ) (hα₀ : 0 < α) (hα₁ : �
   have hrρ : (freshK (m - 1)).width ≤ rhoEnh D kI.cr m := by
     rw [hrw]; exact mul_le_of_le_one_right hρ0.le hEσ
   have hπ' : ∀ v, 0 < (G'.retained m H J).mass law v := fun v =>
-    Buffer.birth_compMass_pos hqD hΛD128 law v.1
-  have hπ : ∀ v, 0 < G.mass law v := fun v => Buffer.birth_compMass_pos hqD hΛD128 law v.1
+    Buffer.birth_compMass_pos hqD hΛD128 law v.val
+  have hπ : ∀ v, 0 < G.mass law v := fun v => Buffer.birth_compMass_pos hqD hΛD128 law v.val
   have hiota : 0 ≤ law.iota := by rw [hlaw.2.2.1]; exact div_nonneg hη.le (by norm_num)
   have hY0 : weightedNorm (rhoEnh D kI.cr m) ((G'.retained m H J).mass law) (fun _ => 1) Yn ≤ B :=
     FullLift.ordinary_input_from_marked (G'.retained m H J) hqD hΛD128 law hiota _ Yn hB
@@ -567,10 +567,10 @@ theorem passageRetainedLift (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
     (Buffer.invariantAdmissible_molecular_parameters hkI).2.2
   have hprod' : kI.Hprod =
       kI.G0 + (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)).H + 1 := hprod
-  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).1 :=
+  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcascade kI hprod' v).le
-  have hm2G v : compReserve kI (v : CompIn G.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2G v : compReserve kI (v : CompIn G.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hseedI := hseed.2.2.2.2.2.2.2.1
   have hlens : ∀ v u (γ : seed.fam.Γ v u), 1 ≤ (seed.fam.identity v u γ).record.birthExcess →
       (seed.fam.identity v u γ).record.length ≤ D.eps seed.level := by
@@ -591,7 +591,7 @@ theorem passageRetainedLift (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
   have slotLifts := fun slot => Classical.choice (hpk'' slot)
   have htorus : IsTorusCompatible G.fam G.actual (D.eps (G.level - 1)) := hG.isTorusCompatible
   have hπ' : ∀ v, 0 < (G'.retained G.level H J).mass law v := fun v =>
-    Buffer.birth_compMass_pos hqD hΛD128 law v.1
+    Buffer.birth_compMass_pos hqD hΛD128 law v.val
   have heps : 0 < D.eps G.level := Construction.Stream.ocEpsilon_pos hΛD
   have heps1 : D.eps G.level ≤ 1 := ocEpsilon_le_one hΛD _
   have hmin : 0 ≤ min (ocDelta α q / 4) τe :=
@@ -758,10 +758,10 @@ theorem discDeStep (α s q : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
     (Buffer.invariantAdmissible_molecular_parameters hkI).2.2
   have hprod' : kI.Hprod =
       kI.G0 + (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)).H + 1 := hprod
-  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).1 :=
+  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcascade kI hprod' v).le
-  have hm2G v : compReserve kI (v : CompIn G.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2G v : compReserve kI (v : CompIn G.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hseedI := hseed.2.2.2.2.2.2.2.1
   have hlens : ∀ v u (γ : seed.fam.Γ v u), 1 ≤ (seed.fam.identity v u γ).record.birthExcess →
       (seed.fam.identity v u γ).record.length ≤ D.eps seed.level := by
@@ -782,7 +782,7 @@ theorem discDeStep (α s q : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
   have slotLifts := fun slot => Classical.choice (hpk'' slot)
   have htorus : IsTorusCompatible G.fam G.actual (D.eps (G.level - 1)) := hG.isTorusCompatible
   have hπ' : ∀ v, 0 < (G'.retained G.level H J).mass law v := fun v =>
-    Buffer.birth_compMass_pos hqD hΛD128 law v.1
+    Buffer.birth_compMass_pos hqD hΛD128 law v.val
   have heps : 0 < D.eps G.level := Construction.Stream.ocEpsilon_pos hΛD
   have heps1 : D.eps G.level ≤ 1 := ocEpsilon_le_one hΛD _
   have hE0 : 0 < D.eps (G.level - 1) := Construction.Stream.ocEpsilon_pos hΛD
@@ -891,9 +891,7 @@ theorem discDeStep (α s q : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
       rw [hmodel]
       exact discDe_input_bound hρe0 hcrI0 hcr1 hρe hCb (le_max_right Cn 0) hCsem hWn le_rfl
         (covPrimitive D G.level t) hA _ (hRn.trans (le_max_left Cn 0)) _ hGreg hsemi x)).trans_eq
-    ?_
-  congr 1
-  ring
+    (by congr 1; ring)
 
 end AVRegularity.IterationPassage.Passage
 end

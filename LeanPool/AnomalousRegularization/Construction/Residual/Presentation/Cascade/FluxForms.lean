@@ -168,8 +168,8 @@ theorem native_stage_setting {α s q : ℝ}
       (M : ℕ) (kI : InvConsts) (tA tB S θK : ℝ),
     IsStageInvariant law P seedK freshK φ₀ hφ₀ M kI tA tB S θK G →
     m₀ ≤ G.level → G.level < D.term → j₀ ≤ G.level → G.fam.HasDepthAtMost H →
-    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (G.fam.identity v u γ).record.birthExcess →
       (G.fam.identity v u γ).record.length ≤ D.eps G.level) →
     ∀ slot : OddSlot, ∀ m : ℕ, G.level = m →
@@ -207,9 +207,9 @@ theorem native_stage_setting {α s q : ℝ}
     hDα hDq hDΛ hDζ hseq hband G.level (by omega) hmM slot.val slot.property ρ hρ.le
     (G.fam.fiber slot (G.actual slot))
   have hKD : Dm ≤ Dm := le_rfl
-  have hz' : ∀ v u d, Dm < d.1 → Q.edge v u d = [] := by
+  have hz' : ∀ v u d, Dm < d.val → Q.edge v u d = [] := by
     intro v u d hd
-    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.2).2 hd)
+    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.property).2 hd)
   have hres := effective_lift_reserves_le K k L H N Dm Dm hKD
   have hsource' := hsource hr D Dm j₀ G law P seedK freshK φ₀ hφ₀ M kI tA tB S θK
     hG hi hj hE hqD hΛ128 hζD hband hreserve hreserve2 hlength slot
@@ -219,7 +219,7 @@ theorem native_stage_setting {α s q : ℝ}
     simpa only [Q, familyLiftData, a, b, Cj, one_pow, div_one] using hsource'
   exact native_lift_setting_of_certificates G kI M hcert hpar hnat hi hj hb
     hΛ1 hζD hband hreserve hreserve2 slot ρ hρ hcell hlam (G.mass law)
-    (fun v => Buffer.birth_compMass_pos hqD hΛ128 law v.1) H N K k L Dm hN hDm hKD
+    (fun v => Buffer.birth_compMass_pos hqD hΛ128 law v.val) H N K k L Dm hN hDm hKD
     CG Cw Cj (recordMajorant (G.mass law) G.fam) S hdepth hz' hA.2.1
     (fun r hr => hA.1 r (hr.trans hres.1)) (fun r _ => hA.2.2 r)
     (scaledEnvelope_order_mono hres.1 hres.2 hsourceQ)
@@ -418,7 +418,7 @@ theorem retained_high_and_reps (G Gr : GenStage D hr Dm bw j₀) (m Naux : ℕ)
   obtain ⟨Yhi, heq⟩ := hhigher
   refine ⟨Yhi, heq, ?_⟩
   have hY (v' : CompIn Gr.comps) (t : ℝ) :
-      ∃ a : Vec 2 → hr v'.1.root, IsClassicalRep (Yhi v' t) a Naux :=
+      ∃ a : Vec 2 → hr v'.val.root, IsClassicalRep (Yhi v' t) a Naux :=
     hilbert_classicalRep_exists (Naux + 3) Naux (by omega) (Yhi v' t)
   have hZ (v : CompIn G.comps) (t : ℝ) :
       ∃ a : Vec 2 → hr v.val.root, IsClassicalRep

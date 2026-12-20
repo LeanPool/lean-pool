@@ -101,7 +101,7 @@ window (the first conjunct of `WeakSettingBody`). -/
 def WeakSettingLifts (k₀ : ℕ) (qs qf : ℕ) (CGl Cw : ℕ → ℝ) (Ca Sb : ℝ)
     (bM : CompIn (c.stage i).comps → CompIn (c.stage i).comps → ℝ) : Prop :=
   ∀ k ∈ ocObsPulses c.D.α c.D.q c.D.Λ i (r.tq i) (r.tq i + wTobs c r i),
-    IsLiftSetting (wLiftData c i hi hit k) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+    IsLiftSetting (wLiftData c i hi hit k) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (wSeqStart c r i k) (wSeqEnd c r i k) (ocEpsilon c.D.q c.D.Λ i) (c.D.κ c.M) (c.D.κ c.M)
       (ocEpsilon c.D.q c.D.Λ (i - 1)) (ocEpsilon c.D.q c.D.Λ (i - 1))
       (ocEll c.D.q c.D.Λ i (c.D.κ c.M)) (ocDStar c.D.q c.D.Λ i (c.D.κ c.M) (c.D.κ c.M))
@@ -134,7 +134,7 @@ theorem weakSetting_grading (h : WeakComparisonInput r i) (k₀ : ℕ) (CGl Cw :
     ∀ k ∈ ocObsPulses c.D.α c.D.q c.D.Λ i (r.tq i) (r.tq i + wTobs c r i), ∀ hh, hh ≤ weakH A →
       ∀ n, 1 ≤ n → n ≤ A.Nw → ∀ m'', 1 ≤ m'' → m'' ≤ n →
         ∀ j, j ≤ weakAcl + 2 + weakKmax A k₀ →
-        schurEnergyJet (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        schurEnergyJet (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val)
             (Set.Icc (wSeqStart c r i k) (wSeqEnd c r i k)) (weakLlift A k₀) j
             (h.CcR i k hh n m'') ≤
           ENNReal.ofReal (weakGradeConst A k₀ CGl Cw Ca * Sb ^ hh *
@@ -142,7 +142,7 @@ theorem weakSetting_grading (h : WeakComparisonInput r i) (k₀ : ℕ) (CGl Cw :
   intro k hk hh hhH n hn1 hnN m hm1 hmn j hj
   have hg := (Classical.choose_spec (Providers.cycle_lift_grading.{0, 0} A.Nw (weakKlift A k₀)
     (weakLlift A k₀) (weakLlift A k₀) (weakDw A) (weakH A) CGl Cw (fun _ _ => Ca))).2
-    (wLiftData c i hi hit k) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) _ _ _ _ _ _ _ _ _ _ _ _ _
+    (wLiftData c i hi hit k) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) _ _ _ _ _ _ _ _ _ _ _ _ _
     _ _ _ _ (hl k hk) (h.CcR i k) (hseq k hk) hh hhH n hn1 hnN m hm1 hmn j
     (by simp only [weakAcl, weakKmax, weakKlift] at hj ⊢; omega)
   exact hg.1
@@ -678,7 +678,7 @@ theorem weakSeqQuietZero_of (hplan : WeakPassageCommonOK plan) (hell : WeakPassa
         (capOrder c.order_ge d) := hγ
     obtain ⟨γ₀, -, -, hc⟩ := CycleComparison.LiftSetting.mem_liftEdges_fiber hγ'
     rw [hc]
-    exact Residual.weakNativeQuietFastIndependent hplan c hi.le hit ⟨k, hk⟩ _ v' u' γ₀ d.1 w
+    exact Residual.weakNativeQuietFastIndependent hplan c hi.le hit ⟨k, hk⟩ _ v' u' γ₀ d.val w
       (c.D.cellScaleSq i * t) ⟨(hpt t ht).1, (hpt t ht).2⟩ _ z z'
 
 end AVRegularity.Providers.WeakGen.Window
@@ -907,9 +907,9 @@ variable (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ) (hi :
 theorem weakLift_pulse (k₀ : ℕ) {Lr : ℕ} (Pw : WeakPositiveParameters A.Nw (weakH A) (Lr + 3))
     (hfl : WeakOrderFloors A k₀ Pw) (hΛ1 : 1 ≤ c.D.Λ) (hκM : 0 < c.D.κ c.M) {k : ℤ} (hk : Odd k)
     (hkobs : k ∈ ocObsPulses c.D.α c.D.q c.D.Λ i (r.tq i) (r.tq i + wTobs c r i))
-    (S : WeakPositiveSlot Pw i (c.stage i) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) ⟨k, hk⟩
+    (S : WeakPositiveSlot Pw i (c.stage i) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) ⟨k, hk⟩
       (c.D.eps (i - 1))) :
-    IsLiftSetting (wLiftData c i hi hit k) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+    IsLiftSetting (wLiftData c i hi hit k) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (wSeqStart c r i k) (wSeqEnd c r i k) (ocEpsilon c.D.q c.D.Λ i) (c.D.κ c.M) (c.D.κ c.M)
       (ocEpsilon c.D.q c.D.Λ (i - 1)) (ocEpsilon c.D.q c.D.Λ (i - 1))
       (ocEll c.D.q c.D.Λ i (c.D.κ c.M)) (ocDStar c.D.q c.D.Λ i (c.D.κ c.M) (c.D.κ c.M))
@@ -921,7 +921,7 @@ theorem weakLift_pulse (k₀ : ℕ) {Lr : ℕ} (Pw : WeakPositiveParameters A.Nw
       (fun _ _ => weakSettingCa Pw (weakSettingQs A k₀) (weakSettingQf A k₀)) S.price Pw.S := by
   classical
   have hset := weakSlot_cappedSetting A k₀ Pw hfl i (c.stage i)
-    (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) ⟨k, hk⟩ S
+    (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) ⟨k, hk⟩ S
   have hD : S.cap ≤ weakDw A := S.cap_le.trans hfl.2.2.ge
   have hcell := wSetting_cell c i hi hκM
   have hcpos : 0 < c.D.cellScaleSq i := by
@@ -1037,9 +1037,9 @@ majorant.** -/
 def WeakUniformSlotLifts (c : WeakPassageInstance plan R) (i : ℕ) {Lr : ℕ}
     (Pw : WeakPositiveParameters A.Nw (weakH A) (Lr + 3)) : Prop :=
   ∃ slotLifts : ∀ slot : OddSlot, WeakPositiveSlot Pw i (c.stage i)
-      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) slot (c.D.eps (i - 1)),
+      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) slot (c.D.eps (i - 1)),
     ∀ slot, (slotLifts slot).price =
-      recordMajorant (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (c.stage i).fam
+      recordMajorant (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (c.stage i).fam
 
 section Step
 
@@ -1054,7 +1054,7 @@ theorem weakLiftsStep_of_uniform (k₀ : ℕ) {Lr : ℕ}
       (weakSettingCa Pw (weakSettingQs A k₀) (weakSettingQf A k₀)) Pw.S := by
   intro _
   obtain ⟨pk, hpr⟩ := hu
-  refine ⟨recordMajorant (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (c.stage i).fam, ?_⟩
+  refine ⟨recordMajorant (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (c.stage i).fam, ?_⟩
   intro k hk
   have hodd := CycleComparison.LiftSetting.obsPulse_odd hk
   have h1 := weakLift_pulse c r i hi hit k₀ Pw hfl hΛ1 hκM hodd hk (pk ⟨k, hodd⟩)

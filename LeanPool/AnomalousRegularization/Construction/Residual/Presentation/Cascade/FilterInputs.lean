@@ -59,7 +59,7 @@ theorem filterForm_at_ctx [∀ r, Nontrivial (hr r)] (hη : 0 < succEta0 α q s)
       (fun v u γ => (c.G'.kernelOf (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p)
         c.seedK c.freshK v u γ).width)
       (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
-      (filtCoeff c.G' (fun _ u _ => u.1 ∈ c.G.comps))))
+      (filtCoeff c.G' (fun _ u _ => u.val ∈ c.G.comps))))
     (hsm : ∀ (v u : CompIn c.G'.comps) (γ : c.G'.fam.Γ v u) (d : ℕ) (t : ℝ),
       ContDiff ℝ ((kc + 2 * p : ℕ) : ℕ) (c.G'.physCoeff v u γ d t) ∧
         IsZ2Periodic (c.G'.physCoeff v u γ d t))
@@ -100,9 +100,9 @@ theorem filterForm_at_ctx [∀ r, Nontrivial (hr r)] (hη : 0 < succEta0 α q s)
     exact mul_pos hcr (Real.sqrt_pos.2 (mul_pos hν (Construction.Stream.ocTauPP_pos (by omega))))
   have hE0 : 0 ≤ c.D.eps (c.m - 1) := (Scales.epsilon_basic (m := c.m - 1) hqD hΛD).1.le
   have hσ : ∀ x : CompIn c.G'.comps, 0 < c.G'.mass c.law x := fun x =>
-    Buffer.birth_compMass_pos hqD hΛD c.law x.1
+    Buffer.birth_compMass_pos hqD hΛD c.law x.val
   have hπ : ∀ v : CompIn c.G.comps, 0 < c.G.mass c.law v := fun v =>
-    Buffer.birth_compMass_pos hqD hΛD c.law v.1
+    Buffer.birth_compMass_pos hqD hΛD c.law v.val
   have hrows := rootFlux_hasFluxBound' (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p)
     c.seedK c.freshK φ₀ hφ₀ hd hnn hm hs c.G c.G' aZ c.tp c.tf (rhoEnh c.D kI.cr c.m)
     (c.D.κ (c.m - 1)) hρ hν c.tp_le_tf (kc + 2 * p)

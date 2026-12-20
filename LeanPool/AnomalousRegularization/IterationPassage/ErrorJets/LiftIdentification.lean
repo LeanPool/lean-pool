@@ -385,11 +385,11 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 /-- Two retained traces of the same field at the same order coincide. -/
 theorem retainedTrace_unique (G Gr : GenStage D hr Dm b j₀) (m p : ℕ) (tp : ℝ) {Nh k : ℕ}
     (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.val.root))
-    (Y0 Y0' : ∀ v' : CompIn Gr.comps, TorusHk k (hr v'.1.root))
+    (Y0 Y0' : ∀ v' : CompIn Gr.comps, TorusHk k (hr v'.val.root))
     (h0 : IsRetainedTrace G Gr m p tp h Y0) (h0' : IsRetainedTrace G Gr m p tp h Y0') :
     Y0 = Y0' := by
   funext v'
-  by_cases hv : v'.1 ∈ G.comps
+  by_cases hv : v'.val ∈ G.comps
   · exact covImage_unique _ _ _ _ (h0.1 v' hv) (h0'.1 v' hv)
   · rw [h0.2 v' hv, h0'.2 v' hv]
 
@@ -398,7 +398,7 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
 /-- The truncation of a retained trace is a retained trace. -/
 theorem retainedTrace_truncate (G Gr : GenStage D hr Dm b j₀) (m p : ℕ) (tp : ℝ) {Nh k l : ℕ}
     (hkl : k ≤ l) (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.val.root))
-    (Y0 : ∀ v' : CompIn Gr.comps, TorusHk l (hr v'.1.root))
+    (Y0 : ∀ v' : CompIn Gr.comps, TorusHk l (hr v'.val.root))
     (h0 : IsRetainedTrace G Gr m p tp h Y0) :
     IsRetainedTrace G Gr m p tp h (fun v' => truncateTorusHk hkl (Y0 v')) := by
   refine ⟨fun v' hv => covImage_truncate hkl _ _ _ (h0.1 v' hv), fun v' hv => ?_⟩
@@ -467,8 +467,8 @@ theorem liftId_isClassicalRep_of_smooth {K r : ℕ} (hKr : r + 2 ≤ K) (W : Tor
 /-- Every component of `fieldReadout aY t` is the classical representative (of order `2p`) of the
 corresponding component of `R Y(t)`. -/
 theorem liftId_readout_rep {S S' : Finset Comp} (m p Naux : ℕ) (E₀ η : ℝ) (hN : 2 * p + 2 ≤ Naux)
-    (Yt : ∀ c : CompIn S', TorusHk Naux (ScalarH c.1.root)) (Kr : ℕ) (hKr : 2 * p ≤ Kr)
-    (a : Vec 2 → ∀ c : CompIn S', ScalarH c.1.root)
+    (Yt : ∀ c : CompIn S', TorusHk Naux (ScalarH c.val.root)) (Kr : ℕ) (hKr : 2 * p ≤ Kr)
+    (a : Vec 2 → ∀ c : CompIn S', ScalarH c.val.root)
     (hs : IsSmoothRep Yt a Kr) (v : CompIn S) :
     IsClassicalRep (succReadout m E₀ η Naux Yt v)
       (fun x => fieldReadout m E₀ η (fun _ => a) 0 x v) (2 * p) := by
@@ -479,9 +479,9 @@ theorem liftId_readout_rep {S S' : Finset Comp} (m p Naux : ℕ) (E₀ η : ℝ)
   have h := readout_classicalRep (hr := ScalarH) (by omega : 2 * p ≤ Naux) m E₀ η Yt
     (fun c x => a x c) hrep v
   have hfun : (fun x => fieldReadout m E₀ η (fun _ => a) 0 x v) = fun x => ∑ c : CompIn S',
-      if h : compParent m c.1 = v.val then
-        E₀ ^ (η * (compWord m c.1).length) •
-          cast (congrArg ScalarH ((compParent_root m c.1).symm.trans (congrArg Comp.root h)))
+      if h : compParent m c.val = v.val then
+        E₀ ^ (η * (compWord m c.val).length) •
+          cast (congrArg ScalarH ((compParent_root m c.val).symm.trans (congrArg Comp.root h)))
             (a x c)
         else 0 := by
     funext x

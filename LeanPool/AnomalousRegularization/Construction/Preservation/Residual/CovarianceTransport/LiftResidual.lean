@@ -229,11 +229,11 @@ theorem macroWeakFromStrong : MacroWeakFromStrongStatement := by
     meanReduction_component (K := 1) (hMB.smooth s hs) k
   have hAp : ∀ s ∈ Set.Icc F.tp F.tf, ∀ k, IsZ2Periodic
       (fun y => WithLp.ofLp (F.macroFluxField w s y) k) := fun s hs k n x =>
-    congrArg (fun z : PiLp 2 (fun _ : Fin 2 => hr w.1.root) => WithLp.ofLp z k) (hMA.periodic s hs
+    congrArg (fun z : PiLp 2 (fun _ : Fin 2 => hr w.val.root) => WithLp.ofLp z k) (hMA.periodic s hs
       n x)
   have hBp : ∀ s ∈ Set.Icc F.tp F.tf, ∀ k, IsZ2Periodic
       (fun y => WithLp.ofLp (F.mean w s y) k) := fun s hs k n x =>
-    congrArg (fun z : PiLp 2 (fun _ : Fin 2 => hr w.1.root) => WithLp.ofLp z k) (hMB.periodic s hs
+    congrArg (fun z : PiLp 2 (fun _ : Fin 2 => hr w.val.root) => WithLp.ofLp z k) (hMB.periodic s hs
       n x)
   have hcont : ∀ s ∈ Set.Icc F.tp F.tf, Continuous (fun x =>
       -(∑ k : Fin 2, streamVel (D.Φ (F.m - 1)) s x k *
@@ -241,7 +241,7 @@ theorem macroWeakFromStrong : MacroWeakFromStrongStatement := by
         - D.κ (F.m - 1) * ∑ k : Fin 2, inner ℝ (gradE (fun y => F.aRep s y w) x k)
           (gradE φ x k)
         - ∑ k : Fin 2, inner ℝ (WithLp.ofLp (F.macroFluxField w s x) k +
-          WithLp.ofLp (F.mean w s x) k) (gradE φ x k) + inner ℝ (0 : hr w.1.root) (φ x)) :=
+          WithLp.ofLp (F.mean w s x) k) (gradE φ x k) + inner ℝ (0 : hr w.val.root) (φ x)) :=
     fun s hs => macroWeak_spatial_continuous _ _ _ _ _ _ ((hA2 s hs).of_le (by norm_num))
       (hbC s hs) (fun k => (hA1 s hs k).continuous) (fun k => (hB1 s hs k).continuous) hφ1
   have hspatial : ∀ᵐ s ∂(volume.restrict (Set.Ioc F.tp t)),
@@ -251,7 +251,7 @@ theorem macroWeakFromStrong : MacroWeakFromStrongStatement := by
         - D.κ (F.m - 1) * ∑ k : Fin 2, inner ℝ (gradE (fun y => F.aRep s y w) x k)
           (gradE φ x k)
         - ∑ k : Fin 2, inner ℝ (WithLp.ofLp (F.macroFluxField w s x) k +
-          WithLp.ofLp (F.mean w s x) k) (gradE φ x k) + inner ℝ (0 : hr w.1.root) (φ x))) =
+          WithLp.ofLp (F.mean w s x) k) (gradE φ x k) + inner ℝ (0 : hr w.val.root) (φ x))) =
       ∫ x in AVenhance.unitCube, inner ℝ (dRep s x w) (φ x) := by
     have h1 : ∀ᵐ s ∂(volume.restrict (Set.Ioc F.tp t)),
         ∀ x v, F.macroResidual dRep s x v = F.meanDiv s x v :=
@@ -395,7 +395,7 @@ theorem liftResidualWeak_nondeg : LiftResidualWeakStatementNondeg := by
     meanReduction_component (K := 1) (hMA.smooth s hs) k
   have hAp : ∀ s ∈ Set.Icc F.tp F.tf, ∀ k, IsZ2Periodic
       (fun y => WithLp.ofLp (F.plain w s y) k) := fun s hs k n x =>
-    congrArg (fun z : PiLp 2 (fun _ : Fin 2 => hr w.1.root) => WithLp.ofLp z k) (hMA.periodic s hs
+    congrArg (fun z : PiLp 2 (fun _ : Fin 2 => hr w.val.root) => WithLp.ofLp z k) (hMA.periodic s hs
       n x)
   have hspatial : ∀ᵐ s ∂(volume.restrict (Set.Ioc F.tp t)),
       (∫ x in AVenhance.unitCube,
@@ -704,7 +704,7 @@ structure NativeUniformCoeff {V W : Type*} [NormedAddCommGroup V] [NormedSpace �
     (a b : ℝ) (K : ℕ) (A : ℝ → Vec 2 → V →L[ℝ] W) : Prop where
   smooth : ∀ t ∈ Icc a b, ContDiff ℝ (K : ℕ) (A t)
   periodic : ∀ t ∈ Icc a b, IsZ2Periodic (A t)
-  measurable : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => A z.1.1 z.1.2)
+  measurable : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => A z.val.1 z.val.2)
   bound : ∀ n ≤ K, ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x, ‖iteratedFDeriv ℝ n (A t) x‖ ≤ C
 
 /-- An ordered derivative word is bounded by the norm of the iterated derivative. -/

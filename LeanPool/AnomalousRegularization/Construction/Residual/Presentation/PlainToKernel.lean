@@ -130,9 +130,9 @@ theorem plain_flux_eq_kernel_add_fine (G : GenStage D hr Dm b j₀) (hD : 2 ≤ 
     (fun a => orderedDerivative a.2 (fun y => uh s y j) x)
     (fun a => (wK j s).toFunction.jet a x)
     (fun n h₁ h₂ word => (hxW j n ⟨by omega, by omega⟩ word).symm)
-    (fun d => by have := Finset.mem_Icc.1 d.2; omega)
+    (fun d => by have := Finset.mem_Icc.1 d.property; omega)
     (fun d => by
-      have h := Finset.mem_filter.1 d.2
+      have h := Finset.mem_filter.1 d.property
       have := Finset.mem_Icc.1 h.1
       omega)
   refine key.symm.trans (Finset.sum_congr rfl fun d _ => ?_)
@@ -317,9 +317,9 @@ theorem bad_cwi (i : CompIn G.comps) (φ : TorusHk 1 (hr i.val.root)) (s : ℝ)
     simp only [hY0']
     refine Finset.sum_eq_zero fun j _ => Finset.sum_eq_zero fun α _ =>
       Finset.sum_eq_zero fun d _ => ?_
-    have h0 : (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    have h0 : (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (0 : TorusHk (k + Dm - 1) (hr j.val.root)).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) = 0 :=
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) = 0 :=
       PiLp.ext fun word => hx j α _
     rw [h0, map_zero]
   unfold kerRhs

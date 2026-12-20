@@ -97,8 +97,9 @@ theorem native_stage_path_mean_coefficient_local_reserve
     let ρ := Mn.lenFactor * liftLength D G.level
     let a := D.slotStart G.level p.val / D.cellScaleSq G.level
     let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
-    let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π p (G.actual p))
-    let Cc := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual p).1
+    let Q := familyLiftData D G.level p.val (G.actual p).val ρ (pathEdges G π p (G.actual p))
+    let Cc := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val
+      (G.actual p).val
     ∃ (U : Set (Vec 2)) (f : ℝ → Vec 2 → Vec 2 → ℝ),
       IsOpen U ∧ Y₀ ∈ U ∧ Nonempty (IndependentParameterSourceReserve R f) ∧
       ∀ t ∈ Icc a b, ∀ Y ∈ U, ∀ z,
@@ -107,7 +108,7 @@ theorem native_stage_path_mean_coefficient_local_reserve
   dsimp only
   rw [native_stage_path_family_eq_inverse hi π p]
   let ρ := Mn.lenFactor * liftLength D G.level
-  let A := (G.actual p).1
+  let A := (G.actual p).val
   let edge := pathEdges G π p (G.actual p)
   let Q := familyLiftData D G.level p.val A ρ edge
   let a := D.slotStart G.level p.val / D.cellScaleSq G.level
@@ -127,11 +128,12 @@ theorem native_stage_path_mean_coefficient_local_reserve
         JointSourceReserve L (fun t z Y => γ.coeff β t Y z)) := by
     intro L Y _
     apply StageSuccessor.context_path_local_reserves hi.base hi.profile hi.band hi.bandwidth
-      G hcontext π p.val p.property ρ A (G.actual p).2 L Y
+      G hcontext π p.val p.property ρ A (G.actual p).property L Y
     rw [native_actual_ladderOmega_eq_univ hi p ρ]
     exact mem_univ Y
   have hp := native_full_lift_rank_induction D hi.profile hi.base G.level
-    (weakData_kap_pos D hi.base hi.profile hi.band G.level) p.val p.property A (G.actual p).2.2.2.1
+    (weakData_kap_pos D hi.base hi.profile hi.band G.level) p.val p.property A
+    (G.actual p).property.2.2.1
     ρ edge a b hab 1 le_rfl base Mn.N h hi.order (by dsimp only [base]; omega)
     univ isOpen_univ hE
   have Pd : LocalFullLiftPredecessorData S a b univ Y₀ Cc Mn.N hh n := by
@@ -150,7 +152,7 @@ theorem native_stage_path_mean_coefficient_local_reserve
   obtain ⟨Q', W, hW, hYW, hη, hv, hG, hΓ, ⟨QG⟩, ⟨Qv⟩, ⟨Qe⟩, _hvm⟩ :=
     native_local_primitive_source_model D hi.profile hi.base G.level
       (weakData_kap_pos D hi.base hi.profile hi.band G.level) p.val p.property A
-        (G.actual p).2.2.2.1
+        (G.actual p).property.2.2.1
       ρ edge a b hab.le H Y₀ V hV hYV edge' he Qedge
   obtain ⟨U, f, hU, hYU, _hUΩ, ⟨Qf⟩, hf⟩ := native_mean_coefficient_local_reserve H hi.order
     (le_max_right R Dm) a b hab.le univ isOpen_univ Y₀ (mem_univ _) Q Q' hη hv inv Mn.N hh n hn
@@ -170,10 +172,10 @@ def nativeStagePathMeanCoefficient (hi : StageSuccessor.Input P Mn G) (p : OddSl
   let F := Providers.PathDecomp.stageFam G (D.cellScaleSq G.level)
     (ρ / D.eps (G.level - 1)) p (G.actual p)
   let Cp := fun h (π : StagePath G h) => StageSuccessor.pathLiftFamily hi.base hi.profile hi.band
-    ρ Mn.N π p.val (G.actual p).1
+    ρ Mn.N π p.val (G.actual p).val
   exact fun m α t Y z v u => ∑ q : F.Walk g u v,
     let π := Classical.choose (Providers.PathDecomp.stage_walk_path q)
-    let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π p (G.actual p))
+    let Q := familyLiftData D G.level p.val (G.actual p).val ρ (pathEdges G π p (G.actual p))
     actualMeanFluxCoefficient Q (Cp g π) g n k m α t Y z (Fin.last g) 0 1 • F.compMap q
 
 /-- The finite native path mean sum has local independent reserves at every
@@ -193,10 +195,10 @@ theorem native_stage_path_mean_coefficient_models (hi : StageSuccessor.Input P M
   let F := Providers.PathDecomp.stageFam G (D.cellScaleSq G.level)
     (ρ / D.eps (G.level - 1)) p (G.actual p)
   let Cp := fun h (π : StagePath G h) => StageSuccessor.pathLiftFamily hi.base hi.profile hi.band
-    ρ Mn.N π p.val (G.actual p).1
+    ρ Mn.N π p.val (G.actual p).val
   let π := fun q : F.Walk g u v => Classical.choose (Providers.PathDecomp.stage_walk_path q)
   let Q := fun q : F.Walk g u v =>
-    familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G (π q) p (G.actual p))
+    familyLiftData D G.level p.val (G.actual p).val ρ (pathEdges G (π q) p (G.actual p))
   let c := fun (q : F.Walk g u v) t z Z =>
     actualMeanFluxCoefficient (Q q) (Cp g (π q)) g n k m α t Z z (Fin.last g) 0 1
   let L := fun q : F.Walk g u v => (ContinuousLinearMap.id ℝ ℝ).smulRight (F.compMap q)
@@ -227,10 +229,10 @@ theorem native_stage_path_mean_coefficient_perm
   intro q _
   let π := Classical.choose (Providers.PathDecomp.stage_walk_path q)
   let ρ := Mn.lenFactor * liftLength D G.level
-  let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π p (G.actual p))
-  let Cp := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual p).1
-  have hseq := StageSuccessor.path_lift_family hi π 0 0 p.val (G.actual p).1 ⟨(G.actual p).2,
-    p.property⟩
+  let Q := familyLiftData D G.level p.val (G.actual p).val ρ (pathEdges G π p (G.actual p))
+  let Cp := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual p).val
+  have hseq := StageSuccessor.path_lift_family hi π 0 0 p.val (G.actual p).val
+    ⟨(G.actual p).property, p.property⟩
   rw [native_actual_ladderOmega_eq_univ hi p ρ] at hseq
   have hs := WeakEntryProofs.liftSequence_of_on_univ Q 0 0 _ _ Mn.N g Cp hseq
   have hp : actualMeanFluxCoefficient Q Cp g n k m (α ∘ σ) = actualMeanFluxCoefficient Q Cp g n k m
@@ -256,7 +258,7 @@ def NativeStagePathMeanActionStatement : Prop :=
     (G : GenStage D hr Dm bw j₀) (hi : StageSuccessor.Input P Mn G)
     (H : ℕ) (p : OddSlot) (g n : ℕ), g ≤ H → 2 ≤ n → n ≤ Mn.N + Dm →
     let ρ := Mn.lenFactor * liftLength D G.level
-    let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
+    let Q := familyLiftData D G.level p.val (G.actual p).val ρ (G.fam.fiber p (G.actual p))
     let a := D.slotStart G.level p.val / D.cellScaleSq G.level
     let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
     ∀ f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root,
@@ -394,7 +396,7 @@ theorem native_input_mean_flux_apply_of_path_action
         (fun _ => f) t X 0 v := by
   dsimp only
   have hnM : n ≤ F.Mn.N + Dm := by rw [hi.menuN]; exact hnN
-  have hA : (F.G.actual p).1 = nativeChain F.G.level p.val := hi.stage.natural.2.2.1 p
+  have hA : (F.G.actual p).val = nativeChain F.G.level p.val := hi.stage.natural.2.2.1 p
   have htG : t ∈ Icc (D.slotStart F.G.level p.val / D.cellScaleSq F.G.level)
       ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.G.level) / D.cellScaleSq F.G.level) := by
     simpa only [hi.level] using ht
@@ -507,7 +509,7 @@ theorem native_input_lift_spatial_data (hi : NativeInput F) (p : OddSlot) (R : �
     exact ht
   have hAl : (nativeChain F.m p.val).slots.length = (nativeChain F.m p.val).children.length + 1
     := by
-    have hl := (F.G.actual p).2.2.2.1
+    have hl := (F.G.actual p).property.2.2.1
     rw [hi.stage.natural.2.2.1 p, hi.level] at hl
     exact hl
   have hmetric (k j : Fin 2) : ContDiff ℝ (R : ℕ∞)
@@ -526,7 +528,7 @@ theorem native_input_lift_spatial_data (hi : NativeInput F) (p : OddSlot) (R : �
     (native_context_slot_transverse hi.stage.base hi.stage.bandwidth hctx) hi.stage.natural
     (by have := hi.stage.level; omega) (by have := hi.stage.level; omega) hi.stage.bandwidth
     (Construction.Stream.ocEpsilon_pos hi.stage.base) hi.stage.base hi.stage.profile hi.stage.band
-    hres (fun u => GenStage.compReserve_le_two kI u.1) p ρ R R
+    hres (fun u => GenStage.compReserve_le_two kI u.val) p ρ R R
   simp only [hi.level] at hedge
   exact ⟨hb, hmetric, hdrift, fun v u d γ hγ α => hedge v u d γ hγ α τ ht⟩
 
@@ -536,20 +538,20 @@ theorem native_input_lift_flux_slice_continuous (hi : NativeInput F) (p : OddSlo
     (g n : ℕ) (hg : g ≤ F.depth)
     (f : Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root)
     (hf : ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) f) (τ : ℝ)
-    (ht : τ ∈ Icc (D.slotStart F.m p.1 / D.cellScaleSq F.m)
-      ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m))
+    (ht : τ ∈ Icc (D.slotStart F.m p.val / D.cellScaleSq F.m)
+      ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m))
     (X : Vec 2) (k : Fin 2) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    let Q := familyLiftData D F.m p.1 (nativeChain F.m p.1) ρ
+    let Q := familyLiftData D F.m p.val (nativeChain F.m p.val) ρ
       (F.G.fam.fiber p (F.G.actual p))
-    Continuous (fun z => liftFluxX Q (F.CcT p.1) (fun _ => f) g n τ X z k) := by
+    Continuous (fun z => liftFluxX Q (F.CcT p.val) (fun _ => f) g n τ X z k) := by
   dsimp only
   let ρ := F.Mn.lenFactor * liftLength D F.m
-  let Q := familyLiftData D F.m p.1 (nativeChain F.m p.1) ρ
+  let Q := familyLiftData D F.m p.val (nativeChain F.m p.val) ρ
     (F.G.fam.fiber p (F.G.actual p))
   obtain ⟨hb, hmetric, hdrift, hedge⟩ := native_input_lift_spatial_data hi p Dm τ ht
-  have hc := CovFluxReg.liftFluxX_box Q (F.CcT p.1) (fun _ => f) g n τ k 0 F.N F.depth
-    hi.stage.order hg ((F.lift.1 p.1 p.2).2.2.1)
+  have hc := CovFluxReg.liftFluxX_box Q (F.CcT p.val) (fun _ => f) g n τ k 0 F.N F.depth
+    hi.stage.order hg ((F.lift.1 p.val p.property).2.2.1)
     (by simpa only [Nat.zero_add] using hb)
     (fun j => (hmetric k j).of_le (by simp)) ((hdrift k).of_le (by simp))
     (fun _hg v u d γ hγ α => (hedge v u d γ hγ α).mono (Nat.zero_le _) (Nat.zero_le _))
@@ -569,9 +571,9 @@ theorem native_input_mean_word_operator_data (hi : NativeInput F) (p : OddSlot)
     ∃ L : ℝ → Vec 2 → ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root)
       →L[ℝ] hr v.val.root,
       (∀ R X, IsCompact X → NativeCompactSpatialBudget F.tp F.tf R X L) ∧
-      Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc F.tp F.tf} => L p.1.1 p.1.2) ∧
+      Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc F.tp F.tf} => L p.val.1 p.val.2) ∧
       ∀ t ∈ Icc F.tp F.tf, ∀ x A,
-        L t x A = ocCutoff D.α D.q D.Λ F.m p.1 t •
+        L t x A = ocCutoff D.α D.q D.Λ F.m p.val t •
           nativeStagePathMeanCoefficient hi.stage p g n k m α ((D.cellScaleSq F.m)⁻¹ * t)
             (ρ⁻¹ • label t x) 0 v u
             ((c.compAlongOrderedFinpartition A
@@ -580,10 +582,10 @@ theorem native_input_mean_word_operator_data (hi : NativeInput F) (p : OddSlot)
   classical
   dsimp only
   let ρ := F.Mn.lenFactor * liftLength D F.m
-  let a := D.slotStart F.m p.1 / D.cellScaleSq F.m
-  let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m
+  let a := D.slotStart F.m p.val / D.cellScaleSq F.m
+  let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m
   have hab : a ≤ b := (EntryWeakProofs.weakData_lift_window_strict
-    D hi.stage.base hi.stage.profile hi.stage.band F.m p.1).le
+    D hi.stage.base hi.stage.profile hi.stage.band F.m p.val).le
   let σ := fun t : ℝ => (projIcc a b hab ((D.cellScaleSq F.m)⁻¹ * t) : ℝ)
   have hσ : Measurable σ := continuous_projIcc.subtypeVal.measurable.comp
     (continuous_const.mul continuous_id).measurable
@@ -596,14 +598,14 @@ theorem native_input_mean_word_operator_data (hi : NativeInput F) (p : OddSlot)
     obtain ⟨U, f', hU, hYU, ⟨Q⟩, he⟩ := hOld
     refine ⟨U, _, hU, hYU, ⟨Q.timeReparam σ hσ⟩, ?_⟩
     intro t _ Z hZ z
-    exact he _ (projIcc a b hab ((D.cellScaleSq F.m)⁻¹ * t)).2 Z hZ z
+    exact he _ (projIcc a b hab ((D.cellScaleSq F.m)⁻¹ * t)).property Z hZ z
   let Γ := fun t x => ((0 : Vec 2), ρ⁻¹ • label t x)
   have hΓ : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry Γ) :=
     contDiff_const.prodMk ((contDiff_const (c := ρ⁻¹)).smul hlabel)
   let C := fun t x => f (σ t) (Γ t x).1 (Γ t x).2
   have hC : ∀ R X, IsCompact X → NativeCompactSpatialBudget F.tp F.tf R X C :=
     fun R X hX => native_local_reserve_sample_spatial_budget R (hmodel R) Γ hΓ X hX
-  have hCm : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc F.tp F.tf} => C p.1.1 p.1.2) :=
+  have hCm : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc F.tp F.tf} => C p.val.1 p.val.2) :=
     native_local_reserve_sample_measurable (hmodel 0) Γ hΓ.continuous.measurable
   let Φ := fun t Y => chart t (ρ • Y)
   let Ψ := fun t x => ρ⁻¹ • label t x
@@ -622,12 +624,12 @@ theorem native_input_mean_word_operator_data (hi : NativeInput F) (p : OddSlot)
     fun R X hX => by
       change NativeCompactSpatialBudget F.tp F.tf R X (fun t x => B (C t x) (J t x))
       exact native_uniform_bilinear_spatial_budget (Z := O) B hC hJt.spatial R X hX
-  have hTm : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc F.tp F.tf} => T p.1.1 p.1.2) :=
+  have hTm : Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc F.tp F.tf} => T p.val.1 p.val.2) :=
     (((B.continuous.comp continuous_fst).clm_apply continuous_snd).measurable).comp
       (hCm.prodMk hJt.measurable)
-  let cut := fun t (_x : Vec 2) => ocCutoff D.α D.q D.Λ F.m p.1 t
+  let cut := fun t (_x : Vec 2) => ocCutoff D.α D.q D.Λ F.m p.val t
   have hcut : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry cut) :=
-    (CycleReference.ocCutoff_contDiff hi.stage.base p.1).comp contDiff_fst
+    (CycleReference.ocCutoff_contDiff hi.stage.base p.val).comp contDiff_fst
   have hcutT := native_smooth_uniform_time_data cut hcut (a := F.tp) (b := F.tf)
   let nativeMeanOperatorNormedSpace : NormedSpace ℝ O := inferInstance
   let nativeMeanOperatorBoundedSMul : IsBoundedSMul ℝ O :=
@@ -643,7 +645,7 @@ theorem native_input_mean_word_operator_data (hi : NativeInput F) (p : OddSlot)
   · intro t _ht x A
     change cut t x • C t x (J t x A) = _
     rw [heJ]
-    by_cases hw : ocCutoff D.α D.q D.Λ F.m p.1 t = 0
+    by_cases hw : ocCutoff D.α D.q D.Λ F.m p.val t = 0
     · simp only [cut, hw, zero_smul]
     have htcell : (D.cellScaleSq F.m)⁻¹ * t ∈ Icc a b := by
       have htw := Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero
@@ -675,7 +677,7 @@ theorem native_input_mean_word_operator_coeff_of_path_action
       →L[ℝ] hr v.val.root,
       (∀ K, NativeUniformCoeff F.tp F.tf K L) ∧
       ∀ t ∈ Icc F.tp F.tf, ∀ x A,
-        L t x A = ocCutoff D.α D.q D.Λ F.m p.1 t •
+        L t x A = ocCutoff D.α D.q D.Λ F.m p.val t •
           nativeStagePathMeanCoefficient hi.stage p g n k m α ((D.cellScaleSq F.m)⁻¹ * t)
             (ρ⁻¹ • label t x) 0 v u
             ((c.compAlongOrderedFinpartition A
@@ -694,15 +696,15 @@ theorem native_input_mean_word_operator_coeff_of_path_action
     intro t ht l x
     ext A
     rw [heL t ht, heL t ht]
-    by_cases hz : ocCutoff D.α D.q D.Λ F.m p.1 t = 0
+    by_cases hz : ocCutoff D.α D.q D.Λ F.m p.val t = 0
     · simp only [hz, zero_smul]
     have htw := Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero
       (Construction.Stream.ocTau_pos hi.stage.base : 0 < ocTau D.α D.q D.Λ F.m) hz
     have hclock := EntryWeakProofs.weakData_cellScaleSq_pos
       D hi.stage.base hi.stage.profile hi.stage.band F.m
     have htcell : (D.cellScaleSq F.m)⁻¹ * t ∈
-        Icc (D.slotStart F.m p.1 / D.cellScaleSq F.m)
-          ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m) := by
+        Icc (D.slotStart F.m p.val / D.cellScaleSq F.m)
+          ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m) := by
       rw [inv_mul_eq_div]
       exact ⟨div_le_div_of_nonneg_right htw.1 hclock.le,
         div_le_div_of_nonneg_right htw.2 hclock.le⟩
@@ -735,7 +737,7 @@ theorem NativeUniformCoeff.sum_finset
   refine ⟨fun t ht => ContDiff.sum (fun i hi => (Q i hi).smooth t ht),
     fun t ht l x => Finset.sum_congr rfl (fun i hi => (Q i hi).periodic t ht l x),
     Finset.measurable_sum s (fun i hi => (Q i hi).measurable), fun n hn => ?_⟩
-  choose C hC using fun i : s => (Q i i.2).bound n hn
+  choose C hC using fun i : s => (Q i i.property).bound n hn
   refine ⟨∑ i : s, C i, fun t ht x => ?_⟩
   rw [iteratedFDeriv_fun_sum_apply (fun i hi =>
     ((Q i hi).smooth t ht).of_le (Nat.cast_le.mpr hn) |>.contDiffAt),
@@ -1073,7 +1075,7 @@ theorem native_input_readout_sobolev_time (hi : NativeInput F) :
   have hZtime (v : CompIn F.G.comps) : CycleEvolution.StrongTimeRegularity F.tp F.tf
       (fun t => truncateTorusHk (Nat.sub_le F.Naux 2) (Z v t)) (dZ v) := by
     have hs := native_succReadout_strong_time F.m (D.eps (F.m - 1)) F.η₀
-      (fun c t => truncateTorusHk (E := hr c.1.root) (Nat.sub_le F.Naux 2) (F.Y c t))
+      (fun c t => truncateTorusHk (E := hr c.val.root) (Nat.sub_le F.Naux 2) (F.Y c t))
       dY hYtime v
     simpa only [Z, dZ, FullLift.truncate_succReadout] using hs
   have hZcont (v : CompIn F.G.comps) : ContinuousOn (Z v) (Icc F.tp F.tf) :=

@@ -265,7 +265,8 @@ theorem seedEnv_higherLength {X : TermConstruction} {A : TermArgs X} {sXT sZT : 
   obtain ⟨-, -, -, hrecd, hord, -⟩ := hdata v₀ u₀ γ₀
   rw [hord] at h3
   rw [hrecd, hseedlev]
-  exact hGt ⟨v₀.1, Finset.filter_subset _ _ v₀.2⟩ ⟨u₀.1, Finset.filter_subset _ _ u₀.2⟩ γ₀ h3
+  exact hGt ⟨v₀.val, Finset.filter_subset _ _ v₀.property⟩
+    ⟨u₀.val, Finset.filter_subset _ _ u₀.property⟩ γ₀ h3
 
 /-- **The envelope input of the seed.** -/
 theorem seedEnvInputPart : SeedEnvInputPart := by
@@ -349,7 +350,7 @@ theorem seedEnvInputPart : SeedEnvInputPart := by
            inner_le := ?_
            reserve_le := ?_
            reserve_upper := fun v =>
-             (Construction.Preservation.Buffer.compReserve_le_one kS v.1).trans (by norm_num)
+             (Construction.Preservation.Buffer.compReserve_le_one kS v.val).trans (by norm_num)
            slot_order := le_rfl
            slow_order := le_rfl
            fast_order := le_rfl
@@ -359,7 +360,7 @@ theorem seedEnvInputPart : SeedEnvInputPart := by
   · change kS.mEnv ≤ 1 / ((kS.Hprod : ℝ) + 1)
     exact hmEnv.le
   · intro v
-    change 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kS v.1
+    change 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kS v.val
     exact retained_compReserve_ge hHprod (by simp [compGrade, hsb v])
 
 end AVRegularity.EntryTerminal.Ingredients
@@ -494,7 +495,8 @@ theorem seedSampledPart : SeedSampledPart := by
   have hmap : ‖(seed.fam.identity v u γ).map‖ ≤ 1 :=
     seed_map_norm_le_one_of_encoding henc
       (fun v u γ => actualSuccessor_map_norm_le_one hsucc (fun v u γ => (hrecW v u γ).2.2.2)
-        ⟨v.1, Finset.filter_subset _ _ v.2⟩ ⟨u.1, Finset.filter_subset _ _ u.2⟩ γ) v u γ
+        ⟨v.val, Finset.filter_subset _ _ v.property⟩
+        ⟨u.val, Finset.filter_subset _ _ u.property⟩ γ) v u γ
   -- scales
   have hqD : 1 < D.q := hDq ▸ X.hq.1
   have hΛD : 128 ≤ D.Λ := hDΛ ▸ h128
@@ -523,11 +525,11 @@ theorem seedSampledPart : SeedSampledPart := by
       (seed.fam.identity v u γ).record.length ≤ D.eps (seed.level - 1) :=
     fun h3 => ((hhl v u γ h3).trans hrhoe).trans hEE
   -- the reserves
-  have hres : 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kS v.1 :=
+  have hres : 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kS v.val :=
     retained_compReserve_ge hHprod (by simp [compGrade, hsb v])
-  have hm : 0 ≤ compReserve kS v.1 := le_trans (by positivity) hres
-  have hm2 : compReserve kS v.1 ≤ 2 :=
-    (Construction.Preservation.Buffer.compReserve_le_one kS v.1).trans (by norm_num)
+  have hm : 0 ≤ compReserve kS v.val := le_trans (by positivity) hres
+  have hm2 : compReserve kS v.val ≤ 2 :=
+    (Construction.Preservation.Buffer.compReserve_le_one kS v.val).trans (by norm_num)
   have hD' := (seed.fam.identity v u γ).le_D
   have hL := (seed.fam.identity v u γ).record.length_pos
   have hp := hphys k ScalarH D hDα hDq hDΛ hDζ hstream A.Ds j₀ (M + A.Jw) seed kS hcert hnat hlev

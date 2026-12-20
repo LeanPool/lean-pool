@@ -84,11 +84,11 @@ theorem nativeBudget_uniformCoeff_of_seminorm {E F : Type*} [NormedAddCommGroup 
     (hm : Measurable (fun z : Icc a b × Vec 2 => C z.1 z.2)) :
     NativeUniformCoeff a b K C := by
   refine ⟨hs, hp, ?_, fun n hn => ?_⟩
-  · have h1 : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => z.1.1) :=
+  · have h1 : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => z.val.1) :=
       measurable_fst.comp measurable_subtypeVal
-    have h2 : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => z.1.2) :=
+    have h2 : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => z.val.2) :=
       measurable_snd.comp measurable_subtypeVal
-    exact hm.comp ((h1.subtype_mk (h := fun z => z.2)).prodMk h2)
+    exact hm.comp ((h1.subtype_mk (h := fun z => z.property)).prodMk h2)
   · obtain ⟨M, hM⟩ := nativeBudget_array_bound C hρ hsm n hn
     refine ⟨(Fintype.card (DerivativeWord2 n) : ℝ) * M, fun t ht x => ?_⟩
     exact (nativeBudget_iteratedFDeriv_le_array (C t) n
@@ -293,39 +293,42 @@ theorem nativeBudget_kernel_windowBound {φ₀ : Vec 2 → ℝ} (hφs : ContDiff
     let k := tensorKer (momentKernel φ₀ S.order)
     have hev : Measurable (fun p : (Vec 2 →L[ℝ] Vec 2) × Vec 2 => p.1 p.2) :=
       (isBoundedBilinearMap_apply.continuous).measurable
-    have hX1 : Measurable (fun p : X × (Vec 2 × Vec 2) => p.1.1.1) :=
+    have hX1 : Measurable (fun p : X × (Vec 2 × Vec 2) => p.1.val.1) :=
       measurable_fst.comp (measurable_subtypeVal.comp measurable_fst)
-    have hX2 : Measurable (fun p : X × (Vec 2 × Vec 2) => p.1.1.2) :=
+    have hX2 : Measurable (fun p : X × (Vec 2 × Vec 2) => p.1.val.2) :=
       measurable_snd.comp (measurable_subtypeVal.comp measurable_fst)
     have hM : Measurable (fun p : X × (Vec 2 × Vec 2) =>
-        kerMap S.width (S.H₁ p.1.1.1) (S.H₂ p.1.1.1) p.2) := by
-      have e : (fun p : X × (Vec 2 × Vec 2) => kerMap S.width (S.H₁ p.1.1.1) (S.H₂ p.1.1.1) p.2) =
-          fun p => S.width • (S.H₁ p.1.1.1 p.2.1 + S.H₂ p.1.1.1 p.2.2) := by
+        kerMap S.width (S.H₁ p.1.val.1) (S.H₂ p.1.val.1) p.2) := by
+      have e : (fun p : X × (Vec 2 × Vec 2) =>
+          kerMap S.width (S.H₁ p.1.val.1) (S.H₂ p.1.val.1) p.2) =
+          fun p => S.width • (S.H₁ p.1.val.1 p.2.1 + S.H₂ p.1.val.1 p.2.2) := by
         funext p; simp [kerMap]
       rw [e]
       have hadd : Measurable (fun p : X × (Vec 2 × Vec 2) =>
-          S.H₁ p.1.1.1 p.2.1 + S.H₂ p.1.1.1 p.2.2) :=
+          S.H₁ p.1.val.1 p.2.1 + S.H₂ p.1.val.1 p.2.2) :=
         (hev.comp ((h1.comp hX1).prodMk (measurable_fst.comp measurable_snd))).add
           (hev.comp ((h2.comp hX1).prodMk (measurable_snd.comp measurable_snd)))
       exact hadd.const_smul S.width
     have hG : Measurable (fun p : X × (Vec 2 × Vec 2) =>
-        k p.2 • f p.1.1.1 (p.1.1.2 - kerMap S.width (S.H₁ p.1.1.1) (S.H₂ p.1.1.1) p.2)) := by
+        k p.2 • f p.1.val.1
+          (p.1.val.2 - kerMap S.width (S.H₁ p.1.val.1) (S.H₂ p.1.val.1) p.2)) := by
       have hk : Measurable (fun p : X × (Vec 2 × Vec 2) => k p.2) :=
         ((isKer_tensorKer (contDiff_momentKernel hφc hφs S.order)
           (hasCompactSupport_momentKernel hφc S.order)).smooth.continuous.measurable).comp
           measurable_snd
       refine hk.smul ?_
       have hz : Measurable (fun p : X × (Vec 2 × Vec 2) =>
-          (⟨(p.1.1.1, p.1.1.2 - kerMap S.width (S.H₁ p.1.1.1) (S.H₂ p.1.1.1) p.2), p.1.2⟩ : X)) :=
+          (⟨(p.1.val.1, p.1.val.2 - kerMap S.width (S.H₁ p.1.val.1) (S.H₂ p.1.val.1) p.2),
+            p.1.property⟩ : X)) :=
         (hX1.prodMk (hX2.sub hM)).subtype_mk
       exact Q.measurable.comp hz
     have hsm := hG.stronglyMeasurable.integral_prod_right' (ν := (volume : Measure (Vec 2 × Vec 2)))
-    have heq : (fun z : X => S.applyClassical φ₀ z.1.1 (f z.1.1) z.1.2) = fun z : X =>
-        ∫ ζ : Vec 2 × Vec 2, k ζ • f z.1.1
-          (z.1.2 - kerMap S.width (S.H₁ z.1.1) (S.H₂ z.1.1) ζ) := by
+    have heq : (fun z : X => S.applyClassical φ₀ z.val.1 (f z.val.1) z.val.2) = fun z : X =>
+        ∫ ζ : Vec 2 × Vec 2, k ζ • f z.val.1
+          (z.val.2 - kerMap S.width (S.H₁ z.val.1) (S.H₂ z.val.1) ζ) := by
       funext z
-      rw [nativeBudget_applyClassical_eq_op hφs hφsupp S z.1.1 (hcont _ z.2)
-        (Q.periodic _ z.2)]
+      rw [nativeBudget_applyClassical_eq_op hφs hφsupp S z.val.1 (hcont _ z.property)
+        (Q.periodic _ z.property)]
       rfl
     rw [heq]
     exact hsm.measurable
@@ -514,8 +517,9 @@ def ScalarPathMeanStatement : Prop :=
     (G : GenStage D hr Dm bw j₀) (hi : StageSuccessor.Input P Mn G)
     (g : ℕ) (π : StagePath G g) (p : OddSlot) (n : ℕ), 2 ≤ n → n ≤ Mn.N + Dm →
     let ρ := Mn.lenFactor * liftLength D G.level
-    let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π p (G.actual p))
-    let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual p).1
+    let Q := familyLiftData D G.level p.val (G.actual p).val ρ (pathEdges G π p (G.actual p))
+    let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val
+      (G.actual p).val
     let a := D.slotStart G.level p.val / D.cellScaleSq G.level
     let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
     ∀ f : Vec 2 → Fin (g + 1) → ℝ, ContDiff ℝ (⊤ : ℕ∞) f →
@@ -532,7 +536,7 @@ def WalkMeanExpansionStatement : Prop :=
     (G : GenStage D hr Dm bw j₀) (hi : StageSuccessor.Input P Mn G)
     (H : ℕ) (p : OddSlot) (g n : ℕ), g ≤ H → 2 ≤ n → n ≤ Mn.N + Dm →
     let ρ := Mn.lenFactor * liftLength D G.level
-    let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
+    let Q := familyLiftData D G.level p.val (G.actual p).val ρ (G.fam.fiber p (G.actual p))
     let F := stageFam G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p)
     let a := D.slotStart G.level p.val / D.cellScaleSq G.level
     let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
@@ -543,9 +547,9 @@ def WalkMeanExpansionStatement : Prop :=
         (fun _ => f) g n t X z k v)) =
       ∑ u : CompIn G.comps, ∑ q : F.Walk g u v,
         let π := Classical.choose (stage_walk_path q)
-        let Qp := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π p (G.actual p))
+        let Qp := familyLiftData D G.level p.val (G.actual p).val ρ (pathEdges G π p (G.actual p))
         let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual
-          p).1
+          p).val
         fieldCellMean (fun z => liftFluxX Qp C
           (fun _ Y => Pi.single (0 : Fin (g + 1)) (ℓ (F.compMap q (f Y u))))
           g n t X z k) (Fin.last g)
@@ -604,9 +608,9 @@ theorem mean_coefficient_action (hi : StageSuccessor.Input P Mn G)
     ℓ (liftApply (n - 1) (nativeStagePathMeanCoefficient hi p g n k) (fun _ => f) t X z v) =
       ∑ u : CompIn G.comps, ∑ q : F.Walk g u v,
         let π := Classical.choose (stage_walk_path q)
-        let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π p (G.actual p))
+        let Q := familyLiftData D G.level p.val (G.actual p).val ρ (pathEdges G π p (G.actual p))
         let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual
-          p).1
+          p).val
         liftApply (n - 1) (actualMeanFluxCoefficient Q C g n k)
           (fun _ Y => Pi.single (0 : Fin (g + 1)) (ℓ (F.compMap q (f Y u)))) t X z (Fin.last g) :=
             by

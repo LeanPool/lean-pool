@@ -426,8 +426,7 @@ universe u v
 /-- The compact-datum bound used by the rough full-field estimate. -/
 abbrev RoughCompactBound
     {ι : Type u} [Fintype ι] {h : ι → Type v} [∀ i, NormedAddCommGroup (h i)]
-    [∀ i, InnerProductSpace ℝ (h i)] [∀ i, FiniteDimensional ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
+    [∀ i, InnerProductSpace ℝ (h i)] [∀ i, CompleteSpace (h i)]
     {D Nw : ℕ} (Kf m : ℕ) (d Ks : Fin Nw → ℕ) (π : ι → ℝ)
     (letters : Fin Nw → CycleLetter ι h D)
     (S ηg t₀ ϖ : ℝ) (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (v : ℝ → Vec 2 → Vec 2)
@@ -447,8 +446,7 @@ abbrev RoughCompactBound
 /-- The weak continuity bound on capped slots used by the rough full-field estimate. -/
 abbrev RoughWeakContinuityBound
     {ι : Type u} [Fintype ι] {h : ι → Type v} [∀ i, NormedAddCommGroup (h i)]
-    [∀ i, InnerProductSpace ℝ (h i)] [∀ i, FiniteDimensional ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
+    [∀ i, InnerProductSpace ℝ (h i)] [∀ i, CompleteSpace (h i)]
     {D Nw : ℕ} (Kf m : ℕ) (d Ks : Fin Nw → ℕ) (π : ι → ℝ)
     (letters : Fin Nw → CycleLetter ι h D)
     (S ηg t₀ ϖ : ℝ) (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (v : ℝ → Vec 2 → Vec 2)
@@ -471,7 +469,9 @@ abbrev RoughWeakContinuityBound
 private theorem compact_single_test {ι : Type u} [DecidableEq ι] {h : ι → Type v}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
     (x : ι) (Φ : Vec 2 → h x) (hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ) (hΦc : HasCompactSupport Φ) :
-    ∀ x', ContDiff ℝ (⊤ : ℕ∞) (Pi.single x Φ x') ∧ HasCompactSupport (Pi.single x Φ x') := by
+    ∀ x',
+      ContDiff ℝ (⊤ : ℕ∞) (Pi.single (M := fun i => Vec 2 → h i) x Φ x') ∧
+      HasCompactSupport (Pi.single (M := fun i => Vec 2 → h i) x Φ x') := by
   intro x'
   by_cases hx : x' = x
   · subst hx

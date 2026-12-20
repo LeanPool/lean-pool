@@ -383,9 +383,9 @@ def fsPieceArray (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
     (x : Vec 2) : ∀ d : ℕ, DerivativeWord2 (d - 1) → Vec 2 :=
   fun d I =>
     if IsAdmissibleChain D b j₀ G'.level p.val
-        ((G'.actual p).1.recenter D (((G'.fam.piece p).material t).symm x))
+        ((G'.actual p).val.recenter D (((G'.fam.piece p).material t).symm x))
     then fluxCoeff (firstSourceFlux D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level)
-        Mn.N Mn.p Mn.anchor Cc0 t ((G'.actual p).1.recenter D (((G'.fam.piece p).material t).symm
+        Mn.N Mn.p Mn.anchor Cc0 t ((G'.actual p).val.recenter D (((G'.fam.piece p).material t).symm
           x))
         ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)) d I 0
     else 0
@@ -518,15 +518,15 @@ theorem fs_isDiag_cases {G : GenStage D hr Dm b j₀} (m : ℕ) (s : SuccSource 
 theorem fs_diag_data {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀} {depth : ℕ}
     {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
     (hin : SplitInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G') (v : CompIn G.comps) :
-    ∃ (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1), u1.1 = v.1 ∧
-      compParent G.level v1.1 = v.1 ∧
+    ∃ (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1), u1.val = v.val ∧
+      compParent G.level v1.val = v.val ∧
       G'.prov v1 u1 γ0 = Prov.letter G.level WordLetter.diag [] ∧
-      D.eps (G.level - 1) ^ (Mn.η0 * ((compWord G.level v1.1).length : ℝ)) *
-        (W.e v1 u1 γ0).1.lam G.level Mn.η0 = 1 ∧
+      D.eps (G.level - 1) ^ (Mn.η0 * ((compWord G.level v1.val).length : ℝ)) *
+        (W.e v1 u1 γ0).val.lam G.level Mn.η0 = 1 ∧
       ∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'), u'.val ∈ G.comps →
-        compParent G.level v'.val = v.1 →
+        compParent G.level v'.val = v.val →
         G'.prov v' u' γ' = Prov.letter G.level WordLetter.diag [] →
-        v' = v1 ∧ u' = u1 ∧ (W.e v' u' γ').1 = (W.e v1 u1 γ0).1 := by
+        v' = v1 ∧ u' = u1 ∧ (W.e v' u' γ').val = (W.e v1 u1 γ0).val := by
   have bk := rootSourceBookkeeping P Mn G G' hin.stage hin.successor W
   have hdiagA : WordLetter.diag ∈ Mn.A := by
     obtain ⟨Dord, nMax, hMax, npad, hA, -⟩ := hin.range
@@ -539,7 +539,7 @@ theorem fs_diag_data {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b
     exact ⟨by simp [SuccSource.word], hdiagA⟩
   obtain ⟨v1, u1, γ0, he0, hu1⟩ := bk.2.2 _ hval rfl
   obtain ⟨hw0, hos0, hot0, hpar0, hcw0, hwt0, hdiag0⟩ := bk.2.1 v1 u1 γ0 hu1
-  have hsrc0 : (W.e v1 u1 γ0).1.oldSrc = v.1 := by rw [he0]; rfl
+  have hsrc0 : (W.e v1 u1 γ0).val.oldSrc = v.val := by rw [he0]; rfl
   have hprov0 : G'.prov v1 u1 γ0 = Prov.letter G.level WordLetter.diag [] :=
     hdiag0.1 (by rw [he0]; trivial)
   refine ⟨v1, u1, γ0, ?_, ?_, hprov0, hwt0, ?_⟩
@@ -547,21 +547,21 @@ theorem fs_diag_data {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b
   · rw [hpar0, he0]; rfl
   · intro v' u' γ' hu' hpar hprov
     obtain ⟨hw, hos, hot, hpar', hcw, hwt, hdiag⟩ := bk.2.1 v' u' γ' hu'
-    have hD : (W.e v' u' γ').1.IsDiag := hdiag.2 hprov
+    have hD : (W.e v' u' γ').val.IsDiag := hdiag.2 hprov
     have hprovS := (rsb_isDiag_iff G.level _).1 hD
     obtain ⟨t, w, hs⟩ := fs_isDiag_cases G.level _ hprovS
-    have hold : (W.e v' u' γ').1.oldTgt = v.1 := by rw [← hpar', hpar]
+    have hold : (W.e v' u' γ').val.oldTgt = v.val := by rw [← hpar', hpar]
     have hwv : w = v := by
       apply Subtype.ext
-      have : (W.e v' u' γ').1.oldTgt = w.1 := by rw [hs]; rfl
+      have : (W.e v' u' γ').val.oldTgt = w.val := by rw [hs]; rfl
       rw [← this, hold]
     have ht : t = [] := by rw [← hw, hs]; rfl
-    have hs' : (W.e v' u' γ').1 = (W.e v1 u1 γ0).1 := by rw [hs, he0, ht, hwv]
+    have hs' : (W.e v' u' γ').val = (W.e v1 u1 γ0).val := by rw [hs, he0, ht, hwv]
     refine ⟨?_, ?_, hs'⟩
     · apply Subtype.ext
-      rw [← (W.e v' u' γ').2.2.2, ← (W.e v1 u1 γ0).2.2.2, hs']
+      rw [← (W.e v' u' γ').property.2.2, ← (W.e v1 u1 γ0).property.2.2, hs']
     · apply Subtype.ext
-      rw [← (W.e v' u' γ').2.2.1, ← (W.e v1 u1 γ0).2.2.1, hs']
+      rw [← (W.e v' u' γ').property.2.1, ← (W.e v1 u1 γ0).property.2.1, hs']
 
 end AVRegularity.Construction.Preservation.Residual.FluxCancellation
 end
@@ -590,7 +590,7 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   [∀ r, CompleteSpace (hr r)] in
 theorem fs_rootDiag_collapse {G G' : GenStage D hr Dm b j₀}
     (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
-    (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hu : u1.1 ∈ G.comps)
+    (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hu : u1.val ∈ G.comps)
     (hprov0 : G'.prov v1 u1 γ0 = Prov.letter G.level WordLetter.diag [])
     (huniq : ∀ (u' : CompIn G'.comps) (γ' : G'.fam.Γ v1 u'), u'.val ∈ G.comps →
         G'.prov v1 u' γ' = Prov.letter G.level WordLetter.diag [] →
@@ -684,11 +684,11 @@ theorem hl_liftFluxX_field_congr {ι : Type*} [Fintype ι] {hs : ι → Type*}
 
 /-- The coordinates of a coarse field of a stage: a component and a basis index of its fibre. -/
 abbrev HLIdx (G : GenStage D hr Dm b j₀) : Type :=
-  Σ w : CompIn G.comps, Fin (Module.finrank ℝ (hr w.1.root))
+  Σ w : CompIn G.comps, Fin (Module.finrank ℝ (hr w.val.root))
 
 /-- The coordinate functional of an index. -/
-def hlCoordL (G : GenStage D hr Dm b j₀) (s : HLIdx G) : hr s.1.1.root →L[ℝ] ℝ :=
-  LinearMap.toContinuousLinearMap ((Module.finBasis ℝ (hr s.1.1.root)).coord s.2)
+def hlCoordL (G : GenStage D hr Dm b j₀) (s : HLIdx G) : hr s.1.val.root →L[ℝ] ℝ :=
+  LinearMap.toContinuousLinearMap ((Module.finBasis ℝ (hr s.1.val.root)).coord s.2)
 
 /-- The coordinate profile of a coarse field. -/
 def hlCoord (G : GenStage D hr Dm b j₀) (a₀ : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
@@ -696,8 +696,8 @@ def hlCoord (G : GenStage D hr Dm b j₀) (a₀ : Vec 2 → ∀ v : CompIn G.com
   fun Y => hlCoordL G s (a₀ Y s.1)
 
 /-- The basis vector of an index. -/
-def hlVec (G : GenStage D hr Dm b j₀) (s : HLIdx G) : hr s.1.1.root :=
-  Module.finBasis ℝ (hr s.1.1.root) s.2
+def hlVec (G : GenStage D hr Dm b j₀) (s : HLIdx G) : hr s.1.val.root :=
+  Module.finBasis ℝ (hr s.1.val.root) s.2
 
 /-- A coarse field is the sum of its coordinates. -/
 theorem hl_field_decomp (G : GenStage D hr Dm b j₀)
@@ -708,7 +708,7 @@ theorem hl_field_decomp (G : GenStage D hr Dm b j₀)
   rw [Finset.sum_apply, Fintype.sum_sigma, Finset.sum_eq_single w]
   · simp only [Pi.single_eq_same, hlCoord, hlCoordL, hlVec,
       LinearMap.coe_toContinuousLinearMap', Module.Basis.coord_apply]
-    exact ((Module.finBasis ℝ (hr w.1.root)).sum_repr (a₀ Y w)).symm
+    exact ((Module.finBasis ℝ (hr w.val.root)).sum_repr (a₀ Y w)).symm
   · intro w' _ hw'
     exact Finset.sum_eq_zero fun i _ => Pi.single_eq_of_ne (Ne.symm hw') _
   · intro h
@@ -755,11 +755,11 @@ theorem hl_hlIn_decomp (G : GenStage D hr Dm b j₀) {h : ℕ} (π : StagePath G
 /-- The constant of a coordinate on the source of the path, and off it. -/
 theorem hl_pathConst_eq (G : GenStage D hr Dm b j₀) {h : ℕ} (π : StagePath G h) {r : ℕ}
     (ℓ : hr r →L[ℝ] ℝ) (s : HLIdx G) (hπ : π.src ∈ G.comps) :
-    hlPathConst G π ℓ s = if π.src = s.1.1 then
-      ℓ (rootPathMap hr s.1.1.root π.mapList r (hlVec G s)) else 0 := by
+    hlPathConst G π ℓ s = if π.src = s.1.val then
+      ℓ (rootPathMap hr s.1.val.root π.mapList r (hlVec G s)) else 0 := by
   classical
   obtain ⟨w, i⟩ := s
-  by_cases hw : π.src = w.1
+  by_cases hw : π.src = w.val
   · have hw' : (⟨π.src, hπ⟩ : CompIn G.comps) = w := Subtype.ext hw
     subst hw'
     simp [hlPathConst, hπ]
@@ -939,10 +939,10 @@ theorem hl_flux_pointwise_of_decomposed
         (hlStageCtx G m k A ρ p c h Ccπ t (a t) s).formX n (g + 1)
           ((stageFam G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c).walkDat q) κ X z •
           (stageFam G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c).compMap q (hlVec G s)) =
-      ∑ π : StagePath G (g + 1), if π.src = s.1.1 ∧ π.tgt = v.val then
+      ∑ π : StagePath G (g + 1), if π.src = s.1.val ∧ π.tgt = v.val then
         (hlStageCtx G m k A ρ p c h Ccπ t (a t) s).formX n (g + 1)
           (pathDat G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c π) κ X z *
-          ℓ (rootPathMap hr s.1.1.root π.mapList v.val.root (hlVec G s)) else 0 := fun s =>
+          ℓ (rootPathMap hr s.1.val.root π.mapList v.val.root (hlVec G s)) else 0 := fun s =>
     hl_dual_walk_sum s.1 v (hlVec G s) ℓ
       (fun cd => (hlStageCtx G m k A ρ p c h Ccπ t (a t) s).formX n (g + 1) cd κ X z)
   refine (Finset.sum_congr rfl fun s _ => h2 s).trans ?_
@@ -953,7 +953,7 @@ theorem hl_flux_pointwise_of_decomposed
   · rw [ite_eq_left ⟨htg, hπ⟩, hl_path_flux_last H Hd hg π ht a ha ℓ n X z κ]
     refine Finset.sum_congr rfl fun s _ => ?_
     rw [hl_pathConst_eq G π ℓ s hπ]
-    by_cases hs : π.src = s.1.1
+    by_cases hs : π.src = s.1.val
     · rw [ite_eq_left ⟨hs, htg⟩, ite_eq_left hs]
     · rw [ite_eq_right (fun hc => hs hc.1), ite_eq_right hs, mul_zero]
   · rw [ite_eq_right (fun hc => htg hc.1)]
@@ -1031,12 +1031,12 @@ theorem right_field_covPolyP (Mn : SuccMenu) {G : GenStage D hr Dm b j₀}
       (fun y => g y v))
     (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (t : ℝ) {r : ℕ} (π : StagePath G r)
     (hπ : π.src ∈ G.comps) :
-    (fun z => ℓ (rootPathMap hr π.src.root π.mapList v.1.root
+    (fun z => ℓ (rootPathMap hr π.src.root π.mapList v.val.root
       (menuCovPRep Mn D G.level Mn.p (fun _ => g) t z ⟨π.src, hπ⟩))) =
     covPolyP (menuCovPrimitive D Mn G.level t) Mn.p (rightField g v ℓ π hπ) := by
   funext z
   have := covProj_covPolyP (menuCovPrimitive D Mn G.level t)
-    (ℓ.comp (rootPathMap hr π.src.root π.mapList v.1.root)) Mn.p
+    (ℓ.comp (rootPathMap hr π.src.root π.mapList v.val.root)) Mn.p
     (f := fun y' => g y' ⟨π.src, hπ⟩)
     ((hg _).of_le (by exact_mod_cast le_top)) z
   exact this
@@ -1068,11 +1068,11 @@ theorem rightU_eq (h1 : RightPulseReadStatement) (h3 : RightPathLinearStatement)
     congr 1
     rw [h1 H5 P Mn G G' depth CcT hin W g hg v t ℓ j k hk hcut r hr' n hn y]
     refine finsum_congr fun π => ?_
-    by_cases hπ : π.tgt = v.1 ∧ π.src ∈ G.comps
+    by_cases hπ : π.tgt = v.val ∧ π.src ∈ G.comps
     · simp only [hπ, and_self, dite_true, rightTerm]
       rw [right_field_covPolyP Mn g hg v ℓ t π hπ.2,
         h3 P Mn G G' depth CcT hin W t k hk hcut r hr' n hn π (rightField g v ℓ π hπ.2)
-          ((ℓ.comp (rootPathMap hr π.src.root π.mapList v.1.root)).contDiff.comp
+          ((ℓ.comp (rootPathMap hr π.src.root π.mapList v.val.root)).contDiff.comp
             (hg ⟨π.src, hπ.2⟩)) y]
       simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     · simp [hπ, rightTerm]

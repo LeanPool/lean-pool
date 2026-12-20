@@ -172,10 +172,10 @@ theorem weakStageTrace_truncate_zero (S : WeakRawSetting R) (m i : ℕ)
     (v : CompIn (S.stage (i - 1)).comps) :
     truncateTorusHk (Nat.zero_le _) (weakStageTrace S m i Ui t v) =
       truncateTorusHk (Nat.zero_le R.Kw) (Ub₀ v) := by
-  by_cases hv : v.1 ∈ (S.stage i).comps
+  by_cases hv : v.val ∈ (S.stage i).comps
   · exact (congrArg (truncateTorusHk (Nat.zero_le _))
       (weakStageTrace_old S m i Ui t v hv)).trans
-      ((htrace ⟨v.1, hv⟩).trans (congrArg (truncateTorusHk (Nat.zero_le R.Kw)) (htr.1 v hv)).symm)
+      ((htrace ⟨v.val, hv⟩).trans (congrArg (truncateTorusHk (Nat.zero_le R.Kw)) (htr.1 v hv)).symm)
   · have h1 : truncateTorusHk (Nat.zero_le (weakReductionReserve R m v.val))
         (weakStageTrace S m i Ui t v) = 0 :=
       (congrArg (truncateTorusHk (Nat.zero_le _)) (weakStageTrace_new S m i Ui t v hv)).trans
@@ -322,19 +322,19 @@ theorem weakStage_coupled_consistent (hM2 : 2 ≤ S.M)
     (hred : IsWeakReduction S.P A.φ₀ A.hφ₀ R.nW S.M A.Jw R.Kw 0 K.a (K.a + A.T₀) θ S.stage K.tq
       Ur Urw Urk) :
     (∀ v : CompIn (S.stage (S.M + A.Jw)).comps, ∀ t ∈ Set.Icc K.troot (K.a + A.T₀),
-      truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (S.M + A.Jw) v t) =
+      truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (S.M + A.Jw) v t) =
         Ur (S.M + A.Jw) v t) ∧
     (∀ i, S.M < i → i ≤ S.M + A.Jw → ∀ v : CompIn (S.stage (i - 1)).comps,
       ∀ t ∈ Set.Icc (K.tq i) (K.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) =
           Ur (i - 1) v t) ∧
     ∀ i, S.M < i → i ≤ S.M + A.Jw → ∀ v : CompIn (S.stage (i - 1)).comps,
       ∀ᵐ t ∂(volume.restrict (Set.Icc (K.tq i) (K.a + A.T₀))),
-        truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_kw_le R m v.1))
+        truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_kw_le R m v.val))
           (Whi (i - 1) v t) = Urw (i - 1) v t := by
   have hval : ∀ i, S.M < i → i ≤ S.M + A.Jw → ∀ v : CompIn (S.stage (i - 1)).comps,
       ∀ t ∈ Set.Icc (K.tq i) (K.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) =
           Ur (i - 1) v t :=
     fun i hMi hi v t ht => truncate_eq_of_truncate_zero_eq _ _ _
       (weakStage_agreeZero S K m hM2 hroot hpass hred i hMi hi v t ht)
@@ -407,10 +407,10 @@ theorem weakReduction_higher (hcommon : WeakEntryCommonOK plan) {x : WeakEntryDa
       (∀ i, x.M < i → i ≤ x.M + A.Jw → WeakReductionPassage s m Uhi Whi i) ∧
       (∀ j, x.M ≤ j → j ≤ x.M + A.Jw → ∀ v : CompIn (g.stage j).comps,
         ∀ t ∈ Set.Icc (s.tq (j + 1)) (x.a + A.T₀),
-          truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi j v t) = r.Ur j v t) ∧
+          truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi j v t) = r.Ur j v t) ∧
       ∀ j, x.M ≤ j → j < x.M + A.Jw → ∀ v : CompIn (g.stage j).comps,
         ∀ᵐ t ∂(volume.restrict (Set.Icc (s.tq (j + 1)) (x.a + A.T₀))),
-          truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_kw_le R m v.1)) (Whi j v t) =
+          truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_kw_le R m v.val)) (Whi j v t) =
             r.Urw j v t := by
   obtain ⟨Uhi, Whi, hroot, hpass, hvr, hval, hlift⟩ :=
     weakStage_higher (weakEntryRawSetting g) (weakEntryData_M_ge_two hcommon x)
@@ -555,10 +555,10 @@ def WeakEntryHighTraceRestrictionStatement (hr : ℕ → Type)
     ∀ (U : ∀ v : CompIn S, TorusHk (K v.val) (hr v.val.root))
       (V : ∀ v : CompIn S, TorusHk P (hr v.val.root)),
       (∀ v, truncateTorusHk (Nat.zero_le _) (U v) = truncateTorusHk (Nat.zero_le P) (V v)) →
-      massNormSq ρ (fun v : CompIn S' => π v.1)
-        (fun v => (if hv : v.1 ∈ S then U ⟨v.1, hv⟩ else
+      massNormSq ρ (fun v : CompIn S' => π v.val)
+        (fun v => (if hv : v.val ∈ S then U ⟨v.val, hv⟩ else
           (0 : TorusHk (K v.val) (hr v.val.root))).val) ≤
-      massNormSq ρ' (fun v : CompIn S => π v.1) (fun v => (V v).val)
+      massNormSq ρ' (fun v : CompIn S => π v.val) (fun v => (V v).val)
 
 /-- Restriction to old components, truncation and radius lowering cost no
 constant, independently of the number of components or the ambient cap. -/
@@ -574,24 +574,24 @@ theorem weak_entry_high_trace_restriction (hr : ℕ → Type)
     simp only [F, hv, ↓reduceDIte]
     exact mul_nonneg (inv_nonneg.mpr (hπ v)) (factorialNormSq_nonneg _ _)
   have hterm (v : CompIn S') :
-      (π v.1)⁻¹ * factorialNormSq ρ (if hv : v.1 ∈ S then U ⟨v.1, hv⟩ else
+      (π v.val)⁻¹ * factorialNormSq ρ (if hv : v.val ∈ S then U ⟨v.val, hv⟩ else
         (0 : TorusHk (K v.val) (hr v.val.root))).val ≤
-        if v.1 ∈ S then F v.1 else 0 := by
-    by_cases hv : v.1 ∈ S
+        if v.val ∈ S then F v.val else 0 := by
+    by_cases hv : v.val ∈ S
     · simp only [hv, ↓reduceDIte, ↓reduceIte, F]
-      have he : truncateTorusHk (hK v.1) (V ⟨v.1, hv⟩) = U ⟨v.1, hv⟩ :=
-        truncate_eq_of_truncate_zero_eq (hK v.1) _ _ (hUV _).symm
-      apply mul_le_mul_of_nonneg_left _ (inv_nonneg.mpr (hπ v.1))
+      have he : truncateTorusHk (hK v.val) (V ⟨v.val, hv⟩) = U ⟨v.val, hv⟩ :=
+        truncate_eq_of_truncate_zero_eq (hK v.val) _ _ (hUV _).symm
+      apply mul_le_mul_of_nonneg_left _ (inv_nonneg.mpr (hπ v.val))
       rw [← he]
-      exact (CycleComparison.Error.factorialNormSq_truncateTorusHk_le (hK v.1) ρ _).trans
+      exact (CycleComparison.Error.factorialNormSq_truncateTorusHk_le (hK v.val) ρ _).trans
         (CycleJointProofs.factorialNormSq_mono_radius hρ hρ' _)
     · simp only [hv, ↓reduceDIte, ↓reduceIte, ZeroMemClass.coe_zero]
       simp [factorialNormSq, derivativeNormSq]
   unfold massNormSq
   apply (Finset.sum_le_sum fun v _ => hterm v).trans
   calc
-    _ ≤ ∑ v : CompIn S, F v.1 := EntryTerminal.Ingredients.sum_compIn_ite_le F hF
-    _ = _ := Finset.sum_congr rfl fun v _ => by simp only [F, v.2, ↓reduceDIte]
+    _ ≤ ∑ v : CompIn S, F v.val := EntryTerminal.Ingredients.sum_compIn_ite_le F hF
+    _ = _ := Finset.sum_congr rfl fun v _ => by simp only [F, v.property, ↓reduceDIte]
 
 end AVRegularity.Providers.WeakGen.Reduction
 end

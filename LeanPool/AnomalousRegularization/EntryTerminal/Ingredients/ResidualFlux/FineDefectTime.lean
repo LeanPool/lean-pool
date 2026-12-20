@@ -145,7 +145,7 @@ Special case: `ℓ` fixed gives `termReconEnergy` back. -/
 only through `rpord A ℓ`). -/
 theorem reconEnergyU_of_statements (hL : EnergyLargeStatement) (hC : EnergyChainStatement)
     (hS : EnergySolutionStatement) : ReconPrefixU (κ := {Cs : ℝ // 0 ≤ Cs})
-    fun c x kc ℓ Cs => ∀ hW, ReconEnergyAt c x kc ℓ hW Cs.1 := by
+    fun c x kc ℓ Cs => ∀ hW, ReconEnergyAt c x kc ℓ hW Cs.val := by
   intro X
   obtain ⟨ΛL, hΛL, hL⟩ := hL X
   obtain ⟨ΛS, hΛS, hS⟩ := hS X
@@ -176,7 +176,7 @@ theorem reconEnergyU_of_statements (hL : EnergyLargeStatement) (hC : EnergyChain
 
 /-- The energy step with the offset after the datum. -/
 theorem reconEnergyU : ReconPrefixU (κ := {Cs : ℝ // 0 ≤ Cs})
-    fun c x kc ℓ Cs => ∀ hW, ReconEnergyAt c x kc ℓ hW Cs.1 :=
+    fun c x kc ℓ Cs => ∀ hW, ReconEnergyAt c x kc ℓ hW Cs.val :=
   reconEnergyU_of_statements energyLarge energyChain energySolution
 
 end AVRegularity.EntryTerminal.Ingredients.Recon.Energy
@@ -246,13 +246,13 @@ theorem covGrad_ctx_energy (X : TermConstruction) :
   have hh : 0 < c.D.termH M := Construction.Stream.ocTauPP_pos (le_trans (by norm_num) hΛD)
   have hρ : 0 < rRho c := Real.sqrt_pos.2 (mul_pos hν hh)
   have hπW : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.val
   have hπT : ∀ w, 0 < (c.Gt'.retained M 1 A.RT).mass c.lawT w := fun w =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawT w.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawT w.val
   have hsol := c.sol
   unfold GenStage.IsRegSolution at hsol
   obtain ⟨hcont, hmem, hae, -⟩ := hsol
-  have hroots : ∀ v : CompIn c.Gw.comps, v.1.births = [] := c.weak.2.2.2.2.1
+  have hroots : ∀ v : CompIn c.Gw.comps, v.val.births = [] := c.weak.2.2.2.2.1
   have hlevel : c.Gw.level = M := c.weak.2.2.1
   have hold : ∀ v ∈ c.Gw.comps, ∀ e ∈ v.births, M ≤ e.scale := by
     intro v hv e he
@@ -269,8 +269,8 @@ theorem covGrad_ctx_energy (X : TermConstruction) :
       (S' := (c.Gt'.retained M 1 A.RT).comps) M (c.D.eps (M - 1)) A.η₀ (rRho c)
       (c.D.κ (M - 1)) c.tp (c.a + A.T₀) (((wordsUpTo A.alph (A.RT + 1)).card : ℝ) + 1) hE0
       (by positivity) (c.Gw.mass c.lawW) ((c.Gt'.retained M 1 A.RT).mass c.lawT) hπW hπT
-      (fun w => readout_parent_mem hM1 hold (hsub w.2)) hent
-      (fun v => by exact_mod_cast readout_indexed_fiber_card_le hM1 hold hsub v.1)
+      (fun w => readout_parent_mem hM1 hold (hsub w.property)) hent
+      (fun v => by exact_mod_cast readout_indexed_fiber_card_le hM1 hold hsub v.val)
       c.Z c.Zw hmem
   have hTe : c.tp + rTobs c = c.a + A.T₀ := by
     unfold rTobs
@@ -366,7 +366,7 @@ theorem covTruncGradStep : CovTruncGradStatement := by
   have hh : 0 < c.D.termH M := Construction.Stream.ocTauPP_pos (le_trans (by norm_num) hΛD)
   have hρ : 0 < c.D.termRho cr M := mul_pos (x.one ▸ one_pos) (Real.sqrt_pos.2 (mul_pos hν hh))
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.val
   have hε0 : 0 < c.D.eps (M - 1) := (Scales.epsilon_basic hq1 hΛD).1
   have hω : 0 ≤ Ccov * c.D.eps (M - 1) ^ ocDelta c.D.α c.D.q :=
     mul_nonneg hCcov (Real.rpow_pos_of_pos hε0 _).le

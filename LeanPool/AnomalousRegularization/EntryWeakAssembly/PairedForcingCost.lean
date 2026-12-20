@@ -1093,12 +1093,12 @@ theorem weak_entry_paired_forcing_cost (plan : WeakEntryGluePlan) :
         (weakStoredLedgerData A).C * x.D.eps x.M ^ weakChi B.α B.q A.η₀) R.L hεpos hc0
       hθ0 (le_of_eq (by rw [hQ]))
   have hre : ∀ v : CompIn (g.stage x.M).comps,
-      (g.Gw.mass law (g.relabel v))⁻¹ = (weakMass x.D A.Nw A.Jw A.η₀ v.1)⁻¹ := fun v => by
+      (g.Gw.mass law (g.relabel v))⁻¹ = (weakMass x.D A.Nw A.Jw A.η₀ v.val)⁻¹ := fun v => by
     rw [weakEncoding_mass A.Nw A.Jw A.η₀ _ _ (g.stage x.M) g.Gw g.relabel g.encoding law hm v]
   have hsum : (∑ u, ENNReal.ofReal ((g.Gw.mass law u)⁻¹) *
       ∫⁻ t, ENNReal.ofReal (gradFactorialNormSq (x.D.termRStar (plan.radius R) x.M)
         (Wf u t).val) ∂μ) =
-      ∑ v : CompIn (g.stage x.M).comps, ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.1)⁻¹) *
+      ∑ v : CompIn (g.stage x.M).comps, ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.val)⁻¹) *
         ∫⁻ t, ENNReal.ofReal (gradFactorialNormSq (x.D.termRStar (plan.radius R) x.M)
           (weakHighLift g m0 (Whi x.M) v t).val) ∂μ := by
     rw [← g.relabel.sum_comp]
@@ -1110,24 +1110,24 @@ theorem weak_entry_paired_forcing_cost (plan : WeakEntryGluePlan) :
     subst hsv
     rfl
   have hSE := pfc_strongEnergy_sq_ge (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M)
-    (fun v : CompIn (g.stage x.M).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1)
+    (fun v : CompIn (g.stage x.M).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val)
     (s.tq (x.M + 1)) (x.a + A.T₀) (weakHighFamily g m0 (Uhi x.M)) (weakHighLift g m0 (Whi x.M))
   calc _ ≤ _ := hint
     _ = ENNReal.ofReal K0 * ∑ v : CompIn (g.stage x.M).comps,
-        ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.1)⁻¹) *
+        ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.val)⁻¹) *
           ∫⁻ t, ENNReal.ofReal (gradFactorialNormSq (x.D.termRStar (plan.radius R) x.M)
             (weakHighLift g m0 (Whi x.M) v t).val) ∂μ := by rw [hsum]
     _ ≤ ENNReal.ofReal ((Q ^ 2 / plan.radius R ^ (2 * R.L)) *
           x.D.eps x.M ^ (2 * (weakChi B.α B.q A.η₀ + A.σw * R.L)) * x.D.κ x.M ^ 2) *
         ∑ v : CompIn (g.stage x.M).comps,
-        ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.1)⁻¹) *
+        ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.val)⁻¹) *
           ∫⁻ t, ENNReal.ofReal (gradFactorialNormSq (x.D.termRStar (plan.radius R) x.M)
             (weakHighLift g m0 (Whi x.M) v t).val) ∂μ :=
         mul_le_mul_left (ENNReal.ofReal_le_ofReal hK) _
     _ = ENNReal.ofReal ((Q ^ 2 / plan.radius R ^ (2 * R.L)) *
           x.D.eps x.M ^ (2 * (weakChi B.α B.q A.η₀ + A.σw * R.L)) * x.D.κ x.M) *
         ∑ v : CompIn (g.stage x.M).comps,
-        ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.1)⁻¹) *
+        ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.val)⁻¹) *
           (ENNReal.ofReal (x.D.κ x.M) *
           ∫⁻ t, ENNReal.ofReal (gradFactorialNormSq (x.D.termRStar (plan.radius R) x.M)
             (weakHighLift g m0 (Whi x.M) v t).val) ∂μ) := by

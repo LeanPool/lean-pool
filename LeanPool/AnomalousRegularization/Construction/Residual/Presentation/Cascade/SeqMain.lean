@@ -151,11 +151,12 @@ theorem frontierAt {C : ℝ} {mStar : ℕ} {grade : Bool}
       (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk)
     (yom : ∀ v u (_ : c.G'.fam.Γ v u), ℝ →
       TorusHk (k + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root))
-    (hyom : ∀ v u (γ : c.G'.fam.Γ v u) (hu : IsRetained c.m H J u.1),
+    (hyom : ∀ v u (γ : c.G'.fam.Γ v u) (hu : IsRetained c.m H J u.val),
       ∀ᵐ t ∂(volume.restrict (Set.Icc c.tp c.tf)),
         (yom v u γ t).val (valueIndex2 (k + succSchedD D₀ N p (H + 1) - 1)) =
           c.G'.sysS (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p) c.seedK c.freshK φ₀
-            hφ₀ v u γ t ((Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ t).val (valueIndex2 (k + 1)))) :
+            hφ₀ v u γ t ((Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ t).val
+              (valueIndex2 (k + 1)))) :
     FrontierAt (contextFrontierFrame c k Y0 Yw yom) grade C :=
   hT c.D c.hα c.hq c.hΛ c.hζ c.hseq c.M c.hband c.hterm c.Mnat c.hMnat c.law c.hlaw
     c.seedK c.freshK c.hfresh c.seed c.n c.tS c.tf c.hseed c.m hm c.hmn c.hnM c.tA c.s₀ c.htA
@@ -814,7 +815,7 @@ theorem seq_zero_at_tp' {law : BirthLaw} {hφ₀ : Integrable F.φ₀} {Mnat : �
     have hout : D.cellScaleSq F.m * t ∈ (F.G.fam.piece ⟨k, hk⟩).output := by
       rw [output_eq F hnat hlev]; exact hmem.2
     rw [hc]
-    exact hfastM ⟨k, hk⟩ (F.G.actual ⟨k, hk⟩) v' u' γ₀ d.1 w (D.cellScaleSq F.m * t)
+    exact hfastM ⟨k, hk⟩ (F.G.actual ⟨k, hk⟩) v' u' γ₀ d.val w (D.cellScaleSq F.m * t)
       ⟨hmem.1, hout⟩ _ z z'
 
 end AVRegularity.Construction.Residual.Presentation.Cascade

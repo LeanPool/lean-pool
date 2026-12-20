@@ -90,7 +90,7 @@ theorem mkReconWindow
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw
       Ce cker j₀ M) (kc ℓ : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (T : c.Gw.actualFamily.Atlas) (Cpart : ℝ) (qs qf : ℕ) (par : ℤ → Fin 2)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn c.Gw.comps → CompIn c.Gw.comps → ℝ)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
@@ -149,7 +149,7 @@ theorem reconBound_of_window
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (T : c.Gw.actualFamily.Atlas) (Cpart : ℝ) (qs qf : ℕ) (par : ℤ → Fin 2)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn c.Gw.comps → CompIn c.Gw.comps → ℝ)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
@@ -362,7 +362,7 @@ theorem reconTimeReg_of
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 *
         A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (Cs : ℝ) (h1 : ∀ v, MemLp (F1 v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀))))
     (h2 : ∀ v, MemLp (F2 v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀))))
     (h3 : ∀ v, MemLp (F3 v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀))))
@@ -379,7 +379,7 @@ theorem reconCoarse_of_steps
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 *
         A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (Cs : ℝ) (hR5 : ReconCoarseAt c x kc ℓ hW F1 F2 F3) (hr : ReconFluxRealizations c x kc F1 F2 F3)
     {ν₁ ρ₁ Y₁ ν₂ ρ₂ Y₂ ν₃ ρ₃ Y₃ : ℝ} {π₁ π₂ π₃ : CompIn c.Gw.comps → ℝ}
     (hF1m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
@@ -419,7 +419,7 @@ theorem termReconAt_of_flux
       (rkres A ℓ) (rNχ A ℓ) (rKlift A ℓ) (rLlift A ℓ) CGl Cwl Ca Sb Cgr Cs (max Cfl 0) (Cpx * Cs) ≤
         C)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (hr : ReconFluxRealizations c x kc F1 F2 F3)
     (hF1m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
       (K := fun _ => kc)
@@ -781,7 +781,7 @@ def TermReconSeqStatement : Prop :=
 C_g)` before the level. -/
 def TermReconSettingStatement : Prop :=
   ReconPrefixU (κ := {k : (ℕ → ℝ) × (ℕ → ℝ) × ℝ × ℝ × ℝ // 0 ≤ k.2.2.2.1 ∧ 0 ≤ k.2.2.2.2})
-    fun c x _ ℓ k => ReconSettingAt c x ℓ k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2.1 k.1.2.2.2.2
+    fun c x _ ℓ k => ReconSettingAt c x ℓ k.val.1 k.val.2.1 k.val.2.2.1 k.val.2.2.2.1 k.val.2.2.2.2
 
 /-- **The family step** with the prefix. -/
 def TermReconFamilyStatement : Prop :=
@@ -793,7 +793,7 @@ def TermReconCoarseStatement : Prop :=
 
 /-- **The energy step** with the prefix: the energy constant `C_s`. -/
 def TermReconEnergyStatement : Prop :=
-  ReconPrefix (κ := {Cs : ℝ // 0 ≤ Cs}) fun c x kc ℓ Cs => ∀ hW, ReconEnergyAt c x kc ℓ hW Cs.1
+  ReconPrefix (κ := {Cs : ℝ // 0 ≤ Cs}) fun c x kc ℓ Cs => ∀ hW, ReconEnergyAt c x kc ℓ hW Cs.val
 
 /-- **The coefficient step** with the prefix. -/
 def TermReconCoeffStatement : Prop :=
@@ -856,14 +856,15 @@ def ReconLiftSideAt
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw Ce
       cker j₀ M) (x : TermResAux c) (_kc ℓ : ℕ)
     (k : {k : (ℕ → ℝ) × (ℕ → ℝ) × ℝ × ℝ × ℝ // 0 ≤ k.2.2.2.1 ∧ 0 ≤ k.2.2.2.2}) : Prop :=
-  ReconSeqStep c x ℓ ∧ ReconSettingAt c x ℓ k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2.1 k.1.2.2.2.2 ∧
+  ReconSeqStep c x ℓ ∧
+    ReconSettingAt c x ℓ k.val.1 k.val.2.1 k.val.2.2.1 k.val.2.2.2.1 k.val.2.2.2.2 ∧
     ReconFamilyStep c ℓ ∧ ReconConvAt c x ℓ
 
 /-- The coarse side at a context: coarse step, energy and flux sum. -/
 def ReconCoarseSideAt
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw Ce
       cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ) (k : {Cs : ℝ // 0 ≤ Cs}) : Prop :=
-  (∀ hW F1 F2 F3, ReconCoarseAt c x kc ℓ hW F1 F2 F3) ∧ (∀ hW, ReconEnergyAt c x kc ℓ hW k.1) ∧
+  (∀ hW F1 F2 F3, ReconCoarseAt c x kc ℓ hW F1 F2 F3) ∧ (∀ hW, ReconEnergyAt c x kc ℓ hW k.val) ∧
     ∀ Cfl hle F1 F2 F3, ReconFluxSumAt c x kc Cfl hle F1 F2 F3
 
 /-- The analytic side at a context: coefficients, scale facts and the times (the scale of the
@@ -939,11 +940,12 @@ theorem termRecon_of_sides (hL : ReconPrefix ReconLiftSideAt)
   obtain ⟨Cpx, cgap, Cg, hCpx, hcgap, hCg, CH₆, Υ₆, hCH₆, hΥ₆, h6⟩ :=
     h6 Kw Lt nW hk₀w hLw cr kS (m2 hKn) hL0 hLp hLt hko hcr0 hcr1 hcre hcr hc0 (m2 hKs)
       (m2 hKan) (m2 hLan) (m2 hJm) cK CK CL Cχ Cread Cid kW hcK hkW hwa cP CP cHP Cw Ce cker hcP
-      (recPartC A ℓ k.1.1.1 k.1.1.2.1 k.1.1.2.2.1) (recPartc A ℓ k.1.1.1 k.1.1.2.1 k.1.1.2.2.1)
-      k.1.1.2.2.2.1 (recPartC_nonneg _ _ _ _ _) (recPartc_pos _ _ _ _ _) k.1.2.1
+      (recPartC A ℓ k.1.val.1 k.1.val.2.1 k.1.val.2.2.1)
+      (recPartc A ℓ k.1.val.1 k.1.val.2.1 k.1.val.2.2.1)
+      k.1.val.2.2.2.1 (recPartC_nonneg _ _ _ _ _) (recPartc_pos _ _ _ _ _) k.1.property.1
   set C₀ : ℝ := max 1 cK ^ rKmax A ℓ * reconBillConst A.dW A.NT A.Dt (rAcl A) (rKmax A ℓ)
-    (rm' A ℓ) (rkres A ℓ) (rNχ A ℓ) (rKlift A ℓ) (rLlift A ℓ) k.1.1.1 k.1.1.2.1 k.1.1.2.2.1
-    k.1.1.2.2.2.1 k.1.1.2.2.2.2 k.2.1.1 (max Cfl 0) (Cpx * k.2.1.1) with hC₀
+    (rm' A ℓ) (rkres A ℓ) (rNχ A ℓ) (rKlift A ℓ) (rLlift A ℓ) k.1.val.1 k.1.val.2.1 k.1.val.2.2.1
+    k.1.val.2.2.2.1 k.1.val.2.2.2.2 k.2.1.val (max Cfl 0) (Cpx * k.2.1.val) with hC₀
   refine ⟨C₀, cgap, Cg, hcgap, max CH CH₆, max Υ Υ₆, le_trans hCH (le_max_left _ _),
     lt_of_lt_of_le hΥ (le_max_left _ _), fun C hC j₀ hj₀ => ?_⟩
   have hΛ1 : 1 ≤ A.Λ := le_trans (by norm_num) hΛ128
@@ -970,7 +972,8 @@ theorem termRecon_of_sides (hL : ReconPrefix ReconLiftSideAt)
     omega
   exact termReconAt_of_steps c x kc ℓ Cfl C _ _ hD2 hN1 hkcm hkp hW
     (le_trans (le_max_right _ _) hX) (max_le (by have := le_trans (le_max_right _ _) hZ; omega)
-      (le_trans (le_max_right _ _) hZ)) hent hdl _ _ _ _ _ _ _ k.1.2.1 k.1.2.2 k.2.1.2
+      (le_trans (le_max_right _ _) hZ)) hent hdl _ _ _ _ _ _ _
+    k.1.property.1 k.1.property.2 k.2.1.property
     hCpx h2c h3c h4c (fun F1 F2 F3 => h5c hW F1 F2 F3) (h6ac hW) h6bc hmono
     (h6 M (le_trans (le_max_right _ _) hM) c x) (h6dc _ _ hcgap hCg)
     (fun hle F1 F2 F3 => h6ec Cfl hle F1 F2 F3) hcvc hC
@@ -1104,7 +1107,7 @@ coarse defect of the window holds with `f₀ = P_pZ(t_p)` at the order `N_c`. -/
 def ReconDefectConvAt (x : TermResAux c) (kc ℓ : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     Prop :=
   TermCoarseWeakAt c x → ReconFluxRealizations c x kc F1 F2 F3 → ReconTimeRegAt c kc hW F1 F2 F3 →
   ReconSeqAt c ℓ → ∀ (CGl Cw : ℕ → ℝ) (Ca Sb Cg : ℝ), ReconSettingAt c x ℓ CGl Cw Ca Sb Cg →
@@ -1129,7 +1132,7 @@ theorem reconCoarseAt_of_parts
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (hWk : TermCoarseWeakAt c x) (hL : ReconLettersAt c kc)
     (hD : ReconDefectConvAt c x kc ℓ hW hf F1 F2 F3) :
     ReconCoarseAt c x kc ℓ hW F1 F2 F3 := by

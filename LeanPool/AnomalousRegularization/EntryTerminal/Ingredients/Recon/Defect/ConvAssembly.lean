@@ -598,13 +598,13 @@ theorem reconMacroDivEqCl (x : TermResAux c) (hΛ : 1 ≤ A.Λ) (hV : A.Valid) (
     exact ⟨by exact_mod_cast hd, hp⟩
   have hcd : ∀ w, ContDiff ℝ ((1 + A.Dt + A.NT : ℕ) : ℕ∞) (fun y => c.aRep s y w) := fun w =>
     (hrep w).1.of_le (by exact_mod_cast (by omega : 1 + A.Dt + A.NT ≤ A.Khat Kout - 2 * A.pT))
-  have hreal : ∀ w : CompIn c.Gw.comps, ∃ g : Vec 2 → ScalarH w.1.root,
+  have hreal : ∀ w : CompIn c.Gw.comps, ∃ g : Vec 2 → ScalarH w.val.root,
       ContDiff ℝ (⊤ : ℕ∞) g ∧ IsZ2Periodic g ∧ ∀ (r : ℕ) (I : DerivativeWord2 r),
         r ≤ 1 + A.Dt + A.NT →
         orderedDerivative I g x0 = orderedDerivative I (fun y => c.aRep s y w) x0 :=
     fun w => periodic_jet_realization (1 + A.Dt + A.NT) _ (by exact_mod_cast hcd w) x0
   choose P hPs hPp hPj using hreal
-  let a' : ℝ → Vec 2 → ∀ w : CompIn c.Gw.comps, ScalarH w.1.root := fun _ y w => P w y
+  let a' : ℝ → Vec 2 → ∀ w : CompIn c.Gw.comps, ScalarH w.val.root := fun _ y w => P w y
   have ha's : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (a' t) := fun t => contDiff_pi.2 hPs
   have ha'p : ∀ t, IsZ2Periodic (a' t) := fun t n y => funext fun w => hPp w n y
   have hjet : ∀ w, SameJetAt (1 + A.Dt + A.NT) x0 (fun y => c.aRep s y w) (P w) :=

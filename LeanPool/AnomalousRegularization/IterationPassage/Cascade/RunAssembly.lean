@@ -468,12 +468,12 @@ theorem cascadeBottom : CascadeBottomStatement := by
     intro v
     unfold GenStage.mass
     exact Construction.Preservation.Buffer.birth_compMass_pos (by rw [hDq]; exact hq1)
-      (by rw [hDΛ]; exact hΛ128) law v.1
+      (by rw [hDΛ]; exact hΛ128) law v.val
   have hmark : ∀ v, 1 ≤ Gr.marker law v := by
     intro v
     unfold GenStage.marker
     exact Construction.Preservation.FullLift.compMarker_one_le (by rw [hDq]; exact hq1)
-      (by rw [hDΛ]; exact hΛ128) law hiota v.1
+      (by rw [hDΛ]; exact hΛ128) law hiota v.val
   -- truncation
   have hKn : K + 2 ≤ n := hn
   let X : ∀ v : CompIn Gr.comps, TorusHk (K + 2) (ScalarH v.val.root) :=

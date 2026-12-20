@@ -193,7 +193,7 @@ def WeakCoarseSettingStatement (plan : WeakPassagePlan) : Prop :=
         (fun _ => c.D.κ c.M • (1 : Matrix (Fin 2) (Fin 2) ℝ))
         (cdAD c (A.Nw + (1 + A.Jw * A.Nw)) i v₀)
         (cdCE c (A.Nw + (1 + A.Jw * A.Nw)) i hi hit)
-        (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) Aedge Cstar Θc
+        (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) Aedge Cstar Θc
 
 end AVRegularity.Providers.WeakGen.Residual.CoarseDefect
 end
@@ -277,7 +277,7 @@ theorem cdAedge_acyclic (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i
   refine csPow_eq_zero_of_rank _ (fun v => weakComponentRank v.val) (A.Jw * A.Rw) ?_ ?_
   · intro v
     have h := ((weakConstruction_rank_bounds c.P _ c.M A.Jw 0 _ c.stage c.construction i hi.le
-      hit).1 v.1 v.2)
+      hit).1 v.val v.property)
     exact h.trans (Nat.mul_le_mul_right A.Rw (by omega))
   · intro v u h
     have hne : Nonempty ((c.stage i).fam.Γ v u) := by
@@ -336,7 +336,7 @@ theorem cdCE_eq_zero_of_pow (c : WeakPassageInstance plan R) (Dc i : ℕ) (hi : 
     intro hg
     exfalso
     obtain ⟨hlev, hb⟩ := cd_stage_inv c i hi hit
-    generalize hs : (cdEdgeSource c i hi hit ⟨v.val, hh.1⟩ ⟨u.val, hh.2⟩ γ).1 = s' at hg
+    generalize hs : (cdEdgeSource c i hi hit ⟨v.val, hh.1⟩ ⟨u.val, hh.2⟩ γ).val = s' at hg
     cases s' with
     | eddy a w n => exact hg
     | inherited w h' π n =>
@@ -405,7 +405,8 @@ theorem weakCoarseSetting (plan : WeakPassagePlan) (hcommon : WeakPassageCommonO
     hρpos hρe
   -- the left sides of `edge_mean`
   let lhs : ℕ → CompIn (c.stage i).comps → CompIn (c.stage i).comps → ℝ≥0∞ := fun r' v u =>
-    ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.1 / weakMass c.D A.Nw A.Jw A.η₀ v.1)) *
+    ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.val /
+      weakMass c.D A.Nw A.Jw A.η₀ v.val)) *
       ∑ d : Finset.Icc 2 Dc, coefficientSeminorm ρ N (r.tq i) (r.a + A.T₀)
           (cdCE c Dc i hi hit r' v u d) * (ENNReal.ofReal (c.D.κ c.M * ρ ^ (d.val - 2)))⁻¹
   have hlhs : ∀ r' v u, lhs r' v u ≠ ⊤ := by
@@ -428,7 +429,7 @@ theorem weakCoarseSetting (plan : WeakPassagePlan) (hcommon : WeakPassageCommonO
       p_pos := le_rfl
       L_eq := rfl
       N_eq := rfl
-      mass_pos := fun v => PartB.partB_mass_pos c v.1
+      mass_pos := fun v => PartB.partB_mass_pos c v.val
       drift_bdd := hd.bdd
       drift_meas := hd.meas
       drift_smooth := hd.smooth

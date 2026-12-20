@@ -286,7 +286,7 @@ theorem mass_pos (x : WeakQuietExpansionCase plan prices) (v : x.Vertex) :
     rw [x.c.base_eq]
     exact (by norm_num : 1 ≤ 128).trans ((plan.base_ge x.B).trans x.c.base_ge)
   exact weakMass_pos x.c.D _ _ _ x.A.Nw_pos x.A.Jw_pos
-    (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.1
+    (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.val
 
 /-- The aggregate b budget makes every actual constituent coefficient budget
 finite. Positivity of the masses is essential when extracting a summand. -/

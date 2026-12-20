@@ -86,10 +86,10 @@ theorem terminalLiftSeq : TerminalLiftSeqStatement := by
       Nat.min_eq_left hprev, OCData.eps, hDα, hDq, hDΛ, hDζ] using hscl.2
   rw [← hlev] at key
   obtain ⟨hρ, hcell, hlam⟩ := key
-  have hres : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.1 :=
-    fun v => (QuietEntrance.qe_compReserve_bounds kW hG0 v.1 (hroot v)).1
-  have hres2 : ∀ v : CompIn Gw.comps, compReserve kW v.1 ≤ 2 :=
-    fun v => (QuietEntrance.qe_compReserve_bounds kW hG0 v.1 (hroot v)).2
+  have hres : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.val :=
+    fun v => (QuietEntrance.qe_compReserve_bounds kW hG0 v.val (hroot v)).1
+  have hres2 : ∀ v : CompIn Gw.comps, compReserve kW v.val ≤ 2 :=
+    fun v => (QuietEntrance.qe_compReserve_bounds kW hG0 v.val (hroot v)).2
   have hlen : ∀ v u γ, 1 ≤ (Gw.fam.identity v u γ).record.birthExcess →
       (Gw.fam.identity v u γ).record.length ≤ D.eps Gw.level := by
     intro v u γ _
@@ -106,7 +106,7 @@ theorem terminalLiftSeq : TerminalLiftSeqStatement := by
   have hinv0 := hinv
   obtain ⟨hnat, -, -, -, hpar, hcert, -, -⟩ := hinv
   have hπ : ∀ v : CompIn Gw.comps, 0 < Gw.mass lawW v :=
-    fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD lawW v.1
+    fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD lawW v.val
   have hεpos : 0 ≤ D.eps (Gw.level - 1) :=
     le_of_lt (Construction.Stream.ocEpsilon_pos (q := D.q) (Λ := D.Λ) (by omega))
   have hex : ∀ (k : ℤ) (hk : Odd k), ∃ Cc : ℕ → ℕ → LiftCoeff (CompIn Gw.comps)

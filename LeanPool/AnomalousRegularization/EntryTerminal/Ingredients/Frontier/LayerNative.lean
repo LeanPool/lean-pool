@@ -181,13 +181,13 @@ theorem operator'
   have hΛ128 : 128 ≤ c.D.Λ := by rw [hΛD]; exact hΛ
   have hq1 : 1 < c.D.q := by rw [hq]; exact X.hq.1
   have hlevW : c.Gw.level = M := c.weak.2.2.1
-  have hbirth : ∀ w : CompIn c.Gw.comps, w.1.births = [] := c.weak.2.2.2.2.1
+  have hbirth : ∀ w : CompIn c.Gw.comps, w.val.births = [] := c.weak.2.2.2.2.1
   have hlev : c.Gt'.level = M - 1 := by rw [c.succ.2.1, hlevW]
-  have hres : ∀ w : CompIn c.Gt'.comps, 0 ≤ compReserve kW w.1 := fun w =>
+  have hres : ∀ w : CompIn c.Gt'.comps, 0 ≤ compReserve kW w.val := fun w =>
     termReserve_nonneg x.reserve1
       (termGrade_le_one (fun u => by simp [compGrade, hbirth u]) c.succ w)
-  have hres2 : ∀ w : CompIn c.Gt'.comps, compReserve kW w.1 ≤ 2 := fun w =>
-    (AVRegularity.Providers.CascadeInvariants.compReserve_le_one kW w.1).trans (by norm_num)
+  have hres2 : ∀ w : CompIn c.Gt'.comps, compReserve kW w.val ≤ 2 := fun w =>
+    (AVRegularity.Providers.CascadeInvariants.compReserve_le_one kW w.val).trans (by norm_num)
   have hnat := c.succ.2.2.2.1
   have hεpos : 0 < c.D.eps (M - 1 - 1) := Construction.Stream.ocEpsilon_pos hΛ1
   have hν : 0 < c.D.κ (M - 1) :=
@@ -216,9 +216,10 @@ theorem operator'
     hν' hST hres hres2 (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr)
     (fun v u γ => (hWL v u γ).1) A.φ₀ A.hφ₀ c.tp (c.a + A.T₀) (c.D.termRho cr M) Sb
     (c.Gt'.mass c.lawT) (c.Gt'.marker c.lawT) htptf hρ0 hρ' hρ2 hlen
-    (fun v => AVRegularity.Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛ128 c.lawT v.1)
+    (fun v =>
+      AVRegularity.Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛ128 c.lawT v.val)
     (fun v => AVRegularity.Construction.Preservation.Buffer.birth_compMarker_pos hq1 hΛ128 c.lawT
-      v.1) hSb hsm
+      v.val) hSb hsm
     (fun v u γ => hreg0 v u γ _ hρ0) (c.Gt'.marker c.lawT) (Or.inr rfl)
   rw [hkap] at hop'
   exact hop'

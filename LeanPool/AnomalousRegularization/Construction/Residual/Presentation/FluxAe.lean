@@ -198,34 +198,34 @@ almost everywhere on the cell. -/
 theorem omittedFlux_ae_eq_classical (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     {φ₀ : Vec 2 → ℝ} (hφ₀ : Integrable φ₀) (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφc : HasCompactSupport φ₀) (G' Gr : GenStage D hr Dm b j₀) (isRet : Comp → Prop)
-    (hret : ∀ u : CompIn G'.comps, isRet u.1 ↔ u.1 ∈ Gr.comps) {k kY : ℕ} (hkY : Dm - 1 ≤ kY)
+    (hret : ∀ u : CompIn G'.comps, isRet u.val ↔ u.val ∈ Gr.comps) {k kY : ℕ} (hkY : Dm - 1 ≤ kY)
     (Yw : ∀ u : CompIn Gr.comps, ℝ → TorusHk kY (hr u.val.root))
     (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root)
     (yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root)) (t : ℝ)
     (hY : ∀ u, IsClassicalRep (Yw u t) (fun x => aY t x u) kY)
-    (hv : ∀ v u (γ : G'.fam.Γ v u) (hu : u.1 ∈ Gr.comps),
+    (hv : ∀ v u (γ : G'.fam.Γ v u) (hu : u.val ∈ Gr.comps),
       (yom v u γ t).val (valueIndex2 (k + Dm - 1)) =
-        (G'.kernelOf P seedK freshK v u γ).op φ₀ hφ₀ t ((Yw ⟨u.1, hu⟩ t).val (valueIndex2 kY)))
+        (G'.kernelOf P seedK freshK v u γ).op φ₀ hφ₀ t ((Yw ⟨u.val, hu⟩ t).val (valueIndex2 kY)))
     (v : CompIn G'.comps) :
     omittedFlux G' k isRet yom v t =ᵐ[volume.restrict unitCube]
       omittedFluxClassical P seedK freshK φ₀ G' Gr aY v t := by
-  have hj (u : CompIn G'.comps) : ∀ᵐ x ∂(volume.restrict unitCube), ∀ hu : u.1 ∈ Gr.comps,
+  have hj (u : CompIn G'.comps) : ∀ᵐ x ∂(volume.restrict unitCube), ∀ hu : u.val ∈ Gr.comps,
       ∀ (γ : G'.fam.Γ v u) (d : Finset.Icc 2 Dm) (w : DerivativeWord2 (d.val - 1)),
       (yom v u γ t).toFunction.jet ⟨⟨d.val - 1, by have := Finset.mem_Icc.mp d.property; omega⟩,
         w⟩ x =
         orderedDerivative w ((G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-          (fun y => aY t y ⟨u.1, hu⟩)) x := by
-    by_cases hu : u.1 ∈ Gr.comps
+          (fun y => aY t y ⟨u.val, hu⟩)) x := by
+    by_cases hu : u.val ∈ Gr.comps
     · have h1 : ∀ (γ : G'.fam.Γ v u) (d : Finset.Icc 2 Dm) (w : DerivativeWord2 (d.val - 1)),
           ∀ᵐ x ∂(volume.restrict unitCube),
           (yom v u γ t).toFunction.jet ⟨⟨d.val - 1,
             by have := Finset.mem_Icc.mp d.property; omega⟩, w⟩ x =
             orderedDerivative w ((G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-              (fun y => aY t y ⟨u.1, hu⟩)) x := by
+              (fun y => aY t y ⟨u.val, hu⟩)) x := by
         intro γ d w
         have hd := Finset.mem_Icc.mp d.property
         exact Construction.Preservation.Residual.kernel_readout_kernel_lift_jet hφ₀ hφs hφc _ t
-          (Yw ⟨u.1, hu⟩ t) (yom v u γ t) (fun y => aY t y ⟨u.1, hu⟩) (hY ⟨u.1, hu⟩)
+          (Yw ⟨u.val, hu⟩ t) (yom v u γ t) (fun y => aY t y ⟨u.val, hu⟩) (hY ⟨u.val, hu⟩)
           (hv v u γ hu) (by omega) (by omega) w
       filter_upwards [ae_all_iff.mpr (fun γ => ae_all_iff.mpr (fun d =>
         ae_all_iff.mpr (fun w => h1 γ d w)))] with x hx
@@ -234,13 +234,13 @@ theorem omittedFlux_ae_eq_classical (P : ProvParams) (seedK freshK : ℕ → Ker
   filter_upwards [ae_all_iff.mpr hj] with x hx
   unfold omittedFlux omittedFluxClassical
   refine Finset.sum_congr rfl fun u _ => ?_
-  by_cases hu : u.1 ∈ Gr.comps
-  · have hr1 : isRet u.1 := (hret u).2 hu
+  by_cases hu : u.val ∈ Gr.comps
+  · have hr1 : isRet u.val := (hret u).2 hu
     simp only [hr1, hu, ↓reduceIte, ↓reduceDIte]
     refine Finset.sum_congr rfl fun γ _ => Finset.sum_congr rfl fun d _ => ?_
     congr 1
     exact congrArg (WithLp.toLp 2) (funext (hx u hu γ d))
-  · have hr1 : ¬ isRet u.1 := fun h => hu ((hret u).1 h)
+  · have hr1 : ¬ isRet u.val := fun h => hu ((hret u).1 h)
     simp only [hr1, hu, ↓reduceIte, ↓reduceDIte]
 
 open scoped Classical in

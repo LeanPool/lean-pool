@@ -110,7 +110,7 @@ def RetainedSchurAtM {X : TermConstruction} (A : TermArgs X) (Kout sXT sZT : ℕ
       (fun v u γ => ((Gt'.retained M 1 A.RT).kernelOf (A.Pt D Cw cr M) (A.Kw_ D M nW)
         (A.Kn_ D M cr) v u γ).width)
       (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
-      (fun v u γ d => (Gt'.retained M 1 A.RT).physCoeff v u γ d.1))
+      (fun v u γ d => (Gt'.retained M 1 A.RT).physCoeff v u γ d.val))
 
 /-- **`SeedRetainedAtM` from the certificate and the three statements.** -/
 theorem seedRetainedAtM_of_split {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT : ℕ}
@@ -253,7 +253,7 @@ theorem retainedBase_of_passCtx {X : TermConstruction} {A : TermArgs X} {sXT sZT
     rw [hα, hq, hΛD, hζD, hterm]; exact hband
   have hcar' : IsCarrierStart D.α D.q D.Λ A.bw CH Υ j₀ := by rw [hα, hq, hΛD]; exact hcar
   have hlevW : Gw.level = M := hweak.2.2.1
-  have hbirth : ∀ w : CompIn Gw.comps, w.1.births = [] := hweak.2.2.2.2.1
+  have hbirth : ∀ w : CompIn Gw.comps, w.val.births = [] := hweak.2.2.2.2.1
   have hlev : Gt'.level = M - 1 := by rw [hsucc.2.1, hlevW]
   have hST := (Providers.GenSem.terminalSuccessor_generation hΛ1 hζ hκ hb hCH hΥ hcar' hterm hweak
     hN hDW hcr.ne' hX hZ hsucc).2
@@ -267,13 +267,13 @@ theorem retainedBase_of_passCtx {X : TermConstruction} {A : TermArgs X} {sXT sZT
   have hν : 0 < D.κ (M - 1) :=
     CycleReference.bandChain_pos (by omega : 1 ≤ A.Λ) X.hζ hband (Nat.sub_le M 1)
   have hh : 0 < D.termH M := Construction.Stream.ocTauPP_pos hΛ1
-  have hres : ∀ w : CompIn (Gt'.retained M 1 A.RT).comps, 0 ≤ compReserve kW w.1 := fun w =>
+  have hres : ∀ w : CompIn (Gt'.retained M 1 A.RT).comps, 0 ≤ compReserve kW w.val := fun w =>
     termReserve_nonneg hGH (by
-      have hw : compGrade w.1 ≤ 1 := (Finset.mem_filter.mp w.2).2.1
+      have hw : compGrade w.val ≤ 1 := (Finset.mem_filter.mp w.property).2.1
       exact hw)
   refine ⟨hST.restrict _ _, ⟨_, ⟨hnat.1, hnat.2.1, hnat.2.2.1, fun v u => hnat.2.2.2 _ _⟩⟩,
     hSH.restrict _ _, hΛ1, ?_, ?_, hb, ?_, hres, fun w =>
-    (AVRegularity.Providers.CascadeInvariants.compReserve_le_one kW w.1).trans (by norm_num),
+    (AVRegularity.Providers.CascadeInvariants.compReserve_le_one kW w.val).trans (by norm_num),
     mul_pos hcr (Real.sqrt_pos.2 (mul_pos hν hh)), ?_⟩
   · change 1 ≤ Gt'.level
     omega
@@ -482,7 +482,7 @@ theorem retainedSchurAtM_of_price {X : TermConstruction} {A : TermArgs X} {Kout 
     (fun v u γ => ((Gt'.retained M 1 A.RT).kernelOf (A.Pt D Cw cr M) (A.Kw_ D M nW)
       (A.Kn_ D M cr) v u γ).width)
     (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
-    (fun v u γ d => (Gt'.retained M 1 A.RT).physCoeff v u γ d.1)
+    (fun v u γ d => (Gt'.retained M 1 A.RT).physCoeff v u γ d.val)
     (fun v u γ => ‖((Gt'.retained M 1 A.RT).fam.identity v u γ).map‖ *
       ((Gt'.retained M 1 A.RT).fam.identity v u γ).record.size *
       constituentPrice ((Gt'.retained M 1 A.RT).fam.identity v u γ).record)
@@ -649,7 +649,7 @@ theorem retained_width_length {X : TermConstruction} {A : TermArgs X} {sXT sZT :
     have hm := (hHT v' u' γ').1
     obtain ⟨hprv, -⟩ := hprov v' u' γ'
     have hg := succSource_tags_good (A.Pt D Cw cr M) (kw := termKW D A.σw cr A.tT M)
-      (L := D.eps (M - 1 - 1)) hgood (fun b => rfl) (fun b => hρ) Gw.level (e v' u' γ').1
+      (L := D.eps (M - 1 - 1)) hgood (fun b => rfl) (fun b => hρ) Gw.level (e v' u' γ').val
     rw [← hprv] at hg
     obtain ⟨-, -, -, hlen, hwid, -⟩ := hm
     refine ⟨?_, ?_⟩
@@ -662,7 +662,8 @@ theorem retained_width_length {X : TermConstruction} {A : TermArgs X} {sXT sZT :
       · exact hg1
     · rw [hlen]; exact hg.2
   intro v u γ
-  exact hall ⟨v.1, Finset.filter_subset _ _ v.2⟩ ⟨u.1, Finset.filter_subset _ _ u.2⟩ γ
+  exact hall ⟨v.val, Finset.filter_subset _ _ v.property⟩
+    ⟨u.val, Finset.filter_subset _ _ u.property⟩ γ
 
 end AVRegularity.EntryTerminal.Route
 end
@@ -1137,9 +1138,9 @@ theorem retainedPricedSchurPart : RetainedPricedSchurPart := by
     rw [hepsM1] at hled
     exact bound_arith hT0 hCw hC hSw h2 h3 hled
   have hπ : ∀ v : CompIn (Gt'.retained M 1 A.RT).comps, 0 < (Gt'.retained M 1 A.RT).mass lawT v :=
-    fun v => AVRegularity.Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛ128 lawT v.1
+    fun v => AVRegularity.Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛ128 lawT v.val
   have hw : ∀ v : CompIn (Gt'.retained M 1 A.RT).comps, 0 < (Gt'.retained M 1 A.RT).marker lawT v :=
-    fun v => AVRegularity.Construction.Preservation.Buffer.birth_compMarker_pos hq1 hΛ128 lawT v.1
+    fun v => AVRegularity.Construction.Preservation.Buffer.birth_compMarker_pos hq1 hΛ128 lawT v.val
   have h := (AVRegularity.Construction.Preservation.FullLift.priced_record_ledger_schur
     (Gt'.retained M 1 A.RT).fam ((Gt'.retained M 1 A.RT).mass lawT)
     ((Gt'.retained M 1 A.RT).marker lawT) hπ hw (1 / (8 * C)) hbound).1

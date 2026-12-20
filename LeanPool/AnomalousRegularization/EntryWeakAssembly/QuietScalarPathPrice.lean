@@ -340,7 +340,7 @@ private theorem weakQuiet_root_no_edge (x : WeakQuietExpansionCase plan prices)
   obtain ⟨hcomp, hΓ⟩ := EntryWeakProofs.weakConstruction_rank_bounds
     _ _ _ _ _ _ _ x.c.construction x.i x.level_lt.le x.level_le
   rintro v u ⟨γ⟩
-  have hv := hcomp v.1 v.2
+  have hv := hcomp v.val v.property
   have he := hΓ v u γ
   change EntryWeakProofs.weakComponentRank v.val ≤
     (x.c.M + x.A.Jw - x.i) * x.A.Rw at hv
@@ -481,7 +481,7 @@ theorem weak_quiet_path_partial_of_moving_rows
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
     by_cases hedge : Nonempty ((x.c.stage x.i).fam.Γ v w)
     · obtain ⟨γ⟩ := hedge
-      have hw : EntryWeakProofs.weakComponentRank w.1 < n := by
+      have hw : EntryWeakProofs.weakComponentRank w.val < n := by
         have hh := hΓ v w γ
         omega
       exact ih (by omega) w hw t ⟨ht.1.le, ht.2.trans hb.2⟩ _
@@ -511,7 +511,7 @@ theorem weak_quiet_ordered_paths_of_moving_rows
   classical
   obtain ⟨hcomp, _⟩ := EntryWeakProofs.weakConstruction_rank_bounds
     _ _ _ _ _ _ _ x.c.construction x.i x.level_lt.le x.level_le
-  have hrank := hcomp v.1 v.2
+  have hrank := hcomp v.val v.property
   change EntryWeakProofs.weakComponentRank v.val ≤
     (x.c.M + x.A.Jw - x.i) * x.A.Rw at hrank
   have hmenu : (x.c.M + x.A.Jw - x.i) * x.A.Rw ≤ x.A.Jw * x.A.Rw :=

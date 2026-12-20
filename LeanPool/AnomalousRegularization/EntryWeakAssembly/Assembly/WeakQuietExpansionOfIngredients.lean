@@ -33,8 +33,8 @@ def WeakParentQuietMarginBoundsWith {plan : WeakPassagePlan} {B : WeakCoefficien
     ∀ t ∈ Set.Icc (r.tq i - c.D.eps (i - 1) ^ 2 / c.D.κ c.M) (r.tq i),
       ContDiff ℝ (plan.jetOrder R) ((c.stage i).physCoeff v u γ d t)) ∧
   ∀ v u,
-    ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.1 /
-      weakMass c.D A.Nw A.Jw A.η₀ v.1)) *
+    ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.val /
+      weakMass c.D A.Nw A.Jw A.η₀ v.val)) *
     ∑ γ : (c.stage i).fam.Γ v u, ∑ d ∈ Finset.Icc 2 c.Dm,
       coefficientSeminorm (c.D.eps (i - 1)) (plan.jetOrder R)
         (r.tq i - c.D.eps (i - 1) ^ 2 / c.D.κ c.M) (r.tq i)
@@ -78,7 +78,7 @@ def WeakQuietMarginExpansionStatement (plan : WeakPassagePlan)
       Real.sqrt ((weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
         factorialNormSq (plan.radius R * c.D.eps (i - 1)) (r.Ur i v (r.tq i)).val) ≤
       ∑ u, weakQuietMarginPathKernel prices R b v u *
-        Real.sqrt ((weakMass c.D A.Nw A.Jw A.η₀ u.1)⁻¹ *
+        Real.sqrt ((weakMass c.D A.Nw A.Jw A.η₀ u.val)⁻¹ *
           factorialNormSq 1 (truncateTorusHk (Nat.zero_le R.Kw)
             (r.Ur i u (r.tq i - c.D.eps (i - 1) ^ 2 / c.D.κ c.M))).val)
 
@@ -116,7 +116,7 @@ theorem weak_quiet_smoothing_of_quiet_margin_ingredients (plan : WeakPassagePlan
   have hbc_keep := hbc
   obtain ⟨_, hk, hleft, _, hnonneg, hrow, hcol, _⟩ := hbc
   let t := r.tq i - c.D.eps (i - 1) ^ 2 / c.D.κ c.M
-  let π := fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1
+  let π := fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val
   let x := fun v => Real.sqrt ((π v)⁻¹ * factorialNormSq 1
     (truncateTorusHk (Nat.zero_le R.Kw) (r.Ur i v t)).val)
   let y := fun v => Real.sqrt ((π v)⁻¹ *
@@ -125,7 +125,7 @@ theorem weak_quiet_smoothing_of_quiet_margin_ingredients (plan : WeakPassagePlan
     rw [c.base_eq]
     exact (by norm_num : 1 ≤ 128).trans ((plan.base_ge B).trans c.base_ge)
   have hπ : ∀ v, 0 < π v := fun v => weakMass_pos c.D _ _ _ A.Nw_pos A.Jw_pos
-    (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.1
+    (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.val
   obtain ⟨hK, hr, hcol⟩ := hschur prices R b (plan.coeffC R) (hcoeff R) hnonneg hrow hcol
   have hcost : 0 ≤ prices.scalar R 0 + ∑ n ∈ Finset.range (prices.depth R),
       prices.scalar R (n + 1) * plan.coeffC R ^ (n + 1) :=
@@ -233,7 +233,7 @@ def cap (x : WeakQuietExpansionCase plan prices) : ℕ :=
 
 /-- The prescribed mass of a component in the weak expansion. -/
 def mass (x : WeakQuietExpansionCase plan prices) (v : x.Vertex) : ℝ :=
-  weakMass x.c.D x.A.Nw x.A.Jw x.A.η₀ v.1
+  weakMass x.c.D x.A.Nw x.A.Jw x.A.η₀ v.val
 
 /-- Conjugating by the prescribed masses makes each source budget equal to b. -/
 def value (x : WeakQuietExpansionCase plan prices) (v : x.Vertex) (t : ℝ) :

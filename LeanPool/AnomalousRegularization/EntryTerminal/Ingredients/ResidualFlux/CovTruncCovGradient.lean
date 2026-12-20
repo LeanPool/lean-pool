@@ -379,7 +379,7 @@ def fineOp (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cre
     Ce cker j₀ M)
     (hI : IsStageInvariant c.lawW c.PW (A.Kw_ c.D M nW) (A.Kw_ c.D M nW) A.φ₀ A.hφ₀ (M + A.Jw) kW
       c.aM (c.a + A.T₀) (Cχ * c.D.eps M ^ A.χw) (Cχ * c.D.eps M ^ A.χw) c.Gw)
-    (hres0 : ∀ v : CompIn c.Gw.comps, 0 ≤ compReserve kW v.1)
+    (hres0 : ∀ v : CompIn c.Gw.comps, 0 ≤ compReserve kW v.val)
     (hq : 1 < c.D.q) (hΛ : 128 ≤ c.D.Λ) (hi : 1 ≤ c.Gw.level) (hj : j₀ ≤ c.Gw.level)
     (hbw : 0 < A.bw) (hε1 : 0 < c.D.eps (c.Gw.level - 1)) (hκ : 0 < c.D.kap c.Gw.level)
     (hRpos : 0 < c.D.termRStar cK M) (hRε : c.D.termRStar cK M ≤ c.D.eps (c.Gw.level - 1))
@@ -391,7 +391,7 @@ def fineOp (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cre
         c.aM (c.a + A.T₀) kW.cker
         (fun v u γ => (c.Gw.kernelOf c.PW (A.Kw_ c.D M nW) (A.Kw_ c.D M nW) v u γ).width)
         (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
-        (fun v u γ d => c.Gw.physCoeff v u γ d.1)))
+        (fun v u γ d => c.Gw.physCoeff v u γ d.val)))
     (haMtp : c.aM ≤ c.tp) (htp : c.tp ≤ c.a + A.T₀) :
     KernelEnergy.TorusKernelOperator c.tp (c.a + A.T₀) (c.D.termRStar cK M) (c.D.kap c.Gw.level)
       A.k₀ A.Dt (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root) (Γ := c.Gw.fam.Γ)
@@ -465,7 +465,7 @@ theorem fineDefectAt_of (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK 
     (hLf : A.LfT + 1 ≤ 2 * (nW : ℕ)) (hq1 : c.D.termRW A.σw M ≤ c.D.termRStar cK M)
     (hRpos : 0 < c.D.termRStar cK M)
     (hcpos : ∀ m, m + 2 ≤ A.Dt → 0 < kW.cker m)
-    (hres0 : ∀ v : CompIn c.Gw.comps, 0 ≤ compReserve kW v.1)
+    (hres0 : ∀ v : CompIn c.Gw.comps, 0 ≤ compReserve kW v.val)
     (haMtp : c.aM ≤ c.tp) (htp : c.tp ≤ c.a + A.T₀) (hC : fineMconst A nW kW ≤ C) :
     FineDefectAt c x C := by
   intro Û E hreal hen
@@ -496,7 +496,7 @@ theorem fineDefectAt_of (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK 
       (fun i j α => (P.Kern i j α).width)
       (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.val.root)) P.B) := by
     have h0 : SchurBound (Cχ * c.D.eps M ^ A.χw) (kernelSchurMatrix (G := fun _ j _ => ScalarH
-      j.1.root)
+      j.val.root)
       (c.D.kap c.Gw.level) P.ρ R2.π P.k P.D P.t₀ P.t₁ kW.cker
       (fun i j α => (P.Kern i j α).width)
       (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.val.root)) P.B) := R2.hschur
@@ -506,7 +506,7 @@ theorem fineDefectAt_of (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK 
       exact mul_le_mul_of_nonneg_right (le_abs_self Cχ) (by positivity)
     exact ⟨fun i => (h0.1 i).trans hle, fun j => (h0.2 j).trans hle⟩
   have hmassPos : ∀ v : CompIn c.Gw.comps, 0 < c.Gw.mass c.lawW v := fun v =>
-    birth_compMass_pos hq hΛ c.lawW v.1
+    birth_compMass_pos hq hΛ c.lawW v.val
   obtain ⟨Fk, hFr, hFm, hFb⟩ := P.timeBound htp (c.Gw.mass c.lawW) hmassPos (c.D.kap c.Gw.level)
     (by rw [hkap]; exact hκ) kW.cker hcpos θ' hθ'0 hschur hK Û
     (fun j t x => menuLiftedRep (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT c.aRep t x j)
@@ -1031,11 +1031,11 @@ def covTruncCovGradientOperator (K p : ℕ) (a b ρ : ℝ) (hρ : 0 < ρ)
   classical
   let I := Set.Icc a b
   let A (v : ι) (s : I) := TorusAdj.covPolyP
-    (E := PiLp 2 (fun _ : Fin 2 => h v)) (Hc s) (hsize s s.2) p K (K + 2 * p)
+    (E := PiLp 2 (fun _ : Fin 2 => h v)) (Hc s) (hsize s s.property) p K (K + 2 * p)
   let L (v : ι) (s : I) := (A v s).adj K le_rfl
   have hAc : ∀ v, AdjCont (A v) := fun v =>
     covOp_adjCont_covPolyP (E := PiLp 2 (fun _ : Fin 2 => h v))
-      hH.domRestrict (fun s : I => hsize s s.2) p K (K + 2 * p)
+      hH.domRestrict (fun s : I => hsize s s.property) p K (K + 2 * p)
   have hCn : 0 ≤ covPolyConst (4 * ρ ^ 2) p := by
     unfold covPolyConst
     exact Finset.sum_nonneg fun l _ => div_nonneg (pow_nonneg (by positivity) l)
@@ -1043,9 +1043,9 @@ def covTruncCovGradientOperator (K p : ℕ) (a b ρ : ℝ) (hρ : 0 < ρ)
   have hFB : ∀ v s, (A v s).FBound ρ
       (covPolyConst (4 * ((K + 2 * p : ℕ) : ℝ) ^ 2) p) := by
     intro v s
-    refine (TorusAdj.FBound.covPolyP hρ (Hc s) (hsize s s.2) p K (K + 2 * p)).mono_const ?_
+    refine (TorusAdj.FBound.covPolyP hρ (Hc s) (hsize s s.property) p K (K + 2 * p)).mono_const ?_
     exact gfbCovPoly_mono (fbCovConst_nonneg hρ _ _)
-      (gfbCovConst_le hρ _ _ (hsize s s.2)) p
+      (gfbCovConst_le hρ _ _ (hsize s s.property)) p
   refine {
     op := covTruncCovFamilyOp L
     norm_bound := ⟨covPolyConst (4 * ρ ^ 2) p,
@@ -1108,7 +1108,7 @@ theorem covTruncCovGradient_of_size (x : TermResAux c) (kc : ℕ) (C : ℝ)
   have hρ : 0 < c.D.termRho cr M := mul_pos hcr (Real.sqrt_pos.mpr (mul_pos hν hH))
   have hq : 1 < c.D.q := c.data.2.1 ▸ X.hq.1
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq hΛD c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq hΛD c.lawW v.val
   have he : covTruncCovGradientOrder A kc + 2 * A.pT = covTruncMeanInputOrder A kc := by
     dsimp [covTruncCovGradientOrder, covTruncMeanInputOrder]; omega
   have hf : ∀ v, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀),
@@ -1185,7 +1185,7 @@ theorem covTruncCovGradient :
   refine mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hCp hC' 2) ?_
   exact Finset.sum_nonneg fun v _ => mul_nonneg
     (inv_nonneg.mpr (Construction.Preservation.Buffer.birth_compMass_pos
-      (c.data.2.1 ▸ X.hq.1) (c.data.2.2.1 ▸ hΛ) c.lawW v.1).le) (factorialNormSq_nonneg _ _)
+      (c.data.2.1 ▸ X.hq.1) (c.data.2.2.1 ▸ hΛ) c.lawW v.val).le) (factorialNormSq_nonneg _ _)
 
 end AVRegularity.Construction.Residual.Presentation
 end

@@ -85,9 +85,9 @@ theorem classicalRep_time_continuousOn {K r : ℕ} (hr : r + 2 ≤ K) {I : Set �
 theorem classicalRep_measurable {K r : ℕ} (hr : r + 2 ≤ K) {I : Set ℝ}
     {W : ℝ → TorusHk K E} {a : ℝ → Vec 2 → E} (hW : ContinuousOn W I)
     (hrep : ∀ t ∈ I, IsClassicalRep (W t) (a t) r) :
-    Measurable (fun p : I × Vec 2 => a p.1.1 p.2) :=
-  measurable_joint (T := I) (Y := Vec 2) (fun t y => a t.1 y)
-    (fun t => (hrep t.1 t.2).2.1.continuous)
+    Measurable (fun p : I × Vec 2 => a p.1.val p.2) :=
+  measurable_joint (T := I) (Y := Vec 2) (fun t y => a t.val y)
+    (fun t => (hrep t.val t.property).2.1.continuous)
     (fun y => (continuousOn_iff_continuous_domRestrict.1
       (classicalRep_time_continuousOn hr hW hrep y)).measurable)
 
@@ -103,7 +103,7 @@ theorem aRep_measurable
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) {Cs : ℝ}
     (hR : ReconEnergyAt c x kc ℓ hW Cs) (h2 : 2 ≤ kc + 1 + (A.NT + A.Dt)) :
-    Measurable (fun p : Set.Icc c.tp (c.a + A.T₀) × Vec 2 => c.aRep p.1.1 p.2) := by
+    Measurable (fun p : Set.Icc c.tp (c.a + A.T₀) × Vec 2 => c.aRep p.1.val p.2) := by
   refine measurable_pi_iff.2 fun v => ?_
   have hI : c.tp + rTobs c = c.a + A.T₀ := by simp only [rTobs]; ring
   have hc := hR.1 v
@@ -201,13 +201,13 @@ theorem readout_data (X : TermConstruction) :
   have hh : 0 < c.D.termH M := Construction.Stream.ocTauPP_pos (le_trans (by norm_num) hΛD)
   have hρ : 0 < rRho c := Real.sqrt_pos.2 (mul_pos hν hh)
   have hπW : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.val
   have hπT : ∀ w, 0 < (c.Gt'.retained M 1 A.RT).mass c.lawT w := fun w =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawT w.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawT w.val
   have hsol := c.sol
   unfold GenStage.IsRegSolution at hsol
   obtain ⟨hcont, hmem, hae, -⟩ := hsol
-  have hroots : ∀ v : CompIn c.Gw.comps, v.1.births = [] := c.weak.2.2.2.2.1
+  have hroots : ∀ v : CompIn c.Gw.comps, v.val.births = [] := c.weak.2.2.2.2.1
   have hlevel : c.Gw.level = M := c.weak.2.2.1
   have hold : ∀ v ∈ c.Gw.comps, ∀ e ∈ v.births, M ≤ e.scale := by
     intro v hv e he
@@ -224,8 +224,8 @@ theorem readout_data (X : TermConstruction) :
       (S' := (c.Gt'.retained M 1 A.RT).comps) M (c.D.eps (M - 1)) A.η₀ (rRho c)
       (c.D.κ (M - 1)) c.tp (c.a + A.T₀) (((wordsUpTo A.alph (A.RT + 1)).card : ℝ) + 1) hE0
       (by positivity) (c.Gw.mass c.lawW) ((c.Gt'.retained M 1 A.RT).mass c.lawT) hπW hπT
-      (fun w => readout_parent_mem hM1 hold (hsub w.2)) hent
-      (fun v => by exact_mod_cast readout_indexed_fiber_card_le hM1 hold hsub v.1)
+      (fun w => readout_parent_mem hM1 hold (hsub w.property)) hent
+      (fun v => by exact_mod_cast readout_indexed_fiber_card_le hM1 hold hsub v.val)
       c.Z c.Zw hmem
   have hTe : c.tp + rTobs c = c.a + A.T₀ := by
     unfold rTobs
@@ -305,7 +305,7 @@ theorem filter_ctx_facts (x : TermResAux c) (hΛ : 128 ≤ A.Λ) :
   · change 0 < cr * _
     rw [hkey]
     exact Real.sqrt_pos.2 (mul_pos hν hh)
-  · exact Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawT i.1
+  · exact Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawT i.val
 
 end Facts
 
@@ -404,11 +404,11 @@ theorem filtV_ae (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL C
     (hae : ∀ v, ∀ᵐ t ∂(volume.restrict (Set.Icc c.tp (c.a + A.T₀))),
       truncateTorusHk (Nat.le_succ _) (eZrw c v t) = eZr c v t) (v : CompIn c.Gw.comps) :
     ∀ᵐ t ∂(volume.restrict (Set.Icc c.tp (c.a + A.T₀))),
-      filtV c hle ⟨v.1, weak_components_subset_terminal c v.2⟩ t =
+      filtV c hle ⟨v.val, weak_components_subset_terminal c v.property⟩ t =
         truncateTorusHk (Nat.succ_le_succ (Nat.le_of_succ_le hle)) (eZrw c v t) := by
   filter_upwards [hae v] with t ht
   unfold filtV
-  simp only [v.2, dite_true]
+  simp only [v.property, dite_true]
   rw [← ht]
   rfl
 
@@ -457,13 +457,14 @@ theorem mass_eq (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL C�
 /-- The reindexing of a sum supported on the weak components. -/
 theorem sum_reindex (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW
     cP CP cHP Cw Ce cker j₀ M) (f : CompIn c.Gt'.comps → ℝ)
-    (hf : ∀ j : CompIn c.Gt'.comps, j.1 ∉ c.Gw.comps → f j = 0) :
-    ∑ j, f j = ∑ v : CompIn c.Gw.comps, f ⟨v.1, weak_components_subset_terminal c v.2⟩ := by
+    (hf : ∀ j : CompIn c.Gt'.comps, j.val ∉ c.Gw.comps → f j = 0) :
+    ∑ j, f j =
+      ∑ v : CompIn c.Gw.comps, f ⟨v.val, weak_components_subset_terminal c v.property⟩ := by
   symm
-  refine Fintype.sum_of_injective (fun v : CompIn c.Gw.comps => (⟨v.1,
-    weak_components_subset_terminal c v.2⟩ :
+  refine Fintype.sum_of_injective (fun v : CompIn c.Gw.comps => (⟨v.val,
+    weak_components_subset_terminal c v.property⟩ :
     CompIn c.Gt'.comps)) (fun a b hab => Subtype.ext (Subtype.mk.inj hab)) _ _
-    (fun j hj => hf j fun hjw => hj ⟨⟨j.1, hjw⟩, rfl⟩) fun v => rfl
+    (fun j hj => hf j fun hjw => hj ⟨⟨j.val, hjw⟩, rfl⟩) fun v => rfl
 
 /-- **`FilterEnergyAt` from the strong energy of the readout.** -/
 theorem energyAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP
@@ -483,7 +484,7 @@ theorem energyAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL C
     fun v s => truncateTorusHk (Nat.succ_le_succ hle0) (eZrw c v s)
   have hWt : ∀ v, MemLp (Wt v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀))) := fun v =>
     (truncateTorusHk (E := ScalarH v.val.root) (Nat.succ_le_succ hle0)).comp_memLp' (hRw v)
-  have hzero : ∀ (j : CompIn c.Gt'.comps) (s : ℝ), j.1 ∉ c.Gw.comps →
+  have hzero : ∀ (j : CompIn c.Gt'.comps) (s : ℝ), j.val ∉ c.Gw.comps →
       (c.Gt'.mass c.lawT j)⁻¹ * gradFactorialNormSq (c.D.termRho cr M)
         (filtV c hle1 j s).val = 0 := by
     intro j s hj
@@ -492,15 +493,15 @@ theorem energyAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL C
       (K := fun _ => filterK A kc) (c.D.termRho cr M) (c.Gt'.mass c.lawT)
       (fun j => (filtV c hle1 j s).val) =
       ∑ v : CompIn c.Gw.comps, (c.Gw.mass c.lawW v)⁻¹ * gradFactorialNormSq (c.D.termRho cr M)
-        (filtV c hle1 ⟨v.1, weak_components_subset_terminal c v.2⟩ s).val := by
+        (filtV c hle1 ⟨v.val, weak_components_subset_terminal c v.property⟩ s).val := by
     intro s
     unfold massGradNormSq
     rw [sum_reindex c _ (fun j hj => hzero j s hj)]
     refine Finset.sum_congr rfl fun v _ => ?_
     rw [mass_eq]
   have hall : ∀ᵐ s ∂(volume.restrict (Set.Icc c.tp (c.a + A.T₀))),
-      ∀ v : CompIn c.Gw.comps, filtV c hle1 ⟨v.1, weak_components_subset_terminal c v.2⟩ s = Wt v s
-        :=
+      ∀ v : CompIn c.Gw.comps,
+        filtV c hle1 ⟨v.val, weak_components_subset_terminal c v.property⟩ s = Wt v s :=
     Filter.eventually_all.2 fun v => filtV_ae c hle1 hae v
   have hM : (fun s => massGradNormSq (E := fun j : CompIn c.Gt'.comps => ScalarH j.val.root)
       (K := fun _ => filterK A kc) (c.D.termRho cr M) (c.Gt'.mass c.lawT)
@@ -526,12 +527,12 @@ theorem energyAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL C
   refine ⟨filtV c hle1, fun j t ht => filtV_rep c x hle1 (by omega) j t ht, ?_,
     hintW.congr hM.symm, ?_⟩
   · intro j
-    by_cases hj : j.1 ∈ c.Gw.comps
-    · have h1 := (hRw ⟨j.1, hj⟩).aestronglyMeasurable
+    by_cases hj : j.val ∈ c.Gw.comps
+    · have h1 := (hRw ⟨j.val, hj⟩).aestronglyMeasurable
       have h2 := (truncateTorusHk (E := ScalarH j.val.root)
         (Nat.succ_le_succ hle0)).continuous.comp_aestronglyMeasurable h1
       refine h2.congr ?_
-      filter_upwards [filtV_ae c hle1 hae ⟨j.1, hj⟩] with t ht
+      filter_upwards [filtV_ae c hle1 hae ⟨j.val, hj⟩] with t ht
       exact ht.symm
     · have : filtV c hle1 j = fun _ => 0 := by
         funext t

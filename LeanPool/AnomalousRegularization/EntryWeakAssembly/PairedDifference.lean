@@ -37,10 +37,10 @@ variable {plan : WeakEntryGluePlan} {B : WeakCoefficientBase} {A : WeakCoefficie
 /-- The strong energy of the truncation to `K_w + m` is at most the energy at the reserves. -/
 theorem pd_high_le_inner :
     strongEnergy (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M)
-        (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.1) (s.tq (x.M + 1)) (x.a + A.T₀)
+        (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.val) (s.tq (x.M + 1)) (x.a + A.T₀)
         (weakHighFamily g m (Uhi x.M)) (weakHighLift g m (Whi x.M)) ≤
       (∑ v : CompIn (g.stage x.M).comps,
-      ENNReal.ofReal (weakMass x.D A.Nw A.Jw A.η₀ v.1)⁻¹ *
+      ENNReal.ofReal (weakMass x.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
         ((⨆ t ∈ Set.Icc (s.tq (x.M + 1)) (x.a + A.T₀), ENNReal.ofReal
             (factorialNormSq (x.D.termRStar (plan.radius R) x.M) (Uhi x.M v t).val)) +
           ENNReal.ofReal (x.D.κ x.M) * ∫⁻ τ in Set.Icc (s.tq (x.M + 1)) (x.a + A.T₀),
@@ -54,7 +54,7 @@ theorem pd_high_le_inner :
   · refine lintegral_mono fun τ => ?_
     exact ENNReal.ofReal_le_ofReal
       (CycleComparison.Error.gradFactorialNormSq_truncateTorusHk_le
-        (weakReductionReserve_kw R m v.1) _ _)
+        (weakReductionReserve_kw R m v.val) _ _)
 
 /-- **The energy of the truncated high family** at the offset `m ≤ m_max(R)`: at most
 `C_raw(R, C, m) ‖f‖₂`. -/
@@ -63,7 +63,7 @@ theorem pd_high_energy_le (hA : WeakEntryPassageEnergyStatement plan)
     (hθ : IsWeakSolutionOn (streamVel (x.D.Φ (x.M + A.Jw))) (x.D.κ x.M) x.a (x.a + A.T₀) f θ)
     (hfam : WeakHigherFamilies s θ r m Uhi Whi) :
     strongEnergy (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M)
-        (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.1) (s.tq (x.M + 1)) (x.a + A.T₀)
+        (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.val) (s.tq (x.M + 1)) (x.a + A.T₀)
         (weakHighFamily g m (Uhi x.M)) (weakHighLift g m (Whi x.M)) ≤
       ENNReal.ofReal (weakEntryRawConst plan R C m * Real.sqrt (l2NormSq f)) := by
   obtain ⟨hCp, hAb⟩ := weakEntryPassageConst_spec (C := C) hA hm
@@ -128,12 +128,12 @@ def WeakEntryPairedForcingCostBound (plan : WeakEntryGluePlan)
       (Whi : ∀ i, Providers.WeakGen.Reduction.WeakReductionLift g (A.Jw * A.Nw + R.L) i),
       (∀ v : CompIn (g.stage x.M).comps, ∀ t ∈ Set.Icc (s.tq (x.M + 1)) (x.a + A.T₀),
         truncateTorusHk (Providers.WeakGen.Reduction.weakReductionReserve_kw_le R
-          (A.Jw * A.Nw + R.L) v.1) (Uhi x.M v t) = r.Ur x.M v t) →
+          (A.Jw * A.Nw + R.L) v.val) (Uhi x.M v t) = r.Ur x.M v t) →
       (∀ v : CompIn (g.stage x.M).comps,
         ∀ᵐ t ∂(volume.restrict (Set.Icc (s.tq (x.M + 1)) (x.a + A.T₀))),
           truncateTorusHk (Nat.succ_le_succ (Providers.WeakGen.Reduction.weakReductionReserve_kw_le
             R
-            (A.Jw * A.Nw + R.L) v.1)) (Whi x.M v t) = r.Urw x.M v t) →
+            (A.Jw * A.Nw + R.L) v.val)) (Whi x.M v t) = r.Urw x.M v t) →
       ∫⁻ t in Set.Icc (s.tq (x.M + 1)) (x.a + A.T₀),
           ENNReal.ofReal (massNormSq (x.D.termRStar (plan.radius R) x.M) (g.Gw.mass law)
             (fun v => (weakPairedForcing hcommon hok g s law hm
@@ -141,7 +141,7 @@ def WeakEntryPairedForcingCostBound (plan : WeakEntryGluePlan)
         ENNReal.ofReal (Cmom * x.D.eps x.M ^ (2 * (weakChi B.α B.q A.η₀ + A.σw * R.L)) *
           x.D.κ x.M) *
           strongEnergy (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M)
-            (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.1) (s.tq (x.M + 1)) (x.a + A.T₀)
+            (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.val) (s.tq (x.M + 1)) (x.a + A.T₀)
             (weakHighFamily g (A.Jw * A.Nw + R.L) (Uhi x.M))
             (weakHighLift g (A.Jw * A.Nw + R.L) (Whi x.M)) ^ 2
 

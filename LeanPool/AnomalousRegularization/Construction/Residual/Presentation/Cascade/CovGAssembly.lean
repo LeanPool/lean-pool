@@ -80,7 +80,7 @@ theorem edge_block (ℓ : ℕ) (kW : InvConsts) (a b' : ℝ)
     (hν : 0 < D.κ F.m) (hπ : ∀ v, 0 < F.G.mass law v)
     (hρ0 : 0 < rhoStar D kW.c₀ F.m) (hρε : rhoStar D kW.c₀ F.m ≤ ocEpsilon D.q D.Λ F.m)
     (hεε : ocEpsilon D.q D.Λ F.m ≤ ocEpsilon D.q D.Λ (F.m - 1))
-    (hact : ∀ p, (F.G.actual p).1 = nativeChain F.G.level p.1) (hi : 1 ≤ F.G.level)
+    (hact : ∀ p, (F.G.actual p).val = nativeChain F.G.level p.val) (hi : 1 ≤ F.G.level)
     (hjl : j₀ ≤ F.G.level) (hpw : IsSeedPointwiseMolecular law kW F.G a b')
     (hKs : ∀ v, fK F ℓ v ≤ kW.Ks) (hJm : ℓ + Dm * F.depth + Dm + 2 ≤ kW.Jm)
     (Cpad Cage : ℝ) (Npad : ℕ) (Cchart : ℕ → ℝ)
@@ -191,7 +191,7 @@ theorem frameReconCoeffAt_of_envelope {s : ℝ} (ℓ : ℕ) (kW : InvConsts)
     (hν : 0 < D.κ F.m) (hπ : ∀ v, 0 < F.G.mass law v)
     (hρ0 : 0 < rhoStar D kW.c₀ F.m) (hρε : rhoStar D kW.c₀ F.m ≤ ocEpsilon D.q D.Λ F.m)
     (hεε : ocEpsilon D.q D.Λ F.m ≤ ocEpsilon D.q D.Λ (F.m - 1))
-    (hact : ∀ p, (F.G.actual p).1 = nativeChain F.G.level p.1) (hi : 1 ≤ F.G.level)
+    (hact : ∀ p, (F.G.actual p).val = nativeChain F.G.level p.val) (hi : 1 ≤ F.G.level)
     (hjl : j₀ ≤ F.G.level) (hpw : IsSeedPointwiseMolecular law kW F.G a b')
     (hKs : ∀ v, fK F ℓ v ≤ kW.Ks) (hJm : ℓ + Dm * F.depth + Dm + 2 ≤ kW.Jm)
     (Cpad Cage : ℝ) (Npad : ℕ) (Cchart : ℕ → ℝ)
@@ -338,13 +338,13 @@ theorem macroDiv (h : FrameFacts F) (kc : ℕ)
     exact ⟨by exact_mod_cast hd, hp⟩
   have hcd : ∀ w, ContDiff ℝ ((1 + Dm + F.N : ℕ) : ℕ∞) (fun y => F.aRep s y w) := fun w =>
     (hrep w).1.of_le (by exact_mod_cast (by omega : 1 + Dm + F.N ≤ F.Naux - 2 * F.p))
-  have hreal : ∀ w : CompIn F.G.comps, ∃ g : Vec 2 → hr w.1.root,
+  have hreal : ∀ w : CompIn F.G.comps, ∃ g : Vec 2 → hr w.val.root,
       ContDiff ℝ (⊤ : ℕ∞) g ∧ IsZ2Periodic g ∧ ∀ (r : ℕ) (I : DerivativeWord2 r),
         r ≤ 1 + Dm + F.N →
         orderedDerivative I g x0 = orderedDerivative I (fun y => F.aRep s y w) x0 :=
     fun w => periodic_jet_realization (1 + Dm + F.N) _ (by exact_mod_cast hcd w) x0
   choose P hPs hPp hPj using hreal
-  let a' : ℝ → Vec 2 → ∀ w : CompIn F.G.comps, hr w.1.root := fun _ y w => P w y
+  let a' : ℝ → Vec 2 → ∀ w : CompIn F.G.comps, hr w.val.root := fun _ y w => P w y
   have ha's : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (a' t) := fun t => contDiff_pi.2 hPs
   have ha'p : ∀ t, IsZ2Periodic (a' t) := fun t n y => funext fun w => hPp w n y
   have hjet : ∀ w, SameJetAt (1 + Dm + F.N) x0 (fun y => F.aRep s y w) (P w) :=
@@ -500,7 +500,7 @@ theorem frame_macroWeak_native (F : Frame D hr Dm b j₀) (hanchor : F.Mn.anchor
 `Regularity.lifted`). -/
 theorem frame_liftedMeas (F : Frame D hr Dm b j₀) (hNative : NativeRepresentatives F) :
     ∀ v : CompIn F.G.comps, Measurable
-      (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc F.tp F.tf} => F.uh z.1.1 z.1.2 v) := by
+      (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc F.tp F.tf} => F.uh z.val.1 z.val.2 v) := by
   obtain ⟨dZ, dRep, dUh, hreg, -⟩ := hNative
   exact fun v => (hreg.lifted.field v).measurable
 
@@ -549,7 +549,7 @@ def NativeFactsCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2
       (c.frame CcT PZ aRep û hlift aZ aY hZ hY).macroWeak ∧
       (∀ v : CompIn c.G.comps, Measurable
         (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc c.tp c.tf} =>
-          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.1.1 z.1.2 v)) ∧
+          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.val.1 z.val.2 v)) ∧
       (∀ v, ∀ t ∈ Set.Icc c.tp c.tf,
         ContDiff ℝ ((succSchedD D₀ N p (H + 1) - 1 : ℕ) : ℕ∞)
             (fun x => (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh t x v) ∧

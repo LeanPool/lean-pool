@@ -58,7 +58,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 def RegClause (G' R : GenStage D hr Dm b j₀) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (k : ℕ)
     (tp tf : ℝ) (c : ℕ → ℝ) : Prop :=
-  ∀ v u (γ : G'.fam.Γ v u), u.1 ∈ R.comps →
+  ∀ v u (γ : G'.fam.Γ v u), u.val ∈ R.comps →
     IsSpatialRegularizerTorus 1 k Dm tp tf c (G'.kernelOf P seedK freshK v u γ).width
       (G'.sysS P seedK freshK φ₀ hφ₀ v u γ)
 
@@ -228,10 +228,10 @@ theorem retainedData {G G' R : GenStage D hr Dm b j₀} (law : BirthLaw)
       IsRetainedTrace G R m p tp h Y0k ∧
       weightedNorm ρ (R.mass law) (R.marker law) Y0k ≤ B ∧
       (∀ u, ∀ t ∈ Set.Icc tp tf, IsClassicalRep (Ywk u t) (fun x => aY t x u) (k + 1)) ∧
-      (∀ t ∈ Set.Icc tp tf, ∀ (v u : CompIn G'.comps) (γ : G'.fam.Γ v u) (hu : u.1 ∈ R.comps),
+      (∀ t ∈ Set.Icc tp tf, ∀ (v u : CompIn G'.comps) (γ : G'.fam.Γ v u) (hu : u.val ∈ R.comps),
         (yom v u γ t).val (valueIndex2 (k + Dm - 1)) =
           (G'.kernelOf P seedK freshK v u γ).op φ₀ hφ₀ t
-            ((Ywk ⟨u.1, hu⟩ t).val (valueIndex2 (k + 1)))) := by
+            ((Ywk ⟨u.val, hu⟩ t).val (valueIndex2 (k + 1)))) := by
   classical
   have hkN : k ≤ Naux := by omega
   have hk1 : k + 1 ≤ Naux := hk

@@ -49,7 +49,7 @@ theorem weakEntry_slot_lifts {plan : WeakEntryGluePlan} (hplan : WeakEntrySlotLi
     (g : WeakEntryStages x) {i : ℕ} (hMi : x.M < i) (hi : i ≤ x.M + A.Jw) :
     WeakPositiveGeometry (weakSlotLiftParams A (A.Jw * A.Nw) R.sX R.sZ) i (g.stage i) ∧
       Nonempty (∀ slot : OddSlot, WeakPositiveSlot (weakSlotLiftParams A (A.Jw * A.Nw) R.sX R.sZ)
-        i (g.stage i) (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.1) slot) := by
+        i (g.stage i) (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.val) slot) := by
   have hLr : A.Jw * A.Nw ≤ A.Jw * A.Nw := le_rfl
   have hP : weakSlotLiftParams A (A.Jw * A.Nw) R.sX R.sZ =
       Classical.choose (weakSlotLiftEx A (A.Jw * A.Nw) R.sX R.sZ hLr) := by
@@ -254,7 +254,7 @@ def WeakReadoutLiftTail {B : WeakCoefficientBase} (A : WeakCoefficientPhysical B
     IsRepresentationAt (D.eps M) (A.Jw * A.Nw + 3) rT → rT.value = compField (Gw.mass lawW) g →
   ∃ rW : Representation (CompSpace (stage (M + A.Jw)).comps),
     IsRepresentationAt (D.eps (M + A.Jw)) 3 rW ∧
-    (∀ y, compReadoutCLM (fun v => weakMass D A.Nw A.Jw A.η₀ v.1) (fun _ => 1) (rW.value y) =
+    (∀ y, compReadoutCLM (fun v => weakMass D A.Nw A.Jw A.η₀ v.val) (fun _ => 1) (rW.value y) =
       W M t (fun v y' => g y' (ιw v)) y) ∧
     representedSize B.s 3 (D.eps (M + A.Jw)) rW ≤
       ENNReal.ofReal Cw * representedSize B.s (A.Jw * A.Nw + 3) (D.eps M) rT

@@ -494,7 +494,7 @@ theorem weakPaired_mass_pos {x : WeakEntryData plan C} (g : WeakEntryStages x) (
   obtain ⟨v, rfl⟩ := g.relabel.surjective v'
   rw [weakEncoding_mass A.Nw A.Jw A.η₀ g.rootM g.rootR _ _ g.relabel g.encoding law hm v]
   exact weakMass_pos x.D A.Nw A.Jw A.η₀ A.Nw_pos A.Jw_pos
-    (fun _ => Construction.Stream.ocEpsilon_pos hΛ1) v.1
+    (fun _ => Construction.Stream.ocEpsilon_pos hΛ1) v.val
 
 /-- The physical coefficients of `Gw`: measurable, smooth, periodic, finite seminorms. -/
 theorem weakPaired_coeffReg (hcommon : WeakEntryCommonOK plan) {x : WeakEntryData plan C}
@@ -549,11 +549,11 @@ def weakPairedOperator (hcommon : WeakEntryCommonOK plan) (hok : WeakEntryPaired
   order_ge_two := weakPaired_order x
   π := g.Gw.mass law
   hπ := weakPaired_mass_pos g law hm
-  B := fun v u γ d => g.Gw.physCoeff v u γ d.1
-  hB_meas := fun v u γ d => (weakPaired_coeffReg hcommon g hB a b v u γ d.1).1
-  hB_smooth := fun v u γ d t _ => (weakPaired_coeffReg hcommon g hB a b v u γ d.1).2.1 t
-  hB_per := fun v u γ d t _ => (weakPaired_coeffReg hcommon g hB a b v u γ d.1).2.2.1 t
-  hB_fin := fun v u γ d => (weakPaired_coeffReg hcommon g hB a b v u γ d.1).2.2.2
+  B := fun v u γ d => g.Gw.physCoeff v u γ d.val
+  hB_meas := fun v u γ d => (weakPaired_coeffReg hcommon g hB a b v u γ d.val).1
+  hB_smooth := fun v u γ d t _ => (weakPaired_coeffReg hcommon g hB a b v u γ d.val).2.1 t
+  hB_per := fun v u γ d t _ => (weakPaired_coeffReg hcommon g hB a b v u γ d.val).2.2.1 t
+  hB_fin := fun v u γ d => (weakPaired_coeffReg hcommon g hB a b v u γ d.val).2.2.2
   C := fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root)
   S := g.Gw.sysS x.P (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW)
     (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW) A.φ₀ A.hφ₀

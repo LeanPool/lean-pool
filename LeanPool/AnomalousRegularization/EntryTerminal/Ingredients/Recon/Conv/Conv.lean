@@ -176,7 +176,7 @@ theorem reconConv_at
     have hch : IsOCBandChain X.α X.q A.Λ X.ζ M c.D.κ := hchain
     exact CycleReference.bandChain_pos (by omega) X.hζ hch le_rfl
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hqq hΛ c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hqq hΛ c.lawW v.val
   have hwin : c.tp + rTobs c = c.a + A.T₀ := by simp [rTobs]
   intro hdesc Xb hXb û wHat Rres qres hval hplain hRm hqi hRb hqb
   rw [hwin] at hval hplain hRm hqi hRb hqb

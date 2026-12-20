@@ -71,7 +71,7 @@ theorem covTruncNativeWindow_of_ctx (hΛ : 128 ≤ A.Λ) (hdl : c.tp ≤ c.a + A
     rwa [hend]
   · intro v
     exact Construction.Preservation.Buffer.birth_compMass_pos (c.data.2.1 ▸ X.hq.1)
-      (c.data.2.2.1 ▸ hΛ) c.lawW v.1
+      (c.data.2.2.1 ▸ hΛ) c.lawW v.val
 
 /-- The canonical letters of the supplied sequences, without a newly chosen sequence. -/
 abbrev covTruncNativeLb (k : ℤ) := meanLetter (rLiftData c k) (c.CcT k)
@@ -967,20 +967,20 @@ theorem covTruncRawPhysical (diagonal : Bool) :
     cK CK CL Cχ Cread Cid kW hcK hkW hwa cP CP cHP Cw Ce cker hcP Cfl
   obtain ⟨k, CH, Υ, hCH, hΥ, hu⟩ := hu Kw Lt nW hk₀w hLw cr kS hKn hL0 hLp hLt hko hcr0 hcr1 hone
     hkS hc0 hKs hKan hLan hJm cK CK CL Cχ Cread Cid kW hcK hkW hwa cP CP cHP Cw Ce cker hcP
-  let CG := k.2.1.1
-  let CW := k.2.1.2.1
-  let Ca := k.2.1.2.2.1
-  let Sb := k.2.1.2.2.2.1
+  let CG := k.2.val.1
+  let CW := k.2.val.2.1
+  let Ca := k.2.val.2.2.1
+  let Sb := k.2.val.2.2.2.1
   refine ⟨covTruncNativeRawPrice A diagonal kc ell CG CW Ca Sb, 1, 1, one_pos,
     CH, Υ, hCH, hΥ, fun C hC j₀ hj₀ => ?_⟩
   obtain ⟨M₀, hu⟩ := hu j₀ hj₀
   refine ⟨max M₀ 2, fun M hM c x => ?_⟩
   obtain ⟨⟨⟨hs, ht⟩, hf⟩, hset⟩ := hu M ((le_max_left _ _).trans hM) c x
-  obtain ⟨p⟩ := covTruncNativePulse_of_setting c ell CG CW Ca Sb k.2.1.2.2.2.2 x
+  obtain ⟨p⟩ := covTruncNativePulse_of_setting c ell CG CW Ca Sb k.2.val.2.2.2.2 x
     (hs hf.1 hf.2 ht.1) hset
   obtain ⟨T, hfamily⟩ := Family.reconFamilyAt_of_ctx c hcP (by omega) 0 ht.2
   apply covTruncRawPhysical_of_native c diagonal x kc ell CG CW Ca Sb p hΛ128
-    ((le_max_right _ _).trans hM) hN k.2.2.1 ⟨T, hfamily⟩ ht.2.le _ _ C hC
+    ((le_max_right _ _).trans hM) hN k.2.property.1 ⟨T, hfamily⟩ ht.2.le _ _ C hC
   · dsimp [ell, rKlift, rKmax]
     omega
   · exact ((le_max_right _ _).trans hK).trans (le_max_left _ _)

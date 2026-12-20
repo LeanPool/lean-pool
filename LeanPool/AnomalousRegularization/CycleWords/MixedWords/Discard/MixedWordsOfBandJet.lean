@@ -501,11 +501,12 @@ theorem ffc_outBandSq_eq_terminal {K : ScalarConstants} {g₁ : ℝ}
           cellBandSq k ρ θ (stageScaled F θ
             (⟨Fin.last Nw, x, βs, e⟩ : B1WIndex ι h Nw m Ks) F.b) =
           ENNReal.ofReal ((F.π x)⁻¹ *
-            (F.ϖ ^ (βs.1.1 + βs.1.2) / ((βs.1.1.factorial * βs.1.2.factorial : ℕ) : ℝ)) ^ 2) *
-            cellBandSq k ρ θ (planeBlochC θ (fun y => momentWeight βs.1 y *
+            (F.ϖ ^ (βs.val.1 + βs.val.2) /
+              ((βs.val.1.factorial * βs.val.2.factorial : ℕ) : ℝ)) ^ 2) *
+            cellBandSq k ρ θ (planeBlochC θ (fun y => momentWeight βs.val y *
               inner ℝ (stdOrthonormalBasis ℝ (h x) e)
                 (planeValue (F.u (Fin.last Nw) x F.b) y))) :=
-      fun βs e => ffc_outBand_term_eq F m Ks k ρ θ hπ hΘ x βs.1 βs.2 e
+      fun βs e => ffc_outBand_term_eq F m Ks k ρ θ hπ hΘ x βs.val βs.property e
     rw [Finset.sum_congr rfl fun βs _ => Finset.sum_congr rfl fun e _ => key βs e]
     rw [Finset.sum_coe_sort (momentIndices (b1wLevelMoments m Ks (Fin.last Nw)))
       (fun β => ∑ e : Fin (Module.finrank ℝ (h x)), ENNReal.ofReal ((F.π x)⁻¹ *

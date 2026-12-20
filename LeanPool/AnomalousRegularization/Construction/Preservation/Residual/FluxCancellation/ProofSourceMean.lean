@@ -77,7 +77,7 @@ theorem cascadeSplitInput_of_weakOrderBound (α s q : ℝ) (ζ : ℝ → ℝ) (h
   · obtain ⟨_hc0I, _hcrI, hprod⟩ := Buffer.invariantAdmissible_molecular_parameters hkI
     exact ⟨kI, hG.2.2.2.2.2.1, hG.2.2.2.2.1, fun v =>
       ⟨(Buffer.cascade_component_reserve_pos hseed.2.1 hcascade kI hprod v).le,
-        (Buffer.compReserve_le_one kI v.1).trans (by norm_num)⟩⟩
+        (Buffer.compReserve_le_one kI v.val).trans (by norm_num)⟩⟩
   · have hbound := hord (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
       (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) D₀ (succSchedR r₀ J H) npad
       seed G rfl rfl rfl hseed.2.1 (fun v u γ => (hseed.2.2.2.2.2.1 v u γ).1)
@@ -95,7 +95,7 @@ theorem cascadeSplitInput_of_weakOrderBound (α s q : ℝ) (ζ : ℝ → ℝ) (h
       hDH, ?_, ?_, hsX, hsZ⟩
     · intro p' c v u γ d I hd
       refine hbound p' c v u γ d I (lt_of_le_of_lt hDH hd) (lt_of_le_of_lt ?_ hd)
-      exact cascadeSplitInput_succSchedD_mono D₀ N p (hgr v.1 v.2).2
+      exact cascadeSplitInput_succSchedD_mono D₀ N p (hgr v.val v.property).2
     · intro h π
       have hh := Providers.CascadeInvariants.cascade_path_length_le_of_generatedSeed hseed hcascade
         π
@@ -368,7 +368,7 @@ theorem fs_algebra_of_steps (SS : FSStepStrain) (SD : FSStepDiagShift) : FSStepA
   have hT := CovFluxReg.menuTemporalFlux_contDiff P Mn G G' depth CcT hin K hK g t hgt v
   -- the diagonal field and its regularity
   set Hc := menuCovPrimitive D Mn G.level t with hHc
-  set a' : ℝ → Vec 2 → ∀ w : CompIn G.comps, hr w.1.root := fun s y w =>
+  set a' : ℝ → Vec 2 → ∀ w : CompIn G.comps, hr w.val.root := fun s y w =>
     covPolyP (menuCovPrimitive D Mn G.level s) Mn.p (fun y' => g s y' w) y with ha'
   have hreg : ∀ w, ContDiff ℝ ((Mn.N + Dm : ℕ) : ℕ∞) (fun y => a' t y w) := fun w =>
     CovFluxReg.covPolyP_contDiff Hc Mn.p (Mn.N + Dm)
@@ -474,7 +474,7 @@ theorem sml_root_linear {r r' : ℕ} (h : r = r') (ℓ : hr r' →L[ℝ] ℝ) :
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
 /-- The path map from equal source components reads the field at equal points. -/
-theorem sml_dep_eq {S : Finset Comp} (F : ∀ c : CompIn S, hr c.1.root) (c₁ c₂ : Comp)
+theorem sml_dep_eq {S : Finset Comp} (F : ∀ c : CompIn S, hr c.val.root) (c₁ c₂ : Comp)
     (h₁ : c₁ ∈ S) (h₂ : c₂ ∈ S) (e : c₁ = c₂)
     (maps : List (Σ (a c : ℕ), hr a →L[ℝ] hr c)) (r : ℕ) :
     rootPathMap hr c₁.root maps r (F ⟨c₁, h₁⟩) = rootPathMap hr c₂.root maps r (F ⟨c₂, h₂⟩) := by
@@ -516,74 +516,74 @@ theorem sml_termStep (hbk : RootSourceBookkeepingStatement)
     SmlTermStep P Mn G G' W g v ℓ j t x := by
   intro v' u' γ'
   obtain ⟨-, hii, -⟩ := hbk P Mn G G' hin.stage hin.successor W
-  by_cases h : compParent G.level v'.1 = v.1
+  by_cases h : compParent G.level v'.val = v.val
   swap
-  · have hc : ¬ (compParent G.level v'.1 = v.1 ∧ u'.1 ∈ G.comps ∧
-        ¬ (W.e v' u' γ').1.IsDiag) := fun hh => h hh.1
+  · have hc : ¬ (compParent G.level v'.val = v.val ∧ u'.val ∈ G.comps ∧
+        ¬ (W.e v' u' γ').val.IsDiag) := fun hh => h hh.1
     rw [ite_eq_right hc]
     unfold smlCell
     rw [dite_eq_right h]
-  by_cases hu : u'.1 ∈ G.comps
+  by_cases hu : u'.val ∈ G.comps
   swap
-  · have hc : ¬ (compParent G.level v'.1 = v.1 ∧ u'.1 ∈ G.comps ∧
-        ¬ (W.e v' u' γ').1.IsDiag) := fun hh => hu hh.2.1
+  · have hc : ¬ (compParent G.level v'.val = v.val ∧ u'.val ∈ G.comps ∧
+        ¬ (W.e v' u' γ').val.IsDiag) := fun hh => hu hh.2.1
     rw [ite_eq_right hc]
     unfold smlCell
     rw [dite_eq_left h, dite_eq_right hu]
   obtain ⟨hw, hsrc, htg, hpar, hword, hlam, hdiag⟩ := hii v' u' γ' hu
-  by_cases hD : (W.e v' u' γ').1.IsDiag
-  · have hc : ¬ (compParent G.level v'.1 = v.1 ∧ u'.1 ∈ G.comps ∧
-        ¬ (W.e v' u' γ').1.IsDiag) := fun hh => hh.2.2 hD
+  by_cases hD : (W.e v' u' γ').val.IsDiag
+  · have hc : ¬ (compParent G.level v'.val = v.val ∧ u'.val ∈ G.comps ∧
+        ¬ (W.e v' u' γ').val.IsDiag) := fun hh => hh.2.2 hD
     rw [ite_eq_right hc]
     unfold smlCell
     rw [dite_eq_left h, dite_eq_left hu, ite_eq_left (hdiag.mp hD)]
-  have hc : compParent G.level v'.1 = v.1 ∧ u'.1 ∈ G.comps ∧ ¬ (W.e v' u' γ').1.IsDiag :=
+  have hc : compParent G.level v'.val = v.val ∧ u'.val ∈ G.comps ∧ ¬ (W.e v' u' γ').val.IsDiag :=
     ⟨h, hu, hD⟩
   have hprov : ¬ (G'.prov v' u' γ' = Prov.letter G.level WordLetter.diag []) :=
     fun hp => hD (hdiag.mpr hp)
   rw [ite_eq_left hc]
-  have hvalid := (W.e v' u' γ').2.1
-  have hroot := smlRoot_eq G'.comps G.level v' v.1 h
+  have hvalid := (W.e v' u' γ').property.1
+  have hroot := smlRoot_eq G'.comps G.level v' v.val h
   obtain ⟨ℓ0, hℓ0, hR⟩ := sml_root_linear hroot ℓ
-  have hf : ContDiff ℝ (⊤ : ℕ∞) (fun y => g y ⟨u'.1, hu⟩) := hg ⟨u'.1, hu⟩
-  have hf' : ContDiff ℝ (Dm - 1 : ℕ) (fun y => g y ⟨u'.1, hu⟩) :=
+  have hf : ContDiff ℝ (⊤ : ℕ∞) (fun y => g y ⟨u'.val, hu⟩) := hg ⟨u'.val, hu⟩
+  have hf' : ContDiff ℝ (Dm - 1 : ℕ) (fun y => g y ⟨u'.val, hu⟩) :=
     hf.of_le (WithTop.coe_le_coe.mpr le_top)
   have p4 := h4 P Mn G G' hin.stage hin.successor hin.transferInput W v' u' γ' hD t _ hf' x
   rw [(W.spec v' u' γ').2.1] at p4
   have hphys : smlPhys G G' g v' u' hu γ' t x =
-      (W.e v' u' γ').1.lam G.level Mn.η0 •
+      (W.e v' u' γ').val.lam G.level Mn.η0 •
         fluxOpApply Dm (sourceEulerOp (Mn.lenFactor * liftLength D G.level) Mn.anchor
-          (W.e v' u' γ').1 (W.Cc (W.e v' u' γ').1) t)
-          (rootPathMap hr u'.1.root (W.e v' u' γ').1.maps v'.1.root)
-          (fun y => g y ⟨u'.1, hu⟩) x := p4
-  have hL : D.eps (G.level - 1) ^ (Mn.η0 * ((compWord G.level v'.1).length : ℝ)) *
+          (W.e v' u' γ').val (W.Cc (W.e v' u' γ').val) t)
+          (rootPathMap hr u'.val.root (W.e v' u' γ').val.maps v'.val.root)
+          (fun y => g y ⟨u'.val, hu⟩) x := p4
+  have hL : D.eps (G.level - 1) ^ (Mn.η0 * ((compWord G.level v'.val).length : ℝ)) *
       ℓ ((cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r)) hroot)
         (smlPhys G G' g v' u' hu γ' t x)) j) =
-      smlRead hroot (D.eps (G.level - 1) ^ (Mn.η0 * ((compWord G.level v'.1).length : ℝ))) ℓ j
+      smlRead hroot (D.eps (G.level - 1) ^ (Mn.η0 * ((compWord G.level v'.val).length : ℝ))) ℓ j
         (smlPhys G G' g v' u' hu γ' t x) := (smlRead_apply hroot _ ℓ j _).symm
   unfold smlCell
   rw [dite_eq_left h, dite_eq_left hu, ite_eq_right hprov, hL, hphys,
     sml_read_fluxOpApply hroot _ _ ℓ ℓ0 hℓ0 j Dm _ _ hf x, hlam, one_mul]
-  have hs : (W.e v' u' γ').1.oldSrc ∈ G.comps := by rw [hsrc]; exact hu
+  have hs : (W.e v' u' γ').val.oldSrc ∈ G.comps := by rw [hsrc]; exact hu
   unfold smlSrc
   rw [dite_eq_left hs]
-  have hφ : ContDiff ℝ (⊤ : ℕ∞) (fun y => ℓ (rootPathMap hr (W.e v' u' γ').1.oldSrc.root
-      (W.e v' u' γ').1.maps v.1.root (g y ⟨(W.e v' u' γ').1.oldSrc, hs⟩))) :=
-    (ℓ.comp (rootPathMap hr (W.e v' u' γ').1.oldSrc.root (W.e v' u' γ').1.maps
-      v.1.root)).contDiff.comp (hg ⟨(W.e v' u' γ').1.oldSrc, hs⟩)
-  have hord : (((W.e v' u' γ').1.prov G.level).tags P).order ≤ Dm := by
+  have hφ : ContDiff ℝ (⊤ : ℕ∞) (fun y => ℓ (rootPathMap hr (W.e v' u' γ').val.oldSrc.root
+      (W.e v' u' γ').val.maps v.val.root (g y ⟨(W.e v' u' γ').val.oldSrc, hs⟩))) :=
+    (ℓ.comp (rootPathMap hr (W.e v' u' γ').val.oldSrc.root (W.e v' u' γ').val.maps
+      v.val.root)).contDiff.comp (hg ⟨(W.e v' u' γ').val.oldSrc, hs⟩)
+  have hord : (((W.e v' u' γ').val.prov G.level).tags P).order ≤ Dm := by
     have h1 := (hin.successor.2.2.2.2.1 v' u' γ').2
     rw [(W.spec v' u' γ').1] at h1
     rw [← h1]
     exact (G'.fam.identity v' u' γ').le_D
   rw [sml_sourceEuler_expansion P Mn G G' hin.stage hin.successor hin.transferInput W
-    (W.e v' u' γ').1 hvalid hD hord t x hφ j]
-  have hfield : (fun y => ℓ (rootPathMap hr (W.e v' u' γ').1.oldSrc.root
-      (W.e v' u' γ').1.maps v.1.root (g y ⟨(W.e v' u' γ').1.oldSrc, hs⟩))) =
-      fun y => ℓ0 (rootPathMap hr u'.1.root (W.e v' u' γ').1.maps v'.1.root
-        (g y ⟨u'.1, hu⟩)) := by
+    (W.e v' u' γ').val hvalid hD hord t x hφ j]
+  have hfield : (fun y => ℓ (rootPathMap hr (W.e v' u' γ').val.oldSrc.root
+      (W.e v' u' γ').val.maps v.val.root (g y ⟨(W.e v' u' γ').val.oldSrc, hs⟩))) =
+      fun y => ℓ0 (rootPathMap hr u'.val.root (W.e v' u' γ').val.maps v'.val.root
+        (g y ⟨u'.val, hu⟩)) := by
     funext y
-    rw [sml_dep_eq (fun c => g y c) _ u'.1 hs hu hsrc (W.e v' u' γ').1.maps v.1.root]
+    rw [sml_dep_eq (fun c => g y c) _ u'.val hs hu hsrc (W.e v' u' γ').val.maps v.val.root]
     exact hR _ _ _
   rw [hfield]
 
@@ -659,24 +659,24 @@ theorem sum_dirTerm_eq (G : GenStage D hr Dm b j₀) (depth : ℕ)
     (hD : Dord ≤ nMax)
     (hdepth : (Σ v' u : CompIn G.comps, G.fam.Γ v' u) → 1 ≤ depth)
     (hsub : (Σ v' u : CompIn G.comps, G.fam.Γ v' u) → ∀ d ∈ Finset.Icc 3 nMax, d ≤ Dm) :
-    ∑ n ∈ Finset.Icc 3 nMax, ∑ y ∈ pathSet G depth v.1, dirTerm G g v ℓ t x n y.1 y.2 =
+    ∑ n ∈ Finset.Icc 3 nMax, ∑ y ∈ pathSet G depth v.val, dirTerm G g v ℓ t x n y.1 y.2 =
       ∑ z : (Σ v' u : CompIn G.comps, G.fam.Γ v' u),
-        if 3 ≤ (G.fam.identity z.1 z.2.1 z.2.2).maxOrder ∧ z.1.1 = v.1 then
+        if 3 ≤ (G.fam.identity z.1 z.2.1 z.2.2).maxOrder ∧ z.1.val = v.val then
           gluedFluxOp D G.level (fun k => nativeDirect G z.2.2 (Finset.Icc 3 Dm) k t) t
             (edgeField G g v ℓ z.2.2) x
         else 0 := by
   -- the sum over the paths, for one order
-  have e1 : ∀ n, ∑ y ∈ pathSet G depth v.1, dirTerm G g v ℓ t x n y.1 y.2 =
+  have e1 : ∀ n, ∑ y ∈ pathSet G depth v.val, dirTerm G g v ℓ t x n y.1 y.2 =
       ∑ z : (Σ v' u : CompIn G.comps, G.fam.Γ v' u),
-        if z.1.1 = v.1 then gluedFluxOp D G.level (fun k => nativeDirect G z.2.2 {n} k t) t
+        if z.1.val = v.val then gluedFluxOp D G.level (fun k => nativeDirect G z.2.2 {n} k t) t
           (edgeField G g v ℓ z.2.2) x else 0 := by
     intro n
     unfold pathSet
     rw [Finset.sum_filter]
     have e : ∀ y : (Σ h : ℕ, StagePath G h),
-        (if y.2.tgt = v.1 then dirTerm G g v ℓ t x n y.1 y.2 else 0) =
+        (if y.2.tgt = v.val then dirTerm G g v ℓ t x n y.1 y.2 else 0) =
         if y.1 = 1 then (fun (h : ℕ) (π : StagePath G h) =>
-          if π.tgt = v.1 then dirTerm G g v ℓ t x n h π else 0) y.1 y.2 else 0 := by
+          if π.tgt = v.val then dirTerm G g v ℓ t x n h π else 0) y.1 y.2 else 0 := by
       intro y
       by_cases hy : y.1 = 1
       · rw [ite_eq_left_of_eq_true _ _ (eq_true hy)]
@@ -686,13 +686,13 @@ theorem sum_dirTerm_eq (G : GenStage D hr Dm b j₀) (depth : ℕ)
           exact dite_eq_right hy
         rw [h0, ite_self]
     rw [Finset.sum_congr rfl fun y _ => e y, sum_sigma_one_edge G depth
-      (fun h π => if π.tgt = v.1 then dirTerm G g v ℓ t x n h π else 0)]
+      (fun h π => if π.tgt = v.val then dirTerm G g v ℓ t x n h π else 0)]
     by_cases hd : 1 ≤ depth
     · rw [ite_eq_left_of_eq_true _ _ (eq_true hd)]
       refine Finset.sum_congr rfl fun z _ => ?_
       obtain ⟨v', u, γ⟩ := z
       rw [edgePath_tgt]
-      by_cases hz : v'.val = v.1
+      by_cases hz : v'.val = v.val
       · rw [ite_eq_left_of_eq_true _ _ (eq_true hz), ite_eq_left_of_eq_true _ _ (eq_true hz)]
         unfold dirTerm
         rw [dite_eq_left rfl, pathField_edgePath]
@@ -703,7 +703,7 @@ theorem sum_dirTerm_eq (G : GenStage D hr Dm b j₀) (depth : ℕ)
   rw [Finset.sum_congr rfl fun n _ => e1 n, Finset.sum_comm]
   refine Finset.sum_congr rfl fun z _ => ?_
   obtain ⟨v', u, γ⟩ := z
-  by_cases hz : v'.val = v.1
+  by_cases hz : v'.val = v.val
   · simp only [hz, ↓reduceIte, and_true]
     have e2 : ∑ n ∈ Finset.Icc 3 nMax,
         gluedFluxOp D G.level (fun k => nativeDirect G γ {n} k t) t (edgeField G g v ℓ γ) x =
@@ -830,30 +830,30 @@ theorem sourceMeanMatch : SourceMeanMatchStatement := by
   -- the quadratic conversions
   have E2 : ∑ h ∈ Finset.Icc 1 depth, ∑ π : StagePath G h,
       sourceTerm W g v ℓ t x (SuccSource.copyQuad [] h π) =
-      ∑ y ∈ pathSet G depth v.1, ∑ k ∈ ocObsPulses D.α D.q D.Λ G.level t t,
+      ∑ y ∈ pathSet G depth v.val, ∑ k ∈ ocObsPulses D.α D.q D.Λ G.level t t,
         ocCutoff D.α D.q D.Λ G.level k t •
           dressedPathTerm Mn G y.2 (W.Cc (SuccSource.copyQuad [] y.1 y.2)) 2 0 0 k t
             (pathField G g v ℓ y.2) x := by
-    rw [← sum_pathSet G depth v.1 (fun h π => ∑ k ∈ ocObsPulses D.α D.q D.Λ G.level t t,
+    rw [← sum_pathSet G depth v.val (fun h π => ∑ k ∈ ocObsPulses D.α D.q D.Λ G.level t t,
       ocCutoff D.α D.q D.Λ G.level k t •
         dressedPathTerm Mn G π (W.Cc (SuccSource.copyQuad [] h π)) 2 0 0 k t
           (pathField G g v ℓ π) x)]
     refine Finset.sum_congr rfl fun h hh => Finset.sum_congr rfl fun π _ => ?_
     have h1 : 1 ≤ h := (Finset.mem_Icc.1 hh).1
     rw [sourceTerm_copyQuad]
-    by_cases ht : π.tgt = v.1
+    by_cases ht : π.tgt = v.val
     · rw [ite_eq_left_of_eq_true _ _ (eq_true ⟨h1, ht⟩), ite_eq_left_of_eq_true _ _ (eq_true ht)]
     · rw [ite_eq_right_of_eq_false _ _ (eq_false fun hc => ht hc.2),
         ite_eq_right_of_eq_false _ _ (eq_false ht)]
   -- the letters `M`
   have E3 : ∑ n ∈ Finset.Icc 3 nMax, ∑ h ∈ Finset.Icc 1 depth, ∑ π : StagePath G h,
       sourceTerm W g v ℓ t x (SuccSource.letterMean [] n h π) =
-      ∑ n ∈ Finset.Icc 3 nMax, ∑ y ∈ pathSet G depth v.1,
+      ∑ n ∈ Finset.Icc 3 nMax, ∑ y ∈ pathSet G depth v.val,
         ((∑ k ∈ ocObsPulses D.α D.q D.Λ G.level t t, ocCutoff D.α D.q D.Λ G.level k t •
           dressedPathTerm Mn G y.2 (W.Cc (SuccSource.letterMean [] n y.1 y.2)) n 0 0 k t
             (pathField G g v ℓ y.2) x) - dirTerm G g v ℓ t x n y.1 y.2) := by
     refine Finset.sum_congr rfl fun n hn => ?_
-    rw [← sum_pathSet G depth v.1 (fun h π =>
+    rw [← sum_pathSet G depth v.val (fun h π =>
       (∑ k ∈ ocObsPulses D.α D.q D.Λ G.level t t, ocCutoff D.α D.q D.Λ G.level k t •
         dressedPathTerm Mn G π (W.Cc (SuccSource.letterMean [] n h π)) n 0 0 k t
           (pathField G g v ℓ π) x) - dirTerm G g v ℓ t x n h π)]
@@ -863,7 +863,7 @@ theorem sourceMeanMatch : SourceMeanMatchStatement := by
       rw [hA, mean_mem_succAlphabet]
       exact ⟨hn, Finset.mem_Icc.2 ⟨h1, hpm h π⟩⟩
     rw [sourceTerm_letterMean]
-    by_cases ht : π.tgt = v.1
+    by_cases ht : π.tgt = v.val
     · rw [ite_eq_left_of_eq_true _ _ (eq_true ⟨⟨hmem, h1⟩, ht⟩),
         ite_eq_left_of_eq_true _ _ (eq_true ht)]
       rfl
@@ -874,7 +874,7 @@ theorem sourceMeanMatch : SourceMeanMatchStatement := by
       ∑ a' ∈ Finset.range (Mn.p + 1), ∑ h ∈ Finset.Icc 1 depth, ∑ π : StagePath G h,
         sourceTerm W g v ℓ t x (SuccSource.letterCov [] n h a a' π) =
       ∑ n ∈ Finset.Icc 2 nMax, ∑ a ∈ Finset.range (Mn.p + 1),
-        ∑ a' ∈ Finset.range (Mn.p + 1), ∑ y ∈ pathSet G depth v.1,
+        ∑ a' ∈ Finset.range (Mn.p + 1), ∑ y ∈ pathSet G depth v.val,
           if 1 ≤ a + a' then ∑ k ∈ ocObsPulses D.α D.q D.Λ G.level t t,
             ocCutoff D.α D.q D.Λ G.level k t •
               dressedPathTerm Mn G y.2 (W.Cc (SuccSource.letterCov [] n y.1 a a' y.2)) n a a' k t
@@ -882,7 +882,7 @@ theorem sourceMeanMatch : SourceMeanMatchStatement := by
           else 0 := by
     refine Finset.sum_congr rfl fun n hn => Finset.sum_congr rfl fun a ha =>
       Finset.sum_congr rfl fun a' ha' => ?_
-    rw [← sum_pathSet G depth v.1 (fun h π => if 1 ≤ a + a' then
+    rw [← sum_pathSet G depth v.val (fun h π => if 1 ≤ a + a' then
       ∑ k ∈ ocObsPulses D.α D.q D.Λ G.level t t, ocCutoff D.α D.q D.Λ G.level k t •
         dressedPathTerm Mn G π (W.Cc (SuccSource.letterCov [] n h a a' π)) n a a' k t
           (pathField G g v ℓ π) x else 0)]
@@ -893,7 +893,7 @@ theorem sourceMeanMatch : SourceMeanMatchStatement := by
       exact ⟨fun hc => hc.2.2, fun hc => ⟨⟨hn, Finset.mem_Icc.2 ⟨h1, hpm h π⟩⟩,
         ⟨Finset.mem_range.1 ha, Finset.mem_range.1 ha'⟩, hc⟩⟩
     rw [sourceTerm_letterCov W hm]
-    by_cases ht : π.tgt = v.1
+    by_cases ht : π.tgt = v.val
     · rw [ite_eq_left_of_eq_true _ _ (eq_true ht)]
       by_cases hs : 1 ≤ a + a'
       · rw [ite_eq_left_of_eq_true _ _ (eq_true ⟨⟨hmem.2 hs, h1⟩, ht⟩),
@@ -905,20 +905,20 @@ theorem sourceMeanMatch : SourceMeanMatchStatement := by
   -- the direct transports
   have E1 : ∑ z : (Σ v' u : CompIn G.comps, G.fam.Γ v' u),
       sourceTerm W g v ℓ t x (SuccSource.copyDir [] z.1 z.2.1 z.2.2) =
-      ∑ n ∈ Finset.Icc 3 nMax, ∑ y ∈ pathSet G depth v.1, dirTerm G g v ℓ t x n y.1 y.2 := by
+      ∑ n ∈ Finset.Icc 3 nMax, ∑ y ∈ pathSet G depth v.val, dirTerm G g v ℓ t x n y.1 y.2 := by
     rw [sum_dirTerm_eq G depth g v ℓ t x hvan (by omega)
       (fun z => hpd 1 (edgePath G z))
       (fun z d hd => ((Finset.mem_Icc.1 hd).2).trans (hnD 1 (edgePath G z) le_rfl))]
     refine Finset.sum_congr rfl fun z _ => ?_
     rw [sourceTerm_copyDir]
   rw [E1, E2, E3, E4]
-  rcases (pathSet G depth v.1).eq_empty_or_nonempty with hP | hP
+  rcases (pathSet G depth v.val).eq_empty_or_nonempty with hP | hP
   · simp only [hP, Finset.sum_empty, Finset.sum_const_zero, smul_zero, add_zero]
   · obtain ⟨y₀, hy₀⟩ := hP
     have hy₀' := mem_pathSet hy₀
     have hNtop : nMax ≤ Mn.N + Dm := (hnD y₀.1 y₀.2 hy₀'.1).trans (Nat.le_add_left _ _)
     have key := sourceMean_match_algebra (ocObsPulses D.α D.q D.Λ G.level t t)
-      (fun k => ocCutoff D.α D.q D.Λ G.level k t) (pathSet G depth v.1) nMax (Mn.N + Dm) Mn.p
+      (fun k => ocCutoff D.α D.q D.Λ G.level k t) (pathSet G depth v.val) nMax (Mn.N + Dm) Mn.p
       (by omega) hNtop
       (fun y n a a' k => dressedPathTerm Mn G y.2 (W.Cc (SuccSource.copyQuad [] y.1 y.2)) n a a' k t
         (pathField G g v ℓ y.2) x)
@@ -1005,16 +1005,16 @@ theorem rootFluxOn_plain_congr (P : ProvParams) (seedK freshK : ℕ → KernelSp
   refine Finset.sum_congr rfl fun u' _ => ?_
   split_ifs with hu
   · refine Finset.sum_congr rfl fun γ _ => Finset.sum_congr rfl fun d _ => ?_
-    have hd := Finset.mem_Icc.1 d.2
-    have e : (fun word : DerivativeWord2 (d.1 - 1) =>
-        orderedDerivative word (fun y => g₁ t y ⟨u'.1, hu⟩) x) =
-        fun word => orderedDerivative word (fun y => g₂ t y ⟨u'.1, hu⟩) x := by
+    have hd := Finset.mem_Icc.1 d.property
+    have e : (fun word : DerivativeWord2 (d.val - 1) =>
+        orderedDerivative word (fun y => g₁ t y ⟨u'.val, hu⟩) x) =
+        fun word => orderedDerivative word (fun y => g₂ t y ⟨u'.val, hu⟩) x := by
       funext word
-      exact h ⟨u'.1, hu⟩ (d.1 - 1) word (by omega)
-    change G'.physCoeff v' u' γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-        orderedDerivative word (fun y => g₁ t y ⟨u'.1, hu⟩) x) =
-      G'.physCoeff v' u' γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-        orderedDerivative word (fun y => g₂ t y ⟨u'.1, hu⟩) x)
+      exact h ⟨u'.val, hu⟩ (d.val - 1) word (by omega)
+    change G'.physCoeff v' u' γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        orderedDerivative word (fun y => g₁ t y ⟨u'.val, hu⟩) x) =
+      G'.physCoeff v' u' γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        orderedDerivative word (fun y => g₂ t y ⟨u'.val, hu⟩) x)
     rw [e]
   · rfl
 
@@ -1033,12 +1033,12 @@ theorem rootDiagFlux_congr (G G' : GenStage D hr Dm b j₀)
   · refine Finset.sum_congr rfl fun γ _ => ?_
     split_ifs with hp
     · refine Finset.sum_congr rfl fun d _ => ?_
-      have hd := Finset.mem_Icc.1 d.2
-      have e : (fun word : DerivativeWord2 (d.1 - 1) =>
-          orderedDerivative word (fun y => g₁ t y ⟨u'.1, hu⟩) x) =
-          fun word => orderedDerivative word (fun y => g₂ t y ⟨u'.1, hu⟩) x := by
+      have hd := Finset.mem_Icc.1 d.property
+      have e : (fun word : DerivativeWord2 (d.val - 1) =>
+          orderedDerivative word (fun y => g₁ t y ⟨u'.val, hu⟩) x) =
+          fun word => orderedDerivative word (fun y => g₂ t y ⟨u'.val, hu⟩) x := by
         funext word
-        exact h ⟨u'.1, hu⟩ (d.1 - 1) word (by omega)
+        exact h ⟨u'.val, hu⟩ (d.val - 1) word (by omega)
       rw [e]
     · rfl
   · rfl

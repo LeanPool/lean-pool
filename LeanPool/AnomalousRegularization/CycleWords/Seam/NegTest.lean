@@ -583,12 +583,12 @@ theorem stageQ_sum_le {K : ScalarConstants} {g₁ : ℝ}
   rw [Finset.sum_eq_zero fun j _ => hz j, add_zero]
   calc _ ≤ ∑ x : ι, ∑ β : {β : ℕ × ℕ // β ∈ momentIndices (b1wLevelMoments m Ks 0)},
         ENNReal.ofReal ((F.π x)⁻¹) *
-          ENNReal.ofReal ((F.ϖ ^ (β.1.1 + β.1.2) /
-            ((β.1.1.factorial * β.1.2.factorial : ℕ) : ℝ)) ^ 2) *
-          ∑ e : Fin (Module.finrank ℝ (h x)), Q (planeBlochC θ (fun y => momentWeight β.1 y *
+          ENNReal.ofReal ((F.ϖ ^ (β.val.1 + β.val.2) /
+            ((β.val.1.factorial * β.val.2.factorial : ℕ) : ℝ)) ^ 2) *
+          ∑ e : Fin (Module.finrank ℝ (h x)), Q (planeBlochC θ (fun y => momentWeight β.val y *
             inner ℝ (stdOrthonormalBasis ℝ (h x) e) (F.φ x y))) :=
         Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun β _ =>
-          stageQ_level_zero_le Q hQae hQmul F θ x β.1 β.2
+          stageQ_level_zero_le Q hQae hQmul F θ x β.val β.property
     _ = ∑ β ∈ momentIndices (b1wLevelMoments m Ks 0), ∑ x : ι, ENNReal.ofReal ((F.π x)⁻¹) *
           ENNReal.ofReal ((F.ϖ ^ (β.1 + β.2) /
             ((β.1.factorial * β.2.factorial : ℕ) : ℝ)) ^ 2) *

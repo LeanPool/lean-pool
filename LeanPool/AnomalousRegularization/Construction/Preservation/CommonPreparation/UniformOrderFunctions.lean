@@ -210,7 +210,7 @@ theorem ctx_descendantCopyEnvelopes (hα₀ : 0 < α) (hα₁ : α < 1 / 3) (hs�
   have hinner : kI.mEnv ≤ 1 / ((kS.Hprod : ℝ) + 1) := by
     rw [← hHprod]
     exact henvlt.le
-  have hres (v : CompIn c.G.comps) : 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kI v.1 := by
+  have hres (v : CompIn c.G.comps) : 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kI v.val := by
     rw [← hHprod]
     exact retained_compReserve_ge hprod (hgrade v)
   have hinput : ContextEnvelopeInput
@@ -238,7 +238,7 @@ theorem ctx_descendantCopyEnvelopes (hα₀ : 0 < α) (hα₁ : α < 1 / 3) (hs�
       inner_nonneg := henvnonneg
       inner_le := hinner
       reserve_le := hres
-      reserve_upper := fun v => (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+      reserve_upper := fun v => (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
       slot_order := hKs
       slow_order := hKan
       fast_order := hLan

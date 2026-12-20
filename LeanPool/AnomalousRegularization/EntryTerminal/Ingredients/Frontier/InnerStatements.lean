@@ -110,7 +110,7 @@ theorem source_record_price_le_gen (a : Comp → ℝ) (ha : ∀ v ∈ G.comps, 0
     simp only [SuccSource.letter?, ↓reduceIte, one_mul, SuccSource.oldTgt, SuccSource.oldSrc,
       sourcePrice, identityPrice]
     rw [hs, hp]
-    have hratio0 : 0 ≤ a v.1 / a u.1 := (div_pos (ha _ v.2) (ha _ u.2)).le
+    have hratio0 : 0 ≤ a v.val / a u.val := (div_pos (ha _ v.property) (ha _ u.property)).le
     have hprice0 : 0 ≤ constituentPrice (G.fam.identity v u γ).record :=
       le_trans zero_le_one (le_max_left _ _)
     have hh := mul_le_mul_of_nonneg_right hn
@@ -143,7 +143,7 @@ theorem source_record_price_le_gen (a : Comp → ℝ) (ha : ∀ v ∈ G.comps, 0
         E ^ (ocDelta D.α D.q - η - σ * (d : ℝ)) := by
       rw [← Real.rpow_add hE]; congr 1; ring
     simp only [SuccSource.letter?, Option.some_ne_none, ↓reduceIte, SuccSource.oldTgt,
-      SuccSource.oldSrc, div_self (ha _ u.2).ne', mul_one, sourcePrice]
+      SuccSource.oldSrc, div_self (ha _ u.property).ne', mul_one, sourcePrice]
     rw [hs]
     have hh' := mul_le_mul_of_nonneg_left hh (mul_nonneg (mul_nonneg hC hF)
       (Real.rpow_nonneg hE.le (ocDelta D.α D.q - η)))
@@ -299,7 +299,7 @@ theorem termFrontier_of_steps (hP : FilterPOpStatement) (hS : CovTruncSizeStatem
   have hh : 0 < c.D.termH M := Construction.Stream.ocTauPP_pos (le_trans (by norm_num) hΛD)
   have hρ : 0 < c.D.termRho cr M := mul_pos (x.one ▸ one_pos) (Real.sqrt_pos.2 (mul_pos hν hh))
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.val
   have hε0 : 0 < c.D.eps (M - 1) := (Scales.epsilon_basic hq1 hΛD).1
   have hω : 0 ≤ C₁ * c.D.eps (M - 1) ^ ocDelta c.D.α c.D.q :=
     mul_nonneg hC₁ (Real.rpow_pos_of_pos hε0 _).le
@@ -438,17 +438,17 @@ theorem omittedFluxClassical_smooth (P : ProvParams) (seedK freshK : ℕ → Ker
     ContDiff ℝ (n : ℕ) (fun x => omittedFluxClassical P seedK freshK φ₀ G' Gr aY v t x) ∧
       IsZ2Periodic (fun x => omittedFluxClassical P seedK freshK φ₀ G' Gr aY v t x) := by
   classical
-  have term : ∀ (u : CompIn G'.comps) (hu : u.1 ∈ Gr.comps) (γ : G'.fam.Γ v u) (d : ℕ), d ≤ Dm →
+  have term : ∀ (u : CompIn G'.comps) (hu : u.val ∈ Gr.comps) (γ : G'.fam.Γ v u) (d : ℕ), d ≤ Dm →
       ContDiff ℝ (n : ℕ) (fun x => G'.physCoeff v u γ d t x (WithLp.toLp 2
         fun word : DerivativeWord2 (d - 1) =>
           orderedDerivative word ((G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-            (fun y => aY t y ⟨u.1, hu⟩)) x)) ∧
+            (fun y => aY t y ⟨u.val, hu⟩)) x)) ∧
       IsZ2Periodic (fun x => G'.physCoeff v u γ d t x (WithLp.toLp 2
         fun word : DerivativeWord2 (d - 1) =>
           orderedDerivative word ((G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-            (fun y => aY t y ⟨u.1, hu⟩)) x)) := by
+            (fun y => aY t y ⟨u.val, hu⟩)) x)) := by
     intro u hu γ d hd
-    obtain ⟨h1, h2⟩ := haY ⟨u.1, hu⟩
+    obtain ⟨h1, h2⟩ := haY ⟨u.val, hu⟩
     have hK := AVRegularity.IterationPassage.Passage.regularKernel_contDiff_periodic hφs hφsupp
       (G'.kernelOf P seedK freshK v u γ) t h1 h2
     refine ⟨?_, ?_⟩
@@ -459,28 +459,28 @@ theorem omittedFluxClassical_smooth (P : ProvParams) (seedK freshK : ℕ → Ker
     · intro m x
       have e1 := (hcoef v u γ d).2 m x
       have e2 : ∀ word : DerivativeWord2 (d - 1), orderedDerivative word
-          ((G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t (fun y => aY t y ⟨u.1, hu⟩))
+          ((G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t (fun y => aY t y ⟨u.val, hu⟩))
             (x + latticeShift m) = orderedDerivative word
-          ((G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t (fun y => aY t y ⟨u.1, hu⟩))
+          ((G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t (fun y => aY t y ⟨u.val, hu⟩))
             x := fun word => ChartTransport.isZ2Periodic_orderedDerivative word hK.2 m x
       simp only [e1, e2]
   constructor
   · unfold omittedFluxClassical
     refine ContDiff.sum fun u _ => ?_
-    by_cases hu : u.1 ∈ Gr.comps
+    by_cases hu : u.val ∈ Gr.comps
     · simp only [hu, dite_true]
       refine ContDiff.sum fun γ _ => ?_
       refine ContDiff.sum fun d _ => ?_
-      exact (term u hu γ d.1 (Finset.mem_Icc.1 d.2).2).1
+      exact (term u hu γ d.val (Finset.mem_Icc.1 d.property).2).1
     · simp only [hu, dite_false]; exact contDiff_const
   · intro m x
     unfold omittedFluxClassical
     refine Finset.sum_congr rfl fun u _ => ?_
-    by_cases hu : u.1 ∈ Gr.comps
+    by_cases hu : u.val ∈ Gr.comps
     · simp only [hu, dite_true]
       refine Finset.sum_congr rfl fun γ _ => ?_
       refine Finset.sum_congr rfl fun d _ => ?_
-      exact (term u hu γ d.1 (Finset.mem_Icc.1 d.2).2).2 m x
+      exact (term u hu γ d.val (Finset.mem_Icc.1 d.property).2).2 m x
     · simp only [hu, dite_false]
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
@@ -500,28 +500,28 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   [∀ r, CompleteSpace (hr r)] in
 /-- **The readout of a smooth periodic flux is smooth and periodic.** -/
 theorem readoutFlux_smooth (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp} (sel : Comp → Prop)
-    (F : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.1.root)) (t : ℝ) (n : ℕ)
+    (F : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.val.root)) (t : ℝ) (n : ℕ)
     (hF : ∀ v', ContDiff ℝ (n : ℕ) (fun y => F v' t y) ∧ IsZ2Periodic (fun y => F v' t y))
     (v : CompIn S) :
     ContDiff ℝ (n : ℕ) (fun y => readoutFlux (hr := hr) m E η₀ sel F v t y) ∧
       IsZ2Periodic (fun y => readoutFlux (hr := hr) m E η₀ sel F v t y) := by
   classical
   unfold readoutFlux
-  have term : ∀ v' : CompIn S', ContDiff ℝ (n : ℕ) (fun y => if h : compParent m v'.1 = v.val ∧ sel
-    v'.1 then
-    (E ^ (η₀ * ((compWord m v'.1).length : ℝ))) •
+  have term : ∀ v' : CompIn S', ContDiff ℝ (n : ℕ) (fun y =>
+    if h : compParent m v'.val = v.val ∧ sel v'.val then
+    (E ^ (η₀ * ((compWord m v'.val).length : ℝ))) •
       cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r))
-        ((compParent_root m v'.1).symm.trans (congrArg Comp.root h.1))) (F v' t y)
-    else 0) ∧ IsZ2Periodic (fun y => if h : compParent m v'.1 = v.val ∧ sel v'.1 then
-    (E ^ (η₀ * ((compWord m v'.1).length : ℝ))) •
+        ((compParent_root m v'.val).symm.trans (congrArg Comp.root h.1))) (F v' t y)
+    else 0) ∧ IsZ2Periodic (fun y => if h : compParent m v'.val = v.val ∧ sel v'.val then
+    (E ^ (η₀ * ((compWord m v'.val).length : ℝ))) •
       cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r))
-        ((compParent_root m v'.1).symm.trans (congrArg Comp.root h.1))) (F v' t y)
+        ((compParent_root m v'.val).symm.trans (congrArg Comp.root h.1))) (F v' t y)
     else 0) := by
     intro v'
-    by_cases h : compParent m v'.1 = v.val ∧ sel v'.1
+    by_cases h : compParent m v'.val = v.val ∧ sel v'.val
     · simp only [h, and_self, dite_true]
       have hc := cast_root_smooth (hr := hr)
-        ((compParent_root m v'.1).symm.trans (congrArg Comp.root h.1)) n _ (hF v')
+        ((compParent_root m v'.val).symm.trans (congrArg Comp.root h.1)) n _ (hF v')
       exact ⟨hc.1.const_smul _, fun k y => by simp [hc.2 k y]⟩
     · simp only [h, dite_false]
       exact ⟨contDiff_const, fun _ _ => rfl⟩
@@ -587,7 +587,7 @@ theorem full_ledger_gen {Cw η σ R S : ℝ} {N p d : ℕ} {Rb rb : ℕ → ℝ}
     2 * (((wordsUpTo Mn.A (Mn.J + 1)).card : ℝ) + 1) * ((Mn.A.card : ℝ) + 1) * (Cw + 1) * R
   have hbound (marked : Bool) :
       fullLedger (pricedRecordMajorant (G'.mass law)
-        (fun c => ledgerMarker D.q D.Λ law marked c.1) G'.fam) ≤ B := by
+        (fun c => ledgerMarker D.q D.Λ law marked c.val) G'.fam) ≤ B := by
     let a := ledgerDiagonal D.q D.Λ law marked
     let F := birthDiagonalFactor D.q D.Λ G.level law marked
     let Ffresh := F * D.eps (G.level - 1) ^ (ocDelta D.α D.q - η - σ * (d : ℝ))
@@ -599,15 +599,15 @@ theorem full_ledger_gen {Cw η σ R S : ℝ} {N p d : ℕ} {Rb rb : ℕ → ℝ}
     have hc : ∀ e, 0 ≤ c e := identityPrice_nonneg G a ha
     have hrowcol : SchurBound S (fun v u => ∑ γ, c ⟨v, u, γ⟩) := by
       have hh : fullLedger (pricedRecordMajorant (G.mass law)
-          (fun c => ledgerMarker D.q D.Λ law marked c.1) G.fam) ≤ S := by
+          (fun c => ledgerMarker D.q D.Λ law marked c.val) G.fam) ≤ S := by
         cases marked with
         | false => exact (le_max_left _ _).trans hledger
         | true => exact (le_max_right _ _).trans hledger
       have hb := FullLift.fullLedger_schur_bound (pricedRecordMajorant (G.mass law)
-        (fun c => ledgerMarker D.q D.Λ law marked c.1) G.fam)
+        (fun c => ledgerMarker D.q D.Λ law marked c.val) G.fam)
       simpa only [c, a, sum_identityPrice_eq hqD hΛ law marked] using
         (show SchurBound S (pricedRecordMajorant (G.mass law)
-          (fun c => ledgerMarker D.q D.Λ law marked c.1) G.fam) from
+          (fun c => ledgerMarker D.q D.Λ law marked c.val) G.fam) from
             ⟨fun v => (hb.1 v).trans hh, fun u => (hb.2 u).trans hh⟩)
     have hcost (e : LedgerEdge G') : identityPrice G' a e ≤ sourcePrice Cw Ffresh c (E.source e) :=
       by
@@ -617,7 +617,7 @@ theorem full_ledger_gen {Cw η σ R S : ℝ} {N p d : ℕ} {Rb rb : ℕ → ℝ}
       rw [E.tgt e, E.src e] at hratio
       have hh := source_record_price_le_gen a ha hCw he.1 he.2.1 hσ (le_trans zero_le_one hF)
         rfl hrb hletters hG (E.source e) (E.valid e) (G'.fam.identity e.1 e.2.1 e.2.2).record
-        (E.tags e) e.2.1.1.root e.1.1.root (a e.1.1 / a e.2.1.1) hratio
+        (E.tags e) e.2.1.val.root e.1.val.root (a e.1.val / a e.2.1.val) hratio
       simpa only [identityPrice, E.map_eq e, Ffresh, c, OCData.eps] using hh
     have hschur := actual_diagonal_schur hs hold a Cw Ffresh hCw hF0 c hc hS hhalf
       hrowcol.1 hrowcol.2 E hcost
@@ -665,8 +665,8 @@ theorem fresh_record_schur_gen {Cw σ η Rl θ₁ θ₂ : ℝ} {N p d : ℕ} {Rb
     {S : ℝ} (hS : 0 ≤ S) (hhalf : S ≤ 1 / 2)
     (hledger : markedLedger (G.mass law) (G.marker law) G.fam ≤ S)
     (l : ℕ) (hl : 1 ≤ l) (Q : LedgerEdge G' → Prop) [DecidablePred Q]
-    (hQ : ∀ e, Q e → (compWord G.level e.1.1).length = l ∧
-      (compWord G.level e.2.1.1).length = l - 1) :
+    (hQ : ∀ e, Q e → (compWord G.level e.1.val).length = l ∧
+      (compWord G.level e.2.1.val).length = l - 1) :
     SchurBound
       ((2 * ((insert [] (wordsUpTo Mn.A (Mn.J + 1))).card : ℝ) * (Mn.A.card : ℝ) * Cw * Rl) *
         D.eps (G.level - 1) ^ (if l = 1 then θ₁ else θ₂))
@@ -714,13 +714,13 @@ theorem fresh_record_schur_gen {Cw σ η Rl θ₁ θ₂ : ℝ} {N p d : ℕ} {Rb
         (E.source e) (source_old_mem (E.source e) (E.valid e)) hfresh
       rw [E.tgt e, E.src e] at hratio
       simp only [hword] at hratio
-      have hratio' : a e.1.1 / a e.2.1.1 ≤
+      have hratio' : a e.1.val / a e.2.1.val ≤
           (if (E.source e).letter? = none then 1 else F) *
             (a (E.source e).oldTgt / a (E.source e).oldSrc) := by
         simpa only [hfresh, ite_false, F] using hratio.le
       have hh := source_record_price_le_gen a ha hCw he.1 he.2.1 hσ hF.le rfl hrb hletters hG
         (E.source e) (E.valid e) (G'.fam.identity e.1 e.2.1 e.2.2).record (E.tags e)
-        e.2.1.1.root e.1.1.root (a e.1.1 / a e.2.1.1) hratio'
+        e.2.1.val.root e.1.val.root (a e.1.val / a e.2.1.val) hratio'
       simpa only [hsel, ite_true, freshSourceCost, hfresh, ite_false, identityPrice,
         E.map_eq e, Ffresh, c, OCData.eps] using hh
     · simpa only [hsel, ite_false] using
@@ -827,11 +827,11 @@ operators applied to `Y_w` (the pattern of the cascade's statement). -/
 def TermYomSpec (kc : ℕ)
     (yom : ∀ v u (_ : c.Gt'.fam.Γ v u), ℝ →
       TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.val.root)) : Prop :=
-  ∀ v u (γ : c.Gt'.fam.Γ v u) (hu : IsRetained M 1 A.RT u.1),
+  ∀ v u (γ : c.Gt'.fam.Γ v u) (hu : IsRetained M 1 A.RT u.val),
     ∀ᵐ s ∂(volume.restrict (Set.Icc c.tp (c.a + A.T₀))),
       (yom v u γ s).val (valueIndex2 (kc + 2 * A.pT + A.Dt - 1)) =
         c.Gt'.sysS (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀ A.hφ₀ v u γ s
-          ((termYw c kc ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ s).val
+          ((termYw c kc ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ s).val
             (valueIndex2 (kc + 2 * A.pT + 1)))
 
 end Terminal
@@ -847,16 +847,16 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 /-- The readout of rows depends only on the selected rows. -/
 theorem readoutFlux_congr {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ) (sel sel' : Comp → Prop)
     (hsel : ∀ c ∈ S', sel c ↔ sel' c)
-    (F F' : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.1.root))
+    (F F' : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.val.root))
     (v : CompIn S) (t : ℝ) (x : Vec 2) (hF : ∀ v', F v' t x = F' v' t x) :
     readoutFlux (hr := hr) m E η₀ sel F v t x = readoutFlux m E η₀ sel' F' v t x := by
   unfold readoutFlux
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent m v'.1 = v.val ∧ sel v'.1
-  · have h' : compParent m v'.1 = v.val ∧ sel' v'.1 := ⟨h.1, (hsel v'.1 v'.2).1 h.2⟩
+  by_cases h : compParent m v'.val = v.val ∧ sel v'.val
+  · have h' : compParent m v'.val = v.val ∧ sel' v'.val := ⟨h.1, (hsel v'.val v'.property).1 h.2⟩
     simp only [h, h', hF v', and_self, dite_true]
-  · have h' : ¬ (compParent m v'.1 = v.val ∧ sel' v'.1) := fun h2 =>
-      h ⟨h2.1, (hsel v'.1 v'.2).2 h2.2⟩
+  · have h' : ¬ (compParent m v'.val = v.val ∧ sel' v'.val) := fun h2 =>
+      h ⟨h2.1, (hsel v'.val v'.property).2 h2.2⟩
     simp only [h, h', dite_false]
 
 end Generic
