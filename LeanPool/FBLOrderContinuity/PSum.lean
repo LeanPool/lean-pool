@@ -107,7 +107,7 @@ theorem continuous_scalarPSum (p : Exponent) {n : ℕ} :
 namespace ScalarPSum
 
 /-- The sum of nonnegative powers is bounded by the power of the sum. -/
-theorem sum_rpow_le_rpow_sum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
+private theorem sum_rpow_le_rpow_sum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
     (hf : ∀ i ∈ s, 0 ≤ f i) {r : ℝ} (hr : 1 ≤ r) :
     (∑ i ∈ s, f i ^ r) ≤ (∑ i ∈ s, f i) ^ r := by
   classical
@@ -127,7 +127,7 @@ theorem sum_rpow_le_rpow_sum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
         Real.add_rpow_le_rpow_add hfi (Finset.sum_nonneg hfs) hr
 
 /-- Finite real power sums decrease when the exponent increases. -/
-theorem realPSum_mono {n : ℕ} {p q : ℝ} (hp : 0 < p) (hpq : p ≤ q)
+private theorem realPSum_mono {n : ℕ} {p q : ℝ} (hp : 0 < p) (hpq : p ≤ q)
     (a : Fin n → ℝ) :
     (∑ i, |a i| ^ q) ^ (1 / q) ≤ (∑ i, |a i| ^ p) ^ (1 / p) := by
   have hq : 0 < q := lt_of_lt_of_le hp hpq
@@ -213,7 +213,7 @@ theorem scalarPSum_swap (p : Exponent) {n m : ℕ} (a : Fin n → Fin m → ℝ)
     rw [hsum a, hsum (fun j i => a i j), Finset.sum_comm]
 
 /-- Minkowski for a finite sum of nonnegative finite real families. -/
-theorem realLp_finset_sum_le {ι κ : Type*}
+private theorem realLp_finset_sum_le {ι κ : Type*}
     [Fintype κ] {r : ℝ} (hr : 1 ≤ r) (s : Finset ι)
     (a : ι → κ → ℝ) (ha : ∀ i ∈ s, ∀ j, 0 ≤ a i j) :
     (∑ j, (∑ i ∈ s, a i j) ^ r) ^ (1 / r) ≤
@@ -242,7 +242,7 @@ theorem realLp_finset_sum_le {ι κ : Type*}
         exact ih has
 
 /-- Minkowski interchange for finite real power sums. -/
-theorem realMixedPSum_mono {n m : ℕ} {p q : ℝ} (hp : 0 < p)
+private theorem realMixedPSum_mono {n m : ℕ} {p q : ℝ} (hp : 0 < p)
     (hpq : p ≤ q) (a : Fin n → Fin m → ℝ) :
     (∑ j, ((∑ i, |a i j| ^ p) ^ (1 / p)) ^ q) ^ (1 / q) ≤
       (∑ i, ((∑ j, |a i j| ^ q) ^ (1 / q)) ^ p) ^ (1 / p) := by

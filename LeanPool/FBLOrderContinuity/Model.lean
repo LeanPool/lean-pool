@@ -110,16 +110,6 @@ private theorem scalarPSum_one_eq_sum {n : ℕ} (a : Fin n → ℝ) :
     scalarPSum Exponent.one a = ∑ i, |a i| := by
   simp [scalarPSum, Exponent.one]
 
-private theorem sum_rpow_le_rpow_sum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
-    (hf : ∀ i ∈ s, 0 ≤ f i) {r : ℝ} (hr : 1 ≤ r) :
-    (∑ i ∈ s, f i ^ r) ≤ (∑ i ∈ s, f i) ^ r :=
-  ScalarPSum.sum_rpow_le_rpow_sum s f hf hr
-
-private theorem realPSum_mono {n : ℕ} {p q : ℝ} (hp : 0 < p) (hpq : p ≤ q)
-    (a : Fin n → ℝ) :
-    (∑ i, |a i| ^ q) ^ (1 / q) ≤ (∑ i, |a i| ^ p) ^ (1 / p) :=
-  ScalarPSum.realPSum_mono hp hpq a
-
 /-- A finite dual family has weak p-norm at most one if its evaluations have scalar
 p-sum at most one on the closed unit ball of E. This is the admissibility condition in
 equation (2.1), stated without a conditional supremum. -/
@@ -1123,19 +1113,17 @@ theorem norm_ofFVL_eq_toReal (p : Exponent) (v : FVL E) :
 /-- The endpoint free norm is contractive on the common algebraic free lattice. -/
 theorem norm_ofFVL_infinity_le (p : Exponent) (v : FVL E) :
     ‖ofFVL Exponent.infinity (E := E) v‖ ≤ ‖ofFVL p (E := E) v‖ := by
-  change (freeNormExt Exponent.infinity (fvlFunction v)).toReal ≤
-    (freeNormExt p (fvlFunction v)).toReal
-  exact ENNReal.toReal_mono (fvlFunction_mem_finiteNormSublattice p v).2.ne
-    (freeNormExt_infinity_le p (fvlFunction v))
+  simpa only [norm_ofFVL_eq_toReal Exponent.infinity v, norm_ofFVL_eq_toReal p v] using
+    (ENNReal.toReal_mono (fvlFunction_mem_finiteNormSublattice p v).2.ne
+      (freeNormExt_infinity_le p (fvlFunction v)))
 
 /-- On the common algebraic free lattice, increasing the convexity exponent can only
 decrease the free norm. This includes the target endpoint ∞. -/
 theorem norm_ofFVL_mono {p q : Exponent} (hpq : p ≤ q) (v : FVL E) :
     ‖ofFVL q (E := E) v‖ ≤ ‖ofFVL p (E := E) v‖ := by
-  change (freeNormExt q (fvlFunction v)).toReal ≤
-    (freeNormExt p (fvlFunction v)).toReal
   have h := fvlFunction_mem_finiteNormSublattice p v
-  exact ENNReal.toReal_mono h.2.ne (freeNormExt_mono hpq (fvlFunction v) h.1)
+  simpa only [norm_ofFVL_eq_toReal q v, norm_ofFVL_eq_toReal p v] using
+    (ENNReal.toReal_mono h.2.ne (freeNormExt_mono hpq (fvlFunction v) h.1))
 
 /-- Evaluation on BanLat’s free Banach lattice as a real lattice homomorphism. -/
 abbrev banlatEval (ψ : FVLv.dualUnitBall E) : VecLatHom (_root_.FBL E) ℝ :=
@@ -2351,19 +2339,6 @@ private theorem scalarPSum_swap (p : Exponent) {n m : ℕ} (a : Fin n → Fin m 
     scalarPSum p (fun i => scalarPSum p (a i)) =
       scalarPSum p (fun j => scalarPSum p (fun i => a i j)) :=
   ScalarPSum.scalarPSum_swap p a
-
-private theorem realLp_finset_sum_le {ι κ : Type*}
-    [Fintype κ] {r : ℝ} (hr : 1 ≤ r) (s : Finset ι)
-    (a : ι → κ → ℝ) (ha : ∀ i ∈ s, ∀ j, 0 ≤ a i j) :
-    (∑ j, (∑ i ∈ s, a i j) ^ r) ^ (1 / r) ≤
-      ∑ i ∈ s, (∑ j, a i j ^ r) ^ (1 / r) :=
-  ScalarPSum.realLp_finset_sum_le hr s a ha
-
-private theorem realMixedPSum_mono {n m : ℕ} {p q : ℝ} (hp : 0 < p)
-    (hpq : p ≤ q) (a : Fin n → Fin m → ℝ) :
-    (∑ j, ((∑ i, |a i j| ^ p) ^ (1 / p)) ^ q) ^ (1 / q) ≤
-      (∑ i, ((∑ j, |a i j| ^ q) ^ (1 / q)) ^ p) ^ (1 / p) :=
-  ScalarPSum.realMixedPSum_mono hp hpq a
 
 private theorem freeNormExt_latticePSum_le (p : Exponent) {n : ℕ}
     (f : Fin n → Free p E) :
@@ -4193,8 +4168,13 @@ theorem induced_surjective_of [CompleteSpace E] [CompleteSpace F]
     quotient_isPConvex p ⟨1, free_pConvex p⟩ J hJ
   let : IsClosed (T.ker : Set F) := T.isClosed_ker
   let Tq : (F ⧸ T.ker) ≃ₗ[ℝ] E := T.toLinearMap.quotKerEquivOfSurjective hT
-  let TqEquiv : (F ⧸ T.ker) ≃L[ℝ] E :=
-    Tq.toContinuousLinearEquivOfContinuous (T.ker.liftQL T le_rfl).continuous
+  have hTq : Continuous Tq := by
+    have hcomposition : (Tq : (F ⧸ T.ker) → E) ∘ T.ker.mkQL = T := by
+      funext x
+      exact T.toLinearMap.quotKerEquivOfSurjective_apply_mk hT x
+    rw [T.ker.isQuotientMap_mkQL.continuous_iff, hcomposition]
+    exact T.continuous
+  let TqEquiv : (F ⧸ T.ker) ≃L[ℝ] E := Tq.toContinuousLinearEquivOfContinuous hTq
   let qdelta : F →L[ℝ] QuotientSpace :=
     J.toSubmodule.mkQL.comp (delta p).toContinuousLinearMap
   have hker : T.ker ≤ qdelta.ker := by
