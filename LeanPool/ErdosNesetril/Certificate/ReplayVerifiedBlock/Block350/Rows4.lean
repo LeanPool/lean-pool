@@ -7,6 +7,7 @@ Authors: Abhishek Methuku
 module
 meta import LeanPool.ErdosNesetril.Replay.RouteLiteral
 public import LeanPool.ErdosNesetril.Replay.RouteScan346350
+public import LeanPool.ErdosNesetril.Certificate.ReplaySizedFlagActions
 public import LeanPool.ErdosNesetril.Certificate.ReplayFlagActions.Block350.PackedCoordinates
 public import LeanPool.ErdosNesetril.Certificate.ReplayFlagActions.Block350.Routes120
 public import LeanPool.ErdosNesetril.Certificate.ReplayFlagActions.Block350.Routes164
@@ -99,7 +100,7 @@ theorem RouteRow016OK : ∀ j : Fin 434, RouteRow016Check j :=
 
 theorem RouteRow016Valid (j : Fin 450) (h : 16 ≤ j.val) :
     let route := (RouteRow016[j.val - 16]?).getD default
-    gluing (present := flagsPresent) (blockIndex 16, j) =
+    gluing (present := flagsPresent) ((16 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 16 < 434 := @Nat.sub_lt_sub_right j.val 450 16 h j.isLt
   let k : Fin 434 := ⟨j.val - 16, hj⟩
@@ -108,9 +109,12 @@ theorem RouteRow016Valid (j : Fin 450) (h : 16 ≤ j.val) :
   unfold RouteRow016Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 16, j) hk
+  have baseValue : (16 : Fin 450).val = 16 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((16 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 017. -/
 def RouteRow017 : Array (Route 2) := doubleRoutes% "207:00001;210:00001;213:00001;214:00001;21\
@@ -182,7 +186,7 @@ theorem RouteRow017OK : ∀ j : Fin 433, RouteRow017Check j :=
 
 theorem RouteRow017Valid (j : Fin 450) (h : 17 ≤ j.val) :
     let route := (RouteRow017[j.val - 17]?).getD default
-    gluing (present := flagsPresent) (blockIndex 17, j) =
+    gluing (present := flagsPresent) ((17 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 17 < 433 := @Nat.sub_lt_sub_right j.val 450 17 h j.isLt
   let k : Fin 433 := ⟨j.val - 17, hj⟩
@@ -191,9 +195,12 @@ theorem RouteRow017Valid (j : Fin 450) (h : 17 ≤ j.val) :
   unfold RouteRow017Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 17, j) hk
+  have baseValue : (17 : Fin 450).val = 17 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((17 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 018. -/
 def RouteRow018 : Array (Route 2) := doubleRoutes% "333:;334:;335:;334:00;335:00;334:0000;335:\
@@ -255,7 +262,7 @@ theorem RouteRow018OK : ∀ j : Fin 432, RouteRow018Check j :=
 
 theorem RouteRow018Valid (j : Fin 450) (h : 18 ≤ j.val) :
     let route := (RouteRow018[j.val - 18]?).getD default
-    gluing (present := flagsPresent) (blockIndex 18, j) =
+    gluing (present := flagsPresent) ((18 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 18 < 432 := @Nat.sub_lt_sub_right j.val 450 18 h j.isLt
   let k : Fin 432 := ⟨j.val - 18, hj⟩
@@ -264,9 +271,12 @@ theorem RouteRow018Valid (j : Fin 450) (h : 18 ≤ j.val) :
   unfold RouteRow018Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 18, j) hk
+  have baseValue : (18 : Fin 450).val = 18 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((18 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 019. -/
 def RouteRow019 : Array (Route 2) := doubleRoutes% "382:;383:;384:;385:;384:10100101000;385:10\
@@ -330,7 +340,7 @@ theorem RouteRow019OK : ∀ j : Fin 431, RouteRow019Check j :=
 
 theorem RouteRow019Valid (j : Fin 450) (h : 19 ≤ j.val) :
     let route := (RouteRow019[j.val - 19]?).getD default
-    gluing (present := flagsPresent) (blockIndex 19, j) =
+    gluing (present := flagsPresent) ((19 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 19 < 431 := @Nat.sub_lt_sub_right j.val 450 19 h j.isLt
   let k : Fin 431 := ⟨j.val - 19, hj⟩
@@ -339,9 +349,12 @@ theorem RouteRow019Valid (j : Fin 450) (h : 19 ≤ j.val) :
   unfold RouteRow019Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 19, j) hk
+  have baseValue : (19 : Fin 450).val = 19 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((19 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 end EN.Certificate.ReplayFlagActions.Block350
 
@@ -416,7 +429,7 @@ theorem RouteRow020OK : ∀ j : Fin 430, RouteRow020Check j :=
 
 theorem RouteRow020Valid (j : Fin 450) (h : 20 ≤ j.val) :
     let route := (RouteRow020[j.val - 20]?).getD default
-    gluing (present := flagsPresent) (blockIndex 20, j) =
+    gluing (present := flagsPresent) ((20 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 20 < 430 := @Nat.sub_lt_sub_right j.val 450 20 h j.isLt
   let k : Fin 430 := ⟨j.val - 20, hj⟩
@@ -425,9 +438,12 @@ theorem RouteRow020Valid (j : Fin 450) (h : 20 ≤ j.val) :
   unfold RouteRow020Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 20, j) hk
+  have baseValue : (20 : Fin 450).val = 20 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((20 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 021. -/
 def RouteRow021 : Array (Route 2) := doubleRoutes% "382:00;383:00;384:00;385:00;384:10010000;3\
@@ -493,7 +509,7 @@ theorem RouteRow021OK : ∀ j : Fin 429, RouteRow021Check j :=
 
 theorem RouteRow021Valid (j : Fin 450) (h : 21 ≤ j.val) :
     let route := (RouteRow021[j.val - 21]?).getD default
-    gluing (present := flagsPresent) (blockIndex 21, j) =
+    gluing (present := flagsPresent) ((21 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 21 < 429 := @Nat.sub_lt_sub_right j.val 450 21 h j.isLt
   let k : Fin 429 := ⟨j.val - 21, hj⟩
@@ -502,9 +518,12 @@ theorem RouteRow021Valid (j : Fin 450) (h : 21 ≤ j.val) :
   unfold RouteRow021Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 21, j) hk
+  have baseValue : (21 : Fin 450).val = 21 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((21 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 022. -/
 def RouteRow022 : Array (Route 2) := doubleRoutes% "540:00;541:00;542:00;541:10010000;542:1001\
@@ -570,7 +589,7 @@ theorem RouteRow022OK : ∀ j : Fin 428, RouteRow022Check j :=
 
 theorem RouteRow022Valid (j : Fin 450) (h : 22 ≤ j.val) :
     let route := (RouteRow022[j.val - 22]?).getD default
-    gluing (present := flagsPresent) (blockIndex 22, j) =
+    gluing (present := flagsPresent) ((22 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 22 < 428 := @Nat.sub_lt_sub_right j.val 450 22 h j.isLt
   let k : Fin 428 := ⟨j.val - 22, hj⟩
@@ -579,9 +598,12 @@ theorem RouteRow022Valid (j : Fin 450) (h : 22 ≤ j.val) :
   unfold RouteRow022Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 22, j) hk
+  have baseValue : (22 : Fin 450).val = 22 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((22 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 023. -/
 def RouteRow023 : Array (Route 2) := doubleRoutes% "382:0000;383:0000;386:0000;387:0000;384:00\
@@ -652,7 +674,7 @@ theorem RouteRow023OK : ∀ j : Fin 427, RouteRow023Check j :=
 
 theorem RouteRow023Valid (j : Fin 450) (h : 23 ≤ j.val) :
     let route := (RouteRow023[j.val - 23]?).getD default
-    gluing (present := flagsPresent) (blockIndex 23, j) =
+    gluing (present := flagsPresent) ((23 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 23 < 427 := @Nat.sub_lt_sub_right j.val 450 23 h j.isLt
   let k : Fin 427 := ⟨j.val - 23, hj⟩
@@ -661,9 +683,12 @@ theorem RouteRow023Valid (j : Fin 450) (h : 23 ≤ j.val) :
   unfold RouteRow023Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 23, j) hk
+  have baseValue : (23 : Fin 450).val = 23 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((23 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 end EN.Certificate.ReplayFlagActions.Block350
 
@@ -745,7 +770,7 @@ theorem RouteRow024OK : ∀ j : Fin 426, RouteRow024Check j :=
 
 theorem RouteRow024Valid (j : Fin 450) (h : 24 ≤ j.val) :
     let route := (RouteRow024[j.val - 24]?).getD default
-    gluing (present := flagsPresent) (blockIndex 24, j) =
+    gluing (present := flagsPresent) ((24 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 24 < 426 := @Nat.sub_lt_sub_right j.val 450 24 h j.isLt
   let k : Fin 426 := ⟨j.val - 24, hj⟩
@@ -754,9 +779,12 @@ theorem RouteRow024Valid (j : Fin 450) (h : 24 ≤ j.val) :
   unfold RouteRow024Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 24, j) hk
+  have baseValue : (24 : Fin 450).val = 24 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((24 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 025. -/
 def RouteRow025 : Array (Route 2) := doubleRoutes% "382:100;383:100;384:100;385:100;384:1001;3\
@@ -822,7 +850,7 @@ theorem RouteRow025OK : ∀ j : Fin 425, RouteRow025Check j :=
 
 theorem RouteRow025Valid (j : Fin 450) (h : 25 ≤ j.val) :
     let route := (RouteRow025[j.val - 25]?).getD default
-    gluing (present := flagsPresent) (blockIndex 25, j) =
+    gluing (present := flagsPresent) ((25 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 25 < 425 := @Nat.sub_lt_sub_right j.val 450 25 h j.isLt
   let k : Fin 425 := ⟨j.val - 25, hj⟩
@@ -831,9 +859,12 @@ theorem RouteRow025Valid (j : Fin 450) (h : 25 ≤ j.val) :
   unfold RouteRow025Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 25, j) hk
+  have baseValue : (25 : Fin 450).val = 25 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((25 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 026. -/
 def RouteRow026 : Array (Route 2) := doubleRoutes% "540:100;541:100;542:100;541:1001;542:1001;\
@@ -899,7 +930,7 @@ theorem RouteRow026OK : ∀ j : Fin 424, RouteRow026Check j :=
 
 theorem RouteRow026Valid (j : Fin 450) (h : 26 ≤ j.val) :
     let route := (RouteRow026[j.val - 26]?).getD default
-    gluing (present := flagsPresent) (blockIndex 26, j) =
+    gluing (present := flagsPresent) ((26 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 26 < 424 := @Nat.sub_lt_sub_right j.val 450 26 h j.isLt
   let k : Fin 424 := ⟨j.val - 26, hj⟩
@@ -908,9 +939,12 @@ theorem RouteRow026Valid (j : Fin 450) (h : 26 ≤ j.val) :
   unfold RouteRow026Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 26, j) hk
+  have baseValue : (26 : Fin 450).val = 26 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((26 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 027. -/
 def RouteRow027 : Array (Route 2) := doubleRoutes% "382:10000;383:10000;384:0000100;385:000010\
@@ -982,7 +1016,7 @@ theorem RouteRow027OK : ∀ j : Fin 423, RouteRow027Check j :=
 
 theorem RouteRow027Valid (j : Fin 450) (h : 27 ≤ j.val) :
     let route := (RouteRow027[j.val - 27]?).getD default
-    gluing (present := flagsPresent) (blockIndex 27, j) =
+    gluing (present := flagsPresent) ((27 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 27 < 423 := @Nat.sub_lt_sub_right j.val 450 27 h j.isLt
   let k : Fin 423 := ⟨j.val - 27, hj⟩
@@ -991,9 +1025,12 @@ theorem RouteRow027Valid (j : Fin 450) (h : 27 ≤ j.val) :
   unfold RouteRow027Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 27, j) hk
+  have baseValue : (27 : Fin 450).val = 27 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((27 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 end EN.Certificate.ReplayFlagActions.Block350
 
@@ -1076,7 +1113,7 @@ theorem RouteRow028OK : ∀ j : Fin 422, RouteRow028Check j :=
 
 theorem RouteRow028Valid (j : Fin 450) (h : 28 ≤ j.val) :
     let route := (RouteRow028[j.val - 28]?).getD default
-    gluing (present := flagsPresent) (blockIndex 28, j) =
+    gluing (present := flagsPresent) ((28 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 28 < 422 := @Nat.sub_lt_sub_right j.val 450 28 h j.isLt
   let k : Fin 422 := ⟨j.val - 28, hj⟩
@@ -1085,9 +1122,12 @@ theorem RouteRow028Valid (j : Fin 450) (h : 28 ≤ j.val) :
   unfold RouteRow028Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 28, j) hk
+  have baseValue : (28 : Fin 450).val = 28 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((28 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 029. -/
 def RouteRow029 : Array (Route 2) := doubleRoutes% "382:00100;383:00100;427:100100;428:100100;\
@@ -1157,7 +1197,7 @@ theorem RouteRow029OK : ∀ j : Fin 421, RouteRow029Check j :=
 
 theorem RouteRow029Valid (j : Fin 450) (h : 29 ≤ j.val) :
     let route := (RouteRow029[j.val - 29]?).getD default
-    gluing (present := flagsPresent) (blockIndex 29, j) =
+    gluing (present := flagsPresent) ((29 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 29 < 421 := @Nat.sub_lt_sub_right j.val 450 29 h j.isLt
   let k : Fin 421 := ⟨j.val - 29, hj⟩
@@ -1166,9 +1206,12 @@ theorem RouteRow029Valid (j : Fin 450) (h : 29 ≤ j.val) :
   unfold RouteRow029Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 29, j) hk
+  have baseValue : (29 : Fin 450).val = 29 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((29 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 030. -/
 def RouteRow030 : Array (Route 2) := doubleRoutes% "540:00100;584:100100;585:100100;586:100100\
@@ -1238,7 +1281,7 @@ theorem RouteRow030OK : ∀ j : Fin 420, RouteRow030Check j :=
 
 theorem RouteRow030Valid (j : Fin 450) (h : 30 ≤ j.val) :
     let route := (RouteRow030[j.val - 30]?).getD default
-    gluing (present := flagsPresent) (blockIndex 30, j) =
+    gluing (present := flagsPresent) ((30 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 30 < 420 := @Nat.sub_lt_sub_right j.val 450 30 h j.isLt
   let k : Fin 420 := ⟨j.val - 30, hj⟩
@@ -1247,9 +1290,12 @@ theorem RouteRow030Valid (j : Fin 450) (h : 30 ≤ j.val) :
   unfold RouteRow030Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 30, j) hk
+  have baseValue : (30 : Fin 450).val = 30 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((30 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 031. -/
 def RouteRow031 : Array (Route 2) := doubleRoutes% "80:0;81:0;85:000;86:000;85:00000;86:00000;\
@@ -1311,7 +1357,7 @@ theorem RouteRow031OK : ∀ j : Fin 419, RouteRow031Check j :=
 
 theorem RouteRow031Valid (j : Fin 450) (h : 31 ≤ j.val) :
     let route := (RouteRow031[j.val - 31]?).getD default
-    gluing (present := flagsPresent) (blockIndex 31, j) =
+    gluing (present := flagsPresent) ((31 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 31 < 419 := @Nat.sub_lt_sub_right j.val 450 31 h j.isLt
   let k : Fin 419 := ⟨j.val - 31, hj⟩
@@ -1320,9 +1366,12 @@ theorem RouteRow031Valid (j : Fin 450) (h : 31 ≤ j.val) :
   unfold RouteRow031Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 31, j) hk
+  have baseValue : (31 : Fin 450).val = 31 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((31 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 end EN.Certificate.ReplayFlagActions.Block350
 
@@ -1395,7 +1444,7 @@ theorem RouteRow032OK : ∀ j : Fin 418, RouteRow032Check j :=
 
 theorem RouteRow032Valid (j : Fin 450) (h : 32 ≤ j.val) :
     let route := (RouteRow032[j.val - 32]?).getD default
-    gluing (present := flagsPresent) (blockIndex 32, j) =
+    gluing (present := flagsPresent) ((32 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 32 < 418 := @Nat.sub_lt_sub_right j.val 450 32 h j.isLt
   let k : Fin 418 := ⟨j.val - 32, hj⟩
@@ -1404,9 +1453,12 @@ theorem RouteRow032Valid (j : Fin 450) (h : 32 ≤ j.val) :
   unfold RouteRow032Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 32, j) hk
+  have baseValue : (32 : Fin 450).val = 32 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((32 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 033. -/
 def RouteRow033 : Array (Route 2) := doubleRoutes% "382:000;383:000;384:000;385:000;384:101001\
@@ -1471,7 +1523,7 @@ theorem RouteRow033OK : ∀ j : Fin 417, RouteRow033Check j :=
 
 theorem RouteRow033Valid (j : Fin 450) (h : 33 ≤ j.val) :
     let route := (RouteRow033[j.val - 33]?).getD default
-    gluing (present := flagsPresent) (blockIndex 33, j) =
+    gluing (present := flagsPresent) ((33 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 33 < 417 := @Nat.sub_lt_sub_right j.val 450 33 h j.isLt
   let k : Fin 417 := ⟨j.val - 33, hj⟩
@@ -1480,9 +1532,12 @@ theorem RouteRow033Valid (j : Fin 450) (h : 33 ≤ j.val) :
   unfold RouteRow033Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 33, j) hk
+  have baseValue : (33 : Fin 450).val = 33 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((33 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 034. -/
 def RouteRow034 : Array (Route 2) := doubleRoutes% "540:000;541:000;542:000;541:10100101;542:1\
@@ -1547,7 +1602,7 @@ theorem RouteRow034OK : ∀ j : Fin 416, RouteRow034Check j :=
 
 theorem RouteRow034Valid (j : Fin 450) (h : 34 ≤ j.val) :
     let route := (RouteRow034[j.val - 34]?).getD default
-    gluing (present := flagsPresent) (blockIndex 34, j) =
+    gluing (present := flagsPresent) ((34 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 34 < 416 := @Nat.sub_lt_sub_right j.val 450 34 h j.isLt
   let k : Fin 416 := ⟨j.val - 34, hj⟩
@@ -1556,9 +1611,12 @@ theorem RouteRow034Valid (j : Fin 450) (h : 34 ≤ j.val) :
   unfold RouteRow034Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 34, j) hk
+  have baseValue : (34 : Fin 450).val = 34 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((34 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 035. -/
 def RouteRow035 : Array (Route 2) := doubleRoutes% "382:00000;383:00000;384:00000;385:00000;69\
@@ -1632,7 +1690,7 @@ theorem RouteRow035OK : ∀ j : Fin 415, RouteRow035Check j :=
 
 theorem RouteRow035Valid (j : Fin 450) (h : 35 ≤ j.val) :
     let route := (RouteRow035[j.val - 35]?).getD default
-    gluing (present := flagsPresent) (blockIndex 35, j) =
+    gluing (present := flagsPresent) ((35 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 35 < 415 := @Nat.sub_lt_sub_right j.val 450 35 h j.isLt
   let k : Fin 415 := ⟨j.val - 35, hj⟩
@@ -1641,9 +1699,12 @@ theorem RouteRow035Valid (j : Fin 450) (h : 35 ≤ j.val) :
   unfold RouteRow035Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 35, j) hk
+  have baseValue : (35 : Fin 450).val = 35 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((35 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 end EN.Certificate.ReplayFlagActions.Block350
 
@@ -1728,7 +1789,7 @@ theorem RouteRow036OK : ∀ j : Fin 414, RouteRow036Check j :=
 
 theorem RouteRow036Valid (j : Fin 450) (h : 36 ≤ j.val) :
     let route := (RouteRow036[j.val - 36]?).getD default
-    gluing (present := flagsPresent) (blockIndex 36, j) =
+    gluing (present := flagsPresent) ((36 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 36 < 414 := @Nat.sub_lt_sub_right j.val 450 36 h j.isLt
   let k : Fin 414 := ⟨j.val - 36, hj⟩
@@ -1737,9 +1798,12 @@ theorem RouteRow036Valid (j : Fin 450) (h : 36 ≤ j.val) :
   unfold RouteRow036Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 36, j) hk
+  have baseValue : (36 : Fin 450).val = 36 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((36 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 037. -/
 def RouteRow037 : Array (Route 2) := doubleRoutes% "382:0;383:0;699:0000;700:0000;699:00100101\
@@ -1802,7 +1866,7 @@ theorem RouteRow037OK : ∀ j : Fin 413, RouteRow037Check j :=
 
 theorem RouteRow037Valid (j : Fin 450) (h : 37 ≤ j.val) :
     let route := (RouteRow037[j.val - 37]?).getD default
-    gluing (present := flagsPresent) (blockIndex 37, j) =
+    gluing (present := flagsPresent) ((37 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 37 < 413 := @Nat.sub_lt_sub_right j.val 450 37 h j.isLt
   let k : Fin 413 := ⟨j.val - 37, hj⟩
@@ -1811,9 +1875,12 @@ theorem RouteRow037Valid (j : Fin 450) (h : 37 ≤ j.val) :
   unfold RouteRow037Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 37, j) hk
+  have baseValue : (37 : Fin 450).val = 37 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((37 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 038. -/
 def RouteRow038 : Array (Route 2) := doubleRoutes% "540:0;704:0000;705:0000;704:00100101;705:0\
@@ -1876,7 +1943,7 @@ theorem RouteRow038OK : ∀ j : Fin 412, RouteRow038Check j :=
 
 theorem RouteRow038Valid (j : Fin 450) (h : 38 ≤ j.val) :
     let route := (RouteRow038[j.val - 38]?).getD default
-    gluing (present := flagsPresent) (blockIndex 38, j) =
+    gluing (present := flagsPresent) ((38 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 38 < 412 := @Nat.sub_lt_sub_right j.val 450 38 h j.isLt
   let k : Fin 412 := ⟨j.val - 38, hj⟩
@@ -1885,9 +1952,12 @@ theorem RouteRow038Valid (j : Fin 450) (h : 38 ≤ j.val) :
   unfold RouteRow038Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 38, j) hk
+  have baseValue : (38 : Fin 450).val = 38 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((38 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 /-- The flag-action routes for row index 039. -/
 def RouteRow039 : Array (Route 2) := doubleRoutes% "80:0001;81:0001;82:000100;83:000100;82:010\
@@ -1953,7 +2023,7 @@ theorem RouteRow039OK : ∀ j : Fin 411, RouteRow039Check j :=
 
 theorem RouteRow039Valid (j : Fin 450) (h : 39 ≤ j.val) :
     let route := (RouteRow039[j.val - 39]?).getD default
-    gluing (present := flagsPresent) (blockIndex 39, j) =
+    gluing (present := flagsPresent) ((39 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) =
       some (pagedRepresentative 32 representativePages fallbackRepresentative route).keys := by
   have hj : j.val - 39 < 411 := @Nat.sub_lt_sub_right j.val 450 39 h j.isLt
   let k : Fin 411 := ⟨j.val - 39, hj⟩
@@ -1962,9 +2032,12 @@ theorem RouteRow039Valid (j : Fin 450) (h : 39 ≤ j.val) :
   unfold RouteRow039Check at hk
   dsimp only [k] at hk
   rw [he, fallbackCoordinates_eq] at hk
-  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages packedImages_eq 32
-    representativePages
-    fallbackRepresentative _ (blockIndex 39, j) hk
+  have baseValue : (39 : Fin 450).val = 39 := by decide
+  exact packedRoute_sound actions imageTable imageTable_eq 9 packedImages
+    (packedFlags_eq flagsSize packedImages imageTable packedImages_eq) 32
+    representativePages fallbackRepresentative _
+    ((39 : Fin 450).cast flagsSize.symm, j.cast flagsSize.symm) (by
+      simpa only [flagsSize, Fin.val_cast, baseValue] using hk)
 
 end EN.Certificate.ReplayFlagActions.Block350
 
@@ -2055,7 +2128,7 @@ def representativeAt (i j : Fin 450) : Representative block root flagsPresent :=
 
 /-- The representative validity condition for an upper-triangular cell. -/
 abbrev upperRouteOK (i j : Fin 450) : Prop :=
-  gluing (present := flagsPresent) (i, j) = some (representativeAt i j).keys
+  gluing (present := flagsPresent) (i.cast flagsSize.symm, j.cast flagsSize.symm) = some (representativeAt i j).keys
 
 theorem rowsPart0 (i : Fin (indexSliceWidth 450 (0 : Fin ((450 + 15) / 16))))
     (j : Fin 450) (h : (indexFromSlice (0 : Fin ((450 + 15) / 16)) i).val ≤ j.val) :
@@ -2662,7 +2735,7 @@ theorem routesOK : ∀ i j : Fin 450, i ≤ j → upperRouteOK i j := by
 def keys (i j : Fin 450) : List PatternKey := (representativeAt i j).keys
 
 theorem keys_eq (i j : Fin 450) (h : i ≤ j) :
-    VerifiedFlagAction.gluing (present := flagsPresent) (i, j) = some (keys i j) :=
+    VerifiedFlagAction.gluing (present := flagsPresent) (i.cast flagsSize.symm, j.cast flagsSize.symm) = some (keys i j) :=
   routesOK i j h
 
 end EN.Certificate.ReplayFlagActions.Block350

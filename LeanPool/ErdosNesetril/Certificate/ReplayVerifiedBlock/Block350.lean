@@ -27,6 +27,8 @@ noncomputable section
 
 namespace EN.Certificate.ReplayVerifiedBlock.Block350
 
+open EN.Certificate.ReplayGluingRows.Block350 (flagsSize)
+
 
 
 /-- The root size and ordered flag specifications of this certificate block. -/
@@ -39,7 +41,7 @@ instance : Nonempty (Fin root.size) := ⟨⟨0, by decide +kernel⟩⟩
 
 /-- The canonical serialization keys for the specified pair of flags. -/
 def keys (i j : Fin block.flags.size) : List PatternKey :=
-    EN.Certificate.ReplayFlagActions.Block350.keys i j
+  EN.Certificate.ReplayFlagActions.Block350.keys (i.cast flagsSize) (j.cast flagsSize)
 
 /-- The flags used to form the block’s rooted graph products. -/
 def flags (i : Fin block.flags.size) :
@@ -47,8 +49,11 @@ def flags (i : Fin block.flags.size) :
   preparedFlag root block.flags[i.val] (EN.Certificate.ReplayGluingRows.Block350.flagsPresent i)
 
 theorem keys_eq (i j : Fin block.flags.size) (h : i ≤ j) :
-    (flags i).replayGluing (flags j) = some (keys i j) :=
-  EN.Certificate.ReplayFlagActions.Block350.keys_eq i j h
+    (flags i).replayGluing (flags j) = some (keys i j) := by
+  have checked := EN.Certificate.ReplayFlagActions.Block350.keys_eq
+    (i.cast flagsSize) (j.cast flagsSize) ((Fin.cast_le_cast flagsSize).2 h)
+  rw [Fin.leftInverse_cast flagsSize i, Fin.leftInverse_cast flagsSize j] at checked
+  exact checked
 
 
 theorem weightsOK : ∀ s ∈ block.squares.toList, 0 ≤ s.weight := by
