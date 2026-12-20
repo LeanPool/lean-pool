@@ -36,6 +36,33 @@ private theorem windowEntriesPage (pageIndex count : ℕ) (page : Array ReplayTe
       Array.getElem?_eq_getElem index, Array.getElem_toList]
 
 
+theorem windowEntries_append (a : ℕ → ReplayTerms) (start left right : ℕ) :
+    AssemblyComposedWindow.windowEntries a start (left + right) =
+      AssemblyComposedWindow.windowEntries a start left ++
+        AssemblyComposedWindow.windowEntries a (start + left) right := by
+  unfold AssemblyComposedWindow.windowEntries
+  rw [List.ofFn_add]
+  simp only [Fin.val_castLE, Fin.val_natAdd, Nat.add_assoc]
+
+theorem windowEntriesPageSlice (pageIndex offset count : ℕ) (page : Array ReplayTerms)
+    (selected : AssemblyComposedAtoms.pages[pageIndex]? = some page)
+    (size : offset + count ≤ page.size) (limit : offset + count ≤ 32) :
+    AssemblyComposedWindow.windowEntries AssemblyComposedAtoms.atom
+      (pageIndex * 32 + offset) count = (page.toList.drop offset).take count := by
+  apply List.ext_getElem
+  · simp only [AssemblyComposedWindow.windowEntries, List.length_ofFn, List.length_take,
+      List.length_drop, Array.length_toList]
+    omega
+  · intro i leftIndex _
+    have iCount : i < count := by
+      simpa only [AssemblyComposedWindow.windowEntries, List.length_ofFn] using leftIndex
+    have index : offset + i < page.size := by omega
+    have quotient : (pageIndex * 32 + offset + i) / 32 = pageIndex := by omega
+    have remainder : (pageIndex * 32 + offset + i) % 32 = offset + i := by omega
+    simp only [AssemblyComposedWindow.windowEntries, List.getElem_ofFn,
+      AssemblyComposedAtoms.atom, quotient, remainder, selected, Option.getD_some,
+      Array.getElem?_eq_getElem index, List.getElem_take, List.getElem_drop, Array.getElem_toList]
+
 theorem eqMerge04Part0000 : EN.Certificate.ReplayResidualRows.Merge04Part0000.source =
     EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
     EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 0 32 := by
