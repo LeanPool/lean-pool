@@ -331,6 +331,15 @@ def supportedExternalProductTriple : SupportBundleTriple (X × Y) :=
         τ V hV hbcontrol hbzero M hbone }
 
 
+/-- The forward boundary map is the reciprocal symbol of the four prescribed cutoffs. -/
+theorem supportedExternalProductTriple_boundary_apply
+    (z : (Controlᶜ : Set (X × Y))) (w : Source z.val) :
+    ((supportedExternalProductTriple a b ρ U hU hcontrol hzero L hL hone
+      τ V hV hbcontrol hbzero M hM hbone).datum.boundary.linearEquiv z) w =
+        reciprocalTensorSymbol (d z.val.1) (d' z.val.1) (e z.val.2) (e' z.val.2) w :=
+  rfl
+
+
 
 open Topology in
 private theorem glueHom {Z : Type*} [TopologicalSpace Z] [CompactSpace Z] [T2Space Z]
@@ -1207,15 +1216,6 @@ private theorem restrictedPullbacks_isIsomorphic {S T U : Type*}
   have hr := (Iso.restrictTo_apply (right.pullback g) hg z (source.linearEquiv z.val v)).trans
     (RelativeTriple.pullback_apply right g ⟨z.val, hg z.property⟩ (source.linearEquiv z.val v))
   exact (congrArg (target.linearEquiv z.val) hl).trans ((h z v).trans hr.symm)
-
-private theorem pullbackCompIso_symm_apply {S T U : Type*}
-    [TopologicalSpace S] [TopologicalSpace T] [TopologicalSpace U]
-    {E : U → Type*} [∀ x, AddCommGroup (E x)] [∀ x, Module ℂ (E x)]
-    [TopologicalSpace (TotalSpace Unit E)] (f : C(T, U)) (g : C(S, T))
-    (x : S) (v : E (f (g x))) :
-    ((pullbackCompIso (E := E) f g).linearEquiv x).symm v = v := by
-  apply ((pullbackCompIso (E := E) f g).linearEquiv x).injective
-  erw [LinearEquiv.apply_symm_apply, pullbackCompIso_apply]
 
 private theorem exists_tensorSumWindowComparison {Z T K W : Type*}
     [TopologicalSpace Z] [TopologicalSpace T] [TopologicalSpace K] [TopologicalSpace W]

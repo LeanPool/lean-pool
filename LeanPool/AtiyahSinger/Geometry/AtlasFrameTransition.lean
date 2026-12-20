@@ -47,25 +47,31 @@ def coordChangeL (e f : A.Index) (x : M) :
       ((EuclideanSpace.equiv (Fin (A.rank f)) ℂ).symm
         ((A.chart f ((A.chart e).toPartialEquiv.symm (x, Pi.single a 1))).2))
 
+/-- The original forward transition is smooth on the common frame domain. -/
+theorem contMDiffOn_coordChangeL (e f : A.Index) :
+    ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
+      𝓘(ℝ, EuclideanSpace ℂ (Fin (A.rank e)) →L[ℂ]
+        EuclideanSpace ℂ (Fin (A.rank f))) ∞
+      (A.coordChangeL e f) ((A.chart e).baseSet ∩ (A.chart f).baseSet) := by
+  apply contMDiffOn_finsetSum
+  intro a _
+  let ew := EuclideanSpace.equiv (Fin (A.rank f)) ℂ
+  have hvec := (ew.symm.toContinuousLinearMap.restrictScalars ℝ).contMDiff.comp_contMDiffOn
+    (A.contMDiffOn_coordChange e f a)
+  exact ((ContinuousLinearMap.smulRightL ℂ
+    (EuclideanSpace ℂ (Fin (A.rank e))) (EuclideanSpace ℂ (Fin (A.rank f)))
+    ((ContinuousLinearMap.proj a).comp
+      (EuclideanSpace.equiv (Fin (A.rank e)) ℂ).toContinuousLinearMap)).restrictScalars ℝ).contMDiff
+      |>.comp_contMDiffOn hvec
+
 /-- Pulling the original forward transition along a smooth map into its overlap is smooth. -/
 theorem contDiffOn_coordChangeL_comp (e f : A.Index)
     (U : Set (EuclideanSpace ℝ (Fin n))) (c : EuclideanSpace ℝ (Fin n) → M)
     (hc : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ c U)
     (hcover : Set.MapsTo c U ((A.chart e).baseSet ∩ (A.chart f).baseSet)) :
-    ContDiffOn ℝ ∞ (fun z ↦ A.coordChangeL e f (c z)) U := by
-  -- Each actual frame-transition column is smooth before assembling the finite matrix.
-  apply ContDiffOn.sum
-  intro a _
-  have hcol := (A.contMDiffOn_coordChange e f a).comp hc hcover
-  let ew := EuclideanSpace.equiv (Fin (A.rank f)) ℂ
-  have hvec := (ew.symm.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp_contDiffOn
-    hcol.contDiffOn
-  exact ((ContinuousLinearMap.smulRightL ℂ
-    (EuclideanSpace ℂ (Fin (A.rank e))) (EuclideanSpace ℂ (Fin (A.rank f)))
-    ((ContinuousLinearMap.proj a).comp
-      (EuclideanSpace.equiv (Fin (A.rank e)) ℂ).toContinuousLinearMap)).restrictScalars ℝ).contDiff
-      |>.comp_contDiffOn hvec
+    ContDiffOn ℝ ∞ (fun z ↦ A.coordChangeL e f (c z)) U :=
+  ((A.contMDiffOn_coordChangeL e f).comp hc hcover).contDiffOn
 
 /-- Section coordinates in the new frame are the forward transition of the original ones. -/
 theorem coordChangeL_apply (e f : A.Index) (x : M)
