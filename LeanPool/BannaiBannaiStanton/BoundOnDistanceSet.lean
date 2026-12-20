@@ -192,7 +192,7 @@ lemma finite_distance_set_imp_finite_set
     (hdis_fin : (distanceSet S).Finite) : S.Finite := by
   let D : Finset ℝ := hdis_fin.toFinset
   -- Define the family of polynomials: For every y ∈ S, P_y.
-  let p : S → EuclideanSpace ℝ (Fin d) := fun y => y.1
+  let p : S → EuclideanSpace ℝ (Fin d) := fun y => y.val
   let f : S → MvPolynomial (Fin d) ℝ := fun y => productDistPolyFrom (p y) D
   -- Bound on the dimension of the space where the range of f lives.
   -- The range of f lives in a finite dimensional vector space
@@ -206,7 +206,7 @@ lemma finite_distance_set_imp_finite_set
   -- Any distance dist(p y, p x) is in D when x ≠ y and x,y ∈ S.
   have dist_in_D (x : S) (y : S) (hxy : x ≠ y) : dist (p x) (p y) ∈ D := by
     simp only [distanceSet, ne_eq, Set.Finite.mem_toFinset, Set.mem_ofPred_eq, D, p]
-    refine ⟨x.1, x.2, y.1, y.2, Subtype.coe_ne_coe.mpr hxy, rfl⟩
+    refine ⟨x.val, x.property, y.val, y.property, Subtype.coe_ne_coe.mpr hxy, rfl⟩
   -- Prove linear independence of f_sub using the diagonal argument.
   have h_li : LinearIndependent ℝ f := by
     refine linearIndependent_of_eval_eq_zero f p (fun i ↦ ?_) (fun i j h_ij ↦ ?_)
@@ -240,7 +240,7 @@ variable {F : Type*} [Field F]
 noncomputable def evalMapRestricted {d : ℕ}
   (A : Finset (EuclideanSpace F (Fin d))) (s : ℕ) :
     restrictTotalDegree (Fin d) F s →ₗ[F] (A → F) := {
-  toFun := fun p a => eval (a : Fin d → F) p.1
+  toFun := fun p a => eval (a : Fin d → F) p.val
   map_add' := by intros; ext; simp only [Submodule.coe_add, map_add, Pi.add_apply]
   map_smul' := by intros; ext; simp only [SetLike.val_smul, smul_eval, RingHom.id_apply,
     Pi.smul_apply, smul_eq_mul]}
@@ -480,7 +480,7 @@ lemma eval_split {d : ℕ}
   intro h_cast m_left m_right
   simp only [eval_monomial, one_mul]
   rw [Finsupp.prod_fintype, Fintype.prod_equiv (finCongr h_cast) _
-  (fun x => ((Fin.append a.1 b.1) x) ^ m ((finCongr h_cast).symm x))]
+  (fun x => ((Fin.append a.ofLp b.ofLp) x) ^ m ((finCongr h_cast).symm x))]
   · rw [Fin.prod_univ_add]
     congr 1
     · rw [Finsupp.prod_fintype]
@@ -522,7 +522,7 @@ lemma bilinear_form_vanishes_on_orthogonal_complement
     let B := Matrix.toBilin (Pi.basisFun F A) (1 : Matrix A A F)
     let Ω_F_A_s_orth := (LinearMap.range (evalMapRestricted A s)).dualAnnihilator.comap B
     let M : Matrix A A F :=
-      fun a b => eval ((Fin.append a.1 b.1) ∘ Fin.cast (by rw [two_mul])) p
+      fun a b => eval ((Fin.append a.val b.val) ∘ Fin.cast (by rw [two_mul])) p
     let Φ_P_A : (A → F) →ₗ[F] (A → F) →ₗ[F] F := Matrix.toBilin (Pi.basisFun F A) M
     ∀ f ∈ Ω_F_A_s_orth, ∀ g ∈ Ω_F_A_s_orth, Φ_P_A f g = 0 := by
   -- We first introduce notations.
@@ -531,24 +531,24 @@ lemma bilinear_form_vanishes_on_orthogonal_complement
   have : Φ_P_A f g = ∑ a : A, ∑ b : A, f a * M a b * g b := by simp [Φ_P_A, Matrix.toBilin_apply]
   simp only [this, M]
   have hexp : ∀ a b : A,
-      f a * (eval ((Fin.append a.1 b.1) ∘ Fin.cast (by rw [two_mul])) p) * g b
+      f a * (eval ((Fin.append a.val b.val) ∘ Fin.cast (by rw [two_mul])) p) * g b
       = ∑ m ∈ p.support, f a *
-          (eval ((Fin.append a.1 b.1) ∘ Fin.cast (by rw [two_mul]))
+          (eval ((Fin.append a.val b.val) ∘ Fin.cast (by rw [two_mul]))
             (monomial m (p.coeff m))) * g b := by
     intro a b
     conv_lhs => rw [p.as_sum, map_sum]
     rw [Finset.mul_sum, Finset.sum_mul]
   simp only [Finset.univ_eq_attach, hexp]
-  have h_swap : ∑ b : A, ∑ a : A, ∑ m ∈ p.support, f a * (eval ((Fin.append a.1 b.1)
+  have h_swap : ∑ b : A, ∑ a : A, ∑ m ∈ p.support, f a * (eval ((Fin.append a.val b.val)
       ∘ Fin.cast (by rw [two_mul])) (monomial m (p.coeff m))) * g b =
       ∑ b : A, ∑ m ∈ p.support, ∑ a : A,
-      f a * (eval ((Fin.append a.1 b.1)
+      f a * (eval ((Fin.append a.val b.val)
       ∘ Fin.cast (by rw [two_mul])) (monomial m (p.coeff m))) * g b := by
     apply Finset.sum_congr rfl
     intro b _
     rw [Finset.sum_comm]
   rw [Finset.sum_comm]
-  change ∑ b : A, ∑ a : A, ∑ m ∈ p.support, f a * (eval ((Fin.append a.1 b.1)
+  change ∑ b : A, ∑ a : A, ∑ m ∈ p.support, f a * (eval ((Fin.append a.val b.val)
   ∘ Fin.cast (by rw [two_mul])) (monomial m (p.coeff m))) * g b = 0
   rw [h_swap, Finset.sum_comm]
   -- It then suffices to show that each term in the rewritten sum is 0.
@@ -566,9 +566,9 @@ lemma bilinear_form_vanishes_on_orthogonal_complement
     monomial n a = a • monomial n 1 := by simp [smul_monomial]
   rw [monomial_eq_smul_monomial]
   have h_eq : (∑ a : A, ∑ b : A, f a * (p.coeff m *
-  ((eval a.1 (monomial m_left 1)) * eval b.1 (monomial m_right 1))) * g b)
-  = p.coeff m * (∑ a : A, f a * eval a.1 (monomial m_left 1)) *
-  (∑ b : A, g b * eval b.1 (monomial m_right 1)) := by
+  ((eval a.val (monomial m_left 1)) * eval b.val (monomial m_right 1))) * g b)
+  = p.coeff m * (∑ a : A, f a * eval a.val (monomial m_left 1)) *
+  (∑ b : A, g b * eval b.val (monomial m_right 1)) := by
     rw [mul_assoc, Finset.sum_mul, Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro a ha
@@ -601,7 +601,7 @@ lemma bilinear_form_vanishes_on_orthogonal_complement
     · -- Case 1: m_left degree ≤ s, we must have ⟨f, eval monomial m_left⟩
       -- = ∑ x ∈ A.attach, f x * (eval (↑x).ofLp) ((monomial m_left) 1)) = 0
       -- because f ∈ Ω_F_A_s_orth.
-      have h_S_left : (∑ a, f a * eval a.1 (monomial m_left 1)) = 0 := by
+      have h_S_left : (∑ a, f a * eval a.val (monomial m_left 1)) = 0 := by
         let P := monomial m_left (1:F)
         have : P.totalDegree ≤ s := by rwa [totalDegree_monomial _ one_ne_zero  ]
         have hP_in : P ∈ restrictTotalDegree (Fin d) F s := by rwa [mem_restrictTotalDegree]
@@ -622,7 +622,7 @@ lemma bilinear_form_vanishes_on_orthogonal_complement
       -- (eval (↑y).ofLp) ((monomial m_right) 1)) = 0 because g ∈ Ω_F_A_s_orth.
       have h_right_le : m_right.support.sum (fun i => m_right i) ≤ s := by
         linarith
-      have h_S_right : (∑ b, g b * eval b.1 (monomial m_right 1)) = 0 := by
+      have h_S_right : (∑ b, g b * eval b.val (monomial m_right 1)) = 0 := by
         let P := monomial m_right (1 :F)
         have hP_deg : P.totalDegree ≤ s := by rwa [totalDegree_monomial _ one_ne_zero ]
         have hP_in : P ∈ restrictTotalDegree (Fin d) F s := by
@@ -644,14 +644,14 @@ We prove the subadditivity of the matrix rank:
 rank(A + B) ≤ rank(A) + rank(B).
 This is a standard linear algebra result.
 -/
-lemma matrix_rank_add_le {n : Type*} [Fintype n]
+lemma matrix_rank_add_le {n : Type*} [Finite n]
   (A B : Matrix n n F) :
   (A + B).rank ≤ A.rank + B.rank := by
-  rw [Matrix.rank, Matrix.rank, Matrix.rank]
-  simp only [Matrix.mulVecLin]
+  have := Fintype.ofFinite n
+  simp_rw [← Matrix.finrank_range_mulVecLin]
   refine le_trans (Submodule.finrank_mono ?_)
     (Submodule.finrank_add_le_finrank_add_finrank _ _)
-  rw [map_add]
+  rw [Matrix.mulVecLin_add]
   exact LinearMap.range_add_le _ _
 
 -- We now state the Croot-Lev-Pach lemma as presented in the paper by
@@ -678,7 +678,7 @@ lemma Croot_Lev_Pach_lemma_generalised_1st_part
     (p : MvPolynomial (Fin (2 * d)) F)
     (hp_deg : p.totalDegree ≤ 2 * s + 1) :
     let M : Matrix A A F :=
-      fun a b => eval ((Fin.append a.1 b.1) ∘ Fin.cast (by rw [two_mul])) p
+      fun a b => eval ((Fin.append a.val b.val) ∘ Fin.cast (by rw [two_mul])) p
     -- 1) Rank bound.
     M.rank ≤ 2 * dim A s := by
     intro M
@@ -710,9 +710,9 @@ lemma Croot_Lev_Pach_lemma_generalised_1st_part
     let S2 := p.support.filter (fun m => s < (m_left m).support.sum (fun i => m_left m i))
     -- We define M1 and M2 corresponding to S1 and S2.
     let M1 : Matrix A A F := fun a b => ∑ m ∈ S1,
-      (p.coeff m) * eval a.1 (monomial (m_left m) 1) * eval b.1 (monomial (m_right m) 1)
+      (p.coeff m) * eval a.val (monomial (m_left m) 1) * eval b.val (monomial (m_right m) 1)
     let M2 : Matrix A A F := fun a b => ∑ m ∈ S2,
-      (p.coeff m) * eval a.1 (monomial (m_left m) 1) * eval b.1 (monomial (m_right m) 1)
+      (p.coeff m) * eval a.val (monomial (m_left m) 1) * eval b.val (monomial (m_right m) 1)
     have h_M_eq : M = M1 + M2 := by
       ext a b
       rw [Matrix.add_apply]
@@ -734,10 +734,10 @@ lemma Croot_Lev_Pach_lemma_generalised_1st_part
           simp only [smul_eval]
           -- Here we use the preliminary lemma `eval_split` to show that
           -- eval (x, y) m = eval x m_left * eval y m_right.
-          have h_eval_split' : (eval (Fin.append a.1 b.1
+          have h_eval_split' : (eval (Fin.append a.val b.val
           ∘ Fin.cast (by rw [two_mul]))) (monomial m 1) =
-            eval a.1 (monomial (m_left m) 1) * eval b.1 (monomial (m_right m) 1) := by
-            convert eval_split m a.1 b.1 -- We use the second preliminary lemma here.
+            eval a.val (monomial (m_left m) 1) * eval b.val (monomial (m_right m) 1) := by
+            convert eval_split m a.val b.val -- We use the second preliminary lemma here.
           erw [h_eval_split']
           ring
       · rw [Finset.disjoint_filter]
@@ -754,7 +754,7 @@ lemma Croot_Lev_Pach_lemma_generalised_1st_part
       rw [dim]
       have h_cols (b) : (fun a => M1 a b) ∈ LinearMap.range (evalMapRestricted A s) := by
         let P := ∑ m ∈ S1, (p.coeff m *
-        eval b.1 (monomial (m_right m) (1 : F))) • monomial (m_left m) (1 : F)
+        eval b.val (monomial (m_right m) (1 : F))) • monomial (m_left m) (1 : F)
         have hP : P ∈ restrictTotalDegree (Fin d) F s := by
           apply Submodule.sum_mem
           intro m hm
@@ -763,8 +763,8 @@ lemma Croot_Lev_Pach_lemma_generalised_1st_part
           rw [mem_restrictTotalDegree, totalDegree_monomial (m_left m) one_ne_zero]
           · exact hm.2
         have h_eval : (fun a => ∑ m ∈ S1, p.coeff m *
-        eval a.1 (monomial (m_left m) (1 : F)) *
-        eval b.1 (monomial (m_right m) (1 : F))) = evalMapRestricted A s ⟨P, hP⟩ := by
+        eval a.val (monomial (m_left m) (1 : F)) *
+        eval b.val (monomial (m_right m) (1 : F))) = evalMapRestricted A s ⟨P, hP⟩ := by
           ext a
           simp only [evalMapRestricted, LinearMap.coe_mk, AddHom.coe_mk, map_sum, smul_eval, P]
           apply Finset.sum_congr rfl
@@ -772,9 +772,9 @@ lemma Croot_Lev_Pach_lemma_generalised_1st_part
           ring
         rw [h_eval]
         exact LinearMap.mem_range_self _ _
-      rw [Matrix.rank]
+      rw [← Matrix.finrank_span_range_col]
       apply Submodule.finrank_mono
-      rw [Matrix.range_mulVecLin, Submodule.span_le]
+      rw [Submodule.span_le]
       intro v hv
       obtain ⟨b, hb⟩ := Set.mem_range.mp hv
       rw [← hb]
@@ -793,7 +793,7 @@ lemma Croot_Lev_Pach_lemma_generalised_1st_part
       let W := LinearMap.range (evalMapRestricted A s)
       have h_rows (a) : (fun b => M2 a b) ∈ LinearMap.range (evalMapRestricted A s) := by
         let P := ∑ m ∈ S2, (p.coeff m *
-        eval a.1 (monomial (m_left m) (1 : F))) • monomial (m_right m) (1 : F)
+        eval a.val (monomial (m_left m) (1 : F))) • monomial (m_right m) (1 : F)
         have hP : P ∈ restrictTotalDegree (Fin d) F s := by
           apply Submodule.sum_mem
           intro m hm
@@ -819,15 +819,15 @@ lemma Croot_Lev_Pach_lemma_generalised_1st_part
             zify at *
             linarith
         have h_eval : (fun b => ∑ m ∈ S2, p.coeff m *
-        eval a.1 (monomial (m_left m) (1 : F)) * eval b.1 (monomial (m_right m) (1 : F)))
+        eval a.val (monomial (m_left m) (1 : F)) * eval b.val (monomial (m_right m) (1 : F)))
         = evalMapRestricted A s ⟨P, hP⟩ := by
           ext b
           simp [evalMapRestricted, P, map_sum, smul_eval]
         rw [h_eval]
         apply LinearMap.mem_range_self
-      rw [Matrix.rank]
+      rw [← Matrix.finrank_span_range_col]
       apply Submodule.finrank_mono
-      rw [Matrix.range_mulVecLin, Submodule.span_le]
+      rw [Submodule.span_le]
       intro v hv
       obtain ⟨a, rfl⟩ := Set.mem_range.mp hv
       simpa only [Matrix.col_apply', Matrix.transpose_apply, SetLike.mem_coe] using h_rows a
@@ -860,7 +860,7 @@ lemma Croot_Lev_Pach_lemma_generalised_2nd_part
     (p : MvPolynomial (Fin (2 * d)) F)
     (hp_deg : p.totalDegree ≤ 2 * s + 1) :
     let M : Matrix A A F :=
-      fun a b => eval ((Fin.append a.1 b.1) ∘ Fin.cast (by rw [two_mul])) p
+      fun a b => eval ((Fin.append a.val b.val) ∘ Fin.cast (by rw [two_mul])) p
     let Q : (A → F) → F :=
       fun v => ∑ a : A, ∑ b : A, v a * M a b * v b
     (∀ (V : Submodule F (A → F)), (∀ v ∈ V, v ≠ 0 → Q v > 0) →
@@ -967,7 +967,7 @@ theorem bannai_bannai_stanton_bound {d s : ℕ} (S : Set (EuclideanSpace ℝ (Fi
   -- Define the set A = S as a finset.
   let A : Finset (EuclideanSpace ℝ (Fin d)) := hS_fin.toFinset
   -- Definition of the matrix M and the quadratic form Q.
-  let M : Matrix A A ℝ := fun a b => eval ((Fin.append a.1 b.1) ∘ Fin.cast (by rw [two_mul])) P
+  let M : Matrix A A ℝ := fun a b => eval ((Fin.append a.val b.val) ∘ Fin.cast (by rw [two_mul])) P
   let Q : (A → ℝ) → ℝ := fun v => ∑ a : A, ∑ b : A, v a * M a b * v b
   -- We show that M = (product over r in D of r^2) Id_A
   -- (this uses previous lemmas: eval_distPoly_eq_eval_distPolyFrom
@@ -983,13 +983,13 @@ theorem bannai_bannai_stanton_bound {d s : ℕ} (S : Set (EuclideanSpace ℝ (Fi
         zero_pow, Finset.sum_const_zero, sub_zero]
     · rw [ite_eq_right hab, h_eval]
       -- We want to use our productDistPolyFrom b at a.
-      have h_eval_prod : ∏ x ∈ D, (x ^ 2 - (eval a.1) (distPolyFrom b.1))
-      = eval a.1 (productDistPolyFrom b.1 D) := by
+      have h_eval_prod : ∏ x ∈ D, (x ^ 2 - (eval a.val) (distPolyFrom b.val))
+      = eval a.val (productDistPolyFrom b.val D) := by
           simp only [productDistPolyFrom, map_prod, map_sub, map_pow, eval_C]
       rw [h_eval_prod]
-      apply eval_productDistPolyFrom_ne a.1 b.1 D
+      apply eval_productDistPolyFrom_ne a.val b.val D
       -- We use the fact that dist(a,b) ∈ D when a ≠ b.
-      have h_dist_in_D : dist a.1 b.1 ∈ D := by
+      have h_dist_in_D : dist a.val b.val ∈ D := by
         obtain ⟨a_val, a_property⟩ := a
         obtain ⟨b_val, b_property⟩ := b
         simp only [distanceSet, ne_eq, Set.Finite.mem_toFinset, Set.mem_ofPred_eq, D]
