@@ -1,0 +1,165 @@
+version: v0.4
+project:
+  name: The sharp entropy price of two prescribed harmonics
+  description: >-
+    For a stationary diffusion on a compact connected torus, observe the first two cosine
+    correlations of the visible angle at an independent mean-one exponential lag.
+    When the positive mean visible mobility m tends to zero, C₁ = 1/(1+m), and
+    (1−C₂)/m tends to r in (0,4), the infimum of compatible entropy production per
+    unit mobility converges to the lower frontier H(r). For every positive cost
+    tolerance and all sufficiently late prescribed targets, one smooth strictly
+    elliptic stationary three-torus diffusion attains the exact mobility and both
+    correlations with cost at most H(r) plus that tolerance.
+  authors:
+  - Mark Gladden
+  - AbPh contributors
+  responsible_maintainers:
+  - Mark Gladden (VanGogh7777)
+  license: Apache-2.0
+classification:
+  arxiv: [math.PR, math-ph, cond-mat.stat-mech]
+  msc2020: ['60J60', '60H10', '82C31']
+sources:
+- type: paper
+  title: When the detector can carry the drive
+  authors: [Mark Gladden]
+  id: sha256:dc16e2a96f59b0f3a3307f6b4a073ea35bc599c79447e12c9bd5a7cca9d8e39e
+  location: >-
+    Paid calibration for hidden dissipation in reversible tracer films, v1.1.
+    Printed p. 2, Section 2, and pp. 13–14, Appendix B, What two clean harmonics price,
+    including equations (10) and (11).
+  relationship: formalizes
+  url: https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/A62U4-002_Paid_calibration_v1_1.pdf
+  note: >-
+    The v1.1 coverage note identifies this separate Appendix B proof at
+    https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/APPENDIX_B_COVERAGE_20261219.md.
+- type: formalization
+  title: The sharp entropy price of two prescribed harmonics, Palomar proof source
+  authors:
+  - Mark Gladden
+  - AbPh contributors
+  url: https://github.com/VanGogh7777/c201-lean/tree/5ec70377370c1fffca1ddd7fcebb431b1148b0ad
+  location: >-
+    The seven declarations selected by comparator.json in the Appendix B proof project.
+  relationship: adapts
+  note: >-
+    The exact selection is identified by comparator.json with SHA-256
+    d7ef177951ffb0de3fbfad90d9312b452941a8fe1aeb846855eb438885b8c848.
+    The port locates the same scientific definitions and theorem declarations under
+    LeanPool/TwoHarmonicPrice/.
+- type: paper
+  title: Entropy Production along a Stochastic Trajectory and an Integral Fluctuation Theorem
+  authors: [Udo Seifert]
+  id: doi:10.1103/PhysRevLett.95.040602
+  url: https://doi.org/10.1103/PhysRevLett.95.040602
+  location: Manuscript reference [1], discussed in Section 9.
+  relationship: background
+  note: The trajectory convention motivates the comparison of forward and reversed path laws.
+- type: paper
+  title: Thermodynamic Bounds on Correlation Times
+  authors: [Andreas Dechant, Jérôme Garnier-Brun, Shin-ichi Sasa]
+  id: doi:10.1103/PhysRevLett.131.167101
+  url: https://doi.org/10.1103/PhysRevLett.131.167101
+  location: Manuscript reference [5], discussed in Section 9.
+  relationship: background
+  note: Time-symmetric correlations can constrain dissipation.
+- type: paper
+  title: Tightest bound on hidden entropy production from partially observed dynamics
+  authors: [Jannik Ehrich]
+  id: doi:10.1088/1742-5468/ac150e
+  url: https://doi.org/10.1088/1742-5468/ac150e
+  location: Manuscript reference [6], discussed in Section 9.
+  relationship: background
+  note: Minimization over hidden network completions provides context for the diffusion optimization.
+status:
+  scope: >-
+    Appendix B in mean-one clock units. The signed-generator model uses positive
+    periods, a 2π visible angle, even reversal parity, positive periodic density,
+    and symmetric positive-definite periodic mobility. The stationary path law
+    has the full-window midpoint Markov property. The two divergence-form
+    generators are supplied as martingale problems for smooth periodic tests on
+    adapted continuous lifts of the forward and literal reversed paths. The
+    regular class used for the price also has smooth coefficients, normalized
+    stationary density with respect to Haar probability, and divergence-free
+    stationary flux. The mobility and cost are m and σ in clock units, so σ/m is
+    Σ/D. The infimum keeps both correlations and m fixed across compatible models
+    of arbitrary finite dimension. The sharp limit concerns 0 < r < 4, with m
+    eventually positive and tending to zero, the eventual first correlation
+    C₁ = 1/(1+m), and (1−C₂)/m tending to r.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+  - declaration: C201.AppendixB.torusDurationClockCorrelation_eq_forward
+    file: LeanPool/TwoHarmonicPrice/NativeTorusWindowFrontier.lean
+  - declaration: C201.AppendixB.GeneratorLaw.torus
+    file: LeanPool/TwoHarmonicPrice/NativePriceAppendixB.lean
+  - declaration: C201.AppendixB.GeneratorLaw.weighted
+    file: LeanPool/TwoHarmonicPrice/NativePriceLower.lean
+  - declaration: C201.AppendixB.GeneratorLaw.entropy
+    file: LeanPool/TwoHarmonicPrice/NativePriceLower.lean
+  - declaration: C201.AppendixB.GeneratorLaw.epigraph
+    file: LeanPool/TwoHarmonicPrice/NativePriceLower.lean
+  - declaration: C201.AppendixB.compatible_liminf
+    file: LeanPool/TwoHarmonicPrice/NativePriceAppendixB.lean
+  - declaration: C201.AppendixB.appendixB_sharp_price
+    file: LeanPool/TwoHarmonicPrice/NativePriceAppendixB.lean
+automation:
+  methods:
+  - method: agent
+    framework: Phaedrus and OpenAI Codex in the AbPh research workflow
+    notes: >-
+      Mark Gladden directed the research and selected the claims. Phaedrus
+      assisted with research development. OpenAI Codex agents developed and checked
+      most of the Lean proof source and prepared the formalization. A separate Codex
+      reviewer compared the compiled statements and reachable model with the manuscript.
+fidelity:
+  divergences: >-
+    The proof derives the weak representations in the supplied filtrations from
+    the two signed martingale problems. The selected path relative entropy statement
+    is the upper bound KL(P₊ˢ‖P₋ˢ) ≤ σs. This bound supplies the path entropy budget
+    for equation (11) and the price limit. The formal witness varies the stationary
+    weights of fixed smooth selector patches and permits a nonuniform selector
+    marginal. Page 14 describes an admissible witness with a uniform marginal and
+    variable strip widths. The formal witness has the exact prescribed mobility and
+    both correlations, with an asymptotic one-sided cost guarantee. The universal
+    lower limit supports arbitrary sample universes along a nontrivial countably
+    generated filter, and ordinary sequences satisfy the filter assumptions. The
+    sharp theorem quantifies over arbitrary filters, and its infimum uses Lean's
+    small sample-space universe and arbitrary finite torus dimension.
+review:
+  status: agent-reviewed
+  notes: >-
+    A Codex reviewer independent of the proof author compared the complete selected
+    scope against the exact v1.1 manuscript and passed the source-fidelity review.
+alignment:
+  namespace: C201.AppendixB
+  statements:
+  - source: Appendix B p. 13, symmetric exponential-clock and forward cosine observations agree
+    lean: C201.AppendixB.torusDurationClockCorrelation_eq_forward
+    module: LeanPool.TwoHarmonicPrice.NativeTorusWindowFrontier
+    status: proved
+  - source: Section 2 p. 2, compact connected torus for all admissible periods
+    lean: C201.AppendixB.GeneratorLaw.torus
+    module: LeanPool.TwoHarmonicPrice.NativePriceAppendixB
+    status: proved
+  - source: Appendix B p. 13, equation (11), including zero duration
+    lean: C201.AppendixB.GeneratorLaw.weighted
+    module: LeanPool.TwoHarmonicPrice.NativePriceLower
+    status: proved
+  - source: Section 2 p. 2 and Appendix B p. 13, full-path relative entropy upper bound at positive duration
+    lean: C201.AppendixB.GeneratorLaw.entropy
+    module: LeanPool.TwoHarmonicPrice.NativePriceLower
+    status: proved
+  - source: Appendix B p. 13, finite-mobility constraint in the closed convex upper epigraph of equation (10)
+    lean: C201.AppendixB.GeneratorLaw.epigraph
+    module: LeanPool.TwoHarmonicPrice.NativePriceLower
+    status: proved
+  - source: Appendix B p. 13, universal lower limit with varying dimensions and models
+    lean: C201.AppendixB.compatible_liminf
+    module: LeanPool.TwoHarmonicPrice.NativePriceAppendixB
+    status: proved
+  - source: Appendix B pp. 13–14, prescribed-target infimum and exact smooth three-torus witnesses
+    lean: C201.AppendixB.appendixB_sharp_price
+    module: LeanPool.TwoHarmonicPrice.NativePriceAppendixB
+    status: proved
