@@ -10,6 +10,8 @@ module
 
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.Reciprocal.Defs
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.Reciprocal.Polynomials
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.Reciprocal.FirstTest
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.Reciprocal.SecondTest
 
 /-!
 # Smaller-short window, upper ratio: reciprocal-shape convexity of the outer tests
@@ -37,234 +39,7 @@ namespace SmoothedOctagon
 
 open Real Set
 
-/-- Norm affinity: a value affine in `u` that is positive at `u = 3/4` and `u = 4/5`. -/
-theorem ur_affine_pos {u P Q a b : ℝ} (hu : 3 / 4 ≤ u) (hu2 : u ≤ 4 / 5) (hP : 0 < P)
-    (hQ : 0 < Q) (ha : 0 < a) (hb : 0 < b) : 0 < (16 - 20 * u) * P / a + (20 * u - 15) * Q / b := by
-  rcases le_total u (31 / 40) with h | h
-  · have h1 : 0 < (16 - 20 * u) * P / a := div_pos (mul_pos (by linarith) hP) ha
-    have h2 : 0 ≤ (20 * u - 15) * Q / b := div_nonneg (mul_nonneg (by linarith) hQ.le) hb.le
-    linarith
-  · have h1 : 0 ≤ (16 - 20 * u) * P / a := div_nonneg (mul_nonneg (by linarith) hP.le) ha.le
-    have h2 : 0 < (20 * u - 15) * Q / b := div_pos (mul_pos (by linarith) hQ) hb
-    linarith
-
-/-- Bounds on the components `x - c`, `d₁`, `d₂`, `E₀`, `J₂` on the rectangle. -/
-theorem ur_comp {x c u : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (hc : 5 / 8 ≤ c)
-    (hc2 : c ≤ 7 / 8) (hu : 3 / 4 ≤ u) (hu2 : u ≤ 4 / 5) :
-    5 / 4 < x - c ∧ x - c < 9 / 5 ∧ -5 / 4 < urd1 x c ∧ urd1 x c ≤ 11 / 20 ∧
-      -3 < urd2 x c ∧ urd2 x c ≤ -19 / 72 ∧ -3 / 5 < ssE0 x u ∧ ssE0 x u < 0 ∧
-      14 / 3 < urJ2 x u ∧ urJ2 x u < 6 := by
-  have hS : 0 < 1 + x := by linarith
-  have hi1 : 5 / 17 ≤ 1 / (1 + x) := by rw [le_div_iff₀ hS]; linarith
-  have hi2 : 1 / (1 + x) ≤ 6 / 19 := by rw [div_le_iff₀ hS]; linarith
-  have h1c : 0 ≤ 1 - c := by linarith
-  have hx1 := mul_le_mul_of_nonneg_right hx h1c
-  have hx3 := mul_le_mul_of_nonneg_right hx2 h1c
-  have hcx : 1 + c - x ≤ 0 := by linarith
-  have hx4 := mul_le_mul_of_nonpos_right hx hcx
-  have hx5 := mul_le_mul_of_nonpos_right hx2 hcx
-  have hu1 : u - 1 ≤ 0 := by linarith
-  have hS1 := mul_le_mul_of_nonpos_right (show 19 / 6 ≤ 1 + x by linarith) hu1
-  have hS2 := mul_le_mul_of_nonpos_right (show 1 + x ≤ 17 / 5 by linarith) hu1
-  unfold urd1 urd2 urJ2 ssE0
-  refine ⟨by linarith, by linarith, by nlinarith, by nlinarith, by nlinarith, by nlinarith,
-    by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩
-
-/-- Bounds on the quartic coefficients of `W`: `-50 < W₂ < -16`, `W₃ > -6`, `W₄ > 7`. -/
-theorem ur_Wb {x c u : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (hc : 5 / 8 ≤ c)
-    (hc2 : c ≤ 7 / 8) (hu : 3 / 4 ≤ u) (hu2 : u ≤ 4 / 5) :
-    -50 < urW2 x c u ∧ urW2 x c u < -16 ∧ -6 < urW3 x c u ∧ 7 < urW4 x c u := by
-  obtain ⟨-, -, hd1, hd1', hd2, hd2', hE, hE', hJ, hJ'⟩ := ur_comp hx hx2 hc hc2 hu hu2
-  unfold urW2 urW3 urW4
-  generalize urd1 x c = d1 at *
-  generalize urd2 x c = d2 at *
-  generalize urJ2 x u = J at *
-  generalize ssE0 x u = E at *
-  have hd1sq : d1 ^ 2 < 25 / 16 := by nlinarith
-  have hud1 : u * d1 ^ 2 ≤ 4 / 5 * (25 / 16) :=
-    mul_le_mul hu2 hd1sq.le (sq_nonneg _) (by norm_num)
-  have hud2 : 0 ≤ u * ((1 + 2 * c) * (-d2)) :=
-    mul_nonneg (by linarith) (mul_nonneg (by linarith) (by linarith))
-  have hud2' : u * ((1 + 2 * c) * (-d2)) ≤ 4 / 5 * (11 / 4 * 3) :=
-    mul_le_mul hu2 (mul_le_mul (by linarith) (by linarith) (by linarith) (by norm_num))
-      (mul_nonneg (by linarith) (by linarith)) (by norm_num)
-  have hdE : 0 ≤ (-d2) * (-E) := mul_nonneg (by linarith) (by linarith)
-  have hdE' : (-d2) * (-E) ≤ 3 * (3 / 5) :=
-    mul_le_mul (by linarith) (by linarith) (by linarith) (by norm_num)
-  have hcJ : (9 / 4) * (14 / 3) ≤ (1 + 2 * c) * J :=
-    mul_le_mul (by linarith) hJ.le (by norm_num) (by linarith)
-  have hcJ' : (1 + 2 * c) * J ≤ 11 / 4 * 6 :=
-    mul_le_mul (by linarith) hJ'.le (by linarith) (by norm_num)
-  have hP : -(2 * (4 / 5) * 3 + 6) < 2 * u * d2 - J := by nlinarith
-  have hP' : 2 * u * d2 - J < 0 := by nlinarith
-  refine ⟨by nlinarith, by nlinarith, ?_, ?_⟩
-  · rcases le_total 0 d1 with h | h
-    · have : d1 * (2 * u * d2 - J) ≥ 11 / 20 * (2 * u * d2 - J) := by nlinarith
-      linarith
-    · nlinarith
-  · have hS : 283 / 36 ≤ (1 + x) ^ 2 - (1 + x) + 1 := by nlinarith
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ u) (sq_nonneg d2), mul_pos (by linarith : 0 < J)
-      (by linarith : 0 < -d2)]
-
-/-- `5/12 ≤ 1/x ≤ r`, `Z ≥ 2` and the edge value `7/3 ≤ Z(1/x) ≤ 8/3`. -/
-theorem ur_Zb {x c r : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (hc : 5 / 8 ≤ c)
-    (hc2 : c ≤ 7 / 8) (hr : 1 / x ≤ r) :
-    5 / 12 ≤ r ∧ 2 ≤ urZr x c r ∧ 7 / 3 ≤ urZr x c (1 / x) ∧ urZr x c (1 / x) ≤ 8 / 3 ∧
-      urZr x c (1 / x) ≤ urZr x c r := by
-  have hx0 : 0 < x := by linarith
-  have h1 : 5 / 12 ≤ 1 / x := by rw [le_div_iff₀ hx0]; linarith
-  have h2 : 1 / x ≤ 6 / 13 := by rw [div_le_iff₀ hx0]; linarith
-  have hZb : urZr x c (1 / x) = 2 + c * (1 - 1 / x) := by unfold urZr; field_simp; ring
-  have hmono : urZr x c (1 / x) ≤ urZr x c r := by
-    unfold urZr; nlinarith
-  refine ⟨h1.trans hr, ?_, ?_, ?_, hmono⟩
-  · refine le_trans ?_ hmono
-    rw [hZb]; nlinarith
-  · rw [hZb]; nlinarith
-  · rw [hZb]; nlinarith
-
-/-! ### The first test -/
-
-/-- `(H₀)_rrr > 0`, from the coefficient bounds. -/
-theorem ur_H0d3_pos {x c u r : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (hc : 5 / 8 ≤ c)
-    (hc2 : c ≤ 7 / 8) (hu : 3 / 4 ≤ u) (hu2 : u ≤ 4 / 5) (hr : 1 / x ≤ r) (hr2 : r ≤ 5 / 6) :
-    0 < urH0d3 x c u r := by
-  obtain ⟨he, he', -⟩ := ur_comp hx hx2 hc hc2 hu hu2
-  obtain ⟨hW2, hW2', hW3, hW4⟩ := ur_Wb hx hx2 hc hc2 hu hu2
-  obtain ⟨hr5, hZ2, -⟩ := ur_Zb hx hx2 hc hc2 hr
-  have hZ0 : 0 < urZr x c r := by linarith
-  have e1 : urH0d3 x c u r = ((3 * (7 - c) - 12 * (x - c) * r) * urW3 x c u -
-      3 * (x - c) * urW2 x c u + (12 * (7 - c) * r - 30 * (x - c) * r ^ 2) * urW4 x c u) / 49 +
-      2 * (x - c) ^ 3 * ((urZr x c r - 3) / urZr x c r ^ 4) := by
-    unfold urH0d3 urWd2 urWd3
-    field_simp
-    unfold urZr
-    ring
-  rw [e1]
-  have hq : -(1 / 16) ≤ (urZr x c r - 3) / urZr x c r ^ 4 := by
-    rw [le_div_iff₀ (by positivity)]
-    nlinarith [pow_le_pow_left₀ (by norm_num) hZ2 4]
-  have he3 : (x - c) ^ 3 < (9 / 5) ^ 3 := pow_lt_pow_left₀ he' (by linarith) (by norm_num)
-  have hpole : -(729 / 1000) < 2 * (x - c) ^ 3 * ((urZr x c r - 3) / urZr x c r ^ 4) := by
-    nlinarith [pow_pos (by linarith : 0 < x - c) 3]
-  have hP1 : 0 < 3 * (7 - c) - 12 * (x - c) * r := by nlinarith
-  have hP1' : 3 * (7 - c) - 12 * (x - c) * r < 13 := by nlinarith
-  have hP2 : 21 < 12 * (7 - c) * r - 30 * (x - c) * r ^ 2 := by nlinarith
-  have t1 : -78 < (3 * (7 - c) - 12 * (x - c) * r) * urW3 x c u := by nlinarith
-  have t2 : 60 < -(3 * (x - c) * urW2 x c u) := by nlinarith
-  have t3 : 147 < (12 * (7 - c) * r - 30 * (x - c) * r ^ 2) * urW4 x c u := by nlinarith
-  linarith
-
-/-- `(H₀)_rr(1/x) > 1/2` (identities A). -/
-theorem ur_H0d2_edge {x c u : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (hc : 5 / 8 ≤ c)
-    (hc2 : c ≤ 7 / 8) (hu : 3 / 4 ≤ u) (hu2 : u ≤ 4 / 5) :
-    1 / 2 < urH0d2 x c u (1 / x) := by
-  obtain ⟨he, he', -⟩ := ur_comp hx hx2 hc hc2 hu hu2
-  obtain ⟨-, -, hZb, hZb', -⟩ := ur_Zb hx hx2 hc hc2 le_rfl
-  have hx0 : 0 < x := by linarith
-  have key : 392 * x ^ 2 * (1 + x) * ((-urELd2 x c u - (x - c) * urWd1 x c u (1 / x) / 49 +
-      (4 - urZr x c (1 / x) / 2) * urWd2 x c u (1 / x) / 49) - 5 / 8) =
-      (16 - 20 * u) * urPA0 (x - 2) (c - 5 / 8) / 64 +
-        (20 * u - 15) * urPA1 (x - 2) (c - 5 / 8) / 20 := by
-    unfold urELd2 urWd1 urWd2 urW1 urW2 urW3 urW4 urd1 urd2 urJ2 ssE0 urZr urPA0 urPA1
-    field_simp
-    ring
-  have hA0 := ur_PA0_pos (h := x - 2) (t := c - 5 / 8) (by linarith) (by linarith) (by linarith)
-    (by linarith)
-  have hA1 := ur_PA1_pos (h := x - 2) (t := c - 5 / 8) (by linarith) (by linarith) (by linarith)
-    (by linarith)
-  have hpos : 0 < 392 * x ^ 2 * (1 + x) := by positivity
-  have hQ : 0 < (-urELd2 x c u - (x - c) * urWd1 x c u (1 / x) / 49 +
-      (4 - urZr x c (1 / x) / 2) * urWd2 x c u (1 / x) / 49) - 5 / 8 := by
-    have : 0 < 392 * x ^ 2 * (1 + x) * ((-urELd2 x c u - (x - c) * urWd1 x c u (1 / x) / 49 +
-        (4 - urZr x c (1 / x) / 2) * urWd2 x c u (1 / x) / 49) - 5 / 8) := by
-      rw [key]; exact ur_affine_pos hu hu2 hA0 hA1 (by norm_num) (by norm_num)
-    exact pos_of_mul_pos_right this hpos.le
-  have hq : (urZr x c (1 / x) - 2) / urZr x c (1 / x) ^ 3 ≤ 1 / 27 := by
-    rw [div_le_iff₀ (by positivity)]
-    nlinarith [mul_nonneg (sq_nonneg (urZr x c (1 / x) - 3)) (by linarith :
-      (0 : ℝ) ≤ urZr x c (1 / x) + 6)]
-  have he2 : (x - c) ^ 2 < 81 / 25 := by nlinarith
-  have hpole : -(1 / 8) < 2 * (x - c) ^ 2 / urZr x c (1 / x) ^ 3 -
-      (x - c) ^ 2 / urZr x c (1 / x) ^ 2 := by
-    have e : 2 * (x - c) ^ 2 / urZr x c (1 / x) ^ 3 - (x - c) ^ 2 / urZr x c (1 / x) ^ 2 =
-        -((x - c) ^ 2 * ((urZr x c (1 / x) - 2) / urZr x c (1 / x) ^ 3)) := by
-      field_simp; ring
-    rw [e]
-    have hq0 : 0 ≤ (urZr x c (1 / x) - 2) / urZr x c (1 / x) ^ 3 :=
-      div_nonneg (by linarith) (by positivity)
-    nlinarith [mul_le_mul he2.le hq (by positivity) (by norm_num)]
-  unfold urH0d2
-  linarith
-
-/-- `(H₀)_rr > 1/2` on the rectangle: it increases from its value at `r = 1/x`. -/
-theorem ur_H0d2_gt {x c u r : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (hc : 5 / 8 ≤ c)
-    (hc2 : c ≤ 7 / 8) (hu : 3 / 4 ≤ u) (hu2 : u ≤ 4 / 5) (hr : 1 / x ≤ r) (hr2 : r ≤ 5 / 6) :
-    1 / 2 < urH0d2 x c u r :=
-  lt_of_lt_of_le (ur_H0d2_edge hx hx2 hc hc2 hu hu2)
-    (ss_le_of_deriv hr (fun s hs => ur_hd_H0d2 (by linarith [(ur_Zb hx hx2 hc hc2 hs.1).2.1]))
-      (fun s hs => (ur_H0d3_pos hx hx2 hc hc2 hu hu2 hs.1.le (hs.2.le.trans hr2)).le))
-
-/-! ### The second test -/
-
-/-- `ξ = -d/e`. -/
-noncomputable def urXi (x c : ℝ) : ℝ := -(1 + c) / (x - c)
-
-/-- The residue `R = W(ξ)/7 - 17/4` at the pole `ξ = -d/e` of `1/Z`. -/
-noncomputable def urRr (x c u : ℝ) : ℝ := urWr x c u (urXi x c) / 7 - 17 / 4
-
-/-- `L = e⁴R`. -/
-noncomputable def urLr (x c u : ℝ) : ℝ := (x - c) ^ 4 * urRr x c u
-
-/-- `(H₁)_rrr = A(r) - 6e³R/Z⁴ + 2e³/Z³`. -/
-theorem ur_H1d3_eq {x c u r : ℝ} (he : x - c ≠ 0) (hZ : urZr x c r ≠ 0) :
-    urH1d3 x c u r = 3 * urW3 x c u / 98 + 6 * urW4 x c u * r / 49 +
-      6 * urW4 x c u / (7 * (x - c)) - 6 * (x - c) ^ 3 * urRr x c u / urZr x c r ^ 4 +
-      2 * (x - c) ^ 3 / urZr x c r ^ 3 := by
-  unfold urH1d3 urRr urWd1 urWd2 urWd3 urXi
-  rw [urWr_eq, urWr_eq]
-  unfold urZr at *
-  generalize urW0 x c u = W0
-  generalize urW1 x c u = W1
-  generalize urW2 x c u = W2
-  generalize urW3 x c u = W3
-  generalize urW4 x c u = W4
-  field_simp
-  ring
-
-/-- `(H₁)_rr` in divided form. -/
-theorem ur_H1d2_eq {x c u r : ℝ} (he : x - c ≠ 0) (hZ : urZr x c r ≠ 0) :
-    urH1d2 x c u r = -urELd2 x c u + urWd2 x c u r / 196 + 6 * urW4 x c u * r / (7 * (x - c)) +
-      2 * urW3 x c u / (7 * (x - c)) - 2 * (1 + c) * urW4 x c u / (7 * (x - c) ^ 2) +
-      2 * (x - c) ^ 2 * urRr x c u / urZr x c r ^ 3 - (x - c) ^ 2 / urZr x c r ^ 2 := by
-  unfold urH1d2 urRr urWd1 urWd2 urXi
-  rw [urWr_eq, urWr_eq]
-  unfold urZr at *
-  generalize urW0 x c u = W0
-  generalize urW1 x c u = W1
-  generalize urW2 x c u = W2
-  generalize urW3 x c u = W3
-  generalize urW4 x c u = W4
-  field_simp
-  ring
-
-/-- `L > 0` (identities B). -/
-theorem ur_L_pos {x c u : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (hc : 5 / 8 ≤ c)
-    (hc2 : c ≤ 7 / 8) (hu : 3 / 4 ≤ u) (hu2 : u ≤ 4 / 5) : 0 < urLr x c u := by
-  have he : x - c ≠ 0 := by linarith
-  have hS : 0 < 1 + x := by linarith
-  have key : 28 * (1 + x) * urLr x c u = (16 - 20 * u) * urPB0 (x - 2) (c - 5 / 8) / 4096 +
-      (20 * u - 15) * urPB1 (x - 2) (c - 5 / 8) / 20480 := by
-    unfold urLr urRr urXi urWr urDr urd1 urd2 ssE0 urPB0 urPB1
-    field_simp
-    ring
-  have hB0 := ur_PB0_pos (h := x - 2) (t := c - 5 / 8) (by linarith) (by linarith) (by linarith)
-    (by linarith)
-  have hB1 := ur_PB1_pos (h := x - 2) (t := c - 5 / 8) (by linarith) (by linarith) (by linarith)
-    (by linarith)
-  have : 0 < 28 * (1 + x) * urLr x c u := by
-    rw [key]; exact ur_affine_pos hu hu2 hB0 hB1 (by norm_num) (by norm_num)
-  exact pos_of_mul_pos_right this (by positivity)
+/-! ### Convexity -/
 
 /-- `(H₁)_rrr > 0` (identities D). -/
 theorem ur_H1d3_pos {x c u r : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (hc : 5 / 8 ≤ c)
@@ -390,7 +165,7 @@ theorem ur_H1d2_edge {x c u : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (hc 
   have e6 : 6 * urW4 x c u * (1 / x) / (7 * (x - c)) = 6 * urW4 x c u / (7 * (x - c) * x) := by
     field_simp
   rw [e6]
-  linarith
+  linarith only [hC, hWd2, hR, hE]
 
 /-- `(H₁)_rr > 1/2` on the rectangle: it increases from its value at `r = 1/x`. -/
 theorem ur_H1d2_gt {x c u r : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (hc : 5 / 8 ≤ c)
@@ -399,8 +174,6 @@ theorem ur_H1d2_gt {x c u r : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (hc 
   lt_of_lt_of_le (ur_H1d2_edge hx hx2 hc hc2 hu hu2)
     (ss_le_of_deriv hr (fun s hs => ur_hd_H1d2 (by linarith [(ur_Zb hx hx2 hc hc2 hs.1).2.1]))
       (fun s hs => (ur_H1d3_pos hx hx2 hc hc2 hu hu2 hs.1.le (hs.2.le.trans hr2)).le))
-
-/-! ### Convexity -/
 
 /-- `H₀` is at most its larger endpoint value on `[r₀, r₁] ⊆ [1/x, 5/6]`. -/
 theorem ur_H0_le_max {x c u r0 r r1 : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (hc : 5 / 8 ≤ c)
