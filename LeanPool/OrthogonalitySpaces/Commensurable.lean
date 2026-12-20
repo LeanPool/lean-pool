@@ -44,10 +44,10 @@ open CompleteOrtholattice
 
 variable {α : Type*} [CompleteLattice α] [CompleteOrtholattice α]
 
-/-- A *complete Boolean subalgebra*: a part closed under arbitrary suprema and infima and
-under `orth`, on which the distributive law holds. -/
+/-- A *complete Boolean subalgebra* is closed under arbitrary suprema and `orth` and satisfies
+the distributive law. Closure under arbitrary infima follows by De Morgan's law. -/
 def IsCompleteBooleanSubalgebra (T : Set α) : Prop :=
-  (∀ F ⊆ T, sSup F ∈ T) ∧ (∀ F ⊆ T, sInf F ∈ T) ∧ (∀ x ∈ T, orth x ∈ T) ∧
+  (∀ F ⊆ T, sSup F ∈ T) ∧ (∀ x ∈ T, orth x ∈ T) ∧
     ∀ x ∈ T, ∀ y ∈ T, ∀ z ∈ T, x ⊓ (y ⊔ z) = x ⊓ y ⊔ x ⊓ z
 
 /-- A *commensurable* part: one contained in a complete Boolean subalgebra. -/
@@ -65,19 +65,23 @@ include hT
 
 lemma sSup_mem {F : Set α} (h : F ⊆ T) : sSup F ∈ T := hT.1 F h
 
-lemma orth_mem {x : α} (hx : x ∈ T) : orth x ∈ T := hT.2.2.1 x hx
+lemma orth_mem {x : α} (hx : x ∈ T) : orth x ∈ T := hT.2.1 x hx
+
+lemma sInf_mem {F : Set α} (h : F ⊆ T) : sInf F ∈ T := by
+  rw [sInf_eq_orth_sSup]
+  exact hT.orth_mem (hT.sSup_mem (Set.image_subset_iff.2 fun x hx => hT.orth_mem (h hx)))
 
 lemma sup_mem {x y : α} (hx : x ∈ T) (hy : y ∈ T) : x ⊔ y ∈ T :=
   sSup_pair (a := x) (b := y) ▸ hT.sSup_mem (Set.insert_subset hx (Set.singleton_subset_iff.2 hy))
 
 lemma inf_mem {x y : α} (hx : x ∈ T) (hy : y ∈ T) : x ⊓ y ∈ T :=
-  sInf_pair (a := x) (b := y) ▸ hT.2.1 _ (Set.insert_subset hx (Set.singleton_subset_iff.2 hy))
+  sInf_pair (a := x) (b := y) ▸ hT.sInf_mem (Set.insert_subset hx (Set.singleton_subset_iff.2 hy))
 
 /-- In a complete Boolean subalgebra, the complement of `x` is `orth x`. -/
 lemma eq_orth {x y : α} (hx : x ∈ T) (hy : y ∈ T) (h1 : x ⊓ y = ⊥) (h2 : x ⊔ y = ⊤) :
     y = orth x := by
   have hc := hT.orth_mem hx
-  have d := hT.2.2.2
+  have d := hT.2.2
   calc y = y ⊓ (x ⊔ orth x) := by rw [sup_orth_self, inf_top_eq]
     _ = y ⊓ x ⊔ y ⊓ orth x := d y hy x hx _ hc
     _ = orth x ⊓ y := by rw [inf_comm y x, h1, bot_sup_eq, inf_comm]
@@ -95,7 +99,7 @@ lemma generated_mem {G : Set α} (hG : G ⊆ T) {x : α} (hx : Generated G x) : 
 
 /-- A commensurable part generates a Boolean subalgebra. -/
 lemma generatesBoolean {G : Set α} (hG : G ⊆ T) : GeneratesBoolean G :=
-  fun x y z hx hy hz => hT.2.2.2 x (hT.generated_mem hG hx) y (hT.generated_mem hG hy) z
+  fun x y z hx hy hz => hT.2.2 x (hT.generated_mem hG hx) y (hT.generated_mem hG hy) z
     (hT.generated_mem hG hz)
 
 end IsCompleteBooleanSubalgebra
@@ -103,27 +107,6 @@ end IsCompleteBooleanSubalgebra
 /-! ### Families of pairwise orthogonal elements -/
 
 variable {ι : Type*}
-
-/-- `e_J = ⨆_{i ∈ J} e i`. -/
-def partialSup (e : ι → α) (J : Set ι) : α := ⨆ i ∈ J, e i
-
-lemma partialSup_le_orth {e : ι → α} (hd : ∀ i j, i ≠ j → e i ≤ orth (e j)) {J K : Set ι}
-    (h : Disjoint J K) : partialSup e J ≤ orth (partialSup e K) :=
-  iSup₂_le fun i hi => le_orth_comm.1 (iSup₂_le fun j hj =>
-    hd j i fun hji => Set.disjoint_left.1 h hi (hji ▸ hj))
-
-omit [CompleteOrtholattice α] in
-lemma partialSup_union (e : ι → α) (J K : Set ι) :
-    partialSup e (J ∪ K) = partialSup e J ⊔ partialSup e K := iSup_union
-
-omit [CompleteOrtholattice α] in
-lemma partialSup_singleton (e : ι → α) (i : ι) : partialSup e {i} = e i := by
-  simp [partialSup]
-
-lemma partialSup_inter {e : ι → α} (hc : ∀ J, orth (partialSup e J) = partialSup e Jᶜ)
-    (J K : Set ι) : partialSup e (J ∩ K) = partialSup e J ⊓ partialSup e K := by
-  apply orth_injective
-  rw [hc, orth_inf, hc, hc, Set.compl_inter, partialSup_union]
 
 omit [CompleteOrtholattice α] in
 lemma partialSup_mem {e : ι → α} {T : Set α} (hT : ∀ F ⊆ T, sSup F ∈ T)
@@ -150,12 +133,9 @@ theorem isCompleteBooleanSubalgebra_range_partialSup {e : ι → α}
   have horth : ∀ x ∈ Set.range (partialSup e), orth x ∈ Set.range (partialSup e) := by
     rintro _ ⟨J, rfl⟩
     exact ⟨Jᶜ, (hc J).symm⟩
-  refine ⟨⟨hsSup, fun F hF => ?_, horth, ?_⟩, fun T hT hT' => ?_⟩
-  · rw [sInf_eq_orth_sSup]
-    exact horth _ (hsSup _ (by rintro _ ⟨x, hx, rfl⟩; exact horth x (hF hx)))
+  refine ⟨⟨hsSup, horth, ?_⟩, fun T hT hT' => ?_⟩
   · rintro _ ⟨J, rfl⟩ _ ⟨K, rfl⟩ _ ⟨L, rfl⟩
-    rw [← partialSup_union, ← partialSup_inter hc, ← partialSup_inter hc,
-      ← partialSup_inter hc, ← partialSup_union, Set.inter_union_distrib_left]
+    exact partialSup_distrib hc J K L
   · rintro _ ⟨J, rfl⟩
     exact partialSup_mem hT'.1 hT J
 
@@ -190,26 +170,6 @@ theorem partialSup_injective {e : ι → α} (hd : ∀ i j, i ≠ j → e i ≤ 
     exact hne i (eq_bot_of_le_orth_self h2)
   refine ⟨key, fun J K h => Set.ext fun i => ?_⟩
   rw [← key, ← key, h]
-
-/-- The family `(e i)` completed by `orth (⨆ i, e i)`, indexed by `Option ι`. -/
-def extendTop (e : ι → α) : Option ι → α := fun o => o.elim (orth (⨆ i, e i)) e
-
-lemma extendTop_orthogonal {e : ι → α} (hd : ∀ i j, i ≠ j → e i ≤ orth (e j)) :
-    ∀ i j, i ≠ j → extendTop e i ≤ orth (extendTop e j) := by
-  rintro (_ | i) (_ | j) hij
-  · exact absurd rfl hij
-  · exact orth_le_orth (le_iSup e j)
-  · exact (le_iSup e i).trans_eq (orth_orth _).symm
-  · exact hd i j fun h => hij (congrArg some h)
-
-lemma iSup_extendTop (e : ι → α) : ⨆ o, extendTop e o = ⊤ := by
-  rw [iSup_option]
-  exact sup_comm _ (⨆ i, e i) ▸ sup_orth_self _
-
-lemma partialSup_extendTop (e : ι → α) (J : Set (Option ι)) :
-    partialSup (extendTop e) J =
-      (⨆ (_ : none ∈ J), orth (⨆ i, e i)) ⊔ partialSup e (some ⁻¹' J) :=
-  iSup_option _
 
 /-- **Commensurability of an orthogonal family.** For pairwise orthogonal `e i`, the family
 completed by `orth (⨆ i, e i)` is commensurable if and only if

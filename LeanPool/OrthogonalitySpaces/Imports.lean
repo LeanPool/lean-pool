@@ -12,6 +12,7 @@ public import LeanPool.OrthogonalitySpaces.Commensurable
 public import LeanPool.OrthogonalitySpaces.Examples
 public import LeanPool.OrthogonalitySpaces.Ortholattice
 public import LeanPool.OrthogonalitySpaces.Orthomodular
+public import LeanPool.OrthogonalitySpaces.PartialSuprema
 public import LeanPool.OrthogonalitySpaces.Representation
 public import LeanPool.OrthogonalitySpaces.Submission
 public import LeanPool.OrthogonalitySpaces.Transposes

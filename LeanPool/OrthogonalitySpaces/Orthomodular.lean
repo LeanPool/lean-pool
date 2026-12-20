@@ -12,7 +12,7 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Set.Finite.Range
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.TFAE
-public import LeanPool.OrthogonalitySpaces.Ortholattice
+public import LeanPool.OrthogonalitySpaces.PartialSuprema
 
 /-!
 # Equivalent forms of the orthomodular law
@@ -89,9 +89,16 @@ variable {e}
 variable (hc : ∀ s : Finset ι, orth (s.sup e) = sᶜ.sup e)
 include hc
 
+private lemma orth_partialSup_of_finset (J : Set ι) :
+    orth (partialSup e J) = partialSup e Jᶜ := by
+  classical
+  let s := Finset.univ.filter (· ∈ J)
+  have hJ : (s : Set ι) = J := by simp [s]
+  simpa only [← partialSup_coe_finset, Finset.coe_compl, hJ] using hc s
+
 lemma finsetSup_inter (s t : Finset ι) : (s ∩ t).sup e = s.sup e ⊓ t.sup e := by
-  apply orth_injective
-  rw [hc, orth_inf, hc, hc, Finset.compl_inter, Finset.sup_union]
+  simpa only [← Finset.coe_inter, partialSup_coe_finset] using
+    partialSup_inter (orth_partialSup_of_finset hc) (↑s : Set ι) (↑t : Set ι)
 
 lemma mem_partialSups_of_generated {G : Set α} (hG : G ⊆ partialSups e) {x : α}
     (hx : Generated G x) : x ∈ partialSups e := by
@@ -117,8 +124,8 @@ lemma generatesBoolean_of_subset_partialSups {G : Set α} (hG : G ⊆ partialSup
   obtain ⟨s, rfl⟩ := mem_partialSups_of_generated hc hG hx
   obtain ⟨t, rfl⟩ := mem_partialSups_of_generated hc hG hy
   obtain ⟨u, rfl⟩ := mem_partialSups_of_generated hc hG hz
-  rw [← Finset.sup_union, ← finsetSup_inter hc, ← finsetSup_inter hc, ← finsetSup_inter hc,
-    ← Finset.sup_union, Finset.inter_union_distrib_left]
+  simpa only [partialSup_coe_finset] using
+    partialSup_distrib (orth_partialSup_of_finset hc) (↑s : Set ι) (↑t : Set ι) (↑u : Set ι)
 
 /-- The partial suprema form a set of `2 ^ n` elements, `n` the number of non-zero members. -/
 lemma ncard_partialSups :
@@ -276,28 +283,11 @@ end Pair
 lemma generatesBoolean_range_of_isOrthomodular (hOM : IsOrthomodular α) {n : ℕ} (a : Fin n → α)
     (ha : ∀ i j, i ≠ j → a i ≤ orth (a j)) : GeneratesBoolean (Set.range a) := by
   classical
-  let e : Option (Fin n) → α := fun o => o.elim (orth (Finset.univ.sup a)) a
-  have hdisj : ∀ i j, i ≠ j → e i ≤ orth (e j) := by
-    rintro (_ | i) (_ | j) hij
-    · exact absurd rfl hij
-    · exact orth_le_orth (Finset.le_sup (f := a) (Finset.mem_univ j))
-    · exact (Finset.le_sup (f := a) (Finset.mem_univ i)).trans_eq (orth_orth _).symm
-    · exact ha i j fun h => hij (congrArg some h)
-  have hst : ∀ s t : Finset (Option (Fin n)), Disjoint s t → s.sup e ≤ orth (t.sup e) :=
-    fun s t hst => Finset.sup_le fun i hi => le_orth_comm.1 <| Finset.sup_le fun j hj =>
-      le_orth_comm.1 (hdisj i j fun h => Finset.disjoint_left.1 hst hi (h ▸ hj))
-  have htop : (Finset.univ : Finset (Option (Fin n))).sup e = ⊤ := by
-    refine top_unique ?_
-    rw [← sup_orth_self (Finset.univ.sup a), sup_comm]
-    refine sup_le (Finset.le_sup (f := e) (Finset.mem_univ none)) (Finset.sup_le fun i _ => ?_)
-    exact Finset.le_sup (f := e) (Finset.mem_univ (some i))
-  have hc : ∀ s : Finset (Option (Fin n)), orth (s.sup e) = sᶜ.sup e := fun s => by
-    have hxy := hst s sᶜ disjoint_compl_right
-    have hsup : s.sup e ⊔ sᶜ.sup e = ⊤ := by
-      rw [← Finset.sup_union, Finset.union_compl, htop]
-    have h1 := hOM _ _ hxy
-    rw [← orth_sup, hsup, orth_top, sup_bot_eq] at h1
-    rw [h1, orth_orth]
+  have hc : ∀ s : Finset (Option (Fin n)), orth (s.sup (extendTop a)) = sᶜ.sup (extendTop a) := by
+    intro s
+    simpa only [← Finset.coe_compl, partialSup_coe_finset] using
+      orth_partialSup_eq_partialSup_compl hOM (extendTop_orthogonal ha) (iSup_extendTop a)
+        (s : Set (Option (Fin n)))
   refine generatesBoolean_of_subset_partialSups hc ?_
   rintro _ ⟨i, rfl⟩
   exact ⟨{some i}, Finset.sup_singleton⟩
