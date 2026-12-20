@@ -32,4 +32,9 @@ public import LeanPool.KleinGordonDerivation.Core.KleinGordon022Integrated
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon023Calibration
 public import LeanPool.KleinGordonDerivation.Core.KleinGordonDefinitions
 public import LeanPool.KleinGordonDerivation.KGBridge
+public import LeanPool.KleinGordonDerivation.Localization.C19CombesThomas
+public import LeanPool.KleinGordonDerivation.Localization.C19IntegratedTail
+public import LeanPool.KleinGordonDerivation.Localization.C19NonlinearTail
+public import LeanPool.KleinGordonDerivation.Localization.C19RotatingCoreCertificate
+public import LeanPool.KleinGordonDerivation.Localization.C19RotatingSector
 public import LeanPool.KleinGordonDerivation.Submission
