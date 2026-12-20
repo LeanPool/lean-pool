@@ -8,6 +8,7 @@ module
 public import LeanPool.CategoryTheoryToolkit.AdjunctionIdempotent
 public import LeanPool.CategoryTheoryToolkit.RepResFunctor
 public import LeanPool.CategoryTheoryToolkit.SemiCartesianSquare
+public import LeanPool.CategoryTheoryToolkit.SubobjectMapFullyFaithful
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -78,4 +79,28 @@ public theorem problem_isSemiCartesian_iff_exists_factorisation.{v, u} :
             CategoryTheory.IsPullback.{v, u} α' v₀ v₁ β₂ ∧
               Eq.{v + 1} (CategoryTheory.CategoryStruct.comp.{v, u} u₀ v₀) α₂ ∧
                 Eq.{v + 1} (CategoryTheory.CategoryStruct.comp.{v, u} u₁ v₁) β₁ :=
+  sorry
+
+public theorem problem_faithful_of_injective_subobjectMap.{v₁, v₂, u₁, u₂} :
+    ∀ {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂}
+      [CategoryTheory.Category.{v₂, u₂} D] [CategoryTheory.Limits.HasFiniteLimits.{v₁, u₁} C]
+      (F : CategoryTheory.Functor.{v₁, v₂, u₁, u₂} C D)
+      [CategoryTheory.Limits.PreservesFiniteLimits.{v₁, v₂, u₁, u₂} F],
+      (∀ (X : C), Function.Injective (F.subobjectMap X)) → F.Faithful :=
+  sorry
+
+public theorem problem_reflectsIsomorphisms_of_injective_subobjectMap.{v₁, v₂, u₁, u₂} :
+    ∀ {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂}
+      [CategoryTheory.Category.{v₂, u₂} D] [CategoryTheory.Limits.HasFiniteLimits.{v₁, u₁} C]
+      (F : CategoryTheory.Functor.{v₁, v₂, u₁, u₂} C D)
+      [CategoryTheory.Limits.PreservesFiniteLimits.{v₁, v₂, u₁, u₂} F],
+      (∀ (X : C), Function.Injective (F.subobjectMap X)) → F.ReflectsIsomorphisms :=
+  sorry
+
+public theorem problem_full_of_bijective_subobjectMap.{v₁, v₂, u₁, u₂} :
+    ∀ {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂}
+      [CategoryTheory.Category.{v₂, u₂} D] [CategoryTheory.Limits.HasFiniteLimits.{v₁, u₁} C]
+      (F : CategoryTheory.Functor.{v₁, v₂, u₁, u₂} C D)
+      [CategoryTheory.Limits.PreservesFiniteLimits.{v₁, v₂, u₁, u₂} F],
+      (∀ (X : C), Function.Bijective (F.subobjectMap X)) → F.Full :=
   sorry
