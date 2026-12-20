@@ -9,7 +9,6 @@ public import Aesop.BuiltinRules
 public import Mathlib.Algebra.GroupWithZero.Nat
 public import Mathlib.Tactic.ToDual
 import Mathlib.Algebra.Order.BigOperators.Group.List
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Measurability.Init
