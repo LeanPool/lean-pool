@@ -15,8 +15,10 @@ summary: >-
   the weak-amplitude limit. Volume-weighted convergence tolerates
   an isolated spike. Alternating lattice data obstruct convergence to a common sampled
   reference.
-  Adds exact rotating orthogonal nonlinear evolution and conditional exponential
-  matter-tail bounds for finite linear exteriors and for spatially varying chi.
+  The linear result bounds decay away from a nonempty finite source cover.
+  The nonlinear results use a fixed matter polarization plane, a fixed perpendicular
+  substrate axis and a common harmonic phase across sites on each layer. Under the
+  stated recovery and amplitude bounds they quantify decay outside a nonempty finite core.
 branch: mathematical physics
 entry_module: LeanPool.KleinGordonDerivation
 authors:
@@ -87,41 +89,48 @@ main_results:
     within that horizon.
 - declaration: KleinGordonFormal.Localization.native_exterior_decay_in_cells
   informal: >-
-    For a finite exterior patch of the linear transverse C19 update at step 1/19, a harmonic
-    gain above 1/2 gives an explicit pointwise exponential bound from the prescribed
-    boundary-source norm. The distance is the Chebyshev distance to a finite set covering
-    that source.
+    On a finite exterior patch, assume the linear transverse C19 recurrence at step 1/19
+    with harmonic gain above 1/2. Let S be a nonempty finite set covering every site in
+    the patch where the boundary source is nonzero. The pointwise amplitude is bounded
+    by the boundary-source norm times an explicit factor that decays exponentially with
+    Chebyshev distance to S.
   source_ref: >-
-    Applies the discrete Combes-Thomas estimate formalized in Lean Pool by Michel Hua; the
-    weighted estimate originates with Jean-Michel Combes and Lawrence Thomas
-    (doi:10.1007/BF01646473).
+    The proof applies Michel Hua's discrete estimate for a forced equation on a finite
+    weighted graph (LeanPool.DiscreteCombesThomas.abs_le_of_combesThomas), with the C19
+    boundary source as the forcing. The exponential-weight method comes from the 1973
+    continuum paper by Jean-Michel Combes and Lawrence Thomas (doi:10.1007/BF01646473).
 - declaration: KleinGordonFormal.Localization.Rotating.harmonic_native_update
   informal: >-
-    For an orthogonal rotating matter field and a static substrate, the nonlinear matter and
-    substrate amplitude equations imply the exact full centered C19 update on three
-    consecutive harmonic layers. The underlying variation is checked for arbitrary full-cell
-    tests.
+    Matter rotates in a fixed polarization plane (the second complex component).
+    The static substrate lies on a fixed perpendicular axis (the real part of the
+    first component). All sites share the same harmonic phase on each time layer.
+    In this sector the matter and substrate amplitude equations imply the full
+    centered C19 update on three consecutive layers. The variation is checked
+    against arbitrary full-cell tests.
   source_ref: >-
     Uses the existing reciprocal C19 action and coefficient definitions in this project.
 - declaration: KleinGordonFormal.Localization.Rotating.native_rotating_nonlinear_tail
   informal: >-
-    For three consecutive harmonic layers satisfying the full native step at h = 1/19, a
-    phase multiplier at most 317, nonnegative bounded weighted matter, chi at least 9, and
-    chi squared at least 336 outside a specified finite set imply an exponential matter bound
-    with factor 12/17 per Chebyshev distance step. The substrate is not assumed flat; the
-    theorem does not assert existence or stability of a core.
+    Assume three consecutive layers satisfy the native update at step 1/19 with a fixed
+    matter polarization plane, a fixed perpendicular substrate axis and a harmonic phase
+    shared by all sites on each layer. Let p be the nonnegative matter amplitude and r
+    the static substrate amplitude, which may vary by site. Assume 722 times (1 - cos Omega)
+    is at most 317, r is at least 9 and r times p is at most M everywhere, and r squared
+    is at least 336 outside a nonempty finite core S. At Chebyshev distance at least n
+    from S, p is at most (M/9) times (12/17)^n. Core existence and stability remain open.
   source_ref: >-
-    Direct weighted neighbor contraction from the nonlinear C19 update. Only distance lemmas
-    are reused from the finite exterior module; this result is not an application of Hua's
-    resolvent estimate.
+    Direct weighted neighbor contraction from the nonlinear C19 update. The proof reuses
+    distance lemmas from the finite exterior module and does not apply Hua's estimate.
 - declaration: KleinGordonFormal.Localization.Rotating.native_rotating_integrated_tail
   informal: >-
-    Under the same rotating-update hypotheses the matter amplitude p is absolutely and
-    square summable on the infinite lattice. Retaining all sites within n Chebyshev steps
-    of the finite core S omits at most 6859 times the cardinality of S times (M/9)^2
-    times (12/17)^(n+1) in the sum of p squared, where M bounds the weighted amplitude.
-    The retained sums converge to the full sum. This concerns truncating a given profile,
-    without estimating boundary effects in a separate finite-domain simulation.
+    Assume the same three-layer update and bounds as in native_rotating_nonlinear_tail,
+    with a fixed matter polarization plane, a fixed perpendicular substrate axis and
+    a harmonic phase shared by all sites on each layer. The matter amplitude p is
+    absolutely and square summable on the infinite lattice. Retaining all sites within
+    n Chebyshev steps of the nonempty finite core S omits at most 6859 times the
+    cardinality of S times (M/9)^2 times (12/17)^(n+1) in the sum of p squared.
+    The retained sums converge to the full sum. This bounds truncation of a given
+    profile and does not estimate boundary effects in a separate finite-domain simulation.
   source_ref: >-
     Derived here from the pointwise nonlinear tail by comparison with translated products
     of three summable geometric series.
