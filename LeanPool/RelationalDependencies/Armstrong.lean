@@ -8,6 +8,7 @@ module
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Finset.Lattice.Basic
+public import Mathlib.Data.Finset.Lattice.Lemmas
 public import Mathlib.Data.Set.Insert
 public import Mathlib.Tactic.Common
 
