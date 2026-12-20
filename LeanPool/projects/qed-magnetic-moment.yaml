@@ -36,23 +36,34 @@ main_declarations:
 - QED.Graded.isSpinFormFactorPair_lszFive_lepton_pauli_limit
 main_results:
 - declaration: QED.WickModel.lszAmplitude_pauli_landeFactor_limit
-  informal: With positive electron mass, nonzero charge and the stated regulator and profile conditions,
-    the one-loop on-shell Wick model gives the Pauli limit α/(2π) and the response and wave-packet
-    Landé limits 2(1 + α/(2π)), where α = e²/(4π).
+  informal: With positive electron mass, nonzero charge, Pauli–Villars regulators, and a smooth
+    compactly supported profile nonzero somewhere on the nonnegative axis, the one-loop on-shell
+    Wick model gives the Pauli limit α/(2π) and the response and wave-packet Landé limits
+    2(1 + α/(2π)), where α = e²/(4π).
 - declaration: QED.TwoLoop.isFormFactorPair_vertexOrderFive_pauli_limit
-  informal: The order-e⁵ one-particle-irreducible vertex has a normalized Pauli limit equal to the exact
-    mass-independent two-loop coefficient 197/144 + π²/12 − (π²/2) log 2 + (3/4) ζ(3).
-    At fixed regulators the positive spacelike momentum transfer tends to zero first.
+  informal: For positive electron mass and nonzero charge, in the Pauli–Villars model at
+    positive-energy on-shell momenta, the normalized Pauli component 16π⁴F₂/e⁴ of the
+    order-e⁵ one-particle-irreducible vertex tends to
+    197/144 + π²/12 − (π²/2) log 2 + (3/4) ζ(3).
+    The vertex is formed by taking ε to zero from above at fixed momenta, regulators and
+    counterterms. Next the positive spacelike momentum-transfer square tends to zero at fixed
+    regulators and counterterms. The photon regulators are then removed jointly, followed by
+    the limit of infinite regulator-fermion masses.
 - declaration: QED.TwoLoop.jointEnergyFirstIntegrable_vertexOrderFive
   informal: With positive ε and the Pauli–Villars cancellation identities, every contraction contributing
     to the order-e⁵ one-particle-irreducible vertex is jointly energy-first integrable at
     momentum-conserving external momenta.
 - declaration: QED.Lepton.isFormFactorPair_vertexOrderFive_lepton_pauli_limit
-  informal: For finitely many heavier charged lepton flavours, the order-e⁵ vertex adds a sum of mass-dependent
-    vacuum-polarization contributions to the electron-only coefficient in the same order of limits.
+  informal: For finitely many heavier charged lepton flavours, with Pauli–Villars conditions
+    for every flavour, the normalized Pauli limit 16π⁴F₂/e⁴ adds a sum of mass-dependent
+    vacuum-polarization contributions to the electron-only coefficient. The same order of
+    vertex and regulator limits applies at positive-energy on-shell momenta.
 - declaration: QED.Graded.isSpinFormFactorPair_lszFive_lepton_pauli_limit
-  informal: In the graded on-shell model, renormalized counterterms and the order-e⁵ LSZ amplitude exist.
-    The spin form factor tends to the two-loop coefficient including the heavy-lepton contributions.
+  informal: For positive electron mass, nonzero charge and finitely many heavier lepton
+    flavours, under the per-flavour Pauli–Villars conditions, the graded on-shell model
+    has renormalized counterterms and an order-e⁵ LSZ amplitude at sufficiently small positive
+    spacelike transfer between positive-energy on-shell momenta. Its normalized Pauli
+    component 16π⁴F₂/e⁴ tends to the two-loop coefficient including the heavy-lepton contributions.
 tags:
 - quantum-electrodynamics
 - perturbation-theory
