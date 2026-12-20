@@ -56,13 +56,13 @@ theorem isAlgebraic_exp_sum_ratCast_mul {ι : Type*} [Fintype ι] (q : ι → �
 /-- A sum over a subtype is the sum of the extension by zero. -/
 theorem sum_dite_mul {α : Type*} [Fintype α] (p : α → Prop) [DecidablePred p]
     (g : {a // p a} → ℂ) (F : α → ℂ) :
-    ∑ a, (if h : p a then g ⟨a, h⟩ else 0) * F a = ∑ b : {a // p a}, g b * F b.1 := by
+    ∑ a, (if h : p a then g ⟨a, h⟩ else 0) * F a = ∑ b : {a // p a}, g b * F b.val := by
   rw [← Fintype.sum_subtype_add_sum_subtype p (fun a => (if h : p a then g ⟨a, h⟩ else 0) * F a)]
-  have h2 : ∑ b : {a // ¬p a}, (if h : p b.1 then g ⟨b.1, h⟩ else 0) * F b.1 = 0 :=
-    Finset.sum_eq_zero fun b _ => by simp [b.2]
+  have h2 : ∑ b : {a // ¬p a}, (if h : p b.val then g ⟨b.val, h⟩ else 0) * F b.val = 0 :=
+    Finset.sum_eq_zero fun b _ => by simp [b.property]
   rw [h2, add_zero]
   refine Finset.sum_congr rfl fun b _ => ?_
-  simp [b.2]
+  simp [b.property]
 
 /-- A linear form on `ℂ^N` is determined by its values on the standard basis. -/
 theorem linearMap_apply_eq_sum {N : Type*} [Fintype N] [DecidableEq N] (f : (N → ℂ) →ₗ[ℂ] ℂ)
@@ -142,9 +142,9 @@ theorem baker_number_field_basis (K : IntermediateField ℚ ℂ) {ι : Type*} [F
   let N := {σ : K →ₐ[ℚ] ℂ // lam σ ≠ 0}
   let eι := Fintype.equivFin ι
   -- `x_i = (σ β_i)_{σ ∈ N}`: algebraic and `ℚ`-independent
-  let x : Fin (Fintype.card ι) → N → ℂ := fun i ν => ν.1 (β (eι.symm i))
+  let x : Fin (Fintype.card ι) → N → ℂ := fun i ν => ν.val (β (eι.symm i))
   have hxalg : ∀ i ν, IsAlgebraic ℚ (x i ν) := fun i ν =>
-    (Algebra.IsAlgebraic.isAlgebraic (β (eι.symm i))).algHom ν.1
+    (Algebra.IsAlgebraic.isAlgebraic (β (eι.symm i))).algHom ν.val
   have hxind : LinearIndependent ℚ x := by
     rw [Fintype.linearIndependent_iff]
     intro g hg
@@ -156,7 +156,7 @@ theorem baker_number_field_basis (K : IntermediateField ℚ ℂ) {ι : Type*} [F
     rw [map_eq_zero σ₁] at h2
     exact Fintype.linearIndependent_iff.1 (β.linearIndependent.comp eι.symm eι.symm.injective) g h2
   -- `y_j = (σ(β_j) λ_σ)_{σ ∈ N}`: they span `ℂ^N`
-  let Y : ι → N → ℂ := fun j ν => ν.1 (β j) * lam ν.1
+  let Y : ι → N → ℂ := fun j ν => ν.val (β j) * lam ν.val
   have hspan : Submodule.span ℂ (Set.range Y) = ⊤ := by
     by_contra hne'
     obtain ⟨f, hf0, hfle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hne')
@@ -166,16 +166,16 @@ theorem baker_number_field_basis (K : IntermediateField ℚ ℂ) {ι : Type*} [F
     have hc : ∀ k, ∑ σ, c σ * σ (β k) = 0 := by
       intro k
       rw [← hfY k, linearMap_apply_eq_sum f (Y k)]
-      rw [sum_dite_mul (fun σ => lam σ ≠ 0) (fun ν : N => f (Pi.single ν 1) * lam ν.1)]
+      rw [sum_dite_mul (fun σ => lam σ ≠ 0) (fun ν : N => f (Pi.single ν 1) * lam ν.val)]
       refine Finset.sum_congr rfl fun ν _ => ?_
       ring
     have hc0 := eq_zero_of_forall_sum_coeff_embeddings_eq_zero K β c hc
     apply hf0
     refine (Pi.basisFun ℂ N).ext fun ν => ?_
-    have h1 := congr_fun hc0 ν.1
-    simp only [c, ν.2, ne_eq, not_false_eq_true, dite_true, Pi.zero_apply] at h1
+    have h1 := congr_fun hc0 ν.val
+    simp only [c, ν.property, ne_eq, not_false_eq_true, dite_true, Pi.zero_apply] at h1
     rw [Pi.basisFun_apply, LinearMap.zero_apply]
-    exact (mul_eq_zero.1 h1).resolve_right ν.2
+    exact (mul_eq_zero.1 h1).resolve_right ν.property
   -- extract a basis of `ℂ^N` from the `y_j`
   obtain ⟨κ, a, -, hsp, hli⟩ := exists_linearIndependent' ℂ Y
   let bκ : Basis κ ℂ (N → ℂ) := Basis.mk hli (by rw [hsp, hspan])
@@ -183,14 +183,14 @@ theorem baker_number_field_basis (K : IntermediateField ℚ ℂ) {ι : Type*} [F
   let y : N → N → ℂ := fun n => Y (a (eN n))
   have hy : LinearIndependent ℂ y := hli.comp eN eN.injective
   -- `x_i · y_j = Σ_k Tr(β_iβ_jβ_k) ℓ_k`, since `λ_σ = 0` off `N`
-  have hdot : ∀ i j : ι, ∑ ν : N, ν.1 (β i) * Y j ν =
+  have hdot : ∀ i j : ι, ∑ ν : N, ν.val (β i) * Y j ν =
       ∑ k, ((Algebra.trace ℚ K (β i * β j * β k) : ℚ) : ℂ) * ℓ k := by
     intro i j
-    have h1 : ∑ ν : N, ν.1 (β i) * Y j ν = ∑ σ, σ (β i) * (σ (β j) * lam σ) := by
+    have h1 : ∑ ν : N, ν.val (β i) * Y j ν = ∑ σ, σ (β i) * (σ (β j) * lam σ) := by
       rw [← Fintype.sum_subtype_add_sum_subtype (fun σ => lam σ ≠ 0)
         (fun σ => σ (β i) * (σ (β j) * lam σ))]
-      have h2 : ∑ ν : {σ // ¬(lam σ ≠ 0)}, ν.1 (β i) * (ν.1 (β j) * lam ν.1) = 0 :=
-        Finset.sum_eq_zero fun ν _ => by rw [not_not.1 ν.2, mul_zero, mul_zero]
+      have h2 : ∑ ν : {σ // ¬(lam σ ≠ 0)}, ν.val (β i) * (ν.val (β j) * lam ν.val) = 0 :=
+        Finset.sum_eq_zero fun ν _ => by rw [not_not.1 ν.property, mul_zero, mul_zero]
       rw [h2, add_zero]
     rw [h1]
     simp only [lam, Finset.mul_sum]
@@ -202,7 +202,7 @@ theorem baker_number_field_basis (K : IntermediateField ℚ ℂ) {ι : Type*} [F
     ring
   have hexp : ∀ i j, IsAlgebraic ℚ (Complex.exp (∑ ν, x i ν * y j ν)) := by
     intro i j
-    change IsAlgebraic ℚ (Complex.exp (∑ ν : N, ν.1 (β (eι.symm i)) * Y (a (eN j)) ν))
+    change IsAlgebraic ℚ (Complex.exp (∑ ν : N, ν.val (β (eι.symm i)) * Y (a (eN j)) ν))
     rw [hdot]
     exact isAlgebraic_exp_sum_ratCast_mul _ ℓ hℓ
   have hcard := card_embeddings K β
