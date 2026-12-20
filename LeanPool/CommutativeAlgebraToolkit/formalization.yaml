@@ -27,6 +27,9 @@ project:
     g and h are linear maps with equal ranges from a projective semimodule P with an
     additive commutative group structure to a semimodule with an additive commutative
     monoid structure, four explicit block shears on P × P carry (g, 0) to (h, 0).
+    Over a local ring, a complex P₁ → P₂ → P₃ with P₂ finite and P₃ finite
+    free that is exact at the special fibre stays exact after tensoring with any module,
+    and splits at P₂ when P₂ is also free.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -40,6 +43,7 @@ classification:
   - 13A50
   - 20F05
   - 13C10
+  - 13H99
 sources:
 - title: Commutative algebra toolkit
   id: https://stacks.math.columbia.edu
@@ -82,6 +86,11 @@ related_formalizations:
   note: The declarations comp_fourStep and exists_equiv_of_range_eq adapt the calculation to
     projective modules over commutative rings. The four-shear result here permits semiring
     scalars and an additive commutative monoid codomain.
+- name: GrothendieckArchivesProofs local split exactness proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/0aaefab206e8362a95496e815842476e24ba5d04/Grothendieck/RingTheory/LocalSplitExact.lean
+  relationship: adapts
+  note: Source of the split exactness over a local ring, written with AI assistance; the
+    restatement for cochain complexes is left out.
 - name: Tau Ceti same-range stabilization
   id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/Module/Projective/Schanuel.lean#L66-L90
   relationship: builds-on
@@ -111,6 +120,8 @@ status:
   - declaration: Unimodular.map_neg_of_add
   - declaration: LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq
   - declaration: LinearMap.comp_fst_comp_prodShearSwap
+  - declaration: IsLocalRing.exact_lTensor_of_exact_lTensor_residueField
+  - declaration: IsLocalRing.exists_isCompl_of_exact_lTensor_residueField
 automation:
   methods:
   - method: other

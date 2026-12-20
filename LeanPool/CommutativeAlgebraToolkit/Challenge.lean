@@ -11,6 +11,7 @@ public import LeanPool.CommutativeAlgebraToolkit.HasseDerivXPowMul
 public import LeanPool.CommutativeAlgebraToolkit.InjectiveIffDivisible
 public import LeanPool.CommutativeAlgebraToolkit.IsNoetherianRingIffFinitePresentation
 public import LeanPool.CommutativeAlgebraToolkit.IsSimpleModuleTrace
+public import LeanPool.CommutativeAlgebraToolkit.LocalSplitExact
 public import LeanPool.CommutativeAlgebraToolkit.PolynomialIntegerValued
 public import LeanPool.CommutativeAlgebraToolkit.ProjectiveSameRange
 public import LeanPool.CommutativeAlgebraToolkit.UnimodularPresentation
@@ -166,4 +167,30 @@ public theorem problem_exists_comp_fst_comp_prodShearSwap_eq_of_range_eq.{u_1, u
         ∃ B C : P →ₗ[R] P,
           (g ∘ₗ LinearMap.fst R P P) ∘ₗ (LinearEquiv.prodShearSwap B C).toLinearMap =
             h ∘ₗ LinearMap.fst R P P :=
+  sorry
+
+public theorem problem_exact_lTensor_of_exact_lTensor_residueField.{u_1, u_2, u_3, u_4, u_5} :
+    ∀ {R : Type u_1} [CommRing R] {P₁ : Type u_2} {P₂ : Type u_3} {P₃ : Type u_4}
+      [AddCommGroup P₁] [Module R P₁] [AddCommGroup P₂] [Module R P₂] [AddCommGroup P₃]
+      [Module R P₃] (f : P₁ →ₗ[R] P₂) (g : P₂ →ₗ[R] P₃) [IsLocalRing R] [Module.Finite R P₂]
+      [Module.Finite R P₃] [Module.Free R P₃],
+      g ∘ₗ f = 0 →
+        Function.Exact (f.lTensor (IsLocalRing.ResidueField R))
+            (g.lTensor (IsLocalRing.ResidueField R)) →
+          ∀ (M : Type u_5) [AddCommGroup M] [Module R M],
+            Function.Exact (f.lTensor M) (g.lTensor M) :=
+  sorry
+
+public theorem problem_exists_isCompl_of_exact_lTensor_residueField.{u_1, u_2, u_3, u_4} :
+    ∀ {R : Type u_1} [CommRing R] {P₁ : Type u_2} {P₂ : Type u_3} {P₃ : Type u_4}
+      [AddCommGroup P₁] [Module R P₁] [AddCommGroup P₂] [Module R P₂] [AddCommGroup P₃]
+      [Module R P₃] (f : P₁ →ₗ[R] P₂) (g : P₂ →ₗ[R] P₃) [IsLocalRing R] [Module.Finite R P₂]
+      [Module.Finite R P₃] [Module.Free R P₃] [Module.Free R P₂],
+      g ∘ₗ f = 0 →
+        Function.Exact (f.lTensor (IsLocalRing.ResidueField R))
+            (g.lTensor (IsLocalRing.ResidueField R)) →
+          ∃ J : Submodule R P₂, IsCompl (LinearMap.range f) J ∧
+            Module.Free R (LinearMap.range f) ∧ Module.Free R J ∧
+            (∃ s : LinearMap.range f →ₗ[R] P₁, f.rangeRestrict ∘ₗ s = LinearMap.id) ∧
+            ∃ r : P₃ →ₗ[R] J, r ∘ₗ g.domRestrict J = LinearMap.id :=
   sorry
