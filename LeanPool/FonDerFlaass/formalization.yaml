@@ -31,7 +31,7 @@ status:
   sorry_in_definitions: 0
   main_results:
   - declaration: FonDerFlaassV2.fdf_exact_all_N
-  - declaration: FonDerFlaassV2.turan34_exact_sharp_all_N
+  - declaration: FonDerFlaassV2.balanced_complement_card
   - declaration: FonDerFlaassV2.balanced_representation_of_multipartite_extremizer
 automation:
   methods:

@@ -27,7 +27,7 @@ provenance_evidence: >-
   formalization and auditing under Haozun Huang's direction.
 main_declarations:
 - FonDerFlaassV2.fdf_exact_all_N
-- FonDerFlaassV2.turan34_exact_sharp_all_N
+- FonDerFlaassV2.balanced_complement_card
 - FonDerFlaassV2.balanced_representation_of_multipartite_extremizer
 main_results:
 - declaration: FonDerFlaassV2.fdf_exact_all_N
@@ -35,7 +35,7 @@ main_results:
     At every order, an oriented graph without an induced directed four-cycle satisfies
     the exact doubled upper bound on the number of selected triples.
   source_ref: Exact bound at every order
-- declaration: FonDerFlaassV2.turan34_exact_sharp_all_N
+- declaration: FonDerFlaassV2.balanced_complement_card
   informal: A balanced cyclic tripartite orientation attains the complementary bound at every order.
   source_ref: Attainment and blow-up optimality
 - declaration: FonDerFlaassV2.balanced_representation_of_multipartite_extremizer

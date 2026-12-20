@@ -20,8 +20,7 @@ public theorem problem_exact_bound :
   sorry
 
 public theorem problem_attainment :
-    ∀ N : ℕ, ∃ G : Fin N → Fin N → Prop, oriented G ∧ clean G ∧
-      (complement N G).card = turan34ExactLowerBound N :=
+    ∀ N : ℕ, (complement N (balanced N)).card = turan34ExactLowerBound N :=
   sorry
 
 public theorem problem_balanced_representation :

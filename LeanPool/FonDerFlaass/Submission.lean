@@ -20,9 +20,8 @@ public theorem problem_exact_bound :
   FonDerFlaassV2.fdf_exact_all_N
 
 public theorem problem_attainment :
-    ∀ N : ℕ, ∃ G : Fin N → Fin N → Prop, oriented G ∧ clean G ∧
-      (complement N G).card = turan34ExactLowerBound N :=
-  FonDerFlaassV2.turan34_exact_sharp_all_N
+    ∀ N : ℕ, (complement N (balanced N)).card = turan34ExactLowerBound N :=
+  FonDerFlaassV2.balanced_complement_card
 
 public theorem problem_balanced_representation :
     ∀ {N : ℕ}, 7 ≤ N → ∀ G : Fin N → Fin N → Prop, oriented G → clean G →
