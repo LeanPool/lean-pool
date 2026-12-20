@@ -7124,10 +7124,151 @@ def selectPage (q : ℕ) : List (List PatternKey) :=
     (if q < 942 then readPage910 else (if q < 958 then readPage942 else readPage958)) else (if q
     < 1007 then readPage975 else (if q < 1023 then readPage1007 else readPage1023)))))) q
 
+private theorem selectPageRange0 :
+    (List.range' 0 64).map selectPage =
+      pagesFrom0000.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange64 :
+    (List.range' 64 64).map selectPage =
+      pagesFrom2048.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange128 :
+    (List.range' 128 64).map selectPage =
+      pagesFrom4096.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange192 :
+    (List.range' 192 64).map selectPage =
+      pagesFrom6144.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange256 :
+    (List.range' 256 64).map selectPage =
+      pagesFrom8192.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange320 :
+    (List.range' 320 64).map selectPage =
+      pagesFrom10240.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange384 :
+    (List.range' 384 64).map selectPage =
+      pagesFrom12288.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange448 :
+    (List.range' 448 64).map selectPage =
+      pagesFrom14336.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange512 :
+    (List.range' 512 64).map selectPage =
+      pagesFrom16384.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange576 :
+    (List.range' 576 64).map selectPage =
+      pagesFrom18432.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange640 :
+    (List.range' 640 64).map selectPage =
+      pagesFrom20480.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange704 :
+    (List.range' 704 64).map selectPage =
+      pagesFrom22528.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange768 :
+    (List.range' 768 64).map selectPage =
+      pagesFrom24576.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange832 :
+    (List.range' 832 64).map selectPage =
+      pagesFrom26624.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange896 :
+    (List.range' 896 64).map selectPage =
+      pagesFrom28672.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange960 :
+    (List.range' 960 64).map selectPage =
+      pagesFrom30720.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
+private theorem selectPageRange1024 :
+    (List.range' 1024 16).map selectPage =
+      pagesFrom32768.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
+  checked_rfl
+
 theorem allPages :
     (List.range 1040).map selectPage =
       representativePages.toList.map (fun p => p.representatives.toList.map (fun r => r.keys)) := by
-  checked_rfl
+  have split0 : List.range' 0 1040 =
+      List.range' 0 64 ++ List.range' 64 976 :=
+    (List.range'_append_1 (s := 0) (m := 64) (n := 976)).symm
+  have split64 : List.range' 64 976 =
+      List.range' 64 64 ++ List.range' 128 912 :=
+    (List.range'_append_1 (s := 64) (m := 64) (n := 912)).symm
+  have split128 : List.range' 128 912 =
+      List.range' 128 64 ++ List.range' 192 848 :=
+    (List.range'_append_1 (s := 128) (m := 64) (n := 848)).symm
+  have split192 : List.range' 192 848 =
+      List.range' 192 64 ++ List.range' 256 784 :=
+    (List.range'_append_1 (s := 192) (m := 64) (n := 784)).symm
+  have split256 : List.range' 256 784 =
+      List.range' 256 64 ++ List.range' 320 720 :=
+    (List.range'_append_1 (s := 256) (m := 64) (n := 720)).symm
+  have split320 : List.range' 320 720 =
+      List.range' 320 64 ++ List.range' 384 656 :=
+    (List.range'_append_1 (s := 320) (m := 64) (n := 656)).symm
+  have split384 : List.range' 384 656 =
+      List.range' 384 64 ++ List.range' 448 592 :=
+    (List.range'_append_1 (s := 384) (m := 64) (n := 592)).symm
+  have split448 : List.range' 448 592 =
+      List.range' 448 64 ++ List.range' 512 528 :=
+    (List.range'_append_1 (s := 448) (m := 64) (n := 528)).symm
+  have split512 : List.range' 512 528 =
+      List.range' 512 64 ++ List.range' 576 464 :=
+    (List.range'_append_1 (s := 512) (m := 64) (n := 464)).symm
+  have split576 : List.range' 576 464 =
+      List.range' 576 64 ++ List.range' 640 400 :=
+    (List.range'_append_1 (s := 576) (m := 64) (n := 400)).symm
+  have split640 : List.range' 640 400 =
+      List.range' 640 64 ++ List.range' 704 336 :=
+    (List.range'_append_1 (s := 640) (m := 64) (n := 336)).symm
+  have split704 : List.range' 704 336 =
+      List.range' 704 64 ++ List.range' 768 272 :=
+    (List.range'_append_1 (s := 704) (m := 64) (n := 272)).symm
+  have split768 : List.range' 768 272 =
+      List.range' 768 64 ++ List.range' 832 208 :=
+    (List.range'_append_1 (s := 768) (m := 64) (n := 208)).symm
+  have split832 : List.range' 832 208 =
+      List.range' 832 64 ++ List.range' 896 144 :=
+    (List.range'_append_1 (s := 832) (m := 64) (n := 144)).symm
+  have split896 : List.range' 896 144 =
+      List.range' 896 64 ++ List.range' 960 80 :=
+    (List.range'_append_1 (s := 896) (m := 64) (n := 80)).symm
+  have split960 : List.range' 960 80 =
+      List.range' 960 64 ++ List.range' 1024 16 :=
+    (List.range'_append_1 (s := 960) (m := 64) (n := 16)).symm
+  simp only [List.range_eq_range', split0, split64, split128, split192, split256, split320,
+    split384, split448, split512, split576, split640, split704, split768, split832, split896,
+    split960, List.map_append, selectPageRange0, selectPageRange64, selectPageRange128,
+    selectPageRange192, selectPageRange256, selectPageRange320, selectPageRange384,
+    selectPageRange448, selectPageRange512, selectPageRange576, selectPageRange640,
+    selectPageRange704, selectPageRange768, selectPageRange832, selectPageRange896,
+    selectPageRange960, selectPageRange1024, representativePages, Array.toList_flatten,
+    List.map_cons, List.map_nil, List.flatten_cons, List.flatten_nil,
+    List.append_nil]
 
 /-- The serialized patterns appearing in the selected orbit. -/
 def orbitKeys (i : ℕ) : List PatternKey :=

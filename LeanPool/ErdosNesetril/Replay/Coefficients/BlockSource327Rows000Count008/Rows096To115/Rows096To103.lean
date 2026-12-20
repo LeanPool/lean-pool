@@ -7,6 +7,7 @@ Authors: Abhishek Methuku
 module
 
 meta import LeanPool.ErdosNesetril.Replay.KernelRfl
+meta import LeanPool.ErdosNesetril.Replay.MaterializeRows
 public import LeanPool.ErdosNesetril.Replay.RunCollect
 meta import LeanPool.ErdosNesetril.Replay.ReplayLiteral
 public import LeanPool.ErdosNesetril.Certificate.ReplayStagedMerge
@@ -533,9 +534,87 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-914834108475 -52 27039
     571 -51 22518477025705993;-2668036361253 -50 22518477025705986;-1404102066387 -51 22518477\
     025705985"
 
+open EN.Certificate.ReplayVerifiedBlock.Block327 (termSlice termSlice_append)
+
+private def rawRow96 : ReplayTerms :=
+  materializedPatternRows% (termSlice 96 1 (by decide))
+
+private theorem rawRow96_eq : termSlice 96 1 (by decide) = rawRow96 := by
+  checked_rfl
+
+private def rawRow97 : ReplayTerms :=
+  materializedPatternRows% (termSlice 97 1 (by decide))
+
+private theorem rawRow97_eq : termSlice 97 1 (by decide) = rawRow97 := by
+  checked_rfl
+
+private def rawRow98 : ReplayTerms :=
+  materializedPatternRows% (termSlice 98 1 (by decide))
+
+private theorem rawRow98_eq : termSlice 98 1 (by decide) = rawRow98 := by
+  checked_rfl
+
+private def rawRow99 : ReplayTerms :=
+  materializedPatternRows% (termSlice 99 1 (by decide))
+
+private theorem rawRow99_eq : termSlice 99 1 (by decide) = rawRow99 := by
+  checked_rfl
+
+private def rawRow100 : ReplayTerms :=
+  materializedPatternRows% (termSlice 100 1 (by decide))
+
+private theorem rawRow100_eq : termSlice 100 1 (by decide) = rawRow100 := by
+  checked_rfl
+
+private def rawRow101 : ReplayTerms :=
+  materializedPatternRows% (termSlice 101 1 (by decide))
+
+private theorem rawRow101_eq : termSlice 101 1 (by decide) = rawRow101 := by
+  checked_rfl
+
+private def rawRow102 : ReplayTerms :=
+  materializedPatternRows% (termSlice 102 1 (by decide))
+
+private theorem rawRow102_eq : termSlice 102 1 (by decide) = rawRow102 := by
+  checked_rfl
+
+private def rawRow103 : ReplayTerms :=
+  materializedPatternRows% (termSlice 103 1 (by decide))
+
+private theorem rawRow103_eq : termSlice 103 1 (by decide) = rawRow103 := by
+  checked_rfl
+
+private def rawInput : ReplayTerms :=
+  rawRow96 ++ rawRow97 ++ rawRow98 ++ rawRow99 ++ rawRow100 ++ rawRow101 ++ rawRow102 ++
+    rawRow103
+
+private theorem source_eq_raw : source = rawInput := by
+  unfold source rawInput
+  rw [termSlice_append 96 1 7 (by decide),
+    termSlice_append 97 1 6 (by decide),
+    termSlice_append 98 1 5 (by decide),
+    termSlice_append 99 1 4 (by decide),
+    termSlice_append 100 1 3 (by decide),
+    termSlice_append 101 1 2 (by decide),
+    termSlice_append 102 1 1 (by decide),
+    rawRow96_eq,
+    rawRow97_eq,
+    rawRow98_eq,
+    rawRow99_eq,
+    rawRow100_eq,
+    rawRow101_eq,
+    rawRow102_eq,
+    rawRow103_eq]
+  simp only [List.append_assoc]
+
+private theorem collect_raw_eq :
+    RunCollect.replayCollect (fun p q => replayPatternDescending q p) rawInput = rows := by
+  checked_rfl
+
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p) source =
     rows := by
-  checked_eq
+  exact (congrArg (RunCollect.replayCollect (fun p q => replayPatternDescending q p))
+    source_eq_raw).trans collect_raw_eq
 
 theorem checked : ReplayCoefficientsEq source rows :=
   RunCollect.replayCoefficientsEq_collect _ source rows rowsMatch

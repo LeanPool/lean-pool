@@ -40,6 +40,8 @@ namespace EN.Certificate.ReplayFlagActions.Block111
 
 open EN.Certificate.ReplayGluingRows.Block111
 
+theorem flagsSize : block.flags.size = 152 := by decide +kernel
+
 /-- The stored relabeling for action 0 on the root vertices. -/
 def action0Witness : ReplayPermutation :=
   ⟨#[1, 2, 3, 0], #[3, 0, 1, 2]⟩
@@ -64,63 +66,73 @@ abbrev action0Check (i : Fin block.flags.size) : Prop :=
     (flagsPresent (replayFinImage action0Images i)) = true
 
 theorem action0Part0 (i : Fin (indexSliceWidth 152 (0 : Fin ((152 + 15) / 16)))) :
-    action0Check (indexFromSlice (0 : Fin ((152 + 15) / 16)) i) := by
+    action0Check ((indexFromSlice (0 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (0 : Fin ((152 + 15) / 16))),
-      action0Check (indexFromSlice (0 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action0Check ((indexFromSlice (0 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action0Part1 (i : Fin (indexSliceWidth 152 (1 : Fin ((152 + 15) / 16)))) :
-    action0Check (indexFromSlice (1 : Fin ((152 + 15) / 16)) i) := by
+    action0Check ((indexFromSlice (1 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (1 : Fin ((152 + 15) / 16))),
-      action0Check (indexFromSlice (1 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action0Check ((indexFromSlice (1 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action0Part2 (i : Fin (indexSliceWidth 152 (2 : Fin ((152 + 15) / 16)))) :
-    action0Check (indexFromSlice (2 : Fin ((152 + 15) / 16)) i) := by
+    action0Check ((indexFromSlice (2 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (2 : Fin ((152 + 15) / 16))),
-      action0Check (indexFromSlice (2 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action0Check ((indexFromSlice (2 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action0Part3 (i : Fin (indexSliceWidth 152 (3 : Fin ((152 + 15) / 16)))) :
-    action0Check (indexFromSlice (3 : Fin ((152 + 15) / 16)) i) := by
+    action0Check ((indexFromSlice (3 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (3 : Fin ((152 + 15) / 16))),
-      action0Check (indexFromSlice (3 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action0Check ((indexFromSlice (3 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action0Part4 (i : Fin (indexSliceWidth 152 (4 : Fin ((152 + 15) / 16)))) :
-    action0Check (indexFromSlice (4 : Fin ((152 + 15) / 16)) i) := by
+    action0Check ((indexFromSlice (4 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (4 : Fin ((152 + 15) / 16))),
-      action0Check (indexFromSlice (4 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action0Check ((indexFromSlice (4 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action0Part5 (i : Fin (indexSliceWidth 152 (5 : Fin ((152 + 15) / 16)))) :
-    action0Check (indexFromSlice (5 : Fin ((152 + 15) / 16)) i) := by
+    action0Check ((indexFromSlice (5 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (5 : Fin ((152 + 15) / 16))),
-      action0Check (indexFromSlice (5 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action0Check ((indexFromSlice (5 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action0Part6 (i : Fin (indexSliceWidth 152 (6 : Fin ((152 + 15) / 16)))) :
-    action0Check (indexFromSlice (6 : Fin ((152 + 15) / 16)) i) := by
+    action0Check ((indexFromSlice (6 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (6 : Fin ((152 + 15) / 16))),
-      action0Check (indexFromSlice (6 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action0Check ((indexFromSlice (6 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action0Part7 (i : Fin (indexSliceWidth 152 (7 : Fin ((152 + 15) / 16)))) :
-    action0Check (indexFromSlice (7 : Fin ((152 + 15) / 16)) i) := by
+    action0Check ((indexFromSlice (7 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (7 : Fin ((152 + 15) / 16))),
-      action0Check (indexFromSlice (7 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action0Check ((indexFromSlice (7 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action0Part8 (i : Fin (indexSliceWidth 152 (8 : Fin ((152 + 15) / 16)))) :
-    action0Check (indexFromSlice (8 : Fin ((152 + 15) / 16)) i) := by
+    action0Check ((indexFromSlice (8 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (8 : Fin ((152 + 15) / 16))),
-      action0Check (indexFromSlice (8 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action0Check ((indexFromSlice (8 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action0Part9 (i : Fin (indexSliceWidth 152 (9 : Fin ((152 + 15) / 16)))) :
-    action0Check (indexFromSlice (9 : Fin ((152 + 15) / 16)) i) := by
+    action0Check ((indexFromSlice (9 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (9 : Fin ((152 + 15) / 16))),
-      action0Check (indexFromSlice (9 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action0Check ((indexFromSlice (9 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 /-- The checked permutation and flag-image data for action 0. -/
@@ -130,20 +142,22 @@ def action0 : VerifiedFlagAction block root flagsPresent where
   adj := by decide +kernel
   images := action0Images
   valid := by
-    change ∀ i : Fin 152, action0Check i
-    apply forallFin_of_slices
+    have all : ∀ i : Fin 152, action0Check (i.cast flagsSize.symm) := by
+      apply forallFin_of_slices
+      intro i
+      fin_cases i
+      · exact action0Part0
+      · exact action0Part1
+      · exact action0Part2
+      · exact action0Part3
+      · exact action0Part4
+      · exact action0Part5
+      · exact action0Part6
+      · exact action0Part7
+      · exact action0Part8
+      · exact action0Part9
     intro i
-    fin_cases i
-    · exact action0Part0
-    · exact action0Part1
-    · exact action0Part2
-    · exact action0Part3
-    · exact action0Part4
-    · exact action0Part5
-    · exact action0Part6
-    · exact action0Part7
-    · exact action0Part8
-    · exact action0Part9
+    simpa only [Fin.leftInverse_cast flagsSize i] using all (i.cast flagsSize)
 
 /-- The stored relabeling for action 1 on the root vertices. -/
 def action1Witness : ReplayPermutation :=
@@ -169,63 +183,73 @@ abbrev action1Check (i : Fin block.flags.size) : Prop :=
     (flagsPresent (replayFinImage action1Images i)) = true
 
 theorem action1Part0 (i : Fin (indexSliceWidth 152 (0 : Fin ((152 + 15) / 16)))) :
-    action1Check (indexFromSlice (0 : Fin ((152 + 15) / 16)) i) := by
+    action1Check ((indexFromSlice (0 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (0 : Fin ((152 + 15) / 16))),
-      action1Check (indexFromSlice (0 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action1Check ((indexFromSlice (0 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action1Part1 (i : Fin (indexSliceWidth 152 (1 : Fin ((152 + 15) / 16)))) :
-    action1Check (indexFromSlice (1 : Fin ((152 + 15) / 16)) i) := by
+    action1Check ((indexFromSlice (1 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (1 : Fin ((152 + 15) / 16))),
-      action1Check (indexFromSlice (1 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action1Check ((indexFromSlice (1 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action1Part2 (i : Fin (indexSliceWidth 152 (2 : Fin ((152 + 15) / 16)))) :
-    action1Check (indexFromSlice (2 : Fin ((152 + 15) / 16)) i) := by
+    action1Check ((indexFromSlice (2 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (2 : Fin ((152 + 15) / 16))),
-      action1Check (indexFromSlice (2 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action1Check ((indexFromSlice (2 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action1Part3 (i : Fin (indexSliceWidth 152 (3 : Fin ((152 + 15) / 16)))) :
-    action1Check (indexFromSlice (3 : Fin ((152 + 15) / 16)) i) := by
+    action1Check ((indexFromSlice (3 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (3 : Fin ((152 + 15) / 16))),
-      action1Check (indexFromSlice (3 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action1Check ((indexFromSlice (3 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action1Part4 (i : Fin (indexSliceWidth 152 (4 : Fin ((152 + 15) / 16)))) :
-    action1Check (indexFromSlice (4 : Fin ((152 + 15) / 16)) i) := by
+    action1Check ((indexFromSlice (4 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (4 : Fin ((152 + 15) / 16))),
-      action1Check (indexFromSlice (4 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action1Check ((indexFromSlice (4 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action1Part5 (i : Fin (indexSliceWidth 152 (5 : Fin ((152 + 15) / 16)))) :
-    action1Check (indexFromSlice (5 : Fin ((152 + 15) / 16)) i) := by
+    action1Check ((indexFromSlice (5 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (5 : Fin ((152 + 15) / 16))),
-      action1Check (indexFromSlice (5 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action1Check ((indexFromSlice (5 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action1Part6 (i : Fin (indexSliceWidth 152 (6 : Fin ((152 + 15) / 16)))) :
-    action1Check (indexFromSlice (6 : Fin ((152 + 15) / 16)) i) := by
+    action1Check ((indexFromSlice (6 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (6 : Fin ((152 + 15) / 16))),
-      action1Check (indexFromSlice (6 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action1Check ((indexFromSlice (6 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action1Part7 (i : Fin (indexSliceWidth 152 (7 : Fin ((152 + 15) / 16)))) :
-    action1Check (indexFromSlice (7 : Fin ((152 + 15) / 16)) i) := by
+    action1Check ((indexFromSlice (7 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (7 : Fin ((152 + 15) / 16))),
-      action1Check (indexFromSlice (7 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action1Check ((indexFromSlice (7 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action1Part8 (i : Fin (indexSliceWidth 152 (8 : Fin ((152 + 15) / 16)))) :
-    action1Check (indexFromSlice (8 : Fin ((152 + 15) / 16)) i) := by
+    action1Check ((indexFromSlice (8 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (8 : Fin ((152 + 15) / 16))),
-      action1Check (indexFromSlice (8 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action1Check ((indexFromSlice (8 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 theorem action1Part9 (i : Fin (indexSliceWidth 152 (9 : Fin ((152 + 15) / 16)))) :
-    action1Check (indexFromSlice (9 : Fin ((152 + 15) / 16)) i) := by
+    action1Check ((indexFromSlice (9 : Fin ((152 + 15) / 16)) i).cast flagsSize.symm) := by
   have h : ∀ j : Fin (indexSliceWidth 152 (9 : Fin ((152 + 15) / 16))),
-      action1Check (indexFromSlice (9 : Fin ((152 + 15) / 16)) j) := by decide +kernel
+      action1Check ((indexFromSlice (9 : Fin ((152 + 15) / 16)) j).cast flagsSize.symm) :=
+    by decide +kernel
   exact h i
 
 /-- The checked permutation and flag-image data for action 1. -/
@@ -235,20 +259,22 @@ def action1 : VerifiedFlagAction block root flagsPresent where
   adj := by decide +kernel
   images := action1Images
   valid := by
-    change ∀ i : Fin 152, action1Check i
-    apply forallFin_of_slices
+    have all : ∀ i : Fin 152, action1Check (i.cast flagsSize.symm) := by
+      apply forallFin_of_slices
+      intro i
+      fin_cases i
+      · exact action1Part0
+      · exact action1Part1
+      · exact action1Part2
+      · exact action1Part3
+      · exact action1Part4
+      · exact action1Part5
+      · exact action1Part6
+      · exact action1Part7
+      · exact action1Part8
+      · exact action1Part9
     intro i
-    fin_cases i
-    · exact action1Part0
-    · exact action1Part1
-    · exact action1Part2
-    · exact action1Part3
-    · exact action1Part4
-    · exact action1Part5
-    · exact action1Part6
-    · exact action1Part7
-    · exact action1Part8
-    · exact action1Part9
+    simpa only [Fin.leftInverse_cast flagsSize i] using all (i.cast flagsSize)
 
 /-- The verified flag permutations in the order used by the route digits. -/
 def actions : Fin 2 → VerifiedFlagAction block root flagsPresent := ![action0, action1]

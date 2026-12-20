@@ -39,9 +39,8 @@ theorem keys_eq (i j : Fin 339) :
   change (if i ≤ j then ReplayFlagActions.Block346.keys i j else
     ReplayFlagActions.Block346.keys j i) = _
   by_cases h : i ≤ j <;>
-    simp only [orbit, h, ↓reduceIte,
-      ReplayFlagActions.Block346.keys,
-      upperRoute, pagedRepresentative]
+    simp only [orbitKeys, orbit, h, ↓reduceIte,
+      ReplayFlagActions.Block346.keys, upperRoute, pagedRepresentative]
 
 /-- Extract an in-bounds range of coefficient rows using the flag routes. -/
 def routedSlice (start count : ℕ) (h : start + count ≤ 339) : List (ℕ × ℚ) :=
@@ -50,10 +49,14 @@ def routedSlice (start count : ℕ) (h : start + count ≤ 339) : List (ℕ × �
 theorem expand_routedSlice (start count : ℕ) (h : start + count ≤ 339) :
     expandOrbitTerms orbitKeys (routedSlice start count h) =
       ReplayVerifiedBlock.Block346.termSlice start count h := by
-  rw [ReplayVerifiedBlock.Block346.termSlice, routedSlice, expandOrbitTerms_slice]
-  congr 1
-  funext i j
-  exact (keys_eq i j).symm
+  have lookup : (fun i j => orbitKeys (orbit i j)) =
+      reflectUpperKeys ReplayFlagActions.Block346.keys := by
+    funext i j
+    exact (keys_eq i j).symm
+  exact (expandOrbitTerms_slice ReplaySquareRows.Block346.matrixQ orbit orbitKeys
+    start count h).trans
+    (congrArg (fun keys =>
+      replayBlockTermsSlice ReplaySquareRows.Block346.matrixQ keys start count h) lookup)
 
 end EN.Certificate.ReplayOrbitCoefficients.Generated.UpperRouteBlock346
 end

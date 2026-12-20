@@ -25,8 +25,10 @@ and keys each literal by its qualified declaration, reader and occurrence.
 The ported modules supply the declaration order, imports, proof templates and
 formatting widths. Every encoded byte comes from the pinned source data. The
 script rejects a missing, duplicate or changed value and compares every output
-module byte-for-byte. This checks the literal port. Lean checks the positioned
-witnesses, ordered slices, exact coefficients and final residual when it builds
+module byte-for-byte. This checks the literal port. The block 327 sorting checks materialize
+closed input rows from verified Lean definitions during elaboration.
+The kernel checks each derived row equality, the positioned witnesses, ordered
+slices, exact coefficients and final residual when it builds
 the replay. A new certificate with a different layout needs corresponding edits
 to these Lean declarations and proofs.
 
