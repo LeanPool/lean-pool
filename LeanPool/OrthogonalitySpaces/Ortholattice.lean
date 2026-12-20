@@ -14,9 +14,9 @@ A *complete ortholattice* is a complete lattice `α` with an *orthocomplement* `
 that is an order-reversing involution with `x ⊓ orth x = ⊥`. The De Morgan laws, `orth ⊥ = ⊤`
 and `x ⊔ orth x = ⊤` follow. Two elements are *orthogonal* when `x ≤ orth y`.
 
-The lattice is *orthomodular* when `b ⊔ (orth b ⊓ c) = c` whenever `b ≤ c`. For `b ≤ c` the
-element `orth b ⊓ c` is the largest `e` orthogonal to `b` with `b ⊔ e ≤ c`, and some `e`
-orthogonal to `b` has `b ⊔ e = c` exactly when `orth b ⊓ c` does
+The lattice is *orthomodular* when `b ⊔ (orth b ⊓ c) = c` whenever `b ≤ c`. For `b ≤ c`, the
+element `orth b ⊓ c` is the largest `e` orthogonal to `b` with `b ⊔ e ≤ c`. For any `b` and
+`c`, some `e` orthogonal to `b` has `b ⊔ e = c` exactly when `orth b ⊓ c` does
 (`exists_orthogonal_sup_eq_iff`, `le_orth_inf_of_sup_eq`). Every complete Boolean algebra,
 with its complement, is an orthomodular complete ortholattice
 (`CompleteBooleanAlgebra.isOrthomodular`).
@@ -108,9 +108,8 @@ variable {α : Type*} [CompleteLattice α] [CompleteOrtholattice α]
 def IsOrthomodular (α : Type*) [CompleteLattice α] [CompleteOrtholattice α] : Prop :=
   ∀ b c : α, b ≤ c → b ⊔ (orth b ⊓ c) = c
 
-/-- For `b ≤ c`, some `e` orthogonal to `b` has `b ⊔ e = c` if and only if `orth b ⊓ c`
-does. -/
-theorem exists_orthogonal_sup_eq_iff {b c : α} (hbc : b ≤ c) :
+/-- Some `e` orthogonal to `b` has `b ⊔ e = c` if and only if `orth b ⊓ c` does. -/
+theorem exists_orthogonal_sup_eq_iff {b c : α} :
     (∃ e, e ≤ orth b ∧ b ⊔ e = c) ↔ b ⊔ (orth b ⊓ c) = c := by
   constructor
   · rintro ⟨e, he, rfl⟩

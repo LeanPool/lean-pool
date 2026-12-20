@@ -98,18 +98,17 @@ lemma closure_subset_closure {A B : Set E} (h : A ⊆ S.closure B) :
     S.closure A ⊆ S.closure B :=
   (closure_mono h).trans (closure_closure B).le
 
-lemma closure_biUnion_closure {ι : Type*} (A : Set ι) (f : ι → Set E) :
-    S.closure (⋃ i ∈ A, S.closure (f i)) = S.closure (⋃ i ∈ A, f i) :=
-  Set.Subset.antisymm (closure_subset_closure (Set.iUnion₂_subset fun _ hi =>
-      closure_mono (Set.subset_biUnion_of_mem (u := f) hi)))
-    (closure_mono (Set.iUnion₂_mono fun i _ => subset_closure (f i)))
-
 variable (S)
 
 /-- `A ↦ A^⊥⊥` as a closure operator on the parts of `E`. -/
 def closureOperator : ClosureOperator (Set E) :=
   ClosureOperator.mk' S.closure (fun _ _ h => closure_mono h) subset_closure
     (fun A => (closure_closure A).le)
+
+lemma closure_biUnion_closure {ι : Type*} {S : OrthogonalitySpace E} (A : Set ι)
+    (f : ι → Set E) :
+    S.closure (⋃ i ∈ A, S.closure (f i)) = S.closure (⋃ i ∈ A, f i) :=
+  S.closureOperator.closure_iSup₂_closure (κ := fun i => i ∈ A) fun i _ => f i
 
 /-- The closed sets `A = A^⊥⊥` of an orthogonality space, ordered by inclusion. -/
 abbrev ClosedSet : Type _ := S.closureOperator.Closeds
@@ -133,43 +132,23 @@ lemma closure_subset {A : Set E} {B : S.ClosedSet} (h : A ⊆ B.val) : S.closure
 
 /-- The supremum of closed sets is the closure of their union. -/
 lemma sSup_val (F : Set S.ClosedSet) : (sSup F).val = S.closure (⋃ A ∈ F, A.val) := by
-  refine Set.Subset.antisymm ?_ (closure_subset (Set.iUnion₂_subset fun A hA =>
-    (le_sSup hA : A ≤ sSup F)))
-  have h : sSup F ≤ ⟨S.closure (⋃ A ∈ F, A.val), closure_closure _⟩ := sSup_le fun A hA =>
-    (Set.subset_biUnion_of_mem (u := fun A : S.ClosedSet => A.val) hA).trans
-      (subset_closure _)
-  exact h
+  change S.closure (sSup (Subtype.val '' F)) = _
+  simp only [sSup_image, Set.iSup_eq_iUnion]
 
 lemma biSup_val {ι : Type*} (f : ι → S.ClosedSet) (A : Set ι) :
     (⨆ i ∈ A, f i).val = S.closure (⋃ i ∈ A, (f i).val) := by
   rw [← sSup_image, sSup_val, Set.biUnion_image]
 
-lemma sup_val (A B : S.ClosedSet) : (A ⊔ B).val = S.closure (A.val ∪ B.val) := by
-  rw [← sSup_pair, sSup_val]
-  congr 1
-  ext x
-  simp
+lemma sup_val (A B : S.ClosedSet) : (A ⊔ B).val = S.closure (A.val ∪ B.val) := rfl
 
 lemma closure_inter (A B : S.ClosedSet) : S.closure (A.val ∩ B.val) = A.val ∩ B.val :=
-  Set.Subset.antisymm
-    (Set.subset_inter (closure_subset Set.inter_subset_left)
-      (closure_subset Set.inter_subset_right))
-    (subset_closure _)
+  closure_val (A ⊓ B)
 
-lemma inf_val (A B : S.ClosedSet) : (A ⊓ B).val = A.val ∩ B.val := by
-  refine Set.Subset.antisymm (Set.subset_inter (inf_le_left : A ⊓ B ≤ A)
-    (inf_le_right : A ⊓ B ≤ B)) ?_
-  have h : (⟨A.val ∩ B.val, closure_inter A B⟩ : S.ClosedSet) ≤ A ⊓ B :=
-    le_inf Set.inter_subset_left Set.inter_subset_right
-  exact h
+lemma inf_val (A B : S.ClosedSet) : (A ⊓ B).val = A.val ∩ B.val := rfl
 
-lemma bot_val : (⊥ : S.ClosedSet).val = S.closure ∅ := by
-  rw [← sSup_empty, sSup_val]
-  simp
+lemma bot_val : (⊥ : S.ClosedSet).val = S.closure ∅ := rfl
 
-lemma top_val : (⊤ : S.ClosedSet).val = Set.univ :=
-  Set.eq_univ_of_univ_subset (le_top : (⟨Set.univ, Set.eq_univ_of_univ_subset
-    (subset_closure _)⟩ : S.ClosedSet) ≤ ⊤)
+lemma top_val : (⊤ : S.ClosedSet).val = Set.univ := rfl
 
 lemma principal_val (x : E) : (S.principal x).val = S.closure {x} := rfl
 
