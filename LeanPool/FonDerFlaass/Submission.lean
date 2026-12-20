@@ -12,7 +12,7 @@ meta import LeanPoolLinters.Challenge
 
 challenge_pair
 
-open Fdf FonDerFlaassV2
+open Finset Fdf FonDerFlaassV2
 
 public theorem problem_exact_bound :
     ∀ (N : ℕ) (G : Fin N → Fin N → Prop), oriented G → clean G →
@@ -24,7 +24,6 @@ public theorem problem_attainment :
       (complement N G).card = turan34ExactLowerBound N :=
   FonDerFlaassV2.turan34_exact_sharp_all_N
 
-open Finset in
 public theorem problem_balanced_representation :
     ∀ {N : ℕ}, 7 ≤ N → ∀ G : Fin N → Fin N → Prop, oriented G → clean G →
       coordFlat G univ → 2 * (FDF N G).card = fdfExactBound2 N →
