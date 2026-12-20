@@ -339,7 +339,7 @@ lemma el_push_smul_in_I (a y : R) (I : Ideal (CornerSubring idem_e)) :
     y ∈ (I.carrier : Set R) → elPush idem_e (a • y) ∈ I := by
   intro hy
   obtain ⟨r, ⟨hr1, hr2⟩⟩ := hy
-  obtain ⟨s, hs⟩ := r.2
+  obtain ⟨s, hs⟩ := r.property
   rw [← hr2]
   have h : e * (a • r) * e = (e * a * e) * r := by
     calc _ = e * a * r * e := by noncomm_ring
@@ -393,7 +393,6 @@ theorem push_pull (idem_e : IsIdempotentElem e) (I : Ideal (CornerSubring idem_e
       exact (Ideal.mem_span (↑x : R)).mpr fun _ a ↦ a hx1
     unfold idealPush
     refine ⟨↑x, h, ?_⟩
-    obtain ⟨y, hy⟩ := x.2
     have hx' : (↑x : R) ∈ CornerRingSet e := Subtype.coe_prop x
     apply (corner_ring_set_mem idem_e).1 at hx'
     unfold elPush
