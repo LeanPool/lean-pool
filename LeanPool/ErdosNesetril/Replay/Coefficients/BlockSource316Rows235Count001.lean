@@ -5239,7 +5239,7 @@ theorem rowsMatch : ReplayPlan000325.merge 372
     5780841875681161802241713885219843182356856832")
     EN.Certificate.ReplayResidualRows.BlockSource316Rows008Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource316Rows009Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource316Rows008Count001.checked.append
@@ -6004,7 +6004,7 @@ theorem rowsMatch : ReplayPlan000325.merge 399
     806317083918922072479452899906482641871079454800556355769079955456")
     EN.Certificate.ReplayResidualRows.BlockSource316Rows010Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource316Rows011Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource316Rows010Count001.checked.append

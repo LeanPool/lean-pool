@@ -119,11 +119,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (44 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (44 : Fin 116)) 4503599627370496 true 44 72 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -237,11 +237,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (45 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (45 : Fin 116)) 4503599627370496 true 45 71 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -372,7 +372,7 @@ theorem rowsMatch : ReplayPlan326337.merge 260
     201476081313598452868378516579020198271089012650033871652911599437747584")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows044Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows045Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows044Count001.checked.append
@@ -489,11 +489,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (46 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (46 : Fin 116)) 4503599627370496 true 46 70 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -605,11 +605,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (47 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (47 : Fin 116)) 4503599627370496 true 47 69 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -748,7 +748,7 @@ theorem rowsMatch : ReplayPlan326337.merge 255
     8316894467278046298372471374729427905084740160243715381977845469549147217420423441")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows046Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows047Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows046Count001.checked.append
@@ -969,7 +969,7 @@ theorem rowsMatch : ReplayPlan326337.merge 491
     025069330051388708")
     EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0022.rows
       EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0023.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0022.checked.append
@@ -1080,11 +1080,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (48 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (48 : Fin 116)) 4503599627370496 true 48 68 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -1192,11 +1192,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (49 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (49 : Fin 116)) 4503599627370496 true 49 67 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -1328,7 +1328,7 @@ theorem rowsMatch : ReplayPlan326337.merge 241
     911031896834834909249453284881294725591673654082373811302168842818901")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows048Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows049Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows048Count001.checked.append
@@ -1432,11 +1432,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (50 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (50 : Fin 116)) 4503599627370496 true 50 66 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -1539,11 +1539,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (51 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (51 : Fin 116)) 4503599627370496 true 51 65 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -1651,7 +1651,7 @@ theorem rowsMatch : ReplayPlan326337.merge 213
     3663758587033396353220141501907539273521424")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows050Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows051Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows050Count001.checked.append
@@ -1834,7 +1834,7 @@ theorem rowsMatch : ReplayPlan326337.merge 425
     7764559286493637777617003060114952252620517171557")
     EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0024.rows
       EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0025.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0024.checked.append
@@ -1943,11 +1943,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (52 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (52 : Fin 116)) 4503599627370496 true 52 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -2047,11 +2047,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (53 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (53 : Fin 116)) 4503599627370496 true 53 63 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -2164,7 +2164,7 @@ theorem rowsMatch : ReplayPlan326337.merge 219
     130374853392352819912642978828673222181144597")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows052Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows053Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows052Count001.checked.append
@@ -2271,11 +2271,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (54 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (54 : Fin 116)) 4503599627370496 true 54 62 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -2371,11 +2371,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (55 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (55 : Fin 116)) 4503599627370496 true 55 61 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -2491,7 +2491,7 @@ theorem rowsMatch : ReplayPlan326337.merge 201
     712170514398337043268575457455159130843054165")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows054Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows055Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows054Count001.checked.append
@@ -2660,7 +2660,7 @@ theorem rowsMatch : ReplayPlan326337.merge 389
     63018913438519851688484365501701")
     EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0026.rows
       EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0027.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0026.checked.append
@@ -2760,11 +2760,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (64 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (64 : Fin 116)) 4503599627370496 true 64 52 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -2857,11 +2857,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (65 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (65 : Fin 116)) 4503599627370496 true 65 51 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -2973,7 +2973,7 @@ theorem rowsMatch : ReplayPlan326337.merge 188
     048783951976349759240388193719450292540757")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows064Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows065Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows064Count001.checked.append
@@ -3070,11 +3070,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (66 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (66 : Fin 116)) 4503599627370496 true 66 50 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -3166,11 +3166,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (67 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (67 : Fin 116)) 4503599627370496 true 67 49 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -3278,7 +3278,7 @@ theorem rowsMatch : ReplayPlan326337.merge 180
     1139728406093365971083119897656754453")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows066Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows067Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows066Count001.checked.append
@@ -3463,7 +3463,7 @@ theorem rowsMatch : ReplayPlan326337.merge 368
     370797242396822778644306118303853841347328750648709393")
     EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0032.rows
       EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0033.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0032.checked.append
@@ -3558,11 +3558,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (68 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (68 : Fin 116)) 4503599627370496 true 68 48 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -3653,11 +3653,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (69 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (69 : Fin 116)) 4503599627370496 true 69 47 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -3759,7 +3759,7 @@ theorem rowsMatch : ReplayPlan326337.merge 180
     73857789741235402494962831712")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows068Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows069Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows068Count001.checked.append
@@ -3853,11 +3853,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (70 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (70 : Fin 116)) 4503599627370496 true 70 46 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -3944,11 +3944,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (71 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (71 : Fin 116)) 4503599627370496 true 71 45 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -4050,7 +4050,7 @@ theorem rowsMatch : ReplayPlan326337.merge 164
     87229743077256441346646151249")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows070Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows071Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows070Count001.checked.append
@@ -4224,7 +4224,7 @@ theorem rowsMatch : ReplayPlan326337.merge 329
     2820042743895085657988463318327246476308")
     EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0034.rows
       EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0035.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0034.checked.append
@@ -4313,11 +4313,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (72 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (72 : Fin 116)) 4503599627370496 true 72 44 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -4403,11 +4403,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (73 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (73 : Fin 116)) 4503599627370496 true 73 43 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -4503,7 +4503,7 @@ theorem rowsMatch : ReplayPlan326337.merge 160
     78723361539845588065")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows072Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows073Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows072Count001.checked.append
@@ -4594,11 +4594,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (74 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (74 : Fin 116)) 4503599627370496 true 74 42 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -4682,11 +4682,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (75 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (75 : Fin 116)) 4503599627370496 true 75 41 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -4785,7 +4785,7 @@ theorem rowsMatch : ReplayPlan326337.merge 156
     77523127222480935387413")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows074Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows075Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows074Count001.checked.append
@@ -4939,7 +4939,7 @@ theorem rowsMatch : ReplayPlan326337.merge 305
     65685566529")
     EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0036.rows
       EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0037.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0036.checked.append
@@ -5031,11 +5031,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (76 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (76 : Fin 116)) 4503599627370496 true 76 40 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -5114,11 +5114,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (77 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (77 : Fin 116)) 4503599627370496 true 77 39 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -5210,7 +5210,7 @@ theorem rowsMatch : ReplayPlan326337.merge 140
     1821542593877")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows076Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows077Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows076Count001.checked.append
@@ -5293,11 +5293,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (78 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (78 : Fin 116)) 4503599627370496 true 78 38 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -5375,11 +5375,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (79 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (79 : Fin 116)) 4503599627370496 true 79 37 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -5459,7 +5459,7 @@ theorem rowsMatch : ReplayPlan326337.merge 133
     (certificateNumeral% "10267950579751454696424172530885797083467919673038186334168923267462")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows078Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows079Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows078Count001.checked.append
@@ -5596,7 +5596,7 @@ theorem rowsMatch : ReplayPlan326337.merge 253
     3970915177698974867271877736530355288652316322184409742777164118302483728")
     EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0038.rows
       EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0039.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Block329UpperMerge00Part0038.checked.append
@@ -5709,11 +5709,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (0 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (0 : Fin 116)) 4503599627370496 true 0 116 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -5824,11 +5824,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (1 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (1 : Fin 116)) 4503599627370496 true 1 115 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -5901,7 +5901,7 @@ theorem rowsMatch : ReplayPlan326337.merge 196
     (certificateNumeral% "66955751844124594814248420514215108438425124740949701470890")
     EN.Certificate.ReplayResidualRows.BlockSource329UpperRows000Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource329UpperRows001Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource329UpperRows000Count001.checked.append
@@ -6020,11 +6020,11 @@ theorem routedMatch : routed = routedRows := by
   refine (StreamRow.read_slice ReplaySquareRows.Block329.matrixQ orbit (2 : Fin 116)
     (ReplaySquareRows.Block329.matrixRow (2 : Fin 116)) 4503599627370496 true 2 114 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys routedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=

@@ -1101,7 +1101,7 @@ noncomputable def rows : ReplayTerms :=
 
 theorem checked : mergeCollected replayPatternDescending 512
     (EN.Certificate.ReplayResidualRows.BlockSource111Upper.rows.take 512) [] = rows := by
-  checked_eq
+  checked_rfl
 
 
 
@@ -1120,7 +1120,7 @@ noncomputable def rows : ReplayTerms :=
 
 theorem checked : mergeCollected replayPatternDescending 133
     ((EN.Certificate.ReplayResidualRows.BlockSource111Upper.rows.drop 512).take 133) [] = rows := by
-  checked_eq
+  checked_rfl
 
 
 

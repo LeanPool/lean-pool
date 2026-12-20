@@ -43,7 +43,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 1012
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice074
 end
@@ -70,7 +70,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 912
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice075
 end
@@ -97,7 +97,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 981
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice076
 end
@@ -124,7 +124,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 987
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice077
 end
@@ -151,7 +151,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 1012
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice078
 end
@@ -178,7 +178,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 972
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice079
 end
@@ -205,7 +205,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 993
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice080
 end
@@ -232,7 +232,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 943
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice081
 end
@@ -258,7 +258,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 976
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice082
 end
@@ -285,7 +285,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 904
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice083
 end
@@ -312,7 +312,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 918
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice084
 end
@@ -338,7 +338,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 893
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice085
 end
@@ -365,7 +365,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 891
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice086
 end
@@ -392,7 +392,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 976
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice087
 end
@@ -419,7 +419,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 974
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice088
 end
@@ -446,7 +446,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 966
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice089
 end
@@ -473,7 +473,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 966
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice090
 end
@@ -503,7 +503,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 753
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice091
 end
@@ -529,7 +529,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 869
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice092
 end
@@ -555,7 +555,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 276
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge07Part0007Slice093
 end
@@ -579,7 +579,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice000
 end
@@ -603,7 +603,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice001
 end
@@ -627,7 +627,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice002
 end
@@ -651,7 +651,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice003
 end
@@ -675,7 +675,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice004
 end
@@ -699,7 +699,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice005
 end
@@ -723,7 +723,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice006
 end
@@ -747,7 +747,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice007
 end
@@ -771,7 +771,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice008
 end
@@ -795,7 +795,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice009
 end
@@ -819,7 +819,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice010
 end
@@ -843,7 +843,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice011
 end
@@ -867,7 +867,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice012
 end
@@ -891,7 +891,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice013
 end
@@ -915,7 +915,7 @@ noncomputable def rightDataWindow : ReplayTerms :=
 theorem dataChecked : EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 512
     leftDataWindow rightDataWindow = rows := by
-  checked_eq
+  checked_rfl
 
 end EN.Certificate.ReplayResidualRows.Merge08Part0003Slice014
 end

@@ -9017,7 +9017,7 @@ theorem rowsMatch : ReplayPlan346350.merge 403
     61411902868178426291180560904367573339172219868172888574221952308199254216960")
     EN.Certificate.ReplayResidualRows.BlockSource349UpperRows008Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource349UpperRows009Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource349UpperRows008Count001.checked.append

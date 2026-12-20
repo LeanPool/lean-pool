@@ -31,7 +31,7 @@ theorem prefixPageLength : rows.length = 512 :=
 
 theorem checked : mergeCollected replayPatternDescending 512
     [] (EN.Certificate.ReplayResidualRows.Merge03Part0121.rows.take 512) = rows := by
-  checked_eq
+  checked_rfl
 
 
 

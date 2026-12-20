@@ -33,7 +33,7 @@ noncomputable def rows : ReplayTerms :=
 theorem checked : mergeCollected replayPatternDescending 940
     (EN.Certificate.ReplayResidualRows.Merge04Part0060.rows.take 428)
       (EN.Certificate.ReplayResidualRows.Merge01Part0488.rows.take 512) = rows := by
-  checked_eq
+  checked_rfl
 
 
 

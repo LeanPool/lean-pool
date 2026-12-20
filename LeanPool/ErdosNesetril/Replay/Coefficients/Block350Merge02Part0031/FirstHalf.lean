@@ -59,7 +59,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (0 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (0 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (0 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "-417425281121 -48 16;-11390475383\
@@ -84,7 +84,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (0 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (0 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (0 : Fin 450)) 4503599627370496 false 64 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "-915466618635 -51 20;-5949335\
@@ -109,7 +109,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (0 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (0 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (0 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "1490979316517 -51 49;39457244735\
@@ -134,7 +134,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (0 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (0 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (0 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "102804519015 -50 28;-11082551\
@@ -159,7 +159,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (0 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (0 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (0 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "11596859808117 -52 51;26215156464\
@@ -184,7 +184,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (0 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (0 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (0 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "824543632987 -50 61;111744993\
@@ -209,7 +209,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (0 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (0 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (0 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "-5240511525867 -52 79;12228989571\
@@ -220,7 +220,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (0 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (0 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (0 : Fin 450)) 4503599627370496 false 448 2 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -301,11 +301,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -359,7 +359,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (1 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (1 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (1 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "2527387760703 -52 8;620034678729 \
@@ -383,7 +383,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (1 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (1 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (1 : Fin 450)) 4503599627370496 false 64 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "3379564007751 -52 20;-83522185973\
@@ -408,7 +408,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (1 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (1 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (1 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "-9304932701915 -52 38;2311255\
@@ -433,7 +433,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (1 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (1 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (1 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "-2352757632657 -52 28;-597784\
@@ -458,7 +458,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (1 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (1 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (1 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "4208930429609 -51 56;456864380922\
@@ -483,7 +483,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (1 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (1 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (1 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "-432430106925 -49 71;11013554\
@@ -508,7 +508,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (1 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (1 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (1 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "-429056277291 -47 79;-31225344577\
@@ -519,7 +519,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (1 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (1 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (1 : Fin 450)) 4503599627370496 false 448 2 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -600,11 +600,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -667,7 +667,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-9390268274299 -50 2709
 theorem rowsMatch : ReplayPlan346350.merge 124 14178431955039102644307275309657008810
     EN.Certificate.ReplayResidualRows.BlockSource350Rows000Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource350Rows001Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource350Rows000Count001.checked.append
@@ -720,7 +720,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (2 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (2 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (2 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "1370851300515 -51 20;-43770566668\
@@ -745,7 +745,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (2 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (2 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (2 : Fin 450)) 4503599627370496 false 64 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "-346753853129 -51 8;238650950801\
@@ -769,7 +769,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (2 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (2 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (2 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "-2220968865113 -52 38;73336448344\
@@ -794,7 +794,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (2 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (2 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (2 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "-535032558527 -50 28;-5796448\
@@ -819,7 +819,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (2 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (2 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (2 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "-1467118222867 -52 66;-2345745647\
@@ -844,7 +844,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (2 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (2 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (2 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "1682223509689 -51 61;-7872055\
@@ -869,7 +869,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (2 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (2 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (2 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "-624398607381 -49 77;-15605371493\
@@ -880,7 +880,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (2 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (2 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (2 : Fin 450)) 4503599627370496 false 448 2 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -960,11 +960,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -1018,7 +1018,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (3 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (3 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (3 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "3396582455807 -51 20;-9244662\
@@ -1043,7 +1043,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (3 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (3 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (3 : Fin 450)) 4503599627370496 false 64 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "8215049085473 -52 16;-21831777939\
@@ -1068,7 +1068,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (3 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (3 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (3 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "932482162977 -50 51;-174598396846\
@@ -1092,7 +1092,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (3 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (3 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (3 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "-172954027959 -52 12;74744392\
@@ -1117,7 +1117,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (3 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (3 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (3 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "3942828432715 -51 56;-2814556\
@@ -1142,7 +1142,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (3 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (3 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (3 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "586052518287 -51 61;-48965320\
@@ -1167,7 +1167,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (3 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (3 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (3 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "1805634198479 -49 79;-71172671610\
@@ -1178,7 +1178,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (3 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (3 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (3 : Fin 450)) 4503599627370496 false 448 2 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -1258,11 +1258,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -1323,7 +1323,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "36703710586679 -52 2709
 theorem rowsMatch : ReplayPlan346350.merge 124 14178431955039102644307275309657008810
     EN.Certificate.ReplayResidualRows.BlockSource350Rows002Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource350Rows003Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource350Rows002Count001.checked.append
@@ -1385,7 +1385,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-857362510517 -52 27091
 theorem rowsMatch : ReplayPlan346350.merge 124 14178431955039102644307275309657008810
     EN.Certificate.ReplayResidualRows.Block350Merge00Part0000.rows
       EN.Certificate.ReplayResidualRows.Block350Merge00Part0001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Block350Merge00Part0000.checked.append
@@ -1438,7 +1438,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (4 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (4 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (4 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "2932131173949 -52 8;-193717409621\
@@ -1462,7 +1462,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (4 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (4 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (4 : Fin 450)) 4503599627370496 false 64 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "2042917884261 -52 25;29894879\
@@ -1487,7 +1487,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (4 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (4 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (4 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "592592165297 -49 53;128092706\
@@ -1512,7 +1512,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (4 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (4 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (4 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "6425473355135 -52 46;56229639\
@@ -1537,7 +1537,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (4 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (4 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (4 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "2565417580511 -51 38;605609388696\
@@ -1562,7 +1562,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (4 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (4 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (4 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "4714464781569 -52 74;-9778186\
@@ -1587,7 +1587,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (4 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (4 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (4 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "-899867290571 -51 79;-32127615009\
@@ -1598,7 +1598,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (4 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (4 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (4 : Fin 450)) 4503599627370496 false 448 2 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -1679,11 +1679,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -1738,7 +1738,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (5 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (5 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (5 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "1389836517589 -49 20;29229559\
@@ -1763,7 +1763,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (5 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (5 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (5 : Fin 450)) 4503599627370496 false 64 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "1432808164507 -51 10;48050646\
@@ -1788,7 +1788,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (5 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (5 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (5 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "-6563928021717 -52 53;32013045864\
@@ -1813,7 +1813,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (5 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (5 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (5 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "-2246997839987 -51 46;-253796\
@@ -1838,7 +1838,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (5 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (5 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (5 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "342599123751 -48 49;772013233\
@@ -1863,7 +1863,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (5 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (5 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (5 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "-2284802581025 -50 64;2453837\
@@ -1888,7 +1888,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (5 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (5 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (5 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "-4238917056799 -51 77;-9976346851\
@@ -1899,7 +1899,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (5 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (5 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (5 : Fin 450)) 4503599627370496 false 448 2 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -1979,11 +1979,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -2044,7 +2044,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "995262140681 -51 270919
 theorem rowsMatch : ReplayPlan346350.merge 124 14178431955039102644307275309657008810
     EN.Certificate.ReplayResidualRows.BlockSource350Rows004Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource350Rows005Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource350Rows004Count001.checked.append
@@ -2097,7 +2097,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (6 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (6 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (6 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "330892129181 -50 20;-16740236\
@@ -2122,7 +2122,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (6 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (6 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (6 : Fin 450)) 4503599627370496 false 64 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "-65435896107 -47 20;831855381\
@@ -2147,7 +2147,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (6 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (6 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (6 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "1020170099257 -51 66;59582473\
@@ -2172,7 +2172,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (6 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (6 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (6 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "2615475562145 -52 28;-39713308121\
@@ -2197,7 +2197,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (6 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (6 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (6 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "14550901794423 -52 38;-9844825324\
@@ -2222,7 +2222,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (6 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (6 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (6 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "6678662437623 -51 64;157879684285\
@@ -2247,7 +2247,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (6 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (6 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (6 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "2695340782873 -51 79;-40592780508\
@@ -2258,7 +2258,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (6 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (6 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (6 : Fin 450)) 4503599627370496 false 448 2 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -2338,11 +2338,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -2396,7 +2396,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (7 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (7 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (7 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "259110976729 -51 10;-13124265\
@@ -2421,7 +2421,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (7 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (7 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (7 : Fin 450)) 4503599627370496 false 64 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "-290661344841 -51 10;-9871759\
@@ -2446,7 +2446,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (7 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (7 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (7 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "-759870109997 -52 40;-9586258\
@@ -2471,7 +2471,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (7 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (7 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (7 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "-1835470269459 -52 46;5226763\
@@ -2496,7 +2496,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (7 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (7 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (7 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "-4442124849589 -52 53;6717372\
@@ -2521,7 +2521,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (7 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (7 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (7 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "-2423086981321 -51 74;-7042424218\
@@ -2545,7 +2545,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (7 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (7 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (7 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "-65757662987 -51 77;2142641060915\
@@ -2556,7 +2556,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (7 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (7 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (7 : Fin 450)) 4503599627370496 false 448 2 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -2636,11 +2636,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -2702,7 +2702,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-458590225361 -52 27091
 theorem rowsMatch : ReplayPlan346350.merge 124 14178431955039102644307275309657008810
     EN.Certificate.ReplayResidualRows.BlockSource350Rows006Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource350Rows007Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource350Rows006Count001.checked.append
@@ -2762,7 +2762,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "1531934056001 -52 27091
 theorem rowsMatch : ReplayPlan346350.merge 124 14178431955039102644307275309657008810
     EN.Certificate.ReplayResidualRows.Block350Merge00Part0002.rows
       EN.Certificate.ReplayResidualRows.Block350Merge00Part0003.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Block350Merge00Part0002.checked.append
@@ -2824,7 +2824,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "168642886371 -50 270919
 theorem rowsMatch : ReplayPlan346350.merge 124 14178431955039102644307275309657008810
     EN.Certificate.ReplayResidualRows.Block350Merge01Part0000.rows
       EN.Certificate.ReplayResidualRows.Block350Merge01Part0001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Block350Merge01Part0000.checked.append
@@ -2881,7 +2881,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (8 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (8 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (8 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "3905844759603 -52 10;502657461398\
@@ -2905,7 +2905,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (8 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (8 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (8 : Fin 450)) 4503599627370496 false 64 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "67739406857 -49 20;7305484607751 \
@@ -2930,7 +2930,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (8 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (8 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (8 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "2650934609795 -51 56;26104251\
@@ -2955,7 +2955,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (8 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (8 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (8 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "543215240941 -52 28;-54175946\
@@ -2980,7 +2980,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (8 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (8 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (8 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "102395768551 -48 40;-400777850244\
@@ -3004,7 +3004,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (8 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (8 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (8 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "1067736843459 -50 74;-9969226\
@@ -3029,7 +3029,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (8 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (8 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (8 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "-616893361647 -49 79;-14097627254\
@@ -3040,7 +3040,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (8 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (8 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (8 : Fin 450)) 4503599627370496 false 448 2 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -3120,11 +3120,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -3179,7 +3179,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (9 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (9 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (9 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "-9998895066807 -52 25;-6197985441\
@@ -3204,7 +3204,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (9 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (9 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (9 : Fin 450)) 4503599627370496 false 64 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "969581810413 -52 8;-175776189\
@@ -3229,7 +3229,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (9 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (9 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (9 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "5600944563903 -52 56;-97833335379\
@@ -3253,7 +3253,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (9 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (9 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (9 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "-2228438011203 -51 28;9242216\
@@ -3278,7 +3278,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (9 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (9 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (9 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "-4866205603687 -52 53;4982982\
@@ -3303,7 +3303,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (9 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (9 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (9 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "-192517555733 -49 64;-2293115\
@@ -3328,7 +3328,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (9 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (9 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (9 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "15216430096611 -52 77;50163705938\
@@ -3339,7 +3339,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (9 : 
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (9 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (9 : Fin 450)) 4503599627370496 false 448 2 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -3419,11 +3419,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -3485,7 +3485,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "1052633988011 -51 27091
 theorem rowsMatch : ReplayPlan346350.merge 124 14178431955039102644307275309657008810
     EN.Certificate.ReplayResidualRows.BlockSource350Rows008Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource350Rows009Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource350Rows008Count001.checked.append
@@ -3539,7 +3539,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (10 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (10 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (10 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "-6643810277329 -52 104;3964038300\
@@ -3564,7 +3564,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (10 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (10 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (10 : Fin 450)) 4503599627370496 false 64 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "722301188351 -50 108;-97436800572\
@@ -3589,7 +3589,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (10 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (10 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (10 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "473719963553 -50 155;-4104822\
@@ -3615,7 +3615,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (10 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (10 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (10 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "-530336206401 -51 120;75000132709\
@@ -3640,7 +3640,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (10 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (10 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (10 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "-76937168881 -51 168;-3699327\
@@ -3666,7 +3666,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (10 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (10 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (10 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "-7356023589731 -52 176;-305576103\
@@ -3691,7 +3691,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (10 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (10 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (10 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "5283009961073 -51 206;76184224119\
@@ -3702,7 +3702,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (10 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (10 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (10 : Fin 450)) 4503599627370496 false 448 2 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -3819,11 +3819,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -3879,7 +3879,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (11 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (11 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (11 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "4123895394585 -51 230;9900479\
@@ -3905,7 +3905,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (11 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (11 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (11 : Fin 450)) 4503599627370496 false 64 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "378492805271 -48 234;90424461681\
@@ -3930,7 +3930,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (11 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (11 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (11 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "1021389776715 -49 281;-1368264579\
@@ -3955,7 +3955,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (11 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (11 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (11 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "-3577612383573 -51 246;359787\
@@ -3981,7 +3981,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (11 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (11 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (11 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "3251737388829 -52 294;-824514\
@@ -4007,7 +4007,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (11 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (11 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (11 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "-676427423245 -49 302;-105225\
@@ -4033,7 +4033,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (11 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (11 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (11 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "-3267026480795 -51 332;1362126456\
@@ -4044,7 +4044,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (11 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (11 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (11 : Fin 450)) 4503599627370496 false 448 2 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -4186,11 +4186,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -4344,7 +4344,7 @@ theorem rowsMatch : ReplayPlan346350.merge 339
     0203144801686385932434685646165")
     EN.Certificate.ReplayResidualRows.BlockSource350Rows010Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource350Rows011Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource350Rows010Count001.checked.append
@@ -4519,7 +4519,7 @@ theorem rowsMatch : ReplayPlan346350.merge 391
     0914234822366509952429515160343486068045536618342520605475734360599909717")
     EN.Certificate.ReplayResidualRows.Block350Merge00Part0004.rows
       EN.Certificate.ReplayResidualRows.Block350Merge00Part0005.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Block350Merge00Part0004.checked.append
@@ -4574,7 +4574,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (12 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (12 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (12 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "7541683426521 -52 91;14923141\
@@ -4600,7 +4600,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (12 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (12 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (12 : Fin 450)) 4503599627370496 false 64 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "2007323406683 -50 108;10569720734\
@@ -4625,7 +4625,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (12 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (12 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (12 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "211409598513 -52 139;25511934\
@@ -4651,7 +4651,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (12 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (12 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (12 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "-5411324050515 -52 120;-33595\
@@ -4677,7 +4677,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (12 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (12 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (12 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "1212824097737 -52 171;77940706781\
@@ -4702,7 +4702,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (12 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (12 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (12 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "-6240973540975 -52 190;8469199763\
@@ -4727,7 +4727,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (12 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (12 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (12 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "-1045674264803 -48 206;-830050301\
@@ -4738,7 +4738,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (12 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (12 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (12 : Fin 450)) 4503599627370496 false 448 2 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -4856,11 +4856,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -4916,7 +4916,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (13 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (13 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (13 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "2264644966803 -51 217;1678966437\
@@ -4941,7 +4941,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (13 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (13 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (13 : Fin 450)) 4503599627370496 false 64 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "-4449613315259 -52 234;488045\
@@ -4967,7 +4967,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (13 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (13 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (13 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "-1009685096477 -52 265;401274\
@@ -4993,7 +4993,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (13 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (13 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (13 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "-35348927341 -52 246;-4293197\
@@ -5019,7 +5019,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (13 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (13 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (13 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "-1392329912727 -52 297;167894\
@@ -5045,7 +5045,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (13 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (13 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (13 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "-105967040153 -50 316;38286494750\
@@ -5070,7 +5070,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (13 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (13 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (13 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "-1757854199027 -50 332;2648114907\
@@ -5081,7 +5081,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (13 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (13 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (13 : Fin 450)) 4503599627370496 false 448 2 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -5221,11 +5221,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -5379,7 +5379,7 @@ theorem rowsMatch : ReplayPlan346350.merge 339
     0203144801686385932434685646165")
     EN.Certificate.ReplayResidualRows.BlockSource350Rows012Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource350Rows013Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource350Rows012Count001.checked.append
@@ -5434,7 +5434,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (14 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (14 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (14 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "59003307307 -46 108;1073843438839\
@@ -5459,7 +5459,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (14 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (14 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (14 : Fin 450)) 4503599627370496 false 64 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "949115406677 -50 91;-306824375712\
@@ -5484,7 +5484,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (14 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (14 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (14 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "390814018137 -51 139;-33168293419\
@@ -5509,7 +5509,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (14 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (14 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (14 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "1045452881607 -51 120;-613544\
@@ -5535,7 +5535,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (14 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (14 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (14 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "898210168591 -52 185;-27542995723\
@@ -5560,7 +5560,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (14 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (14 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (14 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "-3508988334297 -51 176;377662\
@@ -5586,7 +5586,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (14 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (14 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (14 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "-3090269841459 -51 204;-205779042\
@@ -5597,7 +5597,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (14 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (14 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (14 : Fin 450)) 4503599627370496 false 448 2 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -5715,11 +5715,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -5774,7 +5774,7 @@ theorem part000_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (15 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (15 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (15 : Fin 450)) 4503599627370496 false 0 64 (by decide)
     (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 064. -/
 noncomputable def part064 : List (ℕ × ℚ) := packedIndices% "2438737946977 -51 234;31786405008\
@@ -5799,7 +5799,7 @@ theorem part064_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (15 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (15 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (15 : Fin 450)) 4503599627370496 false 64 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 128. -/
 noncomputable def part128 : List (ℕ × ℚ) := packedIndices% "-871300026993 -48 217;5195714\
@@ -5825,7 +5825,7 @@ theorem part128_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (15 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (15 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (15 : Fin 450)) 4503599627370496 false 128 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 192. -/
 noncomputable def part192 : List (ℕ × ℚ) := packedIndices% "-548872812633 -52 265;99885213873\
@@ -5850,7 +5850,7 @@ theorem part192_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (15 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (15 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (15 : Fin 450)) 4503599627370496 false 192 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 256. -/
 noncomputable def part256 : List (ℕ × ℚ) := packedIndices% "3838777876779 -51 246;12172410877\
@@ -5875,7 +5875,7 @@ theorem part256_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (15 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (15 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (15 : Fin 450)) 4503599627370496 false 256 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 320. -/
 noncomputable def part320 : List (ℕ × ℚ) := packedIndices% "293198009031 -50 311;295281015078\
@@ -5900,7 +5900,7 @@ theorem part320_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (15 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (15 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (15 : Fin 450)) 4503599627370496 false 320 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 384. -/
 noncomputable def part384 : List (ℕ × ℚ) := packedIndices% "-5934790736739 -52 302;2618769435\
@@ -5925,7 +5925,7 @@ theorem part384_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (15 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (15 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (15 : Fin 450)) 4503599627370496 false 384 64 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The indexed rational coefficient entries of local input slice 448. -/
 noncomputable def part448 : List (ℕ × ℚ) := packedIndices% "-667151608089 -50 330;-5926395071\
@@ -5936,7 +5936,7 @@ theorem part448_eq : orbitRowSlice ReplaySquareRows.Block350.matrixQ orbit (15 :
   refine (StreamRow.read_slice ReplaySquareRows.Block350.matrixQ orbit (15 : Fin 450)
     (ReplaySquareRows.Block350.matrixRow (15 : Fin 450)) 4503599627370496 false 448 2 (by
     decide) (fun _ => rfl)).trans ?_
-  checked_eq
+  checked_rfl
 
 /-- The stored values for the weighted rows selected by the route table. -/
 noncomputable def routedRows : List (ℕ × ℚ) := part000 ++ part064 ++ part128 ++ part192 ++
@@ -6079,11 +6079,11 @@ theorem routedMatch : routed = routedRows := by
 
 theorem grouped : RunCollect.replayCollect (fun i j => decide (i ≤ j)) routed = groupedRows := by
   rw [routedMatch]
-  checked_eq
+  checked_rfl
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p)
     (expandOrbitTerms orbitKeys groupedRows) = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows := by
   have hsource : expandOrbitTerms orbitKeys routed = source :=
@@ -6238,7 +6238,7 @@ theorem rowsMatch : ReplayPlan346350.merge 339
     0203144801686385932434685646165")
     EN.Certificate.ReplayResidualRows.BlockSource350Rows014Count001.rows
       EN.Certificate.ReplayResidualRows.BlockSource350Rows015Count001.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource350Rows014Count001.checked.append

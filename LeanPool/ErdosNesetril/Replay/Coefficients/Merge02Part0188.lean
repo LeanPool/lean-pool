@@ -554,7 +554,7 @@ noncomputable def rows : ReplayTerms :=
 
 theorem checked : mergeCollected replayPatternDescending 512
     (EN.Certificate.ReplayResidualRows.Merge00Part0766.rows.take 512) [] = rows := by
-  checked_eq
+  checked_rfl
 
 
 

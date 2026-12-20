@@ -777,7 +777,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-6618456161855 -50 3899
 
 theorem checked : mergeCollected replayPatternDescending 512
     (EN.Certificate.ReplayResidualRows.BlockSource033Rows056Count004.rows.take 512) [] = rows := by
-  checked_eq
+  checked_rfl
 
 
 
@@ -916,7 +916,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-70792663659953 -52 432
 theorem checked : mergeCollected replayPatternDescending 298
     ((EN.Certificate.ReplayResidualRows.BlockSource033Rows056Count004.rows.drop 512).take 298) [
       ] = rows := by
-  checked_eq
+  checked_rfl
 
 
 
@@ -988,7 +988,7 @@ theorem rowsMatch : mergeCollected replayPatternDescending
       EN.Certificate.ReplayResidualRows.BlockSource036.rows.length)
       EN.Certificate.ReplayResidualRows.BlockSource035.rows
       EN.Certificate.ReplayResidualRows.BlockSource036.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.BlockSource035.checked.append

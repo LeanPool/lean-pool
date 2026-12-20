@@ -8908,7 +8908,7 @@ theorem rowsMatch : ReplayPlan346350.merge 851
     8353073674321279507543796394")
     EN.Certificate.ReplayResidualRows.Block350Merge01Part0006.rows
       EN.Certificate.ReplayResidualRows.Block350Merge01Part0007.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Block350Merge01Part0006.checked.append
@@ -9743,7 +9743,7 @@ theorem rowsMatch : ReplayPlan346350.merge 693
     2008312741401821391924054381646668968541677666395689670056291277279309986030690986")
     EN.Certificate.ReplayResidualRows.Block350Merge01Part0056.rows
       EN.Certificate.ReplayResidualRows.Block350Merge01Part0057.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Block350Merge01Part0056.checked.append

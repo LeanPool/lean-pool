@@ -2112,7 +2112,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "35649662746969549280896
 
 theorem checked : mergeCollected replayPatternDescending 512
     (EN.Certificate.ReplayResidualRows.BlockSource006Rows016Count007.rows.take 512) [] = rows := by
-  checked_eq
+  checked_rfl
 
 
 
@@ -2150,7 +2150,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-80777372936839919067 -
 theorem checked : mergeCollected replayPatternDescending 41
     ((EN.Certificate.ReplayResidualRows.BlockSource006Rows016Count007.rows.drop 512).take 41) []
       = rows := by
-  checked_eq
+  checked_rfl
 
 
 
@@ -2503,7 +2503,7 @@ theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 theorem checked : mergeCollected replayPatternDescending 512
     [] (EN.Certificate.ReplayResidualRows.BlockSource009Rows000Count008.rows.take 512) = rows := by
-  checked_eq
+  checked_rfl
 
 
 
@@ -2724,7 +2724,7 @@ theorem prefixPageLength : rows.length = 366 := by decide +kernel
 theorem checked : mergeCollected replayPatternDescending 366
     [] ((EN.Certificate.ReplayResidualRows.BlockSource009Rows000Count008.rows.drop 512).take
       366) = rows := by
-  checked_eq
+  checked_rfl
 
 
 
@@ -3802,7 +3802,7 @@ theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 theorem checked : mergeCollected replayPatternDescending 512
     (EN.Certificate.ReplayResidualRows.BlockSource009Rows024Count006.rows.take 512) [] = rows := by
-  checked_eq
+  checked_rfl
 
 
 
@@ -3949,7 +3949,7 @@ theorem prefixPageLength : rows.length = 268 := by decide +kernel
 theorem checked : mergeCollected replayPatternDescending 268
     ((EN.Certificate.ReplayResidualRows.BlockSource009Rows024Count006.rows.drop 512).take 268) [
       ] = rows := by
-  checked_eq
+  checked_rfl
 
 
 

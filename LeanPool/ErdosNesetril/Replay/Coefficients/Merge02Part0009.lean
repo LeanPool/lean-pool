@@ -96,7 +96,7 @@ theorem rowsMatch : ReplayPlan000325.merge 145
     (certificateNumeral% "8984463447026783232952704302831267236956335916171979104556486929066")
     EN.Certificate.ReplayResidualRows.DegreeSource01456.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01472.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01456.checked.append
@@ -212,7 +212,7 @@ theorem rowsMatch : ReplayPlan000325.merge 197
     971244264496923130736660884138")
     EN.Certificate.ReplayResidualRows.DegreeSource01488.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01504.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01488.checked.append
@@ -380,7 +380,7 @@ theorem rowsMatch : ReplayPlan000325.merge 296
     25")
     EN.Certificate.ReplayResidualRows.Merge00Part0046.rows
       EN.Certificate.ReplayResidualRows.Merge00Part0047.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Merge00Part0046.checked.append
@@ -523,7 +523,7 @@ theorem rowsMatch : ReplayPlan000325.merge 204
     4920376759661221220848235400729232231436561")
     EN.Certificate.ReplayResidualRows.DegreeSource01520.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01536.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01520.checked.append
@@ -651,7 +651,7 @@ theorem rowsMatch : ReplayPlan000325.merge 206
     55926565984376862295744989841675605")
     EN.Certificate.ReplayResidualRows.DegreeSource01552.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01568.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01552.checked.append
@@ -885,7 +885,7 @@ theorem rowsMatch : ReplayPlan000325.merge 374
     68733212390511041697618571642068171247329201894473296227961409601")
     EN.Certificate.ReplayResidualRows.Merge00Part0048.rows
       EN.Certificate.ReplayResidualRows.Merge00Part0049.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Merge00Part0048.checked.append
@@ -1006,7 +1006,7 @@ theorem rowsMatch : ReplayPlan000325.merge 206
     39057295086039852659674285028370394704318737")
     EN.Certificate.ReplayResidualRows.DegreeSource01584.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01600.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01584.checked.append
@@ -1149,7 +1149,7 @@ theorem rowsMatch : ReplayPlan000325.merge 202
     752124019425711485974498947548658392068453896465")
     EN.Certificate.ReplayResidualRows.DegreeSource01616.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01632.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01616.checked.append
@@ -1373,7 +1373,7 @@ theorem rowsMatch : ReplayPlan000325.merge 388
     3891816006067105331325685754293685781907656340407777834945545477")
     EN.Certificate.ReplayResidualRows.Merge00Part0050.rows
       EN.Certificate.ReplayResidualRows.Merge00Part0051.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Merge00Part0050.checked.append
@@ -1454,7 +1454,7 @@ theorem rowsMatch : ReplayPlan000325.merge 182
     84191952620315169367705")
     EN.Certificate.ReplayResidualRows.DegreeSource01648.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01664.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01648.checked.append
@@ -1550,7 +1550,7 @@ theorem rowsMatch : ReplayPlan000325.merge 243
     22117095102515775798785326226139217695944116167817")
     EN.Certificate.ReplayResidualRows.DegreeSource01680.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01696.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01680.checked.append
@@ -1689,7 +1689,7 @@ theorem rowsMatch : ReplayPlan000325.merge 363
     43412291921946362434797731975287134961060104485")
     EN.Certificate.ReplayResidualRows.Merge00Part0052.rows
       EN.Certificate.ReplayResidualRows.Merge00Part0053.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Merge00Part0052.checked.append
@@ -1775,7 +1775,7 @@ theorem rowsMatch : ReplayPlan000325.merge 214
     482081163702004997197226600607425532489")
     EN.Certificate.ReplayResidualRows.DegreeSource01712.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01728.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01712.checked.append
@@ -1854,7 +1854,7 @@ theorem rowsMatch : ReplayPlan000325.merge 155
     14485092007230378257")
     EN.Certificate.ReplayResidualRows.DegreeSource01744.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01760.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01744.checked.append
@@ -1981,7 +1981,7 @@ theorem rowsMatch : ReplayPlan000325.merge 331
     6368481911799559508835602374071301")
     EN.Certificate.ReplayResidualRows.Merge00Part0054.rows
       EN.Certificate.ReplayResidualRows.Merge00Part0055.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Merge00Part0054.checked.append
@@ -2074,7 +2074,7 @@ theorem rowsMatch : ReplayPlan000325.merge 153
     732629")
     EN.Certificate.ReplayResidualRows.DegreeSource01776.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01792.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01776.checked.append
@@ -2203,7 +2203,7 @@ theorem rowsMatch : ReplayPlan000325.merge 238
     200154730031436702852586542811333700266")
     EN.Certificate.ReplayResidualRows.DegreeSource01808.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01824.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01808.checked.append
@@ -2386,7 +2386,7 @@ theorem rowsMatch : ReplayPlan000325.merge 326
     264765639977890693756830801")
     EN.Certificate.ReplayResidualRows.Merge00Part0056.rows
       EN.Certificate.ReplayResidualRows.Merge00Part0057.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Merge00Part0056.checked.append
@@ -2526,7 +2526,7 @@ theorem rowsMatch : ReplayPlan000325.merge 246
     455912304402873143718457667941859107133657935420009")
     EN.Certificate.ReplayResidualRows.DegreeSource01840.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01856.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01840.checked.append
@@ -2639,7 +2639,7 @@ theorem rowsMatch : ReplayPlan000325.merge 194
     114399564758385794")
     EN.Certificate.ReplayResidualRows.DegreeSource01872.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01888.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01872.checked.append
@@ -2848,7 +2848,7 @@ theorem rowsMatch : ReplayPlan000325.merge 372
     00202468248704698546694740403939497554072683488329")
     EN.Certificate.ReplayResidualRows.Merge00Part0058.rows
       EN.Certificate.ReplayResidualRows.Merge00Part0059.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Merge00Part0058.checked.append
@@ -2946,7 +2946,7 @@ theorem rowsMatch : ReplayPlan000325.merge 215
     748317458136251196282617093809898797153998165")
     EN.Certificate.ReplayResidualRows.DegreeSource01904.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01920.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01904.checked.append
@@ -3055,7 +3055,7 @@ theorem rowsMatch : ReplayPlan000325.merge 284
     8526699365231066187839100351950209398454922718367969432893246827178")
     EN.Certificate.ReplayResidualRows.DegreeSource01936.rows
       EN.Certificate.ReplayResidualRows.DegreeSource01952.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.DegreeSource01936.checked.append
@@ -3219,7 +3219,7 @@ theorem rowsMatch : ReplayPlan000325.merge 432
     188908431324135621826567968767599486726260136604932295822874566074893067550619790807313")
     EN.Certificate.ReplayResidualRows.Merge00Part0060.rows
       EN.Certificate.ReplayResidualRows.Merge00Part0061.rows = rows := by
-  checked_eq
+  checked_rfl
 
 theorem checked : ReplayCoefficientsEq source rows :=
   (EN.Certificate.ReplayResidualRows.Merge00Part0060.checked.append
