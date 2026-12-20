@@ -37,7 +37,7 @@ theorem sourceWindow_one (atom : ℕ → ReplayTerms) (start : ℕ) :
   simp [sourceWindow, windowEntries, List.ofFn_succ]
 
 /-- Evaluate a weighted row list in the host graph after multiplying by its scale. -/
-noncomputable def evalWeighted {V : Type u} [Fintype V] [DecidableEq V]
+noncomputable def evalWeighted {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (term : ℚ × ReplayTerms) :
       ℝ :=
   (term.1 : ℝ) * evaluate (replayTermsTable term.2) (fun K => tK K H w D)

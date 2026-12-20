@@ -22,6 +22,7 @@ an output directory separate from the checkout.
 
 The recipe follows imports from upstream `EN`, maps the mechanical name changes,
 and keys each literal by its qualified declaration, reader and occurrence.
+It skips quoted keyword spellings in the literal reader declarations.
 The ported modules supply the declaration order, imports, proof templates and
 formatting widths. Every encoded byte comes from the pinned source data. The
 script rejects a missing, duplicate or changed value and compares every output
@@ -46,7 +47,7 @@ import sys
 OPERATORS = (rb'integerRow|sparseVector|replayRowKeys|replayRowMoves|replayRowPerms|'
              rb'patternRows|indexRows|packedPatterns|packedIndices|keyRows|singleRoutes|'
              rb'doubleRoutes|degreeTerms|degreeWitnesses')
-LITERAL = re.compile(rb'\b(?P<operator>' + OPERATORS +
+LITERAL = re.compile(rb'(?<!")\b(?P<operator>' + OPERATORS +
                      rb')%\s+"(?P<payload>(?:[^"\\]|\\[\s\S])*)"')
 EVENT = re.compile(rb'(?m)^(?:namespace (?P<namespace>[\w.]+)|end(?: (?P<end>[\w.]+))?\s*$|'
                    rb'(?:noncomputable )?section(?: [\w.]+)?\s*$|'

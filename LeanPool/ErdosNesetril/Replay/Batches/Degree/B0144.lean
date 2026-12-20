@@ -82,7 +82,7 @@ theorem witnessOK0 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 3 row0
@@ -117,7 +117,7 @@ theorem witnessOK1 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 4 row1
@@ -130,7 +130,7 @@ noncomputable def row2 : WeightedRow := ⟨mkRat (463131) 33554432, degreeTerms%
     0 -1;35761 -1;35791 -1;36005 -1;36052 -1;36140 -1;36182 -1;36251 -1;36301 -1;36394 -1;3643\
     2 -1;36497 -1;36569 -1"⟩
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   rowOK1 H w D hD
@@ -164,7 +164,7 @@ theorem witnessOK3 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 0 row3
@@ -199,7 +199,7 @@ theorem witnessOK4 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern4 sizeOK4 1 row4
@@ -234,7 +234,7 @@ theorem witnessOK5 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 2 row5
@@ -269,7 +269,7 @@ theorem witnessOK6 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern6 sizeOK6 3 row6
@@ -304,7 +304,7 @@ theorem witnessOK7 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 4 row7
@@ -339,7 +339,7 @@ theorem witnessOK8 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern8 sizeOK8 5 row8
@@ -373,7 +373,7 @@ theorem witnessOK9 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 0 row9
@@ -407,7 +407,7 @@ theorem witnessOK10 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern10 sizeOK10 1 row10
@@ -441,7 +441,7 @@ theorem witnessOK11 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 2 row11
@@ -475,7 +475,7 @@ theorem witnessOK12 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 3 row12
@@ -510,7 +510,7 @@ theorem witnessOK13 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 4 row13
@@ -523,7 +523,7 @@ noncomputable def row14 : WeightedRow := ⟨mkRat (-620145) 33554432, degreeTerm
     363 -1;35763 -1;35795 -1;36008 -1;36057 -1;36143 -1;36186 -1;36255 -1;36306 -1;36398 -1;36\
     436 -1;36499 -1;36571 -1"⟩
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   rowOK13 H w D hD
@@ -557,7 +557,7 @@ theorem witnessOK15 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 0 row15
@@ -567,7 +567,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -591,7 +591,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -633,7 +633,7 @@ theorem witnessOK0 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 1 row0
@@ -668,7 +668,7 @@ theorem witnessOK1 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 2 row1
@@ -703,7 +703,7 @@ theorem witnessOK2 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 3 row2
@@ -738,7 +738,7 @@ theorem witnessOK3 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 4 row3
@@ -773,7 +773,7 @@ theorem witnessOK4 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern4 sizeOK4 5 row4
@@ -807,7 +807,7 @@ theorem witnessOK5 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 0 row5
@@ -841,7 +841,7 @@ theorem witnessOK6 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern6 sizeOK6 1 row6
@@ -875,7 +875,7 @@ theorem witnessOK7 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 2 row7
@@ -909,7 +909,7 @@ theorem witnessOK8 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern8 sizeOK8 3 row8
@@ -944,7 +944,7 @@ theorem witnessOK9 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 4 row9
@@ -957,7 +957,7 @@ noncomputable def row10 : WeightedRow := ⟨mkRat (582285) 67108864, degreeTerms
     -1;35797 -1;36010 -1;36059 -1;36147 -1;36188 -1;36259 -1;36308 -1;36400 -1;36438 -1;36501 -1;3\
     6573 -1"⟩
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   rowOK9 H w D hD
@@ -991,7 +991,7 @@ theorem witnessOK11 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 0 row11
@@ -1026,7 +1026,7 @@ theorem witnessOK12 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 1 row12
@@ -1061,7 +1061,7 @@ theorem witnessOK13 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 2 row13
@@ -1096,7 +1096,7 @@ theorem witnessOK14 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern14 sizeOK14 3 row14
@@ -1131,7 +1131,7 @@ theorem witnessOK15 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 4 row15
@@ -1141,7 +1141,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -1165,7 +1165,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -1207,7 +1207,7 @@ theorem witnessOK0 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 5 row0
@@ -1241,7 +1241,7 @@ theorem witnessOK1 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 0 row1
@@ -1275,7 +1275,7 @@ theorem witnessOK2 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 1 row2
@@ -1309,7 +1309,7 @@ theorem witnessOK3 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 2 row3
@@ -1343,7 +1343,7 @@ theorem witnessOK4 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern4 sizeOK4 3 row4
@@ -1378,7 +1378,7 @@ theorem witnessOK5 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 4 row5
@@ -1391,7 +1391,7 @@ noncomputable def row6 : WeightedRow := ⟨mkRat (27479) 8388608, degreeTerms% "
     -1;35767 -1;35799 -1;36012 -1;36061 -1;36149 -1;36190 -1;36261 -1;36310 -1;36402 -1;36440 \
     -1;36503 -1;36575 -1"⟩
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   rowOK5 H w D hD
@@ -1425,7 +1425,7 @@ theorem witnessOK7 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 0 row7
@@ -1460,7 +1460,7 @@ theorem witnessOK8 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern8 sizeOK8 1 row8
@@ -1495,7 +1495,7 @@ theorem witnessOK9 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 2 row9
@@ -1530,7 +1530,7 @@ theorem witnessOK10 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern10 sizeOK10 3 row10
@@ -1565,7 +1565,7 @@ theorem witnessOK11 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 4 row11
@@ -1600,7 +1600,7 @@ theorem witnessOK12 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 5 row12
@@ -1635,7 +1635,7 @@ theorem witnessOK13 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 0 row13
@@ -1670,7 +1670,7 @@ theorem witnessOK14 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern14 sizeOK14 1 row14
@@ -1705,7 +1705,7 @@ theorem witnessOK15 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 2 row15
@@ -1715,7 +1715,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -1739,7 +1739,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -1781,7 +1781,7 @@ theorem witnessOK0 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 3 row0
@@ -1816,7 +1816,7 @@ theorem witnessOK1 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 4 row1
@@ -1851,7 +1851,7 @@ theorem witnessOK2 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 5 row2
@@ -1886,7 +1886,7 @@ theorem witnessOK3 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 0 row3
@@ -1921,7 +1921,7 @@ theorem witnessOK4 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern4 sizeOK4 1 row4
@@ -1956,7 +1956,7 @@ theorem witnessOK5 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 2 row5
@@ -1991,7 +1991,7 @@ theorem witnessOK6 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern6 sizeOK6 3 row6
@@ -2026,7 +2026,7 @@ theorem witnessOK7 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 4 row7
@@ -2061,7 +2061,7 @@ theorem witnessOK8 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern8 sizeOK8 5 row8
@@ -2096,7 +2096,7 @@ theorem witnessOK9 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 0 row9
@@ -2131,7 +2131,7 @@ theorem witnessOK10 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern10 sizeOK10 1 row10
@@ -2166,7 +2166,7 @@ theorem witnessOK11 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 2 row11
@@ -2201,7 +2201,7 @@ theorem witnessOK12 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 3 row12
@@ -2236,7 +2236,7 @@ theorem witnessOK13 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 4 row13
@@ -2271,7 +2271,7 @@ theorem witnessOK14 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern14 sizeOK14 5 row14
@@ -2305,7 +2305,7 @@ theorem witnessOK15 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 0 row15
@@ -2315,7 +2315,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -2339,7 +2339,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -2383,7 +2383,7 @@ theorem witnessOK0 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 1 row0
@@ -2417,7 +2417,7 @@ theorem witnessOK1 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 2 row1
@@ -2451,7 +2451,7 @@ theorem witnessOK2 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 3 row2
@@ -2486,7 +2486,7 @@ theorem witnessOK3 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 4 row3
@@ -2499,7 +2499,7 @@ noncomputable def row4 : WeightedRow := ⟨mkRat (836219) 67108864, degreeTerms%
     1 -1;35766 -1;35818 -1;36022 -1;36087 -1;36154 -1;36209 -1;36271 -1;36336 -1;36409 -1;3644\
     7 -1;36508 -1;36580 -1"⟩
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   rowOK3 H w D hD
@@ -2533,7 +2533,7 @@ theorem witnessOK5 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 0 row5
@@ -2568,7 +2568,7 @@ theorem witnessOK6 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern6 sizeOK6 1 row6
@@ -2603,7 +2603,7 @@ theorem witnessOK7 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 2 row7
@@ -2638,7 +2638,7 @@ theorem witnessOK8 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern8 sizeOK8 3 row8
@@ -2673,7 +2673,7 @@ theorem witnessOK9 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 4 row9
@@ -2708,7 +2708,7 @@ theorem witnessOK10 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern10 sizeOK10 5 row10
@@ -2742,7 +2742,7 @@ theorem witnessOK11 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 0 row11
@@ -2776,7 +2776,7 @@ theorem witnessOK12 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 1 row12
@@ -2810,7 +2810,7 @@ theorem witnessOK13 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 2 row13
@@ -2844,7 +2844,7 @@ theorem witnessOK14 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern14 sizeOK14 3 row14
@@ -2879,7 +2879,7 @@ theorem witnessOK15 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 4 row15
@@ -2889,7 +2889,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -2913,7 +2913,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -2955,7 +2955,7 @@ theorem witnessOK0 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 4 row0
@@ -2990,7 +2990,7 @@ theorem witnessOK1 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 0 row1
@@ -3025,7 +3025,7 @@ theorem witnessOK2 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 1 row2
@@ -3060,7 +3060,7 @@ theorem witnessOK3 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 2 row3
@@ -3095,7 +3095,7 @@ theorem witnessOK4 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern4 sizeOK4 3 row4
@@ -3130,7 +3130,7 @@ theorem witnessOK5 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 4 row5
@@ -3165,7 +3165,7 @@ theorem witnessOK6 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern6 sizeOK6 5 row6
@@ -3199,7 +3199,7 @@ theorem witnessOK7 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 0 row7
@@ -3233,7 +3233,7 @@ theorem witnessOK8 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern8 sizeOK8 1 row8
@@ -3267,7 +3267,7 @@ theorem witnessOK9 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 2 row9
@@ -3301,7 +3301,7 @@ theorem witnessOK10 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern10 sizeOK10 3 row10
@@ -3336,7 +3336,7 @@ theorem witnessOK11 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 4 row11
@@ -3349,7 +3349,7 @@ noncomputable def row12 : WeightedRow := ⟨mkRat (-2760221) 33554432, degreeTer
     5386 -1;35772 -1;35822 -1;36028 -1;36091 -1;36160 -1;36213 -1;36277 -1;36340 -1;36413 -1;3\
     6451 -1;36512 -1;36584 -1"⟩
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   rowOK11 H w D hD
@@ -3383,7 +3383,7 @@ theorem witnessOK13 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 0 row13
@@ -3418,7 +3418,7 @@ theorem witnessOK14 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern14 sizeOK14 1 row14
@@ -3453,7 +3453,7 @@ theorem witnessOK15 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 2 row15
@@ -3463,7 +3463,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -3487,7 +3487,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -3529,7 +3529,7 @@ theorem witnessOK0 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 3 row0
@@ -3564,7 +3564,7 @@ theorem witnessOK1 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 4 row1
@@ -3599,7 +3599,7 @@ theorem witnessOK2 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 5 row2
@@ -3633,7 +3633,7 @@ theorem witnessOK3 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 0 row3
@@ -3667,7 +3667,7 @@ theorem witnessOK4 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern4 sizeOK4 1 row4
@@ -3701,7 +3701,7 @@ theorem witnessOK5 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 2 row5
@@ -3735,7 +3735,7 @@ theorem witnessOK6 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern6 sizeOK6 3 row6
@@ -3770,7 +3770,7 @@ theorem witnessOK7 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 4 row7
@@ -3783,7 +3783,7 @@ noncomputable def row8 : WeightedRow := ⟨mkRat (1028253) 33554432, degreeTerms
     -1;35824 -1;36032 -1;36093 -1;36164 -1;36215 -1;36281 -1;36342 -1;36415 -1;36453 -1;36514 -1;3\
     6586 -1"⟩
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   rowOK7 H w D hD
@@ -3816,7 +3816,7 @@ theorem witnessOK9 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 0 row9
@@ -3850,7 +3850,7 @@ theorem witnessOK10 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern10 sizeOK10 1 row10
@@ -3884,7 +3884,7 @@ theorem witnessOK11 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 2 row11
@@ -3918,7 +3918,7 @@ theorem witnessOK12 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 3 row12
@@ -3953,7 +3953,7 @@ theorem witnessOK13 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 4 row13
@@ -3966,7 +3966,7 @@ noncomputable def row14 : WeightedRow := ⟨mkRat (-1714435) 67108864, degreeTer
     5394 -1;35774 -1;35825 -1;36033 -1;36094 -1;36165 -1;36216 -1;36282 -1;36343 -1;36454 -1;3\
     6526 -1;36587 -1;36637 -1"⟩
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   rowOK13 H w D hD
@@ -3999,7 +3999,7 @@ theorem witnessOK15 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 0 row15
@@ -4009,7 +4009,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -4033,7 +4033,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -4074,7 +4074,7 @@ theorem witnessOK0 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 1 row0
@@ -4108,7 +4108,7 @@ theorem witnessOK1 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 2 row1
@@ -4142,7 +4142,7 @@ theorem witnessOK2 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 3 row2
@@ -4178,7 +4178,7 @@ theorem witnessOK3 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 4 row3
@@ -4191,7 +4191,7 @@ noncomputable def row4 : WeightedRow := ⟨mkRat (-1376683) 67108864, degreeTerm
     396 -1;35775 -1;35827 -1;36034 -1;36096 -1;36167 -1;36219 -1;36284 -1;36346 -1;36455 -1;36\
     527 -1;36588 -1;36638 -1"⟩
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   rowOK3 H w D hD
@@ -4224,7 +4224,7 @@ theorem witnessOK5 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 0 row5
@@ -4258,7 +4258,7 @@ theorem witnessOK6 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern6 sizeOK6 1 row6
@@ -4292,7 +4292,7 @@ theorem witnessOK7 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 2 row7
@@ -4326,7 +4326,7 @@ theorem witnessOK8 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern8 sizeOK8 3 row8
@@ -4362,7 +4362,7 @@ theorem witnessOK9 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 4 row9
@@ -4375,7 +4375,7 @@ noncomputable def row10 : WeightedRow := ⟨mkRat (-410375) 67108864, degreeTerm
     397 -1;35776 -1;35828 -1;36035 -1;36097 -1;36166 -1;36218 -1;36283 -1;36345 -1;36456 -1;36\
     528 -1;36589 -1;36639 -1"⟩
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   rowOK9 H w D hD
@@ -4409,7 +4409,7 @@ theorem witnessOK11 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 0 row11
@@ -4444,7 +4444,7 @@ theorem witnessOK12 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 1 row12
@@ -4479,7 +4479,7 @@ theorem witnessOK13 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 2 row13
@@ -4514,7 +4514,7 @@ theorem witnessOK14 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern14 sizeOK14 3 row14
@@ -4549,7 +4549,7 @@ theorem witnessOK15 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 4 row15
@@ -4559,7 +4559,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -4583,7 +4583,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -4628,7 +4628,7 @@ theorem witnessOK0 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 5 row0
@@ -4662,7 +4662,7 @@ theorem witnessOK1 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 0 row1
@@ -4696,7 +4696,7 @@ theorem witnessOK2 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 1 row2
@@ -4730,7 +4730,7 @@ theorem witnessOK3 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 2 row3
@@ -4764,7 +4764,7 @@ theorem witnessOK4 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern4 sizeOK4 3 row4
@@ -4800,7 +4800,7 @@ theorem witnessOK5 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 4 row5
@@ -4813,7 +4813,7 @@ noncomputable def row6 : WeightedRow := ⟨mkRat (-109535) 8388608, degreeTerms%
     0 -1;35778 -1;35830 -1;36038 -1;36100 -1;36169 -1;36221 -1;36287 -1;36349 -1;36461 -1;3653\
     3 -1;36595 -1;36645 -1"⟩
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   rowOK5 H w D hD
@@ -4847,7 +4847,7 @@ theorem witnessOK7 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 0 row7
@@ -4882,7 +4882,7 @@ theorem witnessOK8 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern8 sizeOK8 1 row8
@@ -4917,7 +4917,7 @@ theorem witnessOK9 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 2 row9
@@ -4952,7 +4952,7 @@ theorem witnessOK10 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern10 sizeOK10 3 row10
@@ -4987,7 +4987,7 @@ theorem witnessOK11 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 4 row11
@@ -5022,7 +5022,7 @@ theorem witnessOK12 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 5 row12
@@ -5056,7 +5056,7 @@ theorem witnessOK13 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 0 row13
@@ -5090,7 +5090,7 @@ theorem witnessOK14 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern14 sizeOK14 1 row14
@@ -5124,7 +5124,7 @@ theorem witnessOK15 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 2 row15
@@ -5134,7 +5134,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -5158,7 +5158,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -5199,7 +5199,7 @@ theorem witnessOK0 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 3 row0
@@ -5234,7 +5234,7 @@ theorem witnessOK1 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 4 row1
@@ -5247,7 +5247,7 @@ noncomputable def row2 : WeightedRow := ⟨mkRat (-362099) 67108864, degreeTerms
     -1;35834 -1;36042 -1;36104 -1;36173 -1;36225 -1;36291 -1;36353 -1;36463 -1;36535 -1;36597 -1;3\
     6647 -1"⟩
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   rowOK1 H w D hD
@@ -5280,7 +5280,7 @@ theorem witnessOK3 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 0 row3
@@ -5314,7 +5314,7 @@ theorem witnessOK4 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern4 sizeOK4 1 row4
@@ -5349,7 +5349,7 @@ theorem witnessOK5 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 2 row5
@@ -5383,7 +5383,7 @@ theorem witnessOK6 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern6 sizeOK6 3 row6
@@ -5419,7 +5419,7 @@ theorem witnessOK7 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 4 row7
@@ -5432,7 +5432,7 @@ noncomputable def row8 : WeightedRow := ⟨mkRat (-467451) 33554432, degreeTerms
     -1;35835 -1;36043 -1;36105 -1;36182 -1;36226 -1;36301 -1;36354 -1;36464 -1;36536 -1;36598 -1;3\
     6648 -1"⟩
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   rowOK7 H w D hD
@@ -5465,7 +5465,7 @@ theorem witnessOK9 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 0 row9
@@ -5499,7 +5499,7 @@ theorem witnessOK10 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern10 sizeOK10 1 row10
@@ -5534,7 +5534,7 @@ theorem witnessOK11 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 2 row11
@@ -5568,7 +5568,7 @@ theorem witnessOK12 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 3 row12
@@ -5604,7 +5604,7 @@ theorem witnessOK13 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 4 row13
@@ -5617,7 +5617,7 @@ noncomputable def row14 : WeightedRow := ⟨mkRat (-516799) 67108864, degreeTerm
     414 -1;35784 -1;35836 -1;36044 -1;36106 -1;36175 -1;36227 -1;36293 -1;36355 -1;36465 -1;36\
     537 -1;36599 -1;36649 -1"⟩
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   rowOK13 H w D hD
@@ -5651,7 +5651,7 @@ theorem witnessOK15 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 0 row15
@@ -5661,7 +5661,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -5685,7 +5685,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -5727,7 +5727,7 @@ theorem witnessOK0 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 1 row0
@@ -5763,7 +5763,7 @@ theorem witnessOK1 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 2 row1
@@ -5798,7 +5798,7 @@ theorem witnessOK2 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 3 row2
@@ -5833,7 +5833,7 @@ theorem witnessOK3 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 4 row3
@@ -5868,7 +5868,7 @@ theorem witnessOK4 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern4 sizeOK4 5 row4
@@ -5902,7 +5902,7 @@ theorem witnessOK5 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 0 row5
@@ -5936,7 +5936,7 @@ theorem witnessOK6 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern6 sizeOK6 1 row6
@@ -5971,7 +5971,7 @@ theorem witnessOK7 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 2 row7
@@ -6005,7 +6005,7 @@ theorem witnessOK8 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern8 sizeOK8 3 row8
@@ -6041,7 +6041,7 @@ theorem witnessOK9 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 4 row9
@@ -6054,7 +6054,7 @@ noncomputable def row10 : WeightedRow := ⟨mkRat (-179625) 33554432, degreeTerm
     417 -1;35786 -1;35838 -1;36047 -1;36109 -1;36184 -1;36231 -1;36304 -1;36360 -1;36470 -1;36\
     542 -1;36604 -1;36654 -1"⟩
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   rowOK9 H w D hD
@@ -6088,7 +6088,7 @@ theorem witnessOK11 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 0 row11
@@ -6123,7 +6123,7 @@ theorem witnessOK12 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 1 row12
@@ -6159,7 +6159,7 @@ theorem witnessOK13 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 2 row13
@@ -6194,7 +6194,7 @@ theorem witnessOK14 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern14 sizeOK14 3 row14
@@ -6230,7 +6230,7 @@ theorem witnessOK15 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 4 row15
@@ -6240,7 +6240,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -6264,7 +6264,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -6306,7 +6306,7 @@ theorem witnessOK0 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 5 row0
@@ -6340,7 +6340,7 @@ theorem witnessOK1 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 0 row1
@@ -6374,7 +6374,7 @@ theorem witnessOK2 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 1 row2
@@ -6409,7 +6409,7 @@ theorem witnessOK3 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 2 row3
@@ -6443,7 +6443,7 @@ theorem witnessOK4 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern4 sizeOK4 3 row4
@@ -6479,7 +6479,7 @@ theorem witnessOK5 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 4 row5
@@ -6492,7 +6492,7 @@ noncomputable def row6 : WeightedRow := ⟨mkRat (284667) 67108864, degreeTerms%
     0 -1;35790 -1;35840 -1;36051 -1;36111 -1;36188 -1;36233 -1;36308 -1;36362 -1;36472 -1;3654\
     4 -1;36606 -1;36656 -1"⟩
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   rowOK5 H w D hD
@@ -6525,7 +6525,7 @@ theorem witnessOK7 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 0 row7
@@ -6559,7 +6559,7 @@ theorem witnessOK8 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern8 sizeOK8 1 row8
@@ -6593,7 +6593,7 @@ theorem witnessOK9 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 2 row9
@@ -6627,7 +6627,7 @@ theorem witnessOK10 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern10 sizeOK10 3 row10
@@ -6663,7 +6663,7 @@ theorem witnessOK11 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 4 row11
@@ -6676,7 +6676,7 @@ noncomputable def row12 : WeightedRow := ⟨mkRat (-963887) 67108864, degreeTerm
     421 -1;35791 -1;35841 -1;36052 -1;36112 -1;36174 -1;36226 -1;36292 -1;36354 -1;36473 -1;36\
     545 -1;36607 -1;36657 -1"⟩
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   rowOK11 H w D hD
@@ -6710,7 +6710,7 @@ theorem witnessOK13 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 0 row13
@@ -6745,7 +6745,7 @@ theorem witnessOK14 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern14 sizeOK14 1 row14
@@ -6780,7 +6780,7 @@ theorem witnessOK15 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 2 row15
@@ -6790,7 +6790,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -6814,7 +6814,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -6859,7 +6859,7 @@ theorem witnessOK0 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 3 row0
@@ -6894,7 +6894,7 @@ theorem witnessOK1 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 4 row1
@@ -6929,7 +6929,7 @@ theorem witnessOK2 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 5 row2
@@ -6963,7 +6963,7 @@ theorem witnessOK3 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 0 row3
@@ -6997,7 +6997,7 @@ theorem witnessOK4 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern4 sizeOK4 1 row4
@@ -7031,7 +7031,7 @@ theorem witnessOK5 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 2 row5
@@ -7065,7 +7065,7 @@ theorem witnessOK6 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern6 sizeOK6 3 row6
@@ -7100,7 +7100,7 @@ theorem witnessOK7 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 4 row7
@@ -7113,7 +7113,7 @@ noncomputable def row8 : WeightedRow := ⟨mkRat (-7293885) 67108864, degreeTerm
     424 -1;35793 -1;35843 -1;36055 -1;36115 -1;36177 -1;36229 -1;36296 -1;36358 -1;36478 -1;36\
     550 -1;36611 -1;36661 -1"⟩
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   rowOK7 H w D hD
@@ -7147,7 +7147,7 @@ theorem witnessOK9 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 0 row9
@@ -7182,7 +7182,7 @@ theorem witnessOK10 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern10 sizeOK10 1 row10
@@ -7217,7 +7217,7 @@ theorem witnessOK11 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 2 row11
@@ -7252,7 +7252,7 @@ theorem witnessOK12 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 3 row12
@@ -7287,7 +7287,7 @@ theorem witnessOK13 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 4 row13
@@ -7322,7 +7322,7 @@ theorem witnessOK14 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern14 sizeOK14 5 row14
@@ -7356,7 +7356,7 @@ theorem witnessOK15 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 0 row15
@@ -7366,7 +7366,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -7390,7 +7390,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -7431,7 +7431,7 @@ theorem witnessOK0 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 1 row0
@@ -7465,7 +7465,7 @@ theorem witnessOK1 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 2 row1
@@ -7499,7 +7499,7 @@ theorem witnessOK2 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 3 row2
@@ -7534,7 +7534,7 @@ theorem witnessOK3 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 4 row3
@@ -7547,7 +7547,7 @@ noncomputable def row4 : WeightedRow := ⟨mkRat (-652037) 16777216, degreeTerms
     -1;35845 -1;36059 -1;36117 -1;36181 -1;36233 -1;36300 -1;36362 -1;36480 -1;36552 -1;36613 -1;3\
     6663 -1"⟩
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   rowOK3 H w D hD
@@ -7581,7 +7581,7 @@ theorem witnessOK5 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 0 row5
@@ -7616,7 +7616,7 @@ theorem witnessOK6 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern6 sizeOK6 1 row6
@@ -7651,7 +7651,7 @@ theorem witnessOK7 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 2 row7
@@ -7686,7 +7686,7 @@ theorem witnessOK8 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern8 sizeOK8 3 row8
@@ -7721,7 +7721,7 @@ theorem witnessOK9 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 4 row9
@@ -7756,7 +7756,7 @@ theorem witnessOK10 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern10 sizeOK10 5 row10
@@ -7790,7 +7790,7 @@ theorem witnessOK11 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 0 row11
@@ -7824,7 +7824,7 @@ theorem witnessOK12 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 1 row12
@@ -7858,7 +7858,7 @@ theorem witnessOK13 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 2 row13
@@ -7892,7 +7892,7 @@ theorem witnessOK14 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern14 sizeOK14 3 row14
@@ -7927,7 +7927,7 @@ theorem witnessOK15 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 4 row15
@@ -7937,7 +7937,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -7961,7 +7961,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -8003,7 +8003,7 @@ theorem witnessOK0 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 4 row0
@@ -8038,7 +8038,7 @@ theorem witnessOK1 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 0 row1
@@ -8073,7 +8073,7 @@ theorem witnessOK2 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 1 row2
@@ -8108,7 +8108,7 @@ theorem witnessOK3 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 2 row3
@@ -8143,7 +8143,7 @@ theorem witnessOK4 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern4 sizeOK4 3 row4
@@ -8178,7 +8178,7 @@ theorem witnessOK5 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 4 row5
@@ -8213,7 +8213,7 @@ theorem witnessOK6 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern6 sizeOK6 5 row6
@@ -8248,7 +8248,7 @@ theorem witnessOK7 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 0 row7
@@ -8283,7 +8283,7 @@ theorem witnessOK8 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern8 sizeOK8 1 row8
@@ -8318,7 +8318,7 @@ theorem witnessOK9 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 2 row9
@@ -8353,7 +8353,7 @@ theorem witnessOK10 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern10 sizeOK10 3 row10
@@ -8388,7 +8388,7 @@ theorem witnessOK11 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 4 row11
@@ -8423,7 +8423,7 @@ theorem witnessOK12 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 5 row12
@@ -8458,7 +8458,7 @@ theorem witnessOK13 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 0 row13
@@ -8493,7 +8493,7 @@ theorem witnessOK14 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern14 sizeOK14 1 row14
@@ -8528,7 +8528,7 @@ theorem witnessOK15 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 2 row15
@@ -8538,7 +8538,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -8562,7 +8562,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
@@ -8604,7 +8604,7 @@ theorem witnessOK0 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK0 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern0 sizeOK0 3 row0
@@ -8639,7 +8639,7 @@ theorem witnessOK1 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK1 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern1 sizeOK1 4 row1
@@ -8674,7 +8674,7 @@ theorem witnessOK2 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK2 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern2 sizeOK2 5 row2
@@ -8709,7 +8709,7 @@ theorem witnessOK3 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK3 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern3 sizeOK3 0 row3
@@ -8744,7 +8744,7 @@ theorem witnessOK4 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK4 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern4 sizeOK4 1 row4
@@ -8779,7 +8779,7 @@ theorem witnessOK5 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK5 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern5 sizeOK5 2 row5
@@ -8814,7 +8814,7 @@ theorem witnessOK6 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK6 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern6 sizeOK6 3 row6
@@ -8849,7 +8849,7 @@ theorem witnessOK7 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK7 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern7 sizeOK7 4 row7
@@ -8884,7 +8884,7 @@ theorem witnessOK8 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK8 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern8 sizeOK8 5 row8
@@ -8918,7 +8918,7 @@ theorem witnessOK9 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK9 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern9 sizeOK9 0 row9
@@ -8952,7 +8952,7 @@ theorem witnessOK10 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK10 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern10 sizeOK10 1 row10
@@ -8986,7 +8986,7 @@ theorem witnessOK11 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK11 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern11 sizeOK11 2 row11
@@ -9020,7 +9020,7 @@ theorem witnessOK12 :
   apply DegreeReuse.collectedTerms
   checked_rfl
 
-theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK12 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern12 sizeOK12 3 row12
@@ -9055,7 +9055,7 @@ theorem witnessOK13 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK13 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern13 sizeOK13 4 row13
@@ -9068,7 +9068,7 @@ noncomputable def row14 : WeightedRow := ⟨mkRat (-70015) 4194304, degreeTerms%
     2 -1;35807 -1;35852 -1;36076 -1;36129 -1;36198 -1;36240 -1;36325 -1;36374 -1;36508 -1;3658\
     0 -1;36622 -1;36672 -1"⟩
 
-theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK14 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
   rowOK13 H w D hD
@@ -9102,7 +9102,7 @@ theorem witnessOK15 :
   apply DegreeReuse.exactTerms
   checked_rfl
 
-theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+theorem rowOK15 {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 0 row15
@@ -9112,7 +9112,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
 noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7,
     row8, row9, row10, row11, row12, row13, row14, row15]
 
-theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+theorem verifiedRows {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   intro row hr
@@ -9136,7 +9136,7 @@ theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
   · exact rowOK14 H w D hD
   · exact rowOK15 H w D hD
 
-theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((rows.map degreeReplayTerms).map fun (q, l) =>
       (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=

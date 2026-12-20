@@ -104,7 +104,7 @@ def activeExtension (K : Pattern) (hK : size K ≤ 6) (i : K.Active)
 
 /-- Lemma 3.4(ii) for precisely the canonical keys used in a degree row. -/
 theorem tK_degree (K : Pattern) (hK : size K ≤ 6) (i : K.Active)
-    {V : Type*} [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj]
+    {V : Type*} [Fintype V] (H : SimpleGraph V) [DecidableRel H.Adj]
     (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     tK K H w D =
       (∑ sig : Signatures K i, tK (activeExtension K hK i sig) H w D) +

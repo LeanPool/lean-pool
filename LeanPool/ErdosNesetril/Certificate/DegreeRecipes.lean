@@ -43,7 +43,7 @@ def degreeRecipe (K : Pattern) (h : size K ≤ 6) (i : K.Active) : List (Pattern
 
 /-- The proof of Lemma 3.4(ii) applies to precisely the entries in each recipe. -/
 theorem degreeRecipe_zero (K : Pattern) (h : size K ≤ 6) (i : K.Active)
-    {V : Type*} [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj]
+    {V : Type*} [Fintype V] (H : SimpleGraph V) [DecidableRel H.Adj]
     (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     (((degreeRecipe K h i).map fun (L, q) => (q : ℝ) * tK L H w D).sum) = 0 := by
   have hs : (extensionSignatures K i).toFinset = Finset.univ := by
@@ -78,7 +78,7 @@ theorem degreeRecipe_zero (K : Pattern) (h : size K ≤ 6) (i : K.Active)
 
 /-- The coefficient table of a degree recipe has zero density evaluation. -/
 theorem degreeRecipe_table_zero (K : Pattern) (h : size K ≤ 6) (i : K.Active)
-    {V : Type*} [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj]
+    {V : Type*} [Fintype V] (H : SimpleGraph V) [DecidableRel H.Adj]
     (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     (∑ L : Pattern,
       ((accumulatePatterns (degreeRecipe K h i)).getD (serialize L) 0 : ℝ) * tK L H w D) = 0 := by

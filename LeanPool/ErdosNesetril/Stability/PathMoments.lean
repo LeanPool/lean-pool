@@ -194,7 +194,7 @@ theorem exceptional_relabel_spec (mask : Fin 16) (h : mask ∈ exceptionalSignat
 
 section Densities
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {V : Type*} [Fintype V]
 variable (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
 
 /-- The density of the extension of the marked path by an active position. -/

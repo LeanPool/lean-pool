@@ -33,7 +33,7 @@ def reflectUpperKeys {n : ℕ} (keys : Fin n → Fin n → List PatternKey)
     (i j : Fin n) : List PatternKey :=
   if i ≤ j then keys i j else keys j i
 
-theorem replayBlock_nonneg_upper {V : Type*} [Fintype V] [DecidableEq V]
+theorem replayBlock_nonneg_upper {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (block : CertificateBlock) (root : TypeKey) [Nonempty (Fin root.size)]
     (flags : (i : Fin block.flags.size) →

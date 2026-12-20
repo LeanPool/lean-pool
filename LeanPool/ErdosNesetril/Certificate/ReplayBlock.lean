@@ -128,7 +128,7 @@ theorem evaluate_replayBlockTable {n : ℕ} (q : Fin n → Fin n → ℚ)
 
 /-- The replayed block evaluates to a nonnegative quadratic form in the
 weighted densities of flags. -/
-theorem replayBlock_nonneg {V : Type*} [Fintype V] [DecidableEq V]
+theorem replayBlock_nonneg {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (block : CertificateBlock) (root : TypeKey) [Nonempty (Fin root.size)]
     (flags : (i : Fin block.flags.size) →

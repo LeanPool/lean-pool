@@ -93,7 +93,7 @@ def glueLabel (F : RootedFlag σ r X) (G : RootedFlag σ r Y)
     (glueLeaves (sharedLeaves (σ := σ) r) F.activeFlag G.activeFlag)
     (glueAdj_symm F G cross) (glueAdj_loopless F G cross)
 
-private theorem glueLabel_density {V : Type*} [Fintype V] [DecidableEq V]
+private theorem glueLabel_density {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (F : RootedFlag σ r X) (G : RootedFlag σ r Y)
     (cross : ActivePositions F.active → ActivePositions G.active → Bool)
@@ -169,7 +169,7 @@ theorem sum_forall₂ {A B : Type*} (a : A → ℝ) (b : B → ℝ) (l : List A)
 
 /-- Evaluating the gluing recipe gives the corresponding matrix entry of
 Lemma 3.4(iii). -/
-theorem gluingRecipe_density [Nonempty R] {V : Type*} [Fintype V] [DecidableEq V]
+theorem gluingRecipe_density [Nonempty R] {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (F : RootedFlag σ r X) (G : RootedFlag σ r Y)
     (s : List (Σ n : Fin 6, CertifiedLabel n)) (hs : gluingRecipe F G = some s) :
@@ -214,7 +214,7 @@ theorem checkedGluingTree_eq (caches : ∀ n : Fin 6, MaskCache n)
     checkedGluingTree caches F G = checkedGluing caches F G := by
   simp [checkedGluingTree, checkedGluing, gluingRecipe, ht]
 
-theorem checkedGluing_density [Nonempty R] {V : Type*} [Fintype V] [DecidableEq V]
+theorem checkedGluing_density [Nonempty R] {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (F : RootedFlag σ r X) (G : RootedFlag σ r Y)
     (table : Std.HashMap PatternKey ℚ) (h : checkedGluing allMaskCaches F G = some table) :

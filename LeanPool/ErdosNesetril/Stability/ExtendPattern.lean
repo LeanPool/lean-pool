@@ -110,7 +110,7 @@ theorem doubleMarkedDensity_relabel (σ : A ≃ B)
       rw [hLeaves, σ.symm_apply_apply])
 
 /-- For a canonical pattern whose marks coincide, the labelled formula is (1). -/
-theorem tK_eq_doubleMarkedDensity [DecidableEq V] (K : Pattern)
+theorem tK_eq_doubleMarkedDensity (K : Pattern)
     (hmark : K.data.secondMark = K.data.firstMark) :
     tK K H w D =
       doubleMarkedDensity H w D K.data.adjacent K.data.firstMark

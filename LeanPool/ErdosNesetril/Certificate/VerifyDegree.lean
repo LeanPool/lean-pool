@@ -61,7 +61,7 @@ def checkDegreeRowWith (findPattern : PatternKey → Option Pattern) (caches : �
 
 theorem checkDegreeRowWith_zero (findPattern : PatternKey → Option Pattern) (row : WeightedRow)
     (h : checkDegreeRowWith findPattern allMaskCaches row = true)
-    {V : Type*} [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj]
+    {V : Type*} [Fintype V] (H : SimpleGraph V) [DecidableRel H.Adj]
     (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
   unfold checkDegreeRowWith at h
@@ -94,7 +94,7 @@ def checkDegreeRow (caches : ∀ n : Fin 6, MaskCache n) (row : WeightedRow) : B
 
 theorem checkDegreeRow_zero (row : WeightedRow)
     (h : checkDegreeRow allMaskCaches row = true)
-    {V : Type*} [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj]
+    {V : Type*} [Fintype V] (H : SimpleGraph V) [DecidableRel H.Adj]
     (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 :=
   checkDegreeRowWith_zero _ row h H w D hD

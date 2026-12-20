@@ -17,7 +17,7 @@ namespace EN.Certificate
 
 open scoped BigOperators
 
-theorem replayBlock_nonneg_either {V : Type*} [Fintype V] [DecidableEq V]
+theorem replayBlock_nonneg_either {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (block : CertificateBlock) (root : TypeKey) [Nonempty (Fin root.size)]
     (flags : (i : Fin block.flags.size) →

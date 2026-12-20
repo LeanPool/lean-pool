@@ -57,7 +57,7 @@ noncomputable def page000 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows00224.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows00240.rows.map degreeReplayTerms].flatten
 
-theorem page000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page000.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -154,7 +154,7 @@ noncomputable def page001 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows00480.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows00496.rows.map degreeReplayTerms].flatten
 
-theorem page001_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page001_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page001.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -251,7 +251,7 @@ noncomputable def page002 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows00736.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows00752.rows.map degreeReplayTerms].flatten
 
-theorem page002_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page002_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page002.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -348,7 +348,7 @@ noncomputable def page003 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows00992.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows01008.rows.map degreeReplayTerms].flatten
 
-theorem page003_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page003_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page003.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -445,7 +445,7 @@ noncomputable def page004 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows01248.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows01264.rows.map degreeReplayTerms].flatten
 
-theorem page004_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page004_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page004.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -542,7 +542,7 @@ noncomputable def page005 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows01504.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows01520.rows.map degreeReplayTerms].flatten
 
-theorem page005_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page005_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page005.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -639,7 +639,7 @@ noncomputable def page006 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows01760.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows01776.rows.map degreeReplayTerms].flatten
 
-theorem page006_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page006_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page006.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -736,7 +736,7 @@ noncomputable def page007 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows02016.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows02032.rows.map degreeReplayTerms].flatten
 
-theorem page007_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page007_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page007.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -833,7 +833,7 @@ noncomputable def page008 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows02272.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows02288.rows.map degreeReplayTerms].flatten
 
-theorem page008_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page008_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page008.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -930,7 +930,7 @@ noncomputable def page009 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows02528.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows02544.rows.map degreeReplayTerms].flatten
 
-theorem page009_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page009_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page009.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -1027,7 +1027,7 @@ noncomputable def page010 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows02784.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows02800.rows.map degreeReplayTerms].flatten
 
-theorem page010_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page010_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page010.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -1124,7 +1124,7 @@ noncomputable def page011 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows03040.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows03056.rows.map degreeReplayTerms].flatten
 
-theorem page011_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page011_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page011.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -1221,7 +1221,7 @@ noncomputable def page012 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows03296.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows03312.rows.map degreeReplayTerms].flatten
 
-theorem page012_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page012_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page012.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -1318,7 +1318,7 @@ noncomputable def page013 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows03552.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows03568.rows.map degreeReplayTerms].flatten
 
-theorem page013_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page013_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page013.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -1415,7 +1415,7 @@ noncomputable def page014 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows03808.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows03824.rows.map degreeReplayTerms].flatten
 
-theorem page014_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page014_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page014.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -1512,7 +1512,7 @@ noncomputable def page015 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows04064.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows04080.rows.map degreeReplayTerms].flatten
 
-theorem page015_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page015_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page015.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -1609,7 +1609,7 @@ noncomputable def page016 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows04320.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows04336.rows.map degreeReplayTerms].flatten
 
-theorem page016_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page016_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page016.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -1706,7 +1706,7 @@ noncomputable def page017 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows04576.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows04592.rows.map degreeReplayTerms].flatten
 
-theorem page017_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page017_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page017.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -1803,7 +1803,7 @@ noncomputable def page018 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows04832.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows04848.rows.map degreeReplayTerms].flatten
 
-theorem page018_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page018_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page018.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -1900,7 +1900,7 @@ noncomputable def page019 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows05088.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows05104.rows.map degreeReplayTerms].flatten
 
-theorem page019_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page019_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page019.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -1997,7 +1997,7 @@ noncomputable def page020 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows05344.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows05360.rows.map degreeReplayTerms].flatten
 
-theorem page020_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page020_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page020.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -2094,7 +2094,7 @@ noncomputable def page021 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows05600.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows05616.rows.map degreeReplayTerms].flatten
 
-theorem page021_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page021_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page021.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -2191,7 +2191,7 @@ noncomputable def page022 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows05856.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows05872.rows.map degreeReplayTerms].flatten
 
-theorem page022_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page022_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page022.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -2288,7 +2288,7 @@ noncomputable def page023 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows06112.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows06128.rows.map degreeReplayTerms].flatten
 
-theorem page023_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page023_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page023.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -2385,7 +2385,7 @@ noncomputable def page024 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows06368.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows06384.rows.map degreeReplayTerms].flatten
 
-theorem page024_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page024_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page024.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -2482,7 +2482,7 @@ noncomputable def page025 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows06624.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows06640.rows.map degreeReplayTerms].flatten
 
-theorem page025_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page025_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page025.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -2579,7 +2579,7 @@ noncomputable def page026 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows06880.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows06896.rows.map degreeReplayTerms].flatten
 
-theorem page026_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page026_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page026.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -2676,7 +2676,7 @@ noncomputable def page027 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows07136.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows07152.rows.map degreeReplayTerms].flatten
 
-theorem page027_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page027_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page027.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -2773,7 +2773,7 @@ noncomputable def page028 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows07392.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows07408.rows.map degreeReplayTerms].flatten
 
-theorem page028_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page028_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page028.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -2870,7 +2870,7 @@ noncomputable def page029 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows07648.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows07664.rows.map degreeReplayTerms].flatten
 
-theorem page029_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page029_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page029.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -2967,7 +2967,7 @@ noncomputable def page030 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows07904.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows07920.rows.map degreeReplayTerms].flatten
 
-theorem page030_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page030_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page030.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -3064,7 +3064,7 @@ noncomputable def page031 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows08160.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows08176.rows.map degreeReplayTerms].flatten
 
-theorem page031_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page031_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page031.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -3161,7 +3161,7 @@ noncomputable def page032 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows08416.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows08432.rows.map degreeReplayTerms].flatten
 
-theorem page032_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page032_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page032.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -3258,7 +3258,7 @@ noncomputable def page033 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows08672.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows08688.rows.map degreeReplayTerms].flatten
 
-theorem page033_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page033_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page033.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -3355,7 +3355,7 @@ noncomputable def page034 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows08928.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows08944.rows.map degreeReplayTerms].flatten
 
-theorem page034_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page034_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page034.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -3452,7 +3452,7 @@ noncomputable def page035 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows09184.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows09200.rows.map degreeReplayTerms].flatten
 
-theorem page035_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page035_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page035.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -3549,7 +3549,7 @@ noncomputable def page036 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows09440.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows09456.rows.map degreeReplayTerms].flatten
 
-theorem page036_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page036_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page036.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -3646,7 +3646,7 @@ noncomputable def page037 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows09696.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows09712.rows.map degreeReplayTerms].flatten
 
-theorem page037_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page037_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page037.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -3743,7 +3743,7 @@ noncomputable def page038 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows09952.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows09968.rows.map degreeReplayTerms].flatten
 
-theorem page038_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page038_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page038.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -3840,7 +3840,7 @@ noncomputable def page039 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows10208.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows10224.rows.map degreeReplayTerms].flatten
 
-theorem page039_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page039_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page039.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -3937,7 +3937,7 @@ noncomputable def page040 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows10464.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows10480.rows.map degreeReplayTerms].flatten
 
-theorem page040_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page040_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page040.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -4034,7 +4034,7 @@ noncomputable def page041 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows10720.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows10736.rows.map degreeReplayTerms].flatten
 
-theorem page041_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page041_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page041.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -4131,7 +4131,7 @@ noncomputable def page042 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows10976.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows10992.rows.map degreeReplayTerms].flatten
 
-theorem page042_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page042_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page042.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -4228,7 +4228,7 @@ noncomputable def page043 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows11232.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows11248.rows.map degreeReplayTerms].flatten
 
-theorem page043_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page043_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page043.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -4325,7 +4325,7 @@ noncomputable def page044 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows11488.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows11504.rows.map degreeReplayTerms].flatten
 
-theorem page044_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page044_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page044.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -4422,7 +4422,7 @@ noncomputable def page045 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows11744.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows11760.rows.map degreeReplayTerms].flatten
 
-theorem page045_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page045_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page045.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -4519,7 +4519,7 @@ noncomputable def page046 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows12000.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows12016.rows.map degreeReplayTerms].flatten
 
-theorem page046_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page046_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page046.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -4616,7 +4616,7 @@ noncomputable def page047 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows12256.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows12272.rows.map degreeReplayTerms].flatten
 
-theorem page047_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page047_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page047.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -4713,7 +4713,7 @@ noncomputable def page048 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows12512.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows12528.rows.map degreeReplayTerms].flatten
 
-theorem page048_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page048_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page048.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -4810,7 +4810,7 @@ noncomputable def page049 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows12768.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows12784.rows.map degreeReplayTerms].flatten
 
-theorem page049_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page049_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page049.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -4907,7 +4907,7 @@ noncomputable def page050 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows13024.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows13040.rows.map degreeReplayTerms].flatten
 
-theorem page050_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page050_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page050.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -5004,7 +5004,7 @@ noncomputable def page051 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows13280.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows13296.rows.map degreeReplayTerms].flatten
 
-theorem page051_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page051_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page051.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -5101,7 +5101,7 @@ noncomputable def page052 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows13536.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows13552.rows.map degreeReplayTerms].flatten
 
-theorem page052_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page052_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page052.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -5198,7 +5198,7 @@ noncomputable def page053 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows13792.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows13808.rows.map degreeReplayTerms].flatten
 
-theorem page053_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page053_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page053.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -5295,7 +5295,7 @@ noncomputable def page054 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows14048.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows14064.rows.map degreeReplayTerms].flatten
 
-theorem page054_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page054_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page054.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -5392,7 +5392,7 @@ noncomputable def page055 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows14304.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows14320.rows.map degreeReplayTerms].flatten
 
-theorem page055_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page055_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page055.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -5489,7 +5489,7 @@ noncomputable def page056 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows14560.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows14576.rows.map degreeReplayTerms].flatten
 
-theorem page056_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page056_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page056.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -5586,7 +5586,7 @@ noncomputable def page057 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows14816.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows14832.rows.map degreeReplayTerms].flatten
 
-theorem page057_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page057_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page057.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -5683,7 +5683,7 @@ noncomputable def page058 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows15072.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows15088.rows.map degreeReplayTerms].flatten
 
-theorem page058_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page058_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page058.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -5780,7 +5780,7 @@ noncomputable def page059 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows15328.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows15344.rows.map degreeReplayTerms].flatten
 
-theorem page059_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page059_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page059.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -5877,7 +5877,7 @@ noncomputable def page060 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows15584.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows15600.rows.map degreeReplayTerms].flatten
 
-theorem page060_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page060_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page060.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -5974,7 +5974,7 @@ noncomputable def page061 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows15840.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows15856.rows.map degreeReplayTerms].flatten
 
-theorem page061_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page061_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page061.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -6071,7 +6071,7 @@ noncomputable def page062 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows16096.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows16112.rows.map degreeReplayTerms].flatten
 
-theorem page062_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page062_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page062.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -6168,7 +6168,7 @@ noncomputable def page063 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows16352.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows16368.rows.map degreeReplayTerms].flatten
 
-theorem page063_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page063_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page063.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -6265,7 +6265,7 @@ noncomputable def page064 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows16608.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows16624.rows.map degreeReplayTerms].flatten
 
-theorem page064_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page064_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page064.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -6362,7 +6362,7 @@ noncomputable def page065 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows16864.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows16880.rows.map degreeReplayTerms].flatten
 
-theorem page065_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page065_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page065.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -6459,7 +6459,7 @@ noncomputable def page066 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows17120.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows17136.rows.map degreeReplayTerms].flatten
 
-theorem page066_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page066_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page066.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -6556,7 +6556,7 @@ noncomputable def page067 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows17376.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows17392.rows.map degreeReplayTerms].flatten
 
-theorem page067_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page067_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page067.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -6653,7 +6653,7 @@ noncomputable def page068 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows17632.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows17648.rows.map degreeReplayTerms].flatten
 
-theorem page068_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page068_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page068.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -6750,7 +6750,7 @@ noncomputable def page069 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows17888.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows17904.rows.map degreeReplayTerms].flatten
 
-theorem page069_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page069_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page069.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -6847,7 +6847,7 @@ noncomputable def page070 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows18144.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows18160.rows.map degreeReplayTerms].flatten
 
-theorem page070_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page070_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page070.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -6932,7 +6932,7 @@ noncomputable def page071 : List (ℚ × ReplayTerms) := [
   EN.Certificate.ReplayDegreeRows.Rows18208.rows.map degreeReplayTerms,
   EN.Certificate.ReplayDegreeRows.Rows18224.rows.map degreeReplayTerms].flatten
 
-theorem page071_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page071_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (page071.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w
       D)).sum = 0 := by
@@ -6965,7 +6965,7 @@ theorem page071_support : ReplayCanonicalSupport (page071.flatMap (fun (q, rows)
 /-- Page 000 of the coefficient contribution for group 00. -/
 noncomputable def group00Part000 : List (ℚ × ReplayTerms) := page000 ++ page001
 
-theorem group00Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part000.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -6980,7 +6980,7 @@ theorem group00Part000_support : ReplayCanonicalSupport (group00Part000.flatMap 
 /-- Page 001 of the coefficient contribution for group 00. -/
 noncomputable def group00Part001 : List (ℚ × ReplayTerms) := page002 ++ page003
 
-theorem group00Part001_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part001_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part001.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -6995,7 +6995,7 @@ theorem group00Part001_support : ReplayCanonicalSupport (group00Part001.flatMap 
 /-- Page 002 of the coefficient contribution for group 00. -/
 noncomputable def group00Part002 : List (ℚ × ReplayTerms) := page004 ++ page005
 
-theorem group00Part002_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part002_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part002.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7010,7 +7010,7 @@ theorem group00Part002_support : ReplayCanonicalSupport (group00Part002.flatMap 
 /-- Page 003 of the coefficient contribution for group 00. -/
 noncomputable def group00Part003 : List (ℚ × ReplayTerms) := page006 ++ page007
 
-theorem group00Part003_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part003_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part003.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7025,7 +7025,7 @@ theorem group00Part003_support : ReplayCanonicalSupport (group00Part003.flatMap 
 /-- Page 004 of the coefficient contribution for group 00. -/
 noncomputable def group00Part004 : List (ℚ × ReplayTerms) := page008 ++ page009
 
-theorem group00Part004_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part004_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part004.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7040,7 +7040,7 @@ theorem group00Part004_support : ReplayCanonicalSupport (group00Part004.flatMap 
 /-- Page 005 of the coefficient contribution for group 00. -/
 noncomputable def group00Part005 : List (ℚ × ReplayTerms) := page010 ++ page011
 
-theorem group00Part005_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part005_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part005.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7055,7 +7055,7 @@ theorem group00Part005_support : ReplayCanonicalSupport (group00Part005.flatMap 
 /-- Page 006 of the coefficient contribution for group 00. -/
 noncomputable def group00Part006 : List (ℚ × ReplayTerms) := page012 ++ page013
 
-theorem group00Part006_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part006_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part006.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7070,7 +7070,7 @@ theorem group00Part006_support : ReplayCanonicalSupport (group00Part006.flatMap 
 /-- Page 007 of the coefficient contribution for group 00. -/
 noncomputable def group00Part007 : List (ℚ × ReplayTerms) := page014 ++ page015
 
-theorem group00Part007_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part007_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part007.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7085,7 +7085,7 @@ theorem group00Part007_support : ReplayCanonicalSupport (group00Part007.flatMap 
 /-- Page 008 of the coefficient contribution for group 00. -/
 noncomputable def group00Part008 : List (ℚ × ReplayTerms) := page016 ++ page017
 
-theorem group00Part008_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part008_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part008.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7100,7 +7100,7 @@ theorem group00Part008_support : ReplayCanonicalSupport (group00Part008.flatMap 
 /-- Page 009 of the coefficient contribution for group 00. -/
 noncomputable def group00Part009 : List (ℚ × ReplayTerms) := page018 ++ page019
 
-theorem group00Part009_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part009_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part009.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7115,7 +7115,7 @@ theorem group00Part009_support : ReplayCanonicalSupport (group00Part009.flatMap 
 /-- Page 010 of the coefficient contribution for group 00. -/
 noncomputable def group00Part010 : List (ℚ × ReplayTerms) := page020 ++ page021
 
-theorem group00Part010_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part010_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part010.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7130,7 +7130,7 @@ theorem group00Part010_support : ReplayCanonicalSupport (group00Part010.flatMap 
 /-- Page 011 of the coefficient contribution for group 00. -/
 noncomputable def group00Part011 : List (ℚ × ReplayTerms) := page022 ++ page023
 
-theorem group00Part011_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part011_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part011.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7145,7 +7145,7 @@ theorem group00Part011_support : ReplayCanonicalSupport (group00Part011.flatMap 
 /-- Page 012 of the coefficient contribution for group 00. -/
 noncomputable def group00Part012 : List (ℚ × ReplayTerms) := page024 ++ page025
 
-theorem group00Part012_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part012_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part012.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7160,7 +7160,7 @@ theorem group00Part012_support : ReplayCanonicalSupport (group00Part012.flatMap 
 /-- Page 013 of the coefficient contribution for group 00. -/
 noncomputable def group00Part013 : List (ℚ × ReplayTerms) := page026 ++ page027
 
-theorem group00Part013_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part013_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part013.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7175,7 +7175,7 @@ theorem group00Part013_support : ReplayCanonicalSupport (group00Part013.flatMap 
 /-- Page 014 of the coefficient contribution for group 00. -/
 noncomputable def group00Part014 : List (ℚ × ReplayTerms) := page028 ++ page029
 
-theorem group00Part014_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part014_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part014.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7190,7 +7190,7 @@ theorem group00Part014_support : ReplayCanonicalSupport (group00Part014.flatMap 
 /-- Page 015 of the coefficient contribution for group 00. -/
 noncomputable def group00Part015 : List (ℚ × ReplayTerms) := page030 ++ page031
 
-theorem group00Part015_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part015_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part015.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7205,7 +7205,7 @@ theorem group00Part015_support : ReplayCanonicalSupport (group00Part015.flatMap 
 /-- Page 016 of the coefficient contribution for group 00. -/
 noncomputable def group00Part016 : List (ℚ × ReplayTerms) := page032 ++ page033
 
-theorem group00Part016_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part016_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part016.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7220,7 +7220,7 @@ theorem group00Part016_support : ReplayCanonicalSupport (group00Part016.flatMap 
 /-- Page 017 of the coefficient contribution for group 00. -/
 noncomputable def group00Part017 : List (ℚ × ReplayTerms) := page034 ++ page035
 
-theorem group00Part017_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part017_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part017.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7235,7 +7235,7 @@ theorem group00Part017_support : ReplayCanonicalSupport (group00Part017.flatMap 
 /-- Page 018 of the coefficient contribution for group 00. -/
 noncomputable def group00Part018 : List (ℚ × ReplayTerms) := page036 ++ page037
 
-theorem group00Part018_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part018_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part018.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7250,7 +7250,7 @@ theorem group00Part018_support : ReplayCanonicalSupport (group00Part018.flatMap 
 /-- Page 019 of the coefficient contribution for group 00. -/
 noncomputable def group00Part019 : List (ℚ × ReplayTerms) := page038 ++ page039
 
-theorem group00Part019_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part019_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part019.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7265,7 +7265,7 @@ theorem group00Part019_support : ReplayCanonicalSupport (group00Part019.flatMap 
 /-- Page 020 of the coefficient contribution for group 00. -/
 noncomputable def group00Part020 : List (ℚ × ReplayTerms) := page040 ++ page041
 
-theorem group00Part020_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part020_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part020.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7280,7 +7280,7 @@ theorem group00Part020_support : ReplayCanonicalSupport (group00Part020.flatMap 
 /-- Page 021 of the coefficient contribution for group 00. -/
 noncomputable def group00Part021 : List (ℚ × ReplayTerms) := page042 ++ page043
 
-theorem group00Part021_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part021_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part021.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7295,7 +7295,7 @@ theorem group00Part021_support : ReplayCanonicalSupport (group00Part021.flatMap 
 /-- Page 022 of the coefficient contribution for group 00. -/
 noncomputable def group00Part022 : List (ℚ × ReplayTerms) := page044 ++ page045
 
-theorem group00Part022_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part022_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part022.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7310,7 +7310,7 @@ theorem group00Part022_support : ReplayCanonicalSupport (group00Part022.flatMap 
 /-- Page 023 of the coefficient contribution for group 00. -/
 noncomputable def group00Part023 : List (ℚ × ReplayTerms) := page046 ++ page047
 
-theorem group00Part023_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part023_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part023.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7325,7 +7325,7 @@ theorem group00Part023_support : ReplayCanonicalSupport (group00Part023.flatMap 
 /-- Page 024 of the coefficient contribution for group 00. -/
 noncomputable def group00Part024 : List (ℚ × ReplayTerms) := page048 ++ page049
 
-theorem group00Part024_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part024_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part024.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7340,7 +7340,7 @@ theorem group00Part024_support : ReplayCanonicalSupport (group00Part024.flatMap 
 /-- Page 025 of the coefficient contribution for group 00. -/
 noncomputable def group00Part025 : List (ℚ × ReplayTerms) := page050 ++ page051
 
-theorem group00Part025_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part025_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part025.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7355,7 +7355,7 @@ theorem group00Part025_support : ReplayCanonicalSupport (group00Part025.flatMap 
 /-- Page 026 of the coefficient contribution for group 00. -/
 noncomputable def group00Part026 : List (ℚ × ReplayTerms) := page052 ++ page053
 
-theorem group00Part026_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part026_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part026.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7370,7 +7370,7 @@ theorem group00Part026_support : ReplayCanonicalSupport (group00Part026.flatMap 
 /-- Page 027 of the coefficient contribution for group 00. -/
 noncomputable def group00Part027 : List (ℚ × ReplayTerms) := page054 ++ page055
 
-theorem group00Part027_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part027_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part027.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7385,7 +7385,7 @@ theorem group00Part027_support : ReplayCanonicalSupport (group00Part027.flatMap 
 /-- Page 028 of the coefficient contribution for group 00. -/
 noncomputable def group00Part028 : List (ℚ × ReplayTerms) := page056 ++ page057
 
-theorem group00Part028_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part028_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part028.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7400,7 +7400,7 @@ theorem group00Part028_support : ReplayCanonicalSupport (group00Part028.flatMap 
 /-- Page 029 of the coefficient contribution for group 00. -/
 noncomputable def group00Part029 : List (ℚ × ReplayTerms) := page058 ++ page059
 
-theorem group00Part029_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part029_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part029.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7415,7 +7415,7 @@ theorem group00Part029_support : ReplayCanonicalSupport (group00Part029.flatMap 
 /-- Page 030 of the coefficient contribution for group 00. -/
 noncomputable def group00Part030 : List (ℚ × ReplayTerms) := page060 ++ page061
 
-theorem group00Part030_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part030_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part030.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7430,7 +7430,7 @@ theorem group00Part030_support : ReplayCanonicalSupport (group00Part030.flatMap 
 /-- Page 031 of the coefficient contribution for group 00. -/
 noncomputable def group00Part031 : List (ℚ × ReplayTerms) := page062 ++ page063
 
-theorem group00Part031_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part031_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part031.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7445,7 +7445,7 @@ theorem group00Part031_support : ReplayCanonicalSupport (group00Part031.flatMap 
 /-- Page 032 of the coefficient contribution for group 00. -/
 noncomputable def group00Part032 : List (ℚ × ReplayTerms) := page064 ++ page065
 
-theorem group00Part032_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part032_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part032.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7460,7 +7460,7 @@ theorem group00Part032_support : ReplayCanonicalSupport (group00Part032.flatMap 
 /-- Page 033 of the coefficient contribution for group 00. -/
 noncomputable def group00Part033 : List (ℚ × ReplayTerms) := page066 ++ page067
 
-theorem group00Part033_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part033_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part033.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7475,7 +7475,7 @@ theorem group00Part033_support : ReplayCanonicalSupport (group00Part033.flatMap 
 /-- Page 034 of the coefficient contribution for group 00. -/
 noncomputable def group00Part034 : List (ℚ × ReplayTerms) := page068 ++ page069
 
-theorem group00Part034_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part034_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part034.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7490,7 +7490,7 @@ theorem group00Part034_support : ReplayCanonicalSupport (group00Part034.flatMap 
 /-- Page 035 of the coefficient contribution for group 00. -/
 noncomputable def group00Part035 : List (ℚ × ReplayTerms) := page070 ++ page071
 
-theorem group00Part035_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part035_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group00Part035.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7505,7 +7505,7 @@ theorem group00Part035_support : ReplayCanonicalSupport (group00Part035.flatMap 
 /-- Page 000 of the coefficient contribution for group 01. -/
 noncomputable def group01Part000 : List (ℚ × ReplayTerms) := group00Part000 ++ group00Part001
 
-theorem group01Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part000.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7520,7 +7520,7 @@ theorem group01Part000_support : ReplayCanonicalSupport (group01Part000.flatMap 
 /-- Page 001 of the coefficient contribution for group 01. -/
 noncomputable def group01Part001 : List (ℚ × ReplayTerms) := group00Part002 ++ group00Part003
 
-theorem group01Part001_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part001_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part001.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7535,7 +7535,7 @@ theorem group01Part001_support : ReplayCanonicalSupport (group01Part001.flatMap 
 /-- Page 002 of the coefficient contribution for group 01. -/
 noncomputable def group01Part002 : List (ℚ × ReplayTerms) := group00Part004 ++ group00Part005
 
-theorem group01Part002_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part002_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part002.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7550,7 +7550,7 @@ theorem group01Part002_support : ReplayCanonicalSupport (group01Part002.flatMap 
 /-- Page 003 of the coefficient contribution for group 01. -/
 noncomputable def group01Part003 : List (ℚ × ReplayTerms) := group00Part006 ++ group00Part007
 
-theorem group01Part003_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part003_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part003.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7565,7 +7565,7 @@ theorem group01Part003_support : ReplayCanonicalSupport (group01Part003.flatMap 
 /-- Page 004 of the coefficient contribution for group 01. -/
 noncomputable def group01Part004 : List (ℚ × ReplayTerms) := group00Part008 ++ group00Part009
 
-theorem group01Part004_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part004_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part004.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7580,7 +7580,7 @@ theorem group01Part004_support : ReplayCanonicalSupport (group01Part004.flatMap 
 /-- Page 005 of the coefficient contribution for group 01. -/
 noncomputable def group01Part005 : List (ℚ × ReplayTerms) := group00Part010 ++ group00Part011
 
-theorem group01Part005_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part005_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part005.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7595,7 +7595,7 @@ theorem group01Part005_support : ReplayCanonicalSupport (group01Part005.flatMap 
 /-- Page 006 of the coefficient contribution for group 01. -/
 noncomputable def group01Part006 : List (ℚ × ReplayTerms) := group00Part012 ++ group00Part013
 
-theorem group01Part006_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part006_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part006.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7610,7 +7610,7 @@ theorem group01Part006_support : ReplayCanonicalSupport (group01Part006.flatMap 
 /-- Page 007 of the coefficient contribution for group 01. -/
 noncomputable def group01Part007 : List (ℚ × ReplayTerms) := group00Part014 ++ group00Part015
 
-theorem group01Part007_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part007_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part007.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7625,7 +7625,7 @@ theorem group01Part007_support : ReplayCanonicalSupport (group01Part007.flatMap 
 /-- Page 008 of the coefficient contribution for group 01. -/
 noncomputable def group01Part008 : List (ℚ × ReplayTerms) := group00Part016 ++ group00Part017
 
-theorem group01Part008_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part008_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part008.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7640,7 +7640,7 @@ theorem group01Part008_support : ReplayCanonicalSupport (group01Part008.flatMap 
 /-- Page 009 of the coefficient contribution for group 01. -/
 noncomputable def group01Part009 : List (ℚ × ReplayTerms) := group00Part018 ++ group00Part019
 
-theorem group01Part009_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part009_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part009.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7655,7 +7655,7 @@ theorem group01Part009_support : ReplayCanonicalSupport (group01Part009.flatMap 
 /-- Page 010 of the coefficient contribution for group 01. -/
 noncomputable def group01Part010 : List (ℚ × ReplayTerms) := group00Part020 ++ group00Part021
 
-theorem group01Part010_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part010_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part010.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7670,7 +7670,7 @@ theorem group01Part010_support : ReplayCanonicalSupport (group01Part010.flatMap 
 /-- Page 011 of the coefficient contribution for group 01. -/
 noncomputable def group01Part011 : List (ℚ × ReplayTerms) := group00Part022 ++ group00Part023
 
-theorem group01Part011_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part011_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part011.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7685,7 +7685,7 @@ theorem group01Part011_support : ReplayCanonicalSupport (group01Part011.flatMap 
 /-- Page 012 of the coefficient contribution for group 01. -/
 noncomputable def group01Part012 : List (ℚ × ReplayTerms) := group00Part024 ++ group00Part025
 
-theorem group01Part012_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part012_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part012.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7700,7 +7700,7 @@ theorem group01Part012_support : ReplayCanonicalSupport (group01Part012.flatMap 
 /-- Page 013 of the coefficient contribution for group 01. -/
 noncomputable def group01Part013 : List (ℚ × ReplayTerms) := group00Part026 ++ group00Part027
 
-theorem group01Part013_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part013_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part013.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7715,7 +7715,7 @@ theorem group01Part013_support : ReplayCanonicalSupport (group01Part013.flatMap 
 /-- Page 014 of the coefficient contribution for group 01. -/
 noncomputable def group01Part014 : List (ℚ × ReplayTerms) := group00Part028 ++ group00Part029
 
-theorem group01Part014_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part014_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part014.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7730,7 +7730,7 @@ theorem group01Part014_support : ReplayCanonicalSupport (group01Part014.flatMap 
 /-- Page 015 of the coefficient contribution for group 01. -/
 noncomputable def group01Part015 : List (ℚ × ReplayTerms) := group00Part030 ++ group00Part031
 
-theorem group01Part015_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part015_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part015.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7745,7 +7745,7 @@ theorem group01Part015_support : ReplayCanonicalSupport (group01Part015.flatMap 
 /-- Page 016 of the coefficient contribution for group 01. -/
 noncomputable def group01Part016 : List (ℚ × ReplayTerms) := group00Part032 ++ group00Part033
 
-theorem group01Part016_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part016_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part016.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7760,7 +7760,7 @@ theorem group01Part016_support : ReplayCanonicalSupport (group01Part016.flatMap 
 /-- Page 017 of the coefficient contribution for group 01. -/
 noncomputable def group01Part017 : List (ℚ × ReplayTerms) := group00Part034 ++ group00Part035
 
-theorem group01Part017_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part017_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group01Part017.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7775,7 +7775,7 @@ theorem group01Part017_support : ReplayCanonicalSupport (group01Part017.flatMap 
 /-- Page 000 of the coefficient contribution for group 02. -/
 noncomputable def group02Part000 : List (ℚ × ReplayTerms) := group01Part000 ++ group01Part001
 
-theorem group02Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group02Part000.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7790,7 +7790,7 @@ theorem group02Part000_support : ReplayCanonicalSupport (group02Part000.flatMap 
 /-- Page 001 of the coefficient contribution for group 02. -/
 noncomputable def group02Part001 : List (ℚ × ReplayTerms) := group01Part002 ++ group01Part003
 
-theorem group02Part001_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part001_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group02Part001.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7805,7 +7805,7 @@ theorem group02Part001_support : ReplayCanonicalSupport (group02Part001.flatMap 
 /-- Page 002 of the coefficient contribution for group 02. -/
 noncomputable def group02Part002 : List (ℚ × ReplayTerms) := group01Part004 ++ group01Part005
 
-theorem group02Part002_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part002_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group02Part002.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7820,7 +7820,7 @@ theorem group02Part002_support : ReplayCanonicalSupport (group02Part002.flatMap 
 /-- Page 003 of the coefficient contribution for group 02. -/
 noncomputable def group02Part003 : List (ℚ × ReplayTerms) := group01Part006 ++ group01Part007
 
-theorem group02Part003_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part003_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group02Part003.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7835,7 +7835,7 @@ theorem group02Part003_support : ReplayCanonicalSupport (group02Part003.flatMap 
 /-- Page 004 of the coefficient contribution for group 02. -/
 noncomputable def group02Part004 : List (ℚ × ReplayTerms) := group01Part008 ++ group01Part009
 
-theorem group02Part004_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part004_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group02Part004.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7850,7 +7850,7 @@ theorem group02Part004_support : ReplayCanonicalSupport (group02Part004.flatMap 
 /-- Page 005 of the coefficient contribution for group 02. -/
 noncomputable def group02Part005 : List (ℚ × ReplayTerms) := group01Part010 ++ group01Part011
 
-theorem group02Part005_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part005_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group02Part005.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7865,7 +7865,7 @@ theorem group02Part005_support : ReplayCanonicalSupport (group02Part005.flatMap 
 /-- Page 006 of the coefficient contribution for group 02. -/
 noncomputable def group02Part006 : List (ℚ × ReplayTerms) := group01Part012 ++ group01Part013
 
-theorem group02Part006_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part006_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group02Part006.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7880,7 +7880,7 @@ theorem group02Part006_support : ReplayCanonicalSupport (group02Part006.flatMap 
 /-- Page 007 of the coefficient contribution for group 02. -/
 noncomputable def group02Part007 : List (ℚ × ReplayTerms) := group01Part014 ++ group01Part015
 
-theorem group02Part007_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part007_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group02Part007.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7895,7 +7895,7 @@ theorem group02Part007_support : ReplayCanonicalSupport (group02Part007.flatMap 
 /-- Page 008 of the coefficient contribution for group 02. -/
 noncomputable def group02Part008 : List (ℚ × ReplayTerms) := group01Part016 ++ group01Part017
 
-theorem group02Part008_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part008_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group02Part008.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7910,7 +7910,7 @@ theorem group02Part008_support : ReplayCanonicalSupport (group02Part008.flatMap 
 /-- Page 000 of the coefficient contribution for group 03. -/
 noncomputable def group03Part000 : List (ℚ × ReplayTerms) := group02Part000 ++ group02Part001
 
-theorem group03Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group03Part000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group03Part000.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7925,7 +7925,7 @@ theorem group03Part000_support : ReplayCanonicalSupport (group03Part000.flatMap 
 /-- Page 001 of the coefficient contribution for group 03. -/
 noncomputable def group03Part001 : List (ℚ × ReplayTerms) := group02Part002 ++ group02Part003
 
-theorem group03Part001_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group03Part001_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group03Part001.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7940,7 +7940,7 @@ theorem group03Part001_support : ReplayCanonicalSupport (group03Part001.flatMap 
 /-- Page 002 of the coefficient contribution for group 03. -/
 noncomputable def group03Part002 : List (ℚ × ReplayTerms) := group02Part004 ++ group02Part005
 
-theorem group03Part002_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group03Part002_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group03Part002.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7955,7 +7955,7 @@ theorem group03Part002_support : ReplayCanonicalSupport (group03Part002.flatMap 
 /-- Page 003 of the coefficient contribution for group 03. -/
 noncomputable def group03Part003 : List (ℚ × ReplayTerms) := group02Part006 ++ group02Part007
 
-theorem group03Part003_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group03Part003_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group03Part003.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7970,7 +7970,7 @@ theorem group03Part003_support : ReplayCanonicalSupport (group03Part003.flatMap 
 /-- Page 000 of the coefficient contribution for group 04. -/
 noncomputable def group04Part000 : List (ℚ × ReplayTerms) := group03Part000 ++ group03Part001
 
-theorem group04Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group04Part000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group04Part000.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -7985,7 +7985,7 @@ theorem group04Part000_support : ReplayCanonicalSupport (group04Part000.flatMap 
 /-- Page 001 of the coefficient contribution for group 04. -/
 noncomputable def group04Part001 : List (ℚ × ReplayTerms) := group03Part002 ++ group03Part003
 
-theorem group04Part001_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group04Part001_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group04Part001.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -8000,7 +8000,7 @@ theorem group04Part001_support : ReplayCanonicalSupport (group04Part001.flatMap 
 /-- Page 000 of the coefficient contribution for group 05. -/
 noncomputable def group05Part000 : List (ℚ × ReplayTerms) := group04Part000 ++ group04Part001
 
-theorem group05Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group05Part000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group05Part000.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by
@@ -8015,7 +8015,7 @@ theorem group05Part000_support : ReplayCanonicalSupport (group05Part000.flatMap 
 /-- Page 000 of the coefficient contribution for group 06. -/
 noncomputable def group06Part000 : List (ℚ × ReplayTerms) := group05Part000 ++ group02Part008
 
-theorem group06Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group06Part000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
       (group06Part000.map (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted
       H w D)).sum = 0 := by

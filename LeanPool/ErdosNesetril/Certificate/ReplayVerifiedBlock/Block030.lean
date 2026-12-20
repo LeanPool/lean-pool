@@ -2583,7 +2583,7 @@ theorem weightsOK : ∀ s ∈ block.squares.toList, 0 ≤ s.weight := by
 def table : CoefficientTable := replayBlockTable
     EN.Certificate.ReplaySquareRows.Block030.matrixQ (reflectUpperKeys keys)
 
-theorem table_nonneg {V : Type*} [Fintype V] [DecidableEq V]
+theorem table_nonneg {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (hD : 0 < D) (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) :
     0 ≤ evaluate table (fun K => tK K H w D) :=
@@ -2608,7 +2608,7 @@ theorem termSlice_append (start count rest : ℕ) (h : start + (count + rest) �
       termSlice start count (by omega) ++ termSlice (start + count) rest (by omega) :=
   replayBlockTermsSlice_append _ _ _ _ _ h
 
-theorem terms_nonneg {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_nonneg {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (hD : 0 < D) (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) :
     0 ≤ evaluate (replayTermsTable terms) (fun K => tK K H w D) := by

@@ -140,7 +140,7 @@ theorem page000_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource006Rows016Count007.source,
     EN.Certificate.ReplayResidualRows.BlockSource007.source]
 
-theorem page000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page000.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -301,7 +301,7 @@ theorem page001_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource015Rows024Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource015Rows032Count003.source]
 
-theorem page001_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page001_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page001.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -631,7 +631,7 @@ theorem page002_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource023Rows048Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource023Rows056Count002.source]
 
-theorem page002_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page002_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page002.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -984,7 +984,7 @@ theorem page003_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource031Rows056Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource031Rows064Count005.source]
 
-theorem page003_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page003_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page003.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -1173,7 +1173,7 @@ theorem page004_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource039Rows016Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource039Rows024Count003.source]
 
-theorem page004_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page004_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page004.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -1246,7 +1246,7 @@ theorem page005_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource046.source,
     EN.Certificate.ReplayResidualRows.BlockSource047.source]
 
-theorem page005_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page005_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page005.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -1403,7 +1403,7 @@ theorem page006_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource055Rows024Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource055Rows032Count002.source]
 
-theorem page006_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page006_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page006.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -1554,7 +1554,7 @@ theorem page007_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource063Rows016Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource063Rows024Count008.source]
 
-theorem page007_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page007_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page007.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -1654,7 +1654,7 @@ theorem page008_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource071Rows024Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource071Rows032Count002.source]
 
-theorem page008_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page008_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page008.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -1823,7 +1823,7 @@ theorem page009_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource078.source,
     EN.Certificate.ReplayResidualRows.BlockSource079.source]
 
-theorem page009_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page009_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page009.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -1897,7 +1897,7 @@ theorem page010_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource086.source,
     EN.Certificate.ReplayResidualRows.BlockSource087.source]
 
-theorem page010_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page010_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page010.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -2109,7 +2109,7 @@ theorem page011_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource095Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource095Rows008Count008.source]
 
-theorem page011_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page011_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page011.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -2217,7 +2217,7 @@ theorem page012_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource102Rows008Count004.source,
     EN.Certificate.ReplayResidualRows.BlockSource103.source]
 
-theorem page012_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page012_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page012.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -2344,7 +2344,7 @@ theorem page013_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource110.source,
     EN.Certificate.ReplayResidualRows.BlockSource111Upper.source]
 
-theorem page013_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page013_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page013.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -2406,7 +2406,7 @@ theorem page014_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource118.source,
     EN.Certificate.ReplayResidualRows.BlockSource119.source]
 
-theorem page014_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page014_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page014.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -2463,7 +2463,7 @@ theorem page015_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource126.source,
     EN.Certificate.ReplayResidualRows.BlockSource127.source]
 
-theorem page015_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page015_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page015.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -2522,7 +2522,7 @@ theorem page016_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource134.source,
     EN.Certificate.ReplayResidualRows.BlockSource135.source]
 
-theorem page016_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page016_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page016.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -2606,7 +2606,7 @@ theorem page017_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource142.source,
     EN.Certificate.ReplayResidualRows.BlockSource143.source]
 
-theorem page017_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page017_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page017.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -2669,7 +2669,7 @@ theorem page018_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource150.source,
     EN.Certificate.ReplayResidualRows.BlockSource151.source]
 
-theorem page018_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page018_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page018.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -2753,7 +2753,7 @@ theorem page019_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource158.source,
     EN.Certificate.ReplayResidualRows.BlockSource159.source]
 
-theorem page019_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page019_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page019.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -2841,7 +2841,7 @@ theorem page020_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource166Rows032Count001.source,
     EN.Certificate.ReplayResidualRows.BlockSource167.source]
 
-theorem page020_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page020_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page020.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -2904,7 +2904,7 @@ theorem page021_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource174Rows008Count005.source,
     EN.Certificate.ReplayResidualRows.BlockSource175.source]
 
-theorem page021_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page021_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page021.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -2988,7 +2988,7 @@ theorem page022_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource183Rows024Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource183Rows032Count001.source]
 
-theorem page022_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page022_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page022.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -3052,7 +3052,7 @@ theorem page023_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource191Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource191Rows008Count002.source]
 
-theorem page023_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page023_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page023.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -3185,7 +3185,7 @@ theorem page024_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource199Rows032Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource199Rows040Count002.source]
 
-theorem page024_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page024_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page024.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -3250,7 +3250,7 @@ theorem page025_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource207Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource207Rows008Count005.source]
 
-theorem page025_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page025_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page025.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -3310,7 +3310,7 @@ theorem page026_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource214Rows008Count002.source,
     EN.Certificate.ReplayResidualRows.BlockSource215.source]
 
-theorem page026_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page026_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page026.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -3421,7 +3421,7 @@ theorem page027_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource222.source,
     EN.Certificate.ReplayResidualRows.BlockSource223.source]
 
-theorem page027_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page027_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page027.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -3509,7 +3509,7 @@ theorem page028_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource230Rows032Count001.source,
     EN.Certificate.ReplayResidualRows.BlockSource231.source]
 
-theorem page028_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page028_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page028.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -3597,7 +3597,7 @@ theorem page029_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource239Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource239Rows008Count002.source]
 
-theorem page029_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page029_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page029.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -3673,7 +3673,7 @@ theorem page030_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource246.source,
     EN.Certificate.ReplayResidualRows.BlockSource247.source]
 
-theorem page030_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page030_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page030.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -3770,7 +3770,7 @@ theorem page031_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource254Rows040Count002.source,
     EN.Certificate.ReplayResidualRows.BlockSource255.source]
 
-theorem page031_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page031_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page031.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -3858,7 +3858,7 @@ theorem page032_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource263Rows024Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource263Rows032Count001.source]
 
-theorem page032_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page032_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page032.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -3922,7 +3922,7 @@ theorem page033_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource270Rows008Count002.source,
     EN.Certificate.ReplayResidualRows.BlockSource271.source]
 
-theorem page033_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page033_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page033.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -4020,7 +4020,7 @@ theorem page034_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource278.source,
     EN.Certificate.ReplayResidualRows.BlockSource279.source]
 
-theorem page034_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page034_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page034.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -4107,7 +4107,7 @@ theorem page035_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource286.source,
     EN.Certificate.ReplayResidualRows.BlockSource287.source]
 
-theorem page035_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page035_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page035.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -4215,7 +4215,7 @@ theorem page036_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource294Rows032Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource295.source]
 
-theorem page036_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page036_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page036.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -4328,7 +4328,7 @@ theorem page037_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource303Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource303Rows008Count005.source]
 
-theorem page037_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page037_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page037.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -4539,7 +4539,7 @@ theorem page038_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource311Rows024Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource311Rows032Count006.source]
 
-theorem page038_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page038_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page038.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -4649,7 +4649,7 @@ theorem page039_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource319Rows000Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource319Rows008Count005.source]
 
-theorem page039_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page039_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page039.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -4924,7 +4924,7 @@ theorem page040_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource327Rows104Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource327Rows112Count004.source]
 
-theorem page040_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page040_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page040.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5024,7 +5024,7 @@ theorem page041_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource335Rows040Count008.source,
     EN.Certificate.ReplayResidualRows.BlockSource335Rows048Count003.source]
 
-theorem page041_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page041_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page041.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5096,7 +5096,7 @@ theorem page042_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource342.source,
     EN.Certificate.ReplayResidualRows.BlockSource343.source]
 
-theorem page042_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page042_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page042.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5173,7 +5173,7 @@ theorem page043_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
     EN.Certificate.ReplayResidualRows.BlockSource349.source,
     EN.Certificate.ReplayResidualRows.BlockSource350.source]
 
-theorem page043_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem page043_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (page043.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5219,7 +5219,7 @@ theorem group00Part000_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 19 25, page000_source,
       page001_source, group00Part000, List.flatMap_append]
 
-theorem group00Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part000.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5248,7 +5248,7 @@ theorem group00Part001_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1185 64 65, page002_source,
       page003_source, group00Part001, List.flatMap_append]
 
-theorem group00Part001_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part001_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part001.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5277,7 +5277,7 @@ theorem group00Part002_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1314 32 11, page004_source,
       page005_source, group00Part002, List.flatMap_append]
 
-theorem group00Part002_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part002_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part002.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5306,7 +5306,7 @@ theorem group00Part003_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1357 27 24, page006_source,
       page007_source, group00Part003, List.flatMap_append]
 
-theorem group00Part003_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part003_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part003.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5335,7 +5335,7 @@ theorem group00Part004_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1408 16 29, page008_source,
       page009_source, group00Part004, List.flatMap_append]
 
-theorem group00Part004_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part004_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part004.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5364,7 +5364,7 @@ theorem group00Part005_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1453 11 37, page010_source,
       page011_source, group00Part005, List.flatMap_append]
 
-theorem group00Part005_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part005_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part005.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5393,7 +5393,7 @@ theorem group00Part006_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1501 14 18, page012_source,
       page013_source, group00Part006, List.flatMap_append]
 
-theorem group00Part006_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part006_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part006.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5422,7 +5422,7 @@ theorem group00Part007_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1533 8 9, page014_source,
       page015_source, group00Part007, List.flatMap_append]
 
-theorem group00Part007_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part007_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part007.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5451,7 +5451,7 @@ theorem group00Part008_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 9 13, page016_source,
       page017_source, group00Part008, List.flatMap_append]
 
-theorem group00Part008_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part008_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part008.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5480,7 +5480,7 @@ theorem group00Part009_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1572 9 13, page018_source,
       page019_source, group00Part009, List.flatMap_append]
 
-theorem group00Part009_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part009_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part009.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5509,7 +5509,7 @@ theorem group00Part010_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1594 13 9, page020_source,
       page021_source, group00Part010, List.flatMap_append]
 
-theorem group00Part010_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part010_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part010.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5538,7 +5538,7 @@ theorem group00Part011_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1616 13 9, page022_source,
       page023_source, group00Part011, List.flatMap_append]
 
-theorem group00Part011_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part011_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part011.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5567,7 +5567,7 @@ theorem group00Part012_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1638 22 9, page024_source,
       page025_source, group00Part012, List.flatMap_append]
 
-theorem group00Part012_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part012_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part012.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5596,7 +5596,7 @@ theorem group00Part013_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1669 9 18, page026_source,
       page027_source, group00Part013, List.flatMap_append]
 
-theorem group00Part013_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part013_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part013.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5625,7 +5625,7 @@ theorem group00Part014_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1696 13 13, page028_source,
       page029_source, group00Part014, List.flatMap_append]
 
-theorem group00Part014_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part014_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part014.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5654,7 +5654,7 @@ theorem group00Part015_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1722 12 15, page030_source,
       page031_source, group00Part015, List.flatMap_append]
 
-theorem group00Part015_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part015_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part015.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5683,7 +5683,7 @@ theorem group00Part016_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 13 9, page032_source,
       page033_source, group00Part016, List.flatMap_append]
 
-theorem group00Part016_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part016_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part016.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5712,7 +5712,7 @@ theorem group00Part017_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1771 16 13, page034_source,
       page035_source, group00Part017, List.flatMap_append]
 
-theorem group00Part017_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part017_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part017.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5741,7 +5741,7 @@ theorem group00Part018_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1800 17 14, page036_source,
       page037_source, group00Part018, List.flatMap_append]
 
-theorem group00Part018_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part018_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part018.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5770,7 +5770,7 @@ theorem group00Part019_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1831 33 15, page038_source,
       page039_source, group00Part019, List.flatMap_append]
 
-theorem group00Part019_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part019_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part019.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5799,7 +5799,7 @@ theorem group00Part020_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1879 48 14, page040_source,
       page041_source, group00Part020, List.flatMap_append]
 
-theorem group00Part020_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part020_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part020.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5828,7 +5828,7 @@ theorem group00Part021_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1941 8 7, page042_source,
       page043_source, group00Part021, List.flatMap_append]
 
-theorem group00Part021_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group00Part021_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group00Part021.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5857,7 +5857,7 @@ theorem group01Part000_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 44 129,
       group00Part000_source, group00Part001_source, group01Part000, List.flatMap_append]
 
-theorem group01Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group01Part000.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5886,7 +5886,7 @@ theorem group01Part001_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1314 43 51,
       group00Part002_source, group00Part003_source, group01Part001, List.flatMap_append]
 
-theorem group01Part001_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part001_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group01Part001.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5915,7 +5915,7 @@ theorem group01Part002_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1408 45 48,
       group00Part004_source, group00Part005_source, group01Part002, List.flatMap_append]
 
-theorem group01Part002_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part002_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group01Part002.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5944,7 +5944,7 @@ theorem group01Part003_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1501 32 17,
       group00Part006_source, group00Part007_source, group01Part003, List.flatMap_append]
 
-theorem group01Part003_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part003_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group01Part003.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -5973,7 +5973,7 @@ theorem group01Part004_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 22 22,
       group00Part008_source, group00Part009_source, group01Part004, List.flatMap_append]
 
-theorem group01Part004_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part004_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group01Part004.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6002,7 +6002,7 @@ theorem group01Part005_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1594 22 22,
       group00Part010_source, group00Part011_source, group01Part005, List.flatMap_append]
 
-theorem group01Part005_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part005_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group01Part005.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6031,7 +6031,7 @@ theorem group01Part006_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1638 31 27,
       group00Part012_source, group00Part013_source, group01Part006, List.flatMap_append]
 
-theorem group01Part006_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part006_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group01Part006.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6060,7 +6060,7 @@ theorem group01Part007_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1696 26 27,
       group00Part014_source, group00Part015_source, group01Part007, List.flatMap_append]
 
-theorem group01Part007_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part007_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group01Part007.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6089,7 +6089,7 @@ theorem group01Part008_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 22 29,
       group00Part016_source, group00Part017_source, group01Part008, List.flatMap_append]
 
-theorem group01Part008_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part008_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group01Part008.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6118,7 +6118,7 @@ theorem group01Part009_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1800 31 48,
       group00Part018_source, group00Part019_source, group01Part009, List.flatMap_append]
 
-theorem group01Part009_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part009_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group01Part009.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6147,7 +6147,7 @@ theorem group01Part010_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1879 62 15,
       group00Part020_source, group00Part021_source, group01Part010, List.flatMap_append]
 
-theorem group01Part010_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group01Part010_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group01Part010.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6176,7 +6176,7 @@ theorem group02Part000_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 173 94,
       group01Part000_source, group01Part001_source, group02Part000, List.flatMap_append]
 
-theorem group02Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group02Part000.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6205,7 +6205,7 @@ theorem group02Part001_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1408 93 49,
       group01Part002_source, group01Part003_source, group02Part001, List.flatMap_append]
 
-theorem group02Part001_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part001_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group02Part001.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6234,7 +6234,7 @@ theorem group02Part002_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 44 44,
       group01Part004_source, group01Part005_source, group02Part002, List.flatMap_append]
 
-theorem group02Part002_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part002_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group02Part002.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6263,7 +6263,7 @@ theorem group02Part003_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1638 58 53,
       group01Part006_source, group01Part007_source, group02Part003, List.flatMap_append]
 
-theorem group02Part003_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part003_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group02Part003.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6292,7 +6292,7 @@ theorem group02Part004_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 51 79,
       group01Part008_source, group01Part009_source, group02Part004, List.flatMap_append]
 
-theorem group02Part004_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group02Part004_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group02Part004.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6321,7 +6321,7 @@ theorem group03Part000_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 267 142,
       group02Part000_source, group02Part001_source, group03Part000, List.flatMap_append]
 
-theorem group03Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group03Part000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group03Part000.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6350,7 +6350,7 @@ theorem group03Part001_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1550 88 111,
       group02Part002_source, group02Part003_source, group03Part001, List.flatMap_append]
 
-theorem group03Part001_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group03Part001_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group03Part001.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6379,7 +6379,7 @@ theorem group03Part002_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1749 130 77,
       group02Part004_source, group01Part010_source, group03Part002, List.flatMap_append]
 
-theorem group03Part002_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group03Part002_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group03Part002.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6408,7 +6408,7 @@ theorem group04Part000_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 409 199,
       group03Part000_source, group03Part001_source, group04Part000, List.flatMap_append]
 
-theorem group04Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group04Part000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group04Part000.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by
@@ -6437,7 +6437,7 @@ theorem group05Part000_source :
       EN.Certificate.ReplayResidualRows.AssemblyComposedAtoms.atom 1141 608 207,
       group04Part000_source, group03Part002_source, group05Part000, List.flatMap_append]
 
-theorem group05Part000_eval {V : Type u} [Fintype V] [DecidableEq V]
+theorem group05Part000_eval {V : Type u} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax :
       H.maxDegree ≤ D) (hw : w ≠ 0) : 0 ≤ (group05Part000.map
       (EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.evalWeighted H w D)).sum := by

@@ -157,7 +157,7 @@ theorem certifiedResidual_exact (cert : CertificateInput) (hcert : checkCertifie
 
 private theorem degree_evaluate_zero (cert : CertificateInput)
     (hd : cert.identities.all (checkDegreeRow allMaskCaches) = true)
-    {V : Type*} [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj]
+    {V : Type*} [Fintype V] (H : SimpleGraph V) [DecidableRel H.Adj]
     (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
     ((degreeTerms cert).map fun (q, m) => (q : ℝ) * evaluate m (fun K => tK K H w D)).sum = 0 := by
   simp only [degreeTerms, List.map_map]
@@ -176,7 +176,7 @@ private theorem degree_evaluate_zero (cert : CertificateInput)
 
 private theorem squares_evaluate_nonneg (cert : CertificateInput) (tables : CheckedTables)
     (hs : cert.blocks.toList.mapM (checkedBlock allMaskCaches) = some tables.squares)
-    {V : Type*} [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj]
+    {V : Type*} [Fintype V] (H : SimpleGraph V) [DecidableRel H.Adj]
     (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) :
     0 ≤ ((squareEvaluationTerms tables).map fun (q, m) => (q : ℝ) * evaluate m (fun K => tK K H
       w D)).sum := by
@@ -215,7 +215,7 @@ private theorem computeTables_sound (cert : CertificateInput) (tables : CheckedT
         subst tables
         exact ⟨rfl, hd, rfl⟩
 
-private theorem residual_evaluate {V : Type*} [Fintype V] [DecidableEq V] (H : SimpleGraph V)
+private theorem residual_evaluate {V : Type*} [Fintype V] (H : SimpleGraph V)
     [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax : H.maxDegree ≤ D) (hw : w ≠ 0)
     (cert : CertificateInput) (tables : CheckedTables) (ht : computeTables cert = some tables) :
     objectiveExpansion H w D ≤ evaluate (residualTable cert tables) (fun K => tK K H w D) := by
@@ -230,7 +230,7 @@ private theorem residual_evaluate {V : Type*} [Fintype V] [DecidableEq V] (H : S
 theorem strictSlack_ge_c₀ : c₀ ≤ strictSlack := by
   norm_num [c₀, strictSlack, Rat.mkRat_eq_div]
 
-private theorem residual_evaluate_bound {V : Type*} [Fintype V] [DecidableEq V] (H : SimpleGraph V)
+private theorem residual_evaluate_bound {V : Type*} [Fintype V] (H : SimpleGraph V)
     [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hmax : H.maxDegree ≤ D) (hw₀ : ∀ e, 0 ≤ w e)
     (cert : CertificateInput) (r : CoefficientTable)
     (hr : verifiedPatterns.all (residualOK cert pentagonTables r) = true) :

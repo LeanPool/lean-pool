@@ -39,7 +39,7 @@ theorem evaluate_replayBlockTerms {n : ℕ} (q : Fin n → Fin n → ℚ)
   rw [coefficient_replayTermsTable, coefficient_replayBlockTerms]
   rfl
 
-theorem degreeReplayTerms_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem degreeReplayTerms_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (rows : List WeightedRow)
     (h : ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0) :

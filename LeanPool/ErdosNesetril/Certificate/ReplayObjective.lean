@@ -33,7 +33,7 @@ theorem replayObjectiveKeys_eq :
   simp [replayObjectiveKeys, replayObjectiveInputs, objectivePatternTerms, List.map_map,
     Function.comp_def, ReplayLabel.toLabel_ofLabel, h]
 
-theorem replayObjective_value {V : Type*} [Fintype V] [DecidableEq V]
+theorem replayObjective_value {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hw : w ≠ 0)
     (le : PatternKey → PatternKey → Bool) (terms : List (PatternKey × ℚ))
     (h : replayObjectiveKeys replayObjectiveInputs = terms) :

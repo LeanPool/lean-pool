@@ -42,6 +42,7 @@ def numerator (adj : A → A → Bool) (p q : A × A) (leaves : A → ℕ) : ℝ
 def density (adj : A → A → Bool) (p q : A × A) (leaves : A → ℕ) : ℝ :=
   numerator H w D adj p q leaves / (2 * (D : ℝ) ^ (Fintype.card A - 2) * W₂ H w)
 
+omit [DecidableEq V] in
 theorem density_eq_tK (K : Pattern) :
     density H w D K.data.adjacent K.data.firstMark K.data.secondMark
       (fun i => (K.data.leaves i).val) = tK K H w D := by

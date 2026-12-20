@@ -40,7 +40,7 @@ theorem cut_of_connected {A : Type*} [Fintype A] (G : SimpleGraph A)
 
 /-- Reindex a reduced structure with two marked active edges and at most
 seven positions, then take its canonical representative. -/
-theorem reduced_density_exists {A V : Type*} [Fintype A] [DecidableEq A] [Fintype V] [DecidableEq V]
+theorem reduced_density_exists {A V : Type*} [Fintype A] [DecidableEq A] [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (G : SimpleGraph A) [DecidableRel G.Adj] (conn : G.Connected)
     (p q : A × A) (hp : G.Adj p.1 p.2) (hq : G.Adj q.1 q.2)

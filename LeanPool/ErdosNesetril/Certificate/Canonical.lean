@@ -222,7 +222,7 @@ def canonicalPattern {n : Fin 6} (T : LabelledPattern (n.val + 2))
     (hq : T.adjacent T.secondMark.1 T.secondMark.2 = true) : Pattern :=
   ⟨⟨n, canonicalData T⟩, canonicalData_valid T hs hc hp hq⟩
 
-theorem density_canonical {n : Fin 6} {V : Type*} [Fintype V] [DecidableEq V]
+theorem density_canonical {n : Fin 6} {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (T : LabelledPattern (n.val + 2))
     (hs : n.val + 2 + ∑ i, (T.leaves i).val ≤ 7) (hc : T.activeConnected)

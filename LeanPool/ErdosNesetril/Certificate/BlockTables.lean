@@ -167,6 +167,7 @@ noncomputable def matrix (block : CertificateBlock) (root : TypeKey)
     (flags : Family block root) : Matrix (Fin block.flags.size) (Fin block.flags.size) ℝ :=
   Matrix.of fun i j => RootedFlag.labelledGluingDensity H w D (flags i) (flags j)
 
+omit [DecidableEq V] in
 private theorem blockEntry_value (block : CertificateBlock) (root : TypeKey) [Nonempty (Fin
     root.size)]
     (flags : Family block root) (htree : (statusForest root.graph root.status).IsTree)
@@ -200,6 +201,7 @@ private theorem blockEntry_value (block : CertificateBlock) (root : TypeKey) [No
 
 /-- Contracting the computed coefficients of a valid block is nonnegative
 on the host graph's density vector. -/
+omit [DecidableEq V] in
 theorem checkedBlock_nonneg (block : CertificateBlock) (table : CoefficientTable)
     (hb : checkedBlock allMaskCaches block = some table)
     (hD : 0 < D) (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) :

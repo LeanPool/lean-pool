@@ -57,7 +57,7 @@ theorem replayDegreeRecipe_eq_inputs (K : Pattern) (h : size K ≤ 6) (i : K.Act
     Option.getD_some]
 
 /-- A replayed degree row evaluates to zero against the density vector. -/
-theorem replayDegree_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem replayDegree_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (K : Pattern) (h : size K ≤ 6) (i : K.Active)
     (le : PatternKey → PatternKey → Bool) (raw : List (PatternKey × ℚ))
@@ -75,7 +75,7 @@ def replayDegreeOK (K : Pattern) (h : size K ≤ 6) (i : K.Active)
   (replayDegreeRecipe K h i).any fun recipe =>
     replayEqualRows recipe (row.terms.toList.map fun (key, c) => (key, (c : ℚ)))
 
-theorem replayDegreeOK_zero {V : Type*} [Fintype V] [DecidableEq V]
+theorem replayDegreeOK_zero {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D)
     (K : Pattern) (h : size K ≤ 6) (i : K.Active)
     (row : WeightedRow) (hr : replayDegreeOK K h i row = true) :

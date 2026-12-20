@@ -181,7 +181,7 @@ theorem replayGluing_eq (F : RootedFlag σ status (Fin x)) (G : RootedFlag σ st
   · simp [replayGluingKeys, List.map_map, Function.comp_def, ReplayLabel.toLabel_ofLabel,
       replaySerialize]
 
-theorem replayGluing_density [Nonempty (Fin r)] {V : Type*} [Fintype V] [DecidableEq V]
+theorem replayGluing_density [Nonempty (Fin r)] {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (F : RootedFlag σ status (Fin x)) (G : RootedFlag σ status (Fin y))
     (keys : List PatternKey) (h : replayGluing F G = some keys) :

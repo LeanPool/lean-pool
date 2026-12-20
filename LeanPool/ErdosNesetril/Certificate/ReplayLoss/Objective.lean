@@ -62,7 +62,7 @@ theorem allTermsMatch : replayObjectiveKeys replayObjectiveInputs = allTerms := 
       termsMatch6, termsMatch7, termsMatch8, termsMatch9, termsMatch10, termsMatch11,
       termsMatch12, termsMatch13, termsMatch14, termsMatch15, termsMatch16]
 
-theorem objectiveValue {V : Type*} [Fintype V] [DecidableEq V]
+theorem objectiveValue {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hw : w ≠ 0) :
     evaluate ((replayCollect (fun _ _ => true) allTerms).foldl addSparseTerm ∅)
       (fun K => tK K H w D) = objectiveExpansion H w D :=

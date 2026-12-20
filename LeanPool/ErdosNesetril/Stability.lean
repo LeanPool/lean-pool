@@ -614,6 +614,7 @@ theorem faithfulCycle_iff (φ : Fin 5 → V) :
     · exact (h i j hij).symm.trans decide_eq_true_iff
 
 /-- The cycle density times its normalizing denominator is the total cycle weight. -/
+omit [DecidableEq V] in
 theorem cycleWeights_sum (D : ℕ) (hD : 0 < D) (hne : w ≠ 0) :
     (∑ φ : Fin 5 → V, cycleWeight H w φ) = 2 * (D : ℝ) ^ 3 * W₂ H w * tK cyclePattern H w D := by
   let σ : Equiv.Perm (Fin 5) := Equiv.ofBijective ![0, 3, 2, 1, 4] (by decide)
@@ -797,6 +798,7 @@ private theorem cycleLeaf_relabel_spec (i : Fin 5) :
 
 /-- A marked cycle with an inactive leaf has the same density in cyclic
 order and in canonical order. -/
+omit [DecidableEq V] in
 theorem cycleLeafDensity_eq (i : Fin 5) :
     doubleMarkedDensity H w D cycleAdjacency (0, 1) (fun j => if j = i then 1 else 0) =
       tK (cycleLeafPattern i) H w D := by
@@ -806,6 +808,7 @@ theorem cycleLeafDensity_eq (i : Fin 5) :
   exact doubleMarkedDensity_relabel H w D σ _ _ _ _ _ _ hadj hleaves hmark
 
 /-- Multiplying the one-leaf density by 2D⁴W₂ gives the weighted degree deficit at its parent. -/
+omit [DecidableEq V] in
 theorem cycleLeafWeight_eq (Dpos : 0 < D) (hmax : H.maxDegree ≤ D) (hne : w ≠ 0) (i : Fin 5) :
     (∑ φ, cycleWeight H w φ * (↑(D - H.degree (φ i) : ℕ) : ℝ)) =
       2 * (D : ℝ) ^ 4 * W₂ H w * tK (cycleLeafPattern i) H w D := by
@@ -829,6 +832,7 @@ theorem cycleLeafWeight_eq (Dpos : 0 < D) (hmax : H.maxDegree ≤ D) (hne : w �
   field_simp
 
 /-- The five inactive extensions contribute at most five times the exceptional mass. -/
+omit [DecidableEq V] in
 theorem cycleDeficiency_weight_le (hD : 0 < D) (hmax : H.maxDegree ≤ D) (hne : w ≠ 0)
     (hw : ∀ e, 0 ≤ w e) :
     (∑ φ : Fin 5 → V, cycleWeight H w φ * (cycleDeficiency H D φ : ℝ)) ≤
@@ -938,6 +942,7 @@ theorem badCycleVertices_weight_eq (hD : 0 < D) (hne : w ≠ 0) :
 
 /-- To bound the active contribution, it suffices to bound the density of each
 of the 26 exceptional signatures. -/
+omit [DecidableEq V] in
 theorem badCycleVertices_weight_le (hD : 0 < D) (hne : w ≠ 0)
     (hext : ∀ s ∈ badActiveSignatures, cycleExtensionDensity H w D s ≤ badPatternMass H w D) :
     (∑ φ : Fin 5 → V, cycleWeight H w φ * ((badCycleVertices H φ).card : ℝ)) ≤
@@ -1079,6 +1084,7 @@ variable (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
 
 /-- A connected active diagram that cannot map faithfully to C₅ contributes
 one exceptional pattern density. -/
+omit [DecidableEq V] in
 theorem doubleMarkedDensity_le_bad_of_noMap (n : Fin 6)
     (adj : Fin (n.val + 2) → Fin (n.val + 2) → Bool)
     (hs : ∀ i j, adj i j = adj j i) (hl : ∀ i, adj i i = false) (hc : ConnectedAdj adj)
@@ -1102,6 +1108,7 @@ theorem doubleMarkedDensity_le_bad_of_noMap (n : Fin 6)
   exact tK_le_badPatternMass K hout hD hw
 
 /-- Each bad active signature contributes at most the total exceptional mass. -/
+omit [DecidableEq V] in
 theorem cycleExtensionDensity_le_bad (s : Fin 5 → Bool) (h : s ∈ badActiveSignatures)
     (hD : H.maxDegree ≤ D) (hw : ∀ e, 0 ≤ w e) :
     cycleExtensionDensity H w D s ≤ badPatternMass H w D := by
@@ -1117,6 +1124,7 @@ noncomputable def cycleMissDensity (i j : Fin 5) : ℝ :=
     ((0 : Fin 5).castSucc.castSucc, (1 : Fin 5).castSucc.castSucc) (fun _ => 0)
 
 /-- The missing-pair extensions between prescribed parts lie outside ℘₅. -/
+omit [DecidableEq V] in
 theorem cycleMissDensity_le_bad {i j : Fin 5} (hij : j ∈ cycleSides i)
     (hD : H.maxDegree ≤ D) (hw : ∀ e, 0 ≤ w e) :
     cycleMissDensity H w D i j ≤ badPatternMass H w D := by

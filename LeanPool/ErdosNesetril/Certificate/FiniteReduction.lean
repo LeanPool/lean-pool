@@ -50,7 +50,7 @@ def finiteLabel {A : Type*} [Fintype A]
   else none
 
 theorem finiteLabel_density {A V : Type*} [Fintype A] [DecidableEq A]
-    [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj]
+    [Fintype V] (H : SimpleGraph V) [DecidableRel H.Adj]
     (w : Edge H → ℝ) (D : ℕ) (enumerate : A ≃ Fin (Fintype.card A)) (adj : A → A → Bool) (p q :
       A × A) (leaves : A → ℕ)
     (symm : ∀ i j, adj i j = adj j i) (loopless : ∀ i, adj i i = false)

@@ -142,7 +142,7 @@ theorem matrixAtFlags_eq (i j : Fin block.flags.size) :
 def table : CoefficientTable := replayBlockTable
     matrixAtFlags (reflectUpperKeys keys)
 
-private theorem nonnegativeWithGluing {V : Type*} [Fintype V] [DecidableEq V]
+private theorem nonnegativeWithGluing {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (gluingBlock : CertificateBlock) (r : TypeKey) [Nonempty (Fin r.size)]
     (squares : Array WeightedSquares)
@@ -160,7 +160,7 @@ private theorem nonnegativeWithGluing {V : Type*} [Fintype V] [DecidableEq V]
     (fun i => preparedFlag r gluingBlock.flags[i.val] (present i)) q lookup hq
     (fun i j hij _ => hlookup i j hij) hweights hD hmax hw
 
-theorem table_nonneg {V : Type*} [Fintype V] [DecidableEq V]
+theorem table_nonneg {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (hD : 0 < D) (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) :
     0 ≤ evaluate table (fun K => tK K H w D) :=
@@ -194,7 +194,7 @@ theorem termSlice_append (start count rest : ℕ) (h : start + (count + rest) �
       termSlice start count (by omega) ++ termSlice (start + count) rest (by omega) :=
   replayBlockTermsSlice_append _ _ _ _ _ h
 
-theorem terms_nonneg {V : Type*} [Fintype V] [DecidableEq V]
+theorem terms_nonneg {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ)
     (hD : 0 < D) (hmax : H.maxDegree ≤ D) (hw : w ≠ 0) :
     0 ≤ evaluate (replayTermsTable terms) (fun K => tK K H w D) := by
