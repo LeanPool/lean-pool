@@ -1,0 +1,56 @@
+slug: sparse-circulant-twists
+title: Stable twisted states on sparse circulant graphs
+summary: >-
+  This project models phase twists on finite circulant Kuramoto networks and
+  shows that a connected circulant of order n and degree δ has a nonzero
+  strictly stable twist when 2^δ < n. Strict stability means positivity of
+  the energy Hessian on the zero-sum phase variations. The theory gives a
+  Fourier criterion, improves the minimum-degree lower bound by a positive
+  square-root term in log₂ n, and computes the exact minimum degree at order
+  1019 by a certified construction. It also treats cyclic packings and
+  extensions to finite abelian groups.
+branch: dynamical systems
+authors:
+- Ting-Chun Huang
+entry_module: LeanPool.SparseCirculantTwists
+source:
+  title: Stable twisted states on sparse circulant graphs
+  authors:
+  - Ting-Chun Huang
+  url: https://github.com/tch-netizen/sparse-circulant-twisted-states/blob/146cfdda49ccb0a01e5c0152be528c9a16b137e7/README.md
+  github_repo: tch-netizen/sparse-circulant-twisted-states
+  commit: 146cfdda49ccb0a01e5c0152be528c9a16b137e7
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream README credits OpenAI Codex for the Lean code and proofs,
+  Anthropic Claude for research direction and review, and Ting-Chun Huang for supervision.
+main_declarations:
+- Twist.exists_stable_of_degree
+- Twist.RootGap.min_no_stable_sqrt
+- Twist.Cert.exact_order
+main_results:
+- declaration: Twist.exists_stable_of_degree
+  informal: >-
+    A connected circulant of degree δ on n vertices admits a nonzero twist whose
+    Hessian is strictly positive on zero-sum phase variations if 2^δ < n.
+  source_ref: Sparse existence theorem
+- declaration: Twist.RootGap.min_no_stable_sqrt
+  informal: >-
+    The minimum degree of a connected circulant of order n ≥ 2 with no stable
+    nonzero twist is at least log₂ n plus a positive explicit constant times
+    the square root of log₂ n minus log₂ 3.
+  source_ref: Square-root lower bound
+- declaration: Twist.Cert.exact_order
+  informal: >-
+    The minimum degree of a connected circulant of order 1019 with no stable
+    nonzero twist is 12, and the minimum robust certificate cost at that order is 12.
+  source_ref: Finite certificates and the order 1019
+tags:
+- kuramoto
+- circulant-graphs
+- spectral-graph-theory
+msc:
+- 34D06
+- 05C50

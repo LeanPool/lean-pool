@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Stable twisted states on sparse circulant graphs
+  description: This project models phase twists on finite circulant Kuramoto networks
+    and shows that a connected circulant of order n and degree δ has a nonzero strictly
+    stable twist when 2^δ < n. Strict stability means positivity of the energy Hessian
+    on the zero-sum phase variations. The theory gives a Fourier criterion, improves
+    the minimum-degree lower bound by a positive square-root term in log₂ n, and computes
+    the exact minimum degree at order 1019 by a certified construction. It also treats
+    cyclic packings and extensions to finite abelian groups.
+  authors:
+  - Ting-Chun Huang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 34D06
+  - 05C50
+sources:
+- title: Stable twisted states on sparse circulant graphs
+  id: https://github.com/tch-netizen/sparse-circulant-twisted-states/blob/146cfdda49ccb0a01e5c0152be528c9a16b137e7/README.md
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: tch-netizen/sparse-circulant-twisted-states
+  id: https://github.com/tch-netizen/sparse-circulant-twisted-states/blob/146cfdda49ccb0a01e5c0152be528c9a16b137e7/README.md
+  relationship: adapts
+  note: 'Source revision recorded on import: 146cfdda49ccb0a01e5c0152be528c9a16b137e7.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Twist.exists_stable_of_degree
+  - declaration: Twist.RootGap.min_no_stable_sqrt
+  - declaration: Twist.Cert.exact_order
+automation:
+  methods:
+  - method: agent
+    models: [OpenAI Codex, Anthropic Claude]
+  notes: >-
+    OpenAI Codex wrote the Lean proofs.
+    Anthropic Claude provided research direction and review.
+    Ting-Chun Huang supervised the work.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
