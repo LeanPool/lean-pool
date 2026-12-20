@@ -114,6 +114,9 @@ theorem square_nested_dissection : SquareNestedDissection.{u} := by
 /-- **The planar separator theorem on the machine in linear time.** -/
 theorem separator_machine : SeparatorMachine := SepProg.separatorMachine_holds
 
+/-- The linear-time planar separator runs on a program with only natural word instructions. -/
+theorem word_separator_machine : WordSeparatorMachine := SepProg.wordSeparatorMachine_holds
+
 end PlanarSeparator
 
 end

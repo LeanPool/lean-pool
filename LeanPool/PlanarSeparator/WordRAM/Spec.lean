@@ -98,6 +98,17 @@ inductive Instr : Type
 /-- A program is a finite list of instructions; instruction addresses are list positions. -/
 abbrev Program : Type := List Instr
 
+/-- A real instruction: one that reads or writes a real register or a real memory cell, or
+compares two real registers. -/
+def Instr.isReal : Instr → Bool
+  | .constR .. | .copyR .. | .addR .. | .subR .. | .mulR .. | .divR .. | .loadR .. | .storeR ..
+  | .brLtR .. => true
+  | _ => false
+
+/-- A word program: it contains no real instruction, so its runs touch only the natural
+registers and natural memory. -/
+def Program.IsWord (prog : Program) : Prop := ∀ i ∈ prog, i.isReal = false
+
 /-- A machine configuration. -/
 structure Config where
   /-- The program counter. -/

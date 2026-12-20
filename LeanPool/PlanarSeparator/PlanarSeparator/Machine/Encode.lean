@@ -9,7 +9,9 @@ Authors: Robert D. Barish
 module
 
 public import LeanPool.PlanarSeparator.PlanarSeparator.Machine.Top
+public import LeanPool.PlanarSeparator.WordRAM.Machine.IsWord
 public import Mathlib.Data.List.GetD
+meta import LeanPool.PlanarSeparator.WordRAM.Machine.KernelRfl
 
 /-!
 # The input `sepInput` of the specification
@@ -152,9 +154,8 @@ theorem sepInput_le {W : ℕ} (hW : 16 * m + 12 * n + 3 * ∑ v, w v + 22 ≤ W)
     · have := (di (di.symm i).symm).2; omega
     · have := (di (R.rot (di.symm i))).2; omega
 
-/-- **The target `SeparatorMachine`.** -/
-theorem separatorMachine_holds : SeparatorMachine := by
-  refine ⟨compile sepProg 0 ++ [Instr.halt], ?_⟩
+private theorem separatorProgram_correct :
+    SeparatorProgramCorrect (compile sepProg 0 ++ [Instr.halt]) := by
   intro n m G _ R hR w di hdi W hW
   have hE := enc_sepInput R w di hdi
   have hIn := inHolds_sepInput R w di
@@ -164,6 +165,15 @@ theorem separatorMachine_holds : SeparatorMachine := by
     rw [hsum]; unfold memTop; omega
   obtain ⟨out, h1, h2⟩ := sepProg_sepOut hR w hE hIn hW' (sepInput_le R w di hW)
   exact ⟨out, h1, h2⟩
+
+/-- The separator program uses only word instructions and satisfies the machine specification. -/
+theorem wordSeparatorMachine_holds : WordSeparatorMachine :=
+  ⟨compile sepProg 0 ++ [Instr.halt], Stmt.isWord_compile_halt (by kernel_rfl),
+    separatorProgram_correct⟩
+
+/-- The separator program satisfies the original machine specification. -/
+theorem separatorMachine_holds : SeparatorMachine :=
+  ⟨compile sepProg 0 ++ [Instr.halt], separatorProgram_correct⟩
 
 end SepProg
 

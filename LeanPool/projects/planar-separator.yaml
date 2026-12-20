@@ -2,7 +2,8 @@ slug: planar-separator
 title: Planar separators and nested dissection
 summary: Proves weighted separator bounds for finite plane rotation systems and induced
   vertex sets, constructs separator trees, and verifies fill and arithmetic-operation bounds
-  for nested dissection. Also verifies a linear-step separator program on an explicit RAM.
+  for nested dissection. Also verifies a linear-step separator program using only natural
+  word instructions.
 branch: computer science
 entry_module: LeanPool.PlanarSeparator
 authors:
@@ -57,6 +58,9 @@ main_results:
     ordered by their initial vertices. It halts within 320m + 191n + 403 steps for n vertices
     and m darts when the natural word bound is at least 16m + 12n + 3 times the total weight
     plus 22.
+- declaration: PlanarSeparator.word_separator_machine
+  informal: The separator program meets the same step and word bounds using only natural
+    word instructions.
 tags:
 - planar-graphs
 - graph-separators
