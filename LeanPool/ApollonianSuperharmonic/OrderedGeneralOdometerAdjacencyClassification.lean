@@ -40,26 +40,26 @@ private theorem normalize :
       classical
       exact
         ∀ (C : BandCircle), (¬((∃ (g : BandPackingSymmetry) (P : FordFareyParameter),
-            BandPackingSymmetryCircleAction g (FordCircleCoordinate P.p P.q) = C.1.1) ∨ ∃ (g :
+            BandPackingSymmetryCircleAction g (FordCircleCoordinate P.p P.q) = C.val.val) ∨ ∃ (g :
             BandPackingSymmetry) (K : DiamondParameter), BandPackingSymmetryCircleAction g
-            (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ))) = C.1.1)) → (∀ (q : Fin 4 →
-            CircleCoordinates), (ProperBandQuadruple q) → ((q 0 = C.1.1) → (∃ (g :
+            (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ))) = C.val.val)) → (∀ (q : Fin 4 →
+            CircleCoordinates), (ProperBandQuadruple q) → ((q 0 = C.val.val) → (∃ (g :
             BandPackingSymmetry) (qbar : Fin 4 → CircleCoordinates), Nonempty
             (BandOrderedGeneralConfiguration qbar) ∧ qbar 0 = BandPackingSymmetryCircleAction g
-            C.1.1))) ) := by
+            C.val.val))) ) := by
   classical
   intro C horbit q hq hqC
   obtain ⟨r, g, hregime⟩ := BandRegimeClassification q hq
   let qrot : Fin 4 → CircleCoordinates :=
     ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
   let qbar := BandPackingSymmetryQuadrupleAction g qrot
-  have hchild : qbar 0 = BandPackingSymmetryCircleAction g C.1.1 := by
+  have hchild : qbar 0 = BandPackingSymmetryCircleAction g C.val.val := by
     simp [qbar, qrot, BandPackingSymmetryQuadrupleAction, hqC]
   obtain ⟨ginv, hcancel, _⟩ := BandPackingSymmetryInversePhaseCancellation.2 g
   have hgeneral : Nonempty (BandOrderedGeneralConfiguration qbar) := by
     change Xor (∃ P : FordFareyParameter, 1 < P.q ∧
         qbar = FordRecursiveQuadruple P)
-      (Xor (∃ K : DiamondParameter, 1 < K.1 ∧ qbar = DiamondRecursiveQuadruple K)
+      (Xor (∃ K : DiamondParameter, 1 < K.val ∧ qbar = DiamondRecursiveQuadruple K)
         (Nonempty (BandOrderedGeneralConfiguration qbar))) at hregime
     rcases hregime with ⟨⟨P, _, heq⟩, _⟩ | ⟨hrest, _⟩
     · exfalso
@@ -67,7 +67,7 @@ private theorem normalize :
       left
       refine ⟨ginv, P, ?_⟩
       have he : FordCircleCoordinate P.p P.q =
-          BandPackingSymmetryCircleAction g C.1.1 := by
+          BandPackingSymmetryCircleAction g C.val.val := by
         simpa [heq, FordRecursiveQuadruple] using hchild
       rw [he, hcancel]
     · rcases hrest with ⟨⟨K, _, heq⟩, _⟩ | ⟨hgeneral, _⟩
@@ -76,7 +76,7 @@ private theorem normalize :
         right
         refine ⟨ginv, K, ?_⟩
         have he : DiamondRecursiveQuadruple K 0 =
-            BandPackingSymmetryCircleAction g C.1.1 := by
+            BandPackingSymmetryCircleAction g C.val.val := by
           simpa [heq] using hchild
         rw [he, hcancel]
       · exact hgeneral
@@ -88,16 +88,17 @@ private theorem imageCircle :
       exact
         (-(1 : Fin 3) = 2) → ((-(2 : Fin 3) = 1) → (∀ (g : BandPackingSymmetry), ∀ (D :
             BandCircle), ∀ (p : Fin 4 → CircleCoordinates), (ProperBandQuadruple p) → (∀ (j : Fin
-            4), (p j = D.1.1) → (∃ Dg : BandCircle, Dg.1.1 = BandPackingSymmetryCircleAction g
-            D.1.1)))) ) := by
+            4), (p j = D.val.val) → (∃ Dg : BandCircle, Dg.val.val =
+              BandPackingSymmetryCircleAction g
+            D.val.val)))) ) := by
   classical
   intro neg1 neg2 g D p hp j hj
   let pg := BandPackingSymmetryQuadrupleAction g p
   have hpg := BandPackingSymmetryProperCovariance g p hp
-  have hpos : 0 < (BandPackingSymmetryCircleAction g D.1.1).1 := by
+  have hpos : 0 < (BandPackingSymmetryCircleAction g D.val.val).1 := by
     rw [(BandPackingSymmetryCovariance g).1]
-    exact D.2
-  have hoccurs : ∃ k : Fin 4, pg k = BandPackingSymmetryCircleAction g D.1.1 := by
+    exact D.property
+  have hoccurs : ∃ k : Fin 4, pg k = BandPackingSymmetryCircleAction g D.val.val := by
     cases hrev : BandPackingSymmetryReversesOrientation g <;> fin_cases j
     all_goals
       first
@@ -110,7 +111,7 @@ private theorem imageCircle :
       | exact ⟨3, by simpa [pg, BandPackingSymmetryQuadrupleAction, hrev, neg1, neg2] using
           (congrArg (BandPackingSymmetryCircleAction g) hj)⟩
   obtain ⟨k, hk⟩ := hoccurs
-  exact ⟨⟨⟨BandPackingSymmetryCircleAction g D.1.1,
+  exact ⟨⟨⟨BandPackingSymmetryCircleAction g D.val.val,
     Or.inl hpos, pg, hpg.1, k, hk⟩, hpos⟩, rfl⟩
 
 private theorem transportS :
@@ -118,9 +119,10 @@ private theorem transportS :
       classical
       exact
         (-(1 : Fin 3) = 2) → ((-(2 : Fin 3) = 1) → (∀ (g : BandPackingSymmetry), ∀ (A :
-            BandCircle), ∀ (B : BandCircle), ∀ (Ag : BandCircle), ∀ (Bg : BandCircle), (Ag.1.1 =
-            BandPackingSymmetryCircleAction g A.1.1) → ((Bg.1.1 = BandPackingSymmetryCircleAction
-            g B.1.1) → (∀ (V : ProtoTile), ∀ (W : ProtoTile), ∀ (f : PartialOdometer), ∀ (k :
+            BandCircle), ∀ (B : BandCircle), ∀ (Ag : BandCircle), ∀ (Bg : BandCircle), (Ag.val.val =
+            BandPackingSymmetryCircleAction g A.val.val) → ((Bg.val.val =
+              BandPackingSymmetryCircleAction
+            g B.val.val) → (∀ (V : ProtoTile), ∀ (W : ProtoTile), ∀ (f : PartialOdometer), ∀ (k :
             PartialOdometer), (SubtileLatticeAdjacent A B V W f k) → (SubtileLatticeAdjacent Ag
             Bg (BandPackingSymmetryTileAction g V) (BandPackingSymmetryTileAction g W)
             (BandPackingSymmetryPartialOdometerAction g f)
@@ -135,14 +137,14 @@ private theorem transportS :
       V W f k p p' hfq hkq hp hp' hc hx hy
   let qg := BandPackingSymmetryQuadrupleAction g q
   let ig : Fin 3 := if BandPackingSymmetryReversesOrientation g then -i else i
-  have hqgA : qg 0 = Ag.1.1 := by
+  have hqgA : qg 0 = Ag.val.val := by
     simp [qg, BandPackingSymmetryQuadrupleAction, hqA, hA]
-  have hqgB : qg ig.succ = Bg.1.1 := by
+  have hqgB : qg ig.succ = Bg.val.val := by
     calc
       qg ig.succ = BandPackingSymmetryCircleAction g (q i.succ) := by
         cases hrev : BandPackingSymmetryReversesOrientation g <;> fin_cases i <;>
           simp [qg, ig, BandPackingSymmetryQuadrupleAction, hrev, neg1, neg2]
-      _ = Bg.1.1 := (congrArg (BandPackingSymmetryCircleAction g) hqiB).trans hB.symm
+      _ = Bg.val.val := (congrArg (BandPackingSymmetryCircleAction g) hqiB).trans hB.symm
   refine ⟨by simpa only [← hqgA] using hfg,
     by simpa only [← hqgB] using hkg, r, r', hpr, hpr', qg, ig, s',
     BandPackingSymmetryProperCovariance g q hq, hqgA, hqgB, hcg, hxg, hyg⟩
@@ -151,9 +153,10 @@ private theorem transportL :
     (by
       classical
       exact
-        ∀ (g : BandPackingSymmetry), ∀ (A : BandCircle), ∀ (Ag : BandCircle), (Ag.1.1 =
-            BandPackingSymmetryCircleAction g A.1.1) → (∀ (V : ProtoTile), ∀ (W : ProtoTile), ∀
-            (f : PartialOdometer), ∀ (k : PartialOdometer), (1 < A.1.1.1) → ((LeftLatticeAdjacent
+        ∀ (g : BandPackingSymmetry), ∀ (A : BandCircle), ∀ (Ag : BandCircle), (Ag.val.val =
+            BandPackingSymmetryCircleAction g A.val.val) → (∀ (V : ProtoTile), ∀ (W : ProtoTile), ∀
+            (f : PartialOdometer), ∀ (k : PartialOdometer), (1 < A.val.val.1)
+              → ((LeftLatticeAdjacent
             A V W f k) → (LeftLatticeAdjacent Ag (BandPackingSymmetryTileAction g V)
             (BandPackingSymmetryTileAction g W) (BandPackingSymmetryPartialOdometerAction g f)
             (BandPackingSymmetryPartialOdometerAction g k)))) ) := by
@@ -167,7 +170,7 @@ private theorem transportL :
   obtain ⟨d, r, r', _, hfg, hkg, hpr, hpr', hcg, hxg, hyg, _⟩ :=
     LeftLatticeAdjacentPackingSymmetryTransport g q hq i e V W f k
       p p' hfq hkq hp hp' hc hx hy
-  have hqgA : BandPackingSymmetryQuadrupleAction g q 0 = Ag.1.1 := by
+  have hqgA : BandPackingSymmetryQuadrupleAction g q 0 = Ag.val.val := by
     simp [BandPackingSymmetryQuadrupleAction, hqA, hA]
   refine ⟨by simpa only [← hqgA] using hfg,
     by simpa only [← hqgA] using hkg, r, r', hpr, hpr',
@@ -180,7 +183,7 @@ private theorem layout :
       classical
       exact
         ∀ (q : Fin 4 → CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (D :
-            BandCircle), (q 0 = D.1.1) → (∀ (V : ProtoTile), (BandPrototile (q 0) V) → (Nonempty
+            BandCircle), (q 0 = D.val.val) → (∀ (V : ProtoTile), (BandPrototile (q 0) V) → (Nonempty
             (BandOrderedGeneralLayoutCertificate q cfg D V))) ) := by
   classical
   intro q cfg D hD V hV
@@ -209,11 +212,13 @@ private theorem hgsubAt296 :
       classical
       exact
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (h : PartialOdometer), ∀ (C' : BandCircle), ∀
-            (T' : ProtoTile), ∀ (h' : PartialOdometer), (TileSubodometer C.1.1 C'.1.1 T T' h h')
+            (T' : ProtoTile), ∀ (h' : PartialOdometer), (TileSubodometer C.val.val
+              C'.val.val T T' h h')
                 → (∀ (g : BandPackingSymmetry), ∀
-            (Cg : BandCircle), (Cg.1.1 = BandPackingSymmetryCircleAction g C.1.1) → (∀ (Dg :
-            BandCircle), (Dg.1.1 = BandPackingSymmetryCircleAction g C'.1.1) → (TileSubodometer
-                Cg.1.1 Dg.1.1 (BandPackingSymmetryTileAction
+            (Cg : BandCircle), (Cg.val.val = BandPackingSymmetryCircleAction g C.val.val) → (∀ (Dg :
+            BandCircle), (Dg.val.val = BandPackingSymmetryCircleAction g C'.val.val)
+              → (TileSubodometer
+                Cg.val.val Dg.val.val (BandPackingSymmetryTileAction
             g T) (BandPackingSymmetryTileAction g T') (BandPackingSymmetryPartialOdometerAction g
             h) (BandPackingSymmetryPartialOdometerAction g h')))) ) := by
   classical
@@ -244,8 +249,8 @@ private theorem heqOrig :
       classical
       exact
         ∀ (Cᵢ : BandCircle), ∀ (C' : BandCircle), ∀ (g : BandPackingSymmetry), ∀ (Ig :
-            BandCircle), (Ig.1.1 = BandPackingSymmetryCircleAction g Cᵢ.1.1) → (∀ (Dg :
-            BandCircle), (Dg.1.1 = BandPackingSymmetryCircleAction g C'.1.1) → (∀ (ginv :
+            BandCircle), (Ig.val.val = BandPackingSymmetryCircleAction g Cᵢ.val.val) → (∀ (Dg :
+            BandCircle), (Dg.val.val = BandPackingSymmetryCircleAction g C'.val.val) → (∀ (ginv :
                 BandPackingSymmetry), (∀ (C : CircleCoordinates),
             BandPackingSymmetryCircleAction ginv (BandPackingSymmetryCircleAction g C) = C) →
             ((Dg = Ig) → (C' = Cᵢ)))) ) := by
@@ -253,7 +258,7 @@ private theorem heqOrig :
   intro Cᵢ C' g Ig hIg Dg hDg ginv hcancel heq
   apply Subtype.ext
   apply Subtype.ext
-  have he := congrArg (fun D : BandCircle => D.1.1) heq
+  have he := congrArg (fun D : BandCircle => D.val.val) heq
   rw [hDg, hIg] at he
   simpa only [hcancel] using congrArg (BandPackingSymmetryCircleAction ginv) he
 
@@ -302,21 +307,21 @@ theorem OrderedGeneralOdometerAdjacencyClassification :
     ∀ (C : BandCircle),
       (¬ ((∃ (g : BandPackingSymmetry) (P : FordFareyParameter),
               BandPackingSymmetryCircleAction g
-                (FordCircleCoordinate P.p P.q) = C.1.1) ∨
+                (FordCircleCoordinate P.p P.q) = C.val.val) ∨
             (∃ (g : BandPackingSymmetry) (K : DiamondParameter),
               BandPackingSymmetryCircleAction g
-                (DiamondRecursiveQuadruple K 0) = C.1.1))) →
+                (DiamondRecursiveQuadruple K 0) = C.val.val))) →
       (∀ (T T₀ : ProtoTile) (h h₀ : PartialOdometer),
         RightLatticeAdjacent C T T₀ h h₀ →
         ∀ (C' : BandCircle) (T' : ProtoTile) (h' : PartialOdometer),
-          TileSubodometer C.1.1 C'.1.1 T T' h h' →
+          TileSubodometer C.val.val C'.val.val T T' h h' →
           (FootprintEdges T' ∩ FootprintEdges T₀).Nonempty →
           SubtileLatticeAdjacent C C' T₀ T' h₀ h') ∧
       (∀ (Cᵢ : BandCircle) (T T₀ : ProtoTile)
           (h h₀ : PartialOdometer),
         SubtileLatticeAdjacent C Cᵢ T₀ T h₀ h →
         ∀ (C' : BandCircle) (T' : ProtoTile) (h' : PartialOdometer),
-          TileSubodometer C.1.1 C'.1.1 T₀ T' h₀ h' →
+          TileSubodometer C.val.val C'.val.val T₀ T' h₀ h' →
           (∃ x, x ∈ h'.domain ∧ x ∈ h.domain) →
           (((h'.domain : Set GaussianInt) ∩
               (h.domain : Set GaussianInt)).Subsingleton ∨
@@ -330,19 +335,20 @@ theorem OrderedGeneralOdometerAdjacencyClassification :
   have neg2 : -(2 : Fin 3) = 1 := rfl
   -- Normalize the presentation belonging to the actual adjacency witness.
   have normalize (q : Fin 4 → CircleCoordinates)
-      (hq : ProperBandQuadruple q) (hqC : q 0 = C.1.1) :
+      (hq : ProperBandQuadruple q) (hqC : q 0 = C.val.val) :
       ∃ (g : BandPackingSymmetry) (qbar : Fin 4 → CircleCoordinates),
         Nonempty (BandOrderedGeneralConfiguration qbar) ∧
-        qbar 0 = BandPackingSymmetryCircleAction g C.1.1 := OdometerAdjacencyGeometry.normalize C
+        qbar 0 = BandPackingSymmetryCircleAction g C.val.val :=
+          OdometerAdjacencyGeometry.normalize C
             horbit q hq hqC
   have imageCircle (g : BandPackingSymmetry) (D : BandCircle)
       (p : Fin 4 → CircleCoordinates) (hp : ProperBandQuadruple p)
-      (j : Fin 4) (hj : p j = D.1.1) :
-      ∃ Dg : BandCircle, Dg.1.1 = BandPackingSymmetryCircleAction g D.1.1 :=
+      (j : Fin 4) (hj : p j = D.val.val) :
+      ∃ Dg : BandCircle, Dg.val.val = BandPackingSymmetryCircleAction g D.val.val :=
           OdometerAdjacencyGeometry.imageCircle neg1 neg2 g D p hp j hj
   have transportS (g : BandPackingSymmetry) (A B Ag Bg : BandCircle)
-      (hA : Ag.1.1 = BandPackingSymmetryCircleAction g A.1.1)
-      (hB : Bg.1.1 = BandPackingSymmetryCircleAction g B.1.1)
+      (hA : Ag.val.val = BandPackingSymmetryCircleAction g A.val.val)
+      (hB : Bg.val.val = BandPackingSymmetryCircleAction g B.val.val)
       (V W : ProtoTile) (f k : PartialOdometer)
       (hadj : SubtileLatticeAdjacent A B V W f k) :
       SubtileLatticeAdjacent Ag Bg
@@ -351,9 +357,9 @@ theorem OrderedGeneralOdometerAdjacencyClassification :
         (BandPackingSymmetryPartialOdometerAction g k) := OdometerAdjacencyGeometry.transportS
             neg1 neg2 g A B Ag Bg hA hB V W f k hadj
   have transportL (g : BandPackingSymmetry) (A Ag : BandCircle)
-      (hA : Ag.1.1 = BandPackingSymmetryCircleAction g A.1.1)
+      (hA : Ag.val.val = BandPackingSymmetryCircleAction g A.val.val)
       (V W : ProtoTile) (f k : PartialOdometer)
-      (hlarge : 1 < A.1.1.1)
+      (hlarge : 1 < A.val.val.1)
       (hadj : LeftLatticeAdjacent A V W f k) :
       LeftLatticeAdjacent Ag
         (BandPackingSymmetryTileAction g V) (BandPackingSymmetryTileAction g W)
@@ -362,7 +368,7 @@ theorem OrderedGeneralOdometerAdjacencyClassification :
             A Ag hA V W f k hlarge hadj
   -- Construct the layout from its existing smaller-tile premises.
   have layout (q : Fin 4 → CircleCoordinates) (cfg : BandOrderedGeneralConfiguration q)
-      (D : BandCircle) (hD : q 0 = D.1.1) (V : ProtoTile)
+      (D : BandCircle) (hD : q 0 = D.val.val) (V : ProtoTile)
       (hV : BandPrototile (q 0) V) :
       Nonempty (BandOrderedGeneralLayoutCertificate q cfg D V) :=
           OdometerAdjacencyGeometry.layout q cfg D hD V hV
@@ -373,7 +379,7 @@ theorem OrderedGeneralOdometerAdjacencyClassification :
     obtain ⟨Cg, hCg⟩ := imageCircle g C q hq 0 hqC
     rcases hsub.2.2.2.2.2 with ⟨pdec, j, hpdec, hpdecC, hpdecD, _⟩
     obtain ⟨Dg, hDg⟩ := imageCircle g C' pdec hpdec j.succ hpdecD
-    have hgsub : TileSubodometer Cg.1.1 Dg.1.1
+    have hgsub : TileSubodometer Cg.val.val Dg.val.val
         (BandPackingSymmetryTileAction g T) (BandPackingSymmetryTileAction g T')
         (BandPackingSymmetryPartialOdometerAction g h)
         (BandPackingSymmetryPartialOdometerAction g h') := OdometerAdjacencyGeometry.hgsubAt296 C
@@ -381,11 +387,11 @@ theorem OrderedGeneralOdometerAdjacencyClassification :
     obtain ⟨d, r, r₀, _, hOg, hO₀g, hrg, hr₀g, hcg, hxg, hyg, _⟩ :=
       RightLatticeAdjacentPackingSymmetryTransport g q hq i e T T₀ h h₀ p p₀
         (by simpa [hqC] using hO) (by simpa [hqC] using hO₀) hp hp₀ hc hx hy
-    have hqgC : BandPackingSymmetryQuadrupleAction g q 0 = Cg.1.1 := by
+    have hqgC : BandPackingSymmetryQuadrupleAction g q 0 = Cg.val.val := by
       simp [BandPackingSymmetryQuadrupleAction, hqC, hCg]
-    have hOg' : TileOdometer Cg.1.1 (BandPackingSymmetryTileAction g T)
+    have hOg' : TileOdometer Cg.val.val (BandPackingSymmetryTileAction g T)
         (BandPackingSymmetryPartialOdometerAction g h) := by simpa only [hqgC] using hOg
-    have hO₀g' : TileOdometer Cg.1.1 (BandPackingSymmetryTileAction g T₀)
+    have hO₀g' : TileOdometer Cg.val.val (BandPackingSymmetryTileAction g T₀)
         (BandPackingSymmetryPartialOdometerAction g h₀) := by simpa only [hqgC] using hO₀g
     have hadjg : RightLatticeAdjacent Cg
         (BandPackingSymmetryTileAction g T) (BandPackingSymmetryTileAction g T₀)
@@ -395,7 +401,7 @@ theorem OrderedGeneralOdometerAdjacencyClassification :
         (if BandPackingSymmetryReversesOrientation g then -i else i),
         xor (xor e d) (BandPackingSymmetryReversesOrientation g),
         BandPackingSymmetryProperCovariance g q hq, hqgC, hcg, hxg, hyg⟩
-    have hbarC : qbar 0 = Cg.1.1 := hchild.trans hCg.symm
+    have hbarC : qbar 0 = Cg.val.val := hchild.trans hCg.symm
     obtain ⟨cert⟩ := layout qbar cfg Cg hbarC (BandPackingSymmetryTileAction g T₀)
       (by simpa only [hbarC] using TileOdometerBandPrototile _ _ _ hO₀g')
     obtain ⟨a, ha, ⟨placed⟩⟩ := P4261T1RightCoordinates cert _ _ _ hadjg _ _ _ hgsub
@@ -406,9 +412,9 @@ theorem OrderedGeneralOdometerAdjacencyClassification :
     have result := P4261T1ExteriorAdjacency cert _ hO₀g' _ _ _ a haext placed
     obtain ⟨ginv, hcancel, _, _, _, htile, _, _, _, hfun, _⟩ :=
       BandPackingSymmetryInversePhaseCancellation.2 g
-    have hbackC : C.1.1 = BandPackingSymmetryCircleAction ginv Cg.1.1 := by
+    have hbackC : C.val.val = BandPackingSymmetryCircleAction ginv Cg.val.val := by
       rw [hCg, hcancel]
-    have hbackD : C'.1.1 = BandPackingSymmetryCircleAction ginv Dg.1.1 := by
+    have hbackD : C'.val.val = BandPackingSymmetryCircleAction ginv Dg.val.val := by
       rw [hDg, hcancel]
     have back := transportS ginv Cg Dg C C' hbackC hbackD _ _ _ _ result
     simpa only [htile, hfun] using back
@@ -419,7 +425,7 @@ theorem OrderedGeneralOdometerAdjacencyClassification :
     obtain ⟨Ig, hIg⟩ := imageCircle g Cᵢ q hq i.succ hqi
     rcases hsub.2.2.2.2.2 with ⟨pdec, j, hpdec, hpdecC, hpdecD, _⟩
     obtain ⟨Dg, hDg⟩ := imageCircle g C' pdec hpdec j.succ hpdecD
-    have hgsub : TileSubodometer Cg.1.1 Dg.1.1
+    have hgsub : TileSubodometer Cg.val.val Dg.val.val
         (BandPackingSymmetryTileAction g T₀) (BandPackingSymmetryTileAction g T')
         (BandPackingSymmetryPartialOdometerAction g h₀)
         (BandPackingSymmetryPartialOdometerAction g h') := OdometerAdjacencyGeometry.hgsubAt347 C
@@ -428,16 +434,16 @@ theorem OrderedGeneralOdometerAdjacencyClassification :
       ⟨hO₀, hO, p₀, p, hp₀, hp, q, i, s, hq, hqC, hqi, hc, hx, hy⟩
     have hadjg := transportS g C Cᵢ Cg Ig hCg hIg _ _ _ _ hadj'
     have hO₀g := hadjg.1
-    have hbarC : qbar 0 = Cg.1.1 := hchild.trans hCg.symm
+    have hbarC : qbar 0 = Cg.val.val := hchild.trans hCg.symm
     obtain ⟨cert⟩ := layout qbar cfg Cg hbarC (BandPackingSymmetryTileAction g T₀)
       (by simpa only [hbarC] using TileOdometerBandPrototile _ _ _ hO₀g)
     obtain ⟨a, ha, ⟨pa⟩⟩ := P4261T1SubtileCoordinates cert _ _ _ _ hadjg
     obtain ⟨b, hb₁, hb₂, ⟨pb⟩⟩ := P4261T1CentralCoordinates cert _ _ _ _ hgsub
     obtain ⟨ginv, hcancel, _, _, _, htile, _, hvec, _, hfun, _⟩ :=
       BandPackingSymmetryInversePhaseCancellation.2 g
-    have hbackI : Cᵢ.1.1 = BandPackingSymmetryCircleAction ginv Ig.1.1 := by
+    have hbackI : Cᵢ.val.val = BandPackingSymmetryCircleAction ginv Ig.val.val := by
       rw [hIg, hcancel]
-    have hbackD : C'.1.1 = BandPackingSymmetryCircleAction ginv Dg.1.1 := by
+    have hbackD : C'.val.val = BandPackingSymmetryCircleAction ginv Dg.val.val := by
       rw [hDg, hcancel]
     by_cases hinc : AllowedSubtileIncidence a b
     · rcases P4261T1ContactAdjacency cert _ _ _ _ _ _ _ a b ha hb₁ hb₂ pa pb hinc with

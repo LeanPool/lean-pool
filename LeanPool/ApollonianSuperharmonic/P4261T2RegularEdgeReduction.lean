@@ -30,11 +30,11 @@ namespace ApollonianSuperharmonic
 
 theorem P4261T2RegularEdgeReduction
     (C : BandCircle) (base U V : ProtoTile)
-    (hbase : BandPrototile C.1.1 base)
+    (hbase : BandPrototile C.val.val base)
     (hU : U ∈ RegularTileFamily base (TilingLattice C))
     (hV : V ∈ RegularTileFamily base (TilingLattice C))
-    (g k : PartialOdometer) (hg : TileOdometer C.1.1 U g)
-    (hk : TileOdometer C.1.1 V k)
+    (g k : PartialOdometer) (hg : TileOdometer C.val.val U g)
+    (hk : TileOdometer C.val.val V k)
     (s t : Real × Real)
     (hs : PartialOdometerSlope g = some s) (ht : PartialOdometerSlope k = some t)
     (h0 : t.1 - s.1 = CircleMatrix C 0 0 * ((TileCentroid V).1 - (TileCentroid U).1) +
@@ -45,14 +45,14 @@ theorem P4261T2RegularEdgeReduction
     OdometerCompatibility g k ∨ LeftLatticeAdjacent C U V g k := by
 -- BODY
   classical
-  by_cases hunit : C.1.1.1 = 1
+  by_cases hunit : C.val.val.1 = 1
   · exact Or.inl (P4261T2UnitBoundary C hunit U V g k hg hk s t hs ht h0 h1)
   by_cases heq : U = V
   · subst V
     obtain ⟨_, _, _, _, hnonempty⟩ :=
-      P4250T1DefinedHalfIntegralSlope C.1.1 U g C.2 hg
+      P4250T1DefinedHalfIntegralSlope C.val.val U g C.property hg
     obtain ⟨w, ⟨hcells, hanchor, a, b, hd, hv⟩, _⟩ :=
-      TileOdometerTranslationUniqueness C.1.1 U U g k C.2 hg hk
+      TileOdometerTranslationUniqueness C.val.val U U g k C.property hg hk
     have hcne : (U.cells.card : Int) ≠ 0 := by
       exact_mod_cast Finset.card_ne_zero.mpr hnonempty
     have hwre : w.re = 0 := by

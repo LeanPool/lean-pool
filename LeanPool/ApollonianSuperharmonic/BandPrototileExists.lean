@@ -67,10 +67,11 @@ private theorem hcurvAt165 :
     (by
       classical
       exact
-        ∀ (n : ℕ), ∀ (C : BandCircle), (C.1.1.1.toNat = n) → ((n = (1 : ℕ)) → (C.1.1.1 = 1)) ) := by
+        ∀ (n : ℕ), ∀ (C : BandCircle), (C.val.val.1.toNat = n) →
+          ((n = (1 : ℕ)) → (C.val.val.1 = 1)) ) := by
   classical
   intro n C hc hone
-  have hpos : 0 < C.1.1.1 := C.2
+  have hpos : 0 < C.val.val.1 := C.property
   omega
 
 private theorem hproper :
@@ -78,7 +79,7 @@ private theorem hproper :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), (SemiProperQuadruple q) →
-            ((∀ (j : Fin (3 : ℕ)), (q j.succ).1 < C.1.1.1) → ((q 0 = C.1.1) →
+            ((∀ (j : Fin (3 : ℕ)), (q j.succ).1 < C.val.val.1) → ((q 0 = C.val.val) →
             (ProperBandQuadruple q))) ) := by
   classical
   intro C q hq hless hroot
@@ -97,7 +98,7 @@ private theorem hqbase :
         let q' := BandPackingSymmetryQuadrupleAction g ![q (0 : Fin (4 : ℕ)), q r.succ, q (r + (1
             : Fin (3 : ℕ))).succ, q (r + (2 : Fin (3 : ℕ))).succ]; Xor (∃ (P :
             FordFareyParameter), (1 : ℕ) < P.q ∧ q' = FordRecursiveQuadruple P) (Xor (∃ (K :
-            DiamondParameter), (1 : ℕ) < K.1 ∧ q' = DiamondRecursiveQuadruple K) (Nonempty
+            DiamondParameter), (1 : ℕ) < K.val ∧ q' = DiamondRecursiveQuadruple K) (Nonempty
             (BandOrderedGeneralConfiguration q')))) → (ProperBandQuadruple ![q 0, q r.succ, q (r
             + 1).succ, q (r + 2).succ])) ) := by
   classical
@@ -160,8 +161,9 @@ private theorem hlt1 :
     (by
       classical
       exact
-        ∀ (n : ℕ), ∀ (C : BandCircle), (C.1.1.1.toNat = n) → (∀ (q : Fin (4 : ℕ) →
-            CircleCoordinates), (q 0 = C.1.1) → (∀ (r : Fin (3 : ℕ)), ∀ (g : BandPackingSymmetry),
+        ∀ (n : ℕ), ∀ (C : BandCircle), (C.val.val.1.toNat = n) → (∀ (q : Fin (4 : ℕ) →
+            CircleCoordinates), (q 0 = C.val.val) →
+            (∀ (r : Fin (3 : ℕ)), ∀ (g : BandPackingSymmetry),
         let q' : Fin 4 → CircleCoordinates :=
           BandPackingSymmetryQuadrupleAction g
             ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
@@ -202,7 +204,7 @@ private theorem hT1' :
             Fin (3 : ℕ))).succ, q (r + (2 : Fin (3 : ℕ))).succ])), ∀ (hpos1 : 0 < (q' 1).1),
         let C1 : BandCircle := ⟨
           ⟨q' 1, ⟨Or.inl hpos1, ⟨q', hq'.1, ⟨1, rfl⟩⟩⟩⟩, hpos1⟩
-        ∀ (T1 : ProtoTile), (BandPrototile C1.1.1 T1) → (BandPrototile (cfg.firstPredecessor 0)
+        ∀ (T1 : ProtoTile), (BandPrototile C1.val.val T1) → (BandPrototile (cfg.firstPredecessor 0)
             T1) ) := by
   classical
   intro q r g q' hq' cfg hpos1 C1 T1 hT1
@@ -222,7 +224,7 @@ private theorem hparents :
             Fin (3 : ℕ))).succ, q (r + (2 : Fin (3 : ℕ))).succ])), ∀ (hpos1 : 0 < (q' 1).1),
         let C1 : BandCircle := ⟨
           ⟨q' 1, ⟨Or.inl hpos1, ⟨q', hq'.1, ⟨1, rfl⟩⟩⟩⟩, hpos1⟩
-        ∀ (T1 : ProtoTile), (BandPrototile C1.1.1 T1) → (∀ (S : Fin (3 : ℕ) → Bool → ProtoTile),
+        ∀ (T1 : ProtoTile), (BandPrototile C1.val.val T1) → (∀ (S : Fin (3 : ℕ) → Bool → ProtoTile),
             (∀ (i : Fin (3 : ℕ)), ∀ (s : Bool), BandSubtileOccurrence cfg.firstPredecessor T1 i s
             (S i s)) → (
         let a : GaussianInt := BandVectors.1 (q' 3) (q' 2)
@@ -1432,17 +1434,17 @@ private theorem hq0 :
     (by
       classical
       exact
-        ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), (q 0 = C.1.1) → (∀ (r : Fin
+        ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), (q 0 = C.val.val) → (∀ (r : Fin
             (3 : ℕ)), ∀ (g : BandPackingSymmetry),
         let q' : Fin 4 → CircleCoordinates :=
           BandPackingSymmetryQuadrupleAction g
             ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
         ∀ (inverse : BandPackingSymmetry), (∀ (C : CircleCoordinates),
             BandPackingSymmetryCircleAction inverse (BandPackingSymmetryCircleAction g C) = C) →
-            (BandPackingSymmetryCircleAction inverse (q' 0) = C.1.1)) ) := by
+            (BandPackingSymmetryCircleAction inverse (q' 0) = C.val.val)) ) := by
   classical
   intro C q hroot r g q' inverse hinvC
-  have hq0' : q' 0 = BandPackingSymmetryCircleAction g (C.1.1) := by
+  have hq0' : q' 0 = BandPackingSymmetryCircleAction g (C.val.val) := by
     simp [q', BandPackingSymmetryQuadrupleAction, hroot]
   rw [hq0']
   exact hinvC _
@@ -1459,7 +1461,8 @@ private theorem hresult' :
         ∀ (normalized : ∃ T : ProtoTile, BandPrototile (q' 0) T), ∀ (inverse :
             BandPackingSymmetry), (BandPrototile (BandPackingSymmetryCircleAction inverse (q' (0
             : Fin (4 : ℕ)))) (BandPackingSymmetryTileAction inverse normalized.choose)) →
-            ((BandPackingSymmetryCircleAction inverse (q' 0) = C.1.1) → (BandPrototile (C.1.1)
+            ((BandPackingSymmetryCircleAction inverse (q' 0) = C.val.val) →
+            (BandPrototile (C.val.val)
             (BandPackingSymmetryTileAction inverse normalized.choose))) ) := by
   classical
   intro C q r g q' normalized inverse hresult hq0
@@ -1616,8 +1619,8 @@ end PrototileAssembly
 
 namespace PositivePrototileProof
 
-private theorem unitExists (C : BandCircle) (hcurvature : C.1.1.1 = 1) :
-    ∃ T : ProtoTile, BandPrototile C.1.1 T := by
+private theorem unitExists (C : BandCircle) (hcurvature : C.val.val.1 = 1) :
+    ∃ T : ProtoTile, BandPrototile C.val.val T := by
   obtain ⟨z, hz⟩ := CurvatureOneBandCircleClassification C hcurvature
   refine ⟨⟨{0}, 0⟩, ?_⟩
   rw [hz]
@@ -1628,8 +1631,8 @@ private theorem existence :
       classical
       exact
         (∀ (C : CircleCoordinates), ∀ (T : ProtoTile), (0 < C.1) → ((BandPrototile C T) →
-            (T.cells.Nonempty))) → (∀ n : Nat, ∀ C : BandCircle, C.1.1.1.toNat = n → ∃ T :
-            ProtoTile, BandPrototile C.1.1 T) ) := by
+            (T.cells.Nonempty))) → (∀ n : Nat, ∀ C : BandCircle, C.val.val.1.toNat = n → ∃ T :
+            ProtoTile, BandPrototile C.val.val T) ) := by
   classical
   intro positiveNonempty n
   induction n using Nat.strong_induction_on with
@@ -1640,7 +1643,7 @@ private theorem existence :
     · obtain hunit | ⟨q, hq, hchild, hless, _⟩ := BandGenealogy C
       · have hcurvature : n = 1 := by simpa only [hunit, Int.toNat_one] using hc.symm
         exact (hone hcurvature).elim
-      · have hroot : q 0 = C.1.1 := by simpa using hchild
+      · have hroot : q 0 = C.val.val := by simpa using hchild
         have hproper : ProperBandQuadruple q := PrototileConstruction.hproper C q hq hless hroot
         obtain ⟨r, g, regime⟩ := BandRegimeClassification q hproper
         let q' : Fin 4 → CircleCoordinates :=
@@ -1661,7 +1664,7 @@ private theorem existence :
           · rcases hrest with hdiamond | hgeneral
             · rcases hdiamond with ⟨⟨K, hK, hEq⟩, _⟩
               have htile := (DiamondTileRecursiveIdentification K).1
-              refine ⟨DiamondTile K.1, ?_⟩
+              refine ⟨DiamondTile K.val, ?_⟩
               simpa [q', hEq] using htile
             · rcases hgeneral with ⟨cfg⟩
               rcases cfg with ⟨cfg⟩
@@ -1810,9 +1813,9 @@ private theorem existence :
         refine ⟨BandPackingSymmetryTileAction inverse normalized.choose, ?_⟩
         have hcov := (BandPackingSymmetryCovariance inverse).2.1
         have hresult := (hcov (q' 0) normalized.choose).mp normalized.choose_spec
-        have hq0 : BandPackingSymmetryCircleAction inverse (q' 0) = C.1.1 :=
+        have hq0 : BandPackingSymmetryCircleAction inverse (q' 0) = C.val.val :=
             PrototileConstruction.hq0 C q hroot r g inverse hinvC
-        have hresult' : BandPrototile (C.1.1)
+        have hresult' : BandPrototile (C.val.val)
             (BandPackingSymmetryTileAction inverse normalized.choose) :=
                 PrototileConstruction.hresult' C q r g normalized inverse hresult hq0
         exact hresult'
@@ -1820,7 +1823,7 @@ private theorem existence :
 end PositivePrototileProof
 
 theorem BandPrototileExists : ∀ C : BandGeneralCircle,
-    ∃ T : ProtoTile, BandPrototile C.1 T := by
+    ∃ T : ProtoTile, BandPrototile C.val T := by
 -- BODY
   classical
   have emptyCurv := PrototileConstruction.emptyCurv
@@ -1828,19 +1831,19 @@ theorem BandPrototileExists : ∀ C : BandGeneralCircle,
       (hpos : 0 < C.1) (hT : BandPrototile C T) : T.cells.Nonempty :=
           PrototileConstruction.positiveNonempty emptyCurv C T hpos hT
   have existence : ∀ n : Nat, ∀ C : BandCircle,
-      C.1.1.1.toNat = n → ∃ T : ProtoTile, BandPrototile C.1.1 T :=
+      C.val.val.1.toNat = n → ∃ T : ProtoTile, BandPrototile C.val.val T :=
           PositivePrototileProof.existence positiveNonempty
   intro C
-  rcases C.2.1 with hpos | ⟨hz, hw⟩
+  rcases C.property.1 with hpos | ⟨hz, hw⟩
   · let BC : BandCircle := ⟨C, hpos⟩
-    obtain ⟨T, hT⟩ := existence BC.1.1.1.toNat BC (by rfl)
+    obtain ⟨T, hT⟩ := existence BC.val.val.1.toNat BC (by rfl)
     exact ⟨T, hT⟩
   · rcases hw with hw | hw
-    · have hcoord : C.1 = (0, 1) := Prod.ext hz hw
+    · have hcoord : C.val = (0, 1) := Prod.ext hz hw
       refine ⟨⟨∅, 0⟩, ?_⟩
       rw [hcoord]
       exact BandPrototile.line 1 0 (Or.inl rfl)
-    · have hcoord : C.1 = (0, -1) := Prod.ext hz hw
+    · have hcoord : C.val = (0, -1) := Prod.ext hz hw
       refine ⟨⟨∅, 0⟩, ?_⟩
       rw [hcoord]
       exact BandPrototile.line (-1) 0 (Or.inr rfl)

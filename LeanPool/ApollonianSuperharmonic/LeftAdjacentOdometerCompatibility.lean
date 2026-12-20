@@ -52,7 +52,7 @@ private theorem adjacency_symm :
       classical
       exact
         ∀ (D : BandCircle), ∀ (A : ProtoTile), ∀ (B : ProtoTile), ∀ (a : PartialOdometer), ∀ (b :
-            PartialOdometer), (1 < D.1.1.1) → ((LeftLatticeAdjacent D A B a b) →
+            PartialOdometer), (1 < D.val.val.1) → ((LeftLatticeAdjacent D A B a b) →
             (LeftLatticeAdjacent D B A b a)) ) := by
   classical
   intro D A B a b hl ha
@@ -69,8 +69,9 @@ private theorem adjacency_action :
     (by
       classical
       exact
-        ∀ (g : BandPackingSymmetry), ∀ (D : BandCircle), ∀ (E : BandCircle), (E.1.1 =
-            BandPackingSymmetryCircleAction g D.1.1) → ((1 < D.1.1.1) → (∀ (A : ProtoTile), ∀ (B
+        ∀ (g : BandPackingSymmetry), ∀ (D : BandCircle), ∀ (E : BandCircle), (E.val.val =
+            BandPackingSymmetryCircleAction g D.val.val) → ((1 < D.val.val.1)
+              → (∀ (A : ProtoTile), ∀ (B
             : ProtoTile), ∀ (a : PartialOdometer), ∀ (b : PartialOdometer), (LeftLatticeAdjacent
             D A B a b) → (LeftLatticeAdjacent E (BandPackingSymmetryTileAction g A)
             (BandPackingSymmetryTileAction g B) (BandPackingSymmetryPartialOdometerAction g a)
@@ -82,7 +83,7 @@ private theorem adjacency_action :
   · obtain ⟨negative, s, t, _, hAn, hBn, hpn, hrn, hcn, hsn, htn, _⟩ :=
       LeftLatticeAdjacentPackingSymmetryTransport g q hq j e A B a b p r
         (by simpa [hD] using hA) (by simpa [hD] using hB) hp hr hc hs ht
-    have hEn : BandPackingSymmetryQuadrupleAction g q 0 = E.1.1 := by
+    have hEn : BandPackingSymmetryQuadrupleAction g q 0 = E.val.val := by
       simpa [BandPackingSymmetryQuadrupleAction, hD] using hE.symm
     refine ⟨by simpa only [hEn] using hAn, by simpa only [hEn] using hBn,
       s, t, hpn, hrn, Or.inr ⟨BandPackingSymmetryQuadrupleAction g q,
@@ -154,7 +155,7 @@ private theorem layout :
       classical
       exact
         ∀ (q : Fin 4 → CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (D :
-            BandCircle), (q 0 = D.1.1) → (∀ (A : ProtoTile), (BandPrototile (q 0) A) → (Nonempty
+            BandCircle), (q 0 = D.val.val) → (∀ (A : ProtoTile), (BandPrototile (q 0) A) → (Nonempty
             (BandOrderedGeneralLayoutCertificate q cfg D A) ∧ QuarterTurnSymmetric A)) ) := by
   classical
   intro q cfg D hD A hA
@@ -177,9 +178,10 @@ private theorem make_adj :
       classical
       exact
         ∀ (q : Fin 4 → CircleCoordinates), (ProperBandQuadruple q) → (∀ (D : BandCircle), (q 0 =
-            D.1.1) → (∀ (j : Fin 3), ∀ (A : ProtoTile), ∀ (B : ProtoTile), ∀ (a :
+            D.val.val) → (∀ (j : Fin 3), ∀ (A : ProtoTile), ∀ (B : ProtoTile), ∀ (a :
             PartialOdometer), ∀ (b : PartialOdometer), ∀ (p : Real × Real), ∀ (r : Real × Real),
-            (TileOdometer D.1.1 A a) → ((TileOdometer D.1.1 B b) → ((PartialOdometerSlope a =
+            (TileOdometer D.val.val A a) → ((TileOdometer D.val.val B b)
+              → ((PartialOdometerSlope a =
             some p) → ((PartialOdometerSlope b = some r) → ((TileCentroid B - TileCentroid A =
             GaussianRealPoint (BandVectors.1 (q j.succ) (q 0))) → ((r - p = GaussianRealPoint
                 (BandVectors.2 (q j.succ) (q 0))) → (LeftLatticeAdjacent D A B a b)))))))) ) := by
@@ -196,24 +198,27 @@ private theorem compatibility :
       exact
         (∀ (a : PartialOdometer), ∀ (b : PartialOdometer), (OdometerCompatibility a b) →
             (OdometerCompatibility b a)) → ((∀ (q : Fin 4 → CircleCoordinates), ∀ (cfg :
-            BandOrderedGeneralConfiguration q), ∀ (D : BandCircle), (q 0 = D.1.1) → (∀ (A :
+            BandOrderedGeneralConfiguration q), ∀ (D : BandCircle), (q 0 = D.val.val) → (∀ (A :
             ProtoTile), (BandPrototile (q 0) A) → (Nonempty (BandOrderedGeneralLayoutCertificate
             q cfg D A) ∧ QuarterTurnSymmetric A))) → ((∀ (q : Fin 4 → CircleCoordinates),
-            (ProperBandQuadruple q) → (∀ (D : BandCircle), (q 0 = D.1.1) → (∀ (j : Fin 3), ∀ (A :
+            (ProperBandQuadruple q) → (∀ (D : BandCircle), (q 0 = D.val.val)
+              → (∀ (j : Fin 3), ∀ (A :
             ProtoTile), ∀ (B : ProtoTile), ∀ (a : PartialOdometer), ∀ (b : PartialOdometer), ∀ (p
-            : Real × Real), ∀ (r : Real × Real), (TileOdometer D.1.1 A a) → ((TileOdometer D.1.1
+            : Real × Real), ∀ (r : Real × Real), (TileOdometer D.val.val A a)
+              → ((TileOdometer D.val.val
             B b) → ((PartialOdometerSlope a = some p) → ((PartialOdometerSlope b = some r) →
             ((TileCentroid B - TileCentroid A = GaussianRealPoint (BandVectors.1 (q j.succ) (q
             0))) → ((r - p = GaussianRealPoint (BandVectors.2 (q j.succ) (q 0))) →
             (LeftLatticeAdjacent D A B a b))))))))) → (∀ n : Nat, ∀ (D : BandCircle), ∀ (A :
             ProtoTile), ∀ (B : ProtoTile), ∀ (a : PartialOdometer), ∀ (b : PartialOdometer),
-            D.1.1.1.toNat = n → LeftLatticeAdjacent D A B a b → OdometerCompatibility a b))) ) := by
+            D.val.val.1.toNat = n → LeftLatticeAdjacent D A B a b
+              → OdometerCompatibility a b))) ) := by
   classical
   intro compatibility_symm layout make_adj n
   induction n using Nat.strong_induction_on with
   | ind n ih =>
     intro D A B a b hn ha
-    by_cases hu : D.1.1.1 = 1
+    by_cases hu : D.val.val.1 = 1
     · obtain ⟨p, r, hp, hr, h0, h1⟩ := P4261T2AdjacentMatrixSlope D A B a b ha
       exact P4261T2UnitBoundary D hu A B a b ha.1 ha.2.1 p r hp hr h0 h1
     have ha_original := ha
@@ -234,14 +239,14 @@ private theorem compatibility :
         hDcurv, hEcurv, hAn, hBn, hpn, hrn, hcn, hsn, hreg⟩ :=
       P4261T2PairNormalization q hq D E j e hD rfl A B a b hA hB p r hp hr hc hsr
     have smaller : ∀ (F : BandCircle) (U V : ProtoTile) (f k : PartialOdometer),
-        F.1.1.1 < Dn.1.1.1 → LeftLatticeAdjacent F U V f k →
+        F.val.val.1 < Dn.val.val.1 → LeftLatticeAdjacent F U V f k →
           OdometerCompatibility f k := by
       intro F U V f k hless hadj
-      have hpos := F.2
-      have hlt : F.1.1.1.toNat < n := by omega
-      exact ih F.1.1.1.toNat hlt F U V f k rfl hadj
+      have hpos := F.property
+      have hlt : F.val.val.1.toNat < n := by omega
+      exact ih F.val.val.1.toNat hlt F U V f k rfl hadj
     have positive : ∀ (U V : ProtoTile) (f k : PartialOdometer) (s t : Real × Real),
-        TileOdometer Dn.1.1 U f → TileOdometer Dn.1.1 V k →
+        TileOdometer Dn.val.val U f → TileOdometer Dn.val.val V k →
         PartialOdometerSlope f = some s → PartialOdometerSlope k = some t →
         TileCentroid V - TileCentroid U =
           GaussianRealPoint (BandVectors.1 (qn jn.succ) (qn 0)) →
@@ -257,13 +262,13 @@ private theorem compatibility :
           (by simpa [hDiamond] using hcent) (by simpa [hDiamond] using hslope)
       · obtain ⟨cfg⟩ := cfg
         have hproto : BandPrototile (qn 0) U := by
-          simpa only [hDn] using TileOdometerBandPrototile Dn.1.1 U f hU
+          simpa only [hDn] using TileOdometerBandPrototile Dn.val.val U f hU
         obtain ⟨⟨cert⟩, hsym⟩ := layout qn cfg Dn hDn U hproto
         have hpkg : Nonempty (P4261T2LiteralInterface En Dn U V f k) := by
-          by_cases hunit : En.1.1.1 = 1
+          by_cases hunit : En.val.val.1 = 1
           · exact P4261T2UnitInterface qn cfg Dn En jn hDn hEn U V f k cert hsym
               hU hV hunit s t hsf htk hcent hslope
-          · have hlarge : 1 < En.1.1.1 := by have hpos := En.2; omega
+          · have hlarge : 1 < En.val.val.1 := by have hpos := En.property; omega
             obtain ⟨o, base, Rm, Rp, tiles, reverseTiles, fs, ks, hm, hp,
                 pm, pp, path, hboundary, hreverse, hforward, hbackward,
                 hhead, hlast, hhead', hlast', hOm, hOp, hpm, hpp,
@@ -357,22 +362,25 @@ private theorem positive_star :
       classical
       exact
         (∀ (q : Fin 4 → CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (D :
-            BandCircle), (q 0 = D.1.1) → (∀ (A : ProtoTile), (BandPrototile (q 0) A) → (Nonempty
+            BandCircle), (q 0 = D.val.val) → (∀ (A : ProtoTile), (BandPrototile (q 0) A) → (Nonempty
             (BandOrderedGeneralLayoutCertificate q cfg D A) ∧ QuarterTurnSymmetric A))) → (∀ (qn
             : Fin (4 : ℕ) → CircleCoordinates), ∀ (Cn : BandCircle), ∀ (Din : BandCircle), ∀ (j :
-            Fin (3 : ℕ)), (ProperBandQuadruple qn) → ((qn (0 : Fin (4 : ℕ)) = Cn.1.1) → ((qn
-            j.succ = Din.1.1) → (((∃ (P : FordFareyParameter), (1 : ℕ) < P.q ∧ qn =
-            FordRecursiveQuadruple P) ∨ (∃ (K : DiamondParameter), (1 : ℕ) < K.1 ∧ qn =
+            Fin (3 : ℕ)), (ProperBandQuadruple qn) → ((qn (0 : Fin (4 : ℕ)) = Cn.val.val) → ((qn
+            j.succ = Din.val.val) → (((∃ (P : FordFareyParameter), (1 : ℕ) < P.q ∧ qn =
+            FordRecursiveQuadruple P) ∨ (∃ (K : DiamondParameter), (1 : ℕ) < K.val ∧ qn =
             DiamondRecursiveQuadruple K) ∨ Nonempty (BandOrderedGeneralConfiguration qn)) → ((1 <
-            Din.1.1.1) → (∀ (A : ProtoTile), ∀ (B : ProtoTile), ∀ (a : PartialOdometer), ∀ (b :
-            PartialOdometer), ∀ (s : Real × Real), ∀ (t : Real × Real), TileOdometer Cn.1.1 A a →
-            TileOdometer Cn.1.1 B b → PartialOdometerSlope a = some s → PartialOdometerSlope b =
+            Din.val.val.1) → (∀ (A : ProtoTile), ∀ (B : ProtoTile), ∀ (a : PartialOdometer), ∀ (b :
+            PartialOdometer), ∀ (s : Real × Real), ∀ (t : Real × Real), TileOdometer
+              Cn.val.val A a →
+            TileOdometer Cn.val.val B b → PartialOdometerSlope a = some s → PartialOdometerSlope b =
             some t → TileCentroid B - TileCentroid A = GaussianRealPoint (BandVectors.1 (qn
             j.succ) (qn 0)) → t - s = GaussianRealPoint (BandVectors.2 (qn j.succ) (qn 0)) → ∀ z,
             z ∈ a.domain → z ∈ b.domain → (∀ y, y = z ∨ y = z + 1 ∨ y = z - 1 ∨ y = z + ⟨0, 1⟩ ∨
             y = z - ⟨0, 1⟩ → y ∈ a.domain ∨ y ∈ b.domain) → ∃ (U V : ProtoTile) (f k :
-            PartialOdometer), AncestorOdometer Din.1.1 Cn.1.1 U A f a ∧ AncestorOdometer Din.1.1
-            Cn.1.1 V B k b ∧ LeftLatticeAdjacent Din U V f k ∧ z ∈ f.domain ∧ z ∈ k.domain ∧ ∀ y,
+            PartialOdometer), AncestorOdometer Din.val.val Cn.val.val U A f a
+              ∧ AncestorOdometer Din.val.val
+            Cn.val.val V B k b ∧ LeftLatticeAdjacent Din U V f k ∧ z ∈ f.domain
+              ∧ z ∈ k.domain ∧ ∀ y,
             y = z ∨ y = z + 1 ∨ y = z - 1 ∨ y = z + ⟨0, 1⟩ ∨ y = z - ⟨0, 1⟩ → y ∈ f.domain ∨ y ∈
             k.domain)))))) ) := by
   classical
@@ -388,7 +396,7 @@ private theorem positive_star :
       (by simpa [← heq] using hc) (by simpa [← heq] using hs) z hza hzb hzs
   · obtain ⟨cfg⟩ := cfg
     have hproto : BandPrototile (qn 0) A := by
-      simpa only [hCn] using TileOdometerBandPrototile Cn.1.1 A a hA
+      simpa only [hCn] using TileOdometerBandPrototile Cn.val.val A a hA
     obtain ⟨⟨cert⟩, hsym⟩ := layout qn cfg Cn hCn A hproto
     obtain ⟨o, base, Rm, Rp, tiles, reverseTiles, fs, ks, hm, hp, path,
         U, V, f, k, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
@@ -404,7 +412,7 @@ theorem LeftAdjacentOdometerCompatibility
     (hadj : LeftLatticeAdjacent C T T' h h') :
     OdometerCompatibility h h' ∧
     ∀ (q : Fin 4 → CircleCoordinates), (ProperBandQuadruple q) → (∀ (i : Fin 3), ∀ (e : Bool), ∀
-        (Cᵢ : BandCircle), q 0 = C.1.1 → q i.succ = Cᵢ.1.1 → 1 < Cᵢ.1.1.1 →
+        (Cᵢ : BandCircle), q 0 = C.val.val → q i.succ = Cᵢ.val.val → 1 < Cᵢ.val.val.1 →
       TileCentroid T' - TileCentroid T =
         (if e = true then (1 : ℝ) else -1) •
           GaussianRealPoint (BandVectors.1 (q i.succ) (q 0)) →
@@ -413,8 +421,8 @@ theorem LeftAdjacentOdometerCompatibility
             y = x + ⟨0, 1⟩ ∨ y = x - ⟨0, 1⟩ →
           y ∈ h.domain ∨ y ∈ h'.domain) →
         ∃ (U U' : ProtoTile) (g g' : PartialOdometer),
-          AncestorOdometer Cᵢ.1.1 C.1.1 U T g h ∧
-          AncestorOdometer Cᵢ.1.1 C.1.1 U' T' g' h' ∧
+          AncestorOdometer Cᵢ.val.val C.val.val U T g h ∧
+          AncestorOdometer Cᵢ.val.val C.val.val U' T' g' h' ∧
           LeftLatticeAdjacent Cᵢ U U' g g' ∧
           x ∈ g.domain ∧ x ∈ g'.domain ∧
           ∀ y, y = x ∨ y = x + 1 ∨ y = x - 1 ∨
@@ -443,7 +451,7 @@ theorem LeftAdjacentOdometerCompatibility
               LeftCompatibilityGeometry.star_action membership_action g a b x hs
   have layout := LeftCompatibilityGeometry.layout
   refine ⟨(LeftCompatibilityGeometry.compatibility (LeftCompatibilityGeometry.compatibility_symm)
-      layout (LeftCompatibilityGeometry.make_adj)) C.1.1.1.toNat C T T' h h' rfl hadj, ?_⟩
+      layout (LeftCompatibilityGeometry.make_adj)) C.val.val.1.toNat C T T' h h' rfl hadj, ?_⟩
   intro q hq i e Ci hC hCi hlarge hcent x hx hx' hstar
   -- The moreover presentation is independent of the presentation inside hadj.
   obtain ⟨p, r, hp, hr, h0, h1⟩ := P4261T2AdjacentMatrixSlope C T T' h h' hadj
@@ -465,7 +473,7 @@ theorem LeftAdjacentOdometerCompatibility
       hCcurv, hDicurv, hTn, hTn', hpn, hrn, hcn, hsn, hreg⟩ :=
     P4261T2PairNormalization q hq C Ci i e hC hCi T T' h h' hadj.1 hadj.2.1
       p r hp hr hcent hslope
-  have hlargeN : 1 < Din.1.1.1 := by omega
+  have hlargeN : 1 < Din.val.val.1 := by omega
   have positive_star := LeftCompatibilityGeometry.positive_star layout qn Cn Din j hqn hCn hDin
       hreg hlargeN
   have hxn := (membership_action g h x).mpr hx
@@ -473,9 +481,9 @@ theorem LeftAdjacentOdometerCompatibility
   have hstarn := star_action g h h' x hstar
   obtain ⟨U, V, f, k, ha, hb, hinner, hxf, hxk, hcover⟩ :
       ∃ (U V : ProtoTile) (f k : PartialOdometer),
-        AncestorOdometer Din.1.1 Cn.1.1 U (BandPackingSymmetryTileAction g T)
+        AncestorOdometer Din.val.val Cn.val.val U (BandPackingSymmetryTileAction g T)
           f (BandPackingSymmetryPartialOdometerAction g h) ∧
-        AncestorOdometer Din.1.1 Cn.1.1 V (BandPackingSymmetryTileAction g T')
+        AncestorOdometer Din.val.val Cn.val.val V (BandPackingSymmetryTileAction g T')
           k (BandPackingSymmetryPartialOdometerAction g h') ∧
         LeftLatticeAdjacent Din U V f k ∧
         BandPackingSymmetryVectorAction g x ∈ f.domain ∧
@@ -500,17 +508,17 @@ theorem LeftAdjacentOdometerCompatibility
           hxf, hxk, by intro y hy; exact (hcov y hy).symm⟩
   obtain ⟨inverse, hcircle, _, _, _, htile, _, hvector, _, hfunction, _, _⟩ :=
     BandPackingSymmetryInversePhaseCancellation.2 g
-  have hCcancel : BandPackingSymmetryCircleAction inverse Cn.1.1 = C.1.1 := by
+  have hCcancel : BandPackingSymmetryCircleAction inverse Cn.val.val = C.val.val := by
     rw [hCact, hcircle]
-  have hDicancel : BandPackingSymmetryCircleAction inverse Din.1.1 = Ci.1.1 := by
+  have hDicancel : BandPackingSymmetryCircleAction inverse Din.val.val = Ci.val.val := by
     rw [hDiact, hcircle]
   refine ⟨BandPackingSymmetryTileAction inverse U, BandPackingSymmetryTileAction inverse V,
     BandPackingSymmetryPartialOdometerAction inverse f,
     BandPackingSymmetryPartialOdometerAction inverse k, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · have ht := P4261T2AncestorSymmetry inverse Din.1.1 Cn.1.1 U
+  · have ht := P4261T2AncestorSymmetry inverse Din.val.val Cn.val.val U
       (BandPackingSymmetryTileAction g T) f (BandPackingSymmetryPartialOdometerAction g h) ha
     simpa only [hCcancel, hDicancel, htile, hfunction] using ht
-  · have ht := P4261T2AncestorSymmetry inverse Din.1.1 Cn.1.1 V
+  · have ht := P4261T2AncestorSymmetry inverse Din.val.val Cn.val.val V
       (BandPackingSymmetryTileAction g T') k (BandPackingSymmetryPartialOdometerAction g h') hb
     simpa only [hCcancel, hDicancel, htile, hfunction] using ht
   · exact adjacency_action inverse Din Ci hDicancel.symm hlargeN U V f k hinner

@@ -26,7 +26,7 @@ namespace ApollonianSuperharmonic
 theorem IntegralityTiling : ∀ C : BandCircle, ∃ T : ProtoTile,
     LatticeTile T ∧ QuarterTurnSymmetric T ∧
       ExactTileTiling (RegularTileFamily T (IntegralityLattice C)) ∧
-      (C.1.1.1 ≠ 1 →
+      (C.val.val.1 ≠ 1 →
         Nat.card {U : ProtoTile //
           U ∈ RegularTileFamily T (IntegralityLattice C) ∧ U ≠ T ∧
             TileBordering T U} = 6) := by

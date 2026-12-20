@@ -70,13 +70,13 @@ theorem P4812T1ReflectedTouching (T : ProtoTile) (a b : GaussianInt)
   have obs (A B : ProtoTile) (hc : A.cells = B.cells) (hn : B.cells.Nonempty) :=
     ProtoTileObservableExtensionality A B hc (by
       intro h
-      exact (Finset.nonempty_iff_ne_empty.mp hn (hc.symm.trans h)).elim)
+      exact (Finset.ne_empty_iff_nonempty.symm.mp hn (hc.symm.trans h)).elim)
   have o0 := obs _ _ fixed2 hne
   have oa := obs _ _ ha (nonempty_tr (-a))
   have ob := obs _ _ hb (nonempty_tr b)
-  have e0 := Finset.nonempty_iff_ne_empty.mp hne
-  have ea := Finset.nonempty_iff_ne_empty.mp (nonempty_tr (-a))
-  have eb := Finset.nonempty_iff_ne_empty.mp (nonempty_tr b)
+  have e0 := Finset.ne_empty_iff_nonempty.symm.mp hne
+  have ea := Finset.ne_empty_iff_nonempty.symm.mp (nonempty_tr (-a))
+  have eb := Finset.ne_empty_iff_nonempty.symm.mp (nonempty_tr b)
   unfold TouchingTriple TileTouching at ht2 ⊢
   simpa only [fixed2, ha, hb, o0.2.1, o0.2.2.1,
     oa.2.1, oa.2.2.1, ob.2.1, ob.2.2.1, e0, ea, eb, false_and, or_false] using ht2

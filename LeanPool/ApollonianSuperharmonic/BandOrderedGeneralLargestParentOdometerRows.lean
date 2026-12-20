@@ -1582,17 +1582,11 @@ private theorem reflectedLargestCase :
     hcompUnique.1 hcompUnique.2
   have hcompFoot := hcompObs.1.trans (data.hobsP 1 false).2.1
   have hmark := (Set.ext_iff.mp hcompFoot x).trans companion
-  constructor
-  · intro hm
-    apply (by simpa [I, W, cfg.secondVectorOne] using hweb.1)
+  refine ⟨fun hm => ?_, fun hm => ?_⟩
+  · apply (by simpa [I, W, cfg.secondVectorOne] using hweb.1)
     exact hmark.mpr hm
-  · intro hm
-    apply (by simpa [I, W, cfg.secondVectorOne] using hweb.2)
-    intro ht
-    have htrue := hmark.mp ht
-    cases marked with
-    | false => cases htrue
-    | true => cases hm
+  · apply (by simpa [I, W, cfg.secondVectorOne] using hweb.2)
+    exact fun ht => Bool.noConfusion (hm.symm.trans (hmark.mp ht))
 
 end LargestOdometerConclusions
 

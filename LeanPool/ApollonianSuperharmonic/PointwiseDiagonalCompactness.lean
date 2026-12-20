@@ -395,17 +395,17 @@ private theorem refineFiber :
   let α := {k : Nat // k ∈ s}
   let : Infinite α := hs.to_subtype
   let mapValue : α → bound := fun k =>
-    ⟨u k.1 x, by exact hC k.1⟩
+    ⟨u k.val x, by exact hC k.val⟩
   obtain ⟨y, hy⟩ := Finite.exists_infinite_fiber mapValue
   let p : Set α := mapValue ⁻¹' ({y} : Set bound)
-  let t : Set Nat := (fun k : α => k.1) '' p
+  let t : Set Nat := (fun k : α => k.val) '' p
   refine ⟨t, ?_, ?_, ?_⟩
   · intro k hk
     obtain ⟨q, hq, rfl⟩ := hk
-    exact q.2
+    exact q.property
   · have ht : p.Infinite := Set.infinite_coe_iff.mp hy
     exact Set.Infinite.image (fun a _ b _ h => Subtype.ext h) ht
-  · refine ⟨y.1, ?_⟩
+  · refine ⟨y.val, ?_⟩
     intro k hk
     obtain ⟨q, hq, rfl⟩ := hk
     have he : mapValue q = y := hq
@@ -426,14 +426,14 @@ private theorem seq_nested :
             n s hs).Infinite ∧ ∃ z, ∀ k ∈ next n s hs, u k (enumerate n) = z),
         let good : Type := {s : Set Nat // s.Infinite}
         let seq : Nat → good := Nat.rec ⟨Set.univ, Set.infinite_univ⟩
-          (fun n q => ⟨next n q.1 q.2, (next_spec n q.1 q.2).2.1⟩)
-        ∀ (m : ℕ), ∀ (n : ℕ), m ≤ n → (seq n).1 ⊆ (seq m).1 ) := by
+          (fun n q => ⟨next n q.val q.property, (next_spec n q.val q.property).2.1⟩)
+        ∀ (m : ℕ), ∀ (n : ℕ), m ≤ n → (seq n).val ⊆ (seq m).val ) := by
   classical
   intro u this enumerate refineFiber next next_spec good seq m n hmn
   induction n, hmn using Nat.le_induction with
   | base => exact Set.Subset.rfl
   | succ n hmn ih =>
-    exact (next_spec n (seq n).1 (seq n).2).1.trans ih
+    exact (next_spec n (seq n).val (seq n).property).1.trans ih
 
 private theorem phi_spec :
     (by
@@ -450,18 +450,18 @@ private theorem phi_spec :
             n s hs).Infinite ∧ ∃ z, ∀ k ∈ next n s hs, u k (enumerate n) = z),
         let good : Type := {s : Set Nat // s.Infinite}
         let seq : Nat → good := Nat.rec ⟨Set.univ, Set.infinite_univ⟩
-          (fun n q => ⟨next n q.1 q.2, (next_spec n q.1 q.2).2.1⟩)
-        let first : Nat := Classical.choose (Set.Infinite.exists_gt (seq 0).2 0)
-        (first ∈ (seq 0).1 ∧ 0 < first) → (
+          (fun n q => ⟨next n q.val q.property, (next_spec n q.val q.property).2.1⟩)
+        let first : Nat := Classical.choose (Set.Infinite.exists_gt (seq 0).property 0)
+        (first ∈ (seq 0).val ∧ 0 < first) → (
         let phi : Nat → Nat := Nat.rec first
-          (fun n p => Classical.choose (Set.Infinite.exists_gt (seq (n + 1)).2 p))
-        ∀ (n : ℕ), phi n ∈ (seq n).1) ) := by
+          (fun n p => Classical.choose (Set.Infinite.exists_gt (seq (n + 1)).property p))
+        ∀ (n : ℕ), phi n ∈ (seq n).val) ) := by
   classical
   intro u this enumerate refineFiber next next_spec good seq first first_spec phi n
   induction n with
   | zero => exact first_spec.1
   | succ n ih =>
-    exact (Classical.choose_spec (Set.Infinite.exists_gt (seq (n + 1)).2 (phi n))).1
+    exact (Classical.choose_spec (Set.Infinite.exists_gt (seq (n + 1)).property (phi n))).1
 
 private theorem phi_mono :
     (by
@@ -478,16 +478,16 @@ private theorem phi_mono :
             n s hs).Infinite ∧ ∃ z, ∀ k ∈ next n s hs, u k (enumerate n) = z),
         let good : Type := {s : Set Nat // s.Infinite}
         let seq : Nat → good := Nat.rec ⟨Set.univ, Set.infinite_univ⟩
-          (fun n q => ⟨next n q.1 q.2, (next_spec n q.1 q.2).2.1⟩)
-        let first : Nat := Classical.choose (Set.Infinite.exists_gt (seq 0).2 0)
+          (fun n q => ⟨next n q.val q.property, (next_spec n q.val q.property).2.1⟩)
+        let first : Nat := Classical.choose (Set.Infinite.exists_gt (seq 0).property 0)
         let phi : Nat → Nat := Nat.rec first
-          (fun n p => Classical.choose (Set.Infinite.exists_gt (seq (n + 1)).2 p))
+          (fun n p => Classical.choose (Set.Infinite.exists_gt (seq (n + 1)).property p))
         StrictMono phi ) := by
   classical
   intro u this enumerate refineFiber next next_spec good seq first phi
   apply strictMono_nat_of_lt_succ
   intro n
-  exact (Classical.choose_spec (Set.Infinite.exists_gt (seq (n + 1)).2 (phi n))).2
+  exact (Classical.choose_spec (Set.Infinite.exists_gt (seq (n + 1)).property (phi n))).2
 
 private theorem boundedSubsequence :
     (by
@@ -531,14 +531,14 @@ private theorem fiber_spec :
             n s hs).Infinite ∧ ∃ z, ∀ k ∈ next n s hs, u k (enumerate n) = z),
         let good : Type := {s : Set Nat // s.Infinite}
         let seq : Nat → good := Nat.rec ⟨Set.univ, Set.infinite_univ⟩
-          (fun n q => ⟨next n q.1 q.2, (next_spec n q.1 q.2).2.1⟩)
+          (fun n q => ⟨next n q.val q.property, (next_spec n q.val q.property).2.1⟩)
         let index : GaussianInt → Nat := fun x => Classical.choose (enumerate_surj x)
         (∀ (x : GaussianInt), enumerate (index x) = x) → (∀ (x : GaussianInt), ∃ z : Int, ∀ k ∈
-            next (index x) (seq (index x)).1 (seq (index x)).2, u k x = z) ) := by
+            next (index x) (seq (index x)).val (seq (index x)).property, u k x = z) ) := by
   classical
   intro u this enumerate enumerate_surj refineFiber next next_spec good seq index index_spec x
   simpa [index, index_spec x] using
-    (next_spec (index x) (seq (index x)).1 (seq (index x)).2).2.2
+    (next_spec (index x) (seq (index x)).val (seq (index x)).property).2.2
 
 private theorem eventual_eq :
     (by
@@ -556,21 +556,24 @@ private theorem eventual_eq :
             n s hs).Infinite ∧ ∃ z, ∀ k ∈ next n s hs, u k (enumerate n) = z),
         let good : Type := {s : Set Nat // s.Infinite}
         let seq : Nat → good := Nat.rec ⟨Set.univ, Set.infinite_univ⟩
-          (fun n q => ⟨next n q.1 q.2, (next_spec n q.1 q.2).2.1⟩)
-        (∀ (n : Nat), seq (n + 1) = ⟨next n (seq n).1 (seq n).2, (next_spec n (seq n).1 (seq
-            n).2).2.1⟩) → ((∀ (m : Nat), ∀ (n : Nat), (m ≤ n) → ((seq n).1 ⊆ (seq m).1)) → (
-        let first : Nat := Classical.choose (Set.Infinite.exists_gt (seq 0).2 0)
+          (fun n q => ⟨next n q.val q.property, (next_spec n q.val q.property).2.1⟩)
+        (∀ (n : Nat), seq (n + 1) = ⟨next n (seq n).val (seq n).property,
+          (next_spec n (seq n).val (seq
+            n).property).2.1⟩)
+              → ((∀ (m : Nat), ∀ (n : Nat), (m ≤ n) → ((seq n).val ⊆ (seq m).val)) → (
+        let first : Nat := Classical.choose (Set.Infinite.exists_gt (seq 0).property 0)
         let phi : Nat → Nat := Nat.rec first
-          (fun n p => Classical.choose (Set.Infinite.exists_gt (seq (n + 1)).2 p))
-        (∀ (n : Nat), phi n ∈ (seq n).1) → (∀ (q0 : ℕ → ℕ), ∀ (q1 : ℕ → ℕ),
+          (fun n p => Classical.choose (Set.Infinite.exists_gt (seq (n + 1)).property p))
+        (∀ (n : Nat), phi n ∈ (seq n).val) → (∀ (q0 : ℕ → ℕ), ∀ (q1 : ℕ → ℕ),
         let psi : Nat → Nat := q0 ∘ q1
         (∀ n, n ≤ psi n) → (
         let output : Nat → Nat := phi ∘ psi
         let index : GaussianInt → Nat := fun x => Classical.choose (enumerate_surj x)
-        ∀ (fiber_spec : ∀ (x : GaussianInt), ∃ z : Int, ∀ k ∈ next (index x) (seq (index x)).1
-            (seq (index x)).2, u k x = z),
+        ∀ (fiber_spec : ∀ (x : GaussianInt), ∃ z : Int, ∀ k ∈ next (index x) (seq (index x)).val
+            (seq (index x)).property, u k x = z),
         let v : IntegerLatticeFunction := fun x => Classical.choose (fiber_spec x)
-        (∀ (x : GaussianInt), ∀ k ∈ next (index x) (seq (index x)).1 (seq (index x)).2, u k x = v
+        (∀ (x : GaussianInt), ∀ k ∈ next (index x) (seq (index x)).val (seq (index x)).property,
+          u k x = v
             x) → (∀ (x : GaussianInt), ∃ (K : ℕ), ∀ (k : ℕ), K ≤ k → u (output k) x = v x))))) )
             := by
   classical
@@ -580,9 +583,9 @@ private theorem eventual_eq :
   refine ⟨n + 1, ?_⟩
   intro k hk
   have hm : n + 1 ≤ psi k := le_trans hk (hpsi_ge k)
-  have hs : phi (psi k) ∈ (seq (n + 1)).1 :=
+  have hs : phi (psi k) ∈ (seq (n + 1)).val :=
     (seq_nested (n + 1) (psi k) hm) (phi_spec (psi k))
-  have hs' : phi (psi k) ∈ next n (seq n).1 (seq n).2 := by
+  have hs' : phi (psi k) ∈ next n (seq n).val (seq n).property := by
     simpa [seq_step] using hs
   exact v_spec x (phi (psi k)) hs'
 
@@ -603,10 +606,10 @@ private theorem hlim :
             n s hs).Infinite ∧ ∃ z, ∀ k ∈ next n s hs, u k (enumerate n) = z),
         let good : Type := {s : Set Nat // s.Infinite}
         let seq : Nat → good := Nat.rec ⟨Set.univ, Set.infinite_univ⟩
-          (fun n q => ⟨next n q.1 q.2, (next_spec n q.1 q.2).2.1⟩)
-        let first : Nat := Classical.choose (Set.Infinite.exists_gt (seq 0).2 0)
+          (fun n q => ⟨next n q.val q.property, (next_spec n q.val q.property).2.1⟩)
+        let first : Nat := Classical.choose (Set.Infinite.exists_gt (seq 0).property 0)
         let phi : Nat → Nat := Nat.rec first
-          (fun n p => Classical.choose (Set.Infinite.exists_gt (seq (n + 1)).2 p))
+          (fun n p => Classical.choose (Set.Infinite.exists_gt (seq (n + 1)).property p))
         ∀ (q0 : ℕ → ℕ), ∀ (c0 : ℝ), ∀ (q1 : ℕ → ℕ), ∀ (c1 : ℝ),
         let psi : Nat → Nat := q0 ∘ q1
         let bInf : Fin 2 → Real := ![c0, c1]
@@ -700,18 +703,18 @@ theorem PointwiseDiagonalCompactness :
     Classical.choose_spec (refineFiber (enumerate n) s hs)
   let good : Type := {s : Set Nat // s.Infinite}
   let seq : Nat → good := Nat.rec ⟨Set.univ, Set.infinite_univ⟩
-    (fun n q => ⟨next n q.1 q.2, (next_spec n q.1 q.2).2.1⟩)
+    (fun n q => ⟨next n q.val q.property, (next_spec n q.val q.property).2.1⟩)
   have seq_step (n : Nat) : seq (n + 1) =
-      ⟨next n (seq n).1 (seq n).2, (next_spec n (seq n).1 (seq n).2).2.1⟩ :=
+      ⟨next n (seq n).val (seq n).property, (next_spec n (seq n).val (seq n).property).2.1⟩ :=
           by rfl
-  have seq_nested (m n : Nat) (hmn : m ≤ n) : (seq n).1 ⊆ (seq m).1 :=
+  have seq_nested (m n : Nat) (hmn : m ≤ n) : (seq n).val ⊆ (seq m).val :=
       DiagonalCompactnessProof.seq_nested u (this := this) refineFiber next_spec m n hmn
-  let first : Nat := Classical.choose (Set.Infinite.exists_gt (seq 0).2 0)
-  have first_spec : first ∈ (seq 0).1 ∧ 0 < first :=
-    Classical.choose_spec (Set.Infinite.exists_gt (seq 0).2 0)
+  let first : Nat := Classical.choose (Set.Infinite.exists_gt (seq 0).property 0)
+  have first_spec : first ∈ (seq 0).val ∧ 0 < first :=
+    Classical.choose_spec (Set.Infinite.exists_gt (seq 0).property 0)
   let phi : Nat → Nat := Nat.rec first
-    (fun n p => Classical.choose (Set.Infinite.exists_gt (seq (n + 1)).2 p))
-  have phi_spec (n : Nat) : phi n ∈ (seq n).1 := DiagonalCompactnessProof.phi_spec u (this :=
+    (fun n p => Classical.choose (Set.Infinite.exists_gt (seq (n + 1)).property p))
+  have phi_spec (n : Nat) : phi n ∈ (seq n).val := DiagonalCompactnessProof.phi_spec u (this :=
       this) refineFiber next_spec first_spec n
   have phi_mono : StrictMono phi := DiagonalCompactnessProof.phi_mono u (this := this)
       refineFiber next_spec
@@ -739,11 +742,12 @@ theorem PointwiseDiagonalCompactness :
   have index_spec (x : GaussianInt) : enumerate (index x) = x :=
     Classical.choose_spec (enumerate_surj x)
   have fiber_spec (x : GaussianInt) : ∃ z : Int, ∀ k ∈ next (index x)
-      (seq (index x)).1 (seq (index x)).2, u k x = z := DiagonalCompactnessProof.fiber_spec u
+      (seq (index x)).val (seq (index x)).property, u k x = z
+        := DiagonalCompactnessProof.fiber_spec u
           (this := this) enumerate_surj refineFiber next_spec index_spec x
   let v : IntegerLatticeFunction := fun x => Classical.choose (fiber_spec x)
   have v_spec (x : GaussianInt) : ∀ k ∈ next (index x)
-      (seq (index x)).1 (seq (index x)).2, u k x = v x :=
+      (seq (index x)).val (seq (index x)).property, u k x = v x :=
     Classical.choose_spec (fiber_spec x)
   have eventual_eq (x : GaussianInt) : ∃ K, ∀ k, K ≤ k → u (output k) x = v x :=
       DiagonalCompactnessProof.eventual_eq u (this := this) enumerate_surj refineFiber next_spec

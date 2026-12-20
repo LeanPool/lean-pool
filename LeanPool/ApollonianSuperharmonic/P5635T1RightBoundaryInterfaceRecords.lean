@@ -748,66 +748,18 @@ theorem P5635T1RightBoundaryInterfaceRecords
     (placement.layout.outer_occurrence i false).1
   have hBj' : BandPrototile (q j.succ) (placement.layout.P j false) :=
     (placement.layout.outer_occurrence j false).1
-  have hWi : BandPrototile (q i.succ)
-      (TileTranslation (placement.layout.P i true)
-        placement.rightNeighborDisplacement) :=
-    BandPrototileTranslation _ _ _ hBi
-  have hWj : BandPrototile (q j.succ)
-      (TileTranslation (placement.layout.P j false)
-        placement.rightNeighborDisplacement) :=
-    BandPrototileTranslation _ _ _ hBj'
-  have hWi' : BandPrototile (q i.succ)
-      (TileTranslation (placement.layout.P i false)
-        placement.rightNeighborDisplacement) :=
-    BandPrototileTranslation _ _ _ hBi'
-  have hWj' : BandPrototile (q j.succ)
-      (TileTranslation (placement.layout.P j true)
-        placement.rightNeighborDisplacement) :=
-    BandPrototileTranslation _ _ _ hBj
-  have hZ1 : BandPrototile (q j.succ)
-      (TileTranslation (placement.layout.P j true)
-        (-((⟨0, 1⟩ : GaussianInt) * c))) :=
-    BandPrototileTranslation _ _ _ hBj
-  have hZ2 : BandPrototile (q i.succ)
-      (TileTranslation (placement.layout.P i false) (-c)) :=
-    BandPrototileTranslation _ _ _ hBi'
-  have hZ3 : BandPrototile (q j.succ)
-      (TileTranslation (placement.layout.P j false)
-        ((⟨0, 1⟩ : GaussianInt) * c)) :=
-    BandPrototileTranslation _ _ _ hBj'
-  have hZ4 : BandPrototile (q i.succ)
-      (TileTranslation (placement.layout.P i true) c) :=
-    BandPrototileTranslation _ _ _ hBi
-  have hZcent1 : TileCentroid
-      (TileTranslation (placement.layout.P j true)
-        (-((⟨0, 1⟩ : GaussianInt) * c))) - TileCentroid F =
-      (1 / 2 : Real) • GaussianRealPoint
-        ((⟨0, 1⟩ : GaussianInt) ^ (3 : Nat) *
-          (BandVectors.1 (q j.succ) (q 0) -
-            BandVectors.1 (q 0) (q j.succ))) :=
-    translatedPieceCentroid j true (-((⟨0, 1⟩ : GaussianInt) * c)) _ aux.1
-  have hZcent2 : TileCentroid
-      (TileTranslation (placement.layout.P i false) (-c)) - TileCentroid F =
-      (1 / 2 : Real) • GaussianRealPoint
-        ((⟨0, 1⟩ : GaussianInt) ^ (2 : Nat) *
-          (BandVectors.1 (q 0) (q i.succ) -
-            BandVectors.1 (q i.succ) (q 0))) :=
-    translatedPieceCentroid i false (-c) _ aux.2.1
-  have hZcent3 : TileCentroid
-      (TileTranslation (placement.layout.P j false)
-        ((⟨0, 1⟩ : GaussianInt) * c)) - TileCentroid F =
-      (1 / 2 : Real) • GaussianRealPoint
-        ((⟨0, 1⟩ : GaussianInt) ^ (1 : Nat) *
-          (BandVectors.1 (q j.succ) (q 0) -
-            BandVectors.1 (q 0) (q j.succ))) :=
-    translatedPieceCentroid j false ((⟨0, 1⟩ : GaussianInt) * c) _ aux.2.2.1
-  have hZcent4 : TileCentroid
-      (TileTranslation (placement.layout.P i true) c) - TileCentroid F =
-      (1 / 2 : Real) • GaussianRealPoint
-        ((⟨0, 1⟩ : GaussianInt) ^ (0 : Nat) *
-          (BandVectors.1 (q 0) (q i.succ) -
-            BandVectors.1 (q i.succ) (q 0))) :=
-    translatedPieceCentroid i true c _ aux.2.2.2
+  have hWi := BandPrototileTranslation _ _ placement.rightNeighborDisplacement hBi
+  have hWj := BandPrototileTranslation _ _ placement.rightNeighborDisplacement hBj'
+  have hWi' := BandPrototileTranslation _ _ placement.rightNeighborDisplacement hBi'
+  have hWj' := BandPrototileTranslation _ _ placement.rightNeighborDisplacement hBj
+  have hZ1 := BandPrototileTranslation _ _ (-((⟨0, 1⟩ : GaussianInt) * c)) hBj
+  have hZ2 := BandPrototileTranslation _ _ (-c) hBi'
+  have hZ3 := BandPrototileTranslation _ _ ((⟨0, 1⟩ : GaussianInt) * c) hBj'
+  have hZ4 := BandPrototileTranslation _ _ c hBi
+  have hZcent1 := translatedPieceCentroid j true (-((⟨0, 1⟩ : GaussianInt) * c)) _ aux.1
+  have hZcent2 := translatedPieceCentroid i false (-c) _ aux.2.1
+  have hZcent3 := translatedPieceCentroid j false ((⟨0, 1⟩ : GaussianInt) * c) _ aux.2.2.1
+  have hZcent4 := translatedPieceCentroid i true c _ aux.2.2.2
   have hUpos := fixedPositive
   refine ⟨?_, ?_⟩
   · intro hpos

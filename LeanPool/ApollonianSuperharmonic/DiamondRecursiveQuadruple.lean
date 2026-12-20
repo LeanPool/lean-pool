@@ -39,7 +39,7 @@ the general-circle recursion rather than a band circle.
 def DiamondRecursiveQuadruple (K : DiamondParameter) :
     Fin 4 → CircleCoordinates :=
 -- BODY
-  let k := K.1
+  let k := K.val
   ![((2 * k * (k + 1) : Nat),
       ⟨2 * (k : Int) ^ 2 - 1, 2 * (k : Int) * (k + 1)⟩),
     (1, ⟨1, 2⟩),

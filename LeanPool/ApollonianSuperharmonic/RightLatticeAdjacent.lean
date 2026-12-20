@@ -38,12 +38,12 @@ There is no special right-adjacency convention for unit circles.
 def RightLatticeAdjacent (C : BandCircle) (T T' : ProtoTile)
     (h h' : PartialOdometer) : Prop :=
 -- BODY
-  TileOdometer C.1.1 T h ∧ TileOdometer C.1.1 T' h' ∧
+  TileOdometer C.val.val T h ∧ TileOdometer C.val.val T' h' ∧
     ∃ p p' : ℝ × ℝ,
       PartialOdometerSlope h = some p ∧
       PartialOdometerSlope h' = some p' ∧
       ∃ q : Fin 4 → CircleCoordinates, ∃ i : Fin 3, ∃ e : Bool,
-        ProperBandQuadruple q ∧ q 0 = C.1.1 ∧
+        ProperBandQuadruple q ∧ q 0 = C.val.val ∧
         TileCentroid T' - TileCentroid T =
           (if e = true then (1 : ℝ) else -1) •
             GaussianRealPoint (BandVectors.1 (q 0) (q i.succ)) ∧

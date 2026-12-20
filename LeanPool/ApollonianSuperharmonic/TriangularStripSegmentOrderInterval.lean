@@ -140,7 +140,7 @@ private theorem hindices_nodup :
       @dite Int (TriangularBoundaryStrip x y z) (Classical.propDecidable _)
         (fun hz => order.symm ⟨z, hz⟩) (fun _ => 0)
     let indices := path.map index
-    (∀ z, z ∈ path → (order (index z)).1 = z) → (indices.Nodup)) := by
+    (∀ z, z ∈ path → (order (index z)).val = z) → (indices.Nodup)) := by
   classical
   intro x y path order hdata index indices hindex_apply
   apply List.Nodup.map_on (l := path)
@@ -148,8 +148,8 @@ private theorem hindices_nodup :
     have he : order (index a) = order (index b) := by
       exact congrArg order hab
     calc
-      a = (order (index a)).1 := (hindex_apply a ha).symm
-      _ = (order (index b)).1 := congrArg Subtype.val he
+      a = (order (index a)).val := (hindex_apply a ha).symm
+      _ = (order (index b)).val := congrArg Subtype.val he
       _ = b := hindex_apply b hb
   · exact hdata.2.2.1
 
@@ -165,7 +165,7 @@ private theorem hindices_chain :
       @dite Int (TriangularBoundaryStrip x y z) (Classical.propDecidable _)
         (fun hz => order.symm ⟨z, hz⟩) (fun _ => 0)
     let indices := path.map index
-    (∀ z, z ∈ path → (order (index z)).1 = z) → (indices.IsChain (fun u v : Int => v = u + 1 ∨ u
+    (∀ z, z ∈ path → (order (index z)).val = z) → (indices.IsChain (fun u v : Int => v = u + 1 ∨ u
         = v + 1)))) := by
   classical
   intro x y path order hadj hdata index indices hindex_apply
@@ -173,7 +173,7 @@ private theorem hindices_chain :
   rw [List.isChain_map]
   apply List.IsChain.imp_of_mem_imp (l := path)
   · intro a b ha hb hab
-    have q : TriangularLatticeAdjacent (order (index a)).1 (order (index b)).1 := by
+    have q : TriangularLatticeAdjacent (order (index a)).val (order (index b)).val := by
       rw [hindex_apply a ha, hindex_apply b hb]
       exact hab
     exact (hadj (index a) (index b)).mp q
@@ -239,8 +239,8 @@ private theorem hmaptrim :
       @dite Int (TriangularBoundaryStrip x y z) (Classical.propDecidable _)
         (fun hz => order.symm ⟨z, hz⟩) (fun _ => 0)
     let indices := path.map index
-    (∀ z, z ∈ path → (order (index z)).1 = z) → ((∀ z, TriangularBoundaryStrip x y z → (order
-        (index z)).1 = z) → (∀ z, TriangularBoundaryStrip x y z →
+    (∀ z, z ∈ path → (order (index z)).val = z) → ((∀ z, TriangularBoundaryStrip x y z → (order
+        (index z)).val = z) → (∀ z, TriangularBoundaryStrip x y z →
       (z ∈ (path.drop 1).dropLast ↔
       index z ∈ (indices.drop 1).dropLast))) := by
   classical
@@ -258,8 +258,8 @@ private theorem hmaptrim :
     have heq : w = z := by
       have he : order (index w) = order (index z) := by rw [hwi]
       calc
-        w = (order (index w)).1 := (hindex_apply w hwpath).symm
-        _ = (order (index z)).1 := congrArg Subtype.val he
+        w = (order (index w)).val := (hindex_apply w hwpath).symm
+        _ = (order (index z)).val := congrArg Subtype.val he
         _ = z := hindex_boundary z hzb
     exact heq ▸ hw
 
@@ -270,7 +270,7 @@ private theorem hzmem :
       @dite Int (TriangularBoundaryStrip x y z) (Classical.propDecidable _)
         (fun hz => order.symm ⟨z, hz⟩) (fun _ => 0)
     let indices := path.map index
-    (∀ z, z ∈ path → (order (index z)).1 = z) → ((∀ (z : ℤ), z ∈ indices ↔ min m n ≤ z ∧ z ≤ max
+    (∀ z, z ∈ path → (order (index z)).val = z) → ((∀ (z : ℤ), z ∈ indices ↔ min m n ≤ z ∧ z ≤ max
         m n) → (∀ (z : ℤ × ℤ), ∀ (k : ℤ), (min m n ≤ k) → ((k ≤ max m n) → (((↑((order : ℤ →
         { z : ℤ × ℤ // TriangularBoundaryStrip x y z }) k) : ℤ × ℤ) = z) → (z ∈ path))))) := by
   classical
@@ -293,16 +293,16 @@ theorem TriangularStripSegmentOrderInterval
     (hpath : TriangularStripSegment x y path) :
     ∃ order : Int ≃ {z : Int × Int // TriangularBoundaryStrip x y z},
       (∀ m n : Int,
-        TriangularLatticeAdjacent (order m).1 (order n).1 ↔
+        TriangularLatticeAdjacent (order m).val (order n).val ↔
           n = m + 1 ∨ m = n + 1) ∧
       ∃ m n : Int,
-        (order m).1 = x ∧ (order n).1 = y ∧
+        (order m).val = x ∧ (order n).val = y ∧
         (∀ z : Int × Int, z ∈ path ↔
           ∃ k : Int,
-            min m n ≤ k ∧ k ≤ max m n ∧ (order k).1 = z) ∧
+            min m n ≤ k ∧ k ≤ max m n ∧ (order k).val = z) ∧
         (∀ z : Int × Int, z ∈ (path.drop 1).dropLast ↔
           ∃ k : Int,
-            min m n < k ∧ k < max m n ∧ (order k).1 = z) := by
+            min m n < k ∧ k < max m n ∧ (order k).val = z) := by
 -- BODY
   have hmain := (AffineTriangularStrip).2 x y hxy
   obtain ⟨hinc, hstrip, order, hadj⟩ := hmain
@@ -327,7 +327,7 @@ theorem TriangularStripSegmentOrderInterval
   let index : (Int × Int) → Int := fun z => if hz : TriangularBoundaryStrip x y z then
       order.symm ⟨z, hz⟩ else 0
   let indices := path.map index
-  have hindex_apply : ∀ z, z ∈ path → (order (index z)).1 = z := by
+  have hindex_apply : ∀ z, z ∈ path → (order (index z)).val = z := by
     intro z hz
     simp [index, hdata.2.2.2.1 z hz]
   have hindx : index x = m := by
@@ -350,7 +350,7 @@ theorem TriangularStripSegmentOrderInterval
       StripOrderIntervalProof.hindices_chain x y path order hadj hdata hindex_apply
   have hindset := walk indices m n hindices_head hindices_last hindices_nodup hindices_chain
   have hindex_boundary : ∀ z, TriangularBoundaryStrip x y z →
-      (order (index z)).1 = z := by
+      (order (index z)).val = z := by
     intro z hz
     simp [index, hz]
   have trim_property : ∀ (l : List Int) (a b : Int),

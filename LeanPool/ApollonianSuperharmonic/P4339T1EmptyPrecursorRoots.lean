@@ -49,7 +49,7 @@ theorem P4339T1EmptyPrecursorRoots
   obtain ⟨hab, hanchor⟩ : cert.precursorBoundary.a = cert.precursorBoundary.b ∧
       cert.precursorBoundary.a = cert.O.anchor := by
     rcases cert.precursorBoundary.branch with hp | ⟨_, hab, ha, _⟩
-    · exact ((Finset.nonempty_iff_ne_empty.mp hp.1) hO).elim
+    · exact ((Finset.ne_empty_iff_nonempty.symm.mp hp.1) hO).elim
     · exact ⟨hab, ha⟩
   let a := cert.precursorBoundary.a
   have hR (x : GaussianInt) :

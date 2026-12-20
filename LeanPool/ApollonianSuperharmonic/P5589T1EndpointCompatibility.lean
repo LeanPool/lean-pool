@@ -24,10 +24,10 @@ namespace ApollonianSuperharmonic
 
 theorem P5589T1EndpointCompatibility
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
-    (C D : BandCircle) (i : Fin 3) (hC : q 0 = C.1.1) (hD : q i.succ = D.1.1)
+    (C D : BandCircle) (i : Fin 3) (hC : q 0 = C.val.val) (hD : q i.succ = D.val.val)
     (U R S : ProtoTile) (f k hm hp : PartialOdometer)
-    (hOf : TileOdometer C.1.1 U f)
-    (hOm : TileOdometer D.1.1 R hm) (hOp : TileOdometer D.1.1 S hp)
+    (hOf : TileOdometer C.val.val U f)
+    (hOm : TileOdometer D.val.val R hm) (hOp : TileOdometer D.val.val S hp)
     (p pm pp : ℝ × ℝ)
     (hsf : PartialOdometerSlope f = some p)
     (hsm : PartialOdometerSlope hm = some pm)

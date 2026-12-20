@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Init
 
+import LeanPool.ApollonianSuperharmonic.GaussianRealPointProperties
+
 public import LeanPool.ApollonianSuperharmonic.BandOrderedGeneralLayoutCertificate
 public import LeanPool.ApollonianSuperharmonic.BandSignedOccurrenceHalfTurn
 public import LeanPool.ApollonianSuperharmonic.P4630T1RingIndex
@@ -25,6 +27,16 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 @[expose] public section
 
 namespace ApollonianSuperharmonic
+
+private theorem quarter_add (x y : GaussianInt) :
+    GaussianQuarterTurn (x + y) = GaussianQuarterTurn x + GaussianQuarterTurn y := by
+  ext <;> simp [GaussianQuarterTurn]; ring
+private theorem quarter_sub (x y : GaussianInt) :
+    GaussianQuarterTurn (x - y) = GaussianQuarterTurn x - GaussianQuarterTurn y := by
+  ext <;> simp [GaussianQuarterTurn]; ring
+private theorem quarter_twice (x : GaussianInt) :
+    GaussianQuarterTurn (GaussianQuarterTurn x) = -x := by
+  ext <;> simp [GaussianQuarterTurn]
 
 theorem P4630T1ParentRotation
     (q : Fin 4 → CircleCoordinates) (cfg : BandOrderedGeneralConfiguration q)
@@ -46,15 +58,6 @@ theorem P4630T1ParentRotation
     BandVectors.1 (q ((i + 2).succ)) (q ((i + 1).succ))
   let r : Fin 3 → GaussianInt := ![-cert.u - cert.v, cert.u, cert.v]
   let s : Fin 3 → GaussianInt := ![-cert.v, cert.u + cert.v, -cert.u]
-  have quarter_add (x y : GaussianInt) :
-      GaussianQuarterTurn (x + y) = GaussianQuarterTurn x + GaussianQuarterTurn y := by
-    ext <;> simp [GaussianQuarterTurn]; ring
-  have quarter_sub (x y : GaussianInt) :
-      GaussianQuarterTurn (x - y) = GaussianQuarterTurn x - GaussianQuarterTurn y := by
-    ext <;> simp [GaussianQuarterTurn]; ring
-  have quarter_twice (x : GaussianInt) :
-      GaussianQuarterTurn (GaussianQuarterTurn x) = -x := by
-    ext <;> simp [GaussianQuarterTurn]
   have rotated : ProperBandQuadruple (![q 0, q 2, q 3, q 1]) := by
     refine ⟨SemiProperQuadruple.rotate cfg.proper.1, ?_⟩
     intro j
@@ -127,15 +130,8 @@ theorem P4630T1ParentRotation
       push_cast
       linarith
   let t := τ 0 + GaussianQuarterTurn (W 0)
-  have center (i : Fin 3) : τ i + GaussianQuarterTurn (W i) = t := by
-    have he := (root i).trans (root 0).symm
-    have he₁ := congrArg Prod.fst he
-    have he₂ := congrArg Prod.snd he
-    dsimp [GaussianRealPoint] at he₁ he₂
-    apply Zsqrtd.ext_iff.mpr
-    constructor
-    · exact_mod_cast he₁
-    · exact_mod_cast he₂
+  have center (i : Fin 3) : τ i + GaussianQuarterTurn (W i) = t :=
+    GaussianRealPointProperties.injective ((root i).trans (root 0).symm)
   let F := fun x => GaussianQuarterTurn x - 1 + t
   have translate (S : ProtoTile) (z : GaussianInt) :
       (TileTranslation S z).cells.image F =

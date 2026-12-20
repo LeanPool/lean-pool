@@ -34,11 +34,11 @@ private theorem hgen :
       exact
         ∀ (K : DiamondParameter),
         let g := DiamondOdometer K
-        let a : GaussianInt := ⟨0, -(2 * K.1 : Int)⟩
-        let b : GaussianInt := ⟨(K.1 + 1 : Int), (K.1 : Int)⟩
+        let a : GaussianInt := ⟨0, -(2 * K.val : Int)⟩
+        let b : GaussianInt := ⟨(K.val + 1 : Int), (K.val : Int)⟩
         ((∀ (x : GaussianInt), FourNeighborLaplacian (DiamondOdometer K) (x + ⟨(0 : ℤ),
-            (2 : ℤ) * (↑K.1 : ℤ)⟩) = FourNeighborLaplacian (DiamondOdometer K) x ∧
-            FourNeighborLaplacian (DiamondOdometer K) (x + ⟨(↑K.1 : ℤ) + (1 : ℤ), (↑K.1 : ℤ)⟩) =
+            (2 : ℤ) * (↑K.val : ℤ)⟩) = FourNeighborLaplacian (DiamondOdometer K) x ∧
+            FourNeighborLaplacian (DiamondOdometer K) (x + ⟨(↑K.val : ℤ) + (1 : ℤ), (↑K.val : ℤ)⟩) =
             FourNeighborLaplacian (DiamondOdometer K) x) ∧ (∀ x ∈ DiamondVertexDomains K false, x
             ∉ DiamondVertexDomains K true → FourNeighborLaplacian (DiamondOdometer K) x = (1 :
             ℤ)) ∧ ∀ x ∈ DiamondVertexDomains K true, FourNeighborLaplacian (DiamondOdometer K) x
@@ -61,7 +61,7 @@ private theorem hgen :
   rcases hv with rfl | rfl
   · intro x
     have h := (tab.1 (x+a)).1
-    have he : x+a+⟨0, (2*K.1 : Int)⟩ = x := by
+    have he : x+a+⟨0, (2*K.val : Int)⟩ = x := by
       ext <;> simp [a]
     rw [he] at h
     exact h.symm
@@ -74,8 +74,8 @@ private theorem periods :
       exact
         ∀ (K : DiamondParameter),
         let g := DiamondOdometer K
-        let a : GaussianInt := ⟨0, -(2 * K.1 : Int)⟩
-        let b : GaussianInt := ⟨(K.1 + 1 : Int), (K.1 : Int)⟩
+        let a : GaussianInt := ⟨0, -(2 * K.val : Int)⟩
+        let b : GaussianInt := ⟨(K.val + 1 : Int), (K.val : Int)⟩
         let H : AddSubgroup GaussianInt :=
           { carrier := {v | ∀ x, FourNeighborLaplacian g (x+v) = FourNeighborLaplacian g x}
             zero_mem' := by intro x; simp
@@ -99,11 +99,11 @@ private theorem bound :
       exact
         ∀ (K : DiamondParameter),
         let g := DiamondOdometer K
-        let a : GaussianInt := ⟨0, -(2 * K.1 : Int)⟩
-        let b : GaussianInt := ⟨(K.1 + 1 : Int), (K.1 : Int)⟩
+        let a : GaussianInt := ⟨0, -(2 * K.val : Int)⟩
+        let b : GaussianInt := ⟨(K.val + 1 : Int), (K.val : Int)⟩
         ((∀ (x : GaussianInt), FourNeighborLaplacian (DiamondOdometer K) (x + ⟨(0 : ℤ), (2 : ℤ) *
-            (↑K.1 : ℤ)⟩) = FourNeighborLaplacian (DiamondOdometer K) x ∧ FourNeighborLaplacian
-            (DiamondOdometer K) (x + ⟨(↑K.1 : ℤ) + (1 : ℤ), (↑K.1 : ℤ)⟩) = FourNeighborLaplacian
+            (↑K.val : ℤ)⟩) = FourNeighborLaplacian (DiamondOdometer K) x ∧ FourNeighborLaplacian
+            (DiamondOdometer K) (x + ⟨(↑K.val : ℤ) + (1 : ℤ), (↑K.val : ℤ)⟩) = FourNeighborLaplacian
             (DiamondOdometer K) x) ∧ (∀ x ∈ DiamondVertexDomains K false, x ∉
             DiamondVertexDomains K true → FourNeighborLaplacian (DiamondOdometer K) x = (1 : ℤ))
             ∧ ∀ x ∈ DiamondVertexDomains K true, FourNeighborLaplacian (DiamondOdometer K) x =
@@ -142,8 +142,8 @@ private theorem hweb :
         let W : Set GaussianInt :=
           {x | ∃ v ∈ DiamondExceptionalLattice K, x - v ∈ S}
         ((∀ (x : GaussianInt), FourNeighborLaplacian (DiamondOdometer K) (x + ⟨(0 : ℤ), (2 : ℤ) *
-            (↑K.1 : ℤ)⟩) = FourNeighborLaplacian (DiamondOdometer K) x ∧ FourNeighborLaplacian
-            (DiamondOdometer K) (x + ⟨(↑K.1 : ℤ) + (1 : ℤ), (↑K.1 : ℤ)⟩) = FourNeighborLaplacian
+            (↑K.val : ℤ)⟩) = FourNeighborLaplacian (DiamondOdometer K) x ∧ FourNeighborLaplacian
+            (DiamondOdometer K) (x + ⟨(↑K.val : ℤ) + (1 : ℤ), (↑K.val : ℤ)⟩) = FourNeighborLaplacian
             (DiamondOdometer K) x) ∧ (∀ x ∈ DiamondVertexDomains K false, x ∉
             DiamondVertexDomains K true → FourNeighborLaplacian (DiamondOdometer K) x = (1 : ℤ))
             ∧ ∀ x ∈ DiamondVertexDomains K true, FourNeighborLaplacian (DiamondOdometer K) x =
@@ -166,16 +166,16 @@ private theorem finD :
         D.Finite ) := by
   classical
   intro K D
-  let k : Int := K.1
+  let k : Int := K.val
   let box : Finset GaussianInt :=
     ((Finset.Icc (-k) k).product (Finset.Icc 0 (2*k))).image
       (fun p : Int × Int => (⟨p.1, p.2⟩ : GaussianInt))
   apply box.finite_toSet.subset
   intro x hx
-  change x.re.natAbs + (x.im-k).natAbs ≤ K.1-1 at hx
+  change x.re.natAbs + (x.im-k).natAbs ≤ K.val-1 at hx
   have hr := Int.natCast_natAbs x.re
   have hi := Int.natCast_natAbs (x.im-k)
-  have hk : 0 < k := by dsimp [k]; exact_mod_cast K.2
+  have hk : 0 < k := by dsimp [k]; exact_mod_cast K.property
   simp only [abs_eq_max_neg] at hr hi
   change x ∈ box
   dsimp only [box]
@@ -488,8 +488,8 @@ theorem DiamondExceptionalMaximality (K : DiamondParameter) :
 -- BODY
   classical
   let g := DiamondOdometer K
-  let a : GaussianInt := ⟨0, -(2 * K.1 : Int)⟩
-  let b : GaussianInt := ⟨(K.1 + 1 : Int), (K.1 : Int)⟩
+  let a : GaussianInt := ⟨0, -(2 * K.val : Int)⟩
+  let b : GaussianInt := ⟨(K.val + 1 : Int), (K.val : Int)⟩
   let D := DiamondVertexDomains K true
   let S := DiamondVertexDomains K false \ D
   let W : Set GaussianInt :=

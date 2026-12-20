@@ -333,9 +333,9 @@ private theorem hT0 :
       classical
       exact
         ∀ (C : BandCircle), ∀ (z : GaussianInt), ∀ (z0 : GaussianInt), ∀ (anchor : GaussianInt),
-            (C.1.1 = ((1 : ℤ), (1 : GaussianInt) + (2 : GaussianInt) * z)) → (
+            (C.val.val = ((1 : ℤ), (1 : GaussianInt) + (2 : GaussianInt) * z)) → (
         let T0 : ProtoTile := ⟨{z0}, anchor⟩
-        BandPrototile C.1.1 T0) ) := by
+        BandPrototile C.val.val T0) ) := by
   classical
   intro C z z0 anchor hc T0
   rw [hc]
@@ -345,10 +345,10 @@ private theorem hzAt394 :
     (by
       classical
       exact
-        ∀ (C : BandCircle), (C.1.1.1 = (1 : ℤ)) → (∀ (q : Fin (4 : ℕ) → CircleCoordinates),
+        ∀ (C : BandCircle), (C.val.val.1 = (1 : ℤ)) → (∀ (q : Fin (4 : ℕ) → CircleCoordinates),
             (ProperBandQuadruple q) → (((0 : ℤ) < (q (0 : Fin (4 : ℕ))).1 ∧ (∀ (i : Fin (3 : ℕ)),
             (0 : ℤ) ≤ (q i.succ).1) ∧ ∀ (i : Fin (3 : ℕ)), ∀ (j : Fin (3 : ℕ)), (q i.succ).1 = (0
-            : ℤ) → (q j.succ).1 = (0 : ℤ) → i = j) → ((q 0 = C.1.1) → (∀ (i : Fin 3), (q
+            : ℤ) → (q j.succ).1 = (0 : ℤ) → i = j) → ((q 0 = C.val.val) → (∀ (i : Fin 3), (q
             i.succ).1 = 0)))) ) := by
   classical
   intro C hr q hq hcurv hq0 i
@@ -385,7 +385,7 @@ end PeriodicSuperharmonicGeometry
 
 theorem BandPeriodicSuperharmonicity (C : BandCircle)
     (T : ProtoTile) (h : PartialOdometer) (g : IntegerLatticeFunction)
-    (hT : BandPrototile C.1.1 T) (hodo : TileOdometer C.1.1 T h)
+    (hT : BandPrototile C.val.val T) (hodo : TileOdometer C.val.val T h)
     (hext : GlobalOdometerExtends g h)
     (hcocycle : ∀ v, v ∈ TilingLattice C → ∃ a : GaussianInt,
       Matrix.mulVec (CircleMatrix C) ![(v.re : ℝ), (v.im : ℝ)] =
@@ -436,8 +436,8 @@ theorem BandPeriodicSuperharmonicity (C : BandCircle)
     have hlocal := (PeriodicSuperharmonicGeometry.local_bound g
         (TileOdometerBandPrototile)) _ _ _ hodo hext
     have lap_periodic := PeriodicSuperharmonicGeometry.lap_periodic C g hcocycle
-    by_cases hr : C.1.1.1 = 1
-    · generalize hc : C.1.1 = c at hT hodo
+    by_cases hr : C.val.val.1 = 1
+    · generalize hc : C.val.val = c at hT hodo
       cases hT with
       | line w z hw =>
           have hz := congrArg Prod.fst hc
@@ -458,7 +458,7 @@ theorem BandPeriodicSuperharmonicity (C : BandCircle)
           omega
       | @decompose q hq S U hs hcells hfoot hcent =>
           have hcurv := ProperBandCurvatureStructure q hq
-          have hq0 : q 0 = C.1.1 := hc.symm
+          have hq0 : q 0 = C.val.val := hc.symm
           have hz (i : Fin 3) : (q i.succ).1 = 0 := PeriodicSuperharmonicGeometry.hzAt394 C hr q
               hq hcurv hq0 i
           have hzero := hcurv.2.2 0 1 (hz 0) (hz 1)
@@ -466,7 +466,7 @@ theorem BandPeriodicSuperharmonicity (C : BandCircle)
     · have bg := BandGenealogy C
       rcases bg with hbad | ⟨q, hq, hq0, hlt, huniq⟩
       · exact (hr hbad).elim
-      · have hq0' : q 0 = C.1.1 := hq0
+      · have hq0' : q 0 = C.val.val := hq0
         have hpq : ProperBandQuadruple q := ⟨hq, by simpa [hq0'] using hlt⟩
         have hT' : BandPrototile (q 0) T := by simpa [hq0'] using hT
         obtain ⟨htiling, hcount⟩ := BandTileTopologyApplication C q hpq hq0 T hT'

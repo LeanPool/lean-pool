@@ -42,7 +42,7 @@ theorem P3832T1FiniteClosedCoverPasting {κ X Y : Type*}
     rw [continuousOn_iff_continuous_domRestrict]
     apply Continuous.congr (φ i).continuous
     intro x
-    exact (hF i x.1 x.2).symm
+    exact (hF i x.val x.property).symm
   have hunion : (⋃ i, S i)=Set.univ := by
     ext x
     simp only [Set.mem_iUnion,Set.mem_univ,iff_true]

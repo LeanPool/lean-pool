@@ -310,7 +310,7 @@ private theorem hSc00 :
       (Sc 0 true).anchor = (FordTile P.q₁).anchor := by
     intro he
     have hempty : (FordTile P.q₁).cells = ∅ := h00.symm.trans he
-    exact False.elim ((Finset.nonempty_iff_ne_empty.mp hne) hempty)
+    exact False.elim ((Finset.ne_empty_iff_nonempty.symm.mp hne) hempty)
   exact (ProtoTileObservableExtensionality _ _ h00 ha).2.1
 
 private theorem hSc01 :
@@ -331,14 +331,14 @@ private theorem hSc01 :
     by_contra hn
     have he := Finset.not_nonempty_iff_eq_empty.mp hn
     rw [(TileTranslationFormulas _ _).2.2.1] at he
-    exact (Finset.nonempty_iff_ne_empty.mp hbase) he
+    exact (Finset.ne_empty_iff_nonempty.symm.mp hbase) he
   have ha : (Sc 0 false).cells = ∅ →
       (Sc 0 false).anchor =
         (TileTranslation (FordTile P.q₁)
           ⟨(P.q₂ : Int), (P.q₂ : Int)⟩).anchor := by
     intro he
     have hempty := h01.symm.trans he
-    exact False.elim ((Finset.nonempty_iff_ne_empty.mp hne) hempty)
+    exact False.elim ((Finset.ne_empty_iff_nonempty.symm.mp hne) hempty)
   exact (ProtoTileObservableExtensionality _ _ h01 ha).2.1
 
 private theorem hSc10 :
@@ -358,13 +358,13 @@ private theorem hSc10 :
     by_contra hn
     have he := Finset.not_nonempty_iff_eq_empty.mp hn
     rw [(TileTranslationFormulas _ _).2.2.1] at he
-    exact (Finset.nonempty_iff_ne_empty.mp hbase) he
+    exact (Finset.ne_empty_iff_nonempty.symm.mp hbase) he
   have ha : (Sc 1 true).cells = ∅ →
       (Sc 1 true).anchor =
         (TileTranslation (FordTile P.q₂) ⟨(P.q₁ : Int), 0⟩).anchor := by
     intro he
     have hempty := h10.symm.trans he
-    exact False.elim ((Finset.nonempty_iff_ne_empty.mp hne) hempty)
+    exact False.elim ((Finset.ne_empty_iff_nonempty.symm.mp hne) hempty)
   exact (ProtoTileObservableExtensionality _ _ h10 ha).2.1
 
 private theorem hSc11 :
@@ -384,13 +384,13 @@ private theorem hSc11 :
     by_contra hn
     have he := Finset.not_nonempty_iff_eq_empty.mp hn
     rw [(TileTranslationFormulas _ _).2.2.1] at he
-    exact (Finset.nonempty_iff_ne_empty.mp hbase) he
+    exact (Finset.ne_empty_iff_nonempty.symm.mp hbase) he
   have ha : (Sc 1 false).cells = ∅ →
       (Sc 1 false).anchor =
         (TileTranslation (FordTile P.q₂) ⟨0, (P.q₁ : Int)⟩).anchor := by
     intro he
     have hempty := h11.symm.trans he
-    exact False.elim ((Finset.nonempty_iff_ne_empty.mp hne) hempty)
+    exact False.elim ((Finset.ne_empty_iff_nonempty.symm.mp hne) hempty)
   exact (ProtoTileObservableExtensionality _ _ h11 ha).2.1
 
 private theorem squareBoundary :

@@ -195,8 +195,9 @@ private theorem hcurvature :
       classical
       exact
         ∀ (q : Fin 4 -> CircleCoordinates), (BandOrderedGeneralConfiguration q) → (∀ (C0 :
-            BandCircle), ∀ (Ci : BandCircle), ∀ (i : Fin 3), (q (0 : Fin (4 : ℕ)) = C0.1.1) → ((q
-            i.succ = Ci.1.1) → (Ci.1.1.1 < C0.1.1.1))) ) := by
+            BandCircle), ∀ (Ci : BandCircle), ∀ (i : Fin 3), (q (0 : Fin (4 :
+              ℕ)) = C0.val.val) → ((q
+            i.succ = Ci.val.val) → (Ci.val.val.1 < C0.val.val.1))) ) := by
   classical
   intro q cfg C0 Ci i hC0 hCi
   have hlt := cfg.proper.2 i
@@ -294,7 +295,7 @@ private theorem invStep :
       classical
       exact
         ∀ (Ci : BandCircle),
-          (1 : ℤ) < Ci.1.1.1 →
+          (1 : ℤ) < Ci.val.val.1 →
             let slopeVec := fun f : PartialOdometer =>
               let p := (PartialOdometerSlope f).getD (0, 0)
               ![p.1, p.2]
@@ -653,8 +654,9 @@ private theorem hLeft :
       classical
       exact
         ∀ (Ci : BandCircle), ∀ (U : ProtoTile), ∀ (V : ProtoTile), ∀ (g : PartialOdometer), ∀ (k
-            : PartialOdometer), (TileOdometer Ci.1.1 U g) → ((TileOdometer Ci.1.1 V k) → (∀ (r :
-            Fin (4 : ℕ) → CircleCoordinates), (r (0 : Fin (4 : ℕ)) = Ci.1.1) →
+            : PartialOdometer), (TileOdometer Ci.val.val U g) → ((TileOdometer
+              Ci.val.val V k) → (∀ (r :
+            Fin (4 : ℕ) → CircleCoordinates), (r (0 : Fin (4 : ℕ)) = Ci.val.val) →
             ((ProperBandQuadruple r) → (∀ (j : Fin (3 : ℕ)), ∀ (pU : ℝ × ℝ),
             (PartialOdometerSlope g = some pU) → (∀ (pV : ℝ × ℝ), (PartialOdometerSlope k = some
             pV) → (
@@ -682,13 +684,13 @@ theorem OpposingBoundaryStarLocalization
     (q : Fin 4 -> CircleCoordinates)
     (cfg : BandOrderedGeneralConfiguration q)
     (C0 Ci : BandCircle) (i : Fin 3)
-    (hC0 : q 0 = C0.1.1) (hCi : q i.succ = Ci.1.1)
+    (hC0 : q 0 = C0.val.val) (hCi : q i.succ = Ci.val.val)
     (T0 T0' : ProtoTile) (h0 h0' : PartialOdometer)
     (cert : BandOrderedGeneralLayoutCertificate q cfg C0 T0)
     (hsym : QuarterTurnSymmetric T0)
-    (hO0 : TileOdometer C0.1.1 T0 h0)
-    (hO0' : TileOdometer C0.1.1 T0' h0')
-    (hlarge : 1 < Ci.1.1.1)
+    (hO0 : TileOdometer C0.val.val T0 h0)
+    (hO0' : TileOdometer C0.val.val T0' h0')
+    (hlarge : 1 < Ci.val.val.1)
     (p0 p0' : Real × Real)
     (hs0 : PartialOdometerSlope h0 = some p0)
     (hs0' : PartialOdometerSlope h0' = some p0')
@@ -723,15 +725,15 @@ theorem OpposingBoundaryStarLocalization
       U ∈ (tiles.drop 1).dropLast /\ (U, g) ∈ tiles.zip hs /\
       V ∈ (reverseTiles.drop 1).dropLast /\
         (V, k) ∈ reverseTiles.zip reverseHs /\
-      TileOdometer Ci.1.1 U g /\ TileOdometer Ci.1.1 V k /\
-      AncestorOdometer Ci.1.1 C0.1.1 U T0 g h0 /\
-      AncestorOdometer Ci.1.1 C0.1.1 V T0' k h0' /\
+      TileOdometer Ci.val.val U g /\ TileOdometer Ci.val.val V k /\
+      AncestorOdometer Ci.val.val C0.val.val U T0 g h0 /\
+      AncestorOdometer Ci.val.val C0.val.val V T0' k h0' /\
       LeftLatticeAdjacent Ci U V g k /\
       x ∈ g.domain /\ x ∈ k.domain /\
       (forall y, y = x ∨ y = x + 1 ∨ y = x - 1 ∨
           y = x + ⟨0, 1⟩ ∨ y = x - ⟨0, 1⟩ ->
         y ∈ g.domain ∨ y ∈ k.domain) /\
-      Ci.1.1.1 < C0.1.1.1 := by
+      Ci.val.val.1 < C0.val.val.1 := by
 -- BODY
   classical
   have hex := OpposingBoundaryInterfaceExhaustion q cfg C0 Ci i hC0 hCi
@@ -763,8 +765,8 @@ theorem OpposingBoundaryStarLocalization
   rcases hRest with ⟨hedges, hRest⟩
   rcases hRest with ⟨hboundaryOwners, hRest⟩
   have hcommonEdges := hRest
-  have hdomain0 := PositiveCurvatureTileOdometerDomain C0.1.1 T0 h0 C0.2 hO0
-  have hdomain0' := PositiveCurvatureTileOdometerDomain C0.1.1 T0' h0' C0.2 hO0'
+  have hdomain0 := PositiveCurvatureTileOdometerDomain C0.val.val T0 h0 C0.property hO0
+  have hdomain0' := PositiveCurvatureTileOdometerDomain C0.val.val T0' h0' C0.property hO0'
   have hxPath := OpposingStarGeometry.hxPath T0 T0' x path hvertices (OpposingStarGeometry.hxT0
       T0 h0 x hx0 hdomain0) (OpposingStarGeometry.hxT0' T0' h0' x hx0' hdomain0')
   cases path with
@@ -777,32 +779,22 @@ theorem OpposingBoundaryStarLocalization
       obtain ⟨y, U, V, g, k, hconsecutive, hUV, hedge, hUint, hUzip,
         hUancestor, hVint, hVzip, hVancestor, hownedCells⟩ :=
           hstarClause x hxPath hstar
-      dsimp [AncestorOdometer] at hUancestor hVancestor
-      have hUancestorKeep := hUancestor
-      have hVancestorKeep := hVancestor
-      rcases hUancestorKeep with ⟨hUodo, hUtile, hUdomEq, hUsubset, hUvalue⟩
-      rcases hVancestorKeep with ⟨hVodo, hVtile, hVdomEq, hVsubset, hVvalue⟩
-      have hUchildOdo : TileOdometer Ci.1.1 U g :=
-        (List.forall₂_iff_zip.mp hRespect.2.1).2 hUzip
-      have hVchildOdo : TileOdometer Ci.1.1 V k :=
-        (List.forall₂_iff_zip.mp hReverseRespect.2.1).2 hVzip
-      have hdomU := PositiveCurvatureTileOdometerDomain Ci.1.1 U g Ci.2 hUchildOdo
-      have hdomV := PositiveCurvatureTileOdometerDomain Ci.1.1 V k Ci.2 hVchildOdo
+      have hUchildOdo := (List.forall₂_iff_zip.mp hRespect.2.1).2 hUzip
+      have hVchildOdo := (List.forall₂_iff_zip.mp hReverseRespect.2.1).2 hVzip
+      have hdomU := PositiveCurvatureTileOdometerDomain Ci.val.val U g Ci.property hUchildOdo
+      have hdomV := PositiveCurvatureTileOdometerDomain Ci.val.val V k Ci.property hVchildOdo
       have cellCorner := OpposingStarGeometry.cellCorner
       have hxU : x ∈ FootprintVertices U := OpposingStarGeometry.hxU x U V hownedCells cellCorner
       have hxV : x ∈ FootprintVertices V := OpposingStarGeometry.hxV x U V hownedCells cellCorner
-      have hxgSet : x ∈ (g.domain : Set GaussianInt) := by rw [hdomU]; exact hxU
-      have hxkSet : x ∈ (k.domain : Set GaussianInt) := by rw [hdomV]; exact hxV
-      have hxg : x ∈ g.domain := by simpa using hxgSet
-      have hxk : x ∈ k.domain := by simpa using hxkSet
+      have hxg : x ∈ g.domain := (Set.ext_iff.mp hdomU x).mpr hxU
+      have hxk : x ∈ k.domain := (Set.ext_iff.mp hdomV x).mpr hxV
       have hcover := OpposingStarGeometry.hcover x U V g k hownedCells cellCorner hxg hxk
           (OpposingStarGeometry.vertexToG U g hdomU) (OpposingStarGeometry.vertexToK V k hdomV)
       have hcurvature := OpposingStarGeometry.hcurvature q cfg C0 Ci i hC0 hCi
       have hgenealogy := BandGenealogy Ci
       obtain hunit | ⟨r, hrsemi, hr0, hrless, _⟩ := hgenealogy
       · omega
-      have hrproper : ProperBandQuadruple r :=
-        ⟨hrsemi, by simpa [hr0] using hrless⟩
+      have hrproper : ProperBandQuadruple r := ⟨hrsemi, by simpa [hr0] using hrless⟩
       have hUfamily : U ∈ RegularTileFamily base (TilingLattice Ci) :=
         hRespect.1.2.2.2.2.1 U (List.mem_of_mem_drop (List.mem_of_mem_dropLast hUint))
       have hVfamily : V ∈ RegularTileFamily base (TilingLattice Ci) :=
@@ -822,8 +814,8 @@ theorem OpposingBoundaryStarLocalization
           y U V hedge u huL v hvL P hPU hPV)
       obtain ⟨j, hdisp⟩ := (hPadj uIdx vIdx).mp hadjIndex
       have slope_defined := OpposingStarGeometry.slope_defined
-      obtain ⟨pU, hpU⟩ := slope_defined Ci.1.1 U g hUchildOdo (by omega)
-      obtain ⟨pV, hpV⟩ := slope_defined Ci.1.1 V k hVchildOdo (by omega)
+      obtain ⟨pU, hpU⟩ := slope_defined Ci.val.val U g hUchildOdo (by omega)
+      obtain ⟨pV, hpV⟩ := slope_defined Ci.val.val V k hVchildOdo (by omega)
       let slopeVec := fun f : PartialOdometer =>
         let p := (PartialOdometerSlope f).getD (0, 0)
         ![p.1, p.2]

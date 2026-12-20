@@ -29,7 +29,7 @@ namespace ApollonianSuperharmonic
 
 theorem P5570T1UnitNormalForm (C : BandCircle) (z : GaussianInt)
     (T : ProtoTile) (h : PartialOdometer)
-    (hC : C.1.1 = (1, 1 + 2 * z)) (hh : TileOdometer C.1.1 T h) :
+    (hC : C.val.val = (1, 1 + 2 * z)) (hh : TileOdometer C.val.val T h) :
     ∃ (u a : GaussianInt) (b : ℤ),
       T.cells = {u} ∧
       (∀ x, x ∈ h.domain ↔ x-u ∈ (CurvatureOneOdometer z).domain) ∧
@@ -41,12 +41,12 @@ theorem P5570T1UnitNormalForm (C : BandCircle) (z : GaussianInt)
           ((z.im : ℝ)*(u.re : ℝ)-(z.re : ℝ)*(u.im : ℝ)+a.im+(z.im : ℝ)/2)) := by
 -- BODY
   classical
-  have hc : C.1.1.1 = 1 := by rw [hC]
+  have hc : C.val.val.1 = 1 := by rw [hC]
   obtain ⟨u, hu⟩ := CurvatureOneBandPrototileSingleton C T hc
     (TileOdometerBandPrototile _ _ _ hh)
   let U : ProtoTile := ⟨{0}, 0⟩
   have hperiodic := CurvatureOnePeriodicOdometer C z hC
-  have hcan : TileOdometer C.1.1 U (CurvatureOneOdometer z) := hperiodic.2.1
+  have hcan : TileOdometer C.val.val U (CurvatureOneOdometer z) := hperiodic.2.1
   have hbase : ∀ x, x ∈ (CurvatureOneOdometer z).domain →
       P5570T1UnitQuadratic z x = (CurvatureOneOdometer z).value x :=
     hperiodic.2.2.2.1
@@ -54,7 +54,7 @@ theorem P5570T1UnitNormalForm (C : BandCircle) (z : GaussianInt)
       ![![((1+z.re : ℤ) : ℝ), (z.im : ℝ)],
         ![(z.im : ℝ), (-z.re : ℝ)]] := by
     unfold CircleMatrix BandCircleEuclideanData
-    simp only [hc, show C.1.1.2 = 1+2*z by rw [hC]]
+    simp only [hc, show C.val.val.2 = 1+2*z by rw [hC]]
     ext i j; fin_cases i <;> fin_cases j
     all_goals simp only [
       Complex.div_re, Complex.div_im, GaussianInt.toComplex_def,
@@ -70,8 +70,8 @@ theorem P5570T1UnitNormalForm (C : BandCircle) (z : GaussianInt)
     exact unitQuadraticTranslation z x v (CircleMatrix C) hmatrix
       (hperiodic.2.2.2.2.2.2.1 v (by simp [TilingLattice, hc]))
   obtain ⟨v, ⟨hv, _, a, b, hd, hval⟩, _⟩ :=
-    TileOdometerTranslationUniqueness C.1.1 T U h (CurvatureOneOdometer z)
-      C.2 hh hcan
+    TileOdometerTranslationUniqueness C.val.val T U h (CurvatureOneOdometer z)
+      C.property hh hcan
   have hvu : v = u := by
     simpa [hu, U, TileTranslation, GaussianTranslation] using hv.symm
   subst v

@@ -21,7 +21,7 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem P4158T1StringSlopeTelescoping
-    (C : BandCircle) (hlarge : 1 < C.1.1.1)
+    (C : BandCircle) (hlarge : 1 < C.val.val.1)
     (orientation : Bool) (base R S : ProtoTile)
     (tiles reverseTiles : List ProtoTile) (hs reverseHs : List PartialOdometer)
     (hf : OdometerStringRespect C orientation base R S tiles hs)
@@ -37,7 +37,7 @@ theorem P4158T1StringSlopeTelescoping
       t.2 - s.2 = CircleMatrix C 1 0 * ((TileCentroid V).1 - (TileCentroid U).1) +
         CircleMatrix C 1 1 * ((TileCentroid V).2 - (TileCentroid U).2) := by
   exact odometerStringSlopeTelescoping
-    ⟨C.1, lt_trans (by decide) hlarge⟩ orientation base R S tiles reverseTiles hs reverseHs
+    ⟨C.val, lt_trans (by decide) hlarge⟩ orientation base R S tiles reverseTiles hs reverseHs
     hf hr hendpoint hh hh' U V g k hU hV
 
 end ApollonianSuperharmonic

@@ -25,7 +25,7 @@ namespace ApollonianSuperharmonic
 
 theorem P4536T1TangentPairMatrix (C : BandCircle)
     (q : Fin 4 → CircleCoordinates) (hq : SemiProperQuadruple q)
-    (i j : Fin 4) (hij : i ≠ j) (hC : q j = C.1.1) :
+    (i j : Fin 4) (hij : i ≠ j) (hC : q j = C.val.val) :
     (BandVectors.2 (q i) (q j)).re =
       CircleMatrix C 0 0 * (BandVectors.1 (q i) (q j)).re +
         CircleMatrix C 0 1 * (BandVectors.1 (q i) (q j)).im ∧
@@ -33,7 +33,7 @@ theorem P4536T1TangentPairMatrix (C : BandCircle)
       CircleMatrix C 1 0 * (BandVectors.1 (q i) (q j)).re +
         CircleMatrix C 1 1 * (BandVectors.1 (q i) (q j)).im := by
 -- BODY
-  have hpos : 0 < (q j).1 := hC ▸ C.2
+  have hpos : 0 < (q j).1 := hC ▸ C.property
   have hv := VectorNonvanishing q hq i j hij (Or.inr hpos)
   have hident := VectorSquareProduct q hq i j hij
   have htan := TangencyCoordinateIdentity q hq i j hij
@@ -70,39 +70,39 @@ theorem P4536T1TangentPairMatrix (C : BandCircle)
       Zsqrtd.im_ofNat, mul_zero, Zsqrtd.im_intCast, add_zero, Zsqrtd.im_mul, zero_mul,
       Zsqrtd.im_add] at hre him
   rw [hC] at hre him
-  have hrer : ((BandVectors.1 (q i) C.1.1).re : ℝ) +
-      ((C.1.1.2.re : ℝ) * (BandVectors.1 (q i) C.1.1).re +
-        (C.1.1.2.im : ℝ) * (BandVectors.1 (q i) C.1.1).im) =
-      2 * (C.1.1.1 : ℝ) * (BandVectors.2 (q i) C.1.1).re := by
+  have hrer : ((BandVectors.1 (q i) C.val.val).re : ℝ) +
+      ((C.val.val.2.re : ℝ) * (BandVectors.1 (q i) C.val.val).re +
+        (C.val.val.2.im : ℝ) * (BandVectors.1 (q i) C.val.val).im) =
+      2 * (C.val.val.1 : ℝ) * (BandVectors.2 (q i) C.val.val).re := by
     exact_mod_cast hre
-  have himr : ((BandVectors.1 (q i) C.1.1).im : ℝ) +
-      (-((C.1.1.2.re : ℝ) * (BandVectors.1 (q i) C.1.1).im) +
-        (C.1.1.2.im : ℝ) * (BandVectors.1 (q i) C.1.1).re) =
-      2 * (C.1.1.1 : ℝ) * (BandVectors.2 (q i) C.1.1).im := by
+  have himr : ((BandVectors.1 (q i) C.val.val).im : ℝ) +
+      (-((C.val.val.2.re : ℝ) * (BandVectors.1 (q i) C.val.val).im) +
+        (C.val.val.2.im : ℝ) * (BandVectors.1 (q i) C.val.val).re) =
+      2 * (C.val.val.1 : ℝ) * (BandVectors.2 (q i) C.val.val).im := by
     exact_mod_cast him
-  have hcurv : 0 < (C.1.1.1 : ℝ) := by exact_mod_cast C.2
+  have hcurv : 0 < (C.val.val.1 : ℝ) := by exact_mod_cast C.property
   have hmatrix : CircleMatrix C =
-      (2 * (C.1.1.1 : ℝ))⁻¹ •
-        ![![1 + (C.1.1.2.re : ℝ), (C.1.1.2.im : ℝ)],
-          ![(C.1.1.2.im : ℝ), 1 - (C.1.1.2.re : ℝ)]] := by
+      (2 * (C.val.val.1 : ℝ))⁻¹ •
+        ![![1 + (C.val.val.2.re : ℝ), (C.val.val.2.im : ℝ)],
+          ![(C.val.val.2.im : ℝ), 1 - (C.val.val.2.re : ℝ)]] := by
     ext k l
     fin_cases k <;> fin_cases l <;>
       simp [CircleMatrix, BandCircleEuclideanData]
     all_goals field_simp
   rw [hC, hmatrix]
   constructor
-  · change (BandVectors.2 (q i) C.1.1).re =
-      (2 * (C.1.1.1 : ℝ))⁻¹ * (1 + (C.1.1.2.re : ℝ)) *
-          (BandVectors.1 (q i) C.1.1).re +
-        (2 * (C.1.1.1 : ℝ))⁻¹ * (C.1.1.2.im : ℝ) *
-          (BandVectors.1 (q i) C.1.1).im
+  · change (BandVectors.2 (q i) C.val.val).re =
+      (2 * (C.val.val.1 : ℝ))⁻¹ * (1 + (C.val.val.2.re : ℝ)) *
+          (BandVectors.1 (q i) C.val.val).re +
+        (2 * (C.val.val.1 : ℝ))⁻¹ * (C.val.val.2.im : ℝ) *
+          (BandVectors.1 (q i) C.val.val).im
     field_simp [ne_of_gt hcurv]
     nlinarith [hrer]
-  · change (BandVectors.2 (q i) C.1.1).im =
-      (2 * (C.1.1.1 : ℝ))⁻¹ * (C.1.1.2.im : ℝ) *
-          (BandVectors.1 (q i) C.1.1).re +
-        (2 * (C.1.1.1 : ℝ))⁻¹ * (1 - (C.1.1.2.re : ℝ)) *
-          (BandVectors.1 (q i) C.1.1).im
+  · change (BandVectors.2 (q i) C.val.val).im =
+      (2 * (C.val.val.1 : ℝ))⁻¹ * (C.val.val.2.im : ℝ) *
+          (BandVectors.1 (q i) C.val.val).re +
+        (2 * (C.val.val.1 : ℝ))⁻¹ * (1 - (C.val.val.2.re : ℝ)) *
+          (BandVectors.1 (q i) C.val.val).im
     field_simp [ne_of_gt hcurv]
     nlinarith [himr]
 

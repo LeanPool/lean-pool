@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Init
 
+import LeanPool.ApollonianSuperharmonic.P5130T5ParentArithmetic
+
 public import LeanPool.ApollonianSuperharmonic.P5332T1ParentRows
 public import LeanPool.ApollonianSuperharmonic.FordOdometer
 
@@ -48,23 +50,7 @@ theorem P5332T1Parent1Rotation2Values (P A : FordFareyParameter) (hq : 1 < P.q)
   classical
   have hqtwo : 2 ≤ (P.q : Int) := by omega
   have hqn : (P.q : Int) ≠ 0 := by omega
-  have hrpos : 0 < P.q₁ := by
-    by_contra h
-    have : P.q₁ = 0 := by omega
-    have hd := P.det₁
-    rw [this] at hd
-    norm_num at hd
-    by_cases hp : P.p₁ ≤ 0
-    · have hprod : P.p₁ * (P.q : Int) ≤ 0 :=
-        mul_nonpos_of_nonpos_of_nonneg hp (by omega)
-      linarith
-    · have hp' : 1 ≤ P.p₁ := by omega
-      have hq0 : 0 ≤ (P.q : Int) := by omega
-      have hmul := mul_le_mul_of_nonneg_right hp' hq0
-      have hmul' : (P.q : Int) ≤ P.p₁ * (P.q : Int) := by simpa using hmul
-      have hprod : 2 ≤ P.p₁ * (P.q : Int) := by
-        exact hqtwo.trans hmul'
-      nlinarith [hd, hprod]
+  have hrpos : 0 < P.q₁ := (P5130T5ParentArithmetic P hq).1
   have hrLtqInt : (P.q₁ : Int) < (P.q : Int) := by exact_mod_cast P.q₁_lt
   have laws := (Classical.choose_spec FordOdometerFamilyExistsUnique).1
   change (∀ P x, P.q = 1 → FordOdometer P x = _) ∧ _ at laws
@@ -97,7 +83,7 @@ theorem P5332T1Parent1Rotation2Values (P A : FordFareyParameter) (hq : 1 < P.q)
   have hx'0 := hx'
   change 0 ≤ X ∧ X ≤ (P.q : Int) ∧ 0 ≤ Y ∧ Y ≤ (P.q : Int) at hx0
   simp only [FordVertexDomain, Int.reduceNeg, P5332T1ParentRows, Nat.succ_eq_add_one,
-      Nat.reduceAdd, add_zero, mul_zero, neg_zero, EuclideanDomain.zero_div, zero_add,
+      Nat.reduceAdd, add_zero, mul_zero, neg_zero, zero_add,
       sub_zero, zero_sub, neg_neg, Fin.isValue, Matrix.cons_val', Matrix.cons_val,
       Matrix.cons_val_fin_one, Matrix.cons_val_zero, Set.mem_ofPred_eq, Zsqrtd.re_sub,
       Zsqrtd.im_sub, sub_neg_eq_add] at hx'0

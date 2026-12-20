@@ -37,17 +37,17 @@ Source $3$ is $(D_{k-1},G_{k-1},(0,k-1),((k-1)/2,-(k-1)/2))$.
 Here $D_d=\operatorname{DiamondTile}(d)$ and
 $G_d=\operatorname{DiamondOdometer}(d)$.
 -/
-noncomputable def P5352T2Sources (K : DiamondParameter) (hk : 1 < K.1)
+noncomputable def P5352T2Sources (K : DiamondParameter) (hk : 1 < K.val)
     (j : Fin 4) : ProtoTile × IntegerLatticeFunction × (ℝ × ℝ) × (ℝ × ℝ) :=
 -- BODY
-  ![(DiamondTile K.1, DiamondOdometer K,
-      (0, (K.1 : ℝ)), ((K.1 : ℝ) / 2, -((K.1 : ℝ) / 2))),
+  ![(DiamondTile K.val, DiamondOdometer K,
+      (0, (K.val : ℝ)), ((K.val : ℝ) / 2, -((K.val : ℝ) / 2))),
     (⟨{0}, 0⟩, (CurvatureOneOdometer ⟨0, 1⟩).value,
       (1 / 2, 1 / 2), (1 / 2, 1 / 2)),
     (⟨{0}, 0⟩, (CurvatureOneOdometer 0).value,
       (1 / 2, 1 / 2), (0, 0)),
-    (DiamondTile (K.1 - 1), DiamondOdometer ⟨K.1 - 1, by omega⟩,
-      (0, (K.1 : ℝ) - 1), (((K.1 : ℝ) - 1) / 2, -(((K.1 : ℝ) - 1) / 2)))] j
+    (DiamondTile (K.val - 1), DiamondOdometer ⟨K.val - 1, by omega⟩,
+      (0, (K.val : ℝ) - 1), (((K.val : ℝ) - 1) / 2, -(((K.val : ℝ) - 1) / 2)))] j
 
 end ApollonianSuperharmonic
 

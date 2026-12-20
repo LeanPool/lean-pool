@@ -736,9 +736,9 @@ private theorem blockNonempty :
   classical
   intro q cfg C₀ T cert K blockTile blockEq rootNe m n
   rw [blockEq m n]
-  apply Finset.nonempty_iff_ne_empty.mpr
+  apply Finset.ne_empty_iff_nonempty.symm.mpr
   intro hempty
-  exact (Finset.nonempty_iff_ne_empty.mp rootNe)
+  exact (Finset.ne_empty_iff_nonempty.symm.mp rootNe)
     ((TileTranslationFormulas T
       ((m : GaussianInt) * cert.u + (n : GaussianInt) * cert.v)).2.2.1.mp hempty)
 
@@ -1058,6 +1058,42 @@ private theorem hbackNeg3 :
 
 end ChildInterfaceGeometry
 
+private theorem child_edge_quarter_turns
+    (q : Fin 4 → CircleCoordinates) (cfg : BandOrderedGeneralConfiguration q)
+    (C₀ : BandCircle) (T : ProtoTile) (cert : BandOrderedGeneralLayoutCertificate q cfg C₀ T) :
+    let turnThree := fun z => GaussianQuarterTurn (GaussianQuarterTurn (GaussianQuarterTurn z))
+    turnThree cert.u = BandVectors.1 (q 1) (q 0) ∧
+      turnThree cert.v = BandVectors.1 (q 2) (q 0) ∧
+      turnThree (-cert.u - cert.v) = BandVectors.1 (q 3) (q 0) ∧
+      turnThree (-cert.u) = -BandVectors.1 (q 1) (q 0) ∧
+      turnThree (-cert.v) = -BandVectors.1 (q 2) (q 0) ∧
+      turnThree (cert.u + cert.v) = -BandVectors.1 (q 3) (q 0) := by
+  have hmul (z : GaussianInt) : GaussianQuarterTurn z = (⟨0,1⟩ : GaussianInt) * z := by
+    ext <;> simp [GaussianQuarterTurn]
+  have hflip := (VectorRecursionLaws q cfg.proper.1).2.2.2.2 cfg.proper
+  have hturn1 := ChildInterfaceGeometry.hturn1 q cfg C₀ T cert hmul hflip
+  have hturn2 := ChildInterfaceGeometry.hturn2 q cfg C₀ T cert hmul hflip
+  have hthird : BandVectors.1 (q 3) (q 0) =
+      -BandVectors.1 (q 1) (q 0) - BandVectors.1 (q 2) (q 0) := ChildInterfaceGeometry.hthird q
+          (OrderedParentVectorSum.incoming q cfg)
+  have hturn3 : GaussianQuarterTurn (BandVectors.1 (q 3) (q 0)) = -cert.u - cert.v := by
+    rw [hthird, hmul, mul_sub, mul_neg, ← hmul, ← hmul, hturn1, hturn2]
+  have qneg1 : GaussianQuarterTurn (-BandVectors.1 (q 1) (q 0)) = -cert.u := by
+    rw [hmul, mul_neg, ← hmul, hturn1]
+  have qneg2 : GaussianQuarterTurn (-BandVectors.1 (q 2) (q 0)) = -cert.v := by
+    rw [hmul, mul_neg, ← hmul, hturn2]
+  have qfour := ChildInterfaceGeometry.qfour
+  have hback1 := ChildInterfaceGeometry.hback1 q cfg C₀ T cert hturn1
+  have hback2 := ChildInterfaceGeometry.hback2 q cfg C₀ T cert hturn2
+  have hback3 := ChildInterfaceGeometry.hback3 q cfg C₀ T cert hturn3
+  have hbackNeg1 := ChildInterfaceGeometry.hbackNeg1 q cfg C₀ T cert qneg1 qfour
+  have hbackNeg2 := ChildInterfaceGeometry.hbackNeg2 q cfg C₀ T cert qneg2 qfour
+  have hbackNeg3 : GaussianQuarterTurn (GaussianQuarterTurn
+      (GaussianQuarterTurn (cert.u+cert.v))) = -BandVectors.1 (q 3) (q 0) :=
+          ChildInterfaceGeometry.hbackNeg3 q cfg C₀ T cert (ChildInterfaceGeometry.qneg3 q cfg C₀
+              T cert hmul hturn3) qfour
+  exact ⟨hback1, hback2, hback3, hbackNeg1, hbackNeg2, hbackNeg3⟩
+
 theorem BandOrderedGeneralChildInterfaces
     (q : Fin 4 → CircleCoordinates)
     (cfg : BandOrderedGeneralConfiguration q)
@@ -1137,9 +1173,7 @@ theorem BandOrderedGeneralChildInterfaces
     aggregate' ρ hρ σ (Finset.mem_powerset.mpr hσ) hne
   let blockTile (m n : Int) : ProtoTile :=
     ⟨(K m n).biUnion (fun a => (cert.modified.tile a).cells), 0⟩
-  have blockEq (m n : Int) : (blockTile m n).cells =
-      (TileTranslation T ((m : GaussianInt) * cert.u +
-        (n : GaussianInt) * cert.v)).cells := ChildInterfaceGeometry.blockEq q cfg C₀ T cert m n
+  have blockEq := ChildInterfaceGeometry.blockEq q cfg C₀ T cert
   have blockDisjoint := ChildInterfaceGeometry.blockDisjoint q cfg C₀ T cert blockEq
   have patchUnion := (show
       ∀ (p : FiniteInducedTilePatch cert.modified.plane cert.modified.tile), ∀ (σ : Finset
@@ -1164,34 +1198,17 @@ theorem BandOrderedGeneralChildInterfaces
   obtain ⟨pBC, hpBC, hexBC⟩ := patchFor σBC (by decide) (by simp [σBC])
   obtain ⟨pCA, hpCA, hexCA⟩ := patchFor σCA (by decide) (by simp [σCA])
   obtain ⟨pABC, hpABC, hexABC⟩ := patchFor τ (by decide) (by simp [τ])
-  have hLA := FinitePatchTopology cert.modified.plane cert.modified.tile
+  have patchTopology := FinitePatchTopology cert.modified.plane cert.modified.tile
     (PeriodicTileMultiplicityOne cert.modified)
     (PeriodicTileIndexedMultiplicityOne cert.modified)
-    (fun a b hne hadj => cert.modified.adjacent_has_common_edge a b hadj) pA
-  have hLB := FinitePatchTopology cert.modified.plane cert.modified.tile
-    (PeriodicTileMultiplicityOne cert.modified)
-    (PeriodicTileIndexedMultiplicityOne cert.modified)
-    (fun a b hne hadj => cert.modified.adjacent_has_common_edge a b hadj) pB
-  have hLC := FinitePatchTopology cert.modified.plane cert.modified.tile
-    (PeriodicTileMultiplicityOne cert.modified)
-    (PeriodicTileIndexedMultiplicityOne cert.modified)
-    (fun a b hne hadj => cert.modified.adjacent_has_common_edge a b hadj) pC
-  have hLAB := FinitePatchTopology cert.modified.plane cert.modified.tile
-    (PeriodicTileMultiplicityOne cert.modified)
-    (PeriodicTileIndexedMultiplicityOne cert.modified)
-    (fun a b hne hadj => cert.modified.adjacent_has_common_edge a b hadj) pAB
-  have hLBC := FinitePatchTopology cert.modified.plane cert.modified.tile
-    (PeriodicTileMultiplicityOne cert.modified)
-    (PeriodicTileIndexedMultiplicityOne cert.modified)
-    (fun a b hne hadj => cert.modified.adjacent_has_common_edge a b hadj) pBC
-  have hLCA := FinitePatchTopology cert.modified.plane cert.modified.tile
-    (PeriodicTileMultiplicityOne cert.modified)
-    (PeriodicTileIndexedMultiplicityOne cert.modified)
-    (fun a b hne hadj => cert.modified.adjacent_has_common_edge a b hadj) pCA
-  have hLABC := FinitePatchTopology cert.modified.plane cert.modified.tile
-    (PeriodicTileMultiplicityOne cert.modified)
-    (PeriodicTileIndexedMultiplicityOne cert.modified)
-    (fun a b hne hadj => cert.modified.adjacent_has_common_edge a b hadj) pABC
+    (fun a b _ hadj => cert.modified.adjacent_has_common_edge a b hadj)
+  have hLA := patchTopology pA
+  have hLB := patchTopology pB
+  have hLC := patchTopology pC
+  have hLAB := patchTopology pAB
+  have hLBC := patchTopology pBC
+  have hLCA := patchTopology pCA
+  have hLABC := patchTopology pABC
   have hdisjAB : Disjoint (blockTile 0 0).cells (blockTile 0 1).cells :=
     blockDisjoint 0 0 0 1 (by decide)
   have hdisjBC : Disjoint (blockTile 0 1).cells (blockTile 1 1).cells :=
@@ -1232,13 +1249,10 @@ theorem BandOrderedGeneralChildInterfaces
   have rowJunction := ChildInterfaceGeometry.rowJunction q cfg C₀ T cert patchForAt blockDisjoint
       patchUnion blockLattice
   have blockEdge := ChildInterfaceGeometry.blockEdge q cfg C₀ T cert
-  have row1 := ChildInterfaceGeometry.row1 q cfg C₀ T cert
-          rowJunction blockEdge
-  have row3 := ChildInterfaceGeometry.row3 q cfg C₀ T cert
-          rowJunction blockEdge
+  have row1 := ChildInterfaceGeometry.row1 q cfg C₀ T cert rowJunction blockEdge
+  have row3 := ChildInterfaceGeometry.row3 q cfg C₀ T cert rowJunction blockEdge
   have blockNonempty := ChildInterfaceGeometry.blockNonempty q cfg C₀ T cert blockEq rootNe
-  have block00T := ChildInterfaceGeometry.block00T q cfg C₀ T
-      cert blockEq hzero
+  have block00T := ChildInterfaceGeometry.block00T q cfg C₀ T cert blockEq hzero
   have htransU : (blockTile 1 0).cells = (TileTranslation T cert.u).cells := by
     simpa only [Int.cast_one, Int.cast_zero, one_mul, zero_mul, add_zero] using blockEq 1 0
   have row1T := @ChildInterfaceGeometry.row1T q
@@ -1247,43 +1261,9 @@ theorem BandOrderedGeneralChildInterfaces
   have row3T := @ChildInterfaceGeometry.row3T q cfg C₀ T cert row3 blockNonempty block00T
           (ChildInterfaceGeometry.htransNegUV q cfg C₀ T cert blockEq)
               (ChildInterfaceGeometry.htransNegU q cfg C₀ T cert blockEq)
-  have hmul (z : GaussianInt) : GaussianQuarterTurn z = (⟨0,1⟩ : GaussianInt) * z := by
-    ext <;> simp [GaussianQuarterTurn]
-  have hflip := (VectorRecursionLaws q cfg.proper.1).2.2.2.2 cfg.proper
-  have hturn1 : GaussianQuarterTurn (BandVectors.1 (q 1) (q 0)) = cert.u :=
-      ChildInterfaceGeometry.hturn1 q cfg C₀ T cert hmul hflip
-  have hturn2 : GaussianQuarterTurn (BandVectors.1 (q 2) (q 0)) = cert.v :=
-      ChildInterfaceGeometry.hturn2 q cfg C₀ T cert hmul hflip
-  have hthird : BandVectors.1 (q 3) (q 0) =
-      -BandVectors.1 (q 1) (q 0) - BandVectors.1 (q 2) (q 0) := ChildInterfaceGeometry.hthird q
-          (OrderedParentVectorSum.incoming q cfg)
-  have hturn3 : GaussianQuarterTurn (BandVectors.1 (q 3) (q 0)) = -cert.u - cert.v := by
-    rw [hthird, hmul, mul_sub, mul_neg, ← hmul, ← hmul, hturn1, hturn2]
-  have qneg1 : GaussianQuarterTurn (-BandVectors.1 (q 1) (q 0)) = -cert.u := by
-    rw [hmul, mul_neg, ← hmul, hturn1]
-  have qneg2 : GaussianQuarterTurn (-BandVectors.1 (q 2) (q 0)) = -cert.v := by
-    rw [hmul, mul_neg, ← hmul, hturn2]
-  have qfour := ChildInterfaceGeometry.qfour
   have turnThree := ChildInterfaceGeometry.turnThree T hsym
-  have hback1 : GaussianQuarterTurn (GaussianQuarterTurn
-      (GaussianQuarterTurn cert.u)) = BandVectors.1 (q 1) (q 0) := ChildInterfaceGeometry.hback1
-          q cfg C₀ T cert hturn1
-  have hback2 : GaussianQuarterTurn (GaussianQuarterTurn
-      (GaussianQuarterTurn cert.v)) = BandVectors.1 (q 2) (q 0) := ChildInterfaceGeometry.hback2
-          q cfg C₀ T cert hturn2
-  have hback3 : GaussianQuarterTurn (GaussianQuarterTurn
-      (GaussianQuarterTurn (-cert.u-cert.v))) = BandVectors.1 (q 3) (q 0) :=
-          ChildInterfaceGeometry.hback3 q cfg C₀ T cert hturn3
-  have hbackNeg1 : GaussianQuarterTurn (GaussianQuarterTurn
-      (GaussianQuarterTurn (-cert.u))) = -BandVectors.1 (q 1) (q 0) :=
-          ChildInterfaceGeometry.hbackNeg1 q cfg C₀ T cert qneg1 qfour
-  have hbackNeg2 : GaussianQuarterTurn (GaussianQuarterTurn
-      (GaussianQuarterTurn (-cert.v))) = -BandVectors.1 (q 2) (q 0) :=
-          ChildInterfaceGeometry.hbackNeg2 q cfg C₀ T cert qneg2 qfour
-  have hbackNeg3 : GaussianQuarterTurn (GaussianQuarterTurn
-      (GaussianQuarterTurn (cert.u+cert.v))) = -BandVectors.1 (q 3) (q 0) :=
-          ChildInterfaceGeometry.hbackNeg3 q cfg C₀ T cert (ChildInterfaceGeometry.qneg3 q cfg C₀
-              T cert hmul hturn3) qfour
+  obtain ⟨hback1, hback2, hback3, hbackNeg1, hbackNeg2, hbackNeg3⟩ :=
+    child_edge_quarter_turns q cfg C₀ T cert
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro i
     fin_cases i

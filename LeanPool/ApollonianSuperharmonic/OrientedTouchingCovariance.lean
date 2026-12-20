@@ -513,67 +513,11 @@ theorem OrientedTouchingCovariance :
       TouchingTriple T₀ Tᵢ Tⱼ))))) := by
   intro q hq hT2 hT4 hT5
 -- BODY
-  have quarter_translate (T : ProtoTile) (x : GaussianInt) :
-      TileQuarterTurn (TileTranslation T x) =
-        TileTranslation (TileQuarterTurn T) (GaussianQuarterTurn x) :=
-            TileQuarterTurnTranslation.commute T x
-  have same_touch (A B C A' B' C' : ProtoTile)
-      (ha : A.cells = A'.cells) (hb : B.cells = B'.cells)
-      (hc : C.cells = C'.cells)
-      (haa : A.cells = ∅ → A.anchor = A'.anchor)
-      (hbb : B.cells = ∅ → B.anchor = B'.anchor)
-      (hcc : C.cells = ∅ → C.anchor = C'.anchor) :
-      TouchingTriple A B C ↔ TouchingTriple A' B' C' := TouchingCovarianceProof.same_touch A B C
-          A' B' C' ha hb hc haa hbb hcc
-  have shift_centroid (T U : ProtoTile) (uT uU : GaussianInt)
-      (x y : GaussianInt)
-      (huT : GaussianRealPoint uT =
-        ((TileCentroid T).1 + (TileCentroid T).2,
-          (TileCentroid T).2 - (TileCentroid T).1))
-      (huU : GaussianRealPoint uU =
-        ((TileCentroid U).1 + (TileCentroid U).2,
-          (TileCentroid U).2 - (TileCentroid U).1))
-      (hcent : TileCentroid U - TileCentroid T =
-        (1 / 2 : Real) •
-          (GaussianRealPoint (GaussianQuarterTurn x) +
-            GaussianRealPoint (GaussianQuarterTurn y))) :
-      TileCentroid (TileTranslation U ⟨uU.im, -uU.re⟩) -
-          TileCentroid (TileTranslation T ⟨uT.im, -uT.re⟩) =
-        (1 / 2 : Real) • (GaussianRealPoint x + GaussianRealPoint y) :=
-            TouchingCovarianceProof.shift_centroid T U uT uU x y huT huU hcent
-  have turn4 : ∀ (C D : CircleCoordinates) (T U : ProtoTile)
-      (x y : GaussianInt),
-      BandPrototile C T → BandPrototile D U →
-      QuarterTurnSymmetric T → QuarterTurnSymmetric U →
-      (∀ (X Y : ProtoTile), BandPrototile C X → BandPrototile D Y →
-        TileCentroid Y - TileCentroid X =
-          (1 / 2 : Real) •
-            (GaussianRealPoint x + GaussianRealPoint y) →
-        TouchingTriple X (TileTranslation X x) Y) →
-      (TileCentroid U - TileCentroid T =
-        (1 / 2 : Real) •
-          (GaussianRealPoint (GaussianQuarterTurn x) +
-            GaussianRealPoint (GaussianQuarterTurn y))) →
-      TouchingTriple T
-        (TileTranslation T (GaussianQuarterTurn x)) U := TouchingCovarianceProof.turn4
-            quarter_translate same_touch
-  have turn5 : ∀ (C D E : CircleCoordinates) (T U V : ProtoTile)
-      (x y z w : GaussianInt),
-      BandPrototile C T → BandPrototile D U → BandPrototile E V →
-      QuarterTurnSymmetric T → QuarterTurnSymmetric U → QuarterTurnSymmetric V →
-      (∀ (X Y Z : ProtoTile), BandPrototile C X → BandPrototile D Y →
-        BandPrototile E Z →
-        TileCentroid Y - TileCentroid X = (1 / 2 : Real) •
-          (GaussianRealPoint x + GaussianRealPoint y) →
-        TileCentroid Z - TileCentroid X = (1 / 2 : Real) •
-          (GaussianRealPoint z - GaussianRealPoint w) →
-        TouchingTriple X Y Z) →
-      TileCentroid U - TileCentroid T = (1 / 2 : Real) •
-        (GaussianRealPoint (GaussianQuarterTurn x) + GaussianRealPoint (GaussianQuarterTurn y)) →
-      TileCentroid V - TileCentroid T = (1 / 2 : Real) •
-        (GaussianRealPoint (GaussianQuarterTurn z) - GaussianRealPoint (GaussianQuarterTurn w)) →
-      TouchingTriple T U V := TouchingCovarianceProof.turn5 quarter_translate same_touch
-          shift_centroid
+  have quarter_translate := TileQuarterTurnTranslation.commute
+  have same_touch := TouchingCovarianceProof.same_touch
+  have shift_centroid := TouchingCovarianceProof.shift_centroid
+  have turn4 := TouchingCovarianceProof.turn4 quarter_translate same_touch
+  have turn5 := TouchingCovarianceProof.turn5 quarter_translate same_touch shift_centroid
   constructor
   · intro T₀ Tᵢ i s h₀ hᵢ hc
     fin_cases s
@@ -636,15 +580,7 @@ theorem OrientedTouchingCovariance :
             (GaussianRealPoint (GaussianQuarterTurn (BandVectors.1 (q ((i + 1).succ)) (q 0))) -
               GaussianRealPoint (GaussianQuarterTurn (BandVectors.1 (q 0) (q ((i + 1).succ))))) →
           TouchingTriple X Y Z := TouchingCovarianceProof.base q hT2 hT5 turn5 i
-      have first : ∀ (X Y Z : ProtoTile), BandPrototile (q 0) X →
-          BandPrototile (q i.succ) Y → BandPrototile (q ((i + 1).succ)) Z →
-          TileCentroid Y - TileCentroid X = (1 / 2 : Real) •
-            (GaussianRealPoint (GaussianQuarterTurn (BandVectors.1 (q i.succ) (q 0))) +
-              GaussianRealPoint (GaussianQuarterTurn (BandVectors.1 (q 0) (q i.succ)))) →
-          TileCentroid Z - TileCentroid X = (1 / 2 : Real) •
-            (GaussianRealPoint (GaussianQuarterTurn (BandVectors.1 (q ((i + 1).succ)) (q 0))) -
-              GaussianRealPoint (GaussianQuarterTurn (BandVectors.1 (q 0) (q ((i + 1).succ))))) →
-          TouchingTriple X Y Z := TouchingCovarianceProof.base q hT2 hT5 turn5 i
+      have first := TouchingCovarianceProof.base q hT2 hT5 turn5 i
       exact turn5 (q 0) (q i.succ) (q ((i + 1).succ)) T₀ Tᵢ Tⱼ
         (GaussianQuarterTurn (BandVectors.1 (q i.succ) (q 0)))
         (GaussianQuarterTurn (BandVectors.1 (q 0) (q i.succ)))
@@ -661,19 +597,7 @@ theorem OrientedTouchingCovariance :
             (GaussianRealPoint (GaussianQuarterTurn (BandVectors.1 (q ((i + 1).succ)) (q 0))) -
               GaussianRealPoint (GaussianQuarterTurn (BandVectors.1 (q 0) (q ((i + 1).succ))))) →
           TouchingTriple X Y Z := TouchingCovarianceProof.base3 q hT2 hT5 turn5 i
-      have first : ∀ (X Y Z : ProtoTile), BandPrototile (q 0) X →
-          BandPrototile (q i.succ) Y → BandPrototile (q ((i + 1).succ)) Z →
-          TileCentroid Y - TileCentroid X = (1 / 2 : Real) •
-            (GaussianRealPoint (GaussianQuarterTurn (GaussianQuarterTurn (BandVectors.1 (q
-                i.succ) (q 0)))) +
-              GaussianRealPoint (GaussianQuarterTurn (GaussianQuarterTurn (BandVectors.1 (q 0) (q
-                  i.succ))))) →
-          TileCentroid Z - TileCentroid X = (1 / 2 : Real) •
-            (GaussianRealPoint (GaussianQuarterTurn (GaussianQuarterTurn (BandVectors.1 (q ((i +
-                1).succ)) (q 0)))) -
-              GaussianRealPoint (GaussianQuarterTurn (GaussianQuarterTurn (BandVectors.1 (q 0) (q
-                  ((i + 1).succ)))))) →
-          TouchingTriple X Y Z := TouchingCovarianceProof.firstAt570 q hT2 turn5 i base3
+      have first := TouchingCovarianceProof.firstAt570 q hT2 turn5 i base3
       exact turn5 (q 0) (q i.succ) (q ((i + 1).succ)) T₀ Tᵢ Tⱼ
         (GaussianQuarterTurn (GaussianQuarterTurn (BandVectors.1 (q i.succ) (q 0))))
         (GaussianQuarterTurn (GaussianQuarterTurn (BandVectors.1 (q 0) (q i.succ))))

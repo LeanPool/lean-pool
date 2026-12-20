@@ -27,6 +27,34 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
+private theorem literal_placement_image (s : Fin 4) (a C : GaussianInt)
+    (S : Finset GaussianInt) (center v : GaussianInt)
+    (hsym : S.image (fun z => center - z - 1 - ⟨0, 1⟩) = S) :
+    let g := fun z : GaussianInt =>
+      a + (if s.val < 2 then z else C - z - 1 - ⟨0, 1⟩)
+    (S.image (GaussianTranslation
+      (if s.val < 2 then v else C - v - center))).image (GaussianTranslation a) =
+      (S.image (GaussianTranslation v)).image g := by
+  classical
+  intro g
+  by_cases hs : s.val < 2
+  · simp only [ite_eq_left hs, Finset.image_image, g]
+    congr 1
+    funext z
+    simp [GaussianTranslation, add_comm]
+  · simp only [ite_eq_right hs, Finset.image_image]
+    calc
+      S.image (GaussianTranslation a ∘ GaussianTranslation (C - v - center)) =
+          (S.image (fun z => center - z - 1 - ⟨0, 1⟩)).image
+            (g ∘ GaussianTranslation v) := by
+        rw [Finset.image_image]
+        congr 1
+        funext z
+        dsimp [GaussianTranslation, g]
+        rw [ite_eq_right hs]
+        abel
+      _ = S.image (g ∘ GaussianTranslation v) := by rw [hsym]
+
 theorem P5260T1LiteralPlacement :
     ∀ (K : DiamondParameter), ∀ (i : Fin 3), ∀ (s : Fin 4), ∀ (U : ProtoTile), ∀ (W : ProtoTile),
         ∀ (Z : ProtoTile), (BandPrototile ((DiamondRecursiveQuadruple K) 0) U) → ((BandPrototile
@@ -55,8 +83,8 @@ theorem P5260T1LiteralPlacement :
               ((DiamondRecursiveQuadruple K) ((i + 1).succ))))) → (
     let q := DiamondRecursiveQuadruple K
     let b : Bool := decide (s.val % 2 = 1)
-    let M := P5260T1PlacementLedger K.1 i b
-    let D := DiamondTile K.1
+    let M := P5260T1PlacementLedger K.val i b
+    let D := DiamondTile K.val
     let uR := (⟨0, 1⟩ : GaussianInt) ^ s.val *
       (if Even s.val then BandVectors.1 (q 0) (q i.succ)
         else BandVectors.1 (q i.succ) (q 0))
@@ -67,10 +95,10 @@ theorem P5260T1LiteralPlacement :
       ![D, TileTranslation D M.2.1.1, TileTranslation D M.2.1.2, M.1.1, M.1.2]
     let target : Fin 5 → ProtoTile :=
       ![U, TileTranslation U uR, TileTranslation U uL, W, Z]
-    (1 < K.1 ∨ (i = 1 ∧ b = false) ∨ (i = 0 ∧ b = true)) ∧
+    (1 < K.val ∨ (i = 1 ∧ b = false) ∨ (i = 0 ∧ b = true)) ∧
       ∃ a : GaussianInt,
         let f := fun z : GaussianInt =>
-          a + (if s.val < 2 then z else ⟨0, 2 * (K.1 : Int)⟩ - z)
+          a + (if s.val < 2 then z else ⟨0, 2 * (K.val : Int)⟩ - z)
         Function.Injective f ∧
         (∀ x y : GaussianInt,
           (y = x + 1 ∨ y = x - 1 ∨ y = x + ⟨0, 1⟩ ∨ y = x - ⟨0, 1⟩) →
@@ -86,14 +114,14 @@ theorem P5260T1LiteralPlacement :
   let q := DiamondRecursiveQuadruple K
   let b : Bool := decide (s.val % 2 = 1)
   let j : Fin 3 := if Even s.val then i - 1 else i + 1
-  let M := P5260T1PlacementLedger K.1 i b
-  let D := DiamondTile K.1
-  let C : GaussianInt := ⟨0, 2 * (K.1 : Int)⟩
+  let M := P5260T1PlacementLedger K.val i b
+  let D := DiamondTile K.val
+  let C : GaussianInt := ⟨0, 2 * (K.val : Int)⟩
   let c : Fin 3 → GaussianInt :=
-    ![⟨1, 4 * (K.1 : Int) + 1⟩,
-      ⟨-2 * (K.1 : Int) - 1, 2 * (K.1 : Int) - 1⟩,
-      ⟨2 * (K.1 : Int), 0⟩]
-  let P := fun t => P5124T1ParentModel K.1 t true
+    ![⟨1, 4 * (K.val : Int) + 1⟩,
+      ⟨-2 * (K.val : Int) - 1, 2 * (K.val : Int) - 1⟩,
+      ⟨2 * (K.val : Int), 0⟩]
+  let P := fun t => P5124T1ParentModel K.val t true
   let uR := (⟨0, 1⟩ : GaussianInt) ^ s.val *
     (if Even s.val then BandVectors.1 (q 0) (q i.succ)
      else BandVectors.1 (q i.succ) (q 0))
@@ -109,28 +137,7 @@ theorem P5260T1LiteralPlacement :
     (ProtoTileObservableExtensionality _ _ hcU haU).2.2.2.2
   let g := fun z : GaussianInt =>
     a + (if s.val < 2 then z else C - z - 1 - ⟨0, 1⟩)
-  have image_place (S : Finset GaussianInt) (center v : GaussianInt)
-      (hsym : S.image (fun z => center - z - 1 - ⟨0, 1⟩) = S) :
-      (S.image (GaussianTranslation
-        (if s.val < 2 then v else C - v - center))).image (GaussianTranslation a) =
-        (S.image (GaussianTranslation v)).image g := by
-    by_cases hs : s.val < 2
-    · simp only [ite_eq_left hs, Finset.image_image, g]
-      congr 1
-      funext z
-      simp [GaussianTranslation, add_comm]
-    · simp only [ite_eq_right hs, Finset.image_image]
-      calc
-        S.image (GaussianTranslation a ∘ GaussianTranslation (C - v - center)) =
-            (S.image (fun z => center - z - 1 - ⟨0, 1⟩)).image
-              (g ∘ GaussianTranslation v) := by
-          rw [Finset.image_image]
-          congr 1
-          funext z
-          dsimp [GaussianTranslation, g]
-          rw [ite_eq_right hs]
-          abel
-        _ = S.image (g ∘ GaussianTranslation v) := by rw [hsym]
+  have image_place := literal_placement_image s a C
   have hUmap : U.cells = D.cells.image g := by
     have h := image_place D.cells C 0 hsymD
     have h' : (TileTranslation D a).cells = D.cells.image g := by

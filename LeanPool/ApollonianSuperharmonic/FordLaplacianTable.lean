@@ -1159,34 +1159,17 @@ private theorem interiorLaplacian :
   have hdet : A * b - B * a = 1 := FordLaplacianDetails.hdetAt828 P hsum hp
   have hb : 0 < b := by dsimp [b]; exact_mod_cast P.q₂_pos
   have ha0 : 0 < a := FordLaplacianProof.ha0 P hbig hsum
-  have hcop : Nat.Coprime P.q₁ A.natAbs ∧ Nat.Coprime P.q₂ B.natAbs :=
-      FordLaplacianDetails.hcop P hdet
+  have hcop := FordLaplacianDetails.hcop P hdet
   obtain ⟨P₁, ⟨hp₁, hq₁⟩, _⟩ := FordFareyParentsExist A P.q₁ (by omega) hcop.1
   obtain ⟨P₂, ⟨hp₂, hq₂⟩, _⟩ := FordFareyParentsExist B P.q₂ P.q₂_pos hcop.2
   obtain ⟨rec0, rec1, rec2, rec3⟩ := hrec P P₁ P₂ hbig hp₁ hq₁ hp₂ hq₂
-  have parentValue (R : FordFareyParameter) (r s : Int)
-      (hrect : 0 ≤ r ∧ r ≤ R.q ∧ 0 ≤ s ∧ s ≤ R.q)
-      (hedge : r ≤ 1 ∨ (R.q : Int) - 1 ≤ r ∨
-        s ≤ 1 ∨ (R.q : Int) - 1 ≤ s) :
-      Classical.choose FordOdometerFamilyExistsUnique R ⟨r, s⟩ =
-        cdiv (R.p * r * s) R.q := FordLaplacianProof.parentValue hbdy R r s hrect hedge
+  have parentValue := FordLaplacianProof.parentValue hbdy
   -- Use the literal restrictions on the four parent doubled boundaries.
-  have v0 (r s : Int) (hrect : 0 ≤ r ∧ r ≤ a ∧ 0 ≤ s ∧ s ≤ a)
-      (hedge : r ≤ 1 ∨ a - 1 ≤ r ∨ s ≤ 1 ∨ a - 1 ≤ s) :
-      g ⟨r, s⟩ = cdiv (A * r * s) a := FordLaplacianDetails.v0 P P₁ hp₁ hq₁ rec0 parentValue r
-          s hrect hedge
-  have v2 (r s : Int) (hrect : a ≤ r ∧ r ≤ P.q ∧ 0 ≤ s ∧ s ≤ b)
-      (hedge : r - a ≤ 1 ∨ b - 1 ≤ r - a ∨ s ≤ 1 ∨ b - 1 ≤ s) :
-      g ⟨r, s⟩ = cdiv (B * (r - a) * s) b + A * s := FordLaplacianProof.v2 P hsum P₁ hq₁ P₂
-          hp₂ hq₂ rec2 parentValue r s hrect hedge
-  have v3 (r s : Int) (hrect : 0 ≤ r ∧ r ≤ b ∧ a ≤ s ∧ s ≤ P.q)
-      (hedge : r ≤ 1 ∨ b - 1 ≤ r ∨ s - a ≤ 1 ∨ b - 1 ≤ s - a) :
-      g ⟨r, s⟩ = cdiv (B * r * (s - a)) b + A * r := FordLaplacianProof.v3 P hsum P₁ hq₁ P₂
-          hp₂ hq₂ rec3 parentValue r s hrect hedge
-  have cminus (d n k : Int) (hd : d ≠ 0) : cdiv (k * d - n) d = k - n / d :=
-      FordLaplacianDetails.cminus d n k hd
-  have cmul (d k : Int) (hd : d ≠ 0) : cdiv (k * d) d = k := by
-    simpa using cminus d 0 k hd
+  have v0 := FordLaplacianDetails.v0 P P₁ hp₁ hq₁ rec0 parentValue
+  have v2 := FordLaplacianProof.v2 P hsum P₁ hq₁ P₂ hp₂ hq₂ rec2 parentValue
+  have v3 := FordLaplacianProof.v3 P hsum P₁ hq₁ P₂ hp₂ hq₂ rec3 parentValue
+  have cminus := FordLaplacianDetails.cminus
+  have cmul (d k : Int) (hd : d ≠ 0) : cdiv (k * d) d = k := by simpa using cminus d 0 k hd
   have edge0 (t : Int) (ht : 0 ≤ t) (ht' : t ≤ a) :
       g ⟨a, t⟩ = A * t ∧ g ⟨t, a⟩ = A * t := FordLaplacianDetails.edge0 P ha0 P₁ hq₁ v0
           cmul t ht ht'
@@ -1227,13 +1210,8 @@ private theorem interiorLaplacian :
                   · nlinarith only [hl]
                   · nlinarith only [hv]))
               (FordLaplacianDetails.near2 P ha hsum P₁ hq₁ P₂ hq₂ v2 v3) t ht hta htb
-  have roundArm (t : Int) (ht : 0 < t) (hta : t < a) (htb : t < b) :
-      cdiv (B * t) b - A * t / a = 1 := FordLaplacianProof.roundArm P hdet hb ha0 t ht hta htb
-  have rectBoundary (l r d u : Int) (z : GaussianInt) :
-      z ∈ LatticeVertexBoundary {w : GaussianInt |
-        l ≤ w.re ∧ w.re ≤ r ∧ d ≤ w.im ∧ w.im ≤ u} ↔
-      (l ≤ z.re ∧ z.re ≤ r ∧ d ≤ z.im ∧ z.im ≤ u) ∧
-        (z.re = l ∨ z.re = r ∨ z.im = d ∨ z.im = u) := LatticeVertexBoundary.rectangle l r d u z
+  have roundArm := FordLaplacianProof.roundArm P hdet hb ha0
+  have rectBoundary := LatticeVertexBoundary.rectangle
   have count : FordBoundaryMultiplicity P x =
       (if x.re ≤ a ∧ x.im ≤ a ∧ (x.re = a ∨ x.im = a) then 1 else 0) +
       (if b ≤ x.re ∧ b ≤ x.im ∧ (x.re = b ∨ x.im = b) then 1 else 0) +
@@ -1301,8 +1279,7 @@ private theorem interiorLaplacian :
         simpa using hh
   · intro hn
     clear * - P g hn hr hr' hs hs' ceilShift boundaryValue axes lapCoord
-    have hall : ∀ i, x ∈ LatticeVertexBoundary (FordRecursiveVertexDomains P i) :=
-        FordLaplacianDetails.hall P x hn
+    have hall := FordLaplacianDetails.hall P x hn
     have h0 := (hall 0).1
     have h1 := (hall 1).1
     have h2 := (hall 2).1

@@ -32,6 +32,16 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
+private theorem ford_first_denominator_pos (P : FordFareyParameter) (hq : 1 < P.q) :
+    0 < P.q₁ := by
+  by_contra hz
+  have hz' : P.q₁ = 0 := by omega
+  have hd := P.det₁
+  simp [hz'] at hd
+  have hdv : (P.q : Int) ∣ 1 := ⟨P.p₁, by simpa [mul_comm] using hd.symm⟩
+  have hqone := Int.eq_one_of_dvd_one (by omega : 0 ≤ (P.q : Int)) hdv
+  omega
+
 theorem FordBaseT1 (P : FordFareyParameter) (hq : 1 < P.q)
     (S : Fin 3 → Bool → ProtoTile)
     (hS : ∀ i s, BandSubtileOccurrence (FordRecursiveQuadruple P)
@@ -44,14 +54,7 @@ theorem FordBaseT1 (P : FordFareyParameter) (hq : 1 < P.q)
         TileTouching (TileCellComplement (FordTile P.q) (S i s)) (S i s) := by
 -- BODY
   classical
-  have hr : 0 < P.q₁ := by
-    by_contra hz
-    have hz' : P.q₁ = 0 := by omega
-    have hd := P.det₁
-    simp [hz'] at hd
-    have hdv : (P.q : Int) ∣ 1 := ⟨P.p₁, by simpa [mul_comm] using hd.symm⟩
-    have hqone := Int.eq_one_of_dvd_one (by omega : 0 ≤ (P.q : Int)) hdv
-    omega
+  have hr := ford_first_denominator_pos P hq
   have hs := P.q₂_pos
   have hsum : (P.q : Int) = (P.q₁ : Int) + (P.q₂ : Int) := by
     exact_mod_cast P.sum_q

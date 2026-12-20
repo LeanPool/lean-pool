@@ -23,30 +23,30 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem P5352T2DomainRows (K : DiamondParameter) (z : GaussianInt) :
-    (z ∈ FootprintVertices (DiamondTile K.1) ↔
-      0 ≤ z.im ∧ z.im ≤ 2 * (K.1 : Int) ∧
-      -(K.1 : Int) ≤ z.re ∧ z.re ≤ (K.1 : Int) ∧
+    (z ∈ FootprintVertices (DiamondTile K.val) ↔
+      0 ≤ z.im ∧ z.im ≤ 2 * (K.val : Int) ∧
+      -(K.val : Int) ≤ z.re ∧ z.re ≤ (K.val : Int) ∧
       -z.im-1 ≤ z.re ∧ z.re ≤ z.im+1 ∧
-      -(2*(K.1 : Int)-z.im+1) ≤ z.re ∧ z.re ≤ 2*(K.1 : Int)-z.im+1) ∧
-    (z ∈ FootprintVertices (DiamondTile K.1) →
+      -(2*(K.val : Int)-z.im+1) ≤ z.re ∧ z.re ≤ 2*(K.val : Int)-z.im+1) ∧
+    (z ∈ FootprintVertices (DiamondTile K.val) →
       DiamondOdometer K z =
         (Int.natAbs z.re : Int) * ((Int.natAbs z.re : Int)-1)/2 -
           (z.re-z.im)^2/4) := by
 -- BODY
   obtain ⟨_, _, _, hf, _⟩ := DiamondTileOdometerRestriction K
-  have bounds : (z ∈ FootprintVertices (DiamondTile K.1) ↔
-      0 ≤ z.im ∧ z.im ≤ 2 * (K.1 : Int) ∧
-      -(K.1 : Int) ≤ z.re ∧ z.re ≤ (K.1 : Int) ∧
+  have bounds : (z ∈ FootprintVertices (DiamondTile K.val) ↔
+      0 ≤ z.im ∧ z.im ≤ 2 * (K.val : Int) ∧
+      -(K.val : Int) ≤ z.re ∧ z.re ≤ (K.val : Int) ∧
       -z.im-1 ≤ z.re ∧ z.re ≤ z.im+1 ∧
-      -(2*(K.1 : Int)-z.im+1) ≤ z.re ∧ z.re ≤ 2*(K.1 : Int)-z.im+1) := by
+      -(2*(K.val : Int)-z.im+1) ≤ z.re ∧ z.re ≤ 2*(K.val : Int)-z.im+1) := by
     rw [hf]
-    change max (Int.natAbs z.re) (max (Int.natAbs (z.im-(K.1 : Int)))
-      (Int.natAbs z.re + Int.natAbs (z.im-(K.1 : Int)) - 1)) ≤ K.1 ↔ _
+    change max (Int.natAbs z.re) (max (Int.natAbs (z.im-(K.val : Int)))
+      (Int.natAbs z.re + Int.natAbs (z.im-(K.val : Int)) - 1)) ≤ K.val ↔ _
     simp only [max_le_iff]
     have ha := Int.natCast_natAbs z.re
-    have hb := Int.natCast_natAbs (z.im-(K.1 : Int))
+    have hb := Int.natCast_natAbs (z.im-(K.val : Int))
     rcases le_total 0 z.re with h | h <;>
-      rcases le_total 0 (z.im-(K.1 : Int)) with h' | h' <;>
+      rcases le_total 0 (z.im-(K.val : Int)) with h' | h' <;>
       simp only [abs_of_nonneg, abs_of_nonpos, h, h'] at ha hb <;> omega
   refine ⟨bounds, ?_⟩
   intro hz

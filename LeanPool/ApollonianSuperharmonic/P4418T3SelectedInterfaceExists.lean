@@ -1009,150 +1009,114 @@ private theorem touchingData :
       touchXZY touchYXZ touchYZX touchZXY touchZYX out1 out2 out3 out4 out5 out6 out7 out8
   let u := cert.u
   let v := cert.v
-  cases row with
-  | positiveL1 _ _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  cases row <;> constructor
+  case positiveL1.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero,         u, v, add_assoc,
-            add_comm, add_left_comm] using
-        touchTranslate _ _ _ (-(u+v)) out3
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+            add_comm, add_left_comm] using (
+          touchTranslate _ _ _ (-(u+v)) out3)
+  case positiveL1.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero,         u, v, add_assoc,
-            add_comm, add_left_comm] using
-        touchTranslate _ _ _ (-(u+v)) out4
-  | positiveL2 _ _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+            add_comm, add_left_comm] using (
+          touchTranslate _ _ _ (-(u+v)) out4)
+  case positiveL2.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
         add_assoc, add_comm, add_left_comm] using touchTranslate _ _ _ (-v) out1
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case positiveL2.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
         add_assoc, add_comm, add_left_comm] using touchTranslate _ _ _ (-v) out2
-  | positiveL3 _ _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case positiveL3.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
         add_assoc, add_comm, add_left_comm] using touchTranslate _ _ _ u out7
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case positiveL3.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
         add_assoc, add_comm, add_left_comm] using touchTranslate _ _ _ u out8
-  | reflectedL1 _ _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedL1.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchYXZ out3
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedL1.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchYXZ out4
-  | reflectedL2 _ _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedL2.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchYXZ out1
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedL2.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchYXZ out2
-  | reflectedL3 _ _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedL3.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchYXZ out7
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedL3.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchYXZ out8
-  | positiveS1 _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case positiveS1.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
-        add_assoc, add_comm, add_left_comm] using
-        touchXZY (touchTranslate _ _ _ (-(u+v)) out3)
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+        add_assoc, add_comm, add_left_comm] using (
+          touchXZY (touchTranslate _ _ _ (-(u+v)) out3))
+  case positiveS1.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
         add_assoc, add_comm, add_left_comm] using touchTranslate _ _ _ (-(u+v)) out5
-  | positiveS2 _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case positiveS2.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
-        add_assoc, add_comm, add_left_comm] using
-        touchXZY (touchTranslate _ _ _ (-v) out1)
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+        add_assoc, add_comm, add_left_comm] using (
+          touchXZY (touchTranslate _ _ _ (-v) out1))
+  case positiveS2.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
-        add_assoc, add_comm, add_left_comm] using
-        touchXZY (touchTranslate _ _ _ (-v) out5)
-  | positiveS3 _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+        add_assoc, add_comm, add_left_comm] using (
+          touchXZY (touchTranslate _ _ _ (-v) out5))
+  case positiveS3.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
-        add_assoc, add_comm, add_left_comm] using
-        touchYZX (touchTranslate _ _ _ (-v) out5)
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+        add_assoc, add_comm, add_left_comm] using (
+          touchYZX (touchTranslate _ _ _ (-v) out5))
+  case positiveS3.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
-        add_assoc, add_comm, add_left_comm] using
-        touchXZY (touchTranslate _ _ _ u out7)
-  | positiveS4 _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+        add_assoc, add_comm, add_left_comm] using (
+          touchXZY (touchTranslate _ _ _ u out7))
+  case positiveS4.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchZXY out3
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case positiveS4.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchYXZ out5
-  | positiveS5 _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case positiveS5.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchZXY out1
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case positiveS5.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchZXY out5
-  | positiveS6 _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case positiveS6.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
-        add_assoc, add_comm, add_left_comm] using
-        touchZYX (touchTranslate _ _ _ (-(u+v)) out5)
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+        add_assoc, add_comm, add_left_comm] using (
+          touchZYX (touchTranslate _ _ _ (-(u+v)) out5))
+  case positiveS6.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchZXY out7
-  | reflectedS1 _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedS1.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchYZX out4
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedS1.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
         add_assoc, add_comm, add_left_comm] using touchTranslate _ _ _ (u+v) out6
-  | reflectedS2 _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedS2.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchYZX out2
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedS2.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
-        add_assoc, add_comm, add_left_comm] using
-        touchXZY (touchTranslate _ _ _ v out6)
-  | reflectedS3 _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+        add_assoc, add_comm, add_left_comm] using (
+          touchXZY (touchTranslate _ _ _ v out6))
+  case reflectedS3.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
         add_assoc, add_comm, add_left_comm] using touchYZX (touchTranslate _ _ _ v out6)
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedS3.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, u, v] using touchYZX out8
-  | reflectedS4 _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedS4.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
-        add_assoc, add_comm, add_left_comm] using
-        touchZYX (touchTranslate _ _ _ (-(u+v)) out4)
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+        add_assoc, add_comm, add_left_comm] using (
+          touchZYX (touchTranslate _ _ _ (-(u+v)) out4))
+  case reflectedS4.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, sub_eq_add_neg,
         u, v] using touchYXZ out6
-  | reflectedS5 _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedS5.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
-        add_assoc, add_comm, add_left_comm] using
-        touchZYX (touchTranslate _ _ _ (-v) out2)
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+        add_assoc, add_comm, add_left_comm] using (
+          touchZYX (touchTranslate _ _ _ (-v) out2))
+  case reflectedS5.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateZero, sub_eq_add_neg,
         u, v] using touchZXY out6
-  | reflectedS6 _ =>
-    constructor
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+  case reflectedS6.left => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
-        add_assoc, add_comm, add_left_comm] using
-        touchZYX (touchTranslate _ _ _ (u+v) out6)
-    · simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
+        add_assoc, add_comm, add_left_comm] using (
+          touchZYX (touchTranslate _ _ _ (u+v) out6))
+  case reflectedS6.right => simpa [occurrence, owners, P4418T3EndpointOwnerIndices,
         SubtileOccurrenceInterpretation, translateAdd, translateZero, u, v,
-        add_assoc, add_comm, add_left_comm] using
-        touchZYX (touchTranslate _ _ _ u out8)
+        add_assoc, add_comm, add_left_comm] using (
+          touchZYX (touchTranslate _ _ _ u out8))
 
 end SelectedInterfaceGeometry
 

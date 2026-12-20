@@ -37,7 +37,7 @@ private theorem hT'cells :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (T : ProtoTile),
-        let D := DiamondTile K.1
+        let D := DiamondTile K.val
         ∀ (w : GaussianInt), (T.cells = (TileTranslation D w).cells) → (
         let T' := TileTranslation T (-w)
         T'.cells = D.cells) ) := by
@@ -57,7 +57,7 @@ private theorem hT'anchor :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (T : ProtoTile),
-        let D := DiamondTile K.1
+        let D := DiamondTile K.val
         ∀ (w : GaussianInt), (T.cells = ∅ → T.anchor = (TileTranslation D w).anchor) → (
         let T' := TileTranslation T (-w)
         T'.cells = ∅ → T'.anchor = D.anchor) ) := by
@@ -77,7 +77,7 @@ private theorem harea :
       exact
         ∀ (K : DiamondParameter), ∀ (T : ProtoTile),
         let q := DiamondRecursiveQuadruple K
-        let D := DiamondTile K.1
+        let D := DiamondTile K.val
         (TileArea D = Int.toNat (q 0).1) → (∀ (w : GaussianInt),
         let T' := TileTranslation T (-w)
         (T'.cells = D.cells) → (TileArea T = Int.toNat (q 0).1)) ) := by
@@ -377,7 +377,7 @@ private theorem arbitrary_family :
       exact
         ∀ (K : DiamondParameter), ∀ (T : ProtoTile),
         let q := DiamondRecursiveQuadruple K
-        let D := DiamondTile K.1
+        let D := DiamondTile K.val
         ∀ (w : GaussianInt),
         let T' := TileTranslation T (-w)
         (T'.cells = D.cells) → ((TileCentroid T' = TileCentroid D) → ((FootprintVertices T' =
@@ -482,7 +482,7 @@ private theorem hdisk' :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (T : ProtoTile),
-        let D := DiamondTile K.1
+        let D := DiamondTile K.val
         (LatticeTile D) → (∀ (w : GaussianInt),
         let T' := TileTranslation T (-w)
         (TileRealization T' = TileRealization D) → (LatticeTile T')) ) := by
@@ -498,7 +498,7 @@ private theorem hsym' :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (T : ProtoTile),
-        let D := DiamondTile K.1
+        let D := DiamondTile K.val
         ∀ (w : GaussianInt),
         let T' := TileTranslation T (-w)
         (TileRealization T' = TileRealization D) → ((TileCentroid T' = TileCentroid D) →
@@ -513,7 +513,7 @@ private theorem htriple'At530 :
       exact
         ∀ (K : DiamondParameter), ∀ (T : ProtoTile),
         let q := DiamondRecursiveQuadruple K
-        let D := DiamondTile K.1
+        let D := DiamondTile K.val
         ∀ (w : GaussianInt),
         let T' := TileTranslation T (-w)
         (T'.cells = D.cells) → ((BoundaryFootprintVertices T' = BoundaryFootprintVertices D) →
@@ -530,7 +530,7 @@ private theorem htriple'At530 :
             ProtoTile), ∀ (u : GaussianInt), (A.cells.Nonempty) → ((TileTranslation A
             u).cells.Nonempty)) → (∀ (i : Fin (3 : ℕ)), (
         let q := DiamondRecursiveQuadruple K;
-        let T := DiamondTile K.1; (∀ (i : Fin (3 : ℕ)), TouchingTriple T (TileTranslation T
+        let T := DiamondTile K.val; (∀ (i : Fin (3 : ℕ)), TouchingTriple T (TileTranslation T
             (BandVectors.1 (q i.succ) (q (0 : Fin (4 : ℕ))))) (TileTranslation T (-BandVectors.1
             (q (i + (1 : Fin (3 : ℕ))).succ) (q (0 : Fin (4 : ℕ)))))) ∧ (∀ (i : Fin (3 : ℕ)), ∀
             (U : ProtoTile), BandPrototile (q i.succ) U → TileCentroid U - TileCentroid T = (1 /
@@ -607,7 +607,7 @@ private theorem hcenter' :
       exact
         ∀ (K : DiamondParameter), ∀ (T : ProtoTile),
         let q := DiamondRecursiveQuadruple K
-        let D := DiamondTile K.1
+        let D := DiamondTile K.val
         ∀ (w : GaussianInt),
         let T' := TileTranslation T (-w)
         (TileCentroid T' = TileCentroid D) → ((∀ (A : ProtoTile), ∀ (B : ProtoTile), TileCentroid
@@ -634,7 +634,7 @@ private theorem htriple'At567 :
       exact
         ∀ (K : DiamondParameter), ∀ (T : ProtoTile),
         let q := DiamondRecursiveQuadruple K
-        let D := DiamondTile K.1
+        let D := DiamondTile K.val
         ∀ (w : GaussianInt),
         let T' := TileTranslation T (-w)
         (T'.cells = D.cells) → ((BoundaryFootprintVertices T' = BoundaryFootprintVertices D) →
@@ -648,7 +648,7 @@ private theorem htriple'At567 :
             C))))))))) → ((∀ (A : ProtoTile), ∀ (u : GaussianInt), (A.cells.Nonempty) →
             ((TileTranslation A u).cells.Nonempty)) → (∀ (i : Fin (3 : ℕ)), ∀ (U : ProtoTile), (
         let q := DiamondRecursiveQuadruple K;
-        let T := DiamondTile K.1; (∀ (i : Fin (3 : ℕ)), TouchingTriple T (TileTranslation T
+        let T := DiamondTile K.val; (∀ (i : Fin (3 : ℕ)), TouchingTriple T (TileTranslation T
             (BandVectors.1 (q i.succ) (q (0 : Fin (4 : ℕ))))) (TileTranslation T (-BandVectors.1
             (q (i + (1 : Fin (3 : ℕ))).succ) (q (0 : Fin (4 : ℕ)))))) ∧ (∀ (i : Fin (3 : ℕ)), ∀
             (U : ProtoTile), BandPrototile (q i.succ) U → TileCentroid U - TileCentroid T = (1 /
@@ -690,7 +690,7 @@ private theorem hcenterV' :
       exact
         ∀ (K : DiamondParameter), ∀ (T : ProtoTile),
         let q := DiamondRecursiveQuadruple K
-        let D := DiamondTile K.1
+        let D := DiamondTile K.val
         ∀ (w : GaussianInt),
         let T' := TileTranslation T (-w)
         (TileCentroid T' = TileCentroid D) → ((∀ (A : ProtoTile), ∀ (B : ProtoTile), TileCentroid
@@ -718,7 +718,7 @@ private theorem htriple'At612 :
       exact
         ∀ (K : DiamondParameter), ∀ (T : ProtoTile),
         let q := DiamondRecursiveQuadruple K
-        let D := DiamondTile K.1
+        let D := DiamondTile K.val
         ∀ (w : GaussianInt),
         let T' := TileTranslation T (-w)
         (T'.cells = D.cells) → ((BoundaryFootprintVertices T' = BoundaryFootprintVertices D) →
@@ -729,7 +729,7 @@ private theorem htriple'At612 :
             TouchingTriple A' B C))))) → (∀ (i : Fin (3 : ℕ)), ∀ (U : ProtoTile), ∀ (V :
             ProtoTile), (
         let q := DiamondRecursiveQuadruple K;
-        let T := DiamondTile K.1; (∀ (i : Fin (3 : ℕ)), TouchingTriple T (TileTranslation T
+        let T := DiamondTile K.val; (∀ (i : Fin (3 : ℕ)), TouchingTriple T (TileTranslation T
             (BandVectors.1 (q i.succ) (q (0 : Fin (4 : ℕ))))) (TileTranslation T (-BandVectors.1
             (q (i + (1 : Fin (3 : ℕ))).succ) (q (0 : Fin (4 : ℕ)))))) ∧ (∀ (i : Fin (3 : ℕ)), ∀
             (U : ProtoTile), BandPrototile (q i.succ) U → TileCentroid U - TileCentroid T = (1 /
@@ -761,7 +761,7 @@ private theorem htriple'At612 :
 end DiamondInterfaceGeometry
 
 theorem P4564T2DiamondGeometry :
-    ∀ (K : DiamondParameter), (1 < K.1) → (∀ (T : ProtoTile), (BandPrototile
+    ∀ (K : DiamondParameter), (1 < K.val) → (∀ (T : ProtoTile), (BandPrototile
         ((DiamondRecursiveQuadruple K) 0) T) → (
     let q := DiamondRecursiveQuadruple K
     LatticeTile T ∧ TileArea T = Int.toNat (q 0).1 ∧
@@ -795,7 +795,7 @@ theorem P4564T2DiamondGeometry :
   classical
   dsimp
   let q := DiamondRecursiveQuadruple K
-  let D := DiamondTile K.1
+  let D := DiamondTile K.val
   have hrec := DiamondTileRecursiveIdentification K
   rcases hrec with ⟨hD, S₀, hS₀, hUnion₀, _, _, _, _, _, _⟩
   have hbase₀ := DiamondBaseT1 K S₀ hS₀ hUnion₀

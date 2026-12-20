@@ -433,14 +433,14 @@ private theorem hcard :
   let B : Type := {b : Fin 3 × Bool //
     x' ∈ BoundaryFootprintVertices (S' b.1 b.2)}
   let eb : A ≃ B :=
-    { toFun := fun b => ⟨e b.1, by
-        have hb := (hbd b.1.1 b.1.2)
-        simpa using hb.mpr b.2⟩
-      invFun := fun b => ⟨e.symm b.1, by
-        have hb := hbd (e.symm b.1).1 (e.symm b.1).2
+    { toFun := fun b => ⟨e b.val, by
+        have hb := (hbd b.val.1 b.val.2)
+        simpa using hb.mpr b.property⟩
+      invFun := fun b => ⟨e.symm b.val, by
+        have hb := hbd (e.symm b.val).1 (e.symm b.val).2
         have hmem : x' ∈ BoundaryFootprintVertices
-            (S' (e (e.symm b.1)).1 (e (e.symm b.1)).2) := by
-          simpa only [e.apply_symm_apply] using b.2
+            (S' (e (e.symm b.val)).1 (e (e.symm b.val)).2) := by
+          simpa only [e.apply_symm_apply] using b.property
         exact hb.mp hmem⟩
       left_inv := by intro b; apply Subtype.ext; simp
       right_inv := by intro b; apply Subtype.ext; simp }
@@ -479,7 +479,7 @@ theorem P4120T1RootNormalization
         GaussianRealPoint x = TileCentroid T) ∧
       FourNeighborLaplacian g' x' = FourNeighborLaplacian g x ∧
       ((∃ P : FordFareyParameter, 1 < P.q ∧ q' = FordRecursiveQuadruple P) ∨
-        (∃ K : DiamondParameter, 1 < K.1 ∧ q' = DiamondRecursiveQuadruple K) ∨
+        (∃ K : DiamondParameter, 1 < K.val ∧ q' = DiamondRecursiveQuadruple K) ∨
         Nonempty (BandOrderedGeneralConfiguration q')) := by
 -- BODY
   classical
@@ -499,7 +499,7 @@ theorem P4120T1RootNormalization
         1 < P.q ∧ BandPackingSymmetryQuadrupleAction s qa = FordRecursiveQuadruple P)
       (Xor
         (∃ K : DiamondParameter,
-          1 < K.1 ∧ BandPackingSymmetryQuadrupleAction s qa = DiamondRecursiveQuadruple K)
+          1 < K.val ∧ BandPackingSymmetryQuadrupleAction s qa = DiamondRecursiveQuadruple K)
         (Nonempty (BandOrderedGeneralConfiguration
           (BandPackingSymmetryQuadrupleAction s qa)))) at hclass'
   have hcureq (C : CircleCoordinates) :

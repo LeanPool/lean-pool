@@ -302,14 +302,14 @@ private theorem hsegV :
     simp only [ClosedSquareRealization, Set.mem_Icc, Prod.le_def,
       Zsqrtd.re_add, Zsqrtd.im_add, Zsqrtd.re_one, Zsqrtd.im_one,
       Int.cast_add, Int.cast_one, Int.cast_zero]
-    constructor <;> constructor <;> nlinarith [t.2.1, t.2.2]
+    constructor <;> constructor <;> nlinarith [t.property.1, t.property.2]
   · change _ ∈ ⋃ x ∈ U.cells, ClosedSquareRealization x
     apply Set.mem_iUnion.mpr
     refine ⟨z + 1, Set.mem_iUnion.mpr ⟨hw, ?_⟩⟩
     simp only [ClosedSquareRealization, Set.mem_Icc, Prod.le_def,
       Zsqrtd.re_add, Zsqrtd.im_add, Zsqrtd.re_one, Zsqrtd.im_one,
       Int.cast_add, Int.cast_one, Int.cast_zero]
-    constructor <;> constructor <;> nlinarith [t.2.1, t.2.2]
+    constructor <;> constructor <;> nlinarith [t.property.1, t.property.2]
 
 private theorem hsegH :
     ∀ (U : ProtoTile), ∀ (z : GaussianInt), (z ∈ U.cells ∨ z + ⟨0, 1⟩ ∈ U.cells) → ∀ t : Set.Icc
@@ -327,14 +327,14 @@ private theorem hsegH :
     simp only [ClosedSquareRealization, Set.mem_Icc, Prod.le_def,
       Zsqrtd.re_add, Zsqrtd.im_add, Zsqrtd.re_one, Zsqrtd.im_one,
       Int.cast_add, Int.cast_one, Int.cast_zero]
-    constructor <;> constructor <;> nlinarith [t.2.1, t.2.2]
+    constructor <;> constructor <;> nlinarith [t.property.1, t.property.2]
   · change _ ∈ ⋃ x ∈ U.cells, ClosedSquareRealization x
     apply Set.mem_iUnion.mpr
     refine ⟨z + ⟨0, 1⟩, Set.mem_iUnion.mpr ⟨hw, ?_⟩⟩
     simp only [ClosedSquareRealization, Set.mem_Icc, Prod.le_def,
       Zsqrtd.re_add, Zsqrtd.im_add, Zsqrtd.re_one, Zsqrtd.im_one,
       Int.cast_add, Int.cast_one, Int.cast_zero]
-    constructor <;> constructor <;> nlinarith [t.2.1, t.2.2]
+    constructor <;> constructor <;> nlinarith [t.property.1, t.property.2]
 
 private theorem hinteriorV :
     ∀ (U : ProtoTile), ∀ (z : GaussianInt), (z ∈ U.cells) → (z + 1 ∈ U.cells) → OpenLatticeEdge
@@ -411,7 +411,7 @@ private theorem hsegVrev :
   classical
   intro hsegV U z hocc t
   let s : Set.Icc (0 : Real) 1 :=
-    ⟨1 - (t : Real), ⟨by linarith [t.2.2], by linarith [t.2.1]⟩⟩
+    ⟨1 - (t : Real), ⟨by linarith [t.property.2], by linarith [t.property.1]⟩⟩
   have hs := hsegV U z hocc s
   convert hs using 1; simp [s]; ring_nf; trivial
 
@@ -428,7 +428,7 @@ private theorem hsegHrev :
   classical
   intro hsegH U z hocc t
   let s : Set.Icc (0 : Real) 1 :=
-    ⟨1 - (t : Real), ⟨by linarith [t.2.2], by linarith [t.2.1]⟩⟩
+    ⟨1 - (t : Real), ⟨by linarith [t.property.2], by linarith [t.property.1]⟩⟩
   have hs := hsegH U z hocc s
   convert hs using 1; simp [s]; ring_nf; trivial
 

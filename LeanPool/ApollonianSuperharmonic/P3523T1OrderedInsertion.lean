@@ -1517,11 +1517,9 @@ theorem P3523T1OrderedInsertion {r n : Nat}
     have hm : m ≤ n + 3 := by dsimp [m]; omega
     have hlast : s.edge (s.start i + (m : Fin (n + 3))) ≠ i := by
       simpa only [m, k₀, s.edge_start] using (Nat.find_spec ex).2
-    have hsame (k : Nat) (hk : k < m) := OrderedInsertionGeometry.hsameAt138 r n q p
-            s i ex hk₀ k hk
+    have hsame := OrderedInsertionGeometry.hsameAt138 r n q p s i ex hk₀
     have hstart := OrderedInsertionGeometry.hstartAt150 r n q p s hzero i ex hlast hsame
-    have hstep (k : Nat) (hk : k + 1 < m) := OrderedInsertionGeometry.hstepAt162 r n q p s
-        i ex hsame k hk
+    have hstep := OrderedInsertionGeometry.hstepAt162 r n q p s i ex hsame
     exact ⟨m, by dsimp [m]; omega, hm, hstart, hsame,
       fun k l hkl hl => OrderedInsertionGeometry.hstrict r n q p s i ex hstep l hl k hkl⟩
   · have hvalid : (∀ h : Nat, ∀ hh : h < (P3523T1InsertionConstruction s t).steps.length,
@@ -1548,13 +1546,10 @@ theorem P3523T1OrderedInsertion {r n : Nat}
       have hp : (j - 1) + 1 = j := by simp
       have hs := s.successor (j - 1)
       rw [hp] at hs
-      have hsame := OrderedInsertionDetails.hsameAt1300 r n q p s j
-          hparam hs
+      have hsame := OrderedInsertionDetails.hsameAt1300 r n q p s j hparam hs
       have hnext := OrderedInsertionDetails.hnext r n q p s j
-      have hne := OrderedInsertionDetails.hne r n q p s j hsame
-          hnext
-      have hlt := OrderedInsertionDetails.hlt r n q p s j
-          hparam hs
+      have hne := OrderedInsertionDetails.hne r n q p s j hsame hnext
+      have hlt := OrderedInsertionDetails.hlt r n q p s j hparam hs
       let t₀ := s.parameter (j - 1)
       let t₁ := s.parameter j
       let u := (t₁ - t₀) / (1 - t₀)
@@ -1564,19 +1559,15 @@ theorem P3523T1OrderedInsertion {r n : Nat}
       have hu := OrderedInsertionDetails.hu r n q p s j hlt ht₀one ht₁one
       have hc₀ := OrderedInsertionDetails.hc₀ r n q p s j hden
       have hc₁ := OrderedInsertionDetails.hc₁ r n q p s j hden
-      have affine (A B : Real × Real) := OrderedInsertionGeometry.affine r n q p
-                s j hc₀ hc₁ A B
-      have retain (l : List (Fin (n + 3) × Fin (n + 3) × Fin (n + 3)))
-          (A : Finset (Fin (n + 3))) (x : Fin (n + 3)) (hx : x ∈ A) :=
-              OrderedInsertionDetails.retain n l A x hx
+      have affine := OrderedInsertionGeometry.affine r n q p s j hc₀ hc₁
+      have retain := OrderedInsertionDetails.retain n
       have hrawNodup := OrderedInsertionDetails.hrawNodup r n q p s
       have hfilterNodup :
           (List.filter (fun j => decide (s.parameter j ≠ 0))
             (List.ofFn fun k : Fin (n + 3) => s.start 0 + k)).Nodup :=
         hrawNodup.filter _
       have htupleInj := OrderedInsertionDetails.htupleInj r n q p s
-      have hstepsNodup := OrderedInsertionDetails.hstepsNodup r n q p s X K t
-          hfilterNodup htupleInj
+      have hstepsNodup := OrderedInsertionDetails.hstepsNodup r n q p s X K t hfilterNodup htupleInj
       have filterPrev {α : Type} (l : List α) (p : α → Bool) (k h : Nat)
           (hn : l.Nodup) (hk : k < l.length) (hpos : 0 < k)
           (hlen : h < (l.filter p).length)
@@ -1585,25 +1576,14 @@ theorem P3523T1OrderedInsertion {r n : Nat}
               OrderedInsertionGeometry.filterPrev (α := α) l p k h hn hk hpos hlen hp hcur
       have getNotTake {α : Type} (l : List α) (hn : l.Nodup) (m : Nat)
           (hm : m < l.length) := ListEndpointFacts.getNotTake l hn m hm
-      have fold_not_mem (l : List (Fin (n + 3) × Fin (n + 3) × Fin (n + 3)))
-          (A : Finset (Fin (n + 3))) (x : Fin (n + 3)) (hx : x ∉ A)
-          (hall : ∀ a ∈ l, a.2.1 ≠ x) := OrderedInsertionGeometry.fold_not_mem n
-              l A x hx hall
-      have fold_insert_mem (l : List (Fin (n + 3) × Fin (n + 3) × Fin (n + 3)))
-          (A : Finset (Fin (n + 3))) (x : Fin (n + 3))
-          (hx : x ∈ A ∨ x ∈ l.map (fun e => e.2.1)) := OrderedInsertionGeometry.fold_insert_mem
-              n l A x hx
+      have fold_not_mem := OrderedInsertionGeometry.fold_not_mem n
+      have fold_insert_mem := OrderedInsertionGeometry.fold_insert_mem n
       let boundaryStep := fun
           (es : Finset (Finset (Fin (n + 3))))
           (e : Fin (n + 3) × Fin (n + 3) × Fin (n + 3)) =>
             insert {e.1, e.2.1}
               (insert {e.2.1, e.2.2} (es.erase {e.1, e.2.2}))
-      have keepBoundary (l : List (Fin (n + 3) × Fin (n + 3) × Fin (n + 3)))
-          (A : Finset (Finset (Fin (n + 3)))) (P : Finset (Fin (n + 3)))
-          (hseed : P ∈ A ∨ ∃ e ∈ l,
-            P = {e.1, e.2.1} ∨ P = {e.2.1, e.2.2})
-          (hno : ∀ e ∈ l, P ≠ {e.1, e.2.2}) := OrderedInsertionGeometry.keepBoundaryAt383 n l A P
-              hseed hno
+      have keepBoundary := OrderedInsertionGeometry.keepBoundaryAt383 n
       let raw := List.ofFn (fun k : Fin (n + 3) => s.start 0 + k)
       let pred := fun z : Fin (n + 3) => decide (s.parameter z ≠ 0)
       have prevTupleMem (hzprev : s.parameter (j - 1) ≠ 0) :=
@@ -1659,8 +1639,7 @@ theorem P3523T1OrderedInsertion {r n : Nat}
         exact retain _ _ _ hbinit
       · have hxinit := OrderedInsertionDetails.hxinit r n q p s j
           hparam
-        have hprefix := OrderedInsertionGeometry.hprefix r n q
-            p s X K t h hh j heq hstepsNodup
+        have hprefix := OrderedInsertionGeometry.hprefix r n q p s X K t h hh j heq hstepsNodup
         change e.2.1 ∉ (c.steps.take h).foldl
           (fun vs e => insert e.2.1 vs) (Finset.univ.image s.start)
         rw [← heq]
@@ -1672,8 +1651,7 @@ theorem P3523T1OrderedInsertion {r n : Nat}
         let P : Finset (Fin (n + 3)) := {j - 1, s.start (s.edge j + 1)}
         have hno := OrderedInsertionGeometry.hno r n q p
             s X K t h hh j heq hp hsame hne hstepsNodup getNotTake pairCases
-        have hseed := OrderedInsertionGeometry.hseed r n q p s X
-                  K t hzero h j hsame prevTupleMem
+        have hseed := OrderedInsertionGeometry.hseed r n q p s X K t hzero h j hsame prevTupleMem
         have hmem := keepBoundary (c.steps.take h)
           (Finset.univ.image fun i : Fin (r + 3) =>
             ({s.start i, s.start (i + 1)} : Finset (Fin (n + 3)))) P hseed hno

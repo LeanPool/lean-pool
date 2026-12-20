@@ -33,12 +33,12 @@ theorem BandOrderedGeneralSubtileNormalizedBundleExists
     (horbit :
       ¬ ((∃ (g : BandPackingSymmetry) (P : FordFareyParameter),
               BandPackingSymmetryCircleAction g
-                (FordCircleCoordinate P.p P.q) = C₀.1.1) ∨
+                (FordCircleCoordinate P.p P.q) = C₀.val.val) ∨
             (∃ (g : BandPackingSymmetry) (K : DiamondParameter),
               BandPackingSymmetryCircleAction g
-                (DiamondRecursiveQuadruple K 0) = C₀.1.1)))
-    (hq : ProperBandQuadruple q) (hq₀ : q 0 = C₀.1.1)
-    (hqᵢ : q i.succ = Cᵢ.1.1)
+                (DiamondRecursiveQuadruple K 0) = C₀.val.val)))
+    (hq : ProperBandQuadruple q) (hq₀ : q 0 = C₀.val.val)
+    (hqᵢ : q i.succ = Cᵢ.val.val)
     (hslope₀ : PartialOdometerSlope h₀ = some p₀)
     (hslopeᵢ : PartialOdometerSlope hᵢ = some pᵢ)
     (hcentroid : TileCentroid Tᵢ - TileCentroid T₀ =

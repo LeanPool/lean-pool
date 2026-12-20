@@ -102,7 +102,7 @@ theorem P4536T1EndpointDifferences
         (GaussianRealPoint w - (-(GaussianRealPoint w).2, (GaussianRealPoint w).1))) at h
     rw [h]
     ext <;> simp [GaussianRealPoint, I, Zsqrtd.re_mul, Zsqrtd.im_mul] <;> ring
-  have pos : 0 < (F.q F.slot.succ).1 := F.parent ▸ C.2
+  have pos : 0 < (F.q F.slot.succ).1 := F.parent ▸ C.property
   rcases D.slopes F.slot false with hz | ⟨root, s, hroot, hs, hre, him⟩
   · omega
   have hrootEq : root = F.outerSlope := Option.some.inj (hroot.symm.trans F.slope_outer)

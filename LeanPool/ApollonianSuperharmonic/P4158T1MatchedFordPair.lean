@@ -33,7 +33,7 @@ private theorem hidx :
         ∀ (P : FordFareyParameter),
           ∀ (Ci : BandCircle),
             ∀ (i : Fin 3),
-              FordRecursiveQuadruple P i.succ = Ci.1.1 → (1 : ℤ) < Ci.1.1.1 → i ≠ 2
+              FordRecursiveQuadruple P i.succ = Ci.val.val → (1 : ℤ) < Ci.val.val.1 → i ≠ 2
     ) := by
   classical
   intro P Ci i hCi hlarge hi
@@ -49,8 +49,8 @@ private theorem hqgt :
         ∀ (P : FordFareyParameter),
           ∀ (Ci : BandCircle),
             ∀ (i : Fin 3),
-              FordRecursiveQuadruple P i.succ = Ci.1.1 →
-                (1 : ℤ) < Ci.1.1.1 → i ≠ 2 → 1 < P.q
+              FordRecursiveQuadruple P i.succ = Ci.val.val →
+                (1 : ℤ) < Ci.val.val.1 → i ≠ 2 → 1 < P.q
     ) := by
   classical
   intro P Ci i hCi hlarge hidx
@@ -100,8 +100,8 @@ private theorem hneq :
         ∀ (P : FordFareyParameter),
           ∀ (Ci : BandCircle),
             ∀ (i : Fin 3),
-              FordRecursiveQuadruple P i.succ = Ci.1.1 →
-                (1 : ℤ) < Ci.1.1.1 → i ≠ 2 → 0 < P.q₁ → 0 < P.q₂ → P.q₁ ≠ P.q₂
+              FordRecursiveQuadruple P i.succ = Ci.val.val →
+                (1 : ℤ) < Ci.val.val.1 → i ≠ 2 → 0 < P.q₁ → 0 < P.q₂ → P.q₁ ≠ P.q₂
     ) := by
   classical
   intro P Ci i hCi hlarge hidx hrpos hspos heq
@@ -139,8 +139,8 @@ private theorem hHcircle :
       classical
       exact
         ∀ (P : FordFareyParameter), ∀ (C0 : BandCircle), (FordRecursiveQuadruple P (0 : Fin (4 :
-            ℕ)) = C0.1.1) → (∀ (H : PartialOdometer), (TileOdometer (FordCircleCoordinate P.p
-            P.q) (FordTile P.q) H) → (TileOdometer C0.1.1 (FordTile P.q) H)) ) := by
+            ℕ)) = C0.val.val) → (∀ (H : PartialOdometer), (TileOdometer (FordCircleCoordinate P.p
+            P.q) (FordTile P.q) H) → (TileOdometer C0.val.val (FordTile P.q) H)) ) := by
   classical
   intro P C0 hC0 H hHO
   rw [← hC0]
@@ -151,7 +151,7 @@ private theorem hC0pos :
       classical
       exact
         ∀ (P : FordFareyParameter), ∀ (C0 : BandCircle), (FordRecursiveQuadruple P (0 : Fin (4 :
-            ℕ)) = C0.1.1) → ((0 < P.q) → (0 < C0.1.1.1)) ) := by
+            ℕ)) = C0.val.val) → ((0 < P.q) → (0 < C0.val.val.1)) ) := by
   classical
   intro P C0 hC0 hqpos
   have ht : 0 < (FordRecursiveQuadruple P 0).1 := by
@@ -229,7 +229,7 @@ private theorem hvec :
         ∀ (P : FordFareyParameter),
           ∀ (Ci : BandCircle),
             ∀ (i : Fin 3),
-              FordRecursiveQuadruple P i.succ = Ci.1.1 →
+              FordRecursiveQuadruple P i.succ = Ci.val.val →
                 i ≠ 2 →
                   BandVectors.1 (FordRecursiveQuadruple P (1 : Fin (4 : ℕ)))
                         (FordRecursiveQuadruple P (0 : Fin (4 : ℕ))) =
@@ -519,11 +519,11 @@ end MatchedFordGeometry
 theorem P4158T1MatchedFordPair
     (P : FordFareyParameter)
     (C0 Ci : BandCircle) (i : Fin 3)
-    (hC0 : FordRecursiveQuadruple P 0 = C0.1.1)
-    (hCi : FordRecursiveQuadruple P i.succ = Ci.1.1)
+    (hC0 : FordRecursiveQuadruple P 0 = C0.val.val)
+    (hCi : FordRecursiveQuadruple P i.succ = Ci.val.val)
     (T T' : ProtoTile) (h h' : PartialOdometer)
-    (hO : TileOdometer C0.1.1 T h) (hO' : TileOdometer C0.1.1 T' h')
-    (hlarge : 1 < Ci.1.1.1)
+    (hO : TileOdometer C0.val.val T h) (hO' : TileOdometer C0.val.val T' h')
+    (hlarge : 1 < Ci.val.val.1)
     (hcent : TileCentroid T' - TileCentroid T =
       GaussianRealPoint (BandVectors.1 (FordRecursiveQuadruple P i.succ)
         (FordRecursiveQuadruple P 0))) :
@@ -546,13 +546,14 @@ theorem P4158T1MatchedFordPair
   have hspos : 0 < P.q₂ := P.q₂_pos
   have hneq : P.q₁ ≠ P.q₂ := MatchedFordGeometry.hneq P Ci i hCi hlarge hidx hrpos hspos
   obtain ⟨H, hHO, hHD, hHV⟩ := FordTileOdometerRestriction P
-  have hHcircle : TileOdometer C0.1.1 (FordTile P.q) H := MatchedFordGeometry.hHcircle P C0 hC0 H
+  have hHcircle : TileOdometer C0.val.val (FordTile P.q) H := MatchedFordGeometry.hHcircle
+    P C0 hC0 H
       hHO
-  have hC0pos : 0 < C0.1.1.1 := MatchedFordGeometry.hC0pos P C0 hC0 hqpos
+  have hC0pos : 0 < C0.val.val.1 := MatchedFordGeometry.hC0pos P C0 hC0 hqpos
   obtain ⟨u, hu, huuniq⟩ := TileOdometerTranslationUniqueness
-    C0.1.1 T (FordTile P.q) h H hC0pos hO hHcircle
+    C0.val.val T (FordTile P.q) h H hC0pos hO hHcircle
   obtain ⟨v, hv, hvuniq⟩ := TileOdometerTranslationUniqueness
-    C0.1.1 T' (FordTile P.q) h' H hC0pos hO' hHcircle
+    C0.val.val T' (FordTile P.q) h' H hC0pos hO' hHcircle
   obtain ⟨a, b, hud, huv⟩ := hu.2.2
   obtain ⟨a', b', hvd, hvv⟩ := hv.2.2
   have hFnon : (FordTile P.q).cells.Nonempty := MatchedFordGeometry.hFnon P hqpos

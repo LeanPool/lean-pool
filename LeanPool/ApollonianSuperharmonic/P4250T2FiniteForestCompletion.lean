@@ -161,7 +161,7 @@ private theorem hPQ :
             ∀ {b : GaussianInt}, FourNeighborAdjacent a b → FourNeighborAdjacent b a),
         let X := { x : GaussianInt // x ∈ W }
         let G : SimpleGraph X :=
-          { Adj := fun x y => FourNeighborAdjacent x.1 y.1
+          { Adj := fun x y => FourNeighborAdjacent x.val y.val
             symm :=
               ⟨by
                 intro x y h
@@ -180,14 +180,14 @@ private theorem hPQ :
   refine Finset.card_bij' (s := P) (t := Q)
     (fun e he => (⟨e.1, (Finset.mem_product.mp (Finset.mem_filter.mp he).1).1⟩,
       ⟨e.2, (Finset.mem_product.mp (Finset.mem_filter.mp he).1).2⟩))
-    (fun q hq => (q.1.1, q.2.1)) ?_ ?_ ?_ ?_
+    (fun q hq => (q.1.val, q.2.val)) ?_ ?_ ?_ ?_
   · intro e he
     have he' := Finset.mem_filter.mp he
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa [G] using he'.2⟩
   · intro q hq
     have hq' := Finset.mem_filter.mp hq
     exact Finset.mem_filter.mpr
-      ⟨Finset.mem_product.mpr ⟨q.1.2, q.2.2⟩, by simpa [G] using hq'.2⟩
+      ⟨Finset.mem_product.mpr ⟨q.1.property, q.2.property⟩, by simpa [G] using hq'.2⟩
   · intro e he
     rfl
   · intro q hq
@@ -201,7 +201,7 @@ private theorem hordered :
             ∀ {b : GaussianInt}, FourNeighborAdjacent a b → FourNeighborAdjacent b a),
         let X := { x : GaussianInt // x ∈ W }
         let G : SimpleGraph X :=
-          { Adj := fun x y => FourNeighborAdjacent x.1 y.1
+          { Adj := fun x y => FourNeighborAdjacent x.val y.val
             symm :=
               ⟨by
                 intro x y h
@@ -229,7 +229,7 @@ private theorem hdiv :
             ∀ {b : GaussianInt}, FourNeighborAdjacent a b → FourNeighborAdjacent b a),
         let X := { x : GaussianInt // x ∈ W }
         let G : SimpleGraph X :=
-          { Adj := fun x y => FourNeighborAdjacent x.1 y.1
+          { Adj := fun x y => FourNeighborAdjacent x.val y.val
             symm :=
               ⟨by
                 intro x y h
@@ -254,7 +254,7 @@ private theorem hcountGraph :
             ∀ {b : GaussianInt}, (FourNeighborAdjacent a b) → FourNeighborAdjacent b a),
     let X := {x : GaussianInt // x ∈ W}
     let G : SimpleGraph X := {
-      Adj := fun x y => FourNeighborAdjacent x.1 y.1
+      Adj := fun x y => FourNeighborAdjacent x.val y.val
       symm := ⟨by
         intro x y h
         exact adjacentSymm h⟩
@@ -437,7 +437,7 @@ private theorem hrootSeparateGraph :
     }
     let X := {x : GaussianInt // x ∈ W}
     let G : SimpleGraph X := {
-      Adj := fun x y => FourNeighborAdjacent x.1 y.1
+      Adj := fun x y => FourNeighborAdjacent x.val y.val
       symm := ⟨by
         intro x y h
         exact adjacentSymm h⟩
@@ -450,21 +450,21 @@ private theorem hrootSeparateGraph :
       toFun := Subtype.val
       map_rel' := by
         intro x y h
-        exact ⟨h, x.2, y.2⟩
+        exact ⟨h, x.property, y.property⟩
     }
     (Function.Injective f) → (∀ {s : GaussianInt}, ∀ {t : GaussianInt}, ∀ (p : H.Walk s t),
         (p.IsPath) → (s ≠ t) → (s ∈ W) → (t ∈ W) → ∃ V E, SimpleGridPathBetween V E s t ∧ V ⊆ (W
-        : Set GaussianInt)) → ∀ x : X, x.1 ∈ R → ∀ y : X, y.1 ∈ R →
-      G.Reachable x y → x.1 = y.1 := by
+        : Set GaussianInt)) → ∀ x : X, x.val ∈ R → ∀ y : X, y.val ∈ R →
+      G.Reachable x y → x.val = y.val := by
   classical
   intro W R hseparate adjacentSymm H X G f finj pathToGrid x hx y hy hxy
-  by_cases heq : x.1 = y.1
+  by_cases heq : x.val = y.val
   · exact heq
   · obtain ⟨p, hp, hlen⟩ := hxy.exists_path_of_dist
     let q := p.map f
     have hqpath : q.IsPath := SimpleGraph.Walk.IsPath.map finj hp
-    obtain ⟨V, E, hgrid, hV⟩ := pathToGrid q hqpath heq x.2 y.2
-    exact (heq (hseparate x.1 hx y.1 hy V E hgrid hV)).elim
+    obtain ⟨V, E, hgrid, hV⟩ := pathToGrid q hqpath heq x.property y.property
+    exact (heq (hseparate x.val hx y.val hy V E hgrid hV)).elim
 
 private theorem forestCount :
     ∀ {V : Type},
@@ -749,7 +749,7 @@ theorem P4250T2FiniteForestCompletion
       adjacentSymm
   let X := {x : GaussianInt // x ∈ W}
   let G : SimpleGraph X := {
-    Adj := fun x y => FourNeighborAdjacent x.1 y.1
+    Adj := fun x y => FourNeighborAdjacent x.val y.val
     symm := ⟨by
       intro x y h
       exact adjacentSymm h⟩
@@ -762,7 +762,7 @@ theorem P4250T2FiniteForestCompletion
     toFun := Subtype.val
     map_rel' := by
       intro x y h
-      exact ⟨h, x.2, y.2⟩
+      exact ⟨h, x.property, y.property⟩
   }
   have finj : Function.Injective f := (show
       Function.Injective f
@@ -803,8 +803,8 @@ theorem P4250T2FiniteForestCompletion
               intro s t p hp hne hs ht
               exact ForestCompletionLemmas.pathToGrid W adjacentSymm supportAdj allWalkW p hp
                   hne hs) p hp hne hs ht
-  have hrootSeparateGraph : ∀ x : X, x.1 ∈ R → ∀ y : X, y.1 ∈ R →
-      G.Reachable x y → x.1 = y.1 := ForestCompletionLemmas.hrootSeparateGraph W R hseparate
+  have hrootSeparateGraph : ∀ x : X, x.val ∈ R → ∀ y : X, y.val ∈ R →
+      G.Reachable x y → x.val = y.val := ForestCompletionLemmas.hrootSeparateGraph W R hseparate
           adjacentSymm finj pathToGrid
   have forestCount {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
       (hG : G.IsAcyclic) :

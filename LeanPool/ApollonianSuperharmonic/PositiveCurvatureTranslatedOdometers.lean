@@ -64,7 +64,7 @@ private theorem lattice_coords :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), (q (0 : Fin (4 : ℕ)) =
-            C.1.1) → ((ProperBandQuadruple q) → (
+            C.val.val) → ((ProperBandQuadruple q) → (
         let shift (kl : Int × Int) : GaussianInt :=
           (kl.1 : GaussianInt) * BandVectors.1 (q 1) (q 0) +
             (kl.2 : GaussianInt) * BandVectors.1 (q 2) (q 0)
@@ -81,7 +81,7 @@ private theorem index_injective :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), (q (0 : Fin (4 : ℕ)) =
-            C.1.1) → ((ProperBandQuadruple q) → (
+            C.val.val) → ((ProperBandQuadruple q) → (
         let shift (kl : Int × Int) : GaussianInt :=
           (kl.1 : GaussianInt) * BandVectors.1 (q 1) (q 0) +
             (kl.2 : GaussianInt) * BandVectors.1 (q 2) (q 0)
@@ -206,7 +206,7 @@ private theorem hdom :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), ∀ (T : ProtoTile), ∀ (h :
-            PartialOdometer), (TileOdometer C.1.1 T h) → ((0 < C.1.1.1) → (
+            PartialOdometer), (TileOdometer C.val.val T h) → ((0 < C.val.val.1) → (
         let shift (kl : Int × Int) : GaussianInt :=
           (kl.1 : GaussianInt) * BandVectors.1 (q 1) (q 0) +
             (kl.2 : GaussianInt) * BandVectors.1 (q 2) (q 0)
@@ -218,9 +218,9 @@ private theorem hdom :
         ∀ r : Int × Int, (H r).domain = FootprintVertices (TileTranslation T (shift r)))) ) := by
   classical
   intro C q T h hO hpos shift slopeShift H r
-  exact PositiveCurvatureTileOdometerDomain C.1.1
+  exact PositiveCurvatureTileOdometerDomain C.val.val
     (TileTranslation T (shift r)) (H r) hpos
-    (TileOdometerAffineTranslation C.1.1 T h (shift r)
+    (TileOdometerAffineTranslation C.val.val T h (shift r)
       (slopeShift r) 0 hO)
 
 private theorem hedgeP :
@@ -393,8 +393,8 @@ private theorem adjacentCompatibility :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), (q (0 : Fin (4 : ℕ)) =
-            C.1.1) → ((ProperBandQuadruple q) → (∀ (T : ProtoTile), ∀ (h : PartialOdometer),
-            (TileOdometer C.1.1 T h) → (
+            C.val.val) → ((ProperBandQuadruple q) → (∀ (T : ProtoTile), ∀ (h : PartialOdometer),
+            (TileOdometer C.val.val T h) → (
         let shift (kl : Int × Int) : GaussianInt :=
           (kl.1 : GaussianInt) * BandVectors.1 (q 1) (q 0) +
             (kl.2 : GaussianInt) * BandVectors.1 (q 2) (q 0)
@@ -435,9 +435,9 @@ private theorem adjacentCompatibility :
   have hadj' := hclass.1.mp hedgeP
   have hstep := (hadj (index kl) (index mn)).mp hadj'
   rcases hstep with ⟨i, hstep | hstep⟩
-  · have hOkl := TileOdometerAffineTranslation C.1.1 T h (shift kl)
+  · have hOkl := TileOdometerAffineTranslation C.val.val T h (shift kl)
       (slopeShift kl) 0 hO
-    have hOmn := TileOdometerAffineTranslation C.1.1 T h (shift mn)
+    have hOmn := TileOdometerAffineTranslation C.val.val T h (shift mn)
       (slopeShift mn) 0 hO
     apply (LeftAdjacentOdometerCompatibility C
       (TileTranslation T (shift kl)) (TileTranslation T (shift mn))
@@ -499,9 +499,9 @@ private theorem adjacentCompatibility :
         linarith
   · have hstep' : shift kl - shift mn = BandVectors.1 (q i.succ) (q 0) := by
       simpa using congrArg Neg.neg hstep
-    have hOkl := TileOdometerAffineTranslation C.1.1 T h (shift kl)
+    have hOkl := TileOdometerAffineTranslation C.val.val T h (shift kl)
       (slopeShift kl) 0 hO
-    have hOmn := TileOdometerAffineTranslation C.1.1 T h (shift mn)
+    have hOmn := TileOdometerAffineTranslation C.val.val T h (shift mn)
       (slopeShift mn) 0 hO
     apply (LeftAdjacentOdometerCompatibility C
       (TileTranslation T (shift kl)) (TileTranslation T (shift mn))
@@ -581,17 +581,17 @@ private theorem adjacentCompatibility :
 end PositiveAdjacentCompatibility
 
 theorem PositiveCurvatureTranslatedOdometers (C : BandCircle)
-    (hc : 1 < C.1.1.1) :
+    (hc : 1 < C.val.val.1) :
     ∃ (q : Fin 4 → CircleCoordinates) (T : ProtoTile) (h : PartialOdometer)
         (H : Int × Int → PartialOdometer),
-      ProperBandQuadruple q ∧ q 0 = C.1.1 ∧
-      BandPrototile C.1.1 T ∧ TileOdometer C.1.1 T h ∧
+      ProperBandQuadruple q ∧ q 0 = C.val.val ∧
+      BandPrototile C.val.val T ∧ TileOdometer C.val.val T h ∧
       (∀ kl,
         let w := (kl.1 : GaussianInt) * BandVectors.1 (q 1) (q 0) +
           (kl.2 : GaussianInt) * BandVectors.1 (q 2) (q 0)
         let a := (kl.1 : GaussianInt) * BandVectors.2 (q 1) (q 0) +
           (kl.2 : GaussianInt) * BandVectors.2 (q 2) (q 0)
-        TileOdometer C.1.1 (TileTranslation T w) (H kl) ∧
+        TileOdometer C.val.val (TileTranslation T w) (H kl) ∧
         (∀ x, x ∈ (H kl).domain ↔ x - w ∈ h.domain) ∧
         ∀ x, x ∈ (H kl).domain →
           (H kl).value x = h.value (x - w) + a.re * x.re + a.im * x.im) ∧
@@ -601,7 +601,7 @@ theorem PositiveCurvatureTranslatedOdometers (C : BandCircle)
   · omega
   · have hq : ProperBandQuadruple q := ⟨hqsemi, by simpa [hqC] using hless⟩
     rcases TileOdometerExists C with ⟨T, h, hT, hO⟩
-    have hpos : 0 < C.1.1.1 := by omega
+    have hpos : 0 < C.val.val.1 := by omega
     let shift (kl : Int × Int) : GaussianInt :=
       (kl.1 : GaussianInt) * BandVectors.1 (q 1) (q 0) +
         (kl.2 : GaussianInt) * BandVectors.1 (q 2) (q 0)
@@ -614,7 +614,7 @@ theorem PositiveCurvatureTranslatedOdometers (C : BandCircle)
         (k : PartialOdometer), TileOdometer c U k → 1 < c.1 →
         ∃ p : ℝ × ℝ, PartialOdometerSlope k = some p := PositiveTranslationGeometry.slope_for
     have slope_exists : ∃ p : ℝ × ℝ, PartialOdometerSlope h = some p :=
-      slope_for C.1.1 T h hO (by omega)
+      slope_for C.val.val T h hO (by omega)
     obtain ⟨P, hPl, htile, hadj, hposition, hvcard, hecard, hfcard, hchart⟩ :=
       BandRegularTranslatePeriodicComplex C q hq hqC T (by simpa [hqC] using hT)
     have lattice_coords : ∀ kl : Int × Int, shift kl ∈ TilingLattice C :=
@@ -629,7 +629,7 @@ theorem PositiveCurvatureTranslatedOdometers (C : BandCircle)
     refine ⟨q, T, h, H, hq, hqC, hT, hO, ?_, ?_⟩
     · intro kl
       refine ⟨?_, ?_, ?_⟩
-      · exact TileOdometerAffineTranslation C.1.1 T h (shift kl)
+      · exact TileOdometerAffineTranslation C.val.val T h (shift kl)
           (slopeShift kl) 0 hO
       · intro x
         exact (PartialOdometerAffineTranslateFormulas h (shift kl)

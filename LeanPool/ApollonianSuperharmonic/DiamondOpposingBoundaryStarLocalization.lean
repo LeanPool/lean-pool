@@ -34,7 +34,7 @@ private theorem hcurv :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (Ci : BandCircle), ∀ (i : Fin 3), (DiamondRecursiveQuadruple
-            K i.succ = Ci.1.1) → (((1 : ℤ) < Ci.1.1.1) → (1 < (DiamondRecursiveQuadruple K
+            K i.succ = Ci.val.val) → (((1 : ℤ) < Ci.val.val.1) → (1 < (DiamondRecursiveQuadruple K
             (i.succ)).1)) ) := by
   classical
   intro K Ci i hCi hlarge
@@ -48,7 +48,7 @@ private theorem index_two :
         ∀ (K : DiamondParameter),
           ∀ (Ci : BandCircle),
             ∀ (i : Fin 3),
-              DiamondRecursiveQuadruple K i.succ = Ci.1.1 →
+              DiamondRecursiveQuadruple K i.succ = Ci.val.val →
                 1 < (DiamondRecursiveQuadruple K i.succ).1 → i = 2
     ) := by
   classical
@@ -64,12 +64,12 @@ private theorem hk2 :
       exact
         ∀ (K : DiamondParameter),
           (1 : ℤ) < (DiamondRecursiveQuadruple K (Fin.succ (2 : Fin (3 : ℕ)))).1 →
-            0 < K.1 → 2 ≤ K.1
+            0 < K.val → 2 ≤ K.val
     ) := by
   classical
   intro K hcurv hKpos
   by_contra hnot
-  have hone : K.1 = 1 := by omega
+  have hone : K.val = 1 := by omega
   simp [DiamondRecursiveQuadruple, hone] at hcurv
 
 private theorem hC0pos :
@@ -77,8 +77,8 @@ private theorem hC0pos :
       classical
       exact
         ∀ (K : DiamondParameter), (ProperBandQuadruple (DiamondRecursiveQuadruple K)) → (∀ (C0 :
-            BandCircle), (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ)) = C0.1.1) → (
-        0 < C0.1.1.1)) ) := by
+            BandCircle), (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ)) = C0.val.val) → (
+        0 < C0.val.val.1)) ) := by
   classical
   intro K hq C0 hC0
   let q := DiamondRecursiveQuadruple K
@@ -90,15 +90,15 @@ private theorem hrootCell :
       classical
       exact
         ∀ (K : DiamondParameter),
-          0 < K.1 → 2 ≤ K.1 → (⟨0, 0⟩ : GaussianInt) ∈ DiamondCellDomain K.1
+          0 < K.val → 2 ≤ K.val → (⟨0, 0⟩ : GaussianInt) ∈ DiamondCellDomain K.val
     ) := by
   classical
   intro K hKpos hk2
   simp only [DiamondCellDomain, Finset.mem_biUnion]
   refine ⟨0, by simp [hKpos], ?_⟩
-  have hr : Nat.min (0 + 1) (2 * K.1 - 0) = 1 := by
+  have hr : Nat.min (0 + 1) (2 * K.val - 0) = 1 := by
     simp only [Nat.zero_add, Nat.sub_zero]
-    exact Nat.min_eq_left (by omega : 1 ≤ 2 * K.1)
+    exact Nat.min_eq_left (by omega : 1 ≤ 2 * K.val)
   rw [hr]
   simp only [Finset.mem_image]
   refine ⟨1, by simp, ?_⟩
@@ -109,7 +109,7 @@ private theorem hT0ne :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (T0 : ProtoTile), ∀ (u : GaussianInt), (T0.cells =
-            (TileTranslation (DiamondTile K.1) u).cells) → (((DiamondTile K.1).cells.Nonempty) →
+            (TileTranslation (DiamondTile K.val) u).cells) → (((DiamondTile K.val).cells.Nonempty) →
             (T0.cells.Nonempty)) ) := by
   classical
   intro K T0 u huCell hrootNonempty
@@ -123,17 +123,17 @@ private theorem hT0cent :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (T0 : ProtoTile), ∀ (u : GaussianInt), (T0.cells =
-            (TileTranslation (DiamondTile K.1) u).cells) → ((T0.cells.Nonempty) → (TileCentroid
-            T0 = TileCentroid (DiamondTile K.1) + GaussianRealPoint u)) ) := by
+            (TileTranslation (DiamondTile K.val) u).cells) → ((T0.cells.Nonempty) → (TileCentroid
+            T0 = TileCentroid (DiamondTile K.val) + GaussianRealPoint u)) ) := by
   classical
   intro K T0 u huCell hT0ne
-  have htrne : (TileTranslation (DiamondTile K.1) u).cells.Nonempty := by
+  have htrne : (TileTranslation (DiamondTile K.val) u).cells.Nonempty := by
     rw [← huCell]
     exact hT0ne
-  have hc : TileCentroid T0 = TileCentroid (TileTranslation (DiamondTile K.1) u) := by
+  have hc : TileCentroid T0 = TileCentroid (TileTranslation (DiamondTile K.val) u) := by
     unfold TileCentroid
     rw [ite_eq_left hT0ne, ite_eq_left htrne, huCell]
-  rw [hc, (TileTranslationFormulas (DiamondTile K.1) u).2.2.2.2.1]
+  rw [hc, (TileTranslationFormulas (DiamondTile K.val) u).2.2.2.2.1]
   rfl
 
 private abbrev hT0'cent :=
@@ -145,16 +145,16 @@ private theorem hshift :
       exact
         ∀ (K : DiamondParameter), ∀ (T0 : ProtoTile), ∀ (T0' : ProtoTile), (BandVectors.1
             (DiamondRecursiveQuadruple K (3 : Fin (4 : ℕ))) (DiamondRecursiveQuadruple K (0 : Fin
-            (4 : ℕ))) = (⟨(0 : ℤ), -((2 : ℤ) * (↑K.1 : ℤ))⟩ : GaussianInt)) → ((TileCentroid T0'
+            (4 : ℕ))) = (⟨(0 : ℤ), -((2 : ℤ) * (↑K.val : ℤ))⟩ : GaussianInt)) → ((TileCentroid T0'
             - TileCentroid T0 = GaussianRealPoint (BandVectors.1 (DiamondRecursiveQuadruple K
             (Fin.succ (2 : Fin (3 : ℕ)))) (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ))))) → (∀
             (u : GaussianInt), ∀ (u' : GaussianInt), (TileCentroid T0 = TileCentroid (DiamondTile
-            K.1) + GaussianRealPoint u) → ((TileCentroid T0' = TileCentroid (DiamondTile K.1) +
-            GaussianRealPoint u') → (u' - u = (⟨0, -(2 * (K.1 : Int))⟩ : GaussianInt))))) ) := by
+            K.val) + GaussianRealPoint u) → ((TileCentroid T0' = TileCentroid (DiamondTile K.val) +
+            GaussianRealPoint u') → (u' - u = (⟨0, -(2 * (K.val : Int))⟩ : GaussianInt))))) ) := by
   classical
   intro K T0 T0' hv30 hcentroid u u' hT0cent hT0'cent
   have hv30' : BandVectors.1 (DiamondRecursiveQuadruple K (Fin.succ 2))
-      (DiamondRecursiveQuadruple K 0) = ⟨0, -(2 * (K.1 : Int))⟩ := by
+      (DiamondRecursiveQuadruple K 0) = ⟨0, -(2 * (K.val : Int))⟩ := by
     simpa using hv30
   have hh := hcentroid
   rw [hT0'cent, hT0cent, hv30'] at hh
@@ -165,7 +165,7 @@ private theorem hshift :
         Int.cast_neg, Int.cast_mul, Int.cast_ofNat, Int.cast_natCast] at h
     rw [← GaussianInt.intCast_re, ← GaussianInt.intCast_re] at h
     linarith
-  have hi' : (u'.im : ℝ) - u.im = -(2 * (K.1 : Int)) := by
+  have hi' : (u'.im : ℝ) - u.im = -(2 * (K.val : Int)) := by
     have h := congrArg Prod.snd hh
     simp only [GaussianRealPoint, Int.reduceNeg, GaussianInt.intCast_re,
         GaussianInt.intCast_im, add_sub_add_left_eq_sub, Prod.mk_sub_mk, Int.cast_zero,
@@ -176,8 +176,8 @@ private theorem hshift :
   have hr : (u' - u).re = 0 := by
     have h : u'.re - u.re = 0 := by exact_mod_cast hr'
     simpa [Zsqrtd.re_sub] using h
-  have hi : (u' - u).im = -(2 * (K.1 : Int)) := by
-    have h : u'.im - u.im = -(2 * (K.1 : Int)) := by exact_mod_cast hi'
+  have hi : (u' - u).im = -(2 * (K.val : Int)) := by
+    have h : u'.im - u.im = -(2 * (K.val : Int)) := by exact_mod_cast hi'
     simpa [Zsqrtd.im_sub] using h
   apply Zsqrtd.ext
   · exact hr
@@ -188,7 +188,8 @@ private theorem hshift' :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (u : GaussianInt), ∀ (u' : GaussianInt), (u' - u = (⟨0, -(2 *
-            (K.1 : Int))⟩ : GaussianInt)) → (u - u' = (⟨0, 2 * (K.1 : Int)⟩ : GaussianInt)) ) := by
+            (K.val : Int))⟩ : GaussianInt)) → (u - u' = (⟨0, 2 * (K.val : Int)⟩ :
+              GaussianInt)) ) := by
   classical
   intro K u u' hshift
   apply Zsqrtd.ext
@@ -230,20 +231,20 @@ private theorem hzLower :
       exact
         ∀ (K : DiamondParameter), ∀ (h0' : PartialOdometer), ∀ (x : GaussianInt), (x ∈
             h0'.domain) → (∀ (H : PartialOdometer), ∀ (u : GaussianInt), ∀ (u' : GaussianInt), (∀
-            (x : GaussianInt), x ∈ h0'.domain ↔ x - u' ∈ H.domain) → ((u - u' = (⟨0, 2 * (K.1 :
+            (x : GaussianInt), x ∈ h0'.domain ↔ x - u' ∈ H.domain) → ((u - u' = (⟨0, 2 * (K.val :
             Int)⟩ : GaussianInt)) → ((∀ (w : GaussianInt), w ∈ H.domain ↔ w ∈
             DiamondVertexDomains K false) → (
         let z := x - u
-        z + ⟨0, 2 * (K.1 : Int)⟩ ∈ DiamondVertexDomains K false)))) ) := by
+        z + ⟨0, 2 * (K.val : Int)⟩ ∈ DiamondVertexDomains K false)))) ) := by
   classical
   intro K h0' x hx0' H u u' hu'Dom hshift' Hmem z
   have hx := (hu'Dom x).mp hx0'
-  have heq : x - u' = z + ⟨0, 2 * (K.1 : Int)⟩ := by
+  have heq : x - u' = z + ⟨0, 2 * (K.val : Int)⟩ := by
     calc
       x - u' = (x - u) + (u - u') := by abel
-      _ = z + ⟨0, 2 * (K.1 : Int)⟩ := by rw [hshift']
+      _ = z + ⟨0, 2 * (K.val : Int)⟩ := by rw [hshift']
   rw [heq] at hx
-  exact (Hmem (z + ⟨0, 2 * (K.1 : Int)⟩)).mp (by simpa using hx)
+  exact (Hmem (z + ⟨0, 2 * (K.val : Int)⟩)).mp (by simpa using hx)
 
 private theorem overlap :
     (by
@@ -251,22 +252,22 @@ private theorem overlap :
       exact
         ∀ (K : DiamondParameter),
           ∀ (x : GaussianInt),
-            2 ≤ K.1 →
+            2 ≤ K.val →
               ∀ (u : GaussianInt),
                 let z := x - u
                 z ∈ DiamondVertexDomains K false →
-                  z + ⟨0, 2 * (K.1 : Int)⟩ ∈ DiamondVertexDomains K false →
+                  z + ⟨0, 2 * (K.val : Int)⟩ ∈ DiamondVertexDomains K false →
                     z.im = 0 ∧ Int.natAbs z.re ≤ 1
     ) := by
   classical
   intro K x hk2 u z hzUpper hzLower
   change max (Int.natAbs z.re)
-    (max (Int.natAbs (z.im - (K.1 : Int)))
-      (Int.natAbs z.re + Int.natAbs (z.im - (K.1 : Int)) - 1)) ≤ K.1 at hzUpper
+    (max (Int.natAbs (z.im - (K.val : Int)))
+      (Int.natAbs z.re + Int.natAbs (z.im - (K.val : Int)) - 1)) ≤ K.val at hzUpper
   change max (Int.natAbs (z.re + 0))
-    (max (Int.natAbs (z.im + 2 * (K.1 : Int) - (K.1 : Int)))
+    (max (Int.natAbs (z.im + 2 * (K.val : Int) - (K.val : Int)))
       (Int.natAbs (z.re + 0) +
-        Int.natAbs (z.im + 2 * (K.1 : Int) - (K.1 : Int)) - 1)) ≤ K.1 at hzLower
+        Int.natAbs (z.im + 2 * (K.val : Int) - (K.val : Int)) - 1)) ≤ K.val at hzLower
   simp only [max_le_iff, add_zero] at hzUpper hzLower
   omega
 
@@ -280,10 +281,10 @@ private theorem hwest :
             ℤ)⟩ : GaussianInt) → y ∈ h0.domain ∨ y ∈ h0'.domain) → (∀ (H : PartialOdometer), ∀ (u
             : GaussianInt), (∀ (x : GaussianInt), x ∈ h0.domain ↔ x - u ∈ H.domain) → (∀ (u' :
             GaussianInt), (∀ (x : GaussianInt), x ∈ h0'.domain ↔ x - u' ∈ H.domain) → ((u - u' =
-            (⟨0, 2 * (K.1 : Int)⟩ : GaussianInt)) → ((∀ (w : GaussianInt), w ∈ H.domain ↔ w ∈
+            (⟨0, 2 * (K.val : Int)⟩ : GaussianInt)) → ((∀ (w : GaussianInt), w ∈ H.domain ↔ w ∈
             DiamondVertexDomains K false) → (
         let z := x - u
-        z - 1 ∈ DiamondVertexDomains K false ∨ z - 1 + ⟨0, 2 * (K.1 : Int)⟩ ∈
+        z - 1 ∈ DiamondVertexDomains K false ∨ z - 1 + ⟨0, 2 * (K.val : Int)⟩ ∈
             DiamondVertexDomains K false))))) ) := by
   classical
   intro K h0 h0' x hstar H u huDom u' hu'Dom hshift' Hmem z
@@ -295,12 +296,12 @@ private theorem hwest :
       (Hmem (x - 1 - u)).mp (by simpa using this)
   · right
     have := (hu'Dom (x - 1)).mp hs
-    have heq : (x - 1) - u' = (z - 1) + ⟨0, 2 * (K.1 : Int)⟩ := by
+    have heq : (x - 1) - u' = (z - 1) + ⟨0, 2 * (K.val : Int)⟩ := by
       calc
         (x - 1) - u' = (x - u) - 1 + (u - u') := by abel
-        _ = (z - 1) + ⟨0, 2 * (K.1 : Int)⟩ := by rw [hshift']
+        _ = (z - 1) + ⟨0, 2 * (K.val : Int)⟩ := by rw [hshift']
     rw [heq] at this
-    exact (Hmem (z - 1 + ⟨0, 2 * (K.1 : Int)⟩)).mp (by simpa using this)
+    exact (Hmem (z - 1 + ⟨0, 2 * (K.val : Int)⟩)).mp (by simpa using this)
 
 private theorem heast :
     (by
@@ -312,10 +313,10 @@ private theorem heast :
             ℤ)⟩ : GaussianInt) → y ∈ h0.domain ∨ y ∈ h0'.domain) → (∀ (H : PartialOdometer), ∀ (u
             : GaussianInt), (∀ (x : GaussianInt), x ∈ h0.domain ↔ x - u ∈ H.domain) → (∀ (u' :
             GaussianInt), (∀ (x : GaussianInt), x ∈ h0'.domain ↔ x - u' ∈ H.domain) → ((u - u' =
-            (⟨0, 2 * (K.1 : Int)⟩ : GaussianInt)) → ((∀ (w : GaussianInt), w ∈ H.domain ↔ w ∈
+            (⟨0, 2 * (K.val : Int)⟩ : GaussianInt)) → ((∀ (w : GaussianInt), w ∈ H.domain ↔ w ∈
             DiamondVertexDomains K false) → (
         let z := x - u
-        z + 1 ∈ DiamondVertexDomains K false ∨ z + 1 + ⟨0, 2 * (K.1 : Int)⟩ ∈
+        z + 1 ∈ DiamondVertexDomains K false ∨ z + 1 + ⟨0, 2 * (K.val : Int)⟩ ∈
             DiamondVertexDomains K false))))) ) := by
   classical
   intro K h0 h0' x hstar H u huDom u' hu'Dom hshift' Hmem z
@@ -327,12 +328,12 @@ private theorem heast :
       (Hmem (x + 1 - u)).mp (by simpa using this)
   · right
     have := (hu'Dom (x + 1)).mp hs
-    have heq : (x + 1) - u' = (z + 1) + ⟨0, 2 * (K.1 : Int)⟩ := by
+    have heq : (x + 1) - u' = (z + 1) + ⟨0, 2 * (K.val : Int)⟩ := by
       calc
         (x + 1) - u' = (x - u) + 1 + (u - u') := by abel
-        _ = (z + 1) + ⟨0, 2 * (K.1 : Int)⟩ := by rw [hshift']
+        _ = (z + 1) + ⟨0, 2 * (K.val : Int)⟩ := by rw [hshift']
     rw [heq] at this
-    exact (Hmem (z + 1 + ⟨0, 2 * (K.1 : Int)⟩)).mp (by simpa using this)
+    exact (Hmem (z + 1 + ⟨0, 2 * (K.val : Int)⟩)).mp (by simpa using this)
 
 private theorem hzzero :
     (by
@@ -340,14 +341,14 @@ private theorem hzzero :
       exact
         ∀ (K : DiamondParameter),
           ∀ (x : GaussianInt),
-            2 ≤ K.1 →
+            2 ≤ K.val →
               ∀ (u : GaussianInt),
                 let z := x - u
                 z.im = 0 ∧ Int.natAbs z.re ≤ 1 →
                   z - 1 ∈ DiamondVertexDomains K false ∨
-                      z - 1 + ⟨0, 2 * (K.1 : Int)⟩ ∈ DiamondVertexDomains K false →
+                      z - 1 + ⟨0, 2 * (K.val : Int)⟩ ∈ DiamondVertexDomains K false →
                     z + 1 ∈ DiamondVertexDomains K false ∨
-                        z + 1 + ⟨0, 2 * (K.1 : Int)⟩ ∈ DiamondVertexDomains K false →
+                        z + 1 + ⟨0, 2 * (K.val : Int)⟩ ∈ DiamondVertexDomains K false →
                       z = 0
     )
             := by
@@ -355,10 +356,10 @@ private theorem hzzero :
   intro K x hk2 u z overlap hwest heast
   obtain ⟨hy, hx⟩ := overlap
   let bound (w : GaussianInt) : Prop := max (Int.natAbs w.re)
-    (max (Int.natAbs (w.im - (K.1 : Int)))
-      (Int.natAbs w.re + Int.natAbs (w.im - (K.1 : Int)) - 1)) ≤ K.1
-  change bound (z - 1) ∨ bound (z - 1 + ⟨0, 2 * (K.1 : Int)⟩) at hwest
-  change bound (z + 1) ∨ bound (z + 1 + ⟨0, 2 * (K.1 : Int)⟩) at heast
+    (max (Int.natAbs (w.im - (K.val : Int)))
+      (Int.natAbs w.re + Int.natAbs (w.im - (K.val : Int)) - 1)) ≤ K.val
+  change bound (z - 1) ∨ bound (z - 1 + ⟨0, 2 * (K.val : Int)⟩) at hwest
+  change bound (z + 1) ∨ bound (z + 1 + ⟨0, 2 * (K.val : Int)⟩) at heast
   simp only [bound, max_le_iff, Zsqrtd.re_sub, Zsqrtd.im_sub,
     Zsqrtd.re_add, Zsqrtd.im_add, Zsqrtd.re_one, Zsqrtd.im_one,
     add_zero, sub_zero, hy] at hwest heast
@@ -385,11 +386,11 @@ private theorem hroot :
       exact
         ∀ (K : DiamondParameter),
         let q := DiamondRecursiveQuadruple K
-        (2 ≤ K.1) → (1 < (q 0).1) ) := by
+        (2 ≤ K.val) → (1 < (q 0).1) ) := by
   classical
   intro K q hk2
-  have hn : (1 : ℕ) < 2 * K.1 * (K.1 + 1) := by nlinarith [hk2]
-  change (1 : ℤ) < (2 * K.1 * (K.1 + 1) : ℕ)
+  have hn : (1 : ℕ) < 2 * K.val * (K.val + 1) := by nlinarith [hk2]
+  change (1 : ℤ) < (2 * K.val * (K.val + 1) : ℕ)
   exact_mod_cast hn
 
 private theorem hATU :
@@ -397,10 +398,10 @@ private theorem hATU :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (C0 : BandCircle), ∀ (Ci : BandCircle),
-            (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ)) = C0.1.1) → (∀ (T0 : ProtoTile),
+            (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ)) = C0.val.val) → (∀ (T0 : ProtoTile),
         let q := DiamondRecursiveQuadruple K
         (ProperBandQuadruple q) → ((DiamondRecursiveQuadruple K (Fin.succ (2 : Fin (3 : ℕ))) =
-            Ci.1.1) → (∀ (S : Fin (3 : ℕ) → Bool → ProtoTile), ∀ (gS : Fin (3 : ℕ) → Bool →
+            Ci.val.val) → (∀ (S : Fin (3 : ℕ) → Bool → ProtoTile), ∀ (gS : Fin (3 : ℕ) → Bool →
             PartialOdometer), (BandPrototile (q (0 : Fin (4 : ℕ))) T0) → ((∀ (i : Fin (3 : ℕ)), ∀
             (s : Bool), TileOdometer (q i.succ) (S i s) (gS i s)) → ((∀ (i : Fin (3 : ℕ)), ∀ (s :
             Bool), FootprintVertices (S i s) ⊆ FootprintVertices T0) → ((∀ (i : Fin (3 : ℕ)), ∀
@@ -411,7 +412,7 @@ private theorem hATU :
             (GaussianRealPoint (BandVectors.1 (q (i + (2 : Fin (3 : ℕ))).succ) (q (i + (1 : Fin
             (3 : ℕ))).succ))).1))) → (
         let U := S 2 false
-        AncestorTile Ci.1.1 C0.1.1 U T0))))))) ) := by
+        AncestorTile Ci.val.val C0.val.val U T0))))))) ) := by
   classical
   intro K C0 Ci hC0 T0 q hqD hCi S gS hband0 hsub0 hfoot0 hcent0 U
   unfold AncestorTile
@@ -429,10 +430,10 @@ private theorem hATV :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (C0 : BandCircle), ∀ (Ci : BandCircle),
-            (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ)) = C0.1.1) → (∀ (T0' : ProtoTile),
+            (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ)) = C0.val.val) → (∀ (T0' : ProtoTile),
         let q := DiamondRecursiveQuadruple K
         (ProperBandQuadruple q) → ((DiamondRecursiveQuadruple K (Fin.succ (2 : Fin (3 : ℕ))) =
-            Ci.1.1) → (∀ (S' : Fin (3 : ℕ) → Bool → ProtoTile), ∀ (gS' : Fin (3 : ℕ) → Bool →
+            Ci.val.val) → (∀ (S' : Fin (3 : ℕ) → Bool → ProtoTile), ∀ (gS' : Fin (3 : ℕ) → Bool →
             PartialOdometer), (BandPrototile (q (0 : Fin (4 : ℕ))) T0') → ((∀ (i : Fin (3 : ℕ)),
             ∀ (s : Bool), TileOdometer (q i.succ) (S' i s) (gS' i s)) → ((∀ (i : Fin (3 : ℕ)), ∀
             (s : Bool), FootprintVertices (S' i s) ⊆ FootprintVertices T0') → ((∀ (i : Fin (3 :
@@ -443,7 +444,7 @@ private theorem hATV :
             (GaussianRealPoint (BandVectors.1 (q (i + (2 : Fin (3 : ℕ))).succ) (q (i + (1 : Fin
             (3 : ℕ))).succ))).1))) → (
         let V := S' 2 true
-        AncestorTile Ci.1.1 C0.1.1 V T0'))))))) ) := by
+        AncestorTile Ci.val.val C0.val.val V T0'))))))) ) := by
   classical
   intro K C0 Ci hC0 T0' q hqD hCi S' gS' hband0' hsub0' hfoot0' hcent0' V
   unfold AncestorTile
@@ -461,22 +462,25 @@ private theorem hAncU :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (C0 : BandCircle), ∀ (Ci : BandCircle),
-            (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ)) = C0.1.1) → (∀ (T0 : ProtoTile), ∀ (h0
-            : PartialOdometer), (TileOdometer C0.1.1 T0 h0) → (
+            (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ)) = C0.val.val)
+              → (∀ (T0 : ProtoTile), ∀ (h0
+            : PartialOdometer), (TileOdometer C0.val.val T0 h0) → (
         let q := DiamondRecursiveQuadruple K
-        (DiamondRecursiveQuadruple K (Fin.succ (2 : Fin (3 : ℕ))) = Ci.1.1) → (∀ (S : Fin (3 : ℕ)
+        (DiamondRecursiveQuadruple K (Fin.succ (2 : Fin (3 : ℕ))) = Ci.val.val)
+          → (∀ (S : Fin (3 : ℕ)
             → Bool → ProtoTile), ∀ (gS : Fin (3 : ℕ) → Bool → PartialOdometer), (∀ (i : Fin (3 :
             ℕ)), ∀ (s : Bool), TileOdometer (q i.succ) (S i s) (gS i s)) → ((∀ (x : GaussianInt),
             x ∈ h0.domain ↔ ∃ (i : Fin (3 : ℕ)) (s : Bool), x ∈ (gS i s).domain) → ((∀ (i : Fin
             (3 : ℕ)), ∀ (s : Bool), ∀ x ∈ (gS i s).domain, h0.value x = (gS i s).value x) → (
         let U := S 2 false
         let g := gS 2 false
-        (0 < Ci.1.1.1) → ((AncestorTile Ci.1.1 C0.1.1 U T0) → (AncestorOdometer Ci.1.1 C0.1.1 U
+        (0 < Ci.val.val.1) → ((AncestorTile Ci.val.val C0.val.val U T0)
+          → (AncestorOdometer Ci.val.val C0.val.val U
             T0 g h0)))))))) ) := by
   classical
   intro K C0 Ci hC0 T0 h0 hO0 q hCi S gS hsub0 hdom0 hvalue0 U g hCiPos hATU
   refine ⟨by simpa only [← hC0] using hO0, hATU, ?_, ?_, ?_⟩
-  · exact PositiveCurvatureTileOdometerDomain Ci.1.1 U g hCiPos
+  · exact PositiveCurvatureTileOdometerDomain Ci.val.val U g hCiPos
       (by simpa only [← hCi] using hsub0 2 false)
   · intro y hy
     exact (hdom0 y).mpr ⟨2, false, hy⟩
@@ -488,10 +492,10 @@ private theorem hAncV :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (C0 : BandCircle), ∀ (Ci : BandCircle),
-            (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ)) = C0.1.1) → (∀ (T0' : ProtoTile), ∀
-            (h0' : PartialOdometer), (TileOdometer C0.1.1 T0' h0') → (
+            (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ)) = C0.val.val) → (∀ (T0' : ProtoTile), ∀
+            (h0' : PartialOdometer), (TileOdometer C0.val.val T0' h0') → (
         let q := DiamondRecursiveQuadruple K
-        (DiamondRecursiveQuadruple K (Fin.succ (2 : Fin (3 : ℕ))) = Ci.1.1) → (∀ (S' : Fin (3 :
+        (DiamondRecursiveQuadruple K (Fin.succ (2 : Fin (3 : ℕ))) = Ci.val.val) → (∀ (S' : Fin (3 :
             ℕ) → Bool → ProtoTile), ∀ (gS' : Fin (3 : ℕ) → Bool → PartialOdometer), (∀ (i : Fin
             (3 : ℕ)), ∀ (s : Bool), TileOdometer (q i.succ) (S' i s) (gS' i s)) → ((∀ (x :
             GaussianInt), x ∈ h0'.domain ↔ ∃ (i : Fin (3 : ℕ)) (s : Bool), x ∈ (gS' i s).domain)
@@ -499,12 +503,13 @@ private theorem hAncV :
             s).value x) → (
         let V := S' 2 true
         let k := gS' 2 true
-        (0 < Ci.1.1.1) → ((AncestorTile Ci.1.1 C0.1.1 V T0') → (AncestorOdometer Ci.1.1 C0.1.1 V
+        (0 < Ci.val.val.1) → ((AncestorTile Ci.val.val C0.val.val V T0')
+          → (AncestorOdometer Ci.val.val C0.val.val V
             T0' k h0')))))))) ) := by
   classical
   intro K C0 Ci hC0 T0' h0' hO0' q hCi S' gS' hsub0' hdom0' hvalue0' V k hCiPos hATV
   refine ⟨by simpa only [← hC0] using hO0', hATV, ?_, ?_, ?_⟩
-  · exact PositiveCurvatureTileOdometerDomain Ci.1.1 V k hCiPos
+  · exact PositiveCurvatureTileOdometerDomain Ci.val.val V k hCiPos
       (by simpa only [← hCi] using hsub0' 2 true)
   · intro y hy
     exact (hdom0' y).mpr ⟨2, true, hy⟩
@@ -517,7 +522,7 @@ private theorem hUcent :
       exact
         ∀ (K : DiamondParameter), ∀ (T0 : ProtoTile),
         let q := DiamondRecursiveQuadruple K
-        ∀ (u : GaussianInt), (TileCentroid T0 = TileCentroid (DiamondTile K.1) +
+        ∀ (u : GaussianInt), (TileCentroid T0 = TileCentroid (DiamondTile K.val) +
             GaussianRealPoint u) → (∀ (S : Fin (3 : ℕ) → Bool → ProtoTile), (∀ (i : Fin (3 : ℕ)),
             ∀ (s : Bool), TileCentroid (S i s) - TileCentroid T0 = (if s = true then (1 : ℝ) else
             (-1 : ℝ)) • (1 / 2 : ℝ) • (GaussianRealPoint (BandVectors.1 (q (i + (2 : Fin (3 :
@@ -527,7 +532,7 @@ private theorem hUcent :
             (3 : ℕ))).succ))).1))) → (
         let U := S 2 false
         ∀ (Sc : Fin (3 : ℕ) → Bool → ProtoTile), (∀ (i : Fin (3 : ℕ)), ∀ (s : Bool),
-            BandSubtileOccurrence (DiamondRecursiveQuadruple K) (DiamondTile K.1) i s (Sc i s)) →
+            BandSubtileOccurrence (DiamondRecursiveQuadruple K) (DiamondTile K.val) i s (Sc i s)) →
             (TileCentroid U = TileCentroid (TileTranslation (Sc 2 false) u)))) ) := by
   classical
   intro K T0 q u hT0cent S hcent0 U Sc hOcc
@@ -535,12 +540,12 @@ private theorem hUcent :
   have hb := (hOcc 2 false).2.2
   have ht := (TileTranslationFormulas (Sc 2 false) u).2.2.2.2.1
   have hdelta : TileCentroid U - TileCentroid T0 =
-      TileCentroid (Sc 2 false) - TileCentroid (DiamondTile K.1) := by
+      TileCentroid (Sc 2 false) - TileCentroid (DiamondTile K.val) := by
     rw [ha, hb]
   calc
     TileCentroid U = (TileCentroid U - TileCentroid T0) + TileCentroid T0 := by abel
-    _ = (TileCentroid (Sc 2 false) - TileCentroid (DiamondTile K.1)) +
-          (TileCentroid (DiamondTile K.1) + GaussianRealPoint u) := by
+    _ = (TileCentroid (Sc 2 false) - TileCentroid (DiamondTile K.val)) +
+          (TileCentroid (DiamondTile K.val) + GaussianRealPoint u) := by
             rw [hdelta, hT0cent]
     _ = TileCentroid (TileTranslation (Sc 2 false) u) := by
           rw [ht]
@@ -552,7 +557,7 @@ private theorem hVcent :
       exact
         ∀ (K : DiamondParameter), ∀ (T0' : ProtoTile),
         let q := DiamondRecursiveQuadruple K
-        ∀ (u' : GaussianInt), (TileCentroid T0' = TileCentroid (DiamondTile K.1) +
+        ∀ (u' : GaussianInt), (TileCentroid T0' = TileCentroid (DiamondTile K.val) +
             GaussianRealPoint u') → (∀ (S' : Fin (3 : ℕ) → Bool → ProtoTile), (∀ (i : Fin (3 :
             ℕ)), ∀ (s : Bool), TileCentroid (S' i s) - TileCentroid T0' = (if s = true then (1 :
             ℝ) else (-1 : ℝ)) • (1 / 2 : ℝ) • (GaussianRealPoint (BandVectors.1 (q (i + (2 : Fin
@@ -562,7 +567,7 @@ private theorem hVcent :
             (3 : ℕ))).succ))).1))) → (
         let V := S' 2 true
         ∀ (Sc : Fin (3 : ℕ) → Bool → ProtoTile), (∀ (i : Fin (3 : ℕ)), ∀ (s : Bool),
-            BandSubtileOccurrence (DiamondRecursiveQuadruple K) (DiamondTile K.1) i s (Sc i s)) →
+            BandSubtileOccurrence (DiamondRecursiveQuadruple K) (DiamondTile K.val) i s (Sc i s)) →
             (TileCentroid V = TileCentroid (TileTranslation (Sc 2 true) u')))) ) := by
   classical
   intro K T0' q u' hT0'cent S' hcent0' V Sc hOcc
@@ -570,12 +575,12 @@ private theorem hVcent :
   have hb := (hOcc 2 true).2.2
   have ht := (TileTranslationFormulas (Sc 2 true) u').2.2.2.2.1
   have hdelta : TileCentroid V - TileCentroid T0' =
-      TileCentroid (Sc 2 true) - TileCentroid (DiamondTile K.1) := by
+      TileCentroid (Sc 2 true) - TileCentroid (DiamondTile K.val) := by
     rw [ha, hb]
   calc
     TileCentroid V = (TileCentroid V - TileCentroid T0') + TileCentroid T0' := by abel
-    _ = (TileCentroid (Sc 2 true) - TileCentroid (DiamondTile K.1)) +
-          (TileCentroid (DiamondTile K.1) + GaussianRealPoint u') := by
+    _ = (TileCentroid (Sc 2 true) - TileCentroid (DiamondTile K.val)) +
+          (TileCentroid (DiamondTile K.val) + GaussianRealPoint u') := by
             rw [hdelta, hT0'cent]
     _ = TileCentroid (TileTranslation (Sc 2 true) u') := by
           rw [ht]
@@ -592,7 +597,7 @@ private theorem hUcells :
             (gS i s)) → (
         let U := S 2 false
         ∀ (Sc : Fin (3 : ℕ) → Bool → ProtoTile), (∀ (i : Fin (3 : ℕ)), ∀ (s : Bool),
-            BandSubtileOccurrence (DiamondRecursiveQuadruple K) (DiamondTile K.1) i s (Sc i s)) →
+            BandSubtileOccurrence (DiamondRecursiveQuadruple K) (DiamondTile K.val) i s (Sc i s)) →
             ((TileCentroid U = TileCentroid (TileTranslation (Sc 2 false) u)) → (U.cells =
             (TileTranslation (Sc 2 false) u).cells))) ) := by
   classical
@@ -613,7 +618,7 @@ private theorem hVcells :
             (S' i s) (gS' i s)) → (
         let V := S' 2 true
         ∀ (Sc : Fin (3 : ℕ) → Bool → ProtoTile), (∀ (i : Fin (3 : ℕ)), ∀ (s : Bool),
-            BandSubtileOccurrence (DiamondRecursiveQuadruple K) (DiamondTile K.1) i s (Sc i s)) →
+            BandSubtileOccurrence (DiamondRecursiveQuadruple K) (DiamondTile K.val) i s (Sc i s)) →
             ((TileCentroid V = TileCentroid (TileTranslation (Sc 2 true) u')) → (V.cells =
             (TileTranslation (Sc 2 true) u').cells))) ) := by
   classical
@@ -628,14 +633,14 @@ private theorem hmcast :
       classical
       exact
         ∀ (K : DiamondParameter),
-          2 ≤ K.1 →
-            let m := K.1 - 1
-            (m : Int) = (K.1 : Int) - 1
+          2 ≤ K.val →
+            let m := K.val - 1
+            (m : Int) = (K.val : Int) - 1
     ) := by
   classical
   intro K hk2 m
   dsimp [m]
-  have hk : 1 ≤ K.1 := by omega
+  have hk : 1 ≤ K.val := by omega
   simp [hk]
 
 private theorem hcell0 :
@@ -643,7 +648,7 @@ private theorem hcell0 :
       classical
       exact
         ∀ (K : DiamondParameter),
-          let m := K.1 - 1
+          let m := K.val - 1
           0 < m → (0 : GaussianInt) ∈ DiamondCellDomain m
     ) := by
   classical
@@ -662,7 +667,7 @@ private theorem hrow :
       classical
       exact
         ∀ (K : DiamondParameter),
-          let m := K.1 - 1
+          let m := K.val - 1
           0 < m → ((2 * m - 1 : Nat) : Int) = 2 * (m : Int) - 1
     ) := by
   classical
@@ -676,7 +681,7 @@ private theorem htop :
       classical
       exact
         ∀ (K : DiamondParameter),
-          let m := K.1 - 1
+          let m := K.val - 1
           0 < m →
             ((2 * m - 1 : Nat) : Int) = 2 * (m : Int) - 1 →
               (⟨-1, 2 * (m : Int) - 1⟩ : GaussianInt) ∈ DiamondCellDomain m
@@ -703,7 +708,7 @@ private theorem hbaseFoot :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let m := K.1 - 1
+        let m := K.val - 1
         ∀ (w : GaussianInt), (w ∈ (DiamondTile m).cells) → (w ∈ FootprintVertices (DiamondTile m)
             ∧ w + 1 ∈ FootprintVertices (DiamondTile m) ∧ w + ⟨0, 1⟩ ∈ FootprintVertices
             (DiamondTile m) ∧ w + 1 + ⟨0, 1⟩ ∈ FootprintVertices (DiamondTile m)) ) := by
@@ -723,9 +728,9 @@ private theorem hVcells' :
         ∀ (K : DiamondParameter), ∀ (u' : GaussianInt), ∀ (S' : Fin (3 : ℕ) → Bool → ProtoTile),
         let V := S' 2 true
         ∀ (Sc : Fin (3 : ℕ) → Bool → ProtoTile), (Sc (2 : Fin (3 : ℕ)) true = TileTranslation
-            (DiamondTile (K.1 - (1 : ℕ))) (⟨(0 : ℤ), (2 : ℤ)⟩ : GaussianInt)) → ((V.cells =
+            (DiamondTile (K.val - (1 : ℕ))) (⟨(0 : ℤ), (2 : ℤ)⟩ : GaussianInt)) → ((V.cells =
             (TileTranslation (Sc 2 true) u').cells) → (
-        let m := K.1 - 1
+        let m := K.val - 1
         V.cells = (TileTranslation (TileTranslation (DiamondTile m) ⟨0, 2⟩) u').cells)) ) := by
   classical
   intro K u' S' V Sc h2t hVcells m
@@ -737,7 +742,7 @@ private theorem hUn :
       exact
         ∀ (K : DiamondParameter), ∀ (u : GaussianInt), ∀ (S : Fin (3 : ℕ) → Bool → ProtoTile),
         let U := S 2 false
-        let m := K.1 - 1
+        let m := K.val - 1
         ((0 : GaussianInt) ∈ DiamondCellDomain m) → ((U.cells = (TileTranslation (DiamondTile m)
             u).cells) → (U.cells.Nonempty)) ) := by
   classical
@@ -751,7 +756,7 @@ private theorem hUFoot :
       exact
         ∀ (K : DiamondParameter), ∀ (u : GaussianInt), ∀ (S : Fin (3 : ℕ) → Bool → ProtoTile),
         let U := S 2 false
-        let m := K.1 - 1
+        let m := K.val - 1
         (U.cells = (TileTranslation (DiamondTile m) u).cells) → ((U.cells.Nonempty) →
             (((TileTranslation (DiamondTile m) u).cells.Nonempty) → (FootprintVertices U =
             FootprintVertices (TileTranslation (DiamondTile m) u)))) ) := by
@@ -766,7 +771,7 @@ private theorem hVn :
       exact
         ∀ (K : DiamondParameter), ∀ (u' : GaussianInt), ∀ (S' : Fin (3 : ℕ) → Bool → ProtoTile),
         let V := S' 2 true
-        let m := K.1 - 1
+        let m := K.val - 1
         ((⟨-1, 2 * (m : Int) - 1⟩ : GaussianInt) ∈ DiamondCellDomain m) → ((V.cells =
             (TileTranslation (TileTranslation (DiamondTile m) ⟨0, 2⟩) u').cells) →
             (V.cells.Nonempty)) ) := by
@@ -782,7 +787,7 @@ private theorem hCn' :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (u' : GaussianInt),
-        let m := K.1 - 1
+        let m := K.val - 1
         ((⟨-1, 2 * (m : Int) - 1⟩ : GaussianInt) ∈ DiamondCellDomain m) → ((TileTranslation
             (TileTranslation (DiamondTile m) ⟨0, 2⟩) u').cells.Nonempty) ) := by
   classical
@@ -797,7 +802,7 @@ private theorem hVFoot :
       exact
         ∀ (K : DiamondParameter), ∀ (u' : GaussianInt), ∀ (S' : Fin (3 : ℕ) → Bool → ProtoTile),
         let V := S' 2 true
-        let m := K.1 - 1
+        let m := K.val - 1
         (V.cells = (TileTranslation (TileTranslation (DiamondTile m) ⟨0, 2⟩) u').cells) →
             ((V.cells.Nonempty) → (((TileTranslation (TileTranslation (DiamondTile m) ⟨0, 2⟩)
             u').cells.Nonempty) → (FootprintVertices V = FootprintVertices (TileTranslation
@@ -812,7 +817,7 @@ private theorem hu' :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (u : GaussianInt), ∀ (u' : GaussianInt), (u' - u = (⟨0, -(2 *
-            (K.1 : Int))⟩ : GaussianInt)) → (u' = u + ⟨0, -(2 * (K.1 : Int))⟩) ) := by
+            (K.val : Int))⟩ : GaussianInt)) → (u' = u + ⟨0, -(2 * (K.val : Int))⟩) ) := by
   classical
   intro K u u' hshift
   have hh := congrArg (fun w : GaussianInt => w + u) hshift
@@ -823,7 +828,7 @@ private theorem hUpperC :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (u : GaussianInt),
-        let m := K.1 - 1
+        let m := K.val - 1
         ((0 : GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (0 : GaussianInt) + (1 :
             GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (0 : GaussianInt) + (⟨(0 : ℤ), (1
             : ℤ)⟩ : GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (0 : GaussianInt) + (1 :
@@ -839,7 +844,7 @@ private theorem hUpperE :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (u : GaussianInt),
-        let m := K.1 - 1
+        let m := K.val - 1
         ((0 : GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (0 : GaussianInt) + (1 :
             GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (0 : GaussianInt) + (⟨(0 : ℤ), (1
             : ℤ)⟩ : GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (0 : GaussianInt) + (1 :
@@ -855,7 +860,7 @@ private theorem hUpperN :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (u : GaussianInt),
-        let m := K.1 - 1
+        let m := K.val - 1
         ((0 : GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (0 : GaussianInt) + (1 :
             GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (0 : GaussianInt) + (⟨(0 : ℤ), (1
             : ℤ)⟩ : GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (0 : GaussianInt) + (1 :
@@ -871,14 +876,14 @@ private theorem hLowerC :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (u : GaussianInt), ∀ (u' : GaussianInt),
-        let m := K.1 - 1
-        ((m : Int) = (K.1 : Int) - 1) → (((⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) - (1 : ℤ)⟩ :
+        let m := K.val - 1
+        ((m : Int) = (K.val : Int) - 1) → (((⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) - (1 : ℤ)⟩ :
             GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) -
             (1 : ℤ)⟩ : GaussianInt) + (1 : GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧
             (⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) - (1 : ℤ)⟩ : GaussianInt) + (⟨(0 : ℤ), (1 : ℤ)⟩ :
             GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) -
             (1 : ℤ)⟩ : GaussianInt) + (1 : GaussianInt) + (⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt) ∈
-            FootprintVertices (DiamondTile m)) → ((u' = u + ⟨0, -(2 * (K.1 : Int))⟩) → (u ∈
+            FootprintVertices (DiamondTile m)) → ((u' = u + ⟨0, -(2 * (K.val : Int))⟩) → (u ∈
             FootprintVertices (TileTranslation (TileTranslation (DiamondTile m) ⟨0, 2⟩) u')))) )
             := by
   classical
@@ -899,14 +904,14 @@ private theorem hLowerW :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (u : GaussianInt), ∀ (u' : GaussianInt),
-        let m := K.1 - 1
-        ((m : Int) = (K.1 : Int) - 1) → (((⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) - (1 : ℤ)⟩ :
+        let m := K.val - 1
+        ((m : Int) = (K.val : Int) - 1) → (((⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) - (1 : ℤ)⟩ :
             GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) -
             (1 : ℤ)⟩ : GaussianInt) + (1 : GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧
             (⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) - (1 : ℤ)⟩ : GaussianInt) + (⟨(0 : ℤ), (1 : ℤ)⟩ :
             GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) -
             (1 : ℤ)⟩ : GaussianInt) + (1 : GaussianInt) + (⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt) ∈
-            FootprintVertices (DiamondTile m)) → ((u' = u + ⟨0, -(2 * (K.1 : Int))⟩) → (u - 1 ∈
+            FootprintVertices (DiamondTile m)) → ((u' = u + ⟨0, -(2 * (K.val : Int))⟩) → (u - 1 ∈
             FootprintVertices (TileTranslation (TileTranslation (DiamondTile m) ⟨0, 2⟩) u')))) )
             := by
   classical
@@ -927,14 +932,14 @@ private theorem hLowerS :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (u : GaussianInt), ∀ (u' : GaussianInt),
-        let m := K.1 - 1
-        ((m : Int) = (K.1 : Int) - 1) → (((⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) - (1 : ℤ)⟩ :
+        let m := K.val - 1
+        ((m : Int) = (K.val : Int) - 1) → (((⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) - (1 : ℤ)⟩ :
             GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) -
             (1 : ℤ)⟩ : GaussianInt) + (1 : GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧
             (⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) - (1 : ℤ)⟩ : GaussianInt) + (⟨(0 : ℤ), (1 : ℤ)⟩ :
             GaussianInt) ∈ FootprintVertices (DiamondTile m) ∧ (⟨(-1 : ℤ), (2 : ℤ) * (↑m : ℤ) -
             (1 : ℤ)⟩ : GaussianInt) + (1 : GaussianInt) + (⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt) ∈
-            FootprintVertices (DiamondTile m)) → ((u' = u + ⟨0, -(2 * (K.1 : Int))⟩) → (u - ⟨0,
+            FootprintVertices (DiamondTile m)) → ((u' = u + ⟨0, -(2 * (K.val : Int))⟩) → (u - ⟨0,
             1⟩ ∈ FootprintVertices (TileTranslation (TileTranslation (DiamondTile m) ⟨0, 2⟩)
             u')))) ) := by
   classical
@@ -958,7 +963,7 @@ private theorem hxu :
             (3 : ℕ) → Bool → ProtoTile), ∀ (gS : Fin (3 : ℕ) → Bool → PartialOdometer),
         let U := S 2 false
         let g := gS 2 false
-        let m := K.1 - 1
+        let m := K.val - 1
         (FootprintVertices U = FootprintVertices (TileTranslation (DiamondTile m) u)) → ((u ∈
             FootprintVertices (TileTranslation (DiamondTile m) u)) → (((g.domain : Set
             GaussianInt) = FootprintVertices U) → (x ∈ g.domain)))) ) := by
@@ -978,7 +983,7 @@ private theorem hxk :
             PartialOdometer),
         let V := S' 2 true
         let k := gS' 2 true
-        let m := K.1 - 1
+        let m := K.val - 1
         (FootprintVertices V = FootprintVertices (TileTranslation (TileTranslation (DiamondTile
             m) ⟨0, 2⟩) u')) → ((u ∈ FootprintVertices (TileTranslation (TileTranslation
             (DiamondTile m) ⟨0, 2⟩) u')) → (((k.domain : Set GaussianInt) = FootprintVertices V)
@@ -1019,7 +1024,7 @@ private theorem hcoverage :
                               let V := S' 2 true;
                               let g := gS 2 false;
                               let k := gS' 2 true;
-                              let m := K.1 - 1;
+                              let m := K.val - 1;
                               FootprintVertices U =
                                 FootprintVertices (TileTranslation (DiamondTile m) u) →
                                 FootprintVertices V =
@@ -1109,8 +1114,8 @@ private theorem hmreal :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let m := K.1 - 1
-        ((K.1 : Real) = (m : Real) + 1) → ((m : Real) = (K.1 : Real) - 1) ) := by
+        let m := K.val - 1
+        ((K.val : Real) = (m : Real) + 1) → ((m : Real) = (K.val : Real) - 1) ) := by
   classical
   intro K m hKreal
   rw [hKreal]
@@ -1121,12 +1126,12 @@ private theorem hqprev0 :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (Ci : BandCircle),
-        (DiamondRecursiveQuadruple K (Fin.succ (2 : Fin (3 : ℕ))) = Ci.1.1) → (
-        let m := K.1 - 1
+        (DiamondRecursiveQuadruple K (Fin.succ (2 : Fin (3 : ℕ))) = Ci.val.val) → (
+        let m := K.val - 1
         ∀ (hmpos : 0 < m),
         let Kprev : DiamondParameter := ⟨m, hmpos⟩
         let qprev := DiamondRecursiveQuadruple Kprev
-        (m + 1 = K.1) → (((K.1 : Int) = (m : Int) + 1) → (qprev 0 = Ci.1.1))) ) := by
+        (m + 1 = K.val) → (((K.val : Int) = (m : Int) + 1) → (qprev 0 = Ci.val.val))) ) := by
   classical
   intro K Ci hCi m hmpos Kprev qprev hKrel hKcast
   let q := DiamondRecursiveQuadruple K
@@ -1141,7 +1146,7 @@ private theorem hqprev0 :
       · apply Zsqrtd.ext
         all_goals dsimp [qprev, Kprev, q, DiamondRecursiveQuadruple]
         rw [hKcast]
-    _ = Ci.1.1 := hCi
+    _ = Ci.val.val := hCi
 
 private theorem hrootcent :
     (by
@@ -1149,15 +1154,15 @@ private theorem hrootcent :
       exact
         ∀ (K : DiamondParameter), ∀ (T0 : ProtoTile), ∀ (T0' : ProtoTile), (BandVectors.1
             (DiamondRecursiveQuadruple K (3 : Fin (4 : ℕ))) (DiamondRecursiveQuadruple K (0 : Fin
-            (4 : ℕ))) = (⟨(0 : ℤ), -((2 : ℤ) * (↑K.1 : ℤ))⟩ : GaussianInt)) → ((TileCentroid T0'
+            (4 : ℕ))) = (⟨(0 : ℤ), -((2 : ℤ) * (↑K.val : ℤ))⟩ : GaussianInt)) → ((TileCentroid T0'
             - TileCentroid T0 = GaussianRealPoint (BandVectors.1 (DiamondRecursiveQuadruple K
             (Fin.succ (2 : Fin (3 : ℕ)))) (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ))))) →
-            (TileCentroid T0' - TileCentroid T0 = (0, -(2 * (K.1 : Real))))) ) := by
+            (TileCentroid T0' - TileCentroid T0 = (0, -(2 * (K.val : Real))))) ) := by
   classical
   intro K T0 T0' hv30 hcentroid
   have hvec : BandVectors.1 (DiamondRecursiveQuadruple K (Fin.succ 2))
       (DiamondRecursiveQuadruple K 0) =
-      (⟨0, -(2 * (K.1 : Int))⟩ : GaussianInt) := by simpa using hv30
+      (⟨0, -(2 * (K.val : Int))⟩ : GaussianInt) := by simpa using hv30
   rw [hcentroid]
   rw [hvec]
   simp [GaussianRealPoint]
@@ -1229,21 +1234,21 @@ private theorem hchildcent :
             Bool → ProtoTile), ∀ (S' : Fin (3 : ℕ) → Bool → ProtoTile),
         let U := S 2 false
         let V := S' 2 true
-        let m := K.1 - 1
+        let m := K.val - 1
         ∀ (hmpos : 0 < m),
         let Kprev : DiamondParameter := ⟨m, hmpos⟩
         let qprev := DiamondRecursiveQuadruple Kprev
         (BandVectors.1 (DiamondRecursiveQuadruple Kprev (3 : Fin (4 : ℕ)))
             (DiamondRecursiveQuadruple Kprev (0 : Fin (4 : ℕ))) = (⟨(0 : ℤ), -((2 : ℤ) *
-            (↑Kprev.1 : ℤ))⟩ : GaussianInt)) → (((K.1 : Real) = (m : Real) + 1) →
-            ((TileCentroid T0' - TileCentroid T0 = (0, -(2 * (K.1 : Real)))) → ((TileCentroid T0
+            (↑Kprev.val : ℤ))⟩ : GaussianInt)) → (((K.val : Real) = (m : Real) + 1) →
+            ((TileCentroid T0' - TileCentroid T0 = (0, -(2 * (K.val : Real)))) → ((TileCentroid T0
             - TileCentroid U = (0, (1 / 2 : Real) * (1 + 1))) → ((TileCentroid V - TileCentroid
             T0' = (0, (1 / 2 : Real) * (1 + 1))) → (TileCentroid V - TileCentroid U =
             GaussianRealPoint (BandVectors.1 (qprev 3) (qprev 0))))))) ) := by
   classical
   intro K T0 T0' S S' U V m hmpos Kprev qprev hcentprev hKreal hrootcent hUreverse hVoffset
   have hcalc : TileCentroid V - TileCentroid U =
-      (0, -2 * (K.1 : Real) + 2) := by
+      (0, -2 * (K.val : Real) + 2) := by
     calc
       TileCentroid V - TileCentroid U =
           (TileCentroid V - TileCentroid T0') +
@@ -1251,15 +1256,15 @@ private theorem hchildcent :
             (TileCentroid T0 - TileCentroid U) := by
               abel
       _ = (0, (1 / 2 : Real) * (1 + 1)) +
-            (0, -(2 * (K.1 : Real))) +
+            (0, -(2 * (K.val : Real))) +
             (0, (1 / 2 : Real) * (1 + 1)) := by
             rw [hVoffset, hrootcent, hUreverse]
-      _ = (0, -2 * (K.1 : Real) + 2) := by
+      _ = (0, -2 * (K.val : Real) + 2) := by
             apply Prod.ext
             · simp
             · simp; ring
   have hcoords : GaussianRealPoint (BandVectors.1 (qprev 3) (qprev 0)) =
-      (0, -2 * (K.1 : Real) + 2) := by
+      (0, -2 * (K.val : Real) + 2) := by
     rw [hcentprev]
     dsimp only [GaussianRealPoint, Kprev]
     apply Prod.ext
@@ -1275,16 +1280,16 @@ private theorem hrootSlope :
       exact
         ∀ (K : DiamondParameter), ∀ (p0 : Real × Real), ∀ (p0' : Real × Real), (BandVectors.2
             (DiamondRecursiveQuadruple K (3 : Fin (4 : ℕ))) (DiamondRecursiveQuadruple K (0 : Fin
-            (4 : ℕ))) = (⟨-(↑K.1 : ℤ), (↑K.1 : ℤ) - (1 : ℤ)⟩ : GaussianInt)) → ((p0' - p0 =
+            (4 : ℕ))) = (⟨-(↑K.val : ℤ), (↑K.val : ℤ) - (1 : ℤ)⟩ : GaussianInt)) → ((p0' - p0 =
             GaussianRealPoint (BandVectors.2 (DiamondRecursiveQuadruple K (Fin.succ (2 : Fin (3 :
-            ℕ)))) (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ))))) → (p0' - p0 = (-(K.1 : Real),
-            (K.1 : Real) - 1))) ) := by
+            ℕ)))) (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ))))) → (p0' - p0 = (-(K.val : Real),
+            (K.val : Real) - 1))) ) := by
   classical
   intro K p0 p0' hA30 hslope
   rw [hslope]
   have hA30' : BandVectors.2 (DiamondRecursiveQuadruple K (Fin.succ 2))
       (DiamondRecursiveQuadruple K 0) =
-      (⟨-(K.1 : Int), (K.1 : Int) - 1⟩ : GaussianInt) := by
+      (⟨-(K.val : Int), (K.val : Int) - 1⟩ : GaussianInt) := by
     exact hA30
   rw [hA30']
   simp [GaussianRealPoint]
@@ -1386,15 +1391,15 @@ private theorem hpx :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (p0 : Real × Real), ∀ (p0' : Real × Real),
-        let m := K.1 - 1
-        ((m : Real) = (K.1 : Real) - 1) → (∀ (pU : ℝ × ℝ), ∀ (pV : ℝ × ℝ), (p0'.1 - p0.1 = -(K.1
+        let m := K.val - 1
+        ((m : Real) = (K.val : Real) - 1) → (∀ (pU : ℝ × ℝ), ∀ (pV : ℝ × ℝ), (p0'.1 - p0.1 = -(K.val
             : Real)) → ((pV.1 - p0'.1 = (1 / 2 : Real)) → ((p0.1 - pU.1 = (1 / 2 : Real)) → (pV.1
             - pU.1 = -(m : Real))))) ) := by
   classical
   intro K p0 p0' m hmreal pU pV hrootSx hvx' huxRev
   calc
     pV.1 - pU.1 = (pV.1 - p0'.1) + (p0'.1 - p0.1) + (p0.1 - pU.1) := by ring
-    _ = (1 / 2) + (-(K.1 : Real)) + (1 / 2) := by rw [hvx', hrootSx, huxRev]
+    _ = (1 / 2) + (-(K.val : Real)) + (1 / 2) := by rw [hvx', hrootSx, huxRev]
     _ = -(m : Real) := by rw [hmreal]; ring
 
 private theorem hpy :
@@ -1402,15 +1407,16 @@ private theorem hpy :
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (p0 : Real × Real), ∀ (p0' : Real × Real),
-        let m := K.1 - 1
-        ((m : Real) = (K.1 : Real) - 1) → (∀ (pU : ℝ × ℝ), ∀ (pV : ℝ × ℝ), (p0'.2 - p0.2 = (K.1 :
+        let m := K.val - 1
+        ((m : Real) = (K.val : Real) - 1) → (∀ (pU : ℝ × ℝ), ∀ (pV : ℝ × ℝ),
+          (p0'.2 - p0.2 = (K.val :
             Real) - 1) → ((pV.2 - p0'.2 = -(1 / 2 : Real)) → ((p0.2 - pU.2 = -(1 / 2 : Real)) →
             (pV.2 - pU.2 = (m : Real) - 1)))) ) := by
   classical
   intro K p0 p0' m hmreal pU pV hrootSy hvy' huyRev
   calc
     pV.2 - pU.2 = (pV.2 - p0'.2) + (p0'.2 - p0.2) + (p0.2 - pU.2) := by ring
-    _ = (-(1 / 2)) + ((K.1 : Real) - 1) - (1 / 2) := by rw [hvy', hrootSy, huyRev]; ring
+    _ = (-(1 / 2)) + ((K.val : Real) - 1) - (1 / 2) := by rw [hvy', hrootSy, huyRev]; ring
     _ = (m : Real) - 1 := by rw [hmreal]; ring
 
 private theorem hLeft :
@@ -1424,19 +1430,20 @@ private theorem hLeft :
         let V := S' 2 true
         let g := gS 2 false
         let k := gS' 2 true
-        let m := K.1 - 1
+        let m := K.val - 1
         ∀ (hmpos : 0 < m),
         let Kprev : DiamondParameter := ⟨m, hmpos⟩
         let qprev := DiamondRecursiveQuadruple Kprev
         (ProperBandQuadruple (DiamondRecursiveQuadruple Kprev)) → ((BandVectors.2
             (DiamondRecursiveQuadruple Kprev (3 : Fin (4 : ℕ))) (DiamondRecursiveQuadruple Kprev
-            (0 : Fin (4 : ℕ))) = (⟨-(↑Kprev.1 : ℤ), (↑Kprev.1 : ℤ) - (1 : ℤ)⟩ :
-            GaussianInt)) → (((m : Real) = (K.1 : Real) - 1) → ((qprev 0 = Ci.1.1) →
+            (0 : Fin (4 : ℕ))) = (⟨-(↑Kprev.val : ℤ), (↑Kprev.val : ℤ) - (1 : ℤ)⟩ :
+            GaussianInt)) → (((m : Real) = (K.val : Real) - 1) → ((qprev 0 = Ci.val.val) →
             ((TileCentroid V - TileCentroid U = GaussianRealPoint (BandVectors.1 (qprev 3) (qprev
             0))) → (∀ (pU : ℝ × ℝ), (PartialOdometerSlope (gS (2 : Fin (3 : ℕ)) false) = some pU)
             → (∀ (pV : ℝ × ℝ), (PartialOdometerSlope (gS' (2 : Fin (3 : ℕ)) true) = some pV) →
             ((pV.1 - pU.1 = -(m : Real)) → ((pV.2 - pU.2 = (m : Real) - 1) → ((TileOdometer
-            Ci.1.1 U g) → ((TileOdometer Ci.1.1 V k) → (LeftLatticeAdjacent Ci U V g k)))))))))))
+            Ci.val.val U g) → ((TileOdometer Ci.val.val V k) → (LeftLatticeAdjacent
+              Ci U V g k)))))))))))
             ) := by
   classical
   intro K Ci S gS S' gS' U V g k m hmpos Kprev qprev hqprev hsloprev hmreal hqprev0 hchildcent pU
@@ -1463,12 +1470,12 @@ theorem DiamondOpposingBoundaryStarLocalization
     (K : DiamondParameter)
     (hq : ProperBandQuadruple (DiamondRecursiveQuadruple K))
     (C0 Ci : BandCircle) (i : Fin 3)
-    (hC0 : (DiamondRecursiveQuadruple K) 0 = C0.1.1)
-    (hCi : (DiamondRecursiveQuadruple K) i.succ = Ci.1.1)
+    (hC0 : (DiamondRecursiveQuadruple K) 0 = C0.val.val)
+    (hCi : (DiamondRecursiveQuadruple K) i.succ = Ci.val.val)
     (T0 T0' : ProtoTile) (h0 h0' : PartialOdometer)
-    (hO0 : TileOdometer C0.1.1 T0 h0)
-    (hO0' : TileOdometer C0.1.1 T0' h0')
-    (hlarge : 1 < Ci.1.1.1)
+    (hO0 : TileOdometer C0.val.val T0 h0)
+    (hO0' : TileOdometer C0.val.val T0' h0')
+    (hlarge : 1 < Ci.val.val.1)
     (p0 p0' : Real × Real)
     (hs0 : PartialOdometerSlope h0 = some p0)
     (hs0' : PartialOdometerSlope h0' = some p0')
@@ -1485,8 +1492,8 @@ theorem DiamondOpposingBoundaryStarLocalization
         y = x + ⟨0, 1⟩ ∨ y = x - ⟨0, 1⟩ →
       y ∈ h0.domain ∨ y ∈ h0'.domain) :
     ∃ (U V : ProtoTile) (g k : PartialOdometer),
-      AncestorOdometer Ci.1.1 C0.1.1 U T0 g h0 ∧
-      AncestorOdometer Ci.1.1 C0.1.1 V T0' k h0' ∧
+      AncestorOdometer Ci.val.val C0.val.val U T0 g h0 ∧
+      AncestorOdometer Ci.val.val C0.val.val V T0' k h0' ∧
       LeftLatticeAdjacent Ci U V g k ∧
       x ∈ g.domain ∧ x ∈ k.domain ∧
       ∀ y, y = x ∨ y = x + 1 ∨ y = x - 1 ∨
@@ -1502,18 +1509,18 @@ theorem DiamondOpposingBoundaryStarLocalization
           DiamondBoundaryStarGeometry.hcurv K Ci i hCi hlarge
       have index_two := DiamondBoundaryStarGeometry.index_two K Ci i hCi hcurv
       subst i
-      have hKpos : 0 < K.1 := K.2
+      have hKpos : 0 < K.val := K.property
       have hk2 := DiamondBoundaryStarGeometry.hk2 K hcurv hKpos
       obtain ⟨H, hH, hHdom, hHfoot, hHsquares, hHvalue, hHslope⟩ :=
         DiamondTileOdometerRestriction K
-      have hC0pos : 0 < C0.1.1.1 := DiamondBoundaryStarGeometry.hC0pos K hq C0 hC0
+      have hC0pos : 0 < C0.val.val.1 := DiamondBoundaryStarGeometry.hC0pos K hq C0 hC0
       obtain ⟨u, huCell, huEmpty, a, b, huDom, huValue⟩ :=
-        (TileOdometerTranslationUniqueness C0.1.1 T0 (DiamondTile K.1) h0 H
+        (TileOdometerTranslationUniqueness C0.val.val T0 (DiamondTile K.val) h0 H
           hC0pos hO0 (by simpa [hC0] using hH)).exists
       obtain ⟨u', hu'Cell, hu'Empty, a', b', hu'Dom, hu'Value⟩ :=
-        (TileOdometerTranslationUniqueness C0.1.1 T0' (DiamondTile K.1) h0' H
+        (TileOdometerTranslationUniqueness C0.val.val T0' (DiamondTile K.val) h0' H
           hC0pos hO0' (by simpa [hC0] using hH)).exists
-      have hrootNonempty : (DiamondTile K.1).cells.Nonempty :=
+      have hrootNonempty : (DiamondTile K.val).cells.Nonempty :=
         ⟨⟨0, 0⟩, (DiamondBoundaryStarGeometry.hrootCell K hKpos hk2)⟩
       have hT0cent := DiamondBoundaryStarGeometry.hT0cent K T0 u huCell
           (DiamondBoundaryStarGeometry.hT0ne K T0 u huCell hrootNonempty)
@@ -1546,7 +1553,7 @@ theorem DiamondOpposingBoundaryStarLocalization
       let V := S' 2 true
       let g := gS 2 false
       let k := gS' 2 true
-      have hCiPos : 0 < Ci.1.1.1 := by omega
+      have hCiPos : 0 < Ci.val.val.1 := by omega
       have hAncU := DiamondBoundaryStarGeometry.hAncU
           K C0 Ci hC0 T0 h0 hO0 hCi S gS hsub0 hdom0 hvalue0 hCiPos
               (DiamondBoundaryStarGeometry.hATU K C0 Ci hC0 T0 hqD hCi S gS hband0 hsub0 hfoot0
@@ -1560,7 +1567,7 @@ theorem DiamondOpposingBoundaryStarLocalization
       have hUcells : U.cells = (TileTranslation (Sc 2 false) u).cells :=
           DiamondBoundaryStarGeometry.hUcells K u S gS hsub0 Sc hOcc
               (DiamondBoundaryStarGeometry.hUcent K T0 u hT0cent S hcent0 Sc hOcc)
-      let m := K.1 - 1
+      let m := K.val - 1
       have hmpos : 0 < m := by dsimp [m]; omega
       have hmcast := DiamondBoundaryStarGeometry.hmcast K
           hk2
@@ -1601,9 +1608,9 @@ theorem DiamondOpposingBoundaryStarLocalization
       let Kprev : DiamondParameter := ⟨m, hmpos⟩
       rcases DiamondCoordinateConfiguration Kprev with
         ⟨_, hqprev, _, _, hcentprev, _, _, hsloprev, _, _, _⟩
-      have hKrel : m + 1 = K.1 := by dsimp [m]; omega
-      have hKcast : (K.1 : Int) = (m : Int) + 1 := by exact_mod_cast hKrel.symm
-      have hKreal : (K.1 : Real) = (m : Real) + 1 := by exact_mod_cast hKrel.symm
+      have hKrel : m + 1 = K.val := by dsimp [m]; omega
+      have hKcast : (K.val : Int) = (m : Int) + 1 := by exact_mod_cast hKrel.symm
+      have hKreal : (K.val : Real) = (m : Real) + 1 := by exact_mod_cast hKrel.symm
       have hmreal := DiamondBoundaryStarGeometry.hmreal K hKreal
       have hqprev0 := DiamondBoundaryStarGeometry.hqprev0 K Ci hCi hmpos hKrel
           hKcast
@@ -1612,7 +1619,7 @@ theorem DiamondOpposingBoundaryStarLocalization
                   (DiamondBoundaryStarGeometry.hUreverse T0 S
                   (DiamondBoundaryStarGeometry.hUoffset K T0 S hcent0 h21))
                   (DiamondBoundaryStarGeometry.hVoffset K T0' S' hcent0' h21)
-      have hrootSlope : p0' - p0 = (-(K.1 : Real), (K.1 : Real) - 1) :=
+      have hrootSlope : p0' - p0 = (-(K.val : Real), (K.val : Real) - 1) :=
           DiamondBoundaryStarGeometry.hrootSlope K p0 p0' hA30 hslope
       rcases hslope0 2 false with hzeroU | ⟨pr, pU, hpr, hpu, hux, huy⟩
       · have : (q 3).1 = 0 := hzeroU
@@ -1628,15 +1635,15 @@ theorem DiamondOpposingBoundaryStarLocalization
         exact Option.some.inj (hpr.symm.trans hs0)
       have hpr'0 : pr' = p0' := by
         exact Option.some.inj (hpr'.symm.trans hs0')
-      have hrootSx : p0'.1 - p0.1 = -(K.1 : Real) := by
+      have hrootSx : p0'.1 - p0.1 = -(K.val : Real) := by
         simpa using congrArg Prod.fst hrootSlope
-      have hrootSy : p0'.2 - p0.2 = (K.1 : Real) - 1 := by
+      have hrootSy : p0'.2 - p0.2 = (K.val : Real) - 1 := by
         simpa using congrArg Prod.snd hrootSlope
       have hA21q : BandVectors.2 (q 2) (q 1) = (⟨0, -1⟩ : GaussianInt) := by
         simpa only [q] using hA21
-      have hOg : TileOdometer Ci.1.1 U g := by
+      have hOg : TileOdometer Ci.val.val U g := by
         simpa only [← hCi] using hsub0 2 false
-      have hOk : TileOdometer Ci.1.1 V k := by
+      have hOk : TileOdometer Ci.val.val V k := by
         simpa only [← hCi] using hsub0' 2 true
       exact ⟨U, V, g, k, hAncU, hAncV, (DiamondBoundaryStarGeometry.hLeft K Ci S gS S' gS' hmpos
           hqprev hsloprev hmreal hqprev0 hchildcent pU hpu pV hpv

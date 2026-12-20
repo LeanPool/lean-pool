@@ -41,11 +41,12 @@ private theorem dm :
       classical
       exact
         ∀ (q : Fin (4 : ℕ) → CircleCoordinates), ∀ (C₀ : BandCircle), ∀ (Cᵢ : BandCircle), ∀ (i :
-            Fin (3 : ℕ)), (q (0 : Fin (4 : ℕ)) = C₀.1.1) → ((q i.succ = Cᵢ.1.1) → (∀ (p₀ : ℝ ×
+            Fin (3 : ℕ)), (q (0 : Fin (4 : ℕ)) = C₀.val.val) → ((q i.succ = Cᵢ.val.val)
+              → (∀ (p₀ : ℝ ×
             ℝ), ∀ (pminus : ℝ × ℝ), (pminus - p₀ = (1 / 2 : ℝ) • GaussianRealPoint (BandVectors.2
             (q i.succ) (q (0 : Fin (4 : ℕ))) - BandVectors.2 (q (0 : Fin (4 : ℕ))) (q i.succ))) →
-            (∀ (qb : Fin (4 : ℕ) → CircleCoordinates), (qb (0 : Fin (4 : ℕ)) = C₀.1.1) → ((qb
-            i.succ = Cᵢ.1.1) → (pminus - p₀ = (1 / 2 : ℝ) • GaussianRealPoint (BandVectors.2 (qb
+            (∀ (qb : Fin (4 : ℕ) → CircleCoordinates), (qb (0 : Fin (4 : ℕ)) = C₀.val.val) → ((qb
+            i.succ = Cᵢ.val.val) → (pminus - p₀ = (1 / 2 : ℝ) • GaussianRealPoint (BandVectors.2 (qb
             i.succ) (qb 0) - BandVectors.2 (qb 0) (qb i.succ))))))) ) := by
   classical
   intro q C₀ Cᵢ i hC₀ hCᵢ p₀ pminus hdminus qb hb₀ hbᵢ
@@ -56,11 +57,12 @@ private theorem dp :
       classical
       exact
         ∀ (q : Fin (4 : ℕ) → CircleCoordinates), ∀ (C₀ : BandCircle), ∀ (Cᵢ : BandCircle), ∀ (i :
-            Fin (3 : ℕ)), (q (0 : Fin (4 : ℕ)) = C₀.1.1) → ((q i.succ = Cᵢ.1.1) → (∀ (p₀ : ℝ ×
+            Fin (3 : ℕ)), (q (0 : Fin (4 : ℕ)) = C₀.val.val) → ((q i.succ = Cᵢ.val.val)
+              → (∀ (p₀ : ℝ ×
             ℝ), ∀ (pplus : ℝ × ℝ), (pplus - p₀ = (1 / 2 : ℝ) • GaussianRealPoint (BandVectors.2
             (q i.succ) (q (0 : Fin (4 : ℕ))) + BandVectors.2 (q (0 : Fin (4 : ℕ))) (q i.succ))) →
-            (∀ (qb : Fin (4 : ℕ) → CircleCoordinates), (qb (0 : Fin (4 : ℕ)) = C₀.1.1) → ((qb
-            i.succ = Cᵢ.1.1) → (pplus - p₀ = (1 / 2 : ℝ) • GaussianRealPoint (BandVectors.2 (qb
+            (∀ (qb : Fin (4 : ℕ) → CircleCoordinates), (qb (0 : Fin (4 : ℕ)) = C₀.val.val) → ((qb
+            i.succ = Cᵢ.val.val) → (pplus - p₀ = (1 / 2 : ℝ) • GaussianRealPoint (BandVectors.2 (qb
             i.succ) (qb 0) + BandVectors.2 (qb 0) (qb i.succ))))))) ) := by
   classical
   intro q C₀ Cᵢ i hC₀ hCᵢ p₀ pplus hdplus qb hb₀ hbᵢ
@@ -104,10 +106,12 @@ private theorem adjacentMinus :
       exact
         ∀ (C₀ : BandCircle), ∀ (Cᵢ : BandCircle), ∀ (i : Fin (3 : ℕ)), ∀ (T₀ : ProtoTile), ∀
             (Rminus : ProtoTile), ∀ (h₀ : PartialOdometer), ∀ (hminus : PartialOdometer),
-            (TileOdometer C₀.1.1 T₀ h₀) → ((TileOdometer Cᵢ.1.1 Rminus hminus) → (∀ (p₀ : ℝ × ℝ),
+            (TileOdometer C₀.val.val T₀ h₀) → ((TileOdometer Cᵢ.val.val Rminus hminus)
+              → (∀ (p₀ : ℝ × ℝ),
             ∀ (pminus : ℝ × ℝ), (PartialOdometerSlope h₀ = some p₀) → ((PartialOdometerSlope
             hminus = some pminus) → (∀ (qb : Fin (4 : ℕ) → CircleCoordinates),
-            (ProperBandQuadruple qb) → ((qb (0 : Fin (4 : ℕ)) = C₀.1.1) → ((qb i.succ = Cᵢ.1.1) →
+            (ProperBandQuadruple qb) → ((qb (0 : Fin (4 : ℕ)) = C₀.val.val)
+              → ((qb i.succ = Cᵢ.val.val) →
             ((TileCentroid Rminus - TileCentroid T₀ = (1 / 2 : ℝ) • GaussianRealPoint
             (BandVectors.1 (qb i.succ) (qb (0 : Fin (4 : ℕ))) - BandVectors.1 (qb (0 : Fin (4 :
             ℕ))) (qb i.succ))) → ((pminus - p₀ = (1 / 2 : ℝ) • GaussianRealPoint (BandVectors.2
@@ -132,10 +136,12 @@ private theorem adjacentPlus :
       exact
         ∀ (C₀ : BandCircle), ∀ (Cᵢ : BandCircle), ∀ (i : Fin (3 : ℕ)), ∀ (T₀ : ProtoTile), ∀
             (Rplus : ProtoTile), ∀ (h₀ : PartialOdometer), ∀ (hplus : PartialOdometer),
-            (TileOdometer C₀.1.1 T₀ h₀) → ((TileOdometer Cᵢ.1.1 Rplus hplus) → (∀ (p₀ : ℝ × ℝ), ∀
+            (TileOdometer C₀.val.val T₀ h₀) → ((TileOdometer Cᵢ.val.val Rplus hplus)
+              → (∀ (p₀ : ℝ × ℝ), ∀
             (pplus : ℝ × ℝ), (PartialOdometerSlope h₀ = some p₀) → ((PartialOdometerSlope hplus =
             some pplus) → (∀ (qb : Fin (4 : ℕ) → CircleCoordinates), (ProperBandQuadruple qb) →
-            ((qb (0 : Fin (4 : ℕ)) = C₀.1.1) → ((qb i.succ = Cᵢ.1.1) → ((TileCentroid Rplus -
+            ((qb (0 : Fin (4 : ℕ)) = C₀.val.val) → ((qb i.succ = Cᵢ.val.val)
+              → ((TileCentroid Rplus -
             TileCentroid T₀ = (1 / 2 : ℝ) • GaussianRealPoint (BandVectors.1 (qb i.succ) (qb (0 :
             Fin (4 : ℕ))) + BandVectors.1 (qb (0 : Fin (4 : ℕ))) (qb i.succ))) → ((pplus - p₀ =
             (1 / 2 : ℝ) • GaussianRealPoint (BandVectors.2 (qb i.succ) (qb 0) + BandVectors.2 (qb
@@ -180,7 +186,7 @@ private theorem ancestors :
             Fin (3 : ℕ))).succ))).1))) → ((∀ (x : GaussianInt), x ∈ F.odometer.domain ↔ ∃ (i :
             Fin (3 : ℕ)) (s : Bool), x ∈ (H i s).domain) → ((∀ (i : Fin (3 : ℕ)), ∀ (s : Bool), ∀
             x ∈ (H i s).domain, F.odometer.value x = (H i s).value x) → (∀ (j : Fin 3), ∀ (s :
-            Bool), (0 < (F.q j.succ).1) → (AncestorOdometer (F.q j.succ) F.outer.1.1 (T j s)
+            Bool), (0 < (F.q j.succ).1) → (AncestorOdometer (F.q j.succ) F.outer.val.val (T j s)
             F.tile (H j s) F.odometer)))))) ) := by
   classical
   intro C ε B R S g h F T H hsub hfoot hcent hdom hvalue j s hj
@@ -280,7 +286,7 @@ private theorem successorCase
   have pq3 : p 3 = F.q (a + 2).succ := by
     simpa using (congrFun hstep 3).symm
   obtain ⟨_, _, _, _, inv, cases⟩ := BandOrientedBoundaryOccurrenceGenealogy p hp
-  have rotatedChart (hc : C.1.1.1 = 1) :
+  have rotatedChart (hc : C.val.val.1 = 1) :
       UnitOccurrenceOrientation
         ![F.q 0, F.q a.succ, F.q (a + 1).succ, F.q (a + 2).succ]
         (F.slot - a) ε := by
@@ -303,14 +309,14 @@ private theorem successorCase
         fin_cases j <;> rfl
       · generalize F.slot = z
         fin_cases z <;> decide
-  have hB (hi : F.slot = a + 1) (hc : C.1.1.1 = 1) :
+  have hB (hi : F.slot = a + 1) (hc : C.val.val.1 = 1) :
       UnitOccurrenceOrientation p 1 ε := by
     have hunit : (p 2).1 = 1 := by rw [pq2, ← hi, F.parent]; exact hc
     apply inv.1 hunit ε
     have hh := rotatedChart hc
     rw [hstep] at hh
     simpa [hi] using hh
-  have hD (hi : F.slot = a + 2) (hc : C.1.1.1 = 1) :
+  have hD (hi : F.slot = a + 2) (hc : C.val.val.1 = 1) :
       UnitOccurrenceOrientation p 2 ε := by
     have hunit : (p 3).1 = 1 := by rw [pq3, ← hi, F.parent]; exact hc
     apply inv.2 hunit ε
@@ -320,7 +326,7 @@ private theorem successorCase
   rcases cases with small | second | third
   · exact P4458T1SmallPairRows F D a p hp hstep hB hD selected small.1
   · obtain ⟨t, ht, ht0, ht1, newer, transport⟩ := second
-    have olderChart (hi : F.slot = a + 2) (hc : C.1.1.1 = 1) :
+    have olderChart (hi : F.slot = a + 2) (hc : C.val.val.1 = 1) :
         UnitOccurrenceOrientation t 0 ε := by
       have data := transport ε (hD hi hc)
       by_cases hidden : (t 2).1 = 1
@@ -348,7 +354,7 @@ private theorem successorCase
     exact P4458T1SecondNewerRows F D a p hp hstep hB hD selected
       t ht ht0 ht1 newer olderChart
   · obtain ⟨t, ht, ht0, ht1, newer, transport⟩ := third
-    have olderChart (hi : F.slot = a + 1) (hc : C.1.1.1 = 1) :
+    have olderChart (hi : F.slot = a + 1) (hc : C.val.val.1 = 1) :
         UnitOccurrenceOrientation t 0 ε := by
       have data := transport ε (hB hi hc)
       by_cases hidden : (t 3).1 = 1
@@ -405,19 +411,19 @@ private theorem realize :
       exact
         ∀ (n : ℕ), (∀ m < n, ∀ (C : BandCircle), ∀ (ε : Bool), ∀ (B : ProtoTile), ∀ (R :
             ProtoTile), ∀ (S : ProtoTile), ∀ (g : PartialOdometer), ∀ (h : PartialOdometer), ∀ (F
-            : P4458T1BoundaryFrame C ε B R S g h), F.outer.1.1.1.toNat = m → ∃ (ts : List
+            : P4458T1BoundaryFrame C ε B R S g h), F.outer.val.val.1.toNat = m → ∃ (ts : List
                 ProtoTile) (fs : List PartialOdometer),
             fs.head? = some g ∧ fs.getLast? = some h ∧ OdometerStringRespect C ε B R S ts fs ∧ ∀
             U ∈ (List.drop (1 : ℕ) ts).dropLast, ∃ (k : PartialOdometer), (U, k) ∈ ts.zip fs ∧
-            AncestorOdometer C.1.1 F.outer.1.1 U F.tile
+            AncestorOdometer C.val.val F.outer.val.val U F.tile
             k F.odometer) → (∀ (C : BandCircle), ∀ (ε : Bool), ∀ (B : ProtoTile), ∀ (R :
             ProtoTile), ∀ (S : ProtoTile), ∀ (g : PartialOdometer), ∀ (h : PartialOdometer), ∀ (F
-            : P4458T1BoundaryFrame C ε B R S g h), (F.outer.1.1.1.toNat = n) → (∀
+            : P4458T1BoundaryFrame C ε B R S g h), (F.outer.val.val.1.toNat = n) → (∀
                 {U : ProtoTile}, ∀ {V : ProtoTile}, ∀
             {k : PartialOdometer}, ∀ {l : PartialOdometer}, (P4458T1BoundarySide F U V k l) →
             (∃ ts fs, fs.head? = some k ∧ fs.getLast? = some l ∧ OdometerStringRespect C ε B U V
-            ts fs ∧ ∀ W ∈ (ts.drop 1).dropLast, ∃ m, (W, m) ∈ ts.zip fs ∧ AncestorOdometer C.1.1
-            F.outer.1.1 W F.tile m F.odometer))) ) := by
+            ts fs ∧ ∀ W ∈ (ts.drop 1).dropLast, ∃ m, (W, m) ∈ ts.zip fs ∧ AncestorOdometer C.val.val
+            F.outer.val.val W F.tile m F.odometer))) ) := by
   classical
   intro n ih C ε B R S g h F hn U V k l side
   cases side with
@@ -428,15 +434,15 @@ private theorem realize :
       simpa [List.IsChain, List.isChain_pair] using link
     · simp
   | recursive G j parent ancestor =>
-    have smaller : G.outer.1.1.1 < F.outer.1.1.1 := by
+    have smaller : G.outer.val.val.1 < F.outer.val.val.1 := by
       simpa only [← parent, F.child] using F.proper.2 j
-    have decrease : G.outer.1.1.1.toNat < n := by
+    have decrease : G.outer.val.val.1.toNat < n := by
       have positive := G.outer.property
       omega
     obtain ⟨ts, hts⟩ := TileStringExists C ε B U V
       G.base_band G.minus_family G.plus_family
     obtain ⟨us, fs, head, last, respect, inner⟩ :=
-      ih G.outer.1.1.1.toNat decrease C ε B U V k l G rfl
+      ih G.outer.val.val.1.toNat decrease C ε B U V k l G rfl
     have same := TileStringUnique C ε B U V us ts respect.1 hts
     subst us
     refine ⟨ts, fs, head, last, respect, ?_⟩
@@ -448,12 +454,13 @@ end BoundaryOdometerGeometry
 
 theorem BoundaryStringOdometerRespect :
     ∀ (q : Fin 4 → CircleCoordinates), (ProperBandQuadruple q) → (∀ (C₀ : BandCircle), ∀ (Cᵢ :
-        BandCircle), ∀ (i : Fin 3), (q 0 = C₀.1.1) → ((q i.succ = Cᵢ.1.1) → (∀ (orientation :
+        BandCircle), ∀ (i : Fin 3), (q 0 = C₀.val.val) → ((q i.succ = Cᵢ.val.val)
+          → (∀ (orientation :
         Bool), ∀ (T₀ : ProtoTile), ∀ (base : ProtoTile), ∀ (Rminus : ProtoTile), ∀ (Rplus :
         ProtoTile), ∀ (tiles : List ProtoTile), ∀ (h₀ : PartialOdometer), ∀ (hminus :
-        PartialOdometer), ∀ (hplus : PartialOdometer), (TileOdometer C₀.1.1 T₀ h₀) →
-        ((BoundaryString C₀ Cᵢ i orientation T₀ base Rminus Rplus tiles) → ((TileOdometer Cᵢ.1.1
-        Rminus hminus) → ((TileOdometer Cᵢ.1.1 Rplus hplus) → (∀ (p₀ : ℝ × ℝ), ∀ (pminus : ℝ ×
+        PartialOdometer), ∀ (hplus : PartialOdometer), (TileOdometer C₀.val.val T₀ h₀) →
+        ((BoundaryString C₀ Cᵢ i orientation T₀ base Rminus Rplus tiles) → ((TileOdometer Cᵢ.val.val
+        Rminus hminus) → ((TileOdometer Cᵢ.val.val Rplus hplus) → (∀ (p₀ : ℝ × ℝ), ∀ (pminus : ℝ ×
         ℝ), ∀ (pplus : ℝ × ℝ), (PartialOdometerSlope h₀ = some p₀) → ((PartialOdometerSlope
         hminus = some pminus) → ((PartialOdometerSlope hplus = some pplus) → ((pminus - p₀ = (1 /
         2 : ℝ) • GaussianRealPoint
@@ -468,7 +475,7 @@ theorem BoundaryStringOdometerRespect :
       OdometerStringRespect Cᵢ orientation base Rminus Rplus tiles hs ∧
       ∀ T ∈ (tiles.drop 1).dropLast,
         ∃ h, (T, h) ∈ tiles.zip hs ∧
-          AncestorOdometer Cᵢ.1.1 C₀.1.1 T T₀ h h₀)))))))))))) := by
+          AncestorOdometer Cᵢ.val.val C₀.val.val T T₀ h h₀)))))))))))) := by
   intro q hq C₀ Cᵢ i hC₀ hCᵢ orientation T₀ base Rminus Rplus tiles h₀ hminus hplus hO₀ hstring
       hOminus hOplus p₀ pminus pplus hs₀ hsminus hsplus hdminus hdplus
 -- BODY
@@ -495,12 +502,12 @@ theorem BoundaryStringOdometerRespect :
   have construct : ∀ n : ℕ, ∀ (C : BandCircle) (ε : Bool)
       (B R S : ProtoTile) (g h : PartialOdometer)
       (F : P4458T1BoundaryFrame C ε B R S g h),
-      F.outer.1.1.1.toNat = n →
+      F.outer.val.val.1.toNat = n →
       ∃ ts fs, fs.head? = some g ∧ fs.getLast? = some h ∧
         OdometerStringRespect C ε B R S ts fs ∧
         ∀ U ∈ (ts.drop 1).dropLast,
           ∃ k, (U, k) ∈ ts.zip fs ∧
-            AncestorOdometer C.1.1 F.outer.1.1 U F.tile k F.odometer := by
+            AncestorOdometer C.val.val F.outer.val.val U F.tile k F.odometer := by
     intro n
     induction n using Nat.strong_induction_on with
     | ind n ih =>
@@ -542,13 +549,13 @@ theorem BoundaryStringOdometerRespect :
         hleft hright hlhead hllast hrhead hrlast hjoined P.ancestor hleftAnc hrightAnc
       exact ⟨left.dropLast ++ right, hl.dropLast ++ hr, appended⟩
   obtain ⟨ts, fs, head, last, respect, inner⟩ :=
-    construct C₀.1.1.1.toNat Cᵢ orientation base Rminus Rplus hminus hplus initial rfl
+    construct C₀.val.val.1.toNat Cᵢ orientation base Rminus Rplus hminus hplus initial rfl
   have same := TileStringUnique Cᵢ orientation base Rminus Rplus ts tiles respect.1 htiles
   subst ts
   refine ⟨adjacentMinus, adjacentPlus, ?_, fs, head, last, respect, inner⟩
   intro U hU
   obtain ⟨k, _, ha⟩ := inner U hU
-  have domain := PositiveCurvatureTileOdometerDomain C₀.1.1 T₀ h₀ C₀.property hO₀
+  have domain := PositiveCurvatureTileOdometerDomain C₀.val.val T₀ h₀ C₀.property hO₀
   intro x hx
   rw [← domain]
   exact ha.2.2.2.1 ((show

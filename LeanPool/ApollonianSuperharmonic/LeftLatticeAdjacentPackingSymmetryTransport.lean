@@ -133,13 +133,47 @@ theorem LeftLatticeAdjacentPackingSymmetryTransport
       BandPackingSymmetryAffineVectorAction a (-v, -u) =
         -BandPackingSymmetryAffineVectorAction a (v, u) :=
     LatticeAdjacentPackingSymmetryFacts.affineNegation
-  have real_coord (z : GaussianInt) :
-      (GaussianInt.toComplex z).re = (z.re : ℝ) :=
-    (GaussianInt.intCast_re z).symm
-  have imag_coord (z : GaussianInt) :
-      (GaussianInt.toComplex z).im = (z.im : ℝ) :=
-    (GaussianInt.intCast_im z).symm
   have slope_transport := LatticeAdjacentPackingSymmetryFacts.slopeTransport
+  have hsSigned :
+      (BandPackingSymmetrySlopeAction g T' p').1 - (BandPackingSymmetrySlopeAction g T p).1 =
+        (if e = true then (1 : ℝ) else -1) *
+          (BandPackingSymmetryAffineVectorAction g
+            (BandVectors.1 (q i.succ) (q 0), BandVectors.2 (q i.succ) (q 0))).2.re ∧
+      (BandPackingSymmetrySlopeAction g T' p').2 - (BandPackingSymmetrySlopeAction g T p).2 =
+        (if e = true then (1 : ℝ) else -1) *
+          (BandPackingSymmetryAffineVectorAction g
+            (BandVectors.1 (q i.succ) (q 0), BandVectors.2 (q i.succ) (q 0))).2.im := by
+    by_cases he : e = true
+    · have hc := LeftLatticeTransportGeometry.hcAt337 q i e T T' hcent he
+      have hs := slope_transport g T T' p' p
+        (BandVectors.1 (q i.succ) (q 0)) (BandVectors.2 (q i.succ) (q 0)) hc
+        (by simpa [he] using hslopeRe) (by simpa [he] using hslopeIm)
+      simpa [he] using hs
+    · have hc := LeftLatticeTransportGeometry.hcAt345 q i e T T' hcent he
+      have hs := slope_transport g T T' p' p
+        (-(BandVectors.1 (q i.succ) (q 0))) (-(BandVectors.2 (q i.succ) (q 0))) hc
+        (by simpa [he, GaussianRealPoint] using hslopeRe)
+        (by simpa [he, GaussianRealPoint] using hslopeIm)
+      rw [affine_neg] at hs
+      simpa [he] using hs
+  have hv := (hvec i).1
+  have hvr := congrArg (fun z : GaussianInt => (z.re : ℝ)) hv
+  have hvi := congrArg (fun z : GaussianInt => (z.im : ℝ)) hv
+  have hslopes :
+      let q' := BandPackingSymmetryQuadrupleAction g q
+      let sigma : Fin 3 → Fin 3 := fun j =>
+        if BandPackingSymmetryReversesOrientation g then -j else j
+      let sign : ℝ := if xor e negative = true then 1 else -1
+      (BandPackingSymmetrySlopeAction g T' p').1 - (BandPackingSymmetrySlopeAction g T p).1 =
+        sign * (BandVectors.2 (q' (sigma i).succ) (q' 0)).re ∧
+      (BandPackingSymmetrySlopeAction g T' p').2 - (BandPackingSymmetrySlopeAction g T p).2 =
+        sign * (BandVectors.2 (q' (sigma i).succ) (q' 0)).im := by
+    dsimp only
+    by_cases he : e = true <;> by_cases hn : negative
+    all_goals
+      simp [he, hn, -GaussianInt.intCast_re, -GaussianInt.intCast_im, -Int.cast_inj]
+        at hsSigned hvr hvi ⊢
+      constructor <;> linarith only [hsSigned.1, hsSigned.2, hvr, hvi]
   refine ⟨negative, BandPackingSymmetrySlopeAction g T p,
     BandPackingSymmetrySlopeAction g T' p', ?_⟩
   refine ⟨hphase, ?_, ?_, hsr, hsr', ?_, ?_, ?_, ?_⟩
@@ -164,134 +198,8 @@ theorem LeftLatticeAdjacentPackingSymmetryTransport
       by_cases hn : negative
       · simpa [he, hn, GaussianRealPoint] using congrArg Neg.neg hs
       · simpa [he, hn, GaussianRealPoint] using congrArg Neg.neg hs
-  · by_cases he : e = true
-    · have hc : TileCentroid T' - TileCentroid T =
-          GaussianRealPoint (BandVectors.1 (q i.succ) (q 0)) :=
-              LeftLatticeTransportGeometry.hcAt337 q i e T T' hcent he
-      have hs := slope_transport g T T' p' p
-        (BandVectors.1 (q i.succ) (q 0))
-        (BandVectors.2 (q i.succ) (q 0)) hc
-        (by simpa [he] using hslopeRe)
-        (by simpa [he] using hslopeIm)
-      have hv := (hvec i).1
-      have hvr := congrArg (fun z : GaussianInt => (z.re : ℝ)) hv
-      by_cases hn : negative
-      · simp only [Int.reduceNeg, Fin.isValue, GaussianInt.intCast_re, hn, ↓reduceIte,
-          neg_mul, one_mul, Zsqrtd.re_neg, Int.cast_neg, he, bne_self_eq_false,
-          Bool.false_eq_true] at hvr ⊢
-        rw [← GaussianInt.intCast_re] at ⊢
-        have hcoord := hvr
-        simp only [real_coord] at hcoord
-        linarith [hs.1, hcoord]
-      · simp only [Int.reduceNeg, Fin.isValue, GaussianInt.intCast_re, hn, Bool.false_eq_true,
-          ↓reduceIte, one_mul, he, Bool.bne_false] at hvr ⊢
-        rw [← GaussianInt.intCast_re] at ⊢
-        have hcoord := hvr
-        simp only [real_coord] at hcoord
-        linarith [hs.1, hcoord]
-    · have hc : TileCentroid T' - TileCentroid T =
-          GaussianRealPoint (-(BandVectors.1 (q i.succ) (q 0))) :=
-              LeftLatticeTransportGeometry.hcAt345 q i e T T' hcent he
-      have hs := slope_transport g T T' p' p
-        (-(BandVectors.1 (q i.succ) (q 0)))
-        (-(BandVectors.2 (q i.succ) (q 0))) hc
-        (by simpa [he, GaussianRealPoint] using hslopeRe)
-        (by simpa [he, GaussianRealPoint] using hslopeIm)
-      rw [affine_neg] at hs
-      have hv := (hvec i).1
-      have hvr := congrArg (fun z : GaussianInt => (z.re : ℝ)) hv
-      by_cases hn : negative
-      · simp only [Int.reduceNeg, Fin.isValue, GaussianInt.intCast_re, hn, ↓reduceIte,
-          neg_mul, one_mul, Zsqrtd.re_neg, Int.cast_neg, he, Bool.bne_true, Bool.not_false]
-          at hvr ⊢
-        rw [← GaussianInt.intCast_re] at ⊢
-        have hcoord := hvr
-        simp only [real_coord] at hcoord
-        have hscoord :
-            (BandPackingSymmetrySlopeAction g T' p').1 -
-                (BandPackingSymmetrySlopeAction g T p).1 =
-              -((BandPackingSymmetryAffineVectorAction g
-                (BandVectors.1 (q i.succ) (q 0),
-                  BandVectors.2 (q i.succ) (q 0))).2.re : ℝ) :=
-                      by simpa using hs.1
-        linarith [hscoord, hcoord]
-      · simp only [Int.reduceNeg, Fin.isValue, GaussianInt.intCast_re, hn, Bool.false_eq_true,
-          ↓reduceIte, one_mul, he, bne_self_eq_false, neg_mul] at hvr ⊢
-        rw [← GaussianInt.intCast_re] at ⊢
-        have hcoord := hvr
-        simp only [real_coord] at hcoord
-        have hscoord :
-            (BandPackingSymmetrySlopeAction g T' p').1 -
-                (BandPackingSymmetrySlopeAction g T p).1 =
-              -((BandPackingSymmetryAffineVectorAction g
-                (BandVectors.1 (q i.succ) (q 0),
-                  BandVectors.2 (q i.succ) (q 0))).2.re : ℝ) :=
-                      by simpa using hs.1
-        linarith [hscoord, hcoord]
-  · by_cases he : e = true
-    · have hc : TileCentroid T' - TileCentroid T =
-          GaussianRealPoint (BandVectors.1 (q i.succ) (q 0)) :=
-              LeftLatticeTransportGeometry.hcAt337 q i e T T' hcent he
-      have hs := slope_transport g T T' p' p
-        (BandVectors.1 (q i.succ) (q 0))
-        (BandVectors.2 (q i.succ) (q 0)) hc
-        (by simpa [he] using hslopeRe)
-        (by simpa [he] using hslopeIm)
-      have hv := (hvec i).1
-      have hvi := congrArg (fun z : GaussianInt => (z.im : ℝ)) hv
-      by_cases hn : negative
-      · simp only [Int.reduceNeg, Fin.isValue, GaussianInt.intCast_im, hn, ↓reduceIte,
-          neg_mul, one_mul, Zsqrtd.im_neg, Int.cast_neg, he, bne_self_eq_false,
-          Bool.false_eq_true] at hvi ⊢
-        rw [← GaussianInt.intCast_im] at ⊢
-        have hcoord := hvi
-        simp only [imag_coord] at hcoord
-        linarith [hs.2, hcoord]
-      · simp only [Int.reduceNeg, Fin.isValue, GaussianInt.intCast_im, hn, Bool.false_eq_true,
-          ↓reduceIte, one_mul, he, Bool.bne_false] at hvi ⊢
-        rw [← GaussianInt.intCast_im] at ⊢
-        have hcoord := hvi
-        simp only [imag_coord] at hcoord
-        linarith [hs.2, hcoord]
-    · have hc : TileCentroid T' - TileCentroid T =
-          GaussianRealPoint (-(BandVectors.1 (q i.succ) (q 0))) :=
-              LeftLatticeTransportGeometry.hcAt345 q i e T T' hcent he
-      have hs := slope_transport g T T' p' p
-        (-(BandVectors.1 (q i.succ) (q 0)))
-        (-(BandVectors.2 (q i.succ) (q 0))) hc
-        (by simpa [he, GaussianRealPoint] using hslopeRe)
-        (by simpa [he, GaussianRealPoint] using hslopeIm)
-      rw [affine_neg] at hs
-      have hv := (hvec i).1
-      have hvi := congrArg (fun z : GaussianInt => (z.im : ℝ)) hv
-      by_cases hn : negative
-      · simp only [Int.reduceNeg, Fin.isValue, GaussianInt.intCast_im, hn, ↓reduceIte,
-          neg_mul, one_mul, Zsqrtd.im_neg, Int.cast_neg, he, Bool.bne_true, Bool.not_false]
-          at hvi ⊢
-        rw [← GaussianInt.intCast_im] at ⊢
-        have hcoord := hvi
-        simp only [imag_coord] at hcoord
-        have hscoord :
-            (BandPackingSymmetrySlopeAction g T' p').2 -
-                (BandPackingSymmetrySlopeAction g T p).2 =
-              -((BandPackingSymmetryAffineVectorAction g
-                (BandVectors.1 (q i.succ) (q 0),
-                  BandVectors.2 (q i.succ) (q 0))).2.im : ℝ) :=
-                      by simpa using hs.2
-        linarith [hscoord, hcoord]
-      · simp only [Int.reduceNeg, Fin.isValue, GaussianInt.intCast_im, hn, Bool.false_eq_true,
-          ↓reduceIte, one_mul, he, bne_self_eq_false, neg_mul] at hvi ⊢
-        rw [← GaussianInt.intCast_im] at ⊢
-        have hcoord := hvi
-        simp only [imag_coord] at hcoord
-        have hscoord :
-            (BandPackingSymmetrySlopeAction g T' p').2 -
-                (BandPackingSymmetrySlopeAction g T p).2 =
-              -((BandPackingSymmetryAffineVectorAction g
-                (BandVectors.1 (q i.succ) (q 0),
-                  BandVectors.2 (q i.succ) (q 0))).2.im : ℝ) :=
-                      by simpa using hs.2
-        linarith [hscoord, hcoord]
+  · exact hslopes.1
+  · exact hslopes.2
   · exact (BandPackingSymmetryPartialOdometerActionFormulas g h h').2.2.2.2.2.2.1
 
 end ApollonianSuperharmonic

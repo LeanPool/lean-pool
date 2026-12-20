@@ -421,7 +421,7 @@ private theorem noThreeNeighbors :
   have hdegree := SimpleGridCycleSubgraphDegreeTwo X W E F hcycle'
     hXsubset hEsub
   let G : SimpleGraph X := SimpleGraph.fromRel fun s t =>
-    ({s.1, t.1} : Finset GaussianInt) ∈ E
+    ({s.val, t.val} : Finset GaussianInt) ∈ E
   have hxX : x ∈ X := ⟨{x, a}, hab, by simp⟩
   let xX : X := ⟨x, hxX⟩
   have haX : a ∈ X := ⟨{x, a}, hab, by simp⟩
@@ -1597,6 +1597,60 @@ private theorem noThreeDir :
     (fun h => hij (dirInj h)) (fun h => hik (dirInj h))
     (fun h => hjk (dirInj h))
 
+private theorem cycle_ray_jumps (p : List GaussianInt) (u v x : GaussianInt)
+    (eastEndpoint : x - ⟨0, 1⟩ + 1 + ⟨0, 1⟩ = x + 1)
+    (crossEastJump : ∀ q : GaussianInt,
+      ((q + 1, q + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
+        (q + 1 + ⟨0, 1⟩, q + 1) ∈ p.zip p.tail ++ [(v, u)]) →
+      (GridRayCrossingIndex (q + 1) p - GridRayCrossingIndex q p).natAbs = 1)
+    (crossNorthJump : ∀ q : GaussianInt,
+      ((q + 1 + ⟨0, 1⟩, q + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
+        (q + ⟨0, 1⟩, q + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)]) →
+      (GridRayCrossingIndex (q + ⟨0, 1⟩) p - GridRayCrossingIndex q p).natAbs = 1) :
+    let edges := p.zip p.tail ++ [(v, u)]
+    let c0 := x
+    let c1 := x - 1
+    let c2 := x - 1 - ⟨0, 1⟩
+    let c3 := x - ⟨0, 1⟩
+    let I := fun q => GridRayCrossingIndex q p
+    (((x, x + ⟨0, 1⟩) ∈ edges ∨ (x + ⟨0, 1⟩, x) ∈ edges) → (I c0 - I c1).natAbs = 1) ∧
+    (((x, x + 1) ∈ edges ∨ (x + 1, x) ∈ edges) → (I c0 - I c3).natAbs = 1) ∧
+    (((x - 1, x) ∈ edges ∨ (x, x - 1) ∈ edges) → (I c1 - I c2).natAbs = 1) ∧
+    (((x - ⟨0, 1⟩, x) ∈ edges ∨ (x, x - ⟨0, 1⟩) ∈ edges) → (I c3 - I c2).natAbs = 1) := by
+  intro edges c0 c1 c2 c3 I
+  have c1add : c1 + 1 = x := by dsimp [c1]; abel
+  have c1addi : c1 + 1 + ⟨0, 1⟩ = x + ⟨0, 1⟩ := by dsimp [c1]; abel
+  have c2add : c2 + 1 = x - ⟨0, 1⟩ := by dsimp [c2]; abel
+  have c2addi : c2 + 1 + ⟨0, 1⟩ = x := by dsimp [c2]; abel
+  have c2i : c2 + ⟨0, 1⟩ = x - 1 := by dsimp [c2]; abel
+  have c3i : c3 + ⟨0, 1⟩ = x := by dsimp [c3]; abel
+  have c3addi : c3 + 1 + ⟨0, 1⟩ = x + 1 := eastEndpoint
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro hNcyc
+    have hc : (c1 + 1, c1 + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
+        (c1 + 1 + ⟨0, 1⟩, c1 + 1) ∈ p.zip p.tail ++ [(v, u)] := by
+      simpa [edges, c1, c1add, c1addi] using hNcyc
+    have h := crossEastJump c1 hc
+    simpa [I, c0, c1, c1add] using h
+  · intro hEcyc
+    have hc : (c3 + 1 + ⟨0, 1⟩, c3 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
+        (c3 + ⟨0, 1⟩, c3 + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] := by
+      simpa [edges, c3, c3i, c3addi] using Or.symm hEcyc
+    have h := crossNorthJump c3 hc
+    simpa [I, c0, c3, c3i] using h
+  · intro hWcyc
+    have hc : (c2 + 1 + ⟨0, 1⟩, c2 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
+        (c2 + ⟨0, 1⟩, c2 + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] := by
+      simpa [edges, c2, c2addi, c2i] using Or.symm hWcyc
+    have h := crossNorthJump c2 hc
+    simpa [I, c1, c2, c2i] using h
+  · intro hScyc
+    have hc : (c2 + 1, c2 + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
+        (c2 + 1 + ⟨0, 1⟩, c2 + 1) ∈ p.zip p.tail ++ [(v, u)] := by
+      simpa [edges, c2, c2add] using hScyc
+    have h := crossEastJump c2 hc
+    simpa [I, c2, c3, c2add] using h
+
 private theorem hindexDiff :
     ∀ (U : ProtoTile), ∀ (V : ProtoTile), ∀ (F : Set (Finset GaussianInt)), ∀ (x : GaussianInt),
         ∀ (e : Finset GaussianInt), ∀ (f : Finset GaussianInt), (x ∈ e) → ((x ∈ f) → ((e ∈ F ∩
@@ -1656,7 +1710,8 @@ private theorem hindexDiff :
   let eDir : Fin 4 := 1
   let sDir : Fin 4 := 2
   let wDir : Fin 4 := 3
-  have c1addi : c1 + 1 + ⟨0, 1⟩ = x + ⟨0, 1⟩ := by dsimp [c1]; ring
+  obtain ⟨northJump, eastJump, westJump, southJump⟩ :=
+    cycle_ray_jumps p u v x c3addi crossEastJump crossNorthJump
   rcases (ExteriorMixedCycleProof.hsectorRay U V x e f hxe hxf hUedge hVedge no01 no10 no12 no21
       no23 no32 no30 no03 noSame0 noSame1 noSame2 noSame3 hpattern
       (ExteriorMixedCycleProof.rayAt0 x supportedRay) (ExteriorMixedCycleProof.rayAt1 x
@@ -1674,12 +1729,7 @@ private theorem hindexDiff :
         · exact noExtra _ hg nDir wDir eDir (by decide) (by decide) (by decide)
             (Or.inl heN) (Or.inr hfW) (Or.inl rfl)
       have hNcyc := cyclicPair x (x + ⟨0, 1⟩) (by simpa [heN] using he.1)
-      have hNjump : (I c0 - I c1).natAbs = 1 := by
-        have hc : (c1 + 1, c1 + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
-            (c1 + 1 + ⟨0, 1⟩, c1 + 1) ∈ p.zip p.tail ++ [(v, u)] := by
-          simpa [c1, c1add, c1addi] using hNcyc
-        have h := crossEastJump c1 hc
-        simpa [I, c0, c1, c1add] using h
+      have hNjump := northJump hNcyc
       have hEeq : I c0 = I c3 := ExteriorMixedCycleProof.hEeqAt936 F x p u v cyclicToEdge
           crossNorthEq c3i hEabsent
       have hneg : I c1 - I c3 = -(I c0 - I c1) := by rw [hEeq]; ring
@@ -1693,12 +1743,7 @@ private theorem hindexDiff :
         · exact noExtra _ hg eDir wDir nDir (by decide) (by decide) (by decide)
             (Or.inl heE) (Or.inr hfW) (Or.inl rfl)
       have hEcyc := cyclicPair x (x + 1) (by simpa [heE] using he.1)
-      have hEjump : (I c0 - I c3).natAbs = 1 := by
-        have hc : (c3 + 1 + ⟨0, 1⟩, c3 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
-            (c3 + ⟨0, 1⟩, c3 + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] := by
-          simpa [c3, c3i, c3addi] using Or.symm hEcyc
-        have h := crossNorthJump c3 hc
-        simpa [I, c0, c3, c3i] using h
+      have hEjump := eastJump hEcyc
       have hNeq : I c0 = I c1 := ExteriorMixedCycleProof.hNeqAt966 F x p u v cyclicToEdge
           crossEastEq c1add hNabsent
       refine Or.inl ⟨hexterior, ?_⟩
@@ -1716,12 +1761,7 @@ private theorem hindexDiff :
         · exact noExtra _ hg wDir eDir sDir (by decide) (by decide) (by decide)
             (Or.inr heW) (Or.inl hfE) (Or.inr rfl)
       have hWcyc := cyclicPair (x - 1) x (by simpa [heW] using he.1)
-      have hWjump : (I c1 - I c2).natAbs = 1 := by
-        have hc : (c2 + 1 + ⟨0, 1⟩, c2 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
-            (c2 + ⟨0, 1⟩, c2 + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] := by
-          simpa [c2, c2addi, c2i] using Or.symm hWcyc
-        have h := crossNorthJump c2 hc
-        simpa [I, c1, c2, c2i] using h
+      have hWjump := westJump hWcyc
       have hSeq : I c3 = I c2 := ExteriorMixedCycleProof.hSeqAt999 F x p u v cyclicToEdge
           crossEastEq c2add hSabsent
       refine Or.inl ⟨hexterior, ?_⟩
@@ -1735,12 +1775,7 @@ private theorem hindexDiff :
         · exact noExtra _ hg sDir eDir wDir (by decide) (by decide) (by decide)
             (Or.inr heS) (Or.inl hfE) (Or.inr rfl)
       have hScyc := cyclicPair (x - ⟨0, 1⟩) x (by simpa [heS] using he.1)
-      have hSjump : (I c3 - I c2).natAbs = 1 := by
-        have hc : (c2 + 1, c2 + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
-            (c2 + 1 + ⟨0, 1⟩, c2 + 1) ∈ p.zip p.tail ++ [(v, u)] := by
-          simpa [c2, c2add] using hScyc
-        have h := crossEastJump c2 hc
-        simpa [I, c2, c3, c2add] using h
+      have hSjump := southJump hScyc
       have hWeq : I c1 = I c2 := ExteriorMixedCycleProof.hWeqAt1029 F x p u v cyclicToEdge
           crossNorthEq c2addi c2i hWabsent
       have hneg : I c1 - I c3 = -(I c3 - I c2) := by rw [hWeq]; ring
@@ -1758,12 +1793,7 @@ private theorem hindexDiff :
         · exact noExtra _ hg nDir eDir wDir (by decide) (by decide) (by decide)
             (Or.inl heN) (Or.inl hfE) (Or.inr rfl)
       have hNcyc := cyclicPair x (x + ⟨0, 1⟩) (by simpa [heN] using he.1)
-      have hNjump : (I c0 - I c1).natAbs = 1 := by
-        have hc : (c1 + 1, c1 + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
-            (c1 + 1 + ⟨0, 1⟩, c1 + 1) ∈ p.zip p.tail ++ [(v, u)] := by
-          simpa [c1, c1add, c1addi] using hNcyc
-        have h := crossEastJump c1 hc
-        simpa [I, c0, c1, c1add] using h
+      have hNjump := northJump hNcyc
       have hWeq : I c1 = I c2 := ExteriorMixedCycleProof.hWeqAt1029 F x p u v cyclicToEdge
           crossNorthEq c2addi c2i hWabsent
       refine Or.inr ⟨hexterior, ?_⟩
@@ -1778,12 +1808,7 @@ private theorem hindexDiff :
         · exact noExtra _ hg wDir eDir nDir (by decide) (by decide) (by decide)
             (Or.inr heW) (Or.inl hfE) (Or.inl rfl)
       have hWcyc := cyclicPair (x - 1) x (by simpa [heW] using he.1)
-      have hWjump : (I c1 - I c2).natAbs = 1 := by
-        have hc : (c2 + 1 + ⟨0, 1⟩, c2 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
-            (c2 + ⟨0, 1⟩, c2 + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] := by
-          simpa [c2, c2addi, c2i] using Or.symm hWcyc
-        have h := crossNorthJump c2 hc
-        simpa [I, c1, c2, c2i] using h
+      have hWjump := westJump hWcyc
       have hNeq : I c0 = I c1 := ExteriorMixedCycleProof.hNeqAt1093 F x p u v cyclicToEdge
           crossEastEq c1add hNabsent
       refine Or.inr ⟨hexterior, ?_⟩
@@ -1802,12 +1827,7 @@ private theorem hindexDiff :
         · exact noExtra _ hg sDir wDir eDir (by decide) (by decide) (by decide)
             (Or.inr heS) (Or.inr hfW) (Or.inl rfl)
       have hScyc := cyclicPair (x - ⟨0, 1⟩) x (by simpa [heS] using he.1)
-      have hSjump : (I c3 - I c2).natAbs = 1 := by
-        have hc : (c2 + 1, c2 + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
-            (c2 + 1 + ⟨0, 1⟩, c2 + 1) ∈ p.zip p.tail ++ [(v, u)] := by
-          simpa [c2, c2add] using hScyc
-        have h := crossEastJump c2 hc
-        simpa [I, c2, c3, c2add] using h
+      have hSjump := southJump hScyc
       have hEeq : I c0 = I c3 := ExteriorMixedCycleProof.hEeqAt936 F x p u v cyclicToEdge
           crossNorthEq c3i hEabsent
       refine Or.inr ⟨hexterior, ?_⟩
@@ -1822,12 +1842,7 @@ private theorem hindexDiff :
         · exact noExtra _ hg eDir wDir sDir (by decide) (by decide) (by decide)
             (Or.inl heE) (Or.inr hfW) (Or.inr rfl)
       have hEcyc := cyclicPair x (x + 1) (by simpa [heE] using he.1)
-      have hEjump : (I c0 - I c3).natAbs = 1 := by
-        have hc : (c3 + 1 + ⟨0, 1⟩, c3 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] ∨
-            (c3 + ⟨0, 1⟩, c3 + 1 + ⟨0, 1⟩) ∈ p.zip p.tail ++ [(v, u)] := by
-          simpa [c3, c3i, c3addi] using Or.symm hEcyc
-        have h := crossNorthJump c3 hc
-        simpa [I, c0, c3, c3i] using h
+      have hEjump := eastJump hEcyc
       have hSeq : I c3 = I c2 := ExteriorMixedCycleProof.hSeqAt999 F x p u v cyclicToEdge
           crossEastEq c2add hSabsent
       refine Or.inr ⟨hexterior, ?_⟩

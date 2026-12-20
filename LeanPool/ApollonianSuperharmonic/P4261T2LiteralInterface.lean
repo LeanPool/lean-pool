@@ -85,8 +85,8 @@ structure P4261T2LiteralInterface (D C : BandCircle)
       (U, g) ∈ tiles.zip functions ∧
       (V, k) ∈ reverseTiles.zip reverseFunctions ∧
       {x, y} ∈ FootprintEdges U ∩ FootprintEdges V ∧
-      AncestorOdometer D.1.1 C.1.1 U T g h ∧
-      AncestorOdometer D.1.1 C.1.1 V T' k h'
+      AncestorOdometer D.val.val C.val.val U T g h ∧
+      AncestorOdometer D.val.val C.val.val V T' k h'
 
 end ApollonianSuperharmonic
 

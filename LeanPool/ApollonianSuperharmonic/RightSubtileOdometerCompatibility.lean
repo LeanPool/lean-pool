@@ -118,13 +118,14 @@ private theorem qdata :
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (T' : ProtoTile), ∀ (h : PartialOdometer), ∀ (h'
             : PartialOdometer), (∃ (p : ℝ × ℝ) (p' : ℝ × ℝ), PartialOdometerSlope h = some p ∧
             PartialOdometerSlope h' = some p' ∧ ∃ (q : Fin (4 : ℕ) → CircleCoordinates) (i : Fin
-            (3 : ℕ)) (e : Bool), ProperBandQuadruple q ∧ q (0 : Fin (4 : ℕ)) = C.1.1 ∧
+            (3 : ℕ)) (e : Bool), ProperBandQuadruple q ∧ q (0 : Fin (4 : ℕ)) = C.val.val ∧
             TileCentroid T' - TileCentroid T = (if e = true then (1 : ℝ) else (-1 : ℝ)) •
             GaussianRealPoint (BandVectors.1 (q (0 : Fin (4 : ℕ))) (q i.succ)) ∧ p'.1 - p.1 = (if
             e = true then (1 : ℝ) else (-1 : ℝ)) * (↑(BandVectors.2 (q (0 : Fin (4 : ℕ))) (q
             i.succ)).re : ℝ) ∧ p'.2 - p.2 = (if e = true then (1 : ℝ) else (-1 : ℝ)) *
             (↑(BandVectors.2 (q (0 : Fin (4 : ℕ))) (q i.succ)).im : ℝ)) → (∃ q : Fin 4 →
-            CircleCoordinates, ∃ _ : Fin 3, ∃ _ : Bool, ProperBandQuadruple q ∧ q 0 = C.1.1) ) := by
+            CircleCoordinates, ∃ _ : Fin 3, ∃ _ : Bool, ProperBandQuadruple q
+              ∧ q 0 = C.val.val) ) := by
   classical
   intro C T T' h h' hdata
   rcases hdata with ⟨p₀, p₁, hp₀, hp₁, q, i, e, hq, hqC, rest⟩
@@ -136,7 +137,7 @@ private theorem hrootAt310 :
       exact
         ∀ (C : BandCircle),
           ∀ (q : Fin (4 : ℕ) → CircleCoordinates),
-            ProperBandQuadruple q → q (0 : Fin (4 : ℕ)) = C.1.1 → 1 < (q 0).1
+            ProperBandQuadruple q → q (0 : Fin (4 : ℕ)) = C.val.val → 1 < (q 0).1
     ) := by
   classical
   intro C q hq hqC
@@ -161,29 +162,33 @@ private theorem edgeStepAt328 :
         (∀ (U : ProtoTile), ∀ (a : GaussianInt), ∀ (b : GaussianInt), {a, b} ∈ FootprintEdges U →
             a ∈ FootprintVertices U ∧ b ∈ FootprintVertices U) → (∀ (n : ℕ), (∀ m < n, (∀ (C :
             BandCircle), ∀ (T : ProtoTile), ∀ (T' : ProtoTile), ∀ (h : PartialOdometer), ∀ (h' :
-            PartialOdometer), C.1.1.1.toNat + C.1.1.1.toNat = m → RightLatticeAdjacent C T T' h
+            PartialOdometer), C.val.val.1.toNat + C.val.val.1.toNat = m
+              → RightLatticeAdjacent C T T' h
             h' → OdometerCompatibility h h') ∧ ∀ (C₀ : BandCircle), ∀ (Cᵢ : BandCircle), ∀ (T₀ :
             ProtoTile), ∀ (Tᵢ : ProtoTile), ∀ (h₀ : PartialOdometer), ∀ (hᵢ : PartialOdometer),
-            C₀.1.1.1.toNat + Cᵢ.1.1.1.toNat = m → SubtileLatticeAdjacent C₀ Cᵢ T₀ Tᵢ h₀ hᵢ →
+            C₀.val.val.1.toNat + Cᵢ.val.val.1.toNat = m → SubtileLatticeAdjacent C₀ Cᵢ T₀ Tᵢ h₀ hᵢ →
             OdometerCompatibility h₀ hᵢ) → (∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (T' :
-            ProtoTile), ∀ (h : PartialOdometer), ∀ (h' : PartialOdometer), (C.1.1.1.toNat +
-            C.1.1.1.toNat = n) → ((TileOdometer C.1.1 T h) → ((TileOdometer C.1.1 T' h') → ((∃ (p
+            ProtoTile), ∀ (h : PartialOdometer), ∀ (h' : PartialOdometer), (C.val.val.1.toNat +
+            C.val.val.1.toNat = n) → ((TileOdometer C.val.val T h) → ((TileOdometer
+              C.val.val T' h') → ((∃ (p
             : ℝ × ℝ) (p' : ℝ × ℝ), PartialOdometerSlope h = some p ∧ PartialOdometerSlope h' =
             some p' ∧ ∃ (q : Fin (4 : ℕ) → CircleCoordinates) (i : Fin (3 : ℕ)) (e : Bool),
-            ProperBandQuadruple q ∧ q (0 : Fin (4 : ℕ)) = C.1.1 ∧ TileCentroid T' - TileCentroid
+            ProperBandQuadruple q ∧ q (0 : Fin (4 : ℕ)) = C.val.val ∧ TileCentroid T' - TileCentroid
             T = (if e = true then (1 : ℝ) else (-1 : ℝ)) • GaussianRealPoint (BandVectors.1 (q (0
             : Fin (4 : ℕ))) (q i.succ)) ∧ p'.1 - p.1 = (if e = true then (1 : ℝ) else (-1 : ℝ)) *
             (↑(BandVectors.2 (q (0 : Fin (4 : ℕ))) (q i.succ)).re : ℝ) ∧ p'.2 - p.2 = (if e =
             true then (1 : ℝ) else (-1 : ℝ)) * (↑(BandVectors.2 (q (0 : Fin (4 : ℕ))) (q
             i.succ)).im : ℝ)) → (((h'.domain : Set GaussianInt) = FootprintVertices T') → ((¬((∃
             (g : BandPackingSymmetry) (P : FordFareyParameter), BandPackingSymmetryCircleAction g
-            (FordCircleCoordinate P.p P.q) = C.1.1) ∨ ∃ (g : BandPackingSymmetry) (K :
+            (FordCircleCoordinate P.p P.q) = C.val.val) ∨ ∃ (g : BandPackingSymmetry) (K :
             DiamondParameter), BandPackingSymmetryCircleAction g (DiamondRecursiveQuadruple K (0
-            : Fin (4 : ℕ))) = C.1.1)) → (∀ (p : List GaussianInt), (∀ (e : Finset GaussianInt), e
+            : Fin (4 : ℕ))) = C.val.val)) → (∀ (p : List GaussianInt), (∀ (e :
+              Finset GaussianInt), e
             ∈ FootprintEdges T ∩ FootprintEdges T' ↔ ∃ (a : GaussianInt) (b : GaussianInt) (l₁ :
             List GaussianInt) (l₂ : List GaussianInt), p = l₁ ++ a :: b :: l₂ ∧ e = {a, b}) → (∀
             (q : Fin (4 : ℕ) → CircleCoordinates), (ProperBandQuadruple q) → ((q (0 : Fin (4 :
-            ℕ)) = C.1.1) → (∀ (S : Fin (3 : ℕ) → Bool → ProtoTile), ∀ (hsx : Fin (3 : ℕ) → Bool →
+            ℕ)) = C.val.val) → (∀ (S : Fin (3 : ℕ) → Bool → ProtoTile), ∀ (hsx :
+              Fin (3 : ℕ) → Bool →
             PartialOdometer), (∀ (i : Fin (3 : ℕ)), ∀ (s : Bool), TileOdometer (q i.succ) (S i s)
             (hsx i s)) → ((∀ (x : LatticeCell), x ∈ T.cells ↔ ∃ (i : Fin (3 : ℕ)) (s : Bool), x ∈
             (S i s).cells) → ((∀ (i : Fin (3 : ℕ)), ∀ (s : Bool), FootprintVertices (S i s) ⊆
@@ -242,7 +247,7 @@ private theorem edgeStepAt328 :
           intro
           omega
       simpa [hqj] using hposcj
-    have hsub : TileSubodometer C.1.1 (q j.succ)
+    have hsub : TileSubodometer C.val.val (q j.succ)
         T (S j s) h (hsx j s) := by
       refine ⟨hOT, hchildren j s, hfoot j s, ?_, ?_, ?_⟩
       · intro z hz
@@ -262,13 +267,13 @@ private theorem edgeStepAt328 :
     have hltNat : (Int.toNat (q j.succ).1 : Nat) <
         Int.toNat (q 0).1 :=
       (Int.toNat_lt_toNat (by simpa [hqC] using C.property)).2 hlt
-    have hCeq : Int.toNat C.1.1.1 = Int.toNat (q 0).1 := by
+    have hCeq : Int.toNat C.val.val.1 = Int.toNat (q 0).1 := by
       simp [hqC]
-    have hltSum : Int.toNat C.1.1.1 + Int.toNat (q j.succ).1 < n := by
+    have hltSum : Int.toNat C.val.val.1 + Int.toNat (q j.succ).1 < n := by
       omega
-    have hltSum' : Int.toNat C.1.1.1 + Int.toNat Cj.1.1.1 < n := by
+    have hltSum' : Int.toNat C.val.val.1 + Int.toNat Cj.val.val.1 < n := by
       simpa [Cj] using hltSum
-    have hcpt := (ih (Int.toNat C.1.1.1 + Int.toNat Cj.1.1.1)
+    have hcpt := (ih (Int.toNat C.val.val.1 + Int.toNat Cj.val.val.1)
         hltSum').2
         C Cj T' (S j s) h' (hsx j s)
         (by omega) had
@@ -324,25 +329,28 @@ private theorem hzPAt435 :
 
 private abbrev hrootAt463 := ApollonianSuperharmonic.RightCompatibilityGeometry.hrootAt310
 
-private theorem edgeStepAt482 :
+private abbrev RightEdgeStepInputs : Prop :=
     (by
       classical
       exact
         (∀ (U : ProtoTile), ∀ (a : GaussianInt), ∀ (b : GaussianInt), {a, b} ∈ FootprintEdges U →
             a ∈ FootprintVertices U ∧ b ∈ FootprintVertices U) → (∀ (n : ℕ), (∀ m < n, (∀ (C :
             BandCircle), ∀ (T : ProtoTile), ∀ (T' : ProtoTile), ∀ (h : PartialOdometer), ∀ (h' :
-            PartialOdometer), C.1.1.1.toNat + C.1.1.1.toNat = m → RightLatticeAdjacent C T T' h
+            PartialOdometer), C.val.val.1.toNat + C.val.val.1.toNat = m
+              → RightLatticeAdjacent C T T' h
             h' → OdometerCompatibility h h') ∧ ∀ (C₀ : BandCircle), ∀ (Cᵢ : BandCircle), ∀ (T₀ :
             ProtoTile), ∀ (Tᵢ : ProtoTile), ∀ (h₀ : PartialOdometer), ∀ (hᵢ : PartialOdometer),
-            C₀.1.1.1.toNat + Cᵢ.1.1.1.toNat = m → SubtileLatticeAdjacent C₀ Cᵢ T₀ Tᵢ h₀ hᵢ →
+            C₀.val.val.1.toNat + Cᵢ.val.val.1.toNat = m → SubtileLatticeAdjacent C₀ Cᵢ T₀ Tᵢ h₀ hᵢ →
             OdometerCompatibility h₀ hᵢ) → (∀ (C₀ : BandCircle), ∀ (Cᵢ : BandCircle), ∀ (T₀ :
             ProtoTile), ∀ (Tᵢ : ProtoTile), ∀ (h₀ : PartialOdometer), ∀ (hᵢ : PartialOdometer),
-            (C₀.1.1.1.toNat + Cᵢ.1.1.1.toNat = n) → ((TileOdometer C₀.1.1 T₀ h₀) → ((TileOdometer
-            Cᵢ.1.1 Tᵢ hᵢ) → (((hᵢ.domain : Set GaussianInt) = FootprintVertices Tᵢ) → ((¬((∃ (g :
+            (C₀.val.val.1.toNat + Cᵢ.val.val.1.toNat = n) → ((TileOdometer
+              C₀.val.val T₀ h₀) → ((TileOdometer
+            Cᵢ.val.val Tᵢ hᵢ) → (((hᵢ.domain : Set GaussianInt) = FootprintVertices Tᵢ)
+              → ((¬((∃ (g :
             BandPackingSymmetry) (P : FordFareyParameter), BandPackingSymmetryCircleAction g
-            (FordCircleCoordinate P.p P.q) = C₀.1.1) ∨ ∃ (g : BandPackingSymmetry) (K :
+            (FordCircleCoordinate P.p P.q) = C₀.val.val) ∨ ∃ (g : BandPackingSymmetry) (K :
             DiamondParameter), BandPackingSymmetryCircleAction g (DiamondRecursiveQuadruple K (0
-            : Fin (4 : ℕ))) = C₀.1.1)) → (∀ (p : List GaussianInt), (∀ (a : GaussianInt), ∀ (b :
+            : Fin (4 : ℕ))) = C₀.val.val)) → (∀ (p : List GaussianInt), (∀ (a : GaussianInt), ∀ (b :
             GaussianInt), ∀ (l₁ : List GaussianInt), ∀ (l₂ : List GaussianInt), p = l₁ ++ a :: b
             :: l₂ → b = a + (1 : GaussianInt) ∨ b = a - (1 : GaussianInt) ∨ b = a + (⟨(0 : ℤ), (1
             : ℤ)⟩ : GaussianInt) ∨ b = a - (⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt)) → ((∀ (e : Finset
@@ -351,7 +359,8 @@ private theorem edgeStepAt482 :
             ∧ e = {a, b}) → (∀ (p₀ : ℝ × ℝ), ∀ (pᵢ : ℝ × ℝ), (PartialOdometerSlope h₀ = some p₀)
             → ((PartialOdometerSlope hᵢ = some pᵢ) → (∀ (q : Fin (4 : ℕ) → CircleCoordinates), ∀
             (i : Fin (3 : ℕ)), ∀ (s : Fin (4 : ℕ)), (ProperBandQuadruple q) → ((q (0 : Fin (4 :
-            ℕ)) = C₀.1.1) → ((q i.succ = Cᵢ.1.1) → ((TileCentroid Tᵢ - TileCentroid T₀ = (1 / 2 :
+            ℕ)) = C₀.val.val) → ((q i.succ = Cᵢ.val.val) → ((TileCentroid Tᵢ -
+              TileCentroid T₀ = (1 / 2 :
             ℝ) • GaussianRealPoint ((⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt) ^ (↑s : ℕ) *
             (BandVectors.1 (q i.succ) (q (0 : Fin (4 : ℕ))) + BandVectors.1 (q (0 : Fin (4 : ℕ)))
             (q i.succ))) ∧ pᵢ.1 - p₀.1 = ((1 / 2 : ℝ) • GaussianRealPoint ((-(⟨(0 : ℤ), (1 : ℤ)⟩
@@ -381,7 +390,9 @@ private theorem edgeStepAt482 :
             Fin (3 : ℕ))).succ)).im : ℝ) + (↑(BandVectors.2 (q (i + (2 : Fin (3 : ℕ))).succ) (q
             (i + (1 : Fin (3 : ℕ))).succ)).re : ℝ))) → (∀ u, ∀ v, ∀ l, ∀ r, p = l ++ u :: v :: r
             → ∃ c : ℤ, ∀ z, (z = u ∨ z = v) → z ∈ hᵢ.domain → z ∈ h₀.domain → hᵢ.value z -
-            h₀.value z = c)))))))))))))))))))))) ) := by
+            h₀.value z = c)))))))))))))))))))))) )
+
+private theorem edgeStepAt482 : RightEdgeStepInputs := by
   classical
   intro edge_endpoints n ih C₀ Cᵢ T₀ Tᵢ h₀ hᵢ hn hOT0 hOTi hdomi hex p hstep hpedges p₀ pᵢ hp₀
       hpᵢ q i s hq hqC hqI rest S hsx hchildren hcells hfoot hcent hdoms hvalues hslopes u v l r hpr
@@ -415,7 +426,7 @@ private theorem edgeStepAt482 :
           intro
           omega
       simpa [hqj] using hposcj
-    have hsub : TileSubodometer C₀.1.1 (q j.succ)
+    have hsub : TileSubodometer C₀.val.val (q j.succ)
         T₀ (S j t) h₀ (hsx j t) := by
       refine ⟨hOT0, hchildren j t, hfoot j t, ?_, ?_, ?_⟩
       · intro z hz; exact (hdoms z).mpr ⟨j, t, hz⟩
@@ -439,14 +450,10 @@ private theorem edgeStepAt482 :
     have hlt := hq.2 j
     have hltNat : (Int.toNat (q j.succ).1 : Nat) < Int.toNat (q 0).1 :=
       (Int.toNat_lt_toNat (by simpa [hqC] using C₀.property)).2 hlt
-    have hci : Int.toNat Cᵢ.1.1.1 = Int.toNat (q i.succ).1 := by
-      simp [hqI]
-    have hc0 : Int.toNat C₀.1.1.1 = Int.toNat (q 0).1 := by
-      simp [hqC]
-    have hcj : Int.toNat Cj.1.1.1 = Int.toNat (q j.succ).1 := by
-      simp [Cj]
-    have hltSum : Int.toNat Cᵢ.1.1.1 + Int.toNat (q j.succ).1 < n := by
-      omega
+    have hci : Int.toNat Cᵢ.val.val.1 = Int.toNat (q i.succ).1 := by simp [hqI]
+    have hc0 : Int.toNat C₀.val.val.1 = Int.toNat (q 0).1 := by simp [hqC]
+    have hcj : Int.toNat Cj.val.val.1 = Int.toNat (q j.succ).1 := by simp [Cj]
+    have hltSum : Int.toNat Cᵢ.val.val.1 + Int.toNat (q j.succ).1 < n := by omega
     have common : ∃ c : ℤ, ∀ z, (z = u ∨ z = v) →
         z ∈ hᵢ.domain → z ∈ h₀.domain → hᵢ.value z - h₀.value z = c := by
       have child_mem : ∀ z, z = u ∨ z = v → z ∈ (hsx j t).domain := by
@@ -501,7 +508,7 @@ private theorem edgeStepAt482 :
           rw [hvalues j t z hzS]
           omega
         · rcases had with hsubadj | hrev
-          · have hh := (ih (Int.toNat Cᵢ.1.1.1 + Int.toNat Cj.1.1.1)
+          · have hh := (ih (Int.toNat Cᵢ.val.val.1 + Int.toNat Cj.val.val.1)
               (by omega)).2 Cᵢ Cj Tᵢ (S j t) hᵢ (hsx j t) (by omega) hsubadj
             rcases hh with hd | ⟨c, hc⟩
             · exfalso
@@ -513,7 +520,7 @@ private theorem edgeStepAt482 :
               have hv := hc z (outer_mem z hz) hzS
               rw [hvalues j t z hzS]
               omega
-          · have hh := (ih (Int.toNat Cj.1.1.1 + Int.toNat Cᵢ.1.1.1)
+          · have hh := (ih (Int.toNat Cj.val.val.1 + Int.toNat Cᵢ.val.val.1)
               (by omega)).2 Cj Cᵢ (S j t) Tᵢ (hsx j t) hᵢ (by omega) hrev
             rcases hh with hd | ⟨c, hc⟩
             · exfalso
@@ -542,11 +549,11 @@ theorem RightSubtileOdometerCompatibility :
   have edge_endpoints := RightCompatibilityGeometry.edge_endpoints
   have main : ∀ n : Nat,
       (∀ (C : BandCircle) (T T' : ProtoTile) (h h' : PartialOdometer),
-        Int.toNat C.1.1.1 + Int.toNat C.1.1.1 = n →
+        Int.toNat C.val.val.1 + Int.toNat C.val.val.1 = n →
         RightLatticeAdjacent C T T' h h' → OdometerCompatibility h h') ∧
       (∀ (C₀ Cᵢ : BandCircle) (T₀ Tᵢ : ProtoTile)
         (h₀ hᵢ : PartialOdometer),
-        Int.toNat C₀.1.1.1 + Int.toNat Cᵢ.1.1.1 = n →
+        Int.toNat C₀.val.val.1 + Int.toNat Cᵢ.val.val.1 = n →
         SubtileLatticeAdjacent C₀ Cᵢ T₀ Tᵢ h₀ hᵢ →
         OdometerCompatibility h₀ hᵢ) := by
     intro n
@@ -559,16 +566,16 @@ theorem RightSubtileOdometerCompatibility :
         · exact singleton_case h h' hs
         · rcases hadj with ⟨hOT, hOT', hdata⟩
           have hdom : (h.domain : Set GaussianInt) = FootprintVertices T :=
-            PositiveCurvatureTileOdometerDomain C.1.1 T h C.property hOT
+            PositiveCurvatureTileOdometerDomain C.val.val T h C.property hOT
           have hdom' : (h'.domain : Set GaussianInt) = FootprintVertices T' :=
-            PositiveCurvatureTileOdometerDomain C.1.1 T' h' C.property hOT'
+            PositiveCurvatureTileOdometerDomain C.val.val T' h' C.property hOT'
           by_cases hex :
               (∃ (g : BandPackingSymmetry) (P : FordFareyParameter),
                 BandPackingSymmetryCircleAction g
-                  (FordCircleCoordinate P.p P.q) = C.1.1) ∨
+                  (FordCircleCoordinate P.p P.q) = C.val.val) ∨
               (∃ (g : BandPackingSymmetry) (K : DiamondParameter),
                 BandPackingSymmetryCircleAction g
-                  (DiamondRecursiveQuadruple K 0) = C.1.1)
+                  (DiamondRecursiveQuadruple K 0) = C.val.val)
           · exact ((OdometerAdjacencyInduction).2 C hex).1 T T' h h'
               ⟨hOT, hOT', hdata⟩
           · obtain ⟨x, y, path⟩ :=
@@ -606,16 +613,16 @@ theorem RightSubtileOdometerCompatibility :
         · exact singleton_case h₀ hᵢ hs
         · rcases hadj with ⟨hOT0, hOTi, hdata⟩
           have hdom0 : (h₀.domain : Set GaussianInt) = FootprintVertices T₀ :=
-            PositiveCurvatureTileOdometerDomain C₀.1.1 T₀ h₀ C₀.property hOT0
+            PositiveCurvatureTileOdometerDomain C₀.val.val T₀ h₀ C₀.property hOT0
           have hdomi : (hᵢ.domain : Set GaussianInt) = FootprintVertices Tᵢ :=
-            PositiveCurvatureTileOdometerDomain Cᵢ.1.1 Tᵢ hᵢ Cᵢ.property hOTi
+            PositiveCurvatureTileOdometerDomain Cᵢ.val.val Tᵢ hᵢ Cᵢ.property hOTi
           by_cases hex :
               (∃ (g : BandPackingSymmetry) (P : FordFareyParameter),
                 BandPackingSymmetryCircleAction g
-                  (FordCircleCoordinate P.p P.q) = C₀.1.1) ∨
+                  (FordCircleCoordinate P.p P.q) = C₀.val.val) ∨
               (∃ (g : BandPackingSymmetry) (K : DiamondParameter),
                 BandPackingSymmetryCircleAction g
-                  (DiamondRecursiveQuadruple K 0) = C₀.1.1)
+                  (DiamondRecursiveQuadruple K 0) = C₀.val.val)
           · exact ((OdometerAdjacencyInduction.2 C₀ hex).2 Cᵢ T₀ Tᵢ h₀ hᵢ
               ⟨hOT0, hOTi, hdata⟩)
           · obtain ⟨x, y, path⟩ :=
@@ -655,9 +662,9 @@ theorem RightSubtileOdometerCompatibility :
             exact hc z hzP hz0 hzi
   constructor
   · intro C T T' h h' hadj
-    exact main (Int.toNat C.1.1.1 + Int.toNat C.1.1.1) |>.1 C T T' h h' rfl hadj
+    exact main (Int.toNat C.val.val.1 + Int.toNat C.val.val.1) |>.1 C T T' h h' rfl hadj
   · intro C₀ Cᵢ T₀ Tᵢ h₀ hᵢ hadj
-    exact main (Int.toNat C₀.1.1.1 + Int.toNat Cᵢ.1.1.1) |>.2 C₀ Cᵢ T₀ Tᵢ h₀ hᵢ rfl hadj
+    exact main (Int.toNat C₀.val.val.1 + Int.toNat Cᵢ.val.val.1) |>.2 C₀ Cᵢ T₀ Tᵢ h₀ hᵢ rfl hadj
 
 end ApollonianSuperharmonic
 

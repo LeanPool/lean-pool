@@ -25,7 +25,7 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem P5300T1CenteredCellGeometry (K : DiamondParameter) :
-    let k := K.1
+    let k := K.val
     let C : GaussianInt := ⟨0, 2 * (k : Int)⟩
     let c : Fin 3 → GaussianInt :=
       ![⟨1, 4 * (k : Int) + 1⟩,
@@ -66,7 +66,7 @@ theorem P5300T1CenteredCellGeometry (K : DiamondParameter) :
     norm_num
     omega
   dsimp only
-  refine ⟨nonempty K.1 K.2, diamond K.1, ?_⟩
+  refine ⟨nonempty K.val K.property, diamond K.val, ?_⟩
   intro t hp
   fin_cases t
   · constructor
@@ -77,29 +77,29 @@ theorem P5300T1CenteredCellGeometry (K : DiamondParameter) :
     · simp [P5124T1ParentModel]
     · simp [P5124T1ParentModel, Zsqrtd.ext_iff]
       constructor <;> ring
-  · have hm : 0 < K.1 - 1 := by
+  · have hm : 0 < K.val - 1 := by
       simp [DiamondRecursiveQuadruple] at hp
       by_contra hn
-      have hz : K.1 - 1 = 0 := by omega
+      have hz : K.val - 1 = 0 := by omega
       simp [hz] at hp
     constructor
-    · exact (nonempty (K.1 - 1) hm).image _
-    · change ((DiamondTile (K.1 - 1)).cells.image
-        (GaussianTranslation ⟨(K.1 : Int), 1 - (K.1 : Int)⟩)).image _ = _
+    · exact (nonempty (K.val - 1) hm).image _
+    · change ((DiamondTile (K.val - 1)).cells.image
+        (GaussianTranslation ⟨(K.val : Int), 1 - (K.val : Int)⟩)).image _ = _
       rw [Finset.image_image]
       have hfun : (fun z : GaussianInt =>
-          (⟨2 * (K.1 : Int), 0⟩ : GaussianInt) -
-            GaussianTranslation ⟨(K.1 : Int), 1 - (K.1 : Int)⟩ z - 1 - ⟨0, 1⟩) =
-          GaussianTranslation ⟨(K.1 : Int), 1 - (K.1 : Int)⟩ ∘
+          (⟨2 * (K.val : Int), 0⟩ : GaussianInt) -
+            GaussianTranslation ⟨(K.val : Int), 1 - (K.val : Int)⟩ z - 1 - ⟨0, 1⟩) =
+          GaussianTranslation ⟨(K.val : Int), 1 - (K.val : Int)⟩ ∘
             (fun z : GaussianInt =>
-              (⟨0, 2 * ((K.1 - 1 : Nat) : Int)⟩ : GaussianInt) - z - 1 - ⟨0, 1⟩) := by
+              (⟨0, 2 * ((K.val - 1 : Nat) : Int)⟩ : GaussianInt) - z - 1 - ⟨0, 1⟩) := by
         funext z
         ext <;> simp [GaussianTranslation,
-          Nat.cast_sub K.2] <;> ring
-      change (DiamondTile (K.1 - 1)).cells.image
+          Nat.cast_sub K.property] <;> ring
+      change (DiamondTile (K.val - 1)).cells.image
         (fun z : GaussianInt =>
-          (⟨2 * (K.1 : Int), 0⟩ : GaussianInt) -
-            GaussianTranslation ⟨(K.1 : Int), 1 - (K.1 : Int)⟩ z - 1 - ⟨0, 1⟩) = _
+          (⟨2 * (K.val : Int), 0⟩ : GaussianInt) -
+            GaussianTranslation ⟨(K.val : Int), 1 - (K.val : Int)⟩ z - 1 - ⟨0, 1⟩) = _
       rw [hfun, ← Finset.image_image, diamond]
       rfl
 

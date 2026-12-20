@@ -29,6 +29,16 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
+private theorem raw_boundary_interface (T U : ProtoTile) (a c : GaussianInt)
+    (h : T.cells.Nonempty ∧ U.cells.Nonempty ∧ Disjoint T.cells U.cells ∧
+      SimpleGridPathBetween
+        (BoundaryFootprintVertices T ∩ BoundaryFootprintVertices U)
+        (BoundaryFootprintEdges T ∩ BoundaryFootprintEdges U) a c) :
+    SimpleGridPathBetween (FootprintVertices T ∩ FootprintVertices U)
+      (FootprintEdges T ∩ FootprintEdges U) a c := by
+  have eqs := P5290T1RawBoundaryInterfaces T U h.1 h.2.1 h.2.2.1
+  simpa only [eqs.1, eqs.2] using h.2.2.2
+
 theorem P5260T1UnitInterfaces (k : Nat) (hk : 0 < k)
     (i : Fin 3) (b : Bool) (hi : i ≠ 2)
     (hreg : 1 < k ∨ (i = 1 ∧ b = false) ∨ (i = 0 ∧ b = true)) :
@@ -42,15 +52,7 @@ theorem P5260T1UnitInterfaces (k : Nat) (hk : 0 < k)
           I.otherCA = M.2.2.1 ∧ A.otherAB = M.2.2.1 ∧
           M.2.2.1 ≠ M.2.2.2 := by
 -- BODY
-  have raw (T U : ProtoTile) (a c : GaussianInt)
-      (h : T.cells.Nonempty ∧ U.cells.Nonempty ∧ Disjoint T.cells U.cells ∧
-        SimpleGridPathBetween
-          (BoundaryFootprintVertices T ∩ BoundaryFootprintVertices U)
-          (BoundaryFootprintEdges T ∩ BoundaryFootprintEdges U) a c) :
-      SimpleGridPathBetween (FootprintVertices T ∩ FootprintVertices U)
-        (FootprintEdges T ∩ FootprintEdges U) a c := by as_aux_lemma =>
-    have eqs := P5290T1RawBoundaryInterfaces T U h.1 h.2.1 h.2.2.1
-    simpa only [eqs.1, eqs.2] using h.2.2.2
+  have raw := raw_boundary_interface
   have even (i : Fin 3) (hi : i ≠ 2) (hreg : 1 < k ∨ i = 1) :
       let M := P5260T1PlacementLedger k i false
       let D := DiamondTile k

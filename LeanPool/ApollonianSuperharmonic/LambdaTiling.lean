@@ -27,13 +27,13 @@ namespace ApollonianSuperharmonic
 theorem LambdaTiling : ∀ C : BandCircle, ∃ T : ProtoTile,
     LatticeTile T ∧ QuarterTurnSymmetric T ∧
       ExactTileTiling (RegularTileFamily T (TilingLattice C)) ∧
-      (C.1.1.1 ≠ 1 →
+      (C.val.val.1 ≠ 1 →
         Nat.card {U : ProtoTile //
           U ∈ RegularTileFamily T (TilingLattice C) ∧ U ≠ T ∧
             TileBordering T U} = 6) := by
 -- BODY
   intro C
-  by_cases hcurv : C.1.1.1 = 1
+  by_cases hcurv : C.val.val.1 = 1
   · obtain ⟨T, hlat, harea, hsym, htile⟩ := CurvatureOneTileBase C hcurv
     exact ⟨T, hlat, hsym, htile, fun hne => False.elim (hne hcurv)⟩
   · obtain ⟨q, hsemi, hqC, hlt, huniq⟩ := Or.resolve_left (BandGenealogy C) hcurv
@@ -41,7 +41,7 @@ theorem LambdaTiling : ∀ C : BandCircle, ∃ T : ProtoTile,
       refine ⟨hsemi, ?_⟩
       intro j
       simpa [hqC] using hlt j
-    obtain ⟨T, hT⟩ := BandPrototileExists C.1
+    obtain ⟨T, hT⟩ := BandPrototileExists C.val
     obtain ⟨hlat, harea, hcomplements, hsym, hT3, hT4, hT5, hT6⟩ :=
       BandTileSimultaneousInduction q hproper T (by simpa [hqC] using hT)
     obtain ⟨htile, hcard⟩ :=

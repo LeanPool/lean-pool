@@ -26,6 +26,80 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
+private theorem shifted_routed_occurrences_common_edge
+    (q : Fin 4 → CircleCoordinates) (cfg : BandOrderedGeneralConfiguration q)
+    (C0 : BandCircle) (T : ProtoTile)
+    (cert : BandOrderedGeneralLayoutCertificate q cfg C0 T)
+    (a b : PeriodicSubtileIndex) (x : GaussianInt) (j : Fin 4)
+    (hab : a ≠ b)
+    (hpair : ¬ ((a.label = .A ∧ b.label = .B ∨ a.label = .B ∧ b.label = .A) ∧
+      a.first = b.first ∧ a.second = b.second))
+    (hpair' : ¬ ((b.label = .A ∧ a.label = .B ∨ b.label = .B ∧ a.label = .A) ∧
+      b.first = a.first ∧ b.second = a.second))
+    (ha : LatticeVertexIncidentCell x j ∈
+      (SubtileOccurrenceInterpretation cert.P cert.u cert.v a).cells)
+    (hb : LatticeVertexIncidentCell x (j + 2) ∈
+      (SubtileOccurrenceInterpretation cert.P cert.u cert.v b).cells) :
+    ∃ e : Finset GaussianInt, x ∈ e ∧
+      e ∈ FootprintEdges (SubtileOccurrenceInterpretation cert.P cert.u cert.v a) ∩
+        FootprintEdges (SubtileOccurrenceInterpretation cert.P cert.u cert.v b) := by
+  classical
+  have hOA : cert.O.cells ⊆ (cert.P 0 true).cells := by
+    intro z hz
+    apply (cert.plus_union z).mpr
+    exact ⟨0, false, by simpa [← cert.precursor_eq] using hz⟩
+  have hOB : cert.O.cells ⊆ (cert.P 0 false).cells := by
+    intro z hz
+    apply (cert.minus_union z).mpr
+    exact ⟨0, true, by simpa [← cert.precursor_cells] using hz⟩
+  have corner (r : Fin 4) : x ∈ FootprintVertices
+      (⟨{LatticeVertexIncidentCell x r}, LatticeVertexIncidentCell x r⟩ : ProtoTile) := by
+    simp only [FootprintVertices, Finset.singleton_nonempty, ite_true,
+      Set.mem_ofPred_eq, Finset.mem_singleton, exists_eq_left]
+    fin_cases r <;> simp [LatticeVertexIncidentCell, Zsqrtd.ext_iff]
+  have hma : LatticeVertexIncidentCell x j ∈
+      (ModifiedSubtileOccurrenceInterpretation cert.P cert.O cert.u cert.v a).cells :=
+    P3102T2IsolatedRoutedCellSurvival cert.P cert.O cert.u cert.v
+      hOA hOB cert.partition cert.precursor_isolated a b hab hpair
+      x _ _ ha hb (corner j) (corner (j + 2))
+  have hmb : LatticeVertexIncidentCell x (j + 2) ∈
+      (ModifiedSubtileOccurrenceInterpretation cert.P cert.O cert.u cert.v b).cells :=
+    P3102T2IsolatedRoutedCellSurvival cert.P cert.O cert.u cert.v
+      hOA hOB cert.partition cert.precursor_isolated b a (Ne.symm hab) hpair'
+      x _ _ hb ha (corner (j + 2)) (corner j)
+  have hpartition : ∀ c : LatticeCell, ∃! o : PeriodicSubtileIndex,
+      c ∈ (cert.modified.tile o).cells := by
+    intro c
+    simpa only [cert.modified_tile] using cert.partition c
+  have hmodified_edge := P3102T2OppositeOwnersCommonEdge cert.modified
+    hpartition a b hab x j
+    (by simpa only [cert.modified_tile] using hma)
+    (by simpa only [cert.modified_tile] using hmb)
+  have modified_subset (o : PeriodicSubtileIndex) :
+      (cert.modified.tile o).cells ⊆
+        (SubtileOccurrenceInterpretation cert.P cert.u cert.v o).cells := by
+    rw [cert.modified_tile]
+    cases o with
+    | mk label m n =>
+      cases label with
+      | B | C | D | E | F => exact Finset.Subset.refl _
+      | A =>
+        intro z hz
+        obtain ⟨c, hc, he⟩ := Finset.mem_image.mp hz
+        exact Finset.mem_image.mpr ⟨c, (Finset.mem_sdiff.mp hc).1, he⟩
+  have restore (o : PeriodicSubtileIndex) (e : Finset GaussianInt)
+      (he : e ∈ FootprintEdges (cert.modified.tile o)) :
+      e ∈ FootprintEdges
+        (SubtileOccurrenceInterpretation cert.P cert.u cert.v o) := by
+    obtain ⟨c, hc, hedge⟩ := he
+    exact ⟨c, modified_subset o hc, hedge⟩
+  obtain ⟨e, hxe, hea, heb⟩ := hmodified_edge
+  have he : e ∈ FootprintEdges
+      (SubtileOccurrenceInterpretation cert.P cert.u cert.v a) ∩
+      FootprintEdges (SubtileOccurrenceInterpretation cert.P cert.u cert.v b) :=
+    ⟨restore a e hea, restore b e heb⟩
+  exact ⟨e, hxe, he⟩
+
 theorem BandOrderedGeneralShiftedRoutedBoundaryLocalization
     (q : Fin 4 -> CircleCoordinates)
     (cfg : BandOrderedGeneralConfiguration q)
@@ -120,60 +194,8 @@ theorem BandOrderedGeneralShiftedRoutedBoundaryLocalization
     apply hpair
     exact ⟨h.1.elim (fun h => Or.inr ⟨h.2, h.1⟩)
       (fun h => Or.inl ⟨h.2, h.1⟩), h.2.1.symm, h.2.2.symm⟩
-  have hOA : cert.O.cells ⊆ (cert.P 0 true).cells := by
-    intro z hz
-    apply (cert.plus_union z).mpr
-    exact ⟨0, false, by simpa [← cert.precursor_eq] using hz⟩
-  have hOB : cert.O.cells ⊆ (cert.P 0 false).cells := by
-    intro z hz
-    apply (cert.minus_union z).mpr
-    exact ⟨0, true, by simpa [← cert.precursor_cells] using hz⟩
-  have corner (r : Fin 4) : x ∈ FootprintVertices
-      (⟨{LatticeVertexIncidentCell x r}, LatticeVertexIncidentCell x r⟩ : ProtoTile) := by
-    simp only [FootprintVertices, Finset.singleton_nonempty, ite_true,
-      Set.mem_ofPred_eq, Finset.mem_singleton, exists_eq_left]
-    fin_cases r <;> simp [LatticeVertexIncidentCell, Zsqrtd.ext_iff]
-  have hma : LatticeVertexIncidentCell x j ∈
-      (ModifiedSubtileOccurrenceInterpretation cert.P cert.O cert.u cert.v a).cells :=
-    P3102T2IsolatedRoutedCellSurvival cert.P cert.O cert.u cert.v
-      hOA hOB cert.partition cert.precursor_isolated a b hab hpair
-      x _ _ ha hb (corner j) (corner (j + 2))
-  have hmb : LatticeVertexIncidentCell x (j + 2) ∈
-      (ModifiedSubtileOccurrenceInterpretation cert.P cert.O cert.u cert.v b).cells :=
-    P3102T2IsolatedRoutedCellSurvival cert.P cert.O cert.u cert.v
-      hOA hOB cert.partition cert.precursor_isolated b a (Ne.symm hab) hpair'
-      x _ _ hb ha (corner (j + 2)) (corner j)
-  have hpartition : ∀ c : LatticeCell, ∃! o : PeriodicSubtileIndex,
-      c ∈ (cert.modified.tile o).cells := by
-    intro c
-    simpa only [cert.modified_tile] using cert.partition c
-  have hmodified_edge := P3102T2OppositeOwnersCommonEdge cert.modified
-    hpartition a b hab x j
-    (by simpa only [cert.modified_tile] using hma)
-    (by simpa only [cert.modified_tile] using hmb)
-  have modified_subset (o : PeriodicSubtileIndex) :
-      (cert.modified.tile o).cells ⊆
-        (SubtileOccurrenceInterpretation cert.P cert.u cert.v o).cells := by
-    rw [cert.modified_tile]
-    cases o with
-    | mk label m n =>
-      cases label with
-      | B | C | D | E | F => exact Finset.Subset.refl _
-      | A =>
-        intro z hz
-        obtain ⟨c, hc, he⟩ := Finset.mem_image.mp hz
-        exact Finset.mem_image.mpr ⟨c, (Finset.mem_sdiff.mp hc).1, he⟩
-  have restore (o : PeriodicSubtileIndex) (e : Finset GaussianInt)
-      (he : e ∈ FootprintEdges (cert.modified.tile o)) :
-      e ∈ FootprintEdges
-        (SubtileOccurrenceInterpretation cert.P cert.u cert.v o) := by
-    obtain ⟨c, hc, hedge⟩ := he
-    exact ⟨c, modified_subset o hc, hedge⟩
-  obtain ⟨e, hxe, hea, heb⟩ := hmodified_edge
-  have he : e ∈ FootprintEdges
-      (SubtileOccurrenceInterpretation cert.P cert.u cert.v a) ∩
-      FootprintEdges (SubtileOccurrenceInterpretation cert.P cert.u cert.v b) :=
-    ⟨restore a e hea, restore b e heb⟩
+  obtain ⟨e, hxe, he⟩ :=
+    shifted_routed_occurrences_common_edge q cfg C0 T cert a b x j hab hpair hpair' ha hb
   have hinc : AllowedSubtileIncidence a b :=
     (BandOriginalOccurrenceIntersectionClassification q cfg C0 T cert a b hab).1
       ⟨e, he⟩

@@ -557,7 +557,7 @@ end BandAcyclicIndegreeGeometry
 
 theorem BandTileAcyclicIndegree :
     ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (h : PartialOdometer), ∀ (g :
-        IntegerLatticeFunction), (BandPrototile C.1.1 T) → ((TileOdometer C.1.1 T h) →
+        IntegerLatticeFunction), (BandPrototile C.val.val T) → ((TileOdometer C.val.val T h) →
         (((h.domain : Set GaussianInt) = FootprintVertices T) → ((GlobalOdometerExtends g h) → (
     let D := h.domain.filter fun x =>
       @decide (x ∉ BoundaryFootprintVertices T) (Classical.propDecidable _)
@@ -631,7 +631,7 @@ theorem BandTileAcyclicIndegree :
           (l.domain.filter fun x => @decide (x ∉ BoundaryFootprintVertices V)
             (Classical.propDecidable _)) (fun x => 2 + FourNeighborLaplacian f' x))
         change Xor (∃ F : FordFareyParameter, 1 < F.q ∧ p = FordRecursiveQuadruple F)
-          (Xor (∃ K : DiamondParameter, 1 < K.1 ∧ p = DiamondRecursiveQuadruple K)
+          (Xor (∃ K : DiamondParameter, 1 < K.val ∧ p = DiamondRecursiveQuadruple K)
             (Nonempty (BandOrderedGeneralConfiguration p))) at hregime
         rcases hregime with ⟨⟨F, hF, hpF⟩, _⟩ | ⟨hregime, _⟩
         · have hroot : p 0 = FordCircleCoordinate F.p F.q := BandAcyclicIndegreeGeometry.hroot q
@@ -744,7 +744,7 @@ theorem BandTileAcyclicIndegree :
               @of_decide_eq_true _ (Classical.propDecidable _) hx'.2
             dsimp [σ]
             rw [hlap x hx'.1 hnb]) oD
-  exact main _ C.1.1 T h g rfl hodo hdom hext
+  exact main _ C.val.val T h g rfl hodo hdom hext
 
 end ApollonianSuperharmonic
 

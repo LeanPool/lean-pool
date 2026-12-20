@@ -59,8 +59,8 @@ structure BandOrderedGeneralSubtileNormalizationCertificate
     (h₀ hᵢ : PartialOdometer) (x : GaussianInt) where
 -- BODY
   presentation_proper : ProperBandQuadruple q
-  presentation_child : q 0 = C₀.1.1
-  presentation_parent : q i.succ = Cᵢ.1.1
+  presentation_child : q 0 = C₀.val.val
+  presentation_parent : q i.succ = Cᵢ.val.val
   /-- The cyclic parent rotation used before applying the packing symmetry. -/
   parentRotation : Fin 3
   /-- The single packing-symmetry word used throughout the normalization. -/
@@ -78,11 +78,11 @@ structure BandOrderedGeneralSubtileNormalizationCertificate
   configuration : BandOrderedGeneralConfiguration normalizedPresentation
   /-- The positive root circle in the normalized presentation. -/
   normalizedCircle : BandCircle
-  normalized_circle_eq : normalizedPresentation 0 = normalizedCircle.1.1
+  normalized_circle_eq : normalizedPresentation 0 = normalizedCircle.val.val
   /-- The transformed positive circle of the fixed tile odometer. -/
   normalizedFixedCircle : BandCircle
-  normalized_fixed_circle_eq : normalizedFixedCircle.1.1 =
-    BandPackingSymmetryCircleAction symmetry Cᵢ.1.1
+  normalized_fixed_circle_eq : normalizedFixedCircle.val.val =
+    BandPackingSymmetryCircleAction symmetry Cᵢ.val.val
   /-- The literal transformed root support. -/
   normalizedRoot : ProtoTile
   /-- The literal transformed fixed support. -/
@@ -106,7 +106,7 @@ structure BandOrderedGeneralSubtileNormalizationCertificate
   normalized_root_odometer :
     TileOdometer (normalizedPresentation 0) normalizedRoot normalizedRootFunction
   normalized_fixed_odometer :
-    TileOdometer normalizedFixedCircle.1.1 normalizedFixed normalizedFixedFunction
+    TileOdometer normalizedFixedCircle.val.val normalizedFixed normalizedFixedFunction
   /-- The defined slope of the transformed root odometer. -/
   normalizedRootSlope : ℝ × ℝ
   /-- The defined slope of the transformed fixed odometer. -/
@@ -120,7 +120,7 @@ structure BandOrderedGeneralSubtileNormalizationCertificate
   /-- The transported quarter-turn index of that subtile-adjacency witness. -/
   normalizedQuarterTurn : Fin 4
   normalized_parent_coordinate :
-    normalizedPresentation normalizedParentSlot.succ = normalizedFixedCircle.1.1
+    normalizedPresentation normalizedParentSlot.succ = normalizedFixedCircle.val.val
   normalized_adjacency_centroid :
     TileCentroid normalizedFixed - TileCentroid normalizedRoot =
       (1 / 2 : ℝ) • GaussianRealPoint

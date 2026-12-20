@@ -49,8 +49,8 @@ inductive P4458T1BoundarySide
   | recursive
       (frame : P4458T1BoundaryFrame C orientation base U V g h)
       (outerSlot : Fin 3)
-      (parent : frame.outer.1.1 = F.q outerSlot.succ)
-      (ancestor : AncestorOdometer frame.outer.1.1 F.outer.1.1
+      (parent : frame.outer.val.val = F.q outerSlot.succ)
+      (ancestor : AncestorOdometer frame.outer.val.val F.outer.val.val
         frame.tile F.tile frame.odometer F.odometer)
 
 end ApollonianSuperharmonic

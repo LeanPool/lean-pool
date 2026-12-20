@@ -12,6 +12,8 @@ public import LeanPool.ApollonianSuperharmonic.SubtileOccurrenceInterpretation
 public import LeanPool.ApollonianSuperharmonic.TileTranslationFormulas
 public import LeanPool.ApollonianSuperharmonic.TouchingTriple
 
+import LeanPool.ApollonianSuperharmonic.BoundaryFootprintInclusion
+
 -- [TABLET NODE: P4670T1OrdinaryEdges]
 
 /-!
@@ -55,17 +57,7 @@ theorem P4670T1OrdinaryEdges
 -- BODY
   classical
   let common (A B : ProtoTile) := (FootprintEdges A ∩ FootprintEdges B).Nonempty
-  have boundary (U : ProtoTile) (e : Finset GaussianInt)
-      (he : e ∈ BoundaryFootprintEdges U) : e ∈ FootprintEdges U := by
-    rcases he with ⟨z, ⟨rfl, h⟩ | ⟨rfl, h⟩⟩
-    · rcases h with ⟨hz, _⟩ | ⟨_, hz⟩
-      · exact ⟨z, hz, Or.inl rfl⟩
-      · refine ⟨z - ⟨0, 1⟩, hz, Or.inr (Or.inr (Or.inr ?_))⟩
-        congr 1 <;> simp [Zsqrtd.ext_iff]
-    · rcases h with ⟨hz, _⟩ | ⟨_, hz⟩
-      · exact ⟨z, hz, Or.inr (Or.inl rfl)⟩
-      · refine ⟨z - 1, hz, Or.inr (Or.inr (Or.inl ?_))⟩
-        congr 1 <;> simp []
+  have boundary := BoundaryFootprintInclusion.boundaryEdge
   have pair (A B : ProtoTile) (ha : A.cells.Nonempty) (hb : B.cells.Nonempty)
       (ht : TileTouching A B) : common A B := by
     rcases ht with h | h | h

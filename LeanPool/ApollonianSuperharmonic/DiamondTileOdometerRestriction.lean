@@ -35,9 +35,9 @@ namespace DiamondRestrictionProof
 
 private theorem geometry :
     (∀ (T : ProtoTile), ((P4207T1FormulaRestriction T).domain : Set GaussianInt) =
-        FootprintVertices T) → (∀ K : DiamondParameter, FootprintVertices (DiamondTile K.1) =
+        FootprintVertices T) → (∀ K : DiamondParameter, FootprintVertices (DiamondTile K.val) =
         DiamondVertexDomains K false ∧ PartialOdometerSquares (P4207T1FormulaRestriction
-        (DiamondTile K.1)) = DiamondCellDomain K.1) := by
+        (DiamondTile K.val)) = DiamondCellDomain K.val) := by
   classical
   intro domain
   rintro ⟨k, hk⟩
@@ -87,14 +87,14 @@ private theorem geometry :
 private theorem slope :
     (∀ (T : ProtoTile), ∀ (x : GaussianInt), (x ∈ (P4207T1FormulaRestriction T).domain) →
         ((P4207T1FormulaRestriction T).value x = P4207T1DiamondFormula x)) → ((∀ K :
-        DiamondParameter, FootprintVertices (DiamondTile K.1) = DiamondVertexDomains K false ∧
-        PartialOdometerSquares (P4207T1FormulaRestriction (DiamondTile K.1)) =
-        DiamondCellDomain K.1) → (∀ (K : DiamondParameter), PartialOdometerSlope
-        (P4207T1FormulaRestriction (DiamondTile K.1)) = some ((↑K.1 : ℝ) / (2 : ℝ), -((↑K.1 :
+        DiamondParameter, FootprintVertices (DiamondTile K.val) = DiamondVertexDomains K false ∧
+        PartialOdometerSquares (P4207T1FormulaRestriction (DiamondTile K.val)) =
+        DiamondCellDomain K.val) → (∀ (K : DiamondParameter), PartialOdometerSlope
+        (P4207T1FormulaRestriction (DiamondTile K.val)) = some ((↑K.val : ℝ) / (2 : ℝ), -((↑K.val :
         ℝ) / (2 : ℝ))))) := by
   classical
   intro value geometry K
-  let k := K.1
+  let k := K.val
   let h := P4207T1FormulaRestriction (DiamondTile k)
   have squares : PartialOdometerSquares h = DiamondCellDomain k := (geometry K).2
   let r : Nat → Nat := fun y => min (y + 1) (2 * k - y)
@@ -178,12 +178,12 @@ private theorem slope :
       _ = _ := by rw [← Finset.mul_sum, triangle]; ring
   have count : ((DiamondCellDomain k).card : Int) =
       2 * (k : Int) * ((k : Int) + 1) := by
-    have hc := (DiamondTileGeometry k K.2).2
+    have hc := (DiamondTileGeometry k K.property).2
     change (DiamondCellDomain k).card = 2 * k * (k + 1) at hc
     exact_mod_cast hc
   have nonempty : (DiamondCellDomain k).Nonempty := by
     apply Finset.card_pos.mp
-    have hk := K.2
+    have hk := K.property
     have hc : 0 < ((DiamondCellDomain k).card : Int) := by
       rw [count]
       positivity
@@ -256,7 +256,7 @@ private theorem certificates :
         FootprintVertices T) → ((∀ (T : ProtoTile), ∀ (x : GaussianInt), (x ∈
         (P4207T1FormulaRestriction T).domain) → ((P4207T1FormulaRestriction T).value x =
         P4207T1DiamondFormula x)) → ((∀ (K : DiamondParameter), PartialOdometerSlope
-        (P4207T1FormulaRestriction (DiamondTile K.1)) = some (((K.1 : Real) / 2), -((K.1 :
+        (P4207T1FormulaRestriction (DiamondTile K.val)) = some (((K.val : Real) / 2), -((K.val :
         Real) / 2))) → ((∀ (z : GaussianInt), ∀ (x : GaussianInt), (OdometerTranslation
         (P4207T1FormulaRestriction ⟨{x}, x⟩) (CurvatureOneOdometer z)) → (TileOdometer (1, 1 +
         2 * z) ⟨{x}, x⟩ (P4207T1FormulaRestriction ⟨{x}, x⟩))) → (∀ n, ∀ (hn : 0 < n),
@@ -414,14 +414,14 @@ end DiamondRestrictionProof
 theorem DiamondTileOdometerRestriction (K : DiamondParameter) :
     ∃ h : PartialOdometer,
       TileOdometer ((DiamondRecursiveQuadruple K) 0)
-          (DiamondTile K.1) h /\
+          (DiamondTile K.val) h /\
       (h.domain : Set GaussianInt) = DiamondVertexDomains K false /\
-      FootprintVertices (DiamondTile K.1) =
+      FootprintVertices (DiamondTile K.val) =
         DiamondVertexDomains K false /\
-      PartialOdometerSquares h = DiamondCellDomain K.1 /\
+      PartialOdometerSquares h = DiamondCellDomain K.val /\
       (∀ x, x ∈ h.domain → h.value x = DiamondOdometer K x) /\
       PartialOdometerSlope h =
-        some (((K.1 : Real) / 2), -((K.1 : Real) / 2)) := by
+        some (((K.val : Real) / 2), -((K.val : Real) / 2)) := by
 -- BODY
   classical
   have domain (T : ProtoTile) :
@@ -437,12 +437,12 @@ theorem DiamondTileOdometerRestriction (K : DiamondParameter) :
       change (if x ∈ (P4207T1FormulaRestriction T).domain then _ else 0) = _
       exact ite_eq_left hx
   have geometry : ∀ K : DiamondParameter,
-      FootprintVertices (DiamondTile K.1) = DiamondVertexDomains K false ∧
-      PartialOdometerSquares (P4207T1FormulaRestriction (DiamondTile K.1)) =
-        DiamondCellDomain K.1 := DiamondRestrictionProof.geometry domain
+      FootprintVertices (DiamondTile K.val) = DiamondVertexDomains K false ∧
+      PartialOdometerSquares (P4207T1FormulaRestriction (DiamondTile K.val)) =
+        DiamondCellDomain K.val := DiamondRestrictionProof.geometry domain
   have slope (K : DiamondParameter) :
-      PartialOdometerSlope (P4207T1FormulaRestriction (DiamondTile K.1)) =
-        some (((K.1 : Real) / 2), -((K.1 : Real) / 2)) := DiamondRestrictionProof.slope value
+      PartialOdometerSlope (P4207T1FormulaRestriction (DiamondTile K.val)) =
+        some (((K.val : Real) / 2), -((K.val : Real) / 2)) := DiamondRestrictionProof.slope value
             geometry K
   have unit (z x : GaussianInt)
       (ht : OdometerTranslation (P4207T1FormulaRestriction ⟨{x}, x⟩)
@@ -454,7 +454,7 @@ theorem DiamondTileOdometerRestriction (K : DiamondParameter) :
       TileOdometer (DiamondRecursiveQuadruple ⟨n, hn⟩ 0) (DiamondTile n)
         (P4207T1FormulaRestriction (DiamondTile n)) := DiamondRestrictionProof.certificates
             domain value slope unit
-  refine ⟨P4207T1FormulaRestriction (DiamondTile K.1), certificates K.1 K.2,
+  refine ⟨P4207T1FormulaRestriction (DiamondTile K.val), certificates K.val K.property,
     (domain _).trans (geometry K).1,
     (geometry K).1,
     (geometry K).2, ?_, slope K⟩

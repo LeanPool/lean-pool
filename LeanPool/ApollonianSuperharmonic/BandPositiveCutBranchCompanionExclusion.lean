@@ -1367,15 +1367,13 @@ private theorem fourthParentExclusion :
   have hS3proto : BandPrototile (birth 3) (cert.S 2 false) := by
     simpa [hp4.2.2, cfg.firstParentThree] using (cert.minus_occurrence 2 false).1
   have hQ2O := PositiveCutExclusionGeometry.hQ2O q cfg C₀ T cert hOcent hQ2cent
-      hsumGaussianPointFst
-          hsumGaussianPointSnd
-  have hS3O := PositiveCutExclusionGeometry.hS3O q
-          cfg C₀ T cert hOcent hS3cent hPminus hsumGaussianPointFst hsumGaussianPointSnd
-  have hS2O := PositiveCutExclusionGeometry.hS2O q
-          cfg C₀ T cert hOcent hS2cent hPminus hsumGaussianPointFst hsumGaussianPointSnd
+    hsumGaussianPointFst hsumGaussianPointSnd
+  have hS3O := PositiveCutExclusionGeometry.hS3O q cfg C₀ T cert hOcent hS3cent hPminus
+    hsumGaussianPointFst hsumGaussianPointSnd
+  have hS2O := PositiveCutExclusionGeometry.hS2O q cfg C₀ T cert hOcent hS2cent hPminus
+    hsumGaussianPointFst hsumGaussianPointSnd
   have hQ3O := PositiveCutExclusionGeometry.hQ3O q cfg C₀ T cert hOcent hQ3cent
-      hsumGaussianPointFst
-          hsumGaussianPointSnd
+    hsumGaussianPointFst hsumGaussianPointSnd
   have hbirth2pos : 0 < (birth 2).1 := by simpa [hp4.2.1] using hq2pos
   have hbirth3pos : 0 < (birth 3).1 := by simpa [hp4.2.2] using hq3pos
   have hbirth0pos : 0 < (birth 0).1 := by
@@ -1422,13 +1420,11 @@ private theorem fourthParentExclusion :
         (I ^ 2 * (BandVectors.1 (birth 0) (birth 2) - BandVectors.1 (birth 2) (birth 0))) :=
             PositiveCutExclusionGeometry.hB2Z q cfg C₀ T cert birth hS2O
                 (PositiveCutExclusionGeometry.hB2Zvec q cfg birth hI2 hforward2 hback2)
-  have haBoundary := (cert.exceptionalSegments.first_cut_unique
-    cert.exceptionalSegments.a).mpr rfl
+  have haBoundary := (cert.exceptionalSegments.first_cut_unique _).mpr rfl
   have haO := boundary_to_raw cert.O cert.exceptionalSegments.a haBoundary.2.2
   have haQ2 := boundary_to_raw (cert.Q 1 true) cert.exceptionalSegments.a haBoundary.1
   have haS3 := boundary_to_raw (cert.S 2 false) cert.exceptionalSegments.a haBoundary.2.1
-  have hbBoundary := (cert.exceptionalSegments.second_cut_unique
-    cert.exceptionalSegments.b).mpr rfl
+  have hbBoundary := (cert.exceptionalSegments.second_cut_unique _).mpr rfl
   have hbO := boundary_to_raw cert.O cert.exceptionalSegments.b hbBoundary.2.2
   have hbQ3 := boundary_to_raw (cert.Q 2 true) cert.exceptionalSegments.b hbBoundary.1
   have hbS2 := boundary_to_raw (cert.S 1 false) cert.exceptionalSegments.b hbBoundary.2.1

@@ -28,6 +28,26 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
+private theorem laplacian_nonneg_of_affine_support
+    (g : IntegerLatticeFunction) (x p : GaussianInt) (m : Int)
+    (hcenter : m + p.re * x.re + p.im * x.im = g x)
+    (hsupport : ∀ y : GaussianInt, m + p.re * y.re + p.im * y.im ≤ g y) :
+    0 ≤ FourNeighborLaplacian g x := by
+  let affine (y : GaussianInt) : Real := (m : Real) + p.re * y.re + p.im * y.im
+  have hcomp := RealLaplacianContactComparison.1 affine (fun y => (g y : Real)) x
+    (by
+      dsimp [affine]
+      exact_mod_cast hcenter) (by
+      intro y _
+      dsimp [affine]
+      exact_mod_cast hsupport y)
+  have hzero : RealFourNeighborLaplacian affine x = 0 := by
+    unfold RealFourNeighborLaplacian
+    simp [affine]
+    ring
+  rw [hzero, IntegerLaplacianCastBridge g x] at hcomp
+  exact_mod_cast hcomp
+
 theorem PSDQuadraticIntegerApproximation
     (A : Matrix (Fin 2) (Fin 2) Real) (hA : A.IsSymm)
     (hpsd : A.PosSemidef) :
@@ -75,30 +95,22 @@ theorem PSDQuadraticIntegerApproximation
     Int.floor (LatticeQuadraticForm A y +
       ((abs y.re + abs y.im : Int) : Real)) - p.re * y.re - p.im * y.im
   let bounded : GaussianInt → Prop := fun p => ∃ b : Int, ∀ y, b ≤ energy p y
+  have least_energy (p) (hp : bounded p) :
+      ∃ m : Int, (∃ y, energy p y = m) ∧ ∀ z, (∃ y, energy p y = z) → m ≤ z := by
+    apply Int.exists_least_of_bdd
+    · obtain ⟨b, hb⟩ := hp
+      refine ⟨b, ?_⟩
+      rintro z ⟨y, rfl⟩
+      exact hb y
+    · exact ⟨energy p 0, 0, rfl⟩
   let minimum : GaussianInt → Int := fun p =>
-    if hp : bounded p then Classical.choose (Int.exists_least_of_bdd
-      (show ∃ b : Int, ∀ z : Int, (∃ y, energy p y = z) → b ≤ z from
-        ⟨Classical.choose hp, by
-          intro z hz
-          rcases hz with ⟨y, hy⟩
-          rw [← hy]
-          exact Classical.choose_spec hp y⟩)
-      ⟨energy p 0, ⟨0, rfl⟩⟩)
-    else 0
+    if hp : bounded p then Classical.choose (least_energy p hp) else 0
   have minimum_spec : ∀ p, bounded p →
       (∀ y, minimum p ≤ energy p y) ∧ ∃ y, minimum p = energy p y := by
     intro p hp
     dsimp [minimum]
     rw [dite_eq_left hp]
-    have hs := Classical.choose_spec (Int.exists_least_of_bdd
-      (show ∃ b : Int, ∀ z : Int, (∃ y, energy p y = z) → b ≤ z from
-        ⟨Classical.choose hp, by
-          intro z hz
-          rcases hz with ⟨y, hy⟩
-          rw [← hy]
-          exact Classical.choose_spec hp y⟩)
-      ⟨energy p 0, ⟨0, rfl⟩⟩)
-    rcases hs with ⟨he, hl⟩
+    obtain ⟨he, hl⟩ := Classical.choose_spec (least_energy p hp)
     constructor
     · intro y
       apply hl
@@ -233,32 +245,9 @@ theorem PSDQuadraticIntegerApproximation
         exact_mod_cast hu
       linarith
   · intro x
-    have hl := (g_spec x).1
-    rcases hl with ⟨p, hp, hvalue⟩
-    have hcontact : ∀ y, y = x + 1 ∨ y = x - 1 ∨
-        y = x + ⟨0, 1⟩ ∨ y = x - ⟨0, 1⟩ →
-        ((minimum p : Real) + p.re * y.re + p.im * y.im) ≤ (g y : Real) := by
-      intro y hy
-      have hi := (g_spec y).2
-        (minimum p + p.re * y.re + p.im * y.im)
-        ⟨p, hp, rfl⟩
-      exact_mod_cast hi
-    have hcenter :
-        (minimum p : Real) + p.re * x.re + p.im * x.im = (g x : Real) := by
-      exact_mod_cast hvalue.symm
-    have hcomp := RealLaplacianContactComparison.1
-      (fun y => (minimum p : Real) + p.re * y.re + p.im * y.im)
-      (fun y => (g y : Real)) x hcenter hcontact
-    have hzero : RealFourNeighborLaplacian
-        (fun y => (minimum p : Real) + p.re * y.re + p.im * y.im) x = 0 := by
-      unfold RealFourNeighborLaplacian
-      simp
-      ring
-    have hreal : 0 ≤ RealFourNeighborLaplacian (fun y => (g y : Real)) x := by
-      rw [← hzero]
-      exact hcomp
-    rw [IntegerLaplacianCastBridge g x] at hreal
-    exact_mod_cast hreal
+    obtain ⟨p, hp, hvalue⟩ := (g_spec x).1
+    exact laplacian_nonneg_of_affine_support g x p (minimum p) hvalue.symm
+      (fun y => (g_spec y).2 _ ⟨p, hp, rfl⟩)
 
 end ApollonianSuperharmonic
 

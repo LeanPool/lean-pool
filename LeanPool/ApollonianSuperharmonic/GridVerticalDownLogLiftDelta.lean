@@ -74,7 +74,7 @@ theorem GridVerticalDownLogLiftDelta (q a : GaussianInt)
       have ha : ((a.re : Int) : Real) ≤ (q.re : Int) := by
         exact_mod_cast hcross.2
       have haC : (a : ℂ).re ≤ (q : ℂ).re := by simpa using ha
-      linarith [t.2.1, t.2.2]
+      linarith [t.property.1, t.property.2]
     have hd := GridSegmentLogLiftDelta (-z0) (-z1) hslit M hM hMexp
     have hre0 : z0.re < 0 := by
       dsimp [z0, GridCellCenter]
@@ -138,9 +138,9 @@ theorem GridVerticalDownLogLiftDelta (q a : GaussianInt)
         norm_num at him
         rw [← GaussianInt.intCast_im, ← GaussianInt.intCast_im] at him
         have hloR : (-1 : Real) < ((a.im : Int) : Real) - (q.im : Int) - 1 := by
-          linarith [t.2.1, t.2.2]
+          linarith [t.property.1, t.property.2]
         have hhiR : ((a.im : Int) : Real) - (q.im : Int) - 1 < 1 := by
-          linarith [t.2.1, t.2.2]
+          linarith [t.property.1, t.property.2]
         have hlo : (-1 : Int) < a.im - q.im - 1 := by exact_mod_cast hloR
         have hhi : a.im - q.im - 1 < (1 : Int) := by exact_mod_cast hhiR
         change a.im - 1 = q.im

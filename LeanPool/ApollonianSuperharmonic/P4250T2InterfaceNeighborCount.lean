@@ -1282,7 +1282,7 @@ private theorem rootNeighborCount :
   · rw [ite_eq_left hempty, neighbor_count]
     have hbranch := cert.precursorBoundary.branch
     rcases hbranch with ⟨hne, _⟩ | hbranch
-    · exact (Finset.nonempty_iff_ne_empty.mp hne hempty).elim
+    · exact (Finset.ne_empty_iff_nonempty.symm.mp hne hempty).elim
     have hxa : x = cert.precursorBoundary.a := by
       simpa [hbranch.2.1] using hxR
     have htransition := (cert.precursorBoundary.first_transition x).mpr hxa
@@ -1333,7 +1333,7 @@ private theorem rootNeighborCount :
             InterfaceNeighborGeometry.finite_countAt734
     exact finite_count owner (no_diagonal F hFlat owner hown) hsurj
   · rw [ite_eq_right hempty]
-    have hOne : cert.O.cells.Nonempty := Finset.nonempty_iff_ne_empty.mpr hempty
+    have hOne : cert.O.cells.Nonempty := Finset.ne_empty_iff_nonempty.symm.mpr hempty
     have hOlat : LatticeTile cert.O := InterfaceNeighborGeometry.hOlat C q cfg T cert
         prototile_disk hOne
     let F : Fin 3 → ProtoTile :=

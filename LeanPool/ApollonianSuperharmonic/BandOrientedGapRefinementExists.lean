@@ -105,7 +105,7 @@ theorem BandOrientedGapRefinementExists : Nonempty BandOrientedGapRefinement := 
   · intro a side branch
     exact (P4984T1BranchDecay a side branch).2.2
   · intro C
-    by_cases hc : C.1.1.1 = 1
+    by_cases hc : C.val.val.1 = 1
     · obtain ⟨a, ha⟩ := CurvatureOneBandCircleClassification C hc
       refine ⟨{(a, false, []), (a, true, []),
         (a - ⟨0, 1⟩, false, []), (a - ⟨0, 1⟩, true, [])}, ?_⟩
@@ -116,7 +116,7 @@ theorem BandOrientedGapRefinementExists : Nonempty BandOrientedGapRefinement := 
       have hrp : ProperBandQuadruple r := ⟨hr, by simpa [hchild] using hless⟩
       obtain ⟨a, side, word, rot, hform⟩ := P4828T1HistoryNormalForm r hrp
       let ι : GaussianInt × Bool × List (Fin 3) := (a, side, word)
-      have hzero : presentation ι 0 = C.1.1 := by
+      have hzero : presentation ι 0 = C.val.val := by
         have heq := congrFun hform 0
         exact heq.symm.trans hchild
       have hcircle : circle ι = C := Subtype.ext (Subtype.ext hzero)
@@ -136,12 +136,12 @@ theorem BandOrientedGapRefinementExists : Nonempty BandOrientedGapRefinement := 
           exact hmem.2
       · intro η hη
         obtain ⟨b, _, rfl⟩ := Finset.mem_image.mp hη
-        have hparent : presentation (child b) (Fin.succ 0) = C.1.1 := by
-          change presentation (ι.1, ι.2.1, ι.2.2 ++ [b]) (Fin.succ 0) = C.1.1
+        have hparent : presentation (child b) (Fin.succ 0) = C.val.val := by
+          change presentation (ι.1, ι.2.1, ι.2.2 ++ [b]) (Fin.succ 0) = C.val.val
           rw [next]
           exact hzero
         have hpos : 0 < (presentation (child b) (Fin.succ 0)).1 := by
-          rw [hparent]; exact C.2
+          rw [hparent]; exact C.property
         have harc := P4984T1IncidentArcs _ _ (proper (child b))
           (history (child b)).1.2.1 (history (child b)).1.2.2 0 hpos
         refine ⟨?_, ?_, ?_, 0, hparent⟩
@@ -150,7 +150,7 @@ theorem BandOrientedGapRefinementExists : Nonempty BandOrientedGapRefinement := 
         · simpa only [gap, BandCircleEuclideanData, hparent] using harc.2.2.1
   · intro C ι p hparent hp
     obtain ⟨j, hj⟩ := hparent
-    have hpos : 0 < (presentation ι j.succ).1 := by rw [hj]; exact C.2
+    have hpos : 0 < (presentation ι j.succ).1 := by rw [hj]; exact C.property
     have harc := P4984T1IncidentArcs _ _ (proper ι)
       (history ι).1.2.1 (history ι).1.2.2 j hpos
     obtain ⟨_, _, _, hkeep, t, hsplit, harcs, htC, htK, hcent⟩ := harc
@@ -166,9 +166,9 @@ theorem BandOrientedGapRefinementExists : Nonempty BandOrientedGapRefinement := 
     obtain ⟨hbkeep, hbp⟩ := Set.mem_iUnion.mp hb
     have hsmall : (BandCircleEuclideanData (circle ι)).radius <
         (BandCircleEuclideanData C).radius := by
-      change 1 / ((presentation ι 0).1 : Real) < 1 / (C.1.1.1 : Real)
+      change 1 / ((presentation ι 0).1 : Real) < 1 / (C.val.val.1 : Real)
       apply one_div_lt_one_div_of_lt
-      · exact_mod_cast C.2
+      · exact_mod_cast C.property
       · have hh := (proper ι).2 j
         rw [hj] at hh
         exact_mod_cast hh

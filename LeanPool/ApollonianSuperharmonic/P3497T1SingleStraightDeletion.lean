@@ -724,6 +724,125 @@ private noncomputable abbrev q (n : Nat) (p : P3381T1PolygonBoundary (n + 1)) (i
           simpa [hsigSucc a ha, hsigSucc b hb] using oldInt (sig a) (sig b) hab'
   }
 
+private theorem deletion_carrier_eq {n : Nat} (p : P3381T1PolygonBoundary (n + 1))
+    (i : Fin ((n + 1) + 3))
+    (hunion : segment Real (r n p i 0) (r n p i 1) ∪
+      segment Real (r n p i 1) (r n p i 2) = segment Real (r n p i 0) (r n p i 2)) :
+    (⋃ j, segment Real (p.vertex j) (p.vertex (j + 1))) =
+      ⋃ k, segment Real ((q n p i hunion).vertex k) ((q n p i hunion).vertex (k + 1)) := by
+  classical
+  let M := n + 4
+  let L := n + 3
+  let rot : Fin M → Fin M := fun h => i + h
+  let sig : Fin L → Fin M := fun k =>
+    ⟨if k.val = 0 then 0 else k.val + 1, by split_ifs <;> omega⟩
+  have hrotSucc (h : Fin M) : rot (h + 1) = rot h + 1 := StraightDeletionConstruction.hrotSucc n i h
+  let r : Fin M → Real × Real := fun h => p.vertex (rot h)
+  have sig0 : sig (0 : Fin L) = 0 := StraightDeletionConstruction.sig0 n
+  have old12 : (1 : Fin M) + 1 = 2 := StraightDeletionConstruction.old12 n
+  have qedge0 : segment Real (r (sig 0)) (r (sig (0 + 1))) =
+      segment Real (r 0) (r 2) := StraightDeletionConstruction.qedge0 n p i
+  have qedgePos (k : Fin L) (hk : k.val ≠ 0) :
+      segment Real (r (sig k)) (r (sig (k + 1))) =
+        segment Real (r (sig k)) (r (sig k + 1)) := StraightDeletionConstruction.qedgePos n p i k hk
+  let invrot : Fin M → Fin M := fun j =>
+    if h : j.val < i.val then ⟨j.val + M - i.val, by omega⟩
+    else ⟨j.val - i.val, by omega⟩
+  have hinvrot (j : Fin M) : rot (invrot j) = j := StraightDeletionConstruction.hinvrot n i j
+  let col : Fin M → Fin L := fun j =>
+    ⟨if j.val ≤ 1 then 0 else j.val - 1, by split_ifs <;> omega⟩
+  have sigCol (h : Fin M) (hh : 2 ≤ h.val) : sig (col h) = h :=
+      StraightDeletionConstruction.sigCol n h hh
+  change segment Real (r 0) (r 1) ∪ segment Real (r 1) (r 2) =
+    segment Real (r 0) (r 2) at hunion
+  apply Set.ext
+  intro x
+  constructor
+  · intro hx
+    rcases Set.mem_iUnion.mp hx with ⟨j, hx⟩
+    let h := invrot j
+    have hj : rot h = j := hinvrot j
+    have hseg : segment Real (p.vertex j) (p.vertex (j + 1)) =
+        segment Real (r h) (r (h + 1)) := by
+      rw [← hj, ← hrotSucc]
+    rw [hseg] at hx
+    by_cases hz : h.val = 0
+    · have hh : h = 0 := Fin.ext hz
+      have hhseg : segment Real (r h) (r (h + 1)) =
+          segment Real (r 0) (r (0 + 1)) := by simp [hh]
+      rw [hhseg] at hx
+      apply Set.mem_iUnion.mpr
+      refine ⟨0, ?_⟩
+      change x ∈ segment Real (r (sig 0)) (r (sig (0 + 1)))
+      rw [qedge0, ← hunion]
+      simpa [hh] using Or.inl hx
+    · by_cases hone : h.val = 1
+      · have hh : h = 1 := Fin.ext hone
+        have hhseg : segment Real (r h) (r (h + 1)) =
+            segment Real (r 1) (r (1 + 1)) := by simp [hh]
+        rw [hhseg] at hx
+        apply Set.mem_iUnion.mpr
+        refine ⟨0, ?_⟩
+        change x ∈ segment Real (r (sig 0)) (r (sig (0 + 1)))
+        rw [qedge0, ← hunion]
+        simpa [hh, old12] using Or.inr hx
+      · have hlarge : 2 ≤ h.val := by omega
+        let k := col h
+        have hk : sig k = h := sigCol h hlarge
+        have hk0 : k ≠ 0 := by
+          intro he
+          have hs0 : sig k = 0 := by simpa [he] using sig0
+          have htmp := congrArg Fin.val (hk.symm.trans hs0)
+          have hzero : h.val = 0 := by simpa using htmp
+          omega
+        apply Set.mem_iUnion.mpr
+        refine ⟨k, ?_⟩
+        change x ∈ segment Real (r (sig k)) (r (sig (k + 1)))
+        have hk0val : k.val ≠ 0 := by
+          intro hv
+          apply hk0
+          exact Fin.ext hv
+        rw [qedgePos k hk0val, hk]
+        exact hx
+  · intro hx
+    rcases Set.mem_iUnion.mp hx with ⟨k, hx⟩
+    by_cases hk0 : k.val = 0
+    · have hk : k = 0 := Fin.ext hk0
+      subst k
+      change x ∈ segment Real (r (sig 0)) (r (sig (0 + 1))) at hx
+      rw [qedge0, ← hunion] at hx
+      rcases hx with hx | hx
+      · apply Set.mem_iUnion.mpr
+        refine ⟨rot 0, ?_⟩
+        have hseg : segment Real (p.vertex (rot 0)) (p.vertex (rot 0 + 1)) =
+            segment Real (r 0) (r (0 + 1)) := by
+          rw [← hrotSucc 0]
+        rw [hseg]
+        exact hx
+      · apply Set.mem_iUnion.mpr
+        refine ⟨rot 1, ?_⟩
+        have hseg : segment Real (p.vertex (rot 1)) (p.vertex (rot 1 + 1)) =
+            segment Real (r 1) (r (1 + 1)) := by
+          rw [← hrotSucc 1]
+        rw [hseg]
+        exact hx
+    · have hlarge : 2 ≤ (sig k).val := by
+        have hkpos : k.val > 0 := Nat.pos_of_ne_zero hk0
+        have hkpos' : k.val ≠ 0 := by omega
+        simp only [sig, ite_eq_right hkpos']
+        omega
+      have hk : sig (col (sig k)) = sig k := sigCol (sig k) hlarge
+      apply Set.mem_iUnion.mpr
+      refine ⟨rot (sig k), ?_⟩
+      have hseg : segment Real (p.vertex (rot (sig k)))
+          (p.vertex (rot (sig k) + 1)) =
+          segment Real (r (sig k)) (r (sig k + 1)) := by
+        rw [← hrotSucc (sig k)]
+      rw [hseg]
+      change x ∈ segment Real (r (sig k)) (r (sig (k + 1))) at hx
+      rw [qedgePos k hk0] at hx
+      exact hx
+
 private noncomputable def boundarySubdivision {n : Nat} (p : P3381T1PolygonBoundary (n + 1))
     (i : Fin ((n + 1) + 3))
     (t : Real) (ht0 : 0 < t) (ht1 : t < 1)
@@ -891,93 +1010,7 @@ private noncomputable def boundarySubdivision {n : Nat} (p : P3381T1PolygonBound
           rw [hnext]
           exact colSucc h hlarge
         · exact hnextparam
-  · apply Set.ext
-    intro x
-    constructor
-    · intro hx
-      rcases Set.mem_iUnion.mp hx with ⟨j, hx⟩
-      let h := invrot j
-      have hj : rot h = j := hinvrot j
-      have hseg : segment Real (p.vertex j) (p.vertex (j + 1)) =
-          segment Real (r h) (r (h + 1)) := by
-        rw [← hj, ← hrotSucc]
-      rw [hseg] at hx
-      by_cases hz : h.val = 0
-      · have hh : h = 0 := Fin.ext hz
-        have hhseg : segment Real (r h) (r (h + 1)) =
-            segment Real (r 0) (r (0 + 1)) := by simp [hh]
-        rw [hhseg] at hx
-        apply Set.mem_iUnion.mpr
-        refine ⟨0, ?_⟩
-        change x ∈ segment Real (r (sig 0)) (r (sig (0 + 1)))
-        rw [qedge0, ← hunion]
-        simpa [hh] using Or.inl hx
-      · by_cases hone : h.val = 1
-        · have hh : h = 1 := Fin.ext hone
-          have hhseg : segment Real (r h) (r (h + 1)) =
-              segment Real (r 1) (r (1 + 1)) := by simp [hh]
-          rw [hhseg] at hx
-          apply Set.mem_iUnion.mpr
-          refine ⟨0, ?_⟩
-          change x ∈ segment Real (r (sig 0)) (r (sig (0 + 1)))
-          rw [qedge0, ← hunion]
-          simpa [hh, old12] using Or.inr hx
-        · have hlarge : 2 ≤ h.val := by omega
-          let k := col h
-          have hk : sig k = h := sigCol h hlarge
-          have hk0 : k ≠ 0 := by
-            intro he
-            have hs0 : sig k = 0 := by simpa [he] using sig0
-            have htmp := congrArg Fin.val (hk.symm.trans hs0)
-            have hzero : h.val = 0 := by simpa using htmp
-            omega
-          apply Set.mem_iUnion.mpr
-          refine ⟨k, ?_⟩
-          change x ∈ segment Real (r (sig k)) (r (sig (k + 1)))
-          have hk0val : k.val ≠ 0 := by
-            intro hv
-            apply hk0
-            exact Fin.ext hv
-          rw [qedgePos k hk0val, hk]
-          exact hx
-    · intro hx
-      rcases Set.mem_iUnion.mp hx with ⟨k, hx⟩
-      by_cases hk0 : k.val = 0
-      · have hk : k = 0 := Fin.ext hk0
-        subst k
-        change x ∈ segment Real (r (sig 0)) (r (sig (0 + 1))) at hx
-        rw [qedge0, ← hunion] at hx
-        rcases hx with hx | hx
-        · apply Set.mem_iUnion.mpr
-          refine ⟨rot 0, ?_⟩
-          have hseg : segment Real (p.vertex (rot 0)) (p.vertex (rot 0 + 1)) =
-              segment Real (r 0) (r (0 + 1)) := by
-            rw [← hrotSucc 0]
-          rw [hseg]
-          exact hx
-        · apply Set.mem_iUnion.mpr
-          refine ⟨rot 1, ?_⟩
-          have hseg : segment Real (p.vertex (rot 1)) (p.vertex (rot 1 + 1)) =
-              segment Real (r 1) (r (1 + 1)) := by
-            rw [← hrotSucc 1]
-          rw [hseg]
-          exact hx
-      · have hlarge : 2 ≤ (sig k).val := by
-          have hkpos : k.val > 0 := Nat.pos_of_ne_zero hk0
-          have hkpos' : k.val ≠ 0 := by omega
-          simp only [sig, ite_eq_right hkpos']
-          omega
-        have hk : sig (col (sig k)) = sig k := sigCol (sig k) hlarge
-        apply Set.mem_iUnion.mpr
-        refine ⟨rot (sig k), ?_⟩
-        have hseg : segment Real (p.vertex (rot (sig k)))
-            (p.vertex (rot (sig k) + 1)) =
-            segment Real (r (sig k)) (r (sig k + 1)) := by
-          rw [← hrotSucc (sig k)]
-        rw [hseg]
-        change x ∈ segment Real (r (sig k)) (r (sig (k + 1))) at hx
-        rw [qedgePos k hk0] at hx
-        exact hx
+  · exact deletion_carrier_eq p i hunion
 
 
 end StraightDeletionConstruction

@@ -30,7 +30,7 @@ through $\mathcal B^{\rm gen}$ for Descartes recursion.
 -/
 def BandCircle : Type :=
 -- BODY
-  {C : BandGeneralCircle // 0 < C.1.1}
+  {C : BandGeneralCircle // 0 < C.val.1}
 
 end ApollonianSuperharmonic
 

@@ -652,10 +652,10 @@ private theorem hfinitePick :
         (N.Finite) → (
         let Nsub := {c : ι // P.plane.adjacent a c}
         let first (c : Nsub) : P.plane.Face :=
-          Classical.choose (P.plane.every_edge_two_faces a c.1 c.2)
+          Classical.choose (P.plane.every_edge_two_faces a c.val c.property)
         let second (c : Nsub) : P.plane.Face :=
           Classical.choose (Classical.choose_spec
-            (P.plane.every_edge_two_faces a c.1 c.2))
+            (P.plane.every_edge_two_faces a c.val c.property))
         let facePick : Nsub × Fin 2 → P.plane.Face := fun z =>
           if z.2 = 0 then first z.1 else second z.1
         (Set.range facePick).Finite) ) := by
@@ -672,10 +672,10 @@ private theorem hIfinite :
         let I : Set P.plane.Face := {f | ∃ i, P.plane.faceVertex f i = a}
         let Nsub := {c : ι // P.plane.adjacent a c}
         let first (c : Nsub) : P.plane.Face :=
-          Classical.choose (P.plane.every_edge_two_faces a c.1 c.2)
+          Classical.choose (P.plane.every_edge_two_faces a c.val c.property)
         let second (c : Nsub) : P.plane.Face :=
           Classical.choose (Classical.choose_spec
-            (P.plane.every_edge_two_faces a c.1 c.2))
+            (P.plane.every_edge_two_faces a c.val c.property))
         let facePick : Nsub × Fin 2 → P.plane.Face := fun z =>
           if z.2 = 0 then first z.1 else second z.1
         ((Set.range facePick).Finite) → (I.Finite) ) := by
@@ -691,7 +691,7 @@ private theorem hIfinite :
     exact P.plane.face_edges f i j hji.symm
   let c : Nsub := ⟨P.plane.faceVertex f j, hac⟩
   have hspec := Classical.choose_spec (Classical.choose_spec
-    (P.plane.every_edge_two_faces a c.1 c.2))
+    (P.plane.every_edge_two_faces a c.val c.property))
   obtain ⟨hne, ⟨hf₀a, hf₀c⟩, ⟨hf₁a, hf₁c⟩, hexhaust⟩ := hspec
   have hcase := hexhaust f ⟨⟨i, hi⟩, ⟨j, rfl⟩⟩
   rcases hcase with hEq | hEq
@@ -905,10 +905,10 @@ private theorem hfg :
         (
         let Nsub := {c : ι // P.plane.adjacent a c};
         let first (c : Nsub) : P.plane.Face :=
-          Classical.choose (P.plane.every_edge_two_faces a c.1 c.2);
+          Classical.choose (P.plane.every_edge_two_faces a c.val c.property);
         let second (c : Nsub) : P.plane.Face :=
           Classical.choose (Classical.choose_spec
-            (P.plane.every_edge_two_faces a c.1 c.2));
+            (P.plane.every_edge_two_faces a c.val c.property));
         ∀ (f : P.plane.Face), ∀ (e : ι), ∀ (hae : P.plane.adjacent a e),
         let en : Nsub := ⟨e, hae⟩;
         let f0 := first en;
@@ -932,10 +932,10 @@ private theorem hgI :
         (
         let Nsub := {c : ι // P.plane.adjacent a c};
         let first (c : Nsub) : P.plane.Face :=
-          Classical.choose (P.plane.every_edge_two_faces a c.1 c.2);
+          Classical.choose (P.plane.every_edge_two_faces a c.val c.property);
         let second (c : Nsub) : P.plane.Face :=
           Classical.choose (Classical.choose_spec
-            (P.plane.every_edge_two_faces a c.1 c.2));
+            (P.plane.every_edge_two_faces a c.val c.property));
         ∀ (f : P.plane.Face), ∀ (e : ι), ∀ (hae : P.plane.adjacent a e),
         let en : Nsub := ⟨e, hae⟩;
         let f0 := first en;
@@ -959,10 +959,10 @@ private theorem hgE :
         (
         let Nsub := {c : ι // P.plane.adjacent a c};
         let first (c : Nsub) : P.plane.Face :=
-          Classical.choose (P.plane.every_edge_two_faces a c.1 c.2);
+          Classical.choose (P.plane.every_edge_two_faces a c.val c.property);
         let second (c : Nsub) : P.plane.Face :=
           Classical.choose (Classical.choose_spec
-            (P.plane.every_edge_two_faces a c.1 c.2));
+            (P.plane.every_edge_two_faces a c.val c.property));
         ∀ (f : P.plane.Face), ∀ (e : ι), ∀ (hae : P.plane.adjacent a e),
         let en : Nsub := ⟨e, hae⟩;
         let f0 := first en;
@@ -1066,11 +1066,11 @@ private theorem hzeroK :
                             {f | ∃ i, P.plane.faceVertex f i = a};
                           let Nsub := { c : ι // P.plane.adjacent a c }
                           let first (c : Nsub) : P.plane.Face :=
-                            Classical.choose (P.plane.every_edge_two_faces a c.1 c.2)
+                            Classical.choose (P.plane.every_edge_two_faces a c.val c.property)
                           let second (c : Nsub) : P.plane.Face :=
                             Classical.choose
                               (Classical.choose_spec
-                                (P.plane.every_edge_two_faces a c.1 c.2))
+                                (P.plane.every_edge_two_faces a c.val c.property))
                           (∀ (g : P.plane.Face),
                               ∀ (j : Fin 3),
                                 P.plane.faceVertex g j = a →
@@ -1451,7 +1451,7 @@ private theorem hAnonempty :
   intro ι P D F a r u hunit p x B hincidentSectorData rho hrho hrho' I K
   let Nsub := {c : ι // P.plane.adjacent a c}
   let first (c : Nsub) : P.plane.Face :=
-    Classical.choose (P.plane.every_edge_two_faces a c.1 c.2)
+    Classical.choose (P.plane.every_edge_two_faces a c.val c.property)
   let : Nontrivial ι := (P3776T1FixedGeometry P.toPeriodicTileCore).1
   obtain ⟨c, hac⟩ := (P3767T1VertexEdgeIncidence P.plane a).1
   let c' : Nsub := ⟨c, hac⟩
@@ -1664,10 +1664,10 @@ private theorem hKlocal :
       faceOtherMatch K z hzS hzK
   let Nsub := {c : ι // P.plane.adjacent a c}
   let first (c : Nsub) : P.plane.Face :=
-    Classical.choose (P.plane.every_edge_two_faces a c.1 c.2)
+    Classical.choose (P.plane.every_edge_two_faces a c.val c.property)
   let second (c : Nsub) : P.plane.Face :=
     Classical.choose (Classical.choose_spec
-      (P.plane.every_edge_two_faces a c.1 c.2))
+      (P.plane.every_edge_two_faces a c.val c.property))
   obtain ⟨f, hfI, hzcl⟩ := Set.mem_iUnion₂.mp hzK
   obtain ⟨i, hi⟩ := hfI
   rw [closure_eq_self_union_frontier] at hzcl
@@ -1855,7 +1855,7 @@ theorem P3889T1FaceGapCoverage :
       (hzK : z ∈ K) : ∃ δ > 0, Metric.ball z δ ⊆ K := FaceGapSectorGeometry.hKlocal ι P D F hd a
           r u hunit p hincidentSectorData hfaceFillsSector hrho hrho' faceOtherMatch z hzS hzK
   have hAclosed : IsClosed ((Subtype.val : Metric.sphere x rho → Real × Real) ⁻¹' K) :=
-    hKclosed.preimage continuous_subtype_val
+    hKclosed.preimage continuous_subtypeVal
   obtain ⟨f, hfI, hpc⟩ := Set.mem_iUnion₂.mp (FaceGapProof.hpK ι P D F a p hpSphere
       (FaceGapProof.hAall ι P D F a p (FaceGapProof.hSphereConnected ι P D a p hrho)
       (FaceGapProof.hAopen ι P D F a p hKlocal) (FaceGapProof.hAnonempty ι P D F a r u hunit p

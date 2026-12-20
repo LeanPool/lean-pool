@@ -246,6 +246,33 @@ private theorem edge_formula (T : ProtoTile) :
 
 end ReflectionFormulas
 
+private theorem boundary_vertices_reflection (T : ProtoTile) :
+    BoundaryFootprintVertices (TileReflection T) =
+      GaussianReflection '' BoundaryFootprintVertices T := by
+  classical
+  have edge_formula := ReflectionFormulas.edge_formula T
+  dsimp [TileReflection]
+  by_cases h : T.cells.Nonempty
+  · simp only [BoundaryFootprintVertices, ite_eq_left h]
+    have hnew :
+        (T.cells.image (fun x => GaussianReflection x - ⟨0, 1⟩)).Nonempty :=
+      h.image _
+    simp only [ite_eq_left hnew]
+    change {v | ∃ e ∈ BoundaryFootprintEdges (TileReflection T), v ∈ e} = _
+    rw [edge_formula]
+    ext v
+    constructor
+    · rintro ⟨e, ⟨q, hq, rfl⟩, hv⟩
+      rcases Finset.mem_image.mp hv with ⟨z, hz, rfl⟩
+      exact ⟨z, ⟨q, hq, hz⟩, rfl⟩
+    · rintro ⟨z, ⟨q, hq, hz⟩, rfl⟩
+      exact ⟨q.image GaussianReflection, ⟨q, hq, rfl⟩,
+        Finset.mem_image.mpr ⟨z, hz, rfl⟩⟩
+  · have hnew :
+        ¬(T.cells.image (fun x => GaussianReflection x - ⟨0, 1⟩)).Nonempty := by
+      simpa using h
+    simp [BoundaryFootprintVertices, h, GaussianReflection]
+
 theorem TileReflectionFormulas : ∀ T : ProtoTile,
     (TileReflection T).cells =
       T.cells.image (fun x => GaussianReflection x - ⟨0, 1⟩) ∧
@@ -436,32 +463,7 @@ theorem TileReflectionFormulas : ∀ T : ProtoTile,
       · refine Or.inl ?_
         rw [← he, h3]
         simp [Finset.image_insert, reflection_up, f_one]
-  have edge_formula :
-      BoundaryFootprintEdges (TileReflection T) =
-        (fun e : Finset GaussianInt => e.image GaussianReflection) ''
-          BoundaryFootprintEdges T := ReflectionFormulas.edge_formula T
-  constructor
-  · by_cases h : T.cells.Nonempty
-    · simp only [BoundaryFootprintVertices, ite_eq_left h]
-      have hnew :
-          (T.cells.image (fun x => GaussianReflection x - ⟨0, 1⟩)).Nonempty :=
-        h.image _
-      simp only [ite_eq_left hnew]
-      change {v | ∃ e ∈ BoundaryFootprintEdges (TileReflection T), v ∈ e} = _
-      rw [edge_formula]
-      ext v
-      constructor
-      · rintro ⟨e, ⟨q, hq, rfl⟩, hv⟩
-        rcases Finset.mem_image.mp hv with ⟨z, hz, rfl⟩
-        exact ⟨z, ⟨q, hq, hz⟩, rfl⟩
-      · rintro ⟨z, ⟨q, hq, hz⟩, rfl⟩
-        exact ⟨q.image GaussianReflection, ⟨q, hq, rfl⟩,
-          Finset.mem_image.mpr ⟨z, hz, rfl⟩⟩
-    · have hnew :
-          ¬(T.cells.image (fun x => GaussianReflection x - ⟨0, 1⟩)).Nonempty := by
-        simpa using h
-      simp [BoundaryFootprintVertices, h, GaussianReflection]
-  · exact edge_formula
+  exact ⟨boundary_vertices_reflection T, ReflectionFormulas.edge_formula T⟩
 
 end ApollonianSuperharmonic
 

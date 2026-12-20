@@ -36,15 +36,15 @@ private theorem hgeneral :
       classical
       exact
         ∀ (C : BandCircle), (¬((∃ (g : BandPackingSymmetry) (P : FordFareyParameter),
-            BandPackingSymmetryCircleAction g (FordCircleCoordinate P.p P.q) = C.1.1) ∨ ∃ (g :
+            BandPackingSymmetryCircleAction g (FordCircleCoordinate P.p P.q) = C.val.val) ∨ ∃ (g :
             BandPackingSymmetry) (K : DiamondParameter), BandPackingSymmetryCircleAction g
-            (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ))) = C.1.1)) → (∀ (q : Fin (4 : ℕ) →
-            CircleCoordinates), (q (0 : Fin (4 : ℕ)) = C.1.1) → (∀ (r : Fin (3 : ℕ)), ∀ (g :
+            (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ))) = C.val.val)) → (∀ (q : Fin (4 : ℕ) →
+            CircleCoordinates), (q (0 : Fin (4 : ℕ)) = C.val.val) → (∀ (r : Fin (3 : ℕ)), ∀ (g :
             BandPackingSymmetry), (
         let q' := BandPackingSymmetryQuadrupleAction g ![q (0 : Fin (4 : ℕ)), q r.succ, q (r + (1
             : Fin (3 : ℕ))).succ, q (r + (2 : Fin (3 : ℕ))).succ]; Xor (∃ (P :
             FordFareyParameter), (1 : ℕ) < P.q ∧ q' = FordRecursiveQuadruple P) (Xor (∃ (K :
-            DiamondParameter), (1 : ℕ) < K.1 ∧ q' = DiamondRecursiveQuadruple K) (Nonempty
+            DiamondParameter), (1 : ℕ) < K.val ∧ q' = DiamondRecursiveQuadruple K) (Nonempty
             (BandOrderedGeneralConfiguration q')))) → (
         let qrot : Fin 4 → CircleCoordinates :=
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
@@ -64,12 +64,12 @@ private theorem hgeneral :
     calc
       BandPackingSymmetryCircleAction ginv (FordCircleCoordinate P.p P.q) =
           BandPackingSymmetryCircleAction ginv
-            (BandPackingSymmetryCircleAction g C.1.1) := by
+            (BandPackingSymmetryCircleAction g C.val.val) := by
               have h0 := congrFun heq 0
               simpa [BandPackingSymmetryQuadrupleAction,
                 FordRecursiveQuadruple, hqC] using congrArg
                   (BandPackingSymmetryCircleAction ginv) h0.symm
-      _ = C.1.1 := hinv _
+      _ = C.val.val := hinv _
   · rcases hrest.1 with hdiamond | hgeneral
     · exfalso
       rcases hdiamond.1 with ⟨K, _, heq⟩
@@ -82,11 +82,11 @@ private theorem hgeneral :
         BandPackingSymmetryCircleAction ginv
             (DiamondRecursiveQuadruple K 0) =
             BandPackingSymmetryCircleAction ginv
-              (BandPackingSymmetryCircleAction g C.1.1) := by
+              (BandPackingSymmetryCircleAction g C.val.val) := by
                 have h0 := congrFun heq 0
                 simpa [BandPackingSymmetryQuadrupleAction, hqC] using congrArg
                   (BandPackingSymmetryCircleAction ginv) h0.symm
-        _ = C.1.1 := hinv _
+        _ = C.val.val := hinv _
     · exact hgeneral.1
 
 private theorem hcentRot :
@@ -449,10 +449,10 @@ theorem BandOrderedGeneralRightNormalizationCertificateExists
     (horbit :
       ¬ ((exists (g : BandPackingSymmetry) (P : FordFareyParameter),
               BandPackingSymmetryCircleAction g
-                (FordCircleCoordinate P.p P.q) = C.1.1) \/
+                (FordCircleCoordinate P.p P.q) = C.val.val) \/
             (exists (g : BandPackingSymmetry) (K : DiamondParameter),
               BandPackingSymmetryCircleAction g
-                (DiamondRecursiveQuadruple K 0) = C.1.1)))
+                (DiamondRecursiveQuadruple K 0) = C.val.val)))
     (hadj : RightLatticeAdjacent C T N h k)
     (hxT : x ∈ h.domain) (hxN : x ∈ k.domain)
     (hstar : forall y,
@@ -472,11 +472,11 @@ theorem BandOrderedGeneralRightNormalizationCertificateExists
   let irot : Fin 3 := i₀ - r
   have hrotParent : qrot irot.succ = q i₀.succ := by
     fin_cases r <;> fin_cases i₀ <;> simp [qrot, irot]
-  have hqrotC : qrot 0 = C.1.1 := by simpa [qrot] using hqC
+  have hqrotC : qrot 0 = C.val.val := by simpa [qrot] using hqC
   let qbar := BandPackingSymmetryQuadrupleAction g qrot
   have hqbar : ProperBandQuadruple qbar := by
     exact BandPackingSymmetryProperCovariance g qrot hqrot
-  have hqbarC : qbar 0 = BandPackingSymmetryCircleAction g C.1.1 := by
+  have hqbarC : qbar 0 = BandPackingSymmetryCircleAction g C.val.val := by
     simp [qbar, qrot, BandPackingSymmetryQuadrupleAction, hqC]
   have hgeneral := RightNormalizationGeometry.hgeneral C horbit q hqC r g hregime
   obtain ⟨cfg⟩ := hgeneral

@@ -45,8 +45,8 @@ theorem CircleMatrixEnclosureCriterion
         SymmetricMatrixCoordinates (CircleMatrix C) =
           ((BandCircleEuclideanData C).center,
             (BandCircleEuclideanData C).radius) := by
-    have hc : (C.1.1.1 : Real) ≠ 0 := by
-      exact_mod_cast (ne_of_gt C.2)
+    have hc : (C.val.val.1 : Real) ≠ 0 := by
+      exact_mod_cast (ne_of_gt C.property)
     constructor
     · apply Matrix.IsSymm.ext
       intro i j
@@ -55,7 +55,7 @@ theorem CircleMatrixEnclosureCriterion
       · apply Complex.ext <;>
           simp [SymmetricMatrixCoordinates, CircleMatrix,
             BandCircleEuclideanData]; field_simp; ring
-      · change Matrix.trace (CircleMatrix C) = 1 / (C.1.1.1 : Real)
+      · change Matrix.trace (CircleMatrix C) = 1 / (C.val.val.1 : Real)
         rw [Matrix.trace_fin_two]
         simp [CircleMatrix, BandCircleEuclideanData]
         field_simp

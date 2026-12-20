@@ -138,7 +138,7 @@ theorem BandInterfaceRootedForest
       · have hl := table.2.2.1 hk
         rw [hl, ite_eq_right hr]
         omega
-  have hTC : BandPrototile C.1.1 T := cert.child_eq ▸ hT
+  have hTC : BandPrototile C.val.val T := cert.child_eq ▸ hT
   have total := PeriodicTileTotalIndegree C T h g hdom hTC hlat htile hweb hperiod
   have subtracted := P4250T2IndegreeSubtraction D P
     (fun x => 2 + FourNeighborLaplacian g x) hPD hPorient total

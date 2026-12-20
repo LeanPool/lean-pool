@@ -112,7 +112,7 @@ private theorem hcornerMem :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         ∀ {z : GaussianInt}, (z ∈ T.cells) → (z ∈ cornerBag.toFinset) ) := by
   classical
@@ -127,7 +127,7 @@ private theorem hpoint :
       exact
         ∀ (T : ProtoTile), (NoCheckerboardCellVertex (T.cells : Set LatticeCell)) → (
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         (∀ (z : GaussianInt), cornerBag.count z = (if z ∈ T.cells then 1 else 0) + (if z - 1 ∈
             T.cells then 1 else 0) + (if z - I ∈ T.cells then 1 else 0) + (if z - 1 - I ∈ T.cells
@@ -156,7 +156,7 @@ private theorem hAB :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let H := (T.cells.filter fun z => z - 1 ∈ T.cells).card
         (∀ {z : GaussianInt}, (z ∈ T.cells) → (z ∈ cornerBag.toFinset)) →
@@ -181,7 +181,7 @@ private theorem hDC :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let H := (T.cells.filter fun z => z - 1 ∈ T.cells).card
         (cornerBag.toFinset.filter fun z => z - 1 - I ∈ T.cells ∧ z - I ∈ T.cells).card = H ) := by
@@ -214,7 +214,7 @@ private theorem hCA :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let V := (T.cells.filter fun z => z + I ∈ T.cells).card
         (cornerBag.toFinset.filter fun z => z - I ∈ T.cells ∧ z ∈ T.cells).card = V ) := by
@@ -246,7 +246,7 @@ private theorem hBD :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let V := (T.cells.filter fun z => z + I ∈ T.cells).card
         (cornerBag.toFinset.filter fun z => z - 1 ∈ T.cells ∧ z - 1 - I ∈ T.cells).card = V ) := by
@@ -278,7 +278,7 @@ private theorem hfull :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let Q := (T.cells.filter fun z =>
           z + 1 ∈ T.cells ∧ z + I ∈ T.cells ∧ z + 1 + I ∈ T.cells).card
@@ -321,7 +321,7 @@ private theorem hsum :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let N : Nat → Nat := fun k =>
           (cornerBag.toFinset.filter fun z => cornerBag.count z = k).card
@@ -383,7 +383,7 @@ theorem LatticeTileGridEulerCount (T : ProtoTile) (hT : LatticeTile T) :
   have hcheck : NoCheckerboardCellVertex (T.cells : Set LatticeCell) :=
     hgrid.2.1
   let I : GaussianInt := ⟨0, 1⟩
-  let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+  let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
     ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
   let N : Nat → Nat := fun k =>
     (cornerBag.toFinset.filter fun z => cornerBag.count z = k).card

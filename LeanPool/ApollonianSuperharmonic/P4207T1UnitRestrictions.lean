@@ -29,14 +29,14 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem P4207T1UnitRestrictions (K : DiamondParameter) :
-    let k := (K.1 : Int)
+    let k := (K.val : Int)
     let bases : Fin 2 → Bool → GaussianInt :=
       ![fun s => if s then ⟨-k, k - 1⟩ else ⟨k - 1, k⟩,
         fun s => if s then ⟨k - 1, k - 1⟩ else ⟨-k, k⟩]
     let slopes : Fin 2 → Bool → ℝ × ℝ :=
-      ![fun s => if s then (1 / 2, 1 / 2 - (K.1 : Real)) else
-          ((K.1 : Real) - 1 / 2, -1 / 2),
-        fun s => if s then ((K.1 : Real) - 1, 0) else (1, -(K.1 : Real))]
+      ![fun s => if s then (1 / 2, 1 / 2 - (K.val : Real)) else
+          ((K.val : Real) - 1 / 2, -1 / 2),
+        fun s => if s then ((K.val : Real) - 1, 0) else (1, -(K.val : Real))]
     ∀ i s, OdometerTranslation
         (P4207T1FormulaRestriction ⟨{bases i s}, bases i s⟩)
         (CurvatureOneOdometer (if i = 0 then ⟨0, 1⟩ else 0)) ∧
@@ -102,8 +102,8 @@ theorem P4207T1UnitRestrictions (K : DiamondParameter) :
       congr 1; ext <;> ring
   dsimp only
   intro i s
-  let n : Int := K.1
-  have hn : 1 ≤ n := by have := K.2; dsimp [n]; omega
+  let n : Int := K.val
+  have hn : 1 ≤ n := by have := K.property; dsimp [n]; omega
   let A : Int := n * (n - 1) / 2
   let B : Int := (n - 1) * (n - 2) / 2
   let C : Int := n * (n + 1) / 2

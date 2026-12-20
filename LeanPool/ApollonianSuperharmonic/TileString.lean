@@ -54,7 +54,7 @@ def TileString (C : BandCircle) (orientation : Bool) (base R S : ProtoTile)
     (tiles : List ProtoTile) : Prop :=
 -- BODY
   let adjacent := fun T U : ProtoTile =>
-    if C.1.1.1 = 1 then
+    if C.val.val.1 = 1 then
       ∃ v : GaussianInt,
         UnitTriangularStep orientation v ∧
         TileCentroid U - TileCentroid T = GaussianRealPoint v
@@ -64,7 +64,7 @@ def TileString (C : BandCircle) (orientation : Bool) (base R S : ProtoTile)
         ((TileCentroid S).1 - (TileCentroid R).1) -
       ((TileCentroid T).1 - (TileCentroid R).1) *
         ((TileCentroid S).2 - (TileCentroid R).2)
-  BandPrototile C.1.1 base ∧
+  BandPrototile C.val.val base ∧
     tiles.head? = some R ∧ tiles.getLast? = some S ∧
     tiles.Pairwise (fun T U => T ≠ U) ∧
     (∀ T, T ∈ tiles → T ∈ RegularTileFamily base (TilingLattice C)) ∧

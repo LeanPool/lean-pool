@@ -38,7 +38,7 @@ theorem P5491T1ExceptionalPresentation (q : Fin 4 → CircleCoordinates)
         ∀ i : Fin 3, ∃ j : Fin 3,
           (BandPackingSymmetryQuadrupleAction g q) i.succ =
             FordRecursiveQuadruple P j.succ) ∨
-      (∃ K : DiamondParameter, 1 < K.1 ∧
+      (∃ K : DiamondParameter, 1 < K.val ∧
         (BandPackingSymmetryQuadrupleAction g q) 0 = DiamondRecursiveQuadruple K 0 ∧
         ∀ i : Fin 3, ∃ j : Fin 3,
           (BandPackingSymmetryQuadrupleAction g q) i.succ =
@@ -79,9 +79,9 @@ theorem P5491T1ExceptionalPresentation (q : Fin 4 → CircleCoordinates)
     have h0 : (BandPackingSymmetryQuadrupleAction v q) 0 = DiamondRecursiveQuadruple K 0 := by
       change BandPackingSymmetryCircleAction v (q 0) = DiamondRecursiveQuadruple K 0
       rw [← hw,hleft]
-    by_cases hK : 1 < K.1
+    by_cases hK : 1 < K.val
     · exact ⟨v,Or.inr ⟨K,hK,h0,parents _ _ (DiamondCoordinateConfiguration K).2.1 hR h0⟩⟩
-    · have hk1 : K.1 = 1 := by have := K.2; omega
+    · have hk1 : K.val = 1 := by have := K.property; omega
       obtain ⟨P,⟨hp,hpden⟩,_⟩ := FordFareyParentsExist 1 2 (by decide) (by decide)
       have hP : 1 < P.q := by omega
       have hford : (BandPackingSymmetryQuadrupleAction v q) 0 = FordRecursiveQuadruple P 0 := by

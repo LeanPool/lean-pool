@@ -201,7 +201,7 @@ theorem P4261T1ExteriorAdjacency
     {q : Fin 4 → CircleCoordinates} {cfg : BandOrderedGeneralConfiguration q}
     {C₀ : BandCircle} {T₀ : ProtoTile}
     (cert : BandOrderedGeneralLayoutCertificate q cfg C₀ T₀)
-    (h₀ : PartialOdometer) (hroot : TileOdometer C₀.1.1 T₀ h₀)
+    (h₀ : PartialOdometer) (hroot : TileOdometer C₀.val.val T₀ h₀)
     (C : BandCircle) (T : ProtoTile) (h : PartialOdometer)
     (a : PeriodicSubtileIndex) (ha : a ∈ P4261T1ExteriorIndices)
     (placed : P4261T1PlacedOdometer cert h₀ C T h a) :
@@ -232,7 +232,7 @@ theorem P4261T1ExteriorAdjacency
     ((1 + (⟨0, 1⟩ : GaussianInt)) * b) + 2 * dA =
       (-(⟨0, 1⟩ : GaussianInt)) ^ s.val *
         (BandVectors.2 (q i.succ) (q 0) + BandVectors.2 (q 0) (q i.succ)) at hA
-  have parent : q i.succ = C.1.1 := placed.circle.symm
+  have parent : q i.succ = C.val.val := placed.circle.symm
   refine ⟨hroot, placed.odometer, placed.rootSlope, placed.slope,
     placed.root_slope, placed.function_slope, q, i, s,
     cfg.proper, cert.child_eq, parent, ?_, ?_, ?_⟩

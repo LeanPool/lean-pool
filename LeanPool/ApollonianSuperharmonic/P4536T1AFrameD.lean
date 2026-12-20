@@ -268,13 +268,13 @@ theorem P4536T1AFrameD
           2 * (p 0).2 + 2 * (p 2).2 + 2 * (p 3).2 - (p 1).2),
         p 0, p 2, p 3])
     (hslot : F.slot = a + 2)
-    (hchart : C.1.1.1 = 1 → UnitOccurrenceOrientation p 2 orientation)
+    (hchart : C.val.val.1 = 1 → UnitOccurrenceOrientation p 2 orientation)
     (J : ProtoTile) (hfamily : J ∈ RegularTileFamily base (TilingLattice C))
-    (hodo : TileOdometer C.1.1 J (D.functions F.slot false))
+    (hodo : TileOdometer C.val.val J (D.functions F.slot false))
     (hcent : TileCentroid J = TileCentroid (D.tiles F.slot false)) :
     ∃ G : P4458T1BoundaryFrame C orientation base Rminus J
         hminus (D.functions F.slot false),
-      G.q = p ∧ G.slot = 2 ∧ G.outer.1.1 = F.q a.succ ∧
+      G.q = p ∧ G.slot = 2 ∧ G.outer.val.val = F.q a.succ ∧
       G.tile = D.tiles a true ∧ G.odometer = D.functions a true := by
 -- BODY
   classical
@@ -350,7 +350,7 @@ theorem P4536T1AFrameD
       (F.q ((F.slot + 1).succ)) = ya := by
     rw [hslotplus2, hslotplus1]
     rfl
-  have hpositiveSlot : 0 < (F.q F.slot.succ).1 := by rw [F.parent]; exact C.2
+  have hpositiveSlot : 0 < (F.q F.slot.succ).1 := by rw [F.parent]; exact C.property
   obtain hzA | ⟨rootA, sA, hrootA, hsA, hARe, hAIm⟩ := D.slopes a true
   · rw [houterA] at hzA
     omega

@@ -129,7 +129,7 @@ structure BandOrderedGeneralLayoutCertificate
     (cfg : BandOrderedGeneralConfiguration q)
     (C₀ : BandCircle) (T : ProtoTile) where
 -- BODY
-  child_eq : q 0 = C₀.1.1
+  child_eq : q 0 = C₀.val.val
   /-- The six signed parent occurrences decomposing the outer tile. -/
   P : Fin 3 → Bool → ProtoTile
   /-- The six signed children decomposing the positive first-parent occurrence. -/
@@ -180,7 +180,7 @@ structure BandOrderedGeneralLayoutCertificate
   /-- The complete finite set of period-lattice coset representatives. -/
   R : Finset GaussianInt
   fundamental : LatticeFundamentalSet L R
-  representative_count : R.card = C₀.1.1.1.natAbs
+  representative_count : R.card = C₀.val.val.1.natAbs
   /-- The original periodic core before deleting the precursor from the A occurrences. -/
   unmodified : BandUnmodifiedCoreCertificate P u v L
   inner_first :

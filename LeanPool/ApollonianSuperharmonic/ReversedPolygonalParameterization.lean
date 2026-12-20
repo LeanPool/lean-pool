@@ -51,8 +51,8 @@ noncomputable abbrev reversedPolygonalParameterization
       rw [hj]
       exact (sub_le_iff_le_add).2 (by
         simpa [add_comm] using (sub_le_iff_le_add).1 hlow)
-    let u : Set.Icc (0 : Real) 1 := ⟨1 - (t : Real), ⟨sub_nonneg.mpr t.2.2, sub_le_self 1
-        t.2.1⟩⟩
+    let u : Set.Icc (0 : Real) 1 := ⟨1 - (t : Real), ⟨sub_nonneg.mpr t.property.2, sub_le_self 1
+        t.property.1⟩⟩
     have hseg' := hA u hlow' hupp'
     change g (flipHomeo t) = _
     have hu' : u = flipHomeo t := by

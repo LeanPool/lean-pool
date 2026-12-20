@@ -602,50 +602,50 @@ private theorem rowAlignment :
   case positiveS1.refl.refine_1 =>
     simpa [SubtileOccurrenceInterpretation, TileTranslation, GaussianTranslation, certU, certV,
         I, edgeVector, w] using occA (-1) (-1)
-  case positiveS1.refl.refine_2 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
-      GaussianTranslation, certU, certV, I, edgeVector, w] using occC 0 0
+  case positiveS1.refl.refine_2
+    | positiveS6.refl.refine_1 =>
+    simpa [SubtileOccurrenceInterpretation, TileTranslation, GaussianTranslation, certU, certV,
+      I, edgeVector, w] using occC 0 0
   case positiveS2.refl.refine_1 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
       GaussianTranslation, certU, certV, I, edgeVector, w] using occA 0 (-1)
-  case positiveS2.refl.refine_2 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
-      GaussianTranslation, certU, certV, I, edgeVector, w] using occE 0 0
+  case positiveS2.refl.refine_2
+    | positiveS3.refl.refine_2 =>
+    simpa [SubtileOccurrenceInterpretation, TileTranslation, GaussianTranslation, certU, certV,
+      I, edgeVector, w] using occE 0 0
   case positiveS3.refl.refine_1 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
       GaussianTranslation, certU, certV, I, edgeVector, w] using occC 1 0
-  case positiveS3.refl.refine_2 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
-      GaussianTranslation, certU, certV, I, edgeVector, w] using occE 0 0
-  case positiveS4.refl.refine_1 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
-      GaussianTranslation, certU, certV, I, edgeVector, w] using occA 0 0
+  case positiveS4.refl.refine_1
+    | positiveS5.refl.refine_1 =>
+    simpa [SubtileOccurrenceInterpretation, TileTranslation, GaussianTranslation, certU, certV,
+      I, edgeVector, w] using occA 0 0
   case positiveS4.refl.refine_2 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
       GaussianTranslation, certU, certV, I, edgeVector, w] using occC 1 1
-  case positiveS5.refl.refine_1 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
-      GaussianTranslation, certU, certV, I, edgeVector, w] using occA 0 0
   case positiveS5.refl.refine_2 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
       GaussianTranslation, certU, certV, I, edgeVector, w] using occE 0 1
-  case positiveS6.refl.refine_1 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
-      GaussianTranslation, certU, certV, I, edgeVector, w] using occC 0 0
   case positiveS6.refl.refine_2 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
       GaussianTranslation, certU, certV, I, edgeVector, w] using occE (-1) 0
   case reflectedS1.refl.refine_1 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
       GaussianTranslation, certU, certV, I, edgeVector, w] using occB 1 1
-  case reflectedS1.refl.refine_2 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
-      GaussianTranslation, certU, certV, I, edgeVector, w] using occD 0 0
+  case reflectedS1.refl.refine_2
+    | reflectedS6.refl.refine_1 =>
+    simpa [SubtileOccurrenceInterpretation, TileTranslation, GaussianTranslation, certU, certV,
+      I, edgeVector, w] using occD 0 0
   case reflectedS2.refl.refine_1 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
       GaussianTranslation, certU, certV, I, edgeVector, w] using occB 0 1
-  case reflectedS2.refl.refine_2 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
-      GaussianTranslation, certU, certV, I, edgeVector, w] using occF 0 0
+  case reflectedS2.refl.refine_2
+    | reflectedS3.refl.refine_2 =>
+    simpa [SubtileOccurrenceInterpretation, TileTranslation, GaussianTranslation, certU, certV,
+      I, edgeVector, w] using occF 0 0
   case reflectedS3.refl.refine_1 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
       GaussianTranslation, certU, certV, I, edgeVector, w] using occD (-1) 0
-  case reflectedS3.refl.refine_2 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
-      GaussianTranslation, certU, certV, I, edgeVector, w] using occF 0 0
-  case reflectedS4.refl.refine_1 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
-      GaussianTranslation, certU, certV, I, edgeVector, w] using occB 0 0
+  case reflectedS4.refl.refine_1
+    | reflectedS5.refl.refine_1 =>
+    simpa [SubtileOccurrenceInterpretation, TileTranslation, GaussianTranslation, certU, certV,
+      I, edgeVector, w] using occB 0 0
   case reflectedS4.refl.refine_2 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
       GaussianTranslation, certU, certV, I, edgeVector, w] using occD (-1) (-1)
-  case reflectedS5.refl.refine_1 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
-      GaussianTranslation, certU, certV, I, edgeVector, w] using occB 0 0
   case reflectedS5.refl.refine_2 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
       GaussianTranslation, certU, certV, I, edgeVector, w] using occF 0 (-1)
-  case reflectedS6.refl.refine_1 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
-      GaussianTranslation, certU, certV, I, edgeVector, w] using occD 0 0
   case reflectedS6.refl.refine_2 => simpa [SubtileOccurrenceInterpretation, TileTranslation,
       GaussianTranslation, certU, certV, I, edgeVector, w] using occF 1 0
   all_goals constructor
@@ -655,118 +655,39 @@ private theorem rowAlignment :
     | (intro _; apply composeAnchorEq; simp []; abel)
   all_goals try norm_num [Even]
   all_goals try constructor
-  case positiveS1.refl.refine_3.right.left =>
+  all_goals try
     simpa [SubtileOccurrenceInterpretation, translationCentroidGP, GaussianRealPoint,
-      Prod.add_def, hfc, hft, hfr, hsc, hsr, certU, certV, I] using
-          presentation
-  case positiveS2.refl.refine_3.right.right.left =>
-    simpa [SubtileOccurrenceInterpretation, translationCentroidGP, GaussianRealPoint,
-      Prod.add_def, hfc, hft, hfr, hsc, hsr, certU, certV, I] using
-          presentation
-  case positiveS1.refl.refine_3.right.right =>
-    simp only [translationCentroidGP]
-    rw [p0plusAbs]
+      Prod.add_def, hfc, hft, hfr, hsc, hsr, certU, certV, I] using presentation
+  all_goals try
+    simp only [translationCentroidGP, p0plusAbs, p1plusAbs, p0minusAbs, p1minusAbs]
+  case positiveS1.refl.refine_3.right.right
+    | positiveS4.refl.refine_3.right.right =>
     ext <;> simp [GaussianRealPoint, cOff,
       qnormal, I] <;> ring
-  case positiveS2.refl.refine_3.right.right.right =>
-    simp only [translationCentroidGP]
-    rw [p0plusAbs]
+  case positiveS2.refl.refine_3.right.right.right
+    | positiveS5.refl.refine_3.right.right.right =>
     ext <;> simp [GaussianRealPoint, cOff,
       q31, cI3, I] <;> ring
-  case positiveS3.refl.refine_3.right.right =>
-    simp only [translationCentroidGP]
-    rw [p1plusAbs]
+  case positiveS3.refl.refine_3.right.right
+    | positiveS6.refl.refine_3.right.right =>
     ext <;> simp [GaussianRealPoint, cOff,
       q13, q23, I] <;> ring
-  case positiveS4.refl.refine_3.right.right =>
-    simp only [translationCentroidGP]
-    rw [p0plusAbs]
-    ext <;> simp [GaussianRealPoint, cOff,
-      qnormal, I] <;> ring
-  case positiveS5.refl.refine_3.right.right.right =>
-    simp only [translationCentroidGP]
-    rw [p0plusAbs]
-    ext <;> simp [GaussianRealPoint, cOff,
-      q31, cI3, I] <;> ring
-  case positiveS6.refl.refine_3.right.right =>
-    simp only [translationCentroidGP]
-    rw [p1plusAbs]
-    ext <;> simp [GaussianRealPoint, cOff,
-      q13, q23, I] <;> ring
-  case reflectedS1.refl.refine_3.right.right =>
-    simp only [translationCentroidGP]
-    rw [p0minusAbs]
+  case reflectedS1.refl.refine_3.right.right
+    | reflectedS4.refl.refine_3.right.right =>
     ext <;> simp [GaussianRealPoint, cOff,
       qnormal, cI2, I] <;> ring
-  case reflectedS2.refl.refine_3.right.right =>
-    simp only [translationCentroidGP]
-    rw [p0minusAbs]
+  case reflectedS2.refl.refine_3.right.right
+    | reflectedS5.refl.refine_3.right.right =>
     ext <;> simp [GaussianRealPoint, cOff,
       q31, I] <;> ring
-  case reflectedS3.refl.refine_3.right.right =>
-    simp only [translationCentroidGP]
-    rw [p1minusAbs]
-    ext <;> simp [GaussianRealPoint, cOff,
-      q13, q23, cI2, I] <;> ring
-  case reflectedS4.refl.refine_3.right.right =>
-    simp only [translationCentroidGP]
-    rw [p0minusAbs]
-    ext <;> simp [GaussianRealPoint, cOff,
-      qnormal, cI2, I] <;> ring
-  case reflectedS5.refl.refine_3.right.right =>
-    simp only [translationCentroidGP]
-    rw [p0minusAbs]
-    ext <;> simp [GaussianRealPoint, cOff,
-      q31, I] <;> ring
-  case reflectedS6.refl.refine_3.right.right =>
-    simp only [translationCentroidGP]
-    rw [p1minusAbs]
+  case reflectedS3.refl.refine_3.right.right
+    | reflectedS6.refl.refine_3.right.right =>
     ext <;> simp [GaussianRealPoint, cOff,
       q13, q23, cI2, I] <;> ring
   all_goals try first
     | (intro _; exact composeAnchor _ _ _)
     | (intro _; rw [composeAnchor]; simp)
-  all_goals try (intro x hx; omega)
-  case positiveS3.refl.refine_3.right.left =>
-    simpa [SubtileOccurrenceInterpretation, translationCentroidGP, GaussianRealPoint,
-        Prod.add_def, hfc, hft, hfr, hsc, hsr, certU, certV, I] using
-        presentation
-  case positiveS4.refl.refine_3.right.left =>
-    simpa [SubtileOccurrenceInterpretation, translationCentroidGP, GaussianRealPoint,
-        Prod.add_def, hfc, hft, hfr, hsc, hsr, certU, certV, I] using
-        presentation
-  case positiveS5.refl.refine_3.right.right.left =>
-    simpa [SubtileOccurrenceInterpretation, translationCentroidGP, GaussianRealPoint,
-        Prod.add_def, hfc, hft, hfr, hsc, hsr, certU, certV, I] using
-        presentation
-  case positiveS6.refl.refine_3.right.left =>
-    simpa [SubtileOccurrenceInterpretation, translationCentroidGP, GaussianRealPoint,
-        Prod.add_def, hfc, hft, hfr, hsc, hsr, certU, certV, I] using
-        presentation
-  case reflectedS1.refl.refine_3.right.left =>
-    simpa [SubtileOccurrenceInterpretation, translationCentroidGP, GaussianRealPoint,
-        Prod.add_def, hfc, hft, hfr, hsc, hsr, certU, certV, I] using
-        presentation
-  case reflectedS2.refl.refine_3.right.left =>
-    simpa [SubtileOccurrenceInterpretation, translationCentroidGP, GaussianRealPoint,
-        Prod.add_def, hfc, hft, hfr, hsc, hsr, certU, certV, I] using
-        presentation
-  case reflectedS3.refl.refine_3.right.left =>
-    simpa [SubtileOccurrenceInterpretation, translationCentroidGP, GaussianRealPoint,
-        Prod.add_def, hfc, hft, hfr, hsc, hsr, certU, certV, I] using
-        presentation
-  case reflectedS4.refl.refine_3.right.left =>
-    simpa [SubtileOccurrenceInterpretation, translationCentroidGP, GaussianRealPoint,
-        Prod.add_def, hfc, hft, hfr, hsc, hsr, certU, certV, I] using
-        presentation
-  case reflectedS5.refl.refine_3.right.left =>
-    simpa [SubtileOccurrenceInterpretation, translationCentroidGP, GaussianRealPoint,
-        Prod.add_def, hfc, hft, hfr, hsc, hsr, certU, certV, I] using
-        presentation
-  case reflectedS6.refl.refine_3.right.left =>
-    simpa [SubtileOccurrenceInterpretation, translationCentroidGP, GaussianRealPoint,
-        Prod.add_def, hfc, hft, hfr, hsc, hsr, certU, certV, I] using
-        presentation
+  all_goals intro x hx; omega
 
 end SRowCaseAlignment
 

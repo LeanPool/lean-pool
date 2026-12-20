@@ -297,7 +297,7 @@ theorem bandOdometerInteriorTableOfGeometry (q : Fin 4 → CircleCoordinates)
     obtain ⟨f, hfodo, _, _, _, hfvalue, _⟩ := DiamondTileOdometerRestriction K
     obtain ⟨u, hu, ha, hlap⟩ :=
       P4120T1AffineComparison ((DiamondRecursiveQuadruple K) 0)
-        Tn (DiamondTile K.1) hn f gn (DiamondOdometer K)
+        Tn (DiamondTile K.val) hn f gn (DiamondOdometer K)
         (ProperBandCurvatureStructure _ hqn).1 hodon hfodo hextn hfvalue
         xn hxn hxbn
     have geometry := P4120T1DiamondGeometry K hK Tn Sn u hu ha hSn xn hxn hxbn

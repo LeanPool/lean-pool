@@ -116,8 +116,8 @@ private theorem area_eq :
           | .E | .F => 2
         (∀ (a : PeriodicSubtileIndex), TileArea (SubtileOccurrenceInterpretation cert.P cert.u
             cert.v a) = Int.toNat (q (slot a).succ).1) → ((TileArea bundle.normalizedFixed =
-            Int.toNat bundle.normalizedFixedCircle.1.1.1) → (Int.toNat
-            bundle.normalizedFixedCircle.1.1.1 = Int.toNat (q (slot
+            Int.toNat bundle.normalizedFixedCircle.val.val.1) → (Int.toNat
+            bundle.normalizedFixedCircle.val.val.1 = Int.toNat (q (slot
             placement.exteriorIndex).succ).1)) ) := by
   classical
   intro C D T N h k x bundle placement q cert slot occurrence_area fixed_area
@@ -173,17 +173,18 @@ private theorem parent_eq :
             bundle.normalizedFixed bundle.normalizedRootFunction bundle.normalizedFixedFunction
             bundle.normalizedPoint bundle.pieces bundle.functions bundle.selectedSlot
             bundle.selectedSign bundle.routedDirection), ∀ (r : Fin (4 : ℕ) → CircleCoordinates),
-            ∀ (i : Fin (3 : ℕ)), (r i.succ = bundle.normalizedFixedCircle.1.1) → (
+            ∀ (i : Fin (3 : ℕ)), (r i.succ = bundle.normalizedFixedCircle.val.val) → (
         let q := bundle.normalizedPresentation
         let slot : PeriodicSubtileIndex → Fin 3 := fun a =>
           match a.label with
           | .A | .B => 0
           | .C | .D => 1
           | .E | .F => 2
-        (Int.toNat bundle.normalizedFixedCircle.1.1.1 = Int.toNat (q (slot
+        (Int.toNat bundle.normalizedFixedCircle.val.val.1 = Int.toNat (q (slot
             placement.exteriorIndex).succ).1) → ((∀ (j : Fin 3), ∀ (k : Fin 3), (Int.toNat (q
             j.succ).1 = Int.toNat (q k.succ).1) → (j = k)) → (∀ (rotation : Fin (3 : ℕ)), (∀ (j :
-            Fin (3 : ℕ)), r j.succ = q (j + rotation).succ) → (bundle.normalizedFixedCircle.1.1 =
+            Fin (3 : ℕ)), r j.succ = q (j + rotation).succ)
+              → (bundle.normalizedFixedCircle.val.val =
             q (slot placement.exteriorIndex).succ)))) ) := by
   classical
   intro C D T N h k x bundle placement r i hri q slot area_eq parent_area_injective rotation
@@ -208,8 +209,8 @@ private theorem presented_centroid :
             bundle.normalizedPoint bundle.pieces bundle.functions bundle.selectedSlot
             bundle.selectedSign bundle.routedDirection), ∀ (r : Fin (4 : ℕ) → CircleCoordinates),
             ∀ (i : Fin (3 : ℕ)), ∀ (s : Fin (4 : ℕ)), (r (0 : Fin (4 : ℕ)) =
-            bundle.normalizedCircle.1.1) → ((r i.succ =
-            bundle.normalizedFixedCircle.1.1) →
+            bundle.normalizedCircle.val.val) → ((r i.succ =
+            bundle.normalizedFixedCircle.val.val) →
             ((TileCentroid bundle.normalizedFixed - TileCentroid bundle.normalizedRoot = (1 / 2 :
             ℝ) • GaussianRealPoint ((⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt) ^ (↑s : ℕ) *
             (BandVectors.1 (r i.succ) (r (0 : Fin (4 : ℕ))) + BandVectors.1 (r (0 : Fin (4 : ℕ)))
@@ -221,7 +222,7 @@ private theorem presented_centroid :
           | .A | .B => 0
           | .C | .D => 1
           | .E | .F => 2
-        (bundle.normalizedFixedCircle.1.1 = q (slot placement.exteriorIndex).succ) →
+        (bundle.normalizedFixedCircle.val.val = q (slot placement.exteriorIndex).succ) →
             ((TileCentroid bundle.normalizedFixed = TileCentroid (SubtileOccurrenceInterpretation
             cert.P cert.u cert.v placement.exteriorIndex)) → (TileCentroid
             (SubtileOccurrenceInterpretation cert.P cert.u cert.v placement.exteriorIndex) -
@@ -410,8 +411,10 @@ theorem P4418T3OuterCompanionAlignment :
       bundle.normalizedPresentation bundle.configuration
       bundle.normalizedCircle bundle.normalizedRoot placement.layout
       placement.exteriorIndex placement.centralIndex), ∀ (r : Fin 4 → CircleCoordinates), ∀ (i :
-          Fin 3), ∀ (s : Fin 4), (ProperBandQuadruple r) → ((r 0 = bundle.normalizedCircle.1.1) →
-          ((r i.succ = bundle.normalizedFixedCircle.1.1) → ((TileCentroid bundle.normalizedFixed -
+          Fin 3), ∀ (s : Fin 4), (ProperBandQuadruple r) → ((r 0 =
+            bundle.normalizedCircle.val.val) →
+          ((r i.succ = bundle.normalizedFixedCircle.val.val) → ((TileCentroid
+            bundle.normalizedFixed -
         TileCentroid bundle.normalizedRoot =
       (1 / 2 : ℝ) • GaussianRealPoint
         ((⟨0, 1⟩ : GaussianInt) ^ s.val *
@@ -426,7 +429,7 @@ theorem P4418T3OuterCompanionAlignment :
       ((1 / 2 : ℝ) • GaussianRealPoint
         ((-⟨0, 1⟩ : GaussianInt) ^ s.val *
           (BandVectors.2 (r i.succ) (r 0) +
-           BandVectors.2 (r 0) (r i.succ)))).2) → (bundle.normalizedFixedCircle.1.1 =
+           BandVectors.2 (r 0) (r i.succ)))).2) → (bundle.normalizedFixedCircle.val.val =
         bundle.normalizedPresentation
           (match placement.exteriorIndex.label with
             | .A | .B => 1 | .C | .D => 2 | .E | .F => 3) ∧
@@ -473,10 +476,10 @@ theorem P4418T3OuterCompanionAlignment :
         Int.toNat (q (slot a).succ).1 := CompanionAlignmentGeometry.occurrence_area C D T N h k x
             bundle placement area_of_band positive_parent a
   have fixed_area : TileArea bundle.normalizedFixed =
-      Int.toNat bundle.normalizedFixedCircle.1.1.1 :=
-    area_of_band _ _ bundle.normalizedFixedCircle.2
+      Int.toNat bundle.normalizedFixedCircle.val.val.1 :=
+    area_of_band _ _ bundle.normalizedFixedCircle.property
       (TileOdometerBandPrototile _ _ _ bundle.normalized_fixed_odometer)
-  have area_eq : Int.toNat bundle.normalizedFixedCircle.1.1.1 =
+  have area_eq : Int.toNat bundle.normalizedFixedCircle.val.val.1 =
       Int.toNat (q (slot placement.exteriorIndex).succ).1 := CompanionAlignmentGeometry.area_eq C
           D T N h k x bundle placement occurrence_area fixed_area
   have strict23 : (q 3).1 < (q 2).1 := CompanionAlignmentGeometry.strict23 C D T N h k x bundle
@@ -487,7 +490,7 @@ theorem P4418T3OuterCompanionAlignment :
   obtain ⟨rotation, hrotation, _⟩ :=
     BandPredecessorNoCollision q r cfg.proper hr
       (bundle.normalized_circle_eq.trans hr0.symm)
-  have parent_eq : bundle.normalizedFixedCircle.1.1 =
+  have parent_eq : bundle.normalizedFixedCircle.val.val =
       q (slot placement.exteriorIndex).succ := CompanionAlignmentGeometry.parent_eq C D T N h k x
           bundle placement r i hri area_eq parent_area_injective rotation hrotation
   have fixed_centroid : TileCentroid bundle.normalizedFixed =

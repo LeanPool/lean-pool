@@ -901,8 +901,7 @@ private theorem row_data :
     refine ⟨0, ?_, ?_⟩
     · have hc := (raw_centers 0).1
       simp only [hs]
-      change TileCentroid (occurrence placement.exteriorIndex) -
-        TileCentroid bundle.normalizedFixed = _
+      change TileCentroid (occurrence placement.exteriorIndex) - TileCentroid _ = _
       rw [occurrence_center]
       simpa [ha, period0, period1, third_period, gp_add, gp_neg_any,
         sub_eq_add_neg, neg_add, Fin.add_def] using hc
@@ -912,8 +911,7 @@ private theorem row_data :
     refine ⟨3, ?_, ?_⟩
     · have hc := (raw_centers 0).2.2.2
       simp only [hs]
-      change TileCentroid (occurrence placement.exteriorIndex) -
-        TileCentroid bundle.normalizedFixed = _
+      change TileCentroid (occurrence placement.exteriorIndex) - TileCentroid _ = _
       rw [occurrence_center]
       simpa [ha, period0, period1, third_period, gp_add, gp_neg_any,
         sub_eq_add_neg, neg_add, Fin.add_def] using hc
@@ -923,8 +921,7 @@ private theorem row_data :
     refine ⟨0, ?_, ?_⟩
     · have hc := (raw_centers 1).1
       simp only [hs]
-      change TileCentroid (occurrence placement.exteriorIndex) -
-        TileCentroid bundle.normalizedFixed = _
+      change TileCentroid (occurrence placement.exteriorIndex) - TileCentroid _ = _
       rw [occurrence_center]
       simpa [ha, period0, period1, third_period, gp_add, gp_neg_any,
         sub_eq_add_neg, neg_add, Fin.add_def] using hc
@@ -934,8 +931,7 @@ private theorem row_data :
     refine ⟨3, ?_, ?_⟩
     · have hc := (raw_centers 1).2.2.2
       simp only [hs]
-      change TileCentroid (occurrence placement.exteriorIndex) -
-        TileCentroid bundle.normalizedFixed = _
+      change TileCentroid (occurrence placement.exteriorIndex) - TileCentroid _ = _
       rw [occurrence_center]
       convert hc using 1
       simp [ha, period0, period1, third_period, gp_add, gp_neg_any,
@@ -947,8 +943,7 @@ private theorem row_data :
     refine ⟨0, ?_, ?_⟩
     · have hc := (raw_centers 2).1
       simp only [hs]
-      change TileCentroid (occurrence placement.exteriorIndex) -
-        TileCentroid bundle.normalizedFixed = _
+      change TileCentroid (occurrence placement.exteriorIndex) - TileCentroid _ = _
       rw [occurrence_center]
       simpa [ha, period0, period1, third_period, gp_add, gp_neg_any,
         sub_eq_add_neg, neg_add, Fin.add_def] using hc
@@ -959,8 +954,7 @@ private theorem row_data :
     refine ⟨3, ?_, ?_⟩
     · have hc := (raw_centers 2).2.2.2
       simp only [hs]
-      change TileCentroid (occurrence placement.exteriorIndex) -
-        TileCentroid bundle.normalizedFixed = _
+      change TileCentroid (occurrence placement.exteriorIndex) - TileCentroid _ = _
       rw [occurrence_center]
       simpa [ha, period0, period1, third_period, gp_add, gp_neg_any,
         sub_eq_add_neg, neg_add, Fin.add_def] using hc
@@ -970,8 +964,7 @@ private theorem row_data :
     refine ⟨2, ?_, ?_⟩
     · have hc := (raw_centers 0).2.2.1
       simp only [hs]
-      change TileCentroid (occurrence placement.exteriorIndex) -
-        TileCentroid bundle.normalizedFixed = _
+      change TileCentroid (occurrence placement.exteriorIndex) - TileCentroid _ = _
       rw [occurrence_center]
       convert hc using 1
       simp [ha, period0, period1, third_period, gp_add, gp_neg_any, sub_eq_add_neg]
@@ -982,8 +975,7 @@ private theorem row_data :
     refine ⟨1, ?_, ?_⟩
     · have hc := (raw_centers 0).2.1
       simp only [hs]
-      change TileCentroid (occurrence placement.exteriorIndex) -
-        TileCentroid bundle.normalizedFixed = _
+      change TileCentroid (occurrence placement.exteriorIndex) - TileCentroid _ = _
       rw [occurrence_center]
       simpa [ha, period0, period1, third_period, gp_add, gp_neg_any,
         sub_eq_add_neg, neg_add, Fin.add_def] using hc
@@ -993,8 +985,7 @@ private theorem row_data :
     refine ⟨2, ?_, ?_⟩
     · have hc := (raw_centers 1).2.2.1
       simp only [hs]
-      change TileCentroid (occurrence placement.exteriorIndex) -
-        TileCentroid bundle.normalizedFixed = _
+      change TileCentroid (occurrence placement.exteriorIndex) - TileCentroid _ = _
       rw [occurrence_center]
       simpa [ha, period0, period1, third_period, gp_add, gp_neg_any,
         sub_eq_add_neg, neg_add, Fin.add_def] using hc
@@ -1004,8 +995,7 @@ private theorem row_data :
     refine ⟨1, ?_, ?_⟩
     · have hc := (raw_centers 1).2.1
       simp only [hs]
-      change TileCentroid (occurrence placement.exteriorIndex) -
-        TileCentroid bundle.normalizedFixed = _
+      change TileCentroid (occurrence placement.exteriorIndex) - TileCentroid _ = _
       rw [occurrence_center]
       simpa [ha, period0, period1, third_period, gp_add, gp_neg_any,
         sub_eq_add_neg, neg_add, Fin.add_def] using hc
@@ -1015,8 +1005,7 @@ private theorem row_data :
     refine ⟨2, ?_, ?_⟩
     · have hc := (raw_centers 2).2.2.1
       simp only [hs]
-      change TileCentroid (occurrence placement.exteriorIndex) -
-        TileCentroid bundle.normalizedFixed = _
+      change TileCentroid (occurrence placement.exteriorIndex) - TileCentroid _ = _
       rw [occurrence_center]
       simpa [ha, period0, period1, third_period, gp_add, gp_neg_any,
         sub_eq_add_neg, neg_add, Fin.add_def] using hc
@@ -1026,8 +1015,7 @@ private theorem row_data :
     refine ⟨1, ?_, ?_⟩
     · have hc := (raw_centers 2).2.1
       simp only [hs]
-      change TileCentroid (occurrence placement.exteriorIndex) -
-        TileCentroid bundle.normalizedFixed = _
+      change TileCentroid (occurrence placement.exteriorIndex) - TileCentroid _ = _
       rw [occurrence_center]
       simpa [ha, period0, period1, third_period, gp_add, gp_neg_any,
         sub_eq_add_neg, neg_add, Fin.add_def] using hc

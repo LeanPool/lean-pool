@@ -43,8 +43,8 @@ theorem P3723T1ConvexRadialParameterization
       by rw [segment_eq_image]; exact ⟨t, t.property, rfl⟩⟩
   have hfc : Continuous f := by
     apply Continuous.subtype_mk
-    exact ((continuous_const.sub continuous_subtype_val).smul continuous_const).add
-      (continuous_subtype_val.smul continuous_const)
+    exact ((continuous_const.sub continuous_subtypeVal).smul continuous_const).add
+      (continuous_subtypeVal.smul continuous_const)
   have hfi : Function.Injective f := by
     intro s t hst
     apply Subtype.ext

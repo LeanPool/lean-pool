@@ -148,9 +148,9 @@ theorem GridVerticalUpLogLiftDelta (q a : GaussianInt)
         norm_num at him
         rw [← GaussianInt.intCast_im, ← GaussianInt.intCast_im] at him
         have hloR : (-1 : Real) < ((a.im : Int) : Real) - (q.im : Int) := by
-          linarith [t.2.1, t.2.2]
+          linarith [t.property.1, t.property.2]
         have hhiR : ((a.im : Int) : Real) - (q.im : Int) < 1 := by
-          linarith [t.2.1, t.2.2]
+          linarith [t.property.1, t.property.2]
         have hlo : (-1 : Int) < a.im - q.im := by exact_mod_cast hloR
         have hhi : a.im - q.im < (1 : Int) := by exact_mod_cast hhiR
         omega

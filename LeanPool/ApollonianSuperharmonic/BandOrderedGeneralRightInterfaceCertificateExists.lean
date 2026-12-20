@@ -715,17 +715,11 @@ private theorem rightInterfaceCertificate :
           -BandVectors.1 (q 0) (q 3) := RightInterfaceCertificateGeometry.hRAt632 C T N h k x
               normalization hk hpos
       apply finish (BandVectors.1 (q 0) (q 1))
-        (BandVectors.1 (q 0) (q 2)) 1 1 1 0 0 1
+        (BandVectors.1 (q 0) (q 2)) 1 1 1 0 0 1 <;> try (norm_num; done)
       · rw [hR, period2]
         ring
       · simp [period0]
       · simp [period1]
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
       · simpa [hR] using X2m
       · simpa [hR] using X1p
       · simpa [hR] using touch2m
@@ -734,19 +728,13 @@ private theorem rightInterfaceCertificate :
           BandVectors.1 (q 0) (q 3) := RightInterfaceCertificateGeometry.hRAt651 C T N h k x
               normalization hk hpos
       apply finish (-BandVectors.1 (q 0) (q 1))
-        (-BandVectors.1 (q 0) (q 2)) (-1) (-1) (-1) 0 0 (-1)
+        (-BandVectors.1 (q 0) (q 2)) (-1) (-1) (-1) 0 0 (-1) <;> try (norm_num; done)
       · rw [hR, period2]
         ring
       · rw [period0]
         simp
       · rw [period1]
         simp
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
       · simpa [hR] using X2p
       · simpa [hR] using X1m
       · simpa [hR] using touch2p
@@ -757,18 +745,12 @@ private theorem rightInterfaceCertificate :
           -BandVectors.1 (q 0) (q 1) := RightInterfaceCertificateGeometry.hRAt674 C T N h k x
               normalization hk hpos
       apply finish (BandVectors.1 (q 0) (q 2))
-        (BandVectors.1 (q 0) (q 3)) (-1) 0 0 1 (-1) (-1)
+        (BandVectors.1 (q 0) (q 3)) (-1) 0 0 1 (-1) (-1) <;> try (norm_num; done)
       · rw [hR, period0]
         simp
       · simp [period1]
       · rw [period2]
         ring
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
       · simpa [hR] using X0m
       · simpa [hR] using X2p
       · simpa [hR] using touch0m
@@ -777,18 +759,12 @@ private theorem rightInterfaceCertificate :
           BandVectors.1 (q 0) (q 1) := RightInterfaceCertificateGeometry.hRAt694 C T N h k x
               normalization hk hpos
       apply finish (-BandVectors.1 (q 0) (q 2))
-        (-BandVectors.1 (q 0) (q 3)) 1 0 0 (-1) 1 1
+        (-BandVectors.1 (q 0) (q 3)) 1 0 0 (-1) 1 1 <;> try (norm_num; done)
       · simp [hR, period0]
       · rw [period1]
         simp
       · rw [period2]
         ring
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
       · simpa [hR] using X0p
       · simpa [hR] using X2m
       · simpa [hR] using touch0p
@@ -799,18 +775,12 @@ private theorem rightInterfaceCertificate :
           -BandVectors.1 (q 0) (q 2) := RightInterfaceCertificateGeometry.hRAt716 C T N h k x
               normalization hk hpos
       apply finish (BandVectors.1 (q 0) (q 3))
-        (BandVectors.1 (q 0) (q 1)) 0 (-1) (-1) (-1) 1 0
+        (BandVectors.1 (q 0) (q 1)) 0 (-1) (-1) (-1) 1 0 <;> try (norm_num; done)
       · rw [hR, period1]
         simp
       · rw [period2]
         ring
       · simp [period0]
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
       · simpa [hR] using X1m
       · simpa [hR] using X0p
       · simpa [hR] using touch1m
@@ -819,18 +789,12 @@ private theorem rightInterfaceCertificate :
           BandVectors.1 (q 0) (q 2) := RightInterfaceCertificateGeometry.hRAt736 C T N h k x
               normalization hk hpos
       apply finish (-BandVectors.1 (q 0) (q 3))
-        (-BandVectors.1 (q 0) (q 1)) 0 1 1 1 (-1) 0
+        (-BandVectors.1 (q 0) (q 1)) 0 1 1 1 (-1) 0 <;> try (norm_num; done)
       · simp [hR, period1]
       · rw [period2]
         ring
       · rw [period0]
         simp
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
-      · norm_num
       · simpa [hR] using X1p
       · simpa [hR] using X0m
       · simpa [hR] using touch1p

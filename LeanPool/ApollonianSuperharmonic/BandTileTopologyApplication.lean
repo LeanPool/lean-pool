@@ -40,7 +40,7 @@ private theorem family_eq :
   · rintro ⟨u, hu, rfl⟩
     exact ⟨⟨u, hu⟩, htile ⟨u, hu⟩⟩
   · rintro ⟨u, rfl⟩
-    exact ⟨u.1, u.2, htile u⟩
+    exact ⟨u.val, u.property, htile u⟩
 
 private abbrev edge_in_footprint := ApollonianSuperharmonic.BoundaryFootprintInclusion.boundaryEdge
 
@@ -69,7 +69,7 @@ private theorem hnonempty :
     ) := by
   classical
   intro q T hpositive harea x
-  rw [Finset.nonempty_iff_ne_empty]
+  rw [Finset.ne_empty_iff_nonempty.symm]
   intro he
   have hz : TileArea T = 0 := by
     have := (TileTranslationFormulas T x).2.2.1.mp he
@@ -102,7 +102,8 @@ private theorem border_iff_index :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), (ProperBandQuadruple q) → ((q (0 :
-            Fin (4 : ℕ)) = C.1.1) → (∀ (T : ProtoTile), (BandPrototile (q (0 : Fin (4 : ℕ))) T) →
+            Fin (4 : ℕ)) = C.val.val) → (∀ (T : ProtoTile), (BandPrototile (q
+              (0 : Fin (4 : ℕ))) T) →
             (∀ (P : PeriodicTileComplex ↥(TilingLattice C)), (∀ (u : ↥(TilingLattice C)), P.tile
             u = TileTranslation T (↑u : GaussianInt)) → ((∀ (u : ↥(TilingLattice C)), ∀ (v :
             ↥(TilingLattice C)), P.plane.adjacent u v ↔ ∃ (j : Fin (3 : ℕ)), (↑v : GaussianInt) -
@@ -120,7 +121,7 @@ private theorem border_iff_index :
   intro C q hq hqC T hT P htile hadj edge_in_footprint centroid_difference translate_zero
       border_touch a ha0
   have hmem : P.tile a ∈ RegularTileFamily T (TilingLattice C) :=
-    ⟨a.1, a.2, htile a⟩
+    ⟨a.val, a.property, htile a⟩
   have hneq : P.tile a ≠ T := by
     intro heq
     have := congrArg TileCentroid heq
@@ -211,7 +212,7 @@ private theorem coordinate_unique :
             * b = (↑w : GaussianInt)) ∧ u ∈ L ∧ v ∈ L ∧ (∀ (z : GaussianInt), z ∈ L ↔ ∃ w ∈
             TilingLattice C, z = (⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt) * w) ∧ (∀ (w : ↥L), ∃! mn : ℤ
             × ℤ, (↑mn.1 : GaussianInt) * u + (↑mn.2 : GaussianInt) * v = (↑w : GaussianInt)) ∧ ∃
-            (R : Finset GaussianInt), LatticeFundamentalSet L R ∧ R.card = C.1.1.1.natAbs) →
+            (R : Finset GaussianInt), LatticeFundamentalSet L R ∧ R.card = C.val.val.1.natAbs) →
             ((BandVectors.1 (q 1) (q 0) ∈ TilingLattice C) → ((BandVectors.1 (q 2) (q 0) ∈
             TilingLattice C) → (∀ (m : Int × Int), ∀ (n : Int × Int), ((m.1 : GaussianInt) *
             BandVectors.1 (q 1) (q 0) +
@@ -529,7 +530,7 @@ private theorem map_surjective :
   intro C q T P htile translate_zero border_iff_index vectors coordinates coordinate_unique
       vector_repr vector_mem target map U
   obtain ⟨a, haU, hUa⟩ := RegularTileFamilyTranslationUnique T
-    (TilingLattice C) U.1 U.property.1
+    (TilingLattice C) U.val U.property.1
   have translate_eq (i : Fin 6) (hi : vectors i = (a : GaussianInt)) :
       map i = U := by
     apply Subtype.ext
@@ -537,12 +538,12 @@ private theorem map_surjective :
     have hidx : (↑(⟨vectors i, vector_mem i⟩ : TilingLattice C) : GaussianInt) =
         (a : GaussianInt) := hi
     rw [htile, hidx, ← haU]
-  have hUtile : P.tile a = U.1 := (htile a).trans haU.symm
+  have hUtile : P.tile a = U.val := (htile a).trans haU.symm
   obtain ⟨j, hj | hj⟩ := (border_iff_index a (by
     intro hz
     apply U.property.2.1
     calc
-      U.1 = TileTranslation T (a : GaussianInt) := haU
+      U.val = TileTranslation T (a : GaussianInt) := haU
       _ = TileTranslation T 0 := by
         have hz' := congrArg Subtype.val hz
         rw [hz']
@@ -563,7 +564,7 @@ end TileTopologyGeometry
 
 theorem BandTileTopologyApplication (C : BandCircle)
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
-    (hqC : q 0 = C.1.1) (T : ProtoTile) (hT : BandPrototile (q 0) T) :
+    (hqC : q 0 = C.val.val) (T : ProtoTile) (hT : BandPrototile (q 0) T) :
     ExactTileTiling (RegularTileFamily T (TilingLattice C)) ∧
       Nat.card {U : ProtoTile //
         U ∈ RegularTileFamily T (TilingLattice C) ∧ U ≠ T ∧

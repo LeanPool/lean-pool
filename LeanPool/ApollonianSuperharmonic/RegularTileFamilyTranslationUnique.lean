@@ -38,9 +38,9 @@ theorem RegularTileFamilyTranslationUnique (T : ProtoTile)
   have hre := congrArg Prod.fst hc
   have him := congrArg Prod.snd hc
   dsimp at hre him
-  have hre' : (((v.1.re : Int) : Real)) = (((u.re : Int) : Real)) := by
+  have hre' : (((v.val.re : Int) : Real)) = (((u.re : Int) : Real)) := by
     linarith
-  have him' : (((v.1.im : Int) : Real)) = (((u.im : Int) : Real)) := by
+  have him' : (((v.val.im : Int) : Real)) = (((u.im : Int) : Real)) := by
     linarith
   apply Zsqrtd.ext
   · exact_mod_cast hre'

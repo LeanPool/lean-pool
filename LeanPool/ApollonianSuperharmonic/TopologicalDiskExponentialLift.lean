@@ -33,7 +33,7 @@ theorem TopologicalDiskExponentialLift
     (q : Real × Real) (hq : q ∉ S) :
     ∃ F : S → ℂ, Continuous F ∧
       ∀ x : S, Complex.exp (F x) =
-        (⟨x.1.1 - q.1, x.1.2 - q.2⟩ : ℂ) := by
+        (⟨x.val.1 - q.1, x.val.2 - q.2⟩ : ℂ) := by
 -- BODY
   rcases hS with ⟨e⟩
   let D : Set (Real × Real) := Metric.closedBall 0 1
@@ -43,7 +43,7 @@ theorem TopologicalDiskExponentialLift
   let : ContractibleSpace S := e.symm.contractibleSpace
   let : LocallyPathConnectedSpace S := e.isQuotientMap.locallyPathConnectedSpace
   let g : S → ℂ := fun x ↦
-    ((x.1.1 - q.1 : Real) : ℂ) + ((x.1.2 - q.2 : Real) : ℂ) * Complex.I
+    ((x.val.1 - q.1 : Real) : ℂ) + ((x.val.2 - q.2 : Real) : ℂ) * Complex.I
   have hg : Continuous g := by
     dsimp [g]
     fun_prop
@@ -53,9 +53,9 @@ theorem TopologicalDiskExponentialLift
     apply hq
     have hre := congrArg Complex.re hx
     have him := congrArg Complex.im hx
-    have hxq : (x.1 : Real × Real) = q := by
+    have hxq : (x.val : Real × Real) = q := by
       apply Prod.ext <;> simp [g] at hre him <;> linarith
-    exact hxq ▸ x.2
+    exact hxq ▸ x.property
   let e0 : ℂ := Complex.log (g x0)
   have he0 : Complex.exp e0 = g x0 := by
     exact Complex.exp_log (hg0 x0)

@@ -1378,7 +1378,7 @@ private theorem finish :
             PartialOdometer), ∀ (leftCircle : BandCircle), ∀ (rightCircle : BandCircle), ∀ (tuple
             : Fin 4 → CircleCoordinates), ∀ (slot : Fin 3), ∀ (rot : Fin 4), ∀ (pL : Real ×
             Real), ∀ (pR : Real × Real), (ProperBandQuadruple tuple) → ((tuple 0 =
-            leftCircle.1.1) → ((tuple slot.succ = rightCircle.1.1) → ((PartialOdometerSlope
+            leftCircle.val.val) → ((tuple slot.succ = rightCircle.val.val) → ((PartialOdometerSlope
             leftOdo = some pL) → ((PartialOdometerSlope rightOdo = some pR) → ((TileCentroid
             rightTile - TileCentroid leftTile =
             (1 / 2 : Real) • GaussianRealPoint
@@ -1410,10 +1410,10 @@ private theorem finish :
   intro g x marked leftTile rightTile leftOdo rightOdo leftCircle rightCircle tuple slot rot pL
       pR proper tupleRoot tupleChild hrootSlope hchildSlope hcent hslopeRe hslopeIm adj leftExt
       rightExt compat leftMem rightMem star companion
-  have domL := PositiveCurvatureTileOdometerDomain leftCircle.1.1 leftTile leftOdo
-    leftCircle.2 adj.1
-  have domR := PositiveCurvatureTileOdometerDomain rightCircle.1.1 rightTile rightOdo
-    rightCircle.2 adj.2.1
+  have domL := PositiveCurvatureTileOdometerDomain leftCircle.val.val leftTile leftOdo
+    leftCircle.property adj.1
+  have domR := PositiveCurvatureTileOdometerDomain rightCircle.val.val rightTile rightOdo
+    rightCircle.property adj.2.1
   have web := (OdometerWeb).2 leftCircle rightCircle tuple slot rot leftTile rightTile
     leftOdo rightOdo g x pL pR proper tupleRoot tupleChild hrootSlope hchildSlope
     hcent hslopeRe hslopeIm adj compat leftExt rightExt
@@ -1434,153 +1434,227 @@ end OuterMixedOdometerGeometry
 
 namespace OuterMixedOdometerConclusion
 
-private theorem outerMixedConclusion :
-    (by
-      classical
-      exact
-        ∀ (q : Fin 4 -> CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (C0 :
-            BandCircle), ∀ (T : ProtoTile), ∀ (cert : BandOrderedGeneralLayoutCertificate q cfg
-            C0 T), ∀ (h : PartialOdometer), ∀ (P : Fin 3 -> Bool -> ProtoTile), ∀ (r : Fin 3 ->
-            Bool -> PartialOdometer), ∀ (Q : Fin 3 -> Bool -> ProtoTile), ∀ (S : Fin 3 -> Bool ->
-            ProtoTile), ∀ (u : Fin 3 -> Bool -> PartialOdometer), ∀ (v : Fin 3 -> Bool ->
-            PartialOdometer), ∀ (g : IntegerLatticeFunction), ∀ (x : GaussianInt), ∀ (marked :
-            Bool), (BandOrderedGeneralOdometerRowData q cfg C0 T cert h P r Q S u v g) → (∀ (row
-            : BandOrderedGeneralInteriorWebRow cert x marked), ((exists (left_mem : x ∈
-            FootprintVertices (cert.P 0 true)) (right_mem : x ∈ FootprintVertices (cert.P 1
-            false)) (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/ y = x + ⟨0, 1⟩ \/ y = x
-            - ⟨0, 1⟩ -> y ∈ FootprintVertices (cert.P 0 true) \/ y ∈ FootprintVertices (cert.P 1
-            false)) (coarseThird : x ∈ FootprintVertices (cert.P 0 false) <-> marked = true)
-            (webCompanion : x ∈ FootprintVertices (TileTranslation (cert.P 0 true) ((⟨0, 1⟩ :
-            GaussianInt) ^ (3 : Nat) * (if Even (3 : Nat) then BandVectors.1
-            (cfg.firstPredecessor 0) (cfg.firstPredecessor 2) else BandVectors.1
-            (cfg.firstPredecessor 2) (cfg.firstPredecessor 0)))) <-> marked = true), row =
-            .outer12 left_mem right_mem star coarseThird webCompanion) \/ (exists (left_mem : x ∈
-            FootprintVertices (cert.P 0 true)) (right_mem : x ∈ FootprintVertices (cert.P 2
-            false)) (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/ y = x + ⟨0, 1⟩ \/ y = x
-            - ⟨0, 1⟩ -> y ∈ FootprintVertices (cert.P 0 true) \/ y ∈ FootprintVertices (cert.P 2
-            false)) (coarseThird : x ∈ FootprintVertices (cert.P 1 true) <-> marked = true)
-            (webCompanion : x ∈ FootprintVertices (TileTranslation (cert.P 0 true) ((⟨0, 1⟩ :
-            GaussianInt) ^ (0 : Nat) * (if Even (0 : Nat) then BandVectors.1
-            (cfg.firstPredecessor 0) (cfg.firstPredecessor 3) else BandVectors.1
-            (cfg.firstPredecessor 3) (cfg.firstPredecessor 0)))) <-> marked = true), row =
-            .outer13 left_mem right_mem star coarseThird webCompanion) \/ (exists (left_mem : x ∈
-            FootprintVertices (cert.P 1 true)) (right_mem : x ∈ FootprintVertices (cert.P 0
-            false)) (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/ y = x + ⟨0, 1⟩ \/ y = x
-            - ⟨0, 1⟩ -> y ∈ FootprintVertices (cert.P 1 true) \/ y ∈ FootprintVertices (cert.P 0
-            false)) (coarseThird : x ∈ FootprintVertices (cert.P 0 true) <-> marked = true)
-            (webCompanion : x ∈ FootprintVertices (TileTranslation (cert.P 0 false) ((⟨0, 1⟩ :
-            GaussianInt) ^ (1 : Nat) * (if Even (1 : Nat) then BandVectors.1
-            (cfg.firstPredecessor 0) (cfg.firstPredecessor 2) else BandVectors.1
-            (cfg.firstPredecessor 2) (cfg.firstPredecessor 0)))) <-> marked = true), row =
-            .outer21 left_mem right_mem star coarseThird webCompanion) \/ (exists (left_mem : x ∈
-            FootprintVertices (cert.P 2 true)) (right_mem : x ∈ FootprintVertices (cert.P 0
-            false)) (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/ y = x + ⟨0, 1⟩ \/ y = x
-            - ⟨0, 1⟩ -> y ∈ FootprintVertices (cert.P 2 true) \/ y ∈ FootprintVertices (cert.P 0
-            false)) (coarseThird : x ∈ FootprintVertices (cert.P 1 false) <-> marked = true)
-            (webCompanion : x ∈ FootprintVertices (TileTranslation (cert.P 0 false) ((⟨0, 1⟩ :
-            GaussianInt) ^ (2 : Nat) * (if Even (2 : Nat) then BandVectors.1
-            (cfg.firstPredecessor 0) (cfg.firstPredecessor 3) else BandVectors.1
-            (cfg.firstPredecessor 3) (cfg.firstPredecessor 0)))) <-> marked = true), row =
-            .outer31 left_mem right_mem star coarseThird webCompanion) \/ (exists (left_mem : x ∈
-            FootprintVertices (cert.P 1 true)) (right_mem : x ∈ FootprintVertices (cert.P 2
-            false)) (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/ y = x + ⟨0, 1⟩ \/ y = x
-            - ⟨0, 1⟩ -> y ∈ FootprintVertices (cert.P 1 true) \/ y ∈ FootprintVertices (cert.P 2
-            false)) (coarseThird : x ∈ FootprintVertices (cert.P 0 true) <-> marked = true)
-            (webCompanion : x ∈ FootprintVertices (TileTranslation (cert.P 1 true) ((⟨0, 1⟩ :
-            GaussianInt) ^ (3 : Nat) * (if Even (3 : Nat) then BandVectors.1
-            (cfg.secondPredecessor 0) (cfg.secondPredecessor 1) else BandVectors.1
-            (cfg.secondPredecessor 1) (cfg.secondPredecessor 0)))) <-> marked = true), row =
-            .outer23 left_mem right_mem star coarseThird webCompanion) \/ (exists (left_mem : x ∈
-            FootprintVertices (cert.P 2 true)) (right_mem : x ∈ FootprintVertices (cert.P 1
-            false)) (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/ y = x + ⟨0, 1⟩ \/ y = x
-            - ⟨0, 1⟩ -> y ∈ FootprintVertices (cert.P 2 true) \/ y ∈ FootprintVertices (cert.P 1
-            false)) (coarseThird : x ∈ FootprintVertices (cert.P 0 false) <-> marked = true)
-            (webCompanion : x ∈ FootprintVertices (TileTranslation (cert.P 1 false) ((⟨0, 1⟩ :
-            GaussianInt) ^ (1 : Nat) * (if Even (1 : Nat) then BandVectors.1
-            (cfg.secondPredecessor 0) (cfg.secondPredecessor 1) else BandVectors.1
-            (cfg.secondPredecessor 1) (cfg.secondPredecessor 0)))) <-> marked = true), row =
-            .outer32 left_mem right_mem star coarseThird webCompanion)) → (∀ (hpos2 : 0 < (q
-            2).1), ∀ (hpos3 : 0 < (q 3).1), ∀ (hpos1 : 0 < (q 1).1),
-        let C1 : BandCircle := ⟨⟨q 1, Or.inl hpos1, q, cfg.proper.1, 1, rfl⟩, hpos1⟩
-        let C2 : BandCircle := ⟨⟨q 2, Or.inl hpos2, q, cfg.proper.1, 2, rfl⟩, hpos2⟩
-        let C3 : BandCircle := ⟨⟨q 3, Or.inl hpos3, q, cfg.proper.1, 3, rfl⟩, hpos3⟩
-        ∀ (p0leaf : ℝ × ℝ), (PartialOdometerSlope (r (0 : Fin (3 : ℕ)) true) = some p0leaf) → (∀
-            (p1leaf : ℝ × ℝ), (PartialOdometerSlope (r (1 : Fin (3 : ℕ)) false) = some p1leaf) →
-            ((TileCentroid (P 1 false) - TileCentroid (P 0 true) = (1 / 2 : Real) •
-            GaussianRealPoint ((⟨0, 1⟩ : GaussianInt) ^ (3 : Nat) * (BandVectors.1
-            (cfg.firstPredecessor 2) (cfg.firstPredecessor 0) + BandVectors.1
-            (cfg.firstPredecessor 0) (cfg.firstPredecessor 2)))) → ((p1leaf - p0leaf = (1 / 2 :
-            Real) • GaussianRealPoint (((-⟨0, 1⟩ : GaussianInt) ^ (3 : Nat)) * (BandVectors.2
-            (cfg.firstPredecessor 2) (cfg.firstPredecessor 0) + BandVectors.2
-            (cfg.firstPredecessor 0) (cfg.firstPredecessor 2)))) → ((SubtileLatticeAdjacent C1 C2
-            (P 0 true) (P 1 false) (r 0 true) (r 1 false)) → (∀ (p2leaf : ℝ × ℝ),
-            (PartialOdometerSlope (r (2 : Fin (3 : ℕ)) false) = some p2leaf) → ((TileCentroid (P
-            2 false) - TileCentroid (P 0 true) = (1 / 2 : Real) • GaussianRealPoint
-            (BandVectors.1 (cfg.firstPredecessor 3) (cfg.firstPredecessor 0) + BandVectors.1
-            (cfg.firstPredecessor 0) (cfg.firstPredecessor 3))) → ((p2leaf - p0leaf = (1 / 2 :
-            Real) • GaussianRealPoint (BandVectors.2 (cfg.firstPredecessor 3)
-            (cfg.firstPredecessor 0) + BandVectors.2 (cfg.firstPredecessor 0)
-            (cfg.firstPredecessor 3))) → ((SubtileLatticeAdjacent C1 C3 (P 0 true) (P 2 false) (r
-            0 true) (r 2 false)) → (∀ (p1pleaf : ℝ × ℝ), (PartialOdometerSlope (r (1 : Fin (3 :
-            ℕ)) true) = some p1pleaf) → (∀ (p0mleaf : ℝ × ℝ), (PartialOdometerSlope (r (0 : Fin
-            (3 : ℕ)) false) = some p0mleaf) → ((TileCentroid (P 1 true) - TileCentroid (P 0
-            false) = (1 / 2 : Real) • GaussianRealPoint ((⟨0, 1⟩ : GaussianInt) ^ (1 : Nat) *
-            (BandVectors.1 (cfg.firstPredecessor 2) (cfg.firstPredecessor 0) + BandVectors.1
-            (cfg.firstPredecessor 0) (cfg.firstPredecessor 2)))) → ((p1pleaf - p0mleaf = (1 / 2 :
-            Real) • GaussianRealPoint (((-⟨0, 1⟩ : GaussianInt) ^ (1 : Nat)) * (BandVectors.2
-            (cfg.firstPredecessor 2) (cfg.firstPredecessor 0) + BandVectors.2
-            (cfg.firstPredecessor 0) (cfg.firstPredecessor 2)))) → ((SubtileLatticeAdjacent C1 C2
-            (P 0 false) (P 1 true) (r 0 false) (r 1 true)) → (∀ (p2pleaf : ℝ × ℝ),
-            (PartialOdometerSlope (r (2 : Fin (3 : ℕ)) true) = some p2pleaf) → ((TileCentroid (P
-            2 true) - TileCentroid (P 0 false) = (1 / 2 : Real) • GaussianRealPoint (((⟨0, 1⟩ :
-            GaussianInt) ^ (2 : Nat)) * (BandVectors.1 (cfg.firstPredecessor 3)
-            (cfg.firstPredecessor 0) + BandVectors.1 (cfg.firstPredecessor 0)
-            (cfg.firstPredecessor 3)))) → ((p2pleaf - p0mleaf = (1 / 2 : Real) •
-            GaussianRealPoint (((-⟨0, 1⟩ : GaussianInt) ^ (2 : Nat)) * (BandVectors.2
-            (cfg.firstPredecessor 3) (cfg.firstPredecessor 0) + BandVectors.2
-            (cfg.firstPredecessor 0) (cfg.firstPredecessor 3)))) → ((SubtileLatticeAdjacent C1 C3
-            (P 0 false) (P 2 true) (r 0 false) (r 2 true)) → ((TileCentroid (P 2 false) -
-            TileCentroid (P 1 true) = (1 / 2 : Real) • GaussianRealPoint (((⟨0, 1⟩ : GaussianInt)
-            ^ (3 : Nat)) * (BandVectors.1 (cfg.secondPredecessor 1) (cfg.secondPredecessor 0) +
-            BandVectors.1 (cfg.secondPredecessor 0) (cfg.secondPredecessor 1)))) → ((p2leaf -
-            p1pleaf = (1 / 2 : Real) • GaussianRealPoint (((-⟨0, 1⟩ : GaussianInt) ^ (3 : Nat)) *
-            (BandVectors.2 (cfg.secondPredecessor 1) (cfg.secondPredecessor 0) + BandVectors.2
-            (cfg.secondPredecessor 0) (cfg.secondPredecessor 1)))) → ((TileCentroid (P 2 true) -
-            TileCentroid (P 1 false) = (1 / 2 : Real) • GaussianRealPoint (((⟨0, 1⟩ :
-            GaussianInt) ^ (1 : Nat)) * (BandVectors.1 (cfg.secondPredecessor 1)
-            (cfg.secondPredecessor 0) + BandVectors.1 (cfg.secondPredecessor 0)
-            (cfg.secondPredecessor 1)))) → ((p2pleaf - p1leaf = (1 / 2 : Real) •
-            GaussianRealPoint (((-⟨0, 1⟩ : GaussianInt) ^ (1 : Nat)) * (BandVectors.2
-            (cfg.secondPredecessor 1) (cfg.secondPredecessor 0) + BandVectors.2
-            (cfg.secondPredecessor 0) (cfg.secondPredecessor 1)))) → ((SubtileLatticeAdjacent C2
-            C3 (P 1 true) (P 2 false) (r 1 true) (r 2 false)) → ((SubtileLatticeAdjacent C2 C3 (P
-            1 false) (P 2 true) (r 1 false) (r 2 true)) → ((∀ (i : Fin 3), ∀ (s : Bool), ∀ (d :
-            GaussianInt), FootprintVertices (TileTranslation (P i s) d) = FootprintVertices
-            (TileTranslation (cert.P i s) d)) → ((∀ (leftTile : ProtoTile), ∀ (rightTile :
-            ProtoTile), ∀ (leftOdo : PartialOdometer), ∀ (rightOdo : PartialOdometer), ∀
-            (leftCircle : BandCircle), ∀ (rightCircle : BandCircle), ∀ (tuple : Fin 4 →
-            CircleCoordinates), ∀ (slot : Fin 3), ∀ (rot : Fin 4), ∀ (pL : Real × Real), ∀ (pR :
-            Real × Real), (ProperBandQuadruple tuple) → ((tuple 0 = leftCircle.1.1) → ((tuple
-            slot.succ = rightCircle.1.1) → ((PartialOdometerSlope leftOdo = some pL) →
-            ((PartialOdometerSlope rightOdo = some pR) → ((TileCentroid rightTile - TileCentroid
-            leftTile = (1 / 2 : Real) • GaussianRealPoint ((⟨0, 1⟩ : GaussianInt) ^ rot.val *
-            (BandVectors.1 (tuple slot.succ) (tuple 0) + BandVectors.1 (tuple 0) (tuple
-            slot.succ)))) → ((pR.1 - pL.1 = ((1 / 2 : Real) • GaussianRealPoint ((-⟨0, 1⟩ :
-            GaussianInt) ^ rot.val * (BandVectors.2 (tuple slot.succ) (tuple 0) + BandVectors.2
-            (tuple 0) (tuple slot.succ)))).1) → ((pR.2 - pL.2 = ((1 / 2 : Real) •
-            GaussianRealPoint ((-⟨0, 1⟩ : GaussianInt) ^ rot.val * (BandVectors.2 (tuple
-            slot.succ) (tuple 0) + BandVectors.2 (tuple 0) (tuple slot.succ)))).2) →
-            ((SubtileLatticeAdjacent leftCircle rightCircle leftTile rightTile leftOdo rightOdo)
-            → ((GlobalOdometerExtends g leftOdo) → ((GlobalOdometerExtends g rightOdo) →
-            ((OdometerCompatibility leftOdo rightOdo) → ((x ∈ FootprintVertices leftTile) → ((x ∈
-            FootprintVertices rightTile) → ((∀ y, y = x ∨ y = x + 1 ∨ y = x - 1 ∨ y = x + ⟨0, 1⟩
-            ∨ y = x - ⟨0, 1⟩ → y ∈ FootprintVertices leftTile ∨ y ∈ FootprintVertices rightTile)
-            → ((x ∈ FootprintVertices (TileTranslation leftTile ((⟨0, 1⟩ : GaussianInt) ^ rot.val
-            * (if Even rot.val then BandVectors.1 (tuple 0) (tuple slot.succ) else BandVectors.1
-            (tuple slot.succ) (tuple 0)))) ↔ marked = true) → ((marked = true →
-            FourNeighborLaplacian g x = 0) ∧ (marked = false → FourNeighborLaplacian g x =
-            1)))))))))))))))))) → ((marked = true -> FourNeighborLaplacian g x = 0) /\ (marked =
-            false -> FourNeighborLaplacian g x = 1))))))))))))))))))))))))))))) ) := by
+private abbrev OuterMixedRowCases {q : Fin 4 → CircleCoordinates}
+    {cfg : BandOrderedGeneralConfiguration q} {C0 : BandCircle} {T : ProtoTile}
+    {cert : BandOrderedGeneralLayoutCertificate q cfg C0 T}
+    {x : GaussianInt} {marked : Bool}
+    (row : BandOrderedGeneralInteriorWebRow cert x marked) : Prop :=
+  (exists
+    (left_mem : x ∈ FootprintVertices (cert.P 0 true))
+    (right_mem : x ∈ FootprintVertices (cert.P 1 false))
+    (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/
+      y = x + ⟨0, 1⟩ \/ y = x - ⟨0, 1⟩ ->
+      y ∈ FootprintVertices (cert.P 0 true) \/
+        y ∈ FootprintVertices (cert.P 1 false))
+    (coarseThird : x ∈ FootprintVertices (cert.P 0 false) <->
+      marked = true)
+    (webCompanion :
+      x ∈ FootprintVertices
+        (TileTranslation (cert.P 0 true)
+          ((⟨0, 1⟩ : GaussianInt) ^ (3 : Nat) *
+            (if Even (3 : Nat) then
+              BandVectors.1 (cfg.firstPredecessor 0)
+                (cfg.firstPredecessor 2)
+            else
+              BandVectors.1 (cfg.firstPredecessor 2)
+                (cfg.firstPredecessor 0)))) <-> marked = true),
+    row = .outer12 left_mem right_mem star coarseThird webCompanion) \/
+  (exists
+    (left_mem : x ∈ FootprintVertices (cert.P 0 true))
+    (right_mem : x ∈ FootprintVertices (cert.P 2 false))
+    (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/
+      y = x + ⟨0, 1⟩ \/ y = x - ⟨0, 1⟩ ->
+      y ∈ FootprintVertices (cert.P 0 true) \/
+        y ∈ FootprintVertices (cert.P 2 false))
+    (coarseThird : x ∈ FootprintVertices (cert.P 1 true) <->
+      marked = true)
+    (webCompanion :
+      x ∈ FootprintVertices
+        (TileTranslation (cert.P 0 true)
+          ((⟨0, 1⟩ : GaussianInt) ^ (0 : Nat) *
+            (if Even (0 : Nat) then
+              BandVectors.1 (cfg.firstPredecessor 0)
+                (cfg.firstPredecessor 3)
+            else
+              BandVectors.1 (cfg.firstPredecessor 3)
+                (cfg.firstPredecessor 0)))) <-> marked = true),
+    row = .outer13 left_mem right_mem star coarseThird webCompanion) \/
+  (exists
+    (left_mem : x ∈ FootprintVertices (cert.P 1 true))
+    (right_mem : x ∈ FootprintVertices (cert.P 0 false))
+    (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/
+      y = x + ⟨0, 1⟩ \/ y = x - ⟨0, 1⟩ ->
+      y ∈ FootprintVertices (cert.P 1 true) \/
+        y ∈ FootprintVertices (cert.P 0 false))
+    (coarseThird : x ∈ FootprintVertices (cert.P 0 true) <->
+      marked = true)
+    (webCompanion :
+      x ∈ FootprintVertices
+        (TileTranslation (cert.P 0 false)
+          ((⟨0, 1⟩ : GaussianInt) ^ (1 : Nat) *
+            (if Even (1 : Nat) then
+              BandVectors.1 (cfg.firstPredecessor 0)
+                (cfg.firstPredecessor 2)
+            else
+              BandVectors.1 (cfg.firstPredecessor 2)
+                (cfg.firstPredecessor 0)))) <-> marked = true),
+    row = .outer21 left_mem right_mem star coarseThird webCompanion) \/
+  (exists
+    (left_mem : x ∈ FootprintVertices (cert.P 2 true))
+    (right_mem : x ∈ FootprintVertices (cert.P 0 false))
+    (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/
+      y = x + ⟨0, 1⟩ \/ y = x - ⟨0, 1⟩ ->
+      y ∈ FootprintVertices (cert.P 2 true) \/
+        y ∈ FootprintVertices (cert.P 0 false))
+    (coarseThird : x ∈ FootprintVertices (cert.P 1 false) <->
+      marked = true)
+    (webCompanion :
+      x ∈ FootprintVertices
+        (TileTranslation (cert.P 0 false)
+          ((⟨0, 1⟩ : GaussianInt) ^ (2 : Nat) *
+            (if Even (2 : Nat) then
+              BandVectors.1 (cfg.firstPredecessor 0)
+                (cfg.firstPredecessor 3)
+            else
+              BandVectors.1 (cfg.firstPredecessor 3)
+                (cfg.firstPredecessor 0)))) <-> marked = true),
+    row = .outer31 left_mem right_mem star coarseThird webCompanion) \/
+  (exists
+    (left_mem : x ∈ FootprintVertices (cert.P 1 true))
+    (right_mem : x ∈ FootprintVertices (cert.P 2 false))
+    (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/
+      y = x + ⟨0, 1⟩ \/ y = x - ⟨0, 1⟩ ->
+      y ∈ FootprintVertices (cert.P 1 true) \/
+        y ∈ FootprintVertices (cert.P 2 false))
+    (coarseThird : x ∈ FootprintVertices (cert.P 0 true) <->
+      marked = true)
+    (webCompanion :
+      x ∈ FootprintVertices
+        (TileTranslation (cert.P 1 true)
+          ((⟨0, 1⟩ : GaussianInt) ^ (3 : Nat) *
+            (if Even (3 : Nat) then
+              BandVectors.1 (cfg.secondPredecessor 0)
+                (cfg.secondPredecessor 1)
+            else
+              BandVectors.1 (cfg.secondPredecessor 1)
+                (cfg.secondPredecessor 0)))) <-> marked = true),
+    row = .outer23 left_mem right_mem star coarseThird webCompanion) \/
+  (exists
+    (left_mem : x ∈ FootprintVertices (cert.P 2 true))
+    (right_mem : x ∈ FootprintVertices (cert.P 1 false))
+    (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/
+      y = x + ⟨0, 1⟩ \/ y = x - ⟨0, 1⟩ ->
+      y ∈ FootprintVertices (cert.P 2 true) \/
+        y ∈ FootprintVertices (cert.P 1 false))
+    (coarseThird : x ∈ FootprintVertices (cert.P 0 false) <->
+      marked = true)
+    (webCompanion :
+      x ∈ FootprintVertices
+        (TileTranslation (cert.P 1 false)
+          ((⟨0, 1⟩ : GaussianInt) ^ (1 : Nat) *
+            (if Even (1 : Nat) then
+              BandVectors.1 (cfg.secondPredecessor 0)
+                (cfg.secondPredecessor 1)
+            else
+              BandVectors.1 (cfg.secondPredecessor 1)
+                (cfg.secondPredecessor 0)))) <-> marked = true),
+    row = .outer32 left_mem right_mem star coarseThird webCompanion)
+
+private abbrev OuterMixedConclusionStatement : Prop := by
+  classical
+  exact
+    ∀ (q : Fin 4 -> CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (C0 :
+        BandCircle), ∀ (T : ProtoTile), ∀ (cert : BandOrderedGeneralLayoutCertificate q cfg
+        C0 T), ∀ (h : PartialOdometer), ∀ (P : Fin 3 -> Bool -> ProtoTile), ∀ (r : Fin 3 ->
+        Bool -> PartialOdometer), ∀ (Q : Fin 3 -> Bool -> ProtoTile), ∀ (S : Fin 3 -> Bool ->
+        ProtoTile), ∀ (u : Fin 3 -> Bool -> PartialOdometer), ∀ (v : Fin 3 -> Bool ->
+        PartialOdometer), ∀ (g : IntegerLatticeFunction), ∀ (x : GaussianInt), ∀ (marked :
+        Bool), (BandOrderedGeneralOdometerRowData q cfg C0 T cert h P r Q S u v g) → (∀ (row
+        : BandOrderedGeneralInteriorWebRow cert x marked), (OuterMixedRowCases row)
+          → (∀ (hpos2 : 0 < (q
+        2).1), ∀ (hpos3 : 0 < (q 3).1), ∀ (hpos1 : 0 < (q 1).1),
+    let C1 : BandCircle := ⟨⟨q 1, Or.inl hpos1, q, cfg.proper.1, 1, rfl⟩, hpos1⟩
+    let C2 : BandCircle := ⟨⟨q 2, Or.inl hpos2, q, cfg.proper.1, 2, rfl⟩, hpos2⟩
+    let C3 : BandCircle := ⟨⟨q 3, Or.inl hpos3, q, cfg.proper.1, 3, rfl⟩, hpos3⟩
+    ∀ (p0leaf : ℝ × ℝ), (PartialOdometerSlope (r (0 : Fin (3 : ℕ)) true) = some p0leaf) → (∀
+        (p1leaf : ℝ × ℝ), (PartialOdometerSlope (r (1 : Fin (3 : ℕ)) false) = some p1leaf) →
+        ((TileCentroid (P 1 false) - TileCentroid (P 0 true) = (1 / 2 : Real) •
+        GaussianRealPoint ((⟨0, 1⟩ : GaussianInt) ^ (3 : Nat) * (BandVectors.1
+        (cfg.firstPredecessor 2) (cfg.firstPredecessor 0) + BandVectors.1
+        (cfg.firstPredecessor 0) (cfg.firstPredecessor 2)))) → ((p1leaf - p0leaf = (1 / 2 :
+        Real) • GaussianRealPoint (((-⟨0, 1⟩ : GaussianInt) ^ (3 : Nat)) * (BandVectors.2
+        (cfg.firstPredecessor 2) (cfg.firstPredecessor 0) + BandVectors.2
+        (cfg.firstPredecessor 0) (cfg.firstPredecessor 2)))) → ((SubtileLatticeAdjacent C1 C2
+        (P 0 true) (P 1 false) (r 0 true) (r 1 false)) → (∀ (p2leaf : ℝ × ℝ),
+        (PartialOdometerSlope (r (2 : Fin (3 : ℕ)) false) = some p2leaf) → ((TileCentroid (P
+        2 false) - TileCentroid (P 0 true) = (1 / 2 : Real) • GaussianRealPoint
+        (BandVectors.1 (cfg.firstPredecessor 3) (cfg.firstPredecessor 0) + BandVectors.1
+        (cfg.firstPredecessor 0) (cfg.firstPredecessor 3))) → ((p2leaf - p0leaf = (1 / 2 :
+        Real) • GaussianRealPoint (BandVectors.2 (cfg.firstPredecessor 3)
+        (cfg.firstPredecessor 0) + BandVectors.2 (cfg.firstPredecessor 0)
+        (cfg.firstPredecessor 3))) → ((SubtileLatticeAdjacent C1 C3 (P 0 true) (P 2 false) (r
+        0 true) (r 2 false)) → (∀ (p1pleaf : ℝ × ℝ), (PartialOdometerSlope (r (1 : Fin (3 :
+        ℕ)) true) = some p1pleaf) → (∀ (p0mleaf : ℝ × ℝ), (PartialOdometerSlope (r (0 : Fin
+        (3 : ℕ)) false) = some p0mleaf) → ((TileCentroid (P 1 true) - TileCentroid (P 0
+        false) = (1 / 2 : Real) • GaussianRealPoint ((⟨0, 1⟩ : GaussianInt) ^ (1 : Nat) *
+        (BandVectors.1 (cfg.firstPredecessor 2) (cfg.firstPredecessor 0) + BandVectors.1
+        (cfg.firstPredecessor 0) (cfg.firstPredecessor 2)))) → ((p1pleaf - p0mleaf = (1 / 2 :
+        Real) • GaussianRealPoint (((-⟨0, 1⟩ : GaussianInt) ^ (1 : Nat)) * (BandVectors.2
+        (cfg.firstPredecessor 2) (cfg.firstPredecessor 0) + BandVectors.2
+        (cfg.firstPredecessor 0) (cfg.firstPredecessor 2)))) → ((SubtileLatticeAdjacent C1 C2
+        (P 0 false) (P 1 true) (r 0 false) (r 1 true)) → (∀ (p2pleaf : ℝ × ℝ),
+        (PartialOdometerSlope (r (2 : Fin (3 : ℕ)) true) = some p2pleaf) → ((TileCentroid (P
+        2 true) - TileCentroid (P 0 false) = (1 / 2 : Real) • GaussianRealPoint (((⟨0, 1⟩ :
+        GaussianInt) ^ (2 : Nat)) * (BandVectors.1 (cfg.firstPredecessor 3)
+        (cfg.firstPredecessor 0) + BandVectors.1 (cfg.firstPredecessor 0)
+        (cfg.firstPredecessor 3)))) → ((p2pleaf - p0mleaf = (1 / 2 : Real) •
+        GaussianRealPoint (((-⟨0, 1⟩ : GaussianInt) ^ (2 : Nat)) * (BandVectors.2
+        (cfg.firstPredecessor 3) (cfg.firstPredecessor 0) + BandVectors.2
+        (cfg.firstPredecessor 0) (cfg.firstPredecessor 3)))) → ((SubtileLatticeAdjacent C1 C3
+        (P 0 false) (P 2 true) (r 0 false) (r 2 true)) → ((TileCentroid (P 2 false) -
+        TileCentroid (P 1 true) = (1 / 2 : Real) • GaussianRealPoint (((⟨0, 1⟩ : GaussianInt)
+        ^ (3 : Nat)) * (BandVectors.1 (cfg.secondPredecessor 1) (cfg.secondPredecessor 0) +
+        BandVectors.1 (cfg.secondPredecessor 0) (cfg.secondPredecessor 1)))) → ((p2leaf -
+        p1pleaf = (1 / 2 : Real) • GaussianRealPoint (((-⟨0, 1⟩ : GaussianInt) ^ (3 : Nat)) *
+        (BandVectors.2 (cfg.secondPredecessor 1) (cfg.secondPredecessor 0) + BandVectors.2
+        (cfg.secondPredecessor 0) (cfg.secondPredecessor 1)))) → ((TileCentroid (P 2 true) -
+        TileCentroid (P 1 false) = (1 / 2 : Real) • GaussianRealPoint (((⟨0, 1⟩ :
+        GaussianInt) ^ (1 : Nat)) * (BandVectors.1 (cfg.secondPredecessor 1)
+        (cfg.secondPredecessor 0) + BandVectors.1 (cfg.secondPredecessor 0)
+        (cfg.secondPredecessor 1)))) → ((p2pleaf - p1leaf = (1 / 2 : Real) •
+        GaussianRealPoint (((-⟨0, 1⟩ : GaussianInt) ^ (1 : Nat)) * (BandVectors.2
+        (cfg.secondPredecessor 1) (cfg.secondPredecessor 0) + BandVectors.2
+        (cfg.secondPredecessor 0) (cfg.secondPredecessor 1)))) → ((SubtileLatticeAdjacent C2
+        C3 (P 1 true) (P 2 false) (r 1 true) (r 2 false)) → ((SubtileLatticeAdjacent C2 C3 (P
+        1 false) (P 2 true) (r 1 false) (r 2 true)) → ((∀ (i : Fin 3), ∀ (s : Bool), ∀ (d :
+        GaussianInt), FootprintVertices (TileTranslation (P i s) d) = FootprintVertices
+        (TileTranslation (cert.P i s) d)) → ((∀ (leftTile : ProtoTile), ∀ (rightTile :
+        ProtoTile), ∀ (leftOdo : PartialOdometer), ∀ (rightOdo : PartialOdometer), ∀
+        (leftCircle : BandCircle), ∀ (rightCircle : BandCircle), ∀ (tuple : Fin 4 →
+        CircleCoordinates), ∀ (slot : Fin 3), ∀ (rot : Fin 4), ∀ (pL : Real × Real), ∀ (pR :
+        Real × Real), (ProperBandQuadruple tuple) → ((tuple 0 = leftCircle.val.val) → ((tuple
+        slot.succ = rightCircle.val.val) → ((PartialOdometerSlope leftOdo = some pL) →
+        ((PartialOdometerSlope rightOdo = some pR) → ((TileCentroid rightTile - TileCentroid
+        leftTile = (1 / 2 : Real) • GaussianRealPoint ((⟨0, 1⟩ : GaussianInt) ^ rot.val *
+        (BandVectors.1 (tuple slot.succ) (tuple 0) + BandVectors.1 (tuple 0) (tuple
+        slot.succ)))) → ((pR.1 - pL.1 = ((1 / 2 : Real) • GaussianRealPoint ((-⟨0, 1⟩ :
+        GaussianInt) ^ rot.val * (BandVectors.2 (tuple slot.succ) (tuple 0) + BandVectors.2
+        (tuple 0) (tuple slot.succ)))).1) → ((pR.2 - pL.2 = ((1 / 2 : Real) •
+        GaussianRealPoint ((-⟨0, 1⟩ : GaussianInt) ^ rot.val * (BandVectors.2 (tuple
+        slot.succ) (tuple 0) + BandVectors.2 (tuple 0) (tuple slot.succ)))).2) →
+        ((SubtileLatticeAdjacent leftCircle rightCircle leftTile rightTile leftOdo rightOdo)
+        → ((GlobalOdometerExtends g leftOdo) → ((GlobalOdometerExtends g rightOdo) →
+        ((OdometerCompatibility leftOdo rightOdo) → ((x ∈ FootprintVertices leftTile) → ((x ∈
+        FootprintVertices rightTile) → ((∀ y, y = x ∨ y = x + 1 ∨ y = x - 1 ∨ y = x + ⟨0, 1⟩
+        ∨ y = x - ⟨0, 1⟩ → y ∈ FootprintVertices leftTile ∨ y ∈ FootprintVertices rightTile)
+        → ((x ∈ FootprintVertices (TileTranslation leftTile ((⟨0, 1⟩ : GaussianInt) ^ rot.val
+        * (if Even rot.val then BandVectors.1 (tuple 0) (tuple slot.succ) else BandVectors.1
+        (tuple slot.succ) (tuple 0)))) ↔ marked = true) → ((marked = true →
+        FourNeighborLaplacian g x = 0) ∧ (marked = false → FourNeighborLaplacian g x =
+        1)))))))))))))))))) → ((marked = true -> FourNeighborLaplacian g x = 0) /\ (marked =
+        false -> FourNeighborLaplacian g x = 1)))))))))))))))))))))))))))))
+
+private theorem outerMixedConclusion : OuterMixedConclusionStatement := by
   classical
   intro q cfg C0 T cert h P r Q S u v g x marked data row outer hpos2 hpos3 hpos1 C1 C2 C3 p0leaf
       hp0leaf p1leaf hp1leaf hcent12 hslope12 adj12 p2leaf hp2leaf hcent13 hslope13 adj13 p1pleaf
@@ -1712,6 +1786,154 @@ private theorem outerMixedConclusion :
         simpa [Even] using webCompanion)
 
 end OuterMixedOdometerConclusion
+
+private theorem outerMixedOdometerLaplacian
+    (q : Fin 4 -> CircleCoordinates)
+    (cfg : BandOrderedGeneralConfiguration q)
+    (C0 : BandCircle) (T : ProtoTile)
+    (cert : BandOrderedGeneralLayoutCertificate q cfg C0 T)
+    (h : PartialOdometer)
+    (P : Fin 3 -> Bool -> ProtoTile)
+    (r : Fin 3 -> Bool -> PartialOdometer)
+    (Q S : Fin 3 -> Bool -> ProtoTile)
+    (u v : Fin 3 -> Bool -> PartialOdometer)
+    (g : IntegerLatticeFunction) (x : GaussianInt) (marked : Bool)
+    (data : BandOrderedGeneralOdometerRowData
+      q cfg C0 T cert h P r Q S u v g)
+    (row : BandOrderedGeneralInteriorWebRow cert x marked)
+    (outer : OuterMixedOdometerConclusion.OuterMixedRowCases row) :
+    (marked = true -> FourNeighborLaplacian g x = 0) /\
+    (marked = false -> FourNeighborLaplacian g x = 1) := by
+-- BODY
+  classical
+  let I : GaussianInt := ⟨0, 1⟩
+  have hI2 : (⟨0, 1⟩ : GaussianInt) ^ 2 = -1 := by
+    ext <;> norm_num [pow_two, Zsqrtd.re_mul, Zsqrtd.im_mul]
+  have hImul : I * I = -1 := by
+    rw [← pow_two, hI2]
+  let U : GaussianInt := BandVectors.1 (q 2) (q 1)
+  let W : GaussianInt := BandVectors.1 (q 3) (q 2)
+  let cOff (z : GaussianInt) : Real × Real :=
+    (1 / 2 : Real) • (GaussianRealPoint z -
+      (-(GaussianRealPoint z).2, (GaussianRealPoint z).1))
+  have laws := VectorRecursionLaws q cfg.proper.1
+  have firstLaws := VectorRecursionLaws cfg.firstPredecessor cfg.firstProper.1
+  have secondFlip := (VectorRecursionLaws cfg.secondPredecessor
+    cfg.secondProper.1).2.2.2.2 cfg.secondProper 0
+  have hW : BandVectors.1 (q 1) (q 3) = -U - W := by
+    dsimp [U, W]
+    linear_combination laws.1
+  have hA : BandVectors.2 (q 1) (q 3) =
+      -BandVectors.2 (q 2) (q 1) - BandVectors.2 (q 3) (q 2) := by
+    linear_combination laws.2.1
+  have hrotA := OuterMixedOdometerGeometry.hrotA q cfg
+  have hA21 := OuterMixedOdometerGeometry.hA21 q cfg hrotA
+  have hV13 := OuterMixedOdometerGeometry.hV13 q cfg firstLaws (OuterMixedOdometerGeometry.hV21 q
+      cfg (OuterMixedOdometerGeometry.hrotV q cfg))
+  have hA13 := OuterMixedOdometerGeometry.hA13 q cfg firstLaws hA21
+  have hflipV := secondFlip.1
+  have hflipA := secondFlip.2
+  change BandVectors.1 (cfg.secondPredecessor 0)
+      (cfg.secondPredecessor 1) = I * BandVectors.1
+        (cfg.secondPredecessor 1) (cfg.secondPredecessor 0) at hflipV
+  change BandVectors.2 (cfg.secondPredecessor 0)
+      (cfg.secondPredecessor 1) = -I * BandVectors.2
+        (cfg.secondPredecessor 1) (cfg.secondPredecessor 0) at hflipA
+  rw [cfg.secondChild, cfg.secondParentOne] at hflipV hflipA
+  have hpos2 := OuterMixedOdometerGeometry.hpos2 q cfg
+  have hpos3 := OuterMixedOdometerGeometry.hpos3 q cfg
+  have hpos1 := OuterMixedOdometerGeometry.hpos1 q cfg
+  have pPack := OuterMixedOdometerGeometry.pPack q cfg C0 T cert h P r Q S u v g data
+  have p0plus := pPack 0 true
+  have p1minus := pPack 1 false
+  obtain ⟨p0, p0leaf, hp0, hp0leaf, hp0x, hp0y⟩ := p0plus
+  obtain ⟨p1, p1leaf, hp1, hp1leaf, hp1x, hp1y⟩ := p1minus
+  have hroot01 : p0 = p1 := Option.some.inj (hp0.symm.trans hp1)
+  subst p1
+  have hdelta0 := OuterMixedOdometerGeometry.hdelta0 q p0 p0leaf hp0x hp0y
+  have hdelta1 := OuterMixedOdometerGeometry.hdelta1 q hA p0 p1leaf hp1x hp1y
+  have hc0plus : TileCentroid (P 0 true) - TileCentroid T = cOff W := by
+    simpa [cOff, Fin.add_def] using data.hPcent 0 true
+  have hc1minus := BandOdometerParentCentroids.negative q cfg C0 T cert h P r Q S u v g data
+  have hcent12 := OuterMixedOdometerGeometry.hcent12 q cfg T P firstLaws hW hc0plus hc1minus
+  have hsumA12 := OuterMixedOdometerGeometry.hsumA12 q cfg firstLaws hrotA hA21
+  have hslope12 := OuterMixedOdometerGeometry.hslope12 q cfg hA p0 p0leaf p1leaf hdelta0 hdelta1
+      hsumA12
+  have adj12 := OuterMixedOdometerGeometry.adj12 q cfg C0 T cert h P r Q S u v g data hpos2 hpos1
+      p0leaf hp0leaf p1leaf hp1leaf hcent12 hslope12
+  obtain ⟨p2, p2leaf, hp2, hp2leaf, hp2x, hp2y⟩ := pPack 2 false
+  have hroot02 : p0 = p2 := Option.some.inj (hp0.symm.trans hp2)
+  subst p2
+  have hdelta2 := OuterMixedOdometerGeometry.hdelta2 q p0 p2leaf hp2x hp2y
+  have hc2minus : TileCentroid (P 2 false) - TileCentroid T = -cOff U := by
+    simpa [cOff, Fin.add_def, U] using data.hPcent 2 false
+  have hflip03pair := firstLaws.2.2.2.2 cfg.firstProper 2
+  have hflip03 : BandVectors.1 (cfg.firstPredecessor 0)
+      (cfg.firstPredecessor 3) = I * BandVectors.1
+        (cfg.firstPredecessor 3) (cfg.firstPredecessor 0) := hflip03pair.1
+  have hsumV03 := OuterMixedOdometerGeometry.hsumV03 q cfg (OuterMixedOdometerGeometry.hV30 q cfg
+      hImul hV13 (OuterMixedOdometerGeometry.hrot2V q cfg)) hflip03
+  have hcent13 := OuterMixedOdometerGeometry.hcent13 q cfg T P hc0plus hc2minus hsumV03
+  have hflip03A : BandVectors.2 (cfg.firstPredecessor 0)
+      (cfg.firstPredecessor 3) = -I * BandVectors.2
+        (cfg.firstPredecessor 3) (cfg.firstPredecessor 0) := hflip03pair.2
+  have hsumA03 := OuterMixedOdometerGeometry.hsumA03 q cfg (OuterMixedOdometerGeometry.hA30 q cfg
+      hImul hA13 (OuterMixedOdometerGeometry.hrot2A q cfg)) hflip03A
+  have hslope13 := OuterMixedOdometerGeometry.hslope13 q cfg p0 p0leaf hdelta0 p2leaf hdelta2
+      hsumA03
+  have adj13 := OuterMixedOdometerGeometry.adj13 q cfg C0 T cert h P r Q S u v g
+          data hpos3 hpos1 p0leaf hp0leaf p2leaf hp2leaf hcent13 hslope13
+  obtain ⟨p1p, p1pleaf, hp1p, hp1pleaf, hp1px, hp1py⟩ := pPack 1 true
+  have hroot1p : p1p = p0 := Option.some.inj (hp1p.symm.trans hp0)
+  subst p1p
+  obtain ⟨p0m, p0mleaf, hp0m, hp0mleaf, hp0mx, hp0my⟩ := pPack 0 false
+  have hroot0m : p0m = p0 := Option.some.inj (hp0m.symm.trans hp0)
+  subst p0m
+  have hdelta1p := OuterMixedOdometerGeometry.hdelta1p q p0 p1pleaf hp1px hp1py
+  have hdelta0m := OuterMixedOdometerGeometry.hdelta0m q p0 p0mleaf hp0mx hp0my
+  have hflip12pair := firstLaws.2.2.2.2 cfg.firstProper 1
+  have hc1plus := BandOdometerParentCentroids.positive q cfg C0 T cert h P r Q S u v g data
+  have hc0minus : TileCentroid (P 0 false) - TileCentroid T = -cOff W := by
+    simpa [cOff, Fin.add_def] using data.hPcent 0 false
+  have hcent21 := OuterMixedOdometerGeometry.hcent21 q cfg T P hW
+      (OuterMixedOdometerGeometry.hsumV12 q cfg (OuterMixedOdometerGeometry.hflip12 q cfg
+      hflip12pair)) hc1plus hc0minus
+  have hslope21 := OuterMixedOdometerGeometry.hslope21 q cfg hsumA12 p1pleaf p0mleaf
+      (OuterMixedOdometerGeometry.hpair21base q hA p0 p1pleaf p0mleaf hdelta1p hdelta0m)
+  have adj21 := OuterMixedOdometerGeometry.adj21 q cfg C0 T cert h P r Q S u v g data hpos2 hpos1
+      p1pleaf hp1pleaf p0mleaf hp0mleaf hcent21 hslope21
+  obtain ⟨p2p, p2pleaf, hp2p, hp2pleaf, hp2px, hp2py⟩ := pPack 2 true
+  have hroot2p : p2p = p0 := Option.some.inj (hp2p.symm.trans hp0)
+  subst p2p
+  have hdelta2p := OuterMixedOdometerGeometry.hdelta2p q p0 p2pleaf hp2px hp2py
+  have hc2plus : TileCentroid (P 2 true) - TileCentroid T = cOff U := by
+    simpa [cOff, Fin.add_def, U] using data.hPcent 2 true
+  have hcent31 := OuterMixedOdometerGeometry.hcent31 q cfg T P hsumV03 hc0minus hc2plus
+  have hslope31 := OuterMixedOdometerGeometry.hslope31 q cfg hsumA03 p0mleaf p2pleaf
+      (OuterMixedOdometerGeometry.hpair31base q p0 p0mleaf hdelta0m p2pleaf hdelta2p)
+  have adj31 := OuterMixedOdometerGeometry.adj31 q cfg C0 T cert h P r Q S u v g data hpos3 hpos1
+      p0mleaf hp0mleaf p2pleaf hp2pleaf hcent31 hslope31
+  have hsumVsecond := OuterMixedOdometerGeometry.hsumVsecond q cfg hflipV
+  have hsumAsecond := OuterMixedOdometerGeometry.hsumAsecond q cfg hflipA
+  have hcent23 := OuterMixedOdometerGeometry.hcent23 q cfg T P hW hc2minus hc1plus hsumVsecond
+  have hslope23 := OuterMixedOdometerGeometry.hslope23 q cfg p2leaf p1pleaf hsumAsecond
+                (OuterMixedOdometerGeometry.hpair23base q hA p0 p2leaf hdelta2 p1pleaf hdelta1p)
+  have hcent32 := OuterMixedOdometerGeometry.hcent32 q cfg T P hW hc1minus hc2plus hsumVsecond
+  have hslope32 := OuterMixedOdometerGeometry.hslope32 q cfg p1leaf p2pleaf hsumAsecond
+                (OuterMixedOdometerGeometry.hpair32base q hA p0 p1leaf hdelta1 p2pleaf hdelta2p)
+  have adj23 := OuterMixedOdometerGeometry.adj23 q cfg C0 T cert h P r Q S u v g
+          data hpos2 hpos3 p2leaf hp2leaf p1pleaf hp1pleaf hcent23 hslope23
+  have adj32 := OuterMixedOdometerGeometry.adj32 q cfg C0 T cert h P r Q S u v g
+          data hpos2 hpos3 p1leaf hp1leaf p2pleaf hp2pleaf hcent32 hslope32
+  have translatedObs := OuterMixedOdometerGeometry.translatedObs q cfg C0 T cert h P r Q S u v g
+      data
+  have finish := OuterMixedOdometerGeometry.finish g x marked
+  have outerMixedConclusion := OuterMixedOdometerConclusion.outerMixedConclusion q cfg C0 T cert
+      h P r Q S u v g x marked data row outer hpos2 hpos3 hpos1 p0leaf hp0leaf p1leaf hp1leaf
+      hcent12 hslope12 adj12 p2leaf hp2leaf hcent13 hslope13 adj13 p1pleaf hp1pleaf p0mleaf
+      hp0mleaf hcent21 hslope21 adj21 p2pleaf hp2pleaf hcent31 hslope31 adj31 hcent23 hslope23
+      hcent32 hslope32 adj23 adj32 translatedObs finish
+  exact outerMixedConclusion
 
 theorem BandOrderedGeneralOuterMixedOdometerRows
     (q : Fin 4 -> CircleCoordinates)
@@ -1850,136 +2072,7 @@ theorem BandOrderedGeneralOuterMixedOdometerRows
         row = .outer32 left_mem right_mem star coarseThird webCompanion)) :
     (marked = true -> FourNeighborLaplacian g x = 0) /\
     (marked = false -> FourNeighborLaplacian g x = 1) := by
--- BODY
-  classical
-  let I : GaussianInt := ⟨0, 1⟩
-  have hI2 : (⟨0, 1⟩ : GaussianInt) ^ 2 = -1 := by
-    ext <;> norm_num [pow_two, Zsqrtd.re_mul, Zsqrtd.im_mul]
-  have hImul : I * I = -1 := by
-    rw [← pow_two, hI2]
-  let U : GaussianInt := BandVectors.1 (q 2) (q 1)
-  let W : GaussianInt := BandVectors.1 (q 3) (q 2)
-  let cOff (z : GaussianInt) : Real × Real :=
-    (1 / 2 : Real) • (GaussianRealPoint z -
-      (-(GaussianRealPoint z).2, (GaussianRealPoint z).1))
-  have laws := VectorRecursionLaws q cfg.proper.1
-  have firstLaws := VectorRecursionLaws cfg.firstPredecessor cfg.firstProper.1
-  have secondFlip := (VectorRecursionLaws cfg.secondPredecessor
-    cfg.secondProper.1).2.2.2.2 cfg.secondProper 0
-  have hW : BandVectors.1 (q 1) (q 3) = -U - W := by
-    dsimp [U, W]
-    linear_combination laws.1
-  have hA : BandVectors.2 (q 1) (q 3) =
-      -BandVectors.2 (q 2) (q 1) - BandVectors.2 (q 3) (q 2) := by
-    linear_combination laws.2.1
-  have hrotA := OuterMixedOdometerGeometry.hrotA q cfg
-  have hA21 := OuterMixedOdometerGeometry.hA21 q cfg hrotA
-  have hV13 := OuterMixedOdometerGeometry.hV13 q cfg firstLaws (OuterMixedOdometerGeometry.hV21 q
-      cfg (OuterMixedOdometerGeometry.hrotV q cfg))
-  have hA13 := OuterMixedOdometerGeometry.hA13 q cfg firstLaws hA21
-  have hflipV := secondFlip.1
-  have hflipA := secondFlip.2
-  change BandVectors.1 (cfg.secondPredecessor 0)
-      (cfg.secondPredecessor 1) = I * BandVectors.1
-        (cfg.secondPredecessor 1) (cfg.secondPredecessor 0) at hflipV
-  change BandVectors.2 (cfg.secondPredecessor 0)
-      (cfg.secondPredecessor 1) = -I * BandVectors.2
-        (cfg.secondPredecessor 1) (cfg.secondPredecessor 0) at hflipA
-  rw [cfg.secondChild, cfg.secondParentOne] at hflipV hflipA
-  have hpos2 := OuterMixedOdometerGeometry.hpos2 q cfg
-  have hpos3 := OuterMixedOdometerGeometry.hpos3 q cfg
-  have hpos1 := OuterMixedOdometerGeometry.hpos1 q cfg
-  have pPack := OuterMixedOdometerGeometry.pPack q cfg C0 T cert h P r Q S u v g data
-  have p0plus := pPack 0 true
-  have p1minus := pPack 1 false
-  obtain ⟨p0, p0leaf, hp0, hp0leaf, hp0x, hp0y⟩ := p0plus
-  obtain ⟨p1, p1leaf, hp1, hp1leaf, hp1x, hp1y⟩ := p1minus
-  have hroot01 : p0 = p1 := Option.some.inj (hp0.symm.trans hp1)
-  subst p1
-  have hdelta0 := OuterMixedOdometerGeometry.hdelta0 q p0 p0leaf hp0x hp0y
-  have hdelta1 := OuterMixedOdometerGeometry.hdelta1 q hA p0 p1leaf hp1x hp1y
-  have hc0plus : TileCentroid (P 0 true) - TileCentroid T = cOff W := by
-    simpa [cOff, Fin.add_def] using data.hPcent 0 true
-  have hc1minus := BandOdometerParentCentroids.negative q cfg C0 T cert h P r Q S u v g data
-  have hcent12 := OuterMixedOdometerGeometry.hcent12 q cfg T P firstLaws hW hc0plus hc1minus
-  have hsumA12 := OuterMixedOdometerGeometry.hsumA12 q cfg firstLaws hrotA hA21
-  have hslope12 := OuterMixedOdometerGeometry.hslope12 q cfg hA p0 p0leaf p1leaf hdelta0 hdelta1
-      hsumA12
-  have adj12 := OuterMixedOdometerGeometry.adj12 q cfg C0 T cert h P r Q S u v g data hpos2 hpos1
-      p0leaf hp0leaf p1leaf hp1leaf hcent12 hslope12
-  obtain ⟨p2, p2leaf, hp2, hp2leaf, hp2x, hp2y⟩ := pPack 2 false
-  have hroot02 : p0 = p2 := Option.some.inj (hp0.symm.trans hp2)
-  subst p2
-  have hdelta2 := OuterMixedOdometerGeometry.hdelta2 q p0 p2leaf hp2x hp2y
-  have hc2minus : TileCentroid (P 2 false) - TileCentroid T = -cOff U := by
-    simpa [cOff, Fin.add_def, U] using data.hPcent 2 false
-  have hflip03pair := firstLaws.2.2.2.2 cfg.firstProper 2
-  have hflip03 : BandVectors.1 (cfg.firstPredecessor 0)
-      (cfg.firstPredecessor 3) = I * BandVectors.1
-        (cfg.firstPredecessor 3) (cfg.firstPredecessor 0) := hflip03pair.1
-  have hsumV03 := OuterMixedOdometerGeometry.hsumV03 q cfg (OuterMixedOdometerGeometry.hV30 q cfg
-      hImul hV13 (OuterMixedOdometerGeometry.hrot2V q cfg)) hflip03
-  have hcent13 := OuterMixedOdometerGeometry.hcent13 q cfg T P hc0plus hc2minus hsumV03
-  have hflip03A : BandVectors.2 (cfg.firstPredecessor 0)
-      (cfg.firstPredecessor 3) = -I * BandVectors.2
-        (cfg.firstPredecessor 3) (cfg.firstPredecessor 0) := hflip03pair.2
-  have hsumA03 := OuterMixedOdometerGeometry.hsumA03 q cfg (OuterMixedOdometerGeometry.hA30 q cfg
-      hImul hA13 (OuterMixedOdometerGeometry.hrot2A q cfg)) hflip03A
-  have hslope13 := OuterMixedOdometerGeometry.hslope13 q cfg p0 p0leaf hdelta0 p2leaf hdelta2
-      hsumA03
-  have adj13 := OuterMixedOdometerGeometry.adj13 q cfg C0 T cert h P r Q S u v g
-          data hpos3 hpos1 p0leaf hp0leaf p2leaf hp2leaf hcent13 hslope13
-  obtain ⟨p1p, p1pleaf, hp1p, hp1pleaf, hp1px, hp1py⟩ := pPack 1 true
-  have hroot1p : p1p = p0 := Option.some.inj (hp1p.symm.trans hp0)
-  subst p1p
-  obtain ⟨p0m, p0mleaf, hp0m, hp0mleaf, hp0mx, hp0my⟩ := pPack 0 false
-  have hroot0m : p0m = p0 := Option.some.inj (hp0m.symm.trans hp0)
-  subst p0m
-  have hdelta1p := OuterMixedOdometerGeometry.hdelta1p q p0 p1pleaf hp1px hp1py
-  have hdelta0m := OuterMixedOdometerGeometry.hdelta0m q p0 p0mleaf hp0mx hp0my
-  have hflip12pair := firstLaws.2.2.2.2 cfg.firstProper 1
-  have hc1plus := BandOdometerParentCentroids.positive q cfg C0 T cert h P r Q S u v g data
-  have hc0minus : TileCentroid (P 0 false) - TileCentroid T = -cOff W := by
-    simpa [cOff, Fin.add_def] using data.hPcent 0 false
-  have hcent21 := OuterMixedOdometerGeometry.hcent21 q cfg T P hW
-      (OuterMixedOdometerGeometry.hsumV12 q cfg (OuterMixedOdometerGeometry.hflip12 q cfg
-      hflip12pair)) hc1plus hc0minus
-  have hslope21 := OuterMixedOdometerGeometry.hslope21 q cfg hsumA12 p1pleaf p0mleaf
-      (OuterMixedOdometerGeometry.hpair21base q hA p0 p1pleaf p0mleaf hdelta1p hdelta0m)
-  have adj21 := OuterMixedOdometerGeometry.adj21 q cfg C0 T cert h P r Q S u v g data hpos2 hpos1
-      p1pleaf hp1pleaf p0mleaf hp0mleaf hcent21 hslope21
-  obtain ⟨p2p, p2pleaf, hp2p, hp2pleaf, hp2px, hp2py⟩ := pPack 2 true
-  have hroot2p : p2p = p0 := Option.some.inj (hp2p.symm.trans hp0)
-  subst p2p
-  have hdelta2p := OuterMixedOdometerGeometry.hdelta2p q p0 p2pleaf hp2px hp2py
-  have hc2plus : TileCentroid (P 2 true) - TileCentroid T = cOff U := by
-    simpa [cOff, Fin.add_def, U] using data.hPcent 2 true
-  have hcent31 := OuterMixedOdometerGeometry.hcent31 q cfg T P hsumV03 hc0minus hc2plus
-  have hslope31 := OuterMixedOdometerGeometry.hslope31 q cfg hsumA03 p0mleaf p2pleaf
-      (OuterMixedOdometerGeometry.hpair31base q p0 p0mleaf hdelta0m p2pleaf hdelta2p)
-  have adj31 := OuterMixedOdometerGeometry.adj31 q cfg C0 T cert h P r Q S u v g data hpos3 hpos1
-      p0mleaf hp0mleaf p2pleaf hp2pleaf hcent31 hslope31
-  have hsumVsecond := OuterMixedOdometerGeometry.hsumVsecond q cfg hflipV
-  have hsumAsecond := OuterMixedOdometerGeometry.hsumAsecond q cfg hflipA
-  have hcent23 := OuterMixedOdometerGeometry.hcent23 q cfg T P hW hc2minus hc1plus hsumVsecond
-  have hslope23 := OuterMixedOdometerGeometry.hslope23 q cfg p2leaf p1pleaf hsumAsecond
-                (OuterMixedOdometerGeometry.hpair23base q hA p0 p2leaf hdelta2 p1pleaf hdelta1p)
-  have hcent32 := OuterMixedOdometerGeometry.hcent32 q cfg T P hW hc1minus hc2plus hsumVsecond
-  have hslope32 := OuterMixedOdometerGeometry.hslope32 q cfg p1leaf p2pleaf hsumAsecond
-                (OuterMixedOdometerGeometry.hpair32base q hA p0 p1leaf hdelta1 p2pleaf hdelta2p)
-  have adj23 := OuterMixedOdometerGeometry.adj23 q cfg C0 T cert h P r Q S u v g
-          data hpos2 hpos3 p2leaf hp2leaf p1pleaf hp1pleaf hcent23 hslope23
-  have adj32 := OuterMixedOdometerGeometry.adj32 q cfg C0 T cert h P r Q S u v g
-          data hpos2 hpos3 p1leaf hp1leaf p2pleaf hp2pleaf hcent32 hslope32
-  have translatedObs := OuterMixedOdometerGeometry.translatedObs q cfg C0 T cert h P r Q S u v g
-      data
-  have finish := OuterMixedOdometerGeometry.finish g x marked
-  have outerMixedConclusion := OuterMixedOdometerConclusion.outerMixedConclusion q cfg C0 T cert
-      h P r Q S u v g x marked data row outer hpos2 hpos3 hpos1 p0leaf hp0leaf p1leaf hp1leaf
-      hcent12 hslope12 adj12 p2leaf hp2leaf hcent13 hslope13 adj13 p1pleaf hp1pleaf p0mleaf
-      hp0mleaf hcent21 hslope21 adj21 p2pleaf hp2pleaf hcent31 hslope31 adj31 hcent23 hslope23
-      hcent32 hslope32 adj23 adj32 translatedObs finish
-  exact outerMixedConclusion
+  exact outerMixedOdometerLaplacian q cfg C0 T cert h P r Q S u v g x marked data row outer
 
 
 end ApollonianSuperharmonic

@@ -569,8 +569,8 @@ end PeriodicIndicatorGeometry
 
 theorem PeriodicOdometerIndicatorRigidity (C : BandCircle)
     (T : ProtoTile) (h : PartialOdometer) (g : IntegerLatticeFunction)
-    (hT : BandPrototile C.1.1 T) (hlat : LatticeTile T)
-    (hodo : TileOdometer C.1.1 T h)
+    (hT : BandPrototile C.val.val T) (hlat : LatticeTile T)
+    (hodo : TileOdometer C.val.val T h)
     (hdom : (h.domain : Set GaussianInt) = FootprintVertices T)
     (hext : GlobalOdometerExtends g h)
     (htile : ExactTileTiling (RegularTileFamily T (TilingLattice C)))

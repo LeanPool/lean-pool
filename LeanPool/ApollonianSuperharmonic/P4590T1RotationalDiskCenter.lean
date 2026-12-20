@@ -34,8 +34,8 @@ theorem P4590T1RotationalDiskCenter (S : Set (Real × Real)) (hS : TopologicalDi
   let D : Set (Real × Real) := Metric.closedBall 0 1
   let : ContractibleSpace D := Metric.contractibleSpace_closedBall (by norm_num)
   let : ContractibleSpace S := e.symm.contractibleSpace
-  let R : S → S := fun p => ⟨(c.1 - (p.1.2 - c.2), c.2 + (p.1.1 - c.1)),
-    hR p p.2⟩
+  let R : S → S := fun p => ⟨(c.1 - (p.val.2 - c.2), c.2 + (p.val.1 - c.1)),
+    hR p p.property⟩
   have hRc : Continuous R := by dsimp [R]; fun_prop
   let a : ℂ := (Real.pi / 2 : Real) * Complex.I
   let H : S → ℂ := fun p => F (R p) - F p - a
@@ -44,7 +44,7 @@ theorem P4590T1RotationalDiskCenter (S : Set (Real × Real)) (hS : TopologicalDi
     simp [a, Complex.exp_mul_I]
   have hDelta (p : S) : Complex.exp (F (R p) - F p) = Complex.exp a := by
     rw [Complex.exp_sub, hExp, hExp, hexpa]
-    have hn : (⟨p.1.1 - c.1, p.1.2 - c.2⟩ : ℂ) ≠ 0 := by
+    have hn : (⟨p.val.1 - c.1, p.val.2 - c.2⟩ : ℂ) ≠ 0 := by
       rw [← hExp p]
       exact Complex.exp_ne_zero _
     apply (div_eq_iff hn).mpr

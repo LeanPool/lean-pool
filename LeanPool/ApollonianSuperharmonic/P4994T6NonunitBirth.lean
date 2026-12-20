@@ -26,7 +26,8 @@ namespace ApollonianSuperharmonic
 
 theorem P4994T6NonunitBirth :
     ∀ (q : Fin 4 → CircleCoordinates), (ProperBandQuadruple q) → (∀ (C : BandCircle), (q 0 =
-        C.1.1) → ((C.1.1.1 ≠ 1) → (∀ (base : ProtoTile), (BandPrototile C.1.1 base) → (∀ (e :
+        C.val.val) → ((C.val.val.1 ≠ 1) → (∀ (base : ProtoTile), (BandPrototile
+          C.val.val base) → (∀ (e :
         GaussianInt), ∀ (f : GaussianInt), (0 < e.re * f.im - e.im * f.re) → ((e ∈ TilingLattice
         C) → ((f ∈ TilingLattice C) → ((∀ w : TilingLattice C, ∃! z : Int × Int,
       (z.1 : GaussianInt) * e + (z.2 : GaussianInt) * f = (w : GaussianInt)) → ((∀ x y : Int × Int,
@@ -44,7 +45,7 @@ theorem P4994T6NonunitBirth :
     ![(2 * (q 0).1 + 2 * (q 2).1 + 2 * (q 3).1 - (q 1).1,
        2 * (q 0).2 + 2 * (q 2).2 + 2 * (q 3).2 - (q 1).2), q 0, q 2, q 3]
   have hs : SemiProperQuadruple s := SemiProperQuadruple.successor hq.1
-  have positive : 0 < (s (0 : Fin 3).succ).1 := by simpa [s, hC] using C.2
+  have positive : 0 < (s (0 : Fin 3).succ).1 := by simpa [s, hC] using C.property
   have flip : (⟨0, 1⟩ : GaussianInt) * BandVectors.1 (q 0) (q 3) =
       -BandVectors.1 (q 3) (q 0) := by
     have hf := ((VectorRecursionLaws q hq.1).2.2.2.2 hq 2).1

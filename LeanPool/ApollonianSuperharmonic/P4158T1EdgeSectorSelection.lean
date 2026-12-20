@@ -478,15 +478,18 @@ private theorem indexed_edge :
             PartialOdometer), ∀ (reverseHs : List PartialOdometer), (TileString Ci orientation
             base Rminus Rplus tiles) → ((TileString Ci orientation base Rplus Rminus
             reverseTiles) → ((∀ (U : ProtoTile), ∀ (g : PartialOdometer), (U, g) ∈ tiles.zip hs →
-            AncestorOdometer Ci.1.1 C0.1.1 U T g h → U.cells ⊆ T.cells) → ((∀ (V : ProtoTile), ∀
-            (k : PartialOdometer), (V, k) ∈ reverseTiles.zip reverseHs → AncestorOdometer Ci.1.1
-            C0.1.1 V T' k h' → V.cells ⊆ T'.cells) → ((∀ (z : GaussianInt), ((z - u).re = if i =
+            AncestorOdometer Ci.val.val C0.val.val U T g h → U.cells ⊆ T.cells)
+              → ((∀ (V : ProtoTile), ∀
+            (k : PartialOdometer), (V, k) ∈ reverseTiles.zip reverseHs → AncestorOdometer Ci.val.val
+            C0.val.val V T' k h' → V.cells ⊆ T'.cells) → ((∀ (z : GaussianInt), ((z - u).re = if i =
             (0 : Fin (3 : ℕ)) then (↑P.q : ℤ) else (0 : ℤ)) → (if i = (0 : Fin (3 : ℕ)) then
             (↑P.q₁ : ℤ) else (↑P.q₂ : ℤ)) ≤ (z - u).im → (z - u).im < (↑P.q : ℤ) → ∃ (U :
             ProtoTile) (V : ProtoTile) (g : PartialOdometer) (k : PartialOdometer), U ∈
             (List.drop (1 : ℕ) tiles).dropLast ∧ V ∈ (List.drop (1 : ℕ) reverseTiles).dropLast ∧
-            (U, g) ∈ tiles.zip hs ∧ (V, k) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer Ci.1.1
-            C0.1.1 U T g h ∧ AncestorOdometer Ci.1.1 C0.1.1 V T' k h' ∧ {z, z + (⟨(0 : ℤ),
+            (U, g) ∈ tiles.zip hs ∧ (V, k) ∈ reverseTiles.zip reverseHs
+              ∧ AncestorOdometer Ci.val.val
+            C0.val.val U T g h ∧ AncestorOdometer Ci.val.val C0.val.val V T' k h'
+              ∧ {z, z + (⟨(0 : ℤ),
             (1 : ℤ)⟩ : GaussianInt)} ∈ FootprintEdges U ∧ {z, z + (⟨(0 : ℤ),
             (1 : ℤ)⟩ : GaussianInt)} ∈ FootprintEdges V) → (∀ (PP : PeriodicTileComplex
             ↥(TilingLattice Ci)), (∀ (U : ProtoTile), (U ∈ RegularTileFamily base (TilingLattice
@@ -495,8 +498,9 @@ private theorem indexed_edge :
             → (∀ (w : GaussianInt), ((w-u).re = (if i = 0 then (P.q : Int) else 0)) → (((if i = 0
             then (P.q₁ : Int) else P.q₂) ≤ (w-u).im) → (((w-u).im < P.q) → (∃ (aa bb :
             TilingLattice Ci) (gg kk : PartialOdometer), aa ≠ bb ∧ (PP.tile aa, gg) ∈ tiles.zip
-            hs ∧ (PP.tile bb, kk) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer Ci.1.1 C0.1.1
-            (PP.tile aa) T gg h ∧ AncestorOdometer Ci.1.1 C0.1.1 (PP.tile bb) T' kk h' ∧ {w,
+            hs ∧ (PP.tile bb, kk) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer
+              Ci.val.val C0.val.val
+            (PP.tile aa) T gg h ∧ AncestorOdometer Ci.val.val C0.val.val (PP.tile bb) T' kk h' ∧ {w,
             w + ⟨0, 1⟩} ∈ FootprintEdges (PP.tile aa) ∧ {w, w + ⟨0, 1⟩} ∈ FootprintEdges (PP.tile
             bb)))))))))))) ) := by
   classical
@@ -538,14 +542,16 @@ private theorem cross_ne :
             PartialOdometer), ∀ (h' : PartialOdometer), (Disjoint T.cells T'.cells) → (∀ (tiles :
             List ProtoTile), ∀ (reverseTiles : List ProtoTile), ∀ (hs : List PartialOdometer), ∀
             (reverseHs : List PartialOdometer), (∀ (U : ProtoTile), ∀ (g : PartialOdometer), (U,
-            g) ∈ tiles.zip hs → AncestorOdometer Ci.1.1 C0.1.1 U T g h → U.cells ⊆ T.cells) → ((∀
+            g) ∈ tiles.zip hs → AncestorOdometer Ci.val.val C0.val.val U T g h
+              → U.cells ⊆ T.cells) → ((∀
             (V : ProtoTile), ∀ (k : PartialOdometer), (V, k) ∈ reverseTiles.zip reverseHs →
-            AncestorOdometer Ci.1.1 C0.1.1 V T' k h' → V.cells ⊆ T'.cells) → (∀ (PP :
+            AncestorOdometer Ci.val.val C0.val.val V T' k h' → V.cells ⊆ T'.cells) → (∀ (PP :
             PeriodicTileComplex ↥(TilingLattice Ci)), ∀ (ff : TilingLattice Ci), ∀ (bb :
             TilingLattice Ci), ∀ (gg : PartialOdometer), ∀ (kk : PartialOdometer), ((PP.tile ff,
             gg) ∈ tiles.zip hs) → (((PP.tile bb, kk) ∈ reverseTiles.zip reverseHs) →
-            ((AncestorOdometer Ci.1.1 C0.1.1 (PP.tile ff) T gg h) → ((AncestorOdometer Ci.1.1
-            C0.1.1 (PP.tile bb) T' kk h') → (((PP.tile ff).cells.Nonempty) → (ff ≠ bb)))))))) )
+            ((AncestorOdometer Ci.val.val C0.val.val (PP.tile ff) T gg h)
+              → ((AncestorOdometer Ci.val.val
+            C0.val.val (PP.tile bb) T' kk h') → (((PP.tile ff).cells.Nonempty) → (ff ≠ bb)))))))) )
             := by
   classical
   intro C0 Ci T T' h h' hdis tiles reverseTiles hs reverseHs hcontain hcontain' PP ff bb gg kk
@@ -744,9 +750,10 @@ private theorem internal_solution :
                 (reverseTiles : List ProtoTile), ∀
             (hs : List PartialOdometer), ∀ (reverseHs : List PartialOdometer), (((∀ (U :
                 ProtoTile), ∀ (g : PartialOdometer), (U, g) ∈ tiles.zip hs →
-            AncestorOdometer Ci.1.1 C0.1.1 U T g h → U.cells ⊆ T.cells) → ((∀ (V : ProtoTile), ∀
-            (k : PartialOdometer), (V, k) ∈ reverseTiles.zip reverseHs → AncestorOdometer Ci.1.1
-            C0.1.1 V T' k h' → V.cells ⊆ T'.cells) → ((∀ (PP : PeriodicTileComplex
+            AncestorOdometer Ci.val.val C0.val.val U T g h → U.cells ⊆ T.cells)
+              → ((∀ (V : ProtoTile), ∀
+            (k : PartialOdometer), (V, k) ∈ reverseTiles.zip reverseHs → AncestorOdometer Ci.val.val
+            C0.val.val V T' k h' → V.cells ⊆ T'.cells) → ((∀ (PP : PeriodicTileComplex
             ↥(TilingLattice Ci)), ∀ (tileAt : ℤ × ℤ → ProtoTile), (AffineTriangularComplexChart
             PP tileAt) → (∀ (x : GaussianInt), ((x - u).re = if i = (0 : Fin (3 : ℕ)) then (↑P.q
             : ℤ) else (0 : ℤ)) → (((if i = (0 : Fin (3 : ℕ)) then (↑P.q₁ : ℤ) else (↑P.q₂ : ℤ)) ≤
@@ -772,22 +779,26 @@ private theorem internal_solution :
             Int) else 0)) → (((if i = 0 then (P.q₁ : Int) else P.q₂) ≤ (w-u).im) → (((w-u).im <
             P.q) → (∃ (aa bb : TilingLattice Ci) (gg kk : PartialOdometer), aa ≠ bb ∧ (PP.tile
             aa, gg) ∈ tiles.zip hs ∧ (PP.tile bb, kk) ∈ reverseTiles.zip reverseHs ∧
-            AncestorOdometer Ci.1.1 C0.1.1 (PP.tile aa) T gg h ∧ AncestorOdometer Ci.1.1 C0.1.1
+            AncestorOdometer Ci.val.val C0.val.val (PP.tile aa) T gg h
+              ∧ AncestorOdometer Ci.val.val C0.val.val
             (PP.tile bb) T' kk h' ∧ {w, w + ⟨0, 1⟩} ∈ FootprintEdges (PP.tile aa) ∧ {w, w + ⟨0,
             1⟩} ∈ FootprintEdges (PP.tile bb))))) → ((∀ (ff : TilingLattice Ci), ∀ (bb :
             TilingLattice Ci), ∀ (gg : PartialOdometer), ∀ (kk : PartialOdometer), ((PP.tile ff,
             gg) ∈ tiles.zip hs) → (((PP.tile bb, kk) ∈ reverseTiles.zip reverseHs) →
-            ((AncestorOdometer Ci.1.1 C0.1.1 (PP.tile ff) T gg h) → ((AncestorOdometer Ci.1.1
-            C0.1.1 (PP.tile bb) T' kk h') → (((PP.tile ff).cells.Nonempty) → (ff ≠ bb)))))) → (∀
+            ((AncestorOdometer Ci.val.val C0.val.val (PP.tile ff) T gg h)
+              → ((AncestorOdometer Ci.val.val
+            C0.val.val (PP.tile bb) T' kk h') → (((PP.tile ff).cells.Nonempty) → (ff ≠ bb)))))) → (∀
             (cf : LatticeCell), (cf ∈ U.cells) → ((if i = (0 : Fin (3 : ℕ)) then cf = z - (1 :
             LatticeCell) else cf = z) → (∀ (cb : LatticeCell), (cb ∈ V.cells) → ((if i = (0 : Fin
             (3 : ℕ)) then cb = z else cb = z - (1 : LatticeCell)) → ((a ≠ b) → (((PP.tile a, g) ∈
             tiles.zip hs) → (((PP.tile b, k) ∈ reverseTiles.zip reverseHs) → ((AncestorOdometer
-            Ci.1.1 C0.1.1 (PP.tile a) T g h) → ((AncestorOdometer Ci.1.1 C0.1.1 (PP.tile b) T' k
+            Ci.val.val C0.val.val (PP.tile a) T g h) → ((AncestorOdometer Ci.val.val
+              C0.val.val (PP.tile b) T' k
             h') → (((if i = 0 then (P.q₁ : Int) else P.q₂) < (x-u).im) → (((x-u).im < P.q) → (∃
             (aa bb : TilingLattice Ci) (gg kk : PartialOdometer), aa ≠ bb ∧ (PP.tile aa, gg) ∈
             tiles.zip hs ∧ (PP.tile bb, kk) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer
-            Ci.1.1 C0.1.1 (PP.tile aa) T gg h ∧ AncestorOdometer Ci.1.1 C0.1.1 (PP.tile bb) T' kk
+            Ci.val.val C0.val.val (PP.tile aa) T gg h ∧ AncestorOdometer Ci.val.val
+              C0.val.val (PP.tile bb) T' kk
             h' ∧ (∃ w, (w = x ∨ w = x - ⟨0, 1⟩) ∧ {w, w + ⟨0, 1⟩} ∈ FootprintEdges (PP.tile aa) ∧
             {w, w + ⟨0, 1⟩} ∈ FootprintEdges (PP.tile bb)) ∧ ((x ∈ (PP.tile aa).cells ∧ x - 1 -
             ⟨0, 1⟩ ∈ (PP.tile bb).cells) ∨ (x - 1 ∈ (PP.tile aa).cells ∧ x - ⟨0, 1⟩ ∈ (PP.tile
@@ -850,44 +861,36 @@ private theorem internal_solution :
         have hbad : P.q < P.q := by simpa [hxstep] using hbnd.2.1
         exact (lt_irrefl _ hbad).elim
       · exact hxleft
+  have hcbB : cb ∈ (PP.tile b).cells := by simpa [hVb] using hcb
+  have hcfA : cf ∈ (PP.tile a).cells := by simpa [hUa] using hcf
+  have hbelow : z = x - ⟨0, 1⟩ := z_other (by omega)
   have hcfBelow :
       (if i = 0 then x - 1 - ⟨0,1⟩ ∈ (PP.tile a).cells
         else x - ⟨0,1⟩ ∈ (PP.tile a).cells) := by
     rcases hsmall with ⟨hi, hlt⟩ | ⟨hi, hlt⟩
     · subst i
       have hside : cf = z - 1 := by simpa using hcfSide
-      have hbelow : z = x - ⟨0,1⟩ := z_other (by omega)
       have hcf' : cf = x - 1 - ⟨0,1⟩ := by rw [hside,hbelow]; abel
-      have hcfA : cf ∈ (PP.tile a).cells := by simpa [hUa] using hcf
       simpa [hcf'] using hcfA
     · subst i
       have hside : cf = z := by simpa using hcfSide
-      have hbelow : z = x - ⟨0,1⟩ := z_other (by omega)
-      have hcf' : cf = x - ⟨0,1⟩ := by rw [hside,hbelow]
-      have hcfA : cf ∈ (PP.tile a).cells := by simpa [hUa] using hcf
-      simpa [hcf'] using hcfA
+      simpa [hside, hbelow] using hcfA
   have hcbBelow :
       (if i = 0 then x - ⟨0,1⟩ ∈ (PP.tile b).cells
         else x - 1 - ⟨0,1⟩ ∈ (PP.tile b).cells) := by
     rcases hsmall with ⟨hi, hlt⟩ | ⟨hi, hlt⟩
     · subst i
       have hside : cb = z := by simpa using hcbSide
-      have hbelow : z = x - ⟨0,1⟩ := z_other (by omega)
-      have hcb' : cb = x - ⟨0,1⟩ := by rw [hside,hbelow]
-      have hcbB : cb ∈ (PP.tile b).cells := by simpa [hVb] using hcb
-      simpa [hcb'] using hcbB
+      simpa [hside, hbelow] using hcbB
     · subst i
       have hside : cb = z - 1 := by simpa using hcbSide
-      have hbelow : z = x - ⟨0,1⟩ := z_other (by omega)
       have hcb' : cb = x - 1 - ⟨0,1⟩ := by rw [hside,hbelow]; abel
-      have hcbB : cb ∈ (PP.tile b).cells := by simpa [hVb] using hcb
       simpa [hcb'] using hcbB
   rcases hsmall with ⟨hi, hlt⟩ | ⟨hi, hlt⟩
   · subst i
     have hfour := AffineTriangularNoFourfoldCellOwners PP tileAt chart x
       bp ap a b (by simpa using hBat) (by simpa using hAat)
       (by simpa using hcfBelow) (by simpa using hcbBelow)
-    have hcfA : cf ∈ (PP.tile a).cells := by simpa [hUa] using hcf
     have hbpNon : (PP.tile bp).cells.Nonempty := ⟨x, by simpa using hBat⟩
     have hapNon : (PP.tile ap).cells.Nonempty := ⟨x-1, by simpa using hAat⟩
     have hrepetition : ap = a ∨ bp = b := by
@@ -913,7 +916,6 @@ private theorem internal_solution :
     have hfour := AffineTriangularNoFourfoldCellOwners PP tileAt chart x
       ap bp b a (by simpa using hAat) (by simpa using hBat)
       (by simpa using hcbBelow) (by simpa using hcfBelow)
-    have hcfA : cf ∈ (PP.tile a).cells := by simpa [hUa] using hcf
     have hbpNon : (PP.tile bp).cells.Nonempty := ⟨x-1, by simpa using hBat⟩
     have hapNon : (PP.tile ap).cells.Nonempty := ⟨x, by simpa using hAat⟩
     have hrepetition : ap = a ∨ bp = b := by
@@ -1538,10 +1540,11 @@ private theorem ht_ne_aAt979 :
         ∀ (C0 : BandCircle), ∀ (Ci : BandCircle), ∀ (T : ProtoTile), ∀ (T' : ProtoTile), ∀ (h :
             PartialOdometer), (Disjoint T.cells T'.cells) → (∀ (tiles : List ProtoTile), ∀ (hs :
             List PartialOdometer), (∀ (U : ProtoTile), ∀ (g : PartialOdometer), (U, g) ∈
-            tiles.zip hs → AncestorOdometer Ci.1.1 C0.1.1 U T g h → U.cells ⊆ T.cells) → (∀ (PP :
+            tiles.zip hs → AncestorOdometer Ci.val.val C0.val.val U T g h
+              → U.cells ⊆ T.cells) → (∀ (PP :
             PeriodicTileComplex ↥(TilingLattice Ci)), ∀ (x : GaussianInt), ∀ (g :
             PartialOdometer), ∀ (a : ↥(TilingLattice Ci)), ((PP.tile a, g) ∈ tiles.zip hs) →
-            ((AncestorOdometer Ci.1.1 C0.1.1 (PP.tile a) T g h) → ((x ∈ T'.cells) → (∀ (t :
+            ((AncestorOdometer Ci.val.val C0.val.val (PP.tile a) T g h) → ((x ∈ T'.cells) → (∀ (t :
             ↥(TilingLattice Ci)), (x ∈ (PP.tile t).cells) → (t ≠ a)))))) ) := by
   classical
   intro C0 Ci T T' h hdis tiles hs hcontain PP x g a hAzip hAanc hxT' t ht hta
@@ -1839,10 +1842,11 @@ private theorem ht_ne_aAt1108 :
         ∀ (C0 : BandCircle), ∀ (Ci : BandCircle), ∀ (T : ProtoTile), ∀ (T' : ProtoTile), ∀ (h :
             PartialOdometer), (Disjoint T.cells T'.cells) → (∀ (tiles : List ProtoTile), ∀ (hs :
             List PartialOdometer), (∀ (U : ProtoTile), ∀ (g : PartialOdometer), (U, g) ∈
-            tiles.zip hs → AncestorOdometer Ci.1.1 C0.1.1 U T g h → U.cells ⊆ T.cells) → (∀ (PP :
+            tiles.zip hs → AncestorOdometer Ci.val.val C0.val.val U T g h
+              → U.cells ⊆ T.cells) → (∀ (PP :
             PeriodicTileComplex ↥(TilingLattice Ci)), ∀ (x : GaussianInt), ∀ (g :
             PartialOdometer), ∀ (a : ↥(TilingLattice Ci)), ((PP.tile a, g) ∈ tiles.zip hs) →
-            ((AncestorOdometer Ci.1.1 C0.1.1 (PP.tile a) T g h) → (
+            ((AncestorOdometer Ci.val.val C0.val.val (PP.tile a) T g h) → (
         let m : GaussianInt := x - 1
         (m ∈ T'.cells) → (∀ (t : ↥(TilingLattice Ci)), (m ∈ (PP.tile t).cells) → (t ≠ a)))))) )
             := by
@@ -1859,11 +1863,12 @@ private theorem he_ne_aAt1113 :
         ∀ (P : FordFareyParameter), ∀ (C0 : BandCircle), ∀ (Ci : BandCircle), ∀ (T : ProtoTile),
             ∀ (h : PartialOdometer), ∀ (u : GaussianInt), ∀ (Rminus : ProtoTile), ∀ (tiles : List
             ProtoTile), ∀ (hs : List PartialOdometer), (∀ (U : ProtoTile), ∀ (g :
-            PartialOdometer), (U, g) ∈ tiles.zip hs → AncestorOdometer Ci.1.1 C0.1.1 U T g h →
+            PartialOdometer), (U, g) ∈ tiles.zip hs → AncestorOdometer Ci.val.val
+              C0.val.val U T g h →
             U.cells ⊆ T.cells) → (∀ (PP : PeriodicTileComplex ↥(TilingLattice Ci)), ∀ (x :
             GaussianInt), ∀ (U : ProtoTile), ∀ (g : PartialOdometer), ∀ (a : ↥(TilingLattice
             Ci)), (PP.tile a = U) → (∀ (cf : LatticeCell), (cf ∈ U.cells) → (((PP.tile a, g) ∈
-            tiles.zip hs) → ((AncestorOdometer Ci.1.1 C0.1.1 (PP.tile a) T g h) → (
+            tiles.zip hs) → ((AncestorOdometer Ci.val.val C0.val.val (PP.tile a) T g h) → (
         let z : GaussianInt :=
           if (x - u).im = (if (1 : Fin 3) = 0 then (P.q₁ : Int) else P.q₂)
           then x else x - ⟨0, 1⟩
@@ -1895,11 +1900,11 @@ private theorem he_ne_bAt1125 :
             ∀ (h' : PartialOdometer), ∀ (u : GaussianInt), ∀ (Rminus : ProtoTile), ∀
             (reverseTiles : List ProtoTile), ∀ (reverseHs : List PartialOdometer), (∀ (V :
             ProtoTile), ∀ (k : PartialOdometer), (V, k) ∈ reverseTiles.zip reverseHs →
-            AncestorOdometer Ci.1.1 C0.1.1 V T' k h' → V.cells ⊆ T'.cells) → (∀ (PP :
+            AncestorOdometer Ci.val.val C0.val.val V T' k h' → V.cells ⊆ T'.cells) → (∀ (PP :
             PeriodicTileComplex ↥(TilingLattice Ci)), ∀ (x : GaussianInt), ∀ (V : ProtoTile), ∀
             (k : PartialOdometer), ∀ (b : ↥(TilingLattice Ci)), (PP.tile b = V) → (∀ (cb :
             LatticeCell), (cb ∈ V.cells) → (((PP.tile b, k) ∈ reverseTiles.zip reverseHs) →
-            ((AncestorOdometer Ci.1.1 C0.1.1 (PP.tile b) T' k h') → (
+            ((AncestorOdometer Ci.val.val C0.val.val (PP.tile b) T' k h') → (
         let z : GaussianInt :=
           if (x - u).im = (if (1 : Fin 3) = 0 then (P.q₁ : Int) else P.q₂)
           then x else x - ⟨0, 1⟩
@@ -2062,11 +2067,13 @@ private theorem lowerBoundary :
             (x - u).im = if i = (0 : Fin (3 : ℕ)) then (↑P.q₁ : ℤ) else (↑P.q₂ : ℤ) then x else x
             - (⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt)) - (1 : LatticeCell)) → ((a ≠ b) → (((PP.tile a,
             g) ∈ tiles.zip hs) → (((PP.tile b, k) ∈ reverseTiles.zip reverseHs) →
-            ((AncestorOdometer Ci.1.1 C0.1.1 (PP.tile a) T g h) → ((AncestorOdometer Ci.1.1
-            C0.1.1 (PP.tile b) T' k h') → (((x-u).im = (if i = 0 then (P.q₁ : Int) else P.q₂)) →
+            ((AncestorOdometer Ci.val.val C0.val.val (PP.tile a) T g h)
+              → ((AncestorOdometer Ci.val.val
+            C0.val.val (PP.tile b) T' k h') → (((x-u).im = (if i = 0 then (P.q₁ : Int) else P.q₂)) →
             (∃ (a b : TilingLattice Ci) (g k : PartialOdometer), a ≠ b ∧ (PP.tile a, g) ∈
-            tiles.zip hs ∧ (PP.tile b, k) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer Ci.1.1
-            C0.1.1 (PP.tile a) T g h ∧ AncestorOdometer Ci.1.1 C0.1.1 (PP.tile b) T' k h' ∧ (∃ z,
+            tiles.zip hs ∧ (PP.tile b, k) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer Ci.val.val
+            C0.val.val (PP.tile a) T g h ∧ AncestorOdometer Ci.val.val C0.val.val
+              (PP.tile b) T' k h' ∧ (∃ z,
             (z = x ∨ z = x - ⟨0, 1⟩) ∧ {z, z + ⟨0, 1⟩} ∈ FootprintEdges (PP.tile a) ∧ {z, z + ⟨0,
             1⟩} ∈ FootprintEdges (PP.tile b)) ∧ ((x ∈ (PP.tile a).cells ∧ x - 1 - ⟨0, 1⟩ ∈
             (PP.tile b).cells) ∨ (x - 1 ∈ (PP.tile a).cells ∧ x - ⟨0, 1⟩ ∈ (PP.tile b).cells) ∨
@@ -2176,7 +2183,7 @@ end EdgeSectorBoundary
 
 theorem P4158T1EdgeSectorSelection :
     ∀ (P : FordFareyParameter), ∀ (C0 : BandCircle), ∀ (Ci : BandCircle), ∀ (i : Fin 3), ((i = 0
-        ∧ P.q₁ < P.q₂) ∨ (i = 1 ∧ P.q₂ < P.q₁)) → ((0 < P.q₁) → ((1 < Ci.1.1.1) → (∀ (T :
+        ∧ P.q₁ < P.q₂) ∨ (i = 1 ∧ P.q₂ < P.q₁)) → ((0 < P.q₁) → ((1 < Ci.val.val.1) → (∀ (T :
         ProtoTile), ∀ (T' : ProtoTile), ∀ (h : PartialOdometer), ∀ (h' : PartialOdometer), ∀ (u :
         GaussianInt), (T.cells = (TileTranslation (FordTile P.q) u).cells) → ((T'.cells =
         (TileTranslation (FordTile P.q)
@@ -2191,17 +2198,17 @@ theorem P4158T1EdgeSectorSelection :
           (FordTile (if i = 0 then P.q₁ else P.q₂))
       (u + if i = 0 then ⟨P.q₂, P.q⟩ else ⟨-(P.q₂ : Int), 0⟩)).cells) → ((∀ U, ∀ g, (U, g) ∈
           tiles.zip hs →
-      AncestorOdometer Ci.1.1 C0.1.1 U T g h → U.cells ⊆ T.cells) → ((∀ V, ∀ k, (V, k) ∈
+      AncestorOdometer Ci.val.val C0.val.val U T g h → U.cells ⊆ T.cells) → ((∀ V, ∀ k, (V, k) ∈
           reverseTiles.zip reverseHs →
-      AncestorOdometer Ci.1.1 C0.1.1 V T' k h' → V.cells ⊆ T'.cells) → ((∀ z : GaussianInt,
+      AncestorOdometer Ci.val.val C0.val.val V T' k h' → V.cells ⊆ T'.cells) → ((∀ z : GaussianInt,
       (z - u).re = (if i = 0 then (P.q : Int) else 0) →
       (if i = 0 then (P.q₁ : Int) else P.q₂) ≤ (z - u).im →
       (z - u).im < (P.q : Int) →
       ∃ (U V : ProtoTile) (g k : PartialOdometer),
         U ∈ (tiles.drop 1).dropLast ∧ V ∈ (reverseTiles.drop 1).dropLast ∧
         (U, g) ∈ tiles.zip hs ∧ (V, k) ∈ reverseTiles.zip reverseHs ∧
-        AncestorOdometer Ci.1.1 C0.1.1 U T g h ∧
-        AncestorOdometer Ci.1.1 C0.1.1 V T' k h' ∧
+        AncestorOdometer Ci.val.val C0.val.val U T g h ∧
+        AncestorOdometer Ci.val.val C0.val.val V T' k h' ∧
         {z, z + ⟨0, 1⟩} ∈ FootprintEdges U ∧
         {z, z + ⟨0, 1⟩} ∈ FootprintEdges V) → (∀ (PP : PeriodicTileComplex (TilingLattice Ci)),
             (∀ a, PP.tile a = TileTranslation base (a : GaussianInt)) → (∀ (tileAt : (Int × Int)
@@ -2211,8 +2218,8 @@ theorem P4158T1EdgeSectorSelection :
             : PartialOdometer),
       a ≠ b ∧ (PP.tile a, g) ∈ tiles.zip hs ∧
       (PP.tile b, k) ∈ reverseTiles.zip reverseHs ∧
-      AncestorOdometer Ci.1.1 C0.1.1 (PP.tile a) T g h ∧
-      AncestorOdometer Ci.1.1 C0.1.1 (PP.tile b) T' k h' ∧
+      AncestorOdometer Ci.val.val C0.val.val (PP.tile a) T g h ∧
+      AncestorOdometer Ci.val.val C0.val.val (PP.tile b) T' k h' ∧
       (∃ z, (z = x ∨ z = x - ⟨0, 1⟩) ∧
         {z, z + ⟨0, 1⟩} ∈ FootprintEdges (PP.tile a) ∧
         {z, z + ⟨0, 1⟩} ∈ FootprintEdges (PP.tile b)) ∧
@@ -2237,8 +2244,7 @@ theorem P4158T1EdgeSectorSelection :
   let z : GaussianInt :=
     if (x - u).im = (if i = 0 then (P.q₁ : Int) else P.q₂)
     then x else x - ⟨0, 1⟩
-  have z_low (hlow : (x - u).im = (if i = 0 then (P.q₁ : Int) else P.q₂)) :
-      z = x := EdgeSectorGeometry.z_low P i u x hlow
+  have z_low := EdgeSectorGeometry.z_low P i u x
   have z_other := EdgeSectorGeometry.z_other P i u x
   have z_incident := EdgeSectorGeometry.z_incident P i u x z_low z_other
   have hz_re := EdgeSectorGeometry.hz_re P i u x hxr z_low z_other
@@ -2254,10 +2260,8 @@ theorem P4158T1EdgeSectorSelection :
   have hVb : PP.tile b = V := hb
   have U_in_T : U.cells ⊆ T.cells := hcontain U g hUz hAg
   have V_in_T' : V.cells ⊆ T'.cells := hcontain' V k hVk hAk
-  have U_edge : {z, z + ⟨0, 1⟩} ∈ FootprintEdges (PP.tile a) := EdgeSectorGeometry.U_edge P Ci
-      i u PP x U hEdgeU a hUa
-  have V_edge : {z, z + ⟨0, 1⟩} ∈ FootprintEdges (PP.tile b) := EdgeSectorGeometry.V_edge P Ci
-      i u PP x V hEdgeV b hVb
+  have U_edge := EdgeSectorGeometry.U_edge P Ci i u PP x U hEdgeU a hUa
+  have V_edge := EdgeSectorGeometry.V_edge P Ci i u PP x V hEdgeV b hVb
   have T_bounds := EdgeSectorGeometry.T_bounds P T u hc translated_ford_bounds
   have T'_bounds := EdgeSectorGeometry.T'_bounds P i T' u hc' translated_ford_bounds
   have indexed_edge := EdgeSectorGeometry.indexed_edge P C0 Ci i T T' h h' u hdis orientation
@@ -2271,62 +2275,42 @@ theorem P4158T1EdgeSectorSelection :
   obtain ⟨cb, hcb, hcbSide⟩ := reverse_support
   have hab := EdgeSectorGeometry.hab Ci T T' hdis PP U V a b hUa hVb U_in_T V_in_T' cf hcf
   have hAzip : (PP.tile a, g) ∈ tiles.zip hs := by simpa [hUa] using hUz
-  have hBzip : (PP.tile b, k) ∈ reverseTiles.zip reverseHs := by
-    simpa [hVb] using hVk
-  have hAanc : AncestorOdometer Ci.1.1 C0.1.1 (PP.tile a) T g h := by
+  have hBzip : (PP.tile b, k) ∈ reverseTiles.zip reverseHs := by simpa [hVb] using hVk
+  have hAanc : AncestorOdometer Ci.val.val C0.val.val (PP.tile a) T g h := by
     simpa [hUa] using hAg
-  have hBanc : AncestorOdometer Ci.1.1 C0.1.1 (PP.tile b) T' k h' := by
+  have hBanc : AncestorOdometer Ci.val.val C0.val.val (PP.tile b) T' k h' := by
     simpa [hVb] using hAk
-  have lowerBoundary (hlow : (x-u).im = (if i = 0 then (P.q₁ : Int) else P.q₂)) :
-    ∃ (a b : TilingLattice Ci) (g k
-    : PartialOdometer),
-    a ≠ b ∧ (PP.tile a, g) ∈ tiles.zip hs ∧
-    (PP.tile b, k) ∈ reverseTiles.zip reverseHs ∧
-    AncestorOdometer Ci.1.1 C0.1.1 (PP.tile a) T g h ∧
-    AncestorOdometer Ci.1.1 C0.1.1 (PP.tile b) T' k h' ∧
-    (∃ z, (z = x ∨ z = x - ⟨0, 1⟩) ∧
-    {z, z + ⟨0, 1⟩} ∈ FootprintEdges (PP.tile a) ∧
-    {z, z + ⟨0, 1⟩} ∈ FootprintEdges (PP.tile b)) ∧
-    ((x ∈ (PP.tile a).cells ∧ x - 1 - ⟨0, 1⟩ ∈ (PP.tile b).cells) ∨
-    (x - 1 ∈ (PP.tile a).cells ∧ x - ⟨0, 1⟩ ∈ (PP.tile b).cells) ∨
-    (x - 1 - ⟨0, 1⟩ ∈ (PP.tile a).cells ∧ x ∈ (PP.tile b).cells) ∨
-    (x - ⟨0, 1⟩ ∈ (PP.tile a).cells ∧ x - 1 ∈ (PP.tile b).cells)) :=
+  have lowerBoundary :=
         EdgeSectorBoundary.lowerBoundary P C0 Ci i hsmall hrpos T T' h h' u hc hc' hdis
         orientation base Rminus Rplus tiles reverseTiles hs reverseHs hf hr hRm hRp PP
         tileAt chart x hxr hxl regular_index translated_ford_cell ford_disjoint_re
         ford_disjoint_im q₁pos lower_lt_q z_low z_other z_incident hz_re hz_low hz_high U V g k
             a b hUa hVb U_in_T V_in_T' U_edge V_edge T'_bounds cf hcf
-        hcfSide cb hcb hcbSide hab hAzip hBzip hAanc hBanc hlow
+        hcfSide cb hcb hcbSide hab hAzip hBzip hAanc hBanc
   by_cases hlow : (x-u).im = (if i = 0 then (P.q₁ : Int) else P.q₂)
   · exact lowerBoundary hlow
   · by_cases htop : (x-u).im = P.q
-    · rcases hsmall with ⟨hi, hlt⟩ | ⟨hi, hlt⟩
+    · have hxim'' : x.im = u.im + P.q := by change x.im - u.im = P.q at htop; omega
+      have hqsum : (P.q₁ : Int) + P.q₂ = P.q := by exact_mod_cast P.sum_q.symm
+      let m : GaussianInt := x - 1
+      rcases hsmall with ⟨hi, hlt⟩ | ⟨hi, hlt⟩
       · subst i
-        have hxre' : x.re - u.re = P.q := by
-          simpa [Zsqrtd.re_sub] using hxr
-        have hxim' : x.im - u.im = P.q := by
-          simpa [Zsqrtd.im_sub] using htop
+        have hxre' : x.re - u.re = P.q := by simpa [Zsqrtd.re_sub] using hxr
         have hxre'' : x.re = u.re + P.q := by omega
-        have hxim'' : x.im = u.im + P.q := by omega
         have hx := EdgeSectorGeometry.hxAt909 P u x hxre'' hxim''
         have hq1cast : ((P.q₁ - 1 : Nat) : Int) = (P.q₁ : Int) - 1 := by
           exact_mod_cast Nat.cast_sub (by omega : 1 ≤ P.q₁)
-        have hqsum : (P.q₁ : Int) + P.q₂ = P.q := by
-          exact_mod_cast P.sum_q.symm
-        let n : GaussianInt := x - 1
-        have hnc : n = (u + ⟨(P.q₂ : Int), (P.q : Int)⟩) +
-            ⟨((P.q₁ - 1 : Nat) : Int), 0⟩ := EdgeSectorGeometry.hncAt920 P u x hxre'' hxim''
-                hq1cast hqsum
+        have hnc : m = (u + ⟨(P.q₂ : Int), (P.q : Int)⟩) +
+            ⟨((P.q₁ - 1 : Nat) : Int), 0⟩ :=
+          EdgeSectorGeometry.hncAt920 P u x hxre'' hxim'' hq1cast hqsum
         have hRmem : Rplus ∈ tiles := List.mem_of_getLast? hf.2.2.1
-        obtain ⟨e, he⟩ := regular_index Rplus
-          (hf.2.2.2.2.1 Rplus hRmem)
+        obtain ⟨e, he⟩ := regular_index Rplus (hf.2.2.2.2.1 Rplus hRmem)
         have hEtrans := translated_ford_cell P.q₁ (P.q₁ - 1) 0
           (u + ⟨(P.q₂ : Int), (P.q : Int)⟩) (by omega) (by omega)
-        have hEcell : n ∈ Rplus.cells := by rw [hRp, hnc]; exact hEtrans
-        have hEidx : n ∈ (PP.tile e).cells := by simpa [he] using hEcell
+        have hEcell : m ∈ Rplus.cells := by rw [hRp, hnc]; exact hEtrans
+        have hEidx : m ∈ (PP.tile e).cells := by simpa [he] using hEcell
         have hdisET := EdgeSectorGeometry.hdisETAt940 P T u hc Rplus ford_disjoint_im hRp
-        have hdisET' := EdgeSectorGeometry.hdisET'At944 P T' u Rplus ford_disjoint_re hc'
-            hRp hqsum
+        have hdisET' := EdgeSectorGeometry.hdisET'At944 P T' u Rplus ford_disjoint_re hc' hRp hqsum
         have hrootCell := translated_ford_cell P.q 0 P.q₂
           (u + ⟨(P.q : Int), (P.q₁ : Int)⟩) (by omega) (EdgeSectorGeometry.hq2lt P hrpos
               hq1cast)
@@ -2341,8 +2325,7 @@ theorem P4158T1EdgeSectorSelection :
         have he_ne_b := EdgeSectorGeometry.he_ne_bAt993 Ci T' Rplus PP x V b hVb V_in_T'
             e hEcell hEidx hdisET'
         have hxa := EdgeSectorGeometry.hxaAt1002 P Ci u PP x U a hUa cf hcf z_other hcfSide hlow
-        have hxb : x - ⟨0,1⟩ ∈ (PP.tile b).cells := EdgeSectorGeometry.hxbAt1009 P Ci u PP x V
-            b hVb cb hcb z_other hcbSide hlow
+        have hxb := EdgeSectorGeometry.hxbAt1009 P Ci u PP x V b hVb cb hcb z_other hcbSide hlow
         have hfour := AffineTriangularNoFourfoldCellOwners PP tileAt chart x
           t e a b ht hEidx hxa hxb
         have hrepeat : b = t := EdgeSectorGeometry.hrepeatAt1016 Ci a b hab e t ht_ne_e ht_ne_a
@@ -2352,33 +2335,23 @@ theorem P4158T1EdgeSectorSelection :
         have hbx : x ∈ (PP.tile b).cells := by simpa [hrepeat] using ht
         exact Or.inr (Or.inr (Or.inl ⟨hxa, hbx⟩))
       · subst i
-        have hxre' : x.re - u.re = 0 := by
-          simpa [Zsqrtd.re_sub] using hxr
-        have hxim' : x.im - u.im = P.q := by
-          simpa [Zsqrtd.im_sub] using htop
+        have hxre' : x.re - u.re = 0 := by simpa [Zsqrtd.re_sub] using hxr
         have hxre'' : x.re = u.re := by omega
-        have hxim'' : x.im = u.im + P.q := by omega
         have hx := EdgeSectorGeometry.hxAt1035 P u x hxre' hxim''
-        have hqsum : (P.q₁ : Int) + P.q₂ = P.q := by
-          exact_mod_cast P.sum_q.symm
         have hqcast : ((P.q - 1 : Nat) : Int) = (P.q : Int) - 1 := by
           exact_mod_cast Nat.cast_sub (by omega : 1 ≤ P.q)
         have hq1cast := EdgeSectorGeometry.hq1castAt1045 P hrpos hqsum hqcast
-        let m : GaussianInt := x - 1
         have hmc := EdgeSectorGeometry.hmcAt1049 P u x hxre'' hxim'' hqsum hqcast
         have hRmem : Rminus ∈ tiles := List.mem_of_head? hf.2.1
-        obtain ⟨e, he⟩ := regular_index Rminus
-          (hf.2.2.2.2.1 Rminus hRmem)
+        obtain ⟨e, he⟩ := regular_index Rminus (hf.2.2.2.2.1 Rminus hRmem)
         have hRm1 := EdgeSectorGeometry.hRm1 P u Rminus hRm
         have hc'1 := EdgeSectorGeometry.hc'1 P T' u hc'
         have hEtrans := translated_ford_cell P.q₂ 0 0
           (u + ⟨0, (P.q : Int)⟩) P.q₂_pos P.q₂_pos
-        have hEcell : x ∈ Rminus.cells := EdgeSectorGeometry.hEcellAt1075 P u Rminus x hx hRm1
-            hEtrans
+        have hEcell := EdgeSectorGeometry.hEcellAt1075 P u Rminus x hx hRm1 hEtrans
         have hEidx : x ∈ (PP.tile e).cells := by simpa [he] using hEcell
         have hdisET := EdgeSectorGeometry.hdisETAt1079 P T u hc Rminus ford_disjoint_im hRm1
-        have hdisET' := EdgeSectorGeometry.hdisET'At1085 P T' u Rminus ford_disjoint_re
-            hRm1 hc'1
+        have hdisET' := EdgeSectorGeometry.hdisET'At1085 P T' u Rminus ford_disjoint_re hRm1 hc'1
         have httrans := translated_ford_cell P.q (P.q - 1) P.q₁
           (u + ⟨-(P.q : Int), (P.q₂ : Int)⟩) (by omega) (P.q₁_lt)
         have hmT' := EdgeSectorGeometry.hmT' P T' u x hmc hc'1 httrans
@@ -2392,8 +2365,7 @@ theorem P4158T1EdgeSectorSelection :
             reverseHs hcontain' PP x V k b hVb cb hcb hBzip hBanc z_other hcbSide hlow e he
             hdisET'
         have hxa := EdgeSectorGeometry.hxaAt1138 P Ci u PP x U a hUa cf hcf z_other hcfSide hlow
-        have hxb : x - 1 - ⟨0,1⟩ ∈ (PP.tile b).cells := EdgeSectorGeometry.hxbAt1142 P Ci u PP
-            x V b hVb cb hcb z_other hcbSide hlow
+        have hxb := EdgeSectorGeometry.hxbAt1142 P Ci u PP x V b hVb cb hcb z_other hcbSide hlow
         have hfour := AffineTriangularNoFourfoldCellOwners PP tileAt chart x
           e t b a hEidx ht hxb hxa
         have hrepeat : b = t := EdgeSectorGeometry.hrepeatAt1149 Ci a b hab e t ht_ne_e ht_ne_a

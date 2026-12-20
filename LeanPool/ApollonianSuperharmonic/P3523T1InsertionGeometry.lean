@@ -2298,17 +2298,13 @@ private theorem pairState :
       existsThird tripleInj tripleRange mapTriple imageTriple mixedPair v vinj hinterp hnondeg
       hinit h
   induction h with
-  | zero =>
-      intro _ F hF G hG
-      exact hinit F hF G hG
+  | zero => exact fun _ F hF G hG => hinit F hF G hG
   | succ h ih =>
       intro hle F hF G hG
       have hh : h < c.steps.length := by omega
       let e := c.steps.get ⟨h, hh⟩
       rcases hstep h hh with ⟨hab, haV, hbV, hdV, hboundary, _⟩
-      have hfacesRec : c.faces (h + 1) =
-          P3523T1BoundaryFaceSplit (c.faces h) e.1 e.2.1 e.2.2 :=
-              FacialInsertionGeometry.hfacesRecAt698 r n q p s X K t h hh
+      have hfacesRec := FacialInsertionGeometry.hfacesRecAt698 r n q p s X K t h hh
       rw [hfacesRec] at hF hG
       obtain ⟨F₀, hF₀, hbranchF⟩ :=
         (split_mem_cases (c.faces h) e.1 e.2.1 e.2.2 F).mp hF
@@ -2343,37 +2339,23 @@ private theorem pairState :
               (hL : L = {e.1, e.2.1, z})
               (hR : R = {e.2.1, e.2.2, z}) := FacialInsertionGeometry.siblingsPair r n q p s X
                   K t v h hh hab z hbz u hvalue hgeo L R hL hR
-          rcases hchildrenF with hFL | hFR
-          · rcases hchildrenG with hGL | hGR
-            · subst F
-              subst G
-              simp only [Set.inter_self]
-            · subst F
-              subst G
-              rw [hleftFace, hrightFace]
-              exact siblingsPair ({e.1, e.2.1, z})
-                ({e.2.1, e.2.2, z}) rfl rfl
-          · rcases hchildrenG with hGL | hGR
-            · subst F
-              subst G
-              rw [hrightFace, hleftFace]
-              have hrev := siblingsPair
-                ({e.1, e.2.1, z}) ({e.2.1, e.2.2, z}) rfl rfl
-              simpa only [Set.inter_comm] using hrev
-            · subst F
-              subst G
-              simp only [Set.inter_self]
+          rcases hchildrenF with hFL | hFR <;> rcases hchildrenG with hGL | hGR <;>
+            subst F <;> subst G
+          · simp only [Set.inter_self]
+          · rw [hleftFace, hrightFace]
+            exact siblingsPair _ _ rfl rfl
+          · rw [hrightFace, hleftFace]
+            simpa only [Set.inter_comm] using
+              siblingsPair ({e.1, e.2.1, z}) ({e.2.1, e.2.2, z}) rfl rfl
+          · simp only [Set.inter_self]
         · have hGparent : G ∈ c.faces h := by
             exact faceMemTransport hGsame hG₀
           have hparentG := ih hleFace F₀ hF₀ G hGparent
           obtain ⟨z, haz, hbz, hFeq, hleftFace, hrightFace,
               u, hu0, hu1, hvalue, hgeo⟩ := splitFacts F₀ hF₀ hhitF
-          have hdG : e.2.1 ∉ G := by
-            intro hd
-            exact hdV (hG₀subset (hGsame ▸ hd))
-          have hnotGactual : ¬ (e.1 ∈ G ∧ e.2.2 ∈ G) := by
-            intro hit
-            exact hnotG ⟨hGsame ▸ hit.1, hGsame ▸ hit.2⟩
+          have hdG : e.2.1 ∉ G := fun hd => hdV (hG₀subset (hGsame ▸ hd))
+          have hnotGactual : ¬ (e.1 ∈ G ∧ e.2.2 ∈ G) :=
+            fun hit => hnotG ⟨hGsame ▸ hit.1, hGsame ▸ hit.2⟩
           have hmixed := mixedPair v vinj e.1 e.2.1 e.2.2 z
             hab haz hbz F₀ G hFeq hleftFace hrightFace hdG hnotGactual hparentG hgeo
           rcases hchildrenF with hFL | hFR
@@ -2383,17 +2365,13 @@ private theorem pairState :
             exact hmixed.2.1
       · rcases hbranchG with ⟨haG, hbG, hchildrenG⟩ | ⟨hnotG, hGsame⟩
         · have hhitG : e.1 ∈ G₀ ∧ e.2.2 ∈ G₀ := ⟨haG, hbG⟩
-          have hFparent : F ∈ c.faces h := by
-            exact faceMemTransport hFsame hF₀
+          have hFparent : F ∈ c.faces h := faceMemTransport hFsame hF₀
           have hparentF := ih hleFace G₀ hG₀ F hFparent
           obtain ⟨z, haz, hbz, hFeq, hleftFace, hrightFace,
               u, hu0, hu1, hvalue, hgeo⟩ := splitFacts G₀ hG₀ hhitG
-          have hdF : e.2.1 ∉ F := by
-            intro hd
-            exact hdV (hF₀subset (hFsame ▸ hd))
-          have hnotFactual : ¬ (e.1 ∈ F ∧ e.2.2 ∈ F) := by
-            intro hit
-            exact hnotF ⟨hFsame ▸ hit.1, hFsame ▸ hit.2⟩
+          have hdF : e.2.1 ∉ F := fun hd => hdV (hF₀subset (hFsame ▸ hd))
+          have hnotFactual : ¬ (e.1 ∈ F ∧ e.2.2 ∈ F) :=
+            fun hit => hnotF ⟨hFsame ▸ hit.1, hFsame ▸ hit.2⟩
           have hmixed := mixedPair v vinj e.1 e.2.1 e.2.2 z
             hab haz hbz G₀ F hFeq hleftFace hrightFace hdF hnotFactual hparentF hgeo
           rcases hchildrenG with hGL | hGR
@@ -2403,8 +2381,7 @@ private theorem pairState :
             exact hmixed.2.2.2
         · have hFparent : F ∈ c.faces h := by
             exact faceMemTransport hFsame hF₀
-          have hGparent : G ∈ c.faces h := by
-            exact faceMemTransport hGsame hG₀
+          have hGparent : G ∈ c.faces h := faceMemTransport hGsame hG₀
           exact ih hleFace F hFparent G hGparent
 
 end InsertionAssembly
@@ -2465,19 +2442,12 @@ theorem P3523T1InsertionGeometry {r n : Nat}
   rcases hTargetBoundary with ⟨hTargetInj, _, _⟩
   let c := P3523T1InsertionConstruction s t
   have hfaces0 := FacialInsertionGeometry.hfaces0 r n q p s X K t
-  have initialDet (v : Fin (n + 3) → Real × Real)
-      (old : Fin (r + 3) → Real × Real)
-      (hstart : ∀ i, v (s.start i) = old i)
-      (hcert : ∀ k, P3381T1TriangleDeterminant (old ∘ t.face k) ≠ 0)
-      (F : Finset (Fin (n + 3))) (hF : F ∈ c.faces 0)
-      (g : Fin 3 → Fin (n + 3)) (hg : Function.Injective g)
-      (hgrange : Set.range g = (F : Set (Fin (n + 3)))) := FacialInsertionGeometry.initialDet r n
-          q p s X K t det_range_transport hfaces0 v old hstart hcert F hF g hg hgrange
+  have initialDet := FacialInsertionGeometry.initialDet r n q p s X K t det_range_transport hfaces0
   have existsThird {I : Type} [DecidableEq I] {F : Finset I}
       (hcard : F.card = 3) {a b : I} (ha : a ∈ F) (hb : b ∈ F)
       (hab : a ≠ b) := FacialInsertionGeometry.existsThird (I := I) (F := F) hcard (a := a) (b :=
           b) ha hb hab
-  have hstartSource (i : Fin (r + 3)) := FacialInsertionGeometry.hstartSource r n q p s i
+  have hstartSource := FacialInsertionGeometry.hstartSource r n q p s
   have sourceInitialDet := initialDet p.vertex q.vertex hstartSource
     t.source_nondegenerate
   have targetInitialDet := initialDet (P3523T1InterpolatedTarget s t)
@@ -2504,8 +2474,7 @@ theorem P3523T1InsertionGeometry {r n : Nat}
   have sourceState := detState p.vertex sourceInterp sourceInitialDet
   have targetState := detState (P3523T1InterpolatedTarget s t)
     targetInterp targetInitialDet
-  have terminalFace (k : Fin (c.faces c.steps.length).card) :=
-      FacialInsertionGeometry.terminalFace r n q p s X K t hfaceRange k
+  have terminalFace := FacialInsertionGeometry.terminalFace r n q p s X K t hfaceRange
   let faceUnion (v : Fin (n + 3) → Real × Real)
       (faces : Finset (Finset (Fin (n + 3)))) : Set (Real × Real) :=
     ⋃ F ∈ (faces : Set (Finset (Fin (n + 3)))),
@@ -2513,21 +2482,17 @@ theorem P3523T1InsertionGeometry {r n : Nat}
   have imageUnion {α β γ : Type} [DecidableEq β]
       (s₀ : Finset α) (g₀ : α → β) (P : β → Set γ) := FacialInsertionGeometry.imageUnion (α := α)
           (β := β) (γ := γ) s₀ g₀ P
-  have imageTriple (v : Fin (n + 3) → Real × Real)
-      (a b z : Fin (n + 3)) := FacialInsertionGeometry.imageTriple n v a b z
-  have imagePair (v : Fin (n + 3) → Real × Real)
-      (a z : Fin (n + 3)) := FacialInsertionGeometry.imagePair n v a z
+  have imageTriple := FacialInsertionGeometry.imageTriple n
+  have imagePair := FacialInsertionGeometry.imagePair n
   have splitHull (v : Fin (n + 3) → Real × Real)
       (a d b z : Fin (n + 3)) (hab : a ≠ b) (haz : a ≠ z)
       (hbz : b ≠ z) (u : Real) (hu : 0 < u ∧ u < 1)
       (hvalue : v d = (1-u) • v a + u • v b)
       (hdet : P3381T1TriangleDeterminant ![v a, v b, v z] ≠ 0) :=
           FacialInsertionGeometry.splitHull n imageTriple v a d b z u hu hvalue hdet
-  have sourceStartImage (k : Fin t.count) := FacialInsertionGeometry.sourceStartImage r n q p s X
-      K t hstartSource k
-  have targetStartImage (k : Fin t.count) := FacialInsertionGeometry.targetStartImage r n q p s X
-      K t hstartTarget k
-  have startFaceSet (k : Fin t.count) := FacialInsertionGeometry.startFaceSet r n q p s X K t k
+  have sourceStartImage := FacialInsertionGeometry.sourceStartImage r n q p s X K t hstartSource
+  have targetStartImage := FacialInsertionGeometry.targetStartImage r n q p s X K t hstartTarget
+  have startFaceSet := FacialInsertionGeometry.startFaceSet r n q p s X K t
   have coverState (v : Fin (n + 3) → Real × Real)
       (hinterp : ∀ h (hh : h < c.steps.length),
         let e := c.steps.get ⟨h, hh⟩
@@ -2587,8 +2552,7 @@ theorem P3523T1InsertionGeometry {r n : Nat}
                 n q p s X K t split_mem_cases faceMemTransport hfaceShape hincidence hstep
                 existsThird tripleInj tripleRange mapTriple imageTriple mixedPair v vinj hinterp
                 hnondeg hinit
-  have enumUnion (v : Fin (n + 3) → Real × Real) := FacialInsertionGeometry.enumUnion r n q p s X
-      K t hfaceRange v
+  have enumUnion := FacialInsertionGeometry.enumUnion r n q p s X K t hfaceRange
   have hsourceCoverState :=
     coverState p.vertex sourceInterp sourceState X (FacialInsertionGeometry.sourceBase r n q p s
         X K t hfaces0 imageUnion sourceStartImage)
@@ -2613,9 +2577,7 @@ theorem P3523T1InsertionGeometry {r n : Nat}
       targetState (FacialInsertionGeometry.targetInitialPair r n q p s X K t hfaces0
           targetStartImage (FacialInsertionGeometry.targetStartCommon r n q p s X K t
           hstartTarget startFaceSet))
-  have imageRange (v : Fin (n + 3) → Real × Real)
-      (k : Fin (c.faces c.steps.length).card) := FacialInsertionGeometry.imageRangeAt1467 r n q p
-          s X K t v k
+  have imageRange := FacialInsertionGeometry.imageRangeAt1467 r n q p s X K t
   exact ⟨(FacialInsertionGeometry.hsourceDet r n q p s X K t hfaceInj sourceState terminalFace),
       (FacialInsertionGeometry.htargetDet r n q p s X K t hfaceInj targetState terminalFace),
       (FacialInsertionGeometry.hsourceCoverage r n q p s X K t enumUnion hsourceCoverState),

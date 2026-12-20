@@ -41,17 +41,17 @@ theorem P5432T1Normalization (K : DiamondParameter)
   classical
   obtain ⟨hK, hKodo, hKdom, _, _, hKval, _⟩ := DiamondTileOdometerRestriction K
   have hpos : 0 < ((DiamondRecursiveQuadruple K) 0).1 := by
-    change 0 < ((2 * K.1 * (K.1 + 1) : Nat) : Int)
-    have hk := K.2
+    change 0 < ((2 * K.val * (K.val + 1) : Nat) : Int)
+    have hk := K.property
     positivity
   obtain ⟨u, ⟨hcells, hanchor, a, b, hshift, hval⟩, _⟩ :=
-    TileOdometerTranslationUniqueness _ T (DiamondTile K.1) h hK
+    TileOdometerTranslationUniqueness _ T (DiamondTile K.val) h hK
       hpos hodo hKodo
   obtain ⟨c, hc⟩ := hext
   have obs := ProtoTileObservableExtensionality T
-    (TileTranslation (DiamondTile K.1) u) hcells hanchor
+    (TileTranslation (DiamondTile K.val) u) hcells hanchor
   obtain ⟨_, _, _, _, _, hfoot, _, hboundary, _⟩ :=
-    TileTranslationFormulas (DiamondTile K.1) u
+    TileTranslationFormulas (DiamondTile K.val) u
   have image (S : Set GaussianInt) (x : GaussianInt) :
       x ∈ GaussianTranslation u '' S ↔ x-u ∈ S := by
     constructor

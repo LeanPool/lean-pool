@@ -579,6 +579,64 @@ private theorem row8 :
 
 end OuterTouchingProof
 
+private theorem outer_layout_vectors (q r t : Fin 4 → CircleCoordinates)
+    (hq : ProperBandQuadruple q) (hr : ProperBandQuadruple r) (ht : ProperBandQuadruple t)
+    (hr0 : r 0 = q 1) (hr2 : r 2 = q 2) (hr3 : r 3 = q 3)
+    (ht0 : t 0 = q 2) (ht1 : t 1 = q 3) :
+    let I : GaussianInt := ⟨0, 1⟩
+    let a := BandVectors.1 (q 3) (q 2)
+    let b := BandVectors.1 (q 1) (q 3)
+    let c := BandVectors.1 (q 2) (q 1)
+    let u := BandVectors.1 (q 0) (q 1)
+    let v := BandVectors.1 (q 0) (q 2)
+    c = -a - b ∧ u = I * b + c ∧ v = I * c + a ∧
+      BandVectors.1 (r 2) (r 0) = c ∧ BandVectors.1 (r 0) (r 2) = I * c ∧
+      BandVectors.1 (r 0) (r 3) = b ∧ BandVectors.1 (r 3) (r 0) = -I * b ∧
+      BandVectors.1 (t 1) (t 0) = a ∧ BandVectors.1 (t 0) (t 1) = I * a := by
+  intro I a b c u v
+  obtain ⟨hsum, _, hin1, _, flipq⟩ := VectorRecursionLaws q hq.1
+  have hin2 : BandVectors.1 (q 2) (q 0) = c - I * a := by
+    simpa [a, c, I] using
+      (VectorRecursionLaws _ (SemiProperQuadruple.rotate hq.1)).2.2.1
+  have hc : c = -a - b := by
+    change a + b + c = 0 at hsum
+    calc
+      c = (a + b + c) - a - b := by ring
+      _ = -a - b := by rw [hsum]; ring
+  have hu : u = I * b + c := by
+    change BandVectors.1 (q 1) (q 0) = b - I * c at hin1
+    have h := (flipq hq 0).1
+    change u = I * BandVectors.1 (q 1) (q 0) at h
+    rw [h, hin1]
+    ext <;> simp [I]; ring
+  have hv : v = I * c + a := by
+    have h := (flipq hq 1).1
+    change v = I * BandVectors.1 (q 2) (q 0) at h
+    rw [h, hin2]
+    ext <;> simp [I]; ring
+  have flipr := (VectorRecursionLaws r hr.1).2.2.2.2 hr
+  have flipt := (VectorRecursionLaws t ht.1).2.2.2.2 ht
+  have hr20 : BandVectors.1 (r 2) (r 0) = c := by rw [hr2, hr0]
+  have hr02 : BandVectors.1 (r 0) (r 2) = I * c := by
+    have h := (flipr 1).1
+    change BandVectors.1 (r 0) (r 2) = I * BandVectors.1 (r 2) (r 0) at h
+    simpa [hr20] using h
+  have hr03 : BandVectors.1 (r 0) (r 3) = b := by rw [hr0, hr3]
+  have hr30 : BandVectors.1 (r 3) (r 0) = -I * b := by
+    have h := (flipr 2).1
+    change BandVectors.1 (r 0) (r 3) = I * BandVectors.1 (r 3) (r 0) at h
+    rw [hr03] at h
+    calc
+      _ = -I * (I * BandVectors.1 (r 3) (r 0)) := by
+        ext <;> simp [I]
+      _ = -I * b := by rw [← h]
+  have ht10 : BandVectors.1 (t 1) (t 0) = a := by rw [ht1, ht0]
+  have ht01 : BandVectors.1 (t 0) (t 1) = I * a := by
+    have h := (flipt 0).1
+    change BandVectors.1 (t 0) (t 1) = I * BandVectors.1 (t 1) (t 0) at h
+    simpa [ht10] using h
+  exact ⟨hc, hu, hv, hr20, hr02, hr03, hr30, ht10, ht01⟩
+
 theorem OuterLayoutTouching :
     ∀ (q : Fin 4 → CircleCoordinates), ∀ (r : Fin 4 → CircleCoordinates), ∀ (t : Fin 4 →
         CircleCoordinates), (ProperBandQuadruple q) → ((ProperBandQuadruple r) →
@@ -703,47 +761,9 @@ theorem OuterLayoutTouching :
     OuterTouchingAlternative B (TileTranslation D (-u - v)) (TileTranslation F (-v)) ∧
     OuterTouchingAlternative C (TileTranslation D (-u)) (TileTranslation E (-u)) ∧
     OuterTouchingAlternative C (TileTranslation D (-u)) F
-  obtain ⟨hsum, _, hin1, _, flipq⟩ := VectorRecursionLaws q hq.1
-  have hin2 : BandVectors.1 (q 2) (q 0) = c - I * a := by
-    simpa [a, c, I] using
-      (VectorRecursionLaws _ (SemiProperQuadruple.rotate hq.1)).2.2.1
-  have hc : c = -a - b := by
-    change a + b + c = 0 at hsum
-    calc
-      c = (a + b + c) - a - b := by ring
-      _ = -a - b := by rw [hsum]; ring
-  have hu : u = I * b + c := by
-    change BandVectors.1 (q 1) (q 0) = b - I * c at hin1
-    have h := (flipq hq 0).1
-    change u = I * BandVectors.1 (q 1) (q 0) at h
-    rw [h, hin1]
-    ext <;> simp [I]; ring
-  have hv : v = I * c + a := by
-    have h := (flipq hq 1).1
-    change v = I * BandVectors.1 (q 2) (q 0) at h
-    rw [h, hin2]
-    ext <;> simp [I]; ring
-  have flipr := (VectorRecursionLaws r hr.1).2.2.2.2 hr
-  have flipt := (VectorRecursionLaws t ht.1).2.2.2.2 ht
-  have hr20 : BandVectors.1 (r 2) (r 0) = c := by rw [hr2, hr0]
-  have hr02 : BandVectors.1 (r 0) (r 2) = I * c := by
-    have h := (flipr 1).1
-    change BandVectors.1 (r 0) (r 2) = I * BandVectors.1 (r 2) (r 0) at h
-    simpa [hr20] using h
-  have hr03 : BandVectors.1 (r 0) (r 3) = b := by rw [hr0, hr3]
-  have hr30 : BandVectors.1 (r 3) (r 0) = -I * b := by
-    have h := (flipr 2).1
-    change BandVectors.1 (r 0) (r 3) = I * BandVectors.1 (r 3) (r 0) at h
-    rw [hr03] at h
-    calc
-      _ = -I * (I * BandVectors.1 (r 3) (r 0)) := by
-        ext <;> simp [I]
-      _ = -I * b := by rw [← h]
-  have ht10 : BandVectors.1 (t 1) (t 0) = a := by rw [ht1, ht0]
-  have ht01 : BandVectors.1 (t 0) (t 1) = I * a := by
-    have h := (flipt 0).1
-    change BandVectors.1 (t 0) (t 1) = I * BandVectors.1 (t 1) (t 0) at h
-    simpa [ht10] using h
+  obtain ⟨hc, hu, hv, hr20, hr02, hr03, hr30, ht10, ht01⟩ :=
+    outer_layout_vectors q r t hq hr ht hr0 hr2 hr3 ht0 ht1
+  change c = -a - b at hc
   have hA : BandPrototile (r 0) A := by rw [hr0]; exact hS 0 true
   have hB : BandPrototile (r 0) B := by rw [hr0]; exact hS 0 false
   have hC : BandPrototile (r 2) C := by rw [hr2]; exact hS 1 true
@@ -757,11 +777,7 @@ theorem OuterLayoutTouching :
   have shift (T : ProtoTile) (z : GaussianInt) :
       TileCentroid (TileTranslation T z) = TileCentroid T + GaussianRealPoint z :=
     (TileTranslationFormulas T z).2.2.2.2.1
-  have retarget (K : CircleCoordinates) (X U V Y : ProtoTile)
-      (hU : BandPrototile K U) (hV : BandPrototile K V)
-      (hUV : TileCentroid U = TileCentroid V)
-      (h : TouchingTriple X U Y) : TouchingTriple X V Y := OuterTouchingProof.retarget K X U V Y
-          hU hV hUV h
+  have retarget := OuterTouchingProof.retarget
   have centerA := hcent 0 true
   have centerB := hcent 0 false
   have centerC := hcent 1 true
@@ -781,18 +797,12 @@ theorem OuterLayoutTouching :
   change TileCentroid F - x = (-1 : Real) • ((1 / 2 : Real) •
     (GaussianRealPoint c - (-(GaussianRealPoint c).2, (GaussianRealPoint c).1))) at centerF
   rw [hc] at centerE centerF
-  have hAx := congrArg Prod.fst centerA
-  have hAy := congrArg Prod.snd centerA
-  have hBx := congrArg Prod.fst centerB
-  have hBy := congrArg Prod.snd centerB
-  have hCx := congrArg Prod.fst centerC
-  have hCy := congrArg Prod.snd centerC
-  have hDx := congrArg Prod.fst centerD
-  have hDy := congrArg Prod.snd centerD
-  have hEx := congrArg Prod.fst centerE
-  have hEy := congrArg Prod.snd centerE
-  have hFx := congrArg Prod.fst centerF
-  have hFy := congrArg Prod.snd centerF
+  obtain ⟨hAx, hAy⟩ := Prod.ext_iff.mp centerA
+  obtain ⟨hBx, hBy⟩ := Prod.ext_iff.mp centerB
+  obtain ⟨hCx, hCy⟩ := Prod.ext_iff.mp centerC
+  obtain ⟨hDx, hDy⟩ := Prod.ext_iff.mp centerD
+  obtain ⟨hEx, hEy⟩ := Prod.ext_iff.mp centerE
+  obtain ⟨hFx, hFy⟩ := Prod.ext_iff.mp centerF
   simp only [Prod.fst_sub, one_div, GaussianRealPoint, Int.reduceNeg, GaussianInt.intCast_re,
       GaussianInt.intCast_im, Prod.mk_sub_mk, sub_neg_eq_add, Prod.smul_mk, smul_eq_mul,
       one_smul, Prod.snd_sub, neg_smul, Prod.neg_mk, Zsqrtd.re_sub, Zsqrtd.re_neg,
@@ -807,26 +817,24 @@ theorem OuterLayoutTouching :
     rw [shift, ← hoff]
     abel
   -- The T4 rows identify the literal second child by its centroid.
-  have row1 : TouchingTriple A (TileTranslation B v) (TileTranslation E v) :=
-      OuterTouchingProof.row1 q r hT4r x S hc hv hr03 hr30 hA hB hE shift hAx hAy hBx hBy hEx hEy
+  have row1 := OuterTouchingProof.row1 q r hT4r x S hc hv hr03 hr30 hA hB hE shift
+    hAx hAy hBx hBy hEx hEy
       literal
-  have row2 : TouchingTriple A (TileTranslation B v) F := OuterTouchingProof.row2 q r hT4r x S hc
+  have row2 := OuterTouchingProof.row2 q r hT4r x S hc
       hv hr03 hr30 hA hB hF shift hAx hAy hBx hBy hFx hFy literal
-  have row3 : TouchingTriple A (TileTranslation B (u + v))
-      (TileTranslation C (u + v)) := OuterTouchingProof.row3 q r hT4r x S hc hu hv hr20 hr02 hA
+  have row3 := OuterTouchingProof.row3 q r hT4r x S hc hu hv hr20 hr02 hA
           hB hC shift hAx hAy hBx hBy hCx hCy literal
-  have row4 : TouchingTriple A (TileTranslation B (u + v)) D := OuterTouchingProof.row4 q r hT4r
+  have row4 := OuterTouchingProof.row4 q r hT4r
       x S hc hu hv hr20 hr02 hA hB hD shift hAx hAy hBx hBy hDx hDy literal
-  have row5 : TouchingTriple A (TileTranslation C (u + v)) (TileTranslation E v) :=
-      OuterTouchingProof.row5 q r hT5r x S hc hu hv hr20 hr02 hr03 hr30 hA hC hE shift hAx hAy
+  have row5 := OuterTouchingProof.row5 q r hT5r x S hc hu hv hr20 hr02 hr03 hr30 hA hC hE shift
+    hAx hAy
       hCx hCy hEx hEy
-  have row6 : TouchingTriple B (TileTranslation D (-u - v))
-      (TileTranslation F (-v)) := OuterTouchingProof.row6 q r hT5r x S hc hu hv hr20 hr02 hr03
+  have row6 := OuterTouchingProof.row6 q r hT5r x S hc hu hv hr20 hr02 hr03
           hr30 hB hD hF shift hBx hBy hDx hDy hFx hFy
-  have row7 : TouchingTriple C (TileTranslation D (-u)) (TileTranslation E (-u)) :=
-      OuterTouchingProof.row7 q t hT4t x S hc hu ht10 ht01 hCt hDt hEt shift hCx hCy hDx hDy hEx
+  have row7 := OuterTouchingProof.row7 q t hT4t x S hc hu ht10 ht01 hCt hDt hEt shift
+    hCx hCy hDx hDy hEx
       hEy literal
-  have row8 : TouchingTriple C (TileTranslation D (-u)) F := OuterTouchingProof.row8 q t hT4t x S
+  have row8 := OuterTouchingProof.row8 q t hT4t x S
       hc hu ht10 ht01 hCt hDt hFt shift hCx hCy hDx hDy hFx hFy literal
   exact ⟨Or.inl row1, Or.inl row2, Or.inl row3, Or.inl row4,
     Or.inl row5, Or.inl row6, Or.inl row7, Or.inl row8⟩
