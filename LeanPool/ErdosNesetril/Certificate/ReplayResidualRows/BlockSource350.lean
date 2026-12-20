@@ -12959,8 +12959,7 @@ private theorem sourceBlock350Merge05Part0006 :
 private theorem sourceBlock350Merge00Part0224 :
     termSlice 448 2 (by decide) = Block350Merge00Part0224.source := by
   rw [termSlice_append 448 1 1 (by decide)]
-  simp only [List.append_assoc,
-    Block350Merge00Part0224.source,
+  simp only [Block350Merge00Part0224.source,
     BlockSource350Rows448Count001.source,
     BlockSource350Rows449Count001.source]
 

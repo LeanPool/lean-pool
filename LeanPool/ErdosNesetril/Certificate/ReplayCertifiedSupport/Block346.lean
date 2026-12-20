@@ -76,8 +76,8 @@ namespace EN.Certificate.ReplayCertifiedSupport.Block350
 open EN.Certificate.ReplayVerifiedBlock.Block350
 
 theorem canonical : ReplayCanonicalSupport terms :=
-  replayBlockTerms_canonical_upper block root flags _ keys
-    EN.Certificate.ReplaySquareRows.Block350.matrixQ_eq
+  replayBlockTerms_canonical_upper block root flags matrixAtFlags keys
+    matrixAtFlags_eq
     (fun i j h _ => keys_eq i j h)
 
 end EN.Certificate.ReplayCertifiedSupport.Block350
