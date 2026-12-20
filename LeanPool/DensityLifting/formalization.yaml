@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Failure of weak density-lifting invariance with an uncountable subgroup
+  description: Answers Problem 3.26 of Das, Ghosh, and Aziz by constructing an arithmetic sequence whose canonical
+    block sequence statistically characterizes an uncountable subset of the circle, despite failure of weak
+    density-lifting invariance. The development characterizes failure of weak density-lifting invariance by
+    growth of the block starts and constructs an injective Cantor-series map on divergent null-lift sets.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 22B05
+  - 11B05
+  - 40A05
+sources:
+- title: Weak Density-Lifting Invariance, Mesoscopic Blocks, and Uncountable Statistically Characterized Subgroups
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/das-ghosh-aziz-2501-13626-q326/blob/0cb712a6b386d5cb1a8cdd29a1b706413676c2e7/RESEARCH_NOTE.pdf
+  location: Theorems 1 and 2, restricted to the characterizations, injection and uncountability proved in Lean.
+- title: Statistically characterized subgroups related to some non-arithmetic sequence of integers II
+  relationship: background
+  id: https://arxiv.org/abs/2501.13626v2
+  location: Section 3, Problem 3.26
+related_formalizations:
+- name: linh-math-proofs/das-ghosh-aziz-2501-13626-q326
+  id: https://github.com/linh-math-proofs/das-ghosh-aziz-2501-13626-q326/tree/0cb712a6b386d5cb1a8cdd29a1b706413676c2e7
+  relationship: adapts
+  note: The source revision was registered as PALOMAR-2026-12-19-000221.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DasGhoshAziz2501Q326.exists_not_weaklyDLI_uncountable
+  - declaration: DasGhoshAziz2501Q326.not_mainStatement
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini
+    - Claude
+  notes: The upstream manifest credits language models with most of the Lean formalization.
+review:
+  status: registered upstream
+  notes: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000221&version=1
