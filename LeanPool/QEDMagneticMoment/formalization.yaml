@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: One- and two-loop electron magnetic moment in perturbative QED
+  description: Formalizes the one- and two-loop Pauli form-factor limits for the electron
+    in an on-shell perturbative QED model. The development derives the Schwinger and
+    Petermann–Sommerfield coefficients and includes the heavier-lepton corrections
+    and their certified numerical bounds.
+  authors:
+  - Scott Armstrong
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81V10
+  - 81T18
+  - 81T15
+sources:
+- title: On Quantum-Electrodynamics and the Magnetic Moment of the Electron
+  authors:
+  - Julian Schwinger
+  id: https://doi.org/10.1103/PhysRev.73.416
+  relationship: formalizes
+- title: Fourth order magnetic moment of the electron
+  authors:
+  - André Petermann
+  id: https://doi.org/10.5169/seals-112823
+  relationship: formalizes
+- title: The magnetic moment of the electron
+  authors:
+  - Charles M. Sommerfield
+  id: https://doi.org/10.1016/0003-4916(58)90003-4
+  relationship: formalizes
+- title: Precise mass-dependent QED contributions to leptonic g-2 at order alpha^2
+    and alpha^3
+  authors:
+  - Massimo Passera
+  id: https://arxiv.org/abs/hep-ph/0606174
+  relationship: formalizes
+  note: Equations (3)–(6) of arXiv v4 give the order-alpha² coefficient and heavy-lepton
+    contributions. The Lean enclosures use explicit mass-ratio intervals.
+related_formalizations:
+- name: QED-dev
+  id: https://github.com/scottnarmstrong/QED-dev/tree/9a2ed7bcba779a9e8e3167b6f3a1da47db9c31e7
+  relationship: adapts
+  note: Completed one- and two-loop scope, through the graded LSZ result.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: QED.WickModel.lszAmplitude_pauli_landeFactor_limit
+  - declaration: QED.TwoLoop.isFormFactorPair_vertexOrderFive_pauli_limit
+  - declaration: QED.TwoLoop.jointEnergyFirstIntegrable_vertexOrderFive
+  - declaration: QED.Lepton.isFormFactorPair_vertexOrderFive_lepton_pauli_limit
+  - declaration: QED.Graded.isSpinFormFactorPair_lszFive_lepton_pauli_limit
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated. Scott Armstrong
+    specified the models and theorem statements, directed AI proof development, and
+    reviewed the frozen statements.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
