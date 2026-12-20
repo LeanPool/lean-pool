@@ -20,7 +20,7 @@ elementary fact that it sends the standard basis vector `|j⟩ = EuclideanSpace.
 
 ## Main statements
 
-* `Matrix.toEuclideanCLM_apply_single` : `toEuclideanCLM M |j⟩ = ∑ₖ Mₖⱼ |k⟩`.
+* `Matrix.toEuclideanCLM_apply_single_eq_sum` : `toEuclideanCLM M |j⟩ = ∑ₖ Mₖⱼ |k⟩`.
 -/
 
 @[expose] public section
@@ -33,7 +33,7 @@ variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n] [DecidableEq n]
 `Matrix.toEuclideanCLM M` sends `|j⟩ = EuclideanSpace.single j 1` to the `j`-th column of `M`,
 `∑ₖ Mₖⱼ |k⟩`. The `m`-th coordinate of the left side is the matrix-vector product
 `(M *ᵥ eⱼ) m = Mₘⱼ` (`Matrix.ofLp_toEuclideanCLM`, `Pi.single_apply`), matching the right side. -/
-theorem toEuclideanCLM_apply_single (M : Matrix n n 𝕜) (j : n) :
+theorem toEuclideanCLM_apply_single_eq_sum (M : Matrix n n 𝕜) (j : n) :
     Matrix.toEuclideanCLM (𝕜 := 𝕜) (n := n) M (EuclideanSpace.single j (1 : 𝕜))
       = ∑ k : n, (M k j) • EuclideanSpace.single k (1 : 𝕜) := by
   ext m

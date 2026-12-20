@@ -523,7 +523,7 @@ private theorem isAchievableRate_le [Nonempty ι] {q : ι → κ → ℝ} (hN : 
     rw [Nat.lt_ceil]
     push_cast
     have e1 : Real.exp ((n : ℝ) * Real.log (Fintype.card ι)) = ((Fintype.card ι : ℝ)) ^ n := by
-      rw [Real.exp_nat_mul, Real.exp_log hcardpos]
+      rw [Real.exp_natCast_mul, Real.exp_log hcardpos]
     rw [← e1]
     refine Real.exp_lt_exp.mpr ?_
     have hpos_n : (0 : ℝ) < (n : ℝ) := by exact_mod_cast Nat.lt_of_lt_of_le Nat.zero_lt_one hn

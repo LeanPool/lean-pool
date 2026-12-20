@@ -69,7 +69,7 @@ theorem exists_isSelfAdjoint_exp_smul_I_eq_of_mem_unitary
   -- `expUnitary_argSelfAdjoint` is replaced by the continuity that finiteness supplies.
   have hrec := expUnitary_argSelfAdjoint_of_continuousOn_arg (u := u) (hfin.continuousOn _)
   refine ⟨(Unitary.argSelfAdjoint u : E →L[ℂ] E),
-    selfAdjoint.mem_iff.mp (Unitary.argSelfAdjoint u).2, ?_⟩
+    selfAdjoint.mem_iff.mp (Unitary.argSelfAdjoint u).property, ?_⟩
   rw [← selfAdjoint.expUnitary_coe, hrec]
 
 /-- **Every unitary endomorphism of a finite-dimensional complex Hilbert space is `exp (-i • A)`
@@ -100,7 +100,7 @@ theorem exists_isSelfAdjoint_spectrum_Icc_exp_neg_smul_I_eq_of_mem_unitary
       NormedSpace.exp (-Complex.I • A) = U := by
   classical
   set u : unitary (E →L[ℂ] E) := ⟨U, hU⟩ with hu
-  have : IsStarNormal (u : E →L[ℂ] E) := isStarNormal_of_mem_unitary u.2
+  have : IsStarNormal (u : E →L[ℂ] E) := isStarNormal_of_mem_unitary u.property
   -- The `[0, 2π)`-branch of `i log`: `β z` is the argument in `[0, 2π)` with `exp (-i β z) = z`.
   set β : ℂ → ℂ := fun z => ((if z.arg ≤ 0 then -z.arg else 2 * Real.pi - z.arg : ℝ) : ℂ) with hβ
   have hfin : (spectrum ℂ (u : E →L[ℂ] E)).Finite := by
@@ -126,7 +126,7 @@ theorem exists_isSelfAdjoint_spectrum_Icc_exp_neg_smul_I_eq_of_mem_unitary
       ← cfc_comp' Complex.exp (fun z => -Complex.I • β z) (u : E →L[ℂ] E)]
     conv_rhs => rw [← cfc_id' ℂ (u : E →L[ℂ] E)]
     refine cfc_congr fun z hz => ?_
-    have hz1 : ‖z‖ = 1 := spectrum.norm_eq_one_of_unitary u.2 hz
+    have hz1 : ‖z‖ = 1 := spectrum.norm_eq_one_of_unitary u.property hz
     have hrec := Complex.norm_mul_exp_arg_mul_I z
     rw [hz1] at hrec
     simp only [hβ]

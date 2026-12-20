@@ -180,7 +180,7 @@ theorem seqCtrlPow_hasEigenstate_qtowerPlusKet (U : Evolution S) (θ : ℝ) (u :
       Evolution.HasEigenstate.pow h (2 ^ t)
     have hexp : (Complex.exp ((θ : ℂ) * Complex.I)) ^ 2 ^ t
         = Complex.exp (((((2 : ℝ) ^ t * θ) : ℝ) : ℂ) * Complex.I) := by
-      rw [← Complex.exp_nat_mul]
+      rw [← Complex.exp_natCast_mul]
       congr 1
       push_cast
       ring

@@ -64,7 +64,7 @@ noncomputable def skewAdjoint.negIEquiv (A : Type*) [AddCommGroup A] [Module ℂ
       exact SetLike.coe_eq_coe.mp h1,
      fun s => by
       have hmem : Complex.I • (↑s : A) ∈ skewAdjoint A := by
-        rw [skewAdjoint.mem_iff, star_smul, selfAdjoint.mem_iff.mp s.2]
+        rw [skewAdjoint.mem_iff, star_smul, selfAdjoint.mem_iff.mp s.property]
         simp [Complex.conj_I]
       exact ⟨⟨Complex.I • (↑s : A), hmem⟩, by
         rw [← SetLike.coe_eq_coe, skewAdjoint.negISMul_apply_coe, smul_smul]

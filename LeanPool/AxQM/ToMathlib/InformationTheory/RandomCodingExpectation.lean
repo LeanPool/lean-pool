@@ -148,7 +148,7 @@ theorem sum_pi_weight_mul_apply₂ (W : β → ℝ) (hW : ∑ b, W b = 1) (g : �
             · rw [Finset.prod_subtype (univ.erase j') (p := fun x => x ≠ j')
                   (fun x => by simp [Finset.mem_erase])
                   (fun M => W ((Equiv.funSplitAt j' β).symm (v', u) M))]
-              exact Finset.prod_congr rfl fun M _ => by rw [hsymm, dite_eq_right M.2]
+              exact Finset.prod_congr rfl fun M _ => by rw [hsymm, dite_eq_right M.property]
           rw [hprod, hsymm, hsymm, dite_eq_right hjj', dite_eq_left rfl]
       _ = W v' * ∑ u : {M // M ≠ j'} → β, (∏ M : {M // M ≠ j'}, W (u M)) * g (u ⟨j, hjj'⟩) v' := by
           rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun u _ => by ring

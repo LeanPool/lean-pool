@@ -168,7 +168,7 @@ theorem exists_reduced_weights_le_finrank [Module.Finite ℝ V] (φ : V →ₗ[�
       -- extend the dependence by zero outside the support
       set c : ι → ℝ := fun i => if h : i ∈ s then g ⟨i, h⟩ else 0 with hc
       have hgc : ∀ i : s, g i • v ↑i = c ↑i • v ↑i := fun i => by
-        simp only [hc, dite_eq_left i.2, Subtype.coe_eta]
+        simp only [hc, dite_eq_left i.property, Subtype.coe_eta]
       have hcsupp : ∀ i, c i ≠ 0 → w i ≠ 0 := by
         intro i hci hwi
         have hins : i ∉ s := by
@@ -187,7 +187,7 @@ theorem exists_reduced_weights_le_finrank [Module.Finite ℝ V] (φ : V →ₗ[�
           exact Finset.sum_congr rfl fun i _ => by rw [map_smul, hv i, smul_eq_mul, mul_one]
         rw [key, hcv, map_zero]
       have hcne : ∃ i, c i ≠ 0 :=
-        ⟨↑i₀, by simp only [hc, dite_eq_left i₀.2, Subtype.coe_eta]; exact hgi₀⟩
+        ⟨↑i₀, by simp only [hc, dite_eq_left i₀.property, Subtype.coe_eta]; exact hgi₀⟩
       -- from `∑ c = 0` and `c ≠ 0`, coefficients of both signs occur
       have hcneg : ∃ i, c i < 0 := by
         by_contra h; rw [not_exists] at h

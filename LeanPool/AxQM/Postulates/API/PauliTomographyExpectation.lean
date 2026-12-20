@@ -42,7 +42,7 @@ states, observables and expectation values while being proved by the matrix math
 * **Bridge mechanism.** `Matrix.toEuclideanCLM : Matrix (Fin (2ⁿ)) (Fin (2ⁿ)) ℂ ≃⋆ₐ[ℂ] …` is the
   `⋆`-algebra isomorphism identifying matrices with operators in the computational basis (the same
   one `pauliStringHamiltonian` is built from). Under it, operator composition is matrix product
-  (`map_mul`), the operator trace is the matrix trace (`Matrix.trace_toEuclideanCLM`), and the
+  (`map_mul`), the operator trace is the matrix trace (`Matrix.axqm_trace_toEuclideanCLM`), and the
   adjoint is conjugate transpose (`map_star`), so `State.expectation = Re Tr(ρ A)` is
   matrix pairing `Re tr(P_g ρ)`. The register indexing `Fin (2ⁿ)` is reindexed to bit strings
   `Fin n → Fin 2` (the index type of `Concrete.pauliString`) via `finFunctionFinEquiv`, matching the
@@ -97,7 +97,7 @@ theorem State.trace_pauliMatrix (ρ : State (qudit (2 ^ n))) : ρ.pauliMatrix.tr
   -- `(qudit _).space` instances and `toEuclideanCLM.symm`'s bare `EuclideanSpace` ones diverge
   -- under `rw`'s syntactic matching even though defeq; `erw` bridges it.
   erw [State.pauliMatrix, trace_submatrix_finFunctionFinEquiv,
-    ← Matrix.trace_toEuclideanCLM, StarAlgEquiv.apply_symm_apply]
+    ← Matrix.axqm_trace_toEuclideanCLM, StarAlgEquiv.apply_symm_apply]
   exact ρ.trace_op_eq_one
 
 /-- **The (7.168) tomography bridge.** The postulate expectation value of the Pauli-string
@@ -124,7 +124,7 @@ theorem State.expectation_pauliStringHamiltonian (ρ : State (qudit (2 ^ n)))
       rw [pauliStringHamiltonian_op, Complex.ofReal_one, one_smul, hρop, map_mul]
       rfl
     rw [hopcomp]
-    exact Matrix.trace_toEuclideanCLM _
+    exact Matrix.axqm_trace_toEuclideanCLM _
   -- `(pauliStringStd g).submatrix e e = pauliString g` (the reindexings cancel).
   have hpss : (Concrete.pauliStringStd g).submatrix finFunctionFinEquiv finFunctionFinEquiv
       = Concrete.pauliString g := by

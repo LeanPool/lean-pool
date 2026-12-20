@@ -47,7 +47,7 @@ For the `z`- and `x`-axis reachable rotations (the generators of `Concrete.reach
 * `rotZGate_evolvePure_qubitBasis_sum` / `rotXGate_evolvePure_qubitBasis_sum` — the **single-qubit
   companions**: the one-qubit gate `rotZGate θ` (resp. `rotXGate θ`) acts on a basis state `|z⟩` as
   its rotation-matrix column, `rotZGate θ |z⟩ = ∑_w (rotZ θ) w z · |w⟩`. The `d = 2` case of the
-  column action `Matrix.toEuclideanCLM_apply_single`, read through `rotZGate_op` (resp.
+  column action `Matrix.toEuclideanCLM_apply_single_eq_sum`, read through `rotZGate_op` (resp.
   `rotXGate_op`). These are the single-wire factors the tower re-expression matches the register
   superposition against.
 
@@ -103,7 +103,7 @@ theorem rotXWireEvolution_evolvePure_quditBasis (n : ℕ) (t : Fin n) (θ : ℝ)
 
 /-- **The qubit `z`-rotation acts as its matrix column.** On a computational-basis state `|z⟩` the
 one-qubit gate `rotZGate θ` produces the superposition `∑_w (rotZ θ) w z · |w⟩`. The `d = 2` case of
-the column action `Matrix.toEuclideanCLM_apply_single`, read through `rotZGate_op` and
+the column action `Matrix.toEuclideanCLM_apply_single_eq_sum`, read through `rotZGate_op` and
 `qubitBasis_vec`. The single-wire factor the tower re-expression of the wire `z`-rotation
 (`AxQM/Core/FourGateReachableWireTower.lean`) matches the register superposition
 `rotZWireEvolution_evolvePure_quditBasis` against. -/
@@ -111,7 +111,8 @@ theorem rotZGate_evolvePure_qubitBasis_sum (θ : ℝ) (z : Fin 2) :
     ((rotZGate θ).evolvePure (qubitBasis z)).vec
       = ∑ w : Fin 2, rotZ θ w z • (qubitBasis w).vec := by
   rw [Evolution.evolvePure_vec, rotZGate_op, qubitBasis_vec]
-  refine (Matrix.toEuclideanCLM_apply_single (rotZ θ) z).trans (Finset.sum_congr rfl fun w _ => ?_)
+  refine (Matrix.toEuclideanCLM_apply_single_eq_sum (rotZ θ) z).trans
+    (Finset.sum_congr rfl fun w _ => ?_)
   exact congrArg (rotZ θ w z • ·) (qubitBasis_vec w).symm
 
 /-- **The qubit `x`-rotation acts as its matrix column.** On `|z⟩` the one-qubit gate `rotXGate θ`
@@ -121,7 +122,8 @@ theorem rotXGate_evolvePure_qubitBasis_sum (θ : ℝ) (z : Fin 2) :
     ((rotXGate θ).evolvePure (qubitBasis z)).vec
       = ∑ w : Fin 2, rotX θ w z • (qubitBasis w).vec := by
   rw [Evolution.evolvePure_vec, rotXGate_op, qubitBasis_vec]
-  refine (Matrix.toEuclideanCLM_apply_single (rotX θ) z).trans (Finset.sum_congr rfl fun w _ => ?_)
+  refine (Matrix.toEuclideanCLM_apply_single_eq_sum (rotX θ) z).trans
+    (Finset.sum_congr rfl fun w _ => ?_)
   exact congrArg (rotX θ w z • ·) (qubitBasis_vec w).symm
 
 end

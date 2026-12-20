@@ -49,7 +49,7 @@ round-trip `F⁻¹(F|ψ⟩) = |ψ⟩` are the statements of Nielsen & Chuang Exe
   star-preserving; the operator adjoint (`star`) of `toEuclideanCLM (qftMatrix d)` is therefore
   `toEuclideanCLM` of the matrix `star`, i.e. the conjugate transpose `(qftMatrix d)ᴴ`. No
   entrywise re-derivation of the inverse matrix is needed. The action is then the `j`-th column of
-  `(qftMatrix d)ᴴ` (`Matrix.toEuclideanCLM_apply_single`), whose entry
+  `(qftMatrix d)ᴴ` (`Matrix.toEuclideanCLM_apply_single_eq_sum`), whose entry
   `((qftMatrix d)ᴴ)ⱼₖ = conj((qftMatrix d)ₖⱼ) = (1/√d)·e^{−2πijk/d}` is the forward entry
   conjugated.
 * **General `d`.** As with the forward transform, everything holds for every dimension `d ≥ 1`.
@@ -91,13 +91,13 @@ theorem qftInverseEvolution_op_eq (d : ℕ) [NeZero d] :
 
 /-- **Action of the inverse QFT on a computational-basis state, compact form:**
 `F⁻¹|k⟩ = ∑ⱼ (Fᴴ)ⱼₖ |j⟩`, the `k`-th column of the conjugate-transpose matrix `(qftMatrix d)ᴴ`.
-The `(quditBasis _).vec`-phrased instance of `Matrix.toEuclideanCLM_apply_single` at the matrix
-`(qftMatrix d)ᴴ` (whose associated operator is `F†` by `qftInverseEvolution_op_eq`). -/
+The `(quditBasis _).vec`-phrased instance of `Matrix.toEuclideanCLM_apply_single_eq_sum` at the
+matrix `(qftMatrix d)ᴴ` (whose associated operator is `F†` by `qftInverseEvolution_op_eq`). -/
 theorem qftInverseEvolution_op_apply_quditBasis_matrix (d : ℕ) [NeZero d] (k : Fin d) :
     (qftInverseEvolution d).op (quditBasis k).vec
       = ∑ j : Fin d, ((qftMatrix d)ᴴ j k) • (quditBasis j).vec := by
   rw [qftInverseEvolution_op_eq]
-  exact Matrix.toEuclideanCLM_apply_single (qftMatrix d)ᴴ k
+  exact Matrix.toEuclideanCLM_apply_single_eq_sum (qftMatrix d)ᴴ k
 
 /-- **Action of the inverse QFT on a computational-basis state** (Nielsen & Chuang Exercise 5.5, the
 inverse of eq. 5.2): `F⁻¹|k⟩ = ∑ⱼ (1/√d)·e^{−2πijk/d} |j⟩`. Each amplitude is the forward QFT

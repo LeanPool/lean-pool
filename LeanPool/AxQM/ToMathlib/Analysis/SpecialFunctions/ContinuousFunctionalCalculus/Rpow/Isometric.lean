@@ -30,7 +30,7 @@ namespace CFC
 section unital
 
 variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A]
-  [PartialOrder A] [StarOrderedRing A] [NonnegSpectrumClass ℝ A]
+  [PartialOrder A] [StarOrderedRing A]
   [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 open scoped ContinuousFunctionalCalculus in
@@ -45,8 +45,8 @@ lemma continuousAt_const_rpow {a : A} (ha : IsStrictlyPositive a) {y₀ : ℝ} :
       (Or.inl fun hz0 ↦ h0 (hz0 ▸ hz))).continuousWithinAt)
   rw [tendstoUniformlyOn_iff_restrict]
   exact Continuous.tendstoUniformly _ (continuous_iff_continuousAt.mpr fun ⟨_, z⟩ ↦
-    Filter.Tendsto.nnrpow (continuous_subtype_val.comp continuous_snd).continuousAt
-      continuous_fst.continuousAt (Or.inl fun heq ↦ h0 (heq ▸ z.2))) y₀
+    Filter.Tendsto.nnrpow (continuous_subtypeVal.comp continuous_snd).continuousAt
+      continuous_fst.continuousAt (Or.inl fun heq ↦ h0 (heq ▸ z.property))) y₀
 
 /-- For a strictly positive element of a unital C⋆-algebra, the operator power `a ^ y` is
 continuous in the real exponent `y`. This is the companion to `continuousOn_rpow`, which varies

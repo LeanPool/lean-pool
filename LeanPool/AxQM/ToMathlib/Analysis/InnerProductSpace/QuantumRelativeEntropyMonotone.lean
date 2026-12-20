@@ -172,7 +172,7 @@ theorem quantumRelativeEntropy_partialTraceRight_le_of_isStrictlyPositive
     intro τ
     rw [← b.sum_conjStarAlgEquiv_congrIsometry_depolarizingUnitary τ]
     refine Finset.sum_congr rfl fun p _ => ?_
-    rw [hw, ← Complex.coe_smul]
+    erw [hw, ← Complex.coe_smul]
     congr 1
     push_cast
     ring
@@ -181,7 +181,7 @@ theorem quantumRelativeEntropy_partialTraceRight_le_of_isStrictlyPositive
     (Finset.univ : Finset ((ι → Bool) × Equiv.Perm ι))
     (fun p => TensorProduct.congrIsometry (.refl ℂ E) (b.depolarizingUnitary p))
     hρs hσs hw0 hwsum
-  simp only [hbridge] at hDPI
+  erw [hbridge ρ, hbridge σ] at hDPI
   -- The maximally mixed factor `I_F/d` and the reduced operators are strictly positive.
   set M : F →L[ℂ] F := (Fintype.card ι : ℂ)⁻¹ • 1 with hM
   have hcard : (Module.finrank ℂ F : ℂ) = (Fintype.card ι : ℂ) := by
@@ -201,7 +201,7 @@ theorem quantumRelativeEntropy_partialTraceRight_le_of_isStrictlyPositive
       (by rw [hA₂, LinearMap.coe_toContinuousLinearMap])
   -- Cancel the common maximally mixed factor `I_F/d` (no normalization of the reduced operators
   -- needed): `D(A₁ ⊗ M ‖ A₂ ⊗ M) = D(A₁ ‖ A₂)`.
-  rw [quantumRelativeEntropy_mapL_right_eq hA₁s hA₂s hMd hMs] at hDPI
+  erw [quantumRelativeEntropy_mapL_right_eq hA₁s hA₂s hMd hMs] at hDPI
   exact hDPI
 
 /-- **Monotonicity of the quantum relative entropy under the right partial trace** (Nielsen &

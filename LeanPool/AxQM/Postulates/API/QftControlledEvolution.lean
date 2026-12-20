@@ -87,7 +87,7 @@ when the control bit `f c` is `1` it multiplies by the `Rₖ` diagonal entry `[1
 Read off from `mcCtrlSingleQubit_diagonal` — the `Rₖ` block is `Matrix.diagonal ![1, e^{2πi/2ᵏ}]`
 (`qftRk_eq_diagonal`), so the gate is `Matrix.diagonal` with entry
 `if ∀ k ∈ {c}, f k = 1 then [1, e^{2πi/2ᵏ}]_{f t} else 1` at index `|ff f⟩` — through the column
-action `Matrix.toEuclideanCLM_apply_single` and the singleton control condition
+action `Matrix.toEuclideanCLM_apply_single_eq_sum` and the singleton control condition
 `∀ k ∈ {c}, f k = 1 ↔ f c = 1` (`Finset.forall_mem_singleton`). This is the register-side action the
 tower re-expression reads through the register bridge `quditPowTower`; the two-wire structure
 survives on the tower as `Evolution.qtowerCtrlWire`. -/
@@ -101,7 +101,7 @@ theorem qftControlledEvolution_evolvePure_quditBasis (n : ℕ) (t c : Fin n) (hn
   rw [Evolution.evolvePure_vec]
   simp only [qftControlledEvolution, quditGate_op, quditBasis_vec]
   rw [qftRk_eq_diagonal, mcCtrlSingleQubit_diagonal finFunctionFinEquiv hts]
-  refine (Matrix.toEuclideanCLM_apply_single _ (finFunctionFinEquiv f)).trans ?_
+  refine (Matrix.toEuclideanCLM_apply_single_eq_sum _ (finFunctionFinEquiv f)).trans ?_
   rw [Finset.sum_eq_single (finFunctionFinEquiv f)
       (fun j _ hj => by rw [Matrix.diagonal_apply_ne _ hj, zero_smul])
       (fun h => absurd (Finset.mem_univ _) h),

@@ -106,19 +106,21 @@ theorem krausGram_isHermitian (b : OrthonormalBasis ιb ℂ H) (E : ι → H →
     (krausGram b E).IsHermitian :=
   Matrix.isHermitian_gram ℂ _
 
+omit [Fintype ι] in
 /-- **The rank of the operation-element Gram matrix is at most `dim G · dim H`.** The Choi vectors
 `vec Eⱼ` live in `G ⊗ H`, of dimension `dim G · dim H`, so the Gram matrix has rank at most that
 (`Matrix.rank_gram_le`, `Module.finrank_tensorProduct`). -/
-theorem krausGram_rank_le (b : OrthonormalBasis ιb ℂ H) (E : ι → H →L[ℂ] G) :
+theorem krausGram_rank_le [Finite ι] (b : OrthonormalBasis ιb ℂ H) (E : ι → H →L[ℂ] G) :
     (krausGram b E).rank ≤ Module.finrank ℂ G * Module.finrank ℂ H := by
   rw [krausGram, ← Module.finrank_tensorProduct, ← Matrix.eRank_toNat_eq_rank]
   exact Matrix.rank_gram_le _
 
+omit [Fintype ι] in
 /-- **The rank of the operation-element Gram matrix on a `d`-dimensional system is at most `d²`**
 (Nielsen & Chuang, Exercise 8.10). For operation elements `E : ι → (H →L[ℂ] H)` with input and
 output space both `H`, `rank W ≤ (dim H)²` — the bound that, after diagonalizing `W`, yields the
 `≤ d²` operation elements of Theorem 8.3. -/
-theorem krausGram_rank_le_sq (b : OrthonormalBasis ιb ℂ H) (E : ι → H →L[ℂ] H) :
+theorem krausGram_rank_le_sq [Finite ι] (b : OrthonormalBasis ιb ℂ H) (E : ι → H →L[ℂ] H) :
     (krausGram b E).rank ≤ Module.finrank ℂ H ^ 2 := by
   rw [pow_two]
   exact krausGram_rank_le b E

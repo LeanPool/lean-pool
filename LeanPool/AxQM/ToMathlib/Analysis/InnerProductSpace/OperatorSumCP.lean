@@ -147,7 +147,7 @@ theorem superopAmpliationₗ_map (R : Type*) [NormedAddCommGroup R] [InnerProduc
     superopAmpliationₗ R Φ (TensorProduct.map B M) = TensorProduct.map B (Φ M) := by
   have hrw : TensorProduct.map B M = homTensorHomEquiv 𝕜 R H R H (B ⊗ₜ[𝕜] M) := by
     rw [homTensorHomEquiv_apply, TensorProduct.homTensorHomMap_apply]
-  simp only [superopAmpliationₗ, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [superopAmpliationₗ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [hrw, (homTensorHomEquiv 𝕜 R H R H).symm_apply_apply, LinearMap.lTensor_tmul,
     homTensorHomEquiv_apply, TensorProduct.homTensorHomMap_apply]
 
