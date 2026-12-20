@@ -5,6 +5,7 @@ Authors: Abhishek Methuku
 -/
 /- Modified by Lean Pool contributors for the pinned Lean and Mathlib versions. -/
 module
+meta import LeanPool.ErdosNesetril.Replay.KernelRfl
 public import LeanPool.ErdosNesetril.Certificate.ReplayResidualRows.AssemblyComposedWindow
 public import LeanPool.ErdosNesetril.Certificate.ReplayResidualRows.AssemblyComposedAtoms
 public import LeanPool.ErdosNesetril.Certificate.ReplayResidualRows.DegreeWindow10Part0000
@@ -17,6 +18,22 @@ public import LeanPool.ErdosNesetril.Certificate.ReplayResidualRows.DegreeWindow
 section
 section
 namespace EN.Certificate.ReplayResidualRows.AssemblyComposedFrontier
+
+private theorem windowEntriesPage (pageIndex count : ℕ) (page : Array ReplayTerms)
+    (selected : AssemblyComposedAtoms.pages[pageIndex]? = some page)
+    (size : page.size = count) (limit : count ≤ 32) :
+    AssemblyComposedWindow.windowEntries AssemblyComposedAtoms.atom
+      (pageIndex * 32) count = page.toList := by
+  subst count
+  apply List.ext_getElem
+  · simp only [AssemblyComposedWindow.windowEntries, List.length_ofFn, Array.length_toList]
+  · intro i _ hRight
+    have index : i < page.size := by simpa only [Array.length_toList] using hRight
+    have quotient : (pageIndex * 32 + i) / 32 = pageIndex := by omega
+    have remainder : (pageIndex * 32 + i) % 32 = i := by omega
+    simp only [AssemblyComposedWindow.windowEntries, List.getElem_ofFn,
+      AssemblyComposedAtoms.atom, quotient, remainder, selected, Option.getD_some,
+      Array.getElem?_eq_getElem index, Array.getElem_toList]
 
 
 theorem eqMerge04Part0000 : EN.Certificate.ReplayResidualRows.Merge04Part0000.source =
@@ -3486,7 +3503,9 @@ theorem eqMerge04Part0047 : EN.Certificate.ReplayResidualRows.Merge04Part0047.so
       EN.Certificate.ReplayResidualRows.BlockSource111Upper.source,
       EN.Certificate.ReplayResidualRows.BlockSource112.source,
       EN.Certificate.ReplayResidualRows.BlockSource113.source,
-      EN.Certificate.ReplayResidualRows.BlockSource114.source] := rfl
+      EN.Certificate.ReplayResidualRows.BlockSource114.source] :=
+    windowEntriesPage 47 32 AssemblyComposedAtoms.page047
+      (by checked_rfl) (by checked_rfl) (by decide)
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [List.flatten_cons, List.flatten_nil,
@@ -4216,7 +4235,9 @@ theorem eqMerge04Part0057 : EN.Certificate.ReplayResidualRows.Merge04Part0057.so
       EN.Certificate.ReplayResidualRows.BlockSource310Rows040Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource310Rows048Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource310Rows056Count008.source,
-      EN.Certificate.ReplayResidualRows.BlockSource310Rows064Count008.source] := rfl
+      EN.Certificate.ReplayResidualRows.BlockSource310Rows064Count008.source] :=
+    windowEntriesPage 57 32 AssemblyComposedAtoms.page057
+      (by checked_rfl) (by checked_rfl) (by decide)
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [List.flatten_cons, List.flatten_nil,
@@ -4289,7 +4310,9 @@ theorem eqMerge04Part0058 : EN.Certificate.ReplayResidualRows.Merge04Part0058.so
       EN.Certificate.ReplayResidualRows.BlockSource321.source,
       EN.Certificate.ReplayResidualRows.BlockSource322Rows000Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource322Rows008Count005.source,
-      EN.Certificate.ReplayResidualRows.BlockSource323Rows000Count008.source] := rfl
+      EN.Certificate.ReplayResidualRows.BlockSource323Rows000Count008.source] :=
+    windowEntriesPage 58 32 AssemblyComposedAtoms.page058
+      (by checked_rfl) (by checked_rfl) (by decide)
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [List.flatten_cons, List.flatten_nil,
@@ -4362,7 +4385,9 @@ theorem eqMerge04Part0059 : EN.Certificate.ReplayResidualRows.Merge04Part0059.so
       EN.Certificate.ReplayResidualRows.BlockSource327Rows032Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource327Rows040Count008.source,
       EN.Certificate.ReplayResidualRows.BlockSource327Rows048Count008.source,
-      EN.Certificate.ReplayResidualRows.BlockSource327Rows056Count008.source] := rfl
+      EN.Certificate.ReplayResidualRows.BlockSource327Rows056Count008.source] :=
+    windowEntriesPage 59 32 AssemblyComposedAtoms.page059
+      (by checked_rfl) (by checked_rfl) (by decide)
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [List.flatten_cons, List.flatten_nil,
@@ -4435,7 +4460,9 @@ theorem eqMerge04Part0060 : EN.Certificate.ReplayResidualRows.Merge04Part0060.so
       EN.Certificate.ReplayResidualRows.BlockSource343.source,
       EN.Certificate.ReplayResidualRows.BlockSource344.source,
       EN.Certificate.ReplayResidualRows.BlockSource345.source,
-      EN.Certificate.ReplayResidualRows.BlockSource346Upper.source] := rfl
+      EN.Certificate.ReplayResidualRows.BlockSource346Upper.source] :=
+    windowEntriesPage 60 32 AssemblyComposedAtoms.page060
+      (by checked_rfl) (by checked_rfl) (by decide)
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [List.flatten_cons, List.flatten_nil,
@@ -4480,7 +4507,9 @@ theorem eqMerge01Part0488 : EN.Certificate.ReplayResidualRows.Merge01Part0488.so
       EN.Certificate.ReplayResidualRows.BlockSource347.source,
       EN.Certificate.ReplayResidualRows.BlockSource348.source,
       EN.Certificate.ReplayResidualRows.BlockSource349.source,
-      EN.Certificate.ReplayResidualRows.BlockSource350.source] := rfl
+      EN.Certificate.ReplayResidualRows.BlockSource350.source] :=
+    windowEntriesPage 61 4 AssemblyComposedAtoms.page061
+      (by checked_rfl) (by checked_rfl) (by decide)
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [List.flatten_cons, List.flatten_nil,
