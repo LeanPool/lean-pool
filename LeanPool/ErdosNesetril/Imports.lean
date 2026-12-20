@@ -598,6 +598,7 @@ public import LeanPool.ErdosNesetril.Certificate.ReplayObjectiveMasks
 public import LeanPool.ErdosNesetril.Certificate.ReplayObjectiveWitness
 public import LeanPool.ErdosNesetril.Certificate.ReplayOrbitCoefficients
 public import LeanPool.ErdosNesetril.Certificate.ReplayOrbitCoefficients.Block350
+public import LeanPool.ErdosNesetril.Certificate.ReplayOrbitCoefficients.Block350.OrbitPages
 public import LeanPool.ErdosNesetril.Certificate.ReplayOrbitCoefficients.Columns
 public import LeanPool.ErdosNesetril.Certificate.ReplayOrbitCoefficients.Generated.Block316
 public import LeanPool.ErdosNesetril.Certificate.ReplayOrbitCoefficients.Generated.Block328
@@ -1340,6 +1341,15 @@ public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block350.Ro
 public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block350.Rows2
 public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block350.Rows3
 public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block350.Rows4
+public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block350.Rows4.Parts00To03
+public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block350.Rows4.Parts04To07
+public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block350.Rows4.Parts08To11
+public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block350.Rows4.Parts12To15
+public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block350.Rows4.Parts16To19
+public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block350.Rows4.Parts20To23
+public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block350.Rows4.Parts24To27
+public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block350.Rows4.Parts28To28
+public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block350.Rows4.RouteIndex
 public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedTerms
 public import LeanPool.ErdosNesetril.Certificate.ReplayWitness
 public import LeanPool.ErdosNesetril.Certificate.ReplayWitnessApplications
