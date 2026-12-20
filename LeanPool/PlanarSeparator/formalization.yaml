@@ -4,8 +4,8 @@ project:
   name: Planar separators and nested dissection
   description: Proves weighted separator bounds for finite plane rotation systems
     and induced vertex sets, constructs separator trees, and verifies fill and arithmetic-operation
-    bounds for nested dissection. Also verifies a linear-step separator program on
-    an explicit RAM.
+    bounds for nested dissection. Also verifies a linear-step separator program using
+    only natural word instructions.
   authors:
   - Robert D. Barish
   license: Apache-2.0
@@ -26,7 +26,8 @@ related_formalizations:
 - name: RBarish-UTokyo/PlanarSeparator-NestedDissection-WordRAM-Lean4
   id: https://github.com/RBarish-UTokyo/PlanarSeparator-NestedDissection-WordRAM-Lean4
   relationship: adapts
-  note: 'Source revision recorded on import: 0b5373fd782ef11c5b049f03fa69506948092c05.'
+  note: The original import used commit 0b5373fd782ef11c5b049f03fa69506948092c05.
+    The word-only compiler proof comes from commit c87cf9f615831f52ca113348a8ace96feff37a6b.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -39,6 +40,7 @@ status:
   - declaration: PlanarSeparator.planar_nested_dissection
   - declaration: PlanarSeparator.square_nested_dissection
   - declaration: PlanarSeparator.separator_machine
+  - declaration: PlanarSeparator.word_separator_machine
 automation:
   methods:
   - method: other
