@@ -201,7 +201,7 @@ theorem frameReconFamilyBody (F : Frame D hr Dm b j₀) (law : BirthLaw)
   obtain ⟨hnat, -, -, -, -, -, -, -, -, -, ⟨T, hTc, hTv, hTq, hTs, -⟩, -, hfi, -⟩ := hinv
   simp only [hlev] at hTv hTq hfi
   rw [hkap] at hTq
-  have hw : ∀ p : OddSlot, F.G.actualFamily.weight p = ocCutoff D.α D.q D.Λ F.m p.1 := by
+  have hw : ∀ p : OddSlot, F.G.actualFamily.weight p = ocCutoff D.α D.q D.Λ F.m p.val := by
     intro p
     funext t
     have := hnat.2.1 p t
@@ -583,9 +583,9 @@ theorem frameReconBound_of_window {s : ℝ} (Acl kc ℓ : ℕ)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn F.G.comps → CompIn F.G.comps → ℝ)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn F.G.comps,
@@ -622,7 +622,7 @@ theorem frameReconBound_of_window {s : ℝ} (Acl kc ℓ : ℕ)
   have hFm : ∀ n r', Measurable fun s =>
       coarseModeCoeff n (fun v => Fc v (Set.projIcc F.tp (F.tp + fTobs F) hle s)) r' :=
     fun n r' => measurable_coarseModeCoeff_comp hFcs
-      (continuous_subtype_val.comp continuous_projIcc).measurable n r'
+      (continuous_subtypeVal.comp continuous_projIcc).measurable n r'
   obtain ⟨hWc, hEn⟩ := hR6a
   obtain ⟨Vb, CA, hCA, hbm, hVb, hAb, hAm⟩ := hR6b
   obtain ⟨Xp, hXp, hXpb, hPB⟩ := hR6c
@@ -795,9 +795,9 @@ def FrameReconCoarseAt (Acl kc ℓ : ℕ) (hW : kc + 1 + (F.N + Dm) ≤ F.Naux -
       FrameReconSettingBody F law Acl ℓ CGl Cwl Ca Sb Cgr qs qf par V bM) →
     ∃ (aC B₀C lamC : ℝ) (pc Jc : ℕ)
       (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-        PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+        PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
       (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-        (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
+        (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
           (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
       (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
       (f0 : ∀ v : CompIn F.G.comps,
@@ -809,7 +809,7 @@ clauses at the radius `rhoEnh D c_r m` and the constant `C_fl`, the coarse flux 
 bounded at the slow length by `C_fs·A_in·𝔱` (Minkowski and the change of radius `c_r ≤ 1`). -/
 def FrameReconFluxSumAt (kc : ℕ) (cr σ₀ : ℝ) (Lc : ℕ) (θ₁ θ₂ Ain Cfl Cfs : ℝ) : Prop :=
   ∀ (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ →
-      TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root))),
+      TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root))),
     FrameCovTruncReal F law kc cr Ain Cfl F1 →
     FrameFrontierReal F law kc cr θ₁ θ₂ Ain Cfl F2 →
     FrameFilterReal F law kc cr σ₀ Lc Ain Cfl F3 →
@@ -823,17 +823,17 @@ realizations. -/
 def FrameReconPartitionStepAt (Acl kc : ℕ) (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p)
     (ρs Cpx : ℝ) (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr bill : ℝ) : Prop :=
   ∀ (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ →
-      TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+      TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (T : F.G.actualFamily.Atlas) (qs qf : ℕ) (par : ℤ → Fin 2) (V : ℤ → ℝ → ℝ → ℝ)
     (bM : CompIn F.G.comps → CompIn F.G.comps → ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn F.G.comps,
-      TorusHk (kc + (Jc + F.depth + 3) * ((F.N + Dm) + 8 * pc + 4)) (hr v.1.root)),
+      TorusHk (kc + (Jc + F.depth + 3) * ((F.N + Dm) + 8 * pc + 4)) (hr v.val.root)),
     FrameReconFamilyBody F 0 T reconCpart →
     FrameReconSettingBody F law Acl 0 CGl Cwl Ca Sb Cgr qs qf par V bM →
     FrameReconSeqAt F Acl 0 →
@@ -849,18 +849,18 @@ theorem frameReconBound_of_coarse {s : ℝ} (Acl kc : ℕ) (c₀ cr c σ₀ : �
     (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p) (hTobs : 0 < fTobs F) (hAin : 0 ≤ Ain)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr Cs Cpx Cfs : ℝ) (hSb : 0 ≤ Sb) (hCgr : 0 ≤ Cgr)
     (hCs : 0 ≤ Cs) (hCpx : 0 ≤ Cpx)
-    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (T : F.G.actualFamily.Atlas) (Cpart : ℝ) (qs qf : ℕ) (par : ℤ → Fin 2)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn F.G.comps → CompIn F.G.comps → ℝ)
     (aC B₀C lamC : ℝ) (pc Jc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn F.G.comps,
-      TorusHk (kc + (Jc + F.depth + 3) * ((F.N + Dm) + 8 * pc + 4)) (hr v.1.root))
+      TorusHk (kc + (Jc + F.depth + 3) * ((F.N + Dm) + 8 * pc + 4)) (hr v.val.root))
     (hR2 : FrameReconSeqAt F Acl 0)
     (hset : FrameReconSettingBody F law Acl 0 CGl Cwl Ca Sb Cgr qs qf par V bM)
     (hfam : FrameReconFamilyBody F 0 T Cpart)
@@ -990,10 +990,10 @@ setting at
 `p_c = 1`, `J_c = 0` and the mean presentations of the window's glued means. -/
 def FrameReconLettersBody (kc : ℕ) (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ) : Prop :=
   IsCoarseSetting F.tp (F.tp + fTobs F) (fRho F) (D.κ (F.m - 1)) aC B₀C lamC
     (streamVel (D.Φ (F.m - 1))) (F.N + Dm) F.depth 1 0 kc ((F.N + Dm) + 8 * 1 + 4) (fNc F kc)
@@ -1015,10 +1015,10 @@ def FrameReconLettersBody (kc : ℕ) (aC B₀C lamC : ℝ)
 def FrameReconLettersAt (kc : ℕ) : Prop :=
   ∃ (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ),
     FrameReconLettersBody F law kc aC B₀C lamC AD CE Aedge Cstar Θc
 
@@ -1043,9 +1043,9 @@ def FrameReconDefectConvAt (Acl kc ℓ : ℕ) (hW : kc + 1 + (F.N + Dm) ≤ F.Na
       FrameReconSettingBody F law Acl ℓ CGl Cwl Ca Sb Cgr qs qf par V bM) →
     ∀ (aC B₀C lamC : ℝ)
       (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-        PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+        PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
       (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-        (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
+        (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
           (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
       (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ),
       FrameReconLettersBody F law kc aC B₀C lamC AD CE Aedge Cstar Θc →

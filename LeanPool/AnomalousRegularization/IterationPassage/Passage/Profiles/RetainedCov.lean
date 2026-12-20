@@ -393,7 +393,7 @@ theorem retCov_profile_field_eq (D : OCData) (m p : ℕ) (E η₀ : ℝ) {S S' :
     (π : CompIn S → ℝ) (π' : CompIn S' → ℝ) (hπ' : ∀ v', 0 < π' v')
     {φ₀ : Vec 2 → ℝ} (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ closedEuclideanUnitBall) (Sr : KernelSpec)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.1.root) (t : ℝ)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.val.root) (t : ℝ)
     (haY : ContDiff ℝ ((2 * p : ℕ) : ℕ∞) (aY t)) (hp : IsZ2Periodic (aY t)) :
     compField π (fieldReadout (S := S) m E η₀
         (fieldCov D m p (fieldKernel φ₀ Sr aY) - fieldKernel φ₀ Sr aY) t) =
@@ -431,7 +431,7 @@ theorem retCov_profile_bound (D : OCData) (m p K : ℕ) (s E η₀ : ℝ) {S S' 
     (π : CompIn S → ℝ) (π' : CompIn S' → ℝ) (hπ' : ∀ v', 0 < π' v')
     {φ₀ : Vec 2 → ℝ} (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ closedEuclideanUnitBall) (Sr : KernelSpec)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.1.root) (t : ℝ)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.val.root) (t : ℝ)
     (haY : ContDiff ℝ ((K + 2 * p : ℕ) : ℕ∞) (aY t)) (hp : IsZ2Periodic (aY t))
     {ε Cc Cn Ck c₂ : ℝ} (hE : 0 < E) (hr : 0 < Sr.width) (hrE : Sr.width ≤ c₂ * E)
     (hc₂ : 1 ≤ c₂) (hε : 0 ≤ ε) (hεC : ε ≤ Cc) (hCn : 0 ≤ Cn) (hCk : 0 ≤ Ck) (hK : 1 ≤ K)
@@ -694,7 +694,7 @@ theorem passageLiftInput_bound (α s q : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1
     ∀ m : ℕ, m₀ ≤ m → m ≤ M → ∀ Sr : KernelSpec, IsFreshKernel D cr σ₀ nk (m - 1) Sr →
     ∀ {S S' : Finset Comp} (π : CompIn S → ℝ) (π' : CompIn S' → ℝ), (∀ v', 0 < π' v') →
     ∀ η₀ : ℝ, ‖readoutCLM m (D.eps (m - 1)) η₀ π π'‖ ≤ Cn →
-    ∀ (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.1.root) (t : ℝ),
+    ∀ (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.val.root) (t : ℝ),
       ContDiff ℝ ((K + N + 2 * p : ℕ) : ℕ∞) (aY t) → IsZ2Periodic (aY t) → ∀ x : Vec 2,
       ENNReal.ofReal (∑ γ ∈ multiIndicesBetween 1 (K + N), liftLength D m ^ (γ 0 + γ 1) *
         ‖partialDerivative γ (compField π (fieldCov D m p

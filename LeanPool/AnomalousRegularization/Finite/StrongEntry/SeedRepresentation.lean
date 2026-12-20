@@ -112,10 +112,10 @@ theorem terminal_seed_datum_reindex {S T : Finset Comp} (ι : CompIn S ≃ CompI
 theorem finite_seed_mass {cfg : FiniteParameters} {D : OCData} {M : ℕ} {a : ℝ}
     {f : Vec 2 → ℝ} {θ : ℝ → Vec 2 → ℝ} (E : FiniteEntryData cfg D M a f θ)
     (law : BirthLaw) (hroot : law.rootMass = E.rootM) (w : CompIn E.seed.comps) :
-    E.seed.mass law w = E.rootM w.1.root := by
-  have hbirth : w.1.births = [] := by
+    E.seed.mass law w = E.rootM w.val.root := by
+  have hbirth : w.val.births = [] := by
     simpa only [Equiv.apply_symm_apply] using E.seedEncoding.2.1 (E.ι.symm w)
-  change compMass D.q D.Λ law w.1 = _
+  change compMass D.q D.Λ law w.val = _
   simp only [compMass, hbirth, List.map_nil, List.prod_nil, mul_one, hroot]
 
 /-- The representation of the seed propagated along the prescribed finite cascade. -/
@@ -142,9 +142,9 @@ theorem cascade_seed_representation {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : �
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (p N depth sX sZ K Naux : ℕ)
     (s η₀ mu wexp Pacc Q C cr c₀ : ℝ) (n m₀ : ℕ) (sn delay tf : ℝ)
     (stage : ℕ → GenStage D ScalarH Dm b j₀) (hist st tp : ℕ → ℝ) {Nout : ℕ}
-    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.1.root)))
-    (f : ∀ v : CompIn (stage n).comps, TorusHk 0 (ScalarH v.1.root))
+    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.val.root)))
+    (f : ∀ v : CompIn (stage n).comps, TorusHk 0 (ScalarH v.val.root))
     (hmn : m₀ ≤ n) (hstart : st n = sn) (hmass : ∀ v : CompIn (stage n).comps, 0 < (stage n).mass
       law v)
     (hout : CascadeOutput law P seedK freshK φ₀ hφ₀ p N depth sX sZ K Naux s η₀ mu wexp
@@ -262,7 +262,7 @@ def finiteSeedKernelOperator (cfg : FiniteParameters) (hv : FiniteLocalValidity 
     (hg : IsGeneratedSeed law P seedK freshK cfg.φ₀ cfg.hφ₀ (M + cfg.Jw) cfg.kS seed
       (M - 1) a b cfg.Ce cfg.τe (termR0bar cfg.RT (cfg.Jw * cfg.Rw))
       (termD0bar cfg.NT cfg.pT (1 + cfg.Jw * cfg.Nw) (cfg.Jw * cfg.Rw))) :
-    KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.1.root)
+    KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.val.root)
       (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root)
       a b (rhoStar D cfg.kS.c₀ seed.level) (D.kap seed.level) 0
       (succSchedD (termD0bar cfg.NT cfg.pT (1 + cfg.Jw * cfg.Nw) (cfg.Jw * cfg.Rw))
@@ -357,7 +357,7 @@ theorem finite_seed_representation : FiniteSeedRepresentationStatement := by
   have hmassCS : ∀ w : CompIn (cs (M - 1)).comps, 0 < (cs (M - 1)).mass law w := by
     rw [hframe.1]
     exact hseedmass
-  have hseedAll : ∀ fn : ∀ v : CompIn (cs (M - 1)).comps, TorusHk 0 (ScalarH v.1.root),
+  have hseedAll : ∀ fn : ∀ v : CompIn (cs (M - 1)).comps, TorusHk 0 (ScalarH v.val.root),
       SeedCascadeRepresentation law P E.seedKc freshK cfg.φ₀ cfg.hφ₀ (cs (M - 1)) (M - 1)
         (cfg.Jw * cfg.Nw + (cfg.NT + 2 * cfg.pT) + 4) sn (cfg.t₀ / 2) (a + cfg.T₀)
         cfg.s cfg.Ccas fn := by

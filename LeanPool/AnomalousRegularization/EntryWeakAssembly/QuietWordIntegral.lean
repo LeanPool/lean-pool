@@ -170,8 +170,8 @@ theorem weak_quiet_dual_path_step_measurable (x : WeakQuietExpansionCase plan pr
   let b : T → Set.Icc x.left x.right := fun p => p.1.2
   have hc : Measurable c := continuous_projIcc.measurable.comp measurable_snd
   have ha : Measurable a := by
-    exact ((measurable_fst.fst.subtype_val).min
-      (measurable_fst.snd.subtype_val)).subtype_mk
+    exact ((measurable_fst.fst.subtypeVal).min
+      (measurable_fst.snd.subtypeVal)).subtype_mk
   have hb : Measurable b := measurable_fst.snd
   have hH := weak_quiet_backward_stronglyMeasurable_action x hd ((n + 1) * x.order)
     (x.path_reserve (n + 1) hn) c b hc hb (fun _ : T => φ) stronglyMeasurable_const
@@ -179,7 +179,7 @@ theorem weak_quiet_dual_path_step_measurable (x : WeakQuietExpansionCase plan pr
     by simpa only [Nat.succ_mul] using x.path_reserve (n + 1) hn
   have hS := CoupledEnergy.Variational.stronglyMeasurable_operator_action
     (fun p : T => S.apply v w (n * x.order) hP (c p))
-    (fun ψ => (S.measurable v w (n * x.order) hP ψ).comp_measurable hc.subtype_val)
+    (fun ψ => (S.measurable v w (n * x.order) hP ψ).comp_measurable hc.subtypeVal)
     ((truncateTorusHk (by rw [Nat.succ_mul])).continuous.comp_stronglyMeasurable hH)
   exact CoupledEnergy.Variational.stronglyMeasurable_operator_action
     (fun p : T => V.apply (a p) (c p))
@@ -248,8 +248,8 @@ theorem weak_quiet_dual_path_step_integral_measurable
   let A := Set.Icc x.left x.right × Set.Icc x.left x.right
   let E : Set (A × ℝ) := {p | min p.1.1.val p.1.2.val < p.2 ∧ p.2 ≤ p.1.2.val}
   have hE : MeasurableSet E :=
-    (measurableSet_lt (measurable_fst.fst.subtype_val.min measurable_fst.snd.subtype_val)
-      measurable_snd).inter (measurableSet_le measurable_snd measurable_fst.snd.subtype_val)
+    (measurableSet_lt (measurable_fst.fst.subtypeVal.min measurable_fst.snd.subtypeVal)
+      measurable_snd).inter (measurableSet_le measurable_snd measurable_fst.snd.subtypeVal)
   have hm := ((weak_quiet_dual_path_step_measurable x hd S n hn v w u π V φ).indicator
     hE).integral_prod_right' (ν := volume)
   have he : (fun p : A => ∫ t, E.indicator
@@ -525,7 +525,7 @@ theorem weakPaired_theta (hok : WeakEntryPairedPlanOK plan) (x : WeakEntryData p
 
 theorem weakPaired_regularizer {x : WeakEntryData plan C} (g : WeakEntryStages x) (ρ a b : ℝ)
     (v u : CompIn g.Gw.comps) (γ : g.Gw.fam.Γ v u) :
-    IsSpatialRegularizerTorus (G := ScalarH u.1.root) ρ R.Kw x.Dm a b (weakPairedRegConstants R)
+    IsSpatialRegularizerTorus (G := ScalarH u.val.root) ρ R.Kw x.Dm a b (weakPairedRegConstants R)
       (x.D.termRW A.σw x.M)
       (g.Gw.sysS x.P (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW)
         (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW) A.φ₀ A.hφ₀ v u γ) := by
@@ -540,7 +540,7 @@ def weakPairedOperator (hcommon : WeakEntryCommonOK plan) (hok : WeakEntryPaired
     (hB : ∀ v u (γ : (g.stage x.M).fam.Γ v u) d,
       g.Gw.physCoeff (g.relabel v) (g.relabel u) (e v u γ) d = (g.stage x.M).physCoeff v u γ d)
     {a b : ℝ} (hab : a ≤ b) :
-    KernelEnergy.TorusKernelOperator (h := fun v : CompIn g.Gw.comps => ScalarH v.1.root)
+    KernelEnergy.TorusKernelOperator (h := fun v : CompIn g.Gw.comps => ScalarH v.val.root)
       (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) a b
       (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M) R.Kw x.Dm where
   htime := hab
@@ -606,7 +606,7 @@ theorem weak_entry_paired_solve (plan : WeakEntryGluePlan) (hcommon : WeakEntryC
   have hφ := Velocity.streamSeq_admissible B.hζ x.base128 x.streams x.M
   obtain ⟨hsmall, hstrain⟩ := weakPaired_drift hok x
   let Rop := weakPairedOperator hcommon hok g law hm e hB haT
-  have hRB : Rop.B = fun v u γ (d : ↥(Finset.Icc 2 x.Dm)) => g.Gw.physCoeff v u γ d.1 := rfl
+  have hRB : Rop.B = fun v u γ (d : ↥(Finset.Icc 2 x.Dm)) => g.Gw.physCoeff v u γ d.val := rfl
   have hRC : Rop.C = fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root) := rfl
   have hRS : Rop.S = g.Gw.sysS x.P (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW)
       (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW) A.φ₀ A.hφ₀ := rfl
@@ -670,14 +670,14 @@ theorem weak_quiet_cube_ordered_measurable (x : WeakQuietExpansionCase plan pric
         WeakQuietTimeCube (Set.Icc x.left x.right) n |
       WeakQuietTimesOrdered p.1.1.val p.1.2.val (weakQuietCubeTimes x n p.2)} := by
   induction n with
-  | zero => exact measurableSet_le measurable_fst.fst.subtype_val measurable_fst.snd.subtype_val
+  | zero => exact measurableSet_le measurable_fst.fst.subtypeVal measurable_fst.snd.subtypeVal
   | succ n ih =>
     change MeasurableSet {p : (Set.Icc x.left x.right × Set.Icc x.left x.right) ×
         (Set.Icc x.left x.right × WeakQuietTimeCube (Set.Icc x.left x.right) n) |
       p.1.1.val ≤ p.2.1.val ∧ p.2.1.val ≤ p.1.2.val ∧
         WeakQuietTimesOrdered p.1.1.val p.2.1.val (weakQuietCubeTimes x n p.2.2)}
-    exact (measurableSet_le measurable_fst.fst.subtype_val measurable_snd.fst.subtype_val).inter
-      ((measurableSet_le measurable_snd.fst.subtype_val measurable_fst.snd.subtype_val).inter
+    exact (measurableSet_le measurable_fst.fst.subtypeVal measurable_snd.fst.subtypeVal).inter
+      ((measurableSet_le measurable_snd.fst.subtypeVal measurable_fst.snd.subtypeVal).inter
         (ih.preimage ((measurable_fst.fst.prodMk measurable_snd.fst).prodMk measurable_snd.snd)))
 
 open scoped Classical in
@@ -781,7 +781,7 @@ theorem weak_quiet_instant_cube_step_measurable
   have hS := CoupledEnergy.Variational.stronglyMeasurable_operator_action
     (fun p : T => S.apply v w (n * x.order + P) (by omega) p.2.1)
     (fun ψ => (S.measurable v w (n * x.order + P) (by omega) ψ).comp_measurable
-      measurable_snd.fst.subtype_val) hC
+      measurable_snd.fst.subtypeVal) hC
   exact CoupledEnergy.Variational.stronglyMeasurable_operator_action
     (fun p : T => V.apply p.1.1 p.2.1 p.2.2)
     (fun ψ => (V.measurable ψ).comp_measurable

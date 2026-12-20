@@ -222,12 +222,12 @@ theorem weakSlot_cappedSetting {B : WeakCoefficientBase} (A : WeakCoefficientPhy
     (π : CompIn G.comps → ℝ) (slot : OddSlot) {ρ : ℝ}
     (S : WeakPositiveSlot Pw i G π slot ρ) :
     IsLiftSetting (extendData (S.cap_le.trans hfl.2.2.ge) S.Q) π
-      (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1)
+      (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val)
       (D.eps i) (D.kap i) (D.kap (i - 1)) ρ
       (D.eps (i - 1)) (D.eps i / Real.sqrt (D.kap i))
       (ocDStar D.q D.Λ i (D.kap i) (D.kap (i - 1)))
       (ocDStar D.q D.Λ i (D.kap i) (D.kap (i - 1)) / ρ) (ρ / D.eps (i - 1))
-      (pulseParallel slot.1) (pulseShearProfile D.α D.q D.Λ i D.ζ (D.kap i) slot.1)
+      (pulseParallel slot.val) (pulseShearProfile D.α D.q D.Λ i D.ζ (D.kap i) slot.val)
       (weakH A) A.Nw (weakKlift A k₀) (weakLlift A k₀) (weakLlift A k₀)
       (weakSettingQs A k₀) (weakSettingQf A k₀) Pw.CG Pw.Cw Pw.Cj S.price Pw.S := by
   have hcap := S.cap_ge
@@ -756,12 +756,12 @@ open scoped Classical in
 theorem weakWindow_native_rel (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (p : OddSlot) (c0 lam : ℝ)
     (v u : CompIn (c.stage i).comps) (d : Finset.Icc 2 (1 + A.Jw * A.Nw)) :
-    List.Forall₂ (fun (n w : Constituent d.1 (ScalarH u.1.root) (ScalarH v.1.root)) =>
+    List.Forall₂ (fun (n w : Constituent d.val (ScalarH u.val.root) (ScalarH v.val.root)) =>
         w.map = n.map ∧ ∀ α t X z, w.coeff α t X z =
           if c0 * t ∈ ((c.stage i).fam.piece p).output then n.coeff α t X z else 0)
       (liftEdges c0 lam ((c.stage i).fam.fiber p ((c.stage i).actual p)) v u
-        ⟨d.1, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1,
-          (Finset.mem_Icc.1 d.2).2.trans c.order_ge⟩⟩)
+        ⟨d.val, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1,
+          (Finset.mem_Icc.1 d.property).2.trans c.order_ge⟩⟩)
       (liftEdges c0 lam ((weakWindowFamily c i hi hit).fiber p ()) v u d) := by
   simp only [liftEdges, ChartedFamily.fiber]
   refine forall₂_filterMap_map _ Finset.univ.toList _ _ _ _ ?_ ?_
@@ -808,41 +808,41 @@ theorem weakLifts_rel_slotLift {cap Dw Dm : ℕ} (hcap : cap ≤ Dw) (hDw : Dw �
     (E : ConstituentEdges Dm h) (Qe : ConstituentEdges cap h) (Wd : ConstituentEdges Dw h)
     {a b : ℝ} (O : Set ℝ) (hO : O ⊆ Set.Icc a b) (hab : a ≤ b)
     (hNW : ∀ v u (d : Finset.Icc 2 Dw), List.Forall₂
-      (fun (n w : Constituent d.1 (h u) (h v)) => w.map = n.map ∧
+      (fun (n w : Constituent d.val (h u) (h v)) => w.map = n.map ∧
         ∀ α t X z, w.coeff α t X z = if t ∈ O then n.coeff α t X z else 0)
-      (E v u ⟨d.1, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1,
-        (Finset.mem_Icc.1 d.2).2.trans hDw⟩⟩) (Wd v u d))
+      (E v u ⟨d.val, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1,
+        (Finset.mem_Icc.1 d.property).2.trans hDw⟩⟩) (Wd v u d))
     (hag : ((∀ v u d, Qe v u d = []) ∧ ∀ v u d, E v u d = []) ∨
-      ∃ hc : cap ≤ Dm, (∀ v u (d : Finset.Icc 2 Dm), cap < d.1 → E v u d = []) ∧
+      ∃ hc : cap ≤ Dm, (∀ v u (d : Finset.Icc 2 Dm), cap < d.val → E v u d = []) ∧
         ∀ t ∈ Set.Icc a b, EntryWeakProofs.SlowOpenEdgeEq Set.univ t
           (EntryWeakProofs.restrictConstituentEdges cap hc E) Qe)
     (v u : ι) (d : Finset.Icc 2 Dw) :
-    List.Forall₂ (fun (q w : Constituent d.1 (h u) (h v)) => w.map = q.map ∧
+    List.Forall₂ (fun (q w : Constituent d.val (h u) (h v)) => w.map = q.map ∧
         ∀ α t X z, w.coeff α t X z = if t ∈ O then q.coeff α t X z else 0)
       (extendEdges hcap Qe v u d) (Wd v u d) := by
-  have hnil : E v u ⟨d.1, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1,
-      (Finset.mem_Icc.1 d.2).2.trans hDw⟩⟩ = [] → Wd v u d = [] := fun he => by
+  have hnil : E v u ⟨d.val, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1,
+      (Finset.mem_Icc.1 d.property).2.trans hDw⟩⟩ = [] → Wd v u d = [] := fun he => by
     have := hNW v u d
     rw [he] at this
     exact List.forall₂_nil_left_iff.mp this
   rcases hag with ⟨h1, h2⟩ | ⟨hc, hz, hag⟩
-  · by_cases hd : d.1 ≤ cap
+  · by_cases hd : d.val ≤ cap
     · rw [extendEdges_of_le hcap Qe v u d hd, h1, hnil (h2 _ _ _)]
       exact List.Forall₂.nil
     · rw [extendEdges_eq_nil hcap Qe v u d (not_le.1 hd), hnil (h2 _ _ _)]
       exact List.Forall₂.nil
-  · by_cases hd : d.1 ≤ cap
+  · by_cases hd : d.val ≤ cap
     · rw [extendEdges_of_le hcap Qe v u d hd]
       have hmainE := weakLifts_forall₂_of_forall (Set.Icc a b)
-        (fun t (x y : Constituent d.1 (h u) (h v)) => x.map = y.map ∧
+        (fun t (x y : Constituent d.val (h u) (h v)) => x.map = y.map ∧
           ∀ α X z, x.coeff α t X z = y.coeff α t X z) a ⟨le_rfl, hab⟩
-        (E v u ⟨d.1, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1,
-          (Finset.mem_Icc.1 d.2).2.trans hDw⟩⟩)
-        (Qe v u ⟨d.1, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1, hd⟩⟩) (fun t ht => by
-          have := hag t ht v u ⟨d.1, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1, hd⟩⟩
+        (E v u ⟨d.val, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1,
+          (Finset.mem_Icc.1 d.property).2.trans hDw⟩⟩)
+        (Qe v u ⟨d.val, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1, hd⟩⟩) (fun t ht => by
+          have := hag t ht v u ⟨d.val, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1, hd⟩⟩
           exact List.Forall₂.imp (fun x y hxy => ⟨hxy.1, fun α X z =>
             hxy.2 α X (Set.mem_univ X) z⟩) this)
-      have hflip := List.Forall₂.flip (R := fun (q n : Constituent d.1 (h u) (h v)) =>
+      have hflip := List.Forall₂.flip (R := fun (q n : Constituent d.val (h u) (h v)) =>
         ∀ t ∈ Set.Icc a b, (n.map = q.map ∧ ∀ α X z, n.coeff α t X z = q.coeff α t X z)) hmainE
       refine weakLifts_forall₂_comp (fun q n w hqn hnw => ⟨hnw.1.trans (hqn a ⟨le_rfl, hab⟩).1,
         fun α t X z => ?_⟩) hflip (hNW v u d)

@@ -776,8 +776,8 @@ theorem weakPath_stored_weight (G : GenStage D (fun _ => ℝ) Dm b j₀) (N J : 
     Real.sqrt (weakMass D N J η π.src / weakMass D N J η π.tgt) *
       (π.provList.map fun x => (x.2.2.tags P).witness).prod =
         pathWeight (weakStoredEdgeWeight G N J η) π := by
-  let μ (v : CompIn G.comps) := weakMass D N J η v.1
-  have hμ (v : CompIn G.comps) : 0 < μ v := weakMass_pos D N J η hN hJ heps v.1
+  let μ (v : CompIn G.comps) := weakMass D N J η v.val
+  have hμ (v : CompIn G.comps) : 0 < μ v := weakMass_pos D N J η hN hJ heps v.val
   let a (v : CompIn G.comps) := (Real.sqrt (μ v))⁻¹
   have ha (v : CompIn G.comps) : 0 < a v := inv_pos.mpr (Real.sqrt_pos.mpr (hμ v))
   have hr (v u : CompIn G.comps) : a v / a u = Real.sqrt (μ u / μ v) := by
@@ -923,9 +923,9 @@ theorem weakStoredSourceWeight_eddy (G : GenStage D (fun _ => ℝ) Dm b j₀)
       weakStoredEddyWeight D N J η G.level := by
   have hb : 0 < weakCw N J * D.eps (G.level - 1) ^ (η / 2) :=
     mul_pos (weakCw_strict_pos N J hN hJ) (Real.rpow_pos_of_pos (heps _) _)
-  have hμ := weakMass_pos D N J η hN hJ heps v.1
-  have hratio : weakMass D N J η (succComp G.level v.1 w) /
-      weakMass D N J η (succComp G.level v.1 (w ++ [.eddy n])) =
+  have hμ := weakMass_pos D N J η hN hJ heps v.val
+  have hratio : weakMass D N J η (succComp G.level v.val w) /
+      weakMass D N J η (succComp G.level v.val (w ++ [.eddy n])) =
         (weakCw N J * D.eps (G.level - 1) ^ (η / 2))⁻¹ := by
     rw [weakMass_succComp, weakMass_succComp, List.length_append, List.length_singleton, pow_succ]
     field_simp [hμ.ne', hb.ne']
@@ -1015,7 +1015,7 @@ instance weakStoredWordsFintype (N R : ℕ) : Fintype (WeakStoredWords N R) := F
 
 /-- The finite code type used to count stored weak source contributions. -/
 abbrev WeakStoredSourceCode (G : GenStage D (fun _ => ℝ) Dm b j₀) (N R Din H : ℕ) :=
-  (WeakStoredWords N R × (Σ h : Fin H, StagePath G (h.1 + 1)) × Fin (N + Din + 1)) ⊕
+  (WeakStoredWords N R × (Σ h : Fin H, StagePath G (h.val + 1)) × Fin (N + Din + 1)) ⊕
     (CompIn G.comps × WeakStoredWords N R × Fin (N + 2))
 
 /-- Recover the inherited or eddy weak source represented by the stored code. -/

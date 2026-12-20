@@ -129,14 +129,14 @@ def pathTheta (hcert : G.OldCert 𝒮o μo Lo Co) {h : ℕ} (π : StagePath G h)
 sizes `pathTheta`, no reserve and no fast weight. -/
 theorem edgeURepP_of_certified (hb : 0 ≤ b) (hεn : ∀ k, 0 ≤ D.eps k)
     (hcert : G.OldCert 𝒮o μo Lo Co) (hT : G.IsSlotTransverse) {h : ℕ} (π : StagePath G h)
-    (p : OddSlot) {m : ℕ} {k : ℤ} (hm : G.level = m) (hk : p.1 = k) {ρ : ℝ}
+    (p : OddSlot) {m : ℕ} {k : ℤ} (hm : G.level = m) (hk : p.val = k) {ρ : ℝ}
     (hε : D.eps (m - 1) ≠ 0) (𝒜 : Set RealChain) (U : RealChain → Set (Vec 2)) (t₀ t₁ : ℝ)
     (hA𝒜 : ∀ A ∈ 𝒜, IsAdmissibleChain D b j₀ m k A)
     (hU : ∀ A ∈ 𝒜, ∀ Y ∈ U A, IsAdmissibleChain D b j₀ m k (A.recenter D (ρ • Y)))
     (ht : ∀ τ ∈ Set.Icc t₀ t₁, D.cellScaleSq m * τ ∈ ocPulseWindow D.α D.q D.Λ m k)
     (κ : MajConsts) {Δ μ₀ : ℝ} {S Kg Kd : ℝ≥0} (hXok : (oldCtx hcert κ Δ μ₀ S Kg Kd).Ok)
     (hμ : ∀ j : Fin h, μ₀ ≤ μo (π.step j).1.1)
-    (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (κ' : Fin 2) :
+    (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (κ' : Fin 2) :
     (liftEnv D b j₀ 𝒮o m k ρ 𝒜 U t₀ t₁).IsURepP (oldCtx hcert κ Δ μ₀ S Kg Kd)
       (fun l Y z => (((familyLiftData D m k l.1 ρ (pathEdgesAt G π p l.1)).edge v u d).map
         fun γ => γ.map 1 * γ.coeff α l.2 Y z κ').sum) 0 0 (pathTheta hcert π v u) := by
@@ -146,22 +146,22 @@ theorem edgeURepP_of_certified (hb : 0 ≤ b) (hεn : ∀ k, 0 ≤ D.eps k)
   swap
   · refine ((UEnv.isURepP_zero hXok _ 0 0).mono hXok le_rfl le_rfl zero_le).congr
       fun l hl Y _ z => ?_
-    by_cases hA : IsAdmissibleChain D b j₀ G.level p.1 l.1 <;>
+    by_cases hA : IsAdmissibleChain D b j₀ G.level p.val l.1 <;>
       simp [familyLiftData, liftEdges, pathEdgesAt, pathEdges, hvu, hA]
-  by_cases hd : d.1 ≤ (G.fam.identity _ _ (π.step ⟨u, hvu.2⟩).2.2).maxOrder
+  by_cases hd : d.val ≤ (G.fam.identity _ _ (π.step ⟨u, hvu.2⟩).2.2).maxOrder
   swap
   · refine ((UEnv.isURepP_zero hXok _ 0 0).mono hXok le_rfl le_rfl zero_le).congr
       fun l hl Y _ z => ?_
-    by_cases hA : IsAdmissibleChain D b j₀ G.level p.1 l.1 <;>
+    by_cases hA : IsAdmissibleChain D b j₀ G.level p.val l.1 <;>
       simp [familyLiftData, liftEdges, pathEdgesAt, pathEdges, hvu, hd, hA]
   set x : OldIdx G := ⟨(π.step ⟨u, hvu.2⟩).1, (π.step ⟨u, hvu.2⟩).2.1, (π.step ⟨u, hvu.2⟩).2.2,
-    d.1, α, κ', p⟩ with hx
+    d.val, α, κ', p⟩ with hx
   obtain ⟨hs, hf, f, hden, hval⟩ := oldWrap_spec hcert x
   have hagg : ∀ (l : RealChain × ℝ)
-      (hl : l ∈ (liftEnv D b j₀ 𝒮o G.level p.1 ρ 𝒜 U t₀ t₁).W), ∀ Y z,
-      ((((familyLiftData D G.level p.1 l.1 ρ (pathEdgesAt G π p l.1)).edge v u d).map
+      (hl : l ∈ (liftEnv D b j₀ 𝒮o G.level p.val ρ 𝒜 U t₀ t₁).W), ∀ Y z,
+      ((((familyLiftData D G.level p.val l.1 ρ (pathEdgesAt G π p l.1)).edge v u d).map
         fun γ => γ.map 1 * γ.coeff α l.2 Y z κ').sum) =
-      G.fam.flux p ⟨l.1, hA𝒜 l.1 hl.1⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 α
+      G.fam.flux p ⟨l.1, hA𝒜 l.1 hl.1⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val α
         (D.cellScaleSq G.level * l.2) ((ρ / D.eps (G.level - 1)) • Y) z κ' := by
     intro l hl Y z
     simp [familyLiftData, liftEdges, pathEdgesAt, pathEdges, hvu, hd, hA𝒜 l.1 hl.1]
@@ -176,7 +176,7 @@ theorem edgeURepP_of_certified (hb : 0 ≤ b) (hεn : ∀ k, 0 ≤ D.eps k)
     exact (hval _ _ _).symm
   · intro l hl Y hY z s
     rw [hagg l hl Y _, hagg l hl Y z]
-    exact congrFun (hT p ⟨l.1, hA𝒜 l.1 hl.1⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 α _
+    exact congrFun (hT p ⟨l.1, hA𝒜 l.1 hl.1⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val α _
       (ht l.2 hl.2) _ z s) κ'
   · change genNorm D κ Δ (3 * Real.pi * b) (oldLeaf hcert) (Gen.restrict (oldWrap hcert x))
       (3 * Real.pi * b) mres L t ≤ _
@@ -191,7 +191,7 @@ theorem edgeURepP_of_certified (hb : 0 ≤ b) (hεn : ∀ k, 0 ≤ D.eps k)
       have : L + 0 ≤ Lo := hL
       omega
     refine (wsum_oldProfile_le hcert hb hεn x hmr le_rfl hLs).trans ?_
-    have hd2 := (Finset.mem_Icc.mp d.2).1
+    have hd2 := (Finset.mem_Icc.mp d.property).1
     have := toNNReal_oldTheta_le_edgeTheta hcert _ _ (π.step ⟨u, hvu.2⟩).2.2 hd2 hd α κ'
     simp only [pathTheta, hvu, and_self, ↓reduceDIte]
     exact ENNReal.coe_le_coe.mpr this

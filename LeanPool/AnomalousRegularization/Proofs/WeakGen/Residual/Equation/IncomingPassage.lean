@@ -49,18 +49,18 @@ theorem kernel_orders_sum_cap {G H : Type*} [NormedAddCommGroup G] [InnerProduct
     (Y : JetIndex2 L₁ → G) (W : JetIndex2 L₂ → G)
     (hYW : ∀ (n : ℕ) (h₁ : n < L₁ + 1) (h₂ : n < L₂ + 1) (word : DerivativeWord2 n),
       Y ⟨⟨n, h₁⟩, word⟩ = W ⟨⟨n, h₂⟩, word⟩)
-    (pf₁ : ∀ d : ↥(Finset.Icc 2 D), d.1 - 1 < L₁ + 1)
-    (pf₂ : ∀ d : ↥(Finset.Icc 2 D'), d.1 - 1 < L₂ + 1) :
-    ∑ d : ↥(Finset.Icc 2 D), P d.1 (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-        Y ⟨⟨d.1 - 1, pf₁ d⟩, word⟩) =
-      ∑ d : ↥(Finset.Icc 2 D'), P d.1
-        (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) => W ⟨⟨d.1 - 1, pf₂ d⟩, word⟩) := by
+    (pf₁ : ∀ d : ↥(Finset.Icc 2 D), d.val - 1 < L₁ + 1)
+    (pf₂ : ∀ d : ↥(Finset.Icc 2 D'), d.val - 1 < L₂ + 1) :
+    ∑ d : ↥(Finset.Icc 2 D), P d.val (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        Y ⟨⟨d.val - 1, pf₁ d⟩, word⟩) =
+      ∑ d : ↥(Finset.Icc 2 D'), P d.val
+        (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) => W ⟨⟨d.val - 1, pf₂ d⟩, word⟩) := by
   classical
   let T : ℕ → H := fun n => if h : n - 1 < L₁ + 1 then
     P n (WithLp.toLp 2 fun word : DerivativeWord2 (n - 1) => Y ⟨⟨n - 1, h⟩, word⟩) else 0
   have hsub : Finset.Icc 2 D' ⊆ Finset.Icc 2 D := Finset.Icc_subset_Icc le_rfl hD
-  have h1 : ∑ d : ↥(Finset.Icc 2 D), P d.1 (WithLp.toLp 2
-      fun word : DerivativeWord2 (d.1 - 1) => Y ⟨⟨d.1 - 1, pf₁ d⟩, word⟩) =
+  have h1 : ∑ d : ↥(Finset.Icc 2 D), P d.val (WithLp.toLp 2
+      fun word : DerivativeWord2 (d.val - 1) => Y ⟨⟨d.val - 1, pf₁ d⟩, word⟩) =
       ∑ n ∈ Finset.Icc 2 D, T n := by
     rw [← Finset.sum_coe_sort (Finset.Icc 2 D)]
     refine Finset.sum_congr rfl fun d _ => ?_
@@ -72,12 +72,12 @@ theorem kernel_orders_sum_cap {G H : Type*} [NormedAddCommGroup G] [InnerProduct
       by_contra hle
       exact hna (Finset.mem_Icc.2 ⟨hn'.1, not_lt.mp hle⟩)
     simp only [T, hP n hlt hn'.2, zero_apply, dite_eq_ite, ite_self]
-  have h3 : ∑ d : ↥(Finset.Icc 2 D'), P d.1 (WithLp.toLp 2
-      fun word : DerivativeWord2 (d.1 - 1) => W ⟨⟨d.1 - 1, pf₂ d⟩, word⟩) =
+  have h3 : ∑ d : ↥(Finset.Icc 2 D'), P d.val (WithLp.toLp 2
+      fun word : DerivativeWord2 (d.val - 1) => W ⟨⟨d.val - 1, pf₂ d⟩, word⟩) =
       ∑ n ∈ Finset.Icc 2 D', T n := by
     rw [← Finset.sum_coe_sort (Finset.Icc 2 D')]
     refine Finset.sum_congr rfl fun d _ => ?_
-    have hd₁ : d.1 - 1 < L₁ + 1 := pf₁ ⟨d.1, hsub d.2⟩
+    have hd₁ : d.val - 1 < L₁ + 1 := pf₁ ⟨d.val, hsub d.property⟩
     simp only [T, dite_eq_left hd₁]
     congr 2
     funext word
@@ -121,16 +121,16 @@ theorem kernel_flux_restrict_cap (hD : D' ≤ D)
     (y : ∀ i j (α : Γ i j), ℝ → TorusHk (k + D - 1) (G i j α))
     (hcut : k + D' - 1 ≤ k + D - 1) (i : ι) :
     (fun (s : ℝ) (x : Vec 2) => ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-        P i j α d.1 s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        P i j α d.val s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (y i j α s).toFunction.jet
-            ⟨⟨d.1 - 1, by
-              have := Finset.mem_Icc.1 d.2
+            ⟨⟨d.val - 1, by
+              have := Finset.mem_Icc.1 d.property
               omega⟩, word⟩ x)) =
       fun (s : ℝ) (x : Vec 2) => ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D'),
-        P i j α d.1 s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        P i j α d.val s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (truncateTorusHk hcut (y i j α s)).toFunction.jet
-            ⟨⟨d.1 - 1, by
-              have := Finset.mem_Icc.1 d.2
+            ⟨⟨d.val - 1, by
+              have := Finset.mem_Icc.1 d.property
               omega⟩, word⟩ x) := by
   funext s x
   refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun α _ => ?_
@@ -305,15 +305,15 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 /-- The total kernel flux of a lift `y`, as it occurs in `IsKernelWeakSolutionTorus`. -/
 def kernelFluxOf {k D : ℕ}
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (y : ∀ i j (α : Γ i j), ℝ → TorusHk (k + D - 1) (G i j α)) (i : ι) :
     ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => h i) :=
   fun s x => ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-    B i j α d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    B i j α d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       (y i j α s).toFunction.jet
-        ⟨⟨d.1 - 1, by
-          have := Finset.mem_Icc.1 d.2
+        ⟨⟨d.val - 1, by
+          have := Finset.mem_Icc.1 d.property
           omega⟩, word⟩ x)
 
 omit [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i,
@@ -322,36 +322,36 @@ omit [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i,
 /-- The total flux of a difference of lifts is the difference of the total fluxes, in space. -/
 theorem kernelFluxOf_sub_ae {k D : ℕ}
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (y y₁ y₂ : ∀ i j (α : Γ i j), ℝ → TorusHk (k + D - 1) (G i j α))
     (hy : ∀ i j α t, y i j α t = y₁ i j α t - y₂ i j α t) (i : ι) (s : ℝ) :
     ∀ᵐ x ∂(volume.restrict AVenhance.unitCube),
       kernelFluxOf B y i s x = kernelFluxOf B y₁ i s x - kernelFluxOf B y₂ i s x := by
-  have key : ∀ (j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) (word : DerivativeWord2 (d.1 - 1)),
+  have key : ∀ (j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) (word : DerivativeWord2 (d.val - 1)),
       ∀ᵐ x ∂(volume.restrict AVenhance.unitCube),
-        (y i j α s).toFunction.jet ⟨⟨d.1 - 1, by
-          have := Finset.mem_Icc.1 d.2
+        (y i j α s).toFunction.jet ⟨⟨d.val - 1, by
+          have := Finset.mem_Icc.1 d.property
           omega⟩, word⟩ x =
-        (y₁ i j α s).toFunction.jet ⟨⟨d.1 - 1, by
-          have := Finset.mem_Icc.1 d.2
+        (y₁ i j α s).toFunction.jet ⟨⟨d.val - 1, by
+          have := Finset.mem_Icc.1 d.property
           omega⟩, word⟩ x -
-        (y₂ i j α s).toFunction.jet ⟨⟨d.1 - 1, by
-          have := Finset.mem_Icc.1 d.2
+        (y₂ i j α s).toFunction.jet ⟨⟨d.val - 1, by
+          have := Finset.mem_Icc.1 d.property
           omega⟩, word⟩ x := by
     intro j α d word
     rw [hy]
     exact Providers.WeakGen.Comparison.torusHk_jet_sub_ae _ _ _
   have hall : ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), ∀ (j : ι) (α : Γ i j)
-      (d : ↥(Finset.Icc 2 D)) (word : DerivativeWord2 (d.1 - 1)),
-        (y i j α s).toFunction.jet ⟨⟨d.1 - 1, by
-          have := Finset.mem_Icc.1 d.2
+      (d : ↥(Finset.Icc 2 D)) (word : DerivativeWord2 (d.val - 1)),
+        (y i j α s).toFunction.jet ⟨⟨d.val - 1, by
+          have := Finset.mem_Icc.1 d.property
           omega⟩, word⟩ x =
-        (y₁ i j α s).toFunction.jet ⟨⟨d.1 - 1, by
-          have := Finset.mem_Icc.1 d.2
+        (y₁ i j α s).toFunction.jet ⟨⟨d.val - 1, by
+          have := Finset.mem_Icc.1 d.property
           omega⟩, word⟩ x -
-        (y₂ i j α s).toFunction.jet ⟨⟨d.1 - 1, by
-          have := Finset.mem_Icc.1 d.2
+        (y₂ i j α s).toFunction.jet ⟨⟨d.val - 1, by
+          have := Finset.mem_Icc.1 d.property
           omega⟩, word⟩ x :=
     ae_all_iff.2 fun j => ae_all_iff.2 fun α => ae_all_iff.2 fun d => ae_all_iff.2 fun word =>
       key j α d word
@@ -371,7 +371,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 on the window and the `H^{k+1}` lift only almost everywhere on it. -/
 theorem kernelWeakSolutionTorus_sub (ν t₀ t₁ : ℝ) (v : ℝ → Vec 2 → Vec 2) (k D : ℕ)
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (C : ∀ i j (α : Γ i j), h j →L[ℝ] G i j α)
     (S : ∀ i j (α : Γ i j), ℝ → (Lp (G i j α) 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]
@@ -489,7 +489,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 /-- A kernel-regularized solution restarts at any time of its window. -/
 theorem kernelWeakSolutionTorus_restart (ν t₀ t₁ : ℝ) (v : ℝ → Vec 2 → Vec 2) (k D : ℕ)
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (C : ∀ i j (α : Γ i j), h j →L[ℝ] G i j α)
     (S : ∀ i j (α : Γ i j), ℝ → (Lp (G i j α) 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]
@@ -577,14 +577,14 @@ def weakIncomingInit {plan : WeakPassagePlan} {B : WeakCoefficientBase}
 def weakIncomingVal {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} {c : WeakPassageInstance plan R}
     (r : WeakPassageRun c) (i : ℕ) :
-    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root) :=
+    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root) :=
   fun v t => truncateTorusHk (Nat.zero_le _) (r.Ur i v t)
 
 /-- The order-one truncation of the `H¹` lift of the incoming family. -/
 def weakIncomingLift {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} {c : WeakPassageInstance plan R}
     (r : WeakPassageRun c) (i : ℕ) :
-    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root) :=
+    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root) :=
   fun v t => truncateTorusHk (Nat.succ_le_succ (Nat.zero_le _)) (r.Urw i v t)
 
 /-- The order-zero truncation of a flux forcing, and its negative. -/
@@ -592,8 +592,8 @@ def weakTruncF {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} (c : WeakPassageInstance plan R)
     (i : ℕ) {k : ℕ}
     (F : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))) :
-    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)) :=
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))) :
+    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)) :=
   fun v t => truncateTorusHk (Nat.zero_le _) (F v t)
 
 /-- The negative of `weakTruncF`. -/
@@ -601,24 +601,24 @@ def weakNegTruncF {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} (c : WeakPassageInstance plan R)
     (i : ℕ) {k : ℕ}
     (F : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))) :
-    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)) :=
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))) :
+    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)) :=
   fun v t => -truncateTorusHk (Nat.zero_le _) (F v t)
 
 /-- The order-zero truncation of a scalar forcing. -/
 def weakTruncG {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} (c : WeakPassageInstance plan R)
     (i : ℕ) {k : ℕ}
-    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk k (ScalarH v.1.root)) :
-    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root) :=
+    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk k (ScalarH v.val.root)) :
+    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root) :=
   fun v t => truncateTorusHk (Nat.zero_le _) (g v t)
 
 /-- The negative of `weakTruncG`. -/
 def weakNegTruncG {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} (c : WeakPassageInstance plan R)
     (i : ℕ) {k : ℕ}
-    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk k (ScalarH v.1.root)) :
-    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root) :=
+    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk k (ScalarH v.val.root)) :
+    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root) :=
   fun v t => -truncateTorusHk (Nat.zero_le _) (g v t)
 
 /-- **Linearity and dependence on the window only.** If the data of a third system are, on
@@ -658,7 +658,7 @@ def WeakIncomingRegStatement (plan : WeakPassagePlan) : Prop :=
   ∀ {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A}
     (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ),
     c.M < i → i ≤ c.M + A.Jw →
-    ∃ (w : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root))
+    ∃ (w : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
       (Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
         u.1.root)),
       WeakErrSol c r i (weakIncomingInit r i) (fun _ _ => 0) (fun _ _ => 0)
@@ -732,11 +732,11 @@ end Ext
 theorem WeakErrSol.truncate_ae {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} {c : WeakPassageInstance plan R}
     {r : WeakPassageRun c} {i : ℕ}
-    {f : ∀ v : CompIn (c.stage i).comps, TorusHk 0 (ScalarH v.1.root)}
+    {f : ∀ v : CompIn (c.stage i).comps, TorusHk 0 (ScalarH v.val.root)}
     {F : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))}
-    {g u : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root)}
-    {w : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root)}
+      TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))}
+    {g u : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root)}
+    {w : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root)}
     {Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
       u.1.root)}
     (h : WeakErrSol c r i f F g u w Y) (v : CompIn (c.stage i).comps) :
@@ -869,10 +869,10 @@ theorem weakErrSol_to_body {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} (c : WeakPassageInstance plan R)
     (r : WeakPassageRun c) (i : ℕ) {k : ℕ}
     (F : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk k (ScalarH v.1.root))
-    (e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root))
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk k (ScalarH v.val.root))
+    (e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
     (Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
       u.1.root))
     (key : WeakErrSol c r i (fun _ => 0) (weakTruncF c i F) (weakTruncG c i g) e ew Y) :
@@ -964,7 +964,7 @@ theorem kernelWeakSolutionTorus_forcing_congr {ι : Type*} [Fintype ι] {h : ι 
     [∀ i j α, CompleteSpace (G i j α)]
     {ν t₀ t₁ : ℝ} {v : ℝ → Vec 2 → Vec 2} {k D : ℕ}
     {B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))}
     {C : ∀ i j (α : Γ i j), h j →L[ℝ] G i j α}
     {S : ∀ i j (α : Γ i j), ℝ → (Lp (G i j α) 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]
@@ -982,7 +982,7 @@ theorem kernelWeakSolutionTorus_forcing_congr {ι : Type*} [Fintype ι] {h : ι 
 theorem weakIncoming_reg_at_order {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} (c : WeakPassageInstance plan R)
     (r : WeakPassageRun c) {i : ℕ} (hi : c.M < i) (hit : i < c.M + A.Jw) :
-    ∃ Ub₀ : ∀ v : CompIn (c.stage i).comps, TorusHk R.Kw (ScalarH v.1.root),
+    ∃ Ub₀ : ∀ v : CompIn (c.stage i).comps, TorusHk R.Kw (ScalarH v.val.root),
       (c.stage i).IsRegSolution c.P (fun _ => isoPairedKernel 0 R.nW)
         (fun _ => isoPairedKernel 0 R.nW) A.φ₀ A.hφ₀ (c.D.κ c.M) (AVenhance.streamVel (c.D.Φ i))
           R.Kw
@@ -1011,7 +1011,7 @@ theorem kernelWeakSolutionTorus_truncate_zero {ι : Type*} [Fintype ι] {h : ι 
     [∀ i j α, CompleteSpace (G i j α)]
     {ν t₀ t₁ : ℝ} {v : ℝ → Vec 2 → Vec 2} {k D : ℕ}
     {B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))}
     {C : ∀ i j (α : Γ i j), h j →L[ℝ] G i j α}
     {S : ∀ i j (α : Γ i j), ℝ → (Lp (G i j α) 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]

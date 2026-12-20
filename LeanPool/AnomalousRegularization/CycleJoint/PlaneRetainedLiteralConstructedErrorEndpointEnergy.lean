@@ -75,7 +75,7 @@ theorem planeComponentAllMomentResponse_actualTaylor_three_residual_budgets_unif
           (volume.restrict (Icc a b)) x t)) (T i))
     (D : ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
     (_hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (_hC : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
     (Tsource : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := E j) (K j + 1) ϖ ρ 0
@@ -232,7 +232,7 @@ theorem windowCover_exists_metric_source_originalEdge_allMoment_maps
     (ϖ : ℝ) (hϖ : ϖ = ocEpsilon q Λ m / Real.sqrt (B * ocTauPP α q Λ m))
     (D : ℕ) (hD : 2 ≤ D)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (Ledge : ∀ i j, PlaneTimeAllMomentCarrier (E := h j) (K j + 1) ϖ (ρs / ocEpsilon q Λ m) 0
       (volume.restrict (Set.Icc a b)) →ₗ[ℝ] PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2
       => h i)) (K i) ϖ (ρs / ocEpsilon q Λ m) 0 (volume.restrict (Set.Icc a b)))
@@ -448,7 +448,7 @@ theorem planeComponentAllMomentResponse_actualTaylor_normalized_three_residual_b
           (volume.restrict (Icc a b)) x t)) (T i))
     (D : ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
     (_hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (_hC : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
     (Tsource : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := E j) (K j + 1) ϖ ρ 0
@@ -582,7 +582,7 @@ theorem planeComponentAllMomentResponse_actualTaylor_originalEdge_three_residual
           (volume.restrict (Icc a b)) x t)) (T i))
     (D : ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
     (_hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (_hC : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
     (Ledge : ∀ i j, PlaneTimeAllMomentCarrier (E := E j) (K j + 1) ϖ ρ 0
@@ -890,7 +890,7 @@ theorem planeRetained_literal_constructed_error_endpoint_energy
         (_W : ChartWeights G v tw S ϖ (0 : Vec 2) n Cw)
         (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
@@ -1038,18 +1038,11 @@ theorem planeRetained_literal_constructed_error_endpoint_energy
   classical
   have hS := nativeRawOriginalFamilyMap_response_sourceDegree family Kslot ϖ rstar 0
     (volume.restrict (Set.Icc ta tb)) Hraw hHzero (nativeFamilyEdgeForcingMap Ledge) hTaylorRaw R
-  have hDiagG i : IsPlaneTimeAllMomentRawLinearMap (Kslot i) ϖ rstar 0
-      (volume.restrict (Set.Icc ta tb))
-      (fun X t => planeMatrixGradientFlux (fun _ => G t 0 - 1)
-        (planeTimeAllMomentCarrierToLp (Kslot i + 1) ϖ rstar 0
-          (volume.restrict (Set.Icc ta tb)) X t)) (diag i) := by
-    simpa only [hMcenter] using hDiagComponent i
-  have hLdiagG := hdiag
-  rw [hMcenter] at hLdiagG
   have hspl := planeMetricSource_fiveTerm_allMoment_map_identification Kslot Ks D hD ϖ rstar
     (volume.restrict (Set.Icc ta tb)) G A
     (fun i => nativeFamilyEdgeForcingMap Ledge i + Rs i) Rs diag Lmetric Rmetric
-    hSourceRaw hDiagG hPositive hMetricRemainder Lfull Ldiag hfull hLdiagG
+    hSourceRaw (by simpa only [hMcenter] using hDiagComponent) hPositive hMetricRemainder
+    Lfull Ldiag hfull (by simpa only [hMcenter] using hdiag)
   let Rm : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := h j) (Kslot j + 1) ϖ rstar 0
       (volume.restrict (Set.Icc ta tb))) →ₗ[ℝ]
       PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (Kslot i) ϖ rstar 0

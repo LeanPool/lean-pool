@@ -598,9 +598,9 @@ theorem native_reg_solution_homogeneous_contraction (P : ProvParams) (seedK fres
     (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
       (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1))
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)))
+      ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = G.sysS P seedK freshK φ₀ hφ₀)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (α B lam : ℝ) (hα : 0 ≤ α) (hBdrift : 1 ≤ B) (hlam : 0 < lam)
@@ -611,7 +611,7 @@ theorem native_reg_solution_homogeneous_contraction (P : ProvParams) (seedK fres
     (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
     (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
     (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y) :
     ∀ t ∈ Set.Icc a b,
@@ -661,12 +661,12 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 def NativeEnergyOperatorAt (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     (a b ρ ν : ℝ) (k : ℕ) (π : CompIn G.comps → ℝ) : Prop :=
-  ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
+  ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
       (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm,
     R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1) ∧
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val) ∧
     R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)) ∧
+      ContinuousLinearMap.id ℝ (hr u.val.root)) ∧
     R.S = G.sysS P seedK freshK φ₀ hφ₀ ∧ R.π = π
 
 /-- Both weights share the same solution; the marked order-zero contraction is applied

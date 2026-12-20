@@ -210,7 +210,7 @@ theorem covTruncMeanLetter_ce_action_finite (kset : Finset ℤ) (ϖ : ℤ → �
             orderedDerivative α (fun y => g y u) x := by
         apply PiLp.ext
         intro α
-        exact hjet u (d.val - 1) α (by have := (Finset.mem_Icc.mp d.2).2; omega)
+        exact hjet u (d.val - 1) α (by have := (Finset.mem_Icc.mp d.property).2; omega)
       rw [ha]
     _ = _ := he
     _ = _ := by
@@ -312,7 +312,8 @@ private theorem scalarLetter_regular
     (hf : ∀ v u d, coefficientSeminorm ρ K a b (A v u d) ≠ ⊤) (v u : ι) (r : Fin (R + 1)) :
     (∀ t ∈ Set.Icc a b, ContDiff ℝ (K : ℕ) (covTruncScalarLetterCoefficient A v u r t)) ∧
     (∀ t ∈ Set.Icc a b, AVenhance.IsZ2Periodic (covTruncScalarLetterCoefficient A v u r t)) ∧
-    Measurable (fun p : Set.Icc a b × Vec 2 => covTruncScalarLetterCoefficient A v u r p.1 p.2) ∧
+    Measurable (fun p : Set.Icc a b × Vec 2 => covTruncScalarLetterCoefficient A v u r p.1
+      p.2) ∧
     coefficientSeminorm ρ K a b (covTruncScalarLetterCoefficient A v u r) ≠ ⊤ := by
   classical
   by_cases hr : r.val + 2 ≤ R
@@ -501,7 +502,7 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 The input is the actual gradient of P_pZ; the separately proved covariance operator supplies
 that gradient from Z. The diagonal coefficient includes the reference-flux subtraction. -/
 def CovTruncPhysicalCoefficientsAt (diagonal : Bool) (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  Nonempty (CovTruncCoefficientData (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+  Nonempty (CovTruncCoefficientData (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
     (kc + 4 * A.pT) (covTruncPhysicalReserve A) c.tp (c.a + A.T₀)
     (c.D.termRho cr M) (C * c.D.κ (M - 1)) (c.Gw.mass c.lawW)
     (covTruncCovGradientInput c x)
@@ -546,7 +547,7 @@ theorem covTruncMeanOperator_of_physical (diagonal : Bool)
     dsimp [covTruncPhysicalReserve, covTruncCovGradientOrder]
     omega
   let T := P.toFluxOperator hρ hπ
-  have T' : CovTruncFluxOperator (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+  have T' : CovTruncFluxOperator (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
       (covTruncCovGradientOrder A kc) (kc + 4 * A.pT) (Set.Icc c.tp (c.a + A.T₀))
       (c.D.termRho cr M) (c.Gw.mass c.lawW) (C₁ * c.D.κ (M - 1))
       (covTruncCovGradientInput c x) (covTruncMeanTarget c diagonal x) := hR ▸ T
@@ -791,8 +792,8 @@ theorem price_all
     ∀ v u (γ : c.Gt'.fam.Γ v u),
       (∑ d : ↥(Finset.Icc 2 A.Dt),
         (coefficientSeminorm (c.D.termRho cr M) kk c.tp (c.a + A.T₀)
-          (c.Gt'.physCoeff v u γ d.1)).toReal * cc (d.1 - 2) /
-          (c.D.κ (M - 1) * (c.Gt'.fam.identity v u γ).record.width ^ (d.1 - 2))) ≤
+          (c.Gt'.physCoeff v u γ d.val)).toReal * cc (d.val - 2) /
+          (c.D.κ (M - 1) * (c.Gt'.fam.identity v u γ).record.width ^ (d.val - 2))) ≤
         Ak * (‖(c.Gt'.fam.identity v u γ).map‖ * (c.Gt'.fam.identity v u γ).record.size *
           constituentPrice (c.Gt'.fam.identity v u γ).record) := by
   have hb : 0 < A.bw := hV.2.2.1.1
@@ -959,13 +960,13 @@ theorem schurW_at
   have hbud : SchurBound (((insert [] (wordsUpTo (A.Mt M sXT sZT c.tp cr).A
         ((A.Mt M sXT sZT c.tp cr).J + 1))).card : ℝ) * (4 * Cw * max (Cχ * c.D.eps M ^ A.χw) 0))
       (fun i j : CompIn c.Gt'.comps => Real.sqrt (c.Gt'.mass c.lawT j / c.Gt'.mass c.lawT i) *
-        ∑ γ : c.Gt'.fam.Γ i j, (if (j.1 ∈ c.Gw.comps ∧
+        ∑ γ : c.Gt'.fam.Γ i j, (if (j.val ∈ c.Gw.comps ∧
           IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' i j γ) then
           ‖(c.Gt'.fam.identity i j γ).map‖ * (c.Gt'.fam.identity i j γ).record.size *
             constituentPrice (c.Gt'.fam.identity i j γ).record else 0)) := by
     have hfun : (fun i j : CompIn c.Gt'.comps => Real.sqrt (c.Gt'.mass c.lawT j / c.Gt'.mass c.lawT
       i) *
-        ∑ γ : c.Gt'.fam.Γ i j, (if (j.1 ∈ c.Gw.comps ∧
+        ∑ γ : c.Gt'.fam.Γ i j, (if (j.val ∈ c.Gw.comps ∧
           IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' i j γ) then
           ‖(c.Gt'.fam.identity i j γ).map‖ * (c.Gt'.fam.identity i j γ).record.size *
             constituentPrice (c.Gt'.fam.identity i j γ).record else 0)) =
@@ -983,10 +984,10 @@ theorem schurW_at
     positivity
   have hk := AVRegularity.Construction.StageKernelPrice.kernel_schur_of_identity_prices
     (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.1.root)
-    (Γ := c.Gt'.fam.Γ) (G := fun _ j _ => ScalarH j.1.root)
+    (Γ := c.Gt'.fam.Γ) (G := fun _ j _ => ScalarH j.val.root)
     (c.D.κ (M - 1)) (c.D.termRho cr M) (fun v => c.Gt'.mass c.lawT v) (kc + 2 * A.pT) A.Dt
     c.tp (c.a + A.T₀) (fun _ => 1) (fun _ _ _ => c.D.termRW A.σw M)
-    (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.1.root))
+    (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.val.root))
     (filtCoeff c.Gt' (filterEdgeW c))
     (fun v u γ => if (u.1 ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
           ‖(c.Gt'.fam.identity v u γ).map‖ * (c.Gt'.fam.identity v u γ).record.size *
@@ -1138,13 +1139,13 @@ theorem schurF_at
             c.D.eps (M - 1) ^ (ocDelta c.D.α c.D.q - A.η₀ - A.η₀ / 4 -
               A.tT * (termExcess A.NT A.pT A.alph : ℝ)))))
       (fun i j : CompIn c.Gt'.comps => Real.sqrt (c.Gt'.mass c.lawT j / c.Gt'.mass c.lawT i) *
-        ∑ γ : c.Gt'.fam.Γ i j, (if (j.1 ∈ c.Gw.comps ∧
+        ∑ γ : c.Gt'.fam.Γ i j, (if (j.val ∈ c.Gw.comps ∧
           ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' i j γ) then
           ‖(c.Gt'.fam.identity i j γ).map‖ * (c.Gt'.fam.identity i j γ).record.size *
             constituentPrice (c.Gt'.fam.identity i j γ).record else 0)) := by
     have hfun : (fun i j : CompIn c.Gt'.comps => Real.sqrt (c.Gt'.mass c.lawT j / c.Gt'.mass c.lawT
       i) *
-        ∑ γ : c.Gt'.fam.Γ i j, (if (j.1 ∈ c.Gw.comps ∧
+        ∑ γ : c.Gt'.fam.Γ i j, (if (j.val ∈ c.Gw.comps ∧
           ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' i j γ) then
           ‖(c.Gt'.fam.identity i j γ).map‖ * (c.Gt'.fam.identity i j γ).record.size *
             constituentPrice (c.Gt'.fam.identity i j γ).record else 0)) =
@@ -1163,10 +1164,10 @@ theorem schurF_at
     positivity
   have hk := AVRegularity.Construction.StageKernelPrice.kernel_schur_of_identity_prices
     (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.1.root)
-    (Γ := c.Gt'.fam.Γ) (G := fun _ j _ => ScalarH j.1.root)
+    (Γ := c.Gt'.fam.Γ) (G := fun _ j _ => ScalarH j.val.root)
     (c.D.κ (M - 1)) (c.D.termRho cr M) (fun v => c.Gt'.mass c.lawT v) (kc + 2 * A.pT) A.Dt
     c.tp (c.a + A.T₀) (fun _ => 1) (fun _ _ _ => c.D.termRNew cr A.tT M)
-    (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.1.root))
+    (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.val.root))
     (filtCoeff c.Gt' (filterEdgeF c))
     (fun v u γ => if (u.1 ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
           ‖(c.Gt'.fam.identity v u γ).map‖ * (c.Gt'.fam.identity v u γ).record.size *

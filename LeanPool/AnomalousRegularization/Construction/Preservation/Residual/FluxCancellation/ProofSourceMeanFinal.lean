@@ -104,8 +104,8 @@ theorem fsDiag_mean_of_term {minimumDegree : ℕ} {P : ProvParams} {Mn : SuccMen
   have hnat : G'.IsNatural Mn.M := hin.successor.2.2.2.1
   have hΛ : 1 ≤ D.Λ := hin.stage.base
   have hτ : 0 < ocTau D.α D.q D.Λ G'.level := Construction.Stream.ocTau_pos hΛ
-  have hcp : ocCutoff D.α D.q D.Λ G'.level p.1 t ≠ 0 := by rw [← hnat.2.1 p t]; exact hp
-  have htc : t ∈ ocPulseWindow D.α D.q D.Λ (G.level - 1) p.1 := by
+  have hcp : ocCutoff D.α D.q D.Λ G'.level p.val t ≠ 0 := by rw [← hnat.2.1 p t]; exact hp
+  have htc : t ∈ ocPulseWindow D.α D.q D.Λ (G.level - 1) p.val := by
     rw [← hL]; exact Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero hτ hcp
   have hlev : G.level - 1 + 1 = G.level := by omega
   set X : ℤ → Vec 2 := fun k =>
@@ -121,13 +121,13 @@ theorem fsDiag_mean_of_term {minimumDegree : ℕ} {P : ProvParams} {Mn : SuccMen
               ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)) n t)
           (fun y => ℓ (a t (x + y) v)) x'
     else 0 with hX
-  have e1 := finsum_sched_eq_sum (D := D) hΛ (m := G.level - 1) (c := p.1) htc X
+  have e1 := finsum_sched_eq_sum (D := D) hΛ (m := G.level - 1) (c := p.val) htc X
   rw [hlev] at e1
-  have hslot : (fsCtx G' p t x).slot = p.1 := by rw [fsAlg_ctx_native hin]; rfl
+  have hslot : (fsCtx G' p t x).slot = p.val := by rw [fsAlg_ctx_native hin]; rfl
   have e2 : diagMeanFluxCtx D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level) W.Cc0 t
         (fsCtx G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) n
         (fun y => ℓ (a t (x + y) v)) x' =
-      ∑ᶠ (k : ℤ) (_ : Odd k ∧ IsScheduledIn D (G.level - 1) k p.1),
+      ∑ᶠ (k : ℤ) (_ : Odd k ∧ IsScheduledIn D (G.level - 1) k p.val),
         ocCutoff D.α D.q D.Λ G.level k t • X k := by
     unfold diagMeanFluxCtx
     rw [hslot]

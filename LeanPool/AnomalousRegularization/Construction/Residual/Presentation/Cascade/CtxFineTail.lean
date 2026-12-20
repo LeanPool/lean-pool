@@ -232,26 +232,26 @@ theorem kernelSchur_filt_le (G' : GenStage D hr Dm bw j₀)
     (θ : ℝ)
     (h : SchurBound θ (kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm a b c' r
       (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root))
-      (fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.1))) :
+      (fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.val))) :
     SchurBound θ (kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm a b c r
       (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root)) (filtCoeff G' pm)) := by
   have he : ∀ i j, kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm a b c r
       (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root)) (filtCoeff G' pm) i j ≤
       kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm a b c' r
         (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root))
-        (fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.1) i j := by
+        (fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.val) i j := by
     intro i j
     unfold kernelSchurMatrix
     refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun α _ => ?_) (Real.sqrt_nonneg _)
     refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun d _ => ?_) (norm_nonneg _)
-    have hd : d.1 - 2 + 2 ≤ Dm := by
-      have := Finset.mem_Icc.1 d.2
+    have hd : d.val - 2 + 2 ≤ Dm := by
+      have := Finset.mem_Icc.1 d.property
       omega
     obtain ⟨hc0, hcc⟩ := hc _ hd
-    have hden : 0 < ν * r i j α ^ (d.1 - 2) := mul_pos hν (pow_pos (hrpos i j α) _)
+    have hden : 0 < ν * r i j α ^ (d.val - 2) := mul_pos hν (pow_pos (hrpos i j α) _)
     refine div_le_div_of_nonneg_right ?_ hden.le
     have hsn : (coefficientSeminorm ρ k a b (filtCoeff G' pm i j α d)).toReal ≤
-        (coefficientSeminorm ρ k a b (G'.physCoeff i j α d.1)).toReal := by
+        (coefficientSeminorm ρ k a b (G'.physCoeff i j α d.val)).toReal := by
       unfold filtCoeff
       split_ifs
       · exact le_rfl
@@ -263,9 +263,9 @@ theorem kernelSchur_filt_le (G' : GenStage D hr Dm bw j₀)
 
 /-- **A kernel operator on the physical coefficients of a stage gives their regularity.** -/
 theorem coeffReg_of_operator (G' : GenStage D hr Dm bw j₀) {a b ρ ν : ℝ} {n : ℕ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G'.comps => hr v.1.root)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G'.comps => hr v.val.root)
       (Γ := G'.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν n Dm)
-    (hB : R.B = fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.1) :
+    (hB : R.B = fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.val) :
     CoeffReg G' a b ρ n := by
   intro i j α d
   have h1 := R.hB_meas i j α d
@@ -600,8 +600,8 @@ theorem pulseInput {α s q : ℝ}
     IsStageInvariant law F.P F.seedK F.freshK F.φ₀ hφ₀ Mnat kI tA tB S θK F.G →
     F.depth = H → F.N = N → F.G.level = F.m → m₁ ≤ F.m → F.m < D.term → j₀ ≤ F.m →
     F.G.fam.HasDepthAtMost H →
-    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn F.G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn F.G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (F.G.fam.identity v u γ).record.birthExcess →
       (F.G.fam.identity v u γ).record.length ≤ D.eps F.G.level) →
     F.Mn.lenFactor = 1 →
@@ -679,8 +679,8 @@ theorem frameReconLetters {α s q : ℝ}
     IsStageInvariant law F.P F.seedK F.freshK F.φ₀ hφ₀ Mnat kI tA tB S θK F.G →
     F.depth = H → F.N = N → F.G.level = F.m → m₁ ≤ F.m → F.m < D.term → j₀ ≤ F.m →
     F.G.fam.HasDepthAtMost H →
-    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn F.G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn F.G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (F.G.fam.identity v u γ).record.birthExcess →
       (F.G.fam.identity v u γ).record.length ≤ D.eps F.G.level) →
     F.Mn.lenFactor = 1 →

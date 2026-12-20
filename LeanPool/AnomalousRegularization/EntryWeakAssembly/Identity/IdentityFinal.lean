@@ -540,8 +540,8 @@ theorem identityReadoutStep_periodic {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : �
     IsZ2Periodic (weakReadoutStep i η₀ G G' g v) := by
   intro n y
   classical
-  change (∑ v' : CompIn G'.comps, if compParent i v'.1 = v.1 then
-      (D.eps (i - 1) ^ η₀) ^ (compWord i v'.1).length * g v' (y + latticeShift n) else 0) = _
+  change (∑ v' : CompIn G'.comps, if compParent i v'.val = v.1 then
+      (D.eps (i - 1) ^ η₀) ^ (compWord i v'.val).length * g v' (y + latticeShift n) else 0) = _
   refine Finset.sum_congr rfl fun v' _ => ?_
   rw [hg v' n y]
 

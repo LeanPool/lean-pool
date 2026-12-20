@@ -57,17 +57,17 @@ theorem edgeTest_intervalIntegrable {K : ι → ℕ} {D : ℕ} {a b : ℝ}
         ((C.reindex (clampPoint a b hab)).coupling i j d s)
         ((C.reindex (clampPoint a b hab)).coupling_continuous i j d s)
         (C.coupling_bound_nonneg i j d) ((C.reindex (clampPoint a b hab)).coupling_le i j d s)
-        (bandTensorOperator (E := h j) N (d.1 - 1) (extendCurve hab u s j)))
+        (bandTensorOperator (E := h j) N (d.val - 1) (extendCurve hab u s j)))
       (bandGradientOperator (E := h i) N z)) volume a b := by
   have hm := hc.reindex (clampPoint a b hab) (continuous_clampPoint a b hab).measurable
-  have hu := ((bandTensorOperator (E := h j) N (d.1 - 1)).comp
+  have hu := ((bandTensorOperator (E := h j) N (d.val - 1)).comp
     (PiLp.proj (𝕜 := ℝ) 2 (fun k => Lp (h k) 2 (volume : Measure (Vec 2))) j)).continuous.comp
     (continuous_extendCurve hab u)
   exact planeCoefficientAction_inner_intervalIntegrable hab
     ((C.reindex (clampPoint a b hab)).coupling i j d)
     ((C.reindex (clampPoint a b hab)).coupling_continuous i j d) (hm.coupling i j d)
     (C.coupling_bound_nonneg i j d) ((C.reindex (clampPoint a b hab)).coupling_le i j d)
-    (fun s => bandTensorOperator (E := h j) N (d.1 - 1) (extendCurve hab u s j)) hu
+    (fun s => bandTensorOperator (E := h j) N (d.val - 1) (extendCurve hab u s j)) hu
     (bandGradientOperator (E := h i) N z)
 
 omit [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)] in
@@ -361,11 +361,11 @@ theorem projectedCurve_native_test_identity {K : ι → ℕ} {D : ℕ} {a b : �
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : C(Set.Icc a b, ProjectedFamily h))
-    (hu : ∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.1,
+    (hu : ∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator (C.reindex (clampPoint a b hab)) N ν s (extendCurve hab u s) +
         projectedSource N F g s)
     (i : ι) (t : Set.Icc a b) (z : Lp (h i) 2 (volume : Measure (Vec 2))) :
-    inner ℝ (u t i) z - inner ℝ (projectedInitial N f i) z = ∫ s in a..t.1,
+    inner ℝ (u t i) z - inner ℝ (projectedInitial N f i) z = ∫ s in a..t.val,
       -inner ℝ (planeCoefficientOperator
         ((C.reindex (clampPoint a b hab)).drift i s)
         ((C.reindex (clampPoint a b hab)).drift_continuous i s)
@@ -380,7 +380,7 @@ theorem projectedCurve_native_test_identity {K : ι → ℕ} {D : ℕ} {a b : �
           ((C.reindex (clampPoint a b hab)).coupling_continuous i j d s)
           (C.coupling_bound_nonneg i j d)
           ((C.reindex (clampPoint a b hab)).coupling_le i j d s)
-          (bandTensorOperator (E := h j) N (d.1 - 1) (extendCurve hab u s j)))
+          (bandTensorOperator (E := h j) N (d.val - 1) (extendCurve hab u s j)))
         (bandGradientOperator (E := h i) N z)) -
       inner ℝ (planeHkValueOperator (K i) (F i s))
         (bandGradientOperator (E := h i) N z) +
@@ -501,30 +501,30 @@ theorem projectedCurve_expanded_test_identity {K : ι → ℕ} {D : ℕ} {a b : 
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : C(Set.Icc a b, ProjectedFamily h))
-    (hu : ∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.1,
+    (hu : ∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator (C.reindex (clampPoint a b hab)) N ν s (extendCurve hab u s) +
         projectedSource N F g s)
     (i : ι) (t : Set.Icc a b) (z : Lp (h i) 2 (volume : Measure (Vec 2))) :
     inner ℝ (u t i) z - inner ℝ (projectedInitial N f i) z =
-      -(∫ s in a..t.1, inner ℝ (planeCoefficientOperator
+      -(∫ s in a..t.val, inner ℝ (planeCoefficientOperator
         ((C.reindex (clampPoint a b hab)).drift i s)
         ((C.reindex (clampPoint a b hab)).drift_continuous i s)
         (C.drift_bound_nonneg i) ((C.reindex (clampPoint a b hab)).drift_le i s)
         (bandGradientOperator (E := h i) N (extendCurve hab u s i)))
         (hilbertProjection N z)) -
-      ν * (∫ s in a..t.1, inner ℝ (bandGradientOperator (E := h i) N (extendCurve hab u s i))
+      ν * (∫ s in a..t.val, inner ℝ (bandGradientOperator (E := h i) N (extendCurve hab u s i))
         (bandGradientOperator (E := h i) N z)) -
-      (∑ j : ι, ∑ d : admissibleOrders K D i j, ∫ s in a..t.1, inner ℝ
+      (∑ j : ι, ∑ d : admissibleOrders K D i j, ∫ s in a..t.val, inner ℝ
         (planeCoefficientOperator
           ((C.reindex (clampPoint a b hab)).coupling i j d s)
           ((C.reindex (clampPoint a b hab)).coupling_continuous i j d s)
           (C.coupling_bound_nonneg i j d)
           ((C.reindex (clampPoint a b hab)).coupling_le i j d s)
-          (bandTensorOperator (E := h j) N (d.1 - 1) (extendCurve hab u s j)))
+          (bandTensorOperator (E := h j) N (d.val - 1) (extendCurve hab u s j)))
         (bandGradientOperator (E := h i) N z)) -
-      (∫ s in a..t.1, inner ℝ (planeHkValueOperator (K i) (F i s))
+      (∫ s in a..t.val, inner ℝ (planeHkValueOperator (K i) (F i s))
         (bandGradientOperator (E := h i) N z)) +
-      ∫ s in a..t.1, inner ℝ (planeHkValueOperator (K i) (g i s)) (hilbertProjection N z) := by
+      ∫ s in a..t.val, inner ℝ (planeHkValueOperator (K i) (g i s)) (hilbertProjection N z) := by
   rw [projectedCurve_native_test_identity hab C hc N ν f F hF g hg u hu i t z]
   apply AVRegularity.CoupledEnergyPlane.Variational.testedIntegral_expansion
   · exact (driftTest_intervalIntegrable hab C hc N u i z).mono_set (by
@@ -1081,7 +1081,7 @@ def limitEdgeField {K : ι → ℕ} {D : ℕ} {a b : ℝ} (hab : a ≤ b)
     ((C.reindex (clampPoint a b hab)).coupling_continuous i j d)
     (C.couplingBound i j d) (C.coupling_bound_nonneg i j d)
     ((C.reindex (clampPoint a b hab)).coupling_le i j d)).comp
-    ((highTensorReadout (h := h) K j (d.1 - 1)
+    ((highTensorReadout (h := h) K j (d.val - 1)
       (by have hh := admissibleOrders_reserve K D i j d; omega)).compLpL 2
         (volume.restrict (Set.Icc a b)))
 end
@@ -1122,7 +1122,7 @@ theorem limitEdgeField_test_integral {K : ι → ℕ} {D : ℕ} {a b t : ℝ}
     (∫ s in a..t, inner ℝ (limitEdgeField hab C hc i j d W s) z) =
       ∫ s in a..t, ∫ x, inner ℝ
         (C.coupling i j d (clampPoint a b hab s) x
-          (((highTensorReadout (h := h) K j (d.1 - 1)
+          (((highTensorReadout (h := h) K j (d.val - 1)
             (by have hh := admissibleOrders_reserve K D i j d; omega)).compLpL 2
               (volume.restrict (Set.Icc a b)) W) s x)) (z x) := by
   exact coefficientTimeCLM_fixed_test_integral ht
@@ -1131,7 +1131,7 @@ theorem limitEdgeField_test_integral {K : ι → ℕ} {D : ℕ} {a b t : ℝ}
     ((C.reindex (clampPoint a b hab)).coupling_continuous i j d)
     (C.couplingBound i j d) (C.coupling_bound_nonneg i j d)
     ((C.reindex (clampPoint a b hab)).coupling_le i j d)
-    ((highTensorReadout (h := h) K j (d.1 - 1)
+    ((highTensorReadout (h := h) K j (d.val - 1)
       (by have hh := admissibleOrders_reserve K D i j d; omega)).compLpL 2
         (volume.restrict (Set.Icc a b)) W) z
 end

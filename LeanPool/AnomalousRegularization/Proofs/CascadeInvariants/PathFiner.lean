@@ -85,7 +85,7 @@ theorem genNorm_copyDir_le_dirBound (κc : MajConsts) (Δ a₀ : ℝ)
     (hlev : G.level = i + 1) (hτ : 0 < ocTau D.α D.q D.Λ (i + 1)) (hε0 : 0 < D.eps i)
     (hε1 : D.eps i ≤ 1) (hΔ : 0 < Δ) {v u : CompIn G.comps} (γ : G.fam.Γ v u) (lam : ℝ)
     (Dγ d : ℕ) (hDγ : Dγ ≤ Dm) (I : DerivativeWord2 (d - 1)) (c : Fin 2) (p : OddSlot) (a mres : ℝ)
-    (t : ℝ) (hmres : mres ≤ compReserve kI v.1) (hres : mres + Dm * Δ ≤ 2)
+    (t : ℝ) (hmres : mres ≤ compReserve kI v.val) (hres : mres + Dm * Δ ≤ 2)
     (ha₀ : a₀ ≤ 3 * Real.pi * b) {K W Cold : ℝ} (hK0 : 0 ≤ K) (hW0 : 0 ≤ W) (hC0 : 0 ≤ Cold)
     (hK : ∀ L, L ≤ Dm → kBound κc a L ≤ ENNReal.ofReal K)
     (hW : wsum a 0 κc.child ≤ ENNReal.ofReal W) (hCold : κc.Cold ≤ ENNReal.ofReal Cold) :
@@ -311,9 +311,9 @@ theorem copyDir_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb : 
     (hflux : ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
       G'.fam.flux p ctx v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.1.recenter D (D.eps (G'.level - 1) • X))
+        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • X))
         then transferAt D G.level p.1 1 Dγ ((SuccSource.copyDir t₀ v₀ u₀ γ₀).fluxOp ρ s₀ Cc) t
-          (ctx.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+          (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0)
     (hDγ : Dγ = (G.fam.identity v₀ u₀ γ₀).maxOrder)
     (hmax' : (G'.fam.identity v' u' γ').maxOrder = Dγ)
@@ -321,12 +321,12 @@ theorem copyDir_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb : 
     {Cw : ℝ}
     (hsize' : (G'.fam.identity v' u' γ').record.size = Cw * (G.fam.identity v₀ u₀ γ₀).record.size)
     (hℓE : (G.fam.identity v₀ u₀ γ₀).record.length ≤ D.eps G'.level)
-    (hres : compReserve kI v'.1 ≤ compReserve kI v₀.1)
+    (hres : compReserve kI v'.val ≤ compReserve kI v₀.val)
     (hε : ∀ k, 0 ≤ D.eps k) (hε0 : 0 < D.eps G'.level) (hε1 : D.eps G'.level ≤ 1)
     (he : 0 < D.eps G.level) (hτ : 0 < ocTau D.α D.q D.Λ (G'.level + 1))
     (hκ : 0 < D.kap G'.level) (hκ' : 0 ≤ D.kap G.level) (hκκ : D.kap G.level ≤ D.kap G'.level)
     (κc : MajConsts) {a Δ K W Cold Wr : ℝ} (ha3 : 3 * Real.pi * b < a) (hΔ : 0 < Δ)
-    (hresΔ : compReserve kI v'.1 + Dm * Δ ≤ 2) (hK0 : 0 ≤ K) (hW0 : 0 ≤ W) (hC0 : 0 ≤ Cold)
+    (hresΔ : compReserve kI v'.val + Dm * Δ ≤ 2) (hK0 : 0 ≤ K) (hW0 : 0 ≤ W) (hC0 : 0 ≤ Cold)
     (hWr0 : 0 ≤ Wr) (hK : ∀ L, L ≤ Dm → kBound κc a L ≤ ENNReal.ofReal K)
     (hW : wsum a 0 κc.child ≤ ENNReal.ofReal W) (hCold : κc.Cold ≤ ENNReal.ofReal Cold)
     (hWr : wsum (3 * Real.pi * b) kI.Lstar (expProfile 1 a) ≤ ENNReal.ofReal Wr)
@@ -344,7 +344,7 @@ theorem copyDir_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb : 
           ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|) *
               (1 + |(h : ℝ)|) ^ kI.Lstar) *
             ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1,
-              genMode D κc Δ leaf (e p) (compReserve kI v'.1) h t
+              genMode D κc Δ leaf (e p) (compReserve kI v'.val) h t
             ≤ ENNReal.ofReal (θ d α c) := by
   have hDm : Dγ ≤ Dm := hDγ ▸ (G.fam.identity v₀ u₀ γ₀).le_D
   have hθo := (oldTheta_spec hcert v₀ u₀ γ₀).1
@@ -387,7 +387,7 @@ theorem copyDir_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb : 
         exact hcfin_copyDir hζ hΛ hb hcert hlev' γ₀ ρ s₀ t₀ Cc p k hk d₁ hd₁' I₁ i₀
     · -- the ledger sum
       refine (ledgerSum_le D κc Δ (3 * Real.pi * b) (oldLeaf hcert) (by positivity) _ ha0
-        (3 * Real.pi * b) kI.Lstar (compReserve kI v'.1)
+        (3 * Real.pi * b) kI.Lstar (compReserve kI v'.val)
         (ENNReal.ofReal (dirBound D G'.level G.level Dm Dγ K W (tConst K Cold Δ) 1
           (oldTheta hcert v₀ u₀ γ₀) d)) fun p t _ => ?_).trans ?_
       · exact genNorm_copyDir_le_dirBound κc Δ _ hcert hb.le hε hlev' hτ hε0 hε1 hΔ γ₀ 1 Dγ d
@@ -552,9 +552,9 @@ theorem exists_transferExpr_of_finer (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.�
     (c : Fin 2) (lam : ℝ) (Dγ : ℕ) (fop : FamFluxOp)
     (hflux : 2 ≤ d → ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (t : ℝ) (Y z : Vec 2),
       G'.fam.flux p ctx v' u' γ' d I t Y z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.1.recenter D (D.eps (G'.level - 1) • Y))
+        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
         then transferAt D (G'.level + 1) p.1 lam Dγ fop t
-          (ctx.1.recenter D (D.eps (G'.level - 1) • Y)) z d I
+          (ctx.val.recenter D (D.eps (G'.level - 1) • Y)) z d I
         else 0)
     {X : GCtx} (hXT : ∀ t, t ∈ X.T)
     (hlev : ∀ (s : GenSort) (p : ℤ) (e : Gen s G'.level p), X.leaf e = none)

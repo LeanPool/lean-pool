@@ -239,7 +239,7 @@ theorem weightedJet_smul_le (π : ι → ℝ) (n k : ℕ) (ϖ : ℝ) (Cq : ℕ �
         ‖orderedDerivative w (fun y => q y • U x y) z‖ ^ 2)) 2 volume ^ 2 ≤
       ((a + 1 : ℕ) : ℝ≥0∞) * (∑ i ∈ Finset.range (a + 1), c i ^ 2) * Q := by
     refine le_trans (Finset.sum_le_sum fun x _ => mul_le_mul' le_rfl
-      (pow_le_pow_left' (hLp x) 2)) ?_
+      (pow_le_pow_left (hLp x) 2)) ?_
     exact family_l2_bound (fun x => ENNReal.ofReal ((π x)⁻¹)) (a + 1) c (fun j x => E (a - j) x) Q
       (fun j hj => hQ (a - j) (by omega))
   have e1 : ((a + 1 : ℕ) : ℝ≥0∞) * (∑ i ∈ Finset.range (a + 1), c i ^ 2) =
@@ -292,7 +292,7 @@ theorem conv_memLp {κ : Vec 2 → ℝ} (hκ : Measurable κ) (hκ1 : Integrable
     {G : Vec 2 → E} (hG : Measurable G) (hG2 : MemLp G 2 volume) :
     MemLp (conv κ G) 2 volume := by
   have hm := conv_measurable hκ hG
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   have ham : Measurable fun t => ‖κ t‖ₑ := hκ.eNorm
   have hgm : Measurable fun y => ‖G y‖ₑ := hG.eNorm
   have hafin : ∫⁻ t, ‖κ t‖ₑ ≠ ⊤ := hκ1.2.ne
@@ -300,7 +300,7 @@ theorem conv_memLp {κ : Vec 2 → ℝ} (hκ : Measurable κ) (hκ1 : Integrable
     (eNorm_integral_le_lintegral_eNorm _).trans
       (le_of_eq (lintegral_congr fun t => by simp only [eNorm_smul]))
   have hsq : ∫⁻ y, ‖conv κ G y‖ₑ ^ 2 ≤ (∫⁻ t, ‖κ t‖ₑ) ^ 2 * ∫⁻ y, ‖G y‖ₑ ^ 2 :=
-    (lintegral_mono fun y => pow_le_pow_left' (hp y) 2).trans (young2 ham hgm hafin)
+    (lintegral_mono fun y => pow_le_pow_left (hp y) 2).trans (young2 ham hgm hafin)
   have hne : (eLpNorm (conv κ G) 2 volume) ^ 2 ≠ ⊤ := by
     rw [eLpNorm_two_sq''' _ hm.aestronglyMeasurable]
     exact ne_top_of_le_ne_top
@@ -325,7 +325,7 @@ theorem kernel_integrable' {μ : Vec 2 → ℝ}
 theorem kernel_memLp2 {μ : Vec 2 → ℝ}
     (hm : ∀ ξ, Real.pi / 2 ≤ Real.sqrt (vecDot ξ ξ) → μ ξ = 0)
     (hs : ContDiff ℝ (⊤ : ℕ∞) μ) : MemLp (cutoffKernel μ) 2 volume := by
-  have := (seamRealCutoffSchwartz μ (Real.pi / 2) hm hs).memLp 2 volume
+  have := (seamRealCutoffSchwartz μ (Real.pi / 2) hm hs).memLp 2 (by norm_num) volume
   rwa [seamRealCutoffSchwartz_eq μ (Real.pi / 2) hm hs] at this
 
 theorem pairInt_measurable {κ : Vec 2 → ℝ} (hκm : Measurable κ) {f G : Vec 2 → E}
@@ -455,7 +455,7 @@ theorem jet_family_le {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, Norme
       (fun x => ENNReal.ofReal ((π x)⁻¹))
       (fun x => eLpNorm (fun z => wbase ϖ z ^ (-(n : ℝ) / 2) * ‖f x z‖) 2 volume) S hS]
     refine ENNReal.rpow_le_rpow (Finset.sum_le_sum fun x _ => ?_) (by norm_num)
-    exact mul_le_mul' le_rfl (pow_le_pow_left' (hpt x) 2)
+    exact mul_le_mul' le_rfl (pow_le_pow_left (hpt x) 2)
   calc _ ≤ ENNReal.ofReal (1 ^ a / (a.factorial : ℝ)) *
         (ENNReal.ofReal ((2 : ℝ) ^ a * A a) * S ^ (1 / 2 : ℝ)) := mul_le_mul' le_rfl h1
     _ = _ := by

@@ -929,7 +929,7 @@ theorem classicalGradFactorialSq_aemeasurable {K : ℕ} (ρ : ℝ) (μ : Measure
     (hrep : ∀ᵐ t ∂μ, IsClassicalRep (W t) (f t) (K + 1)) :
     AEMeasurable (fun t => classicalGradFactorialSq ρ K (f t)) μ := by
   have hc : Continuous (fun w : TorusHk (K + 1) E => gradFactorialNormSq ρ w.val) :=
-    (CycleComparison.Coarse.continuous_gradFactorialNormSq ρ K).comp continuous_subtype_val
+    (CycleComparison.Coarse.continuous_gradFactorialNormSq ρ K).comp continuous_subtypeVal
   have hm := (hc.comp_aestronglyMeasurable hW).aemeasurable.ennreal_ofReal
   apply hm.congr
   filter_upwards [hrep] with t ht

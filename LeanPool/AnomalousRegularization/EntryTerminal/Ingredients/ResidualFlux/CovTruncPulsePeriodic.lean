@@ -145,7 +145,7 @@ theorem term_aestronglyMeasurable (hρ : 0 < ρ) (v u : ι) (r : Fin (R + 1))
       r.val).continuous.comp_stronglyMeasurable
       ((truncateTorusHk (E := PiLp 2 (fun _ : Fin 2 => h u)) (Nat.add_le_add_left
         (Nat.le_of_lt_succ r.isLt) K)).continuous.comp_stronglyMeasurable
-        (hW.comp_measurable measurable_subtype_coe))
+        (hW.comp_measurable measurable_subtypeVal))
   have hb : StronglyMeasurable (fun t : Set.Icc a b =>
       P.termCLM hρ v u r t t.2 (W t)) := by
     have hmul := torusMultiplier_time_stronglyMeasurable ρ hρ
@@ -682,7 +682,7 @@ theorem value_eq_constructed
   apply (hval v t ht).trans
   apply Filter.Eventually.of_forall
   intro x
-  refine congrArg (fun f : ∀ w : CompIn G.comps, hr w.1.root => f v) ?_
+  refine congrArg (fun f : ∀ w : CompIn G.comps, hr w.val.root => f v) ?_
   apply gluedLift_coeff_congr
   intro j hj hcut hh hhh n _hn m α X z v' u
   have hjodd : Odd j := (Finset.mem_filter.mp hj).2.1

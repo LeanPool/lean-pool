@@ -158,11 +158,11 @@ def filterK (A : TermArgs X) (kc : ℕ) : ℕ :=
 
 /-- The edges from `Gw` with a seed (weak) kernel. -/
 def filterEdgeW : ∀ v u : CompIn c.Gt'.comps, c.Gt'.fam.Γ v u → Prop :=
-  fun v u γ => u.1 ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ
+  fun v u γ => u.val ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ
 
 /-- The edges from `Gw` with a fresh kernel. -/
 def filterEdgeF : ∀ v u : CompIn c.Gt'.comps, c.Gt'.fam.Γ v u → Prop :=
-  fun v u γ => u.1 ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ
+  fun v u γ => u.val ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ
 
 /-- **(SW), the weak price.** -/
 def FilterSchurWAt (kc : ℕ) (C : ℝ) : Prop :=
@@ -793,7 +793,7 @@ theorem termFineDefect_of_cker (hck : TermCkerStatement) : TermFineDefectStateme
     unfold OCData.termRW
     rw [hRdef, hεD, Real.rpow_add hεpos, Real.rpow_one, mul_comm cK]
     exact mul_le_mul_of_nonneg_left hs hεpos.le
-  have hres0 : ∀ v : CompIn c.Gw.comps, 0 ≤ compReserve kW v.1 := by
+  have hres0 : ∀ v : CompIn c.Gw.comps, 0 ≤ compReserve kW v.val := by
     intro v
     unfold compReserve compGrade
     rw [c.weak.2.2.2.2.1 v]
@@ -1079,13 +1079,13 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 
 /-- The actual gradient of P_p applied to the readout, before the physical mean operator. -/
 def covTruncCovGradientInput (x : TermResAux c) (v : CompIn c.Gw.comps)
-    (t : ℝ) (y : Vec 2) : PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root) :=
+    (t : ℝ) (y : Vec 2) : PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root) :=
   toFluxL (gradE (fun z => menuCovPRep (A.Mt M sXT sZT c.tp cr) c.D M A.pT x.aZ t z v) y)
 
 /-- The covariance factor of the exact mean-flux operator, retaining the original gradient
 as its input. This is a proved operator, not an additional analytic assumption. -/
 def CovTruncCovGradientAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  Nonempty (CovTruncFluxOperator (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+  Nonempty (CovTruncFluxOperator (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
     (covTruncMeanInputOrder A kc) (covTruncCovGradientOrder A kc)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.termRho cr M) (c.Gw.mass c.lawW) C
     (fun v t y => toFluxL (gradE (fun z => x.aZ t z v) y)) (covTruncCovGradientInput c x))

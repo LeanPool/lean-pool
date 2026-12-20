@@ -50,10 +50,10 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
   [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
 /-- The scalar field of the path `π`: `ℓ ∘ C_π ∘ g_{src π}`. -/
-def rightField {G : GenStage D hr Dm b j₀} (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) {h : ℕ} (π : StagePath G h)
+def rightField {G : GenStage D hr Dm b j₀} (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) {h : ℕ} (π : StagePath G h)
     (hπ : π.src ∈ G.comps) : Vec 2 → ℝ :=
-  fun y => ℓ (rootPathMap hr π.src.root π.mapList v.1.root (g y ⟨π.src, hπ⟩))
+  fun y => ℓ (rootPathMap hr π.src.root π.mapList v.val.root (g y ⟨π.src, hπ⟩))
 
 /-- The path mean of the pulse `k` pushed to the Eulerian variables by the natural chart. -/
 def pathJ (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) {h : ℕ} (π : StagePath G h)
@@ -328,7 +328,8 @@ theorem hilbertLiftGradeZero : HilbertLiftGradeZeroStatement := by
       edge t i j
   have hvs : ∀ t c, ContDiff ℝ (⊤ : ℕ∞) (fun z => Q.v t z c) := fun t c =>
     hl_familyLiftData_drift_smooth D G.level k (nativeChain G.level k) ρ edge t c
-  have hCd := hlDiag_isLiftSequence (hs := fun v : CompIn G.comps => hr v.1.root) C0 Q Q0 hη hG hv'
+  have hCd := hlDiag_isLiftSequence (hs := fun v : CompIn G.comps
+    => hr v.val.root) C0 Q Q0 hη hG hv'
     hC0
     hab (by omega) (by omega) (by omega) hGs hvs
   have hH := hl_isLiftSequence_grade_zero hlift
@@ -346,20 +347,20 @@ theorem hilbertLiftGradeZero : HilbertLiftGradeZeroStatement := by
         X' 0 1)
       hlo he (fun t _ z => hMv t z)⟩
   have huniq := AVRegularity.Uniqueness.lift_sequence_unique_window Q _ _ hab hW Mn.sX Mn.sZ Mn.N 0
-    (CcT k) (hlDiagCoeff (fun v : CompIn G.comps => hr v.1.root) C0) hH hCd
+    (CcT k) (hlDiagCoeff (fun v : CompIn G.comps => hr v.val.root) C0) hH hCd
   have hF : ∀ n', liftApply n' (CcT k 0 n') a τ =
-      liftApply n' (hlDiagCoeff (fun v : CompIn G.comps => hr v.1.root) C0 0 n') a τ := by
+      liftApply n' (hlDiagCoeff (fun v : CompIn G.comps => hr v.val.root) C0 0 n') a τ := by
     intro n'
     refine AVRegularity.Uniqueness.liftApply_congr (fun m _ α => ?_) rfl
     funext X' z' v' u'
     exact huniq 0 le_rfl n' m α τ hτ X' z' v' u'
   have hflux : liftFluxX Q (CcT k) a 0 n τ =
-      liftFluxX Q (hlDiagCoeff (fun v : CompIn G.comps => hr v.1.root) C0) a 0 n τ := by
+      liftFluxX Q (hlDiagCoeff (fun v : CompIn G.comps => hr v.val.root) C0) a 0 n τ := by
     funext X' z' k'
     rw [liftFluxX_zero_formula, liftFluxX_zero_formula, hF (n - 1), hF (n - 2)]
   have hbox := fun n' m α v' u' => (hCd.2.2.2.2.2.1 0 le_rfl n' m α v' u' τ hτ).1
   have hbox0 := fun n' m α v' u' => (hC0.2.2.2.2.2.1 0 le_rfl n' m α v' u' τ hτ).1
-  have := hl_fluxMean_transfer (hs := fun v : CompIn G.comps => hr v.1.root) C0 Q Q0 hη hG hv' ℓ
+  have := hl_fluxMean_transfer (hs := fun v : CompIn G.comps => hr v.val.root) C0 Q Q0 hη hG hv' ℓ
     a n τ X j (fun i i' => (hGs τ i i').of_le (by exact_mod_cast le_top))
     (fun c => (hvs τ c).of_le (by exact_mod_cast le_top))
     ((ha τ).of_le (by exact_mod_cast le_top))
@@ -863,8 +864,8 @@ theorem reindex_flux_withWord (P : ProvParams) (Mn : SuccMenu) {G' : GenStage D 
   · rw [hf1' (hdg.2 hD) p c d I t X z hd, hf2' hD p c d I t X z hd, hs, reindexWithWord_lam]
   · rw [hf1 (fun h => hD (hdg.1 h)) p c d I t X z hd, hf2 hD p c d I t X z hd, hs,
       reindexWithWord_lam, reindexWithWord_prov]
-    by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.1
-        (c.1.recenter D (D.eps (G'.level - 1) • X))
+    by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.val
+        (c.val.recenter D (D.eps (G'.level - 1) • X))
     · simp only [hadm, ↓reduceIte]
       refine Uniqueness.transferAt_congr_coeff D G.level p _ _ _ _ t _ z d I (fun k hk A d' I' =>
         ?_)

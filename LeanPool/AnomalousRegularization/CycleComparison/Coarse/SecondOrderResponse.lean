@@ -248,9 +248,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
   (P : IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ)
 

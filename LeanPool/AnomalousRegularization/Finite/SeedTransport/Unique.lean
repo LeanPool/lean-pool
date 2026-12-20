@@ -45,8 +45,9 @@ theorem native_reg_solution_restart {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : �
     (fun q => φ.toFunction.jet ⟨⟨1, Nat.one_lt_two⟩, fun _ => q⟩)
     (fun r q => (w i r).toFunction.jet ⟨⟨1, Nat.succ_lt_succ (Nat.succ_pos k)⟩, fun _ => q⟩)
     (fun r x => ∑ j : CompIn G.comps, ∑ γ : G.fam.Γ i j, ∑ d : ↥(Finset.Icc 2 Dm),
-      G.physCoeff i j γ d.1 r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-        (y i j γ r).toFunction.jet ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x))
+      G.physCoeff i j γ d.val r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        (y i j γ r).toFunction.jet ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩,
+          word⟩ x))
     (fun r => (0 : TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH i.1.root))).toFunction.jet
       (valueIndex2 k))
     (fun r => (0 : TorusHk k (ScalarH i.1.root)).toFunction.jet (valueIndex2 k))
@@ -125,19 +126,19 @@ theorem kernelJetArray_eq_of_value {K L : ℕ} (y : TorusHk K ℝ) (z : TorusHk 
 theorem physical_order_sum_support {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ}
     (G : GenStage D ScalarH Dm bw j₀) (v u : CompIn G.comps) (γ : G.fam.Γ v u)
     (y : TorusHk (0 + Dm - 1) ℝ) (t : ℝ) (x : Vec 2) :
-    (∑ d : ↥(Finset.Icc 2 Dm), G.physCoeff v u γ d.1 t x
+    (∑ d : ↥(Finset.Icc 2 Dm), G.physCoeff v u γ d.val t x
       (WithLp.toLp 2 fun I => y.toFunction.jet
-        ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, I⟩ x)) =
+        ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, I⟩ x)) =
     ∑ d ∈ Finset.Icc 2 (G.fam.identity v u γ).maxOrder,
       G.physCoeff v u γ d t x (kernelJetArray y d x) := by
   classical
-  have hsum : (∑ d : ↥(Finset.Icc 2 Dm), G.physCoeff v u γ d.1 t x
+  have hsum : (∑ d : ↥(Finset.Icc 2 Dm), G.physCoeff v u γ d.val t x
       (WithLp.toLp 2 fun I => y.toFunction.jet
-        ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, I⟩ x)) =
-      ∑ d : ↥(Finset.Icc 2 Dm), G.physCoeff v u γ d.1 t x (kernelJetArray y d.1 x) := by
+        ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, I⟩ x)) =
+      ∑ d : ↥(Finset.Icc 2 Dm), G.physCoeff v u γ d.val t x (kernelJetArray y d.val x) := by
     apply Finset.sum_congr rfl
     intro d _
-    rw [kernelJetArray_of_le _ _ (by have := Finset.mem_Icc.1 d.2; omega)]
+    rw [kernelJetArray_of_le _ _ (by have := Finset.mem_Icc.1 d.property; omega)]
   rw [hsum, Finset.sum_coe_sort (Finset.Icc 2 Dm)
     (fun d => G.physCoeff v u γ d t x (kernelJetArray y d x))]
   symm
@@ -176,9 +177,9 @@ theorem seed_flux_reencoding {D : OCData} {Dt Ds : ℕ} {bw : ℝ} {j₀ : ℕ}
       (seed.fam.identity (ι v) (ι u) (e v u γ)).maxOrder = (Gt.fam.identity v u γ).maxOrder ∧
       ∀ d, seed.physCoeff (ι v) (ι u) (e v u γ) d = Gt.physCoeff v u γ d)
     {a b ρ ν : ℝ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.1.root)
+    (R : KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.val.root)
       (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) a b ρ ν 0 Ds)
-    (hB : R.B = fun w u γ (d : ↥(Finset.Icc 2 Ds)) => seed.physCoeff w u γ d.1)
+    (hB : R.B = fun w u γ (d : ↥(Finset.Icc 2 Ds)) => seed.physCoeff w u γ d.val)
     (hC : R.C = fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
     (hS : R.S = seed.sysS P seedKc freshK φ₀ hφ₀)
     (w : CompIn Gt.comps → ℝ → TorusHk 1 ℝ)
@@ -190,9 +191,9 @@ theorem seed_flux_reencoding {D : OCData} {Dt Ds : ℕ} {bw : ℝ} {j₀ : ℕ}
     ∀ᵐ t ∂volume.restrict (Set.Icc a b), ∀ x,
       R.kernelRawFlux (fun u => w (ι.symm u)) (ι v) t x =
       ∑ u : CompIn Gt.comps, ∑ γ : Gt.fam.Γ v u, ∑ d : ↥(Finset.Icc 2 Dt),
-        Gt.physCoeff v u γ d.1 t x (WithLp.toLp 2 fun I =>
+        Gt.physCoeff v u γ d.val t x (WithLp.toLp 2 fun I =>
           (y v u γ t).toFunction.jet
-            ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, I⟩ x) := by
+            ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, I⟩ x) := by
   classical
   let ws := fun u => w (ι.symm u)
   have hvalue (u : CompIn Gt.comps) (γ : Gt.fam.Γ v u) :
@@ -211,13 +212,13 @@ theorem seed_flux_reencoding {D : OCData} {Dt Ds : ℕ} {bw : ℝ} {j₀ : ℕ}
   rw [← ι.sum_comp (fun u => ∑ γ : seed.fam.Γ (ι v) u, ∑ d : ↥(Finset.Icc 2 Ds),
     R.B (ι v) u γ d t x (WithLp.toLp 2 fun I =>
       (R.higherInput ws (ι v) u γ t).toFunction.jet
-        ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, I⟩ x))]
+        ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, I⟩ x))]
   apply Finset.sum_congr rfl
   intro u _
   rw [← (e v u).sum_comp (fun γ => ∑ d : ↥(Finset.Icc 2 Ds),
     R.B (ι v) (ι u) γ d t x (WithLp.toLp 2 fun I =>
       (R.higherInput ws (ι v) (ι u) γ t).toFunction.jet
-        ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, I⟩ x))]
+        ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, I⟩ x))]
   apply Finset.sum_congr rfl
   intro γ _
   rw [hB, physical_order_sum_support, physical_order_sum_support, (he v u γ).2.1]
@@ -339,9 +340,9 @@ theorem reencoded_reg_solution {D : OCData} {Dt Ds : ℕ} {bw : ℝ} {j₀ : ℕ
     (ι : CompIn Gt.comps ≃ CompIn seed.comps)
     (henc : IsSeedEncoding Pt lawT rootM rootR seedKt freshKt seedKc Gt seed ι)
     {sn tf ρ ν : ℝ} {φ : ℝ → Vec 2 → ℝ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.1.root)
+    (R : KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.val.root)
       (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) sn tf ρ ν 0 Ds)
-    (hB : R.B = fun w u γ (d : ↥(Finset.Icc 2 Ds)) => seed.physCoeff w u γ d.1)
+    (hB : R.B = fun w u γ (d : ↥(Finset.Icc 2 Ds)) => seed.physCoeff w u γ d.val)
     (hC : R.C = fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
     (hS : R.S = seed.sysS P seedKc freshK φ₀ hφ₀) (hφ : IsAdmissibleStream φ)
     (f : CompIn Gt.comps → TorusHk 0 ℝ)
@@ -360,8 +361,9 @@ theorem reencoded_reg_solution {D : OCData} {Dt Ds : ℕ} {bw : ℝ} {j₀ : ℕ
   let Ws : CompIn seed.comps → ℝ → TorusHk 1 ℝ := fun v => Wt (ι.symm v)
   let Qt (v : CompIn Gt.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => ℝ) :=
     ∑ u : CompIn Gt.comps, ∑ γ : Gt.fam.Γ v u, ∑ d : ↥(Finset.Icc 2 Dt),
-      Gt.physCoeff v u γ d.1 t x (WithLp.toLp 2 fun I =>
-        (Yt v u γ t).toFunction.jet ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, I⟩ x)
+      Gt.physCoeff v u γ d.val t x (WithLp.toLp 2 fun I =>
+        (Yt v u γ t).toFunction.jet ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩,
+          I⟩ x)
   have hflux (v : CompIn seed.comps) :
       Qt (ι.symm v) =ᵐ[volume.restrict (Set.Icc sn tf)] R.kernelRawFlux Ws v := by
     have h := seed_flux_reencoding Pt P seedKt freshKt seedKc freshK φ₀ hφ₀ Gt seed ι e he
@@ -389,10 +391,10 @@ def seedKernelOperator {D : OCData} {Ds : ℕ} {bw : ℝ} {j₀ : ℕ}
     (hρ : 0 < ρ) (hν : 0 < D.κ (M - 1)) (hDs : 2 ≤ Ds)
     (hπ : ∀ w, 0 < π w) (hθ : θ ≤ 1 / 8)
     (hcoeff : ∀ w u (γ : seed.fam.Γ w u) (d : ↥(Finset.Icc 2 Ds)),
-        (Measurable fun q : Set.Icc sn tf × Vec 2 => seed.physCoeff w u γ d.1 q.1 q.2) ∧
-        (∀ t ∈ Set.Icc sn tf, ContDiff ℝ (0 : ℕ) (seed.physCoeff w u γ d.1 t)) ∧
-        (∀ t ∈ Set.Icc sn tf, AVenhance.IsZ2Periodic (seed.physCoeff w u γ d.1 t)) ∧
-        coefficientSeminorm ρ 0 sn tf (seed.physCoeff w u γ d.1) ≠ ⊤)
+        (Measurable fun q : Set.Icc sn tf × Vec 2 => seed.physCoeff w u γ d.val q.1 q.2) ∧
+        (∀ t ∈ Set.Icc sn tf, ContDiff ℝ (0 : ℕ) (seed.physCoeff w u γ d.val t)) ∧
+        (∀ t ∈ Set.Icc sn tf, AVenhance.IsZ2Periodic (seed.physCoeff w u γ d.val t)) ∧
+        coefficientSeminorm ρ 0 sn tf (seed.physCoeff w u γ d.val) ≠ ⊤)
     (hkernel : ∀ w u (γ : seed.fam.Γ w u),
         0 < (seed.kernelOf P seedKc freshK w u γ).width ∧
         IsSpatialRegularizerTorus ρ 0 Ds sn tf cker (seed.kernelOf P seedKc freshK w u γ).width
@@ -402,7 +404,7 @@ def seedKernelOperator {D : OCData} {Ds : ℕ} {bw : ℝ} {j₀ : ℕ}
         (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (D.κ (M - 1)) ρ π 0 Ds sn tf cker
         (fun w u γ => (seed.kernelOf P seedKc freshK w u γ).width)
         (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
-        (fun w u γ d => seed.physCoeff w u γ d.1)))
+        (fun w u γ d => seed.physCoeff w u γ d.val)))
     : KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.1.root)
       (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) sn tf ρ (D.κ (M - 1)) 0 Ds :=
 {
@@ -412,7 +414,7 @@ def seedKernelOperator {D : OCData} {Ds : ℕ} {bw : ℝ} {j₀ : ℕ}
     order_ge_two := hDs
     π := π
     hπ := hπ
-    B := fun w u γ d => seed.physCoeff w u γ d.1
+    B := fun w u γ d => seed.physCoeff w u γ d.val
     hB_meas := fun w u γ d => (hcoeff w u γ d).1
     hB_smooth := fun w u γ d => (hcoeff w u γ d).2.1
     hB_per := fun w u γ d => (hcoeff w u γ d).2.2.1
@@ -433,7 +435,7 @@ theorem seed_order_zero_unique {D : OCData} {Ds : ℕ} {bw : ℝ} {j₀ : ℕ}
     (seed : GenStage D ScalarH Ds bw j₀) (M : ℕ) {sn tf ρ : ℝ}
     (R : KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.1.root)
       (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) sn tf ρ (D.κ (M - 1)) 0 Ds)
-    (hB : R.B = fun w u γ (d : ↥(Finset.Icc 2 Ds)) => seed.physCoeff w u γ d.1)
+    (hB : R.B = fun w u γ (d : ↥(Finset.Icc 2 Ds)) => seed.physCoeff w u γ d.val)
     (hC : R.C = fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
     (hS : R.S = seed.sysS P seedK freshK φ₀ hφ₀)
     (f : ∀ w : CompIn seed.comps, TorusHk 0 (ScalarH w.1.root))
@@ -462,10 +464,10 @@ theorem seed_order_zero_unique_of_budget {D : OCData} {Ds : ℕ} {bw : ℝ} {j�
     (hρ : 0 < ρ) (hν : 0 < D.κ (M - 1)) (hDs : 2 ≤ Ds)
     (hπ : ∀ w, 0 < π w) (hθ : θ ≤ 1 / 8)
     (hcoeff : ∀ w u (γ : seed.fam.Γ w u) (d : ↥(Finset.Icc 2 Ds)),
-        (Measurable fun q : Set.Icc sn tf × Vec 2 => seed.physCoeff w u γ d.1 q.1 q.2) ∧
-        (∀ t ∈ Set.Icc sn tf, ContDiff ℝ (0 : ℕ) (seed.physCoeff w u γ d.1 t)) ∧
-        (∀ t ∈ Set.Icc sn tf, AVenhance.IsZ2Periodic (seed.physCoeff w u γ d.1 t)) ∧
-        coefficientSeminorm ρ 0 sn tf (seed.physCoeff w u γ d.1) ≠ ⊤)
+        (Measurable fun q : Set.Icc sn tf × Vec 2 => seed.physCoeff w u γ d.val q.1 q.2) ∧
+        (∀ t ∈ Set.Icc sn tf, ContDiff ℝ (0 : ℕ) (seed.physCoeff w u γ d.val t)) ∧
+        (∀ t ∈ Set.Icc sn tf, AVenhance.IsZ2Periodic (seed.physCoeff w u γ d.val t)) ∧
+        coefficientSeminorm ρ 0 sn tf (seed.physCoeff w u γ d.val) ≠ ⊤)
     (hkernel : ∀ w u (γ : seed.fam.Γ w u),
         0 < (seed.kernelOf P seedKc freshK w u γ).width ∧
         IsSpatialRegularizerTorus ρ 0 Ds sn tf cker (seed.kernelOf P seedKc freshK w u γ).width
@@ -475,7 +477,7 @@ theorem seed_order_zero_unique_of_budget {D : OCData} {Ds : ℕ} {bw : ℝ} {j�
         (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (D.κ (M - 1)) ρ π 0 Ds sn tf cker
         (fun w u γ => (seed.kernelOf P seedKc freshK w u γ).width)
         (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
-        (fun w u γ d => seed.physCoeff w u γ d.1)))
+        (fun w u γ d => seed.physCoeff w u γ d.val)))
     (f : ∀ w : CompIn seed.comps, TorusHk 0 (ScalarH w.1.root))
     (U V : ∀ w : CompIn seed.comps, ℝ → TorusHk 0 (ScalarH w.1.root))
     (Uw Vw : ∀ w : CompIn seed.comps, ℝ → TorusHk 1 (ScalarH w.1.root))

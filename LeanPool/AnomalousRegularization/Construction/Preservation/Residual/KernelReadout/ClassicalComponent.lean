@@ -298,11 +298,11 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 /-- The literal finite kernel-jet flux appearing in the stored solution class. -/
 def kernelReadoutStoredFlux (G : GenStage D hr Dm bw j₀)
     (Yk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
-    (v : CompIn G.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
+    (v : CompIn G.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
   ∑ u : CompIn G.comps, ∑ γ : G.fam.Γ v u, ∑ d : Finset.Icc 2 Dm,
-    G.physCoeff v u γ d.1 t x (WithLp.toLp 2 fun w : DerivativeWord2 (d.1 - 1) =>
-      (Yk v u γ t).toFunction.jet ⟨⟨d.1 - 1, by
-        have hd := Finset.mem_Icc.mp d.2
+    G.physCoeff v u γ d.val t x (WithLp.toLp 2 fun w : DerivativeWord2 (d.val - 1) =>
+      (Yk v u γ t).toFunction.jet ⟨⟨d.val - 1, by
+        have hd := Finset.mem_Icc.mp d.property
         omega⟩, w⟩ x)
 
 omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) →
@@ -312,9 +312,9 @@ almost-everywhere higher lift. -/
 theorem kernel_readout_regularized_value_ae (G : GenStage D hr Dm bw j₀)
     (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
     (ν a b : ℝ) (drift : ℝ → Vec 2 → Vec 2)
-    (Y0 : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (Y : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (Yw : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+    (Y0 : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (Y : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (Yw : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
     (Yk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν drift k a b Y0
       (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk)
@@ -325,21 +325,21 @@ theorem kernel_readout_regularized_value_ae (G : GenStage D hr Dm bw j₀)
   filter_upwards [hsol.2.2.1 u, hsol.2.2.2.2.2.1 v u γ] with t ht hk
   have hv : (Yw u t).val (valueIndex2 (k + 1)) = (Y u t).val (valueIndex2 k) :=
     congrArg (fun Z => Z.val (valueIndex2 k)) ht
-  have hi : (ContinuousLinearMap.id ℝ (hr u.1.root)).compLp
+  have hi : (ContinuousLinearMap.id ℝ (hr u.val.root)).compLp
       ((Yw u t).val (valueIndex2 (k + 1))) = (Yw u t).val (valueIndex2 (k + 1)) := by
     apply Lp.ext
-    exact (ContinuousLinearMap.id ℝ (hr u.1.root)).coeFn_compLp _
+    exact (ContinuousLinearMap.id ℝ (hr u.val.root)).coeFn_compLp _
   change (Yk v u γ t).val (valueIndex2 (k + Dm - 1)) =
     (G.kernelOf P seedK freshK v u γ).op φ₀ hφ₀ t
-      ((ContinuousLinearMap.id ℝ (hr u.1.root)).compLp ((Yw u t).val (valueIndex2 (k + 1)))) at hk
+      ((ContinuousLinearMap.id ℝ (hr u.val.root)).compLp ((Yw u t).val (valueIndex2 (k + 1)))) at hk
   exact hk.trans (congrArg ((G.kernelOf P seedK freshK v u γ).op φ₀ hφ₀ t) (hi.trans hv))
 
 /-- At a time where kernel values match, every coefficient flux has the classical realization. -/
 theorem kernel_readout_stored_flux_ae (G : GenStage D hr Dm bw j₀)
     (P : ProvParams) (seedK freshK : ℕ → KernelSpec) {φ₀ : Vec 2 → ℝ}
     (hφ₀ : Integrable φ₀) (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀) (hφc : HasCompactSupport φ₀)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (Y : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
+    (aY : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (Y : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
     (Yk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
     (hDm : Dm ≤ k) (t : ℝ) (hY : ∀ u, IsClassicalRep (Y u t) (fun x => aY t x u) k)
     (hv : ∀ v u (γ : G.fam.Γ v u), (Yk v u γ t).val (valueIndex2 (k + Dm - 1)) =
@@ -348,11 +348,11 @@ theorem kernel_readout_stored_flux_ae (G : GenStage D hr Dm bw j₀)
     kernelReadoutStoredFlux G Yk v t =ᵐ[volume.restrict unitCube]
       coeffFluxOn P seedK freshK φ₀ G .kernel aY v t := by
   have hj (u : CompIn G.comps) (γ : G.fam.Γ v u) (d : Finset.Icc 2 Dm)
-      (w : DerivativeWord2 (d.1 - 1)) :
-      (Yk v u γ t).toFunction.jet ⟨⟨d.1 - 1, by have := Finset.mem_Icc.mp d.2; omega⟩, w⟩
+      (w : DerivativeWord2 (d.val - 1)) :
+      (Yk v u γ t).toFunction.jet ⟨⟨d.val - 1, by have := Finset.mem_Icc.mp d.property; omega⟩, w⟩
       =ᵐ[volume.restrict unitCube] fun x => orderedDerivative w
         ((G.kernelOf P seedK freshK v u γ).applyClassical φ₀ t (fun y => aY t y u)) x := by
-    have hd := Finset.mem_Icc.mp d.2
+    have hd := Finset.mem_Icc.mp d.property
     exact kernel_readout_kernel_lift_jet hφ₀ hφs hφc _ t (Y u t) (Yk v u γ t)
       (fun y => aY t y u) (hY u) (hv v u γ) (by omega) (by omega) w
   filter_upwards [ae_all_iff.mpr (fun u => ae_all_iff.mpr (fun γ =>

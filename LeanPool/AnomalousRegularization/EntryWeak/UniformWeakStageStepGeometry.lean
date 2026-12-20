@@ -599,18 +599,19 @@ structure WeakStageStepGeometry (D : OCData) (bw : ℝ) (j₀ level minBase cap 
   displacement : ∀ p, Odd p → ∀ slot t, t ∈ weakStageCutoffWindow D (level + 1) slot → ∀ z,
     ‖D.relDisp level p (D.slotAnchor (level + 1) slot) t z‖ ≤ 1 / 16
   append : ∀ (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (slot : OddSlot), IsScheduledIn D level slot.1 c.slot.1 →
+    (slot : OddSlot), IsScheduledIn D level slot.val c.slot.1 →
     ∀ Y : Vec (2 + 4 * c.chain.1.children.length),
     Y ∈ actualIndependentCoarseProductionCarrier D c.chain.1 bw (D.eps (level - 1)) j₀ level
       c.slot.1 →
-    ∀ t, t ∈ weakStageCutoffWindow D (level + 1) slot.1 → ∀ z,
-    IsAdmissibleChain D bw j₀ (level + 1) slot.1 (weakStageAppendedNativeChain c Y slot.1 t z)
+    ∀ t, t ∈ weakStageCutoffWindow D (level + 1) slot.val → ∀ z,
+    IsAdmissibleChain D bw j₀ (level + 1) slot.val (weakStageAppendedNativeChain c Y slot.val t z)
   jets : ∀ (c : WeakStageProductionContext D bw j₀ level minBase cap) (slot : OddSlot),
-    IsScheduledIn D level slot.1 c.slot.1 → ∀ t, t ∈ weakStageCutoffWindow D (level + 1) slot.1 →
+    IsScheduledIn D level slot.val c.slot.1 → ∀ t, t ∈ weakStageCutoffWindow D (level
+      + 1) slot.val →
     ∀ X : Vec 2 × Vec (2 + 4 * c.chain.1.children.length), ∀ a b j, j ≤ N →
     ‖iteratedFDeriv ℝ j (fun Z : (Vec 2 × Vec (2 + 4 * c.chain.1.children.length)) × Vec 2 =>
       independentFreshClampedTransferMatrix c.chain.1.children.length D
-        (actualIndependentCoarseParameterChain D c.chain.1) level (D.eps (level - 1)) slot.1 t Z.1
+        (actualIndependentCoarseParameterChain D c.chain.1) level (D.eps (level - 1)) slot.val t Z.1
         (D.eps level • Z.2) a b) (X, 0)‖ ≤ C
 
 end AVRegularity.EntryWeakProofs

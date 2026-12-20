@@ -569,11 +569,12 @@ namespace AVRegularity.EntryWeakProofs
 def WeakStageProductionContext.zeroChild {D : OCData} (hΛ : 1 ≤ D.Λ)
     {bw : ℝ} (hbw : 0 < bw) {j₀ level minBase cap : ℕ}
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.1 c.slot.1) :
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.1) :
     WeakStageProductionContext D bw j₀ (level + 1) minBase (cap + 1) where
   slot := slot
-  chain := ⟨weakZeroChildAnchor c.chain.1 slot.1,
-    weakZeroChildAnchor_admissible D hΛ bw hbw j₀ level c.slot.1 slot.1 c.chain.1 c.chain.2 slot.2
+  chain := ⟨weakZeroChildAnchor c.chain.1 slot.val,
+    weakZeroChildAnchor_admissible D hΛ bw hbw j₀ level c.slot.1 slot.val c.chain.1 c.chain.2
+      slot.property
       hs⟩
   base_bound := c.base_bound
   depth_bound := by

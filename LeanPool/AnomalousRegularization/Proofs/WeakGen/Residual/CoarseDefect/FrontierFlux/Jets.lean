@@ -325,7 +325,7 @@ def frontierLetterTotal {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B
     (Dc k i : ℕ) (v₀ : CompIn (c.stage i).comps) (ρ : ℝ) : ℝ :=
   ∑ d : Finset.Icc 2 Dc,
     (coefficientSeminorm ρ k (r.tq i) (r.a + A.T₀) (cdAD c Dc i v₀ d)).toReal *
-      derivativeReserveFactor ρ k (d.1 - 2)
+      derivativeReserveFactor ρ k (d.val - 2)
 
 /-- Regularity of the letter coefficient: finite seminorm, smooth and periodic on the window. -/
 def FrontierLetterReg {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B}
@@ -347,7 +347,7 @@ def FrontierJetsStep (plan : WeakPassagePlan)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
     (i : ℕ) (_hi : c.M < i) (_hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i),
     (∀ v : CompIn (c.stage (i - 1)).comps, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
-      truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
+      truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) =
         r.Ur (i - 1) v t) →
     ∀ v : CompIn (c.stage i).comps, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
       ∀ j ≤ Dc, ∀ w : DerivativeWord2 j,
@@ -371,7 +371,7 @@ def FrontierLetterStep (plan : WeakPassagePlan) : Prop :=
 def frontierDissipation {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B}
     {R : WeakPassageRequest A} (c : WeakPassageInstance plan R) (r : WeakPassageRun c)
     (i kk : ℕ) (h : WeakComparisonInput r i) (ρ : ℝ) : ℝ≥0∞ :=
-  ∑ v : CompIn (c.stage i).comps, ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹ *
+  ∑ v : CompIn (c.stage i).comps, ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
     ∫⁻ t in Set.Icc (r.tq i) (r.a + A.T₀), classicalGradFactorialSq ρ kk
       (fun x => weakFrontierField i A.Rw A.η₀ (c.stage i) (c.stage (i - 1)) (h.aU t) v x)
 
@@ -518,7 +518,7 @@ theorem weakFrontierFlux_of_steps (hcommon : WeakPassageCommonOK plan)
           refine mul_le_mul' le_rfl ?_
           refine (frontierDissipation_le_energy c r i (kOf R) h _).trans ?_
           rw [ENNReal.ofReal_pow hY0]
-          exact pow_le_pow_left' hEn 2
+          exact pow_le_pow_left hEn 2
   rw [← ENNReal.ofReal_mul hκ.le, ← ENNReal.ofReal_mul (sq_nonneg _),
     ENNReal.ofReal_le_ofReal_iff (mul_nonneg (sq_nonneg _) (sq_nonneg _))] at h1
   refine ⟨hmem, frontierFlux_real_step hκ hΛ0 hY0 h1 hLt ?_⟩

@@ -677,7 +677,7 @@ theorem unitPatch_derivative_zero_outside {ζ : ℝ → ℝ} (hζ : IsFastProfil
     fderiv ℝ (spatialPatchCutoff ζ 1 k) x = 0 := by
   have he : spatialPatchCutoff ζ 1 k =ᶠ[𝓝 x] fun _ => (0 : ℝ) :=
     (unitPatch_eventually_zero_outside hζ x).mono (fun _ hy => hy k hk)
-  simpa only [fderiv_fun_const, Pi.zero_apply] using he.fderiv_eq (𝕜 := ℝ)
+  simpa only [fderiv_fun_const] using he.fderiv_eq (𝕜 := ℝ)
 
 theorem unitPatch_finite_derivative_partition {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ)
     (x : Vec 2) :

@@ -421,7 +421,7 @@ theorem planeRetained_actualTaylor_window_initial_data_endpoint_bound
   have hGcm : Measurable (fun p : Set.Icc ta tb × Vec 2 => Gc p.1 p.2) := by
     convert hG_meas using 1
     funext p
-    exact congrFun (hGeq p.1 p.1.2) p.2
+    exact congrFun (hGeq p.val p.val.2) p.property
   have hGcsym t (ht : t ∈ Set.Icc ta tb) z : (Gc t z).IsSymm := by
     rw [hGeq t ht]
     exact hG_symm t ht z
@@ -737,7 +737,7 @@ theorem windowCover_homogeneous_endpoint_energy
     let Cjet := fun j => max (CG j) 0
     ∀ (_W : ChartWeights G v a (b - a) ϖ 0 n Cw)
       (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-        PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+        PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
           PiLp 2 (fun _ : Fin 2 => h i))
       (_hA : ∀ i j d, coefficientSeminorm r (K i) a b (A i j d) ≠ ⊤)
       (_hc : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))

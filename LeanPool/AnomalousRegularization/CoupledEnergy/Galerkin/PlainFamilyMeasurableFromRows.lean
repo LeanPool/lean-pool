@@ -48,7 +48,7 @@ tensor. -/
 theorem plainCoupledFluxTerm_value_ae (N : ℕ) (c : CoupledPlainCoefficients (h := h) N)
     (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ) (a b : ℝ)
     (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
@@ -56,13 +56,13 @@ theorem plainCoupledFluxTerm_value_ae (N : ℕ) (c : CoupledPlainCoefficients (h
     (torusCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC hp
       (coupledPlainSynthesis N i' (K i' + 1) c)).val (valueIndex2 (K i)) =ᵐ[
         volume.restrict AVenhance.unitCube]
-      fun x => A t x (coupledPlainRawTensor N c i' (d.1 - 1) x) := by
+      fun x => A t x (coupledPlainRawTensor N c i' (d.val - 1) x) := by
   have hm := torusMulCoefficient_value_ae
-    (torusPositiveDerivativeTensor (d.1 - 1) (admissibleOrders_reserve K D i i' d).1
+    (torusPositiveDerivativeTensor (d.val - 1) (admissibleOrders_reserve K D i i' d).1
       (admissibleOrders_reserve K D i i' d).2 (coupledPlainSynthesis N i' (K i' + 1) c))
     (A t) hC hp (fun l x => coefficientOrderSup_derivative_bound ρ hρ (K i) a b A hA
       l.val (Nat.le_of_lt_succ l.isLt) t ht x)
-  have hs := plainPositiveDerivativeTensor_value_ae N c i' (d.1 - 1)
+  have hs := plainPositiveDerivativeTensor_value_ae N c i' (d.val - 1)
     (admissibleOrders_reserve K D i i' d).1 (admissibleOrders_reserve K D i i' d).2
   filter_upwards [hm, hs] with x hx htensor
   exact hx.trans (congrArg (A t x) htensor)

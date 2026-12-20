@@ -34,7 +34,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeWeakSolution_affine (K : ι → ℕ) (D : ℕ) (ν a b e : ℝ)
     (he : e ≠ 0) (y : Vec 2) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -43,7 +43,7 @@ theorem planeWeakSolution_affine (K : ι → ℕ) (D : ℕ) (ν a b e : ℝ)
     (hs : IsCoupledWeakSolutionPlane ν a b v D K A f F g u w) :
     IsCoupledWeakSolutionPlane (ν * (e⁻¹) ^ 2) a b
       (fun t z => e⁻¹ • v t (y + e • z)) D K
-      (fun i i' d t z => (e⁻¹ * (e ^ (d.1 - 1))⁻¹) • A i i' d t (y + e • z))
+      (fun i i' d t z => (e⁻¹ * (e ^ (d.val - 1))⁻¹) • A i i' d t (y + e • z))
       (fun i => planeCarrierAffine e he y (f i))
       (fun i t => e⁻¹ • planeCarrierAffine e he y (F i t))
       (fun i t => planeCarrierAffine e he y (g i t))
@@ -89,7 +89,7 @@ theorem planeWeakSolution_affine (K : ι → ℕ) (D : ℕ) (ν a b e : ℝ)
     let du' := fun r k => (planeCarrierAffine e he y (w i r)).toFunction.jet
       ⟨⟨1, Nat.succ_lt_succ (Nat.succ_pos (K i))⟩, fun _ => k⟩
     let Q' := fun r => planeRawCouplingFlux K D r
-      (fun j j' d s z => (e⁻¹ * (e ^ (d.1 - 1))⁻¹) • A j j' d s (y + e • z))
+      (fun j j' d s z => (e⁻¹ * (e ^ (d.val - 1))⁻¹) • A j j' d s (y + e • z))
       (fun j => planeCarrierAffine e he y (w j r)) i
     let ff' := fun r => (e⁻¹ • planeCarrierAffine e he y (F i r)).toFunction.jet (valueIndex2 (K i))
     let gg' := fun r => (planeCarrierAffine e he y (g i r)).toFunction.jet (valueIndex2 (K i))
@@ -172,15 +172,15 @@ omit [∀ i, FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i :
   (h i)] in
 theorem torusConstantCouplingFlux_zero_ae (K : ι → ℕ) (D : ℕ) (r : ℝ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (c : ∀ i, h i) (i : ι) :
     torusRawCouplingFlux K D r A (fun j => torusConstantCarrier (K j + 1) (c j)) i
       =ᵐ[volume.restrict AVenhance.unitCube] 0 := by
   have hwords : ∀ᵐ x ∂volume.restrict AVenhance.unitCube, ∀ j,
-      ∀ d : admissibleOrders K D i j, ∀ word : DerivativeWord2 (d.1 - 1),
+      ∀ d : admissibleOrders K D i j, ∀ word : DerivativeWord2 (d.val - 1),
       (torusConstantCarrier (K j + 1) (c j)).toFunction.jet
-        ⟨⟨d.1 - 1, Nat.lt_succ_of_le (admissibleOrders_high_readout_bound K D i j d)⟩,
+        ⟨⟨d.val - 1, Nat.lt_succ_of_le (admissibleOrders_high_readout_bound K D i j d)⟩,
           word⟩ x = 0 := by
     rw [ae_all_iff]
     intro j
@@ -194,9 +194,9 @@ theorem torusConstantCouplingFlux_zero_ae (K : ι → ℕ) (D : ℕ) (r : ℝ)
     omega
   filter_upwards [hwords] with x hx
   have ht (j : ι) (d : admissibleOrders K D i j) :
-      (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
+      (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
         (torusConstantCarrier (K j + 1) (c j)).toFunction.jet
-          ⟨⟨d.1 - 1, Nat.lt_succ_of_le (admissibleOrders_high_readout_bound K D i j d)⟩,
+          ⟨⟨d.val - 1, Nat.lt_succ_of_le (admissibleOrders_high_readout_bound K D i j d)⟩,
             word⟩ x)) = 0 := by
     apply PiLp.ext
     intro word
@@ -318,7 +318,7 @@ times. -/
 theorem planeHomogeneous_trace_increment {a b ν : ℝ} (hab : a ≤ b)
     (K : ι → ℕ) (D : ℕ) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (u : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
@@ -506,7 +506,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 def planeHomogeneousIntegralAtom (K : ι → ℕ) (D : ℕ) (ν : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (w : ∀ i, ℝ → PlaneHk Set.univ (K i + 1) (h i))
     (i : ι) (ψ : PlaneHk Set.univ 1 (h i)) (j : Fin 3) (s : ℝ) : ℝ :=
@@ -521,7 +521,7 @@ def planeHomogeneousIntegralAtom (K : ι → ℕ) (D : ℕ) (ν : ℝ)
 def torusHomogeneousIntegralAtom (K : ι → ℕ) (D : ℕ) (ν : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (w : ∀ i, ℝ → TorusHk (K i + 1) (h i))
     (i : ι) (ψ : PlaneHk Set.univ 1 (h i)) (j : Fin 3) (s : ℝ) : ℝ :=
@@ -542,7 +542,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 variable (K : ι → ℕ) (D : ℕ) (ν : ℝ) (v : ℝ → Vec 2 → Vec 2)
     (A A' : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
 
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
@@ -982,7 +982,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem torusConstantCoupledSolution (K : ι → ℕ) (D : ℕ) (ν a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)) (c : ∀ i, h i) :
     IsCoupledWeakSolutionTorus ν a b v D K A (fun i => torusConstantCarrier (K i) (c i))
       (fun _ _ => 0) (fun _ _ => 0)

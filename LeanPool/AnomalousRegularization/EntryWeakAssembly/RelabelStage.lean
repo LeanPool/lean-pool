@@ -150,7 +150,7 @@ theorem weakEncoding_mass (N J : ℕ) (η : ℝ) (rootM rootR : ℕ → ℝ)
     (G Gw : GenStage D ScalarH Dm b j₀) (ι : CompIn G.comps ≃ CompIn Gw.comps)
     (he : IsWeakEncoding N J η rootM rootR G Gw ι)
     (law : BirthLaw) (hm : law.rootMass = rootM) (v : CompIn G.comps) :
-    Gw.mass law (ι v) = weakMass D N J η v.1 := by
+    Gw.mass law (ι v) = weakMass D N J η v.val := by
   unfold GenStage.mass compMass
   rw [he.2.1 v, List.map_nil, List.prod_nil, mul_one, hm]
   exact (he.2.2.1 v).1
@@ -159,7 +159,7 @@ theorem weakEncoding_readoutWeight (N J : ℕ) (η : ℝ) (rootM rootR : ℕ →
     (G Gw : GenStage D ScalarH Dm b j₀) (ι : CompIn G.comps ≃ CompIn Gw.comps)
     (he : IsWeakEncoding N J η rootM rootR G Gw ι)
     (law : BirthLaw) (hr : law.rootReadout = rootR) (v : CompIn G.comps) :
-    Gw.readoutWeight law (ι v) = weakReadoutWeight D η v.1 := by
+    Gw.readoutWeight law (ι v) = weakReadoutWeight D η v.val := by
   unfold GenStage.readoutWeight compReadout
   rw [he.2.1 v, List.map_nil, List.prod_nil, mul_one, hr]
   exact (he.2.2.1 v).2

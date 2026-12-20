@@ -164,7 +164,7 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 windows. -/
 def OldFluxContinuous (G : GenStage D hr Dm b j₀) : Prop :=
   ∀ (p : OddSlot) (c : StageCtx D b j₀ G.level p) v u (γ : G.fam.Γ v u) (d : ℕ)
-    (I : DerivativeWord2 (d - 1)), ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
+    (I : DerivativeWord2 (d - 1)), ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
     Continuous fun z => G.fam.flux p c v u γ d I t 0 z
 
 open scoped Classical in
@@ -408,12 +408,12 @@ theorem isExprFor_nonDiag (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (Dγ : ℕ) (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2)
     (hflux : 2 ≤ d → ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (t : ℝ) (X z : Vec 2),
       G'.fam.flux p ctx v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.1.recenter D (D.eps (G'.level - 1) • X))
-        then transferAt D G.level p.1 lam Dγ
+        if IsAdmissibleChain D b j₀ G'.level p.val (ctx.val.recenter D (D.eps (G'.level - 1) • X))
+        then transferAt D G.level p.val lam Dγ
           (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc) t
-          (ctx.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+          (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0) :
-    ∃ e : (p : OddSlot) → Gen .ctx G'.level p.1, G'.IsExprFor v' u' γ' d I c e := by
+    ∃ e : (p : OddSlot) → Gen .ctx G'.level p.val, G'.IsExprFor v' u' γ' d I c e := by
   have hc := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hζ hκ G.level
   have hcont := oldFluxContinuous_of_cert hΛ hζ hb G hcert.oldCert
   refine isExprFor_of_transfer hζ hΛ hb hstart G' hexp γ' d I c lam Dγ
@@ -504,9 +504,9 @@ theorem isExprFor_diag (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (I : DerivativeWord2 (d - 1)) (c : Fin 2)
     (hflux : 2 ≤ d → ∀ (q : OddSlot) (ctx : StageCtx D b j₀ G'.level q) (t : ℝ) (X z : Vec 2),
       G'.fam.flux q ctx v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level q.1 (ctx.1.recenter D (D.eps (G'.level - 1) • X))
+        if IsAdmissibleChain D b j₀ G'.level q.1 (ctx.val.recenter D (D.eps (G'.level - 1) • X))
         then C • fluxCoeff (firstSourceFlux D b j₀ Dm m ρ N p s₀ Cc0 t
-          (ctx.1.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
+          (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
         else 0) :
     ∃ e : (q : OddSlot) → Gen .ctx G'.level q.1, G'.IsExprFor v' u' γ' d I c e := by
   subst hm
@@ -640,7 +640,7 @@ theorem successorGeneration_isExprFor_menu (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfi
         ContDiff ℝ ((4 * Mn.p : ℕ) : WithTop ℕ∞) (fun y =>
           contextStrain D G'.level pc t (ch.recenter D y) (z + (D.eps G'.level)⁻¹ • y) a c)) :
     ∀ v' u' (γ' : G'.fam.Γ v' u') (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
-      ∃ e : (q : OddSlot) → Gen .ctx G'.level q.1, G'.IsExprFor v' u' γ' d I c e := by
+      ∃ e : (q : OddSlot) → Gen .ctx G'.level q.val, G'.IsExprFor v' u' γ' d I c e := by
   obtain ⟨hlev1, hlev', -, -, -, hexpIff, e, Cc, Cc0, hLF, hDL, hfl⟩ := hSucc
   intro v' u' γ' d I c
   have hlevG : G.level = G'.level + 1 := by omega
@@ -696,7 +696,7 @@ theorem successorGeneration_isExprFor (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.
         ContDiff ℝ ((4 * p : ℕ) : WithTop ℕ∞) (fun y =>
           contextStrain D G'.level pc t (ch.recenter D y) (z + (D.eps G'.level)⁻¹ • y) a c)) :
     ∀ v' u' (γ' : G'.fam.Γ v' u') (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
-      ∃ e : (q : OddSlot) → Gen .ctx G'.level q.1, G'.IsExprFor v' u' γ' d I c e := by
+      ∃ e : (q : OddSlot) → Gen .ctx G'.level q.val, G'.IsExprFor v' u' γ' d I c e := by
   have hsched1 : 1 ≤ succSchedD D₀ N p H := by
     obtain ⟨g, hg⟩ : ∃ g, H = g + 1 := ⟨H - 1, by omega⟩
     rw [hg]
@@ -749,7 +749,7 @@ theorem terminalSuccessor_generation (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.�
     (hSucc : IsActualSuccessor D Pt
       (termMenu Mt (termAlphabet NT pT DWt dWt) RT NT pT sX sZ η₀ tp cr) Gw Gt') :
     (∀ v' u' (γ' : Gt'.fam.Γ v' u') (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
-      ∃ e : (q : OddSlot) → Gen .ctx Gt'.level q.1, Gt'.IsExprFor v' u' γ' d I c e) ∧
+      ∃ e : (q : OddSlot) → Gen .ctx Gt'.level q.val, Gt'.IsExprFor v' u' γ' d I c e) ∧
       Gt'.IsSlotTransverse := by
   obtain ⟨-, -, hlev, -, -, ⟨-, hexpw, -⟩, -, -, -, hinv⟩ := hw
   obtain ⟨-, -, hG, -, hT, hcert, -⟩ := hinv

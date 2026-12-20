@@ -1093,7 +1093,7 @@ theorem readoutLinear_step_contDiff (i : ℕ) (η₀ : ℝ) (G G' : GenStage D S
     (g : CompIn G'.comps → Vec 2 → ℝ) {k : ℕ∞} (hg : ∀ v, ContDiff ℝ k (g v)) (v : CompIn G.comps) :
     ContDiff ℝ k (weakReadoutStep i η₀ G G' g v) := by
   have : weakReadoutStep i η₀ G G' g v = fun x => ∑ v' : CompIn G'.comps,
-      if compParent i v'.1 = v.1 then (D.eps (i - 1) ^ η₀) ^ (compWord i v'.1).length * g v' x
+      if compParent i v'.val = v.1 then (D.eps (i - 1) ^ η₀) ^ (compWord i v'.val).length * g v' x
         else 0 := rfl
   rw [this]
   refine ContDiff.sum fun v' _ => ?_

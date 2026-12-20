@@ -1094,10 +1094,10 @@ theorem successor_flux_unique_of_window_data (P : ProvParams)
     (hold : ∀ v ∈ G.comps, ∀ e ∈ v.births, G.level ≤ e.scale)
     (h₁ : IsActualSuccessor D P Mn G G₁)
     (h₂ : IsActualSuccessor D P Mn G G₂) (v₁ u₁ : CompIn G₁.comps) (γ₁ : G₁.fam.Γ v₁ u₁)
-    (v₂ u₂ : CompIn G₂.comps) (γ₂ : G₂.fam.Γ v₂ u₂) (hv : v₁.1 = v₂.1) (hu : u₁.1 = u₂.1)
+    (v₂ u₂ : CompIn G₂.comps) (γ₂ : G₂.fam.Γ v₂ u₂) (hv : v₁.val = v₂.val) (hu : u₁.val = u₂.val)
     (hγ : G₁.prov v₁ u₁ γ₁ = G₂.prov v₂ u₂ γ₂)
     (hnd : ∀ m', G₁.prov v₁ u₁ γ₁ ≠ Prov.letter m' .diag []) (p : OddSlot)
-    (c₁ : StageCtx D b j₀ G₁.level p) (c₂ : StageCtx D b j₀ G₂.level p) (hc : c₁.1 = c₂.1)
+    (c₁ : StageCtx D b j₀ G₁.level p) (c₂ : StageCtx D b j₀ G₂.level p) (hc : c₁.val = c₂.val)
     (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2) (hd : 2 ≤ d)
     (hcs : 0 ≤ D.cellScaleSq G.level) (hW : AVRegularity.Uniqueness.SuccWindowData D b j₀ Mn G)
     (hΩ : ∀ k A, IsAdmissibleChain D b j₀ G.level k A →
@@ -1111,17 +1111,17 @@ theorem successor_flux_unique_of_window_data (P : ProvParams)
   have hlev : G₁.level = G₂.level := by omega
   obtain ⟨hp1, hmap1, hflux1, hflux1'⟩ := hmain₁ v₁ u₁ γ₁
   obtain ⟨hp2, hmap2, hflux2, hflux2'⟩ := hmain₂ v₂ u₂ γ₂
-  have hs : (e₁ v₁ u₁ γ₁).1 = (e₂ v₂ u₂ γ₂).1 := by
-    refine succSource_eq_of_prov hl1 hnat.2.2.2 hold _ _ (e₁ v₁ u₁ γ₁).2.1 (e₂ v₂ u₂ γ₂).2.1
-      (hp1.symm.trans (hγ.trans hp2)) ?_ ?_
-    · rw [(e₁ v₁ u₁ γ₁).2.2.1, (e₂ v₂ u₂ γ₂).2.2.1, hu]
-    · rw [(e₁ v₁ u₁ γ₁).2.2.2, (e₂ v₂ u₂ γ₂).2.2.2, hv]
+  have hs : (e₁ v₁ u₁ γ₁).val = (e₂ v₂ u₂ γ₂).val := by
+    refine succSource_eq_of_prov hl1 hnat.2.2.2 hold _ _
+      (e₁ v₁ u₁ γ₁).property.1 (e₂ v₂ u₂ γ₂).property.1 (hp1.symm.trans (hγ.trans hp2)) ?_ ?_
+    · rw [(e₁ v₁ u₁ γ₁).property.2.1, (e₂ v₂ u₂ γ₂).property.2.1, hu]
+    · rw [(e₁ v₁ u₁ γ₁).property.2.2, (e₂ v₂ u₂ γ₂).property.2.2, hv]
   have hdiag : ∀ s : SuccSource G, s.prov G.level = G₁.prov v₁ u₁ γ₁ → ¬ s.IsDiag := by
     intro s hp hdg
     cases s <;> simp only [SuccSource.IsDiag] at hdg
     exact hnd G.level (by rw [← hp]; rfl)
-  have hnd1 : ¬ (e₁ v₁ u₁ γ₁).1.IsDiag := hdiag _ hp1.symm
-  have hnd2 : ¬ (e₂ v₂ u₂ γ₂).1.IsDiag := by
+  have hnd1 : ¬ (e₁ v₁ u₁ γ₁).val.IsDiag := hdiag _ hp1.symm
+  have hnd2 : ¬ (e₂ v₂ u₂ γ₂).val.IsDiag := by
     exact hdiag _ (hp2.symm.trans hγ.symm)
   have e1 := hflux1 hnd1 p c₁ d I t X z hd
   have e2 := hflux2 hnd2 p c₂ d I t X z hd

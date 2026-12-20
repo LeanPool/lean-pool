@@ -187,11 +187,11 @@ theorem arrJetG_push_famMap (hζ : IsFastProfile D.ζ) (hW : ∀ q ∈ W, q.2.We
     {A : W → Fin 2 → CArr}
     (hA : ∀ k, ArrJetG (famAlg D bw j₀ 𝒮 i p W) r (fun q => A q k)) (c : Fin 2) :
     ArrJetG (famAlg D bw j₀ 𝒮 i p W) r (fun q : W =>
-      chartArr (fun x => jacMatrix (q.1.2.famMap D q.1.1) (q.1.2.famMapInv D q.1.1 x))
-        (q.1.2.famMapInv D q.1.1) (q.1.2.famMap D q.1.1) K (A q) c) :=
-  arrJetG_push (repAlg_famAlg D bw j₀ 𝒮 i p W) (fun q => contDiff_famMap q.1.2 q.1.1)
+      chartArr (fun x => jacMatrix (q.val.2.famMap D q.val.1) (q.val.2.famMapInv D q.val.1 x))
+        (q.val.2.famMapInv D q.val.1) (q.val.2.famMap D q.val.1) K (A q) c) :=
+  arrJetG_push (repAlg_famAlg D bw j₀ 𝒮 i p W) (fun q => contDiff_famMap q.val.2 q.val.1)
     (fun b => jetRep_toG (jetRep_famMap hζ hW (r + K + 1) b))
-    (fun q => contDiff_famMapInv q.1.2 q.1.1) (fun q => famMapInv_zero hζ q.1.2 q.1.1)
+    (fun q => contDiff_famMapInv q.val.2 q.val.1) (fun q => famMapInv_zero hζ q.val.2 q.val.1)
     (fun b => jetRep_toG (jetRep_famMapInv hζ hW r b)) hA c
 
 /-- **Jets of the pulled array** by `(famMap t, famMapInv t)`. -/
@@ -199,8 +199,8 @@ theorem arrJetG_pull_famMap (hζ : IsFastProfile D.ζ) (hW : ∀ q ∈ W, q.2.We
     {B : W → Fin 2 → CArr}
     (hB : ∀ k, ArrJetG (famAlg D bw j₀ 𝒮 i p W) r (fun q => B q k)) (c : Fin 2) :
     ArrJetG (famAlg D bw j₀ 𝒮 i p W) r (fun q : W =>
-      chartArr (fun x => (jacMatrix (q.1.2.famMap D q.1.1) x)⁻¹)
-        (q.1.2.famMap D q.1.1) (q.1.2.famMapInv D q.1.1) K (B q) c) := by
+      chartArr (fun x => (jacMatrix (q.val.2.famMap D q.val.1) x)⁻¹)
+        (q.val.2.famMap D q.val.1) (q.val.2.famMapInv D q.val.1) K (B q) c) := by
   have hG : ∀ b j : Fin 2, ∀ r, JetRep D bw j₀ 𝒮 i p W r
       (fun t A w => ((A.recenter D w).famJac D t)⁻¹ b j) := by
     intro b j r
@@ -208,16 +208,18 @@ theorem arrJetG_pull_famMap (hζ : IsFastProfile D.ζ) (hW : ∀ q ∈ W, q.2.We
       (i := i) (p := p) (.jacInv b j)
     exact jetRep_covariant hζ r hs hf hd fun q _ w => by rw [hv]; rfl
   have e : ∀ (q : W) (x : Vec 2) (c k : Fin 2),
-      (jacMatrix (q.1.2.famMap D q.1.1) x)⁻¹ c k = ((q.1.2.recenter D x).famJac D q.1.1)⁻¹ c k :=
-    fun q x c k => by rw [jacMatrix_famMap hζ q.1.2 (hW q.1 q.2) q.1.1 x]
-  refine arrJetG_pull (repAlg_famAlg D bw j₀ 𝒮 i p W) (fun q => famMap_zero q.1.2 q.1.1)
-    (fun q => (contDiff_famMap q.1.2 q.1.1).of_le (by exact_mod_cast le_top))
-    (fun b => jetRep_toG (jetRep_famMap hζ hW r b)) (fun q => contDiff_famMapInv q.1.2 q.1.1)
+      (jacMatrix (q.val.2.famMap D q.val.1) x)⁻¹ c k =
+        ((q.val.2.recenter D x).famJac D q.val.1)⁻¹ c k :=
+    fun q x c k => by rw [jacMatrix_famMap hζ q.val.2 (hW q.val q.property) q.val.1 x]
+  refine arrJetG_pull (repAlg_famAlg D bw j₀ 𝒮 i p W) (fun q => famMap_zero q.val.2 q.val.1)
+    (fun q => (contDiff_famMap q.val.2 q.val.1).of_le (by exact_mod_cast le_top))
+    (fun b => jetRep_toG (jetRep_famMap hζ hW r b)) (fun q => contDiff_famMapInv q.val.2 q.val.1)
     (fun b => jetRep_toG (jetRep_famMapInv hζ hW (r + K) b)) (fun c k => ?_) (fun c k q => ?_) hB c
   · simp_rw [e]
     exact jetRep_toG (hG c k r)
   · simp_rw [e]
-    exact (contDiff_famJacInv hζ q.1.2 (hW q.1 q.2) q.1.1 c k).of_le (by exact_mod_cast le_top)
+    exact (contDiff_famJacInv hζ q.val.2 (hW q.val q.property) q.val.1 c k).of_le
+      (by exact_mod_cast le_top)
 
 /-- **Push by the chart pair** as an array operator (value level). -/
 theorem pushFlux_famMap_applyArr (hζ : IsFastProfile D.ζ) (A : RealChain) (t : ℝ) (K : ℕ)

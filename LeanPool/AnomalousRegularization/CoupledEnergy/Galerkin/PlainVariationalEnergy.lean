@@ -200,18 +200,18 @@ def plainDriftIntegrand (N : ℕ) (v : Vec 2 → Vec 2)
 /-- Spatial integrand for every admissible higher-order coupling entry. -/
 def plainCouplingIntegrand (N D : ℕ) (K : ι → ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (r c : CoupledFourierModeIndex (h := h) N) (x : Vec 2) : ℝ :=
   -∑ i, ∑ i', ∑ d : admissibleOrders K D i i', ∑ k : Fin 2,
-    inner ℝ (A i i' d x (coupledModeTensor N c i' (d.1 - 1) x) k)
+    inner ℝ (A i i' d x (coupledModeTensor N c i' (d.val - 1) x) k)
       (coupledModeJet N r i 1 (fun _ => k) x)
 
 /-- The literal Fourier coefficient matrix for diffusion, drift and coupling. -/
 def plainFourierMatrix (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (t : ℝ) (r c : CoupledFourierModeIndex (h := h) N) : ℝ :=
   ∫ x in AVenhance.unitCube,

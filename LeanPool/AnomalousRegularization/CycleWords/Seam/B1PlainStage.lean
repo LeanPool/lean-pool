@@ -355,7 +355,7 @@ theorem wordChain_flux_of_compactDatum (hD : 2 ≤ D) (π : ι → ℝ) (hπ : �
     (hL : ∀ j, IsCycleLetter π (letters j) (Icc a b ×ˢ Set.univ) J H)
     (κ : Fin (N + 1) → ι → ℕ) (hreserve : ∑ j, (letters j).order ≤ J)
     (hc : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ j.succ x + o.1 ≤ κ j.castSucc y + 2)
+      κ j.succ x + o.val ≤ κ j.castSucc y + 2)
     (X0 : Vec 2) (δ : ℝ)
     (hm : ∀ j x u o (k : Fin ((letters j).edge x u o).length), ∀ wd X z,
       Measurable (fun t => (((letters j).edge x u o).get k).coeff wd t X z))
@@ -404,8 +404,9 @@ theorem wordChain_flux_of_compactDatum (hD : 2 ≤ D) (π : ι → ℝ) (hπ : �
     hwb f U Uw hsol hf M hb i x
   obtain ⟨F, hF, hFid, -⟩ := hcap
   have hc' : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      cappedWordSlots κ 0 d j.succ x + o.1 ≤ cappedWordSlots κ 0 d j.castSucc y + 2 :=
-    fun j x y o hne => cappedWordSlots_edge_compatible κ 0 d j x y o.1 (Finset.mem_Icc.mp o.2).1
+      cappedWordSlots κ 0 d j.succ x + o.val ≤ cappedWordSlots κ 0 d j.castSucc y + 2 :=
+    fun j x y o hne => cappedWordSlots_edge_compatible κ 0 d j x y o.val
+      (Finset.mem_Icc.mp o.property).1
       (nonempty_letter_order_le (hL j) x y o hne) (hc j x y o hne)
   refine ⟨F, hF, ?_⟩
   filter_upwards [hFid] with t ht k
@@ -462,7 +463,7 @@ def CompactChainEndpointMomentsStatement : Prop :=
   ∀ (κ : Fin (N + 1) → ι → ℕ),
   (∑ j, (letters j).order ≤ J) →
   (∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ j.succ x + o.1 ≤ κ j.castSucc y + 2) →
+      κ j.succ x + o.val ≤ κ j.castSucc y + 2) →
   ∀ (X0 : Vec 2),
   ∀ (δ : ℝ),
   (∀ j x u o (k : Fin ((letters j).edge x u o).length), ∀ wd X z,

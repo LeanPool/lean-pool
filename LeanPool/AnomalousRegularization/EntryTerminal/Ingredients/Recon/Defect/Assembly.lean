@@ -44,9 +44,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
@@ -231,7 +231,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem rootFluxDefect_smooth (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
-    (G G' : GenStage D hr Dm bw j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (G G' : GenStage D hr Dm bw j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (t : ℝ) (n : ℕ)
     (hcoef : ∀ (v u : CompIn G'.comps) (γ : G'.fam.Γ v u) (d : ℕ),
       ContDiff ℝ (n : ℕ) (G'.physCoeff v u γ d t) ∧ IsZ2Periodic (G'.physCoeff v u γ d t))
@@ -839,7 +839,7 @@ theorem reconMeanFluxAt_of_ctx
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw
       Ce cker j₀ M) (x : TermResAux c) (kc : ℕ)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     ReconMeanFluxAt c x kc F1 F2 F3 := by
   intro hreal hsm v t ht
   obtain ⟨h1, h2, h3⟩ := hreal
@@ -899,7 +899,7 @@ theorem reconW_bounded (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout -
 /-- `‖F_c s‖` is integrable on the window. -/
 theorem reconFc_norm_integrable (kc : ℕ)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (v : CompIn c.Gw.comps)
     (h1 : MemLp (F1 v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀))))
     (h2 : MemLp (F2 v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀))))
@@ -1061,7 +1061,7 @@ theorem reconDefectConvPlusAt_of_glued_swap
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (hG : ∀ r ∈ Finset.range (A.dW + 1), ReconGluedMeanAt c r) (hS : ReconMacroSwapAt c kc hW hf) :
     ReconDefectConvPlusAt c x kc ℓ hW hf F1 F2 F3 :=
   reconDefectConvPlusAt_of_steps c x kc ℓ hW hf F1 F2 F3

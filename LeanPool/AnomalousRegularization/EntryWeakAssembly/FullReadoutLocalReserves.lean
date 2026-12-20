@@ -101,9 +101,9 @@ theorem isKernelWeakSolutionTorus_reindex [Fintype ι₁] [Fintype ι₂] [∀ i
     [∀ i j, Fintype (Γ₂ i j)] (σ : ι₁ ≃ ι₂) (e : ∀ i j, Γ₁ i j ≃ Γ₂ (σ i) (σ j))
     {ν t₀ t₁ : ℝ} {bv : ℝ → Vec 2 → Vec 2} {k Dm : ℕ}
     {B₁ : ∀ (i j : ι₁) (_ : Γ₁ i j) (d : ↥(Finset.Icc 2 Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => ℝ))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => ℝ))}
     {B₂ : ∀ (i j : ι₂) (_ : Γ₂ i j) (d : ↥(Finset.Icc 2 Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => ℝ))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => ℝ))}
     {S₁ : ∀ i j (_ : Γ₁ i j), ℝ → (Lp ℝ 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]
       (Lp ℝ 2 (volume.restrict AVenhance.unitCube))}
     {S₂ : ∀ i j (_ : Γ₂ i j), ℝ → (Lp ℝ 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]
@@ -139,14 +139,14 @@ theorem isKernelWeakSolutionTorus_reindex [Fintype ι₁] [Fintype ι₂] [∀ i
   · intro i' t ht φ
     obtain ⟨i, rfl⟩ := σ.surjective i'
     have hflux : (fun s x => ∑ j' : ι₂, ∑ α' : Γ₂ (σ i) j', ∑ d : ↥(Finset.Icc 2 Dm),
-        B₂ (σ i) j' α' d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          (y' (σ i) j' α' s).toFunction.jet ⟨⟨d.1 - 1, by
-            have := Finset.mem_Icc.1 d.2
+        B₂ (σ i) j' α' d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          (y' (σ i) j' α' s).toFunction.jet ⟨⟨d.val - 1, by
+            have := Finset.mem_Icc.1 d.property
             omega⟩, word⟩ x)) =
         (fun s x => ∑ j : ι₁, ∑ α : Γ₁ i j, ∑ d : ↥(Finset.Icc 2 Dm),
-        B₁ i j α d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          (y i j α s).toFunction.jet ⟨⟨d.1 - 1, by
-            have := Finset.mem_Icc.1 d.2
+        B₁ i j α d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          (y i j α s).toFunction.jet ⟨⟨d.val - 1, by
+            have := Finset.mem_Icc.1 d.property
             omega⟩, word⟩ x)) := by
       funext s x
       rw [← σ.sum_comp]

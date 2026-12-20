@@ -264,8 +264,8 @@ def weakSourceCoefficientIdentity (G : GenStage D ScalarH Dm b j₀) (P : ProvPa
     (ht : G.HasTags P) (S : Finset Comp) (m N R Din : ℕ) (hDin : 1 ≤ Din)
     (hDm : N + Din ≤ Dm) (rW η : ℝ) (heps : ∀ i, 0 < D.eps i) (hrW : 0 < rW)
     (v u : CompIn S) (γ : weakSourceEdge G S m N R Din v u) :
-    CoefficientIdentity Dm (ScalarH u.1.root) (ScalarH v.1.root) where
-  map := rootPathMap ScalarH u.1.root [] v.1.root
+    CoefficientIdentity Dm (ScalarH u.val.root) (ScalarH v.val.root) where
+  map := rootPathMap ScalarH u.val.root [] v.val.root
   record := weakSourceRecord G P ht m rW η heps hrW γ.1
   maxOrder := γ.1.degree
   two_le := (weakSource_degree_bounds G N R Din hDin γ.1 γ.2.1).1
@@ -817,8 +817,8 @@ namespace AVRegularity.WeakEntryProofs
 variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} {P : ProvParams}
   {φ₀ : Vec 2 → ℝ} {hφ₀ : Integrable φ₀} {n : ℕ+} {M J K r : ℕ} {a T : ℝ}
   {θ : ℝ → Vec 2 → ℝ} {stage : ℕ → GenStage D ScalarH Dm b j₀} {tq : ℕ → ℝ}
-  {U : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk K (ScalarH v.1.root)}
-  {Uw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (K + 1) (ScalarH v.1.root)}
+  {U : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk K (ScalarH v.val.root)}
+  {Uw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (K + 1) (ScalarH v.val.root)}
   {Uk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u),
     ℝ → TorusHk (K + Dm - 1) (ScalarH u.1.root)}
 

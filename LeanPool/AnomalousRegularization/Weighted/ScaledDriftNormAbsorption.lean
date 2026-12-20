@@ -426,7 +426,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (E i)] [∀ (i : ι), BorelSpace (E i)
 theorem coupledWeakSolution_h1_trace_data {ν a b : ℝ}
     {v : ℝ → Vec 2 → Vec 2} {D : ℕ} {K : ι → ℕ}
     {A : ∀ (i i' : ι) (d : AVRegularity.admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => E i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => E i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => E i))}
     {f : ∀ i, PlaneHk Set.univ (K i) (E i)}
     {F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => E i))}
@@ -467,7 +467,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (E i)] [∀ (i : ι), BorelSpace (E i)
 theorem coupledWeakSolution_planeWeakHilbertCurve {ν a b : ℝ}
     {v : ℝ → Vec 2 → Vec 2} {D : ℕ} {K : ι → ℕ}
     {A : ∀ (i i' : ι) (d : AVRegularity.admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => E i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => E i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => E i))}
     {f : ∀ i, PlaneHk Set.univ (K i) (E i)}
     {F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => E i))}

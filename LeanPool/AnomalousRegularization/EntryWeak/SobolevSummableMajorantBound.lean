@@ -82,8 +82,7 @@ def windowJointSourceReserve (H : ℕ) (I : Set ℝ) (hI : MeasurableSet I)
   derivative_bound n hn t X := by
     by_cases ht : t ∈ I
     · simpa only [timeWindowSource, ite_eq_left ht] using hb n hn t ht X
-    · simpa only [timeWindowSource, ite_eq_right ht, iteratedFDeriv_fun_zero,
-        Pi.zero_apply, norm_zero] using hB n
+    · simpa only [timeWindowSource, ite_eq_right ht, iteratedFDeriv_fun_zero, norm_zero] using hB n
 
 end AVRegularity.EntryWeakProofs
 end
@@ -207,7 +206,7 @@ def cutoffSourceReserve (H : ℕ) (U : Set (Vec 2)) (hU : IsOpen U)
     · have hz := cutoffSource_eventually_zero χ f t X (fun hh => hX (hs hh))
       rw [(hz.iteratedFDeriv ℝ n).self_of_nhds]
       change ‖iteratedFDeriv ℝ n (fun _ : Vec 2 × Vec 2 => (0 : E)) X‖ ≤ _
-      rw [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+      rw [iteratedFDeriv_fun_zero, norm_zero]
       exact mul_nonneg (norm_nonneg _) (Finset.sum_nonneg fun i _ =>
         mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (Qχ.budget_nonneg i)) (hB _))
 
@@ -328,7 +327,7 @@ def JointSourceReserve.zero (H : ℕ) : JointSourceReserve H (fun _ _ _ => (0 : 
   budget _ := 0
   budget_nonneg _ := le_rfl
   derivative_bound _ _ _ _ := by
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, le_refl]
+    simp only [iteratedFDeriv_fun_zero, norm_zero, le_refl]
 end
 
 /-! Genuine slow directional words spend only their actual finite joint derivative reserve. -/
@@ -448,12 +447,12 @@ theorem realJetFourier_norm_le (K : ℕ) (f : TorusHk K ℝ) (a : JetIndex2 K) :
 
 /-- The square-summable scalar sequence of norms of a complex Fourier sequence. -/
 def fourierNormSequence (f : lp (fun _ : Frequency => ℂ) 2) : lp (fun _ : Frequency => ℝ) 2 :=
-  ⟨fun k => ‖f k‖, f.property.norm⟩
+  ⟨fun k => ‖f k‖, f.memℓp.norm⟩
 
 theorem fourierNormSequence_norm (f : lp (fun _ : Frequency => ℂ) 2) :
     ‖fourierNormSequence f‖ = ‖f‖ := by
   have he (k : Frequency) : ‖fourierNormSequence f k‖ = ‖f k‖ := by
-    exact Real.norm_of_nonneg (norm_nonneg _)
+    exact Real.norm_of_nonneg (norm_nonneg (f k))
   exact le_antisymm (lp.norm_mono (by norm_num) (fun k => (he k).le))
     (lp.norm_mono (by norm_num) (fun k => (he k).ge))
 
@@ -1154,7 +1153,7 @@ theorem realJetFourier_weight_point_bound (K : ℕ) (f : TorusHk K ℝ)
     latticeWeight k * ‖realJetFourier K f a k‖ ≤ 4 * ‖Complex.ofRealCLM‖ * ‖f‖ := by
   have hh := (lp.norm_apply_le_norm (by norm_num : (2 : ℝ≥0∞) ≠ 0)
     (weightedRealJetFourier K f a ha) k).trans (weightedRealJetFourier_norm_le K f a ha)
-  simpa only [weightedRealJetFourier, norm_smul, Real.norm_eq_abs,
+  simpa only [weightedRealJetFourier, lp.coe_mk, norm_smul, Real.norm_eq_abs,
     abs_of_pos (latticeWeight_pos k)] using hh
 
 theorem realJetFourier_summable_majorant (K : ℕ) (f : TorusHk K ℝ)

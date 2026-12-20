@@ -197,9 +197,9 @@ def coarseCoeffDot {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) (B : ℝ) (b : ℝ → Vec 2 → Vec 2) (D H : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) {K k : ℕ} (W : ∀ v, ℝ → TorusHk K (h v))
     (Fc : ∀ v, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => h v)))
@@ -244,9 +244,9 @@ theorem coarseCoeff_prim {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → 
     [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {t₀ t₁ B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H k N : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {f : ∀ v, TorusHk N (h v)}
     {W : ∀ v, ℝ → TorusHk (k + 1 + D) (h v)}
@@ -896,7 +896,7 @@ theorem edgeFlux_quiet_overlap_atlas_right_of_contDiff (F : ChartedFamily ι h D
     (x : Vec 2) (a₀ : Fin 2) :
     ∑ i' : ι, ∑ d : admissibleOrders K D i i',
         edgeCoefficient F ν e E actual K i i' d t x
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             orderedDerivative word (fun y => U y i') x) a₀ =
       ∑ j : Fin 2, chartInvJacobian ⇑((F.piece q).material t).symm x a₀ j •
         labelEdgeFlux F ν e E q (actual q) t (fun y => U ((F.piece q).material t y)) i
@@ -930,7 +930,7 @@ theorem obs_family_flux {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ} (hΛ : 1 �
     (hU : ContDiff ℝ (r : ℕ∞) U) (hrD : D ≤ r + 1) (v : ι) (x : Vec 2) (a₀ : Fin 2) :
     ∑ i' : ι, ∑ d : admissibleOrders K D v i',
         edgeCoefficient F ν e E actual K v i' d t x
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             orderedDerivative word (fun y => U y i') x) a₀ =
       ∑ j : Fin 2, chartInvJacobian ⇑((F.piece (pp k)).material t).symm x a₀ j •
         labelEdgeFlux F ν e E (pp k) (actual (pp k)) t

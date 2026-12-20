@@ -377,7 +377,7 @@ theorem weakPassage_production_data (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ
     ∃ (s : WeakSource G)
       (Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (s.pathLen + 1)) (fun _ => ℝ))
       (Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)),
-      s.Valid Mn.N Mn.R Din ∧ s.srcComp G.level = u.1 ∧ s.tgtComp G.level = v.1 ∧
+      s.Valid Mn.N Mn.R Din ∧ s.srcComp G.level = u.val ∧ s.tgtComp G.level = v.val ∧
       (G'.fam.identity v u γ).maxOrder = s.degree ∧
       (G'.fam.identity v u γ).record.size = (s.weakTag P G.level rW Mn.η0).size ∧
       s.IsLiftFamily Mn.sX Mn.sZ Mn.N (D.eps (G.level - 1)) Cc ∧
@@ -391,14 +391,15 @@ theorem weakPassage_production_data (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ
         (word : DerivativeWord2 (d - 1)) (t : ℝ) (Y z : Vec 2), 2 ≤ d →
       G'.fam.dimFlux (D.kap G'.level) (D.eps G'.level) (D.eps (G'.level - 1))
         p c v u γ d word t Y z =
-      if IsAdmissibleChain D bw j₀ G'.level p.1 (c.1.recenter D Y) then
-        s.lam G.level Mn.η0 • ∑ᶠ (slot : ℤ) (_ : Odd slot ∧ IsScheduledIn D (G.level - 1) slot p.1),
+      if IsAdmissibleChain D bw j₀ G'.level p.val (c.val.recenter D Y) then
+        s.lam G.level Mn.η0 • ∑ᶠ (slot : ℤ) (_ : Odd slot ∧ IsScheduledIn D
+          (G.level - 1) slot p.val),
           ocCutoff D.α D.q D.Λ G.level slot t • transportedCoeff
-            (fun h => (childTransition D slot t ((c.1.recenter D Y).recenter D h)
+            (fun h => (childTransition D slot t ((c.val.recenter D Y).recenter D h)
               (z + (D.eps (G.level - 1))⁻¹ • h))⁻¹) s.degree
             (fun d I => fluxCoeff
               (s.fluxOp (D.eps (G.level - 1)) Cc Cc0 slot t
-                ((c.1.recenter D Y).appendChild D slot t z)) d I 0) (d - 1) word 0
+                ((c.val.recenter D Y).appendChild D slot t z)) d I 0) (d - 1) word 0
       else 0 := by
   classical
   obtain ⟨_, hlevel, _, _, _, e, idx, Cc, Cc0, hlift, hzero, _, he⟩ := hp
@@ -417,7 +418,7 @@ theorem weakPassage_production_data (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ
   · have hden : D.kap G'.level * D.eps G'.level ^ (d - 2) =
         D.kap (G.level - 1) * D.eps (G.level - 1) ^ (d - 2) := by rw [hlevel]
     rw [hden]
-    exact weak_transferAt_dimensionalization D G.level p.1 _ _ _ t _ z d word
+    exact weak_transferAt_dimensionalization D G.level p.val _ _ _ t _ z d word
       (weakData_kap_pos D hΛ hζ hband _).ne' (Construction.Stream.ocEpsilon_pos hΛ).ne'
   · exact smul_zero _
 end
@@ -706,18 +707,18 @@ theorem weakPassage_dimFlux_recenter
     (hp : IsWeakPassage D P Mn rW Din G G') (ht : G'.HasTags P)
     (v u : CompIn G'.comps) (γ : G'.fam.Γ v u) (p : OddSlot)
     (c : StageCtx D bw j₀ G'.level p) (h : Vec 2)
-    (hc : IsAdmissibleChain D bw j₀ G'.level p.1 (c.1.recenter D h))
+    (hc : IsAdmissibleChain D bw j₀ G'.level p.val (c.val.recenter D h))
     (d : ℕ) (hd : 2 ≤ d) (word : DerivativeWord2 (d - 1)) (t : ℝ) (Y z : Vec 2) :
     G'.fam.dimFlux (D.kap G'.level) (D.eps G'.level) (D.eps (G'.level - 1))
       p c v u γ d word t (h + Y) z =
     G'.fam.dimFlux (D.kap G'.level) (D.eps G'.level) (D.eps (G'.level - 1))
-      p ⟨c.1.recenter D h, hc⟩ v u γ d word t Y z := by
+      p ⟨c.val.recenter D h, hc⟩ v u γ d word t Y z := by
   obtain ⟨s, Cc, Cc0, _, _, _, _, _, _, _, hf⟩ :=
     weakPassage_production_data hΛ hζ hband P Mn rW Din G G' hp ht v u γ
-  rw [hf p c d word t (h + Y) z hd, hf p ⟨c.1.recenter D h, hc⟩ d word t Y z hd]
+  rw [hf p c d word t (h + Y) z hd, hf p ⟨c.val.recenter D h, hc⟩ d word t Y z hd]
   dsimp only
   simp only [Providers.GenSem.recenter_recenter D hζ, add_assoc]
-  rw [Providers.GenSem.recenter_recenter D hζ c.1 h Y]
+  rw [Providers.GenSem.recenter_recenter D hζ c.val h Y]
 
 end AVRegularity.EntryWeakProofs
 end
@@ -819,20 +820,21 @@ theorem weakSource_inherited_native_readout
     (Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ))
     (Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ))
     (p : OddSlot) (A : StageCtx D bw j₀ G.level p) (t : ℝ) :
-    (WeakSource.inherited w h π n).fluxOp ρ Cc Cc0 p.1 t A.1 =
+    (WeakSource.inherited w h π n).fluxOp ρ Cc Cc0 p.val t A.val =
       pathMeanFlux D G.level ρ
-        (familyLiftData D G.level p.1 A.1 ρ (pathEdges G π p A)) (Cc p.1 A.1) n t := by
-  have hA : IsAdmissibleChain D bw j₀ G.level p.1 A.1 ∧ Odd p.1 := ⟨A.2, p.2⟩
+        (familyLiftData D G.level p.val A.val ρ (pathEdges G π p A)) (Cc p.val A.val) n t := by
+  have hA : IsAdmissibleChain D bw j₀ G.level p.val A.val ∧ Odd p.val := ⟨A.property, p.property⟩
   simp only [WeakSource.fluxOp, dite_eq_left hA]
 
 theorem weakSource_eddy_native_readout
     (v : CompIn G.comps) (w : List WordLetter) (n : ℕ) (ρ : ℝ)
     (Cc Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ))
     (p : OddSlot) (A : StageCtx D bw j₀ G.level p) (t : ℝ) :
-    (WeakSource.eddy v w n).fluxOp ρ Cc Cc0 p.1 t A.1 =
+    (WeakSource.eddy v w n).fluxOp ρ Cc Cc0 p.val t A.val =
       weakEddyFlux D G.level ρ
-        (familyLiftData (Dm := Dm) D G.level p.1 A.1 ρ (fun _ _ _ => [])) (Cc0 p.1 A.1) n t := by
-  have hA : IsAdmissibleChain D bw j₀ G.level p.1 A.1 ∧ Odd p.1 := ⟨A.2, p.2⟩
+        (familyLiftData (Dm := Dm) D G.level p.val A.val ρ (fun _ _ _ => []))
+          (Cc0 p.val A.val) n t := by
+  have hA : IsAdmissibleChain D bw j₀ G.level p.val A.val ∧ Odd p.val := ⟨A.property, p.property⟩
   simp only [WeakSource.fluxOp, dite_eq_left hA]
 
 end AVRegularity.EntryWeakProofs

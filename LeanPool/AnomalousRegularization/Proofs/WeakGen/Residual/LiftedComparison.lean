@@ -41,7 +41,7 @@ theorem weakNativeQuietFastIndependent (hplan : WeakPassageCommonOK plan)
     (v u : CompIn (c.stage i).comps) (γ : (c.stage i).fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) :
     IsFastIndependentOn (ocTrimmedQuietTimes c.D.α c.D.q c.D.Λ c.D.ζ i ∩
-      ocPulseWindow c.D.α c.D.q c.D.Λ i p.1) ((c.stage i).fam.flux p ctx v u γ d I) := by
+      ocPulseWindow c.D.α c.D.q c.D.Λ i p.val) ((c.stage i).fam.flux p ctx v u γ d I) := by
   have hbase : weakCommonCoeffPlan.baseThreshold B ≤ A.Λ := (hplan.1 B).trans c.base_ge
   have hlev : weakCommonCoeffPlan.levelThreshold (weakCoeffRequestOne R) c.j₀ ≤ c.M :=
     (hplan.2 R c.j₀).trans c.level_ge

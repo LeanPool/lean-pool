@@ -219,7 +219,7 @@ omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
 theorem planeCoupledFluxTerm_weighted_time_energy_ne_top {a b : ℝ}
     (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hc : ∀ t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A t))
@@ -232,7 +232,7 @@ theorem planeCoupledFluxTerm_weighted_time_energy_ne_top {a b : ℝ}
         (clampPoint a b hab t) (clampPoint a b hab t).property
         (hc _ (clampPoint a b hab t).property) (w t))) ≠ ⊤ := by
   let C := ENNReal.ofReal ((coefficientSeminorm ρ (K i) a b A).toReal ^ 2) *
-    ENNReal.ofReal ((derivativeReserveFactor ρ (K i) (d.1 - 1)) ^ 2)
+    ENNReal.ofReal ((derivativeReserveFactor ρ (K i) (d.val - 1)) ^ 2)
   have hC : C ≠ ⊤ := ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
   have hm := storedChartFactorialEnergy_time_aemeasurable ρ (fun x => q x ^ 2)
     (hq.pow 2) (fun x => sq_pos_of_pos (hq0 x)) _ w hw
@@ -313,7 +313,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeCoupledFluxTerm_weighted_gradient_norm
     (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i u : ι) (d : admissibleOrders K D i u)
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
@@ -323,15 +323,15 @@ theorem planeCoupledFluxTerm_weighted_gradient_norm
       (planeCoupledFluxTerm ρ hρ K D a b i u d A hA t ht hC U).toFunction.jet β x)) :
     ‖scalarWeightedFactorialJet ρ (planeMomentSquareRoot n ϖ zc)
       (planeCoupledFluxTerm ρ hρ K D a b i u d A hA t ht hC U) hD‖ ≤
-      Real.sqrt (Fintype.card (DerivativeWord2 (d.1 - 1)) : ℝ) *
+      Real.sqrt (Fintype.card (DerivativeWord2 (d.val - 1)) : ℝ) *
         (coefficientSeminorm ρ (K i) a b A).toReal *
-          derivativeReserveFactor ρ (K i) (d.1 - 2) *
+          derivativeReserveFactor ρ (K i) (d.val - 2) *
             ‖polynomialWeightedGradientJet n ϖ zc ρ hρ U he‖ := by
   have hb := planeCoupledFluxTerm_weighted_gradient_budget
     ρ hρ K D a b i u d A hA t ht hC n ϖ zc U he
   rw [← scalarWeightedFactorialJet_moment_normSq n ϖ zc ρ _ hD,
     ← polynomialWeightedGradientJet_normSq n ϖ zc ρ hρ U he] at hb
-  have hr : 0 ≤ derivativeReserveFactor ρ (K i) (d.1 - 2) := by
+  have hr : 0 ≤ derivativeReserveFactor ρ (K i) (d.val - 2) := by
     unfold derivativeReserveFactor
     positivity
   exact norm_le_of_ennreal_card_square_budget _ _ _ _ _ ENNReal.toReal_nonneg hr hb
@@ -659,10 +659,10 @@ theorem preparationReferenceCellSourceCoefficient_joint_measurable
   have htime (t : ℝ) : ((e⁻¹) ^ 2 * ν)⁻¹ * t = ν⁻¹ * (e ^ 2 * t) := by
     rw [mul_inv_rev, inv_pow, inv_inv, mul_assoc]
   have hh := reference_physicalCoefficient_joint_measurable F hc ν e E K hs hmeas hwmeas
-    actual s v u d.1
+    actual s v u d.val
   have hi := affineTimeScaledCoefficient_joint_measurable a b ((e⁻¹) ^ 2 * ν)
-    ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹) e hσ yc
-    (physicalCoefficient (referenceChartedFamily F hφ s) ν e E actual v u d.1) hh
+    ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹) e hσ yc
+    (physicalCoefficient (referenceChartedFamily F hφ s) ν e E actual v u d.val) hh
   rw [show (e⁻¹) ^ 2 * (ν * a) = ((e⁻¹) ^ 2 * ν) * a by rw [mul_assoc],
     show (e⁻¹) ^ 2 * (ν * b) = ((e⁻¹) ^ 2 * ν) * b by rw [mul_assoc]]
   simpa only [htime, preparationReferenceCellSourceCoefficient, edgeCoefficient] using hi
@@ -685,7 +685,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 variable {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hc : ∀ i i' d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -820,7 +820,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 variable (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (hC : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
 
@@ -909,7 +909,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 variable {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hc : ∀ i i' d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i i' d t))

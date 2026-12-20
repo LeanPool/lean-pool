@@ -1030,9 +1030,9 @@ structure WeakPassageRun {plan : WeakPassagePlan} {B : WeakCoefficientBase}
   /-- The sequence of quiet times used by the reduction. -/
   tq : ℕ → ℝ
   /-- The Sobolev value curves of the reduced stage components. -/
-  Ur : (i : ℕ) → ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.1.root)
+  Ur : (i : ℕ) → ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.val.root)
   /-- The one-order-higher Sobolev curves providing the weak gradients. -/
-  Urw : (i : ℕ) → ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root)
+  Urw : (i : ℕ) → ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root)
   /-- The high-order input curves indexed by source and target components and kernel edges. -/
   Urk : (i : ℕ) → ∀ v u (_ : (c.stage i).fam.Γ v u),
     ℝ → TorusHk (R.Kw + c.Dm - 1) (ScalarH u.1.root)

@@ -312,7 +312,7 @@ abbrev OddSlot : Type := {k : ℤ // Odd k}
 
 /-- The admissible real chains over the slot `p` of level `i`. -/
 abbrev StageCtx (D : OCData) (b : ℝ) (j₀ i : ℕ) (p : OddSlot) : Type :=
-  {ch : RealChain // IsAdmissibleChain D b j₀ i p.1 ch}
+  {ch : RealChain // IsAdmissibleChain D b j₀ i p.val ch}
 
 /-- The native context of the slot `p` of level `i`, at base label `0`. -/
 def nativeChain (i : ℕ) (p : ℤ) : RealChain :=
@@ -467,7 +467,7 @@ structure GenStage (D : OCData) (hr : ℕ → Type) [∀ r, NormedAddCommGroup (
   comps : Finset Comp
   /-- The charted family of the components: pieces are the odd slots of the level, contexts the
   admissible real chains over the slot. -/
-  fam : ChartedFamily (CompIn comps) (fun c => hr c.1.root) Dm OddSlot (StageCtx D b j₀ level)
+  fam : ChartedFamily (CompIn comps) (fun c => hr c.val.root) Dm OddSlot (StageCtx D b j₀ level)
   /-- The positive path provenance of every identity. -/
   prov : ∀ v u, fam.Γ v u → Prov
   /-- The actual context of every piece. -/
@@ -484,9 +484,9 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 /-- The pieces are the natural renewal charts of the level (terminal level `M`), the weights are
 the partition `ϖ_{i,p}`, the actual contexts are native, and the provenance is injective. -/
 def IsNatural (M : ℕ) (G : GenStage D hr Dm b j₀) : Prop :=
-  (∀ p, IsNaturalPiece D M G.level p.1 (G.fam.piece p)) ∧
-    (∀ p t, G.fam.weight p t = ocCutoff D.α D.q D.Λ G.level p.1 t) ∧
-    (∀ p, (G.actual p).1 = nativeChain G.level p.1) ∧
+  (∀ p, IsNaturalPiece D M G.level p.val (G.fam.piece p)) ∧
+    (∀ p t, G.fam.weight p t = ocCutoff D.α D.q D.Λ G.level p.val t) ∧
+    (∀ p, (G.actual p).val = nativeChain G.level p.val) ∧
     ∀ v u, Function.Injective (G.prov v u)
 
 /-- The records and maximal orders of the identities are the tags of their provenance. -/
@@ -504,12 +504,13 @@ intervals). The expression has seed provenance (`Gen.FromSeed G.exports`):
 its two-dimensional inverses occur only inside the certified seed exports. -/
 def IsGenerated (G : GenStage D hr Dm b j₀) : Prop :=
   ∀ (p : OddSlot) v u (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)) (k : Fin 2),
-    ∃ f : GenSort.Sem .ctx, IsGeneratedCtxFrom D b j₀ G.exports G.level p.1 f ∧
-      ∀ (c : StageCtx D b j₀ G.level p) (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+    ∃ f : GenSort.Sem .ctx, IsGeneratedCtxFrom D b j₀ G.exports G.level p.val f ∧
+      ∀ (c : StageCtx D b j₀ G.level p) (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
         ∀ (X z : Vec 2),
         G.fam.flux p c v u γ d I t X z k =
-          if IsAdmissibleChain D b j₀ G.level p.1 (c.1.recenter D (D.eps (G.level - 1) • X)) then
-            f t (c.1.recenter D (D.eps (G.level - 1) • X)) z else 0
+          if IsAdmissibleChain D b j₀ G.level p.val
+              (c.val.recenter D (D.eps (G.level - 1) • X)) then
+            f t (c.val.recenter D (D.eps (G.level - 1) • X)) z else 0
 
 /-- The inner domain of the envelopes at the reserve `m` over the window `W`: the
 pairs `(t, Y)` of an output time in `W` and a dimensional slow offset whose recentered context
@@ -518,7 +519,7 @@ Native contexts cover every physical label
 (`nativeChain_isCarrier`, `GenStage.innerDomain_native`). -/
 def innerDomain (G : GenStage D hr Dm b j₀) (W : Set ℝ) (mres : ℝ) : G.fam.Domain :=
   fun p c => {tY | tY.1 ∈ (G.fam.piece p).output ∩ W ∧
-    IsCarrierChain D b j₀ G.level p.1 mres (c.1.recenter D tY.2)}
+    IsCarrierChain D b j₀ G.level p.val mres (c.val.recenter D tY.2)}
 
 /-- The kernel of an identity: its seed kernel or the fresh kernel of its birth. -/
 def kernelOf (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (G : GenStage D hr Dm b j₀)
@@ -530,8 +531,8 @@ def kernelOf (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (G : GenStage 
 /-- The physical (Eulerian) coefficient of the order-`d` part of an identity, at the diffusivity
 `κ_i` and the wavelengths `(ε_i, ε_{i-1})` of the level (`constituentPhysical`). -/
 def physCoeff (G : GenStage D hr Dm b j₀) (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ) :
-    ℝ → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.1.root)) →L[ℝ]
-      (PiLp 2 (fun _ : Fin 2 => hr v.1.root)) :=
+    ℝ → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.val.root)) →L[ℝ]
+      (PiLp 2 (fun _ : Fin 2 => hr v.val.root)) :=
   constituentPhysical G.fam (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1)) G.actual v u γ d
 
 /-- The restriction of a stage to a subset of its components (the retained family). -/
@@ -540,31 +541,33 @@ def restrict (G : GenStage D hr Dm b j₀) (S : Finset Comp) (hS : S ⊆ G.comps
   level := G.level
   comps := S
   fam :=
-    { Γ := fun v u => G.fam.Γ ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩
-      fintypeΓ := fun v u => G.fam.fintypeΓ ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩
-      identity := fun v u γ => G.fam.identity ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩ γ
+    { Γ := fun v u => G.fam.Γ ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩
+      fintypeΓ := fun v u => G.fam.fintypeΓ ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩
+      identity := fun v u γ => G.fam.identity ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩ γ
       piece := G.fam.piece
-      flux := fun p c v u γ => G.fam.flux p c ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩ γ
-      flux_periodic := fun p c v u γ => G.fam.flux_periodic p c ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩ γ
-      flux_zero := fun p c v u γ => G.fam.flux_zero p c ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩ γ
+      flux := fun p c v u γ => G.fam.flux p c ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩ γ
+      flux_periodic := fun p c v u γ =>
+        G.fam.flux_periodic p c ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩ γ
+      flux_zero := fun p c v u γ =>
+        G.fam.flux_zero p c ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩ γ
       weight := G.fam.weight
       weight_nonneg := G.fam.weight_nonneg
       weight_zero := G.fam.weight_zero
       locally_finite := G.fam.locally_finite
       weight_sum := G.fam.weight_sum }
-  prov := fun v u γ => G.prov ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩ γ
+  prov := fun v u γ => G.prov ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩ γ
   actual := G.actual
   exports := G.exports
 
 /-- Coverage of every physical label by the native context. -/
 theorem innerDomain_native (G : GenStage D hr Dm b j₀) (W : Set ℝ) (mres : ℝ) (p : OddSlot)
-    (hact : (G.actual p).1 = nativeChain G.level p.1) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
+    (hact : (G.actual p).val = nativeChain G.level p.val) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
     (t : ℝ) (ht : t ∈ (G.fam.piece p).output ∩ W) (Y : Vec 2) :
     (t, Y) ∈ G.innerDomain W mres p (G.actual p) := by
   refine ⟨ht, ?_⟩
-  change IsCarrierChain D b j₀ G.level p.1 mres ((G.actual p).1.recenter D Y)
+  change IsCarrierChain D b j₀ G.level p.val mres ((G.actual p).val.recenter D Y)
   rw [hact, nativeChain_recenter]
-  exact nativeChain_isCarrier D b j₀ G.level p.1 mres hi hj p.2 Y
+  exact nativeChain_isCarrier D b j₀ G.level p.val mres hi hj p.property Y
 
 end GenStage
 
@@ -596,8 +599,8 @@ def SameHistoryGeometry (D : OCData) (Mtop m : ℕ) (p : ℤ) (ch ch' : RealChai
 /-- The carried invariant for the produced stage, with complete contexts retained. -/
 def StageHistoryInvariant (G : GenStage D hr Dm b j₀) (Mtop : ℕ) : Prop :=
   ∀ (p : OddSlot) (ch ch' : StageCtx D b j₀ G.level p),
-    SameHistoryGeometry D Mtop G.level p.1 ch.1 ch'.1 →
-    ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
+    SameHistoryGeometry D Mtop G.level p.val ch.val ch'.val →
+    ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
       ∀ v u (γ : G.fam.Γ v u) d (I : DerivativeWord2 (d - 1)) (z : Vec 2),
         (fun Y => G.fam.flux p ch v u γ d I t Y z) =ᶠ[𝓝 0]
           (fun Y => G.fam.flux p ch' v u γ d I t Y z)
@@ -652,11 +655,11 @@ the slow-offset torus law at every time: on a context without children (a base f
 native selected contexts), moving the slow offset by `ε_{i-1}⁻¹ n` is the same as shifting the base
 label by `n`. -/
 def IsShiftInvariant (G : GenStage D hr Dm b j₀) : Prop :=
-  (∀ (p : OddSlot) (c c' : StageCtx D b j₀ G.level p) (n : Fin 2 → ℤ), c'.1 = c.1.shiftBase n →
+  (∀ (p : OddSlot) (c c' : StageCtx D b j₀ G.level p) (n : Fin 2 → ℤ), c'.val = c.val.shiftBase n →
     ∀ v u (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)),
       G.fam.flux p c' v u γ d I = G.fam.flux p c v u γ d I) ∧
-  ∀ (p : OddSlot) (c c' : StageCtx D b j₀ G.level p) (n : Fin 2 → ℤ), c.1.children = [] →
-    c'.1 = c.1.shiftBase n →
+  ∀ (p : OddSlot) (c c' : StageCtx D b j₀ G.level p) (n : Fin 2 → ℤ), c.val.children = [] →
+    c'.val = c.val.shiftBase n →
     ∀ v u (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2),
       G.fam.flux p c v u γ d I t (X + (D.eps (G.level - 1))⁻¹ • AVenhance.latticeShift n) z =
         G.fam.flux p c' v u γ d I t X z
@@ -664,8 +667,10 @@ def IsShiftInvariant (G : GenStage D hr Dm b j₀) : Prop :=
 /-- Restriction to a subset of the components keeps the law. -/
 theorem IsShiftInvariant.restrict {G : GenStage D hr Dm b j₀} (hG : G.IsShiftInvariant)
     (S : Finset Comp) (hS : S ⊆ G.comps) : (G.restrict S hS).IsShiftInvariant :=
-  ⟨fun p c c' n hc v u γ d I => hG.1 p c c' n hc ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩ γ d I,
-    fun p c c' n h0 hc v u γ d I => hG.2 p c c' n h0 hc ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩ γ d I⟩
+  ⟨fun p c c' n hc v u γ d I =>
+      hG.1 p c c' n hc ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩ γ d I,
+    fun p c c' n h0 hc v u γ d I =>
+      hG.2 p c c' n h0 hc ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩ γ d I⟩
 
 end GenStage
 end
@@ -722,11 +727,11 @@ variable {G : GenStage D hr Dm b j₀} {h : ℕ}
 
 /-- The provenance list of the path (target, source, identity). -/
 def provList (π : StagePath G h) : List (Comp × Comp × Prov) :=
-  List.ofFn fun j => ((π.step j).1.1, (π.step j).2.1.1, G.prov _ _ (π.step j).2.2)
+  List.ofFn fun j => ((π.step j).1.val, (π.step j).2.1.val, G.prov _ _ (π.step j).2.2)
 
 /-- The maps of the path, with the roots of their spaces. -/
 def mapList (π : StagePath G h) : List (Σ (a c : ℕ), hr a →L[ℝ] hr c) :=
-  List.ofFn fun j => ⟨(π.step j).2.1.1.root, (π.step j).1.1.root,
+  List.ofFn fun j => ⟨(π.step j).2.1.val.root, (π.step j).1.val.root,
     (G.fam.identity _ _ (π.step j).2.2).map⟩
 
 end StagePath
@@ -736,10 +741,10 @@ def pathEdges (G : GenStage D hr Dm b j₀) {h : ℕ} (π : StagePath G h) (p : 
     (c : StageCtx D b j₀ G.level p) : ConstituentEdges Dm (fun _ : Fin (h + 1) => ℝ) :=
   fun v u d =>
     if hvu : (v : ℕ) = u + 1 ∧ (u : ℕ) < h then
-      if hd : d.1 ≤ (G.fam.identity _ _ (π.step ⟨u, hvu.2⟩).2.2).maxOrder then
+      if hd : d.val ≤ (G.fam.identity _ _ (π.step ⟨u, hvu.2⟩).2.2).maxOrder then
         [{ map := ContinuousLinearMap.id ℝ ℝ
-           coeff := G.fam.flux p c _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1
-           periodic := G.fam.flux_periodic p c _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1
+           coeff := G.fam.flux p c _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val
+           periodic := G.fam.flux_periodic p c _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val
            record := (G.fam.identity _ _ (π.step ⟨u, hvu.2⟩).2.2).record
            birthExcess_ge := le_trans hd (G.fam.identity _ _ (π.step ⟨u, hvu.2⟩).2.2).le_birth }]
       else []
@@ -898,11 +903,11 @@ variable {G : GenStage D hr Dm b j₀} {h : ℕ}
 
 /-- The source component of a path (of at least one edge). -/
 def src (π : StagePath G h) : Comp :=
-  if hh : 0 < h then (π.step ⟨0, hh⟩).2.1.1 else ⟨0, []⟩
+  if hh : 0 < h then (π.step ⟨0, hh⟩).2.1.val else ⟨0, []⟩
 
 /-- The target component of a path (of at least one edge). -/
 def tgt (π : StagePath G h) : Comp :=
-  if hh : 0 < h then (π.step ⟨h - 1, by omega⟩).1.1 else ⟨0, []⟩
+  if hh : 0 < h then (π.step ⟨h - 1, by omega⟩).1.val else ⟨0, []⟩
 
 end StagePath
 
@@ -936,15 +941,15 @@ def letter? : SuccSource G → Option WordLetter
 
 /-- The old source component. -/
 def oldSrc : SuccSource G → Comp
-  | .copyDir _ _ u _ => u.1
+  | .copyDir _ _ u _ => u.val
   | .copyQuad _ _ π | .letterMean _ _ _ π | .letterCov _ _ _ _ _ π => π.src
-  | .letterDiag _ u => u.1
+  | .letterDiag _ u => u.val
 
 /-- The old target component. -/
 def oldTgt : SuccSource G → Comp
-  | .copyDir _ v _ _ => v.1
+  | .copyDir _ v _ _ => v.val
   | .copyQuad _ _ π | .letterMean _ _ _ π | .letterCov _ _ _ _ _ π => π.tgt
-  | .letterDiag _ u => u.1
+  | .letterDiag _ u => u.val
 
 /-- The word of the target component. -/
 def newWord (s : SuccSource G) : List WordLetter :=
@@ -977,7 +982,7 @@ def prov (m : ℕ) : SuccSource G → Prov
 
 /-- The maps of the new identity, in path order (the identity for `𝖣`). -/
 def maps : SuccSource G → List (Σ (a c : ℕ), hr a →L[ℝ] hr c)
-  | .copyDir _ v u γ => [⟨u.1.root, v.1.root, (G.fam.identity v u γ).map⟩]
+  | .copyDir _ v u γ => [⟨u.val.root, v.val.root, (G.fam.identity v u γ).map⟩]
   | .copyQuad _ _ π | .letterMean _ _ _ π | .letterCov _ _ _ _ _ π => π.mapList
   | .letterDiag _ _ => []
 

@@ -954,8 +954,8 @@ theorem weak_quiet_constituent_seminorm_budget
     (ν e E a b : ℝ) (v u : CompIn G.comps) (γ : G.fam.Γ v u)
     (d n : ℕ) (ρ : ℝ) (hρ : 0 < ρ) (B : ℕ → ℝ) (hB : ∀ j, 0 ≤ B j)
     (g : ℝ → OddSlot → Vec 2 →
-      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root))))
+      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root))))
     (hg : ∀ t p y, g t p y = nativeArrayAssembly (d - 1) (G.fam.identity v u γ).map
       (fun a A => transportedCoeff
         (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) t)
@@ -1088,23 +1088,23 @@ theorem weak_quiet_native_physical_price {B : WeakCoefficientBase}
       exact c.band
     have hν : 0 < ν := CycleReference.bandChain_pos hΛD hζ hband (by rw [c.terminal])
     let K := fun (p : OddSlot) (t : ℝ) => naturalPreparationJacobian
-      (c.D.hΦ (G.level - 1)) (c.D.slotAnchor G.level p.1) t
+      (c.D.hΦ (G.level - 1)) (c.D.slotAnchor G.level p.val) t
     let F := fun (p : OddSlot) (t : ℝ) (a : ℕ) (I : DerivativeWord2 (a - 1)) (Y : Vec 2) =>
       G.fam.dimFlux ν e E p (G.actual p) v u γ a I t
-        (c.D.flowOf (G.level - 1) (c.D.slotAnchor G.level p.1) Y t)
-        (e⁻¹ • c.D.flowOf (G.level - 1) (c.D.slotAnchor G.level p.1) Y t)
+        (c.D.flowOf (G.level - 1) (c.D.slotAnchor G.level p.val) Y t)
+        (e⁻¹ • c.D.flowOf (G.level - 1) (c.D.slotAnchor G.level p.val) Y t)
     let g := fun (t : ℝ) (p : OddSlot) (Y : Vec 2) => nativeArrayAssembly (d - 1)
       (G.fam.identity v u γ).map (fun a A => transportedCoeff (K p t)
         (G.fam.identity v u γ).maxOrder (fun a I => F p t a I Y) (d - 1) A Y a)
     have hK (p : OddSlot) (t : ℝ) (a b : Fin 2) :
         ContDiff ℝ (⊤ : ℕ∞) (fun Y => K p t Y a b) :=
       (naturalPreparationJacobian_entry_smooth (c.D.hΦ (G.level - 1))
-        (c.D.slotAnchor G.level p.1) a b).comp (contDiff_const.prodMk contDiff_id)
+        (c.D.slotAnchor G.level p.val) a b).comp (contDiff_const.prodMk contDiff_id)
     have hF (t : ℝ) (ht : t ∈ weakMiddleHalf c r i) (p : OddSlot)
         (hp : t ∈ (G.fam.piece p).output) (a : ℕ) (I : DerivativeWord2 (a - 1)) :
         ContDiff ℝ (N : ℕ∞) (F p t a I) ∧
         ∀ j ≤ N, ∀ Y, E ^ j * ‖iteratedFDeriv ℝ j (F p t a I) Y‖ ≤ Cs * (ν * e ^ (a - 2)) * θ := by
-      have htp : t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ G.level p.1 := by
+      have htp : t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ G.level p.val := by
         rwa [← (hnat.1 p).2.1]
       have hh := hsample plan hcommon R c r i ((le_max_left _ _).trans hM) hi hit hquiet
         v u γ a I p t ht htp
@@ -1118,12 +1118,12 @@ theorem weak_quiet_native_physical_price {B : WeakCoefficientBase}
     have hgj (t : ℝ) (ht : t ∈ weakMiddleHalf c r i) (p : OddSlot)
         (hp : t ∈ (G.fam.piece p).output) (j : ℕ) (hj : j ≤ N) (Y : Vec 2) :
         E ^ j * ‖iteratedFDeriv ℝ j (g t p) Y‖ ≤ P * θ * (ν * E ^ (d - 2)) := by
-      have htp : t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ G.level p.1 := by
+      have htp : t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ G.level p.val := by
         rwa [← (hnat.1 p).2.1]
       have hKC : ∀ a b k, k ≤ Nt → ∀ Y,
           E ^ k * ‖iteratedFDeriv ℝ k (fun X => K p t X a b) Y‖ ≤ Cm := by
         have hh := hmatrix c.D c.alpha c.q_eq c.base_eq c.profile_eq c.streams i
-          (by have := (le_max_right _ _).trans hM; omega) hE p.1 p.2 t
+          (by have := (le_max_right _ _).trans hM; omega) hE p.val p.property t
           (by simpa only [hlev] using htp)
         simpa only [K, hlev] using hh
       have hraw := weak_quiet_parent_transport_price (K p t) (hK p t) Nt

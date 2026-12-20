@@ -165,9 +165,9 @@ def TerminalLevelLiftStatement : Prop :=
       ∀ (π : CompIn G.comps → ℝ), (∀ v, 0 < π v) →
       ∀ (hKD : Ksrc ≤ Dm) (Cj : ℕ → ℕ → ℝ)
         (price : CompIn G.comps → CompIn G.comps → ℝ) (Θ : ℝ),
-      let a := D.slotStart G.level slot.1 / D.cellScaleSq G.level
-      let b := (((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
-      let Q := familyLiftData D G.level slot.1 (nativeChain G.level slot.1) ρ
+      let a := D.slotStart G.level slot.val / D.cellScaleSq G.level
+      let b := (((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+      let Q := familyLiftData D G.level slot.val (nativeChain G.level slot.val) ρ
         (G.fam.fiber slot (G.actual slot))
       let qs := K + 4 * (H + 1) * (N + Ksrc) ^ 2
       let qf := max k (L + 2) + H * Ksrc + 2 * N + 2 * Ksrc
@@ -178,8 +178,8 @@ def TerminalLevelLiftStatement : Prop :=
         (D.eps (G.level - 1)) (D.eps G.level / Real.sqrt (D.kap G.level))
         (ocDStar D.q D.Λ G.level (D.kap G.level) (D.kap (G.level - 1)))
         (ocDStar D.q D.Λ G.level (D.kap G.level) (D.kap (G.level - 1)) / ρ)
-        (ρ / D.eps (G.level - 1)) (pulseParallel slot.1)
-        (pulseShearProfile D.α D.q D.Λ G.level D.ζ (D.kap G.level) slot.1)
+        (ρ / D.eps (G.level - 1)) (pulseParallel slot.val)
+        (pulseShearProfile D.α D.q D.Λ G.level D.ζ (D.kap G.level) slot.val)
         H N K k L qs qf CG Cw Cj price Θ ∧
       ∃ Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root),
         IsLiftSequence (restrictLiftData Ksrc hKD {Q with edge := FullLift.windowEdges a b Q.edge})

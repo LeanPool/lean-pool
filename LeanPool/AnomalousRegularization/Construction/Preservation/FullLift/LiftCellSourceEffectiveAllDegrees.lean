@@ -47,32 +47,32 @@ theorem kernelSchurMatrix_radius_slope {a b R ρ ν : ℝ} {D : ℕ}
         (ρ / R) * kernelSchurMatrix ν R P.π K D a b P.c P.r P.C P.B i j := by
   classical
   have he : ∀ α (d : ↥(Finset.Icc 2 D)),
-      ((coefficientSeminorm ρ K a b (P.B i j α d)).toReal * P.c (d.1 - 2)) /
-          (ν * P.r i j α ^ (d.1 - 2)) ≤
-        ((coefficientSeminorm R 0 a b (P.B i j α d)).toReal * P.c (d.1 - 2)) /
-          (ν * P.r i j α ^ (d.1 - 2)) +
-        (ρ / R) * (((coefficientSeminorm R K a b (P.B i j α d)).toReal * P.c (d.1 - 2)) /
-          (ν * P.r i j α ^ (d.1 - 2))) := by
+      ((coefficientSeminorm ρ K a b (P.B i j α d)).toReal * P.c (d.val - 2)) /
+          (ν * P.r i j α ^ (d.val - 2)) ≤
+        ((coefficientSeminorm R 0 a b (P.B i j α d)).toReal * P.c (d.val - 2)) /
+          (ν * P.r i j α ^ (d.val - 2)) +
+        (ρ / R) * (((coefficientSeminorm R K a b (P.B i j α d)).toReal * P.c (d.val - 2)) /
+          (ν * P.r i j α ^ (d.val - 2))) := by
     intro α d
-    have hc : 0 ≤ P.c (d.1 - 2) := (P.hS i j α).2.2.1 _
+    have hc : 0 ≤ P.c (d.val - 2) := (P.hS i j α).2.2.1 _
       (by have hd := Finset.mem_Icc.mp d.property; omega)
     have hh := coefficientSeminorm_real_slope hρ P.radius_pos hρR K a b (P.B i j α d)
       (hfin i j α d)
     rw [coefficientSeminorm_order_zero_radius ρ R a b (P.B i j α d)] at hh
-    have hden : 0 ≤ ν * P.r i j α ^ (d.1 - 2) :=
-      mul_nonneg P.diffusivity_pos.le (pow_nonneg (P.hr i j α).le (d.1 - 2))
+    have hden : 0 ≤ ν * P.r i j α ^ (d.val - 2) :=
+      mul_nonneg P.diffusivity_pos.le (pow_nonneg (P.hr i j α).le (d.val - 2))
     have hb := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hh hc) hden
     exact hb.trans_eq (by ring)
   unfold kernelSchurMatrix
   have hs : (∑ α : Γ i j, ‖P.C i j α‖ * ∑ d : ↥(Finset.Icc 2 D),
-      ((coefficientSeminorm ρ K a b (P.B i j α d)).toReal * P.c (d.1 - 2)) /
-        (ν * P.r i j α ^ (d.1 - 2))) ≤
+      ((coefficientSeminorm ρ K a b (P.B i j α d)).toReal * P.c (d.val - 2)) /
+        (ν * P.r i j α ^ (d.val - 2))) ≤
       (∑ α : Γ i j, ‖P.C i j α‖ * ∑ d : ↥(Finset.Icc 2 D),
-        ((coefficientSeminorm R 0 a b (P.B i j α d)).toReal * P.c (d.1 - 2)) /
-          (ν * P.r i j α ^ (d.1 - 2))) +
+        ((coefficientSeminorm R 0 a b (P.B i j α d)).toReal * P.c (d.val - 2)) /
+          (ν * P.r i j α ^ (d.val - 2))) +
       (ρ / R) * (∑ α : Γ i j, ‖P.C i j α‖ * ∑ d : ↥(Finset.Icc 2 D),
-        ((coefficientSeminorm R K a b (P.B i j α d)).toReal * P.c (d.1 - 2)) /
-          (ν * P.r i j α ^ (d.1 - 2))) := by
+        ((coefficientSeminorm R K a b (P.B i j α d)).toReal * P.c (d.val - 2)) /
+          (ν * P.r i j α ^ (d.val - 2))) := by
     rw [Finset.mul_sum, ← Finset.sum_add_distrib]
     apply Finset.sum_le_sum
     intro α _
@@ -569,10 +569,10 @@ theorem factorialNormSq_rootCast {r r' K : ℕ} (h : r = r') (ρ : ℝ)
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem readout_factorial_amplitude {S S' : Finset Comp} {K : ℕ}
     (m : ℕ) (E η ρ : ℝ) (hE : 0 ≤ E)
-    (X : ∀ c : CompIn S', TorusHk K (hr c.1.root)) (v : CompIn S) :
+    (X : ∀ c : CompIn S', TorusHk K (hr c.val.root)) (v : CompIn S) :
     Real.sqrt (factorialNormSq ρ (succReadout m E η K X v).val) ≤
-      ∑ c : CompIn S', if compParent m c.1 = v.1 then
-        E ^ (η * (compWord m c.1).length) * Real.sqrt (factorialNormSq ρ (X c).val)
+      ∑ c : CompIn S', if compParent m c.val = v.val then
+        E ^ (η * (compWord m c.val).length) * Real.sqrt (factorialNormSq ρ (X c).val)
         else 0 := by
   classical
   unfold succReadout
@@ -581,7 +581,7 @@ theorem readout_factorial_amplitude {S S' : Finset Comp} {K : ℕ}
   intro c _
   split_ifs with h
   · rw [CycleComparison.Coarse.sqrt_fNSq_torus_smul,
-      factorialNormSq_rootCast ((compParent_root m c.1).symm.trans (congrArg Comp.root h)),
+      factorialNormSq_rootCast ((compParent_root m c.val).symm.trans (congrArg Comp.root h)),
       abs_of_nonneg (Real.rpow_nonneg hE _)]
   · exact (CycleComparison.Coarse.sqrt_fNSq_torus_zero ρ).le
 

@@ -534,7 +534,8 @@ def geometryResponseOrderedFlux (J Ks : ℕ) (K : ι → ℕ)
   ∑ j' : Fin (J + 1), ∑ u, ∑ d : admissibleOrders K D v u,
     planeChainCoefficient (geometryResponseData J Ks G 0 edge X0 δ) (fun _ v => K v)
       (j, v) (j', u) d t z
-      (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) => planeJetOrder (U j' u) (d.1 - 1) word
+      (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+        planeJetOrder (U j' u) (d.val - 1) word
         z))
 
 omit [∀ i, FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
@@ -561,17 +562,21 @@ theorem geometryResponseOrderedFlux_split (F : ChartedFamily ι h D P Ctx)
       if j = j' then
         planeChainCoefficient (geometryScalarData D (fun t _ => G t 0)) (fun _ v => K v)
           (0, v) (0, u) d t z
-          (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) => planeJetOrder (U j' u) (d.1 - 1)
+          (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+            planeJetOrder (U j' u) (d.val - 1)
             word z)) +
-        slowEvalCoefficient ev (F.cellFiber s φ p c v u ⟨d.1, (Finset.mem_filter.mp d.2).1⟩) t z
-          (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) => planeJetOrder (U j' u) (d.1 - 1)
+        slowEvalCoefficient ev (F.cellFiber s φ p c v u ⟨d.val,
+          (Finset.mem_filter.mp d.property).1⟩) t z
+          (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+            planeJetOrder (U j' u) (d.val - 1)
             word z)) else 0
   let prev := fun j' : Fin (J + 1) =>
     ∑ u, ∑ d : admissibleOrders K D v u,
       if j.val = j'.val + 1 then
-        (if hv : v = u ∧ d.1 = 2 then
-          metricFlux (metricTaylor 1 Ks G t 0 z) (d.1 - 1) hv.1 (by omega)
-            (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) => planeJetOrder (U j' u) (d.1 -
+        (if hv : v = u ∧ d.val = 2 then
+          metricFlux (metricTaylor 1 Ks G t 0 z) (d.val - 1) hv.1 (by omega)
+            (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+              planeJetOrder (U j' u) (d.val -
               1) word z))
           else 0) else 0
   have hsplit : geometryResponseOrderedFlux J Ks K G (F.cellFiber s φ p c) X0 δ U j v t z =
@@ -604,8 +609,8 @@ theorem geometryResponseOrderedFlux_split (F : ChartedFamily ι h D P Ctx)
         congr 2
         funext word
         dsimp only
-        have hd := (Finset.mem_filter.mp d.2).2
-        rw [planeJetOrder_eq_stored (show d.1 - 1 ≤ K u + 1 by omega)]
+        have hd := (Finset.mem_filter.mp d.property).2
+        rw [planeJetOrder_eq_stored (show d.val - 1 ≤ K u + 1 by omega)]
       · apply Finset.sum_congr rfl
         intro u _
         exact originalCellSource_eval_order_flux F K hdesc p c v u ev s t φ z (U j u)
@@ -623,7 +628,7 @@ theorem geometryResponseOrderedFlux_split (F : ChartedFamily ι h D P Ctx)
       intro u _
       apply Finset.sum_congr rfl
       intro d _
-      by_cases hv : v = u ∧ d.1 = 2
+      by_cases hv : v = u ∧ d.val = 2
       · simp only [dite_eq_left hv]
       · simp only [dite_eq_right hv, zero_apply]
     · simp only [prev, ite_eq_right hj, Finset.sum_const_zero]
@@ -847,10 +852,10 @@ def geometryResponseRawFlux (J Ks : ℕ) (K : ι → ℕ)
   ∑ i' : Fin (J + 1) × ι, ∑ d : admissibleOrders (fun p => K p.2) D (j, v) i',
     planeChainCoefficient (geometryResponseData J Ks G 0 edge X0 δ) (fun _ v => K v)
       (j, v) i' d t z
-      (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
+      (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
         (U i'.1 i'.2).toFunction.jet
-          ⟨⟨d.1 - 1, by
-            have hd := (Finset.mem_filter.mp d.2).2
+          ⟨⟨d.val - 1, by
+            have hd := (Finset.mem_filter.mp d.property).2
             dsimp only at hd
             omega⟩, word⟩ z))
 
@@ -1027,7 +1032,7 @@ theorem constantMetric_scalar_component_energy_ne_top
     intro k
     simpa only [Real.norm_eq_abs] using CycleEvolution.cellDrift_entry_bound hMv t x k
   have hmmap : Measurable (fun p : Icc a b × Vec 2 => ((p.1 : ℝ), p.2)) :=
-    (measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd
+    (measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd
   obtain ⟨L, hL, hreserve⟩ := exists_half_radius_reserve (Real.exp (18 * Cw n))
     (Real.exp_pos _).le
   exact constantMetric_scalarChain_polynomial_energy_ne_top

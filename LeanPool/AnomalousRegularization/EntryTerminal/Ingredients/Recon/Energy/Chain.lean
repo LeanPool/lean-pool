@@ -214,11 +214,11 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
     Ce cker j₀ M)
 
 /-- The readout of the retained solution to the weak components. -/
-abbrev eZr : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (A.Khat Kout) (ScalarH v.1.root) :=
+abbrev eZr : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (A.Khat Kout) (ScalarH v.val.root) :=
   fun v t => succReadout M (c.D.eps (M - 1)) A.η₀ (A.Khat Kout) (fun v' => c.Z v' t) v
 
 /-- The readout of the order-`K̂ + 1` lift of the retained solution. -/
-abbrev eZrw : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (A.Khat Kout + 1) (ScalarH v.1.root) :=
+abbrev eZrw : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (A.Khat Kout + 1) (ScalarH v.val.root) :=
   fun v t => succReadout M (c.D.eps (M - 1)) A.η₀ (A.Khat Kout + 1) (fun v' => c.Zw v' t) v
 
 /-- **Largeness of the level at a context**: the covariance primitive at the anchor is at most
@@ -230,10 +230,10 @@ def EnergyLargeAt : Prop :=
         4 * rRho c ^ 2) ∧
     ContinuousOn (fun t => termCovPrimitive c.D M c.tp t) (Set.Icc c.tp (c.tp + rTobs c)) ∧
     ∀ (v : CompIn c.Gw.comps) (w : CompIn (c.Gt'.retained M 1 A.RT).comps),
-      compParent M w.1 = v.1 →
+      compParent M w.val = v.val →
         (Real.sqrt (c.Gw.mass c.lawW v))⁻¹ /
             (Real.sqrt ((c.Gt'.retained M 1 A.RT).mass c.lawT w))⁻¹ *
-          c.D.eps (M - 1) ^ (A.η₀ * ((compWord M w.1).length : ℝ)) ≤ 1
+          c.D.eps (M - 1) ^ (A.η₀ * ((compWord M w.val).length : ℝ)) ≤ 1
 
 /-- **The chain at a context.** At a large level, `W = P_pZ` is continuous on the window and its
 strong energy at the density order `m'` is at most `κ_cov √(fiber)` times the strong energy of
@@ -452,7 +452,7 @@ theorem energyLarge : EnergyLargeStatement := by
       exact this
     exact hc.continuousOn
   · intro v w hw
-    have hroots : ∀ v : CompIn c.Gw.comps, v.1.births = [] := c.weak.2.2.2.2.1
+    have hroots : ∀ v : CompIn c.Gw.comps, v.val.births = [] := c.weak.2.2.2.2.1
     obtain ⟨hroot, -, hcH, -, hwc, hηB, -⟩ := c.law
     have hwc1 : (1 : ℝ) ≤ (c.lawT.wordCount : ℝ) := by
       have : 1 ≤ c.lawT.wordCount := by rw [hwc]; exact le_max_left _ _
@@ -473,7 +473,7 @@ theorem energyLarge : EnergyLargeStatement := by
             gcongr
             exact div_le_self hcpos.le hwc1
         _ ≤ 1 := hp
-    exact energyEntry_le_one hq1 hΛD c.lawT c.lawW hroot M hprice v.1 w.1 (hroots v) hw
+    exact energyEntry_le_one hq1 hΛD c.lawT c.lawW hroot M hprice v.val w.1 (hroots v) hw
       (le_of_lt hη)
 
 end AVRegularity.EntryTerminal.Ingredients.Recon.Energy
@@ -636,7 +636,7 @@ theorem truncate_succReadout {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K : �
   unfold succReadout
   rw [map_sum]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent m v'.1 = v.1
+  by_cases h : compParent m v'.1 = v.val
   · simp only [h, dite_true]
     rw [ContinuousLinearMap.map_smul,
       truncate_cast_root ((compParent_root m v'.1).symm.trans (congrArg Comp.root h))]
@@ -658,15 +658,15 @@ theorem continuousOn_cast_root {K : ℕ} {r r' : ℕ} (e : r = r') {s : Set ℝ}
 
 /-- The summand of the readout. -/
 def readoutTerm {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K : ℕ} (v : CompIn S) (v' : CompIn S')
-    (x : TorusHk K (ScalarH v'.1.root)) : TorusHk K (ScalarH v.1.root) :=
-  if h : compParent m v'.1 = v.1 then
-    (E ^ (η * ((compWord m v'.1).length : ℝ))) •
+    (x : TorusHk K (ScalarH v'.val.root)) : TorusHk K (ScalarH v.val.root) :=
+  if h : compParent m v'.val = v.val then
+    (E ^ (η * ((compWord m v'.val).length : ℝ))) •
       cast (congrArg (fun r => TorusHk K (ScalarH r))
-        ((compParent_root m v'.1).symm.trans (congrArg Comp.root h))) x
+        ((compParent_root m v'.val).symm.trans (congrArg Comp.root h))) x
   else 0
 
 theorem succReadout_eq_sum {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K : ℕ}
-    (X : ∀ v' : CompIn S', TorusHk K (ScalarH v'.1.root)) (v : CompIn S) :
+    (X : ∀ v' : CompIn S', TorusHk K (ScalarH v'.val.root)) (v : CompIn S) :
     succReadout m E η K X v = ∑ v' : CompIn S', readoutTerm m E η v v' (X v') := rfl
 
 /-- The readout preserves square integrability in time. -/
@@ -677,13 +677,13 @@ theorem memLp_succReadout {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K : ℕ} 
       MemLp (fun t => readoutTerm m E η v v' (X v' t)) 2 ν := by
     intro v' _
     unfold readoutTerm
-    by_cases h : compParent m v'.1 = v.1
+    by_cases h : compParent m v'.1 = v.val
     · simp only [h, dite_true]
       exact (memLp_cast_root ((compParent_root m v'.1).symm.trans (congrArg Comp.root h))
         (hX v')).const_smul (E ^ (η * ((compWord m v'.1).length : ℝ)))
     · simp only [h, dite_false]
       have := ((0 : TorusHk K (ScalarH v'.1.root) →L[ℝ] TorusHk K (ScalarH
-        v.1.root)).lipschitzWith).comp_memLp
+        v.val.root)).lipschitzWith).comp_memLp
         (ContinuousLinearMap.map_zero _) (hX v')
       convert this using 1
       funext t
@@ -699,7 +699,7 @@ theorem continuousOn_succReadout {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K 
       ContinuousOn (fun t => readoutTerm m E η v v' (X v' t)) s := by
     intro v' _
     unfold readoutTerm
-    by_cases h : compParent m v'.1 = v.1
+    by_cases h : compParent m v'.1 = v.val
     · simp only [h, dite_true]
       exact (continuousOn_cast_root ((compParent_root m v'.1).symm.trans (congrArg Comp.root h))
         (hX v')).const_smul (E ^ (η * ((compWord m v'.1).length : ℝ)))
@@ -729,25 +729,25 @@ theorem reconW_continuousOn (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat K
   have hH : ∀ i j, ContinuousOn (fun t => termCovPrimitive c.D M c.tp t i j)
       (Set.Icc c.tp (c.a + A.T₀)) := fun i j =>
     (continuous_apply j).comp_continuousOn ((continuous_apply i).comp_continuousOn hcovc)
-  have hAc := CycleComparison.Reconstruction.covPolyP_adj_continuousOn (E := ScalarH v.1.root)
+  have hAc := CycleComparison.Reconstruction.covPolyP_adj_continuousOn (E := ScalarH v.val.root)
     (fun t => termCovPrimitive c.D M c.tp t) (fun t => covBound (termCovPrimitive c.D M c.tp t))
     (fun _ => le_rfl) hH A.pT 0 (A.Khat Kout) (A.Khat Kout - 2 * A.pT) hK2
   have hZc := continuousOn_succReadout (S := c.Gw.comps) M (c.D.eps (M - 1)) A.η₀ c.Z hcont v
-  have hcast : ContinuousOn (fun t => torusCast (E := ScalarH v.1.root)
+  have hcast : ContinuousOn (fun t => torusCast (E := ScalarH v.val.root)
       (by omega : A.Khat Kout = A.Khat Kout - 2 * A.pT + 2 * A.pT) (eZr c v t))
       (Set.Icc c.tp (c.a + A.T₀)) :=
-    (torusCast (E := ScalarH v.1.root)
+    (torusCast (E := ScalarH v.val.root)
       (by omega : A.Khat Kout = A.Khat Kout - 2 * A.pT + 2 * A.pT)).continuous.comp_continuousOn hZc
-  have hmain := (truncateTorusHk (E := ScalarH v.1.root) hW).continuous.comp_continuousOn
+  have hmain := (truncateTorusHk (E := ScalarH v.val.root) hW).continuous.comp_continuousOn
     (hAc.clm_apply hcast)
   refine hmain.congr fun t ht => ?_
   have hPZ := (c.lift.2.1 v t ht).1
   have hadj : IsCovImage (AVRegularity.covPolyP (termCovPrimitive c.D M c.tp t) A.pT)
-      (eZr c v t) ((TorusAdj.covPolyP (E := ScalarH v.1.root) (termCovPrimitive c.D M c.tp t)
+      (eZr c v t) ((TorusAdj.covPolyP (E := ScalarH v.val.root) (termCovPrimitive c.D M c.tp t)
         le_rfl A.pT 0 (A.Khat Kout)).adj (A.Khat Kout - 2 * A.pT) hK2
         (torusCast (by omega : A.Khat Kout = A.Khat Kout - 2 * A.pT + 2 * A.pT) (eZr c v t))) := by
     intro φ hφ hp
-    have hid := (TorusAdj.covPolyP (E := ScalarH v.1.root) (termCovPrimitive c.D M c.tp t)
+    have hid := (TorusAdj.covPolyP (E := ScalarH v.val.root) (termCovPrimitive c.D M c.tp t)
       le_rfl A.pT 0 (A.Khat Kout)).ident (A.Khat Kout - 2 * A.pT) hK2
       (torusCast (by omega : A.Khat Kout = A.Khat Kout - 2 * A.pT + 2 * A.pT) (eZr c v t)) φ
       (hφ.of_le (by exact_mod_cast le_top)) hp

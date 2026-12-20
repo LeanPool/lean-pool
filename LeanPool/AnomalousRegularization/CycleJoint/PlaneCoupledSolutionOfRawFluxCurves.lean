@@ -33,7 +33,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeHomogeneous_cell_solution (K : ι → ℕ) (D : ℕ) (a b e : ℝ)
     (he : e ≠ 0) (y : Vec 2) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (u : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
@@ -41,7 +41,7 @@ theorem planeHomogeneous_cell_solution (K : ι → ℕ) (D : ℕ) (a b e : ℝ)
     (hs : IsCoupledWeakSolutionPlane 1 a b v D K A f (fun _ _ => 0) (fun _ _ => 0) u w) :
     IsCoupledWeakSolutionPlane 1 ((e⁻¹) ^ 2 * a) ((e⁻¹) ^ 2 * b)
       (fun t z => e • v (e ^ 2 * t) (y + e • z)) D K
-      (fun i i' d t z => (e * (e ^ (d.1 - 1))⁻¹) • A i i' d (e ^ 2 * t) (y + e • z))
+      (fun i i' d t z => (e * (e ^ (d.val - 1))⁻¹) • A i i' d (e ^ 2 * t) (y + e • z))
       (fun i => planeCarrierAffine e he y (f i)) (fun _ _ => 0) (fun _ _ => 0)
       (fun i t => planeCarrierAffine e he y (u i (e ^ 2 * t)))
       (fun i t => planeCarrierAffine e he y (w i (e ^ 2 * t))) := by
@@ -56,7 +56,7 @@ theorem planeHomogeneous_cell_solution (K : ι → ℕ) (D : ℕ) (a b e : ℝ)
   have hp : 0 < (e⁻¹) ^ 2 := sq_pos_of_ne_zero (inv_ne_zero he)
   have hn := planeHomogeneous_diffusion_time_solution K D hp
     (fun t z => e⁻¹ • v t (y + e • z))
-    (fun i i' d t z => (e⁻¹ * (e ^ (d.1 - 1))⁻¹) • A i i' d t (y + e • z))
+    (fun i i' d t z => (e⁻¹ * (e ^ (d.val - 1))⁻¹) • A i i' d t (y + e • z))
     (fun i => planeCarrierAffine e he y (f i))
     (fun i t => planeCarrierAffine e he y (u i t))
     (fun i t => planeCarrierAffine e he y (w i t)) hsp
@@ -313,7 +313,7 @@ omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
 its physical time interval. -/
 theorem planeCoupledFluxTerm_memLp {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ)
     (K : ι → ℕ) (D : ℕ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hc : ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A t))
@@ -412,7 +412,7 @@ theorem constituentPhysical_flux_jet_row
     (g : ∀ r : ℕ, DerivativeWord2 r → h u) :
     (∑ d : admissibleOrders K D v u,
       constituentPhysical F ν e E actual v u γ d t x
-        (WithLp.toLp 2 (g (d.1 - 1)))) k =
+        (WithLp.toLp 2 (g (d.val - 1)))) k =
       ∑ p ∈ (F.locally_finite a b).toFinset, F.weight p t •
         (∑ j : JetIndex2 J,
           transportedNativeScalarJetCoefficient ((F.piece p).material t)
@@ -453,7 +453,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 variable {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hc : ∀ i i' d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -1050,7 +1050,7 @@ theorem edgeCoefficient_joint_measurable
     (actual : ∀ p, Ctx p) (K : ι → ℕ) (v u : ι) (d : admissibleOrders K D v u) :
     Measurable (fun z : Set.Icc tS tZ × Vec 2 =>
       edgeCoefficient F ν e E actual K v u d z.1 z.2) :=
-  physicalCoefficient_joint_measurable F hc ν e E n hs hmeas hwmeas actual v u d.1
+  physicalCoefficient_joint_measurable F hc ν e E n hs hmeas hwmeas actual v u d.val
 
 end AVRegularity.CycleJointProofs
 end
@@ -1075,7 +1075,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeCoupledSolution_of_rawFlux_hilbertCurves {a b : ℝ} (hab : a ≤ b)
     (ν : ℝ) (K : ι → ℕ) (D : ℕ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (v : ℝ → Vec 2 → Vec 2) (hvc : ∀ t ∈ Icc a b, Continuous (v t))
     (M : ℝ) (hvb : ∀ t ∈ Icc a b, ∀ x, ‖v t x‖ ≤ M)

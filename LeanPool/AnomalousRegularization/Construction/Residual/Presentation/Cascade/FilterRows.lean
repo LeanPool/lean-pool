@@ -317,11 +317,11 @@ theorem positive_mean_budget (kc : ℕ) (p : PulseInput F law kc)
       ((∑ d : Finset.Icc 2 (F.N + Dm),
         coefficientSeminorm (ocEpsilon D.q D.Λ (F.m - 1)) (fNc F kc)
           F.tp (F.tp + fTobs F) ((positiveGradeLetter F m.Lb r v u d)) *
-          (ENNReal.ofReal (D.κ (F.m - 1) * ocEpsilon D.q D.Λ (F.m - 1) ^ (d.1 - 2)))⁻¹) +
+          (ENNReal.ofReal (D.κ (F.m - 1) * ocEpsilon D.q D.Λ (F.m - 1) ^ (d.val - 2)))⁻¹) +
       ∑ d : Finset.Icc 2 (F.N + Dm),
         coefficientSeminorm (fRho F) (fNc F kc) F.tp (F.tp + fTobs F) ((positiveGradeLetter F m.Lb
           r v u d)) *
-          (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.1 - 2)))⁻¹) ≤
+          (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.val - 2)))⁻¹) ≤
       ENNReal.ofReal (C *
         (Real.sqrt ((F.G.mass law) u / (F.G.mass law) v) *
           (CycleComparison.Coarse.maskedEdgeMatrix (familyAdj F.G.actualFamily) (physicalEdge F
@@ -374,7 +374,7 @@ theorem diagonal_mean_budget (kc : ℕ) (p : PulseInput F law kc)
     (hfamily : ∃ T, FrameReconFamilyBody F 0 T reconCpart) :
     ∃ C : ℝ, ∑ d : Finset.Icc 2 (F.N + Dm),
       coefficientSeminorm (fRho F) (fNc F kc) F.tp (F.tp + fTobs F) (diagonalLetter F m.Lsc d) *
-        (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.1 - 2)))⁻¹ ≤ ENNReal.ofReal C := by
+        (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.val - 2)))⁻¹ ≤ ENNReal.ofReal C := by
   classical
   have hΛ1 : 1 ≤ D.Λ := by omega
   have hℓ : 0 < ocEll D.q D.Λ F.m (D.κ F.m) :=
@@ -637,12 +637,12 @@ open scoped Classical in
 /-- **The root flux defect as a masked sum over all the identities of the successor**, on the zero
 extension of the representative. -/
 theorem rootFluxDefect_eq (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
-    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (v' : CompIn G'.comps) (t : ℝ) (x : Vec 2) :
     rootFluxDefect P seedK freshK φ₀ G G' aZ v' t x =
-      ∑ j : CompIn G'.comps, ∑ α : G'.fam.Γ v' j, if j.1 ∈ G.comps then
+      ∑ j : CompIn G'.comps, ∑ α : G'.fam.Γ v' j, if j.val ∈ G.comps then
         ∑ d : ↥(Finset.Icc 2 Dm),
-          G'.physCoeff v' j α d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          G'.physCoeff v' j α d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             orderedDerivative word (fun y => extAZ G G' aZ j t y -
               (G'.kernelOf P seedK freshK v' j α).applyClassical φ₀ t (extAZ G G' aZ j t) y) x)
       else 0 := by
@@ -660,7 +660,7 @@ theorem rootFlux_hasFluxBound' [∀ r, Nontrivial (hr r)] (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ : Integrable φ₀)
     (hd : ContDiff ℝ (⊤ : ℕ∞) φ₀) (hnn : ∀ z, 0 ≤ φ₀ z) (hm : ∫ z, φ₀ z = 1)
     (hs : Function.support φ₀ ⊆ closedEuclideanUnitBall)
-    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (t₀ t₁ ρ ν : ℝ) (hρ : 0 < ρ) (hν : 0 < ν) (ht01 : t₀ ≤ t₁) (k : ℕ) (hD : 2 ≤ Dm) (L : ℕ)
     (Γk : ℝ) (hΓk : 0 ≤ Γk) (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (π : CompIn G'.comps → ℝ) (hπ : ∀ i, 0 < π i) (hreg : CoeffReg G' t₀ t₁ ρ k)

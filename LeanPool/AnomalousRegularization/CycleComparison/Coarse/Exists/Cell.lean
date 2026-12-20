@@ -222,11 +222,12 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 /-- The edge flux adjoint, with the source components summed first. -/
 theorem edgeFluxAdjoint_eq_sum (D H : ℕ)
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (t : ℝ) (ψ : ∀ v, Vec 2 → PiLp 2 (fun _ : Fin 2 => h v)) (u : ι) :
     edgeFluxAdjoint D H CE t ψ u = fun x => ∑ v : ι, ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-      wordAdjoint (d.1 - 1) (fun y => ContinuousLinearMap.adjoint (CE r v u d t y) (ψ v y)) x := by
+      wordAdjoint (d.val - 1)
+        (fun y => ContinuousLinearMap.adjoint (CE r v u d t y) (ψ v y)) x := by
   funext x
   exact Finset.sum_comm (s := Finset.Icc 1 H) (t := (Finset.univ : Finset ι))
 
@@ -551,9 +552,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 /-- **Uniform drift bounds**: the derivatives of the drift components through the order `N`
@@ -658,9 +659,9 @@ def predVal2 {k J H L : ℕ} (i j : ℕ) (U'' : ∀ v : ι, ℝ → TorusHk (coa
 square-integrable flux solving the response-flux identity. -/
 def HasCellFlux (t₀ t₁ : ℝ) (b : ℝ → Vec 2 → Vec 2) (D H p k J L : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Hcov : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (i j : ℕ) : Prop :=
   ∀ (U' : ∀ v : ι, ℝ → TorusHk (coarseSlot k J H L (i - 1) j) (h v))
@@ -675,9 +676,9 @@ def HasCellFlux (t₀ t₁ : ℝ) (b : ℝ → Vec 2 → Vec 2) (D H p k J L : �
 variable {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 /-- **The coarse family from the cell fluxes.** -/
@@ -778,9 +779,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 section
@@ -825,21 +826,21 @@ theorem exists_drift_bounds : ∃ Bb : ℕ → ℝ, ∀ l, l + 1 ≤ N → ∀ s
 
 /-- Derivative-array bounds of the diagonal coefficients through the order `N`. -/
 theorem exists_diag_bounds : ∃ BA : ℕ → ℕ → ℝ, ∀ d : Finset.Icc 2 D, ∀ l, l ≤ N →
-    ∀ s ∈ Set.Icc t₀ t₁, ∀ x, ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l := by
+    ∀ s ∈ Set.Icc t₀ t₁, ∀ x, ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l := by
   have h := fun (d : Finset.Icc 2 D) l (hl : l ≤ N) =>
     coeffArray_bound_of_seminorm P.rho_pos (P.AD_fin d) hl
   choose M _ hM using h
   refine ⟨fun dn l => if hd : dn ∈ Finset.Icc 2 D ∧ l ≤ N then M ⟨dn, hd.1⟩ l hd.2 else 0,
     fun d l hl s hs x => ?_⟩
-  have hd : d.1 ∈ Finset.Icc 2 D ∧ l ≤ N := ⟨d.2, hl⟩
+  have hd : d.val ∈ Finset.Icc 2 D ∧ l ≤ N := ⟨d.property, hl⟩
   simp only [hd, and_self, dite_true]
   exact hM d l hl s hs x
 
 /-- The edge coefficients extended by zero outside `1 ≤ r ≤ H`. -/
 def edgeExt (H : ℕ) (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))) :
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))) :
     ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)) :=
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)) :=
   fun r v u d s => if r ∈ Finset.Icc 1 H then CE r v u d s else 0
 
 omit P [Fintype ι] [DecidableEq ι] in
@@ -850,14 +851,14 @@ theorem edgeExt_of_mem {r : ℕ} (hr : r ∈ Finset.Icc 1 H) (v u : ι) (d : Fin
 /-- Derivative-array bounds of the extended edge coefficients through the order `N`. -/
 theorem exists_edge_bounds : ∃ BE : ι → ι → ℕ → ℕ → ℕ → ℝ, ∀ v u r (d : Finset.Icc 2 D), ∀ l,
     l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE v u r d.1 l := by
+      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE v u r d.val l := by
   have h := fun v u r (hr : r ∈ Finset.Icc 1 H) (d : Finset.Icc 2 D) l (hl : l ≤ N) =>
     coeffArray_bound_of_seminorm P.rho_pos (P.CE_fin r hr v u d) hl
   choose M hM0 hM using h
   refine ⟨fun v u r dn l => if hd : r ∈ Finset.Icc 1 H ∧ dn ∈ Finset.Icc 2 D ∧ l ≤ N then
       M v u r hd.1 ⟨dn, hd.2.1⟩ l hd.2.2 else 0, fun v u r d l hl s hs x => ?_⟩
   by_cases hr : r ∈ Finset.Icc 1 H
-  · have hd : r ∈ Finset.Icc 1 H ∧ d.1 ∈ Finset.Icc 2 D ∧ l ≤ N := ⟨hr, d.2, hl⟩
+  · have hd : r ∈ Finset.Icc 1 H ∧ d.val ∈ Finset.Icc 2 D ∧ l ≤ N := ⟨hr, d.property, hl⟩
     simp only [hd, and_self, dite_true, edgeExt_of_mem hr]
     exact hM v u r hr d l hl s hs x
   · have he : edgeExt (D := D) H CE r v u d s = 0 := by simp [edgeExt, hr]
@@ -883,9 +884,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 /-- The slot of a cell leaves room for the flux operators below the input order. -/
@@ -905,7 +906,7 @@ theorem edgeInner_contDiff
     {ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => h v)} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     {s : ℝ} (hs : s ∈ Set.Icc t₀ t₁) :
     ContDiff ℝ ((2 * p : ℕ) : ℕ∞) (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-      wordAdjoint (d.1 - 1) (fun y => ContinuousLinearMap.adjoint (CE r v u d s y)
+      wordAdjoint (d.val - 1) (fun y => ContinuousLinearMap.adjoint (CE r v u d s y)
         (covPolyQ (covarianceMatrix Jm B t₀ s) p ψ y)) x) := by
   set Hc : ℝ → Matrix (Fin 2) (Fin 2) ℝ := covarianceMatrix Jm B t₀
   have hH : ∀ i j, Measurable fun s : Set.Icc t₀ t₁ => Hc s i j :=
@@ -916,12 +917,12 @@ theorem edgeInner_contDiff
   have hL : L = D + 8 * p + 4 := P.L_eq
   have hNL : L ≤ N := by rw [P.N_eq]; nlinarith
   have hE : JMF t₀ t₁ (2 * p) fun s x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-      wordAdjoint (d.1 - 1) (fun y => ContinuousLinearMap.adjoint
+      wordAdjoint (d.val - 1) (fun y => ContinuousLinearMap.adjoint
         (CE r v u d s y) (covPolyQ (Hc s) p ψ y)) x := by
     refine JMF.sum _ fun r hr => JMF.sum _ fun d _ => ?_
-    have hd : d.1 - 1 ≤ D := by have := (Finset.mem_Icc.mp d.2).2; omega
+    have hd : d.val - 1 ≤ D := by have := (Finset.mem_Icc.mp d.property).2; omega
     exact JMF.word_adjoint_adjoint ⟨P.CE_meas r hr v u d, fun s hs =>
-      (P.CE_smooth r hr v u d s hs).of_le (by exact_mod_cast (by omega : 2 * p + (d.1 - 1) ≤ N))⟩
+      (P.CE_smooth r hr v u d s hs).of_le (by exact_mod_cast (by omega : 2 * p + (d.val - 1) ≤ N))⟩
       (hQ _)
   exact hE.2 s hs
 
@@ -958,7 +959,7 @@ theorem hasCellFlux_of_setting
   -- the edge operators
   let TE : ∀ v u, ℝ → (Vec 2 → PiLp 2 (fun _ : Fin 2 => h v)) → (Vec 2 → h u) :=
     fun v u s ψ => covPolyP (Hc s) p (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-      wordAdjoint (d.1 - 1) (fun y => ContinuousLinearMap.adjoint (CE r v u d s y)
+      wordAdjoint (d.val - 1) (fun y => ContinuousLinearMap.adjoint (CE r v u d s y)
         (covPolyQ (Hc s) p ψ y)) x)
   have AE' : ∀ v u, ∀ s ∈ I, TorusAdj (TE v u s) m 0 Kc
       (edgeFluxPairConst (4 * ρ ^ 2) p (edgeConst D H Kc (BE v u))) := by
@@ -1013,7 +1014,7 @@ theorem hasCellFlux_of_setting
       (fun r hr d t ht => P.CE_smooth r hr v u d t ht) P.J_meas hMj (by omega) (hψ v)).2 s hs
   have he := edge_pairing_sum (Hc s) p
     (fun v u x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-      wordAdjoint (d.1 - 1) (fun y => ContinuousLinearMap.adjoint (CE r v u d s y)
+      wordAdjoint (d.val - 1) (fun y => ContinuousLinearMap.adjoint (CE r v u d s y)
         (covPolyQ (Hc s) p (ψ v) y)) x)
     (fun v u => edgeInner_contDiff P hMj v u (hψ v) hs) hcont (fun u => predVal2 i j U'' u s) hV
   change ∑ u, ∑ v, cellInner (predVal2 i j U'' u s) (TE v u s (ψ v)) = _

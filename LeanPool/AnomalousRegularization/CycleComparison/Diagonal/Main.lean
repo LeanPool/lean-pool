@@ -244,7 +244,7 @@ theorem summable_cosineCoeff : Summable cosineCoeff :=
   summable_of_ne_finset_zero cosineCoeff_eq_zero_of_not_mem
 
 theorem cosineSeries_term_eq_zero (x : ℝ) (n : ℤ) (hn : n ∉ ({1, -1} : Finset ℤ)) :
-    fourier n (x : AddCircle (1 : ℝ)) * cosineCoeff n = 0 := by
+    AddCircle.fourier n (x : AddCircle (1 : ℝ)) * cosineCoeff n = 0 := by
   rw [cosineCoeff_eq_zero_of_not_mem n hn, mul_zero]
 
 /-- The profile Fourier series of `cosineCoeff` is the cosine. -/
@@ -253,7 +253,7 @@ theorem cosineCoeff_series (x : ℝ) :
   unfold profileFourierSeries
   rw [tsum_eq_sum (cosineSeries_term_eq_zero x),
     Finset.sum_pair (by norm_num : (1 : ℤ) ≠ -1), cosineCoeff_one, cosineCoeff_neg_one,
-    fourier_coe_apply, fourier_coe_apply, Complex.ofReal_cos, Complex.cos]
+    AddCircle.fourier_coe_apply, AddCircle.fourier_coe_apply, Complex.ofReal_cos, Complex.cos]
   push_cast
   ring_nf
 

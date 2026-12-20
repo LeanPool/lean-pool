@@ -797,7 +797,7 @@ def ContractionPlanOK {B : Base} (plan : Plan B) : Prop :=
 private def runKernelOperator {B : Base} (plan : Plan B) (hplan : ContractionPlanOK plan)
     (A : Parameters B) (r : Run A (plan.constants A)) (j : ℕ)
     (hj : r.m₀ ≤ j) (hjn : j ≤ r.n) (hwindow : r.st j ≤ r.tf) :
-    KernelEnergy.TorusKernelOperator (h := fun v : CompIn (r.stage j).comps => ScalarH v.1.root)
+    KernelEnergy.TorusKernelOperator (h := fun v : CompIn (r.stage j).comps => ScalarH v.val.root)
       (Γ := (r.stage j).fam.Γ) (G := fun _ u _ => ScalarH u.1.root)
       (r.st j) r.tf (rhoStar r.D A.kI.c₀ (r.stage j).level)
       (r.D.kap (r.stage j).level) 0 A.cap := by

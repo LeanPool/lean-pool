@@ -998,7 +998,7 @@ theorem clamped_duhamel_uniform_jet_bound (n : ℕ)
       ((∑ j ∈ Finset.range (q + 1), (q.choose j : ℝ) * j.factorial * S (q - j)) *
         (1 + q.factorial * (2 * ((2 : ℝ) ^ n * M) / κ) ^ q)) * lam ^ q := by
   let r := (projIcc a b hab s : ℝ)
-  have hr : r ≤ b := (projIcc a b hab s).2.2
+  have hr : r ≤ b := (projIcc a b hab s).property.2
   have hh := transverseModeKernel_source_scaled_jet_decay n q hq g hm hs
     M lam rate κ r b hM hlam hrate hκ hr hb (fun t _ X => hgl t X)
     (f r) (hf r) S hS (fun j hj X => hfB j hj r X) X

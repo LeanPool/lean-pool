@@ -138,7 +138,7 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
 /-- Classical scalar fields on the components of a stage. -/
 abbrev WeakField (G : GenStage D ScalarH Dm b j₀) : Type :=
-  ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root
+  ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root
 
 /-- The lift `T_k` of slot `k` at level `i` (the summand of `weakGluedLift`). -/
 def weakSlotLift (i N depth : ℕ) (G : GenStage D ScalarH Dm b j₀)
@@ -189,7 +189,7 @@ def weakHeatSpatial {G : GenStage D ScalarH Dm b j₀} (bv : ℝ → Vec 2 → V
 /-- The width-zero coupling `𝒮_G a = div ∑_{u,γ,d} a^phys_{γ,d} ∇^{d−1}a_u` of a stage. -/
 def weakCouplingField (G : GenStage D ScalarH Dm b j₀) (a : WeakField G) : WeakField G :=
   fun t x v => divE (fun y j => (∑ u : CompIn G.comps, ∑ γ : G.fam.Γ v u, ∑ d : Finset.Icc 2 Dm,
-    G.physCoeff v u γ d.1 t y (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    G.physCoeff v u γ d.val t y (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       orderedDerivative word (fun y' => a t y' u) y)) j) x
 
 /-- **The slot residual** `Res_k a`: the defect of the slot identity
@@ -214,7 +214,7 @@ the components of `G'` (level `i − 1`) to those of `G` (level `i`). -/
 def weakFrontierField (i Rw : ℕ) (η₀ : ℝ) (G G' : GenStage D ScalarH Dm b j₀)
     (g : CompIn G'.comps → Vec 2 → ℝ) : CompIn G.comps → Vec 2 → ℝ :=
   fun v x => ∑ v' : CompIn G'.comps,
-    if compParent i v'.1 = v.1 ∧ (compWord i v'.1).length = Rw then
+    if compParent i v'.val = v.1 ∧ (compWord i v'.val).length = Rw then
       (D.eps (i - 1) ^ η₀) ^ Rw * g v' x else 0
 
 open scoped Classical in
@@ -224,11 +224,12 @@ open scoped Classical in
 def weakLetterFlux (i N : ℕ) (η₀ : ℝ) (G G' : GenStage D ScalarH Dm b j₀) (a : WeakField G)
     (t : ℝ) (x : Vec 2) (v : CompIn G.comps) : Fin 2 → ℝ :=
   fun j => ∑ n ∈ Finset.Icc 2 (N + 1),
-    if h : v.1 ∈ G'.comps ∧ succComp i v.1 [WordLetter.eddy n] ∈ G'.comps then
-      ∑ γ : G'.fam.Γ ⟨succComp i v.1 [WordLetter.eddy n], h.2⟩ ⟨v.1, h.1⟩, ∑ d : Finset.Icc 2 Dm,
+    if h : v.val ∈ G'.comps ∧ succComp i v.val [WordLetter.eddy n] ∈ G'.comps then
+      ∑ γ : G'.fam.Γ ⟨succComp i v.val [WordLetter.eddy n], h.2⟩ ⟨v.val, h.1⟩,
+        ∑ d : Finset.Icc 2 Dm,
         D.eps (i - 1) ^ η₀ *
-          G'.physCoeff ⟨succComp i v.1 [WordLetter.eddy n], h.2⟩ ⟨v.1, h.1⟩ γ d.1 t x
-            (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          G'.physCoeff ⟨succComp i v.val [WordLetter.eddy n], h.2⟩ ⟨v.val, h.1⟩ γ d.val t x
+            (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
               orderedDerivative word (fun y => a t y v) x) j
     else 0
 
@@ -630,8 +631,8 @@ def WeakSlotNativeQuietStatement (plan : WeakPassagePlan) : Prop :=
   ∀ {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A}
     (c : WeakPassageInstance plan R) (i : ℕ), c.M < i → i ≤ c.M + A.Jw →
   ∀ (slot : OddSlot) (S : Set ℝ),
-    S ⊆ Set.Icc (Finite.WeakLift.weakSlotLeft c.D i slot.1)
-      (Finite.WeakLift.weakSlotRight c.D i slot.1) →
+    S ⊆ Set.Icc (Finite.WeakLift.weakSlotLeft c.D i slot.val)
+      (Finite.WeakLift.weakSlotRight c.D i slot.val) →
     (∀ t ∈ S, c.D.cellScaleSq i * t ∈ ocTrimmedQuietTimes c.D.α c.D.q c.D.Λ c.D.ζ i) →
     IsQuietOn (Finite.WeakLift.weakPositiveNativeData i (c.stage i) slot).edge
       (fun τ z => Real.sqrt (Finite.WeakLift.weakPositiveNativeData i (c.stage i) slot).η •

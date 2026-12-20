@@ -126,7 +126,7 @@ theorem ownStrainExt_meas (env : ChainEnv D b CH Υ j₀) (a c : Fin 2) (dd : Ch
       simpa using this
     have hd : ∀ b' : Fin 2, Measurable fun t : ocPulseWindow D.α D.q D.Λ i p =>
         deriv (fun u => (chainFam D dd n).jacC x u a b') t := fun b' =>
-      (measurable_deriv _).comp measurable_subtype_coe
+      (measurable_deriv _).comp measurable_subtypeVal
     have h1 : Measurable fun t : ocPulseWindow D.α D.q D.Λ i p =>
         (((ocA D.α D.q D.Λ (i - 1))⁻¹ : ℝ) : ℂ) * strainEnt (chainFam D dd n) x t a c := by
       refine measurable_const.mul ?_
@@ -449,7 +449,7 @@ theorem childStrainExt_meas (env : ChainEnv D b CH Υ j₀) (a c : Fin 2) (dd : 
         set S : Set (ocPulseWindow D.α D.q D.Λ i p) :=
           {t | ocCutoff D.α D.q D.Λ (i + 1) k (t : ℝ) ≠ 0} with hS
         have hSm : MeasurableSet S :=
-          (isOpen_ne_fun (hcutc.comp continuous_subtype_val) continuous_const).measurableSet
+          (isOpen_ne_fun (hcutc.comp continuous_subtypeVal) continuous_const).measurableSet
         refine measurable_of_restrict_of_restrict_compl hSm ?_ ?_
         · set T : Set ℝ := {t | ocCutoff D.α D.q D.Λ (i + 1) k t ≠ 0} with hT
           set U : Set ℂ := ball (0 : ℂ) (lamR D dd n) with hU
@@ -470,15 +470,15 @@ theorem childStrainExt_meas (env : ChainEnv D b CH Υ j₀) (a c : Fin 2) (dd : 
                 CFam.measurable_jacC hO.ok hO.cont (hxU w hw) hTS a' c'
             simp only [strainEnt, Matrix.mul_apply, Matrix.of_apply]
             exact Finset.measurable_sum _ fun b' _ =>
-              ((measurable_deriv _).comp measurable_subtype_coe).mul
+              ((measurable_deriv _).comp measurable_subtypeVal).mul
                 ((measurable_inv_apply b' c).comp hMat)
           have hτ : Continuous fun t : S => (⟨(t : ℝ), t.2⟩ : T) :=
-            (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+            (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
           have hφ : Continuous fun t : S => (⟨lamT D dd n k t, lamT_mem env.hζ hΛ1
               (by rw [show appLevel dd n = i from hg.2.2]; exact mem_slotWin_of_cutoff D hΛ1 t.2)⟩ :
                 U) :=
             ((continuous_lamT env.hζ dd n k).comp
-              (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _
+              (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk _
           have h1 := measurable_caratheodory_comp_c hG hm _ hτ _ hφ
           have h2 := (measurable_const (a := ((((ocA D.α D.q D.Λ i)⁻¹ : ℝ) : ℂ)))).mul h1
           convert h2 using 1
@@ -512,7 +512,7 @@ theorem childStrainExt_meas (env : ChainEnv D b CH Υ j₀) (a c : Fin 2) (dd : 
     have hprod : Measurable fun q : ocPulseWindow D.α D.q D.Λ i p × ℤ => g q.2 q.1 :=
       measurable_from_prod_countable_left fun k => hgm k
     have hpair : Measurable fun t : ocPulseWindow D.α D.q D.Λ i p => (t, oddNear D i t) :=
-      measurable_id.prodMk ((measurable_oddNear D i).comp measurable_subtype_coe)
+      measurable_id.prodMk ((measurable_oddNear D i).comp measurable_subtypeVal)
     have hfun : (fun t : ocPulseWindow D.α D.q D.Λ i p => childStrainExt D b j₀ i p a c dd n t x) =
         (fun q : ocPulseWindow D.α D.q D.Λ i p × ℤ => g q.2 q.1) ∘
           fun t : ocPulseWindow D.α D.q D.Λ i p => (t, oddNear D i t) := by

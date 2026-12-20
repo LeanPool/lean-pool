@@ -57,7 +57,7 @@ theorem ambient_source_lift_test_clamped_measurable
     liftApply_periodic Q sX sZ a b N H Cc hseq hh hhh n _ _
       (Set.projIcc a b hab t).2 Y
   have hproj : Measurable (fun t : ℝ => (Set.projIcc a b hab t : ℝ)) :=
-    (continuous_projIcc (a := a) (b := b) (h := hab)).measurable.subtype_val
+    (continuous_projIcc (a := a) (b := b) (h := hab)).measurable.subtypeVal
   have hs := sourceCoeff_parameter_measurable_of_ambient_inputs Q.edge hD Q.η
     (fun t : ℝ => (Set.projIcc a b hab t : ℝ)) Φ hm hf hper
     (fun v u d γ hγ α Y y => (hΓ v u d γ hγ α Y y).comp hproj)
@@ -103,7 +103,7 @@ theorem ambient_source_lift_test_clamped_measurable_of_coefficients
     liftApply_periodic_of_coefficients n (Cc hh n) _ _ Y
       (fun m _ α v u => hperCoeff hh n m α v u _ (Set.projIcc a b hab t).2 Y)
   have hproj : Measurable (fun t : ℝ => (Set.projIcc a b hab t : ℝ)) :=
-    (continuous_projIcc (a := a) (b := b) (h := hab)).measurable.subtype_val
+    (continuous_projIcc (a := a) (b := b) (h := hab)).measurable.subtypeVal
   have hs := sourceCoeff_parameter_measurable_of_ambient_inputs Q.edge hD Q.η
     (fun t : ℝ => (Set.projIcc a b hab t : ℝ)) Φ hm hf hper
     (fun v u d γ hγ α Y y => (hΓ v u d γ hγ α Y y).comp hproj)

@@ -269,8 +269,8 @@ theorem eq_of_linear_integral_eq {k : ℝ → ℝ} (hk : Continuous k) {f A B : 
   have hDc : ContinuousOn D (Icc t₀ t₁) :=
     continuousOn_of_integral_eq hDi fun t ht => by rw [hD0, sub_zero]; exact hD t ht
   set P : ℝ → ℝ := fun τ => (projIcc t₀ t₁ h01 τ : ℝ) with hP
-  have hPc : Continuous P := continuous_subtype_val.comp continuous_projIcc
-  have hPm : ∀ τ, P τ ∈ Icc t₀ t₁ := fun τ => (projIcc t₀ t₁ h01 τ).2
+  have hPc : Continuous P := continuous_subtypeVal.comp continuous_projIcc
+  have hPm : ∀ τ, P τ ∈ Icc t₀ t₁ := fun τ => (projIcc t₀ t₁ h01 τ).property
   have hPid : ∀ τ ∈ Icc t₀ t₁, P τ = τ := fun τ hτ => by
     simp only [hP, projIcc_of_mem h01 hτ]
   set φ : ℝ → ℂ := fun τ => (k τ : ℂ) * D (P τ) with hφ

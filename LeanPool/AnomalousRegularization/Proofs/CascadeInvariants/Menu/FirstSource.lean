@@ -241,15 +241,15 @@ def SourceLedgerStatement (kI : InvConsts) (κc : MajConsts)
   ∀ (Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (s.pathLen + 1)) (fun _ => ℝ)),
     s.IsLiftFamily Mn Cc →
     ∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'),
-      G'.prov v' u' γ' = s.prov G.level → s.tgtComp G.level = v'.1 →
+      G'.prov v' u' γ' = s.prov G.level → s.tgtComp G.level = v'.val →
       (∀ (q : OddSlot) (c : StageCtx D b j₀ G'.level q) (d : ℕ)
         (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
         G'.fam.flux q c v' u' γ' d I t X z =
-          if IsAdmissibleChain D b j₀ G'.level q.1
-              (c.1.recenter D (D.eps (G'.level - 1) • X))
-          then transferAt D G.level q.1 (s.lam G.level Mn.η0) ((s.prov G.level).tags P).order
+          if IsAdmissibleChain D b j₀ G'.level q.val
+              (c.val.recenter D (D.eps (G'.level - 1) • X))
+          then transferAt D G.level q.val (s.lam G.level Mn.η0) ((s.prov G.level).tags P).order
             (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc) t
-            (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+            (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
           else 0) → LedgerConcl kI κc G' v' u' γ'
 
 open scoped Classical in
@@ -291,15 +291,15 @@ def DiagLedgerStatement (kI : InvConsts) (κc : MajConsts)
       (∀ (q : OddSlot) (ctx : StageCtx D b j₀ G'.level q) (d : ℕ)
         (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
         G'.fam.flux q ctx v' u' γ' d I t X z =
-          if IsAdmissibleChain D b j₀ G'.level q.1
-              (ctx.1.recenter D (D.eps (G'.level - 1) • X))
+          if IsAdmissibleChain D b j₀ G'.level q.val
+              (ctx.val.recenter D (D.eps (G'.level - 1) • X))
           then (D.eps (G.level - 1) ^ (-Mn.η0) *
               (D.κ G'.level * D.eps G'.level ^ (d - 2))⁻¹) •
             fluxCoeff (firstSourceFlux D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level)
               Mn.N Mn.p Mn.anchor Cc0 t
-              (ctx.1.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
+              (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
           else 0) →
-      0 ≤ compReserve kI v'.1 → LedgerConcl kI κc G' v' u' γ'
+      0 ≤ compReserve kI v'.val → LedgerConcl kI κc G' v' u' γ'
 
 open scoped Classical in
 /-- Complete one-step ledger over an arbitrary menu and tag parameters. -/
@@ -311,7 +311,7 @@ def LedgerAllMenuStatement (kI : InvConsts) (κc : MajConsts)
     ∀ (CH Υ : ℝ), ChainEnv D b CH Υ j₀ → j₀ ≤ G'.level →
     IsActualSuccessor D P Mn G G' →
     ∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'),
-      0 ≤ compReserve kI v'.1 → LedgerConcl kI κc G' v' u' γ'
+      0 ≤ compReserve kI v'.val → LedgerConcl kI κc G' v' u' γ'
 
 open scoped Classical in
 /-- The complete ledger assembles from its five source cases, independently of menus. -/
@@ -324,7 +324,7 @@ theorem ledger_all_menu_of_cases {kI : InvConsts} {κc : MajConsts}
     (hdiag : DiagLedgerStatement kI κc G G' Mn)
     (hSucc : IsActualSuccessor D P Mn G G')
     {v' u' : CompIn G'.comps} (γ' : G'.fam.Γ v' u')
-    (hres : 0 ≤ compReserve kI v'.1) : LedgerConcl kI κc G' v' u' γ' := by
+    (hres : 0 ≤ compReserve kI v'.val) : LedgerConcl kI κc G' v' u' γ' := by
   obtain ⟨-, -, -, -, -, -, e, Cc, Cc0, hLF, hDL, hfl⟩ := hSucc
   obtain ⟨hprov, -, hndf, hdf⟩ := hfl v' u' γ'
   by_cases hd : (e v' u' γ').1.IsDiag
@@ -373,7 +373,7 @@ theorem covLetter_famRepQ_anchor (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ e
     {X : GCtx} (hX : X.Ok) (hSl : UEnv.slowC (liftEnv D bw j₀ 𝒮 m k ρ 𝒜 U t₀ t₁) X ≤ X.S)
     (hη0 : 0 ≤ D.kap m / D.kap (m - 1)) (hη1 : D.kap m / D.kap (m - 1) ≤ 1)
     {Θ : Fin (h + 1) → Fin (h + 1) → ℝ≥0}
-    (hed : ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1))
+    (hed : ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1))
       (c : Fin 2), (liftEnv D bw j₀ 𝒮 m k ρ 𝒜 U t₀ t₁).IsURepP X (fun l Y z =>
         (((familyLiftData D m k l.1 ρ (edge l.1)).edge v u d).map
           fun γ => γ.map 1 * γ.coeff α l.2 Y z c).sum) 0 0 (Θ v u))
@@ -542,7 +542,7 @@ theorem CutoffLiftSetup.slotFamRep_covLetterP_anchor
     {Θ : Fin (h + 1) → Fin (h + 1) → ℝ≥0}
     (hed : ∀ U : RealChain → Set (Vec 2),
       (∀ A, IsAdmissibleChain D b j₀ m k A → U A ⊆ ladderOmega D b j₀ m k A ρ) →
-      ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (c : Fin 2),
+      ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (c : Fin 2),
         (liftEnv D b j₀ 𝒮 m k ρ {A | IsAdmissibleChain D b j₀ m k A} U
           (D.slotStart m k / D.cellScaleSq m)
           ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m)).IsURepP X
@@ -563,7 +563,7 @@ theorem CutoffLiftSetup.slotFamRep_covLetterP_anchor
           (UEnv.fluxXc X Dm (liftB X Dm) h n * pathW Θ h (Fin.last h) 0))) *
         Real.toNNReal ρ ^ (d - 1)) := by
   obtain ⟨edge', Cc', U, hS, hU⟩ := hset
-  have hed' : ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1))
+  have hed' : ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1))
       (c : Fin 2), (liftEnv D b j₀ 𝒮 m k ρ {A | IsAdmissibleChain D b j₀ m k A} U
         (D.slotStart m k / D.cellScaleSq m)
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m)).IsURepP X
@@ -672,10 +672,10 @@ theorem letterCov_ledger_case_anchor (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.�
     (hflux : ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (Y z : Vec 2), 2 ≤ d →
       G'.fam.flux p ctx v' u' γ' d I t Y z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.1.recenter D (D.eps (G'.level - 1) • Y))
+        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
         then transferAt D G.level p.1 lam Dγ
           ((SuccSource.letterCov t₀ n h a a' π).fluxOp ρ s₀ Cc) t
-          (ctx.1.recenter D (D.eps (G'.level - 1) • Y)) z d I
+          (ctx.val.recenter D (D.eps (G'.level - 1) • Y)) z d I
         else 0)
     {Cw : ℝ}
     (hsize' : (G'.fam.identity v' u' γ').record.size = Cw *
@@ -693,8 +693,8 @@ theorem letterCov_ledger_case_anchor (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.�
     (hDst : ocDStar D.q D.Λ G.level (D.kap G.level) (D.kap (G.level - 1)) ^ 2 =
       D.kap G'.level * D.cellScaleSq G.level)
     (κc : MajConsts) {ar Δ K W Cold Wr Q : ℝ} {S Kg Kd cH : ℝ≥0} (ha3 : 3 * Real.pi * b < ar)
-    (hΔ : 0 < Δ) (hgap : compReserve kI v'.1 + (covLetR n a a' : ℝ) * Δ ≤ μ₀)
-    (hresΔ : compReserve kI v'.1 + Dm * Δ ≤ 2)
+    (hΔ : 0 < Δ) (hgap : compReserve kI v'.val + (covLetR n a a' : ℝ) * Δ ≤ μ₀)
+    (hresΔ : compReserve kI v'.val + Dm * Δ ≤ 2)
     (hXok : (oldCtx hcert κc Δ μ₀ S Kg Kd).Ok)
     (hSl : ENNReal.ofReal |ρ| * (κc.Cslow / ENNReal.ofReal (D.eps (G.level - 1) * Δ)) ≤ S)
     (hL₀ : UEnv.liftWt Dm h N ≤ kI.Lstar) (hLn : UEnv.liftWt Dm h n ≤ kI.Lstar)
@@ -726,7 +726,7 @@ theorem letterCov_ledger_case_anchor (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.�
           ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|) *
               (1 + |(h : ℝ)|) ^ kI.Lstar) *
             ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1,
-              genMode D κc Δ leaf (e p) (compReserve kI v'.1) h t
+              genMode D κc Δ leaf (e p) (compReserve kI v'.val) h t
             ≤ ENNReal.ofReal (θ d α c) := by
   have hcs := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hζ hκb G.level
   -- the finer outputs

@@ -350,7 +350,7 @@ theorem jacMatrix_mul_toContinuousLinearMap (f : Vec 2 → Vec 2) (y : Vec 2)
   apply ContinuousLinearMap.ext
   intro x
   change Matrix.toLin' (jacMatrix f y * A) x = fderiv ℝ f y (Matrix.toLin' A x)
-  rw [Matrix.toLin'_mul_apply]
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_mul, LinearMap.comp_apply]
   exact congrArg (fun L : Vec 2 →L[ℝ] Vec 2 => L (Matrix.toLin' A x))
     (jacMatrix_toContinuousLinearMap f y)
 

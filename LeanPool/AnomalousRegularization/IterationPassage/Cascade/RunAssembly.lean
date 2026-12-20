@@ -685,13 +685,13 @@ datum-independent). -/
 /-- The type of the preparations of a stage. -/
 def PrepType {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (Nout : ℕ)
     (G : GenStage D ScalarH Dm b j₀) : Type :=
-  (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-    (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.1.root))
+  (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+    (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.val.root))
 
 instance {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (Nout : ℕ) (G : GenStage D ScalarH Dm b j₀) :
     Nonempty (PrepType Nout G) :=
-  ⟨(0 : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-    (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.1.root)))⟩
+  ⟨(0 : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+    (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.val.root)))⟩
 
 /-- The data part of the run of the cascade. -/
 theorem cascadeRunData_of_parts {α s q : ℝ} {ζ : ℝ → ℝ} {Λ : ℕ} {φ₀ : Vec 2 → ℝ}

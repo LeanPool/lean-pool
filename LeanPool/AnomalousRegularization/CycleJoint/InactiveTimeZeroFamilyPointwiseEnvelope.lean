@@ -234,7 +234,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 variable (ν ρ : ℝ) (K : ι → ℕ) (D : ℕ) (a b : ℝ)
   (A : ∀ v u, (d : admissibleOrders K D v u) → ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h v))
 
 omit [Fintype ι] in
@@ -561,7 +561,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 theorem triangularCoefficient_original_mass_schur_budget
     (ν ρ : ℝ) (hν : 0 < ν) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ) (a b : ℝ)
     (A : ∀ v u, (d : admissibleOrders K D v u) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h v))
     (hA : ∀ v u d, coefficientSeminorm ρ (K v) a b (A v u d) ≠ ⊤)
     (r : ι → ℕ) (hr : ∀ v u, ¬ r u < r v → ∀ d, A v u d = 0)

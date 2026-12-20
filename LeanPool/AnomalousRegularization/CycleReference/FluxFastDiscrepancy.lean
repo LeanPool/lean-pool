@@ -87,7 +87,7 @@ namespace AVRegularity.CycleReference
 
 theorem ocPi_entry_range (k : {k : ℤ // Odd k}) (i j : Fin 2) :
     ocPi k i j ∈ Set.Icc (0 : ℝ) 1 := by
-  fin_cases i <;> fin_cases j <;> by_cases hk : k.1 % 4 = 1 <;> simp [ocPi, hk]
+  fin_cases i <;> fin_cases j <;> by_cases hk : k.val % 4 = 1 <;> simp [ocPi, hk]
 
 theorem refFlux_entry_instantaneous_error {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (α q : ℝ) (Λ m : ℕ), 1 ≤ Λ → ∀ ν : ℝ, 0 < ν →
@@ -101,46 +101,47 @@ theorem refFlux_entry_instantaneous_error {ζ : ℝ → ℝ} (hζ : IsFastProfil
   have hH := ocHStar_pos (α := α) (q := q) (m := m) hΛ hν
   have hμ := ocMu_pos (q := q) (m := m) hΛ hν
   have hτ := AVRegularity.Construction.Stream.ocTau_pos (α := α) (q := q) (m := m) hΛ
-  by_cases he : ∃ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.1) ≠ 0
+  by_cases he : ∃ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.val) ≠ 0
   · obtain ⟨k, hk⟩ := he
     have hsum : (∑' j : {j : ℤ // Odd j},
-        (ocPulse α q Λ ζ m j.1 t * ocPulseMemory α q Λ ζ m ν j.1 t) • ocPi j) =
-        (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) • ocPi k := by
+        (ocPulse α q Λ ζ m j.val t * ocPulseMemory α q Λ ζ m ν j.val t) • ocPi j) =
+        (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) • ocPi k := by
       apply tsum_eq_single k
       intro j hj
-      have hz : ζ (t / ocTau α q Λ m - j.1) = 0 := by
+      have hz : ζ (t / ocTau α q Λ m - j.val) = 0 := by
         by_contra hz
-        exact hj (Subtype.ext (odd_fast_support_unique hζ j.2 k.2 hz hk))
-      rw [ocPulse_eq_scaledProduct hΛ j.1 t, hz]
+        exact hj (Subtype.ext (odd_fast_support_unique hζ j.property k.property hz hk))
+      rw [ocPulse_eq_scaledProduct hΛ j.val t, hz]
       simp
     rw [ocRefFlux, hsum, pulseWeightedSquare_single hΛ hζ t _ k hk]
     simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
-    have hp := ocPulse_range (α := α) (q := q) (Λ := Λ) (m := m) hζ k.1 t
+    have hp := ocPulse_range (α := α) (q := q) (Λ := Λ) (m := m) hζ k.val t
     have hw := ocPi_entry_range k i j
-    have herr := herror α q Λ m hΛ ν hν k.1 t
-    have hprod : ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.1 t * ocPi k i j ≤
+    have herr := herror α q Λ m hΛ ν hν k.val t
+    have hprod : ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.val t * ocPi k i j ≤
         ocHStar α q Λ m ν := by
       have h := mul_le_mul hp.2 hw.2 hw.1 (by norm_num : (0 : ℝ) ≤ 1)
       simpa only [mul_one, mul_assoc] using mul_le_mul_of_nonneg_left h hH.le
-    have hprod0 : 0 ≤ ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.1 t * ocPi k i j :=
+    have hprod0 : 0 ≤ ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.val t * ocPi k i j :=
       mul_nonneg (mul_nonneg hH.le hp.1) hw.1
     calc
-      _ = (ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.1 t * ocPi k i j) *
-          |ocPulse α q Λ ζ m k.1 t - ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.1 t| := by
+      _ = (ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.val t * ocPi k i j) *
+          |ocPulse α q Λ ζ m k.val t - ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.val t| := by
         rw [show ν * (1 : Matrix (Fin 2) (Fin 2) ℝ) i j +
             ocMu q Λ m ν * ocHStar α q Λ m ν *
-              ((ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) * ocPi k i j) -
+              ((ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) * ocPi k i j) -
             ν * (1 : Matrix (Fin 2) (Fin 2) ℝ) i j -
-            ocHStar α q Λ m ν * (ocPulse α q Λ ζ m k.1 t ^ 2 * ocPi k i j) =
-            -(ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.1 t * ocPi k i j) *
-              (ocPulse α q Λ ζ m k.1 t - ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.1 t) by ring,
+            ocHStar α q Λ m ν * (ocPulse α q Λ ζ m k.val t ^ 2 * ocPi k i j) =
+            -(ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.val t * ocPi k i j) *
+              (ocPulse α q Λ ζ m k.val t - ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.val t) by
+                ring,
           abs_mul, abs_neg, abs_of_nonneg hprod0]
       _ ≤ _ := mul_le_mul hprod herr (abs_nonneg _) hH.le
-  · have hz (k : {k : ℤ // Odd k}) : ζ (t / ocTau α q Λ m - k.1) = 0 := by
+  · have hz (k : {k : ℤ // Odd k}) : ζ (t / ocTau α q Λ m - k.val) = 0 := by
       by_contra hk
       exact he ⟨k, hk⟩
-    have hp (k : {k : ℤ // Odd k}) : ocPulse α q Λ ζ m k.1 t = 0 := by
-      rw [ocPulse_eq_scaledProduct hΛ k.1 t, hz k, mul_zero]
+    have hp (k : {k : ℤ // Odd k}) : ocPulse α q Λ ζ m k.val t = 0 := by
+      rw [ocPulse_eq_scaledProduct hΛ k.val t, hz k, mul_zero]
     rw [ocRefFlux, pulseMatrixSum_eq_zero_of_quiet ν t hp]
     simp only [pulseWeightedSquare, hp, zero_pow (by decide : 2 ≠ 0), zero_mul, tsum_zero,
       smul_zero, add_zero, Matrix.smul_apply, smul_eq_mul, sub_self, mul_zero, abs_zero]
@@ -312,24 +313,24 @@ theorem refCorrector_equation {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
       + ∑ i : Fin 2, streamVel (ocPulseStream α q Λ ζ m) t y i *
           fderiv ℝ (fun z => ocRefCorrector α q Λ ζ m ν t z j) y (basisVec i)
       + streamVel (ocPulseStream α q Λ ζ m) t y j =
-        ∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.1) t *
-          ocPulseCorrector α q Λ ζ m ν k.1 t y j := by
+        ∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.val) t *
+          ocPulseCorrector α q Λ ζ m ν k.val t y j := by
   classical
   obtain ⟨S, hS⟩ := cutoff_locally_finite hΛ t
   have hzero (k : {k : ℤ // Odd k}) (hk : k ∉ S) :
-      ocCutoff α q Λ m k.1 =ᶠ[𝓝 t] fun _ => 0 := by
+      ocCutoff α q Λ m k.val =ᶠ[𝓝 t] fun _ => 0 := by
     filter_upwards [hS] with s hs
     exact hs k hk
-  have hzero_t (k : {k : ℤ // Odd k}) (hk : k ∉ S) : ocCutoff α q Λ m k.1 t = 0 :=
+  have hzero_t (k : {k : ℤ // Odd k}) (hk : k ∉ S) : ocCutoff α q Λ m k.val t = 0 :=
     (hzero k hk).eq_of_nhds
-  have hzero_d (k : {k : ℤ // Odd k}) (hk : k ∉ S) : deriv (ocCutoff α q Λ m k.1) t = 0 := by
+  have hzero_d (k : {k : ℤ // Odd k}) (hk : k ∉ S) : deriv (ocCutoff α q Λ m k.val) t = 0 := by
     rw [(hzero k hk).deriv_eq]
     exact deriv_const _ _
   have hlocal : (fun s => ocRefCorrector α q Λ ζ m ν s y j) =ᶠ[𝓝 t]
-      fun s => ∑ k ∈ S, ocCutoff α q Λ m k.1 s * ocPulseCorrector α q Λ ζ m ν k.1 s y j := by
+      fun s => ∑ k ∈ S, ocCutoff α q Λ m k.val s * ocPulseCorrector α q Λ ζ m ν k.val s y j := by
     filter_upwards [hS] with s hs
     have hsum : ocRefCorrector α q Λ ζ m ν s y =
-        ∑ k ∈ S, ocCutoff α q Λ m k.1 s • ocPulseCorrector α q Λ ζ m ν k.1 s y := by
+        ∑ k ∈ S, ocCutoff α q Λ m k.val s • ocPulseCorrector α q Λ ζ m ν k.val s y := by
       unfold ocRefCorrector
       apply tsum_eq_sum
       intro k hk
@@ -337,27 +338,27 @@ theorem refCorrector_equation {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     rw [hsum]
     simp [Pi.smul_apply, smul_eq_mul]
   have htime : deriv (fun s => ocRefCorrector α q Λ ζ m ν s y j) t =
-      ∑ k ∈ S, (deriv (ocCutoff α q Λ m k.1) t * ocPulseCorrector α q Λ ζ m ν k.1 t y j +
-        ocCutoff α q Λ m k.1 t *
-          (-(ocPulse α q Λ ζ m k.1 t - ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.1 t) *
-            ocShearVel α q Λ m k.1 y j)) := by
+      ∑ k ∈ S, (deriv (ocCutoff α q Λ m k.val) t * ocPulseCorrector α q Λ ζ m ν k.val t y j +
+        ocCutoff α q Λ m k.val t *
+          (-(ocPulse α q Λ ζ m k.val t - ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.val t) *
+            ocShearVel α q Λ m k.val y j)) := by
     rw [hlocal.deriv_eq]
     apply HasDerivAt.deriv
     apply HasDerivAt.fun_sum
     intro k hk
-    exact ((ocCutoff_contDiff hΛ k.1).differentiable (by simp) t).hasDerivAt.mul
-      (pulseCorrector_hasDerivAt hΛ hζ ν k.1 t y j)
-  have hres : (∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.1) t *
-      ocPulseCorrector α q Λ ζ m ν k.1 t y j) =
-      ∑ k ∈ S, deriv (ocCutoff α q Λ m k.1) t * ocPulseCorrector α q Λ ζ m ν k.1 t y j := by
+    exact ((ocCutoff_contDiff hΛ k.val).differentiable (by simp) t).hasDerivAt.mul
+      (pulseCorrector_hasDerivAt hΛ hζ ν k.val t y j)
+  have hres : (∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.val) t *
+      ocPulseCorrector α q Λ ζ m ν k.val t y j) =
+      ∑ k ∈ S, deriv (ocCutoff α q Λ m k.val) t * ocPulseCorrector α q Λ ζ m ν k.val t y j := by
     apply tsum_eq_sum
     intro k hk
     rw [hzero_d k hk, zero_mul]
   have hval : ocRefCorrector α q Λ ζ m ν t y j =
-      ∑ k ∈ S, ocCutoff α q Λ m k.1 t * ocPulseCorrector α q Λ ζ m ν k.1 t y j :=
+      ∑ k ∈ S, ocCutoff α q Λ m k.val t * ocPulseCorrector α q Λ ζ m ν k.val t y j :=
     hlocal.eq_of_nhds
-  have hforcing : (∑ k ∈ S, ocCutoff α q Λ m k.1 t * ocPulse α q Λ ζ m k.1 t *
-      ocShearVel α q Λ m k.1 y j) = streamVel (ocPulseStream α q Λ ζ m) t y j := by
+  have hforcing : (∑ k ∈ S, ocCutoff α q Λ m k.val t * ocPulse α q Λ ζ m k.val t *
+      ocShearVel α q Λ m k.val y j) = streamVel (ocPulseStream α q Λ ζ m) t y j := by
     by_cases hp : ∃ k : ℤ, Odd k ∧ ocPulse α q Λ ζ m k t ≠ 0
     · obtain ⟨k, hk, hp⟩ := hp
       have hkS : (⟨k, hk⟩ : {k : ℤ // Odd k}) ∈ S := by
@@ -370,9 +371,9 @@ theorem refCorrector_equation {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
           pulseStreamVel_eq_active hΛ hζ hk hp y]
         simp
       · intro a ha hne
-        have hp0 : ocPulse α q Λ ζ m a.1 t = 0 := by
+        have hp0 : ocPulse α q Λ ζ m a.val t = 0 := by
           by_contra han
-          have heq := odd_pulse_support_unique hΛ hζ a.2 hk han hp
+          have heq := odd_pulse_support_unique hΛ hζ a.property hk han hp
           exact hne (Subtype.ext heq)
         rw [hp0, mul_zero, zero_mul]
       · exact fun hn => (hn hkS).elim
@@ -384,7 +385,7 @@ theorem refCorrector_equation {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
       change (∑ k ∈ S, _) = 0
       apply Finset.sum_eq_zero
       intro k hk
-      rw [hp0 k.1 k.2, mul_zero, zero_mul]
+      rw [hp0 k.val k.property, mul_zero, zero_mul]
   have hμ : ocMu q Λ m ν = ν * (2 * Real.pi * (ocEpsilon q Λ m)⁻¹) ^ 2 := by
     unfold ocMu
     field_simp
@@ -392,11 +393,11 @@ theorem refCorrector_equation {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
   rw [refCorrector_laplacian hΛ, pulseStream_transport_refCorrector_zero hΛ hζ,
     htime, hres, ← hforcing, hval]
   have hterm (k : {k : ℤ // Odd k}) :
-      ocCutoff α q Λ m k.1 t *
-        (-(ocPulse α q Λ ζ m k.1 t - ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.1 t) *
-          ocShearVel α q Λ m k.1 y j) =
-        -(ocCutoff α q Λ m k.1 t * ocPulse α q Λ ζ m k.1 t * ocShearVel α q Λ m k.1 y j) -
-          ocMu q Λ m ν * (ocCutoff α q Λ m k.1 t * ocPulseCorrector α q Λ ζ m ν k.1 t y j) := by
+      ocCutoff α q Λ m k.val t *
+        (-(ocPulse α q Λ ζ m k.val t - ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.val t) *
+          ocShearVel α q Λ m k.val y j) =
+        -(ocCutoff α q Λ m k.val t * ocPulse α q Λ ζ m k.val t * ocShearVel α q Λ m k.val y j) -
+          ocMu q Λ m ν * (ocCutoff α q Λ m k.val t * ocPulseCorrector α q Λ ζ m ν k.val t y j) := by
     simp only [ocPulseCorrector, Pi.smul_apply, smul_eq_mul]
     ring
   simp_rw [hterm]
@@ -654,8 +655,8 @@ theorem pulseCorrector_scaled_norm_le {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → �
 
 theorem switching_residual_bound {α q : ℝ} {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) :
     ∃ C : ℝ, ∀ Λ : ℕ, 1 ≤ Λ → ∀ m : ℕ, ∀ ν : ℝ, 0 < ν → ∀ t : ℝ, ∀ y : Vec 2,
-      Real.sqrt (vecNormSq (∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.1) t •
-        ocPulseCorrector α q Λ ζ m ν k.1 t y)) ≤
+      Real.sqrt (vecNormSq (∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.val) t •
+        ocPulseCorrector α q Λ ζ m ν k.val t y)) ≤
         C * ocA α q Λ m * ocEpsilon q Λ m / (ocMu q Λ m ν * ocTau α q Λ m) *
           Real.exp (-(ocMu q Λ m ν) * ocTau α q Λ m / 12) := by
   obtain ⟨K, hK, hbound⟩ := cutoff_derivative_uniform_bound
@@ -668,25 +669,25 @@ theorem switching_residual_bound {α q : ℝ} {ζ : ℝ → ℝ} (hζ : IsFastPr
     (q := q) (Λ := Λ) (n := m) hΛ
   have ha : 0 < ocA α q Λ m := by unfold ocA; positivity
   classical
-  by_cases hactive : ∃ k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.1) t •
-      ocPulseCorrector α q Λ ζ m ν k.1 t y ≠ 0
+  by_cases hactive : ∃ k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.val) t •
+      ocPulseCorrector α q Λ ζ m ν k.val t y ≠ 0
   · obtain ⟨k, hk⟩ := hactive
     rw [switching_residual_single hΛ hζ ν t y k hk]
-    have ht := (switching_nonzero_falling hΛ hζ ν k.1 t y hk).1.le
-    have hdecay := pulseMemory_quiet_tail hΛ hζ hν k.1 t ht
-    have hd := hbound α q Λ m hΛ k.1 t
+    have ht := (switching_nonzero_falling hΛ hζ ν k.val t y hk).1.le
+    have hdecay := pulseMemory_quiet_tail hΛ hζ hν k.val t ht
+    have hd := hbound α q Λ m hΛ k.val t
     calc
-      _ ≤ |deriv (ocCutoff α q Λ m k.1) t| * ocPulseMemory α q Λ ζ m ν k.1 t *
+      _ ≤ |deriv (ocCutoff α q Λ m k.val) t| * ocPulseMemory α q Λ ζ m ν k.val t *
           (2 * Real.pi * ocA α q Λ m * ocEpsilon q Λ m) :=
-        pulseCorrector_scaled_norm_le hΛ hζ hν k.1 k.2 t _ y
+        pulseCorrector_scaled_norm_le hΛ hζ hν k.val k.property t _ y
       _ ≤ (K / ocTau α q Λ m) *
           ((ocMu q Λ m ν)⁻¹ * Real.exp (-(ocMu q Λ m ν) * ocTau α q Λ m / 12)) *
           (2 * Real.pi * ocA α q Λ m * ocEpsilon q Λ m) := by
         apply mul_le_mul_of_nonneg_right _ (by positivity)
-        exact mul_le_mul hd hdecay (ocPulseMemory_range hΛ hζ ν hν k.1 t).1 (by positivity)
+        exact mul_le_mul hd hdecay (ocPulseMemory_range hΛ hζ ν hν k.val t).1 (by positivity)
       _ = _ := by field_simp
-  · have hz (k : {k : ℤ // Odd k}) : deriv (ocCutoff α q Λ m k.1) t •
-        ocPulseCorrector α q Λ ζ m ν k.1 t y = 0 := by
+  · have hz (k : {k : ℤ // Odd k}) : deriv (ocCutoff α q Λ m k.val) t •
+        ocPulseCorrector α q Λ ζ m ν k.val t y = 0 := by
       by_contra hk
       exact hactive ⟨k, hk⟩
     simp_rw [hz]

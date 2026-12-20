@@ -558,8 +558,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 /-- The scalar reading of the physical flux of the first source through a piece. -/
 theorem fsPiola_phys_scalar' (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
     (Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ))
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (p : OddSlot)
-    (t : ℝ) (x : Vec 2) (κ : Fin 2) (ℓ : hr v.1.root →L[ℝ] ℝ)
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (p : OddSlot)
+    (t : ℝ) (x : Vec 2) (κ : Fin 2) (ℓ : hr v.val.root →L[ℝ] ℝ)
     (hg : ContDiff ℝ (Dm : ℕ∞) (fun y => g t y v)) :
     ℓ (fsPiecePhys' Mn G G' Cc0 g v p t x κ) =
       ∑ d ∈ Finset.Icc 2 Dm, ∑ A : DerivativeWord2 (d - 1),
@@ -715,7 +715,7 @@ theorem fs_strain_of_pos' {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr
     {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
     (hin : FirstSourceInput P Mn G G' depth CcT) (hα : 0 < D.α) (hq : 1 < D.q)
     (p : OddSlot) (t : ℝ) (hp : G'.fam.weight p t ≠ 0) (Y : Vec 2) :
-    contextStrain D (G.level - 1) p.1 t ((G'.actual p).1.recenter D Y)
+    contextStrain D (G.level - 1) p.val t ((G'.actual p).1.recenter D Y)
           ((D.eps (G.level - 1))⁻¹ • Y) =
         jacMatrix (streamVel (D.Φ (G.level - 1)) t)
           (((((G'.actual p).1.recenter D Y).geom D).1 t Y
@@ -724,14 +724,14 @@ theorem fs_strain_of_pos' {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr
   have hnat : G'.IsNatural Mn.M := hsucc.2.2.2.1
   have hL : G'.level = G.level - 1 := hsucc.2.1
   have hlev := hin.stage.level
-  have hcp : ocCutoff D.α D.q D.Λ G'.level p.1 t ≠ 0 := by rw [← hnat.2.1 p t]; exact hp
+  have hcp : ocCutoff D.α D.q D.Λ G'.level p.val t ≠ 0 := by rw [← hnat.2.1 p t]; exact hp
   have hτ : 0 < ocTau D.α D.q D.Λ G'.level := Construction.Stream.ocTau_pos hin.stage.base
-  have htw : t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1 :=
+  have htw : t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val :=
     Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero hτ hcp
   rw [hnat.2.2.1 p, hL]
   rw [hL] at htw
   exact Providers.context_strain_physical D.α D.q hα hq D.Λ D.ζ hin.stage.profile D rfl rfl rfl rfl
-    hin.stream (G.level - 1) (by omega) p.1 p.2 t htw Y
+    hin.stream (G.level - 1) (by omega) p.val p.property t htw Y
 
 end AVRegularity.Construction.Preservation.Residual.FluxCancellation
 

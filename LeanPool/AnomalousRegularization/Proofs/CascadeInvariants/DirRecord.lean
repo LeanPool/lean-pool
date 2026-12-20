@@ -985,18 +985,18 @@ open scoped Classical in
 theorem famURep_directExpr (hζ : IsFastProfile D.ζ) (G : GenStage D hr Dm b j₀) (p : OddSlot)
     {v u : CompIn G.comps} (γ : G.fam.Γ v u) (ords : Finset ℕ) (hords : ∀ d' ∈ ords, 1 ≤ d')
     {d : ℕ} (hd : 1 ≤ d) (I : DerivativeWord2 (d - 1)) (κ : Fin 2)
-    (oldE : DerivativeWord2 (d - 1) → Fin 2 → Gen .ctx G.level p.1)
+    (oldE : DerivativeWord2 (d - 1) → Fin 2 → Gen .ctx G.level p.val)
     (hold : ∀ (J : DerivativeWord2 (d - 1)) (c : Fin 2), Gen.IsScheduled D (oldE J c) ∧
       Gen.FromSeed G.exports (oldE J c) ∧ ∃ f : GenSort.Sem .ctx, Gen.Denotes D b j₀ (oldE J c) f ∧
-        ∀ (cc : StageCtx D b j₀ G.level p) (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+        ∀ (cc : StageCtx D b j₀ G.level p) (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
           ∀ (X z : Vec 2), G.fam.flux p cc v u γ d J t X z c =
-            if IsAdmissibleChain D b j₀ G.level p.1 (cc.1.recenter D (D.eps (G.level - 1) • X))
-            then f t (cc.1.recenter D (D.eps (G.level - 1) • X)) z else 0)
+            if IsAdmissibleChain D b j₀ G.level p.val (cc.val.recenter D (D.eps (G.level - 1) • X))
+            then f t (cc.val.recenter D (D.eps (G.level - 1) • X)) z else 0)
     (hint : d ∈ ords → ∀ (c : StageCtx D b j₀ G.level p),
-      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1, ∀ σ : Equiv.Perm (Fin (d - 1)),
+      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val, ∀ σ : Equiv.Perm (Fin (d - 1)),
         IntegrableOn (fun z => G.fam.flux p c v u γ d (I ∘ σ) t 0 z) AVenhance.unitCube) :
     (directEnv G p).FamURep (fun l => fluxCoeff (directFlux G p l.1 γ ords l.2) d I 0 κ)
-      (directExpr G.level p.1 (directConst D G.level ords d) I κ oldE) := by
+      (directExpr G.level p.val (directConst D G.level ords d) I κ oldE) := by
   classical
   set V := directEnv G p with hV
   have hone : ∀ σ : Equiv.Perm (Fin (d - 1)), V.FamURep (fun l => ∫ z in AVenhance.unitCube,

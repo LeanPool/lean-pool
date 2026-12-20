@@ -25,16 +25,16 @@ namespace AVRegularity.EntryTerminal.Route
 /-- Postcompose the preparation map with componentwise Sobolev truncation. -/
 def terminalTruncateMap {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (Gw : GenStage D ScalarH Dm b j₀) {Kw K L : ℕ} (hKL : K ≤ L)
-    (P : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn Gw.comps, TorusHk L (ScalarH v.1.root))) :
-    (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn Gw.comps, TorusHk K (ScalarH v.1.root)) :=
+    (P : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn Gw.comps, TorusHk L (ScalarH v.val.root))) :
+    (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn Gw.comps, TorusHk K (ScalarH v.val.root)) :=
   (LinearMap.pi
-    (φ := fun v : CompIn Gw.comps => TorusHk K (ScalarH v.1.root))
+    (φ := fun v : CompIn Gw.comps => TorusHk K (ScalarH v.val.root))
     (fun v : CompIn Gw.comps =>
-      (truncateTorusHk (E := ScalarH v.1.root) hKL).toLinearMap.comp
+      (truncateTorusHk (E := ScalarH v.val.root) hKL).toLinearMap.comp
         (LinearMap.proj (R := ℝ)
-          (φ := fun v : CompIn Gw.comps => TorusHk L (ScalarH v.1.root)) v))).comp P
+          (φ := fun v : CompIn Gw.comps => TorusHk L (ScalarH v.val.root)) v))).comp P
 
 /-- Preparation normalization and its three estimates survive output truncation. -/
 def TerminalPrepTruncationStatement : Prop :=
@@ -71,8 +71,8 @@ def TerminalIdentityTruncationStatement : Prop :=
     (M pT K L Kw Lw NT depth sX sZ : ℕ) (hKL : K ≤ L)
     (η₀ tp a τ T₀ s Pw PT C cr : ℝ) (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ)
     (Ww : ℝ → (CompIn Gw.comps → Vec 2 → ℝ) → Vec 2 → ℝ)
-    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk L (ScalarH v.1.root)),
+    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk L (ScalarH v.val.root)),
     EntryIdentityClauses Gw Gt M pT L Kw Lw NT depth sX sZ η₀ tp a τ T₀ s Pw PT C cr f θ Ww V Z →
     EntryIdentityClauses Gw Gt M pT K Kw Lw NT depth sX sZ η₀ tp a τ T₀ s Pw PT C cr f θ Ww V
       (fun v t => truncateTorusHk hKL (Z v t))

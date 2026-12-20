@@ -253,7 +253,7 @@ theorem weakLifted_of_output (c : WeakPassageInstance plan R) (r : WeakPassageRu
     (hΛ : 1 ≤ c.D.Λ) (hκ : 0 < c.D.κ c.M)
     (hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.1)
     (hw : ∀ (p : OddSlot) (s : ℝ),
-      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.1 s)
+      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.val s)
     {rs L Xb : ℝ} (hL : 1 ≤ L) (hrad : plan.radius R * c.D.eps i ≤ L * rs) (hXb : 0 ≤ Xb)
     {Kmax : ℕ} (hKmax : ∀ v, weakWindowSlots c i k₀ v ≤ Kmax)
     {tf : ℝ} (htf : tf = r.a + A.T₀)
@@ -331,14 +331,14 @@ theorem weakLifted_of_window (hPL : ReconPhysicalLiftStatement)
     (hΛ : 1 ≤ c.D.Λ) (hκ : 0 < c.D.κ c.M)
     (hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.1)
     (hw : ∀ (p : OddSlot) (s : ℝ),
-      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.1 s)
+      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.val s)
     {T : (weakWindowFamily c i hi hit).Atlas} {Cpart : ℝ} {qs qf : ℕ}
     {CGl Cw : ℕ → ℝ} {Ca : ℝ} {bM : CompIn (c.stage i).comps → CompIn (c.stage i).comps → ℝ}
     {Sb : ℝ} {aC B₀C lamC : ℝ} {pc Jc kc : ℕ}
     {AD : ∀ d : Finset.Icc 2 (A.Nw + weakDw A), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : CompIn (c.stage i).comps) (d : Finset.Icc 2 (A.Nw + weakDw A)),
-      ℝ → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
+      ℝ → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))}
     {Aedge : Matrix (CompIn (c.stage i).comps) (CompIn (c.stage i).comps) ℝ} {Cstar Θc : ℝ}
     {f0 : ∀ v : CompIn (c.stage i).comps,
@@ -427,7 +427,7 @@ theorem weakLifted_of_window (hPL : ReconPhysicalLiftStatement)
       (uΛ : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
       (wΛ : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root))
       (YΛ : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ →
-        TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.1.root)),
+        TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.val.root)),
       (∀ v, AEStronglyMeasurable (F v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) ∧
       (∀ v, AEStronglyMeasurable (g v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) ∧
       (∀ v, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
@@ -497,9 +497,9 @@ theorem weakCoarseBody_of_parts (c : WeakPassageInstance plan R) (r : WeakPassag
     (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i)
     {aC B₀C lamC : ℝ} {kc : ℕ}
     {AD : ∀ d : Finset.Icc 2 (A.Nw + weakDw A), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : CompIn (c.stage i).comps) (d : Finset.Icc 2 (A.Nw + weakDw A)),
-      ℝ → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
+      ℝ → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))}
     {Aedge : Matrix (CompIn (c.stage i).comps) (CompIn (c.stage i).comps) ℝ} {Cstar Θc : ℝ}
     {f0 : ∀ v : CompIn (c.stage i).comps,
@@ -547,9 +547,9 @@ theorem weakFlux_at_window (c : WeakPassageInstance plan R) (r : WeakPassageRun 
     (hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.1)
     {kc N₀ D H : ℕ} {b : ℝ → Vec 2 → Vec 2}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : CompIn (c.stage i).comps) (d : Finset.Icc 2 D),
-      ℝ → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
+      ℝ → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
     {f0 : ∀ v : CompIn (c.stage i).comps, TorusHk N₀ (ScalarH v.1.root)}
@@ -1016,7 +1016,7 @@ pulses the weights of the window's family are the cutoffs. -/
 theorem weakWindow_partitionField (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ)
     (hi : c.M < i) (hit : i ≤ c.M + A.Jw)
     (hw : ∀ (p : OddSlot) (s : ℝ),
-      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.1 s)
+      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.val s)
     (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root))
     (f : WeakField (c.stage i)) (t : ℝ) :
     (fun x' => ∑ k ∈ ocObsPulses c.D.α c.D.q c.D.Λ i (r.tq i) (r.a + A.T₀),
@@ -1050,16 +1050,16 @@ theorem weakWindowPartition_of_recon_end
     (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i)
     (hw : ∀ (p : OddSlot) (s : ℝ),
-      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.1 s)
+      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.val s)
     {rs : ℝ} (hrs : 0 < rs) (hrse : rs ≤ ocEpsilon c.D.q c.D.Λ i) {K' : ℕ}
-    (W : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk K' (ScalarH v.1.root))
+    (W : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk K' (ScalarH v.val.root))
     {tf : ℝ} (htf : tf = r.a + A.T₀)
     (hcc : ∀ n (r' : CoupledFourierModeIndex
-        (h := fun v : CompIn (c.stage i).comps => ScalarH v.1.root) n),
+        (h := fun v : CompIn (c.stage i).comps => ScalarH v.val.root) n),
       ContinuousOn (coarseCoeff n W r') (Set.Icc (r.tq i) tf)) (n : ℕ) :
     ∫⁻ t in Set.Icc (r.tq i) tf, (∑ j ∈ Finset.range ((orders R).Kmax + 1),
       ∑ w' : DerivativeWord2 j,
-        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun x => rs ^ j • orderedDerivative w' (fun x' =>
             ∑ k ∈ ocObsPulses c.D.α c.D.q c.D.Λ i (r.tq i) tf,
               deriv ((weakWindowFamily c i hi hit).weight (oddSlotOf k)) t •
@@ -1074,7 +1074,7 @@ theorem weakWindowPartition_of_recon_end
                   (coarseTraj n W) t x') x)) ^ (1 / 2 : ℝ) ≤
     ENNReal.ofReal (weakReconPartitionFactor (orders R) c r i) *
       classicalStrongEnergy (ocEpsilon c.D.q c.D.Λ (i - 1)) (c.D.κ c.M)
-        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (Set.Icc (r.tq i) tf) (weakReconPartitionOrder (orders R)) (coarseTraj n W) := by
   subst htf
   have key := weakReconPartition plan orders hok c r i hi hit R.sX R.sZ (h.CcR i)
@@ -1092,11 +1092,11 @@ theorem weakWindowPartition_of_recon
     (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i)
     (hw : ∀ (p : OddSlot) (s : ℝ),
-      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.1 s)
+      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.val s)
     {rs : ℝ} (hrs : 0 < rs) (hrse : rs ≤ ocEpsilon c.D.q c.D.Λ i) {K' : ℕ}
-    (W : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk K' (ScalarH v.1.root))
+    (W : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk K' (ScalarH v.val.root))
     (hcc : ∀ n (r' : CoupledFourierModeIndex
-        (h := fun v : CompIn (c.stage i).comps => ScalarH v.1.root) n),
+        (h := fun v : CompIn (c.stage i).comps => ScalarH v.val.root) n),
       ContinuousOn (coarseCoeff n W r') (Set.Icc (r.tq i) (r.tq i + wTobs c r i))) :
     WeakWindowPartitionAt c r i hi hit h (orders R).Kmax (weakReconPartitionOrder (orders R)) rs
       (weakReconPartitionFactor (orders R) c r i) W :=

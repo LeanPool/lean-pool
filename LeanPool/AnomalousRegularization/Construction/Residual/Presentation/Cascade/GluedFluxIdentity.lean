@@ -67,13 +67,13 @@ def retainedEdgeInputs (G' R : GenStage D hr Dm b j₀) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (k : ℕ)
     (hD : 2 ≤ Dm) (tp tf : ℝ) (htf : tp ≤ tf) (c : ℕ → ℝ)
     (hS : RegClause G' R P seedK freshK φ₀ hφ₀ k tp tf c)
-    (W : ∀ u : CompIn R.comps, ℝ → TorusHk (k + 1) (hr u.1.root)) :
-    ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root) :=
+    (W : ∀ u : CompIn R.comps, ℝ → TorusHk (k + 1) (hr u.val.root)) :
+    ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root) :=
   fun v u γ t =>
-    if hu : u.1 ∈ R.comps then
+    if hu : u.val ∈ R.comps then
       clampedRegularizedInputCLM 1 k Dm hD tp tf c (G'.kernelOf P seedK freshK v u γ).width
-        (ContinuousLinearMap.id ℝ (hr u.1.root)) (G'.sysS P seedK freshK φ₀ hφ₀ v u γ)
-        (hS v u γ hu) one_pos htf t (W ⟨u.1, hu⟩ t)
+        (ContinuousLinearMap.id ℝ (hr u.val.root)) (G'.sysS P seedK freshK φ₀ hφ₀ v u γ)
+        (hS v u γ hu) one_pos htf t (W ⟨u.val, hu⟩ t)
     else 0
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
@@ -82,18 +82,18 @@ theorem Yom_value (G' R : GenStage D hr Dm b j₀) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (k : ℕ)
     (hD : 2 ≤ Dm) (tp tf : ℝ) (htf : tp ≤ tf) (c : ℕ → ℝ)
     (hS : RegClause G' R P seedK freshK φ₀ hφ₀ k tp tf c)
-    (W : ∀ u : CompIn R.comps, ℝ → TorusHk (k + 1) (hr u.1.root))
+    (W : ∀ u : CompIn R.comps, ℝ → TorusHk (k + 1) (hr u.val.root))
     (t : ℝ) (ht : t ∈ Set.Icc tp tf) (v u : CompIn G'.comps) (γ : G'.fam.Γ v u)
-    (hu : u.1 ∈ R.comps) :
+    (hu : u.val ∈ R.comps) :
     (retainedEdgeInputs G' R P seedK freshK φ₀ hφ₀ k hD tp tf htf c hS W v u γ t).val
         (valueIndex2 (k + Dm - 1)) =
       (G'.kernelOf P seedK freshK v u γ).op φ₀ hφ₀ t
-        ((W ⟨u.1, hu⟩ t).val (valueIndex2 (k + 1))) := by
+        ((W ⟨u.val, hu⟩ t).val (valueIndex2 (k + 1))) := by
   unfold retainedEdgeInputs
   simp only [hu, ↓reduceDIte]
   change (torusRegularizedInput 1 k Dm hD tp tf c (G'.kernelOf P seedK freshK v u γ).width
-    (ContinuousLinearMap.id ℝ (hr u.1.root)) (G'.sysS P seedK freshK φ₀ hφ₀ v u γ) (hS v u γ hu)
-    (Set.projIcc tp tf htf t) (Set.projIcc tp tf htf t).property (W ⟨u.1, hu⟩ t)).val _ = _
+    (ContinuousLinearMap.id ℝ (hr u.val.root)) (G'.sysS P seedK freshK φ₀ hφ₀ v u γ) (hS v u γ hu)
+    (Set.projIcc tp tf htf t) (Set.projIcc tp tf htf t).property (W ⟨u.val, hu⟩ t)).val _ = _
   rw [torusRegularizedInput_value, Set.projIcc_of_mem htf ht]
   simp only [Providers.WeakGen.Comparison.id_compLp_eq]
   rfl
@@ -173,13 +173,13 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
 theorem regSolution_congr_w {R : GenStage D hr Dm b j₀} {P : ProvParams}
     {seedK freshK : ℕ → KernelSpec} {φ₀ : Vec 2 → ℝ} {hφ₀ : Integrable φ₀} {ν : ℝ}
     {bv : ℝ → Vec 2 → Vec 2} {tp tf : ℝ} {k : ℕ}
-    {Y0 : ∀ v : CompIn R.comps, TorusHk k (hr v.1.root)}
-    {Y : ∀ v : CompIn R.comps, ℝ → TorusHk k (hr v.1.root)}
-    {Yw : ∀ v : CompIn R.comps, ℝ → TorusHk (k + 1) (hr v.1.root)}
+    {Y0 : ∀ v : CompIn R.comps, TorusHk k (hr v.val.root)}
+    {Y : ∀ v : CompIn R.comps, ℝ → TorusHk k (hr v.val.root)}
+    {Yw : ∀ v : CompIn R.comps, ℝ → TorusHk (k + 1) (hr v.val.root)}
     {Yk : ∀ v u (_ : R.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)}
     (hsol : R.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k tp tf Y0 (fun _ _ => 0)
       (fun _ _ => 0) Y Yw Yk)
-    (Yw' : ∀ v : CompIn R.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+    (Yw' : ∀ v : CompIn R.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
     (hww : ∀ i, ∀ᵐ s ∂(volume.restrict (Set.Icc tp tf)), Yw' i s = Yw i s)
     (hvc : ∀ s ∈ Set.Icc tp tf, Continuous (bv s))
     (hvb : ∀ s ∈ Set.Icc tp tf, ∃ M, ∀ x, ‖bv s x‖ ≤ M) :

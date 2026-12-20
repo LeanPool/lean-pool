@@ -263,7 +263,7 @@ theorem weakWindowFamily_pieces (c : WeakPassageInstance plan R) (r : WeakPassag
       unfold ocObsPulses at hk
       exact (Finset.mem_filter.1 hk).2.1
   have hw : ∀ p : OddSlot, (weakWindowFamily c i hi hit).weight p =
-      ocCutoff c.D.α c.D.q c.D.Λ i p.1 := by
+      ocCutoff c.D.α c.D.q c.D.Λ i p.val := by
     intro p
     funext t
     have := hnat.2.1 p t
@@ -312,7 +312,7 @@ variable {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficient
 /-- The output window of a piece of a passage stage is the pulse window. -/
 theorem weakStage_output_eq (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (p : OddSlot) :
-    ((c.stage i).fam.piece p).output = ocPulseWindow c.D.α c.D.q c.D.Λ i p.1 := by
+    ((c.stage i).fam.piece p).output = ocPulseWindow c.D.α c.D.q c.D.Λ i p.val := by
   have hlev : (c.stage i).level = i :=
     weakConstruction_level c.P _ c.M A.Jw 0 _ c.stage c.construction i hi.le hit
   have := ((weakStage_isNatural c i hi hit).1 p).2.1
@@ -484,22 +484,22 @@ theorem weakWindow_forcing_le (c : WeakPassageInstance plan R) (i k₀ : ℕ)
 /-- **The flux forcing**: minus the residual flux, truncated to the forcing order. -/
 def weakLiftedF (c : WeakPassageInstance plan R) (i k₀ : ℕ) (hk₀f : plan.forcingOrder R ≤ k₀)
     (Rres : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk (weakWindowSlots c i k₀ v) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))) :
+      TorusHk (weakWindowSlots c i k₀ v) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))) :
     ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk (plan.forcingOrder R) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)) :=
+      TorusHk (plan.forcingOrder R) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)) :=
   fun v t => -truncateTorusHk (weakWindow_forcing_le c i k₀ hk₀f v) (Rres v t)
 
 /-- **The scalar forcing**: minus the residual scalar, truncated to the forcing order. -/
 def weakLiftedG (c : WeakPassageInstance plan R) (i k₀ : ℕ) (hk₀f : plan.forcingOrder R ≤ k₀)
     (qres : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk (weakWindowSlots c i k₀ v) (ScalarH v.1.root)) :
-    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.1.root) :=
+      TorusHk (weakWindowSlots c i k₀ v) (ScalarH v.val.root)) :
+    ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.val.root) :=
   fun v t => -truncateTorusHk (weakWindow_forcing_le c i k₀ hk₀f v) (qres v t)
 
 theorem weakNegTruncF_weakLiftedF (c : WeakPassageInstance plan R) (i k₀ : ℕ)
     (hk₀f : plan.forcingOrder R ≤ k₀)
     (Rres : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk (weakWindowSlots c i k₀ v) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      TorusHk (weakWindowSlots c i k₀ v) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (v : CompIn (c.stage i).comps) (t : ℝ) :
     truncateTorusHk (Nat.zero_le _) (Rres v t) =
       weakNegTruncF c i (weakLiftedF c i k₀ hk₀f Rres) v t := by
@@ -516,7 +516,7 @@ theorem weakNegTruncF_weakLiftedF (c : WeakPassageInstance plan R) (i k₀ : ℕ
 theorem weakNegTruncG_weakLiftedG (c : WeakPassageInstance plan R) (i k₀ : ℕ)
     (hk₀f : plan.forcingOrder R ≤ k₀)
     (qres : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk (weakWindowSlots c i k₀ v) (ScalarH v.1.root))
+      TorusHk (weakWindowSlots c i k₀ v) (ScalarH v.val.root))
     (v : CompIn (c.stage i).comps) (t : ℝ) :
     truncateTorusHk (Nat.zero_le _) (qres v t) =
       weakNegTruncG c i (weakLiftedG c i k₀ hk₀f qres) v t := by
@@ -536,7 +536,7 @@ theorem weakLifted_value (c : WeakPassageInstance plan R) (r : WeakPassageRun c)
     (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i) (k₀ : ℕ)
     (hΛ : 1 ≤ c.D.Λ) (hκ : 0 < c.D.κ c.M)
     (hw : ∀ (p : OddSlot) (s : ℝ),
-      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.1 s)
+      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.val s)
     (û : ∀ v : CompIn (c.stage i).comps, ℝ →
       TorusHk (weakWindowSlots c i k₀ v) (ScalarH v.1.root))
     (hval : ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀), ∀ v,

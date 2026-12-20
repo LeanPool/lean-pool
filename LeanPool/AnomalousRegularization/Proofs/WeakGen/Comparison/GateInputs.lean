@@ -622,20 +622,20 @@ theorem kernel_orders_sum_eq {ι : Type*} {G H : Type*} [NormedAddCommGroup G]
     (Y : JetIndex2 L₁ → G) (W : JetIndex2 L₂ → G)
     (hYW : ∀ (n : ℕ) (h₁ : n < L₁ + 1) (h₂ : n < L₂ + 1) (word : DerivativeWord2 n),
       Y ⟨⟨n, h₁⟩, word⟩ = W ⟨⟨n, h₂⟩, word⟩)
-    (pf₁ : ∀ d : ↥(Finset.Icc 2 D), d.1 - 1 < L₁ + 1)
-    (pf₂ : ∀ d : ↥(admissibleOrders K D' i j), d.1 - 1 < L₂ + 1) :
-    ∑ d : ↥(Finset.Icc 2 D), P d.1 (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-        Y ⟨⟨d.1 - 1, pf₁ d⟩, word⟩) =
-      ∑ d : ↥(admissibleOrders K D' i j), P d.1
-        (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) => W ⟨⟨d.1 - 1, pf₂ d⟩, word⟩) := by
+    (pf₁ : ∀ d : ↥(Finset.Icc 2 D), d.val - 1 < L₁ + 1)
+    (pf₂ : ∀ d : ↥(admissibleOrders K D' i j), d.val - 1 < L₂ + 1) :
+    ∑ d : ↥(Finset.Icc 2 D), P d.val (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        Y ⟨⟨d.val - 1, pf₁ d⟩, word⟩) =
+      ∑ d : ↥(admissibleOrders K D' i j), P d.val
+        (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) => W ⟨⟨d.val - 1, pf₂ d⟩, word⟩) := by
   classical
   let T : ℕ → H := fun n => if h : n - 1 < L₁ + 1 then
     P n (WithLp.toLp 2 fun word : DerivativeWord2 (n - 1) => Y ⟨⟨n - 1, h⟩, word⟩) else 0
   have hsub : admissibleOrders K D' i j ⊆ Finset.Icc 2 D := fun n hn => by
     have h2 := Finset.mem_Icc.1 (Finset.mem_filter.1 hn).1
     exact Finset.mem_Icc.2 ⟨h2.1, h2.2.trans hD⟩
-  have h1 : ∑ d : ↥(Finset.Icc 2 D), P d.1 (WithLp.toLp 2
-      fun word : DerivativeWord2 (d.1 - 1) => Y ⟨⟨d.1 - 1, pf₁ d⟩, word⟩) =
+  have h1 : ∑ d : ↥(Finset.Icc 2 D), P d.val (WithLp.toLp 2
+      fun word : DerivativeWord2 (d.val - 1) => Y ⟨⟨d.val - 1, pf₁ d⟩, word⟩) =
       ∑ n ∈ Finset.Icc 2 D, T n := by
     rw [← Finset.sum_coe_sort (Finset.Icc 2 D)]
     refine Finset.sum_congr rfl fun d _ => ?_
@@ -643,13 +643,13 @@ theorem kernel_orders_sum_eq {ι : Type*} {G H : Type*} [NormedAddCommGroup G]
   have h2 : ∑ n ∈ admissibleOrders K D' i j, T n = ∑ n ∈ Finset.Icc 2 D, T n := by
     refine Finset.sum_subset hsub fun n hn hna => ?_
     simp only [T, hP n hn hna, zero_apply, dite_eq_ite, ite_self]
-  have h3 : ∑ d : ↥(admissibleOrders K D' i j), P d.1 (WithLp.toLp 2
-      fun word : DerivativeWord2 (d.1 - 1) => W ⟨⟨d.1 - 1, pf₂ d⟩, word⟩) =
+  have h3 : ∑ d : ↥(admissibleOrders K D' i j), P d.val (WithLp.toLp 2
+      fun word : DerivativeWord2 (d.val - 1) => W ⟨⟨d.val - 1, pf₂ d⟩, word⟩) =
       ∑ n ∈ admissibleOrders K D' i j, T n := by
     rw [← Finset.sum_coe_sort (admissibleOrders K D' i j)]
     refine Finset.sum_congr rfl fun d _ => ?_
-    have hd₁ : d.1 - 1 < L₁ + 1 := by
-      have := Finset.mem_Icc.1 (hsub d.2)
+    have hd₁ : d.val - 1 < L₁ + 1 := by
+      have := Finset.mem_Icc.1 (hsub d.property)
       omega
     simp only [T, dite_eq_left hd₁]
     congr 2
@@ -709,25 +709,25 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **The kernel flux of a row equals its local flux** almost everywhere, once its inputs of
 lower rank are identified. -/
 theorem kernel_row_flux_ae (hD : D' ≤ D)
-    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.1 s x)
+    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.val s x)
     (hP : ∀ i j α n, n ∈ Finset.Icc 2 D → n ∉ admissibleOrders K D' i j →
       ∀ s x, P i j α n s x = 0)
     (hS : ∀ i j α s, S i j α s = ContinuousLinearMap.id ℝ _)
     (hk : IsKernelWeakSolutionTorus (Γ := Γ) (G := fun _ j _ => h j) ν a b v 0 D
-      (fun i j α d => P i j α d.1) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
+      (fun i j α d => P i j α d.val) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
     (hc : IsCoupledWeakSolutionTorus ν a b v D' K A f' F' g' u' w') (i : ι)
     (hprev : ∀ j, Nonempty (Γ i j) → ∀ t ∈ Set.Icc a b,
       truncateTorusHk (Nat.zero_le _) (u' j t) = u j t) :
     ∀ᵐ r ∂(volume.restrict (Set.Icc a b)), ∀ᵐ x ∂(volume.restrict AVenhance.unitCube),
       (∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-        P i j α d.1 r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          (y i j α r).toFunction.jet ⟨⟨d.1 - 1, by
-            have := Finset.mem_Icc.1 d.2
+        P i j α d.val r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          (y i j α r).toFunction.jet ⟨⟨d.val - 1, by
+            have := Finset.mem_Icc.1 d.property
             omega⟩, word⟩ x)) =
       ∑ j : ι, ∑ d : admissibleOrders K D' i j,
-        A i j d r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          (w' j r).toFunction.jet ⟨⟨d.1 - 1, by
-            have h := Finset.mem_filter.1 d.2
+        A i j d r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          (w' j r).toFunction.jet ⟨⟨d.val - 1, by
+            have h := Finset.mem_filter.1 d.property
             have := Finset.mem_Icc.1 h.1
             omega⟩, word⟩ x) := by
   have hval : ∀ᵐ r ∂(volume.restrict (Set.Icc a b)), ∀ j (α : Γ i j),
@@ -748,35 +748,35 @@ theorem kernel_row_flux_ae (hD : D' ≤ D)
   exact kernel_orders_sum_eq K hD i j (L₁ := 0 + D - 1) (L₂ := K j + 1) (by omega)
     (fun n => P i j α n r x) (fun n hn hna => hP i j α n hn hna r x)
     (fun a => (y i j α r).toFunction.jet a x) (fun a => (w' j r).toFunction.jet a x) (hx j α)
-    (fun d => by have := Finset.mem_Icc.1 d.2; omega)
+    (fun d => by have := Finset.mem_Icc.1 d.property; omega)
     (fun d => by
-      have h := Finset.mem_filter.1 d.2
+      have h := Finset.mem_filter.1 d.property
       have := Finset.mem_Icc.1 h.1
       omega)
 
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- The total fluxes of the given row and of the regular row agree almost everywhere. -/
 theorem kernel_row_total_flux_ae (hD : D' ≤ D)
-    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.1 s x)
+    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.val s x)
     (hP : ∀ i j α n, n ∈ Finset.Icc 2 D → n ∉ admissibleOrders K D' i j →
       ∀ s x, P i j α n s x = 0)
     (hS : ∀ i j α s, S i j α s = ContinuousLinearMap.id ℝ _)
     (hk : IsKernelWeakSolutionTorus (Γ := Γ) (G := fun _ j _ => h j) ν a b v 0 D
-      (fun i j α d => P i j α d.1) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
+      (fun i j α d => P i j α d.val) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
     (hc : IsCoupledWeakSolutionTorus ν a b v D' K A f' F' g' u' w')
     (hF : ∀ i s, truncateTorusHk (Nat.zero_le _) (F' i s) = F₀ i s) (i : ι)
     (hprev : ∀ j, Nonempty (Γ i j) → ∀ t ∈ Set.Icc a b,
       truncateTorusHk (Nat.zero_le _) (u' j t) = u j t) :
     ∀ᵐ r ∂(volume.restrict (Set.Icc a b)), ∀ᵐ x ∂(volume.restrict AVenhance.unitCube),
       (∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-        P i j α d.1 r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          (y i j α r).toFunction.jet ⟨⟨d.1 - 1, by
-            have := Finset.mem_Icc.1 d.2
+        P i j α d.val r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          (y i j α r).toFunction.jet ⟨⟨d.val - 1, by
+            have := Finset.mem_Icc.1 d.property
             omega⟩, word⟩ x)) + (F₀ i r).toFunction.jet (valueIndex2 0) x =
       (∑ j : ι, ∑ d : admissibleOrders K D' i j,
-        A i j d r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          (w' j r).toFunction.jet ⟨⟨d.1 - 1, by
-            have h := Finset.mem_filter.1 d.2
+        A i j d r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          (w' j r).toFunction.jet ⟨⟨d.val - 1, by
+            have h := Finset.mem_filter.1 d.property
             have := Finset.mem_Icc.1 h.1
             omega⟩, word⟩ x)) + (F' i r).toFunction.jet (valueIndex2 (K i)) x := by
   filter_upwards [kernel_row_flux_ae hD hA hP hS hk hc i hprev] with r hr
@@ -988,7 +988,7 @@ theorem triangular_coupled_exists {ν ρ a b : ℝ} {v : ℝ → Vec 2 → Vec 2
     (hd : TorusDriftData ν ρ a b v Kmax) (hab : a ≤ b) (hρ : 0 < ρ) (hν : 0 < ν)
     {D : ℕ} (hD : 2 ≤ D) (K : ι → ℕ) (hK : ∀ i, K i ≤ Kmax)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hA_meas : ∀ i i' d, Measurable fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2)
     (hA_smooth : ∀ i i' d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d t))

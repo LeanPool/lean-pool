@@ -95,9 +95,9 @@ theorem mkReconWindow
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn c.Gw.comps → CompIn c.Gw.comps → ℝ)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn c.Gw.comps,
@@ -154,9 +154,9 @@ theorem reconBound_of_window
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn c.Gw.comps → CompIn c.Gw.comps → ℝ)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn c.Gw.comps,
@@ -188,7 +188,7 @@ theorem reconBound_of_window
   have hFm : ∀ n r', Measurable fun s =>
       coarseModeCoeff n (fun v => Fc v (Set.projIcc c.tp (c.tp + rTobs c) hle s)) r' :=
     fun n r' => measurable_coarseModeCoeff_comp hFcs
-      (continuous_subtype_val.comp continuous_projIcc).measurable n r'
+      (continuous_subtypeVal.comp continuous_projIcc).measurable n r'
   obtain ⟨hWc, hEn⟩ := hR6a
   obtain ⟨Vb, CA, hCA, hbm, hVb, hAb, hAm⟩ := hR6b
   obtain ⟨Xp, hXp, hXpb, hPB⟩ := hR6c
@@ -235,18 +235,18 @@ theorem reconPartitionAt_of_gate
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 *
         A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (T : c.Gw.actualFamily.Atlas) (qs qf : ℕ) (par : ℤ → Fin 2)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn c.Gw.comps → CompIn c.Gw.comps → ℝ)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn c.Gw.comps,
-      TorusHk (kc + (Jc + A.dW + 3) * ((A.NT + A.Dt) + 8 * pc + 4)) (ScalarH v.1.root))
+      TorusHk (kc + (Jc + A.dW + 3) * ((A.NT + A.Dt) + 8 * pc + 4)) (ScalarH v.val.root))
     (Cpx cgap Cg : ℝ)
     (hfam : ReconFamilyBody c ℓ T reconCpart)
     (hset : ReconSettingBody c ℓ CGl Cwl Ca Sb Cgr qs qf par V bM) (hseq : ReconSeqAt c ℓ)
@@ -315,18 +315,18 @@ theorem reconBound_of_gate
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (T : c.Gw.actualFamily.Atlas) (qs qf : ℕ) (par : ℤ → Fin 2)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn c.Gw.comps → CompIn c.Gw.comps → ℝ)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn c.Gw.comps,
-      TorusHk (kc + (Jc + A.dW + 3) * ((A.NT + A.Dt) + 8 * pc + 4)) (ScalarH v.1.root))
+      TorusHk (kc + (Jc + A.dW + 3) * ((A.NT + A.Dt) + 8 * pc + 4)) (ScalarH v.val.root))
     (Cfl Cs Cpx cgap Cg : ℝ)
     (hfam : ReconFamilyBody c ℓ T reconCpart) (hseq : ReconSeqAt c ℓ)
     (hco : ReconCoarseBody c kc hW F1 F2 F3 aC B₀C lamC pc Jc AD CE Aedge Cstar Θc f0)
@@ -1043,7 +1043,7 @@ abbrev rNc (A : TermArgs X) (kc : ℕ) : ℕ := kc + (0 + A.dW + 3) * ((A.NT + A
 `Frame.macroWeak`, unfolded): `aRep` solves the coarse equation with the macro flux of the menu and
 the mean flux `F_mean`, weakly on `[t_p, a + T₀]` against smooth periodic tests. -/
 def TermCoarseWeakAt (x : TermResAux c) : Prop :=
-  ∀ w : CompIn c.Gw.comps, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀), ∀ φ : Vec 2 → ScalarH w.1.root,
+  ∀ w : CompIn c.Gw.comps, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀), ∀ φ : Vec 2 → ScalarH w.val.root,
     ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
     CoupledWeakIdentity (volume.restrict AVenhance.unitCube) (c.D.κ (M - 1)) c.tp t
       (streamVel (c.D.Φ (M - 1))) (fun y => c.aRep t y w) (fun y => c.aRep c.tp y w) φ
@@ -1059,10 +1059,10 @@ def TermCoarseWeakAt (x : TermResAux c) : Prop :=
 mean presentations of the window's glued means. -/
 def ReconLettersBody (kc : ℕ) (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ) : Prop :=
   IsCoarseSetting c.tp (c.tp + rTobs c) (rRho c) (c.D.κ (M - 1)) aC B₀C lamC
     (streamVel (c.D.Φ (M - 1))) (A.NT + A.Dt) A.dW 1 0 kc ((A.NT + A.Dt) + 8 * 1 + 4)
@@ -1085,10 +1085,10 @@ def ReconLettersBody (kc : ℕ) (aC B₀C lamC : ℝ)
 def ReconLettersAt (kc : ℕ) : Prop :=
   ∃ (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ),
     ReconLettersBody c kc aC B₀C lamC AD CE Aedge Cstar Θc
 
@@ -1104,9 +1104,9 @@ def ReconDefectConvAt (x : TermResAux c) (kc ℓ : ℕ)
   ReconSeqAt c ℓ → ∀ (CGl Cw : ℕ → ℝ) (Ca Sb Cg : ℝ), ReconSettingAt c x ℓ CGl Cw Ca Sb Cg →
   ∀ (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ),
     ReconLettersBody c kc aC B₀C lamC AD CE Aedge Cstar Θc →

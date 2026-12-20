@@ -241,7 +241,7 @@ theorem readoutSmooth_of_certificate {kI : InvConsts} {M : ℕ}
     (hcert : F.G'.IsContextCertified kI) (hST : F.G'.IsSlotTransverse)
     (hnat : F.G'.IsNatural M) (hSH : F.G'.IsShiftInvariant)
     (hlev : 1 ≤ F.G'.level) (hj : j₀ ≤ F.G'.level) (hb : 0 < b)
-    (hε : 0 < D.eps (F.G'.level - 1)) (hres : ∀ v : CompIn F.G'.comps, 0 ≤ compReserve kI v.1)
+    (hε : 0 < D.eps (F.G'.level - 1)) (hres : ∀ v : CompIn F.G'.comps, 0 ≤ compReserve kI v.val)
     (hφs : ContDiff ℝ (⊤ : ℕ∞) F.φ₀)
     (hφsupp : Function.support F.φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
     (hK : 2 * F.p + Dm ≤ F.Naux) : ReadoutSmooth F := by
@@ -249,7 +249,7 @@ theorem readoutSmooth_of_certificate {kI : InvConsts} {M : ℕ}
   have hcoef := fun (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u) (d : ℕ) =>
     And.intro
       (Construction.Preservation.FullLift.native_physCoeff_all_order_smooth hcert hST hnat hlev
-        hj hb hε t t v u γ (hres v) ((compReserve_le_one' kI v.1).trans (by norm_num))
+        hj hb hε t t v u γ (hres v) ((compReserve_le_one' kI v.val).trans (by norm_num))
         (2 * F.p) d t ⟨le_rfl, le_rfl⟩)
       (Construction.Preservation.Buffer.native_physCoeff_periodic hnat hSH v u γ d t)
   have hZ : ∀ u : CompIn F.G.comps,

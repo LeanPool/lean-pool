@@ -45,7 +45,7 @@ theorem reindex_pointwise (R : ReindexInput P Mn G G') (seedK freshK : ℕ → K
     {H J Naux : ℕ} (hJ : J ≤ Mn.J) (hDm : Dm ≤ Naux) (E η : ℝ) (hE : 0 < E) (t : ℝ)
     (Y : ∀ c : CompIn (G'.retained G.level H J).comps, ℝ → TorusHk Naux (hr c.1.root))
     (aY : ℝ → Vec 2 → ∀ c : CompIn (G'.retained G.level H J).comps, hr c.1.root)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hY : ∀ c, IsClassicalRep (Y c t) (fun x => aY t x c) Naux)
     (hZ : ∀ v : CompIn G.comps, IsClassicalRep
       (succReadout G.level E η Naux (fun c => Y c t) v) (fun x => aZ t x v) Naux)
@@ -371,7 +371,7 @@ theorem fs_dimFlux_eq {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm 
   simp only [ChartedFamily.dimFlux, ChartedFamily.slowFlux]
   rw [(W.spec v1 u1 γ0).2.2.2 hdiag p (G'.actual p) d I t _ _ hd, smul_inv_smul₀ hεc]
   unfold fsPieceArray
-  by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.1
+  by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.val
       ((G'.actual p).1.recenter D (((G'.fam.piece p).material t).symm x))
   · simp only [hadm, ↓reduceIte, smul_smul, hkk]
     rw [← hkk]

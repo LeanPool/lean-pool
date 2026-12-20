@@ -71,8 +71,8 @@ theorem frontier_edge_le_stored (S : WeakRawSetting R)
     ∑ d : admissibleOrders (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.1)
         (1 + A.Jw * A.Nw) v u,
       (coefficientSeminorm (rad * S.D.eps L) (weakReductionReserve R m v.1) a b
-        (fun t y => ∑ γ : (S.stage L).fam.Γ v u, (S.stage L).physCoeff v u γ d.1 t y)).toReal *
-        derivativeReserveFactor (rad * S.D.eps L) (weakReductionReserve R m v.1) (d.1 - 2) ≤
+        (fun t y => ∑ γ : (S.stage L).fam.Γ v u, (S.stage L).physCoeff v u γ d.val t y)).toReal *
+        derivativeReserveFactor (rad * S.D.eps L) (weakReductionReserve R m v.1) (d.val - 2) ≤
       S.D.κ S.M * weakRawEdgeConst rad R * Real.sqrt (μ v / μ u) *
         ∑ γ : (S.stage L).fam.Γ v u, frontierEdgeWeight S L μ ⟨v, u, γ⟩ := by
   refine (weakRaw_edge_le S hfloor L hL hLJ a b rad hrad hrad1 m hm hsmooth v u).trans
@@ -101,7 +101,7 @@ theorem weakFrontier_row_recursion (S : WeakRawSetting R)
         ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.1.root) →L[ℝ]
           PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)}
     (hA : ∀ v u d, Ac v u d = fun t y => ∑ γ : (S.stage L).fam.Γ v u,
-      (S.stage L).physCoeff v u γ d.1 t y)
+      (S.stage L).physCoeff v u γ d.val t y)
     (Rd : TorusCoefficientData (rad * S.D.eps L)
       (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.1) (1 + A.Jw * A.Nw) a b Ac)
     (hd : TorusDriftData (S.D.κ S.M) (rad * S.D.eps L) a b (streamVel (S.D.Φ L))
@@ -522,17 +522,17 @@ theorem weakCoarse_zero_values {plan : WeakPassagePlan}
     (Uhi : ∀ i, WeakStageFamily (weakPassageRawSetting c) m i)
     (hvr : ∀ v : CompIn (c.stage (c.M + A.Jw)).comps,
         ∀ t ∈ Set.Icc (r.tq (c.M + A.Jw + 1)) (r.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (c.M + A.Jw) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (c.M + A.Jw) v t) =
           r.Ur (c.M + A.Jw) v t)
     (hval : ∀ i, c.M < i → i ≤ c.M + A.Jw → ∀ v : CompIn (c.stage (i - 1)).comps,
         ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) =
           r.Ur (i - 1) v t)
     (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (v : CompIn (c.stage i).comps) (t' : ℝ)
     (ht' : t' ∈ Set.Icc (r.tq (i + 1)) (r.a + A.T₀)) :
-    truncateTorusHk (Nat.zero_le (weakReductionReserve R m v.1)) (Uhi i v t') =
+    truncateTorusHk (Nat.zero_le (weakReductionReserve R m v.val)) (Uhi i v t') =
       truncateTorusHk (Nat.zero_le R.Kw) (r.Ur i v t') := by
-  have htrunc : truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi i v t') =
+  have htrunc : truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi i v t') =
       r.Ur i v t' := by
     by_cases hJ : i = c.M + A.Jw
     · subst hJ
@@ -854,7 +854,7 @@ def WeakCoarseFamilyRepStatement (plan : WeakPassagePlan)
       c.M < i → i ≤ c.M + A.Jw → ∀ h : WeakComparisonInput r i,
       (∀ v : CompIn (c.stage (i - 1)).comps,
         ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
-          truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
+          truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) =
             r.Ur (i - 1) v t) →
       ∀ v : CompIn (c.stage (i - 1)).comps, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
         IsClassicalRep (Uhi (i - 1) v t) (h.aU t v) (kOf R + 1)

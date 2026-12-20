@@ -364,7 +364,7 @@ structure MetricData (a b : ℝ) (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) �
 /-- The initial mixed data of a field. -/
 def mixInit (φ : Vec 2 → Vec 2 → E') (n : ℕ) (m : List (Fin 2)) : ℝ≥0∞ :=
   ⨆ (l : {l : List (Fin 2) // l.length ≤ n}) (X : Vec 2), ∫⁻ z in AVenhance.unitCube,
-    ‖fastDerivs m (slowDerivs l.1 φ X) z‖ₑ ^ 2
+    ‖fastDerivs m (slowDerivs l.val φ X) z‖ₑ ^ 2
 
 section Block
 
@@ -540,19 +540,19 @@ theorem block_engine_sharp {sX sZ N H : ℕ} {t₀ t₁ : ℝ} (hseq : IsLiftSeq
       ENNReal.ofReal (K ^ 2) * mixInit (blockF Cc hh n α v u x a) l.length m' := by
     refine iSup_le fun l' => iSup_le fun X' => ?_
     rw [Finset.sum_congr rfl fun k _ => by rw [show valF Φ a k = _ from hvalΦ a k]]
-    rw [coord_sum_eq_sharp bv K (hB a ha).1 l'.1 (l'.2.trans hl) m' hm' X']
+    rw [coord_sum_eq_sharp bv K (hB a ha).1 l'.val (l'.property.trans hl) m' hm' X']
     exact mul_le_mul_of_nonneg_left (le_iSup_of_le l' (le_iSup (fun X'' => ∫⁻ z in
       AVenhance.unitCube,
-      ‖fastDerivs m' (slowDerivs l'.1 (blockF Cc hh n α v u x a) X'') z‖ₑ ^ 2) X')) zero_le
+      ‖fastDerivs m' (slowDerivs l'.val (blockF Cc hh n α v u x a) X'') z‖ₑ ^ 2) X')) zero_le
   have hSr : ∀ σ ∈ Icc a b, srcMDV Φ l.length m' σ ≤
       mixInit (blockSrc Q Cc hh n α v u x σ) l.length m' := by
     intro σ hσ
     refine iSup_le fun l' => iSup_le fun X' => ?_
     rw [Finset.sum_congr rfl fun k _ => by rw [show srcF Φ σ k = _ from hsrcΦ σ k]]
-    rw [coord_sum_eq_sharp bv 1 (hS σ hσ).1 l'.1 (l'.2.trans hl) m' hm' X']
+    rw [coord_sum_eq_sharp bv 1 (hS σ hσ).1 l'.val (l'.property.trans hl) m' hm' X']
     simp only [one_pow, ENNReal.ofReal_one, one_mul]
     exact le_iSup_of_le l' (le_iSup (fun X'' => ∫⁻ z in AVenhance.unitCube,
-      ‖fastDerivs m' (slowDerivs l'.1 (blockSrc Q Cc hh n α v u x σ) X'') z‖ₑ ^ 2) X')
+      ‖fastDerivs m' (slowDerivs l'.val (blockSrc Q Cc hh n α v u x σ) X'') z‖ₑ ^ 2) X')
   have hK2 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal (K ^ 2) := by
     rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal (by nlinarith)
   have hK0 : ENNReal.ofReal (K ^ 2) ≠ 0 := (zero_lt_one.trans_le hK2).ne'

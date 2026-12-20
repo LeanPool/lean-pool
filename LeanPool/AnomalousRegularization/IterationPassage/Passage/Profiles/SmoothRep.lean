@@ -171,52 +171,53 @@ section Readout
 
 /-- The readout `R` as one continuous linear map of the component fibres. -/
 def regularReadoutFull (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp} :
-    (∀ v' : CompIn S', ScalarH v'.1.root) →L[ℝ] (∀ v : CompIn S, ScalarH v.1.root) :=
+    (∀ v' : CompIn S', ScalarH v'.val.root) →L[ℝ] (∀ v : CompIn S, ScalarH v.val.root) :=
   open scoped Classical in
   ContinuousLinearMap.pi fun v : CompIn S => ∑ v' : CompIn S',
-    (if compParent m v'.1 = v.1 then E ^ (η₀ * ((compWord m v'.1).length : ℝ)) else 0) •
-      (ContinuousLinearMap.proj v' : (∀ v' : CompIn S', ScalarH v'.1.root) →L[ℝ] ℝ)
+    (if compParent m v'.val = v.val then E ^ (η₀ * ((compWord m v'.val).length : ℝ)) else 0) •
+      (ContinuousLinearMap.proj v' : (∀ v' : CompIn S', ScalarH v'.val.root) →L[ℝ] ℝ)
 
 theorem regularReadoutFull_apply (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
-    (z : ∀ v' : CompIn S', ScalarH v'.1.root) (v : CompIn S) :
+    (z : ∀ v' : CompIn S', ScalarH v'.val.root) (v : CompIn S) :
     regularReadoutFull (S := S) m E η₀ z v = ∑ c : CompIn S',
-      (if compParent m c.1 = v.1 then E ^ (η₀ * ((compWord m c.1).length : ℝ)) * z c else 0) := by
+      (if compParent m c.val = v.val then E ^ (η₀ * ((compWord m c.val).length : ℝ))
+        * z c else 0) := by
   classical
   simp only [regularReadoutFull, ContinuousLinearMap.pi_apply]
   rw [sum_apply]
   refine Finset.sum_congr rfl fun c _ => ?_
-  by_cases h : compParent m c.1 = v.1 <;> simp [h]
+  by_cases h : compParent m c.val = v.val <;> simp [h]
 
 theorem fieldReadout_eq_full (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
-    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.1.root) (t : ℝ) (x : Vec 2) :
+    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.val.root) (t : ℝ) (x : Vec 2) :
     fieldReadout (S := S) m E η₀ a t x = regularReadoutFull (S := S) m E η₀ (a t x) := by
   classical
   funext v
   rw [regularReadoutFull_apply]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent m v'.1 = v.1 <;> simp [h]
+  by_cases h : compParent m v'.val = v.1 <;> simp [h]
 
 theorem fieldReadout_eq_full_slice (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
-    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.1.root) (t : ℝ) :
+    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.val.root) (t : ℝ) :
     fieldReadout (S := S) m E η₀ a t = fun x => regularReadoutFull (S := S) m E η₀ (a t x) :=
   funext fun x => fieldReadout_eq_full m E η₀ a t x
 
 theorem regularReadout_contDiff (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
-    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.1.root) (t : ℝ) {n : ℕ}
+    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.val.root) (t : ℝ) {n : ℕ}
     (ha : ContDiff ℝ (n : ℕ∞) (a t)) :
     ContDiff ℝ (n : ℕ∞) (fieldReadout (S := S) m E η₀ a t) := by
   rw [fieldReadout_eq_full_slice]
   exact (regularReadoutFull (S := S) (S' := S') m E η₀).contDiff.comp ha
 
 theorem regularReadout_periodic (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
-    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.1.root) (t : ℝ) (ha : IsZ2Periodic (a t)) :
+    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.val.root) (t : ℝ) (ha : IsZ2Periodic (a t)) :
     IsZ2Periodic (fieldReadout (S := S) m E η₀ a t) := by
   intro n x
   rw [fieldReadout_eq_full, fieldReadout_eq_full, ha n x]
 
 /-- `P_p` commutes with the constant readout on a `C^{2p}` slice. -/
 theorem regularReadout_cov_comm (D : OCData) (m p : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
-    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.1.root) (t : ℝ)
+    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.val.root) (t : ℝ)
     (ha : ContDiff ℝ ((2 * p : ℕ) : ℕ∞) (a t)) (x : Vec 2) :
     fieldReadout (S := S) m E η₀ (fieldCov D m p a) t x =
       fieldCov D m p (fieldReadout (S := S) m E η₀ a) t x := by
@@ -239,22 +240,22 @@ theorem regularReadout_normalized (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
   rw [regularReadoutFull_apply, Finset.mul_sum]
   refine Finset.sum_congr rfl fun c _ => ?_
   dsimp only [readoutMatrix]
-  by_cases h : compParent m c.1 = v.1
+  by_cases h : compParent m c.val = v.1
   · simp only [h, ite_true]
     have hn : Real.sqrt (π' c) ≠ 0 := (Real.sqrt_pos.mpr (hπ' c)).ne'
-    calc _ = ((Real.sqrt (π v))⁻¹ * E ^ (η₀ * ((compWord m c.1).length : ℝ)) * z c) *
+    calc _ = ((Real.sqrt (π v))⁻¹ * E ^ (η₀ * ((compWord m c.val).length : ℝ)) * z c) *
           (Real.sqrt (π' c) * (Real.sqrt (π' c))⁻¹) := by ring
       _ = _ := by rw [mul_inv_cancel₀ hn, mul_one, mul_assoc]
   · simp [h]
 
 theorem toCompSpace_add {S : Finset Comp} (π : CompIn S → ℝ) (z w : ∀ v : CompIn S, ScalarH
-  v.1.root) :
+  v.val.root) :
     toCompSpace π (z + w) = toCompSpace π z + toCompSpace π w := by
   ext v
   simp [toCompSpace, mul_add]
 
 theorem toCompSpace_sub {S : Finset Comp} (π : CompIn S → ℝ) (z w : ∀ v : CompIn S, ScalarH
-  v.1.root) :
+  v.val.root) :
     toCompSpace π (z - w) = toCompSpace π z - toCompSpace π w := by
   ext v
   simp [toCompSpace, mul_sub]

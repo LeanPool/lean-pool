@@ -445,7 +445,7 @@ theorem native_cell_inverse_primitive_of_reserved_rhs
       ((Qdf.periodic t Y n z).trans (heq t ht z))
   have hm : Measurable (fun Z : {Z : ℝ × Vec 2 // Z.1 ∈ Icc a b} =>
       -cellOperator (G Z.1.1) (v Z.1.1) (c Z.1.1) Z.1.2 + g Z.1.1 Z.1.2) := by
-    convert (Qdf.measurable Y).comp measurable_subtype_coe using 1
+    convert (Qdf.measurable Y).comp measurable_subtypeVal using 1
     funext Z
     exact (heq Z.1.1 Z.2 Z.1.2).symm
   have hb (t : ℝ) (ht : t ∈ Icc a b) (z : Vec 2) :
@@ -498,10 +498,10 @@ theorem native_local_reserve_window_data
     intro X
     have hc : Continuous (fun Z : Ω × Vec 2 => g X.1 t Z.2 Z.1.1) :=
       ((Q X.1).regular t).continuous.comp
-        (continuous_snd.prodMk (continuous_subtype_val.comp continuous_fst))
+        (continuous_snd.prodMk (continuous_subtypeVal.comp continuous_fst))
     apply hc.continuousAt.congr_of_eventuallyEq
     have hn : ∀ᶠ Z : Ω × Vec 2 in 𝓝 X, Z.1.1 ∈ U X.1 :=
-      (continuous_subtype_val.comp continuous_fst).continuousAt.preimage_mem_nhds
+      (continuous_subtypeVal.comp continuous_fst).continuousAt.preimage_mem_nhds
         ((hU X.1).mem_nhds (hYU X.1))
     filter_upwards [hn] with Z hZ
     exact (heq X.1 t ht Z.1.1 hZ Z.2).symm
@@ -599,9 +599,9 @@ theorem native_local_reserves_moving_ac
   obtain ⟨L, hL, hl⟩ := hfb 1 le_rfl _ hproj hKΩ
   have hmem (X : K) : X.1 ∈ univ ×ˢ Ω := ⟨mem_univ _, hKΩ ⟨X.1, X.2, rfl⟩⟩
   have hfs (t : ℝ) (ht : t ∈ Icc a b) : Continuous (fun X : K => f t X.1.1 X.1.2) :=
-    (hfc t ht).continuousOn.comp_continuous continuous_subtype_val hmem
+    (hfc t ht).continuousOn.comp_continuous continuous_subtypeVal hmem
   have hds (t : ℝ) (ht : t ∈ Icc a b) : Continuous (fun X : K => df t X.1.1 X.1.2) :=
-    (hdfc t ht).continuousOn.comp_continuous continuous_subtype_val hmem
+    (hdfc t ht).continuousOn.comp_continuous continuous_subtypeVal hmem
   have hLip (t : ℝ) (ht : t ∈ Icc a b) :
       LipschitzWith (⟨L, hL⟩ : NNReal) (fun X : K => f t X.1.1 X.1.2) := by
     have hdiff : ∀ X ∈ K, DifferentiableAt ℝ (fun Z : Vec 2 × Vec 2 => f t Z.1 Z.2) X := by
@@ -830,8 +830,8 @@ theorem NativeLocalTimeData.compact
   have hmem (X : K) : X.1 ∈ univ ×ˢ Ω := ⟨mem_univ _, hKΩ ⟨X.1, X.2, rfl⟩⟩
   exact native_window_compact_primitive_data hab
     (fun t (X : K) => f t X.1.1 X.1.2) (fun t (X : K) => df t X.1.1 X.1.2)
-    (fun t ht => (hfc t ht).continuousOn.comp_continuous continuous_subtype_val hmem)
-    (fun t ht => (hdfc t ht).continuousOn.comp_continuous continuous_subtype_val hmem)
+    (fun t ht => (hfc t ht).continuousOn.comp_continuous continuous_subtypeVal hmem)
+    (fun t ht => (hdfc t ht).continuousOn.comp_continuous continuous_subtypeVal hmem)
     (fun X => (hdm X.1.2 (hmem X).2).comp (measurable_id.prodMk measurable_const))
     (fun _ => B) (integrableOn_const isCompact_Icc.measure_ne_top)
     (fun t ht X => hb t ht X.1.2 ⟨X.1, X.2, rfl⟩ X.1.1)
@@ -1115,7 +1115,7 @@ private def native_reserve_time_indicator
   derivative_bound n hn t X := by
     by_cases ht : t ∈ I
     · simpa only [indicator_of_mem ht] using Q.derivative_bound n hn t X
-    · simpa only [indicator_of_notMem ht, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    · simpa only [indicator_of_notMem ht, iteratedFDeriv_fun_zero, norm_zero]
         using Q.budget_nonneg n
 
 /-- A coefficient time window extends by constant values at its two endpoints.
@@ -1131,7 +1131,7 @@ theorem NativeLocalTimeData.time_clamp
       (fun t z Y => (Ioc a b).indicator (fun s => df s z Y) t) := by
   classical
   have hclock : Measurable (fun t : ℝ => (projIcc a b hab t : ℝ)) :=
-    continuous_projIcc.subtype_val.measurable
+    continuous_projIcc.subtypeVal.measurable
   refine ⟨?_, ?_, ?_⟩
   · intro R Y hY
     obtain ⟨U, g, hU, hYU, ⟨Qg⟩, heq⟩ := Q.coefficient R Y hY

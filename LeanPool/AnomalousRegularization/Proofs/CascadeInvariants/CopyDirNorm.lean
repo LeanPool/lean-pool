@@ -35,9 +35,9 @@ open scoped Classical in
 def transferExprAt (D : OCData) (i : ℕ) (lam : ℝ) (Dγ d : ℕ) (I : DerivativeWord2 (d - 1))
     (c : Fin 2)
     (cfin : (p : OddSlot) → (k : ℤ) → (d₁ : ℕ) → DerivativeWord2 (d₁ - 1) → Fin 2 →
-      Gen .fam (i + 1) k) (p : OddSlot) : Gen .ctx i p.1 :=
+      Gen .fam (i + 1) k) (p : OddSlot) : Gen .ctx i p.val :=
   if 2 ≤ d then
-    transferExpr i p.1 ((D.kap i * D.eps i ^ (d - 2))⁻¹ * lam) (finerSlots D i p.1) Dγ d I c
+    transferExpr i p.val ((D.kap i * D.eps i ^ (d - 2))⁻¹ * lam) (finerSlots D i p.val) Dγ d I c
       (cfin p)
   else Gen.time (.const 0)
 
@@ -55,9 +55,9 @@ theorem isExprFor_transferExprAt (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (
     (c : Fin 2) (lam : ℝ) (Dγ : ℕ) (fop : FamFluxOp)
     (hflux : 2 ≤ d → ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (t : ℝ) (X z : Vec 2),
       G'.fam.flux p ctx v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.1.recenter D (D.eps (G'.level - 1) • X))
+        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • X))
         then transferAt D (G'.level + 1) p.1 lam Dγ fop t
-          (ctx.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+          (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0)
     (cfin : (p : OddSlot) → (k : ℤ) → (d₁ : ℕ) → DerivativeWord2 (d₁ - 1) → Fin 2 →
       Gen .fam (G'.level + 1) k)
@@ -158,7 +158,7 @@ theorem oldTheta_spec (hcert : G.OldCert 𝒮o μo Lo Co) (v u : CompIn G.comps)
 /-- The certified context size of an old coefficient. -/
 theorem oldExt_ctxSize (hcert : G.OldCert 𝒮o μo Lo Co) (v u : CompIn G.comps) (γ : G.fam.Γ v u)
     (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2) :
-    ctxSize D b j₀ G.level (fun p => oldExt hcert ⟨v, u, γ, d, α, c, p⟩) (μo v.1)
+    ctxSize D b j₀ G.level (fun p => oldExt hcert ⟨v, u, γ, d, α, c, p⟩) (μo v.val)
       Lo ≤ ENNReal.ofReal (oldTheta hcert v u γ d α c) :=
   (Classical.choose_spec (Classical.choose_spec
     ((Classical.choose_spec (hcert v u γ)).2.2 d α c))).2
@@ -175,7 +175,7 @@ theorem wsum_oldProfile_le (hcert : G.OldCert 𝒮o μo Lo Co) (hb : 0 ≤ b)
   refine mul_le_mul' (modeWeight_mono ha₀ hL h) ?_
   refine (ctxModeSup_mono D hb hε j₀ G.level x.p.1 _ hμ h).trans ?_
   exact le_iSup (f := fun p : {k : ℤ // Odd k} =>
-    ctxModeSup D b j₀ G.level p.1 (oldExt hcert ⟨x.v, x.u, x.γ, x.d, x.α, x.c, p⟩)
+    ctxModeSup D b j₀ G.level p.val (oldExt hcert ⟨x.v, x.u, x.γ, x.d, x.α, x.c, p⟩)
       (μo x.v.1) h) x.p
 
 end AVRegularity.Providers.CascadeInvariants
@@ -718,8 +718,8 @@ theorem oldFun_flux (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G)
     (ctx : StageCtx D b j₀ G.level x.p) (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level x.p.1)
     (X z : Vec 2) :
     G.fam.flux x.p ctx x.v x.u x.γ x.d x.α t X z x.c =
-      if IsAdmissibleChain D b j₀ G.level x.p.1 (ctx.1.recenter D (D.eps (G.level - 1) • X))
-      then oldFun hcert x t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0 := by
+      if IsAdmissibleChain D b j₀ G.level x.p.1 (ctx.val.recenter D (D.eps (G.level - 1) • X))
+      then oldFun hcert x t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0 := by
   have := ((Classical.choose_spec (Classical.choose_spec
     ((Classical.choose_spec (hcert x.v x.u x.γ)).2.2 x.d x.α x.c))).1 x.p).2.2 ctx t ht X z
   exact this
@@ -851,7 +851,7 @@ theorem genNorm_oldWrap_eq (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G) (a
 theorem genNorm_cfinCopyDir_le (hcert : G.OldCert 𝒮o μo Lo Co) (hb : 0 ≤ b)
     (hε : ∀ k, 0 ≤ D.eps k) {i : ℕ} (hlev : G.level = i + 1) {v u : CompIn G.comps}
     (γ : G.fam.Γ v u) (p : OddSlot) (k : ℤ) (d₁ : ℕ) (I₁ : DerivativeWord2 (d₁ - 1)) (i₀ : Fin 2)
-    {mres : ℝ} (hmres : mres ≤ μo v.1) (ha₀ : a₀ ≤ 3 * Real.pi * b) (t : ℝ) :
+    {mres : ℝ} (hmres : mres ≤ μo v.val) (ha₀ : a₀ ≤ 3 * Real.pi * b) (t : ℝ) :
     genNorm D κc Δ a₀ (oldLeaf hcert) (cfinCopyDir hcert hlev γ p k d₁ I₁ i₀) a₀ mres 0 t ≤
       ENNReal.ofReal |directConst D G.level (Finset.Icc 3 Dm) d₁| *
         ∑ σ : Equiv.Perm (Fin (d₁ - 1)),
@@ -874,7 +874,7 @@ theorem genNorm_transferExprAt_copyDir_le (hcert : G.OldCert 𝒮o μo Lo Co) (h
     (hε : ∀ k, 0 ≤ D.eps k) {i : ℕ} (hlev : G.level = i + 1)
     (hτ : 0 < ocTau D.α D.q D.Λ (i + 1)) {v u : CompIn G.comps} (γ : G.fam.Γ v u) (lam : ℝ)
     (Dγ d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2) (p : OddSlot) (a mres : ℝ) (L : ℕ)
-    (t : ℝ) (hmres : mres ≤ μo v.1) (ha₀ : a₀ ≤ 3 * Real.pi * b) :
+    (t : ℝ) (hmres : mres ≤ μo v.val) (ha₀ : a₀ ≤ 3 * Real.pi * b) :
     genNorm D κc Δ a₀ (oldLeaf hcert)
         (transferExprAt D i lam Dγ d I c (cfinCopyDir hcert hlev γ) p) a mres L t ≤
       ENNReal.ofReal |(D.kap i * D.eps i ^ (d - 2))⁻¹ * lam| *

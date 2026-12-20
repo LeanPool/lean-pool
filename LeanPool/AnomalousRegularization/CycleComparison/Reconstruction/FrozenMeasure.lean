@@ -422,7 +422,7 @@ theorem setting_coeffDot_measurable (sX sZ : ℕ) (hsZ : 2 ≤ sZ) (Cc : ℕ →
   have src := setting_liftSequence_source_data P sX sZ (by omega) Cc hseq P₀ hh n hreserve hhh
     hn hnN
   have hpm : Measurable (fun s => (projIcc a b P.window s : ℝ)) :=
-    (continuous_subtype_val.comp continuous_projIcc).measurable
+    (continuous_subtypeVal.comp continuous_projIcc).measurable
   refine measurable_clamp_uncurry P.window (fun s X z => coeffDot Q Cc hh n m α lam u v ξ s X z)
     (fun s hs => ?_) (fun X z => ?_)
   · -- continuity in the cell variables
@@ -839,7 +839,7 @@ theorem setting_labelLift_measurable (sX sZ : ℕ) (hsZ : 1 ≤ sZ)
       (g (projIcc a b P.window (c⁻¹ * p.1))) (ρs⁻¹ • p.2) q.2.2) := by
     have hc1 := continuous_jet_joint (fun p : ℝ × Vec 2 => g p.1 p.2) hg q.2.1
     have hpr : Continuous (fun p : ℝ × Vec 2 => (projIcc a b P.window (c⁻¹ * p.1) : ℝ)) :=
-      continuous_subtype_val.comp (continuous_projIcc.comp
+      continuous_subtypeVal.comp (continuous_projIcc.comp
         ((continuous_const (y := c⁻¹)).mul continuous_fst))
     have hpos : Continuous (fun p : ℝ × Vec 2 =>
         ((projIcc a b P.window (c⁻¹ * p.1) : ℝ), ρs⁻¹ • p.2)) :=
@@ -990,7 +990,7 @@ theorem continuous_chartField_jet {κ : Type*} [Fintype κ] (cf : κ → ℝ →
       (chartField cf φ χ c ρs (projIcc a b hab (c⁻¹ * p.1))) (ρs⁻¹ • p.2) u) := by
   simp only [orderedDerivative_chartField cf φ hφ χ hχ c ρs, Finset.sum_apply, Pi.smul_apply]
   have hpr : Continuous (fun p : ℝ × Vec 2 => (projIcc a b hab (c⁻¹ * p.1) : ℝ)) :=
-    continuous_subtype_val.comp (continuous_projIcc.comp
+    continuous_subtypeVal.comp (continuous_projIcc.comp
       ((continuous_const (y := c⁻¹)).mul continuous_fst))
   refine continuous_finsetSum _ fun k _ => ?_
   have hcfc : Continuous (fun p : ℝ × Vec 2 => cf k (c * (projIcc a b hab (c⁻¹ * p.1) : ℝ))) := by

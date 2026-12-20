@@ -660,7 +660,7 @@ theorem planeForced_uniform_mass_squared_energy.{u, v} (n Kmax : ℕ) (CG Cw : �
         (_W : ChartWeights G v tw S ϖ zc n Cw)
         (D : ℕ) (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
@@ -819,7 +819,7 @@ theorem planeForced_small_source_mass_energy.{u, v} (n Kmax : ℕ) (CG Cw : ℕ 
         (_W : ChartWeights G v tw S ϖ zc n Cw)
         (D : ℕ) (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
@@ -988,7 +988,7 @@ theorem planeForced_rank_discounted_mass_energy.{u, v} (n Kmax : ℕ) (CG Cw : �
         (_W : ChartWeights G v tw S ϖ zc n Cw)
         (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
@@ -1090,7 +1090,7 @@ theorem planeForced_zero_initial_endpoint_energy.{u, v} (n Kmax : ℕ) (CG Cw : 
         (_W : ChartWeights G v tw S ϖ zc n Cw)
         (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))

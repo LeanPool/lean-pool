@@ -213,9 +213,9 @@ omit [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSp
 /-- **Jet locality of the classical flux.** -/
 theorem classicalFlux_triple (B : ℝ) (D H : ℕ) (hD : 2 ≤ D)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (a₁ a₂ : ℝ → Vec 2 → ∀ i, h i) (v : ι) (s : ℝ)
     (x : Vec 2)
@@ -242,32 +242,34 @@ theorem classicalFlux_triple (B : ℝ) (D H : ℕ) (hD : 2 ≤ D)
         (1 : ℝ)))).ofLp k) :=
       (contDiff_piLp 2).1 (((hAD d).clm_apply contDiff_const : ContDiff ℝ 1 fun y =>
         AD d s y (WithLp.toLp 2 (Pi.single α (1 : ℝ))))) k
-    exact triple_mul hc (W v (d.1 - 1) α (by have := (Finset.mem_Icc.mp d.2).2; omega))
+    exact triple_mul hc (W v (d.val - 1) α (by have := (Finset.mem_Icc.mp d.property).2; omega))
   · refine triple_sum _ fun r hr => triple_sum _ fun u _ =>
       triple_sum _ fun d _ => ?_
-    have hd := (Finset.mem_Icc.mp d.2).2
+    have hd := (Finset.mem_Icc.mp d.property).2
     have hv₁ : ContDiff ℝ ((1 : ℕ) : ℕ∞) (fun y => (WithLp.toLp 2 fun α :
-        DerivativeWord2 (d.1 - 1) => orderedDerivative α (fun y' => a₁ s y' u) y :
-        PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u))) :=
-      PiLp.contDiff_toLp.comp (contDiff_pi.2 fun α => (W u (d.1 - 1) α (by omega)).1)
+        DerivativeWord2 (d.val - 1) => orderedDerivative α (fun y' => a₁ s y' u) y :
+        PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u))) :=
+      PiLp.contDiff_toLp.comp (contDiff_pi.2 fun α => (W u (d.val - 1) α (by omega)).1)
     have hv₂ : ContDiff ℝ ((1 : ℕ) : ℕ∞) (fun y => (WithLp.toLp 2 fun α :
-        DerivativeWord2 (d.1 - 1) => orderedDerivative α (fun y' => a₂ s y' u) y :
-        PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u))) :=
-      PiLp.contDiff_toLp.comp (contDiff_pi.2 fun α => (W u (d.1 - 1) α (by omega)).2.1)
-    have hjv : SameJetAt 1 x (fun y => (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) =>
+        DerivativeWord2 (d.val - 1) => orderedDerivative α (fun y' => a₂ s y' u) y :
+        PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u))) :=
+      PiLp.contDiff_toLp.comp (contDiff_pi.2 fun α => (W u (d.val - 1) α (by omega)).2.1)
+    have hjv : SameJetAt 1 x (fun y => (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) =>
         orderedDerivative α (fun y' => a₁ s y' u) y : PiLp 2 (fun _ => h u)))
-        (fun y => (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) =>
+        (fun y => (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) =>
         orderedDerivative α (fun y' => a₂ s y' u) y : PiLp 2 (fun _ => h u))) := by
       have hp := sameJet_pi (r := 1) (x := x)
-        (f := fun y (α : DerivativeWord2 (d.1 - 1)) => orderedDerivative α (fun y' => a₁ s y' u) y)
-        (g := fun y (α : DerivativeWord2 (d.1 - 1)) => orderedDerivative α (fun y' => a₂ s y' u) y)
-        (fun α => (W u (d.1 - 1) α (by omega)).1) (fun α => (W u (d.1 - 1) α (by omega)).2.1)
-        (fun α => (W u (d.1 - 1) α (by omega)).2.2)
+        (f := fun y (α : DerivativeWord2 (d.val - 1)) =>
+          orderedDerivative α (fun y' => a₁ s y' u) y)
+        (g := fun y (α : DerivativeWord2 (d.val - 1)) =>
+          orderedDerivative α (fun y' => a₂ s y' u) y)
+        (fun α => (W u (d.val - 1) α (by omega)).1) (fun α => (W u (d.val - 1) α (by omega)).2.1)
+        (fun α => (W u (d.val - 1) α (by omega)).2.2)
       exact sameJet_clm (PiLp.continuousLinearEquiv 2 ℝ _).symm.toContinuousLinearMap
-        (contDiff_pi.2 fun α => (W u (d.1 - 1) α (by omega)).1)
-        (contDiff_pi.2 fun α => (W u (d.1 - 1) α (by omega)).2.1) hp
+        (contDiff_pi.2 fun α => (W u (d.val - 1) α (by omega)).1)
+        (contDiff_pi.2 fun α => (W u (d.val - 1) α (by omega)).2.1) hp
     have hB := sameJet_bilin (ContinuousLinearMap.id ℝ (PiLp 2 (fun _ : DerivativeWord2
-      (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v))) x 1 (CE r v u d s) _ _
+      (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v))) x 1 (CE r v u d s) _ _
       (hCE r hr v u d) hv₁ hv₂ hjv
     have hcc := (hCE r hr v u d).clm_apply hv₁
     have hcc₂ := (hCE r hr v u d).clm_apply hv₂
@@ -394,9 +396,9 @@ omit [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSp
 /-- **The classical letters' flux by grades.** -/
 theorem classicalFlux_decomp (B : ℝ) (D H : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (a : ℝ → Vec 2 → ∀ i, h i) (v : ι) (s : ℝ)
     (y : Vec 2) (k : Fin 2) :
@@ -458,9 +460,9 @@ omit [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSp
 /-- **Each grade of the classical flux is `C¹` in the position.** -/
 theorem classicalGrade_contDiff (D : ℕ) (hD : 2 ≤ D) (r : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (a : ℝ → Vec 2 → ∀ i, h i) (v : ι) (s : ℝ)
     (ha : ∀ u, ContDiff ℝ (D : ℕ∞) (fun y => a s y u))
@@ -476,15 +478,15 @@ theorem classicalGrade_contDiff (D : ℕ) (hD : 2 ≤ D) (r : ℕ)
     · exact (contDiff_piLp 2).1 (((hAD hr d).clm_apply contDiff_const : ContDiff ℝ 1 fun y =>
         AD d s y (WithLp.toLp 2 (Pi.single α (1 : ℝ))))) k
     · exact AVRegularity.CycleComparison.Lift.orderedDerivative_contDiff _ 1 _
-        ((ha v).of_le (by have := (Finset.mem_Icc.mp d.2).2; exact_mod_cast (by omega :
-          1 + (d.1 - 1) ≤ D)))
+        ((ha v).of_le (by have := (Finset.mem_Icc.mp d.property).2; exact_mod_cast (by omega :
+          1 + (d.val - 1) ≤ D)))
   · simp only [classicalGradeFlux, hr, ↓reduceIte]
     refine ContDiff.sum fun u _ => ContDiff.sum fun d _ => ?_
     refine (contDiff_piLp 2).1 ((hCE hr v u d).clm_apply ?_) k
     refine PiLp.contDiff_toLp.comp (contDiff_pi.2 fun α => ?_)
     exact AVRegularity.CycleComparison.Lift.orderedDerivative_contDiff _ 1 _
-      ((ha u).of_le (by have := (Finset.mem_Icc.mp d.2).2; exact_mod_cast (by omega :
-        1 + (d.1 - 1) ≤ D)))
+      ((ha u).of_le (by have := (Finset.mem_Icc.mp d.property).2; exact_mod_cast (by omega :
+        1 + (d.val - 1) ≤ D)))
 
 end Generic
 
@@ -541,7 +543,7 @@ theorem macroFlux_triple (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N dept
   have hjv : SameJetAt 2 x (fun y => a₁ t y v) (fun y => a₂ t y v) :=
     sameJet_mono (by omega : 2 ≤ 1 + Dm + Mn.N)
       (sameJet_clm (ContinuousLinearMap.proj v :
-        (∀ w : CompIn G.comps, hr w.1.root) →L[ℝ] hr v.1.root) h₁ h₂ hj)
+        (∀ w : CompIn G.comps, hr w.val.root) →L[ℝ] hr v.1.root) h₁ h₂ hj)
   refine triple_add ?_ (triple_sum _ fun r hr => ?_)
   · have T : ∀ l, Triple 1 x (fun y => -(D.κ (G.level - 1)) • gradE (fun y' => a₁ t y' v) y l)
         (fun y => -(D.κ (G.level - 1)) • gradE (fun y' => a₂ t y' v) y l) := fun l =>
@@ -852,7 +854,7 @@ theorem reconDefectConvAt_of_glue (x : TermResAux c) (kc ℓ : ℕ) (hΛ : 1 ≤
     (h1 : 1 ≤ M) (hj : j₀ ≤ M) (hX : 1 + A.Dt ≤ sXT) (hZ : 1 + A.Dt ≤ sZT)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (hglue : CovTruncGluedBoundedAt c) (hRs : ReconReadoutSmoothAt c x) :
     ReconDefectConvAt c x kc ℓ hW hf F1 F2 F3 := by
   intro hWk hreal hTR hseq CGl Cw' Ca Sb Cg hset

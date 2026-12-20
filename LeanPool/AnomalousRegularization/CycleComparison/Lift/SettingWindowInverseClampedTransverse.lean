@@ -431,7 +431,7 @@ theorem CellInverseParameterData.profile_dual_clamped_measurable
     0 (Nat.zero_le q) (z par.rev)
   simp only [iteratedDeriv_zero] at hcont
   have hm := (hcont.comp_continuous
-    (continuous_projIcc (a := a) (b := b) (h := hab)).subtype_val
+    (continuous_projIcc (a := a) (b := b) (h := hab)).subtypeVal
     (fun t => (Set.projIcc a b hab t).2)).measurable
   have he : (fun t => ((l (c (Set.projIcc a b hab t) X z) : ℝ) : ℂ)) =
       fun t => profileCellResponse g F a (Set.projIcc a b hab t) (z par.rev) := by

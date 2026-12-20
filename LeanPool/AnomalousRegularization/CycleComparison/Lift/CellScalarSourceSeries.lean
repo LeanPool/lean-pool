@@ -341,7 +341,7 @@ def sourceFluxCoefficientArray (edge : ConstituentEdges D h) (η t : ℝ)
     (Φ : Vec 2 → Vec 2 → ∀ i, h i) (k : Fin 2) (j : ℕ) :
     Vec 2 → Vec 2 → ∀ i, h i := fun X z v =>
   ∑ u : ι, ∑ d : Finset.Icc 2 D,
-    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
       γ.coeff α t X z k • γ.map
         (covariantListCoefficients η (List.ofFn α) Φ j X z u)).sum
 
@@ -359,7 +359,7 @@ theorem sourceFluxCoefficientArray_above_degree (edge : ConstituentEdges D h) (�
   obtain ⟨γ, _, rfl⟩ := List.mem_map.mp ha
   apply Finset.sum_eq_zero
   intro α _
-  have hd := (Finset.mem_Icc.mp d.2).2
+  have hd := (Finset.mem_Icc.mp d.property).2
   have hz := covariantListCoefficients_above_degree η (List.ofFn α) Φ j
     (by simp only [List.length_ofFn]; omega)
   rw [hz]
@@ -372,11 +372,11 @@ theorem sourceFlux_polynomial_identity (edge : ConstituentEdges D h) (η ε t : 
       ε ^ j • sourceFluxCoefficientArray edge η t Φ k j X z := by
   classical
   funext v
-  have hw : ∀ d : Finset.Icc 2 D, ∀ α : DerivativeWord2 (d.1 - 1),
+  have hw : ∀ d : Finset.Icc 2 D, ∀ α : DerivativeWord2 (d.val - 1),
       dEpsWord η ε α Φ X z = ∑ j ∈ Finset.range D,
         ε ^ j • covariantListCoefficients η (List.ofFn α) Φ j X z := by
     intro d α
-    have hd := Finset.mem_Icc.mp d.2
+    have hd := Finset.mem_Icc.mp d.property
     have hD : D - 1 + 1 = D := by omega
     simpa only [hD] using dEpsWord_polynomial_with_degree α (D - 1)
       (by omega) Φ (hΦ.mono (by omega)) η ε X z
@@ -390,16 +390,16 @@ theorem sourceFlux_polynomial_identity (edge : ConstituentEdges D h) (η ε t : 
   conv_rhs => rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro d _
-  have hcomm (l : List (Constituent d.1 (h u) (h v)))
-      (s : Finset ℕ) (f : Constituent d.1 (h u) (h v) → ℕ → h v) :
+  have hcomm (l : List (Constituent d.val (h u) (h v)))
+      (s : Finset ℕ) (f : Constituent d.val (h u) (h v) → ℕ → h v) :
       (l.map fun a => ∑ j ∈ s, f a j).sum = ∑ j ∈ s, (l.map fun a => f a j).sum := by
     induction l with
     | nil => simp
     | cons a l ih => simp only [List.map_cons, List.sum_cons, Finset.sum_add_distrib, ih]
   have hγ : ∀ γ ∈ edge v u d,
-      (∑ α : DerivativeWord2 (d.1 - 1), ∑ j ∈ Finset.range D,
+      (∑ α : DerivativeWord2 (d.val - 1), ∑ j ∈ Finset.range D,
         γ.coeff α t X z k • (ε ^ j • γ.map (covariantListCoefficients η (List.ofFn α) Φ j X z u))) =
-      ∑ j ∈ Finset.range D, ∑ α : DerivativeWord2 (d.1 - 1),
+      ∑ j ∈ Finset.range D, ∑ α : DerivativeWord2 (d.val - 1),
         ε ^ j • (γ.coeff α t X z k • γ.map (covariantListCoefficients η (List.ofFn α) Φ j X z u))
           := by
     intro γ _
@@ -430,11 +430,11 @@ def clampedMetricInterpolationParameter (θ : ℝ) : ℝ := Set.projIcc (0 : ℝ
 
 theorem clampedMetricInterpolationParameter_mem (θ : ℝ) :
     clampedMetricInterpolationParameter θ ∈ Set.Icc (0 : ℝ) 1 :=
-  (Set.projIcc (0 : ℝ) 1 zero_le_one θ).2
+  (Set.projIcc (0 : ℝ) 1 zero_le_one θ).property
 
 theorem clampedMetricInterpolationParameter_continuous : Continuous
   clampedMetricInterpolationParameter :=
-  (continuous_projIcc (a := (0 : ℝ)) (b := 1) (h := zero_le_one)).subtype_val
+  (continuous_projIcc (a := (0 : ℝ)) (b := 1) (h := zero_le_one)).subtypeVal
 
 theorem transverseModeKernel_interpolation_formula (rate : ℝ) (g : ℝ → ℝ)
     (s t θ : ℝ) (hi : IntervalIntegrable g volume s t) :

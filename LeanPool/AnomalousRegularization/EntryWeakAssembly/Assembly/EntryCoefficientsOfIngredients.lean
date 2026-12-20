@@ -121,12 +121,12 @@ theorem weak_stage_kernel_prices (plan : WeakCoefficientPlan) (F : WeakWitnessIn
   change SchurBound _ (kernelSchurMatrix (x.D.kap Gw.level) (rhoStar x.D k.c₀ Gw.level)
     (Gw.mass w.law) kk x.Dm w.aM (w.a + A.T₀) k.cker
     (fun v u γ => (Gw.kernelOf x.P seedK seedK v u γ).width)
-    (fun _ _ _ => ContinuousLinearMap.id ℝ ℝ) (fun v u γ d => Gw.physCoeff v u γ d.1))
+    (fun _ _ _ => ContinuousLinearMap.id ℝ ℝ) (fun v u γ d => Gw.physCoeff v u γ d.val))
   rw [hkt, hρt]
   have hprice (v u : CompIn G.comps) (γ : G.fam.Γ v u) :
       (∑ d : ↥(Finset.Icc 2 x.Dm),
-        (coefficientSeminorm ρ kk w.aM (w.a + A.T₀) (G.physCoeff v u γ d.1)).toReal *
-          k.cker (d.1 - 2) / (ν * r ^ (d.1 - 2))) ≤ C * (G.fam.identity v u γ).record.size := by
+        (coefficientSeminorm ρ kk w.aM (w.a + A.T₀) (G.physCoeff v u γ d.val)).toReal *
+          k.cker (d.val - 2) / (ν * r ^ (d.val - 2))) ≤ C * (G.fam.identity v u γ).record.size := by
     apply weak_kernel_identity_price (fun d => G.physCoeff v u γ d) ν V.C
       (G.fam.identity v u γ).record.size (x.D.eps (x.M + 1)) (x.D.eps x.M) r ρ k.cker
       (G.fam.identity v u γ).maxOrder (1 + A.Jw * A.Nw) x.Dm kk w.aM (w.a + A.T₀)
@@ -141,11 +141,11 @@ theorem weak_stage_kernel_prices (plan : WeakCoefficientPlan) (F : WeakWitnessIn
   have hschur := weakRelabel_schur_of_stored A.Nw A.Jw A.η₀ G Gw e C hC
     (kernelSchurMatrix ν ρ (Gw.mass w.law) kk x.Dm w.aM (w.a + A.T₀) k.cker
       (fun v u γ => (Gw.kernelOf x.P seedK seedK v u γ).width)
-      (fun _ _ _ => ContinuousLinearMap.id ℝ ℝ) (fun v u γ d => Gw.physCoeff v u γ d.1))
+      (fun _ _ _ => ContinuousLinearMap.id ℝ ℝ) (fun v u γ d => Gw.physCoeff v u γ d.val))
   have hpoint (v u : CompIn G.comps) :
       kernelSchurMatrix ν ρ (Gw.mass w.law) kk x.Dm w.aM (w.a + A.T₀) k.cker
         (fun v u γ => (Gw.kernelOf x.P seedK seedK v u γ).width)
-        (fun _ _ _ => ContinuousLinearMap.id ℝ ℝ) (fun v u γ d => Gw.physCoeff v u γ d.1)
+        (fun _ _ _ => ContinuousLinearMap.id ℝ ℝ) (fun v u γ d => Gw.physCoeff v u γ d.val)
         (e v) (e u) ≤ C * Real.sqrt (weakMass x.D A.Nw A.Jw A.η₀ u.1 /
           weakMass x.D A.Nw A.Jw A.η₀ v.1) * ∑ γ : G.fam.Γ v u, (G.fam.identity v u γ).record.size
             := by

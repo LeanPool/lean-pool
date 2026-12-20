@@ -59,7 +59,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, NormedSp
 /-- **The source flux of the lifted fibres agrees on the output window.** -/
 theorem seq_sourceFlux_actual_eq (G : GenStage D hr Dm b j₀) (p : OddSlot) (c0 lam η ε t : ℝ)
     (ht : c0 * t ∈ (G.fam.piece p).output)
-    (Φ : Vec 2 → Vec 2 → ∀ i : CompIn G.comps, hr i.1.root) (k : Fin 2) :
+    (Φ : Vec 2 → Vec 2 → ∀ i : CompIn G.comps, hr i.val.root) (k : Fin 2) :
     sourceFlux (liftEdges c0 lam (G.fam.fiber p (G.actual p))) η ε t Φ k =
       sourceFlux (liftEdges c0 lam (G.actualFamily.fiber p ())) η ε t Φ k := by
   funext X z v
@@ -198,7 +198,7 @@ abbrev seqQ (k : ℤ) (hk : Odd k) :
 
 /-- The output window of a piece of the weak stage is the pulse window. -/
 theorem seq_output_eq (p : OddSlot) :
-    (c.Gw.fam.piece p).output = ocPulseWindow c.D.α c.D.q c.D.Λ M p.1 := by
+    (c.Gw.fam.piece p).output = ocPulseWindow c.D.α c.D.q c.D.Λ M p.val := by
   have hlev : c.Gw.level = M := c.weak.2.2.1
   have := (c.weak.2.2.2.2.2.2.2.2.2.1.1 p).2.1
   simp only [hlev] at this

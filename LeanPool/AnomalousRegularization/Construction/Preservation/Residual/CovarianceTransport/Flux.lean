@@ -105,9 +105,9 @@ namespace Frame
 variable (F : Frame D hr Dm bw j₀)
 
 /-- A time-dependent field valued in the incoming stage component fibres. -/
-abbrev Field := ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root
+abbrev Field := ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root
 /-- A two-coordinate space-time flux in each incoming stage component fibre. -/
-abbrev Flux := ∀ v : CompIn F.G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.1.root)
+abbrev Flux := ∀ v : CompIn F.G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.val.root)
 
 /-- The literal spatial lift of the corrected coarse readout on the incoming stage. -/
 def uh : F.Field := menuLiftedRep F.Mn F.G F.m F.N F.depth F.CcT F.aRep
@@ -152,7 +152,7 @@ def physSource (dRep dUh : F.Field) : F.Field := fun t x v => F.liftedMean t x v
 /-- One common convention for all weak equations, including every integrability conjunct. -/
 def weakEquation (ν : ℝ) (v : ℝ → Vec 2 → Vec 2) (a : F.Field)
     (A B : F.Flux) (f : F.Field) : Prop :=
-  ∀ w : CompIn F.G.comps, ∀ t ∈ Set.Icc F.tp F.tf, ∀ φ : Vec 2 → hr w.1.root,
+  ∀ w : CompIn F.G.comps, ∀ t ∈ Set.Icc F.tp F.tf, ∀ φ : Vec 2 → hr w.val.root,
     ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
     CoupledWeakIdentity (volume.restrict AVenhance.unitCube) ν F.tp t v
       (fun x => a t x w) (fun x => a F.tp x w) φ (fun k x => gradE φ x k)
@@ -266,7 +266,7 @@ structure Regularity (F : Frame D hr Dm bw j₀) (dZ dRep dUh : F.Field) : Prop 
 
 /-- Static duality for both covariance polynomials, already supplied by the classical API. -/
 def CovarianceAdjoints (F : Frame D hr Dm bw j₀) : Prop :=
-  ∀ (t : ℝ) (v : CompIn F.G.comps) (u φ : Vec 2 → hr v.1.root),
+  ∀ (t : ℝ) (v : CompIn F.G.comps) (u φ : Vec 2 → hr v.val.root),
     ContDiff ℝ ((2 * F.p : ℕ) : ℕ∞) u → ContDiff ℝ ((2 * F.p : ℕ) : ℕ∞) φ →
     IsZ2Periodic u → IsZ2Periodic φ →
     cellInner (covPolyP (menuCovPrimitive D F.Mn F.m t) F.p u) φ =
@@ -304,9 +304,9 @@ structure NativeInput (F : Frame D hr Dm bw j₀) where
   /-- The context and ledger results supply these certificates before the analytic
   time calculus; covariance transport does not reconstruct generated contexts. -/
   incoming_context : ∃ k : InvConsts, F.G.IsContextCertified k ∧
-    ∀ v : CompIn F.G.comps, 0 ≤ compReserve k v.1
+    ∀ v : CompIn F.G.comps, 0 ≤ compReserve k v.val
   outgoing_context : ∃ k : InvConsts, F.G'.IsContextCertified k ∧
-    ∀ v : CompIn F.G'.comps, 0 ≤ compReserve k v.1
+    ∀ v : CompIn F.G'.comps, 0 ≤ compReserve k v.val
   menuN : F.Mn.N = F.N
   menup : F.Mn.p = F.p
   menuH : F.Mn.H = F.H
@@ -333,9 +333,9 @@ structure NativeInput (F : Frame D hr Dm bw j₀) where
   successorKernels : ∃ Γ : ℝ, ∀ v u (γ : F.G'.fam.Γ v u),
     (F.G'.kernelOf F.P F.seedK F.freshK v u γ).IsAdmissible Γ 0
   /-- The initial Sobolev datum of the retained successor solution. -/
-  Y0 : ∀ v : CompIn F.Gr.comps, TorusHk F.Naux (hr v.1.root)
+  Y0 : ∀ v : CompIn F.Gr.comps, TorusHk F.Naux (hr v.val.root)
   /-- The one-order-higher representatives used for the retained solution gradients. -/
-  Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)
+  Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)
   /-- The input profiles of the retained solution at the kernel derivative order. -/
   Yk : ∀ v u (_ : F.Gr.fam.Γ v u), ℝ → TorusHk (F.Naux + Dm - 1) (hr u.1.root)
   solution : F.Gr.IsRegSolution F.P F.seedK F.freshK F.φ₀ integrable
@@ -944,7 +944,7 @@ theorem nativeBudget_windowBound_one_of_jointSmooth
         (ContinuousLinearMap.inr ℝ ℝ (Vec 2)) := hcomp.fderiv
     rw [this]; simp
   refine ⟨fun t _ => (hslice t).of_le (by exact_mod_cast le_top), fun t _ => hp t,
-    (hg.continuous.comp continuous_subtype_val).measurable, ?_⟩
+    (hg.continuous.comp continuous_subtypeVal).measurable, ?_⟩
   intro n hn w
   rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hn with rfl | rfl
   · obtain ⟨C, hC⟩ := hS.exists_bound_of_continuousOn (f := Function.uncurry g)

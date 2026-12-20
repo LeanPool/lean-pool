@@ -183,7 +183,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 vanish. -/
 def OrdIH (G : GenStage D hr Dm b j₀) (D₀ N p : ℕ) : Prop :=
   ∀ (pp : OddSlot) (c : StageCtx D b j₀ G.level pp) (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-    (d : ℕ) (I : DerivativeWord2 (d - 1)), 2 < d → succSchedD D₀ N p (compGrade v.1) < d →
+    (d : ℕ) (I : DerivativeWord2 (d - 1)), 2 < d → succSchedD D₀ N p (compGrade v.val) < d →
       G.fam.flux pp c v u γ d I = fun _ _ _ => 0
 
 /-- One actual successor preserves the order bound; no certificate of `G`. -/
@@ -191,7 +191,7 @@ theorem orderBound_step' (P : ProvParams) (Mn : SuccMenu) (D₀ hMax npad : ℕ)
     (hPN : P.N = Mn.N) (hPp : P.p = Mn.p)
     (hA : Mn.A = succAlphabet (Mn.N + succSchedD D₀ Mn.N Mn.p Mn.H) hMax Mn.p npad)
     (G G' : GenStage D hr Dm b j₀) (hsucc : IsActualSuccessor D P Mn G G')
-    (hgm : ∀ v u : CompIn G.comps, Nonempty (G.fam.Γ v u) → compGrade u.1 ≤ compGrade v.1)
+    (hgm : ∀ v u : CompIn G.comps, Nonempty (G.fam.Γ v u) → compGrade u.val ≤ compGrade v.val)
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) (hκ : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ)
     (hsX : Dm ≤ Mn.sX) (hsZ : Dm ≤ Mn.sZ) (ih : OrdIH G D₀ Mn.N Mn.p)
     (hmean : MeanHighDegreeStatement (hr := hr) (D := D) (Dm := Dm) (b := b) (j₀ := j₀))
@@ -232,10 +232,10 @@ theorem orderBound_step' (P : ProvParams) (Mn : SuccMenu) (D₀ hMax npad : ℕ)
   have hadd := succSchedD_succ' D₀ Mn.N Mn.p
   cases s with
   | copyDir t v u γ0 =>
-    have hgr : compGrade v.1 ≤ compGrade v'.1 := by
+    have hgr : compGrade v.val ≤ compGrade v'.1 := by
       rw [hg']; exact compGrade_le_succComp _ _ _
     have hmo := succSchedD_mono' D₀ Mn.N Mn.p hgr
-    refine key (by simp [SuccSource.IsDiag]) (max 2 (succSchedD D₀ Mn.N Mn.p (compGrade v.1)))
+    refine key (by simp [SuccSource.IsDiag]) (max 2 (succSchedD D₀ Mn.N Mn.p (compGrade v.val)))
       ?_ (by omega)
     intro k τ A _
     unfold SuccSource.fluxOp
@@ -250,7 +250,7 @@ theorem orderBound_step' (P : ProvParams) (Mn : SuccMenu) (D₀ hMax npad : ℕ)
     rw [h2]
     exact hd2
   | letterDiag t u =>
-    have hgr : compGrade v'.1 = compGrade u.1 + 1 := by
+    have hgr : compGrade v'.1 = compGrade u.val + 1 := by
       rw [hg']; exact Providers.CascadeInvariants.compGrade_succComp_ne _ _ (by simp
         [SuccSource.newWord,
         SuccSource.letter?])

@@ -967,7 +967,7 @@ theorem eddySlotFam (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
       (fun U hU v u d α kk =>
         ⟨_, (UEnv.urep_const _ 0).congr fun l _ X _ z => by simp [familyLiftData, liftEdges]⟩)
   obtain ⟨edge', Cc', U, hS, hU⟩ := hset
-  have hed : ∀ (v u : Fin 1) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (c : Fin 2),
+  have hed : ∀ (v u : Fin 1) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (c : Fin 2),
       (liftEnv D b j₀ (fun {_ _} _ => False) m k ρ {A | IsAdmissibleChain D b j₀ m k A} U
         (D.slotStart m k / D.cellScaleSq m)
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m)).IsURepP
@@ -976,8 +976,8 @@ theorem eddySlotFam (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
             fun γ => γ.map 1 * γ.coeff α l.2 Y z c).sum) 0 0 0 := fun v u d α c =>
     (UEnv.isURepP_zero hX₁ _ 0 0).congr fun l hl Y hY z => by
       have h := Uniqueness.list_sum_map_forall₂
-        (f := fun γ : Constituent d.1 ℝ ℝ => γ.map 1 * γ.coeff α l.2 Y z c)
-        (g := fun γ : Constituent d.1 ℝ ℝ => γ.map 1 * γ.coeff α l.2 Y z c)
+        (f := fun γ : Constituent d.val ℝ ℝ => γ.map 1 * γ.coeff α l.2 Y z c)
+        (g := fun γ : Constituent d.val ℝ ℝ => γ.map 1 * γ.coeff α l.2 Y z c)
         ((hU l.1 hl.1).2.2.2.1.edge v u d) fun γ γ' hγ => by rw [hγ.1, hγ.2 α l.2 Y hY z]
       rw [← h]
       simp [familyLiftData, liftEdges]
@@ -1012,9 +1012,9 @@ theorem transferEntryGen {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     (hflux : ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (Y z : Vec 2), 2 ≤ d →
       G'.fam.flux p ctx v' u' γ' d I t Y z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.1.recenter D (D.eps (G'.level - 1) • Y))
+        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
         then transferAt D m p.1 lam Dγ fop t
-          (ctx.1.recenter D (D.eps (G'.level - 1) • Y)) z d I
+          (ctx.val.recenter D (D.eps (G'.level - 1) • Y)) z d I
         else 0)
     (hDγ : Dγ ≤ Dm) {X : GCtx} (hXT : ∀ t, t ∈ X.T)
     (hXlev : ∀ (s : GenSort) (p : ℤ) (e : Gen s G'.level p), X.leaf e = none)

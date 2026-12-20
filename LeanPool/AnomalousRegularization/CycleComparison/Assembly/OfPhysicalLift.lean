@@ -231,9 +231,9 @@ def ReconstructionStatement : Prop :=
           (edgeCoefficient F ν (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) actual K) Pd Pg),
       ∀ (Cc : ℤ → ℕ → ℕ → LiftCoeff ι h)
         (AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
         (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-          (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+          (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
             (PiLp 2 (fun _ : Fin 2 => h v))),
         (∀ k ∈ ocObsPulses α q Λ m tp (tp + Tobs),
           IsLiftSequence (pulseLiftData α q Λ m ζ (Φ (m - 1)) hφ ν B
@@ -260,7 +260,7 @@ def ReconstructionStatement : Prop :=
             coefficientSeminorm (Real.sqrt (B * ocTauPP α q Λ m))
               (compReserveK Ac Nc D H Kmax + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4))
               tp (tp + Tobs) (AD d) *
-              (ENNReal.ofReal (B * Real.sqrt (B * ocTauPP α q Λ m) ^ (d.1 - 2)))⁻¹) ≤
+              (ENNReal.ofReal (B * Real.sqrt (B * ocTauPP α q Λ m) ^ (d.val - 2)))⁻¹) ≤
           ENNReal.ofReal (C4 * ocEpsilon q Λ (m - 1) ^ (2 * ocDelta α q)) →
         ∀ (a B₀ lam : ℝ) (Aedge : Matrix ι ι ℝ),
         IsCoarseSetting tp (tp + Tobs) (Real.sqrt (B * ocTauPP α q Λ m)) B a B₀ lam
@@ -342,12 +342,12 @@ def ComparisonWitness {ι : Type*} [Fintype ι] {h : ι → Type*}
     (tS t₀ t₁ ν B : ℝ) (b bActual : ℝ → Vec 2 → Vec 2)
     (D H p J k L N Dactual : ℕ) (K : ι → ℕ) (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v))
     (π : ι → ℝ)
     (Aactual : ∀ v u, (d : admissibleOrders K Dactual v u) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v))
     (lift : (ℝ → Vec 2 → ∀ i, h i) → ℝ → Vec 2 → ∀ i, h i)
     (f : ∀ v, TorusHk (K v) (h v)) (initial : ∀ v, TorusHk N (h v))
     (residualBound energyBound : ℝ) : Prop :=
@@ -470,9 +470,9 @@ def ComparisonStatementOn (Qs : ℝ → ℝ → ℕ → (ℝ → ℝ) → ℕ �
           (edgeCoefficient F ν (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) actual K) Pd Pg),
       ∃ (Cc : ℤ → ℕ → ℕ → LiftCoeff ι h)
         (AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
         (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-          (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+          (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
             (PiLp 2 (fun _ : Fin 2 => h v))),
         (∀ k ∈ ocObsPulses α q Λ m tp (tp + Tobs),
           IsLiftSequence (pulseLiftData α q Λ m ζ (Φ (m - 1)) hφ ν B
@@ -500,17 +500,17 @@ def ComparisonStatementOn (Qs : ℝ → ℝ → ℕ → (ℝ → ℝ) → ℕ �
           ENNReal.ofReal (Real.sqrt (π u / π v)) *
             ((∑ d : Finset.Icc 2 (Nc + D),
                 coefficientSeminorm (ocEpsilon q Λ (m - 1)) K' tp (tp + Tobs) (CE r v u d) *
-                  (ENNReal.ofReal (B * ocEpsilon q Λ (m - 1) ^ (d.1 - 2)))⁻¹) +
+                  (ENNReal.ofReal (B * ocEpsilon q Λ (m - 1) ^ (d.val - 2)))⁻¹) +
               ∑ d : Finset.Icc 2 (Nc + D),
                 coefficientSeminorm (Real.sqrt (B * ocTauPP α q Λ m)) K' tp (tp + Tobs)
                   (CE r v u d) *
-                  (ENNReal.ofReal (B * Real.sqrt (B * ocTauPP α q Λ m) ^ (d.1 - 2)))⁻¹) ≤
+                  (ENNReal.ofReal (B * Real.sqrt (B * ocTauPP α q Λ m) ^ (d.val - 2)))⁻¹) ≤
             ENNReal.ofReal (CK K' * (Real.sqrt (π u / π v) * (A ^ r) v u))) ∧
         (∑ d : Finset.Icc 2 (Nc + D),
             coefficientSeminorm (Real.sqrt (B * ocTauPP α q Λ m))
               (compReserveK Ac Nc D H Kmax + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4))
               tp (tp + Tobs) (AD d) *
-              (ENNReal.ofReal (B * Real.sqrt (B * ocTauPP α q Λ m) ^ (d.1 - 2)))⁻¹) ≤
+              (ENNReal.ofReal (B * Real.sqrt (B * ocTauPP α q Λ m) ^ (d.val - 2)))⁻¹) ≤
           ENNReal.ofReal (C * ocEpsilon q Λ (m - 1) ^ (2 * ocDelta α q)) ∧
         compBill α q Λ m ν B Tobs cb (ocObsPulses α q Λ m tp (tp + Tobs)).card Ac Nc Jc pc ≤
           C * ocEpsilon q Λ (m - 1) ^ Pacc ∧
@@ -578,9 +578,9 @@ private theorem comparisonCoarseSetting {ι : Type*} [Fintype ι] [DecidableEq �
     {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v)}
     {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
     (hTime : t₀ ≤ t₁) (hρ : 0 < ρ) (hB : 0 < B) (hD : 2 ≤ D) (hp : 1 ≤ p)
     (hL : L = D + 8 * p + 4) (hN : N = k + (J + H + 3) * L) (hπ : ∀ v, 0 < π v)
@@ -612,7 +612,7 @@ private theorem comparisonCoarseSetting {ι : Type*} [Fintype ι] [DecidableEq �
     (hMean : ∀ r ∈ Finset.Icc 1 H, ∀ v u,
       ENNReal.ofReal (Real.sqrt (π u / π v)) *
         ∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (CE r v u d) *
-          (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹
+          (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹
         ≤ ENNReal.ofReal (Cstar ^ r * (Aedge ^ r) v u)) :
     IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ := by
   obtain ⟨ha, hlam, hscale, hsmall, hjets, hsmooth, hdiv, hper, hbound, hmeas⟩ := hDrift
@@ -629,9 +629,9 @@ private theorem comparisonCoarseSolutions {ι : Type*} [Fintype ι] [DecidableEq
     [∀ i, CompleteSpace (h i)] {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2}
     {D H p J k L N : ℕ} {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v)}
     {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
     (P : IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ)
     (f : ∀ v, TorusHk N (h v)) :
@@ -664,12 +664,12 @@ private theorem comparisonComplete {ι : Type*} [Fintype ι] [DecidableEq ι] {h
     {D H p J k L N Dactual : ℕ} {K : ι → ℕ}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v)}
     {π : ι → ℝ} {Aedge : Matrix ι ι ℝ}
     (Aactual : ∀ v u, (d : admissibleOrders K Dactual v u) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v))
     (lift : (ℝ → Vec 2 → ∀ i, h i) → ℝ → Vec 2 → ∀ i, h i)
     (f : ∀ v, TorusHk (K v) (h v)) (initial : ∀ v, TorusHk N (h v))
     (P : IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ)
@@ -1068,9 +1068,9 @@ def PhysicalLiftStatement : Prop :=
           (edgeCoefficient F ν (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) actual K) Pd Pg),
       ∀ (Cc : ℤ → ℕ → ℕ → LiftCoeff ι h)
         (AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
         (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-          (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+          (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
             (PiLp 2 (fun _ : Fin 2 => h v))),
         (∀ k ∈ ocObsPulses α q Λ m tp (tp + Tobs),
           IsLiftSequence (pulseLiftData α q Λ m ζ (Φ (m - 1)) hφ ν B
@@ -1097,7 +1097,7 @@ def PhysicalLiftStatement : Prop :=
             coefficientSeminorm (Real.sqrt (B * ocTauPP α q Λ m))
               (compReserveK Ac Nc D H Kmax + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4))
               tp (tp + Tobs) (AD d) *
-              (ENNReal.ofReal (B * Real.sqrt (B * ocTauPP α q Λ m) ^ (d.1 - 2)))⁻¹) ≤
+              (ENNReal.ofReal (B * Real.sqrt (B * ocTauPP α q Λ m) ^ (d.val - 2)))⁻¹) ≤
           ENNReal.ofReal (C4 * ocEpsilon q Λ (m - 1) ^ (2 * ocDelta α q)) →
         ∀ (a B₀ lam : ℝ) (Aedge : Matrix ι ι ℝ),
         IsCoarseSetting tp (tp + Tobs) (Real.sqrt (B * ocTauPP α q Λ m)) B a B₀ lam

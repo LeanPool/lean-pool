@@ -289,7 +289,7 @@ theorem familyMolecular_cell_sample_coefficient (F : ChartedFamily ι h D P Ctx)
         simp only [cc, cellSampleScalar, ite_eq_right hI]
       dsimp only [cc] at hcoef
       rw [hcoef]
-      simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, mul_zero, ge_iff_le]
+      simp only [iteratedFDeriv_fun_zero, norm_zero, mul_zero, ge_iff_le]
       exact div_nonneg (mul_nonneg (mul_nonneg (by positivity) (sq_nonneg _))
         (molecularRealPrice_nonneg ν ρ hν.le hρ.le _ _ _))
         (by unfold derivativeReserveFactor; positivity)

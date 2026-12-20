@@ -67,17 +67,17 @@ theorem frameReconPartitionAt {α s q : ℝ} (hα0 : 0 < α) (hα1 : α < 1 / 3)
       ∀ (c₀ cr c σ₀ : ℝ) (Lc : ℕ) (θ₁ θ₂ : ℝ), 0 < c₀ → c₀ ≤ 1 → 0 < cr → cr ≤ 1 → c ≤ cg →
       ∀ (kc : ℕ) (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p), 1 ≤ kc →
       ∀ (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ →
-          TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+          TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
         (T : F.G.actualFamily.Atlas) (qs qf : ℕ) (par : ℤ → Fin 2) (V : ℤ → ℝ → ℝ → ℝ)
         (bM : CompIn F.G.comps → CompIn F.G.comps → ℝ) (Cgr aC B₀C lamC : ℝ) (pc Jc : ℕ)
         (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
         (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-          (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-            (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+          (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+            (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
         (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
         (f0 : ∀ v : CompIn F.G.comps,
-          TorusHk (kc + (Jc + F.depth + 3) * ((F.N + Dm) + 8 * pc + 4)) (hr v.1.root)),
+          TorusHk (kc + (Jc + F.depth + 3) * ((F.N + Dm) + 8 * pc + 4)) (hr v.val.root)),
       FrameReconFamilyBody F 0 T reconCpart →
       FrameReconSettingBody F law Acl 0 CGl Cwl Ca Sb Cgr qs qf par V bM →
       FrameReconSeqAt F Acl 0 →
@@ -510,12 +510,12 @@ variable (F : Frame D hr Dm b j₀) (law : BirthLaw)
 /-- The macro flux and coarse defect flux pair identically with gradients of periodic tests. -/
 def MacroSwapConc (kc : ℕ) (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) : Prop :=
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) : Prop :=
   ∀ v : CompIn F.G.comps, ∀ s ∈ Set.Icc F.tp (F.tp + fTobs F),
-    ∀ φ : Vec 2 → hr v.1.root, ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
+    ∀ φ : Vec 2 → hr v.val.root, ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
     let Pm : Vec 2 → ℝ := fun y => ∑ k : Fin 2, inner ℝ (toFluxL (menuMacroFlux
       F.Mn F.G F.m F.N F.depth F.CcT F.aRep v s y) k) (gradE φ y k)
     let Pc : Vec 2 → ℝ := fun y => ∑ k : Fin 2, inner ℝ (AVRegularity.coarseDefectFlux
@@ -527,14 +527,14 @@ def MacroSwapConc (kc : ℕ) (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p)
 /-- The time-integrated coarse residual identity for smooth periodic spatial tests. -/
 def SmoothDefect (kc : ℕ) (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p)
     (hf : fNc F kc ≤ F.Naux - 2 * F.p)
-    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) : Prop :=
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) : Prop :=
   ∀ v : CompIn F.G.comps, ∀ t ∈ Set.Icc F.tp (F.tp + fTobs F),
-    ∀ ψ : Vec 2 → hr v.1.root, ContDiff ℝ (⊤ : ℕ∞) ψ → IsZ2Periodic ψ →
+    ∀ ψ : Vec 2 → hr v.val.root, ContDiff ℝ (⊤ : ℕ∞) ψ → IsZ2Periodic ψ →
     IntegrableOn (fun s => ∫ y in unitCube, wIntegrand (D.κ (F.m - 1))
         (streamVel (D.Φ (F.m - 1))) (F.N + Dm) F.depth AD CE
         (ocRefFlux D.α D.q D.Λ D.ζ F.m (D.κ F.m)) (frameReconW F kc hW) (frameReconFc F F1 F2 F3)
@@ -567,17 +567,17 @@ def MacroSwapStatement (Acl kc ℓ : ℕ)
     FrameReconSettingBody F law Acl ℓ CGl Cwl Ca Sb Cgr qs qf par V bM) →
   ∀ (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ),
     FrameReconLettersBody F law kc aC B₀C lamC AD CE Aedge Cstar Θc →
     MacroSwapConc F kc hW AD CE
 
 /-- Open mean-flux identification ingredient. -/
 def MeanFluxStatement (kc : ℕ) : Prop :=
-  ∀ (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root))),
+  ∀ (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root))),
     FrameReconFluxRealizations F kc F1 F2 F3 → MeanFluxConc F kc F1 F2 F3
 
 private theorem window' : F.tp + fTobs F = F.tf := by
@@ -598,9 +598,9 @@ theorem transfer' (kc : ℕ)
     (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
     (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
     (hlet : FrameReconLettersBody F law kc aC B₀C lamC AD CE Aedge Cstar Θc)
@@ -654,7 +654,7 @@ theorem W_bounded (kc : ℕ) (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p)
 
 /-- `‖F_c s‖` is integrable on the window. -/
 theorem Fc_integrable (kc : ℕ)
-    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (v : CompIn F.G.comps)
     (h1 : MemLp (F1 v) 2 (volume.restrict (Set.Icc F.tp (F.tf))))
     (h2 : MemLp (F2 v) 2 (volume.restrict (Set.Icc F.tp (F.tf))))
@@ -678,9 +678,9 @@ theorem density (kc : ℕ)
     (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
     (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
     (hlet : FrameReconLettersBody F law kc aC B₀C lamC AD CE Aedge Cstar Θc)
@@ -709,9 +709,9 @@ theorem defect_from_swap (kc : ℕ)
     (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
     (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
     (hlet : FrameReconLettersBody F law kc aC B₀C lamC AD CE Aedge Cstar Θc)
@@ -876,9 +876,9 @@ def MacroReg : Prop :=
 /-- Equal classical divergences, before replacement of classical jets by Sobolev jets. -/
 def MacroDivConc
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) : Prop :=
   ∀ v, ∀ s ∈ Set.Icc F.tp (F.tp + fTobs F), ∀ x : Vec 2,
     divE (fun y k => menuMacroFlux F.Mn F.G F.m F.N F.depth F.CcT F.aRep v s y k) x =
@@ -890,9 +890,9 @@ theorem letters_regular (kc : ℕ)
     (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p)
     (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.1.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
     (hlet : FrameReconLettersBody F law kc aC B₀C lamC AD CE Aedge Cstar Θc) :
@@ -929,9 +929,9 @@ theorem swap_of_divergence (kc : ℕ)
     (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p)
     (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.1.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
     (hlet : FrameReconLettersBody F law kc aC B₀C lamC AD CE Aedge Cstar Θc)

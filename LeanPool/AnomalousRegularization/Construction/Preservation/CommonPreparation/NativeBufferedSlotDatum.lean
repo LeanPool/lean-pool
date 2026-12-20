@@ -656,7 +656,7 @@ theorem preparation_physical_route_realized (F : Request hr D Dm bw j₀)
     (M : PreparationBufferedMaps H V F.s F.tf F.bufferEnd)
     (E : PreparationPostPlainMaps H V F.Hpr F.bufferEnd F.tf)
     (hNative : ∀ f : F.Data 0,
-      ∃ (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.1.root))
+      ∃ (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.val.root))
         (Y : ∀ v u (_γ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root)),
         let P := T.operators (fun _ => 1) (Or.inl rfl) ⟨0, Nat.succ_pos _⟩
         IsKernelWeakSolutionTorus (D.κ F.G.level) F.s F.tf (streamVel (D.Φ F.G.level))

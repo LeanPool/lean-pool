@@ -768,7 +768,7 @@ theorem oc_finite_of_ready
           (l2NormSq f)) := by
     filter_upwards [hae] with t ht
     obtain ⟨S, hS, r, hr, hsize, Θ, hΘp, hΘae, herr⟩ := ht
-    let R := compReadoutCLM (fun v : CompIn S => weakMass D cfg.Nw cfg.Jw cfg.η₀ v.1) (fun _ => 1)
+    let R := compReadoutCLM (fun v : CompIn S => weakMass D cfg.Nw cfg.Jw cfg.η₀ v.val) (fun _ => 1)
     have hmodel := scalar_rep_readout cfg.s hs₀ hs1 (D.eps (M + cfg.Jw))
       ((CwLift * CT) * cfg.Ccas * |cfg.Centry| * Real.sqrt (l2NormSq f)) (by positivity)
       r hr R (weak_root_readout_norm D cfg.Nw cfg.Jw cfg.η₀ S hS) hsize
@@ -880,7 +880,7 @@ def WeakPositiveSupportIdentificationStatement : Prop :=
     (π : CompIn G.comps → ℝ) (slot : OddSlot) (ρ : ℝ) (A : WeakPositiveSlot P i G π slot ρ)
     (sX sZ : ℕ) (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)),
     IsLiftSequence (weakPositiveNativeData i G slot ρ) sX sZ
-      (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) N H Cc →
+      (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) N H Cc →
     WeakPositiveIdentified A Cc
 
 open scoped Classical in
@@ -905,7 +905,7 @@ def WeakPositiveDerivativeChartStatement : Prop :=
   ∀ (A : ∀ slot : OddSlot, WeakPositiveSlot P i G π slot)
     (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)),
     (∀ slot : OddSlot, WeakPositiveGraded (A slot)) →
-    (∀ slot : OddSlot, WeakPositiveIdentified (A slot) (Cc slot.1)) →
+    (∀ slot : OddSlot, WeakPositiveIdentified (A slot) (Cc slot.val)) →
   ∀ Cpath : ℝ, 0 ≤ Cpath →
     (∀ slot : OddSlot, HasRealSchurBudget (massConjugatedMatrix π (fun v u =>
       ∑ hh ∈ Finset.range (H + 1), weakPositiveMatrix (A slot) hh v u)) Cpath) →

@@ -182,9 +182,9 @@ def HasFamFlux {Dm : ℕ} (Q : LiftOperatorData ι hs Dm) (F : FamData ι hs) : 
   ∀ (η ε t : ℝ) (Φ : Vec 2 → Vec 2 → ∀ i, hs i) (k : Fin 2) (X z : Vec 2) (v : ι),
     sourceFlux Q.edge η ε t Φ k X z v =
       ∑ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ γ : F.Γ v u,
-        if d.1 ≤ (F.dat v u γ).1 then
-          ∑ α : DerivativeWord2 (d.1 - 1),
-            ((F.dat v u γ).2 d.1 α t X z k) • F.map v u γ (dEpsWord η ε α Φ X z u)
+        if d.val ≤ (F.dat v u γ).1 then
+          ∑ α : DerivativeWord2 (d.val - 1),
+            ((F.dat v u γ).2 d.val α t X z k) • F.map v u γ (dEpsWord η ε α Φ X z u)
         else 0
 end
 

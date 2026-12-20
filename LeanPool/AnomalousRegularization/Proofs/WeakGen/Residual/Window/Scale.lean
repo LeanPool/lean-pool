@@ -77,7 +77,7 @@ theorem weak_parent_setting_selector_uniform_at :
   by_cases hzero : R.R = 0
   · let emptyEdge : ConstituentEdges 2 (fun v : CompIn C.G.comps => ScalarH v.1.root) :=
       fun _ _ _ => []
-    let Q := familyLiftData C.D C.i slot.1 (nativeChain C.i slot.1) ρ emptyEdge
+    let Q := familyLiftData C.D C.i slot.val (nativeChain C.i slot.val) ρ emptyEdge
     have hz (v u : CompIn C.G.comps) (d : Finset.Icc 2 2) : Q.edge v u d = [] := by
       simp only [Q, familyLiftData, liftEdges, emptyEdge, List.map_nil]
     have hzNative (v u : CompIn C.G.comps) (d : Finset.Icc 2 C.Dm) :
@@ -86,18 +86,18 @@ theorem weak_parent_setting_selector_uniform_at :
       simp [weakPositiveNativeData, familyLiftData, liftEdges, ChartedFamily.fiber]
     have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.1.root) 2 C.D
       C.hα C.hq C.hΛ C.hζ C.stream hgeom.band C.i (by have := C.hi; omega)
-      slot.1 slot.2 ρ hρ.le emptyEdge
-    let a := weakSlotLeft C.D C.i slot.1
-    let b := weakSlotRight C.D C.i slot.1
+      slot.val slot.property ρ hρ.le emptyEdge
+    let a := weakSlotLeft C.D C.i slot.val
+    let b := weakSlotRight C.D C.i slot.val
     let qsEmpty := K + 4 * (H + 1) * (R.N + 2) ^ 2
     have hres := effective_lift_reserves_le K k k H R.N (weakParentCap R) 2
       (le_max_left _ _)
     let qf := max k (k + 2) + H * 2 + 2 * R.N + 2 * 2
-    have hw := native_lift_balanced_drift_sup_of_bound C.D C.i slot.1
-      (nativeChain C.i slot.1) ρ emptyEdge a b qf Cw
+    have hw := native_lift_balanced_drift_sup_of_bound C.D C.i slot.val
+      (nativeChain C.i slot.val) ρ emptyEdge a b qf Cw
       (fun n _hn t _ht z => terminal_plateau_balanced_drift_bound
         B.hα₀ B.hα₁ B.hs₀ B.hs₁ B.hq R.Λ R.hΛ B.ζ B.hζ C.D
-        C.hα C.hq C.hΛ C.hζ hgeom.band C.i hterm.le hi slot.1 slot.2 n t z)
+        C.hα C.hq C.hΛ C.hζ hgeom.band C.i hterm.le hi slot.val slot.property n t z)
     have hdepth : HasDepthAtMost Q.edge H := by
       intro path
       refine ⟨0, ?_⟩
@@ -121,8 +121,8 @@ theorem weak_parent_setting_selector_uniform_at :
       ρ (C.D.eps (C.i - 1)) (C.D.eps C.i / Real.sqrt (C.D.kap C.i))
       (ocDStar C.D.q C.D.Λ C.i (C.D.kap C.i) (C.D.kap (C.i - 1)))
       (ocDStar C.D.q C.D.Λ C.i (C.D.kap C.i) (C.D.kap (C.i - 1)) / ρ)
-      (ρ / C.D.eps (C.i - 1)) (pulseParallel slot.1)
-      (pulseShearProfile C.D.α C.D.q C.D.Λ C.i C.D.ζ (C.D.kap C.i) slot.1)
+      (ρ / C.D.eps (C.i - 1)) (pulseParallel slot.val)
+      (pulseShearProfile C.D.α C.D.q C.D.Λ C.i C.D.ζ (C.D.kap C.i) slot.val)
       qsEmpty qf (weakParentPrice C) S.1 hsetting
     let Cc := Classical.choose hex
     have hc := Classical.choose_spec hex
@@ -162,23 +162,23 @@ theorem weak_parent_setting_selector_uniform_at :
         simpa only [one_mul] using Nat.mul_le_mul_right R.N R.hJ
       exact hp.trans ((Nat.le_add_left _ _).trans (le_max_right _ _))
     let raw := weakPositiveNativeData C.i C.G slot
-    let a := weakSlotLeft C.D C.i slot.1
-    let b := weakSlotRight C.D C.i slot.1
+    let a := weakSlotLeft C.D C.i slot.val
+    let b := weakSlotRight C.D C.i slot.val
     let Q := restrictLiftData (weakParentCap R) hKD {raw with edge := windowEdges a b raw.edge}
     let qf := max k (k + 2) + H * weakParentCap R + 2 * R.N + 2 * weakParentCap R
     have hz (v u : CompIn C.G.comps) (d : Finset.Icc 2 C.Dm)
-        (hd : weakParentCap R < d.1) : raw.edge v u d = [] := hn.cap slot v u d hd
+        (hd : weakParentCap R < d.val) : raw.edge v u d = [] := hn.cap slot v u d hd
     have hzClip (v u : CompIn C.G.comps) (d : Finset.Icc 2 C.Dm)
-        (hd : weakParentCap R < d.1) : windowEdges a b raw.edge v u d = [] := by
+        (hd : weakParentCap R < d.val) : windowEdges a b raw.edge v u d = [] := by
       simp only [windowEdges, hz v u d hd, List.map_nil]
     have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.1.root) C.Dm C.D
       C.hα C.hq C.hΛ C.hζ C.stream hgeom.band C.i (by have := C.hi; omega)
-      slot.1 slot.2 ρ hρ.le (C.G.fam.fiber slot (C.G.actual slot))
-    have hw := native_lift_balanced_drift_sup_of_bound C.D C.i slot.1
-      (nativeChain C.i slot.1) ρ (C.G.fam.fiber slot (C.G.actual slot)) a b qf Cw
+      slot.val slot.property ρ hρ.le (C.G.fam.fiber slot (C.G.actual slot))
+    have hw := native_lift_balanced_drift_sup_of_bound C.D C.i slot.val
+      (nativeChain C.i slot.val) ρ (C.G.fam.fiber slot (C.G.actual slot)) a b qf Cw
       (fun n _hn t _ht z => terminal_plateau_balanced_drift_bound
         B.hα₀ B.hα₁ B.hs₀ B.hs₁ B.hq R.Λ R.hΛ B.ζ B.hζ C.D
-        C.hα C.hq C.hΛ C.hζ hgeom.band C.i hterm.le hi slot.1 slot.2 n t z)
+        C.hα C.hq C.hΛ C.hζ hgeom.band C.i hterm.le hi slot.val slot.property n t z)
     have hdepth : HasDepthAtMost Q.edge H :=
       restrictSource_depth _ hKD _ (windowEdges_depth a b raw.edge
         (liftEdges_depth _ _ _ (chartedFiber_depth C.G.fam slot (C.G.actual slot) hn.depth)))
@@ -473,11 +473,11 @@ variable {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficient
 the orders `Kmax`, `ord` and the factor `Xp`. -/
 def WeakWindowPartitionAt (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ)
     (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i) (Kmax ord : ℕ)
-    (rs Xp : ℝ) {K' : ℕ} (W : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk K' (ScalarH v.1.root)) :
+    (rs Xp : ℝ) {K' : ℕ} (W : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk K' (ScalarH v.val.root)) :
     Prop :=
   ∀ n, ∫⁻ t in Set.Icc (r.tq i) (r.tq i + wTobs c r i), (∑ j ∈ Finset.range (Kmax + 1),
       ∑ w' : DerivativeWord2 j,
-        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun x => rs ^ j • orderedDerivative w' (fun x' =>
             ∑ k ∈ ocObsPulses c.D.α c.D.q c.D.Λ i (r.tq i) (r.tq i + wTobs c r i),
               deriv ((weakWindowFamily c i hi hit).weight (oddSlotOf k)) t •
@@ -491,7 +491,7 @@ def WeakWindowPartitionAt (c : WeakPassageInstance plan R) (r : WeakPassageRun c
                     (ocPulseChartIndex c.D.α c.D.q c.D.Λ i k))
                   (coarseTraj n W) t x') x)) ^ (1 / 2 : ℝ) ≤
     ENNReal.ofReal Xp * classicalStrongEnergy (ocEpsilon c.D.q c.D.Λ (i - 1)) (c.D.κ c.M)
-      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (Set.Icc (r.tq i) (r.tq i + wTobs c r i)) ord (coarseTraj n W)
 
 end AVRegularity.Providers.WeakGen.Window
@@ -647,9 +647,9 @@ the mean presentations, at the coarse data `AD, CE, Aedge, W, f0, Fc`. -/
 def WeakCoarseBody (h : WeakComparisonInput r i)
     (aC B₀C lamC : ℝ) (pc Jc kc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (A.Nw + weakDw A), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn (c.stage i).comps) (d : Finset.Icc 2 (A.Nw + weakDw A)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
     (Aedge : Matrix (CompIn (c.stage i).comps) (CompIn (c.stage i).comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn (c.stage i).comps,
@@ -689,18 +689,18 @@ theorem mkWeakReconWindow (h : WeakComparisonInput r i) (k₀ : ℕ)
     (bM : CompIn (c.stage i).comps → CompIn (c.stage i).comps → ℝ)
     (aC B₀C lamC : ℝ) (pc Jc kc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (A.Nw + weakDw A), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn (c.stage i).comps) (d : Finset.Icc 2 (A.Nw + weakDw A)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn (c.stage i).comps) (CompIn (c.stage i).comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn (c.stage i).comps,
-      TorusHk (kc + (Jc + weakH A + 3) * ((A.Nw + weakDw A) + 8 * pc + 4)) (ScalarH v.1.root))
+      TorusHk (kc + (Jc + weakH A + 3) * ((A.Nw + weakDw A) + 8 * pc + 4)) (ScalarH v.val.root))
     (W : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (kc + 1 + (A.Nw + weakDw A)) (ScalarH
-      v.1.root))
+      v.val.root))
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn (c.stage i).comps, ScalarH v.1.root)
+      TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn (c.stage i).comps, ScalarH v.val.root)
     (hkc : 1 ≤ kc)
     (hfam : WeakFamilyBody c r i hi hit k₀ T weakCpart)
     (hset : WeakSettingBody c r i hi hit h k₀ qs qf CGl Cw Ca Sb Cg bM)

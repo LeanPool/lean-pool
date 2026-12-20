@@ -153,7 +153,7 @@ theorem weak_quiet_source_extend_measurable {a b : ℝ} {E F : Type*}
       rw [weakQuietSourceExtend, Function.extend_apply' L (fun _ => 0) t hn,
         Function.extend_apply' (fun t => L t f) (fun _ => 0) t hn, zero_apply]
   rw [he]
-  exact (MeasurableEmbedding.subtype_coe measurableSet_Icc).stronglyMeasurable_extend
+  exact (MeasurableEmbedding.subtypeVal measurableSet_Icc).stronglyMeasurable_extend
     (hL f) stronglyMeasurable_const
 
 private theorem weakQuietOfOp_apply {T T' : (Vec 2 → ℝ) → Vec 2 → ℝ}

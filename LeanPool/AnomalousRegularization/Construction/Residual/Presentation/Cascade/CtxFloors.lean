@@ -227,7 +227,7 @@ gradient carrier `w` is changed on a null set of times of the window, if the dri
 and bounded on the cell at each time of the window. -/
 theorem kernelWeakSolution_congr_w {ν t₀ t₁ : ℝ} {v : ℝ → Vec 2 → Vec 2} {k D : ℕ}
     {B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))}
     {C : ∀ i j (α : Γ i j), h j →L[ℝ] G i j α}
     {S : ∀ i j (α : Γ i j), ℝ → (Lp (G i j α) 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]

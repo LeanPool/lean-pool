@@ -829,10 +829,10 @@ theorem childLeafExt_meas (env : ChainEnv D b CH Υ j₀) (hsch : IsScheduledIn 
     set S : Set (ocPulseWindow D.α D.q D.Λ i p) :=
       {t | ocCutoff D.α D.q D.Λ (i + 1) p' (t : ℝ) ≠ 0} with hS
     have hSm : MeasurableSet S :=
-      (isOpen_ne_fun (hcutc.comp continuous_subtype_val) continuous_const).measurableSet
+      (isOpen_ne_fun (hcutc.comp continuous_subtypeVal) continuous_const).measurableSet
     refine measurable_of_restrict_of_restrict_compl hSm ?_ ?_
     · have hι : Continuous fun t : S => (⟨(t : ℝ), t.2⟩ : S') :=
-        (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+        (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
       convert (hΦ.meas.comp hM).comp hι.measurable using 1
       funext t
       exact childLeafExt_of hg hx t.2

@@ -371,12 +371,12 @@ theorem native_copy (F : WeakInheritedStageMeanFamily S π hKD hh E χ Cc)
     (hNK : N ≤ K) (hBG : 0 ≤ BG) (hBV : 0 ≤ BV) (hB : 0 ≤ B) (hK₁ : 1 ≤ K)
     (sX : ℕ)
     (hCc : ∀ p : OddSlot, ∀ A : RealChain,
-      ∀ hA : IsAdmissibleChain D bw j₀ G.level p.1 A,
-      IsLiftSequenceOn (ladderOmega D bw j₀ G.level p.1 A (D.eps (G.level - 1)))
-        (familyLiftData D G.level p.1 A (D.eps (G.level - 1)) (pathEdges G π p ⟨A, hA⟩))
-        sX sZ (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
-        N h (Cc p.1 A))
+      ∀ hA : IsAdmissibleChain D bw j₀ G.level p.val A,
+      IsLiftSequenceOn (ladderOmega D bw j₀ G.level p.val A (D.eps (G.level - 1)))
+        (familyLiftData D G.level p.val A (D.eps (G.level - 1)) (pathEdges G π p ⟨A, hA⟩))
+        sX sZ (D.slotStart G.level p.val / D.cellScaleSq G.level)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+        N h (Cc p.val A))
     (c : WeakStageProductionContext D bw j₀ G.level minBase cap)
     (n : Finset.Icc 2 K) (d : ℕ) (hd : d ∈ Finset.Icc 2 n.val)
     (word : DerivativeWord2 (d - 1))
@@ -439,12 +439,12 @@ theorem native_anchor_copy (F : WeakInheritedStageMeanFamily S π hKD hh E χ Cc
     (hNK : N ≤ K) (hBG : 0 ≤ BG) (hBV : 0 ≤ BV) (hB : 0 ≤ B) (hK₁ : 1 ≤ K)
     (hbw : bw ≤ 1 / 10000) (sX : ℕ)
     (hCc : ∀ p : OddSlot, ∀ A : RealChain,
-      ∀ hA : IsAdmissibleChain D bw j₀ G.level p.1 A,
-      IsLiftSequenceOn (ladderOmega D bw j₀ G.level p.1 A (D.eps (G.level - 1)))
-        (familyLiftData D G.level p.1 A (D.eps (G.level - 1)) (pathEdges G π p ⟨A, hA⟩))
-        sX sZ (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
-        N h (Cc p.1 A))
+      ∀ hA : IsAdmissibleChain D bw j₀ G.level p.val A,
+      IsLiftSequenceOn (ladderOmega D bw j₀ G.level p.val A (D.eps (G.level - 1)))
+        (familyLiftData D G.level p.val A (D.eps (G.level - 1)) (pathEdges G π p ⟨A, hA⟩))
+        sX sZ (D.slotStart G.level p.val / D.cellScaleSq G.level)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+        N h (Cc p.val A))
     (c : WeakStageProductionContext D bw j₀ G.level minBase cap)
     (n : Finset.Icc 2 K) (d : ℕ) (hd : d ∈ Finset.Icc 2 n.val)
     (word : DerivativeWord2 (d - 1))
@@ -504,13 +504,13 @@ theorem uniform_weak_stage_inherited_mean_family (α s q : ℝ)
       ∀ S : IndependentWeakStageFluxProduction G minBase J Hstage B,
       ∀ h (π : StagePath G h) (hh : h ∈ Finset.Icc 1 R) sX,
       ∀ Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ),
-      (∀ p : OddSlot, ∀ A : RealChain, ∀ hA : IsAdmissibleChain D bw j₀ G.level p.1 A,
-        IsLiftSequenceOn (ladderOmega D bw j₀ G.level p.1 A (D.eps (G.level - 1)))
-          (familyLiftData D G.level p.1 A (D.eps (G.level - 1))
+      (∀ p : OddSlot, ∀ A : RealChain, ∀ hA : IsAdmissibleChain D bw j₀ G.level p.val A,
+        IsLiftSequenceOn (ladderOmega D bw j₀ G.level p.val A (D.eps (G.level - 1)))
+          (familyLiftData D G.level p.val A (D.eps (G.level - 1))
             (pathEdges G π p ⟨A, hA⟩)) sX sZ
-          (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-          ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
-          N h (Cc p.1 A)) →
+          (D.slotStart G.level p.val / D.cellScaleSq G.level)
+          ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+          N h (Cc p.val A)) →
       Nonempty (WeakInheritedStageMeanFamily S π hKD hh E χ Cc) := by
   obtain ⟨χ, BG, BV, hχ, hBG, hBV, E, M₀, hM₀, hprod⟩ :=
     uniform_weak_stage_inherited_flux_production
@@ -552,18 +552,18 @@ theorem toMeanArrayProduction (F : WeakInheritedStageMeanFamily S π hKD hh E χ
     (hNK : N ≤ K) (hBG : 0 ≤ BG) (hBV : 0 ≤ BV) (hB : 0 ≤ B) (hK₁ : 1 ≤ K)
     (hbw : bw ≤ 1 / 10000) (sX : ℕ)
     (hCc : ∀ p : OddSlot, ∀ A : RealChain,
-      ∀ hA : IsAdmissibleChain D bw j₀ G.level p.1 A,
-      IsLiftSequenceOn (ladderOmega D bw j₀ G.level p.1 A (D.eps (G.level - 1)))
-        (familyLiftData D G.level p.1 A (D.eps (G.level - 1)) (pathEdges G π p ⟨A, hA⟩))
-        sX sZ (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
-        N h (Cc p.1 A))
+      ∀ hA : IsAdmissibleChain D bw j₀ G.level p.val A,
+      IsLiftSequenceOn (ladderOmega D bw j₀ G.level p.val A (D.eps (G.level - 1)))
+        (familyLiftData D G.level p.val A (D.eps (G.level - 1)) (pathEdges G π p ⟨A, hA⟩))
+        sX sZ (D.slotStart G.level p.val / D.cellScaleSq G.level)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+        N h (Cc p.val A))
     (n : Finset.Icc 2 K) :
     Nonempty (IndependentWeakMeanArrayProduction D bw j₀ G.level minBase cap H n.val
       ((π.provList.map (fun y => (y.2.2.tags P).witness)).prod) E.budget
       (fun p A d word t => fluxCoeff (pathMeanFlux D G.level (D.eps (G.level - 1))
-        (familyLiftData D G.level p.1 A.1 (D.eps (G.level - 1)) (pathEdges G π p A))
-        (Cc p.1 A.1) n.val t) d word 0)) := by
+        (familyLiftData D G.level p.val A.1 (D.eps (G.level - 1)) (pathEdges G π p A))
+        (Cc p.val A.1) n.val t) d word 0)) := by
   have hΛ₁ : 1 ≤ D.Λ := by omega
   have hκ : 0 ≤ D.κ D.term := by
     rw [← weakData_kap_terminal D D.term le_rfl]
@@ -659,8 +659,8 @@ theorem uniform_weak_stage_successor_production (α s q : ℝ)
         have hh : h ∈ Finset.Icc 1 R := Finset.mem_Icc.mpr ⟨hv.2.1, hpath h π⟩
         have hCc' : (WeakSource.inherited w h π n).IsLiftFamily Mn.sX sZ N
             (D.eps (G.level - 1)) Cc := by simpa only [hN, hsZ] using hCc
-        have hlift (p : OddSlot) (A : RealChain) (hA : IsAdmissibleChain D bw j₀ G.level p.1 A) :=
-          hCc' p.1 A ⟨hA, p.2⟩
+        have hlift (p : OddSlot) (A : RealChain) (hA : IsAdmissibleChain D bw j₀ G.level p.val A) :=
+          hCc' p.val A ⟨hA, p.property⟩
         obtain ⟨F⟩ := hi D (hi₀.trans hterm) hDα hDq hDΛ hDζ hstream hband Dm hKD bw j₀ G
           hp.1 hKG minBase Hstage (hi₀.trans hbase) hH S h π hh Mn.sX Cc hlift
         have hn : n ∈ Finset.Icc 2 K := by
@@ -674,13 +674,13 @@ theorem uniform_weak_stage_successor_production (α s q : ℝ)
         exact ⟨A.enlargeBudget (weakSourceMeanWeight_nonneg P htG (.inherited w h π n)) hκ hε
           Bmean (by dsimp only [Bmean]; linarith [Ee.budget_nonneg])⟩
       | eddy v w n =>
-        have hz (p : OddSlot) (A : RealChain) (hA : IsAdmissibleChain D bw j₀ G.level p.1 A) :=
-          hCc0 p.1 A p.2 hA
-        have hz' : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ G.level p.1 A →
-            IsLiftSequence (familyLiftData (Dm := Dm) D G.level p.1 A (D.eps (G.level - 1))
-              (fun _ _ _ => [])) Mn.sX sZ (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-              ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
-              N 0 (Cc0 p.1 A) := by simpa only [hN, hsZ] using hz
+        have hz (p : OddSlot) (A : RealChain) (hA : IsAdmissibleChain D bw j₀ G.level p.val A) :=
+          hCc0 p.val A p.property hA
+        have hz' : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ G.level p.val A →
+            IsLiftSequence (familyLiftData (Dm := Dm) D G.level p.val A (D.eps (G.level - 1))
+              (fun _ _ _ => [])) Mn.sX sZ (D.slotStart G.level p.val / D.cellScaleSq G.level)
+              ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+              N 0 (Cc0 p.val A) := by simpa only [hN, hsZ] using hz
         obtain ⟨F⟩ := he D (he₀.trans hterm) hDα hDq hDΛ hDζ hstream hband bw j₀ G.level minBase
           (he₀.trans hbase) hp.1 Dm Mn.sX Cc0 hz'
         have hn : n ∈ Finset.Icc 2 (N + 1) := by rw [hN] at hv; exact Finset.mem_Icc.mpr ⟨hv.2.2.1,
@@ -915,7 +915,7 @@ theorem uniform_weak_physical_coefficient_production (α s q : ℝ)
     weak_natural_piece_chart_jets D s (by rw [hDα]; exact hα₀) (by rw [hDα]; exact hα₁)
       hs₀ (by rw [hDα]; exact hs₁) (by rw [hDα, hDq]; exact hq) hΛ' hζ'
       (by rw [hDα, hDq, hDΛ, hDζ]; exact hstream) (M + J) (stage i).level
-      (by rw [hl]; dsimp only [M₀] at hterm; omega) p.1 ((stage i).fam.piece p)
+      (by rw [hl]; dsimp only [M₀] at hterm; omega) p.val ((stage i).fam.piece p)
       (hnatural.1 p) hsmall hscale t ht (Ks + K + 1) j hj hjN inverse y
   let dim := ((stage i).fam.identity v u γ).record.size *
     (D.κ D.term * D.eps ((stage i).level + 1) ^ (((stage i).fam.identity v u γ).maxOrder - 2) *

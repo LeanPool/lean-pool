@@ -38,7 +38,7 @@ open scoped Classical in
 /-- **The actual-context family**: one context per piece; the field of the actual context on the
 output window of the piece, zero outside it. -/
 def actualFamily (G : GenStage D hr Dm b j₀) :
-    ChartedFamily (CompIn G.comps) (fun c => hr c.1.root) Dm OddSlot (fun _ => Unit) where
+    ChartedFamily (CompIn G.comps) (fun c => hr c.val.root) Dm OddSlot (fun _ => Unit) where
   Γ := G.fam.Γ
   fintypeΓ := G.fam.fintypeΓ
   identity := G.fam.identity

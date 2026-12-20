@@ -57,7 +57,7 @@ theorem covariantListCoefficient_mixed_grading_at_slow_point (η : ℝ) (hη : �
         intro a ha b hb' y
         exact hb a ha b (by rw [hlen]; omega) y
       · rw [covariantListCoefficients_above_degree η w f j (by omega)]
-        simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+        simp only [iteratedFDeriv_fun_zero, norm_zero]
         positivity
     rw [covariantListCoefficients_append_singleton]
     by_cases hj0 : j = 0
@@ -247,22 +247,22 @@ theorem sourceFluxCoefficientArray_component_parameter_measurable
   intro u _
   apply Finset.measurable_sum
   intro d _
-  have hc (γ : Constituent d.1 (h u) (h v)) (hγ : γ ∈ edge v u d) :
-      Measurable (fun t => ∑ α : DerivativeWord2 (d.1 - 1),
+  have hc (γ : Constituent d.val (h u) (h v)) (hγ : γ ∈ edge v u d) :
+      Measurable (fun t => ∑ α : DerivativeWord2 (d.val - 1),
         γ.coeff α (τ t) X z k • γ.map
           (covariantListCoefficients η (List.ofFn α) (Φ t) j X z u)) := by
     apply Finset.measurable_sum
     intro α _
     have hlength : (List.ofFn α).length ≤ D := by
       simp only [List.length_ofFn]
-      have hd := (Finset.mem_Icc.mp d.2).2
+      have hd := (Finset.mem_Icc.mp d.property).2
       omega
     have hw := covariantListCoefficient_parameter_measurable η (List.ofFn α) Φ hm
       (fun t => (hf t).mono hlength hlength) j X z
     exact ((measurable_pi_apply k).comp (hΓ v u d γ hγ α X z)).smul
       (γ.map.continuous.measurable.comp ((measurable_pi_apply u).comp hw))
   have hl := List.measurable_fun_sum
-    ((edge v u d).map fun γ => fun t => ∑ α : DerivativeWord2 (d.1 - 1),
+    ((edge v u d).map fun γ => fun t => ∑ α : DerivativeWord2 (d.val - 1),
       γ.coeff α (τ t) X z k • γ.map
         (covariantListCoefficients η (List.ofFn α) (Φ t) j X z u))
     (by intro f hf'; obtain ⟨γ, hγ, rfl⟩ := List.mem_map.mp hf'; exact hc γ hγ)
@@ -302,7 +302,7 @@ theorem sourceFluxCoefficientArray_box_reserve (edge : ConstituentEdges D h) (η
     IsBoxSmooth p q (sourceFluxCoefficientArray edge η t Φ k j) := by
   have he : sourceFluxCoefficientArray edge η t Φ k j =
       fun X z v => ∑ u : ι, ∑ d : Finset.Icc 2 D,
-    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
       γ.coeff α t X z k • γ.map
         (covariantListCoefficients η (List.ofFn α) Φ j X z u)).sum := rfl
   rw [he]
@@ -316,11 +316,11 @@ theorem sourceFluxCoefficientArray_box_reserve (edge : ConstituentEdges D h) (η
   intro γ hγ
   apply IsBoxSmooth.sum
   intro α _
-  by_cases hja : j ≤ d.1 - 1
+  by_cases hja : j ≤ d.val - 1
   · have hw : IsBoxSmooth p q (covariantListCoefficients η (List.ofFn α) Φ j) := by
       apply covariantListCoefficient_box_reserve
       · simpa only [List.length_ofFn] using hja
-      · have hd := (Finset.mem_Icc.mp d.2).2
+      · have hd := (Finset.mem_Icc.mp d.property).2
         exact hΦ.mono le_rfl (by simp only [List.length_ofFn]; omega)
     have hscalar := (hΓ v u d γ hγ α).clm_comp (ContinuousLinearMap.proj k)
     have hvector := hw.clm_comp (γ.map.comp (ContinuousLinearMap.proj (R := ℝ) (φ := h) u))
@@ -344,7 +344,7 @@ def sourceFluxComponentCoefficient (edge : ConstituentEdges D h) (η t : ℝ)
     (Φ : Vec 2 → Vec 2 → ∀ i, h i) (k : Fin 2) (j : ℕ) (v : ι) :
     Vec 2 → Vec 2 → h v := fun X z =>
   ∑ u : ι, ∑ d : Finset.Icc 2 D,
-    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
       γ.coeff α t X z k • γ.map
         (covariantListCoefficients η (List.ofFn α) (fun Y y => Φ Y y u) j X z)).sum
 
@@ -367,7 +367,7 @@ theorem sourceFluxCoefficientArray_component_eq (edge : ConstituentEdges D h) (�
   by_cases hj : j ≤ d.val - 1
   · have hw : IsBoxSmooth j ((List.ofFn α).length - j) Φ :=
       hΦ.mono le_rfl (by
-        have hd := (Finset.mem_Icc.mp d.2).2
+        have hd := (Finset.mem_Icc.mp d.property).2
         simp only [List.length_ofFn]
         omega)
     have he := covariantListCoefficients_postcomposition η (List.ofFn α) j
@@ -552,7 +552,7 @@ theorem clampedIntervalPrimitive_continuous_endpoint (f : ℝ → Vec 2 → E)
     (hf : ∀ X, Continuous (fun y => f y X)) (X : Vec 2) :
     Continuous (fun s => clampedIntervalPrimitive f s X) :=
   (intervalPrimitive_continuous _ (hf X)).comp
-    (continuous_projIcc (a := (0 : ℝ)) (b := 1) (h := by norm_num)).subtype_val
+    (continuous_projIcc (a := (0 : ℝ)) (b := 1) (h := by norm_num)).subtypeVal
 
 omit [CompleteSpace E] in
 theorem clampedIntervalPrimitive_contDiff (n : ℕ) (f : ℝ → Vec 2 → E)
@@ -572,11 +572,11 @@ theorem clampedIntervalPrimitive_iteratedFDeriv_norm_le (n : ℕ) (f : ℝ → V
   let r := projIcc (0 : ℝ) 1 (by norm_num) s
   have hC : 0 ≤ C j := (norm_nonneg _).trans (hb j hj 0 0)
   have hh := parameter_intervalIntegral_iteratedFDeriv_norm_le n f hm hs C hb j hj X
-    0 (r : ℝ) r.2.1
+    0 (r : ℝ) r.property.1
   have he : (2 : ℝ) ^ j * (C j * ((r : ℝ) - 0)) ≤ (2 : ℝ) ^ j * C j := by
     simp only [sub_zero]
     exact mul_le_mul_of_nonneg_left
-      ((mul_le_mul_of_nonneg_left r.2.2 hC).trans_eq (mul_one _)) (by positivity)
+      ((mul_le_mul_of_nonneg_left r.property.2 hC).trans_eq (mul_one _)) (by positivity)
   exact hh.trans he
 
 end AVRegularity.CycleComparison.Lift
@@ -595,21 +595,22 @@ theorem unitProfileFourierCoeff_parameter_contDiff (p : ℕ) (f : Vec 2 → ℝ 
       ‖iteratedFDeriv ℝ r (fun Y => f Y z) X‖ ≤ C r) (m : ℤ) :
     ContDiff ℝ (p : ℕ∞) (fun X => unitProfileFourierCoeff (f X) m) := by
   have he : (fun X => unitProfileFourierCoeff (f X) m) =
-      fun X => ∫ z in (0 : ℝ)..1, fourier (-m) (z : AddCircle ((1 : ℝ) - 0)) * f X z := by
+      fun X => ∫ z in (0 : ℝ)..1, AddCircle.fourier (-m) (z : AddCircle ((1 : ℝ) - 0)) * f X z := by
     funext X
-    simp only [unitProfileFourierCoeff, fourierCoeffOn_eq_integral, sub_zero, div_one,
+    simp only [unitProfileFourierCoeff, AddCircle.fourierCoeffOn_eq_integral, sub_zero, div_one,
       one_smul, smul_eq_mul]
   rw [he]
   refine parameter_intervalIntegral_contDiff p _ ?_ ?_ C ?_ 0 1
   · intro X
     simpa only [Function.comp_def, Pi.mul_apply] using!
-      (((fourier (-m)).continuous.comp (AddCircle.continuous_mk' ((1 : ℝ) - 0))).measurable).mul
+      (((AddCircle.fourier (-m)).continuous.comp
+        (AddCircle.continuous_mk' ((1 : ℝ) - 0))).measurable).mul
         (hm X)
   · intro z
     exact unit_complex_mul_contDiff p _ (hs z) _
   · intro r hr z X
     exact (norm_iteratedFDeriv_unit_complex_mul_le p r hr _ (hs z) _
-      (by simp only [fourier_apply, Circle.norm_coe]) X).trans (hb r hr z X)
+      (by simp only [AddCircle.fourier_apply, Circle.norm_coe]) X).trans (hb r hr z X)
 
 theorem unitProfileFourierCoeff_parameter_jet_norm_le (p q : ℕ) (hq : q ≤ p)
     (f : Vec 2 → ℝ → ℂ) (hm : ∀ X, Measurable (f X))
@@ -618,20 +619,22 @@ theorem unitProfileFourierCoeff_parameter_jet_norm_le (p q : ℕ) (hq : q ≤ p)
       ‖iteratedFDeriv ℝ r (fun Y => f Y z) X‖ ≤ C r) (m : ℤ) (X : Vec 2) :
     ‖iteratedFDeriv ℝ q (fun Y => unitProfileFourierCoeff (f Y) m) X‖ ≤ (2 : ℝ) ^ q * C q := by
   have he : (fun X => unitProfileFourierCoeff (f X) m) =
-      fun X => ∫ z in (0 : ℝ)..1, fourier (-m) (z : AddCircle ((1 : ℝ) - 0)) * f X z := by
+      fun X => ∫ z in (0 : ℝ)..1, AddCircle.fourier (-m) (z : AddCircle ((1 : ℝ) - 0)) * f X z := by
     funext X
-    simp only [unitProfileFourierCoeff, fourierCoeffOn_eq_integral, sub_zero, div_one,
+    simp only [unitProfileFourierCoeff, AddCircle.fourierCoeffOn_eq_integral, sub_zero, div_one,
       one_smul, smul_eq_mul]
   rw [he]
   have hh := parameter_intervalIntegral_iteratedFDeriv_norm_le p
-    (fun z Y => fourier (-m) (z : AddCircle ((1 : ℝ) - 0)) * f Y z)
+    (fun z Y => AddCircle.fourier (-m) (z : AddCircle ((1 : ℝ) - 0)) * f Y z)
     (fun Y => by
       simpa only [Function.comp_def, Pi.mul_apply] using!
-        (((fourier (-m)).continuous.comp (AddCircle.continuous_mk' ((1 : ℝ) - 0))).measurable).mul
+        (((AddCircle.fourier (-m)).continuous.comp
+          (AddCircle.continuous_mk' ((1 : ℝ) - 0))).measurable).mul
           (hm Y))
     (fun z => unit_complex_mul_contDiff p _ (hs z) _) C
     (fun r hr z Y => (norm_iteratedFDeriv_unit_complex_mul_le p r hr _ (hs z) _
-      (by simp only [fourier_apply, Circle.norm_coe]) Y).trans (hb r hr z Y)) q hq X 0 1 (by
+      (by simp only [AddCircle.fourier_apply, Circle.norm_coe]) Y).trans
+        (hb r hr z Y)) q hq X 0 1 (by
         norm_num)
   simpa only [sub_zero, mul_one] using hh
 

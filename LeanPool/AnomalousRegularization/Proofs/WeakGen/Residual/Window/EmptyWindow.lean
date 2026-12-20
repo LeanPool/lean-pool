@@ -65,7 +65,7 @@ theorem weakLifted_core
     (hΛ : 1 ≤ c.D.Λ)
     (hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.1)
     (hw : ∀ (p : OddSlot) (s : ℝ),
-      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.1 s)
+      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.val s)
     {T : (weakWindowFamily c i hi hit).Atlas} {qs qf : ℕ}
     {CGl Cw : ℕ → ℝ} {Ca Sb Cg : ℝ}
     {bM : CompIn (c.stage i).comps → CompIn (c.stage i).comps → ℝ}
@@ -78,9 +78,9 @@ theorem weakLifted_core
     (hsc : WeakScaleBody c r i) (hSb : 0 ≤ Sb) (hCg : 0 ≤ Cg)
     {aC B₀C lamC : ℝ} {kc : ℕ} (hkc : weakKcFloor A k₀ ≤ kc)
     {AD : ∀ d : Finset.Icc 2 (A.Nw + weakDw A), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : CompIn (c.stage i).comps) (d : Finset.Icc 2 (A.Nw + weakDw A)),
-      ℝ → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
+      ℝ → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))}
     {Aedge : Matrix (CompIn (c.stage i).comps) (CompIn (c.stage i).comps) ℝ} {Cstar Θc : ℝ}
     {f0 : ∀ v : CompIn (c.stage i).comps,
@@ -159,7 +159,7 @@ theorem weakLifted_core
       (uΛ : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
       (wΛ : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root))
       (YΛ : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ →
-        TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.1.root)),
+        TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.val.root)),
       (∀ v, AEStronglyMeasurable (F v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) ∧
       (∀ v, AEStronglyMeasurable (g v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) ∧
       (∀ v, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
@@ -740,7 +740,7 @@ system.** -/
 theorem isKernelWeakSolutionTorus_of_empty {t₀ t₁ : ℝ} (ht : t₀ = t₁) (ν : ℝ)
     (v : ℝ → Vec 2 → Vec 2) (k D : ℕ)
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (C : ∀ i j (α : Γ i j), h j →L[ℝ] G i j α)
     (S : ∀ i j (α : Γ i j), ℝ → (Lp (G i j α) 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]

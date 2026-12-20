@@ -114,12 +114,12 @@ variable {G : GenStage D hr Dm b j₀}
 /-- The source component at the passage of level `m`. -/
 def srcComp (m : ℕ) : WeakSource G → Comp
   | .inherited w _ π _ => succComp m π.src w
-  | .eddy v w _ => succComp m v.1 w
+  | .eddy v w _ => succComp m v.val w
 
 /-- The target component at the passage of level `m`. -/
 def tgtComp (m : ℕ) : WeakSource G → Comp
   | .inherited w _ π _ => succComp m π.tgt w
-  | .eddy v w n => succComp m v.1 (w ++ [.eddy n])
+  | .eddy v w n => succComp m v.val (w ++ [.eddy n])
 
 /-- Validity: words over the eddy alphabet, `h ≥ 1` and `2 ≤ n ≤ N + D_i` for inherited means,
 `|w| < R` and `2 ≤ n ≤ N + 1` for eddy letters. -/
@@ -272,7 +272,7 @@ def IsWeakPassage (D : OCData) (P : ProvParams) (Mn : WeakMenu) (rW : ℝ) (Din 
   D.term < G.level ∧ G'.level = G.level - 1 ∧ G.maxOrderBound Din ∧
     G'.comps = weakExtComps G.level Mn.N Mn.R G.comps ∧ G'.IsNatural Mn.Mtop ∧
     ∃ (e : ∀ v' u', G'.fam.Γ v' u' ≃ {s : WeakSource G //
-          s.Valid Mn.N Mn.R Din ∧ s.srcComp G.level = u'.1 ∧ s.tgtComp G.level = v'.1})
+          s.Valid Mn.N Mn.R Din ∧ s.srcComp G.level = u'.val ∧ s.tgtComp G.level = v'.val})
       (idx : ∀ v' u', G'.fam.Γ v' u' → ℕ)
       (Cc : ∀ s : WeakSource G, ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (s.pathLen + 1)) (fun _ =>
         ℝ))
@@ -287,16 +287,16 @@ def IsWeakPassage (D : OCData) (P : ProvParams) (Mn : WeakMenu) (rW : ℝ) (Din 
       (∀ v' u' (γ' : G'.fam.Γ v' u') v'' u'' (γ'' : G'.fam.Γ v'' u''),
         idx v' u' γ' = idx v'' u'' γ'' → v' = v'' ∧ u' = u'' ∧ HEq γ' γ'') ∧
       ∀ v' u' (γ' : G'.fam.Γ v' u'),
-        G'.prov v' u' γ' = .seed (idx v' u' γ') ((e v' u' γ').1.weakTag P G.level rW Mn.η0) ∧
-        (G'.fam.identity v' u' γ').map = rootPathMap hr u'.1.root [] v'.1.root ∧
+        G'.prov v' u' γ' = .seed (idx v' u' γ') ((e v' u' γ').val.weakTag P G.level rW Mn.η0) ∧
+        (G'.fam.identity v' u' γ').map = rootPathMap hr u'.val.root [] v'.val.root ∧
         ∀ (p : OddSlot) (c : StageCtx D b j₀ G'.level p) (d : ℕ) (I : DerivativeWord2 (d - 1))
           (t : ℝ) (X z : Vec 2), 2 ≤ d →
           G'.fam.flux p c v' u' γ' d I t X z =
-            if IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-            then transferAt D G.level p.1 ((e v' u' γ').1.lam G.level Mn.η0)
-              (e v' u' γ').1.degree
-              ((e v' u' γ').1.fluxOp (D.eps (G.level - 1)) (Cc (e v' u' γ').1) Cc0) t
-              (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+            if IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps (G'.level - 1) • X))
+            then transferAt D G.level p.val ((e v' u' γ').val.lam G.level Mn.η0)
+              (e v' u' γ').val.degree
+              ((e v' u' γ').val.fluxOp (D.eps (G.level - 1)) (Cc (e v' u' γ').val) Cc0) t
+              (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
             else 0
 
 /-- The finest weak family: one root component `⟨r, []⟩`, no identity, natural pieces. -/
@@ -350,11 +350,12 @@ open scoped Classical in
 def weakReadoutStep (i : ℕ) (η₀ : ℝ) (G G' : GenStage D ScalarH Dm b j₀)
     (g : CompIn G'.comps → Vec 2 → ℝ) : CompIn G.comps → Vec 2 → ℝ :=
   fun v x => ∑ v' : CompIn G'.comps,
-    if compParent i v'.1 = v.1 then (D.eps (i - 1) ^ η₀) ^ (compWord i v'.1).length * g v' x else 0
+    if compParent i v'.val = v.val then (D.eps (i - 1) ^ η₀) ^ (compWord i v'.val).length
+      * g v' x else 0
 
 /-- The glued weak lift `Λ_i` of level `i` on a classical field at time `t`. -/
 def weakGluedLift (i N depth : ℕ) (G : GenStage D ScalarH Dm b j₀)
-    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)) (t : ℝ)
+    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)) (t : ℝ)
     (g : CompIn G.comps → Vec 2 → ℝ) : CompIn G.comps → Vec 2 → ℝ :=
   fun v x => gluedLift (ocObsPulses D.α D.q D.Λ i t t) (fun k => ocCutoff D.α D.q D.Λ i k)
     (D.cellScaleSq i) (D.eps (i - 1)) (D.eps i) (D.eps i / D.eps (i - 1)) N depth CcR
@@ -363,7 +364,7 @@ def weakGluedLift (i N depth : ℕ) (G : GenStage D ScalarH Dm b j₀)
 
 /-- The lift coefficients of the level-`i` family used by `Λ_i`. -/
 def IsWeakReadoutLifts (i N depth sX sZ : ℕ) (G : GenStage D ScalarH Dm b j₀)
-    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)) : Prop :=
+    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)) : Prop :=
   ∀ (k : ℤ) (hk : Odd k),
     IsLiftSequence (familyLiftData D i k (nativeChain i k) (D.eps (i - 1))
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
@@ -374,7 +375,7 @@ def IsWeakReadoutLifts (i N depth sX sZ : ℕ) (G : GenStage D ScalarH Dm b j₀
 `𝒲_{i-1} = 𝒲_iΛ_i𝓡_i`). -/
 def IsWeakReadoutChain (M J N r : ℕ) (η₀ : ℝ) (depth : ℕ → ℕ)
     (stage : ℕ → GenStage D ScalarH Dm b j₀)
-    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
     (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ) : Prop :=
   (∀ t g x (hr : (⟨r, []⟩ : Comp) ∈ (stage (M + J)).comps), W (M + J) t g x = g ⟨_, hr⟩ x) ∧
     ∀ i, M < i → i ≤ M + J → ∀ t g,
@@ -399,10 +400,10 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 /-- The re-rooting of the level-`M` weak family `G` as the weak output stage `Gw`. -/
 def IsWeakEncoding (N J : ℕ) (η₀ : ℝ) (rootM rootR : ℕ → ℝ)
     (G Gw : GenStage D ScalarH Dm b j₀) (ι : CompIn G.comps ≃ CompIn Gw.comps) : Prop :=
-  Gw.level = G.level ∧ (∀ v, (ι v).1.births = []) ∧
-    (∀ v, rootM (ι v).1.root = weakMass D N J η₀ v.1 ∧
-      rootR (ι v).1.root = weakReadoutWeight D η₀ v.1) ∧
-    (∀ p, (Gw.actual p).1 = (G.actual p).1) ∧ (∀ p, Gw.fam.piece p = G.fam.piece p) ∧
+  Gw.level = G.level ∧ (∀ v, (ι v).val.births = []) ∧
+    (∀ v, rootM (ι v).val.root = weakMass D N J η₀ v.val ∧
+      rootR (ι v).val.root = weakReadoutWeight D η₀ v.val) ∧
+    (∀ p, (Gw.actual p).val = (G.actual p).val) ∧ (∀ p, Gw.fam.piece p = G.fam.piece p) ∧
     (∀ p t, Gw.fam.weight p t = G.fam.weight p t) ∧
     ∃ (Cθ : ℝ) (e : ∀ v u, G.fam.Γ v u ≃ Gw.fam.Γ (ι v) (ι u)) (idx : ∀ v u, G.fam.Γ v u → ℕ),
       1 ≤ Cθ ∧
@@ -426,7 +427,7 @@ def IsWeakEncoding (N J : ℕ) (η₀ : ℝ) (rootM rootR : ℕ → ℝ)
           (G.fam.identity v u γ).record.births ∧
         (Gw.fam.identity (ι v) (ι u) (e v u γ)).maxOrder = (G.fam.identity v u γ).maxOrder ∧
         ∀ (p : OddSlot) (c : StageCtx D b j₀ Gw.level p) (c' : StageCtx D b j₀ G.level p),
-          c.1 = c'.1 → ∀ (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2),
+          c.val = c'.val → ∀ (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2),
           Gw.fam.flux p c (ι v) (ι u) (e v u γ) d I t X z = G.fam.flux p c' v u γ d I t X z
 end
 
@@ -462,11 +463,11 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 /-- The passage solution `Ū` of level `i-1` from the family `U` of level `i` at the time `ti`. -/
 def IsWeakPassageSolution (P : ProvParams) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (n : ℕ+)
     (K : ℕ) (G G' : GenStage D ScalarH Dm b j₀) (ti T : ℝ)
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk K (ScalarH v.1.root))
-    (Ub : ∀ v : CompIn G'.comps, ℝ → TorusHk K (ScalarH v.1.root))
-    (Ubw : ∀ v : CompIn G'.comps, ℝ → TorusHk (K + 1) (ScalarH v.1.root))
-    (Ubk : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (K + Dm - 1) (ScalarH u.1.root)) : Prop :=
-  ∃ Ub₀ : ∀ v : CompIn G'.comps, TorusHk K (ScalarH v.1.root),
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk K (ScalarH v.val.root))
+    (Ub : ∀ v : CompIn G'.comps, ℝ → TorusHk K (ScalarH v.val.root))
+    (Ubw : ∀ v : CompIn G'.comps, ℝ → TorusHk (K + 1) (ScalarH v.val.root))
+    (Ubk : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (K + Dm - 1) (ScalarH u.val.root)) : Prop :=
+  ∃ Ub₀ : ∀ v : CompIn G'.comps, TorusHk K (ScalarH v.val.root),
     IsTerminalTrace G G' (fun v => U v ti) Ub₀ ∧
     G'.IsRegSolution P (fun _ => isoPairedKernel 0 n) (fun _ => isoPairedKernel 0 n) φ₀ hφ₀
       (D.kap G'.level) (streamVel (D.Φ G'.level)) K ti T Ub₀ (fun _ _ => 0) (fun _ _ => 0)
@@ -481,10 +482,10 @@ midpoint `(l + 1/2)τ''_i` of the **first** slow renewal quiet margin
 quiet time is bounded by `T`, keeping the reduction inside the solution window. -/
 def IsWeakReduction (P : ProvParams) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (n : ℕ+)
     (M J K r : ℕ) (a T : ℝ) (θ : ℝ → Vec 2 → ℝ) (stage : ℕ → GenStage D ScalarH Dm b j₀)
-    (tq : ℕ → ℝ) (U : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk K (ScalarH v.1.root))
-    (Uw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (K + 1) (ScalarH v.1.root))
-    (Uk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ → TorusHk (K + Dm - 1) (ScalarH u.1.root)) :
-    Prop :=
+    (tq : ℕ → ℝ) (U : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk K (ScalarH v.val.root))
+    (Uw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (K + 1) (ScalarH v.val.root))
+    (Uk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u),
+      ℝ → TorusHk (K + Dm - 1) (ScalarH u.val.root)) : Prop :=
   a ≤ tq (M + J + 1) ∧ tq (M + 1) ≤ T ∧
     (∀ (hr : (⟨r, []⟩ : Comp) ∈ (stage (M + J)).comps), ∀ t ∈ Set.Icc (tq (M + J + 1)) T,
       (U (M + J) ⟨_, hr⟩ t).toFunction.jet (valueIndex2 K) =ᵐ[volume.restrict AVenhance.unitCube]
@@ -502,8 +503,8 @@ def IsWeakReduction (P : ProvParams) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrabl
 whose component `v` is the component `ι⁻¹ v` of `F` (scalar components are real for every
 root). -/
 def rerootFamily {k : ℕ} {G G' : GenStage D ScalarH Dm b j₀} (ι : CompIn G.comps ≃ CompIn G'.comps)
-    (F : ∀ v : CompIn G.comps, ℝ → TorusHk k (ScalarH v.1.root)) :
-    ∀ v : CompIn G'.comps, ℝ → TorusHk k (ScalarH v.1.root) :=
+    (F : ∀ v : CompIn G.comps, ℝ → TorusHk k (ScalarH v.val.root)) :
+    ∀ v : CompIn G'.comps, ℝ → TorusHk k (ScalarH v.val.root) :=
   fun v t => F (ι.symm v) t
 
 end AVRegularity

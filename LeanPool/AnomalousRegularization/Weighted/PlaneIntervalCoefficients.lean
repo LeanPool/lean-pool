@@ -131,13 +131,13 @@ theorem letter_coefficient_jetSupOn_ne_top (π : ι → ℝ) (hπ : ∀ i, 0 < �
     (hL : IsCycleLetter π L dom J H)
     (v u : ι) (o : Finset.Icc 2 D) (k : Fin (L.edge v u o).length)
     (hk : ((L.edge v u o).get k).map ≠ 0)
-    (w : DerivativeWord2 (o.1 - 1)) (r q : ℕ) (hr : r ≤ L.slow) (hq : q ≤ J) :
+    (w : DerivativeWord2 (o.val - 1)) (r q : ℕ) (hr : r ≤ L.slow) (hq : q ≤ J) :
     jetSupOn dom r q (((L.edge v u o).get k).coeff w) ≠ ⊤ := by
   let F := ChartedFamily.ofFiber L.edge
   have hh := analyticEnvelope_reserved_jet_ne_top F π hπ (fun _ _ => dom)
     L.slow J L.majorant hL.analytic v u ⟨o, k⟩
-    (by simpa only [F, ChartedFamily.ofFiber] using hk) o.1
-    (by exact Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp o.2).1, le_rfl⟩) w r q hr hq
+    (by simpa only [F, ChartedFamily.ofFiber] using hk) o.val
+    (by exact Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp o.property).1, le_rfl⟩) w r q hr hq
   exact ne_top_of_le_ne_top hh (ofFiber_jetSupOn_le_jetSupFam L.edge dom v u o k w r q)
 
 end AVRegularity.Weighted
@@ -161,17 +161,17 @@ theorem letter_coefficient_ae_mixed_bound (π : ι → ℝ) (hπ : ∀ i, 0 < π
     (v u : ι) (o : Finset.Icc 2 D) (k : Fin (L.edge v u o).length)
     (hk : ((L.edge v u o).get k).map ≠ 0) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ᵐ t ∂volume, t ∈ I →
-      ∀ (w : DerivativeWord2 (o.1 - 1)) (r q : ℕ), r ≤ L.slow → q ≤ J →
+      ∀ (w : DerivativeWord2 (o.val - 1)) (r q : ℕ), r ≤ L.slow → q ≤ J →
       ∀ X z, ‖iteratedFDeriv ℝ r (fun X' => iteratedFDeriv ℝ q
         (((L.edge v u o).get k).coeff w t X') z) X‖ ≤ B := by
   classical
-  let b := fun (w : DerivativeWord2 (o.1 - 1)) (r : Fin (L.slow + 1)) (q : Fin (J + 1)) =>
+  let b := fun (w : DerivativeWord2 (o.val - 1)) (r : Fin (L.slow + 1)) (q : Fin (J + 1)) =>
     (jetSupOn (I ×ˢ Set.univ) r.val q.val (((L.edge v u o).get k).coeff w)).toReal
   let B := ∑ w, ∑ r, ∑ q, b w r q
   have hb0 : ∀ w r q, 0 ≤ b w r q := fun _ _ _ => ENNReal.toReal_nonneg
   refine ⟨B, Finset.sum_nonneg (fun w _ => Finset.sum_nonneg
     (fun r _ => Finset.sum_nonneg (fun q _ => hb0 w r q))), ?_⟩
-  have hh (w : DerivativeWord2 (o.1 - 1)) (r : Fin (L.slow + 1)) (q : Fin (J + 1)) :=
+  have hh (w : DerivativeWord2 (o.val - 1)) (r : Fin (L.slow + 1)) (q : Fin (J + 1)) :=
     jetSupOn_ae_norm_bound (I ×ˢ Set.univ) r.val q.val
       (((L.edge v u o).get k).coeff w)
       (letter_coefficient_jetSupOn_ne_top π hπ L _ J H hL v u o k hk w r.val q.val
@@ -424,18 +424,18 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 theorem letter_coefficient_joint_contDiff (π : ι → ℝ) (L : CycleLetter ι h D)
     (a b : ℝ) (J H : ℕ) (hL : IsCycleLetter π L (Set.Icc a b ×ˢ Set.univ) J H)
     (v u : ι) (o : Finset.Icc 2 D) (k : Fin (L.edge v u o).length)
-    (w : DerivativeWord2 (o.1 - 1)) (t : ℝ) (ht : t ∈ Set.Icc a b) :
+    (w : DerivativeWord2 (o.val - 1)) (t : ℝ) (ht : t ∈ Set.Icc a b) :
     ContDiff ℝ (L.slow + J : ℕ)
       (fun p : Vec 2 × Vec 2 => ((L.edge v u o).get k).coeff w t p.1 p.2) := by
   apply contDiff_iff_contDiffAt.mpr
   rintro ⟨X, z⟩
-  have hh := hL.analytic.1 () () v u ⟨o, k⟩ o.1 w (t, X) ⟨ht, Set.mem_univ X⟩ z
+  have hh := hL.analytic.1 () () v u ⟨o, k⟩ o.val w (t, X) ⟨ht, Set.mem_univ X⟩ z
   simpa only [ChartedFamily.ofFiber, dite_true, inv_one, one_smul] using hh
 
 theorem letter_coefficient_boxSmooth (π : ι → ℝ) (L : CycleLetter ι h D)
     (a b : ℝ) (J H : ℕ) (hL : IsCycleLetter π L (Set.Icc a b ×ˢ Set.univ) J H)
     (v u : ι) (o : Finset.Icc 2 D) (k : Fin (L.edge v u o).length)
-    (w : DerivativeWord2 (o.1 - 1)) (t : ℝ) (ht : t ∈ Set.Icc a b) :
+    (w : DerivativeWord2 (o.val - 1)) (t : ℝ) (ht : t ∈ Set.Icc a b) :
     IsBoxSmooth L.slow J (((L.edge v u o).get k).coeff w t) :=
   isBoxSmooth_of_joint_contDiff L.slow J _
     (letter_coefficient_joint_contDiff π L a b J H hL v u o k w t ht)

@@ -39,17 +39,17 @@ theorem pulseStream_joint_contDiff {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
   obtain ⟨S, hS⟩ := CycleReference.cutoff_locally_finite
     (α := α) (q := q) (m := m) hΛ p.1
   let f := fun r : ℝ × Vec 2 =>
-    ∑ k ∈ S, ocPulse α q Λ ζ m k.1 r.1 * ocShear α q Λ m k.1 r.2
+    ∑ k ∈ S, ocPulse α q Λ ζ m k.val r.1 * ocShear α q Λ m k.val r.2
   have hf : ContDiff ℝ (⊤ : ℕ∞) f := by
     apply ContDiff.sum
     intro k _
-    exact ((CycleReference.ocPulse_contDiff hζ k.1).comp contDiff_fst).mul
-      ((CycleReference.ocShear_contDiff α q Λ m k.1).comp contDiff_snd)
+    exact ((CycleReference.ocPulse_contDiff hζ k.val).comp contDiff_fst).mul
+      ((CycleReference.ocShear_contDiff α q Λ m k.val).comp contDiff_snd)
   have he : (fun r : ℝ × Vec 2 => ocPulseStream α q Λ ζ m r.1 r.2) =ᶠ[𝓝 p] f := by
     filter_upwards [continuous_fst.continuousAt.eventually hS] with r hr
     apply tsum_eq_sum
     intro k hk
-    have hz : ocPulse α q Λ ζ m k.1 r.1 = 0 := by
+    have hz : ocPulse α q Λ ζ m k.val r.1 = 0 := by
       by_contra hn
       have h1 := CycleReference.ocCutoff_eq_one_of_pulse_ne_zero hΛ hζ hn
       rw [hr k hk] at h1
@@ -108,8 +108,8 @@ theorem cellStream_periodic {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
   congr 1
   apply tsum_congr
   intro k
-  exact congrArg (fun r : ℝ => ocPulse α q Λ ζ m k.1 (ocEll q Λ m ν ^ 2 * t) * r)
-    (hp k.1 n z)
+  exact congrArg (fun r : ℝ => ocPulse α q Λ ζ m k.val (ocEll q Λ m ν ^ 2 * t) * r)
+    (hp k.val n z)
 
 theorem pulseStream_abs_le {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (t : ℝ) (y : Vec 2) :
@@ -129,10 +129,10 @@ theorem pulseStream_abs_le {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     rw [abs_of_nonneg (CycleReference.ocPulse_range hζ k t).1]
     exact (mul_le_mul_of_nonneg_left hs (CycleReference.ocPulse_range hζ k t).1).trans
       (mul_le_of_le_one_left (Real.rpow_pos_of_pos he _).le (CycleReference.ocPulse_range hζ k t).2)
-  · have hz : ∀ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 t = 0 := by
+  · have hz : ∀ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val t = 0 := by
       intro k
       by_contra hn
-      exact hp ⟨k.1, k.2, hn⟩
+      exact hp ⟨k.val, k.property, hn⟩
     simp only [ocPulseStream, hz, zero_mul, tsum_zero, abs_zero]
     exact (Real.rpow_pos_of_pos he _).le
 

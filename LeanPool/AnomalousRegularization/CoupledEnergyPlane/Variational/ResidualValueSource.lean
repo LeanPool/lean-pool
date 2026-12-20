@@ -152,19 +152,19 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeCoupledFluxTerm_value (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
     (w : PlaneHk Set.univ (K i' + 1) (h i')) :
     planeCoefficientOperator (A t) hC.continuous ENNReal.toReal_nonneg
       (sourceCoefficient_norm_le ρ hρ (K i) a b A hA t ht)
-      (∑ word : DerivativeWord2 (d.1 - 1), (tensorEntryCLM (E := h i') word).compLpL 2 volume
-        (univToPlane (w.val ⟨⟨d.1 - 1, by
+      (∑ word : DerivativeWord2 (d.val - 1), (tensorEntryCLM (E := h i') word).compLpL 2 volume
+        (univToPlane (w.val ⟨⟨d.val - 1, by
           have hh := admissibleOrders_reserve K D i i' d; omega⟩, word⟩))) =
       planeHkValueOperator (K i) (planeCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC w) := by
   have hp := planeMultiplyIntervalCoefficient_value ρ hρ (K i) a b A hA t ht hC
-    (planePositiveDerivativeTensor (d.1 - 1) (admissibleOrders_reserve K D i i' d).1
+    (planePositiveDerivativeTensor (d.val - 1) (admissibleOrders_reserve K D i i' d).1
       (admissibleOrders_reserve K D i i' d).2 w)
   rw [planePositiveDerivativeTensor_value_formula] at hp
   exact hp
@@ -268,7 +268,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeRawSpatialRhs_ae_native_of_fields (K : ι → ℕ) (D : ℕ) (ν t : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i j, ∀ d : admissibleOrders K D i j, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (w : ∀ i, PlaneHk Set.univ (K i + 1) (h i)) (i : ι) (ψ : PlaneHk Set.univ 1 (h i))
@@ -381,26 +381,26 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeCoupledFluxTerm_raw_value_ae (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
     (w : PlaneHk Set.univ (K i' + 1) (h i')) :
     planeHkValueOperator (E := PiLp 2 (fun _ : Fin 2 => h i)) (K i)
       (planeCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC w) =ᵐ[volume] fun x =>
-      A t x (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
-        w.toFunction.jet ⟨⟨d.1 - 1, by
+      A t x (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+        w.toFunction.jet ⟨⟨d.val - 1, by
           have hh := admissibleOrders_reserve K D i i' d; omega⟩, word⟩ x)) := by
-  let Q := planePositiveDerivativeTensor (d.1 - 1) (admissibleOrders_reserve K D i i' d).1
+  let Q := planePositiveDerivativeTensor (d.val - 1) (admissibleOrders_reserve K D i i' d).1
     (admissibleOrders_reserve K D i i' d).2 w
   have hp := planeMultiplyIntervalCoefficient_value ρ hρ (K i) a b A hA t ht hC Q
-  have hq := planePositiveDerivativeTensor_value_ae (d.1 - 1)
+  have hq := planePositiveDerivativeTensor_value_ae (d.val - 1)
     (admissibleOrders_reserve K D i i' d).1 (admissibleOrders_reserve K D i i' d).2 w
   simp only [Measure.restrict_univ] at hq
   have hval := univToPlane_ae (Q.val (valueIndex2 (K i)))
   have ho := planeCoefficientOperator_ae (A t) hC.continuous ENNReal.toReal_nonneg
     (sourceCoefficient_norm_le ρ hρ (K i) a b A hA t ht)
-    (planeHkValueOperator (E := PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) (K i) Q)
+    (planeHkValueOperator (E := PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) (K i) Q)
   filter_upwards [hq, hval, ho] with x hx hv ho
   change planeHkValueOperator (K i) (planeMultiplyIntervalCoefficient ρ hρ (K i) a b A hA t ht hC
     Q) x = _
@@ -428,7 +428,7 @@ variable {ι : Type*} {h : ι → Type*}
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeCoupledFluxTerm_band_value (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
@@ -436,11 +436,11 @@ theorem planeCoupledFluxTerm_band_value (ρ : ℝ) (hρ : 0 < ρ) (K : ι → �
     (N : ℕ) (u : Lp (h i') 2 (volume : Measure (Vec 2)))
  :
     planeCoefficientOperator (A t) hC.continuous hM hb
-      (bandTensorOperator (E := h i') N (d.1 - 1) u) =
+      (bandTensorOperator (E := h i') N (d.val - 1) u) =
       planeHkValueOperator (E := PiLp 2 (fun _ : Fin 2 => h i)) (K i)
         (planeCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC (hilbertBandHk N (K i' + 1) u)) := by
   have hp := planeCoefficientOperator_eq_productValue
-    (planePositiveDerivativeTensor (d.1 - 1) (admissibleOrders_reserve K D i i' d).1
+    (planePositiveDerivativeTensor (d.val - 1) (admissibleOrders_reserve K D i i' d).1
       (admissibleOrders_reserve K D i i' d).2 (hilbertBandHk N (K i' + 1) u))
     (A t) hC
     (fun l x => coefficientOrderSup_derivative_bound ρ hρ (K i) a b A hA l.val
@@ -549,15 +549,15 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeRawCouplingFlux_memLp (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b t : ℝ) (ht : t ∈ Set.Icc a b)
     (A : ∀ i j, ∀ d : admissibleOrders K D i j, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (hC : ∀ i j d, ContDiff ℝ (K i : ℕ) (A i j d t))
     (w : ∀ i, PlaneHk Set.univ (K i + 1) (h i)) (i : ι) :
     MemLp (planeRawCouplingFlux K D t A w i) 2 volume := by
   classical
   have hp (j : ι) (d : admissibleOrders K D i j) :
-      MemLp (fun x => A i j d t x (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
-        (w j).toFunction.jet ⟨⟨d.1 - 1, by
+      MemLp (fun x => A i j d t x (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+        (w j).toFunction.jet ⟨⟨d.val - 1, by
           have hd := admissibleOrders_reserve K D i j d; omega⟩, word⟩ x))) 2 volume := by
     exact MemLp.ae_eq
       (planeCoupledFluxTerm_raw_value_ae ρ hρ K D a b i j d (A i j d) (hA i j d) t ht (hC i j d) (w
@@ -636,7 +636,7 @@ theorem planeRawSpatialRhs_integrable (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ)
     (v : ℝ → Vec 2 → Vec 2) (hv : Continuous (v t))
     (V : ℝ) (hbv : ∀ x, ‖v t x‖ ≤ V)
     (A : ∀ i j, ∀ d : admissibleOrders K D i j, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (hC : ∀ i j d, ContDiff ℝ (K i : ℕ) (A i j d t))
     (F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -900,7 +900,7 @@ theorem sourceProjectedOperator_carrier_row (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i j : ι) (d : admissibleOrders K D i j), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (hC : ∀ i j d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d s))
@@ -1020,7 +1020,7 @@ variable {ι : Type*} {h : ι → Type*}
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem projectedCoupling_factorialPairing (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
@@ -1030,7 +1030,7 @@ theorem projectedCoupling_factorialPairing (ρ : ℝ) (hρ : 0 < ρ) (K : ι →
     factorialPairing ρ
       (hilbertBandHk N (K i) (bandDivergenceOperator (E := h i) N
         (planeCoefficientOperator (A t) hC.continuous hM hb
-          (bandTensorOperator (E := h i') N (d.1 - 1) u)))).val
+          (bandTensorOperator (E := h i') N (d.val - 1) u)))).val
       (hilbertBandHk N (K i) ui).val =
     -factorialPairing ρ
       (planeCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC

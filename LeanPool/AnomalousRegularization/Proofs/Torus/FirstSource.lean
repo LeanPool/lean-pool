@@ -290,7 +290,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, NormedSp
 
 /-- **The edges of a path family at base-shifted contexts.** -/
 theorem pathEdges_shiftBase (hsh : G.IsShiftInvariant) {h : ℕ} (π : StagePath G h)
-    (p : OddSlot) (c c' : StageCtx D b j₀ G.level p) (n : Fin 2 → ℤ) (hc : c'.1 = c.1.shiftBase n) :
+    (p : OddSlot) (c c' : StageCtx D b j₀ G.level p) (n : Fin 2 → ℤ) (hc : c'.val
+      = c.val.shiftBase n) :
     pathEdges G π p c' = pathEdges G π p c := by
   funext v u d
   unfold pathEdges
@@ -302,7 +303,7 @@ theorem pathEdges_shiftBase (hsh : G.IsShiftInvariant) {h : ℕ} (π : StagePath
 
 /-- **The direct parts at base-shifted contexts.** -/
 theorem directFlux_shiftBase (hsh : G.IsShiftInvariant) (p : OddSlot)
-    (c c' : StageCtx D b j₀ G.level p) (n : Fin 2 → ℤ) (hc : c'.1 = c.1.shiftBase n)
+    (c c' : StageCtx D b j₀ G.level p) (n : Fin 2 → ℤ) (hc : c'.val = c.val.shiftBase n)
     {v u : CompIn G.comps} (γ : G.fam.Γ v u) (ords : Finset ℕ) (t : ℝ) :
     directFlux G p c' γ ords t = directFlux G p c γ ords t := by
   funext f y

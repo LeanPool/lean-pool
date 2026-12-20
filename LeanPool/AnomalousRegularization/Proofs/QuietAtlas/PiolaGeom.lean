@@ -255,7 +255,7 @@ theorem nativeChain_recenter (i : ℕ) (p : ℤ) (h : Vec 2) :
     (nativeChain i p).recenter D h = ⟨i - 1, [p], 0 + h, []⟩ := rfl
 
 theorem isAdmissibleChain_nativeChain_recenter {i : ℕ} (hi : 1 ≤ i) (hj : j₀ ≤ i) (p : OddSlot)
-    (h : Vec 2) : IsAdmissibleChain D b j₀ i p.1 ((nativeChain i p.1).recenter D h) := by
+    (h : Vec 2) : IsAdmissibleChain D b j₀ i p.val ((nativeChain i p.val).recenter D h) := by
   rw [nativeChain_recenter]
   refine ⟨?_, ?_, rfl, rfl, ?_, ?_, ?_⟩
   · change i - 1 + 0 + 1 = i
@@ -264,7 +264,7 @@ theorem isAdmissibleChain_nativeChain_recenter {i : ℕ} (hi : 1 ≤ i) (hj : j�
     omega
   · intro x hx
     rw [List.mem_singleton.mp hx]
-    exact p.2
+    exact p.property
   · intro n hn
     exact absurd hn (by simp)
   · intro n hn
@@ -332,8 +332,8 @@ theorem quietReanchors_of_finerHistory (hb : 0 < b) (hΛ : 1 ≤ D.Λ) (hζ : Is
   have hslotq : chq.slot = q.1 := haq.2.2.2.1
   have hzr : ∀ (c : OddSlot) u r, u ∈ availInterval D Mtop (G.level + 1) k →
       r ∈ availInterval D Mtop (G.level + 1) k →
-      ∀ θ, D.relDisp G.level c.1 u r θ = 0 :=
-    fun c u r hu hr θ => relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt c.2 hu hr θ
+      ∀ θ, D.relDisp G.level c.val u r θ = 0 :=
+    fun c u r hu hr θ => relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt c.property hu hr θ
   have hsk : D.slotAnchor (G.level + 1) k ∈ availInterval D Mtop (G.level + 1) k :=
     slotAnchor_mem_availInterval D Mtop (G.level + 1) k
   have htk : t ∈ availInterval D Mtop (G.level + 1) k := mem_availInterval_of_ocCutoff D hΛ hkt

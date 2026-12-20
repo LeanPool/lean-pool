@@ -224,16 +224,16 @@ theorem preparationReferenceCellSourceCoefficient_zero_of_rank
     (hr : ¬ sourceDepthRank F H u < sourceDepthRank F H v) :
     preparationReferenceCellSourceCoefficient F hφ s ν e E actual K yc v u d = 0 := by
   have hz := physicalCoefficient_zero_of_no_edge (referenceChartedFamily F hφ s)
-    ν e E actual v u d.1 (fun hed => hr (sourceDepthRank_edge_lt hdepth hed))
+    ν e E actual v u d.val (fun hed => hr (sourceDepthRank_edge_lt hdepth hed))
   funext t z
   unfold preparationReferenceCellSourceCoefficient edgeCoefficient
   rw [hz]
   simp only [Pi.zero_apply]
-  change ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹) •
-    (0 : PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+  change ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹) •
+    (0 : PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h v)) = 0
-  exact smul_zero (A := PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
-    PiLp 2 (fun _ : Fin 2 => h v)) ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹)
+  exact smul_zero (A := PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
+    PiLp 2 (fun _ : Fin 2 => h v)) ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹)
 
 end AVRegularity.CycleJointProofs
 end
@@ -403,16 +403,16 @@ theorem preparationReferenceCellSourceCoefficient_zero_of_no_edge
     (v u : ι) (d : admissibleOrders K D v u) (hΓ : ¬ Nonempty (F.Γ v u)) :
     preparationReferenceCellSourceCoefficient F hφ s ν e E actual K yc v u d = 0 := by
   have hz := physicalCoefficient_zero_of_no_edge (referenceChartedFamily F hφ s)
-    ν e E actual v u d.1 hΓ
+    ν e E actual v u d.val hΓ
   funext t z
   unfold preparationReferenceCellSourceCoefficient edgeCoefficient
   rw [hz]
   simp only [Pi.zero_apply]
-  change ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹) •
-    (0 : PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+  change ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹) •
+    (0 : PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h v)) = 0
-  exact smul_zero (A := PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
-    PiLp 2 (fun _ : Fin 2 => h v)) ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹)
+  exact smul_zero (A := PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
+    PiLp 2 (fun _ : Fin 2 => h v)) ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹)
 end
 
 /-! Exact reference cell scaling preserves the original mass-weighted source Schur matrix. -/
@@ -438,7 +438,7 @@ theorem preparationReferenceCellSourceCoefficient_schurMatrix
   rw [preparationReferenceCellSourceCoefficient_seminorm_price F hφ s ν e E a b ρ hν he hρ.le]
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity), one_mul]
   congr 1
-  exact cell_source_schur_price ν e ρ _ hν.ne' he.ne' hρ.ne' d.1
+  exact cell_source_schur_price ν e ρ _ hν.ne' he.ne' hρ.ne' d.val
     (Finset.mem_Icc.mp (Finset.mem_filter.mp d.property).1).1
 end
 
@@ -669,7 +669,7 @@ theorem inactiveTimeZeroFamily_natural_time_remainder_uniform_jet_budget
       funext x
       simp only [naturalSlowRemainderTimeCoefficient, ite_eq_right ht]
     rw [heq]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, mul_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero, mul_zero]
     apply mul_nonneg
     · have hM := molecularRealPrice_nonneg ν ρ hν.le hρ.le (K v) (d - 2)
         (pointwiseMolecularJet ρ e (K v) (Ks + 1)
@@ -815,7 +815,7 @@ theorem inactiveTimeZeroFamily_natural_time_remainder_bounded_price_jet_budget
       funext x
       simp only [naturalSlowRemainderTimeCoefficient, ite_eq_right ht]
     rw [heq]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, mul_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero, mul_zero]
     apply mul_nonneg
     · have hCR := centeredSlowRemainderBoundedJetPrice_nonneg Ks Kmax
       have hM := molecularRealPrice_nonneg ν ρ hν.le hρ.le (K v) (d - 2)

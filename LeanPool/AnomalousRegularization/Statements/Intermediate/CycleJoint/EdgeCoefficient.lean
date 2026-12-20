@@ -29,8 +29,8 @@ def edgeCoefficient {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (
     [∀ i, NormedSpace ℝ (h i)] {D : ℕ} {P : Type*} {Ctx : P → Type*}
     (F : ChartedFamily ι h D P Ctx) (ν e E : ℝ) (actual : ∀ p, Ctx p) (K : ι → ℕ)
     (i i' : ι) (d : admissibleOrders K D i i') :
-    ℝ → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+    ℝ → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h i)) :=
-  physicalCoefficient F ν e E actual i i' d.1
+  physicalCoefficient F ν e E actual i i' d.val
 
 end AVRegularity

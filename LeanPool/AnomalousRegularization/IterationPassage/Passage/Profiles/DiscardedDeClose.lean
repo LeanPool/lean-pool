@@ -54,7 +54,7 @@ theorem disc_profile_two {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (law : B
 
 /-- The covariance correction at a time, pointwise. -/
 theorem disc_field_sub {S : Finset Comp} (D : OCData) (m p : ℕ) (φ₀ : Vec 2 → ℝ) (Sr : KernelSpec)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.1.root) (t : ℝ) :
+    (aY : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.val.root) (t : ℝ) :
     (fieldCov D m p (aY - fieldKernel φ₀ Sr aY) - (aY - fieldKernel φ₀ Sr aY)) t =
       fun x => covPolyP (covPrimitive D m t) p (fun y => aY t y - fieldKernel φ₀ Sr aY t y) x -
           (aY t x - fieldKernel φ₀ Sr aY t x) := by
@@ -63,7 +63,7 @@ theorem disc_field_sub {S : Finset Comp} (D : OCData) (m p : ℕ) (φ₀ : Vec 2
 
 /-- `fieldReadout` at a time depends on the field at that time only. -/
 theorem disc_readout_congr {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ)
-    (a a' : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.1.root) (t : ℝ) (h : a t = a' t) :
+    (a a' : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.val.root) (t : ℝ) (h : a t = a' t) :
     fieldReadout (S := S) m E η₀ a t = fieldReadout (S := S) m E η₀ a' t := by
   unfold fieldReadout
   funext x v

@@ -57,7 +57,7 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 
 /-- The gradient realization at the higher input order, with its inverse-diffusivity price. -/
 def CovTruncMeanGradientAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  HasFluxBound (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+  HasFluxBound (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
     (covTruncMeanInputOrder A kc) (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1))
     (c.D.termRho cr M) (c.Gw.mass c.lawW)
     (fun v t y => toFluxL (gradE (fun z => x.aZ t z v) y))
@@ -65,21 +65,21 @@ def CovTruncMeanGradientAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
 
 /-- The classical flux selected by the diagonal/positive split. -/
 def covTruncMeanTarget (diagonal : Bool) (x : TermResAux c) (v : CompIn c.Gw.comps)
-    (t : ℝ) (y : Vec 2) : PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root) :=
+    (t : ℝ) (y : Vec 2) : PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root) :=
   toFluxL (if diagonal then
     gDiagTerm (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.pT c.CcT x.aZ v t y else
     gMeanTerm (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.pT A.dW c.CcT x.aZ v t y)
 
 /-- Exact, measurable action with price C B on the finite family of input gradient carriers. -/
 def CovTruncMeanOperatorAt (diagonal : Bool) (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  Nonempty (CovTruncFluxOperator (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+  Nonempty (CovTruncFluxOperator (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
     (covTruncMeanInputOrder A kc) (kc + 4 * A.pT) (Set.Icc c.tp (c.a + A.T₀))
     (c.D.termRho cr M) (c.Gw.mass c.lawW) (C * c.D.κ (M - 1))
     (fun v t y => toFluxL (gradE (fun z => x.aZ t z v) y))
     (covTruncMeanTarget c diagonal x))
 /-- The selected flux bound at its output order. -/
 def CovTruncMeanBoundAt (diagonal : Bool) (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  HasFluxBound (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root) (kc + 4 * A.pT)
+  HasFluxBound (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root) (kc + 4 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M)
     (c.Gw.mass c.lawW) (covTruncMeanTarget c diagonal x) (C * c.normF)
 end Context
@@ -682,7 +682,7 @@ theorem fdFilt_hasFluxBound [∀ j, Nontrivial (h j)] (P : FDData ι h Γ)
       massGradNormSq (E := h) (K := fun _ => K) P.ρ π (fun j => (V j s).val)) ≤ E) :
     HasFluxBound P.k (Set.Icc P.t₀ P.t₁) ν P.ρ π
       (fun i t x => ∑ j, ∑ α, if p i j α then ∑ d : ↥(Finset.Icc 2 P.D),
-        P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           orderedDerivative word
             (fun y => a j t y - (P.Kern i j α).applyClassical P.φ₀ t (a j t) y) x) else 0)
       (P.q ^ P.L * P.Mconst c * θ * E) := by
@@ -781,18 +781,18 @@ theorem kernelOf_const (P : ProvParams) (κw κf : KernelSpec) (G : GenStage D h
 open scoped Classical in
 /-- The classical representative `a_Z` of the sources, extended by zero to all components of
 the extended stage. -/
-def extAZ (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
-    ∀ j : CompIn G'.comps, ℝ → Vec 2 → hr j.1.root :=
-  fun j t y => if hj : j.1 ∈ G.comps then aZ t y ⟨j.1, hj⟩ else 0
+def extAZ (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
+    ∀ j : CompIn G'.comps, ℝ → Vec 2 → hr j.val.root :=
+  fun j t y => if hj : j.val ∈ G.comps then aZ t y ⟨j.val, hj⟩ else 0
 
 open scoped Classical in
 /-- The defect flux of the edges in `p` with the kernel `κ` on the representative `a`. -/
 def filtFlux (G' : GenStage D hr Dm b j₀) (φ₀ : Vec 2 → ℝ) (κ : KernelSpec)
     (p : ∀ v u : CompIn G'.comps, G'.fam.Γ v u → Prop)
     (a : ∀ j : CompIn G'.comps, ℝ → Vec 2 → hr j.1.root) (i : CompIn G'.comps) (t : ℝ)
-    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr i.1.root) :=
+    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr i.val.root) :=
   ∑ j, ∑ α, if p i j α then ∑ d : ↥(Finset.Icc 2 Dm),
-    G'.physCoeff i j α d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    G'.physCoeff i j α d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       orderedDerivative word (fun y => a j t y - κ.applyClassical φ₀ t (a j t) y) x) else 0
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)]
@@ -800,7 +800,7 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)]
 open scoped Classical in
 /-- **The root flux defect is the sum of the seed-kernel and the fresh-kernel defect fluxes.** -/
 theorem rootFluxDefect_eq_add (P : ProvParams) (κw κf : KernelSpec) (φ₀ : Vec 2 → ℝ)
-    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (v' : CompIn G'.comps) (t : ℝ) (x : Vec 2) :
     rootFluxDefect P (fun _ => κw) (fun _ => κf) φ₀ G G' aZ v' t x =
       filtFlux G' φ₀ κw (fun v u γ => u.1 ∈ G.comps ∧ IsSeedKernel P G' v u γ) (extAZ G G' aZ)
@@ -857,16 +857,16 @@ open scoped Classical in
 /-- The regularity of the coefficients of an extended stage on the window, at the order `k`. -/
 def CoeffReg (G' : GenStage D hr Dm b j₀) (t₀ t₁ ρ : ℝ) (k : ℕ) : Prop :=
   ∀ (i j : CompIn G'.comps) (α : G'.fam.Γ i j) (d : ↥(Finset.Icc 2 Dm)),
-    (Measurable fun p : Set.Icc t₀ t₁ × Vec 2 => G'.physCoeff i j α d.1 p.1 p.2) ∧
-    (∀ t ∈ Set.Icc t₀ t₁, ContDiff ℝ (k : ℕ) (G'.physCoeff i j α d.1 t)) ∧
-    (∀ t ∈ Set.Icc t₀ t₁, AVenhance.IsZ2Periodic (G'.physCoeff i j α d.1 t)) ∧
-    coefficientSeminorm ρ k t₀ t₁ (G'.physCoeff i j α d.1) ≠ ⊤
+    (Measurable fun p : Set.Icc t₀ t₁ × Vec 2 => G'.physCoeff i j α d.val p.1 p.2) ∧
+    (∀ t ∈ Set.Icc t₀ t₁, ContDiff ℝ (k : ℕ) (G'.physCoeff i j α d.val t)) ∧
+    (∀ t ∈ Set.Icc t₀ t₁, AVenhance.IsZ2Periodic (G'.physCoeff i j α d.val t)) ∧
+    coefficientSeminorm ρ k t₀ t₁ (G'.physCoeff i j α d.val) ≠ ⊤
 
 open scoped Classical in
 /-- The coefficients of the edges in `p` (the others set to zero). -/
 def filtCoeff (G' : GenStage D hr Dm b j₀) (p : ∀ v u : CompIn G'.comps, G'.fam.Γ v u → Prop)
     (i j : CompIn G'.comps) (α : G'.fam.Γ i j) (d : ↥(Finset.Icc 2 Dm)) :=
-  if p i j α then G'.physCoeff i j α d.1 else 0
+  if p i j α then G'.physCoeff i j α d.val else 0
 
 open scoped Classical in
 /-- The defect data with a constant kernel `κ` and the coefficients of the extended stage. -/
@@ -940,7 +940,7 @@ theorem rootFlux_hasFluxBound [∀ r, Nontrivial (hr r)] (P : ProvParams) (φ₀
     (hm : ∫ z, φ₀ z = 1) (hs : Function.support φ₀ ⊆ closedEuclideanUnitBall)
     (κw κf : KernelSpec) (Lw Lf : ℕ) (haw : κw.IsAdmissible 2 Lw) (haf : κf.IsAdmissible 2 Lf)
     (hwposw : 0 < κw.width) (hwposf : 0 < κf.width)
-    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (t₀ t₁ ρ ν : ℝ) (hρ : 0 < ρ) (hwlew : κw.width ≤ ρ) (hwlef : κf.width ≤ ρ) (hν : 0 < ν)
     (ht01 : t₀ ≤ t₁) (k : ℕ) (hD : 2 ≤ Dm) (π : CompIn G'.comps → ℝ) (hπ : ∀ i, 0 < π i)
     (hreg : CoeffReg G' t₀ t₁ ρ k) (θw θf : ℝ) (hθw : 0 ≤ θw) (hθf : 0 ≤ θf)

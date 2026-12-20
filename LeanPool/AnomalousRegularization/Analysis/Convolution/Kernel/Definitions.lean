@@ -29,7 +29,7 @@ theorem integral_comp_continuousLinearEquiv {F : Type*} [NormedAddCommGroup F]
     ∫ z, f (R z) = |LinearMap.det R.toLinearEquiv.toLinearMap|⁻¹ • ∫ y, f y := by
   have hm : Measure.map R (volume : Measure (Vec 2)) =
       ENNReal.ofReal |LinearMap.det R.toLinearEquiv.toLinearMap|⁻¹ • volume := by
-    simpa only [abs_inv, LinearEquiv.coe_coe, ContinuousLinearEquiv.coe_toLinearEquiv] using
+    simpa only [abs_inv, LinearEquiv.coe_toLinearMap, ContinuousLinearEquiv.coe_toLinearEquiv] using
       Measure.map_linearMap_addHaar_eq_smul_addHaar
       (volume : Measure (Vec 2)) (f := R.toLinearEquiv.toLinearMap)
         R.toLinearEquiv.isUnit_det'.ne_zero

@@ -418,7 +418,7 @@ theorem seamAllocation_family (hcongr : PlaneChainMetricCongrStatement.{u, v})
   have hdM : ∀ (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ) (X₀ : Vec 2) (δ θ : ℝ)
       (b : ι → ι → ℝ) x y (o : Finset.Icc 2 D),
       (blockMetricLetter (D := D) (h := h) G X₀ δ Ks θ b).edge x y o ≠ [] →
-        (fun _ => 0 : ι → ℕ) x + o.1 ≤ (fun _ => 0 : ι → ℕ) y + 2 :=
+        (fun _ => 0 : ι → ℕ) x + o.val ≤ (fun _ => 0 : ι → ℕ) y + 2 :=
     fun G X₀ δ θ b => blockMetricLetter_slotZero G X₀ δ Ks θ b
   obtain ⟨Mc0, hMc0, hsm0, hmod0, herr0⟩ := seamAllocation_assemble (hp.slotZero hedge) hΛ hchart
     hζ hχs hχsupp Υ Kpf CMf CNf hCMf hCNf hCθ0 (seamWindowPrice_nonneg hΛ hS0) hCM hCN Npatch
@@ -677,10 +677,10 @@ theorem patchSmoothModel_of_isEmpty {ι : Type*} [Fintype ι] [IsEmpty ι] {h : 
     (n : ℕ) (π : ι → ℝ) (K : ι → ℕ) (ν tS tp ρs ρold R : ℝ) (N : ℕ) (hN : 0 < N)
     (j : Fin 2 → Fin N) (y : Vec 2) (b : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (A0 : ∀ (i i' : ι) (d : admissibleOrders (fun _ => 0) D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))) (edgeFree : Prop) :
     PatchSmoothModel hζ Mout Mb D C c ε n π K ν tS tp ρs ρold R N hN j y b A A0 edgeFree :=
   ⟨0, fun _ => by simp only [Finset.univ_eq_empty, LinearMap.zero_apply, Pi.zero_apply,

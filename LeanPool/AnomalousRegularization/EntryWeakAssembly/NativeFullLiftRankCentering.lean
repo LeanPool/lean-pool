@@ -875,15 +875,15 @@ variable {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ}
 /-- The slow-offset law follows from the exact recentering formula of any actual weak passage. -/
 theorem weakPassage_slowOffset (P : ProvParams) (Mn : WeakMenu) (rW : ℝ) (Din : ℕ)
     (hp : IsWeakPassage D P Mn rW Din G G') (hε : D.eps (G'.level - 1) ≠ 0) :
-    ∀ (p : OddSlot) (c c' : StageCtx D bw j₀ G'.level p) (n : Fin 2 → ℤ), c.1.children = [] →
-    c'.1 = c.1.shiftBase n → ∀ v u (γ : G'.fam.Γ v u) d (I : DerivativeWord2 (d - 1)) t X z,
+    ∀ (p : OddSlot) (c c' : StageCtx D bw j₀ G'.level p) (n : Fin 2 → ℤ), c.val.children = [] →
+    c'.val = c.val.shiftBase n → ∀ v u (γ : G'.fam.Γ v u) d (I : DerivativeWord2 (d - 1)) t X z,
       G'.fam.flux p c v u γ d I t (X + (D.eps (G'.level - 1))⁻¹ • AVenhance.latticeShift n) z =
         G'.fam.flux p c' v u γ d I t X z := by
   intro p c c' n h0 hc v u γ d I t X z
-  have hrec : c.1.recenter D (D.eps (G'.level - 1) •
+  have hrec : c.val.recenter D (D.eps (G'.level - 1) •
       (X + (D.eps (G'.level - 1))⁻¹ • AVenhance.latticeShift n)) =
-      c'.1.recenter D (D.eps (G'.level - 1) • X) := by
-    rw [smul_add, smul_inv_smul₀ hε, hc, RealChain.recenter_add_shiftBase D c.1 h0]
+      c'.val.recenter D (D.eps (G'.level - 1) • X) := by
+    rw [smul_add, smul_inv_smul₀ hε, hc, RealChain.recenter_add_shiftBase D c.val h0]
   by_cases hd : 2 ≤ d
   · obtain ⟨-, -, -, -, -, e, idx, Cc, Cc0, -, -, -, hall⟩ := hp
     rw [(hall v u γ).2.2 p c d I t _ z hd, (hall v u γ).2.2 p c' d I t X z hd, hrec]

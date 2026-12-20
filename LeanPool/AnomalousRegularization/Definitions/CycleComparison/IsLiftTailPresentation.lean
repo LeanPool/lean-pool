@@ -443,7 +443,7 @@ the orders by `D`; tightness says that `D = 2` or some edge has order exactly `D
 /-- `D = 2`, or some edge list of order exactly `D` is nonempty. -/
 def IsTightOrder {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
     [∀ i, NormedSpace ℝ (h i)] {D : ℕ} (edge : ConstituentEdges D h) : Prop :=
-  D = 2 ∨ ∃ v u, ∃ d : Finset.Icc 2 D, d.1 = D ∧ edge v u d ≠ []
+  D = 2 ∨ ∃ v u, ∃ d : Finset.Icc 2 D, d.val = D ∧ edge v u d ≠ []
 
 end AVRegularity
 end

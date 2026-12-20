@@ -322,7 +322,7 @@ theorem edgeCoefficient_spatial_smooth
     (actual : ∀ p, Ctx p) (K : ι → ℕ) (v u : ι) (d : admissibleOrders K D v u)
     (t : ℝ) (ht : t ∈ Set.Icc tS tZ) :
     ContDiff ℝ (n v : ℕ) (edgeCoefficient F ν e E actual K v u d t) :=
-  physicalCoefficient_spatial_smooth F hc ν e E n hs actual v u d.1 t ht
+  physicalCoefficient_spatial_smooth F hc ν e E n hs actual v u d.val t ht
 
 end AVRegularity.CycleJointProofs
 end
@@ -484,7 +484,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeHomogeneous_image_integral_atom_equation (K : ι → ℕ) (D : ℕ) (ν a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2) (hvp : ∀ s, AVenhance.IsZ2Periodic (v s))
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hAp : ∀ i i' d s, AVenhance.IsZ2Periodic (A i i' d s))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
@@ -712,7 +712,7 @@ theorem planeWeakSolution_total_flux_time_ae_congr {ν a b : ℝ}
     (ρ : ℝ) (hρ : 0 < ρ)
     {v : ℝ → Vec 2 → Vec 2} {D : ℕ} {K : ι → ℕ}
     {A A' : ∀ i j, (o : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (o.1 - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i)}
+      PiLp 2 (fun _ : DerivativeWord2 (o.val - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i)}
     {f : ∀ i, PlaneHk Set.univ (K i) (h i)}
     {F F' : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))}
     {g u : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i)}
@@ -886,7 +886,7 @@ theorem torusHomogeneous_directional_pairings_integrable (K : ι → ℕ) (D : �
     (v : ℝ → Vec 2 → Vec 2) (hv : Continuous (v s)) (hvp : AVenhance.IsZ2Periodic (v s))
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ x, ‖v s x‖ ≤ V)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)) (i : ι)
     (hc : ∀ i' d, Continuous (A i i' d s))
     (M : ∀ i', admissibleOrders K D i i' → ℝ)

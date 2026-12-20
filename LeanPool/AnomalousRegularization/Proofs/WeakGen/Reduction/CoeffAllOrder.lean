@@ -338,7 +338,7 @@ theorem triangular_coupled_exists_from {ν ρ a b : ℝ} {v : ℝ → Vec 2 → 
     (hd : TorusDriftData ν ρ a b v Kmax) (hab : a ≤ b) (hρ : 0 < ρ) (hν : 0 < ν)
     {D : ℕ} (hD : 2 ≤ D) (K : ι → ℕ) (hK : ∀ i, K i ≤ Kmax)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hA_meas : ∀ i i' d, Measurable fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2)
     (hA_smooth : ∀ i i' d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -446,21 +446,21 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- The kernel flux of the truncated lifts equals the coupled flux, almost everywhere in space at
 every time. -/
 theorem kernel_of_coupled_flux_ae (hD : D' ≤ D) (hlift : ∀ j, k + D - 1 ≤ K j + 1)
-    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.1 s x)
+    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.val s x)
     (hP : ∀ i j α n, n ∈ Finset.Icc 2 D → n ∉ admissibleOrders K D' i j →
       ∀ s x, P i j α n s x = 0)
     (w : ∀ i, ℝ → TorusHk (K i + 1) (h i)) (i : ι) (r : ℝ) :
     ∀ᵐ x ∂(volume.restrict AVenhance.unitCube),
       (∑ j : ι, ∑ d : admissibleOrders K D' i j,
-        A i j d r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          (w j r).toFunction.jet ⟨⟨d.1 - 1, by
-            have h := Finset.mem_filter.1 d.2
+        A i j d r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          (w j r).toFunction.jet ⟨⟨d.val - 1, by
+            have h := Finset.mem_filter.1 d.property
             have := Finset.mem_Icc.1 h.1
             omega⟩, word⟩ x)) =
       ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-        P i j α d.1 r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          (truncateTorusHk (hlift j) (w j r)).toFunction.jet ⟨⟨d.1 - 1, by
-            have := Finset.mem_Icc.1 d.2
+        P i j α d.val r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          (truncateTorusHk (hlift j) (w j r)).toFunction.jet ⟨⟨d.val - 1, by
+            have := Finset.mem_Icc.1 d.property
             omega⟩, word⟩ x) := by
   have hjet : ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), ∀ j (n : ℕ)
       (h₁ : n < k + D - 1 + 1) (h₂ : n < K j + 1 + 1) (word : DerivativeWord2 n),
@@ -476,9 +476,9 @@ theorem kernel_of_coupled_flux_ae (hD : D' ≤ D) (hlift : ∀ j, k + D - 1 ≤ 
     (fun n => P i j α n r x) (fun n hn hna => hP i j α n hn hna r x)
     (fun a => (truncateTorusHk (hlift j) (w j r)).toFunction.jet a x)
     (fun a => (w j r).toFunction.jet a x) (hx j)
-    (fun d => by have := Finset.mem_Icc.1 d.2; omega)
+    (fun d => by have := Finset.mem_Icc.1 d.property; omega)
     (fun d => by
-      have h := Finset.mem_filter.1 d.2
+      have h := Finset.mem_filter.1 d.property
       have := Finset.mem_Icc.1 h.1
       omega)).symm
 
@@ -767,7 +767,7 @@ theorem coupledRowData_recursion (Rd : TorusCoefficientData (h := h) r K D a b A
     (hβ : ∀ i j, 0 ≤ β i j) (hS : ∀ i, ∑ j, β i j ≤ S)
     (hc : ∀ i j, ∑ d : admissibleOrders K D i j,
       (coefficientSeminorm r (K i) a b (A i j d)).toReal *
-        derivativeReserveFactor r (K i) (d.1 - 2) ≤ ν * C * Real.sqrt (π i / π j) * β i j)
+        derivativeReserveFactor r (K i) (d.val - 2) ≤ ν * C * Real.sqrt (π i / π j) * β i j)
     (i : ι) :
     rowDataBound ν r a b f (rowForcingFlux Rd F w) g i ≤
       (2 * factorialNormSq r (f i).val + 16 / ν * (∫ s in Set.Icc a b, factorialNormSq r (F i
@@ -779,7 +779,7 @@ theorem coupledRowData_recursion (Rd : TorusCoefficientData (h := h) r K D a b A
   set μ := volume.restrict (Set.Icc a b) with hμ
   set cc : ι → ℝ := fun j => ∑ d : admissibleOrders K D i j,
     (coefficientSeminorm r (K i) a b (A i j d)).toReal *
-      derivativeReserveFactor r (K i) (d.1 - 2) with hcc
+      derivativeReserveFactor r (K i) (d.val - 2) with hcc
   have hcc0 : ∀ j, 0 ≤ cc j := fun j => Finset.sum_nonneg fun d _ => by
     unfold derivativeReserveFactor
     have := Rd.radius_pos

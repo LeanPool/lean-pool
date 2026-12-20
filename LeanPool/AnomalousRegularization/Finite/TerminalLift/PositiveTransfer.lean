@@ -36,10 +36,10 @@ theorem terminal_positive_pulse_word_bound {B : WeakParentBase}
     {R : TerminalPositiveRequest B} {C : TerminalPositiveConstants}
     {P : WeakPositiveParameters R.N R.H R.order}
     (V : TerminalPositiveChartCase (R := R) (C := C) P) (slot : OddSlot)
-    (hcut : ocCutoff V.A.D.α V.A.D.q V.A.D.Λ V.A.M slot.1 V.t ≠ 0)
+    (hcut : ocCutoff V.A.D.α V.A.D.q V.A.D.Λ V.A.M slot.val V.t ≠ 0)
     {r : ℕ} (hr : r ≤ R.order) (β : DerivativeWord2 r) (x : Vec 2) :
     V.A.D.eps V.A.M ^ r * ‖orderedDerivative β
-      (fun X => toCompSpace (V.A.G.mass V.A.law) (terminalPositivePulse V slot.1 X)) x‖ ≤
+      (fun X => toCompSpace (V.A.G.mass V.A.law) (terminalPositivePulse V slot.val X)) x‖ ≤
       (weakPositiveChartWordPrice P R.order r * weakPositivePathCost P) *
         (ocDStar V.A.D.q V.A.D.Λ V.A.M (V.A.D.κ V.A.M) (V.A.D.κ (V.A.M - 1)) / V.A.radius) *
         ∑ α ∈ multiIndicesBetween 1 (R.order + R.N), V.A.radius ^ (α 0 + α 1) *
@@ -49,8 +49,8 @@ theorem terminal_positive_pulse_word_bound {B : WeakParentBase}
   let ρ := V.A.radius
   let ε := ocDStar V.A.D.q V.A.D.Λ V.A.M (V.A.D.κ V.A.M)
     (V.A.D.κ (V.A.M - 1)) / ρ
-  let Φ := fun X => V.A.D.flowOf (V.A.M - 1) V.t X (V.A.D.slotAnchor V.A.M slot.1)
-  let Ψ := fun X => V.A.D.flowOf (V.A.M - 1) (V.A.D.slotAnchor V.A.M slot.1) X V.t
+  let Φ := fun X => V.A.D.flowOf (V.A.M - 1) V.t X (V.A.D.slotAnchor V.A.M slot.val)
+  let Ψ := fun X => V.A.D.flowOf (V.A.M - 1) (V.A.D.slotAnchor V.A.M slot.val) X V.t
   let Dc := fun hh n => if n = 0 then 0 else A.coeff hh n
   let Mat := fun hh => weakPositiveMatrix A hh
   let ct := ∑ n ∈ Finset.range R.N,
@@ -70,20 +70,20 @@ theorem terminal_positive_pulse_word_bound {B : WeakParentBase}
     (by simpa only [ε, ocDStar, hkap, hprev, e, OCData.eps] using hε1)
   have hΦ : ContDiff ℝ (R.order + R.N : ℕ) Φ :=
     (CycleReference.streamFlow_spatial_smooth (V.A.D.hΦ (V.A.M - 1)) V.t
-      (V.A.D.slotAnchor V.A.M slot.1)).of_le (by simp)
+      (V.A.D.slotAnchor V.A.M slot.val)).of_le (by simp)
   have hΨ : ContDiff ℝ (r : ℕ) Ψ :=
     (CycleReference.streamFlow_spatial_smooth (V.A.D.hΦ (V.A.M - 1))
-      (V.A.D.slotAnchor V.A.M slot.1) V.t).of_le (by simp)
+      (V.A.D.slotAnchor V.A.M slot.val) V.t).of_le (by simp)
   have hJ := V.geometry.forward V.t slot hcut
   have hJΨ : ChartTransport.JetBound Ψ r P.chartC ρ := fun n hn hnr X =>
     V.geometry.backward V.t slot hcut n hn (hnr.trans (hr.trans (Nat.le_add_right _ _))) X
   have ht := terminal_positive_active_time V slot hcut
   have hid := weak_positive_support_identification R.N R.H R.order P V.A.D R.cap V.A.j₀
     R.bw V.A.M V.A.G (V.A.G.mass V.A.law) slot ρ A V.sX V.sZ
-    (V.coeff slot.1) (V.sequence slot)
+    (V.coeff slot.val) (V.sequence slot)
   have hg := weak_positive_graded_recurrence R.N R.H R.order P V.A.D R.cap V.A.j₀
     R.bw V.A.M V.A.G (V.A.G.mass V.A.law) slot ρ A
-  have hp : terminalPositivePulse V slot.1 = fun X =>
+  have hp : terminalPositivePulse V slot.val = fun X =>
       pulsePhysicalLift (V.A.D.cellScaleSq V.A.M) ρ e ε R.N R.H Dc
         (fun _ => Φ) (fun _ => Ψ) (fun _ => V.f) V.t X := by
     funext X
@@ -94,14 +94,14 @@ theorem terminal_positive_pulse_word_bound {B : WeakParentBase}
     · simpa only [positiveLiftCoefficients, Dc, hn0, ite_false] using
         hid.1 hh hhh n m α _ ht Y z v u
   have hd (hh : ℕ) (hhh : hh ≤ R.H) (n : ℕ) (hn1 : 1 ≤ n) (hn : n ≤ R.N) :
-      AmbientLiftCoefficientData (pulseParallel slot.1) (weakSlotLeft V.A.D V.A.M slot.1)
-        (weakSlotRight V.A.D V.A.M slot.1) A.setting.window
+      AmbientLiftCoefficientData (pulseParallel slot.val) (weakSlotLeft V.A.D V.A.M slot.val)
+        (weakSlotRight V.A.D V.A.M slot.val) A.setting.window
         (ρ / V.A.D.eps (V.A.M - 1)) n R.order R.order (Dc hh n) (Mat hh) := by
     simpa only [Dc, ite_eq_right (by omega : n ≠ 0)] using hg hh hhh n hn
   have hm (hh : ℕ) (hhh : hh ≤ R.H) (v u : CompIn V.A.G.comps) : 0 ≤ Mat hh v u :=
     (hg hh hhh 0 (Nat.zero_le R.N)).nonneg v u
   have hb (v : CompIn V.A.G.comps) : e ^ r *
-      ‖orderedDerivative β (fun X => terminalPositivePulse V slot.1 X v) x‖ ≤
+      ‖orderedDerivative β (fun X => terminalPositivePulse V slot.val X v) x‖ ≤
       (ε * ct) * ∑ u, (∑ hh ∈ Finset.range (R.H + 1), Mat hh v u) *
         ∑ j ∈ Finset.range (R.order + R.N + 1), if j = 0 then 0 else
           ρ ^ j * ‖iteratedFDeriv ℝ j (fun X => V.f X u) x‖ := by
@@ -109,13 +109,13 @@ theorem terminal_positive_pulse_word_bound {B : WeakParentBase}
     exact positive_pulse_fixed_matrix_word_bound_of_data Dc Mat hm hd
       (div_nonneg hρ.le A.setting.E_pos.le) A.setting.lam_le r hr hr V.f V.regular Φ hΦ
       P.chartC_ge hJ he le_rfl heρ Ψ hΨ hJΨ β x
-      (weak_chart_inverse V.A.D (V.A.M - 1) V.t (V.A.D.slotAnchor V.A.M slot.1) x)
+      (weak_chart_inverse V.A.D (V.A.M - 1) V.t (V.A.D.slotAnchor V.A.M slot.val) x)
       (V.A.D.cellScaleSq V.A.M) ε V.t hε hε1 ht
       (fun hh _ => by simp only [Dc, ite_eq_left rfl])
       (fun hh hhh n hn1 hn α Y z v u => by
         simpa only [Dc, ite_eq_right (by omega : n ≠ 0)] using
           hid.2 hh hhh n hn1 hn α _ ht Y z v u) v
-  have hreg : ContDiff ℝ (r : ℕ) (terminalPositivePulse V slot.1) :=
+  have hreg : ContDiff ℝ (r : ℕ) (terminalPositivePulse V slot.val) :=
     contDiff_pi.mpr fun v => ((terminal_positive_pulse_regular V slot hcut).1 v).of_le
       (by exact_mod_cast hr)
   have hpath := weak_positive_weighted_path_sums R.N R.H R.order P V.A.D R.cap V.A.j₀

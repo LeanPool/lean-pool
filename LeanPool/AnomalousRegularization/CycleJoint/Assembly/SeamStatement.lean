@@ -927,7 +927,7 @@ def CycleSeamStatement : Prop :=
         ∀ (κF : Fin (Np + 1) → ι → ℕ) (Kout : ι → ℕ) (_hKout : ∀ x, Kout x ≤ Kmax)
           (_hκFf : ∀ x, Kout x ≤ κF (Fin.last Np) x)
           (_hκF : ∀ (j : Fin Np) x y (o : Finset.Icc 2 D), (lettersF j).edge x y o ≠ [] →
-            κF j.succ x + o.1 ≤ κF j.castSucc y + 2)
+            κF j.succ x + o.val ≤ κF j.castSucc y + 2)
           (lettersO : Fin Nm → CycleLetter ι h D)
           (_hlO : ∀ i, (lettersO i).order = dO i ∧ (lettersO i).slow = KsO i ∧
             (lettersO i).positive = posO i)
@@ -958,7 +958,7 @@ def CycleSeamStatement : Prop :=
             Measurable fun t => γ.coeff α t X z)
           (X₀O : Vec 2) (κO : Fin (Nm + 1) → ι → ℕ)
           (_hκO : ∀ (j : Fin Nm) x y (o : Finset.Icc 2 D), (lettersO j).edge x y o ≠ [] →
-            κO j.succ x + o.1 ≤ κO j.castSucc y + 2)
+            κO j.succ x + o.val ≤ κO j.castSucc y + 2)
           (_hκmatch : ∀ x, κF 0 x ≤ κO (Fin.last Nm) x)
           (f : ∀ x, PlaneHk Set.univ (κO 0 x) (h x))
           (_hfsupp : ∀ x, ∀ᵐ z : Vec 2 ∂volume, (Cs / ϖ) ^ 2 < z 0 ^ 2 + z 1 ^ 2 →

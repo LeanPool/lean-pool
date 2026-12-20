@@ -611,7 +611,7 @@ theorem context_flux_phase_lattice {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ
     (hΛ : 1 ≤ D.Λ) (hb : 0 < b) (G : GenStage D hr Dm b j₀) {kI : InvConsts} (hgen :
       G.IsContextCertified kI)
     (p : OddSlot) (A B : StageCtx D b j₀ G.level p)
-    (hphase : WeakChainPhaseLatticeEquivalent A.1 B.1)
+    (hphase : WeakChainPhaseLatticeEquivalent A.val B.val)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1))
     (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1) (X z : Vec 2) :
     G.fam.flux p A v u γ d I t X z = G.fam.flux p B v u γ d I t X z := by
@@ -620,14 +620,14 @@ theorem context_flux_phase_lattice {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ
   obtain ⟨f, F, hF, _⟩ := hθ d I c
   have hval := fun p => (hF p).2.2
   rw [hval p A t ht, hval p B t ht]
-  have hr := hphase.recenter D hΛ B.2.2.2.2.2.1 (D.eps (G.level - 1) • X)
+  have hr := hphase.recenter D hΛ B.property.2.2.2.2.1 (D.eps (G.level - 1) • X)
   by_cases hA : IsAdmissibleChain D b j₀ G.level p.1
-      (A.1.recenter D (D.eps (G.level - 1) • X))
+      (A.val.recenter D (D.eps (G.level - 1) • X))
   · have hB := hr.admissible D b j₀ G.level p.1 hA
     rw [ite_eq_left hA, ite_eq_left hB]
     exact holExtension_phase_lattice hΛ hb (hF p).2.1 _ _ hA hr t ht z
   · have hB : ¬ IsAdmissibleChain D b j₀ G.level p.1
-        (B.1.recenter D (D.eps (G.level - 1) • X)) :=
+        (B.val.recenter D (D.eps (G.level - 1) • X)) :=
       fun hB => hA (hr.symm.admissible D b j₀ G.level p.1 hB)
     rw [ite_eq_right hA, ite_eq_right hB]
 
@@ -757,9 +757,9 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
 
 theorem direct_flux_phase (hΛ : 1 ≤ D.Λ) (hb : 0 < b) {kI : InvConsts}
     (hgen : G.IsContextCertified kI) (k : OddSlot)
-    (A B : StageCtx D b j₀ G.level k) (hp : WeakChainPhaseLatticeEquivalent A.1 B.1)
+    (A B : StageCtx D b j₀ G.level k) (hp : WeakChainPhaseLatticeEquivalent A.val B.val)
     {v u : CompIn G.comps} (γ : G.fam.Γ v u) (ords : Finset ℕ)
-    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.1) :
+    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.val) :
     directFlux G k A γ ords t = directFlux G k B γ ords t := by
   funext f y
   unfold directFlux
@@ -777,24 +777,25 @@ theorem normalized_path_mean_phase (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     {kI : InvConsts} (hgen : G.IsContextCertified kI) {h : ℕ} (π : StagePath G h)
     (ρ : ℝ) (Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ))
     (k : OddSlot) (A B : StageCtx D b j₀ G.level k)
-    (hp : WeakChainPhaseLatticeEquivalent A.1 B.1) (n : ℕ)
-    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.1) :
-    pathMeanFlux D G.level ρ (familyLiftData D G.level k.1 A.1 ρ (pathEdges G π k A))
-      (Cc k.1 (phaseRepresentative A.1)) n t =
-    pathMeanFlux D G.level ρ (familyLiftData D G.level k.1 B.1 ρ (pathEdges G π k B))
-      (Cc k.1 (phaseRepresentative B.1)) n t := by
+    (hp : WeakChainPhaseLatticeEquivalent A.val B.val) (n : ℕ)
+    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.val) :
+    pathMeanFlux D G.level ρ (familyLiftData D G.level k.val A.val ρ (pathEdges G π k A))
+      (Cc k.val (phaseRepresentative A.val)) n t =
+    pathMeanFlux D G.level ρ (familyLiftData D G.level k.val B.val ρ (pathEdges G π k B))
+      (Cc k.val (phaseRepresentative B.val)) n t := by
   rw [phaseRepresentative_eq hp]
-  have he := context_lifted_edges_phase_lattice hΛ hζ hband hb G hgen π k.1 k.2
-    ρ A.1 B.1 A.2 B.2 hp _ (physical_pulse_cell_time hΛ hζ hband G.level k.1 t ht)
-  have hQ : {familyLiftData D G.level k.1 A.1 ρ (pathEdges G π k A) with
-      edge := (familyLiftData D G.level k.1 B.1 ρ (pathEdges G π k B)).edge} =
-      familyLiftData D G.level k.1 B.1 ρ (pathEdges G π k B) := familyLiftData_geometry_congr D
-        G.level k.1 A.1 B.1 A.2.2.2.1 B.2.2.2.1
-    (hp.geom D hΛ B.2.2.2.2.2.1) ρ (pathEdges G π k B)
+  have he := context_lifted_edges_phase_lattice hΛ hζ hband hb G hgen π k.val k.property
+    ρ A.val B.val A.property B.property hp _ (physical_pulse_cell_time hΛ hζ hband G.level k.val
+      t ht)
+  have hQ : {familyLiftData D G.level k.val A.val ρ (pathEdges G π k A) with
+      edge := (familyLiftData D G.level k.val B.val ρ (pathEdges G π k B)).edge} =
+      familyLiftData D G.level k.val B.val ρ (pathEdges G π k B) := familyLiftData_geometry_congr D
+        G.level k.val A.val B.val A.property.2.2.1 B.property.2.2.1
+    (hp.geom D hΛ B.property.2.2.2.2.1) ρ (pathEdges G π k B)
   have hh := pathMeanFlux_edge_time_congr D G.level ρ
-    (familyLiftData D G.level k.1 A.1 ρ (pathEdges G π k A))
-    (familyLiftData D G.level k.1 B.1 ρ (pathEdges G π k B)).edge
-    (Cc k.1 (phaseRepresentative B.1)) n t he
+    (familyLiftData D G.level k.val A.val ρ (pathEdges G π k A))
+    (familyLiftData D G.level k.val B.val ρ (pathEdges G π k B)).edge
+    (Cc k.val (phaseRepresentative B.val)) n t he
   rw [hQ] at hh
   exact hh
 
@@ -990,7 +991,7 @@ open scoped Classical in
 /-- The identities on an outgoing edge are exactly its valid sources. -/
 def sourceEdge (G : GenStage D hr Dm b j₀) (Mn : SuccMenu)
     (v u : CompIn (succExtComps G.level Mn.A Mn.J G.comps)) :=
-  {s : SuccSource G // s.Valid Mn.A Mn.J ∧ s.srcComp G.level = u.1 ∧ s.tgtComp G.level = v.1}
+  {s : SuccSource G // s.Valid Mn.A Mn.J ∧ s.srcComp G.level = u.val ∧ s.tgtComp G.level = v.val}
 
 open scoped Classical in
 /-- The finite enumeration of valid successor sources between the two generated components. -/
@@ -1019,8 +1020,8 @@ open scoped Classical in
 /-- Constant path map and literal tagged record of an outgoing identity. -/
 def sourceIdentity (hi : Input P Mn G)
     (v u : CompIn (succExtComps G.level Mn.A Mn.J G.comps)) (s : sourceEdge G Mn v u) :
-    CoefficientIdentity Dm (hr u.1.root) (hr v.1.root) where
-  map := rootPathMap hr u.1.root s.1.maps v.1.root
+    CoefficientIdentity Dm (hr u.val.root) (hr v.val.root) where
+  map := rootPathMap hr u.val.root s.1.maps v.val.root
   record := sourceRecord hi s.1
   maxOrder := ((s.1.prov G.level).tags P).order
   two_le := (source_order_bounds hi s.1 s.2.1).1

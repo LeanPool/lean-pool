@@ -213,7 +213,7 @@ def FineLiftEnergyLe (Û : ∀ v : CompIn c.Gw.comps, ℝ →
 representative with the coarse energy `≤ C‖f‖₂`, from the full ordered lift (`terminal_lift_rep`),
 the terminal conversion and the energy step of the reconstruction. -/
 def FineLiftAt (_x : TermResAux c) (C : ℝ) : Prop :=
-  ∃ Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.1.root),
+  ∃ Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.val.root),
     FineLiftRealization c Û ∧ FineLiftEnergyLe c Û (C * c.normF)
 
 /-- **Defect step at a context** (generic in the weak stage): from a representative of
@@ -224,7 +224,7 @@ bound, kernels `S_w` with width `r_w = x^{1+σ_w}`), the moment order `L_f + 1 �
 (`IsTerminalKernelOrders`), `c_K = kW.c₀` and the cap `Pe_M ≤ 1` (so that
 `rhoStar D c_K M = r_*`; this holds above a threshold in `M`). -/
 def FineDefectAt (_x : TermResAux c) (C : ℝ) : Prop :=
-  ∀ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.1.root))
+  ∀ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.val.root))
     (E : ℝ), FineLiftRealization c Û → FineLiftEnergyLe c Û E →
     FineTailBound c.PW (A.Kw_ c.D M nW) (A.Kw_ c.D M nW) A.φ₀ (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT
       A.dW A.k₀ c.CcT c.aRep (c.Gw.mass c.lawW) c.tp (c.a + A.T₀) (c.D.termRStar cK M)

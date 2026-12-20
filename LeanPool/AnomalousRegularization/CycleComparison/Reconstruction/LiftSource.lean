@@ -170,7 +170,7 @@ theorem coarse_drift_small (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3) 
   · -- joint measurability
     intro _ _
     exact hadm.vel_continuous.measurable.comp
-      ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd)
+      ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd)
 
 end AVRegularity.CycleComparison.Assembly
 end

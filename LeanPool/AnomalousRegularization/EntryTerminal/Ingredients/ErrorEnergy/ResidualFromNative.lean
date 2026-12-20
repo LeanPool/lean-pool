@@ -234,9 +234,9 @@ structure E8cPaired (G : GenStage D hr Dm b j₀') (k : ℕ) where
   Kw : ℕ
   hk : k ≤ Kw
   /-- The paired solution at the common energy order. -/
-  V : ∀ v : CompIn G.comps, ℝ → TorusHk Kw (hr v.1.root)
+  V : ∀ v : CompIn G.comps, ℝ → TorusHk Kw (hr v.val.root)
   /-- The paired field with one additional derivative for weak evolution. -/
-  Vw : ∀ v : CompIn G.comps, ℝ → TorusHk (Kw + 1) (hr v.1.root)
+  Vw : ∀ v : CompIn G.comps, ℝ → TorusHk (Kw + 1) (hr v.val.root)
   /-- The higher-order paired carrier on each kernel edge. -/
   Vk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (Kw + Dm - 1) (hr u.1.root)
 
@@ -249,27 +249,27 @@ def init (tp : ℝ) : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root) :=
   fun v => truncateTorusHk (R.hK v) (R.uK v tp)
 
 /-- The truncated reconstruction. -/
-def u : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root) :=
+def u : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root) :=
   fun v t => truncateTorusHk (R.hK v) (R.uK v t)
 
 /-- The truncated lift of the reconstruction. -/
-def w : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root) :=
+def w : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root) :=
   fun v t => truncateTorusHk (Nat.succ_le_succ (R.hK v)) (R.wK v t)
 
 /-- The flux forcing of its kernel system `trunc RK + F_f`. -/
-def F : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root)) :=
+def F : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root)) :=
   fun v t => truncateTorusHk (R.hK v) (R.RK v t) + R.Ff v t
 
 /-- The scalar forcing `trunc qK`. -/
-def g : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root) :=
+def g : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root) :=
   fun v t => truncateTorusHk (R.hK v) (R.qK v t)
 
 /-- The flux forcing of the error `−trunc RK − F_f`. -/
-def errF : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root)) :=
+def errF : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root)) :=
   fun v t => -(truncateTorusHk (R.hK v) (R.RK v t)) - R.Ff v t
 
 /-- The scalar forcing of the error `−trunc qK`. -/
-def errG : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root) :=
+def errG : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root) :=
   fun v t => -(truncateTorusHk (R.hK v) (R.qK v t))
 
 end E8cRecon
@@ -283,11 +283,11 @@ def init (tp : ℝ) : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root) :=
   fun v => truncateTorusHk W.hk (W.V v tp)
 
 /-- The truncated solution. -/
-def u : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root) :=
+def u : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root) :=
   fun v t => truncateTorusHk W.hk (W.V v t)
 
 /-- The truncated lift. -/
-def w : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root) :=
+def w : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root) :=
   fun v t => truncateTorusHk (Nat.succ_le_succ W.hk) (W.Vw v t)
 
 /-- The truncated kernel lift. -/
@@ -301,13 +301,13 @@ def errInit (û : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root)) (tp :
   fun v => truncateTorusHk W.hk (W.V v tp) - û v tp
 
 /-- The error `trunc V − û`. -/
-def errU (û : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root)) :
-    ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root) :=
+def errU (û : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root)) :
+    ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root) :=
   fun v t => truncateTorusHk W.hk (W.V v t) - û v t
 
 /-- The lift of the error `trunc Vw − wHat`. -/
-def errW (wHat : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root)) :
-    ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root) :=
+def errW (wHat : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root)) :
+    ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root) :=
   fun v t => truncateTorusHk (Nat.succ_le_succ W.hk) (W.Vw v t) - wHat v t
 
 /-- The kernel lift of the error `trunc Vk − yHat`. -/
@@ -445,8 +445,8 @@ residual clause of the reconstruction. -/
 theorem e8c_core_clauses {PW : ProvParams} {sK : ℕ → KernelSpec} {φ₀ : Vec 2 → ℝ}
     {hφ₀ : Integrable φ₀} {lawW : BirthLaw} {M k₀ : ℕ} {cK C bill tp tf : ℝ}
     {f : Vec 2 → ℝ} {G : GenStage D ScalarH Dm b j₀'} (W : E8cPaired G k₀) (R : E8cRecon G k₀)
-    {û : ∀ v : CompIn G.comps, ℝ → TorusHk k₀ (ScalarH v.1.root)}
-    {wHat : ∀ v : CompIn G.comps, ℝ → TorusHk (k₀ + 1) (ScalarH v.1.root)}
+    {û : ∀ v : CompIn G.comps, ℝ → TorusHk k₀ (ScalarH v.val.root)}
+    {wHat : ∀ v : CompIn G.comps, ℝ → TorusHk (k₀ + 1) (ScalarH v.val.root)}
     {ek : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k₀ + Dm - 1) (ScalarH u.1.root)}
     (hsys : G.IsRegSolution PW sK sK φ₀ hφ₀ (D.κ M) (streamVel (D.Φ M)) k₀ tp tf
       (W.errInit û tp) R.errF R.errG (W.errU û) (W.errW wHat) ek)

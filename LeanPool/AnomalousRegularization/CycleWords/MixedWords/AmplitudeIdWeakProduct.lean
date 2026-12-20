@@ -655,7 +655,7 @@ theorem AmplitudeIdPlaneRadialCurve.summable {μ : Measure ℝ} {f : ℝ → Vec
   filter_upwards [hb, P.readout] with t ht hread
   have hm : HasRadialPlaneMoments (P.value t) 0 := by
     intro a
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
     simpa only [zeroJetIndex_eq a, sub_zero] using
       (lt_of_le_of_lt ht.2 ENNReal.ofReal_lt_top : eLpNorm
         (fun y => (1 + ‖y‖) ^ 4 • (P.value t).toFunction.jet (valueIndex2 0) y) 2 volume < ⊤)

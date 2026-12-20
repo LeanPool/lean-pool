@@ -67,9 +67,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {Cc : ℤ → ℕ → ℕ → LiftCoeff ι h} {par : ℤ → Fin 2} {V : ℤ → ℝ → ℝ → ℝ}
   {CGl Cw : ℕ → ℝ} {Ca : ℝ} {bM : ι → ι → ℝ} {Sb : ℝ} {aC B₀C lamC : ℝ} {pc Jc kc : ℕ}
   {AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h v))}
   {Aedge : Matrix ι ι ℝ} {Cstar Θc : ℝ}
   {f0 : ∀ v, TorusHk (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v)}
@@ -216,9 +216,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {Cc : ℤ → ℕ → ℕ → LiftCoeff ι h} {par : ℤ → Fin 2} {V : ℤ → ℝ → ℝ → ℝ}
   {CGl Cw : ℕ → ℝ} {Ca : ℝ} {bM : ι → ι → ℝ} {Sb : ℝ} {aC B₀C lamC : ℝ} {pc Jc kc : ℕ}
   {AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h v))}
   {Aedge : Matrix ι ι ℝ} {Cstar Θc : ℝ}
   {f0 : ∀ v, TorusHk (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v)}
@@ -444,21 +444,21 @@ omit [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i,
 /-- **Pointwise bound of the edge flux.** -/
 theorem edgeFluxOf_norm_le (K : ι → ℕ) {D : ℕ}
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
     (s : ℝ) (U : Vec 2 → ∀ i, h i) (v : ι) (x : Vec 2) {CA CJ : ℝ} (hCA : 0 ≤ CA)
     (hCJ : 0 ≤ CJ) (hA : ∀ i' d, ‖A v i' d s x‖ ≤ CA)
-    (hJ : ∀ i' (d : admissibleOrders K D v i') (word : DerivativeWord2 (d.1 - 1)),
+    (hJ : ∀ i' (d : admissibleOrders K D v i') (word : DerivativeWord2 (d.val - 1)),
       ‖orderedDerivative word (fun y => U y i') x‖ ≤ CJ) :
     ‖edgeFluxOf K A s U v x‖ ≤ edgeFluxConst K D * CA * CJ := by
   have hterm : ∀ i' (d : admissibleOrders K D v i'), ‖A v i' d s x
-      (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         orderedDerivative word (fun y => U y i') x)‖ ≤ CA * (2 ^ D * CJ) := fun i' d => by
     refine (ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul (hA i' d) ?_ (norm_nonneg _) hCA)
     refine (AVRegularity.Weighted.finitePiLp_norm_le_sum _).trans ?_
     refine (Finset.sum_le_sum fun word _ => hJ i' d word).trans ?_
     rw [Finset.sum_const, AVRegularity.ChartTransport.card_derivativeWord2, nsmul_eq_mul]
     push_cast
-    have hd : d.1 - 1 ≤ D := by have := (Finset.mem_filter.1 d.2).1; simp at this; omega
+    have hd : d.val - 1 ≤ D := by have := (Finset.mem_filter.1 d.property).1; simp at this; omega
     exact mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) hd) hCJ
   unfold edgeFluxOf
   refine (norm_sum_le _ _).trans ?_
@@ -480,7 +480,7 @@ omit [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i,
 /-- **The edge flux is linear in the field.** -/
 theorem edgeFluxOf_sub (K : ι → ℕ) {D : ℕ}
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
     (s : ℝ) (U V : Vec 2 → ∀ i, h i) (hU : ∀ i', ContDiff ℝ ((K i' + 1 : ℕ) : ℕ∞) (fun y => U y i'))
     (hV : ∀ i', ContDiff ℝ ((K i' + 1 : ℕ) : ℕ∞) (fun y => V y i')) (v : ι) (x : Vec 2) :
     edgeFluxOf K A s (fun y => U y - V y) v x = edgeFluxOf K A s U v x - edgeFluxOf K A s V v x :=
@@ -505,7 +505,7 @@ omit [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSp
 coefficients are. -/
 theorem edgeFluxOf_aestronglyMeasurable (K : ι → ℕ) {D : ℕ}
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
     (s : ℝ) (U : Vec 2 → ∀ i, h i) (hU : ∀ i', ContDiff ℝ ((K i' + 1 : ℕ) : ℕ∞) (fun y => U y i'))
     (v : ι)
     (hA : ∀ i' d, AEStronglyMeasurable (A v i' d s) (volume.restrict AVenhance.unitCube)) :
@@ -515,8 +515,8 @@ theorem edgeFluxOf_aestronglyMeasurable (K : ι → ℕ) {D : ℕ}
   refine Finset.aestronglyMeasurable_fun_sum _ fun i' _ =>
     Finset.aestronglyMeasurable_fun_sum _ fun d _ => ?_
   have hd := admissibleOrders_sub_one_le d
-  have hc : Continuous (fun x => (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-      orderedDerivative word (fun y => U y i') x : PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) =>
+  have hc : Continuous (fun x => (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+      orderedDerivative word (fun y => U y i') x : PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) =>
         h i'))) :=
     (PiLp.continuous_toLp 2 _).comp (continuous_pi fun word =>
       AVRegularity.ChartTransport.continuous_orderedDerivative word
@@ -528,11 +528,11 @@ omit [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSp
 /-- **The components of the edge flux of a smooth field are square integrable on the cell.** -/
 theorem edgeFluxOf_component_memLp_le (K : ι → ℕ) {D : ℕ}
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
     (s : ℝ) (U : Vec 2 → ∀ i, h i) (hU : ∀ i', ContDiff ℝ ((K i' + 1 : ℕ) : ℕ∞) (fun y => U y i'))
     (v : ι) (hAm : ∀ i' d, AEStronglyMeasurable (A v i' d s) (volume.restrict AVenhance.unitCube))
     {CA CJ : ℝ} (hCA : 0 ≤ CA) (hCJ : 0 ≤ CJ) (hA : ∀ i' d x, ‖A v i' d s x‖ ≤ CA)
-    (hJ : ∀ i' (d : admissibleOrders K D v i') (word : DerivativeWord2 (d.1 - 1)) x,
+    (hJ : ∀ i' (d : admissibleOrders K D v i') (word : DerivativeWord2 (d.val - 1)) x,
       ‖orderedDerivative word (fun y => U y i') x‖ ≤ CJ) (k : Fin 2) :
     MemLp (fun x => edgeFluxOf K A s U v x k) 2 (volume.restrict AVenhance.unitCube) ∧
       (eLpNorm (fun x => edgeFluxOf K A s U v x k) 2
@@ -573,9 +573,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {Cc : ℤ → ℕ → ℕ → LiftCoeff ι h} {par : ℤ → Fin 2} {V : ℤ → ℝ → ℝ → ℝ}
   {CGl Cw : ℕ → ℝ} {Ca : ℝ} {bM : ι → ι → ℝ} {Sb : ℝ} {aC B₀C lamC : ℝ} {pc Jc kc : ℕ}
   {AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h v))}
   {Aedge : Matrix ι ι ℝ} {Cstar Θc : ℝ}
   {f0 : ∀ v, TorusHk (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v)}
@@ -887,9 +887,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {Cc : ℤ → ℕ → ℕ → LiftCoeff ι h} {par : ℤ → Fin 2} {V : ℤ → ℝ → ℝ → ℝ}
   {CGl Cw : ℕ → ℝ} {Ca : ℝ} {bM : ι → ι → ℝ} {Sb : ℝ} {aC B₀C lamC : ℝ} {pc Jc kc : ℕ}
   {AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h v))}
   {Aedge : Matrix ι ι ℝ} {Cstar Θc : ℝ}
   {f0 : ∀ v, TorusHk (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v)}

@@ -325,7 +325,7 @@ theorem transversePrimitiveField_word_succ [CompleteSpace E] (p : Fin 2) {sX sZ 
     · rw [hJ]
       exact continuous_const
     · rw [he z]
-      simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero] using hC0
+      simpa only [iteratedFDeriv_fun_zero, norm_zero] using hC0
 
 /-- The slow jets of any fast word of a transverse primitive, through fast order one above the
 source: continuous in the fast variable, and bounded on the unit cell by `2 ^ (i + 1)` times the
@@ -1000,7 +1000,7 @@ theorem pulse_edge_tested_instance {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ} 
     (hfam : ∀ {U : Vec 2 → ∀ i, h i}, ContDiff ℝ (D : ℕ∞) U → ∀ (x : Vec 2) (a₀ : Fin 2),
       ∑ i' : ι, ∑ d : admissibleOrders K D v i',
           edgeCoefficient F ν (ocEpsilon q Λ m) E actual K v i' d t x
-            (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+            (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
               orderedDerivative word (fun y => U y i') x) a₀ =
         ∑ j : Fin 2, chartInvJacobian ⇑((F.piece p₀).material t).symm x a₀ j •
           labelEdgeFlux F ν (ocEpsilon q Λ m) E p₀ (actual p₀) t

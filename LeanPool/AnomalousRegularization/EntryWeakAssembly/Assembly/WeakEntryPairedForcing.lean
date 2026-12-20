@@ -224,10 +224,10 @@ variable (P : TorusKernelOperator (h := h) (Γ := Γ) (G := G) a b ρ ν k D)
 order `k + D - 1` (`P.fluxTerm` is the case of the regularized lift of `V`). -/
 def fluxTermOf (t : ℝ) (ht : t ∈ Set.Icc a b) (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D))
     (Y : TorusHk (k + D - 1) (G i j α)) : TorusHk k (PiLp 2 (fun _ : Fin 2 => h i)) :=
-  torusKernelFluxTerm (m := d.1 - 2) (r := d.1 - 1)
-    (by have := Finset.mem_Icc.1 d.2; omega) ρ P.radius_pos a b
+  torusKernelFluxTerm (m := d.val - 2) (r := d.val - 1)
+    (by have := Finset.mem_Icc.1 d.property; omega) ρ P.radius_pos a b
     (P.B i j α d) (P.hB_fin i j α d) t ht (P.hB_smooth i j α d t ht) (P.hB_per i j α d t ht)
-    (truncateTorusHk (by have := Finset.mem_Icc.1 d.2; omega) Y)
+    (truncateTorusHk (by have := Finset.mem_Icc.1 d.property; omega) Y)
 
 /-- **The flux of the difference between a family of lifts `y` and the regularized lift of `w`**,
 as a carrier of order `k`: `∑_{j, α, d} B_{α,d} ∇^{d-1} (y_{jα} - S C w_j)`. The time is clamped to
@@ -260,7 +260,7 @@ operator of the paired system, with the bijection of the identities chosen once)
 def weakPairedOp (hcommon : WeakEntryCommonOK plan) (hok : WeakEntryPairedPlanOK plan)
     {x : WeakEntryData plan C} (g : WeakEntryStages x) (s : WeakEntrySchedule g)
     (law : BirthLaw) (hm : law.rootMass = g.rootM) :
-    TorusKernelOperator (h := fun v : CompIn g.Gw.comps => ScalarH v.1.root)
+    TorusKernelOperator (h := fun v : CompIn g.Gw.comps => ScalarH v.val.root)
       (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (s.tq (x.M + 1)) (x.a + A.T₀)
       (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M) R.Kw x.Dm :=
   weakPairedOperator hcommon hok g law hm
@@ -273,9 +273,9 @@ def weakPairedOp (hcommon : WeakEntryCommonOK plan) (hok : WeakEntryPairedPlanOK
 def weakPairedForcing (hcommon : WeakEntryCommonOK plan) (hok : WeakEntryPairedPlanOK plan)
     {x : WeakEntryData plan C} (g : WeakEntryStages x) (s : WeakEntrySchedule g)
     (law : BirthLaw) (hm : law.rootMass = g.rootM)
-    (Uw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root))
+    (Uw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root))
     (Uk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.1.root)) :
-    ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)) :=
+    ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)) :=
   (weakPairedOp hcommon hok g s law hm).liftForcing Uk Uw
 
 end Operator
@@ -338,15 +338,16 @@ def WeakEntryPairedForcingCostPlanOK (plan : WeakEntryGluePlan) : Prop :=
 /-- **The truncation of the family `Uhi M` of (H) to the order `K_w + m`.** -/
 def weakHighFamily {x : WeakEntryData plan C} (g : WeakEntryStages x) (m : ℕ)
     (Uhi : Providers.WeakGen.Reduction.WeakReductionFamily g m x.M) :
-    ∀ v : CompIn (g.stage x.M).comps, ℝ → TorusHk (R.Kw + m) (ScalarH v.1.root) :=
-  fun v t => truncateTorusHk (Providers.WeakGen.Reduction.weakReductionReserve_kw R m v.1) (Uhi v t)
+    ∀ v : CompIn (g.stage x.M).comps, ℝ → TorusHk (R.Kw + m) (ScalarH v.val.root) :=
+  fun v t => truncateTorusHk (Providers.WeakGen.Reduction.weakReductionReserve_kw R m v.val)
+    (Uhi v t)
 
 /-- **The truncation of the gradient lifts `Whi M` of (H) to the order `K_w + m + 1`.** -/
 def weakHighLift {x : WeakEntryData plan C} (g : WeakEntryStages x) (m : ℕ)
     (Whi : Providers.WeakGen.Reduction.WeakReductionLift g m x.M) :
-    ∀ v : CompIn (g.stage x.M).comps, ℝ → TorusHk (R.Kw + m + 1) (ScalarH v.1.root) :=
+    ∀ v : CompIn (g.stage x.M).comps, ℝ → TorusHk (R.Kw + m + 1) (ScalarH v.val.root) :=
   fun v t => truncateTorusHk
-    (Nat.succ_le_succ (Providers.WeakGen.Reduction.weakReductionReserve_kw R m v.1)) (Whi v t)
+    (Nat.succ_le_succ (Providers.WeakGen.Reduction.weakReductionReserve_kw R m v.val)) (Whi v t)
 
 /-- **Moment cancellation, the cost of the forcing.** Under the plan conditions, for all
 `R`, `C` there is `C_mom ≥ 0`, before the data, such that for every solution `U` (a reduction `r`

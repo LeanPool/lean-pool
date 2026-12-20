@@ -47,14 +47,14 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
 
 /-- The edges agree elementwise: same maps, coefficients equal on `[t₀, t₁]`. -/
 def EdgeAgree (E₁ E₂ : ConstituentEdges D h) (t₀ t₁ : ℝ) : Prop :=
-  ∀ v u (d : Finset.Icc 2 D), List.Forall₂ (fun (γ₁ γ₂ : Constituent d.1 (h u) (h v)) =>
+  ∀ v u (d : Finset.Icc 2 D), List.Forall₂ (fun (γ₁ γ₂ : Constituent d.val (h u) (h v)) =>
     γ₁.map = γ₂.map ∧ ∀ α, ∀ t ∈ Set.Icc t₀ t₁, γ₁.coeff α t = γ₂.coeff α t) (E₁ v u d) (E₂ v u d)
 
 theorem edgeAgree_mem {E₁ E₂ : ConstituentEdges D h} {t₀ t₁ : ℝ} (hE : EdgeAgree E₁ E₂ t₀ t₁)
-    {v u} {d : Finset.Icc 2 D} {γ₂ : Constituent d.1 (h u) (h v)} (hγ : γ₂ ∈ E₂ v u d) :
+    {v u} {d : Finset.Icc 2 D} {γ₂ : Constituent d.val (h u) (h v)} (hγ : γ₂ ∈ E₂ v u d) :
     ∃ γ₁ ∈ E₁ v u d, γ₁.map = γ₂.map ∧ ∀ α, ∀ t ∈ Set.Icc t₀ t₁, γ₁.coeff α t = γ₂.coeff α t := by
-  have key : ∀ (l₁ l₂ : List (Constituent d.1 (h u) (h v))), List.Forall₂
-      (fun (γ₁ γ₂ : Constituent d.1 (h u) (h v)) =>
+  have key : ∀ (l₁ l₂ : List (Constituent d.val (h u) (h v))), List.Forall₂
+      (fun (γ₁ γ₂ : Constituent d.val (h u) (h v)) =>
       γ₁.map = γ₂.map ∧ ∀ α, ∀ t ∈ Set.Icc t₀ t₁, γ₁.coeff α t = γ₂.coeff α t) l₁ l₂ →
       ∀ γ₂ ∈ l₂, ∃ γ₁ ∈ l₁, γ₁.map = γ₂.map ∧
         ∀ α, ∀ t ∈ Set.Icc t₀ t₁, γ₁.coeff α t = γ₂.coeff α t := by
@@ -76,12 +76,12 @@ theorem edgeAgree_nil {E₁ E₂ : ConstituentEdges D h} {t₀ t₁ : ℝ} (hE :
   exact List.forall₂_nil_left_iff.mp this
 
 theorem edgeAgree_sum {E₁ E₂ : ConstituentEdges D h} {t₀ t₁ : ℝ} (hE : EdgeAgree E₁ E₂ t₀ t₁)
-    (v u) (d : Finset.Icc 2 D) (f : Constituent d.1 (h u) (h v) → ℝ≥0∞)
-    (hf : ∀ (γ₁ γ₂ : Constituent d.1 (h u) (h v)), γ₁.map = γ₂.map →
+    (v u) (d : Finset.Icc 2 D) (f : Constituent d.val (h u) (h v) → ℝ≥0∞)
+    (hf : ∀ (γ₁ γ₂ : Constituent d.val (h u) (h v)), γ₁.map = γ₂.map →
       (∀ α, ∀ t ∈ Set.Icc t₀ t₁, γ₁.coeff α t = γ₂.coeff α t) → f γ₁ = f γ₂) :
     ((E₁ v u d).map f).sum = ((E₂ v u d).map f).sum := by
-  have key : ∀ (l₁ l₂ : List (Constituent d.1 (h u) (h v))), List.Forall₂
-      (fun (γ₁ γ₂ : Constituent d.1 (h u) (h v)) =>
+  have key : ∀ (l₁ l₂ : List (Constituent d.val (h u) (h v))), List.Forall₂
+      (fun (γ₁ γ₂ : Constituent d.val (h u) (h v)) =>
       γ₁.map = γ₂.map ∧ ∀ α, ∀ t ∈ Set.Icc t₀ t₁, γ₁.coeff α t = γ₂.coeff α t) l₁ l₂ →
       (l₁.map f).sum = (l₂.map f).sum := by
     intro l₁ l₂ hl
@@ -502,11 +502,11 @@ theorem native_setting (X : TermConstruction) : ∃ Λ₀ : ℕ, 128 ≤ Λ₀ �
     ((cr * liftLength D Gw.level) / D.eps (Gw.level - 1)) (div_nonneg hρ.le hεpos)
     (fun _ => 1) (Or.inl rfl)
   simp only [one_pow, div_one] at hsrc'
-  have hz : ∀ v u (d : Finset.Icc 2 A.Dt), A.Dt < d.1 →
+  have hz : ∀ v u (d : Finset.Icc 2 A.Dt), A.Dt < d.val →
       (familyLiftData D Gw.level k (nativeChain Gw.level k) (cr * liftLength D Gw.level)
         (Gw.fam.fiber ⟨k, hk⟩ (Gw.actual ⟨k, hk⟩))).edge v u d = [] := by
     intro v u d hd
-    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.2).2 hd)
+    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.property).2 hd)
   have hset := hmain ScalarH D hDα hDq hDΛ hDζ hseq
     (by rw [hDα, hDq, hDΛ, hDζ]; exact hbandD) A.Dt j₀ (M + A.Jw) A.bw Gw kW hbw hcert hpar hnat
     (by omega) (by omega) (by omega) hdepth hres hres2 ⟨k, hk⟩ (cr * liftLength D Gw.level) hρ

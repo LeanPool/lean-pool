@@ -75,7 +75,7 @@ def WeakQuietMarginExpansionStatement (plan : WeakPassagePlan)
     c.M < i → i ≤ c.M + A.Jw → WeakQuietWindow c r i →
     ∀ b, WeakParentQuietMarginBoundsWith c r i b →
     ∀ v : CompIn (c.stage i).comps,
-      Real.sqrt ((weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹ *
+      Real.sqrt ((weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
         factorialNormSq (plan.radius R * c.D.eps (i - 1)) (r.Ur i v (r.tq i)).val) ≤
       ∑ u, weakQuietMarginPathKernel prices R b v u *
         Real.sqrt ((weakMass c.D A.Nw A.Jw A.η₀ u.1)⁻¹ *

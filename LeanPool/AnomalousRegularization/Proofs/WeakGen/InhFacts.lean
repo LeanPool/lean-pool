@@ -331,18 +331,18 @@ theorem phaseNormalized_transferred_flux_periodic {D : OCData} {Dm : ℕ} {b : �
   classical
   let fop := s.fluxOp (D.eps (G.level - 1)) (phaseNormalizedLifts Cc s)
     (nativeWeakEddyLiftFamily D Dm b j₀ G.level hΛ hζ hband N)
-  let A := c.1.recenter D (D.eps (G.level - 1 - 1) • X)
-  change IsZ2Periodic (fun z => if IsAdmissibleChain D b j₀ (G.level - 1) p.1 A then
-    transferAt D G.level p.1 (s.lam G.level η) s.degree fop t A z d word else 0)
-  by_cases hX : IsAdmissibleChain D b j₀ (G.level - 1) p.1 A
+  let A := c.val.recenter D (D.eps (G.level - 1 - 1) • X)
+  change IsZ2Periodic (fun z => if IsAdmissibleChain D b j₀ (G.level - 1) p.val A then
+    transferAt D G.level p.val (s.lam G.level η) s.degree fop t A z d word else 0)
+  by_cases hX : IsAdmissibleChain D b j₀ (G.level - 1) p.val A
   · have hctx : A.ctxLevel + 1 = G.level := by have := hX.1; omega
-    have hslot : Odd A.slot := by rw [hX.2.2.2.1]; exact p.2
+    have hslot : Odd A.slot := by rw [hX.2.2.2.1]; exact p.property
     have hf : ∀ k t, t ∈ ocPulseWindow D.α D.q D.Λ (A.ctxLevel + 1) k →
         ∀ A B, WeakChainPhaseLatticeEquivalent A B → fop k t A = fop k t B := by
       rw [hctx]
       intro k t ht A B hp
       exact phaseNormalized_source_flux_phase_window N hΛ hζ hband hb hgen Cc s k A B hp t ht
-    have he := transferAt_periodic_of_phase_window D hΛ hζ p.1
+    have he := transferAt_periodic_of_phase_window D hΛ hζ p.val
       (s.lam G.level η) s.degree fop A hf hX.2.2.1 hslot t d word
     rw [hctx] at he
     simpa only [ite_eq_left hX] using he

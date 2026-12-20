@@ -828,19 +828,9 @@ theorem model_gate_fixed {α s q : ℝ} {ζ : ℝ → ℝ}
   have hρeq : rhoStar c.D U.kI.c₀ c.G.level = ocRhoMol α q U.Λ c.m U.kI.c₀ (c.D.κ c.m) :=
     hρ.trans hρmol
   have htrans : Fc.IsTransverseOnPulses
-      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q U.Λ c.m)
-        (((k.1 : ℝ) + 3 / 4) * ocTau α q U.Λ c.m) ∩ W) parallelIndex := by
-    have hh := Fam.transverse
-    change Fc.IsTransverseOnPulses (enlargedPulse c.D c.G.level W) parallelIndex at hh
-    rw [c.hlevel] at hh
-    have hpulse : enlargedPulse c.D c.m W =
-        (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q U.Λ c.m)
-          (((k.1 : ℝ) + 3 / 4) * ocTau α q U.Λ c.m) ∩ W) := by
-      funext k
-      change Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau c.D.α c.D.q c.D.Λ c.m)
-        (((k.1 : ℝ) + 3 / 4) * ocTau c.D.α c.D.q c.D.Λ c.m) ∩ W = _
-      rw [c.hα, c.hq, c.hΛ]
-    exact hpulse ▸ hh
+      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q U.Λ c.m)
+        (((k.val : ℝ) + 3 / 4) * ocTau α q U.Λ c.m) ∩ W) parallelIndex := by
+    simpa only [enlargedPulse, c.hα, c.hq, c.hΛ, c.hlevel] using Fam.transverse
   have hind : Fc.IsFastIndependentOn (ocTrimmedQuietTimes α q U.Λ ζ c.m ∩ W) := by
     simpa only [c.hα, c.hq, c.hΛ, c.hζ, c.hlevel] using Fam.independent
   have htq : Fam.T.IsQuiet (c.D.κ c.m) (ocEpsilon q U.Λ c.m) (ocEpsilon q U.Λ (c.m - 1)) := by

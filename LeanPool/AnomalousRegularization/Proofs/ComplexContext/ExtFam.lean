@@ -504,23 +504,23 @@ private theorem evalF_measurable (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ)
     have hcutc : Continuous fun t : ℝ => ocCutoff D.α D.q D.Λ (i + 1) p' t := by
       unfold ocCutoff; exact Real.smoothTransition.continuous.comp (by fun_prop)
     have hSm : MeasurableSet S :=
-      (isOpen_ne_fun (hcutc.comp continuous_subtype_val) continuous_const).measurableSet
+      (isOpen_ne_fun (hcutc.comp continuous_subtypeVal) continuous_const).measurableSet
     refine measurable_of_restrict_of_restrict_compl hSm ?_ ?_
     · have hτ : Continuous fun t : S => (⟨(t : ℝ), mem_window_of_cutoff hΛ t.2⟩ :
           ocPulseWindow D.α D.q D.Λ (i + 1) p') :=
-        (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+        (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
       have hφ : Continuous fun t : S => (⟨appendC D dd n p' (t : ℝ) x,
           appendC_mem_of_good₂ hζ hΛ hb0 hb1 hah hg t.2 hx⟩ :
             carrierC D b (appData dd p') (n + 1) 2) := by
         refine Continuous.subtype_mk ?_ _
         exact (continuous_appendC hζ dd n p').comp
-          (continuous_const.prodMk (continuous_subtype_val.comp continuous_subtype_val))
+          (continuous_const.prodMk (continuous_subtypeVal.comp continuous_subtypeVal))
       have hG := measurable_caratheodory_comp (G := G (appData dd p') (n + 1))
         (fun t ht => (hc.hol (appData dd p') (n + 1) t ht).continuousOn)
         (fun y hy => hc.meas (appData dd p') (n + 1) y hy) _ hτ _ hφ
       have hcm : Measurable fun t : S => ((ocCutoff D.α D.q D.Λ (i + 1) p' (t : ℝ) : ℝ) : ℂ) :=
         (Complex.continuous_ofReal.comp
-          (hcutc.comp (continuous_subtype_val.comp continuous_subtype_val))).measurable
+          (hcutc.comp (continuous_subtypeVal.comp continuous_subtypeVal))).measurable
       convert hcm.mul hG using 1
       funext t
       simp [evalF, hg]

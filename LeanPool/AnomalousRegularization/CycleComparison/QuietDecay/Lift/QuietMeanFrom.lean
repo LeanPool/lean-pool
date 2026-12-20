@@ -114,7 +114,7 @@ all slow points, unit input vectors. -/
 def blkJ (Cc : ℕ → ℕ → LiftCoeff ι h) (p n' : ℕ) (σ : ℝ) (w u' : ι) (S F : ℕ) : ℝ≥0∞ :=
   ⨆ (m : Fin (n' + 1)) (α : DerivativeWord2 m) (l : {l : List (Fin 2) // l.length ≤ S})
     (mm : {mm : List (Fin 2) // mm.length ≤ F}) (X : Vec 2) (η : {η : h u' // ‖η‖ ≤ 1}),
-    vecJ (fun X z => Cc p n' m α σ X z w u' η.1) X l.1 mm.1
+    vecJ (fun X z => Cc p n' m α σ X z w u' η.val) X l.val mm.val
 
 theorem vecJ_le_blkJ (Cc : ℕ → ℕ → LiftCoeff ι h) (p n' : ℕ) (σ : ℝ) (w u' : ι) (S F : ℕ)
     {m : ℕ} (hm : m ≤ n') (α : DerivativeWord2 m) (l mm : List (Fin 2)) (hl : l.length ≤ S)

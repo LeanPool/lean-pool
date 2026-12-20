@@ -354,10 +354,10 @@ theorem cascade_lt_or_eq {P : ProvParams} {Mn : SuccMenu} {seed G : GenStage D h
 /-- The components of a cascade stage strictly below the seed are retained: grade at most `H`. -/
 theorem cascade_grade_le {P : ProvParams} {Mn : SuccMenu} {seed G : GenStage D hr Dm bw j₀}
     (h : IsCascadeStage D P Mn seed G) (hlt : G.level < seed.level) (v : CompIn G.comps) :
-    compGrade v.1 ≤ Mn.H := by
+    compGrade v.val ≤ Mn.H := by
   cases h with
   | seed => exact absurd hlt (lt_irrefl _)
-  | step _ _ => exact (Finset.mem_filter.mp v.2).2.1
+  | step _ _ => exact (Finset.mem_filter.mp v.property).2.1
 
 end AVRegularity.Construction.Preservation.CommonPreparation
 end
@@ -456,7 +456,7 @@ theorem copy_readout_bounds (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (K : ι ×
     (Fch : ChartedFamily (ι × Fin (H + 1)) (fun v => h v.1) D Part Ctx)
     (A' : Matrix (ι × Fin (H + 1)) (ι × Fin (H + 1)) ℝ) (hA : ∀ v u, 0 ≤ A' v u)
     (Ac : ∀ (i i' : ι × Fin (H + 1)) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i'.1)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i'.1)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i.1)))
     (Pd : ∀ v : ι × Fin (H + 1), TorusHk 0 (h v.1) →ₗ[ℝ] TorusHk (max Mout (K v)) (h v.1))
     (Pg : ℕ → ∀ v u : ι × Fin (H + 1),
@@ -538,13 +538,13 @@ structure ReadoutInput (F : Request hr D Dm bw j₀) (H : ℕ) where
   /-- The derivative order of every copied component. -/
   K : CompIn F.G.comps × Fin (H + 1) → ℕ
   /-- The diagonal regularizer used in each copied component. -/
-  Pd : ∀ v : CompIn F.G.comps × Fin (H + 1), TorusHk 0 (hr v.1.1.root) →ₗ[ℝ]
-    TorusHk (max F.Nout (K v)) (hr v.1.1.root)
+  Pd : ∀ v : CompIn F.G.comps × Fin (H + 1), TorusHk 0 (hr v.1.val.root) →ₗ[ℝ]
+    TorusHk (max F.Nout (K v)) (hr v.1.val.root)
   /-- The constituent regularizer mapping input fields to the output copy order. -/
-  Pg : ℕ → ∀ v u : CompIn F.G.comps × Fin (H + 1), TorusHk 0 (hr u.1.1.root) →ₗ[ℝ]
-    TorusHk (max F.Nout (K v)) (hr v.1.1.root)
+  Pg : ℕ → ∀ v u : CompIn F.G.comps × Fin (H + 1), TorusHk 0 (hr u.1.val.root) →ₗ[ℝ]
+    TorusHk (max F.Nout (K v)) (hr v.1.val.root)
   /-- The map from the original datum to the buffered datum in copy zero. -/
-  B : F.Data 0 → ∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.1.root)
+  B : F.Data 0 → ∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.val.root)
 
 /-- The shared data of the joint preparation for the chain: the chain family, the coefficients, the
 scales and the constants; all fixed before the weight and the datum. -/
@@ -556,7 +556,7 @@ structure GateParams (F : Request hr D Dm bw j₀) (H : ℕ) (I : ReadoutInput F
   /-- The maximal differential order of a constituent edge. -/
   Dord : ℕ
   /-- The charted family on the copied components. -/
-  Fch : ChartedFamily (CompIn F.G.comps × Fin (H + 1)) (fun v => hr v.1.1.root) Dord Part Ctx
+  Fch : ChartedFamily (CompIn F.G.comps × Fin (H + 1)) (fun v => hr v.1.val.root) Dord Part Ctx
   /-- The matrix majorant of the copied coefficients. -/
   A' : Matrix (CompIn F.G.comps × Fin (H + 1)) (CompIn F.G.comps × Fin (H + 1)) ℝ
   /-- The coefficient of the model source term in the preparation gate. -/
@@ -585,8 +585,8 @@ structure GateParams (F : Request hr D Dm bw j₀) (H : ℕ) (I : ReadoutInput F
   b : ℝ → Vec 2 → Vec 2
   /-- The physical coefficient mapping input jets to flux on each admissible edge. -/
   Ac : ∀ (i i' : CompIn F.G.comps × Fin (H + 1)) (d : admissibleOrders I.K Dord i i'), ℝ →
-    Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr i'.1.1.root)) →L[ℝ]
-      (PiLp 2 (fun _ : Fin 2 => hr i.1.1.root))
+    Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr i'.1.val.root)) →L[ℝ]
+      (PiLp 2 (fun _ : Fin 2 => hr i.1.val.root))
   nonneg : ∀ v u, 0 ≤ A' v u
   S_nonneg : 0 ≤ S
   radius_model_pos : 0 < ρm
@@ -598,10 +598,10 @@ structure GateParams (F : Request hr D Dm bw j₀) (H : ℕ) (I : ReadoutInput F
 structure WeightGate (F : Request hr D Dm bw j₀) (H : ℕ) (I : ReadoutInput F H)
     (P : GateParams F H I) (w : CompIn F.G.comps → ℝ) (tp : ℝ) : Prop where
   mass_pos : ∀ v, 0 < F.G.mass F.law v / w v ^ 2
-  model : IsJointModel (h := fun v : CompIn F.G.comps × Fin (H + 1) => hr v.1.1.root)
+  model : IsJointModel (h := fun v : CompIn F.G.comps × Fin (H + 1) => hr v.1.val.root)
     (fun v => F.G.mass F.law v.1 / w v.1 ^ 2) I.K F.Nout H P.Fch P.A' P.Θ P.E F.Q P.ρm P.C P.CP
     I.Pd I.Pg
-  error : IsJointError (h := fun v : CompIn F.G.comps × Fin (H + 1) => hr v.1.1.root)
+  error : IsJointError (h := fun v : CompIn F.G.comps × Fin (H + 1) => hr v.1.val.root)
     (fun v => F.G.mass F.law v.1 / w v.1 ^ 2) I.K F.Nout H P.Dord P.ν P.tS tp P.ρs P.ρold P.E
     F.Q P.CP P.b P.Ac I.Pd I.Pg
   row : ∀ v, ∑ u, Real.sqrt ((F.G.mass F.law u.1 / w u.1 ^ 2) / (F.G.mass F.law v.1 / w v.1 ^ 2))
@@ -631,9 +631,9 @@ theorem neutral_chain_model_of_readout (F : Request hr D Dm bw j₀) (H : ℕ)
     (hmap : ∀ f : F.Data 0, ∀ i, M.map f i = readout (h := fun i : CompIn F.G.comps => hr i.1.root)
       I.K F.Nout I.Pd I.Pg (datum I.K (I.B f)) i)
     (hsolve : ∀ f : F.Data 0, ∃ (u : ∀ v : CompIn F.G.comps × Fin (H + 1), ℝ →
-        TorusHk (I.K v) (hr v.1.1.root))
-      (w : ∀ v : CompIn F.G.comps × Fin (H + 1), ℝ → TorusHk (I.K v + 1) (hr v.1.1.root)),
-      IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (H + 1) => hr v.1.1.root)
+        TorusHk (I.K v) (hr v.1.val.root))
+      (w : ∀ v : CompIn F.G.comps × Fin (H + 1), ℝ → TorusHk (I.K v + 1) (hr v.1.val.root)),
+      IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (H + 1) => hr v.1.val.root)
         P.ν P.tS M.tp P.b P.Dord I.K P.Ac (preparationNeutralInitial H I.K (I.B f))
         (fun _ _ => 0) (fun _ _ => 0) u w ∧
       R.plainTrace M.tp f = plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root)
@@ -840,9 +840,9 @@ def CopiedPreparationWitnessJoinStatement (F : Request hr D Dm bw j₀) (H : ℕ
       ∀ i, (truncateTorusHk (Nat.zero_le _) (I.B f i)).toFunction.jet (valueIndex2 0)
         =ᵐ[volume.restrict unitCube] fun _ => cv i)
     (_hsolve : ∀ f : F.Data 0, ∃ (u : ∀ v : CompIn F.G.comps × Fin (H + 1), ℝ →
-        TorusHk (I.K v) (hr v.1.1.root))
-      (w : ∀ v : CompIn F.G.comps × Fin (H + 1), ℝ → TorusHk (I.K v + 1) (hr v.1.1.root)),
-      IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (H + 1) => hr v.1.1.root)
+        TorusHk (I.K v) (hr v.1.val.root))
+      (w : ∀ v : CompIn F.G.comps × Fin (H + 1), ℝ → TorusHk (I.K v + 1) (hr v.1.val.root)),
+      IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (H + 1) => hr v.1.val.root)
         P.ν P.tS tp P.b P.Dord I.K P.Ac (preparationNeutralInitial H I.K (I.B f))
         (fun _ _ => 0) (fun _ _ => 0) u w ∧
       R.plainTrace tp f = plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root)
@@ -900,9 +900,9 @@ theorem copiedPreparationWitnessJoin (F : Request hr D Dm bw j₀) (H : ℕ)
       ∀ i, (truncateTorusHk (Nat.zero_le _) (I.B f i)).toFunction.jet (valueIndex2 0)
         =ᵐ[volume.restrict unitCube] fun _ => cv i)
     (hsolve : ∀ f : F.Data 0, ∃ (u : ∀ v : CompIn F.G.comps × Fin (H + 1), ℝ →
-        TorusHk (I.K v) (hr v.1.1.root))
-      (w : ∀ v : CompIn F.G.comps × Fin (H + 1), ℝ → TorusHk (I.K v + 1) (hr v.1.1.root)),
-      IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (H + 1) => hr v.1.1.root)
+        TorusHk (I.K v) (hr v.1.val.root))
+      (w : ∀ v : CompIn F.G.comps × Fin (H + 1), ℝ → TorusHk (I.K v + 1) (hr v.1.val.root)),
+      IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (H + 1) => hr v.1.val.root)
         P.ν P.tS tp P.b P.Dord I.K P.Ac (preparationNeutralInitial H I.K (I.B f))
         (fun _ _ => 0) (fun _ _ => 0) u w ∧
       R.plainTrace tp f = plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root)

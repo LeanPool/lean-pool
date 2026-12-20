@@ -710,7 +710,7 @@ theorem source_pointwise (hc : LabelCoeffs G V V₀ ta tb) {κ lam ℓ ca R N : 
   · obtain ⟨hψ, hη⟩ := hsrc _ hg
     have hz : zeta ℓ ψ η p.2 ^ 2 = Real.exp (-(2 * ℓ * (ca * R))) := by
       simp only [zeta, hψ, hη, mul_one]
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring
@@ -793,7 +793,7 @@ theorem compare_init_bound {R ℓ ca : ℝ} {χ η ψ : Vec 2 → ℝ} (hχ1 : �
     · have hψy := hP12 y h1
       have hzy : zeta ℓ ψ η y ^ 2 = Real.exp (-(2 * ℓ * (ca * R))) * η y ^ 2 := by
         simp only [zeta, hψy]
-        rw [mul_pow, ← Real.exp_nat_mul]
+        rw [mul_pow, ← Real.exp_natCast_mul]
         congr 2
         push_cast; ring
       rw [hzy]
@@ -934,7 +934,7 @@ theorem compare_extract {R s₀ t₁ Λ ℓ Y : ℝ} (hΛ : 0 ≤ Λ) {U Uf : �
   have hY0 : 0 ≤ Y := (sq_nonneg _).trans (hb0 s₀ ⟨le_rfl, (hτm.1.trans hτm.2).le⟩)
   have h7 : Real.exp (2 * Λ * (τ - s₀)) * tw Λ s₀ τ ^ 2 = 1 := by
     simp only [tw]
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     simp only [Nat.cast_ofNat]
     rw [← Real.exp_zero]
     congr 1; ring

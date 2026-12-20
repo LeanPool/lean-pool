@@ -293,7 +293,7 @@ theorem refFallback_jet_of_ne (B c : ℝ) (Jm : ℝ → Matrix (Fin 2) (Fin 2) �
     ‖iteratedFDeriv ℝ i (refFallback B c Jm k n d α l s) X‖ = 0 := by
   have e : refFallback B c Jm k n d α l s = fun _ => 0 :=
     funext fun X' => refFallback_of_ne B c Jm k hn d α l s X'
-  rw [e, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+  rw [e, iteratedFDeriv_fun_zero, norm_zero]
 
 /-- The fallback letter of order two, paired with the reference flux, vanishes. -/
 theorem refFallback_pair_jet (B c : ℝ) (hB : B ≠ 0) (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (k : ℤ)
@@ -306,7 +306,7 @@ theorem refFallback_pair_jet (B c : ℝ) (hB : B ≠ 0) (Jm : ℝ → Matrix (Fi
     rw [refFallback_two]
     change B * -(B⁻¹ * jmEntry Jm (c * s) 1 α l) + Jm (c * s) l (α 0) = 0
     rw [jmEntry_one, mul_neg, ← mul_assoc, mul_inv_cancel₀ hB, one_mul, neg_add_cancel]
-  rw [e, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+  rw [e, iteratedFDeriv_fun_zero, norm_zero]
 
 end AVRegularity.CycleComparison.Assembly
 end
@@ -658,7 +658,7 @@ theorem oc_means (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
                     (fun k => ocChart α q Λ m (Φ (m - 1)) hφ (ocPulseChartIndex α q Λ m k))
                     (fun k => ocChartInv α q Λ m (Φ (m - 1)) hφ (ocPulseChartIndex α q Λ m k))
                     (obsStart α q Λ m ν tp) (obsEnd α q Λ m ν (tp + Tobs)) Lb r v u d) *
-                  (ENNReal.ofReal (B * ocEpsilon q Λ (m - 1) ^ (d.1 - 2)))⁻¹) +
+                  (ENNReal.ofReal (B * ocEpsilon q Λ (m - 1) ^ (d.val - 2)))⁻¹) +
               ∑ d : Finset.Icc 2 (Nc + D),
                 coefficientSeminorm (Real.sqrt (B * ocTauPP α q Λ m)) K' tp (tp + Tobs)
                   (ceLetter (ocObsPulses α q Λ m tp (tp + Tobs)) (fun k => F.weight (pp k))
@@ -667,7 +667,7 @@ theorem oc_means (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
                     (fun k => ocChart α q Λ m (Φ (m - 1)) hφ (ocPulseChartIndex α q Λ m k))
                     (fun k => ocChartInv α q Λ m (Φ (m - 1)) hφ (ocPulseChartIndex α q Λ m k))
                     (obsStart α q Λ m ν tp) (obsEnd α q Λ m ν (tp + Tobs)) Lb r v u d) *
-                  (ENNReal.ofReal (B * Real.sqrt (B * ocTauPP α q Λ m) ^ (d.1 - 2)))⁻¹) ≤
+                  (ENNReal.ofReal (B * Real.sqrt (B * ocTauPP α q Λ m) ^ (d.val - 2)))⁻¹) ≤
             ENNReal.ofReal (2 * ((Nc + D : ℕ) : ℝ) ^ 2 * ((K' : ℝ) + 1) * (Ct * C₂) *
               (Real.sqrt (π u / π v) * (Coarse.maskedEdgeMatrix (familyAdj F) A ^ r) v u))) := by
   obtain ⟨Λ₀, Cw, hΛ₀, h6⟩ := LiftSetting.lift_setting α s hα₀ hα₁ hs₀ hs₁ q hq ζ hζ
@@ -876,7 +876,7 @@ theorem oc_diagonal (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
                 (fun k => ocChartInv α q Λ m (Φ (m - 1)) hφ (ocPulseChartIndex α q Λ m k))
                 (obsStart α q Λ m ν tp) (obsEnd α q Λ m ν (tp + Tobs)) Lsc
                 (ocRefFlux α q Λ ζ m ν) d) *
-            (ENNReal.ofReal (B * Real.sqrt (B * ocTauPP α q Λ m) ^ (d.1 - 2)))⁻¹ ≤
+            (ENNReal.ofReal (B * Real.sqrt (B * ocTauPP α q Λ m) ^ (d.val - 2)))⁻¹ ≤
           ENNReal.ofReal (C4 * ocEpsilon q Λ (m - 1) ^ (2 * ocDelta α q)) := by
   obtain ⟨Cs, hCs1, Λs, hΛs, hlaws⟩ := scale_laws α s hα₀ hα₁ hs₀ hs₁ q hq ζ hζ
   obtain ⟨Kζ, hKζ, hsw⟩ := switching_le hζ

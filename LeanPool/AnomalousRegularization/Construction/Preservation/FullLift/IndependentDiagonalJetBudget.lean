@@ -51,14 +51,14 @@ theorem kernelSpan_first_column (S : KernelSpec) (t : ℝ)
     matrixContinuousLinearEquiv (S.span t) hS (basisVec 0) = S.H₁ t (basisVec 0) := by
   rw [matrixContinuousLinearEquiv_apply]
   ext a
-  simp [Matrix.toLin'_apply, Matrix.mulVec, KernelSpec.span, basisVec]
+  simp [Matrix.mulVecLin_apply, Matrix.mulVec, KernelSpec.span, basisVec]
 
 theorem kernelSpan_second_column (S : KernelSpec) (t : ℝ)
     (hS : IsUnit (S.span t).det) :
     matrixContinuousLinearEquiv (S.span t) hS (basisVec 1) = S.H₂ t (basisVec 1) := by
   rw [matrixContinuousLinearEquiv_apply]
   ext a
-  simp [Matrix.toLin'_apply, Matrix.mulVec, KernelSpec.span, basisVec]
+  simp [Matrix.mulVecLin_apply, Matrix.mulVec, KernelSpec.span, basisVec]
 
 end AVRegularity.Construction.Preservation.FullLift
 end
@@ -80,15 +80,15 @@ theorem native_kernel_schur_entry_le_of_priced_identity_prices
     (hc : ∀ j, j + 2 ≤ Dm → 0 ≤ c j)
     (hprice : ∀ v u γ,
       (∑ d : ↥(Finset.Icc 2 Dm),
-        ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.1)).toReal * c (d.1 - 2)) /
-          (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.1 - 2))) ≤
+        ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.val)).toReal * c (d.val - 2)) /
+          (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.val - 2))) ≤
         A * (‖(G.fam.identity v u γ).map‖ * (G.fam.identity v u γ).record.size *
           constituentPrice (G.fam.identity v u γ).record))
     (v u : CompIn G.comps) :
     kernelSchurMatrix ν ρ π n Dm a b c
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-      (fun v u γ d => G.physCoeff v u γ d.1) v u ≤
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
+      (fun v u γ d => G.physCoeff v u γ d.val) v u ≤
         A * pricedRecordMajorant π (fun _ => 1) G.fam v u := by
   classical
   unfold kernelSchurMatrix pricedRecordMajorant
@@ -99,8 +99,8 @@ theorem native_kernel_schur_entry_le_of_priced_identity_prices
   apply Finset.sum_le_sum
   intro γ _
   have hn : 0 ≤ ∑ d : ↥(Finset.Icc 2 Dm),
-      ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.1)).toReal * c (d.1 - 2)) /
-        (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.1 - 2)) := by
+      ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.val)).toReal * c (d.val - 2)) /
+        (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.val - 2)) := by
     apply Finset.sum_nonneg
     intro d _
     exact div_nonneg (mul_nonneg ENNReal.toReal_nonneg
@@ -156,12 +156,12 @@ namespace AVRegularity.Construction.Preservation.FullLift
 theorem kernelSpan_toLin_first_column (S : KernelSpec) (t : ℝ) :
     Matrix.toLin' (S.span t) (basisVec 0) = S.H₁ t (basisVec 0) := by
   ext a
-  simp [Matrix.toLin'_apply, Matrix.mulVec, KernelSpec.span, basisVec]
+  simp [Matrix.mulVecLin_apply, Matrix.mulVec, KernelSpec.span, basisVec]
 
 theorem kernelSpan_toLin_second_column (S : KernelSpec) (t : ℝ) :
     Matrix.toLin' (S.span t) (basisVec 1) = S.H₂ t (basisVec 1) := by
   ext a
-  simp [Matrix.toLin'_apply, Matrix.mulVec, KernelSpec.span, basisVec]
+  simp [Matrix.mulVecLin_apply, Matrix.mulVec, KernelSpec.span, basisVec]
 
 theorem linear_map_basis_deviation_le (H : Vec 2 →L[ℝ] Vec 2) {η : ℝ}
     (hH : ‖H - 1‖ ≤ η) (i : Fin 2) : ‖H (basisVec i) - basisVec i‖ ≤ η := by
@@ -225,8 +225,8 @@ theorem native_kernel_schur_bound_of_priced_identity_prices
     (hc : ∀ j, j + 2 ≤ Dm → 0 ≤ c j)
     (hprice : ∀ v u γ,
       (∑ d : ↥(Finset.Icc 2 Dm),
-        ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.1)).toReal * c (d.1 - 2)) /
-          (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.1 - 2))) ≤
+        ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.val)).toReal * c (d.val - 2)) /
+          (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.val - 2))) ≤
         A * (‖(G.fam.identity v u γ).map‖ * (G.fam.identity v u γ).record.size *
           constituentPrice (G.fam.identity v u γ).record))
     (hA : 0 ≤ A) (hrecord : SchurBound Sbound (pricedRecordMajorant π (fun _ => 1) G.fam)) :
@@ -234,7 +234,7 @@ theorem native_kernel_schur_bound_of_priced_identity_prices
       (kernelSchurMatrix ν ρ π n Dm a b c
         (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
         (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-        (fun v u γ d => G.physCoeff v u γ d.1)) := by
+        (fun v u γ d => G.physCoeff v u γ d.val)) := by
   have he := native_kernel_schur_entry_le_of_priced_identity_prices G P seedK freshK
     ν ρ a b A π n c hν hwidth hc hprice
   constructor
@@ -624,8 +624,8 @@ theorem native_constituentPhysical_positive_jet_budget
     (ν e E : ℝ) (v u : CompIn G.comps) (γ : G.fam.Γ v u)
     (d n : ℕ) (ρ B : ℝ) (hρ : 0 ≤ ρ) (hB : 0 ≤ B) (t : Set.Icc a b)
     (g : OddSlot → Vec 2 →
-      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root))))
+      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root))))
     (hg : ∀ p y, g p y = nativeArrayAssembly (d - 1) (G.fam.identity v u γ).map
       (fun a A => transportedCoeff (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor
         G.level p.1) t)
@@ -640,11 +640,11 @@ theorem native_constituentPhysical_positive_jet_budget
     ρ ^ n * ‖iteratedFDeriv ℝ n
       (constituentPhysical G.fam ν e E G.actual v u γ d t) x‖ ≤ B := by
   let outputNormedGroup : NormedAddCommGroup
-      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) := inferInstance
+      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) := inferInstance
   let outputNormedSpace : NormedSpace ℝ
-      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) := inferInstance
+      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) := inferInstance
   let f := fun p y => G.fam.weight p t • g p y
   have he : constituentPhysical G.fam ν e E G.actual v u γ d t = fun y => ∑ᶠ p, f p y := by
     funext y
@@ -679,7 +679,7 @@ theorem native_constituentPhysical_positive_jet_budget
       have hh := mul_le_mul_of_nonneg_left (hjet p hout y) (G.fam.weight_nonneg p t)
       convert hh using 1; ring
     · rw [hz p hout, iteratedFDeriv_fun_zero, G.fam.weight_zero p t hout]
-      simp only [Pi.zero_apply, norm_zero, mul_zero, zero_mul, le_refl]
+      simp only [norm_zero, mul_zero, zero_mul, le_refl]
 
 end AVRegularity.Construction.Preservation.FullLift
 end
@@ -931,7 +931,7 @@ theorem native_lift_fiber_measurable (G : GenStage D hr Dm bw j₀)
       ocPulseWindow D.α D.q D.Λ G.level p.1 := fun t =>
     ⟨D.cellScaleSq G.level * t.1,
       EntryWeakProofs.weak_lift_clock_in_pulse_window D hΛ hζ hband G.level p.1 t.1 t.2⟩
-  exact hm.comp ((measurable_const.mul measurable_subtype_coe).subtype_mk : Measurable clock)
+  exact hm.comp ((measurable_const.mul measurable_subtypeVal).subtype_mk : Measurable clock)
 
 end AVRegularity.Construction.Preservation.FullLift
 end
@@ -1017,10 +1017,10 @@ theorem native_familyLiftData_edge_coeff_shift (G : GenStage D hr Dm bw j₀)
     (htorus : IsTorusCompatible G.fam G.actual (D.eps (G.level - 1)))
     (slot : OddSlot) {ρ : ℝ} (hρ : ρ ≠ 0) (p : Fin 2 → ℤ)
     (v u : CompIn G.comps) (d : Finset.Icc 2 Dm)
-    (γ : Constituent d.1 (hr u.1.root) (hr v.1.root))
-    (hγ : γ ∈ (familyLiftData D G.level slot.1 (nativeChain G.level slot.1) ρ
+    (γ : Constituent d.val (hr u.val.root) (hr v.val.root))
+    (hγ : γ ∈ (familyLiftData D G.level slot.val (nativeChain G.level slot.val) ρ
       (G.fam.fiber slot (G.actual slot))).edge v u d)
-    (α : AVRegularity.Sobolev.DerivativeWord2 (d.1 - 1)) (t : ℝ) (X z : Vec 2) :
+    (α : AVRegularity.Sobolev.DerivativeWord2 (d.val - 1)) (t : ℝ) (X z : Vec 2) :
     γ.coeff α t (X + ρ⁻¹ • latticeShift p) z = γ.coeff α t X z := by
   exact CycleComparison.Assembly.liftEdges_fiber_coeff_shift hρ htorus
     (D.cellScaleSq G.level) slot p hγ α t X z

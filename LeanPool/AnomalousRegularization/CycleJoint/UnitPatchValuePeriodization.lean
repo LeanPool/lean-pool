@@ -128,7 +128,7 @@ variable {X : Type*} [AddCommGroup X] [Module ℝ X]
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeRawCouplingFlux_curve_superposition (μ : Measure ℝ) (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (w : X → ∀ i, ℝ → PlaneHk Set.univ (K i + 1) (h i))
     (hadd : ∀ x y i, w (x + y) i =ᵐ[μ] fun t => w x i t + w y i t)
@@ -971,9 +971,9 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 omit [Fintype ι] in
 theorem planeDiagonalGradientCoefficient_self_eq_metricFlux (K : ι → ℕ) (D : ℕ)
     (G : ∀ _v : ι, ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
-    (v : ι) (d : admissibleOrders K D v v) (hd : d.1 = 2) (t : ℝ) (z : Vec 2) :
+    (v : ι) (d : admissibleOrders K D v v) (hd : d.val = 2) (t : ℝ) (z : Vec 2) :
     planeDiagonalGradientCoefficient (h := h) K D G v v d t z =
-      metricFlux (h := h) (G v t z) (d.1 - 1) (a := v) rfl (by omega) := by
+      metricFlux (h := h) (G v t z) (d.val - 1) (a := v) rfl (by omega) := by
   rcases d with ⟨d, hde⟩
   change d = 2 at hd
   subst d
@@ -985,7 +985,7 @@ theorem planeDiagonalGradientCoefficient_eq_scalar_chain (K : ι → ℕ) (D : �
     (d : admissibleOrders (fun q : Fin 1 × ι => K q.2) D p p') (t : ℝ) (z : Vec 2) :
     planeDiagonalGradientCoefficient (h := h) K D (fun _ r x => G r x - 1) p.2 p'.2 d t z =
       planeChainCoefficient (geometryScalarData D G) (fun _ => K) p p' d t z := by
-  by_cases hd : d.1 = 2
+  by_cases hd : d.val = 2
   · by_cases hv : p.2 = p'.2
     · have hpp : p = p' := Prod.ext (Subsingleton.elim _ _) hv
       subst p'
@@ -1022,7 +1022,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeHomogeneous_normalized_weak_test (K : ι → ℕ) (D : ℕ)
     {ν a b : ℝ} (hν : 0 < ν) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (u : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))

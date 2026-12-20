@@ -20,6 +20,6 @@ namespace AVRegularity
 
 /-- `ψ(t,y) = ∑_{k odd} p_k(t) ψ_{m,k}(y)`. At each `t` at most one odd pulse is active. -/
 noncomputable def ocPulseStream (α q : ℝ) (Λ : ℕ) (ζ : ℝ → ℝ) (m : ℕ) (t : ℝ) (y : Vec 2) : ℝ :=
-  ∑' k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 t * ocShear α q Λ m k.1 y
+  ∑' k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val t * ocShear α q Λ m k.val y
 
 end AVRegularity

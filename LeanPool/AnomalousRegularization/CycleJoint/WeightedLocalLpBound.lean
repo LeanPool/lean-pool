@@ -100,7 +100,7 @@ theorem diffusionNormalizedCoefficient_joint_measurable {ν a b : ℝ} (hν : 0 
     (⟨ν⁻¹ * p.1, inv_mul_mem_Icc_of_scaled hν p.1.property⟩, p.2)
   have hT : Measurable T :=
     (((measurable_const (a := ν⁻¹)).mul
-      (measurable_subtype_coe.comp measurable_fst)).subtype_mk).prodMk
+      (measurable_subtypeVal.comp measurable_fst)).subtype_mk).prodMk
       measurable_snd
   exact (measurable_const (a := ν⁻¹)).smul (hA.comp hT)
 
@@ -476,7 +476,7 @@ theorem finite_quadratic_energy_sum_le (energy : E → ℝ≥0∞) (hz : energy 
   | @insert i s hi ih =>
     rw [Finset.sum_insert hi, Finset.sum_insert hi, Finset.card_insert_of_notMem hi, pow_succ]
     have hp : (1 : ℝ≥0∞) ≤ 2 ^ s.card := by
-      simpa only [one_pow] using pow_le_pow_left' (by norm_num : (1 : ℝ≥0∞) ≤ 2) s.card
+      simpa only [one_pow] using pow_le_pow_left (by norm_num : (1 : ℝ≥0∞) ≤ 2) s.card
     have hei : energy (f i) ≤ 2 ^ s.card * energy (f i) :=
       (one_mul (energy (f i))).symm.le.trans (mul_le_mul_of_nonneg_right hp zero_le)
     calc
@@ -624,7 +624,7 @@ theorem jointMeasurable_subwindow {X Y : Type*} [MeasurableSpace X] [MeasurableS
     (hf : Measurable (fun p : Set.Icc c d × X => f p.1 p.2)) :
     Measurable (fun p : Set.Icc a b × X => f p.1 p.2) := by
   let T : Set.Icc a b → Set.Icc c d := fun t => ⟨t.val, hsub t.property⟩
-  have hT : Measurable T := measurable_subtype_coe.subtype_mk
+  have hT : Measurable T := measurable_subtypeVal.subtype_mk
   exact hf.comp (hT.prodMap measurable_id)
 
 end AVRegularity.CycleJointProofs
@@ -777,7 +777,7 @@ theorem matrixTimeWindow_measurable (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2
     (hG : Measurable (fun p : ℝ × Vec 2 => G p.1 p.2)) (a b : ℝ) :
     Measurable (fun p : Set.Icc a b × Vec 2 => G p.1 p.2) := by
   have hp : Measurable (fun p : Set.Icc a b × Vec 2 => ((p.1 : ℝ), p.2)) :=
-    (measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd
+    (measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd
   exact hG.comp hp
 
 end AVRegularity.CycleJointProofs

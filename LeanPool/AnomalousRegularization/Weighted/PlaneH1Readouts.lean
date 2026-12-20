@@ -729,8 +729,8 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
 
 theorem ofFiber_slowFlux_one_eq (edge : ConstituentEdges D h) (v u : ι)
     (o : Finset.Icc 2 D) (k : Fin (edge v u o).length)
-    (w : DerivativeWord2 (o.1 - 1)) :
-    (ChartedFamily.ofFiber edge).slowFlux 1 () () v u ⟨o, k⟩ o.1 w =
+    (w : DerivativeWord2 (o.val - 1)) :
+    (ChartedFamily.ofFiber edge).slowFlux 1 () () v u ⟨o, k⟩ o.val w =
       ((edge v u o).get k).coeff w := by
   funext t X z
   simp only [ChartedFamily.slowFlux, ChartedFamily.ofFiber, dite_true, inv_one, one_smul]
@@ -738,13 +738,13 @@ theorem ofFiber_slowFlux_one_eq (edge : ConstituentEdges D h) (v u : ι)
 theorem ofFiber_jetSupOn_le_jetSupFam (edge : ConstituentEdges D h)
     (dom : Set (ℝ × Vec 2)) (v u : ι)
     (o : Finset.Icc 2 D) (k : Fin (edge v u o).length)
-    (w : DerivativeWord2 (o.1 - 1)) (r q : ℕ) :
+    (w : DerivativeWord2 (o.val - 1)) (r q : ℕ) :
     jetSupOn dom r q (((edge v u o).get k).coeff w) ≤
       jetSupFam (fun _ : (ChartedFamily.ofFiber edge).Index => dom) r q
-        (fun x => (ChartedFamily.ofFiber edge).slowFlux 1 x.1 x.2 v u ⟨o, k⟩ o.1 w) := by
+        (fun x => (ChartedFamily.ofFiber edge).slowFlux 1 x.1 x.2 v u ⟨o, k⟩ o.val w) := by
   rw [← ofFiber_slowFlux_one_eq edge v u o k w]
   exact le_iSup (fun x : (ChartedFamily.ofFiber edge).Index =>
-    jetSupOn dom r q ((ChartedFamily.ofFiber edge).slowFlux 1 x.1 x.2 v u ⟨o, k⟩ o.1 w))
+    jetSupOn dom r q ((ChartedFamily.ofFiber edge).slowFlux 1 x.1 x.2 v u ⟨o, k⟩ o.val w))
     ⟨(), ()⟩
 end
 

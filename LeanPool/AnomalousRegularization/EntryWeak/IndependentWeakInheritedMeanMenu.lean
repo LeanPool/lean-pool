@@ -471,11 +471,11 @@ theorem uniform_weak_stage_eddy_mean_family (α s q : ℝ)
       IsOCStreamSeq α q Λ ζ D.Φ → IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ →
       ∀ bw j₀ level minBase, M ≤ minBase → D.term < level → ∀ Dm sX,
       ∀ Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ),
-      (∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.1 A →
-        IsLiftSequence (familyLiftData (Dm := Dm) D level p.1 A (D.eps (level - 1))
-          (fun _ _ _ => [])) sX sZ (D.slotStart level p.1 / D.cellScaleSq level)
-          ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
-          N 0 (Cc p.1 A)) →
+      (∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.val A →
+        IsLiftSequence (familyLiftData (Dm := Dm) D level p.val A (D.eps (level - 1))
+          (fun _ _ _ => [])) sX sZ (D.slotStart level p.val / D.cellScaleSq level)
+          ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
+          N 0 (Cc p.val A)) →
       Nonempty (WeakEddyStageMeanFamily (D := D) (bw := bw) (j₀ := j₀)
         (level := level) (minBase := minBase) E χ Cc) := by
   obtain ⟨χ, BG, BV, hχ, hBG, hBV, E, M, hM, hprod⟩ :=
@@ -533,11 +533,11 @@ theorem native_copy (F : WeakEddyStageMeanFamily (D := D) (bw := bw) (j₀ := j�
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hweak : D.term < level)
     (Dm sX : ℕ)
-    (hCc : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.1 A →
-      IsLiftSequence (familyLiftData (Dm := Dm) D level p.1 A (D.eps (level - 1))
-        (fun _ _ _ => [])) sX sZ (D.slotStart level p.1 / D.cellScaleSq level)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
-        N 0 (Cc p.1 A))
+    (hCc : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.val A →
+      IsLiftSequence (familyLiftData (Dm := Dm) D level p.val A (D.eps (level - 1))
+        (fun _ _ _ => [])) sX sZ (D.slotStart level p.val / D.cellScaleSq level)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
+        N 0 (Cc p.val A))
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
     (n : Finset.Icc 2 (N + 1)) (d : ℕ) (hd : d ∈ Finset.Icc 2 n.val)
     (word : DerivativeWord2 (d - 1)) (Y : Vec (2 + 4 * c.chain.1.children.length))
@@ -620,11 +620,11 @@ theorem native_anchor_copy (F : WeakEddyStageMeanFamily (D := D) (bw := bw) (j�
     (hbw : bw ≤ 1 / 10000)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hweak : D.term < level)
     (Dm sX : ℕ)
-    (hCc : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.1 A →
-      IsLiftSequence (familyLiftData (Dm := Dm) D level p.1 A (D.eps (level - 1))
-        (fun _ _ _ => [])) sX sZ (D.slotStart level p.1 / D.cellScaleSq level)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
-        N 0 (Cc p.1 A))
+    (hCc : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.val A →
+      IsLiftSequence (familyLiftData (Dm := Dm) D level p.val A (D.eps (level - 1))
+        (fun _ _ _ => [])) sX sZ (D.slotStart level p.val / D.cellScaleSq level)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
+        N 0 (Cc p.val A))
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
     (n : Finset.Icc 2 (N + 1)) (d : ℕ) (hd : d ∈ Finset.Icc 2 n.val)
     (word : DerivativeWord2 (d - 1))

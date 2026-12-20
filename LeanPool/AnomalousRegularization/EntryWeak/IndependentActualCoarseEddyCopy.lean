@@ -83,23 +83,24 @@ theorem IndependentWeakMeanArrayProduction.sampled_reference_native
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hbw : 0 < bw) (hbw₁ : bw ≤ 1 / 10000)
     (d : ℕ) (word : DerivativeWord2 (d - 1)) (hd : 2 ≤ d) (hdn : d ≤ n)
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.1 c.slot.1)
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.1)
     (Y : Vec (2 + 4 * c.chain.1.children.length)) (t : ℝ) (z : Vec 2)
-    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.1 (weakStageAppendedNativeChain c Y slot.1 t
+    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.val (weakStageAppendedNativeChain c Y
+      slot.val t
       z))
     (hell : |D.eps level / D.eps (level - 1)| ≤ 1)
     (hc : ∀ j, ‖independentFreshChildProjection j false
       (independentStoredParameterProjection (4 * c.chain.1.children.length) Y)‖ ≤ 3 / 16)
     (hY : ‖independentIntrinsicSlowProjection (4 * c.chain.1.children.length) Y‖ ≤ 1 / 8)
-    (hδ : ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot.1) t z‖ ≤ 1 / 16)
-    (tt : ℝ) (ht : (D.cellScaleSq fine)⁻¹ * tt ∈ weakStageMeanClockWindow D fine slot.1)
+    (hδ : ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot.val) t z‖ ≤ 1 / 16)
+    (tt : ℝ) (ht : (D.cellScaleSq fine)⁻¹ * tt ∈ weakStageMeanClockWindow D fine slot.val)
     (zz : Vec 2) :
     let cf := c.zeroChild (by omega : 1 ≤ D.Λ) hbw slot hs
     let cn := c.appendNative Y slot t z hA
     M.field (cf.relevel he) d word tt zz (independentIntrinsicParameterPacking (4 *
       cf.chain.1.children.length) 0
-      (weakZeroChildParameterPacking c.chain.1 slot.1
-        (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot.1
+      (weakZeroChildParameterPacking c.chain.1 slot.val
+        (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot.val
           (D.eps level / D.eps (level - 1)) t (z, Y)))) =
       native slot (cn.relevel he).chain d word tt := by
   have hg := weakStageSampled_reference_field hq hΛ hbw hbw₁
@@ -128,7 +129,7 @@ def IndependentWeakMeanArrayProduction.referenceField
     (M : IndependentWeakMeanArrayProduction D bw j₀ fine minBase (cap + 1) H n θ B native)
     (he : level + 1 = fine) (hΛ : 1 ≤ D.Λ) (hbw : 0 < bw)
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.1 c.slot.1)
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.1)
     (d : ℕ) (word : DerivativeWord2 (d - 1))
     (t : ℝ) (z : Vec 2) (W : Vec (2 + 4 * (c.chain.1.children.length + 1))) : Vec 2 :=
   let cf := (c.zeroChild hΛ hbw slot hs).relevel he
@@ -144,21 +145,22 @@ theorem IndependentWeakMeanArrayProduction.referenceField_native
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hbw : 0 < bw) (hbw₁ : bw ≤ 1 / 10000)
     (d : ℕ) (word : DerivativeWord2 (d - 1)) (hd : 2 ≤ d) (hdn : d ≤ n)
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.1 c.slot.1)
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.1)
     (Y : Vec (2 + 4 * c.chain.1.children.length)) (t : ℝ) (z : Vec 2)
-    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.1 (weakStageAppendedNativeChain c Y slot.1 t
+    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.val (weakStageAppendedNativeChain c Y
+      slot.val t
       z))
     (hell : |D.eps level / D.eps (level - 1)| ≤ 1)
     (hc : ∀ j, ‖independentFreshChildProjection j false
       (independentStoredParameterProjection (4 * c.chain.1.children.length) Y)‖ ≤ 3 / 16)
     (hY : ‖independentIntrinsicSlowProjection (4 * c.chain.1.children.length) Y‖ ≤ 1 / 8)
-    (hδ : ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot.1) t z‖ ≤ 1 / 16)
-    (tt : ℝ) (ht : (D.cellScaleSq fine)⁻¹ * tt ∈ weakStageMeanClockWindow D fine slot.1)
+    (hδ : ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot.val) t z‖ ≤ 1 / 16)
+    (tt : ℝ) (ht : (D.cellScaleSq fine)⁻¹ * tt ∈ weakStageMeanClockWindow D fine slot.val)
     (zz : Vec 2) :
     let cn := c.appendNative Y slot t z hA
     M.referenceField he (by omega) hbw c slot hs d word tt zz
       (independentIntrinsicParameterPacking (4 * (c.chain.1.children.length + 1)) 0
-        (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot.1
+        (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot.val
           (D.eps level / D.eps (level - 1)) t (z, Y))) =
       native slot (cn.relevel he).chain d word tt := by
   dsimp only [IndependentWeakMeanArrayProduction.referenceField]
@@ -183,7 +185,7 @@ theorem IndependentWeakMeanArrayProduction.referenceField_phase
     (M : IndependentWeakMeanArrayProduction D bw j₀ fine minBase (cap + 1) H n θ B native)
     (he : level + 1 = fine) (hΛ : 1 ≤ D.Λ) (hbw : 0 < bw)
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.1 c.slot.1)
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.1)
     (d : ℕ) (word : DerivativeWord2 (d - 1)) :
     ∀ δ ∈ independentFreshPhaseTranslations (c.chain.1.children.length + 1),
       IndependentSourceTranslationInvariant δ (M.referenceField he hΛ hbw c slot hs d word) := by
@@ -211,8 +213,8 @@ theorem IndependentWeakMeanArrayProduction.referenceField_geometry
     (he : level + 1 = fine) (hΛ : 1 ≤ D.Λ) (hbw : 0 < bw)
     (c c' : WeakStageProductionContext D bw j₀ level minBase cap)
     (hslot : c.slot = c'.slot) (hdepth : c.chain.1.children.length = c'.chain.1.children.length)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.1 c.slot.1)
-    (hs' : IsScheduledIn D level slot.1 c'.slot.1)
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.1)
+    (hs' : IsScheduledIn D level slot.val c'.slot.1)
     (d : ℕ) (word : DerivativeWord2 (d - 1))
     (P : Vec (4 * c.chain.1.children.length)) (Q : Vec (4 * c'.chain.1.children.length))
     (hP : ∀ j, ‖independentFreshChildProjection j false P‖ ≤ 3 / 16)
@@ -222,16 +224,16 @@ theorem IndependentWeakMeanArrayProduction.referenceField_geometry
     (X : Vec 2) (hX : ‖X‖ < 1 / 8)
     (hell : |D.eps level / D.eps (level - 1)| ≤ 1)
     (t : ℝ) (z : Vec 2)
-    (hδ : ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot.1) t z‖ ≤ 1 / 16)
+    (hδ : ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot.val) t z‖ ≤ 1 / 16)
     (tt : ℝ) (zz : Vec 2) :
     M.referenceField he hΛ hbw c slot hs d word tt zz
       (independentIntrinsicParameterPacking (4 * (c.chain.1.children.length + 1)) 0
-        (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot.1
+        (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot.val
           (D.eps level / D.eps (level - 1)) t
           (z, independentIntrinsicParameterPacking (4 * c.chain.1.children.length) X P))) =
     M.referenceField he hΛ hbw c' slot hs' d word tt zz
       (independentIntrinsicParameterPacking (4 * (c'.chain.1.children.length + 1)) 0
-        (independentFreshCoarseAppendPacking c'.chain.1.children.length D level c'.slot.1 slot.1
+        (independentFreshCoarseAppendPacking c'.chain.1.children.length D level c'.slot.1 slot.val
           (D.eps level / D.eps (level - 1)) t
           (z, independentIntrinsicParameterPacking (4 * c'.chain.1.children.length) X Q))) := by
   dsimp only [IndependentWeakMeanArrayProduction.referenceField]
@@ -239,17 +241,17 @@ theorem IndependentWeakMeanArrayProduction.referenceField_geometry
   let cf := (c.zeroChild hΛ hbw slot hs).relevel he
   let cg := (c'.zeroChild hΛ hbw slot hs').relevel he
   refine M.geometry cf cg rfl ?_ d word _ _ ?_ ?_ ?_ 0 (by simp only [norm_zero]; norm_num) tt zz
-  · change (weakZeroChildAnchor c.chain.1 slot.1).children.length =
-      (weakZeroChildAnchor c'.chain.1 slot.1).children.length
+  · change (weakZeroChildAnchor c.chain.1 slot.val).children.length =
+      (weakZeroChildAnchor c'.chain.1 slot.val).children.length
     simp only [weakZeroChildAnchor, List.length_append, List.length_singleton, hdepth]
-  · exact weakStageSampled_reference_center_bound c slot.1 _ hell _ t z
+  · exact weakStageSampled_reference_center_bound c slot.val _ hell _ t z
       (by simpa only [independentIntrinsicParameterPacking_stored] using hP)
       (by simpa only [independentIntrinsicParameterPacking_slow] using hX.le) hδ
-  · apply weakStageSampled_reference_center_bound c' slot.1 _ hell _ t z
+  · apply weakStageSampled_reference_center_bound c' slot.val _ hell _ t z
       (by simpa only [independentIntrinsicParameterPacking_stored] using hQ)
       (by simpa only [independentIntrinsicParameterPacking_slow] using hX.le)
     simpa only [hslot] using hδ
-  · exact weakStageZeroChildReference_geometry_congr hΛ c c' hslot P Q hgeom slot.1 t z X
+  · exact weakStageZeroChildReference_geometry_congr hΛ c c' hslot P Q hgeom slot.val t z X
 
 end AVRegularity.EntryWeakProofs
 end
@@ -400,21 +402,22 @@ theorem IndependentWeakMeanArrayProduction.sampledField_native
     (he : level + 1 = fine) (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hbw : 0 < bw) (hbw₁ : bw ≤ 1 / 10000)
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.1 c.slot.1)
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.1)
     (Y : Vec (2 + 4 * c.chain.1.children.length))
     (hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.1 bw (D.eps (level - 1))
       j₀ level c.slot.1)
-    (t : ℝ) (ht : t ∈ weakStageCutoffWindow D fine slot.1) (z : Vec 2)
-    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.1 (weakStageAppendedNativeChain c Y slot.1 t
+    (t : ℝ) (ht : t ∈ weakStageCutoffWindow D fine slot.val) (z : Vec 2)
+    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.val (weakStageAppendedNativeChain c Y
+      slot.val t
       z))
     (hell : |D.eps level / D.eps (level - 1)| ≤ 1)
-    (hδ : ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot.1) t z‖ ≤ 1 / 16)
+    (hδ : ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot.val) t z‖ ≤ 1 / 16)
     (d : ℕ) (hd : 2 ≤ d) (word : DerivativeWord2 (d - 1)) :
     actualWeakSampledPiolaField D c.chain.1 (D.eps (level - 1)) (D.eps level / D.eps (level - 1))
-      slot.1 (weakStageCutoffWindow D fine slot.1) n
+      slot.val (weakStageCutoffWindow D fine slot.val) n
       (M.referenceField he (by omega) hbw c slot hs) d word t z Y =
     transportedCoeff
-      (fun w => (childTransition D slot.1 t
+      (fun w => (childTransition D slot.val t
         (((actualIndependentCoarseParameterChain D c.chain.1
           (independentStoredParameterProjection (4 * c.chain.1.children.length) Y)).recenter D
           (D.eps (level - 1) • independentIntrinsicSlowProjection (4 * c.chain.1.children.length)
@@ -425,12 +428,12 @@ theorem IndependentWeakMeanArrayProduction.sampledField_native
   have hΛ₁ : 1 ≤ D.Λ := by omega
   have hctx : c.chain.1.ctxLevel = level := c.chain.2.1
   have hslot : c.chain.1.slot = c.slot.1 := c.chain.2.2.2.2.1
-  apply actualWeakSampledPiolaField_native_copy D c.chain.1 _ _ slot.1 _ n
+  apply actualWeakSampledPiolaField_native_copy D c.chain.1 _ _ slot.val _ n
     (M.referenceField he hΛ₁ hbw c slot hs) d word t ht z Y
   · funext w
     have hm := independentFreshClampedTransferMatrix_native c.chain.1.children.length D hΛ₁
       (actualIndependentCoarseParameterChain D c.chain.1) c.chain.1.ctxLevel
-      (D.eps (level - 1)) slot.1 t (z, Y) hY.1.1.2 w
+      (D.eps (level - 1)) slot.val t (z, Y) hY.1.1.2 w
     simpa only [hctx] using hm
   · intro e he' β
     have he₁ : 2 ≤ e := by have := (Finset.mem_Icc.mp he').1; omega
@@ -438,7 +441,7 @@ theorem IndependentWeakMeanArrayProduction.sampledField_native
     have hc j := (actualIndependentCoarseStoredCarrier_center_bound D hq hΛ c.chain.1 bw hbw₁
       _ hY.1.1.1 j).trans (by norm_num : (1 / 8 : ℝ) ≤ 3 / 16)
     have hm := M.referenceField_native he hq hΛ hbw hbw₁ e β he₁ he₂ c slot hs Y t z hA hell
-      hc hY.2.le hδ t (weakStageCutoffWindow_clock D hΛ₁ hζ hband fine slot.1 t ht) 0
+      hc hY.2.le hδ t (weakStageCutoffWindow_clock D hΛ₁ hζ hband fine slot.val t ht) 0
     funext a
     unfold actualWeakSampledPiolaArray independentTimeWindowSource
       independentFreshCoarseAppendedSource
@@ -464,8 +467,8 @@ theorem IndependentWeakMeanArrayProduction.sampledField_geometry
     (he : level + 1 = fine) (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) (hbw : 0 < bw)
     (c c' : WeakStageProductionContext D bw j₀ level minBase cap)
     (hslot : c.slot = c'.slot) (hdepth : c.chain.1.children.length = c'.chain.1.children.length)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.1 c.slot.1)
-    (hs' : IsScheduledIn D level slot.1 c'.slot.1)
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.1)
+    (hs' : IsScheduledIn D level slot.val c'.slot.1)
     (d : ℕ) (word : DerivativeWord2 (d - 1))
     (P : Vec (4 * c.chain.1.children.length)) (Q : Vec (4 * c'.chain.1.children.length))
     (hP : ∀ j, ‖independentFreshChildProjection j false P‖ ≤ 3 / 16)
@@ -475,12 +478,12 @@ theorem IndependentWeakMeanArrayProduction.sampledField_geometry
     (X : Vec 2) (hX : ‖X‖ < 1 / 8)
     (hell : |D.eps level / D.eps (level - 1)| ≤ 1)
     (I : Set ℝ) (t : ℝ) (z : Vec 2)
-    (hδ : t ∈ I → ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot.1) t z‖ ≤ 1 / 16) :
+    (hδ : t ∈ I → ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot.val) t z‖ ≤ 1 / 16) :
     actualWeakSampledPiolaField D c.chain.1 (D.eps (level - 1)) (D.eps level / D.eps (level - 1))
-      slot.1 I n (M.referenceField he hΛ hbw c slot hs) d word t z
+      slot.val I n (M.referenceField he hΛ hbw c slot hs) d word t z
       (independentIntrinsicParameterPacking (4 * c.chain.1.children.length) X P) =
     actualWeakSampledPiolaField D c'.chain.1 (D.eps (level - 1)) (D.eps level / D.eps (level - 1))
-      slot.1 I n (M.referenceField he hΛ hbw c' slot hs') d word t z
+      slot.val I n (M.referenceField he hΛ hbw c' slot hs') d word t z
       (independentIntrinsicParameterPacking (4 * c'.chain.1.children.length) X Q) := by
   classical
   let Y := independentIntrinsicParameterPacking (4 * c.chain.1.children.length) X P
@@ -491,9 +494,9 @@ theorem IndependentWeakMeanArrayProduction.sampledField_geometry
   have hdslot : c'.chain.1.slot = c'.slot.1 := c'.chain.2.2.2.2.1
   by_cases ht : t ∈ I
   · have hB e β :
-        actualWeakSampledPiolaArray D c.chain.1 (D.eps level / D.eps (level - 1)) slot.1 I
+        actualWeakSampledPiolaArray D c.chain.1 (D.eps level / D.eps (level - 1)) slot.val I
           (M.referenceField he hΛ hbw c slot hs) e β t z Y =
-        actualWeakSampledPiolaArray D c'.chain.1 (D.eps level / D.eps (level - 1)) slot.1 I
+        actualWeakSampledPiolaArray D c'.chain.1 (D.eps level / D.eps (level - 1)) slot.val I
           (M.referenceField he hΛ hbw c' slot hs') e β t z Z := by
       have hm := M.referenceField_geometry he hΛ hbw c c' hslot hdepth slot hs hs' e β
         P Q hP hQ hgeom X hX hell t z (hδ ht) t 0
@@ -506,18 +509,18 @@ theorem IndependentWeakMeanArrayProduction.sampledField_geometry
     have hK :
         (fun w => independentFreshClampedTransferMatrix c.chain.1.children.length D
           (actualIndependentCoarseParameterChain D c.chain.1) c.chain.1.ctxLevel
-          (D.eps (level - 1)) slot.1 t (z, Y) w) =
+          (D.eps (level - 1)) slot.val t (z, Y) w) =
         (fun w => independentFreshClampedTransferMatrix c'.chain.1.children.length D
           (actualIndependentCoarseParameterChain D c'.chain.1) c'.chain.1.ctxLevel
-          (D.eps (level - 1)) slot.1 t (z, Z) w) := by
+          (D.eps (level - 1)) slot.val t (z, Z) w) := by
       funext w
       exact actualWeakClampedTransfer_reference_geometry hΛ hζ c c' hslot hdepth _
-        P Q hP hQ hgeom X hX slot.1 t z w
+        P Q hP hQ hgeom X hX slot.val t z w
     have heB :
         (fun e β => actualWeakSampledPiolaArray D c.chain.1 (D.eps level / D.eps (level - 1))
-          slot.1 I (M.referenceField he hΛ hbw c slot hs) e β t z Y) =
+          slot.val I (M.referenceField he hΛ hbw c slot hs) e β t z Y) =
         (fun e β => actualWeakSampledPiolaArray D c'.chain.1 (D.eps level / D.eps (level - 1))
-          slot.1 I (M.referenceField he hΛ hbw c' slot hs') e β t z Z) :=
+          slot.val I (M.referenceField he hΛ hbw c' slot hs') e β t z Z) :=
       funext fun e => funext fun β => hB e β
     funext a
     change (if t ∈ I then _ else 0) = (if t ∈ I then _ else 0)

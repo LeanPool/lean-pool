@@ -40,7 +40,7 @@ structure WeakComparisonEnergyInput {plan : WeakPassagePlan} {B} {A : WeakCoeffi
 def weakComparisonRowEnergy {plan : WeakPassagePlan} {B} {A : WeakCoefficientPhysical B}
     {R : WeakPassageRequest A} {c : WeakPassageInstance plan R} {r : WeakPassageRun c}
     {i : ℕ} (h : WeakComparisonEnergyInput r i) (v : CompIn (c.stage i).comps) : ℝ≥0∞ :=
-  (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.1))⁻¹ *
+  (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.val))⁻¹ *
     ((⨆ t ∈ Set.Icc (r.tq i) (r.a + A.T₀), ENNReal.ofReal (factorialNormSq 1 (h.e v t).val)) +
       ENNReal.ofReal (c.D.κ c.M) * ∫⁻ t in Set.Icc (r.tq i) (r.a + A.T₀),
         ENNReal.ofReal (gradFactorialNormSq 1 (h.ew v t).val))
@@ -50,7 +50,7 @@ squaring. Its finite reserve is the one selected by the passage plan before Dm. 
 def weakComparisonRowForcing {plan : WeakPassagePlan} {B} {A : WeakCoefficientPhysical B}
     {R : WeakPassageRequest A} {c : WeakPassageInstance plan R} {r : WeakPassageRun c}
     {i : ℕ} (h : WeakComparisonEnergyInput r i) (v : CompIn (c.stage i).comps) : ℝ≥0∞ :=
-  (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.1))⁻¹ *
+  (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.val))⁻¹ *
     ((ENNReal.ofReal (c.D.κ c.M))⁻¹ *
       (∫⁻ t in Set.Icc (r.tq i) (r.a + A.T₀),
         ENNReal.ofReal (factorialNormSq (plan.radius R * c.D.eps i) (h.F v t).val)) +

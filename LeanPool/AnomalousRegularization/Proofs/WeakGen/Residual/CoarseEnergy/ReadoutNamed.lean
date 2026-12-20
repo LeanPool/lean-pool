@@ -209,7 +209,7 @@ theorem partB_ordinary_energy (hCS : WeakReadoutCSStatement) (hMass : WeakReadou
       IsClassicalRep (Uhi (i - 1) v t) (aU t v) (k + 1))
     (n : ℕ) (hcV : Fintype.card (CompIn (c.stage i).comps) ≤ n)
     (hfib : ∀ v : Comp, (Finset.univ.filter
-      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.1 = v).card ≤ n)
+      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.val = v).card ≤ n)
     (CA Φ : ℝ) (hCA : 0 ≤ CA)
     (hA : ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
       ENNReal.ofReal (massNormSq (plan.radius R * c.D.eps (i - 1))
@@ -265,7 +265,7 @@ theorem partB_frontier_energy (hCS : WeakReadoutCSStatement)
       IsClassicalRep (Uhi (i - 1) v t) (aU t v) (k + 1))
     (n : ℕ) (hcV : Fintype.card (CompIn (c.stage i).comps) ≤ n)
     (hfib : ∀ v : Comp, (Finset.univ.filter
-      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.1 = v).card ≤ n)
+      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.val = v).card ≤ n)
     (Z : ℝ) (hZ : 0 ≤ Z)
     (hF : ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
       ENNReal.ofReal (∑ v : CompIn (c.stage (i - 1)).comps,
@@ -370,7 +370,7 @@ theorem weakCoarseReadoutEnergy_core {plan : WeakPassagePlan}
     (hn : ∀ (c : WeakPassageInstance plan R) (i : ℕ), c.M < i → i ≤ c.M + A.Jw →
       Fintype.card (CompIn (c.stage i).comps) ≤ n ∧
       ∀ v : Comp, (Finset.univ.filter
-        fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.1 = v).card ≤ n) :
+        fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.val = v).card ≤ n) :
     WeakCoarseReadoutEnergyBody plan kOf R
       (Real.sqrt (2 * n * n * CA) + Real.sqrt (2 * n * n * CF)) := by
   intro c r i hi hit h
@@ -524,7 +524,7 @@ theorem weakReadoutCount_at (plan : WeakPassagePlan) {B : WeakCoefficientBase}
     (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) :
     Fintype.card (CompIn (c.stage i).comps) ≤ weakReadoutCountConst A ∧
       ∀ v : Comp, (Finset.univ.filter
-        fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.1 = v).card ≤
+        fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.val = v).card ≤
           weakReadoutCountConst A := by
   classical
   unfold weakReadoutCountConst

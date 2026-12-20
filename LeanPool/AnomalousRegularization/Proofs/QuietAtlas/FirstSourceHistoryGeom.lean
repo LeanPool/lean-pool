@@ -66,23 +66,23 @@ structure ActualSuccessorWitness (D : OCData) (P : ProvParams) (Mn : SuccMenu)
       ∀ (p : OddSlot) (c : StageCtx D b j₀ G'.level p) (d : ℕ) (I : DerivativeWord2 (d - 1))
         (t : ℝ) (X z : Vec 2), 2 ≤ d →
         G'.fam.flux p c v' u' γ' d I t X z =
-          if IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-          then transferAt D G.level p.1 ((e v' u' γ').1.lam G.level Mn.η0)
+          if IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps (G'.level - 1) • X))
+          then transferAt D G.level p.val ((e v' u' γ').1.lam G.level Mn.η0)
             (((e v' u' γ').1.prov G.level).tags P).order
             ((e v' u' γ').1.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor
               (Cc (e v' u' γ').1)) t
-            (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+            (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
           else 0) ∧
      ((e v' u' γ').1.IsDiag →
       ∀ (p : OddSlot) (c : StageCtx D b j₀ G'.level p) (d : ℕ) (I : DerivativeWord2 (d - 1))
         (t : ℝ) (X z : Vec 2), 2 ≤ d →
         G'.fam.flux p c v' u' γ' d I t X z =
-          if IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
+          if IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps (G'.level - 1) • X))
           then ((e v' u' γ').1.lam G.level Mn.η0 *
               (D.κ G'.level * D.eps G'.level ^ (d - 2))⁻¹) •
             fluxCoeff (firstSourceFlux D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level)
               Mn.N Mn.p Mn.anchor Cc0 t
-              (c.1.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
+              (c.val.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
           else 0))
 
 open scoped Classical in
@@ -139,9 +139,10 @@ makes `Cc0 k A` the lift sequence of the edgeless family
 def DiagLabelHistoryInvariant (D : OCData) (Dm : ℕ) (b : ℝ) (j₀ m : ℕ) (ρ : ℝ) (N : ℕ)
     (Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)) (Mtop : ℕ) : Prop :=
   ∀ n ∈ insert 2 (Set.Icc 3 (N + 1)), ∀ (k : OddSlot) (ch ch' : StageCtx D b j₀ m k),
-    SameHistoryGeometry D Mtop m k.1 ch.1 ch'.1 →
-    ∀ t ∈ ocPulseWindow D.α D.q D.Λ m k.1, ∀ f : Vec 2 → ℝ,
-      diagLabelFlux D Dm m ρ Cc0 k.1 ch.1 n t f =ᶠ[𝓝 0] diagLabelFlux D Dm m ρ Cc0 k.1 ch'.1 n t f
+    SameHistoryGeometry D Mtop m k.val ch.val ch'.val →
+    ∀ t ∈ ocPulseWindow D.α D.q D.Λ m k.val, ∀ f : Vec 2 → ℝ,
+      diagLabelFlux D Dm m ρ Cc0 k.val ch.val n t f =ᶠ[𝓝 0] diagLabelFlux D Dm m ρ Cc0 k.val
+        ch'.val n t f
 
 open scoped Classical in
 /-- **(c) The array form of the first sources of an actual successor**: `firstSourceFlux_applyArr`

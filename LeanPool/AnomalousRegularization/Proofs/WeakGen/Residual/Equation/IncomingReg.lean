@@ -68,10 +68,10 @@ theorem weakIncoming_root_scalar {plan : WeakPassagePlan} {B : WeakCoefficientBa
   obtain ⟨u', w', hsol, hval⟩ := Reduction.weak_identification_core hb
     (show Applications.IsWeakSolutionOnWith _ _ _ _ _ _ Dθ from hθ) ha hT
   refine ⟨u', w', hsol, fun v t ht => ?_⟩
-  have hv : v.1 = ⟨0, []⟩ := by
+  have hv : v.val = ⟨0, []⟩ := by
     exact Finset.mem_singleton.1
-      ((Finset.ext_iff.1 (c.construction.2.1).2.1 v.1).1 v.2)
-  have hr : (⟨0, []⟩ : Comp) ∈ (c.stage (c.M + A.Jw)).comps := hv ▸ v.2
+      ((Finset.ext_iff.1 (c.construction.2.1).2.1 v.val).1 v.property)
+  have hr : (⟨0, []⟩ : Comp) ∈ (c.stage (c.M + A.Jw)).comps := hv ▸ v.property
   have hvv : v = ⟨_, hr⟩ := Subtype.ext hv
   have hrt := (r.reduction.2.2.1 hr t ⟨by
     have := r.reduction.1
@@ -103,7 +103,7 @@ solution of any system without edges, with the same value at every component. -/
 theorem kernelWeakSolutionTorus_of_row (hempty : ∀ i j, IsEmpty (Γ i j)) (ν t₀ t₁ : ℝ)
     (v : ℝ → Vec 2 → Vec 2) (D D' : ℕ)
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => E)))
     (C : ∀ i j (α : Γ i j), E →L[ℝ] G i j α)
     (S : ∀ i j (α : Γ i j), ℝ → (Lp (G i j α) 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]
@@ -136,7 +136,7 @@ end Row
 theorem weakIncoming_root {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} (c : WeakPassageInstance plan R)
     (r : WeakPassageRun c) :
-    ∃ (w : ∀ v : CompIn (c.stage (c.M + A.Jw)).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root))
+    ∃ (w : ∀ v : CompIn (c.stage (c.M + A.Jw)).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
       (Y : ∀ v u (_ : (c.stage (c.M + A.Jw)).fam.Γ v u), ℝ →
         TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.1.root)),
       WeakErrSol c r (c.M + A.Jw) (weakIncomingInit r (c.M + A.Jw)) (fun _ _ => 0)

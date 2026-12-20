@@ -88,7 +88,7 @@ theorem setting_v
 theorem setting_coeff
     (hS : IsLiftSetting Q π t₀ t₁ e ν B ρ E ℓ dstar εc lam par V H N K k L qs qf CG Cw Cj bb Θ)
     {s : ℕ} (hsX : s ≤ qs) (hsZ : s ≤ qf) {v u : ι} {d : Finset.Icc 2 Dm}
-    {γ : Constituent d.1 (h u) (h v)} (hγ : γ ∈ Q.edge v u d) (α : DerivativeWord2 (d.1 - 1))
+    {γ : Constituent d.val (h u) (h v)} (hγ : γ ∈ Q.edge v u d) (α : DerivativeWord2 (d.val - 1))
     {t : ℝ} (ht : t ∈ Icc t₀ t₁) (κ : Fin 2) :
     GoodField s (fun X z => γ.coeff α t X z κ) := by
   refine ⟨?_, fun X n x => ?_⟩
@@ -130,7 +130,7 @@ theorem stage_goodDat (G : GenStage D hr Dm b j₀) (m : ℕ)
   intro t ht d α κ
   by_cases hd : 2 ≤ d ∧ d ≤ (G.fam.identity v u γ).maxOrder ∧ d ≤ Dm
   · let γ' : Constituent (⟨d, Finset.mem_Icc.mpr ⟨hd.1, hd.2.2⟩⟩ : Finset.Icc 2 Dm).1
-        (hr u.1.root) (hr v.1.root) :=
+        (hr u.val.root) (hr v.val.root) :=
       { map := (G.fam.identity v u γ).map,
         coeff := fun α t X z => G.fam.flux p c v u γ d α (D.cellScaleSq m * t)
           ((ρ / D.eps (m - 1)) • X) z,
@@ -407,7 +407,7 @@ theorem lift_path_decomposition_of_smooth {D : OCData} {Dm : ℕ} {b : ℝ} {j�
         (pathEdges G σ ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
       sX sZ (D.slotStart m k / D.cellScaleSq m)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m) N h' (Ccπ h' σ))
-    (u v : CompIn G.comps) (f : Vec 2 → ℝ) (ev : hr u.1.root) (n : ℕ) (t : ℝ)
+    (u v : CompIn G.comps) (f : Vec 2 → ℝ) (ev : hr u.val.root) (n : ℕ) (t : ℝ)
     (ht : t ∈ Set.Icc (D.slotStart m k / D.cellScaleSq m)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m))
     (X : Vec 2) (j : Fin 2)
@@ -418,13 +418,13 @@ theorem lift_path_decomposition_of_smooth {D : OCData} {Dm : ℕ} {b : ℝ} {j�
         (fun _ Y => Pi.single u (f (liftLength D m • Y) • ev)) h' n t X z j v) =
       ∑ st : Fin h' → (Σ (v' u' : CompIn G.comps), G.fam.Γ v' u'),
         if hj : ∀ (i : ℕ) (hi : i + 1 < h'), (st ⟨i + 1, hi⟩).2.1 = (st ⟨i, by omega⟩).1 then
-          if (StagePath.src ⟨st, hj⟩ = u.1 ∧ StagePath.tgt ⟨st, hj⟩ = v.1) then
+          if (StagePath.src ⟨st, hj⟩ = u.val ∧ StagePath.tgt ⟨st, hj⟩ = v.1) then
             fieldCellMean (fun z => liftFluxX (familyLiftData D m k (nativeChain m k)
                 (liftLength D m) (pathEdges G ⟨st, hj⟩ ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
                 (Ccπ h' ⟨st, hj⟩)
                 (fun _ Y => Pi.single (0 : Fin (h' + 1)) (f (liftLength D m • Y))) h' n t X z j
                 (Fin.last h')) •
-              rootPathMap hr u.1.root (StagePath.mapList ⟨st, hj⟩) v.1.root ev
+              rootPathMap hr u.val.root (StagePath.mapList ⟨st, hj⟩) v.1.root ev
           else 0
         else 0 :=
 by

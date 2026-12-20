@@ -173,7 +173,7 @@ theorem prepared_retained_energy_at_stage
           (Γ := Gr.fam.Γ) (G := fun _ u _ => hr u.1.root) a b (rhoEnh D kI.cr m)
           (D.κ (m - 1)) Kres Dm,
         R.B = (fun (v u : CompIn Gr.comps) (γ : Gr.fam.Γ v u)
-          (d : ↥(Finset.Icc 2 Dm)) => Gr.physCoeff v u γ d.1) ∧
+          (d : ↥(Finset.Icc 2 Dm)) => Gr.physCoeff v u γ d.val) ∧
         R.C = (fun (v u : CompIn Gr.comps) (_ : Gr.fam.Γ v u) =>
           ContinuousLinearMap.id ℝ (hr u.1.root)) ∧
         R.S = Gr.sysS P seedK freshK φ₀ hφ₀ ∧

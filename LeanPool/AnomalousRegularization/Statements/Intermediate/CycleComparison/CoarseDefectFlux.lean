@@ -27,18 +27,18 @@ def coarseDefectFlux {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, CompleteSpace (h i)]
     (B : ℝ) (D H : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h v))
     (v : ι) (s : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => h v) :=
   WithLp.toLp 2 fun k =>
     (∑ l : Fin 2, (Jm s k l - B * (1 : Matrix (Fin 2) (Fin 2) ℝ) k l) •
         torusJetOrder (W v s) 1 (fun _ => l) x)
-    + (∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.1 - 1),
-        (AD d s x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k) • torusJetOrder (W v s) (d.1 - 1) α x)
+    + (∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.val - 1),
+        (AD d s x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k) • torusJetOrder (W v s) (d.val - 1) α x)
     + (∑ r ∈ Finset.Icc 1 H, ∑ u : ι, ∑ d : Finset.Icc 2 D,
-        (CE r v u d s x (WithLp.toLp 2 fun α => torusJetOrder (W u s) (d.1 - 1) α x)) k)
+        (CE r v u d s x (WithLp.toLp 2 fun α => torusJetOrder (W u s) (d.val - 1) α x)) k)
 
 end AVRegularity

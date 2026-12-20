@@ -189,10 +189,10 @@ theorem seamPair_apply (hcongr : PlaneChainMetricCongrStatement.{u, v})
         (cellTime q Λ m ν (twoSeam α q Λ m l₀) + ocTauPP α q Λ m / ocEll q Λ m ν ^ 2))) :
     ∃ Kp : (∀ x, Vec 2 → h x) →ₗ[ℝ] (∀ x, Vec 2 → h x),
     ∀ (K' : ι → ℕ) (_hK' : ∀ x, K' x ≤ Kmax)
-      (_hdMO : ∀ x y (o : Finset.Icc 2 D), MO.edge x y o ≠ [] → K' x + o.1 ≤ K' y + 2)
-      (_hdSO : ∀ x y (o : Finset.Icc 2 D), SO.edge x y o ≠ [] → K' x + o.1 ≤ K' y + 2)
-      (_hdMF : ∀ x y (o : Finset.Icc 2 D), MF.edge x y o ≠ [] → K' x + o.1 ≤ K' y + 2)
-      (_hdSF : ∀ x y (o : Finset.Icc 2 D), SF.edge x y o ≠ [] → K' x + o.1 ≤ K' y + 2)
+      (_hdMO : ∀ x y (o : Finset.Icc 2 D), MO.edge x y o ≠ [] → K' x + o.val ≤ K' y + 2)
+      (_hdSO : ∀ x y (o : Finset.Icc 2 D), SO.edge x y o ≠ [] → K' x + o.val ≤ K' y + 2)
+      (_hdMF : ∀ x y (o : Finset.Icc 2 D), MF.edge x y o ≠ [] → K' x + o.val ≤ K' y + 2)
+      (_hdSF : ∀ x y (o : Finset.Icc 2 D), SF.edge x y o ≠ [] → K' x + o.val ≤ K' y + 2)
       (V₀ : (∀ i, TorusHk (K' i) (h i)) → ∀ i, PlaneHk Set.univ (K' i) (h i))
       (_hsupp : ∀ (ξ : ∀ i, TorusHk (K' i) (h i)) i, ∀ᵐ z : Vec 2 ∂volume,
         (Cs * (Real.sqrt (B * ocTauPP α q Λ m) / ocEpsilon q Λ m)) ^ 2 < z 0 ^ 2 + z 1 ^ 2 →
@@ -298,7 +298,7 @@ theorem seamPair_apply (hcongr : PlaneChainMetricCongrStatement.{u, v})
     (fun s hs => (hGF s hs).symm) (hchF ξ))
   obtain ⟨h1, h2, h3⟩ := hKp (fun _ x => K' x) K' hK' (fun _ => le_rfl)
     (fun j x y o hne => blockWordLetters_forall
-      (fun L => ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → K' x + o.1 ≤ K' y + 2)
+      (fun L => ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → K' x + o.val ≤ K' y + 2)
       hdMF hdSF wf j x y o hne)
     (blockWordLetters MO SO wo) (blockWordLetters_shape hMOs hSOs wo)
     Υ Υinv (g + ocA α q Λ (m - 1) * ocTauPP α q Λ m) (ocEpsilon q Λ m / ocEpsilon q Λ (m - 1))
@@ -311,7 +311,7 @@ theorem seamPair_apply (hcongr : PlaneChainMetricCongrStatement.{u, v})
     (fun i => (hLO i).1) (fun i => (hLO i).2.1) (fun i => (hLO i).2.2.1)
     (fun i => (hLO i).2.2.2.1) ((ocEpsilon q Λ (m - 1))⁻¹ • twoYc hp) (fun _ x => K' x)
     (fun j x y o hne => blockWordLetters_forall
-      (fun L => ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → K' x + o.1 ≤ K' y + 2)
+      (fun L => ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → K' x + o.val ≤ K' y + 2)
       hdMO hdSO wo j x y o hne) (fun _ => le_rfl)
     (V₀ ξ) hsupp' (uO ξ) (wO ξ) hchO'
     (fun x => transit x (uO ξ (Fin.last _) x (cellTime q Λ m ν (twoSeam α q Λ m l₀))))
@@ -683,7 +683,7 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)] [∀ 
 /-- The metric letter's edges have order `2`. -/
 theorem metricEdges_order [DecidableEq ι] (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (X₀ : Vec 2) (δ : ℝ) (x y : ι) (o : Finset.Icc 2 D)
-    (hne : metricEdges (D := D) (h := h) G X₀ δ x y o ≠ []) : o.1 = 2 := by
+    (hne : metricEdges (D := D) (h := h) G X₀ δ x y o ≠ []) : o.val = 2 := by
   unfold metricEdges at hne
   by_contra hc
   exact hne (dite_eq_right_iff.2 fun hv => absurd hv.2 hc)
@@ -692,7 +692,7 @@ theorem metricEdges_order [DecidableEq ι] (G : ℝ → Vec 2 → Matrix (Fin 2)
 theorem blockMetricLetter_slotZero [DecidableEq ι] (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (X₀ : Vec 2) (δ : ℝ) (Ks : ℕ) (θ : ℝ) (b : ι → ι → ℝ) (x y : ι) (o : Finset.Icc 2 D)
     (hne : (blockMetricLetter (D := D) (h := h) G X₀ δ Ks θ b).edge x y o ≠ []) :
-    0 + o.1 ≤ 0 + 2 := by
+    0 + o.val ≤ 0 + 2 := by
   rw [metricEdges_order G X₀ δ x y o hne]
 
 /-- The source letter of a family without edges descends at slot `0` (it has no edges). -/
@@ -701,7 +701,7 @@ theorem blockSourceLetter_slotZero {P : Type*} {Ctx : P → Type*} (F : ChartedF
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ) (W : Set ℝ) (l : ℤ) (σ : ℝ) (yc : Vec 2)
     (e E ℓ2 : ℝ) (Ks : ℕ) (θ : ℝ) (b : ι → ι → ℝ) (x y : ι) (o : Finset.Icc 2 D)
     (hne : (blockSourceLetter F S actual hφ W l σ yc e E ℓ2 Ks θ b).edge x y o ≠ []) :
-    0 + o.1 ≤ 0 + 2 :=
+    0 + o.val ≤ 0 + 2 :=
   absurd (blockSourceEdges_eq_nil F S actual hφ W l σ yc e E ℓ2 x y (hedge x y) o) hne
 
 end Letters
@@ -733,9 +733,9 @@ theorem isPlaneChain_truncate (hD : 2 ≤ D) (G : ℝ → Matrix (Fin 2) (Fin 2)
     (letters : Fin N → CycleLetter ι h D) (κ κ' : Fin (N + 1) → ι → ℕ)
     (hκ : ∀ j x, κ' j x ≤ κ j x)
     (hc : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ j.succ x + o.1 ≤ κ j.castSucc y + 2)
+      κ j.succ x + o.val ≤ κ j.castSucc y + 2)
     (hc' : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ' j.succ x + o.1 ≤ κ' j.castSucc y + 2)
+      κ' j.succ x + o.val ≤ κ' j.castSucc y + 2)
     (X₀ : Vec 2) (δ a b : ℝ) (vd : ℝ → Vec 2 → Vec 2) (f : ∀ x, PlaneHk Set.univ (κ 0 x) (h x))
     (u : ∀ j x, ℝ → PlaneHk Set.univ (κ j x) (h x))
     (w : ∀ j x, ℝ → PlaneHk Set.univ (κ j x + 1) (h x))

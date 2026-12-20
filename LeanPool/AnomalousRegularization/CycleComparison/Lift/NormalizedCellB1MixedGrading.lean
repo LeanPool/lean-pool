@@ -245,7 +245,7 @@ theorem torusCharacter_eq_exp_phase (k : Fin 2 → ℤ) (z : Vec 2) :
   have he : torusCharacter k z =
       ∏ i : Fin 2, Complex.exp (2 * Real.pi * Complex.I * (-(k i : ℂ)) * z i) := by
     simp only [torusCharacter, UnitAddTorus.mFourier, ContinuousMap.coe_mk,
-      toUnitTorus, fourier_coe_apply]
+      toUnitTorus, AddCircle.fourier_coe_apply]
     apply Finset.prod_congr rfl
     intro i _
     congr 1

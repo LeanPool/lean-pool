@@ -633,7 +633,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, NormedSp
 /-- The valid weak sources connecting the specified pair of components. -/
 def weakSourceEdge (G : GenStage D hr Dm b j₀) (S : Finset Comp) (m N R Din : ℕ)
     (v u : CompIn S) :=
-  {s : WeakSource G // s.Valid N R Din ∧ s.srcComp m = u.1 ∧ s.tgtComp m = v.1}
+  {s : WeakSource G // s.Valid N R Din ∧ s.srcComp m = u.val ∧ s.tgtComp m = v.val}
 
 /-- The finite enumeration of admissible weak sources at the given edge. -/
 @[instance_reducible] def weakSourceEdgeFintype (G : GenStage D hr Dm b j₀) (S : Finset Comp) (m N

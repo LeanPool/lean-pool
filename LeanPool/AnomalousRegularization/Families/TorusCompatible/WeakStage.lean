@@ -199,7 +199,7 @@ theorem edgeCoefficient_periodic {ι : Type*} {h : ι → Type*}
     ∀ t, IsZ2Periodic (edgeCoefficient F ν e E actual K v u d t) := by
   intro t
   obtain ⟨N, hN⟩ := he
-  exact hT.physicalCoefficient_periodic ν e hN v u d.1 t
+  exact hT.physicalCoefficient_periodic ν e hN v u d.val t
 
 /-- The edge coefficients of the construction scales `e = ε_m`, `E = ε_{m-1}`: torus
 compatibility at `ε_{m-1}` makes them `ℤ²`-periodic at every time (the integer-image transfer). -/
@@ -252,9 +252,9 @@ theorem isTorusCompatible_of_shiftInvariant {G : GenStage D hr Dm b j₀} {M : �
   change G.fam.flux p (G.actual p) v u γ d I t ((D.eps (G.level - 1))⁻¹ • (Y + latticeShift n)) z =
     G.fam.flux p (G.actual p) v u γ d I t ((D.eps (G.level - 1))⁻¹ • Y) z
   let c' : StageCtx D b j₀ G.level p :=
-    ⟨(G.actual p).1.shiftBase n,
-      (isAdmissibleChain_shiftBase D b j₀ G.level p.1 (G.actual p).1 n).2 (G.actual p).2⟩
-  have h0 : (G.actual p).1.children = [] := by rw [hnat.2.2.1 p]; rfl
+    ⟨(G.actual p).val.shiftBase n,
+      (isAdmissibleChain_shiftBase D b j₀ G.level p.val (G.actual p).val n).2 (G.actual p).property⟩
+  have h0 : (G.actual p).val.children = [] := by rw [hnat.2.2.1 p]; rfl
   rw [smul_add, hsh.2 p (G.actual p) c' n h0 rfl v u γ d I t, ← hsh.1 p (G.actual p) c' n rfl]
 
 end GenStage

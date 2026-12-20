@@ -204,7 +204,7 @@ theorem rff_tendsto_integral_inner {K : ℕ} {W : ℕ → PlaneHk Set.univ K E}
   let P : PlaneHk Set.univ K E → ℝ := fun U =>
     inner ℝ ((U : JetL2 (volume.restrict Set.univ) K E) (valueIndex2 K)) (hΦ'.toLp Φ)
   have hP : Continuous P :=
-    ((PiLp.continuous_apply 2 _ (valueIndex2 K)).comp continuous_subtype_val).inner
+    ((PiLp.continuous_apply 2 _ (valueIndex2 K)).comp continuous_subtypeVal).inner
       continuous_const
   have hPeq : ∀ U : PlaneHk Set.univ K E,
       P U = ∫ z, inner ℝ (planeValue U z) (Φ z) := by

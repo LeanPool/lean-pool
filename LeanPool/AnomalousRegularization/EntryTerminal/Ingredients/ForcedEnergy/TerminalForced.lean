@@ -154,7 +154,7 @@ theorem terminalForcedEnergy_of_reserve : TerminalForcedEnergyStatement := by
           ‖D.termRStar cK M ^ j.val • (torusJetOrder (F v t) j.val β x) r‖ₑ ^ 2 ≤
         ENNReal.ofReal (D.kap Gw.level * Xr ^ 2) := by
     intro j β
-    have h1 := hres j.val (Nat.lt_succ_iff.mp j.2) β
+    have h1 := hres j.val (Nat.lt_succ_iff.mp j.isLt) β
     unfold residualNorm at h1
     have h2 := ForcedEnergy.lintegral_le_of_inv_sqrt_mul_rpow_le (ν := D.κ M) hκpos hXr
       (le_self_add.trans h1)
@@ -166,7 +166,7 @@ theorem terminalForcedEnergy_of_reserve : TerminalForcedEnergyStatement := by
           ‖D.termRStar cK M ^ j.val • torusJetOrder (g v t) j.val β x‖ₑ ^ 2) ^ (1 / 2 : ℝ) ≤
         ENNReal.ofReal Xr := by
     intro j β
-    have h1 := hres j.val (Nat.lt_succ_iff.mp j.2) β
+    have h1 := hres j.val (Nat.lt_succ_iff.mp j.isLt) β
     unfold residualNorm at h1
     exact le_add_self.trans h1
   have hbound := term_stage_bound A nW cK Cχ kW D j₀ M a lawW PW Gw aM tp hI hlev hres0

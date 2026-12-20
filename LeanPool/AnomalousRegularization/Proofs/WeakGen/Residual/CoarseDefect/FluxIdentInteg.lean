@@ -206,7 +206,7 @@ def cdEddy (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i) (hit : i �
 def CdParentMem (plan : WeakPassagePlan) : Prop :=
   ∀ {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B} (R : WeakPassageRequest A)
     (c : WeakPassageInstance plan R) (i : ℕ) (_hi : c.M < i) (_hit : i ≤ c.M + A.Jw)
-    (u' : CompIn (c.stage (i - 1)).comps), compParent i u'.1 ∈ (c.stage i).comps
+    (u' : CompIn (c.stage (i - 1)).comps), compParent i u'.val ∈ (c.stage i).comps
 
 /-- **(Inh) the inherited edges**: summed over the children `v'` of `v` with the readout weights,
 the inherited part of the coefficient of `(v', u')` is `λ_{u'}` times the sum of the coefficients
@@ -220,10 +220,10 @@ def CdInhClass (plan : WeakPassagePlan) : Prop :=
   ∀ {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B} (R : WeakPassageRequest A)
     (Dc : ℕ) (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw)
     (v : CompIn (c.stage i).comps) (u' : CompIn (c.stage (i - 1)).comps)
-    (hu : compParent i u'.1 ∈ (c.stage i).comps) (d : Finset.Icc 2 Dc) (s : ℝ) (x : Vec 2),
-    ∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • cdInh c i hi hit v' u' d.1 s x =
-      cdWeight c i u'.1 • ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw),
-        cdCE c Dc i hi hit r v ⟨compParent i u'.1, hu⟩ d s x
+    (hu : compParent i u'.val ∈ (c.stage i).comps) (d : Finset.Icc 2 Dc) (s : ℝ) (x : Vec 2),
+    ∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • cdInh c i hi hit v' u' d.val s x =
+      cdWeight c i u'.val • ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw),
+        cdCE c Dc i hi hit r v ⟨compParent i u'.val, hu⟩ d s x
 
 /-- **(Edd) the eddy edges**: summed over the children `v'` of `v` with the readout weights, the
 eddy part of the coefficient of `(v', u')` is `λ_{u'} · cdAD` when `u'` is a child of `v` of word
@@ -236,9 +236,9 @@ def CdEddClass (plan : WeakPassagePlan) : Prop :=
     (Dc : ℕ) (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw)
     (v₀ v : CompIn (c.stage i).comps) (u' : CompIn (c.stage (i - 1)).comps)
     (d : Finset.Icc 2 Dc) (s : ℝ) (x : Vec 2),
-    ∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • cdEddy c i hi hit v' u' d.1 s x =
-      if compParent i u'.1 = v.1 ∧ (compWord i u'.1).length ≠ A.Rw then
-        cdWeight c i u'.1 • cdAD c Dc i v₀ d s x
+    ∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • cdEddy c i hi hit v' u' d.val s x =
+      if compParent i u'.val = v.val ∧ (compWord i u'.val).length ≠ A.Rw then
+        cdWeight c i u'.val • cdAD c Dc i v₀ d s x
       else 0
 end
 
@@ -285,9 +285,9 @@ theorem cdAD_cp (hcommon : WeakPassageCommonOK plan) (c : WeakPassageInstance pl
   classical
   unfold cdAD
   refine cdCP_sum _ _ fun n _ => cdCP_dite _ _ fun hh => cdCP_sum _ _ fun γ _ => ?_
-  exact ⟨(cd_physCoeff_cp hcommon c i hi hit _ _ γ d.1 s).1.const_smul
+  exact ⟨(cd_physCoeff_cp hcommon c i hi hit _ _ γ d.val s).1.const_smul
     (c.D.eps (i - 1) ^ A.η₀), fun n x => by
-    simp only [(cd_physCoeff_cp hcommon c i hi hit _ _ γ d.1 s).2 n x]⟩
+    simp only [(cd_physCoeff_cp hcommon c i hi hit _ _ γ d.val s).2 n x]⟩
 
 /-- `cdCE` is continuous and periodic in space. -/
 theorem cdCE_cp (hcommon : WeakPassageCommonOK plan) (c : WeakPassageInstance plan R)
@@ -297,8 +297,8 @@ theorem cdCE_cp (hcommon : WeakPassageCommonOK plan) (c : WeakPassageInstance pl
   classical
   unfold cdCE
   refine cdCP_dite _ _ fun hh => cdCP_sum _ _ fun γ _ => ?_
-  by_cases hg : cdIsGrade r (cdEdgeSource c i hi hit ⟨v.1, hh.1⟩ ⟨u.1, hh.2⟩ γ).1
-  · simp only [hg, ite_true]; exact cd_physCoeff_cp hcommon c i hi hit _ _ γ d.1 s
+  by_cases hg : cdIsGrade r (cdEdgeSource c i hi hit ⟨v.val, hh.1⟩ ⟨u.val, hh.2⟩ γ).1
+  · simp only [hg, ite_true]; exact cd_physCoeff_cp hcommon c i hi hit _ _ γ d.val s
   · simp only [hg, ite_false]; exact ⟨continuous_const, fun _ _ => rfl⟩
 
 /-- `cdAD` is bounded in space, uniformly in the order. -/
@@ -361,7 +361,7 @@ theorem cd_physCoeff_zero_not_adm (c : WeakPassageInstance plan R) (m i : ℕ) (
     (hit : i ≤ c.M + A.Jw) (v u : CompIn (c.stage (i - 1)).comps)
     (γ : (c.stage (i - 1)).fam.Γ v u) (d : ℕ) (hd : 2 ≤ d)
     (hna : d ∉ admissibleOrders
-      (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.1)
+      (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.val)
       (1 + A.Jw * A.Nw) v u) (s : ℝ) (y : Vec 2) :
     (c.stage (i - 1)).physCoeff v u γ d s y = 0 := by
   have ho := EntryWeakProofs.weakConstruction_output_maxOrder_bound c.P _ c.M A.Jw _ 0 c.stage
@@ -379,20 +379,20 @@ theorem cd_adm_sum_eq (c : WeakPassageInstance plan R) (m Dc : ℕ) (hDc : 1 + A
     (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (v' u' : CompIn (c.stage (i - 1)).comps)
     (s : ℝ) (x : Vec 2) (Z : ∀ d : ℕ, DerivativeWord2 (d - 1) → ℝ) :
     ∑ d : admissibleOrders
-        (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.1)
+        (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.val)
         (1 + A.Jw * A.Nw) v' u',
       weakStageCoeff (weakPassageRawSetting c) m (i - 1) v' u' d s x
-        (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z d.1 α) =
+        (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z d.val α) =
     ∑ d : Finset.Icc 2 Dc, (∑ γ : (c.stage (i - 1)).fam.Γ v' u',
-        (c.stage (i - 1)).physCoeff v' u' γ d.1 s x)
-      (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z d.1 α) := by
+        (c.stage (i - 1)).physCoeff v' u' γ d.val s x)
+      (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z d.val α) := by
   change ∑ d : admissibleOrders
-        (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.1)
+        (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.val)
         (1 + A.Jw * A.Nw) v' u', (∑ γ : (c.stage (i - 1)).fam.Γ v' u',
-        (c.stage (i - 1)).physCoeff v' u' γ d.1 s x)
-        (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z d.1 α) = _
+        (c.stage (i - 1)).physCoeff v' u' γ d.val s x)
+        (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z d.val α) = _
   rw [Finset.sum_coe_sort (admissibleOrders
-        (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.1)
+        (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.val)
         (1 + A.Jw * A.Nw) v' u')
       (fun d => (∑ γ : (c.stage (i - 1)).fam.Γ v' u',
         (c.stage (i - 1)).physCoeff v' u' γ d s x)
@@ -482,18 +482,18 @@ def CdCoefIdentity (c : WeakPassageInstance plan R) (m Dc : ℕ) (i : ℕ) (hi :
     (Z : ∀ _ : CompIn (c.stage (i - 1)).comps, ∀ d : ℕ, DerivativeWord2 (d - 1) → ℝ),
     ∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • ∑ u' : CompIn (c.stage (i - 1)).comps,
       ∑ d : admissibleOrders
-          (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.1)
+          (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.val)
           (1 + A.Jw * A.Nw) v' u',
         weakStageCoeff (weakPassageRawSetting c) m (i - 1) v' u' d s x
-          (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) =
-    (∑ d : Finset.Icc 2 Dc, ∑ α : DerivativeWord2 (d.1 - 1),
+          (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) =
+    (∑ d : Finset.Icc 2 Dc, ∑ α : DerivativeWord2 (d.val - 1),
       (∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' *
-        (if (compWord i v'.1).length = A.Rw then 0 else Z v' d.1 α)) •
+        (if (compWord i v'.val).length = A.Rw then 0 else Z v' d.val α)) •
         cdAD c Dc i v₀ d s x (WithLp.toLp 2 (Pi.single α (1 : ℝ)))) +
     ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw), ∑ u : CompIn (c.stage i).comps, ∑ d : Finset.Icc 2 Dc,
       cdCE c Dc i hi hit r v u d s x
-        (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) =>
-          ∑ u' : CompIn (c.stage (i - 1)).comps, cdLam c i u u' * Z u' d.1 α)
+        (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) =>
+          ∑ u' : CompIn (c.stage (i - 1)).comps, cdLam c i u u' * Z u' d.val α)
 
 /-- **Step 1**: the left side as the sum over the sources `u'` and the orders of the weighted
 inherited and eddy parts. -/
@@ -502,22 +502,22 @@ theorem cdCoef_lhs (Dc : ℕ) (hDc : 1 + A.Jw * A.Nw ≤ Dc) (c : WeakPassageIns
     (x : Vec 2) (Z : ∀ _ : CompIn (c.stage (i - 1)).comps, ∀ d : ℕ, DerivativeWord2 (d - 1) → ℝ) :
     ∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • ∑ u' : CompIn (c.stage (i - 1)).comps,
       ∑ d : admissibleOrders
-          (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.1)
+          (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.val)
           (1 + A.Jw * A.Nw) v' u',
         weakStageCoeff (weakPassageRawSetting c) m (i - 1) v' u' d s x
-          (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) =
+          (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) =
     ∑ u' : CompIn (c.stage (i - 1)).comps, ∑ d : Finset.Icc 2 Dc,
-      ((∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • cdInh c i hi hit v' u' d.1 s x) +
-        (∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • cdEddy c i hi hit v' u' d.1 s x))
-        (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) := by
+      ((∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • cdInh c i hi hit v' u' d.val s x) +
+        (∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • cdEddy c i hi hit v' u' d.val s x))
+        (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) := by
   have h1 : ∀ v' u' : CompIn (c.stage (i - 1)).comps,
       ∑ d : admissibleOrders
-          (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.1)
+          (fun w : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m w.val)
           (1 + A.Jw * A.Nw) v' u',
         weakStageCoeff (weakPassageRawSetting c) m (i - 1) v' u' d s x
-          (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) =
-      ∑ d : Finset.Icc 2 Dc, (cdInh c i hi hit v' u' d.1 s x + cdEddy c i hi hit v' u' d.1 s x)
-        (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) := by
+          (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) =
+      ∑ d : Finset.Icc 2 Dc, (cdInh c i hi hit v' u' d.val s x + cdEddy c i hi hit v' u' d.val s x)
+        (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) := by
     intro v' u'
     rw [cd_adm_sum_eq c m Dc hDc i hi hit v' u' s x (Z u')]
     exact Finset.sum_congr rfl fun d _ => by rw [cd_coeff_split]
@@ -543,40 +543,40 @@ theorem cdCoef_ce (hP : CdParentMem plan) (Dc : ℕ) (c : WeakPassageInstance pl
     ∑ u' : CompIn (c.stage (i - 1)).comps, ∑ d : Finset.Icc 2 Dc,
       (cdWeight c i u'.1 • ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw),
         cdCE c Dc i hi hit r v ⟨compParent i u'.1, hP R c i hi hit u'⟩ d s x)
-        (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) =
+        (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) =
     ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw), ∑ u : CompIn (c.stage i).comps, ∑ d : Finset.Icc 2 Dc,
       cdCE c Dc i hi hit r v u d s x
-        (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) =>
-          ∑ u' : CompIn (c.stage (i - 1)).comps, cdLam c i u u' * Z u' d.1 α) := by
+        (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) =>
+          ∑ u' : CompIn (c.stage (i - 1)).comps, cdLam c i u u' * Z u' d.val α) := by
   classical
   have e1 : ∀ r u (d : Finset.Icc 2 Dc),
       cdCE c Dc i hi hit r v u d s x
-        (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) =>
-          ∑ u' : CompIn (c.stage (i - 1)).comps, cdLam c i u u' * Z u' d.1 α) =
+        (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) =>
+          ∑ u' : CompIn (c.stage (i - 1)).comps, cdLam c i u u' * Z u' d.val α) =
       ∑ u' : CompIn (c.stage (i - 1)).comps, cdLam c i u u' •
         cdCE c Dc i hi hit r v u d s x
-          (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) := by
+          (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) := by
     intro r u d
-    rw [cd_toLp_sum_mul Finset.univ (fun u' => cdLam c i u u') (fun u' α => Z u' d.1 α), map_sum]
+    rw [cd_toLp_sum_mul Finset.univ (fun u' => cdLam c i u u') (fun u' α => Z u' d.val α), map_sum]
     exact Finset.sum_congr rfl fun u' _ => map_smul _ _ _
   simp only [e1]
   have e2 : ∀ r (u' : CompIn (c.stage (i - 1)).comps) (d : Finset.Icc 2 Dc),
       ∑ u : CompIn (c.stage i).comps, cdLam c i u u' •
         cdCE c Dc i hi hit r v u d s x
-          (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) =
+          (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) =
       cdWeight c i u'.1 • cdCE c Dc i hi hit r v ⟨compParent i u'.1, hP R c i hi hit u'⟩ d s x
-          (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) := by
+          (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) := by
     intro r u' d
     rw [Finset.sum_eq_single (⟨compParent i u'.1, hP R c i hi hit u'⟩ : CompIn (c.stage i).comps)]
     · simp [cdLam]
     · intro u _ hne
-      have : compParent i u'.1 ≠ u.1 := fun h => hne (Subtype.ext h.symm)
+      have : compParent i u'.1 ≠ u.val := fun h => hne (Subtype.ext h.symm)
       simp [cdLam, this]
     · intro h; exact absurd (Finset.mem_univ _) h
   calc _ = ∑ u' : CompIn (c.stage (i - 1)).comps, ∑ d : Finset.Icc 2 Dc,
         ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw), ∑ u : CompIn (c.stage i).comps,
         cdLam c i u u' • cdCE c Dc i hi hit r v u d s x
-          (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) := by
+          (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) := by
         refine Finset.sum_congr rfl fun u' _ => Finset.sum_congr rfl fun d _ => ?_
         simp only [e2, smul_apply, sum_apply, Finset.smul_sum]
     _ = _ := by
@@ -584,22 +584,22 @@ theorem cdCoef_ce (hP : CdParentMem plan) (Dc : ℕ) (c : WeakPassageInstance pl
         calc _ = ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw), ∑ d : Finset.Icc 2 Dc,
               ∑ u : CompIn (c.stage i).comps, ∑ u' : CompIn (c.stage (i - 1)).comps,
               cdLam c i u u' • cdCE c Dc i hi hit r v u d s x
-                (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) :=
+                (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) :=
               Finset.sum_congr rfl fun r _ => Finset.sum_comm
           _ = ∑ d : Finset.Icc 2 Dc, ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw),
               ∑ u : CompIn (c.stage i).comps, ∑ u' : CompIn (c.stage (i - 1)).comps,
               cdLam c i u u' • cdCE c Dc i hi hit r v u d s x
-                (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) :=
+                (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) :=
               Finset.sum_comm
           _ = ∑ d : Finset.Icc 2 Dc, ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw),
               ∑ u' : CompIn (c.stage (i - 1)).comps, ∑ u : CompIn (c.stage i).comps,
               cdLam c i u u' • cdCE c Dc i hi hit r v u d s x
-                (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) :=
+                (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) :=
               Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun r _ => Finset.sum_comm
           _ = ∑ d : Finset.Icc 2 Dc, ∑ u' : CompIn (c.stage (i - 1)).comps,
               ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw), ∑ u : CompIn (c.stage i).comps,
               cdLam c i u u' • cdCE c Dc i hi hit r v u d s x
-                (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) :=
+                (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) :=
               Finset.sum_congr rfl fun d _ => Finset.sum_comm
           _ = _ := Finset.sum_comm
 
@@ -609,41 +609,41 @@ theorem cdCoef_ad (Dc : ℕ) (c : WeakPassageInstance plan R) (i : ℕ)
     (v₀ v : CompIn (c.stage i).comps) (s : ℝ) (x : Vec 2)
     (Z : ∀ _ : CompIn (c.stage (i - 1)).comps, ∀ d : ℕ, DerivativeWord2 (d - 1) → ℝ) :
     ∑ u' : CompIn (c.stage (i - 1)).comps, ∑ d : Finset.Icc 2 Dc,
-      (if compParent i u'.1 = v.1 ∧ (compWord i u'.1).length ≠ A.Rw then
-        cdWeight c i u'.1 • cdAD c Dc i v₀ d s x else 0)
-        (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) =
-    ∑ d : Finset.Icc 2 Dc, ∑ α : DerivativeWord2 (d.1 - 1),
+      (if compParent i u'.val = v.val ∧ (compWord i u'.val).length ≠ A.Rw then
+        cdWeight c i u'.val • cdAD c Dc i v₀ d s x else 0)
+        (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) =
+    ∑ d : Finset.Icc 2 Dc, ∑ α : DerivativeWord2 (d.val - 1),
       (∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' *
-        (if (compWord i v'.1).length = A.Rw then 0 else Z v' d.1 α)) •
+        (if (compWord i v'.val).length = A.Rw then 0 else Z v' d.val α)) •
         cdAD c Dc i v₀ d s x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) := by
   classical
   have hterm : ∀ (v' : CompIn (c.stage (i - 1)).comps) (d : Finset.Icc 2 Dc),
-      ∑ α : DerivativeWord2 (d.1 - 1), (cdLam c i v v' *
-        (if (compWord i v'.1).length = A.Rw then 0 else Z v' d.1 α)) •
+      ∑ α : DerivativeWord2 (d.val - 1), (cdLam c i v v' *
+        (if (compWord i v'.val).length = A.Rw then 0 else Z v' d.val α)) •
           cdAD c Dc i v₀ d s x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) =
-      (if compParent i v'.1 = v.1 ∧ (compWord i v'.1).length ≠ A.Rw then
-        cdWeight c i v'.1 • cdAD c Dc i v₀ d s x else 0)
-        (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z v' d.1 α) := by
+      (if compParent i v'.val = v.val ∧ (compWord i v'.val).length ≠ A.Rw then
+        cdWeight c i v'.val • cdAD c Dc i v₀ d s x else 0)
+        (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z v' d.val α) := by
     intro v' d
-    by_cases hc : compParent i v'.1 = v.1 ∧ (compWord i v'.1).length ≠ A.Rw
-    · have h1 : cdLam c i v v' = cdWeight c i v'.1 := by simp [cdLam, hc.1]
+    by_cases hc : compParent i v'.val = v.val ∧ (compWord i v'.val).length ≠ A.Rw
+    · have h1 : cdLam c i v v' = cdWeight c i v'.val := by simp [cdLam, hc.1]
       simp only [hc.1, hc.2, h1, true_and, ne_eq, not_false_eq_true, ↓reduceIte]
-      rw [cd_toLp_eq_sum (fun α : DerivativeWord2 (d.1 - 1) => Z v' d.1 α)]
+      rw [cd_toLp_eq_sum (fun α : DerivativeWord2 (d.val - 1) => Z v' d.val α)]
       simp only [smul_apply, map_sum, map_smul, mul_smul]
       exact Finset.sum_congr rfl fun α _ => smul_comm _ _ _
-    · have h0 : ∀ α : DerivativeWord2 (d.1 - 1), (cdLam c i v v' *
-          (if (compWord i v'.1).length = A.Rw then 0 else Z v' d.1 α)) = 0 := by
+    · have h0 : ∀ α : DerivativeWord2 (d.val - 1), (cdLam c i v v' *
+          (if (compWord i v'.val).length = A.Rw then 0 else Z v' d.val α)) = 0 := by
         intro α
-        by_cases h2 : compParent i v'.1 = v.1
-        · have h3 : (compWord i v'.1).length = A.Rw := by
+        by_cases h2 : compParent i v'.val = v.val
+        · have h3 : (compWord i v'.val).length = A.Rw := by
             by_contra h4; exact hc ⟨h2, h4⟩
           simp [h3]
         · simp [cdLam, h2]
       simp [hc, h0]
   calc _ = ∑ d : Finset.Icc 2 Dc, ∑ u' : CompIn (c.stage (i - 1)).comps,
-        (if compParent i u'.1 = v.1 ∧ (compWord i u'.1).length ≠ A.Rw then
-          cdWeight c i u'.1 • cdAD c Dc i v₀ d s x else 0)
-          (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) := Finset.sum_comm
+        (if compParent i u'.val = v.val ∧ (compWord i u'.val).length ≠ A.Rw then
+          cdWeight c i u'.val • cdAD c Dc i v₀ d s x else 0)
+          (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) := Finset.sum_comm
     _ = _ := by
       refine Finset.sum_congr rfl fun d _ => ?_
       simp only [← hterm, Finset.sum_smul]
@@ -658,15 +658,15 @@ theorem cdCoefIdentity_of_classes (hP : CdParentMem plan) (hI : CdInhClass plan)
   intro s x Z
   rw [cdCoef_lhs Dc hDc c m i hi hit v s x Z]
   have key : ∀ (u' : CompIn (c.stage (i - 1)).comps) (d : Finset.Icc 2 Dc),
-      ((∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • cdInh c i hi hit v' u' d.1 s x) +
-        (∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • cdEddy c i hi hit v' u' d.1 s x))
-        (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) =
-      (cdWeight c i u'.1 • ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw),
-        cdCE c Dc i hi hit r v ⟨compParent i u'.1, hP R c i hi hit u'⟩ d s x)
-        (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) +
-      (if compParent i u'.1 = v.1 ∧ (compWord i u'.1).length ≠ A.Rw then
-        cdWeight c i u'.1 • cdAD c Dc i v₀ d s x else 0)
-        (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) => Z u' d.1 α) := by
+      ((∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • cdInh c i hi hit v' u' d.val s x) +
+        (∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • cdEddy c i hi hit v' u' d.val s x))
+        (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) =
+      (cdWeight c i u'.val • ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw),
+        cdCE c Dc i hi hit r v ⟨compParent i u'.val, hP R c i hi hit u'⟩ d s x)
+        (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) +
+      (if compParent i u'.val = v.val ∧ (compWord i u'.val).length ≠ A.Rw then
+        cdWeight c i u'.val • cdAD c Dc i v₀ d s x else 0)
+        (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) => Z u' d.val α) := by
     intro u' d
     rw [hI R Dc c i hi hit v u' (hP R c i hi hit u') d s x, hE R Dc c i hi hit v₀ v u' d s x,
       add_apply]
@@ -718,7 +718,7 @@ theorem cd_rootPathMap_nil (r₀ r : ℕ) :
 theorem cd_edge_map (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (v u : CompIn (c.stage (i - 1)).comps)
     (γ : (c.stage (i - 1)).fam.Γ v u) :
-    ((c.stage (i - 1)).fam.identity v u γ).map = rootPathMap ScalarH u.1.root [] v.1.root := by
+    ((c.stage (i - 1)).fam.identity v u γ).map = rootPathMap ScalarH u.val.root [] v.val.root := by
   have hex := (c.construction.2.2 i hi hit).1.2.2.2.2.2
   obtain ⟨idx, Cc, Cc0, -, -, -, hall⟩ := Classical.choose_spec hex
   exact (hall v u γ).2.1
@@ -746,13 +746,13 @@ theorem cd_eddy_coeff_indep (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M
     have p₂ := (Classical.choose hex v₂ u₂ γ₂).2
     rw [h₁'] at p₁
     rw [h₂'] at p₂
-    have ru₁ : u₁.1.root = a.1.root := by
+    have ru₁ : u₁.val.root = a.val.root := by
       rw [← p₁.2.1]; exact cd_succComp_root _ _ _
-    have rv₁ : v₁.1.root = a.1.root := by
+    have rv₁ : v₁.val.root = a.val.root := by
       rw [← p₁.2.2]; exact cd_succComp_root _ _ _
-    have ru₂ : u₂.1.root = b.1.root := by
+    have ru₂ : u₂.val.root = b.val.root := by
       rw [← p₂.2.1]; exact cd_succComp_root _ _ _
-    have rv₂ : v₂.1.root = b.1.root := by
+    have rv₂ : v₂.val.root = b.val.root := by
       rw [← p₂.2.2]; exact cd_succComp_root _ _ _
     rw [cd_rootPathMap_nil, cd_rootPathMap_nil, ru₁, rv₁, ru₂, rv₂]
     simp
@@ -792,7 +792,7 @@ theorem cdW_jet_lam_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
   filter_upwards [cdReadout_jet_ae c m K' hK i (fun _ => True) (fun v' => Uhi (i - 1) v' t) v
     hm' w] with x hx
   refine hx.trans (Finset.sum_congr rfl fun v' _ => ?_)
-  by_cases h : compParent i v'.1 = v.1 <;> simp [cdLam, h]
+  by_cases h : compParent i v'.1 = v.val <;> simp [cdLam, h]
 
 /-- The jets of `cdFrontier` are the weighted sums over the children of word length `R_w`. -/
 theorem cdFrontier_jet_lam_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
@@ -807,7 +807,7 @@ theorem cdFrontier_jet_lam_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
   filter_upwards [cdReadout_jet_ae c m K' hK i (fun w => (compWord i w).length = A.Rw)
     (fun v' => Uhi (i - 1) v' t) v hm' w] with x hx
   refine hx.trans (Finset.sum_congr rfl fun v' _ => ?_)
-  by_cases h : compParent i v'.1 = v.1 <;> by_cases h2 : (compWord i v'.1).length = A.Rw <;>
+  by_cases h : compParent i v'.1 = v.val <;> by_cases h2 : (compWord i v'.1).length = A.Rw <;>
     simp [cdLam, h, h2]
 end
 
@@ -826,7 +826,7 @@ theorem cdFluxIdentity_of_coef (c : WeakPassageInstance plan R) (r : WeakPassage
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
     (Whi : ∀ j, WeakStageLift (weakPassageRawSetting c) m j)
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (v : CompIn (c.stage i).comps)
     (hw : ∀ j : CompIn (c.stage (i - 1)).comps,
       ∀ᵐ s ∂(volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀))),
@@ -840,21 +840,21 @@ theorem cdFluxIdentity_of_coef (c : WeakPassageInstance plan R) (r : WeakPassage
   filter_upwards [cdRowFlux_ae c m hK1 Uhi Whi _ i hw,
     ae_restrict_mem (μ := volume) (measurableSet_Icc (a := r.tq i) (b := r.a + A.T₀))]
     with s hrow hs
-  have hd : ∀ d : Finset.Icc 2 Dc, d.1 - 1 ≤ k + 1 + Dc := fun d => by
-    have := (Finset.mem_Icc.1 d.2).2; omega
+  have hd : ∀ d : Finset.Icc 2 Dc, d.val - 1 ≤ k + 1 + Dc := fun d => by
+    have := (Finset.mem_Icc.1 d.property).2; omega
   have hW : ∀ᵐ x ∂(volume.restrict unitCube), ∀ (u : CompIn (c.stage i).comps)
-      (d : Finset.Icc 2 Dc) (α : DerivativeWord2 (d.1 - 1)),
-      torusJetOrder (cdW c m (k + 1 + Dc) hK i Uhi u s) (d.1 - 1) α x =
+      (d : Finset.Icc 2 Dc) (α : DerivativeWord2 (d.val - 1)),
+      torusJetOrder (cdW c m (k + 1 + Dc) hK i Uhi u s) (d.val - 1) α x =
         ∑ u' : CompIn (c.stage (i - 1)).comps,
-          cdLam c i u u' * torusJetOrder (Uhi (i - 1) u' s) (d.1 - 1) α x :=
+          cdLam c i u u' * torusJetOrder (Uhi (i - 1) u' s) (d.val - 1) α x :=
     ae_all_iff.2 fun u => ae_all_iff.2 fun d => ae_all_iff.2 fun α =>
       cdW_jet_lam_ae c m _ hK i Uhi u s (hd d) α
   have hH : ∀ᵐ x ∂(volume.restrict unitCube), ∀ (d : Finset.Icc 2 Dc)
-      (α : DerivativeWord2 (d.1 - 1)),
-      torusJetOrder (cdFrontier c m (k + 1 + Dc) hK i Uhi v s) (d.1 - 1) α x =
+      (α : DerivativeWord2 (d.val - 1)),
+      torusJetOrder (cdFrontier c m (k + 1 + Dc) hK i Uhi v s) (d.val - 1) α x =
         ∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' *
-          (if (compWord i v'.1).length = A.Rw then
-            torusJetOrder (Uhi (i - 1) v' s) (d.1 - 1) α x else 0) :=
+          (if (compWord i v'.val).length = A.Rw then
+            torusJetOrder (Uhi (i - 1) v' s) (d.val - 1) α x else 0) :=
     ae_all_iff.2 fun d => ae_all_iff.2 fun α =>
       cdFrontier_jet_lam_ae c m _ hK i Uhi v s (hd d) α
   have hF := hFc v s hs
@@ -869,15 +869,15 @@ theorem cdFluxIdentity_of_coef (c : WeakPassageInstance plan R) (r : WeakPassage
   ext k'
   simp only [cdTargetFlux, coarseDefectFlux, hxW, PiLp.add_apply]
   rw [hxF]
-  have key : ∀ (d : Finset.Icc 2 Dc) (α : DerivativeWord2 (d.1 - 1)),
+  have key : ∀ (d : Finset.Icc 2 Dc) (α : DerivativeWord2 (d.val - 1)),
       (∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' *
-        (if (compWord i v'.1).length = A.Rw then 0 else
-          torusJetOrder (Uhi (i - 1) v' s) (d.1 - 1) α x)) =
+        (if (compWord i v'.val).length = A.Rw then 0 else
+          torusJetOrder (Uhi (i - 1) v' s) (d.val - 1) α x)) =
       (∑ u' : CompIn (c.stage (i - 1)).comps,
-        cdLam c i v u' * torusJetOrder (Uhi (i - 1) u' s) (d.1 - 1) α x) -
+        cdLam c i v u' * torusJetOrder (Uhi (i - 1) u' s) (d.val - 1) α x) -
       ∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' *
-        (if (compWord i v'.1).length = A.Rw then
-          torusJetOrder (Uhi (i - 1) v' s) (d.1 - 1) α x else 0) := by
+        (if (compWord i v'.val).length = A.Rw then
+          torusJetOrder (Uhi (i - 1) v' s) (d.val - 1) α x else 0) := by
     intro d α
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun v' _ => ?_

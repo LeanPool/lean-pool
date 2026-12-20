@@ -136,7 +136,7 @@ theorem exists_reversedAdjoint (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
   have hdiv : ∀ τ ∈ Icc (-t) (-a), ∀ x, ∑ k : Fin 2, fderiv ℝ (vr τ) x (basisVec k) k = 0 :=
     fun τ _ x => cellDrift_classical_divergence_zero hvrD hvrs τ x
   have hvm : Measurable (fun q : Icc (-t) (-a) × Vec 2 => vr q.1 q.2) :=
-    hvrD.1.comp (measurable_subtype_coe.prodMap measurable_id)
+    hvrD.1.comp (measurable_subtypeVal.prodMap measurable_id)
   have hM : Measurable (fun τ : ℝ => G (-τ)) :=
     hG.1.comp ((measurable_neg).prodMk (measurable_const (a := (0 : Vec 2))))
   obtain ⟨u, w, hsol⟩ := CycleJointProofs.exists_frozenMetricScalarChain (ι := Unit)

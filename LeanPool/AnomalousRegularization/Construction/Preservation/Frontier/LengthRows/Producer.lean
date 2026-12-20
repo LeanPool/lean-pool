@@ -44,7 +44,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 open scoped Classical in
 /-- The kernel operator on the columns and rows of the extended stage, as in the grade rows. -/
 abbrev Frame.KernelOp (F : Frame D hr Dm bw j₀) : Type _ :=
-  TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.1.root)
+  TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.val.root)
     (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.1.root)
     F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm
 
@@ -56,7 +56,7 @@ def Frame.IsLengthRow (F : Frame D hr Dm bw j₀) (l : ℕ) (c : Comp) : Prop :=
 open scoped Classical in
 /-- A fresh edge into a row of length `l`: from a retained column of length exactly `l - 1`. -/
 def Frame.IsFreshEdge (F : Frame D hr Dm bw j₀) (l : ℕ) (v u : CompIn F.G'.comps) : Prop :=
-  F.IsLengthRow l v.1 ∧ IsRetained F.m F.H (l - 1) u.1 ∧ (compWord F.m u.1).length = l - 1
+  F.IsLengthRow l v.val ∧ IsRetained F.m F.H (l - 1) u.val ∧ (compWord F.m u.val).length = l - 1
 
 open scoped Classical in
 /-- The exponent of the price of length `l`: `theta1` for `l = 1`, `theta2` after. -/
@@ -67,7 +67,7 @@ open scoped Classical in
 /-- The coefficients of the fresh edges into length `l`, zero elsewhere. -/
 def Frame.freshCoeff (F : Frame D hr Dm bw j₀) (l : ℕ) (v u : CompIn F.G'.comps)
     (γ : F.G'.fam.Γ v u) (d : ↥(Finset.Icc 2 Dm)) :=
-  if F.IsFreshEdge l v u then F.G'.physCoeff v u γ d.1 else 0
+  if F.IsFreshEdge l v u then F.G'.physCoeff v u γ d.val else 0
 
 open scoped Classical in
 /-- Actual provenance. A retained column of
@@ -76,8 +76,8 @@ one letter). The degenerate cases are included: `l = 1` is vacuous (retained col
 most `0` have length `0 = l - 1`); empty families, `k = 0`, zero data and edgeless seeds have no
 such coefficient. It holds at the data level, not for an arbitrary frame. -/
 def FreshEdgeProvenanceStatement (F : Frame D hr Dm bw j₀) (l : ℕ) : Prop :=
-  ∀ (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u), F.IsLengthRow l v.1 →
-    IsRetained F.m F.H (l - 1) u.1 → (compWord F.m u.1).length ≠ l - 1 →
+  ∀ (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u), F.IsLengthRow l v.val →
+    IsRetained F.m F.H (l - 1) u.val → (compWord F.m u.val).length ≠ l - 1 →
       ∀ d ∈ Finset.Icc 2 Dm, F.G'.physCoeff v u γ d = 0
 
 open scoped Classical in
@@ -93,13 +93,13 @@ def FreshPrefixOperatorStatement (F : Frame D hr Dm bw j₀) (l : ℕ) (C : ℝ)
   ∃ P : F.KernelOp,
     P.B = F.freshCoeff l ∧
     P.C = (fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)) ∧
+      ContinuousLinearMap.id ℝ (hr u.val.root)) ∧
     P.π = (fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2) ∧
     0 ≤ P.θ ∧ P.θ ≤ C * D.eps (F.m - 1) ^ F.lengthExponent l ∧
-    ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.1),
+    ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.val),
       ∀ᵐ t ∂volume.restrict (Set.Icc F.tp F.tf),
         (F.yom v u γ t).val (valueIndex2 (F.k + Dm - 1)) =
-          P.S v u γ t ((F.Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ t).val
+          P.S v u γ t ((F.Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ t).val
             (valueIndex2 (F.k + 1)))
 
 open scoped Classical in
@@ -147,17 +147,17 @@ def LengthFreshProductionDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : �
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
     ∀ k ≤ Kres,
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk k (hr v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk k (hr v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk k (hr v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk k (hr v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (k + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (k + succSchedD D₀ N p (H + 1) -
         1) (hr u.1.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
@@ -285,16 +285,16 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 open scoped Classical in
 /-- The retained unknown restricted to the columns of length `l - 1`, zero elsewhere. -/
 def Frame.lengthUnknown (F : Frame D hr Dm bw j₀) (l : ℕ) (u : CompIn F.G'.comps) (t : ℝ) :
-    TorusHk (F.k + 1) (hr u.1.root) :=
-  if hu : IsRetained F.m F.H F.J u.1 ∧ (compWord F.m u.1).length = l - 1 then
-    F.Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu.1⟩⟩ t else 0
+    TorusHk (F.k + 1) (hr u.val.root) :=
+  if hu : IsRetained F.m F.H F.J u.val ∧ (compWord F.m u.val).length = l - 1 then
+    F.Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu.1⟩⟩ t else 0
 
 open scoped Classical in
 /-- The supplied higher lifts in the columns of length `l - 1`, zero elsewhere. -/
 def Frame.lengthHigher (F : Frame D hr Dm bw j₀) (l : ℕ)
     (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u) (t : ℝ) :
-    TorusHk (F.k + Dm - 1) (hr u.1.root) :=
-  if IsRetained F.m F.H F.J u.1 ∧ (compWord F.m u.1).length = l - 1 then F.yom v u γ t else 0
+    TorusHk (F.k + Dm - 1) (hr u.val.root) :=
+  if IsRetained F.m F.H F.J u.val ∧ (compWord F.m u.val).length = l - 1 then F.yom v u γ t else 0
 
 open scoped Classical in
 theorem length_unknown_memLp (F : Frame D hr Dm bw j₀) (l : ℕ)
@@ -312,11 +312,11 @@ open scoped Classical in
 /-- The kernel values of the length-restricted lifts. -/
 theorem length_kernel_values (F : Frame D hr Dm bw j₀) (l : ℕ) (P : F.KernelOp)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root))
-    (hy : ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.1),
+      ContinuousLinearMap.id ℝ (hr u.val.root))
+    (hy : ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.val),
       ∀ᵐ t ∂volume.restrict (Set.Icc F.tp F.tf),
         (F.yom v u γ t).val (valueIndex2 (F.k + Dm - 1)) =
-          P.S v u γ t ((F.Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ t).val
+          P.S v u γ t ((F.Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ t).val
             (valueIndex2 (F.k + 1)))) :
     ∀ᵐ t ∂volume.restrict (Set.Icc F.tp F.tf), ∀ v u γ,
       (F.lengthHigher l v u γ t).val (valueIndex2 (F.k + Dm - 1)) =
@@ -328,14 +328,14 @@ theorem length_kernel_values (F : Frame D hr Dm bw j₀) (l : ℕ) (P : F.Kernel
   intro u
   apply ae_all_iff.mpr
   intro γ
-  by_cases hu : IsRetained F.m F.H F.J u.1 ∧ (compWord F.m u.1).length = l - 1
+  by_cases hu : IsRetained F.m F.H F.J u.val ∧ (compWord F.m u.val).length = l - 1
   · filter_upwards [hy v u γ hu.1] with t ht
     simpa only [Frame.lengthHigher, ite_eq_left hu, Frame.lengthUnknown,
       dite_eq_left hu, hC, AVRegularity.Providers.WeakGen.Comparison.id_compLp_eq] using ht
   · filter_upwards [] with t
     simp only [Frame.lengthHigher, ite_eq_right hu, Frame.lengthUnknown,
       dite_eq_right hu, Submodule.coe_zero, WithLp.ofLp_zero, Pi.zero_apply]
-    rw [show (P.C v u γ).compLp (0 : Lp (hr u.1.root) 2
+    rw [show (P.C v u γ).compLp (0 : Lp (hr u.val.root) 2
         (volume.restrict unitCube)) = 0 from ((P.C v u γ).compLpₗ 2 (volume.restrict
           unitCube)).map_zero, map_zero]
 
@@ -411,7 +411,7 @@ open scoped Classical in
 operator on the restricted lifts, at every time. -/
 theorem length_flux_raw (F : Frame D hr Dm bw j₀) (l : ℕ) (hlJ : l ≤ F.J + 1)
     (hprov : FreshEdgeProvenanceStatement F l) (P : F.KernelOp) (hB : P.B = F.freshCoeff l)
-    (v : CompIn F.G'.comps) (hv : F.IsLengthRow l v.1) (t : ℝ) (ht : t ∈ Set.Icc F.tp F.tf) :
+    (v : CompIn F.G'.comps) (hv : F.IsLengthRow l v.val) (t : ℝ) (ht : t ∈ Set.Icc F.tp F.tf) :
     (gradeRowSuppliedFlux P (F.lengthHigher l) v t).toFunction.jet (valueIndex2 F.k)
       =ᵐ[volume.restrict AVenhance.unitCube]
         omittedFlux F.G' F.k (IsRetained F.m F.H (l - 1)) F.yom v t := by
@@ -430,7 +430,7 @@ theorem length_flux_raw (F : Frame D hr Dm bw j₀) (l : ℕ) (hlJ : l ≤ F.J +
     apply Finset.sum_congr rfl
     intro d _
     simp only [hB, Frame.freshCoeff, ite_eq_left he, Frame.lengthHigher, ite_eq_left hc]
-  · calc _ = (0 : PiLp 2 (fun _ : Fin 2 => hr v.1.root)) :=
+  · calc _ = (0 : PiLp 2 (fun _ : Fin 2 => hr v.val.root)) :=
           Finset.sum_eq_zero fun γ _ => Finset.sum_eq_zero fun d _ => by
             simp only [hB, Frame.freshCoeff, ite_eq_right he, zero_apply,
               Pi.zero_apply]

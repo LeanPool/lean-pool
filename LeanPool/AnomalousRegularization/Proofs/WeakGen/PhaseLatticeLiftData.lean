@@ -248,7 +248,7 @@ theorem holomorphic_recenter_data {D : OCData} (hΛ : 1 ≤ D.Λ) {b : ℝ} (hb 
     let τ : T × Vec 2 → ocPulseWindow D.α D.q D.Λ i p :=
       fun Z => ⟨clock Z.1, hclock Z.1.2⟩
     let ψ : T × Vec 2 → U := fun Z => ⟨Φ (Z.2, Y), (hkey (Z.2, Y) hY).1⟩
-    have hτ : Continuous τ := (hc.comp (continuous_subtype_val.comp continuous_fst)).subtype_mk _
+    have hτ : Continuous τ := (hc.comp (continuous_subtypeVal.comp continuous_fst)).subtype_mk _
     have hψ : Continuous ψ := (hΦ.continuous.comp
       (continuous_snd.prodMk continuous_const)).subtype_mk _
     have hm := ComplexContext.measurable_caratheodory_comp
@@ -623,7 +623,7 @@ theorem eddyFamRepP
     (hSl : UEnv.slowC (liftEnv D b j₀ (fun {_ _} _ => False) m k ρ
       {A | IsAdmissibleChain D b j₀ m k A} U t₀ t₁) (topCtx κ₁ Δ a₀ μ₀ L₀ S Kg Kd) ≤ S)
     (hη0 : 0 ≤ D.kap m / D.kap (m - 1)) (hη1 : D.kap m / D.kap (m - 1) ≤ 1)
-    (hed : ∀ (v u : Fin 1) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (c : Fin 2),
+    (hed : ∀ (v u : Fin 1) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (c : Fin 2),
       (liftEnv D b j₀ (fun {_ _} _ => False) m k ρ {A | IsAdmissibleChain D b j₀ m k A} U t₀
         t₁).IsURepP (topCtx κ₁ Δ a₀ μ₀ L₀ S Kg Kd) (fun l Y z =>
           (((familyLiftData D m k l.1 ρ (edge' l.1)).edge v u d).map
@@ -990,22 +990,22 @@ theorem isLiftSequenceOn_edge_window_congr {ι : Type*} [Fintype ι] {hv : ι �
 theorem weakHolGen_flux_phase_lattice {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (hΛ : 1 ≤ D.Λ) (hb : 0 < b) (G : GenStage D ScalarH Dm b j₀) (hgen : WeakHolGen G)
     (p : OddSlot) (A B : StageCtx D b j₀ G.level p)
-    (hphase : WeakChainPhaseLatticeEquivalent A.1 B.1)
+    (hphase : WeakChainPhaseLatticeEquivalent A.val B.val)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1))
-    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1) (X z : Vec 2) :
+    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val) (X z : Vec 2) :
     G.fam.flux p A v u γ d I t X z = G.fam.flux p B v u γ d I t X z := by
   funext c
   obtain ⟨f, F, hF, hval⟩ := hgen v u γ d I c
   rw [hval p A t ht, hval p B t ht]
-  have hr := hphase.recenter D hΛ B.2.2.2.2.2.1 (D.eps (G.level - 1) • X)
-  by_cases hA : IsAdmissibleChain D b j₀ G.level p.1
-      (A.1.recenter D (D.eps (G.level - 1) • X))
-  · have hB := hr.admissible D b j₀ G.level p.1 hA
+  have hr := hphase.recenter D hΛ B.property.2.2.2.2.1 (D.eps (G.level - 1) • X)
+  by_cases hA : IsAdmissibleChain D b j₀ G.level p.val
+      (A.val.recenter D (D.eps (G.level - 1) • X))
+  · have hB := hr.admissible D b j₀ G.level p.val hA
     rw [ite_eq_left hA, ite_eq_left hB]
     exact holExtension_phase_lattice hΛ hb (hF p).2 _ _ hA hr t ht z
-  · have hB : ¬ IsAdmissibleChain D b j₀ G.level p.1
-        (B.1.recenter D (D.eps (G.level - 1) • X)) :=
-      fun hB => hA (hr.symm.admissible D b j₀ G.level p.1 hB)
+  · have hB : ¬ IsAdmissibleChain D b j₀ G.level p.val
+        (B.val.recenter D (D.eps (G.level - 1) • X)) :=
+      fun hB => hA (hr.symm.admissible D b j₀ G.level p.val hB)
     rw [ite_eq_right hA, ite_eq_right hB]
 
 /-- The lifted path edges agree on every slow offset throughout their original window. -/

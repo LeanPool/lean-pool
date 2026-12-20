@@ -55,6 +55,46 @@ theorem rms_split {α : Type*} [MeasurableSpace α] {μ : Measure α} {F G : α 
   rw [← integral_const_mul, ← integral_const_mul, ← integral_add (h1.const_mul 2) (h2.const_mul 2)]
   exact integral_mono hF ((h1.const_mul 2).add (h2.const_mul 2)) fun p => sq_split
 
+private theorem tube_oscillation_ae {v : ℝ × Vec 2 → ℝ} (Y : ℝ → Vec 2)
+    {t c ρ Osc : ℝ} (hc : 0 < c) (hρ : 0 < ρ)
+    (hVs : ∀ s ∈ Icc (t - c) t, ∃ Vs : Vec 2 → ℝ,
+      (∀ᵐ x ∂(volume : Measure (Vec 2)), v (s, x) = Vs x) ∧
+      ∀ x x', eNorm (x - x') ≤ 2 * ρ → |Vs x - Vs x'| ≤ Osc) :
+    ∀ᵐ τ ∂(volume.restrict (Ioo (-1 : ℝ) 0)),
+      ∀ᵐ y ∂(volume.restrict (euclidBall (0 : Vec 2) 1)),
+        ∀ᵐ y' ∂(volume.restrict (euclidBall (0 : Vec 2) 1)),
+          |tubeU v Y t c ρ (τ, y) - tubeU v Y t c ρ (τ, y')| ≤ Osc := by
+  filter_upwards [ae_restrict_mem measurableSet_Ioo] with τ hτ
+  have hs : t + c * τ ∈ Icc (t - c) t := by
+    obtain ⟨h1, h2⟩ := hτ
+    constructor <;> nlinarith
+  obtain ⟨Vs, hae, hosc⟩ := hVs _ hs
+  have hy : ∀ᵐ y ∂(volume.restrict (euclidBall (0 : Vec 2) 1)),
+      v (t + c * τ, spDil (Y (t + c * τ)) ρ y) = Vs (spDil (Y (t + c * τ)) ρ y) :=
+    ae_restrict_spDil hρ.ne' (ae_restrict_of_ae hae)
+  filter_upwards [hy, ae_restrict_mem (isOpen_euclidBall (0 : Vec 2) 1).measurableSet]
+    with y hy1 hyb
+  filter_upwards [hy, ae_restrict_mem (isOpen_euclidBall (0 : Vec 2) 1).measurableSet]
+    with y' hy2 hy'b
+  change |v (t + c * τ, Y (t + c * τ) + ρ • y) - v (t + c * τ, Y (t + c * τ) + ρ • y')| ≤ Osc
+  have e1 : v (t + c * τ, Y (t + c * τ) + ρ • y) = Vs (Y (t + c * τ) + ρ • y) := hy1
+  have e2 : v (t + c * τ, Y (t + c * τ) + ρ • y') = Vs (Y (t + c * τ) + ρ • y') := hy2
+  rw [e1, e2]
+  refine hosc _ _ ?_
+  have h1 : Y (t + c * τ) + ρ • y - (Y (t + c * τ) + ρ • y') = ρ • (y - y') := by
+    rw [add_sub_add_left_eq_sub, ← smul_sub]
+  rw [h1]
+  unfold eNorm
+  rw [vecNormSq_smul, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hρ.le]
+  have h2 : Real.sqrt (vecNormSq (y - y')) ≤ 2 := by
+    have := eNorm_add_le y (-y')
+    rw [eNorm_neg, ← sub_eq_add_neg] at this
+    have h3 := eNorm_le_one_of_mem hyb
+    have h4 := eNorm_le_one_of_mem hy'b
+    unfold eNorm at this h3 h4
+    linarith
+  nlinarith
+
 theorem tube_step {a' η Ch : ℝ} (ha : 0 < a') (H : OcAt a' η Ch) (hCh : 0 ≤ Ch)
     {φ φL : ℝ → Vec 2 → ℝ} (hφ : IsFullStream φ) (hφL1 : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (φL t))
     (hφLc : Continuous fun p : ℝ × Vec 2 => φL p.1 p.2)
@@ -119,40 +159,7 @@ theorem tube_step {a' η Ch : ℝ} (ha : 0 < a') (H : OcAt a' η Ch) (hCh : 0 �
       (fun t => (hφL1 t).of_le (by exact_mod_cast le_top)) s h1 h2) hbLc hρ
   -- finite solution: oscillation and constant
   have hWv := tube_isSkewDriftWeak hκ hρ hO hv hbLc hBL hY1 hYd hYdc hYdB hsub hEv
-  have hosc : ∀ᵐ τ ∂(volume.restrict (Ioo (-1 : ℝ) 0)),
-      ∀ᵐ y ∂(volume.restrict (euclidBall (0 : Vec 2) 1)),
-        ∀ᵐ y' ∂(volume.restrict (euclidBall (0 : Vec 2) 1)),
-          |tubeU v Y t c ρ (τ, y) - tubeU v Y t c ρ (τ, y')| ≤ Osc := by
-    filter_upwards [ae_restrict_mem measurableSet_Ioo] with τ hτ
-    have hs : t + c * τ ∈ Icc (t - c) t := by
-      obtain ⟨h1, h2⟩ := hτ
-      constructor <;> nlinarith
-    obtain ⟨Vs, hae, hosc⟩ := hVs _ hs
-    have hy : ∀ᵐ y ∂(volume.restrict (euclidBall (0 : Vec 2) 1)),
-        v (t + c * τ, spDil (Y (t + c * τ)) ρ y) = Vs (spDil (Y (t + c * τ)) ρ y) :=
-      ae_restrict_spDil hρ.ne' (ae_restrict_of_ae hae)
-    filter_upwards [hy, ae_restrict_mem (isOpen_euclidBall (0 : Vec 2) 1).measurableSet]
-      with y hy1 hyb
-    filter_upwards [hy, ae_restrict_mem (isOpen_euclidBall (0 : Vec 2) 1).measurableSet]
-      with y' hy2 hy'b
-    change |v (t + c * τ, Y (t + c * τ) + ρ • y) - v (t + c * τ, Y (t + c * τ) + ρ • y')| ≤ Osc
-    have e1 : v (t + c * τ, Y (t + c * τ) + ρ • y) = Vs (Y (t + c * τ) + ρ • y) := hy1
-    have e2 : v (t + c * τ, Y (t + c * τ) + ρ • y') = Vs (Y (t + c * τ) + ρ • y') := hy2
-    rw [e1, e2]
-    refine hosc _ _ ?_
-    have h1 : Y (t + c * τ) + ρ • y - (Y (t + c * τ) + ρ • y') = ρ • (y - y') := by
-      rw [add_sub_add_left_eq_sub, ← smul_sub]
-    rw [h1]
-    unfold eNorm
-    rw [vecNormSq_smul, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hρ.le]
-    have h2 : Real.sqrt (vecNormSq (y - y')) ≤ 2 := by
-      have := eNorm_add_le y (-y')
-      rw [eNorm_neg, ← sub_eq_add_neg] at this
-      have h3 := eNorm_le_one_of_mem hyb
-      have h4 := eNorm_le_one_of_mem hy'b
-      unfold eNorm at this h3 h4
-      linarith
-    nlinarith
+  have hosc := tube_oscillation_ae Y hc hρ hVs
   obtain ⟨c0, hc0⟩ := avg_const (V := tubeU v Y t c ρ) (DV := tubeDU Dv Y t c ρ) (d := d)
     (kd := kd) (O := Osc) (Bd := |ρ / κ| * (B + B)) hkd0 hOsc hEv hWv hdc hdB
     (fun τ i => tubeDrift_smooth hφL1 τ i)

@@ -134,9 +134,9 @@ def NativeStageSetting {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     [∀ r, InnerProductSpace ℝ (hr r)] {D : OCData}
     {Dm : ℕ} {bw : ℝ} {j₀ : ℕ} (G : GenStage D hr Dm bw j₀) (law : BirthLaw) (m : ℕ)
     (H N K k L : ℕ) (CG Cw : ℕ → ℝ) (Cj : ℕ → ℕ → ℝ) (S : ℝ) (slot : OddSlot) : Prop :=
-  let a := D.slotStart m slot.1 / D.cellScaleSq m
-  let b := (((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m
-  let Q := familyLiftData D m slot.1 (nativeChain m slot.1) (liftLength D m)
+  let a := D.slotStart m slot.val / D.cellScaleSq m
+  let b := (((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m
+  let Q := familyLiftData D m slot.val (nativeChain m slot.val) (liftLength D m)
     (G.fam.fiber slot (G.actual slot))
   IsLiftSetting (restrictLiftData Dm le_rfl {Q with edge := windowEdges a b Q.edge})
     (G.mass law) a b (D.eps m) (D.kap m) (D.kap (m - 1))
@@ -144,8 +144,8 @@ def NativeStageSetting {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     (D.eps (m - 1)) (D.eps m / Real.sqrt (D.kap m))
     (ocDStar D.q D.Λ m (D.kap m) (D.kap (m - 1)))
     (ocDStar D.q D.Λ m (D.kap m) (D.kap (m - 1)) / liftLength D m)
-    (liftLength D m / D.eps (m - 1)) (pulseParallel slot.1)
-    (pulseShearProfile D.α D.q D.Λ m D.ζ (D.kap m) slot.1)
+    (liftLength D m / D.eps (m - 1)) (pulseParallel slot.val)
+    (pulseShearProfile D.α D.q D.Λ m D.ζ (D.kap m) slot.val)
     H N K k L (K + 4 * (H + 1) * (N + Dm) ^ 2)
     (max k (L + 2) + H * Dm + 2 * N + 2 * Dm) CG Cw Cj (recordMajorant (G.mass law) G.fam) S
 
@@ -199,12 +199,12 @@ theorem native_stage_setting {α s q : ℝ}
   have ⟨hnat, _, _, _, hpar, hcert, _, _⟩ := hG
   have ⟨hρ, hcell, hlam⟩ := hscale D hDα hDq hDΛ hDζ hband G.level (by omega) (by omega)
   let ρ := liftLength D G.level
-  let a := D.slotStart G.level slot.1 / D.cellScaleSq G.level
-  let b := (((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
-  let Q := familyLiftData D G.level slot.1 (nativeChain G.level slot.1) ρ
+  let a := D.slotStart G.level slot.val / D.cellScaleSq G.level
+  let b := (((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+  let Q := familyLiftData D G.level slot.val (nativeChain G.level slot.val) ρ
     (G.fam.fiber slot (G.actual slot))
   have hA := hanalytic (CompIn G.comps) (fun v => hr v.1.root) Dm D
-    hDα hDq hDΛ hDζ hseq hband G.level (by omega) hmM slot.1 slot.2 ρ hρ.le
+    hDα hDq hDΛ hDζ hseq hband G.level (by omega) hmM slot.val slot.property ρ hρ.le
     (G.fam.fiber slot (G.actual slot))
   have hKD : Dm ≤ Dm := le_rfl
   have hz' : ∀ v u d, Dm < d.1 → Q.edge v u d = [] := by
@@ -316,7 +316,7 @@ gradient carrier and any forcing. -/
 theorem coupledWeakSolutionTorus_point (ν t : ℝ) (v : ℝ → Vec 2 → Vec 2) (D : ℕ)
     (K : ι → ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (f : ∀ i, TorusHk (K i) (h i))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -882,7 +882,7 @@ theorem succCovPrice_eq (cr : ℝ) :
 `successor_full_lift_bound` at the order `K + 1`): the lifted field has a representative of order
 `K + 1` with the gradient energy `≤ C·A_in` at the radius `ρ_⋆`. -/
 def FrameFineLiftAt (c₀ : ℝ) (K : ℕ) (Ain C : ℝ) : Prop :=
-  ∃ Û : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K + 1) (hr v.1.root),
+  ∃ Û : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K + 1) (hr v.val.root),
     FieldRealForm F.G K F.tp F.tf (menuLiftedRep F.Mn F.G F.m F.N F.depth F.CcT F.aRep) Û ∧
     FieldGradEnergyForm F.G K (D.κ F.m) (rhoStar D c₀ F.m) (F.G.mass law) F.tp F.tf Û (C * Ain)
 

@@ -312,9 +312,9 @@ structure WeakEntryReduced {plan : WeakEntryGluePlan} {B : WeakCoefficientBase}
     {C : WeakEntryAllocation R (plan.radius R)} {x : WeakEntryData plan C}
     {g : WeakEntryStages x} (s : WeakEntrySchedule g) (θ : ℝ → Vec 2 → ℝ) where
   /-- Reduced physical trajectory at each generated level. -/
-  Ur : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.1.root)
+  Ur : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.val.root)
   /-- One-higher-order Sobolev representative of the reduced trajectory. -/
-  Urw : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root)
+  Urw : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root)
   /-- Edgewise Sobolev representatives for the reduced system. -/
   Urk : (i : ℕ) → ∀ v u (_ : (g.stage i).fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH
     u.1.root)
@@ -328,11 +328,11 @@ structure WeakEntryPair {plan : WeakEntryGluePlan} {B : WeakCoefficientBase}
     {C : WeakEntryAllocation R (plan.radius R)} {x : WeakEntryData plan C}
     {g : WeakEntryStages x} where
   /-- Comparison trajectory on the encoded weak endpoint family. -/
-  V : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (ScalarH v.1.root)
+  V : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (ScalarH v.val.root)
   /-- One-higher-order representative of the transported reduced trajectory. -/
-  Uw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root)
+  Uw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root)
   /-- One-higher-order representative of the comparison trajectory. -/
-  Vw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root)
+  Vw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root)
   /-- Edgewise Sobolev representatives of the transported reduction. -/
   Uk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.1.root)
   /-- Edgewise Sobolev representatives of the comparison trajectory. -/

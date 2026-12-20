@@ -421,11 +421,11 @@ theorem qe_liftSetting : QELiftSettingStatement := by
     ((cr * liftLength D Gw.level) / D.eps (Gw.level - 1)) (div_nonneg hρ.le hεpos)
     (fun _ => 1) (Or.inl rfl)
   simp only [one_pow, div_one] at hsrc'
-  have hz : ∀ v u (d : Finset.Icc 2 A.Dt), A.Dt < d.1 →
+  have hz : ∀ v u (d : Finset.Icc 2 A.Dt), A.Dt < d.val →
       (familyLiftData D Gw.level k (nativeChain Gw.level k) (cr * liftLength D Gw.level)
         (Gw.fam.fiber ⟨k, hk⟩ (Gw.actual ⟨k, hk⟩))).edge v u d = [] := by
     intro v u d hd
-    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.2).2 hd)
+    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.property).2 hd)
   have hset := hmain ScalarH D hDα hDq hDΛ hDζ hseq
     (by rw [hDα, hDq, hDΛ, hDζ]; exact hbandD) A.Dt j₀ (M + A.Jw) A.bw Gw kW hbw hcert hpar hnat
     (by omega) (by omega) (by omega) hdepth hres hres2 ⟨k, hk⟩ (cr * liftLength D Gw.level) hρ

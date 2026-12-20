@@ -260,7 +260,7 @@ theorem cellReferenceValue_periodic {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
   intro k hk
   exact congrArg (fun x : ℝ => _ * x)
     (cellPulseCorrector_periodic (α := α) (q := q) (m := m) (ζ := ζ)
-      hΛ k.2 ν (ocEll q Λ m ν ^ 2 * t) y₀ j n z)
+      hΛ k.property ν (ocEll q Λ m ν ^ 2 * t) y₀ j n z)
 
 theorem cellReferenceValue_contDiff {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (ν B t : ℝ) (y₀ : Vec 2) (j : Fin 2) :
@@ -313,7 +313,7 @@ theorem refCorrector_mode {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (α := α) (q := q) (m := m) (ζ := ζ) hΛ ν t j
   rw [congrFun hs y, congrFun hs 0]
   have hm (k : {k : ℤ // Odd k}) := pulseCorrector_mode
-    (α := α) (q := q) (Λ := Λ) (m := m) (ζ := ζ) k.2 ν t y j
+    (α := α) (q := q) (Λ := Λ) (m := m) (ζ := ζ) k.property ν t y j
   simp_rw [hm]
   rw [Finset.sum_mul]
   apply Finset.sum_congr rfl
@@ -775,8 +775,8 @@ theorem refCorrector_contDiff_one {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
   intro t
   obtain ⟨S, hS⟩ := CycleReference.refCorrector_locally_finite (ζ := ζ) hΛ ν t
   have he : (fun s => ocRefCorrector α q Λ ζ m ν s y j) =ᶠ[𝓝 t]
-      (fun s => ∑ k ∈ S, ocCutoff α q Λ m k.1 s *
-        ocPulseCorrector α q Λ ζ m ν k.1 s y j) := by
+      (fun s => ∑ k ∈ S, ocCutoff α q Λ m k.val s *
+        ocPulseCorrector α q Λ ζ m ν k.val s y j) := by
     filter_upwards [hS] with s hs
     rw [hs]
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
@@ -784,9 +784,9 @@ theorem refCorrector_contDiff_one {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
   apply ContDiff.contDiffAt
   apply ContDiff.sum
   intro k hk
-  have hp : ContDiff ℝ 1 (fun s => ocPulseCorrector α q Λ ζ m ν k.1 s y j) :=
-    (pulseMemory_contDiff_one hΛ hζ ν k.1).neg.mul contDiff_const
-  exact ((CycleReference.ocCutoff_contDiff hΛ k.1).of_le (by simp)).mul hp
+  have hp : ContDiff ℝ 1 (fun s => ocPulseCorrector α q Λ ζ m ν k.val s y j) :=
+    (pulseMemory_contDiff_one hΛ hζ ν k.val).neg.mul contDiff_const
+  exact ((CycleReference.ocCutoff_contDiff hΛ k.val).of_le (by simp)).mul hp
 
 theorem cellReferenceAmplitude_contDiff_one {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν B : ℝ) (j : Fin 2) :

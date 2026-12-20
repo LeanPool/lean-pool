@@ -38,13 +38,13 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 /-- The scalar coefficient of one constituent at time `s`. -/
 def letterCoeff (L : CycleLetter ι h D) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ) (v u : ι)
-    (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.1 - 1))
+    (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.val - 1))
     (k : Fin 2) (z : Vec 2) : ℝ :=
   taylorSlow lo L.slow (fun X => ((L.edge v u o).get q).coeff α s X z k) X₀ (δ • z)
 
 /-- The operator coefficient `c • γ.map†` of one transposed constituent. -/
 def letterCoeffOp (L : CycleLetter ι h D) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ) (v u : ι)
-    (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.1 - 1))
+    (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.val - 1))
     (k : Fin 2) (z : Vec 2) : h v →L[ℝ] h u :=
   letterCoeff L lo X₀ δ s v u o q α k z •
     ContinuousLinearMap.adjoint ((L.edge v u o).get q).map
@@ -55,11 +55,11 @@ def truncateRawJet {E : Type*} {K L : ℕ} (hKL : K ≤ L) (Dj : RawJet2 L E) : 
 
 /-- One transposed term: `D_α^{rev}(c • γ.map† ∂_k Ψ)`, at order `n`. -/
 def letterTransposeTermJet (L : CycleLetter ι h D) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ) (v u : ι)
-    (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.1 - 1))
-    (k : Fin 2) (n d : ℕ) (hod : o.1 ≤ d) (Ψ : RawJet2 (n + d) (h v)) : RawJet2 n (h u) :=
+    (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.val - 1))
+    (k : Fin 2) (n d : ℕ) (hod : o.val ≤ d) (Ψ : RawJet2 (n + d) (h v)) : RawJet2 n (h u) :=
   wordPartialRawJet α (multiplicationRawJet (letterCoeffOp L lo X₀ δ s v u o q α k)
-    (partialRawJet k (truncateRawJet (K := n + (o.1 - 1) + 1)
-      (by have := (Finset.mem_Icc.mp o.2).1; omega) Ψ)))
+    (partialRawJet k (truncateRawJet (K := n + (o.val - 1) + 1)
+      (by have := (Finset.mem_Icc.mp o.property).1; omega) Ψ)))
 
 /-- **The transposed letter** on raw jets: the test for the source component `u`. The target
 slots `a v`, source slots `b u` and the slot map `κ` select the admissible orders, as in
@@ -68,10 +68,10 @@ def letterTransposeJet {σ : Type*} (π : ι → ℝ) (L : CycleLetter ι h D) (
     (a b : ι → σ) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ) (n d : ℕ) (Ψ : ∀ v, RawJet2 (n + d) (h v))
     (u : ι) : RawJet2 n (h u) :=
   fun idx z => ∑ v, ∑ o : admissibleOrders κ D (a v) (b u),
-    if hod : o.1 ≤ d then
-      ((-1 : ℝ) ^ (o.1 - 1) * (π u / π v)) •
+    if hod : o.val ≤ d then
+      ((-1 : ℝ) ^ (o.val - 1) * (π u / π v)) •
         ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D (a v) (b u) o)).length,
-          ∑ α : DerivativeWord2 (o.1 - 1), ∑ k : Fin 2,
+          ∑ α : DerivativeWord2 (o.val - 1), ∑ k : Fin 2,
             letterTransposeTermJet L lo X₀ δ s v u (admissibleLetterOrder κ D (a v) (b u) o) q α k
               n d hod (Ψ v) idx z
     else 0
@@ -110,37 +110,38 @@ omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
 of the source carrier paired with the transposed term, with the sign `(-1)^{o-1}`. -/
 theorem letterTransposeTerm_duality (L : CycleLetter ι h D) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ)
     (v u : ι) (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length)
-    (α : DerivativeWord2 (o.1 - 1)) (k : Fin 2) (n d : ℕ) (hod : o.1 ≤ d)
-    {Kw : ℕ} (hKw : o.1 - 1 ≤ Kw) (W : PlaneHk Set.univ Kw (h u))
+    (α : DerivativeWord2 (o.val - 1)) (k : Fin 2) (n d : ℕ) (hod : o.val ≤ d)
+    {Kw : ℕ} (hKw : o.val - 1 ≤ Kw) (W : PlaneHk Set.univ Kw (h u))
     (Ψ : PlaneHk Set.univ (n + d) (h v))
-    (hC : ContDiff ℝ ((n + (o.1 - 1) : ℕ) : ℕ∞) (letterCoeffOp L lo X₀ δ s v u o q α k))
+    (hC : ContDiff ℝ ((n + (o.val - 1) : ℕ) : ℕ∞) (letterCoeffOp L lo X₀ δ s v u o q α k))
     (ρ : Vec 2 → ℝ)
     (hρ : ∀ idx, MemLp (fun x => ρ x * ‖(planeHkPartial k (truncatePlaneHk
-      (K := n + (o.1 - 1) + 1) (by have := (Finset.mem_Icc.mp o.2).1; omega) Ψ)).toFunction.jet
+      (K := n + (o.val - 1) + 1) (by have := (Finset.mem_Icc.mp o.property).1; omega)
+        Ψ)).toFunction.jet
         idx x‖) 2 volume)
-    {A : Fin (n + (o.1 - 1) + 1) → ℝ}
+    {A : Fin (n + (o.val - 1) + 1) → ℝ}
     (hA : ∀ l x, ‖coefficientDerivativeArray (letterCoeffOp L lo X₀ δ s v u o q α k) l.val x‖ ≤
       A l * ρ x) :
     ∫ z, letterCoeff L lo X₀ δ s v u o q α k z *
-        inner ℝ (((L.edge v u o).get q).map (W.toFunction.jet ⟨⟨o.1 - 1, by omega⟩, α⟩ z))
-          (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.2).1; omega⟩,
+        inner ℝ (((L.edge v u o).get q).map (W.toFunction.jet ⟨⟨o.val - 1, by omega⟩, α⟩ z))
+          (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.property).1; omega⟩,
             fun _ => k⟩ z) =
-      (-1) ^ (o.1 - 1) * ∫ z, inner ℝ (W.toFunction.jet (valueIndex2 Kw) z)
+      (-1) ^ (o.val - 1) * ∫ z, inner ℝ (W.toFunction.jet (valueIndex2 Kw) z)
         (letterTransposeTermJet L lo X₀ δ s v u o q α k n d hod Ψ.toFunction.jet
           (valueIndex2 n) z) := by
   set C := letterCoeffOp L lo X₀ δ s v u o q α k
-  set Ψk := planeHkPartial k (truncatePlaneHk (K := n + (o.1 - 1) + 1)
-    (by have := (Finset.mem_Icc.mp o.2).1; omega) Ψ)
+  set Ψk := planeHkPartial k (truncatePlaneHk (K := n + (o.val - 1) + 1)
+    (by have := (Finset.mem_Icc.mp o.property).1; omega) Ψ)
   set T := PlaneHk.mulCoefficientWeighted Ψk C hC ρ hρ hA
-  have hibp := planeHk_ibp W (o.1 - 1) hKw α (n := n) T
+  have hibp := planeHk_ibp W (o.val - 1) hKw α (n := n) T
   rw [MeasureTheory.L2.inner_def, MeasureTheory.L2.inner_def] at hibp
-  have hTval : (planeJetL2 T (valueIndex2 (n + (o.1 - 1))) : Vec 2 → h u) =ᵐ[volume]
-      fun z => C z (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.2).1; omega⟩,
+  have hTval : (planeJetL2 T (valueIndex2 (n + (o.val - 1))) : Vec 2 → h u) =ᵐ[volume]
+      fun z => C z (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.property).1; omega⟩,
         fun _ => k⟩ z) := by
     refine (planeJetL2_ae T _).trans ?_
     refine (PlaneHk.mulCoefficientWeighted_jet_ae Ψk C hC ρ hρ hA _).trans ?_
-    have hv := planeHkPartial_jet_ae k (truncatePlaneHk (K := n + (o.1 - 1) + 1)
-      (by have := (Finset.mem_Icc.mp o.2).1; omega) Ψ) (valueIndex2 (n + (o.1 - 1)))
+    have hv := planeHkPartial_jet_ae k (truncatePlaneHk (K := n + (o.val - 1) + 1)
+      (by have := (Finset.mem_Icc.mp o.property).1; omega) Ψ) (valueIndex2 (n + (o.val - 1)))
     filter_upwards [hv] with z hz
     rw [multiplicationRawJet_value, hz]
     have hidx : (Fin.cons k Fin.elim0 : DerivativeWord2 1) = fun _ => k := by
@@ -161,13 +162,13 @@ theorem letterTransposeTerm_duality (L : CycleLetter ι h D) (lo : ℕ) (X₀ : 
     exact planeHkPartial_jet_ae k _ r'
   have hWv : (planeJetL2 W (valueIndex2 Kw) : Vec 2 → h u) =ᵐ[volume]
       W.toFunction.jet (valueIndex2 Kw) := planeJetL2_ae W _
-  have hWα : (planeJetL2 W ⟨⟨o.1 - 1, Nat.lt_succ_of_le hKw⟩, α⟩ : Vec 2 → h u) =ᵐ[volume]
-      W.toFunction.jet ⟨⟨o.1 - 1, by omega⟩, α⟩ := planeJetL2_ae W _
-  have hL : (∫ z, inner ℝ (planeJetL2 W ⟨⟨o.1 - 1, Nat.lt_succ_of_le hKw⟩, α⟩ z)
-      (planeJetL2 T (valueIndex2 (n + (o.1 - 1))) z)) =
+  have hWα : (planeJetL2 W ⟨⟨o.val - 1, Nat.lt_succ_of_le hKw⟩, α⟩ : Vec 2 → h u) =ᵐ[volume]
+      W.toFunction.jet ⟨⟨o.val - 1, by omega⟩, α⟩ := planeJetL2_ae W _
+  have hL : (∫ z, inner ℝ (planeJetL2 W ⟨⟨o.val - 1, Nat.lt_succ_of_le hKw⟩, α⟩ z)
+      (planeJetL2 T (valueIndex2 (n + (o.val - 1))) z)) =
       ∫ z, letterCoeff L lo X₀ δ s v u o q α k z *
-        inner ℝ (((L.edge v u o).get q).map (W.toFunction.jet ⟨⟨o.1 - 1, by omega⟩, α⟩ z))
-          (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.2).1; omega⟩,
+        inner ℝ (((L.edge v u o).get q).map (W.toFunction.jet ⟨⟨o.val - 1, by omega⟩, α⟩ z))
+          (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.property).1; omega⟩,
             fun _ => k⟩ z) := by
     apply integral_congr_ae
     filter_upwards [hWα, hTval] with z h1 h2
@@ -189,23 +190,24 @@ omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
 /-- The transposed term paired with the source value is integrable. -/
 theorem letterTransposeTerm_integrable (L : CycleLetter ι h D) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ)
     (v u : ι) (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length)
-    (α : DerivativeWord2 (o.1 - 1)) (k : Fin 2) (n d : ℕ) (hod : o.1 ≤ d)
+    (α : DerivativeWord2 (o.val - 1)) (k : Fin 2) (n d : ℕ) (hod : o.val ≤ d)
     {Kw : ℕ} (W : PlaneHk Set.univ Kw (h u))
     (Ψ : PlaneHk Set.univ (n + d) (h v))
-    (hC : ContDiff ℝ ((n + (o.1 - 1) : ℕ) : ℕ∞) (letterCoeffOp L lo X₀ δ s v u o q α k))
+    (hC : ContDiff ℝ ((n + (o.val - 1) : ℕ) : ℕ∞) (letterCoeffOp L lo X₀ δ s v u o q α k))
     (ρ : Vec 2 → ℝ)
     (hρ : ∀ idx, MemLp (fun x => ρ x * ‖(planeHkPartial k (truncatePlaneHk
-      (K := n + (o.1 - 1) + 1) (by have := (Finset.mem_Icc.mp o.2).1; omega) Ψ)).toFunction.jet
+      (K := n + (o.val - 1) + 1) (by have := (Finset.mem_Icc.mp o.property).1; omega)
+        Ψ)).toFunction.jet
         idx x‖) 2 volume)
-    {A : Fin (n + (o.1 - 1) + 1) → ℝ}
+    {A : Fin (n + (o.val - 1) + 1) → ℝ}
     (hA : ∀ l x, ‖coefficientDerivativeArray (letterCoeffOp L lo X₀ δ s v u o q α k) l.val x‖ ≤
       A l * ρ x) :
     Integrable (fun z => inner ℝ (W.toFunction.jet (valueIndex2 Kw) z)
       (letterTransposeTermJet L lo X₀ δ s v u o q α k n d hod Ψ.toFunction.jet
         (valueIndex2 n) z)) volume := by
   set C := letterCoeffOp L lo X₀ δ s v u o q α k
-  set Ψk := planeHkPartial k (truncatePlaneHk (K := n + (o.1 - 1) + 1)
-    (by have := (Finset.mem_Icc.mp o.2).1; omega) Ψ)
+  set Ψk := planeHkPartial k (truncatePlaneHk (K := n + (o.val - 1) + 1)
+    (by have := (Finset.mem_Icc.mp o.property).1; omega) Ψ)
   set T := PlaneHk.mulCoefficientWeighted Ψk C hC ρ hρ hA
   have hWP : (planeJetL2 (planeHkWordPartial α T) (valueIndex2 n) : Vec 2 → h u) =ᵐ[volume]
       letterTransposeTermJet L lo X₀ δ s v u o q α k n d hod Ψ.toFunction.jet
@@ -226,28 +228,29 @@ omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
 /-- One constituent of the letter flux paired with `∂_k Ψ_v` is integrable. -/
 theorem letterFluxTerm_integrable (L : CycleLetter ι h D) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ)
     (v u : ι) (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length)
-    (α : DerivativeWord2 (o.1 - 1)) (k : Fin 2) (n d : ℕ) (hod : o.1 ≤ d)
-    {Kw : ℕ} (hKw : o.1 - 1 ≤ Kw) (W : PlaneHk Set.univ Kw (h u))
+    (α : DerivativeWord2 (o.val - 1)) (k : Fin 2) (n d : ℕ) (hod : o.val ≤ d)
+    {Kw : ℕ} (hKw : o.val - 1 ≤ Kw) (W : PlaneHk Set.univ Kw (h u))
     (Ψ : PlaneHk Set.univ (n + d) (h v))
-    (hC : ContDiff ℝ ((n + (o.1 - 1) : ℕ) : ℕ∞) (letterCoeffOp L lo X₀ δ s v u o q α k))
+    (hC : ContDiff ℝ ((n + (o.val - 1) : ℕ) : ℕ∞) (letterCoeffOp L lo X₀ δ s v u o q α k))
     (ρ : Vec 2 → ℝ)
     (hρ : ∀ idx, MemLp (fun x => ρ x * ‖(planeHkPartial k (truncatePlaneHk
-      (K := n + (o.1 - 1) + 1) (by have := (Finset.mem_Icc.mp o.2).1; omega) Ψ)).toFunction.jet
+      (K := n + (o.val - 1) + 1) (by have := (Finset.mem_Icc.mp o.property).1; omega)
+        Ψ)).toFunction.jet
         idx x‖) 2 volume)
-    {A : Fin (n + (o.1 - 1) + 1) → ℝ}
+    {A : Fin (n + (o.val - 1) + 1) → ℝ}
     (hA : ∀ l x, ‖coefficientDerivativeArray (letterCoeffOp L lo X₀ δ s v u o q α k) l.val x‖ ≤
       A l * ρ x) :
     Integrable (fun z => letterCoeff L lo X₀ δ s v u o q α k z *
-        inner ℝ (((L.edge v u o).get q).map (W.toFunction.jet ⟨⟨o.1 - 1, by omega⟩, α⟩ z))
-          (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.2).1; omega⟩,
+        inner ℝ (((L.edge v u o).get q).map (W.toFunction.jet ⟨⟨o.val - 1, by omega⟩, α⟩ z))
+          (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.property).1; omega⟩,
             fun _ => k⟩ z)) volume := by
   set C := letterCoeffOp L lo X₀ δ s v u o q α k
-  set Ψk := planeHkPartial k (truncatePlaneHk (K := n + (o.1 - 1) + 1)
-    (by have := (Finset.mem_Icc.mp o.2).1; omega) Ψ)
-  have hval : Ψk.toFunction.jet (valueIndex2 (n + (o.1 - 1))) =ᵐ[volume]
-      Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.2).1; omega⟩, fun _ => k⟩ := by
-    have hv := planeHkPartial_jet_ae k (truncatePlaneHk (K := n + (o.1 - 1) + 1)
-      (by have := (Finset.mem_Icc.mp o.2).1; omega) Ψ) (valueIndex2 (n + (o.1 - 1)))
+  set Ψk := planeHkPartial k (truncatePlaneHk (K := n + (o.val - 1) + 1)
+    (by have := (Finset.mem_Icc.mp o.property).1; omega) Ψ)
+  have hval : Ψk.toFunction.jet (valueIndex2 (n + (o.val - 1))) =ᵐ[volume]
+      Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.property).1; omega⟩, fun _ => k⟩ := by
+    have hv := planeHkPartial_jet_ae k (truncatePlaneHk (K := n + (o.val - 1) + 1)
+      (by have := (Finset.mem_Icc.mp o.property).1; omega) Ψ) (valueIndex2 (n + (o.val - 1)))
     refine hv.trans (Filter.EventuallyEq.of_eq ?_)
     have hidx : (Fin.cons k Fin.elim0 : DerivativeWord2 1) = fun _ => k := by
       funext r
@@ -255,26 +258,26 @@ theorem letterFluxTerm_integrable (L : CycleLetter ι h D) (lo : ℕ) (X₀ : Ve
       rfl
     change Ψ.toFunction.jet ⟨⟨1, _⟩, Fin.cons k Fin.elim0⟩ = _
     rw [hidx]
-  have hW : MemLp (fun z => ‖W.toFunction.jet ⟨⟨o.1 - 1, by omega⟩, α⟩ z‖) 2 volume := by
-    have := W.toFunction.memL2 ⟨⟨o.1 - 1, by omega⟩, α⟩
+  have hW : MemLp (fun z => ‖W.toFunction.jet ⟨⟨o.val - 1, by omega⟩, α⟩ z‖) 2 volume := by
+    have := W.toFunction.memL2 ⟨⟨o.val - 1, by omega⟩, α⟩
     rw [Measure.restrict_univ] at this
     exact this.norm
   have hY : MemLp (fun z => ρ z * ‖Ψ.toFunction.jet
-      ⟨⟨1, by have := (Finset.mem_Icc.mp o.2).1; omega⟩, fun _ => k⟩ z‖) 2 volume := by
-    refine (hρ (valueIndex2 (n + (o.1 - 1)))).ae_eq ?_
+      ⟨⟨1, by have := (Finset.mem_Icc.mp o.property).1; omega⟩, fun _ => k⟩ z‖) 2 volume := by
+    refine (hρ (valueIndex2 (n + (o.val - 1)))).ae_eq ?_
     filter_upwards [hval] with z hz
     rw [hz]
-  have hWm := W.toFunction.memL2 ⟨⟨o.1 - 1, by omega⟩, α⟩
+  have hWm := W.toFunction.memL2 ⟨⟨o.val - 1, by omega⟩, α⟩
   rw [Measure.restrict_univ] at hWm
-  have hΨm := Ψ.toFunction.memL2 ⟨⟨1, by have := (Finset.mem_Icc.mp o.2).1; omega⟩,
+  have hΨm := Ψ.toFunction.memL2 ⟨⟨1, by have := (Finset.mem_Icc.mp o.property).1; omega⟩,
     fun _ => k⟩
   rw [Measure.restrict_univ] at hΨm
   have hfun : (fun z => letterCoeff L lo X₀ δ s v u o q α k z *
-      inner ℝ (((L.edge v u o).get q).map (W.toFunction.jet ⟨⟨o.1 - 1, by omega⟩, α⟩ z))
-        (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.2).1; omega⟩,
+      inner ℝ (((L.edge v u o).get q).map (W.toFunction.jet ⟨⟨o.val - 1, by omega⟩, α⟩ z))
+        (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.property).1; omega⟩,
           fun _ => k⟩ z)) =
-      fun z => inner ℝ (W.toFunction.jet ⟨⟨o.1 - 1, by omega⟩, α⟩ z)
-        (C z (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.2).1; omega⟩,
+      fun z => inner ℝ (W.toFunction.jet ⟨⟨o.val - 1, by omega⟩, α⟩ z)
+        (C z (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.property).1; omega⟩,
           fun _ => k⟩ z)) := by
     funext z
     simp only [C, letterCoeffOp, smul_apply, inner_smul_right,
@@ -292,21 +295,21 @@ theorem letterFluxTerm_integrable (L : CycleLetter ι h D) (lo : ℕ) (X₀ : Ve
       rw [← abs_mul]
       exact le_abs_self _
     rw [Real.norm_eq_abs]
-    calc |inner ℝ (W.toFunction.jet ⟨⟨o.1 - 1, by omega⟩, α⟩ z)
-          (C z (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.2).1; omega⟩,
+    calc |inner ℝ (W.toFunction.jet ⟨⟨o.val - 1, by omega⟩, α⟩ z)
+          (C z (Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.property).1; omega⟩,
             fun _ => k⟩ z))|
-        ≤ ‖W.toFunction.jet ⟨⟨o.1 - 1, by omega⟩, α⟩ z‖ *
-            (‖C z‖ * ‖Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.2).1; omega⟩,
+        ≤ ‖W.toFunction.jet ⟨⟨o.val - 1, by omega⟩, α⟩ z‖ *
+            (‖C z‖ * ‖Ψ.toFunction.jet ⟨⟨1, by have := (Finset.mem_Icc.mp o.property).1; omega⟩,
               fun _ => k⟩ z‖) :=
           (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left
             ((C z).le_opNorm _) (norm_nonneg _))
-      _ ≤ ‖W.toFunction.jet ⟨⟨o.1 - 1, by omega⟩, α⟩ z‖ *
+      _ ≤ ‖W.toFunction.jet ⟨⟨o.val - 1, by omega⟩, α⟩ z‖ *
             ((|A 0| * |ρ z|) * ‖Ψ.toFunction.jet ⟨⟨1, by
-              have := (Finset.mem_Icc.mp o.2).1; omega⟩, fun _ => k⟩ z‖) := by
+              have := (Finset.mem_Icc.mp o.property).1; omega⟩, fun _ => k⟩ z‖) := by
           gcongr
-      _ = |A 0| * (‖W.toFunction.jet ⟨⟨o.1 - 1, by omega⟩, α⟩ z‖ *
+      _ = |A 0| * (‖W.toFunction.jet ⟨⟨o.val - 1, by omega⟩, α⟩ z‖ *
             ‖ρ z * ‖Ψ.toFunction.jet ⟨⟨1, by
-              have := (Finset.mem_Icc.mp o.2).1; omega⟩, fun _ => k⟩ z‖‖) := by
+              have := (Finset.mem_Icc.mp o.property).1; omega⟩, fun _ => k⟩ z‖‖) := by
           rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (norm_nonneg _)]
           ring
 
@@ -319,7 +322,7 @@ theorem letterAdmissibleFlux_inner_expand {σ : Type*} (L : CycleLetter ι h D) 
     ∑ k : Fin 2, inner ℝ ((letterAdmissibleFlux L κ a b v lo X₀ δ W s z) k) (y k) =
       ∑ u, ∑ o : admissibleOrders κ D a (b u),
         ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D a (b u) o)).length,
-          ∑ α : DerivativeWord2 (o.1 - 1), ∑ k : Fin 2,
+          ∑ α : DerivativeWord2 (o.val - 1), ∑ k : Fin 2,
             letterCoeff L lo X₀ δ s v u (admissibleLetterOrder κ D a (b u) o) q α k z *
               inner ℝ (((L.edge v u (admissibleLetterOrder κ D a (b u) o)).get q).map
                 ((W u).toFunction.jet (admissibleLetterSourceIndex κ D a (b u) o α) z)) (y k) := by
@@ -362,12 +365,12 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 `ρ` dominating its jets and absorbed by the adjoint family's derivative. -/
 def LetterTermRegular (L : CycleLetter ι h D) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ) (n d : ℕ)
     (Ψ : ∀ v, PlaneHk Set.univ (n + d) (h v)) : Prop :=
-  ∀ v u (o : Finset.Icc 2 D) (hod : o.1 ≤ d) (q : Fin (L.edge v u o).length)
-    (α : DerivativeWord2 (o.1 - 1)) (k : Fin 2),
-    ContDiff ℝ ((n + (o.1 - 1) : ℕ) : ℕ∞) (letterCoeffOp L lo X₀ δ s v u o q α k) ∧
-    ∃ (ρ : Vec 2 → ℝ) (A : Fin (n + (o.1 - 1) + 1) → ℝ),
+  ∀ v u (o : Finset.Icc 2 D) (hod : o.val ≤ d) (q : Fin (L.edge v u o).length)
+    (α : DerivativeWord2 (o.val - 1)) (k : Fin 2),
+    ContDiff ℝ ((n + (o.val - 1) : ℕ) : ℕ∞) (letterCoeffOp L lo X₀ δ s v u o q α k) ∧
+    ∃ (ρ : Vec 2 → ℝ) (A : Fin (n + (o.val - 1) + 1) → ℝ),
       (∀ idx, MemLp (fun x => ρ x * ‖(planeHkPartial k (truncatePlaneHk
-        (K := n + (o.1 - 1) + 1) (by have := (Finset.mem_Icc.mp o.2).1; omega) (Ψ
+        (K := n + (o.val - 1) + 1) (by have := (Finset.mem_Icc.mp o.property).1; omega) (Ψ
           v))).toFunction.jet
           idx x‖) 2 volume) ∧
       ∀ l x, ‖coefficientDerivativeArray (letterCoeffOp L lo X₀ δ s v u o q α k) l.val x‖ ≤
@@ -606,32 +609,34 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 /-- One transposed constituent as a plane carrier. -/
 def letterTransposeTermHk (L : CycleLetter ι h D) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ) (v u : ι)
-    (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.1 - 1))
-    (k : Fin 2) (n d : ℕ) (hod : o.1 ≤ d) (Ψ : PlaneHk Set.univ (n + d) (h v))
-    (hC : ContDiff ℝ ((n + (o.1 - 1) : ℕ) : ℕ∞) (letterCoeffOp L lo X₀ δ s v u o q α k))
+    (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.val - 1))
+    (k : Fin 2) (n d : ℕ) (hod : o.val ≤ d) (Ψ : PlaneHk Set.univ (n + d) (h v))
+    (hC : ContDiff ℝ ((n + (o.val - 1) : ℕ) : ℕ∞) (letterCoeffOp L lo X₀ δ s v u o q α k))
     (ρ : Vec 2 → ℝ)
     (hρ : ∀ idx, MemLp (fun x => ρ x * ‖(planeHkPartial k (truncatePlaneHk
-      (K := n + (o.1 - 1) + 1) (by have := (Finset.mem_Icc.mp o.2).1; omega) Ψ)).toFunction.jet
+      (K := n + (o.val - 1) + 1) (by have := (Finset.mem_Icc.mp o.property).1; omega)
+        Ψ)).toFunction.jet
         idx x‖) 2 volume)
-    {A : Fin (n + (o.1 - 1) + 1) → ℝ}
+    {A : Fin (n + (o.val - 1) + 1) → ℝ}
     (hA : ∀ l x, ‖coefficientDerivativeArray (letterCoeffOp L lo X₀ δ s v u o q α k) l.val x‖ ≤
       A l * ρ x) :
     PlaneHk Set.univ n (h u) :=
   planeHkWordPartial α (PlaneHk.mulCoefficientWeighted (planeHkPartial k (truncatePlaneHk
-    (K := n + (o.1 - 1) + 1) (by have := (Finset.mem_Icc.mp o.2).1; omega) Ψ))
+    (K := n + (o.val - 1) + 1) (by have := (Finset.mem_Icc.mp o.property).1; omega) Ψ))
     (letterCoeffOp L lo X₀ δ s v u o q α k) hC ρ hρ hA)
 
 omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem letterTransposeTermHk_jet_ae (L : CycleLetter ι h D) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ)
     (v u : ι) (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length)
-    (α : DerivativeWord2 (o.1 - 1)) (k : Fin 2) (n d : ℕ) (hod : o.1 ≤ d)
+    (α : DerivativeWord2 (o.val - 1)) (k : Fin 2) (n d : ℕ) (hod : o.val ≤ d)
     (Ψ : PlaneHk Set.univ (n + d) (h v))
-    (hC : ContDiff ℝ ((n + (o.1 - 1) : ℕ) : ℕ∞) (letterCoeffOp L lo X₀ δ s v u o q α k))
+    (hC : ContDiff ℝ ((n + (o.val - 1) : ℕ) : ℕ∞) (letterCoeffOp L lo X₀ δ s v u o q α k))
     (ρ : Vec 2 → ℝ)
     (hρ : ∀ idx, MemLp (fun x => ρ x * ‖(planeHkPartial k (truncatePlaneHk
-      (K := n + (o.1 - 1) + 1) (by have := (Finset.mem_Icc.mp o.2).1; omega) Ψ)).toFunction.jet
+      (K := n + (o.val - 1) + 1) (by have := (Finset.mem_Icc.mp o.property).1; omega)
+        Ψ)).toFunction.jet
         idx x‖) 2 volume)
-    {A : Fin (n + (o.1 - 1) + 1) → ℝ}
+    {A : Fin (n + (o.val - 1) + 1) → ℝ}
     (hA : ∀ l x, ‖coefficientDerivativeArray (letterCoeffOp L lo X₀ δ s v u o q α k) l.val x‖ ≤
       A l * ρ x) (idx : JetIndex2 n) :
     (letterTransposeTermHk L lo X₀ δ s v u o q α k n d hod Ψ hC ρ hρ hA).toFunction.jet idx
@@ -649,10 +654,10 @@ def letterTransposeHk {σ : Type*} (π : ι → ℝ) (L : CycleLetter ι h D) (�
     (Ψ : ∀ v, PlaneHk Set.univ (n + d) (h v)) (hreg : LetterTermRegular L lo X₀ δ s n d Ψ)
     (u : ι) : PlaneHk Set.univ n (h u) :=
   ∑ v, ∑ o : admissibleOrders κ D (a v) (b u),
-    if hod : o.1 ≤ d then
-      ((-1 : ℝ) ^ (o.1 - 1) * (π u / π v)) •
+    if hod : o.val ≤ d then
+      ((-1 : ℝ) ^ (o.val - 1) * (π u / π v)) •
         ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D (a v) (b u) o)).length,
-          ∑ α : DerivativeWord2 (o.1 - 1), ∑ k : Fin 2,
+          ∑ α : DerivativeWord2 (o.val - 1), ∑ k : Fin 2,
             letterTransposeTermHk L lo X₀ δ s v u (admissibleLetterOrder κ D (a v) (b u) o) q α k
               n d hod (Ψ v)
               (hreg v u (admissibleLetterOrder κ D (a v) (b u) o) hod q α k).1

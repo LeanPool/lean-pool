@@ -70,8 +70,8 @@ theorem termReserve_nonneg {kW : InvConsts} (hGH : kW.G0 ≤ kW.Hprod) {c : Comp
 /-- The components of the terminal successor of a weak stage (all grades `0`) have grade at most
 `1`. -/
 theorem termGrade_le_one {D : OCData} {j₀ : ℕ} {Dm : ℕ} {b : ℝ} {P : ProvParams} {Mn : SuccMenu}
-    {G G' : GenStage D ScalarH Dm b j₀} (hG : ∀ v : CompIn G.comps, compGrade v.1 = 0)
-    (hS : IsActualSuccessor D P Mn G G') : ∀ v : CompIn G'.comps, compGrade v.1 ≤ 1 := by
+    {G G' : GenStage D ScalarH Dm b j₀} (hG : ∀ v : CompIn G.comps, compGrade v.val = 0)
+    (hS : IsActualSuccessor D P Mn G G') : ∀ v : CompIn G'.comps, compGrade v.val ≤ 1 := by
   obtain ⟨-, -, hc, -⟩ := hS
   rintro ⟨c, hv⟩
   rw [hc] at hv

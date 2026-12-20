@@ -222,7 +222,7 @@ theorem memLp_dilate (c : ℂ) (F : Vec 2 → ℂ) (hF : Continuous F)
   have hc : Continuous (fun x : Vec 2 => F ((2 * Real.pi) • x)) :=
     hF.comp (continuous_const_smul _)
   have h1 : MemLp (fun x : Vec 2 => F ((2 * Real.pi) • x)) 2 volume := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
     have h2 := eLpNorm_two_sq' (μ := (volume : Measure (Vec 2))) _ hc.aestronglyMeasurable
     rw [lintegral_dilate (fun ξ => ‖F ξ‖ₑ ^ 2) (hF.measurable.eNorm.pow_const 2)] at h2
     have h3 : eLpNorm (fun x : Vec 2 => F ((2 * Real.pi) • x)) 2 volume ^ 2 < ∞ := by

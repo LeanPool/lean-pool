@@ -65,7 +65,8 @@ def RetainedBase {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (kW : InvConsts) (cr : ℝ) (
     (G : GenStage D ScalarH Dm b j₀) : Prop :=
   G.IsSlotTransverse ∧ (∃ Mn, G.IsNatural Mn) ∧ G.IsShiftInvariant ∧ 1 ≤ D.Λ ∧ 1 ≤ G.level ∧
     j₀ ≤ G.level ∧ 0 < b ∧ 0 < D.eps (G.level - 1) ∧
-    (∀ v : CompIn G.comps, 0 ≤ compReserve kW v.1) ∧ (∀ v : CompIn G.comps, compReserve kW v.1 ≤ 2)
+    (∀ v : CompIn G.comps, 0 ≤ compReserve kW v.val) ∧ (∀ v : CompIn G.comps,
+      compReserve kW v.val ≤ 2)
       ∧
     0 < D.termRho cr M ∧ D.termRho cr M ≤ D.eps (G.level - 1)
 
@@ -438,9 +439,9 @@ def RetainedPriceAtM {X : TermConstruction} (A : TermArgs X) (Kout sXT sZT : ℕ
     ∀ kk ≤ A.Khat Kout, ∀ v u (γ : (Gt'.retained M 1 A.RT).fam.Γ v u),
       (∑ d : ↥(Finset.Icc 2 A.Dt),
         (coefficientSeminorm (D.termRho cr M) kk tp (a + A.T₀)
-          ((Gt'.retained M 1 A.RT).physCoeff v u γ d.1)).toReal * kS.cker (d.1 - 2) /
+          ((Gt'.retained M 1 A.RT).physCoeff v u γ d.val)).toReal * kS.cker (d.val - 2) /
           (D.κ (M - 1) * ((Gt'.retained M 1 A.RT).kernelOf (A.Pt D Cw cr M) (A.Kw_ D M nW)
-            (A.Kn_ D M cr) v u γ).width ^ (d.1 - 2))) ≤
+            (A.Kn_ D M cr) v u γ).width ^ (d.val - 2))) ≤
         C * (‖((Gt'.retained M 1 A.RT).fam.identity v u γ).map‖ *
           ((Gt'.retained M 1 A.RT).fam.identity v u γ).record.size *
           constituentPrice ((Gt'.retained M 1 A.RT).fam.identity v u γ).record)
@@ -690,13 +691,13 @@ def UnifPriceAt (α q : ℝ) (Λ : ℕ) (ζ : ℝ → ℝ) (bw : ℝ) (n Dm : �
     ∀ (_hi : 1 ≤ G.level) (_hj : j₀ ≤ G.level),
     0 < D.eps (G.level - 1) → 0 < D.eps G.level → 0 < D.kap G.level →
     G.IsSlotTransverse → ∀ (a b : ℝ) (v u : CompIn G.comps) (γ : G.fam.Γ v u),
-    0 ≤ compReserve k v.1 → compReserve k v.1 ≤ 2 →
+    0 ≤ compReserve k v.val → compReserve k v.val ≤ 2 →
     ∀ ρ : ℝ, 0 < ρ → ρ ≤ D.eps (G.level - 1) → ρ ≤ D.eps G.level →
     (3 ≤ (G.fam.identity v u γ).maxOrder →
       (G.fam.identity v u γ).record.length ≤ D.eps (G.level - 1)) →
     (∑ d : ↥(Finset.Icc 2 Dm),
-      ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.1)).toReal * c (d.1 - 2)) /
-        (D.kap G.level * (G.fam.identity v u γ).record.width ^ (d.1 - 2))) ≤
+      ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.val)).toReal * c (d.val - 2)) /
+        (D.kap G.level * (G.fam.identity v u γ).record.width ^ (d.val - 2))) ≤
       A * (‖(G.fam.identity v u γ).map‖ * (G.fam.identity v u γ).record.size *
         constituentPrice (G.fam.identity v u γ).record)
 
@@ -720,9 +721,9 @@ theorem retainedPrice_ctx {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT 
     ∀ kk ≤ A.Khat Kout, ∀ v u (γ : (Gt'.retained M 1 A.RT).fam.Γ v u),
       (∑ d : ↥(Finset.Icc 2 A.Dt),
         (coefficientSeminorm (D.termRho cr M) kk tp (a + A.T₀)
-          ((Gt'.retained M 1 A.RT).physCoeff v u γ d.1)).toReal * kS.cker (d.1 - 2) /
+          ((Gt'.retained M 1 A.RT).physCoeff v u γ d.val)).toReal * kS.cker (d.val - 2) /
           (D.κ (M - 1) * ((Gt'.retained M 1 A.RT).kernelOf (A.Pt D Cw cr M) (A.Kw_ D M nW)
-            (A.Kn_ D M cr) v u γ).width ^ (d.1 - 2))) ≤
+            (A.Kn_ D M cr) v u γ).width ^ (d.val - 2))) ≤
         C * (‖((Gt'.retained M 1 A.RT).fam.identity v u γ).map‖ *
           ((Gt'.retained M 1 A.RT).fam.identity v u γ).record.size *
           constituentPrice ((Gt'.retained M 1 A.RT).fam.identity v u γ).record) := by
@@ -769,9 +770,9 @@ theorem retainedPrice_ctx {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT 
       (AVRegularity.Construction.Preservation.FullLift.constituentPrice_nonneg _)
   calc _ = ∑ d : ↥(Finset.Icc 2 A.Dt),
         ((coefficientSeminorm (D.termRho cr M) kk tp (a + A.T₀)
-          ((Gt'.retained M 1 A.RT).physCoeff v u γ d.1)).toReal * kS.cker (d.1 - 2)) /
+          ((Gt'.retained M 1 A.RT).physCoeff v u γ d.val)).toReal * kS.cker (d.val - 2)) /
           (D.kap (Gt'.retained M 1 A.RT).level *
-            ((Gt'.retained M 1 A.RT).fam.identity v u γ).record.width ^ (d.1 - 2)) := by
+            ((Gt'.retained M 1 A.RT).fam.identity v u γ).record.width ^ (d.val - 2)) := by
         apply Finset.sum_congr rfl
         intro d _
         rw [(hWL v u γ).1, hkap]
@@ -826,7 +827,7 @@ theorem birth_bound_any {D : OCData} (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (law : 
 /-- The weak ledger does not see the law beyond the root masses (no births). -/
 theorem weak_ledger_lawT {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     {Gw : GenStage D ScalarH Dm b j₀} {lawW lawT : BirthLaw} {S : ℝ}
-    (hbirths : ∀ v : CompIn Gw.comps, v.1.births = [])
+    (hbirths : ∀ v : CompIn Gw.comps, v.val.births = [])
     (hmass : lawT.rootMass = lawW.rootMass)
     (hled : markedLedger (Gw.mass lawW) (Gw.marker lawW) Gw.fam ≤ S) :
     markedLedger (Gw.mass lawT) (Gw.marker lawT) Gw.fam ≤ S := by

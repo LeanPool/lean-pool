@@ -24,6 +24,6 @@ noncomputable def ocRefFlux (α q : ℝ) (Λ : ℕ) (ζ : ℝ → ℝ) (m : ℕ)
   ν • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
     (ocMu q Λ m ν * ocHStar α q Λ m ν) •
       ∑' k : {k : ℤ // Odd k},
-        (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) • ocPi k
+        (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) • ocPi k
 
 end AVRegularity

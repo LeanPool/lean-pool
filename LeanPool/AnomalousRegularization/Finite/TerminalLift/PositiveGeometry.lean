@@ -246,9 +246,9 @@ wavelength ratio, which pays the actual dStar/rho pulse power in the positive ch
 /-- The reserve premise supplies every reserve of a re-rooted weak family, including the
 zero-reserve boundary. -/
 theorem terminal_root_reserve_bounds (S : Finset Comp) (k : InvConsts)
-    (hk : k.G0 ≤ k.Hprod + 1) (hbirths : ∀ v : CompIn S, v.1.births = []) :
-    (∀ v : CompIn S, 0 ≤ compReserve k v.1) ∧
-      (∀ v : CompIn S, compReserve k v.1 ≤ 2) := by
+    (hk : k.G0 ≤ k.Hprod + 1) (hbirths : ∀ v : CompIn S, v.val.births = []) :
+    (∀ v : CompIn S, 0 ≤ compReserve k v.val) ∧
+      (∀ v : CompIn S, compReserve k v.val ≤ 2) := by
   have hden : 0 < (k.Hprod : ℝ) + 1 := by positivity
   have hG : (k.G0 : ℝ) ≤ (k.Hprod : ℝ) + 1 := by exact_mod_cast hk
   constructor
@@ -256,7 +256,7 @@ theorem terminal_root_reserve_bounds (S : Finset Comp) (k : InvConsts)
     simp only [compReserve, compGrade, hbirths v, List.length_nil, Nat.add_zero]
     exact sub_nonneg.mpr ((div_le_one hden).mpr hG)
   · intro v
-    have hdiv : 0 ≤ ((k.G0 + compGrade v.1 : ℕ) : ℝ) / ((k.Hprod : ℝ) + 1) :=
+    have hdiv : 0 ≤ ((k.G0 + compGrade v.val : ℕ) : ℝ) / ((k.Hprod : ℝ) + 1) :=
       div_nonneg (Nat.cast_nonneg _) hden.le
     exact (sub_le_self (1 : ℝ) hdiv).trans (by norm_num)
 

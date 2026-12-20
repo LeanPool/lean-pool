@@ -66,8 +66,8 @@ theorem frameReconSettingBody {α s q : ℝ}
     IsStageInvariant law F.P F.seedK F.freshK F.φ₀ hφ₀ Mnat kI tA tB S θK F.G →
     F.depth = H → F.N = N → F.G.level = F.m → m₀ ≤ F.m → F.m < D.term → j₀ ≤ F.m →
     F.G.fam.HasDepthAtMost H →
-    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn F.G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn F.G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (F.G.fam.identity v u γ).record.birthExcess →
       (F.G.fam.identity v u γ).record.length ≤ D.eps F.G.level) →
     FrameReconSeqAt F Acl ℓ →
@@ -545,10 +545,10 @@ structure MeanLetters
     (F : Frame D hr Dm b j₀) (law : BirthLaw) (kc : ℕ) where
   /-- The Eulerian diagonal mean coefficients at the admissible derivative orders. -/
   AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
   /-- The Eulerian edge mean coefficients indexed by depth, components and derivative order. -/
   CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.1.root)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => hr v.1.root))
   /-- The matrix of edge contribution bounds in the mean system. -/
   Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ
@@ -576,7 +576,7 @@ structure MeanLetters
     ENNReal.ofReal (Real.sqrt ((F.G.mass law) u / (F.G.mass law) v)) *
       ∑ d : Finset.Icc 2 (F.N + Dm), coefficientSeminorm (fRho F) (fNc F kc) F.tp (F.tp + fTobs F)
         (CE r v u d) *
-        (ENNReal.ofReal ((D.κ (F.m - 1)) * (fRho F) ^ (d.1 - 2)))⁻¹
+        (ENNReal.ofReal ((D.κ (F.m - 1)) * (fRho F) ^ (d.val - 2)))⁻¹
       ≤ ENNReal.ofReal (Cstar ^ r * (Aedge ^ r) v u)
 
   presentation :
@@ -778,10 +778,10 @@ structure MeanBudget
     (F : Frame D hr Dm b j₀) (law : BirthLaw) (kc : ℕ) where
   /-- The Eulerian diagonal mean coefficients at the admissible derivative orders. -/
   AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
   /-- The Eulerian edge mean coefficients indexed by depth, components and derivative order. -/
   CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.1.root)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => hr v.1.root))
   /-- The cell mean lift coefficients indexed by pulse, depth and degree. -/
   Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn F.G.comps) (fun v => hr v.1.root)
@@ -810,17 +810,17 @@ structure MeanBudget
   diagonal_bound :
     ∑ d : Finset.Icc 2 (F.N + Dm),
       coefficientSeminorm (fRho F) (fNc F kc) F.tp (F.tp + fTobs F) (AD d) *
-        (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.1 - 2)))⁻¹ ≤
+        (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.val - 2)))⁻¹ ≤
       ENNReal.ofReal diagonalCost
   edge_bound : ∀ r ∈ Finset.Icc 1 F.depth, ∀ v u,
     ENNReal.ofReal (Real.sqrt ((F.G.mass law) u / (F.G.mass law) v)) *
       ((∑ d : Finset.Icc 2 (F.N + Dm),
         coefficientSeminorm (ocEpsilon D.q D.Λ (F.m - 1)) (fNc F kc)
           F.tp (F.tp + fTobs F) (CE r v u d) *
-          (ENNReal.ofReal (D.κ (F.m - 1) * ocEpsilon D.q D.Λ (F.m - 1) ^ (d.1 - 2)))⁻¹) +
+          (ENNReal.ofReal (D.κ (F.m - 1) * ocEpsilon D.q D.Λ (F.m - 1) ^ (d.val - 2)))⁻¹) +
       ∑ d : Finset.Icc 2 (F.N + Dm),
         coefficientSeminorm (fRho F) (fNc F kc) F.tp (F.tp + fTobs F) (CE r v u d) *
-          (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.1 - 2)))⁻¹) ≤
+          (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.val - 2)))⁻¹) ≤
       ENNReal.ofReal (edgeCost *
         (Real.sqrt ((F.G.mass law) u / (F.G.mass law) v) *
           (CycleComparison.Coarse.maskedEdgeMatrix (familyAdj F.G.actualFamily) physicalEdge ^ r) v

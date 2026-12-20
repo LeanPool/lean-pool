@@ -210,7 +210,7 @@ theorem s3b_cutoff_integrand_integrable {E : Type*} [NormedAddCommGroup E]
     Integrable (fun x => cutoffKernel m x • g (y - x)) volume := by
   have hk : MemLp (cutoffKernel m) 2 volume := by
     rw [← seamRealCutoffSchwartz_eq m R hm hs]
-    exact (seamRealCutoffSchwartz m R hm hs).memLp 2
+    exact (seamRealCutoffSchwartz m R hm hs).memLp 2 (by norm_num)
   have hg' : MemLp (fun x => g (y - x)) 2 volume :=
     hg.comp_measurePreserving ((volume : Measure (Vec 2)).measurePreserving_sub_left y)
   exact memLp_one_iff_integrable.1 (hk.smul hg')

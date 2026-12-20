@@ -27,14 +27,14 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 
 /-- `∑_u ∑_d ∑_{γ ∈ edge v u d} ∑_α T u d γ α`. -/
 def NS (edge : ConstituentEdges D h) (v : ι)
-    (T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.1 (h u) (h v) →
-      DerivativeWord2 (d.1 - 1) → Vec 2 → Vec 2 → E) : Vec 2 → Vec 2 → E :=
+    (T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.val (h u) (h v) →
+      DerivativeWord2 (d.val - 1) → Vec 2 → Vec 2 → E) : Vec 2 → Vec 2 → E :=
   fun X z => ∑ u : ι, ∑ d : Finset.Icc 2 D,
-    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1), T u d γ α X z).sum
+    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1), T u d γ α X z).sum
 
 theorem NS.diffF (edge : ConstituentEdges D h) (v : ι)
-    {T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.1 (h u) (h v) →
-      DerivativeWord2 (d.1 - 1) → Vec 2 → Vec 2 → E}
+    {T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.val (h u) (h v) →
+      DerivativeWord2 (d.val - 1) → Vec 2 → Vec 2 → E}
     (hT : ∀ u d, ∀ γ ∈ edge v u d, ∀ α, DiffF (T u d γ α)) : DiffF (NS edge v T) := by
   have : NS edge v T = fun X z => ∑ u ∈ Finset.univ, ∑ d ∈ Finset.univ,
       ((edge v u d).map fun γ => ∑ α ∈ Finset.univ, T u d γ α X z).sum := rfl
@@ -43,19 +43,19 @@ theorem NS.diffF (edge : ConstituentEdges D h) (v : ι)
     DiffF.sum _ fun α _ => hT u d γ hγ α
 
 theorem NS.dEps (edge : ConstituentEdges D h) (v : ι)
-    {T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.1 (h u) (h v) →
-      DerivativeWord2 (d.1 - 1) → Vec 2 → Vec 2 → E}
+    {T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.val (h u) (h v) →
+      DerivativeWord2 (d.val - 1) → Vec 2 → Vec 2 → E}
     (hT : ∀ u d, ∀ γ ∈ edge v u d, ∀ α, DiffF (T u d γ α)) (η ε : ℝ) (k : Fin 2) (X z : Vec 2) :
     dEps η ε k (NS edge v T) X z =
       NS edge v (fun u d γ α => dEps η ε k (T u d γ α)) X z := by
   have e : NS edge v T = fun X z => ∑ u ∈ Finset.univ, ∑ d ∈ Finset.univ,
       ((edge v u d).map fun γ => ∑ α ∈ Finset.univ, T u d γ α X z).sum := rfl
-  have hα : ∀ u d, ∀ γ ∈ edge v u d, DiffF (fun X z => ∑ α : DerivativeWord2 (d.1 - 1),
+  have hα : ∀ u d, ∀ γ ∈ edge v u d, DiffF (fun X z => ∑ α : DerivativeWord2 (d.val - 1),
       T u d γ α X z) := fun u d γ hγ => DiffF.sum _ fun α _ => hT u d γ hγ α
-  have hl : ∀ u d, DiffF (fun X z => ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+  have hl : ∀ u d, DiffF (fun X z => ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
       T u d γ α X z).sum) := fun u d => DiffF.list_sum _ (hα u d)
   have hd : ∀ u, DiffF (fun X z => ∑ d : Finset.Icc 2 D,
-      ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1), T u d γ α X z).sum) :=
+      ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1), T u d γ α X z).sum) :=
     fun u => DiffF.sum _ fun d _ => hl u d
   rw [e, dEps_finset_sum _ (fun u _ => hd u)]
   refine Finset.sum_congr rfl fun u _ => ?_
@@ -74,25 +74,26 @@ theorem list_sum_map_smul_sum {κ ι' : Type*} (l : List κ) (s : Finset ι') (c
   | cons a l ih => simp [ih, Finset.sum_add_distrib, smul_add]
 
 theorem NS.sum_smul {κ : Type*} (edge : ConstituentEdges D h) (v : ι) (s : Finset κ) (c : κ → ℝ)
-    (F : κ → ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.1 (h u) (h v) →
-      DerivativeWord2 (d.1 - 1) → Vec 2 → Vec 2 → E) (X z : Vec 2) :
+    (F : κ → ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.val (h u) (h v) →
+      DerivativeWord2 (d.val - 1) → Vec 2 → Vec 2 → E) (X z : Vec 2) :
     NS edge v (fun u d γ α X z => ∑ i ∈ s, c i • F i u d γ α X z) X z =
       ∑ i ∈ s, c i • NS edge v (F i) X z := by
   simp only [NS, Finset.smul_sum]
-  have : ∀ (u : ι) (d : Finset.Icc 2 D), ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+  have : ∀ (u : ι) (d : Finset.Icc 2 D),
+    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
       ∑ i ∈ s, c i • F i u d γ α X z).sum =
-      ∑ i ∈ s, c i • ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+      ∑ i ∈ s, c i • ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
         F i u d γ α X z).sum := by
     intro u d
-    have e : ∀ γ : Constituent d.1 (h u) (h v), ∑ α : DerivativeWord2 (d.1 - 1),
+    have e : ∀ γ : Constituent d.val (h u) (h v), ∑ α : DerivativeWord2 (d.val - 1),
         ∑ i ∈ s, c i • F i u d γ α X z =
-        ∑ i ∈ s, c i • ∑ α : DerivativeWord2 (d.1 - 1), F i u d γ α X z := fun γ => by
+        ∑ i ∈ s, c i • ∑ α : DerivativeWord2 (d.val - 1), F i u d γ α X z := fun γ => by
       rw [Finset.sum_comm]; simp only [Finset.smul_sum]
     simp only [e]
     exact list_sum_map_smul_sum _ _ _ _
   simp only [this]
   calc _ = ∑ u : ι, ∑ i ∈ s, ∑ d : Finset.Icc 2 D, c i • ((edge v u d).map fun γ =>
-        ∑ α : DerivativeWord2 (d.1 - 1), F i u d γ α X z).sum :=
+        ∑ α : DerivativeWord2 (d.val - 1), F i u d γ α X z).sum :=
         Finset.sum_congr rfl fun u _ => Finset.sum_comm
     _ = _ := Finset.sum_comm
 
@@ -108,8 +109,8 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
   [∀ i, NormedSpace ℝ (h i)] {D : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem NS.regBox (edge : ConstituentEdges D h) (v : ι) {sX sZ : ℕ}
-    {T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.1 (h u) (h v) →
-      DerivativeWord2 (d.1 - 1) → Vec 2 → Vec 2 → E}
+    {T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.val (h u) (h v) →
+      DerivativeWord2 (d.val - 1) → Vec 2 → Vec 2 → E}
     (hT : ∀ u d, ∀ γ ∈ edge v u d, ∀ α, RegBox sX sZ (T u d γ α)) :
     RegBox sX sZ (NS edge v T) := by
   have : NS edge v T = fun X z => ∑ u ∈ Finset.univ, ∑ d ∈ Finset.univ,
@@ -119,18 +120,18 @@ theorem NS.regBox (edge : ConstituentEdges D h) (v : ι) {sX sZ : ℕ}
     RegBox.sum _ fun α _ => hT u d γ hγ α
 
 theorem NS.jcont (edge : ConstituentEdges D h) (v : ι) {sX sZ : ℕ}
-    {T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.1 (h u) (h v) →
-      DerivativeWord2 (d.1 - 1) → Vec 2 → Vec 2 → E}
+    {T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.val (h u) (h v) →
+      DerivativeWord2 (d.val - 1) → Vec 2 → Vec 2 → E}
     (hT : ∀ u d, ∀ γ ∈ edge v u d, ∀ α, RegBox sX sZ (T u d γ α)) {p q : ℕ} (hp : p ≤ sX)
     (hq : q ≤ sZ) {X : Vec 2} (hc : ∀ u d, ∀ γ ∈ edge v u d, ∀ α, JCont (T u d γ α) X p q) :
     JCont (NS edge v T) X p q := by
   have : NS edge v T = fun X z => ∑ u ∈ Finset.univ, ∑ d ∈ Finset.univ,
       ((edge v u d).map fun γ => ∑ α ∈ Finset.univ, T u d γ α X z).sum := rfl
   rw [this]
-  have hα : ∀ u d, ∀ γ ∈ edge v u d, RegBox sX sZ (fun X z => ∑ α : DerivativeWord2 (d.1 - 1),
+  have hα : ∀ u d, ∀ γ ∈ edge v u d, RegBox sX sZ (fun X z => ∑ α : DerivativeWord2 (d.val - 1),
       T u d γ α X z) := fun u d γ hγ => RegBox.sum _ fun α _ => hT u d γ hγ α
   have hl : ∀ u d, RegBox sX sZ (fun X z => ((edge v u d).map fun γ =>
-      ∑ α : DerivativeWord2 (d.1 - 1), T u d γ α X z).sum) := fun u d =>
+      ∑ α : DerivativeWord2 (d.val - 1), T u d γ α X z).sum) := fun u d =>
     RegBox.list_sum _ (hα u d)
   refine JCont.sum _ (fun u _ => RegBox.sum _ fun d _ => hl u d) hp hq fun u _ => ?_
   refine JCont.sum _ (fun d _ => hl u d) hp hq fun d _ => ?_
@@ -138,20 +139,21 @@ theorem NS.jcont (edge : ConstituentEdges D h) (v : ι) {sX sZ : ℕ}
   exact JCont.sum _ (fun α _ => hT u d γ hγ α) hp hq fun α _ => hc u d γ hγ α
 
 theorem NS.srcJp_le (edge : ConstituentEdges D h) (v : ι) {sX sZ : ℕ}
-    {T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.1 (h u) (h v) →
-      DerivativeWord2 (d.1 - 1) → Vec 2 → Vec 2 → E}
+    {T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.val (h u) (h v) →
+      DerivativeWord2 (d.val - 1) → Vec 2 → Vec 2 → E}
     (hT : ∀ u d, ∀ γ ∈ edge v u d, ∀ α, RegBox sX sZ (T u d γ α)) {p q : ℕ} (hp : p ≤ sX)
     (hq : q ≤ sZ) (X z : Vec 2) :
     srcJp (NS edge v T) X p q z ≤ ∑ u : ι, ∑ d : Finset.Icc 2 D,
-      ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1), srcJp (T u d γ α) X p q z).sum :=
+      ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
+        srcJp (T u d γ α) X p q z).sum :=
         by
   have : NS edge v T = fun X z => ∑ u ∈ Finset.univ, ∑ d ∈ Finset.univ,
       ((edge v u d).map fun γ => ∑ α ∈ Finset.univ, T u d γ α X z).sum := rfl
   rw [this]
-  have hα : ∀ u d, ∀ γ ∈ edge v u d, RegBox sX sZ (fun X z => ∑ α : DerivativeWord2 (d.1 - 1),
+  have hα : ∀ u d, ∀ γ ∈ edge v u d, RegBox sX sZ (fun X z => ∑ α : DerivativeWord2 (d.val - 1),
       T u d γ α X z) := fun u d γ hγ => RegBox.sum _ fun α _ => hT u d γ hγ α
   have hl : ∀ u d, RegBox sX sZ (fun X z => ((edge v u d).map fun γ =>
-      ∑ α : DerivativeWord2 (d.1 - 1), T u d γ α X z).sum) := fun u d =>
+      ∑ α : DerivativeWord2 (d.val - 1), T u d γ α X z).sum) := fun u d =>
     RegBox.list_sum _ (hα u d)
   refine (srcJp_sum _ (fun u _ => RegBox.sum _ fun d _ => hl u d) hp hq X z).trans ?_
   refine Finset.sum_le_sum fun u _ => ?_
@@ -159,7 +161,7 @@ theorem NS.srcJp_le (edge : ConstituentEdges D h) (v : ι) {sX sZ : ℕ}
   refine Finset.sum_le_sum fun d _ => ?_
   refine (srcJp_list_sum _ (hα u d) hp hq X z).trans ?_
   refine List.sum_le_sum fun γ hγ => ?_
-  exact srcJp_sum (Finset.univ : Finset (DerivativeWord2 (d.1 - 1)))
+  exact srcJp_sum (Finset.univ : Finset (DerivativeWord2 (d.val - 1)))
     (fun α _ => hT u d γ hγ α) hp hq X z
 
 end NSJet
@@ -189,8 +191,8 @@ def srcFluxTerm {E₁ E₂ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E
   fun X z => a X • L (∑ i ∈ Finset.range (n + 1), ε ^ i • W i X z)
 
 theorem NS.congr {E : Type*} [NormedAddCommGroup E] (edge : ConstituentEdges D h)
-    (v : ι) {T T' : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.1 (h u) (h v) →
-      DerivativeWord2 (d.1 - 1) → Vec 2 → Vec 2 → E} (X z : Vec 2)
+    (v : ι) {T T' : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.val (h u) (h v) →
+      DerivativeWord2 (d.val - 1) → Vec 2 → Vec 2 → E} (X z : Vec 2)
     (hT : ∀ u d, ∀ γ ∈ edge v u d, ∀ α, T u d γ α X z = T' u d γ α X z) :
     NS edge v T X z = NS edge v T' X z := by
   simp only [NS]
@@ -204,10 +206,10 @@ theorem sourceFlux_apply (edge : ConstituentEdges D h) (η t : ℝ)
     {Φ : Vec 2 → Vec 2 → ∀ i, h i} {s : ℕ} (hΦ : IsBoxSmooth s s Φ) (hDs : D ≤ s) (ε : ℝ)
     (k : Fin 2) (X z : Vec 2) (v : ι) :
     sourceFlux edge η ε t Φ k X z v = NS edge v (fun u d γ α =>
-      srcFluxTerm ε (fun Y => γ.coeff α t Y 0 k) γ.map (d.1 - 1) (srcW η u α Φ)) X z := by
+      srcFluxTerm ε (fun Y => γ.coeff α t Y 0 k) γ.map (d.val - 1) (srcW η u α Φ)) X z := by
   simp only [sourceFlux, NS, srcFluxTerm]
   refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun d _ => ?_
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   congr 1
   refine List.map_congr_left fun γ hγ => ?_
   refine Finset.sum_congr rfl fun α _ => ?_
@@ -224,8 +226,8 @@ omit [Fintype ι] in
 theorem differentiable_coeff (edge : ConstituentEdges D h) (t : ℝ)
     (hsm : ∀ v u d, ∀ γ ∈ edge v u d, ∀ α z,
       ContDiff ℝ (1 : ℕ∞) (fun X => γ.coeff α t X z))
-    {v u : ι} {d : Finset.Icc 2 D} {γ : Constituent d.1 (h u) (h v)} (hγ : γ ∈ edge v u d)
-    (α : DerivativeWord2 (d.1 - 1)) (k : Fin 2) :
+    {v u : ι} {d : Finset.Icc 2 D} {γ : Constituent d.val (h u) (h v)} (hγ : γ ∈ edge v u d)
+    (α : DerivativeWord2 (d.val - 1)) (k : Fin 2) :
     Differentiable ℝ (fun Y => γ.coeff α t Y 0 k) :=
   ((contDiff_pi.mp (hsm v u d γ hγ α 0)) k).differentiable one_ne_zero
 
@@ -238,12 +240,12 @@ theorem diffF_flux (edge : ConstituentEdges D h) (η t : ℝ)
   have hc : ∀ w, DiffF (fun X z => sourceFlux edge η ε t Φ k X z w) := by
     intro w
     have e : (fun X z => sourceFlux edge η ε t Φ k X z w) = NS edge w (fun u d γ α =>
-        srcFluxTerm ε (fun Y => γ.coeff α t Y 0 k) γ.map (d.1 - 1) (srcW η u α Φ)) :=
+        srcFluxTerm ε (fun Y => γ.coeff α t Y 0 k) γ.map (d.val - 1) (srcW η u α Φ)) :=
       funext fun X => funext fun z => sourceFlux_apply edge η t hquiet hΦ hDs ε k X z w
     rw [e]
     refine NS.diffF edge w fun u d γ hγ α => diffF_srcFluxTerm ε
       (differentiable_coeff edge t hsm hγ α k) _ _ fun i => ?_
-    have hd := Finset.mem_Icc.mp d.2
+    have hd := Finset.mem_Icc.mp d.property
     exact diffF_srcW η u α hΦ (by omega) i
   exact ⟨fun X => differentiable_pi.mpr fun w => (hc w).1 X,
     fun z => differentiable_pi.mpr fun w => (hc w).2 z⟩
@@ -258,9 +260,9 @@ theorem sourceOp_apply (edge : ConstituentEdges D h) (η t : ℝ)
     sourceOp edge η ε t Φ X z v =
       ∑ i ∈ Finset.range (D + 2), ε ^ i • srcCoef edge η t Φ i X z v := by
   have hT : ∀ k : Fin 2, ∀ u d, ∀ γ ∈ edge v u d, ∀ α, DiffF (srcFluxTerm ε
-      (fun Y => γ.coeff α t Y 0 k) γ.map (d.1 - 1) (srcW η u α Φ)) := fun k u d γ hγ α =>
+      (fun Y => γ.coeff α t Y 0 k) γ.map (d.val - 1) (srcW η u α Φ)) := fun k u d γ hγ α =>
     diffF_srcFluxTerm ε (differentiable_coeff edge t hsm hγ α k) _ _ fun i => by
-      have hd := Finset.mem_Icc.mp d.2
+      have hd := Finset.mem_Icc.mp d.property
       exact diffF_srcW η u α hΦ (by omega) i
   have h1 : ∀ k : Fin 2, dEps η ε k (sourceFlux edge η ε t Φ k) X z v =
       NS edge v (fun u d γ α X z => ∑ i ∈ Finset.range (D + 2), ε ^ i • srcTerm η k
@@ -270,14 +272,14 @@ theorem sourceOp_apply (edge : ConstituentEdges D h) (η t : ℝ)
       (diffF_flux edge η t hquiet hsm hΦ hDs ε k) η ε k X z
     have e2 : (fun X' z' => (ContinuousLinearMap.proj (R := ℝ) (φ := h) v)
         (sourceFlux edge η ε t Φ k X' z')) = NS edge v (fun u d γ α =>
-        srcFluxTerm ε (fun Y => γ.coeff α t Y 0 k) γ.map (d.1 - 1) (srcW η u α Φ)) :=
+        srcFluxTerm ε (fun Y => γ.coeff α t Y 0 k) γ.map (d.val - 1) (srcW η u α Φ)) :=
       funext fun X' => funext fun z' => sourceFlux_apply edge η t hquiet hΦ hDs ε k X' z' v
     rw [e2, NS.dEps edge v (hT k)] at e1
     simp only [ContinuousLinearMap.proj_apply] at e1
     rw [← e1]
     refine NS.congr edge v X z fun u d γ hγ α => ?_
-    have hd := Finset.mem_Icc.mp d.2
-    have := dEps_term_poly η ε k (differentiable_coeff edge t hsm hγ α k) γ.map (d.1 - 1)
+    have hd := Finset.mem_Icc.mp d.property
+    have := dEps_term_poly η ε k (differentiable_coeff edge t hsm hγ α k) γ.map (d.val - 1)
       (W := srcW η u α Φ) (fun i => diffF_srcW η u α hΦ (by omega) i)
       (fun i hi => srcW_eq_zero η u α Φ hi) (N := D + 2) (by omega)
     exact congrFun (congrFun this X) z
@@ -298,11 +300,11 @@ theorem srcCoef_eq_zero (edge : ConstituentEdges D h) (η t : ℝ) (Φ : Vec 2 �
   refine Finset.sum_eq_zero fun k _ => ?_
   simp only [NS]
   refine Finset.sum_eq_zero fun u _ => Finset.sum_eq_zero fun d _ => ?_
-  have hd := Finset.mem_Icc.mp d.2
-  have : ∀ (γ : Constituent d.1 (h u) (h v)) (α : DerivativeWord2 (d.1 - 1)),
+  have hd := Finset.mem_Icc.mp d.property
+  have : ∀ (γ : Constituent d.val (h u) (h v)) (α : DerivativeWord2 (d.val - 1)),
       srcTerm η k (fun Y => γ.coeff α t Y 0 k) γ.map (srcW η u α Φ) j X z = 0 := fun γ α => by
     have := srcTerm_eq_zero η k (fun Y => γ.coeff α t Y 0 k) γ.map
-      (W := srcW η u α Φ) (n := d.1 - 1) (fun i hi => srcW_eq_zero η u α Φ hi) (j := j)
+      (W := srcW η u α Φ) (n := d.val - 1) (fun i hi => srcW_eq_zero η u α Φ hi) (j := j)
       (by omega)
     exact congrFun (congrFun this X) z
   simp [this]

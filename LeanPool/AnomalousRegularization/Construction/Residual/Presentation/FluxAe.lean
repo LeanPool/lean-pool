@@ -110,7 +110,7 @@ theorem stage_gluedLift_eq_menuLiftedRep (G : GenStage D hr Dm b j₀) (Mn : Suc
     (m N depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
     (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) {tp tf t : ℝ} (x : Vec 2)
     (hΛ : 1 ≤ D.Λ) (hm : m ≤ D.term) (hκ : 0 ≤ D.κ m) (hlen : Mn.lenFactor = 1)
-    (hw : ∀ (p : OddSlot) (s : ℝ), G.fam.weight p s = ocCutoff D.α D.q D.Λ m p.1 s)
+    (hw : ∀ (p : OddSlot) (s : ℝ), G.fam.weight p s = ocCutoff D.α D.q D.Λ m p.val s)
     (ht : t ∈ Set.Icc tp tf) :
     gluedLift (ocObsPulses D.α D.q D.Λ m tp tf) (fun k => G.actualFamily.weight (oddSlotOf k))
         (ocEll D.q D.Λ m (D.κ m) ^ 2) (Real.sqrt (D.κ (m - 1) * ocTauPP D.α D.q D.Λ m))
@@ -200,7 +200,7 @@ theorem omittedFlux_ae_eq_classical (P : ProvParams) (seedK freshK : ℕ → Ker
     (hφc : HasCompactSupport φ₀) (G' Gr : GenStage D hr Dm b j₀) (isRet : Comp → Prop)
     (hret : ∀ u : CompIn G'.comps, isRet u.1 ↔ u.1 ∈ Gr.comps) {k kY : ℕ} (hkY : Dm - 1 ≤ kY)
     (Yw : ∀ u : CompIn Gr.comps, ℝ → TorusHk kY (hr u.1.root))
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root)
     (yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)) (t : ℝ)
     (hY : ∀ u, IsClassicalRep (Yw u t) (fun x => aY t x u) kY)
     (hv : ∀ v u (γ : G'.fam.Γ v u) (hu : u.1 ∈ Gr.comps),
@@ -210,18 +210,20 @@ theorem omittedFlux_ae_eq_classical (P : ProvParams) (seedK freshK : ℕ → Ker
     omittedFlux G' k isRet yom v t =ᵐ[volume.restrict unitCube]
       omittedFluxClassical P seedK freshK φ₀ G' Gr aY v t := by
   have hj (u : CompIn G'.comps) : ∀ᵐ x ∂(volume.restrict unitCube), ∀ hu : u.1 ∈ Gr.comps,
-      ∀ (γ : G'.fam.Γ v u) (d : Finset.Icc 2 Dm) (w : DerivativeWord2 (d.1 - 1)),
-      (yom v u γ t).toFunction.jet ⟨⟨d.1 - 1, by have := Finset.mem_Icc.mp d.2; omega⟩, w⟩ x =
+      ∀ (γ : G'.fam.Γ v u) (d : Finset.Icc 2 Dm) (w : DerivativeWord2 (d.val - 1)),
+      (yom v u γ t).toFunction.jet ⟨⟨d.val - 1, by have := Finset.mem_Icc.mp d.property; omega⟩,
+        w⟩ x =
         orderedDerivative w ((G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
           (fun y => aY t y ⟨u.1, hu⟩)) x := by
     by_cases hu : u.1 ∈ Gr.comps
-    · have h1 : ∀ (γ : G'.fam.Γ v u) (d : Finset.Icc 2 Dm) (w : DerivativeWord2 (d.1 - 1)),
+    · have h1 : ∀ (γ : G'.fam.Γ v u) (d : Finset.Icc 2 Dm) (w : DerivativeWord2 (d.val - 1)),
           ∀ᵐ x ∂(volume.restrict unitCube),
-          (yom v u γ t).toFunction.jet ⟨⟨d.1 - 1, by have := Finset.mem_Icc.mp d.2; omega⟩, w⟩ x =
+          (yom v u γ t).toFunction.jet ⟨⟨d.val - 1,
+            by have := Finset.mem_Icc.mp d.property; omega⟩, w⟩ x =
             orderedDerivative w ((G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
               (fun y => aY t y ⟨u.1, hu⟩)) x := by
         intro γ d w
-        have hd := Finset.mem_Icc.mp d.2
+        have hd := Finset.mem_Icc.mp d.property
         exact Construction.Preservation.Residual.kernel_readout_kernel_lift_jet hφ₀ hφs hφc _ t
           (Yw ⟨u.1, hu⟩ t) (yom v u γ t) (fun y => aY t y ⟨u.1, hu⟩) (hY ⟨u.1, hu⟩)
           (hv v u γ hu) (by omega) (by omega) w
@@ -246,12 +248,12 @@ open scoped Classical in
 on the edges out of the retained family, the paired smoothing of `Zhi`; zero elsewhere. -/
 def kernelLiftYom (P : ProvParams) (seedK freshK : ℕ → KernelSpec) {φ₀ : Vec 2 → ℝ}
     (hφ₀ : Integrable φ₀) (G' Gr : GenStage D hr Dm b j₀) (k : ℕ)
-    (Zhi : ∀ u : CompIn Gr.comps, ℝ → TorusHk (k + Dm - 1) (hr u.1.root)) :
-    ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root) :=
-  fun v u γ t => if hu : u.1 ∈ Gr.comps then
+    (Zhi : ∀ u : CompIn Gr.comps, ℝ → TorusHk (k + Dm - 1) (hr u.val.root)) :
+    ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root) :=
+  fun v u γ t => if hu : u.val ∈ Gr.comps then
     pairedTorusMomentSmoothing (G'.kernelOf P seedK freshK v u γ).width
       ((G'.kernelOf P seedK freshK v u γ).H₁ t) ((G'.kernelOf P seedK freshK v u γ).H₂ t) hφ₀
-      (G'.kernelOf P seedK freshK v u γ).order (Zhi ⟨u.1, hu⟩ t)
+      (G'.kernelOf P seedK freshK v u γ).order (Zhi ⟨u.val, hu⟩ t)
   else 0
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace
@@ -259,11 +261,11 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
 /-- The values of `kernelLiftYom` are the kernel operators applied to the values of `Zhi`. -/
 theorem kernelLiftYom_val (P : ProvParams) (seedK freshK : ℕ → KernelSpec) {φ₀ : Vec 2 → ℝ}
     (hφ₀ : Integrable φ₀) (G' Gr : GenStage D hr Dm b j₀) (k : ℕ)
-    (Zhi : ∀ u : CompIn Gr.comps, ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
-    (v u : CompIn G'.comps) (γ : G'.fam.Γ v u) (hu : u.1 ∈ Gr.comps) (t : ℝ) :
+    (Zhi : ∀ u : CompIn Gr.comps, ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
+    (v u : CompIn G'.comps) (γ : G'.fam.Γ v u) (hu : u.val ∈ Gr.comps) (t : ℝ) :
     (kernelLiftYom P seedK freshK hφ₀ G' Gr k Zhi v u γ t).val (valueIndex2 (k + Dm - 1)) =
       (G'.kernelOf P seedK freshK v u γ).op φ₀ hφ₀ t
-        ((Zhi ⟨u.1, hu⟩ t).val (valueIndex2 (k + Dm - 1))) := by
+        ((Zhi ⟨u.val, hu⟩ t).val (valueIndex2 (k + Dm - 1))) := by
   simp only [kernelLiftYom, hu, ↓reduceDIte]
   rfl
 
@@ -315,10 +317,10 @@ def kerInput (G : GenStage D hr Dm b j₀) (P : ProvParams) (seedK freshK : ℕ 
     (c : ℕ → ℝ)
     (hS : ∀ v u (γ : G.fam.Γ v u), IsSpatialRegularizerTorus 1 k Dm tp tf c
       (G.kernelOf P seedK freshK v u γ).width (G.sysS P seedK freshK φ₀ hφ₀ v u γ))
-    (W : ∀ u : CompIn G.comps, ℝ → TorusHk (k + 1) (hr u.1.root)) :
-    ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root) :=
+    (W : ∀ u : CompIn G.comps, ℝ → TorusHk (k + 1) (hr u.val.root)) :
+    ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root) :=
   fun v u γ t => clampedRegularizedInputCLM 1 k Dm hD tp tf c
-    (G.kernelOf P seedK freshK v u γ).width (ContinuousLinearMap.id ℝ (hr u.1.root))
+    (G.kernelOf P seedK freshK v u γ).width (ContinuousLinearMap.id ℝ (hr u.val.root))
     (G.sysS P seedK freshK φ₀ hφ₀ v u γ) (hS v u γ) one_pos htf t (W u t)
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
@@ -344,13 +346,13 @@ theorem kerInput_value (G : GenStage D hr Dm b j₀) (P : ProvParams)
     (hD : 2 ≤ Dm) (tp tf : ℝ) (htf : tp ≤ tf) (c : ℕ → ℝ)
     (hS : ∀ v u (γ : G.fam.Γ v u), IsSpatialRegularizerTorus 1 k Dm tp tf c
       (G.kernelOf P seedK freshK v u γ).width (G.sysS P seedK freshK φ₀ hφ₀ v u γ))
-    (W : ∀ u : CompIn G.comps, ℝ → TorusHk (k + 1) (hr u.1.root)) (v u : CompIn G.comps)
+    (W : ∀ u : CompIn G.comps, ℝ → TorusHk (k + 1) (hr u.val.root)) (v u : CompIn G.comps)
     (γ : G.fam.Γ v u) (t : ℝ) (ht : t ∈ Set.Icc tp tf) :
     (kerInput G P seedK freshK φ₀ hφ₀ k hD tp tf htf c hS W v u γ t).val
         (valueIndex2 (k + Dm - 1)) =
       G.sysS P seedK freshK φ₀ hφ₀ v u γ t ((W u t).val (valueIndex2 (k + 1))) := by
   change (torusRegularizedInput 1 k Dm hD tp tf c (G.kernelOf P seedK freshK v u γ).width
-    (ContinuousLinearMap.id ℝ (hr u.1.root)) (G.sysS P seedK freshK φ₀ hφ₀ v u γ) (hS v u γ)
+    (ContinuousLinearMap.id ℝ (hr u.val.root)) (G.sysS P seedK freshK φ₀ hφ₀ v u γ) (hS v u γ)
     (Set.projIcc tp tf htf t) (Set.projIcc tp tf htf t).property (W u t)).val _ = _
   rw [torusRegularizedInput_value, Set.projIcc_of_mem htf ht]
   simp only [Providers.WeakGen.Comparison.id_compLp_eq]
@@ -362,7 +364,7 @@ theorem kerInput_zero (G : GenStage D hr Dm b j₀) (P : ProvParams)
     (hD : 2 ≤ Dm) (tp tf : ℝ) (htf : tp ≤ tf) (c : ℕ → ℝ)
     (hS : ∀ v u (γ : G.fam.Γ v u), IsSpatialRegularizerTorus 1 k Dm tp tf c
       (G.kernelOf P seedK freshK v u γ).width (G.sysS P seedK freshK φ₀ hφ₀ v u γ))
-    (W : ∀ u : CompIn G.comps, ℝ → TorusHk (k + 1) (hr u.1.root)) (v u : CompIn G.comps)
+    (W : ∀ u : CompIn G.comps, ℝ → TorusHk (k + 1) (hr u.val.root)) (v u : CompIn G.comps)
     (γ : G.fam.Γ v u) (t : ℝ) (h0 : W u t = 0) :
     kerInput G P seedK freshK φ₀ hφ₀ k hD tp tf htf c hS W v u γ t = 0 := by
   unfold kerInput
@@ -421,9 +423,9 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 /-- An edge coefficient is the sum of the physical coefficients of its identities. -/
 theorem edge_apply_eq_sum (G : GenStage D hr Dm b j₀) (K : CompIn G.comps → ℕ)
     (v j : CompIn G.comps) (d : admissibleOrders K Dm v j) (s : ℝ) (x : Vec 2)
-    (z : PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr j.1.root)) :
+    (z : PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr j.val.root)) :
     edgeCoefficient G.fam (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1)) G.actual K
-        v j d s x z = ∑ α : G.fam.Γ v j, G.physCoeff v j α d.1 s x z := by
+        v j d s x z = ∑ α : G.fam.Γ v j, G.physCoeff v j α d.val s x z := by
   simp only [edgeCoefficient, physicalCoefficient, GenStage.physCoeff, FunLike.coe_sum,
     Finset.sum_apply]
 
@@ -476,11 +478,11 @@ theorem lowRep {K r : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace
 theorem flux_jets_ae (G : GenStage D hr Dm b j₀) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
     (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀) (hφsupp : Function.support φ₀ ⊆ closedEuclideanUnitBall)
-    (k : ℕ) (v j : CompIn G.comps) (α : G.fam.Γ v j) (s : ℝ) (uhj : Vec 2 → hr j.1.root)
-    {Kj : ℕ} (w : TorusHk (Kj + 1) (hr j.1.root))
+    (k : ℕ) (v j : CompIn G.comps) (α : G.fam.Γ v j) (s : ℝ) (uhj : Vec 2 → hr j.val.root)
+    {Kj : ℕ} (w : TorusHk (Kj + 1) (hr j.val.root))
     (hc : ContDiff ℝ ((Dm - 1 : ℕ) : ℕ∞) uhj) (hp : IsZ2Periodic uhj)
     (hv : w.toFunction.jet (valueIndex2 (Kj + 1)) =ᵐ[volume.restrict AVenhance.unitCube] uhj)
-    (y : TorusHk (k + Dm - 1) (hr j.1.root))
+    (y : TorusHk (k + Dm - 1) (hr j.val.root))
     (hy : y.val (valueIndex2 (k + Dm - 1)) =
       G.sysS P seedK freshK φ₀ hφ₀ v j α s (w.val (valueIndex2 (Kj + 1)))) :
     ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), ∀ (n : ℕ) (hn : n ≤ Kj + 1 ∧ n + 1 ≤ Dm)
@@ -499,7 +501,7 @@ theorem flux_jets_ae (G : GenStage D hr Dm b j₀) (P : ProvParams)
 theorem classical_split_word (G : GenStage D hr Dm b j₀) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀) (hφsupp : Function.support φ₀ ⊆ closedEuclideanUnitBall)
-    (v j : CompIn G.comps) (α : G.fam.Γ v j) (s : ℝ) (uhj : Vec 2 → hr j.1.root) {r n : ℕ}
+    (v j : CompIn G.comps) (α : G.fam.Γ v j) (s : ℝ) (uhj : Vec 2 → hr j.val.root) {r n : ℕ}
     (hc : ContDiff ℝ (r : ℕ∞) uhj) (hp : IsZ2Periodic uhj) (hn : n ≤ r)
     (word : DerivativeWord2 n) (x : Vec 2) :
     orderedDerivative word uhj x =

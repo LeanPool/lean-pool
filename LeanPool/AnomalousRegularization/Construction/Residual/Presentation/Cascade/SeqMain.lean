@@ -99,7 +99,7 @@ theorem retained_mass_pos (hq : 1 < q) (hΛ : 128 ≤ Λ)
     (v : CompIn (c.G'.retained c.m H J).comps) :
     0 < (c.G'.retained c.m H J).mass c.law v := by
   unfold GenStage.mass
-  exact Construction.Preservation.Buffer.birth_compMass_pos (c.q_gt hq) (c.lambda_ge hΛ) c.law v.1
+  exact Construction.Preservation.Buffer.birth_compMass_pos (c.q_gt hq) (c.lambda_ge hΛ) c.law v.val
 
 /-- **`‖Y₀‖ ≤ C_pr A_in`** at the radius `ρ_enh` and in the weights of the retained family. -/
 theorem trace_norm :
@@ -121,8 +121,8 @@ variable {Kres : ℕ} [∀ r, Nontrivial (hr r)]
 edge inputs `yom` (the frame of the frontier statements; the frame that
 `FrontierFrame` builds from the frame of a lifted field). -/
 def contextFrontierFrame (k : ℕ) (Y0 : ∀ v : CompIn (c.G'.retained c.m H J).comps, TorusHk k (hr
-  v.1.root))
-    (Yw : ∀ v : CompIn (c.G'.retained c.m H J).comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+  v.val.root))
+    (Yw : ∀ v : CompIn (c.G'.retained c.m H J).comps, ℝ → TorusHk (k + 1) (hr v.val.root))
     (yom : ∀ v u (_ : c.G'.fam.Γ v u), ℝ →
       TorusHk (k + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)) :
     Preservation.Frontier.Frame c.D hr (succSchedD D₀ N p (H + 1)) bw j₀ :=
@@ -139,9 +139,9 @@ theorem frontierAt {C : ℝ} {mStar : ℕ} {grade : Bool}
     (hT : FrontierAnalyticProductionDataStatement α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk
       Naux Nout Kres npad sX sZ σ₀ kI CI Cw j₀ CQ Cpr Q T₀ C mStar grade)
     (hm : mStar ≤ c.m) (k : ℕ) (hk : k ≤ Kres)
-    (Y0 : ∀ v : CompIn (c.G'.retained c.m H J).comps, TorusHk k (hr v.1.root))
-    (Y : ∀ v : CompIn (c.G'.retained c.m H J).comps, ℝ → TorusHk k (hr v.1.root))
-    (Yw : ∀ v : CompIn (c.G'.retained c.m H J).comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+    (Y0 : ∀ v : CompIn (c.G'.retained c.m H J).comps, TorusHk k (hr v.val.root))
+    (Y : ∀ v : CompIn (c.G'.retained c.m H J).comps, ℝ → TorusHk k (hr v.val.root))
+    (Yw : ∀ v : CompIn (c.G'.retained c.m H J).comps, ℝ → TorusHk (k + 1) (hr v.val.root))
     (Yk : ∀ v u (_ : (c.G'.retained c.m H J).fam.Γ v u), ℝ →
       TorusHk (k + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root))
     (htrace : IsRetainedTrace c.G (c.G'.retained c.m H J) c.m p c.tp (c.Preg c.f) Y0)
@@ -509,14 +509,14 @@ variable (F : Frame D hr Dm b j₀) (law : BirthLaw)
 
 /-- The coarse field of the window: `P_pZ` truncated to the order `k_c + 1 + N + D_m`. -/
 abbrev frameReconW (kc : ℕ) (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p) :
-    ∀ v : CompIn F.G.comps, ℝ → TorusHk (kc + 1 + (F.N + Dm)) (hr v.1.root) :=
+    ∀ v : CompIn F.G.comps, ℝ → TorusHk (kc + 1 + (F.N + Dm)) (hr v.val.root) :=
   fun v t => truncateTorusHk hW (F.PZ v t)
 
 /-- The coarse flux of the window `F_c = F_cov - F_filter - F_front` (a definition, so that the
 subtraction on `TorusHk` is elaborated once). -/
 def frameReconFc {kc : ℕ}
-    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) :
-    ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root)) :=
+    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) :
+    ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root)) :=
   fun v t => F1 v t - F3 v t - F2 v t
 
 /-- The three flux realizations of order `k_c` on the window (from `FrameCovTruncAt`,
@@ -539,16 +539,16 @@ def FrameReconFluxRealizations (kc : ℕ)
 
 /-- **The coarse side of the window** at given coarse data. -/
 def FrameReconCoarseBody (kc : ℕ) (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p)
-    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (aC B₀C lamC : ℝ) (pc Jc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn F.G.comps,
-      TorusHk (kc + (Jc + F.depth + 3) * ((F.N + Dm) + 8 * pc + 4)) (hr v.1.root)) : Prop :=
+      TorusHk (kc + (Jc + F.depth + 3) * ((F.N + Dm) + 8 * pc + 4)) (hr v.val.root)) : Prop :=
   IsCoarseSetting F.tp (F.tp + fTobs F) (fRho F) (D.κ (F.m - 1)) aC B₀C lamC
     (streamVel (D.Φ (F.m - 1))) (F.N + Dm) F.depth pc Jc kc ((F.N + Dm) + 8 * pc + 4)
     (kc + (Jc + F.depth + 3) * ((F.N + Dm) + 8 * pc + 4))
@@ -614,9 +614,9 @@ theorem mkFrameReconWindow (F : Frame D hr Dm b j₀) (law : BirthLaw) {s : ℝ}
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn F.G.comps → CompIn F.G.comps → ℝ)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn F.G.comps,
@@ -709,8 +709,8 @@ abbrev fSeqQ (k : ℤ) (hk : Odd k) :
 
 /-- The output window of a piece of the incoming stage is the pulse window. -/
 theorem output_eq {Mnat : ℕ} (hnat : F.G.IsNatural Mnat) (hlev : F.G.level = F.m)
-    (p : OddSlot) : (F.G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ F.m p.1 :=
-  (hnat.1 p).2.1.trans (congrArg (ocPulseWindow D.α D.q D.Λ · p.1) hlev)
+    (p : OddSlot) : (F.G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ F.m p.val :=
+  (hnat.1 p).2.1.trans (congrArg (ocPulseWindow D.α D.q D.Λ · p.val) hlev)
 
 /-- The quiet margin geometry: between `t_p - 61τ/24` and `t_p` the `τ/24`-neighbourhood lies in the
 quiet margin of half-width `Lτ`, and the time is at least `t_A` (cascade form of `seq_geometry`). -/

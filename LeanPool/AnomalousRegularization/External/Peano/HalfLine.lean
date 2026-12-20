@@ -558,10 +558,10 @@ theorem peanoEulerAscoli
       let chooseIndex : Set.range F → ℕ := fun f => Classical.choose f.property
       have hcomp := (peanoEulerApprox_equicontinuousOn b t x B hB hb K).comp chooseIndex
       have hEq : (fun f : Set.range F => fun u => F (chooseIndex f) u) =
-          fun f => eval f.1 := by
+          fun f => eval f.val := by
         funext f u
         exact congrArg (fun g : C(ℝ, Vec 2) => g u) (Classical.choose_spec f.property)
-      change EquicontinuousOn (fun f : Set.range F => fun u => eval f.1 u) K
+      change EquicontinuousOn (fun f : Set.range F => fun u => eval f.val u) K
       rw [← hEq]
       exact hcomp
     · intro K hK u hu

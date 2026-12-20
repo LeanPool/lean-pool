@@ -205,7 +205,7 @@ Hilbert field at the source, in the entry `0`. -/
 def hlIn {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
     {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (G : GenStage D hr Dm b j₀) {h : ℕ}
     (π : StagePath G h) {r : ℕ} (ℓ : hr r →L[ℝ] ℝ)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) : ℝ → Vec 2 → Fin (h + 1) → ℝ :=
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) : ℝ → Vec 2 → Fin (h + 1) → ℝ :=
   fun s' X' => by
     classical
     exact Pi.single (0 : Fin (h + 1))
@@ -218,7 +218,8 @@ def hlPathFlux {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, In
     (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k)) (g : ℕ)
     (Cπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ))
     (π : StagePath G (g + 1)) {r : ℕ} (ℓ : hr r →L[ℝ] ℝ)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (n : ℕ) (τ : ℝ) (X z : Vec 2) (j : Fin 2) :
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (n : ℕ) (τ : ℝ) (X z : Vec 2) (j
+      : Fin 2) :
     ℝ :=
   liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
     (pathEdges G π ⟨k, hk⟩ ⟨nativeChain G.level k, hadm⟩)) (Cπ (g + 1) π) (hlIn G π ℓ a)
@@ -381,7 +382,7 @@ def fsPieceArray (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
     (Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)) (p : OddSlot) (t : ℝ)
     (x : Vec 2) : ∀ d : ℕ, DerivativeWord2 (d - 1) → Vec 2 :=
   fun d I =>
-    if IsAdmissibleChain D b j₀ G'.level p.1
+    if IsAdmissibleChain D b j₀ G'.level p.val
         ((G'.actual p).1.recenter D (((G'.fam.piece p).material t).symm x))
     then fluxCoeff (firstSourceFlux D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level)
         Mn.N Mn.p Mn.anchor Cc0 t ((G'.actual p).1.recenter D (((G'.fam.piece p).material t).symm
@@ -394,9 +395,9 @@ def fsPieceArray (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
 of `g` at `x` (the shape of `constituentPhysical` for the identity map). -/
 def fsPiecePhys (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
     (Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ))
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (p : OddSlot)
-    (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
-  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => hr v.1.root)).symm
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (p : OddSlot)
+    (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
+  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => hr v.val.root)).symm
     (fun k : Fin 2 => ∑ d ∈ Finset.Icc 2 Dm, ∑ A : DerivativeWord2 (d - 1),
       transportedCoeff (chartInvJacobian ⇑((G'.fam.piece p).material t).symm)
         (Mn.N + 1 + 4 * Mn.p) (fsPieceArray Mn G G' Cc0 p t x) (d - 1) A x k •
@@ -522,8 +523,8 @@ theorem fs_diag_data {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b
       G'.prov v1 u1 γ0 = Prov.letter G.level WordLetter.diag [] ∧
       D.eps (G.level - 1) ^ (Mn.η0 * ((compWord G.level v1.1).length : ℝ)) *
         (W.e v1 u1 γ0).1.lam G.level Mn.η0 = 1 ∧
-      ∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'), u'.1 ∈ G.comps →
-        compParent G.level v'.1 = v.1 →
+      ∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'), u'.val ∈ G.comps →
+        compParent G.level v'.val = v.1 →
         G'.prov v' u' γ' = Prov.letter G.level WordLetter.diag [] →
         v' = v1 ∧ u' = u1 ∧ (W.e v' u' γ').1 = (W.e v1 u1 γ0).1 := by
   have bk := rootSourceBookkeeping P Mn G G' hin.stage hin.successor W
@@ -578,20 +579,20 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 /-- The inner sum of `rootDiagFlux` at one identity. -/
 def fsDiagInner (G G' : GenStage D hr Dm b j₀)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v1 u1 : CompIn G'.comps)
-    (γ0 : G'.fam.Γ v1 u1) (hu : u1.1 ∈ G.comps) (t : ℝ) (x : Vec 2) :
-    PiLp 2 (fun _ : Fin 2 => hr v1.1.root) :=
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v1 u1 : CompIn G'.comps)
+    (γ0 : G'.fam.Γ v1 u1) (hu : u1.val ∈ G.comps) (t : ℝ) (x : Vec 2) :
+    PiLp 2 (fun _ : Fin 2 => hr v1.val.root) :=
   ∑ d : Finset.Icc 2 Dm,
-    G'.physCoeff v1 u1 γ0 d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-      orderedDerivative word (fun y => g t y ⟨u1.1, hu⟩) x)
+    G'.physCoeff v1 u1 γ0 d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+      orderedDerivative word (fun y => g t y ⟨u1.val, hu⟩) x)
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
 theorem fs_rootDiag_collapse {G G' : GenStage D hr Dm b j₀}
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hu : u1.1 ∈ G.comps)
     (hprov0 : G'.prov v1 u1 γ0 = Prov.letter G.level WordLetter.diag [])
-    (huniq : ∀ (u' : CompIn G'.comps) (γ' : G'.fam.Γ v1 u'), u'.1 ∈ G.comps →
+    (huniq : ∀ (u' : CompIn G'.comps) (γ' : G'.fam.Γ v1 u'), u'.val ∈ G.comps →
         G'.prov v1 u' γ' = Prov.letter G.level WordLetter.diag [] →
         ∃ h : u' = u1, h ▸ γ' = γ0)
     (t : ℝ) (x : Vec 2) :
@@ -609,7 +610,7 @@ theorem fs_rootDiag_collapse {G G' : GenStage D hr Dm b j₀}
       exact absurd h hne
     · simp
   · intro u' _ hne
-    by_cases hu' : u'.1 ∈ G.comps
+    by_cases hu' : u'.val ∈ G.comps
     · simp only [hu', ↓reduceDIte]
       apply Finset.sum_eq_zero
       intro γ _
@@ -623,15 +624,15 @@ theorem fs_rootDiag_collapse {G G' : GenStage D hr Dm b j₀}
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
 theorem fs_rootDiag_zero {G G' : GenStage D hr Dm b j₀}
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v' : CompIn G'.comps)
-    (hno : ∀ (u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'), u'.1 ∈ G.comps →
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v' : CompIn G'.comps)
+    (hno : ∀ (u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'), u'.val ∈ G.comps →
         G'.prov v' u' γ' ≠ Prov.letter G.level WordLetter.diag []) (t : ℝ) (x : Vec 2) :
     rootDiagFlux G G' g v' t x = 0 := by
   classical
   unfold rootDiagFlux
   apply Finset.sum_eq_zero
   intro u' _
-  by_cases hu' : u'.1 ∈ G.comps
+  by_cases hu' : u'.val ∈ G.comps
   · simp only [hu', ↓reduceDIte]
     apply Finset.sum_eq_zero
     intro γ _
@@ -690,7 +691,7 @@ def hlCoordL (G : GenStage D hr Dm b j₀) (s : HLIdx G) : hr s.1.1.root →L[�
   LinearMap.toContinuousLinearMap ((Module.finBasis ℝ (hr s.1.1.root)).coord s.2)
 
 /-- The coordinate profile of a coarse field. -/
-def hlCoord (G : GenStage D hr Dm b j₀) (a₀ : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+def hlCoord (G : GenStage D hr Dm b j₀) (a₀ : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (s : HLIdx G) : Vec 2 → ℝ :=
   fun Y => hlCoordL G s (a₀ Y s.1)
 
@@ -700,9 +701,9 @@ def hlVec (G : GenStage D hr Dm b j₀) (s : HLIdx G) : hr s.1.1.root :=
 
 /-- A coarse field is the sum of its coordinates. -/
 theorem hl_field_decomp (G : GenStage D hr Dm b j₀)
-    (a₀ : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (Y : Vec 2) :
+    (a₀ : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (Y : Vec 2) :
     a₀ Y = ∑ s : HLIdx G,
-      (Pi.single s.1 (hlCoord G a₀ s Y • hlVec G s) : ∀ v : CompIn G.comps, hr v.1.root) := by
+      (Pi.single s.1 (hlCoord G a₀ s Y • hlVec G s) : ∀ v : CompIn G.comps, hr v.val.root) := by
   funext w
   rw [Finset.sum_apply, Fintype.sum_sigma, Finset.sum_eq_single w]
   · simp only [Pi.single_eq_same, hlCoord, hlCoordL, hlVec,
@@ -714,10 +715,10 @@ theorem hl_field_decomp (G : GenStage D hr Dm b j₀)
     exact absurd (Finset.mem_univ w) h
 
 theorem hl_coord_contDiff (G : GenStage D hr Dm b j₀)
-    {a₀ : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root} (ha : ContDiff ℝ (⊤ : ℕ∞) a₀)
+    {a₀ : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root} (ha : ContDiff ℝ (⊤ : ℕ∞) a₀)
     (s : HLIdx G) : ContDiff ℝ (⊤ : ℕ∞) (hlCoord G a₀ s) :=
   (hlCoordL G s).contDiff.comp ((ContinuousLinearMap.proj (R := ℝ)
-    (φ := fun v : CompIn G.comps => hr v.1.root) s.1).contDiff.comp ha)
+    (φ := fun v : CompIn G.comps => hr v.val.root) s.1).contDiff.comp ha)
 
 /-- The constant of the coordinate `s` in the scalar input of the path `π`: the functional `ℓ` of
 the composed map of `π` on the basis vector of `s` (zero unless `s` sits on the source of `π`). -/
@@ -726,11 +727,11 @@ def hlPathConst (G : GenStage D hr Dm b j₀) {h : ℕ} (π : StagePath G h) {r 
   classical
   exact if hπ : π.src ∈ G.comps then
     ℓ (rootPathMap hr π.src.root π.mapList r
-      ((Pi.single s.1 (hlVec G s) : ∀ v : CompIn G.comps, hr v.1.root) ⟨π.src, hπ⟩)) else 0
+      ((Pi.single s.1 (hlVec G s) : ∀ v : CompIn G.comps, hr v.val.root) ⟨π.src, hπ⟩)) else 0
 
 /-- The scalar input of a path is the sum over the coordinates, in the entry `0`. -/
 theorem hl_hlIn_decomp (G : GenStage D hr Dm b j₀) {h : ℕ} (π : StagePath G h) {r : ℕ}
-    (ℓ : hr r →L[ℝ] ℝ) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) :
+    (ℓ : hr r →L[ℝ] ℝ) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) :
     hlIn G π ℓ a t = fun Y => ∑ s : HLIdx G,
       (Pi.single (0 : Fin (h + 1)) (hlCoord G (a t) s Y • hlPathConst G π ℓ s) :
         Fin (h + 1) → ℝ) := by
@@ -788,12 +789,13 @@ open scoped Classical in
 /-- A functional of a walk sum of the stage is a sum over the paths. -/
 theorem hl_dual_walk_sum {G : GenStage D hr Dm b j₀} {c₀ lam : ℝ} {p : OddSlot}
     {c : StageCtx D b j₀ G.level p} {g : ℕ} [Fintype (StagePath G (g + 1))]
-    (u v : CompIn G.comps) (ev : hr u.1.root) (ℓ : hr v.1.root →L[ℝ] ℝ)
+    (u v : CompIn G.comps) (ev : hr u.val.root) (ℓ : hr v.val.root →L[ℝ] ℝ)
     (Φ : (Fin (g + 1) → StepDat) → ℝ) :
     ℓ (∑ q : (stageFam G c₀ lam p c).Walk (g + 1) u v,
         Φ ((stageFam G c₀ lam p c).walkDat q) • (stageFam G c₀ lam p c).compMap q ev) =
-      ∑ π : StagePath G (g + 1), if π.src = u.1 ∧ π.tgt = v.1 then
-        Φ (pathDat G c₀ lam p c π) * ℓ (rootPathMap hr u.1.root π.mapList v.1.root ev) else 0 := by
+      ∑ π : StagePath G (g + 1), if π.src = u.val ∧ π.tgt = v.val then
+        Φ (pathDat G c₀ lam p c π) * ℓ (rootPathMap hr u.val.root π.mapList v.val.root ev) else 0
+          := by
   rw [sum_stageWalk_eq (by omega) u v ev Φ, ← hl_sum_stagePath, map_sum]
   refine Finset.sum_congr rfl fun st _ => ?_
   split_ifs with hj hc
@@ -813,7 +815,7 @@ variable {G : GenStage D hr Dm b j₀} {m : ℕ} {k : ℤ} {A : RealChain} {ρ :
 def hlStageCtx (G : GenStage D hr Dm b j₀) (m : ℕ) (k : ℤ) (A : RealChain) (ρ : ℝ) (p : OddSlot)
     (c : StageCtx D b j₀ G.level p) (h : ℕ)
     (Ccπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ)) (t : ℝ)
-    (a₀ : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (s : HLIdx G) : Ctx :=
+    (a₀ : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (s : HLIdx G) : Ctx :=
   HLDecomp.hlCtx (familyLiftData (ι := CompIn G.comps) D m k A ρ (G.fam.fiber p c))
     (HLDecomp.hlTop G m ρ p c h Ccπ) t (hlCoord G a₀ s)
 
@@ -821,7 +823,7 @@ def hlStageCtx (G : GenStage D hr Dm b j₀) (m : ℕ) (k : ℤ) (A : RealChain)
 and over the walks of the stage of the scalar `formX`. -/
 theorem hl_stage_flux_formula (H : HLDecomp.Setting G m k A ρ p c t₀ t₁ h N sX sZ Ccπ)
     (Hd : HLDecomp.Decomposed G m ρ p c t₀ t₁ h CcT Ccπ) {g' : ℕ} (hg : g' ≤ h) {t : ℝ}
-    (ht : t ∈ Icc t₀ t₁) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (ht : t ∈ Icc t₀ t₁) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) (a t)) (n : ℕ) (X z : Vec 2) (κ : Fin 2) :
     liftFluxX (familyLiftData D m k A ρ (G.fam.fiber p c)) CcT a g' n t X z κ =
       ∑ s : HLIdx G,
@@ -833,7 +835,7 @@ theorem hl_stage_flux_formula (H : HLDecomp.Setting G m k A ρ p c t₀ t₁ h N
     (cand (stageFam G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c) (HLDecomp.hlTop G m ρ p c h Ccπ))
     a g' n t fun hh'' hle n' m' α => Hd.stage hh'' (hle.trans hg) n' t ht m' α,
     hl_liftFluxX_field_congr _ _ (a' := fun _ Y => ∑ s : HLIdx G,
-      (Pi.single s.1 (hlCoord G (a t) s Y • hlVec G s) : ∀ v : CompIn G.comps, hr v.1.root))
+      (Pi.single s.1 (hlCoord G (a t) s Y • hlVec G s) : ∀ v : CompIn G.comps, hr v.val.root))
       g' n t (funext fun Y => hl_field_decomp G (a t) Y)]
   exact HLDecomp.hl_liftFluxX_cand_sum _ _ (hasFamFlux_fiber G m k A ρ p c) _ t
     (fun g cd k' m' α => H.goodT ht g cd k' m' α) (fun v u γ => H.goodDat v u γ t ht)
@@ -844,7 +846,7 @@ theorem hl_stage_flux_formula (H : HLDecomp.Setting G m k A ρ p c t₀ t₁ h N
 and the scalar input is the sum over the coordinates. -/
 theorem hl_path_flux_cand (Hd : HLDecomp.Decomposed G m ρ p c t₀ t₁ h CcT Ccπ) {L : ℕ}
     (hL : L ≤ h) (π : StagePath G L) {t : ℝ} (ht : t ∈ Icc t₀ t₁)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) {r : ℕ} (ℓ : hr r →L[ℝ] ℝ) (n : ℕ) :
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) {r : ℕ} (ℓ : hr r →L[ℝ] ℝ) (n : ℕ) :
     liftFluxX (familyLiftData D m k A ρ (pathEdges G π p c)) (Ccπ L π) (hlIn G π ℓ a) L n t =
       liftFluxX (familyLiftData D m k A ρ (pathEdges G π p c))
         (cand (chainFam (pathDat G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c π))
@@ -862,7 +864,7 @@ theorem hl_path_flux_cand (Hd : HLDecomp.Decomposed G m ρ p c t₀ t₁ h CcT C
 theorem hl_path_flux_last (H : HLDecomp.Setting G m k A ρ p c t₀ t₁ h N sX sZ Ccπ)
     (Hd : HLDecomp.Decomposed G m ρ p c t₀ t₁ h CcT Ccπ) {L : ℕ} (hL : L ≤ h)
     (π : StagePath G L) {t : ℝ} (ht : t ∈ Icc t₀ t₁)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (ha : ContDiff ℝ (⊤ : ℕ∞) (a t))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (ha : ContDiff ℝ (⊤ : ℕ∞) (a t))
     {r : ℕ} (ℓ : hr r →L[ℝ] ℝ) (n : ℕ) (X z : Vec 2) (κ : Fin 2) :
     liftFluxX (familyLiftData D m k A ρ (pathEdges G π p c)) (Ccπ L π) (hlIn G π ℓ a) L n t X z κ
         (Fin.last L) =
@@ -879,7 +881,7 @@ theorem hl_path_continuous_of_decomposed
     (H : HLDecomp.Setting G m k A ρ p c t₀ t₁ h N sX sZ Ccπ)
     (Hd : HLDecomp.Decomposed G m ρ p c t₀ t₁ h CcT Ccπ) {L : ℕ} (hL : L ≤ h)
     (π : StagePath G L) {t : ℝ} (ht : t ∈ Icc t₀ t₁)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (ha : ContDiff ℝ (⊤ : ℕ∞) (a t))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (ha : ContDiff ℝ (⊤ : ℕ∞) (a t))
     {r : ℕ} (ℓ : hr r →L[ℝ] ℝ) (n : ℕ) (X : Vec 2) (κ : Fin 2) :
     Continuous fun z => liftFluxX (familyLiftData D m k A ρ (pathEdges G π p c)) (Ccπ L π)
       (hlIn G π ℓ a) L n t X z κ := by
@@ -916,11 +918,11 @@ open scoped Classical in
 theorem hl_flux_pointwise_of_decomposed
     (H : HLDecomp.Setting G m k A ρ p c t₀ t₁ h N sX sZ Ccπ)
     (Hd : HLDecomp.Decomposed G m ρ p c t₀ t₁ h CcT Ccπ) {g : ℕ} (hg : g + 1 ≤ h) {t : ℝ}
-    (ht : t ∈ Icc t₀ t₁) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (ht : t ∈ Icc t₀ t₁) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) (a t)) (n : ℕ) (X z : Vec 2) (κ : Fin 2) (v : CompIn G.comps)
-    (ℓ : hr v.1.root →L[ℝ] ℝ) :
+    (ℓ : hr v.val.root →L[ℝ] ℝ) :
     ℓ (liftFluxX (familyLiftData D m k A ρ (G.fam.fiber p c)) CcT a (g + 1) n t X z κ v) =
-      ∑ᶠ π : StagePath G (g + 1), if π.tgt = v.1 ∧ π.src ∈ G.comps then
+      ∑ᶠ π : StagePath G (g + 1), if π.tgt = v.val ∧ π.src ∈ G.comps then
         liftFluxX (familyLiftData D m k A ρ (pathEdges G π p c)) (Ccπ (g + 1) π) (hlIn G π ℓ a)
           (g + 1) n t X z κ (Fin.last (g + 1))
       else 0 := by
@@ -937,17 +939,17 @@ theorem hl_flux_pointwise_of_decomposed
         (hlStageCtx G m k A ρ p c h Ccπ t (a t) s).formX n (g + 1)
           ((stageFam G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c).walkDat q) κ X z •
           (stageFam G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c).compMap q (hlVec G s)) =
-      ∑ π : StagePath G (g + 1), if π.src = s.1.1 ∧ π.tgt = v.1 then
+      ∑ π : StagePath G (g + 1), if π.src = s.1.1 ∧ π.tgt = v.val then
         (hlStageCtx G m k A ρ p c h Ccπ t (a t) s).formX n (g + 1)
           (pathDat G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c π) κ X z *
-          ℓ (rootPathMap hr s.1.1.root π.mapList v.1.root (hlVec G s)) else 0 := fun s =>
+          ℓ (rootPathMap hr s.1.1.root π.mapList v.val.root (hlVec G s)) else 0 := fun s =>
     hl_dual_walk_sum s.1 v (hlVec G s) ℓ
       (fun cd => (hlStageCtx G m k A ρ p c h Ccπ t (a t) s).formX n (g + 1) cd κ X z)
   refine (Finset.sum_congr rfl fun s _ => h2 s).trans ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun π _ => ?_
   have hπ : π.src ∈ G.comps := hl_src_mem π
-  by_cases htg : π.tgt = v.1
+  by_cases htg : π.tgt = v.val
   · rw [ite_eq_left ⟨htg, hπ⟩, hl_path_flux_last H Hd hg π ht a ha ℓ n X z κ]
     refine Finset.sum_congr rfl fun s _ => ?_
     rw [hl_pathConst_eq G π ℓ s hπ]
@@ -987,10 +989,10 @@ open scoped Classical in
 /-- The term of the expansion for the pulse `k`, grade `r`, path `π` and power `a'` of the
 inner covariance operator, at the Eulerian point `y` and component `j`. -/
 def rightTerm (Mn : SuccMenu) {P : ProvParams} {G G' : GenStage D hr Dm b j₀}
-    (W : SplitWitness P Mn G G') (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (t : ℝ) (j : Fin 2) (k : ℤ) (r n : ℕ)
+    (W : SplitWitness P Mn G G') (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (t : ℝ) (j : Fin 2) (k : ℤ) (r n : ℕ)
     (π : StagePath G r) (a' : ℕ) (y : Vec 2) : ℝ :=
-  if hπ : π.tgt = v.1 ∧ π.src ∈ G.comps then
+  if hπ : π.tgt = v.val ∧ π.src ∈ G.comps then
     pathJ Mn G π (W.Cc (SuccSource.copyQuad [] r π)) n k t
       ((SuccSource.covAt D G.level Mn.anchor t)^[a'] (rightField g v ℓ π hπ.2)) y j
   else 0
@@ -999,8 +1001,8 @@ open scoped Classical in
 /-- `ℓ` of the `j`-th component of the mean flux of `P_p g`, as a sum over the active pulses. -/
 def rightU (Mn : SuccMenu) {P : ProvParams} {G G' : GenStage D hr Dm b j₀}
     (W : SplitWitness P Mn G G') (depth : ℕ)
-    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (t : ℝ) (j : Fin 2) (y : Vec 2) : ℝ :=
+    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (t : ℝ) (j : Fin 2) (y : Vec 2) : ℝ :=
   ∑ k ∈ rightPulses D G.level t, ocCutoff D.α D.q D.Λ G.level k t *
     ∑ r ∈ Finset.Icc 1 depth, ∑ n ∈ Finset.Icc 2 (Mn.N + Dm),
       ∑ᶠ π : StagePath G r, ∑ a' ∈ Finset.range (Mn.p + 1),

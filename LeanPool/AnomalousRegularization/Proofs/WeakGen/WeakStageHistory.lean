@@ -593,7 +593,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 def FluxRecenterCovariant (G : GenStage D hr Dm b j₀) : Prop :=
   ∀ (p : OddSlot) (c : StageCtx D b j₀ G.level p) v u (γ : G.fam.Γ v u) d
     (I : DerivativeWord2 (d - 1)) t (Y z : Vec 2)
-    (hadm : IsAdmissibleChain D b j₀ G.level p.1 (c.1.recenter D (D.eps (G.level - 1) • Y))),
+    (hadm : IsAdmissibleChain D b j₀ G.level p.val (c.val.recenter D (D.eps (G.level - 1) • Y))),
     G.fam.flux p c v u γ d I t Y z = G.fam.flux p ⟨_, hadm⟩ v u γ d I t 0 z
 
 theorem fluxRecenterCovariant_of_presentation (hζ : IsFastProfile D.ζ)
@@ -625,13 +625,13 @@ theorem stageHistoryInvariant_of_isEmpty (G : GenStage D hr Dm b j₀) (Mtop : �
 admissible. -/
 theorem flux_eq_of_histEq (hζ : IsFastProfile D.ζ) {G : GenStage D hr Dm b j₀} {Mtop : ℕ}
     (hcov : FluxRecenterCovariant G) (hinv : StageHistoryInvariant G Mtop) (p : OddSlot)
-    {A A' : RealChain} (hA : IsAdmissibleChain D b j₀ G.level p.1 A)
-    (hA' : IsAdmissibleChain D b j₀ G.level p.1 A')
-    (hh : HistEq (A.geom D) (A'.geom D) (availInterval D Mtop G.level p.1)) {t : ℝ}
-    (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1) (v u : CompIn G.comps)
+    {A A' : RealChain} (hA : IsAdmissibleChain D b j₀ G.level p.val A)
+    (hA' : IsAdmissibleChain D b j₀ G.level p.val A')
+    (hh : HistEq (A.geom D) (A'.geom D) (availInterval D Mtop G.level p.val)) {t : ℝ}
+    (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val) (v u : CompIn G.comps)
     (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)) {Y : Vec 2}
-    (hY : IsAdmissibleChain D b j₀ G.level p.1 (A.recenter D (D.eps (G.level - 1) • Y)))
-    (hY' : IsAdmissibleChain D b j₀ G.level p.1 (A'.recenter D (D.eps (G.level - 1) • Y)))
+    (hY : IsAdmissibleChain D b j₀ G.level p.val (A.recenter D (D.eps (G.level - 1) • Y)))
+    (hY' : IsAdmissibleChain D b j₀ G.level p.val (A'.recenter D (D.eps (G.level - 1) • Y)))
     (z : Vec 2) :
     G.fam.flux p ⟨A, hA⟩ v u γ d I t Y z = G.fam.flux p ⟨A', hA'⟩ v u γ d I t Y z := by
   rw [hcov p ⟨A, hA⟩ v u γ d I t Y z hY, hcov p ⟨A', hA'⟩ v u γ d I t Y z hY']
@@ -702,12 +702,12 @@ theorem zero_mem_ladderOmega (hζ : IsFastProfile D.ζ) {b : ℝ} {j₀ m : ℕ}
 /-- **The lifted path edges agree on both carriers.** -/
 theorem pathEdges_slowOpenEdgeEq (hζ : IsFastProfile D.ζ) {G : GenStage D ScalarH Dm b j₀}
     {Mtop : ℕ} (hcov : FluxRecenterCovariant G) (hinv : StageHistoryInvariant G Mtop)
-    (k : OddSlot) {A A' : RealChain} (hA : IsAdmissibleChain D b j₀ G.level k.1 A)
-    (hA' : IsAdmissibleChain D b j₀ G.level k.1 A')
-    (hh : HistEq (A.geom D) (A'.geom D) (availInterval D Mtop G.level k.1)) {h : ℕ}
+    (k : OddSlot) {A A' : RealChain} (hA : IsAdmissibleChain D b j₀ G.level k.val A)
+    (hA' : IsAdmissibleChain D b j₀ G.level k.val A')
+    (hh : HistEq (A.geom D) (A'.geom D) (availInterval D Mtop G.level k.val)) {h : ℕ}
     (π : StagePath G h) {ρ : ℝ} (hε : D.eps (G.level - 1) ≠ 0) {U : Set (Vec 2)}
-    (hU : U ⊆ ladderOmega D b j₀ G.level k.1 A ρ ∩ ladderOmega D b j₀ G.level k.1 A' ρ)
-    {s : ℝ} (hs : D.cellScaleSq G.level * s ∈ ocPulseWindow D.α D.q D.Λ G.level k.1) :
+    (hU : U ⊆ ladderOmega D b j₀ G.level k.val A ρ ∩ ladderOmega D b j₀ G.level k.val A' ρ)
+    {s : ℝ} (hs : D.cellScaleSq G.level * s ∈ ocPulseWindow D.α D.q D.Λ G.level k.val) :
     EntryWeakProofs.SlowOpenEdgeEq U s
       (liftEdges (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) (pathEdges G π k ⟨A', hA'⟩))
       (liftEdges (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) (pathEdges G π k ⟨A, hA⟩)) := by
@@ -720,10 +720,10 @@ theorem pathEdges_slowOpenEdgeEq (hζ : IsFastProfile D.ζ) {G : GenStage D Scal
       and_true]
     refine ⟨trivial, fun α X hX z => ?_⟩
     obtain ⟨hXA, hXA'⟩ := hU hX
-    have hY : IsAdmissibleChain D b j₀ G.level k.1
+    have hY : IsAdmissibleChain D b j₀ G.level k.val
         (A.recenter D (D.eps (G.level - 1) • ((ρ / D.eps (G.level - 1)) • X))) := by
       rw [hsc]; exact hXA
-    have hY' : IsAdmissibleChain D b j₀ G.level k.1
+    have hY' : IsAdmissibleChain D b j₀ G.level k.val
         (A'.recenter D (D.eps (G.level - 1) • ((ρ / D.eps (G.level - 1)) • X))) := by
       rw [hsc]; exact hXA'
     exact (flux_eq_of_histEq hζ hcov hinv k hA hA' hh hs _ _ _ d.1 α hY hY' z).symm
@@ -746,72 +746,73 @@ theorem mul_mem_ocPulseWindow {m : ℕ} {k : ℤ} (hc : 0 < D.cellScaleSq m) {s 
 theorem pathMeanFlux_germ_of_histEq (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ)
     {G : GenStage D ScalarH Dm b j₀} (hc2 : 0 < D.cellScaleSq G.level) {Mtop : ℕ}
     (hcov : FluxRecenterCovariant G) (hinv : StageHistoryInvariant G Mtop) (k : OddSlot)
-    {A A' : RealChain} (hA : IsAdmissibleChain D b j₀ G.level k.1 A)
-    (hA' : IsAdmissibleChain D b j₀ G.level k.1 A')
-    (hh : HistEq (A.geom D) (A'.geom D) (availInterval D Mtop G.level k.1)) {h : ℕ}
+    {A A' : RealChain} (hA : IsAdmissibleChain D b j₀ G.level k.val A)
+    (hA' : IsAdmissibleChain D b j₀ G.level k.val A')
+    (hh : HistEq (A.geom D) (A'.geom D) (availInterval D Mtop G.level k.val)) {h : ℕ}
     (π : StagePath G h) (sX sZ sX' sZ' N : ℕ)
     (Cc Dc : ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ))
-    (hc : IsLiftSequenceOn (ladderOmega D b j₀ G.level k.1 A (D.eps (G.level - 1)))
-      (familyLiftData D G.level k.1 A (D.eps (G.level - 1)) (pathEdges G π k ⟨A, hA⟩)) sX sZ
-      (D.slotStart G.level k.1 / D.cellScaleSq G.level)
-      ((((k.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) N h Cc)
-    (hd : IsLiftSequenceOn (ladderOmega D b j₀ G.level k.1 A' (D.eps (G.level - 1)))
-      (familyLiftData D G.level k.1 A' (D.eps (G.level - 1)) (pathEdges G π k ⟨A', hA'⟩)) sX'
-      sZ' (D.slotStart G.level k.1 / D.cellScaleSq G.level)
-      ((((k.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) N h Dc)
-    (n : ℕ) (hn : 2 ≤ n) {t : ℝ} (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.1)
+    (hc : IsLiftSequenceOn (ladderOmega D b j₀ G.level k.val A (D.eps (G.level - 1)))
+      (familyLiftData D G.level k.val A (D.eps (G.level - 1)) (pathEdges G π k ⟨A, hA⟩)) sX sZ
+      (D.slotStart G.level k.val / D.cellScaleSq G.level)
+      ((((k.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) N h Cc)
+    (hd : IsLiftSequenceOn (ladderOmega D b j₀ G.level k.val A' (D.eps (G.level - 1)))
+      (familyLiftData D G.level k.val A' (D.eps (G.level - 1)) (pathEdges G π k ⟨A', hA'⟩)) sX'
+      sZ' (D.slotStart G.level k.val / D.cellScaleSq G.level)
+      ((((k.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) N h Dc)
+    (n : ℕ) (hn : 2 ≤ n) {t : ℝ} (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.val)
     (f : Vec 2 → ℝ) :
     pathMeanFlux D G.level (D.eps (G.level - 1))
-        (familyLiftData D G.level k.1 A (D.eps (G.level - 1)) (pathEdges G π k ⟨A, hA⟩)) Cc n t f
+        (familyLiftData D G.level k.val A (D.eps (G.level - 1)) (pathEdges G π k ⟨A, hA⟩)) Cc n t f
       =ᶠ[𝓝 0] pathMeanFlux D G.level (D.eps (G.level - 1))
-        (familyLiftData D G.level k.1 A' (D.eps (G.level - 1)) (pathEdges G π k ⟨A', hA'⟩)) Dc n
+        (familyLiftData D G.level k.val A' (D.eps (G.level - 1)) (pathEdges G π k ⟨A', hA'⟩)) Dc n
           t f := by
   set ρ := D.eps (G.level - 1) with hρ
   have hε : ρ ≠ 0 := (Construction.Stream.ocEpsilon_pos hΛ).ne'
-  set U := ladderOmega D b j₀ G.level k.1 A ρ ∩ ladderOmega D b j₀ G.level k.1 A' ρ
+  set U := ladderOmega D b j₀ G.level k.val A ρ ∩ ladderOmega D b j₀ G.level k.val A' ρ
   have hU : IsOpen U := (isOpen_ladderOmega b j₀ _ _ _ _).inter (isOpen_ladderOmega b j₀ _ _ _ _)
   have h0U : (0 : Vec 2) ∈ U := ⟨zero_mem_ladderOmega hζ hA ρ, zero_mem_ladderOmega hζ hA' ρ⟩
   have hl : A.WellSlotted := hA.2.2.1
   have hl' : A'.WellSlotted := hA'.2.2.1
-  have hwin : ∀ s ∈ Set.Icc (D.slotStart G.level k.1 / D.cellScaleSq G.level)
-      ((((k.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level),
-      D.cellScaleSq G.level * s ∈ ocPulseWindow D.α D.q D.Λ G.level k.1 :=
+  have hwin : ∀ s ∈ Set.Icc (D.slotStart G.level k.val / D.cellScaleSq G.level)
+      ((((k.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level),
+      D.cellScaleSq G.level * s ∈ ocPulseWindow D.α D.q D.Λ G.level k.val :=
     fun s hs => mul_mem_ocPulseWindow hc2 hs
-  have hav := ocPulseWindow_subset_availInterval D Mtop G.level k.1
-  have hG : ∀ s ∈ Set.Icc (D.slotStart G.level k.1 / D.cellScaleSq G.level)
-      ((((k.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level), ∀ X ∈ U,
-      (familyLiftData D G.level k.1 A' ρ (pathEdges G π k ⟨A', hA'⟩)).G s X =
-        (familyLiftData D G.level k.1 A ρ (pathEdges G π k ⟨A, hA⟩)).G s X :=
-    fun s hs X _ => familyLiftData_G_eq_of_histEq hζ hl hl' hh G.level k.1 ρ _ _ (hav (hwin s hs)) X
-  have hE : ∀ s ∈ Set.Icc (D.slotStart G.level k.1 / D.cellScaleSq G.level)
-      ((((k.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level),
+  have hav := ocPulseWindow_subset_availInterval D Mtop G.level k.val
+  have hG : ∀ s ∈ Set.Icc (D.slotStart G.level k.val / D.cellScaleSq G.level)
+      ((((k.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level), ∀ X ∈ U,
+      (familyLiftData D G.level k.val A' ρ (pathEdges G π k ⟨A', hA'⟩)).G s X =
+        (familyLiftData D G.level k.val A ρ (pathEdges G π k ⟨A, hA⟩)).G s X :=
+    fun s hs X _ => familyLiftData_G_eq_of_histEq hζ hl hl' hh G.level k.val ρ _ _ (hav
+      (hwin s hs)) X
+  have hE : ∀ s ∈ Set.Icc (D.slotStart G.level k.val / D.cellScaleSq G.level)
+      ((((k.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level),
       EntryWeakProofs.SlowOpenEdgeEq U s
-        (familyLiftData D G.level k.1 A' ρ (pathEdges G π k ⟨A', hA'⟩)).edge
-        (familyLiftData D G.level k.1 A ρ (pathEdges G π k ⟨A, hA⟩)).edge :=
+        (familyLiftData D G.level k.val A' ρ (pathEdges G π k ⟨A', hA'⟩)).edge
+        (familyLiftData D G.level k.val A ρ (pathEdges G π k ⟨A, hA⟩)).edge :=
     fun s hs => pathEdges_slowOpenEdgeEq hζ hcov hinv k hA hA' hh π hε le_rfl (hwin s hs)
-  have hE' : ∀ s ∈ Set.Icc (D.slotStart G.level k.1 / D.cellScaleSq G.level)
-      ((((k.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level),
+  have hE' : ∀ s ∈ Set.Icc (D.slotStart G.level k.val / D.cellScaleSq G.level)
+      ((((k.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level),
       EntryWeakProofs.SlowOpenEdgeEq U s
-        (familyLiftData D G.level k.1 A ρ (pathEdges G π k ⟨A, hA⟩)).edge
-        (familyLiftData D G.level k.1 A' ρ (pathEdges G π k ⟨A', hA'⟩)).edge :=
+        (familyLiftData D G.level k.val A ρ (pathEdges G π k ⟨A, hA⟩)).edge
+        (familyLiftData D G.level k.val A' ρ (pathEdges G π k ⟨A', hA'⟩)).edge :=
     fun s hs => pathEdges_slowOpenEdgeEq hζ hcov hinv k hA' hA hh.symm π hε (U := U)
       (fun _ hX => ⟨hX.2, hX.1⟩) (hwin s hs)
-  have hts : (D.cellScaleSq G.level)⁻¹ * t ∈ Set.Icc (D.slotStart G.level k.1 /
+  have hts : (D.cellScaleSq G.level)⁻¹ * t ∈ Set.Icc (D.slotStart G.level k.val /
       D.cellScaleSq G.level)
-      ((((k.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) :=
+      ((((k.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) :=
     inv_mul_mem_liftWindowOf hc2 ht
   have hab := hts.1.trans hts.2
-  have hcoef := familyLift_cross_unique D hζ G.level k.1 k.2 A A' ρ _ _ hU
+  have hcoef := familyLift_cross_unique D hζ G.level k.val k.property A A' ρ _ _ hU
     Set.inter_subset_left Set.inter_subset_right _ _ hab N h sX sZ sX' sZ' Cc Dc hc hd hG hE
   have hev : ∀ᶠ y in 𝓝 (0 : Vec 2), ρ⁻¹ • y ∈ U := by
     have htend : Filter.Tendsto (fun y : Vec 2 => ρ⁻¹ • y) (𝓝 0) (𝓝 0) := by
       simpa using (continuous_const_smul ρ⁻¹).tendsto (0 : Vec 2)
     exact htend (hU.mem_nhds h0U)
   filter_upwards [hev] with y hy
-  have hz : ∀ z k', liftFluxX (familyLiftData D G.level k.1 A ρ (pathEdges G π k ⟨A, hA⟩)) Cc
+  have hz : ∀ z k', liftFluxX (familyLiftData D G.level k.val A ρ (pathEdges G π k ⟨A, hA⟩)) Cc
         (fun _ X => Pi.single (0 : Fin (h + 1)) (f (ρ • X))) h n
         ((D.cellScaleSq G.level)⁻¹ * t) (ρ⁻¹ • y) z k' =
-      liftFluxX (familyLiftData D G.level k.1 A' ρ (pathEdges G π k ⟨A', hA'⟩)) Dc
+      liftFluxX (familyLiftData D G.level k.val A' ρ (pathEdges G π k ⟨A', hA'⟩)) Dc
         (fun _ X => Pi.single (0 : Fin (h + 1)) (f (ρ • X))) h n
         ((D.cellScaleSq G.level)⁻¹ * t) (ρ⁻¹ • y) z k' := by
     intro z k'
@@ -821,9 +822,9 @@ theorem pathMeanFlux_germ_of_histEq (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ
     refine (EntryWeakProofs.liftFluxX_edge_slow_open_congr hU _ _ Dc _ h n _ (hE' _ hts) k' _
       hy z).trans ?_
     exact liftFluxX_data_point_congr
-      (Q := {familyLiftData D G.level k.1 A ρ (pathEdges G π k ⟨A, hA⟩) with
-        edge := (familyLiftData D G.level k.1 A' ρ (pathEdges G π k ⟨A', hA'⟩)).edge})
-      (Q' := familyLiftData D G.level k.1 A' ρ (pathEdges G π k ⟨A', hA'⟩)) rfl rfl rfl Dc _ h n
+      (Q := {familyLiftData D G.level k.val A ρ (pathEdges G π k ⟨A, hA⟩) with
+        edge := (familyLiftData D G.level k.val A' ρ (pathEdges G π k ⟨A', hA'⟩)).edge})
+      (Q' := familyLiftData D G.level k.val A' ρ (pathEdges G π k ⟨A', hA'⟩)) rfl rfl rfl Dc _ h n
       _ _ (hG _ hts _ hy).symm z k'
   unfold pathMeanFlux
   simp only [hz]
@@ -1150,9 +1151,9 @@ theorem stageHistoryInvariant_of_weakEncoding {N J : ℕ} {η₀ : ℝ} {rootM r
   obtain ⟨γ, rfl⟩ := (e v u).surjective γ'
   have hflux := fun (c : StageCtx D b j₀ Gw.level p) =>
     (hid v u γ).2.2.2.2.2.2.2.2.2 p c (hctx c) rfl d I t
-  have hs' : SameHistoryGeometry D Mtop G.level p.1 ch.1 ch'.1 := by
+  have hs' : SameHistoryGeometry D Mtop G.level p.val ch.1 ch'.1 := by
     rw [← hlev]; exact hs
-  have ht' : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 := by rw [← hlev]; exact ht
+  have ht' : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val := by rw [← hlev]; exact ht
   have hG := h p (hctx ch) (hctx ch') hs' t ht' v u γ d I z
   simp only [hflux]
   exact hG

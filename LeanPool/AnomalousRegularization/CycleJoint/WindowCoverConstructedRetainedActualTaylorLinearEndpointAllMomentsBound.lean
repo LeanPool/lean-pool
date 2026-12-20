@@ -226,7 +226,7 @@ theorem preparation_window_reference_cell_natural_block_coupled_solution_of_poin
     intro t _
     exact (hv.comp (contDiff_const.prodMk contDiff_id)).continuous
   have hvm : Measurable (fun p : Icc a b × Vec 2 => streamVel (Φ m) p.1 p.2) :=
-    hv.continuous.measurable.comp (measurable_subtype_coe.prodMap measurable_id)
+    hv.continuous.measurable.comp (measurable_subtypeVal.prodMap measurable_id)
   obtain ⟨M, _, hMb⟩ := admissible_stream_spatial_jet_bound (Φ m) hΨ 0
   have hvb : ∀ t ∈ Icc a b, ∀ x, ‖streamVel (Φ m) t x‖ ≤ M := by
     intro t _ x
@@ -672,7 +672,7 @@ theorem windowCover_retained_actualTaylor_linear_endpoint_all_moments_bound
         (_W : ChartWeights G v ta (tb - ta) ϖ (0 : Vec 2) N Cw)
         (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
@@ -988,7 +988,7 @@ theorem windowCover_constructed_retained_actualTaylor_linear_endpoint_all_moment
         (_W : ChartWeights G v ta (tb - ta) ϖ (0 : Vec 2) N Cw)
         (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))

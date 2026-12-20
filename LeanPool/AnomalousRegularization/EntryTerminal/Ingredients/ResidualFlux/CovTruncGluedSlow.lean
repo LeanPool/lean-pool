@@ -559,15 +559,15 @@ theorem menuPulse_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (N de
   have hlab : Measurable (fun p : E × Vec 2 =>
       D.flowOf (G.level - 1) (D.slotAnchor G.level k) p.2 p.1.1) :=
     (hflow.comp (continuous_const.prodMk
-      (continuous_snd.prodMk (continuous_subtype_val.comp continuous_fst)))).measurable
+      (continuous_snd.prodMk (continuous_subtypeVal.comp continuous_fst)))).measurable
   have hchart : Measurable (fun p : E × Vec 2 =>
       D.flowOf (G.level - 1) p.1.1 ((Mn.lenFactor * liftLength D G.level) • p.2)
         (D.slotAnchor G.level k)) :=
-    (hflow.comp ((continuous_subtype_val.comp continuous_fst).prodMk
+    (hflow.comp ((continuous_subtypeVal.comp continuous_fst).prodMk
       ((continuous_snd.const_smul (Mn.lenFactor * liftLength D G.level)).prodMk
         continuous_const))).measurable
   have hwindow : Measurable (fun p : E × Vec 2 => (⟨p.1.1, hE1 p.1.2⟩ : Set.Icc tp tf)) :=
-    Measurable.subtype_mk (measurable_subtype_coe.comp measurable_fst)
+    Measurable.subtype_mk (measurable_subtypeVal.comp measurable_fst)
   have hG : Measurable (fun p : E × Vec 2 =>
       a p.1.1 (D.flowOf (G.level - 1) p.1.1 ((Mn.lenFactor * liftLength D G.level) • p.2)
         (D.slotAnchor G.level k))) :=
@@ -585,7 +585,7 @@ theorem menuPulse_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (N de
       contDiff_const_smul _
     exact (ha t.1 (hE1 t.2)).comp (h1.comp h2)
   have hpulse := pulsePhysicalLift_measurable (T := E) (fun t => t.1)
-    measurable_subtype_coe (D.cellScaleSq G.level) (Mn.lenFactor * liftLength D G.level)
+    measurable_subtypeVal (D.cellScaleSq G.level) (Mn.lenFactor * liftLength D G.level)
     (D.eps G.level)
     (ocDStar D.q D.Λ G.level (D.κ G.level) (D.κ (G.level - 1)) /
       (Mn.lenFactor * liftLength D G.level)) hcc.ne' N depth (CcT k)
@@ -601,7 +601,7 @@ theorem menuPulse_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (N de
     hlab hG hGs v
   have hcut : Measurable (fun p : E × Vec 2 => ocCutoff D.α D.q D.Λ G.level k p.1.1) :=
     (CycleReference.ocCutoff_contDiff hbase k).continuous.measurable.comp
-      (measurable_subtype_coe.comp measurable_fst)
+      (measurable_subtypeVal.comp measurable_fst)
   unfold PulseTerm
   exact hcut.smul hpulse
 
@@ -635,8 +635,8 @@ theorem pulseIndicator_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
     have hmap : Measurable
         (fun z : ↥(Prod.fst ⁻¹' ObsTimes D G.level tp tf k : Set (ℝ × Vec 2)) =>
           ((⟨z.1.1, z.2⟩ : ObsTimes D G.level tp tf k), z.1.2)) :=
-      (Measurable.subtype_mk (measurable_fst.comp measurable_subtype_coe)).prodMk
-        (measurable_snd.comp measurable_subtype_coe)
+      (Measurable.subtype_mk (measurable_fst.comp measurable_subtypeVal)).prodMk
+        (measurable_snd.comp measurable_subtypeVal)
     have hcomp := measurable_comp
       (g := fun p : ObsTimes D G.level tp tf k × Vec 2 =>
         PulseTerm Mn G N depth CcT a v k p.1.1 p.2) hpulse hmap
@@ -715,7 +715,7 @@ theorem menuLiftedRep_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
         (fun p : ℝ × Vec 2 => PulseTerm Mn G N depth CcT a v k p.1 p.2)).symm
   rw [hfun]
   have hcomp := measurable_comp hsum
-    (measurable_subtype_coe (p := fun z : ℝ × Vec 2 => z.1 ∈ Set.Icc tp tf))
+    (measurable_subtypeVal (p := fun z : ℝ × Vec 2 => z.1 ∈ Set.Icc tp tf))
   exact hcomp
 
 end Menu

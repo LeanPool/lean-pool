@@ -126,7 +126,7 @@ structure PulseGeometry {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B
 structure NativeCoefficients {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B}
     {R : WeakPassageRequest A} (x : Case plan R) : Prop where
   presents : ∀ k ∈ x.pulses, ∀ n, 2 ≤ n → n ≤ A.Nw + x.cap →
-    ∀ a₀ : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root,
+    ∀ a₀ : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root,
       ContDiff ℝ (⊤ : ℕ∞) a₀ → ∀ s ∈ Set.Icc (x.left k) (x.right k), ∀ X,
         liftMean (x.data k) (x.input.CcR x.i k) (fun _ => a₀) x.grade n s X =
           meanApply n (x.coeff k x.grade n) (fun _ => a₀) s X
@@ -149,7 +149,7 @@ def WeakCoarseNativeCoefficientsStatement (plan : WeakPassagePlan) : Prop :=
 def WeakCoarseStoredMeanFluxStatement (plan : WeakPassagePlan) : Prop :=
   ∀ {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A}
     (x : Case plan R)
-    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root),
+    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root),
     (∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) → ∀ t ∈ x.interval, ∀ y v l,
     classicalGradeFlux (A.Nw + x.cap) x.grade (cdAD x.c (A.Nw + x.cap) x.i x.v₀)
       (cdCE x.c (A.Nw + x.cap) x.i x.lower x.upper)
@@ -461,17 +461,17 @@ variable {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficient
 
 /-- The native mean flux in physical variables, summed over its finite mean degrees. -/
 def Case.pulseFlux (x : Case plan R)
-    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (k : ℤ) (t : ℝ) (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) (l : Fin 2) :
-    ScalarH v.1.root :=
+    ScalarH v.val.root :=
   ∑ n ∈ Finset.Icc 2 (A.Nw + x.cap),
     pulseMeanFluxEuler x.clock x.length x.contrast n x.grade (x.data k) (x.input.CcR x.i k)
       (x.chart k) (x.label k) a t y v l
 
 /-- The actual physical mean flux at the fixed observation set. -/
 def Case.gluedFlux (x : Case plan R)
-    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
-    (t : ℝ) (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) (l : Fin 2) : ScalarH v.1.root :=
+    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
+    (t : ℝ) (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) (l : Fin 2) : ScalarH v.val.root :=
   ∑ k ∈ x.pulses, x.weight k t • x.pulseFlux a k t y v l
 
 /-- One native pulse has exactly the coefficient-array Eulerian flux, with the mean sign. -/
@@ -520,7 +520,7 @@ theorem Case.pulseFlux_eq_of_slotLift (x : Case plan R) {k : ℤ} (hk : k ∈ x.
 def WeakCoarsePhysicalFluxStatement (plan : WeakPassagePlan) : Prop :=
   ∀ {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A}
     (x : Case plan R)
-    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root),
+    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root),
     (∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) → ∀ t ∈ x.interval, ∀ y v l,
     classicalGradeFlux (A.Nw + x.cap) x.grade (cdAD x.c (A.Nw + x.cap) x.i x.v₀)
       (cdCE x.c (A.Nw + x.cap) x.i x.lower x.upper)
@@ -630,7 +630,7 @@ abbrev pathData {h : ℕ}
     (π : StagePath (weakWindowStage x.c x.i x.lower x.upper) h) (k : ℤ) (hk : Odd k)
     (c₀ : StageCtx x.c.D A.bw x.c.j₀ (x.c.stage x.i).level ⟨k, hk⟩) :
     LiftOperatorData (Fin (h + 1)) (fun _ => ℝ) x.cap :=
-  familyLiftData x.c.D (x.c.stage x.i).level k c₀.1
+  familyLiftData x.c.D (x.c.stage x.i).level k c₀.val
     (x.c.D.eps ((x.c.stage x.i).level - 1))
     (pathEdges (weakWindowStage x.c x.i x.lower x.upper) π ⟨k, hk⟩ c₀)
 
@@ -641,7 +641,7 @@ abbrev pathCoefficients {h : ℕ}
     (c₀ : StageCtx x.c.D A.bw x.c.j₀ (x.c.stage x.i).level ⟨k, hk⟩)
     (w : List WordLetter := []) (n : ℕ := 2) :
     ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ) :=
-  x.witness.Cc (.inherited w h (x.originalPath π) n) k c₀.1
+  x.witness.Cc (.inherited w h (x.originalPath π) n) k c₀.val
 
 /-- Re-capping preserves the source's original localized path sequence. -/
 theorem pathSequenceOn {h : ℕ}
@@ -649,19 +649,19 @@ theorem pathSequenceOn {h : ℕ}
     (c₀ : StageCtx x.c.D A.bw x.c.j₀ (x.c.stage x.i).level ⟨k, hk⟩)
     (w : List WordLetter := []) (n : ℕ := 2) :
     IsLiftSequenceOn
-      (ladderOmega x.c.D A.bw x.c.j₀ (x.c.stage x.i).level k c₀.1
+      (ladderOmega x.c.D A.bw x.c.j₀ (x.c.stage x.i).level k c₀.val
         (x.c.D.eps ((x.c.stage x.i).level - 1)))
       (x.pathData π k hk c₀) R.sX R.sZ
       (x.c.D.slotStart (x.c.stage x.i).level k / x.c.D.cellScaleSq (x.c.stage x.i).level)
       ((((k : ℝ) + 61 / 48) * ocTau x.c.D.α x.c.D.q x.c.D.Λ (x.c.stage x.i).level) /
         x.c.D.cellScaleSq (x.c.stage x.i).level) A.Nw h (x.pathCoefficients π k hk c₀ w n) := by
-  have hc := x.witness.lifts (.inherited w h (x.originalPath π) n) k c₀.1 ⟨c₀.2, hk⟩
+  have hc := x.witness.lifts (.inherited w h (x.originalPath π) n) k c₀.val ⟨c₀.property, hk⟩
   have hN : A.Nw ≤ x.cap :=
     (Nat.le_mul_of_pos_left A.Nw A.Jw_pos).trans (Nat.le_add_left _ _)
   have hrec := isLiftSequenceOn_recap (N := x.cap)
     (hN := weakStage_maxOrder_le x.c x.i x.lower x.upper)
     (𝒮 := (x.c.stage x.i).exports) x.c.order_ge (x.originalPath π) ⟨k, hk⟩ c₀
-    k c₀.1 (x.c.D.eps ((x.c.stage x.i).level - 1)) hN hc
+    k c₀.val (x.c.D.eps ((x.c.stage x.i).level - 1)) hN hc
   rw [x.originalPath_recap π] at hrec
   exact hrec
 
@@ -1090,12 +1090,12 @@ theorem Case.nativePointFlux (hcommon : WeakPassageCommonOK plan) (x : Case plan
     (k : ℤ) (hk : Odd k) (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (g : ℕ) (hg : g + 1 ≤ A.Jw * A.Rw) (τ : ℝ) (hτ : τ ∈ Icc (x.left k) (x.right k))
-    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) (a τ)) (n : ℕ) (X z : Vec 2) (j : Fin 2)
-    (v : CompIn (x.c.stage x.i).comps) (ℓ : ScalarH v.1.root →L[ℝ] ℝ) :
+    (v : CompIn (x.c.stage x.i).comps) (ℓ : ScalarH v.val.root →L[ℝ] ℝ) :
     ℓ (liftFluxX (x.nativeData k hk hj) (x.input.CcR x.i k) a (g + 1) n τ X z j v) =
       ∑ᶠ π : StagePath (weakWindowStage x.c x.i x.lower x.upper) (g + 1),
-        if π.tgt = v.1 ∧ π.src ∈ (x.c.stage x.i).comps then
+        if π.tgt = v.val ∧ π.src ∈ (x.c.stage x.i).comps then
           liftFluxX (x.pathData π k hk (x.native k hk hj))
             (x.nativePaths k hk hj (g + 1) π)
             (hlIn (weakWindowStage x.c x.i x.lower x.upper) π ℓ a)
@@ -1114,7 +1114,7 @@ theorem Case.nativePathContinuous (hcommon : WeakPassageCommonOK plan) (x : Case
     {g : ℕ} (hg : g ≤ A.Jw * A.Rw)
     (π : StagePath (weakWindowStage x.c x.i x.lower x.upper) g)
     (τ : ℝ) (hτ : τ ∈ Icc (x.left k) (x.right k))
-    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) (a τ)) (r : ℕ) (ℓ : ScalarH r →L[ℝ] ℝ)
     (n : ℕ) (X : Vec 2) (j : Fin 2) :
     Continuous fun z => liftFluxX (x.pathData π k hk (x.native k hk hj))
@@ -1131,13 +1131,13 @@ theorem Case.nativePositiveMean (hcommon : WeakPassageCommonOK plan) (x : Case p
     (k : ℤ) (hk : Odd k) (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (g : ℕ) (hg : g + 1 ≤ A.Jw * A.Rw) (τ : ℝ) (hτ : τ ∈ Icc (x.left k) (x.right k))
-    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) (a τ)) (n : ℕ) (X : Vec 2) (j : Fin 2)
-    (v : CompIn (x.c.stage x.i).comps) (ℓ : ScalarH v.1.root →L[ℝ] ℝ) :
+    (v : CompIn (x.c.stage x.i).comps) (ℓ : ScalarH v.val.root →L[ℝ] ℝ) :
     ℓ (fieldCellMean (fun z => liftFluxX (x.nativeData k hk hj)
         (x.input.CcR x.i k) a (g + 1) n τ X z j) v) =
       ∑ᶠ π : StagePath (weakWindowStage x.c x.i x.lower x.upper) (g + 1),
-        if π.tgt = v.1 ∧ π.src ∈ (x.c.stage x.i).comps then
+        if π.tgt = v.val ∧ π.src ∈ (x.c.stage x.i).comps then
           fieldCellMean (fun z => liftFluxX
             (x.pathData π k hk (x.native k hk hj))
             (x.nativePaths k hk hj (g + 1) π)

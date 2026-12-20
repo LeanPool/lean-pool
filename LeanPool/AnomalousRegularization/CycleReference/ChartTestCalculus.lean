@@ -38,7 +38,7 @@ local instance torusCellBridgeProbability : IsProbabilityMeasure (volume : Measu
 theorem torusRepresentative_measurePreserving :
     MeasurePreserving (unitTorusRepresentative 2) (volume : Measure ChartTorus)
       (volume.restrict unitCube) := by
-  have hsub := measurePreserving_subtype_coe (μa := (volume : Measure (Vec 2)))
+  have hsub := measurePreserving_subtypeVal (μa := (volume : Measure (Vec 2)))
     (measurableSet_unitCell 2)
   have hmp := hsub.comp (UnitAddTorus.measurePreserving_equivPiIoc
     (fun _ : Fin 2 => (0 : ℝ)))
@@ -270,7 +270,7 @@ local instance torusChartSpacetimeProbability : IsProbabilityMeasure (volume : M
   inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
 
 theorem torusRepresentative_measurableEmbedding : MeasurableEmbedding (unitTorusRepresentative 2) :=
-  (MeasurableEmbedding.subtype_coe (measurableSet_unitCell 2)).comp
+  (MeasurableEmbedding.subtypeVal (measurableSet_unitCell 2)).comp
     (UnitAddTorus.measurableEquivPiIoc (fun _ : Fin 2 => (0 : ℝ))).measurableEmbedding
 
 /-- The homeomorphism of time and the torus induced by the flow from the reference time. -/
@@ -460,36 +460,36 @@ namespace AVRegularity.CycleReference
 /-- The sum of the squared odd-slot profiles with the prescribed slot weights. -/
 noncomputable def fastWeightedSquare (ζ : ℝ → ℝ) (τ : ℝ)
     (w : {k : ℤ // Odd k} → ℝ) (t : ℝ) : ℝ :=
-  ∑' k : {k : ℤ // Odd k}, ζ (t / τ - k.1) ^ 2 * w k
+  ∑' k : {k : ℤ // Odd k}, ζ (t / τ - k.val) ^ 2 * w k
 
 /-- The sum of squared full pulses weighted by the odd-slot coefficients. -/
 noncomputable def pulseWeightedSquare (α q : ℝ) (Λ m : ℕ) (ζ : ℝ → ℝ)
     (w : {k : ℤ // Odd k} → ℝ) (t : ℝ) : ℝ :=
-  ∑' k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 t ^ 2 * w k
+  ∑' k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val t ^ 2 * w k
 
 theorem fastWeightedSquare_single {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ)
     (τ t : ℝ) (w : {k : ℤ // Odd k} → ℝ) (k : {k : ℤ // Odd k})
-    (hk : ζ (t / τ - k.1) ≠ 0) :
-    fastWeightedSquare ζ τ w t = ζ (t / τ - k.1) ^ 2 * w k := by
+    (hk : ζ (t / τ - k.val) ≠ 0) :
+    fastWeightedSquare ζ τ w t = ζ (t / τ - k.val) ^ 2 * w k := by
   unfold fastWeightedSquare
   apply tsum_eq_single k
   intro j hj
-  have hz : ζ (t / τ - j.1) = 0 := by
+  have hz : ζ (t / τ - j.val) = 0 := by
     by_contra hz
-    exact hj (Subtype.ext (odd_fast_support_unique hζ j.2 k.2 hz hk))
+    exact hj (Subtype.ext (odd_fast_support_unique hζ j.property k.property hz hk))
   simp [hz]
 
 theorem fastWeightedSquare_range {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ)
     (τ t : ℝ) {w : {k : ℤ // Odd k} → ℝ} (hw : ∀ k, w k ∈ Set.Icc 0 1) :
     fastWeightedSquare ζ τ w t ∈ Set.Icc 0 1 := by
-  by_cases he : ∃ k : {k : ℤ // Odd k}, ζ (t / τ - k.1) ≠ 0
+  by_cases he : ∃ k : {k : ℤ // Odd k}, ζ (t / τ - k.val) ≠ 0
   · obtain ⟨k, hk⟩ := he
     rw [fastWeightedSquare_single hζ τ t w k hk]
-    have hz := hζ.2.2.2.1 (t / τ - k.1)
-    have hs : ζ (t / τ - k.1) ^ 2 ≤ 1 := by nlinarith only [hz.1, hz.2]
+    have hz := hζ.2.2.2.1 (t / τ - k.val)
+    have hs : ζ (t / τ - k.val) ^ 2 ≤ 1 := by nlinarith only [hz.1, hz.2]
     exact ⟨mul_nonneg (sq_nonneg _) (hw k).1,
       by simpa using mul_le_mul hs (hw k).2 (hw k).1 (by norm_num : (0 : ℝ) ≤ 1)⟩
-  · have hz (k : {k : ℤ // Odd k}) : ζ (t / τ - k.1) = 0 := by
+  · have hz (k : {k : ℤ // Odd k}) : ζ (t / τ - k.val) = 0 := by
       by_contra hk
       exact he ⟨k, hk⟩
     simp [fastWeightedSquare, hz]
@@ -516,7 +516,7 @@ theorem fastWeightedSquare_periodic (ζ : ℝ → ℝ) {τ : ℝ} (hτ : 0 < τ)
   apply tsum_congr
   intro k
   rw [hw]
-  have he : (t + 4 * τ) / τ - ((oddSlotAddEquiv 4 (by decide) k).1 : ℝ) = t / τ - k.1 := by
+  have he : (t + 4 * τ) / τ - ((oddSlotAddEquiv 4 (by decide) k).val : ℝ) = t / τ - k.val := by
     dsimp [oddSlotAddEquiv]
     push_cast
     field_simp
@@ -525,15 +525,15 @@ theorem fastWeightedSquare_periodic (ζ : ℝ → ℝ) {τ : ℝ} (hτ : 0 < τ)
 
 theorem pulseWeightedSquare_single {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (t : ℝ) (w : {k : ℤ // Odd k} → ℝ)
-    (k : {k : ℤ // Odd k}) (hk : ζ (t / ocTau α q Λ m - k.1) ≠ 0) :
-    pulseWeightedSquare α q Λ m ζ w t = ocPulse α q Λ ζ m k.1 t ^ 2 * w k := by
+    (k : {k : ℤ // Odd k}) (hk : ζ (t / ocTau α q Λ m - k.val) ≠ 0) :
+    pulseWeightedSquare α q Λ m ζ w t = ocPulse α q Λ ζ m k.val t ^ 2 * w k := by
   unfold pulseWeightedSquare
   apply tsum_eq_single k
   intro j hj
-  have hz : ζ (t / ocTau α q Λ m - j.1) = 0 := by
+  have hz : ζ (t / ocTau α q Λ m - j.val) = 0 := by
     by_contra hz
-    exact hj (Subtype.ext (odd_fast_support_unique hζ j.2 k.2 hz hk))
-  rw [ocPulse_eq_scaledProduct hΛ j.1 t, hz]
+    exact hj (Subtype.ext (odd_fast_support_unique hζ j.property k.property hz hk))
+  rw [ocPulse_eq_scaledProduct hΛ j.val t, hz]
   simp
 
 theorem weightedSquare_discrepancy {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
@@ -541,7 +541,7 @@ theorem weightedSquare_discrepancy {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hw : ∀ k, w k ∈ Set.Icc 0 1) (t : ℝ) :
     |pulseWeightedSquare α q Λ m ζ w t - fastWeightedSquare ζ (ocTau α q Λ m) w t| ≤
       fastSquareSum ζ (ocTau α q Λ m) t - pulseSquareSum α q Λ ζ m t := by
-  by_cases he : ∃ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.1) ≠ 0
+  by_cases he : ∃ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.val) ≠ 0
   · obtain ⟨k, hk⟩ := he
     have hp := pulseSquareSum_le_fast (α := α) (q := q) (m := m) hΛ hζ t
     rw [pulseSquareSum_eq_at_fast hΛ hζ t k hk,
@@ -551,11 +551,11 @@ theorem weightedSquare_discrepancy {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
       abs_of_nonpos (sub_nonpos.mpr hp.2)]
     have h := mul_le_mul_of_nonneg_left (hw k).2 (sub_nonneg.mpr hp.2)
     simpa only [neg_sub, mul_one] using h
-  · have hz (k : {k : ℤ // Odd k}) : ζ (t / ocTau α q Λ m - k.1) = 0 := by
+  · have hz (k : {k : ℤ // Odd k}) : ζ (t / ocTau α q Λ m - k.val) = 0 := by
       by_contra hk
       exact he ⟨k, hk⟩
-    have hp (k : {k : ℤ // Odd k}) : ocPulse α q Λ ζ m k.1 t = 0 := by
-      rw [ocPulse_eq_scaledProduct hΛ k.1 t, hz k, mul_zero]
+    have hp (k : {k : ℤ // Odd k}) : ocPulse α q Λ ζ m k.val t = 0 := by
+      rw [ocPulse_eq_scaledProduct hΛ k.val t, hz k, mul_zero]
     simp [pulseWeightedSquare, fastWeightedSquare, fastSquareSum, pulseSquareSum, hz, hp]
 
 end AVRegularity.CycleReference
@@ -707,25 +707,25 @@ theorem pulseSquareSum_eq_fast_on_plateau {α q : ℝ} {Λ m : ℕ} {ζ : ℝ �
     (hlo : ((l : ℝ) - 1 / 2) * ocTauPP α q Λ m + 2 * ocTauP α q Λ m ≤ t)
     (hhi : t ≤ ((l : ℝ) + 1 / 2) * ocTauPP α q Λ m - 2 * ocTauP α q Λ m) :
     pulseSquareSum α q Λ ζ m t = fastSquareSum ζ (ocTau α q Λ m) t := by
-  by_cases he : ∃ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.1) ≠ 0
+  by_cases he : ∃ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.val) ≠ 0
   · obtain ⟨k, hk⟩ := he
     have hd := profile_ne_support_interval hζ hk
     have hτ := AVRegularity.Construction.Stream.ocTau_pos (α := α) (q := q) (m := m) hΛ
     have htd1 := (lt_div_iff₀ hτ).mp (show -(2 / 3) <
-        (t - (k.1 : ℝ) * ocTau α q Λ m) / ocTau α q Λ m from by
+        (t - (k.val : ℝ) * ocTau α q Λ m) / ocTau α q Λ m from by
       convert hd.1 using 1; field_simp)
     have htd2 := (div_lt_iff₀ hτ).mp (show
-        (t - (k.1 : ℝ) * ocTau α q Λ m) / ocTau α q Λ m < 2 / 3 from by
+        (t - (k.val : ℝ) * ocTau α q Λ m) / ocTau α q Λ m < 2 / 3 from by
       convert hd.2 using 1; field_simp)
     have hP := (pulse_time_scale_relations (α := α) (q := q) (m := m) hΛ).1
-    have hlabel : ocLabel α q Λ m k.1 = l := by
-      apply ocLabel_eq_of_center hΛ l k.1
+    have hlabel : ocLabel α q Λ m k.val = l := by
+      apply ocLabel_eq_of_center hΛ l k.val
       · linarith only [hlo, hP, htd2, hτ]
       · linarith only [hhi, hP, htd1, hτ]
     rw [pulseSquareSum_eq_at_fast hΛ hζ t k hk, fastSquareSum_eq_at_nonzero hζ _ _ k hk,
-      ocPulse_eq_scaledProduct hΛ k.1 t, hlabel,
+      ocPulse_eq_scaledProduct hΛ k.val t, hlabel,
       slowEnvelope_eq_one_on_plateau hΛ l t hlo hhi, one_mul]
-  · have hq : ∀ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.1) = 0 := by
+  · have hq : ∀ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.val) = 0 := by
       intro k
       by_contra hk
       exact he ⟨k, hk⟩
@@ -791,19 +791,19 @@ theorem refCorrector_laplacian {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     hΛ (t := t)).toFinset
   rw [ocRefCorrector_component_sum hΛ ν t j]
   change (∑ i : Fin 2, fderiv ℝ
-      (fun z => fderiv ℝ (fun x => ∑ k ∈ S, ocCutoff α q Λ m k.1 t *
-        ocPulseCorrector α q Λ ζ m ν k.1 t x j) z (basisVec i)) y (basisVec i)) = _
+      (fun z => fderiv ℝ (fun x => ∑ k ∈ S, ocCutoff α q Λ m k.val t *
+        ocPulseCorrector α q Λ ζ m ν k.val t x j) z (basisVec i)) y (basisVec i)) = _
   have hdiff (k : {k : ℤ // Odd k}) : ContDiff ℝ 2
-      (fun x => ocCutoff α q Λ m k.1 t * ocPulseCorrector α q Λ ζ m ν k.1 t x j) :=
-    contDiff_const.mul ((pulseCorrector_component_contDiff k.2 ν t j).of_le (by simp))
+      (fun x => ocCutoff α q Λ m k.val t * ocPulseCorrector α q Λ ζ m ν k.val t x j) :=
+    contDiff_const.mul ((pulseCorrector_component_contDiff k.property ν t j).of_le (by simp))
   simp_rw [secondDerivative_sum S _ (fun k _ => hdiff k)]
   have hterm (k : {k : ℤ // Odd k}) (i : Fin 2) :
-      fderiv ℝ (fun z => fderiv ℝ (fun x => ocCutoff α q Λ m k.1 t *
-        ocPulseCorrector α q Λ ζ m ν k.1 t x j) z (basisVec i)) y (basisVec i) =
-      ocCutoff α q Λ m k.1 t * fderiv ℝ
-        (fun z => fderiv ℝ (fun x => ocPulseCorrector α q Λ ζ m ν k.1 t x j)
+      fderiv ℝ (fun z => fderiv ℝ (fun x => ocCutoff α q Λ m k.val t *
+        ocPulseCorrector α q Λ ζ m ν k.val t x j) z (basisVec i)) y (basisVec i) =
+      ocCutoff α q Λ m k.val t * fderiv ℝ
+        (fun z => fderiv ℝ (fun x => ocPulseCorrector α q Λ ζ m ν k.val t x j)
           z (basisVec i)) y (basisVec i) :=
-    secondDerivative_const_mul _ _ ((pulseCorrector_component_contDiff k.2 ν t j).of_le
+    secondDerivative_const_mul _ _ ((pulseCorrector_component_contDiff k.property ν t j).of_le
       (by simp)) i y
   simp_rw [hterm]
   rw [Finset.sum_comm]
@@ -813,7 +813,7 @@ theorem refCorrector_laplacian {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k hk
-  rw [pulseCorrector_laplacian k.2]
+  rw [pulseCorrector_laplacian k.property]
   ring
 
 end AVRegularity.CycleReference
@@ -993,14 +993,14 @@ theorem switching_nonzero_unique {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
 theorem switching_residual_single {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν t : ℝ) (y : Vec 2)
     (k : {k : ℤ // Odd k})
-    (hk : deriv (ocCutoff α q Λ m k.1) t • ocPulseCorrector α q Λ ζ m ν k.1 t y ≠ 0) :
-    (∑' j : {j : ℤ // Odd j}, deriv (ocCutoff α q Λ m j.1) t •
-      ocPulseCorrector α q Λ ζ m ν j.1 t y) =
-      deriv (ocCutoff α q Λ m k.1) t • ocPulseCorrector α q Λ ζ m ν k.1 t y := by
+    (hk : deriv (ocCutoff α q Λ m k.val) t • ocPulseCorrector α q Λ ζ m ν k.val t y ≠ 0) :
+    (∑' j : {j : ℤ // Odd j}, deriv (ocCutoff α q Λ m j.val) t •
+      ocPulseCorrector α q Λ ζ m ν j.val t y) =
+      deriv (ocCutoff α q Λ m k.val) t • ocPulseCorrector α q Λ ζ m ν k.val t y := by
   apply tsum_eq_single k
   intro j hj
   by_contra hne
-  exact hj (Subtype.ext (switching_nonzero_unique hΛ hζ ν t y j.1 k.1 hne hk))
+  exact hj (Subtype.ext (switching_nonzero_unique hΛ hζ ν t y j.val k.val hne hk))
 
 end AVRegularity.CycleReference
 end

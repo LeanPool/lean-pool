@@ -62,20 +62,20 @@ theorem small_diagonal_flux_zero (hD : Dm < 2)
 /-- The exact walk-mean expansion at the empty source orders, including zero. -/
 theorem small_walk_mean (hi : StageSuccessor.Input P Mn G)
     (hD : Dm < 2) (H : ℕ) (p : OddSlot) (g n : ℕ)
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (t : ℝ)
-    (ht : t ∈ Icc (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-      ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
-    (X : Vec 2) (k : Fin 2) (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) :
+    (ht : t ∈ Icc (D.slotStart G.level p.val / D.cellScaleSq G.level)
+      ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (X : Vec 2) (k : Fin 2) (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) :
     let ρ := Mn.lenFactor * liftLength D G.level
     let F := stageFam G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p)
-    let Q := familyLiftData D G.level p.1 (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
+    let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
     ℓ (fieldCellMean (fun z => liftFluxX Q (nativeStagePathCandidate hi H p)
       (fun _ => f) g n t X z k v)) =
       ∑ u : CompIn G.comps, ∑ q : F.Walk g u v,
         let π := Classical.choose (stage_walk_path q)
-        let Qp := familyLiftData D G.level p.1 (G.actual p).1 ρ (pathEdges G π p (G.actual p))
-        let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.1 (G.actual
+        let Qp := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π p (G.actual p))
+        let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual
           p).1
         fieldCellMean (fun z => liftFluxX Qp C
           (fun _ Y => Pi.single (0 : Fin (g + 1)) (ℓ (F.compMap q (f Y u))))
@@ -84,10 +84,10 @@ theorem small_walk_mean (hi : StageSuccessor.Input P Mn G)
   dsimp only
   let ρ := Mn.lenFactor * liftLength D G.level
   let F := stageFam G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p)
-  let Q := familyLiftData D G.level p.1 (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
+  let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
   let π₀ : StagePath G 0 := ⟨Fin.elim0, fun j hj => by omega⟩
-  let c := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π₀ p.1 (G.actual p).1
-  let Q0 := familyLiftData D G.level p.1 (G.actual p).1 ρ (pathEdges G π₀ p (G.actual p))
+  let c := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π₀ p.val (G.actual p).1
+  let Q0 := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π₀ p (G.actual p))
   rw [small_candidate_diagonal hi hD H p π₀]
   cases g with
   | succ g =>
@@ -103,34 +103,34 @@ theorem small_walk_mean (hi : StageSuccessor.Input P Mn G)
     exact Finset.sum_eq_zero (fun q _ => isEmptyElim q)
   | zero =>
     have hseq := StageSuccessor.path_lift_family hi π₀ (n + Dm + 3) (n + Dm + 3)
-      p.1 (G.actual p).1 ⟨(G.actual p).2, p.2⟩
+      p.val (G.actual p).1 ⟨(G.actual p).2, p.property⟩
     rw [native_actual_ladderOmega_eq_univ hi p ρ] at hseq
     have hs : IsLiftSequence Q0 (n + Dm + 3) (n + Dm + 3)
-        (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+        (D.slotStart G.level p.val / D.cellScaleSq G.level)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
         Mn.N 0 c := WeakEntryProofs.liftSequence_of_on_univ _ _ _ _ _ _ _ _ hseq
     have hcS (n' m : ℕ) (α : DerivativeWord2 m) (v' u : Fin 1) :
         IsBoxSmooth 2 1 (fun X z => c 0 n' m α t X z v' u) :=
       (hs.2.2.2.2.2.1 0 le_rfl n' m α v' u t ht).1.mono (by omega) (by omega)
     have hcH (n' m : ℕ) (α : DerivativeWord2 m) (v' u : CompIn G.comps) :
         IsBoxSmooth 2 1 (fun X z => HLZero.hlDiagCoeff
-          (fun v : CompIn G.comps => hr v.1.root) c 0 n' m α t X z v' u) :=
+          (fun v : CompIn G.comps => hr v.val.root) c 0 n' m α t X z v' u) :=
       (HLZero.hlDiag_boxSmooth_periodic c 2 1 n' m α t v' u (hcS n' m α 0 0)
         (hs.2.2.2.2.2.1 0 le_rfl n' m α 0 0 t ht).2).1
     have hG (i j : Fin 2) : ContDiff ℝ (0 : ℕ∞) (fun X => Q.G t X i j) :=
-      (((WeakEntryProofs.familyLiftData_metric_spacetime_smooth D hi.profile G.level p.1
+      (((WeakEntryProofs.familyLiftData_metric_spacetime_smooth D hi.profile G.level p.val
         (G.actual p).1 (G.actual p).2.2.2.1 ρ (G.fam.fiber p (G.actual p)) i j).comp
         (contDiff_const.prodMk contDiff_id)).of_le (by exact_mod_cast le_top))
     have hv (k' : Fin 2) : ContDiff ℝ (0 : ℕ∞) (fun z => Q.v t z k') := by
       have hν := EntryWeakProofs.weakData_kap_pos D hi.base hi.profile hi.band G.level
       exact ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) k').contDiff.comp
-        (EntryWeakProofs.normalizedPulseDrift_contDiff hi.base hν p.2 t)).of_le
+        (EntryWeakProofs.normalizedPulseDrift_contDiff hi.base hν p.property t)).of_le
         (by exact_mod_cast le_top)
     have hc := HLZero.liftFluxX_continuous_zero Q
-      (HLZero.hlDiagCoeff (fun v : CompIn G.comps => hr v.1.root) c)
+      (HLZero.hlDiagCoeff (fun v : CompIn G.comps => hr v.val.root) c)
       (fun _ => f) n t k hG hv (hf.of_le (by exact_mod_cast le_top)) hcH X
     have heval := fieldCellMean_clm (ContinuousLinearMap.proj (R := ℝ)
-      (φ := fun v : CompIn G.comps => hr v.1.root) v) hc
+      (φ := fun v : CompIn G.comps => hr v.val.root) v) hc
     simp only [ContinuousLinearMap.proj_apply] at heval
     rw [heval]
     rw [HLZero.hl_fluxMean_transfer c Q Q0 rfl rfl rfl ℓ (fun _ => f) n t X k
@@ -139,7 +139,7 @@ theorem small_walk_mean (hi : StageSuccessor.Input P Mn G)
     · let : Unique (F.Walk 0 v v) := ⟨⟨⟨rfl⟩⟩, fun q => by cases q; rfl⟩
       rw [Fintype.sum_unique, empty_stage_path_eq (Classical.choose (stage_walk_path
         (default : F.Walk 0 v v))) π₀]
-      have hin : HLZero.hlScal (hs := fun v : CompIn G.comps => hr v.1.root) (v := v) ℓ (fun _ =>
+      have hin : HLZero.hlScal (hs := fun v : CompIn G.comps => hr v.val.root) (v := v) ℓ (fun _ =>
         f) =
           fun _ Y => Pi.single (0 : Fin 1) (ℓ (F.compMap (default : F.Walk 0 v v) (f Y v))) := by
         funext τ Y j
@@ -319,7 +319,7 @@ theorem streamVel_scalar (φ : ℝ → Vec 2 → ℝ) (hφ : IsAdmissibleStream 
     rw [hp k x]
   · have hcont : Continuous (fun p : ℝ × Vec 2 => streamVel φ p.1 p.2 j) :=
       (continuous_apply j).comp hv.smooth.continuous
-    exact hcont.measurable.comp measurable_subtype_coe
+    exact hcont.measurable.comp measurable_subtypeVal
   · obtain ⟨C, hC0, hC⟩ := CycleJointProofs.admissible_stream_spatial_jet_bound φ hφ n
     refine ⟨‖L‖ * C, fun t _ x => ?_⟩
     rw [hs t]
@@ -368,7 +368,7 @@ theorem nativeBudget_readFlux {F : Frame D hr Dm bw j₀} (hg : NativeGluedMeanB
   have hQ := ClassicalWindowBound.covQ (H := menuCovPrimitive D F.Mn F.m) hH F.p
     (K := 1) (hG.mono (by omega))
   have hQ' := hQ.map (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => hr
-    v.1.root)).symm.toContinuousLinearMap
+    v.val.root)).symm.toContinuousLinearMap
   exact (hQ'.add ((hu v).mono (by omega))).neg
 
 /-- The mean flux has the window bound of order one. -/
@@ -386,7 +386,7 @@ theorem nativeBudget_meanFlux {F : Frame D hr Dm bw j₀} (hg : NativeGluedMeanB
       (fun y' => menuGFlux F.Mn F.G F.m F.N F.p F.depth F.CcT F.aZ v t y') y)
     (hQ.mono (by omega))
   have hU := ((hu v).map (PiLp.continuousLinearEquiv 2 ℝ
-    (fun _ : Fin 2 => hr v.1.root)).toContinuousLinearMap)
+    (fun _ : Fin 2 => hr v.val.root)).toContinuousLinearMap)
   have hPU := ClassicalWindowBound.covP (H := menuCovPrimitive D F.Mn F.m) hH F.p
     (K := 1) (f := fun t y => WithLp.ofLp (F.upsilon v t y)) (hU.mono (by omega))
   have h0 : ClassicalWindowBound F.tp F.tf (F.Naux - 2) (fun t x => F.aZ t x v) := hc.field v
@@ -400,7 +400,7 @@ theorem nativeBudget_meanFlux {F : Frame D hr Dm bw j₀} (hg : NativeGluedMeanB
       (1 : Matrix (Fin 2) (Fin 2) ℝ)) (nativeBudget_refFlux_continuous hi) h3
   have key := (((hG.mono (by omega : 1 ≤ 4 * F.p + 2)).sub hPQ).sub hPU).sub h4
   exact key.map (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => hr
-    v.1.root)).symm.toContinuousLinearMap
+    v.val.root)).symm.toContinuousLinearMap
 
 /-- The seven flux budgets of order one. -/
 theorem nativeBudget_fluxes_of {F : Frame D hr Dm bw j₀} (hg : NativeGluedMeanBudget F)
@@ -458,7 +458,7 @@ theorem ClassicalWindowBound.congr_on {E : Type*} [NormedAddCommGroup E] [Normed
 
 /-- The pulse term of the glued mean flux at the pulse index `k`: grades `rs`, degrees `ns`. -/
 def nativeGluedPulse (F : Frame D hr Dm bw j₀) (rs ns : Finset ℕ) (a : F.Field) (k : ℤ)
-    (t : ℝ) (x : Vec 2) (v : CompIn F.G.comps) : Fin 2 → hr v.1.root :=
+    (t : ℝ) (x : Vec 2) (v : CompIn F.G.comps) : Fin 2 → hr v.val.root :=
   ∑ r ∈ rs, ∑ n ∈ ns,
     if hk : Odd k then
       ocCutoff D.α D.q D.Λ F.m k t • pulseMeanFluxEuler (D.cellScaleSq F.m)
@@ -655,19 +655,19 @@ theorem ClassicalWindowBound.zero {E : Type*} [NormedAddCommGroup E] [NormedSpac
 /-- One coefficient term of the outgoing family. -/
 theorem nativeUpsilon_coeffTerm {F : Frame D hr Dm bw j₀} (hi : NativeInput F) {K L : ℕ}
     (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u) (d : ℕ) (hd : d - 1 + K ≤ L)
-    {g : ℝ → Vec 2 → hr u.1.root} (hg : ClassicalWindowBound F.tp F.tf L g) :
+    {g : ℝ → Vec 2 → hr u.val.root} (hg : ClassicalWindowBound F.tp F.tf L g) :
     ClassicalWindowBound F.tp F.tf K (fun t x =>
       F.G'.physCoeff v u γ d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d - 1) =>
         orderedDerivative word (g t) x)) := by
-  have hw := ClassicalWindowBound.pi (V := fun _ : DerivativeWord2 (d - 1) => hr u.1.root)
+  have hw := ClassicalWindowBound.pi (V := fun _ : DerivativeWord2 (d - 1) => hr u.val.root)
     (fun word => hg.word word (L := K) hd)
   have hP := hw.map (PiLp.continuousLinearEquiv 2 ℝ
-    (fun _ : DerivativeWord2 (d - 1) => hr u.1.root)).symm.toContinuousLinearMap
+    (fun _ : DerivativeWord2 (d - 1) => hr u.val.root)).symm.toContinuousLinearMap
   exact ClassicalWindowBound.clm_apply (nativeUpsilon_physCoeff_uniform hi K d v u γ) hP
 
 /-- The kernel-applied field of an outgoing edge. -/
 theorem nativeUpsilon_kernelField {F : Frame D hr Dm bw j₀} (hi : NativeInput F) {K : ℕ}
-    (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u) {g : ℝ → Vec 2 → hr u.1.root}
+    (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u) {g : ℝ → Vec 2 → hr u.val.root}
     (hg : ClassicalWindowBound F.tp F.tf K g) :
     ClassicalWindowBound F.tp F.tf K (fun t y =>
       (F.G'.kernelOf F.P F.seedK F.freshK v u γ).applyClassical F.φ₀ t (g t) y) := by
@@ -728,7 +728,7 @@ theorem nativeUpsilon_readoutFlux {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ)
   classical
   unfold readoutFlux
   refine ClassicalWindowBound.sum_fintype fun v' => ?_
-  by_cases hc : compParent m v'.1 = v.1 ∧ sel v'.1
+  by_cases hc : compParent m v'.1 = v.val ∧ sel v'.1
   · simp only [hc, and_self, dite_true]
     have hcast := ClassicalWindowBound.cast_root (hr := hr)
       ((compParent_root m v'.1).symm.trans (congrArg Comp.root hc.1)) (h v')
@@ -818,13 +818,13 @@ for every field that is of class `C^{N+Dm}` in space at the times of the window.
 def NativeGluedPulseJet (F : Frame D hr Dm bw j₀) : Prop :=
   NativeInput F → ∀ (rs ns : Finset ℕ), rs ⊆ Finset.Icc 0 F.depth →
     ns ⊆ Finset.Icc 2 (F.N + Dm) → ∀ (k : ℤ) (v : CompIn F.G.comps),
-    ∃ C : ∀ m : Fin (F.N + Dm + 1), DerivativeWord2 m.1 → ∀ u : CompIn F.G.comps,
-        ℝ → Vec 2 → (hr u.1.root →L[ℝ] PiLp 2 (fun _ : Fin 2 => hr v.1.root)),
+    ∃ C : ∀ m : Fin (F.N + Dm + 1), DerivativeWord2 m.val → ∀ u : CompIn F.G.comps,
+        ℝ → Vec 2 → (hr u.1.root →L[ℝ] PiLp 2 (fun _ : Fin 2 => hr v.val.root)),
       (∀ K m α u, NativeUniformCoeff F.tp F.tf K (C m α u)) ∧
       ∀ (a : F.Field), ∀ t ∈ Icc F.tp F.tf,
         (∀ w, ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) (fun x => a t x w)) → ∀ x,
           toFluxL (nativeGluedPulse F rs ns a k t x v) =
-            ∑ m : Fin (F.N + Dm + 1), ∑ α : DerivativeWord2 m.1, ∑ u : CompIn F.G.comps,
+            ∑ m : Fin (F.N + Dm + 1), ∑ α : DerivativeWord2 m.val, ∑ u : CompIn F.G.comps,
               C m α u t x (orderedDerivative α (fun y => a t y u) x)
 
 /-- **The pulse budget from the jet representation.** -/
@@ -992,7 +992,7 @@ theorem meanFlux_order {F : Frame D hr Dm bw j₀} (hg : NativeGluedMeanBudgetTi
       (fun y' => menuGFlux F.Mn F.G F.m F.N F.p F.depth F.CcT F.aZ v t y') y)
     (hQ.mono (by omega))
   have hU := ((upsilon_order hi hc (K + 2 * F.p) (by omega) v).map (PiLp.continuousLinearEquiv 2 ℝ
-    (fun _ : Fin 2 => hr v.1.root)).toContinuousLinearMap)
+    (fun _ : Fin 2 => hr v.val.root)).toContinuousLinearMap)
   have hPU := ClassicalWindowBound.covP (H := menuCovPrimitive D F.Mn F.m) hH F.p
     (K := K) (f := fun t y => WithLp.ofLp (F.upsilon v t y)) hU
   have h0 : ClassicalWindowBound F.tp F.tf (F.Naux - 2) (fun t x => F.aZ t x v) := hc.field v
@@ -1006,7 +1006,7 @@ theorem meanFlux_order {F : Frame D hr Dm bw j₀} (hg : NativeGluedMeanBudgetTi
       (1 : Matrix (Fin 2) (Fin 2) ℝ)) (nativeBudget_refFlux_continuous hi) h3
   have key := (((hG.mono (by omega : K ≤ K + 4 * F.p + 1)).sub hPQ).sub hPU).sub h4
   exact key.map (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => hr
-    v.1.root)).symm.toContinuousLinearMap
+    v.val.root)).symm.toContinuousLinearMap
 
 end AVRegularity.Construction.Preservation.Residual.CovarianceTransport
 end
@@ -1054,13 +1054,13 @@ zero. (Same proof as `NativeGluedPulseJet`, with the lift of one pulse in place 
 -/
 def NativeGluedLiftJet (F : Frame D hr Dm bw j₀) : Prop :=
   NativeInput F → ∀ v : CompIn F.G.comps,
-    ∃ C : ∀ m : Fin (F.N + 1), DerivativeWord2 m.1 → ∀ u : CompIn F.G.comps,
-        ℝ → Vec 2 → (hr u.1.root →L[ℝ] hr v.1.root),
+    ∃ C : ∀ m : Fin (F.N + 1), DerivativeWord2 m.val → ∀ u : CompIn F.G.comps,
+        ℝ → Vec 2 → (hr u.1.root →L[ℝ] hr v.val.root),
       (∀ m α u, NativeUniformCoeff F.tp F.tf 0 (C m α u)) ∧
       ∀ (g : F.Field), ∀ t ∈ Icc F.tp F.tf,
         (∀ w, ContDiff ℝ ((F.N : ℕ) : ℕ∞) (fun x => g t x w)) → ∀ x,
           menuLiftedRep F.Mn F.G F.m F.N F.depth F.CcT g t x v =
-            ∑ m : Fin (F.N + 1), ∑ α : DerivativeWord2 m.1, ∑ u : CompIn F.G.comps,
+            ∑ m : Fin (F.N + 1), ∑ α : DerivativeWord2 m.val, ∑ u : CompIn F.G.comps,
               C m α u t x (orderedDerivative α (fun y => g t y u) x)
 
 /-- The lift budget: the glued lift of a field with the window bound of order `N` has the window

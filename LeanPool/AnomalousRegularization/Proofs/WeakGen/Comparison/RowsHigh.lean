@@ -108,7 +108,7 @@ theorem weakComparisonRowData (c : WeakPassageInstance plan R)
     (hfloor : weakComparisonCoeffFloor R ≤ c.M) (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw)
     (hrad : plan.radius R ≤ 1) (a b : ℝ) :
     TorusCoefficientData (plan.radius R * c.D.eps i)
-      (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1) (1 + A.Jw * A.Nw) a b
+      (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val) (1 + A.Jw * A.Nw) a b
       (weakComparisonDescendingCoeff c i) where
   radius_pos := (weakComparison_rowRadius c i hrad).1
   finite v u d := (weakComparisonDescendingCoeff_gate c hfloor i hi hit a b _
@@ -154,25 +154,25 @@ theorem weakComparison_edge_le_stored (c : WeakPassageInstance plan R)
     (hfloor : weakComparisonCoeffFloor R ≤ c.M) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (a b : ℝ) (hrad : plan.radius R ≤ 1)
     (v u : CompIn (c.stage i).comps) :
-    ∑ d : admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1)
+    ∑ d : admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val)
         (1 + A.Jw * A.Nw) v u,
-      (coefficientSeminorm (plan.radius R * c.D.eps i) (weakComparisonReserve R v.1) a b
+      (coefficientSeminorm (plan.radius R * c.D.eps i) (weakComparisonReserve R v.val) a b
         (weakComparisonDescendingCoeff c i v u d)).toReal *
-        derivativeReserveFactor (plan.radius R * c.D.eps i) (weakComparisonReserve R v.1)
-          (d.1 - 2) ≤
+        derivativeReserveFactor (plan.radius R * c.D.eps i) (weakComparisonReserve R v.val)
+          (d.val - 2) ≤
       c.D.κ c.M * weakComparisonEdgeConst plan R *
-        Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ v.1 / weakMass c.D A.Nw A.Jw A.η₀ u.1) *
+        Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ v.val / weakMass c.D A.Nw A.Jw A.η₀ u.val) *
         ∑ γ : (c.stage i).fam.Γ v u, weakStoredEdgeWeight (c.stage i) A.Nw A.Jw A.η₀ ⟨v, u, γ⟩ := by
   have hΛ1 : 1 ≤ c.D.Λ := by
     have := (weakPassageInstance_base c).1
     omega
   have hπ := fun w : CompIn (c.stage i).comps => weakMass_pos c.D A.Nw A.Jw A.η₀ A.Nw_pos
-    A.Jw_pos (fun _ => Construction.Stream.ocEpsilon_pos hΛ1) w.1
+    A.Jw_pos (fun _ => Construction.Stream.ocEpsilon_pos hΛ1) w.val
   refine (weakComparison_edge_le c hfloor i hi hit a b hrad v u).trans (le_of_eq ?_)
-  have hs : Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ v.1 / weakMass c.D A.Nw A.Jw A.η₀ u.1) *
-      Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.1 / weakMass c.D A.Nw A.Jw A.η₀ v.1) = 1 := by
+  have hs : Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ v.val / weakMass c.D A.Nw A.Jw A.η₀ u.val) *
+      Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.val / weakMass c.D A.Nw A.Jw A.η₀ v.val) = 1 := by
     rw [← Real.sqrt_mul (div_nonneg (hπ v).le (hπ u).le), div_mul_div_comm,
-      mul_comm (weakMass c.D A.Nw A.Jw A.η₀ v.1), div_self (mul_pos (hπ u) (hπ v)).ne',
+      mul_comm (weakMass c.D A.Nw A.Jw A.η₀ v.val), div_self (mul_pos (hπ u) (hπ v)).ne',
       Real.sqrt_one]
   rw [mul_assoc (c.D.κ c.M * weakComparisonEdgeConst plan R)]
   congr 1
@@ -185,16 +185,16 @@ theorem weakComparison_edge_le_stored (c : WeakPassageInstance plan R)
 def weakRowF (hplan : WeakComparisonReservePlanOK plan) {c : WeakPassageInstance plan R}
     {r : WeakPassageRun c} {i : ℕ} (h : WeakComparisonEnergyInput r i)
     (v : CompIn (c.stage i).comps) (t : ℝ) :
-    TorusHk (weakComparisonReserve R v.1) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)) :=
-  truncateTorusHk ((weak_comparison_reserve_le R v.1).trans ((Nat.le_succ _).trans (hplan R)))
+    TorusHk (weakComparisonReserve R v.val) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)) :=
+  truncateTorusHk ((weak_comparison_reserve_le R v.val).trans ((Nat.le_succ _).trans (hplan R)))
     (h.F v t)
 
 /-- The sources of the descending solution at the reserves. -/
 def weakRowG (hplan : WeakComparisonReservePlanOK plan) {c : WeakPassageInstance plan R}
     {r : WeakPassageRun c} {i : ℕ} (h : WeakComparisonEnergyInput r i)
-    (v : CompIn (c.stage i).comps) (t : ℝ) : TorusHk (weakComparisonReserve R v.1) (ScalarH
-      v.1.root) :=
-  truncateTorusHk ((weak_comparison_reserve_le R v.1).trans ((Nat.le_succ _).trans (hplan R)))
+    (v : CompIn (c.stage i).comps) (t : ℝ) : TorusHk (weakComparisonReserve R v.val) (ScalarH
+      v.val.root) :=
+  truncateTorusHk ((weak_comparison_reserve_le R v.val).trans ((Nat.le_succ _).trans (hplan R)))
     (h.g v t)
 
 /-- Time integrability is preserved by passing to the reserve of each comparison row. -/
@@ -355,7 +355,7 @@ theorem integrable_sqrt_factorialNormSq_torus {K : ℕ} {μ : Measure ℝ} {g : 
     Integrable (fun s => Real.sqrt (factorialNormSq ρ (g s).val)) μ := by
   refine (hg.norm.const_mul (Real.sqrt (factorialWeightMax ρ K))).mono'
     ((Real.continuous_sqrt.comp ((CycleComparison.Coarse.continuous_factorialNormSq ρ K).comp
-      continuous_subtype_val)).comp_aestronglyMeasurable hg.aestronglyMeasurable) ?_
+      continuous_subtypeVal)).comp_aestronglyMeasurable hg.aestronglyMeasurable) ?_
   refine Filter.Eventually.of_forall fun s => ?_
   rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
   have hw : 0 ≤ factorialWeightMax ρ K :=
@@ -570,7 +570,7 @@ theorem weakComparison_rowΦ_le (hplan : WeakComparisonReservePlanOK plan)
     {c : WeakPassageInstance plan R} {r : WeakPassageRun c} {i : ℕ}
     (h : WeakComparisonEnergyInput r i) (hf : ∀ v, weakComparisonRowForcing h v ≠ ⊤)
     (u : CompIn (c.stage i).comps) :
-    weakRowΦ hplan h u / weakMass c.D A.Nw A.Jw A.η₀ u.1 ≤
+    weakRowΦ hplan h u / weakMass c.D A.Nw A.Jw A.η₀ u.val ≤
       16 * (weakComparisonRowForcing h u).toReal := by
   obtain ⟨hDΛ, -, hζ, hband⟩ := weakPassageInstance_base c
   have hΛ1 : 1 ≤ c.D.Λ := by omega
@@ -578,7 +578,7 @@ theorem weakComparison_rowΦ_le (hplan : WeakComparisonReservePlanOK plan)
     have := weakData_kap_pos c.D hΛ1 hζ hband c.D.term
     rwa [weakData_kap_terminal c.D c.D.term le_rfl, c.terminal] at this
   have hπ := weakMass_pos c.D A.Nw A.Jw A.η₀ A.Nw_pos A.Jw_pos
-    (fun _ => Construction.Stream.ocEpsilon_pos hΛ1) u.1
+    (fun _ => Construction.Stream.ocEpsilon_pos hΛ1) u.val
   have hJ₁0 := integral_nonneg (μ := volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))
     (f := fun s => factorialNormSq (plan.radius R * c.D.eps i) (h.F u s).val)
     fun s => factorialNormSq_nonneg _ _
@@ -771,15 +771,15 @@ variable {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficient
 theorem weakComparison_edge_rank (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (v u : CompIn (c.stage i).comps) (hγ : Nonempty ((c.stage i).fam.Γ v u))
       :
-    weakComponentRank u.1 < weakComponentRank v.1 :=
+    weakComponentRank u.val < weakComponentRank v.val :=
   (weakConstruction_rank_bounds c.P _ c.M A.Jw 0 _ c.stage c.construction i hi.le hit).2 v u
     hγ.some
 
 /-- The descending coefficients vanish unless they lower the rank. -/
 theorem weakComparisonDescendingCoeff_triangular (c : WeakPassageInstance plan R) (i : ℕ)
     (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (v u : CompIn (c.stage i).comps)
-    (hvu : ¬ weakComponentRank u.1 < weakComponentRank v.1)
-    (d : admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1)
+    (hvu : ¬ weakComponentRank u.val < weakComponentRank v.val)
+    (d : admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val)
       (1 + A.Jw * A.Nw) v u) :
     weakComparisonDescendingCoeff c i v u d = 0 := by
   funext t x
@@ -789,7 +789,7 @@ theorem weakComparisonDescendingCoeff_triangular (c : WeakPassageInstance plan R
 theorem weakComparison_physCoeff_nonadmissible (c : WeakPassageInstance plan R) (i : ℕ)
     (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (v u : CompIn (c.stage i).comps)
     (γ : (c.stage i).fam.Γ v u) (n : ℕ) (hn : n ∈ Finset.Icc 2 c.Dm)
-    (hna : n ∉ admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1)
+    (hna : n ∉ admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val)
       (1 + A.Jw * A.Nw) v u) (s : ℝ) (x : Vec 2) :
     (c.stage i).physCoeff v u γ n s x = 0 := by
   by_cases hle : n ≤ 1 + A.Jw * A.Nw

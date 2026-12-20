@@ -27,25 +27,25 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem native_kernel_order_zero_exists (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {a b ρ ν : ℝ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
       (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν 0 Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1))
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)))
+      ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = G.sysS P seedK freshK φ₀ hφ₀)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) :
-    ∃ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root))
-      (W : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.1.root))
-      (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root)),
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) :
+    ∃ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root))
+      (W : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.val.root))
+      (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root)),
       G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) 0 a b f
         (fun _ _ => 0) (fun _ _ => 0) U W Y := by
   obtain ⟨U, W, Y, hsol⟩ := TorusKernelOperator.stream_kernel_order_zero_exists R hφ f
   refine ⟨U, W, Y, ?_⟩
   change IsKernelWeakSolutionTorus ν a b (streamVel φ) 0 Dm
-    (fun v u γ d => G.physCoeff v u γ d.1)
-    (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
+    (fun v u γ d => G.physCoeff v u γ d.val)
+    (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
     (G.sysS P seedK freshK φ₀ hφ₀) f (fun _ _ => 0) (fun _ _ => 0) U W Y
   simpa only [hB, hC, hS] using hsol
 end
@@ -237,9 +237,9 @@ theorem common_preparation_molecular_delay_test
     (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
       (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) s tp ρ (D.κ G.level) 0 Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1))
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)))
+      ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = G.sysS P seedK freshK φ₀ hφ₀)
     (w : CompIn G.comps → ℝ) (hw : (w = fun _ => 1) ∨ w = G.marker law)
     (hπ : R.π = fun v => G.mass law v / w v ^ 2)
@@ -256,12 +256,12 @@ theorem common_preparation_molecular_delay_test
     (hmolecularPrice : (2 * Real.pi * (N : ℝ)) * ρ ≤ 1 / (32 * Real.sqrt 2))
     (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root))
     (W : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ G.level)
       (streamVel (D.Φ G.level)) 0 s tf
       (Pi.single v (materialInitialDatum hφ s (axisCosine N hN)
         (axisCosine_smooth N hN) (axisCosine_periodic N hN) e) :
-        ∀ u : CompIn G.comps, TorusHk 0 (hr u.1.root))
+        ∀ u : CompIn G.comps, TorusHk 0 (hr u.val.root))
       (fun _ _ => 0) (fun _ _ => 0) U W Y) :
     ρ ^ 2 / D.κ G.level ≤ tp - s := by
   let ell := 2 * Real.pi * (N : ℝ)
@@ -394,9 +394,9 @@ theorem common_preparation_molecular_delay
     (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
       (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) s tf ρ ν 0 Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1))
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)))
+      ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = G.sysS P seedK freshK φ₀ hφ₀)
     (hν : ν = D.κ G.level)
     (w : CompIn G.comps → ℝ) (hw : (w = fun _ => 1) ∨ w = G.marker law)
@@ -420,7 +420,7 @@ theorem common_preparation_molecular_delay
   let Rt := restrictKernelOperatorTime R hsub hstp
   let f := (Pi.single v (materialInitialDatum hφ s (axisCosine N hN)
     (axisCosine_smooth N hN) (axisCosine_periodic N hN) e) :
-    ∀ u : CompIn G.comps, TorusHk 0 (hr u.1.root))
+    ∀ u : CompIn G.comps, TorusHk 0 (hr u.val.root))
   obtain ⟨U, W, Y, hsol⟩ := native_kernel_order_zero_exists P seedK freshK φ₀ hφ₀ G
     R hB hC hS hφ f
   have hsmall : L * |tp - s| ≤ 1 := by
@@ -450,7 +450,7 @@ theorem native_common_preparation_delay
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (M : ℕ) (k : InvConsts)
     (a b S θ : ℝ) (seed G : GenStage D hr Dm bw j₀)
     (hI : IsStageInvariant law P seedK freshK φ₀ hφ₀ M k a b S θ G)
-    (hseed : ∀ v : CompIn seed.comps, v.1.births = []) (hc : IsCascadeStage D P Mn seed G)
+    (hseed : ∀ v : CompIn seed.comps, v.val.births = []) (hc : IsCascadeStage D P Mn seed G)
     (hk : k.Hprod = k.G0 + Mn.H + 1)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
     (hb : 0 < bw) (hε : 0 < D.eps (G.level - 1))
@@ -462,11 +462,11 @@ theorem native_common_preparation_delay
     (c : ℝ) (hac : a ≤ c) (hcb : c ≤ b)
     (hκ : D.kap G.level = D.κ G.level)
     {cr Q CQ Cpr : ℝ} {p Nout Naux : ℕ} {tp : ℝ}
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root)))
     (hprep : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G cr Q CQ Cpr p Nout Naux c b tp Preg)
     (hNout : 1 ≤ Nout) (htp : tp ≤ b)
-    (v : CompIn G.comps) (e : hr v.1.root) (he : ‖e‖ = 1)
+    (v : CompIn G.comps) (e : hr v.val.root) (he : ‖e‖ = 1)
     (hφ : AVenhance.IsAdmissibleStream (D.Φ G.level))
     (N : ℕ) (hN : 1 ≤ N) {Cfreq L : ℝ}
     (hCfreq : 0 < Cfreq) (hρEnh : 0 < rhoEnh D cr G.level)

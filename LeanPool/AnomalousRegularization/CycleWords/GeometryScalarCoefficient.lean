@@ -414,7 +414,7 @@ theorem geometryActualCoefficient_split (D : ℕ)
     planeChainCoefficient (geometryActualData G edge X0 δ) κ i i' d t z =
       planeChainCoefficient (geometryScalarData D G) κ i i' d t z +
         slowEvalCoefficient (fun f z => f (X0 + δ • z))
-          (edge i.2 i'.2 ⟨d.1, (Finset.mem_filter.mp d.2).1⟩) t z := by
+          (edge i.2 i'.2 ⟨d.val, (Finset.mem_filter.mp d.property).1⟩) t z := by
   classical
   have hj : i.1 = i'.1 := Subsingleton.elim _ _
   simp [planeChainCoefficient, geometryActualData, geometryScalarData, hj, slowEvalCoefficient]
@@ -469,10 +469,10 @@ theorem geometryResponseCoefficient_split (D J K : ℕ)
         planeChainCoefficient (geometryScalarData D (fun t _ => G t 0)) (fun _ v => κ v)
           (0, v) (0, u) d t z +
         slowEvalCoefficient (fun f z => taylorSlow 0 K f X0 (δ • z))
-          (edge v u ⟨d.1, (Finset.mem_filter.mp d.2).1⟩) t z else 0) +
+          (edge v u ⟨d.val, (Finset.mem_filter.mp d.property).1⟩) t z else 0) +
       (if j.val = j'.val + 1 then
-        (if hv : v = u ∧ d.1 = 2 then
-          metricFlux (metricTaylor 1 K G t 0 z) (d.1 - 1) hv.1 (by omega) else 0) else 0) := by
+        (if hv : v = u ∧ d.val = 2 then
+          metricFlux (metricTaylor 1 K G t 0 z) (d.val - 1) hv.1 (by omega) else 0) else 0) := by
   classical
   simp [planeChainCoefficient, geometryResponseData, geometryScalarData, slowEvalCoefficient]
 

@@ -253,9 +253,9 @@ def TerminalSeedTransportStatement : Prop :=
     (ι : CompIn Gt.comps ≃ CompIn seed.comps)
     (henc : IsSeedEncoding Pt lawT rootM rootR seedKt freshKt seedKc Gt seed ι)
     (M Kout : ℕ) (tp sn tf : ℝ) (htp : tp ≤ sn) (hsn : sn ≤ tf)
-    (Z₀ : ∀ v : CompIn Gt.comps, TorusHk Kout (ScalarH v.1.root))
-    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.1.root))
-    (Zw : ∀ v : CompIn Gt.comps, ℝ → TorusHk (Kout + 1) (ScalarH v.1.root))
+    (Z₀ : ∀ v : CompIn Gt.comps, TorusHk Kout (ScalarH v.val.root))
+    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.val.root))
+    (Zw : ∀ v : CompIn Gt.comps, ℝ → TorusHk (Kout + 1) (ScalarH v.val.root))
     (Zk : ∀ v u (_ : Gt.fam.Γ v u), ℝ → TorusHk (Kout + Dt - 1) (ScalarH u.1.root))
     (hZ : Gt.IsRegSolution Pt seedKt freshKt φ₀ hφ₀ (D.termB M) (streamVel (D.Φ (M - 1))) Kout tp
       tf Z₀ (fun _ _ => 0) (fun _ _ => 0) Z Zw Zk) ,
@@ -263,10 +263,10 @@ def TerminalSeedTransportStatement : Prop :=
       (ρ θ : ℝ) (π : CompIn seed.comps → ℝ) (cker : ℕ → ℝ),
       0 < ρ → 0 < D.κ (M - 1) → 2 ≤ Ds → (∀ w, 0 < π w) → θ ≤ 1 / 8 →
       (∀ w u (γ : seed.fam.Γ w u) (d : ↥(Finset.Icc 2 Ds)),
-        (Measurable fun q : Set.Icc sn tf × Vec 2 => seed.physCoeff w u γ d.1 q.1 q.2) ∧
-        (∀ t ∈ Set.Icc sn tf, ContDiff ℝ (0 : ℕ) (seed.physCoeff w u γ d.1 t)) ∧
-        (∀ t ∈ Set.Icc sn tf, AVenhance.IsZ2Periodic (seed.physCoeff w u γ d.1 t)) ∧
-        coefficientSeminorm ρ 0 sn tf (seed.physCoeff w u γ d.1) ≠ ⊤) →
+        (Measurable fun q : Set.Icc sn tf × Vec 2 => seed.physCoeff w u γ d.val q.1 q.2) ∧
+        (∀ t ∈ Set.Icc sn tf, ContDiff ℝ (0 : ℕ) (seed.physCoeff w u γ d.val t)) ∧
+        (∀ t ∈ Set.Icc sn tf, AVenhance.IsZ2Periodic (seed.physCoeff w u γ d.val t)) ∧
+        coefficientSeminorm ρ 0 sn tf (seed.physCoeff w u γ d.val) ≠ ⊤) →
       (∀ w u (γ : seed.fam.Γ w u),
         0 < (seed.kernelOf P seedKc freshK w u γ).width ∧
         IsSpatialRegularizerTorus ρ 0 Ds sn tf cker (seed.kernelOf P seedKc freshK w u γ).width
@@ -275,7 +275,7 @@ def TerminalSeedTransportStatement : Prop :=
         (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (D.κ (M - 1)) ρ π 0 Ds sn tf cker
         (fun w u γ => (seed.kernelOf P seedKc freshK w u γ).width)
         (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
-        (fun w u γ d => seed.physCoeff w u γ d.1)) →
+        (fun w u γ d => seed.physCoeff w u γ d.val)) →
       (∃ (Uw : ∀ w : CompIn seed.comps, ℝ → TorusHk 1 (ScalarH w.1.root))
           (Uk : ∀ w u (_ : seed.fam.Γ w u), ℝ → TorusHk (0 + Ds - 1) (ScalarH u.1.root)),
         seed.IsRegSolution P seedKc freshK φ₀ hφ₀ (D.κ (M - 1)) (streamVel (D.Φ (M - 1))) 0 sn tf
@@ -336,17 +336,17 @@ theorem csNormLe_add {s A B : ℝ} {g e : Vec 2 → ℝ}
 /-- The physical readout on the actual weak root has norm at most one. -/
 theorem weak_root_readout_norm (D : OCData) (N J : ℕ) (η₀ : ℝ)
     (S : Finset Comp) (hc : S = {⟨0, []⟩}) :
-    ‖compReadoutCLM (fun v : CompIn S => weakMass D N J η₀ v.1) (fun _ => 1)‖ ≤ 1 := by
+    ‖compReadoutCLM (fun v : CompIn S => weakMass D N J η₀ v.val) (fun _ => 1)‖ ≤ 1 := by
   classical
   let v₀ : CompIn S := ⟨⟨0, []⟩, by rw [hc]; simp⟩
   have hv : ∀ v : CompIn S, v = v₀ := by
     intro v
     apply Subtype.ext
-    have := v.2
+    have := v.property
     simp only [hc, Finset.mem_singleton] at this
     exact this
   calc _ ≤ ∑ v : CompIn S,
-        |(1 : ℝ)| * Real.sqrt (weakMass D N J η₀ v.1) := compReadoutCLM_norm_le _ _
+        |(1 : ℝ)| * Real.sqrt (weakMass D N J η₀ v.val) := compReadoutCLM_norm_le _ _
     _ = Real.sqrt (1 / 2 : ℝ) := by
       rw [Finset.sum_eq_single v₀]
       · simp [v₀, weakMass]
@@ -359,7 +359,7 @@ theorem weak_root_readout_norm (D : OCData) (N J : ℕ) (η₀ : ℝ)
 theorem reindex_identified_rep {S T : Finset Comp} (ι : CompIn S ≃ CompIn T)
     (π : CompIn S → ℝ) (π' : CompIn T → ℝ) (hmass : ∀ v, π' (ι v) = π v)
     (k : ℕ) (Z : ∀ v : CompIn S, TorusHk k (ScalarH v.1.root))
-    (U : ∀ w : CompIn T, TorusHk 0 (ScalarH w.1.root))
+    (U : ∀ w : CompIn T, TorusHk 0 (ScalarH w.val.root))
     (hU : ∀ v, U (ι v) = truncateTorusHk (Nat.zero_le k) (Z v))
     (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (K : ℕ) (hK : 1 ≤ K) (E : ℝ)
     (r : Representation (CompSpace T)) (hr : IsRepresentationAt E K r)
@@ -788,8 +788,8 @@ def CascadeLevelStatement (cfg : FiniteParameters) : Prop :=
     cfg.m₀ < n → n < M →
   ∃ (stage ext : ℕ → GenStage D ScalarH (succSchedD (termD0bar cfg.NT cfg.pT (1 + cfg.Jw * cfg.Nw)
     (cfg.Jw * cfg.Rw)) cfg.N cfg.p (cfg.H + 1)) cfg.bw cfg.j₀) (hist st tp : ℕ → ℝ)
-    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn (stage j).comps, TorusHk cfg.Nout (ScalarH v.1.root))),
+    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn (stage j).comps, TorusHk cfg.Nout (ScalarH v.val.root))),
     CascadeFrame law (succProvParams D cfg.CwCas cfg.kI.cr cfg.σ₀ (succEta0 cfg.α cfg.q cfg.s)
       cfg.N cfg.p)
       (succMenu Mnat (termR0bar cfg.RT (cfg.Jw * cfg.Rw)) (termD0bar cfg.NT cfg.pT (1 + cfg.Jw *
@@ -799,7 +799,7 @@ def CascadeLevelStatement (cfg : FiniteParameters) : Prop :=
         cfg.Rw)) (termD0bar cfg.NT cfg.pT (1 + cfg.Jw * cfg.Nw) (cfg.Jw * cfg.Rw)) cfg.H cfg.J
         cfg.N cfg.p 0) (cfg.J + 1)).card cfg.p cfg.Nout
       cfg.Naux cfg.Q cfg.CQ cfg.Cp seed n cfg.m₀ tS (cfg.t₀ / 2) tf stage ext hist st tp Preg ∧
-    ∀ f : ∀ v : CompIn (stage n).comps, TorusHk 0 (ScalarH v.1.root),
+    ∀ f : ∀ v : CompIn (stage n).comps, TorusHk 0 (ScalarH v.val.root),
       CascadeOutput law (succProvParams D cfg.CwCas cfg.kI.cr cfg.σ₀ (succEta0 cfg.α cfg.q cfg.s)
         cfg.N cfg.p) seedK freshK cfg.φ₀ cfg.hφ₀
         cfg.p cfg.N (succSchedR (termR0bar cfg.RT (cfg.Jw * cfg.Rw)) cfg.J cfg.H) cfg.sX cfg.sZ
@@ -841,7 +841,7 @@ def FiniteDatumCompositionStatement : Prop :=
           ENNReal.ofReal ((CwLift * CT) * cfg.Ccas * |cfg.Centry| * Real.sqrt (l2NormSq f)) ∧
       ∃ Θt : Vec 2 → ℝ, IsZ2Periodic Θt ∧ Θt =ᵐ[volume.restrict unitCube] θ t ∧
         CsNormLe cfg.s (fun x => Θt x -
-          compReadoutCLM (fun v : CompIn S => weakMass D cfg.Nw cfg.Jw cfg.η₀ v.1)
+          compReadoutCLM (fun v : CompIn S => weakMass D cfg.Nw cfg.Jw cfg.η₀ v.val)
             (fun _ => 1) (r.value x)) (2 * |cfg.C| * Real.sqrt (l2NormSq f))
 
 end AVRegularity.Finite.Assembly

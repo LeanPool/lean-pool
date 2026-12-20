@@ -103,7 +103,7 @@ open scoped Classical in
 admissible over the slot `p` of the level of `G`, and no edges otherwise. -/
 def pathEdgesAt (G : GenStage D hr Dm b j₀) {h : ℕ} (π : StagePath G h) (p : OddSlot)
     (A : RealChain) : ConstituentEdges Dm (fun _ : Fin (h + 1) => ℝ) :=
-  if hA : IsAdmissibleChain D b j₀ G.level p.1 A then pathEdges G π p ⟨A, hA⟩
+  if hA : IsAdmissibleChain D b j₀ G.level p.val A then pathEdges G π p ⟨A, hA⟩
   else fun _ _ _ => []
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r,

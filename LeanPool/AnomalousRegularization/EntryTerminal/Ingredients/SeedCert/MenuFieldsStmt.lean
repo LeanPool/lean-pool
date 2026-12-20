@@ -153,7 +153,7 @@ open scoped ENNReal
 namespace AVRegularity.GenStage
 
 theorem stageCtx_cast_val {D : OCData} {b : ℝ} {j₀ l l' : ℕ} {p : OddSlot} (h : l = l')
-    (c : StageCtx D b j₀ l p) : (h ▸ c : StageCtx D b j₀ l' p).1 = c.1 := by
+    (c : StageCtx D b j₀ l p) : (h ▸ c : StageCtx D b j₀ l' p).1 = c.val := by
   subst h; rfl
 
 theorem isContextCertified_seed_of_encoding {D : OCData} {b : ℝ} {j₀ Dt Ds : ℕ}
@@ -256,7 +256,7 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 /-- The expressions of `terminalSuccessor_generation` give `IsGenerated`. -/
 theorem isGenerated_of_exprFor {G : GenStage D hr Dm b j₀}
     (h : ∀ v u (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
-      ∃ e : (q : OddSlot) → Gen .ctx G.level q.1, G.IsExprFor v u γ d I c e) :
+      ∃ e : (q : OddSlot) → Gen .ctx G.level q.val, G.IsExprFor v u γ d I c e) :
     G.IsGenerated := by
   intro p v u γ d I k
   obtain ⟨e, he⟩ := h v u γ d I k
@@ -621,7 +621,7 @@ theorem terminal_ledger_concl {X : TermConstruction} {A : TermArgs X} {sXT sZT :
     (hBd : Nonempty (MenuDiagBudget kW Gw (A.Pt D Cw cr M) (A.Mt M sXT sZT tp cr) Cu 1 κc))
     (hE : ChainEnv D A.bw CH Υ j₀) (hj : j₀ ≤ Gt'.level)
     (hSucc : IsActualSuccessor D (A.Pt D Cw cr M) (A.Mt M sXT sZT tp cr) Gw Gt') :
-    ∀ (v' u' : CompIn Gt'.comps) (γ' : Gt'.fam.Γ v' u'), 0 ≤ compReserve kW v'.1 →
+    ∀ (v' u' : CompIn Gt'.comps) (γ' : Gt'.fam.Γ v' u'), 0 ≤ compReserve kW v'.val →
       LedgerConcl kW κc Gt' v' u' γ' := by
   obtain ⟨B⟩ := hB
   obtain ⟨Bd⟩ := hBd

@@ -846,16 +846,16 @@ theorem IndependentWeakMeanArrayProduction.sampled_piola
     (hθ : 0 ≤ θ) (hB : 0 ≤ B)
     (he : level + 1 = fine) (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) (hbw : 0 < bw)
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.1 c.slot.1)
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.1)
     (ρ ell : ℝ) (hell : |ell| ≤ 1) (hscale : D.eps c.chain.1.ctxLevel = ρ * ell)
     (I : Set ℝ) (hI : MeasurableSet I)
-    (hsmall : ∀ t ∈ I, |D.slotAnchor (c.chain.1.ctxLevel + 1) slot.1 - t| *
+    (hsmall : ∀ t ∈ I, |D.slotAnchor (c.chain.1.ctxLevel + 1) slot.val - t| *
       ocA D.α D.q D.Λ c.chain.1.ctxLevel ≤ 1)
     (C : ℝ) (hKC : ∀ t ∈ I, ∀ X : Vec 2 × Vec (2 + 4 * c.chain.1.children.length),
       ∀ a b j, j ≤ N → ‖iteratedFDeriv ℝ j
         (fun Z : (Vec 2 × Vec (2 + 4 * c.chain.1.children.length)) × Vec 2 =>
           independentFreshClampedTransferMatrix c.chain.1.children.length D
-            (actualIndependentCoarseParameterChain D c.chain.1) c.chain.1.ctxLevel ρ slot.1 t Z.1
+            (actualIndependentCoarseParameterChain D c.chain.1) c.chain.1.ctxLevel ρ slot.val t Z.1
             (D.eps c.chain.1.ctxLevel • Z.2) a b) (X, 0)‖ ≤ C)
     (hκ : 0 ≤ D.κ D.term) :
     let cf := (c.zeroChild hΛ hbw slot hs).relevel he
@@ -865,9 +865,10 @@ theorem IndependentWeakMeanArrayProduction.sampled_piola
       (H.factorial * B * (1 + (2 * Real.pi) ^ (H + 1)) ^ H),
       T.window = I ∧
       T.matrix = (fun t z Y w => independentFreshClampedTransferMatrix c.chain.1.children.length D
-        (actualIndependentCoarseParameterChain D c.chain.1) level ρ slot.1 t (z, Y) w) ∧
+        (actualIndependentCoarseParameterChain D c.chain.1) level ρ slot.val t (z, Y) w) ∧
       T.array = (fun d word t z Y a => independentTimeWindowSource I
-        (independentFreshCoarseAppendedSource c.chain.1.children.length D level c.slot.1 slot.1 ell
+        (independentFreshCoarseAppendedSource c.chain.1.children.length D level c.slot.1 slot.val
+          ell
           (fun t z (W : Vec (2 + 4 * (c.chain.1.children.length + 1))) => M.field cf d word t z
             (Eq.rec (motive := fun r _ => Vec (2 + 4 * r)) W
               (show c.chain.1.children.length + 1 = cf.chain.1.children.length by
@@ -889,7 +890,7 @@ theorem IndependentWeakMeanArrayProduction.sampled_piola
           D.eps (fine - 1) ^ ((d : ℝ) - (n : ℝ)) * B) := M.budget cf d word k hk
       _ = _ := by rw [← hlevel, Nat.add_sub_cancel]
   have hprod := actualIndependentCoarseSampledPiolaDatum_cast H N n n D hΛ hζ c.chain.1 c.chain.2
-    ρ ell hell hscale slot.1 I hI hsmall C hKC (fun t => t) measurable_id
+    ρ ell hell hscale slot.val I hI hsmall C hKC (fun t => t) measurable_id
     cf.chain.1.children.length hlen (M.field cf)
     (fun d word a => (M.reserve cf d word).coordinate a) θ (D.κ D.term)
     (D.eps (c.chain.1.ctxLevel + 1)) B hθ hκ (Construction.Stream.ocEpsilon_pos hΛ).le hB hQ

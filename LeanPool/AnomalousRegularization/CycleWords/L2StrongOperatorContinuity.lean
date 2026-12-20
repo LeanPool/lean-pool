@@ -77,9 +77,10 @@ theorem injectiveBoundedComplex_cauchy_lift (A : E →L[ℂ] F) (hA : Function.I
     (hb : ∀ z ∈ closedBall c R, ‖f z‖ ≤ M) :
     HasFPowerSeriesOnBall f (cauchyPowerSeries f c R) c R := by
   have hcircle : Continuous (fun θ : ℝ => A (f (circleMap c R θ))) :=
-    hc.comp_continuous (continuous_circleMap c R) (fun θ => circleMap_mem_closedBall c R.2 θ)
+    hc.comp_continuous (continuous_circleMap c R)
+      (fun θ => circleMap_mem_closedBall c R.val_nonneg θ)
   have hi := injectiveCircleLift_integrable A hA f c R M hcircle
-    (fun θ => hb _ (circleMap_mem_closedBall c R.2 θ))
+    (fun θ => hb _ (circleMap_mem_closedBall c R.val_nonneg θ))
   exact injectiveComplex_cauchy_lift A hA f c R hR hi
     ⟨hd, hc.mono closure_ball_subset_closedBall⟩
 

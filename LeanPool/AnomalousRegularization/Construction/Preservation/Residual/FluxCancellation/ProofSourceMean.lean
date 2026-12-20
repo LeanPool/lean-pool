@@ -635,8 +635,8 @@ theorem mem_pathSet {G : GenStage D hr Dm b j₀} {depth : ℕ} {c : Comp}
 
 /-- The glue of the direct part of the order `n` of the edge of a one-edge path (zero for the other
 grades), on the scalar field of the path: the term subtracted in the letter `M_{n,1}`. -/
-def dirTerm (G : GenStage D hr Dm b j₀) (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (t : ℝ) (x : Vec 2) (n : ℕ) (h : ℕ)
+def dirTerm (G : GenStage D hr Dm b j₀) (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (t : ℝ) (x : Vec 2) (n : ℕ) (h : ℕ)
     (π : StagePath G h) : Vec 2 :=
   if hh : h = 1 then gluedFluxOp D G.level
     (fun k => nativeDirect G (π.step ⟨0, by omega⟩).2.2 {n} k t) t (pathField G g v ℓ π) x
@@ -692,7 +692,7 @@ theorem sum_dirTerm_eq (G : GenStage D hr Dm b j₀) (depth : ℕ)
       refine Finset.sum_congr rfl fun z _ => ?_
       obtain ⟨v', u, γ⟩ := z
       rw [edgePath_tgt]
-      by_cases hz : v'.1 = v.1
+      by_cases hz : v'.val = v.1
       · rw [ite_eq_left_of_eq_true _ _ (eq_true hz), ite_eq_left_of_eq_true _ _ (eq_true hz)]
         unfold dirTerm
         rw [dite_eq_left rfl, pathField_edgePath]
@@ -703,7 +703,7 @@ theorem sum_dirTerm_eq (G : GenStage D hr Dm b j₀) (depth : ℕ)
   rw [Finset.sum_congr rfl fun n _ => e1 n, Finset.sum_comm]
   refine Finset.sum_congr rfl fun z _ => ?_
   obtain ⟨v', u, γ⟩ := z
-  by_cases hz : v'.1 = v.1
+  by_cases hz : v'.val = v.1
   · simp only [hz, ↓reduceIte, and_true]
     have e2 : ∑ n ∈ Finset.Icc 3 nMax,
         gluedFluxOp D G.level (fun k => nativeDirect G γ {n} k t) t (edgeField G g v ℓ γ) x =
@@ -730,11 +730,11 @@ theorem sum_dirTerm_eq (G : GenStage D hr Dm b j₀) (depth : ℕ)
 open scoped Classical in
 /-- The sum over the paths, over `pathSet`. -/
 theorem pathSide_eq_pathSet {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
-    (W : SplitWitness P Mn G G') (depth : ℕ) (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (t : ℝ) (x : Vec 2) :
+    (W : SplitWitness P Mn G G') (depth : ℕ) (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (t : ℝ) (x : Vec 2) :
     pathSide W depth g v ℓ t x =
       ∑ k ∈ ocObsPulses D.α D.q D.Λ G.level t t, ocCutoff D.α D.q D.Λ G.level k t •
-        ∑ y ∈ pathSet G depth v.1, ∑ n ∈ Finset.Icc 2 (Mn.N + Dm),
+        ∑ y ∈ pathSet G depth v.val, ∑ n ∈ Finset.Icc 2 (Mn.N + Dm),
           ∑ a ∈ Finset.range (Mn.p + 1), ∑ a' ∈ Finset.range (Mn.p + 1),
             dressedPathTerm Mn G y.2 (W.Cc (SuccSource.copyQuad [] y.1 y.2)) n a a' k t
               (pathField G g v ℓ y.2) x := by
@@ -742,12 +742,12 @@ theorem pathSide_eq_pathSet {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D 
   refine Finset.sum_congr rfl fun k _ => ?_
   congr 1
   have e : ∀ h ∈ Finset.Icc 1 depth, ∀ n ∈ Finset.Icc 2 (Mn.N + Dm),
-      (∑ᶠ π : StagePath G h, if hπ : π.tgt = v.1 ∧ π.src ∈ G.comps then
+      (∑ᶠ π : StagePath G h, if hπ : π.tgt = v.val ∧ π.src ∈ G.comps then
         ∑ a ∈ Finset.range (Mn.p + 1), ∑ a' ∈ Finset.range (Mn.p + 1),
           dressedPathTerm Mn G π (W.Cc (SuccSource.copyQuad [] h π)) n a a' k t
-            (fun y => ℓ (rootPathMap hr π.src.root π.mapList v.1.root (g y ⟨π.src, hπ.2⟩))) x
+            (fun y => ℓ (rootPathMap hr π.src.root π.mapList v.val.root (g y ⟨π.src, hπ.2⟩))) x
       else 0) =
-      ∑ π : StagePath G h, if π.tgt = v.1 then
+      ∑ π : StagePath G h, if π.tgt = v.val then
         ∑ a ∈ Finset.range (Mn.p + 1), ∑ a' ∈ Finset.range (Mn.p + 1),
           dressedPathTerm Mn G π (W.Cc (SuccSource.copyQuad [] h π)) n a a' k t
             (pathField G g v ℓ π) x
@@ -757,7 +757,7 @@ theorem pathSide_eq_pathSet {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D 
     rw [finsum_eq_sum_of_fintype]
     refine Finset.sum_congr rfl fun π _ => ?_
     have hsrc : π.src ∈ G.comps := Providers.CascadeInvariants.stagePath_src_mem π h1
-    by_cases ht : π.tgt = v.1
+    by_cases ht : π.tgt = v.val
     · rw [dite_eq_left ⟨ht, hsrc⟩, ite_eq_left_of_eq_true _ _ (eq_true ht),
         pathField_eq G g v ℓ π hsrc]
     · rw [ite_eq_right_of_eq_false _ _ (eq_false ht)]
@@ -765,16 +765,16 @@ theorem pathSide_eq_pathSet {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D 
   rw [Finset.sum_congr rfl fun h hh => Finset.sum_congr rfl fun n hn => e h hh n hn,
     Finset.sum_comm]
   have e2 : ∀ n ∈ Finset.Icc 2 (Mn.N + Dm),
-      ∑ h ∈ Finset.Icc 1 depth, ∑ π : StagePath G h, (if π.tgt = v.1 then
+      ∑ h ∈ Finset.Icc 1 depth, ∑ π : StagePath G h, (if π.tgt = v.val then
         ∑ a ∈ Finset.range (Mn.p + 1), ∑ a' ∈ Finset.range (Mn.p + 1),
           dressedPathTerm Mn G π (W.Cc (SuccSource.copyQuad [] h π)) n a a' k t
             (pathField G g v ℓ π) x
       else 0) =
-      ∑ y ∈ pathSet G depth v.1, ∑ a ∈ Finset.range (Mn.p + 1),
+      ∑ y ∈ pathSet G depth v.val, ∑ a ∈ Finset.range (Mn.p + 1),
         ∑ a' ∈ Finset.range (Mn.p + 1),
           dressedPathTerm Mn G y.2 (W.Cc (SuccSource.copyQuad [] y.1 y.2)) n a a' k t
             (pathField G g v ℓ y.2) x := fun n _ =>
-    sum_pathSet G depth v.1 (fun h π => ∑ a ∈ Finset.range (Mn.p + 1),
+    sum_pathSet G depth v.val (fun h π => ∑ a ∈ Finset.range (Mn.p + 1),
       ∑ a' ∈ Finset.range (Mn.p + 1),
         dressedPathTerm Mn G π (W.Cc (SuccSource.copyQuad [] h π)) n a a' k t
           (pathField G g v ℓ π) x)
@@ -994,7 +994,7 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   [∀ r, CompleteSpace (hr r)] in
 /-- The plain flux out of the roots sees the jets of the orders `≤ Dm - 1` of the field. -/
 theorem rootFluxOn_plain_congr (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
-    (G G' : GenStage D hr Dm b j₀) {g₁ g₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root}
+    (G G' : GenStage D hr Dm b j₀) {g₁ g₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root}
     {t : ℝ} {x : Vec 2}
     (h : ∀ (u : CompIn G.comps) (r : ℕ) (I : DerivativeWord2 r), r + 1 ≤ Dm →
       orderedDerivative I (fun y => g₁ t y u) x = orderedDerivative I (fun y => g₂ t y u) x)
@@ -1022,7 +1022,7 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   [∀ r, CompleteSpace (hr r)] in
 /-- The first-source part of the plain flux out of the roots, likewise. -/
 theorem rootDiagFlux_congr (G G' : GenStage D hr Dm b j₀)
-    {g₁ g₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root} {t : ℝ} {x : Vec 2}
+    {g₁ g₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root} {t : ℝ} {x : Vec 2}
     (h : ∀ (u : CompIn G.comps) (r : ℕ) (I : DerivativeWord2 r), r + 1 ≤ Dm →
       orderedDerivative I (fun y => g₁ t y u) x = orderedDerivative I (fun y => g₂ t y u) x)
     (v' : CompIn G'.comps) :
@@ -1049,7 +1049,7 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 point, at the time of evaluation. -/
 theorem rootReadout_plain_congr (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G G' : GenStage D hr Dm b j₀) (m : ℕ) (E η : ℝ)
-    {g₁ g₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root} {t : ℝ} {x : Vec 2}
+    {g₁ g₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root} {t : ℝ} {x : Vec 2}
     (h : ∀ (u : CompIn G.comps) (r : ℕ) (I : DerivativeWord2 r), r + 1 ≤ Dm →
       orderedDerivative I (fun y => g₁ t y u) x = orderedDerivative I (fun y => g₂ t y u) x)
     (v : CompIn G.comps) :
@@ -1064,7 +1064,7 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   [∀ r, CompleteSpace (hr r)] in
 /-- The first-source readout, likewise. -/
 theorem diagReadout_congr (G G' : GenStage D hr Dm b j₀) (m : ℕ) (E η : ℝ)
-    {g₁ g₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root} {t : ℝ} {x : Vec 2}
+    {g₁ g₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root} {t : ℝ} {x : Vec 2}
     (h : ∀ (u : CompIn G.comps) (r : ℕ) (I : DerivativeWord2 r), r + 1 ≤ Dm →
       orderedDerivative I (fun y => g₁ t y u) x = orderedDerivative I (fun y => g₂ t y u) x)
     (v : CompIn G.comps) :

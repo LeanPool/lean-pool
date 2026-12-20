@@ -58,9 +58,9 @@ def EntryTerminalOfWeakStatement : Prop :=
       (Gw : GenStage D ScalarH (termD0bar NT pT DW dW) bw j₀) (aM : ℝ)
       (Ww : ℝ → (CompIn Gw.comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakStage lawW PW φ₀ hφ₀ M (M + Jw) Jw dW DW nW kW a T₀ σw CL Cχ χw Gw aM →
-    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
+    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
         (∀ v : CompIn Gw.comps, TorusHk (max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ + 2)))
-          (ScalarH v.1.root)))
+          (ScalarH v.val.root)))
       (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar NT pT DW dW) bw j₀) (seed : GenStage D
         ScalarH (succSchedD (termD0bar NT pT DW dW) N p (H + 1)) bw j₀)
       (rootM rootR : ℕ → ℝ) (seedKc : ℕ → KernelSpec)
@@ -79,18 +79,18 @@ def EntryTerminalOfWeakStatement : Prop :=
         (tp + D.termH M) (a + T₀) ∧
       tp + D.termH M + 3 * ocTau α q Λ (M - 1) + 4 * ocTauPP α q Λ (M - 1) ≤ a + T₀ ∧
       ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ)
-        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar NT pT DW dW) - 1) (ScalarH
-          u.1.root)),
+          u.val.root)),
         IsWeakPaired PW φ₀ hφ₀ lawW M Kw Lt nW a T₀ σw χw cK CK f Gw aM U₀ U V Uw Vw Uk Vk →
         IsWeakReadout lawW M Jw Lw Kw (D.κ M) a τ T₀ s Pw cK Cread Cid f θ Gw Ww V →
         IsTerminalPrepBounds lawW M Kw (max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ + 2))) k₀ hk₀w
           (le_trans (by omega : k₀ ≤ 2 * k₀ + 2) (le_trans (le_max_left _ _) (le_max_right Kout
           _))) cr cK C QT f Gw aM tp Pterm V ∧
         ∃ Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk (max Kout (max (2 * k₀ + 2) (NT
-          + 2 * pT + k₀ + 2))) (ScalarH v.1.root),
+          + 2 * pT + k₀ + 2))) (ScalarH v.val.root),
           TerminalFamilyClauses (termProvParams D Cw cr tT η₀ NT pT M)
             (fun _ => isoPairedKernel (D.termRW σw M) nW)
             (fun _ => isoPairedKernel (D.termRNew cr tT M) nT) φ₀ hφ₀ lawW lawT rootM M (max Kout
@@ -146,7 +146,7 @@ def EntryTerminalStatement : Prop :=
     ∃ (stage : ℕ → GenStage D ScalarH (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) bw j₀) (Gw :
       GenStage D ScalarH (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) bw j₀) (lawW : BirthLaw)
       (ιw : CompIn (stage M).comps ≃ CompIn Gw.comps) (aM : ℝ)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D PW (⟨Nw, Rw, sXT, sZT, η₀, M + Jw⟩ : WeakMenu) M Jw (D.termRW σw M) 0
         stage ∧
@@ -155,9 +155,9 @@ def EntryTerminalStatement : Prop :=
       IsWeakReadoutChain M Jw Nw 0 η₀ (fun _ => (Jw * Rw)) stage CcR W ∧
       IsWeakStage lawW PW φ₀ hφ₀ M (M + Jw) Jw (Jw * Rw) (1 + Jw * Nw) nW kW a T₀ σw CL Cχ (weakChi
         α q η₀) Gw aM ∧
-    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
+    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
         (∀ v : CompIn Gw.comps, TorusHk (max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ + 2)))
-          (ScalarH v.1.root)))
+          (ScalarH v.val.root)))
       (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) bw j₀)
       (seed : GenStage D ScalarH (succSchedD (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) N p (H + 1))
         bw j₀)
@@ -180,15 +180,15 @@ def EntryTerminalStatement : Prop :=
       ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
         IsWeakSolutionOn (streamVel (D.Φ (M + Jw))) (D.κ M) a (a + T₀) f θ →
       ∃ (tq : ℕ → ℝ)
-        (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-        (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+        (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+        (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ →
-          TorusHk (Kw + (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) - 1) (ScalarH u.1.root))
-        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+          TorusHk (Kw + (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) - 1) (ScalarH u.val.root))
+        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar NT pT (1 + Jw * Nw) (Jw *
-          Rw)) - 1) (ScalarH u.1.root)),
+          Rw)) - 1) (ScalarH u.val.root)),
         IsWeakReduction PW φ₀ hφ₀ nW M Jw Kw 0 a (a + T₀) θ stage tq Ur Urw Urk ∧
         tq (M + 1) = aM ∧ (U₀ = fun v => rerootFamily ιw (Ur M) v aM) ∧ U = rerootFamily ιw (Ur M) ∧
         IsWeakPaired PW φ₀ hφ₀ lawW M Kw Lt nW a T₀ σw (weakChi α q η₀) cK CK f Gw aM U₀ U V Uw Vw
@@ -199,7 +199,7 @@ def EntryTerminalStatement : Prop :=
           (le_trans (by omega : k₀ ≤ 2 * k₀ + 2) (le_trans (le_max_left _ _) (le_max_right Kout
           _))) cr cK C QT f Gw aM tp Pterm V ∧
         ∃ Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk (max Kout (max (2 * k₀ + 2) (NT
-          + 2 * pT + k₀ + 2))) (ScalarH v.1.root),
+          + 2 * pT + k₀ + 2))) (ScalarH v.val.root),
           TerminalFamilyClauses (termProvParams D Cw cr tT η₀ NT pT M)
             (fun _ => isoPairedKernel (D.termRW σw M) nW)
             (fun _ => isoPairedKernel (D.termRNew cr tT M) nT) φ₀ hφ₀ lawW lawT rootM M (max Kout
@@ -329,7 +329,7 @@ def WeakEntryTail (req : EntryCompositionData) : Prop :=
     ∃ (stage : ℕ → GenStage D ScalarH Dm req.bw j₀) (Gw : GenStage D ScalarH Dm req.bw j₀) (rootM
       rootR : ℕ → ℝ)
       (ι : CompIn (stage M).comps ≃ CompIn Gw.comps) (aM : ℝ)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D P (⟨req.Nw, req.Rw, req.sXT, req.sZT, req.η₀, M + req.Jw⟩ : WeakMenu) M
         req.Jw (D.termRW req.σw M) 0 stage ∧
@@ -345,15 +345,15 @@ def WeakEntryTail (req : EntryCompositionData) : Prop :=
         ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
           IsWeakSolutionOn (streamVel (D.Φ (M + req.Jw))) (D.κ M) a (a + req.T₀) f θ →
         ∃ (tq : ℕ → ℝ)
-          (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk req.Kw (ScalarH v.1.root))
+          (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk req.Kw (ScalarH v.val.root))
           (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (req.Kw + 1) (ScalarH
-            v.1.root))
+            v.val.root))
           (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ → TorusHk (req.Kw + Dm - 1) (ScalarH
-            u.1.root))
-          (U₀ : ∀ v : CompIn Gw.comps, TorusHk req.Kw (ScalarH v.1.root))
-          (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk req.Kw (ScalarH v.1.root))
-          (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (req.Kw + 1) (ScalarH v.1.root))
-          (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (req.Kw + Dm - 1) (ScalarH u.1.root)),
+            u.val.root))
+          (U₀ : ∀ v : CompIn Gw.comps, TorusHk req.Kw (ScalarH v.val.root))
+          (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk req.Kw (ScalarH v.val.root))
+          (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (req.Kw + 1) (ScalarH v.val.root))
+          (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (req.Kw + Dm - 1) (ScalarH u.val.root)),
           IsWeakReduction P req.φ₀ req.hφ₀ req.nW M req.Jw req.Kw 0 a (a + req.T₀) θ stage tq Ur
             Urw Urk ∧
           tq (M + 1) = aM ∧ (U₀ = fun v => rerootFamily ι (Ur M) v aM) ∧ U = rerootFamily ι (Ur M) ∧
@@ -377,9 +377,9 @@ def ConditionalTerminalTail (req : EntryCompositionData) : Prop :=
       (Ww : ℝ → (CompIn Gw.comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakStage lawW PW req.φ₀ req.hφ₀ M (M + req.Jw) req.Jw (req.Jw * req.Rw) (1 + req.Jw *
         req.Nw) req.nW req.kW a req.T₀ req.σw req.CL req.Cχ (weakChi req.α req.q req.η₀) Gw aM →
-    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk req.Kw (ScalarH v.1.root)) →ₗ[ℝ]
+    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk req.Kw (ScalarH v.val.root)) →ₗ[ℝ]
         (∀ v : CompIn Gw.comps, TorusHk (max req.Kout (max (2 * req.k₀ + 2) (req.NT + 2 * req.pT +
-          req.k₀ + 2))) (ScalarH v.1.root)))
+          req.k₀ + 2))) (ScalarH v.val.root)))
       (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar req.NT req.pT (1 + req.Jw * req.Nw)
         (req.Jw * req.Rw)) req.bw j₀) (seed : GenStage D ScalarH (succSchedD (termD0bar req.NT
         req.pT (1 + req.Jw * req.Nw) (req.Jw * req.Rw)) req.N req.p (req.H + 1)) req.bw j₀)
@@ -403,11 +403,11 @@ def ConditionalTerminalTail (req : EntryCompositionData) : Prop :=
       tp + D.termH M + 3 * ocTau req.α req.q req.Λ (M - 1) + 4 * ocTauPP req.α req.q req.Λ (M - 1)
         ≤ a + req.T₀ ∧
       ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ)
-        (U₀ : ∀ v : CompIn Gw.comps, TorusHk req.Kw (ScalarH v.1.root))
-        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk req.Kw (ScalarH v.1.root))
-        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (req.Kw + 1) (ScalarH v.1.root))
+        (U₀ : ∀ v : CompIn Gw.comps, TorusHk req.Kw (ScalarH v.val.root))
+        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk req.Kw (ScalarH v.val.root))
+        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (req.Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (req.Kw + (termD0bar req.NT req.pT (1 +
-          req.Jw * req.Nw) (req.Jw * req.Rw)) - 1) (ScalarH u.1.root)),
+          req.Jw * req.Nw) (req.Jw * req.Rw)) - 1) (ScalarH u.val.root)),
         IsWeakPaired PW req.φ₀ req.hφ₀ lawW M req.Kw req.Lt req.nW a req.T₀ req.σw (weakChi req.α
           req.q req.η₀) req.cK req.CK f Gw aM U₀ U V Uw Vw Uk Vk →
         IsWeakReadout lawW M req.Jw req.Lw req.Kw (D.κ M) a req.τ req.T₀ req.s req.Pw req.cK
@@ -417,7 +417,7 @@ def ConditionalTerminalTail (req : EntryCompositionData) : Prop :=
           (le_max_left _ _) (le_max_right req.Kout _))) req.cr req.cK req.C req.QT f Gw aM tp Pterm
           V ∧
         ∃ Z : ∀ v : CompIn (Gt'.retained M 1 req.RT).comps, ℝ → TorusHk (max req.Kout (max (2 *
-          req.k₀ + 2) (req.NT + 2 * req.pT + req.k₀ + 2))) (ScalarH v.1.root),
+          req.k₀ + 2) (req.NT + 2 * req.pT + req.k₀ + 2))) (ScalarH v.val.root),
           TerminalFamilyClauses (termProvParams D req.Cw req.cr req.tT req.η₀ req.NT req.pT M)
             (fun _ => isoPairedKernel (D.termRW req.σw M) req.nW)
             (fun _ => isoPairedKernel (D.termRNew req.cr req.tT M) req.nT) req.φ₀ req.hφ₀ lawW lawT
@@ -442,7 +442,7 @@ def FullTerminalTail (req : EntryCompositionData) : Prop :=
       req.Rw)) req.bw j₀) (Gw : GenStage D ScalarH (termD0bar req.NT req.pT (1 + req.Jw * req.Nw)
       (req.Jw * req.Rw)) req.bw j₀) (lawW : BirthLaw)
       (ιw : CompIn (stage M).comps ≃ CompIn Gw.comps) (aM : ℝ)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D PW (⟨req.Nw, req.Rw, req.sXT, req.sZT, req.η₀, M + req.Jw⟩ : WeakMenu) M
         req.Jw (D.termRW req.σw M) 0 stage ∧
@@ -452,9 +452,9 @@ def FullTerminalTail (req : EntryCompositionData) : Prop :=
       IsWeakReadoutChain M req.Jw req.Nw 0 req.η₀ (fun _ => (req.Jw * req.Rw)) stage CcR W ∧
       IsWeakStage lawW PW req.φ₀ req.hφ₀ M (M + req.Jw) req.Jw (req.Jw * req.Rw) (1 + req.Jw *
         req.Nw) req.nW req.kW a req.T₀ req.σw req.CL req.Cχ (weakChi req.α req.q req.η₀) Gw aM ∧
-    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk req.Kw (ScalarH v.1.root)) →ₗ[ℝ]
+    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk req.Kw (ScalarH v.val.root)) →ₗ[ℝ]
         (∀ v : CompIn Gw.comps, TorusHk (max req.Kout (max (2 * req.k₀ + 2) (req.NT + 2 * req.pT +
-          req.k₀ + 2))) (ScalarH v.1.root)))
+          req.k₀ + 2))) (ScalarH v.val.root)))
       (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar req.NT req.pT (1 + req.Jw * req.Nw)
         (req.Jw * req.Rw)) req.bw j₀)
       (seed : GenStage D ScalarH (succSchedD (termD0bar req.NT req.pT (1 + req.Jw * req.Nw) (req.Jw
@@ -481,16 +481,17 @@ def FullTerminalTail (req : EntryCompositionData) : Prop :=
       ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
         IsWeakSolutionOn (streamVel (D.Φ (M + req.Jw))) (D.κ M) a (a + req.T₀) f θ →
       ∃ (tq : ℕ → ℝ)
-        (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk req.Kw (ScalarH v.1.root))
-        (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (req.Kw + 1) (ScalarH v.1.root))
+        (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk req.Kw (ScalarH v.val.root))
+        (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps,
+          ℝ → TorusHk (req.Kw + 1) (ScalarH v.val.root))
         (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ →
           TorusHk (req.Kw + (termD0bar req.NT req.pT (1 + req.Jw * req.Nw) (req.Jw * req.Rw)) - 1)
-            (ScalarH u.1.root))
-        (U₀ : ∀ v : CompIn Gw.comps, TorusHk req.Kw (ScalarH v.1.root))
-        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk req.Kw (ScalarH v.1.root))
-        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (req.Kw + 1) (ScalarH v.1.root))
+            (ScalarH u.val.root))
+        (U₀ : ∀ v : CompIn Gw.comps, TorusHk req.Kw (ScalarH v.val.root))
+        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk req.Kw (ScalarH v.val.root))
+        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (req.Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (req.Kw + (termD0bar req.NT req.pT (1 +
-          req.Jw * req.Nw) (req.Jw * req.Rw)) - 1) (ScalarH u.1.root)),
+          req.Jw * req.Nw) (req.Jw * req.Rw)) - 1) (ScalarH u.val.root)),
         IsWeakReduction PW req.φ₀ req.hφ₀ req.nW M req.Jw req.Kw 0 a (a + req.T₀) θ stage tq Ur Urw
           Urk ∧
         tq (M + 1) = aM ∧ (U₀ = fun v => rerootFamily ιw (Ur M) v aM) ∧ U = rerootFamily ιw (Ur M) ∧
@@ -504,7 +505,7 @@ def FullTerminalTail (req : EntryCompositionData) : Prop :=
           (le_max_left _ _) (le_max_right req.Kout _))) req.cr req.cK req.C req.QT f Gw aM tp Pterm
           V ∧
         ∃ Z : ∀ v : CompIn (Gt'.retained M 1 req.RT).comps, ℝ → TorusHk (max req.Kout (max (2 *
-          req.k₀ + 2) (req.NT + 2 * req.pT + req.k₀ + 2))) (ScalarH v.1.root),
+          req.k₀ + 2) (req.NT + 2 * req.pT + req.k₀ + 2))) (ScalarH v.val.root),
           TerminalFamilyClauses (termProvParams D req.Cw req.cr req.tT req.η₀ req.NT req.pT M)
             (fun _ => isoPairedKernel (D.termRW req.σw M) req.nW)
             (fun _ => isoPairedKernel (D.termRNew req.cr req.tT M) req.nT) req.φ₀ req.hφ₀ lawW lawT
@@ -677,7 +678,7 @@ def WeakEntryRequest (req : EntryRequestData) : Prop :=
     ∃ (stage : ℕ → GenStage D ScalarH Dm req.bw j₀) (Gw : GenStage D ScalarH Dm req.bw j₀) (rootM
       rootR : ℕ → ℝ)
       (ι : CompIn (stage M).comps ≃ CompIn Gw.comps) (aM : ℝ)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D P (⟨req.Nw, req.Rw, sX, sZ, req.η₀, M + req.Jw⟩ : WeakMenu) M req.Jw
         (D.termRW req.σw M) 0 stage ∧
@@ -693,14 +694,14 @@ def WeakEntryRequest (req : EntryRequestData) : Prop :=
         ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
           IsWeakSolutionOn (streamVel (D.Φ (M + req.Jw))) (D.κ M) a (a + req.T₀) f θ →
         ∃ (tq : ℕ → ℝ)
-          (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-          (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+          (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+          (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
           (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ → TorusHk (Kw + Dm - 1) (ScalarH
-            u.1.root))
-          (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-          (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-          (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
-          (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + Dm - 1) (ScalarH u.1.root)),
+            u.val.root))
+          (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+          (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+          (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
+          (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + Dm - 1) (ScalarH u.val.root)),
           IsWeakReduction P req.φ₀ req.hφ₀ nW M req.Jw Kw 0 a (a + req.T₀) θ stage tq Ur Urw Urk ∧
           tq (M + 1) = aM ∧ (U₀ = fun v => rerootFamily ι (Ur M) v aM) ∧ U = rerootFamily ι (Ur M) ∧
           IsWeakPaired P req.φ₀ req.hφ₀ law M Kw L nW a req.T₀ req.σw (weakChi req.α req.q req.η₀)
@@ -737,9 +738,9 @@ def ConditionalTerminalPlan (req : EntryRequestData) : Prop :=
       (Ww : ℝ → (CompIn Gw.comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakStage lawW PW req.φ₀ req.hφ₀ M (M + req.Jw) req.Jw (req.Jw * req.Rw) (1 + req.Jw *
         req.Nw) nW kW a req.T₀ req.σw CL Cχ (weakChi req.α req.q req.η₀) Gw aM →
-    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
+    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
         (∀ v : CompIn Gw.comps, TorusHk (max req.Kout (max (2 * req.k₀ + 2) (req.NT + 2 * req.pT +
-          req.k₀ + 2))) (ScalarH v.1.root)))
+          req.k₀ + 2))) (ScalarH v.val.root)))
       (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar req.NT req.pT (1 + req.Jw * req.Nw)
         (req.Jw * req.Rw)) req.bw j₀) (seed : GenStage D ScalarH (succSchedD (termD0bar req.NT
         req.pT (1 + req.Jw * req.Nw) (req.Jw * req.Rw)) req.N req.p (req.H + 1)) req.bw j₀)
@@ -763,11 +764,11 @@ def ConditionalTerminalPlan (req : EntryRequestData) : Prop :=
       tp + D.termH M + 3 * ocTau req.α req.q req.Λ (M - 1) + 4 * ocTauPP req.α req.q req.Λ (M - 1)
         ≤ a + req.T₀ ∧
       ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ)
-        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar req.NT req.pT (1 + req.Jw *
-          req.Nw) (req.Jw * req.Rw)) - 1) (ScalarH u.1.root)),
+          req.Nw) (req.Jw * req.Rw)) - 1) (ScalarH u.val.root)),
         IsWeakPaired PW req.φ₀ req.hφ₀ lawW M Kw Lt nW a req.T₀ req.σw (weakChi req.α req.q req.η₀)
           cK CK f Gw aM U₀ U V Uw Vw Uk Vk →
         IsWeakReadout lawW M req.Jw req.Lw Kw (D.κ M) a req.τ req.T₀ req.s req.Pw cK Cread Cid f θ
@@ -776,7 +777,7 @@ def ConditionalTerminalPlan (req : EntryRequestData) : Prop :=
           req.k₀ + 2))) req.k₀ hk₀w (le_trans (by omega : req.k₀ ≤ 2 * req.k₀ + 2) (le_trans
           (le_max_left _ _) (le_max_right req.Kout _))) cr cK C req.QT f Gw aM tp Pterm V ∧
         ∃ Z : ∀ v : CompIn (Gt'.retained M 1 req.RT).comps, ℝ → TorusHk (max req.Kout (max (2 *
-          req.k₀ + 2) (req.NT + 2 * req.pT + req.k₀ + 2))) (ScalarH v.1.root),
+          req.k₀ + 2) (req.NT + 2 * req.pT + req.k₀ + 2))) (ScalarH v.val.root),
           TerminalFamilyClauses (termProvParams D Cw cr req.tT req.η₀ req.NT req.pT M)
             (fun _ => isoPairedKernel (D.termRW req.σw M) nW)
             (fun _ => isoPairedKernel (D.termRNew cr req.tT M) req.nT) req.φ₀ req.hφ₀ lawW lawT
@@ -814,7 +815,7 @@ def FullTerminalPlan (req : EntryRequestData) : Prop :=
       req.Rw)) req.bw j₀) (Gw : GenStage D ScalarH (termD0bar req.NT req.pT (1 + req.Jw * req.Nw)
       (req.Jw * req.Rw)) req.bw j₀) (lawW : BirthLaw)
       (ιw : CompIn (stage M).comps ≃ CompIn Gw.comps) (aM : ℝ)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D PW (⟨req.Nw, req.Rw, sXT, sZT, req.η₀, M + req.Jw⟩ : WeakMenu) M req.Jw
         (D.termRW req.σw M) 0 stage ∧
@@ -824,9 +825,9 @@ def FullTerminalPlan (req : EntryRequestData) : Prop :=
       IsWeakReadoutChain M req.Jw req.Nw 0 req.η₀ (fun _ => (req.Jw * req.Rw)) stage CcR W ∧
       IsWeakStage lawW PW req.φ₀ req.hφ₀ M (M + req.Jw) req.Jw (req.Jw * req.Rw) (1 + req.Jw *
         req.Nw) nW kW a req.T₀ req.σw CL Cχ (weakChi req.α req.q req.η₀) Gw aM ∧
-    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
+    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
         (∀ v : CompIn Gw.comps, TorusHk (max req.Kout (max (2 * req.k₀ + 2) (req.NT + 2 * req.pT +
-          req.k₀ + 2))) (ScalarH v.1.root)))
+          req.k₀ + 2))) (ScalarH v.val.root)))
       (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar req.NT req.pT (1 + req.Jw * req.Nw)
         (req.Jw * req.Rw)) req.bw j₀)
       (seed : GenStage D ScalarH (succSchedD (termD0bar req.NT req.pT (1 + req.Jw * req.Nw) (req.Jw
@@ -853,16 +854,16 @@ def FullTerminalPlan (req : EntryRequestData) : Prop :=
       ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
         IsWeakSolutionOn (streamVel (D.Φ (M + req.Jw))) (D.κ M) a (a + req.T₀) f θ →
       ∃ (tq : ℕ → ℝ)
-        (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-        (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+        (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+        (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ →
           TorusHk (Kw + (termD0bar req.NT req.pT (1 + req.Jw * req.Nw) (req.Jw * req.Rw)) - 1)
-            (ScalarH u.1.root))
-        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+            (ScalarH u.val.root))
+        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar req.NT req.pT (1 + req.Jw *
-          req.Nw) (req.Jw * req.Rw)) - 1) (ScalarH u.1.root)),
+          req.Nw) (req.Jw * req.Rw)) - 1) (ScalarH u.val.root)),
         IsWeakReduction PW req.φ₀ req.hφ₀ nW M req.Jw Kw 0 a (a + req.T₀) θ stage tq Ur Urw Urk ∧
         tq (M + 1) = aM ∧ (U₀ = fun v => rerootFamily ιw (Ur M) v aM) ∧ U = rerootFamily ιw (Ur M) ∧
         IsWeakPaired PW req.φ₀ req.hφ₀ lawW M Kw Lt nW a req.T₀ req.σw (weakChi req.α req.q req.η₀)
@@ -874,7 +875,7 @@ def FullTerminalPlan (req : EntryRequestData) : Prop :=
           req.k₀ + 2))) req.k₀ hk₀w (le_trans (by omega : req.k₀ ≤ 2 * req.k₀ + 2) (le_trans
           (le_max_left _ _) (le_max_right req.Kout _))) cr cK C req.QT f Gw aM tp Pterm V ∧
         ∃ Z : ∀ v : CompIn (Gt'.retained M 1 req.RT).comps, ℝ → TorusHk (max req.Kout (max (2 *
-          req.k₀ + 2) (req.NT + 2 * req.pT + req.k₀ + 2))) (ScalarH v.1.root),
+          req.k₀ + 2) (req.NT + 2 * req.pT + req.k₀ + 2))) (ScalarH v.val.root),
           TerminalFamilyClauses (termProvParams D Cw cr req.tT req.η₀ req.NT req.pT M)
             (fun _ => isoPairedKernel (D.termRW req.σw M) nW)
             (fun _ => isoPairedKernel (D.termRNew cr req.tT M) req.nT) req.φ₀ req.hφ₀ lawW lawT

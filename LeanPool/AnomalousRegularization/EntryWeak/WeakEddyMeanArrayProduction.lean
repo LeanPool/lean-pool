@@ -266,12 +266,12 @@ structure WeakStageProducedSourceMean
     (word : DerivativeWord2 (d - 1)) (t : ℝ) (Y z : Vec 2), 2 ≤ d →
     G.fam.dimFlux (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1))
       p c v u γ d word t Y z =
-    if IsAdmissibleChain D bw j₀ G.level p.1 (c.1.recenter D Y) then
-      amplitude • ∑ᶠ (slot : ℤ) (_ : Odd slot ∧ IsScheduledIn D G.level slot p.1),
+    if IsAdmissibleChain D bw j₀ G.level p.val (c.val.recenter D Y) then
+      amplitude • ∑ᶠ (slot : ℤ) (_ : Odd slot ∧ IsScheduledIn D G.level slot p.val),
         ocCutoff D.α D.q D.Λ (G.level + 1) slot t • transportedCoeff
-          (fun h => (childTransition D slot t ((c.1.recenter D Y).recenter D h)
+          (fun h => (childTransition D slot t ((c.val.recenter D Y).recenter D h)
             (z + (D.eps G.level)⁻¹ • h))⁻¹) (G.fam.identity v u γ).maxOrder
-          (fun e β => fluxCoeff (flux slot t ((c.1.recenter D Y).appendChild D slot t z)) e β 0)
+          (fun e β => fluxCoeff (flux slot t ((c.val.recenter D Y).appendChild D slot t z)) e β 0)
           (d - 1) word 0
     else 0
 
@@ -829,17 +829,17 @@ theorem toMeanArrayProduction (F : WeakEddyStageMeanFamily (D := D) (bw := bw) (
     (hbw : bw ≤ 1 / 10000)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hweak : D.term < level)
     (Dm sX : ℕ)
-    (hCc : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.1 A →
-      IsLiftSequence (familyLiftData (Dm := Dm) D level p.1 A (D.eps (level - 1))
-        (fun _ _ _ => [])) sX sZ (D.slotStart level p.1 / D.cellScaleSq level)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
-        N 0 (Cc p.1 A))
+    (hCc : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.val A →
+      IsLiftSequence (familyLiftData (Dm := Dm) D level p.val A (D.eps (level - 1))
+        (fun _ _ _ => [])) sX sZ (D.slotStart level p.val / D.cellScaleSq level)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
+        N 0 (Cc p.val A))
     (n : Finset.Icc 2 (N + 1)) :
     Nonempty (IndependentWeakMeanArrayProduction D bw j₀ level minBase cap H n.val
       (D.weakPe level ^ 2) E.budget
       (fun p A d word t => fluxCoeff (weakEddyFlux D level (D.eps (level - 1))
-        (familyLiftData (Dm := Dm) D level p.1 A.1 (D.eps (level - 1)) (fun _ _ _ => []))
-        (Cc p.1 A.1) n.val t) d word 0)) := by
+        (familyLiftData (Dm := Dm) D level p.val A.1 (D.eps (level - 1)) (fun _ _ _ => []))
+        (Cc p.val A.1) n.val t) d word 0)) := by
   have hΛ₁ : 1 ≤ D.Λ := by omega
   have hκ : 0 ≤ D.κ D.term := by
     rw [← weakData_kap_terminal D D.term le_rfl]

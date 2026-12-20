@@ -81,16 +81,16 @@ private def RetainedProductionAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (�
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
         1) - 1) (hr u.1.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
@@ -138,12 +138,14 @@ private def RetainedAnalyticTailStatement : Prop :=
     TorusHk 0 (hr
   v.1.root)) (Ain : ℝ), weightedNorm 1 (GenStage.mass law G) (GenStage.marker law G) f ≤ Ain → ∀
     (Y0 : (v' :
-  CompIn (G'.retained m H J).comps) → TorusHk Naux (hr v'.1.root)) (Y : (v : CompIn (G'.retained m H
+  CompIn (G'.retained m H J).comps) → TorusHk Naux (hr v'.val.root)) (Y : (v : CompIn
+    (G'.retained m H
   J).comps) → ℝ → TorusHk Naux (hr v.1.root)) (Yw : (v : CompIn (G'.retained m H J).comps) → ℝ →
     TorusHk
   (Naux + 1) (hr v.1.root)) (Yk : (v u : CompIn (G'.retained m H J).comps) → (G'.retained m H
     J).fam.Γ v u →
-  ℝ → TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)), IsRetainedTrace G (G'.retained
+  ℝ → TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)),
+    IsRetainedTrace G (G'.retained
     m H J) m
   p tp (Preg f) Y0 → GenStage.IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
     seedK freshK
@@ -166,11 +168,11 @@ private def RetainedAnalyticTailStatement : Prop :=
     GenStage.marker law Gr
   → ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn Gr.comps => hr v.1.root) (Γ :=
     Gr.fam.Γ) (G :=
-  fun _ u _ => hr u.1.root) tp tf (rhoEnh D kI.cr m) (D.κ (m - 1)) Naux (succSchedD D₀ N p (H +
+  fun _ u _ => hr u.val.root) tp tf (rhoEnh D kI.cr m) (D.κ (m - 1)) Naux (succSchedD D₀ N p (H +
     1)), (R.B =
   fun (v u : CompIn Gr.comps) (γ : Gr.fam.Γ v u)
-    (d : ↥(Finset.Icc 2 (succSchedD D₀ N p (H + 1)))) => Gr.physCoeff v u γ d.1) ∧ (R.C = fun (v u
-      : CompIn Gr.comps) (_ : Gr.fam.Γ v u) => ContinuousLinearMap.id ℝ (hr u.1.root)) ∧ R.S =
+    (d : ↥(Finset.Icc 2 (succSchedD D₀ N p (H + 1)))) => Gr.physCoeff v u γ d.val) ∧ (R.C = fun (v u
+      : CompIn Gr.comps) (_ : Gr.fam.Γ v u) => ContinuousLinearMap.id ℝ (hr u.val.root)) ∧ R.S =
   GenStage.sysS P seedK freshK φ₀ hφ₀ Gr ∧ (R.π = fun v => GenStage.mass law Gr v / w v ^ 2) ∧ (R.r
     = fun v u
   γ => (GenStage.kernelOf P seedK freshK Gr v u γ).width) ∧ (R.c = fun j => max (kI.cker j) 0) ∧

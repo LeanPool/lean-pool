@@ -614,7 +614,7 @@ theorem strongEnergy_eq_zero_of_lt {ι : Type*} [Fintype ι] {h : ι → Type*}
 theorem weak_comps_subset_retained {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     [∀ r, NormedSpace ℝ (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} {P : ProvParams}
     {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀} (hact : IsActualSuccessor D P Mn G G')
-    (hroot : ∀ v : CompIn G.comps, v.1.births = []) (m H : ℕ) :
+    (hroot : ∀ v : CompIn G.comps, v.val.births = []) (m H : ℕ) :
     G.comps ⊆ (G'.retained m H Mn.J).comps := by
   intro c hc
   change c ∈ G'.comps.filter (IsRetained m H Mn.J)

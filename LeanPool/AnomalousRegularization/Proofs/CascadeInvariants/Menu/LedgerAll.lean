@@ -55,16 +55,16 @@ theorem ledger_copyDir_menu_case (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax np
       LiftCoeff (Fin ((SuccSource.copyDir t₀ v₀ u₀ γ₀).pathLen + 1)) (fun _ => ℝ))
     {v' u' : CompIn G'.comps} (γ' : G'.fam.Γ v' u')
     (hprov : G'.prov v' u' γ' = (SuccSource.copyDir t₀ v₀ u₀ γ₀).prov G.level)
-    (htgt : (SuccSource.copyDir t₀ v₀ u₀ γ₀).tgtComp G.level = v'.1)
+    (htgt : (SuccSource.copyDir t₀ v₀ u₀ γ₀).tgtComp G.level = v'.val)
     (hflux : ∀ (q : OddSlot) (c : StageCtx D b j₀ G'.level q) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
       G'.fam.flux q c v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level q.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-        then transferAt D G.level q.1 ((SuccSource.copyDir t₀ v₀ u₀ γ₀).lam G.level Mn.η0)
+        if IsAdmissibleChain D b j₀ G'.level q.val (c.val.recenter D (D.eps (G'.level - 1) • X))
+        then transferAt D G.level q.val ((SuccSource.copyDir t₀ v₀ u₀ γ₀).lam G.level Mn.η0)
           (((SuccSource.copyDir t₀ v₀ u₀ γ₀).prov G.level).tags
             P).order
           ((SuccSource.copyDir t₀ v₀ u₀ γ₀).fluxOp ρ s₀ Cc) t
-          (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+          (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0)
     {rH nH : ℕ} (hcr0 : 0 < cr) (hcr1 : cr ≤ 1)
     (hthr : ledgerThr Dm rH nH Mn.p K W Cold Wr Δ cr Cu (fluxMax κc S Kg Kd Dm rH nH)
@@ -75,7 +75,7 @@ theorem ledger_copyDir_menu_case (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax np
   have hDγ : (((SuccSource.copyDir t₀ v₀ u₀ γ₀).prov G.level).tags
       P).order = (G.fam.identity v₀ u₀ γ₀).maxOrder :=
     (Prov.tags_dir_all _ G.level (G.prov v₀ u₀ γ₀)).1.trans (hF.hGT v₀ u₀ γ₀).2.symm
-  have hres1 := compReserve_le_one kI v'.1
+  have hres1 := compReserve_le_one kI v'.val
   have hT := ledgerThr_ge (rH := rH) (nH := nH) (p := Mn.p) (cr := cr)
     (FM := fluxMax κc S Kg Kd Dm rH nH) (KM := covKMax S Kg nH Mn.p) hC.hK0 hC.hW0 hC.hC0 hC.hWr0
     hC.hΔ hF.hCu (q := 1) (u := 1) (f := 1) (dp := 1) (e := 1) zero_le_one zero_le_one
@@ -87,7 +87,7 @@ theorem ledger_copyDir_menu_case (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax np
     hF.hlev
     γ₀ ρ s₀ t₀ Cc γ' _ hflux hDγ (hmax'.trans hDγ.symm) hlen' (Cw := P.C) hsize'
     ((hF.hℓ v₀ u₀ γ₀ hval).trans hF.heps_le)
-    (by rw [← htgt]; exact compReserve_succComp_le kI G.level v₀.1 t₀)
+    (by rw [← htgt]; exact compReserve_succComp_le kI G.level v₀.val t₀)
     hF.hεn (hF.hεpos _) (hF.hεle _) (hF.hεpos _) hF.hτ hF.hκ' hF.hsc.hκ0.le hF.hκκ κc hC.ha3
     hC.hΔ (by linarith) hC.hK0 hC.hW0 hC.hC0 hC.hWr0 hC.hK hC.hW hC.hCold hC.hWr
     (by linarith)
@@ -105,16 +105,16 @@ theorem ledger_copyQuad_menu_case (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax n
       (pathEdgesAt G π ⟨k, hk⟩) (Cc k) sX sZ N₀ R)
     (hR : 2 + Dm + 2 ≤ R) {v' u' : CompIn G'.comps} (γ' : G'.fam.Γ v' u')
     (hprov : G'.prov v' u' γ' = (SuccSource.copyQuad t₀ h π).prov G.level)
-    (htgt : (SuccSource.copyQuad t₀ h π).tgtComp G.level = v'.1)
+    (htgt : (SuccSource.copyQuad t₀ h π).tgtComp G.level = v'.val)
     (hflux : ∀ (q : OddSlot) (c : StageCtx D b j₀ G'.level q) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
       G'.fam.flux q c v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level q.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-        then transferAt D G.level q.1 ((SuccSource.copyQuad t₀ h π).lam G.level Mn.η0)
+        if IsAdmissibleChain D b j₀ G'.level q.val (c.val.recenter D (D.eps (G'.level - 1) • X))
+        then transferAt D G.level q.val ((SuccSource.copyQuad t₀ h π).lam G.level Mn.η0)
           (((SuccSource.copyQuad t₀ h π).prov G.level).tags
             P).order
           ((SuccSource.copyQuad t₀ h π).fluxOp ρ s₀ Cc) t
-          (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+          (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0)
     {rH nH : ℕ} (hh : h ≤ rH) (hN₀ : N₀ ≤ nH) (h2 : 2 ≤ nH)
     (hLst : UEnv.liftWt Dm rH nH ≤ kI.Lstar) (hcr0 : 0 < cr) (hcr1 : cr ≤ 1)
@@ -129,25 +129,25 @@ theorem ledger_copyQuad_menu_case (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax n
   have hflux2 : ∀ (q : OddSlot) (c : StageCtx D b j₀ G'.level q) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
       G'.fam.flux q c v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level q.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-        then transferAt D G.level q.1 1 2
+        if IsAdmissibleChain D b j₀ G'.level q.val (c.val.recenter D (D.eps (G'.level - 1) • X))
+        then transferAt D G.level q.val 1 2
           ((SuccSource.copyQuad t₀ h π).fluxOp ((Mn.lenFactor * liftLength D G.level)) s₀ Cc) t
-          (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+          (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0 := by
     intro q c d I t X z hd
     have h := hflux q c d I t X z hd
     rw [ho] at h
     exact h
-  have hres1 := compReserve_le_one kI v'.1
-  have hresT : compReserve kI v'.1 ≤ compReserve kI π.tgt := by
+  have hres1 := compReserve_le_one kI v'.val
+  have hresT : compReserve kI v'.val ≤ compReserve kI π.tgt := by
     rw [← htgt]
     exact compReserve_succComp_le kI G.level π.tgt t₀
-  have hFle := fluxXc_oldCtx_le_fluxMax hF.hcert.oldCert κc Δ (compReserve kI v'.1) S Kg Kd hh h2
+  have hFle := fluxXc_oldCtx_le_fluxMax hF.hcert.oldCert κc Δ (compReserve kI v'.val) S Kg Kd hh h2
   have hT := ledgerThr_ge (rH := rH) (nH := nH) (p := Mn.p) (cr := cr)
     (FM := fluxMax κc S Kg Kd Dm rH nH) (KM := covKMax S Kg nH Mn.p) hC.hK0 hC.hW0 hC.hC0 hC.hWr0
     hC.hΔ hF.hCu (q := 1) (u := 1)
-    (f := ((UEnv.fluxXc (oldCtx hF.hcert.oldCert κc Δ (compReserve kI v'.1) S Kg Kd) Dm
-      (liftB (oldCtx hF.hcert.oldCert κc Δ (compReserve kI v'.1) S Kg Kd) Dm) h 2 : ℝ≥0) : ℝ))
+    (f := ((UEnv.fluxXc (oldCtx hF.hcert.oldCert κc Δ (compReserve kI v'.val) S Kg Kd) Dm
+      (liftB (oldCtx hF.hcert.oldCert κc Δ (compReserve kI v'.val) S Kg Kd) Dm) h 2 : ℝ≥0) : ℝ))
     (dp := (Dm : ℝ) ^ h) (e := 1) zero_le_one zero_le_one (NNReal.coe_nonneg _)
     (pow_nonneg (Nat.cast_nonneg _) _) zero_le_one (one_le_crInv_pow hcr0 hcr1 Dm)
     (by rw [mul_one]; exact one_le_pow₀ hF.hCu) (coe_le_KF (hFle.trans le_self_add))
@@ -181,16 +181,16 @@ theorem ledger_letterMean_menu_case (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax
     (hn : 3 ≤ n) (hnD : n ≤ Dm) (hR : n + Dm + 2 ≤ R) {v' u' : CompIn G'.comps}
     (γ' : G'.fam.Γ v' u')
     (hprov : G'.prov v' u' γ' = (SuccSource.letterMean t₀ n h π).prov G.level)
-    (htgt : (SuccSource.letterMean t₀ n h π).tgtComp G.level = v'.1)
+    (htgt : (SuccSource.letterMean t₀ n h π).tgtComp G.level = v'.val)
     (hflux : ∀ (q : OddSlot) (c : StageCtx D b j₀ G'.level q) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
       G'.fam.flux q c v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level q.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-        then transferAt D G.level q.1 ((SuccSource.letterMean t₀ n h π).lam G.level Mn.η0)
+        if IsAdmissibleChain D b j₀ G'.level q.val (c.val.recenter D (D.eps (G'.level - 1) • X))
+        then transferAt D G.level q.val ((SuccSource.letterMean t₀ n h π).lam G.level Mn.η0)
           (((SuccSource.letterMean t₀ n h π).prov G.level).tags
             P).order
           ((SuccSource.letterMean t₀ n h π).fluxOp ρ s₀ Cc) t
-          (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+          (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0)
     {rH nH : ℕ} (hh : h ≤ rH) (hN₀ : N₀ ≤ nH) (hnH : n ≤ nH)
     (hLst : UEnv.liftWt Dm rH nH ≤ kI.Lstar) (hcr0 : 0 < cr) (hcr1 : cr ≤ 1)
@@ -206,7 +206,7 @@ theorem ledger_letterMean_menu_case (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax
     (Prov.tags_letter _ G.level (.mean n h) π.provList).1
   have hlam : (SuccSource.letterMean t₀ n h π).lam G.level Mn.η0 = D.eps (G.level - 1) ^ (-Mn.η0) :=
     rfl
-  have hμ : compReserve kI v'.1 + 1 / ((kI.Hprod : ℝ) + 1) = compReserve kI π.tgt := by
+  have hμ : compReserve kI v'.val + 1 / ((kI.Hprod : ℝ) + 1) = compReserve kI π.tgt := by
     rw [← htgt]
     exact compReserve_succComp_append kI G.level π.tgt t₀ (.mean n h)
   have hμ1 := compReserve_le_one kI π.tgt
@@ -273,16 +273,16 @@ theorem ledger_letterCov_menu_case (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax 
     (hn : 2 ≤ n) (hR : n + Dm + 2 ≤ R) (haR : 2 * a + Dm + 2 ≤ R) {v' u' : CompIn G'.comps}
     (γ' : G'.fam.Γ v' u')
     (hprov : G'.prov v' u' γ' = (SuccSource.letterCov t₀ n h a a' π).prov G.level)
-    (htgt : (SuccSource.letterCov t₀ n h a a' π).tgtComp G.level = v'.1)
+    (htgt : (SuccSource.letterCov t₀ n h a a' π).tgtComp G.level = v'.val)
     (hflux : ∀ (q : OddSlot) (c : StageCtx D b j₀ G'.level q) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
       G'.fam.flux q c v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level q.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-        then transferAt D G.level q.1 ((SuccSource.letterCov t₀ n h a a' π).lam G.level Mn.η0)
+        if IsAdmissibleChain D b j₀ G'.level q.val (c.val.recenter D (D.eps (G'.level - 1) • X))
+        then transferAt D G.level q.val ((SuccSource.letterCov t₀ n h a a' π).lam G.level Mn.η0)
           (((SuccSource.letterCov t₀ n h a a' π).prov G.level).tags
             P).order
           ((SuccSource.letterCov t₀ n h a a' π).fluxOp ρ s₀ Cc) t
-          (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+          (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0)
     {rH nH : ℕ} (hh : h ≤ rH) (hN₀ : N₀ ≤ nH) (hnH : n ≤ nH) (ha : a ≤ Mn.p) (ha' : a' ≤ Mn.p)
     (haa : 1 ≤ a + a') (horder : n + 2 * (a + a') ≤ Dm)
@@ -300,7 +300,7 @@ theorem ledger_letterCov_menu_case (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax 
     (Prov.tags_letter _ G.level (.covariance n h a a') π.provList).1
   have hlam : (SuccSource.letterCov t₀ n h a a' π).lam G.level Mn.η0 =
       D.eps (G.level - 1) ^ (-Mn.η0) := rfl
-  have hμ : compReserve kI v'.1 + 1 / ((kI.Hprod : ℝ) + 1) = compReserve kI π.tgt := by
+  have hμ : compReserve kI v'.val + 1 / ((kI.Hprod : ℝ) + 1) = compReserve kI π.tgt := by
     rw [← htgt]
     exact compReserve_succComp_append kI G.level π.tgt t₀ (.covariance n h a a')
   have hμ1 := compReserve_le_one kI π.tgt

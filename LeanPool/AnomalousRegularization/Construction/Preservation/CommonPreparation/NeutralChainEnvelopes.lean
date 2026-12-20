@@ -55,14 +55,14 @@ abbrev PreparationEnergyPath (H V : Type*) [TopologicalSpace H]
 /-- Clamp a whole-window time to the post-buffer window. -/
 def preparationPostTime {a b c : ℝ} (hcb : c ≤ b) :
     C(Set.Icc a b, Set.Icc c b) :=
-  ⟨fun t => Set.projIcc c b hcb t, continuous_projIcc.comp continuous_subtype_val⟩
+  ⟨fun t => Set.projIcc c b hcb t, continuous_projIcc.comp continuous_subtypeVal⟩
 
 /-- Stop a whole-window path at the buffer endpoint. -/
 def preparationStopTime {a b c : ℝ} (hac : a ≤ c) :
     C(Set.Icc a b, Set.Icc a b) :=
   ⟨fun t => ⟨min (t : ℝ) c,
     ⟨le_min t.property.1 hac, (min_le_left _ _).trans t.property.2⟩⟩,
-    Continuous.subtype_mk (continuous_subtype_val.min continuous_const) _⟩
+    Continuous.subtype_mk (continuous_subtypeVal.min continuous_const) _⟩
 
 /-- A stopped native path is a linear function of the original path. -/
 def preparationStoppedPath {a b c : ℝ} (hac : a ≤ c) :
@@ -286,10 +286,10 @@ theorem preparation_buffered_maps_eq {a b c : ℝ} (hac : a ≤ c) (hcb : c ≤ 
   · apply ContinuousMap.ext
     intro t
     rcases le_total (t : ℝ) c with ht | ht
-    · rw [Prod.fst_add, ContinuousMap.add_apply,
+    · rw [Prod.fst_add, add_apply,
         preparation_buffered_initial_before hac hcb M.full M.homogeneous f t ht,
         preparation_buffered_kernel_before hcb M.source (M.full f) t ht, add_zero]
-    · rw [Prod.fst_add, ContinuousMap.add_apply,
+    · rw [Prod.fst_add, add_apply,
         preparation_buffered_initial_after hac hcb M.full M.homogeneous h₀ f t ht,
         preparation_buffered_kernel_after hcb M.source hk (M.full f) t ht]
       exact hpost t ht
@@ -590,18 +590,18 @@ variable {κ : Type*} {h : κ → Type*} [∀ i, NormedAddCommGroup (h i)]
 /-- The unweighted Schur entry: `schurMatrix` without its mass factor. -/
 def DescEntry (ν ρ : ℝ) (K : κ → ℕ) (D : ℕ) (a b : ℝ)
     (A : ∀ (i i' : κ) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))) (i i' : κ) : ℝ :=
   ∑ d : admissibleOrders K D i i',
-    ((coefficientSeminorm ρ (K i) a b (A i i' d)).toReal / (ν * ρ ^ (d.1 - 2))) *
-      (((K i + d.1 - 2).factorial : ℝ) / ((K i).factorial : ℝ))
+    ((coefficientSeminorm ρ (K i) a b (A i i' d)).toReal / (ν * ρ ^ (d.val - 2))) *
+      (((K i + d.val - 2).factorial : ℝ) / ((K i).factorial : ℝ))
 
 /-- The copy-rank masses. -/
 def DescMass (M : ℝ) (r : κ → ℕ) (i : κ) : ℝ := M ^ r i
 
 variable {ν ρ : ℝ} {K : κ → ℕ} {D : ℕ} {a b : ℝ}
   {A : ∀ (i i' : κ) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h i))}
 
 theorem schurMatrix_eq (π : κ → ℝ) (i i' : κ) :
@@ -943,7 +943,7 @@ def PreparationJointConstantsMonoStatement : Prop :=
   ∀ (Θ E Pacc ρm C CP ν tS tp ρs ρold : ℝ), 0 ≤ Θ → 0 ≤ E →
   ∀ (b : ℝ → Vec 2 → Vec 2)
     (Ac : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (Pd : ∀ v, TorusHk 0 (h v) →ₗ[ℝ] TorusHk (max Mout (K v)) (h v))
     (Pg : ℕ → ∀ v u, TorusHk 0 (h u) →ₗ[ℝ] TorusHk (max Mout (K v)) (h v)),

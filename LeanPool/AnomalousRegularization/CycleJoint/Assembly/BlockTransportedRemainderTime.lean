@@ -130,7 +130,7 @@ theorem memLp_orderedDerivative_of_weightedJetNorm_ne_top (π : ι → ℝ) (hπ
     (x : ι) (a : JetIndex2 M) : MemLp (orderedDerivative a.2 (g x)) 2 volume := by
   have hcont : Continuous (orderedDerivative a.2 (g x)) :=
     CycleWords.Assembly.orderedDerivative_continuous a.2 (hg x a.1)
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
   set E := eLpNorm (fun z => (1 + s ^ 2 * (z 0 ^ 2 + z 1 ^ 2)) ^ (p / 2) *
     Real.sqrt (∑ w : DerivativeWord2 a.1.val, ‖orderedDerivative w (g x) z‖ ^ 2)) 2 volume with hE
   have hEfin : E ≠ ⊤ := by
@@ -1090,7 +1090,7 @@ theorem blockTransportedTimeRemainder_jet_bound
       simp only [blockTransportedTimeCoefficient, ite_eq_right ht]
     have htz : taylorSlow 0 Ks (fun _ : Vec 2 => (0 : ℝ)) 0 = fun _ => 0 := by
       funext x
-      simp only [taylorSlow, iteratedFDeriv_fun_zero, Pi.zero_apply, zero_apply, mul_zero,
+      simp only [taylorSlow, iteratedFDeriv_fun_zero, zero_apply, mul_zero,
         Finset.sum_const_zero]
     have he : blockTransportedTimeRemainder Ks F hφ p c v u γ
         s σ e E₀ timeScale a b yc r I k τ = fun _ => 0 := by
@@ -1100,7 +1100,7 @@ theorem blockTransportedTimeRemainder_jet_bound
       simp only [sub_zero]
     rw [he]
     intro j _ z
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, mul_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero, mul_zero]
     exact mul_nonneg (blockTransportedTaylorJetPrice_nonneg data Ks N M Jchart Cchart ζ hζ.le v u γ
       r)
       (pow_nonneg (zero_le_one.trans (polynomialMomentRoot_one_le ϖ z)) _)
@@ -1124,7 +1124,7 @@ theorem blockTransportedTimeRemainder_zero_at_or_above
     · rfl
   have hz : taylorSlow 0 Ks (fun _ : Vec 2 => (0 : ℝ)) 0 = fun _ => 0 := by
     funext x
-    simp only [taylorSlow, iteratedFDeriv_fun_zero, Pi.zero_apply, zero_apply, mul_zero,
+    simp only [taylorSlow, iteratedFDeriv_fun_zero, zero_apply, mul_zero,
       Finset.sum_const_zero]
   unfold blockTransportedTimeRemainder
   dsimp only

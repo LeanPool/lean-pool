@@ -102,7 +102,7 @@ def chartTransitionCongr {p q p' q' : ChartPiece} (hp : p' = p) (hq : q' = q)
 /-- A context of one level as a context of an equal level (the same chain). -/
 def stageCtxCast {D : OCData} {b : ℝ} {j₀ i i' : ℕ} (hi : i = i') {p : OddSlot}
     (c : StageCtx D b j₀ i p) : StageCtx D b j₀ i' p :=
-  ⟨c.1, hi ▸ c.2⟩
+  ⟨c.val, hi ▸ c.property⟩
 
 variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
   {D : OCData} {D₁ D₂ : ℕ} {b : ℝ} {j₀ : ℕ}
@@ -120,7 +120,7 @@ theorem encoded_flux_eq (G₁ : GenStage D hr D₁ b j₀) (G₂ : GenStage D hr
     (hlev : G₂.level = G₁.level) (ι : CompIn G₁.comps ≃ CompIn G₂.comps)
     (e : ∀ v u, G₁.fam.Γ v u ≃ G₂.fam.Γ (ι v) (ι u))
     (hflux : ∀ v u (γ : G₁.fam.Γ v u) (p : OddSlot) (c : StageCtx D b j₀ G₂.level p)
-      (c' : StageCtx D b j₀ G₁.level p), c.1 = c'.1 → ∀ (d : ℕ) (I : DerivativeWord2 (d - 1))
+      (c' : StageCtx D b j₀ G₁.level p), c.val = c'.val → ∀ (d : ℕ) (I : DerivativeWord2 (d - 1))
       (t : ℝ) (X z : Vec 2), G₂.fam.flux p c (ι v) (ι u) (e v u γ) d I t X z =
         G₁.fam.flux p c' v u γ d I t X z)
     (v u : CompIn G₁.comps) (γ : G₁.fam.Γ v u) (p : OddSlot) (c : StageCtx D b j₀ G₂.level p)
@@ -137,7 +137,7 @@ theorem quietMatchingOn_encoded (G₁ : GenStage D hr D₁ b j₀) (G₂ : GenSt
     (hmax : ∀ v u (γ : G₁.fam.Γ v u),
       (G₂.fam.identity (ι v) (ι u) (e v u γ)).maxOrder = (G₁.fam.identity v u γ).maxOrder)
     (hflux : ∀ v u (γ : G₁.fam.Γ v u) (p : OddSlot) (c : StageCtx D b j₀ G₂.level p)
-      (c' : StageCtx D b j₀ G₁.level p), c.1 = c'.1 → ∀ (d : ℕ) (I : DerivativeWord2 (d - 1))
+      (c' : StageCtx D b j₀ G₁.level p), c.val = c'.val → ∀ (d : ℕ) (I : DerivativeWord2 (d - 1))
       (t : ℝ) (X z : Vec 2), G₂.fam.flux p c (ι v) (ι u) (e v u γ) d I t X z =
         G₁.fam.flux p c' v u γ d I t X z)
     (S W : Set ℝ) (h : QuietMatchingOn G₁ S W) : QuietMatchingOn G₂ S W := by
@@ -312,7 +312,7 @@ theorem stageHistoryInvariant_encoded (G₁ : GenStage D hr D₁ b j₀) (G₂ :
     (hlev : G₂.level = G₁.level) (ι : CompIn G₁.comps ≃ CompIn G₂.comps)
     (e : ∀ v u, G₁.fam.Γ v u ≃ G₂.fam.Γ (ι v) (ι u))
     (hflux : ∀ v u (γ : G₁.fam.Γ v u) (p : OddSlot) (c : StageCtx D b j₀ G₂.level p)
-      (c' : StageCtx D b j₀ G₁.level p), c.1 = c'.1 → ∀ (d : ℕ) (I : DerivativeWord2 (d - 1))
+      (c' : StageCtx D b j₀ G₁.level p), c.val = c'.val → ∀ (d : ℕ) (I : DerivativeWord2 (d - 1))
       (t : ℝ) (X z : Vec 2), G₂.fam.flux p c (ι v) (ι u) (e v u γ) d I t X z =
         G₁.fam.flux p c' v u γ d I t X z)
     {Mtop : ℕ} (h : StageHistoryInvariant G₁ Mtop) : StageHistoryInvariant G₂ Mtop := by
@@ -322,7 +322,7 @@ theorem stageHistoryInvariant_encoded (G₁ : GenStage D hr D₁ b j₀) (G₂ :
   obtain ⟨γ, rfl⟩ := (e v u).surjective γ₂
   obtain ⟨A, hA⟩ := ch
   obtain ⟨A', hA'⟩ := ch'
-  change SameHistoryGeometry D Mtop G₂.level p.1 A A' at hs
+  change SameHistoryGeometry D Mtop G₂.level p.val A A' at hs
   rw [hlev] at hs ht
   simp only [encoded_flux_eq G₁ G₂ hlev ι e hflux]
   exact h p (stageCtxCast hlev ⟨A, hA⟩) (stageCtxCast hlev ⟨A', hA'⟩) hs t ht v u γ d I z

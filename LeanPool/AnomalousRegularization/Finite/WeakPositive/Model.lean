@@ -31,8 +31,8 @@ private theorem weak_liftedFiber_fixed_cap_price (F : ChartedFamily ι h D P Ctx
     (cap : ℕ) (hcap : ∀ v u (δ : F.Γ v u), (F.identity v u δ).maxOrder ≤ cap)
     (p : P) (ctx : Ctx p) (v u : ι) (d : Finset.Icc 2 D)
     (S : Set ℝ) (clock lam A : ℝ) (hA : 0 ≤ A) (r q : ℕ)
-    (hjet : ∀ δ : F.Γ v u, d.1 ≤ (F.identity v u δ).maxOrder → ∀ I,
-      jetSup S r q (fun t X z => F.flux p ctx v u δ d.1 I (clock * t) (lam • X) z) ≤
+    (hjet : ∀ δ : F.Γ v u, d.val ≤ (F.identity v u δ).maxOrder → ∀ I,
+      jetSup S r q (fun t X z => F.flux p ctx v u δ d.val I (clock * t) (lam • X) z) ≤
         ENNReal.ofReal (A * (F.identity v u δ).record.size)) :
     (((liftEdges clock lam (F.fiber p ctx)) v u d).map fun γ =>
       ENNReal.ofReal ‖γ.map‖ * ∑ I, jetSup S r q (γ.coeff I)).sum ≤
@@ -58,9 +58,9 @@ private theorem weak_liftedFiber_fixed_cap_price (F : ChartedFamily ι h D P Ctx
     dsimp only [Function.comp_def, price]
     calc
       _ ≤ ENNReal.ofReal ‖(F.identity v u δ).map‖ *
-          ∑ _I : DerivativeWord2 (d.1 - 1), ENNReal.ofReal (A * (F.identity v u δ).record.size) :=
+          ∑ _I : DerivativeWord2 (d.val - 1), ENNReal.ofReal (A * (F.identity v u δ).record.size) :=
         mul_le_mul_right (Finset.sum_le_sum (fun I _ => hjet δ hd I)) _
-      _ = ENNReal.ofReal (2 ^ (d.1 - 1) * A *
+      _ = ENNReal.ofReal (2 ^ (d.val - 1) * A *
           (‖(F.identity v u δ).map‖ * (F.identity v u δ).record.size)) := by
         rw [← ENNReal.ofReal_sum_of_nonneg (fun _ _ =>
           mul_nonneg hA (F.identity v u δ).record.size_nonneg)]
@@ -72,7 +72,7 @@ private theorem weak_liftedFiber_fixed_cap_price (F : ChartedFamily ι h D P Ctx
         ring
       _ ≤ _ := by
         apply ENNReal.ofReal_le_ofReal
-        have hdegree : d.1 - 1 ≤ cap := (Nat.sub_le d.1 1).trans (hd.trans (hcap v u δ))
+        have hdegree : d.val - 1 ≤ cap := (Nat.sub_le d.val 1).trans (hd.trans (hcap v u δ))
         have hp := pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) hdegree
         exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hp hA)
           (mul_nonneg (norm_nonneg _) (F.identity v u δ).record.size_nonneg)
@@ -205,7 +205,7 @@ open scoped Classical in
 def weakPositiveNativeData {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ}
     (i : ℕ) (G : GenStage D ScalarH Dm bw j₀) (slot : OddSlot)
     (ρ : ℝ := D.eps (i - 1)) :=
-  familyLiftData D i slot.1 (nativeChain i slot.1) ρ
+  familyLiftData D i slot.val (nativeChain i slot.val) ρ
     (G.fam.fiber slot (G.actual slot))
 
 open scoped Classical in
@@ -244,23 +244,23 @@ structure WeakPositiveSlot {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ}
     ((∀ v u d, Q.edge v u d = []) ∧
       ∀ v u d, (weakPositiveNativeData i G slot ρ).edge v u d = []) ∨
     ∃ hcap : cap ≤ Dm,
-      (∀ v u (d : Finset.Icc 2 Dm), cap < d.1 →
+      (∀ v u (d : Finset.Icc 2 Dm), cap < d.val →
         (weakPositiveNativeData i G slot ρ).edge v u d = []) ∧
-      ∀ t ∈ Set.Icc (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1),
+      ∀ t ∈ Set.Icc (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val),
         EntryWeakProofs.SlowOpenEdgeEq Set.univ t
           (EntryWeakProofs.restrictConstituentEdges cap hcap
             (weakPositiveNativeData i G slot ρ).edge) Q.edge
   source_eq : ∀ (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
     (a₀ : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root) (hh n : ℕ) (_hn : n ≤ N)
-    (t : ℝ), t ∈ Set.Icc (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) → ∀ X z,
+    (t : ℝ), t ∈ Set.Icc (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) → ∀ X z,
       liftCellSource Q Cc a₀ hh n t X z =
         liftCellSource (weakPositiveNativeData i G slot ρ) Cc a₀ hh n t X z
-  setting : IsLiftSetting Q π (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1)
+  setting : IsLiftSetting Q π (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val)
     (D.eps i) (D.kap i) (D.kap (i - 1)) ρ
     (D.eps (i - 1)) (D.eps i / Real.sqrt (D.kap i))
     (ocDStar D.q D.Λ i (D.kap i) (D.kap (i - 1)))
     (ocDStar D.q D.Λ i (D.kap i) (D.kap (i - 1)) / ρ) (ρ / D.eps (i - 1))
-    (pulseParallel slot.1) (pulseShearProfile D.α D.q D.Λ i D.ζ (D.kap i) slot.1)
+    (pulseParallel slot.val) (pulseShearProfile D.α D.q D.Λ i D.ζ (D.kap i) slot.val)
     H N P.slowOrder P.fastOrder P.fastOrder
     (P.slowOrder + 4 * (H + 1) * (N + cap) ^ 2)
     (max P.fastOrder (P.fastOrder + 2) + H * cap + 2 * N + 2 * cap)
@@ -269,10 +269,10 @@ structure WeakPositiveSlot {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ}
   coeff : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)
   sequence : IsLiftSequence Q (P.slowOrder + cap + 2)
     (max (P.fastOrder + 1) (P.fastOrder + 2))
-    (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) N H coeff
+    (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) N H coeff
 
   /-- Native fast independence passes to the slot lift on every subset of its original window. -/
-  edge_fast : ∀ S ⊆ Set.Icc (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1),
+  edge_fast : ∀ S ⊆ Set.Icc (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val),
     (∀ v u d, ∀ γ ∈ (weakPositiveNativeData i G slot ρ).edge v u d, ∀ α,
       IsFastIndependentOn S (γ.coeff α)) →
     ∀ v u d, ∀ γ ∈ Q.edge v u d, ∀ α, IsFastIndependentOn S (γ.coeff α)
@@ -280,7 +280,7 @@ structure WeakPositiveSlot {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ}
   /-- Literal ambient-cap recurrence, returned with the effective sequence by the shared lift. -/
   ambient : IsLiftSequence (weakPositiveNativeData i G slot ρ) (P.slowOrder + cap + 2)
     (max (P.fastOrder + 1) (P.fastOrder + 2))
-    (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) N H coeff
+    (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) N H coeff
 
 open scoped Classical in
 /-- Component coupling matrix used for the given layer of the positive lift. -/
@@ -311,11 +311,11 @@ structure PositivePhysicalGeometry {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : �
   band : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ
   plateau : D.term ≤ i
   torus : IsTorusCompatible G.fam G.actual (D.eps (i - 1))
-  forward : ∀ (t : ℝ) (slot : OddSlot), ocCutoff D.α D.q D.Λ i slot.1 t ≠ 0 →
-    ChartTransport.JetBound (fun x => D.flowOf (i - 1) t x (D.slotAnchor i slot.1))
+  forward : ∀ (t : ℝ) (slot : OddSlot), ocCutoff D.α D.q D.Λ i slot.val t ≠ 0 →
+    ChartTransport.JetBound (fun x => D.flowOf (i - 1) t x (D.slotAnchor i slot.val))
       (U + N) chartC ρ
-  backward : ∀ (t : ℝ) (slot : OddSlot), ocCutoff D.α D.q D.Λ i slot.1 t ≠ 0 →
-    ChartTransport.JetBound (fun x => D.flowOf (i - 1) (D.slotAnchor i slot.1) x t)
+  backward : ∀ (t : ℝ) (slot : OddSlot), ocCutoff D.α D.q D.Λ i slot.val t ≠ 0 →
+    ChartTransport.JetBound (fun x => D.flowOf (i - 1) (D.slotAnchor i slot.val) x t)
       (U + N) chartC ρ
 
 open scoped Classical in
@@ -333,8 +333,8 @@ def WeakPositiveGraded {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ} {N H U : 
     {π : CompIn G.comps → ℝ} {slot : OddSlot} {ρ : ℝ}
     (A : WeakPositiveSlot P i G π slot ρ) : Prop :=
   ∀ hh, hh ≤ H → ∀ n, n ≤ N →
-    AmbientLiftCoefficientData (pulseParallel slot.1) (weakSlotLeft D i slot.1)
-      (weakSlotRight D i slot.1) A.setting.window (ρ / D.eps (i - 1)) n U U (A.coeff hh n)
+    AmbientLiftCoefficientData (pulseParallel slot.val) (weakSlotLeft D i slot.val)
+      (weakSlotRight D i slot.val) A.setting.window (ρ / D.eps (i - 1)) n U U (A.coeff hh n)
       (weakPositiveMatrix A hh)
 
 open scoped Classical in
@@ -346,10 +346,10 @@ def WeakPositiveIdentified {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ} {N H 
     (A : WeakPositiveSlot P i G π slot ρ)
     (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)) : Prop :=
   (∀ hh, hh ≤ H → ∀ n m (a : DerivativeWord2 m) t,
-    t ∈ Set.Icc (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) → ∀ X z v u,
+    t ∈ Set.Icc (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) → ∀ X z v u,
       Cc hh n m a t X z v u = A.coeff hh n m a t X z v u) ∧
   (∀ hh, hh ≤ H → ∀ n, 1 ≤ n → n ≤ N → ∀ a : DerivativeWord2 0, ∀ t,
-    t ∈ Set.Icc (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) → ∀ X z v u,
+    t ∈ Set.Icc (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) → ∀ X z v u,
       A.coeff hh n 0 a t X z v u = 0)
 
 end AVRegularity.Finite.WeakLift

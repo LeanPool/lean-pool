@@ -342,9 +342,9 @@ theorem cycle_comparison_actual_means (N D H Kt : ℕ) (hD : 2 ≤ D) (Cχ : ℕ
             (∀ v, Lb k 0 n d α s X k₀ v v = Ls k n d α s X k₀ • ContinuousLinearMap.id ℝ (h v)) ∧
             (∀ v u, v ≠ u → Lb k 0 n d α s X k₀ v u = 0)) →
       ∃ (AD : ∀ d : Finset.Icc 2 (N + D), ℝ → Vec 2 →
-            PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+            PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
         (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (N + D)), ℝ → Vec 2 →
-            (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+            (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
               (PiLp 2 (fun _ : Fin 2 => h v))),
         -- (1) the Eulerian presentation of the glued mean of every grade
         (∀ r, r ≤ H → IsMeanPresentation (Set.Icc T₀ T₁) (N + D) r AD CE Jm
@@ -380,7 +380,7 @@ theorem cycle_comparison_actual_means (N D H Kt : ℕ) (hD : 2 ≤ D) (Cχ : ℕ
           ∀ (d : Finset.Icc 2 (N + D)) (j : ℕ), j ≤ Kt → ∀ t ∈ Set.Icc T₀ T₁, ∀ x,
             ‖coefficientDerivativeArray (CE r v u d t) j x‖ ≤
               C * M * (∑ k ∈ kset, |ϖ k t|) *
-                ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1)) :=
+                ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val)) :=
   CycleComparison.ActualMeans.actual_means N D H Kt hD Cχ
 
 end AVRegularity.Providers
@@ -411,9 +411,9 @@ theorem cycle_coarse_defect (D H p J k : ℕ) :
         (t₀ t₁ ρ B a lam : ℝ) (b : ℝ → Vec 2 → Vec 2) (L N : ℕ)
         (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
         (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
         (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-          (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+          (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
             (PiLp 2 (fun _ : Fin 2 => h v)))
         (π : ι → ℝ) (Aedge : Matrix ι ι ℝ),
         IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ →
@@ -568,9 +568,9 @@ theorem cycle_coarse_exists (D H p J k : ℕ) :
         (t₀ t₁ ρ B a lam : ℝ) (b : ℝ → Vec 2 → Vec 2) (L N : ℕ)
         (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
         (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
         (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-          (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+          (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
             (PiLp 2 (fun _ : Fin 2 => h v)))
         (π : ι → ℝ) (Aedge : Matrix ι ι ℝ),
         IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ →
@@ -604,9 +604,9 @@ theorem cycle_coarse_word_energy (D H p J k : ℕ) :
         (t₀ t₁ ρ B a lam : ℝ) (b : ℝ → Vec 2 → Vec 2) (L N : ℕ)
         (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
         (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
         (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-          (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+          (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
             (PiLp 2 (fun _ : Fin 2 => h v)))
         (π : ι → ℝ) (Aedge : Matrix ι ι ℝ),
         IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ →
@@ -619,7 +619,7 @@ theorem cycle_coarse_word_energy (D H p J k : ℕ) :
           ∀ q₀ q₁ : ℝ,
             q₀ = C * (a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
             + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-                (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal) →
+                (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal) →
             q₁ = C * (∑ r ∈ Finset.Icc 1 H, (Cstar * Θ) ^ r) →
             ∀ i, i ≤ J → ∀ j, j ≤ H →
               strongEnergy ρ B π t₀ t₁ (U i j) (Uw i j)
@@ -656,9 +656,9 @@ theorem cycle_coarse_defect_bound (D H p J k : ℕ) :
         (t₀ t₁ ρ B a lam : ℝ) (b : ℝ → Vec 2 → Vec 2) (L N : ℕ)
         (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
         (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
         (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-          (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+          (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
             (PiLp 2 (fun _ : Fin 2 => h v)))
         (π : ι → ℝ) (Aedge : Matrix ι ι ℝ),
         IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ →
@@ -674,7 +674,7 @@ theorem cycle_coarse_defect_bound (D H p J k : ℕ) :
             ∀ q₀ q₁ : ℝ,
               q₀ = C * (a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
             + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-                (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal) →
+                (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal) →
               q₁ = C * (∑ r ∈ Finset.Icc 1 H, (Cstar * Θ) ^ r) →
               ∀ Sig ω k₀ : ℝ,
                 Sig = ∑ i ∈ Finset.range (J + 1), ∑ j ∈ Finset.range (H + 1),

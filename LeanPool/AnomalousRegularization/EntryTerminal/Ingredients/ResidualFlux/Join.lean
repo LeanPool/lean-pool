@@ -381,8 +381,8 @@ theorem weak_components_subset_terminal (c : TermResCtx A Kout sXT sZT Kw Lt nW 
 /-- The zero extension of the truncated readout. -/
 def filtV (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP
     cHP Cw Ce cker j₀ M) {K : ℕ} (hle : K ≤ A.Khat Kout) (j : CompIn c.Gt'.comps) (t : ℝ) :
-    TorusHk K (ScalarH j.1.root) :=
-  if h : j.1 ∈ c.Gw.comps then truncateTorusHk hle (eZr c ⟨j.1, h⟩ t) else 0
+    TorusHk K (ScalarH j.val.root) :=
+  if h : j.val ∈ c.Gw.comps then truncateTorusHk hle (eZr c ⟨j.val, h⟩ t) else 0
 
 /-- The classical representative of the zero extension. -/
 theorem filtV_rep (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW
@@ -391,10 +391,10 @@ theorem filtV_rep (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL 
     (ht : t ∈ Set.Icc c.tp (c.a + A.T₀)) :
     IsClassicalRep (filtV c hle j t) (extAZ c.Gw c.Gt' x.aZ j t) K := by
   unfold filtV extAZ
-  by_cases h : j.1 ∈ c.Gw.comps
+  by_cases h : j.val ∈ c.Gw.comps
   · simp only [h, dite_true]
     exact classicalRep_truncate hle le_rfl _ _
-      (CycleComparison.Reconstruction.isClassicalRep_of_le (x.repZ ⟨j.1, h⟩ t ht) hK)
+      (CycleComparison.Reconstruction.isClassicalRep_of_le (x.repZ ⟨j.val, h⟩ t ht) hK)
   · simp only [h, dite_false]
     exact classicalRep_zero le_rfl
 
@@ -447,8 +447,9 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 /-- The masses of `Gt'` and `Gw` agree on the weak components. -/
 theorem mass_eq (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP
     CP cHP Cw Ce cker j₀ M) (v : CompIn c.Gw.comps) :
-    c.Gt'.mass c.lawT ⟨v.1, weak_components_subset_terminal c v.2⟩ = c.Gw.mass c.lawW v := by
-  have hb : v.1.births = [] := c.weak.2.2.2.2.1 v
+    c.Gt'.mass c.lawT ⟨v.val, weak_components_subset_terminal c v.property⟩ = c.Gw.mass c.lawW v
+      := by
+  have hb : v.val.births = [] := c.weak.2.2.2.2.1 v
   unfold GenStage.mass compMass
   simp only [hb, List.map_nil, List.prod_nil, mul_one]
   rw [c.law.1]

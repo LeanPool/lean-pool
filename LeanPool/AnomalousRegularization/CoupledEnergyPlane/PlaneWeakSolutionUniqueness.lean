@@ -44,7 +44,7 @@ theorem exists_sourceContinuousSobolevRepresentative {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -56,7 +56,7 @@ theorem exists_sourceContinuousSobolevRepresentative {a b : ℝ} (hab : a ≤ b)
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : ℕ → C(Set.Icc a b, ProjectedFamily h))
-    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hAc hAf).reindex
           (clampPoint a b hab)) N ν s (extendCurve hab (u N) s) + projectedSource N F g s)
@@ -148,7 +148,7 @@ theorem sourceNativeRhs_carrierResidual_ae {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -218,7 +218,7 @@ theorem sourceNativeFamily_residualRhs_of_alignment {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -290,7 +290,7 @@ theorem sourceNativeFamily_timeRegularity_of_alignment {a b : ℝ} (hab : a ≤ 
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -372,7 +372,7 @@ theorem planeWeakSolution_nativeFamily_timeRegularity {a b : ℝ} (hab : a ≤ b
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -459,7 +459,7 @@ theorem planeWeakSolution_nativeCutoffEnergy (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))
@@ -534,7 +534,7 @@ theorem planeWeakSolution_nativePointEnergy (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))
@@ -607,7 +607,7 @@ theorem planeWeakSolution_projectedEnergy (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))
@@ -708,7 +708,7 @@ theorem planeWeakSolution_energy (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))
@@ -801,7 +801,7 @@ theorem planeWeakSolution_unique (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))

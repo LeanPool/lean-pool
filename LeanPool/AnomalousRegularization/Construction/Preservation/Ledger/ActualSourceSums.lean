@@ -266,8 +266,8 @@ def singletonPath (e : LedgerEdge G) : StagePath G 1 where
 path has its own code. The length cap is one larger than the largest actual source path. -/
 abbrev SourceCode (G : GenStage D hr Dm bw j₀) (A : Finset WordLetter) (J R : ℕ) :=
   {t : List WordLetter // t ∈ insert [] (wordsUpTo A (J + 1))} ×
-    ((Bool × (Σ h : Fin (R + 2), StagePath G h.1)) ⊕
-      ({l : WordLetter // l ∈ A} × (CompIn G.comps ⊕ (Σ h : Fin (R + 2), StagePath G h.1))))
+    ((Bool × (Σ h : Fin (R + 2), StagePath G h.val)) ⊕
+      ({l : WordLetter // l ∈ A} × (CompIn G.comps ⊕ (Σ h : Fin (R + 2), StagePath G h.val))))
 
 /-- Encode all five source constructors without identifying distinct paths or identities. -/
 def encodeSource (A : Finset WordLetter) (J R : ℕ) (s : SuccSource G)
@@ -376,16 +376,16 @@ theorem codePrice_nonneg (C F : ℝ) (hC : 0 ≤ C) (hF : 0 ≤ F)
 
 /-- The geometric sum is uniformly bounded once the old ledger is at most one half. -/
 theorem finite_geometric_le {S : ℝ} (hS : 0 ≤ S) (hhalf : S ≤ 1 / 2) (n : ℕ) :
-    ∑ i : Fin n, S ^ (i.1 + 1) ≤ 2 * S := by
+    ∑ i : Fin n, S ^ (i.val + 1) ≤ 2 * S := by
   induction n with
   | zero => simpa using mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hS
   | succ n ih =>
     rw [Fin.sum_univ_succ]
-    have heq : (∑ i : Fin n, S ^ (i.succ.1 + 1)) = S * ∑ i : Fin n, S ^ (i.1 + 1) := by
+    have heq : (∑ i : Fin n, S ^ (i.succ.1 + 1)) = S * ∑ i : Fin n, S ^ (i.val + 1) := by
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro i _
-      exact pow_succ' S (i.1 + 1)
+      exact pow_succ' S (i.val + 1)
     rw [heq]
     simp only [Fin.val_zero, zero_add, pow_one]
     have hh := mul_le_mul_of_nonneg_left ih hS
@@ -397,27 +397,27 @@ theorem positive_path_sum_le (c : LedgerEdge G → ℝ) (hc : ∀ e, 0 ≤ c e)
     (hrow : ∀ v, ∑ u, ∑ γ, c ⟨v, u, γ⟩ ≤ S)
     (hcol : ∀ u, ∑ v, ∑ γ, c ⟨v, u, γ⟩ ≤ S)
     (row : Bool) (R : ℕ) (v : CompIn G.comps) :
-    (∑ h : Fin (R + 2), ∑ π : StagePath G h.1,
+    (∑ h : Fin (R + 2), ∑ π : StagePath G h.val,
       if pathEndpoint row π = v.1 then positivePathWeight c π else 0) ≤ 2 * S := by
   classical
   rw [Fin.sum_univ_succ]
   simp only [Fin.val_zero, positivePathWeight, ↓reduceIte, ite_self, Finset.sum_const_zero,
     zero_add, Fin.val_succ, Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false]
   calc
-    _ ≤ ∑ h : Fin (R + 1), S ^ (h.1 + 1) := by
+    _ ≤ ∑ h : Fin (R + 1), S ^ (h.val + 1) := by
       apply Finset.sum_le_sum
       intro h _
       cases row with
       | false =>
-        have heq : (∑ π : StagePath G (h.1 + 1),
-            if pathEndpoint false π = v.1 then pathWeight c π else 0) = pathCol c h.1 v := by
+        have heq : (∑ π : StagePath G (h.val + 1),
+            if pathEndpoint false π = v.1 then pathWeight c π else 0) = pathCol c h.val v := by
           simp [pathEndpoint, StagePath.src, pathCol]
-        exact heq ▸ path_col_le c hc hS hcol h.1 v
+        exact heq ▸ path_col_le c hc hS hcol h.val v
       | true =>
-        have heq : (∑ π : StagePath G (h.1 + 1),
-            if pathEndpoint true π = v.1 then pathWeight c π else 0) = pathRow c h.1 v := by
+        have heq : (∑ π : StagePath G (h.val + 1),
+            if pathEndpoint true π = v.1 then pathWeight c π else 0) = pathRow c h.val v := by
           simp [pathEndpoint, StagePath.tgt, pathRow, Fin.last]
-        exact heq ▸ path_row_le c hc hS hrow h.1 v
+        exact heq ▸ path_row_le c hc hS hrow h.val v
     _ ≤ 2 * S := finite_geometric_le hS hhalf _
 
 /-- Summing all codes gives two copied path menus and one fresh path menu per letter. -/
@@ -436,20 +436,20 @@ theorem source_code_sum_le (C F : ℝ) (hC : 0 ≤ C) (hF : 0 ≤ F)
   have hdiag : (∑ u : CompIn G.comps, if u.1 = v.1 then C * F else 0) = C * F := by
     simp only [Subtype.val_inj]
     simp
-  have hpath : (∑ h : Fin (R + 2), ∑ π : StagePath G h.1,
+  have hpath : (∑ h : Fin (R + 2), ∑ π : StagePath G h.val,
       if pathEndpoint row π = v.1 then C * positivePathWeight c π else 0) ≤ C * (2 * S) := by
-    have heq : (∑ h : Fin (R + 2), ∑ π : StagePath G h.1,
+    have heq : (∑ h : Fin (R + 2), ∑ π : StagePath G h.val,
         if pathEndpoint row π = v.1 then C * positivePathWeight c π else 0) =
-        C * (∑ h : Fin (R + 2), ∑ π : StagePath G h.1,
+        C * (∑ h : Fin (R + 2), ∑ π : StagePath G h.val,
           if pathEndpoint row π = v.1 then positivePathWeight c π else 0) := by
       simp only [Finset.mul_sum, mul_ite, mul_zero]
     rw [heq]
     exact mul_le_mul_of_nonneg_left hp hC
-  have hfresh : (∑ h : Fin (R + 2), ∑ π : StagePath G h.1,
+  have hfresh : (∑ h : Fin (R + 2), ∑ π : StagePath G h.val,
       if pathEndpoint row π = v.1 then C * F * positivePathWeight c π else 0) ≤ C * F := by
-    have heq : (∑ h : Fin (R + 2), ∑ π : StagePath G h.1,
+    have heq : (∑ h : Fin (R + 2), ∑ π : StagePath G h.val,
         if pathEndpoint row π = v.1 then C * F * positivePathWeight c π else 0) =
-        (C * F) * (∑ h : Fin (R + 2), ∑ π : StagePath G h.1,
+        (C * F) * (∑ h : Fin (R + 2), ∑ π : StagePath G h.val,
           if pathEndpoint row π = v.1 then positivePathWeight c π else 0) := by
       simp only [Finset.mul_sum, mul_ite, mul_zero]
     rw [heq]
@@ -461,18 +461,18 @@ theorem source_code_sum_le (C F : ℝ) (hC : 0 ≤ C) (hF : 0 ≤ F)
       4 * C * S + 2 * (A.card : ℝ) * C * F) (fun t _ => ?_)).trans ?_
   swap
   · simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Fintype.card_coe, le_refl]
-  have hendpath (t) (b) (h : Fin (R + 2)) (π : StagePath G h.1) :
+  have hendpath (t) (b) (h : Fin (R + 2)) (π : StagePath G h.val) :
       codeEndpoint (A := A) (J := J) (R := R) row (t, Sum.inl (b, ⟨h, π⟩)) = pathEndpoint row π :=
         by cases row <;> rfl
   have henddiag (t) (l) (u : CompIn G.comps) :
       codeEndpoint (A := A) (J := J) (R := R) row (t, Sum.inr (l, Sum.inl u)) = u.1 := by cases row
         <;> rfl
-  have hendfresh (t) (l) (h : Fin (R + 2)) (π : StagePath G h.1) :
+  have hendfresh (t) (l) (h : Fin (R + 2)) (π : StagePath G h.val) :
       codeEndpoint (A := A) (J := J) (R := R) row (t, Sum.inr (l, Sum.inr ⟨h, π⟩)) = pathEndpoint
         row π := by cases row <;> rfl
   simp only [hendpath, henddiag, hendfresh, codePrice, Fintype.sum_bool, hdiag]
   have hletters : (∑ _l : {l : WordLetter // l ∈ A}, (C * F +
-      (∑ h : Fin (R + 2), ∑ π : StagePath G h.1,
+      (∑ h : Fin (R + 2), ∑ π : StagePath G h.val,
         if pathEndpoint row π = v.1 then C * F * positivePathWeight c π else 0))) ≤
         (A.card : ℝ) * (2 * C * F) := by
     calc
@@ -945,8 +945,8 @@ theorem same_word_diagonal_ratio (a : Comp → ℝ) {F : ℝ} (hF : 0 < F)
     (hword : ∀ v ∈ G.comps, ∀ t, a (succComp G.level v t) =
       (if t = [] then 1 else F) * a v)
     (v u : CompIn G.comps) (t : List WordLetter) :
-    a (succComp G.level v.1 t) / a (succComp G.level u.1 t) = a v.1 / a u.1 := by
-  rw [hword _ v.2, hword _ u.2]
+    a (succComp G.level v.1 t) / a (succComp G.level u.val t) = a v.1 / a u.val := by
+  rw [hword _ v.2, hword _ u.property]
   have hf : (if t = [] then 1 else F) ≠ 0 := by split <;> [exact one_ne_zero; exact hF.ne']
   exact mul_div_mul_left _ _ hf
 
@@ -956,18 +956,18 @@ theorem letter_diagonal_ratio_le (a : Comp → ℝ) (ha : ∀ v ∈ G.comps, 0 <
     (hword : ∀ v ∈ G.comps, ∀ t, a (succComp G.level v t) =
       (if t = [] then 1 else F) * a v)
     (v u : CompIn G.comps) (t : List WordLetter) (l : WordLetter) :
-    a (succComp G.level v.1 (t ++ [l])) / a (succComp G.level u.1 t) ≤ F * (a v.1 / a u.1) := by
+    a (succComp G.level v.1 (t ++ [l])) / a (succComp G.level u.val t) ≤ F * (a v.1 / a u.val) := by
   by_cases ht : t = []
-  · rw [hword _ v.2, hword _ u.2]
+  · rw [hword _ v.2, hword _ u.property]
     simp only [List.append_eq_nil_iff, List.cons_ne_self, and_false,
       ↓reduceIte, ht, one_mul]
     exact le_of_eq (mul_div_assoc _ _ _)
   · have he := same_word_diagonal_ratio a (lt_of_lt_of_le zero_lt_one hF) hword v u (t ++ [l])
-    have hs : a (succComp G.level u.1 t) = a (succComp G.level u.1 (t ++ [l])) := by
-      rw [hword _ u.2, hword _ u.2]
+    have hs : a (succComp G.level u.val t) = a (succComp G.level u.val (t ++ [l])) := by
+      rw [hword _ u.property, hword _ u.property]
       simp [ht]
     rw [hs, he]
-    exact (le_mul_iff_one_le_left (div_pos (ha _ v.2) (ha _ u.2))).mpr hF
+    exact (le_mul_iff_one_le_left (div_pos (ha _ v.2) (ha _ u.property))).mpr hF
 
 /-- Copied sources cancel the word factor; fresh sources pay it once. -/
 theorem source_diagonal_ratio_le (a : Comp → ℝ) (ha : ∀ v ∈ G.comps, 0 < a v)
@@ -1098,12 +1098,12 @@ theorem actual_source_sums_le_of_code {P : ProvParams} {Mn : SuccMenu}
     have hh := congrArg decodeSource hef
     rw [decode_encode_source, decode_encode_source] at hh
     exact Option.some.inj hh
-  have hvext : v'.1 ∈ succExtComps G.level Mn.A Mn.J G.comps := by
+  have hvext : v'.val ∈ succExtComps G.level Mn.A Mn.J G.comps := by
     rw [← hs.2.2.1]
-    exact v'.2
-  have hvparent : compParent G.level v'.1 ∈ G.comps :=
+    exact v'.property
+  have hvparent : compParent G.level v'.val ∈ G.comps :=
     FullLift.readout_parent_mem hs.1 hold hvext
-  let v : CompIn G.comps := ⟨compParent G.level v'.1, hvparent⟩
+  let v : CompIn G.comps := ⟨compParent G.level v'.val, hvparent⟩
   have hends (e : LedgerEdge G') : codeEndpoint row (code e) =
       compParent G.level (if row then e.1.1 else e.2.1.1) := by
     have he := encodeSource_endpoints Mn.A Mn.J R (E.source e) (E.valid e) (hb e)
@@ -1128,7 +1128,7 @@ theorem actual_source_sums_le_of_code {P : ProvParams} {Mn : SuccMenu}
       apply Finset.sum_le_sum
       intro e _
       by_cases hev : (if row then e.1 else e.2.1) = v'
-      · have hev' : (if row then e.1.1 else e.2.1.1) = v'.1 := by
+      · have hev' : (if row then e.1.1 else e.2.1.1) = v'.val := by
           cases row <;> exact congrArg Subtype.val hev
         have hecode : codeEndpoint row (code e) = v.1 := by rw [hends, hev']
         simp only [hev, ↓reduceIte, f, hecode]

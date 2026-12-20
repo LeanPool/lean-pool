@@ -256,7 +256,7 @@ theorem lintegral_sq_lt_top_of_memLp {f : Vec 2 → ℝ} (hf : MemLp f 2 volume)
 
 theorem memLp_of_lintegral_sq_ne_top {f : Vec 2 → ℝ} (hm : AEStronglyMeasurable f volume)
     (hf : ∫⁻ z, ENNReal.ofReal (f z ^ 2) ≠ ⊤) : MemLp f 2 volume := by
-  rw [memLp_iff, lt_top_iff_ne_top]
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, lt_top_iff_ne_top]
   intro ht
   apply hf
   rw [← eLpNorm_two_sq_real f hm, ht]

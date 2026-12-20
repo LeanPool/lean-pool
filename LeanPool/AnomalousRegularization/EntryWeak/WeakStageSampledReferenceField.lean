@@ -1023,11 +1023,12 @@ theorem weakStageAppendedNativeChain_depth
 def WeakStageProductionContext.appendNative
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
     (Y : Vec (2 + 4 * c.chain.1.children.length)) (slot : OddSlot) (t : ℝ) (z : Vec 2)
-    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.1 (weakStageAppendedNativeChain c Y slot.1 t
+    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.val (weakStageAppendedNativeChain c Y
+      slot.val t
       z)) :
     WeakStageProductionContext D bw j₀ (level + 1) minBase (cap + 1) where
   slot := slot
-  chain := ⟨weakStageAppendedNativeChain c Y slot.1 t z, hA⟩
+  chain := ⟨weakStageAppendedNativeChain c Y slot.val t z, hA⟩
   base_bound := by rw [weakStageAppendedNativeChain_base]; exact c.base_bound
   depth_bound := by
     rw [weakStageAppendedNativeChain_depth]
@@ -1070,15 +1071,16 @@ variable {D : OCData} {bw : ℝ} {j₀ level minBase cap : ℕ}
 theorem weakStageSampled_reference_geometry
     (hΛ : 1 ≤ D.Λ) (hbw : 0 < bw)
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.1 c.slot.1)
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.1)
     (Y : Vec (2 + 4 * c.chain.1.children.length)) (t : ℝ) (z : Vec 2)
-    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.1 (weakStageAppendedNativeChain c Y slot.1 t
+    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.val (weakStageAppendedNativeChain c Y
+      slot.val t
       z)) :
     let cf := c.zeroChild hΛ hbw slot hs
     let cn := c.appendNative Y slot t z hA
     (actualIndependentCoarseParameterChain D cf.chain.1
-      (weakZeroChildParameterPacking c.chain.1 slot.1
-        (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot.1
+      (weakZeroChildParameterPacking c.chain.1 slot.val
+        (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot.val
           (D.eps level / D.eps (level - 1)) t (z, Y)))).geom D =
       (actualIndependentCoarseParameterChain D cn.chain.1
         (independentFreshCoarseChainPacking D cn.chain.1)).geom D := by
@@ -1087,7 +1089,7 @@ theorem weakStageSampled_reference_geometry
   rw [actualZeroChildParameterChain_eq_reference D c.chain.1 c.chain.2.2.2.1]
   have hctx : c.chain.1.ctxLevel = level := c.chain.2.1
   have hslot : c.chain.1.slot = c.slot.1 := c.chain.2.2.2.2.1
-  have hg := weakZeroChildReferenceFamily_append_geometry D c.chain.1 c.chain.2.2.2.1 slot.1
+  have hg := weakZeroChildReferenceFamily_append_geometry D c.chain.1 c.chain.2.2.2.1 slot.val
     (D.eps (level - 1)) (Construction.Stream.ocEpsilon_pos hΛ).ne'
     (by rw [hctx]) t z Y
   simpa only [hctx, hslot, weakStageAppendedNativeChain] using hg
@@ -1142,35 +1144,36 @@ theorem weakStageSampled_reference_field
       F c t z (independentIntrinsicParameterPacking (4 * c.chain.1.children.length) 0 P) =
         F c' t z (independentIntrinsicParameterPacking (4 * c'.chain.1.children.length) 0 Q))
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.1 c.slot.1)
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.1)
     (Y : Vec (2 + 4 * c.chain.1.children.length)) (t : ℝ) (z : Vec 2)
-    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.1 (weakStageAppendedNativeChain c Y slot.1 t
+    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.val (weakStageAppendedNativeChain c Y
+      slot.val t
       z))
     (hell : |D.eps level / D.eps (level - 1)| ≤ 1)
     (hc : ∀ j, ‖independentFreshChildProjection j false
       (independentStoredParameterProjection (4 * c.chain.1.children.length) Y)‖ ≤ 3 / 16)
     (hY : ‖independentIntrinsicSlowProjection (4 * c.chain.1.children.length) Y‖ ≤ 1 / 8)
-    (hδ : ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot.1) t z‖ ≤ 1 / 16)
+    (hδ : ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot.val) t z‖ ≤ 1 / 16)
     (tt : ℝ) (zz : Vec 2) :
     let cf := c.zeroChild (by omega : 1 ≤ D.Λ) hbw slot hs
     let cn := c.appendNative Y slot t z hA
     F cf tt zz (independentIntrinsicParameterPacking (4 * cf.chain.1.children.length) 0
-      (weakZeroChildParameterPacking c.chain.1 slot.1
-        (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot.1
+      (weakZeroChildParameterPacking c.chain.1 slot.val
+        (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot.val
           (D.eps level / D.eps (level - 1)) t (z, Y)))) =
       F cn tt zz (independentIntrinsicParameterPacking (4 * cn.chain.1.children.length) 0
         (independentFreshCoarseChainPacking D cn.chain.1)) := by
   dsimp only
   refine hF (c.zeroChild (by omega) hbw slot hs) (c.appendNative Y slot t z hA) rfl ?_ _ _ ?_ ?_ ?_
     tt zz
-  · change (weakZeroChildAnchor c.chain.1 slot.1).children.length =
-      (weakStageAppendedNativeChain c Y slot.1 t z).children.length
+  · change (weakZeroChildAnchor c.chain.1 slot.val).children.length =
+      (weakStageAppendedNativeChain c Y slot.val t z).children.length
     rw [weakStageAppendedNativeChain_depth]
     simp only [weakZeroChildAnchor, List.length_append, List.length_singleton]
-  · exact weakStageSampled_reference_center_bound c slot.1 _ hell Y t z hc hY hδ
+  · exact weakStageSampled_reference_center_bound c slot.val _ hell Y t z hc hY hδ
   · intro j
     exact (independentFreshCoarseChainPacking_center_bound D hq hΛ _ bw hbw₁ j₀ (level + 1)
-      slot.1 hA j).trans (by norm_num)
+      slot.val hA j).trans (by norm_num)
   · exact weakStageSampled_reference_geometry (by omega) hbw c slot hs Y t z hA
 
 end AVRegularity.EntryWeakProofs

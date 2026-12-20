@@ -831,7 +831,7 @@ theorem positive_layer_modeE_le (ξ : Fin 2 → ℤ) (g : ℝ → ℝ≥0∞) (s
   have hi : ∫⁻ t in Set.Icc s (s + 1), g t ^ 2 ≤ B ^ 2 := by
     calc
       _ ≤ ∫⁻ _t in Set.Icc s (s + 1), B ^ 2 :=
-        setLIntegral_mono' measurableSet_Icc (fun t ht => pow_le_pow_left' (hB t ht) 2)
+        setLIntegral_mono' measurableSet_Icc (fun t ht => pow_le_pow_left (hB t ht) 2)
       _ = B ^ 2 := by simp [Real.volume_Icc, add_sub_cancel_left]
   have hr : (∫⁻ t in Set.Icc s (s + 1), g t ^ 2) ^ (1 / 2 : ℝ) ≤ B := by
     calc

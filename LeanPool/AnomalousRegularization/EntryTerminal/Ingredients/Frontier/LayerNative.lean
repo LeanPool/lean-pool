@@ -167,7 +167,7 @@ theorem operator'
         (Γ := c.Gt'.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) c.tp (c.a + A.T₀)
         (rhoEnh c.D cr M) (c.D.κ (M - 1)) kk A.Dt,
       R.B = (fun (v u : CompIn c.Gt'.comps) (γ : c.Gt'.fam.Γ v u)
-          (d : ↥(Finset.Icc 2 A.Dt)) => c.Gt'.physCoeff v u γ d.1) ∧
+          (d : ↥(Finset.Icc 2 A.Dt)) => c.Gt'.physCoeff v u γ d.val) ∧
       R.C = (fun (v u : CompIn c.Gt'.comps) (_ : c.Gt'.fam.Γ v u) =>
           ContinuousLinearMap.id ℝ (ScalarH u.1.root)) ∧
       R.S = c.Gt'.sysS (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀ A.hφ₀ ∧
@@ -680,9 +680,9 @@ structure LayerNativeData (kc : ℕ) where
     (Γ := c.Gt'.fam.Γ) (G := fun _ u _ => ScalarH u.1.root)
     c.tp (c.a + A.T₀) (rhoEnh c.D cr M) (c.D.κ (M - 1)) (kc + 2 * A.pT) A.Dt
   coeff : R.B = fun (v u : CompIn c.Gt'.comps) (γ : c.Gt'.fam.Γ v u)
-    (d : ↥(Finset.Icc 2 A.Dt)) => c.Gt'.physCoeff v u γ d.1
+    (d : ↥(Finset.Icc 2 A.Dt)) => c.Gt'.physCoeff v u γ d.val
   identification : R.C = fun (v u : CompIn c.Gt'.comps) (_ : c.Gt'.fam.Γ v u) =>
-    ContinuousLinearMap.id ℝ (ScalarH u.1.root)
+    ContinuousLinearMap.id ℝ (ScalarH u.val.root)
   regularizer : R.S = c.Gt'.sysS (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW)
     (A.Kn_ c.D M cr) A.φ₀ A.hφ₀
   weight : R.π = fun v => c.Gt'.mass c.lawT v / c.Gt'.marker c.lawT v ^ 2
@@ -705,13 +705,13 @@ structure LayerNativeData (kc : ℕ) where
 /-- The retained solution at the frontier order, with zero trace on new words. -/
 def LayerSolutionAt (kc : ℕ) : Prop :=
   let G := c.Gt'.retained M 1 A.RT
-  ∃ Y : ∀ v : CompIn G.comps, ℝ → TorusHk (kc + 2 * A.pT) (ScalarH v.1.root),
+  ∃ Y : ∀ v : CompIn G.comps, ℝ → TorusHk (kc + 2 * A.pT) (ScalarH v.val.root),
   ∃ Yk : ∀ v u (_ : G.fam.Γ v u), ℝ →
       TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.1.root),
     G.IsRegSolution (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀ A.hφ₀
       (c.D.κ (M - 1)) (streamVel (c.D.Φ (M - 1))) (kc + 2 * A.pT) c.tp (c.a + A.T₀)
       (termY0 c kc) (fun _ _ => 0) (fun _ _ => 0) Y (termYw c kc) Yk ∧
-    ∀ v : CompIn G.comps, v.1 ∉ c.Gw.comps → termY0 c kc v = 0
+    ∀ v : CompIn G.comps, v.val ∉ c.Gw.comps → termY0 c kc v = 0
 
 /-- Native data are needed only on an ordered terminal window. -/
 def LayerNativeAt (kc : ℕ) : Prop :=

@@ -776,7 +776,7 @@ def CoupledPlaneCongrStatement : Prop :=
     [∀ i, CompleteSpace (h i)]
     (ν t₀ t₁ : ℝ) (vd vd' : ℝ → Vec 2 → Vec 2) (D : ℕ) (K : ι → ℕ)
     (A A' : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))

@@ -145,18 +145,18 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem native_reg_solution_forced_at_order (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {a b ρ ν : ℝ} {k : ℕ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
       (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1))
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)))
+      ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = G.sysS P seedK freshK φ₀ hφ₀)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
-    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y) :
     IsCoupledWeakSolutionTorus ν a b (streamVel φ) 0 (fun _ => k)
@@ -191,9 +191,9 @@ theorem native_reg_solution_unique (P : ProvParams) (seedK freshK : ℕ → Kern
     (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
       (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1))
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)))
+      ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = G.sysS P seedK freshK φ₀ hφ₀)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (α B lam : ℝ) (hα : 0 ≤ α) (hBdrift : 1 ≤ B) (hlam : 0 < lam)
@@ -204,7 +204,7 @@ theorem native_reg_solution_unique (P : ProvParams) (seedK freshK : ℕ → Kern
     (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
     (U U' : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
     (W W' : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y Y' : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (Y Y' : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y)
     (hsol' : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
@@ -248,9 +248,9 @@ theorem native_reg_solution_unique_from_zero (P : ProvParams) (seedK freshK : �
     (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
       (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν 0 Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1))
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)))
+      ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = G.sysS P seedK freshK φ₀ hφ₀)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (α B lam : ℝ) (hα : 0 ≤ α) (hBdrift : 1 ≤ B) (hlam : 0 < lam)
@@ -258,7 +258,7 @@ theorem native_reg_solution_unique_from_zero (P : ProvParams) (seedK freshK : �
     (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
     (U U' : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
     (W W' : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y Y' : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (Y Y' : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y)
     (hsol' : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
@@ -305,9 +305,9 @@ theorem native_reg_solution_eq_higher_truncate_from_zero (P : ProvParams) (seedK
     (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
       (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν 0 Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1))
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)))
+      ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = G.sysS P seedK freshK φ₀ hφ₀)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (α B lam : ℝ) (hα : 0 ≤ α) (hBdrift : 1 ≤ B) (hlam : 0 < lam)
@@ -315,14 +315,14 @@ theorem native_reg_solution_eq_higher_truncate_from_zero (P : ProvParams) (seedK
     (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
     (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
     (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y)
     {l : ℕ} (hkl : k ≤ l)
     (fhi : ∀ v : CompIn G.comps, TorusHk l (hr v.1.root))
     (Uhi : ∀ v : CompIn G.comps, ℝ → TorusHk l (hr v.1.root))
     (Whi : ∀ v : CompIn G.comps, ℝ → TorusHk (l + 1) (hr v.1.root))
-    (Yhi : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (l + Dm - 1) (hr u.1.root))
+    (Yhi : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (l + Dm - 1) (hr u.val.root))
     (hsolHi : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) l a b fhi
       (fun _ _ => 0) (fun _ _ => 0) Uhi Whi Yhi)
     (hinit : ∀ v, truncateTorusHk hkl (fhi v) = f v) :
@@ -364,9 +364,9 @@ theorem native_reg_solution_strongEnergy (P : ProvParams) (seedK freshK : ℕ �
     (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
       (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1))
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)))
+      ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = G.sysS P seedK freshK φ₀ hφ₀)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (α B lam : ℝ) (hα : 0 ≤ α) (hBdrift : 1 ≤ B) (hlam : 0 < lam)
@@ -377,7 +377,7 @@ theorem native_reg_solution_strongEnergy (P : ProvParams) (seedK freshK : ℕ �
     (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
     (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
     (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y) :
     strongEnergy ρ ν R.π a b U W ≤
@@ -420,15 +420,15 @@ theorem contextCertified_native_flux_joint_coordinates_contDiff
     (hε : 0 < D.eps (G.level - 1))
     (p : OddSlot) (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (c : Fin 2)
-    (hm : 0 ≤ compReserve k v.1) (hm2 : compReserve k v.1 ≤ 2) (n : ℕ) :
-    ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
+    (hm : 0 ≤ compReserve k v.val) (hm2 : compReserve k v.val ≤ 2) (n : ℕ) :
+    ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
       ContDiff ℝ (n : ℕ∞) (fun X : Vec (2 + 2) =>
         G.fam.flux p (nativeStageContext G hi hj p
           (EntryWeakProofs.independentIntrinsicSlowProjection 2 X)) v u γ d I t 0
           (EntryWeakProofs.independentStoredParameterProjection 2 X) c) := by
   obtain ⟨θ, f, F, hθ, hHol, hsize, hsem, hbound⟩ :=
     contextCertified_exists_native_complex_bound hG hi hj hb hε p v u γ d I c hm hm2
-  let S := (1 + compReserve k v.1 / 4) * (1 / 100) * D.eps (G.level - 1)
+  let S := (1 + compReserve k v.val / 4) * (1 / 100) * D.eps (G.level - 1)
   let T := (1 + (2 : ℝ) / 4) * (1 / 100) * D.eps (G.level - 1)
   have hS : 0 < S := by dsimp [S]; positivity
   have hST : S ≤ T := by
@@ -437,7 +437,7 @@ theorem contextCertified_native_flux_joint_coordinates_contDiff
     apply mul_le_mul_of_nonneg_right _ (by norm_num)
     linarith only [hm2]
   let A : ℕ → ℝ := fun j => ((j.factorial : ℝ) * (2 * Real.pi / (3 * Real.pi * bw)) ^ j) *
-    ‖(ContinuousLinearMap.proj (transverseIndex p.1) : Vec 2 →L[ℝ] ℝ)‖ ^ j
+    ‖(ContinuousLinearMap.proj (transverseIndex p.val) : Vec 2 →L[ℝ] ℝ)‖ ^ j
   have hA (j : ℕ) : 0 ≤ A j := by dsimp [A]; positivity
   intro t ht
   apply contDiff_iff_contDiffAt.mpr
@@ -446,15 +446,15 @@ theorem contextCertified_native_flux_joint_coordinates_contDiff
   let Lfast := EntryWeakProofs.independentStoredParameterProjection 2
   let Y := Lslow W0
   let z := Lfast W0
-  let Fb : (Fin 2 → ℂ) → Vec 2 → ℂ := fun Z z => F p ⟨G.level - 1, [p.1]⟩ 0 t
+  let Fb : (Fin 2 → ℂ) → Vec 2 → ℂ := fun Z z => F p ⟨G.level - 1, [p.val]⟩ 0 t
     (Z, (fun a : Fin 0 => Fin.elim0 a), (fun a => (z a : ℂ)))
   have hd (z : Vec 2) : DifferentiableOn ℂ (fun Z => Fb Z z)
       {Z | (∑ a, |(Z a).im|) < T} :=
-    native_holomorphic_base_slice D bw hb j₀ G.level p.1 f (F p) hHol t ht
+    native_holomorphic_base_slice D bw hb j₀ G.level p.val f (F p) hHol t ht
       (fun a => (z a : ℂ)) (fun _ => Complex.ofReal_im _)
   have hfast (Z : Fin 2 → ℂ) (hZ : (∑ a, |(Z a).im|) < S) (z : Vec 2) :=
     native_complex_fast_affine_regular_and_jets G hi hj hb hε hpar p v u γ d I c f F hHol
-      t ht (fun ctx X z => hsem ctx t ht X z) (compReserve k v.1) hm hm2 k.Lstar θ hθ hsize
+      t ht (fun ctx X z => hsem ctx t ht X z) (compReserve k v.val) hm hm2 k.Lstar θ hθ hsize
       Z hZ z 1 n
   have hreg := base_fast_joint_regular S T hS hST n Lslow Lfast A hA Fb hd
     (fun Z hZ z => by simpa only [one_smul] using (hfast Z hZ z).1) θ hθ
@@ -502,9 +502,9 @@ theorem native_reg_solution_strongEnergy_of_initial_norm (P : ProvParams) (seedK
     (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
       (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1))
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)))
+      ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = G.sysS P seedK freshK φ₀ hφ₀)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (α B lam : ℝ) (hα : 0 ≤ α) (hBdrift : 1 ≤ B) (hlam : 0 < lam)
@@ -515,7 +515,7 @@ theorem native_reg_solution_strongEnergy_of_initial_norm (P : ProvParams) (seedK
     (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
     (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
     (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y)
     (wgt : CompIn G.comps → ℝ) (hπ : R.π = fun v => G.mass law v / wgt v ^ 2)
@@ -547,8 +547,8 @@ theorem native_actual_flux_joint_contDiff
     (hε : 0 < D.eps (G.level - 1))
     (p : OddSlot) (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1))
-    (hm : 0 ≤ compReserve k v.1) (hm2 : compReserve k v.1 ≤ 2)
-    (n : ℕ) (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1) :
+    (hm : 0 ≤ compReserve k v.val) (hm2 : compReserve k v.val ≤ 2)
+    (n : ℕ) (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val) :
     ContDiff ℝ (n : ℕ∞) (Function.uncurry (G.fam.flux p (G.actual p) v u γ d I t)) := by
   apply contDiff_pi.mpr
   intro c
@@ -605,15 +605,15 @@ theorem uniform_native_normalized_joint_exists_jet_bounds (bw : ℝ) (hb : 0 < b
       ∀ (L : ℕ) (θ : ℝ), 0 ≤ θ →
       ∀ (f : GenSort.Sem .ctx)
         (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-        IsHolExtension D bw j₀ G.level p.1 f (F p) →
+        IsHolExtension D bw j₀ G.level p.val f (F p) →
         ctxSize D bw j₀ G.level F mres L ≤ ENNReal.ofReal θ →
         (∀ (ctx : StageCtx D bw j₀ G.level p) (t : ℝ),
-          t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 → ∀ X z : Vec 2,
+          t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val → ∀ X z : Vec 2,
           G.fam.flux p ctx v u γ d I t X z c =
-            if IsAdmissibleChain D bw j₀ G.level p.1
-              (ctx.1.recenter D (D.eps (G.level - 1) • X))
-            then f t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0) →
-      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
+            if IsAdmissibleChain D bw j₀ G.level p.val
+              (ctx.val.recenter D (D.eps (G.level - 1) • X))
+            then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0) →
+      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
         ContDiff ℝ (n : ℕ∞) (fun X : Vec (2 + 2) =>
           G.fam.flux p (nativeStageContext G hi hj p
             (D.eps (G.level - 1) • EntryWeakProofs.independentIntrinsicSlowProjection 2 X))
@@ -638,11 +638,11 @@ theorem uniform_native_normalized_joint_exists_jet_bounds (bw : ℝ) (hb : 0 < b
     (nativeStageContext G hi hj p (e • Lslow X)) v u γ d I t 0 (Lfast X) c
   have hlocal (W : Vec (2 + 2)) : ContDiffAt ℝ (n : ℕ∞) sf W ∧
       ∀ j ≤ n, ‖iteratedFDeriv ℝ j sf W‖ ≤ B j * θ := by
-    let Fb : (Fin 2 → ℂ) → Vec 2 → ℂ := fun Z z => F p ⟨G.level - 1, [p.1]⟩ 0 t
+    let Fb : (Fin 2 → ℂ) → Vec 2 → ℂ := fun Z z => F p ⟨G.level - 1, [p.val]⟩ 0 t
       (Z, (fun a : Fin 0 => Fin.elim0 a), (fun a => (z a : ℂ)))
     have hd (z : Vec 2) : DifferentiableOn ℂ (fun Z => Fb Z z)
         {Z | (∑ a, |(Z a).im|) < e * (3 / 200)} := by
-      have hh := native_holomorphic_base_slice D bw hb j₀ G.level p.1 f (F p) hHol t ht
+      have hh := native_holomorphic_base_slice D bw hb j₀ G.level p.val f (F p) hHol t ht
         (fun a => (z a : ℂ)) (fun _ => Complex.ofReal_im _)
       have hT : (1 + (2 : ℝ) / 4) * (1 / 100) * D.eps (G.level - 1) = e * (3 / 200) := by
         dsimp [e]; ring
@@ -669,7 +669,7 @@ theorem uniform_native_normalized_joint_exists_jet_bounds (bw : ℝ) (hb : 0 < b
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       exact Finset.single_le_sum
         (f := fun a : Fin 2 => ‖(ContinuousLinearMap.proj a : Vec 2 →L[ℝ] ℝ)‖ ^ l)
-        (fun a _ => by positivity) (Finset.mem_univ (transverseIndex p.1))
+        (fun a _ => by positivity) (Finset.mem_univ (transverseIndex p.val))
     obtain ⟨hreg, hnorm⟩ := hC e mres hε hm Fb hd
       (fun Z hZ z => by simpa only [one_smul] using (hfast Z hZ z).1) θ hθ
       (fun Z hZ z => native_complex_witness_bound G hi hj hb hε p v u γ d I c

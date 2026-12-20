@@ -150,7 +150,7 @@ theorem native_context_physical_fields
     {G : GenStage D hr Dm bw j₀} {k : InvConsts} {M : ℕ}
     (hΛ : 1 ≤ D.Λ) (hb : 0 < bw) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
     (hG : G.IsContextCertified k) (hn : G.IsNatural M) (hsh : G.IsShiftInvariant)
-    (hres : ∀ v : CompIn G.comps, 0 ≤ compReserve k v.1)
+    (hres : ∀ v : CompIn G.comps, 0 ≤ compReserve k v.val)
     (a b : ℝ) (n d : ℕ) (v u : CompIn G.comps) (γ : G.fam.Γ v u) :
     (∀ t ∈ Icc a b, ContDiff ℝ (n : ℕ) (G.physCoeff v u γ d t) ∧
       AVenhance.IsZ2Periodic (G.physCoeff v u γ d t)) ∧
@@ -178,7 +178,7 @@ theorem native_input_retained_certificates
     {F : Frame D hr Dm bw j₀} (hi : NativeInput F) :
     F.Gr.IsNatural F.Mn.M ∧ F.Gr.IsShiftInvariant ∧
       ∃ k : InvConsts, F.Gr.IsContextCertified k ∧
-        ∀ v : CompIn F.Gr.comps, 0 ≤ compReserve k v.1 := by
+        ∀ v : CompIn F.Gr.comps, 0 ≤ compReserve k v.val := by
   obtain ⟨k, hc, hr⟩ := hi.outgoing_context
   have hcs : 0 ≤ D.cellScaleSq F.G.level :=
     (EntryWeakProofs.weakData_cellScaleSq_pos D hi.stage.base hi.stage.profile hi.stage.band
@@ -190,7 +190,7 @@ theorem native_input_retained_certificates
   refine ⟨⟨hn.1, hn.2.1, hn.2.2.1, fun v u => hn.2.2.2 _ _⟩,
     hsh.restrict _ _, k, (hc.retained F.m F.H F.J).2, ?_⟩
   intro v
-  exact hr ⟨v.1, (Finset.filter_subset (IsRetained F.m F.H F.J) F.G'.comps) v.2⟩
+  exact hr ⟨v.val, (Finset.filter_subset (IsRetained F.m F.H F.J) F.G'.comps) v.property⟩
 
 /-- Every canonical scalar path coefficient has a genuinely bounded local model at
 any finite reserve. The path, stage, window and slow length are the ones already
@@ -459,10 +459,10 @@ theorem native_path_coefficient_rhs_reserve {P : ProvParams} {Mn : SuccMenu}
 /-- Every slow offset of an actual native history is admissible. -/
 theorem native_actual_ladderOmega_eq_univ {P : ProvParams} {Mn : SuccMenu}
     {G : GenStage D hr Dm bw j₀} (hi : StageSuccessor.Input P Mn G)
-    (p : OddSlot) (ρ : ℝ) : ladderOmega D bw j₀ G.level p.1 (G.actual p).1 ρ = univ := by
+    (p : OddSlot) (ρ : ℝ) : ladderOmega D bw j₀ G.level p.val (G.actual p).1 ρ = univ := by
   apply Set.eq_univ_of_forall
   intro X
-  change IsAdmissibleChain D bw j₀ G.level p.1 ((G.actual p).1.recenter D (ρ • X))
+  change IsAdmissibleChain D bw j₀ G.level p.val ((G.actual p).1.recenter D (ρ • X))
   rw [hi.natural.2.2.1 p]
   exact Providers.QuietAtlas.isAdmissibleChain_nativeChain_recenter
     (D := D) (b := bw) (by have := hi.level; omega) (by have := hi.level; omega) p (ρ • X)
@@ -473,15 +473,15 @@ theorem native_stage_goodDat {P : ProvParams} {Mn : SuccMenu}
     {G : GenStage D hr Dm bw j₀} (hi : StageSuccessor.Input P Mn G)
     (p : OddSlot) (R : ℕ) (v u : CompIn G.comps) (γ : G.fam.Γ v u) :
     let ρ := Mn.lenFactor * liftLength D G.level
-    let a := D.slotStart G.level p.1 / D.cellScaleSq G.level
-    let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+    let a := D.slotStart G.level p.val / D.cellScaleSq G.level
+    let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
     ∀ t ∈ Icc a b, Providers.PathDecomp.GoodDat R t
       (Providers.PathDecomp.stageDat G (D.cellScaleSq G.level)
         (ρ / D.eps (G.level - 1)) p (G.actual p) v u γ) := by
   dsimp only
   let ρ := Mn.lenFactor * liftLength D G.level
-  let a := D.slotStart G.level p.1 / D.cellScaleSq G.level
-  let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+  let a := D.slotStart G.level p.val / D.cellScaleSq G.level
+  let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
   have hΩ := native_actual_ladderOmega_eq_univ hi p ρ
   obtain ⟨kI, hcontext⟩ := hi.context
   intro t ht d α κ
@@ -490,7 +490,7 @@ theorem native_stage_goodDat {P : ProvParams} {Mn : SuccMenu}
       p (G.actual p).1 (G.actual p).2 ρ (Icc a b)
       (fun r => D.cellScaleSq G.level * r) (continuous_const.mul continuous_id)
       (fun r hr => EntryWeakProofs.weak_lift_clock_in_pulse_window D hi.base hi.profile hi.band
-        G.level p.1 r hr) v u γ d α κ
+        G.level p.val r hr) v u γ d α κ
     have hs' : ContDiff ℝ (⊤ : ℕ∞) (fun X : Vec 2 × Vec 2 =>
         G.fam.flux p (G.actual p) v u γ d α (D.cellScaleSq G.level * t)
           ((ρ / D.eps (G.level - 1)) • X.2) X.1 κ) := by
@@ -918,7 +918,7 @@ def nativeStagePathCandidate {P : ProvParams} {Mn : SuccMenu}
   let F := Providers.PathDecomp.stageFam G (D.cellScaleSq G.level)
     (ρ / D.eps (G.level - 1)) p (G.actual p)
   let Cp := fun h (π : StagePath G h) => StageSuccessor.pathLiftFamily
-    hi.base hi.profile hi.band ρ Mn.N π p.1 A
+    hi.base hi.profile hi.band ρ Mn.N π p.val A
   let Lift := Providers.PathDecomp.stLift G (D.cellScaleSq G.level)
     (ρ / D.eps (G.level - 1)) p (G.actual p) H Cp
   let Arise := Providers.PathDecomp.stArise G (D.cellScaleSq G.level)
@@ -932,18 +932,18 @@ theorem native_stage_path_decomposition
     (p : OddSlot) (H sX sZ : ℕ) (hX : Mn.N + 2 + Dm ≤ sX) (hZ : Mn.N + 2 + Dm ≤ sZ) :
     let ρ := Mn.lenFactor * liftLength D G.level
     let A := (G.actual p).1
-    let a := D.slotStart G.level p.1 / D.cellScaleSq G.level
-    let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+    let a := D.slotStart G.level p.val / D.cellScaleSq G.level
+    let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
     let F := Providers.PathDecomp.stageFam G (D.cellScaleSq G.level)
       (ρ / D.eps (G.level - 1)) p (G.actual p)
     let Cp := fun h (π : StagePath G h) => StageSuccessor.pathLiftFamily
-      hi.base hi.profile hi.band ρ Mn.N π p.1 A
+      hi.base hi.profile hi.band ρ Mn.N π p.val A
     let Lift := Providers.PathDecomp.stLift G (D.cellScaleSq G.level)
       (ρ / D.eps (G.level - 1)) p (G.actual p) H Cp
     let Arise := Providers.PathDecomp.stArise G (D.cellScaleSq G.level)
       (ρ / D.eps (G.level - 1)) p (G.actual p) H
     ∀ Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root),
-      IsLiftSequence (familyLiftData D G.level p.1 A ρ (G.fam.fiber p (G.actual p)))
+      IsLiftSequence (familyLiftData D G.level p.val A ρ (G.fam.fiber p (G.actual p)))
         sX sZ a b Mn.N H Cc →
       ∀ g ≤ H, ∀ n, Uniqueness.CoeffEq Cc
         (Providers.PathDecomp.cand F (Providers.PathDecomp.topOf Lift Arise)) a b g n := by
@@ -960,8 +960,8 @@ theorem native_stage_path_candidate_joint_contDiff {P : ProvParams} {Mn : SuccMe
     {G : GenStage D hr Dm bw j₀} (hi : StageSuccessor.Input P Mn G)
     (H : ℕ) (p : OddSlot) (R : ℕ) (g : ℕ) (hg : g ≤ H) (n m : ℕ)
     (α : DerivativeWord2 m) (v u : CompIn G.comps) (t : ℝ)
-    (ht : t ∈ Icc (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-      ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)) :
+    (ht : t ∈ Icc (D.slotStart G.level p.val / D.cellScaleSq G.level)
+      ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)) :
     ContDiff ℝ (R : ℕ∞) (fun Z : Vec 2 × Vec 2 =>
       nativeStagePathCandidate hi H p g n m α t Z.1 Z.2 v u) := by
   classical
@@ -969,7 +969,7 @@ theorem native_stage_path_candidate_joint_contDiff {P : ProvParams} {Mn : SuccMe
   let lam := ρ / D.eps (G.level - 1)
   let F := Providers.PathDecomp.stageFam G (D.cellScaleSq G.level) lam p (G.actual p)
   let Cp := fun h (π : StagePath G h) => StageSuccessor.pathLiftFamily
-    hi.base hi.profile hi.band ρ Mn.N π p.1 (G.actual p).1
+    hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual p).1
   let Arise := Providers.PathDecomp.stArise G (D.cellScaleSq G.level) lam p (G.actual p) H
   change ContDiff ℝ (R : ℕ∞) (fun Z : Vec 2 × Vec 2 =>
     ∑ q : F.Walk g u v, Providers.PathDecomp.topOf
@@ -986,7 +986,7 @@ theorem native_stage_path_candidate_joint_contDiff {P : ProvParams} {Mn : SuccMe
     simp only [lam, Providers.PathDecomp.stLift, dite_eq_left hA']
   rw [heL]
   have hseq := StageSuccessor.path_lift_family hi (Classical.choose hA.2) R R
-    p.1 (G.actual p).1 ⟨(G.actual p).2, p.2⟩
+    p.val (G.actual p).1 ⟨(G.actual p).2, p.property⟩
   rw [native_actual_ladderOmega_eq_univ hi p ρ] at hseq
   have hc := WeakEntryProofs.liftSequence_of_on_univ _ R R _ _ Mn.N g _ hseq
   have hb := (hc.2.2.2.2.2.1 g le_rfl n m α (Fin.last g) 0 t ht).1

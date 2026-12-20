@@ -121,7 +121,7 @@ theorem covGForm_mono {Mn : SuccMenu} {G : GenStage D hr Dm b j₀} {m N p depth
 omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) →
   MeasurableSpace (hr r)] in
 theorem covGradForm_mono {Mn : SuccMenu} {G : GenStage D hr Dm b j₀} {m p kc : ℕ}
-    {aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root} {π : CompIn G.comps → ℝ}
+    {aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root} {π : CompIn G.comps → ℝ}
     {tp tf ρ Y Y' : ℝ} (h : CovGradForm Mn G m p kc aZ π tp tf ρ Y) (hY : Y ≤ Y') :
     CovGradForm Mn G m p kc aZ π tp tf ρ Y' :=
   hasFluxBound_mono_Y h hY
@@ -130,7 +130,7 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
   MeasurableSpace (hr r)] in
 theorem frontierInnerForm_mono {P : ProvParams} {seedK freshK : ℕ → KernelSpec}
     {φ₀ : Vec 2 → ℝ} {G G' Gr : GenStage D hr Dm b j₀} {m p H J kc : ℕ} {E η₀ : ℝ}
-    {aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root} {π : CompIn G.comps → ℝ}
+    {aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root} {π : CompIn G.comps → ℝ}
     {tp tf ρ Y Y' : ℝ}
     (h : FrontierInnerForm P seedK freshK φ₀ G G' Gr m p H J kc E η₀ aY π tp tf ρ Y)
     (hY : Y ≤ Y') : FrontierInnerForm P seedK freshK φ₀ G G' Gr m p H J kc E η₀ aY π tp tf ρ Y' :=
@@ -140,7 +140,7 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
   MeasurableSpace (hr r)] in
 theorem filterDefectForm_mono' {P : ProvParams} {seedK freshK : ℕ → KernelSpec}
     {φ₀ : Vec 2 → ℝ} {G G' : GenStage D hr Dm b j₀} {m p kc : ℕ} {E η₀ : ℝ}
-    {aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root} {π : CompIn G.comps → ℝ}
+    {aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root} {π : CompIn G.comps → ℝ}
     {tp tf ρ Y Y' : ℝ} (h : FilterDefectForm P seedK freshK φ₀ G G' m p kc E η₀ aZ π tp tf ρ Y)
     (hY : Y ≤ Y') : FilterDefectForm P seedK freshK φ₀ G G' m p kc E η₀ aZ π tp tf ρ Y' :=
   smoothFlux_mono h hY
@@ -714,9 +714,9 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 /-- The zero extension to the components of `G'` of the truncation of a field on `G`. -/
 def ZeroExt (G G' : GenStage D hr Dm bw j₀) {K L : ℕ} (hKL : K ≤ L)
-    (X : ∀ v : CompIn G.comps, ℝ → TorusHk L (hr v.1.root)) (j : CompIn G'.comps) (t : ℝ) :
-    TorusHk K (hr j.1.root) :=
-  if h : j.1 ∈ G.comps then truncateTorusHk hKL (X ⟨j.1, h⟩ t) else 0
+    (X : ∀ v : CompIn G.comps, ℝ → TorusHk L (hr v.val.root)) (j : CompIn G'.comps) (t : ℝ) :
+    TorusHk K (hr j.val.root) :=
+  if h : j.val ∈ G.comps then truncateTorusHk hKL (X ⟨j.val, h⟩ t) else 0
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace
   (hr r)] in
@@ -727,10 +727,10 @@ theorem zeroExt_rep (G G' : GenStage D hr Dm bw j₀) {K L : ℕ} (hKL : K ≤ L
     (hrep : ∀ v, IsClassicalRep (X v t) (fun x => aZ t x v) L) (j : CompIn G'.comps) :
     IsClassicalRep (ZeroExt G G' hKL X j t) (extAZ G G' aZ j t) K := by
   unfold ZeroExt extAZ
-  by_cases h : j.1 ∈ G.comps
+  by_cases h : j.val ∈ G.comps
   · simp only [h, dite_true]
     exact classicalRep_truncate hKL le_rfl _ _
-      (CycleComparison.Reconstruction.isClassicalRep_of_le (hrep ⟨j.1, h⟩) hKL)
+      (CycleComparison.Reconstruction.isClassicalRep_of_le (hrep ⟨j.val, h⟩) hKL)
   · simp only [h, dite_false]
     exact classicalRep_zero le_rfl
 
@@ -824,8 +824,8 @@ theorem readout_trunc_memLp {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K K' L 
     (hYw : ∀ c, MemLp (Yw c) 2 μ) (v : CompIn S) :
     MemLp (fun t => truncateTorusHk h₁ (truncateTorusHk h₂
       (succReadout (hr := hr) m E η L (fun c => Yw c t) v))) 2 μ :=
-  (truncateTorusHk (E := hr v.1.root) h₁).comp_memLp'
-    ((truncateTorusHk (E := hr v.1.root) h₂).comp_memLp' (memLp_succReadout m E η Yw hYw v))
+  (truncateTorusHk (E := hr v.val.root) h₁).comp_memLp'
+    ((truncateTorusHk (E := hr v.val.root) h₂).comp_memLp' (memLp_succReadout m E η Yw hYw v))
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace
   (hr r)] in
@@ -998,7 +998,7 @@ theorem filterDefectForm_mono {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr
     [∀ r, CompleteSpace (hr r)]
     {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ} {P : ProvParams} {seedK freshK : ℕ → KernelSpec}
     {φ₀ : Vec 2 → ℝ} {G G' : GenStage D hr Dm bw j₀} {m p kc : ℕ} {E η₀ : ℝ}
-    {aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root} {π : CompIn G.comps → ℝ}
+    {aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root} {π : CompIn G.comps → ℝ}
     {tp tf ρ Y Y' : ℝ} (h : FilterDefectForm P seedK freshK φ₀ G G' m p kc E η₀ aZ π tp tf ρ Y)
     (hY : Y ≤ Y') : FilterDefectForm P seedK freshK φ₀ G G' m p kc E η₀ aZ π tp tf ρ Y' :=
   ⟨h.1, hasFluxBound_mono_Y h.2 hY⟩
@@ -1030,14 +1030,14 @@ theorem filterCoeffSmooth_at_ctx [∀ r, Nontrivial (hr r)]
   have hGrlevel : c.G'.level = c.m - 1 := by rw [c.hactual.2.1, c.hlevel]
   have hj : j₀ + 3 ≤ c.m := le_trans (le_max_right _ _) hm
   intro v u γ d t
-  have hres : 0 ≤ compReserve kI v.1 :=
+  have hres : 0 ≤ compReserve kI v.val :=
     AVRegularity.Providers.CascadeInvariants.compReserve_nonneg_of_succ kI (H := H) hprod
       (AVRegularity.Providers.CascadeInvariants.grade_le_of_succ
         (AVRegularity.Providers.CascadeInvariants.grade_le_of_cascade c.hseed.2.1 c.hcascade)
           c.hactual v)
   refine ⟨native_physCoeff_all_order_smooth hctx hslot hnat (by omega) (by omega) hbw
     (Construction.Stream.ocEpsilon_pos (by rw [c.hΛ]; omega)) t t v u γ hres
-    ((Buffer.compReserve_le_one kI v.1).trans (by norm_num)) n d t ⟨le_rfl, le_rfl⟩,
+    ((Buffer.compReserve_le_one kI v.val).trans (by norm_num)) n d t ⟨le_rfl, le_rfl⟩,
     Buffer.native_physCoeff_periodic hnat hshift v u γ d t⟩
 
 /-- **The facts of the readout at a context.** -/

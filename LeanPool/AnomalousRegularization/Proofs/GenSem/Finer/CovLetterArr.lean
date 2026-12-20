@@ -387,11 +387,11 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 /-- The index type of the direct flux: an admissible context over the slot `p` of the level of `G`
 and a time. -/
 def directEnv (G : GenStage D hr Dm b j₀) (p : OddSlot) : UEnv (StageCtx D b j₀ G.level p × ℝ) where
-  E := ⟨D, b, j₀, G.level, p.1, ⟨0, [], 0, []⟩, 1, 0, G.exports, ∅⟩
+  E := ⟨D, b, j₀, G.level, p.val, ⟨0, [], 0, []⟩, 1, 0, G.exports, ∅⟩
   time l := l.2
   base l := l.1.1
   U _ := Set.univ
-  W := {l | l.2 ∈ ocPulseWindow D.α D.q D.Λ G.level p.1}
+  W := {l | l.2 ∈ ocPulseWindow D.α D.q D.Λ G.level p.val}
 
 /-- A component of the cell mean of an integrable vector field. -/
 theorem fieldCellMean_apply {F : Vec 2 → Vec 2} (hF : IntegrableOn F AVenhance.unitCube)
@@ -416,7 +416,7 @@ theorem directFlux_famRep (hζ : IsFastProfile D.ζ) (G : GenStage D hr Dm b j�
     ∃ c : Gen .fam G.level p.1, Gen.IsScheduled D c ∧ Gen.FromSeed G.exports c ∧
       ∃ fc : GenSort.Sem .fam, Gen.Denotes D b j₀ c fc ∧
         ∀ (cc : StageCtx D b j₀ G.level p), ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
-          fluxCoeff (directFlux G p cc γ ords t) d I 0 κ = fc t cc.1 := by
+          fluxCoeff (directFlux G p cc γ ords t) d I 0 κ = fc t cc.val := by
   classical
   set V := directEnv G p with hV
   -- the mean of one old flux entry

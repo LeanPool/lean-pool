@@ -853,7 +853,7 @@ theorem exists_liftGenSetup (D : OCData) (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile
     (hedge : ∀ A, IsAdmissibleChain D b j₀ m k A →
       ∀ τ ∈ Icc (D.slotStart m k / D.cellScaleSq m)
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m),
-      ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ),
+      ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ),
         γ ∈ (familyLiftData D m k A ρ (edge A)).edge v u d → ∀ α c,
           ContDiffOn ℝ (R : WithTop ℕ∞) (fun p : Vec 2 × Vec 2 => γ.coeff α τ p.1 p.2 c)
             (ladderOmega D b j₀ m k A ρ ×ˢ univ))

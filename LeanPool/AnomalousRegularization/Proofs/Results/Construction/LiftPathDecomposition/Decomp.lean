@@ -296,8 +296,8 @@ theorem rootPathMap_concat (r₀ : ℕ) (l : List (Σ (a c : ℕ), hr a →L[ℝ
 theorem stageSteps_compMap : ∀ {g : ℕ} {w v : CompIn G.comps}
     (q : (stageFam G c₀ lam p c).Walk g w v),
     (stageFam G c₀ lam p c).compMap q =
-      rootPathMap hr w.1.root
-        (StagePath.mapList ⟨stageSteps G c₀ lam p c q, stageSteps_joined q⟩) v.1.root
+      rootPathMap hr w.val.root
+        (StagePath.mapList ⟨stageSteps G c₀ lam p c q, stageSteps_joined q⟩) v.val.root
   | 0, w, v, ⟨h⟩ => by
       subst h
       simp [FamData.compMap, StagePath.mapList, rootPathMap]
@@ -307,7 +307,7 @@ theorem stageSteps_compMap : ∀ {g : ℕ} {w v : CompIn G.comps}
             w v),
             stageSteps_joined _⟩ : StagePath G (g + 1)) =
           StagePath.mapList ⟨stageSteps G c₀ lam p c q, stageSteps_joined q⟩ ++
-            [⟨u.1.root, v.1.root, (G.fam.identity v u γ).map⟩] := by
+            [⟨u.1.root, v.val.root, (G.fam.identity v u γ).map⟩] := by
         unfold StagePath.mapList
         rw [List.ofFn_succ']
         simp only [List.concat_eq_append]

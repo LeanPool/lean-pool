@@ -34,12 +34,12 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
 /-- The trace of the first coarse family: `g` on the old components, `0` on the new ones. -/
 def terminalTrace (Gw Gt : GenStage D ScalarH Dm b j₀) {K : ℕ}
-    (g : ∀ v : CompIn Gw.comps, TorusHk K (ScalarH v.1.root)) :
+    (g : ∀ v : CompIn Gw.comps, TorusHk K (ScalarH v.val.root)) :
     ∀ v' : CompIn Gt.comps, TorusHk K (ScalarH v'.1.root) :=
   fun v' => if hv : v'.1 ∈ Gw.comps then g ⟨v'.1, hv⟩ else 0
 
 theorem terminalTrace_isTrace (Gw Gt : GenStage D ScalarH Dm b j₀) {K : ℕ}
-    (g : ∀ v : CompIn Gw.comps, TorusHk K (ScalarH v.1.root)) :
+    (g : ∀ v : CompIn Gw.comps, TorusHk K (ScalarH v.val.root)) :
     IsTerminalTrace Gw Gt g (terminalTrace Gw Gt g) :=
   ⟨fun _ hv => by simp only [terminalTrace, hv, ↓reduceDIte],
     fun _ hv => by simp only [terminalTrace, hv, ↓reduceDIte]⟩
@@ -47,7 +47,7 @@ theorem terminalTrace_isTrace (Gw Gt : GenStage D ScalarH Dm b j₀) {K : ℕ}
 /-- A sum over one finset of components, restricted to a second, is at most the sum over the
 second (nonnegative terms). -/
 theorem sum_compIn_ite_le {S S' : Finset Comp} (f : Comp → ℝ) (hf : ∀ c ∈ S, 0 ≤ f c) :
-    ∑ v : CompIn S', (if v.1 ∈ S then f v.1 else 0) ≤ ∑ v : CompIn S, f v.1 := by
+    ∑ v : CompIn S', (if v.val ∈ S then f v.val else 0) ≤ ∑ v : CompIn S, f v.val := by
   rw [Finset.sum_coe_sort S' (fun c => if c ∈ S then f c else 0), Finset.sum_coe_sort S f,
     ← Finset.sum_filter]
   exact Finset.sum_le_sum_of_subset_of_nonneg (fun c hc => (Finset.mem_filter.mp hc).2)
@@ -57,8 +57,8 @@ theorem sum_compIn_ite_le {S S' : Finset Comp} (f : Comp → ℝ) (hf : ∀ c �
 at most that of `g`. -/
 theorem terminalTrace_weightedNorm_le (Gw Gt : GenStage D ScalarH Dm b j₀) (lawW lawT : BirthLaw)
     (ρ : ℝ) {K : ℕ} (g : ∀ v : CompIn Gw.comps, TorusHk K (ScalarH v.1.root))
-    (hmass : ∀ (v' : CompIn Gt.comps) (hv : v'.1 ∈ Gw.comps),
-      Gt.mass lawT v' = Gw.mass lawW ⟨v'.1, hv⟩)
+    (hmass : ∀ (v' : CompIn Gt.comps) (hv : v'.val ∈ Gw.comps),
+      Gt.mass lawT v' = Gw.mass lawW ⟨v'.val, hv⟩)
     (hpos : ∀ v, 0 ≤ Gw.mass lawW v) :
     weightedNorm ρ (Gt.mass lawT) (fun _ => 1) (terminalTrace Gw Gt g) ≤
       weightedNorm ρ (Gw.mass lawW) (fun _ => 1) g := by
@@ -68,19 +68,19 @@ theorem terminalTrace_weightedNorm_le (Gw Gt : GenStage D ScalarH Dm b j₀) (la
     (Gw.mass lawW ⟨c, hc⟩ / 1 ^ 2)⁻¹ * factorialNormSq ρ (g ⟨c, hc⟩).val else 0
   have hterm : ∀ v' : CompIn Gt.comps,
       (Gt.mass lawT v' / 1 ^ 2)⁻¹ * factorialNormSq ρ (terminalTrace Gw Gt g v').val =
-        if v'.1 ∈ Gw.comps then F v'.1 else 0 := by
+        if v'.val ∈ Gw.comps then F v'.val else 0 := by
     intro v'
-    by_cases hv : v'.1 ∈ Gw.comps
+    by_cases hv : v'.val ∈ Gw.comps
     · simp only [terminalTrace, hv, ↓reduceDIte, ↓reduceIte, F, hmass v' hv]
     · simp only [terminalTrace, hv, ↓reduceDIte, ↓reduceIte, ZeroMemClass.coe_zero]
-      rw [show factorialNormSq ρ (0 : JetL2 _ K (ScalarH v'.1.root)) = 0 by
+      rw [show factorialNormSq ρ (0 : JetL2 _ K (ScalarH v'.val.root)) = 0 by
         simp [factorialNormSq, derivativeNormSq]]
       ring
   have hgw : ∀ v : CompIn Gw.comps, (Gw.mass lawW v / 1 ^ 2)⁻¹ * factorialNormSq ρ (g v).val =
       F v.1 := by
     intro v
     simp only [F, v.2, ↓reduceDIte]
-  calc _ = ∑ v' : CompIn Gt.comps, (if v'.1 ∈ Gw.comps then F v'.1 else 0) :=
+  calc _ = ∑ v' : CompIn Gt.comps, (if v'.val ∈ Gw.comps then F v'.val else 0) :=
         Finset.sum_congr rfl fun v' _ => hterm v'
     _ ≤ ∑ v : CompIn Gw.comps, F v.1 := by
         refine sum_compIn_ite_le F fun c hc => ?_
@@ -206,7 +206,7 @@ theorem seedDatum_weightedNorm_le (Gt : GenStage D ScalarH Dm b j₀)
         (fun w : CompIn seed.comps => truncateTorusHk (Nat.zero_le K) (Z (ι.symm w) s)) ≤ E := by
   unfold weightedNorm massNormSq
   -- the seed sum is the retained order-zero sum at `s`
-  have hsum : (∑ w : CompIn seed.comps, (rootM w.1.root / 1 ^ 2)⁻¹ *
+  have hsum : (∑ w : CompIn seed.comps, (rootM w.val.root / 1 ^ 2)⁻¹ *
         factorialNormSq 1 (truncateTorusHk (Nat.zero_le K) (Z (ι.symm w) s)).val) =
       ∑ v : CompIn Gt.comps, (Gt.mass lawT v)⁻¹ *
         factorialNormSq ρ (truncateTorusHk (Nat.zero_le K) (Z v s)).val := by
@@ -288,12 +288,12 @@ theorem kernelOf_width_pos (Pt : ProvParams) (r₁ r₂ : ℝ) (n₁ n₂ : ℕ+
 
 /-- The old components keep their masses under the terminal law. -/
 theorem terminal_old_mass {Gw Gt : GenStage D ScalarH Dm b j₀} {lawW lawT : BirthLaw}
-    (hroots : ∀ v : CompIn Gw.comps, v.1.births = []) (hroot : lawT.rootMass = lawW.rootMass)
-    (v' : CompIn Gt.comps) (hv : v'.1 ∈ Gw.comps) :
-    Gt.mass lawT v' = Gw.mass lawW ⟨v'.1, hv⟩ := by
-  change compMass D.q D.Λ lawT v'.1 = compMass D.q D.Λ lawW v'.1
+    (hroots : ∀ v : CompIn Gw.comps, v.val.births = []) (hroot : lawT.rootMass = lawW.rootMass)
+    (v' : CompIn Gt.comps) (hv : v'.val ∈ Gw.comps) :
+    Gt.mass lawT v' = Gw.mass lawW ⟨v'.val, hv⟩ := by
+  change compMass D.q D.Λ lawT v'.val = compMass D.q D.Λ lawW v'.val
   unfold compMass
-  rw [hroots ⟨v'.1, hv⟩, hroot]
+  rw [hroots ⟨v'.val, hv⟩, hroot]
   simp only [List.map_nil, List.prod_nil]
 
 /-- **The coarse solution and its energy.** From the retained certificate, the drift data and a
@@ -306,8 +306,8 @@ theorem coarse_solution (Pt : ProvParams) (seedKt freshKt : ℕ → KernelSpec) 
     (hπT : ∀ v, 0 < Gt.mass lawT v)
     (hwidth : ∀ v u (γ : Gt.fam.Γ v u), 0 < (Gt.kernelOf Pt seedKt freshKt v u γ).width)
     (hπW : ∀ v, 0 ≤ Gw.mass lawW v)
-    (hmass : ∀ (v' : CompIn Gt.comps) (hv : v'.1 ∈ Gw.comps),
-      Gt.mass lawT v' = Gw.mass lawW ⟨v'.1, hv⟩)
+    (hmass : ∀ (v' : CompIn Gt.comps) (hv : v'.val ∈ Gw.comps),
+      Gt.mass lawT v' = Gw.mass lawW ⟨v'.val, hv⟩)
     (B₀ : ℝ) (hB₀ : 1 ≤ B₀) (hdrift : CoarseDriftAt D M B₀) (hcr1 : cr ≤ 1)
     (g : ∀ v : CompIn Gw.comps, TorusHk K (ScalarH v.1.root)) :
     ∃ (U : ∀ v : CompIn Gt.comps, ℝ → TorusHk K (ScalarH v.1.root))

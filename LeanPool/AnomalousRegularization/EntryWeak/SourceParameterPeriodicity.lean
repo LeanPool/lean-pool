@@ -424,9 +424,9 @@ theorem realJetFourier_weight_memLp (K : ℕ) (f : TorusHk K ℝ) (a : JetIndex2
   let a0 := appendJetIndex K a 0 (by omega)
   let a1 := appendJetIndex K a 1 (by omega)
   let a01 := appendJetIndex K a0 1 (by dsimp only [a0, appendJetIndex]; omega)
-  have hh := (((realJetFourier K f a).property.norm.add
-    (realJetFourier K f a0).property.norm).add (realJetFourier K f a1).property.norm).add
-      (realJetFourier K f a01).property.norm
+  have hh := (((realJetFourier K f a).memℓp.norm.add
+    (realJetFourier K f a0).memℓp.norm).add (realJetFourier K f a1).memℓp.norm).add
+      (realJetFourier K f a01).memℓp.norm
   apply hh.mono
   intro k
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos (latticeWeight_pos k)]

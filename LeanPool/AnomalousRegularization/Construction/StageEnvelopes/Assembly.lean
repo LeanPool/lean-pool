@@ -97,8 +97,8 @@ structure ContextEnvelopeInput (p : ContextEnvelopeParameters)
   wavelength_le : D.eps G.level ≤ D.eps (G.level - 1)
   inner_nonneg : 0 ≤ mres
   inner_le : mres ≤ p.innerReserve
-  reserve_le : ∀ v : CompIn G.comps, p.certReserve ≤ compReserve k v.1
-  reserve_upper : ∀ v : CompIn G.comps, compReserve k v.1 ≤ 2
+  reserve_le : ∀ v : CompIn G.comps, p.certReserve ≤ compReserve k v.val
+  reserve_upper : ∀ v : CompIn G.comps, compReserve k v.val ≤ 2
   slot_order : k.Ks ≤ p.Ks
   slow_order : k.Kan ≤ p.Kan
   fast_order : k.Lan ≤ p.Lan

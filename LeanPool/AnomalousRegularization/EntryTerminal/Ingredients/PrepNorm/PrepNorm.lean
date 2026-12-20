@@ -307,7 +307,7 @@ theorem rawError_datum (π : ι → ℝ) (K : ι → ℕ) {Kw Kh : ℕ} (hK : �
     (Tm : (∀ u, TorusHk 0 (h u)) →ₗ[ℝ] (∀ v, TorusHk (max Kh (K v)) (h v))) {D : ℕ}
     {ν tS tp ρs ρold E Pacc CP : ℝ} {b : ℝ → Vec 2 → Vec 2}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
     (herr : IsRawMassError π K Kh D ν tS tp ρs ρold E Pacc CP b A Tm)
     (X : ∀ v, TorusHk Kw (h v)) (u : ∀ v, ℝ → TorusHk (K v) (h v))
     (w : ∀ v, ℝ → TorusHk (K v + 1) (h v))
@@ -328,7 +328,7 @@ theorem rawError_constant (π : ι → ℝ) (K : ι → ℕ) {Kw Kh : ℕ} (hK :
     (Tm : (∀ u, TorusHk 0 (h u)) →ₗ[ℝ] (∀ v, TorusHk (max Kh (K v)) (h v))) {D : ℕ}
     {ν tS tp ρs ρold E Pacc CP : ℝ} {b : ℝ → Vec 2 → Vec 2}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
     (herr : IsRawMassError π K Kh D ν tS tp ρs ρold E Pacc CP b A Tm)
     (X : ∀ v, TorusHk Kw (h v)) :
     Real.sqrt (massNormSq (E := h) (K := K) ρs π
@@ -356,7 +356,7 @@ theorem normOp_error_bound (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (K : ι →
     (Tm : (∀ u, TorusHk 0 (h u)) →ₗ[ℝ] (∀ v, TorusHk (max Kh (K v)) (h v))) {D : ℕ}
     {ν tS tp ρs ρold E Pacc CP : ℝ} {b : ℝ → Vec 2 → Vec 2}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
     (herr : IsRawMassError π K Kh D ν tS tp ρs ρold E Pacc CP b A Tm)
     (X : ∀ v, TorusHk Kw (h v)) (u : ∀ v, ℝ → TorusHk (K v) (h v))
     (w : ∀ v, ℝ → TorusHk (K v + 1) (h v))
@@ -680,7 +680,7 @@ theorem normOp_error_total (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (K : ι →
     (Tm : (∀ u, TorusHk 0 (h u)) →ₗ[ℝ] (∀ v, TorusHk (max Kh (K v)) (h v))) {D : ℕ}
     {ν tS tp ρs ρold E Pacc CP : ℝ} {b : ℝ → Vec 2 → Vec 2}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
     (herr : IsRawMassError π K Kh D ν tS tp ρs ρold E Pacc CP b A Tm)
     (hCP : 0 ≤ CP) (hE : 0 ≤ E ^ Pacc) {ρ' : ℝ} (hρ0 : 0 ≤ ρold) (hρ' : ρold ≤ ρ')
     (X : ∀ v, TorusHk Kw (h v)) (u : ∀ v, ℝ → TorusHk (K v) (h v))
@@ -814,7 +814,7 @@ theorem prepNorm_pair_gen (π : ι → ℝ) (hπ : ∀ v, 0 < π v) (K : ι → 
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     {ν aM tp tp' ϱ ρm ρ ρ' E E' x QT CP CR A CK' Cc F q e e0 : ℝ}
     {Acoef : ∀ (i i' : ι) (d : admissibleOrders K D' i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
     (hmod : IsRawMassModel π K Kh ρm CR Tm)
     (herr : IsRawMassError π K Kh D' ν aM tp ϱ ϱ E QT CP (streamVel φ) Acoef Tm)
     (X Y : ∀ v, TorusHk Kw (h v))

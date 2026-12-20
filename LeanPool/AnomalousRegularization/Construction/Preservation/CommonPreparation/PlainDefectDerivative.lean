@@ -543,7 +543,7 @@ def RawCopiedPlainEnergyStatement : Prop :=
     Providers.WeakGen.Comparison.TorusDriftData ν ρ a b v Kmax →
   ∀ (π : ι → ℝ), (∀ i, 0 < π i) →
   ∀ A : ∀ x y : ι × Fin (H + 1), (d : admissibleOrders K D x y) → ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h y.1)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h y.1)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h x.1)),
     (∀ x y d, coefficientSeminorm ρ (K x) a b (A x y d) ≠ ⊤) →
     (∀ x y d, Measurable (fun p : Set.Icc a b × Vec 2 => A x y d p.1 p.2)) →
@@ -594,7 +594,7 @@ private theorem raw_copy_rank_schur
     (ν ρ a b : ℝ) (hν : 0 < ν) (hρ : 0 < ρ)
     (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
     (A : ∀ x y : ι × Fin (H + 1), (d : admissibleOrders K D x y) → ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h y.1)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h y.1)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h x.1)))
     (hfw : ∀ x y d, x.2.val ≠ y.2.val + 1 → ∀ t ∈ Set.Icc a b, A x y d t = 0)
     (S : ℝ) (hS : 0 ≤ S)
@@ -1081,7 +1081,7 @@ private theorem preparation_plain_derivative_energy_continuous {K : ℕ}
   intro w _
   exact (((PiLp.proj (𝕜 := ℝ) 2
     (fun _ : JetIndex2 K => Lp E 2 (volume.restrict unitCube)) ⟨j, w⟩).continuous.comp
-      continuous_subtype_val).norm.pow 2)
+      continuous_subtypeVal).norm.pow 2)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 private theorem preparation_plain_defect_derivative_continuous
@@ -1096,7 +1096,7 @@ private theorem preparation_plain_defect_derivative_continuous
   have hc : Continuous (fun u : TorusHk (k + L) E => u.val β) :=
     (PiLp.proj (𝕜 := ℝ) 2
       (fun _ : JetIndex2 (k + L) => Lp E 2 (volume.restrict unitCube)) β).continuous.comp
-        continuous_subtype_val
+        continuous_subtypeVal
   change Continuous (fun u : TorusHk (k + L) E =>
     ‖u.val β - S.op φ₀ hφ t (u.val β)‖ ^ 2)
   exact (hc.sub ((S.op φ₀ hφ t).continuous.comp hc)).norm.pow 2

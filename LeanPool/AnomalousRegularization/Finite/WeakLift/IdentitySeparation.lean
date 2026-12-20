@@ -177,32 +177,32 @@ theorem weak_readoutMatrix_entry (D : OCData) (N J m : ℕ) (η : ℝ)
     (hN : 1 ≤ N) (hJ : 1 ≤ J) (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ)
     (hη : 0 ≤ η) {S S' : Finset Comp} (v : CompIn S) (c : CompIn S') :
     0 ≤ readoutMatrix m (D.eps (m - 1)) η
-      (fun v : CompIn S => weakMass D N J η v.1)
-      (fun c : CompIn S' => weakMass D N J η c.1) v c ∧
+      (fun v : CompIn S => weakMass D N J η v.val)
+      (fun c : CompIn S' => weakMass D N J η c.val) v c ∧
     readoutMatrix m (D.eps (m - 1)) η
-      (fun v : CompIn S => weakMass D N J η v.1)
-      (fun c : CompIn S' => weakMass D N J η c.1) v c ≤ 1 := by
+      (fun v : CompIn S => weakMass D N J η v.val)
+      (fun c : CompIn S' => weakMass D N J η c.val) v c ≤ 1 := by
   classical
   unfold readoutMatrix
   dsimp only
   split_ifs with hp
   · rw [← hp]
     have hpos := weakMass_pos D N J η hN hJ
-      (fun i => (Scales.epsilon_basic (m := i) hq hΛ).1) (compParent m c.1)
-    have hratio : (Real.sqrt (weakMass D N J η (compParent m c.1)))⁻¹ *
-        Real.sqrt (weakMass D N J η c.1) ≤ 1 := by
+      (fun i => (Scales.epsilon_basic (m := i) hq hΛ).1) (compParent m c.val)
+    have hratio : (Real.sqrt (weakMass D N J η (compParent m c.val)))⁻¹ *
+        Real.sqrt (weakMass D N J η c.val) ≤ 1 := by
       rw [← div_eq_inv_mul, div_le_one (Real.sqrt_pos.mpr hpos)]
-      exact Real.sqrt_le_sqrt (weakMass_parent_le D N J m η hN hJ hq hΛ hη c.1)
-    have hcoeff := readout_coefficient_le_one hq hΛ hη m c.1
-    have hcoeff0 : 0 ≤ D.eps (m - 1) ^ (η * (compWord m c.1).length) :=
+      exact Real.sqrt_le_sqrt (weakMass_parent_le D N J m η hN hJ hq hΛ hη c.val)
+    have hcoeff := readout_coefficient_le_one hq hΛ hη m c.val
+    have hcoeff0 : 0 ≤ D.eps (m - 1) ^ (η * (compWord m c.val).length) :=
       Real.rpow_nonneg (Scales.epsilon_basic (m := m - 1) hq hΛ).1.le _
     constructor
     · exact mul_nonneg (mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)) hcoeff0)
         (Real.sqrt_nonneg _)
     · calc
-        _ = ((Real.sqrt (weakMass D N J η (compParent m c.1)))⁻¹ *
-            Real.sqrt (weakMass D N J η c.1)) *
-            D.eps (m - 1) ^ (η * (compWord m c.1).length) := by ring
+        _ = ((Real.sqrt (weakMass D N J η (compParent m c.val)))⁻¹ *
+            Real.sqrt (weakMass D N J η c.val)) *
+            D.eps (m - 1) ^ (η * (compWord m c.val).length) := by ring
         _ ≤ 1 * 1 := mul_le_mul hratio hcoeff hcoeff0 zero_le_one
         _ = 1 := one_mul 1
   · exact ⟨le_rfl, zero_le_one⟩
@@ -304,7 +304,7 @@ theorem weak_readoutCLM_norm_le_card (D : OCData) (N J m : ℕ) (η C : ℝ)
     (hη : 0 ≤ η) {S S' : Finset Comp} (hS : (S.card : ℝ) ≤ C)
     (hS' : (S'.card : ℝ) ≤ C) (hC : 0 ≤ C) :
     ‖readoutCLM m (D.eps (m - 1)) η
-      (fun v : CompIn S => weakMass D N J η v.1)
+      (fun v : CompIn S => weakMass D N J η v.val)
       (fun c : CompIn S' => weakMass D N J η c.1)‖ ≤ C := by
   classical
   apply readoutCLM_norm_le_schur _ _ _ _ _ _ hC
@@ -505,12 +505,12 @@ theorem weak_readout_normalized (D : OCData) (N J i : ℕ) (η : ℝ)
         (fun v : CompIn S' => weakMass D N J η v.1)
         (compField (fun v => weakMass D N J η v.1) (fun x v => g v x) x) =
       toCompSpace (fun v : CompIn S => weakMass D N J η v.1)
-        (fun v => ∑ c : CompIn S', if compParent i c.1 = v.1 then
-          (D.eps (i - 1) ^ η) ^ (compWord i c.1).length * g c x else 0) := by
+        (fun v => ∑ c : CompIn S', if compParent i c.val = v.1 then
+          (D.eps (i - 1) ^ η) ^ (compWord i c.val).length * g c x else 0) := by
   classical
   ext v
   change (∑ c : CompIn S', readoutMatrix i (D.eps (i - 1)) η _ _ v c *
-      ((Real.sqrt (weakMass D N J η c.1))⁻¹ * g c x)) =
+      ((Real.sqrt (weakMass D N J η c.val))⁻¹ * g c x)) =
     (Real.sqrt (weakMass D N J η v.1))⁻¹ * _
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
@@ -518,13 +518,13 @@ theorem weak_readout_normalized (D : OCData) (N J i : ℕ) (η : ℝ)
   dsimp only [readoutMatrix]
   split_ifs
   · have hp := WeakEntryProofs.weakMass_pos D N J η hN hJ
-      (fun m => (Scales.epsilon_basic (m := m) hq hΛ).1) c.1
+      (fun m => (Scales.epsilon_basic (m := m) hq hΛ).1) c.val
     rw [Real.rpow_mul_natCast (x := D.eps (i - 1)) (Scales.epsilon_basic (m := i - 1) hq hΛ).1.le]
-    have hn : Real.sqrt (weakMass D N J η c.1) ≠ 0 := (Real.sqrt_pos.mpr hp).ne'
+    have hn : Real.sqrt (weakMass D N J η c.val) ≠ 0 := (Real.sqrt_pos.mpr hp).ne'
     calc
       _ = ((Real.sqrt (weakMass D N J η v.1))⁻¹ *
-          (D.eps (i - 1) ^ η) ^ (compWord i c.1).length * g c x) *
-          (Real.sqrt (weakMass D N J η c.1) * (Real.sqrt (weakMass D N J η c.1))⁻¹) := by ring
+          (D.eps (i - 1) ^ η) ^ (compWord i c.val).length * g c x) *
+          (Real.sqrt (weakMass D N J η c.val) * (Real.sqrt (weakMass D N J η c.val))⁻¹) := by ring
       _ = _ := by rw [mul_inv_cancel₀ hn, mul_one, mul_assoc]
   · simp only [zero_mul, mul_zero]
 

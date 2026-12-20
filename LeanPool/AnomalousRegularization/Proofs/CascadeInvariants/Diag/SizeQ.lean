@@ -191,7 +191,7 @@ theorem arrJetGQ_diagChildQ {m : ℕ} {k : ℤ} {𝒜 : Set RealChain} {ρ : ℝ
     hX'
   have hWS : ∀ q ∈ W, q.2.WellSlotted := fun q hq => (hS.hA q.2 hq.1).1
   have hw : Real.toNNReal ρ ≠ 0 := (Real.toNNReal_pos.mpr hρ).ne'
-  have hed : ∀ (v u : Fin 1) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (c : Fin 2),
+  have hed : ∀ (v u : Fin 1) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (c : Fin 2),
       (liftEnv D bw j₀ 𝒮 m k ρ 𝒜 (fun _ => Set.univ) t₀ t₁).IsURepP X' (fun l Y z =>
         (((familyLiftData D m k l.1 ρ
           ((fun _ => (fun _ _ _ => [] : ConstituentEdges Dm (fun _ : Fin 1 => ℝ))) l.1)).edge
@@ -683,7 +683,7 @@ end Facts
 /-- The index of the bridge leaves: the slot, the entry `(c, g)` and a jet word of length at most
 `n_J`. -/
 abbrev BLeafIdx (nJ : ℕ) : Type := OddSlot × Fin 2 × Fin 2 × (Σ r : Fin (nJ + 1), DerivativeWord2
-  r.1)
+  r.val)
 
 /-- The length of the jet word of a bridge leaf. -/
 def BLeafIdx.len {nJ : ℕ} (x : BLeafIdx nJ) : ℕ := x.2.2.2.1.1
@@ -734,11 +734,11 @@ theorem bleaf_ctx (s : GenSort) (i' : ℕ) (p : ℤ) (e : Gen s i' p) (hs : s �
 /-- **The leaves of a slot**, in the form of the sized bridge arrays. -/
 theorem bleaf_leaf (pc : OddSlot) (c : Fin 2)
     (hex : ∀ (g : Fin 2) (r : ℕ) (β : DerivativeWord2 r), r ≤ nJ →
-      ∃ e : Gen .ctx i pc.1, CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i pc.1)
-        (leafSem D i (schedSlots D i pc.1) c g β) e)
+      ∃ e : Gen .ctx i pc.val, CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i pc.val)
+        (leafSem D i (schedSlots D i pc.val) c g β) e)
     (g : Fin 2) (r : ℕ) (β : DerivativeWord2 r) (hr : r ≤ nJ) :
-    ∃ (e : Gen .ctx i pc.1) (code : ℤ), CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i pc.1)
-        (leafSem D i (schedSlots D i pc.1) c g β) e ∧
+    ∃ (e : Gen .ctx i pc.val) (code : ℤ), CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i pc.val)
+        (leafSem D i (schedSlots D i pc.val) c g β) e ∧
       bleaf D bw j₀ 𝒮 i nJ Δ μ₀ σ KB (markE code e) = some (leafProf bw Δ μ₀ r (σ ^ r * KB)) := by
   set x : BLeafIdx nJ := (pc, c, g, ⟨⟨r, Nat.lt_succ_of_le hr⟩, β⟩) with hx
   exact ⟨bleafExpr D bw j₀ 𝒮 i nJ x, bleafCode nJ x, bleafExpr_spec x (hex g r β hr),
@@ -756,8 +756,8 @@ theorem leavesCertified_bleaf {CH Υ : ℝ} (env : ChainEnv D bw CH Υ j₀) (hi
     {Dm sX sZ N : ℕ} {ρ : ℝ} {Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)}
     (hRX : nJ + Dm + 2 ≤ sX) (hRZ : nJ + Dm + 2 ≤ sZ)
     (𝒜 : ℤ → Set RealChain) (t₀ t₁ : ℤ → ℝ)
-    (B : ∀ pc : OddSlot, BridgeCtx D bw j₀ 𝒮 i pc.1 (slotCtx D bw j₀ i pc.1) Dm ρ sX sZ N Cc0
-      (schedSlots D i pc.1) 𝒜 t₀ t₁)
+    (B : ∀ pc : OddSlot, BridgeCtx D bw j₀ 𝒮 i pc.val (slotCtx D bw j₀ i pc.val) Dm ρ sX sZ N Cc0
+      (schedSlots D i pc.val) 𝒜 t₀ t₁)
     (hex : ∀ x : BLeafIdx nJ, ∃ e : Gen .ctx i x.1.1, CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i x.1.1)
       (leafSem D i (schedSlots D i x.1.1) x.2.1 x.2.2.1 x.2.2.2.2) e) :
     LeavesCertified D bw j₀

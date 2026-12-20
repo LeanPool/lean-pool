@@ -425,11 +425,11 @@ theorem cellEnergyNorm_finset_sum_le_two {J : Type*}
     (hfinite : ∀ j ∈ s, cellEnergyNorm Set.univ (D j) < ⊤) :
     cellEnergyNorm Set.univ (∑ j ∈ s, D j) ≤ 2 * ∑ j ∈ s, cellEnergyNorm Set.univ (D j) := by
   classical
-  let F := fun j : s => D j.1
+  let F := fun j : s => D j.val
   have hs : (∑' j : s, cellEnergyNorm Set.univ (F j)) < ⊤ := by
     rw [tsum_fintype]
-    exact ENNReal.sum_lt_top.mpr (fun j _ => hfinite j.1 j.2)
-  have hb := cellEnergyNorm_tsum_le F (fun j a => hD j.1 j.2 a) hs
+    exact ENNReal.sum_lt_top.mpr (fun j _ => hfinite j.val j.property)
+  have hb := cellEnergyNorm_tsum_le F (fun j a => hD j.val j.property a) hs
   have he : (∑ j ∈ s, D j) = (fun t a x => ∑' j : s, F j t a x) := by
     funext t a x
     rw [tsum_fintype]

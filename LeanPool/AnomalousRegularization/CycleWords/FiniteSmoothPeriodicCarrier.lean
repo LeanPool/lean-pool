@@ -202,14 +202,14 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 -/
 def coupledStoredFlux (κ : ι → ℕ)
     (A : ∀ i j (d : admissibleOrders κ D i j), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (w : ∀ i, PlaneHk Set.univ (κ i + 1) (h i)) (i : ι) (t : ℝ) (z : Vec 2) :
     PiLp 2 (fun _ : Fin 2 => h i) :=
   ∑ j, ∑ d : admissibleOrders κ D i j, A i j d t z
     (WithLp.toLp 2 fun word => (w j).toFunction.jet
-      ⟨⟨d.1 - 1, by
-        have hd := Finset.mem_filter.mp d.2
+      ⟨⟨d.val - 1, by
+        have hd := Finset.mem_filter.mp d.property
         have ho := Finset.mem_Icc.mp hd.1
         omega⟩, word⟩ z)
 
@@ -217,10 +217,10 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
   MeasurableSpace (h i)] in
 theorem coupledSolution_truncate (κ κ' : ι → ℕ) (hκ : ∀ i, κ' i ≤ κ i)
     (A : ∀ i j (d : admissibleOrders κ D i j), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (A' : ∀ i j (d : admissibleOrders κ' D i j), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (ν a b : ℝ) (v : ℝ → Vec 2 → Vec 2)
     (f : ∀ i, PlaneHk Set.univ (κ i) (h i))

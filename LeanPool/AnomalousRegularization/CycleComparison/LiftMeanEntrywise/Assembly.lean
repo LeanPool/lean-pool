@@ -31,7 +31,7 @@ theorem measurable_Icc_of_projIcc {F : Type*} [MeasurableSpace F] {a b : ℝ} (h
     funext t
     simp only [Function.comp_apply, Set.projIcc_val]
   rw [he]
-  exact hg.comp measurable_subtype_coe
+  exact hg.comp measurable_subtypeVal
 
 section Metric
 variable {ι : Type*} [DecidableEq ι] {h : ι → Type*}
@@ -105,7 +105,7 @@ theorem setting_weightedDrift_clamped_measurable (sX sZ : ℕ) (hsZ : 1 ≤ sZ)
       (fun t y => Real.sqrt Q.η * Q.v t y k₀) m α (Set.projIcc a b P.window s) X z v u) := by
   classical
   have hproj : Measurable (fun s : ℝ => (Set.projIcc a b P.window s : ℝ)) :=
-    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtype_val
+    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtypeVal
   have state := setting_ambient_scalar_power_recurrence_data P sX sZ hsZ Cc hseq
     P₀ hreserve hh hhh q hqR
   change Measurable (fun s => fieldCellMean (fun y =>
@@ -128,7 +128,7 @@ theorem setting_diagonalMeanFlux_clamped_measurable (sX sZ : ℕ) (hsZ : 1 ≤ s
     Measurable (fun s =>
       diagonalMeanFluxCoefficient Q Cc n k₀ m α (Set.projIcc a b P.window s) X 0 v u) := by
   have hproj : Measurable (fun s : ℝ => (Set.projIcc a b P.window s : ℝ)) :=
-    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtype_val
+    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtypeVal
   have hw := setting_weightedDrift_clamped_measurable P sX sZ hsZ Cc hseq P₀ hreserve
     0 (Nat.zero_le H) (n - 1) (by omega) k₀ m hm α X 0 v u
   by_cases hn2 : n = 2
@@ -148,7 +148,7 @@ theorem setting_sourceFluxMeanLetterCoeff_test_measurable (sX sZ : ℕ) (hsZ : 1
     Measurable (fun s => liftApply (n - 1) (sourceFluxMeanLetterCoeff Q Cc hh n k₀)
       (fun _ Y => Real.exp ((lam • A) Y) • Pi.single u ξ) (Set.projIcc a b P.window s) X z v) := by
   have hproj : Measurable (fun s : ℝ => (Set.projIcc a b P.window s : ℝ)) :=
-    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtype_val
+    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtypeVal
   have hf : ContDiff ℝ (⊤ : ℕ∞) (fun Y => Real.exp ((lam • A) Y) • Pi.single u ξ) :=
     (Real.contDiff_exp.comp (lam • A).contDiff).smul contDiff_const
   have hcbox (τ : ℝ) (hτ : τ ∈ Set.Icc a b) : ∀ j ≤ min (D - 1) (n - 1), ∀ m ≤ n - 1 - j,

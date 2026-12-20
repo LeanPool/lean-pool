@@ -44,10 +44,10 @@ open scoped Classical in
 /-- Every active normalized pulse has a dimension-free positive input jet bound. -/
 theorem weak_positive_chart_pulse_word_bound {N H U : ℕ} {P : WeakPositiveParameters N H U}
     (C : WeakPositiveChartCase P) (slot : OddSlot)
-    (hcut : ocCutoff C.D.α C.D.q C.D.Λ C.i slot.1 C.t ≠ 0)
+    (hcut : ocCutoff C.D.α C.D.q C.D.Λ C.i slot.val C.t ≠ 0)
     {r : ℕ} (hr : r ≤ C.K) (β : DerivativeWord2 r) (x : Vec 2) :
     C.D.eps C.i ^ r * ‖orderedDerivative β
-      (fun X => toCompSpace C.π (weakPositiveChartPulse C slot.1 X)) x‖ ≤
+      (fun X => toCompSpace C.π (weakPositiveChartPulse C slot.val X)) x‖ ≤
       (weakPositiveChartWordPrice P C.K r * C.Cpath) *
         (C.D.eps C.i / C.D.eps (C.i - 1)) *
         ∑ α ∈ multiIndicesBetween 1 (C.K + N), C.D.eps (C.i - 1) ^ (α 0 + α 1) *
@@ -57,8 +57,8 @@ theorem weak_positive_chart_pulse_word_bound {N H U : ℕ} {P : WeakPositivePara
   let E := C.D.eps (C.i - 1)
   let ε := e / E
   let f := fun X v => C.f v X
-  let Φ := fun X => C.D.flowOf (C.i - 1) C.t X (C.D.slotAnchor C.i slot.1)
-  let Ψ := fun X => C.D.flowOf (C.i - 1) (C.D.slotAnchor C.i slot.1) X C.t
+  let Φ := fun X => C.D.flowOf (C.i - 1) C.t X (C.D.slotAnchor C.i slot.val)
+  let Ψ := fun X => C.D.flowOf (C.i - 1) (C.D.slotAnchor C.i slot.val) X C.t
   let Dc := fun hh n => if n = 0 then 0 else A.coeff hh n
   let M := fun hh => weakPositiveMatrix A hh
   let ct := ∑ n ∈ Finset.range N, nativeChartTransportConstant P.chartC (C.K + N) (n + 1) r
@@ -73,10 +73,10 @@ theorem weak_positive_chart_pulse_word_bound {N H U : ℕ} {P : WeakPositivePara
   have hf := (weak_positive_chart_input_regular C).1
   have hΦ : ContDiff ℝ (C.K + N : ℕ) Φ :=
     (CycleReference.streamFlow_spatial_smooth (C.D.hΦ (C.i - 1)) C.t
-      (C.D.slotAnchor C.i slot.1)).of_le (by simp)
+      (C.D.slotAnchor C.i slot.val)).of_le (by simp)
   have hΨ : ContDiff ℝ (r : ℕ) Ψ :=
     (CycleReference.streamFlow_spatial_smooth (C.D.hΦ (C.i - 1))
-      (C.D.slotAnchor C.i slot.1) C.t).of_le (by simp)
+      (C.D.slotAnchor C.i slot.val) C.t).of_le (by simp)
   have hJ : ChartTransport.JetBound Φ (C.K + N) P.chartC E :=
     fun n hn hnK X => C.geometry.forward C.t slot hcut n hn
       (hnK.trans (Nat.add_le_add_right C.K_le N)) X
@@ -85,7 +85,7 @@ theorem weak_positive_chart_pulse_word_bound {N H U : ℕ} {P : WeakPositivePara
       (hnr.trans (hr.trans (C.K_le.trans (Nat.le_add_right U N)))) X
   have ht := weak_positive_chart_active_time C slot hcut
   have hid := (C.identified slot).1
-  have hp : weakPositiveChartPulse C slot.1 = fun X =>
+  have hp : weakPositiveChartPulse C slot.val = fun X =>
       pulsePhysicalLift (C.D.cellScaleSq C.i) E e ε N H Dc
         (fun _ => Φ) (fun _ => Ψ) (fun _ => f) C.t X := by
     funext X
@@ -96,14 +96,14 @@ theorem weak_positive_chart_pulse_word_bound {N H U : ℕ} {P : WeakPositivePara
     · simpa only [positiveLiftCoefficients, Dc, hn0, ite_false] using
         hid hh hhh n m α _ ht Y z v u
   have hd (hh : ℕ) (hhh : hh ≤ H) (n : ℕ) (hn1 : 1 ≤ n) (hn : n ≤ N) :
-      AmbientLiftCoefficientData (pulseParallel slot.1) (weakSlotLeft C.D C.i slot.1)
-        (weakSlotRight C.D C.i slot.1) A.setting.window (E / E) n C.K C.K (Dc hh n) (M hh) := by
+      AmbientLiftCoefficientData (pulseParallel slot.val) (weakSlotLeft C.D C.i slot.val)
+        (weakSlotRight C.D C.i slot.val) A.setting.window (E / E) n C.K C.K (Dc hh n) (M hh) := by
     simpa only [Dc, ite_eq_right (by omega : n ≠ 0)] using
       (C.graded slot hh hhh n hn).mono C.K_le C.K_le
   have hm (hh : ℕ) (hhh : hh ≤ H) (v u : CompIn C.G.comps) : 0 ≤ M hh v u :=
     (C.graded slot hh hhh 0 (Nat.zero_le N)).nonneg v u
   have hb (v : CompIn C.G.comps) : e ^ r *
-      ‖orderedDerivative β (fun X => weakPositiveChartPulse C slot.1 X v) x‖ ≤
+      ‖orderedDerivative β (fun X => weakPositiveChartPulse C slot.val X v) x‖ ≤
       (ε * ct) * ∑ u, (∑ hh ∈ Finset.range (H + 1), M hh v u) *
         ∑ j ∈ Finset.range (C.K + N + 1), if j = 0 then 0 else
           E ^ j * ‖iteratedFDeriv ℝ j (fun X => f X u) x‖ := by
@@ -111,13 +111,13 @@ theorem weak_positive_chart_pulse_word_bound {N H U : ℕ} {P : WeakPositivePara
     exact positive_pulse_fixed_matrix_word_bound_of_data Dc M hm hd
       (div_nonneg hE.le hE.le) ((div_self hE.ne').le) r hr hr f hf Φ hΦ
       P.chartC_ge hJ he le_rfl heE Ψ hΨ hJΨ β x
-      (weak_chart_inverse C.D (C.i - 1) C.t (C.D.slotAnchor C.i slot.1) x)
+      (weak_chart_inverse C.D (C.i - 1) C.t (C.D.slotAnchor C.i slot.val) x)
       (C.D.cellScaleSq C.i) ε C.t hε hε1 ht
       (fun hh _ => by simp only [Dc, ite_eq_left rfl])
       (fun hh hhh n hn1 hn α Y z v u => by
         simpa only [Dc, ite_eq_right (by omega : n ≠ 0)] using
           (C.identified slot).2 hh hhh n hn1 hn α _ ht Y z v u) v
-  have hg : ContDiff ℝ (r : ℕ) (fun X => weakPositiveChartPulse C slot.1 X) :=
+  have hg : ContDiff ℝ (r : ℕ) (fun X => weakPositiveChartPulse C slot.val X) :=
     contDiff_pi.mpr fun v => ((weak_positive_chart_pulse_regular C slot hcut).1 v).of_le
       (by exact_mod_cast hr)
   have hout := weakPositive_weighted_word_bound β C.π C.mass _ hg x he.le
@@ -280,22 +280,22 @@ theorem weakHolGen_flux_time_measurable {G : GenStage D ScalarH Dm bw j₀}
     (hG : WeakHolGen G) (p : OddSlot) (ctx : StageCtx D bw j₀ G.level p)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (X z : Vec 2) :
-    Measurable (fun t : ocPulseWindow D.α D.q D.Λ G.level p.1 =>
+    Measurable (fun t : ocPulseWindow D.α D.q D.Λ G.level p.val =>
       G.fam.flux p ctx v u γ d I t X z) := by
   apply Measurable.of_eval
   intro c
   obtain ⟨f, F, hf, he⟩ := hG v u γ d I c
-  let ch := ctx.1.recenter D (D.eps (G.level - 1) • X)
-  by_cases hch : IsAdmissibleChain D bw j₀ G.level p.1 ch
+  let ch := ctx.val.recenter D (D.eps (G.level - 1) • X)
+  by_cases hch : IsAdmissibleChain D bw j₀ G.level p.val ch
   · have hm := holExtension_time_measurable (hf p).2 ch hch z
-    have hfun : (fun t : ocPulseWindow D.α D.q D.Λ G.level p.1 =>
+    have hfun : (fun t : ocPulseWindow D.α D.q D.Λ G.level p.val =>
         G.fam.flux p ctx v u γ d I t X z c) =
-        (fun t : ocPulseWindow D.α D.q D.Λ G.level p.1 => f p t ch z) := by
+        (fun t : ocPulseWindow D.α D.q D.Λ G.level p.val => f p t ch z) := by
       funext t
       simpa only [ch, ite_eq_left hch] using he p ctx t t.property X z
     rw [hfun]
     exact hm
-  · have hfun : (fun t : ocPulseWindow D.α D.q D.Λ G.level p.1 =>
+  · have hfun : (fun t : ocPulseWindow D.α D.q D.Λ G.level p.val =>
         G.fam.flux p ctx v u γ d I t X z c) = fun _ => (0 : ℝ) := by
       funext t
       simpa only [ch, ite_eq_right hch] using he p ctx t t.property X z
@@ -311,11 +311,11 @@ theorem uniform_weak_native_coefficient_jet_bounds (bw : ℝ) (hb : 0 < bw) (n :
       0 < D.eps G.level → G.IsSlotTransverse →
     ∀ (cost mres : ℝ) (L : ℕ), 0 ≤ cost → 0 ≤ mres → mres ≤ 2 →
       WeakCertified cost mres L G →
-    ∀ (p : OddSlot), (G.actual p).1 = nativeChain G.level p.1 →
+    ∀ (p : OddSlot), (G.actual p).1 = nativeChain G.level p.val →
     ∀ (v u : CompIn G.comps) (γ : G.fam.Γ v u),
       (G.fam.identity v u γ).record.length ≤ D.eps G.level →
     ∀ (d : ℕ) (I : DerivativeWord2 (d - 1)) (lam : ℝ), 0 ≤ lam →
-    ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
+    ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
     ∀ r q : ℕ, r + q ≤ n → ∀ X z : Vec 2,
       ‖iteratedFDeriv ℝ r (fun Y => iteratedFDeriv ℝ q
         (fun w => G.fam.flux p (G.actual p) v u γ d I t (lam • Y) w) z) X‖ ≤
@@ -341,11 +341,11 @@ theorem weakCertified_native_flux_joint_contDiff {G : GenStage D ScalarH Dm bw j
     (hcost : 0 ≤ cost) (hm : 0 ≤ mres) (hm2 : mres ≤ 2)
     (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level) (hb : 0 < bw)
     (hε : 0 < D.eps (G.level - 1)) (hεi : 0 < D.eps G.level) (hpar : G.IsSlotTransverse)
-    (p : OddSlot) (ha : (G.actual p).1 = nativeChain G.level p.1)
+    (p : OddSlot) (ha : (G.actual p).1 = nativeChain G.level p.val)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u)
     (hlen : (G.fam.identity v u γ).record.length ≤ D.eps G.level)
     (d : ℕ) (I : DerivativeWord2 (d - 1)) (n : ℕ)
-    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1) :
+    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val) :
     ContDiff ℝ (n : ℕ∞) (Function.uncurry (G.fam.flux p (G.actual p) v u γ d I t)) := by
   obtain ⟨B, _hB, hreg⟩ := uniform_native_normalized_vector_joint_exists_jet_bounds bw hb n
   choose f F hhol he hsize using fun c : Fin 2 =>
@@ -762,9 +762,9 @@ theorem weak_parent_setting_selector : WeakParentSettingAssemblyStatement := by
     let Q := restrictLiftData (weakParentCap R) hKD {raw with edge := windowEdges a b raw.edge}
     let qf := max k (k + 2) + H * weakParentCap R + 2 * R.N + 2 * weakParentCap R
     have hz (v u : CompIn C.G.comps) (d : Finset.Icc 2 C.Dm)
-        (hd : weakParentCap R < d.1) : raw.edge v u d = [] := hn.cap slot v u d hd
+        (hd : weakParentCap R < d.val) : raw.edge v u d = [] := hn.cap slot v u d hd
     have hzClip (v u : CompIn C.G.comps) (d : Finset.Icc 2 C.Dm)
-        (hd : weakParentCap R < d.1) : windowEdges a b raw.edge v u d = [] := by
+        (hd : weakParentCap R < d.val) : windowEdges a b raw.edge v u d = [] := by
       simp only [windowEdges, hz v u d hd, List.map_nil]
     have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.1.root) C.Dm C.D
       C.hα C.hq C.hΛ C.hζ C.stream hgeom.band C.i (by have := C.hi; omega)

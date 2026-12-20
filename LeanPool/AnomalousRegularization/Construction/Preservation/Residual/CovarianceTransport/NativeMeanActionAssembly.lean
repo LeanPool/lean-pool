@@ -85,9 +85,9 @@ theorem nativeBudget_uniformCoeff_of_seminorm {E F : Type*} [NormedAddCommGroup 
     NativeUniformCoeff a b K C := by
   refine ⟨hs, hp, ?_, fun n hn => ?_⟩
   · have h1 : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => z.1.1) :=
-      measurable_fst.comp measurable_subtype_coe
+      measurable_fst.comp measurable_subtypeVal
     have h2 : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => z.1.2) :=
-      measurable_snd.comp measurable_subtype_coe
+      measurable_snd.comp measurable_subtypeVal
     exact hm.comp ((h1.subtype_mk (h := fun z => z.2)).prodMk h2)
   · obtain ⟨M, hM⟩ := nativeBudget_array_bound C hρ hsm n hn
     refine ⟨(Fintype.card (DerivativeWord2 n) : ℝ) * M, fun t ht x => ?_⟩
@@ -131,7 +131,7 @@ theorem NativeUniformCoeff.ofTime {V W : Type*} [NormedAddCommGroup V] [NormedSp
     (M : ℝ → V →L[ℝ] W) (hM : Continuous M) (a b : ℝ) (K : ℕ) :
     NativeUniformCoeff a b K (fun t _ => M t) := by
   refine ⟨fun _ _ => contDiff_const, fun _ _ _ _ => rfl, ?_, fun n _ => ?_⟩
-  · exact (hM.measurable.comp (measurable_fst.comp measurable_subtype_coe))
+  · exact (hM.measurable.comp (measurable_fst.comp measurable_subtypeVal))
   · obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn (f := M) (s := Icc a b)
       hM.continuousOn
     refine ⟨max C 0, fun t ht x => ?_⟩
@@ -294,9 +294,9 @@ theorem nativeBudget_kernel_windowBound {φ₀ : Vec 2 → ℝ} (hφs : ContDiff
     have hev : Measurable (fun p : (Vec 2 →L[ℝ] Vec 2) × Vec 2 => p.1 p.2) :=
       (isBoundedBilinearMap_apply.continuous).measurable
     have hX1 : Measurable (fun p : X × (Vec 2 × Vec 2) => p.1.1.1) :=
-      measurable_fst.comp (measurable_subtype_coe.comp measurable_fst)
+      measurable_fst.comp (measurable_subtypeVal.comp measurable_fst)
     have hX2 : Measurable (fun p : X × (Vec 2 × Vec 2) => p.1.1.2) :=
-      measurable_snd.comp (measurable_subtype_coe.comp measurable_fst)
+      measurable_snd.comp (measurable_subtypeVal.comp measurable_fst)
     have hM : Measurable (fun p : X × (Vec 2 × Vec 2) =>
         kerMap S.width (S.H₁ p.1.1.1) (S.H₂ p.1.1.1) p.2) := by
       have e : (fun p : X × (Vec 2 × Vec 2) => kerMap S.width (S.H₁ p.1.1.1) (S.H₂ p.1.1.1) p.2) =
@@ -377,14 +377,14 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 field. -/
 theorem nativeBudget_coeffTerm {F : Frame D hr Dm bw j₀} (hi : NativeInput F)
     (v u : CompIn F.G.comps) (γ : F.G.fam.Γ v u) (d : ℕ) (hd : d - 1 + 1 ≤ Dm)
-    {g : ℝ → Vec 2 → hr u.1.root} (hg : ClassicalWindowBound F.tp F.tf Dm g) :
+    {g : ℝ → Vec 2 → hr u.val.root} (hg : ClassicalWindowBound F.tp F.tf Dm g) :
     ClassicalWindowBound F.tp F.tf 1 (fun t x =>
       F.G.physCoeff v u γ d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d - 1) =>
         orderedDerivative word (g t) x)) := by
-  have hw := ClassicalWindowBound.pi (V := fun _ : DerivativeWord2 (d - 1) => hr u.1.root)
+  have hw := ClassicalWindowBound.pi (V := fun _ : DerivativeWord2 (d - 1) => hr u.val.root)
     (fun word => hg.word word (L := 1) (by omega))
   have hP := hw.map (PiLp.continuousLinearEquiv 2 ℝ
-    (fun _ : DerivativeWord2 (d - 1) => hr u.1.root)).symm.toContinuousLinearMap
+    (fun _ : DerivativeWord2 (d - 1) => hr u.val.root)).symm.toContinuousLinearMap
   exact ClassicalWindowBound.clm_apply (nativeBudget_physCoeff_uniform hi 1 d v u γ) hP
 
 /-- The finite sum over incoming edges and coefficient orders. -/
@@ -393,13 +393,13 @@ theorem nativeBudget_sumTerms {F : Frame D hr Dm bw j₀} (hi : NativeInput F)
     (hg : ∀ u γ, ClassicalWindowBound F.tp F.tf Dm (g u γ)) :
     ClassicalWindowBound F.tp F.tf 1 (fun t x =>
       ∑ u : CompIn F.G.comps, ∑ γ : F.G.fam.Γ v u, ∑ d : Finset.Icc 2 Dm,
-        F.G.physCoeff v u γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        F.G.physCoeff v u γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           orderedDerivative word (g u γ t) x)) := by
   refine ClassicalWindowBound.sum_fintype fun u => ?_
   refine ClassicalWindowBound.sum_fintype fun γ => ?_
   refine ClassicalWindowBound.sum_fintype fun d => ?_
-  have := (Finset.mem_Icc.1 d.2)
-  exact nativeBudget_coeffTerm hi v u γ d.1 (by omega) (hg u γ)
+  have := (Finset.mem_Icc.1 d.property)
+  exact nativeBudget_coeffTerm hi v u γ d.val (by omega) (hg u γ)
 
 /-- The plain coefficient flux has the window bound of order one. -/
 theorem nativeBudget_plain {F : Frame D hr Dm bw j₀} (hi : NativeInput F) {dUh : F.Field}
@@ -450,14 +450,14 @@ def NativeFiniteMeanActionStatement : Prop :=
     ∀ (hi : NativeInput F) (p : OddSlot) (g n : ℕ),
     g ≤ F.depth → 2 ≤ n → n ≤ F.N + Dm →
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    let Q := familyLiftData D F.m p.1 (nativeChain F.m p.1) ρ
+    let Q := familyLiftData D F.m p.val (nativeChain F.m p.val) ρ
       (F.G.fam.fiber p (F.G.actual p))
-    ∀ f : Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root,
+    ∀ f : Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root,
       ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) f → ∀ τ,
-      τ ∈ Set.Icc (D.slotStart F.m p.1 / D.cellScaleSq F.m)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m) →
+      τ ∈ Set.Icc (D.slotStart F.m p.val / D.cellScaleSq F.m)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m) →
       ∀ (X : Vec 2) (k : Fin 2) (v : CompIn F.G.comps),
-        fieldCellMean (fun z => liftFluxX Q (F.CcT p.1) (fun _ => f) g n τ X z k v) =
+        fieldCellMean (fun z => liftFluxX Q (F.CcT p.val) (fun _ => f) g n τ X z k v) =
           liftApply (n - 1) (nativeStagePathMeanCoefficient hi.stage p g n k)
             (fun _ => f) τ X 0 v
 
@@ -473,17 +473,17 @@ def NativeMeanPullbackExpansionStatement : Prop :=
     ∀ (x : Vec 2) (k : Fin 2) (v : CompIn F.G.comps),
     let clock := D.cellScaleSq F.m
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    let Q := familyLiftData D F.m p.1 (nativeChain F.m p.1) ρ
+    let Q := familyLiftData D F.m p.val (nativeChain F.m p.val) ρ
       (F.G.fam.fiber p (F.G.actual p))
-    let chart := fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m p.1)
-    let label := fun s y => D.flowOf (F.m - 1) (D.slotAnchor F.m p.1) y s
-    ocCutoff D.α D.q D.Λ F.m p.1 t • fieldCellMean (fun z =>
-      liftFluxX Q (F.CcT p.1)
+    let chart := fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m p.val)
+    let label := fun s y => D.flowOf (F.m - 1) (D.slotAnchor F.m p.val) y s
+    ocCutoff D.α D.q D.Λ F.m p.val t • fieldCellMean (fun z =>
+      liftFluxX Q (F.CcT p.val)
         (fun s Y => a (clock * s) (chart (clock * s) (ρ • Y))) g n (clock⁻¹ * t)
         (ρ⁻¹ • label t x) z k v) =
       ∑ m ∈ Finset.range n, ∑ α : DerivativeWord2 m,
         ∑ c : OrderedFinpartition m, ∑ u : CompIn F.G.comps,
-          ocCutoff D.α D.q D.Λ F.m p.1 t •
+          ocCutoff D.α D.q D.Λ F.m p.val t •
             nativeStagePathMeanCoefficient hi.stage p g n k m α
               (clock⁻¹ * t) (ρ⁻¹ • label t x) 0 v u
               ((c.compAlongOrderedFinpartition
@@ -514,10 +514,10 @@ def ScalarPathMeanStatement : Prop :=
     (G : GenStage D hr Dm bw j₀) (hi : StageSuccessor.Input P Mn G)
     (g : ℕ) (π : StagePath G g) (p : OddSlot) (n : ℕ), 2 ≤ n → n ≤ Mn.N + Dm →
     let ρ := Mn.lenFactor * liftLength D G.level
-    let Q := familyLiftData D G.level p.1 (G.actual p).1 ρ (pathEdges G π p (G.actual p))
-    let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.1 (G.actual p).1
-    let a := D.slotStart G.level p.1 / D.cellScaleSq G.level
-    let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+    let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π p (G.actual p))
+    let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual p).1
+    let a := D.slotStart G.level p.val / D.cellScaleSq G.level
+    let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
     ∀ f : Vec 2 → Fin (g + 1) → ℝ, ContDiff ℝ (⊤ : ℕ∞) f →
       ∀ t ∈ Icc a b, ∀ X z : Vec 2, ∀ k : Fin 2,
       fieldCellMean (fun y => liftFluxX Q C (fun _ => f) g n t X y k) (Fin.last g) =
@@ -532,19 +532,19 @@ def WalkMeanExpansionStatement : Prop :=
     (G : GenStage D hr Dm bw j₀) (hi : StageSuccessor.Input P Mn G)
     (H : ℕ) (p : OddSlot) (g n : ℕ), g ≤ H → 2 ≤ n → n ≤ Mn.N + Dm →
     let ρ := Mn.lenFactor * liftLength D G.level
-    let Q := familyLiftData D G.level p.1 (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
+    let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
     let F := stageFam G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p)
-    let a := D.slotStart G.level p.1 / D.cellScaleSq G.level
-    let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
-    ∀ f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root,
+    let a := D.slotStart G.level p.val / D.cellScaleSq G.level
+    let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+    ∀ f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root,
       ContDiff ℝ (⊤ : ℕ∞) f → ∀ t ∈ Icc a b, ∀ X : Vec 2, ∀ k : Fin 2,
-      ∀ v : CompIn G.comps, ∀ ℓ : hr v.1.root →L[ℝ] ℝ,
+      ∀ v : CompIn G.comps, ∀ ℓ : hr v.val.root →L[ℝ] ℝ,
       ℓ (fieldCellMean (fun z => liftFluxX Q (nativeStagePathCandidate hi H p)
         (fun _ => f) g n t X z k v)) =
       ∑ u : CompIn G.comps, ∑ q : F.Walk g u v,
         let π := Classical.choose (stage_walk_path q)
-        let Qp := familyLiftData D G.level p.1 (G.actual p).1 ρ (pathEdges G π p (G.actual p))
-        let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.1 (G.actual
+        let Qp := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π p (G.actual p))
+        let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual
           p).1
         fieldCellMean (fun z => liftFluxX Qp C
           (fun _ Y => Pi.single (0 : Fin (g + 1)) (ℓ (F.compMap q (f Y u))))
@@ -558,15 +558,15 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] in
 /-- Scalarization of a single walk's coefficient action. -/
 theorem single_path_coefficient_action {g : ℕ} (n : ℕ)
     (c : LiftCoeff (Fin (g + 1)) (fun _ => ℝ))
-    (u v : CompIn G.comps) (M : hr u.1.root →L[ℝ] hr v.1.root)
-    (ℓ : hr v.1.root →L[ℝ] ℝ) (f : Vec 2 → ∀ w : CompIn G.comps, hr w.1.root)
+    (u v : CompIn G.comps) (M : hr u.val.root →L[ℝ] hr v.val.root)
+    (ℓ : hr v.val.root →L[ℝ] ℝ) (f : Vec 2 → ∀ w : CompIn G.comps, hr w.val.root)
     (hf : ContDiff ℝ (⊤ : ℕ∞) f) (t : ℝ) (X z : Vec 2) :
     liftApply n c (fun _ Y => Pi.single (0 : Fin (g + 1)) (ℓ (M (f Y u)))) t X z (Fin.last g) =
       ∑ m ∈ Finset.range (n + 1), ∑ α : DerivativeWord2 m,
         c m α t X z (Fin.last g) 0 1 * ℓ (M (orderedDerivative α f X u)) := by
   classical
   let L := (ℓ.comp M).comp (ContinuousLinearMap.proj (R := ℝ)
-    (φ := fun w : CompIn G.comps => hr w.1.root) u)
+    (φ := fun w : CompIn G.comps => hr w.val.root) u)
   have hscalar : ContDiff ℝ (⊤ : ℕ∞) (fun Y => ℓ (M (f Y u))) := L.contDiff.comp hf
   have hd (m : ℕ) (α : DerivativeWord2 m) :
       orderedDerivative α (fun Y => Pi.single (0 : Fin (g + 1)) (ℓ (M (f Y u)))) X =
@@ -597,15 +597,15 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] in
 /-- The coefficient side of the identity is the sum of scalarized path actions. -/
 theorem mean_coefficient_action (hi : StageSuccessor.Input P Mn G)
     (p : OddSlot) (g n : ℕ) (k : Fin 2)
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
-    (t : ℝ) (X z : Vec 2) (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) :
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (t : ℝ) (X z : Vec 2) (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) :
     let ρ := Mn.lenFactor * liftLength D G.level
     let F := stageFam G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p)
     ℓ (liftApply (n - 1) (nativeStagePathMeanCoefficient hi p g n k) (fun _ => f) t X z v) =
       ∑ u : CompIn G.comps, ∑ q : F.Walk g u v,
         let π := Classical.choose (stage_walk_path q)
-        let Q := familyLiftData D G.level p.1 (G.actual p).1 ρ (pathEdges G π p (G.actual p))
-        let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.1 (G.actual
+        let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π p (G.actual p))
+        let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual
           p).1
         liftApply (n - 1) (actualMeanFluxCoefficient Q C g n k)
           (fun _ Y => Pi.single (0 : Fin (g + 1)) (ℓ (F.compMap q (f Y u)))) t X z (Fin.last g) :=

@@ -385,7 +385,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 def SrcCoeff (edge : ConstituentEdges D h) (η t : ℝ) (Φ : Vec 2 → Vec 2 → ∀ i, h i)
     (k : Fin 2) (ℓ : ℕ) : Vec 2 → Vec 2 → ∀ i, h i :=
   fun X z v => ∑ u : ι, ∑ d : Finset.Icc 2 D,
-    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
       (γ.coeff α t X z k) • γ.map (QuietDecay.srcW η u α Φ ℓ X z)).sum
 
 /-- One word term of the source flux is a polynomial in `ε`. -/
@@ -414,15 +414,15 @@ theorem polyAt_wordTerm {v : ι} {u : ι} {m : ℕ} (α : DerivativeWord2 m)
 theorem polyAt_edgeTerm (edge : ConstituentEdges D h) (η t : ℝ)
     (Φ : Vec 2 → Vec 2 → ∀ i, h i) {s : ℕ} (hΦ : IsBoxSmooth s s Φ) (hDs : D ≤ s + 1)
     (k : Fin 2) (X z : Vec 2) (v u : ι) (d : Finset.Icc 2 D) :
-    PolyAt (fun ε => ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+    PolyAt (fun ε => ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
         (γ.coeff α t X z k) • γ.map (dEpsWord η ε α Φ X z u)).sum) D
-      (fun ℓ => ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+      (fun ℓ => ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
         (γ.coeff α t X z k) • γ.map (QuietDecay.srcW η u α Φ ℓ X z)).sum) := by
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   refine PolyAt.list_sum (edge v u d)
-    (F := fun γ ε => ∑ α : DerivativeWord2 (d.1 - 1),
+    (F := fun γ ε => ∑ α : DerivativeWord2 (d.val - 1),
         (γ.coeff α t X z k) • γ.map (dEpsWord η ε α Φ X z u))
-    (c := fun γ ℓ => ∑ α : DerivativeWord2 (d.1 - 1),
+    (c := fun γ ℓ => ∑ α : DerivativeWord2 (d.val - 1),
         (γ.coeff α t X z k) • γ.map (QuietDecay.srcW η u α Φ ℓ X z)) fun γ _ => ?_
   exact PolyAt.sum Finset.univ
     (F := fun α ε => (γ.coeff α t X z k) • γ.map (dEpsWord η ε α Φ X z u))
@@ -438,19 +438,19 @@ theorem sourceFlux_polyAt (edge : ConstituentEdges D h) (η t : ℝ)
       (fun ℓ => SrcCoeff edge η t Φ k ℓ X z v) := by
     intro v
     have hsf : ∀ ε, sourceFlux edge η ε t Φ k X z v = ∑ u : ι, ∑ d : Finset.Icc 2 D,
-        ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+        ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
           (γ.coeff α t X z k) • γ.map (dEpsWord η ε α Φ X z u)).sum := fun ε => rfl
     have hP : PolyAt (fun ε => ∑ u : ι, ∑ d : Finset.Icc 2 D,
-        ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+        ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
           (γ.coeff α t X z k) • γ.map (dEpsWord η ε α Φ X z u)).sum) D
         (fun ℓ => ∑ u : ι, ∑ d : Finset.Icc 2 D,
-        ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+        ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
           (γ.coeff α t X z k) • γ.map (QuietDecay.srcW η u α Φ ℓ X z)).sum) := by
       have hin : ∀ u : ι, PolyAt (fun ε => ∑ d : Finset.Icc 2 D, ((edge v u d).map fun γ =>
-          ∑ α : DerivativeWord2 (d.1 - 1),
+          ∑ α : DerivativeWord2 (d.val - 1),
           (γ.coeff α t X z k) • γ.map (dEpsWord η ε α Φ X z u)).sum) D
           (fun ℓ => ∑ d : Finset.Icc 2 D, ((edge v u d).map fun γ =>
-          ∑ α : DerivativeWord2 (d.1 - 1),
+          ∑ α : DerivativeWord2 (d.val - 1),
           (γ.coeff α t X z k) • γ.map (QuietDecay.srcW η u α Φ ℓ X z)).sum) := fun u =>
         PolyAt.sum Finset.univ fun d _ => polyAt_edgeTerm edge η t Φ hΦ hDs k X z v u d
       exact PolyAt.sum Finset.univ fun u _ => hin u
@@ -478,7 +478,7 @@ theorem isBoxSmooth_srcCoeff (edge : ConstituentEdges D h) (η t : ℝ)
     (hΦ : IsBoxSmooth N N Φ) (hN : s + D ≤ N + 1) :
     IsBoxSmooth s s (SrcCoeff edge η t Φ k ℓ) := by
   have he : SrcCoeff edge η t Φ k ℓ = fun X z v => ∑ u : ι, ∑ d : Finset.Icc 2 D,
-      ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+      ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
         (γ.coeff α t X z k) • γ.map (QuietDecay.srcW η u α Φ ℓ X z)).sum := rfl
   rw [he]
   apply AVRegularity.CycleComparison.Lift.isBoxSmooth_pi
@@ -491,7 +491,7 @@ theorem isBoxSmooth_srcCoeff (edge : ConstituentEdges D h) (η t : ℝ)
   intro γ hγ
   apply IsBoxSmooth.sum
   intro α _
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   have hw : IsBoxSmooth s s (QuietDecay.srcW η u α Φ ℓ) :=
     ((QuietDecay.isBoxSmooth_srcW η u α hΦ (by omega) ℓ).mono (by omega) (by omega))
   have hscalar := (hΓ v u d γ hγ α).clm_comp (ContinuousLinearMap.proj k)

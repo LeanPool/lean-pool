@@ -39,11 +39,11 @@ instance (reg : BlockRegions) : Finite reg.KeptPulse := Subtype.finite
 /-- The kept pulse of a new index. -/
 def BlockRegions.keptPulse (reg : BlockRegions) (i : Fin (Nat.card reg.KeptPulse)) :
     Fin reg.P :=
-  ((Finite.equivFin reg.KeptPulse).symm i).1
+  ((Finite.equivFin reg.KeptPulse).symm i).val
 
 theorem BlockRegions.keptPulse_le (reg : BlockRegions) (i : Fin (Nat.card reg.KeptPulse)) :
     reg.lo (reg.keptPulse i) ≤ reg.hi (reg.keptPulse i) + reg.buffer :=
-  ((Finite.equivFin reg.KeptPulse).symm i).2
+  ((Finite.equivFin reg.KeptPulse).symm i).property
 
 /-- The regions cut to the window `[t₀, t₀ + S]`. -/
 def BlockRegions.inWindow (reg : BlockRegions) (t₀ S : ℝ) : BlockRegions where

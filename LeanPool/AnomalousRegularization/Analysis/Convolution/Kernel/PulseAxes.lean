@@ -10,6 +10,7 @@ public import LeanPool.AnomalousRegularization.Analysis.Convolution.Kernel.Core
 public import LeanPool.AnomalousRegularization.Analysis.Convolution.Kernel.PairedGeometry
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 
 /-! Almost-everywhere realization of an L² average as its spatial integral. -/
 

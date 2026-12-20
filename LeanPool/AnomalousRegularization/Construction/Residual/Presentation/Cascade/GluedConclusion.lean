@@ -566,8 +566,8 @@ abbrev label''' (k : ℤ) : ℝ → Vec 2 → Vec 2 :=
   fun s' y => D.flowOf (F.m - 1) (D.slotAnchor F.m k) y s'
 
 /-- The pulse term of the menu's glued mean flux of grade `r` (without its weight). -/
-def gluedPulseFlux (r : ℕ) (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root) (k : ℤ) (t : ℝ)
-    (z : Vec 2) (v : CompIn F.G.comps) : Fin 2 → hr v.1.root :=
+def gluedPulseFlux (r : ℕ) (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root) (k : ℤ) (t : ℝ)
+    (z : Vec 2) (v : CompIn F.G.comps) : Fin 2 → hr v.val.root :=
   ∑ n ∈ Finset.Icc 2 (F.N + Dm),
     if hk : Odd k then
       pulseMeanFluxEuler (D.cellScaleSq F.m) (liftLength D F.m)
@@ -582,7 +582,7 @@ theorem pulse_PF_eq' (h : GluedIncomingFacts F)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn F.G.comps → CompIn F.G.comps → ℝ)
     (hbody : FrameReconSettingBody F law Acl ℓ CGl Cw' Ca Sb Cg qs qf par V bM) (hseq :
       FrameReconSeqAt F Acl ℓ)
-    (r : ℕ) (hrH : r ≤ F.depth) (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root)
+    (r : ℕ) (hrH : r ≤ F.depth) (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root)
     (ha : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) {t : ℝ} (ht : t ∈ Set.Icc F.tp (F.tp + fTobs F))
     {k : ℤ} (hk : k ∈ ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F))
     (hw : ocCutoff D.α D.q D.Λ F.m k t ≠ 0) (v : CompIn F.G.comps) (y : Vec 2) (j : Fin 2) :
@@ -642,7 +642,7 @@ theorem pulse_PF_eq' (h : GluedIncomingFacts F)
         (D.slotAnchor F.m k)).comp (contDiff_const_smul (liftLength D F.m)))) l _ hmem _ v'
 
 theorem gluedMeanFlux_eq' (h : GluedIncomingFacts F) (r : ℕ)
-    (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root) {t : ℝ}
+    (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root) {t : ℝ}
     (ht : t ∈ Set.Icc F.tp (F.tp + fTobs F)) (z : Vec 2) (v : CompIn F.G.comps) :
     gluedMeanFlux F.G F.m {r} (Finset.Icc 2 (F.N + Dm)) F.CcT a t z v =
       ∑ k ∈ ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F),
@@ -692,7 +692,7 @@ theorem gradeZeroTail (h : GluedIncomingFacts F) (Acl ℓ : ℕ)
     (CGl Cw' : ℕ → ℝ) (Ca Sb Cg : ℝ)
     (hseq : FrameReconSeqAt F Acl ℓ)
     (hset : ∃ qs qf par V bM, FrameReconSettingBody F law Acl ℓ CGl Cw' Ca Sb Cg qs qf par V bM)
-    (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root)
     (ha : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) {t : ℝ}
     (ht : t ∈ Set.Icc F.tp (F.tp + fTobs F)) (z : Vec 2) (v : CompIn F.G.comps) :
     menuGluedMeanFlux F.Mn F.G F.m {0} (Finset.Icc 2 (F.N + Dm)) F.CcT a t z v =

@@ -220,7 +220,7 @@ theorem schurMatrix_nonneg {ι : Type*} [Finite ι]
     (_hπ : ∀ i, 0 < π i) (K : ι → ℕ) (D : ℕ) (t₀ t₁ : ℝ)
     (A : ∀ (i i' : ι) (d : AVRegularity.admissibleOrders K D i i'),
       ℝ → Vec 2 →
-        (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+        (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
           (PiLp 2 (fun _ : Fin 2 => h i)))
     (_hA : ∀ i i' d, coefficientSeminorm ρ (K i) t₀ t₁ (A i i' d) ≠ ⊤)
     (i i' : ι) : 0 ≤
@@ -233,16 +233,16 @@ theorem schurMatrix_nonneg {ι : Type*} [Finite ι]
   intro d hd
   have hseminorm : 0 ≤ (coefficientSeminorm ρ (K i) t₀ t₁ (A i i' d)).toReal :=
     ENNReal.toReal_nonneg
-  have hden : 0 < ν * ρ ^ (d.1 - 2) :=
+  have hden : 0 < ν * ρ ^ (d.val - 2) :=
     mul_pos hν (pow_pos hρ _)
   have hfacK : 0 < ((K i).factorial : ℝ) := by positivity
-  have hfacTop : 0 < (((K i + d.1 - 2).factorial : ℝ)) := by positivity
+  have hfacTop : 0 < (((K i + d.val - 2).factorial : ℝ)) := by positivity
   have hratio : 0 <
-      (((K i + d.1 - 2).factorial : ℝ) / ((K i).factorial : ℝ)) :=
+      (((K i + d.val - 2).factorial : ℝ) / ((K i).factorial : ℝ)) :=
     div_pos hfacTop hfacK
   have hpiece : 0 ≤
       (coefficientSeminorm ρ (K i) t₀ t₁ (A i i' d)).toReal /
-          (ν * ρ ^ (d.1 - 2)) :=
+          (ν * ρ ^ (d.val - 2)) :=
     div_nonneg hseminorm hden.le
   exact mul_nonneg hpiece hratio.le
 

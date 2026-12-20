@@ -44,31 +44,31 @@ theorem familyDiagonalIdentity_of_ne (v u : ι) (huv : u ≠ v) :
 def planeDiagonalGradientCoefficient (K : ι → ℕ) (D : ℕ)
     (G : ∀ _v : ι, ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (v u : ι) (d : admissibleOrders K D v u) (t : ℝ) (x : Vec 2) :
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v) :=
-  if d.1 = 2 then
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v) :=
+  if d.val = 2 then
     (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => h v)).symm.toContinuousLinearMap.comp
       (ContinuousLinearMap.pi (fun k => ∑ j : Fin 2, G v t x k j •
         (familyDiagonalIdentity v u).comp
-          (PiLp.proj (𝕜 := ℝ) 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)
+          (PiLp.proj (𝕜 := ℝ) 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)
             (fun _ => j))))
   else 0
 
 theorem planeDiagonalGradientCoefficient_of_order_ne (K : ι → ℕ) (D : ℕ)
     (G : ∀ _v : ι, ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
-    (v u : ι) (d : admissibleOrders K D v u) (t : ℝ) (x : Vec 2) (hd : d.1 ≠ 2) :
+    (v u : ι) (d : admissibleOrders K D v u) (t : ℝ) (x : Vec 2) (hd : d.val ≠ 2) :
     planeDiagonalGradientCoefficient (h := h) K D G v u d t x = 0 := by
   simp only [planeDiagonalGradientCoefficient, ite_eq_right hd]
 
 theorem planeDiagonalGradientCoefficient_apply_of_two (K : ι → ℕ) (D : ℕ)
     (G : ∀ _v : ι, ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
-    (v u : ι) (d : admissibleOrders K D v u) (t : ℝ) (x : Vec 2) (hd : d.1 = 2)
-    (g : DerivativeWord2 (d.1 - 1) → h u) (k : Fin 2) :
+    (v u : ι) (d : admissibleOrders K D v u) (t : ℝ) (x : Vec 2) (hd : d.val = 2)
+    (g : DerivativeWord2 (d.val - 1) → h u) (k : Fin 2) :
     planeDiagonalGradientCoefficient K D G v u d t x (WithLp.toLp 2 g) k =
       ∑ j : Fin 2, G v t x k j • familyDiagonalIdentity v u (g (fun _ => j)) := by
   rw [planeDiagonalGradientCoefficient, ite_eq_left hd]
   change (∑ j : Fin 2, G v t x k j •
     (familyDiagonalIdentity v u).comp
-      (PiLp.proj (𝕜 := ℝ) 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)
+      (PiLp.proj (𝕜 := ℝ) 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)
         (fun _ => j))) (WithLp.toLp 2 g) = _
   simp only [sum_apply, smul_apply, ContinuousLinearMap.comp_apply, PiLp.proj_apply]
 
@@ -803,12 +803,12 @@ theorem planeDiagonalGradientCoefficient_cell_scaling (K : ι → ℕ) (D : ℕ)
     (G : ∀ _v : ι, ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (e : ℝ) (he : e ≠ 0) (y : Vec 2) (v u : ι) (d : admissibleOrders K D v u)
     (t : ℝ) (z : Vec 2) :
-    (e * (e ^ (d.1 - 1))⁻¹) • planeDiagonalGradientCoefficient (h := h) K D G v u d
+    (e * (e ^ (d.val - 1))⁻¹) • planeDiagonalGradientCoefficient (h := h) K D G v u d
       (e ^ 2 * t) (y + e • z) =
       planeDiagonalGradientCoefficient K D (fun i r x => G i (e ^ 2 * r) (y + e • x)) v u d t z :=
         by
-  by_cases hd : d.1 = 2
-  · have hprice : e * (e ^ (d.1 - 1))⁻¹ = 1 := by
+  by_cases hd : d.val = 2
+  · have hprice : e * (e ^ (d.val - 1))⁻¹ = 1 := by
       simp only [hd, Nat.reduceSub, pow_one, mul_inv_cancel₀ he]
     rw [hprice, one_smul]
     rfl
@@ -827,7 +827,7 @@ def planeMetricSourceCoefficient {ι : Type*} {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
     (K : ι → ℕ) (D : ℕ) (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (A : ∀ i u, (d : admissibleOrders K D i u) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)) :=
   fun i u d t z => planeDiagonalGradientCoefficient (h := h) K D
     (fun _ r x => G r x - 1) i u d t z + A i u d t z

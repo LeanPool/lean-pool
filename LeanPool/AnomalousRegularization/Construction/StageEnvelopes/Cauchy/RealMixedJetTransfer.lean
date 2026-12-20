@@ -483,30 +483,30 @@ theorem carrier_phase_regular_and_jet_bound
     {D : OCData} {b : ℝ} (hb : 0 < b) {j₀ i : ℕ} (p : OddSlot)
     {f : GenSort.Sem .ctx}
     (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ)
-    (hF : IsHolExtension D b j₀ i p.1 f (F p))
+    (hF : IsHolExtension D b j₀ i p.val f (F p))
     {dd : ChainData} {n : ℕ}
-    (hdd : ∃ ch : RealChain, IsAdmissibleChain D b j₀ i p.1 ch ∧
+    (hdd : ∃ ch : RealChain, IsAdmissibleChain D b j₀ i p.val ch ∧
       ch.data = dd ∧ ch.children.length = n)
-    {t mres : ℝ} (ht : t ∈ ocPulseWindow D.α D.q D.Λ i p.1)
+    {t mres : ℝ} (ht : t ∈ ocPulseWindow D.α D.q D.Λ i p.val)
     (hm2 : mres ≤ 2) (L : ℕ) {θ : ℝ} (hθ : 0 ≤ θ)
     (hsize : ctxSize D b j₀ i F mres L ≤ ENNReal.ofReal θ)
     (x : ChainParamsC n) (hx : x ∈ carrierC D b dd n mres)
     (hreal : ∀ a, (x.2.2 a).im = 0) (q : ℕ) :
     ContDiff ℝ (q : ℕ∞) (fun s : ℝ => F p dd n t
-      (x.1, x.2.1, x.2.2 + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)) ∧
+      (x.1, x.2.1, x.2.2 + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)) ∧
     ∀ j ≤ q, ∀ s : ℝ, ‖iteratedDeriv j (fun s : ℝ => F p dd n t
-      (x.1, x.2.1, x.2.2 + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)) s‖ ≤
+      (x.1, x.2.1, x.2.2 + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)) s‖ ≤
       ((j.factorial : ℝ) * (2 * Real.pi / (3 * Real.pi * b)) ^ j) * θ := by
-  have hslot : dd.slots.getLastD 0 = p.1 := by
+  have hslot : dd.slots.getLastD 0 = p.val := by
     obtain ⟨ch, hch, rfl, _⟩ := hdd
     exact hch.2.2.2.1
   let g : ℝ → ChainParamsC n := fun s =>
-    (x.1, x.2.1, x.2.2 + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)
+    (x.1, x.2.1, x.2.2 + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)
   have hg : Continuous g := by
     refine continuous_const.prodMk (continuous_const.prodMk (continuous_const.add ?_))
     apply continuous_pi
     intro a
-    by_cases ha : a = transverseIndex p.1
+    by_cases ha : a = transverseIndex p.val
     · simpa only [ite_eq_left ha] using Complex.continuous_ofReal
     · simp only [ite_eq_right ha]
       exact continuous_const
@@ -520,14 +520,14 @@ theorem carrier_phase_regular_and_jet_bound
       (fun s _ => hgm2 s))
   have hp : Function.Periodic (fun s => F p dd n t (g s)) 1 := by
     intro s
-    let v : Vec 2 := fun a => if a = transverseIndex p.1 then 1 else 0
+    let v : Vec 2 := fun a => if a = transverseIndex p.val then 1 else 0
     have hv : ∃ m : ℤ, v (transverseIndex (dd.slots.getLastD 0)) = m := by
       refine ⟨1, ?_⟩
       simp only [v, hslot, ite_true, Int.cast_one]
     have he : g (s + 1) = (g s).shiftFinal v := by
       refine Prod.ext rfl (Prod.ext rfl ?_)
       funext a
-      by_cases ha : a = transverseIndex p.1
+      by_cases ha : a = transverseIndex p.val
       · simp only [g, ChainParamsC.shiftFinal, v, ha, ite_true, Pi.add_apply,
           Complex.ofReal_add, Complex.ofReal_one, add_assoc]
       · simp only [g, ChainParamsC.shiftFinal, v, ha, ite_false, Pi.add_apply,
@@ -537,11 +537,11 @@ theorem carrier_phase_regular_and_jet_bound
     exact (hF.2.1.2.1 dd n t ht (g s) (hgm2 s)).1 v hv
   have hcoeff (h : ℤ) :
       ‖CycleComparison.Lift.unitProfileFourierCoeff (fun s => F p dd n t (g s)) h‖ₑ ≤
-        ctxModeSup D b j₀ i p.1 (F p) mres h := by
+        ctxModeSup D b j₀ i p.val (F p) mres h := by
     rw [show CycleComparison.Lift.unitProfileFourierCoeff (fun s => F p dd n t (g s)) h =
-      finalPhaseCoeff (transverseIndex p.1) (F p dd n t) x h from
-        (finalPhaseCoeff_eq_fourierCoeffOn (transverseIndex p.1) (F p dd n t) x h).symm]
-    exact finalPhaseCoeff_enorm_le_ctxModeSup D b j₀ i p.1 (F p) mres h dd n hdd t ht x hx hreal
+      finalPhaseCoeff (transverseIndex p.val) (F p dd n t) x h from
+        (finalPhaseCoeff_eq_fourierCoeffOn (transverseIndex p.val) (F p dd n t) x h).symm]
+    exact finalPhaseCoeff_enorm_le_ctxModeSup D b j₀ i p.val (F p) mres h dd n hdd t ht x hx hreal
   exact context_profile_regular_and_jet_bound D b hb j₀ i F mres L p _ hc hp hcoeff θ hθ hsize q
 
 /-- The same certificate bounds the genuine two-dimensional fast jets, uniformly in all
@@ -551,11 +551,11 @@ theorem carrier_fast_regular_and_jet_bound
     {D : OCData} {b : ℝ} (hb : 0 < b) {j₀ i : ℕ} (p : OddSlot)
     {f : GenSort.Sem .ctx}
     (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ)
-    (hF : IsHolExtension D b j₀ i p.1 f (F p))
+    (hF : IsHolExtension D b j₀ i p.val f (F p))
     {dd : ChainData} {n : ℕ}
-    (hdd : ∃ ch : RealChain, IsAdmissibleChain D b j₀ i p.1 ch ∧
+    (hdd : ∃ ch : RealChain, IsAdmissibleChain D b j₀ i p.val ch ∧
       ch.data = dd ∧ ch.children.length = n)
-    {t mres : ℝ} (ht : t ∈ ocPulseWindow D.α D.q D.Λ i p.1)
+    {t mres : ℝ} (ht : t ∈ ocPulseWindow D.α D.q D.Λ i p.val)
     (hm2 : mres ≤ 2) (L : ℕ) {θ : ℝ} (hθ : 0 ≤ θ)
     (hsize : ctxSize D b j₀ i F mres L ≤ ENNReal.ofReal θ)
     (x : ChainParamsC n) (hx : x ∈ carrierC D b dd n mres)
@@ -564,27 +564,27 @@ theorem carrier_fast_regular_and_jet_bound
     ∀ j ≤ q, ∀ z : Vec 2, ‖iteratedFDeriv ℝ j
       (fun z : Vec 2 => F p dd n t (x.1, x.2.1, ofRealVec z)) z‖ ≤
       ((j.factorial : ℝ) * (2 * Real.pi / (3 * Real.pi * b)) ^ j) * θ := by
-  have hslot : dd.slots.getLastD 0 = p.1 := by
+  have hslot : dd.slots.getLastD 0 = p.val := by
     obtain ⟨ch, hch, rfl, _⟩ := hdd
     exact hch.2.2.2.1
   let g : Vec 2 → ℂ := fun z => F p dd n t (x.1, x.2.1, ofRealVec z)
   have hzmem (z : Vec 2) : (x.1, x.2.1, ofRealVec z) ∈ carrierC D b dd n mres := by
     refine ⟨hx.1, hx.2.1, ?_⟩
     simpa only [ofRealVec, Complex.ofReal_im, hreal, abs_zero] using hx.2.2
-  have hne : transverseIndex p.1 ≠ slotParallel p.1 := by
+  have hne : transverseIndex p.val ≠ slotParallel p.val := by
     rw [transverseIndex_eq_slotParallel_rev]
-    generalize slotParallel p.1 = a
+    generalize slotParallel p.val = a
     fin_cases a <;> decide
-  have hpar (z : Vec 2) (s : ℝ) : g (z + s • basisVec (slotParallel p.1)) = g z := by
-    have hv : ∃ m : ℤ, (s • basisVec (slotParallel p.1))
+  have hpar (z : Vec 2) (s : ℝ) : g (z + s • basisVec (slotParallel p.val)) = g z := by
+    have hv : ∃ m : ℤ, (s • basisVec (slotParallel p.val))
         (transverseIndex (dd.slots.getLastD 0)) = m := by
       refine ⟨0, ?_⟩
       simp only [hslot, Pi.smul_apply, smul_eq_mul, basisVec_apply, hne, ite_false,
         mul_zero, Int.cast_zero]
     have hh := (hF.2.1.2.1 dd n t ht _ (carrierC_mono hb.le hm2 (hzmem z))).1
-      (s • basisVec (slotParallel p.1)) hv
-    have he : ofRealVec (z + s • basisVec (slotParallel p.1)) =
-        ofRealVec z + (fun a => ((s • basisVec (slotParallel p.1)) a : ℂ)) := by
+      (s • basisVec (slotParallel p.val)) hv
+    have he : ofRealVec (z + s • basisVec (slotParallel p.val)) =
+        ofRealVec z + (fun a => ((s • basisVec (slotParallel p.val)) a : ℂ)) := by
       ext a
       simp only [ofRealVec, Pi.add_apply, Complex.ofReal_add]
     change F p dd n t (x.1, x.2.1, _) = _
@@ -596,24 +596,24 @@ theorem carrier_fast_regular_and_jet_bound
         ((j.factorial : ℝ) * (2 * Real.pi / (3 * Real.pi * b)) ^ j) * θ := by
     have hp := carrier_phase_regular_and_jet_bound hb p F hF hdd ht hm2 L hθ hsize
       (x.1, x.2.1, ofRealVec z) (hzmem z) (fun _ => Complex.ofReal_im _) q
-    have he : (fun s : ℝ => g (z + s • basisVec (slotParallel p.1).rev)) =
+    have he : (fun s : ℝ => g (z + s • basisVec (slotParallel p.val).rev)) =
         (fun s : ℝ => F p dd n t (x.1, x.2.1,
-          ofRealVec z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)) := by
+          ofRealVec z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)) := by
       funext s
       rw [← transverseIndex_eq_slotParallel_rev]
       exact congrArg (fun y => F p dd n t (x.1, x.2.1, y))
-        (complex_real_phase_shift z (transverseIndex p.1) s)
-    have hs := fast_affine_profile_regular_and_jet_bound (slotParallel p.1) g hpar z 1 q
+        (complex_real_phase_shift z (transverseIndex p.val) s)
+    have hs := fast_affine_profile_regular_and_jet_bound (slotParallel p.val) g hpar z 1 q
       (he.symm ▸ hp.1) (fun j => ((j.factorial : ℝ) * (2 * Real.pi / (3 * Real.pi * b)) ^ j) * θ)
       (by simpa only [he] using hp.2)
-    have hproj : ‖(ContinuousLinearMap.proj (slotParallel p.1).rev : Vec 2 →L[ℝ] ℝ)‖ ≤ 1 :=
+    have hproj : ‖(ContinuousLinearMap.proj (slotParallel p.val).rev : Vec 2 →L[ℝ] ℝ)‖ ≤ 1 :=
       ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun X => by
         simpa only [ContinuousLinearMap.proj_apply, one_mul] using norm_le_pi_norm X _)
     refine ⟨by simpa only [one_smul] using hs.1, ?_⟩
     intro j hj X
     have hbound : ‖iteratedFDeriv ℝ j (fun X : Vec 2 => g (z + X)) X‖ ≤
         (((j.factorial : ℝ) * (2 * Real.pi / (3 * Real.pi * b)) ^ j) * θ) *
-          ‖(ContinuousLinearMap.proj (slotParallel p.1).rev : Vec 2 →L[ℝ] ℝ)‖ ^ j := by
+          ‖(ContinuousLinearMap.proj (slotParallel p.val).rev : Vec 2 →L[ℝ] ℝ)‖ ^ j := by
       simpa only [one_smul] using hs.2 j hj X
     apply hbound.trans
     have hcost : 0 ≤ ((j.factorial : ℝ) * (2 * Real.pi / (3 * Real.pi * b)) ^ j) * θ := by
@@ -967,11 +967,11 @@ and fast-jet space. They depend only on the fixed bandwidth, reserve gap and slo
 theorem carrier_exists_normalized_mixed_jet_bounds (b Δ : ℝ) (hb : 0 < b) (hΔ : 0 < Δ)
     (N : ℕ) : ∃ B : ℕ → ℝ, (∀ r, 0 ≤ B r) ∧
     ∀ (D : OCData) (CH Υ : ℝ) (j₀ i : ℕ), ChainEnv D b CH Υ j₀ →
-    ∀ (p : OddSlot) (dd : ChainData) (n : ℕ), AdmData D b j₀ i p.1 dd n →
+    ∀ (p : OddSlot) (dd : ChainData) (n : ℕ), AdmData D b j₀ i p.val dd n →
     ∀ (f : GenSort.Sem .ctx)
       (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-      IsHolExtension D b j₀ i p.1 f (F p) →
-    ∀ (t mres mcert : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ i p.1 →
+      IsHolExtension D b j₀ i p.val f (F p) →
+    ∀ (t mres mcert : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ i p.val →
       0 ≤ mres → mres + Δ ≤ mcert → mcert ≤ 2 →
     ∀ (L : ℕ) (θ : ℝ), 0 ≤ θ → ctxSize D b j₀ i F mcert L ≤ ENNReal.ofReal θ →
     ∀ (x : ChainParamsC n), x ∈ carrierC D b dd n mres →

@@ -207,15 +207,15 @@ theorem weakReconPartition (plan : WeakPassagePlan)
   have hef : ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀), f₀ t = f t :=
     fun t ht => by simp only [f₀, ht, ite_true]
   have henergy : classicalStrongEnergy (c.D.eps (i - 1)) (c.D.κ c.M)
-      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (Set.Icc (r.tq i) (r.a + A.T₀)) K f₀ =
       classicalStrongEnergy (c.D.eps (i - 1)) (c.D.κ c.M)
-      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (Set.Icc (r.tq i) (r.a + A.T₀)) K f := by
     unfold classicalStrongEnergy
     apply congrArg (fun z : ℝ≥0∞ => z ^ (1 / 2 : ℝ))
     refine Finset.sum_congr rfl fun v _ => congrArg (fun z => ENNReal.ofReal
-      (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹ * z) ?_
+      (weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹ * z) ?_
     apply congrArg₂ (· + ·)
     · exact iSup_congr fun t => iSup_congr fun ht => by rw [hef t ht]
     · apply congrArg (fun z => ENNReal.ofReal (c.D.κ c.M) * z)
@@ -225,12 +225,12 @@ theorem weakReconPartition (plan : WeakPassagePlan)
     (weakData_cellScaleSq_pos c.D hΛ hgeo.fast hgeo.band i).ne'
   have heq : (∫⁻ t in Set.Icc (r.tq i) (r.a + A.T₀),
       (∑ j ∈ Finset.range (O.Kmax + 1), ∑ w : DerivativeWord2 j,
-        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun x => rs ^ j • orderedDerivative w (weakReconPartitionField c r i Cc f t) x)) ^
           (1 / 2 : ℝ)) =
       ∫⁻ t in Set.Icc (r.tq i) (r.a + A.T₀),
       (∑ j ∈ Finset.range (O.Kmax + 1), ∑ w : DerivativeWord2 j,
-        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun x => rs ^ j • orderedDerivative w
             (weakResidualGlueTime i A.Nw (A.Jw * A.Rw) (c.stage i) Cc f₀ t) x)) ^
           (1 / 2 : ℝ) := by

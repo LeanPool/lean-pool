@@ -61,7 +61,7 @@ def HLZeroLiftStatement : Prop :=
     ∀ (ρ : ℝ) (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
       (k : ℤ) (hk : Odd k),
     HLHilbertLift Mn G ρ depth k hk CcT → (HLWindow D G k).Nonempty →
-    ∀ (v₀ : CompIn G.comps) (ℓ₀ : hr v₀.1.root →L[ℝ] ℝ) (e₀ : hr v₀.1.root), ℓ₀ e₀ = 1 →
+    ∀ (v₀ : CompIn G.comps) (ℓ₀ : hr v₀.val.root →L[ℝ] ℝ) (e₀ : hr v₀.val.root), ℓ₀ e₀ = 1 →
       ∃ C0 : ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ), HLZeroLift Mn G ρ k C0
 
 /-- **The decomposition for `Dm < 2`.** With no edge at all, the lift of the fibre and the path
@@ -104,8 +104,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] in
 /-- When every fibre is trivial the scalar input of a path vanishes. -/
 theorem hl_hlIn_eq_zero {G : GenStage D hr Dm b j₀}
-    (htriv : ∀ (v : CompIn G.comps) (x : hr v.1.root), x = 0) {h : ℕ} (π : StagePath G h)
-    {r : ℕ} (ℓ : hr r →L[ℝ] ℝ) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
+    (htriv : ∀ (v : CompIn G.comps) (x : hr v.val.root), x = 0) {h : ℕ} (π : StagePath G h)
+    {r : ℕ} (ℓ : hr r →L[ℝ] ℝ) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
     hlIn G π ℓ a = fun _ _ => 0 := by
   classical
   funext s' X'
@@ -220,10 +220,10 @@ theorem hl_cellMean_core
     (Cπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ)) (τ : ℝ)
     (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (n : ℕ) (X : Vec 2) (j : Fin 2)
     (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ)
-    (hpt : ∀ (v' : CompIn G.comps) (ℓ' : hr v'.1.root →L[ℝ] ℝ) (z : Vec 2),
+    (hpt : ∀ (v' : CompIn G.comps) (ℓ' : hr v'.val.root →L[ℝ] ℝ) (z : Vec 2),
       ℓ' (liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
           (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) (CcT k) a (g + 1) n τ X z j v') =
-        ∑ᶠ π : StagePath G (g + 1), if π.tgt = v'.1 ∧ π.src ∈ G.comps then
+        ∑ᶠ π : StagePath G (g + 1), if π.tgt = v'.val ∧ π.src ∈ G.comps then
           hlPathFlux G ρ k hk hadm g Cπ π ℓ' a n τ X z j
         else 0)
     (hco : ∀ (r : ℕ) (ℓ' : hr r →L[ℝ] ℝ) (π : StagePath G (g + 1)),
@@ -245,7 +245,7 @@ theorem hl_cellMean_core
     refine HLTools.hl_continuous_of_functionals fun ℓ' => ?_
     have : (fun z => ℓ' (liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) (CcT k) a (g + 1) n τ X z j v')) =
-        fun z => ∑ π : StagePath G (g + 1), if π.tgt = v'.1 ∧ π.src ∈ G.comps then
+        fun z => ∑ π : StagePath G (g + 1), if π.tgt = v'.val ∧ π.src ∈ G.comps then
           hlPathFlux G ρ k hk hadm g Cπ π ℓ' a n τ X z j else 0 := by
       funext z
       rw [hpt v' ℓ' z, finsum_eq_sum_of_fintype]
@@ -258,7 +258,7 @@ theorem hl_cellMean_core
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) (CcT k) a (g + 1) n τ X z j :=
     continuous_pi hcomp
   have h1 := fieldCellMean_clm (ℓ.comp (ContinuousLinearMap.proj (R := ℝ)
-    (φ := fun v' : CompIn G.comps => hr v'.1.root) v)) hF
+    (φ := fun v' : CompIn G.comps => hr v'.val.root) v)) hF
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.proj_apply] at h1
   rw [← h1]
   have h2 : (fun z => ℓ (liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
@@ -729,8 +729,8 @@ theorem directFlux_singleton_eq_zero (G : GenStage D hr Dm b j₀) (p : OddSlot)
 theorem pathEdges_coeff_eq_zero {G : GenStage D hr Dm b j₀} {h : ℕ} (π : StagePath G h)
     (p : OddSlot) (c : StageCtx D b j₀ G.level p) {E : ℕ}
     (hev : ∀ j, EdgeVanish G E (π.step j).2.2) (cs lam : ℝ) (v u : Fin (h + 1))
-    (d : Finset.Icc 2 Dm) (hd : max 2 E < d.1) (γ : Constituent d.1 ℝ ℝ)
-    (hγ : γ ∈ liftEdges cs lam (pathEdges G π p c) v u d) (α : DerivativeWord2 (d.1 - 1))
+    (d : Finset.Icc 2 Dm) (hd : max 2 E < d.val) (γ : Constituent d.val ℝ ℝ)
+    (hγ : γ ∈ liftEdges cs lam (pathEdges G π p c) v u d) (α : DerivativeWord2 (d.val - 1))
     (t : ℝ) (X z : Vec 2) (k : Fin 2) : γ.coeff α t X z k = 0 := by
   simp only [liftEdges, List.mem_map] at hγ
   obtain ⟨γ₀, hγ₀, rfl⟩ := hγ
@@ -738,8 +738,8 @@ theorem pathEdges_coeff_eq_zero {G : GenStage D hr Dm b j₀} {h : ℕ} (π : St
   split_ifs at hγ₀ with hvu hdm
   · rw [List.mem_singleton] at hγ₀
     subst hγ₀
-    change G.fam.flux p c _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 α (cs * t) (lam • X) z k = 0
-    rw [hev ⟨u, hvu.2⟩ p c d.1 α (by omega) (by omega)]
+    change G.fam.flux p c _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val α (cs * t) (lam • X) z k = 0
+    rw [hev ⟨u, hvu.2⟩ p c d.val α (by omega) (by omega)]
     rfl
   · simp at hγ₀
   · simp at hγ₀
@@ -1129,13 +1129,13 @@ def CascadeFluxOrderBoundWeak : Prop :=
     (seed G : GenStage D hr Dm b j₀),
     P.N = Mn.N → P.p = Mn.p →
     Mn.A = succAlphabet (Mn.N + succSchedD D₀ Mn.N Mn.p Mn.H) hMax Mn.p npad →
-    (∀ v : CompIn seed.comps, v.1.births = []) →
+    (∀ v : CompIn seed.comps, v.val.births = []) →
     (∀ v u (γ : seed.fam.Γ v u), (seed.fam.identity v u γ).maxOrder ≤ D₀) →
     1 ≤ D.Λ → IsFastProfile D.ζ → IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ →
     Dm + 2 ≤ Mn.sX → Dm + 2 ≤ Mn.sZ → IsCascadeStage D P Mn seed G →
     ∀ (p : OddSlot) (c : StageCtx D b j₀ G.level p) (v u : CompIn G.comps) (γ : G.fam.Γ v u)
       (d : ℕ) (I : DerivativeWord2 (d - 1)), 2 < d →
-      succSchedD D₀ Mn.N Mn.p (compGrade v.1) < d → G.fam.flux p c v u γ d I = fun _ _ _ => 0
+      succSchedD D₀ Mn.N Mn.p (compGrade v.val) < d → G.fam.flux p c v u γ d I = fun _ _ _ => 0
 
 variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
   {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
@@ -1148,7 +1148,7 @@ theorem cascadeFluxOrderBound_of_highDegree
     (P : ProvParams) (Mn : SuccMenu) (D₀ hMax npad : ℕ) (seed G : GenStage D hr Dm b j₀)
     (hPN : P.N = Mn.N) (hPp : P.p = Mn.p)
     (hA : Mn.A = succAlphabet (Mn.N + succSchedD D₀ Mn.N Mn.p Mn.H) hMax Mn.p npad)
-    (hbirth : ∀ v : CompIn seed.comps, v.1.births = [])
+    (hbirth : ∀ v : CompIn seed.comps, v.val.births = [])
     (hmax : ∀ v u (γ : seed.fam.Γ v u), (seed.fam.identity v u γ).maxOrder ≤ D₀)
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) (hκ : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ)
     (hsX : Dm ≤ Mn.sX) (hsZ : Dm ≤ Mn.sZ) (hG : IsCascadeStage D P Mn seed G) :
@@ -1157,7 +1157,7 @@ theorem cascadeFluxOrderBound_of_highDegree
   | seed =>
     intro pp c v u γ d I _ hd
     refine seed.fam.flux_zero pp c v u γ d I ?_
-    have h0 : compGrade v.1 = 0 := by simp [compGrade, hbirth v]
+    have h0 : compGrade v.val = 0 := by simp [compGrade, hbirth v]
     rw [h0] at hd
     have := hmax v u γ
     intro hh
@@ -1169,7 +1169,8 @@ theorem cascadeFluxOrderBound_of_highDegree
     have hst := orderBound_step' P Mn D₀ hMax npad hPN hPp hA G G' hsucc hgm hΛ hζ hκ hsX hsZ ih
       hmean hcov
     intro pp c v u γ d I h2 hd
-    exact hst pp c ⟨v.1, Finset.filter_subset _ _ v.2⟩ ⟨u.1, Finset.filter_subset _ _ u.2⟩ γ d I
+    exact hst pp c ⟨v.val, Finset.filter_subset _ _ v.property⟩ ⟨u.1,
+      Finset.filter_subset _ _ u.2⟩ γ d I
       h2 hd
 
 /-- **The cascade flux order bound**: in a stage of the cascade the flux arrays of the orders
@@ -1177,7 +1178,7 @@ theorem cascadeFluxOrderBound_of_highDegree
 theorem cascadeFluxOrderBound (P : ProvParams) (Mn : SuccMenu) (D₀ hMax npad : ℕ)
     (seed G : GenStage D hr Dm b j₀) (hPN : P.N = Mn.N) (hPp : P.p = Mn.p)
     (hA : Mn.A = succAlphabet (Mn.N + succSchedD D₀ Mn.N Mn.p Mn.H) hMax Mn.p npad)
-    (hbirth : ∀ v : CompIn seed.comps, v.1.births = [])
+    (hbirth : ∀ v : CompIn seed.comps, v.val.births = [])
     (hmax : ∀ v u (γ : seed.fam.Γ v u), (seed.fam.identity v u γ).maxOrder ≤ D₀)
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) (hκ : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ)
     (hsX : Dm ≤ Mn.sX) (hsZ : Dm ≤ Mn.sZ) (hG : IsCascadeStage D P Mn seed G) :

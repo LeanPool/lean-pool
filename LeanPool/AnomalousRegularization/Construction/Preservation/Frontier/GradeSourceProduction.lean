@@ -59,9 +59,9 @@ structure Frame (D : OCData) (hr : ℕ → Type) [∀ r, NormedAddCommGroup (hr 
   /-- The final time of the observation window. -/
   tf : ℝ
   /-- The retained solution trace at the initial time. -/
-  Y0 : ∀ v : CompIn (G'.retained m H J).comps, TorusHk k (hr v.1.root)
+  Y0 : ∀ v : CompIn (G'.retained m H J).comps, TorusHk k (hr v.val.root)
   /-- The order-one higher Sobolev field of each retained component. -/
-  Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (k + 1) (hr v.1.root)
+  Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (k + 1) (hr v.val.root)
   /-- The kernel fields on the extended stage used to evaluate the omitted flux. -/
   yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)
 
@@ -69,10 +69,10 @@ structure Frame (D : OCData) (hr : ℕ → Type) [∀ r, NormedAddCommGroup (hr 
 abbrev Frame.Gr (F : Frame D hr Dm bw j₀) := F.G'.retained F.m F.H F.J
 /-- Periodic Sobolev flux fields indexed by components of the extended stage. -/
 abbrev Frame.RowFlux (F : Frame D hr Dm bw j₀) :=
-  ∀ v : CompIn F.G'.comps, ℝ → TorusHk F.k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))
+  ∀ v : CompIn F.G'.comps, ℝ → TorusHk F.k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))
 /-- Periodic Sobolev flux fields indexed by the incoming components after readout. -/
 abbrev Frame.ReadoutFlux (F : Frame D hr Dm bw j₀) :=
-  ∀ v : CompIn F.G.comps, ℝ → TorusHk F.k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))
+  ∀ v : CompIn F.G.comps, ℝ → TorusHk F.k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))
 
 /-- Select the first omitted grade or the first omitted word length. -/
 def Frame.select (F : Frame D hr Dm bw j₀) (grade : Bool) (c : Comp) : Prop :=
@@ -388,17 +388,17 @@ def FrontierAnalyticProductionDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (�
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
     ∀ k ≤ Kres,
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk k (hr v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk k (hr v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk k (hr v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk k (hr v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (k + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (k + succSchedD D₀ N p (H + 1) -
         1) (hr u.1.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →

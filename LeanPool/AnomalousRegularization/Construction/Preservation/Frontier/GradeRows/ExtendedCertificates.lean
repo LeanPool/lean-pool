@@ -39,16 +39,16 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 open scoped Classical in
 /-- Extend the retained unknown by zero, not by a choice of representative. -/
 def Frame.extendedUnknown (F : Frame D hr Dm bw j₀) (u : CompIn F.G'.comps) (t : ℝ) :
-    TorusHk (F.k + 1) (hr u.1.root) :=
-  if hu : IsRetained F.m F.H F.J u.1 then
-    F.Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ t else 0
+    TorusHk (F.k + 1) (hr u.val.root) :=
+  if hu : IsRetained F.m F.H F.J u.val then
+    F.Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ t else 0
 
 open scoped Classical in
 /-- Extend supplied kernel lifts by zero in the same columns. -/
 def Frame.extendedHigher (F : Frame D hr Dm bw j₀)
     (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u) (t : ℝ) :
-    TorusHk (F.k + Dm - 1) (hr u.1.root) :=
-  if IsRetained F.m F.H F.J u.1 then F.yom v u γ t else 0
+    TorusHk (F.k + Dm - 1) (hr u.val.root) :=
+  if IsRetained F.m F.H F.J u.val then F.yom v u γ t else 0
 
 open scoped Classical in
 theorem frontier_extended_unknown_memLp (F : Frame D hr Dm bw j₀)
@@ -109,10 +109,10 @@ theorem frontier_selected_mass_le (F : Frame D hr Dm bw j₀)
 open scoped Classical in
 /-- Arbitrary supplied lifts give the literal omitted flux at every time. -/
 theorem frontier_extended_flux_raw (F : Frame D hr Dm bw j₀)
-    (P : TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.1.root)
+    (P : TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.val.root)
       (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.1.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
-    (hB : P.B = fun v u γ (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.1)
+    (hB : P.B = fun v u γ (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.val)
     (v : CompIn F.G'.comps) (t : ℝ) (ht : t ∈ Set.Icc F.tp F.tf) :
     (gradeRowSuppliedFlux P F.extendedHigher v t).toFunction.jet (valueIndex2 F.k)
       =ᵐ[volume.restrict AVenhance.unitCube]
@@ -140,9 +140,9 @@ theorem frontier_extended_flux_raw (F : Frame D hr Dm bw j₀)
     intro γ _
     apply Finset.sum_eq_zero
     intro d _
-    have he : (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    have he : (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (0 : TorusHk (F.k + Dm - 1) (hr u.1.root)).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) = 0 :=
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) = 0 :=
       PiLp.ext fun word => hzx u _
     rw [he, map_zero]
 end
@@ -160,15 +160,15 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 open scoped Classical in
 /-- Kernel values for the zero-extended supplied lifts. -/
 theorem grade_rows_kernel_values (F : Frame D hr Dm bw j₀)
-    (P : TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.1.root)
+    (P : TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.val.root)
       (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.1.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) => ContinuousLinearMap.id ℝ (hr
-      u.1.root))
-    (hy : ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.1),
+      u.val.root))
+    (hy : ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.val),
       ∀ᵐ t ∂volume.restrict (Set.Icc F.tp F.tf),
         (F.yom v u γ t).val (valueIndex2 (F.k + Dm - 1)) =
-          P.S v u γ t ((F.Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ t).val
+          P.S v u γ t ((F.Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ t).val
             (valueIndex2 (F.k + 1)))): ∀ᵐ t ∂volume.restrict (Set.Icc F.tp F.tf), ∀ v u γ,
       (F.extendedHigher v u γ t).val (valueIndex2 (F.k + Dm - 1)) =
         P.S v u γ t ((P.C v u γ).compLp
@@ -180,14 +180,14 @@ theorem grade_rows_kernel_values (F : Frame D hr Dm bw j₀)
   intro u
   apply ae_all_iff.mpr
   intro γ
-  by_cases hu : IsRetained F.m F.H F.J u.1
+  by_cases hu : IsRetained F.m F.H F.J u.val
   · filter_upwards [hy v u γ hu] with t ht
     simpa only [Frame.extendedHigher, ite_eq_left hu, Frame.extendedUnknown,
       dite_eq_left hu, hC, AVRegularity.Providers.WeakGen.Comparison.id_compLp_eq] using ht
   · filter_upwards [] with t
     simp only [Frame.extendedHigher, ite_eq_right hu, Frame.extendedUnknown,
       dite_eq_right hu, Submodule.coe_zero, WithLp.ofLp_zero, Pi.zero_apply]
-    rw [show (P.C v u γ).compLp (0 : Lp (hr u.1.root) 2
+    rw [show (P.C v u γ).compLp (0 : Lp (hr u.val.root) 2
         (volume.restrict unitCube)) = 0 from ((P.C v u γ).compLpₗ 2 (volume.restrict
           unitCube)).map_zero, map_zero]
 
@@ -241,7 +241,7 @@ theorem grade_rows_of_kernel_operator (F : Frame D hr Dm bw j₀)
     (P : TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.1.root)
       (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.1.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
-    (hB : P.B = fun v u γ (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.1)
+    (hB : P.B = fun v u γ (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.val)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) => ContinuousLinearMap.id ℝ (hr
       u.1.root))
     (hπ : P.π = fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2)

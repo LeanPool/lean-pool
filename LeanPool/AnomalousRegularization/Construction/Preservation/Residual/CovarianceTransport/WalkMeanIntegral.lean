@@ -227,7 +227,7 @@ theorem nativeBudget_jacEntry_window (φ : ℝ → Vec 2 → ℝ) (hφ : IsAdmis
       convert h2 using 1
       funext p
       exact congrArg (fun w => w i) (hder p.1 p.2 (basisVec j))
-    exact hcont.measurable.comp measurable_subtype_coe
+    exact hcont.measurable.comp measurable_subtypeVal
   · obtain ⟨C, hC0, hC⟩ := CycleJointProofs.admissible_stream_spatial_jet_bound φ hφ (n + 1)
     refine ⟨‖L‖ * C, fun t _ x => ?_⟩
     rw [hs t]
@@ -256,13 +256,13 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] in
 /-- Every actual scalar path edge has the qualitative regularity needed by the mean formula. -/
 theorem native_path_edge_good (hi : StageSuccessor.Input P Mn G)
     {g : ℕ} (π : StagePath G g) (p : OddSlot) (t : ℝ)
-    (ht : t ∈ Icc (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-      ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : t ∈ Icc (D.slotStart G.level p.val / D.cellScaleSq G.level)
+      ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v u : Fin (g + 1)) (d : Finset.Icc 2 Dm)
-    (γ : Constituent d.1 ℝ ℝ)
-    (hγ : γ ∈ (familyLiftData D G.level p.1 (G.actual p).1
+    (γ : Constituent d.val ℝ ℝ)
+    (hγ : γ ∈ (familyLiftData D G.level p.val (G.actual p).1
       (Mn.lenFactor * liftLength D G.level) (pathEdges G π p (G.actual p))).edge v u d)
-    (α : DerivativeWord2 (d.1 - 1)) :
+    (α : DerivativeWord2 (d.val - 1)) :
     GoodField 1 (fun Y z => γ.coeff α t Y z) := by
   classical
   change γ ∈ List.map _ (pathEdges G π p (G.actual p) v u d) at hγ
@@ -274,8 +274,9 @@ theorem native_path_edge_good (hi : StageSuccessor.Input P Mn G)
     apply GoodField.of_forall_apply
     intro k
     have hg := native_stage_goodDat hi p 1 (π.step ⟨u, hvu.2⟩).1
-      (π.step ⟨u, hvu.2⟩).2.1 (π.step ⟨u, hvu.2⟩).2.2 t ht d.1 α k
-    simpa only [Providers.PathDecomp.stageDat, ite_eq_left (Finset.mem_Icc.mp d.2).2] using hg
+      (π.step ⟨u, hvu.2⟩).2.1 (π.step ⟨u, hvu.2⟩).2.2 t ht d.val α k
+    simpa only [Providers.PathDecomp.stageDat,
+      ite_eq_left (Finset.mem_Icc.mp d.property).2] using hg
   · exact (List.not_mem_nil hδ).elim
   · exact (List.not_mem_nil hδ).elim
 
@@ -609,7 +610,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 /-- Qualitative pointwise expansion, at source orders at least two. -/
 theorem native_flux_walk_formula_of_two_le (hi : StageSuccessor.Input P Mn G)
     (hD : 2 ≤ Dm) (H : ℕ) (p : OddSlot) (g n : ℕ)
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (t : ℝ)
     (ht : t ∈ Icc (D.slotStart G.level p.1 / D.cellScaleSq G.level)
       ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
@@ -643,7 +644,7 @@ theorem native_flux_walk_formula_of_two_le (hi : StageSuccessor.Input P Mn G)
   change liftFluxX Q (cand F T) (fun _ => f) g n t X z k = _
   rw [hl_liftFluxX_field_congr Q (cand F T)
     (a' := fun _ Y => ∑ s : HLIdx G,
-      (Pi.single s.1 (hlCoord G f s Y • hlVec G s) : ∀ v : CompIn G.comps, hr v.1.root))
+      (Pi.single s.1 (hlCoord G f s Y • hlVec G s) : ∀ v : CompIn G.comps, hr v.val.root))
     g n t (funext (hl_field_decomp G f))]
   exact HLDecomp.hl_liftFluxX_cand_sum F Q hs.hQ T t hT
     (fun v u γ => hs.hdat v u γ t ht) Finset.univ (w := fun s : HLIdx G => s.1)
@@ -809,7 +810,7 @@ theorem nativeBudget_gFlux {F : Frame D hr Dm bw j₀} (hg : NativeGluedMeanBudg
     ClassicalWindowBound F.tp F.tf (4 * F.p + 2)
       (fun t x => toFluxL (menuGFlux F.Mn F.G F.m F.N F.p F.depth F.CcT F.aZ v t x)) :=
   (nativeBudget_gFlux_pi hg hi hc v).map
-    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => hr v.1.root)).symm.toContinuousLinearMap
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => hr v.val.root)).symm.toContinuousLinearMap
 
 end AVRegularity.Construction.Preservation.Residual.CovarianceTransport
 end
@@ -830,11 +831,11 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 /-- The scalar flux of an actual walk is its coordinate sum of the common formX. -/
 theorem walk_path_flux_basis (hi : StageSuccessor.Input P Mn G)
     (hD : 2 ≤ Dm) (H : ℕ) (p : OddSlot) (g n : ℕ) (hg : g ≤ H)
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (t : ℝ)
     (ht : t ∈ Icc (D.slotStart G.level p.1 / D.cellScaleSq G.level)
       ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
-    (X z : Vec 2) (k : Fin 2) (u v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) :
+    (X z : Vec 2) (k : Fin 2) (u v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) :
     let ρ := Mn.lenFactor * liftLength D G.level
     let F := stageFam G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p)
     let Q := familyLiftData D G.level p.1 (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
@@ -848,7 +849,7 @@ theorem walk_path_flux_basis (hi : StageSuccessor.Input P Mn G)
       liftFluxX Qp (Cp g π)
         (fun _ Y => Pi.single (0 : Fin (g + 1)) (ℓ (F.compMap q (f Y u))))
         g n t X z k (Fin.last g) =
-      ∑ i : Fin (Module.finrank ℝ (hr u.1.root)),
+      ∑ i : Fin (Module.finrank ℝ (hr u.val.root)),
         (HLDecomp.hlCtx Q T t (hlCoord G f ⟨u, i⟩)).formX n g (F.walkDat q) k X z *
           ℓ (F.compMap q (hlVec G ⟨u, i⟩)) := by
   classical
@@ -868,13 +869,13 @@ theorem walk_path_flux_basis (hi : StageSuccessor.Input P Mn G)
   rw [Uniqueness.liftFluxX_congr Qp (Cp g π) (cand (chainFam cd) T) _ g n t
     (fun h hh n' m α => hc h hh n' t ht m α)]
   have hin : (fun Y => Pi.single (0 : Fin (g + 1)) (ℓ (F.compMap q (f Y u)))) =
-      fun Y => ∑ i : Fin (Module.finrank ℝ (hr u.1.root)),
+      fun Y => ∑ i : Fin (Module.finrank ℝ (hr u.val.root)),
         (Pi.single (0 : Fin (g + 1))
           (hlCoord G f ⟨u, i⟩ Y • ℓ (F.compMap q (hlVec G ⟨u, i⟩))) : Fin (g + 1) → ℝ) := by
     funext Y
-    have hb : f Y u = ∑ i : Fin (Module.finrank ℝ (hr u.1.root)),
+    have hb : f Y u = ∑ i : Fin (Module.finrank ℝ (hr u.val.root)),
         hlCoord G f ⟨u, i⟩ Y • hlVec G ⟨u, i⟩ := by
-      exact ((Module.finBasis ℝ (hr u.1.root)).sum_repr (f Y u)).symm
+      exact ((Module.finBasis ℝ (hr u.val.root)).sum_repr (f Y u)).symm
     rw [hb, map_sum, map_sum]
     funext j
     by_cases hj : j = 0
@@ -882,7 +883,7 @@ theorem walk_path_flux_basis (hi : StageSuccessor.Input P Mn G)
       simp only [Finset.sum_apply, Pi.single_eq_same, map_smul]
     · simp only [Finset.sum_apply, Pi.single_eq_of_ne hj, Finset.sum_const_zero]
   rw [hl_liftFluxX_field_congr Qp (cand (chainFam cd) T)
-    (a' := fun _ Y => ∑ i : Fin (Module.finrank ℝ (hr u.1.root)),
+    (a' := fun _ Y => ∑ i : Fin (Module.finrank ℝ (hr u.val.root)),
       (Pi.single (0 : Fin (g + 1))
         (hlCoord G f ⟨u, i⟩ Y • ℓ (F.compMap q (hlVec G ⟨u, i⟩))) : Fin (g + 1) → ℝ))
     g n t hin]
@@ -918,19 +919,19 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 /-- Reading the native flux through a functional gives scalar walk fluxes. -/
 theorem native_walk_pointwise (hi : StageSuccessor.Input P Mn G)
     (hD : 2 ≤ Dm) (H : ℕ) (p : OddSlot) (g n : ℕ) (hg : g ≤ H)
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (t : ℝ)
-    (ht : t ∈ Icc (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-      ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
-    (X z : Vec 2) (k : Fin 2) (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) :
+    (ht : t ∈ Icc (D.slotStart G.level p.val / D.cellScaleSq G.level)
+      ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (X z : Vec 2) (k : Fin 2) (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) :
     let ρ := Mn.lenFactor * liftLength D G.level
     let F := stageFam G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p)
-    let Q := familyLiftData D G.level p.1 (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
+    let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
     ℓ (liftFluxX Q (nativeStagePathCandidate hi H p) (fun _ => f) g n t X z k v) =
       ∑ u : CompIn G.comps, ∑ q : F.Walk g u v,
         let π := Classical.choose (stage_walk_path q)
-        let Qp := familyLiftData D G.level p.1 (G.actual p).1 ρ (pathEdges G π p (G.actual p))
-        let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.1 (G.actual
+        let Qp := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π p (G.actual p))
+        let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual
           p).1
         liftFluxX Qp C
           (fun _ Y => Pi.single (0 : Fin (g + 1)) (ℓ (F.compMap q (f Y u))))
@@ -939,9 +940,9 @@ theorem native_walk_pointwise (hi : StageSuccessor.Input P Mn G)
   dsimp only
   let ρ := Mn.lenFactor * liftLength D G.level
   let F := stageFam G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p)
-  let Q := familyLiftData D G.level p.1 (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
+  let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
   let Cp := fun h (π : StagePath G h) => StageSuccessor.pathLiftFamily
-    hi.base hi.profile hi.band ρ Mn.N π p.1 (G.actual p).1
+    hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual p).1
   let T := topOf (stLift G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p) H Cp)
     (stArise G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p) H)
   rw [native_flux_walk_formula_of_two_le hi hD H p g n f hf t ht X z k]
@@ -952,7 +953,7 @@ theorem native_walk_pointwise (hi : StageSuccessor.Input P Mn G)
   rw [Fintype.sum_sigma]
   apply Finset.sum_congr rfl
   intro u hu
-  change (∑ i : Fin (Module.finrank ℝ (hr u.1.root)), ∑ q : F.Walk g u v,
+  change (∑ i : Fin (Module.finrank ℝ (hr u.val.root)), ∑ q : F.Walk g u v,
     (HLDecomp.hlCtx Q T t (hlCoord G f ⟨u, i⟩)).formX n g (F.walkDat q) k X z *
       ℓ (F.compMap q (hlVec G ⟨u, i⟩))) = _
   rw [Finset.sum_comm]
@@ -963,7 +964,7 @@ theorem native_walk_pointwise (hi : StageSuccessor.Input P Mn G)
 /-- Continuity needed to commute the literal mean with the native flux functional. -/
 theorem native_flux_continuous (hi : StageSuccessor.Input P Mn G)
     (hD : 2 ≤ Dm) (H : ℕ) (p : OddSlot) (g n : ℕ)
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (t : ℝ)
     (ht : t ∈ Icc (D.slotStart G.level p.1 / D.cellScaleSq G.level)
       ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
@@ -1026,14 +1027,14 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] in
 theorem small_candidate_diagonal (hi : StageSuccessor.Input P Mn G)
     (hD : Dm < 2) (H : ℕ) (p : OddSlot) (π₀ : StagePath G 0) :
     nativeStagePathCandidate hi H p =
-      HLZero.hlDiagCoeff (fun v : CompIn G.comps => hr v.1.root)
+      HLZero.hlDiagCoeff (fun v : CompIn G.comps => hr v.val.root)
         (StageSuccessor.pathLiftFamily hi.base hi.profile hi.band
-          (Mn.lenFactor * liftLength D G.level) Mn.N π₀ p.1 (G.actual p).1) := by
+          (Mn.lenFactor * liftLength D G.level) Mn.N π₀ p.val (G.actual p).1) := by
   classical
   let ρ := Mn.lenFactor * liftLength D G.level
   let F := stageFam G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p)
   let Cp := fun h (π : StagePath G h) => StageSuccessor.pathLiftFamily
-    hi.base hi.profile hi.band ρ Mn.N π p.1 (G.actual p).1
+    hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual p).1
   let Lift := stLift G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p) H Cp
   let Arise := stArise G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p) H
   let T := topOf Lift Arise
@@ -1050,7 +1051,7 @@ theorem small_candidate_diagonal (hi : StageSuccessor.Input P Mn G)
     omega
   have hwalk (g : ℕ) (u v : CompIn G.comps) : IsEmpty (F.Walk (g + 1) u v) :=
     ⟨fun q => hempty v q.1 q.2.2⟩
-  change cand F T = HLZero.hlDiagCoeff (fun v : CompIn G.comps => hr v.1.root) (Cp 0 π₀)
+  change cand F T = HLZero.hlDiagCoeff (fun v : CompIn G.comps => hr v.val.root) (Cp 0 π₀)
   funext g n m α t X z v u
   cases g with
   | zero =>
@@ -1089,11 +1090,11 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] in
 /-- Each scalar walk flux is continuous in the fast variable. -/
 theorem walk_path_flux_continuous (hi : StageSuccessor.Input P Mn G)
     (hD : 2 ≤ Dm) (H : ℕ) (p : OddSlot) (g n : ℕ) (hg : g ≤ H)
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (t : ℝ)
     (ht : t ∈ Icc (D.slotStart G.level p.1 / D.cellScaleSq G.level)
       ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
-    (X : Vec 2) (k : Fin 2) (u v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) :
+    (X : Vec 2) (k : Fin 2) (u v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) :
     let ρ := Mn.lenFactor * liftLength D G.level
     let F := stageFam G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p)
     ∀ q : F.Walk g u v,
@@ -1150,20 +1151,20 @@ theorem walk_path_flux_continuous (hi : StageSuccessor.Input P Mn G)
 /-- The literal cell mean expands over actual walks for orders at least two. -/
 theorem walk_mean_of_two_le (hi : StageSuccessor.Input P Mn G)
     (hD : 2 ≤ Dm) (H : ℕ) (p : OddSlot) (g n : ℕ) (hg : g ≤ H)
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (t : ℝ)
-    (ht : t ∈ Icc (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-      ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
-    (X : Vec 2) (k : Fin 2) (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) :
+    (ht : t ∈ Icc (D.slotStart G.level p.val / D.cellScaleSq G.level)
+      ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (X : Vec 2) (k : Fin 2) (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) :
     let ρ := Mn.lenFactor * liftLength D G.level
     let F := stageFam G (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1)) p (G.actual p)
-    let Q := familyLiftData D G.level p.1 (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
+    let Q := familyLiftData D G.level p.val (G.actual p).1 ρ (G.fam.fiber p (G.actual p))
     ℓ (fieldCellMean (fun z => liftFluxX Q (nativeStagePathCandidate hi H p)
       (fun _ => f) g n t X z k v)) =
       ∑ u : CompIn G.comps, ∑ q : F.Walk g u v,
         let π := Classical.choose (stage_walk_path q)
-        let Qp := familyLiftData D G.level p.1 (G.actual p).1 ρ (pathEdges G π p (G.actual p))
-        let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.1 (G.actual
+        let Qp := familyLiftData D G.level p.val (G.actual p).1 ρ (pathEdges G π p (G.actual p))
+        let C := StageSuccessor.pathLiftFamily hi.base hi.profile hi.band ρ Mn.N π p.val (G.actual
           p).1
         fieldCellMean (fun z => liftFluxX Qp C
           (fun _ Y => Pi.single (0 : Fin (g + 1)) (ℓ (F.compMap q (f Y u))))

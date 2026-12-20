@@ -151,7 +151,7 @@ theorem weakFrontier_total_uniform (μ : Comp → ℝ) (C : ℝ) (hC : 0 ≤ C) 
         Real.sqrt (weakMass D Mn.N J Mn.η0 (succComp G.level π.src w) /
           weakMass D Mn.N J Mn.η0 (succComp G.level π.tgt w)))
     (hed : ∀ (v : CompIn G.comps) (w : List WordLetter) (n : ℕ),
-      Real.sqrt (μ (succComp G.level v.1 w) / μ (succComp G.level v.1 (w ++ [.eddy n]))) *
+      Real.sqrt (μ (succComp G.level v.val w) / μ (succComp G.level v.val (w ++ [.eddy n]))) *
         (D.eps (G.level - 1) ^ (-Mn.η0) * D.weakPe G.level ^ 2) ≤ C) :
     ∑ a : LedgerEdge G', Real.sqrt (μ a.2.1.1 / μ a.1.1) *
         (G'.fam.identity a.1 a.2.1 a.2.2).record.size ≤
@@ -612,7 +612,7 @@ def WeakGeneralPassageEnergy (R : WeakPassageRequest A) (T₀ : ℝ) : Prop :=
         ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.1.root) →L[ℝ]
           PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)}
     (_hA : ∀ v u d, Ac v u d = fun t y => ∑ γ : (S.stage L).fam.Γ v u,
-      (S.stage L).physCoeff v u γ d.1 t y)
+      (S.stage L).physCoeff v u γ d.val t y)
     (_Rd : TorusCoefficientData (rad * S.D.eps L)
       (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.1) (1 + A.Jw * A.Nw) a b Ac)
     (_hd : TorusDriftData (S.D.κ S.M) (rad * S.D.eps L) a b (streamVel (S.D.Φ L))
@@ -815,8 +815,8 @@ values of `r` (raw data version of `weakEntry_high_reduction_at`). -/
 theorem weakCoarse_high_reduction_at (hcommon : WeakPassageCommonOK plan)
     {c : WeakPassageInstance plan R} (r : WeakPassageRun c)
     (hstart : r.a < r.tq (c.M + A.Jw + 1)) (offset K : ℕ) (hK : K = R.Kw + offset) :
-    ∃ (Ur : (i : ℕ) → ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk K (ScalarH v.1.root))
-      (Urw : (i : ℕ) → ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (K + 1) (ScalarH v.1.root))
+    ∃ (Ur : (i : ℕ) → ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk K (ScalarH v.val.root))
+      (Urw : (i : ℕ) → ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (K + 1) (ScalarH v.val.root))
       (Urk : (i : ℕ) → ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ →
         TorusHk (K + c.Dm - 1) (ScalarH u.1.root)),
       IsWeakReduction c.P A.φ₀ A.hφ₀ R.nW c.M A.Jw K 0 r.a (r.a + A.T₀) r.θ c.stage r.tq

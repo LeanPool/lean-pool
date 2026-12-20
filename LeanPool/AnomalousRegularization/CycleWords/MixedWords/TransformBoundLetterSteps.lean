@@ -46,7 +46,7 @@ theorem amplitudeId_moment_difference_tendsto {X : Type*} [TopologicalSpace X]
       (𝓝[s] t₀) (𝓝 0) := by
   have hdiff : Tendsto (fun t => (U t - U t₀).val) (𝓝[s] t₀) (𝓝 0) := by
     simpa only [Function.comp_def, sub_self, ZeroMemClass.coe_zero] using
-      continuous_subtype_val.continuousAt.tendsto.comp ((hU t₀ ht₀).sub_const (U t₀))
+      continuous_subtypeVal.continuousAt.tendsto.comp ((hU t₀ ht₀).sub_const (U t₀))
   have hzero : Tendsto (fun t => weightedFactorialNormSq 0 ϖ 0 r k (U t - U t₀))
       (𝓝[s] t₀) (𝓝 0) := by
     simp only [amplitudeId_zero_moment_eq]

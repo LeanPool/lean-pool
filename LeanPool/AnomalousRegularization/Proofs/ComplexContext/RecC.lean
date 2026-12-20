@@ -315,7 +315,7 @@ theorem CtxInv.time {L : TimeLetter} (hL : Continuous (L.eval D)) :
       (fun _ h t => if h = 0 then ENNReal.ofReal |L.eval D t| else 0) where
   hol dd n t ht := differentiableOn_const _
   meas dd n x hx :=
-    (Complex.continuous_ofReal.comp (hL.comp continuous_subtype_val)).measurable
+    (Complex.continuous_ofReal.comp (hL.comp continuous_subtypeVal)).measurable
   agree ch t ht ζ hch := rfl
   fin dd n t ht x hx v hv := rfl
   child dd n t ht x hx k v hv := rfl
@@ -334,7 +334,7 @@ theorem FamInv.time {L : TimeLetter} (hL : Continuous (L.eval D)) :
       (fun _ h t => if h = 0 then ENNReal.ofReal |L.eval D t| else 0) where
   hol dd n t ht := differentiableOn_const _
   meas dd n x hx :=
-    (Complex.continuous_ofReal.comp (hL.comp continuous_subtype_val)).measurable
+    (Complex.continuous_ofReal.comp (hL.comp continuous_subtypeVal)).measurable
   indep dd n t x z := rfl
   agree ch t ht hch := rfl
   child dd n t ht x hx k v hv := rfl
@@ -353,7 +353,7 @@ theorem CellInv.time {L : TimeLetter} (hL : Continuous (L.eval D)) :
   hol h dd n t ht := differentiableOn_const _
   meas h dd n x hx := by
     split_ifs
-    · exact (Complex.continuous_ofReal.comp (hL.comp continuous_subtype_val)).measurable
+    · exact (Complex.continuous_ofReal.comp (hL.comp continuous_subtypeVal)).measurable
     · exact measurable_const
   indep h dd n t x z := rfl
   agree ch t ht hch η := by

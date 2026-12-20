@@ -69,9 +69,8 @@ theorem cellFinitePast_exists_bound (s : ℝ)
       cellEnergyNorm (Ici s) raw ≤ ENNReal.ofReal 14 *
         (cellUlNorm (Ici s) f + cellUlNorm (Ici s) F + cellL2Norm c0) := by
   obtain ⟨V, hV⟩ := hv.2.1
-  have hic : MemLp c0 2 (volume.restrict AVenhance.unitCube) := by
-    change eLpNorm c0 2 _ < ⊤
-    exact h0
+  have hic : MemLp c0 2 (volume.restrict AVenhance.unitCube) :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2 h0
   let initial : ComplexCellL2 := hic.toLp c0
   have hi : cellMean initial = 0 := (integral_congr_ae hic.coeFn_toLp).trans hm0
   let x := (cellUlNorm (Ici s) f).toReal
@@ -447,7 +446,8 @@ theorem cellBlochPolynomialForcing_analyticAt {X : Type*}
   let L := (cellEnergyForcingOperatorOfCLM a b).comp (cellScalarPotentialSourceCLM hab)
   have hp : AnalyticAt ℂ (fun y => cellEnergyForcingOperatorOfCLM a b
       (cellScalarPotentialSourceCLM hab (q y))) x := (L.analyticAt (q x)).comp hq
-  simpa only [cellBlochPolynomialForcing, Fin.sum_univ_two, Pi.add_def] using
+  delta cellBlochPolynomialForcing
+  simpa only [Fin.sum_univ_two, Pi.add_def] using
     ((hl 0).add (hl 1)).add (((ht 0 0).add (ht 0 1)).add ((ht 1 0).add (ht 1 1))) |>.add hp
 
 /-! The analytic operator polynomial equals the literal Bloch perturbation forcing map. -/
@@ -462,30 +462,29 @@ theorem cellBlochPerturbationDatumCLM_eq_polynomial {a b : ℝ} (hab : a ≤ b)
   apply cellEnergyForcingOperator_ext
   intro z
   rw [cellEnergyForcingOperatorEval_ofCLM]
-  simp only [cellBlochPolynomialForcing, map_add, map_sum, map_smul,
+  delta cellBlochPolynomialForcing
+  simp only [map_add, map_sum, map_smul,
     cellEnergyForcingOperatorEval_ofCLM]
   apply Prod.ext
-  · simp [cellBlochPerturbationDatumCLM,
-      cellBlochLinearForcingCLM, cellBlochQuadraticForcingCLM,
-      cellScalarPotentialSourceCLM, cellScalarSourceDatumCLM,
-      Fin.sum_univ_two]
+  · delta cellBlochPerturbationDatumCLM cellBlochLinearForcingCLM cellBlochQuadraticForcingCLM
+      cellScalarPotentialSourceCLM cellScalarSourceDatumCLM
+    simp [Fin.sum_univ_two]
   · apply Prod.ext
-    · simp only [cellBlochPerturbationDatumCLM,
-        cellBlochLinearForcingCLM, cellBlochQuadraticForcingCLM, cellBlochPerturbationScalarCLM,
-        cellScalarPotentialSourceCLM, cellScalarSourceDatumCLM,
-        ContinuousLinearMap.prod_apply, ContinuousLinearMap.comp_apply,
+    · delta cellBlochPerturbationDatumCLM cellBlochLinearForcingCLM cellBlochQuadraticForcingCLM
+        cellBlochPerturbationScalarCLM cellScalarPotentialSourceCLM cellScalarSourceDatumCLM
+        cellFiniteEnergyTimeShiftedDerivativeCLM
+      simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.comp_apply,
           ContinuousLinearMap.compL_apply,
         ContinuousLinearMap.flip_apply, ContinuousLinearMap.id_apply,
-        cellFiniteEnergyTimeShiftedDerivativeCLM, Fin.sum_univ_two,
+        Fin.sum_univ_two,
         add_apply, sub_apply, smul_apply, neg_apply, map_add, map_smul, Pi.add_apply,
         Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,
         zero_apply]
       match_scalars <;> ring_nf <;> simp only [Complex.I_sq] <;> ring
     · funext k
-      simp only [cellBlochPerturbationDatumCLM,
-        cellBlochLinearForcingCLM, cellBlochQuadraticForcingCLM, cellBlochPerturbationFluxCLM,
-        cellScalarPotentialSourceCLM, cellScalarSourceDatumCLM,
-        ContinuousLinearMap.prod_apply, ContinuousLinearMap.pi_apply,
+      delta cellBlochPerturbationDatumCLM cellBlochLinearForcingCLM cellBlochQuadraticForcingCLM
+        cellBlochPerturbationFluxCLM cellScalarPotentialSourceCLM cellScalarSourceDatumCLM
+      simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.pi_apply,
         ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
         ContinuousLinearMap.flip_apply, ContinuousLinearMap.id_apply, Fin.sum_univ_two, add_apply,
           smul_apply,
@@ -543,7 +542,8 @@ theorem cellBlochPolynomialForcing_zero {a b : ℝ} (hab : a ≤ b)
     (hv : Measurable (fun p : ℝ × Vec 2 => C.v p.1 p.2))
     (hb : ∀ t x, ∑ i, C.v t x i ^ 2 ≤ V ^ 2) :
     cellBlochPolynomialForcing hab C hG V hv hb 0 0 = 0 := by
-  simp only [cellBlochPolynomialForcing, Pi.zero_apply, zero_smul, zero_mul,
+  delta cellBlochPolynomialForcing
+  simp only [Pi.zero_apply, zero_smul, zero_mul,
     map_zero, Fin.sum_univ_two, zero_add]
 
 end AVRegularity.CycleEvolution
@@ -569,7 +569,7 @@ theorem cellQ0_cellUlNorm_le (f : ℝ → Vec 2 → ℂ)
   have ha : ∀ᵐ t ∂volume.restrict (Set.Icc a (a + 1) ∩ Set.univ),
       cellL2Norm (cellQ0 (f t)) ^ 2 ≤ 4 * cellL2Norm (f t) ^ 2 := by
     filter_upwards [ae_mono (Measure.restrict_le_self) hs] with t ht
-    have hb := pow_le_pow_left' (cellQ0_cellL2Norm_le (f t) ht) 2
+    have hb := pow_le_pow_left (cellQ0_cellL2Norm_le (f t) ht) 2
     norm_num only [mul_pow, show (2 : ℝ≥0∞) ^ 2 = 4 by norm_num] at hb
     exact hb
   calc
@@ -599,7 +599,9 @@ theorem cellQ0_uniform_ul_bound (f : ℝ → Vec 2 → ℂ) (A : ℝ≥0∞)
       ((volume.restrict univ).prod (volume.restrict AVenhance.unitCube)) := by
   refine ⟨cellUlNorm_le_uniform_cellL2Norm _ _ (fun t => ?_),
     cellQ0_aestronglyMeasurable hm⟩
-  exact (cellQ0_cellL2Norm_le (f t) ((hb t).trans_lt hA)).trans (by gcongr; exact hb t)
+  have hf : MemLp (f t) 2 (volume.restrict AVenhance.unitCube) :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2 ((hb t).trans_lt hA)
+  exact (cellQ0_cellL2Norm_le (f t) hf).trans (by gcongr; exact hb t)
 
 end AVRegularity.CycleEvolution
 end
@@ -790,16 +792,18 @@ theorem cellMultiplier_memLp (b f : Vec 2 → ℂ) (B : ℝ)
     MemLp (fun x => b x * f x) 2 (volume.restrict AVenhance.unitCube) := by
   have hm : AEStronglyMeasurable (fun x => b x * f x)
       (volume.restrict AVenhance.unitCube) := hb.aestronglyMeasurable.mul hf.aestronglyMeasurable
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)]
   exact (cellL2Norm_mul_le b f B hm (Filter.Eventually.of_forall hB)).trans_lt
-    (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf)
+    (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf.eLpNorm_lt_top)
 
 /-- The affine bounded multiplier also preserves actual literal cell L2 membership. -/
 theorem cellAffineMultiplier_memLp (b f : Vec 2 → ℂ) (B : ℝ)
     (hb : Measurable b) (hB : ∀ x, ‖b x‖ ≤ B)
     (hf : MemLp f 2 (volume.restrict AVenhance.unitCube)) :
     MemLp (fun x => b x * (1 + f x)) 2 (volume.restrict AVenhance.unitCube) := by
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)]
   exact (cellAffineMultiplier_cellL2Norm_le b f B hb hB hf).trans_lt
-    (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.add_lt_top.mpr ⟨by simp, hf⟩))
+    (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.add_lt_top.mpr ⟨by simp, hf.eLpNorm_lt_top⟩))
 
 end AVRegularity.CycleEvolution
 end

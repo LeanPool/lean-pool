@@ -34,8 +34,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   CompleteSpace (hr r)] in
 /-- `Q_p` distributes over `rightU`. -/
 theorem rightU_covPolyQ (Mn : SuccMenu) {P : ProvParams} {G G' : GenStage D hr Dm b j₀}
-    (W : SplitWitness P Mn G G') (depth : ℕ) (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (t : ℝ) (j : Fin 2)
+    (W : SplitWitness P Mn G G') (depth : ℕ) (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (t : ℝ) (j : Fin 2)
     (hreg : ∀ k ∈ rightPulses D G.level t, ∀ r ∈ Finset.Icc 1 depth,
       ∀ n ∈ Finset.Icc 2 (Mn.N + Dm), ∀ (π : StagePath G r) (a' : ℕ),
       ContDiff ℝ ((2 * Mn.p : ℕ) : WithTop ℕ∞) (fun y => rightTerm Mn W g v ℓ t j k r n π a' y))
@@ -119,12 +119,12 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   CompleteSpace (hr r)] in
 /-- The `j`-th component of `pathSide`. -/
 theorem right_pathSide_apply {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
-    (W : SplitWitness P Mn G G') (depth : ℕ) (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (t : ℝ) (x : Vec 2) (j : Fin 2) :
+    (W : SplitWitness P Mn G G') (depth : ℕ) (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (t : ℝ) (x : Vec 2) (j : Fin 2) :
     pathSide W depth g v ℓ t x j =
       ∑ k ∈ ocObsPulses D.α D.q D.Λ G.level t t, ocCutoff D.α D.q D.Λ G.level k t *
         ∑ h ∈ Finset.Icc 1 depth, ∑ n ∈ Finset.Icc 2 (Mn.N + Dm),
-          ∑ᶠ π : StagePath G h, if hπ : π.tgt = v.1 ∧ π.src ∈ G.comps then
+          ∑ᶠ π : StagePath G h, if hπ : π.tgt = v.val ∧ π.src ∈ G.comps then
             ∑ a ∈ Finset.range (Mn.p + 1), ∑ a' ∈ Finset.range (Mn.p + 1),
               dressedPathTerm Mn G π (W.Cc (SuccSource.copyQuad [] h π)) n a a' k t
                 (rightField g v ℓ π hπ.2) x j
@@ -148,7 +148,7 @@ theorem right_pathSide_apply {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D
   simp only [finsum_eq_sum_of_fintype]
   rw [hsum]
   refine Finset.sum_congr rfl fun π _ => ?_
-  by_cases hπ : π.tgt = v.1 ∧ π.src ∈ G.comps
+  by_cases hπ : π.tgt = v.val ∧ π.src ∈ G.comps
   · simp only [hπ, and_self, dite_true]
     rw [hsum]
     exact Finset.sum_congr rfl fun a _ => by rw [hsum]; rfl
@@ -195,12 +195,12 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 /-- The readout collapses to the single first-source identity. -/
 theorem fs_readout_collapse {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
     (W : SplitWitness P Mn G G')
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps)
-    (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hu : u1.1 ∈ G.comps)
-    (hpar : compParent G.level v1.1 = v.1)
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps)
+    (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hu : u1.val ∈ G.comps)
+    (hpar : compParent G.level v1.1 = v.val)
     (hprov0 : G'.prov v1 u1 γ0 = Prov.letter G.level WordLetter.diag [])
-    (huniq : ∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'), u'.1 ∈ G.comps →
-        compParent G.level v'.1 = v.1 →
+    (huniq : ∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'), u'.val ∈ G.comps →
+        compParent G.level v'.val = v.val →
         G'.prov v' u' γ' = Prov.letter G.level WordLetter.diag [] →
         v' = v1 ∧ u' = u1 ∧ (W.e v' u' γ').1 = (W.e v1 u1 γ0).1)
     (t : ℝ) (x : Vec 2) :
@@ -219,11 +219,11 @@ theorem fs_readout_collapse {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D 
     obtain ⟨-, rfl, hs⟩ := huniq v1 u' γ' hu' hpar hp
     exact ⟨rfl, (W.e v1 u').injective (Subtype.ext hs)⟩
   · intro v' _ hne
-    by_cases hc : compParent G.level v'.1 = v.1
+    by_cases hc : compParent G.level v'.val = v.val
     · simp only [hc, and_self, ↓reduceDIte]
       rw [fs_rootDiag_zero g v' ?_ t x]
       · simp only [smul_eq_zero]
-        exact Or.inr (fs_cast_zero ((compParent_root G.level v'.1).symm.trans
+        exact Or.inr (fs_cast_zero ((compParent_root G.level v'.val).symm.trans
           (congrArg Comp.root hc)) _)
       · intro u' γ' hu' hp
         exact hne (huniq v' u' γ' hu' hc hp).1
@@ -245,10 +245,10 @@ theorem fs_inner_apply {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm
     {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
     (hin : SplitInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G')
     (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hu : u1.1 ∈ G.comps)
+    (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hu : u1.val ∈ G.comps)
     (hprov0 : G'.prov v1 u1 γ0 = Prov.letter G.level WordLetter.diag [])
     (hdiag : (W.e v1 u1 γ0).1.IsDiag)
-    (h0 : u1.1.root = v1.1.root) (hmaps : (W.e v1 u1 γ0).1.maps = [])
+    (h0 : u1.val.root = v1.val.root) (hmaps : (W.e v1 u1 γ0).1.maps = [])
     (t : ℝ) (x : Vec 2) (κ : Fin 2) :
     fsDiagInner G G' g v1 u1 γ0 hu t x κ =
       h0 ▸ ∑ d ∈ Finset.Icc 2 Dm, ∑ p ∈ (G'.fam.locally_finite t t).toFinset,
@@ -256,13 +256,13 @@ theorem fs_inner_apply {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm
           ((W.e v1 u1 γ0).1.lam G.level Mn.η0 *
             transportedCoeff (chartInvJacobian ⇑((G'.fam.piece p).material t).symm)
               (Mn.N + 1 + 4 * Mn.p) (fsPieceArray Mn G G' W.Cc0 p t x) (d - 1) A x κ) •
-            orderedDerivative A (fun y => g t y ⟨u1.1, hu⟩) x := by
+            orderedDerivative A (fun y => g t y ⟨u1.val, hu⟩) x := by
   have htags : G'.HasTags P := hin.successor.2.2.2.2.1
   have hmax : (G'.fam.identity v1 u1 γ0).maxOrder = Mn.N + 1 + 4 * Mn.p := by
     rw [(htags v1 u1 γ0).2, hprov0]
     simp only [Prov.tags, letterOrder]
     rw [hin.stage.cutoff_eq, hin.stage.covariance_eq]
-  have hmap : (G'.fam.identity v1 u1 γ0).map = rootPathMap hr u1.1.root [] v1.1.root := by
+  have hmap : (G'.fam.identity v1 u1 γ0).map = rootPathMap hr u1.val.root [] v1.val.root := by
     rw [(W.spec v1 u1 γ0).2.1, hmaps]
   unfold fsDiagInner
   rw [WithLp.ofLp_sum, Finset.sum_apply]
@@ -276,9 +276,9 @@ theorem fs_inner_apply {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm
             (G'.actual p) v1 u1 γ0 d' I t (((G'.fam.piece p).material t).symm x)
             ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x))
           (d - 1) A x κ • (G'.fam.identity v1 u1 γ0).map
-            (orderedDerivative A (fun y => g t y ⟨u1.1, hu⟩) x)]
+            (orderedDerivative A (fun y => g t y ⟨u1.val, hu⟩) x)]
   obtain ⟨φ, hφ⟩ := fs_eqrec_linear (hr := hr) h0
-  have happly : ∀ y : hr u1.1.root, (G'.fam.identity v1 u1 γ0).map y = φ y := by
+  have happly : ∀ y : hr u1.val.root, (G'.fam.identity v1 u1 γ0).map y = φ y := by
     intro y
     rw [hmap, fs_rootPathMap_nil_apply h0, hφ]
   simp only [happly, ← hφ, map_sum, map_smul]
@@ -585,7 +585,7 @@ zero off the carrier. -/
 def fsEulerRead (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
     (Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)) (p : OddSlot) (t : ℝ)
     (x : Vec 2) (f : Vec 2 → ℝ) : Vec 2 :=
-  if IsAdmissibleChain D b j₀ G'.level p.1 (fsCtx G' p t x) then
+  if IsAdmissibleChain D b j₀ G'.level p.val (fsCtx G' p t x) then
     (chartInvJacobian ⇑((G'.fam.piece p).material t).symm x).mulVec
       (fsLabelOp Mn G G' Cc0 p t x
         (fun y => f ((G'.fam.piece p).material t (((G'.fam.piece p).material t).symm x + y))) 0)
@@ -616,7 +616,7 @@ def FSStepStrain : Prop :=
     (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (p : OddSlot) (t : ℝ), G'.fam.weight p t ≠ 0 → ∀ Y : Vec 2,
-      contextStrain D (G.level - 1) p.1 t ((G'.actual p).1.recenter D Y)
+      contextStrain D (G.level - 1) p.val t ((G'.actual p).1.recenter D Y)
           ((D.eps (G.level - 1))⁻¹ • Y) =
         jacMatrix (streamVel (D.Φ (G.level - 1)) t)
           (((((G'.actual p).1.recenter D Y).geom D).1 t Y

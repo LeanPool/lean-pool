@@ -57,7 +57,7 @@ theorem restrict_diagonal_schur (G : GenStage D hr Dm bw j₀) (a : Comp → ℝ
   let emb := fun v : CompIn T => (⟨v.1, hT v.2⟩ : CompIn G.comps)
   have hi : Function.Injective emb := by
     intro x y h
-    have hv : (emb x).1 = (emb y).1 := congrArg (fun z : CompIn G.comps => z.1) h
+    have hv : (emb x).1 = (emb y).1 := congrArg (fun z : CompIn G.comps => z.val) h
     exact Subtype.ext hv
   constructor
   · intro v

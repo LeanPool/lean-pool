@@ -472,7 +472,7 @@ structure FDData (ι : Type*) [Fintype ι] (h : ι → Type) [∀ i, NormedAddCo
   hq1 : q ≤ 1
   /-- The coefficients. -/
   B : ∀ (i j : ι) (_ : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))
   hB_meas : ∀ i j α d, Measurable fun p : Set.Icc t₀ t₁ × Vec 2 => B i j α d p.1 p.2
   hB_smooth : ∀ i j α d, ∀ t ∈ Set.Icc t₀ t₁, ContDiff ℝ (k : ℕ) (B i j α d t)
   hB_per : ∀ i j α d, ∀ t ∈ Set.Icc t₀ t₁, AVenhance.IsZ2Periodic (B i j α d t)
@@ -492,13 +492,13 @@ namespace FDData
 
 variable (P : FDData ι h Γ)
 
-theorem mem_Icc (d : ↥(Finset.Icc 2 P.D)) : 2 ≤ d.1 ∧ d.1 ≤ P.D := Finset.mem_Icc.1 d.2
+theorem mem_Icc (d : ↥(Finset.Icc 2 P.D)) : 2 ≤ d.val ∧ d.val ≤ P.D := Finset.mem_Icc.1 d.property
 
 /-- The input order: `V ∈ H^{K+1}` with `k + (D-2) + L ≤ K`. -/
 def OrderOK (K : ℕ) : Prop := P.k + (P.D - 2) + P.L ≤ K
 
 theorem orderOK_term (d : ↥(Finset.Icc 2 P.D)) {K : ℕ} (hK : P.OrderOK K) :
-    (P.k + (d.1 - 2 + 1)) + P.L ≤ K + 1 := by
+    (P.k + (d.val - 2 + 1)) + P.L ≤ K + 1 := by
   have := P.mem_Icc d
   unfold OrderOK at hK
   omega
@@ -507,7 +507,7 @@ theorem orderOK_term (d : ↥(Finset.Icc 2 P.D)) {K : ℕ} (hK : P.OrderOK K) :
 def term (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 P.D)) {K : ℕ} (hK : P.OrderOK K) (t : ℝ)
     (ht : t ∈ Set.Icc P.t₀ P.t₁) (V : TorusHk (K + 1) (h j)) :
     TorusHk P.k (PiLp 2 (fun _ : Fin 2 => h i)) :=
-  torusKernelFluxTerm (K := P.k) (m := d.1 - 2) (r := d.1 - 1)
+  torusKernelFluxTerm (K := P.k) (m := d.val - 2) (r := d.val - 1)
     (by have := P.mem_Icc d; omega) P.ρ P.hρ P.t₀ P.t₁ (P.B i j α d) (P.hB_fin i j α d) t ht
     (P.hB_smooth i j α d t ht) (P.hB_per i j α d t ht)
     (kdRealization P.φ₀ P.hφ (P.Kern i j α) t
@@ -564,9 +564,9 @@ theorem defect_classicalRep (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 P.D))
     (hV : IsClassicalRep V a (K + 1)) :
     IsClassicalRep (kdRealization P.φ₀ P.hφ (P.Kern i j α) t
         (truncateTorusHk (P.orderOK_term d hK) V))
-      (fun y => a y - (P.Kern i j α).applyClassical P.φ₀ t a y) (P.k + (d.1 - 2 + 1)) := by
+      (fun y => a y - (P.Kern i j α).applyClassical P.φ₀ t a y) (P.k + (d.val - 2 + 1)) := by
   have hKL := P.orderOK_term d hK
-  have hrep : IsClassicalRep (truncateTorusHk hKL V) a ((P.k + (d.1 - 2 + 1)) + P.L) :=
+  have hrep : IsClassicalRep (truncateTorusHk hKL V) a ((P.k + (d.val - 2 + 1)) + P.L) :=
     Construction.Preservation.FullLift.classicalRep_truncate hKL le_rfl V a
       (CycleComparison.Reconstruction.isClassicalRep_of_le hV hKL)
   exact kdRealization_isClassicalRep P.hφ P.hd P.hsupp (P.Kern i j α) t _ a hrep
@@ -576,30 +576,30 @@ theorem term_ae (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 P.D)) {K : ℕ} (
     (t : ℝ) (ht : t ∈ Set.Icc P.t₀ P.t₁) (V : TorusHk (K + 1) (h j)) (a : Vec 2 → h j)
     (hV : IsClassicalRep V a (K + 1)) :
     (P.term i j α d hK t ht V).val (valueIndex2 P.k) =ᵐ[volume.restrict AVenhance.unitCube]
-      fun x => P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      fun x => P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         orderedDerivative word
           (fun y => a y - (P.Kern i j α).applyClassical P.φ₀ t a y) x) := by
   have hd := P.mem_Icc d
-  have hm : d.1 - 1 = (d.1 - 2) + 1 := by omega
+  have hm : d.val - 1 = (d.val - 2) + 1 := by omega
   have hrep := P.defect_classicalRep i j α d hK t V a hV
-  have hbase := torusKernelFluxTerm_base_ae (K := P.k) (m := d.1 - 2) (r := d.1 - 1) hm P.ρ P.hρ
+  have hbase := torusKernelFluxTerm_base_ae (K := P.k) (m := d.val - 2) (r := d.val - 1) hm P.ρ P.hρ
     P.t₀ P.t₁ (P.B i j α d) (P.hB_fin i j α d) t ht (P.hB_smooth i j α d t ht)
     (P.hB_per i j α d t ht)
     (kdRealization P.φ₀ P.hφ (P.Kern i j α) t (truncateTorusHk (P.orderOK_term d hK) V))
-  have hall : ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), ∀ word : DerivativeWord2 (d.1 - 1),
+  have hall : ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), ∀ word : DerivativeWord2 (d.val - 1),
       (kdRealization P.φ₀ P.hφ (P.Kern i j α) t
           (truncateTorusHk (P.orderOK_term d hK) V)).toFunction.jet
-        ⟨⟨d.1 - 1, by omega⟩, word⟩ x =
+        ⟨⟨d.val - 1, by omega⟩, word⟩ x =
       orderedDerivative word (fun y => a y - (P.Kern i j α).applyClassical P.φ₀ t a y) x := by
     refine ae_all_iff.2 fun word => ?_
-    have h1 := hrep.2.2.2 (d.1 - 1) (by omega) word
+    have h1 := hrep.2.2.2 (d.val - 1) (by omega) word
     have e : torusJetOrder (kdRealization P.φ₀ P.hφ (P.Kern i j α) t
-          (truncateTorusHk (P.orderOK_term d hK) V)) (d.1 - 1) word =
+          (truncateTorusHk (P.orderOK_term d hK) V)) (d.val - 1) word =
         (kdRealization P.φ₀ P.hφ (P.Kern i j α) t
           (truncateTorusHk (P.orderOK_term d hK) V)).toFunction.jet
-          ⟨⟨d.1 - 1, by omega⟩, word⟩ := by
+          ⟨⟨d.val - 1, by omega⟩, word⟩ := by
       funext x
-      simp [torusJetOrder, show d.1 - 1 ≤ P.k + (d.1 - 2 + 1) by omega]
+      simp [torusJetOrder, show d.val - 1 ≤ P.k + (d.val - 2 + 1) by omega]
     rw [e] at h1
     exact h1
   have hrep0 := torusHk_toFunction_jet_ae (P.term i j α d hK t ht V) (valueIndex2 P.k)
@@ -616,7 +616,7 @@ theorem flux_ae (i : ι) {K : ℕ} (hK : P.OrderOK K) (t : ℝ) (ht : t ∈ Set.
     (hV : ∀ j, IsClassicalRep (V j) (a j) (K + 1)) :
     (P.flux i hK t ht V).toFunction.jet (valueIndex2 P.k) =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => ∑ j, ∑ α, ∑ d : ↥(Finset.Icc 2 P.D),
-        P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           orderedDerivative word
             (fun y => a j y - (P.Kern i j α).applyClassical P.φ₀ t (a j) y) x) := by
   have h0 := torusHk_toFunction_jet_ae (P.flux i hK t ht V) (valueIndex2 P.k)
@@ -640,7 +640,7 @@ theorem flux_ae (i : ι) {K : ℕ} (hK : P.OrderOK K) (t : ℝ) (ht : t ∈ Set.
     P.term_ae i j α d hK t ht (V j) (a j) (hV j)
   have h7 : ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), ∀ j α d,
       (P.term i j α d hK t ht (V j)).val (valueIndex2 P.k) x =
-      P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           orderedDerivative word
             (fun y => a j y - (P.Kern i j α).applyClassical P.φ₀ t (a j) y) x) := by
     refine ae_all_iff.2 fun j => ae_all_iff.2 fun α => ae_all_iff.2 fun d => h6 j α d
@@ -740,31 +740,31 @@ theorem schur_scale (π : ι → ℝ) (ν : ℝ) (hν : 0 < ν) (c : ℕ → ℝ
     intro i j
     unfold kernelSchurMatrix
     have key : ∀ (α : Γ i j) (d : ↥(Finset.Icc 2 P.D)),
-        ((coefficientSeminorm P.ρ P.k P.t₀ P.t₁ (P.B i j α d)).toReal * P.cdef (d.1 - 2)) /
-          (ν * (P.Kern i j α).width ^ (d.1 - 2)) ≤
-        s0 * (((coefficientSeminorm P.ρ P.k P.t₀ P.t₁ (P.B i j α d)).toReal * c (d.1 - 2)) /
-          (ν * (P.Kern i j α).width ^ (d.1 - 2))) := by
+        ((coefficientSeminorm P.ρ P.k P.t₀ P.t₁ (P.B i j α d)).toReal * P.cdef (d.val - 2)) /
+          (ν * (P.Kern i j α).width ^ (d.val - 2)) ≤
+        s0 * (((coefficientSeminorm P.ρ P.k P.t₀ P.t₁ (P.B i j α d)).toReal * c (d.val - 2)) /
+          (ν * (P.Kern i j α).width ^ (d.val - 2))) := by
       intro α d
       have hd := P.mem_Icc d
-      have hden : 0 < ν * (P.Kern i j α).width ^ (d.1 - 2) :=
+      have hden : 0 < ν * (P.Kern i j α).width ^ (d.val - 2) :=
         mul_pos hν (pow_pos (P.hwpos i j α) _)
       rw [← mul_div_assoc]
       refine div_le_div_of_nonneg_right ?_ hden.le
-      have h1 := mul_le_mul_of_nonneg_left (P.cdef_le hc (m := d.1 - 2) (by omega))
+      have h1 := mul_le_mul_of_nonneg_left (P.cdef_le hc (m := d.val - 2) (by omega))
         (ENNReal.toReal_nonneg (a := coefficientSeminorm P.ρ P.k P.t₀ P.t₁ (P.B i j α d)))
       calc _ ≤ _ := h1
         _ = _ := by ring
     have hsum : ∑ α : Γ i j, ‖(ContinuousLinearMap.id ℝ (h j))‖ * ∑ d : ↥(Finset.Icc 2 P.D),
-          ((coefficientSeminorm P.ρ P.k P.t₀ P.t₁ (P.B i j α d)).toReal * P.cdef (d.1 - 2)) /
-            (ν * (P.Kern i j α).width ^ (d.1 - 2)) ≤
+          ((coefficientSeminorm P.ρ P.k P.t₀ P.t₁ (P.B i j α d)).toReal * P.cdef (d.val - 2)) /
+            (ν * (P.Kern i j α).width ^ (d.val - 2)) ≤
         s0 * ∑ α : Γ i j, ‖(ContinuousLinearMap.id ℝ (h j))‖ * ∑ d : ↥(Finset.Icc 2 P.D),
-          ((coefficientSeminorm P.ρ P.k P.t₀ P.t₁ (P.B i j α d)).toReal * c (d.1 - 2)) /
-            (ν * (P.Kern i j α).width ^ (d.1 - 2)) := by
+          ((coefficientSeminorm P.ρ P.k P.t₀ P.t₁ (P.B i j α d)).toReal * c (d.val - 2)) /
+            (ν * (P.Kern i j α).width ^ (d.val - 2)) := by
       rw [Finset.mul_sum]
       refine Finset.sum_le_sum fun α _ => ?_
       calc _ ≤ ‖(ContinuousLinearMap.id ℝ (h j))‖ * ∑ d : ↥(Finset.Icc 2 P.D),
-            s0 * (((coefficientSeminorm P.ρ P.k P.t₀ P.t₁ (P.B i j α d)).toReal * c (d.1 - 2)) /
-              (ν * (P.Kern i j α).width ^ (d.1 - 2))) :=
+            s0 * (((coefficientSeminorm P.ρ P.k P.t₀ P.t₁ (P.B i j α d)).toReal * c (d.val - 2)) /
+              (ν * (P.Kern i j α).width ^ (d.val - 2))) :=
             mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun d _ => key α d)
               (norm_nonneg (ContinuousLinearMap.id ℝ (h j)))
         _ = _ := by rw [← Finset.mul_sum, mul_left_comm]
@@ -800,10 +800,10 @@ theorem term_root_le [∀ j, Nontrivial (h j)] (i j : ι) (α : Γ i j)
     (V : TorusHk (K + 1) (h j)) (a : Vec 2 → h j) (hV : IsClassicalRep V a (K + 1)) :
     Real.sqrt (factorialNormSq P.ρ (P.term i j α d hK t ht V).val) ≤
       (coefficientSeminorm P.ρ P.k P.t₀ P.t₁ (P.B i j α d)).toReal *
-        (P.cdef (d.1 - 2) / (P.Kern i j α).width ^ (d.1 - 2)) *
+        (P.cdef (d.val - 2) / (P.Kern i j α).width ^ (d.val - 2)) *
           ‖(ContinuousLinearMap.id ℝ (h j))‖ * Real.sqrt (gradFactorialNormSq P.ρ V.val) := by
   have hd := P.mem_Icc d
-  have hOK : P.k + (d.1 - 2) + P.L ≤ K := by unfold OrderOK at hK; omega
+  have hOK : P.k + (d.val - 2) + P.L ≤ K := by unfold OrderOK at hK; omega
   have hadm := P.hadm i j α
   have h1 := (hadm.2.2.1 t).1
   have h2 := (hadm.2.2.1 t).2.1
@@ -811,7 +811,7 @@ theorem term_root_le [∀ j, Nontrivial (h j)] (i j : ι) (α : Γ i j)
   have hr0 : 0 < r := P.hwpos i j α
   have hrq : r / P.ρ ≤ P.q := by
     rw [div_le_iff₀ P.hρ]; exact P.hwq i j α
-  set m := d.1 - 2 with hm
+  set m := d.val - 2 with hm
   have hbound := fd_derivFactorialNormSq_le_uniform P.hφ P.hd P.hnonneg P.hmass P.hsupp P.L P.Γk
     (P.Kern i j α) t P.ρ hadm.2.2.2
     hr0 P.hρ h1 h2 P.k m K hOK V a hV
@@ -827,8 +827,8 @@ theorem term_root_le [∀ j, Nontrivial (h j)] (i j : ι) (α : Γ i j)
     unfold gradFactorialNormSq
     refine Finset.sum_nonneg fun q _ => mul_nonneg (factorialWeight_nonneg _ _)
       (Finset.sum_nonneg fun _ _ => sq_nonneg _)
-  have hrd : d.1 - 1 = m + 1 := by omega
-  have hfl := torusKernelFluxTerm_factorialNorm_le (K := P.k) (m := m) (r := d.1 - 1) hrd P.ρ P.hρ
+  have hrd : d.val - 1 = m + 1 := by omega
+  have hfl := torusKernelFluxTerm_factorialNorm_le (K := P.k) (m := m) (r := d.val - 1) hrd P.ρ P.hρ
     P.t₀ P.t₁ (P.B i j α d) (P.hB_fin i j α d) t ht (P.hB_smooth i j α d t ht)
     (P.hB_per i j α d t ht)
     (kdRealization P.φ₀ P.hφ (P.Kern i j α) t (truncateTorusHk (P.orderOK_term d hK) V))
@@ -953,7 +953,7 @@ theorem term_aesm (ht01 : P.t₀ ≤ P.t₁) (i j : ι) (α : Γ i j) (d : ↥(F
   have hWm : StronglyMeasurable W := hV.stronglyMeasurable_mk
   have hWae : V =ᵐ[volume.restrict (Set.Icc P.t₀ P.t₁)] W := hV.ae_eq_mk
   have hKL := P.orderOK_term d hK
-  have hm : Measurable (fun t : Set.Icc P.t₀ P.t₁ => (t : ℝ)) := measurable_subtype_coe
+  have hm : Measurable (fun t : Set.Icc P.t₀ P.t₁ => (t : ℝ)) := measurable_subtypeVal
   have hu : StronglyMeasurable (fun t : Set.Icc P.t₀ P.t₁ =>
       truncateTorusHk hKL (W t)) :=
     (truncateTorusHk hKL).continuous.comp_stronglyMeasurable (hWm.comp_measurable hm)
@@ -964,7 +964,8 @@ theorem term_aesm (ht01 : P.t₀ ≤ P.t₁) (i j : ι) (α : Γ i j) (d : ↥(F
       (u := fun t : ℝ => truncateTorusHk hKL (W t))
       ((truncateTorusHk hKL).continuous.comp_stronglyMeasurable hWm)
     exact this.comp_measurable hm
-  have hT := torusKernelFluxTerm_time_stronglyMeasurable (K := P.k) (m := d.1 - 2) (r := d.1 - 1)
+  have hT := torusKernelFluxTerm_time_stronglyMeasurable (K := P.k) (m := d.val - 2)
+    (r := d.val - 1)
     (by omega) P.ρ P.hρ P.t₀ P.t₁ (P.B i j α d) (P.hB_fin i j α d) (P.hB_meas i j α d)
     (P.hB_smooth i j α d) (P.hB_per i j α d) _ hY
   have hT' : StronglyMeasurable (fun t : ℝ => P.term i j α d hK (Set.projIcc P.t₀ P.t₁ ht01 t)
@@ -1030,7 +1031,7 @@ theorem timeBound [∀ j, Nontrivial (h j)] (ht01 : P.t₀ ≤ P.t₁) (π : ι 
       (∀ i, ∀ t ∈ Set.Icc P.t₀ P.t₁,
         (Fk i t).toFunction.jet (valueIndex2 P.k) =ᵐ[volume.restrict AVenhance.unitCube]
           fun x => ∑ j, ∑ α, ∑ d : ↥(Finset.Icc 2 P.D),
-            P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+            P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
               orderedDerivative word
                 (fun y => a j t y - (P.Kern i j α).applyClassical P.φ₀ t (a j t) y) x)) ∧
       (∀ i, MemLp (Fk i) 2 (volume.restrict (Set.Icc P.t₀ P.t₁))) ∧

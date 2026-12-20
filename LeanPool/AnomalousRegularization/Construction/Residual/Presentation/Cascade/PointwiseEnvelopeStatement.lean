@@ -403,7 +403,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 window.** -/
 theorem kernelWeakSolution_congr_u {ν t₀ t₁ : ℝ} {v : ℝ → Vec 2 → Vec 2} {k D : ℕ}
     {B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))}
     {C : ∀ i j (α : Γ i j), h j →L[ℝ] G i j α}
     {S : ∀ i j (α : Γ i j), ℝ → (Lp (G i j α) 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]
@@ -653,21 +653,21 @@ structure BillCtx (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 �
   /-- Time of the prepared trace. -/
   tp : ℝ
   /-- Common linear preparation map from order-zero data to order `Nout`. -/
-  Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-    (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))
+  Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+    (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))
   hprep : IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK
     φ₀ hφ₀ G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg
   /-- Input datum on the current stage components. -/
-  f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)
+  f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)
   /-- Upper bound on the input norm with the birth-law marker. -/
   Ain : ℝ
   hf : weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain
   /-- Prepared trace on the retained successor components. -/
-  Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root)
+  Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root)
   /-- Retained regularized solution at Sobolev order `Naux`. -/
-  Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.1.root)
+  Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root)
   /-- One-higher-order spatial representatives of the retained solution. -/
-  Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.1.root)
+  Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root)
   /-- Edgewise Sobolev fields used to evaluate the retained couplings. -/
   Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ →
     TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)
@@ -829,11 +829,11 @@ theorem kap_eq : c.D.kap c.G.level = c.D.κ c.m := by
 /-- The masses of the incoming stage are positive. -/
 theorem mass_pos (hq : 1 < q) (hΛ : 128 ≤ Λ) (v : CompIn c.G.comps) : 0 < c.G.mass c.law v := by
   unfold GenStage.mass
-  exact Construction.Preservation.Buffer.birth_compMass_pos (c.q_gt hq) (c.lambda_ge hΛ) c.law v.1
+  exact Construction.Preservation.Buffer.birth_compMass_pos (c.q_gt hq) (c.lambda_ge hΛ) c.law v.val
 
 /-- The weights of the incoming stage are the cutoffs of the level. -/
 theorem weight_eq (p : OddSlot) (t : ℝ) :
-    c.G.fam.weight p t = ocCutoff c.D.α c.D.q c.D.Λ c.m p.1 t := by
+    c.G.fam.weight p t = ocCutoff c.D.α c.D.q c.D.Λ c.m p.val t := by
   refine (c.hinv.1.2.1 p t).trans ?_
   rw [c.hlevel]
 

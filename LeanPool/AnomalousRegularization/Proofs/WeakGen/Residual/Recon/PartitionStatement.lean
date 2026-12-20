@@ -304,7 +304,7 @@ private theorem weakReconEdge_eq_sum (c : WeakPassageInstance plan R)
     (d : admissibleOrders K c.Dm v u) (t : ℝ) (x : Vec 2) :
     edgeCoefficient (c.stage i).actualFamily (c.D.κ c.M) (c.D.eps i)
       (c.D.eps (i - 1)) (fun _ => ()) K v u d t x =
-      ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.1 t x := by
+      ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.val t x := by
   rw [(c.stage i).edgeCoefficient_actualFamily]
   have hl := EntryWeakProofs.weakConstruction_level c.P _ c.M A.Jw 0 _ c.stage
     c.construction i hi.le hiJ

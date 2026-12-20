@@ -29,7 +29,7 @@ variable {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficient
 
 /-- Every component in the downward weak construction has the original scalar root. -/
 theorem Case.componentRoot (x : Case plan R) (j : ℕ) (hj : x.c.M ≤ j)
-    (hjt : j ≤ x.c.M + A.Jw) (v : CompIn (x.c.stage j).comps) : v.1.root = 0 := by
+    (hjt : j ≤ x.c.M + A.Jw) (v : CompIn (x.c.stage j).comps) : v.val.root = 0 := by
   classical
   have hroot : ∀ k, k ≤ A.Jw → ∀ u ∈ (x.c.stage (x.c.M + A.Jw - k)).comps,
       u.root = 0 := by
@@ -55,7 +55,7 @@ theorem Case.componentRoot (x : Case plan R) (j : ℕ) (hj : x.c.M ≤ j)
   have he : x.c.M + A.Jw - (x.c.M + A.Jw - j) = j := by omega
   have h := hroot (x.c.M + A.Jw - j) (by omega)
   rw [he] at h
-  exact h v.1 v.2
+  exact h v.val v.property
 
 /-- The incoming weak edge maps are scalar identities, including the empty root graph. -/
 theorem Case.incomingEdgeMap (x : Case plan R) (v u : CompIn (x.c.stage x.i).comps)
@@ -170,13 +170,13 @@ theorem Case.pathMeanChoice (hcommon : WeakPassageCommonOK plan) (x : Case plan 
 /-- An incoming component, retained without a word in the output stage. -/
 def Case.retained (x : Case plan R) (v : CompIn (x.c.stage x.i).comps) :
     CompIn (x.c.stage (x.i - 1)).comps :=
-  ⟨v.1, by rw [cd_comps_eq x.c x.i x.lower x.upper]; exact Finset.mem_union_left _ v.2⟩
+  ⟨v.val, by rw [cd_comps_eq x.c x.i x.lower x.upper]; exact Finset.mem_union_left _ v.property⟩
 
 /-- The finite degrees and paths of one inherited grade between retained components. -/
 abbrev Case.inheritedIndex (x : Case plan R) (g : ℕ)
     (u v : CompIn (x.c.stage x.i).comps) :=
   Finset.Icc 2 (A.Nw + x.incomingOrder) ×
-    {π : StagePath (x.c.stage x.i) g // π.src = u.1 ∧ π.tgt = v.1}
+    {π : StagePath (x.c.stage x.i) g // π.src = u.val ∧ π.tgt = v.val}
 
 /-- The actual valid source corresponding to a degree and path at the empty word. -/
 def Case.inheritedSource (x : Case plan R) {g : ℕ} (hg : 1 ≤ g)
@@ -214,8 +214,8 @@ def Case.inheritedRegistryEquiv (x : Case plan R) {g : ℕ} (hg : 1 ≤ g)
   · intro γ
     have hsrc := (e γ.1).2
     have hsrc' : (e γ.1).1.Valid A.Nw A.Rw x.incomingOrder ∧
-        (e γ.1).1.srcComp (x.c.stage x.i).level = succComp x.i u.1 [] ∧
-        (e γ.1).1.tgtComp (x.c.stage x.i).level = succComp x.i v.1 [] := by
+        (e γ.1).1.srcComp (x.c.stage x.i).level = succComp x.i u.val [] ∧
+        (e γ.1).1.tgtComp (x.c.stage x.i).level = succComp x.i v.val [] := by
       simpa only [succComp, dite_true, Case.retained] using hsrc
     obtain ⟨h, π, n, hs, hπs, hπt, _, hh, hn, hn'⟩ :=
       cd_inh_shape x.c x.i x.lower x.upper u v [] (e γ.1).1 hsrc'
@@ -310,7 +310,7 @@ theorem Case.cePhysicalAction (hcommon : WeakPassageCommonOK plan) (x : Case pla
   let e := x.witness.e (x.retained v) (x.retained u)
   let F := fun s : WeakSource (x.c.stage x.i) =>
     s.lam (x.c.stage x.i).level A.η₀ * x.sourceEulerOf s t f y j
-  have hmem : v.1 ∈ (x.c.stage (x.i - 1)).comps ∧ u.1 ∈ (x.c.stage (x.i - 1)).comps :=
+  have hmem : v.val ∈ (x.c.stage (x.i - 1)).comps ∧ u.val ∈ (x.c.stage (x.i - 1)).comps :=
     ⟨(x.retained v).2, (x.retained u).2⟩
   have heq (d : Finset.Icc 2 Dc) :
       cdCE x.c Dc x.i x.lower x.upper g v u d t y
@@ -429,23 +429,23 @@ theorem Case.inheritedComponentsSum (x : Case plan R) {g : ℕ} (hg : 1 ≤ g)
     (∑ u : CompIn (x.c.stage x.i).comps,
       ∑ᶠ a : x.inheritedIndex g u v, F a.2.1 a.1.1) =
       ∑ n ∈ Finset.Icc 2 (A.Nw + x.incomingOrder),
-        ∑ᶠ π : StagePath (x.c.stage x.i) g, if π.tgt = v.1 then F π n else 0 := by
+        ∑ᶠ π : StagePath (x.c.stage x.i) g, if π.tgt = v.val then F π n else 0 := by
   classical
   let : Fintype (StagePath (x.c.stage x.i) g) := Fintype.ofFinite _
   simp only [finsum_eq_sum_of_fintype, Fintype.sum_prod_type]
   rw [Finset.sum_comm]
   rw [Finset.sum_coe_sort (Finset.Icc 2 (A.Nw + x.incomingOrder))
     (fun n : ℕ => ∑ u : CompIn (x.c.stage x.i).comps,
-      ∑ π : {π : StagePath (x.c.stage x.i) g // π.src = u.1 ∧ π.tgt = v.1}, F π.1 n)]
+      ∑ π : {π : StagePath (x.c.stage x.i) g // π.src = u.val ∧ π.tgt = v.val}, F π.1 n)]
   refine Finset.sum_congr rfl fun n _ => ?_
   have hterm (u : CompIn (x.c.stage x.i).comps) :
-      (∑ π : {π : StagePath (x.c.stage x.i) g // π.src = u.1 ∧ π.tgt = v.1}, F π.1 n) =
+      (∑ π : {π : StagePath (x.c.stage x.i) g // π.src = u.val ∧ π.tgt = v.val}, F π.1 n) =
         ∑ π : StagePath (x.c.stage x.i) g,
-          if π.src = u.1 ∧ π.tgt = v.1 then F π n else 0 := by
+          if π.src = u.val ∧ π.tgt = v.val then F π n else 0 := by
     rw [← Finset.sum_filter]
     exact (Finset.sum_subtype (p := fun π : StagePath (x.c.stage x.i) g =>
-      π.src = u.1 ∧ π.tgt = v.1)
-      (Finset.univ.filter (fun π => π.src = u.1 ∧ π.tgt = v.1))
+      π.src = u.val ∧ π.tgt = v.val)
+      (Finset.univ.filter (fun π => π.src = u.val ∧ π.tgt = v.val))
       (fun _ => by simp only [Finset.mem_filter, Finset.mem_univ, true_and])
       (fun π => F π n)).symm
   simp_rw [hterm]
@@ -455,7 +455,7 @@ theorem Case.inheritedComponentsSum (x : Case plan R) {g : ℕ} (hg : 1 ≤ g)
   rw [Finset.sum_eq_single u₀]
   · simp only [u₀, eq_self, true_and]
   · intro u _ hne
-    have hsrc : π.src ≠ u.1 := fun he => hne (Subtype.ext he.symm)
+    have hsrc : π.src ≠ u.val := fun he => hne (Subtype.ext he.symm)
     simp only [hsrc, false_and, ite_false]
   · exact fun h => (h (Finset.mem_univ _)).elim
 
@@ -551,13 +551,13 @@ theorem Case.cePathAction (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     {g : ℕ} (hg : 1 ≤ g) (v : CompIn (x.c.stage x.i).comps)
     (Dc : ℕ) (hDc : x.cap ≤ Dc)
-    (a : Vec 2 → ∀ u : CompIn (x.c.stage x.i).comps, ScalarH u.1.root)
+    (a : Vec 2 → ∀ u : CompIn (x.c.stage x.i).comps, ScalarH u.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) a) (t : ℝ) (y : Vec 2) (j : Fin 2) :
     (∑ u : CompIn (x.c.stage x.i).comps, ∑ d : Finset.Icc 2 Dc,
       cdCE x.c Dc x.i x.lower x.upper g v u d t y
         (WithLp.toLp 2 (fun I => orderedDerivative I (fun z => a z u) y)) j) =
       ∑ n ∈ Finset.Icc 2 (A.Nw + x.incomingOrder),
-        ∑ᶠ π : StagePath (x.c.stage x.i) g, if π.tgt = v.1 then
+        ∑ᶠ π : StagePath (x.c.stage x.i) g, if π.tgt = v.val then
           x.sourceEulerOf (.inherited [] g π n) t
             (fun z => a z ⟨π.src, (cd_stagePath_mem x.c x.i π hg).1⟩) y j else 0 := by
   classical

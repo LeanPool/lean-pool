@@ -103,7 +103,7 @@ theorem weighted_natural_sample_joint_measurable
       streamFlow φ hφ (F.piece p).anchor z.2 z.1) := by
     exact (streamFlow_joint_smooth hφ).continuous.comp
       (continuous_const.prodMk (continuous_snd.prodMk
-        (continuous_subtype_val.comp continuous_fst)))
+        (continuous_subtypeVal.comp continuous_fst)))
   exact (weighted_dimFlux_joint_measurable F ν e E tS tZ n hs hmeas hwmeas
     p c v u γ d I).comp
       (measurable_fst.prodMk (hy.measurable.prodMk (hy.const_smul (e⁻¹)).measurable))
@@ -132,15 +132,15 @@ theorem frozenMetric_diagonal_coefficientSeminorm_le
     coefficientSeminorm ρ (K v) a b
       (planeDiagonalGradientCoefficient (h := h) K 2 (fun _ t _ => M t - 1) v v d) ≤
         ENNReal.ofReal (4 * g) := by
-  have hd : d.1 = 2 := by
-    have hh := Finset.mem_Icc.mp (Finset.mem_filter.mp d.2).1
+  have hd : d.val = 2 := by
+    have hh := Finset.mem_Icc.mp (Finset.mem_filter.mp d.property).1
     omega
   have heq : planeDiagonalGradientCoefficient (h := h) K 2 (fun _ t _ => M t - 1) v v d =
-      fun t _ => metricFlux (h := h) (M t - 1) (d.1 - 1) (a := v) rfl (by omega) := by
+      fun t _ => metricFlux (h := h) (M t - 1) (d.val - 1) (a := v) rfl (by omega) := by
     funext t x
     exact planeDiagonalGradientCoefficient_self_eq_metricFlux K 2 (fun _ t _ => M t - 1) v d hd t x
   rw [heq]
-  exact frozenMetric_coefficientSeminorm_le M (d.1 - 1) rfl (by omega) ρ (K v) a b g hg hsym hquad
+  exact frozenMetric_coefficientSeminorm_le M (d.val - 1) rfl (by omega) ρ (K v) a b g hg hsym hquad
 
 theorem frozenMetric_offDiagonal_coefficient_zero (K : ι → ℕ)
     (M : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (v u : ι)
@@ -197,15 +197,15 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeRawCouplingFlux_affine_inverse_ae (K : ι → ℕ) (D : ℕ) (r e : ℝ)
     (he : e ≠ 0) (y : Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (W : ∀ i, PlaneHk Set.univ (K i + 1) (h i)) (i : ι) :
     planeRawCouplingFlux K D r
-      (fun v u d t z => (e⁻¹ * (e ^ (d.1 - 1))⁻¹) • A v u d t (y + e • z))
+      (fun v u d t z => (e⁻¹ * (e ^ (d.val - 1))⁻¹) • A v u d t (y + e • z))
       (fun u => planeCarrierAffine e he y (W u)) i =ᵐ[volume]
       fun z => e⁻¹ • planeRawCouplingFlux K D r A W i (y + e • z) := by
-  have ha : (fun v u d t z => (e⁻¹ * (e ^ (d.1 - 1))⁻¹) • A v u d t (y + e • z)) =
-      (fun v u d t z => (e⁻¹) ^ 2 • ((e * (e ^ (d.1 - 1))⁻¹) • A v u d t (y + e • z))) := by
+  have ha : (fun v u d t z => (e⁻¹ * (e ^ (d.val - 1))⁻¹) • A v u d t (y + e • z)) =
+      (fun v u d t z => (e⁻¹) ^ 2 • ((e * (e ^ (d.val - 1))⁻¹) • A v u d t (y + e • z))) := by
     funext v u d t z
     rw [smul_smul]
     congr 1
@@ -304,7 +304,7 @@ theorem frozenMetric_diagonal_schur_entry_le
   · intro d _ hne
     have he : d = d2 := by
       apply Subtype.ext
-      have hh := Finset.mem_Icc.mp (Finset.mem_filter.mp d.2).1
+      have hh := Finset.mem_Icc.mp (Finset.mem_filter.mp d.property).1
       dsimp [d2]
       omega
     exact (hne he).elim
@@ -366,14 +366,14 @@ theorem frozenMetric_order_coefficientSeminorm_le (v u : ι) (d : admissibleOrde
         ENNReal.ofReal (4 * g) := by
   by_cases huv : u = v
   · subst u
-    by_cases hd : d.1 = 2
+    by_cases hd : d.val = 2
     · have heq : planeDiagonalGradientCoefficient (h := h) K D (fun _ t _ => M t - 1) v v d =
-          fun t _ => metricFlux (h := h) (M t - 1) (d.1 - 1) (a := v) rfl (by omega) := by
+          fun t _ => metricFlux (h := h) (M t - 1) (d.val - 1) (a := v) rfl (by omega) := by
         funext t x
         exact planeDiagonalGradientCoefficient_self_eq_metricFlux K D (fun _ t _ => M t - 1) v d hd
           t x
       rw [heq]
-      exact frozenMetric_coefficientSeminorm_le M (d.1 - 1) rfl (by omega) ρ (K v) a b g hg hsym
+      exact frozenMetric_coefficientSeminorm_le M (d.val - 1) rfl (by omega) ρ (K v) a b g hg hsym
         hquad
     · have hz : planeDiagonalGradientCoefficient (h := h) K D (fun _ t _ => M t - 1) v v d = 0 := by
         funext t x
@@ -611,12 +611,12 @@ theorem frozenMetric_diagonal_coefficient_measurable [∀ i, FiniteDimensional �
       planeDiagonalGradientCoefficient (h := h) K 2 (fun _ t _ => M t - 1) v u d p.1 p.2) := by
   by_cases huv : u = v
   · subst u
-    have hd : d.1 = 2 := by
-      have hh := Finset.mem_Icc.mp (Finset.mem_filter.mp d.2).1
+    have hd : d.val = 2 := by
+      have hh := Finset.mem_Icc.mp (Finset.mem_filter.mp d.property).1
       omega
     have heq : (fun p : Set.Icc a b × Vec 2 =>
         planeDiagonalGradientCoefficient (h := h) K 2 (fun _ t _ => M t - 1) v v d p.1 p.2) =
-        fun p => metricFlux (h := h) (M p.1 - 1) (d.1 - 1) (a := v) rfl (by omega) := by
+        fun p => metricFlux (h := h) (M p.1 - 1) (d.val - 1) (a := v) rfl (by omega) := by
       funext p
       exact planeDiagonalGradientCoefficient_self_eq_metricFlux K 2 (fun _ t _ => M t - 1) v d hd
         p.1 p.2
@@ -627,8 +627,8 @@ theorem frozenMetric_diagonal_coefficient_measurable [∀ i, FiniteDimensional �
       apply measurable_pi_iff.mpr
       intro j
       exact (((measurable_pi_apply j).comp ((measurable_pi_apply i).comp hM)).comp
-        (measurable_subtype_coe.comp measurable_fst)).sub measurable_const
-    exact Weighted.metricFlux_measurable _ hMM (d.1 - 1) rfl (by omega)
+        (measurable_subtypeVal.comp measurable_fst)).sub measurable_const
+    exact Weighted.metricFlux_measurable _ hMM (d.val - 1) rfl (by omega)
   · have heq : (fun p : Set.Icc a b × Vec 2 =>
         planeDiagonalGradientCoefficient (h := h) K 2 (fun _ t _ => M t - 1) v u d p.1 p.2) = 0 :=
           by
@@ -852,7 +852,7 @@ theorem positive_constituentPhysical_jet_assembly (F : ChartedFamily ι h D P' C
       have hh := mul_le_mul_of_nonneg_left (hjet p hout y) (F.weight_nonneg p t)
       convert hh using 1; ring
     · rw [hz p hout, iteratedFDeriv_fun_zero, F.weight_zero p t hout]
-      simp only [Pi.zero_apply, norm_zero, mul_zero, zero_mul, le_refl]
+      simp only [norm_zero, mul_zero, zero_mul, le_refl]
 
 end AVRegularity.CycleJointProofs
 end

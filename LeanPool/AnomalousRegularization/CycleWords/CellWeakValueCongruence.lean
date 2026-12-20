@@ -656,7 +656,7 @@ theorem torusHigher_native_frequency_remainder (q : ℕ)
   have hmatch (z : ℂ) (hz : z ∈ closedBall (0 : ℂ) ρ) : f z = F (x + z • ν) := by
     apply torusHigherComplexValueCLM_injective q
     exact (hf z hz).1.trans (hF _ (hinside z hz)).1.symm
-  have hz0 : (0 : ℂ) ∈ closedBall (0 : ℂ) ρ := mem_closedBall_self ρ.2
+  have hz0 : (0 : ℂ) ∈ closedBall (0 : ℂ) ρ := mem_closedBall_self ρ.val_nonneg
   have hz : (‖h‖ : ℂ) ∈ closedBall (0 : ℂ) ρ := by
     rw [mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs,
       abs_of_nonneg (norm_nonneg h)]
@@ -742,7 +742,7 @@ namespace AVRegularity.CycleWords
 theorem restrict_time_coefficient_measurable {E : Type*} [MeasurableSpace E]
     (F : ℝ → Vec 2 → E) (hF : Measurable (Function.uncurry F)) (a b : ℝ) :
     Measurable (fun p : Set.Icc a b × Vec 2 => F p.1 p.2) :=
-  hF.comp (measurable_subtype_coe.prodMap measurable_id)
+  hF.comp (measurable_subtypeVal.prodMap measurable_id)
 
 theorem matrix_coefficient_joint_measurable
     (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)

@@ -50,7 +50,7 @@ theorem windowCover_homogeneous_difference_endpoint_energy
     let Cjet := fun j => max (CG j) 0
     ∀ (_W : ChartWeights G v a (b - a) ϖ 0 n Cw)
       (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-        PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+        PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
           PiLp 2 (fun _ : Fin 2 => h i))
       (_hA : ∀ i j d, coefficientSeminorm r (K i) a b (A i j d) ≠ ⊤)
       (_hc : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
@@ -123,7 +123,7 @@ theorem windowCover_restart_retained_endpoint_error
     let Cjet := fun j => max (CG j) 0
     ∀ (_W : ChartWeights G v a (b - a) ϖ 0 n Cw)
       (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-        PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+        PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
           PiLp 2 (fun _ : Fin 2 => h i))
       (_hA : ∀ i j d, coefficientSeminorm r (K i) a b (A i j d) ≠ ⊤)
       (_hc : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))

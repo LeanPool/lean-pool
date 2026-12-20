@@ -333,10 +333,10 @@ def CopyFacts (F : Request hr D Dm bw j₀) {X : Type} [AddCommGroup X] [Module 
     Real.sqrt (∑ i : CompIn F.G.comps, (F.G.mass F.law i / w i ^ 2)⁻¹ *
       torusHkNorm ρold (le_refl (K (i, 0))) (B f i) ^ 2) ≤ Cbuf * F.inputNorm w f) ∧
   ∀ f : F.Data 0,
-    ∃ (u : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v) (hr v.1.1.root))
-      (w : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v + 1) (hr v.1.1.root)),
+    ∃ (u : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v) (hr v.1.val.root))
+      (w : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v + 1) (hr v.1.val.root)),
       IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (F.Hpr + 1) =>
-          hr v.1.1.root)
+          hr v.1.val.root)
         (D.κ F.G.level) F.bufferEnd F.tf (streamVel (D.Φ F.G.level)) Dm K
         (edgeCoefficient (preparationNeutralChain F.G.actualFamily F.Hpr) (D.κ F.G.level)
           (D.eps F.G.level) (D.eps (F.G.level - 1)) (fun _ => ()) K)
@@ -356,8 +356,8 @@ structure RoutePkg (F : Request hr D Dm bw j₀) (K : CompIn F.G.comps × Fin (F
   /-- The energy seminorm assigned to each choice of component weights. -/
   p : (CompIn F.G.comps → ℝ) → Seminorm ℝ X
   /-- The initial-value embedding into the prescribed componentwise Sobolev orders. -/
-  B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.1.root)) →ₗ[ℝ]
-    (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.1.root))
+  B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.val.root)) →ₗ[ℝ]
+    (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.val.root))
   restart : F.ScalarRestartStatement route
   evolution : F.RealizedEvolutionStatement route
   trace : ∀ M : F.Model, F.TraceEnergyStatement route M p
@@ -406,9 +406,9 @@ def ModelConcl (α s q : ℝ) (ζ : ℝ → ℝ) : PrepData (ActualX × (ℝ × 
       (c : PrepCtx α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk Naux Nout npad sX sZ σ₀
         kI CI Cw j₀ Hpr Q T₀ hr), z.2.2.2 ≤ c.m →
       ∀ (X : Type) [AddCommGroup X] [Module ℝ X] (R : c.request.InsertionRoute X)
-        (B : (∀ i : CompIn c.G.comps, TorusHk 0 (hr i.1.root)) →ₗ[ℝ]
+        (B : (∀ i : CompIn c.G.comps, TorusHk 0 (hr i.val.root)) →ₗ[ℝ]
           (∀ i : CompIn c.G.comps, TorusHk
-            (Slots Hpr (succSchedD D₀ N p (H + 1)) Nout Lpr (i, 0)) (hr i.1.root))),
+            (Slots Hpr (succSchedD D₀ N p (H + 1)) Nout Lpr (i, 0)) (hr i.val.root))),
         CopyFacts c.request R (Slots Hpr (succSchedD D₀ N p (H + 1)) Nout Lpr) B
           (z.1.1.2.2.1 * ocEpsilon q Λ c.m ^ (1 + ocGamma α q / 2 + ocDelta α q))
           (Real.sqrt (Buffer.bufferEnergyCost (preparationBufferFunction α q Λ φ₀ bw Q T₀ r₀ D₀
@@ -543,8 +543,8 @@ theorem routePkg_mk (F : Request hr D Dm bw j₀)
     {K : CompIn F.G.comps × Fin (F.Hpr + 1) → ℕ} {β Cfull Cdef L ρold Cbuf : ℝ}
     {X : Type} {gX : AddCommGroup X} {mX : Module ℝ X} (R : F.InsertionRoute X)
     (p : (CompIn F.G.comps → ℝ) → Seminorm ℝ X)
-    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.1.root)) →ₗ[ℝ]
-      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.1.root)))
+    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.val.root)) →ₗ[ℝ]
+      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.val.root)))
     (hrest : F.ScalarRestartStatement R) (hevol : F.RealizedEvolutionStatement R)
     (htr : ∀ M : F.Model, F.TraceEnergyStatement R M p) (hk : F.KernelSourceEnergyStatement R p β)
     (hf : F.BufferedFullEnergyStatement R p Cfull) (hd : F.PlainSourceDefectStatement R p Cdef L)
@@ -607,10 +607,10 @@ theorem route_copyFacts {K : CompIn F.G.comps × Fin (F.Hpr + 1) → ℕ} {ρold
       ∀ f : F.Data 0, Real.sqrt (∑ i : CompIn F.G.comps, (F.G.mass F.law i / w i ^ 2)⁻¹ *
         torusHkNorm ρold (le_refl (K (i, 0))) (B f i) ^ 2) ≤ Cbuf * F.inputNorm w f)
     (hsolve : ∀ f : F.Data 0,
-      ∃ (u : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v) (hr v.1.1.root))
-        (w : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v + 1) (hr v.1.1.root)),
+      ∃ (u : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v) (hr v.1.val.root))
+        (w : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v + 1) (hr v.1.val.root)),
         IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (F.Hpr + 1) =>
-            hr v.1.1.root)
+            hr v.1.val.root)
           (D.κ F.G.level) F.bufferEnd F.tf (streamVel (D.Φ F.G.level)) Dm K
           (edgeCoefficient (preparationNeutralChain F.G.actualFamily F.Hpr) (D.κ F.G.level)
             (D.eps F.G.level) (D.eps (F.G.level - 1)) (fun _ => ()) K)
@@ -666,10 +666,10 @@ theorem routePkg_all (F : Request hr D Dm bw j₀)
       ∀ f : F.Data 0, Real.sqrt (∑ i : CompIn F.G.comps, (F.G.mass F.law i / w i ^ 2)⁻¹ *
         torusHkNorm ρold (le_refl (K (i, 0))) (B f i) ^ 2) ≤ Cbuf * F.inputNorm w f)
     (hsolve : ∀ f : F.Data 0,
-      ∃ (u : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v) (hr v.1.1.root))
-        (w : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v + 1) (hr v.1.1.root)),
+      ∃ (u : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v) (hr v.1.val.root))
+        (w : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v + 1) (hr v.1.val.root)),
         IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (F.Hpr + 1) =>
-            hr v.1.1.root)
+            hr v.1.val.root)
           (D.κ F.G.level) F.bufferEnd F.tf (streamVel (D.Φ F.G.level)) Dm K
           (edgeCoefficient (preparationNeutralChain F.G.actualFamily F.Hpr) (D.κ F.G.level)
             (D.eps F.G.level) (D.eps (F.G.level - 1)) (fun _ => ()) K)
@@ -726,7 +726,7 @@ def NativeRow {Kbuf : ℕ} {CK : ℕ → ℝ} {Θ : ℝ} (T : PreparationNativeT
     (hac : F.s ≤ F.bufferEnd) (hcb : F.bufferEnd ≤ F.tf)
     (M : PreparationBufferedMaps H V F.s F.tf F.bufferEnd) (e : F.Data 0 ≃ₗ[ℝ] H) : Prop :=
   ∀ f : F.Data 0,
-    ∃ (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.1.root))
+    ∃ (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.val.root))
       (Y : ∀ v u (_γ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root)),
       let P := T.operators (fun _ => 1) (Or.inl rfl) ⟨0, Nat.succ_pos _⟩
       IsKernelWeakSolutionTorus (D.κ F.G.level) F.s F.tf (streamVel (D.Φ F.G.level))
@@ -780,8 +780,8 @@ def ConstRow {K : CompIn F.G.comps × Fin (F.Hpr + 1) → ℕ}
 
 /-- The buffer row of a buffered datum at an old radius. -/
 def BufRow {K : CompIn F.G.comps × Fin (F.Hpr + 1) → ℕ}
-    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.1.root)) →ₗ[ℝ]
-      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.1.root))) (ρold Cbuf : ℝ) : Prop :=
+    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.val.root)) →ₗ[ℝ]
+      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.val.root))) (ρold Cbuf : ℝ) : Prop :=
   ∀ w : CompIn F.G.comps → ℝ, (w = fun _ => 1) ∨ w = F.G.marker F.law →
     ∀ f : F.Data 0, Real.sqrt (∑ i : CompIn F.G.comps, (F.G.mass F.law i / w i ^ 2)⁻¹ *
       torusHkNorm ρold (le_refl (K (i, 0))) (B f i) ^ 2) ≤ Cbuf * F.inputNorm w f
@@ -789,20 +789,20 @@ def BufRow {K : CompIn F.G.comps × Fin (F.Hpr + 1) → ℕ}
 /-- The copied-solution row of a buffered datum and post-buffer plain maps. -/
 def SolveRow {K : CompIn F.G.comps × Fin (F.Hpr + 1) → ℕ}
     (E : PreparationPostPlainMaps H V F.Hpr F.bufferEnd F.tf) (e : F.Data 0 ≃ₗ[ℝ] H)
-    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.1.root)) →ₗ[ℝ]
-      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.1.root))) : Prop :=
+    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.val.root)) →ₗ[ℝ]
+      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.val.root))) : Prop :=
   ∀ f : F.Data 0,
-    ∃ (u : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v) (hr v.1.1.root))
-      (w : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v + 1) (hr v.1.1.root)),
+    ∃ (u : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v) (hr v.1.val.root))
+      (w : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), ℝ → TorusHk (K v + 1) (hr v.1.val.root)),
       IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (F.Hpr + 1) =>
-          hr v.1.1.root)
+          hr v.1.val.root)
         (D.κ F.G.level) F.bufferEnd F.tf (streamVel (D.Φ F.G.level)) Dm K
         (edgeCoefficient (preparationNeutralChain F.G.actualFamily F.Hpr) (D.κ F.G.level)
           (D.eps F.G.level) (D.eps (F.G.level - 1)) (fun _ => ()) K)
         (preparationNeutralInitial F.Hpr K (B f)) (fun _ _ => 0) (fun _ _ => 0) u w ∧
       ∀ (t : ℝ) (ht : t ∈ Set.Icc F.bufferEnd F.tf),
         e.symm (∑ l : Fin (F.Hpr + 1), (E l (e f)).1 ⟨t, ht⟩) =
-          plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root) K u t
+          plainReadout (h := fun i : CompIn F.G.comps => hr i.val.root) K u t
 
 end Rows
 
@@ -821,8 +821,8 @@ theorem routePkg_rows (F : Request hr D Dm bw j₀)
     (htrace : TraceRow F e p) (hkernel : KernelRow F hcb M p β)
     (hfull : FullRow F M e p Cfull) (hdefect : DefectRow F hac hcb M E e p Cdef ε L)
     (hε : D.eps (F.G.level - 1) = ε)
-    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.1.root)) →ₗ[ℝ]
-      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.1.root)))
+    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.val.root)) →ₗ[ℝ]
+      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.val.root)))
     (hconst : ConstRow F B) (hbuf : BufRow F B ρold Cbuf) (hsolve : SolveRow F E e B) :
     Nonempty (RoutePkg F K β Cfull Cdef L ρold Cbuf) := by
   subst hε
@@ -873,11 +873,11 @@ structure CtxModelGate (F : Request hr D Dm bw j₀)
   /-- Positive radius of the model estimate. -/
   ρm : ℝ
   /-- Diagonal operator on the order-zero data in each component. -/
-  Pd : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), TorusHk 0 (hr v.1.1.root) →ₗ[ℝ]
-    TorusHk (max F.Nout (K v)) (hr v.1.1.root)
+  Pd : ∀ v : CompIn F.G.comps × Fin (F.Hpr + 1), TorusHk 0 (hr v.1.val.root) →ₗ[ℝ]
+    TorusHk (max F.Nout (K v)) (hr v.1.val.root)
   /-- Order-indexed transfer operator from a source component to a destination component. -/
-  Pg : ℕ → ∀ v u : CompIn F.G.comps × Fin (F.Hpr + 1), TorusHk 0 (hr u.1.1.root) →ₗ[ℝ]
-    TorusHk (max F.Nout (K v)) (hr v.1.1.root)
+  Pg : ℕ → ∀ v u : CompIn F.G.comps × Fin (F.Hpr + 1), TorusHk 0 (hr u.1.val.root) →ₗ[ℝ]
+    TorusHk (max F.Nout (K v)) (hr v.1.val.root)
   matrix_nonneg : ∀ v u, 0 ≤ A v u
   budget_nonneg : 0 ≤ S
   model_radius_pos : 0 < ρm
@@ -892,11 +892,11 @@ structure CtxModelGate (F : Request hr D Dm bw j₀)
     (tp + ocTauP D.α D.q D.Λ F.G.level) ⊆ ocQuietTimes D.α D.q D.Λ D.ζ F.G.level
   weights : ∀ w : CompIn F.G.comps → ℝ, (w = fun _ => 1) ∨ w = F.G.marker F.law →
     (∀ v, 0 < F.G.mass F.law v / w v ^ 2) ∧
-    IsJointModel (h := fun v : CompIn F.G.comps × Fin (F.Hpr + 1) => hr v.1.1.root)
+    IsJointModel (h := fun v : CompIn F.G.comps × Fin (F.Hpr + 1) => hr v.1.val.root)
       (fun v => F.G.mass F.law v.1 / w v.1 ^ 2) K F.Nout F.Hpr
       (preparationNeutralChain F.G.actualFamily F.Hpr) A Θ (D.eps (F.G.level - 1)) F.Q
       ρm C CP Pd Pg ∧
-    IsJointError (h := fun v : CompIn F.G.comps × Fin (F.Hpr + 1) => hr v.1.1.root)
+    IsJointError (h := fun v : CompIn F.G.comps × Fin (F.Hpr + 1) => hr v.1.val.root)
       (fun v => F.G.mass F.law v.1 / w v.1 ^ 2) K F.Nout F.Hpr Dm (D.κ F.G.level)
       F.bufferEnd tp (rhoStar D F.c₀ F.G.level) ρold (D.eps (F.G.level - 1)) F.Q CP
       (streamVel (D.Φ F.G.level))
@@ -940,7 +940,8 @@ theorem model_at_of_gate (F : Request hr D Dm bw j₀)
   have hconst : JointConstClause (h := fun i : CompIn F.G.comps => hr i.1.root)
       K F.Nout Z.Pd Z.Pg := (Z.weights (fun _ => 1) (Or.inl rfl)).2.1.2.2.2.2.2
   have hsolve : ∀ f : F.Data 0, ∃ u w,
-      IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (F.Hpr + 1) => hr v.1.1.root)
+      IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (F.Hpr + 1)
+        => hr v.1.val.root)
         P.ν P.tS Z.tp P.b P.Dord I.K P.Ac (preparationNeutralInitial F.Hpr I.K (I.B f))
         (fun _ _ => 0) (fun _ _ => 0) u w ∧
       R.plainTrace Z.tp f = plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root)

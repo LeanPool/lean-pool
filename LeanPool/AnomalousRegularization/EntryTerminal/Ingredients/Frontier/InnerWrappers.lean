@@ -96,7 +96,7 @@ theorem termInnerMarkerAt_of_ctx (hΛ128 : 128 ≤ A.Λ) (hV : A.Valid) (hM1 : 1
     have h1 := c.succ.2.2.1
     rw [hlev] at h1
     exact h1.subset
-  have hmark : ∀ v : CompIn c.Gt'.comps, (compMarker c.D.q c.D.Λ c.lawT v.1)⁻¹ ≤ 1 := by
+  have hmark : ∀ v : CompIn c.Gt'.comps, (compMarker c.D.q c.D.Λ c.lawT v.val)⁻¹ ≤ 1 := by
     intro v
     simp only [compMarker, c.law.2.2.2.1, neg_zero, Real.rpow_zero, Finset.prod_const_one, inv_one,
       le_refl]
@@ -155,9 +155,9 @@ theorem termY0_eq_trace (kc : ℕ) :
   · simp only [hv, dite_false, c.trace.2 v' hv, truncTo_zero]
 
 /-- The retained masses of the old components are the weak masses. -/
-theorem termRetained_mass (v' : CompIn (c.Gt'.retained M 1 A.RT).comps) (hv : v'.1 ∈ c.Gw.comps) :
-    (c.Gt'.retained M 1 A.RT).mass c.lawT v' = c.Gw.mass c.lawW ⟨v'.1, hv⟩ := by
-  have hb : v'.1.births = [] := c.weak.2.2.2.2.1 ⟨v'.1, hv⟩
+theorem termRetained_mass (v' : CompIn (c.Gt'.retained M 1 A.RT).comps) (hv : v'.val ∈ c.Gw.comps) :
+    (c.Gt'.retained M 1 A.RT).mass c.lawT v' = c.Gw.mass c.lawW ⟨v'.val, hv⟩ := by
+  have hb : v'.val.births = [] := c.weak.2.2.2.2.1 ⟨v'.val, hv⟩
   simp only [GenStage.mass, compMass, hb, List.map_nil, List.prod_nil, mul_one]
   rw [c.law.1]
 
@@ -259,10 +259,10 @@ def terminalEdgeInputs (kc : ℕ) : ∀ v u (_ : c.Gt'.fam.Γ v u), ℝ →
 
 /-- The retained components of the stage are the components of the retained stage. -/
 theorem mem_retained (u : CompIn c.Gt'.comps) :
-    IsRetained M 1 A.RT u.1 ↔ u.1 ∈ (c.Gt'.retained M 1 A.RT).comps := by
+    IsRetained M 1 A.RT u.val ↔ u.val ∈ (c.Gt'.retained M 1 A.RT).comps := by
   unfold GenStage.retained GenStage.restrict
   simp only [Finset.mem_filter]
-  exact ⟨fun h => ⟨u.2, h⟩, fun h => h.2⟩
+  exact ⟨fun h => ⟨u.property, h⟩, fun h => h.2⟩
 
 /-- **The identification at the terminal context**, from the order floor. -/
 theorem termInnerIdentAt_of_orders (x : TermResAux c) (kc : ℕ) (hV : A.Valid)
@@ -357,13 +357,13 @@ open scoped Classical in
 theorem fresh_kernel_entry_le_gen (F : Frame D hr Dm bw j₀) (l : ℕ) (A : ℝ)
     (P : F.KernelOp)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root))
+      ContinuousLinearMap.id ℝ (hr u.val.root))
     (hc : ∀ d, d + 2 ≤ Dm → 0 ≤ P.c d)
     (hprice : ∀ v u (γ : F.G'.fam.Γ v u),
       (∑ d : ↥(Finset.Icc 2 Dm),
         ((coefficientSeminorm (rhoEnh D F.cr F.m) F.k F.tp F.tf
-          (F.G'.physCoeff v u γ d.1)).toReal * P.c (d.1 - 2)) /
-          (D.κ (F.m - 1) * P.r v u γ ^ (d.1 - 2))) ≤
+          (F.G'.physCoeff v u γ d.val)).toReal * P.c (d.val - 2)) /
+          (D.κ (F.m - 1) * P.r v u γ ^ (d.val - 2))) ≤
         A * (‖(F.G'.fam.identity v u γ).map‖ * (F.G'.fam.identity v u γ).record.size *
           constituentPrice (F.G'.fam.identity v u γ).record))
     (v u : CompIn F.G'.comps) :
@@ -384,8 +384,8 @@ theorem fresh_kernel_entry_le_gen (F : Frame D hr Dm bw j₀) (l : ℕ) (A : ℝ
     intro γ _
     have hn : 0 ≤ ∑ d : ↥(Finset.Icc 2 Dm),
         ((coefficientSeminorm (rhoEnh D F.cr F.m) F.k F.tp F.tf
-          (F.G'.physCoeff v u γ d.1)).toReal * P.c (d.1 - 2)) /
-          (D.κ (F.m - 1) * P.r v u γ ^ (d.1 - 2)) := by
+          (F.G'.physCoeff v u γ d.val)).toReal * P.c (d.val - 2)) /
+          (D.κ (F.m - 1) * P.r v u γ ^ (d.val - 2)) := by
       apply Finset.sum_nonneg
       intro d _
       exact div_nonneg (mul_nonneg ENNReal.toReal_nonneg (hc _ (by
@@ -715,7 +715,7 @@ theorem termCtx_physCoeff (x : TermResAux c) (hcert : c.Gt'.IsContextCertified k
   refine ⟨native_physCoeff_all_order_smooth hcert hST hnat (by rw [hlev]; omega)
     (by rw [hlev]; omega) hb
     (Construction.Stream.ocEpsilon_pos hΛ1) t t v u γ (hres v)
-    ((compReserve_le_one' kW v.1).trans (by norm_num)) n d t ⟨le_rfl, le_rfl⟩, ?_⟩
+    ((compReserve_le_one' kW v.val).trans (by norm_num)) n d t ⟨le_rfl, le_rfl⟩, ?_⟩
   exact Construction.Preservation.Buffer.native_physCoeff_periodic hnat hSH v u γ d t
 
 /-- **The readout of the omitted flux is smooth and periodic, from the certificate** (the first

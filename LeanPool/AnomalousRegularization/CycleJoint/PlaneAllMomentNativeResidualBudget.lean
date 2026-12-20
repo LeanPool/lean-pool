@@ -192,8 +192,8 @@ variable (F : ChartedFamily ι h D P Ctx) (hφ : IsAdmissibleStream φ)
 scalings. -/
 def preparationReferenceCellSourceCoefficient (v u : ι) (d : admissibleOrders K D v u)
     (t : ℝ) (z : Vec 2) :
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v) :=
-  ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹) •
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v) :=
+  ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹) •
     edgeCoefficient (referenceChartedFamily F hφ s) ν e E actual K v u d
       (ν⁻¹ * (e ^ 2 * t)) (yc + e • z)
 
@@ -214,9 +214,9 @@ theorem preparationReferenceCellSourceCoefficient_seminorm_ne_top
     sampledEnvelope_edge_seminorm_ne_top (referenceChartedFamily F hφ s)
     π hπ K actual a b ν e E ρ C hν hρ B hs v u d
   have hh := coefficientSeminorm_affine_time_scaling_ne_top ρ r hρ (K v) a b
-    ((e⁻¹) ^ 2 * ν) hscale ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹) e yc
+    ((e⁻¹) ^ 2 * ν) hscale ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹) e yc
     (edgeCoefficient (referenceChartedFamily F hφ s) ν e E actual K v u d) hA
-  have hcoeff : (fun t z => ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹) •
+  have hcoeff : (fun t z => ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹) •
       edgeCoefficient (referenceChartedFamily F hφ s) ν e E actual K v u d
         (((e⁻¹) ^ 2 * ν)⁻¹ * t) (yc + e • z)) =
       preparationReferenceCellSourceCoefficient F hφ s ν e E actual K yc v u d := by
@@ -249,7 +249,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeCoupledFluxTerm_weighted_gradient_budget
     (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i u : ι) (d : admissibleOrders K D i u)
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
@@ -258,12 +258,12 @@ theorem planeCoupledFluxTerm_weighted_gradient_budget
     weightedFactorialNormSq n ϖ zc ρ (K i)
       (planeCoupledFluxTerm ρ hρ K D a b i u d A hA t ht hC U) ≤
       ENNReal.ofReal ((coefficientSeminorm ρ (K i) a b A).toReal ^ 2) *
-        ((Fintype.card (DerivativeWord2 (d.1 - 1)) : ℝ≥0∞) *
-          (ENNReal.ofReal ((derivativeReserveFactor ρ (K i) (d.1 - 2)) ^ 2) *
+        ((Fintype.card (DerivativeWord2 (d.val - 1)) : ℝ≥0∞) *
+          (ENNReal.ofReal ((derivativeReserveFactor ρ (K i) (d.val - 2)) ^ 2) *
             weightedGradFactorialNormSq n ϖ zc ρ (K u) U)) := by
-  let T := planePositiveDerivativeTensor (d.1 - 1)
+  let T := planePositiveDerivativeTensor (d.val - 1)
     (admissibleOrders_reserve K D i u d).1 (admissibleOrders_reserve K D i u d).2 U
-  have hT := planePositiveDerivativeTensor_weighted_gradient_budget ρ hρ (d.1 - 1)
+  have hT := planePositiveDerivativeTensor_weighted_gradient_budget ρ hρ (d.val - 1)
     (admissibleOrders_reserve K D i u d).1 (admissibleOrders_reserve K D i u d).2 n ϖ zc U
   change weightedFactorialNormSq n ϖ zc ρ (K i) T ≤ _ at hT
   simp only [Nat.sub_sub] at hT
@@ -494,7 +494,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeCoupledFluxTerm_polynomial_weighted_memL2
     (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i u : ι) (d : admissibleOrders K D i u)
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
@@ -1034,20 +1034,20 @@ theorem preparationReferenceCellSourceCoefficient_seminorm_price
     (v u : ι) (d : admissibleOrders K D v u) :
     coefficientSeminorm (ρ / e) (K v) ((e⁻¹) ^ 2 * (ν * a)) ((e⁻¹) ^ 2 * (ν * b))
       (preparationReferenceCellSourceCoefficient F hφ s ν e E actual K yc v u d) =
-      ENNReal.ofReal ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹) *
+      ENNReal.ofReal ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹) *
         coefficientSeminorm ρ (K v) a b
           (edgeCoefficient (referenceChartedFamily F hφ s) ν e E actual K v u d) := by
   have hscale : 0 < (e⁻¹) ^ 2 * ν := mul_pos (sq_pos_of_ne_zero (inv_ne_zero he.ne')) hν
   have htime (t : ℝ) : ((e⁻¹) ^ 2 * ν)⁻¹ * t = ν⁻¹ * (e ^ 2 * t) := by
     rw [mul_inv_rev, inv_pow, inv_inv, mul_assoc]
-  have hnorm : ‖(e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹‖ =
-      (e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹ := by
+  have hnorm : ‖(e * (e ^ (d.val - 1))⁻¹) * ν⁻¹‖ =
+      (e * (e ^ (d.val - 1))⁻¹) * ν⁻¹ := by
     rw [Real.norm_eq_abs, abs_of_nonneg]
     positivity
   have hh := coefficientSeminorm_affine_time_price ρ hρ (K v) a b ((e⁻¹) ^ 2 * ν) hscale
-    ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹) e he yc
+    ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹) e he yc
     (edgeCoefficient (referenceChartedFamily F hφ s) ν e E actual K v u d)
-  have hcoeff : (fun t z => ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹) •
+  have hcoeff : (fun t z => ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹) •
       edgeCoefficient (referenceChartedFamily F hφ s) ν e E actual K v u d
         (((e⁻¹) ^ 2 * ν)⁻¹ * t) (yc + e • z)) =
       preparationReferenceCellSourceCoefficient F hφ s ν e E actual K yc v u d := by

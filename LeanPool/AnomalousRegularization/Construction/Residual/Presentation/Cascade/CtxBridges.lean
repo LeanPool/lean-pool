@@ -201,12 +201,12 @@ theorem CovGRaw_bound {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
     (hK : kc + 4 * F.p ≤ wKlift Dm F.depth F.N Acl ell + 1)
     (ho : CovGInputOrder F kc + 1 ≤ F.Naux) {C E : ℝ} (hC0 : 0 ≤ C)
     (hC : CovGRawPrice F diagonal kc Acl ell CG CW Ca Sb ≤ C)
-    (hg : HasFluxBound (h := fun v : CompIn F.G.comps => hr v.1.root)
+    (hg : HasFluxBound (h := fun v : CompIn F.G.comps => hr v.val.root)
       (kc + 4 * F.p + (F.N + Dm)) (Set.Icc F.tp F.tf) (D.κ (F.m - 1))
       (fRho F) (F.G.mass law)
       (fun v t y => toFluxL (gradE (fun z => menuCovPRep F.Mn D F.m F.p F.aZ t z v) y))
       (E / D.κ (F.m - 1))) :
-    HasFluxBound (h := fun v : CompIn F.G.comps => hr v.1.root) (kc + 4 * F.p)
+    HasFluxBound (h := fun v : CompIn F.G.comps => hr v.val.root) (kc + 4 * F.p)
       (Set.Icc F.tp F.tf) (D.κ (F.m - 1)) (fRho F) (F.G.mass law)
       (fun v t y => toFluxL (menuGluedMeanFlux F.Mn F.G F.m (CovGRawGrades F.depth diagonal)
         (if diagonal then Finset.Icc 2 (F.N + 1) else Finset.Icc 2 (F.N + Dm)) F.CcT
@@ -299,7 +299,7 @@ theorem CovGMean_bound {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
     (ho : CovGInputOrder F kc + 1 ≤ F.Naux) {C E cr : ℝ} (hC0 : 0 ≤ C)
     (hC : CovGRawPrice F false kc Acl ell CG CW Ca Sb ≤ C)
     (hcr : 0 < cr) (hcr1 : cr ≤ 1)
-    (hg : HasFluxBound (h := fun v : CompIn F.G.comps => hr v.1.root)
+    (hg : HasFluxBound (h := fun v : CompIn F.G.comps => hr v.val.root)
       (kc + 4 * F.p + (F.N + Dm)) (Set.Icc F.tp F.tf) (D.κ (F.m - 1))
       (fRho F) (F.G.mass law)
       (fun v t y => toFluxL (gradE (fun z => menuCovPRep F.Mn D F.m F.p F.aZ t z v) y))
@@ -325,7 +325,7 @@ theorem CovGDiag_bound {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
     (hJ : Continuous (ocRefFlux D.α D.q D.Λ D.ζ F.m (D.κ F.m)) ∧ 0 ≤ Cref ∧
       ∀ t, ∑ jl : Fin 2 × Fin 2,
         |ocRefFlux D.α D.q D.Λ D.ζ F.m (D.κ F.m) t jl.1 jl.2| ≤ Cref * D.κ (F.m - 1))
-    (hg : HasFluxBound (h := fun v : CompIn F.G.comps => hr v.1.root)
+    (hg : HasFluxBound (h := fun v : CompIn F.G.comps => hr v.val.root)
       (kc + 4 * F.p + (F.N + Dm)) (Set.Icc F.tp F.tf) (D.κ (F.m - 1))
       (fRho F) (F.G.mass law)
       (fun v t y => toFluxL (gradE (fun z => menuCovPRep F.Mn D F.m F.p F.aZ t z v) y))
@@ -340,7 +340,7 @@ theorem CovGDiag_bound {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
   have hd' := flux_radius g.B_pos hr0 hsmall g.mass_pos hd
   have he : C * E + Cref * E = (C + Cref) * E := by ring
   rw [he] at hd'
-  change HasFluxBound (h := fun v : CompIn F.G.comps => hr v.1.root) (kc + 4 * F.p)
+  change HasFluxBound (h := fun v : CompIn F.G.comps => hr v.val.root) (kc + 4 * F.p)
     (Set.Icc F.tp F.tf) (D.κ (F.m - 1)) (rhoEnh D cr F.m) (F.G.mass law)
     (fun v t y => toFluxL (menuGluedMeanFlux F.Mn F.G F.m {0} (Finset.Icc 2 (F.N + 1))
       F.CcT (menuCovPRep F.Mn D F.m F.p F.aZ) t y v -
@@ -455,7 +455,7 @@ theorem CovGPart_of_inputs (diagonal : Bool) (α s : ℝ) (hα₀ : 0 < α) (hα
     cl (retainedPair_of_isRegSolution F c.hsol) g (le_max_right _ _) hAin hcr hcr1
   have hL : kc + 4 * p + Dm + 3 + N + 2 * p = Kin + 3 := by dsimp [Kin]; omega
   rw [hFp, hFN, hL] at hgrad
-  have hgrad' : HasFluxBound (h := fun v : CompIn F.G.comps => hr v.1.root)
+  have hgrad' : HasFluxBound (h := fun v : CompIn F.G.comps => hr v.val.root)
       (CovGInputOrder F kc) (Set.Icc F.tp F.tf) (c.D.κ (F.m - 1)) (fRho F) (F.G.mass c.law)
       (fun v t y => toFluxL (gradE (fun z => F.aZ t z v) y))
       (Cgrad * c.Ain / c.D.κ (F.m - 1)) := hgrad
@@ -768,8 +768,8 @@ theorem fullLiftClauses_mono {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr 
     [∀ r, CompleteSpace (hr r)]
     {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} {law : BirthLaw} {G Gr : GenStage D hr Dm b j₀}
     {m p Naux N depth sX sZ k : ℕ} {hk : k + N + 2 * p ≤ Naux} {η₀ c₀ cr tp tf Ck Ain : ℝ}
-    {Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root)}
-    {Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root)}
+    {Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root)}
+    {Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root)}
     (h : FullLiftClauses law G Gr m p Naux N depth sX sZ k hk η₀ c₀ cr tp tf Ck Ain Y Yw)
     (hA : 0 ≤ Ain) :
     FullLiftClauses law G Gr m p Naux N depth sX sZ k hk η₀ c₀ cr tp tf (max Ck 0) Ain Y Yw := by

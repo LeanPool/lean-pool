@@ -213,17 +213,17 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, NormedSp
 /-- The slot-indexed scheduled expressions `e` give the component `c` of the coefficient
 `(γ, d, I)` on the admissible recentered contexts, and zero off them. -/
 def IsExprFor (G : GenStage D hr Dm b j₀) (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
-    (I : DerivativeWord2 (d - 1)) (c : Fin 2) (e : (p : OddSlot) → Gen .ctx G.level p.1) :
+    (I : DerivativeWord2 (d - 1)) (c : Fin 2) (e : (p : OddSlot) → Gen .ctx G.level p.val) :
     Prop :=
   ∀ p : OddSlot, Gen.IsScheduled D (e p) ∧ Gen.FromSeed G.exports (e p) ∧
     ∃ f : GenSort.Sem .ctx, Gen.Denotes D b j₀ (e p) f ∧
-    ∀ (ctx : StageCtx D b j₀ G.level p) (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+    ∀ (ctx : StageCtx D b j₀ G.level p) (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
             ∀ (X z : Vec 2),
       G.fam.flux p ctx v u γ d I t X z c =
         haveI := Classical.propDecidable
-          (IsAdmissibleChain D b j₀ G.level p.1 (ctx.1.recenter D (D.eps (G.level - 1) • X)))
-        if IsAdmissibleChain D b j₀ G.level p.1 (ctx.1.recenter D (D.eps (G.level - 1) • X))
-        then f t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0
+          (IsAdmissibleChain D b j₀ G.level p.val (ctx.val.recenter D (D.eps (G.level - 1) • X)))
+        if IsAdmissibleChain D b j₀ G.level p.val (ctx.val.recenter D (D.eps (G.level - 1) • X))
+        then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0
 
 end GenStage
 

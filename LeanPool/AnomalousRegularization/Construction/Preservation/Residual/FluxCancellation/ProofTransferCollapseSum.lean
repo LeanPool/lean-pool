@@ -804,8 +804,8 @@ def TransferPieceEulerianStatement : Prop :=
     StageSuccessor.Input P Mn G → IsActualSuccessor D P Mn G G' → TransferInput Mn G →
     ∀ (W : SplitWitness P Mn G G') (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'),
     ¬ (W.e v' u' γ').1.IsDiag →
-    ∀ (p : OddSlot) (t : ℝ), ocCutoff D.α D.q D.Λ G'.level p.1 t ≠ 0 →
-    ∀ (f : Vec 2 → hr u'.1.root), ContDiff ℝ (Dm - 1 : ℕ) f → ∀ (x : Vec 2) (κ : Fin 2),
+    ∀ (p : OddSlot) (t : ℝ), ocCutoff D.α D.q D.Λ G'.level p.val t ≠ 0 →
+    ∀ (f : Vec 2 → hr u'.val.root), ContDiff ℝ (Dm - 1 : ℕ) f → ∀ (x : Vec 2) (κ : Fin 2),
       ∑ d ∈ Finset.Icc 2 Dm, ∑ A : DerivativeWord2 (d - 1),
         transportedCoeff (chartInvJacobian ⇑((G'.fam.piece p).material t).symm)
           (G'.fam.identity v' u' γ').maxOrder
@@ -1007,7 +1007,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 pieces whose output meets the time. -/
 theorem tc_physCoeff_apply (G' : GenStage D hr Dm b j₀) (v' u' : CompIn G'.comps)
     (γ' : G'.fam.Γ v' u') (d : ℕ) (t : ℝ) (x : Vec 2)
-    (J : PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u'.1.root)) (κ : Fin 2) :
+    (J : PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u'.val.root)) (κ : Fin 2) :
     G'.physCoeff v' u' γ' d t x J κ =
       ∑ p ∈ (G'.fam.locally_finite t t).toFinset, G'.fam.weight p t •
         ∑ A : DerivativeWord2 (d - 1),

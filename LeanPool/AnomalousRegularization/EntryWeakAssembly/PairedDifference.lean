@@ -224,7 +224,7 @@ theorem pd_integral_bound {μ : Measure ℝ} (Fm : ℝ → ℝ) (hFnn : ∀ t, 0
   have h2 : ENNReal.ofReal (∫ t, Fm t ∂μ) ≤ ENNReal.ofReal (a * b ^ 2) := by
     refine hI.trans (hcost.trans ?_)
     rw [ENNReal.ofReal_mul ha, ENNReal.ofReal_pow hb]
-    exact mul_le_mul_right (pow_le_pow_left' hE 2) _
+    exact mul_le_mul_right (pow_le_pow_left hE 2) _
   exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg ha (sq_nonneg b))).1 h2
 
 /-- **The paired difference from its four ingredients.** -/

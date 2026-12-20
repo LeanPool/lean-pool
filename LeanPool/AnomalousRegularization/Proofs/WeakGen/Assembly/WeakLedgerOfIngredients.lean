@@ -57,10 +57,10 @@ contexts of every slot `p` on its output window, and zero off them. -/
 def CoeffIs (G : GenStage D ScalarH Dm b j₀) (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (c : Fin 2) (f : OddSlot → GenSort.Sem .ctx) : Prop :=
   ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G.level p) (t : ℝ),
-    t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 → ∀ (X z : Vec 2),
+    t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val → ∀ (X z : Vec 2),
     G.fam.flux p ctx v u γ d I t X z c =
-      if IsAdmissibleChain D b j₀ G.level p.1 (ctx.1.recenter D (D.eps (G.level - 1) • X))
-      then f p t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0
+      if IsAdmissibleChain D b j₀ G.level p.val (ctx.val.recenter D (D.eps (G.level - 1) • X))
+      then f p t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0
 
 /-- **Holomorphically generated with no export**: every coefficient of `G` is denoted by
 scheduled expressions with no export (hence no solved node) and has holomorphic extensions. -/
@@ -68,8 +68,8 @@ def WeakHolGen (G : GenStage D ScalarH Dm b j₀) : Prop :=
   ∀ v u (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
     ∃ (f : OddSlot → GenSort.Sem .ctx)
       (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-      (∀ p : OddSlot, IsGeneratedCtxFrom D b j₀ noExports G.level p.1 (f p) ∧
-        IsHolExtension D b j₀ G.level p.1 (f p) (F p)) ∧ CoeffIs G v u γ d I c f
+      (∀ p : OddSlot, IsGeneratedCtxFrom D b j₀ noExports G.level p.val (f p) ∧
+        IsHolExtension D b j₀ G.level p.val (f p) (F p)) ∧ CoeffIs G v u γ d I c f
 
 /-- **The weak size certificate** at the constant `C`, the reserve `mres` and the weight `L`:
 `WeakHolGen` with the context size of every coefficient at most `C Θ̂ (R_γ/ε_i)^{n-2}`, `Θ̂` the
@@ -78,8 +78,8 @@ def WeakCertified (C mres : ℝ) (L : ℕ) (G : GenStage D ScalarH Dm b j₀) : 
   ∀ v u (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
     ∃ (f : OddSlot → GenSort.Sem .ctx)
       (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-      (∀ p : OddSlot, IsGeneratedCtxFrom D b j₀ noExports G.level p.1 (f p) ∧
-        IsHolExtension D b j₀ G.level p.1 (f p) (F p)) ∧ CoeffIs G v u γ d I c f ∧
+      (∀ p : OddSlot, IsGeneratedCtxFrom D b j₀ noExports G.level p.val (f p) ∧
+        IsHolExtension D b j₀ G.level p.val (f p) (F p)) ∧ CoeffIs G v u γ d I c f ∧
       ctxSize D b j₀ G.level F mres L ≤
         ENNReal.ofReal (C * (G.fam.identity v u γ).record.size *
           ((G.fam.identity v u γ).record.length / D.eps G.level) ^
@@ -202,7 +202,7 @@ def WeakStageCorr (G Gw : GenStage D ScalarH Dm b j₀) (K : ℝ) : Prop :=
             (G.fam.identity v u γ).record.length ∧
           (Gw.fam.identity (ι v) (ι u) (e v u γ)).maxOrder = (G.fam.identity v u γ).maxOrder ∧
           ∀ (p : OddSlot) (c : StageCtx D b j₀ Gw.level p) (c' : StageCtx D b j₀ G.level p),
-            c.1 = c'.1 → ∀ (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2),
+            c.val = c'.val → ∀ (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2),
               Gw.fam.flux p c (ι v) (ι u) (e v u γ) d I t X z = G.fam.flux p c' v u γ d I t X z
 
 /-- An encoding is a relabeling with the factor `1`. -/
@@ -637,11 +637,11 @@ structure WeakPassageWitness (P : ProvParams) (Mn : WeakMenu) (rW : ℝ) (Din : 
   flux : ∀ v' u' (γ' : G'.fam.Γ v' u') (p : OddSlot) (c : StageCtx D b j₀ G'.level p) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
     G'.fam.flux p c v' u' γ' d I t X z =
-      if IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-      then transferAt D G.level p.1 ((e v' u' γ').1.lam G.level Mn.η0)
+      if IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps (G'.level - 1) • X))
+      then transferAt D G.level p.val ((e v' u' γ').1.lam G.level Mn.η0)
         (e v' u' γ').1.degree
         ((e v' u' γ').1.fluxOp (D.eps (G.level - 1)) (Cc (e v' u' γ').1) Cc0) t
-        (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+        (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
       else 0
 
 /-- A weak passage has its data. -/

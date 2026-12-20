@@ -203,8 +203,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 `menuFrontierFlux`). -/
 def frontierReadout (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G G' Gr : GenStage D hr Dm b j₀) (m H J : ℕ) (E η₀ : ℝ)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (y : Vec 2) : Fin 2 → hr v.1.root :=
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (y : Vec 2) : Fin 2 → hr v.val.root :=
   WithLp.ofLp (readoutFlux (S := G.comps) m E η₀ (fun c => ¬ IsRetained m H J c)
     (fun v' s y' => omittedFluxClassical P seedK freshK φ₀ G' Gr aY v' s y') v t y)
 
@@ -387,12 +387,12 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 theorem termRows_not_retained
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw Ce
       cker j₀ M) (v : CompIn c.Gt'.comps) :
-    ¬ IsRetained M 1 A.RT v.1 ↔ (compWord M v.1).length = A.RT + 1 := by
+    ¬ IsRetained M 1 A.RT v.val ↔ (compWord M v.val).length = A.RT + 1 := by
   have hroots : ∀ x ∈ c.Gw.comps, x.births = [] := fun x hx =>
     c.weak.2.2.2.2.1 ⟨x, hx⟩
   have hlev : c.Gw.level = M := c.weak.2.2.1
-  have hext : v.1 ∈ succExtComps M (termAlphabet A.NT A.pT A.DW A.dW) A.RT c.Gw.comps := by
-    have h1 := (Finset.ext_iff.mp c.succ.2.2.1 v.1).1 v.2
+  have hext : v.val ∈ succExtComps M (termAlphabet A.NT A.pT A.DW A.dW) A.RT c.Gw.comps := by
+    have h1 := (Finset.ext_iff.mp c.succ.2.2.1 v.val).1 v.property
     rw [hlev] at h1
     exact h1
   exact frontierRows_not_retained hroots hext
@@ -429,7 +429,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem omittedFluxClassical_smooth (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
-    (G' Gr : GenStage D hr Dm bw j₀) (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root)
+    (G' Gr : GenStage D hr Dm bw j₀) (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root)
     (t : ℝ) (n : ℕ)
     (hcoef : ∀ (v u : CompIn G'.comps) (γ : G'.fam.Γ v u) (d : ℕ),
       ContDiff ℝ (n : ℕ) (G'.physCoeff v u γ d t) ∧ IsZ2Periodic (G'.physCoeff v u γ d t))
@@ -507,18 +507,18 @@ theorem readoutFlux_smooth (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp} (sel :
       IsZ2Periodic (fun y => readoutFlux (hr := hr) m E η₀ sel F v t y) := by
   classical
   unfold readoutFlux
-  have term : ∀ v' : CompIn S', ContDiff ℝ (n : ℕ) (fun y => if h : compParent m v'.1 = v.1 ∧ sel
+  have term : ∀ v' : CompIn S', ContDiff ℝ (n : ℕ) (fun y => if h : compParent m v'.1 = v.val ∧ sel
     v'.1 then
     (E ^ (η₀ * ((compWord m v'.1).length : ℝ))) •
       cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r))
         ((compParent_root m v'.1).symm.trans (congrArg Comp.root h.1))) (F v' t y)
-    else 0) ∧ IsZ2Periodic (fun y => if h : compParent m v'.1 = v.1 ∧ sel v'.1 then
+    else 0) ∧ IsZ2Periodic (fun y => if h : compParent m v'.1 = v.val ∧ sel v'.1 then
     (E ^ (η₀ * ((compWord m v'.1).length : ℝ))) •
       cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r))
         ((compParent_root m v'.1).symm.trans (congrArg Comp.root h.1))) (F v' t y)
     else 0) := by
     intro v'
-    by_cases h : compParent m v'.1 = v.1 ∧ sel v'.1
+    by_cases h : compParent m v'.1 = v.val ∧ sel v'.1
     · simp only [h, and_self, dite_true]
       have hc := cast_root_smooth (hr := hr)
         ((compParent_root m v'.1).symm.trans (congrArg Comp.root h.1)) n _ (hF v')
@@ -796,7 +796,7 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 /-- The weak roots have the same mass for the weak and the terminal law. -/
 theorem termLaw_mass_eq (v : CompIn c.Gw.comps) :
     c.Gw.mass c.lawW v = c.Gw.mass c.lawT v := by
-  have hb : v.1.births = [] := c.weak.2.2.2.2.1 v
+  have hb : v.val.births = [] := c.weak.2.2.2.2.1 v
   simp only [GenStage.mass, compMass, hb, List.map_nil, List.prod_nil, mul_one]
   rw [c.law.1]
 
@@ -805,12 +805,12 @@ theorem termLaw_mass_funext : c.Gw.mass c.lawW = c.Gw.mass c.lawT :=
 
 /-- The initial value of the retained system at the order `k_c + 2p_T`. -/
 def termY0 (kc : ℕ) (v : CompIn (c.Gt'.retained M 1 A.RT).comps) :
-    TorusHk (kc + 2 * A.pT) (ScalarH v.1.root) :=
+    TorusHk (kc + 2 * A.pT) (ScalarH v.val.root) :=
   truncTo _ (c.Z₀ v)
 
 /-- The retained solution's edge-free trajectory at the order `k_c + 2p_T + 1`. -/
 def termYw (kc : ℕ) (v : CompIn (c.Gt'.retained M 1 A.RT).comps) (t : ℝ) :
-    TorusHk (kc + 2 * A.pT + 1) (ScalarH v.1.root) :=
+    TorusHk (kc + 2 * A.pT + 1) (ScalarH v.val.root) :=
   truncTo _ (c.Zw v t)
 
 /-- The terminal `Frame` at the context with the lifted edge inputs `yom`. -/
@@ -852,10 +852,10 @@ theorem readoutFlux_congr {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ) (sel se
     readoutFlux (hr := hr) m E η₀ sel F v t x = readoutFlux m E η₀ sel' F' v t x := by
   unfold readoutFlux
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent m v'.1 = v.1 ∧ sel v'.1
-  · have h' : compParent m v'.1 = v.1 ∧ sel' v'.1 := ⟨h.1, (hsel v'.1 v'.2).1 h.2⟩
+  by_cases h : compParent m v'.1 = v.val ∧ sel v'.1
+  · have h' : compParent m v'.1 = v.val ∧ sel' v'.1 := ⟨h.1, (hsel v'.1 v'.2).1 h.2⟩
     simp only [h, h', hF v', and_self, dite_true]
-  · have h' : ¬ (compParent m v'.1 = v.1 ∧ sel' v'.1) := fun h2 =>
+  · have h' : ¬ (compParent m v'.1 = v.val ∧ sel' v'.1) := fun h2 =>
       h ⟨h2.1, (hsel v'.1 v'.2).2 h2.2⟩
     simp only [h, h', dite_false]
 
@@ -963,18 +963,18 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
     cker j₀ M)
 
 /-- Every component of the terminal successor has grade at most `1`. -/
-theorem termGrade_le (v : CompIn c.Gt'.comps) : compGrade v.1 ≤ 1 := by
+theorem termGrade_le (v : CompIn c.Gt'.comps) : compGrade v.val ≤ 1 := by
   have hroots : ∀ x ∈ c.Gw.comps, x.births = [] := fun x hx => c.weak.2.2.2.2.1 ⟨x, hx⟩
   have hlev : c.Gw.level = M := c.weak.2.2.1
-  have hext : v.1 ∈ succExtComps M (termAlphabet A.NT A.pT A.DW A.dW) A.RT c.Gw.comps := by
-    have h1 := (Finset.ext_iff.mp c.succ.2.2.1 v.1).1 v.2
+  have hext : v.val ∈ succExtComps M (termAlphabet A.NT A.pT A.DW A.dW) A.RT c.Gw.comps := by
+    have h1 := (Finset.ext_iff.mp c.succ.2.2.1 v.val).1 v.property
     rw [hlev] at h1
     exact h1
   exact (frontierRows_grade_len hroots hext).1
 
 /-- The row selection of the length frame is the complement of the retained rows. -/
 theorem termSelect_iff (v : CompIn c.Gt'.comps) :
-    (compGrade v.1 ≤ 1 ∧ (compWord M v.1).length = A.RT + 1) ↔ ¬ IsRetained M 1 A.RT v.1 := by
+    (compGrade v.val ≤ 1 ∧ (compWord M v.val).length = A.RT + 1) ↔ ¬ IsRetained M 1 A.RT v.val := by
   have hg := termGrade_le c v
   rw [termRows_not_retained c v]
   exact ⟨fun h => h.2, fun h => ⟨hg, h⟩⟩

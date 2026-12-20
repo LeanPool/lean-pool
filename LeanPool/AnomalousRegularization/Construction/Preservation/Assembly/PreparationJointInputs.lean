@@ -135,8 +135,8 @@ def IncomingLiftGeometryStatement (G : GenStage D hr Dm bw j₀) (kI : InvConsts
     (depth mExist mEnergy : ℕ) : Prop :=
   mExist ≤ G.level ∧ mEnergy ≤ G.level ∧ G.level < D.term ∧ j₀ ≤ G.level ∧
   G.fam.HasDepthAtMost depth ∧
-  (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.1) ∧
-  (∀ v : CompIn G.comps, compReserve kI v.1 ≤ 2) ∧
+  (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.val) ∧
+  (∀ v : CompIn G.comps, compReserve kI v.val ≤ 2) ∧
   (∀ v u γ, 1 ≤ (G.fam.identity v u γ).record.birthExcess →
     (G.fam.identity v u γ).record.length ≤ D.eps G.level) ∧
   0 < rhoStar D kI.c₀ G.level ∧ rhoStar D kI.c₀ G.level ≤ D.eps G.level
@@ -151,8 +151,8 @@ def RetainedHigherValuesStatement (Gr : GenStage D hr Dm bw j₀) (Naux : ℕ)
 /-- The quantitative retained readout bound at the chosen component order and radius. -/
 def RetainedReadoutBudgetStatement (law : BirthLaw) (G Gr : GenStage D hr Dm bw j₀)
     (m p Naux N k : ℕ) (hk : k + N + 2 * p ≤ Naux) (η cr tp tf Cread Ain : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root)) : Prop :=
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root)) : Prop :=
   ∀ w : CompIn G.comps → ℝ, (w = fun _ => 1) ∨ w = G.marker law →
     readoutEnergy law G Gr m η (rhoEnh D cr m) hk w tp tf Y Yw ≤
       ENNReal.ofReal (Cread * Ain)
@@ -179,8 +179,8 @@ theorem commonPreparation_mono_constant
     (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     (cr Q CQ C₀ C₁ : ℝ) (p Nout Naux : ℕ) (s tf tp : ℝ)
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root)))
     (hC : C₀ ≤ C₁)
     (h : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G cr Q CQ C₀ p Nout Naux s tf tp Preg) :
     IsCommonPreparation law P seedK freshK φ₀ hφ₀ G cr Q CQ C₁ p Nout Naux s tf tp Preg := by
@@ -198,7 +198,7 @@ theorem retainedSolution_mono_constant
     (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (Gr : GenStage D hr Dm bw j₀)
     (m k : ℕ) (cr C₀ C₁ Q Ain tp tf : ℝ)
-    (Y0 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.1.root))
+    (Y0 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.val.root))
     (hA : 0 ≤ Ain) (hE : 0 ≤ D.eps (m - 1)) (hC : C₀ ≤ C₁)
     (h : RetainedSolutionClauses law P seedK freshK φ₀ hφ₀ Gr m k cr C₀ Q Ain tp tf Y0) :
     RetainedSolutionClauses law P seedK freshK φ₀ hφ₀ Gr m k cr C₁ Q Ain tp tf Y0 := by
@@ -219,8 +219,8 @@ theorem comparisonClauses_mono
     (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G Gr : GenStage D hr Dm bw j₀)
     (m p Naux N depth sX sZ : ℕ) (η s₀ tp tf r₀ r₁ e₀ e₁ : ℝ)
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root))
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
     (hres : r₀ ≤ r₁) (he : e₀ ≤ e₁)
     (h : ComparisonClauses law P seedK freshK φ₀ hφ₀ G Gr m p Naux N depth sX sZ η s₀ tp tf r₀ e₀ f
       Y) :
@@ -292,7 +292,7 @@ def NonDiagonalTransferBaseShiftStatement : Prop :=
   (∀ v ∈ G.comps, ∀ e ∈ v.births, G.level ≤ e.scale) →
   G.IsShiftInvariant → IsActualSuccessor D P Mn G G' →
   ∀ (p : OddSlot) (c c' : StageCtx D b j₀ G'.level p) (n : Fin 2 → ℤ),
-  c'.1 = c.1.shiftBase n → ∀ v u (γ : G'.fam.Γ v u),
+  c'.val = c.val.shiftBase n → ∀ v u (γ : G'.fam.Γ v u),
   (∀ m, G'.prov v u γ ≠ Prov.letter m .diag []) →
   ∀ (d : ℕ) (I : DerivativeWord2 (d-1)), 2 ≤ d → ∀ (t : ℝ) (X z : Vec 2),
     G'.fam.flux p c' v u γ d I t X z = G'.fam.flux p c v u γ d I t X z
@@ -306,7 +306,7 @@ def DiagonalSourceBaseShiftStatement : Prop :=
   (∀ v ∈ G.comps, ∀ e ∈ v.births, G.level ≤ e.scale) →
   G.IsShiftInvariant → IsActualSuccessor D P Mn G G' →
   ∀ (p : OddSlot) (c c' : StageCtx D b j₀ G'.level p) (n : Fin 2 → ℤ),
-  c'.1 = c.1.shiftBase n → ∀ v u (γ : G'.fam.Γ v u),
+  c'.val = c.val.shiftBase n → ∀ v u (γ : G'.fam.Γ v u),
   (∃ m, G'.prov v u γ = Prov.letter m .diag []) →
   ∀ (d : ℕ) (I : DerivativeWord2 (d-1)), 2 ≤ d → ∀ (t : ℝ) (X z : Vec 2),
     G'.fam.flux p c' v u γ d I t X z = G'.fam.flux p c v u γ d I t X z
@@ -324,7 +324,7 @@ theorem successor_torus_compatible_of_ingredients
     G'.IsShiftInvariant ∧ IsTorusCompatible G'.fam G'.actual (D.eps (G'.level - 1)) := by
   classical
   have hbase : ∀ (p : OddSlot) (c c' : StageCtx D b j₀ G'.level p) (n : Fin 2 → ℤ),
-      c'.1 = c.1.shiftBase n → ∀ v u (γ : G'.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d-1)),
+      c'.val = c.val.shiftBase n → ∀ v u (γ : G'.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d-1)),
         G'.fam.flux p c' v u γ d I = G'.fam.flux p c v u γ d I := by
     intro p c c' n hc v u γ d I
     funext t X z
@@ -386,18 +386,18 @@ def SuccessorBillDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ)
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
       Set.Icc (tp - ocTauP α q Λ m) (tp + ocTauP α q Λ m) ⊆
         ocQuietTimes α q Λ ζ m →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
         1) - 1) (hr u.1.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
@@ -468,8 +468,8 @@ def CommonPreparationProductionDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∃ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∃ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ C p Nout Naux s₀ tf tp Preg ∧
@@ -538,17 +538,17 @@ def PreparedRetainedEnergyProductionDataStatement (α s q : ℝ) (ζ : ℝ → �
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
       NextFamilyClauses law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK
         kI seed G (G'.retained m H J) m (succEta0 α q s) Kres
         (wordsUpTo (succAlphabetOf r₀ D₀ H J N p npad) (J + 1)).card tp tf ∧
-      ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+      ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
         weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-        (∀ k ≤ Kres, ∃ Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk k (hr v'.1.root),
+        (∀ k ≤ Kres, ∃ Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk k (hr v'.val.root),
           IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 ∧
           RetainedSolutionClauses law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK
             freshK
@@ -615,8 +615,8 @@ def PreservationSuccessorDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : �
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∃ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∃ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ C p Nout Naux s₀ tf tp Preg ∧
@@ -625,16 +625,16 @@ def PreservationSuccessorDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : �
       NextFamilyClauses law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK
         kI seed G (G'.retained m H J) m (succEta0 α q s) Kres
         (wordsUpTo (succAlphabetOf r₀ D₀ H J N p npad) (J + 1)).card tp tf ∧
-      ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+      ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
         weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-        (∀ k ≤ Kres, ∃ Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk k (hr v'.1.root),
+        (∀ k ≤ Kres, ∃ Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk k (hr v'.val.root),
           IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 ∧
           RetainedSolutionClauses law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK
             freshK
             φ₀ hφ₀ (G'.retained m H J) m k kI.cr C Q Ain tp tf Y0) ∧
-        ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root))
-          (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.1.root))
-          (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+        ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root))
+          (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
+          (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
           (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ →
             TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)),
           IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
@@ -718,18 +718,18 @@ def SuccessorBillResidualDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : �
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
       Set.Icc (tp - ocTauP α q Λ m) (tp + ocTauP α q Λ m) ⊆
         ocQuietTimes α q Λ ζ m →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
         1) - 1) (hr u.1.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
@@ -773,16 +773,16 @@ def SuccessorBillScaleDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ)
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
         1) - 1) (hr u.1.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
@@ -924,9 +924,9 @@ def CycleJointPreparationStatement : Prop :=
         (_hmeas : F.IsTimeMeasurable)
         (A : Matrix ι ι ℝ) (Θ : ℝ) (_hΘ₀ : 0 ≤ Θ) (_hΘ₁ : Θ ≤ 1)
         (_htrans : F.IsTransverseOnPulses
-          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-            (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + CH * ocTauPP α q Λ m))
-          (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+            (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + CH * ocTauPP α q Λ m))
+          (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
         (_hquiet : F.IsFastIndependentOn
           (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tS (tS + CH * ocTauPP α q Λ m)))
         (T : F.Atlas)

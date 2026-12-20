@@ -210,8 +210,8 @@ theorem native_classical_window_bound_of_uniform_jets
       (continuousOn_iff_continuous_domRestrict.mp (htime x)).measurable
     have hj := (measurable_uncurry_of_continuous_of_measurable
       (fun t : Icc a b => ((Q K le_rfl).smooth t t.2).continuous) hm).comp measurable_swap
-    exact hj.comp (((measurable_fst.comp measurable_subtype_coe).subtype_mk
-      (h := fun z => z.2)).prodMk (measurable_snd.comp measurable_subtype_coe))
+    exact hj.comp (((measurable_fst.comp measurable_subtypeVal).subtype_mk
+      (h := fun z => z.2)).prodMk (measurable_snd.comp measurable_subtypeVal))
   · intro n hn w
     obtain ⟨B, _hB, hb⟩ := (Q n hn).bound
     refine ⟨fun _ => B, integrableOn_const isCompact_Icc.measure_ne_top, fun t ht x hx => ?_⟩
@@ -237,7 +237,7 @@ theorem native_local_reserve_sample_jet_bound
   obtain ⟨hf, hbounds⟩ := native_local_reserve_joint_data (Ω := univ) R f
     (fun Y _ => hmodel Y)
   choose C hC hb using fun n : Fin (R + 1) =>
-    hbounds n.1 (by omega) L hL (subset_univ _)
+    hbounds n.val (by omega) L hL (subset_univ _)
   let Csum := ∑ n : Fin (R + 1), C n
   have hCsum : 0 ≤ Csum := Finset.sum_nonneg (fun n _ => hC n)
   obtain ⟨D, hD, hd⟩ := native_smooth_chart_compact_jet_bounds Γ hΓ
@@ -458,8 +458,8 @@ theorem native_classical_window_bound {K : ℕ} {a b : ℝ}
       (K := K + 2) (by omega) (fun t : Icc a b => U t) hU).measurable
     have hz : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} =>
         ((⟨z.1.1, z.2⟩ : Icc a b), z.1.2)) :=
-      (measurable_fst.comp measurable_subtype_coe).subtype_mk.prodMk
-        (measurable_snd.comp measurable_subtype_coe)
+      (measurable_fst.comp measurable_subtypeVal).subtype_mk.prodMk
+        (measurable_snd.comp measurable_subtypeVal)
     have hj := hm.comp hz
     convert hj using 1
     funext z
@@ -631,7 +631,7 @@ theorem native_classical_time_curve_exists (F : Frame D hr Dm bw j₀) (L : ℕ)
     native_strong_time_measurable_derivative hab _ (dU v) (hdLp v) (hd v)
   refine ⟨fun t x v => nativeClassicalEvaluationCLM (K + 2) (by omega) x (V v t), ?_⟩
   apply native_classical_time_curve_of_sobolev F K hab U V f hf hU
-  · exact fun v => (hVm v).comp_measurable measurable_subtype_coe
+  · exact fun v => (hVm v).comp_measurable measurable_subtypeVal
   · exact fun v => (intervalIntegrable_iff_integrableOn_Icc_of_le hab).mpr
       ((hVLp v).integrable (by norm_num))
   · exact hVtime
@@ -714,9 +714,9 @@ theorem native_classical_curve_spatial_jet_moving (F : Frame D hr Dm bw j₀)
         (iteratedFDeriv ℝ n (fun y => df t y v) (γ t) +
           fderiv ℝ (fun x => iteratedFDeriv ℝ n (fun y => f t y v) x) (γ t) V) t := by
   let nativeSpatialJetMeasurable : MeasurableSpace
-      (ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.1.root)) := borel _
+      (ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.val.root)) := borel _
   let nativeSpatialJetBorel : BorelSpace
-      (ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.1.root)) := ⟨rfl⟩
+      (ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.val.root)) := ⟨rfl⟩
   let fw := fun s x => iteratedFDeriv ℝ n (fun y => f s y v) x
   let dw := fun s x => iteratedFDeriv ℝ n (fun y => df s y v) x
   have hfw : ClassicalWindowBound F.tp F.tf 1 fw := (Q.field v).spatial_jet (by omega)
@@ -931,8 +931,8 @@ theorem native_classical_curve_pullback_word_smooth_label_ac (F : Frame D hr Dm 
       (fun i => basisVec (w (Fin.rev i)))
   have hterm (c : OrderedFinpartition n) : AbsolutelyContinuousOnInterval (T c) F.tp F.tf := by
     let B := fun s (i : Fin c.length) => iteratedFDeriv ℝ (c.partSize i) (Φ s) (γ s)
-    let J := c.compAlongOrderedFinpartitionL ℝ (Vec 2) (Vec 2) (hr v.1.root)
-    let E := ContinuousMultilinearMap.apply ℝ (fun _ : Fin n => Vec 2) (hr v.1.root)
+    let J := c.compAlongOrderedFinpartitionL ℝ (Vec 2) (Vec 2) (hr v.val.root)
+    let E := ContinuousMultilinearMap.apply ℝ (fun _ : Fin n => Vec 2) (hr v.val.root)
       (fun i => basisVec (w (Fin.rev i)))
     let L := fun s => E.comp (J.flipMultilinear (B s))
     have hB : ContDiff ℝ (⊤ : ℕ∞) B := contDiff_pi.mpr (fun i =>
@@ -942,14 +942,14 @@ theorem native_classical_curve_pullback_word_smooth_label_ac (F : Frame D hr Dm 
       ContinuousMultilinearMap.contDiff (𝕜 := ℝ)
         (E := fun i : Fin c.length => ContinuousMultilinearMap ℝ
           (fun _ : Fin (c.partSize i) => Vec 2) (Vec 2))
-        (F := ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr v.1.root) →L[ℝ]
-          ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.1.root))
+        (F := ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr v.val.root) →L[ℝ]
+          ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.val.root))
         (f := J.flipMultilinear)
     have hL : ContDiff ℝ (⊤ : ℕ∞) L := contDiff_const.clm_comp (hJ.comp hB)
     have hA := native_classical_curve_spatial_jet_moving_ac F (n := c.length) Q hab
       (by have := c.length_le; omega) v (fun s => Φ s (γ s))
       (hcurve.of_le (by simp)).contDiffOn.absolutelyContinuousOnInterval
-    have hp := native_bilinear_time_ac ((ContinuousLinearMap.apply ℝ (hr v.1.root)).flip)
+    have hp := native_bilinear_time_ac ((ContinuousLinearMap.apply ℝ (hr v.val.root)).flip)
       (hL.of_le (by simp)).contDiffOn.absolutelyContinuousOnInterval hA
     convert hp using 1
     funext s

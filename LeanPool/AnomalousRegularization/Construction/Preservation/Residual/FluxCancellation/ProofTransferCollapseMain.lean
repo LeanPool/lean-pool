@@ -444,11 +444,11 @@ theorem tc_material_symm {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     [∀ r, InnerProductSpace ℝ (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} {M : ℕ}
     {G' : GenStage D hr Dm b j₀} (hnat : G'.IsNatural M) (p : OddSlot) (t : ℝ) :
     ⇑((G'.fam.piece p).material t).symm =
-      fun x' => D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.1) x' t := by
+      fun x' => D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.val) x' t := by
   funext x'
   apply ((G'.fam.piece p).material t).injective
   rw [Homeomorph.apply_symm_apply, (hnat.1 p).2.2.2.2 t]
-  exact (flowOf_inv D (G'.level - 1) t (D.slotAnchor G'.level p.1) x').symm
+  exact (flowOf_inv D (G'.level - 1) t (D.slotAnchor G'.level p.val) x').symm
 
 open scoped Classical in
 /-- **The dimensional sample of a transferred identity at the native context** of a coarser piece
@@ -464,21 +464,21 @@ theorem tc_dimFlux_native
     (hspec : ∀ (p : OddSlot) (c : StageCtx D b j₀ G'.level p) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
       G'.fam.flux p c v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-        then transferAt D G.level p.1 (s.lam G.level Mn.η0) ((s.prov G.level).tags P).order
+        if IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps (G'.level - 1) • X))
+        then transferAt D G.level p.val (s.lam G.level Mn.η0) ((s.prov G.level).tags P).order
           (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc) t
-          (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+          (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0)
-    (p : OddSlot) (t : ℝ) (hcp : ocCutoff D.α D.q D.Λ G'.level p.1 t ≠ 0) (y : Vec 2) {d : ℕ}
+    (p : OddSlot) (t : ℝ) (hcp : ocCutoff D.α D.q D.Λ G'.level p.val t ≠ 0) (y : Vec 2) {d : ℕ}
     (hd : 2 ≤ d) (I : DerivativeWord2 (d - 1)) :
     G'.fam.dimFlux (D.kap G'.level) (D.eps G'.level) (D.eps (G'.level - 1)) p (G'.actual p)
         v' u' γ' d I t y ((D.eps G'.level)⁻¹ • y) =
       s.lam G.level Mn.η0 • ∑ k ∈ activeSlots D hin.base G'.level t,
         ocCutoff D.α D.q D.Λ (G'.level + 1) k.1 t •
-          transportedCoeff (fun h => chartInvJacobian (labelChange D G'.level p.1 k.1 t) (y + h))
+          transportedCoeff (fun h => chartInvJacobian (labelChange D G'.level p.val k.1 t) (y + h))
             ((s.prov G.level).tags P).order
             (fun d J => fluxCoeff (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc
-              k.1 t (nativeChain G.level k.1)) d J (labelChange D G'.level p.1 k.1 t y))
+              k.1 t (nativeChain G.level k.1)) d J (labelChange D G'.level p.val k.1 t y))
             (d - 1) I 0 := by
   have hL : G.level = G'.level + 1 := by
     have h1 := hsucc.1
@@ -495,32 +495,32 @@ theorem tc_dimFlux_native
   have hκ : D.kap G'.level ≠ 0 :=
     (EntryWeakProofs.weakData_kap_pos D hΛ hζ hin.band G'.level).ne'
   have hτp : 0 < ocTau D.α D.q D.Λ G'.level := Construction.Stream.ocTau_pos hΛ
-  have htp : t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1 :=
+  have htp : t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val :=
     mem_ocPulseWindow_of_ocCutoff_ne_zero hτp hcp
   obtain ⟨Mtop, -⟩ := hT.history
-  have hlv : transferAt D G.level p.1 = transferAt D (G'.level + 1) p.1 := by rw [hL]
+  have hlv : transferAt D G.level p.val = transferAt D (G'.level + 1) p.val := by rw [hL]
   have e := dim_transferAt D hΛ hκ htp (s.lam G.level Mn.η0) ((s.prov G.level).tags P).order
     (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc)
-    (⟨G'.level - 1, [p.1], y, []⟩ : RealChain) ((D.eps G'.level)⁻¹ • y) d I
+    (⟨G'.level - 1, [p.val], y, []⟩ : RealChain) ((D.eps G'.level)⁻¹ • y) d I
   simp only [ChartedFamily.dimFlux, ChartedFamily.slowFlux]
   rw [hspec p (G'.actual p) d I t _ _ hd, smul_inv_smul₀ hεc, hnat.2.2.1 p,
     ite_eq_left (isAdmissibleChain_nativeChain_recenter hm1 hjm p y), nativeChain_recenter, hlv, e]
   refine congrArg (fun v => s.lam G.level Mn.η0 • v) (Finset.sum_congr rfl fun k hk => ?_)
   have hck : ocCutoff D.α D.q D.Λ (G'.level + 1) k.1 t ≠ 0 := by simpa [activeSlots] using hk
-  have hsp := tc_single_pulse_avail hT.stream hζ hΛ hT.start Mtop hm1 hjm p.2 hcp hck
+  have hsp := tc_single_pulse_avail hT.stream hζ hΛ hT.start Mtop hm1 hjm p.property hcp hck
   have htav : t ∈ availInterval D Mtop (G'.level + 1) k.1 :=
     mem_availInterval_of_ocCutoff D hΛ hck
   have hsav : D.slotAnchor (G'.level + 1) k.1 ∈ availInterval D Mtop (G'.level + 1) k.1 :=
     slotAnchor_mem_availInterval D Mtop (G'.level + 1) k.1
   have hco : (fun (d : ℕ) (J : DerivativeWord2 (d - 1)) =>
       fluxCoeff (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc k.1 t
-        ((⟨G'.level - 1, [p.1], y, []⟩ : RealChain).appendChild D k.1 t
+        ((⟨G'.level - 1, [p.val], y, []⟩ : RealChain).appendChild D k.1 t
           ((D.eps G'.level)⁻¹ • y))) d J 0) =
       fun d J => fluxCoeff (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc k.1 t
-        (nativeChain G.level k.1)) d J (labelChange D G'.level p.1 k.1 t y) :=
+        (nativeChain G.level k.1)) d J (labelChange D G'.level p.val k.1 t y) :=
     funext fun d => funext fun J =>
-      tc_slot_coeff P Mn G hin hT hL s hv hnd Cc hLF p.2 k.2 hcp hck y d J
-  rw [tc_slot_jacobian hζ hm1 hε p.1 k.1 t y
+      tc_slot_coeff P Mn G hin hT hL s hv hnd Cc hLF p.property k.2 hcp hck y d J
+  rw [tc_slot_jacobian hζ hm1 hε p.val k.1 t y
     (fun v hv' => hsp v (uIcc_subset_availInterval D Mtop (G'.level + 1) k.1 htav hsav hv')),
     hco]
 
@@ -538,13 +538,13 @@ theorem tc_piece_of_source
     (hspec : ∀ (p : OddSlot) (c : StageCtx D b j₀ G'.level p) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
       G'.fam.flux p c v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-        then transferAt D G.level p.1 (s.lam G.level Mn.η0) ((s.prov G.level).tags P).order
+        if IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps (G'.level - 1) • X))
+        then transferAt D G.level p.val (s.lam G.level Mn.η0) ((s.prov G.level).tags P).order
           (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc) t
-          (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+          (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0)
-    (p : OddSlot) (t : ℝ) (hcp : ocCutoff D.α D.q D.Λ G'.level p.1 t ≠ 0)
-    (f : Vec 2 → hr u'.1.root) (hf : ContDiff ℝ (Dm - 1 : ℕ) f) (x : Vec 2) (κ : Fin 2) :
+    (p : OddSlot) (t : ℝ) (hcp : ocCutoff D.α D.q D.Λ G'.level p.val t ≠ 0)
+    (f : Vec 2 → hr u'.val.root) (hf : ContDiff ℝ (Dm - 1 : ℕ) f) (x : Vec 2) (κ : Fin 2) :
     ∑ d ∈ Finset.Icc 2 Dm, ∑ A : DerivativeWord2 (d - 1),
         transportedCoeff (chartInvJacobian ⇑((G'.fam.piece p).material t).symm)
           (G'.fam.identity v' u' γ').maxOrder
@@ -592,7 +592,7 @@ theorem tc_piece_of_source
       (nativeChain G.level k.1) hN _
       (isAdmissibleChain_nativeChain_recenter (by omega) (by omega) k _)).2
       (hT.reserve s hv) g hg
-  have key := tc_piece_eulerian D hΛ G'.level p.1 t x (s.lam G.level Mn.η0)
+  have key := tc_piece_eulerian D hΛ G'.level p.val t x (s.lam G.level Mn.η0)
     ((s.prov G.level).tags P).order (fun k => s.fluxOp (Mn.lenFactor * liftLength D G.level)
       Mn.anchor Cc k t (nativeChain G.level k)) hfo (G'.fam.identity v' u' γ').map Dm hf κ
   rw [tc_material_symm hnat p t, hmax, hsrc]

@@ -195,14 +195,14 @@ def terminalOriginalSlotLift {D : OCData} {Dm j₀ : ℕ} {bw : ℝ}
     (price : CompIn G.comps → CompIn G.comps → ℝ)
     (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)) :
     let raw := weakPositiveNativeData i G slot ρ
-    let a := weakSlotLeft D i slot.1
-    let b := weakSlotRight D i slot.1
+    let a := weakSlotLeft D i slot.val
+    let b := weakSlotRight D i slot.val
     let Q := restrictLiftData Dm (le_refl Dm) {raw with edge := windowEdges a b raw.edge}
     IsLiftSetting Q π a b (D.eps i) (D.kap i) (D.kap (i - 1)) ρ
       (D.eps (i - 1)) (D.eps i / Real.sqrt (D.kap i))
       (ocDStar D.q D.Λ i (D.kap i) (D.kap (i - 1)))
       (ocDStar D.q D.Λ i (D.kap i) (D.kap (i - 1)) / ρ) (ρ / D.eps (i - 1))
-      (pulseParallel slot.1) (pulseShearProfile D.α D.q D.Λ i D.ζ (D.kap i) slot.1)
+      (pulseParallel slot.val) (pulseShearProfile D.α D.q D.Λ i D.ζ (D.kap i) slot.val)
       H N P.slowOrder P.fastOrder P.fastOrder
       (P.slowOrder + 4 * (H + 1) * (N + Dm) ^ 2)
       (max P.fastOrder (P.fastOrder + 2) + H * Dm + 2 * N + 2 * Dm)
@@ -260,7 +260,7 @@ theorem terminal_positive_case_source {B : WeakParentBase} {R : TerminalPositive
       ∀ slot : OddSlot, ∀ lam : ℝ, 0 ≤ lam →
       IsScaledJetEnvelope (G.mass law)
         (liftEdges (D.cellScaleSq G.level) lam (G.fam.fiber slot (G.actual slot)))
-        (Set.Icc (weakSlotLeft D G.level slot.1) (weakSlotRight D G.level slot.1))
+        (Set.Icc (weakSlotLeft D G.level slot.val) (weakSlotRight D G.level slot.val))
         lam (fun r q => (Fintype.card (Finset.Icc 2 Dm) : ℝ) * J (r + q)) qs qf
         (recordMajorant (G.mass law) G.fam) S)
     (hM : 2 ≤ A.M) (hj : A.j₀ ≤ A.M)
@@ -268,7 +268,7 @@ theorem terminal_positive_case_source {B : WeakParentBase} {R : TerminalPositive
     (slot : OddSlot) (lam : ℝ) (hlam : 0 ≤ lam) :
     IsScaledJetEnvelope (A.G.mass A.law)
       (weakPositiveNativeData A.M A.G slot (lam * A.D.eps (A.M - 1))).edge
-      (Set.Icc (weakSlotLeft A.D A.M slot.1) (weakSlotRight A.D A.M slot.1))
+      (Set.Icc (weakSlotLeft A.D A.M slot.val) (weakSlotRight A.D A.M slot.val))
       lam (fun r q => (Fintype.card (Finset.Icc 2 R.cap) : ℝ) * J (r + q)) qs qf
       (recordMajorant (A.G.mass A.law) A.G.fam) |C.Cχ| := by
   have hlevel : A.G.level = A.M := A.stage.2.2.1
@@ -305,7 +305,7 @@ theorem terminal_positive_case_source {B : WeakParentBase} {R : TerminalPositive
     mul_div_cancel_right₀ lam (he _).ne'
   have hs' : IsScaledJetEnvelope (A.G.mass A.law)
       (weakPositiveNativeData A.M A.G slot (lam * A.D.eps (A.M - 1))).edge
-      (Set.Icc (weakSlotLeft A.D A.M slot.1) (weakSlotRight A.D A.M slot.1))
+      (Set.Icc (weakSlotLeft A.D A.M slot.val) (weakSlotRight A.D A.M slot.val))
       lam (fun r q => (Fintype.card (Finset.Icc 2 R.cap) : ℝ) * J (r + q)) qs qf
       (recordMajorant (A.G.mass A.law) A.G.fam) (C.Cχ * A.D.eps A.M ^ C.χw) := by
     simpa only [weakPositiveNativeData, familyLiftData, hrho, hlevel] using hs
@@ -442,7 +442,7 @@ structure TerminalPositiveChartCase {B : WeakParentBase} {R : TerminalPositiveRe
   /-- Lift coefficient array indexed by slot and hierarchy orders. -/
   coeff : ℤ → ℕ → ℕ → LiftCoeff (CompIn A.G.comps) (fun v => ScalarH v.1.root)
   sequence : ∀ slot : OddSlot, IsLiftSequence (weakPositiveNativeData A.M A.G slot A.radius)
-    sX sZ (weakSlotLeft A.D A.M slot.1) (weakSlotRight A.D A.M slot.1) R.N R.H (coeff slot.1)
+    sX sZ (weakSlotLeft A.D A.M slot.val) (weakSlotRight A.D A.M slot.val) R.N R.H (coeff slot.val)
   /-- Physical time of the input lift. -/
   t : ℝ
   /-- Periodic Sobolev input field on the terminal component fibres. -/
@@ -455,7 +455,7 @@ open scoped Classical in
 def terminalPositivePulse {B : WeakParentBase} {R : TerminalPositiveRequest B}
     {C : TerminalPositiveConstants} {P : WeakPositiveParameters R.N R.H R.order}
     (V : TerminalPositiveChartCase (R := R) (C := C) P) (k : ℤ) : Vec 2 → ∀ v : CompIn V.A.G.comps,
-      ScalarH v.1.root :=
+      ScalarH v.val.root :=
   pulsePhysicalLift (V.A.D.cellScaleSq V.A.M) V.A.radius (V.A.D.eps V.A.M)
     (ocDStar V.A.D.q V.A.D.Λ V.A.M (V.A.D.κ V.A.M) (V.A.D.κ (V.A.M - 1)) / V.A.radius)
     R.N R.H (positiveLiftCoefficients V.coeff k)
@@ -468,9 +468,9 @@ open scoped Classical in
 theorem terminal_positive_active_time {B : WeakParentBase} {R : TerminalPositiveRequest B}
     {C : TerminalPositiveConstants} {P : WeakPositiveParameters R.N R.H R.order}
     (V : TerminalPositiveChartCase (R := R) (C := C) P) (slot : OddSlot)
-    (hcut : ocCutoff V.A.D.α V.A.D.q V.A.D.Λ V.A.M slot.1 V.t ≠ 0) :
+    (hcut : ocCutoff V.A.D.α V.A.D.q V.A.D.Λ V.A.M slot.val V.t ≠ 0) :
     (V.A.D.cellScaleSq V.A.M)⁻¹ * V.t ∈
-      Set.Icc (weakSlotLeft V.A.D V.A.M slot.1) (weakSlotRight V.A.D V.A.M slot.1) := by
+      Set.Icc (weakSlotLeft V.A.D V.A.M slot.val) (weakSlotRight V.A.D V.A.M slot.val) := by
   have hΛ : 1 ≤ V.A.D.Λ := by have := V.geometry.Λ_ge; omega
   have hc := weakData_cellScaleSq_pos V.A.D hΛ V.geometry.fast V.geometry.band V.A.M
   have ht := Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero
@@ -483,24 +483,24 @@ open scoped Classical in
 theorem terminal_positive_pulse_regular {B : WeakParentBase} {R : TerminalPositiveRequest B}
     {C : TerminalPositiveConstants} {P : WeakPositiveParameters R.N R.H R.order}
     (V : TerminalPositiveChartCase (R := R) (C := C) P) (slot : OddSlot)
-    (hcut : ocCutoff V.A.D.α V.A.D.q V.A.D.Λ V.A.M slot.1 V.t ≠ 0) :
-    (∀ v, ContDiff ℝ (R.order : ℕ) (fun x => terminalPositivePulse V slot.1 x v)) ∧
-      IsZ2Periodic (terminalPositivePulse V slot.1) := by
+    (hcut : ocCutoff V.A.D.α V.A.D.q V.A.D.Λ V.A.M slot.val V.t ≠ 0) :
+    (∀ v, ContDiff ℝ (R.order : ℕ) (fun x => terminalPositivePulse V slot.val x v)) ∧
+      IsZ2Periodic (terminalPositivePulse V slot.val) := by
   have ht := terminal_positive_active_time V slot hcut
   have hid := (weak_positive_support_identification R.N R.H R.order P V.A.D R.cap V.A.j₀
     R.bw V.A.M V.A.G (V.A.G.mass V.A.law) slot V.A.radius (V.slotLift slot)
-    V.sX V.sZ (V.coeff slot.1) (V.sequence slot)).1
+    V.sX V.sZ (V.coeff slot.val) (V.sequence slot)).1
   have hg := weak_positive_graded_recurrence R.N R.H R.order P V.A.D R.cap V.A.j₀
     R.bw V.A.M V.A.G (V.A.G.mass V.A.law) slot V.A.radius (V.slotLift slot)
   have hΛ : 1 ≤ V.A.D.Λ := by have := V.geometry.Λ_ge; omega
-  let Φ := fun x => V.A.D.flowOf (V.A.M - 1) V.t x (V.A.D.slotAnchor V.A.M slot.1)
-  let Ψ := fun x => V.A.D.flowOf (V.A.M - 1) (V.A.D.slotAnchor V.A.M slot.1) x V.t
+  let Φ := fun x => V.A.D.flowOf (V.A.M - 1) V.t x (V.A.D.slotAnchor V.A.M slot.val)
+  let Ψ := fun x => V.A.D.flowOf (V.A.M - 1) (V.A.D.slotAnchor V.A.M slot.val) x V.t
   have hΦ : ContDiff ℝ (R.order + R.N : ℕ) Φ :=
     (CycleReference.streamFlow_spatial_smooth (V.A.D.hΦ (V.A.M - 1)) V.t
-      (V.A.D.slotAnchor V.A.M slot.1)).of_le (by simp)
+      (V.A.D.slotAnchor V.A.M slot.val)).of_le (by simp)
   have hΨ : ContDiff ℝ (R.order : ℕ) Ψ :=
     (CycleReference.streamFlow_spatial_smooth (V.A.D.hΦ (V.A.M - 1))
-      (V.A.D.slotAnchor V.A.M slot.1) V.t).of_le (by simp)
+      (V.A.D.slotAnchor V.A.M slot.val) V.t).of_le (by simp)
   constructor
   · intro v
     apply pulsePhysicalLift_static_contDiff_of_boxes _ _ _ _ R.N R.H R.order _ Φ Ψ
@@ -509,7 +509,7 @@ theorem terminal_positive_pulse_regular {B : WeakParentBase} {R : TerminalPositi
     by_cases hn0 : n = 0
     · simp only [positiveLiftCoefficients, hn0, ite_true, Pi.zero_apply]
       exact IsBoxSmooth.zero
-    · have he : (fun X z => positiveLiftCoefficients V.coeff slot.1 hh n m α
+    · have he : (fun X z => positiveLiftCoefficients V.coeff slot.val hh n m α
           ((V.A.D.cellScaleSq V.A.M)⁻¹ * V.t) X z v' u') =
         fun X z => (V.slotLift slot).coeff hh n m α
           ((V.A.D.cellScaleSq V.A.M)⁻¹ * V.t) X z v' u' := by
@@ -537,9 +537,9 @@ theorem terminal_positive_pulse_regular {B : WeakParentBase} {R : TerminalPositi
         exact fun _ _ => rfl
       · simp only [positiveLiftCoefficients, hn0, ite_false]
         intro p z
-        change V.coeff slot.1 hh n m α ((V.A.D.cellScaleSq V.A.M)⁻¹ * V.t) X
+        change V.coeff slot.val hh n m α ((V.A.D.cellScaleSq V.A.M)⁻¹ * V.t) X
           (z + latticeShift p) v u =
-          V.coeff slot.1 hh n m α ((V.A.D.cellScaleSq V.A.M)⁻¹ * V.t) X z v u
+          V.coeff slot.val hh n m α ((V.A.D.cellScaleSq V.A.M)⁻¹ * V.t) X z v u
         rw [hid hh hhh n m α _ ht, hid hh hhh n m α _ ht]
         exact ((V.slotLift slot).ambient.2.2.2.2.2.1 hh hhh n m α v u _ ht).2 X p z
 
@@ -661,7 +661,7 @@ theorem terminal_zero_order_lift_eq {D : OCData} {Dm j₀ : ℕ} {bw : ℝ}
     (G : GenStage D ScalarH Dm bw j₀) (M H sX sZ : ℕ) (cr : ℝ)
     (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
     (hseq : ∀ slot : OddSlot, IsLiftSequence (weakPositiveNativeData M G slot (cr * liftLength D M))
-      sX sZ (weakSlotLeft D M slot.1) (weakSlotRight D M slot.1) 0 H (Cc slot.1))
+      sX sZ (weakSlotLeft D M slot.val) (weakSlotRight D M slot.val) 0 H (Cc slot.val))
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ)
     (hρ : 0 < cr * liftLength D M)

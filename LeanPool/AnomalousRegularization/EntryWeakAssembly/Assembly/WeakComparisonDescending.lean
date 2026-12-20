@@ -40,15 +40,15 @@ theorem weak_comparison_edge_admissible {plan : WeakPassagePlan} {B}
     (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw)
     (v u : CompIn (c.stage i).comps) (γ : (c.stage i).fam.Γ v u)
     (d : ℕ) (hd : 2 ≤ d) (hdmax : d ≤ 1 + A.Jw * A.Nw) :
-    d ∈ admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1)
+    d ∈ admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val)
       (1 + A.Jw * A.Nw) v u := by
   obtain ⟨hr, he⟩ := weakConstruction_rank_bounds c.P _ c.M A.Jw 0 _ c.stage c.construction
     i (by omega) hit
   have hruv := he v u γ
-  have hrv : weakComponentRank v.1 ≤ A.Jw * A.Rw :=
-    (hr v.1 v.2).trans (Nat.mul_le_mul_right A.Rw (by omega))
-  have hrem : A.Jw * A.Rw - weakComponentRank v.1 + 1 ≤
-      A.Jw * A.Rw - weakComponentRank u.1 := by omega
+  have hrv : weakComponentRank v.val ≤ A.Jw * A.Rw :=
+    (hr v.val v.property).trans (Nat.mul_le_mul_right A.Rw (by omega))
+  have hrem : A.Jw * A.Rw - weakComponentRank v.val + 1 ≤
+      A.Jw * A.Rw - weakComponentRank u.val := by omega
   have hmul := Nat.mul_le_mul_right (A.Jw * A.Nw - 1) hrem
   rw [Nat.add_mul, Nat.one_mul] at hmul
   have hprod : 1 ≤ A.Jw * A.Nw := Nat.one_le_iff_ne_zero.mpr
@@ -87,9 +87,9 @@ def weakComparisonDescendingCoeff {plan : WeakPassagePlan} {B}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A}
     (c : WeakPassageInstance plan R) (i : ℕ)
     (v u : CompIn (c.stage i).comps)
-    (d : admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1)
+    (d : admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val)
       (1 + A.Jw * A.Nw) v u) (t : ℝ) (x : Vec 2) :=
-  ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.1 t x
+  ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.val t x
 
 /-- A sufficiently regular representative of the supplied solution, with the
 same values at every closed-window time and the same gradients almost everywhere.

@@ -428,17 +428,17 @@ theorem fibreMean_cauchy_product (f g : ℕ × ℕ → Vec 2 → ℂ)
   have hH : Summable H := (cellMean_double_series_summable_norm f g hf hg).of_norm
   have hsum := hH.hasSum.tsum_fiberwise (fun q => q.1 + q.2)
   have he (p : ℕ × ℕ) :
-      (∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.1) =
+      (∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.val) =
         ∑ a ∈ fibreCoefficientPairs p,
           cellMean (fun x => f a x * g (fibreCoefficientComplement p a) x) := by
-    rw [← (fibreCoefficientConvolutionFibreEquiv p).symm.tsum_eq (fun q => H q.1)]
+    rw [← (fibreCoefficientConvolutionFibreEquiv p).symm.tsum_eq (fun q => H q.val)]
     simp only [H, fibreCoefficientConvolutionFibreEquiv_symm_fst,
       fibreCoefficientConvolutionFibreEquiv_symm_snd]
     rw [tsum_fintype]
     exact Finset.sum_finset_coe (fun a =>
       cellMean (fun x => f a x * g (fibreCoefficientComplement p a) x)) (fibreCoefficientPairs p)
   calc
-    _ = ∑' p, ∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.1 :=
+    _ = ∑' p, ∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.val :=
       tsum_congr (fun p => (he p).symm)
     _ = ∑' q, H q := hsum.tsum_eq
     _ = ∑' a, ∑' b, cellMean (fun x => f a x * g b x) := hH.tsum_prod

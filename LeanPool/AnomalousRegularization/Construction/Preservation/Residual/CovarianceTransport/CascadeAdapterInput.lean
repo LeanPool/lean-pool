@@ -43,27 +43,27 @@ theorem glued_slice_continuous
     {F : Frame D hr Dm bw j₀} (hi : NativeInput F) (p : OddSlot) (g n : ℕ) (hg : g ≤ F.depth)
     (a : F.Field) (t : ℝ)
     (ha : ∀ u, ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) (fun y => a t y u))
-    (hcut : ocCutoff D.α D.q D.Λ F.m p.1 t ≠ 0) (X : Vec 2) (k : Fin 2) :
+    (hcut : ocCutoff D.α D.q D.Λ F.m p.val t ≠ 0) (X : Vec 2) (k : Fin 2) :
     let clock := D.cellScaleSq F.m
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    let Q := familyLiftData D F.m p.1 (nativeChain F.m p.1) ρ
+    let Q := familyLiftData D F.m p.val (nativeChain F.m p.val) ρ
       (F.G.fam.fiber p (F.G.actual p))
-    let chart := fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m p.1)
-    Continuous (fun z => liftFluxX Q (F.CcT p.1)
+    let chart := fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m p.val)
+    Continuous (fun z => liftFluxX Q (F.CcT p.val)
       (fun s Y => a (clock * s) (chart (clock * s) (ρ • Y))) g n (clock⁻¹ * t) X z k) := by
   intro clock ρ Q chart
   have hc := EntryWeakProofs.weakData_cellScaleSq_pos D hi.stage.base hi.stage.profile
     hi.stage.band F.m
   have htw := Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero
     (Construction.Stream.ocTau_pos hi.stage.base : 0 < ocTau D.α D.q D.Λ F.m) hcut
-  have htcell : clock⁻¹ * t ∈ Icc (D.slotStart F.m p.1 / D.cellScaleSq F.m)
-      ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m) := by
+  have htcell : clock⁻¹ * t ∈ Icc (D.slotStart F.m p.val / D.cellScaleSq F.m)
+      ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m) / D.cellScaleSq F.m) := by
     rw [inv_mul_eq_div]
     exact ⟨div_le_div_of_nonneg_right htw.1 hc.le, div_le_div_of_nonneg_right htw.2 hc.le⟩
-  let f : Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root := fun Y => a t (chart t (ρ • Y))
+  let f : Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root := fun Y => a t (chart t (ρ • Y))
   have hchart : ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) (fun Y : Vec 2 => chart t (ρ • Y)) :=
     ((CycleReference.streamFlow_spatial_smooth (D.hΦ (F.m - 1)) t
-      (D.slotAnchor F.m p.1)).of_le (by simp)).comp (contDiff_const_smul ρ)
+      (D.slotAnchor F.m p.val)).of_le (by simp)).comp (contDiff_const_smul ρ)
   have hf : ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) f :=
     contDiff_pi.mpr fun u => (ha u).comp hchart
   have he : (fun s Y => a (clock * s) (chart (clock * s) (ρ • Y))) (clock⁻¹ * t) =
@@ -72,7 +72,7 @@ theorem glued_slice_continuous
       rw [← mul_assoc, mul_inv_cancel₀ hc.ne', one_mul]
     funext Y
     simp only [f, h1]
-  rw [FluxCancellation.right_liftFluxX_time_congr Q (F.CcT p.1) _ (fun _ => f) g n _ he]
+  rw [FluxCancellation.right_liftFluxX_time_congr Q (F.CcT p.val) _ (fun _ => f) g n _ he]
   exact native_input_lift_flux_slice_continuous hi p g n hg f hf _ htcell X k
 
 /-- The zero coefficient has uniform window data. -/
@@ -92,18 +92,18 @@ theorem glued_pulse_component
     (v : CompIn F.G.comps) (j : Fin 2) :
     let clock := D.cellScaleSq F.m
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    let Q := familyLiftData D F.m p.1 (nativeChain F.m p.1) ρ
+    let Q := familyLiftData D F.m p.val (nativeChain F.m p.val) ρ
       (F.G.fam.fiber p (F.G.actual p))
-    let chart := fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m p.1)
-    let label := fun s y => D.flowOf (F.m - 1) (D.slotAnchor F.m p.1) y s
-    (ocCutoff D.α D.q D.Λ F.m p.1 t •
-      pulseMeanFluxEuler clock ρ εc n g Q (F.CcT p.1) chart label a t x v) j =
+    let chart := fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m p.val)
+    let label := fun s y => D.flowOf (F.m - 1) (D.slotAnchor F.m p.val) y s
+    (ocCutoff D.α D.q D.Λ F.m p.val t •
+      pulseMeanFluxEuler clock ρ εc n g Q (F.CcT p.val) chart label a t x v) j =
       ∑ k : Fin 2, (jacMatrix (chart t) (label t x) j k * (-(clock⁻¹ * εc ^ n * ρ))) •
-        (ocCutoff D.α D.q D.Λ F.m p.1 t • fieldCellMean (fun z =>
-          liftFluxX Q (F.CcT p.1) (fun s Y => a (clock * s) (chart (clock * s) (ρ • Y))) g n
+        (ocCutoff D.α D.q D.Λ F.m p.val t • fieldCellMean (fun z =>
+          liftFluxX Q (F.CcT p.val) (fun s Y => a (clock * s) (chart (clock * s) (ρ • Y))) g n
             (clock⁻¹ * t) (ρ⁻¹ • label t x) z k v)) := by
   intro clock ρ Q chart label
-  by_cases hcut : ocCutoff D.α D.q D.Λ F.m p.1 t = 0
+  by_cases hcut : ocCutoff D.α D.q D.Λ F.m p.val t = 0
   · simp only [hcut, zero_smul, smul_zero, Finset.sum_const_zero, Pi.zero_apply]
   simp only [Pi.smul_apply, pulseMeanFluxEuler, Finset.smul_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
@@ -179,11 +179,11 @@ theorem nativeGluedPulseJet_of_parts (hexp : NativeMeanPullbackExpansionStatemen
   let A := fun t x => P.comp (B t x)
   have hA (K : ℕ) : NativeUniformCoeff F.tp F.tf K A :=
     (hB K).map (ContinuousLinearMap.compL ℝ Jet (Fin 2 → hr v.1.root) _ P)
-  let E := fun (q : Fin (F.N + Dm + 1)) (w : DerivativeWord2 q.1) (u : CompIn F.G.comps) =>
+  let E := fun (q : Fin (F.N + Dm + 1)) (w : DerivativeWord2 q.val) (u : CompIn F.G.comps) =>
     (ContinuousLinearMap.single ℝ (fun q : Fin (F.N + Dm + 1) =>
-      DerivativeWord2 q.1 → ∀ u : CompIn F.G.comps, hr u.1.root) q).comp
+      DerivativeWord2 q.val → ∀ u : CompIn F.G.comps, hr u.1.root) q).comp
       ((ContinuousLinearMap.single ℝ
-        (fun _ : DerivativeWord2 q.1 => ∀ u : CompIn F.G.comps, hr u.1.root) w).comp
+        (fun _ : DerivativeWord2 q.val => ∀ u : CompIn F.G.comps, hr u.1.root) w).comp
         (ContinuousLinearMap.single ℝ (fun u : CompIn F.G.comps => hr u.1.root) u))
   let C := fun q w u t x => (A t x).comp (E q w u)
   refine ⟨C, fun K q w u => (hA K).map
@@ -191,19 +191,20 @@ theorem nativeGluedPulseJet_of_parts (hexp : NativeMeanPullbackExpansionStatemen
       (PiLp 2 (fun _ : Fin 2 => hr v.1.root))).flip (E q w u)), ?_⟩
   intro a t ht ha x
   have heA : A t x (fun _q w u => orderedDerivative w (fun y => a t y u) x) =
-      ∑ q : Fin (F.N + Dm + 1), ∑ w : DerivativeWord2 q.1, ∑ u : CompIn F.G.comps,
+      ∑ q : Fin (F.N + Dm + 1), ∑ w : DerivativeWord2 q.val, ∑ u : CompIn F.G.comps,
         C q w u t x (orderedDerivative w (fun y => a t y u) x) := by
     rw [clm_pi_sum (A t x)]
     refine Finset.sum_congr rfl fun q _ => ?_
     change ((A t x).comp (ContinuousLinearMap.single ℝ
-      (fun q : Fin (F.N + Dm + 1) => DerivativeWord2 q.1 → ∀ u : CompIn F.G.comps, hr u.1.root) q))
+      (fun q : Fin (F.N + Dm + 1) => DerivativeWord2 q.val → ∀ u : CompIn F.G.comps,
+        hr u.1.root) q))
         (fun w u => orderedDerivative w (fun y => a t y u) x) = _
     rw [clm_pi_sum]
     refine Finset.sum_congr rfl fun w _ => ?_
     change ((A t x).comp ((ContinuousLinearMap.single ℝ (fun q : Fin (F.N + Dm + 1) =>
-      DerivativeWord2 q.1 → ∀ u : CompIn F.G.comps, hr u.1.root) q).comp
+      DerivativeWord2 q.val → ∀ u : CompIn F.G.comps, hr u.1.root) q).comp
       (ContinuousLinearMap.single ℝ
-        (fun _ : DerivativeWord2 q.1 => ∀ u : CompIn F.G.comps, hr u.1.root) w)))
+        (fun _ : DerivativeWord2 q.val => ∀ u : CompIn F.G.comps, hr u.1.root) w)))
         (fun u => orderedDerivative w (fun y => a t y u) x) = _
     rw [clm_pi_sum]
     rfl
@@ -386,7 +387,7 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
   let chart := fun (j : ps) s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m j.1)
   let label := fun (j : ps) s y => D.flowOf (F.m - 1) (D.slotAnchor F.m j.1) y s
   have hterm (j : ps) (g : Fin (F.depth + 1)) (n : Fin (F.N + 1))
-      (m : Fin (n.1 + 1)) (α : DerivativeWord2 m.1) (c : OrderedFinpartition m.1)
+      (m : Fin (n.val + 1)) (α : DerivativeWord2 m.val) (c : OrderedFinpartition m.val)
       (u : CompIn F.G.comps) :
       ∃ T : ℝ → Vec 2 → Jet →L[ℝ] hr v.1.root,
         NativeUniformCoeff F.tp F.tf 0 T ∧
@@ -410,24 +411,24 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
       (fun t l y => FullLift.native_flow_latticeShift D _ _ _ l y)
   choose T hT heT using hterm
   let A := fun t x => ∑ j : ps, ∑ g : Fin (F.depth + 1), ∑ n : Fin (F.N + 1),
-    ε ^ n.1 • ∑ m : Fin (n.1 + 1), ∑ α : DerivativeWord2 m.1,
-      ∑ c : OrderedFinpartition m.1, ∑ u : CompIn F.G.comps, T j g n m α c u t x
+    ε ^ n.val • ∑ m : Fin (n.val + 1), ∑ α : DerivativeWord2 m.val,
+      ∑ c : OrderedFinpartition m.val, ∑ u : CompIn F.G.comps, T j g n m α c u t x
   have hA : NativeUniformCoeff F.tp F.tf 0 A := by
     refine NativeUniformCoeff.sum_finset Finset.univ _ (fun j _ => ?_)
     refine NativeUniformCoeff.sum_finset Finset.univ _ (fun g _ => ?_)
     refine NativeUniformCoeff.sum_finset Finset.univ _ (fun n _ => ?_)
     have hm : NativeUniformCoeff F.tp F.tf 0 (fun t x =>
-        ∑ m : Fin (n.1 + 1), ∑ α : DerivativeWord2 m.1,
-          ∑ c : OrderedFinpartition m.1, ∑ u : CompIn F.G.comps, T j g n m α c u t x) := by
+        ∑ m : Fin (n.val + 1), ∑ α : DerivativeWord2 m.val,
+          ∑ c : OrderedFinpartition m.val, ∑ u : CompIn F.G.comps, T j g n m α c u t x) := by
       refine NativeUniformCoeff.sum_finset Finset.univ _ (fun m _ => ?_)
       refine NativeUniformCoeff.sum_finset Finset.univ _ (fun α _ => ?_)
       refine NativeUniformCoeff.sum_finset Finset.univ _ (fun c _ => ?_)
       exact NativeUniformCoeff.sum_finset Finset.univ _ (fun u _ => hT j g n m α c u)
-    exact hm.map ((ε ^ n.1) • ContinuousLinearMap.id ℝ (Jet →L[ℝ] hr v.1.root))
-  let E := fun (q : Fin (F.N + 1)) (w : DerivativeWord2 q.1) (u : CompIn F.G.comps) =>
+    exact hm.map ((ε ^ n.val) • ContinuousLinearMap.id ℝ (Jet →L[ℝ] hr v.1.root))
+  let E := fun (q : Fin (F.N + 1)) (w : DerivativeWord2 q.val) (u : CompIn F.G.comps) =>
     (ContinuousLinearMap.single ℝ
-      (fun q : Fin (F.N + 1) => DerivativeWord2 q.1 → ∀ u : CompIn F.G.comps, hr u.1.root) q).comp
-      ((ContinuousLinearMap.single ℝ (fun _ : DerivativeWord2 q.1 => ∀ u : CompIn F.G.comps, hr
+      (fun q : Fin (F.N + 1) => DerivativeWord2 q.val → ∀ u : CompIn F.G.comps, hr u.1.root) q).comp
+      ((ContinuousLinearMap.single ℝ (fun _ : DerivativeWord2 q.val => ∀ u : CompIn F.G.comps, hr
         u.1.root) w).comp
         (ContinuousLinearMap.single ℝ (fun u : CompIn F.G.comps => hr u.1.root) u))
   let C := fun q w u t x => (A t x).comp (E q w u)
@@ -435,18 +436,18 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
     ((ContinuousLinearMap.compL ℝ (hr u.1.root) Jet (hr v.1.root)).flip (E q w u)), ?_⟩
   intro a t ht ha x
   have heA : A t x (fun _q w u => orderedDerivative w (fun y => a t y u) x) =
-      ∑ q : Fin (F.N + 1), ∑ w : DerivativeWord2 q.1, ∑ u : CompIn F.G.comps,
+      ∑ q : Fin (F.N + 1), ∑ w : DerivativeWord2 q.val, ∑ u : CompIn F.G.comps,
         C q w u t x (orderedDerivative w (fun y => a t y u) x) := by
     rw [clm_pi_sum (A t x)]
     refine Finset.sum_congr rfl fun q _ => ?_
     change ((A t x).comp (ContinuousLinearMap.single ℝ
-      (fun q : Fin (F.N + 1) => DerivativeWord2 q.1 → ∀ u : CompIn F.G.comps, hr u.1.root) q))
+      (fun q : Fin (F.N + 1) => DerivativeWord2 q.val → ∀ u : CompIn F.G.comps, hr u.1.root) q))
         (fun w u => orderedDerivative w (fun y => a t y u) x) = _
     rw [clm_pi_sum]
     refine Finset.sum_congr rfl fun w _ => ?_
     change ((A t x).comp ((ContinuousLinearMap.single ℝ
-      (fun q : Fin (F.N + 1) => DerivativeWord2 q.1 → ∀ u : CompIn F.G.comps, hr u.1.root) q).comp
-      (ContinuousLinearMap.single ℝ (fun _ : DerivativeWord2 q.1 => ∀ u : CompIn F.G.comps, hr
+      (fun q : Fin (F.N + 1) => DerivativeWord2 q.val → ∀ u : CompIn F.G.comps, hr u.1.root) q).comp
+      (ContinuousLinearMap.single ℝ (fun _ : DerivativeWord2 q.val => ∀ u : CompIn F.G.comps, hr
         u.1.root) w)))
         (fun u => orderedDerivative w (fun y => a t y u) x) = _
     rw [clm_pi_sum]
@@ -465,8 +466,8 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
         pulsePhysicalLift (D.cellScaleSq F.m) ρ (D.eps F.m) ε F.N F.depth
           (F.CcT j.1) (chart j) (label j) a t x v =
       (∑ g : Fin (F.depth + 1), ∑ n : Fin (F.N + 1),
-        ε ^ n.1 • ∑ m : Fin (n.1 + 1), ∑ α : DerivativeWord2 m.1,
-          ∑ c : OrderedFinpartition m.1, ∑ u : CompIn F.G.comps, T j g n m α c u t x)
+        ε ^ n.val • ∑ m : Fin (n.val + 1), ∑ α : DerivativeWord2 m.val,
+          ∑ c : OrderedFinpartition m.val, ∑ u : CompIn F.G.comps, T j g n m α c u t x)
         (fun _q w u => orderedDerivative w (fun y => a t y u) x) := by
     simp only [sum_apply, smul_apply]
     simp_rw [heT j _ _ _ _ _ _ a t ht ha x]
@@ -480,23 +481,23 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
     refine Finset.sum_congr rfl fun g _ => ?_
     rw [Finset.smul_sum]
     refine Finset.sum_congr rfl fun n _ => ?_
-    rw [smul_comm (ocCutoff D.α D.q D.Λ F.m j.1 t) (ε ^ n.1)]
-    apply congrArg (fun z : hr v.1.root => ε ^ n.1 • z)
+    rw [smul_comm (ocCutoff D.α D.q D.Λ F.m j.1 t) (ε ^ n.val)]
+    apply congrArg (fun z : hr v.1.root => ε ^ n.val • z)
     simp only [Finset.smul_sum]
     refine Finset.sum_congr rfl fun m _ => ?_
     refine Finset.sum_congr rfl fun α _ => ?_
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun u _ => ?_
-    have hs : ContDiff ℝ (m.1 : ℕ∞) (fun y => a t y u) :=
+    have hs : ContDiff ℝ (m.val : ℕ∞) (fun y => a t y u) :=
       (ha u).of_le (Nat.cast_le.mpr (by omega))
-    have hfull : ContDiff ℝ (m.1 : ℕ∞) (fun y => a t y) :=
+    have hfull : ContDiff ℝ (m.val : ℕ∞) (fun y => a t y) :=
       contDiff_pi.mpr (fun u => (ha u).of_le (Nat.cast_le.mpr (by omega)))
-    have hchart : ContDiff ℝ (m.1 : ℕ∞) (fun Y => chart j t (ρ • Y)) := by
+    have hchart : ContDiff ℝ (m.val : ℕ∞) (fun Y => chart j t (ρ • Y)) := by
       exact ((CycleReference.streamFlow_joint_smooth (D.hΦ (F.m - 1))).comp
         ((contDiff_const (c := t)).prodMk
           (((contDiff_const (c := ρ)).smul contDiff_id).prodMk
             (contDiff_const (c := D.slotAnchor F.m j.1))))).of_le (by simp)
-    have hfullpull : ContDiff ℝ (m.1 : ℕ∞) (fun Y => a t (chart j t (ρ • Y))) :=
+    have hfullpull : ContDiff ℝ (m.val : ℕ∞) (fun Y => a t (chart j t (ρ • Y))) :=
       hfull.comp hchart
     rw [ChartTransport.orderedDerivative_apply α hfullpull u]
     have hfa := native_pullback_word_eq_faa α (fun y => a t y u)
@@ -788,7 +789,7 @@ open AVRegularity.Construction.Preservation.Assembly
 
 /-- The outgoing context certificate with nonnegative reserves. -/
 def cascadeAdapterContextClause : CascadeAdapterClause :=
-  fun _ _ _ _ kI _ G' => G'.IsContextCertified kI ∧ ∀ v : CompIn G'.comps, 0 ≤ compReserve kI v.1
+  fun _ _ _ _ kI _ G' => G'.IsContextCertified kI ∧ ∀ v : CompIn G'.comps, 0 ≤ compReserve kI v.val
 
 /-- The ledger and the carrier calculus give the context certificate of `G'` under the
 covariance-transport prefix. -/

@@ -331,7 +331,7 @@ theorem frozenMetricScalar_polynomial_factorial_supremum
     | succ l => rw [iteratedFDeriv_const_of_ne (by omega)]; simpa using (by linarith : 0 ≤ 1 + g)
   exact scalarChain_polynomial_factorial_supremum a b hab κ Kmax hκ v hvm hv
     V strain B lam hV ha hB hlam hbv hjets
-    (fun t _ => M t) (hMm.comp (measurable_subtype_coe.comp measurable_fst))
+    (fun t _ => M t) (hMm.comp (measurable_subtypeVal.comp measurable_fst))
     (fun _ _ _ _ _ => contDiff_const) (fun _ _ => 1 + g)
     (fun _ t ht l x k j => hM t ht l.val x k j)
     g hg4 hnear (fun t ht _ => hsym t ht)
@@ -439,7 +439,7 @@ theorem triangularPlaneWeakSolution_unique (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))

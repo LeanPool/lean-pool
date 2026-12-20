@@ -780,7 +780,7 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
 theorem pathEdgesAt_of_admissible (G : GenStage D hr Dm b j₀) {h : ℕ} (π : StagePath G h)
-    (p : OddSlot) {A : RealChain} (hA : IsAdmissibleChain D b j₀ G.level p.1 A) :
+    (p : OddSlot) {A : RealChain} (hA : IsAdmissibleChain D b j₀ G.level p.val A) :
     pathEdgesAt G π p A = pathEdges G π p ⟨A, hA⟩ := by
   simp [pathEdgesAt, hA]
 
@@ -814,7 +814,7 @@ theorem cutoffLiftSetup_of_path (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hedge : ∀ A (hA : IsAdmissibleChain D b j₀ G.level k A),
       ∀ τ ∈ Icc (D.slotStart G.level k / D.cellScaleSq G.level)
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level),
-      ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ),
+      ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ),
         γ ∈ (familyLiftData D G.level k A ρ (pathEdges G π ⟨k, hk⟩ ⟨A, hA⟩)).edge v u d →
         ∀ α c, ContDiffOn ℝ (R : WithTop ℕ∞) (fun p : Vec 2 × Vec 2 => γ.coeff α τ p.1 p.2 c)
           (ladderOmega D b j₀ G.level k A ρ ×ˢ univ)) :
@@ -985,9 +985,9 @@ theorem isExprFor_of_transfer (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb 
     (c : Fin 2) (lam : ℝ) (Dγ : ℕ) (fop : FamFluxOp)
     (hflux : 2 ≤ d → ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (t : ℝ) (X z : Vec 2),
       G'.fam.flux p ctx v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.1.recenter D (D.eps (G'.level - 1) • X))
+        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • X))
         then transferAt D (G'.level + 1) p.1 lam Dγ fop t
-          (ctx.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+          (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0)
     (hfine : ∀ k : ℤ, Odd k → ∀ d₁ : ℕ, 1 ≤ d₁ → ∀ (I₁ : DerivativeWord2 (d₁ - 1)) (i₀ : Fin 2),
       SlotFamRep D b j₀ 𝒮 (G'.level + 1) k (fun t A => fluxCoeff (fop k t A) d₁ I₁ 0 i₀)) :

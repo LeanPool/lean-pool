@@ -120,10 +120,11 @@ theorem lineDerivOp_L2_of_smooth_representative
   have hmD : MemLp (fun x => fderiv ℝ F x v) 2 (volume : Measure V) :=
     (memLp_congr_ae hg).mp (Lp.memLp g)
   ext ψ
-  have hmψ := ψ.memLp 2 (volume : Measure V)
+  have htwo : (2 : ENNReal) ≠ 0 := by norm_num
+  have hmψ := ψ.memLp 2 htwo (volume : Measure V)
   have hmψD : MemLp (fun x => fderiv ℝ ψ x v) 2 (volume : Measure V) := by
-    simpa only [SchwartzMap.lineDerivOp_apply_eq_fderiv] using (∂_{v} ψ).memLp 2 (volume : Measure
-      V)
+    simpa only [SchwartzMap.lineDerivOp_apply_eq_fderiv] using
+      (∂_{v} ψ).memLp 2 htwo (volume : Measure V)
   have hibp := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable
     (hmD.integrable_mul hmψ) (hmF.integrable_mul hmψD) (hmF.integrable_mul hmψ)
     (fun x _ => hF x) (fun _ _ => ψ.differentiableAt)

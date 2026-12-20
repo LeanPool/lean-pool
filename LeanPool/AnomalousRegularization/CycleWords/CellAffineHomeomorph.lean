@@ -9,6 +9,7 @@ module
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import LeanPool.AnomalousDiffusion.Homogenization.Ambient.Basic
 
 /-! Adjacent multiplicative interpolation preserves the linear frequency and polynomial contrast
@@ -240,8 +241,9 @@ theorem cell_rescaled_iteratedFDeriv (F : Vec 2 → Vec 2)
     (z : Vec 2) :
     iteratedFDeriv ℝ j (fun z : Vec 2 => e⁻¹ • (F (y' + e • z) - y)) z =
       (e⁻¹ * e ^ j) • iteratedFDeriv ℝ j F (y' + e • z) := by
+  have hFj : ContDiff ℝ j F := hF.of_le (by exact_mod_cast le_top)
   have hs : ContDiff ℝ j (fun z : Vec 2 => F (y' + e • z)) :=
-    (hF.of_le (by simp)).comp (contDiff_const.add (contDiff_id.const_smul e))
+    hFj.comp (contDiff_const.add (contDiff_id.const_smul e))
   rw [iteratedFDeriv_const_smul_apply' (hs.contDiffAt.sub contDiffAt_const)]
   change e⁻¹ • iteratedFDeriv ℝ j ((fun z : Vec 2 => F (y' + e • z)) -
     (fun _ : Vec 2 => y)) z = _
@@ -249,7 +251,7 @@ theorem cell_rescaled_iteratedFDeriv (F : Vec 2 → Vec 2)
     iteratedFDeriv_const_of_ne (by omega : j ≠ 0)]
   simp only [Pi.zero_apply, sub_zero]
   have hshift : ContDiff ℝ j (fun z : Vec 2 => F (y' + z)) :=
-    (hF.of_le (by simp)).comp ((contDiff_const (c := y')).add contDiff_id)
+    hFj.comp ((contDiff_const (c := y')).add contDiff_id)
   have hc := congrFun (iteratedFDeriv_comp_const_smul e hshift) z
   rw [hc, iteratedFDeriv_comp_add_left, smul_smul]
 

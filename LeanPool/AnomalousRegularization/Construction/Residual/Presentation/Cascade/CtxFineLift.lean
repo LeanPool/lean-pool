@@ -70,7 +70,7 @@ theorem edge_stage (ℓ : ℕ) (hlev : F.G.level = F.m) (hmt : F.m ≤ D.term) :
 theorem frameReconConvAt_of_natural (ℓ : ℕ) (ρs : ℝ) (hρs : 0 ≤ ρs)
     (hlev : F.G.level = F.m) (hmt : F.m ≤ D.term) (hΛ : 1 ≤ D.Λ) (hκ : 0 < D.κ F.m)
     (hlen : F.Mn.lenFactor = 1)
-    (hw : ∀ (p : OddSlot) (s : ℝ), F.G.fam.weight p s = ocCutoff D.α D.q D.Λ F.m p.1 s)
+    (hw : ∀ (p : OddSlot) (s : ℝ), F.G.fam.weight p s = ocCutoff D.α D.q D.Λ F.m p.val s)
     (hπ : ∀ v, 0 < F.G.mass law v) : FrameReconConvAt F law ℓ ρs := by
   have hwin := window_end F
   intro hdesc Xb hXb û wHat Rres qres hval hplain hRm hqi hRb hqb
@@ -161,15 +161,15 @@ theorem continuousOn_succReadout {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η 
     (hu : ∀ c, ContinuousOn (u c) s) (v : CompIn S) :
     ContinuousOn (fun t => succReadout m E η K (fun c => u c t) v) s := by
   classical
-  let f : CompIn S' → ℝ → TorusHk K (hr v.1.root) := fun c t =>
-    if heq : compParent m c.1 = v.1 then
+  let f : CompIn S' → ℝ → TorusHk K (hr v.val.root) := fun c t =>
+    if heq : compParent m c.1 = v.val then
       E ^ (η * (compWord m c.1).length) •
         cast (congrArg (fun r => TorusHk K (hr r))
           ((compParent_root m c.1).symm.trans (congrArg Comp.root heq))) (u c t)
     else 0
   change ContinuousOn (fun t => ∑ c, f c t) s
   refine continuousOn_finsetSum _ fun c _ => ?_
-  by_cases h : compParent m c.1 = v.1
+  by_cases h : compParent m c.1 = v.val
   · simp only [f, h, ↓reduceDIte]
     exact (continuousOn_rootCast ((compParent_root m c.1).symm.trans (congrArg Comp.root h))
       (u c) (hu c)).const_smul (E ^ (η * (compWord m c.1).length) : ℝ)
@@ -186,28 +186,28 @@ theorem frameReconW_continuousOn (F : Frame D hr Dm b j₀) (kc : ℕ)
   have hH : ∀ i j, ContinuousOn (fun t => menuCovPrimitive D F.Mn F.m t i j)
       (Set.Icc F.tp F.tf) := fun i j =>
     (continuous_apply j).comp_continuousOn ((continuous_apply i).comp_continuousOn hcovc)
-  have hAc := covPolyP_adj_continuousOn (E := hr v.1.root)
+  have hAc := covPolyP_adj_continuousOn (E := hr v.val.root)
     (fun t => menuCovPrimitive D F.Mn F.m t) (fun t => covBound (menuCovPrimitive D F.Mn F.m t))
     (fun _ => le_rfl) hH F.p 0 F.Naux (F.Naux - 2 * F.p) hK2
   have hZc := continuousOn_succReadout (S := F.G.comps) F.m (D.eps (F.m - 1)) F.η₀ F.Y hcont v
-  have hcast : ContinuousOn (fun t => torusCast (E := hr v.1.root)
+  have hcast : ContinuousOn (fun t => torusCast (E := hr v.val.root)
       (by omega : F.Naux = F.Naux - 2 * F.p + 2 * F.p)
       (succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun v' => F.Y v' t) v))
       (Set.Icc F.tp F.tf) :=
-    (torusCast (E := hr v.1.root)
+    (torusCast (E := hr v.val.root)
       (by omega : F.Naux = F.Naux - 2 * F.p + 2 * F.p)).continuous.comp_continuousOn hZc
-  have hmain := (truncateTorusHk (E := hr v.1.root) hW).continuous.comp_continuousOn
+  have hmain := (truncateTorusHk (E := hr v.val.root) hW).continuous.comp_continuousOn
     (hAc.clm_apply hcast)
   refine hmain.congr fun t ht => ?_
   have hPZ := (F.lift.2.1 v t ht).1
   have hadj : IsCovImage (AVRegularity.covPolyP (menuCovPrimitive D F.Mn F.m t) F.p)
       (succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun v' => F.Y v' t) v)
-      ((TorusAdj.covPolyP (E := hr v.1.root) (menuCovPrimitive D F.Mn F.m t)
+      ((TorusAdj.covPolyP (E := hr v.val.root) (menuCovPrimitive D F.Mn F.m t)
         le_rfl F.p 0 F.Naux).adj (F.Naux - 2 * F.p) hK2
         (torusCast (by omega : F.Naux = F.Naux - 2 * F.p + 2 * F.p)
           (succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun v' => F.Y v' t) v))) := by
     intro φ hφ hp
-    have hid := (TorusAdj.covPolyP (E := hr v.1.root) (menuCovPrimitive D F.Mn F.m t)
+    have hid := (TorusAdj.covPolyP (E := hr v.val.root) (menuCovPrimitive D F.Mn F.m t)
       le_rfl F.p 0 F.Naux).ident (F.Naux - 2 * F.p) hK2
       (torusCast (by omega : F.Naux = F.Naux - 2 * F.p + 2 * F.p)
         (succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun v' => F.Y v' t) v)) φ

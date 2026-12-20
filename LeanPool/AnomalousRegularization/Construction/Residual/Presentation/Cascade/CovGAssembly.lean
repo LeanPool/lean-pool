@@ -295,7 +295,7 @@ theorem macroReg (h : FrameFacts F) (kc : ℕ)
 
 /-- The native glued mean flux realization and its uniform bounds at the specified order. -/
 def GluedMeanAt (r : ℕ) : Prop :=
-  ∀ a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root,
+  ∀ a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root,
     (∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) → (∀ t, IsZ2Periodic (a t)) →
     ∀ t ∈ Set.Icc F.tp (F.tp + fTobs F), ∀ (y : Vec 2) (v : CompIn F.G.comps),
       gluedMean (ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F))
@@ -315,10 +315,10 @@ theorem macroDiv (h : FrameFacts F) (kc : ℕ)
     (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p)
     (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.1.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
     (hlet : FrameReconLettersBody F law kc aC B₀C lamC AD CE Aedge Cstar Θc)
     (hG : ∀ r ∈ Finset.range (F.depth + 1), GluedMeanAt F r) :
@@ -364,7 +364,7 @@ theorem macroDiv (h : FrameFacts F) (kc : ℕ)
       h.base h.profile h.band h.order (nativeLift F h) h.smooth h.xfloor h.zfloor F.aRep a' s x0
         hP1 hP2 hJ' v
     exact sameJet_clm (ContinuousLinearMap.proj j :
-      (Fin 2 → hr v.1.root) →L[ℝ] hr v.1.root) T.1 T.2.1 T.2.2
+      (Fin 2 → hr v.val.root) →L[ℝ] hr v.val.root) T.1 T.2.1 T.2.2
   -- the divergence of the classical letters' flux depends on the jets only
   have hADs : ∀ d, ContDiff ℝ 1 (AD d s) := fun d =>
     (hset.AD_smooth d s hs).of_le (by exact_mod_cast hN)
@@ -386,12 +386,12 @@ theorem macroDiv (h : FrameFacts F) (kc : ℕ)
   -- the smooth case, grade by grade
   let nsr : ℕ → Finset ℕ := fun r => if r = 0 then Finset.Icc 2 (F.N + 1) else
     Finset.Icc 2 (F.N + Dm)
-  let Gr : ℕ → Vec 2 → Fin 2 → hr v.1.root := fun r y =>
+  let Gr : ℕ → Vec 2 → Fin 2 → hr v.val.root := fun r y =>
     menuGluedMeanFlux F.Mn F.G F.m {r} (nsr r) F.CcT a' s y v
-  let CG : ℕ → Vec 2 → Fin 2 → hr v.1.root := fun r y k =>
+  let CG : ℕ → Vec 2 → Fin 2 → hr v.val.root := fun r y k =>
     classicalGradeFlux (F.N + Dm) r AD CE (ocRefFlux D.α D.q D.Λ D.ζ F.m (D.κ F.m))
       a' v s y k
-  let Q : Vec 2 → Fin 2 → hr v.1.root := fun y j =>
+  let Q : Vec 2 → Fin 2 → hr v.val.root := fun y j =>
     -(D.κ (F.m - 1)) • gradE (fun y' => a' s y' v) y j
   have e1 : (fun y k => menuMacroFlux F.Mn F.G F.m F.N F.depth F.CcT a' v s y k)
       = fun y k => Q y k + ∑ r ∈ Finset.range (F.depth + 1), Gr r y k := by
@@ -807,8 +807,8 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
 /-- The full-lift clauses are monotone in their constant (for `A_in ≥ 0`). -/
 theorem billCtx_fullLiftClauses_mono {law : BirthLaw} {G Gr : GenStage D hr Dm b j₀}
     {m p Naux N depth sX sZ k : ℕ} {hk : k + N + 2 * p ≤ Naux} {η₀ c₀ cr tp tf Ck Ck' Ain : ℝ}
-    {Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root)}
-    {Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root)}
+    {Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root)}
+    {Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root)}
     (hC : Ck ≤ Ck') (hAin : 0 ≤ Ain)
     (h : FullLiftClauses law G Gr m p Naux N depth sX sZ k hk η₀ c₀ cr tp tf Ck Ain Y Yw) :
     FullLiftClauses law G Gr m p Naux N depth sX sZ k hk η₀ c₀ cr tp tf Ck' Ain Y Yw := by
@@ -1044,7 +1044,7 @@ def CovGTerm (F : Frame D hr Dm b j₀) (i : Fin 3) :=
 /-- A realized term bound, at the exact output order and the bill radius. -/
 def CovGTermAt (i : Fin 3) (F : Frame D hr Dm b j₀) (law : BirthLaw)
     (cr : ℝ) (kc : ℕ) (Y : ℝ) : Prop :=
-  HasFluxBound (h := fun v : CompIn F.G.comps => hr v.1.root) (kc + 4 * F.p)
+  HasFluxBound (h := fun v : CompIn F.G.comps => hr v.val.root) (kc + 4 * F.p)
     (Set.Icc F.tp F.tf) (D.κ (F.m - 1)) (rhoEnh D cr F.m) (F.G.mass law)
     (fun v t y => toFluxL (CovGTerm F i v t y)) Y
 

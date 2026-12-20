@@ -54,7 +54,7 @@ private theorem root_cast_value_ae {r r' k : ℕ} (heq : r = r')
 /-- A realized selected row is the zero Sobolev carrier off its selected layer. -/
 theorem realized_row_zero (F : Frame D hr Dm bw j₀) (grade : Bool) (OF : F.RowFlux)
     (hOF : F.RealizesRows grade OF) (t : ℝ) (ht : t ∈ Set.Icc F.tp F.tf)
-    (v : CompIn F.G'.comps) (hv : ¬F.select grade v.1) : OF v t = 0 := by
+    (v : CompIn F.G'.comps) (hv : ¬F.select grade v.val) : OF v t = 0 := by
   apply KernelEnergy.torusCarrier_eq_of_value_ae
   have he : (OF v t).toFunction.jet (valueIndex2 F.k) =ᵐ[volume.restrict unitCube]
       (fun _ => 0) := by simpa only [hv, ite_false] using hOF v t ht
@@ -131,7 +131,7 @@ theorem cascade_births_pairwise {D : OCData} {hr : ℕ → Type}
     [∀ r, NormedAddCommGroup (hr r)] [∀ r, NormedSpace ℝ (hr r)]
     {Dm : ℕ} {bw : ℝ} {j₀ : ℕ} {P : ProvParams} {Mn : SuccMenu}
     {seed G : GenStage D hr Dm bw j₀}
-    (hseed : ∀ v : CompIn seed.comps, v.1.births = [])
+    (hseed : ∀ v : CompIn seed.comps, v.val.births = [])
     (hc : IsCascadeStage D P Mn seed G) :
     ∀ c ∈ G.comps, c.births.Pairwise (fun e f => e.scale < f.scale) := by
   induction hc with
@@ -151,7 +151,7 @@ theorem extended_births_pairwise {D : OCData} {hr : ℕ → Type}
     [∀ r, NormedAddCommGroup (hr r)] [∀ r, NormedSpace ℝ (hr r)]
     {Dm : ℕ} {bw : ℝ} {j₀ : ℕ} {P : ProvParams} {Mn : SuccMenu}
     {seed G G' : GenStage D hr Dm bw j₀}
-    (hseed : ∀ v : CompIn seed.comps, v.1.births = [])
+    (hseed : ∀ v : CompIn seed.comps, v.val.births = [])
     (hc : IsCascadeStage D P Mn seed G) (ha : IsActualSuccessor D P Mn G G') :
     ∀ c ∈ G'.comps, c.births.Pairwise (fun e f => e.scale < f.scale) := by
   intro c hc'

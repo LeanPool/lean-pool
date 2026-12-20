@@ -997,7 +997,7 @@ def preparationNativePlainKernelFrame (F : Request hr D Dm bw j₀)
     (k : InvConsts) (Mnat : ℕ) (tA S θ : ℝ)
     (hinv : IsStageInvariant F.law F.P F.seedK F.freshK F.φ₀ F.hφ₀ Mnat k tA F.tf S θ F.G)
     {a b : ℝ}
-    (Q : KernelEnergy.TorusKernelOperator (h := fun v : CompIn F.G.comps => hr v.1.root)
+    (Q : KernelEnergy.TorusKernelOperator (h := fun v : CompIn F.G.comps => hr v.val.root)
       (Γ := F.G.fam.Γ) (G := fun _ u _ => hr u.1.root)
       a b (rhoStar D F.c₀ F.G.level) (D.κ F.G.level) 0 Dm)
     (hkernel : Q.S = F.G.sysS F.P F.seedK F.freshK F.φ₀ F.hφ₀)

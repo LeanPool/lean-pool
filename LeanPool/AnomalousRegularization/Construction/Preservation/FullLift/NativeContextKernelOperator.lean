@@ -29,19 +29,19 @@ theorem native_physical_kernel_price_of_raw_prices
     (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level) (hb : 0 < bw)
     (hε : 0 < D.eps (G.level - 1)) (hν : 0 < D.kap G.level) (a b : ℝ)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-    (hm : 0 ≤ compReserve k v.1) (hm2 : compReserve k v.1 ≤ 2)
+    (hm : 0 ≤ compReserve k v.val) (hm2 : compReserve k v.val ≤ 2)
     (n d : ℕ) (ρ r P : ℝ) (hρ : 0 < ρ) (hrpos : 0 < r) (hP : 0 ≤ P)
     (hraw : ∀ t ∈ Set.Icc a b, ∀ p : OddSlot, t ∈ (G.fam.piece p).output →
       ∀ j, j ≤ n → ∀ y,
       (ρ ^ j * ‖iteratedFDeriv ℝ j (fun x => nativeArrayAssembly (d - 1)
         (G.fam.identity v u γ).map
         (fun a A => transportedCoeff
-          (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) t)
+          (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) t)
           (G.fam.identity v u γ).maxOrder
           (fun d' I => G.fam.dimFlux (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1))
             p (G.actual p) v u γ d' I t
-            (D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) x t)
-            ((D.eps G.level)⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) x t))
+            (D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) x t)
+            ((D.eps G.level)⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) x t))
           (d - 1) A x a)) y‖) / (D.kap G.level * r ^ (d - 2)) ≤ P) :
     (coefficientSeminorm ρ n a b (G.physCoeff v u γ d)).toReal /
       (D.kap G.level * r ^ (d - 2)) ≤
@@ -51,12 +51,12 @@ theorem native_physical_kernel_price_of_raw_prices
   let g := fun (t : ℝ) (p : OddSlot) (y : Vec 2) => nativeArrayAssembly (d - 1)
     (G.fam.identity v u γ).map
     (fun a A => transportedCoeff
-      (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) t)
+      (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) t)
       (G.fam.identity v u γ).maxOrder
       (fun d' I => G.fam.dimFlux (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1))
         p (G.actual p) v u γ d' I t
-        (D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) y t)
-        ((D.eps G.level)⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) y t))
+        (D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) y t)
+        ((D.eps G.level)⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) y t))
       (d - 1) A y a)
   have hs := native_physCoeff_seminorm_le_of_piece_jets hG hpar hnat hi hj hb hε a b v u γ
     hm hm2 n d ρ hρ (fun _ => P * den) (fun _ => mul_nonneg hP hden.le) g

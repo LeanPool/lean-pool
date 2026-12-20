@@ -387,9 +387,9 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 order `k = kc + 2p`, and the retained data `Y₀, Y_w` and edge inputs `yom` of the frontier
 statements. -/
 def FrontierFrame (F : Frame D hr Dm b j₀) (law : BirthLaw) (kc : ℕ) (cr θ₁ θ₂ : ℝ)
-    (Y0 : ∀ v : CompIn (F.G'.retained F.m F.H F.J).comps, TorusHk (kc + 2 * F.p) (hr v.1.root))
+    (Y0 : ∀ v : CompIn (F.G'.retained F.m F.H F.J).comps, TorusHk (kc + 2 * F.p) (hr v.val.root))
     (Yw : ∀ v : CompIn (F.G'.retained F.m F.H F.J).comps, ℝ →
-      TorusHk (kc + 2 * F.p + 1) (hr v.1.root))
+      TorusHk (kc + 2 * F.p + 1) (hr v.val.root))
     (yom : ∀ v u (_ : F.G'.fam.Γ v u), ℝ → TorusHk (kc + 2 * F.p + Dm - 1) (hr u.1.root)) :
     Preservation.Frontier.Frame D hr Dm b j₀ :=
   { G := F.G, G' := F.G', law := law, m := F.m, H := F.H, J := F.J, k := kc + 2 * F.p,
@@ -408,7 +408,7 @@ def FrontierAt (FF : Preservation.Frontier.Frame D hr Dm b j₀) (grade : Bool) 
 /-- **The classical representative of the retained solution, indexed by the retained stage**
 `F.G'.retained m H J` (the frame carries it indexed by `F.Gr`, which is that stage). -/
 def AYret (F : Frame D hr Dm b j₀) (hGr : F.Gr = F.G'.retained F.m F.H F.J) :
-    ℝ → Vec 2 → ∀ v : CompIn (F.G'.retained F.m F.H F.J).comps, hr v.1.root :=
+    ℝ → Vec 2 → ∀ v : CompIn (F.G'.retained F.m F.H F.J).comps, hr v.val.root :=
   fun t x u => F.aY t x ⟨u.1, by rw [hGr]; exact u.2⟩
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
@@ -416,7 +416,7 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 /-- The readout of the omitted flux does not see the name of the retained stage. -/
 theorem readout_transport (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G G' Gr Gr' : GenStage D hr Dm b j₀) (m H J : ℕ) (E η₀ : ℝ) (h : Gr = Gr')
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
     (y : Vec 2) :
     frontierReadout P seedK freshK φ₀ G G' Gr m H J E η₀ aY v t y =
       frontierReadout P seedK freshK φ₀ G G' Gr' m H J E η₀

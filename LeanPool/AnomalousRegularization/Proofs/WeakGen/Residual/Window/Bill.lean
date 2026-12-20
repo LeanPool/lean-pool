@@ -93,20 +93,22 @@ def extendData (hD : D₁ ≤ D₂) (Q : LiftOperatorData ι h D₁) : LiftOpera
   ⟨Q.η, Q.G, Q.v, extendEdges hD Q.edge⟩
 
 theorem extendEdges_eq_nil (hD : D₁ ≤ D₂) (edge : ConstituentEdges D₁ h) (v u : ι)
-    (d : Finset.Icc 2 D₂) (hd : D₁ < d.1) : extendEdges hD edge v u d = [] := by
+    (d : Finset.Icc 2 D₂) (hd : D₁ < d.val) : extendEdges hD edge v u d = [] := by
   simp [extendEdges, not_le.2 hd]
 
 theorem extendEdges_of_le (hD : D₁ ≤ D₂) (edge : ConstituentEdges D₁ h) (v u : ι)
-    (d : Finset.Icc 2 D₂) (hd : d.1 ≤ D₁) :
-    extendEdges hD edge v u d = edge v u ⟨d.1, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1, hd⟩⟩ :=
+    (d : Finset.Icc 2 D₂) (hd : d.val ≤ D₁) :
+    extendEdges hD edge v u d = edge v u ⟨d.val,
+      Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1, hd⟩⟩ :=
       by
   simp [extendEdges, hd]
 
 theorem mem_extendEdges {hD : D₁ ≤ D₂} {edge : ConstituentEdges D₁ h} {v u : ι}
-    {d : Finset.Icc 2 D₂} {γ : Constituent d.1 (h u) (h v)}
+    {d : Finset.Icc 2 D₂} {γ : Constituent d.val (h u) (h v)}
     (hγ : γ ∈ extendEdges hD edge v u d) :
-    ∃ hd : d.1 ≤ D₁, γ ∈ edge v u ⟨d.1, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1, hd⟩⟩ := by
-  by_cases hd : d.1 ≤ D₁
+    ∃ hd : d.val ≤ D₁, γ ∈ edge v u ⟨d.val, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1,
+      hd⟩⟩ := by
+  by_cases hd : d.val ≤ D₁
   · refine ⟨hd, ?_⟩
     rwa [extendEdges_of_le hD edge v u d hd] at hγ
   · rw [extendEdges_eq_nil hD edge v u d (not_le.1 hd)] at hγ
@@ -121,18 +123,18 @@ theorem sum_extendEdges (hD : D₁ ≤ D₂) (edge : ConstituentEdges D₁ h) (v
         ENNReal.ofReal ‖γ.map‖ * ∑ α, jetSup I r q (γ.coeff α)).sum := by
   symm
   refine Fintype.sum_of_injective
-    (fun d : Finset.Icc 2 D₁ => (⟨d.1, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1,
-      (Finset.mem_Icc.1 d.2).2.trans hD⟩⟩ : Finset.Icc 2 D₂)) ?_ _ _ ?_ ?_
+    (fun d : Finset.Icc 2 D₁ => (⟨d.val, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1,
+      (Finset.mem_Icc.1 d.property).2.trans hD⟩⟩ : Finset.Icc 2 D₂)) ?_ _ _ ?_ ?_
   · intro a b hab
     exact Subtype.ext (by simpa using congrArg Subtype.val hab)
   · intro d hd
-    have : D₁ < d.1 := by
+    have : D₁ < d.val := by
       by_contra hle
-      exact hd ⟨⟨d.1, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1, not_lt.1 hle⟩⟩, rfl⟩
+      exact hd ⟨⟨d.val, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1, not_lt.1 hle⟩⟩, rfl⟩
     rw [extendEdges_eq_nil hD edge v u d this]
     simp
   · intro d
-    rw [extendEdges_of_le hD edge v u _ (Finset.mem_Icc.1 d.2).2]
+    rw [extendEdges_of_le hD edge v u _ (Finset.mem_Icc.1 d.property).2]
 
 variable [Fintype ι] {Q : LiftOperatorData ι h D₁} {π : ι → ℝ} {t₀ t₁ e ν B ρ E ℓ dstar εc lam : ℝ}
     {par : Fin 2} {V : ℝ → ℝ → ℝ} {H N K k L K' k' L' qs qf qs' qf' : ℕ}
@@ -165,19 +167,20 @@ theorem isLiftSetting_changeCap (hD : D₁ ≤ D₂)
   · intro p
     obtain ⟨k, hk⟩ := hS.depth p
     refine ⟨k, fun d => ?_⟩
-    by_cases hd : d.1 ≤ D₁
+    by_cases hd : d.val ≤ D₁
     · exact (extendEdges_of_le hD Q.edge _ _ d hd).trans (hk _)
     · exact extendEdges_eq_nil hD Q.edge _ _ d (not_le.1 hd)
   · intro v u d γ hγ α
     obtain ⟨hd, hγ'⟩ := mem_extendEdges (hD := hD) hγ
-    exact hS.transverse v u ⟨d.1, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1, hd⟩⟩ γ hγ' α
+    exact hS.transverse v u ⟨d.val, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1, hd⟩⟩ γ hγ' α
   · intro v u d γ hγ α X z
     obtain ⟨hd, hγ'⟩ := mem_extendEdges (hD := hD) hγ
-    exact hS.coeff_meas v u ⟨d.1, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1, hd⟩⟩ γ hγ' α X z
+    exact hS.coeff_meas v u ⟨d.val, Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1,
+      hd⟩⟩ γ hγ' α X z
   · intro v u d γ hγ α t ht
     obtain ⟨hd, hγ'⟩ := mem_extendEdges (hD := hD) hγ
-    exact CycleComparison.Reconstruction.isBoxSmooth_mono (hS.coeff_smooth v u ⟨d.1,
-      Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.2).1, hd⟩⟩ γ hγ' α t ht) h1 h2
+    exact CycleComparison.Reconstruction.isBoxSmooth_mono (hS.coeff_smooth v u ⟨d.val,
+      Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 d.property).1, hd⟩⟩ γ hγ' α t ht) h1 h2
   · refine ⟨hS.envelope.nonneg, hS.envelope.row_sum, hS.envelope.col_sum, ?_⟩
     intro v u r hr q hq
     change ENNReal.ofReal (Real.sqrt (π u / π v)) * ∑ d : Finset.Icc 2 D₂,
@@ -250,9 +253,9 @@ Galerkin coefficients and the flux bound of the physical lift. -/
 theorem coarseFlux_version [DecidableEq ι] {t₀ t₁ B : ℝ} {b : ℝ → Vec 2 → Vec 2}
     {D H k N : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {f : ∀ v, TorusHk N (h v)}
     {W : ∀ v, ℝ → TorusHk (k + 1 + D) (h v)}
@@ -271,7 +274,7 @@ theorem coarseFlux_version [DecidableEq ι] {t₀ t₁ B : ℝ} {b : ℝ → Vec
   obtain ⟨Fc', hae, hsm⟩ := exists_fluxVersion fun v => (hF.1 v).aestronglyMeasurable
   exact ⟨Fc', isCoarseDefect_congr_ae hcd hae,
     fun n r' => measurable_coarseModeCoeff_comp hsm
-      (continuous_subtype_val.comp continuous_projIcc).measurable n r',
+      (continuous_subtypeVal.comp continuous_projIcc).measurable n r',
     fun v => (hsm v).aestronglyMeasurable,
     fluxBound_le_of_ae hae (fluxMassLe_lintegral hν hπ hF)⟩
 
@@ -392,7 +395,7 @@ theorem weakWindowSlots_ge (c : WeakPassageInstance plan R) (i k₀ : ℕ)
 theorem weakWindowSlots_le (c : WeakPassageInstance plan R) (i k₀ : ℕ)
     (v : CompIn (c.stage i).comps) :
     weakWindowSlots c i k₀ v ≤ k₀ + A.Jw * A.Rw * (A.Jw * A.Nw - 1) :=
-  Nat.add_le_add_left (weak_comparison_reserve_le R v.1) _
+  Nat.add_le_add_left (weak_comparison_reserve_le R v.val) _
 
 /-- **The slots descend along the family of the window.** -/
 theorem weakWindowFamily_isDescending (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
@@ -418,10 +421,10 @@ theorem weakWindow_physCoeff_nonadmissible (c : WeakPassageInstance plan R) (i :
   apply hna
   have h := weak_comparison_edge_admissible c i hi hit v u γ n (Finset.mem_Icc.1 hn).1
     (Finset.mem_Icc.1 hn).2
-  have h2 : weakComparisonReserve R v.1 + n ≤ weakComparisonReserve R u.1 + 2 :=
+  have h2 : weakComparisonReserve R v.val + n ≤ weakComparisonReserve R u.val + 2 :=
     (Finset.mem_filter.1 h).2
   refine Finset.mem_filter.2 ⟨hn, ?_⟩
-  change k₀ + weakComparisonReserve R v.1 + n ≤ k₀ + weakComparisonReserve R u.1 + 2
+  change k₀ + weakComparisonReserve R v.val + n ≤ k₀ + weakComparisonReserve R u.val + 2
   omega
 
 /-- **The edge coefficient of the window's family is the stage's**, at the diffusivity `κ_M` and
@@ -431,7 +434,7 @@ theorem weakWindow_edgeCoefficient (c : WeakPassageInstance plan R) (i : ℕ) (h
     (d : admissibleOrders K (1 + A.Jw * A.Nw) v u) (s : ℝ) (x : Vec 2) :
     edgeCoefficient (weakWindowFamily c i hi hit) (c.D.κ c.M) (ocEpsilon c.D.q c.D.Λ i)
         (ocEpsilon c.D.q c.D.Λ (i - 1)) (fun _ => ()) K v u d s x =
-      ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.1 s x := by
+      ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.val s x := by
   have hlev : (c.stage i).level = i :=
     weakConstruction_level c.P _ c.M A.Jw 0 _ c.stage c.construction i hi.le hit
   have hkap : c.D.kap i = c.D.κ c.M := by
@@ -510,11 +513,11 @@ theorem weakStage_isNatural_of_le (c : WeakPassageInstance plan R) (i : ℕ) (hi
 /-- **The weights of a passage stage are the cutoffs of its level.** -/
 theorem weakStage_weight (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M ≤ i)
     (hit : i ≤ c.M + A.Jw) (p : OddSlot) (s : ℝ) :
-    (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.1 s := by
+    (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.val s := by
   have hlev : (c.stage i).level = i :=
     EntryWeakProofs.weakConstruction_level c.P _ c.M A.Jw 0 _ c.stage c.construction i hi hit
   exact ((weakStage_isNatural_of_le c i hi hit).2.1 p s).trans
-    (congrArg (fun m => ocCutoff c.D.α c.D.q c.D.Λ m p.1 s) hlev)
+    (congrArg (fun m => ocCutoff c.D.α c.D.q c.D.Λ m p.val s) hlev)
 
 end AVRegularity.Providers.WeakGen.Window
 end
@@ -547,7 +550,7 @@ theorem weakStage_edgeCoefficient (c : WeakPassageInstance plan R) (i : ℕ) (hi
     (d : admissibleOrders K c.Dm v u) (s : ℝ) (x : Vec 2) :
     edgeCoefficient (c.stage i).actualFamily (c.D.κ c.M) (c.D.eps i) (c.D.eps (i - 1))
         (fun _ => ()) K v u d s x =
-      ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.1 s x := by
+      ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.val s x := by
   have hlev : (c.stage i).level = i :=
     weakConstruction_level c.P _ c.M A.Jw 0 _ c.stage c.construction i hi.le hit
   have hkap : c.D.kap i = c.D.κ c.M := by
@@ -562,10 +565,10 @@ theorem weakStage_edgeCoefficient (c : WeakPassageInstance plan R) (i : ℕ) (hi
 def weakWindowOrderUp (c : WeakPassageInstance plan R) (i : ℕ)
     (K : CompIn (c.stage i).comps → ℕ) (v u : CompIn (c.stage i).comps)
     (d : admissibleOrders K (1 + A.Jw * A.Nw) v u) : admissibleOrders K c.Dm v u :=
-  ⟨d.1, Finset.mem_filter.2 ⟨Finset.mem_Icc.2
-    ⟨(Finset.mem_Icc.1 (Finset.mem_filter.1 d.2).1).1,
-      (Finset.mem_Icc.1 (Finset.mem_filter.1 d.2).1).2.trans c.order_ge⟩,
-    (Finset.mem_filter.1 d.2).2⟩⟩
+  ⟨d.val, Finset.mem_filter.2 ⟨Finset.mem_Icc.2
+    ⟨(Finset.mem_Icc.1 (Finset.mem_filter.1 d.property).1).1,
+      (Finset.mem_Icc.1 (Finset.mem_filter.1 d.property).1).2.trans c.order_ge⟩,
+    (Finset.mem_filter.1 d.property).2⟩⟩
 
 /-- The window's coefficient is the stage's coefficient at the same order. -/
 theorem weakWindow_edgeCoefficient_eq_stage (c : WeakPassageInstance plan R) (i : ℕ)
@@ -649,7 +652,7 @@ theorem weakWindow_gluedLift_eq (c : WeakPassageInstance plan R) (i : ℕ) (hi :
     (g : ℝ → CompIn (c.stage i).comps → Vec 2 → ℝ) {tp tf t : ℝ} (x : Vec 2)
     (hΛ : 1 ≤ c.D.Λ) (hκ : 0 < c.D.κ c.M)
     (hw : ∀ (p : OddSlot) (s : ℝ),
-      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.1 s)
+      (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.val s)
     (ht : t ∈ Set.Icc tp tf) (v : CompIn (c.stage i).comps) :
     gluedLift (ocObsPulses c.D.α c.D.q c.D.Λ i tp tf)
         (fun k => (weakWindowFamily c i hi hit).weight (oddSlotOf k))
@@ -798,9 +801,9 @@ abbrev WeakWindow (h : WeakComparisonInput r i) (k₀ : ℕ)
     (CGl Cw : ℕ → ℝ) (Ca : ℝ) (bM : CompIn (c.stage i).comps → CompIn (c.stage i).comps → ℝ)
     (Sb : ℝ) (aC B₀C lamC : ℝ) (pc Jc kc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (A.Nw + weakDw A), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn (c.stage i).comps) (d : Finset.Icc 2 (A.Nw + weakDw A)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
     (Aedge : Matrix (CompIn (c.stage i).comps) (CompIn (c.stage i).comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn (c.stage i).comps,

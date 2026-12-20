@@ -36,7 +36,7 @@ theorem kernel_schur_of_identity_prices {ι : Type*} [Fintype ι]
     (r : ∀ i j, Γ i j → ℝ)
     (C : ∀ i j (γ : Γ i j), h j →L[ℝ] G i j γ)
     (B : ∀ i j (γ : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j γ)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j γ)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (p : ∀ i j, Γ i j → ℝ) (A S : ℝ)
     (hν : 0 < ν) (hr : ∀ i j γ, 0 < r i j γ)
@@ -44,8 +44,8 @@ theorem kernel_schur_of_identity_prices {ι : Type*} [Fintype ι]
     (hA : 0 ≤ A)
     (hprice : ∀ i j γ,
       (∑ d : ↥(Finset.Icc 2 D),
-        (coefficientSeminorm ρ k a b (B i j γ d)).toReal * c (d.1 - 2) /
-          (ν * r i j γ ^ (d.1 - 2))) ≤ A * p i j γ)
+        (coefficientSeminorm ρ k a b (B i j γ d)).toReal * c (d.val - 2) /
+          (ν * r i j γ ^ (d.val - 2))) ≤ A * p i j γ)
     (hbudget : SchurBound S (fun i j => Real.sqrt (π j / π i) * ∑ γ, p i j γ)) :
     SchurBound (A * S) (kernelSchurMatrix ν ρ π k D a b c r C B) := by
   classical
@@ -58,8 +58,8 @@ theorem kernel_schur_of_identity_prices {ι : Type*} [Fintype ι]
         apply Finset.sum_le_sum
         intro γ _
         have hn : 0 ≤ ∑ d : ↥(Finset.Icc 2 D),
-            (coefficientSeminorm ρ k a b (B i j γ d)).toReal * c (d.1 - 2) /
-              (ν * r i j γ ^ (d.1 - 2)) := by
+            (coefficientSeminorm ρ k a b (B i j γ d)).toReal * c (d.val - 2) /
+              (ν * r i j γ ^ (d.val - 2)) := by
           apply Finset.sum_nonneg
           intro d _
           exact div_nonneg (mul_nonneg ENNReal.toReal_nonneg
@@ -333,8 +333,8 @@ theorem successor_kernel_prices (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 
   have hidentityPrice (v u : CompIn Gr.comps) (γ : Gr.fam.Γ v u) :
       (∑ d : ↥(Finset.Icc 2 Dm),
         (coefficientSeminorm (rhoStar D kI.c₀ Gr.level) kk
-          (tA + 3 * ocTau α q Λ m) tf (Gr.physCoeff v u γ d.1)).toReal * kI.cker (d.1 - 2) /
-          (D.kap Gr.level * (Gr.kernelOf P seedK freshK v u γ).width ^ (d.1 - 2))) ≤
+          (tA + 3 * ocTau α q Λ m) tf (Gr.physCoeff v u γ d.val)).toReal * kI.cker (d.val - 2) /
+          (D.kap Gr.level * (Gr.kernelOf P seedK freshK v u γ).width ^ (d.val - 2))) ≤
         C * (‖(Gr.fam.identity v u γ).map‖ * (Gr.fam.identity v u γ).record.size *
           constituentPrice (Gr.fam.identity v u γ).record) := by
     rw [(hker v u γ).1]
@@ -354,7 +354,7 @@ theorem successor_kernel_prices (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 
     (fun v => Gr.mass law v / w v ^ 2) kk Dm (tA + 3 * ocTau α q Λ m) tf kI.cker
     (fun v u γ => (Gr.kernelOf P seedK freshK v u γ).width)
     (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-    (fun v u γ d => Gr.physCoeff v u γ d.1)
+    (fun v u γ d => Gr.physCoeff v u γ d.val)
     (fun v u γ => ‖(Gr.fam.identity v u γ).map‖ * (Gr.fam.identity v u γ).record.size *
       constituentPrice (Gr.fam.identity v u γ).record) C S hν
     (fun v u γ => by rw [(hker v u γ).1]; exact (Gr.fam.identity v u γ).record.width_pos)

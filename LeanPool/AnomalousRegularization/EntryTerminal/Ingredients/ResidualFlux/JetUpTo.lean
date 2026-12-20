@@ -831,10 +831,10 @@ theorem readout_root_fiber_card_le {m : ℕ} {A : Finset WordLetter} {J : ℕ} {
 /-- **The parent of a component of the extended set over roots is a root of the set.** -/
 theorem readout_root_parent_mem {m : ℕ} {A : Finset WordLetter} {J : ℕ} {S S' : Finset Comp}
     (hroot : ∀ v ∈ S, v.births = []) (hsub : S' ⊆ succExtComps m A J S) (c : CompIn S') :
-    compParent m c.1 ∈ S := by
-  rcases Finset.mem_union.mp (hsub c.2) with hc | hc
-  · have hb := hroot c.1 hc
-    have he : compParent m c.1 = c.1 := by simp [compParent, hb]
+    compParent m c.val ∈ S := by
+  rcases Finset.mem_union.mp (hsub c.property) with hc | hc
+  · have hb := hroot c.val hc
+    have he : compParent m c.val = c.val := by simp [compParent, hb]
     rw [he]
     exact hc
   · obtain ⟨⟨u, t⟩, hut, he⟩ := Finset.mem_image.mp hc

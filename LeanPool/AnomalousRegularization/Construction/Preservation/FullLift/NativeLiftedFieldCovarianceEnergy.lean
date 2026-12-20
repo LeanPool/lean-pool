@@ -45,7 +45,7 @@ theorem nativeStageLiftFamily_glued_gradient_factorial_spatial_energy_le
     (r : ℕ) (hrP : r + 1 ≤ P₀) (hrQ : r + 1 ≤ max k (L + 2))
     (kset : Finset ℤ) (hodd : ∀ j ∈ kset, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc τ : ℝ) (hc : c ≠ 0) (hεc : 0 ≤ εc) (hεc1 : εc ≤ 1)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a τ))
     (chart label : ℤ → ℝ → Vec 2 → Vec 2)
     {C : ℝ} (hC : 1 ≤ C)
@@ -531,12 +531,12 @@ theorem uniform_native_slot_lifts {α s q : ℝ}
   have ⟨hnat, _, _, _, hpar, hcert, _, _⟩ := hG
   have ⟨hρ, hcell, hlam⟩ := hscale D hDα hDq hDΛ hDζ hband G.level (by omega) (by omega)
   let ρ := liftLength D G.level
-  let a := D.slotStart G.level slot.1 / D.cellScaleSq G.level
-  let b := (((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
-  let Q := familyLiftData D G.level slot.1 (nativeChain G.level slot.1) ρ
+  let a := D.slotStart G.level slot.val / D.cellScaleSq G.level
+  let b := (((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+  let Q := familyLiftData D G.level slot.val (nativeChain G.level slot.val) ρ
     (G.fam.fiber slot (G.actual slot))
   have hA := hanalytic (CompIn G.comps) (fun v => hr v.1.root) Dm D
-    hDα hDq hDΛ hDζ hseq hband G.level (by omega) hmM slot.1 slot.2 ρ hρ.le
+    hDα hDq hDΛ hDζ hseq hband G.level (by omega) hmM slot.val slot.property ρ hρ.le
     (G.fam.fiber slot (G.actual slot))
   let Ksrc := Dm
   have hKD : Ksrc ≤ Dm := le_rfl
@@ -635,12 +635,12 @@ theorem uniform_native_weighted_slot_lifts {α s q : ℝ}
   have ⟨hnat, _, _, _, hpar, hcert, _, _⟩ := hG
   have ⟨hρ, hcell, hlam⟩ := hscale D hDα hDq hDΛ hDζ hband G.level (by omega) (by omega)
   let ρ := liftLength D G.level
-  let a := D.slotStart G.level slot.1 / D.cellScaleSq G.level
-  let b := (((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
-  let Q := familyLiftData D G.level slot.1 (nativeChain G.level slot.1) ρ
+  let a := D.slotStart G.level slot.val / D.cellScaleSq G.level
+  let b := (((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+  let Q := familyLiftData D G.level slot.val (nativeChain G.level slot.val) ρ
     (G.fam.fiber slot (G.actual slot))
   have hA := hanalytic (CompIn G.comps) (fun v => hr v.1.root) Dm D
-    hDα hDq hDΛ hDζ hseq hband G.level (by omega) hmM slot.1 slot.2 ρ hρ.le
+    hDα hDq hDΛ hDζ hseq hband G.level (by omega) hmM slot.val slot.property ρ hρ.le
     (G.fam.fiber slot (G.actual slot))
   let Ksrc := Dm
   have hKD : Ksrc ≤ Dm := le_rfl

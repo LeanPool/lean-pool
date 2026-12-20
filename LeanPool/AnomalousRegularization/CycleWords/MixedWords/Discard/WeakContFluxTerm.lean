@@ -341,7 +341,7 @@ theorem quietMode_scalar_bound {I : Type*} [Fintype I] (st : I → ℕ) {Mst : �
   set sw : ℝ := ∑ i', (u ^ S)⁻¹ * ‖c i' t₁‖ ^ 2 with hswdef
   have hsw0 : 0 ≤ sw := Finset.sum_nonneg fun _ _ => by positivity
   have hE2 : E ^ 2 = Real.exp (-yq * Dq) := by
-    rw [hE, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hE, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
   have hexp : u ^ (Kf + 2 * p * Mst + S) * Real.exp (-yq * Dq) ≤
       quietAbsorbConst (Kf + 2 * p * Mst + S) * Real.exp (-(y0 / 2) * Dq) := by
     have h3 : Real.exp (-yq * Dq) ≤ Real.exp (-(yq / 2)) * Real.exp (-(y0 / 2) * Dq) := by
@@ -406,7 +406,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 /-- A Schwartz function times an `L²` function is integrable. -/
 theorem schwartz_mul_integrable (φ : 𝓢(V, ℂ)) {g : V → ℂ} (hg : MemLp g 2 volume) :
     Integrable (fun x => φ x * g x) volume :=
-  (φ.memLp 2 volume).integrable_mul hg
+  (φ.memLp 2 (by norm_num) volume).integrable_mul hg
 
 /-- **Classical line derivatives are distributional.** -/
 theorem lineDerivOp_of_hasLineDerivAt (G H : Lp ℂ 2 (volume : Measure V)) (m : V)
@@ -961,7 +961,8 @@ theorem weakCont_flux_term (e : E) (F : Vec 2 → PiLp 2 (fun _ : Fin 2 => E))
     rw [ENNReal.ofReal_mul (norm_nonneg e)]
     exact mul_le_mul' le_rfl (hF k)
   have hFw : ∀ k : Fin 2, MemLp (fun z => (wt z)⁻¹ * inner ℝ e (F z k)) 2 volume := fun k =>
-    (hFwle k).trans_lt ENNReal.ofReal_lt_top
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((hFwle k).trans_lt ENNReal.ofReal_lt_top)
   obtain ⟨Fw, hFwc, hFwn⟩ : ∃ Fw : Fin 2 → Lp ℝ 2 (volume : Measure (Vec 2)),
       (∀ k, Fw k =ᵐ[volume] fun z => (wt z)⁻¹ * inner ℝ e (F z k)) ∧
         ∀ k, ‖Fw k‖ ≤ ‖e‖ * Af := by
@@ -970,7 +971,9 @@ theorem weakCont_flux_term (e : E) (F : Vec 2 → PiLp 2 (fun _ : Fin 2 => E))
     exact ENNReal.toReal_le_of_le_ofReal (mul_nonneg (norm_nonneg _) hAf) (hFwle k)
   -- the weighted test
   have hGw : ∀ k : Fin 2, MemLp (fun z => wt z * (planeH1GradientOperator Ψ k : Vec 2 → ℝ) z)
-      2 volume := fun k => (hΨg k).trans_lt ENNReal.ofReal_lt_top
+      2 volume := fun k =>
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((hΨg k).trans_lt ENNReal.ofReal_lt_top)
   obtain ⟨Gw, hGwc, hGwn⟩ : ∃ Gw : Fin 2 → Lp ℝ 2 (volume : Measure (Vec 2)),
       (∀ k, Gw k =ᵐ[volume] fun z => wt z * (planeH1GradientOperator Ψ k : Vec 2 → ℝ) z) ∧
         ∀ k, ‖Gw k‖ ≤ Bd := by
@@ -978,7 +981,8 @@ theorem weakCont_flux_term (e : E) (F : Vec 2 → PiLp 2 (fun _ : Fin 2 => E))
     rw [Lp.norm_toLp]
     exact ENNReal.toReal_le_of_le_ofReal hBd (hΨg k)
   have hVw : MemLp (fun z => wt z * (planeHkValueOperator 1 Ψ : Vec 2 → ℝ) z) 2 volume :=
-    hΨv.trans_lt ENNReal.ofReal_lt_top
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      (hΨv.trans_lt ENNReal.ofReal_lt_top)
   obtain ⟨Vw, hVwc, hVwn⟩ : ∃ Vw : Lp ℝ 2 (volume : Measure (Vec 2)),
       (Vw =ᵐ[volume] fun z => wt z * (planeHkValueOperator 1 Ψ : Vec 2 → ℝ) z) ∧ ‖Vw‖ ≤ Bd := by
     refine ⟨hVw.toLp _, hVw.coeFn_toLp, ?_⟩

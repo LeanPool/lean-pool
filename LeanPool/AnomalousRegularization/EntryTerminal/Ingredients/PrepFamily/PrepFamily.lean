@@ -322,7 +322,7 @@ theorem exists_piece_of_natural {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
   push Not at hno
   have hτ : 0 < ocTau D.α D.q D.Λ G.level := Construction.Stream.ocTau_pos hΛ
   have h1 := WeakEntryProofs.ocCutoff_finsum_one D.α D.q D.Λ G.level hτ t
-  have h0 : (fun p : OddSlot => ocCutoff D.α D.q D.Λ G.level p.1 t) = fun _ => 0 := by
+  have h0 : (fun p : OddSlot => ocCutoff D.α D.q D.Λ G.level p.val t) = fun _ => 0 := by
     funext p
     rw [← hnat.2.1 p t]
     exact G.fam.weight_zero p t (hno p)
@@ -451,10 +451,10 @@ theorem prepFamilyPart : PrepFamilyPart := by
   rw [hkap] at hTq
   simp only [hlev] at hTq
   have htr' : Gw.fam.IsTransverseOnPulses
-      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau D.α D.q D.Λ M)
-        (((k.1 : ℝ) + 3 / 4) * ocTau D.α D.q D.Λ M) ∩
+      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau D.α D.q D.Λ M)
+        (((k.val : ℝ) + 3 / 4) * ocTau D.α D.q D.Λ M) ∩
           Set.Icc aM (aM + 2 * ocTauPP D.α D.q D.Λ M))
-      (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1) :=
+      (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1) :=
     fun k p c v u γ d I t ht => htr k p c v u γ d I t ⟨⟨ht.1.1, hWsub ht.1.2⟩, ht.2⟩
   refine ⟨K, fun v u => ∑ γ : Gw.fam.Γ v u,
       ‖(Gw.fam.identity v u γ).map‖ * (Gw.fam.identity v u γ).record.size,

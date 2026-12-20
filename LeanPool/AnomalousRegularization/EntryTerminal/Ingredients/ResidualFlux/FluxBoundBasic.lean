@@ -564,17 +564,17 @@ theorem liftApply_test_measurable {D : ℕ} {Q : LiftOperatorData ι h D} {sX sZ
     (hseq : IsLiftSequence Q sX sZ t₀ t₁ N H Cc) {hh n : ℕ} (hhH : hh ≤ H) (hn : n ≤ N)
     (a₀ : Vec 2 → ∀ i, h i) (ha₀ : ContDiff ℝ (⊤ : ℕ∞) a₀) (X z : Vec 2)
     (ℓ : (∀ i, h i) →L[ℝ] ℝ) :
-    Measurable (fun s : Set.Icc t₀ t₁ => ℓ (liftApply n (Cc hh n) (fun _ => a₀) s.1 X z)) := by
+    Measurable (fun s : Set.Icc t₀ t₁ => ℓ (liftApply n (Cc hh n) (fun _ => a₀) s.val X z)) := by
   obtain ⟨h1, h2, -, -, -, -, h7⟩ := hseq
   rcases Nat.eq_zero_or_pos n with rfl | hn1
   · rcases Nat.eq_zero_or_pos hh with rfl | hh1
-    · have he : (fun s : Set.Icc t₀ t₁ => ℓ (liftApply 0 (Cc 0 0) (fun _ => a₀) s.1 X z)) =
+    · have he : (fun s : Set.Icc t₀ t₁ => ℓ (liftApply 0 (Cc 0 0) (fun _ => a₀) s.val X z)) =
           fun _ => ℓ (a₀ X) := by
         funext s
-        rw [h1 a₀ ha₀ s.1 s.2 X z]
+        rw [h1 a₀ ha₀ s.val s.property X z]
       rw [he]
       exact measurable_const
-    · have he : (fun s : Set.Icc t₀ t₁ => ℓ (liftApply 0 (Cc hh 0) (fun _ => a₀) s.1 X z)) =
+    · have he : (fun s : Set.Icc t₀ t₁ => ℓ (liftApply 0 (Cc hh 0) (fun _ => a₀) s.val X z)) =
           fun _ => ℓ 0 := by
         funext s
         congr 1
@@ -598,9 +598,9 @@ theorem liftApply_test_measurable {D : ℕ} {Q : LiftOperatorData ι h D} {sX sZ
         exact Complex.continuous_ofReal.comp (ℓ.continuous.comp (hcd t ht).continuous))
       (fun t ht => (hval t ht).2) hL2 z
     have hre := Complex.measurable_re.comp hm
-    have he : (fun s : Set.Icc t₀ t₁ => ℓ (liftApply n (Cc hh n) (fun _ => a₀) s.1 X z)) =
+    have he : (fun s : Set.Icc t₀ t₁ => ℓ (liftApply n (Cc hh n) (fun _ => a₀) s.val X z)) =
         Complex.re ∘ fun s : Set.Icc t₀ t₁ => cellValue (cellJetOfField ℓ
-          (fun t z => liftApply n (Cc hh n) (fun _ => a₀) t X z)) s.1 z := by
+          (fun t z => liftApply n (Cc hh n) (fun _ => a₀) t X z)) s.val z := by
       funext s
       simp only [Function.comp_apply, cellValue_field, Complex.ofReal_re]
     rw [he]

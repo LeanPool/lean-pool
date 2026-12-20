@@ -625,7 +625,7 @@ theorem W_zero (c ϖ : ℝ) {θ : Vec 2} (hθ : 81 < vecDot θ θ) : gaussianBum
 
 theorem W_cube (c ϖ : ℝ) {θ : Vec 2} (hθ : θ ∈ freqCube) :
     gaussianBumpWeight c ϖ θ = Real.exp (-c * (vecDot θ θ / ϖ ^ 2)) ^ 2 := by
-  rw [gaussianBumpWeight, Rho_one hθ, mul_one, ← Real.exp_nat_mul]
+  rw [gaussianBumpWeight, Rho_one hθ, mul_one, ← Real.exp_natCast_mul]
   congr 1
   push_cast
   ring

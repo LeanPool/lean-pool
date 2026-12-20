@@ -332,7 +332,7 @@ theorem truncate_succReadout' {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {K L :
   unfold succReadout
   rw [map_sum]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent m v'.1 = v.1
+  by_cases h : compParent m v'.1 = v.val
   · simp only [h, dite_true]
     rw [map_smul,
       truncate_cast_root' hKL ((compParent_root m v'.1).symm.trans (congrArg Comp.root h))]
@@ -343,16 +343,16 @@ variable (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread
 
 /-- The retained solution truncated to the frame order `K̂ - 2`. -/
 def termFrameY : ∀ v : CompIn (c.Gt'.retained M 1 A.RT).comps, ℝ →
-    TorusHk (A.Khat Kout - 2) (ScalarH v.1.root) :=
+    TorusHk (A.Khat Kout - 2) (ScalarH v.val.root) :=
   fun v t => truncateTorusHk (Nat.sub_le _ 2) (c.Z v t)
 
 /-- The covariance image truncated to the frame order `K̂ - 2 - 2p_T`. -/
 def termFramePZ : ∀ v : CompIn c.Gw.comps, ℝ →
-    TorusHk (A.Khat Kout - 2 - 2 * A.pT) (ScalarH v.1.root) :=
+    TorusHk (A.Khat Kout - 2 - 2 * A.pT) (ScalarH v.val.root) :=
   fun v t => truncateTorusHk (by omega) (c.PZ v t)
 
 /-- The lifted field truncated to order `0`. -/
-def termFrameU : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk 0 (ScalarH v.1.root) :=
+def termFrameU : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk 0 (ScalarH v.val.root) :=
   fun v t => truncateTorusHk (Nat.zero_le _) (c.û v t)
 
 /-- **W.a, the lift clause**: `IsMenuLiftedField` of the terminal menu at the truncated orders. -/

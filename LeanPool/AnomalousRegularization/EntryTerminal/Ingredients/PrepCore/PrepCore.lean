@@ -54,23 +54,23 @@ theorem flux_match (G : GenStage D hr Dm b j₀) (k : ℕ) (K : CompIn G.comps �
     (s : ℝ) (v : CompIn G.comps) (x : Vec 2) :
     (∑ i' : CompIn G.comps, ∑ d : admissibleOrders K Dm v i',
       edgeCoefficient G.fam (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1)) G.actual K
-        v i' d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        v i' d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (truncateTorusHk (Nat.succ_le_succ (hK i')) (W i')).toFunction.jet
-            ⟨⟨d.1 - 1, by
-              have h := Finset.mem_filter.1 d.2
+            ⟨⟨d.val - 1, by
+              have h := Finset.mem_filter.1 d.property
               have := Finset.mem_Icc.1 h.1
               omega⟩, word⟩ x)) =
       ∑ j : CompIn G.comps, ∑ α : G.fam.Γ v j, ∑ d : ↥(Finset.Icc 2 Dm),
-        G.physCoeff v j α d.1 s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        G.physCoeff v j α d.val s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (Y v j α).toFunction.jet
-            ⟨⟨d.1 - 1, by
-              have := Finset.mem_Icc.1 d.2
+            ⟨⟨d.val - 1, by
+              have := Finset.mem_Icc.1 d.property
               omega⟩, word⟩ x) := by
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [Finset.sum_comm]
   rw [sum_subtype_filter_eq (Finset.Icc 2 Dm) (fun d => K v + d ≤ K j + 2) _ ?_]
   · refine Finset.sum_congr rfl fun d _ => ?_
-    have hd := Finset.mem_filter.1 d.2
+    have hd := Finset.mem_filter.1 d.property
     have hdI := Finset.mem_Icc.1 hd.1
     simp only [edgeCoefficient, physicalCoefficient, FunLike.coe_sum, Finset.sum_apply]
     refine Finset.sum_congr rfl fun α _ => ?_
@@ -83,9 +83,9 @@ theorem flux_match (G : GenStage D hr Dm b j₀) (k : ℕ) (K : CompIn G.comps �
   · intro d hd
     refine Finset.sum_eq_zero fun α _ => ?_
     have hmax := hdesc v j α
-    have hdI := Finset.mem_Icc.1 d.2
+    have hdI := Finset.mem_Icc.1 d.property
     rw [GenStage.physCoeff, CycleJointProofs.constituentPhysical_zero_above_max G.fam _ _ _
-      G.actual v j α d.1 (by omega) s x]
+      G.actual v j α d.val (by omega) s x]
     rfl
 end
 
@@ -120,26 +120,26 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
 /-- The plain flux at slots `K` of a carrier `w`. -/
 def plainFlux (G : GenStage D hr Dm b j₀) (K : CompIn G.comps → ℕ)
-    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root)) (v : CompIn G.comps) :
-    ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.1.root) := fun s x =>
+    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root)) (v : CompIn G.comps) :
+    ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.val.root) := fun s x =>
   ∑ i' : CompIn G.comps, ∑ d : admissibleOrders K Dm v i',
     edgeCoefficient G.fam (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1)) G.actual K
-      v i' d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      v i' d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (w i' s).toFunction.jet
-          ⟨⟨d.1 - 1, by
-            have h := Finset.mem_filter.1 d.2
+          ⟨⟨d.val - 1, by
+            have h := Finset.mem_filter.1 d.property
             have := Finset.mem_Icc.1 h.1
             omega⟩, word⟩ x)
 
 /-- The kernel flux at the order `k` of the kernel images `Y`. -/
 def kernelFlux (G : GenStage D hr Dm b j₀) (k : ℕ)
     (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
-    (v : CompIn G.comps) : ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.1.root) := fun s x =>
+    (v : CompIn G.comps) : ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.val.root) := fun s x =>
   ∑ j : CompIn G.comps, ∑ α : G.fam.Γ v j, ∑ d : ↥(Finset.Icc 2 Dm),
-    G.physCoeff v j α d.1 s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    G.physCoeff v j α d.val s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       (Y v j α s).toFunction.jet
-        ⟨⟨d.1 - 1, by
-          have := Finset.mem_Icc.1 d.2
+        ⟨⟨d.val - 1, by
+          have := Finset.mem_Icc.1 d.property
           omega⟩, word⟩ x)
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in

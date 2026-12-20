@@ -503,7 +503,7 @@ theorem fluxTime_energy (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (θ : ℝ)
   have hm : AEStronglyMeasurable Z (volume.restrict (Set.Icc P.a P.b)) :=
     Finset.aestronglyMeasurable_fun_sum _ fun i _ =>
       ((kd_continuous_factorialNormSq P.ρ).comp_aestronglyMeasurable
-        (continuous_subtype_val.comp_aestronglyMeasurable
+        (continuous_subtypeVal.comp_aestronglyMeasurable
           (P.fluxTime_aestronglyMeasurable u hu i))).const_mul _
   have hzint : Integrable Z (volume.restrict (Set.Icc P.a P.b)) :=
     (hint.const_mul (θ ^ 2)).mono' hm (hpt.mono fun t ht => by

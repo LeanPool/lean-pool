@@ -468,7 +468,7 @@ theorem triangular_static_polynomial_geometry_energy_lt_top
     (hstrainSmall : strain * B * r ^ 2 ≤ 1 / 8)
     (hdiv : ∀ t ∈ Icc a b, ∀ x, ∑ k : Fin 2, fderiv ℝ (v t) x (basisVec k) k = 0)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm r (K i) a b (A i i' d) ≠ ⊤)
     (hc : ∀ i i' d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -517,7 +517,7 @@ theorem triangular_bounded_drift_geometry_energy_lt_top
     (ϖ : ℝ) (zc : Vec 2) (m : ℕ) (ρ : ℝ) (hρ : 0 < ρ)
     (hdiv : ∀ t ∈ Icc a b, ∀ x, ∑ k : Fin 2, fderiv ℝ (v t) x (basisVec k) k = 0)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hc : ∀ i i' d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -655,7 +655,7 @@ theorem physical_triangular_geometry_energy_lt_top
     (ϖ : ℝ) (zc : Vec 2) (m : ℕ) (ρ : ℝ) (hρ : 0 < ρ)
     (hdiv : ∀ t ∈ Icc a b, ∀ x, ∑ k : Fin 2, fderiv ℝ (v t) x (basisVec k) k = 0)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hc : ∀ i i' d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -677,7 +677,7 @@ theorem physical_triangular_geometry_energy_lt_top
     (⟨ν⁻¹ * p.1, htime _ p.1.property⟩, p.2)
   have hT : Measurable T :=
     (((measurable_const (a := ν⁻¹)).mul
-      (measurable_subtype_coe.comp measurable_fst)).subtype_mk).prodMk
+      (measurable_subtypeVal.comp measurable_fst)).subtype_mk).prodMk
       measurable_snd
   have hvmN : Measurable (fun p : Set.Icc (ν * a) (ν * b) × Vec 2 => vN p.1 p.2) :=
     (measurable_const (a := ν⁻¹)).smul (hvm.comp hT)

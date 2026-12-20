@@ -333,7 +333,7 @@ theorem weak_parent_native_coefficient_facts_at : WeakParentNativeCoefficientFac
     let clock : Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1) →
         ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.1 := fun t =>
       ⟨C.D.cellScaleSq C.G.level * t.1, hclock slot t.1 t.2⟩
-    exact htime.comp ((measurable_const.mul measurable_subtype_coe).subtype_mk : Measurable clock)
+    exact htime.comp ((measurable_const.mul measurable_subtypeVal).subtype_mk : Measurable clock)
   · intro slot
     apply windowEdges_boxSmooth
     rw [hdata]
@@ -476,9 +476,9 @@ theorem weak_parent_setting_selector_at : WeakParentSettingAssemblyAtStatement :
     let Q := restrictLiftData (weakParentCap R) hKD {raw with edge := windowEdges a b raw.edge}
     let qf := max k (k + 2) + H * weakParentCap R + 2 * R.N + 2 * weakParentCap R
     have hz (v u : CompIn C.G.comps) (d : Finset.Icc 2 C.Dm)
-        (hd : weakParentCap R < d.1) : raw.edge v u d = [] := hn.cap slot v u d hd
+        (hd : weakParentCap R < d.val) : raw.edge v u d = [] := hn.cap slot v u d hd
     have hzClip (v u : CompIn C.G.comps) (d : Finset.Icc 2 C.Dm)
-        (hd : weakParentCap R < d.1) : windowEdges a b raw.edge v u d = [] := by
+        (hd : weakParentCap R < d.val) : windowEdges a b raw.edge v u d = [] := by
       simp only [windowEdges, hz v u d hd, List.map_nil]
     have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.1.root) C.Dm C.D
       C.hα C.hq C.hΛ C.hζ C.stream hgeom.band C.i (by have := C.hi; omega)
@@ -732,7 +732,7 @@ theorem weak_parent_native_coefficient_facts : WeakParentNativeCoefficientFactsS
     let clock : Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1) →
         ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.1 := fun t =>
       ⟨C.D.cellScaleSq C.G.level * t.1, hclock slot t.1 t.2⟩
-    exact htime.comp ((measurable_const.mul measurable_subtype_coe).subtype_mk : Measurable clock)
+    exact htime.comp ((measurable_const.mul measurable_subtypeVal).subtype_mk : Measurable clock)
   · intro slot
     apply windowEdges_boxSmooth
     rw [hdata]

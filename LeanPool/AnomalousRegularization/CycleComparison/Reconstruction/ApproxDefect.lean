@@ -245,9 +245,9 @@ equation applied to the classical coarse field `aRep`. -/
 def classicalTotalFlux {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
     [∀ i, NormedSpace ℝ (h i)] (D H : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (aRep : ℝ → Vec 2 → ∀ i, h i) (s : ℝ) (v : ι)
     (x : Vec 2) (j : Fin 2) : h v :=
@@ -258,9 +258,9 @@ def classicalDefectField {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, NormedSpace ℝ (h i)] (b : ℝ → Vec 2 → Vec 2)
     (D H : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (aRep : ℝ → Vec 2 → ∀ i, h i) (s : ℝ) (v : ι)
     (x : Vec 2) : h v :=
@@ -270,15 +270,15 @@ def classicalDefectField {ι : Type*} [Fintype ι] {h : ι → Type*}
 theorem classicalGradeFlux_zero {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, NormedSpace ℝ (h i)] {D : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {a : ℝ → Vec 2 → ∀ i, h i} {v : ι} {t : ℝ}
     {x : Vec 2} {k : Fin 2} :
     classicalGradeFlux D 0 AD CE Jm a v t x k =
       (∑ l : Fin 2, Jm t k l • fderiv ℝ (fun y => a t y v) x (basisVec l)) +
-        ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.1 - 1),
+        ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.val - 1),
           (AD d t x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k) •
             orderedDerivative α (fun y => a t y v) x := by
   unfold classicalGradeFlux
@@ -287,9 +287,9 @@ theorem classicalGradeFlux_zero {ι : Type*} [Fintype ι] {h : ι → Type*}
 theorem classicalGradeFlux_ne_zero {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, NormedSpace ℝ (h i)] {D r : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {a : ℝ → Vec 2 → ∀ i, h i} {v : ι} {t : ℝ}
     {x : Vec 2} {k : Fin 2} (hr : r ≠ 0) :
@@ -311,15 +311,15 @@ theorem sum_range_succ_eq_add_Icc {M : Type*} [AddCommMonoid M] (H : ℕ) (f : �
 theorem classicalTotalFlux_eq {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, NormedSpace ℝ (h i)] {D H : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {a : ℝ → Vec 2 → ∀ i, h i} {s : ℝ} {v : ι}
     {x : Vec 2} {j : Fin 2} :
     classicalTotalFlux D H AD CE Jm a s v x j =
       ((∑ l : Fin 2, Jm s j l • fderiv ℝ (fun y => a s y v) x (basisVec l)) +
-        ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.1 - 1),
+        ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.val - 1),
           (AD d s x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) j) •
             orderedDerivative α (fun y => a s y v) x) +
       ∑ r ∈ Finset.Icc 1 H, ∑ u : ι, ∑ d : Finset.Icc 2 D,
@@ -336,20 +336,20 @@ theorem coarseDefectFlux_apply {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, CompleteSpace (h i)]
     {B : ℝ} {D H : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {K : ℕ} {W : ∀ v, ℝ → TorusHk K (h v)} {v : ι}
     {s : ℝ} {x : Vec 2} {j : Fin 2} :
     coarseDefectFlux B D H AD CE Jm W v s x j =
       (∑ l : Fin 2, (Jm s j l - B * (1 : Matrix (Fin 2) (Fin 2) ℝ) j l) •
           torusJetOrder (W v s) 1 (fun _ => l) x)
-      + (∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.1 - 1),
+      + (∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.val - 1),
           (AD d s x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) j) •
-            torusJetOrder (W v s) (d.1 - 1) α x)
+            torusJetOrder (W v s) (d.val - 1) α x)
       + (∑ r ∈ Finset.Icc 1 H, ∑ u : ι, ∑ d : Finset.Icc 2 D,
-          (CE r v u d s x (WithLp.toLp 2 fun α => torusJetOrder (W u s) (d.1 - 1) α x)) j) :=
+          (CE r v u d s x (WithLp.toLp 2 fun α => torusJetOrder (W u s) (d.val - 1) α x)) j) :=
   rfl
 
 /-- `B ∂_j a + ∑_l (J_{jl} - B δ_{jl}) ∂_l a = ∑_l J_{jl} ∂_l a`, with the remaining fluxes. -/
@@ -425,9 +425,9 @@ theorem coarseDefectFlux_ae_eq {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, CompleteSpace (h i)]
     {B : ℝ} {D H K r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {W : ∀ v, ℝ → TorusHk K (h v)}
     {aRep : ℝ → Vec 2 → ∀ i, h i} {s : ℝ} (hD : 2 ≤ D) (hDr : D ≤ r₀)
@@ -439,9 +439,9 @@ theorem coarseDefectFlux_ae_eq {ι : Type*} [Fintype ι] {h : ι → Type*}
   have h1 : ∀ (u : ι) (l : Fin 2), torusJetOrder (W u s) 1 (fun _ => l) x =
       fderiv ℝ (fun y => aRep s y u) x (basisVec l) := fun u l => by
     rw [hx u 1 (by omega) (fun _ => l), orderedDerivative_one_eq_fderiv]
-  have hd : ∀ (u : ι) (d : Finset.Icc 2 D) (α : DerivativeWord2 (d.1 - 1)),
-      torusJetOrder (W u s) (d.1 - 1) α x = orderedDerivative α (fun y => aRep s y u) x :=
-    fun u d α => hx u (d.1 - 1) (by have := Finset.mem_Icc.1 d.2; omega) α
+  have hd : ∀ (u : ι) (d : Finset.Icc 2 D) (α : DerivativeWord2 (d.val - 1)),
+      torusJetOrder (W u s) (d.val - 1) α x = orderedDerivative α (fun y => aRep s y u) x :=
+    fun u d α => hx u (d.val - 1) (by have := Finset.mem_Icc.1 d.property; omega) α
   rw [coarseDefectFlux_apply, classicalTotalFlux_eq]
   simp only [h1, hd]
   exact coarseFlux_algebra (Jm s) B j (fun l => fderiv ℝ (fun y => aRep s y v) x (basisVec l))
@@ -454,9 +454,9 @@ theorem classicalGradeFlux_contDiff {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, CompleteSpace (h i)]
     {D H K r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {W : ∀ v, ℝ → TorusHk K (h v)}
     {aRep : ℝ → Vec 2 → ∀ i, h i} {s : ℝ} (hD : 2 ≤ D) (hDr : D ≤ r₀)
@@ -465,8 +465,8 @@ theorem classicalGradeFlux_contDiff {ι : Type*} [Fintype ι] {h : ι → Type*}
     (hCE : ∀ r ∈ Finset.Icc 1 H, ∀ v u d, ContDiff ℝ 1 (CE r v u d s)) (v : ι) {r : ℕ}
     (hr : r ∈ Finset.range (H + 1)) (j : Fin 2) :
     ContDiff ℝ 1 (fun x => classicalGradeFlux D r AD CE Jm aRep v s x j) := by
-  have hq : ∀ d : Finset.Icc 2 D, d.1 - 1 + 1 ≤ r₀ := fun d => by
-    have := Finset.mem_Icc.1 d.2
+  have hq : ∀ d : Finset.Icc 2 D, d.val - 1 + 1 ≤ r₀ := fun d => by
+    have := Finset.mem_Icc.1 d.property
     omega
   by_cases hr0 : r = 0
   · subst hr0
@@ -482,11 +482,11 @@ theorem classicalGradeFlux_contDiff {ι : Type*} [Fintype ι] {h : ι → Type*}
     simp only [classicalGradeFlux_ne_zero hr0]
     refine ContDiff.sum fun u _ => ContDiff.sum fun d _ => ?_
     have hw : ContDiff ℝ 1 (fun x => (WithLp.toLp 2
-        (fun α : DerivativeWord2 (d.1 - 1) => orderedDerivative α (fun y => aRep s y u) x) :
-        PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u))) :=
+        (fun α : DerivativeWord2 (d.val - 1) => orderedDerivative α (fun y => aRep s y u) x) :
+        PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u))) :=
       (contDiff_piLp 2).2 fun α => classicalRep_word_contDiff (ha u) (hq d) α
     have hc : ContDiff ℝ 1 (fun x => CE r v u d s x (WithLp.toLp 2
-        (fun α : DerivativeWord2 (d.1 - 1) => orderedDerivative α (fun y => aRep s y u) x))) :=
+        (fun α : DerivativeWord2 (d.val - 1) => orderedDerivative α (fun y => aRep s y u) x))) :=
       (hCE r hrI v u d).clm_apply hw
     exact (contDiff_piLp 2).1 hc j
 
@@ -495,9 +495,9 @@ theorem classicalGradeFlux_periodic {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, CompleteSpace (h i)]
     {D H K r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {W : ∀ v, ℝ → TorusHk K (h v)}
     {aRep : ℝ → Vec 2 → ∀ i, h i} {s : ℝ}
@@ -530,9 +530,9 @@ theorem classicalTotalFlux_contDiff {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, CompleteSpace (h i)]
     {D H K r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {W : ∀ v, ℝ → TorusHk K (h v)}
     {aRep : ℝ → Vec 2 → ∀ i, h i} {s : ℝ} (hD : 2 ≤ D) (hDr : D ≤ r₀)
@@ -549,9 +549,9 @@ theorem classicalTotalFlux_periodic {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, CompleteSpace (h i)]
     {D H K r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {W : ∀ v, ℝ → TorusHk K (h v)}
     {aRep : ℝ → Vec 2 → ∀ i, h i} {s : ℝ}
@@ -571,9 +571,9 @@ theorem classicalDefectField_continuous {ι : Type*} [Fintype ι] {h : ι → Ty
     [∀ i, CompleteSpace (h i)]
     {b : ℝ → Vec 2 → Vec 2} {D H K r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {W : ∀ v, ℝ → TorusHk K (h v)}
     {aRep : ℝ → Vec 2 → ∀ i, h i} {s : ℝ} (hD : 2 ≤ D) (hDr : D ≤ r₀)
@@ -598,9 +598,9 @@ theorem classicalDefectField_periodic {ι : Type*} [Fintype ι] {h : ι → Type
     [∀ i, CompleteSpace (h i)]
     {b : ℝ → Vec 2 → Vec 2} {D H K r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {W : ∀ v, ℝ → TorusHk K (h v)}
     {aRep : ℝ → Vec 2 → ∀ i, h i} {s : ℝ}
@@ -641,9 +641,9 @@ theorem coarseTestedRhs_integral_eq {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H K k r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {W : ∀ v, ℝ → TorusHk K (h v)}
     {Fc : ∀ v, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))}
@@ -753,9 +753,9 @@ theorem coarseCoeffDot_eq {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι →
     [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H K k r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {W : ∀ v, ℝ → TorusHk K (h v)}
     {Fc : ∀ v, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))}
@@ -786,9 +786,9 @@ theorem coarseCoeffDot_synthesis {ι : Type*} [Fintype ι] [DecidableEq ι] {h :
     [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H K k r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {W : ∀ v, ℝ → TorusHk K (h v)}
     {Fc : ∀ v, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))}
@@ -880,9 +880,9 @@ theorem fluxApproxDiv_periodic (n : ℕ) {k : ℕ}
 /-- The commutator remainder `e_n = S_n g₁(aRep) - g₁(a_n)`. -/
 def defectRemainder (n : ℕ) (b : ℝ → Vec 2 → Vec 2) (D H : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h v))
     (aRep : ℝ → Vec 2 → ∀ i, h i) (t : ℝ) (x : Vec 2) : ∀ i, h i :=
@@ -945,9 +945,9 @@ theorem coarseTraj_drift (n : ℕ) {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h v)
 divergence of the flux approximant. -/
 theorem coarse_defect_split {B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H K k r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {W : ∀ v, ℝ → TorusHk K (h v)}
     {Fc : ∀ v, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))}

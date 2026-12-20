@@ -209,33 +209,33 @@ omit [BorelSpace E] [MeasurableSpace E] in
 theorem cellInner_diagPart [FiniteDimensional ℝ E] {K D : ℕ} (W : TorusHk K E)
     (hDK : D ≤ K + 1)
     (A : ∀ d : Finset.Icc 2 D, Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (hA : ∀ d, ContDiff ℝ (D : WithTop ℕ∞) (A d)) (hAp : ∀ d, AVenhance.IsZ2Periodic (A d))
     {ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => E)} (hψ : ContDiff ℝ (D : WithTop ℕ∞) ψ)
     (hp : AVenhance.IsZ2Periodic ψ) :
     Integrable (fun x => inner ℝ (WithLp.toLp 2 fun k => ∑ d : Finset.Icc 2 D,
-        ∑ α : DerivativeWord2 (d.1 - 1), (A d x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k) •
-          torusJetOrder W (d.1 - 1) α x : PiLp 2 (fun _ : Fin 2 => E)) (ψ x))
+        ∑ α : DerivativeWord2 (d.val - 1), (A d x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k) •
+          torusJetOrder W (d.val - 1) α x : PiLp 2 (fun _ : Fin 2 => E)) (ψ x))
         (volume.restrict AVenhance.unitCube) ∧
     cellInner (fun x => (WithLp.toLp 2 fun k => ∑ d : Finset.Icc 2 D,
-        ∑ α : DerivativeWord2 (d.1 - 1), (A d x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k) •
-          torusJetOrder W (d.1 - 1) α x : PiLp 2 (fun _ : Fin 2 => E))) ψ =
-      cellInner (tval W) (fun x => ∑ d : Finset.Icc 2 D, AVRegularity.wordAdjoint (d.1 - 1)
+        ∑ α : DerivativeWord2 (d.val - 1), (A d x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k) •
+          torusJetOrder W (d.val - 1) α x : PiLp 2 (fun _ : Fin 2 => E))) ψ =
+      cellInner (tval W) (fun x => ∑ d : Finset.Icc 2 D, AVRegularity.wordAdjoint (d.val - 1)
         (fun y => AVRegularity.tensorFluxAdjoint (A d y) (ψ y)) x) := by
-  have hdm : ∀ d : Finset.Icc 2 D, d.1 - 1 ≤ K := fun d => by
-    have := (Finset.mem_Icc.mp d.2).2; omega
-  have hG : ∀ d : Finset.Icc 2 D, ContDiff ℝ ((d.1 - 1 : ℕ) : WithTop ℕ∞)
+  have hdm : ∀ d : Finset.Icc 2 D, d.val - 1 ≤ K := fun d => by
+    have := (Finset.mem_Icc.mp d.property).2; omega
+  have hG : ∀ d : Finset.Icc 2 D, ContDiff ℝ ((d.val - 1 : ℕ) : WithTop ℕ∞)
       (fun y => AVRegularity.tensorFluxAdjoint (A d y) (ψ y)) := fun d =>
     (contDiff_tensorField (hA d) hψ).of_le (by
-      have := (Finset.mem_Icc.mp d.2).2; exact_mod_cast (by omega : d.1 - 1 ≤ D))
+      have := (Finset.mem_Icc.mp d.property).2; exact_mod_cast (by omega : d.val - 1 ≤ D))
   have hGp : ∀ d : Finset.Icc 2 D, AVenhance.IsZ2Periodic
       (fun y => AVRegularity.tensorFluxAdjoint (A d y) (ψ y)) := fun d =>
     periodic_tensorField (hAp d) hp
   have hpt : ∀ x, inner ℝ (WithLp.toLp 2 fun k => ∑ d : Finset.Icc 2 D,
-      ∑ α : DerivativeWord2 (d.1 - 1), (A d x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k) •
-        torusJetOrder W (d.1 - 1) α x : PiLp 2 (fun _ : Fin 2 => E)) (ψ x) =
-      ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.1 - 1),
-        inner ℝ (torusJetOrder W (d.1 - 1) α x)
+      ∑ α : DerivativeWord2 (d.val - 1), (A d x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k) •
+        torusJetOrder W (d.val - 1) α x : PiLp 2 (fun _ : Fin 2 => E)) (ψ x) =
+      ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.val - 1),
+        inner ℝ (torusJetOrder W (d.val - 1) α x)
           (AVRegularity.tensorFluxAdjoint (A d x) (ψ x) α) := by
     intro x
     simp only [PiLp.inner_apply, sum_inner, real_inner_smul_left, tensorFluxAdjoint_apply,
@@ -249,9 +249,9 @@ theorem cellInner_diagPart [FiniteDimensional ℝ E] {K D : ℕ} (W : TorusHk K 
   unfold cellInner
   rw [integral_congr_ae (ae_of_all _ hpt), integral_finsetSum _ fun d _ => (hparts d).1]
   have hR : ∫ x in AVenhance.unitCube, inner ℝ (tval W x) (∑ d : Finset.Icc 2 D,
-      AVRegularity.wordAdjoint (d.1 - 1)
+      AVRegularity.wordAdjoint (d.val - 1)
         (fun y => AVRegularity.tensorFluxAdjoint (A d y) (ψ y)) x) =
-      ∑ d : Finset.Icc 2 D, cellInner (tval W) (AVRegularity.wordAdjoint (d.1 - 1)
+      ∑ d : Finset.Icc 2 D, cellInner (tval W) (AVRegularity.wordAdjoint (d.val - 1)
         (fun y => AVRegularity.tensorFluxAdjoint (A d y) (ψ y))) :=
     gcellInner_finsetSum_right _ _ _ fun d _ =>
       integrable_tval_inner W (continuous_wordAdjoint (hG d))
@@ -271,36 +271,36 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **The edge part.** -/
 theorem cellInner_edgePart {K D H : ℕ} (W : ∀ u, TorusHk K (h u)) (hDK : D ≤ K + 1) (v : ι)
     (C : ℕ → ∀ (u : ι) (d : Finset.Icc 2 D), Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)))
     (hC : ∀ r ∈ Finset.Icc 1 H, ∀ u d, ContDiff ℝ (D : WithTop ℕ∞) (C r u d))
     (hCp : ∀ r ∈ Finset.Icc 1 H, ∀ u d, AVenhance.IsZ2Periodic (C r u d))
     {ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => h v)} (hψ : ContDiff ℝ (D : WithTop ℕ∞) ψ)
     (hp : AVenhance.IsZ2Periodic ψ) :
     Integrable (fun x => inner ℝ (WithLp.toLp 2 fun k => ∑ r ∈ Finset.Icc 1 H, ∑ u : ι,
         ∑ d : Finset.Icc 2 D, (C r u d x (WithLp.toLp 2 fun α =>
-          torusJetOrder (W u) (d.1 - 1) α x)) k : PiLp 2 (fun _ : Fin 2 => h v)) (ψ x))
+          torusJetOrder (W u) (d.val - 1) α x)) k : PiLp 2 (fun _ : Fin 2 => h v)) (ψ x))
         (volume.restrict AVenhance.unitCube) ∧
     cellInner (fun x => (WithLp.toLp 2 fun k => ∑ r ∈ Finset.Icc 1 H, ∑ u : ι,
         ∑ d : Finset.Icc 2 D, (C r u d x (WithLp.toLp 2 fun α =>
-          torusJetOrder (W u) (d.1 - 1) α x)) k : PiLp 2 (fun _ : Fin 2 => h v))) ψ =
+          torusJetOrder (W u) (d.val - 1) α x)) k : PiLp 2 (fun _ : Fin 2 => h v))) ψ =
       ∑ u : ι, cellInner (tval (W u)) (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-        AVRegularity.wordAdjoint (d.1 - 1)
+        AVRegularity.wordAdjoint (d.val - 1)
           (fun y => ContinuousLinearMap.adjoint (C r u d y) (ψ y)) x) := by
-  have hdm : ∀ d : Finset.Icc 2 D, d.1 - 1 ≤ K := fun d => by
-    have := (Finset.mem_Icc.mp d.2).2; omega
+  have hdm : ∀ d : Finset.Icc 2 D, d.val - 1 ≤ K := fun d => by
+    have := (Finset.mem_Icc.mp d.property).2; omega
   have hG : ∀ r ∈ Finset.Icc 1 H, ∀ u (d : Finset.Icc 2 D),
-      ContDiff ℝ ((d.1 - 1 : ℕ) : WithTop ℕ∞)
+      ContDiff ℝ ((d.val - 1 : ℕ) : WithTop ℕ∞)
         (fun y => ContinuousLinearMap.adjoint (C r u d y) (ψ y)) := fun r hr u d =>
     ((((adjointCLM _ _).contDiff.comp (hC r hr u d)).clm_apply hψ)).of_le (by
-      have := (Finset.mem_Icc.mp d.2).2; exact_mod_cast (by omega : d.1 - 1 ≤ D))
+      have := (Finset.mem_Icc.mp d.property).2; exact_mod_cast (by omega : d.val - 1 ≤ D))
   have hGp : ∀ r ∈ Finset.Icc 1 H, ∀ u (d : Finset.Icc 2 D), AVenhance.IsZ2Periodic
       (fun y => ContinuousLinearMap.adjoint (C r u d y) (ψ y)) := fun r hr u d n x => by
     simp only [hCp r hr u d n x, hp n x]
   have hpt : ∀ x, inner ℝ (WithLp.toLp 2 fun k => ∑ r ∈ Finset.Icc 1 H, ∑ u : ι,
       ∑ d : Finset.Icc 2 D, (C r u d x (WithLp.toLp 2 fun α =>
-        torusJetOrder (W u) (d.1 - 1) α x)) k : PiLp 2 (fun _ : Fin 2 => h v)) (ψ x) =
-      ∑ r ∈ Finset.Icc 1 H, ∑ u : ι, ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.1 - 1),
-        inner ℝ (torusJetOrder (W u) (d.1 - 1) α x)
+        torusJetOrder (W u) (d.val - 1) α x)) k : PiLp 2 (fun _ : Fin 2 => h v)) (ψ x) =
+      ∑ r ∈ Finset.Icc 1 H, ∑ u : ι, ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.val - 1),
+        inner ℝ (torusJetOrder (W u) (d.val - 1) α x)
           (ContinuousLinearMap.adjoint (C r u d x) (ψ x) α) := by
     intro x
     rw [PiLp.inner_apply]
@@ -315,7 +315,7 @@ theorem cellInner_edgePart {K D H : ℕ} (W : ∀ u, TorusHk K (h u)) (hDK : D �
   have hparts : ∀ r ∈ Finset.Icc 1 H, ∀ u (d : Finset.Icc 2 D), _ := fun r hr u d =>
     integral_jets_word (W u) (hdm d) (hG r hr u d) (hGp r hr u d)
   have hint : Integrable (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ u : ι, ∑ d : Finset.Icc 2 D,
-      ∑ α : DerivativeWord2 (d.1 - 1), inner ℝ (torusJetOrder (W u) (d.1 - 1) α x)
+      ∑ α : DerivativeWord2 (d.val - 1), inner ℝ (torusJetOrder (W u) (d.val - 1) α x)
         (ContinuousLinearMap.adjoint (C r u d x) (ψ x) α)) (volume.restrict AVenhance.unitCube) :=
     integrable_finsetSum _ fun r hr => integrable_finsetSum _ fun u _ =>
       integrable_finsetSum _ fun d _ => (hparts r hr u d).1
@@ -324,29 +324,29 @@ theorem cellInner_edgePart {K D H : ℕ} (W : ∀ u, TorusHk K (h u)) (hDK : D �
   rw [integral_congr_ae (ae_of_all _ hpt), integral_finsetSum _ fun r hr =>
     integrable_finsetSum _ fun u _ => integrable_finsetSum _ fun d _ => (hparts r hr u d).1]
   have hval : ∀ r ∈ Finset.Icc 1 H, ∀ u : ι,
-      ∫ x in AVenhance.unitCube, ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.1 - 1),
-        inner ℝ (torusJetOrder (W u) (d.1 - 1) α x)
+      ∫ x in AVenhance.unitCube, ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.val - 1),
+        inner ℝ (torusJetOrder (W u) (d.val - 1) α x)
           (ContinuousLinearMap.adjoint (C r u d x) (ψ x) α) =
-      ∑ d : Finset.Icc 2 D, cellInner (tval (W u)) (AVRegularity.wordAdjoint (d.1 - 1)
+      ∑ d : Finset.Icc 2 D, cellInner (tval (W u)) (AVRegularity.wordAdjoint (d.val - 1)
         (fun y => ContinuousLinearMap.adjoint (C r u d y) (ψ y))) := fun r hr u => by
     rw [integral_finsetSum _ fun d _ => (hparts r hr u d).1]
     exact Finset.sum_congr rfl fun d _ => (hparts r hr u d).2
   have hcont : ∀ r ∈ Finset.Icc 1 H, ∀ u (d : Finset.Icc 2 D), Continuous
-      (AVRegularity.wordAdjoint (d.1 - 1)
+      (AVRegularity.wordAdjoint (d.val - 1)
         (fun y => ContinuousLinearMap.adjoint (C r u d y) (ψ y))) := fun r hr u d =>
     continuous_wordAdjoint (hG r hr u d)
   calc ∑ r ∈ Finset.Icc 1 H, ∫ x in AVenhance.unitCube, ∑ u : ι, ∑ d : Finset.Icc 2 D,
-        ∑ α : DerivativeWord2 (d.1 - 1), inner ℝ (torusJetOrder (W u) (d.1 - 1) α x)
+        ∑ α : DerivativeWord2 (d.val - 1), inner ℝ (torusJetOrder (W u) (d.val - 1) α x)
           (ContinuousLinearMap.adjoint (C r u d x) (ψ x) α)
       = ∑ r ∈ Finset.Icc 1 H, ∑ u : ι, ∑ d : Finset.Icc 2 D,
-          cellInner (tval (W u)) (AVRegularity.wordAdjoint (d.1 - 1)
+          cellInner (tval (W u)) (AVRegularity.wordAdjoint (d.val - 1)
             (fun y => ContinuousLinearMap.adjoint (C r u d y) (ψ y))) := by
         refine Finset.sum_congr rfl fun r hr => ?_
         rw [integral_finsetSum _ fun u _ => integrable_finsetSum _ fun d _ =>
           (hparts r hr u d).1]
         exact Finset.sum_congr rfl fun u _ => hval r hr u
     _ = ∑ u : ι, ∫ x in AVenhance.unitCube, inner ℝ (tval (W u) x)
-          (∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, AVRegularity.wordAdjoint (d.1 - 1)
+          (∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, AVRegularity.wordAdjoint (d.val - 1)
             (fun y => ContinuousLinearMap.adjoint (C r u d y) (ψ y)) x) := by
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun u _ => ?_
@@ -392,9 +392,9 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **The pairing of the defect flux with a smooth periodic flux test field.** -/
 theorem cellInner_coarseDefectFlux {K D H : ℕ} (B : ℝ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (W : ∀ v, ℝ → TorusHk K (h v)) (hDK : D ≤ K + 1)
     (hK : 1 ≤ K) (hD1 : 1 ≤ D) (v : ι) (s : ℝ)
     (hA : ∀ d, ContDiff ℝ (D : WithTop ℕ∞) (AD d s)) (hAp : ∀ d, AVenhance.IsZ2Periodic (AD d s))
@@ -409,9 +409,9 @@ theorem cellInner_coarseDefectFlux {K D H : ℕ} (B : ℝ)
           (Jm s k l - B * (1 : Matrix (Fin 2) (Fin 2) ℝ) k l) •
             fderiv ℝ (fun y => ψ y k) x (basisVec l))
         + cellInner (tval (W v s)) (fun x => ∑ d : Finset.Icc 2 D, AVRegularity.wordAdjoint
-            (d.1 - 1) (fun y => AVRegularity.tensorFluxAdjoint (AD d s y) (ψ y)) x)
+            (d.val - 1) (fun y => AVRegularity.tensorFluxAdjoint (AD d s y) (ψ y)) x)
         + ∑ u : ι, cellInner (tval (W u s)) (fun x => ∑ r ∈ Finset.Icc 1 H,
-            ∑ d : Finset.Icc 2 D, AVRegularity.wordAdjoint (d.1 - 1)
+            ∑ d : Finset.Icc 2 D, AVRegularity.wordAdjoint (d.val - 1)
               (fun y => ContinuousLinearMap.adjoint (CE r v u d s y) (ψ y)) x) := by
   obtain ⟨i1, e1⟩ := cellInner_constGrad (W v s) hK
     (fun k l => Jm s k l - B * (1 : Matrix (Fin 2) (Fin 2) ℝ) k l)
@@ -755,9 +755,9 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem coarseDefectFlux_memLp_bound {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h v)) {D H : ℕ}
     (hD : D ≤ K + 1) (hK : 1 ≤ K) (B : ℝ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (v : ι) (s : ℝ) {CA CC CJ MW : ℝ}
     (hAD : ∀ d x, ‖AD d s x‖ ≤ CA)
@@ -771,8 +771,8 @@ theorem coarseDefectFlux_memLp_bound {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h 
       (eLpNorm (fun x => AVRegularity.coarseDefectFlux B D H AD CE Jm W v s x) 2
         (volume.restrict AVenhance.unitCube)).toReal ≤
         dfConst D H (Fintype.card ι) CA CC CJ * MW := by
-  have hKD : ∀ d : Finset.Icc 2 D, d.1 - 1 ≤ K := fun d => by
-    have := (Finset.mem_Icc.1 d.2).2
+  have hKD : ∀ d : Finset.Icc 2 D, d.val - 1 ≤ K := fun d => by
+    have := (Finset.mem_Icc.1 d.property).2
     omega
   have hCJ : 0 ≤ CJ := (abs_nonneg _).trans (hJ 0 0)
   have hn : ∀ (u : ι) (m : ℕ) (hm : m ≤ K) (w : DerivativeWord2 m),
@@ -784,16 +784,16 @@ theorem coarseDefectFlux_memLp_bound {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h 
       (∑ _k : Fin 2, ∑ _l : Fin 2, CJ * MW) :=
     CellL2Bd.sum _ fun _ _ => CellL2Bd.sum _ fun l _ => (hn v 1 hK _).const_mul hCJ
   have hG2 : CellL2Bd (fun x => ∑ _k : Fin 2, ∑ d : Finset.Icc 2 D,
-      ∑ α : DerivativeWord2 (d.1 - 1),
-        CA * ‖AVRegularity.torusJetOrder (W v s) (d.1 - 1) α x‖)
-      (∑ _k : Fin 2, ∑ d : Finset.Icc 2 D, ∑ _α : DerivativeWord2 (d.1 - 1), CA * MW) :=
+      ∑ α : DerivativeWord2 (d.val - 1),
+        CA * ‖AVRegularity.torusJetOrder (W v s) (d.val - 1) α x‖)
+      (∑ _k : Fin 2, ∑ d : Finset.Icc 2 D, ∑ _α : DerivativeWord2 (d.val - 1), CA * MW) :=
     CellL2Bd.sum _ fun _ _ => CellL2Bd.sum _ fun d _ => CellL2Bd.sum _ fun α _ =>
       (hn v _ (hKD d) α).const_mul ((norm_nonneg (AD d s 0)).trans (hAD d 0))
   have hG3 : CellL2Bd (fun x => ∑ _k : Fin 2, ∑ r ∈ Finset.Icc 1 H, ∑ u : ι,
-      ∑ d : Finset.Icc 2 D, CC * ∑ α : DerivativeWord2 (d.1 - 1),
-        ‖AVRegularity.torusJetOrder (W u s) (d.1 - 1) α x‖)
+      ∑ d : Finset.Icc 2 D, CC * ∑ α : DerivativeWord2 (d.val - 1),
+        ‖AVRegularity.torusJetOrder (W u s) (d.val - 1) α x‖)
       (∑ _k : Fin 2, ∑ r ∈ Finset.Icc 1 H, ∑ _u : ι, ∑ d : Finset.Icc 2 D,
-        CC * ∑ _α : DerivativeWord2 (d.1 - 1), MW) :=
+        CC * ∑ _α : DerivativeWord2 (d.val - 1), MW) :=
     CellL2Bd.sum _ fun _ _ => CellL2Bd.sum _ fun r hr => CellL2Bd.sum _ fun u _ =>
       CellL2Bd.sum _ fun d _ => (CellL2Bd.sum _ fun α _ => hn u _ (hKD d) α).const_mul
         ((norm_nonneg (CE r v u d s 0)).trans (hCE r hr u d 0))
@@ -813,18 +813,18 @@ theorem coarseDefectFlux_memLp_bound {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h 
         (memLp_torusJetOrder _ (hKD d) _).aestronglyMeasurable
     · exact (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 2 => h v) k).continuous.comp_aestronglyMeasurable
         ((ContinuousLinearMap.apply ℝ (PiLp 2 (fun _ : Fin 2 => h v))
-          (E' := PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u))).aestronglyMeasurable_comp₂
+          (E' := PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u))).aestronglyMeasurable_comp₂
           (aestronglyMeasurable_toLp_pi fun α =>
             (memLp_torusJetOrder _ (hKD d) α).aestronglyMeasurable)
           (hCc r hr u d).aestronglyMeasurable)
   have hpt : ∀ x, ‖AVRegularity.coarseDefectFlux B D H AD CE Jm W v s x‖ ≤
       ((fun x => ∑ _k : Fin 2, ∑ l : Fin 2,
         CJ * ‖AVRegularity.torusJetOrder (W v s) 1 (fun _ => l) x‖) x +
-      (fun x => ∑ _k : Fin 2, ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.1 - 1),
-        CA * ‖AVRegularity.torusJetOrder (W v s) (d.1 - 1) α x‖) x) +
+      (fun x => ∑ _k : Fin 2, ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.val - 1),
+        CA * ‖AVRegularity.torusJetOrder (W v s) (d.val - 1) α x‖) x) +
       (fun x => ∑ _k : Fin 2, ∑ r ∈ Finset.Icc 1 H, ∑ u : ι,
-      ∑ d : Finset.Icc 2 D, CC * ∑ α : DerivativeWord2 (d.1 - 1),
-        ‖AVRegularity.torusJetOrder (W u s) (d.1 - 1) α x‖) x := by
+      ∑ d : Finset.Icc 2 D, CC * ∑ α : DerivativeWord2 (d.val - 1),
+        ‖AVRegularity.torusJetOrder (W u s) (d.val - 1) α x‖) x := by
     intro x
     refine (piLp_norm_le_sum _).trans ?_
     simp only [← Finset.sum_add_distrib]
@@ -839,18 +839,18 @@ theorem coarseDefectFlux_memLp_bound {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h 
       refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun u _ => ?_)
       refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun d _ => ?_)
       exact norm_clm_apply_le (CE r v u d s x) (hCE r hr u d x)
-        (fun α => AVRegularity.torusJetOrder (W u s) (d.1 - 1) α x) k
+        (fun α => AVRegularity.torusJetOrder (W u s) (d.val - 1) α x) k
   have hdom := CellL2Bd.dom hmeas hpt ((hG1.add hG2).add hG3)
   refine ⟨hdom.1, hdom.2.trans (le_of_eq ?_)⟩
-  have hS : ∑ d : Finset.Icc 2 D, (2 : ℝ) ^ (d.1 - 1) =
+  have hS : ∑ d : Finset.Icc 2 D, (2 : ℝ) ^ (d.val - 1) =
       ∑ d ∈ Finset.Icc 2 D, (2 : ℝ) ^ (d - 1) :=
     Finset.sum_coe_sort _ (fun d => (2 : ℝ) ^ (d - 1))
-  have h2 : ∑ d : Finset.Icc 2 D, ∑ _α : DerivativeWord2 (d.1 - 1), CA * MW =
+  have h2 : ∑ d : Finset.Icc 2 D, ∑ _α : DerivativeWord2 (d.val - 1), CA * MW =
       (∑ d ∈ Finset.Icc 2 D, (2 : ℝ) ^ (d - 1)) * (CA * MW) := by
     simp only [Finset.sum_const, Finset.card_univ, card_word2, nsmul_eq_mul]
     rw [← hS, Finset.sum_mul]
     simp
-  have h3 : ∑ d : Finset.Icc 2 D, CC * ∑ _α : DerivativeWord2 (d.1 - 1), MW =
+  have h3 : ∑ d : Finset.Icc 2 D, CC * ∑ _α : DerivativeWord2 (d.val - 1), MW =
       (∑ d ∈ Finset.Icc 2 D, (2 : ℝ) ^ (d - 1)) * (CC * MW) := by
     simp only [Finset.sum_const, Finset.card_univ, card_word2, nsmul_eq_mul]
     rw [← hS, Finset.sum_mul]

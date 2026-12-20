@@ -195,24 +195,25 @@ theorem weakTop_analytic (hplan : WeakTopPlanOK plan) (c : WeakPassageInstance p
         j)
     (hvr : ∀ v : CompIn (c.stage (c.M + A.Jw)).comps,
       ∀ t ∈ Set.Icc (r.tq (c.M + A.Jw + 1)) (r.a + A.T₀),
-      truncateTorusHk (weakReductionReserve_kw_le R (weakEntryMmax R) v.1) (Uhi (c.M + A.Jw) v t) =
+      truncateTorusHk (weakReductionReserve_kw_le R (weakEntryMmax R) v.val) (Uhi (c.M
+        + A.Jw) v t) =
         r.Ur (c.M + A.Jw) v t)
     (hval : ∀ j, c.M < j → j ≤ c.M + A.Jw → ∀ v : CompIn (c.stage (j - 1)).comps,
       ∀ t ∈ Set.Icc (r.tq j) (r.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R (weakEntryMmax R) v.1) (Uhi (j - 1) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R (weakEntryMmax R) v.val) (Uhi (j - 1) v t) =
           r.Ur (j - 1) v t)
     (hk : (weakTopKc A) + 1 + (A.Nw + weakDw A) ≤ R.Kw + (weakEntryMmax R)) :
     0 ≤ h.Φ ∧
     Residual.WeakReconBoundsAt c r i (weakWindowSlots c i (weakTopK₀ A)) (weakReconDriftBound B A.Λ)
       (weakReconEdgeBound c r i) ∧
     strongEnergyUpTo (ocEpsilon c.D.q c.D.Λ (i - 1)) (c.D.κ c.M) (fun v : CompIn (c.stage i).comps
-      => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (r.tq i) (r.a + A.T₀) (weakReconPartitionOrder (weakTopOrders A)) (fun v t => cdW c
         (weakEntryMmax R) (weakTopKc A + 1 + (A.Nw + weakDw A)) (fun w => hk.trans
         (weakReductionReserve_kw R (weakEntryMmax R) w)) i Uhi v t) ≤
         ENNReal.ofReal (weakTopCs (plan.radius R) R * h.Φ) ∧
     strongEnergyUpTo (ocEpsilon c.D.q c.D.Λ (i - 1)) (c.D.κ c.M) (fun v : CompIn (c.stage i).comps
-      => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (r.tq i) (r.a + A.T₀) (weakMprime A (weakTopK₀ A)) (fun v t => cdW c (weakEntryMmax R)
         (weakTopKc A + 1 + (A.Nw + weakDw A)) (fun w => hk.trans (weakReductionReserve_kw R
         (weakEntryMmax R) w)) i Uhi v t) ≤

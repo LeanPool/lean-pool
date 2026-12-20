@@ -113,7 +113,7 @@ theorem regSolution_identified (P : ProvParams) (seedK freshK : ℕ → KernelSp
         PiLp 2 (fun _ : Fin 2 => hr v.1.root)}
     (hd : TorusDriftData ν ρ t₀ t₁ bv Kmax) (hab : t₀ ≤ t₁) (hρ : 0 < ρ) (hν : 0 < ν)
     (hD : D' ≤ Dm) (hD' : 2 ≤ D')
-    (hA : ∀ v u d s y, A v u d s y = ∑ γ : G.fam.Γ v u, G.physCoeff v u γ d.1 s y)
+    (hA : ∀ v u d s y, A v u d s y = ∑ γ : G.fam.Γ v u, G.physCoeff v u γ d.val s y)
     (hP : ∀ v u (γ : G.fam.Γ v u) n, n ∈ Finset.Icc 2 Dm → n ∉ admissibleOrders K D' v u →
       ∀ s y, G.physCoeff v u γ n s y = 0)
     (r : CompIn G.comps → ℕ) (htri : ∀ v u, Nonempty (G.fam.Γ v u) → r u < r v)
@@ -188,7 +188,7 @@ theorem weakStageTrace_truncate_zero (S : WeakRawSetting R) (m i : ℕ)
 /-- The edges of a stage of the reduction lower the rank. -/
 theorem weakStage_rank_lt (S : WeakRawSetting R) (i : ℕ) (hMi : S.M ≤ i)
     (hi : i ≤ S.M + A.Jw) (v u : CompIn (S.stage i).comps)
-    (h : Nonempty ((S.stage i).fam.Γ v u)) : weakComponentRank u.1 < weakComponentRank v.1 :=
+    (h : Nonempty ((S.stage i).fam.Γ v u)) : weakComponentRank u.val < weakComponentRank v.val :=
   h.elim fun γ => (EntryWeakProofs.weakConstruction_rank_bounds S.P _ S.M A.Jw 0 _ S.stage
     S.construction i hMi hi).2 v u γ
 
@@ -234,7 +234,7 @@ theorem weakStage_passage_identified (S : WeakRawSetting R) (hM2 : 2 ≤ S.M)
 `[t₀, T]`. -/
 def WeakStageAgreeZero (S : WeakRawSetting R) (K : WeakRawClock S) (m : ℕ)
     (Uhi : ∀ i, WeakStageFamily S m i)
-    (Ur : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.1.root))
+    (Ur : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.val.root))
     (t₀ : ℝ) (j : ℕ) : Prop :=
   ∀ v : CompIn (S.stage j).comps, ∀ t ∈ Set.Icc t₀ (K.a + A.T₀),
     truncateTorusHk (Nat.zero_le _) (Uhi j v t) = truncateTorusHk (Nat.zero_le _) (Ur j v t)
@@ -243,8 +243,8 @@ section Induction
 
 variable (S : WeakRawSetting R) (K : WeakRawClock S) (m : ℕ) {θ : ℝ → Vec 2 → ℝ}
   {Uhi : ∀ i, WeakStageFamily S m i} {Whi : ∀ i, WeakStageLift S m i}
-  {Ur : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.1.root)}
-  {Urw : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root)}
+  {Ur : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.val.root)}
+  {Urw : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root)}
   {Urk : (i : ℕ) → ∀ v u (_ : (S.stage i).fam.Γ v u), ℝ →
     TorusHk (R.Kw + S.Dm - 1) (ScalarH u.1.root)}
 
@@ -357,8 +357,8 @@ on `[t_i, T]`, the gradient lifts at almost every time. -/
 theorem weakStage_higher (S : WeakRawSetting R) (hM2 : 2 ≤ S.M) (hreg : S.CoeffRegular)
     (K : WeakRawClock S) (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ)
     (hθ : IsWeakSolutionOn (streamVel (S.D.Φ (S.M + A.Jw))) (S.D.κ S.M) K.a (K.a + A.T₀) f θ)
-    {Ur : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.1.root)}
-    {Urw : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root)}
+    {Ur : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.val.root)}
+    {Urw : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root)}
     {Urk : (i : ℕ) → ∀ v u (_ : (S.stage i).fam.Γ v u), ℝ →
       TorusHk (R.Kw + S.Dm - 1) (ScalarH u.1.root)}
     (hred : IsWeakReduction S.P A.φ₀ A.hφ₀ R.nW S.M A.Jw R.Kw 0 K.a (K.a + A.T₀) θ S.stage K.tq
@@ -371,15 +371,15 @@ theorem weakStage_higher (S : WeakRawSetting R) (hM2 : 2 ≤ S.M) (hreg : S.Coef
             AVenhance.unitCube] θ t) ∧
       (∀ i, S.M < i → i ≤ S.M + A.Jw → WeakStagePassage S K m Uhi Whi i) ∧
       (∀ v : CompIn (S.stage (S.M + A.Jw)).comps, ∀ t ∈ Set.Icc K.troot (K.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (S.M + A.Jw) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (S.M + A.Jw) v t) =
           Ur (S.M + A.Jw) v t) ∧
       (∀ i, S.M < i → i ≤ S.M + A.Jw → ∀ v : CompIn (S.stage (i - 1)).comps,
         ∀ t ∈ Set.Icc (K.tq i) (K.a + A.T₀),
-          truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
+          truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) =
             Ur (i - 1) v t) ∧
       ∀ i, S.M < i → i ≤ S.M + A.Jw → ∀ v : CompIn (S.stage (i - 1)).comps,
         ∀ᵐ t ∂(volume.restrict (Set.Icc (K.tq i) (K.a + A.T₀))),
-          truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_kw_le R m v.1))
+          truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_kw_le R m v.val))
             (Whi (i - 1) v t) = Urw (i - 1) v t := by
   obtain ⟨Uhi, Whi, hroot, hpass⟩ :=
     weakStage_coupled_families S hM2 hreg K weak_scalar_smoothing f θ hθ m
@@ -430,9 +430,9 @@ theorem weakReduction_higher_reduction (hcommon : WeakEntryCommonOK plan)
     (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ)
     (hθ : IsWeakSolutionOn (streamVel (x.D.Φ (x.M + A.Jw))) (x.D.κ x.M) x.a (x.a + A.T₀) f θ)
     (r : WeakEntryReduced s θ) (m : ℕ) :
-    ∃ (Ur : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk (R.Kw + m) (ScalarH v.1.root))
+    ∃ (Ur : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk (R.Kw + m) (ScalarH v.val.root))
       (Urw : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ →
-        TorusHk (R.Kw + m + 1) (ScalarH v.1.root))
+        TorusHk (R.Kw + m + 1) (ScalarH v.val.root))
       (Urk : (i : ℕ) → ∀ v u (_ : (g.stage i).fam.Γ v u), ℝ →
         TorusHk (R.Kw + m + x.Dm - 1) (ScalarH u.1.root)),
       IsWeakReduction x.P A.φ₀ A.hφ₀ R.nW x.M A.Jw (R.Kw + m) 0 x.a (x.a + A.T₀) θ g.stage

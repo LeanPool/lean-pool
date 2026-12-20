@@ -244,11 +244,11 @@ private theorem schur_constants_mono
     (v u : CompIn G.comps) :
     kernelSchurMatrix ν ρ π k Dm a b c
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
       (fun v u γ d => G.physCoeff v u γ d.1) v u ≤
     kernelSchurMatrix ν ρ π k Dm a b C
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
       (fun v u γ d => G.physCoeff v u γ d.1) v u := by
   unfold kernelSchurMatrix
   apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)

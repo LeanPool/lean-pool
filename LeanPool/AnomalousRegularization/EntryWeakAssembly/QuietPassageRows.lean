@@ -563,10 +563,10 @@ theorem weak_quiet_actual_incoming_pair {plan : WeakPassagePlan}
     ∃ F : TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ℝ)),
       (F.toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube] fun y =>
         ∑ γ : (x.c.stage x.i).fam.Γ v u, ∑ d : ↥(Finset.Icc 2 x.c.Dm),
-          (x.c.stage x.i).physCoeff v u γ d.1 t y
-            (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-              (Y γ).toFunction.jet ⟨⟨d.1 - 1, by
-                have hh := Finset.mem_Icc.mp d.2; omega⟩, word⟩ y)) ∧
+          (x.c.stage x.i).physCoeff v u γ d.val t y
+            (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+              (Y γ).toFunction.jet ⟨⟨d.val - 1, by
+                have hh := Finset.mem_Icc.mp d.property; omega⟩, word⟩ y)) ∧
       ∀ (hP : 0 + x.order ≤ x.cap) (φ : TorusHk (0 + x.order) ℝ),
         inner ℝ u0 (S.apply v u 0 hP t φ) =
           -Real.sqrt (x.mass u / x.mass v) *
@@ -625,10 +625,11 @@ theorem weak_quiet_actual_incoming_pair {plan : WeakPassagePlan}
       exact hby.trans (congrArg (A p t y) (PiLp.ext fun word => hjy word))
     have hlow : F.toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube]
         fun y => ∑ γ : (x.c.stage x.i).fam.Γ v u, ∑ d : ↥(Finset.Icc 2 x.order),
-          (x.c.stage x.i).physCoeff v u γ d.1 t y
-            (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-              (Y γ).toFunction.jet ⟨⟨d.1 - 1, by
-                have hh := (Finset.mem_Icc.mp d.2).2.trans x.c.order_ge; omega⟩, word⟩ y) := by
+          (x.c.stage x.i).physCoeff v u γ d.val t y
+            (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+              (Y γ).toFunction.jet ⟨⟨d.val - 1, by
+                have hh := (Finset.mem_Icc.mp d.property).2.trans x.c.order_ge; omega⟩,
+                  word⟩ y) := by
       convert hh using 1
       funext y
       dsimp only [I, A, r]
@@ -675,10 +676,10 @@ theorem weak_quiet_nonroot_incoming_flux {plan : WeakPassagePlan}
       ∀ v u t, t ∈ Set.Icc (x.run.tq (x.i + 1)) (x.run.a + x.A.T₀) →
         (Q v u t).toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube]
           fun y => ∑ γ : (x.c.stage x.i).fam.Γ v u, ∑ d : ↥(Finset.Icc 2 x.c.Dm),
-            (x.c.stage x.i).physCoeff v u γ d.1 t y
-              (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+            (x.c.stage x.i).physCoeff v u γ d.val t y
+              (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
                 (x.run.Urk x.i v u γ t).toFunction.jet
-                  ⟨⟨d.1 - 1, by have := Finset.mem_Icc.mp d.2; omega⟩, word⟩ y) := by
+                  ⟨⟨d.val - 1, by have := Finset.mem_Icc.mp d.property; omega⟩, word⟩ y) := by
   have hob2 := x.stage_solution htop
   obtain ⟨f, hs⟩ := hob2
   have hΛ : 1 ≤ x.c.D.Λ := by
@@ -687,8 +688,8 @@ theorem weak_quiet_nonroot_incoming_flux {plan : WeakPassagePlan}
   have he : 0 < x.c.D.eps x.i := Construction.Stream.ocEpsilon_pos hΛ
   let reg := fun v u γ (d : ↥(Finset.Icc 2 x.c.Dm)) =>
     weakPassage_physCoeff_regular x.c hfloor x.i x.level_lt x.level_le
-      (x.run.tq (x.i + 1)) (x.run.a + x.A.T₀) v u γ d.1
-      (Finset.mem_Icc.1 d.2).1
+      (x.run.tq (x.i + 1)) (x.run.a + x.A.T₀) v u γ d.val
+      (Finset.mem_Icc.1 d.property).1
   exact weak_quiet_kernel_incoming_flux_exists (J := 0) he (x.c.stage x.i)
     (x.run.Urk x.i) hs.2.2.2.2.1
     (fun v u γ d => (reg v u γ d).2.2.2 0 (Nat.zero_le _))

@@ -588,10 +588,10 @@ theorem weak_quiet_actual_incoming_pair_zero
     (Q : TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ℝ)))
     (hQ : Q.toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube] fun y =>
       ∑ γ : (x.c.stage x.i).fam.Γ v u, ∑ d : ↥(Finset.Icc 2 x.c.Dm),
-        (x.c.stage x.i).physCoeff v u γ d.1 t y
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-            (Y γ).toFunction.jet ⟨⟨d.1 - 1, by
-              have := Finset.mem_Icc.mp d.2; omega⟩, word⟩ y))
+        (x.c.stage x.i).physCoeff v u γ d.val t y
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+            (Y γ).toFunction.jet ⟨⟨d.val - 1, by
+              have := Finset.mem_Icc.mp d.property; omega⟩, word⟩ y))
  :
     ∀ (hP : 0 + x.order ≤ x.cap) (φ : TorusHk (0 + x.order) ℝ),
       inner ℝ (truncateTorusHk (Nat.zero_le x.R.Kw) (x.run.Ur x.i u t))
@@ -620,10 +620,10 @@ theorem weak_quiet_actual_incoming_pair_lower
     (Q : TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ℝ)))
     (hQ : Q.toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube] fun y =>
       ∑ γ : (x.c.stage x.i).fam.Γ v u, ∑ d : ↥(Finset.Icc 2 x.c.Dm),
-        (x.c.stage x.i).physCoeff v u γ d.1 t y
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-            (Y γ).toFunction.jet ⟨⟨d.1 - 1, by
-              have := Finset.mem_Icc.mp d.2; omega⟩, word⟩ y))
+        (x.c.stage x.i).physCoeff v u γ d.val t y
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+            (Y γ).toFunction.jet ⟨⟨d.val - 1, by
+              have := Finset.mem_Icc.mp d.property; omega⟩, word⟩ y))
     {P : ℕ} (hP : P + x.order ≤ x.cap) (φ : TorusHk (P + x.order) ℝ) :
     inner ℝ (truncateTorusHk (Nat.zero_le x.R.Kw) (x.value u t))
       (truncateTorusHk (Nat.zero_le P) (S.apply v u P hP t φ)) =
@@ -667,10 +667,10 @@ theorem weak_quiet_incoming_moving_pair
     (hraw : ∀ t ∈ Set.Icc x.left x.right,
       (Q t).toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube] fun y =>
         ∑ γ : (x.c.stage x.i).fam.Γ v u, ∑ d : ↥(Finset.Icc 2 x.c.Dm),
-          (x.c.stage x.i).physCoeff v u γ d.1 t y
-            (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          (x.c.stage x.i).physCoeff v u γ d.val t y
+            (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
               (x.run.Urk x.i v u γ t).toFunction.jet
-                ⟨⟨d.1 - 1, by have := Finset.mem_Icc.mp d.2; omega⟩, word⟩ y)) :
+                ⟨⟨d.val - 1, by have := Finset.mem_Icc.mp d.property; omega⟩, word⟩ y)) :
     (fun t => inner ℝ (truncateTorusHk (Nat.zero_le x.R.Kw) (x.value u t))
       (truncateTorusHk (Nat.zero_le P)
         (S.apply v u P hP t (H.apply (P + x.order) t b φ)))) =ᵐ[

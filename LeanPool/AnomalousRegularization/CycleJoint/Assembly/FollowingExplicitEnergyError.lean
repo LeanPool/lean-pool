@@ -367,7 +367,7 @@ theorem sourceConstituent_analytic_ae_bound
       ‖(F.identity v u γ).map‖ *
         ‖iteratedFDeriv ℝ r (fun Y => iteratedFDeriv ℝ qfast (f p Y) z) X‖ ≤ w p * C := by
     by_cases hz : w p = 0
-    · simp only [f, hz, zero_smul, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, mul_zero,
+    · simp only [f, hz, zero_smul, iteratedFDeriv_fun_zero, norm_zero, mul_zero,
         zero_mul, le_refl]
     have hactive := blockWeight_nonzero_mem p (timeScale * t) hz
     have hb : IsBoxSmooth r qfast
@@ -674,9 +674,9 @@ def BlockLettersBody (D Kmax Ks Ls Jm Jchart qJ Jstar : ℕ) (Ca : ℝ) (Cm Ccha
       (fun v u => Real.sqrt (π u / π v) * A v u) (Cth * Θ) Ca Ks Ls Cm Jm →
     F.HasDepthAtMost H →
     F.IsTransverseOnPulses
-      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-        (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS tZ)
-      (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1) →
+      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+        (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS tZ)
+      (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1) →
     ∀ S : Set ℝ, F.IsFastIndependentOn (S ∩ Set.Icc tS tZ) →
     ∀ (ic : Fin (P + 2)) (a b : ℝ), a ≤ b →
     Set.Icc a b ⊆ windowCoverChartWindow α q Λ m ν tS tZ l₀ P ic →

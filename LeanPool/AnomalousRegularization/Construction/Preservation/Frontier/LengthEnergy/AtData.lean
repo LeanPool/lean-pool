@@ -119,9 +119,9 @@ def crossingKernelFlux
     (y : ∀ i j (α : Γ i j), ℝ → TorusHk (k + D - 1) (G i j α))
     (i : {i // sel i}) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => h i.1) :=
   ∑ j : {j // ¬sel j}, ∑ α : Γ i.1 j.1, ∑ d : ↥(Finset.Icc 2 D),
-    P.B i.1 j.1 α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    P.B i.1 j.1 α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       (y i.1 j.1 α t).toFunction.jet
-        ⟨⟨d.1 - 1, by have := Finset.mem_Icc.mp d.2; omega⟩, word⟩ x)
+        ⟨⟨d.val - 1, by have := Finset.mem_Icc.mp d.property; omega⟩, word⟩ x)
 
 open scoped Classical in
 /-- Canonical external forcing of a component block. Equality with a supplied fresh row
@@ -467,12 +467,12 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 open scoped Classical in
 /-- Inclusion of a retained component in the extended family. -/
 abbrev extendedComp (F : Frame D hr Dm bw j₀) (v : CompIn F.Gr.comps) : CompIn F.G'.comps :=
-  ⟨v.1, (Finset.mem_filter.mp v.2).1⟩
+  ⟨v.val, (Finset.mem_filter.mp v.property).1⟩
 
 open scoped Classical in
 /-- Components in one retained word-length block. -/
 def inWordBlock (F : Frame D hr Dm bw j₀) (l : ℕ) (v : CompIn F.Gr.comps) : Prop :=
-  (compWord F.m v.1).length = l
+  (compWord F.m v.val).length = l
 
 open scoped Classical in
 /-- Every actual edge preserves word length or increases it by one, including zero letters.
@@ -483,8 +483,8 @@ theorem actual_edge_word_lengths (F : Frame D hr Dm bw j₀)
     {P : ProvParams} {Mn : SuccMenu} (hs : IsActualSuccessor D P Mn F.G F.G')
     (hold : ∀ v ∈ F.G.comps, ∀ e ∈ v.births, F.G.level ≤ e.scale)
     (hm : F.G.level = F.m) (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u) :
-    (compWord F.m v.1).length = (compWord F.m u.1).length ∨
-      (compWord F.m v.1).length = (compWord F.m u.1).length + 1 := by
+    (compWord F.m v.1).length = (compWord F.m u.val).length ∨
+      (compWord F.m v.1).length = (compWord F.m u.val).length + 1 := by
   let E := Classical.choice (actual_sources hs)
   let e : LedgerEdge F.G' := ⟨v, u, γ⟩
   have hmem := source_old_mem (E.source e) (E.valid e)
@@ -537,7 +537,7 @@ theorem retained_crossing_eq_prefix (F : Frame D hr Dm bw j₀)
       (Γ := F.Gr.fam.Γ) (G := fun _ u _ => hr u.1.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
     (hB : R.B = fun (v u : CompIn F.Gr.comps) (γ : F.Gr.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => F.Gr.physCoeff v u γ d.1)
+      (d : ↥(Finset.Icc 2 Dm)) => F.Gr.physCoeff v u γ d.val)
     (v : {v // inWordBlock F l v}) (t : ℝ) (x : Vec 2) :
     crossingKernelFlux R (inWordBlock F l)
         (fun v u γ => F.yom (extendedComp F v) (extendedComp F u) γ) v t x =
@@ -547,9 +547,9 @@ theorem retained_crossing_eq_prefix (F : Frame D hr Dm bw j₀)
   rw [finite_own_component_sum hsub _ ?_]
   · let g (u : CompIn F.Gr.comps) : PiLp 2 (fun _ : Fin 2 => hr v.1.1.root) :=
       ∑ γ : F.Gr.fam.Γ v.1 u, ∑ d : ↥(Finset.Icc 2 Dm),
-        R.B v.1 u γ d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        R.B v.1 u γ d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (F.yom (extendedComp F v.1) (extendedComp F u) γ t).toFunction.jet
-            ⟨⟨d.1 - 1, by have := Finset.mem_Icc.mp d.2; omega⟩, word⟩ x)
+            ⟨⟨d.val - 1, by have := Finset.mem_Icc.mp d.property; omega⟩, word⟩ x)
     change (∑ u : {u // ¬inWordBlock F l u}, g u.1) = _
     trans ∑ u : CompIn F.Gr.comps, if ¬inWordBlock F l u then g u else 0
     · exact word_block_subtype_sum (fun u => ¬inWordBlock F l u) g
@@ -643,9 +643,9 @@ theorem block_carrier_forcing_raw
       R.inputRawFlux (fun i j => y i.1 j.1) i t x + crossingKernelFlux P sel y i t x :=
     (Fintype.sum_subtype_add_sum_subtype sel (fun j : ι =>
       ∑ α : Γ i.1 j, ∑ d : ↥(Finset.Icc 2 D), P.B i.1 j α d t x
-        (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (y i.1 j α t).toFunction.jet
-            ⟨⟨d.1 - 1, by have := Finset.mem_Icc.mp d.2; omega⟩, word⟩ x))).symm
+            ⟨⟨d.val - 1, by have := Finset.mem_Icc.mp d.property; omega⟩, word⟩ x))).symm
   rw [hsplit, add_sub_cancel_left]
 end Generic
 
@@ -666,7 +666,7 @@ theorem retained_block_forcing_eq_row (F : Frame D hr Dm bw j₀)
       (Γ := F.Gr.fam.Γ) (G := fun _ u _ => hr u.1.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
     (hB : R.B = fun (v u : CompIn F.Gr.comps) (γ : F.Gr.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => F.Gr.physCoeff v u γ d.1)
+      (d : ↥(Finset.Icc 2 Dm)) => F.Gr.physCoeff v u γ d.val)
     (hy : ∀ v u (γ : F.Gr.fam.Γ v u), ∀ᵐ t ∂volume.restrict (Set.Icc F.tp F.tf),
       (F.yom (extendedComp F v) (extendedComp F u) γ t).val (valueIndex2 (F.k + Dm - 1)) =
         R.S v u γ t ((R.C v u γ).compLp ((F.Yw u t).val (valueIndex2 (F.k + 1)))))
@@ -736,7 +736,7 @@ theorem word_block_row_mass_le (F : Frame D hr Dm bw j₀) (l : ℕ)
   unfold massNormSq
   apply Finset.sum_le_sum_of_injOn (fun v : {v // inWordBlock F l v} => extendedComp F v.1)
   · intro v _ u _ h
-    exact Subtype.ext (Subtype.ext (congrArg (fun z : CompIn F.G'.comps => z.1) h))
+    exact Subtype.ext (Subtype.ext (congrArg (fun z : CompIn F.G'.comps => z.val) h))
   · intro v _
     exact Finset.mem_univ _
   · intro v _
@@ -787,7 +787,7 @@ theorem copied_word_block_energy_of_operator (F : Frame D hr Dm bw j₀)
       (Γ := F.Gr.fam.Γ) (G := fun _ u _ => hr u.1.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
     (hB : R.B = fun (v u : CompIn F.Gr.comps) (γ : F.Gr.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => F.Gr.physCoeff v u γ d.1)
+      (d : ↥(Finset.Icc 2 Dm)) => F.Gr.physCoeff v u γ d.val)
     (hπ : R.π = fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
     (drift : ℝ → Vec 2 → Vec 2)
     (hv : ∀ t ∈ Set.Icc F.tp F.tf, ContDiff ℝ (↑(⊤ : ℕ∞)) (drift t))
@@ -866,7 +866,7 @@ theorem length_source_energy_of_extended_operator
       (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.1.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
     (hB : Rk.B = fun (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.1)
+      (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.val)
     (hC : Rk.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
       ContinuousLinearMap.id ℝ (hr u.1.root))
     (hS : Rk.S = F.G'.sysS P seedK freshK φ₀ hφ₀)
@@ -892,13 +892,13 @@ theorem length_source_energy_of_extended_operator
     SourceLayerEnergyStatement F false ((4 * Cp) ^ F.J) := by
   classical
   let emb : CompIn F.Gr.comps ↪ CompIn F.G'.comps :=
-    ⟨extendedComp F, fun _ _ hh => Subtype.ext (congrArg (fun z : CompIn F.G'.comps => z.1) hh)⟩
+    ⟨extendedComp F, fun _ _ hh => Subtype.ext (congrArg (fun z : CompIn F.G'.comps => z.val) hh)⟩
   let Rret : TorusKernelOperator (h := fun v : CompIn F.Gr.comps => hr v.1.root)
       (Γ := F.Gr.fam.Γ) (G := fun _ u _ => hr u.1.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm :=
     reindexKernelComponents Rk emb
   have hBret : Rret.B = fun (v u : CompIn F.Gr.comps) (γ : F.Gr.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => F.Gr.physCoeff v u γ d.1 := by
+      (d : ↥(Finset.Icc 2 Dm)) => F.Gr.physCoeff v u γ d.val := by
     change (fun v u => Rk.B (extendedComp F v) (extendedComp F u)) = _
     rw [hB]
     rfl

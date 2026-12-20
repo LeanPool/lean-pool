@@ -245,10 +245,11 @@ def identityRun (pp : WeakPassagePlan)
 /-- The reserve of a component of the stage `i` covers the order `(M + J_w − i) N_w + 5`. -/
 theorem identity_reserve_ge {x : WeakEntryData plan C} (g : WeakEntryStages x) (i : ℕ)
     (hMi : x.M < i) (hi : i ≤ x.M + A.Jw) (v : CompIn (g.stage i).comps) :
-    (x.M + A.Jw - i) * A.Nw + 5 ≤ weakComparisonReserve R v.1 := by
+    (x.M + A.Jw - i) * A.Nw + 5 ≤ weakComparisonReserve R v.val := by
   have hR := identityA2_Rw_pos B.hα₀ B.hα₁ B.hq.1 B.hq.2.1 A.Pw_pos x.menu_R
   have hN := identityA2_Nw_ge B.hq.1 B.hq.2.1 A.Pw_pos x.menu_N
-  have hrank := (weakConstruction_rank_bounds x.P _ _ _ _ _ _ g.construction i hMi.le hi).1 v.1 v.2
+  have hrank := (weakConstruction_rank_bounds x.P _ _ _ _ _ _ g.construction i hMi.le hi).1 v.val
+    v.property
   exact identityA2_reserve_ge (by omega) hR hN hrank
 
 end AVRegularity.WeakEntryProofs.Identity
@@ -490,7 +491,7 @@ def IdentityLiftOK (red : WeakEntryReduced s θ) (i : ℕ) : Prop :=
 open scoped Classical in
 /-- The error in `TorusHk 1`. -/
 def identityEw (red : WeakEntryReduced s θ) (i : ℕ) :
-    ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk 1 (ScalarH v.1.root) := fun v t =>
+    ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk 1 (ScalarH v.val.root) := fun v t =>
   truncateTorusHk (by have := R.field_order; omega : 1 ≤ R.Kw) (red.Ur i v t) -
     if h : ContDiff ℝ ((1 : ℕ) : ℕ∞) (identityLift red i t v) ∧
         IsZ2Periodic (identityLift red i t v) then
@@ -498,7 +499,7 @@ def identityEw (red : WeakEntryReduced s θ) (i : ℕ) :
 
 /-- The error in `TorusHk 0`: the truncation of `identityEw`. -/
 def identityE (red : WeakEntryReduced s θ) (i : ℕ) :
-    ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root) := fun v t =>
+    ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root) := fun v t =>
   truncateTorusHk (Nat.zero_le 1) (identityEw red i v t)
 
 theorem identityLiftOK_one (hLw : A.Nw ≤ A.Lw) {red : WeakEntryReduced s θ} {i : ℕ}

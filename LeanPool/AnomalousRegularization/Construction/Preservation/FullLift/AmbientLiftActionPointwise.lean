@@ -1069,9 +1069,9 @@ theorem ambient_liftApply_mixed_pointwise_le
       (fun y => liftApply n c (fun _ => g) t Y y v) z) X‖ ≤
       finiteLiftWordCount n * 2 ^ (p + 2 * q) *
         (∑ u, M v u * ∑ j : Fin (p + n + 1),
-          ‖iteratedFDeriv ℝ j.1 (fun Y => g Y u) X‖) := by
+          ‖iteratedFDeriv ℝ j.val (fun Y => g Y u) X‖) := by
   let C : ι → ℝ := fun u => ∑ j : Fin (p + n + 1),
-    ‖iteratedFDeriv ℝ j.1 (fun Y => g Y u) X‖
+    ‖iteratedFDeriv ℝ j.val (fun Y => g Y u) X‖
   have hC (u : ι) : 0 ≤ C u := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
   have hc (m : ℕ) (hm : m ≤ n) (α : DerivativeWord2 m) (u : ι)
       (r : ℕ) (hr : r ≤ p) (s : ℕ) (hs : s ≤ q) (y : Vec 2) :
@@ -1084,7 +1084,7 @@ theorem ambient_liftApply_mixed_pointwise_le
       ‖iteratedFDeriv ℝ r (fun Y => g Y u) X‖ ≤ C u * (1 : ℝ) ^ (0 + r) := by
     rw [one_pow, mul_one]
     exact Finset.single_le_sum (fun (j : Fin (p + n + 1)) _ => norm_nonneg
-      (iteratedFDeriv ℝ j.1 (fun Y => g Y u) X))
+      (iteratedFDeriv ℝ j.val (fun Y => g Y u) X))
       (Finset.mem_univ (⟨r, Nat.lt_succ_of_le hr⟩ : Fin (p + n + 1)))
   have hb := liftApply_slow_input_matrix_grading n p q 0 c g t X z v hg
     (fun m hm α u => data.box m hm α v u t ht) 1 zero_le_one
@@ -1120,7 +1120,7 @@ theorem ambient_positive_liftApply_mixed_pointwise_le
       (fun y => liftApply n c (fun _ => g) t Y y v) z) X‖ ≤
       finiteLiftWordCount n * 2 ^ (p + 2 * q) *
         (∑ u, M v u * ∑ j : Fin (p + n + 1),
-          if j.1 = 0 then 0 else ‖iteratedFDeriv ℝ j.1 (fun Y => g Y u) X‖) := by
+          if j.val = 0 then 0 else ‖iteratedFDeriv ℝ j.val (fun Y => g Y u) X‖) := by
   let g' : Vec 2 → ∀ i, h i := fun Y => g Y - g X
   have he := liftApply_sub_constant_of_zero_order n c g
     (hg.of_le (by exact_mod_cast Nat.le_add_left n p)) t (g X) hzero
@@ -1129,17 +1129,17 @@ theorem ambient_positive_liftApply_mixed_pointwise_le
   change liftApply n c (fun _ => g') t = liftApply n c (fun _ => g) t at he
   rw [he] at hb
   have hj (u : ι) (j : Fin (p + n + 1)) :
-      ‖iteratedFDeriv ℝ j.1 (fun Y => g' Y u) X‖ =
-        if j.1 = 0 then 0 else ‖iteratedFDeriv ℝ j.1 (fun Y => g Y u) X‖ := by
-    by_cases hj0 : j.1 = 0
+      ‖iteratedFDeriv ℝ j.val (fun Y => g' Y u) X‖ =
+        if j.val = 0 then 0 else ‖iteratedFDeriv ℝ j.val (fun Y => g Y u) X‖ := by
+    by_cases hj0 : j.val = 0
     · rw [ite_eq_left hj0, hj0, norm_iteratedFDeriv_zero]
       change ‖g X u - g X u‖ = 0
       rw [sub_self, norm_zero]
     · rw [ite_eq_right hj0]
-      have hgu : ContDiff ℝ (j.1 : ℕ∞) (fun Y => g Y u) :=
+      have hgu : ContDiff ℝ (j.val : ℕ∞) (fun Y => g Y u) :=
         ((ContinuousLinearMap.proj (R := ℝ) (φ := h) u).contDiff.comp hg).of_le
-          (by exact_mod_cast Nat.le_of_lt_succ j.2)
-      change ‖iteratedFDeriv ℝ j.1
+          (by exact_mod_cast Nat.le_of_lt_succ j.isLt)
+      change ‖iteratedFDeriv ℝ j.val
         ((fun Y => g Y u) - (fun _ => g X u)) X‖ = _
       rw [iteratedFDeriv_sub_apply hgu.contDiffAt contDiffAt_const,
         iteratedFDeriv_const_of_ne hj0]

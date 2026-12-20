@@ -617,7 +617,7 @@ theorem chainInv_zero (hf : IsBoxSmooth N (q + 1) f₀) (hfp : ∀ X, AVenhance.
     exact (contDiff_dataL2 hf).neg
   · rw [gchain_zero]
     change (-dataL2 (q + 1) f₀ X) k = _
-    rw [lp.coeFn_neg, Pi.neg_apply, dataL2_apply hf.1 hfp]
+    rw [FunLike.coe_neg, Pi.neg_apply, dataL2_apply hf.1 hfp]
   · rw [gchain_zero, smoothFourierCoeff_zero_eq_fieldCellMean]
     exact hfm X
   · rw [gchain_zero]
@@ -665,7 +665,7 @@ theorem Evec_comp (hF : IsBoxSmooth N (q + 1) F₀) (hFp : ∀ X, AVenhance.IsZ2
     refine ⟨continuous_const, fun k => ?_, h0 0⟩
     change (omegaW (q + 1) k : ℂ) * smoothFourierCoeff (fun _ : Vec 2 => (0 : ℂ)) k =
       (0 : FreqL2) k
-    rw [h0 k, mul_zero, lp.coeFn_zero, Pi.zero_apply]
+    rw [h0 k, mul_zero, FunLike.coe_zero, Pi.zero_apply]
 
 /-- The chain field `V_j` is box smooth through `(N - j, q)`. -/
 theorem Vchain_isBoxSmooth (hF : IsBoxSmooth N (q + 1) F₀) {j : ℕ}
@@ -693,7 +693,7 @@ theorem Vcomp_coeff (hq : 1 ≤ q) (hF : IsBoxSmooth N (q + 1) F₀)
       fun z => Evec F₀ j X z i + gradComp (q + 1) (Pchain (q + 1) f₀ F₀ j) X i z := rfl
   refine ⟨fun k => ?_, ?_⟩
   · rw [e, smoothFourierCoeff_add hEc hGc k, mul_add, hEk k,
-      omega_mul_coeff_gradComp (q + 1) _ X (by omega) i k, Rmap, lp.coeFn_add, Pi.add_apply]
+      omega_mul_coeff_gradComp (q + 1) _ X (by omega) i k, Rmap, FunLike.coe_add, Pi.add_apply]
   · rw [e, smoothFourierCoeff_add hEc hGc 0, hE0,
       smoothFourierCoeff_gradComp_zero (q + 1) _ X (by omega) i, add_zero]
 
@@ -785,7 +785,7 @@ theorem chainInv_succ (hq : 1 ≤ q) (hF : IsBoxSmooth N (q + 1) F₀)
   · rw [hgcoef X k]
     change (∑ i : Fin 2, fderiv ℝ (Rmap (q + 1) F₀ j (Pchain (q + 1) f₀ F₀ j) i) X
       (basisVec i)) k = _
-    rw [Fin.sum_univ_two, lp.coeFn_add, Pi.add_apply, hslow 0 X k, hslow 1 X k]
+    rw [Fin.sum_univ_two, FunLike.coe_add, Pi.add_apply, hslow 0 X k, hslow 1 X k]
     ring
   · rw [hgcoef X 0, hsp0 0 X, hsp0 1 X]
     simp

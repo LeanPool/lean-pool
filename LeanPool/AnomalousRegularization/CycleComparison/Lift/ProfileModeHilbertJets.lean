@@ -966,7 +966,8 @@ theorem transverseFourierModeH1_derivative_ae (par : Fin 2) (n : ℤ) (j : Fin 2
     classicalCellJet (transverseFourierMode par n) ⟨⟨1, by decide⟩, fun _ => j⟩ z at hz
   rw [hz]
   simp only [classicalCellJet, zero_lt_one, dite_true]
-  change fderiv ℝ (fun y : Vec 2 => fourier n (y par.rev : AddCircle (1 : ℝ))) z (basisVec j) = _
+  change fderiv ℝ
+    (fun y : Vec 2 => AddCircle.fourier n (y par.rev : AddCircle (1 : ℝ))) z (basisVec j) = _
   rw [fderiv_profile_basis _ ((profileFourier_character_contDiff n).differentiable (by simp)),
     profileFourier_character_deriv]
   rfl

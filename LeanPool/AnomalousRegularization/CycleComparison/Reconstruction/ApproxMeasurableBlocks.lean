@@ -55,139 +55,147 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
   [∀ i, FiniteDimensional ℝ (h i)] [DecidableEq ι]
   [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
 
+section
+
+variable {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ} {Φ : ℕ → ℝ → Vec 2 → ℝ}
+  (hseqΦ : IsOCStreamSeq α q Λ ζ Φ) (hm : 1 ≤ m) (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ)
+  (hφs : IsAdmissibleStream (Φ (m - 1))) {ν B : ℝ} (hν : 0 < ν) (hB : 0 < B) {ρ E : ℝ}
+  (hρ : 0 < ρ) {D : ℕ} {Pc : Type*} {Ctx : Pc → Type*} (F : ChartedFamily ι h D Pc Ctx)
+  (actual : ∀ p, Ctx p) (K : ι → ℕ) (hdesc : F.IsDescending K)
+  (htorus : IsTorusCompatible F actual E) (T : F.Atlas) {tA tZ : ℝ} (htAZ : tA ≤ tZ)
+  (hTcons : T.IsConsecutiveClosed (Icc tA tZ))
+  (hTcov : T.CoversQuiet (ocQuietTimes α q Λ ζ m) (Icc tA tZ))
+  (hTq : T.IsQuiet ν (ocEpsilon q Λ m) E)
+  (hTact : ∀ p q' (hpq : T.adjacent p q'),
+    ((F.piece p).output ∩ (F.piece q').output ∩ Icc tA tZ).Nonempty →
+      T.sameCtx p q' hpq (actual p) (actual q'))
+  (pp : ℤ → Pc)
+  (hpp : ∀ k ∈ ocObsPulses α q Λ m tA tZ,
+    (F.piece (pp k)).label = ocPulseChartIndex α q Λ m k ∧
+    (∀ t, ⇑((F.piece (pp k)).material t) = ocChart α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q
+      Λ m k) t) ∧
+    ocPulseWindow α q Λ m k ∩ Icc tA tZ ⊆ (F.piece (pp k)).output)
+  (hppinj : Set.InjOn pp ↑(ocObsPulses α q Λ m tA tZ)) {Cpart : ℝ}
+  (hpart : IsLiftPartition (ocObsPulses α q Λ m tA tZ) (fun k => F.weight (pp k))
+    (ocPulseWindow α q Λ m) (ocQuietTimes α q Λ ζ m) (Icc tA tZ) (ocTau α q Λ m) Cpart)
+  (hquiet : F.IsFastIndependentOn (ocTrimmedQuietTimes α q Λ ζ m ∩ Icc tA tZ))
+  {π : ι → ℝ} {e₀ ν₀ B₀' ρ₀ E₀ ℓ₀ dstar₀ εc₀ lam₀ : ℝ} {par : ℤ → Fin 2}
+  {V : ℤ → ℝ → ℝ → ℝ} {H N K₀ k₀ L qs qf : ℕ} {CG Cw : ℕ → ℝ} {Cj : ℕ → ℕ → ℝ}
+  {edgeM : ι → ι → ℝ} {Θ : ℝ}
+  (P : ∀ k ∈ ocObsPulses α q Λ m tA tZ,
+    IsLiftSetting (pulseLiftData α q Λ m ζ (Φ (m - 1)) hφs ν B ρ (ρ / E) k (F.fiber (pp k)
+      (actual (pp k)))) π
+      (max (((k : ℝ) - 61 / 48) * ocTau α q Λ m) tA / ocEll q Λ m ν ^ 2)
+      (min (((k : ℝ) + 61 / 48) * ocTau α q Λ m) tZ / ocEll q Λ m ν ^ 2)
+      e₀ ν₀ B₀' ρ₀ E₀ ℓ₀ dstar₀ εc₀ lam₀ (par k) (V k) H N K₀ k₀ L qs qf CG Cw Cj edgeM Θ)
+  (hDsZ : D ≤ max (k₀ + 1) (L + 2)) (Cc : ℤ → ℕ → ℕ → LiftCoeff ι h)
+  (hseq : ∀ k ∈ ocObsPulses α q Λ m tA tZ,
+    IsLiftSequence (pulseLiftData α q Λ m ζ (Φ (m - 1)) hφs ν B ρ (ρ / E) k (F.fiber (pp k)
+      (actual (pp k)))) (K₀ + D + 2) (max (k₀ + 1) (L + 2))
+      (max (((k : ℝ) - 61 / 48) * ocTau α q Λ m) tA / ocEll q Λ m ν ^ 2)
+      (min (((k : ℝ) + 61 / 48) * ocTau α q Λ m) tZ / ocEll q Λ m ν ^ 2) N H (Cc k))
+  (sXc sZc Acl : ℕ) (hAcl : 1 ≤ Acl) (hXc : 1 ≤ sXc) (hZc : 1 ≤ sZc)
+  (hX : sXc ≤ K₀ + D + 2) (hZ : sZc ≤ max (k₀ + 1) (L + 2))
+
+variable {Bc : ℝ} {Dl kc Nf r₀ : ℕ}
+  {AD : ∀ d : Finset.Icc 2 Dl, ℝ → Vec 2 →
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+  {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 Dl), ℝ → Vec 2 →
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : Fin 2 => h v))}
+  {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {f0 : ∀ v, TorusHk Nf (h v)}
+  {W : ∀ v, ℝ → TorusHk (kc + 1 + Dl) (h v)}
+  {Fc : ∀ v, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => h v))}
+  (hcd : IsCoarseDefect tA tZ Bc (streamVel (Φ (m - 1))) Dl H kc Nf AD CE Jm f0 W Fc)
+  (aRep : ℝ → Vec 2 → ∀ i, h i)
+  (hrep : ∀ s ∈ Icc tA tZ, ∀ v, IsClassicalRep (W v s) (fun x => aRep s x v) r₀)
+  (hDl : 2 ≤ Dl) (hDr : Dl ≤ r₀) (hrK : r₀ ≤ kc + 1 + Dl)
+  (hmean : ∀ r ∈ Finset.range (H + 1), IsMeanPresentation (Icc tA tZ) Dl r AD CE Jm
+    (gluedMean (ocObsPulses α q Λ m tA tZ) (fun k => F.weight (pp k)) (ocEll q Λ m ν ^ 2) ρ
+      (ocDStar q Λ m ν B / ρ) N r (fun k => pulseLiftData α q Λ m ζ (Φ (m - 1)) hφs ν B ρ
+        (ρ / E) k (F.fiber (pp k) (actual (pp k)))) Cc
+      (fun k => ocChart α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k))
+      (fun k => ocChartInv α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k))))
+  (hAD : ∀ s ∈ Icc tA tZ, ∀ d, ContDiff ℝ 1 (AD d s))
+  (hADp : ∀ s ∈ Icc tA tZ, ∀ d, AVenhance.IsZ2Periodic (AD d s))
+  (hCE : ∀ s ∈ Icc tA tZ, ∀ r ∈ Finset.Icc 1 H, ∀ v u d, ContDiff ℝ 1 (CE r v u d s))
+  (hCEp : ∀ s ∈ Icc tA tZ, ∀ r ∈ Finset.Icc 1 H, ∀ v u d,
+    AVenhance.IsZ2Periodic (CE r v u d s))
+  (hbc : ∀ s, Continuous (streamVel (Φ (m - 1)) s))
+  (hbp : ∀ s, AVenhance.IsZ2Periodic (streamVel (Φ (m - 1)) s))
+  (hbm : ∀ s, Continuous (streamVel (Φ m) s))
+
+variable (n : ℕ) (Vc : ℤ → ℕ → ℕ → ℝ → Vec 2 → Vec 2 → Fin 2 → ∀ i, h i)
+  (hV : ∀ k ∈ ocObsPulses α q Λ m tA tZ, ∀ hh, hh ≤ H →
+    ∀ τ ∈ Icc (max (((k : ℝ) - 61 / 48) * ocTau α q Λ m) tA / ocEll q Λ m ν ^ 2)
+      (min (((k : ℝ) + 61 / 48) * ocTau α q Λ m) tZ / ocEll q Λ m ν ^ 2),
+    IsCleanupChain sXc sZc Acl
+      (tailScalarField (fun _ => 0) N D (ocDStar q Λ m ν B / ρ) (chartField (coarseCoeff n W)
+        (coarseMode n) (ocChart α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k))
+        (ocEll q Λ m ν ^ 2) ρ) τ)
+      (tailFluxField (fun n' => tailFluxCoefficient (par k) (pulseLiftData α q Λ m ζ (Φ (m - 1))
+        hφs ν B ρ (ρ / E) k (F.fiber (pp k) (actual (pp k)))) (Cc k) N hh n') N D
+        (ocDStar q Λ m ν B / ρ) (chartField (coarseCoeff n W) (coarseMode n)
+          (ocChart α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k)) (ocEll q Λ m ν ^ 2) ρ)
+              τ)
+      (fun j => Vc k hh j τ))
+  (sXl sZl : ℕ) (hXl : 1 ≤ sXl) (hZl : 1 ≤ sZl)
+  (Vn : ℤ → ℕ → ℕ → ℕ → ℝ → Vec 2 → Vec 2 → Fin 2 → ∀ i, h i)
+  (hVn : ∀ k ∈ ocObsPulses α q Λ m tA tZ, ∀ hh, hh ≤ H → ∀ n', n' < N →
+    ∀ τ ∈ Icc (max (((k : ℝ) - 61 / 48) * ocTau α q Λ m) tA / ocEll q Λ m ν ^ 2)
+      (min (((k : ℝ) + 61 / 48) * ocTau α q Λ m) tZ / ocEll q Λ m ν ^ 2),
+    IsCleanupChain sXl sZl Acl
+      (liftApply (n' + 1) (Cc k hh (n' + 1)) (fun s X => fluxApproxDiv n Fc (ocEll q Λ m ν ^ 2 *
+          s)
+        (ocChart α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k) (ocEll q Λ m ν ^ 2 * s)
+          (ρ • X))) τ)
+      (fun _ _ _ => 0) (fun j => Vn k hh n' j τ))
+
+variable (hUc : ∀ s ∈ Icc tA tZ, ∀ v, ContDiff ℝ 1 (fun y =>
+    obsGlued α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ (fun k => F.weight (pp k)) N H Cc
+      (coarseTraj n W) s y v))
+  (hEc : ∀ s ∈ Icc tA tZ, ∀ v, Continuous (fun x => edgeFluxOf K
+    (edgeCoefficient F ν (ocEpsilon q Λ m) E actual K) s
+    (obsGlued α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ (fun k => F.weight (pp k)) N H Cc
+      (coarseTraj n W) s) v x))
+  (hTFc : ∀ s ∈ Icc tA tZ, ∀ v (a₀ : Fin 2), Continuous (fun x =>
+    gluedTailFlux (ocObsPulses α q Λ m tA tZ) (fun k => F.weight (pp k))
+      (fun k => ocChartInv α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k)) H N Acl
+      (ocDStar q Λ m ν B / ρ) (ocEll q Λ m ν ^ 2) ρ (ocEpsilon q Λ m) Vc s x a₀ v))
+  (hTfc : ∀ s ∈ Icc tA tZ, ∀ v, Continuous (fun x =>
+    gluedTailForce (ocObsPulses α q Λ m tA tZ) (fun k => F.weight (pp k))
+      (fun k => ocChartInv α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k)) H N Acl
+      (ocDStar q Λ m ν B / ρ) (ocEll q Λ m ν ^ 2) ρ (ocEpsilon q Λ m) Vc s x v))
+  (hLFc : ∀ s ∈ Icc tA tZ, ∀ v (a₀ : Fin 2), Continuous (fun x =>
+    gluedLiftFlux (ocObsPulses α q Λ m tA tZ) (fun k => F.weight (pp k))
+      (fun k => ocChartInv α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k)) H N Acl
+      (ocDStar q Λ m ν B / ρ) (ocEll q Λ m ν ^ 2) ρ (ocEpsilon q Λ m) Vn s x a₀ v))
+  (hLfc : ∀ s ∈ Icc tA tZ, ∀ v, Continuous (fun x =>
+    gluedLiftForce (ocObsPulses α q Λ m tA tZ) (fun k => F.weight (pp k))
+      (fun k => ocChartInv α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k)) H N Acl
+      (ocDStar q Λ m ν B / ρ) (ocEll q Λ m ν ^ 2) ρ (ocEpsilon q Λ m) Vn s x v))
+  (hEN : ∀ s ∈ Icc tA tZ, ContDiff ℝ (N : ℕ∞)
+    (defectRemainder n (streamVel (Φ (m - 1))) Dl H AD CE Jm W aRep s))
+  (hENc : ∀ s ∈ Icc tA tZ, ∀ v, Continuous (fun x =>
+    obsGlued α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ (fun k => F.weight (pp k)) N H Cc
+      (defectRemainder n (streamVel (Φ (m - 1))) Dl H AD CE Jm W aRep) s x v))
+  (hGc : ∀ s ∈ Icc tA tZ, ∀ v, Continuous (fun x =>
+    obsGlued α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ (fun k => F.weight (pp k)) N H Cc
+      (fluxApproxDiv n Fc) s x v))
+  (hPc : ∀ s ∈ Icc tA tZ, ∀ v, ∀ k ∈ ocObsPulses α q Λ m tA tZ,
+    deriv (F.weight (pp k)) s ≠ 0 → Continuous (fun x =>
+    pulsePhysicalLift (ocEll q Λ m ν ^ 2) ρ (ocEpsilon q Λ m) (ocDStar q Λ m ν B / ρ) N H
+      (Cc k) (ocChart α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k))
+      (ocChartInv α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k)) (coarseTraj n W) s x
+      v))
+
+include hseqΦ hm hΛ hζ hν hB hρ hdesc htorus htAZ hTcons hTcov hTq hTact hpp hppinj
+  hpart hquiet P hDsZ hseq hAcl hXc hZc hX hZ hcd hrep hDl hDr hrK hmean hAD hADp hCE hCEp
+  hbc hbp hbm hV hXl hZl hVn hUc hEc hTFc hTfc hLFc hLfc hEN hENc hGc hPc
+
 /-- **The weak identity of the glued lift of a Galerkin approximant with its residual
 presentation.** -/
-theorem approx_weak_identity {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ} {Φ : ℕ → ℝ → Vec 2 → ℝ}
-    (hseqΦ : IsOCStreamSeq α q Λ ζ Φ) (hm : 1 ≤ m) (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ)
-    (hφs : IsAdmissibleStream (Φ (m - 1))) {ν B : ℝ} (hν : 0 < ν) (hB : 0 < B) {ρ E : ℝ}
-    (hρ : 0 < ρ) {D : ℕ} {Pc : Type*} {Ctx : Pc → Type*} (F : ChartedFamily ι h D Pc Ctx)
-    (actual : ∀ p, Ctx p) (K : ι → ℕ) (hdesc : F.IsDescending K)
-    (htorus : IsTorusCompatible F actual E) (T : F.Atlas) {tA tZ : ℝ} (htAZ : tA ≤ tZ)
-    (hTcons : T.IsConsecutiveClosed (Icc tA tZ))
-    (hTcov : T.CoversQuiet (ocQuietTimes α q Λ ζ m) (Icc tA tZ))
-    (hTq : T.IsQuiet ν (ocEpsilon q Λ m) E)
-    (hTact : ∀ p q' (hpq : T.adjacent p q'),
-      ((F.piece p).output ∩ (F.piece q').output ∩ Icc tA tZ).Nonempty →
-        T.sameCtx p q' hpq (actual p) (actual q'))
-    (pp : ℤ → Pc)
-    (hpp : ∀ k ∈ ocObsPulses α q Λ m tA tZ,
-      (F.piece (pp k)).label = ocPulseChartIndex α q Λ m k ∧
-      (∀ t, ⇑((F.piece (pp k)).material t) = ocChart α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q
-        Λ m k) t) ∧
-      ocPulseWindow α q Λ m k ∩ Icc tA tZ ⊆ (F.piece (pp k)).output)
-    (hppinj : Set.InjOn pp ↑(ocObsPulses α q Λ m tA tZ)) {Cpart : ℝ}
-    (hpart : IsLiftPartition (ocObsPulses α q Λ m tA tZ) (fun k => F.weight (pp k))
-      (ocPulseWindow α q Λ m) (ocQuietTimes α q Λ ζ m) (Icc tA tZ) (ocTau α q Λ m) Cpart)
-    (hquiet : F.IsFastIndependentOn (ocTrimmedQuietTimes α q Λ ζ m ∩ Icc tA tZ))
-    {π : ι → ℝ} {e₀ ν₀ B₀' ρ₀ E₀ ℓ₀ dstar₀ εc₀ lam₀ : ℝ} {par : ℤ → Fin 2}
-    {V : ℤ → ℝ → ℝ → ℝ} {H N K₀ k₀ L qs qf : ℕ} {CG Cw : ℕ → ℝ} {Cj : ℕ → ℕ → ℝ}
-    {edgeM : ι → ι → ℝ} {Θ : ℝ}
-    (P : ∀ k ∈ ocObsPulses α q Λ m tA tZ,
-      IsLiftSetting (pulseLiftData α q Λ m ζ (Φ (m - 1)) hφs ν B ρ (ρ / E) k (F.fiber (pp k)
-        (actual (pp k)))) π
-        (max (((k : ℝ) - 61 / 48) * ocTau α q Λ m) tA / ocEll q Λ m ν ^ 2)
-        (min (((k : ℝ) + 61 / 48) * ocTau α q Λ m) tZ / ocEll q Λ m ν ^ 2)
-        e₀ ν₀ B₀' ρ₀ E₀ ℓ₀ dstar₀ εc₀ lam₀ (par k) (V k) H N K₀ k₀ L qs qf CG Cw Cj edgeM Θ)
-    (hDsZ : D ≤ max (k₀ + 1) (L + 2)) (Cc : ℤ → ℕ → ℕ → LiftCoeff ι h)
-    (hseq : ∀ k ∈ ocObsPulses α q Λ m tA tZ,
-      IsLiftSequence (pulseLiftData α q Λ m ζ (Φ (m - 1)) hφs ν B ρ (ρ / E) k (F.fiber (pp k)
-        (actual (pp k)))) (K₀ + D + 2) (max (k₀ + 1) (L + 2))
-        (max (((k : ℝ) - 61 / 48) * ocTau α q Λ m) tA / ocEll q Λ m ν ^ 2)
-        (min (((k : ℝ) + 61 / 48) * ocTau α q Λ m) tZ / ocEll q Λ m ν ^ 2) N H (Cc k))
-    (sXc sZc Acl : ℕ) (hAcl : 1 ≤ Acl) (hXc : 1 ≤ sXc) (hZc : 1 ≤ sZc)
-    (hX : sXc ≤ K₀ + D + 2) (hZ : sZc ≤ max (k₀ + 1) (L + 2))
-    -- the coarse family
-    {Bc : ℝ} {Dl kc Nf r₀ : ℕ}
-    {AD : ∀ d : Finset.Icc 2 Dl, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
-    {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 Dl), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => h v))}
-    {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {f0 : ∀ v, TorusHk Nf (h v)}
-    {W : ∀ v, ℝ → TorusHk (kc + 1 + Dl) (h v)}
-    {Fc : ∀ v, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => h v))}
-    (hcd : IsCoarseDefect tA tZ Bc (streamVel (Φ (m - 1))) Dl H kc Nf AD CE Jm f0 W Fc)
-    (aRep : ℝ → Vec 2 → ∀ i, h i)
-    (hrep : ∀ s ∈ Icc tA tZ, ∀ v, IsClassicalRep (W v s) (fun x => aRep s x v) r₀)
-    (hDl : 2 ≤ Dl) (hDr : Dl ≤ r₀) (hrK : r₀ ≤ kc + 1 + Dl)
-    (hmean : ∀ r ∈ Finset.range (H + 1), IsMeanPresentation (Icc tA tZ) Dl r AD CE Jm
-      (gluedMean (ocObsPulses α q Λ m tA tZ) (fun k => F.weight (pp k)) (ocEll q Λ m ν ^ 2) ρ
-        (ocDStar q Λ m ν B / ρ) N r (fun k => pulseLiftData α q Λ m ζ (Φ (m - 1)) hφs ν B ρ
-          (ρ / E) k (F.fiber (pp k) (actual (pp k)))) Cc
-        (fun k => ocChart α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k))
-        (fun k => ocChartInv α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k))))
-    (hAD : ∀ s ∈ Icc tA tZ, ∀ d, ContDiff ℝ 1 (AD d s))
-    (hADp : ∀ s ∈ Icc tA tZ, ∀ d, AVenhance.IsZ2Periodic (AD d s))
-    (hCE : ∀ s ∈ Icc tA tZ, ∀ r ∈ Finset.Icc 1 H, ∀ v u d, ContDiff ℝ 1 (CE r v u d s))
-    (hCEp : ∀ s ∈ Icc tA tZ, ∀ r ∈ Finset.Icc 1 H, ∀ v u d,
-      AVenhance.IsZ2Periodic (CE r v u d s))
-    (hbc : ∀ s, Continuous (streamVel (Φ (m - 1)) s))
-    (hbp : ∀ s, AVenhance.IsZ2Periodic (streamVel (Φ (m - 1)) s))
-    (hbm : ∀ s, Continuous (streamVel (Φ m) s))
-    -- the approximant and its cleanup chains
-    (n : ℕ) (Vc : ℤ → ℕ → ℕ → ℝ → Vec 2 → Vec 2 → Fin 2 → ∀ i, h i)
-    (hV : ∀ k ∈ ocObsPulses α q Λ m tA tZ, ∀ hh, hh ≤ H →
-      ∀ τ ∈ Icc (max (((k : ℝ) - 61 / 48) * ocTau α q Λ m) tA / ocEll q Λ m ν ^ 2)
-        (min (((k : ℝ) + 61 / 48) * ocTau α q Λ m) tZ / ocEll q Λ m ν ^ 2),
-      IsCleanupChain sXc sZc Acl
-        (tailScalarField (fun _ => 0) N D (ocDStar q Λ m ν B / ρ) (chartField (coarseCoeff n W)
-          (coarseMode n) (ocChart α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k))
-          (ocEll q Λ m ν ^ 2) ρ) τ)
-        (tailFluxField (fun n' => tailFluxCoefficient (par k) (pulseLiftData α q Λ m ζ (Φ (m - 1))
-          hφs ν B ρ (ρ / E) k (F.fiber (pp k) (actual (pp k)))) (Cc k) N hh n') N D
-          (ocDStar q Λ m ν B / ρ) (chartField (coarseCoeff n W) (coarseMode n)
-            (ocChart α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k)) (ocEll q Λ m ν ^ 2) ρ)
-                τ)
-        (fun j => Vc k hh j τ))
-    (sXl sZl : ℕ) (hXl : 1 ≤ sXl) (hZl : 1 ≤ sZl)
-    (Vn : ℤ → ℕ → ℕ → ℕ → ℝ → Vec 2 → Vec 2 → Fin 2 → ∀ i, h i)
-    (hVn : ∀ k ∈ ocObsPulses α q Λ m tA tZ, ∀ hh, hh ≤ H → ∀ n', n' < N →
-      ∀ τ ∈ Icc (max (((k : ℝ) - 61 / 48) * ocTau α q Λ m) tA / ocEll q Λ m ν ^ 2)
-        (min (((k : ℝ) + 61 / 48) * ocTau α q Λ m) tZ / ocEll q Λ m ν ^ 2),
-      IsCleanupChain sXl sZl Acl
-        (liftApply (n' + 1) (Cc k hh (n' + 1)) (fun s X => fluxApproxDiv n Fc (ocEll q Λ m ν ^ 2 *
-            s)
-          (ocChart α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k) (ocEll q Λ m ν ^ 2 * s)
-            (ρ • X))) τ)
-        (fun _ _ _ => 0) (fun j => Vn k hh n' j τ))
-    -- the continuity of the pieces on the cell
-    (hUc : ∀ s ∈ Icc tA tZ, ∀ v, ContDiff ℝ 1 (fun y =>
-      obsGlued α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ (fun k => F.weight (pp k)) N H Cc
-        (coarseTraj n W) s y v))
-    (hEc : ∀ s ∈ Icc tA tZ, ∀ v, Continuous (fun x => edgeFluxOf K
-      (edgeCoefficient F ν (ocEpsilon q Λ m) E actual K) s
-      (obsGlued α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ (fun k => F.weight (pp k)) N H Cc
-        (coarseTraj n W) s) v x))
-    (hTFc : ∀ s ∈ Icc tA tZ, ∀ v (a₀ : Fin 2), Continuous (fun x =>
-      gluedTailFlux (ocObsPulses α q Λ m tA tZ) (fun k => F.weight (pp k))
-        (fun k => ocChartInv α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k)) H N Acl
-        (ocDStar q Λ m ν B / ρ) (ocEll q Λ m ν ^ 2) ρ (ocEpsilon q Λ m) Vc s x a₀ v))
-    (hTfc : ∀ s ∈ Icc tA tZ, ∀ v, Continuous (fun x =>
-      gluedTailForce (ocObsPulses α q Λ m tA tZ) (fun k => F.weight (pp k))
-        (fun k => ocChartInv α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k)) H N Acl
-        (ocDStar q Λ m ν B / ρ) (ocEll q Λ m ν ^ 2) ρ (ocEpsilon q Λ m) Vc s x v))
-    (hLFc : ∀ s ∈ Icc tA tZ, ∀ v (a₀ : Fin 2), Continuous (fun x =>
-      gluedLiftFlux (ocObsPulses α q Λ m tA tZ) (fun k => F.weight (pp k))
-        (fun k => ocChartInv α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k)) H N Acl
-        (ocDStar q Λ m ν B / ρ) (ocEll q Λ m ν ^ 2) ρ (ocEpsilon q Λ m) Vn s x a₀ v))
-    (hLfc : ∀ s ∈ Icc tA tZ, ∀ v, Continuous (fun x =>
-      gluedLiftForce (ocObsPulses α q Λ m tA tZ) (fun k => F.weight (pp k))
-        (fun k => ocChartInv α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k)) H N Acl
-        (ocDStar q Λ m ν B / ρ) (ocEll q Λ m ν ^ 2) ρ (ocEpsilon q Λ m) Vn s x v))
-    (hEN : ∀ s ∈ Icc tA tZ, ContDiff ℝ (N : ℕ∞)
-      (defectRemainder n (streamVel (Φ (m - 1))) Dl H AD CE Jm W aRep s))
-    (hENc : ∀ s ∈ Icc tA tZ, ∀ v, Continuous (fun x =>
-      obsGlued α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ (fun k => F.weight (pp k)) N H Cc
-        (defectRemainder n (streamVel (Φ (m - 1))) Dl H AD CE Jm W aRep) s x v))
-    (hGc : ∀ s ∈ Icc tA tZ, ∀ v, Continuous (fun x =>
-      obsGlued α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ (fun k => F.weight (pp k)) N H Cc
-        (fluxApproxDiv n Fc) s x v))
-    (hPc : ∀ s ∈ Icc tA tZ, ∀ v, ∀ k ∈ ocObsPulses α q Λ m tA tZ,
-      deriv (F.weight (pp k)) s ≠ 0 → Continuous (fun x =>
-      pulsePhysicalLift (ocEll q Λ m ν ^ 2) ρ (ocEpsilon q Λ m) (ocDStar q Λ m ν B / ρ) N H
-        (Cc k) (ocChart α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k))
-        (ocChartInv α q Λ m (Φ (m - 1)) hφs (ocPulseChartIndex α q Λ m k)) (coarseTraj n W) s x
-        v)) :
+theorem approx_weak_identity :
     ∀ t ∈ Icc tA tZ, ∀ v, ∀ φ : Vec 2 → h v, ContDiff ℝ (⊤ : ℕ∞) φ → AVenhance.IsZ2Periodic φ →
       CoupledWeakIdentity (volume.restrict unitCube) ν tA t (streamVel (Φ m))
         (fun x => obsGlued α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ (fun k => F.weight (pp k)) N H Cc
@@ -289,17 +297,7 @@ theorem approx_weak_identity {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ} {Φ : 
       exact continuous_const
     · exact (hPc s hs v k hk hd).const_smul _
   refine coupledWeakIdentity_of_isPrimOn (μ := volume.restrict unitCube) (streamVel (Φ m))
-    (fun s x => obsGlued α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ (fun k => F.weight (pp k)) N H Cc
-      (coarseTraj n W) s x v) φ (fun k x => fderiv ℝ φ x (basisVec k))
-    (fun s k x => fderiv ℝ (fun y => obsGlued α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ
-      (fun k => F.weight (pp k)) N H Cc (coarseTraj n W) s y v) x (basisVec k))
-    (fun s x => edgeFluxOf K (edgeCoefficient F ν (ocEpsilon q Λ m) E actual K) s
-      (obsGlued α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ (fun k => F.weight (pp k)) N H Cc
-        (coarseTraj n W) s) v x)
-    (approxFlux α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ (fun k => F.weight (pp k)) H N Acl Vc Vn
-      n Fc v)
-    (approxForce α q Λ m (Φ (m - 1)) hφs ν B ρ tA tZ (fun k => F.weight (pp k)) H N Acl Cc Vc
-      Vn n (streamVel (Φ (m - 1))) Dl AD CE Jm W aRep v) _ hprim ?_ ?_ ?_ t ht
+    field φ (fun k x => fderiv ℝ φ x (basisVec k)) jet _ _ _ _ hprim ?_ ?_ ?_ t ht
   · intro s hs
     have hsI : s ∈ Icc tA tZ := Ioc_subset_Icc_self hs
     let mean r := gluedMean (ocObsPulses α q Λ m tA tZ) (fun k => F.weight (pp k))
@@ -401,6 +399,8 @@ theorem approx_weak_identity {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ} {Φ : 
       s (iB s hsI) (iD s hsI) (iE s hsI) (iF1 s hsI) (iF2 s) (iF3 s hsI) (ig1 s hsI)
       (ig2 s hsI) (ig3 s hsI) (ig4 s hsI)
 
+end
+
 end AVRegularity.CycleComparison.Reconstruction
 end
 
@@ -438,9 +438,9 @@ structure ReconWindowAt {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → T
     (CGl Cw : ℕ → ℝ) (Ca : ℝ) (bM : ι → ι → ℝ) (Sb : ℝ)
     (aC B₀C lamC : ℝ) (pc Jc kc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Aedge : Matrix ι ι ℝ) (Cstar Θc : ℝ) (f0 : ∀ v, TorusHk
       (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v))
@@ -544,9 +544,9 @@ abbrev ReconWindow {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     (CGl Cw : ℕ → ℝ) (Ca : ℝ) (bM : ι → ι → ℝ) (Sb : ℝ)
     (aC B₀C lamC : ℝ) (pc Jc kc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Aedge : Matrix ι ι ℝ) (Cstar Θc : ℝ) (f0 : ∀ v, TorusHk
       (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v))
@@ -822,7 +822,7 @@ theorem chartFrame_clamped_measurable {F : Type*} [MeasurableSpace F] {tA tZ a b
     Measurable fun τ =>
       f (c * Set.projIcc a b hab τ) (χ (c * Set.projIcc a b hab τ) (ρ • X)) := by
   have hθc : Continuous fun τ => c * (Set.projIcc a b hab τ : ℝ) :=
-    continuous_const.mul (continuous_subtype_val.comp (continuous_projIcc (h := hab)))
+    continuous_const.mul (continuous_subtypeVal.comp (continuous_projIcc (h := hab)))
   have hθ : Continuous fun τ => (⟨c * (Set.projIcc a b hab τ : ℝ),
       hwin _ (Set.projIcc a b hab τ).2⟩ : Set.Icc tA tZ) := hθc.subtype_mk _
   have hy : Continuous fun τ => χ (c * Set.projIcc a b hab τ) (ρ • X) :=
@@ -890,7 +890,8 @@ theorem jointlyMeas_fluxApproxDiv {ι : Type*} [Fintype ι] [DecidableEq ι] {h 
       (fluxApprox_component_contDiff n (fun v => Fc v s) j v).of_le
         (order_natCast_le_top _)⟩
   change Measurable fun q : Set.Icc tA tZ × Vec 2 => fun v =>
-    ∑ j : Fin 2, fderiv ℝ (fun y => fluxApprox n (fun v => Fc v q.1) y j v) q.2 (basisVec j)
+    ∑ j : Fin 2, fderiv ℝ (fun y => fluxApprox n (fun v => Fc v q.1) y j v) q.2
+      (basisVec j)
   exact Measurable.of_eval fun v => (JMF.sum _ fun j _ => (hc v j).dbasis j).1
 
 end Coarse
@@ -946,9 +947,9 @@ theorem jointlyMeas_classicalDefectField {ι : Type*} [Fintype ι] {h : ι → T
     [∀ i, CompleteSpace (h i)]
     {tA tZ : ℝ} {b : ℝ → Vec 2 → Vec 2} {Dl H : ℕ}
     {AD : ∀ d : Finset.Icc 2 Dl, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 Dl), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} (hDl : 2 ≤ Dl)
     (hbm : Measurable fun q : Set.Icc tA tZ × Vec 2 => b q.1 q.2)
@@ -967,9 +968,9 @@ theorem jointlyMeas_classicalDefectField {ι : Type*} [Fintype ι] {h : ι → T
     by_cases hr0 : r = 0
     · simp only [classicalGradeFlux, ite_eq_left hr0]
       refine JMF.add (JMF.sum _ fun l _ => ?_) (JMF.sum _ fun d _ => JMF.sum _ fun α _ => ?_)
-      · exact JMF.smul_time (c := fun s => Jm s j l) ((hJm j l).comp measurable_subtype_coe)
+      · exact JMF.smul_time (c := fun s => Jm s j l) ((hJm j l).comp measurable_subtypeVal)
           (JMF.dbasis ((ha v).mono (by omega)) l)
-      · have hdD : (d : ℕ) ≤ Dl := (Finset.mem_Icc.1 d.2).2
+      · have hdD : (d : ℕ) ≤ Dl := (Finset.mem_Icc.1 d.property).2
         have hAD1 : JMF tA tZ 1 (AD d) :=
           ⟨hADm d, fun s hs => by exact_mod_cast hAD s hs d⟩
         exact JMF.smul_coeff (JMF.proj (JMF.clm_apply hAD1 (JMF.const _)) j)
@@ -978,7 +979,7 @@ theorem jointlyMeas_classicalDefectField {ι : Type*} [Fintype ι] {h : ι → T
         ⟨Nat.one_le_iff_ne_zero.2 hr0, Nat.lt_succ_iff.1 (Finset.mem_range.1 hr)⟩
       simp only [classicalGradeFlux, ite_eq_right hr0]
       refine JMF.sum _ fun u _ => JMF.sum _ fun d _ => ?_
-      have hdD : (d : ℕ) ≤ Dl := (Finset.mem_Icc.1 d.2).2
+      have hdD : (d : ℕ) ≤ Dl := (Finset.mem_Icc.1 d.property).2
       have hCE1 : JMF tA tZ 1 (CE r v u d) :=
         ⟨hCEm r hrI v u d, fun s hs => by exact_mod_cast hCE s hs r hrI v u d⟩
       exact JMF.proj (JMF.clm_apply hCE1
@@ -1033,9 +1034,9 @@ theorem jointlyMeas_defectRemainder {ι : Type*} [Fintype ι] [DecidableEq ι] {
     [∀ i, CompleteSpace (h i)]
     {tA tZ : ℝ} (n : ℕ) {b : ℝ → Vec 2 → Vec 2} {Dl H : ℕ}
     {AD : ∀ d : Finset.Icc 2 Dl, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 Dl), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h v))
     (aRep : ℝ → Vec 2 → ∀ i, h i) {r₀ : ℕ} (hDl : 2 ≤ Dl) (hDr : Dl ≤ r₀)
@@ -1062,7 +1063,8 @@ theorem jointlyMeas_defectRemainder {ι : Type*} [Fintype ι] [DecidableEq ι] {
     jointlyMeas_coarseProjField n (fun s => classicalDefectField b Dl H AD CE Jm aRep s)
       fun v => jointlyMeas_classicalDefectField hDl hbm hbc hJm hADm hAD hCEm hCE aRep haJ v
   have h2 : Measurable fun q : Set.Icc tA tZ × Vec 2 =>
-      (fun v => classicalDefectField b Dl H AD CE Jm (coarseTraj n W) q.1 v q.2 : ∀ v, h v) :=
+      (fun v => classicalDefectField b Dl H AD CE Jm (coarseTraj n W) q.1 v q.2 : ∀ v,
+        h v) :=
     Measurable.of_eval fun v =>
       jointlyMeas_classicalDefectField hDl hbm hbc hJm hADm hAD hCEm hCE (coarseTraj n W) hTJ v
   exact Measurable.fun_sub h1 h2

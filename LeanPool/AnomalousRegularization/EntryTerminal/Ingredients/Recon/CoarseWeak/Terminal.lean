@@ -147,7 +147,7 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 /-- The weak components have no births, hence grade `0`. -/
 theorem termWeak_grade_zero
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw
-      Ce cker j₀ M) (v : CompIn c.Gw.comps) : compGrade v.1 = 0 := by
+      Ce cker j₀ M) (v : CompIn c.Gw.comps) : compGrade v.val = 0 := by
   simp [compGrade, c.weak.2.2.2.2.1 v]
 
 /-- **W.b: the native input of the terminal frame.** -/
@@ -516,7 +516,7 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 theorem terminal_order_one_plain_diagonal
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw
       Ce cker j₀ M) (hDW : A.DW = 1)
-    (g : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root) :
+    (g : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root) :
     rootFluxOn (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀ c.Gw c.Gt' .plain g =
       rootDiagFlux c.Gw c.Gt' g := by
   classical
@@ -547,7 +547,7 @@ theorem terminal_order_one_mean_zero
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw
       Ce cker j₀ M) (x : TermResAux c) (hΛ : 128 ≤ A.Λ) (hA : A.Valid) (hM : j₀ + 2 ≤ M)
     (hDW : A.DW = 1) (hsZ : 1 ≤ sZT)
-    (a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root) (t : ℝ) (y : Vec 2)
+    (a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root) (t : ℝ) (y : Vec 2)
     (v : CompIn c.Gw.comps) :
     menuMeanFluxE (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT a t y v = 0 := by
   classical

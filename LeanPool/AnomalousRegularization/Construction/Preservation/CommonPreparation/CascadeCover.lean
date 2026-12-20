@@ -428,7 +428,7 @@ theorem measurable_icc_glue {Y T : Type*} [MeasurableSpace Y] [MeasurableSpace T
   let t : ℕ → Set (Set.Icc a b × Y) := fun k =>
     {z | (z.1 : ℝ) ∈ Set.Icc (a + k * δ) (min (a + (k + 1) * δ) b)}
   have htm : ∀ k, MeasurableSet (t k) := fun k =>
-    measurableSet_Icc.preimage (measurable_subtype_coe.comp measurable_fst)
+    measurableSet_Icc.preimage (measurable_subtypeVal.comp measurable_fst)
   have htU : ⋃ k, t k = Set.univ := by
     refine Set.eq_univ_of_forall fun z => Set.mem_iUnion.2 ?_
     obtain ⟨⟨s, hs1, hs2⟩, y⟩ := z
@@ -452,9 +452,9 @@ theorem measurable_icc_glue {Y T : Type*} [MeasurableSpace Y] [MeasurableSpace T
         (by have := min_le_left (a + (k + 1) * δ) b; nlinarith)
       have hemb : Measurable (fun z : t k =>
           ((⟨(z.1.1 : ℝ), z.2⟩ : Set.Icc (a + k * δ) (min (a + (k + 1) * δ) b)), z.1.2)) :=
-        ((measurable_subtype_coe.comp (measurable_fst.comp
-          measurable_subtype_coe)).subtype_mk).prodMk
-          (measurable_snd.comp measurable_subtype_coe)
+        ((measurable_subtypeVal.comp (measurable_fst.comp
+          measurable_subtypeVal)).subtype_mk).prodMk
+          (measurable_snd.comp measurable_subtypeVal)
       exact hloc'.comp hemb
     · have : IsEmpty (t k) := ⟨fun z => hk (z.2.1.trans z.1.1.2.2)⟩
       exact Subsingleton.measurable

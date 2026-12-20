@@ -140,8 +140,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 /-- The second term of `menuCovTruncFlux`: `(J_m - BI)∇(𝒞^p/p!)Z`. -/
 def covTruncGrad (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m p : ℕ)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : Fin 2 → hr v.val.root :=
   fun j => ∑ l : Fin 2, (ocRefFlux D.α D.q D.Λ D.ζ m (D.κ m) t - D.κ (m - 1) • 1) j l •
     gradE (fun y => ((p.factorial : ℝ)⁻¹) •
       (covOperator (menuCovPrimitive D Mn m t))^[p] (fun y' => aZ t y' v) y) x l
@@ -243,8 +243,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 of `P_p` in `menuFilterFlux`). -/
 def filterReadoutDefect (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G G' : GenStage D hr Dm b j₀) (m : ℕ) (E η₀ : ℝ)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (y : Vec 2) : Fin 2 → hr v.1.root :=
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (y : Vec 2) : Fin 2 → hr v.val.root :=
   WithLp.ofLp (readoutFlux m E η₀ (fun _ => True)
     (fun v' s y' => rootFluxDefect P seedK freshK φ₀ G G' aZ v' s y') v t y)
 
@@ -1008,8 +1008,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 /-- The commutator part of `G`. -/
 def gCommTerm (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m p : ℕ)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : Fin 2 → hr v.val.root :=
   ∑ l ∈ Finset.Icc 1 p, ((l.factorial : ℝ)⁻¹) • ∑ a' ∈ Finset.range l,
       (covOperator (menuCovPrimitive D Mn m t))^[a'] (commFluxE (streamVel (D.Φ (m - 1)) t)
         (menuCovPrimitive D Mn m t) ((covOperator (menuCovPrimitive D Mn m t))^[l - 1 - a']

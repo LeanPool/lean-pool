@@ -454,9 +454,9 @@ abbrev label' (k : ℤ) : ℝ → Vec 2 → Vec 2 :=
   fun s' y => c.D.flowOf (M - 1) (c.D.slotAnchor M k) y s'
 
 /-- The pulse term of the menu's glued mean flux of grade `r` (without its weight). -/
-def corePulseFlux (r : ℕ) (a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root) (k : ℤ) (t :
+def corePulseFlux (r : ℕ) (a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root) (k : ℤ) (t :
   ℝ)
-    (z : Vec 2) (v : CompIn c.Gw.comps) : Fin 2 → ScalarH v.1.root :=
+    (z : Vec 2) (v : CompIn c.Gw.comps) : Fin 2 → ScalarH v.val.root :=
   ∑ n ∈ Finset.Icc 2 (A.NT + A.Dt),
     if hk : Odd k then
       pulseMeanFluxEuler (c.D.cellScaleSq M) (liftLength c.D M)
@@ -487,7 +487,7 @@ theorem pulse_PF_eq (hΛ : 1 ≤ A.Λ) (hM : 1 ≤ M) (hcr : cr = 1) (hN : 1 ≤
     (ℓ : ℕ) (CGl Cw' : ℕ → ℝ) (Ca Sb Cg : ℝ) (qs qf : ℕ) (par : ℤ → Fin 2)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn c.Gw.comps → CompIn c.Gw.comps → ℝ)
     (hbody : ReconSettingBody c ℓ CGl Cw' Ca Sb Cg qs qf par V bM) (hseq : ReconSeqAt c ℓ)
-    (r : ℕ) (hr : r ≤ A.dW) (a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root)
+    (r : ℕ) (hr : r ≤ A.dW) (a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root)
     (ha : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) {t : ℝ} (ht : t ∈ Set.Icc c.tp (c.tp + rTobs c))
     {k : ℤ} (hk : k ∈ ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c))
     (hw : ocCutoff c.D.α c.D.q c.D.Λ M k t ≠ 0) (v : CompIn c.Gw.comps) (y : Vec 2) (j : Fin 2) :
@@ -551,7 +551,7 @@ theorem weight_eq' (k : ℤ) (hk : Odd k) (t : ℝ) :
 
 /-- **The glued mean flux of the menu as a weighted sum of pulse fluxes.** -/
 theorem gluedMeanFlux_eq (hΛ : 1 ≤ A.Λ) (r : ℕ)
-    (a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root) {t : ℝ}
+    (a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root) {t : ℝ}
     (ht : t ∈ Set.Icc c.tp (c.tp + rTobs c)) (z : Vec 2) (v : CompIn c.Gw.comps) :
     gluedMeanFlux c.Gw M {r} (Finset.Icc 2 (A.NT + A.Dt)) c.CcT a t z v =
       ∑ k ∈ ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c),
@@ -783,15 +783,15 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 Sobolev field (the same formula as `AVRegularity.coarseDefectFlux`). -/
 def ClassicalDefectFlux (B : ℝ) (D H : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (a : ℝ → Vec 2 → ∀ i, h i)
     (v : ι) (s : ℝ) (x : Vec 2) (k : Fin 2) : h v :=
   (∑ l : Fin 2, (Jm s k l - B * (1 : Matrix (Fin 2) (Fin 2) ℝ) k l) •
       orderedDerivative (fun _ : Fin 1 => l) (fun y => a s y v) x)
-    + (∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.1 - 1),
+    + (∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.val - 1),
         (AD d s x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k) •
           orderedDerivative α (fun y => a s y v) x)
     + (∑ r ∈ Finset.Icc 1 H, ∑ u : ι, ∑ d : Finset.Icc 2 D,
@@ -802,9 +802,9 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 fluxes agree. -/
 theorem coarseFlux_eq_classical (B : ℝ) (D H : ℕ) (hD : 1 ≤ D)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h v))
     (a : ℝ → Vec 2 → ∀ i, h i) (v : ι) (s : ℝ) (x : Vec 2)
@@ -816,12 +816,12 @@ theorem coarseFlux_eq_classical (B : ℝ) (D H : ℕ) (hD : 1 ≤ D)
   refine congrArg₂ (· + ·) (congrArg₂ (· + ·) ?_ ?_) ?_
   · exact Finset.sum_congr rfl fun l _ => by rw [hj v 1 (fun _ => l) hD]
   · refine Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun α _ => ?_
-    rw [hj v (d.1 - 1) α (by have := (Finset.mem_Icc.mp d.2).2; omega)]
+    rw [hj v (d.val - 1) α (by have := (Finset.mem_Icc.mp d.property).2; omega)]
   · refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun u _ =>
       Finset.sum_congr rfl fun d _ => ?_
-    have : (fun α : DerivativeWord2 (d.1 - 1) => torusJetOrder (W u s) (d.1 - 1) α x) =
+    have : (fun α : DerivativeWord2 (d.val - 1) => torusJetOrder (W u s) (d.val - 1) α x) =
         fun α => orderedDerivative α (fun y => a s y u) x :=
-      funext fun α => hj u (d.1 - 1) α (by have := (Finset.mem_Icc.mp d.2).2; omega)
+      funext fun α => hj u (d.val - 1) α (by have := (Finset.mem_Icc.mp d.property).2; omega)
     rw [this]
 
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
@@ -829,9 +829,9 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 jets of `a` up to order `D`, the pairings of the two fluxes against any test agree a.e. -/
 theorem pairing_ae_eq (B : ℝ) (D H : ℕ) (hD : 1 ≤ D)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h v))
     (a : ℝ → Vec 2 → ∀ i, h i) (v : ι) (s : ℝ) (φ : Vec 2 → h v)
@@ -867,10 +867,10 @@ variable (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread
 periodic in the position, for the jets of `aRep`. -/
 def ReconLettersFluxRegCl
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))) : Prop :=
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))) : Prop :=
   ∀ v : CompIn c.Gw.comps, ∀ s ∈ Set.Icc c.tp (c.tp + rTobs c),
     (∀ k : Fin 2, ContDiff ℝ 1 (fun y => ClassicalDefectFlux (c.D.κ (M - 1))
       (A.NT + A.Dt) A.dW AD CE (ocRefFlux c.D.α c.D.q c.D.Λ c.D.ζ M (c.D.κ M)) c.aRep v s y k)) ∧
@@ -882,10 +882,10 @@ def ReconMacroDivEqCl (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 
     (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT) : Prop :=
   ∀ (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ),
     ReconLettersBody c kc aC B₀C lamC AD CE Aedge Cstar Θc →
     (∀ r ∈ Finset.range (A.dW + 1), ReconGluedMeanAt c r) → ReconJetsAt c kc hW hf →
@@ -901,9 +901,9 @@ theorem reconMacroSwapAt_of_classical_steps (kc : ℕ)
     (hM : ReconMacroFluxReg c)
     (hL : ∀ (aC B₀C lamC : ℝ)
       (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-        PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+        PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
       (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-        (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
+        (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
           (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
       (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ),
       ReconLettersBody c kc aC B₀C lamC AD CE Aedge Cstar Θc → ReconLettersFluxRegCl c AD CE)
@@ -966,9 +966,9 @@ omit [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSp
 /-- **The classical flux is `C¹` in the position.** -/
 theorem classicalFlux_contDiff (B : ℝ) (D H : ℕ) (hD : 2 ≤ D)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (a : ℝ → Vec 2 → ∀ i, h i) (v : ι) (s : ℝ)
     (ha : ∀ u, ContDiff ℝ (D : ℕ∞) (fun y => a s y u))
@@ -984,21 +984,21 @@ theorem classicalFlux_contDiff (B : ℝ) (D H : ℕ) (hD : 2 ≤ D)
   · exact ((contDiff_piLp 2).1 (((hAD d).clm_apply contDiff_const : ContDiff ℝ 1 fun x =>
       AD d s x (WithLp.toLp 2 (Pi.single α (1 : ℝ)))))) k
   · exact AVRegularity.CycleComparison.Lift.orderedDerivative_contDiff _ 1 _
-      ((ha v).of_le (by have := (Finset.mem_Icc.mp d.2).2; exact_mod_cast (by omega :
-        1 + (d.1 - 1) ≤ D)))
+      ((ha v).of_le (by have := (Finset.mem_Icc.mp d.property).2; exact_mod_cast (by omega :
+        1 + (d.val - 1) ≤ D)))
   · refine (contDiff_piLp 2).1 ((hCE r hr v u d).clm_apply ?_) k
     refine PiLp.contDiff_toLp.comp (contDiff_pi.2 fun α => ?_)
     exact AVRegularity.CycleComparison.Lift.orderedDerivative_contDiff _ 1 _
-      ((ha u).of_le (by have := (Finset.mem_Icc.mp d.2).2; exact_mod_cast (by omega :
-        1 + (d.1 - 1) ≤ D)))
+      ((ha u).of_le (by have := (Finset.mem_Icc.mp d.property).2; exact_mod_cast (by omega :
+        1 + (d.val - 1) ≤ D)))
 
 omit [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)] in
 /-- **The classical flux is periodic in the position.** -/
 theorem classicalFlux_periodic (B : ℝ) (D H : ℕ) (hD : 2 ≤ D)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (a : ℝ → Vec 2 → ∀ i, h i) (v : ι) (s : ℝ)
     (ha : ∀ u, ContDiff ℝ (D : ℕ∞) (fun y => a s y u))
@@ -1015,13 +1015,13 @@ theorem classicalFlux_periodic (B : ℝ) (D H : ℕ) (hD : 2 ≤ D)
   refine congrArg₂ (· + ·) (congrArg₂ (· + ·) ?_ ?_) ?_
   · exact Finset.sum_congr rfl fun l _ => by rw [hper v 1 _ (by omega) n x]
   · refine Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun α _ => ?_
-    rw [hAD d n x, hper v (d.1 - 1) α (by have := (Finset.mem_Icc.mp d.2).2; omega) n x]
+    rw [hAD d n x, hper v (d.val - 1) α (by have := (Finset.mem_Icc.mp d.property).2; omega) n x]
   · refine Finset.sum_congr rfl fun r hr => Finset.sum_congr rfl fun u _ =>
       Finset.sum_congr rfl fun d _ => ?_
-    have : (fun α : DerivativeWord2 (d.1 - 1) =>
+    have : (fun α : DerivativeWord2 (d.val - 1) =>
         orderedDerivative α (fun y => a s y u) (x + latticeShift n)) =
         fun α => orderedDerivative α (fun y => a s y u) x :=
-      funext fun α => hper u (d.1 - 1) α (by have := (Finset.mem_Icc.mp d.2).2; omega) n x
+      funext fun α => hper u (d.val - 1) α (by have := (Finset.mem_Icc.mp d.property).2; omega) n x
     rw [hCE r hr v u d n x, this]
 
 end Generic
@@ -1041,10 +1041,10 @@ theorem reconLettersFluxRegCl (kc : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.1.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ)
     (hlet : ReconLettersBody c kc aC B₀C lamC AD CE Aedge Cstar Θc) :
     ReconLettersFluxRegCl c AD CE := by

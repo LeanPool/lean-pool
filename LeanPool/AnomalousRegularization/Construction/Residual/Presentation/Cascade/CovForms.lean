@@ -201,24 +201,24 @@ theorem readoutFlux_add_sel {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r
     [∀ r, InnerProductSpace ℝ (hr r)]
     {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ) (sel sel₁ sel₂ : Comp → Prop)
     (hsel : ∀ c ∈ S', sel c ↔ sel₁ c ∨ sel₂ c) (hdisj : ∀ c ∈ S', ¬ (sel₁ c ∧ sel₂ c))
-    (F : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.1.root))
+    (F : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.val.root))
     (v : CompIn S) (t : ℝ) (x : Vec 2) :
     readoutFlux (hr := hr) m E η₀ sel F v t x =
       readoutFlux m E η₀ sel₁ F v t x + readoutFlux m E η₀ sel₂ F v t x := by
   unfold readoutFlux
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  have hs := hsel v'.1 v'.2
-  have hd := hdisj v'.1 v'.2
-  by_cases hp : compParent m v'.1 = v.1
-  · by_cases h1 : sel₁ v'.1
-    · have h2 : ¬ sel₂ v'.1 := fun h2 => hd ⟨h1, h2⟩
-      have h3 : sel v'.1 := hs.2 (Or.inl h1)
+  have hs := hsel v'.val v'.property
+  have hd := hdisj v'.val v'.property
+  by_cases hp : compParent m v'.val = v.val
+  · by_cases h1 : sel₁ v'.val
+    · have h2 : ¬ sel₂ v'.val := fun h2 => hd ⟨h1, h2⟩
+      have h3 : sel v'.val := hs.2 (Or.inl h1)
       simp only [hp, h1, h2, h3, and_self, dite_true, and_false, dite_false, add_zero]
-    · by_cases h2 : sel₂ v'.1
-      · have h3 : sel v'.1 := hs.2 (Or.inr h2)
+    · by_cases h2 : sel₂ v'.val
+      · have h3 : sel v'.val := hs.2 (Or.inr h2)
         simp only [hp, h1, h2, h3, and_self, dite_true, and_false, dite_false, zero_add]
-      · have h3 : ¬ sel v'.1 := fun h3 => (hs.1 h3).elim h1 h2
+      · have h3 : ¬ sel v'.val := fun h3 => (hs.1 h3).elim h1 h2
         simp only [hp, h1, h2, h3, and_false, dite_false, add_zero]
   · simp only [hp, false_and, dite_false, add_zero]
 
@@ -554,14 +554,14 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 /-- The truncation of the readout `Z = RY` to the order `K ≤ N_aux`. -/
 def ReadoutZ (F : Frame D hr Dm b j₀) {K : ℕ} (hK : K ≤ F.Naux) :
-    ∀ v : CompIn F.G.comps, ℝ → TorusHk K (hr v.1.root) :=
+    ∀ v : CompIn F.G.comps, ℝ → TorusHk K (hr v.val.root) :=
   fun v t => truncateTorusHk hK
     (succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun v' => F.Y v' t) v)
 
 /-- The truncation of the gradient carrier of the readout, of the order `K + 1`. -/
 def ReadoutZw (F : Frame D hr Dm b j₀) (Yw : ∀ v : CompIn F.Gr.comps, ℝ →
-    TorusHk (F.Naux + 1) (hr v.1.root)) {K : ℕ} (hK : K ≤ F.Naux) :
-    ∀ v : CompIn F.G.comps, ℝ → TorusHk (K + 1) (hr v.1.root) :=
+    TorusHk (F.Naux + 1) (hr v.val.root)) {K : ℕ} (hK : K ≤ F.Naux) :
+    ∀ v : CompIn F.G.comps, ℝ → TorusHk (K + 1) (hr v.val.root) :=
   fun v t => truncateTorusHk (Nat.succ_le_succ hK)
     (succReadout F.m (D.eps (F.m - 1)) F.η₀ (F.Naux + 1) (fun v' => Yw v' t) v)
 
@@ -577,10 +577,10 @@ def RetainedPair (F : Frame D hr Dm b j₀) (Yw : ∀ v : CompIn F.Gr.comps, ℝ
 theorem retainedPair_of_isRegSolution (F : Frame D hr Dm b j₀)
     {P : ProvParams} {seedK freshK : ℕ → KernelSpec} {φ₀ : Vec 2 → ℝ} {hφ₀ : Integrable φ₀}
     {ν : ℝ} {bv : ℝ → Vec 2 → Vec 2}
-    {Y0 : ∀ v : CompIn F.Gr.comps, TorusHk F.Naux (hr v.1.root)}
-    {g₁ : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.Naux (PiLp 2 (fun _ : Fin 2 => hr v.1.root))}
-    {g₂ : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.Naux (hr v.1.root)}
-    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)}
+    {Y0 : ∀ v : CompIn F.Gr.comps, TorusHk F.Naux (hr v.val.root)}
+    {g₁ : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.Naux (PiLp 2 (fun _ : Fin 2 => hr v.val.root))}
+    {g₂ : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.Naux (hr v.val.root)}
+    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)}
     {Yk : ∀ v u (_ : F.Gr.fam.Γ v u), ℝ → TorusHk (F.Naux + Dm - 1) (hr u.1.root)}
     (h : F.Gr.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv F.Naux F.tp F.tf Y0 g₁ g₂ F.Y Yw Yk) :
     RetainedPair F Yw :=
@@ -593,7 +593,7 @@ c_r m`,
 for `w = 1` and `w = marker`, from `FullLiftClauses`. -/
 theorem readoutEnergy_le (F : Frame D hr Dm b j₀) (law : BirthLaw) {k : ℕ}
     (hk : k + F.N + 2 * F.p ≤ F.Naux) {c₀ cr Ck Ain : ℝ}
-    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)}
+    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)}
     (cl : FullLiftClauses law F.G F.Gr F.m F.p F.Naux F.N F.depth F.sX F.sZ k hk F.η₀ c₀ cr
       F.tp F.tf Ck Ain F.Y Yw)
     {w : CompIn F.G.comps → ℝ} (hw : w = (fun _ => 1) ∨ w = F.G.marker law) :
@@ -625,7 +625,7 @@ theorem Z_strongEnergy_le (F : Frame D hr Dm b j₀) (law : BirthLaw) {k : ℕ}
 
 /-- The gradient carrier of the readout is square integrable in time. -/
 theorem ReadoutZw_memLp (F : Frame D hr Dm b j₀)
-    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)}
+    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)}
     (hp : RetainedPair F Yw) {K : ℕ} (hK : K ≤ F.Naux) (v : CompIn F.G.comps) :
     MemLp (ReadoutZw F Yw hK v) 2 (volume.restrict (Set.Icc F.tp F.tf)) := by
   have h1 := AVRegularity.Construction.Preservation.FullLift.memLp_succReadout (S := F.G.comps) (S'
@@ -642,7 +642,7 @@ theorem trunc_trunc_swap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace �
 
 /-- The truncation of the gradient carrier of the readout is the readout, almost everywhere. -/
 theorem ReadoutZw_ae (F : Frame D hr Dm b j₀)
-    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)}
+    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)}
     (hp : RetainedPair F Yw) {K : ℕ} (hK : K ≤ F.Naux) (v : CompIn F.G.comps) :
     ∀ᵐ t ∂(volume.restrict (Set.Icc F.tp F.tf)),
       truncateTorusHk (Nat.le_succ K) (ReadoutZw F Yw hK v t) = ReadoutZ F hK v t := by
@@ -853,7 +853,7 @@ def ErrConst : ℝ := 2 * (3 + 8 * AVRegularity.EntryTerminal.ForcedEnergy.wordC
 `min (rhoStar) (1/2048)`). Each is a smallness or positivity statement at the level `m`; they hold
 from a level `m_*` on. -/
 structure StageScale : Prop where
-  hres0 : ∀ v : CompIn c.G.comps, 0 ≤ compReserve kI v.1
+  hres0 : ∀ v : CompIn c.G.comps, 0 ≤ compReserve kI v.val
   hq : 1 < c.D.q
   hΛ : 128 ≤ c.D.Λ
   hi : 1 ≤ c.G.level

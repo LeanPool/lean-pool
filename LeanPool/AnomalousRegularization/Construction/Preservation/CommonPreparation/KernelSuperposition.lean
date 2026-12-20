@@ -88,7 +88,7 @@ namespace Request
 variable (F : Request hr D Dm bw j₀)
 
 /-- Torus Sobolev data of a common order on the requested component family. -/
-abbrev Data (k : ℕ) := ∀ v : CompIn F.G.comps, TorusHk k (hr v.1.root)
+abbrev Data (k : ℕ) := ∀ v : CompIn F.G.comps, TorusHk k (hr v.val.root)
 
 /-- Weighted order-zero norm using the masses from the birth law. -/
 def inputNorm (w : CompIn F.G.comps → ℝ) (f : F.Data 0) : ℝ :=
