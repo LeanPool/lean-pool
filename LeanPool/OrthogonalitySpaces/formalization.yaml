@@ -2,23 +2,23 @@
 version: v0.4
 project:
   name: Orthogonality spaces and orthomodular lattices
-  description: An orthogonality space is a set with a symmetric relation in which a self-orthogonal
-    point is orthogonal to every point. Its closed sets, the parts equal to their double
-    orthogonal, form a complete ortholattice for inclusion and the orthogonal. Conversely
-    every complete ortholattice is isomorphic, as a complete ortholattice, to the closed
-    sets of an orthogonality space, its canonical one, and a map from an orthogonality space
-    into a complete ortholattice extends to such an isomorphism exactly when it reflects
-    orthogonality and its image is join-dense. For a pair b ≤ c, generating a Boolean
-    subalgebra, generating one with 2, 4 or 8 elements, the orthomodular identity for b ≤ c
-    and for the orthocomplements, and three complementation relations between b, c ⊓ b⊥ and
-    c⊥ are equivalent; hence the orthomodular law is equivalent to each pair b ≤ c, each
-    orthogonal pair, or each finite orthogonal family generating a Boolean subalgebra. A
-    family of pairwise orthogonal elements lies in a complete Boolean subalgebra exactly
-    when its partial suprema commute with the orthocomplement once the family is completed
-    to supremum ⊤. Transposes of correspondences between orthogonality spaces are
-    characterised in five equivalent ways. The path on four points gives the hexagon O6,
-    which is not orthomodular, and two orthogonal pairs give MO2, which is orthomodular but
-    not distributive.
+  description: An orthogonality space is a set with a symmetric relation in which a
+    self-orthogonal point is orthogonal to every point. Its closed sets, the parts equal to
+    their double orthogonal, form a complete ortholattice for inclusion and the orthogonal.
+    Conversely every complete ortholattice is isomorphic, as a complete ortholattice, to the
+    closed sets of an orthogonality space, its canonical one, and a map from an orthogonality
+    space into a complete ortholattice extends to such an isomorphism exactly when it preserves
+    and reflects orthogonality and its image is join-dense. For a pair b ≤ c in a nontrivial
+    complete ortholattice, generating a Boolean subalgebra, generating one with 2, 4 or 8
+    elements, the orthomodular identity for b ≤ c and for the orthocomplements, and three
+    complementation relations between b, c ⊓ b⊥ and c⊥ are equivalent. The orthomodular law is
+    equivalent to distributivity of the closure under join, meet and orthocomplement of each
+    pair b ≤ c, each orthogonal pair, or each finite orthogonal family. A family of pairwise
+    orthogonal elements lies in a complete Boolean subalgebra exactly when its partial suprema
+    commute with the orthocomplement once the family is completed to supremum ⊤. Transposes of
+    correspondences between orthogonality spaces are characterised in five equivalent ways. The
+    path on four points gives the hexagon O6, which is not orthomodular, and two orthogonal
+    pairs give MO2, which is orthomodular but not distributive.
   authors:
   - Michel Hua
   license: Apache-2.0
