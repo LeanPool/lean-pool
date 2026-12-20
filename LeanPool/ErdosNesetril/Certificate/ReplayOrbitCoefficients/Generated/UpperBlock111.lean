@@ -28,18 +28,33 @@ def orbitKeys (i : ℕ) : List PatternKey :=
   (pagedRepresentative 32 representativePages fallbackRepresentative (⟨i, []⟩ : Route 2)).keys
 
 /-- Read the route for a cell in the upper-triangular flag calculation. -/
-def upperRoute (i j : Fin 152) : Route 2 := ((routeRows (firstRoute i).1)[(run actions
-    (firstRoute i).2 (j, j)).2.val]?).getD default
+def upperRoute (i j : Fin 152) : Route 2 :=
+  ((routeRows (firstRoute i).1)[(sizedRun flagsSize actions (firstRoute i).2 j j).2.val]?).getD
+    default
 
 /-- The orbit index of the indicated pair of flags under the block action. -/
 def orbit (i j : Fin 152) : ℕ :=
   (if i ≤ j then upperRoute i j else upperRoute j i).representative
 
+private theorem representativeKeys_ignoreMoves {certificate : CertificateBlock} {r : TypeKey}
+    {present : ∀ i : Fin certificate.flags.size, (decodeFlag r certificate.flags[i.val]).isSome}
+    (pages : Array (RepresentativePage certificate r present))
+    (fallback : Representative certificate r present) (route : Route 2) :
+    (pagedRepresentative 32 pages fallback (⟨route.representative, []⟩ : Route 2)).keys =
+      (pagedRepresentative 32 pages fallback route).keys := rfl
+
 theorem keys_eq (i j : Fin 152) :
     reflectUpperKeys ReplayVerifiedBlock.Block111.keys i j = orbitKeys (orbit i j) := by
   change (if i ≤ j then ReplayVerifiedBlock.Block111.keys i j else
     ReplayVerifiedBlock.Block111.keys j i) = _
-  by_cases h : i ≤ j <;> simp only [orbit, h, ↓reduceIte] <;> rfl
+  have castIndex (k : Fin 152) : (k.cast flagsSize : Fin 152) = k := Fin.ext rfl
+  have upperKeys (a b : Fin 152) :
+      ReplayVerifiedBlock.Block111.keys a b = orbitKeys (upperRoute a b).representative := by
+    change ReplayFlagActions.Block111.keys (a.cast flagsSize) (b.cast flagsSize) = _
+    rw [castIndex a, castIndex b]
+    exact (representativeKeys_ignoreMoves representativePages fallbackRepresentative
+      (upperRoute a b)).symm
+  by_cases h : i ≤ j <;> simp only [orbit, h, ↓reduceIte, upperKeys]
 
 /-- Extract an in-bounds range of coefficient rows using the flag routes. -/
 def routedSlice (start count : ℕ) (h : start + count ≤ 152) : List (ℕ × ℚ) :=
