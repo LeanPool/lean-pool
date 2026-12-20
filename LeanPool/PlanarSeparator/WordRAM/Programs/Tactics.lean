@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Robert D. Barish
 -/
 
-/- Modified for Lean Pool: imports, Lean compatibility, and repository lint. -/
+/- Modified for Lean Pool: imports, Lean compatibility, repository lint, and block execution. -/
 
 module
+
+public meta import Lean.Elab.Tactic.Basic -- shake: keep
 
 public import LeanPool.PlanarSeparator.WordRAM.Machine.Structured
 
@@ -347,6 +349,46 @@ theorem exec_block_example (P : Input) (W : ℕ) (hW : P.data.length + 1 ≤ W)
     simp [show r ≠ 0 by omega, show r ≠ 1 by omega, show r ≠ 2 by omega, show r ≠ 3 by omega]
 
 end
+
+open Lean Elab Tactic in
+/-- Select the rule from the head instruction, then use the ordinary specification
+rules and keep the side goals in instruction order. -/
+elab (name := executeKnownBlockStep) "exec_known_block_step" : tactic => withMainContext do
+  let (``Exists, #[_, .lam _ _ witnesses _]) := (← getMainTarget).getAppFnArgs
+    | throwError "expected a block execution specification"
+  let (``Exists, #[_, .lam _ _ conclusion _]) := witnesses.getAppFnArgs
+    | throwError "expected the execution cost witness"
+  let (``And, #[execution, _]) := conclusion.getAppFnArgs
+    | throwError "expected an execution and its postcondition"
+  let (``Exec, #[_, _, statement, _, _, _]) := execution.getAppFnArgs
+    | throwError "expected a straight-line execution"
+  let (``block, #[instructions]) := statement.getAppFnArgs
+    | throwError "expected a block of instructions"
+  let (listHead, listArgs) := (← Meta.whnf instructions).getAppFnArgs
+  if listHead == ``List.nil then
+    evalTactic (← `(tactic| refine spec_nil ‹WordsBounded _ _› ?_))
+  else
+    let (``List.cons, #[_, instruction, _]) := (listHead, listArgs)
+      | throwError "expected a known head instruction"
+    let (opcode, operands) := instruction.getAppFnArgs
+    let rule := mkIdent (opcode.replacePrefix ``Instr ``Exec)
+    let hole ← `(term| _)
+    let arguments := operands.map fun _ => hole
+    if #[``Instr.constN, ``Instr.inputSize, ``Instr.addN, ``Instr.mulN, ``Instr.readIn,
+        ``Instr.rand, ``Instr.divR].contains opcode then
+      evalTactic (← `(tactic|
+        (refine spec_step ($rule ‹WordsBounded _ _› $arguments* ?_) (fun _hw => ?_)
+         rotate_left; config_flatten_at _hw; spec_flatten)))
+    else
+      evalTactic (← `(tactic|
+        (refine spec_step ($rule ‹WordsBounded _ _› $arguments*) (fun _hw => ?_)
+         config_flatten_at _hw; spec_flatten)))
+
+/-- Execute a known straight-line block without trying unrelated instruction rules. -/
+macro (name := executeKnownBlock) "exec_known_block" : tactic =>
+  `(tactic| focus
+    (((first | exec_known_block_step | exec_block_step);
+       repeat (first | exec_known_block_step | exec_block_step)); rotate_left))
 
 end Programs
 

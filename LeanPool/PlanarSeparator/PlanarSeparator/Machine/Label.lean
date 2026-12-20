@@ -145,12 +145,12 @@ theorem sideOf_exec (hW : memTop n m + 10 ≤ W) (c : Config) (hc : WordsBounded
     a19, a20, a21⟩ := hL
   unfold sideOf
   refine spec_seq ?_
-  exec_block
+  exec_known_block
   · config_simp; rw [h8, a3]; omega
   · config_simp; rw [a8]; omega
   by_cases ht : c.nmem (3 * m + c.nreg 129) ≠ 0
   · refine spec_ifLtN_true (by config_simp; rw [a0, a8]; omega) ?_
-    exec_block
+    exec_known_block
     refine ⟨by omega, rfl, rfl, fun r h1 h2 h3 h4 h5 h6 h7 => by
       simp only [upd_apply]; split_ifs <;> omega, ?_, ?_⟩ <;>
       config_simp <;> simp [ht, a0]
@@ -166,7 +166,7 @@ theorem sideOf_exec (hW : memTop n m + 10 ≤ W) (c : Config) (hc : WordsBounded
         config_simp <;> simp [this, a3, a1]
     · refine spec_ifLtN_false (by config_simp; rw [a3, h8]; omega)
         (spec_ifLtN_false (by config_simp; rw [a3, h8]; omega) ?_)
-      exec_block
+      exec_known_block
       have : IsPd c.nmem m (c.nreg 129) := ⟨h0, he⟩
       refine ⟨by omega, rfl, rfl, fun r h1 h2 h3 h4 h5 h6 h7 => by
         simp only [upd_apply]; split_ifs <;> omega, ?_, ?_⟩ <;>
@@ -323,7 +323,7 @@ theorem labLoop_exec (L sm im : ℕ → ℕ) (l₁ j j' fl : ℕ) (c : Config) (
             k₁ = 14 := by
         have hLi := hLn i hi
         unfold labRead
-        exec_block
+        exec_known_block
         all_goals config_simp
         all_goals simp only [h74, g101, g102, g103, g106, g111, g112, g116, g123, g125, g126]
         all_goals try simp only [r1, r2, r3, r4, r5]
@@ -358,11 +358,11 @@ theorem labLoop_exec (L sm im : ℕ → ℕ) (l₁ j j' fl : ℕ) (c : Config) (
         have hw₂ := e₂.wb_right
         unfold labStore
         refine spec_seq ?_
-        exec_block
+        exec_known_block
         · rw [g119, h74₂]; omega
         by_cases hl4 : lab i < 4
         · refine spec_ifLtN_true (by config_simp; rw [h81, h82₂]; exact hl4) ?_
-          exec_block
+          exec_known_block
           · config_simp; rw [g120, h81]; omega
           · config_simp; rw [g120, h81, g119, h74₂, h84₂, hm₂, hm₁,
               upd_other _ _ _ (by omega), hp _ hl4]; omega
@@ -431,7 +431,7 @@ theorem grpLoop_exec (p : ℕ → ℕ) (Wt : ℕ) (c : Config) (hc : WordsBounde
       (block [.copyN 74 100, .copyN 86 100, .addN 82 103 101]) c c₀ k₀ ∧ WordsBounded W c₀ ∧
       (∀ r, 100 ≤ r → c₀.nreg r = c.nreg r) ∧ c₀.nreg 74 = 0 ∧ c₀.nreg 86 = 0 ∧
       c₀.nreg 82 = 4 ∧ c₀.nmem = c.nmem ∧ c₀.output = c.output ∧ k₀ = 3 := by
-    exec_block
+    exec_known_block
     · config_simp; omega
     exact ⟨‹_›, fun r hr => by config_simp; simp only [upd_apply]; split_ifs <;> omega,
       by config_simp; exact a0, by config_simp; exact a0, by config_simp; rw [a3, a1], rfl, rfl,
@@ -462,7 +462,7 @@ theorem grpLoop_exec (p : ℕ → ℕ) (Wt : ℕ) (c : Config) (hc : WordsBounde
             .addN 88 122 122]) c' c₁ k₁ ∧
           c₁.nreg 85 = gacc Wt p i + p i ∧ c₁.nreg 87 = 3 * (gacc Wt p i + p i) ∧
           c₁.nreg 88 = 2 * Wt ∧ k₁ = 6 := by
-        exec_block
+        exec_known_block
         all_goals config_simp
         all_goals simp only [h74, h86, g120, g122, r1]
         all_goals try omega
@@ -482,7 +482,7 @@ theorem grpLoop_exec (p : ℕ → ℕ) (Wt : ℕ) (c : Config) (hc : WordsBounde
           (∀ r, r ≠ 86 → r ≠ 89 → c₂.nreg r = c₁.nreg r) ∧ k₂ ≤ 4 := by
         by_cases ht : 3 * (gacc Wt p i + p i) ≤ 2 * Wt
         · refine spec_ifLtN_false (by rw [h87, h88]; omega) ?_
-          exec_block
+          exec_known_block
           refine ⟨?_, ?_, fun r h1 h2 => by simp only [upd_apply, h1, h2, ↓reduceIte], by omega⟩
           · config_simp; rw [hr₁ 101 (by omega), a1, gpart, ite_eq_left ht]
           · config_simp; rw [h85, gacc, ite_eq_left ht]
@@ -505,7 +505,7 @@ theorem grpLoop_exec (p : ℕ → ℕ) (Wt : ℕ) (c : Config) (hc : WordsBounde
         have g121' : c₂.nreg 121 = 13 * m + 10 * n + 8 := by rw [hr₂' 121 (by omega), a21]
         have g74 : c₂.nreg 74 = i := by rw [hr₂ 74 (by omega) (by omega), h74₁]
         have g101' : c₂.nreg 101 = 1 := by rw [hr₂' 101 (by omega), a1]
-        exec_block
+        exec_known_block
         all_goals try (config_simp; simp only [g121', g74, g101']; omega)
         refine ⟨by config_simp; rw [g74, g101'], by config_simp; exact h86₂,
           by config_simp; rw [g121', g74, h89, hm₂, hm₁], fun r hr' => by
@@ -540,7 +540,7 @@ theorem prLoop_exec (lab part : ℕ → ℕ) (c : Config) (hc : WordsBounded W c
       (block [.copyN 74 100, .addN 82 103 101]) c c₀ k₀ ∧ WordsBounded W c₀ ∧
       (∀ r, 100 ≤ r → c₀.nreg r = c.nreg r) ∧ c₀.nreg 74 = 0 ∧
       c₀.nreg 82 = 4 ∧ c₀.nmem = c.nmem ∧ c₀.output = c.output ∧ k₀ = 2 := by
-    exec_block
+    exec_known_block
     · config_simp; omega
     exact ⟨‹_›, fun r hr => by config_simp; simp only [upd_apply]; split_ifs <;> omega,
       by config_simp; exact a0, by config_simp; rw [a3, a1], rfl, rfl, rfl⟩
@@ -559,13 +559,13 @@ theorem prLoop_exec (lab part : ℕ → ℕ) (c : Config) (hc : WordsBounded W c
       have hl4 := hlab4 i hi
       unfold prBody
       refine spec_seq ?_
-      exec_block
+      exec_known_block
       · rw [g119, h74]; omega
       refine spec_seq ?_
       have r1 : c'.nmem (c'.nreg 119 + c'.nreg 74) = lab i := by rw [g119, h74, hm]; exact hlab i hi
       by_cases hlt : lab i < 4
       · refine spec_ifLtN_true (by config_simp; rw [r1, h82]; exact hlt) ?_
-        exec_block
+        exec_known_block
         · config_simp; rw [r1, g121]; omega
         refine spec_instr (Exec.addN ‹_› 74 74 101 (by config_simp; rw [h74, g101]; omega))
           fun _ => ⟨⟨‹_›, ?_, fun r hr' => ?_, ?_, ?_, ?_⟩, by omega⟩

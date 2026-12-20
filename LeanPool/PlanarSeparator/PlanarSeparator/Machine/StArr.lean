@@ -125,7 +125,7 @@ theorem tloop_exec (pr : ℕ → ℕ) (hpr : ∀ v, 1 ≤ v → v < n → pr v <
           2 * n + 3 + 3 * pr i + 1 by omega]
         exact hIn.rv_eq _ hpi
       unfold tBodyV
-      exec_block
+      exec_known_block
       all_goals try (config_simp; (try simp only [r1, r2]); omega)
       rw [r1] at *
       rw [r2] at *
@@ -205,7 +205,7 @@ theorem wloop_exec (L : ℕ → ℕ) (l₁ j j' : ℕ) (hofs : ∀ v < n, ofs v 
       have hwi := hwle i hi
       have hofi' := hofm i hi
       unfold wBodyV
-      exec_block
+      exec_known_block
       all_goals try (config_simp; (try simp only [r1, r2, r3]); omega)
       · config_simp; rw [r1, r2, g101, g123, g125]
         have := hmul1 (w i) (1 - (1 - (L i + j - l₁))) (by omega); omega
@@ -298,7 +298,7 @@ private theorem dBody_exec (fr : ℕ → ℕ) (i : ℕ) (hi : i < m) (c : Config
   have hf1 := hfrb i hi
   have hf2 := hfrb _ hph
   unfold dBody
-  exec_block
+  exec_known_block
   all_goals try (config_simp; (try simp only [r1, r2, r3, r4]); omega)
   refine ⟨by config_simp, by config_simp; omega, ?_, by omega⟩
   have threeTimes (value : ℕ) : 3 * value = value + value + value := by omega
