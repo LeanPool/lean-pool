@@ -8532,8 +8532,9 @@ private theorem leftEnd : EN.Certificate.ReplayResidualRows.Merge08Part0000.rows
   EN.Certificate.ReplayResidualRows.Merge08Part0000Slice059.prefixPageLength)
   EN.Certificate.ReplayResidualRows.Merge08Part0000Slice060.prefixPageLength))
 
-private theorem rightEnd : EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001.rows.drop 38808 = []
-  := List.drop_eq_nil_of_le (le_of_eq (PrefixCheckMain.add (PrefixCheckMain.add
+private theorem rightEnd :
+    EN.Certificate.ReplayResidualRows.DegreeWindow08Part0001.rows.drop 38808 = [] :=
+  List.drop_eq_nil_of_le (le_of_eq (PrefixCheckMain.add (PrefixCheckMain.add
   (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add
   (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add
   (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add (PrefixCheckMain.add

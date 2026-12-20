@@ -2256,7 +2256,8 @@ private theorem sortedSuffix :
     EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice090.rows ++
     EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice091.rows ++
     EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice092.rows ++
-    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice093.rows).map Prod.fst) = true := by
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice093.rows).map
+      Prod.fst) = true := by
   simp only [List.map_append, List.append_assoc]
   exact replayKeysDescending_append _ _
     EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice060.sorted
