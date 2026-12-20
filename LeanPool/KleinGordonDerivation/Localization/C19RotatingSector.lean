@@ -29,12 +29,14 @@ open TrivSqZeroExt
 
 noncomputable section
 
+/-- A real scalar profile indexed by the sites of the native C19 lattice. -/
 abbrev Profile := Site → ℝ
 
 /-- Full cell with orthogonal χ and Ψ, and a shared unit matter phase. -/
 def phaseCell (p r : ℝ) (z : ℝ × ℝ) : Cell ℝ :=
   ⟨(polarization (p * z.1, p * z.2)).psi, (vacuumCell r).chi⟩
 
+/-- Build the full field from the matter and substrate amplitudes and a common matter phase. -/
 def phaseField (p r : Profile) (z : ℝ × ℝ) : Field ℝ :=
   fun x => phaseCell (p x) (r x) z
 
@@ -42,11 +44,14 @@ def phaseField (p r : Profile) (z : ℝ × ℝ) : Field ℝ :=
 def lap (u : Profile) (x : Site) : ℝ :=
   (directedBonds.map fun b => (2 * (b.weight : ℝ)) * (u x - u (shift x b))).sum
 
+/-- Onsite well contribution to the substrate amplitude equation. -/
 def well (r : ℝ) : ℝ := 3 / 19 ^ 8 * (r ^ 2 - 361) ^ 5 * r
 
+/-- Spatial load in the matter amplitude equation, including the area coupling. -/
 def matterLoad (p r : Profile) (x : Site) : ℝ :=
   ((r x) ^ 2 + (p x) ^ 2) * p x + r x / 361 * lap (fun y => r y * p y) x
 
+/-- Spatial load in the substrate amplitude equation, including the onsite well. -/
 def substrateLoad (p r : Profile) (x : Site) : ℝ :=
   r x * (p x) ^ 2 + well (r x) + lap r x + p x / 361 * lap (fun y => r y * p y) x
 
