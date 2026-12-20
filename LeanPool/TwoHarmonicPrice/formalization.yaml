@@ -110,8 +110,9 @@ automation:
     notes: >-
       Mark Gladden directed the research and selected the claims. Phaedrus
       assisted with research development. OpenAI Codex agents developed and checked
-      most of the Lean proof source and prepared the formalization. A separate Codex
-      reviewer compared the compiled statements and reachable model with the manuscript.
+      most of the Lean proof source and prepared the formalization. The contributors
+      report that a separate Codex reviewer compared the compiled statements and reachable
+      model with the manuscript.
 fidelity:
   divergences: >-
     The proof derives the weak representations in the supplied filtrations from
