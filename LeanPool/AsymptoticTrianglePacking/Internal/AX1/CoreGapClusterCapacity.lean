@@ -66,7 +66,7 @@ theorem mem_crossEdges_of_mem_triangle (G : SimpleGraph V) [DecidableRel G.Adj]
     simp at hcard
   have hxt : x ∈ t := hsub (by simp)
   have hyt : y ∈ t := hsub (by simp)
-  have hadj : G.Adj x y := ht.1 hxt hyt hne
+  have hadj : G.Adj x y := ht.isClique hxt hyt hne
   refine Finset.mem_image.mpr ⟨(x, y), ?_, rfl⟩
   rw [SimpleGraph.mk_mem_interedges_iff]
   exact ⟨hx, hy, hadj⟩

@@ -60,7 +60,7 @@ theorem mem_blockOf {S : Finset V} {a i : ℕ} {v : V} :
     obtain ⟨x, hx, hxv⟩ := hv
     rw [Finset.mem_filter] at hx
     subst hxv
-    exact ⟨x.2, hx.2⟩
+    exact ⟨x.property, hx.2⟩
   · rintro ⟨h, hidx⟩
     rw [blockOf, Finset.mem_image]
     exact ⟨⟨v, h⟩, Finset.mem_filter.mpr ⟨Finset.mem_attach _ _, hidx⟩, rfl⟩

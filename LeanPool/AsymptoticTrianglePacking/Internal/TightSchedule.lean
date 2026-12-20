@@ -1246,9 +1246,8 @@ theorem tight_round_step {r : ℕ} (hr : 2 ≤ r) {β : ℝ} (Pm : TightParams r
   -- the live set is large
   have hAcard : N - (S.card : ℝ) - (E.card : ℝ) ≤ (A.card : ℝ) := card_compl_union_ge S E
   have hsigj : Pm.sig j ≤ β / 2 := Pm.sig_le j hjT
-  have hEsmall : (E.card : ℝ) ≤ β / 2 * N := by
-    refine le_trans hE ?_
-    exact mul_le_mul_of_nonneg_right hsigj hN0
+  have hEsmall : (E.card : ℝ) ≤ β / 2 * N :=
+    hE.trans (mul_le_mul_of_nonneg_right hsigj hN0)
   have hAhalf : ((Fintype.card W : ℝ) - (S.card : ℝ)) / 2 ≤ (A.card : ℝ) := by linarith
   have hAbig : β / 2 * N ≤ (A.card : ℝ) := by linarith only [huncov, hAcard, hEsmall]
   -- apply the sharp round
@@ -1264,8 +1263,7 @@ theorem tight_round_step {r : ℕ} (hr : 2 ≤ r) {β : ℝ} (Pm : TightParams r
     le_trans hcodsmall (mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_left hlomin_le_hi hd.le) hc₀)
   have h2δ : d * Pm.hi j ≤ 2 * (d * Pm.lo j) := by
-    have hh2 := Pm.hi_le_two_lo j hjT
-    linarith only [mul_le_mul_of_nonneg_left hh2 hd.le]
+    linarith only [mul_le_mul_of_nonneg_left (Pm.hi_le_two_lo j hjT) hd.le]
   obtain ⟨R', hR'K, B, hBcard, hband, hcov⟩ :=
     hround K A (d * Pm.lo j) (d * Pm.hi j) κ huni hhi hlo' hcodeg hκ0 hcκ hDΔ h2δ hNbig hAbig
   refine ⟨R', hR'K, ?_, ?_⟩
@@ -1353,11 +1351,8 @@ theorem tight_round_step {r : ℕ} (hr : 2 ≤ r) {β : ℝ} (Pm : TightParams r
       positivity
     · have h1 : (degree K' v : ℝ) ≤ (degree Kres v : ℝ) := by
         exact_mod_cast degree_mono (Finset.filter_subset _ _) v
-      have h2 : ¬ (d * Pm.hi (j + 1) < (degree Kres v : ℝ)) := by
-        intro hlt
-        exact hv (Finset.mem_filter.mpr ⟨Finset.mem_univ v, hlt⟩)
-      push Not at h2
-      linarith only [h1, h2]
+      exact h1.trans (le_of_not_gt fun hlt =>
+        hv (Finset.mem_filter.mpr ⟨Finset.mem_univ v, hlt⟩))
   · -- the new floor
     intro v hvS hvE'
     simp only [Finset.mem_union, not_or] at hvS hvE'
@@ -1591,7 +1586,7 @@ theorem tight_band_width_le_quarter {a gam M : ℝ} {T k : ℕ} (ha0 : 0 ≤ a) 
   have hp2 : (1 + 8 * a * gam) ^ T ≤ Real.exp (8 * a * gam) ^ T :=
     pow_le_pow_left₀ (by linarith) hexpb T
   have hp3 : Real.exp (8 * a * gam) ^ T = Real.exp ((T : ℝ) * (8 * a * gam)) :=
-    (Real.exp_nat_mul _ _).symm
+    (Real.exp_natCast_mul _ _).symm
   have hle : (T : ℝ) * (8 * a * gam) ≤ 8 * M + 1 := by
     have h1 : (T : ℝ) * (8 * a * gam) = 8 * a * (gam * (T : ℝ)) := by ring
     have h3 : (0 : ℝ) ≤ gam * (T : ℝ) := by positivity
@@ -1633,7 +1628,7 @@ theorem tight_schedule_decay_le {gam L M β : ℝ} {r T : ℕ} (hrR : (2 : ℝ) 
   have h3 : (1 - gam / (16 * r)) ^ T ≤ Real.exp (-(gam / (16 * r))) ^ T :=
     pow_le_pow_left₀ h2 h1 T
   have h4 : Real.exp (-(gam / (16 * r))) ^ T = Real.exp ((T : ℝ) * -(gam / (16 * r))) :=
-    (Real.exp_nat_mul _ _).symm
+    (Real.exp_natCast_mul _ _).symm
   have h5 : (T : ℝ) * -(gam / (16 * r)) ≤ -L := by
     have hML : L ≤ M / (16 * (r : ℝ)) := by
       rw [le_div_iff₀ (by linarith), hMdef]

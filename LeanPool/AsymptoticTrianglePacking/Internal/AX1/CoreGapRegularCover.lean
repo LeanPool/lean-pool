@@ -69,7 +69,7 @@ theorem cliqueFinset_three_triangleSupport (G : SimpleGraph V) [DecidableRel G.A
   rw [SimpleGraph.mem_cliqueFinset_iff] at ht ⊢
   refine ⟨?_, ht.card_eq⟩
   intro a ha b hb hab
-  refine ⟨ht.1 ha hb hab, ?_⟩
+  refine ⟨ht.isClique ha hb hab, ?_⟩
   refine Finset.card_pos.mpr ⟨t, Finset.mem_filter.mpr
     ⟨SimpleGraph.mem_cliqueFinset_iff.mpr ht, ?_⟩⟩
   intro x hx
@@ -262,8 +262,8 @@ theorem triangleSupport_regularityReduced_goodTriple (G : SimpleGraph V) [Decida
     ⟨hsub, by intro h; rw [h] at hcard; rw [hclique.card_eq] at hcard; norm_num at hcard⟩)
   have hzx : z ≠ x := by intro h; exact hz (by simp [h])
   have hzy : z ≠ y := by intro h; exact hz (by simp [h])
-  have hxz : G'.Adj x z := hclique.1 hx hzt (Ne.symm hzx)
-  have hyz : G'.Adj y z := hclique.1 hy hzt (Ne.symm hzy)
+  have hxz : G'.Adj x z := hclique.isClique hx hzt (Ne.symm hzx)
+  have hyz : G'.Adj y z := hclique.isClique hy hzt (Ne.symm hzy)
   obtain ⟨U, W, X, hgood, hxU, hyW, hzX⟩ :=
     regularityReduced_triangle_parts G P ep de hadj hxz hyz
   exact ⟨U, W, X, z, hgood, hxU, hyW, hzX, hxz, hyz⟩

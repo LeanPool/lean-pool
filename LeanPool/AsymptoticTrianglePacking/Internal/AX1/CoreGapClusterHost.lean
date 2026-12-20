@@ -125,7 +125,7 @@ theorem isNClique_image_fst {H : SimpleGraph W} {q : ℕ} {t' : Finset (W × Fin
   have hinj : Set.InjOn Prod.fst (t' : Set (W × Fin q)) := by
     intro x hx y hy hxy
     by_contra hne
-    have := ht'.1 hx hy hne
+    have := ht'.isClique hx hy hne
     rw [blowUp_adj, hxy] at this
     exact this.ne rfl
   refine ⟨?_, ?_⟩
@@ -134,7 +134,7 @@ theorem isNClique_image_fst {H : SimpleGraph W} {q : ℕ} {t' : Finset (W × Fin
     obtain ⟨x, hx, rfl⟩ := ha
     obtain ⟨y, hy, rfl⟩ := hb
     have hxy : x ≠ y := fun h => hab (by rw [h])
-    exact ht'.1 hx hy hxy
+    exact ht'.isClique hx hy hxy
   · rw [Finset.card_image_of_injOn hinj, ht'.card_eq]
 
 /-- **The fibre of the projection has `q³` elements**: a triangle of `H` is the projection of
@@ -144,9 +144,9 @@ theorem card_blowUp_fiber (H : SimpleGraph W) [DecidableRel H.Adj] (q : ℕ) {t 
     #(((blowUp H q).cliqueFinset 3).filter (fun t' => t'.image Prod.fst = t)) = q ^ 3 := by
   classical
   obtain ⟨a, b, c, hab, hac, hbc, rfl⟩ := Finset.card_eq_three.mp ht.card_eq
-  have hAab : H.Adj a b := ht.1 (by simp) (by simp) hab
-  have hAac : H.Adj a c := ht.1 (by simp) (by simp) hac
-  have hAbc : H.Adj b c := ht.1 (by simp) (by simp) hbc
+  have hAab : H.Adj a b := ht.isClique (by simp) (by simp) hab
+  have hAac : H.Adj a c := ht.isClique (by simp) (by simp) hac
+  have hAbc : H.Adj b c := ht.isClique (by simp) (by simp) hbc
   set f : Fin q × Fin q × Fin q → Finset (W × Fin q) :=
     fun p => {(a, p.1), (b, p.2.1), (c, p.2.2)} with hf
   have hinj : Function.Injective f := by
@@ -257,9 +257,9 @@ theorem card_blowUp_fiber_edge (H : SimpleGraph W) [DecidableRel H.Adj] (q : ℕ
       rcases hv with rfl | rfl | rfl <;> assumption
     · rw [ht.card_eq, Finset.card_insert_of_notMem (by simp [hne, Ne.symm hca]),
         Finset.card_insert_of_notMem (by simp [Ne.symm hcb]), Finset.card_singleton]
-  have hAab : H.Adj x.1 y.1 := ht.1 hx hy hne
-  have hAac : H.Adj x.1 c := (ht.1 hct hx hca).symm
-  have hAbc : H.Adj y.1 c := (ht.1 hct hy hcb).symm
+  have hAab : H.Adj x.1 y.1 := ht.isClique hx hy hne
+  have hAac : H.Adj x.1 c := (ht.isClique hct hx hca).symm
+  have hAbc : H.Adj y.1 c := (ht.isClique hct hy hcb).symm
   set f : Fin q → Finset (W × Fin q) := fun k => {x, y, (c, k)} with hf
   have hinj : Function.Injective f := by
     intro k k' h
@@ -375,7 +375,7 @@ theorem isFracPacking_liftWeight (H : SimpleGraph W) [DecidableRel H.Adj] {q : �
         rw [SimpleGraph.mem_cliqueFinset_iff] at ht'
         have hx : x ∈ t' := hsub (by simp)
         have hy : y ∈ t' := hsub (by simp)
-        have := ht'.1 (Finset.mem_coe.mpr hx) (Finset.mem_coe.mpr hy) hxy
+        have := ht'.isClique (Finset.mem_coe.mpr hx) (Finset.mem_coe.mpr hy) hxy
         rw [blowUp_adj, hfst] at this
         exact this.ne rfl
       rw [hempty, Finset.sum_empty]; norm_num
@@ -488,13 +488,13 @@ theorem blowUp_filter_pair {H : SimpleGraph W} {q : ℕ} {a b : W}
   have hunique : ∀ v ∈ t', v.1 = a → v = x := by
     intro v hv hva
     by_contra hne
-    have := ht'.1 (Finset.mem_coe.mpr hv) (Finset.mem_coe.mpr hx) hne
+    have := ht'.isClique (Finset.mem_coe.mpr hv) (Finset.mem_coe.mpr hx) hne
     rw [blowUp_adj, hva, hxa] at this
     exact this.ne rfl
   have hunique' : ∀ v ∈ t', v.1 = b → v = y := by
     intro v hv hvb
     by_contra hne
-    have := ht'.1 (Finset.mem_coe.mpr hv) (Finset.mem_coe.mpr hy) hne
+    have := ht'.isClique (Finset.mem_coe.mpr hv) (Finset.mem_coe.mpr hy) hne
     rw [blowUp_adj, hvb, hyb] at this
     exact this.ne rfl
   have ex : ((a, x.2) : W × Fin q) = x := by rw [Prod.ext_iff]; exact ⟨hxa.symm, rfl⟩
@@ -736,7 +736,7 @@ theorem triangle_powersetCard_two_injOn :
   · intro a ha
     obtain ⟨b, hb, hab⟩ : ∃ b ∈ t1, b ≠ a := by
       have hne : (t1.erase a).Nonempty := by
-        rw [← Finset.card_pos, Finset.card_erase_of_mem ha, ht1.2]; omega
+        rw [← Finset.card_pos, Finset.card_erase_of_mem ha, ht1.card_eq]; omega
       obtain ⟨b, hbm⟩ := hne
       exact ⟨b, Finset.mem_of_mem_erase hbm, Finset.ne_of_mem_erase hbm⟩
     have hmem : ({a, b} : Finset V) ∈ t1.powersetCard 2 := by
@@ -753,7 +753,7 @@ theorem triangle_powersetCard_two_injOn :
   · intro a ha
     obtain ⟨b, hb, hab⟩ : ∃ b ∈ t2, b ≠ a := by
       have hne : (t2.erase a).Nonempty := by
-        rw [← Finset.card_pos, Finset.card_erase_of_mem ha, ht2.2]; omega
+        rw [← Finset.card_pos, Finset.card_erase_of_mem ha, ht2.card_eq]; omega
       obtain ⟨b, hbm⟩ := hne
       exact ⟨b, Finset.mem_of_mem_erase hbm, Finset.ne_of_mem_erase hbm⟩
     have hmem : ({a, b} : Finset V) ∈ t2.powersetCard 2 := by
@@ -1003,9 +1003,9 @@ theorem partClass_card_three_of_isNClique (G : SimpleGraph V) [DecidableRel G.Ad
     (ht : (G.regularityReduced P ep de).IsNClique 3 t) : #(partClass P t) = 3 := by
   classical
   obtain ⟨x, y, z, hxy, hxz, hyz, rfl⟩ := Finset.card_eq_three.mp ht.card_eq
-  have haxy : (G.regularityReduced P ep de).Adj x y := ht.1 (by simp) (by simp) hxy
-  have haxz : (G.regularityReduced P ep de).Adj x z := ht.1 (by simp) (by simp) hxz
-  have hayz : (G.regularityReduced P ep de).Adj y z := ht.1 (by simp) (by simp) hyz
+  have haxy : (G.regularityReduced P ep de).Adj x y := ht.isClique (by simp) (by simp) hxy
+  have haxz : (G.regularityReduced P ep de).Adj x z := ht.isClique (by simp) (by simp) hxz
+  have hayz : (G.regularityReduced P ep de).Adj y z := ht.isClique (by simp) (by simp) hyz
   obtain ⟨U, W, X, hgood, hxU, hyW, hzX⟩ :=
     regularityReduced_triangle_parts G P ep de haxy haxz hayz
   obtain ⟨hUp, hWp, hXp, hUW, hUX, hWX, -⟩ := hgood
@@ -1084,7 +1084,7 @@ theorem sum_pair_classes_le (G : SimpleGraph V) [DecidableRel G.Adj]
     have hxy : x ≠ y := by
       rintro rfl
       exact hUW (hxU ▸ hyW ▸ rfl)
-    have hadj : G.Adj x y := hclique.1 hxt hyt hxy
+    have hadj : G.Adj x y := hclique.isClique hxt hyt hxy
     refine Finset.mem_filter.mpr ⟨?_, ⟨({x, y} : Finset V), ?_, ?_⟩⟩
     · exact Finset.mem_image.mpr ⟨t, ht3, rfl⟩
     · refine Finset.mem_image.mpr ⟨(x, y), ?_, rfl⟩
@@ -1171,9 +1171,9 @@ theorem hostTri_mem_cliqueFinset (G : SimpleGraph V) [DecidableRel G.Adj]
   have htc : (G.regularityReduced P ep de).IsNClique 3 t :=
     SimpleGraph.mem_cliqueFinset_iff.mp ht
   obtain ⟨x, y, z, hxy, hxz, hyz, rfl⟩ := Finset.card_eq_three.mp htc.card_eq
-  have haxy : (G.regularityReduced P ep de).Adj x y := htc.1 (by simp) (by simp) hxy
-  have haxz : (G.regularityReduced P ep de).Adj x z := htc.1 (by simp) (by simp) hxz
-  have hayz : (G.regularityReduced P ep de).Adj y z := htc.1 (by simp) (by simp) hyz
+  have haxy : (G.regularityReduced P ep de).Adj x y := htc.isClique (by simp) (by simp) hxy
+  have haxz : (G.regularityReduced P ep de).Adj x z := htc.isClique (by simp) (by simp) hxz
+  have hayz : (G.regularityReduced P ep de).Adj y z := htc.isClique (by simp) (by simp) hyz
   obtain ⟨U, W, X, hgood, hxU, hyW, hzX⟩ :=
     regularityReduced_triangle_parts G P ep de haxy haxz hayz
   obtain ⟨hUp, hWp, hXp, hUW, hUX, hWX, huUW, hdUW, huUX, hdUX, huWX, hdWX⟩ := hgood
@@ -1300,7 +1300,8 @@ theorem nu3star_regularityReduced_le_host (G : SimpleGraph V) [DecidableRel G.Ad
         ≤ (#(G.interedges (Sv : Finset V) (Tv : Finset V)) : ℝ) := by
       exact_mod_cast card_interedges_mono (G := G) (H := R)
         (hR ▸ SimpleGraph.regularityReduced_le) (Sv : Finset V) (Tv : Finset V)
-    have hcapG := hcap (Sv : Finset V) Sv.2 (Tv : Finset V) Tv.2 fun h => hST (Subtype.ext h)
+    have hcapG := hcap (Sv : Finset V) Sv.property (Tv : Finset V) Tv.property
+      fun h => hST (Subtype.ext h)
     rw [himg]
     linarith only [hmono, hcapR, hmono2, hcapG]
   -- the aggregate is a fractional packing of the cluster graph
