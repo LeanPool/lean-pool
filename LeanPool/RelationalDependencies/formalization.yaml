@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Functional and multivalued dependencies in relational databases
+  description: 'A relation over a set of attributes is a set of tuples. It satisfies a functional
+    dependency X → Y when tuples that agree on X agree on Y, and a multivalued dependency X ↠
+    Y when two tuples that agree on X can be recombined along Y inside the relation. The main
+    result is the completeness theorem of Beeri, Fagin and Howard: over a finite set of attributes,
+    their inference rules derive exactly the functional and multivalued dependencies that hold
+    in every relation satisfying the given ones. The proof uses the dependency basis and an explicit
+    counterexample relation. The project also proves Armstrong''s theorem for functional dependencies
+    alone, Fagin''s characterization of multivalued dependencies by lossless joins, the correctness
+    of the attribute closure algorithm, the decomposition of a schema into parts in Boyce–Codd
+    normal form with its losslessness, and the formula for the least number of rows to remove
+    for a functional dependency to hold.'
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68P15
+  - 03B70
+sources:
+- title: A complete axiomatization for functional and multivalued dependencies in database relations
+    (C. Beeri, R. Fagin, J. H. Howard)
+  id: https://doi.org/10.1145/509404.509414
+  relationship: formalizes
+- title: Multivalued dependencies and a new normal form for relational databases (R. Fagin)
+  id: https://doi.org/10.1145/320557.320571
+  relationship: formalizes
+- title: Computational problems related to the design of normal form relational schemas (C. Beeri,
+    P. A. Bernstein)
+  id: https://doi.org/10.1145/320064.320066
+  relationship: formalizes
+- title: Approximate inference of functional dependencies from relations (J. Kivinen, H. Mannila)
+  id: https://doi.org/10.1016/0304-3975(95)00028-U
+  relationship: formalizes
+- title: Unacceptable file operations in a relational data base (I. J. Heath)
+  id: https://doi.org/10.1145/1734714.1734717
+  relationship: formalizes
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.RelationalDependencies.entails_iff_satisfies
+  - declaration: LeanPool.RelationalDependencies.satisfies_of_entails
+  - declaration: LeanPool.RelationalDependencies.derives_iff_sat
+  - declaration: LeanPool.RelationalDependencies.satMulti_iff_lossless
+  - declaration: LeanPool.RelationalDependencies.derives_iff_subset_attrClosure
+  - declaration: LeanPool.RelationalDependencies.bcnf_of_mem_decompose
+  - declaration: LeanPool.RelationalDependencies.lossless_decompose
+  - declaration: LeanPool.RelationalDependencies.defect_isLeast
+  - declaration: LeanPool.RelationalDependencies.entails_functional_iff_derives
+  - declaration: LeanPool.RelationalDependencies.entails_basisBlock
+  - declaration: LeanPool.RelationalDependencies.lossless_of_sat
+  - declaration: LeanPool.RelationalDependencies.exists_mem_decompose
+  - declaration: LeanPool.RelationalDependencies.checkFast_iff
+  - declaration: LeanPool.RelationalDependencies.exists_normalization_iff_holds
+  - declaration: LeanPool.RelationalDependencies.not_derives_after_split
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,92 @@
+slug: relational-dependencies
+title: Functional and multivalued dependencies in relational databases
+summary: 'A relation over a set of attributes is a set of tuples. It satisfies a functional dependency
+  X → Y when tuples that agree on X agree on Y, and a multivalued dependency X ↠ Y when two tuples
+  that agree on X can be recombined along Y inside the relation. The main result is the completeness
+  theorem of Beeri, Fagin and Howard: over a finite set of attributes, their inference rules derive
+  exactly the functional and multivalued dependencies that hold in every relation satisfying the
+  given ones. The proof uses the dependency basis and an explicit counterexample relation. The
+  project also proves Armstrong''s theorem for functional dependencies alone, Fagin''s characterization
+  of multivalued dependencies by lossless joins, the correctness of the attribute closure algorithm,
+  the decomposition of a schema into parts in Boyce–Codd normal form with its losslessness, and
+  the formula for the least number of rows to remove for a functional dependency to hold.'
+branch: database theory
+entry_module: LeanPool.RelationalDependencies
+authors:
+- Michel Hua
+source:
+  title: A complete axiomatization for functional and multivalued dependencies in database relations
+    (C. Beeri, R. Fagin, J. H. Howard)
+  doi: 10.1145/509404.509414
+  github_repo: Commutator-IO/FunctionalDependency
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.RelationalDependencies.entails_iff_satisfies
+- LeanPool.RelationalDependencies.satisfies_of_entails
+- LeanPool.RelationalDependencies.derives_iff_sat
+- LeanPool.RelationalDependencies.satMulti_iff_lossless
+- LeanPool.RelationalDependencies.derives_iff_subset_attrClosure
+- LeanPool.RelationalDependencies.bcnf_of_mem_decompose
+- LeanPool.RelationalDependencies.lossless_decompose
+- LeanPool.RelationalDependencies.defect_isLeast
+main_results:
+- declaration: LeanPool.RelationalDependencies.entails_iff_satisfies
+  informal: Completeness theorem of Beeri, Fagin and Howard. Over a finite set of attributes,
+    a functional or multivalued dependency is derived from a set D of such dependencies by the
+    inference rules exactly when every relation satisfying D satisfies it. The relations quantified
+    over have tuples with truth values as entries.
+- declaration: LeanPool.RelationalDependencies.satisfies_of_entails
+  informal: 'Soundness of the same rules: a relation with entries in any type that satisfies D
+    satisfies every dependency derived from D.'
+- declaration: LeanPool.RelationalDependencies.derives_iff_sat
+  informal: Armstrong's theorem. Reflexivity, augmentation and transitivity derive a functional
+    dependency from a set F exactly when every relation satisfying F, with truth values as entries,
+    satisfies it. The set of attributes may be infinite; both sides of a dependency are finite.
+- declaration: LeanPool.RelationalDependencies.satMulti_iff_lossless
+  informal: Fagin's theorem. Over a finite set of attributes, a relation satisfies the multivalued
+    dependency of Y on X exactly when it is recovered from its projections on X ∪ Y and on X ∪
+    Yᶜ.
+- declaration: LeanPool.RelationalDependencies.derives_iff_subset_attrClosure
+  informal: 'The attribute closure algorithm decides implication: X → Y is derived from a finite
+    list of functional dependencies exactly when Y is contained in the computed closure of X.'
+- declaration: LeanPool.RelationalDependencies.bcnf_of_mem_decompose
+  informal: Every part produced by the decomposition of a schema along violating dependencies
+    is in Boyce–Codd normal form for the dependencies derived from F. The decomposition is defined
+    by classical choice of a violation and is not executable.
+- declaration: LeanPool.RelationalDependencies.lossless_decompose
+  informal: The decomposition into Boyce–Codd normal form is lossless on every relation that satisfies
+    the functional dependencies.
+- declaration: LeanPool.RelationalDependencies.defect_isLeast
+  informal: The defect of X → Y on a finite table, computed from the most frequent value of Y
+    for each value of X, is the least number of rows whose removal makes the dependency hold.
+- declaration: LeanPool.RelationalDependencies.entails_functional_iff_derives
+  informal: From functional dependencies alone, the full system derives the same functional dependencies
+    as Armstrong's three rules.
+- declaration: LeanPool.RelationalDependencies.entails_basisBlock
+  informal: Every class of the dependency basis of X is the right side of a derived multivalued
+    dependency on X.
+- declaration: LeanPool.RelationalDependencies.lossless_of_sat
+  informal: 'Heath''s theorem: a relation satisfying X → Y is recovered from its projections on
+    X ∪ Y and on X ∪ Yᶜ.'
+- declaration: LeanPool.RelationalDependencies.exists_mem_decompose
+  informal: Every attribute of the schema belongs to a part of the decomposition.
+- declaration: LeanPool.RelationalDependencies.checkFast_iff
+  informal: Sorting the rows by key and comparing neighbours accepts exactly the finite lists
+    of rows on which the dependency holds. The running time is not formalised.
+- declaration: LeanPool.RelationalDependencies.exists_normalization_iff_holds
+  informal: The values of Y come from a separate table keyed injectively by X, with every entry
+    used, exactly when X → Y holds.
+- declaration: LeanPool.RelationalDependencies.not_derives_after_split
+  informal: In the schema student, course, teacher, the dependency of the teacher on the student
+    and the course does not follow from the dependency of the course on the teacher, which generates
+    all those inside the two parts of the Boyce–Codd split.
+tags:
+- relational-databases
+- functional-dependencies
+- multivalued-dependencies
+- normal-forms
+msc:
+- 68P15
+- 03B70
