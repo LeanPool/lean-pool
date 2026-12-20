@@ -17,10 +17,7 @@ summary: A collection of general results in category theory. Any adjunction rest
   package results Mathlib already proves in other forms, for use by these statements,
   Beck's monadicity and comonadicity theorems as equivalences (a variant of Mac Lane,
   Theorem VI.7.1, for an equivalence rather than an isomorphism of categories), and the
-  exactness criteria for pullback and pushout squares in abelian categories. A functor
-  that preserves monomorphisms and equalizers and is injective on the subobjects of
-  every object is faithful and reflects isomorphisms. If it also preserves binary
-  products and is bijective on subobjects, it is fully faithful.
+  exactness criteria for pullback and pushout squares in abelian categories.
 branch: category theory
 entry_module: LeanPool.CategoryTheoryToolkit
 authors:
@@ -40,9 +37,6 @@ main_declarations:
 - Rep.isEquivalence_resFunctor_iff
 - CategoryTheory.CommSq.isSemiCartesian_iff_exists_factorisation
 - CategoryTheory.SemiadditiveOfBinaryBiproducts.preadditiveOfWeakMonoEpiInvertible
-- CategoryTheory.Functor.faithful_of_injective_subobjectMap
-- CategoryTheory.Functor.reflectsIsomorphisms_of_injective_subobjectMap
-- CategoryTheory.Functor.full_of_bijective_subobjectMap
 main_results:
 - declaration: CategoryTheory.Adjunction.fixedEquiv
   informal: Every adjunction L ⊣ R restricts to an equivalence between the full
@@ -76,20 +70,6 @@ main_results:
     morphism with zero kernel and zero cokernel is invertible, the commutative monoid
     structure on hom-sets given by the biproducts has additive inverses, so the category
     is preadditive.
-- declaration: CategoryTheory.Functor.faithful_of_injective_subobjectMap
-  informal: Let C have equalizers and let F from C to D preserve monomorphisms and
-    equalizers. If, for every object X, the map from the subobjects of X to those of F X
-    sending [m] to [F m] is injective, then F is faithful.
-- declaration: CategoryTheory.Functor.reflectsIsomorphisms_of_injective_subobjectMap
-  informal: Under the same hypotheses, F reflects isomorphisms.
-- declaration: CategoryTheory.Functor.full_of_bijective_subobjectMap
-  informal: Let C have equalizers and binary products, and let F from C to D preserve
-    monomorphisms, equalizers and binary products. If, for every object X, the map from
-    the subobjects of X to those of F X is bijective, then F is full and hence fully faithful.
-  source_ref: A. Grothendieck, manuscript on the fundamental group, Montpellier archives,
-    cote 29, p. 216, Proposition (ii), direction ⇐ (https://grothendieck.umontpellier.fr/29.pdf#page=217).
-    The manuscript treats exact functors between multigaloisian categories. The Lean
-    generalization uses preservation of monomorphisms, equalizers and binary products.
 tags:
 - adjunctions
 - monadicity
@@ -104,5 +84,3 @@ msc:
 - 18E05
 - 18N40
 - 20C99
-- 18A20
-- 18A22

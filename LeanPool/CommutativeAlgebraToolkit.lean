@@ -3,6 +3,7 @@ Copyright (c) 2026 Michel Hua. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michel Hua
 -/
+
 module
 
 public import LeanPool.CommutativeAlgebraToolkit.CartierDescent
@@ -21,7 +22,6 @@ public import LeanPool.CommutativeAlgebraToolkit.IsNoetherianRingIffFinitePresen
 public import LeanPool.CommutativeAlgebraToolkit.IsPerfectNormalClosure
 public import LeanPool.CommutativeAlgebraToolkit.IsSimpleModuleTrace
 public import LeanPool.CommutativeAlgebraToolkit.JacobsonFormula
-public import LeanPool.CommutativeAlgebraToolkit.LocalSplitExact
 public import LeanPool.CommutativeAlgebraToolkit.MonoidGroupCompletion
 public import LeanPool.CommutativeAlgebraToolkit.NoetherianIsOpenOfStableUnderGeneralization
 public import LeanPool.CommutativeAlgebraToolkit.PCurvature
@@ -53,11 +53,10 @@ Main declarations: `Polynomial.intValuedBasis`, `Polynomial.exists_eq_sum_intCas
   `Unimodular.ker_sum_zmod`, `Unimodular.ker_sum_field`,
   `LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq`,
   `JacobsonFormula.add_pow_eq_add_sum_lieTerm`, `Derivation.powChar_add`,
-  `IsLocalRing.exact_lTensor_of_exact_lTensor_residueField`,
-  `IsLocalRing.exists_isCompl_of_exact_lTensor_residueField`, `HochschildFormula.mul_pow_char`,
-  `Derivation.powChar_smul`, `Connection.pCurvature_apply_smul`, `Connection.pCurvature_smul`,
-  `Connection.pCurvature_add`, `Connection.span_horizontal_eq_top_iff`,
+  `HochschildFormula.mul_pow_char`, `Derivation.powChar_smul`, `Connection.pCurvature_apply_smul`,
+  `Connection.pCurvature_smul`, `Connection.pCurvature_add`,
+  `Connection.span_horizontal_eq_top_iff`,
   `Connection.pCurvature_eq_zero_iff_span_horizontal_eq_top`
 Tags: commutative-algebra, integer-valued-polynomials, injective-modules, hasse-derivatives
-MSC: 13C11, 13E05, 13F20, 13N15, 11C08, 13A50, 20F05, 13C10, 17B50, 13H99, 12H05, 14F10
+MSC: 13C11, 13E05, 13F20, 13N15, 11C08, 13A50, 20F05, 13C10, 17B50, 12H05, 14F10
 -/

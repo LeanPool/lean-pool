@@ -16,4 +16,3 @@ public import LeanPool.CategoryTheoryToolkit.RepResFunctor
 public import LeanPool.CategoryTheoryToolkit.SemiCartesianSquare
 public import LeanPool.CategoryTheoryToolkit.SemiSimplexCategoryReedy
 public import LeanPool.CategoryTheoryToolkit.Submission
-public import LeanPool.CategoryTheoryToolkit.SubobjectMapFullyFaithful

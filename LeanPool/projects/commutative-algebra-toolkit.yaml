@@ -27,12 +27,13 @@ summary: A collection of general results in commutative algebra and neighbouring
   In an associative ring in which the prime p vanishes, Jacobson's formula expresses
   (a + b)^p as a^p + b^p plus a sum of Lie polynomials s_i(a, b); for derivations of a
   commutative algebra of characteristic p, it gives (D + D')^p = D^p + D'^p + Σ s_i(D, D')
-  as derivations. Over a local ring, a complex P₁ → P₂ → P₃ with P₂ finite and P₃ finite
-  free that is exact at the special fibre stays exact after tensoring with any module, and
-  splits at P₂ when P₂ is also free. For a connection ∇ on a module over a commutative ring of
+  as derivations. For a connection ∇ on a module over a commutative ring of
   characteristic p, the p-curvature ψ(D) = (∇_D)^p − ∇_(D^p) is linear over the ring,
   satisfies ψ(f D) = f^p ψ(D) by Hochschild's formula, and is additive in D when ∇ is
-  integrable; Cartier's descent theorem holds in several variables for any module.
+  integrable. For an integrable connection and a finite family of pairwise commuting derivations
+  D_i with D_i^p = 0 and coordinates D_i x_j = δ_ij, the p-curvature vanishes along the chosen
+  derivations exactly when their common horizontal sections span the module. This is the
+  algebraic spanning criterion related to Katz's Theorem 5.1.
 branch: commutative algebra
 entry_module: LeanPool.CommutativeAlgebraToolkit
 authors:
@@ -63,8 +64,6 @@ main_declarations:
 - LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq
 - JacobsonFormula.add_pow_eq_add_sum_lieTerm
 - Derivation.powChar_add
-- IsLocalRing.exact_lTensor_of_exact_lTensor_residueField
-- IsLocalRing.exists_isCompl_of_exact_lTensor_residueField
 - HochschildFormula.mul_pow_char
 - Derivation.powChar_smul
 - Connection.pCurvature_apply_smul
@@ -172,13 +171,6 @@ main_results:
     under p-th iteration and the sum formula from derivations on a smooth scheme over
     a characteristic-p base to derivations of arbitrary commutative algebras of
     characteristic p.
-- declaration: IsLocalRing.exact_lTensor_of_exact_lTensor_residueField
-  informal: Let R be a local ring with residue field k and P₁ → P₂ → P₃ a complex of
-    R-modules with P₂ finite and P₃ finite free. If k ⊗ P₁ → k ⊗ P₂ → k ⊗ P₃ is exact, then
-    M ⊗ P₁ → M ⊗ P₂ → M ⊗ P₃ is exact for every R-module M.
-- declaration: IsLocalRing.exists_isCompl_of_exact_lTensor_residueField
-  informal: Under the same hypotheses with P₂ also finite free, P₂ = I ⊕ J with I = f(P₁),
-    I and J free, f a split surjection onto I and g restricted to J a split injection.
 - declaration: HochschildFormula.mul_pow_char
   informal: Let A be a commutative ring of prime characteristic p with a derivation D, and let
     S be a ring map from A to a ring R and N an element of R with N S(c) = S(c) N + S(D c)
@@ -206,12 +198,14 @@ main_results:
     derivations of A with D_i^p = 0 and elements x_j with D_i x_j = δ_ij, and N_i pairwise
     commuting connections along D_i on an A-module M. Then N_i^p = 0 for all i if and only if
     the elements m with N_i m = 0 for all i span M over A.
-  source_ref: N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Theorem 5.1 (Cartier).
+  source_ref: Algebraic spanning criterion related to the local proof of N. Katz,
+    "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Theorem 5.1.
 - declaration: Connection.pCurvature_eq_zero_iff_span_horizontal_eq_top
   informal: Under the same hypotheses on the D_i and x_j, with the D_i pairwise commuting, an
     integrable connection ∇ on M has ψ(D_i) = 0 for all i if and only if the sections killed
     by every ∇_(D_i) span M over A.
-  source_ref: N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Theorem 5.1 (Cartier).
+  source_ref: Algebraic spanning criterion related to the local proof of N. Katz,
+    "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Theorem 5.1.
 tags:
 - commutative-algebra
 - integer-valued-polynomials
@@ -227,6 +221,5 @@ msc:
 - 20F05
 - 13C10
 - 17B50
-- 13H99
 - 12H05
 - 14F10
