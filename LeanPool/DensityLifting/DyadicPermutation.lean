@@ -12,8 +12,9 @@ public import LeanPool.DensityLifting.ContinuumEmbedding
 /-!
 # DyadicPermutation: Disproof of Problem 3.26 via Permutation of `{2^m : m ≥ 1}`
 
-This module formalizes Theorem 2 of the disproof of Problem 3.26
-(Das–Ghosh–Aziz, JLMS 2025).
+This module formalizes the dyadic permutation and the uncountability conclusion
+in Theorem 2 of [Le’s research note]. The construction answers [Problem 3.26] of Das, Ghosh,
+and Aziz, using Le’s growth characterization and Cantor-series injection.
 
 ## Contents
 - The ratio permutation `sigma : ℕ → ℕ` on `ℕ≥1`:
@@ -27,6 +28,9 @@ This module formalizes Theorem 2 of the disproof of Problem 3.26
   `w_k / N_{k+1} → 0` along `D` (`dyadicSeq_hasDensityZero_triples`), yielding
   an explicit continuum embedding into `t^s_{(d_n)}(𝕋) ∩ t_{(a_k)}(𝕋)` and
   `¬ Countable {x // x ∈ StatisticallyCharacterized dyadicSeq}` by Theorem 1(2)–(3).
+
+[Le’s research note]: https://github.com/linh-math-proofs/das-ghosh-aziz-2501-13626-q326/blob/0cb712a6b386d5cb1a8cdd29a1b706413676c2e7/RESEARCH_NOTE.pdf
+[Problem 3.26]: https://arxiv.org/html/2501.13626v2#S3.SS3
 -/
 
 @[expose] public section

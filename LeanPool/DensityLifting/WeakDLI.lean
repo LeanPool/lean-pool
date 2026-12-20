@@ -12,8 +12,8 @@ public import Mathlib.Tactic.Positivity
 /-!
 # WeakDLI: Growth Characterization of Weak DLI and Null-Lift Sets
 
-This module formalizes Theorem 1, Parts 1 and 2 of the disproof and structural
-classification for Problem 3.26 (Das–Ghosh–Aziz, JLMS 2025).
+This module formalizes the growth and null-lift characterizations in Theorem 1,
+Parts 1 and 2 of [Le’s research note]. Das, Ghosh, and Aziz posed [Problem 3.26].
 
 ## Contents
 - Basic block-start monotonicity, block-index decomposition, and zero-density
@@ -25,6 +25,9 @@ classification for Problem 3.26 (Das–Ghosh–Aziz, JLMS 2025).
 - **Theorem 1, Part 2** (`hasDensityZero_liftedSet_iff_of_not_weaklyDLI`):
   Under failure of weak dli, a set `D ⊆ ℕ` has null lift `d(L(D)) = 0` if and only if
   `w_k / N_{k+1} → 0` along `k ∈ D`.
+
+[Le’s research note]: https://github.com/linh-math-proofs/das-ghosh-aziz-2501-13626-q326/blob/0cb712a6b386d5cb1a8cdd29a1b706413676c2e7/RESEARCH_NOTE.pdf
+[Problem 3.26]: https://arxiv.org/html/2501.13626v2#S3.SS3
 -/
 
 @[expose] public section

@@ -13,9 +13,11 @@ public import LeanPool.DensityLifting.DyadicPermutation
 /-!
 # Solution: Disproof of Problem 3.26 and Characterization of Weak DLI
 
-This file assembles the complete disproof of Problem 3.26 from
-Das, Ghosh, and Aziz (*J. Lond. Math. Soc.* **112**(6) (2025), e70365;
-`arXiv:2501.13626`, p. 23).
+Das, Ghosh, and Aziz posed [Problem 3.26] in their paper on statistically
+characterized subgroups. Linh V. H. Le’s disproof is Theorem 2 of [Le’s research note],
+and the growth and null-lift characterizations are parts of Theorem 1 of that note.
+The Lean development verifies these characterizations, the Cantor-series injection,
+and uncountability. The exact continuum cardinality is a further argument in the note.
 
 ## Proof Architecture
 1. **`WeakDLI`** — **Theorem 1, Parts 1 & 2:**
@@ -37,13 +39,16 @@ Das, Ghosh, and Aziz (*J. Lond. Math. Soc.* **112**(6) (2025), e70365;
      `D = {3j : j ∈ ℕ}` satisfies `q_{3j+1} → ∞` and `w_{3j}/N_{3j+1} → 0`
      (hence `d(L(D)) = 0` by Theorem 1(2) and uncountability of
      `t^s_{(d_n)}(𝕋)` by Theorem 1(3)).
+
+[Le’s research note]: https://github.com/linh-math-proofs/das-ghosh-aziz-2501-13626-q326/blob/0cb712a6b386d5cb1a8cdd29a1b706413676c2e7/RESEARCH_NOTE.pdf
+[Problem 3.26]: https://arxiv.org/html/2501.13626v2#S3.SS3
 -/
 
 @[expose] public section
 
 namespace DasGhoshAziz2501Q326
 
-/-! ## Headline Theorems (Mirroring Theorems 1 and 2 of the Paper) -/
+/-! ## Statements Corresponding to Theorems 1 and 2 of Le’s Research Note -/
 
 /-- **Theorem 1 (Growth Characterization of Weak DLI and Mesoscopic Continuum Criterion):**
 1. Failure of weak dli is equivalent to uniform finite shift failure and to uniform

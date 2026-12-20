@@ -11,8 +11,9 @@ public import LeanPool.DensityLifting.WeakDLI
 /-!
 # ContinuumEmbedding: Telescoping Cantor-Series Embedding on Divergent Null-Lift Sets
 
-This module formalizes Theorem 1, Part 3 of the proof for Problem 3.26
-(Das–Ghosh–Aziz, JLMS 2025).
+This module formalizes the Cantor-series injection and uncountability in
+Theorem 1, Part 3 of [Le’s research note], which answers [Problem 3.26] of Das, Ghosh,
+and Aziz. The note derives exact continuum cardinality by a further argument.
 
 ## Contents
 - Basic growth and divisibility properties of `S.a` (`a_pos`, `two_pow_le_a`, `a_dvd_of_le`).
@@ -20,10 +21,12 @@ This module formalizes Theorem 1, Part 3 of the proof for Problem 3.26
   `∑' i, (q_{M + 1 + i} - 1) / a_{M + 1 + i} = 1 / a_M`.
 - The Cantor-series map `cantorEmbed S D : (D → Bool) → AddCircle (1 : ℝ)` sending a
   binary sequence `(s_k)_{k ∈ D}` to `π(∑_{k ∈ D} s_k / a_{k+1})`.
-- **Theorem 1, Part 3** (`continuum_embedding_of_divergent_null_lift`,
-  `not_countable_of_divergent_null_lift`): whenever `D ⊆ ℕ` is infinite with
+- **Theorem 1, Part 3** (`continuum_embedding_of_divergent_null_lift`): for infinite `D` with
   `q_{k+1} → ∞` along `D` and `d(L(D)) = 0`, `cantorEmbed S D` injects `{0, 1}^D`
   into `t^s_{(d_n)}(𝕋) ∩ t_{(a_k)}(𝕋)`, forcing `t^s_{(d_n)}(𝕋)` to be uncountable.
+
+[Le’s research note]: https://github.com/linh-math-proofs/das-ghosh-aziz-2501-13626-q326/blob/0cb712a6b386d5cb1a8cdd29a1b706413676c2e7/RESEARCH_NOTE.pdf
+[Problem 3.26]: https://arxiv.org/html/2501.13626v2#S3.SS3
 -/
 
 @[expose] public section
@@ -287,9 +290,8 @@ theorem cantorReal_mem_Ico (S : ArithmeticSequence) {D : Set ℕ}
 /-- Helper: `dist ((y : ℝ) : AddCircle 1) 0 ≤ |y|`. -/
 private lemma addCircle_dist_coe_zero_le_abs (y : ℝ) :
     dist ((y : ℝ) : AddCircle (1 : ℝ)) 0 ≤ |y| := by
-  rw [dist_zero_right, AddCircle.norm_eq]
-  simp only [inv_one, one_mul, mul_one]
-  simpa using round_le y 0
+  simpa only [dist_zero_right, Real.norm_eq_abs] using
+    (QuotientAddGroup.norm_mk_le_norm (S := AddSubgroup.zmultiples (1 : ℝ)) (m := y))
 
 /-- An integer translation leaves the image of a real in the circle unchanged. -/
 private lemma addCircle_coe_int_add (P : ℤ) (R : ℝ) :
@@ -413,32 +415,16 @@ theorem cantorEmbed_injective (S : ArithmeticSequence) {D : Set ℕ}
     by_cases hkD : k ∈ D
     · simp [hkD, hmin hkD]
     · simp [hkD]
-  have hrange_s := cantorReal_mem_Ico S hcompl.nonempty s
-  have hrange_s' := cantorReal_mem_Ico S hcompl.nonempty s'
-  have hnot_int : ∀ x : ℝ, 0 < x → x < 1 → ((x : ℝ) : AddCircle (1 : ℝ)) ≠ 0 := by
-    intro x hx0 hx1 h0
-    rw [AddCircle.coe_eq_zero_iff] at h0
-    rcases h0 with ⟨z, hz⟩
-    simp only [zsmul_eq_mul, mul_one] at hz
-    have hz0 : (0 : ℤ) < z := by exact_mod_cast (by linarith : (0 : ℝ) < (z : ℝ))
-    have hz1 : z < (1 : ℤ) := by exact_mod_cast (by linarith : (z : ℝ) < (1 : ℝ))
-    omega
+  have hinj : Set.InjOn ((↑) : ℝ → AddCircle (1 : ℝ)) (Set.Ico 0 1) := by
+    simpa only [zero_add] using AddCircle.injOn_coe_Ico (1 : ℝ) 0
+  have hreal := hinj (cantorReal_mem_Ico S hcompl.nonempty s)
+    (cantorReal_mem_Ico S hcompl.nonempty s') heq
   cases hsm : s ⟨m, hm⟩ <;> cases hs'm : s' ⟨m, hm⟩
   · exact hm_ne (by rw [hsm, hs'm])
   · have hpos := hgt_of_first_diff s' s m hm (fun k hk => (hpre k hk).symm) hs'm hsm
-    have hlt1 : cantorReal S D s' - cantorReal S D s < 1 := by linarith
-    have hsub0 : ((cantorReal S D s' - cantorReal S D s : ℝ) : AddCircle (1 : ℝ)) = 0 := by
-      rw [QuotientAddGroup.mk_sub]
-      change cantorEmbed S D s' - cantorEmbed S D s = 0
-      rw [heq, sub_self]
-    exact hnot_int _ hpos hlt1 hsub0
+    exact (ne_of_gt (sub_pos.mp hpos)) hreal.symm
   · have hpos := hgt_of_first_diff s s' m hm hpre hsm hs'm
-    have hlt1 : cantorReal S D s - cantorReal S D s' < 1 := by linarith
-    have hsub0 : ((cantorReal S D s - cantorReal S D s' : ℝ) : AddCircle (1 : ℝ)) = 0 := by
-      rw [QuotientAddGroup.mk_sub]
-      change cantorEmbed S D s - cantorEmbed S D s' = 0
-      rw [heq, sub_self]
-    exact hnot_int _ hpos hlt1 hsub0
+    exact (ne_of_gt (sub_pos.mp hpos)) hreal
   · exact hm_ne (by rw [hsm, hs'm])
 
 /-! ## Decomposition of `a_k x(s)` into Integer Part `P_k(s)` and Remainder `R_k(s)` -/
