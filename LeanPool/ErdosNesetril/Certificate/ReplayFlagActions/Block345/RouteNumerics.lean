@@ -88,6 +88,7 @@ theorem coordinatePage_table : (List.range 1040).map coordinatePage = numericPag
     coordinatePageRange512, coordinatePageRange576, coordinatePageRange640,
     coordinatePageRange704, coordinatePageRange768, coordinatePageRange832,
     coordinatePageRange896, coordinatePageRange960, coordinatePageRange1024, numericPages,
+    numericPageGroups,
     Array.toList_flatten, List.map_cons, List.map_nil, List.flatten_cons,
     List.flatten_nil, List.append_nil]
 

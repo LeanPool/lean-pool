@@ -7,7 +7,7 @@ Authors: Abhishek Methuku
 module
 meta import LeanPool.ErdosNesetril.Replay.RouteLiteral
 public import LeanPool.ErdosNesetril.Replay.RouteScan338345
-public import LeanPool.ErdosNesetril.Certificate.ReplayFlagActions.Block345.PackedCoordinates
+public import LeanPool.ErdosNesetril.Certificate.ReplayFlagActions.Block345.RouteValidation
 
 /-! Check the stored routes for rows 012 through 023 of block 345. -/
 
@@ -47,12 +47,12 @@ abbrev RouteRow012Check (j : Fin 327) : Prop :=
   numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
     (12, 12 + j.val) = true
 
-theorem RouteRow012OK : ∀ j : Fin 327, RouteRow012Check j :=
-  Scan338345.checkRow (w := 327) RouteRow012 (fun j route =>
-    numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (12, 12 + j)) (by decide +kernel) (by
-      simp only [numericPackedRouteOK, coordinateLookup_eq]
-      decide +kernel)
+theorem RouteRow012OK : ∀ j : Fin 327, RouteRow012Check j := by
+  intro j
+  have checked := Scan338345.checkRow (w := 327) RouteRow012 (fun k route =>
+    routeWithLookup 12 (12 + k) route) (by decide +kernel) (by decide +kernel) j
+  exact (congrArg (fun result => result = true)
+    (numericRoute_eq 12 (12 + j.val) (RouteRow012[j.val]?.getD default))).mpr checked
 
 /-- The flag-action routes for row index 013. -/
 def RouteRow013 : Array (Route 1) := singleRoutes% "1847:0;1848:0;1851:0;1852:0;1853:0;1856:0;\
@@ -89,12 +89,12 @@ abbrev RouteRow013Check (j : Fin 326) : Prop :=
   numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
     (13, 13 + j.val) = true
 
-theorem RouteRow013OK : ∀ j : Fin 326, RouteRow013Check j :=
-  Scan338345.checkRow (w := 326) RouteRow013 (fun j route =>
-    numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (13, 13 + j)) (by decide +kernel) (by
-      simp only [numericPackedRouteOK, coordinateLookup_eq]
-      decide +kernel)
+theorem RouteRow013OK : ∀ j : Fin 326, RouteRow013Check j := by
+  intro j
+  have checked := Scan338345.checkRow (w := 326) RouteRow013 (fun k route =>
+    routeWithLookup 13 (13 + k) route) (by decide +kernel) (by decide +kernel) j
+  exact (congrArg (fun result => result = true)
+    (numericRoute_eq 13 (13 + j.val) (RouteRow013[j.val]?.getD default))).mpr checked
 
 /-- The flag-action routes for row index 014. -/
 def RouteRow014 : Array (Route 1) := singleRoutes% "2175:0;2178:0;2179:0;2180:0;2183:0;2184:0;\
@@ -130,12 +130,12 @@ abbrev RouteRow014Check (j : Fin 325) : Prop :=
   numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
     (14, 14 + j.val) = true
 
-theorem RouteRow014OK : ∀ j : Fin 325, RouteRow014Check j :=
-  Scan338345.checkRow (w := 325) RouteRow014 (fun j route =>
-    numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (14, 14 + j)) (by decide +kernel) (by
-      simp only [numericPackedRouteOK, coordinateLookup_eq]
-      decide +kernel)
+theorem RouteRow014OK : ∀ j : Fin 325, RouteRow014Check j := by
+  intro j
+  have checked := Scan338345.checkRow (w := 325) RouteRow014 (fun k route =>
+    routeWithLookup 14 (14 + k) route) (by decide +kernel) (by decide +kernel) j
+  exact (congrArg (fun result => result = true)
+    (numericRoute_eq 14 (14 + j.val) (RouteRow014[j.val]?.getD default))).mpr checked
 
 /-- The flag-action routes for row index 015. -/
 def RouteRow015 : Array (Route 1) := singleRoutes% "2502:;2503:;2504:;2505:;2506:;2505:0;2506:\
@@ -169,12 +169,12 @@ abbrev RouteRow015Check (j : Fin 324) : Prop :=
   numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
     (15, 15 + j.val) = true
 
-theorem RouteRow015OK : ∀ j : Fin 324, RouteRow015Check j :=
-  Scan338345.checkRow (w := 324) RouteRow015 (fun j route =>
-    numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (15, 15 + j)) (by decide +kernel) (by
-      simp only [numericPackedRouteOK, coordinateLookup_eq]
-      decide +kernel)
+theorem RouteRow015OK : ∀ j : Fin 324, RouteRow015Check j := by
+  intro j
+  have checked := Scan338345.checkRow (w := 324) RouteRow015 (fun k route =>
+    routeWithLookup 15 (15 + k) route) (by decide +kernel) (by decide +kernel) j
+  exact (congrArg (fun result => result = true)
+    (numericRoute_eq 15 (15 + j.val) (RouteRow015[j.val]?.getD default))).mpr checked
 
 /-- The flag-action routes for row index 016. -/
 def RouteRow016 : Array (Route 1) := singleRoutes% "2670:;2671:;2672:;2673:;2672:0;2673:0;2674\
@@ -208,12 +208,12 @@ abbrev RouteRow016Check (j : Fin 323) : Prop :=
   numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
     (16, 16 + j.val) = true
 
-theorem RouteRow016OK : ∀ j : Fin 323, RouteRow016Check j :=
-  Scan338345.checkRow (w := 323) RouteRow016 (fun j route =>
-    numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (16, 16 + j)) (by decide +kernel) (by
-      simp only [numericPackedRouteOK, coordinateLookup_eq]
-      decide +kernel)
+theorem RouteRow016OK : ∀ j : Fin 323, RouteRow016Check j := by
+  intro j
+  have checked := Scan338345.checkRow (w := 323) RouteRow016 (fun k route =>
+    routeWithLookup 16 (16 + k) route) (by decide +kernel) (by decide +kernel) j
+  exact (congrArg (fun result => result = true)
+    (numericRoute_eq 16 (16 + j.val) (RouteRow016[j.val]?.getD default))).mpr checked
 
 /-- The flag-action routes for row index 017. -/
 def RouteRow017 : Array (Route 1) := singleRoutes% "2837:;2838:;2839:;2838:0;2839:0;2840:;2841\
@@ -247,12 +247,12 @@ abbrev RouteRow017Check (j : Fin 322) : Prop :=
   numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
     (17, 17 + j.val) = true
 
-theorem RouteRow017OK : ∀ j : Fin 322, RouteRow017Check j :=
-  Scan338345.checkRow (w := 322) RouteRow017 (fun j route =>
-    numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (17, 17 + j)) (by decide +kernel) (by
-      simp only [numericPackedRouteOK, coordinateLookup_eq]
-      decide +kernel)
+theorem RouteRow017OK : ∀ j : Fin 322, RouteRow017Check j := by
+  intro j
+  have checked := Scan338345.checkRow (w := 322) RouteRow017 (fun k route =>
+    routeWithLookup 17 (17 + k) route) (by decide +kernel) (by decide +kernel) j
+  exact (congrArg (fun result => result = true)
+    (numericRoute_eq 17 (17 + j.val) (RouteRow017[j.val]?.getD default))).mpr checked
 
 /-- The flag-action routes for row index 018. -/
 def RouteRow018 : Array (Route 1) := singleRoutes% "3003:;3004:;3005:;3006:;3007:;3008:;3009:;3010\
@@ -283,12 +283,12 @@ abbrev RouteRow018Check (j : Fin 321) : Prop :=
   numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
     (18, 18 + j.val) = true
 
-theorem RouteRow018OK : ∀ j : Fin 321, RouteRow018Check j :=
-  Scan338345.checkRow (w := 321) RouteRow018 (fun j route =>
-    numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (18, 18 + j)) (by decide +kernel) (by
-      simp only [numericPackedRouteOK, coordinateLookup_eq]
-      decide +kernel)
+theorem RouteRow018OK : ∀ j : Fin 321, RouteRow018Check j := by
+  intro j
+  have checked := Scan338345.checkRow (w := 321) RouteRow018 (fun k route =>
+    routeWithLookup 18 (18 + k) route) (by decide +kernel) (by decide +kernel) j
+  exact (congrArg (fun result => result = true)
+    (numericRoute_eq 18 (18 + j.val) (RouteRow018[j.val]?.getD default))).mpr checked
 
 /-- The flag-action routes for row index 019. -/
 def RouteRow019 : Array (Route 1) := singleRoutes% "3324:;3325:;3326:;3327:;3328:;3329:;3330:;3331\
@@ -319,12 +319,12 @@ abbrev RouteRow019Check (j : Fin 320) : Prop :=
   numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
     (19, 19 + j.val) = true
 
-theorem RouteRow019OK : ∀ j : Fin 320, RouteRow019Check j :=
-  Scan338345.checkRow (w := 320) RouteRow019 (fun j route =>
-    numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (19, 19 + j)) (by decide +kernel) (by
-      simp only [numericPackedRouteOK, coordinateLookup_eq]
-      decide +kernel)
+theorem RouteRow019OK : ∀ j : Fin 320, RouteRow019Check j := by
+  intro j
+  have checked := Scan338345.checkRow (w := 320) RouteRow019 (fun k route =>
+    routeWithLookup 19 (19 + k) route) (by decide +kernel) (by decide +kernel) j
+  exact (congrArg (fun result => result = true)
+    (numericRoute_eq 19 (19 + j.val) (RouteRow019[j.val]?.getD default))).mpr checked
 
 /-- The flag-action routes for row index 020. -/
 def RouteRow020 : Array (Route 1) := singleRoutes% "3003:0;3004:0;3033:0;3034:0;3031:0;3032:0;\
@@ -360,12 +360,12 @@ abbrev RouteRow020Check (j : Fin 319) : Prop :=
   numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
     (20, 20 + j.val) = true
 
-theorem RouteRow020OK : ∀ j : Fin 319, RouteRow020Check j :=
-  Scan338345.checkRow (w := 319) RouteRow020 (fun j route =>
-    numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (20, 20 + j)) (by decide +kernel) (by
-      simp only [numericPackedRouteOK, coordinateLookup_eq]
-      decide +kernel)
+theorem RouteRow020OK : ∀ j : Fin 319, RouteRow020Check j := by
+  intro j
+  have checked := Scan338345.checkRow (w := 319) RouteRow020 (fun k route =>
+    routeWithLookup 20 (20 + k) route) (by decide +kernel) (by decide +kernel) j
+  exact (congrArg (fun result => result = true)
+    (numericRoute_eq 20 (20 + j.val) (RouteRow020[j.val]?.getD default))).mpr checked
 
 /-- The flag-action routes for row index 021. -/
 def RouteRow021 : Array (Route 1) := singleRoutes% "3324:0;3353:0;3354:0;3351:0;3352:0;3357:0;\
@@ -401,12 +401,12 @@ abbrev RouteRow021Check (j : Fin 318) : Prop :=
   numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
     (21, 21 + j.val) = true
 
-theorem RouteRow021OK : ∀ j : Fin 318, RouteRow021Check j :=
-  Scan338345.checkRow (w := 318) RouteRow021 (fun j route =>
-    numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (21, 21 + j)) (by decide +kernel) (by
-      simp only [numericPackedRouteOK, coordinateLookup_eq]
-      decide +kernel)
+theorem RouteRow021OK : ∀ j : Fin 318, RouteRow021Check j := by
+  intro j
+  have checked := Scan338345.checkRow (w := 318) RouteRow021 (fun k route =>
+    routeWithLookup 21 (21 + k) route) (by decide +kernel) (by decide +kernel) j
+  exact (congrArg (fun result => result = true)
+    (numericRoute_eq 21 (21 + j.val) (RouteRow021[j.val]?.getD default))).mpr checked
 
 /-- The flag-action routes for row index 022. -/
 def RouteRow022 : Array (Route 1) := singleRoutes% "3644:;3645:;3646:;3647:;3648:;3649:;3650:;3651\
@@ -437,12 +437,12 @@ abbrev RouteRow022Check (j : Fin 317) : Prop :=
   numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
     (22, 22 + j.val) = true
 
-theorem RouteRow022OK : ∀ j : Fin 317, RouteRow022Check j :=
-  Scan338345.checkRow (w := 317) RouteRow022 (fun j route =>
-    numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (22, 22 + j)) (by decide +kernel) (by
-      simp only [numericPackedRouteOK, coordinateLookup_eq]
-      decide +kernel)
+theorem RouteRow022OK : ∀ j : Fin 317, RouteRow022Check j := by
+  intro j
+  have checked := Scan338345.checkRow (w := 317) RouteRow022 (fun k route =>
+    routeWithLookup 22 (22 + k) route) (by decide +kernel) (by decide +kernel) j
+  exact (congrArg (fun result => result = true)
+    (numericRoute_eq 22 (22 + j.val) (RouteRow022[j.val]?.getD default))).mpr checked
 
 /-- The flag-action routes for row index 023. -/
 def RouteRow023 : Array (Route 1) := singleRoutes% "3961:;3962:;3963:;3964:;3965:;3966:;3967:;3968\
@@ -473,11 +473,11 @@ abbrev RouteRow023Check (j : Fin 316) : Prop :=
   numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
     (23, 23 + j.val) = true
 
-theorem RouteRow023OK : ∀ j : Fin 316, RouteRow023Check j :=
-  Scan338345.checkRow (w := 316) RouteRow023 (fun j route =>
-    numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (23, 23 + j)) (by decide +kernel) (by
-      simp only [numericPackedRouteOK, coordinateLookup_eq]
-      decide +kernel)
+theorem RouteRow023OK : ∀ j : Fin 316, RouteRow023Check j := by
+  intro j
+  have checked := Scan338345.checkRow (w := 316) RouteRow023 (fun k route =>
+    routeWithLookup 23 (23 + k) route) (by decide +kernel) (by decide +kernel) j
+  exact (congrArg (fun result => result = true)
+    (numericRoute_eq 23 (23 + j.val) (RouteRow023[j.val]?.getD default))).mpr checked
 
 end EN.Certificate.ReplayFlagActions.Block345

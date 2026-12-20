@@ -2778,7 +2778,8 @@ def representativePages : Array (RepresentativePage block root flagsPresent) :=
 /-- The coordinate pair used on an out-of-bounds route lookup. -/
 def fallbackCoordinates : ℕ × ℕ := (0, 0)
 
-theorem fallbackCoordinates_eq : fallbackCoordinates = fallbackRepresentative.coordinates := rfl
+theorem fallbackCoordinates_eq : fallbackCoordinates = fallbackRepresentative.coordinates := by
+  checked_rfl
 
 end EN.Certificate.ReplayFlagActions.Block350
 end
