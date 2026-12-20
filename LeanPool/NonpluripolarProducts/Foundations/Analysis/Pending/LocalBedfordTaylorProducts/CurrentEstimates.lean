@@ -258,13 +258,6 @@ theorem sum_eq_zero_of_cyclic_sum_eq_zero {ι V : Type*} [Fintype ι]
   have scaled := congrArg (fun v : V => (1 / 3 : ℝ) • v) hthree
   simpa [smul_smul] using scaled
 
-theorem abs_le_max_of_between {lower upper x a b : ℝ} (hlower : |lower| ≤ a)
-    (hupper : |upper| ≤ b) (hlx : lower ≤ x) (hxu : x ≤ upper) :
-    |x| ≤ max a b := by
-  rw [abs_le] at hlower hupper ⊢
-  exact ⟨(neg_le_neg (le_max_left a b)).trans (hlower.1.trans hlx),
-    hxu.trans (hupper.2.trans (le_max_right a b))⟩
-
 /-- The four-form identity behind `d (dd^c) = 0`:
 `∑_{cyc} (x_c ∧ ℓ + y_c ∧ m) ∧ (x_a ∧ y_b + x_b ∧ y_a) = 0` for one-forms. -/
 theorem cyclic_four_identity (xa xb xc ya yb yc l m : RealForm n 1) :

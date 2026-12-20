@@ -8,10 +8,9 @@ Authors: Mingchen Xia, Jian Wang, Siqi He
 
 module
 
-public import LeanPool.NonpluripolarProducts.Foundations.Analysis.Pending.LocalBedfordTaylorCollar
 public import LeanPool.NonpluripolarProducts.Foundations.Analysis.Pending.LocalBedfordTaylorContinuity
-public import LeanPool.NonpluripolarProducts.Foundations.Analysis.FirstPass.UscLipschitzMajorants
-public import LeanPool.NonpluripolarProducts.Foundations.Analysis.LocalPshDiscControl
+public import LeanPool.NonpluripolarProducts.Foundations.Analysis.Pending.LocalBedfordTaylorLocality
+import Mathlib.Tactic.TypeStar
 
 /-! # Locality of weak convergence and restrictions of local currents -/
 
@@ -25,11 +24,7 @@ open scoped Topology Distributions ContDiff Manifold
 namespace SGPT.Foundations.Analysis.Pending.LocalBedfordTaylorDecreasing
 
 open FirstPass FirstPass.MongeAmpere StronglyPositiveForms LocalProductCurrents
-  CoordinateWedgeAssoc ClosedProductCurrents LocalBedfordTaylorProducts LocalBedfordTaylorSmooth
-  LocalBedfordTaylorLocality LocalCurrentLebesgue ConstantFormProducts LocalBedfordTaylorForms
-  LocalBedfordTaylorContinuity LocalBedfordTaylorCollar LocalBedfordTaylorMass
-
-attribute [local instance] LocalCurrentLebesgue.addCommGroupFormSpan
+  LocalBedfordTaylorLocality LocalBedfordTaylorProducts LocalBedfordTaylorContinuity
 
 variable {n : ℕ}
 

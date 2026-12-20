@@ -507,7 +507,7 @@ theorem IsPositive.isPositive_ddc_mulBorel {T : LocalProductCurrent n U (q + 1)}
     have h2 : u x ≤ f j x := (hfanti x hxA).le_of_tendsto (hflim x hxA) j
     have hM1 := hM₁ x hx
     have hM2 : |f 0 x| ≤ M₂ := by simpa [Real.norm_eq_abs] using hM₂ x hx
-    exact abs_le_max_of_between hM1 hM2 h2 h1
+    exact (abs_le_max_abs_abs h2 h1).trans (max_le_max hM1 hM2)
   -- notation for the tests and densities
   let ψ : ι → Fin (n * 2) → Fin (n * 2) → 𝓓(U, ℝ) := fun k a b =>
     dTest (realBasis n b) (dTest (realBasis n a) (φ k))

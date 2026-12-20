@@ -8,9 +8,7 @@ Authors: Mingchen Xia, Jian Wang, Siqi He
 
 module
 
-public import LeanPool.NonpluripolarProducts.Foundations.Analysis.Pending.ConstantFormProducts
-public import LeanPool.NonpluripolarProducts.Foundations.Analysis.Pending.LocalBedfordTaylorSmooth
-public import LeanPool.NonpluripolarProducts.Foundations.Analysis.Pending.LocalCurrentLebesgue
+public import LeanPool.NonpluripolarProducts.Foundations.Analysis.Pending.LocalCurrentRestriction
 
 /-! # Independence of the representing measure for weighted currents -/
 
@@ -23,11 +21,7 @@ open scoped Topology Distributions ContDiff
 
 namespace SGPT.Foundations.Analysis.Pending.LocalBedfordTaylorForms
 
-open FirstPass FirstPass.MongeAmpere StronglyPositiveForms LocalProductCurrents
-  CoordinateWedgeAssoc ClosedProductCurrents LocalBedfordTaylorProducts LocalBedfordTaylorSmooth
-  LocalBedfordTaylorLocality LocalCurrentLebesgue ConstantFormProducts
-
-attribute [local instance] LocalCurrentLebesgue.addCommGroupFormSpan
+open FirstPass StronglyPositiveForms LocalProductCurrents LocalBedfordTaylorLocality
 
 variable {n : ℕ}
 
