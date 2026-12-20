@@ -911,6 +911,7 @@ theorem page003_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
             (by checked_rfl) (by decide +kernel) (by decide),
           windowEntriesPageSlice 41 0 2 AssemblyComposedAtoms.page041
             (by checked_rfl) (by decide +kernel) (by decide)]
+        rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [page003, List.flatten_cons, List.flatten_nil, List.append_nil,
@@ -2318,6 +2319,7 @@ theorem page013_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource111Upper.source] := by
     rw [windowEntriesPageSlice 47 11 18 AssemblyComposedAtoms.page047
         (by checked_rfl) (by decide +kernel) (by decide)]
+    rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [page013, List.flatten_cons, List.flatten_nil, List.append_nil,
@@ -4305,6 +4307,7 @@ theorem page037_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
             (by checked_rfl) (by decide +kernel) (by decide),
           windowEntriesPageSlice 57 0 7 AssemblyComposedAtoms.page057
             (by checked_rfl) (by decide +kernel) (by decide)]
+        rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [page037, List.flatten_cons, List.flatten_nil, List.append_nil,
@@ -4495,6 +4498,7 @@ theorem page038_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
             (by checked_rfl) (by decide +kernel) (by decide),
           windowEntriesPageSlice 58 0 8 AssemblyComposedAtoms.page058
             (by checked_rfl) (by decide +kernel) (by decide)]
+        rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [page038, List.flatten_cons, List.flatten_nil, List.append_nil,
@@ -4623,6 +4627,7 @@ theorem page039_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource319Rows008Count005.source] := by
     rw [windowEntriesPageSlice 58 8 15 AssemblyComposedAtoms.page058
         (by checked_rfl) (by decide +kernel) (by decide)]
+    rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [page039, List.flatten_cons, List.flatten_nil, List.append_nil,
@@ -4863,6 +4868,7 @@ theorem page040_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
             (by checked_rfl) (by decide +kernel) (by decide),
           windowEntriesPageSlice 60 0 7 AssemblyComposedAtoms.page060
             (by checked_rfl) (by decide +kernel) (by decide)]
+        rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [page040, List.flatten_cons, List.flatten_nil, List.append_nil,
@@ -4998,6 +5004,7 @@ theorem page041_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource335Rows048Count003.source] := by
     rw [windowEntriesPageSlice 60 7 14 AssemblyComposedAtoms.page060
         (by checked_rfl) (by decide +kernel) (by decide)]
+    rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [page041, List.flatten_cons, List.flatten_nil, List.append_nil, List.flatMap_cons,
@@ -5075,6 +5082,7 @@ theorem page042_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
       EN.Certificate.ReplayResidualRows.BlockSource343.source] := by
     rw [windowEntriesPageSlice 60 21 8 AssemblyComposedAtoms.page060
         (by checked_rfl) (by decide +kernel) (by decide)]
+    rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [page042, List.flatten_cons, List.flatten_nil, List.append_nil, List.flatMap_cons,
@@ -5152,6 +5160,7 @@ theorem page043_source : EN.Certificate.ReplayResidualRows.AssemblyComposedWindo
             (by checked_rfl) (by decide +kernel) (by decide),
           windowEntriesPageSlice 61 0 4 AssemblyComposedAtoms.page061
             (by checked_rfl) (by decide +kernel) (by decide)]
+        rfl
   unfold EN.Certificate.ReplayResidualRows.AssemblyComposedWindow.sourceWindow
   rw [hEntries]
   simp only [page043, List.flatten_cons, List.flatten_nil, List.append_nil, List.flatMap_cons,
