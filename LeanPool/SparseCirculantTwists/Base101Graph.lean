@@ -20,10 +20,13 @@ and its exact jump sum independently of that choice of mode.
 noncomputable section
 namespace Twist
 
+/-- Place value for position `j` in the base-101 construction of length `m`. -/
 def level101 (m j : ℕ) : ℕ := 101 ^ j * 3 ^ (m - 1 - j)
 
+/-- Multipliers used at each place of the base-101 jump construction. -/
 def digits101 : Finset ℕ := {1, 3, 10, 30}
 
+/-- Jump residues obtained from all base-101 places and their four multipliers. -/
 def block101 (m : ℕ) : Finset (ZMod (101 ^ m)) :=
   (Finset.range m ×ˢ digits101).image fun w =>
     ((w.2 * level101 m w.1 : ℕ) : ZMod (101 ^ m))

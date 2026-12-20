@@ -17,6 +17,7 @@ namespace Twist.RootGap
 open Lower Finset
 variable {n : ℕ} [NeZero n]
 
+/-- Sum of the logarithmic mode weights after clipping each loss at the scale cap. -/
 def loss (J : Finset (ZMod n)) (k : ZMod n) (l : ℕ) : ℝ :=
   ∑ a ∈ J, min (-Real.log (modeWeight k a)) (cap l)
 

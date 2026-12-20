@@ -21,6 +21,7 @@ below ℓ a triple - angle inequality controls all contributions together.
 noncomputable section
 namespace Twist
 
+/-- The powers of three below `3 ^ m`, interpreted as cyclic jump residues. -/
 def ternary (m : ℕ) : Finset (ZMod (3 ^ m)) :=
   (Finset.range m).image fun i => ((3 ^ i : ℕ) : ZMod (3 ^ m))
 

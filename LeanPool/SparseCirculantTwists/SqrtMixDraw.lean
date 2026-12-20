@@ -15,6 +15,7 @@ noncomputable section
 namespace Twist.RootGap.Mixer
 open Finset
 
+/-- Bound on the size of the multipliers produced after `i` mixing steps. -/
 def height (M i : ℕ) := (16 * M ^ 2) ^ i
 
 theorem height_succ (M i : ℕ) :
@@ -91,6 +92,7 @@ theorem draw_sum (M i : ℕ) (S : Finset ℕ) (f : ℕ → ℕ → ℝ) :
     rw [sum_comm, sum_comm (s := range M)]
     simp only [draw, sum_add_distrib, div_eq_mul_inv, ← Finset.sum_mul, ← Finset.mul_sum]
 
+/-- Weight assigned to the multiplier `q` after `i` mixing steps. -/
 def mass (M i q : ℕ) : ℝ := draw M i (fun u => if u = q then 1 else 0)
 
 theorem mass_nonneg {M : ℕ} (hm : 0 < M) (i q : ℕ) : 0 ≤ mass M i q := by

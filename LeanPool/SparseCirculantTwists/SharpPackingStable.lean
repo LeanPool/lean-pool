@@ -16,6 +16,7 @@ namespace Twist.RootGap.Orbit
 open Lower Real Finset
 variable {n d : ℕ} [NeZero n]
 
+/-- The first `d` powers of four as jumps modulo `n`. -/
 def generators (n d : ℕ) : Finset (ZMod n) :=
   (range d).image fun i => (4: ZMod n) ^ i
 

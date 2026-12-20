@@ -17,6 +17,7 @@ noncomputable section
 namespace Twist
 variable {G : Type*} [AddCommGroup G] [Fintype G]
 
+/-- Additive map from scalar residues to multiples of a fixed group element. -/
 def scalarLine (g : G) : ZMod (Fintype.card G) →+ G :=
   letI := AddCommGroup.zmodModule (n := Fintype.card G) (fun _ : G => card_nsmul_eq_zero)
   { toFun := fun t => t • g
@@ -36,6 +37,7 @@ private theorem scalarLine_add (g h : G) (t : ZMod (Fintype.card G)) :
   let := AddCommGroup.zmodModule (n := Fintype.card G) (fun _ : G => card_nsmul_eq_zero)
   exact smul_add t g h
 
+/-- Restrict an additive character along the cyclic line of each group element. -/
 def restrictLines (ψ : AddChar G ℂ) : G →+ AddChar (ZMod (Fintype.card G)) ℂ where
   toFun := fun g => ψ.compAddMonoidHom (scalarLine g)
   map_zero' := by

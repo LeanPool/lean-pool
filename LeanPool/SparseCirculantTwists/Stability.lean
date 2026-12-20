@@ -16,6 +16,7 @@ noncomputable section
 namespace Twist
 variable {n : ℕ} [NeZero n]
 
+/-- Strict positivity of the energy Hessian on nonzero zero-sum perturbations of a twist. -/
 def Stable (T : Finset (ZMod n)) (p : ZMod n) : Prop :=
   ∀ x : ZMod n → ℝ, x ≠ 0 → ∑ u, x u = 0 → 0 < form (circulant T) (twist p) x
 

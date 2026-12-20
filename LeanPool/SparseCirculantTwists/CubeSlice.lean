@@ -19,10 +19,14 @@ namespace Twist.Slice
 open Finset Lower
 variable {n : ℕ} [NeZero n]
 
+/-- Select the residues whose phase after multiplying by `a` and shifting by `x` lies in the
+initial quarter interval. -/
 def sliceAt (A : Finset (ZMod n)) (a x : ZMod n) :=
   A.filter fun p => (x + p * a).val < n / 4 + 1
 
 omit [NeZero n] in
+/-- Every pair of distinct residues in `A` is separated by a strict quarter turn in some
+coordinate from `s`. -/
 def Fits (s A : Finset (ZMod n)) : Prop :=
   ∀ p ∈ A, ∀ q ∈ A, p ≠ q → ∃ a ∈ s, 1 / 4 < rho ((p - q) * a)
 

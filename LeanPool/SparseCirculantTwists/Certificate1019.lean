@@ -17,6 +17,7 @@ noncomputable section
 namespace Twist.Cert
 open Gadget
 
+/-- The six positive jumps of the robust construction of degree 12. -/
 def digits : Finset ℕ := {3, 9, 10, 30, 100, 303}
 
 private theorem fold_score (p k : ℕ) :

@@ -16,6 +16,7 @@ noncomputable section
 namespace Twist.RootGap
 open Lower Finset
 
+/-- Existence at every scale of a distribution on multipliers with the required mixing bound. -/
 def Mixing (n : ℕ) : Prop :=
   ∀ l : ℕ, ∃ π : ℕ → ℝ, (∀ q, 0 ≤ π q) ∧
     (∑ q ∈ Icc 1 (qmax l), π q) = 1 ∧
@@ -24,6 +25,8 @@ def Mixing (n : ℕ) : Prop :=
 
 variable {n : ℕ} [NeZero n]
 
+/-- Number of coordinates outside the retained phase interval after multiplying mode `k` by `q`.
+-/
 def dropCount (s : Finset (ZMod n)) (t : ℕ) (k : ZMod n) (q : ℕ) :=
   (missed s (margin t) ((q: ZMod n) * k)).card
 
@@ -35,6 +38,7 @@ theorem best_exists (s : Finset (ZMod n)) (t : ℕ) (k : ZMod n) :
     ⟨1, mem_Icc.mpr ⟨le_rfl, qmax_pos t⟩⟩
   exact ⟨_, ⟨q, hq, rfl⟩, h⟩
 
+/-- Minimum number of dropped coordinates over the permitted multipliers. -/
 def best (s : Finset (ZMod n)) (t : ℕ) (k : ZMod n) :=
   Classical.choose (best_exists s t k)
 

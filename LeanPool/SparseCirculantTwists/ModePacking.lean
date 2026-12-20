@@ -16,12 +16,15 @@ noncomputable section
 namespace Twist.Lower
 variable {n : ℕ} [NeZero n]
 
+/-- Each nonzero mode has a coordinate at distance at least a quarter turn. -/
 def Separated (s : Finset (ZMod n)) : Prop :=
   ∀ k : ZMod n, k ≠ 0 → ∃ a ∈ s, 1 / 4 ≤ rho (k * a)
 
+/-- Coordinates of mode `k` whose distance from zero is at least an eighth turn. -/
 def bigSet (s : Finset (ZMod n)) (k : ZMod n) : Finset (ZMod n) :=
   s.filter fun a => 1 / 8 ≤ rho (k * a)
 
+/-- The mode has a positive annihilator bounded in terms of its large coordinates. -/
 def shortOrder (s : Finset (ZMod n)) (k : ZMod n) : Prop :=
   ∃ u : ℕ, 0 < u ∧ u ≤ 5 ^ (bigSet s k).card ∧ (u : ZMod n) * k = 0
 

@@ -17,9 +17,11 @@ public import Mathlib.Tactic.IntervalCases
 noncomputable section
 namespace Twist
 
+/-- One scaled family of decimal place values in the cyclic group of order `10 ^ m`. -/
 def decimalBlock (m c : ℕ) : Finset (ZMod (10 ^ m)) :=
   (Finset.range m).image fun i => ((c * 10 ^ i : ℕ) : ZMod (10 ^ m))
 
+/-- The decimal construction with two jumps at each place value. -/
 def decimal (m : ℕ) : Finset (ZMod (10 ^ m)) := decimalBlock m 1 ∪ decimalBlock m 3
 
 section Graph

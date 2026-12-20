@@ -17,6 +17,7 @@ namespace Twist.RootGap.Orbit
 open Lower Real
 variable {n d : ℕ} [NeZero n]
 
+/-- Twist index used for the sharp base-four packing construction. -/
 def center (n : ℕ) : ℕ := (n + 1) / 4
 
 omit [NeZero n] in

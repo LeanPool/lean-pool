@@ -20,6 +20,7 @@ noncomputable section
 
 namespace Twist.Sharp
 
+/-- The product of `k` cyclic groups of order `p`, used as the vertex set of a Hamming graph. -/
 abbrev Cube (p k : ℕ) := Fin k → ZMod p
 
 variable {p k : ℕ}

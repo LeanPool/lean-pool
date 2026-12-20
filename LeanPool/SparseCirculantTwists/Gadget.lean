@@ -15,11 +15,14 @@ Each ordinary jump pair is represented once by a positive integer. -/
 noncomputable section
 namespace Twist.Gadget
 
+/-- Cosine of the phase associated with index `x` on a cycle of length `b`. -/
 def wave (b x : ℕ) : ℝ := Real.cos (2 * Real.pi * x / b)
 
+/-- Fourier energy score for twist `p` and mode `k` with jump set `J`. -/
 def score (b : ℕ) (J : Finset ℕ) (p k : ℕ) : ℝ :=
   ∑ a ∈ J, wave b (a * p) * (1 - wave b (a * k))
 
+/-- Sum of the squared jump lengths. -/
 def moment (J : Finset ℕ) : ℝ := ∑ a ∈ J, (a : ℝ) ^ 2
 
 /-- A pivot r, a common quadratic budget B, and a strict test on the b−1 digits.
@@ -78,6 +81,7 @@ theorem score_le (b : ℕ) (J : Finset ℕ) (p k : ℕ) :
       mul_le_mul_of_nonneg_right hpi (by positivity)
     _ = _ := by ring
 
+/-- Combine two digit sets by scaling their jumps into a product of the two bases. -/
 def join (b u : ℕ) (J K : Finset ℕ) : Finset ℕ :=
   J.image (· * u) ∪ K.image (· * b)
 

@@ -42,6 +42,7 @@ theorem aggregate {r x e : ℝ} {s : ℕ} {a : ℤ}
         _ = (H : ℝ) := by simp
         _ ≤ _ := hu.trans (le_add_of_nonneg_left (mul_nonneg (Nat.cast_nonneg _) hL))
 
+/-- Radius of the phase interval used for one mixing block. -/
 def radius (M : ℕ) : ℝ := 1 / 4 - 1 / (8 * (M : ℝ))
 
 /-- Rational denominator used in one step of the mixture. -/

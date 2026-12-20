@@ -16,11 +16,18 @@ noncomputable section
 namespace Twist.RootGap
 open Lower Finset
 
+/-- Upper limit on the truncated logarithmic loss at scale `l`. -/
 def cap (l : ℕ) : ℝ := 100 * ((l : ℝ) + 5) ^ 2
+/-- Exponent determining the maximum allowed multiplier at scale `l`. -/
 def depth (l : ℕ) : ℕ := 8 * (l + 4) ^ 2 + 16 * (l + 4)
+/-- Maximum allowed multiplier at scale `l`. -/
 def qmax (l : ℕ) : ℕ := 2 ^ depth l
+/-- Phase margin used for dropped coordinates at scale `l`. -/
 def margin (l : ℕ) : ℝ := 1 / (8 * (2 : ℝ) ^ (l + 4))
+/-- Support threshold that remains within the margin after multiplication by at most `qmax l`.
+-/
 def cutoff (l : ℕ) : ℝ := margin l / qmax l
+/-- Allowed mixing error at scale `l`. -/
 def err (l : ℕ) : ℝ := 3 / (2 : ℝ) ^ (l + 4)
 
 theorem qmax_pos (l : ℕ) : 0 < qmax l := by unfold qmax; positivity
@@ -89,6 +96,7 @@ theorem cap_large (l : ℕ) (hl : 20 ≤ l) : 4 * cap l ≤ (2 : ℝ) ^ l := by
 
 theorem err_nonneg (l : ℕ) : 0 ≤ err l := by unfold err; positivity
 
+/-- Summable error budget for comparing the contributions across scales. -/
 def spare (l : ℕ) : ℝ := 1000 * ((l : ℝ) + 10) / 2 ^ l
 
 theorem amortize (l : ℕ) :

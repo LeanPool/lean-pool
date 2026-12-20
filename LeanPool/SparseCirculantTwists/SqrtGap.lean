@@ -23,6 +23,7 @@ theorem mixing_proved (n : ℕ) [NeZero n] : Mixing n := by
   intro l
   exact mixer (n:=n) (l + 4) (by omega)
 
+/-- Explicit positive constant used in the large-order square-root degree estimate. -/
 def coeff : ℝ := (1 / 8192) / (16 * Real.pi * Real.exp 15001)
 
 theorem coeff_pos : 0 < coeff := by unfold coeff; positivity

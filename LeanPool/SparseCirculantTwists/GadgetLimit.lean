@@ -18,10 +18,13 @@ namespace Twist.Gadget
 /-- Only nonempty degree sets will be used when taking ratios. -/
 def costs (b : ℕ) : Set ℕ := {d | ∃ r B J, Robust b r B J ∧ d = 2 * J.card}
 
+/-- Infimum of the degree costs of robust digit certificates at base `b`. -/
 def g (b : ℕ) : ℕ := sInf (costs b)
 
+/-- Ratios of least robust certificate cost to logarithmic base size at feasible bases. -/
 def ratios : Set ℝ := {x | ∃ b, (costs b).Nonempty ∧ x = (g b : ℝ) / Real.logb 2 b}
 
+/-- Infimum of the normalized robust certificate costs. -/
 def gamma : ℝ := sInf ratios
 
 theorem attained {b : ℕ} (h : (costs b).Nonempty) : g b ∈ costs b := Nat.sInf_mem h

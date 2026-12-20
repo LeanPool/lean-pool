@@ -16,6 +16,7 @@ namespace Twist.Cert
 
 open Gadget
 
+/-- Shifted cosine used for the nonnegative interval computation at order 1019. -/
 def Y (i : ℕ) : ℝ := 1 + wave 1019 i
 
 theorem shift_nn (i : ℕ) : 0 ≤ Y i := by
@@ -59,6 +60,7 @@ private theorem interval_step {i j k e : ℕ}
     linarith only [hv, hkj, heq', mul_le_mul_of_nonneg_right he.1 hD.le,
       mul_le_mul_of_nonneg_right hj.1 hD.le, mul_le_mul_of_nonneg_right hk.1 hD.le]
 
+/-- Rational enclosure for the first cosine value in the order-1019 table. -/
 def Seed : Prop := 999980990092788 / 1000000000000000 ≤ Real.cos (2 * Real.pi / 1019) ∧
     Real.cos (2 * Real.pi / 1019) ≤ 999980990092789 / 1000000000000000
 
@@ -100,6 +102,7 @@ private theorem fold_eq (x : ℕ) : wave 1019 x = wave 1019 (fold x) := by
   rw [show 2 * Real.pi * (1019 - ↑(x % 1019)) / 1019 =
     2 * Real.pi - 2 * Real.pi * ↑(x % 1019) / 1019 by ring, Real.cos_two_pi_sub]
 
+/-- Contribution of jump `a` to the score at twist `p` and Fourier mode `k`. -/
 def term (p k a : ℕ) : ℝ := wave 1019 (a * p) * (1 - wave 1019 (a * k))
 
 theorem bound_term (seed : Seed) (p k a : ℕ) :

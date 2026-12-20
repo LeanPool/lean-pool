@@ -31,8 +31,10 @@ def circulant (T : Finset (ZMod n)) : SimpleGraph (ZMod n) :=
 instance (T : Finset (ZMod n)) : DecidableRel (circulant T).Adj :=
   fun u v => inferInstanceAs (Decidable (u ≠ v ∧ (u - v ∈ T ∨ v - u ∈ T)))
 
+/-- The phase in radians associated with the standard representative of a cyclic residue. -/
 def angle (a : ZMod n) : ℝ := 2 * Real.pi * a.val / n
 
+/-- Phase at vertex `u` for the cyclic twist of index `p`. -/
 def twist (p u : ZMod n) : ℝ := angle (p * u)
 
 /-- The usual unwrapped formula differs by a whole number of turns. -/
@@ -58,6 +60,7 @@ theorem nonzero_twist {p : ZMod n} (h : p ≠ 0) :
   refine ⟨by positivity, (div_lt_iff₀ hn).2 ?_, rfl⟩
   exact mul_lt_mul_of_pos_left (by exact_mod_cast p.val_lt) (by positivity)
 
+/-- Kuramoto vector field with unit coupling on a finite graph. -/
 def field {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (θ : V → ℝ) (u : V) : ℝ :=
   ∑ v ∈ G.neighborFinset u, Real.sin (θ v - θ u)

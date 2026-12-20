@@ -16,6 +16,7 @@ namespace Twist.Gadget
 
 variable {b r : ℕ} {B : ℝ} {J : Finset ℕ}
 
+/-- Interpret the natural jump lengths of a gadget as residues modulo its base. -/
 def jumps (b : ℕ) (J : Finset ℕ) : Finset (ZMod b) := J.image Nat.cast
 
 section Graph

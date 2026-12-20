@@ -63,6 +63,7 @@ theorem triangle_unstable : ¬ Stable ({1} : Finset (ZMod 3)) 1 := by
   · rw [← cos_neg_jump, neg_sub, e]
     exact hc
 
+/-- The powers of two below `2 ^ m`, interpreted as jump residues. -/
 def dyadic (m : ℕ) : Finset (ZMod (2 ^ m)) :=
   (Finset.range m).image fun i => ((2 ^ i : ℕ) : ZMod (2 ^ m))
 

@@ -13,8 +13,10 @@ public import LeanPool.SparseCirculantTwists.GadgetExamples
 
 namespace Twist.Cert
 
+/-- Integer scale for the rational interval bounds in the order-1019 certificate. -/
 def D : ℕ := 1000000000000000
 
+/-- Packed block of 32 scaled lower bounds, with entries occupying 51 bits each. -/
 def loBlock : ℕ → ℕ
   | 0 =>
     11684493585460442548922855576705143760654087000284280518681566183424 +
@@ -161,9 +163,11 @@ def loBlock : ℕ → ℕ
       (136408817070565817246341261386947184366455203132899 <<< 1344)
   | _ => 0
 
+/-- Scaled lower bound at index `i` of the order-1019 cosine table. -/
 def lo (i : ℕ) : ℕ :=
   Nat.shiftRight (loBlock (i / 32)) (51 * (i % 32)) % 2251799813685248
 
+/-- Packed block of 32 scaled upper bounds, with entries occupying 51 bits each. -/
 def hiBlock : ℕ → ℕ
   | 0 =>
     11688530213827621133476963398062805225197554733053846677743553282048 +
@@ -310,9 +314,11 @@ def hiBlock : ℕ → ℕ
       (277591292632024268826626956118300409952799504049656 <<< 1344)
   | _ => 0
 
+/-- Scaled upper bound at index `i` of the order-1019 cosine table. -/
 def hi (i : ℕ) : ℕ :=
   Nat.shiftRight (hiBlock (i / 32)) (51 * (i % 32)) % 2251799813685248
 
+/-- Packed block of 32 witnessing Fourier modes, with entries of 10 bits each. -/
 def choiceBlock : ℕ → ℕ
   | 0 =>
     21361409355751411099941161864911147416181125379551333098100908622848 +
@@ -364,9 +370,11 @@ def choiceBlock : ℕ → ℕ
       (37594211973971935002271 <<< 224)
   | _ => 0
 
+/-- Fourier mode selected by the certificate for twist index `i`. -/
 def choice (i : ℕ) : ℕ :=
   Nat.shiftRight (choiceBlock (i / 32)) (10 * (i % 32)) % 1024
 
+/-- Integer recurrence check for the cosine enclosure at index `i`. -/
 def test (i : ℕ) : Bool :=
   let j := i / 2
   let k := i - j
@@ -374,19 +382,25 @@ def test (i : ℕ) : Bool :=
   decide ((lo i + hi e + 2 * (hi j + hi k)) * D ≤ 4 * D * D + 2 * lo j * lo k ∧
     4 * D * D + 2 * hi j * hi k ≤ (hi i + lo e + 2 * (lo j + lo k)) * D)
 
+/-- Fold an index to its smallest representative modulo 1019 up to sign. -/
 def fold (x : ℕ) : ℕ := min (x % 1019) (1019 - x % 1019)
 
+/-- Upper bound for the linear part of the scaled score contribution of a jump. -/
 def top (p k a : ℕ) : ℕ := (2 * hi (fold (a * p)) + hi (fold (a * k))) * D
 
+/-- Lower bound for the product part of the scaled score contribution of a jump. -/
 def bot (p k a : ℕ) : ℕ := 2 * D * D + lo (fold (a * p)) * lo (fold (a * k))
 
+/-- Sum the contribution over the six jumps of the order-1019 certificate. -/
 def total (F : ℕ → ℕ) : ℕ := F 3 + F 9 + F 10 + F 30 + F 100 + F 303
 
+/-- Test the strict score inequality at the certificate mode chosen for twist `p`. -/
 def wins (p : ℕ) : Bool :=
   let k := choice p
   decide (total (top p k) * 1019 ^ 2 + 2 * ((9 * k) % 1019) ^ 2 * D * D < total (bot p k)
     * 1019 ^ 2)
 
+/-- Test a Boolean predicate at every natural index below the given bound. -/
 def check (f : ℕ → Bool) : ℕ → Bool
   | 0 => true
   | i + 1 => check f i && f i
