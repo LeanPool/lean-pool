@@ -2222,8 +2222,123 @@ theorem zeroCount : (rows.countP fun row => row.2 == 0) = 259 := by
     EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice093.zeroCount, Nat.reduceAdd]
 
 
+private theorem sortedSuffix :
+    replayKeysDescending ((EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice060.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice061.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice062.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice063.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice064.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice065.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice066.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice067.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice068.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice069.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice070.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice071.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice072.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice073.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice074.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice075.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice076.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice077.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice078.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice079.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice080.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice081.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice082.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice083.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice084.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice085.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice086.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice087.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice088.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice089.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice090.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice091.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice092.rows ++
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice093.rows).map Prod.fst) = true := by
+  simp only [List.map_append, List.append_assoc]
+  exact replayKeysDescending_append _ _
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice060.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice061.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice062.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice063.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice064.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice065.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice066.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice067.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice068.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice069.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice070.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice071.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice072.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice073.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice074.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice075.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice076.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice077.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice078.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice079.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice080.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice081.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice082.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice083.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice084.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice085.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice086.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice087.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice088.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice089.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice090.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice091.sorted
+    (replayKeysDescending_append _ _
+      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice092.sorted
+    EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice093.sorted
+      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
+      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
+      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
+      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
+      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
+      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
+      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
+      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
+      (by decide +kernel)
+
 theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
   simp only [rows, List.map_append, List.append_assoc]
+  have suffixSorted := sortedSuffix
+  simp only [List.map_append, List.append_assoc] at suffixSorted
   exact replayKeysDescending_append _ _
     EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice000.sorted
     (replayKeysDescending_append _ _
@@ -2344,81 +2459,7 @@ theorem sorted : replayKeysDescending (rows.map Prod.fst) = true := by
       EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice058.sorted
     (replayKeysDescending_append _ _
       EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice059.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice060.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice061.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice062.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice063.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice064.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice065.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice066.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice067.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice068.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice069.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice070.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice071.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice072.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice073.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice074.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice075.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice076.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice077.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice078.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice079.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice080.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice081.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice082.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice083.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice084.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice085.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice086.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice087.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice088.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice089.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice090.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice091.sorted
-    (replayKeysDescending_append _ _
-      EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice092.sorted
-    (EN.Certificate.ReplayResidualRows.DegreeWindow10Part0000Slice093.sorted) (by decide +kernel))
-      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
-      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
-      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
-      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
-      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
-      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
-      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
-      (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
+    suffixSorted
       (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
       (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
       (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel))
