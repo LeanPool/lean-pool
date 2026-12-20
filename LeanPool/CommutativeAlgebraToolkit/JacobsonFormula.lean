@@ -10,6 +10,7 @@ public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Data.Nat.Choose.Dvd
 public import Mathlib.RingTheory.Derivation.Lie
+import TauCeti.RingTheory.Derivation.Basic
 
 /-!
 # Jacobson's formula
@@ -33,10 +34,12 @@ As an application, for derivations `D, D'` of a commutative algebra `A` of chara
 `(D + D')ᵖ = Dᵖ + D'ᵖ + ∑ sᵢ(D, D')` as derivations, the `sᵢ` computed with the bracket of
 derivations (`Derivation.powChar_add`).
 
-This file adapts the [GrothendieckArchivesProofs formalization][source], keeping the general
-algebra and leaving out its application to the `p`-curvature of connections.
+This file adapts the general algebra from GrothendieckArchivesProofs. The two source files
+develop [Jacobson's formula][jacobson-source] and the
+[characteristic-`p` Leibniz calculations][leibniz-source].
 
-[source]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d8e27f9833054b5b0081982e9064b2d3ba01b553/Grothendieck/AlgebraicGeometry/Folder93Jacobson.lean
+[jacobson-source]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d8e27f9833054b5b0081982e9064b2d3ba01b553/Grothendieck/AlgebraicGeometry/Folder93Jacobson.lean
+[leibniz-source]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d8e27f9833054b5b0081982e9064b2d3ba01b553/Grothendieck/AlgebraicGeometry/Folder93.lean
 
 ## Main statements
 
@@ -48,7 +51,9 @@ algebra and leaving out its application to the `p`-curvature of connections.
 ## References
 
 * N. Jacobson, *Lie algebras*, Interscience (1962), chapter V, § 7.
-* N. Katz, « Nilpotent connections and the monodromy theorem », Publ. Math. IHÉS 39 (1970), 5.2.
+* N. Katz, « Nilpotent connections and the monodromy theorem », Publ. Math. IHÉS 39 (1970),
+  equations (5.0.2) and (5.2.6), here in the algebraic setting of commutative algebras of
+  characteristic `p`.
 -/
 
 @[expose] public section
@@ -111,7 +116,7 @@ end Lie
 
 section CharLemmas
 
-variable {R : Type*} [Ring R] (p : ℕ) [hp : Fact p.Prime] (hR : (p : R) = 0)
+variable {R : Type*} [Semiring R] (p : ℕ) [hp : Fact p.Prime] (hR : (p : R) = 0)
 include hR
 
 /-- If `p = 0` in `R`, then `p.choose k • z = 0` for `0 < k < p`. -/
@@ -133,11 +138,22 @@ theorem natCast_mul_inv_val (i : ℕ) (hi0 : 0 < i) (hip : i < p) :
   rw [← Nat.div_add_mod (i * ((i : ZMod p)⁻¹).val) p, hmod, Nat.cast_add, Nat.cast_mul, hR,
     zero_mul, zero_add, Nat.cast_one]
 
+private theorem sum_antidiagonal_choose_eq_endpoints (f : ℕ → ℕ → R) :
+    (∑ ij ∈ antidiagonal p, p.choose ij.1 • f ij.1 ij.2) = f 0 p + f p 0 := by
+  rw [Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => p.choose i • f i j),
+    sum_range_succ', sum_eq_single (p - 1)]
+  · simp [Nat.sub_add_cancel (Nat.Prime.one_le hp.out), add_comm]
+  · intro k hk hne
+    have hklt := mem_range.mp hk
+    exact nsmul_choose_eq_zero p hR (Nat.succ_ne_zero k) (by omega) _
+  · intro h
+    exact (h (mem_range.mpr (Nat.sub_lt hp.out.pos Nat.one_pos))).elim
+
 end CharLemmas
 
 section Leibniz
 
-variable {A R : Type*} [Ring R] (M : A → R) (D : A → A) (L : R)
+variable {A R : Type*} [Semiring R] (M : A → R) (D : A → A) (L : R)
   (hL : ∀ c, L * M c = M c * L + M (D c))
 include hL
 
@@ -161,12 +177,9 @@ include hR
 
 /-- In characteristic `p`, `[Lᵖ, M c] = M (Dᵖ c)`. -/
 theorem pow_char_mul (c : A) : L ^ p * M c = M c * L ^ p + M (D^[p] c) := by
-  rw [pow_mul_eq_sum M D L hL, Nat.sum_antidiagonal_eq_sum_range_succ
-    (fun i j => p.choose i • (M (D^[i] c) * L ^ j)), sum_range_succ', sum_eq_single (p - 1)]
-  · simp [Nat.sub_add_cancel (Nat.Prime.one_le hp.out), add_comm]
-  · intro k hk hne
-    exact nsmul_choose_eq_zero p hR (Nat.succ_ne_zero k) (by simp at hk; omega) _
-  · intro h; simp at h; have := (Nat.Prime.one_le hp.out); omega
+  rw [pow_mul_eq_sum M D L hL]
+  simpa only [Function.iterate_zero_apply, pow_zero, mul_one] using
+    sum_antidiagonal_choose_eq_endpoints p hR (fun i j => M (D^[i] c) * L ^ j)
 
 /-- In characteristic `p`, `∑ᵢ Lⁱ (M c) L^{p-1-i} = M (D^{p-1} c)`. -/
 theorem sum_pow_mul_pow (c : A) :
@@ -307,19 +320,12 @@ theorem natCast_char_end : ((p : ℕ) : Module.End R A) = 0 := by
   rw [natCast_apply_eq_smul, nsmul_eq_mul, CharP.cast_eq_zero, zero_mul,
     LinearMap.zero_apply]
 
-/-- Leibniz's rule as an identity of operators: `D ∘ (c * ·) = (c * ·) ∘ D + (D c * ·)`. -/
-theorem toLinearMap_mul_mulLeft (D : Derivation R A A) (c : A) :
-    (D : Module.End R A) * LinearMap.mulLeft R c =
-      LinearMap.mulLeft R c * (D : Module.End R A) + LinearMap.mulLeft R (D c) := by
-  ext x
-  simp [leibniz, mul_comm]
-
 /-- In characteristic `p`, the iterate `Dᵖ` of a derivation satisfies Leibniz's rule. -/
 theorem iterate_char_leibniz (D : Derivation R A A) (x y : A) :
     D^[p] (x * y) = x * D^[p] y + D^[p] x * y := by
-  have := congrArg (· y) (pow_char_mul (LinearMap.mulLeft R) D (D : Module.End R A)
-    (toLinearMap_mul_mulLeft D) p (natCast_char_end (R := R) p) x)
-  simpa [pow_apply_eq_iterate, mul_comm] using this
+  rw [D.iterate_apply_mul]
+  exact sum_antidiagonal_choose_eq_endpoints p (CharP.cast_eq_zero A p)
+    (fun i j => D^[i] x * D^[j] y)
 
 /-- In characteristic `p`, the `p`-th power `Dᵖ` of a derivation, as a derivation. -/
 def powChar (D : Derivation R A A) : Derivation R A A :=

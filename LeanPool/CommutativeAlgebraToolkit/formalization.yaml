@@ -93,9 +93,13 @@ related_formalizations:
 - name: GrothendieckArchivesProofs Jacobson formula proof
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d8e27f9833054b5b0081982e9064b2d3ba01b553/Grothendieck/AlgebraicGeometry/Folder93Jacobson.lean
   relationship: adapts
-  note: Source of Jacobson's formula and its version for derivations, written with AI
-    assistance for the additivity of the p-curvature of a connection (Katz, 5.2), which is
-    left out here.
+  note: Source of Jacobson's formula and its sum formula for derivations, written with AI
+    assistance for the additivity of the p-curvature of a connection (Katz, 5.2).
+- name: GrothendieckArchivesProofs characteristic-p derivation proofs
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d8e27f9833054b5b0081982e9064b2d3ba01b553/Grothendieck/AlgebraicGeometry/Folder93.lean#L931-L1048
+  relationship: adapts
+  note: Source of the characteristic-p binomial and Leibniz lemmas and the pDerivation
+    construction adapted to an arbitrary commutative algebra of characteristic p.
 - name: GrothendieckArchivesProofs local split exactness proof
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/0aaefab206e8362a95496e815842476e24ba5d04/Grothendieck/RingTheory/LocalSplitExact.lean
   relationship: adapts

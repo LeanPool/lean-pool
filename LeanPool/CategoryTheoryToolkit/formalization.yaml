@@ -20,10 +20,10 @@ project:
     other forms, for use by these statements, Beck's monadicity and comonadicity theorems
     as equivalences (a variant of Mac Lane, Theorem VI.7.1, for an equivalence rather
     than an isomorphism of categories), and the exactness criteria for pullback and
-    pushout squares in abelian categories. A finite-limit-preserving functor out of
-    a category with finite limits that is injective on the subobjects of every object
-    is faithful and reflects isomorphisms; if it is bijective on subobjects, it is
-    full, hence fully faithful.
+    pushout squares in abelian categories. A functor that preserves monomorphisms and
+    equalizers and is injective on the subobjects of every object is faithful and
+    reflects isomorphisms. If it also preserves binary products and is bijective on
+    subobjects, it is fully faithful.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -49,8 +49,10 @@ related_formalizations:
 - name: GrothendieckArchivesProofs subobject criterion proof
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/cb28e183b061430a27282ddb48bf91109ff164c1/Grothendieck/CategoryTheory/SubobjectFullyFaithful.lean
   relationship: adapts
-  note: Source of the subobject criterion for faithfulness, conservativity and fullness,
-    written with AI assistance from Grothendieck's statement in cote 29, p. 216.
+  note: This AI-assisted development supplies the injectivity-only criteria for
+    faithfulness and reflection of isomorphisms. Its fullness proof adapts direction ⇐
+    of Grothendieck's Proposition (ii), cote 29, p. 216, on exact functors between
+    multigaloisian categories. Proposition (i) uses reflection of initial objects.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

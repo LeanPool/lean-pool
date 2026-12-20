@@ -83,24 +83,27 @@ public theorem problem_isSemiCartesian_iff_exists_factorisation.{v, u} :
 
 public theorem problem_faithful_of_injective_subobjectMap.{v₁, v₂, u₁, u₂} :
     ∀ {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂}
-      [CategoryTheory.Category.{v₂, u₂} D] [CategoryTheory.Limits.HasFiniteLimits.{v₁, u₁} C]
-      (F : CategoryTheory.Functor.{v₁, v₂, u₁, u₂} C D)
-      [CategoryTheory.Limits.PreservesFiniteLimits.{v₁, v₂, u₁, u₂} F],
+      [CategoryTheory.Category.{v₂, u₂} D] [CategoryTheory.Limits.HasEqualizers C]
+      (F : CategoryTheory.Functor.{v₁, v₂, u₁, u₂} C D) [F.PreservesMonomorphisms]
+      [CategoryTheory.Limits.PreservesLimitsOfShape CategoryTheory.Limits.WalkingParallelPair F],
       (∀ (X : C), Function.Injective (F.subobjectMap X)) → F.Faithful :=
   sorry
 
 public theorem problem_reflectsIsomorphisms_of_injective_subobjectMap.{v₁, v₂, u₁, u₂} :
     ∀ {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂}
-      [CategoryTheory.Category.{v₂, u₂} D] [CategoryTheory.Limits.HasFiniteLimits.{v₁, u₁} C]
-      (F : CategoryTheory.Functor.{v₁, v₂, u₁, u₂} C D)
-      [CategoryTheory.Limits.PreservesFiniteLimits.{v₁, v₂, u₁, u₂} F],
+      [CategoryTheory.Category.{v₂, u₂} D] [CategoryTheory.Limits.HasEqualizers C]
+      (F : CategoryTheory.Functor.{v₁, v₂, u₁, u₂} C D) [F.PreservesMonomorphisms]
+      [CategoryTheory.Limits.PreservesLimitsOfShape CategoryTheory.Limits.WalkingParallelPair F],
       (∀ (X : C), Function.Injective (F.subobjectMap X)) → F.ReflectsIsomorphisms :=
   sorry
 
 public theorem problem_full_of_bijective_subobjectMap.{v₁, v₂, u₁, u₂} :
     ∀ {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂}
-      [CategoryTheory.Category.{v₂, u₂} D] [CategoryTheory.Limits.HasFiniteLimits.{v₁, u₁} C]
-      (F : CategoryTheory.Functor.{v₁, v₂, u₁, u₂} C D)
-      [CategoryTheory.Limits.PreservesFiniteLimits.{v₁, v₂, u₁, u₂} F],
+      [CategoryTheory.Category.{v₂, u₂} D] [CategoryTheory.Limits.HasEqualizers C]
+      (F : CategoryTheory.Functor.{v₁, v₂, u₁, u₂} C D) [F.PreservesMonomorphisms]
+      [CategoryTheory.Limits.PreservesLimitsOfShape CategoryTheory.Limits.WalkingParallelPair F]
+      [CategoryTheory.Limits.HasBinaryProducts C]
+      [CategoryTheory.Limits.PreservesLimitsOfShape
+        (CategoryTheory.Discrete CategoryTheory.Limits.WalkingPair) F],
       (∀ (X : C), Function.Bijective (F.subobjectMap X)) → F.Full :=
   sorry

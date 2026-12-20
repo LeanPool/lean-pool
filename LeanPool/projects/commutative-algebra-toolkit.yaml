@@ -157,7 +157,11 @@ main_results:
     (D + D')^p = D^p + D'^p + Σ_{i=1}^{p-1} s_i(D, D'), the s_i computed with the bracket of
     derivations.
   source_ref: N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math.
-    IHÉS 39 (1970), 5.2.
+    IHÉS 39 (1970), equations (5.0.2) and (5.2.6) (https://numdam.org/item/10.1007/BF02684688.pdf).
+    The Lean result extends the closure
+    under p-th iteration and the sum formula from derivations on a smooth scheme over
+    a characteristic-p base to derivations of arbitrary commutative algebras of
+    characteristic p.
 - declaration: IsLocalRing.exact_lTensor_of_exact_lTensor_residueField
   informal: Let R be a local ring with residue field k and P₁ → P₂ → P₃ a complex of
     R-modules with P₂ finite and P₃ finite free. If k ⊗ P₁ → k ⊗ P₂ → k ⊗ P₃ is exact, then

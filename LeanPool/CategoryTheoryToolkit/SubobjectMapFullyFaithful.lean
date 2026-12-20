@@ -13,13 +13,13 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Subobject.Lattice
 
 /-!
-# A left exact functor bijective on subobjects is fully faithful
+# Faithfulness and fullness from maps on subobjects
 
-Let `F : C ⥤ D` preserve finite limits, where `C` has finite limits (nothing is assumed on `D`).
-Since `F` preserves monomorphisms, it induces for every `X` a map
-`F_* : Subobject X → Subobject (F X)`, `[m] ↦ [F m]` (`Functor.subobjectMap`). If every `F_*`
-is injective, `F` is faithful and reflects isomorphisms; if every `F_*` is moreover surjective,
-`F` is full, hence fully faithful.
+Let `F : C ⥤ D` preserve monomorphisms, inducing for every `X` a map
+`F_* : Subobject X → Subobject (F X)`, `[m] ↦ [F m]` (`Functor.subobjectMap`). Suppose `C`
+has equalizers that `F` preserves. If every `F_*` is injective, then `F` is faithful and reflects
+isomorphisms. If `C` also has binary products that `F` preserves and every `F_*` is bijective,
+then `F` is full, hence fully faithful.
 
 Faithfulness goes through equalizers: if `F f = F g`, the equalizer of `f` and `g` is sent to an
 isomorphism, so it is the top subobject. Conservativity follows because a faithful functor
@@ -27,12 +27,12 @@ reflects monomorphisms. Fullness goes through graphs: the graph of `h : F X ⟶ 
 subobject of `F (X ⨯ Y) ≅ F X ⨯ F Y`, hence the image of a subobject `Γ ⊆ X ⨯ Y` whose first
 projection is invertible, and `h` is the image of `Γ → Y` composed with the inverse of `Γ → X`.
 
-This is the direction ⇐ of the criterion stated by Grothendieck for exact functors between
-multigaloisian categories: `u` is fully faithful if and only if, for every object `X`, `Y ↦ u(Y)`
-is a bijection from the subobjects of `X` onto those of `u(X)`.
+The full-faithfulness result generalizes direction ⇐ of Grothendieck's criterion for exact
+functors between multigaloisian categories: `u` is fully faithful if and only if, for every
+object `X`, `Y ↦ u(Y)` is a bijection from the subobjects of `X` onto those of `u(X)`.
 
-This file adapts the [GrothendieckArchivesProofs formalization][source], dropping its
-archive-specific commentary.
+This file adapts the [GrothendieckArchivesProofs formalization][source], which also gives the
+injectivity-only criteria for faithfulness and reflection of isomorphisms.
 
 [source]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/cb28e183b061430a27282ddb48bf91109ff164c1/Grothendieck/CategoryTheory/SubobjectFullyFaithful.lean
 
@@ -109,29 +109,26 @@ theorem bijective_subobjectMap_of_comp (F : C ⥤ D) (G : D ⥤ E) [F.PreservesM
     (hG : Function.Injective (G.subobjectMap (F.obj X))) :
     Function.Bijective (F.subobjectMap X) := by
   rw [subobjectMap_comp] at hFG
-  refine ⟨hFG.injective.of_comp, fun Q => ?_⟩
-  obtain ⟨P, hP⟩ := hFG.surjective (G.subobjectMap (F.obj X) Q)
-  exact ⟨P, hG hP⟩
+  exact ⟨hFG.injective.of_comp, hFG.surjective.of_comp_left hG⟩
 
-section FiniteLimits
+section Equalizers
 
-variable [HasFiniteLimits C] (F : C ⥤ D) [PreservesFiniteLimits F]
+variable [HasEqualizers C] (F : C ⥤ D) [F.PreservesMonomorphisms]
+  [PreservesLimitsOfShape WalkingParallelPair F]
 
-/-- A finite-limit-preserving functor which is injective on the subobjects of every object is
-faithful. -/
+/-- A functor preserving monomorphisms and equalizers which is injective on the subobjects of
+every object is faithful. -/
 theorem faithful_of_injective_subobjectMap
     (hF : ∀ X, Function.Injective (F.subobjectMap X)) : F.Faithful where
   map_injective {X Y} f g hfg := by
-    have l := isLimitForkMapOfIsLimit F (equalizer.condition f g) (equalizerIsEqualizer f g)
-    obtain ⟨s, hs⟩ := Fork.IsLimit.lift' l (𝟙 (F.obj X)) (by rw [hfg])
-    have : IsSplitEpi (F.map (equalizer.ι f g)) := ⟨⟨s, hs⟩⟩
-    have : IsIso (F.map (equalizer.ι f g)) := isIso_of_mono_of_isSplitEpi _
+    have : IsIso (F.map (equalizer.ι f g)) :=
+      isIso_limit_cone_parallelPair_of_eq hfg (isLimitOfHasEqualizerOfPreservesLimit F f g)
     have := isIso_of_injective_subobjectMap F (hF X) (equalizer.ι f g)
     rw [← cancel_epi (equalizer.ι f g)]
     exact equalizer.condition f g
 
-/-- A finite-limit-preserving functor which is injective on the subobjects of every object
-reflects isomorphisms. -/
+/-- A functor preserving monomorphisms and equalizers which is injective on the subobjects of
+every object reflects isomorphisms. -/
 theorem reflectsIsomorphisms_of_injective_subobjectMap
     (hF : ∀ X, Function.Injective (F.subobjectMap X)) : F.ReflectsIsomorphisms where
   reflects {Γ X} p _ := by
@@ -139,8 +136,10 @@ theorem reflectsIsomorphisms_of_injective_subobjectMap
     have : Mono p := F.mono_of_mono_map inferInstance
     exact isIso_of_injective_subobjectMap F (hF X) p
 
-/-- A finite-limit-preserving functor which is bijective on the subobjects of every object is
-full. -/
+variable [HasBinaryProducts C] [PreservesLimitsOfShape (Discrete WalkingPair) F]
+
+/-- A functor preserving monomorphisms, equalizers and binary products which is bijective on the
+subobjects of every object is full. -/
 theorem full_of_bijective_subobjectMap
     (hF : ∀ X, Function.Bijective (F.subobjectMap X)) : F.Full where
   map_surjective {X Y} h := by
@@ -164,14 +163,14 @@ theorem full_of_bijective_subobjectMap
     rw [F.map_comp, F.map_inv, F.map_comp P.arrow prod.snd, ← hθ, Category.assoc, hγ₂,
       IsIso.inv_comp_eq, h₁]
 
-/-- A finite-limit-preserving functor which is bijective on the subobjects of every object is
-fully faithful. -/
+/-- A functor preserving monomorphisms, equalizers and binary products which is bijective on the
+subobjects of every object is fully faithful. -/
 noncomputable def fullyFaithfulOfBijectiveSubobjectMap
     (hF : ∀ X, Function.Bijective (F.subobjectMap X)) : F.FullyFaithful :=
   have := faithful_of_injective_subobjectMap F (fun X => (hF X).injective)
   have := full_of_bijective_subobjectMap F hF
   Functor.FullyFaithful.ofFullyFaithful F
 
-end FiniteLimits
+end Equalizers
 
 end CategoryTheory.Functor

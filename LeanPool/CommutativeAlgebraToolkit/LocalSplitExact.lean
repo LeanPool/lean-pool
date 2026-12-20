@@ -80,6 +80,11 @@ theorem injective_lTensor_quotientRangeLift (hgf : g ∘ₗ f = 0) (N : Type*) [
   obtain ⟨z, rfl⟩ := (hex x).mp hx
   exact (hq _).mpr ⟨z, rfl⟩
 
+private theorem injective_lTensor_of_retraction {l : P₂ →ₗ[R] P₃} {r : P₃ →ₗ[R] P₂}
+    (h : r ∘ₗ l = LinearMap.id) (M : Type*) [AddCommGroup M] [Module R M] :
+    Function.Injective (l.lTensor M) :=
+  injective_of_comp_eq_id _ (r.lTensor M) (by rw [← lTensor_comp, h, lTensor_id])
+
 end LinearMap
 
 namespace IsLocalRing
@@ -111,10 +116,7 @@ theorem exact_lTensor_of_exact_lTensor_residueField (hgf : g ∘ₗ f = 0)
     (M : Type*) [AddCommGroup M] [Module R M] :
     Function.Exact (f.lTensor M) (g.lTensor M) := by
   obtain ⟨r, hr⟩ := exists_retraction_quotientRangeLift f g hgf hex
-  have hinj : Function.Injective ((quotientRangeLift f g hgf).lTensor M) := by
-    refine Function.HasLeftInverse.injective ⟨r.lTensor M, fun y ↦ ?_⟩
-    rw [← LinearMap.comp_apply, ← LinearMap.lTensor_comp, hr, LinearMap.lTensor_id,
-      LinearMap.id_apply]
+  have hinj := injective_lTensor_of_retraction hr M
   have hq := lTensor_exact M f.exact_map_mkQ_range (Submodule.mkQ_surjective _)
   intro x
   rw [← hq x, ← quotientRangeLift_comp_mkQ f g hgf, LinearMap.lTensor_comp, LinearMap.comp_apply,
@@ -137,24 +139,17 @@ theorem exists_isCompl_of_exact_lTensor_residueField [Module.Free R P₂] (hgf :
   obtain ⟨σ, hσ⟩ := Module.projective_lifting_property q LinearMap.id
     (Submodule.mkQ_surjective _)
   have hqσ (y : P₂ ⧸ range f) : q (σ y) = y := LinearMap.congr_fun hσ y
-  have hσinj : Function.Injective σ :=
-    Function.HasLeftInverse.injective ⟨q, hqσ⟩
+  have hσinj := injective_of_comp_eq_id σ q hσ
+  have hprojection (x : range σ) : (σ.rangeRestrict ∘ₗ q) x = x := by
+    obtain ⟨y, rfl⟩ := surjective_rangeRestrict σ x
+    exact Subtype.ext (congrArg σ (hqσ y))
+  have hker : ker (σ.rangeRestrict ∘ₗ q) = range f := by
+    have hkerσ : ker σ.rangeRestrict = ⊥ := by
+      rw [ker_rangeRestrict, ker_eq_bot]
+      exact hσinj
+    rw [ker_comp_of_ker_eq_bot q hkerσ, Submodule.ker_mkQ]
   have hcompl : IsCompl (range f) (range σ) := by
-    constructor
-    · rw [Submodule.disjoint_def]
-      rintro x hx ⟨y, rfl⟩
-      have hy : y = 0 := by
-        rw [← hqσ y]
-        exact (Submodule.Quotient.mk_eq_zero _).mpr hx
-      rw [hy, map_zero]
-    · rw [codisjoint_iff, eq_top_iff]
-      intro x _
-      have hx : x = (x - σ (q x)) + σ (q x) := (sub_add_cancel _ _).symm
-      rw [hx]
-      refine Submodule.add_mem_sup ?_ ⟨q x, rfl⟩
-      refine (Submodule.Quotient.mk_eq_zero _).mp ?_
-      change q (x - σ (q x)) = 0
-      rw [map_sub, hqσ, sub_self]
+    simpa only [hker] using (isCompl_of_proj hprojection).symm
   let e := LinearEquiv.ofInjective σ hσinj
   have hproj : Module.Projective R (range f) :=
     Module.Projective.of_split (range f).subtype
@@ -185,10 +180,8 @@ theorem split_injective_of_injective_lTensor_residueField [Module.Finite R P₁]
     (∃ r : P₂ →ₗ[R] P₁, r ∘ₗ f = LinearMap.id) ∧ Module.Free R (P₂ ⧸ range f) ∧
       ∀ (M : Type*) [AddCommGroup M] [Module R M], Function.Injective (f.lTensor M) := by
   obtain ⟨r, hr⟩ := (split_injective_iff_lTensor_residueField_injective f).mpr hf
-  refine ⟨⟨r, hr⟩, Module.free_of_lTensor_residueField_injective f _
-    (Submodule.mkQ_surjective _) f.exact_map_mkQ_range hf, fun M _ _ ↦ ?_⟩
-  refine Function.HasLeftInverse.injective ⟨r.lTensor M, fun y ↦ ?_⟩
-  rw [← LinearMap.comp_apply, ← LinearMap.lTensor_comp, hr, LinearMap.lTensor_id,
-    LinearMap.id_apply]
+  exact ⟨⟨r, hr⟩, Module.free_of_lTensor_residueField_injective f _
+    (Submodule.mkQ_surjective _) f.exact_map_mkQ_range hf,
+    fun M _ _ ↦ injective_lTensor_of_retraction hr M⟩
 
 end IsLocalRing
