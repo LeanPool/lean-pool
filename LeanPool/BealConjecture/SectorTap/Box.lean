@@ -9,6 +9,7 @@ module
 
 public import LeanPool.BealConjecture.Residue
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Data.Fintype.Order
 
 /-! # Box in the Sector Tap development -/
 

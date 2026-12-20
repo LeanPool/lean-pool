@@ -28,7 +28,7 @@ theorem intPoly_coeff {f : MvPolynomial ν A} (hf : f ∈ intPoly ν A) (d : ν 
     IsIntegral ℤ (f.coeff d) := by
   obtain ⟨g, rfl⟩ := hf
   rw [coeff_map]
-  exact (g.coeff d).2
+  exact (g.coeff d).property
 
 theorem intPoly_C {x : A} (hx : IsIntegral ℤ x) :
     C x ∈ intPoly ν A :=

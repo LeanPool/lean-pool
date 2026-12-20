@@ -92,12 +92,7 @@ private meta def parse (xs : Array String) : Nat → Nat → Nat → Option Expr
       return mkApp3 (mkConst ``Tree.node) ty
         (← parse xs fuel start k) (← parse xs fuel (start+k) (len-k))
 
-local elab "cert_table" s:str : term => do
-  let xs := ((s.getString.replace "\n" " ").trimAscii.toString.splitOn " ").toArray
-  let some t := parse xs 16 0 xs.size | throwError "invalid certificates"
-  return t
-
-private noncomputable def certificates : Tree Cert := cert_table "
+private meta def certificateRows1 : String := "
 5 19 5 b,0,7452,-1539,14,33,8991,-14,-33,1377,2,-15 6361 571 5 11 5
 b,1,205644,43347,168,459,162297,-168,-459,21026,276,-470 5 5
 b,2,349716,-87303,-42,513,-262413,42,-513,-27217,-642,-485 11 11 5 5 19 31 17 17
@@ -209,7 +204,9 @@ g,11,1,0,0 g,13,1,0,0 g,349,1,0,0 g,29,1,0,0 g,347,1,0,0 g,173,1,0,0 g,43,1,0,0
 o,7,49,1,2401,2401,0,0,0,7,0,0,0,1 g,19,1,0,0 g,11,1,0,0 g,113,1,0,0 g,13,1,0,0 g,337,1,0,0
 o,2,18522,1,64,64,0,0,0,2,0,0,0,1 g,167,1,0,0 g,37,1,0,0 g,83,1,0,0 g,331,1,0,0 g,47,1,0,0
 g,41,1,0,0 g,109,1,0,0 g,163,1,0,0 o,2,1062882,1,8,8,0,0,0,2,0,0,0,1 g,17,1,0,0 g,23,1,0,0
-g,107,1,0,0 g,11,1,0,0 g,53,1,0,0 g,317,1,0,0 g,79,1,0,0 g,157,1,0,0 g,313,1,0,0 g,13,1,0,0
+g,107,1,0,0 g,11,1,0,0 g,53,1,0,0 g,317,1,0,0 g,79,1,0,0 g,157,1,0,0 g,313,1,0,0 g,13,1,0,0"
+
+private meta def certificateRows2 : String := "
 g,311,1,0,0 g,103,1,0,0 g,11,1,0,0 g,307,1,0,0 g,17,1,0,0 g,19,1,0,0 g,101,1,0,0 g,151,1,0,0
 g,43,1,0,0 g,13,1,0,0 g,149,1,0,0 g,11,1,0,0 g,37,1,0,0 o,7,7,1,12348,12348,0,0,0,42,0,0,0,1
 g,293,1,0,0 g,73,1,0,0 g,97,1,0,0 g,17,1,0,0 o,2,1458,1,256,256,0,0,0,4,0,0,0,1 g,41,1,0,0
@@ -322,6 +319,14 @@ b,1,74292,26637,168,27,-47655,168,27,5474,372,502 73
 b,12,6267,18247,347,488,17652,369,537,23919,369,537 b,0,2268,-1053,-2,-3,1215,-2,-3,81,-2,3 127 11
 11 23 23 31 o,7,7,1,31871,31871,0,0,-519588491590,7,-10138326765,-148453836528,2,-2896660237 71 31
 29"
+
+local elab "cert_table" : term => do
+  let rows := certificateRows1 ++ certificateRows2
+  let xs := ((rows.replace "\n" " ").trimAscii.toString.splitOn " ").toArray
+  let some t := parse xs 16 0 xs.size | throwError "invalid certificates"
+  return t
+
+private noncomputable def certificates : Tree Cert := cert_table
 
 end
 

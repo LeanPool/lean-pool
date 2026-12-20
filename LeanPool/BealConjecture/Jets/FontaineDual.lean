@@ -33,8 +33,8 @@ private lemma dual_sq_zero (f : S →+* K) (u : S)
   have := OAI.NumberTheory.Transcendence.formallySmooth_charZero ℚ K
   have : Algebra.FormallySmooth ℤ ℚ := .of_isLocalization (nonZeroDivisors ℤ)
   have : Algebra.FormallySmooth ℤ K := .comp ℤ ℚ K
-  have nil : IsNilpotent (RingHom.ker f.toIntAlgHom) := by
-    have : RingHom.ker f.toIntAlgHom = Ideal.span {u} := by
+  have nil : IsNilpotent (RingHom.ker f) := by
+    have : RingHom.ker f = Ideal.span {u} := by
       ext x
       exact (ker x).trans Ideal.mem_span_singleton.symm
     exact ⟨2, by rw [this, Ideal.span_singleton_pow, hsq, Ideal.span_singleton_eq_bot.mpr rfl]; rfl⟩

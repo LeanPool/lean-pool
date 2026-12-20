@@ -28,7 +28,7 @@ lemma exists_val {p : ℕ} (hp : p.Prime) :
   have hI : Ideal.span {(p:R)} ≠ ⊤ := by
     intro he
     obtain ⟨a, ha⟩ := isUnit_iff_exists_inv.mp (Ideal.span_singleton_eq_top.mp he)
-    obtain ⟨n, hn⟩ := Subring.mem_bot.mp a.2
+    obtain ⟨n, hn⟩ := Subring.mem_bot.mp a.property
     have hs : (p:ℝ)*(n:ℝ) = 1 := by
       rw [hn]
       have h := congrArg R.subtype ha

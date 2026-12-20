@@ -44,7 +44,7 @@ lemma Full.mono (h : Full k a) (le : m ≤ k) : Full m a :=
 lemma Full.pow (h : 0 < a) (k : ℕ) : Full k (a^k) := by
   intro p hp hd
   have ha := hp.dvd_of_dvd_pow hd
-  rw [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul]
+  rw [Nat.factorization_pow, smul_apply, smul_eq_mul]
   exact Nat.le_mul_of_pos_right k (hp.factorization_pos_of_dvd h.ne' ha)
 
 namespace PrimitiveSum

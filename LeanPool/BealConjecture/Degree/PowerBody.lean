@@ -60,7 +60,7 @@ theorem wire_power {v : X → Y} {s : ℝ}
   · intro x y e i
     simp only [Pi.pow_apply, hv x y e]
   · intro i x
-    rw [Pi.pow_apply, map_pow, ← mul_neg, exp_nat_mul]
+    rw [Pi.pow_apply, map_pow, ← mul_neg, exp_natCast_mul]
     exact pow_le_pow_left₀ (L.av.nonneg _) (hf x) _
   · simpa only [← Fin.sum_univ_eq_sum_range] using geom_le_boseCost
       (d := dist a p) dist_nonneg hs (Nat.card X)

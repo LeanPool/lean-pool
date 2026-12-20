@@ -111,7 +111,7 @@ namespace Vec
 def map (f : R → S) (v : Vec R) : Vec S := ⟨f v.x, f v.y, f v.z⟩
 
 /-- Map into other rings. -/
-def cast [IntCast R] : Vec ℤ → Vec R := map (↑)
+def cast [IntCast R] : Vec ℤ → Vec R := map (↑·)
 
 instance [Zero R] : Zero (Vec R) := ⟨⟨0,0,0⟩⟩
 
@@ -150,8 +150,8 @@ namespace Mat
 def map (f : R → S) (m : Mat R) : Mat S :=
   ⟨m.a.map f, m.b.map f, m.c.map f⟩
 
-/-- The cast for the Klein finite exclusion, given by `map (↑)`. -/
-def cast [IntCast R] : Mat ℤ → Mat R := map (↑)
+/-- The cast for the Klein finite exclusion, given by `map (↑·)`. -/
+def cast [IntCast R] : Mat ℤ → Mat R := map (↑·)
 
 /-- The of symm of type `Mat R` used in the Klein finite exclusion. -/
 def ofSymm (xx xy xz yy yz zz : R) : Mat R :=
@@ -202,8 +202,8 @@ def map (f : R → S) (A : Form R) : Form S :=
     f A.xyyy, f A.xyyz, f A.xyzz, f A.xzzz,
     f A.yyyy, f A.yyyz, f A.yyzz, f A.yzzz, f A.zzzz⟩
 
-/-- The cast for the Klein finite exclusion, given by `map (↑)`. -/
-def cast [IntCast R] : Form ℤ → Form R := map (↑)
+/-- The cast for the Klein finite exclusion, given by `map (↑·)`. -/
+def cast [IntCast R] : Form ℤ → Form R := map (↑·)
 
 variable [Mul R]
 
@@ -280,8 +280,8 @@ namespace InvData
 
 /-- The map of type `InvData S` used in the Klein finite exclusion. -/
 def map (f : R → S) (d : InvData R) : InvData S := ⟨f d.q, f d.h, f d.t, f d.j⟩
-/-- The cast for the Klein finite exclusion, given by `map (↑)`. -/
-def cast [IntCast R] : InvData ℤ → InvData R := map (↑)
+/-- The cast for the Klein finite exclusion, given by `map (↑·)`. -/
+def cast [IntCast R] : InvData ℤ → InvData R := map (↑·)
 
 variable [NatCast R] [Add R] [Sub R] [Neg R] [Mul R] [Pow R ℕ]
 

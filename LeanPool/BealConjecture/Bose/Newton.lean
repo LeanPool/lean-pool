@@ -57,7 +57,7 @@ private theorem spike (hM : M.Closed) (w : X) [Fintype D]
     ∃ g ∈ M.space, L.av (g w) = exp (-(Fintype.card D * s)) ∧ ∀ v ≠ w, g v = 0 := by
   refine ⟨∏ d, u • t d, hM.subring.prod_mem (fun d _ => ht d), ?_, ?_⟩
   · rw [Fintype.prod_apply, map_prod]
-    simp [hnorm, hu, ← exp_nat_mul]
+    simp [hnorm, hu, ← exp_natCast_mul]
   · intro v hv
     obtain ⟨d, hd⟩ := hk v hv
     rw [Fintype.prod_apply]

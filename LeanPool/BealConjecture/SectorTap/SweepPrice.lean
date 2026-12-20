@@ -58,7 +58,7 @@ private theorem charge_kraft (s : ℝ) (t : Finset ℤ) :
   refine Finset.sum_le_sum fun n _ => le_trans ?_ (mul_le_mul_of_nonneg_left h (pow_nonneg hq _))
   unfold q
   rw [show -charge s n = intEquivNat n * -E + (-E + -s) by unfold charge E; ring,
-    exp_add, exp_nat_mul, exp_add]
+    exp_add, exp_natCast_mul, exp_add]
 
 private theorem charge_le {s : ℝ} (hs : 0 ≤ s) (z : ℂ) :
     charge s ⌊z.re + z.im⌋ ≤ (s + 5) + ‖z‖^2 * (2 * exp (-s)^2) := by

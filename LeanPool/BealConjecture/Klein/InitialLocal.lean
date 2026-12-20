@@ -93,11 +93,11 @@ lemma zero_imp (dm : m ∣ n) {a : R n} {x : ℤ} (h : ρ a = x) (hz : a.zeroMod
   exact (zero_iff a).mp hz
 
 lemma Primitive.not_zero {v : Vec ℤ} (hp : Primitive v) (hm : 1 < m) (dm : m ∣ n)
-    {a : Vec (R n)} (h : a.map ρ = v.map (↑)) :
+    {a : Vec (R n)} (h : a.map ρ = v.map (↑·)) :
     ¬ zeroVec m a = true := by
   intro hz
   simp only [zeroVec, Bool.and_eq_true] at hz
-  have zero : v.map (↑) = (0 : Vec (ZMod m)) := Vec.ext
+  have zero : v.map (↑·) = (0 : Vec (ZMod m)) := Vec.ext
     (zero_imp dm (congrArg Vec.x h) hz.1.1)
     (zero_imp dm (congrArg Vec.y h) hz.1.2)
     (zero_imp dm (congrArg Vec.z h) hz.2)
@@ -128,7 +128,7 @@ lemma reps_mem (hn : 0 < n) (v : Vec ℤ) : reps n v ∈ vectors n := by
   simp only [vectors, List.mem_flatMap, List.mem_map, List.mem_range]
   exact ⟨_, rep_lt hn v.x, _, rep_lt hn v.y, _, rep_lt hn v.z, rfl⟩
 
-lemma reps_map (hn : 0 < n) (v : Vec ℤ) : (reps n v).map ρ = v.map (↑) :=
+lemma reps_map (hn : 0 < n) (v : Vec ℤ) : (reps n v).map ρ = v.map (↑·) :=
   Vec.ext (ρ_rep hn _) (ρ_rep hn _) (ρ_rep hn _)
 
 end
@@ -157,14 +157,14 @@ lemma Valid.third_res (h : Valid C) {a : R C.n} {x : ℤ}
 
 structure Scanned (C : Config) (A : Form ℤ) extends Valid C where
   B : Form (R C.n)
-  reduction : B.map ρ = A.map (↑)
+  reduction : B.map ρ = A.map (↑·)
   scan : C.scan B = true
 
 namespace Scanned
 variable (h : Scanned C A)
 
 lemma each (v : Vec ℤ) :
-    (A.g3 v).map (↑) = ((ghat h.B (reps C.n v)).map ρ).scale 3 ∧
+    (A.g3 v).map (↑·) = ((ghat h.B (reps C.n v)).map ρ).scale 3 ∧
     (Primitive v → C.mask.testBit (C.idx h.B (reps C.n v)) = true) := by
   have chk := h.scan
   rw [Config.scan, Config.survey, Bool.and_eq_true, every_spec] at chk
@@ -230,7 +230,7 @@ lemma obstruction (int : Integral A) {v w : Vec ℤ} (prim : Primitive (v.cross 
     (l : maskTest C.n C.k C.left (A.q v) (A.h v) (t A v) = true)
     (r : maskTest C.n C.k C.right (A.q w) (A.h w) (t A w) = true) :
     False := by
-  have map : ((reps C.n v).cross (reps C.n w)).map ρ = (v.cross w).map (↑) := by
+  have map : ((reps C.n v).cross (reps C.n w)).map ρ = (v.cross w).map (↑·) := by
     rw [(map_raw h.hn).cross, reps_map h.hn, reps_map h.hn, (IsMap.intCast _).cross]
   apply prim.not_zero h.hp h.dp map
   have chk := h.scan
@@ -315,9 +315,9 @@ lemma correct {d : Vec ℤ} {r s : ℤ} (h : r * d.x ^ 3 + s * d.z = 1) :
 lemma tensor_map {n : ℕ} (hn : 0 < n) (d : Vec ℤ) (r s : ℤ)
     (hz : (error (reps n d)).zeroMod n = true) :
     (tensor (reps n d)).map ρ =
-      ((start d).mainForm (a1 d r) (b1 d s)).map (↑) := by
+      ((start d).mainForm (a1 d r) (b1 d s)).map (↑·) := by
   have m := map_raw hn
-  have init : (start (reps n d)).map ρ = (start d).map (↑) := by
+  have init : (start (reps n d)).map ρ = (start d).map (↑·) := by
     simp [start, InvData.map, reps, m.zero, ρ_rep hn]
   have ha : ρ (a0 (reps n d)) = a0 d := by simp [a0, m.pow, reps, ρ_rep hn]
   have hb : ρ (b0 (reps n d)) = b0 d := by

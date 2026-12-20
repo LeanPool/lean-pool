@@ -68,7 +68,7 @@ private theorem moment [Fintype X] (y : X → A → 𝓞 K) (q : ℝ)
     (𝔼 x, ‖r.value a σ (y x)‖^2) ≤ exp (len σ a + q)^2 := by
   simp_rw [value_eq_sum]
   rw [flip_sum]
-  · rw [← exp_nat_mul, Nat.cast_ofNat, mul_add, exp_add]
+  · rw [← exp_natCast_mul, Nat.cast_ofNat, mul_add, exp_add]
     grw [← r.norm_sq σ a]
     rw [Finset.sum_mul]
     refine Finset.sum_le_sum fun b _ => ?_

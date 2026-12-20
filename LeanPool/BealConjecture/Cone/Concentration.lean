@@ -33,7 +33,7 @@ theorem kraft {Z : Type} [Finite Z] [Nonempty Z]
     refine le_trans ?_ (pow_le_pow_left₀ (by positivity) hc n)
     exact le_of_eq (by simpa [W] using
       (Fintype.prod_sum (fun (_ : Fin n) x => Real.exp (-c x))).symm)
-  rw [Real.log_le_iff_le_exp (Nat.cast_pos.mpr Nat.card_pos),Real.exp_add,Real.exp_nat_mul,
+  rw [Real.log_le_iff_le_exp (Nat.cast_pos.mpr Nat.card_pos),Real.exp_add,Real.exp_natCast_mul,
     ← div_le_iff₀' (Real.exp_pos B), div_eq_mul_inv,← Real.exp_neg]
   calc
     _ = ∑ _z : Z, Real.exp (-B) := by simp [Nat.card_eq_fintype_card]

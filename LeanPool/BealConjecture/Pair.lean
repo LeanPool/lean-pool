@@ -140,8 +140,8 @@ private theorem twoFifth_sorted (d6 : DegreeSix) (d12 : DegreeTwelve)
   have pz := pos h.c_pos (by decide)
   obtain ⟨by5, bz5⟩ := bound355 d6 d12 h (Full.pow px _) (Full.pow py _) (Full.pow pz _) ord
   have small : y + z < 6954^3 := by
-    have : y < 316000000000 := lt_of_pow_lt_pow_left' 5 (by5.trans_le (by decide))
-    have : z < 2^33 := lt_of_pow_lt_pow_left' 5 (bz5.trans_le (by decide))
+    have : y < 316000000000 := lt_of_pow_lt_pow_left 5 (by5.trans_le (by decide))
+    have : z < 2^33 := lt_of_pow_lt_pow_left 5 (bz5.trans_le (by decide))
     omega
   have X : (x : ℤ) ≠ 0 := by omega
   have Y : (y : ℤ) ≠ 0 := by omega

@@ -47,17 +47,17 @@ instance [NeZero n] : Nonempty (WeakComposition n d) :=
 
 /-- The more of type `WeakComposition n (d+1)` used in the weak composition construction. -/
 def more (j : Fin n) (k : WeakComposition n d) : WeakComposition n (d+1) :=
-  ⟨k.1 + Pi.single j 1, by simp only [Pi.add_apply, sum_add_distrib, k.2, sum_single]⟩
+  ⟨k.val + Pi.single j 1, by simp only [Pi.add_apply, sum_add_distrib, k.property, sum_single]⟩
 
 lemma more_injective (j : Fin n) : Function.Injective (more (d := d) j) := by
   intro k l h
   apply Subtype.ext
   exact add_right_cancel (congrArg Subtype.val h :
-    k.1 + Pi.single j 1 = l.1 + Pi.single j 1)
+    k.val + Pi.single j 1 = l.val + Pi.single j 1)
 
 lemma more_range (j : Fin n) (k : WeakComposition n (d + 1)) (h : k.val j ≠ 0) :
     k ∈ Set.range (more j) := by
-  have hle : Pi.single j 1 ≤ k.1 := by
+  have hle : Pi.single j 1 ≤ k.val := by
     intro i
     by_cases hi : i = j
     · subst i
