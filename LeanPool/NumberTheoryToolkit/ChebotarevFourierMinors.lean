@@ -37,7 +37,8 @@ distinct points `X^{a_i}`, so `Π_i (T − X^{a_i})` divides `f`; reducing by `�
 induction every `c_j` lies in every power of `𝔭`; Krull's intersection theorem gives `c = 0`.
 
 This file adapts the [Chebotarev formalization][chebotarev] by placing the result in the
-`IsPrimitiveRoot` namespace and omitting the application to Grothendieck's question to Kostant.
+`IsPrimitiveRoot` namespace. The application to Grothendieck's question to Kostant is in
+`LeanPool.NumberTheoryToolkit.ToriInApposition`.
 
 [chebotarev]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/c7f0f48b85c87136f4d6f754b9061e1da4a380f3/Literature/RepresentationTheory/Alderliefste2612_01515Chebotarev.lean
 

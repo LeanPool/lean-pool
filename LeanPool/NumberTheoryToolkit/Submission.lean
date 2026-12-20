@@ -15,6 +15,7 @@ public import LeanPool.NumberTheoryToolkit.RationalDigitsPeriodic
 public import LeanPool.NumberTheoryToolkit.SigmaRatio
 public import LeanPool.NumberTheoryToolkit.SquareRootsOfOne
 public import LeanPool.NumberTheoryToolkit.SquarefreePowers
+public import LeanPool.NumberTheoryToolkit.ToriInApposition
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -135,3 +136,30 @@ public theorem problem_det_pow_mul_ne_zero.{u_1} :
         Function.Injective a → Function.Injective b →
           (Matrix.of fun i j => ζ ^ ((a i : ℕ) * (b j : ℕ))).det ≠ 0 :=
   _root_.IsPrimitiveRoot.det_pow_mul_ne_zero
+
+public theorem problem_inf_coordinateFlag_eq_bot_iff_prime.{u_1} :
+    ∀ {K : Type u_1} [Field K] [IsAlgClosed K] [CharZero K] {n : ℕ},
+      2 ≤ n →
+        ((∀ c : Fin n → K, (∀ i, c i ≠ 0) → ∀ π : Equiv.Perm (Fin n),
+          ∀ V : Fin (n + 1) → Submodule K (Fin n → K),
+            Matrix.GeneralLinearGroup.IsCompleteFlag V →
+              (∀ k, ∀ v ∈ V k, (Matrix.weightedCyclicShift n c).mulVec v ∈ V k) →
+                ∀ k : Fin (n + 1),
+                  V k ⊓ Matrix.GeneralLinearGroup.coordinateFlag π (n - k) = ⊥) ↔
+          n.Prime) :=
+  _root_.Matrix.GeneralLinearGroup.inf_coordinateFlag_eq_bot_iff_prime
+
+public theorem problem_areOppositeBorels_of_cyclicTorus_le_iff_prime.{u_1} :
+    ∀ {K : Type u_1} [Field K] [IsAlgClosed K] [CharZero K] {n : ℕ},
+      2 ≤ n →
+        ((∀ c : Fin n → K, (∀ i, c i ≠ 0) → ∀ π : Equiv.Perm (Fin n),
+          ∀ V : Fin (n + 1) → Submodule K (Fin n → K),
+            Matrix.GeneralLinearGroup.IsCompleteFlag V →
+              Matrix.GeneralLinearGroup.cyclicTorus c ≤
+                  Matrix.GeneralLinearGroup.flagStabilizer V →
+                Matrix.GeneralLinearGroup.AreOppositeBorels
+                  (Matrix.GeneralLinearGroup.flagStabilizer fun k : Fin (n + 1) =>
+                    Matrix.GeneralLinearGroup.coordinateFlag π k)
+                  (Matrix.GeneralLinearGroup.flagStabilizer V)) ↔
+          n.Prime) :=
+  _root_.Matrix.GeneralLinearGroup.areOppositeBorels_of_cyclicTorus_le_iff_prime

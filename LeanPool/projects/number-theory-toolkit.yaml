@@ -22,7 +22,11 @@ summary: Formalizes results used in the Lean development of Euler's papers. For 
   and as many idempotents, where ω(N) counts the distinct prime factors. Supporting conic and
   prime-power square-root counts specialize results in Tau Ceti.
   It also proves Chebotarev's theorem that every square minor of the Fourier matrix of prime
-  order is nonzero.
+  order is nonzero, and applies it to Kostant's tori in apposition. Over an algebraically closed
+  field of characteristic zero, every Borel subgroup of GL_n through the diagonal torus is opposite
+  to every Borel subgroup through the centraliser of a weighted cyclic shift with nonzero weights,
+  for all weights, exactly when n is prime. The Borel subgroups are flag stabilisers, and two of
+  them are opposite exactly when their flags are in general position.
 branch: number theory
 entry_module: LeanPool.NumberTheoryToolkit
 authors:
@@ -56,6 +60,8 @@ main_declarations:
 - ZMod.natCard_sq_eq_one_of_odd
 - ZMod.natCard_isIdempotentElem_of_odd
 - IsPrimitiveRoot.det_pow_mul_ne_zero
+- Matrix.GeneralLinearGroup.inf_coordinateFlag_eq_bot_iff_prime
+- Matrix.GeneralLinearGroup.areOppositeBorels_of_cyclicTorus_le_iff_prime
 main_results:
 - declaration: ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
   informal: For 0 < d and 2 ≤ k, k σ(d) < σ(dk), where σ is the sum of divisors.
@@ -177,6 +183,18 @@ main_results:
     injective, has nonzero determinant (Chebotarev).
   source_ref: P. E. Frenkel, "Simple proof of Chebotarev's theorem on roots of unity",
     arXiv:math/0312398.
+- declaration: Matrix.GeneralLinearGroup.inf_coordinateFlag_eq_bot_iff_prime
+  informal: Over an algebraically closed field of characteristic zero and for n ≥ 2, every
+    complete flag of Kⁿ stable under a weighted cyclic shift with nonzero weights is in general
+    position with every coordinate flag, for all weights, if and only if n is prime.
+  source_ref: Alderliefste, hexagon:2612.01515, Proposition 2.2.
+- declaration: Matrix.GeneralLinearGroup.areOppositeBorels_of_cyclicTorus_le_iff_prime
+  informal: Over an algebraically closed field of characteristic zero and for n ≥ 2, every
+    Borel subgroup of GL_n through the diagonal torus is opposite to every Borel subgroup through
+    the centraliser of a weighted cyclic shift with nonzero weights, for all weights, if and only
+    if n is prime.
+  source_ref: Alderliefste, hexagon:2612.01515, Theorem A in type A, answering for type A the
+    question in Grothendieck's letter to Kostant of 22 October 1969.
 tags:
 - divisor-sums
 - legendre-symbol
@@ -194,3 +212,4 @@ msc:
 - 11A51
 - 11R18
 - 11T24
+- 20G15

@@ -27,7 +27,11 @@ project:
     prime-power square-root counts specialize results in Tau Ceti.
     It also proves Chebotarev's theorem that every square minor of the Fourier matrix of
     prime order is nonzero. The proof uses Frenkel's reduction and descent in ℤ[X]/(Φ_p)
-    and the upstream formalization's Vandermonde argument over 𝔽_p.
+    and the upstream formalization's Vandermonde argument over 𝔽_p. As an application, over an
+    algebraically closed field of characteristic zero, every Borel subgroup of GL_n through the
+    diagonal torus is opposite to every Borel subgroup through the centraliser of a weighted
+    cyclic shift with nonzero weights, for all weights, exactly when n is prime. Two flag
+    stabilisers are opposite Borel subgroups exactly when the flags are in general position.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -43,11 +47,27 @@ classification:
   - 11A51
   - 11R18
   - 11T24
+  - 20G15
 sources:
 - title: Divisor sums, the Legendre symbol at 3, perfect powers and two series
   id: https://github.com/Commutator-IO/EulerArchivesProofs
   relationship: other
   note: The Lean Pool card cites the upstream formalization.
+- title: Simple proof of Chebotarev's theorem on roots of unity
+  id: arXiv:math/0312398
+  type: article
+  relationship: formalizes
+  note: P. E. Frenkel. The reduction to ℤ[X]/(Φ_p) and the descent; the finite-field step uses
+    a Vandermonde argument instead of the degree induction of Lemma 2.
+- title: Every Borel pair through Kostant's tori in apposition is opposite exactly in types
+    A_{p−1} for prime p, B₂ and G₂
+  id: https://hexagonmath.org/2612.01515v1
+  type: article
+  location: Lemma 2.1, Proposition 2.2, Example 2.3 and Theorem A in type A
+  relationship: formalizes
+  note: Alderliefste, hexagon:2612.01515, an AI-produced article checked by no person. It
+    answers in type A the question of Grothendieck's letter to Kostant of 22 October 1969
+    (Montpellier archive, folder 123).
 related_formalizations:
 - name: Commutator-IO/EulerArchivesProofs
   id: https://github.com/Commutator-IO/EulerArchivesProofs
@@ -83,6 +103,26 @@ related_formalizations:
   relationship: adapts
   note: Source of the proof, written for the prime case of Grothendieck's question to Kostant
     in type A (hexagon:2612.01515, Proposition 2.2).
+- name: GrothendieckArchivesProofs opposite Borel subgroups and flags
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/4b3486bb4992dd7c799e2f1fa0aadcf2411817ae/Grothendieck/RepresentationTheory/Folder123KostantBorel.lean
+  relationship: adapts
+  note: Source of the flag criterion for opposite Borel subgroups and of the Borel subgroups
+    through the centraliser of the cyclic element, over ℂ; generalised here to any field.
+- name: GrothendieckArchivesProofs stable flags of the cyclic element
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/4b3486bb4992dd7c799e2f1fa0aadcf2411817ae/Grothendieck/RepresentationTheory/Folder123KostantOpposite.lean
+  relationship: adapts
+  note: Source of the general position of the stable flags with the standard flag.
+- name: GrothendieckArchivesProofs Borel pairs through tori in apposition
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/4b3486bb4992dd7c799e2f1fa0aadcf2411817ae/Literature/RepresentationTheory/Alderliefste2612_01515OppositeBorels.lean
+  relationship: adapts
+  note: Source of the common-unipotent obstruction and of the Fourier flags. The criterion for
+    two arbitrary flags, through a linear form vanishing on V_k + W_(n-k), is new here.
+- name: GrothendieckArchivesProofs prime and composite cases
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/4b3486bb4992dd7c799e2f1fa0aadcf2411817ae/Literature/RepresentationTheory/Alderliefste2612_01515Prime.lean
+  relationship: adapts
+  note: Source of the prime case through Chebotarev's theorem and, with the companion file
+    Alderliefste2612_01515Composite.lean, of the composite case, over ℂ; generalised here to
+    algebraically closed fields of characteristic zero.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -129,6 +169,8 @@ status:
   - declaration: ZMod.natCard_sq_eq_one_mul
   - declaration: IsIdempotentElem.equivSqEqOne
   - declaration: IsPrimitiveRoot.det_pow_mul_ne_zero
+  - declaration: Matrix.GeneralLinearGroup.inf_coordinateFlag_eq_bot_iff_prime
+  - declaration: Matrix.GeneralLinearGroup.areOppositeBorels_of_cyclicTorus_le_iff_prime
 automation:
   methods:
   - method: other
