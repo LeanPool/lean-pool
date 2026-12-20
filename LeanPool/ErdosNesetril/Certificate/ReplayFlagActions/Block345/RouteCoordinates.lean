@@ -601,8 +601,7 @@ theorem numericPages_eq : numericPages = representativePages.map (fun page => pa
     coordinatesFrom8192, coordinatesFrom10240, coordinatesFrom12288, coordinatesFrom14336,
     coordinatesFrom16384, coordinatesFrom18432, coordinatesFrom20480, coordinatesFrom22528,
     coordinatesFrom24576, coordinatesFrom26624, coordinatesFrom28672, coordinatesFrom30720,
-    coordinatesFrom32768]
-  exact numericPage_partition
+    coordinatesFrom32768, numericPages]
 
 end EN.Certificate.ReplayFlagActions.Block345
 end

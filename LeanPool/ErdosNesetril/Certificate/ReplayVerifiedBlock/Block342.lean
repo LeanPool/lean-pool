@@ -6154,9 +6154,9 @@ def terms : ReplayTerms := replayBlockTerms matrixAtFlags
     (reflectUpperKeys keys)
 
 /-- Read an in-bounds slice of the coefficient terms before accumulation. -/
-def termSlice (start count : ℕ) (h : start + count ≤ block.flags.size) : ReplayTerms :=
-  replayBlockTermsSlice matrixAtFlags (reflectUpperKeys keys)
-    start count h
+def termSlice (start count : ℕ) (h : start + count ≤ 302) : ReplayTerms :=
+  replayBlockTermsSlice ReplaySquareRows.Block342.matrixQ (reflectUpperKeys
+    ReplayFlagActions.Block342.keys) start count h
 
 theorem terms_numeric : terms =
     replayBlockTerms ReplaySquareRows.Block342.matrixQ
@@ -6165,18 +6165,11 @@ theorem terms_numeric : terms =
     ReplaySquareRows.Block342.matrixQ
     ReplayFlagActions.Block342.keys
 
-theorem termSlice_numeric (start count : ℕ) (h : start + count ≤ 302) :
-    termSlice start count (flagsSize.symm ▸ h) =
-      replayBlockTermsSlice ReplaySquareRows.Block342.matrixQ (reflectUpperKeys
-        ReplayFlagActions.Block342.keys) start count h :=
-  VerifiedFlagAction.replayBlockTermsSlice_cast flagsSize
-    ReplaySquareRows.Block342.matrixQ
-    ReplayFlagActions.Block342.keys start count h
+theorem termSlice_full : termSlice 0 302 (by decide) = terms := by
+  rw [terms_numeric]
+  exact replayBlockTermsSlice_full _ _
 
-theorem termSlice_full : termSlice 0 block.flags.size (by omega) = terms :=
-  replayBlockTermsSlice_full _ _
-
-theorem termSlice_append (start count rest : ℕ) (h : start + (count + rest) ≤ block.flags.size) :
+theorem termSlice_append (start count rest : ℕ) (h : start + (count + rest) ≤ 302) :
     termSlice start (count + rest) h =
       termSlice start count (by omega) ++ termSlice (start + count) rest (by omega) :=
   replayBlockTermsSlice_append _ _ _ _ _ h

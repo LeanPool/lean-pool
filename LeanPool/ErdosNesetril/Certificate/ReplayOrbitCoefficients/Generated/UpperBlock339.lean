@@ -12,7 +12,6 @@ meta import LeanPool.ErdosNesetril.Replay.KernelRfl
 public import LeanPool.ErdosNesetril.Certificate.ReplayOrbitCoefficients
 public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block339
 public import LeanPool.ErdosNesetril.Certificate.ReplayOrbitCoefficients.Upper
-public import LeanPool.ErdosNesetril.Certificate.ReplayGluingRows.Block339.FlagData
 
 /-! Check coefficients aggregated over the orbits of flag representatives for block 339. -/
 
@@ -6911,10 +6910,8 @@ def routedSlice (start count : ℕ) (h : start + count ≤ 302) : List (ℕ × �
 
 theorem expand_routedSlice (start count : ℕ) (h : start + count ≤ 302) :
     expandOrbitTerms orbitKeys (routedSlice start count h) =
-      ReplayVerifiedBlock.Block339.termSlice start count
-        (ReplayGluingRows.Block339.flagsSize.symm ▸ h) := by
-  rw [ReplayVerifiedBlock.Block339.termSlice_numeric start count h, routedSlice,
-    expandOrbitTerms_slice]
+      ReplayVerifiedBlock.Block339.termSlice start count h := by
+  rw [ReplayVerifiedBlock.Block339.termSlice, routedSlice, expandOrbitTerms_slice]
   congr 1
   funext i j
   exact (keys_eq i j).symm

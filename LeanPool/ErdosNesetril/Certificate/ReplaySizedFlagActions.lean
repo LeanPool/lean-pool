@@ -7,7 +7,6 @@ module
 
 public import LeanPool.ErdosNesetril.Certificate.ReplayOrbitPairRows
 public import LeanPool.ErdosNesetril.Certificate.ReplayPackedRoutes
-public import LeanPool.ErdosNesetril.Certificate.ReplayBlockSlices
 public import LeanPool.ErdosNesetril.Certificate.ReplayUpperBlock
 
 /-! Relate fixed-size route tables to the verified actions on the flags of a certificate block. -/
@@ -99,16 +98,6 @@ theorem replayBlockTerms_cast {old new : ℕ} (sizeEq : old = new)
     replayBlockTerms (fun i j : Fin old => matrix (i.cast sizeEq) (j.cast sizeEq))
       (reflectUpperKeys fun i j => keys (i.cast sizeEq) (j.cast sizeEq)) =
         replayBlockTerms matrix (reflectUpperKeys keys) := by
-  subst new
-  rfl
-
-theorem replayBlockTermsSlice_cast {old new : ℕ} (sizeEq : old = new)
-    (matrix : Fin new → Fin new → ℚ) (keys : Fin new → Fin new → List PatternKey)
-    (start count : ℕ) (bound : start + count ≤ new) :
-    replayBlockTermsSlice (fun i j : Fin old => matrix (i.cast sizeEq) (j.cast sizeEq))
-      (reflectUpperKeys fun i j => keys (i.cast sizeEq) (j.cast sizeEq))
-      start count (sizeEq.symm ▸ bound) =
-        replayBlockTermsSlice matrix (reflectUpperKeys keys) start count bound := by
   subst new
   rfl
 

@@ -1362,10 +1362,8 @@ def routedSlice (start count : ℕ) (h : start + count ≤ 265) : List (ℕ × �
 
 theorem expand_routedSlice (start count : ℕ) (h : start + count ≤ 265) :
     expandOrbitTerms orbitKeys (routedSlice start count h) =
-      ReplayVerifiedBlock.Block343.termSlice start count
-        (ReplayGluingRows.Block343.flagsSize.symm ▸ h) := by
-  rw [ReplayVerifiedBlock.Block343.termSlice_numeric start count h, routedSlice,
-    expandOrbitTerms_slice]
+      ReplayVerifiedBlock.Block343.termSlice start count h := by
+  rw [ReplayVerifiedBlock.Block343.termSlice, routedSlice, expandOrbitTerms_slice]
   congr 1
   funext i j
   exact (keys_eq i j).symm

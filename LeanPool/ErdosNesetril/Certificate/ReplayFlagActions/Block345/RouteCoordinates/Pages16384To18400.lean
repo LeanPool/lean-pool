@@ -6,7 +6,6 @@ Authors: Abhishek Methuku
 /- Modified by Lean Pool contributors for the pinned Lean and Mathlib versions. -/
 module
 public import LeanPool.ErdosNesetril.Certificate.ReplayFlagActions.Block345.RouteCoordinates.CoordinateArrays
-public import LeanPool.ErdosNesetril.Certificate.ReplayFlagActions.Block345.RouteCoordinates.NumericPagePartition
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock345.B0027
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock345.B0036
 meta import LeanPool.ErdosNesetril.Replay.KernelRfl
