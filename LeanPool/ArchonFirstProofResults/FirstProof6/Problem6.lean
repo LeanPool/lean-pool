@@ -563,6 +563,22 @@ private lemma good_pair_cost_ge_one (G : SimpleGraph V) [DecidableRel G.Adj] (r 
     exact h_neg ⟨hlt, le_of_lt h_le⟩
   · push Not at hlt; linarith
 
+/-- The number of uncolored vertex and color pairs exceeds the total barrier cost bound. -/
+private lemma good_pair_count_bound (n m r : ℕ) (ε : ℝ) (hε : 0 < ε)
+    (hn : 4 ≤ n) (hm : 3 * n ≤ 4 * m) (hr : r = Nat.ceil (16 / ε)) :
+    3 * (n : ℝ) / ε < (m : ℝ) * (r : ℝ) := by
+  have hn_real : (4 : ℝ) ≤ n := by exact_mod_cast hn
+  have hm_real : 3 * (n : ℝ) ≤ 4 * (m : ℝ) := by exact_mod_cast hm
+  have hcolor : (16 : ℝ) ≤ ε * (r : ℝ) := by
+    rw [hr]
+    calc (16 : ℝ) = ε * (16 / ε) := by field_simp
+      _ ≤ ε * ↑(Nat.ceil (16 / ε)) :=
+        mul_le_mul_of_nonneg_left (Nat.le_ceil _) hε.le
+  rw [div_lt_iff₀ hε]
+  calc 3 * (n : ℝ) < (m : ℝ) * 16 := by linarith
+    _ ≤ (m : ℝ) * (ε * (r : ℝ)) := mul_le_mul_of_nonneg_left hcolor (Nat.cast_nonneg m)
+    _ = (m : ℝ) * (r : ℝ) * ε := by ring
+
 /-- BSS averaging: ∃ good (v₀, γ₀) pair with barrier conditions.
     Core by_contra argument of the BSS dynamic coloring. -/
 lemma good_pair_exists [Nonempty V]
@@ -604,7 +620,6 @@ lemma good_pair_exists [Nonempty V]
         (barrierPotential u_t M_t - barrierPotential u' M_t) ≤ 1) := by
   intro M_t u_t u' U
   set n := Fintype.card V with hn_def
-  have hr_pos : 0 < r := by rw [hr_def]; exact Nat.ceil_pos.mpr (by positivity)
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr (by omega)
   have hδ_pos : (0 : ℝ) < ε / (n : ℝ) := div_pos hε hn_pos
   have hu_lt_u' : u_t < u' := by change ε / 2 + (t : ℝ) * (ε / (n : ℝ)) <
@@ -631,7 +646,6 @@ lemma good_pair_exists [Nonempty V]
     rw [Finset.card_sdiff, Finset.inter_eq_left.mpr hsub, Finset.card_univ, hcard_t]
   -- Step B: m = n - t ≥ 3n/4 (since t < k = n/4)
   set m := n - t with hm_def
-  have hm_pos : 0 < m := by omega
   have hm_large : 4 * m ≥ 3 * n := by omega
   -- Step C: gap > 0
   set gap := barrierPotential u_t M_t - barrierPotential u' M_t with hgap_def
@@ -779,27 +793,7 @@ lemma good_pair_exists [Nonempty V]
     have h3 : 2 * (n : ℝ) / ε + (n : ℝ) / ε = 3 * (n : ℝ) / ε := by ring
     linarith [htrU_bound, htrU2_over_gap]
   -- Step Q: 3n/ε < m*r (number of pairs is large)
-  have h_mr_bound : 3 * (n : ℝ) / ε < (m : ℝ) * (r : ℝ) := by
-    have hm' : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr hm_pos
-    have hr' : (0 : ℝ) < (r : ℝ) := Nat.cast_pos.mpr hr_pos
-    have hm_ge : 3 * (n : ℝ) ≤ 4 * (m : ℝ) := by exact_mod_cast hm_large
-    have h_εr : (16 : ℝ) ≤ ε * (r : ℝ) := by
-      rw [hr_def]
-      calc (16 : ℝ) = ε * (16 / ε) := by field_simp
-        _ ≤ ε * ↑(Nat.ceil (16 / ε)) := by
-            gcongr; exact_mod_cast Nat.le_ceil (16 / ε)
-    -- Multiply both sides by ε: need 3n < m*r*ε
-    rw [div_lt_iff₀ hε]
-    have hn_pos_nat : 4 ≤ n := hn
-    have hn_real : (4 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn_pos_nat
-    calc 3 * (n : ℝ) = 3 * (n : ℝ) * 1 := by ring
-      _ < 3 * (n : ℝ) * (ε * (r : ℝ) / 4) := by
-          gcongr
-          linarith
-      _ = (3 * (n : ℝ) / 4) * (ε * (r : ℝ)) := by ring
-      _ ≤ (m : ℝ) * (ε * (r : ℝ)) :=
-          mul_le_mul_of_nonneg_right (by linarith) (by linarith)
-      _ = (m : ℝ) * (r : ℝ) * ε := by ring
+  have h_mr_bound := good_pair_count_bound n m r ε hε hn hm_large hr_def
   -- Contradiction: m*r ≤ ∑ cost ≤ tr(U) + tr(U²)/gap ≤ 3n/ε < m*r
   linarith
 
