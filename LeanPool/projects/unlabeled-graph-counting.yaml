@@ -1,0 +1,83 @@
+slug: unlabeled-graph-counting
+title: Counting unlabeled graphs below the partition barrier
+summary: >-
+  A formal modular dynamic program for counting unlabeled simple graphs on n vertices
+  (OEIS A000088). It derives the Redfield–Pólya sum from Mathlib's SimpleGraph
+  isomorphism classes, rewrites the edge-orbit exponent in terms of divisor counts,
+  and groups cycle lengths by rough part so that only the divisor counts up to A
+  couple the groups. The development proves the modular outputs and uniqueness of
+  reconstruction of n! times the count from the residues at the constructed primes
+  in (n, 2n³+3]. It proves Rankin's smooth-number bound and bounds the defined
+  logarithmic-cost RAM charge and storage formulas by exp(O(√n / log n)).
+  The storage model assumes streamed enumeration. This graph formalization is
+  independent of the pool's general Pólya theorem.
+branch: combinatorics
+entry_module: LeanPool.GraphCounting
+authors:
+  - danil179
+source:
+  title: "Counting Unlabeled Graphs in 2^{o(√n)} Time via Spectral GCD Diagonalization and Rough-Part Decoupling"
+  url: https://danil179.github.io/GraphCounting/
+  paper_url: https://github.com/danil179/GraphCounting/raw/5ea1c401356856b13e14e1dbeb9d4240126af375/paper/unlabeled_graphs_2_o_sqrt_n.pdf
+  github_repo: danil179/GraphCounting
+  commit: 5ea1c401356856b13e14e1dbeb9d4240126af375
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_note: >-
+  Gemini generated the algorithm and initial paper drafts. Claude (Anthropic)
+  performed the Lean formalization, verification, and later paper revisions at
+  danil179's direction. The paper has no human author.
+main_declarations:
+  - GraphProof.numGraphs_fin_eq_sum_partitions
+  - GraphProof.AlgParams.crt_correct_of_crtPrimes
+  - GraphProof.totalBitCost_r2
+  - GraphProof.spaceBits_r2
+  - GraphProof.psi_polylog_upper
+main_results:
+  - declaration: GraphProof.numGraphs_fin_eq_sum_partitions
+    informal: >-
+      The number of isomorphism classes of simple graphs on n vertices equals the
+      sum over partitions λ of n of 2^{c(λ)} / z_λ, where c(λ) is the number of
+      orbits of a permutation of cycle type λ on vertex pairs and z_λ is the
+      centralizer order.
+    source_ref: Equation (1) and Section 7 of the paper.
+  - declaration: GraphProof.AlgParams.crt_correct_of_crtPrimes
+    informal: >-
+      For every admissible parameter choice, a natural number below the product of
+      the primes in (n, 2n³+3] that agrees modulo each of those primes with the
+      output of the modular dynamic program equals n! times the number of
+      unlabeled graphs on n vertices.
+    source_ref: >-
+      The CRT uniqueness argument in Theorem 4.3 and the prime-product bound in
+      Lemma 4.2 of the paper. Equation (8) assumes Y ≥ 2. The Lean theorem also
+      covers Y = 1, where the parameter inequalities force U = A.
+  - declaration: GraphProof.totalBitCost_r2
+    informal: >-
+      With A = ⌊⌊√n⌋ / ℓ²⌋, Y = ℓ⁴, U = A·Y and ℓ = ⌊log₂ n⌋, for all sufficiently
+      large n the defined logarithmic-cost RAM charge formula satisfies
+      log(cost) ≤ 25 √n / log n.
+    source_ref: Theorem 1.1 and Proposition 5.2 of the paper.
+  - declaration: GraphProof.spaceBits_r2
+    informal: >-
+      With the same parameters, for all sufficiently large n the storage formula
+      for the model with streamed enumeration satisfies log(bits) ≤ 3 √n / log n.
+    source_ref: Theorem 1.1 and Proposition 5.2 of the paper.
+  - declaration: GraphProof.psi_polylog_upper
+    informal: >-
+      For fixed a > 1 and ε > 0, for all sufficiently large natural numbers x and
+      every natural number y ≤ (log x)^a, the number of y-smooth integers up to x
+      is at most x^{1 − 1/a + ε}.
+    source_ref: >-
+      Natural-number formulation of Lemma 5.3 of the paper (Rankin's method),
+      extended to y = 0. The paper assumes y ≥ 1.
+tags:
+  - graph-enumeration
+  - polya-enumeration
+  - algorithm-complexity
+  - smooth-numbers
+msc:
+  - 05C30
+  - 05A15
+  - 68W40
+  - 11N25
