@@ -39,6 +39,7 @@ def block : CertificateBlock := ⟨3, #[
   ⟨2, 937, 31, 9⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/
@@ -105,6 +106,7 @@ def block : CertificateBlock := ⟨3, #[
   ⟨2, 614, 27, 9⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/
@@ -173,6 +175,7 @@ def block : CertificateBlock := ⟨3, #[
   ⟨2, 170, 31, 7⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/
@@ -241,6 +244,7 @@ def block : CertificateBlock := ⟨3, #[
   ⟨2, 226, 15, 5⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/
@@ -309,6 +313,7 @@ def block : CertificateBlock := ⟨3, #[
   ⟨2, 238, 31, 7⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/
@@ -377,6 +382,7 @@ def block : CertificateBlock := ⟨3, #[
   ⟨2, 482, 31, 7⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/
@@ -445,6 +451,7 @@ def block : CertificateBlock := ⟨3, #[
   ⟨2, 614, 31, 2⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/
@@ -513,6 +520,7 @@ def block : CertificateBlock := ⟨3, #[
   ⟨2, 682, 31, 9⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/
@@ -581,6 +589,7 @@ def block : CertificateBlock := ⟨3, #[
   ⟨2, 746, 31, 7⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/
@@ -631,6 +640,7 @@ def block : CertificateBlock := ⟨3, #[
   ⟨2, 930, 31, 9⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/
@@ -697,6 +707,7 @@ def block : CertificateBlock := ⟨3, #[
   ⟨2, 628, 27, 9⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/
@@ -765,6 +776,7 @@ def block : CertificateBlock := ⟨3, #[
   ⟨2, 156, 31, 7⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/

@@ -16,6 +16,7 @@ namespace EN.Certificate.WitnessPack326337
 structure Entry (α : Type) where
   /-- The Boolean condition that must hold to construct the stored value. -/
   test : Bool
+  /-- Construct the value after verifying its stored Boolean condition. -/
   finish : test = true → α
 
 /-- Store a Boolean condition together with the construction justified by its truth. -/

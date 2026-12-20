@@ -44,6 +44,7 @@ private def key (s : String) : Option Expr := do
 
 private def permType := mkConst `EN.Certificate.ReplayPermutation
 
+/-- Elaborate a gluing row of verified keys paired with empty witnesses. -/
 elab "replayRowKeys% " s:str : term => do
   let t := mkConst `EN.Certificate.PatternKey
   let u := product (mkConst `Nat) permType
@@ -86,9 +87,11 @@ private def witnesses (s : String) (u : Expr) (decode : List String → Option E
       ys := cons p (pair t u (← key v) (← decode rest)) ys
     return ys
 
+/-- Elaborate the checked mask moves used in a gluing row. -/
 elab "replayRowMoves% " s:str : term =>
   witnesses s.getString (mkConst `EN.Certificate.CheckedMaskMove) move
 
+/-- Elaborate the explicit permutations used in a gluing row. -/
 elab "replayRowPerms% " s:str : term =>
   witnesses s.getString permType perm
 

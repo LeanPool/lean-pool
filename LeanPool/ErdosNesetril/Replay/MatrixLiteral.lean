@@ -12,6 +12,7 @@ public meta import Lean
 /- Exact integer data only. All matrix proofs are checked as before. -/
 open Lean Elab
 public meta section
+/-- Elaborate a space-separated row of exact integer matrix entries. -/
 elab "integerRow% " s:str : term => do
   let mut xs := mkApp (mkConst `List.nil [.zero]) (mkConst `Int)
   for token in (s.getString.splitOn " ").reverse do

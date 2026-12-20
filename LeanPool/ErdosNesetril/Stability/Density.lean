@@ -133,7 +133,7 @@ def weightAt {V : Type u} {R : Type v} [Zero R] (H : SimpleGraph V) [DecidableRe
 At a parent with k leaves the product contains k copies of its degree deficit.
 The field parameter permits exact evaluation on rational weights and
 specialization to real weights in Proposition 3.6. -/
-def tK {V : Type u} [Fintype V] [DecidableEq V] {R : Type v} [Field R]
+def tK {V : Type u} [Fintype V] {R : Type v} [Field R]
     (K : Pattern) (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → R) (D : ℕ) : R :=
   let T := K.data
   let num := ∑ π : K.Active → V,
@@ -223,8 +223,6 @@ theorem W₂_pos (hw : w ≠ 0) : 0 < W₂ H w := by
   obtain ⟨e, he⟩ := hex
   exact (sq_pos_of_ne_zero he).trans_le
     (Finset.single_le_sum (fun e _ => sq_nonneg (w e)) (Finset.mem_univ e))
-
-variable [DecidableEq V]
 
 /-- Section 6. Every summand in (1) is nonnegative for the hosts used in stability. -/
 theorem tK_nonneg (K : Pattern) (hD : H.maxDegree ≤ D) (hw : ∀ e, 0 ≤ w e) :

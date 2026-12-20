@@ -30,6 +30,7 @@ def block : CertificateBlock := ⟨2, #[
   ⟨2, 39, 13, 5⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/

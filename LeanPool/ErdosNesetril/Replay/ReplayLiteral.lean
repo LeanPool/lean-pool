@@ -98,9 +98,16 @@ private def rows (s : String) (pattern : Bool) (compact : Bool := false) : Term.
     l := mkApp3 (mkConst `List.cons [.zero]) pair x l
   return l
 
+/-- Elaborate rational rows with explicit pattern keys. -/
 elab "patternRows% " s:str : term => rows s.getString true
+
+/-- Elaborate rational rows with natural-number indices. -/
 elab "indexRows% " s:str : term => rows s.getString false
+
+/-- Elaborate compact rational rows with explicit pattern keys. -/
 elab "packedPatterns% " s:str : term => rows s.getString true true
+
+/-- Elaborate compact rational rows with natural-number indices. -/
 elab "packedIndices% " s:str : term => rows s.getString false true
 end
 end ReplayLiteral
@@ -119,6 +126,7 @@ private def keyList (xs : List String) : Option Expr := do
     l := mkApp3 (mkConst `List.cons [.zero]) ty p l
   return l
 
+/-- Elaborate rows of pattern keys from verified shared-key references. -/
 elab "keyRows% " s:str : term => do
   let ty := mkApp (mkConst `List [.zero]) (mkConst `EN.Certificate.PatternKey)
   let mut l := mkApp (mkConst `List.nil [.zero]) ty

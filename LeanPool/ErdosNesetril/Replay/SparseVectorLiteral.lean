@@ -15,6 +15,7 @@ open Lean Elab
 namespace ENReplay.SparseVectorLiteral
 public meta section
 
+/-- Elaborate the pairs of indices and values for the nonzero entries of an integer vector. -/
 elab "sparseVector% " s:str : term => do
   let nat := mkConst `Nat
   let int := mkConst `Int

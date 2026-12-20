@@ -472,6 +472,7 @@ def block : CertificateBlock := ⟨5, #[
   ⟨1, 32767, 63, 14⟩
 ], #[]⟩
 
+/-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
 
 /-- The rooted type shared by the flags in this block. -/

@@ -27,11 +27,11 @@ private def proveClosedReflexivity (checkBeforeAdding : Bool) : TacticM Unit :=
     replaceMainGoal []
 
 /-- For closed, monomorphic equalities, let the kernel check a reflexivity proof. -/
-elab "checked_rfl" : tactic => proveClosedReflexivity false
+elab (name := checkedRflSyntax) "checked_rfl" : tactic => proveClosedReflexivity false
 
 /-- Try kernel reflexivity on a closed equality. For other decidable goals,
 fall back to kernel decision. -/
-elab "checked_eq" : tactic => do
+elab (name := checkedEqSyntax) "checked_eq" : tactic => do
   let before ← saveState
   try
     proveClosedReflexivity true

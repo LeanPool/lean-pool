@@ -59,7 +59,10 @@ private def witnesses (s : String) : Term.TermElabM Expr := do
     l := mkApp3 (mkConst `List.cons [.zero]) pair x l
   return l
 
+/-- Elaborate a degree-transfer row as pairs of pattern keys and integer coefficients. -/
 elab "degreeTerms% " s:str : term => terms s.getString
+
+/-- Elaborate the checked relabeling witnesses for a degree-transfer row. -/
 elab "degreeWitnesses% " s:str : term => witnesses s.getString
 end
 end DegreeLiteral

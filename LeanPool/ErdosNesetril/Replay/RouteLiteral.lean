@@ -33,10 +33,12 @@ private def build (n : Nat) (digits : Array Expr) (s : String) : Term.TermElabM 
     rs := mkApp3 (mkConst `List.cons [.zero]) route item rs
   return mkApp2 (mkConst `Array.mk [.zero]) route rs
 
+/-- Elaborate flag-action routes with one available move. -/
 elab "singleRoutes% " s:str : term => do
   let zero ← Term.elabTerm (← `((0 : Fin 1))) none
   build 1 #[zero] s.getString
 
+/-- Elaborate flag-action routes with two available moves. -/
 elab "doubleRoutes% " s:str : term => do
   let zero ← Term.elabTerm (← `((0 : Fin 2))) none
   let one ← Term.elabTerm (← `((1 : Fin 2))) none
