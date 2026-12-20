@@ -6,7 +6,9 @@ Authors: Alpha Squared Labs, Codex
 -- Modified for Lean Pool.
 module
 
-public import LeanPool.AtiyahSinger.Analysis.AssociatedSphereKernelPairedCore
+public import LeanPool.AtiyahSinger.Analysis.AssociatedSphereKernelHorizontalTargetEstimates
+
+import all LeanPool.AtiyahSinger.Analysis.AssociatedSphereKernelHorizontalTargetEstimates
 
 /-!
 # Horizontal paired limits on the target summand
@@ -15,7 +17,6 @@ The selected horizontal cutoff families satisfy both Sobolev error bounds and
 converge with their literal metric adjoints on the prescribed native models.
 -/
 @[expose] public noncomputable section
-
 
 namespace AtiyahSinger
 
@@ -40,7 +41,6 @@ variable {n r : ℕ} {P B : Type*}
   {μ : Measure B} [IsSmoothPositiveMeasure (n := n) μ]
 
 local notation "G" => Matrix.orthogonalGroup (Fin r) ℝ
-local notation "IG" => 𝓘(ℝ, OrthogonalGroupModel r)
 local notation "En" => EuclideanSpace ℝ (Fin n)
 local notation "Er" => EuclideanSpace ℝ (Fin r)
 local notation "Enr" => EuclideanSpace ℝ (Fin (n + r))
@@ -67,18 +67,9 @@ local notation "F'" => s.fiberTarget
 local notation "σ" => s.fiberAction
 local notation "σ'" => s.fiberTargetAction
 local notation "ν" => s.fiberMeasure
-local notation "hσ" => s.fiberAction_smooth
-local notation "hσ'" => s.fiberTargetAction_smooth
 
 /-! ## Canonical models for the native corner data -/
 
-
-local notation "A" =>
-  nativeSmoothComplexBundleAtlas (n := r) (r := s.fiberSource.rank) s.fiberSource.Fiber
-local notation "A'" =>
-  nativeSmoothComplexBundleAtlas (n := r) (r := s.fiberTarget.rank) s.fiberTarget.Fiber
-local notation "hA" => s.fiberAction.isSmoothAtlas_native IG hσ
-local notation "hA'" => s.fiberTargetAction.isSmoothAtlas_native IG hσ'
 local notation "D" => AssociatedEquivariantFiber S.toIsPrincipalBundle σ
 local notation "D'" => AssociatedEquivariantFiber S.toIsPrincipalBundle σ'
 local notation "T" => fun z : Z ↦ s.baseSource.Fiber (πS z) ⊗[ℂ] D z
@@ -96,64 +87,20 @@ local macro "η" : term => do
     associatedProductMeasure ($principal).toIsPrincipalBundle $measure
       ($seed).fiberMeasure ($seed).fiberMeasure_invariant)
 
-local notation "A₀₀" =>
-  associatedSphereTensorBundleAtlas (a := s.baseSource.rank) S s.baseSource.Fiber A σ hA
-local notation "A₁₀" =>
-  associatedSphereTensorBundleAtlas (a := s.baseTarget.rank) S s.baseTarget.Fiber A σ hA
-local notation "A₀₁" =>
-  associatedSphereTensorBundleAtlas (a := s.baseSource.rank) S s.baseSource.Fiber A' σ' hA'
-local notation "A₁₁" =>
-  associatedSphereTensorBundleAtlas (a := s.baseTarget.rank) S s.baseTarget.Fiber A' σ' hA'
-local notation "H₀" => s.localization.horizontalLift S s.baseSource.Fiber A σ s.baseTarget.Fiber hA
-local notation "H₁" =>
-  s.localization.horizontalLift S s.baseSource.Fiber A' σ' s.baseTarget.Fiber hA'
-
 variable (g : AssociatedSphereGreenSelection s)
 
-local notation "Eps" => {ε : ℝ // 0 < ε ∧ ε ≤ 1}
-
 local notation "N₀₀" => g.native₀₀
-local notation "k₀₀" => g.nativeMetric₀₀
-local notation "S₀₀" => g.sectionEquiv₀₀
 
 local notation "N₁₀" => g.native₁₀
-local notation "k₁₀" => g.nativeMetric₁₀
-local notation "S₁₀" => g.sectionEquiv₁₀
 
 local notation "N₀₁" => g.native₀₁
-local notation "k₀₁" => g.nativeMetric₀₁
-local notation "S₀₁" => g.sectionEquiv₀₁
 
 local notation "N₁₁" => g.native₁₁
-local notation "k₁₁" => g.nativeMetric₁₁
-local notation "S₁₁" => g.sectionEquiv₁₁
-
-local notation "Li" => g.presentation₀₀
-local notation "Lo" => g.presentation₁₀
-local notation "Li₁" => g.presentation₀₁
-local notation "Lo₁" => g.presentation₁₁
-local notation "V₀" => g.vertical₀
-local notation "V₁" => g.vertical₁
 
 variable (sums : AssociatedSphereNativeSums s g)
 
-local notation "H₀a" => g.horizontalAdjoint₀
-local notation "hH₀" => g.horizontal₀_adjoint
-local notation "hV₀" => g.vertical₀_adjoint
-local notation "V₀a" => g.verticalAdjoint₀
-local notation "H₁a" => g.horizontalAdjoint₁
-local notation "hH₁" => g.horizontal₁_adjoint
-local notation "hV₁" => g.vertical₁_adjoint
-local notation "V₁a" => g.verticalAdjoint₁
 /- The selected data are shared with the cutoff and equality files. -/
-local notation "nativeU₀" => associatedSphereHorizontalFamily₀ s g
 local notation "nativeU₁" => associatedSphereHorizontalFamily₁ s g
-local notation "RH₀" => associatedSphereHorizontalRealization₀ s g
-local notation "RH₁" => associatedSphereHorizontalRealization₁ s g
-local notation "nativeV₀" => associatedSphereVerticalFamily₀ s g
-local notation "nativeV₁" => associatedSphereVerticalFamily₁ s g
-local notation "WR₀" => associatedSphereVerticalResidualRealization₀ s g
-local notation "WR₁" => associatedSphereVerticalResidualRealization₁ s g
 local notation "Nplus" => sums.nativePlus
 local notation "Nminus" => sums.nativeMinus
 
@@ -184,254 +131,38 @@ local macro "sphereContext%[" t:term "]" : term => do
        ($seed).fiberMeasure_invariant
    $t)
 
-/-- The original smooth positive sphere measure. -/
-local instance kernelPairedLimitsSphereMeasureSmoothHorizontalTarget : IsSmoothPositiveMeasure (n :=
-  r) ν := s.fiberMeasure_smooth
-
-/-- Finiteness of the original sphere measure. -/
-local instance kernelPairedLimitsSphereMeasureFiniteHorizontalTarget : IsFiniteMeasure ν :=
-  isFiniteMeasure_of_smoothPositiveMeasure (n := r) ν
-
-/-- The canonical model topology on the base source bundle. -/
-local instance associatedSphereKernelPairedLimitsBaseSourceTopologyHorizontalTarget :
-    TopologicalSpace (TotalSpace Unit (E).Fiber) :=
-  modelTopology (EuclideanSpace ℂ (Fin (E).rank)) (E).Fiber
-
-/-- The canonical model topology on the base target bundle. -/
-local instance associatedSphereKernelPairedLimitsBaseTargetTopologyHorizontalTarget :
-    TopologicalSpace (TotalSpace Unit (E').Fiber) :=
-  modelTopology (EuclideanSpace ℂ (Fin (E').rank)) (E').Fiber
-
-/-- The canonical model topology on the sphere source bundle. -/
-local instance associatedSphereKernelPairedLimitsSphereSourceTopologyHorizontalTarget :
-    TopologicalSpace (TotalSpace Unit (F).Fiber) :=
-  modelTopology (EuclideanSpace ℂ (Fin (F).rank)) (F).Fiber
-
-/-- The canonical model topology on the sphere target bundle. -/
-local instance associatedSphereKernelPairedLimitsSphereTargetTopologyHorizontalTarget :
-    TopologicalSpace (TotalSpace Unit (F').Fiber) :=
-  modelTopology (EuclideanSpace ℂ (Fin (F').rank)) (F').Fiber
-
-/-- Finite rank of the source bundle over the base. -/
-local instance kernelPairedLimitsBaseSourceFiniteRankHorizontalTarget : IsFiniteRank (E).Fiber :=
-  isFiniteRank_model (EuclideanSpace ℂ (Fin (E).rank)) (E).Fiber
-
-/-- Finite rank of the target bundle over the base. -/
-local instance kernelPairedLimitsBaseTargetFiniteRankHorizontalTarget : IsFiniteRank (E').Fiber :=
-  isFiniteRank_model (EuclideanSpace ℂ (Fin (E').rank)) (E').Fiber
-
-/-- Finite rank of the source bundle over the sphere. -/
-local instance kernelPairedLimitsSphereSourceFiniteRankHorizontalTarget : IsFiniteRank (F).Fiber :=
-  isFiniteRank_model (EuclideanSpace ℂ (Fin (F).rank)) (F).Fiber
-
-/-- Finite rank of the target bundle over the sphere. -/
-local instance kernelPairedLimitsSphereTargetFiniteRankHorizontalTarget : IsFiniteRank (F').Fiber :=
-  isFiniteRank_model (EuclideanSpace ℂ (Fin (F').rank)) (F').Fiber
-
-/-- Finite-dimensional source fibers over the base. -/
-local instance kernelPairedLimitsBaseSourceFiniteDimensionalHorizontalTarget
-    (x : B) : FiniteDimensional ℂ ((E).Fiber x) :=
-  VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin (E).rank)) (E).Fiber x
-
-/-- Finite-dimensional target fibers over the base. -/
-local instance kernelPairedLimitsBaseTargetFiniteDimensionalHorizontalTarget
-    (x : B) : FiniteDimensional ℂ ((E').Fiber x) :=
-  VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin (E').rank)) (E').Fiber x
-
-/-- Finite-dimensional source fibers over the sphere. -/
-local instance kernelPairedLimitsSphereSourceFiniteDimensionalHorizontalTarget
-    (x : Y) : FiniteDimensional ℂ ((F).Fiber x) :=
-  VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin (F).rank)) (F).Fiber x
-
-/-- Finite-dimensional target fibers over the sphere. -/
-local instance kernelPairedLimitsSphereTargetFiniteDimensionalHorizontalTarget
-    (x : Y) : FiniteDimensional ℂ ((F').Fiber x) :=
-  VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin (F').rank)) (F').Fiber x
-
-/-- The tensor topology on the base source and sphere source corner. -/
-local instance associatedSphereKernelPairedLimitsSourceSourceCornerTopologyHorizontalTarget :
-    TopologicalSpace (TotalSpace Unit T) :=
-  pullbackTensorTotalTopology πS (E).Fiber D
-
-/-- The tensor topology on the base target and sphere source corner. -/
-local instance associatedSphereKernelPairedLimitsTargetSourceCornerTopologyHorizontalTarget :
-    TopologicalSpace (TotalSpace Unit U) :=
-  pullbackTensorTotalTopology πS (E').Fiber D
-
-/-- The tensor topology on the base source and sphere target corner. -/
-local instance associatedSphereKernelPairedLimitsSourceTargetCornerTopologyHorizontalTarget :
-    TopologicalSpace (TotalSpace Unit T') :=
-  pullbackTensorTotalTopology πS (E).Fiber D'
-
-/-- The tensor topology on the base target and sphere target corner. -/
-local instance associatedSphereKernelPairedLimitsTargetTargetCornerTopologyHorizontalTarget :
-    TopologicalSpace (TotalSpace Unit U') :=
-  pullbackTensorTotalTopology πS (E').Fiber D'
-
-/-- The canonical model topology on the native source-source corner. -/
-local instance associatedSphereKernelPairedLimitsNativeSourceSourceTopologyHorizontalTarget :
-    sphereContext%[TopologicalSpace (TotalSpace Unit (N₀₀).Fiber)] :=
-  sphereContext%[modelTopology (EuclideanSpace ℂ (Fin (N₀₀).rank)) (N₀₀).Fiber]
-
-/-- The canonical model topology on the native target-source corner. -/
-local instance associatedSphereKernelPairedLimitsNativeTargetSourceTopologyHorizontalTarget :
-    sphereContext%[TopologicalSpace (TotalSpace Unit (N₁₀).Fiber)] :=
-  sphereContext%[modelTopology (EuclideanSpace ℂ (Fin (N₁₀).rank)) (N₁₀).Fiber]
-
-/-- The canonical model topology on the native source-target corner. -/
-local instance associatedSphereKernelPairedLimitsNativeSourceTargetTopologyHorizontalTarget :
-    sphereContext%[TopologicalSpace (TotalSpace Unit (N₀₁).Fiber)] :=
-  sphereContext%[modelTopology (EuclideanSpace ℂ (Fin (N₀₁).rank)) (N₀₁).Fiber]
-
-/-- The canonical model topology on the native target-target corner. -/
-local instance associatedSphereKernelPairedLimitsNativeTargetTargetTopologyHorizontalTarget :
-    sphereContext%[TopologicalSpace (TotalSpace Unit (N₁₁).Fiber)] :=
-  sphereContext%[modelTopology (EuclideanSpace ℂ (Fin (N₁₁).rank)) (N₁₁).Fiber]
-
-/-- Finite-dimensional pulled-back base source fibers. -/
-local instance kernelPairedLimitsPulledBackBaseSourceFiniteDimensionalHorizontalTarget
-    (z : Z) : FiniteDimensional ℂ ((E).Fiber (πS z)) :=
-  VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin (E).rank)) (E).Fiber (πS z)
-
-/-- Finite-dimensional pulled-back base target fibers. -/
-local instance kernelPairedLimitsPulledBackBaseTargetFiniteDimensionalHorizontalTarget
-    (z : Z) : FiniteDimensional ℂ ((E').Fiber (πS z)) :=
-  VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin (E').rank)) (E').Fiber (πS z)
-
-/-- Finite rank of the associated source bundle. -/
-local instance kernelPairedLimitsAssociatedSourceFiniteRankHorizontalTarget : IsFiniteRank D :=
-  isFiniteRank_associatedEquivariant S.toIsPrincipalBundle σ
-
-/-- Finite rank of the associated target bundle. -/
-local instance kernelPairedLimitsAssociatedTargetFiniteRankHorizontalTarget : IsFiniteRank D' :=
-  isFiniteRank_associatedEquivariant S.toIsPrincipalBundle σ'
-
-/-- Finite-dimensional associated source fibers. -/
-local instance kernelPairedLimitsAssociatedSourceFiniteDimensionalHorizontalTarget
-    (z : Z) : FiniteDimensional ℂ (D z) := finite_fiber («E» := D) z
-
-/-- Finite-dimensional associated target fibers. -/
-local instance kernelPairedLimitsAssociatedTargetFiniteDimensionalHorizontalTarget
-    (z : Z) : FiniteDimensional ℂ (D' z) := finite_fiber («E» := D') z
-
-/-- The canonical model topology on the native even bundle. -/
-local instance associatedSphereKernelPairedLimitsNativeEvenTopologyHorizontalTarget :
-    sphereContext%[TopologicalSpace (TotalSpace Unit (Nplus).Fiber)] :=
-  sphereContext%[modelTopology (EuclideanSpace ℂ (Fin (Nplus).rank)) (Nplus).Fiber]
-
-/-- The canonical model topology on the native odd bundle. -/
-local instance associatedSphereKernelPairedLimitsNativeOddTopologyHorizontalTarget :
-    sphereContext%[TopologicalSpace (TotalSpace Unit (Nminus).Fiber)] :=
-  sphereContext%[modelTopology (EuclideanSpace ℂ (Fin (Nminus).rank)) (Nminus).Fiber]
-
-private theorem associatedSphereKernelHorizontalNativeAdjoint₁ : sphereContext%[
-    ∀ (u : (A₀₁).smoothSections) (v : (A₁₁).smoothSections),
-      (k₁₁).sectionPairing η (S₁₁ (H₁ u)) (S₁₁ v) =
-        (k₀₁).sectionPairing η (S₀₁ u) (S₀₁ (H₁a v))] :=
-  sphereContext%[by
-    intro u v
-    have forward := associatedSphereKernelNativePairing₁₁ s g (H₁ u) v
-    have adjoint := hH₁ u v
-    have reverse := associatedSphereKernelNativePairing₀₁ s g u (H₁a v)
-    exact forward.trans (adjoint.trans reverse.symm)]
-
-private def associatedSphereKernelHorizontalPositiveBound₁ : ℝ :=
-  (associatedSphereHorizontalSelection₁ s g).val.2.1
-
-private def associatedSphereKernelHorizontalNegativeBound₁ : ℝ :=
-  (associatedSphereHorizontalSelection₁ s g).val.2.2.1
-
-private theorem associatedSphereKernelHorizontalPositiveBoundNonneg₁ :
-    0 ≤ associatedSphereKernelHorizontalPositiveBound₁ s g :=
-  (associatedSphereHorizontalSelection₁ s g).property.2.1
-
-private theorem associatedSphereKernelHorizontalNegativeBoundNonneg₁ :
-    0 ≤ associatedSphereKernelHorizontalNegativeBound₁ s g :=
-  (associatedSphereHorizontalSelection₁ s g).property.2.2.1
-
-private def associatedSphereKernelHorizontalAtlasFamily₁ (ε : Eps) : sphereContext%[
-    (A₀₁).smoothSections →ₗ[ℂ] (A₁₁).smoothSections] :=
-  sphereContext%[(S₁₁).symm.toLinearMap.comp ((nativeU₁ ε).toLinearMap.comp (S₀₁).toLinearMap)]
-
-private theorem associatedSphereKernelHorizontalAtlasFamilyApply₁ : sphereContext%[
-    ∀ (ε : Eps) (w : (A₀₁).smoothSections),
-      associatedSphereKernelHorizontalAtlasFamily₁ s g ε w =
-        (S₁₁).symm ((nativeU₁ ε).toLinearMap (S₀₁ w))] :=
-  sphereContext%[fun _ _ ↦ rfl]
-
-private theorem associatedSphereKernelHorizontalAtlasFamilySmooth₁ : sphereContext%[
-    ∀ (ε : Eps) (w : (A₀₁).smoothSections),
-      (nativeU₁ ε).toLinearMap (S₀₁ w) =
-        S₁₁ (associatedSphereKernelHorizontalAtlasFamily₁ s g ε w)] :=
-  sphereContext%[by
-    intro ε w
-    exact ((S₁₁).apply_symm_apply _).symm]
-
-private theorem associatedSphereKernelHorizontalResidualSmooth₁ : sphereContext%[
-    ∀ w : (A₀₁).smoothSections,
-      (associatedSphereKernelHorizontalBoundedResidual₁ s g) ((k₀₁).smoothToL2 η (S₀₁ w)) =
-        (k₁₁).smoothToL2 η (S₁₁ ((associatedSphereKernelHorizontalSmoothResidual₁ s) w))] :=
-  sphereContext%[by
-    intro w
-    simp only [associatedSphereKernelHorizontalSmoothResidual₁,
-      associatedSphereKernelHorizontalBoundedResidual₁,
-      _root_.zero_apply, LinearMap.zero_apply,
-      LinearEquiv.map_zero, LinearMap.map_zero]]
-
-private theorem associatedSphereKernelHorizontalRealizationSmooth₁ : sphereContext%[
-    ∀ w : (A₀₁).smoothSections,
-      RH₁ ((Li₁).smoothToSobolev 1 w) = (Lo₁).smoothToSobolev 0 (H₁ w)] :=
-  sphereContext%[fun w ↦ (associatedSphereHorizontalSelection₁ s g).property.1 w]
-
-private theorem associatedSphereKernelHorizontalErrorValue₁ : sphereContext%[
-    ∀ (ε : Eps) (w : (A₀₁).smoothSections),
-      associatedSphereKernelHorizontalAtlasFamily₁ s g ε w - H₁ w +
-        associatedSphereKernelHorizontalSmoothResidual₁ s w =
-        (S₁₁).symm ((nativeU₁ ε).toLinearMap (S₀₁ w)) - H₁ w] :=
-  sphereContext%[by
-    intro ε w
-    have value := associatedSphereKernelHorizontalAtlasFamilyApply₁ s g ε w
-    have difference := congrArg (· - H₁ w) value
-    have residual : associatedSphereKernelHorizontalSmoothResidual₁ s w = 0 := rfl
-    exact (congrArg₂ (· + ·) difference residual).trans (add_zero _)]
-
-private theorem associatedSphereKernelHorizontalRawPositiveEstimate₁ : sphereContext%[
-    ∀ (ε : Eps) (w : (A₀₁).smoothSections),
-      ‖(Lo₁).smoothToSobolev 0
-        ((S₁₁).symm ((nativeU₁ ε).toLinearMap (S₀₁ w)) - H₁ w)‖ ≤
-        associatedSphereKernelHorizontalPositiveBound₁ s g * ε.val * ‖(Li₁).smoothToSobolev 1 w‖] :=
-  sphereContext%[fun ε w ↦ (associatedSphereHorizontalSelection₁ s g).property.2.2.2.2.2.1 ε w]
-
-private theorem associatedSphereKernelHorizontalPositiveEstimate₁ : sphereContext%[
-    ∀ (ε : Eps) (w : (A₀₁).smoothSections),
-      ‖(Lo₁).smoothToSobolev 0
-        (associatedSphereKernelHorizontalAtlasFamily₁ s g ε w - H₁ w +
-          associatedSphereKernelHorizontalSmoothResidual₁ s w)‖ ≤
-        associatedSphereKernelHorizontalPositiveBound₁ s g * ε.val * ‖(Li₁).smoothToSobolev 1 w‖] :=
-  sphereContext%[by
-    intro ε w
-    have equal := congrArg (fun a : (A₁₁).smoothSections ↦ ‖(Lo₁).smoothToSobolev 0 a‖)
-      (associatedSphereKernelHorizontalErrorValue₁ s g ε w)
-    exact equal.trans_le (associatedSphereKernelHorizontalRawPositiveEstimate₁ s g ε w)]
-
-private theorem associatedSphereKernelHorizontalRawNegativeEstimate₁ : sphereContext%[
-    ∀ (ε : Eps) (w : (A₀₁).smoothSections),
-      ‖(Lo₁).smoothToSobolev (-1)
-        ((S₁₁).symm ((nativeU₁ ε).toLinearMap (S₀₁ w)) - H₁ w)‖ ≤
-        associatedSphereKernelHorizontalNegativeBound₁ s g * ε.val * ‖(Li₁).smoothToSobolev 0 w‖] :=
-  sphereContext%[fun ε w ↦ (associatedSphereHorizontalSelection₁ s g).property.2.2.2.2.2.2 ε w]
-
-private theorem associatedSphereKernelHorizontalNegativeEstimate₁ : sphereContext%[
-    ∀ (ε : Eps) (w : (A₀₁).smoothSections),
-      ‖(Lo₁).smoothToSobolev (-1)
-        (associatedSphereKernelHorizontalAtlasFamily₁ s g ε w - H₁ w +
-          associatedSphereKernelHorizontalSmoothResidual₁ s w)‖ ≤
-        associatedSphereKernelHorizontalNegativeBound₁ s g * ε.val * ‖(Li₁).smoothToSobolev 0 w‖] :=
-  sphereContext%[by
-    intro ε w
-    have equal := congrArg (fun a : (A₁₁).smoothSections ↦ ‖(Lo₁).smoothToSobolev (-1) a‖)
-      (associatedSphereKernelHorizontalErrorValue₁ s g ε w)
-    exact equal.trans_le (associatedSphereKernelHorizontalRawNegativeEstimate₁ s g ε w)]
+-- Use the same canonical instance declarations as the estimate module.
+attribute [local instance]
+  kernelPairedLimitsSphereMeasureSmoothHorizontalTarget
+  kernelPairedLimitsSphereMeasureFiniteHorizontalTarget
+  associatedSphereKernelPairedLimitsBaseSourceTopologyHorizontalTarget
+  associatedSphereKernelPairedLimitsBaseTargetTopologyHorizontalTarget
+  associatedSphereKernelPairedLimitsSphereSourceTopologyHorizontalTarget
+  associatedSphereKernelPairedLimitsSphereTargetTopologyHorizontalTarget
+  kernelPairedLimitsBaseSourceFiniteRankHorizontalTarget
+  kernelPairedLimitsBaseTargetFiniteRankHorizontalTarget
+  kernelPairedLimitsSphereSourceFiniteRankHorizontalTarget
+  kernelPairedLimitsSphereTargetFiniteRankHorizontalTarget
+  kernelPairedLimitsBaseSourceFiniteDimensionalHorizontalTarget
+  kernelPairedLimitsBaseTargetFiniteDimensionalHorizontalTarget
+  kernelPairedLimitsSphereSourceFiniteDimensionalHorizontalTarget
+  kernelPairedLimitsSphereTargetFiniteDimensionalHorizontalTarget
+  associatedSphereKernelPairedLimitsSourceSourceCornerTopologyHorizontalTarget
+  associatedSphereKernelPairedLimitsTargetSourceCornerTopologyHorizontalTarget
+  associatedSphereKernelPairedLimitsSourceTargetCornerTopologyHorizontalTarget
+  associatedSphereKernelPairedLimitsTargetTargetCornerTopologyHorizontalTarget
+  associatedSphereKernelPairedLimitsNativeSourceSourceTopologyHorizontalTarget
+  associatedSphereKernelPairedLimitsNativeTargetSourceTopologyHorizontalTarget
+  associatedSphereKernelPairedLimitsNativeSourceTargetTopologyHorizontalTarget
+  associatedSphereKernelPairedLimitsNativeTargetTargetTopologyHorizontalTarget
+  kernelPairedLimitsPulledBackBaseSourceFiniteDimensionalHorizontalTarget
+  kernelPairedLimitsPulledBackBaseTargetFiniteDimensionalHorizontalTarget
+  kernelPairedLimitsAssociatedSourceFiniteRankHorizontalTarget
+  kernelPairedLimitsAssociatedTargetFiniteRankHorizontalTarget
+  kernelPairedLimitsAssociatedSourceFiniteDimensionalHorizontalTarget
+  kernelPairedLimitsAssociatedTargetFiniteDimensionalHorizontalTarget
+  associatedSphereKernelPairedLimitsNativeEvenTopologyHorizontalTarget
+  associatedSphereKernelPairedLimitsNativeOddTopologyHorizontalTarget
 
 private def associatedSphereKernelHorizontalMapComparison₁
     (Θ₀₁ : AssociatedSphereKernelZero₀₁Type s g)
