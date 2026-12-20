@@ -22,11 +22,13 @@ summary: Formalizes results used in the Lean development of Euler's papers. For 
   and as many idempotents, where ω(N) counts the distinct prime factors. Supporting conic and
   prime-power square-root counts specialize results in Tau Ceti.
   It also proves Chebotarev's theorem that every square minor of the Fourier matrix of prime
-  order is nonzero, and applies it to Kostant's tori in apposition. Over an algebraically closed
-  field of characteristic zero, every Borel subgroup of GL_n through the diagonal torus is opposite
-  to every Borel subgroup through the centraliser of a weighted cyclic shift with nonzero weights,
-  for all weights, exactly when n is prime. The Borel subgroups are flag stabilisers, and two of
-  them are opposite exactly when their flags are in general position.
+  order is nonzero and applies it to a matrix model of Kostant's tori in apposition.
+  Over an algebraically closed field of characteristic zero, for n ≥ 2 the following holds
+  exactly when n is prime. For every weighted cyclic shift with nonzero weights, every coordinate
+  flag stabiliser in GL_n is opposite to every complete flag stabiliser containing the shift's
+  centraliser. These are subgroups of the group of field-valued points.
+  A complete flag and a translate of the standard flag have opposite stabilisers exactly
+  when their complementary steps intersect trivially.
 branch: number theory
 entry_module: LeanPool.NumberTheoryToolkit
 authors:
@@ -187,14 +189,16 @@ main_results:
   informal: Over an algebraically closed field of characteristic zero and for n ≥ 2, every
     complete flag of Kⁿ stable under a weighted cyclic shift with nonzero weights is in general
     position with every coordinate flag, for all weights, if and only if n is prime.
-  source_ref: Alderliefste, hexagon:2612.01515, Proposition 2.2.
+  source_ref: '[Every Borel pair through Kostant’s tori in apposition is opposite exactly in types A(p−1) for prime p, B2 and G2](https://hexagonmath.org/pdf/2612.01515v1), Proposition 2.2.'
 - declaration: Matrix.GeneralLinearGroup.areOppositeBorels_of_cyclicTorus_le_iff_prime
   informal: Over an algebraically closed field of characteristic zero and for n ≥ 2, every
-    Borel subgroup of GL_n through the diagonal torus is opposite to every Borel subgroup through
-    the centraliser of a weighted cyclic shift with nonzero weights, for all weights, if and only
-    if n is prime.
-  source_ref: Alderliefste, hexagon:2612.01515, Theorem A in type A, answering for type A the
-    question in Grothendieck's letter to Kostant of 22 October 1969.
+    coordinate flag stabiliser in GL_n is opposite to every complete flag stabiliser containing
+    the centraliser of a weighted cyclic shift with nonzero weights, for all weights, if and
+    only if n is prime.
+  source_ref: >-
+    The explicit matrix model for type A in
+    [hexagon:2612.01515v1](https://hexagonmath.org/pdf/2612.01515v1), Theorem A and Proposition 2.2.
+    The problem originates in Grothendieck's letter to Kostant of 22 October 1969.
 tags:
 - divisor-sums
 - legendre-symbol

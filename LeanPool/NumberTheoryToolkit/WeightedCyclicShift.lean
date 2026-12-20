@@ -29,13 +29,15 @@ them is opposite to the upper triangular Borel subgroup, the one that defines `E
 * `Matrix.GeneralLinearGroup.cyclicTorus_le_flagStabilizer_iff`: the stabiliser of a family of
   subspaces contains `T'` if and only if each subspace is `E`-stable. The vector `e₀` is cyclic
   for `E`, so a matrix commuting with `E` is a polynomial in `E`.
-* `Matrix.GeneralLinearGroup.isOppositeUpperBorel_of_cyclicTorus_le`: every Borel subgroup
-  through `T'` is opposite to the upper triangular Borel subgroup.
+* `Matrix.GeneralLinearGroup.isOppositeUpperBorel_of_cyclicTorus_le`: every complete flag
+  stabiliser containing `T'` is opposite to the upper triangular subgroup. This is the
+  matrix-model version of [Hua's fixed-Borel theorem][hua], Theorem 2.1 in type A.
 
 Adapted from GrothendieckArchivesProofs (Kostant's question as transmitted by Grothendieck, folder
 123; hexagon:2612.01515, AI-produced and checked by no person): the [stable
 flags][opposite] and the [Borel subgroups through the torus][borel], over `ℂ` there.
 
+[hua]: https://hexagonmath.org/pdf/2611.01016v2
 [opposite]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/4b3486bb4992dd7c799e2f1fa0aadcf2411817ae/Grothendieck/RepresentationTheory/Folder123KostantOpposite.lean
 [borel]: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/4b3486bb4992dd7c799e2f1fa0aadcf2411817ae/Grothendieck/RepresentationTheory/Folder123KostantBorel.lean
 -/

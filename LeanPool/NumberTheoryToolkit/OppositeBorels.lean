@@ -21,8 +21,9 @@ flags of `Kⁿ` (`flagStabilizer`, `IsCompleteFlag`): the upper triangular group
 the stabiliser of the standard flag `F_m = ⟨e₀, …, e_{m-1}⟩` (`standardFlag`, `mem_upperBorel_iff`)
 and `lowerBorel` that of the opposite flag `F⁻_k = ⟨e_{n-k}, …, e_{n-1}⟩` (`oppositeFlag`). Two
 subgroups are opposite Borel subgroups (`AreOppositeBorels`) if they are `g B g⁻¹` and `g B⁻ g⁻¹`
-for one `g`. This file proves that the stabilisers of two complete flags are opposite exactly when
-the flags are in general position.
+for one `g`. This file compares a complete flag with a translate of the standard flag, including
+every coordinate flag. Their stabilisers are opposite exactly when the flags are in general
+position.
 
 * `isOppositeUpperBorel_flagStabilizer_iff`: the stabiliser of a complete flag `V` is
   `b B⁻ b⁻¹` for an upper triangular `b` if and only if `V_k ∩ F_{n-k} = 0` for every `k`. The

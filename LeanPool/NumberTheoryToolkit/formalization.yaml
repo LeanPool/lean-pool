@@ -27,11 +27,13 @@ project:
     prime-power square-root counts specialize results in Tau Ceti.
     It also proves Chebotarev's theorem that every square minor of the Fourier matrix of
     prime order is nonzero. The proof uses Frenkel's reduction and descent in ℤ[X]/(Φ_p)
-    and the upstream formalization's Vandermonde argument over 𝔽_p. As an application, over an
-    algebraically closed field of characteristic zero, every Borel subgroup of GL_n through the
-    diagonal torus is opposite to every Borel subgroup through the centraliser of a weighted
-    cyclic shift with nonzero weights, for all weights, exactly when n is prime. Two flag
-    stabilisers are opposite Borel subgroups exactly when the flags are in general position.
+    and the upstream formalization's Vandermonde argument over 𝔽_p. The application uses the
+    matrix model of Kostant's tori in apposition. Over an algebraically closed field of
+    characteristic zero with n ≥ 2, every coordinate flag stabiliser in GL_n is opposite to
+    every complete flag stabiliser containing the centraliser of a weighted cyclic shift with
+    nonzero weights, for all weights, exactly when n is prime. The stabilisers of a complete
+    flag and a translate of the standard flag are opposite exactly when their complementary
+    steps intersect trivially.
   authors:
   - Michel Hua
   license: Apache-2.0

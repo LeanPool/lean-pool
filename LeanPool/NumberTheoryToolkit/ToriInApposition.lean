@@ -14,14 +14,14 @@ public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 /-!
 # Borel subgroups through tori in apposition in type `A`
 
-Let `K` be an algebraically closed field of characteristic zero, `T` the diagonal torus of
-`GL_n(K)` and `T'` the centraliser of a weighted cyclic shift `E` with all weights nonzero
-(`Matrix.GeneralLinearGroup.cyclicTorus`), Kostant's torus in apposition to `T`. The Borel
-subgroups through `T` are the stabilisers of the coordinate flags `E^π`, those through `T'` the
-stabilisers of the `E`-stable complete flags. Each Borel subgroup through `T'` is opposite to the
-upper triangular one (`isOppositeUpperBorel_of_cyclicTorus_le`). This file shows that every Borel
-subgroup through `T` is opposite to every Borel subgroup through `T'` if and only if `n` is
-prime (`areOppositeBorels_of_cyclicTorus_le_iff_prime`).
+Let `K` be an algebraically closed field of characteristic zero and `n ≥ 2`. In the matrix
+model, `T` is the diagonal torus of `GL_n(K)` and `T'` is the centraliser of a weighted cyclic
+shift `E` with all weights nonzero (`Matrix.GeneralLinearGroup.cyclicTorus`). The theorem
+`areOppositeBorels_of_cyclicTorus_le_iff_prime` works with point subgroups of `GL_n(K)`.
+It says that every coordinate flag stabiliser is opposite to every complete flag stabiliser
+containing `T'`, for all such weights, exactly when `n` is prime. The stable flags are exactly
+those whose stabilisers contain `T'`. Each of their stabilisers is opposite to the upper
+triangular subgroup (`isOppositeUpperBorel_of_cyclicTorus_le`).
 
 * Prime `n = p`. Let `λᵖ = Π cᵢ` and `ω` be a primitive `p`-th root of unity. The vectors
   `w_s(j) = μ_s^j / (c₀ ⋯ c_{j−1})`, `μ_s = λ ωˢ`, are eigenvectors of `E` for the `p` distinct
