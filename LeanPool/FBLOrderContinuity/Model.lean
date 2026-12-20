@@ -12,6 +12,7 @@ public import Mathlib.Analysis.MeanInequalitiesPow
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import LeanPool.FBLOrderContinuity.BanLat.Pi
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import LeanPool.FBLOrderContinuity.PSum
 public import LeanPool.FBLOrderContinuity.BanLat.Free.FBL
 public import LeanPool.FBLOrderContinuity.BanLat.FunctionalCalculus
 public import LeanPool.FBLOrderContinuity.BanLat.Quotient
@@ -54,23 +55,9 @@ universe u v w
 
 namespace FBLOrderContinuousLH
 
-/-- Convexity parameters, including the endpoint infinity. -/
-abbrev Exponent := {p : ℝ≥0∞ // 1 ≤ p}
-
 namespace Exponent
 /-- The exponent 1, giving the ordinary free Banach lattice. -/
 def one : Exponent := ⟨1, le_rfl⟩
-/-- The endpoint exponent ∞, whose free norm is the supremum on the dual unit ball. -/
-def infinity : Exponent := ⟨⊤, le_top⟩
-/-- Every convexity exponent is bounded by the infinity endpoint. -/
-theorem le_infinity (p : Exponent) : p ≤ infinity :=
-  (show p.1 ≤ (⊤ : ℝ≥0∞) from le_top)
-/-- The exponent 2, used for Euclidean admissibility and the Hilbert comparison. -/
-def two : Exponent := ⟨2, by norm_num⟩
-/-- The condition that a convexity exponent is strictly below ∞. Together with membership
-in `Exponent`, it ensures that `p.1.toReal` is a real number at least one. -/
-def IsFinite (p : Exponent) : Prop := p.1 < ⊤
-instance (p : Exponent) : Fact (1 ≤ p.1) := ⟨p.2⟩
 end Exponent
 
 /-- The continuous real dual of E, equipped with its operator norm. Weak-star statements
@@ -108,58 +95,6 @@ dual of E. Addition, scalar multiplication, and lattice operations are pointwise
 abbrev Homogeneous (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] : Type u :=
   homogeneousSublattice E
 
-/-- The scalar finite p-sum; at infinity it is the finite maximum, with empty value zero. -/
-def scalarPSum (p : Exponent) {n : ℕ} (a : Fin n → ℝ) : ℝ :=
-  if p.1 = ⊤ then (Finset.univ.sup fun i => (⟨|a i|, abs_nonneg _⟩ : ℝ≥0) : ℝ≥0)
-  else (∑ i, |a i| ^ p.1.toReal) ^ (1 / p.1.toReal)
-
-/-- The scalar formula is Mathlib's finite `ℓᵖ` norm. -/
-theorem scalarPSum_eq_piLp_norm (p : Exponent) {n : ℕ} (a : Fin n → ℝ) :
-    scalarPSum p a = ‖WithLp.toLp p.1 a‖ := by
-  by_cases h : p.1 = ⊤
-  · rw [scalarPSum, ite_eq_left h, h]
-    exact congrArg (fun r : ℝ≥0 => (r : ℝ)) (PiLp.nnNorm_toLp a).symm
-  · have hp : 0 < p.1.toReal := ENNReal.toReal_pos_iff.mpr
-      ⟨lt_of_lt_of_le zero_lt_one p.2, lt_top_iff_ne_top.mpr h⟩
-    simp [scalarPSum, h, PiLp.norm_eq_sum hp]
-
-/-- A finite scalar p-sum is nonnegative, including the empty family and p = ∞. -/
-theorem scalarPSum_nonneg (p : Exponent) {n : ℕ} (a : Fin n → ℝ) :
-    0 ≤ scalarPSum p a := by
-  rw [scalarPSum_eq_piLp_norm]
-  exact norm_nonneg _
-
-/-- Minkowski inequality for finite scalar p-sums, valid also for the maximum norm. -/
-theorem scalarPSum_add_le (p : Exponent) {n : ℕ} (a b : Fin n → ℝ) :
-    scalarPSum p (fun i => a i + b i) ≤ scalarPSum p a + scalarPSum p b := by
-  simp only [scalarPSum_eq_piLp_norm]
-  exact norm_add_le (WithLp.toLp p.1 a) (WithLp.toLp p.1 b)
-
-/-- Scaling a finite scalar family multiplies its p-sum by the absolute value of the scalar. -/
-theorem scalarPSum_smul (p : Exponent) {n : ℕ} (c : ℝ) (a : Fin n → ℝ) :
-    scalarPSum p (fun i => c * a i) = |c| * scalarPSum p a := by
-  simp only [scalarPSum_eq_piLp_norm]
-  exact norm_smul c (WithLp.toLp p.1 a)
-
-/-- Coordinatewise domination in absolute value implies domination of scalar p-sums. -/
-theorem scalarPSum_mono_abs (p : Exponent) {n : ℕ} (a b : Fin n → ℝ)
-    (h : ∀ i, |a i| ≤ |b i|) : scalarPSum p a ≤ scalarPSum p b := by
-  by_cases htop : p.1 = ⊤
-  · simp only [scalarPSum, htop, ↓reduceIte]
-    exact NNReal.coe_le_coe.mpr (Finset.sup_mono_fun (fun i _ => h i))
-  · simp only [scalarPSum, htop, ↓reduceIte]
-    apply Real.rpow_le_rpow
-    · exact Finset.sum_nonneg fun i hi => Real.rpow_nonneg (abs_nonneg _) _
-    · apply Finset.sum_le_sum
-      intro i hi
-      exact Real.rpow_le_rpow (abs_nonneg _) (h i) ENNReal.toReal_nonneg
-    · exact one_div_nonneg.mpr ENNReal.toReal_nonneg
-
-/-- Taking coordinatewise absolute values leaves the scalar p-sum unchanged. -/
-theorem scalarPSum_abs (p : Exponent) {n : ℕ} (a : Fin n → ℝ) :
-    scalarPSum p (fun i => |a i|) = scalarPSum p a := by
-  by_cases htop : p.1 = ⊤ <;> simp [scalarPSum, htop]
-
 /-- For every exponent, the p-sum of a singleton is the absolute value of its entry. -/
 theorem scalarPSum_fin1 (p : Exponent) (r : ℝ) :
     scalarPSum p (fun _ : Fin 1 => r) = |r| := by
@@ -175,88 +110,15 @@ private theorem scalarPSum_one_eq_sum {n : ℕ} (a : Fin n → ℝ) :
     scalarPSum Exponent.one a = ∑ i, |a i| := by
   simp [scalarPSum, Exponent.one]
 
-/-- The scalar p-sum is continuous on a fixed finite product of real lines. This
-provides the continuity needed for the homogeneous functional calculus. -/
-theorem continuous_scalarPSum (p : Exponent) {n : ℕ} :
-    Continuous (scalarPSum p : (Fin n → ℝ) → ℝ) := by
-  convert (continuous_norm.comp
-    (PiLp.continuous_toLp p.1 (fun _ : Fin n => ℝ))) using 1
-  ext a
-  exact scalarPSum_eq_piLp_norm p a
-
 private theorem sum_rpow_le_rpow_sum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
     (hf : ∀ i ∈ s, 0 ≤ f i) {r : ℝ} (hr : 1 ≤ r) :
-    (∑ i ∈ s, f i ^ r) ≤ (∑ i ∈ s, f i) ^ r := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using Real.rpow_nonneg (le_refl (0 : ℝ)) r
-  | @insert i s his ih =>
-    have hfi : 0 ≤ f i := hf i (Finset.mem_insert_self ..)
-    have hfs : ∀ j ∈ s, 0 ≤ f j := by
-      intro j hj
-      exact hf j (Finset.mem_insert_of_mem hj)
-    rw [Finset.sum_insert his, Finset.sum_insert his]
-    calc
-      f i ^ r + ∑ j ∈ s, f j ^ r ≤ f i ^ r + (∑ j ∈ s, f j) ^ r := by
-        gcongr
-        exact ih hfs
-      _ ≤ (f i + ∑ j ∈ s, f j) ^ r :=
-        Real.add_rpow_le_rpow_add hfi (Finset.sum_nonneg hfs) hr
+    (∑ i ∈ s, f i ^ r) ≤ (∑ i ∈ s, f i) ^ r :=
+  ScalarPSum.sum_rpow_le_rpow_sum s f hf hr
 
 private theorem realPSum_mono {n : ℕ} {p q : ℝ} (hp : 0 < p) (hpq : p ≤ q)
     (a : Fin n → ℝ) :
-    (∑ i, |a i| ^ q) ^ (1 / q) ≤ (∑ i, |a i| ^ p) ^ (1 / p) := by
-  have hq : 0 < q := lt_of_lt_of_le hp hpq
-  have hr : 1 ≤ q / p := (one_le_div hp).mpr hpq
-  have hsum : (∑ i, (|a i| ^ p) ^ (q / p)) ≤
-      (∑ i, |a i| ^ p) ^ (q / p) := by
-    apply sum_rpow_le_rpow_sum Finset.univ (fun i => |a i| ^ p) (by
-      intro i hi
-      exact Real.rpow_nonneg (abs_nonneg _) _) hr
-  have hsum_nonneg : 0 ≤ ∑ i, |a i| ^ p :=
-    Finset.sum_nonneg fun i hi => Real.rpow_nonneg (abs_nonneg _) _
-  have hsumleft_nonneg : 0 ≤ ∑ i, (|a i| ^ p) ^ (q / p) :=
-    Finset.sum_nonneg fun i hi => Real.rpow_nonneg (Real.rpow_nonneg (abs_nonneg _) _) _
-  calc
-    (∑ i, |a i| ^ q) ^ (1 / q) =
-        (∑ i, (|a i| ^ p) ^ (q / p)) ^ (1 / q) := by
-      congr 1
-      apply Finset.sum_congr rfl
-      intro i hi
-      rw [← Real.rpow_mul (abs_nonneg _)]
-      congr 1
-      field_simp
-    _ ≤ ((∑ i, |a i| ^ p) ^ (q / p)) ^ (1 / q) :=
-      Real.rpow_le_rpow hsumleft_nonneg hsum (one_div_nonneg.mpr hq.le)
-    _ = (∑ i, |a i| ^ p) ^ (1 / p) := by
-      rw [← Real.rpow_mul hsum_nonneg]
-      congr 1
-      field_simp
-
-/-- Finite scalar p-sums decrease as the exponent increases. -/
-theorem scalarPSum_mono_exponent {p q : Exponent} (hpq : p ≤ q) {n : ℕ}
-    (a : Fin n → ℝ) : scalarPSum q a ≤ scalarPSum p a := by
-  by_cases hn : n = 0
-  · subst n
-    have hzero (r : Exponent) : scalarPSum r a = 0 := by
-      rw [scalarPSum_eq_piLp_norm]
-      have hz : (WithLp.toLp r.1 a : PiLp r.1 (fun _ : Fin 0 => ℝ)) = 0 :=
-        Subsingleton.elim _ _
-      rw [hz, norm_zero]
-    rw [hzero p, hzero q]
-  have : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero hn⟩⟩
-  by_cases hq : q.1 = ⊤
-  · rw [scalarPSum_eq_piLp_norm, scalarPSum_eq_piLp_norm, hq, PiLp.norm_eq_ciSup]
-    refine ciSup_le fun i => ?_
-    simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le (WithLp.toLp p.1 a) i
-  · have hp : p.1 ≠ ⊤ := by
-      intro h
-      have h' : q.1 = ⊤ := top_le_iff.mp (h ▸ hpq)
-      exact hq h'
-    have hpReal : 0 < p.1.toReal := ENNReal.toReal_pos_iff.mpr
-      ⟨lt_of_lt_of_le zero_lt_one p.2, lt_top_iff_ne_top.mpr hp⟩
-    have hpqReal : p.1.toReal ≤ q.1.toReal := ENNReal.toReal_mono hq hpq
-    simpa [scalarPSum, hp, hq] using realPSum_mono hpReal hpqReal a
+    (∑ i, |a i| ^ q) ^ (1 / q) ≤ (∑ i, |a i| ^ p) ^ (1 / p) :=
+  ScalarPSum.realPSum_mono hp hpq a
 
 /-- A finite dual family has weak p-norm at most one if its evaluations have scalar
 p-sum at most one on the closed unit ball of E. This is the admissibility condition in
@@ -274,24 +136,12 @@ theorem normAdmissible_mono {p q : Exponent} (hpq : p ≤ q) {n : ℕ}
 private theorem realPSum_mul_le {n : ℕ} {p q r : ℝ}
     (hpqr : p.HolderTriple q r) (a b : Fin n → ℝ) :
     (∑ i, |a i * b i| ^ r) ^ (1 / r) ≤
-      (∑ i, |a i| ^ p) ^ (1 / p) * (∑ i, |b i| ^ q) ^ (1 / q) := by
-  let A : Fin n → ℝ≥0 := fun i => ⟨|a i|, abs_nonneg _⟩
-  let B : Fin n → ℝ≥0 := fun i => ⟨|b i|, abs_nonneg _⟩
-  have h := NNReal.Lr_le_Lp_mul_Lq Finset.univ A B hpqr
-  have hReal := NNReal.coe_le_coe.mpr h
-  have hA (i : Fin n) : (A i : ℝ) = |a i| := rfl
-  have hB (i : Fin n) : (B i : ℝ) = |b i| := rfl
-  simpa only [NNReal.coe_mul, NNReal.coe_rpow, NNReal.coe_sum, hA, hB,
-    abs_mul] using hReal
+      (∑ i, |a i| ^ p) ^ (1 / p) * (∑ i, |b i| ^ q) ^ (1 / q) :=
+  ScalarPSum.realPSum_mul_le hpqr a b
 
 private theorem holderTriple_of_lt {p q : ℝ} (hp : 0 < p) (hpq : p < q) :
-    q.HolderTriple (p * q / (q - p)) p := by
-  have hq : 0 < q := lt_trans hp hpq
-  have hdiff : 0 < q - p := sub_pos.mpr hpq
-  have hr : 0 < p * q / (q - p) := by positivity
-  refine ⟨?_, hq, hr⟩
-  field_simp
-  ring
+    q.HolderTriple (p * q / (q - p)) p :=
+  ScalarPSum.holderTriple_of_lt hp hpq
 
 private theorem normAdmissible_weighted {p q : Exponent} (hpq : p < q)
     (hp : p.IsFinite) (hq : q.IsFinite) {n : ℕ}
@@ -308,28 +158,20 @@ private theorem normAdmissible_weighted {p q : Exponent} (hpq : p < q)
   have hholder : q.1.toReal.HolderTriple r p.1.toReal :=
     holderTriple_of_lt hpReal hpqReal
   intro x hx
-  have hqbound : (∑ i, |φ i x| ^ q.1.toReal) ^ (1 / q.1.toReal) ≤ 1 := by
-    simpa [NormAdmissible, scalarPSum, ne_of_lt hq] using hφ x hx
-  have hwnonneg : 0 ≤ (∑ i, |w i| ^ r) ^ (1 / r) := by
-    apply Real.rpow_nonneg
-    exact Finset.sum_nonneg fun i hi => Real.rpow_nonneg (abs_nonneg _) _
-  have hmain := realPSum_mul_le hholder (fun i => φ i x) w
-  change scalarPSum p (fun i => (w i • φ i) x) ≤ 1
+  have hqbound := hφ x hx
+  rw [scalarPSum, ite_eq_right (ne_of_lt hq)] at hqbound
+  have hw' : (∑ i, |w i| ^ r) ^ (1 / r) ≤ 1 := hw
+  have hwnonneg : 0 ≤ (∑ i, |w i| ^ r) ^ (1 / r) :=
+    Real.rpow_nonneg (Finset.sum_nonneg fun i _ => Real.rpow_nonneg (abs_nonneg _) _) _
   rw [scalarPSum, ite_eq_right (ne_of_lt hp)]
-  have hpoint (i : Fin n) : (w i • φ i) x = w i * φ i x := rfl
-  simp_rw [hpoint]
+  change (∑ i, |w i * φ i x| ^ p.1.toReal) ^ (1 / p.1.toReal) ≤ 1
+  have hswap : (fun i => w i * φ i x) = (fun i => φ i x * w i) :=
+    funext fun i => mul_comm (w i) (φ i x)
   calc
-    (∑ i, |w i * φ i x| ^ p.1.toReal) ^ (1 / p.1.toReal) ≤
-        (∑ i, |φ i x| ^ q.1.toReal) ^ (1 / q.1.toReal) *
-          (∑ i, |w i| ^ r) ^ (1 / r) := by
-      simpa only [mul_comm] using hmain
-    _ ≤ 1 := by
-      have hw' : (∑ i, |w i| ^ r) ^ (1 / r) ≤ 1 := hw
-      calc
-        _ ≤ 1 * (∑ i, |w i| ^ r) ^ (1 / r) :=
-          mul_le_mul_of_nonneg_right hqbound hwnonneg
-        _ ≤ 1 * 1 := mul_le_mul_of_nonneg_left hw' zero_le_one
-        _ = 1 := one_mul _
+    _ = (∑ i, |φ i x * w i| ^ p.1.toReal) ^ (1 / p.1.toReal) := by
+      exact congrArg (fun a : Fin n → ℝ => (∑ i, |a i| ^ p.1.toReal) ^ (1 / p.1.toReal)) hswap
+    _ ≤ _ := (realPSum_mul_le hholder (fun i => φ i x) w).trans
+      ((mul_le_of_le_one_left hwnonneg hqbound).trans hw')
 
 private theorem realPSum_weighted_exists {n : ℕ} {p q : ℝ} (hp : 0 < p)
     (hpq : p < q) (a : Fin n → ℝ) :
@@ -405,32 +247,28 @@ theorem normAdmissible_singleton (p : Exponent) (φ : Dual E) (hφ : ‖φ‖ �
   calc
     |φ x| = ‖φ x‖ := (Real.norm_eq_abs _).symm
     _ ≤ ‖φ‖ * ‖x‖ := φ.le_opNorm x
-    _ ≤ 1 := by nlinarith [norm_nonneg φ, norm_nonneg x]
+    _ ≤ 1 := (mul_le_of_le_one_right (norm_nonneg φ) hx).trans hφ
+
+/-- An admissible family defines a contraction into the corresponding finite `ℓᵖ` space. -/
+theorem dualFamilyOperator_norm_le_one (p : Exponent) {n : ℕ}
+    (φ : Fin n → Dual E) (hφ : NormAdmissible p φ) : ‖PiLp.ofFamily (p := p.1) φ‖ ≤ 1 := by
+  apply (PiLp.ofFamily (p := p.1) φ).opNorm_le_of_unit_norm zero_le_one
+  intro x hx
+  calc
+    ‖PiLp.ofFamily (p := p.1) φ x‖ = scalarPSum p (fun i => φ i x) :=
+      (scalarPSum_eq_piLp_norm p _).symm
+    _ ≤ 1 := hφ x hx.le
 
 /-- The unit-ball condition in `NormAdmissible` scales to a bound at every x:
 the p-sum of the family evaluated at x is at most the norm of x. -/
 theorem normAdmissible_eval_le_norm (p : Exponent) {n : ℕ}
     (φ : Fin n → Dual E) (hφ : NormAdmissible p φ) (x : E) :
     scalarPSum p (fun i => φ i x) ≤ ‖x‖ := by
-  by_cases hx : x = 0
-  · subst x
-    simp [scalarPSum_eq_piLp_norm]
-    rfl
-  · have hnormpos : 0 < ‖x‖ := norm_pos_iff.mpr hx
-    have hunit : ‖‖x‖⁻¹ • x‖ ≤ 1 :=
-      mem_closedBall_zero_iff.mp (inv_norm_smul_mem_unitClosedBall x)
-    have hvalue := hφ (‖x‖⁻¹ • x) hunit
-    have hfun : (fun i => φ i (‖x‖⁻¹ • x)) =
-        (fun i => ‖x‖⁻¹ * φ i x) := by
-      funext i
-      simp
-    rw [hfun, scalarPSum_smul, abs_of_pos (inv_pos.mpr hnormpos)] at hvalue
-    calc
-      scalarPSum p (fun i => φ i x) =
-          ‖x‖ * (‖x‖⁻¹ * scalarPSum p (fun i => φ i x)) := by
-        rw [← mul_assoc, mul_inv_cancel₀ hnormpos.ne', one_mul]
-      _ ≤ ‖x‖ * 1 := mul_le_mul_of_nonneg_left hvalue (le_of_lt hnormpos)
-      _ = ‖x‖ := mul_one _
+  calc
+    scalarPSum p (fun i => φ i x) = ‖PiLp.ofFamily (p := p.1) φ x‖ :=
+      scalarPSum_eq_piLp_norm p _
+    _ ≤ ‖PiLp.ofFamily (p := p.1) φ‖ * ‖x‖ := (PiLp.ofFamily (p := p.1) φ).le_opNorm x
+    _ ≤ ‖x‖ := mul_le_of_le_one_left (norm_nonneg x) (dualFamilyOperator_norm_le_one p φ hφ)
 
 private theorem normAdmissible_comp_scaled (p : Exponent) {n : ℕ}
     (T : F →L[ℝ] E) (hT : 0 < ‖T‖) (φ : Fin n → Dual E)
@@ -1029,7 +867,7 @@ private theorem radialEval_of (φ : Dual E) (x : E) :
 
 /-- The algebraic lift of the canonical evaluation isometry into the free Banach lattice. -/
 def liftToFree (p : Exponent) : VecLatHom (FVL E) (Free p E) :=
-  FVLv.lift (delta p).toLinearMap
+  FVLv.lift (E := E) (Y := Free p E) (delta p).toLinearMap
 
 /-- Evaluation on the free lattice as a real lattice homomorphism. -/
 def evalVecLatHom (p : Exponent) (φ : Dual E) : VecLatHom (Free p E) ℝ where
@@ -1165,7 +1003,7 @@ private theorem ofFVL_expr_apply (p : Exponent) {n : ℕ} (x : Fin n → E)
     (e : LLexpr n) (φ : Dual E) :
     ofFVL p (E := E) (LLexpr.eval (fun i => FVLv.of (x i)) e) φ =
       LLexpr.eval (fun i => φ (x i)) e := by
-  have hmap := LLexpr.map_eval ((evalVecLatHom p φ).comp (ofFVL p))
+  have hmap := LLexpr.map_eval ((evalVecLatHom p φ).comp (ofFVL p (E := E)))
     (fun i => FVLv.of (x i)) e
   change ofFVL p (E := E) (LLexpr.eval (fun i => FVLv.of (x i)) e) φ =
     LLexpr.eval (fun i => ofFVL p (E := E) (FVLv.of (x i)) φ) e at hmap
@@ -1261,7 +1099,7 @@ theorem denseRange_ofFVL (p : Exponent) : DenseRange (ofFVL p (E := E)) := by
     have hmap : ofFVL p (E := E) (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) =
         LLexpr.eval (fun i : Fin n => delta p (x i)) e := by
       simpa only [ofFVL_of] using
-        LLexpr.map_eval (ofFVL p) (fun i : Fin n => FVLv.of (x i)) e
+        LLexpr.map_eval (ofFVL p (E := E)) (fun i : Fin n => FVLv.of (x i)) e
     calc
       ((ofFVL p (E := E) (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) : Free p E) : HP p E) =
           ((LLexpr.eval (fun i : Fin n => delta p (x i)) e : Free p E) : HP p E) := by
@@ -1285,7 +1123,8 @@ theorem norm_ofFVL_eq_toReal (p : Exponent) (v : FVL E) :
 /-- The endpoint free norm is contractive on the common algebraic free lattice. -/
 theorem norm_ofFVL_infinity_le (p : Exponent) (v : FVL E) :
     ‖ofFVL Exponent.infinity (E := E) v‖ ≤ ‖ofFVL p (E := E) v‖ := by
-  rw [norm_ofFVL_eq_toReal, norm_ofFVL_eq_toReal]
+  change (freeNormExt Exponent.infinity (fvlFunction v)).toReal ≤
+    (freeNormExt p (fvlFunction v)).toReal
   exact ENNReal.toReal_mono (fvlFunction_mem_finiteNormSublattice p v).2.ne
     (freeNormExt_infinity_le p (fvlFunction v))
 
@@ -1293,7 +1132,8 @@ theorem norm_ofFVL_infinity_le (p : Exponent) (v : FVL E) :
 decrease the free norm. This includes the target endpoint ∞. -/
 theorem norm_ofFVL_mono {p q : Exponent} (hpq : p ≤ q) (v : FVL E) :
     ‖ofFVL q (E := E) v‖ ≤ ‖ofFVL p (E := E) v‖ := by
-  rw [norm_ofFVL_eq_toReal, norm_ofFVL_eq_toReal]
+  change (freeNormExt q (fvlFunction v)).toReal ≤
+    (freeNormExt p (fvlFunction v)).toReal
   have h := fvlFunction_mem_finiteNormSublattice p v
   exact ENNReal.toReal_mono h.2.ne (freeNormExt_mono hpq (fvlFunction v) h.1)
 
@@ -1471,7 +1311,6 @@ private theorem banlatLinearEquiv_apply (f : Free Exponent.one E)
     (ψ : FVLv.dualUnitBall E) :
     banlatLinearEquiv f ψ = f (WeakDual.toStrongDual ψ.1) := by
   let φ : Dual E := WeakDual.toStrongDual ψ.1
-  let e : FVL E → Free Exponent.one E := ofFVL Exponent.one (E := E)
   have hcL : Continuous (fun g : Free Exponent.one E => banlatLinearEquiv g ψ) :=
     (banlatEvaluation ψ).continuous.comp banlatLinearEquiv.continuous
   have hcR : Continuous (fun g : Free Exponent.one E => g φ) :=
@@ -1508,7 +1347,7 @@ theorem weakStar_continuous_bounded (p : Exponent) (f : Free p E) (R : ℝ) :
   obtain ⟨ε, hε, hUε⟩ := Metric.mem_uniformity_dist.mp hU
   let B : ℝ := max R 0 + 1
   have hB : 0 < B := by dsimp [B]; positivity
-  obtain ⟨v, hv⟩ := (denseRange_ofFVL p).exists_dist_lt f
+  obtain ⟨v, hv⟩ := (denseRange_ofFVL p (E := E)).exists_dist_lt f
     (show 0 < ε / B by positivity)
   let g : Free p E := ofFVL p (E := E) v
   have hnorm : ‖f - g‖ < ε / B := by
@@ -1684,7 +1523,7 @@ private theorem relative_sublattice_stone_weierstrass
     · exact isOpen_lt (f.continuous.sub continuous_const) (g x y).continuous
     · dsimp [V]
       rw [gy]
-      linarith
+      exact sub_lt_self _ hε
   let ys : K → Finset K := fun x =>
     (CompactSpace.elim_nhds_subcover (V x) (hV x)).choose
   have hys (x : K) : ⋃ y ∈ ys x, V x y = ⊤ :=
@@ -1709,7 +1548,7 @@ private theorem relative_sublattice_stone_weierstrass
     · exact isOpen_lt (a x).continuous (f.continuous.add continuous_const)
     · dsimp [W]
       rw [haeq]
-      linarith
+      exact lt_add_of_pos_right _ hε
   let xs : Finset K := (CompactSpace.elim_nhds_subcover W hW).choose
   have hxs : ⋃ x ∈ xs, W x = ⊤ :=
     (CompactSpace.elim_nhds_subcover W hW).choose_spec
@@ -1930,57 +1769,29 @@ theorem infinity_representation (f : Dual E → ℝ) :
       exact g.2
     exact ⟨⟨⟨f, hfHP⟩, hfFree⟩, fun _ => rfl⟩
 
+/-- Approximate a point by a vector in the range, with the difference oriented toward the point. -/
+theorem denseRange_exists_norm_sub_lt {A X : Type*} [SeminormedAddCommGroup X]
+    {f : A → X} (h : DenseRange f) (x : X) {ε : ℝ} (hε : 0 < ε) :
+    ∃ a, ‖f a - x‖ < ε := by
+  obtain ⟨a, ha⟩ := h.exists_dist_lt x hε
+  exact ⟨a, ((norm_sub_rev (f a) x).trans (dist_eq_norm x (f a)).symm).trans_lt ha⟩
+
 /-- Section 2: full-dual norm continuity, used in the polar-restriction argument. -/
 theorem free_function_norm_continuous (p : Exponent) (f : Free p E) :
     Continuous (f : Dual E → ℝ) := by
-  refine Metric.continuous_iff.mpr fun φ ε hε => ?_
+  refine continuous_iff_continuousAt.mpr fun φ => ?_
   let R : ℝ := ‖φ‖ + 1
-  have hR : 0 < R := by dsimp [R]; positivity
-  obtain ⟨v, hv⟩ := (denseRange_ofFVL p).exists_dist_lt f
-    (show 0 < ε / (6 * R) by positivity)
-  let g : Free p E := ofFVL p (E := E) v
-  have hnorm : ‖f - g‖ < ε / (6 * R) := by
-    simpa only [g, dist_eq_norm] using hv
-  obtain ⟨δ, hδ, hcont⟩ := Metric.continuousAt_iff.mp
-    (ofFVL_norm_continuous p v).continuousAt (ε / 3) (by positivity)
-  refine ⟨min δ 1, lt_min hδ zero_lt_one, ?_⟩
-  intro ψ hψ
-  have hψδ : dist ψ φ < δ := lt_of_lt_of_le hψ (min_le_left _ _)
-  have hψ1 : dist ψ φ < 1 := lt_of_lt_of_le hψ (min_le_right _ _)
-  have hψnorm : ‖ψ‖ ≤ R := by
-    calc
-      ‖ψ‖ = ‖(ψ - φ) + φ‖ := by rw [sub_add_cancel]
-      _ ≤ ‖ψ - φ‖ + ‖φ‖ := norm_add_le _ _
-      _ = dist ψ φ + ‖φ‖ := by rw [dist_eq_norm]
-      _ ≤ R := by dsimp [R]; linarith
-  have hφnorm : ‖φ‖ ≤ R := by dsimp [R]; linarith
-  have hsmall : R * ‖f - g‖ < ε / 6 := by
-    have hmul := mul_lt_mul_of_pos_left hnorm hR
-    have hcalc : R * (ε / (6 * R)) = ε / 6 := by
-      field_simp
-    rw [hcalc] at hmul
-    exact hmul
-  have hψerr : dist (f ψ) (g ψ) < ε / 6 := by
-    calc
-      dist (f ψ) (g ψ) = |f ψ - g ψ| := Real.dist_eq ..
-      _ ≤ ‖ψ‖ * ‖f - g‖ := free_apply_sub_le p f g ψ
-      _ ≤ R * ‖f - g‖ := mul_le_mul_of_nonneg_right hψnorm (norm_nonneg _)
-      _ < ε / 6 := hsmall
-  have hφerr : dist (f φ) (g φ) < ε / 6 := by
-    calc
-      dist (f φ) (g φ) = |f φ - g φ| := Real.dist_eq ..
-      _ ≤ ‖φ‖ * ‖f - g‖ := free_apply_sub_le p f g φ
-      _ ≤ R * ‖f - g‖ := mul_le_mul_of_nonneg_right hφnorm (norm_nonneg _)
-      _ < ε / 6 := hsmall
-  have hgdiff : dist (g ψ) (g φ) < ε / 3 := hcont hψδ
-  have hψerr' : dist (g ψ) (f ψ) < ε / 6 := by
-    simpa only [dist_comm] using hψerr
-  have hφerr' : dist (g φ) (f φ) < ε / 6 := by
-    simpa only [dist_comm] using hφerr
-  calc
-    dist (f ψ) (f φ) ≤ dist (g ψ) (g φ) +
-        (dist (g ψ) (f ψ) + dist (g φ) (f φ)) := dist_triangle4_left ..
-    _ < ε := by linarith
+  have hball : φ ∈ Metric.ball (0 : Dual E) R := by
+    rw [Metric.mem_ball, dist_zero_right]
+    exact lt_add_of_pos_right ‖φ‖ zero_lt_one
+  have hmaps : MapsTo StrongDual.toWeakDual (Metric.closedBall (0 : Dual E) R)
+      {ψ : WeakDual ℝ E | ‖WeakDual.toStrongDual ψ‖ ≤ R} := fun _ hψ =>
+    mem_closedBall_zero_iff.mp hψ
+  have hweak : Continuous (fun ψ : Dual E => StrongDual.toWeakDual ψ) :=
+    NormedSpace.Dual.toWeakDual_continuous
+  have hcont := (weakStar_continuous_bounded p f R).comp' hweak.continuousOn hmaps
+  exact (hcont φ (Metric.ball_subset_closedBall hball)).continuousAt
+    (Metric.closedBall_mem_nhds_of_mem hball)
 
 /-- A norm-continuous real lattice homomorphism, retaining both bundled APIs. -/
 structure LatticeOperator (X : Type u) (Y : Type v)
@@ -2012,14 +1823,14 @@ theorem latticeOperator_ext_delta (p : Exponent) {X : Type w}
     [NormedAddCommGroup X] [Lattice X] [IsOrderedAddMonoid X] [BanachLattice X]
     (M N : LatticeOperator (Free p E) X)
     (h : ∀ x : E, M (delta p x) = N (delta p x)) : M = N := by
-  have hcore : M.toVecLatHom.comp (ofFVL p) = N.toVecLatHom.comp (ofFVL p) := by
+  have hcore : M.toVecLatHom.comp (ofFVL p (E := E)) = N.toVecLatHom.comp (ofFVL p (E := E)) := by
     apply FVLv.hom_ext
     intro x
     change M.toContinuousLinearMap (ofFVL p (E := E) (FVLv.of x)) =
       N.toContinuousLinearMap (ofFVL p (E := E) (FVLv.of x))
     rw [ofFVL_of]
     exact h x
-  have hfun := (denseRange_ofFVL p).equalizer M.toContinuousLinearMap.continuous
+  have hfun := (denseRange_ofFVL p (E := E)).equalizer M.toContinuousLinearMap.continuous
     N.toContinuousLinearMap.continuous (funext fun v => DFunLike.congr_fun hcore v)
   have hlin : M.toContinuousLinearMap = N.toContinuousLinearMap :=
     DFunLike.ext _ _ (congrFun hfun)
@@ -2284,7 +2095,7 @@ private theorem endpointRange_dense (p : Exponent) :
 /-- The algebraic change-of-exponent map between two free-lattice models. -/
 def parameterRangeMap (p q : Exponent) :
     endpointRange (E := E) p →ₗ[ℝ] Free q E :=
-  (ofFVL q (E := E)).toLinearMap.comp (endpointRangeEquiv p).symm.toLinearMap
+  (ofFVL q (E := E)).toLinearMap.comp (endpointRangeEquiv p (E := E)).symm.toLinearMap
 
 private theorem parameterRangeMap_bound {p q : Exponent} (hpq : p ≤ q)
     (x : endpointRange (E := E) p) :
@@ -2311,7 +2122,7 @@ private theorem parameterExtension_apply_range {p q : Exponent} (hpq : p ≤ q)
 private theorem parameterExtension_ofFVL {p q : Exponent} (hpq : p ≤ q) (v : FVL E) :
     parameterExtension hpq (ofFVL p (E := E) v) = ofFVL q (E := E) v := by
   rw [← endpointRangeEquiv_apply p v, parameterExtension_apply_range]
-  exact congrArg (ofFVL q (E := E)) ((endpointRangeEquiv p).symm_apply_apply v)
+  exact congrArg (ofFVL q (E := E)) ((endpointRangeEquiv p (E := E)).symm_apply_apply v)
 
 private theorem parameterExtension_norm_le {p q : Exponent} (hpq : p ≤ q)
     (x : Free p E) : ‖parameterExtension hpq x‖ ≤ ‖x‖ := by
@@ -2435,16 +2246,8 @@ def IsPConvex (p : Exponent) (X : Type u) [NormedAddCommGroup X] [Lattice X]
 number of coordinates times the scalar's absolute value. -/
 private theorem scalarPSum_add_const_le (p : Exponent) {n : ℕ}
     (a : Fin n → ℝ) (ε : ℝ) :
-    scalarPSum p (fun i => a i + ε) ≤ scalarPSum p a + n * |ε| := by
-  calc
-    scalarPSum p (fun i => a i + ε) ≤
-        scalarPSum p a + scalarPSum p (fun _ : Fin n => ε) :=
-      scalarPSum_add_le p a (fun _ => ε)
-    _ ≤ scalarPSum p a + scalarPSum Exponent.one (fun _ : Fin n => ε) := by
-      gcongr
-      exact scalarPSum_mono_exponent p.2 (fun _ : Fin n => ε)
-    _ = scalarPSum p a + n * |ε| := by
-      simp [scalarPSum, Exponent.one]
+    scalarPSum p (fun i => a i + ε) ≤ scalarPSum p a + n * |ε| :=
+  ScalarPSum.scalarPSum_add_const_le p a ε
 
 /-- A closed lattice ideal quotient preserves lattice p-sums. -/
 private theorem quotient_latticePSum_map {X : Type u}
@@ -2546,157 +2349,21 @@ def convexityConstant (p : Exponent) (X : Type u) [NormedAddCommGroup X] [Lattic
 
 private theorem scalarPSum_swap (p : Exponent) {n m : ℕ} (a : Fin n → Fin m → ℝ) :
     scalarPSum p (fun i => scalarPSum p (a i)) =
-      scalarPSum p (fun j => scalarPSum p (fun i => a i j)) := by
-  let A : PiLp p.1 (fun _ : Fin n => PiLp p.1 (fun _ : Fin m => ℝ)) :=
-    WithLp.toLp p.1 (fun i => WithLp.toLp p.1 (a i))
-  let B : PiLp p.1 (fun _ : Fin m => PiLp p.1 (fun _ : Fin n => ℝ)) :=
-    WithLp.toLp p.1 (fun j => WithLp.toLp p.1 (fun i => a i j))
-  let e : (Σ _ : Fin n, Fin m) ≃ (Σ _ : Fin m, Fin n) := {
-    toFun := fun z => Sigma.mk z.2 z.1
-    invFun := fun z => Sigma.mk z.2 z.1
-    left_inv := by intro z; cases z; rfl
-    right_inv := by intro z; cases z; rfl }
-  let T := (LinearIsometryEquiv.piLpCurry ℝ p.1 (fun _ : Fin n => fun _ : Fin m => ℝ)).symm
-  let U := LinearIsometryEquiv.piLpCongrLeft p.1 ℝ ℝ e
-  let V := LinearIsometryEquiv.piLpCurry ℝ p.1 (fun _ : Fin m => fun _ : Fin n => ℝ)
-  have hswap : V (U (T A)) = B := by
-    ext j i
-    rfl
-  have hnorm : ‖A‖ = ‖B‖ := by
-    calc
-      ‖A‖ = ‖T A‖ := (T.norm_map A).symm
-      _ = ‖U (T A)‖ := (U.norm_map (T A)).symm
-      _ = ‖V (U (T A))‖ := (V.norm_map (U (T A))).symm
-      _ = ‖B‖ := by rw [hswap]
-  have hleft : scalarPSum p (fun i => scalarPSum p (a i)) = ‖A‖ := by
-    simp only [scalarPSum_eq_piLp_norm]
-    by_cases htop : p.1 = ⊤
-    · change ‖WithLp.toLp p.1 (fun i => ‖WithLp.toLp p.1 (a i)‖)‖ =
-          ‖WithLp.toLp p.1 (fun i => WithLp.toLp p.1 (a i))‖
-      rw [htop]
-      simp only [PiLp.norm_eq_ciSup, Real.norm_eq_abs]
-      exact iSup_congr fun i => abs_of_nonneg
-        (Real.iSup_nonneg fun j => abs_nonneg _)
-    · have hp : 0 < p.1.toReal := ENNReal.toReal_pos_iff.mpr
-        ⟨lt_of_lt_of_le zero_lt_one p.2, lt_top_iff_ne_top.mpr htop⟩
-      simp only [A, PiLp.norm_eq_sum hp, Real.norm_eq_abs]
-      congr 1
-      apply Finset.sum_congr rfl
-      intro i hi
-      rw [abs_of_nonneg (Real.rpow_nonneg
-        (Finset.sum_nonneg fun j hj => Real.rpow_nonneg (abs_nonneg _) _) _)]
-  have hright : scalarPSum p (fun j => scalarPSum p (fun i => a i j)) = ‖B‖ := by
-    simp only [scalarPSum_eq_piLp_norm]
-    by_cases htop : p.1 = ⊤
-    · change ‖WithLp.toLp p.1 (fun j => ‖WithLp.toLp p.1 (fun i => a i j)‖)‖ =
-          ‖WithLp.toLp p.1 (fun j => WithLp.toLp p.1 (fun i => a i j))‖
-      rw [htop]
-      simp only [PiLp.norm_eq_ciSup, Real.norm_eq_abs]
-      exact iSup_congr fun i => abs_of_nonneg
-        (Real.iSup_nonneg fun j => abs_nonneg _)
-    · have hp : 0 < p.1.toReal := ENNReal.toReal_pos_iff.mpr
-        ⟨lt_of_lt_of_le zero_lt_one p.2, lt_top_iff_ne_top.mpr htop⟩
-      simp only [B, PiLp.norm_eq_sum hp, Real.norm_eq_abs]
-      congr 1
-      apply Finset.sum_congr rfl
-      intro j hj
-      rw [abs_of_nonneg (Real.rpow_nonneg
-        (Finset.sum_nonneg fun i hi => Real.rpow_nonneg (abs_nonneg _) _) _)]
-  exact hleft.trans (hnorm.trans hright.symm)
+      scalarPSum p (fun j => scalarPSum p (fun i => a i j)) :=
+  ScalarPSum.scalarPSum_swap p a
 
 private theorem realLp_finset_sum_le {ι κ : Type*}
     [Fintype κ] {r : ℝ} (hr : 1 ≤ r) (s : Finset ι)
     (a : ι → κ → ℝ) (ha : ∀ i ∈ s, ∀ j, 0 ≤ a i j) :
     (∑ j, (∑ i ∈ s, a i j) ^ r) ^ (1 / r) ≤
-      ∑ i ∈ s, (∑ j, a i j ^ r) ^ (1 / r) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-    have hrpos : 0 < r := lt_of_lt_of_le zero_lt_one hr
-    simp [Real.zero_rpow hrpos.ne', Real.zero_rpow (inv_ne_zero hrpos.ne')]
-  | @insert i s his ih =>
-    have hai : ∀ j, 0 ≤ a i j := fun j => ha i (Finset.mem_insert_self ..) j
-    have has : ∀ k ∈ s, ∀ j, 0 ≤ a k j := by
-      intro k hk j
-      exact ha k (Finset.mem_insert_of_mem hk) j
-    simp only [Finset.sum_insert his]
-    calc
-      (∑ j, (a i j + ∑ k ∈ s, a k j) ^ r) ^ (1 / r) ≤
-          (∑ j, a i j ^ r) ^ (1 / r) +
-            (∑ j, (∑ k ∈ s, a k j) ^ r) ^ (1 / r) :=
-        Real.Lp_add_le_of_nonneg Finset.univ hr
-          (by intro j hj; exact hai j)
-          (by intro j hj; exact Finset.sum_nonneg fun k hk => has k hk j)
-      _ ≤ (∑ j, a i j ^ r) ^ (1 / r) +
-            ∑ k ∈ s, (∑ j, a k j ^ r) ^ (1 / r) := by
-        gcongr
-        exact ih has
+      ∑ i ∈ s, (∑ j, a i j ^ r) ^ (1 / r) :=
+  ScalarPSum.realLp_finset_sum_le hr s a ha
 
 private theorem realMixedPSum_mono {n m : ℕ} {p q : ℝ} (hp : 0 < p)
     (hpq : p ≤ q) (a : Fin n → Fin m → ℝ) :
     (∑ j, ((∑ i, |a i j| ^ p) ^ (1 / p)) ^ q) ^ (1 / q) ≤
-      (∑ i, ((∑ j, |a i j| ^ q) ^ (1 / q)) ^ p) ^ (1 / p) := by
-  have hq : 0 < q := lt_of_lt_of_le hp hpq
-  let r : ℝ := q / p
-  have hr : 1 ≤ r := (one_le_div hp).mpr hpq
-  let b : Fin n → Fin m → ℝ := fun i j => |a i j| ^ p
-  have hb : ∀ i ∈ (Finset.univ : Finset (Fin n)), ∀ j, 0 ≤ b i j := by
-    intro i hi j
-    exact Real.rpow_nonneg (abs_nonneg _) _
-  have hMink := realLp_finset_sum_le hr Finset.univ b hb
-  have hMLnonneg : 0 ≤ (∑ j, (∑ i ∈ Finset.univ, b i j) ^ r) ^ (1 / r) := by
-    apply Real.rpow_nonneg
-    exact Finset.sum_nonneg fun j hj =>
-      Real.rpow_nonneg (Finset.sum_nonneg fun i hi => hb i hi j) _
-  have hpow := Real.rpow_le_rpow hMLnonneg hMink (one_div_nonneg.mpr hp.le)
-  convert hpow using 1
-  · have hterm (j : Fin m) : ((∑ i, |a i j| ^ p) ^ (1 / p)) ^ q =
-        (∑ i, b i j) ^ r := by
-      change ((∑ i, |a i j| ^ p) ^ (1 / p)) ^ q =
-        (∑ i, |a i j| ^ p) ^ r
-      rw [← Real.rpow_mul (Finset.sum_nonneg fun i hi =>
-        Real.rpow_nonneg (abs_nonneg _) _)]
-      congr 1
-      dsimp [r]
-      field_simp
-    simp_rw [hterm]
-    rw [← Real.rpow_mul (Finset.sum_nonneg fun j hj =>
-      Real.rpow_nonneg (Finset.sum_nonneg fun i hi => hb i hi j) _)]
-    congr 1
-    dsimp [r]
-    field_simp
-  · congr 1
-    apply Finset.sum_congr rfl
-    intro i hi
-    have hinner : (∑ j, b i j ^ r) = ∑ j, |a i j| ^ q := by
-      apply Finset.sum_congr rfl
-      intro j hj
-      change (|a i j| ^ p) ^ r = |a i j| ^ q
-      rw [← Real.rpow_mul (abs_nonneg _)]
-      congr 1
-      dsimp [r]
-      field_simp
-    rw [hinner]
-    rw [← Real.rpow_mul (Finset.sum_nonneg fun j hj =>
-      Real.rpow_nonneg (abs_nonneg _) _)]
-    congr 1
-    dsimp [r]
-    field_simp
-
-/-- Mixed finite p-sums satisfy the Minkowski interchange inequality. -/
-theorem scalarPSum_mixed_le_finite {p q : Exponent} (hpq : p ≤ q)
-    (hq : q.IsFinite) {n m : ℕ} (a : Fin n → Fin m → ℝ) :
-    scalarPSum q (fun j => scalarPSum p (fun i => a i j)) ≤
-      scalarPSum p (fun i => scalarPSum q (fun j => a i j)) := by
-  have hp : p.IsFinite := lt_of_le_of_lt hpq hq
-  have hpReal : 0 < p.1.toReal := ENNReal.toReal_pos_iff.mpr
-    ⟨lt_of_lt_of_le zero_lt_one p.2, hp⟩
-  have hpqReal : p.1.toReal ≤ q.1.toReal :=
-    ENNReal.toReal_mono (ne_of_lt hq) hpq
-  have h := realMixedPSum_mono hpReal hpqReal a
-  simpa [scalarPSum, ne_of_lt hp, ne_of_lt hq,
-    abs_of_nonneg (Real.rpow_nonneg (Finset.sum_nonneg fun _ _ =>
-      Real.rpow_nonneg (abs_nonneg _) _) _)] using h
+      (∑ i, ((∑ j, |a i j| ^ q) ^ (1 / q)) ^ p) ^ (1 / p) :=
+  ScalarPSum.realMixedPSum_mono hp hpq a
 
 private theorem freeNormExt_latticePSum_le (p : Exponent) {n : ℕ}
     (f : Fin n → Free p E) :
@@ -2922,8 +2589,9 @@ theorem positive_dual_scalarPSum_le (p : Exponent) {n : ℕ} (x : Fin n → X)
   let a : Fin n → ℝ := fun i => l (PiLp.single p.1 i 1)
   have hlin (z : Fin n → ℝ) :
       ∑ i, a i * z i = l (WithLp.toLp p.1 z) := by
-    have hz := (PiLp.basisFun p.1 ℝ (Fin n)).sum_repr (WithLp.toLp p.1 z)
-    simpa [a, map_sum, map_smul, smul_eq_mul, mul_comm] using congrArg l hz
+    have hz := congrArg l ((PiLp.basisFun p.1 ℝ (Fin n)).sum_repr (WithLp.toLp p.1 z))
+    simp only [PiLp.basisFun_repr, PiLp.basisFun_apply, map_sum, map_smul, smul_eq_mul] at hz
+    exact (Finset.sum_congr rfl fun i _ => mul_comm (a i) (z i)).trans hz
   have hpoint : (∑ i, a i • PosHomFunction.coordinate i) ≤ pSumFunction p n := by
     intro z
     change (∑ i, a i • PosHomFunction.coordinate i : posHomFunctions n) z ≤ scalarPSum p z
@@ -2941,7 +2609,9 @@ theorem positive_dual_scalarPSum_le (p : Exponent) {n : ℕ} (x : Fin n → X)
   simp only [map_sum, map_smul, smul_eq_mul] at hbound
   rw [hlin] at hbound
   change l y ≤ ψ (latticePSum p x) at hbound
-  simpa [hly, scalarPSum_eq_piLp_norm, y] using hbound
+  rw [scalarPSum_eq_piLp_norm]
+  change ‖y‖ ≤ ψ (latticePSum p x)
+  exact hly.ge.trans hbound
 
 private theorem positive_dual_family_pSum_le (p : Exponent) {C : ℝ}
     (hC : ConvexWith p C X) {m n : ℕ} (ψ : Fin m → Dual X)
@@ -3341,24 +3011,12 @@ private theorem positive_dual_fvl_lift_le (p : Exponent) {C : ℝ} (hC : ConvexW
   rw [hlift, ← LLexpr.normalize_eval, LLexpr.NormalForm.eval, map_sub]
   change ψ (N.pos.eval y) - ψ (N.neg.eval y) ≤ ‖ψ‖ * C * ‖f‖
   apply sub_le_iff_le_add.mpr
-  have hψOD : (0 : OrderDualSpace X) ≤ StrongDual.toOrderDualSpace ψ := by
-    exact hψ
-  apply (OrderBoundedHom.isLUB_apply_finset_sup N.pos.nonempty hψOD
-    (Fintype.linearCombination ℝ y)).2
-  rintro _ ⟨θ, hθpos, hθsum, rfl⟩
-  let χ : (Fin n → ℝ) → Dual X := fun i => StrongDual.ofOrderDualSpace (θ i)
-  have hχpos : ∀ i ∈ N.pos.coeffs, 0 ≤ χ i := by
-    intro i hi
-    exact hθpos i hi
-  have hχsum : ∑ i ∈ N.pos.coeffs, χ i = ψ := by
-    change ∑ i ∈ N.pos.coeffs, StrongDual.equivOrderDualSpace.symm (θ i) = ψ
-    rw [← map_sum, hθsum]
-    exact StrongDual.equivOrderDualSpace.symm_apply_apply ψ
+  apply StrongDual.apply_finset_sup_le_of_decompositions N.pos.nonempty hψ
+    (Fintype.linearCombination ℝ y)
+  intro χ hχpos hχsum
   have hbound := free_positive_dual_finset_sum_le p hC N.pos.coeffs χ hχpos f
   rw [hχsum] at hbound
   calc
-    ∑ i ∈ N.pos.coeffs, θ i (Fintype.linearCombination ℝ y i) =
-        ∑ i ∈ N.pos.coeffs, χ i (Fintype.linearCombination ℝ y i) := rfl
     _ ≤ ∑ i ∈ N.pos.coeffs, (f (χ i) + χ i (N.neg.eval y)) := by
       apply Finset.sum_le_sum
       intro i hi
@@ -3373,12 +3031,15 @@ private theorem norm_fvl_lift_le_induced (p : Exponent) {C : ℝ} (hC : ConvexWi
     ‖FVLv.lift (Y := X) S.toLinearMap v‖ ≤ C * ‖induced p S (ofFVL p (E := E) |v|)‖ := by
   obtain ⟨ψ, hψ, hψnorm, hψval⟩ := StrongDual.exists_positive_dual_norming
     (x := |FVLv.lift (E := E) (Y := X) S.toLinearMap v|) (abs_nonneg _)
-  have h := positive_dual_fvl_lift_le p hC S |v| ψ hψ
-  rw [VecLatHom.map_abs, hψval, norm_abs_eq_norm] at h
-  apply h.trans
-  simpa only [one_mul] using mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_right hψnorm (le_trans zero_le_one hC.1))
-    (norm_nonneg (induced p S (ofFVL p (E := E) |v|)))
+  let f := induced p S (ofFVL p (E := E) |v|)
+  let lift := FVLv.lift (E := E) (Y := X) S.toLinearMap
+  calc
+    ‖lift v‖ = ψ (lift |v|) :=
+      (norm_abs_eq_norm (lift v)).symm.trans
+        (hψval.symm.trans (congrArg (fun x : X => ψ x) (lift.map_abs v).symm))
+    _ ≤ ‖ψ‖ * C * ‖f‖ := positive_dual_fvl_lift_le p hC S |v| ψ hψ
+    _ ≤ C * ‖f‖ := mul_le_mul_of_nonneg_right
+      (mul_le_of_le_one_left (zero_le_one.trans hC.1) hψnorm) (norm_nonneg f)
 
 /-- The algebraic free-vector-lattice lift into a p-convex Banach lattice satisfies the required
 sharp bound. -/
@@ -3434,11 +3095,10 @@ private theorem norm_fvl_lift_piLp (p : Exponent) (n : ℕ)
     (S : E →L[ℝ] PiLp p.1 (fun _ : Fin n => ℝ)) (v : FVLv E) :
     ‖FVLv.lift S.toLinearMap v‖ =
       scalarPSum p (fun i => ofFVL p (E := E) v ((piLpEvalCLM p n i).comp S)) := by
-  rw [scalarPSum_eq_piLp_norm]
-  congr 1
-  apply PiLp.ext
-  intro i
-  exact fvl_lift_piLp_apply p n S v i
+  have h : FVLv.lift (E := E) S.toLinearMap v =
+      WithLp.toLp p.1 (fun i => ofFVL p (E := E) v ((piLpEvalCLM p n i).comp S)) :=
+    PiLp.ext (fun i => fvl_lift_piLp_apply p n S v i)
+  exact (congrArg norm h).trans (scalarPSum_eq_piLp_norm p _).symm
 
 private theorem free_family_piLp_le (p : Exponent) (n : ℕ)
     (S : E →L[ℝ] PiLp p.1 (fun _ : Fin n => ℝ)) (f : Free p E) :
@@ -3509,8 +3169,8 @@ theorem fvl_lift_continuousMap_norm_le {K : Type*}
   change ‖g‖ ≤ ‖S‖ * ‖f‖
   refine (ContinuousMap.norm_le g (mul_nonneg (norm_nonneg S) (norm_nonneg f))).mpr ?_
   intro k
-  have h := free_eval_continuousMap_le p S f k
-  exact (congrArg norm (fvl_lift_continuousMap_apply p S v k)).le.trans h
+  exact (congrArg norm (fvl_lift_continuousMap_apply p S v k)).le.trans
+    (free_eval_continuousMap_le p S f k)
 
 end ContinuousMapLift
 
@@ -3522,11 +3182,8 @@ private theorem exists_bounded_linear_extension
     (e : V →ₗ[ℝ] W) (he : DenseRange e) (B : V →ₗ[ℝ] X)
     (C : ℝ) (hC : 0 ≤ C) (hB : ∀ z, ‖B z‖ ≤ C * ‖e z‖) :
     ∃ A : W →L[ℝ] X, (∀ z, A (e z) = B z) ∧ ‖A‖ ≤ C := by
-  let A := B.extendOfNorm e
-  refine ⟨A, ?_, ?_⟩
-  · exact LinearMap.extendOfNorm_eq he ⟨C, hB⟩
-  · apply A.opNorm_le_bound hC
-    exact LinearMap.norm_extendOfNorm_apply_le he C hB
+  exact ⟨B.extendOfNorm e, LinearMap.extendOfNorm_eq he ⟨C, hB⟩,
+    LinearMap.opNorm_extendOfNorm_le he hC hB⟩
 
 private theorem exists_algebraic_lift_extension (p : Exponent) {X : Type w}
     [NormedAddCommGroup X] [Lattice X] [IsOrderedAddMonoid X] [BanachLattice X]
@@ -3548,8 +3205,14 @@ private theorem algebraic_lift_extension_map_sup (p : Exponent) {X : Type w}
     A A.continuous (· ⊔ ·) (· ⊔ ·) (continuous_fst.sup continuous_snd)
     (continuous_fst.sup continuous_snd) ?_ f g
   intro v w
-  rw [← (ofFVL p (E := E)).map_sup' v w, VecLatHom.toFun_eq_coe, hA, hA, hA]
-  exact (FVLv.lift (E := E) (Y := X) S.toLinearMap).map_sup' v w
+  let e := ofFVL p (E := E)
+  let lift := FVLv.lift (E := E) (Y := X) S.toLinearMap
+  calc
+    A (e v ⊔ e w) = A (e (v ⊔ w)) :=
+      congrArg (fun x : Free p E => A x) (e.map_sup' v w).symm
+    _ = lift (v ⊔ w) := hA (v ⊔ w)
+    _ = lift v ⊔ lift w := lift.map_sup' v w
+    _ = A (e v) ⊔ A (e w) := congrArg₂ (· ⊔ ·) (hA v).symm (hA w).symm
 
 private theorem algebraic_lift_extension_map_inf (p : Exponent) {X : Type w}
     [NormedAddCommGroup X] [Lattice X] [IsOrderedAddMonoid X] [NormedVectorLattice X]
@@ -4529,16 +4192,9 @@ theorem induced_surjective_of [CompleteSpace E] [CompleteSpace F]
   have hQ : IsPConvex p QuotientSpace :=
     quotient_isPConvex p ⟨1, free_pConvex p⟩ J hJ
   let : IsClosed (T.ker : Set F) := T.isClosed_ker
-  let Tq : F ⧸ T.ker →L[ℝ] E := T.ker.liftQL T (le_refl _)
-  have hqinj : Tq.ker = ⊥ := by
-    change (T.ker.liftQ T.toLinearMap (le_refl _)).ker = ⊥
-    exact Submodule.ker_liftQ_eq_bot _ _ _ (le_refl _)
-  have hqsurj : Tq.range = ⊤ := by
-    change (T.ker.liftQ T.toLinearMap (le_refl _)).range = ⊤
-    rw [Submodule.range_liftQ]
-    exact LinearMap.range_eq_top.mpr hT
+  let Tq : (F ⧸ T.ker) ≃ₗ[ℝ] E := T.toLinearMap.quotKerEquivOfSurjective hT
   let TqEquiv : (F ⧸ T.ker) ≃L[ℝ] E :=
-    ContinuousLinearEquiv.ofBijective Tq hqinj hqsurj
+    Tq.toContinuousLinearEquivOfContinuous (T.ker.liftQL T le_rfl).continuous
   let qdelta : F →L[ℝ] QuotientSpace :=
     J.toSubmodule.mkQL.comp (delta p).toContinuousLinearMap
   have hker : T.ker ≤ qdelta.ker := by
@@ -4563,11 +4219,11 @@ theorem induced_surjective_of [CompleteSpace E] [CompleteSpace F]
     toContinuousLinearMap := R.comp L.toContinuousLinearMap
     map_sup' := composition.map_sup'
     map_inf' := composition.map_inf' }
-  have hTqmk (x : F) : TqEquiv (Submodule.Quotient.mk x) = T x := by
-    rfl
   have hST (x : F) : S (T x) = J.mkQ (delta p x) := by
-    change (T.ker.liftQL qdelta hker) (TqEquiv.symm (T x)) = J.mkQ (delta p x)
-    rw [← hTqmk x, TqEquiv.symm_apply_apply]
+    have hx : TqEquiv.symm (T x) = Submodule.Quotient.mk x :=
+      T.toLinearMap.quotKerEquivOfSurjective_symm_apply hT x
+    change (T.ker.liftQL qdelta hker) (TqEquiv.symm (T x)) = _
+    rw [hx]
     rfl
   have hRLdelta (x : E) : RL (delta p x) = delta p x := by
     obtain ⟨y, rfl⟩ := hT x

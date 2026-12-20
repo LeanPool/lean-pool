@@ -415,21 +415,7 @@ theorem parameter_failure_witness [CompleteSpace E] {p q : Exponent} (hpq : p < 
     change fvlFunction (finiteSupport (B n)) φ ≤ r φ
     rw [finiteSupport_support _ (hB n).1, hr]
     exact support_mono_compact (hB n).1.to_set hc (hB n).2 φ
-  have : Nontrivial E := by
-    by_contra h
-    have : Subsingleton E := not_nontrivial_iff_subsingleton.mp h
-    have hz : support K = (fun _ : Dual E => 0) := by
-      funext φ
-      have heq : (fun x : E => |φ x|) '' K = {0} := by
-        ext t
-        constructor
-        · rintro ⟨x, _, rfl⟩
-          simp [Subsingleton.elim x 0]
-        · rintro rfl
-          exact ⟨0, hac.1.zero_mem hne, by simp⟩
-      simp only [support, compactSupport, heq, csSup_singleton]
-    rw [hz, freeNormExt_zero] at hinf
-    exact ENNReal.zero_ne_top hinf
+  have : Nontrivial E := support_nontrivial_of_freeNormExt_eq_top p K hne hinf
   obtain ⟨e, he⟩ := exists_norm_eq E (c := 2) (by norm_num)
   let f (n : ℕ) : FVL E := (|FVLv.of e| - s n) ⊔ 0
   let G : Free q E := (|delta q e| - r) ⊔ 0
@@ -446,7 +432,7 @@ theorem parameter_failure_witness [CompleteSpace E] {p q : Exponent} (hpq : p < 
     have hle : |delta q e| ≤ r := sub_nonpos.mp (sup_le_iff.mp hG).1
     have hn := norm_le_norm_of_abs_le_abs (hle.trans (le_abs_self _))
     rw [(delta q).norm_map, he] at hn
-    linarith
+    exact (not_le_of_gt one_lt_two) (hn.trans hrnorm)
   · simp_rw [inclusion_ofFVL, hform]
     exact (tendsto_const_nhds.sub hlim).sup_nhds tendsto_const_nhds
   · intro n

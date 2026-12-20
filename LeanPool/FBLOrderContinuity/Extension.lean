@@ -78,10 +78,10 @@ target element G. Every image also dominates G, so the image sequence cannot dec
 to zero in order. Used in Theorem 4.1 and Propositions 4.12 and 5.2. -/
 def FVLFailureWitness (p q : Exponent) (T : LatticeOperator (Free p F) (Free q E)) : Prop :=
   ∃ f : ℕ → FVL F, (∀ n, 0 ≤ f n) ∧
-    DecreasesToZero (fun n => ofFVL p (f n)) ∧
+    DecreasesToZero (fun n => ofFVL p (E := F) (f n)) ∧
     ∃ G : Free q E, 0 < G ∧
-      Tendsto (fun n => T (ofFVL p (f n))) atTop (𝓝 G) ∧
-      ∀ n, G ≤ T (ofFVL p (f n))
+      Tendsto (fun n => T (ofFVL p (E := F) (f n))) atTop (𝓝 G) ∧
+      ∀ n, G ≤ T (ofFVL p (E := F) (f n))
 
 /-- Section 4: regularity of a specified vector sublattice. -/
 def IsRegularSublattice {X : Type u} [AddCommGroup X] [Lattice X]
@@ -117,15 +117,8 @@ private theorem poe_norm_bound (p : Exponent) (M : Submodule ℝ E) (C : ℝ)
           (by simpa only [one_mul] using
             mul_le_mul_of_nonneg_right h.1 (norm_nonneg (induced p M.subtypeL f)))
   · refine iSup_le fun n => iSup_le fun ψ => iSup_le fun hψ => ?_
-    let R : M →L[ℝ] FiniteLp p n :=
-      (PiLp.continuousLinearEquiv p.1 ℝ (fun _ : Fin n => ℝ)).symm.toContinuousLinearMap.comp
-        (ContinuousLinearMap.pi ψ)
-    have hR : ‖R‖ ≤ 1 := by
-      apply R.opNorm_le_bound zero_le_one
-      intro x
-      change ‖WithLp.toLp p.1 (fun i => ψ i x)‖ ≤ 1 * ‖x‖
-      simpa only [one_mul, scalarPSum_eq_piLp_norm] using
-        normAdmissible_eval_le_norm p ψ hψ x
+    let R : M →L[ℝ] FiniteLp p n := PiLp.ofFamily (p := p.1) ψ
+    have hR : ‖R‖ ≤ 1 := dualFamilyOperator_norm_le_one p ψ hψ
     obtain ⟨S, hS, hSnorm⟩ := h.2 n R
     let φ (i : Fin n) : Dual E := (PiLp.proj p.1 (fun _ : Fin n => ℝ) i).comp S
     have hφ (i : Fin n) : (φ i).comp M.subtypeL = ψ i := by
@@ -326,17 +319,16 @@ private theorem finiteSupport_generator_bound (p : Exponent) (M : Submodule ℝ 
   have hA : A.Nonempty := ⟨a, ha⟩
   have hle : |FVLv.of a| ≤ finiteSupport A := by
     simpa only [finiteSupport, dite_eq_left hA] using Finset.le_sup' (fun x : M => |FVLv.of x|) ha
-  have hfree : |delta p a| ≤ ofFVL p (E := M) (finiteSupport A) := by
-    simpa only [VecLatHom.map_abs, ofFVL_of] using (ofFVL p (E := M)).monotone hle
-  have himage : |induced p M.subtypeL (delta p a)| ≤
-      induced p M.subtypeL (ofFVL p (E := M) (finiteSupport A)) := by
-    change |(induced p M.subtypeL).toVecLatHom (delta p a)| ≤
-      (induced p M.subtypeL).toVecLatHom (ofFVL p (E := M) (finiteSupport A))
-    rw [← VecLatHom.map_abs]
-    exact (induced p M.subtypeL).toVecLatHom.monotone hfree
-  have hn := norm_le_norm_of_abs_le_abs (himage.trans (le_abs_self _))
-  rw [(induced_norm_generators p M.subtypeL).2, (delta p).norm_map] at hn
-  exact hn
+  let e := ofFVL p (E := M)
+  let J := (induced p M.subtypeL).toVecLatHom
+  have ha' : J (e (FVLv.of a)) = delta p (a : E) :=
+    (congrArg J (ofFVL_of p a)).trans ((induced_norm_generators p M.subtypeL).2 a)
+  have himage : |J (e (FVLv.of a))| ≤ J (e (finiteSupport A)) :=
+    ((J.comp e).map_abs (FVLv.of a)).ge.trans ((J.comp e).monotone hle)
+  calc
+    ‖a‖ = ‖J (e (FVLv.of a))‖ := ((congrArg norm ha').trans ((delta p).norm_map _)).symm
+    _ ≤ ‖J (e (finiteSupport A))‖ := norm_le_norm_of_abs_le_abs
+      (himage.trans (le_abs_self _))
 
 private theorem finiteSupport_compact_disk [CompleteSpace E] (p : Exponent)
     (M : Submodule ℝ E) (hM : IsClosed (M : Set E)) (A : Finset M) (hA : A.Nonempty) :
@@ -361,7 +353,7 @@ private theorem fvl_norm_separation (p : Exponent) (T : F →L[ℝ] E)
     (hb : ¬ BoundedBelow (induced p T)) (a b : ℝ) (ha : 0 < a) (hbpos : 0 < b) :
     ∃ v : FVL F, ‖ofFVL p (E := F) v‖ = a ∧ ‖induced p T (ofFVL p (E := F) v)‖ < b := by
   exact exists_core_norm_eq_and_image_norm_lt (ofFVL p (E := F)).toLinearMap
-    (denseRange_ofFVL p) (induced p T).toContinuousLinearMap hb ha hbpos
+    (denseRange_ofFVL p (E := F)) (induced p T).toContinuousLinearMap hb ha hbpos
 
 private theorem finiteSupport_norm_separation [CompleteSpace E] (p : Exponent)
     (hp : p.IsFinite) (M : Submodule ℝ E) (hM : IsClosed (M : Set E))
@@ -371,27 +363,41 @@ private theorem finiteSupport_norm_separation [CompleteSpace E] (p : Exponent)
   obtain ⟨v, hv, hsmall⟩ := fvl_norm_separation p M.subtypeL hb a (b / 2) ha (half_pos hbpos)
   obtain ⟨A, hA, hnorm⟩ := finite_support_majorant p hp M hM v (b / 2) (half_pos hbpos)
   have hmajor : ‖ofFVL p (E := M) v‖ ≤ ‖ofFVL p (E := M) (finiteSupport A)‖ :=
-    norm_le_norm_of_abs_le_abs ((free_le_iff p _ _).mpr fun ψ => (hA ψ).trans (le_abs_self _))
-  refine ⟨A, ?_, hv ▸ hmajor, by linarith⟩
+    norm_le_norm_of_abs_le_abs
+      ((free_le_iff p (E := M) _ _).mpr fun ψ => (hA ψ).trans (le_abs_self _))
+  refine ⟨A, ?_, hv ▸ hmajor,
+    (hnorm.trans_le (add_le_add hsmall.le le_rfl)).trans_eq (add_halves b)⟩
   by_contra hne
   have hz : finiteSupport A = 0 := by simp [finiteSupport, hne]
-  rw [hz, map_zero, norm_zero, hv] at hmajor
-  exact ha.not_ge hmajor
+  have hn : ‖ofFVL p (E := M) (finiteSupport A)‖ = 0 :=
+    (congrArg (fun v : FVL M => ‖ofFVL p (E := M) v‖) hz).trans
+      ((congrArg norm (map_zero (ofFVL p (E := M)))).trans (norm_zero : ‖(0 : Free p M)‖ = 0))
+  exact ha.not_ge (hv.symm.le.trans (hmajor.trans hn.le))
+
+private theorem map_positive_difference {X : Type u} {Y : Type v}
+    [AddCommGroup X] [Lattice X] [IsOrderedAddMonoid X] [VectorLattice X]
+    [AddCommGroup Y] [Lattice Y] [IsOrderedAddMonoid Y] [VectorLattice Y]
+    (T : VecLatHom X Y) (x y : X) :
+    T ((|x| - y) ⊔ 0) = (|T x| - T y) ⊔ 0 := by
+  simp only [SupHomClass.map_sup, map_sub, VecLatHom.map_abs, map_zero]
 
 private theorem ofFVL_positive_difference (p : Exponent) (e : E) (q : FVL E) :
     ofFVL p (E := E) ((|FVLv.of e| - q) ⊔ 0) = (|delta p e| - ofFVL p (E := E) q) ⊔ 0 := by
-  simp only [SupHomClass.map_sup, map_sub, VecLatHom.map_abs, ofFVL_of, map_zero]
+  let embed := ofFVL p (E := E)
+  exact (map_positive_difference embed (FVLv.of e) q).trans
+    (congrArg (fun f : Free p E => (|f| - embed q) ⊔ 0) (ofFVL_of p e))
 
 private theorem induced_positive_difference (p : Exponent) (M : Submodule ℝ E)
     (e : M) (q : FVL M) :
     induced p M.subtypeL (ofFVL p (E := M) ((|FVLv.of e| - q) ⊔ 0)) =
       (|delta p (e : E)| - induced p M.subtypeL (ofFVL p (E := M) q)) ⊔ 0 := by
-  rw [ofFVL_positive_difference]
-  change (induced p M.subtypeL).toVecLatHom _ = _
-  simp only [SupHomClass.map_sup, map_sub, VecLatHom.map_abs, map_zero]
-  rw [show (induced p M.subtypeL).toVecLatHom (delta p e) = delta p (e : E) from
-    (induced_norm_generators p M.subtypeL).2 e]
-  rfl
+  let J := (induced p M.subtypeL).toVecLatHom
+  let g := ofFVL p (E := M) q
+  have hgen : J (delta p e) = delta p (e : E) := (induced_norm_generators p M.subtypeL).2 e
+  calc
+    _ = J ((|delta p e| - g) ⊔ 0) := congrArg J (ofFVL_positive_difference p e q)
+    _ = (|J (delta p e)| - J g) ⊔ 0 := map_positive_difference J (delta p e) g
+    _ = _ := congrArg (fun f : Free p E => (|f| - J g) ⊔ 0) hgen
 
 private theorem positive_difference_pos {X : Type*} [NormedAddCommGroup X]
     [Lattice X] [IsOrderedAddMonoid X] [NormedVectorLattice X]
@@ -522,21 +528,7 @@ theorem poe_necessity [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
   have hupper (n : ℕ) : inclusionMap (q n) ≤ ∑' k, r k := by
     rw [hqimage]
     exact hrsum.sum_le_tsum _ (fun k _ => hrpos k)
-  have : Nontrivial M := by
-    by_contra h
-    have : Subsingleton M := not_nontrivial_iff_subsingleton.mp h
-    have hz : support (seriesDisk K) = (fun _ : Dual M => 0) := by
-      funext ψ
-      have himage : (fun x : M => |ψ x|) '' seriesDisk K = {0} := by
-        ext t
-        constructor
-        · rintro ⟨x, _, rfl⟩
-          simp [Subsingleton.elim x 0]
-        · rintro rfl
-          exact ⟨0, hDac.1.zero_mem hDne, by simp⟩
-      simp only [support, compactSupport, himage, csSup_singleton]
-    rw [hz, freeNormExt_zero] at hinf
-    exact ENNReal.zero_ne_top hinf
+  have : Nontrivial M := support_nontrivial_of_freeNormExt_eq_top p _ hDne hinf
   obtain ⟨e, he⟩ := exists_norm_eq M (c := ‖∑' n, r n‖ + 1) (by positivity)
   have hw := failure_witness_of_compact_support p hp M hM (seriesDisk K) hDne hDac hDc
     hinf q hq hqmono hpoint (∑' n, r n) hlim hupper e (by rw [he]; linarith)
@@ -650,14 +642,13 @@ private theorem induced_range_reduction [CompleteSpace E] [CompleteSpace F]
   have hUi : Function.Injective U :=
     induced_injective_of p T.rangeRestrict (fun _ _ h => hTi (congrArg Subtype.val h))
   have hUs : Function.Surjective U :=
-    induced_surjective_of p T.rangeRestrict (by rintro ⟨_, x, rfl⟩; exact ⟨x, rfl⟩)
+    induced_surjective_of p T.rangeRestrict T.toLinearMap.surjective_rangeRestrict
   let e : Free p F ≃o Free p T.range :=
     OrderIso.ofSurjective
       { toFun := U
         inj' := hUi
         map_rel_iff' := ⟨U.toVecLatHom.le_of_map_le hUi, fun h => U.toVecLatHom.monotone h⟩ } hUs
   have hzero : e 0 = 0 := map_zero U.toContinuousLinearMap
-  have hinvzero : e.symm 0 = 0 := by rw [← hzero, e.symm_apply_apply]
   have hfactor (f : Free p F) :
       induced p T.range.subtypeL (U f) = induced p T f := by
     have h := induced_comp p T.range.subtypeL T.rangeRestrict
