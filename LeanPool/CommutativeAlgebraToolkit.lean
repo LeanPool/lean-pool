@@ -19,6 +19,8 @@ public import LeanPool.CommutativeAlgebraToolkit.IsAdicCompleteOfIsNilpotent
 public import LeanPool.CommutativeAlgebraToolkit.IsNoetherianRingIffFinitePresentation
 public import LeanPool.CommutativeAlgebraToolkit.IsPerfectNormalClosure
 public import LeanPool.CommutativeAlgebraToolkit.IsSimpleModuleTrace
+public import LeanPool.CommutativeAlgebraToolkit.JacobsonFormula
+public import LeanPool.CommutativeAlgebraToolkit.LocalSplitExact
 public import LeanPool.CommutativeAlgebraToolkit.MonoidGroupCompletion
 public import LeanPool.CommutativeAlgebraToolkit.NoetherianIsOpenOfStableUnderGeneralization
 public import LeanPool.CommutativeAlgebraToolkit.PolynomialIntegerValued
@@ -47,7 +49,10 @@ Main declarations: `Polynomial.intValuedBasis`, `Polynomial.exists_eq_sum_intCas
   `MvPolynomial.irreducible_esymmAlgEquiv_symm_vandermonde_sq`,
   `MvPolynomial.irreducible_esymmAlgEquiv_symm_vandermonde`, `Unimodular.ker_sum_int`,
   `Unimodular.ker_sum_zmod`, `Unimodular.ker_sum_field`,
-  `LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq`
+  `LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq`,
+  `JacobsonFormula.add_pow_eq_add_sum_lieTerm`, `Derivation.powChar_add`,
+  `IsLocalRing.exact_lTensor_of_exact_lTensor_residueField`,
+  `IsLocalRing.exists_isCompl_of_exact_lTensor_residueField`
 Tags: commutative-algebra, integer-valued-polynomials, injective-modules, hasse-derivatives
-MSC: 13C11, 13E05, 13F20, 13N15, 11C08, 13A50, 20F05, 13C10
+MSC: 13C11, 13E05, 13F20, 13N15, 11C08, 13A50, 20F05, 13C10, 17B50, 13H99
 -/
