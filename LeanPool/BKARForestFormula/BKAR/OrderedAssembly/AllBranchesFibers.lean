@@ -664,7 +664,7 @@ theorem rootBoundarySupportOrderContribution_singleton_eq_orderedContribution
         [a] ρ := by
   have hnonempty : (ForestIndex.singleton a : ForestIndex V).edges ≠ ∅ := by
     rw [ForestIndex.singleton_edges]
-    exact Finset.singleton_ne_empty a
+    exact (Finset.singleton_nonempty a).ne_empty
   rw [rootBoundarySupportOrderContribution_eq_treeFiber_of_edges_ne_empty
     choices ρ (ForestIndex.singleton a) [a] hnonempty]
   rw [boundarySupportOrderTreeFiber_empty_singleton_eq_localBoundary]

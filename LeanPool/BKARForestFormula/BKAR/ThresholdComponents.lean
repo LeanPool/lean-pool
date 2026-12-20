@@ -40,7 +40,7 @@ finite partition leaves exactly the indicator of the part containing `z`.
 theorem sum_parts_indicator_pair
     (P : Finpartition (Finset.univ : Finset V)) (r : ℝ) (z w : V) :
     (∑ c : {c : Finset V // c ∈ P.parts},
-        if z ∈ c.1 ∧ w ∈ c.1 then r else 0) =
+        if z ∈ c.val ∧ w ∈ c.val then r else 0) =
       if w ∈ P.part z then r else 0 := by
   classical
   let cz : {c : Finset V // c ∈ P.parts} :=
@@ -49,20 +49,20 @@ theorem sum_parts_indicator_pair
   · rw [Finset.sum_eq_single cz]
     · simp [cz, hw]
     · intro c _ hc
-      have hz_not : z ∉ c.1 := by
+      have hz_not : z ∉ c.val := by
         intro hz
         apply hc
         apply Subtype.ext
-        exact (P.part_eq_of_mem c.2 hz).symm
+        exact (P.part_eq_of_mem c.property hz).symm
       simp [hz_not]
     · intro hcz
       exact False.elim (hcz (Finset.mem_univ cz))
   · rw [ite_eq_right hw]
     apply Finset.sum_eq_zero
     intro c _
-    by_cases hz : z ∈ c.1
-    · have hpart : P.part z = c.1 := P.part_eq_of_mem c.2 hz
-      have hwc : w ∉ c.1 := by
+    by_cases hz : z ∈ c.val
+    · have hpart : P.part z = c.val := P.part_eq_of_mem c.property hz
+      have hwc : w ∉ c.val := by
         intro hwc
         exact hw (by rwa [hpart])
       simp [hz, hwc]
@@ -214,7 +214,7 @@ component indicator of the threshold component containing `z`.
 theorem sum_thresholdPartition_parts_indicator_pair
     (F : Forest V) (u : F.EdgeParam → ℝ) (s r : ℝ) (z w : V) :
     (∑ c : {c : Finset V // c ∈ (F.thresholdPartition u s).parts},
-        if z ∈ c.1 ∧ w ∈ c.1 then r else 0) =
+        if z ∈ c.val ∧ w ∈ c.val then r else 0) =
       if w ∈ F.thresholdComponent u s z then r else 0 := by
   simpa [thresholdComponent] using!
     (Finpartition.sum_parts_indicator_pair
