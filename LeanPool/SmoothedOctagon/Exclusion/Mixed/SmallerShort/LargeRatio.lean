@@ -387,6 +387,16 @@ private theorem lgr_P0 {S u : ℝ} (hS : 5 ≤ S) (hS10 : S ≤ 10) (hu : 3 / 4 
     ring
   linarith
 
+/-- A convex combination of two positive values is positive. -/
+private theorem lgr_positive_combination {weight left right : ℝ}
+    (weight_nonneg : 0 ≤ weight) (weight_le_one : weight ≤ 1)
+    (left_pos : 0 < left) (right_pos : 0 < right) :
+    0 < (1 - weight) * left + weight * right := by
+  rcases lt_or_eq_of_le weight_nonneg with positive | zero_weight
+  · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr weight_le_one) left_pos.le)
+      (mul_pos positive right_pos)
+  · simpa only [← zero_weight, sub_zero, one_mul, zero_mul, add_zero] using left_pos
+
 /-- The completed-square numerator of the `A₂ < 0` slope bound, multiplied by `S²`, is positive on
 `5 ≤ S ≤ 10`, `3/4 ≤ u ≤ 13/16`, `0 ≤ a ≤ 11/45` (concave in `a` and, at `a = 11/45`, in `u`). -/
 private theorem lgr_P_pos {S u a : ℝ} (hS : 5 ≤ S) (hS10 : S ≤ 10) (hu : 3 / 4 ≤ u)
@@ -411,15 +421,11 @@ private theorem lgr_P_pos {S u a : ℝ} (hS : 5 ≤ S) (hS10 : S ≤ 10) (hu : 3
   set P1 := (1 - 16 * (u - 3 / 4)) * P1a + 16 * (u - 3 / 4) * P1b +
     S ^ 2 * (S ^ 2 + 450 * S + 900) / 225 * ((u - 3 / 4) * (13 / 16 - u)) with hP1
   have hP1pos : 0 < P1 := by
-    have k1 := mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - 16 * (u - 3 / 4)) h1.le
-    have k2 := mul_nonneg (by linarith : (0 : ℝ) ≤ 16 * (u - 3 / 4)) h2.le
-    have k3 := mul_nonneg (by positivity : (0 : ℝ) ≤ S ^ 2 * (S ^ 2 + 450 * S + 900) / 225)
-      (mul_nonneg (sub_nonneg.2 hu) (sub_nonneg.2 hu'))
-    rcases le_total u (25 / 32) with hu2 | hu2
-    · have := mul_pos (by linarith : (0 : ℝ) < 1 - 16 * (u - 3 / 4)) h1
-      linarith
-    · have := mul_pos (by linarith : (0 : ℝ) < 16 * (u - 3 / 4)) h2
-      linarith
+    have interpolation := lgr_positive_combination
+      (show 0 ≤ 16 * (u - 3 / 4) by linarith only [hu])
+      (show 16 * (u - 3 / 4) ≤ 1 by linarith only [hu']) h1 h2
+    exact add_pos_of_pos_of_nonneg interpolation
+      (mul_nonneg (by positivity) (mul_nonneg (sub_nonneg.mpr hu) (sub_nonneg.mpr hu')))
   have hk := mul_nonneg (mul_nonneg ha0 (sub_nonneg.2 ha))
     (sq_nonneg (S ^ 2 * u - S ^ 2 + S - 1))
   have e : -9 * S ^ 4 * a ^ 2 * u ^ 2 / 16 + 9 * S ^ 4 * a ^ 2 * u / 8 - 9 * S ^ 4 * a ^ 2
@@ -434,13 +440,10 @@ private theorem lgr_P_pos {S u a : ℝ} (hS : 5 ≤ S) (hS10 : S ≤ 10) (hu : 3
         9 / 16 * (a * (11 / 45 - a) * (S ^ 2 * u - S ^ 2 + S - 1) ^ 2) := by
     rw [hP1]; ring
   rw [e]
-  have k0 := mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - 45 * a / 11) h0.le
-  have k1 := mul_nonneg (by linarith : (0 : ℝ) ≤ 45 * a / 11) hP1pos.le
-  rcases le_total a (11 / 90) with ha2 | ha2
-  · have := mul_pos (by linarith : (0 : ℝ) < 1 - 45 * a / 11) h0
-    linarith
-  · have := mul_pos (by linarith : (0 : ℝ) < 45 * a / 11) hP1pos
-    linarith
+  have interpolation := lgr_positive_combination
+    (show 0 ≤ 45 * a / 11 by positivity)
+    (show 45 * a / 11 ≤ 1 by linarith only [ha]) h0 hP1pos
+  exact add_pos_of_pos_of_nonneg interpolation (mul_nonneg (by norm_num) hk)
 
 /-- `16S²(KBar² - 3𝒜) < 0` for `17/5 ≤ S ≤ 5`, `0 ≤ z < 11/5`. -/
 private theorem lgr_Kbar {S z : ℝ} (hS : 17 / 5 ≤ S) (hS5 : S ≤ 5) (hz0 : 0 ≤ z)
@@ -870,11 +873,9 @@ private theorem lgr_N117 {S u : ℝ} (hS : 17 / 5 ≤ S) (hu : 3 / 4 ≤ u) (hu'
         687889 * t ^ 2 / 25088 + 640645 * t / 12544 + 39541839 / 1254400) +
       (u - 3 / 4) * (13 / 16 - u) * ((t + 17 / 5) ^ 2 * (5 * (t + 17 / 5) + 4) ^ 2 / 4) := by ring
   rw [e]
-  have k1 := mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - 16 * (u - 3 / 4)) pa.le
-  have k2 := mul_nonneg (by linarith : (0 : ℝ) ≤ 16 * (u - 3 / 4)) pb.le
-  rcases le_total u (25 / 32) with h | h
-  · have := mul_pos (by linarith : (0 : ℝ) < 1 - 16 * (u - 3 / 4)) pa; linarith
-  · have := mul_pos (by linarith : (0 : ℝ) < 16 * (u - 3 / 4)) pb; linarith
+  exact add_pos_of_pos_of_nonneg (lgr_positive_combination
+    (show 0 ≤ 16 * (u - 3 / 4) by linarith only [hu])
+    (show 16 * (u - 3 / 4) ≤ 1 by linarith only [hu']) pa pb) hw
 
 /-- `N₁(s) > 0` on `0 ≤ s ≤ 1/7`: concave in `s`, or convex with `N₁'(1/7) < 0`. -/
 private theorem lgr_N1s {s S u H : ℝ} (hs : 0 ≤ s) (hs7 : s ≤ 1 / 7) (hS : 17 / 5 ≤ S)
@@ -899,12 +900,9 @@ private theorem lgr_N1s {s S u H : ℝ} (hs : 0 ≤ s) (hs7 : s ≤ 1 / 7) (hS :
   · have e : N0 + s * L1 + s ^ 2 * Q1 = (1 - 7 * s) * N0 + 7 * s * (N0 + 1 / 7 * L1 +
         (1 / 7) ^ 2 * Q1) + (-Q1) * (s * (1 / 7 - s)) := by ring
     rw [e]
-    have k1 := mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - 7 * s) h0.le
-    have k2 := mul_nonneg (by linarith : (0 : ℝ) ≤ 7 * s) hN7.le
-    have k3 := mul_nonneg (by linarith : (0 : ℝ) ≤ -Q1) hss
-    rcases le_total s (1 / 14) with hs2 | hs2
-    · have := mul_pos (by linarith : (0 : ℝ) < 1 - 7 * s) h0; linarith
-    · have := mul_pos (by linarith : (0 : ℝ) < 7 * s) hN7; linarith
+    exact add_pos_of_pos_of_nonneg (lgr_positive_combination
+      (show 0 ≤ 7 * s by positivity) (show 7 * s ≤ 1 by linarith only [hs7]) h0 hN7)
+      (mul_nonneg (neg_nonneg.mpr hc) hss)
   · -- convex: `S(L₁ + 2Q₁/7) < 0`
     have hW : S * (L1 + 2 / 7 * Q1) < 0 := by
       have e : 4 * S ^ 2 * (S * (L1 + 2 / 7 * Q1)) = -5 * S * (2 * S - 1) * (23 * S - 4) +
@@ -1000,16 +998,13 @@ private theorem lgr_Psi_pos {S u a Δ σ H : ℝ} (hS : 17 / 5 ≤ S) (hS10 : S 
     mul_nonneg (mul_nonneg (by positivity) hf2) (mul_nonneg ha0 (by linarith))
   have k4 := sq_nonneg (10 * u * Δ * σ - (2 * u - 5 * H / 2 + 5 * ((1 - a) * H +
     (2 * S - 1) * a) * σ))
-  have k1 := mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - a) hN0.le
-  have k2 := mul_nonneg ha0 hN1.le
   have hpos : 0 < 20 * u * (1 - σ * (5 / 2 * (2 * (1 - a) + S * a + Δ * -H) + 1 +
       (2 * Δ * u + (1 - a) * -H - (2 * S - 1) * a)) +
       5 * σ ^ 2 * ((1 - a) ^ 2 + (1 - a) * (S * a) + (S * a) ^ 2 + Δ ^ 2 * u +
         Δ * (1 - a) * -H - Δ * (2 * S - 1) * a)) := by
     rw [e]
-    rcases le_total a (1 / 2) with ha2 | ha2
-    · have := mul_pos (by linarith : (0 : ℝ) < 1 - a) hN0; linarith
-    · have := mul_pos (by linarith : (0 : ℝ) < a) hN1; linarith
+    exact add_pos_of_pos_of_nonneg
+      (add_pos_of_pos_of_nonneg (lgr_positive_combination ha0 ha1 hN0 hN1) k3) k4
   exact pos_of_mul_pos_right hpos (by linarith)
 
 /-- **The `τ = 2` face can be pushed**: for `12/5 ≤ x ≤ 9`, `1 ≤ α ≤ x ≤ β`, the *actual*
