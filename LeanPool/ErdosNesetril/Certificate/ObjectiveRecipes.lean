@@ -43,10 +43,9 @@ theorem CertifiedLabel.key_eq {n : Fin 6} (p : CertifiedLabel n) :
   rw [CertifiedLabel.key, allMaskCaches_eq]
   exact cachedSerialize_eq _ _ _ _ _
 
-variable {V : Type*} [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj]
+variable {V : Type*} [Fintype V] (H : SimpleGraph V) [DecidableRel H.Adj]
   (w : Edge H → ℝ) (D : ℕ)
 
-omit [DecidableEq V] in
 theorem CertifiedLabel.density_eq {n : Fin 6} (p : CertifiedLabel n) :
     tK p.pattern H w D =
       density H w D p.data.adjacent p.data.firstMark p.data.secondMark
@@ -69,7 +68,6 @@ def labelWithLeaves {n : Fin 6} (mask : ActiveMask n)
   firstAdjacent := hp
   secondAdjacent := hq
 
-omit [DecidableEq V] in
 theorem labelWithLeaves_density {n : Fin 6} (mask : ActiveMask n)
     (p q : Fin (n.val + 2) × Fin (n.val + 2)) (leaves : Fin (n.val + 2) → ℕ)
     (fits conn hp hq) :
@@ -210,7 +208,6 @@ private theorem surv_value (k : Fin 3) (parents : Fin k.val → Fin 4)
   intro a
   exact labelWithLeaves_density H w D _ _ _ _ _ _ _ _
 
-omit [DecidableEq V] in
 private theorem constant_value (hw : w ≠ 0) :
     tK constantLabel.pattern H w D = 1 := by
   rw [CertifiedLabel.density_eq]
@@ -220,7 +217,6 @@ private theorem constant_value (hw : w ≠ 0) :
   rw [hh]
   exact density_singleEdge H w D hw
 
-omit [DecidableEq V] in
 /-- Evaluating the recipe gives exactly the objective in the normalized loss inequality. -/
 theorem objectivePatternTerms_value (hw : w ≠ 0) :
     (objectivePatternTerms.map fun (p, c) => (c : ℝ) * tK p H w D).sum =
@@ -236,7 +232,6 @@ theorem objectivePatternTerms_value (hw : w ≠ 0) :
   push_cast
   ring
 
-omit [DecidableEq V] in
 /-- The executable objective table is the sparse collection of the
 proved normalized loss expansion. -/
 theorem checkedObjective_value (table : Std.HashMap PatternKey ℚ) (h : checkedObjective = some
