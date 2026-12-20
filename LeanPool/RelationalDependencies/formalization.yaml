@@ -6,13 +6,14 @@ project:
     dependency X → Y when tuples that agree on X agree on Y, and a multivalued dependency X ↠
     Y when two tuples that agree on X can be recombined along Y inside the relation. The main
     result is the completeness theorem of Beeri, Fagin and Howard: over a finite set of attributes,
-    their inference rules derive exactly the functional and multivalued dependencies that hold
-    in every relation satisfying the given ones. The proof uses the dependency basis and an explicit
-    counterexample relation. The project also proves Armstrong''s theorem for functional dependencies
-    alone, Fagin''s characterization of multivalued dependencies by lossless joins, the correctness
-    of the attribute closure algorithm, the decomposition of a schema into parts in Boyce–Codd
-    normal form with its losslessness, and the formula for the least number of rows to remove
-    for a functional dependency to hold.'
+    the Entails rules derive exactly the functional and multivalued dependencies that hold in every
+    relation satisfying the given ones. The presentation uses same-set functional augmentation and
+    whole-universe multivalued complementation, and derives multivalued reflexivity from functional
+    reflexivity and replication. The proof uses the dependency basis and an explicit counterexample
+    relation. The project also proves soundness and completeness for individual functional
+    dependencies, Fagin''s characterization of multivalued dependencies by lossless joins, the
+    correctness of the attribute closure algorithm, lossless decomposition into Boyce–Codd normal
+    form, and the minimum number of rows to remove for a functional dependency to hold.'
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -25,6 +26,15 @@ sources:
     (C. Beeri, R. Fagin, J. H. Howard)
   id: https://doi.org/10.1145/509404.509414
   relationship: formalizes
+- title: Dependency structures of data base relationships (W. W. Armstrong)
+  id: https://apollo.inf.upol.cz/~urbanec/teaching/2021/data2/files/armstrong.pdf
+  relationship: background
+- title: Functional dependencies in a relational database and propositional logic (R. Fagin)
+  id: https://doi.org/10.1147/rd.216.0534
+  relationship: adapts
+- title: A Coq formalization of the relational data model (V. Benzaken, É. Contejean, S. Dumbrava)
+  id: https://doi.org/10.1007/978-3-642-54833-8_11
+  relationship: background
 - title: Multivalued dependencies and a new normal form for relational databases (R. Fagin)
   id: https://doi.org/10.1145/320557.320571
   relationship: formalizes

@@ -17,7 +17,8 @@ public import Mathlib.Tactic.Common
 
 A relation over a type of attributes `U` is a set of tuples `U → V`. It satisfies the functional
 dependency `X → Y`, for finite sets of attributes `X` and `Y`, when two of its tuples that agree
-on `X` agree on `Y` (`Sat`). Armstrong's three rules derive dependencies from a set `F` of them
+on `X` agree on `Y` (`Sat`). The standard three-rule presentation of Armstrong's axioms
+derives dependencies from a set `F` of them
 (`Derives`):
 
 * reflexivity: `X → Y` whenever `Y ⊆ X`;
@@ -28,15 +29,25 @@ on `X` agree on `Y` (`Sat`). Armstrong's three rules derive dependencies from a 
 
 * `sat_of_derives`: the rules are sound: a relation satisfying `F` satisfies every dependency
   derived from `F`.
-* `derives_of_sat`: they are complete: a dependency satisfied by every relation that satisfies
-  `F` is derived from `F`. The proof builds Armstrong's relation, two tuples that agree exactly
-  on the closure of `X`.
+* `derives_of_sat`: they are complete for individual dependencies. The proof tests the
+  implication on two tuples that agree exactly on the closure of `X`.
 * `derives_iff_subset_closure`: `X → Y` is derived exactly when `Y` lies in the closure of `X`.
+
+Armstrong's original theorem characterizes closed families on a finite schema by a relation
+realizing the whole family. Here the attribute type `U` may be infinite and the two sides of
+each dependency are finite. The individual-implication statement corresponds to Fagin's
+Dependency Completeness Theorem, using the three rules presented in Benzaken, Contejean and
+Dumbrava, §5.1.
 
 ## References
 
 * W. W. Armstrong, *Dependency structures of data base relationships*, Information Processing 74,
-  North-Holland, 1974, 580–583.
+  North-Holland, 1974, 580–583, Theorem 5.
+* R. Fagin, *Functional dependencies in a relational database and propositional logic*,
+  IBM Journal of Research and Development 21 (1977), 534–544, §3,
+  doi:10.1147/rd.216.0534.
+* V. Benzaken, É. Contejean and S. Dumbrava, *A Coq formalization of the relational data model*,
+  ESOP 2014, §5.1, doi:10.1007/978-3-642-54833-8_11.
 -/
 
 @[expose] public section
@@ -48,6 +59,11 @@ variable {U V : Type*}
 /-- Two tuples agree on a set of attributes. -/
 def Agree (X : Finset U) (t s : U → V) : Prop :=
   ∀ a ∈ X, t a = s a
+
+/-- The parts `D` lose nothing of the table `T` on `S`: a tuple that agrees on each part with
+some tuple of `T` agrees on `S` with a single tuple of `T`. -/
+def Lossless (T : Set (U → V)) (S : Finset U) (D : List (Finset U)) : Prop :=
+  ∀ t : U → V, (∀ A ∈ D, ∃ u ∈ T, Agree A t u) → ∃ u ∈ T, Agree S t u
 
 /-- A relation satisfies `X → Y` when two of its tuples that agree on `X` agree on `Y`. -/
 def Sat (T : Set (U → V)) (X Y : Finset U) : Prop :=
@@ -127,7 +143,8 @@ private theorem true_eq_iff (P : Prop) : (True = P) ↔ P :=
   ⟨fun h ↦ h ▸ trivial, fun h ↦ (eq_true h).symm⟩
 
 /-- **Completeness.** A dependency satisfied by every relation that satisfies `F` is derived
-from `F`. Armstrong's relation has two tuples, which agree exactly on the closure of `X`. -/
+from `F`. The countermodel for a non-derivable dependency consists of two tuples that agree
+exactly on the closure of `X`. -/
 theorem derives_of_sat {X Y : Finset U}
     (h : ∀ T : Set (U → Prop), (∀ p ∈ F, Sat T p.1 p.2) → Sat T X Y) : Derives F X Y := by
   let t : U → Prop := fun _ ↦ True
@@ -153,8 +170,9 @@ theorem derives_of_sat {X Y : Finset U}
       Derives.refl (Finset.singleton_subset_iff.2 ha))
   exact derives_iff_subset_closure.2 ((hagree Y).1 hXY)
 
-/-- **Armstrong's theorem.** The three rules derive exactly the dependencies that hold in every
-relation satisfying `F`. -/
+/-- **Soundness and completeness for individual functional dependencies.** The three rules derive
+a dependency with finite sides exactly when every truth-valued relation satisfying `F` satisfies
+it. The attribute type may be infinite. -/
 theorem derives_iff_sat {X Y : Finset U} :
     Derives F X Y ↔ ∀ T : Set (U → Prop), (∀ p ∈ F, Sat T p.1 p.2) → Sat T X Y :=
   ⟨fun h _ hT ↦ sat_of_derives hT h, derives_of_sat⟩

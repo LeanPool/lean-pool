@@ -9,15 +9,17 @@ public import Mathlib.Data.Finset.BooleanAlgebra
 public import Mathlib.Data.Finset.Union
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Tactic.Tauto
-public import LeanPool.RelationalDependencies.BoyceCodd
+public import LeanPool.RelationalDependencies.Armstrong
 
 /-!
 # Functional and multivalued dependencies together
 
 Over a finite type of attributes `U`, a relation satisfies the multivalued dependency `X ↠ Y` when
 two of its tuples that agree on `X` can be recombined: the relation contains the tuple equal to the
-first on `Y` and to the second elsewhere (`SatMulti`). `Entails` is the system of inference rules
-of Beeri, Fagin and Howard for functional and multivalued dependencies.
+first on `Y` and to the second elsewhere (`SatMulti`). `Entails` uses a presentation of the
+rules of Beeri, Fagin and Howard with same-set functional augmentation and multivalued
+complementation relative to the whole attribute universe. Multivalued reflexivity follows
+from functional reflexivity and replication.
 
 ## Main statements
 
@@ -97,8 +99,9 @@ def Satisfies (T : Set (U → V)) : Dependency U → Prop
 
 open Dependency
 
-/-- The rules of Beeri, Fagin and Howard: Armstrong's three for functional dependencies, three for
-multivalued ones, and two that relate the two kinds. -/
+/-- A presentation of the Beeri–Fagin–Howard rules with same-set functional augmentation and
+whole-universe multivalued complementation. Functional reflexivity followed by replication
+gives multivalued reflexivity. -/
 inductive Entails (D : Set (Dependency U)) : Dependency U → Prop
   | mem {d : Dependency U} : d ∈ D → Entails D d
   | refl {X Y : Finset U} : Y ⊆ X → Entails D (functional X Y)
@@ -203,25 +206,25 @@ theorem satisfies_of_entails {D : Set (Dependency U)} {T : Set (U → V)}
 
 variable {D : Set (Dependency U)} {X Y Z : Finset U}
 
-/-- Armstrong's rules are among the rules: what they derive from the functional dependencies of `D`
-is derived here. -/
-theorem Entails.of_derives (h : Derives {p | functional p.1 p.2 ∈ D} X Y) :
+private theorem entails_of_derives_of_premises {F : Set (Finset U × Finset U)}
+    (premises : ∀ p ∈ F, Entails D (functional p.1 p.2)) (h : Derives F X Y) :
     Entails D (functional X Y) := by
   induction h with
-  | mem hp => exact .mem hp
+  | mem hp => exact premises _ hp
   | refl hYX => exact .refl hYX
   | augment Z _ ih => exact .augment Z ih
   | trans _ _ ih₁ ih₂ => exact .trans ih₁ ih₂
 
+/-- Armstrong's rules are among the rules: what they derive from the functional dependencies of `D`
+is derived here. -/
+theorem Entails.of_derives (h : Derives {p | functional p.1 p.2 ∈ D} X Y) :
+    Entails D (functional X Y) :=
+  entails_of_derives_of_premises (fun _ hp ↦ .mem hp) h
+
 /-- Functional dependencies derived by the rules are closed under Armstrong's rules. -/
 theorem derives_iff_entails :
-    Derives {p | Entails D (functional p.1 p.2)} X Y ↔ Entails D (functional X Y) := by
-  refine ⟨fun h ↦ ?_, fun h ↦ .mem h⟩
-  induction h with
-  | mem hp => exact hp
-  | refl hYX => exact .refl hYX
-  | augment Z _ ih => exact .augment Z ih
-  | trans _ _ ih₁ ih₂ => exact .trans ih₁ ih₂
+    Derives {p | Entails D (functional p.1 p.2)} X Y ↔ Entails D (functional X Y) :=
+  ⟨entails_of_derives_of_premises (fun _ hp ↦ hp), fun h ↦ .mem h⟩
 
 theorem Entails.multi_union (hY : Entails D (multivalued X Y)) (hZ : Entails D (multivalued X Z)) :
     Entails D (multivalued X (Y ∪ Z)) := by
@@ -427,11 +430,6 @@ theorem entails_functional_iff_derives {F : Set (Finset U × Finset U)} :
       rintro _ ⟨p, hp, rfl⟩
       exact hT p hp
     exact satisfies_of_entails hD h
-  · intro h
-    induction h with
-    | mem hp => exact .mem ⟨_, hp, rfl⟩
-    | refl hYX => exact .refl hYX
-    | augment Z _ ih => exact .augment Z ih
-    | trans _ _ ih₁ ih₂ => exact .trans ih₁ ih₂
+  · exact entails_of_derives_of_premises (fun p hp ↦ .mem ⟨p, hp, rfl⟩)
 
 end LeanPool.RelationalDependencies

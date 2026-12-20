@@ -129,11 +129,6 @@ theorem exists_mem_decompose (F : Set (Finset U × Finset U)) (S : Finset U) :
         h₂ a (Finset.mem_union_right _ (Finset.mem_sdiff.2 ⟨ha, hd⟩))
       exact ⟨A, List.mem_append_right _ hA, haA⟩
 
-/-- The parts `D` lose nothing of the table `T` on `S`: a tuple that agrees on each part with
-some tuple of `T` agrees on `S` with a single tuple of `T`. -/
-def Lossless (T : Set (U → V)) (S : Finset U) (D : List (Finset U)) : Prop :=
-  ∀ t : U → V, (∀ A ∈ D, ∃ u ∈ T, Agree A t u) → ∃ u ∈ T, Agree S t u
-
 /-- One split loses nothing: if each side is recovered from its parts, so is `S`. -/
 theorem Lossless.split {F : Set (Finset U × Finset U)} {T : Set (U → V)}
     (hT : ∀ p ∈ F, Sat T p.1 p.2) {S X : Finset U} (hX : X ⊆ S) {D₁ D₂ : List (Finset U)}
@@ -178,8 +173,13 @@ instance (F : List (Finset U × Finset U)) (S X : Finset U) :
 
 instance (F : List (Finset U × Finset U)) (S X : Finset U) :
     Decidable (Violates (deps F) S X) :=
-  inferInstanceAs (Decidable
-    (X ⊆ S ∧ (∃ a ∈ S, a ∉ X ∧ Derives (deps F) X {a}) ∧ ¬ IsSuperkey (deps F) S X))
+  if contained : X ⊆ S then
+    let attributes := attrClosure F X
+    decidable_of_iff ((∃ a ∈ S, a ∉ X ∧ a ∈ attributes) ∧ ¬ S ⊆ attributes) (by
+      simp only [Violates, contained, true_and, IsSuperkey, derives_iff_subset_attrClosure,
+        Finset.singleton_subset_iff, attributes])
+  else
+    isFalse fun violation ↦ contained violation.1
 
 /-- The normal form is decidable, by trying every subset of `S`. -/
 instance (F : List (Finset U × Finset U)) (S : Finset U) : Decidable (BCNF (deps F) S) :=

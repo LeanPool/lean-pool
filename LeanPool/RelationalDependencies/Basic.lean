@@ -51,11 +51,10 @@ theorem holds_of_injective {X : R → A} (hX : Function.Injective X) (Y : R → 
 
 /-- **Lossless normalisation.** The values of `Y` come from a separate table `M`, keyed by an
 injective `desig` with every entry used, exactly when `X → Y` holds. -/
-theorem exists_normalization_iff (X : R → A) (Y : R → B) :
+theorem exists_normalization_iff_holds (X : R → A) (Y : R → B) :
     (∃ (M : Type v) (key : R → M) (desig : M → A) (val : M → B),
         Function.Injective desig ∧ Function.Surjective key ∧
-        (∀ r, desig (key r) = X r) ∧ ∀ r, val (key r) = Y r) ↔
-      ∀ r s, X r = X s → Y r = Y s := by
+        (∀ r, desig (key r) = X r) ∧ ∀ r, val (key r) = Y r) ↔ Holds X Y := by
   constructor
   · rintro ⟨M, key, desig, val, hinj, -, hd, hv⟩ r s h
     rw [← hv, ← hv, hinj ((hd r).trans (h.trans (hd s).symm))]
@@ -65,13 +64,6 @@ theorem exists_normalization_iff (X : R → A) (Y : R → B) :
     · rintro ⟨_, r, rfl⟩
       exact ⟨r, rfl⟩
     · exact h _ _ (Classical.choose_spec (⟨X r, r, rfl⟩ : Set.range X).2)
-
-/-- The same statement with `Holds`. -/
-theorem exists_normalization_iff_holds (X : R → A) (Y : R → B) :
-    (∃ (M : Type v) (key : R → M) (desig : M → A) (val : M → B),
-        Function.Injective desig ∧ Function.Surjective key ∧
-        (∀ r, desig (key r) = X r) ∧ ∀ r, val (key r) = Y r) ↔ Holds X Y :=
-  exists_normalization_iff X Y
 
 /-- **The separate table is unique.** With an injective `desig` and every entry used, the
 entries are in bijection with the values of the key that occur. -/

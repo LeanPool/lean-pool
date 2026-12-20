@@ -3,13 +3,15 @@ title: Functional and multivalued dependencies in relational databases
 summary: 'A relation over a set of attributes is a set of tuples. It satisfies a functional dependency
   X → Y when tuples that agree on X agree on Y, and a multivalued dependency X ↠ Y when two tuples
   that agree on X can be recombined along Y inside the relation. The main result is the completeness
-  theorem of Beeri, Fagin and Howard: over a finite set of attributes, their inference rules derive
+  theorem of Beeri, Fagin and Howard: over a finite set of attributes, the Entails rules derive
   exactly the functional and multivalued dependencies that hold in every relation satisfying the
-  given ones. The proof uses the dependency basis and an explicit counterexample relation. The
-  project also proves Armstrong''s theorem for functional dependencies alone, Fagin''s characterization
-  of multivalued dependencies by lossless joins, the correctness of the attribute closure algorithm,
-  the decomposition of a schema into parts in Boyce–Codd normal form with its losslessness, and
-  the formula for the least number of rows to remove for a functional dependency to hold.'
+  given ones. The presentation uses same-set functional augmentation and whole-universe multivalued
+  complementation, and derives multivalued reflexivity from functional reflexivity and replication.
+  The proof uses the dependency basis and an explicit counterexample relation. The project also
+  proves soundness and completeness for individual functional dependencies, Fagin''s characterization
+  of multivalued dependencies by lossless joins, the correctness of the attribute closure
+  algorithm, lossless decomposition into Boyce–Codd normal form, and the minimum number of rows
+  to remove for a functional dependency to hold.'
 branch: database theory
 entry_module: LeanPool.RelationalDependencies
 authors:
@@ -37,13 +39,18 @@ main_results:
     a functional or multivalued dependency is derived from a set D of such dependencies by the
     inference rules exactly when every relation satisfying D satisfies it. The relations quantified
     over have tuples with truth values as entries.
+  source_ref: Beeri, Fagin and Howard (1977), §§3–5.
 - declaration: LeanPool.RelationalDependencies.satisfies_of_entails
   informal: 'Soundness of the same rules: a relation with entries in any type that satisfies D
     satisfies every dependency derived from D.'
 - declaration: LeanPool.RelationalDependencies.derives_iff_sat
-  informal: Armstrong's theorem. Reflexivity, augmentation and transitivity derive a functional
-    dependency from a set F exactly when every relation satisfying F, with truth values as entries,
-    satisfies it. The set of attributes may be infinite; both sides of a dependency are finite.
+  informal: Soundness and completeness for individual functional dependencies. Reflexivity,
+    augmentation and transitivity derive a dependency from F exactly when every truth-valued
+    relation satisfying F satisfies it. The proof uses a two-tuple countermodel. Both sides of
+    each dependency are finite subsets of a possibly infinite attribute type.
+  source_ref: Armstrong (1974), Theorem 5, for the finite-schema characterization of closed
+    families. Fagin (1977), §3, Dependency Completeness Theorem, for individual implication.
+    Benzaken, Contejean and Dumbrava (2014), §5.1, for the three-rule presentation.
 - declaration: LeanPool.RelationalDependencies.satMulti_iff_lossless
   informal: Fagin's theorem. Over a finite set of attributes, a relation satisfies the multivalued
     dependency of Y on X exactly when it is recovered from its projections on X ∪ Y and on X ∪
@@ -73,8 +80,8 @@ main_results:
 - declaration: LeanPool.RelationalDependencies.exists_mem_decompose
   informal: Every attribute of the schema belongs to a part of the decomposition.
 - declaration: LeanPool.RelationalDependencies.checkFast_iff
-  informal: Sorting the rows by key and comparing neighbours accepts exactly the finite lists
-    of rows on which the dependency holds. The running time is not formalised.
+  informal: For linearly ordered keys and values with decidable equality, sorting by key and
+    comparing neighbours accepts exactly the finite lists of rows on which the dependency holds.
 - declaration: LeanPool.RelationalDependencies.exists_normalization_iff_holds
   informal: The values of Y come from a separate table keyed injectively by X, with every entry
     used, exactly when X → Y holds.

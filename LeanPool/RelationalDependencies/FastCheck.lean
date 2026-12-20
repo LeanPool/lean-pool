@@ -13,9 +13,9 @@ public import LeanPool.RelationalDependencies.Basic
 /-!
 # Checking a dependency by sorting
 
-`check` compares every pair of rows. `checkFast` sorts the rows by key and compares neighbours
-only. `checkFast_eq_check` proves that the two give the same answer on every list of rows; the
-running time is not formalised.
+`check` compares every pair of rows. With linearly ordered keys and decidable equality on values,
+`checkFast` sorts the rows by key and compares neighbours. `checkFast_eq_check` proves that the two
+give the same answer on every list of rows.
 -/
 
 @[expose] public section
@@ -35,7 +35,7 @@ def checkFast [LinearOrder K] (rows : List (K × V)) : Bool :=
   checkNeighbours (rows.mergeSort fun p q ↦ decide (p.1 ≤ q.1))
 
 /-- On rows sorted by key, comparing neighbours is enough. -/
-theorem checkNeighbours_iff [LinearOrder K] (l : List (K × V))
+theorem checkNeighbours_iff [PartialOrder K] [DecidableEq K] (l : List (K × V))
     (hl : l.Pairwise fun p q ↦ p.1 ≤ q.1) :
     checkNeighbours l = true ↔ l.Pairwise fun p q ↦ p.1 = q.1 → p.2 = q.2 := by
   induction l with
